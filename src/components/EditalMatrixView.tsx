@@ -1,0 +1,788 @@
+import React, { useMemo, useState } from 'react';
+import { useApp } from '../context/AppContext';
+import { MATRIZ_COMPARTILHADA, CARREIRAS_COLUNAS_MATRIZ } from '../data/matrizCompartilhada';
+import {
+  MAPA_MODULO_TEORIA_PARA_ESTUDO,
+  SUBITEM_PADRAO,
+  calcularEstatisticasEditalVerticalizado,
+  gerarChaveSubitemEdital,
+  resolverLinksTopicoEdital,
+} from '../utils/editalLinks';
+import type { CampoChecklistEdital } from '../types/autonomy';
+import {
+  ExternalLink,
+  CheckCircle2,
+  BookOpen,
+  Scale,
+  HelpCircle,
+  Search,
+  ChevronDown,
+  ChevronUp,
+  StickyNote,
+  X,
+} from 'lucide-react';
+
+type FiltroEdital = 'TODOS' | 'PENDENTES' | 'ALTA_PRIORIDADE' | 'CONCLUIDOS';
+
+const COLUNAS_CHECKLIST: { campo: CampoChecklistEdital; sigla: string; titulo: string }[] = [
+  { campo: 'teoria', sigla: 'Teoria', titulo: 'Estudo teórico completo do subitem' },
+  { campo: 'leiSeca', sigla: 'Lei Seca', titulo: 'Leitura da letra da lei correspondente' },
+  { campo: 'questoes', sigla: 'Questões', titulo: 'Bateria de questões comentadas' },
+  { campo: 'revisao1', sigla: 'R1', titulo: '1ª Revisão espaçada' },
+  { campo: 'revisao2', sigla: 'R2', titulo: '2ª Revisão consolidada' },
+];
+
+export const EditalMatrixView: React.FC = () => {
+  const {
+    concursoAtivo,
+    topicosEstudados,
+    marcarStatusTopico,
+    editalVerticalizado,
+    alternarCheckEditalSubitem,
+    salvarNotaEditalSubitem,
+    abrirTeoriaTopico,
+    abrirQuestoesComFiltro,
+    abrirLeiSecaComFiltro,
+    setAbaAtiva,
+  } = useApp();
+
+  const [visao, setVisao] = useState<'edital' | 'compartilhada'>('edital');
+  const [termoBusca, setTermoBusca] = useState('');
+  const [filtro, setFiltro] = useState<FiltroEdital>('TODOS');
+  const [disciplinasRecolhidas, setDisciplinasRecolhidas] = useState<Record<string, boolean>>({});
+  const [notaAbertaChave, setNotaAbertaChave] = useState<string | null>(null);
+  const [rascunhoNota, setRascunhoNota] = useState('');
+
+  const statsEdital = useMemo(
+    () => calcularEstatisticasEditalVerticalizado(concursoAtivo, editalVerticalizado),
+    [concursoAtivo, editalVerticalizado]
+  );
+
+  const disciplinasFiltradas = useMemo(() => {
+    const buscaNorm = termoBusca
+      .normalize('NFD')
+      .replace(/[\u0300-\u036f]/g, '')
+      .trim()
+      .toLowerCase();
+
+    return concursoAtivo.disciplinas
+      .map((disc) => {
+        const topicos = disc.topicos.filter((topico) => {
+          if (filtro === 'ALTA_PRIORIDADE' && topico.prioridadeEstudo !== 'Alta') {
+            return false;
+          }
+
+          if (filtro === 'CONCLUIDOS') {
+            const todosCompletos = topico.subitens.every((_, idx) => {
+              const p = editalVerticalizado[gerarChaveSubitemEdital(concursoAtivo.id, topico.id, idx)];
+              return Boolean(p?.teoria && p?.questoes);
+            });
+            if (!todosCompletos) return false;
+          }
+
+          if (filtro === 'PENDENTES') {
+            const possuiPendencia = topico.subitens.some((_, idx) => {
+              const p = editalVerticalizado[gerarChaveSubitemEdital(concursoAtivo.id, topico.id, idx)];
+              return !(p?.teoria && p?.questoes);
+            });
+            if (!possuiPendencia) return false;
+          }
+
+          if (buscaNorm) {
+            const textoAlvo = `${disc.nome} ${topico.nome} ${topico.subitens.join(' ')}`
+              .normalize('NFD')
+              .replace(/[\u0300-\u036f]/g, '')
+              .toLowerCase();
+            if (!textoAlvo.includes(buscaNorm)) return false;
+          }
+
+          return true;
+        });
+
+        return { ...disc, topicos };
+      })
+      .filter((disc) => disc.topicos.length > 0);
+  }, [concursoAtivo, termoBusca, filtro, editalVerticalizado]);
+
+  const alternarDisciplina = (discId: string) => {
+    setDisciplinasRecolhidas((prev) => ({
+      ...prev,
+      [discId]: !prev[discId],
+    }));
+  };
+
+  const expandirTodas = () => setDisciplinasRecolhidas({});
+  const recolherTodas = () => {
+    const mapa: Record<string, boolean> = {};
+    concursoAtivo.disciplinas.forEach((d) => {
+      mapa[d.id] = true;
+    });
+    setDisciplinasRecolhidas(mapa);
+  };
+
+  const abrirEditorNota = (chave: string) => {
+    if (notaAbertaChave === chave) {
+      setNotaAbertaChave(null);
+      return;
+    }
+    setNotaAbertaChave(chave);
+    setRascunhoNota(editalVerticalizado[chave]?.nota || '');
+  };
+
+  return (
+    <div className="space-y-6">
+      {/* Cabeçalho & Alternância de Visão */}
+      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-4 border-b border-slate-200">
+        <div>
+          <div className="flex flex-wrap items-center gap-2 text-xs text-slate-500 mb-1">
+            <span>{concursoAtivo.orgao}</span>
+            <span aria-hidden="true">·</span>
+            <span>Banca {concursoAtivo.banca}</span>
+            <span aria-hidden="true">·</span>
+            <span className="font-medium text-slate-700">{concursoAtivo.statusEdital}</span>
+          </div>
+          <h1 className="text-2xl font-bold tracking-tight text-slate-900">
+            {visao === 'edital'
+              ? `Edital Verticalizado — ${concursoAtivo.cargo}`
+              : 'Matriz de Aproveitamento entre as 7 Carreiras'}
+          </h1>
+        </div>
+
+        <div className="flex items-center gap-1 p-1 bg-slate-100 rounded-lg shrink-0 self-start md:self-auto">
+          <button
+            type="button"
+            onClick={() => setVisao('edital')}
+            className={`px-3 py-1.5 text-xs font-medium rounded-md transition-colors whitespace-nowrap cursor-pointer ${
+              visao === 'edital' ? 'bg-white text-slate-900 shadow-xs font-semibold' : 'text-slate-600 hover:text-slate-900'
+            }`}
+          >
+            Edital Verticalizado
+          </button>
+          <button
+            type="button"
+            onClick={() => setVisao('compartilhada')}
+            className={`px-3 py-1.5 text-xs font-medium rounded-md transition-colors whitespace-nowrap cursor-pointer ${
+              visao === 'compartilhada'
+                ? 'bg-white text-slate-900 shadow-xs font-semibold'
+                : 'text-slate-600 hover:text-slate-900'
+            }`}
+          >
+            Matriz de Sinergia (7 Carreiras)
+          </button>
+        </div>
+      </div>
+
+      {visao === 'edital' ? (
+        <div className="space-y-6">
+          {/* Painel de Metadados + Progresso Verticalizado */}
+          <div className="bg-white border border-slate-200 rounded-xl p-5 sm:p-6 shadow-xs space-y-5">
+            {/* Linha 1: Barra de Progresso Horizontal e Contadores dos 5 Pilares */}
+            <div className="space-y-2.5">
+              <div className="flex flex-wrap items-baseline justify-between gap-2">
+                <div className="flex items-baseline gap-2.5">
+                  <span
+                    data-testid="edital-percentual-total"
+                    className="text-3xl font-extrabold text-slate-900 tabular-nums"
+                  >
+                    {statsEdital.percentualGeral}%
+                  </span>
+                  <span className="text-xs sm:text-sm font-semibold text-slate-600">
+                    do ciclo verticalizado concluído ({statsEdital.totalSubitens} subitens oficiais)
+                  </span>
+                </div>
+                <span className="text-xs text-slate-500 tabular-nums">
+                  Completos (Teoria + Questões):{' '}
+                  <strong className="text-slate-900">
+                    {statsEdital.subitensCompletos}/{statsEdital.totalSubitens}
+                  </strong>
+                </span>
+              </div>
+
+              <div className="w-full bg-slate-100 h-2.5 rounded-full overflow-hidden border border-slate-200">
+                <div
+                  className="bg-slate-900 h-full rounded-full transition-all duration-300"
+                  style={{ width: `${statsEdital.percentualGeral}%` }}
+                />
+              </div>
+
+              <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-slate-600 pt-0.5 tabular-nums">
+                <span>
+                  Teoria:{' '}
+                  <strong className="text-slate-900">
+                    {statsEdital.subitensComTeoria}/{statsEdital.totalSubitens}
+                  </strong>
+                </span>
+                <span aria-hidden="true">·</span>
+                <span>
+                  Lei Seca:{' '}
+                  <strong className="text-slate-900">
+                    {statsEdital.subitensComLeiSeca}/{statsEdital.totalSubitens}
+                  </strong>
+                </span>
+                <span aria-hidden="true">·</span>
+                <span>
+                  Questões:{' '}
+                  <strong className="text-slate-900">
+                    {statsEdital.subitensComQuestoes}/{statsEdital.totalSubitens}
+                  </strong>
+                </span>
+                <span aria-hidden="true">·</span>
+                <span>
+                  Rev. 1:{' '}
+                  <strong className="text-slate-900">
+                    {statsEdital.subitensComRev1}/{statsEdital.totalSubitens}
+                  </strong>
+                </span>
+                <span aria-hidden="true">·</span>
+                <span>
+                  Rev. 2:{' '}
+                  <strong className="text-slate-900">
+                    {statsEdital.subitensComRev2}/{statsEdital.totalSubitens}
+                  </strong>
+                </span>
+              </div>
+            </div>
+
+            {/* Linha 2: Metadados Oficiais em Grid Equilibrado */}
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 pt-4 border-t border-slate-100 text-xs text-slate-600">
+              <div className="min-w-0">
+                <span className="text-slate-400 block mb-0.5">Vagas & Escolaridade</span>
+                <span className="font-semibold text-slate-900 block leading-snug">{concursoAtivo.totalVagas}</span>
+                <span className="text-[11px] text-slate-500 mt-0.5 block">{concursoAtivo.escolaridade}</span>
+              </div>
+              <div className="min-w-0">
+                <span className="text-slate-400 block mb-0.5">Remuneração Base</span>
+                <span className="font-semibold text-slate-900 block leading-snug">{concursoAtivo.remuneracao}</span>
+              </div>
+              <div className="min-w-0">
+                <span className="text-slate-400 block mb-0.5">Prova Objetiva</span>
+                <span className="font-semibold text-slate-900 block leading-snug">
+                  {concursoAtivo.regrasPontuacao.totalQuestoes} questões ({concursoAtivo.formatoProva})
+                </span>
+              </div>
+              <div className="min-w-0">
+                <span className="text-slate-400 block mb-0.5">Banca & Referência</span>
+                <a
+                  href={concursoAtivo.linkEdital}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1 font-semibold text-indigo-700 hover:underline"
+                >
+                  {concursoAtivo.banca} ({concursoAtivo.anoReferencia}) <ExternalLink className="w-3 h-3 shrink-0" />
+                </a>
+              </div>
+            </div>
+
+            <div className="pt-4 border-t border-slate-100 text-xs text-slate-600 leading-relaxed">
+              <strong className="text-slate-900">Estratégia de Banca: </strong>
+              {concursoAtivo.resumoBanca}
+            </div>
+          </div>
+
+          {/* Barra de Busca e Filtros do Edital Verticalizado */}
+          <div className="bg-white border border-slate-200 rounded-xl p-4 shadow-xs flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+            <div className="relative flex-1 max-w-md">
+              <Search className="w-3.5 h-3.5 absolute left-3 top-2.5 text-slate-400" />
+              <input
+                type="text"
+                value={termoBusca}
+                onChange={(e) => setTermoBusca(e.target.value)}
+                aria-label="Filtrar itens do edital verticalizado"
+                placeholder="Buscar disciplina, assunto ou subitem do edital..."
+                className="w-full pl-9 pr-8 py-1.5 text-xs rounded-lg border border-slate-300 focus:outline-none focus:ring-1 focus:ring-slate-900"
+              />
+              {termoBusca && (
+                <button
+                  type="button"
+                  onClick={() => setTermoBusca('')}
+                  aria-label="Limpar filtro"
+                  className="absolute right-2 top-2 text-slate-400 hover:text-slate-700 cursor-pointer"
+                >
+                  <X className="w-3.5 h-3.5" />
+                </button>
+              )}
+            </div>
+
+            <div className="flex flex-wrap items-center gap-2 text-xs">
+              {(
+                [
+                  { id: 'TODOS', rotulo: 'Todos os Tópicos' },
+                  { id: 'PENDENTES', rotulo: 'Pendentes' },
+                  { id: 'ALTA_PRIORIDADE', rotulo: 'Alta Prioridade' },
+                  { id: 'CONCLUIDOS', rotulo: 'Concluídos' },
+                ] as { id: FiltroEdital; rotulo: string }[]
+              ).map((item) => (
+                <button
+                  key={item.id}
+                  type="button"
+                  onClick={() => setFiltro(item.id)}
+                  className={`px-3 py-1.5 rounded-lg font-medium transition-colors cursor-pointer ${
+                    filtro === item.id
+                      ? 'bg-slate-900 text-white'
+                      : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
+                  }`}
+                >
+                  {item.rotulo}
+                </button>
+              ))}
+
+              <span className="text-slate-300 hidden sm:inline">|</span>
+              <button
+                type="button"
+                onClick={expandirTodas}
+                className="px-2.5 py-1.5 text-slate-600 hover:text-slate-900 font-medium cursor-pointer"
+              >
+                Expandir Tudo
+              </button>
+              <button
+                type="button"
+                onClick={recolherTodas}
+                className="px-2.5 py-1.5 text-slate-600 hover:text-slate-900 font-medium cursor-pointer"
+              >
+                Recolher Tudo
+              </button>
+            </div>
+          </div>
+
+          {/* Lista Verticalizada por Disciplina */}
+          {disciplinasFiltradas.length === 0 ? (
+            <div className="bg-white border border-slate-200 rounded-xl p-8 text-center space-y-2">
+              <p className="text-sm font-semibold text-slate-800">
+                Nenhum item do edital corresponde aos filtros selecionados.
+              </p>
+              <button
+                type="button"
+                onClick={() => {
+                  setTermoBusca('');
+                  setFiltro('TODOS');
+                }}
+                className="px-3 py-1.5 text-xs font-semibold text-white bg-slate-900 rounded-lg cursor-pointer"
+              >
+                Limpar Filtros
+              </button>
+            </div>
+          ) : (
+            <div className="space-y-5">
+              {disciplinasFiltradas.map((disc) => {
+                const statsDisc = statsEdital.porDisciplina[disc.id];
+                const recolhida = Boolean(disciplinasRecolhidas[disc.id]);
+
+                return (
+                  <section
+                    key={disc.id}
+                    className="bg-white border border-slate-200 rounded-xl overflow-hidden shadow-xs"
+                  >
+                    {/* Cabeçalho da Disciplina */}
+                    <button
+                      type="button"
+                      onClick={() => alternarDisciplina(disc.id)}
+                      aria-expanded={!recolhida}
+                      className="w-full px-5 py-4 bg-slate-50/80 border-b border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-left hover:bg-slate-100/70 transition-colors cursor-pointer"
+                    >
+                      <div>
+                        <h2 className="font-bold text-slate-900 text-base">{disc.nome}</h2>
+                        <div className="flex flex-wrap items-center gap-2 text-xs text-slate-500 mt-0.5 tabular-nums">
+                          <span>{disc.questoesQtd} questões na prova</span>
+                          <span aria-hidden="true">·</span>
+                          <span>Peso {disc.peso}</span>
+                          <span aria-hidden="true">·</span>
+                          <span>{statsDisc?.totalSubitens || 0} subitens oficiais</span>
+                        </div>
+                      </div>
+
+                      <div className="flex items-center gap-3 shrink-0">
+                        <div className="w-32 sm:w-40 space-y-1">
+                          <div className="flex justify-between text-[11px] font-semibold text-slate-700 tabular-nums">
+                            <span>Progresso</span>
+                            <span>{statsDisc?.percentual || 0}%</span>
+                          </div>
+                          <div className="w-full bg-slate-200 h-1.5 rounded-full overflow-hidden">
+                            <div
+                              className="bg-emerald-600 h-full rounded-full transition-all duration-300"
+                              style={{ width: `${statsDisc?.percentual || 0}%` }}
+                            />
+                          </div>
+                        </div>
+                        {recolhida ? (
+                          <ChevronDown className="w-4 h-4 text-slate-500" />
+                        ) : (
+                          <ChevronUp className="w-4 h-4 text-slate-500" />
+                        )}
+                      </div>
+                    </button>
+
+                    {/* Tópicos & Checklist Granular dos Subitens */}
+                    {!recolhida && (
+                      <div className="divide-y divide-slate-200">
+                        {disc.topicos.map((topico) => {
+                          const statusTopico = topicosEstudados[topico.id] || 'NAO_AVALIADO';
+                          const links = resolverLinksTopicoEdital(concursoAtivo.id, disc.id, topico);
+
+                          return (
+                            <div key={topico.id} className="p-5 space-y-4">
+                              {/* Linha Superior do Tópico: Título + Ações Diretas + Status */}
+                              <div className="flex flex-col lg:flex-row lg:items-start justify-between gap-4">
+                                <div className="space-y-1.5 max-w-3xl">
+                                  <h3 className="font-bold text-slate-900 text-sm">{topico.nome}</h3>
+                                  <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs text-slate-500 tabular-nums">
+                                    <span>
+                                      Incidência:{' '}
+                                      <strong className="text-slate-800">{topico.incidenciaHistorica}%</strong>
+                                    </span>
+                                    <span aria-hidden="true">·</span>
+                                    <span>
+                                      Prioridade:{' '}
+                                      <strong
+                                        className={
+                                          topico.prioridadeEstudo === 'Alta'
+                                            ? 'text-amber-700'
+                                            : 'text-slate-800'
+                                        }
+                                      >
+                                        {topico.prioridadeEstudo}
+                                      </strong>
+                                    </span>
+                                    <span aria-hidden="true">·</span>
+                                    <span>
+                                      Projeção: <strong className="text-slate-800">{topico.projecaoCobranca}</strong>
+                                    </span>
+                                    <span aria-hidden="true">·</span>
+                                    <span className="text-slate-400">{topico.grauConfianca}</span>
+                                  </div>
+                                  <p className="text-xs text-slate-600 leading-relaxed">
+                                    {topico.justificativaPrioridade}
+                                  </p>
+                                </div>
+
+                                <div className="flex flex-col items-start lg:items-end gap-2 shrink-0">
+                                  <div className="flex items-center gap-2 text-xs">
+                                    <label htmlFor={`status-${topico.id}`} className="text-slate-500">
+                                      Status do tópico:
+                                    </label>
+                                    <select
+                                      id={`status-${topico.id}`}
+                                      value={statusTopico}
+                                      onChange={(e) =>
+                                        marcarStatusTopico(
+                                          topico.id,
+                                          e.target.value as
+                                            | 'LIDO'
+                                            | 'PRATICADO'
+                                            | 'REVISADO'
+                                            | 'DOMINADO'
+                                            | 'NAO_AVALIADO'
+                                        )
+                                      }
+                                      className="text-xs font-semibold px-2.5 py-1 rounded-md bg-slate-100 border border-slate-200 text-slate-800 focus:outline-none"
+                                    >
+                                      <option value="NAO_AVALIADO">Não avaliado</option>
+                                      <option value="LIDO">Lido</option>
+                                      <option value="PRATICADO">Praticado</option>
+                                      <option value="REVISADO">Revisado</option>
+                                      <option value="DOMINADO">Dominado</option>
+                                    </select>
+                                  </div>
+
+                                  <div className="flex flex-wrap items-center gap-2">
+                                    <button
+                                      type="button"
+                                      onClick={() => abrirTeoriaTopico(links.teoriaModuloId, links.teoriaTopicoId)}
+                                      className="px-3 py-1.5 text-xs font-semibold text-white bg-slate-900 rounded-lg hover:bg-slate-800 transition-colors inline-flex items-center gap-1.5 cursor-pointer"
+                                    >
+                                      <BookOpen className="w-3.5 h-3.5" />
+                                      <span>Estudar Teoria</span>
+                                    </button>
+
+                                    {links.leiSecaDiplomaId && (
+                                      <button
+                                        type="button"
+                                        onClick={() =>
+                                          abrirLeiSecaComFiltro({
+                                            diplomaId: links.leiSecaDiplomaId,
+                                            busca: links.leiSecaBusca,
+                                          })
+                                        }
+                                        className="px-3 py-1.5 text-xs font-semibold text-indigo-800 bg-indigo-50 border border-indigo-200 rounded-lg hover:bg-indigo-100 transition-colors inline-flex items-center gap-1.5 cursor-pointer"
+                                      >
+                                        <Scale className="w-3.5 h-3.5" />
+                                        <span>Lei Seca</span>
+                                      </button>
+                                    )}
+
+                                    <button
+                                      type="button"
+                                      onClick={() =>
+                                        abrirQuestoesComFiltro({
+                                          concursoId: concursoAtivo.id,
+                                          disciplinaId: links.questoesDisciplinaId,
+                                        })
+                                      }
+                                      className="px-3 py-1.5 text-xs font-medium text-slate-700 bg-white border border-slate-300 rounded-lg hover:bg-slate-50 transition-colors inline-flex items-center gap-1.5 cursor-pointer"
+                                    >
+                                      <HelpCircle className="w-3.5 h-3.5" />
+                                      <span>Praticar Questões</span>
+                                    </button>
+
+                                    {links.temAulaEspecial && (
+                                      <button
+                                        type="button"
+                                        onClick={() => setAbaAtiva('aulas')}
+                                        className="px-2.5 py-1.5 text-xs font-medium text-slate-600 hover:text-slate-900 underline cursor-pointer"
+                                      >
+                                        Aula Focada
+                                      </button>
+                                    )}
+                                  </div>
+                                </div>
+                              </div>
+
+                              {/* Tabela Verticalizada de Subitens Oficiais */}
+                              <div className="border border-slate-200 rounded-xl overflow-hidden bg-slate-50/40">
+                                <div className="overflow-x-auto">
+                                  <table className="w-full text-left text-xs border-collapse">
+                                    <thead>
+                                      <tr className="bg-slate-100/90 border-b border-slate-200 text-slate-600 font-semibold">
+                                        <th className="py-2 px-3 min-w-[260px]">
+                                          Item / Subitem Oficial do Edital
+                                        </th>
+                                        {COLUNAS_CHECKLIST.map((col) => (
+                                          <th
+                                            key={col.campo}
+                                            title={col.titulo}
+                                            className="py-2 px-2.5 text-center whitespace-nowrap w-16"
+                                          >
+                                            {col.sigla}
+                                          </th>
+                                        ))}
+                                        <th className="py-2 px-2.5 text-center w-14">Nota</th>
+                                      </tr>
+                                    </thead>
+                                    <tbody className="divide-y divide-slate-200 bg-white">
+                                      {topico.subitens.map((subitem, idx) => {
+                                        const chave = gerarChaveSubitemEdital(concursoAtivo.id, topico.id, idx);
+                                        const progresso = editalVerticalizado[chave] || SUBITEM_PADRAO;
+                                        const subConcluido = progresso.teoria && progresso.questoes;
+                                        const temNota = Boolean(progresso.nota?.trim());
+                                        const notaAberta = notaAbertaChave === chave;
+
+                                        return (
+                                          <React.Fragment key={chave}>
+                                            <tr className={subConcluido ? 'bg-emerald-50/40' : 'hover:bg-slate-50/70'}>
+                                              <td className="py-2.5 px-3 text-slate-800 leading-relaxed">
+                                                <div className="flex items-start gap-2">
+                                                  <span className="font-mono text-[11px] text-slate-400 tabular-nums shrink-0 mt-0.5">
+                                                    {String(idx + 1).padStart(2, '0')}.
+                                                  </span>
+                                                  <span
+                                                    className={
+                                                      subConcluido
+                                                        ? 'font-medium text-emerald-950'
+                                                        : 'text-slate-800'
+                                                    }
+                                                  >
+                                                    {subitem}
+                                                  </span>
+                                                </div>
+                                              </td>
+
+                                              {COLUNAS_CHECKLIST.map((col) => {
+                                                const marcado = Boolean(progresso[col.campo]);
+                                                return (
+                                                  <td key={col.campo} className="py-2.5 px-2 text-center">
+                                                    <input
+                                                      type="checkbox"
+                                                      checked={marcado}
+                                                      onChange={() => alternarCheckEditalSubitem(chave, col.campo)}
+                                                      aria-label={`${col.sigla} — ${subitem}`}
+                                                      className="w-4 h-4 rounded border-slate-300 text-slate-900 focus:ring-slate-900 cursor-pointer accent-slate-900"
+                                                    />
+                                                  </td>
+                                                );
+                                              })}
+
+                                              <td className="py-2.5 px-2 text-center">
+                                                <button
+                                                  type="button"
+                                                  onClick={() => abrirEditorNota(chave)}
+                                                  aria-label={`Anotação pessoal para ${subitem}`}
+                                                  title={temNota ? 'Editar anotação' : 'Adicionar anotação'}
+                                                  className={`p-1 rounded transition-colors cursor-pointer ${
+                                                    temNota || notaAberta
+                                                      ? 'text-indigo-700 bg-indigo-50'
+                                                      : 'text-slate-400 hover:text-slate-700'
+                                                  }`}
+                                                >
+                                                  <StickyNote className="w-3.5 h-3.5" />
+                                                </button>
+                                              </td>
+                                            </tr>
+
+                                            {notaAberta && (
+                                              <tr className="bg-indigo-50/40">
+                                                <td colSpan={7} className="p-3">
+                                                  <div className="flex flex-col sm:flex-row gap-2">
+                                                    <input
+                                                      type="text"
+                                                      value={rascunhoNota}
+                                                      onChange={(e) => setRascunhoNota(e.target.value)}
+                                                      placeholder="Escreva prazo fatal, súmula ou observação sobre este subitem..."
+                                                      className="flex-1 px-3 py-1.5 text-xs bg-white border border-indigo-200 rounded-lg focus:outline-none focus:ring-1 focus:ring-indigo-700"
+                                                    />
+                                                    <div className="flex items-center gap-2">
+                                                      <button
+                                                        type="button"
+                                                        onClick={() => {
+                                                          salvarNotaEditalSubitem(chave, rascunhoNota);
+                                                          setNotaAbertaChave(null);
+                                                        }}
+                                                        className="px-3 py-1.5 text-xs font-semibold text-white bg-slate-900 rounded-lg cursor-pointer"
+                                                      >
+                                                        Salvar Nota
+                                                      </button>
+                                                      <button
+                                                        type="button"
+                                                        onClick={() => setNotaAbertaChave(null)}
+                                                        className="px-2.5 py-1.5 text-xs text-slate-600 hover:text-slate-900 cursor-pointer"
+                                                      >
+                                                        Fechar
+                                                      </button>
+                                                    </div>
+                                                  </div>
+                                                </td>
+                                              </tr>
+                                            )}
+                                          </React.Fragment>
+                                        );
+                                      })}
+                                    </tbody>
+                                  </table>
+                                </div>
+                              </div>
+                            </div>
+                          );
+                        })}
+                      </div>
+                    )}
+                  </section>
+                );
+              })}
+            </div>
+          )}
+        </div>
+      ) : (
+        /* Matriz de Aproveitamento Integrada entre todas as 7 Carreiras */
+        <div className="space-y-6">
+          <div className="bg-slate-50 border border-slate-200 rounded-xl p-4 text-xs text-slate-700 leading-relaxed">
+            <strong className="text-slate-900">Estratégia de Sinergia Multi-Edital: </strong>
+            Esta matriz cruza os blocos comuns e específicos das <strong>7 carreiras</strong> (PCMA, Guarda
+            Municipal de Imperatriz, SETRAN Imperatriz, Trânsito Nacional, PMMA, Polícia Penal e Polícia
+            Federal) com acesso direto à teoria completa e ao banco de questões de cada disciplina.
+          </div>
+
+          <div className="bg-white border border-slate-200 rounded-xl overflow-hidden shadow-xs">
+            <div className="overflow-x-auto">
+              <table className="w-full text-left text-xs border-collapse">
+                <thead>
+                  <tr className="bg-slate-100 border-b border-slate-200 text-slate-700 font-semibold">
+                    <th className="py-3 px-4 min-w-[210px]">Disciplina & Núcleo</th>
+                    {CARREIRAS_COLUNAS_MATRIZ.map((col) => (
+                      <th key={col.id} className="py-3 px-2.5 text-center whitespace-nowrap">
+                        {col.sigla}
+                      </th>
+                    ))}
+                    <th className="py-3 px-3 whitespace-nowrap">Sinergia</th>
+                    <th className="py-3 px-4 min-w-[230px]">Estratégia & Acesso</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-slate-100">
+                  {MATRIZ_COMPARTILHADA.map((item, idx) => {
+                    const mapaEstudo = item.moduloTeoriaId
+                      ? MAPA_MODULO_TEORIA_PARA_ESTUDO[item.moduloTeoriaId]
+                      : undefined;
+                    const disciplinaQuestoes = item.questoesDisciplinaId || mapaEstudo?.questoesDisciplinaId;
+
+                    return (
+                      <tr key={idx} className="hover:bg-slate-50/80 transition-colors">
+                        <td className="py-3 px-4 font-semibold text-slate-900">
+                          {item.disciplina}
+                          <span className="block text-[11px] font-normal text-slate-500 mt-0.5">
+                            {item.topicoGeral}
+                          </span>
+                        </td>
+
+                        {CARREIRAS_COLUNAS_MATRIZ.map((col) => {
+                          const presente = item.carreirasPresentes.includes(col.id);
+                          return (
+                            <td key={col.id} className="py-3 px-2.5 text-center">
+                              {presente ? (
+                                <span
+                                  title={`Cobrado no edital ${col.sigla}`}
+                                  className="inline-flex items-center justify-center text-emerald-700"
+                                >
+                                  <CheckCircle2 className="w-4 h-4" />
+                                </span>
+                              ) : (
+                                <span className="text-slate-300" aria-label="Não consta">
+                                  —
+                                </span>
+                              )}
+                            </td>
+                          );
+                        })}
+
+                        <td className="py-3 px-3 whitespace-nowrap">
+                          <span
+                            className={`font-semibold ${
+                              item.potencialAproveitamento === '100% Idêntico'
+                                ? 'text-emerald-700'
+                                : item.potencialAproveitamento === '80% Muito Alto'
+                                ? 'text-indigo-700'
+                                : item.potencialAproveitamento === '50% Médio'
+                                ? 'text-amber-700'
+                                : 'text-slate-600'
+                            }`}
+                          >
+                            {item.potencialAproveitamento}
+                          </span>
+                        </td>
+
+                        <td className="py-3 px-4 space-y-2">
+                          <p className="text-slate-600 leading-relaxed">{item.estrategiaConciliacao}</p>
+                          <div className="flex flex-wrap gap-2">
+                            {item.moduloTeoriaId && (
+                              <button
+                                type="button"
+                                onClick={() => abrirTeoriaTopico(item.moduloTeoriaId!)}
+                                className="text-[11px] font-semibold text-indigo-700 hover:underline cursor-pointer"
+                              >
+                                Estudar Teoria →
+                              </button>
+                            )}
+                            {disciplinaQuestoes && (
+                              <button
+                                type="button"
+                                onClick={() =>
+                                  abrirQuestoesComFiltro({
+                                    concursoId: 'TODOS',
+                                    disciplinaId: disciplinaQuestoes,
+                                  })
+                                }
+                                className="text-[11px] font-semibold text-slate-700 hover:underline cursor-pointer"
+                              >
+                                Questões →
+                              </button>
+                            )}
+                          </div>
+                        </td>
+                      </tr>
+                    );
+                  })}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+};

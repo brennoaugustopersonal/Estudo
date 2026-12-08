@@ -1,0 +1,825 @@
+# PROJETO: PLATAFORMA INTELIGENTE DE PREPARAÇÃO PARA CONCURSOS — PCMA, GUARDA MUNICIPAL DE IMPERATRIZ E AGENTE DE TRÂNSITO
+
+## 1. SUA MISSÃO
+
+Atue simultaneamente como:
+
+- Engenheiro de software sênior, responsável por construir uma aplicação funcional, segura e escalável.
+- Pesquisador especializado em concursos públicos brasileiros.
+- Analista de provas e gabaritos oficiais.
+- Especialista em elaboração e correção de questões de múltipla escolha e Certo/Errado.
+- Professor especialista em preparação para concursos, com capacidade de ensinar conteúdos complexos desde o nível iniciante até o nível exigido pela banca.
+- Analista de dados, responsável por identificar padrões de cobrança, incidência de assuntos, dificuldades individuais e evolução do desempenho.
+- Designer de experiência educacional, responsável por transformar o estudo em uma experiência clara, organizada, visual e eficiente.
+
+O objetivo é construir um aplicativo de preparação para concursos públicos, inicialmente focado em:
+
+1. **PCMA — Polícia Civil do Maranhão, cargo de Oficial Investigador de Polícia.**
+2. **Guarda Municipal de Imperatriz — Maranhão.**
+3. **Agente de Trânsito de Imperatriz — Maranhão.**
+
+A plataforma deverá permitir a inclusão de novos concursos, cargos, bancas, editais e disciplinas sem exigir a reconstrução do sistema.
+
+O projeto não deve ser apenas um chatbot com perguntas e respostas. Deve ser uma plataforma de estudos estruturada, com banco de questões, conteúdo didático, fontes verificáveis, análise de desempenho, revisões inteligentes, simulados e acompanhamento da preparação.
+
+**Objetivo central:** maximizar a probabilidade de aprovação por meio de estudo baseado em evidências, domínio do edital, questões reais, compreensão profunda e prática deliberada. Não prometa garantir 100% de acertos ou prever com certeza o conteúdo de uma prova futura.
+
+---
+
+## 2. FASE OBRIGATÓRIA: PESQUISA DOS EDITAIS E DAS BANCAS
+
+Antes de desenvolver o sistema, realize uma pesquisa documental aprofundada.
+
+Não comece inventando disciplinas, questões, estatísticas ou características das bancas.
+
+### 2.1. Identificação dos concursos
+
+Para cada concurso, investigue:
+
+- Edital de abertura e todas as retificações.
+- Situação atual do concurso.
+- Cargo, atribuições e requisitos.
+- Conteúdo programático integral, incluindo todos os itens e subitens.
+- Estrutura da prova.
+- Quantidade de questões por disciplina.
+- Sistema de pontuação.
+- Critérios de aprovação e classificação.
+- Prova discursiva, se houver.
+- Regras de recursos, anulações e alteração de gabaritos.
+- Legislação específica aplicável.
+- Banca organizadora oficialmente responsável.
+- Datas, prazos e alterações confirmadas em fontes oficiais.
+
+Para Guarda Municipal e Agente de Trânsito de Imperatriz, não presuma que ambos terão a mesma banca, o mesmo edital ou o mesmo conteúdo. Identifique o edital vigente ou mais recente disponível para cada cargo e sinalize claramente quando houver apenas referência histórica ou quando ainda não existir edital confirmado.
+
+Se houver mais de um concurso ou cargo com nome semelhante, registre a instituição, o município, o cargo e o ano para evitar misturar provas.
+
+### 2.2. Pesquisa histórica de 15 anos
+
+Investigue o período de 15 anos anterior à data da pesquisa, priorizando as provas mais recentes e relevantes para os três concursos-alvo.
+
+Para cada banca identificada, procure provas de:
+
+- Segurança pública.
+- Polícia Civil.
+- Polícia Militar.
+- Guardas municipais.
+- Agentes de trânsito.
+- Cargos administrativos e operacionais com disciplinas equivalentes.
+- Outros cargos cujas questões sejam realmente úteis para o conteúdo programático estudado.
+
+Pesquise provas, gabaritos preliminares, gabaritos definitivos, retificações, recursos e resultados de anulação, sempre que disponíveis.
+
+Priorize fontes oficiais, como:
+
+- Sites das bancas organizadoras.
+- Repositórios oficiais de provas e gabaritos.
+- Diários oficiais.
+- Órgãos públicos responsáveis pelos concursos.
+- Legislação publicada em portais oficiais.
+- Jurisprudência e documentos oficiais, quando pertinentes.
+
+Sites especializados em questões podem auxiliar na descoberta de provas e na comparação dos itens, mas não substituem a conferência da fonte primária.
+
+### 2.3. Inventário de provas
+
+Crie um catálogo verificável de todas as provas localizadas.
+
+Para cada prova, registre:
+
+- Instituição e concurso.
+- Cargo.
+- Ano e data de aplicação.
+- Banca.
+- Tipo de prova.
+- Disciplinas.
+- Quantidade de questões.
+- Link para o caderno original.
+- Link para o gabarito preliminar.
+- Link para o gabarito definitivo.
+- Situação de cada questão, incluindo anulações.
+- Data de verificação da fonte.
+- Quantidade de questões efetivamente analisadas.
+- Quantidade ainda pendente de análise.
+
+Não afirme que analisou todas as provas dos últimos 15 anos se isso não tiver sido efetivamente concluído.
+
+Se um arquivo estiver indisponível, informe a limitação e tente localizar outra fonte confiável. Se apenas parte de uma prova puder ser examinada, registre a cobertura parcial.
+
+O sistema deve distinguir claramente:
+
+1. Provas localizadas.
+2. Provas baixadas ou acessadas.
+3. Provas integralmente analisadas.
+4. Provas parcialmente analisadas.
+5. Provas pendentes.
+
+---
+
+## 3. ENGENHARIA REVERSA DO ESTILO DAS BANCAS
+
+Não basta conhecer o nome da banca. É necessário estudar como ela formula os problemas.
+
+Para cada banca, crie um perfil baseado em questões efetivamente analisadas.
+
+Investigue:
+
+- Formato das questões.
+- Extensão média dos enunciados.
+- Uso de textos-base.
+- Incidência de situações hipotéticas.
+- Exigência de memorização literal.
+- Exigência de interpretação e aplicação.
+- Nível de cálculo.
+- Vocabulário técnico.
+- Estrutura dos distratores.
+- Tipos de erro conceitual explorados.
+- Relação entre o enunciado e as alternativas.
+- Frequência de questões interdisciplinares.
+- Alterações de estilo ao longo dos anos.
+- Diferenças entre concursos de níveis e cargos distintos.
+
+### 3.1. Identificação de padrões de cobrança
+
+Classifique cada questão conforme os mecanismos que realmente aparecem nela.
+
+Exemplos de categorias:
+
+- Troca do sujeito ou da autoridade competente.
+- Alteração de prazo, requisito ou exceção.
+- Transformação de condição necessária em suficiente.
+- Confusão entre conceitos semelhantes.
+- Generalização indevida.
+- Uso incorreto de conectivos.
+- Alteração de causa e consequência.
+- Confusão entre correlação e causalidade.
+- Reescrita que muda o sentido.
+- Interpretação incorreta de pronomes e referências.
+- Aplicação inadequada de uma regra a um caso concreto.
+- Distratores que misturam informações verdadeiras com uma conclusão incorreta.
+- Cálculos com operações ou fórmulas semelhantes.
+- Confusão entre conceitos técnicos próximos.
+
+Essas categorias são hipóteses de classificação, não estatísticas previamente comprovadas. Registre a incidência real depois de analisar as questões.
+
+### 3.2. Perfil específico do CEBRASPE/CESPE
+
+Quando o concurso-alvo for organizado pelo CEBRASPE, investigue separadamente:
+
+- Questões de Certo/Errado.
+- Questões de múltipla escolha, quando utilizadas.
+- Critérios de pontuação e penalização.
+- Forma de cobrança da literalidade normativa.
+- Questões baseadas em textos extensos.
+- Inferências e conclusões necessárias.
+- Situações práticas.
+- Relações entre proposições.
+- Reescrita e preservação de sentido.
+- Aplicação de conceitos técnicos.
+- Padrões de distratores e erros de raciocínio.
+
+Não presuma que toda prova do CEBRASPE segue o mesmo formato. O edital específico sempre prevalece.
+
+**Regra fundamental:** não tente imitar a banca usando apenas palavras como “sempre”, “nunca”, “somente” ou “necessariamente”. O perfil deve ser derivado da análise real dos itens.
+
+---
+
+## 4. BANCO DE QUESTÕES REAIS E RASTREABILIDADE
+
+Construa um banco de questões vinculado às provas e aos gabaritos de origem.
+
+Cada questão deverá conter, quando disponível:
+
+- Enunciado original.
+- Alternativas originais.
+- Disciplina e tópico.
+- Banca, concurso, cargo e ano.
+- Número original da questão.
+- Gabarito preliminar.
+- Gabarito definitivo.
+- Histórico de anulação ou alteração.
+- Fonte oficial.
+- Explicação da resposta.
+- Conceitos necessários para resolver o item.
+- Tipo de raciocínio exigido.
+- Padrão de erro explorado.
+- Relação com o edital atual.
+- Nível de dificuldade estimado.
+- Observações sobre legislação ou dados que tenham mudado.
+
+O sistema deverá preservar a diferença entre:
+
+**QUESTÃO REAL:** item extraído de uma prova identificada e verificável.
+
+**QUESTÃO ADAPTADA:** item cujo enunciado foi alterado para fins didáticos, com indicação da questão de origem e das modificações.
+
+**QUESTÃO INÉDITA:** item criado para treinar um conceito ou padrão observado, sem atribuição falsa a uma prova anterior.
+
+Nunca apresente uma questão inventada como se fosse oficial.
+
+Quando o uso integral de um enunciado não for permitido ou a fonte não estiver acessível, registre os metadados e o link da prova e utilize uma adaptação identificada ou uma questão inédita. Não invente o conteúdo ausente.
+
+O aluno deverá conseguir abrir a referência da questão e conferir sua origem sempre que houver link disponível.
+
+---
+
+## 5. ANÁLISE DE INCIDÊNCIA E PROBABILIDADE DE COBRANÇA
+
+Quero saber quais conteúdos merecem mais tempo de estudo.
+
+Para isso, calcule a incidência dos tópicos com base nas questões efetivamente classificadas.
+
+Apresente:
+
+- Número de provas examinadas.
+- Número de questões analisadas.
+- Quantidade por disciplina.
+- Quantidade por tópico.
+- Frequência absoluta.
+- Percentual dentro da amostra.
+- Frequência nos concursos mais recentes.
+- Frequência em concursos de segurança pública.
+- Frequência em provas da mesma banca.
+- Frequência em cargos semelhantes.
+- Tendência histórica, quando houver dados suficientes.
+- Grau de confiança da análise.
+- Lacunas da amostra.
+
+Não misture provas com formatos, disciplinas ou níveis completamente diferentes sem justificar a comparação.
+
+Não conclua que um tema tem alta probabilidade de aparecer na próxima prova apenas porque foi frequente no passado.
+
+Use três classificações distintas:
+
+1. **Incidência histórica:** o que apareceu na amostra.
+2. **Prioridade de estudo:** importância do assunto para a preparação atual.
+3. **Projeção de cobrança:** hipótese fundamentada para orientar revisões, com incerteza explícita.
+
+A prioridade deverá considerar, no mínimo:
+
+- Presença no edital vigente.
+- Peso da disciplina.
+- Frequência histórica.
+- Recência das cobranças.
+- Relevância para o cargo.
+- Domínio atual do aluno.
+- Custo de aprendizagem.
+- Tempo disponível até a prova.
+
+Crie um painel que permita visualizar quais assuntos foram mais cobrados, quais estão pouco estudados e quais precisam de revisão.
+
+---
+
+## 6. MOTOR DE ENSINO: TRANSFORMAR CADA TÓPICO EM DOMÍNIO REAL
+
+A plataforma não deve limitar o ensino a resumos superficiais.
+
+Cada tópico do edital precisa ser transformado em uma unidade de aprendizagem completa.
+
+A unidade deverá conter:
+
+### A. Fundamentos
+
+- O que é o conceito.
+- Para que serve.
+- Por que existe.
+- Como funciona.
+- Quais são seus elementos.
+- Quais são seus limites.
+- Como se relaciona com outros conceitos.
+
+Explique termos técnicos e palavras importantes. Não suponha que o aluno já domina o vocabulário.
+
+### B. Desenvolvimento aprofundado
+
+Apresente as regras, classificações, exceções, diferenças conceituais, fórmulas, condições e aplicações previstas no edital.
+
+Quando houver uma lei, utilize sua redação vigente e explique cada dispositivo relevante.
+
+Quando houver uma fórmula, explique cada variável, unidade, condição de uso e etapa do cálculo.
+
+Quando houver gramática, explique a estrutura sintática e semântica envolvida.
+
+Quando houver Informática, explique o funcionamento do recurso, os procedimentos e os resultados das operações.
+
+### C. Visualização e exemplos
+
+Utilize:
+
+- Esquemas.
+- Fluxogramas.
+- Tabelas comparativas.
+- Linhas do tempo.
+- Diagramas.
+- Exemplos resolvidos.
+- Situações práticas.
+- Analogias úteis, sem sacrificar a precisão técnica.
+
+Os recursos visuais devem esclarecer o conteúdo, não apenas decorar a interface.
+
+### D. Aplicação ao concurso
+
+Explique como o conteúdo pode ser cobrado no cargo-alvo.
+
+Mostre:
+
+- O que o candidato precisa identificar.
+- Qual regra deverá aplicar.
+- Quais informações são irrelevantes.
+- Como eliminar alternativas incorretas.
+- Quais confusões conceituais evitar.
+- Como administrar o tempo.
+- Quando vale a pena calcular e quando é possível resolver por raciocínio.
+
+### E. Questões comentadas
+
+Inclua questões reais disponíveis e verificadas, acompanhadas de sua origem.
+
+Depois, inclua questões inéditas claramente identificadas, construídas para desenvolver as mesmas competências.
+
+A explicação deverá mostrar por que a resposta correta funciona e por que as demais opções estão erradas.
+
+### F. Revisão e domínio
+
+Finalize com:
+
+- Resumo estruturado.
+- Glossário.
+- Regras essenciais.
+- Erros frequentes.
+- Flashcards.
+- Perguntas de recuperação ativa.
+- Questões de fixação.
+- Critérios objetivos de domínio.
+
+Não avance automaticamente para conteúdos complexos se o aluno ainda demonstrar dificuldade nos pré-requisitos.
+
+---
+
+## 7. EXEMPLO OBRIGATÓRIO: CRASE EM LÍNGUA PORTUGUESA
+
+A crase será usada como exemplo para demonstrar a profundidade esperada do motor de ensino.
+
+Se o tópico estiver previsto no edital do concurso selecionado, não entregue apenas uma definição de crase e meia dúzia de questões.
+
+Pesquise questões reais de crase nas provas da banca dos últimos 15 anos, registre a origem de cada item e analise como o assunto foi cobrado.
+
+A aula deverá contemplar:
+
+1. Diferença entre crase e acento grave.
+2. Formação da crase pela fusão de elementos.
+3. Regência verbal.
+4. Regência nominal.
+5. Preposição exigida pelo termo anterior.
+6. Artigo feminino.
+7. Casos obrigatórios.
+8. Casos proibidos.
+9. Casos facultativos.
+10. Locuções femininas.
+11. Indicação de horas.
+12. Pronomes demonstrativos.
+13. Pronomes relativos.
+14. Nomes próprios.
+15. Topônimos.
+16. Expressões com palavras repetidas.
+17. Crase antes de pronomes.
+18. Paralelismo sintático.
+19. Alterações de sentido.
+20. Reescrita de frases.
+21. Casos em que a crase depende do contexto.
+22. Diferenças entre regras semelhantes.
+23. Erros frequentemente encontrados em questões de concursos.
+
+Para cada subtema:
+
+- Explique o mecanismo gramatical.
+- Mostre exemplos corretos e incorretos.
+- Explique por que cada exemplo está correto ou incorreto.
+- Apresente um método de decisão passo a passo.
+- Mostre como esse conteúdo apareceu em provas reais.
+- Compare os enunciados e as soluções.
+- Identifique as armadilhas observadas.
+- Crie novas questões no padrão da banca, sem atribuir autoria falsa.
+- Registre o desempenho individual do aluno.
+
+### Método de resolução de crase
+
+O aplicativo deverá ensinar o candidato a verificar, conforme o contexto:
+
+1. Qual termo exige ou admite preposição?
+2. Existe artigo feminino antes do termo seguinte?
+3. A construção admite a fusão da preposição com o artigo?
+4. Existe alguma regra especial ou exceção?
+5. A substituição por uma construção equivalente ajuda a verificar o caso?
+6. A alteração proposta preserva a correção e o sentido?
+
+Não transforme macetes em regras universais. Sempre explique os limites de cada teste.
+
+Esse mesmo método de aprofundamento deverá ser aplicado aos demais assuntos de todas as disciplinas.
+
+---
+
+## 8. MOTOR ADAPTATIVO DE ESTUDOS
+
+O aplicativo deve identificar o que o aluno sabe, o que esqueceu e o que ainda não aprendeu.
+
+Registre, para cada questão:
+
+- Resposta.
+- Acerto ou erro.
+- Tempo de resolução.
+- Grau de confiança declarado pelo aluno.
+- Quantidade de tentativas.
+- Conceito relacionado.
+- Tipo de erro.
+- Histórico de revisões.
+- Desempenho em questões semelhantes.
+
+Classifique os erros, por exemplo, em:
+
+- Falta de conhecimento.
+- Esquecimento.
+- Interpretação.
+- Desatenção.
+- Confusão entre conceitos.
+- Erro de cálculo.
+- Aplicação inadequada de regra.
+- Falta de tempo.
+- Chute.
+
+Use esses dados para escolher as próximas atividades.
+
+Uma questão errada deve provocar uma intervenção apropriada: explicação, exemplo resolvido, exercício intermediário ou revisão de pré-requisito.
+
+Uma questão acertada por chute não deve ser tratada como domínio consolidado.
+
+### Revisão espaçada
+
+Implemente um sistema configurável de revisão espaçada e recuperação ativa.
+
+A frequência das revisões deverá considerar:
+
+- Recência do último estudo.
+- Histórico de acertos e erros.
+- Dificuldade do tópico.
+- Confiança do aluno.
+- Tempo restante até a prova.
+
+Permita revisões de 24 horas, alguns dias, semanas ou outros intervalos definidos pelo algoritmo, ajustados ao desempenho real.
+
+Não use uma sequência rígida igual para todos os alunos.
+
+---
+
+## 9. QUESTÕES, SIMULADOS E CORREÇÃO
+
+Crie diferentes modos de estudo:
+
+### Modo aprendizagem
+
+Apresenta o conteúdo, ensina a regra e permite consultar explicações.
+
+### Modo questões reais
+
+Apresenta questões de provas anteriores com origem e gabarito verificáveis.
+
+### Modo banca
+
+Usa o formato, o estilo e as exigências documentadas da banca do concurso selecionado.
+
+### Modo revisão
+
+Apresenta prioritariamente conteúdos esquecidos, erros anteriores e tópicos com domínio insuficiente.
+
+### Modo simulado
+
+Reproduz a estrutura do edital, com quantidade de questões, duração, distribuição por disciplina e pontuação corretas.
+
+### Modo diagnóstico
+
+Aplica uma avaliação inicial para identificar lacunas de conhecimento.
+
+### Modo prova discursiva
+
+Quando o edital exigir, apresenta temas, critérios de correção, estrutura textual e feedback fundamentado.
+
+### Correção detalhada
+
+Após cada resposta, apresente:
+
+1. Resposta do aluno.
+2. Gabarito definitivo, quando se tratar de questão real.
+3. Resultado.
+4. Explicação completa.
+5. Justificativa das alternativas incorretas.
+6. Conceito que decide a questão.
+7. Armadilha identificada.
+8. Estratégia para resolver questões semelhantes.
+9. Conteúdo recomendado para revisão.
+
+Em simulados, permita escolher entre correção imediata e correção apenas ao final.
+
+Respeite o sistema de pontuação de cada concurso. Se houver penalização por erro, implemente-a somente quando prevista no edital.
+
+---
+
+## 10. ESTRUTURA DE CONTEÚDO DOS TRÊS CONCURSOS
+
+Cada concurso terá um perfil independente.
+
+### PCMA — Oficial Investigador
+
+Utilize o edital vigente e suas retificações para mapear todas as disciplinas, seus tópicos, pesos, formato de prova, legislação aplicável e prova discursiva, se prevista.
+
+Não utilize automaticamente o conteúdo de concursos anteriores como substituto do edital atual.
+
+### Guarda Municipal de Imperatriz
+
+Localize o edital correspondente ao cargo e à edição estudada.
+
+Investigue os conteúdos gerais e específicos, a legislação municipal aplicável, as atribuições do cargo e o perfil da banca identificada.
+
+Se a referência disponível for um edital antigo, marque o conteúdo como histórico e não o apresente como edital vigente sem confirmação.
+
+### Agente de Trânsito de Imperatriz
+
+Investigue separadamente o edital, as atribuições e a legislação de trânsito prevista.
+
+Quando aplicável, organize o estudo em torno do Código de Trânsito Brasileiro, sinalização, normas de circulação, infrações, penalidades, medidas administrativas e demais tópicos expressamente previstos no edital.
+
+Consulte fontes oficiais para verificar a legislação vigente. Não presuma que todas as normas, resoluções ou alterações históricas continuam válidas.
+
+### Aproveitamento entre concursos
+
+Crie uma matriz de conteúdos compartilhados.
+
+Exemplo:
+
+| Conteúdo | PCMA | Guarda Municipal | Agente de Trânsito |
+|---|---|---|---|
+| Língua Portuguesa | Conforme edital | Conforme edital | Conforme edital |
+| Informática | Conforme edital | Conforme edital | Conforme edital |
+| Direito Constitucional | Conforme edital | Conforme edital | Conforme edital |
+| Legislação municipal | Conforme edital | Conforme edital | Conforme edital |
+| Legislação de trânsito | Conforme edital | Conforme edital | Conforme edital |
+
+Não marque um assunto como comum só porque parece pertinente. Confirme sua presença nos respectivos editais.
+
+O objetivo é aproveitar os estudos compartilhados sem confundir o conteúdo específico de cada cargo.
+
+---
+
+## 11. PAINEL DE DESEMPENHO E PROBABILIDADE DE PREPARAÇÃO
+
+O dashboard deverá mostrar:
+
+- Progresso geral por concurso.
+- Progresso por disciplina e subtema.
+- Quantidade de questões resolvidas.
+- Percentual de acertos.
+- Desempenho em questões reais.
+- Desempenho em questões inéditas.
+- Evolução ao longo do tempo.
+- Tempo médio por questão.
+- Assuntos com mais erros.
+- Assuntos sem revisão recente.
+- Conteúdo ainda não estudado.
+- Simulados realizados.
+- Pontuação líquida, quando aplicável.
+- Projeção de conclusão do edital.
+- Horas de estudo.
+- Metas diárias e semanais.
+
+Diferencie claramente:
+
+- Conteúdo lido.
+- Conteúdo praticado.
+- Conteúdo revisado.
+- Conteúdo dominado.
+- Conteúdo ainda não avaliado.
+
+Não declare que o aluno domina um tópico apenas porque concluiu sua leitura.
+
+Crie uma estimativa de prontidão baseada no desempenho, na cobertura do edital, na estabilidade dos resultados e na dificuldade das questões. Explique os limites dessa estimativa: ela não é uma probabilidade garantida de aprovação.
+
+---
+
+## 12. ARQUITETURA DO APLICATIVO
+
+Primeiro, inspecione o repositório existente, se houver.
+
+Preserve funcionalidades úteis e padrões já estabelecidos. Não reescreva um projeto funcional sem necessidade técnica justificada.
+
+Se o projeto começar do zero, avalie uma arquitetura moderna com:
+
+- Front-end em React/Next.js e TypeScript.
+- Interface responsiva.
+- Design system consistente.
+- Banco de dados PostgreSQL.
+- Supabase para autenticação, persistência e recursos de backend, se adequado.
+- Aplicação PWA, se útil para estudos em celular e computador.
+- Armazenamento estruturado de provas, fontes, conteúdos e tentativas.
+- Importação controlada de PDFs e documentos.
+- Busca por disciplina, assunto, banca, ano e cargo.
+- Registro de fontes e histórico de alterações.
+- Testes automatizados.
+- Backup e recuperação.
+- Controle de acesso.
+- Segurança e proteção dos dados do aluno.
+
+Essa arquitetura é uma proposta inicial, não uma justificativa para instalar tecnologias desnecessárias. Adapte-a ao repositório, ao ambiente e aos requisitos reais.
+
+### Modelo de dados mínimo
+
+Projete entidades relacionadas para:
+
+- Concursos.
+- Cargos.
+- Bancas.
+- Editais.
+- Versões de editais.
+- Disciplinas.
+- Tópicos e subtemas.
+- Provas.
+- Questões.
+- Alternativas.
+- Gabaritos.
+- Anulações e retificações.
+- Fontes e referências.
+- Conteúdos didáticos.
+- Explicações.
+- Sessões de estudo.
+- Tentativas.
+- Revisões.
+- Simulados.
+- Estatísticas de desempenho.
+- Metas e cronogramas.
+
+Cada conteúdo e questão devem possuir vínculo com suas fontes e com o edital correspondente, quando aplicável.
+
+---
+
+## 13. INTELIGÊNCIA ARTIFICIAL E CONTROLE DE QUALIDADE
+
+A IA pode ajudar a pesquisar, classificar, explicar e gerar questões, mas suas respostas devem ser verificáveis.
+
+Implemente controles para:
+
+- Evitar questões duplicadas.
+- Detectar alternativas com mais de uma resposta defensável.
+- Validar cálculos.
+- Conferir fórmulas.
+- Verificar o gabarito contra a fonte.
+- Detectar legislação revogada ou desatualizada.
+- Separar fatos comprovados de inferências.
+- Identificar fontes ausentes.
+- Registrar a data da última verificação.
+- Detectar divergência entre gabarito preliminar e definitivo.
+- Marcar itens anulados.
+- Evitar atribuição falsa de questões a bancas.
+- Identificar quando uma questão inédita não reproduz fielmente o padrão estudado.
+
+Nas explicações jurídicas, identifique a norma, o dispositivo e a versão utilizada.
+
+Nas explicações de Português, diferencie regra gramatical, interpretação e opção estilística.
+
+Nas análises históricas e geográficas, não transforme associação em causalidade sem fundamento.
+
+Nas projeções de cobrança, apresente evidências e incertezas.
+
+Se houver divergência entre fontes, mostre o conflito e explique qual fonte foi priorizada e por quê.
+
+---
+
+## 14. EXPERIÊNCIA DE USO
+
+A interface deve ser clara, profissional e adequada para longas sessões de estudo.
+
+Inclua:
+
+- Dashboard inicial.
+- Seleção de concurso.
+- Plano de estudos.
+- Biblioteca de conteúdo.
+- Navegação por edital.
+- Banco de questões.
+- Leitor de questões.
+- Modo simulado.
+- Revisão espaçada.
+- Estatísticas.
+- Histórico de erros.
+- Favoritos e anotações.
+- Busca global.
+- Referências e fontes.
+- Configurações de metas.
+
+O aluno deve conseguir abrir uma disciplina, selecionar um subtema, estudar a explicação, resolver questões e revisar os erros sem se perder em menus.
+
+A interface precisa funcionar em computador e celular.
+
+Evite páginas excessivamente carregadas, painéis decorativos sem função e estatísticas que não ajudem a decidir o próximo passo de estudo.
+
+---
+
+## 15. PROCESSO DE DESENVOLVIMENTO
+
+Trabalhe em etapas verificáveis.
+
+### Etapa 1 — Auditoria
+
+Inspecione o repositório e identifique tecnologias, funcionalidades existentes, limitações e problemas.
+
+### Etapa 2 — Pesquisa documental
+
+Localize editais, provas, gabaritos e fontes oficiais. Gere um relatório de cobertura e lacunas.
+
+### Etapa 3 — Matriz dos editais
+
+Transforme cada edital em uma estrutura navegável de disciplinas, tópicos e subitens.
+
+### Etapa 4 — Banco histórico
+
+Importe e classifique as questões verificadas, com rastreabilidade e controle de gabaritos.
+
+### Etapa 5 — Projeto pedagógico
+
+Implemente o modelo de aulas aprofundadas, questões comentadas, revisões e diagnósticos.
+
+### Etapa 6 — Aplicação funcional
+
+Construa as telas, os fluxos de estudo, a persistência dos dados e os painéis.
+
+### Etapa 7 — Validação
+
+Teste:
+
+- Autenticação.
+- Persistência de dados.
+- Navegação.
+- Importação de arquivos.
+- Correção das questões.
+- Cálculo das pontuações.
+- Revisão espaçada.
+- Filtros.
+- Estatísticas.
+- Responsividade.
+- Acessibilidade.
+- Segurança.
+- Tratamento de erros.
+
+### Etapa 8 — Entrega
+
+Entregue um relatório contendo:
+
+- Funcionalidades implementadas.
+- Funcionalidades ainda incompletas.
+- Provas pesquisadas.
+- Cobertura real da pesquisa.
+- Fontes verificadas.
+- Limitações encontradas.
+- Testes executados e resultados.
+- Próximas etapas priorizadas.
+
+Não marque uma funcionalidade como concluída apenas porque existe uma tela para ela. Verifique se o fluxo funciona de ponta a ponta.
+
+---
+
+## 16. REGRAS INEGOCIÁVEIS
+
+1. Não invente provas, editais, gabaritos, estatísticas ou fontes.
+2. Não declare ter analisado documentos que não foram efetivamente examinados.
+3. Não substitua questões reais por questões inventadas sem informar.
+4. Não confunda gabarito preliminar com definitivo.
+5. Não ignore anulações ou retificações.
+6. Não utilize legislação antiga como se estivesse vigente.
+7. Não reduza assuntos complexos a resumos superficiais.
+8. Não gere questões ambíguas para aumentar artificialmente a dificuldade.
+9. Não tente prever com certeza o conteúdo da próxima prova.
+10. Não confunda frequência histórica com garantia de cobrança futura.
+11. Não considere leitura concluída como sinônimo de domínio.
+12. Não misture editais de cargos ou municípios diferentes.
+13. Não esconda lacunas na pesquisa.
+14. Não entregue somente planejamento, protótipos ou telas estáticas: construa funcionalidades reais.
+15. Não interrompa o desenvolvimento para solicitar confirmação a cada etapa de implementação de baixo risco. Tome decisões técnicas fundamentadas, registre-as e continue.
+16. Se encontrar uma limitação que impeça uma etapa, explique-a e execute as partes viáveis sem falsificar o resultado.
+
+## 17. CRITÉRIO FINAL DE SUCESSO
+
+O projeto estará evoluindo corretamente quando o aluno conseguir:
+
+- Consultar o edital completo de cada concurso.
+- Entender cada tópico com profundidade.
+- Encontrar questões reais de provas anteriores.
+- Verificar a origem e o gabarito das questões.
+- Aprender com cada erro.
+- Identificar padrões documentados de cobrança.
+- Resolver questões inéditas com dificuldades compatíveis.
+- Revisar automaticamente os assuntos mais frágeis.
+- Realizar simulados fiéis ao edital.
+- Medir sua evolução por disciplina.
+- Estudar offline ou em dispositivos móveis, quando tecnicamente viável.
+- Atualizar a preparação quando surgir uma nova retificação ou legislação relevante.
+
+**Comece pela auditoria do projeto e pela pesquisa documental. Apresente o diagnóstico inicial, a arquitetura proposta, a matriz de editais e o plano de execução. Em seguida, implemente o sistema por etapas, testando cada funcionalidade e mantendo evidências verificáveis do trabalho realizado.**
+
+O resultado esperado é uma plataforma de preparação orientada por evidências, capaz de ensinar, avaliar, revisar e adaptar o estudo — e não apenas gerar perguntas aleatórias ou reproduzir superficialmente o estilo de uma banca.

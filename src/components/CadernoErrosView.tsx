@@ -1,0 +1,533 @@
+import React, { useState, useMemo } from 'react';
+import { useApp } from '../context/AppContext';
+import { Questao } from '../types';
+import {
+  calcularCausaMaisFrequente,
+  contarAnotacoesPreenchidas,
+  obterRotuloTipoErro,
+} from '../utils/studyAnalytics';
+import {
+  Printer,
+  CheckCircle,
+  XCircle,
+  RotateCcw,
+  Save,
+  Search,
+  Lightbulb,
+  Info,
+} from 'lucide-react';
+
+export const CadernoErrosView: React.FC = () => {
+  const {
+    tentativas,
+    todasQuestoes,
+    estatisticas,
+    registrarTentativa,
+    anotacoesQuestoes,
+    salvarAnotacaoQuestao,
+    concursoAtivo,
+  } = useApp();
+
+  const [filtroCausa, setFiltroCausa] = useState<string>('TODAS');
+  const [filtroDisciplina, setFiltroDisciplina] = useState<string>('TODAS');
+  const [termoBusca, setTermoBusca] = useState<string>('');
+  const [questaoRefazendoId, setQuestaoRefazendoId] = useState<string | null>(null);
+  const [respostaRefazer, setRespostaRefazer] = useState<string>('');
+  const [feedbackRefazer, setFeedbackRefazer] = useState<{ acertou: boolean; explicacao: string } | null>(null);
+  const [anotacoesLocais, setAnotacoesLocais] = useState<Record<string, string>>(anotacoesQuestoes || {});
+  const [notaSalvaId, setNotaSalvaId] = useState<string | null>(null);
+
+  // Identifica questões erradas ou respondidas por chute
+  const { idsErros, modoExemplo } = useMemo(() => {
+    const mapaTentativasRecentes: Record<string, { acertou: boolean; tipoErro?: string }> = {};
+    tentativas.forEach((t) => {
+      // Guarda o status mais recente da questão
+      if (!mapaTentativasRecentes[t.questaoId]) {
+        mapaTentativasRecentes[t.questaoId] = { acertou: t.acertou, tipoErro: t.tipoErro };
+      }
+    });
+
+    const ids = Object.entries(mapaTentativasRecentes)
+      .filter(([, info]) => !info.acertou || info.tipoErro === 'CHUTE')
+      .map(([id]) => id);
+
+    // Se o usuário ainda não tiver errado nenhuma (zero state), fornece 2 questões desafiadoras de exemplo
+    if (ids.length === 0) {
+      return {
+        idsErros: ['cebraspe-pcma-procpenal-01', 'cebraspe-pcma-penal-01'],
+        modoExemplo: true,
+      };
+    }
+    return { idsErros: ids, modoExemplo: false };
+  }, [tentativas]);
+
+  // Lista de objetos Questao presentes no caderno de erros (inclui recortes)
+  const questoesNoCaderno: Questao[] = useMemo(() => {
+    return todasQuestoes.filter((q) => idsErros.includes(q.id));
+  }, [idsErros, todasQuestoes]);
+
+  const causaMaisFrequente = useMemo(
+    () => calcularCausaMaisFrequente(estatisticas.distribuicaoErros),
+    [estatisticas.distribuicaoErros]
+  );
+
+  const totalAnotacoesPreenchidas = useMemo(
+    () => contarAnotacoesPreenchidas(anotacoesQuestoes),
+    [anotacoesQuestoes]
+  );
+
+  // Disciplinas disponíveis para filtro
+  const disciplinasDisponiveis = useMemo(() => {
+    const setDisc = new Set(questoesNoCaderno.map((q) => q.disciplinaNome));
+    return Array.from(setDisc);
+  }, [questoesNoCaderno]);
+
+  // Filtragem combinada
+  const questoesFiltradas = useMemo(() => {
+    return questoesNoCaderno.filter((q) => {
+      if (filtroDisciplina !== 'TODAS' && q.disciplinaNome !== filtroDisciplina) {
+        return false;
+      }
+
+      if (filtroCausa !== 'TODAS') {
+        const tentativa = tentativas.find((t) => t.questaoId === q.id);
+        const causa = tentativa?.tipoErro || 'FALTA_CONHECIMENTO';
+        if (causa !== filtroCausa) return false;
+      }
+
+      if (termoBusca.trim() !== '') {
+        const termo = termoBusca.toLowerCase();
+        const textoBusca = `${q.enunciado} ${q.disciplinaNome} ${q.topicoNome} ${q.conceitoChave}`.toLowerCase();
+        if (!textoBusca.includes(termo)) return false;
+      }
+
+      return true;
+    });
+  }, [questoesNoCaderno, filtroDisciplina, filtroCausa, termoBusca, tentativas]);
+
+  const handleSalvarAnotacao = (questaoId: string) => {
+    const texto = anotacoesLocais[questaoId] ?? (anotacoesQuestoes[questaoId] || '');
+    salvarAnotacaoQuestao(questaoId, texto);
+    setNotaSalvaId(questaoId);
+    setTimeout(() => {
+      setNotaSalvaId((atual) => (atual === questaoId ? null : atual));
+    }, 2500);
+  };
+
+  const handleIniciarRefazer = (questao: Questao) => {
+    setQuestaoRefazendoId(questao.id);
+    setRespostaRefazer('');
+    setFeedbackRefazer(null);
+  };
+
+  const handleConfirmarRefazer = (questao: Questao) => {
+    if (!respostaRefazer) return;
+    const acertou = respostaRefazer.toUpperCase() === questao.gabaritoOficial.toUpperCase();
+    registrarTentativa(questao, respostaRefazer, 45, 'ALTA');
+    setFeedbackRefazer({
+      acertou,
+      explicacao: questao.explicacao,
+    });
+  };
+
+  const handleImprimirCaderno = () => {
+    window.print();
+  };
+
+  return (
+    <div className="space-y-6">
+      {/* Cabeçalho */}
+      <div className="border-b border-slate-200 pb-4 flex flex-wrap items-center justify-between gap-4 print:hidden">
+        <div>
+          <div className="flex items-center gap-2 text-xs text-slate-500 mb-1">
+            <span>Revisão Ativa & Superação de Falhas</span>
+            <span aria-hidden="true">·</span>
+            <span>{concursoAtivo.sigla}</span>
+            <span aria-hidden="true">·</span>
+            <span>Banca {concursoAtivo.banca}</span>
+          </div>
+          <h1 className="text-2xl font-bold tracking-tight text-slate-900">
+            Caderno de Erros Inteligente
+          </h1>
+        </div>
+
+        <div className="flex items-center gap-2">
+          <button
+            onClick={handleImprimirCaderno}
+            className="px-3.5 py-2 text-xs font-semibold text-slate-800 bg-white hover:bg-slate-50 border border-slate-300 rounded-lg shadow-xs transition-colors inline-flex items-center gap-1.5 cursor-pointer"
+            title="Exportar versão para impressão e anotações manuais"
+          >
+            <Printer className="w-3.5 h-3.5 text-slate-600" />
+            <span>Imprimir / Exportar PDF</span>
+          </button>
+        </div>
+      </div>
+
+      {/* Visão de Impressão (Exibida somente ao imprimir) */}
+      <div className="hidden print:block space-y-4 mb-6">
+        <div className="border-b-2 border-slate-900 pb-2">
+          <h1 className="text-xl font-bold">Caderno Oficial de Erros para Revisão Pessoal</h1>
+          <p className="text-xs text-slate-600">
+            Concurso: {concursoAtivo.nome} ({concursoAtivo.cargo}) · Banca: {concursoAtivo.banca}
+          </p>
+        </div>
+      </div>
+
+      {/* Painel de Métricas e Diagnóstico de Causas */}
+      <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 print:hidden">
+        <div className="bg-white p-4 rounded-xl border border-slate-200 shadow-xs text-center">
+          <span className="text-xs text-slate-400 block mb-1">Questões no Caderno</span>
+          <span className="text-2xl font-bold text-rose-700 font-mono tabular-nums">
+            {modoExemplo ? 0 : questoesNoCaderno.length}
+          </span>
+          <span className="text-slate-500 block text-[11px] mt-0.5">
+            {modoExemplo ? '2 exemplos para treino' : 'pontos de atenção'}
+          </span>
+        </div>
+
+        <div className="bg-white p-4 rounded-xl border border-slate-200 shadow-xs text-center">
+          <span className="text-xs text-slate-400 block mb-1">Anotações Registradas</span>
+          <span className="text-2xl font-bold text-indigo-700 font-mono tabular-nums">
+            {totalAnotacoesPreenchidas}
+          </span>
+          <span className="text-slate-500 block text-[11px] mt-0.5">lições documentadas</span>
+        </div>
+
+        <div className="bg-white p-4 rounded-xl border border-slate-200 shadow-xs text-center">
+          <span className="text-xs text-slate-400 block mb-1">Causa Mais Frequente</span>
+          <span
+            className="text-xs font-bold text-slate-900 block truncate mt-1"
+            title={causaMaisFrequente?.rotulo || 'Nenhum erro registrado ainda'}
+          >
+            {causaMaisFrequente ? causaMaisFrequente.rotulo : 'Sem erros registrados'}
+          </span>
+          <span className="text-slate-500 block text-[11px] mt-0.5">
+            {causaMaisFrequente
+              ? `${causaMaisFrequente.quantidade} ${causaMaisFrequente.quantidade === 1 ? 'ocorrência' : 'ocorrências'}`
+              : 'diagnóstico cognitivo'}
+          </span>
+        </div>
+
+        <div className="bg-white p-4 rounded-xl border border-slate-200 shadow-xs text-center">
+          <span className="text-xs text-slate-400 block mb-1">Estratégia Recomendada</span>
+          <span className="text-xs font-bold text-emerald-700 block mt-1">
+            Refazer Questões
+          </span>
+          <span className="text-slate-500 block text-[11px] mt-0.5">eliminar reincidência</span>
+        </div>
+      </div>
+
+      {modoExemplo && (
+        <div className="bg-slate-50 border border-slate-200 rounded-xl p-3.5 text-xs text-slate-700 flex items-start gap-2.5 print:hidden">
+          <Info className="w-4 h-4 text-slate-500 shrink-0 mt-0.5" />
+          <p>
+            Você ainda não possui erros ou chutes registrados nas suas tentativas. Abaixo exibimos{' '}
+            <strong className="text-slate-900">2 questões de alta complexidade como exemplo</strong> para você testar o modo Refazer e as anotações pessoais.
+          </p>
+        </div>
+      )}
+
+      {/* Barra de Filtros e Busca */}
+      <div className="bg-white border border-slate-200 rounded-xl p-4 shadow-xs space-y-3 print:hidden">
+        <div className="flex flex-wrap items-center justify-between gap-3 text-xs">
+          {/* Campo de Busca */}
+          <div className="relative flex-1 min-w-[200px]">
+            <Search className="w-3.5 h-3.5 absolute left-3 top-2.5 text-slate-400" />
+            <input
+              type="text"
+              value={termoBusca}
+              onChange={(e) => setTermoBusca(e.target.value)}
+              placeholder="Buscar por termo, pegadinha ou disciplina..."
+              className="w-full pl-9 pr-3 py-1.5 text-xs rounded-lg border border-slate-300 focus:outline-none focus:ring-1 focus:ring-slate-900"
+            />
+          </div>
+
+          {/* Filtro por Disciplina */}
+          <div className="flex items-center gap-1.5">
+            <span className="text-slate-500 text-[11px] font-semibold">Matéria:</span>
+            <select
+              value={filtroDisciplina}
+              onChange={(e) => setFiltroDisciplina(e.target.value)}
+              className="px-2.5 py-1.5 text-xs rounded-lg border border-slate-300 bg-white text-slate-800"
+            >
+              <option value="TODAS">Todas as Matérias</option>
+              {disciplinasDisponiveis.map((disc) => (
+                <option key={disc} value={disc}>
+                  {disc}
+                </option>
+              ))}
+            </select>
+          </div>
+
+          {/* Filtro por Causa de Erro */}
+          <div className="flex items-center gap-1.5">
+            <span className="text-slate-500 text-[11px] font-semibold">Causa:</span>
+            <select
+              value={filtroCausa}
+              onChange={(e) => setFiltroCausa(e.target.value)}
+              className="px-2.5 py-1.5 text-xs rounded-lg border border-slate-300 bg-white text-slate-800"
+            >
+              <option value="TODAS">Todas as Causas</option>
+              <option value="FALTA_CONHECIMENTO">Falta de Conhecimento</option>
+              <option value="INTERPRETACAO">Interpretação de Texto</option>
+              <option value="DESATENCAO">Desatenção à Pegadinha</option>
+              <option value="CONFUSAO_CONCEITUAL">Confusão Conceitual</option>
+              <option value="CHUTE">Chute / Insegurança</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      {/* Lista de Questões do Caderno de Erros */}
+      <div className="space-y-4">
+        {questoesFiltradas.length === 0 ? (
+          <div className="bg-white border border-slate-200 rounded-xl p-8 text-center space-y-3">
+            <CheckCircle className="w-10 h-10 text-emerald-600 mx-auto" />
+            <h3 className="text-base font-bold text-slate-900">
+              Nenhuma questão pendente neste filtro!
+            </h3>
+            <p className="text-xs text-slate-500 max-w-sm mx-auto">
+              Parabéns! Você resolveu ou superou os erros cadastrados com os filtros atuais.
+            </p>
+          </div>
+        ) : (
+          questoesFiltradas.map((questao, idx) => {
+            const anotacao = anotacoesLocais[questao.id] ?? (anotacoesQuestoes[questao.id] || '');
+            const tentativaRecente = tentativas.find((t) => t.questaoId === questao.id);
+            const estaRefazendo = questaoRefazendoId === questao.id;
+
+            return (
+              <div
+                key={questao.id}
+                className="bg-white border border-slate-200 rounded-xl p-5 shadow-xs space-y-4 print:border-b print:border-slate-300 print:shadow-none print:break-inside-avoid"
+              >
+                {/* Linha Superior: Metadados */}
+                <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-100 text-xs">
+                  <div className="flex items-center gap-2">
+                    <span className="font-bold text-rose-700 font-mono">
+                      #{idx + 1}
+                    </span>
+                    <span aria-hidden="true">·</span>
+                    <span className="font-semibold text-slate-900">{questao.disciplinaNome}</span>
+                    <span aria-hidden="true">·</span>
+                    <span className="text-slate-500">{questao.topicoNome}</span>
+                  </div>
+
+                  <div className="flex items-center gap-2">
+                    <span className="font-mono text-xs text-slate-600 bg-slate-100 px-2 py-0.5 rounded">
+                      {questao.banca} · {questao.ano}
+                    </span>
+
+                    {tentativaRecente && (
+                      <span className="text-[11px] font-medium text-amber-800 bg-amber-50 px-2 py-0.5 rounded border border-amber-200">
+                        {tentativaRecente.tipoErro === 'CHUTE'
+                          ? 'Acerto por Chute'
+                          : `Erro: ${obterRotuloTipoErro(tentativaRecente.tipoErro)}`}
+                      </span>
+                    )}
+                  </div>
+                </div>
+
+                {/* Texto Base se houver */}
+                {questao.textoBase && (
+                  <div className="bg-slate-50 p-3.5 rounded-lg border border-slate-200 text-xs text-slate-700 leading-relaxed font-serif">
+                    {questao.textoBase}
+                  </div>
+                )}
+
+                {/* Enunciado Oficial */}
+                <div className="text-xs text-slate-900 leading-relaxed font-medium whitespace-pre-line">
+                  {questao.enunciado}
+                </div>
+
+                {/* Alternativas de Resposta */}
+                <div className="space-y-1.5 text-xs">
+                  {questao.alternativas?.map((alt) => {
+                    const ehCorreta = alt.letra.toUpperCase() === questao.gabaritoOficial.toUpperCase();
+                    const selecionadaRefazer = estaRefazendo && respostaRefazer === alt.letra;
+
+                    let estiloAlt = 'p-2.5 rounded-lg border border-slate-200 bg-slate-50/50 text-slate-700';
+                    if (ehCorreta && !estaRefazendo) {
+                      estiloAlt = 'p-2.5 rounded-lg border border-emerald-300 bg-emerald-50/70 text-emerald-950 font-medium';
+                    }
+                    if (selecionadaRefazer) {
+                      estiloAlt = 'p-2.5 rounded-lg border border-slate-900 bg-slate-100 ring-1 ring-slate-900 font-medium text-slate-900';
+                    }
+
+                    const conteudoAlternativa = (
+                      <>
+                        <span
+                          className={`w-5 h-5 rounded flex items-center justify-center font-bold text-xs shrink-0 font-mono ${
+                            ehCorreta && !estaRefazendo
+                              ? 'bg-emerald-600 text-white'
+                              : selecionadaRefazer
+                              ? 'bg-slate-900 text-white'
+                              : 'bg-slate-200 text-slate-700'
+                          }`}
+                        >
+                          {alt.letra}
+                        </span>
+                        <span className="leading-relaxed flex-1 text-left">{alt.texto}</span>
+                      </>
+                    );
+
+                    if (estaRefazendo) {
+                      return (
+                        <button
+                          key={alt.letra}
+                          type="button"
+                          onClick={() => setRespostaRefazer(alt.letra)}
+                          aria-pressed={selecionadaRefazer}
+                          className={`w-full flex items-start gap-2.5 transition-colors cursor-pointer hover:border-slate-400 ${estiloAlt}`}
+                        >
+                          {conteudoAlternativa}
+                        </button>
+                      );
+                    }
+
+                    return (
+                      <div
+                        key={alt.letra}
+                        className={`flex items-start gap-2.5 transition-colors ${estiloAlt}`}
+                      >
+                        {conteudoAlternativa}
+                      </div>
+                    );
+                  })}
+                </div>
+
+                {/* Painel do Modo Refazer */}
+                {estaRefazendo ? (
+                  <div className="p-4 bg-slate-50 border border-slate-300 rounded-xl space-y-3 print:hidden">
+                    <div className="flex items-center justify-between text-xs">
+                      <span className="font-bold text-slate-900 flex items-center gap-1.5">
+                        <RotateCcw className="w-3.5 h-3.5 text-slate-700" />
+                        Refazendo Questão
+                      </span>
+                      <button
+                        onClick={() => setQuestaoRefazendoId(null)}
+                        className="text-[11px] text-slate-500 hover:text-slate-800"
+                      >
+                        Cancelar
+                      </button>
+                    </div>
+
+                    {!feedbackRefazer ? (
+                      <div className="flex items-center justify-between pt-1">
+                        <span className="text-[11px] text-slate-500">
+                          Selecione sua resposta acima e clique para validar:
+                        </span>
+                        <button
+                          disabled={!respostaRefazer}
+                          onClick={() => handleConfirmarRefazer(questao)}
+                          className="px-3.5 py-1.5 text-xs font-bold text-white bg-slate-900 hover:bg-slate-800 disabled:opacity-40 rounded-lg transition-colors cursor-pointer"
+                        >
+                          Confirmar Resposta
+                        </button>
+                      </div>
+                    ) : (
+                      <div className="space-y-2 text-xs pt-1">
+                        <div
+                          className={`p-3 rounded-lg flex items-center gap-2 font-bold ${
+                            feedbackRefazer.acertou
+                              ? 'bg-emerald-100 text-emerald-900 border border-emerald-300'
+                              : 'bg-rose-100 text-rose-900 border border-rose-300'
+                          }`}
+                        >
+                          {feedbackRefazer.acertou ? (
+                            <>
+                              <CheckCircle className="w-4 h-4 text-emerald-700" />
+                              <span>Resposta Correta! Você superou este erro.</span>
+                            </>
+                          ) : (
+                            <>
+                              <XCircle className="w-4 h-4 text-rose-700" />
+                              <span>Ainda incorreta. O gabarito é opção {questao.gabaritoOficial}.</span>
+                            </>
+                          )}
+                        </div>
+
+                        <button
+                          onClick={() => setQuestaoRefazendoId(null)}
+                          className="px-3 py-1 text-xs font-semibold text-slate-700 bg-white border border-slate-300 rounded-md hover:bg-slate-100"
+                        >
+                          Concluir Refazer
+                        </button>
+                      </div>
+                    )}
+                  </div>
+                ) : (
+                  <div className="flex items-center justify-end print:hidden">
+                    <button
+                      onClick={() => handleIniciarRefazer(questao)}
+                      className="px-3 py-1.5 text-xs font-semibold text-slate-700 hover:text-slate-900 bg-slate-100 hover:bg-slate-200 rounded-lg transition-colors inline-flex items-center gap-1.5 cursor-pointer"
+                    >
+                      <RotateCcw className="w-3.5 h-3.5" /> Refazer Esta Questão
+                    </button>
+                  </div>
+                )}
+
+                {/* Explicação Oficial & Pegadinha da Banca */}
+                <div className="bg-slate-50 p-4 rounded-xl border border-slate-200 text-xs text-slate-700 space-y-2">
+                  <div>
+                    <strong className="text-slate-900 block mb-0.5">
+                      Fundamento Oficial da Banca:
+                    </strong>
+                    <p className="leading-relaxed text-slate-600 whitespace-pre-line">
+                      {questao.explicacao}
+                    </p>
+                  </div>
+
+                  {questao.armadilhaIdentificada && (
+                    <div className="bg-amber-50 p-3 rounded-lg border border-amber-200 text-amber-900 text-[11px] space-y-0.5">
+                      <strong className="block font-semibold">Pegadinha Mapeada:</strong>
+                      <p>{questao.armadilhaIdentificada}</p>
+                    </div>
+                  )}
+                </div>
+
+                {/* Minha Anotação de Aprendizado (Salva em localStorage) */}
+                <div className="bg-indigo-50/50 p-4 rounded-xl border border-indigo-200/70 space-y-2 print:border-slate-300 print:bg-white">
+                  <div className="flex items-center justify-between text-xs text-indigo-900">
+                    <span className="font-semibold flex items-center gap-1.5">
+                      <Lightbulb className="w-3.5 h-3.5 text-amber-600" />
+                      Minha Nota de Aprendizado Pessoal:
+                    </span>
+                    <span className="text-[11px] text-slate-400 print:hidden">
+                      Salvo automaticamente no seu dispositivo
+                    </span>
+                  </div>
+
+                  <textarea
+                    rows={2}
+                    value={anotacao}
+                    onChange={(e) => {
+                      const novo = e.target.value;
+                      setAnotacoesLocais((prev) => ({ ...prev, [questao.id]: novo }));
+                    }}
+                    onBlur={() => handleSalvarAnotacao(questao.id)}
+                    placeholder="Escreva aqui o porquê de ter errado e a regra mnemônica para não esquecer mais..."
+                    className="w-full p-2.5 text-xs rounded-lg border border-indigo-200 focus:outline-none focus:ring-1 focus:ring-indigo-600 bg-white leading-relaxed print:border-b print:border-slate-300"
+                  />
+
+                  <div className="flex items-center justify-between gap-2 print:hidden">
+                    <span className="text-[11px] font-medium text-emerald-700" role="status">
+                      {notaSalvaId === questao.id ? 'Nota salva no dispositivo.' : ''}
+                    </span>
+                    <button
+                      type="button"
+                      onClick={() => handleSalvarAnotacao(questao.id)}
+                      className="px-2.5 py-1 text-[11px] font-semibold text-indigo-800 bg-indigo-100 hover:bg-indigo-200 rounded-md transition-colors inline-flex items-center gap-1 cursor-pointer"
+                    >
+                      <Save className="w-3 h-3" /> Salvar Nota
+                    </button>
+                  </div>
+                </div>
+              </div>
+            );
+          })
+        )}
+      </div>
+    </div>
+  );
+};

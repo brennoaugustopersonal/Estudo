@@ -1,0 +1,834 @@
+import React, { useState, useEffect, useMemo } from 'react';
+import { useApp } from '../context/AppContext';
+import { CASOS_DISCURSIVOS, ProvaDiscursivaCaso } from '../data/discursivas';
+import { avaliarDiscursivaOffline } from '../utils/discursivaEvaluator';
+import {
+  AvaliacaoDiscursivaIA,
+  AvaliacaoDiscursivaOffline,
+  RegistroDiscursivaSalva,
+} from '../types/autonomy';
+import {
+  PenTool,
+  CheckCircle,
+  Eye,
+  Clock,
+  RotateCcw,
+  Play,
+  Pause,
+  Sparkles,
+  BookOpen,
+  AlertTriangle,
+  Check,
+  FileCheck2,
+  History,
+  Trash2,
+  Loader2,
+} from 'lucide-react';
+
+export const DiscursivaView: React.FC = () => {
+  const {
+    concursoAtivo,
+    adicionarXP,
+    historicoDiscursivas,
+    salvarDiscursiva,
+    removerDiscursiva,
+  } = useApp();
+
+  const [mostrarTodasCarreiras, setMostrarTodasCarreiras] = useState(false);
+
+  const casosDisponiveis = useMemo(() => {
+    if (mostrarTodasCarreiras) return CASOS_DISCURSIVOS;
+    const daCarreira = CASOS_DISCURSIVOS.filter((c) => c.concursoId === concursoAtivo.id);
+    if (daCarreira.length > 0) return daCarreira;
+    return CASOS_DISCURSIVOS;
+  }, [concursoAtivo.id, mostrarTodasCarreiras]);
+
+  const [casoIndex, setCasoIndex] = useState(0);
+  const casoAtual: ProvaDiscursivaCaso = casosDisponiveis[casoIndex] || CASOS_DISCURSIVOS[0];
+
+  const [textoRedacao, setTextoRedacao] = useState('');
+  const [espelhoAberto, setEspelhoAberto] = useState(false);
+
+  // Cronômetro da Prova Discursiva (60 min)
+  const [tempoRestanteSegundos, setTempoRestanteSegundos] = useState(3600);
+  const [timerAtivo, setTimerAtivo] = useState(false);
+
+  // Notas atribuídas por critério (índice -> nota)
+  const [notasCriterios, setNotasCriterios] = useState<Record<number, number>>({});
+  const [casoFinalizado, setCasoFinalizado] = useState(false);
+
+  // Diagnóstico do Corretor Ativo (Camada 1 Offline + Camada 2 IA Opcional)
+  const [avaliacaoOffline, setAvaliacaoOffline] = useState<AvaliacaoDiscursivaOffline | null>(null);
+  const [avaliacaoIA, setAvaliacaoIA] = useState<AvaliacaoDiscursivaIA | null>(null);
+  const [carregandoIA, setCarregandoIA] = useState(false);
+  const [erroIA, setErroIA] = useState<string | null>(null);
+  const [registroSalvoId, setRegistroSalvoId] = useState<string | null>(null);
+
+  // Reseta índice ao trocar carreira ou filtro
+  useEffect(() => {
+    setCasoIndex(0);
+  }, [concursoAtivo.id, mostrarTodasCarreiras]);
+
+  // Reseta rascunho ao trocar de caso
+  useEffect(() => {
+    setTextoRedacao('');
+    setEspelhoAberto(false);
+    setNotasCriterios({});
+    setCasoFinalizado(false);
+    setAvaliacaoOffline(null);
+    setAvaliacaoIA(null);
+    setErroIA(null);
+    setRegistroSalvoId(null);
+    setTempoRestanteSegundos(3600);
+    setTimerAtivo(false);
+  }, [casoAtual.id]);
+
+  // Timer loop
+  useEffect(() => {
+    if (!timerAtivo) return;
+    const interval = setInterval(() => {
+      setTempoRestanteSegundos((prev) => {
+        if (prev <= 1) {
+          clearInterval(interval);
+          setTimerAtivo(false);
+          return 0;
+        }
+        return prev - 1;
+      });
+    }, 1000);
+    return () => clearInterval(interval);
+  }, [timerAtivo]);
+
+  const contagemPalavras =
+    textoRedacao.trim() === '' ? 0 : textoRedacao.trim().split(/\s+/).length;
+  const contagemLinhasEstimada = contagemPalavras === 0 ? 0 : Math.max(1, Math.round(contagemPalavras / 9));
+  const contagemParagrafos = textoRedacao.trim()
+    ? textoRedacao
+        .trim()
+        .split(/\n+/)
+        .filter((p) => p.trim().length > 0).length
+    : 0;
+
+  const pesoTotalMaximo = casoAtual.criteriosAvaliacao.reduce(
+    (acc, crit) => acc + crit.pesoMaximo,
+    0
+  );
+
+  const notaTotalObtida =
+    Math.round(
+      casoAtual.criteriosAvaliacao.reduce((acc, _, idx) => acc + (notasCriterios[idx] || 0), 0) * 10
+    ) / 10;
+
+  const notaMinimaAprovacao = Math.round(pesoTotalMaximo * 0.5 * 10) / 10;
+  const aprovadoDiscursiva = notaTotalObtida >= notaMinimaAprovacao;
+
+  const handleAtribuirNota = (idx: number, valor: number) => {
+    setNotasCriterios((prev) => ({
+      ...prev,
+      [idx]: valor,
+    }));
+  };
+
+  // Camada 1: Correção Determinística 100% Offline
+  const handleCorrigirOffline = () => {
+    if (!textoRedacao.trim()) return;
+    const resultado = avaliarDiscursivaOffline(textoRedacao, casoAtual);
+    setAvaliacaoOffline(resultado);
+    setErroIA(null);
+
+    // Preenche automaticamente os critérios com a sugestão objetiva do motor (editáveis pelo aluno)
+    const mapaSugerido: Record<number, number> = {};
+    resultado.diagnosticoCriterios.forEach((d) => {
+      mapaSugerido[d.criterioIndex] = d.notaSugerida;
+    });
+    setNotasCriterios(mapaSugerido);
+
+    // Persiste no histórico local automaticamente
+    const idReg = registroSalvoId || `disc-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`;
+    setRegistroSalvoId(idReg);
+    const registro: RegistroDiscursivaSalva = {
+      id: idReg,
+      casoId: casoAtual.id,
+      casoTitulo: casoAtual.titulo,
+      concursoId: concursoAtivo.id,
+      dataIso: new Date().toISOString(),
+      texto: textoRedacao,
+      notaOffline: resultado.notaLiquidaCebraspeEstimada,
+      notaFinal: resultado.notaLiquidaCebraspeEstimada,
+      pesoMaximo: pesoTotalMaximo,
+      contagemLinhas: resultado.contagemLinhasEstimada,
+      avaliacaoOffline: resultado,
+      avaliacaoIA: avaliacaoIA || undefined,
+    };
+    salvarDiscursiva(registro);
+  };
+
+  // Camada 2: Avaliação Profunda Opcional via Servidor (/api/discursiva/corrigir)
+  const handleCorrigirComIA = async () => {
+    if (textoRedacao.trim().length < 60) {
+      setErroIA('Escreva ao menos 60 caracteres antes de acionar a Avaliação Profunda com IA.');
+      return;
+    }
+
+    // Garante que o diagnóstico offline já esteja atualizado
+    const offlineBase = avaliacaoOffline || avaliarDiscursivaOffline(textoRedacao, casoAtual);
+    if (!avaliacaoOffline) {
+      setAvaliacaoOffline(offlineBase);
+    }
+
+    setCarregandoIA(true);
+    setErroIA(null);
+
+    try {
+      const resp = await fetch('/api/discursiva/corrigir', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          texto: textoRedacao,
+          tituloCaso: casoAtual.titulo,
+          concurso: `${concursoAtivo.sigla} - ${concursoAtivo.cargo}`,
+          banca: concursoAtivo.banca,
+          comando: casoAtual.perguntaComando,
+          espelhoOficial: casoAtual.padraoRespostaOficial,
+          pesoMaximo: pesoTotalMaximo,
+        }),
+      });
+
+      const data = await resp.json();
+      if (!resp.ok) {
+        setErroIA(
+          data.error ||
+            'Avaliação Profunda com IA indisponível no momento. Utilize a correção determinística offline normalmente.'
+        );
+        return;
+      }
+
+      if (data.avaliacao) {
+        setAvaliacaoIA(data.avaliacao);
+        const idReg = registroSalvoId || `disc-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`;
+        setRegistroSalvoId(idReg);
+        salvarDiscursiva({
+          id: idReg,
+          casoId: casoAtual.id,
+          casoTitulo: casoAtual.titulo,
+          concursoId: concursoAtivo.id,
+          dataIso: new Date().toISOString(),
+          texto: textoRedacao,
+          notaOffline: offlineBase.notaLiquidaCebraspeEstimada,
+          notaFinal: data.avaliacao.notaFinalSugerida,
+          pesoMaximo: pesoTotalMaximo,
+          contagemLinhas: offlineBase.contagemLinhasEstimada,
+          avaliacaoOffline: offlineBase,
+          avaliacaoIA: data.avaliacao,
+        });
+      }
+    } catch {
+      setErroIA(
+        'Não foi possível contatar o servidor para Avaliação Profunda com IA. Sua correção offline permanece ativa.'
+      );
+    } finally {
+      setCarregandoIA(false);
+    }
+  };
+
+  const handleConcluirCaso = () => {
+    setCasoFinalizado(true);
+    const notaEfetiva = avaliacaoIA?.notaFinalSugerida ?? notaTotalObtida;
+    const offlineAtual = avaliacaoOffline || avaliarDiscursivaOffline(textoRedacao, casoAtual);
+    const idReg = registroSalvoId || `disc-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`;
+    setRegistroSalvoId(idReg);
+    salvarDiscursiva({
+      id: idReg,
+      casoId: casoAtual.id,
+      casoTitulo: casoAtual.titulo,
+      concursoId: concursoAtivo.id,
+      dataIso: new Date().toISOString(),
+      texto: textoRedacao,
+      notaOffline: offlineAtual.notaLiquidaCebraspeEstimada,
+      notaFinal: notaEfetiva,
+      pesoMaximo: pesoTotalMaximo,
+      contagemLinhas: offlineAtual.contagemLinhasEstimada,
+      avaliacaoOffline: offlineAtual,
+      avaliacaoIA: avaliacaoIA || undefined,
+    });
+
+    adicionarXP(
+      100,
+      `Discursiva Concluída: "${casoAtual.titulo.substring(0, 35)}..." - Nota: ${notaEfetiva.toFixed(1)}/${pesoTotalMaximo}`,
+      'LICAO'
+    );
+  };
+
+  const handleCarregarDoHistorico = (item: RegistroDiscursivaSalva) => {
+    const idx = CASOS_DISCURSIVOS.findIndex((c) => c.id === item.casoId);
+    if (idx >= 0) {
+      setMostrarTodasCarreiras(true);
+      setCasoIndex(idx);
+      setTimeout(() => {
+        setTextoRedacao(item.texto);
+        setAvaliacaoOffline(item.avaliacaoOffline);
+        setAvaliacaoIA(item.avaliacaoIA || null);
+        setRegistroSalvoId(item.id);
+        const notas: Record<number, number> = {};
+        item.avaliacaoOffline.diagnosticoCriterios.forEach((d) => {
+          notas[d.criterioIndex] = d.notaSugerida;
+        });
+        setNotasCriterios(notas);
+      }, 0);
+    }
+  };
+
+  const minutos = Math.floor(tempoRestanteSegundos / 60);
+  const segundos = tempoRestanteSegundos % 60;
+
+  return (
+    <div className="space-y-6">
+      {/* Header */}
+      <div className="border-b border-slate-200 pb-4 flex flex-col md:flex-row md:items-end justify-between gap-3">
+        <div>
+          <div className="flex flex-wrap items-center gap-2 text-xs text-slate-500 mb-1">
+            <span>Prova Discursiva & Corretor Ativo</span>
+            <span aria-hidden="true">·</span>
+            <span>Motor Offline Instantâneo + Avaliação Profunda IA Opcional</span>
+            <span aria-hidden="true">·</span>
+            <span className="font-semibold text-slate-700">{concursoAtivo.sigla}</span>
+          </div>
+          <h1 className="text-2xl font-bold tracking-tight text-slate-900">
+            Laboratório de Redação & Corretor de Discursivas
+          </h1>
+        </div>
+
+        <button
+          type="button"
+          onClick={() => setMostrarTodasCarreiras((prev) => !prev)}
+          className="px-3 py-1.5 text-xs font-semibold text-slate-700 bg-white border border-slate-300 hover:bg-slate-50 rounded-lg cursor-pointer self-start md:self-auto"
+        >
+          {mostrarTodasCarreiras
+            ? `Filtrar temas de ${concursoAtivo.sigla}`
+            : `Ver todos os ${CASOS_DISCURSIVOS.length} casos das 7 carreiras`}
+        </button>
+      </div>
+
+      {/* Seletor de Temas de Casos Práticos */}
+      <div className="flex flex-wrap items-center gap-2">
+        <span className="text-xs font-semibold text-slate-700 mr-1 flex items-center gap-1.5">
+          <BookOpen className="w-3.5 h-3.5" /> Caso Prático ({casosDisponiveis.length}):
+        </span>
+        {casosDisponiveis.map((caso, idx) => (
+          <button
+            key={caso.id}
+            type="button"
+            onClick={() => setCasoIndex(idx)}
+            className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-colors cursor-pointer ${
+              idx === casoIndex
+                ? 'bg-slate-900 text-white shadow-xs'
+                : 'bg-white border border-slate-200 text-slate-700 hover:bg-slate-50'
+            }`}
+          >
+            Tema {idx + 1}: {caso.titulo.length > 36 ? `${caso.titulo.substring(0, 36)}...` : caso.titulo}
+          </button>
+        ))}
+      </div>
+
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 items-start">
+        {/* Coluna 1: Proposta, Cronômetro e Folha de Resposta */}
+        <div className="space-y-4">
+          <div className="bg-white border border-slate-200 rounded-xl p-5 shadow-xs space-y-4">
+            <div className="flex items-center justify-between text-xs">
+              <span className="font-semibold text-indigo-700">Estudo de Caso Oficial</span>
+              <span className="text-slate-500 font-mono tabular-nums">
+                Pontuação Máxima: {pesoTotalMaximo}.0 pts
+              </span>
+            </div>
+
+            <h3 className="font-bold text-slate-900 text-base">{casoAtual.titulo}</h3>
+
+            <div className="bg-slate-50 p-4 rounded-lg border border-slate-200 text-xs text-slate-800 leading-relaxed font-serif">
+              <strong className="font-sans text-slate-900 block mb-1">Situação Hipotética Fática:</strong>
+              {casoAtual.contextoCasoPratico}
+            </div>
+
+            <div className="bg-slate-900 text-white p-4 rounded-lg text-xs space-y-1.5">
+              <strong className="text-amber-400 block font-semibold">Comando da Prova:</strong>
+              <p className="whitespace-pre-line leading-relaxed text-slate-200 font-sans">
+                {casoAtual.perguntaComando}
+              </p>
+            </div>
+
+            <div className="text-xs text-slate-600 bg-slate-50 p-3 rounded-lg border border-slate-100 space-y-1">
+              <strong className="text-slate-800 block text-[11px]">
+                Diretrizes Estratégicas da Banca:
+              </strong>
+              <ul className="list-disc pl-4 space-y-1 text-[11px]">
+                {casoAtual.dicasRedacaoBanca.map((d, i) => (
+                  <li key={i}>{d}</li>
+                ))}
+              </ul>
+            </div>
+          </div>
+
+          {/* Folha de Resposta Digital com Cronômetro */}
+          <div className="bg-white border border-slate-200 rounded-xl p-5 shadow-xs space-y-3">
+            <div className="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-slate-100 text-xs text-slate-500">
+              <div className="flex flex-wrap items-center gap-2">
+                <span className="font-semibold text-slate-800 flex items-center gap-1.5">
+                  <PenTool className="w-3.5 h-3.5" /> Folha Definitiva
+                </span>
+                <span aria-hidden="true">·</span>
+                <span className="tabular-nums font-mono text-slate-700">
+                  {contagemPalavras} pal. · ~{contagemLinhasEstimada}/30 linhas · {contagemParagrafos} pár.
+                </span>
+              </div>
+
+              <div className="flex items-center gap-2 bg-slate-50 px-2.5 py-1 rounded-lg border border-slate-200">
+                <Clock className="w-3.5 h-3.5 text-slate-500" />
+                <span className="font-mono font-bold text-slate-900 tabular-nums">
+                  {String(minutos).padStart(2, '0')}:{String(segundos).padStart(2, '0')}
+                </span>
+                <button
+                  type="button"
+                  onClick={() => setTimerAtivo(!timerAtivo)}
+                  className="p-1 hover:text-slate-900 text-slate-600 cursor-pointer"
+                  aria-label={timerAtivo ? 'Pausar cronômetro' : 'Iniciar cronômetro'}
+                >
+                  {timerAtivo ? <Pause className="w-3 h-3" /> : <Play className="w-3 h-3" />}
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setTimerAtivo(false);
+                    setTempoRestanteSegundos(3600);
+                  }}
+                  className="p-1 hover:text-slate-900 text-slate-400 cursor-pointer"
+                  aria-label="Reiniciar cronômetro"
+                >
+                  <RotateCcw className="w-3 h-3" />
+                </button>
+              </div>
+            </div>
+
+            <div className="flex items-center justify-between text-[11px] px-1">
+              <span
+                className={`font-medium ${
+                  contagemLinhasEstimada < 20
+                    ? 'text-amber-700'
+                    : contagemLinhasEstimada > 30
+                    ? 'text-rose-700'
+                    : 'text-emerald-700'
+                }`}
+              >
+                {contagemLinhasEstimada < 20
+                  ? '▲ Abaixo do mínimo ideal (meta: 20 a 30 linhas)'
+                  : contagemLinhasEstimada > 30
+                  ? '■ Acima do limite de 30 linhas'
+                  : '● Extensão ideal para padrão Cebraspe/FSADU (20 a 30 linhas)'}
+              </span>
+              <span className="text-slate-400 font-mono">30 linhas</span>
+            </div>
+
+            <textarea
+              rows={13}
+              value={textoRedacao}
+              onChange={(e) => setTextoRedacao(e.target.value)}
+              placeholder="Redija sua resposta fundamentada aqui... Responda a cada quesito em parágrafo próprio citando artigos, prazos e súmulas do STF/STJ."
+              className="w-full p-4 border border-slate-300 rounded-lg text-xs leading-relaxed focus:outline-none focus:ring-1 focus:ring-slate-900 font-sans bg-white"
+            />
+
+            {/* Ações de Correção Ativa (Camada 1 Offline + Camada 2 IA Opcional) */}
+            <div className="flex flex-wrap items-center justify-between gap-2 pt-2">
+              <div className="flex flex-wrap items-center gap-2">
+                <button
+                  type="button"
+                  disabled={contagemPalavras < 10}
+                  onClick={handleCorrigirOffline}
+                  className="px-4 py-2 text-xs font-bold text-white bg-slate-900 hover:bg-slate-800 disabled:opacity-40 rounded-lg transition-colors inline-flex items-center gap-1.5 cursor-pointer"
+                >
+                  <FileCheck2 className="w-3.5 h-3.5" />
+                  <span>Corrigir Agora (Offline)</span>
+                </button>
+
+                <button
+                  type="button"
+                  disabled={carregandoIA || textoRedacao.trim().length < 60}
+                  onClick={handleCorrigirComIA}
+                  className="px-3.5 py-2 text-xs font-semibold text-indigo-800 bg-indigo-50 hover:bg-indigo-100 border border-indigo-200 disabled:opacity-40 rounded-lg transition-colors inline-flex items-center gap-1.5 cursor-pointer"
+                >
+                  {carregandoIA ? (
+                    <Loader2 className="w-3.5 h-3.5 animate-spin" />
+                  ) : (
+                    <Sparkles className="w-3.5 h-3.5" />
+                  )}
+                  <span>{carregandoIA ? 'Avaliando com IA...' : 'Avaliação Profunda IA'}</span>
+                </button>
+              </div>
+
+              <button
+                type="button"
+                onClick={() => setEspelhoAberto(!espelhoAberto)}
+                className="px-3 py-2 text-xs font-semibold text-slate-700 bg-white border border-slate-300 hover:bg-slate-50 rounded-lg transition-colors inline-flex items-center gap-1.5 cursor-pointer"
+              >
+                <Eye className="w-3.5 h-3.5" />
+                <span>{espelhoAberto ? 'Ocultar Espelho' : 'Ver Espelho Oficial'}</span>
+              </button>
+            </div>
+
+            {erroIA && (
+              <div
+                role="alert"
+                className="p-3 bg-amber-50 border border-amber-200 rounded-lg text-xs text-amber-900 leading-relaxed"
+              >
+                <strong>Aviso da Avaliação IA: </strong>
+                {erroIA}
+              </div>
+            )}
+          </div>
+        </div>
+
+        {/* Coluna 2: Diagnóstico Automático + Matriz de Rubrica + Espelho */}
+        <div className="space-y-4">
+          {/* Painel do Diagnóstico Offline (Camada 1) */}
+          {avaliacaoOffline && (
+            <div className="bg-white border border-slate-200 rounded-xl p-5 shadow-xs space-y-4">
+              <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-100">
+                <div>
+                  <span className="text-[11px] font-semibold text-indigo-700 uppercase tracking-wider block">
+                    Corretor Determinístico 100% Offline
+                  </span>
+                  <h3 className="font-bold text-slate-900 text-sm">
+                    Diagnóstico de Conteúdo, Estrutura & Fórmula CEBRASPE
+                  </h3>
+                </div>
+                <div className="text-right">
+                  <span className="text-[10px] text-slate-500 uppercase font-mono block">
+                    Nota Líquida Est.
+                  </span>
+                  <span
+                    className={`text-xl font-bold font-mono tabular-nums ${
+                      avaliacaoOffline.aprovadoEstimado ? 'text-emerald-700' : 'text-rose-700'
+                    }`}
+                  >
+                    {avaliacaoOffline.notaLiquidaCebraspeEstimada.toFixed(1)} / {pesoTotalMaximo}.0
+                  </span>
+                </div>
+              </div>
+
+              <div className="grid grid-cols-3 gap-2 text-xs bg-slate-50 border border-slate-100 rounded-lg p-3">
+                <div>
+                  <span className="text-[10px] text-slate-500 block">Conteúdo (NC)</span>
+                  <strong className="font-mono tabular-nums text-slate-900">
+                    {avaliacaoOffline.notaConteudoEstimada.toFixed(1)} pts
+                  </strong>
+                </div>
+                <div>
+                  <span className="text-[10px] text-slate-500 block">Desvios Est. (NE)</span>
+                  <strong className="font-mono tabular-nums text-amber-800">
+                    {avaliacaoOffline.desviosEstruturaisEstimados}
+                  </strong>
+                </div>
+                <div>
+                  <span className="text-[10px] text-slate-500 block">Conectivos Coesivos</span>
+                  <strong className="font-mono tabular-nums text-indigo-700">
+                    {avaliacaoOffline.conectivosEncontrados.length}
+                  </strong>
+                </div>
+              </div>
+
+              <p className="text-xs text-slate-700 leading-relaxed">{avaliacaoOffline.resumoGeral}</p>
+
+              {/* Alertas Linguísticos e Estruturais */}
+              {avaliacaoOffline.alertasLinguisticos.length > 0 && (
+                <div className="p-3 bg-amber-50/70 border border-amber-200 rounded-lg text-xs space-y-1">
+                  <strong className="text-amber-950 block">Pontos de Atenção Estrutural:</strong>
+                  <ul className="list-disc pl-4 space-y-0.5 text-amber-900 text-[11px]">
+                    {avaliacaoOffline.alertasLinguisticos.map((alerta, i) => (
+                      <li key={i}>{alerta}</li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+
+              {/* Cobertura por Critério do Espelho */}
+              <div className="space-y-2">
+                {avaliacaoOffline.diagnosticoCriterios.map((diag) => (
+                  <div
+                    key={diag.criterioIndex}
+                    className="p-3 rounded-lg border border-slate-200 bg-slate-50/60 text-xs space-y-1.5"
+                  >
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="font-semibold text-slate-900">
+                        Quesito #{diag.criterioIndex + 1}: {diag.criterio}
+                      </span>
+                      <span
+                        className={`font-mono font-bold text-[11px] shrink-0 ${
+                          diag.status === 'COBERTO'
+                            ? 'text-emerald-700'
+                            : diag.status === 'PARCIAL'
+                            ? 'text-amber-700'
+                            : 'text-rose-700'
+                        }`}
+                      >
+                        {diag.status === 'COBERTO'
+                          ? '● COBERTO'
+                          : diag.status === 'PARCIAL'
+                          ? '▲ PARCIAL'
+                          : '■ AUSENTE'}{' '}
+                        ({diag.notaSugerida.toFixed(1)}/{diag.pesoMaximo})
+                      </span>
+                    </div>
+                    <p className="text-[11px] text-slate-600">{diag.feedback}</p>
+                    {diag.termosEncontrados.length > 0 && (
+                      <p className="text-[11px] text-emerald-800">
+                        <strong>Identificados:</strong> {diag.termosEncontrados.join(', ')}
+                      </p>
+                    )}
+                    {diag.termosFaltantes.length > 0 && (
+                      <p className="text-[11px] text-rose-800">
+                        <strong>Sugestão do espelho para incluir:</strong> {diag.termosFaltantes.join(', ')}
+                      </p>
+                    )}
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
+
+          {/* Painel da Avaliação Profunda IA (Camada 2 — quando disponível) */}
+          {avaliacaoIA && (
+            <div className="bg-white border border-indigo-300 rounded-xl p-5 shadow-xs space-y-3 text-xs">
+              <div className="flex items-center justify-between border-b border-indigo-100 pb-2">
+                <span className="font-bold text-indigo-900 flex items-center gap-1.5">
+                  <Sparkles className="w-4 h-4 text-indigo-600" />
+                  Parecer da Banca — Avaliação Profunda IA
+                </span>
+                <span className="font-mono font-bold text-base text-indigo-900 tabular-nums">
+                  {avaliacaoIA.notaFinalSugerida.toFixed(1)} / {pesoTotalMaximo}.0
+                </span>
+              </div>
+              <p className="text-slate-700 leading-relaxed">{avaliacaoIA.parecerExaminador}</p>
+              {avaliacaoIA.pontosFortes.length > 0 && (
+                <div>
+                  <strong className="text-emerald-800 block mb-0.5">Pontos Fortes:</strong>
+                  <ul className="list-disc pl-4 space-y-0.5 text-slate-700">
+                    {avaliacaoIA.pontosFortes.map((p, i) => (
+                      <li key={i}>{p}</li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+              {avaliacaoIA.lacunasConteudo.length > 0 && (
+                <div>
+                  <strong className="text-rose-800 block mb-0.5">Lacunas de Conteúdo:</strong>
+                  <ul className="list-disc pl-4 space-y-0.5 text-slate-700">
+                    {avaliacaoIA.lacunasConteudo.map((l, i) => (
+                      <li key={i}>{l}</li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+              {avaliacaoIA.sugestoesReescrita.length > 0 && (
+                <div>
+                  <strong className="text-indigo-800 block mb-0.5">Sugestões de Reescrita:</strong>
+                  <ul className="list-disc pl-4 space-y-0.5 text-slate-700">
+                    {avaliacaoIA.sugestoesReescrita.map((s, i) => (
+                      <li key={i}>{s}</li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+            </div>
+          )}
+
+          {/* Grade de Pontuação Ajustável + Espelho */}
+          <div className="bg-white border border-slate-200 rounded-xl p-5 shadow-xs space-y-4">
+            <div className="flex items-center justify-between pb-3 border-b border-slate-100">
+              <div>
+                <h3 className="font-bold text-slate-900 text-sm">
+                  Grade Oficial de Pontuação (Ajuste Fino)
+                </h3>
+                <p className="text-[11px] text-slate-500">
+                  Preenchida automaticamente ao corrigir ou ajustável manualmente após abrir o espelho.
+                </p>
+              </div>
+              <div className="text-right">
+                <span className="text-[10px] text-slate-400 uppercase font-mono block">Nota Grade</span>
+                <span className="text-lg font-bold font-mono tabular-nums text-slate-900">
+                  {notaTotalObtida.toFixed(1)} / {pesoTotalMaximo}.0
+                </span>
+              </div>
+            </div>
+
+            <div className="space-y-2.5">
+              {casoAtual.criteriosAvaliacao.map((crit, idx) => {
+                const notaAtual = notasCriterios[idx] || 0;
+                const metade = Math.round((crit.pesoMaximo / 2) * 10) / 10;
+                return (
+                  <div
+                    key={idx}
+                    className="p-3 bg-slate-50 rounded-xl border border-slate-200 space-y-2 text-xs"
+                  >
+                    <div className="flex items-start justify-between gap-2">
+                      <div>
+                        <strong className="text-slate-900 block font-semibold">
+                          Quesito #{idx + 1}: {crit.criterio}
+                        </strong>
+                        <span className="text-slate-600 text-[11px] block">{crit.descricao}</span>
+                      </div>
+                      <span className="font-bold text-slate-800 font-mono tabular-nums shrink-0">
+                        {notaAtual.toFixed(1)}/{crit.pesoMaximo}.0
+                      </span>
+                    </div>
+                    <div className="flex items-center justify-end gap-1.5">
+                      <button
+                        type="button"
+                        onClick={() => handleAtribuirNota(idx, 0)}
+                        className={`px-2 py-1 rounded text-[11px] font-mono cursor-pointer ${
+                          notaAtual === 0
+                            ? 'bg-rose-100 text-rose-800 border border-rose-300 font-bold'
+                            : 'bg-white border border-slate-200 text-slate-600'
+                        }`}
+                      >
+                        0.0
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => handleAtribuirNota(idx, metade)}
+                        className={`px-2 py-1 rounded text-[11px] font-mono cursor-pointer ${
+                          notaAtual === metade
+                            ? 'bg-amber-100 text-amber-900 border border-amber-300 font-bold'
+                            : 'bg-white border border-slate-200 text-slate-600'
+                        }`}
+                      >
+                        {metade.toFixed(1)}
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => handleAtribuirNota(idx, crit.pesoMaximo)}
+                        className={`px-2 py-1 rounded text-[11px] font-mono cursor-pointer ${
+                          notaAtual === crit.pesoMaximo
+                            ? 'bg-emerald-100 text-emerald-900 border border-emerald-300 font-bold'
+                            : 'bg-white border border-slate-200 text-slate-600'
+                        }`}
+                      >
+                        {crit.pesoMaximo}.0
+                      </button>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+
+            <div className="p-3.5 bg-slate-50 rounded-xl border border-slate-200 flex flex-wrap items-center justify-between gap-2 text-xs">
+              <div>
+                <span className="text-slate-500 block text-[11px]">Corte Mínimo (50%):</span>
+                <strong className="text-slate-900 font-mono tabular-nums">
+                  {notaMinimaAprovacao.toFixed(1)} pontos
+                </strong>
+              </div>
+              {notaTotalObtida > 0 && (
+                <span
+                  className={`font-semibold inline-flex items-center gap-1 ${
+                    aprovadoDiscursiva ? 'text-emerald-700' : 'text-rose-700'
+                  }`}
+                >
+                  {aprovadoDiscursiva ? (
+                    <>
+                      <Check className="w-4 h-4" /> Aprovado na Discursiva
+                    </>
+                  ) : (
+                    <>
+                      <AlertTriangle className="w-4 h-4" /> Abaixo da nota de corte
+                    </>
+                  )}
+                </span>
+              )}
+            </div>
+
+            <div className="flex items-center justify-end">
+              {casoFinalizado ? (
+                <span className="text-xs text-emerald-700 font-semibold inline-flex items-center gap-1.5">
+                  <CheckCircle className="w-4 h-4" /> Redação salva no histórico (+100 XP!)
+                </span>
+              ) : (
+                <button
+                  type="button"
+                  onClick={handleConcluirCaso}
+                  disabled={notaTotalObtida === 0 && !avaliacaoOffline}
+                  className="px-4 py-2 text-xs font-bold text-white bg-slate-900 hover:bg-slate-800 disabled:opacity-40 rounded-lg inline-flex items-center gap-1.5 cursor-pointer"
+                >
+                  <Sparkles className="w-3.5 h-3.5 text-amber-300" />
+                  <span>Salvar no Histórico & Concluir (+100 XP)</span>
+                </button>
+              )}
+            </div>
+
+            {espelhoAberto && (
+              <div className="pt-4 border-t border-slate-200 text-xs space-y-2">
+                <span className="font-bold text-slate-900 flex items-center gap-1.5 text-sm">
+                  <CheckCircle className="w-4 h-4 text-emerald-600" />
+                  Padrão Oficial de Resposta do Examinador:
+                </span>
+                <div className="p-4 bg-emerald-50/60 border border-emerald-200 rounded-xl text-slate-800 whitespace-pre-line leading-relaxed font-serif text-xs">
+                  {casoAtual.padraoRespostaOficial}
+                </div>
+              </div>
+            )}
+          </div>
+        </div>
+      </div>
+
+      {/* Histórico Persistente de Redações Corrigidas */}
+      <div className="bg-white border border-slate-200 rounded-xl p-5 space-y-4">
+        <div className="flex items-center justify-between border-b border-slate-100 pb-3">
+          <h2 className="text-sm font-bold text-slate-900 flex items-center gap-2">
+            <History className="w-4 h-4 text-slate-700" />
+            Histórico de Redações & Discursivas Salvas ({historicoDiscursivas.length})
+          </h2>
+          <span className="text-xs text-slate-500">Salvo offline e incluído no backup JSON</span>
+        </div>
+
+        {historicoDiscursivas.length === 0 ? (
+          <p className="text-xs text-slate-500 py-3">
+            Nenhuma redação corrigida ainda. Escreva sua primeira discursiva acima e clique em <strong>Corrigir Agora (Offline)</strong> para registrar sua evolução de notas.
+          </p>
+        ) : (
+          <div className="divide-y divide-slate-100 text-xs">
+            {historicoDiscursivas.map((item) => (
+              <div
+                key={item.id}
+                className="py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3"
+              >
+                <div className="min-w-0">
+                  <strong className="text-slate-900 block truncate">{item.casoTitulo}</strong>
+                  <span className="text-[11px] text-slate-500 font-mono">
+                    {new Date(item.dataIso).toLocaleDateString('pt-BR')} · ~{item.contagemLinhas} linhas ·{' '}
+                    {item.avaliacaoIA ? 'Corrigida Offline + IA' : 'Corrigida Offline'}
+                  </span>
+                </div>
+                <div className="flex items-center gap-3 shrink-0">
+                  <span className="font-mono font-bold tabular-nums text-slate-900">
+                    {item.notaFinal.toFixed(1)}/{item.pesoMaximo}.0
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() => handleCarregarDoHistorico(item)}
+                    className="px-2.5 py-1 text-xs font-semibold text-indigo-700 bg-indigo-50 hover:bg-indigo-100 rounded-md cursor-pointer"
+                  >
+                    Reabrir
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => removerDiscursiva(item.id)}
+                    aria-label="Excluir redação salva"
+                    className="p-1 text-slate-400 hover:text-rose-600 cursor-pointer"
+                  >
+                    <Trash2 className="w-3.5 h-3.5" />
+                  </button>
+                </div>
+              </div>
+            ))}
+          </div>
+        )}
+      </div>
+    </div>
+  );
+};

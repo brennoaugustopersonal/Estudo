@@ -1,0 +1,443 @@
+import type { Concurso, ConcursoId, TopicoEdital } from '../types';
+import type { CampoChecklistEdital, MapaEditalVerticalizado, ProgressoSubitemEdital } from '../types/autonomy';
+
+export interface LinksTopicoResolvido {
+  teoriaModuloId: string;
+  teoriaTopicoId?: string;
+  questoesDisciplinaId: string;
+  leiSecaDiplomaId?: string;
+  leiSecaBusca?: string;
+  temAulaEspecial: boolean;
+}
+
+export interface EstatisticasEditalVerticalizado {
+  totalSubitens: number;
+  subitensComTeoria: number;
+  subitensComLeiSeca: number;
+  subitensComQuestoes: number;
+  subitensComRev1: number;
+  subitensComRev2: number;
+  subitensCompletos: number; // teoria + questoes marcados
+  percentualGeral: number; // média ponderada dos 5 pilares por subitem
+  porDisciplina: Record<
+    string,
+    {
+      totalSubitens: number;
+      checksMarcados: number;
+      totalChecksPossiveis: number;
+      percentual: number;
+      subitensComTeoria: number;
+      subitensComQuestoes: number;
+    }
+  >;
+}
+
+export const SUBITEM_PADRAO: ProgressoSubitemEdital = {
+  teoria: false,
+  leiSeca: false,
+  questoes: false,
+  revisao1: false,
+  revisao2: false,
+};
+
+export function gerarChaveSubitemEdital(
+  concursoId: ConcursoId,
+  topicoId: string,
+  subitemIndex: number
+): string {
+  return `${concursoId}::${topicoId}::${subitemIndex}`;
+}
+
+/**
+ * Mapeamento canônico de módulos de teoria (TEORIA_COMPLETA_DATA) para a disciplina correspondente
+ * no banco de questões e o diploma prioritário no Vade Mecum de Lei Seca.
+ */
+export const MAPA_MODULO_TEORIA_PARA_ESTUDO: Record<
+  string,
+  { questoesDisciplinaId: string; leiSecaDiplomaId?: string; leiSecaBusca?: string }
+> = {
+  'historia-geo-imperatriz-ma': {
+    questoesDisciplinaId: 'geohistoria-imperatriz',
+    leiSecaDiplomaId: 'legislacao-municipal-itz',
+  },
+  'raciocinio-logico-matematico': {
+    questoesDisciplinaId: 'raciocinio-logico',
+  },
+  'legislacao-municipal-imperatriz': {
+    questoesDisciplinaId: 'legislacao-imperatriz',
+    leiSecaDiplomaId: 'legislacao-municipal-itz',
+    leiSecaBusca: '1.593',
+  },
+  'direito-constitucional-seguranca': {
+    questoesDisciplinaId: 'constitucional',
+    leiSecaDiplomaId: 'cf88-seguranca',
+  },
+  'direito-penal-completo': {
+    questoesDisciplinaId: 'dir-penal',
+    leiSecaDiplomaId: 'codigo-penal',
+  },
+  'direito-processual-penal-completo': {
+    questoesDisciplinaId: 'dir-processual-penal',
+    leiSecaDiplomaId: 'codigo-processo-penal',
+  },
+  'lingua-portuguesa-completa': {
+    questoesDisciplinaId: 'portugues',
+  },
+  'ctb-legislacao-transito': {
+    questoesDisciplinaId: 'ctb-especifica',
+    leiSecaDiplomaId: 'ctb-lei-9503',
+  },
+  'estatuto-guardas-13022': {
+    questoesDisciplinaId: 'especifica-gmi',
+    leiSecaDiplomaId: 'estatuto-guardas-13022',
+  },
+  'legislacao-penal-extravagante': {
+    questoesDisciplinaId: 'legislacao-especial',
+    leiSecaDiplomaId: 'drogas-lavagem',
+  },
+  'informatica-seguranca-cibernetica': {
+    questoesDisciplinaId: 'informatica',
+  },
+  'direito-administrativo-completo': {
+    questoesDisciplinaId: 'dir-administrativo',
+    leiSecaDiplomaId: 'cf88-seguranca',
+    leiSecaBusca: '37',
+  },
+  'direitos-humanos-completo': {
+    questoesDisciplinaId: 'direitos-humanos',
+    leiSecaDiplomaId: 'cf88-seguranca',
+    leiSecaBusca: '5º',
+  },
+  'estatuto-pcma-leis-policiais': {
+    questoesDisciplinaId: 'estatuto-pcma',
+    leiSecaDiplomaId: 'legislacao-estadual-ma',
+    leiSecaBusca: '8.508',
+  },
+  'execucao-penal': {
+    questoesDisciplinaId: 'execucao-penal',
+    leiSecaDiplomaId: 'lep-lei-7210',
+  },
+  'direito-militar': {
+    questoesDisciplinaId: 'direito-militar',
+    leiSecaDiplomaId: 'cpm-cppm',
+  },
+  'contran-mbft': {
+    questoesDisciplinaId: 'contran-mbft',
+    leiSecaDiplomaId: 'resolucoes-contran',
+  },
+  'contabilidade-pf': {
+    questoesDisciplinaId: 'contabilidade-pf',
+  },
+  'estatistica-pf': {
+    questoesDisciplinaId: 'estatistica-pf',
+  },
+  'ti-avancada-pf': {
+    questoesDisciplinaId: 'ti-avancada-pf',
+  },
+};
+
+const MAPA_TOPICO_EDITAL_PARA_TEORIA: Record<string, { moduloId: string; topicoId: string; questoesDisciplinaId?: string; leiSecaDiplomaId?: string; leiSecaBusca?: string }> = {
+  // Português
+  crase: { moduloId: 'lingua-portuguesa-completa', topicoId: 'crase-regras-ouro' },
+  'crase-fsadu': { moduloId: 'lingua-portuguesa-completa', topicoId: 'crase-regras-ouro' },
+  'crase-transito': { moduloId: 'lingua-portuguesa-completa', topicoId: 'crase-regras-ouro' },
+  'sintaxe-concordancia': { moduloId: 'lingua-portuguesa-completa', topicoId: 'concordancia-verbal-nominal' },
+  'gramatica-normativa': { moduloId: 'lingua-portuguesa-completa', topicoId: 'ortografia-acentuacao-colocacao-pronominal' },
+  pontuacao: { moduloId: 'lingua-portuguesa-completa', topicoId: 'pontuacao-virgula-sintaxe' },
+  'interpretacao-coesao': { moduloId: 'lingua-portuguesa-completa', topicoId: 'interpretacao-reescrita-coesao' },
+  'regencia-pronomes': { moduloId: 'lingua-portuguesa-completa', topicoId: 'regencia-pronomes-relativos' },
+  'morfologia-vozes': { moduloId: 'lingua-portuguesa-completa', topicoId: 'port-morfologia-vozes-verbais' },
+  'port-transito-geral': { moduloId: 'lingua-portuguesa-completa', topicoId: 'interpretacao-reescrita-coesao' },
+  'port-redacao-oficial': { moduloId: 'lingua-portuguesa-completa', topicoId: 'port-semantica-tipologia-redacao-oficial' },
+  'port-periodo-composto': { moduloId: 'lingua-portuguesa-completa', topicoId: 'port-sintaxe-periodo-composto' },
+
+  // Penal
+  'teoria-crime': { moduloId: 'direito-penal-completo', topicoId: 'teoria-do-crime-tripartite' },
+  'crimes-patrimonio-vida': { moduloId: 'direito-penal-completo', topicoId: 'crimes-contra-vida-feminicidio-2024' },
+  'crimes-adm-publica': { moduloId: 'direito-penal-completo', topicoId: 'crimes-contra-administracao-publica' },
+  'penal-aplicacao-concurso': { moduloId: 'direito-penal-completo', topicoId: 'penal-aplicacao-lei-tempo-espaco' },
+  'crimes-execucao-tortura': { moduloId: 'legislacao-penal-extravagante', topicoId: 'leg-interceptacao-9296-tortura-9455', leiSecaDiplomaId: 'codigo-penal' },
+
+  // Processo Penal
+  'inquerito-policial': { moduloId: 'direito-processual-penal-completo', topicoId: 'inquerito-policial-caracteristicas' },
+  'prisao-flagrante-cautelares': { moduloId: 'direito-processual-penal-completo', topicoId: 'prisoes-flagrante-cautelares' },
+  'provas-cadeia-custodia': { moduloId: 'direito-processual-penal-completo', topicoId: 'provas-busca-domiciliar-interceptacao' },
+  'acao-penal-competencia': { moduloId: 'direito-processual-penal-completo', topicoId: 'acao-penal-competencia-anpp' },
+
+  // Constitucional
+  'direitos-individuais': { moduloId: 'direito-constitucional-seguranca', topicoId: 'art-5-garantias-fundamentais' },
+  'seguranca-publica': { moduloId: 'direito-constitucional-seguranca', topicoId: 'art-144-seguranca-publica' },
+  'const-nacionalidade-adm': { moduloId: 'direito-constitucional-seguranca', topicoId: 'administracao-publica-cf-37-41' },
+  'const-militares-144': { moduloId: 'direito-constitucional-seguranca', topicoId: 'art-144-seguranca-publica' },
+  'const-organizacao-poderes': { moduloId: 'direito-constitucional-seguranca', topicoId: 'const-organizacao-estado-competencias' },
+
+  // Administrativo
+  'adm-principios-atos': { moduloId: 'direito-administrativo-completo', topicoId: 'principios-atos-administrativos' },
+  'adm-organizacao-resp': { moduloId: 'direito-administrativo-completo', topicoId: 'organizacao-administrativa-indireta' },
+  'adm-improbidade-licitacoes': { moduloId: 'direito-administrativo-completo', topicoId: 'improbidade-administrativa-14230' },
+  'adm-agentes-processo': { moduloId: 'direito-administrativo-completo', topicoId: 'agentes-publicos-processo-administrativo' },
+
+  // Legislação Especial & Estatutos
+  'drogas-armas-abuso': { moduloId: 'legislacao-penal-extravagante', topicoId: 'lei-drogas-porte-trafico' },
+  'abuso-autoridade-edital': { moduloId: 'legislacao-penal-extravagante', topicoId: 'abuso-autoridade-13869', leiSecaDiplomaId: 'abuso-autoridade-13869' },
+  'maria-penha-desarmamento-edital': { moduloId: 'estatuto-pcma-leis-policiais', topicoId: 'lei-maria-da-penha-desarmamento', questoesDisciplinaId: 'legislacao-especial' },
+  'orcrim-lavagem-interceptacao-edital': { moduloId: 'legislacao-penal-extravagante', topicoId: 'leg-orcrim-12850-lavagem-9613' },
+  'estatuto-pcma-ma-edital': { moduloId: 'estatuto-pcma-leis-policiais', topicoId: 'estatuto-pcma-8508', leiSecaDiplomaId: 'legislacao-estadual-ma' },
+  'lei-13022': { moduloId: 'estatuto-guardas-13022', topicoId: 'guardas-principios-competencias' },
+  'gmi-porte-susp-stf': { moduloId: 'estatuto-guardas-13022', topicoId: 'gmi-stf-re608588-poder-policia-2025' },
+  'lei-municipal-844': { moduloId: 'legislacao-municipal-imperatriz', topicoId: 'estatuto-imperatriz-prazos' },
+  'itz-lei-organica-pad': { moduloId: 'legislacao-municipal-imperatriz', topicoId: 'regime-disciplinar-pad-imperatriz' },
+
+  // Direitos Humanos
+  'dh-tratados-dudh-edital': { moduloId: 'direitos-humanos-completo', topicoId: 'tratados-dudh-pacto-san-jose' },
+  'dh-uso-forca-grupos-edital': { moduloId: 'direitos-humanos-completo', topicoId: 'uso-forca-regras-mandela-vulneraveis' },
+  'mandela-bangkok': { moduloId: 'direitos-humanos-completo', topicoId: 'dh-regras-mandela-bangkok-uso-forca' },
+
+  // Informática & RLM
+  'seguranca-redes': { moduloId: 'informatica-seguranca-cibernetica', topicoId: 'seguranca-informacao-malware' },
+  'windows-office': { moduloId: 'informatica-seguranca-cibernetica', topicoId: 'sistemas-operacionais-office-backup' },
+  'redes-nuvem-lgpd': { moduloId: 'informatica-seguranca-cibernetica', topicoId: 'inf-office-calc-navegadores-lgpd' },
+  'proposicoes-tabelas': { moduloId: 'raciocinio-logico-matematico', topicoId: 'negacao-equivalencia-de-morgan' },
+  'rlm-conjuntos-quantificadores': { moduloId: 'raciocinio-logico-matematico', topicoId: 'conjuntos-diagramas-quantificadores' },
+  'rlm-matematica-combinatoria': { moduloId: 'raciocinio-logico-matematico', topicoId: 'matematica-porcentagem-regra-tres-combinatoria' },
+
+  // História e Geografia
+  'imperatriz-formacao': { moduloId: 'historia-geo-imperatriz-ma', topicoId: 'fundacao-imperatriz' },
+  'malha-urbana-itz': { moduloId: 'historia-geo-imperatriz-ma', topicoId: 'mobilidade-urbana-biomas-maranhao' },
+  'ma-historia-geografia': { moduloId: 'historia-geo-imperatriz-ma', topicoId: 'geo-logistica-maranhao-tocantina' },
+
+  // Trânsito / CTB / CONTRAN
+  'penalidades-medidas': { moduloId: 'ctb-legislacao-transito', topicoId: 'ctb-penalidades-medidas-adm' },
+  'normas-circulacao-conduta': { moduloId: 'ctb-legislacao-transito', topicoId: 'normas-circulacao-conduta-ctb' },
+  'infracoes-crime-transito': { moduloId: 'ctb-legislacao-transito', topicoId: 'ctb-alcool-recusa-crimes' },
+  'ctb-snv-competencias': { moduloId: 'ctb-legislacao-transito', topicoId: 'snt-competencias-municipais-art24' },
+  'ctb-habilitacao-infracoes': { moduloId: 'ctb-legislacao-transito', topicoId: 'habilitacao-pontuacao-processo-administrativo' },
+  'ctb-sinalizacao-processo': { moduloId: 'ctb-legislacao-transito', topicoId: 'sinalizacao-transito-ordem-prevalencia' },
+  'res-918-985-mbft': { moduloId: 'contran-mbft', topicoId: 'contran-918-processo-adm' },
+  'contran-996-1031-sinalizacao': { moduloId: 'contran-mbft', topicoId: 'contran-996-1031-mobilidade-alcoolemia' },
+  'direcao-defensiva-socorros': { moduloId: 'contran-mbft', topicoId: 'direcao-defensiva-primeiros-socorros' },
+
+  // Militar PMMA
+  'estatuto-pmma-6513': { moduloId: 'direito-militar', topicoId: 'estatuto-pmma-6513' },
+  'cpm-cppm-essencial': { moduloId: 'direito-militar', topicoId: 'cpm-crime-militar-art9' },
+  'cpm-crimes-ipm-prisao': { moduloId: 'direito-militar', topicoId: 'cppm-ipm-prisao-militar' },
+
+  // Execução Penal
+  'lep-disciplina-rdd': { moduloId: 'execucao-penal', topicoId: 'lep-faltas-sancoes-rdd' },
+  'lep-progressao-remicao': { moduloId: 'execucao-penal', topicoId: 'lep-progressao-remicao-saida' },
+  'lep-assistencias-trabalho': { moduloId: 'execucao-penal', topicoId: 'lep-orgaos-classificacao-assistencias' },
+  'pp-sistema-federal-ma': { moduloId: 'execucao-penal', topicoId: 'policia-penal-ma-federal-mandela' },
+
+  // PF Contabilidade / Estatística / TI
+  'contab-equacao-fatos': { moduloId: 'contabilidade-pf', topicoId: 'contab-cpc00-equacao' },
+  'contab-bp-dre-estoques': { moduloId: 'contabilidade-pf', topicoId: 'contab-bp-dre-lei6404' },
+  'contab-imobilizado-dfc-analise': { moduloId: 'contabilidade-pf', topicoId: 'cont-dfc-dmpl-dva-analise' },
+  'estat-descritiva-prob': { moduloId: 'estatistica-pf', topicoId: 'estat-posicao-dispersao' },
+  'estat-bayes-distribuicoes-testes': { moduloId: 'estatistica-pf', topicoId: 'estat-probabilidade-bayes' },
+  'estat-inferencia-regressao': { moduloId: 'estatistica-pf', topicoId: 'est-amostragem-ic-regressao' },
+  'ti-bd-sql-normalizacao': { moduloId: 'ti-avancada-pf', topicoId: 'ti-pf-bd-sql-acid' },
+  'ti-redes-python-ml': { moduloId: 'ti-avancada-pf', topicoId: 'ti-pf-redes-osi-tcpip-cidr' },
+  'ti-python-bigdata-cripto': { moduloId: 'ti-avancada-pf', topicoId: 'ti-pf-python-dados' },
+  'ti-seguranca-owasp-scrum': { moduloId: 'ti-avancada-pf', topicoId: 'ti-redes-osi-seguranca-owasp' },
+  'pf-bloco1-integrado': { moduloId: 'legislacao-penal-extravagante', topicoId: 'leg-orcrim-12850-lavagem-9613' },
+};
+
+const MAPA_DISCIPLINA_EDITAL_PARA_MODULO: Record<string, string> = {
+  portugues: 'lingua-portuguesa-completa',
+  'portugues-gmi': 'lingua-portuguesa-completa',
+  'portugues-transito': 'lingua-portuguesa-completa',
+  'dir-penal': 'direito-penal-completo',
+  'dir-processual-penal': 'direito-processual-penal-completo',
+  'dir-constitucional': 'direito-constitucional-seguranca',
+  'dir-administrativo': 'direito-administrativo-completo',
+  'legislacao-especial': 'legislacao-penal-extravagante',
+  'direitos-humanos': 'direitos-humanos-completo',
+  'estatuto-pcma': 'estatuto-pcma-leis-policiais',
+  informatica: 'informatica-seguranca-cibernetica',
+  'informatica-gmi': 'informatica-seguranca-cibernetica',
+  rlm: 'raciocinio-logico-matematico',
+  'especifica-gmi': 'estatuto-guardas-13022',
+  'legislacao-imperatriz': 'legislacao-municipal-imperatriz',
+  'geohistoria-imperatriz': 'historia-geo-imperatriz-ma',
+  'geohistoria-transito': 'historia-geo-imperatriz-ma',
+  'ctb-especifica': 'ctb-legislacao-transito',
+  'contran-mbft': 'contran-mbft',
+  'direito-militar': 'direito-militar',
+  'execucao-penal': 'execucao-penal',
+  'contabilidade-pf': 'contabilidade-pf',
+  'estatistica-pf': 'estatistica-pf',
+  'ti-avancada-pf': 'ti-avancada-pf',
+};
+
+export function resolverLinksTopicoEdital(
+  _concursoId: ConcursoId,
+  disciplinaId: string,
+  topico: TopicoEdital
+): LinksTopicoResolvido {
+  const mapeadoDireto = MAPA_TOPICO_EDITAL_PARA_TEORIA[topico.id];
+  const teoriaModuloId =
+    topico.teoriaModuloId ||
+    mapeadoDireto?.moduloId ||
+    MAPA_DISCIPLINA_EDITAL_PARA_MODULO[disciplinaId] ||
+    'lingua-portuguesa-completa';
+
+  const teoriaTopicoId = topico.teoriaTopicoId || mapeadoDireto?.topicoId;
+  const defaultsModulo = MAPA_MODULO_TEORIA_PARA_ESTUDO[teoriaModuloId];
+
+  const questoesDisciplinaId =
+    topico.questoesDisciplinaId ||
+    mapeadoDireto?.questoesDisciplinaId ||
+    defaultsModulo?.questoesDisciplinaId ||
+    'portugues';
+
+  const leiSecaDiplomaId =
+    topico.leiSecaDiplomaId ||
+    mapeadoDireto?.leiSecaDiplomaId ||
+    defaultsModulo?.leiSecaDiplomaId;
+
+  const leiSecaBusca =
+    topico.leiSecaBusca || mapeadoDireto?.leiSecaBusca || defaultsModulo?.leiSecaBusca;
+
+  const temAulaEspecial =
+    topico.id.includes('crase') ||
+    topico.id === 'lei-13022' ||
+    topico.id === 'estatuto-pcma-ma-edital' ||
+    topico.id === 'infracoes-crime-transito';
+
+  return {
+    teoriaModuloId,
+    teoriaTopicoId,
+    questoesDisciplinaId,
+    leiSecaDiplomaId,
+    leiSecaBusca,
+    temAulaEspecial,
+  };
+}
+
+export function obterProgressoSubitem(
+  mapa: MapaEditalVerticalizado,
+  chave: string
+): ProgressoSubitemEdital {
+  return mapa[chave] || SUBITEM_PADRAO;
+}
+
+export function alternarCampoSubitem(
+  mapa: MapaEditalVerticalizado,
+  chave: string,
+  campo: CampoChecklistEdital
+): MapaEditalVerticalizado {
+  const atual = mapa[chave] || { ...SUBITEM_PADRAO };
+  const proximo: ProgressoSubitemEdital = {
+    ...atual,
+    [campo]: !atual[campo],
+  };
+
+  const temAlgo =
+    proximo.teoria ||
+    proximo.leiSeca ||
+    proximo.questoes ||
+    proximo.revisao1 ||
+    proximo.revisao2 ||
+    Boolean(proximo.nota?.trim());
+
+  if (!temAlgo) {
+    const copia = { ...mapa };
+    delete copia[chave];
+    return copia;
+  }
+
+  return {
+    ...mapa,
+    [chave]: proximo,
+  };
+}
+
+export function calcularEstatisticasEditalVerticalizado(
+  concurso: Concurso,
+  mapa: MapaEditalVerticalizado
+): EstatisticasEditalVerticalizado {
+  let totalSubitens = 0;
+  let subitensComTeoria = 0;
+  let subitensComLeiSeca = 0;
+  let subitensComQuestoes = 0;
+  let subitensComRev1 = 0;
+  let subitensComRev2 = 0;
+  let subitensCompletos = 0;
+  let totalChecksMarcados = 0;
+
+  const porDisciplina: EstatisticasEditalVerticalizado['porDisciplina'] = {};
+
+  for (const disc of concurso.disciplinas) {
+    let discSubitens = 0;
+    let discChecks = 0;
+    let discTeoria = 0;
+    let discQuestoes = 0;
+
+    for (const topico of disc.topicos) {
+      topico.subitens.forEach((_sub, idx) => {
+        totalSubitens++;
+        discSubitens++;
+        const chave = gerarChaveSubitemEdital(concurso.id, topico.id, idx);
+        const item = mapa[chave] || SUBITEM_PADRAO;
+
+        let checksSubitem = 0;
+        if (item.teoria) {
+          subitensComTeoria++;
+          discTeoria++;
+          checksSubitem++;
+        }
+        if (item.leiSeca) {
+          subitensComLeiSeca++;
+          checksSubitem++;
+        }
+        if (item.questoes) {
+          subitensComQuestoes++;
+          discQuestoes++;
+          checksSubitem++;
+        }
+        if (item.revisao1) {
+          subitensComRev1++;
+          checksSubitem++;
+        }
+        if (item.revisao2) {
+          subitensComRev2++;
+          checksSubitem++;
+        }
+
+        if (item.teoria && item.questoes) {
+          subitensCompletos++;
+        }
+
+        discChecks += checksSubitem;
+        totalChecksMarcados += checksSubitem;
+      });
+    }
+
+    const totalChecksPossiveis = discSubitens * 5;
+    porDisciplina[disc.id] = {
+      totalSubitens: discSubitens,
+      checksMarcados: discChecks,
+      totalChecksPossiveis,
+      percentual:
+        totalChecksPossiveis > 0 ? Math.round((discChecks / totalChecksPossiveis) * 100) : 0,
+      subitensComTeoria: discTeoria,
+      subitensComQuestoes: discQuestoes,
+    };
+  }
+
+  const totalPossivelGeral = totalSubitens * 5;
+  const percentualGeral =
+    totalPossivelGeral > 0 ? Math.round((totalChecksMarcados / totalPossivelGeral) * 100) : 0;
+
+  return {
+    totalSubitens,
+    subitensComTeoria,
+    subitensComLeiSeca,
+    subitensComQuestoes,
+    subitensComRev1,
+    subitensComRev2,
+    subitensCompletos,
+    percentualGeral,
+    porDisciplina,
+  };
+}
