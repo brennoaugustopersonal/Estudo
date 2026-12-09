@@ -840,6 +840,7 @@ interface ItemMcOficialInput {
   gabarito: 'A' | 'B' | 'C' | 'D' | 'E';
   explicacao: string;
   erroComum: string;
+  analiseAlternativas?: Partial<Record<'A' | 'B' | 'C' | 'D' | 'E', string>>;
   conceito: string;
   armadilha: string;
   estrategia: string;
@@ -868,9 +869,9 @@ function itemMcOficial(args: ItemMcOficialInput): Questao {
     justificativaAlternativas: Object.fromEntries(
       A_E.map(({ letra }) => [
         letra,
-        letra === args.gabarito
+        args.analiseAlternativas?.[letra as 'A' | 'B' | 'C' | 'D' | 'E'] || (letra === args.gabarito
           ? `Correta. ${args.explicacao}`
-          : `Incorreta. ${args.erroComum}`,
+          : `Incorreta. ${args.erroComum}`),
       ])
     ),
     conceitoChave: args.conceito,
@@ -5359,12 +5360,130 @@ export const QUESTOES_REAIS_PRF_2018_I111_I120: Questao[] = [
   }),
 ];
 
+export const QUESTOES_REAIS_FGV_PCMA_2012_FINAL: Questao[] = [
+  itemFgv2012({
+    numero: 66,
+    disciplinaId: 'dir-penal',
+    disciplinaNome: 'Noções de Direito Penal',
+    topicoId: 'concurso-pessoas-participacao',
+    topicoNome: 'Concurso de pessoas e participação',
+    enunciado: 'Com relação ao concurso de pessoas, assinale a afirmativa incorreta.',
+    alternativas: [
+      'Para a teoria da acessoriedade mínima para que haja participação punível basta que o autor tenha praticado uma conduta típica; para a da acessoriedade temperada, adotada pela maioria da doutrina, basta que a conduta do autor seja típica e ilícita; para a da acessoriedade máxima se exige que a conduta do autor seja típica, ilícita e culpável.',
+      'Para a doutrina majoritária, se o executor desiste voluntariamente da consumação do crime ou impede que o resultado se produza, responderá apenas pelos atos já praticados, beneficiando-se dessa circunstância os vários partícipes, nos termos dos artigos 15 e 29 do Código Penal.',
+      'São requisitos para o concurso de pessoas: pluralidade de agentes e de condutas; relevância causal de cada conduta; liame subjetivo entre os agentes e identidade de infração penal.',
+      'É possível a participação em delitos de mão própria.',
+      'Demonstrado que um dos concorrentes quis participar de crime menos grave, ser-lhe-á aplicada a pena deste com o aumento de metade, se previsível o resultado mais grave.',
+    ],
+    gabarito: 'E',
+    explicacao: 'A alternativa E é incorreta porque o Código Penal prevê que a pena do crime menos grave poderá ser aumentada até a metade quando previsível o resultado mais grave; não impõe aumento obrigatório de metade.',
+    erroComum: 'Transformar acréscimo legal facultativo e limitado — “até metade” — em aumento automático de metade.',
+    conceito: 'Concurso de pessoas com divergência de gravidade do crime querido.',
+    armadilha: 'A alternativa reproduz grande parte da regra correta e altera sutilmente a extensão do aumento.',
+    estrategia: 'Em regras penais com limites máximos, memorize se o juiz pode chegar até o limite ou se deve aplicá-lo obrigatoriamente.',
+    analiseAlternativas: {
+      A: 'Correta. Resume adequadamente acessoriedade mínima, temperada e máxima.',
+      B: 'Correta no contexto doutrinário da prova. A desistência voluntária/eficácia impeditiva do executor repercute nos atos já praticados e no tratamento dos partícipes.',
+      C: 'Correta. Os requisitos clássicos do concurso de pessoas são pluralidade de agentes/condutas, relevância causal, liame subjetivo e identidade de infração.',
+      D: 'Correta. É admitida participação em crime de mão própria, pois o partícipe não pratica o núcleo reservado.',
+      E: 'Incorreta — portanto, gabarito. A lei permite aumento até a metade, não aumento obrigatório de metade.',
+    },
+  }),
+  itemFgv2012({
+    numero: 68,
+    disciplinaId: 'dir-penal',
+    disciplinaNome: 'Noções de Direito Penal',
+    topicoId: 'estelionato-advogado-honorarios',
+    topicoNome: 'Estelionato em contratação profissional',
+    enunciado: 'O advogado Juarez, que se encontrava suspenso pela OAB em razão de diversas reclamações de clientes, contrata novo serviço profissional para dar início à ação cível respectiva, recebendo certa importância em dinheiro como honorários e para pagar as despesas processuais respectivas. Depois de vários meses sem dar qualquer notícia ao cliente, este descobre que o profissional nunca deu início à ação respectiva, tendo ficado com a quantia que se recusa a devolver. Efetuado o registro próprio, Juarez deve responder',
+    alternativas: [
+      'pelo crime de apropriação indébita (Art. 168 CP), tendo em tese direito à suspensão do processo.',
+      'pelo crime de estelionato (Art. 171 CP), tendo em tese direito à suspensão do processo.',
+      'pelo crime de apropriação indébita majorada (Art. 168, § 1º CP), com direito à suspensão do processo.',
+      'pelo crime de apropriação indébita majorada (artigo 168 § 1º CP), sem direito à suspensão do processo.',
+      'pelo crime de estelionato (Art. 171 CP), sem direito à suspensão do processo.',
+    ],
+    gabarito: 'B',
+    explicacao: 'A prova capitulou a conduta como estelionato: o advogado obteve vantagem ilícita em prejuízo alheio mediante engano/fraude profissional, omitindo a suspensão e não prestando o serviço contratado. A suspensão do processo era possível em tese conforme os requisitos então aplicáveis.',
+    erroComum: 'Confundir estelionato com apropriação indébita apenas porque dinheiro foi entregue ao profissional, sem observar o engano inicial que gerou a entrega.',
+    conceito: 'Fraude profissional e obtenção de vantagem ilícita em prejuízo alheio.',
+    armadilha: 'A entrega de dinheiro ao advogado sugere apropriação indébita, mas a banca valorizou o engano sobre capacidade/prestação do serviço.',
+    estrategia: 'Pergunte se a vítima entregou o dinheiro porque foi enganada quanto à real prestação possível/prometida; isso empurra para estelionato.',
+    analiseAlternativas: {
+      A: 'Incorreta. A prova não adotou apropriação indébita simples; o núcleo decisivo foi a fraude que levou o cliente a contratar e pagar.',
+      B: 'Correta. Estelionato, com possibilidade de suspensão do processo em tese.',
+      C: 'Incorreta. A capitulação não foi apropriação indébita majorada.',
+      D: 'Incorreta. Além da capitulação errada, a impossibilidade absoluta de suspensão não correspondia ao gabarito da prova.',
+      E: 'Incorreta. Embora o crime seja estelionato, a prova admitiu a suspensão do processo em tese.',
+    },
+    dificuldade: 'Difícil',
+  }),
+  itemFgv2012({
+    numero: 69,
+    disciplinaId: 'dir-penal',
+    disciplinaNome: 'Noções de Direito Penal',
+    topicoId: 'arrependimento-eficaz-lesao-grave',
+    topicoNome: 'Arrependimento eficaz e lesão corporal grave',
+    enunciado: 'Após com animus necandi esfaquear por diversas vezes seu vizinho somente pelo fato dele ter vibrado com o gol do seu time de coração, JULIANO se arrepende e leva a vítima para o hospital sendo a mesma salva por força do atendimento médico realizado. Todavia, em razão das lesões causadas, a vítima ficou impossibilitada de exercer suas ocupações habituais por 40 dias, o que foi reconhecido por laudo médico complementar. Diante deste quadro, Juliano deverá',
+    alternativas: [
+      'responder por tentativa de homicídio simples.',
+      'responder por tentativa de homicídio qualificado pelo motivo fútil.',
+      'responder por lesão corporal de natureza grave.',
+      'responder por lesão corporal simples.',
+      'ser absolvido, por ter desistido de prosseguir no crime.',
+    ],
+    gabarito: 'C',
+    explicacao: 'O arrependimento eficaz impediu a consumação do homicídio e faz o agente responder apenas pelos atos já praticados. Como a vítima ficou incapacitada para as ocupações habituais por mais de trinta dias, a resposta corresponde à lesão corporal grave.',
+    erroComum: 'Manter automaticamente tentativa de homicídio apesar do arrependimento eficaz ou transformar o arrependimento em absolvição integral.',
+    conceito: 'Arrependimento eficaz e resposta pelos atos já praticados.',
+    armadilha: 'O animus necandi inicial aponta para tentativa de homicídio, mas a conduta posterior de salvar a vítima altera a consequência jurídica.',
+    estrategia: 'Se o agente impede eficazmente o resultado, não responde pela consumação nem como tentativa plena; classifique as lesões efetivamente causadas.',
+    analiseAlternativas: {
+      A: 'Incorreta. O arrependimento eficaz afasta a solução simples de tentativa de homicídio.',
+      B: 'Incorreta. Embora o motivo fútil estivesse presente no plano inicial, a resposta penal final foi pelos atos já praticados.',
+      C: 'Correta. Incapacidade para ocupações habituais por mais de 30 dias caracteriza lesão corporal grave.',
+      D: 'Incorreta. O período de 40 dias supera o patamar da lesão simples.',
+      E: 'Incorreta. O arrependimento não apaga os atos lesivos já praticados.',
+    },
+  }),
+  itemFgv2012({
+    numero: 70,
+    disciplinaId: 'dir-penal',
+    disciplinaNome: 'Noções de Direito Penal',
+    topicoId: 'teoria-pena-trifasico',
+    topicoNome: 'Teoria da pena e método trifásico',
+    enunciado: 'Acerca da teoria da pena, indique a afirmativa incorreta.',
+    alternativas: [
+      'A pena deve ser aplicada em três etapas: no primeiro momento, é fixada a pena base com observância das circunstâncias judiciais; na segunda fase, observa-se as agravantes e as atenuantes; na terceira fase, o juiz observa as qualificadoras, causas de aumento e de diminuição de pena previstas na parte especial e geral do CP.',
+      'Nos crimes da lei de tóxicos, a quantidade e qualidade do entorpecente devem ser consideradas na primeira fase.',
+      'O regime de pena deve ser fixado com observância dos artigos 33 e 59 do Código Penal, não autorizando regime mais grave do que o permitido pela pena aplicada a opinião do julgador acerca da gravidade do delito.',
+      'Segundo jurisprudência majoritária dos tribunais superiores, a pena intermediária não pode ficar abaixo do mínimo cominado no tipo respectivo.',
+      'Ainda que o tráfico seja considerado crime assemelhado aos hediondos, aplicado o redutor do § 4º do Artigo 33 da Lei n. 11.343/06, em tese, é possível a substituição da pena privativa de liberdade por penas restritivas de direitos.',
+    ],
+    gabarito: 'A',
+    explicacao: 'A alternativa A é incorreta porque, no método trifásico, a terceira fase trata de causas de aumento e diminuição de pena; qualificadoras não integram essa fase como se fossem causas genéricas de aumento.',
+    erroComum: 'Misturar qualificadoras, que integram o tipo penal e interferem na pena-base, com majorantes e minorantes aplicadas na terceira fase.',
+    conceito: 'Método trifásico de aplicação da pena.',
+    armadilha: 'A maior parte da descrição das fases está correta; o erro está em inserir “qualificadoras” na terceira etapa.',
+    estrategia: 'Fixe: primeira fase circunstâncias judiciais; segunda agravantes/atenuantes; terceira causas de aumento e diminuição.',
+    analiseAlternativas: {
+      A: 'Incorreta — portanto, gabarito. Qualificadoras não entram na terceira fase junto às causas de aumento e diminuição.',
+      B: 'Correta no contexto da prova. Quantidade e qualidade da droga eram consideradas na fixação da pena-base em crimes de tóxicos.',
+      C: 'Correta. O regime deve observar os limites legais e não pode ser agravado pela simples opinião subjetiva sobre a gravidade do delito.',
+      D: 'Correta no entendimento jurisprudencial majoritário considerado. A pena intermediária não deve ficar abaixo do mínimo legal.',
+      E: 'Correta no contexto da prova. Com o redutor do tráfico privilegiado, admitia-se em tese a substituição quando preenchidos os requisitos legais.',
+    },
+    dificuldade: 'Difícil',
+  }),
+];
+
 export const QUESTOES_REAIS_OFICIAIS: Questao[] = [
   ...QUESTOES_REAIS_PCMA_2018,
   ...QUESTOES_REAIS_PF_2025_BLOCO1,
   ...QUESTOES_REAIS_PCMA_2018_ESPECIFICAS,
   ...QUESTOES_REAIS_FGV_PCMA_2012,
   ...QUESTOES_REAIS_FGV_PCMA_2012_CONST_ADM,
+  ...QUESTOES_REAIS_FGV_PCMA_2012_FINAL,
   ...QUESTOES_REAIS_PMMA_2026_CG,
   ...QUESTOES_REAIS_PCMA_DELEGADO_2026,
   ...QUESTOES_REAIS_DEPEN_2020,
