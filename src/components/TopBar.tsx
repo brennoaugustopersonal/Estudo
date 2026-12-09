@@ -33,6 +33,11 @@ export const TopBar: React.FC<TopBarProps> = ({ aoAbrirTutor }) => {
   ];
 
   const allNavItems = [...primaryNavItems, ...secondaryNavItems];
+  const mobilePrimaryIds: (typeof abaAtiva)[] = ['dashboard', 'edital', 'teoria', 'questoes', 'simulado'];
+  const mobilePrimaryItems = mobilePrimaryIds.map(
+    (id) => allNavItems.find((item) => item.id === id)!
+  );
+  const mobileOverflowItems = allNavItems.filter((item) => !mobilePrimaryIds.includes(item.id));
   const secondaryActive = secondaryNavItems.find((item) => item.id === abaAtiva);
 
   const concursoAtual = CONCURSOS_DATA.find((c) => c.id === concursoAtivoId) || CONCURSOS_DATA[0];
@@ -194,22 +199,61 @@ export const TopBar: React.FC<TopBarProps> = ({ aoAbrirTutor }) => {
         </div>
       </div>
 
-      {/* Mobile nav bar */}
-      <div className="lg:hidden flex items-center overflow-x-auto px-4 py-2 bg-slate-50 border-t border-slate-200 gap-2 text-xs">
-        {allNavItems.map((item) => (
+      {/* Mobile nav bar: 5 ações principais + menu Mais, evitando overflow horizontal. */}
+      <div className="lg:hidden bg-slate-50 border-t border-slate-200 text-xs">
+        <div className="grid grid-cols-6 px-2 py-2 gap-1">
+          {mobilePrimaryItems.map((item) => (
+            <button
+              key={item.id}
+              type="button"
+              onClick={() => {
+                setAbaAtiva(item.id);
+                setMenuMaisAberto(false);
+              }}
+              className={`px-1 py-2 min-h-[44px] rounded-md whitespace-nowrap transition-colors ${
+                abaAtiva === item.id
+                  ? 'bg-slate-900 text-white font-medium'
+                  : 'text-slate-600 hover:text-slate-900'
+              }`}
+            >
+              {item.rotulo}
+            </button>
+          ))}
           <button
-            key={item.id}
             type="button"
-            onClick={() => setAbaAtiva(item.id)}
-            className={`px-3 py-2 min-h-[44px] rounded-md whitespace-nowrap transition-colors ${
-              abaAtiva === item.id
+            onClick={() => setMenuMaisAberto((prev) => !prev)}
+            aria-expanded={menuMaisAberto}
+            className={`px-1 py-2 min-h-[44px] rounded-md whitespace-nowrap transition-colors inline-flex items-center justify-center gap-0.5 ${
+              mobileOverflowItems.some((item) => item.id === abaAtiva)
                 ? 'bg-slate-900 text-white font-medium'
                 : 'text-slate-600 hover:text-slate-900'
             }`}
           >
-            {item.rotulo}
+            Mais
+            <ChevronDown className="w-3 h-3" />
           </button>
-        ))}
+        </div>
+        {menuMaisAberto && (
+          <div className="grid grid-cols-2 gap-1 px-2 pb-2">
+            {mobileOverflowItems.map((item) => (
+              <button
+                key={item.id}
+                type="button"
+                onClick={() => {
+                  setAbaAtiva(item.id);
+                  setMenuMaisAberto(false);
+                }}
+                className={`px-2 py-2 min-h-[44px] rounded-md text-left transition-colors ${
+                  abaAtiva === item.id
+                    ? 'bg-slate-900 text-white font-medium'
+                    : 'bg-white text-slate-700 border border-slate-200'
+                }`}
+              >
+                {item.rotulo}
+              </button>
+            ))}
+          </div>
+        )}
       </div>
     </header>
   );

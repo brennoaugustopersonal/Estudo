@@ -40,7 +40,7 @@ const MainContent: React.FC = () => {
             {erroPersistencia}
           </div>
         )}
-        <Suspense fallback={<div className="py-16 text-center text-sm text-slate-500">Carregando módulo de estudo...</div>}>
+        <Suspense fallback={<div className="min-h-[70vh] py-16 text-center text-sm text-slate-500">Carregando módulo de estudo...</div>}>
         {abaAtiva === 'dashboard' && <PerformanceDashboard />}
         {abaAtiva === 'teoria' && <TeoriaCompletaView />}
         {abaAtiva === 'lei-seca' && <LeiSecaView />}
