@@ -16,6 +16,7 @@ import {
   QUESTOES_REAIS_PCMA_2018,
   QUESTOES_REAIS_PCMA_2018_Q11_Q20,
   QUESTOES_REAIS_PCMA_2018_ESP_Q21_Q34,
+  QUESTOES_REAIS_PCMA_2018_ESP_Q45_Q52,
   QUESTOES_REAIS_PCMA_2018_ESPECIFICAS,
   QUESTOES_REAIS_PRF_2018,
   QUESTOES_REAIS_PRF_2018_I101_I110,
@@ -2089,6 +2090,46 @@ const CADERNOS_COMPLETOS_RAW: CadernoCompletoRaw[] = [
           : q.numeroOriginal <= 28
             ? 'bloco-real-pf2025-penal-processual'
             : 'bloco-real-pf2025-direitos-humanos',
+    })),
+  },
+  {
+    id: 'caderno-real-pcma2018-especificas-q45-q52',
+    concursoId: 'pcma-investigador',
+    titulo: 'Simulado Real PCMA 2018 — Específicos, questões oficiais 45 a 52',
+    subtitulo: 'Recorte oficial múltipla escolha do caderno Cebraspe PCMA 2018: Penal e Processual Penal. Não é a prova completa.',
+    banca: 'CEBRASPE / CESPE',
+    anoReferencia: 2018,
+    formato: 'MULTIPLA_ESCOLHA',
+    duracaoMinutos: 24,
+    fatorPenalidade: 0,
+    notaCortePercentual: 50,
+    textosBase: [
+      {
+        id: 'txt-real-pcma2018-esp45-52',
+        titulo: 'Comandos oficiais — Penal e Processual Penal PCMA 2018',
+        referencia: 'Caderno oficial 373_SSPMA_APC_002_01 — questões 45 a 52',
+        categoria: 'LEGISLACAO_ESPECIAL',
+        paragrafos: [
+          'As questões 45 e 46 trataram de crime continuado e coação moral irresistível.',
+          'As questões 47 a 52 trataram de lei processual no tempo, inquérito, ação penal, competência, interceptação telefônica e prisão temporária.',
+        ],
+      },
+    ],
+    blocos: [
+      {
+        id: 'bloco-real-pcma2018-esp45-52',
+        nome: 'Questões 45–52 — Penal e Processual Penal',
+        descricao: 'Crime continuado, culpabilidade, inquérito, ação penal, competência, prova e prisão temporária.',
+        notaMinimaBloco: 4,
+        questoesIds: [
+          'real-pcma2018esp-q45', 'real-pcma2018esp-q46', 'real-pcma2018esp-q47', 'real-pcma2018esp-q48', 'real-pcma2018esp-q49', 'real-pcma2018esp-q50', 'real-pcma2018esp-q51', 'real-pcma2018esp-q52',
+        ],
+      },
+    ],
+    questoes: QUESTOES_REAIS_PCMA_2018_ESP_Q45_Q52.map((q) => ({
+      ...q,
+      textoBaseId: 'txt-real-pcma2018-esp45-52',
+      blocoId: 'bloco-real-pcma2018-esp45-52',
     })),
   },
   {
