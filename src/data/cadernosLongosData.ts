@@ -29,6 +29,8 @@ import {
   QUESTOES_REAIS_PCMA_DELEGADO_2026_Q35_Q40,
   QUESTOES_REAIS_PCMA_DELEGADO_2026_Q41_Q50,
   QUESTOES_REAIS_PCMA_DELEGADO_2026_Q53_Q60,
+  QUESTOES_REAIS_PCMA_DELEGADO_2026_Q61_Q64,
+  QUESTOES_REAIS_PCMA_DELEGADO_2026_Q65_Q70,
   QUESTOES_REAIS_PF_2025_BLOCO1,
   QUESTOES_REAIS_PF_2025_I1_I16,
   QUESTOES_REAIS_PF_2025_I35_I44,
@@ -2483,6 +2485,46 @@ const CADERNOS_COMPLETOS_RAW: CadernoCompletoRaw[] = [
       ...q,
       textoBaseId: 'txt-real-pmma2026-uc-logica',
       blocoId: 'bloco-real-pmma2026-uc-logica',
+    })),
+  },
+  {
+    id: 'caderno-real-pcmadelegado2026-q61-q70',
+    concursoId: 'pcma-investigador',
+    titulo: 'Simulado Real PCMA Delegado 2026 — questões oficiais 61 a 70',
+    subtitulo: 'Recorte oficial múltipla escolha do caderno Cebraspe PCMA Delegado 2026: Direito Penal e Processual Penal. Não é a prova completa.',
+    banca: 'CEBRASPE / CESPE',
+    anoReferencia: 2026,
+    formato: 'MULTIPLA_ESCOLHA',
+    duracaoMinutos: 30,
+    fatorPenalidade: 0,
+    notaCortePercentual: 50,
+    textosBase: [
+      {
+        id: 'txt-real-pcmadelegado2026-q61-70',
+        titulo: 'Comandos oficiais — PCMA Delegado 2026 q61–70',
+        referencia: 'Caderno oficial 244_PCMA_DELEGADO_001_01 — questões 61 a 70',
+        categoria: 'LEGISLACAO_ESPECIAL',
+        paragrafos: [
+          'As questões 61 a 64 trataram de feminicídio, furto, prescrição penal e crimes contra a liberdade pessoal.',
+          'As questões 65 a 70 trataram de lei processual no tempo, indiciamento, ação penal subsidiária, conexão e continência, reconhecimento de pessoa e transação penal.',
+        ],
+      },
+    ],
+    blocos: [
+      {
+        id: 'bloco-real-pcmadelegado2026-q61-70',
+        nome: 'Questões 61–70 — Penal e Processual Penal',
+        descricao: 'Feminicídio, furto, prescrição, liberdade pessoal e institutos processuais penais.',
+        notaMinimaBloco: 5,
+        questoesIds: [
+          'real-pcmadelegado2026-q61', 'real-pcmadelegado2026-q62', 'real-pcmadelegado2026-q63', 'real-pcmadelegado2026-q64', 'real-pcmadelegado2026-q65', 'real-pcmadelegado2026-q66', 'real-pcmadelegado2026-q67', 'real-pcmadelegado2026-q68', 'real-pcmadelegado2026-q69', 'real-pcmadelegado2026-q70',
+        ],
+      },
+    ],
+    questoes: [...QUESTOES_REAIS_PCMA_DELEGADO_2026_Q61_Q64, ...QUESTOES_REAIS_PCMA_DELEGADO_2026_Q65_Q70].map((q) => ({
+      ...q,
+      textoBaseId: 'txt-real-pcmadelegado2026-q61-70',
+      blocoId: 'bloco-real-pcmadelegado2026-q61-70',
     })),
   },
   {
