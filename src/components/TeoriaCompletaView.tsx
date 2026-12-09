@@ -48,6 +48,7 @@ export const TeoriaCompletaView: React.FC = () => {
   const [termoBusca, setTermoBusca] = useState<string>('');
   const [respostasMiniQuiz, setRespostasMiniQuiz] = useState<Record<string, number>>({});
   const articleRef = useRef<HTMLElement>(null);
+  const rolarAposDeepLinkRef = useRef(false);
 
   // Consome deep-link vindo do Edital Verticalizado ou da Matriz de Sinergia
   useEffect(() => {
@@ -60,10 +61,19 @@ export const TeoriaCompletaView: React.FC = () => {
           : mod.topicos[0];
         setTopicoAtivoId((top || mod.topicos[0]).id);
         setTermoBusca('');
+        rolarAposDeepLinkRef.current = true;
       }
       setTeoriaPreset(null);
     }
   }, [teoriaPreset, setTeoriaPreset]);
+
+  useEffect(() => {
+    if (!rolarAposDeepLinkRef.current) return;
+    rolarAposDeepLinkRef.current = false;
+    requestAnimationFrame(() => {
+      articleRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  }, [disciplinaAtivaId, topicoAtivoId]);
 
   // Ao trocar de carreira manualmente, seleciona a primeira matéria prioritária
   useEffect(() => {

@@ -92,3 +92,25 @@ test('questionBankQuality: nenhuma explicação idêntica é replicada em massa 
     `explicação replicada ${piores[0].quantidade}x no mesmo tópico: ${piores[0].chave.slice(0, 180)}`
   );
 });
+
+test('questionBankQuality: questões curadas PCMA 2026 comentam cada distrator sem texto genérico repetido', () => {
+  const pcmaMc = QUESTOES_DATA.filter(
+    (q) => q.id.startsWith('pcma26-') && q.id.includes('-mc-') && q.formato === 'MULTIPLA_ESCOLHA'
+  );
+
+  assert.ok(pcmaMc.length >= 20, `banco curado PCMA26 muito pequeno (${pcmaMc.length})`);
+
+  for (const questao of pcmaMc) {
+    const incorretas = (questao.alternativas || []).filter((a) => a.letra !== questao.gabaritoOficial);
+    const justificativas = incorretas.map((a) => questao.justificativaAlternativas?.[a.letra] || '');
+    assert.equal(
+      new Set(justificativas).size,
+      incorretas.length,
+      `${questao.id} repete a mesma análise para distratores diferentes`
+    );
+    assert.ok(
+      justificativas.every((j) => j.includes('A alternativa erra ao afirmar')),
+      `${questao.id} possui distrator sem análise específica`
+    );
+  }
+});

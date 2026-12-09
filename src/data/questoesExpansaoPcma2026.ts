@@ -473,7 +473,7 @@ export function gerarQuestoesPcma2026(): Questao[] {
         corretaJust: fato.explicacao,
         distratores: fato.distratores.map((texto) => ({
           texto: texto.charAt(0).toUpperCase() + texto.slice(1) + '.',
-          just: `Incompatível com o núcleo correto: ${fato.conceito}`,
+          just: `A alternativa erra ao afirmar que ${texto}; o núcleo correto é que ${fato.correta}. Armadilha explorada: ${fato.armadilha}`,
         })),
         explicacao: `${fato.explicacao} Conceito-chave: ${fato.conceito}`,
         conceitoChave: fato.conceito,
