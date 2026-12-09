@@ -24,6 +24,7 @@ import {
   QUESTOES_REAIS_PCMA_DELEGADO_2026,
   QUESTOES_REAIS_PF_2025_BLOCO1,
   QUESTOES_REAIS_PF_2025_I1_I16,
+  QUESTOES_REAIS_PF_2025_I35_I44,
   QUESTOES_REAIS_PMMA_2026_CG,
   QUESTOES_REAIS_PMMA_2026_I1_I21,
   QUESTOES_REAIS_PMMA_2026_I36_I44,
@@ -1866,6 +1867,46 @@ const CADERNOS_COMPLETOS_RAW: CadernoCompletoRaw[] = [
       ...q,
       textoBaseId: (q.numeroOriginal || 0) <= 8 ? 'txt-real-pf2025-narrativas' : 'txt-real-pf2025-manual-administrativo',
       blocoId: (q.numeroOriginal || 0) <= 8 ? 'bloco-real-pf2025-portugues' : (q.numeroOriginal || 0) <= 10 ? 'bloco-real-pf2025-manual' : 'bloco-real-pf2025-administrativo',
+    })),
+  },
+  {
+    id: 'caderno-real-pf2025-i35-i44',
+    concursoId: 'pf-agente',
+    titulo: 'Simulado Real PF 2025 — Bloco I, itens válidos 35 a 44',
+    subtitulo: 'Recorte oficial Certo/Errado do caderno Cebraspe PF 2025: ECA, segurança privada, drogas, tortura, identificação civil, crimes cibernéticos, armas e meio ambiente. Não é a prova completa; item 37 foi excluído por anulação.',
+    banca: 'CEBRASPE / CESPE',
+    anoReferencia: 2025,
+    formato: 'CERTO_ERRADO',
+    duracaoMinutos: 18,
+    fatorPenalidade: 1,
+    notaCortePercentual: 50,
+    textosBase: [
+      {
+        id: 'txt-real-pf2025-legislacao-especial',
+        titulo: 'Comandos oficiais — legislação especial PF 2025',
+        referencia: 'Caderno oficial 106_PF_CB2_01 — itens válidos 35 a 44; item 37 anulado excluído',
+        categoria: 'LEGISLACAO_ESPECIAL',
+        paragrafos: [
+          'Os itens 35 a 39 foram vinculados às Leis n.º 14.967/2024, n.º 13.445/2017, n.º 11.343/2006, n.º 9.455/1997 e n.º 8.069/1990.',
+          'Os itens 40 a 44 foram vinculados às Leis n.º 10.826/2003, n.º 9.605/1998, n.º 10.446/2002 e n.º 7.116/1983, bem como ao Decreto n.º 11.797/2023.',
+        ],
+      },
+    ],
+    blocos: [
+      {
+        id: 'bloco-real-pf2025-legislacao-especial',
+        nome: 'Itens válidos 35–44 — Legislação especial',
+        descricao: 'Socioeducativo, segurança privada, drogas, tortura, identificação, internet, armas e crimes ambientais.',
+        notaMinimaBloco: 5,
+        questoesIds: [
+          'real-pf2025-i35', 'real-pf2025-i36', 'real-pf2025-i38', 'real-pf2025-i39', 'real-pf2025-i40', 'real-pf2025-i41', 'real-pf2025-i42', 'real-pf2025-i43', 'real-pf2025-i44',
+        ],
+      },
+    ],
+    questoes: QUESTOES_REAIS_PF_2025_I35_I44.map((q) => ({
+      ...q,
+      textoBaseId: 'txt-real-pf2025-legislacao-especial',
+      blocoId: 'bloco-real-pf2025-legislacao-especial',
     })),
   },
   {
