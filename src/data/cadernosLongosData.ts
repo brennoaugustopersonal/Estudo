@@ -15,6 +15,7 @@ import {
   QUESTOES_REAIS_PCMA_2018,
   QUESTOES_REAIS_PCMA_2018_ESPECIFICAS,
   QUESTOES_REAIS_PRF_2018,
+  QUESTOES_REAIS_PRF_2018_I101_I110,
   QUESTOES_REAIS_PRF_2021,
   QUESTOES_REAIS_PF_2018,
   QUESTOES_REAIS_PF_2021,
@@ -2095,6 +2096,49 @@ const CADERNOS_COMPLETOS_RAW: CadernoCompletoRaw[] = [
       ...q,
       textoBaseId: 'txt-real-prf2018-adm-const',
       blocoId: 'bloco-real-prf2018-adm-const',
+    })),
+  },
+  {
+    id: 'caderno-real-prf2018-i101-i110',
+    concursoId: 'transito-nacional',
+    titulo: 'Simulado Real PRF 2018/2019 — itens válidos oficiais 101 a 110',
+    subtitulo: 'Recorte oficial verificado Cebraspe da prova de Policial Rodoviário Federal: descaminho, flagrante, legalidade penal, tráfico de pessoas e busca domiciliar. Não é a prova completa; item 109 foi excluído por anulação.',
+    banca: 'CEBRASPE / CESPE',
+    anoReferencia: 2019,
+    formato: 'CERTO_ERRADO',
+    duracaoMinutos: 18,
+    fatorPenalidade: 1,
+    notaCortePercentual: 50,
+    textosBase: [
+      {
+        id: 'txt-real-prf2018-penal-processual',
+        titulo: 'Recorte oficial PRF 2018/2019 — descaminho, flagrante e legalidade penal',
+        referencia: 'Caderno oficial Cebraspe PRF Edital 2018, aplicação 2019 — Policial Rodoviário Federal — itens válidos 101 a 110; item 109 anulado excluído',
+        categoria: 'LEGISLACAO_ESPECIAL',
+        paragrafos: [
+          'Um motorista e um servidor público passageiro de um caminhão que transportava produtos estrangeiros passaram por bloqueio policial em rodovia federal na zona de fronteira. O servidor alegou desconhecer os produtos e disse ter apenas pego carona.',
+          'Após homicídio doloso com arma de fogo, policiais abordaram a cerca de 200 km do local do delito um veículo suspeito usado na fuga. O condutor recebeu voz de prisão e foi apreendida arma de fogo em sua posse, supostamente utilizada no crime.',
+          'O art. 1º do Código Penal dispõe que não há crime sem lei anterior que o defina e não há pena sem prévia cominação legal.',
+          'Em abordagem na fronteira, o motorista confessou ter sido pago para transportar duas adolescentes a país vizinho, onde seriam exploradas sexualmente. Elas informaram grave ameaça e ausência de consentimento.',
+        ],
+      },
+    ],
+    blocos: [
+      {
+        id: 'bloco-real-prf2018-penal-processual',
+        nome: 'Itens válidos 101–110 — Penal e processo penal',
+        descricao: 'Descaminho, flagrante, APF, legalidade penal, tráfico de pessoas e entrada forçada em domicílio.',
+        notaMinimaBloco: 5,
+        questoesIds: [
+          'real-prf2018-i101', 'real-prf2018-i102', 'real-prf2018-i103', 'real-prf2018-i104', 'real-prf2018-i105',
+          'real-prf2018-i106', 'real-prf2018-i107', 'real-prf2018-i108', 'real-prf2018-i110',
+        ],
+      },
+    ],
+    questoes: QUESTOES_REAIS_PRF_2018_I101_I110.map((q) => ({
+      ...q,
+      textoBaseId: 'txt-real-prf2018-penal-processual',
+      blocoId: 'bloco-real-prf2018-penal-processual',
     })),
   },
   {
