@@ -40,6 +40,8 @@ export const TutorChatModal: React.FC<TutorChatModalProps> = ({ aberto, aoFechar
   const [erro, setErro] = useState<string | null>(null);
 
   const fimMensagensRef = useRef<HTMLDivElement>(null);
+  const modalRef = useRef<HTMLDivElement>(null);
+  const entradaRef = useRef<HTMLTextAreaElement>(null);
 
   const sugestoesPerguntas = [
     'Qual a diferença entre medidas administrativas e penalidades no CTB?',
@@ -55,11 +57,40 @@ export const TutorChatModal: React.FC<TutorChatModalProps> = ({ aberto, aoFechar
 
   useEffect(() => {
     if (!aberto) return;
+    const elementoAnterior = document.activeElement as HTMLElement | null;
+    const overflowAnterior = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    window.setTimeout(() => entradaRef.current?.focus(), 30);
+
     const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') aoFechar();
+      if (e.key === 'Escape') {
+        aoFechar();
+        return;
+      }
+      if (e.key !== 'Tab' || !modalRef.current) return;
+      const focaveis = Array.from(
+        modalRef.current.querySelectorAll<HTMLElement>(
+          'button:not([disabled]), textarea:not([disabled]), input:not([disabled]), select:not([disabled]), a[href], [tabindex]:not([tabindex="-1"])'
+        )
+      ).filter((el) => el.offsetParent !== null);
+      if (focaveis.length === 0) return;
+      const primeiro = focaveis[0];
+      const ultimo = focaveis[focaveis.length - 1];
+      if (e.shiftKey && document.activeElement === primeiro) {
+        e.preventDefault();
+        ultimo.focus();
+      } else if (!e.shiftKey && document.activeElement === ultimo) {
+        e.preventDefault();
+        primeiro.focus();
+      }
     };
+
     window.addEventListener('keydown', onKeyDown);
-    return () => window.removeEventListener('keydown', onKeyDown);
+    return () => {
+      window.removeEventListener('keydown', onKeyDown);
+      document.body.style.overflow = overflowAnterior;
+      elementoAnterior?.focus?.();
+    };
   }, [aberto, aoFechar]);
 
   if (!aberto) return null;
@@ -140,9 +171,9 @@ export const TutorChatModal: React.FC<TutorChatModalProps> = ({ aberto, aoFechar
       role="dialog"
       aria-modal="true"
       aria-labelledby="tutor-modal-title"
-      className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-slate-900/60 backdrop-blur-xs"
+      className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-slate-900/60 backdrop-blur-xs safe-area-top safe-area-bottom"
     >
-      <div className="bg-white rounded-2xl border border-slate-200 shadow-2xl w-full max-w-3xl h-[90vh] max-h-[750px] flex flex-col overflow-hidden animate-in fade-in zoom-in-95 duration-150">
+      <div ref={modalRef} className="bg-white rounded-2xl border border-slate-200 shadow-2xl w-full max-w-3xl h-[90dvh] max-h-[750px] flex flex-col overflow-hidden animate-in fade-in zoom-in-95 duration-150">
         {/* Header do Tutor */}
         <div className="px-5 py-4 border-b border-slate-200 bg-slate-900 text-white flex items-center justify-between">
           <div className="flex items-center gap-3">
@@ -274,8 +305,9 @@ export const TutorChatModal: React.FC<TutorChatModalProps> = ({ aberto, aoFechar
         </div>
 
         {/* Input Bar */}
-        <div className="p-3 bg-white border-t border-slate-200 flex items-end gap-2">
+        <div className="p-3 bg-white border-t border-slate-200 flex items-end gap-2 safe-area-bottom">
           <textarea
+            ref={entradaRef}
             rows={2}
             value={entradaTexto}
             onChange={(e) => setEntradaTexto(e.target.value)}

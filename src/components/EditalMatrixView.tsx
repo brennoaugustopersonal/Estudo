@@ -603,14 +603,16 @@ export const EditalMatrixView: React.FC = () => {
                                               {COLUNAS_CHECKLIST.map((col) => {
                                                 const marcado = Boolean(progresso[col.campo]);
                                                 return (
-                                                  <td key={col.campo} className="py-2.5 px-2 text-center">
-                                                    <input
-                                                      type="checkbox"
-                                                      checked={marcado}
-                                                      onChange={() => alternarCheckEditalSubitem(chave, col.campo)}
-                                                      aria-label={`${col.sigla} — ${subitem}`}
-                                                      className="w-4 h-4 rounded border-slate-300 text-slate-900 focus:ring-slate-900 cursor-pointer accent-slate-900"
-                                                    />
+                                                  <td key={col.campo} className="py-1 px-1 text-center">
+                                                    <label className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center cursor-pointer">
+                                                      <input
+                                                        type="checkbox"
+                                                        checked={marcado}
+                                                        onChange={() => alternarCheckEditalSubitem(chave, col.campo)}
+                                                        aria-label={`${col.sigla} — ${subitem}`}
+                                                        className="w-5 h-5 rounded border-slate-300 text-slate-900 focus:ring-slate-900 cursor-pointer accent-slate-900"
+                                                      />
+                                                    </label>
                                                   </td>
                                                 );
                                               })}

@@ -60,7 +60,7 @@ const MainContent: React.FC = () => {
 
       {/* Toast Notificação de Medalha Desbloqueada */}
       {notificacaoMedalhaRecente && (
-        <div className="fixed bottom-6 right-6 z-50 max-w-sm w-full bg-white border border-emerald-500 rounded-2xl p-4 shadow-2xl flex items-start gap-3">
+        <div className="fixed bottom-6 right-6 z-50 max-w-sm w-full bg-white border border-emerald-500 rounded-2xl p-4 shadow-2xl flex items-start gap-3 safe-area-bottom">
           <div className="w-10 h-10 rounded-xl bg-amber-50 text-amber-600 border border-amber-300 flex items-center justify-center shrink-0">
             <MedalIcon nomeIcone={notificacaoMedalhaRecente.icone} desbloqueada={true} />
           </div>
