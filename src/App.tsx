@@ -1,4 +1,4 @@
-import React, { Suspense, lazy, useState } from 'react';
+import React, { Suspense, lazy, useEffect, useState } from 'react';
 import { AppProvider, useApp } from './context/AppContext';
 import { TopBar } from './components/TopBar';
 import { TutorChatModal } from './components/TutorChatModal';
@@ -29,6 +29,10 @@ const MainContent: React.FC = () => {
     erroPersistencia,
   } = useApp();
   const [tutorAberto, setTutorAberto] = useState(false);
+
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [abaAtiva]);
 
   return (
     <div className="min-h-screen flex flex-col bg-[#F8FAFC]">

@@ -164,115 +164,17 @@ export const QuestionSolverView: React.FC = () => {
   const indiceSeguro = Math.min(indiceQuestao, Math.max(0, questoesFiltradas.length - 1));
   const questaoAtual: Questao | undefined = questoesFiltradas[indiceSeguro];
 
-  // Reset timer on question change
-  useEffect(() => {
-    setTempoInicio(Date.now());
-    setRespostaSelecionada('');
-    setRespondida(false);
-    setTipoErro(undefined);
-  }, [indiceSeguro, filtroConcurso, filtroBanca, filtroTipo, filtroDisciplina, termoBusca, sementeEmbaralhar]);
-
-  if (bancoQuestoesCarregando && todasQuestoes.length === 0) {
-    return (
-      <div className="bg-white border border-slate-200 rounded-xl p-8 text-center text-sm text-slate-600">
-        Carregando banco local de questões sob demanda...
-      </div>
-    );
-  }
-
-  if (!questaoAtual) {
-    return (
-      <div className="bg-white border border-slate-200 rounded-xl p-8 text-center space-y-3">
-        <HelpCircle className="w-8 h-8 text-slate-400 mx-auto" />
-        <h3 className="font-bold text-slate-900 text-base">Nenhuma questão encontrada com os filtros selecionados</h3>
-        <p className="text-xs text-slate-500">Tente alterar os filtros de carreira, banca, disciplina ou busca.</p>
-        <button
-          onClick={() => {
-            setFiltroConcurso('TODOS');
-            setFiltroBanca('TODAS');
-            setFiltroTipo('TODOS');
-            setFiltroDisciplina('TODAS');
-            setTermoBusca('');
-            setIndiceQuestao(0);
-          }}
-          className="px-4 py-2 text-xs font-semibold text-white bg-slate-900 rounded-md cursor-pointer"
-        >
-          Limpar Filtros
-        </button>
-      </div>
-    );
-  }
-
-  const ehFavorita = questoesFavoritas.includes(questaoAtual.id);
-  const acertou = respondida && respostaSelecionada.toUpperCase() === questaoAtual.gabaritoOficial.toUpperCase();
-
-  const handleConfirmarResposta = () => {
-    if (!respostaSelecionada || respondida) return;
-    const duracaoSegundos = Math.max(1, Math.round((Date.now() - tempoInicio) / 1000));
-    setRespondida(true);
-    registrarTentativa(questaoAtual, respostaSelecionada, duracaoSegundos, confianca, tipoErro);
+  const limparFiltros = () => {
+    setFiltroConcurso('TODOS');
+    setFiltroBanca('TODAS');
+    setFiltroTipo('TODOS');
+    setFiltroDisciplina('TODAS');
+    setTermoBusca('');
+    setIndiceQuestao(0);
   };
 
-  const handleIrParaQuestao = (e: React.FormEvent) => {
-    e.preventDefault();
-    const num = parseInt(irParaInput, 10);
-    if (!Number.isNaN(num) && num >= 1 && num <= questoesFiltradas.length) {
-      setIndiceQuestao(num - 1);
-      setIrParaInput('');
-    }
-  };
-
-  return (
-    <div className="space-y-6">
-      {/* Header com Filtros */}
-      <div className="space-y-3 border-b border-slate-200 pb-4">
-        <div className="flex flex-col md:flex-row md:items-center justify-between gap-3">
-          <div>
-            <div className="flex items-center gap-2 text-xs text-slate-500 mb-1">
-              <span>Banco Completo de Questões (Oficiais + Calibradas)</span>
-              <span aria-hidden="true">·</span>
-              <span className="font-semibold text-slate-800">
-                {questoesFiltradas.length.toLocaleString('pt-BR')} itens disponíveis
-              </span>
-              <span aria-hidden="true">·</span>
-              <span>Total no acervo: {todasQuestoes.length.toLocaleString('pt-BR')}</span>
-            </div>
-            <h1 className="text-2xl font-bold tracking-tight text-slate-900">
-              Resolução com Análise de Distratores
-            </h1>
-          </div>
-
-          <div className="flex items-center gap-2">
-            <div className="relative flex-1 sm:w-64">
-              <Search className="w-3.5 h-3.5 text-slate-400 absolute left-2.5 top-1/2 -translate-y-1/2 pointer-events-none" />
-              <input
-                type="search"
-                aria-label="Buscar questões por palavra-chave, artigo ou tópico"
-                value={termoBusca}
-                onChange={(e) => {
-                  setTermoBusca(e.target.value);
-                  setIndiceQuestao(0);
-                }}
-                placeholder="Buscar artigo, lei, tópico..."
-                className="w-full pl-8 pr-3 py-1.5 text-xs bg-white border border-slate-200 rounded-lg text-slate-800 placeholder:text-slate-400 focus:outline-none focus:border-slate-400"
-              />
-            </div>
-
-            <button
-              type="button"
-              onClick={() => {
-                setSementeEmbaralhar((prev) => prev + 1);
-                setIndiceQuestao(0);
-              }}
-              title="Embaralhar ordem das questões filtradas"
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 border border-slate-200 rounded-lg transition-colors cursor-pointer shrink-0"
-            >
-              <Shuffle className="w-3.5 h-3.5" />
-              Embaralhar
-            </button>
-          </div>
-        </div>
-
+  const barraFiltros = (
+    <>
         {/* Barra de Filtros */}
         <div className="flex flex-wrap items-center gap-2 text-xs">
           <div className="flex items-center gap-1.5 bg-slate-100 p-1 rounded-lg border border-slate-200">
@@ -344,6 +246,123 @@ export const QuestionSolverView: React.FC = () => {
             <option value="INEDITA">Questões Inéditas Calibradas</option>
           </select>
         </div>
+    </>
+  );
+
+  const campoBusca = (
+            <div className="relative flex-1 sm:w-64">
+              <Search className="w-3.5 h-3.5 text-slate-400 absolute left-2.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+              <input
+                type="search"
+                aria-label="Buscar questões por palavra-chave, artigo ou tópico"
+                value={termoBusca}
+                onChange={(e) => {
+                  setTermoBusca(e.target.value);
+                  setIndiceQuestao(0);
+                }}
+                placeholder="Buscar artigo, lei, tópico..."
+                className="w-full pl-8 pr-3 py-1.5 text-xs bg-white border border-slate-200 rounded-lg text-slate-800 placeholder:text-slate-400 focus:outline-none focus:border-slate-400"
+              />
+            </div>
+  );
+
+  // Reset timer on question change
+  useEffect(() => {
+    setTempoInicio(Date.now());
+    setRespostaSelecionada('');
+    setRespondida(false);
+    setTipoErro(undefined);
+  }, [indiceSeguro, filtroConcurso, filtroBanca, filtroTipo, filtroDisciplina, termoBusca, sementeEmbaralhar]);
+
+  if (bancoQuestoesCarregando && todasQuestoes.length === 0) {
+    return (
+      <div className="bg-white border border-slate-200 rounded-xl p-8 text-center text-sm text-slate-600">
+        Carregando banco local de questões sob demanda...
+      </div>
+    );
+  }
+
+  if (!questaoAtual) {
+    return (
+      <div className="space-y-6">
+        <div className="space-y-3 border-b border-slate-200 pb-4">
+          <div className="max-w-md">{campoBusca}</div>
+          {barraFiltros}
+        </div>
+        <div className="bg-white border border-slate-200 rounded-xl p-8 text-center space-y-3">
+        <HelpCircle className="w-8 h-8 text-slate-400 mx-auto" />
+        <h3 className="font-bold text-slate-900 text-base">Nenhuma questão encontrada com os filtros selecionados</h3>
+        <p className="text-xs text-slate-500">Tente alterar os filtros de carreira, banca, disciplina ou busca.</p>
+        <button
+          onClick={limparFiltros}
+          className="px-4 py-2 text-xs font-semibold text-white bg-slate-900 rounded-md cursor-pointer"
+        >
+          Limpar Filtros
+        </button>
+        </div>
+      </div>
+    );
+  }
+
+  const ehFavorita = questoesFavoritas.includes(questaoAtual.id);
+  const acertou = respondida && respostaSelecionada.toUpperCase() === questaoAtual.gabaritoOficial.toUpperCase();
+
+  const handleConfirmarResposta = () => {
+    if (!respostaSelecionada || respondida) return;
+    const duracaoSegundos = Math.max(1, Math.round((Date.now() - tempoInicio) / 1000));
+    setRespondida(true);
+    registrarTentativa(questaoAtual, respostaSelecionada, duracaoSegundos, confianca, tipoErro);
+  };
+
+  const handleIrParaQuestao = (e: React.FormEvent) => {
+    e.preventDefault();
+    const num = parseInt(irParaInput, 10);
+    if (!Number.isNaN(num) && num >= 1 && num <= questoesFiltradas.length) {
+      setIndiceQuestao(num - 1);
+      setIrParaInput('');
+    }
+  };
+
+  return (
+    <div className="space-y-6">
+      {/* Header com Filtros */}
+      <div className="space-y-3 border-b border-slate-200 pb-4">
+        <div className="flex flex-col md:flex-row md:items-center justify-between gap-3">
+          <div>
+            <div className="flex items-center gap-2 text-xs text-slate-500 mb-1">
+              <span>Banco Completo de Questões (Oficiais + Calibradas)</span>
+              <span aria-hidden="true">·</span>
+              <span className="font-semibold text-slate-800">
+                {questoesFiltradas.length.toLocaleString('pt-BR')} itens disponíveis
+              </span>
+              <span aria-hidden="true">·</span>
+              <span>Total no acervo: {todasQuestoes.length.toLocaleString('pt-BR')}</span>
+            </div>
+            <h1 className="text-2xl font-bold tracking-tight text-slate-900">
+              Resolução com Análise de Distratores
+            </h1>
+          </div>
+
+          <div className="flex items-center gap-2">
+            {campoBusca}
+
+            <button
+              type="button"
+              onClick={() => {
+                setSementeEmbaralhar((prev) => prev + 1);
+                setIndiceQuestao(0);
+              }}
+              title="Embaralhar ordem das questões filtradas"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 border border-slate-200 rounded-lg transition-colors cursor-pointer shrink-0"
+            >
+              <Shuffle className="w-3.5 h-3.5" />
+              Embaralhar
+            </button>
+          </div>
+        </div>
+
+        {barraFiltros}
+
       </div>
 
       {/* Cartão Principal da Questão */}
@@ -500,7 +519,7 @@ export const QuestionSolverView: React.FC = () => {
           <div className="space-y-4 pt-4 border-t border-slate-200 text-xs">
             {/* Status Acerto / Erro */}
             <div
-              className={`p-4 rounded-xl flex items-center justify-between ${
+              className={`p-4 rounded-xl flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 ${
                 acertou ? 'bg-emerald-50 text-emerald-950 border border-emerald-200' : 'bg-rose-50 text-rose-950 border border-rose-200'
               }`}
             >
@@ -522,8 +541,8 @@ export const QuestionSolverView: React.FC = () => {
 
               {/* Classificação do Erro se errou ou se foi chute */}
               {(!acertou || confianca === 'BAIXA') && (
-                <div className="flex items-center gap-1.5 text-xs">
-                  <span className="text-slate-600 font-semibold">Motivo do erro:</span>
+                <div className="flex w-full sm:w-auto flex-col sm:flex-row sm:items-center gap-1.5 text-xs min-w-0">
+                  <span className="text-slate-600 font-semibold shrink-0">Motivo do erro:</span>
                   <select
                     value={tipoErro || (confianca === 'BAIXA' ? 'CHUTE' : 'FALTA_CONHECIMENTO')}
                     onChange={(e) => {
@@ -531,7 +550,7 @@ export const QuestionSolverView: React.FC = () => {
                       setTipoErro(classificacao);
                       atualizarTipoErroTentativa(questaoAtual.id, classificacao);
                     }}
-                    className="text-xs font-medium px-2 py-1 rounded bg-white border border-slate-300 text-slate-800 focus:outline-none"
+                    className="w-full sm:w-auto max-w-full text-xs font-medium px-2 py-1 rounded bg-white border border-slate-300 text-slate-800 focus:outline-none"
                   >
                     <option value="FALTA_CONHECIMENTO">Falta de Conhecimento</option>
                     <option value="DESATENCAO">Desatenção / Pegadinha</option>

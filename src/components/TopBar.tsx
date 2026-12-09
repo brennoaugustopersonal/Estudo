@@ -200,8 +200,8 @@ export const TopBar: React.FC<TopBarProps> = ({ aoAbrirTutor }) => {
       </div>
 
       {/* Mobile nav bar: 5 ações principais + menu Mais, evitando overflow horizontal. */}
-      <div className="lg:hidden bg-slate-50 border-t border-slate-200 text-xs">
-        <div className="grid grid-cols-6 px-2 py-2 gap-1">
+      <div className="lg:hidden bg-slate-50 border-t border-slate-200 text-[11px]">
+        <div className="grid grid-cols-6 px-1.5 py-2 gap-0.5">
           {mobilePrimaryItems.map((item) => (
             <button
               key={item.id}
@@ -210,7 +210,7 @@ export const TopBar: React.FC<TopBarProps> = ({ aoAbrirTutor }) => {
                 setAbaAtiva(item.id);
                 setMenuMaisAberto(false);
               }}
-              className={`px-1 py-2 min-h-[44px] rounded-md whitespace-nowrap transition-colors ${
+              className={`px-0.5 py-2 min-h-[44px] rounded-md whitespace-nowrap tracking-tight transition-colors ${
                 abaAtiva === item.id
                   ? 'bg-slate-900 text-white font-medium'
                   : 'text-slate-600 hover:text-slate-900'
@@ -223,7 +223,7 @@ export const TopBar: React.FC<TopBarProps> = ({ aoAbrirTutor }) => {
             type="button"
             onClick={() => setMenuMaisAberto((prev) => !prev)}
             aria-expanded={menuMaisAberto}
-            className={`px-1 py-2 min-h-[44px] rounded-md whitespace-nowrap transition-colors inline-flex items-center justify-center gap-0.5 ${
+            className={`px-0.5 py-2 min-h-[44px] rounded-md whitespace-nowrap tracking-tight transition-colors inline-flex items-center justify-center gap-0.5 ${
               mobileOverflowItems.some((item) => item.id === abaAtiva)
                 ? 'bg-slate-900 text-white font-medium'
                 : 'text-slate-600 hover:text-slate-900'
