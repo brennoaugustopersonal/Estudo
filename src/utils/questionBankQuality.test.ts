@@ -74,3 +74,21 @@ test('questionBankQuality: núcleos de trânsito e TI decompõem teses compostas
     }
   }
 });
+
+test('questionBankQuality: nenhuma explicação idêntica é replicada em massa dentro do mesmo tópico', () => {
+  const ocorrencias = new Map<string, number>();
+
+  for (const questao of QUESTOES_DATA) {
+    const chave = `${questao.disciplinaId}|${questao.topicoId}|${questao.explicacao.trim().toLowerCase()}`;
+    ocorrencias.set(chave, (ocorrencias.get(chave) || 0) + 1);
+  }
+
+  const piores = [...ocorrencias.entries()]
+    .map(([chave, quantidade]) => ({ chave, quantidade }))
+    .sort((a, b) => b.quantidade - a.quantidade);
+
+  assert.ok(
+    piores[0].quantidade <= 10,
+    `explicação replicada ${piores[0].quantidade}x no mesmo tópico: ${piores[0].chave.slice(0, 180)}`
+  );
+});

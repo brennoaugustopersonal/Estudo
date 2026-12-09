@@ -530,7 +530,7 @@ export function gerarQuestoesExatasTiContabMassivo(): Questao[] {
         topicoNome: 'Inferência Estatística: Intervalo de Confiança e Erro Padrão',
         enunciado: `Em estimação da média populacional com σ = ${sigma}, n = ${n}, X̄ = ${xBar} e Z = ${formatarNum(zObj.z, 2)} (${zObj.conf}), ${ehCertoIC ? `o erro padrão da média é ${ep}, a amplitude total do intervalo é ${formatarNum(2 * margem, 2)} e quadruplicar a amostra para ${4 * n} reduziria a margem de erro pela metade` : `a margem de erro vale ${formatarNum(margem, 2)} e dobrar o tamanho da amostra para ${2 * n} reduziria exatamente pela metade a margem de erro`}.`,
         gabarito: ehCertoIC ? 'C' : 'E',
-        explicacao: `Como a margem de erro é proporcional a 1/√n, para reduzi-la pela metade é necessário QUADRUPLICAR (4×) o tamanho da amostra, e não apenas dobrar (2×).`,
+        explicacao: `Como a margem de erro é proporcional a 1/√n, para reduzi-la pela metade é necessário QUADRUPLICAR (4×) o tamanho da amostra, e não apenas dobrar (2×). Aplicação ao item: com n = ${n}, erro padrão ${ep} e margem ${formatarNum(margem, 2)}, dobrar para ${2 * n} dividiria a margem por √2; apenas a amostra ${4 * n} reduziria a margem pela metade.`,
         justC: ehCertoIC ? 'CORRETA. EP = σ/√n, amplitude = 2E e 4n -> E/2.' : 'INCORRETA. Dobrar n divide a margem por √2 (~1,41), não por 2.',
         justE: ehCertoIC ? 'INCORRETA. Todos os cálculos e a propriedade de √n estão exatos.' : 'CORRETA. Pegadinha clássica do CEBRASPE: para cortar o erro pela metade, precisa de 4n.',
         conceitoChave: 'Relação raiz quadrada no tamanho da amostra: n' + ' = 4n => E' + ' = E/2',

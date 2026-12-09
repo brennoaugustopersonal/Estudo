@@ -735,7 +735,7 @@ export function gerarQuestoesLepMilitarMassivo(): Questao[] {
             topicoNome: n.topicoNome,
             enunciado: `Analisando ${n.tema} ${enf}, julgue a proposição a seguir: ${ehCertoEx ? n.correta : distAlvo}.`,
             gabarito: ehCertoEx ? 'C' : 'E',
-            explicacao: `${n.fundamento}: ${n.correta}.`,
+            explicacao: `${n.fundamento}: ${n.correta}. Aplicação ao recorte "${enf}": a proposição julgada é ${ehCertoEx ? 'a própria regra correta do núcleo' : `o distrator prioritário "${distAlvo}"`}, por isso a decisão exige confrontar a formulação literal com a exceção sumulada ou prazo atualizado.`,
             justC: ehCertoEx ? `CORRETA. Em consonância com ${n.fundamento}.` : `INCORRETA. Contraria ${n.fundamento}.`,
             justE: ehCertoEx ? `INCORRETA. A tese está correta.` : `CORRETA. O item reproduz distrator rejeitado por ${n.fundamento}.`,
             conceitoChave: n.fundamento,

@@ -574,6 +574,9 @@ export function gerarQuestoesConstAdmMassivo(): Questao[] {
     for (let k = 0; k < contextosRemedio.length; k++) {
       const banca = BANCAS_PADRAO[(rIdx + k) % BANCAS_PADRAO.length];
       const ano = 2023 + ((rIdx + k) % 4);
+      const erradaFoco = r.distratores[k % r.distratores.length];
+      const analiseRemedio = `No recorte "${contextosRemedio[k]}", a solução correta deve ser distinguida da tese inadequada "${erradaFoco}". O ponto decisivo é reconhecer o bem jurídico efetivamente vulnerado e aplicar ${r.fundamento} com o detalhe operacional: ${r.detalheChave}`;
+
       lista.push(
         criarMC({
           id: `ca-rem-mc-${seq++}`,
@@ -593,7 +596,7 @@ export function gerarQuestoesConstAdmMassivo(): Questao[] {
             texto: d,
             just: `Não se aplica ao caso narrado. O fundamento correto é ${r.fundamento}.`,
           })),
-          explicacao: `${r.fundamento}. ${r.detalheChave}`,
+          explicacao: `${r.fundamento}. ${r.detalheChave} ${analiseRemedio}`,
           conceitoChave: r.fundamento,
           armadilha: 'Confundir cabimento de HC, HD, MS, MI e Ação Popular ou flexibilizar a reserva de jurisdição domiciliar.',
           estrategia: 'Identifique o bem jurídico violado: locomoção (HC), dado pessoal/recusa (HD), direito líquido e certo residual (MS), omissão normativa (MI), patrimônio público por cidadão (AP).',
@@ -619,7 +622,7 @@ export function gerarQuestoesConstAdmMassivo(): Questao[] {
           topicoNome: 'Direitos Fundamentais, Remédios e Segurança Pública',
           enunciado: `${contextosRemedio[k]}, considerando hipótese em que ${r.situacao}, julgue a conclusão: "${ehCerto ? r.remedioCorreto : errada}".`,
           gabarito: ehCerto ? 'C' : 'E',
-          explicacao: `${r.fundamento}. ${r.detalheChave}`,
+          explicacao: `${r.fundamento}. ${r.detalheChave} ${analiseRemedio}`,
           justC: ehCerto ? `CORRETA. Alinhada ao ${r.fundamento}.` : `INCORRETA. A conclusão correta é: ${r.remedioCorreto}.`,
           justE: ehCerto ? `INCORRETA. A assertiva está correta segundo o ${r.fundamento}.` : `CORRETA. O item apresenta remédio ou tese inadequada ao caso.`,
           conceitoChave: r.fundamento,
@@ -750,6 +753,9 @@ export function gerarQuestoesConstAdmMassivo(): Questao[] {
       const ano = 2023 + ((aIdx + cIdx) % 4);
       const alvo = aIdx % 3 === 0 ? TODAS_CARREIRAS : TODAS_POLICIAS;
 
+      const distratorAdm = r.distratores[cIdx % r.distratores.length];
+      const analiseAdm = `No recorte "${ctx}", contraste a regra correta com a formulação errada "${r.afirmacaoFalsa}" e com o distrator prioritário "${distratorAdm}". A solução depende de aplicar literalmente ${r.fundamento}, observando reformas e exceções.`;
+
       lista.push(
         criarMC({
           id: `ca-adm-mc-${seq++}`,
@@ -769,7 +775,7 @@ export function gerarQuestoesConstAdmMassivo(): Questao[] {
             texto: d.charAt(0).toUpperCase() + d.slice(1) + '.',
             just: `Contraria diretamente ${r.fundamento}.`,
           })),
-          explicacao: `Regra vigente (${r.fundamento}): ${r.afirmacaoVerdadeira}.`,
+          explicacao: `Regra vigente (${r.fundamento}): ${r.afirmacaoVerdadeira}. ${analiseAdm}`,
           conceitoChave: r.fundamento,
           armadilha: 'Pegadinha clássica de inversão de requisitos legais ou uso de redação anterior a 2021 (Lei 14.133/21 e Lei 14.230/21).',
           estrategia: 'Elimine imediatamente assertivas que falem em improbidade culposa, tomada de preços/convite ou revogação judicial de mérito.',
@@ -794,7 +800,7 @@ export function gerarQuestoesConstAdmMassivo(): Questao[] {
           topicoNome: r.topicoNome,
           enunciado: `${ctx}, acerca de ${r.nucleo}, julgue o item a seguir: ${ehCerto ? r.afirmacaoVerdadeira : r.afirmacaoFalsa}.`,
           gabarito: ehCerto ? 'C' : 'E',
-          explicacao: `Conforme ${r.fundamento}, ${r.afirmacaoVerdadeira}.`,
+          explicacao: `Conforme ${r.fundamento}, ${r.afirmacaoVerdadeira}. ${analiseAdm}`,
           justC: ehCerto ? `CORRETA. Reproduz fielmente ${r.fundamento}.` : `INCORRETA. O enunciado inverte a regra vigente em ${r.fundamento}.`,
           justE: ehCerto ? `INCORRETA. A assertiva está em perfeita consonância com ${r.fundamento}.` : `CORRETA. O item apresenta erro técnico grave frente a ${r.fundamento}.`,
           conceitoChave: r.fundamento,

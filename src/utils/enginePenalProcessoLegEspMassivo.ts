@@ -395,6 +395,8 @@ export function gerarQuestoesPenalProcessoLegEspMassivo(): Questao[] {
 
       const outrosRegimes = (['Fechado', 'Semiaberto', 'Aberto'] as const).filter((r) => r !== regimeCorreto);
 
+      const aplicacaoRegime = `Aplicação ao caso concreto: pena de ${anos} ${anos === 1 ? 'ano' : 'anos'} de ${pf.tipoPena}, réu ${descReu}; o enquadramento conjunto desses três dados no Art. 33 do CP e na Súmula 269 do STJ conduz ao regime inicial ${regimeCorreto.toLowerCase()}.`;
+
       lista.push(
         criarMC({
           id: `ppl-reg-mc-${seq++}`,
@@ -415,7 +417,7 @@ export function gerarQuestoesPenalProcessoLegEspMassivo(): Questao[] {
             { texto: `Regime inicial ${outrosRegimes[1]}`, just: `Incompatível com o Art. 33 do CP e Súmula 269 STJ. ${regraTexto}` },
             { texto: 'Regime Disciplinar Diferenciado (RDD) de início obrigatório', just: 'RDD é sanção/medida cautelar da LEP (Art. 52), não regime inicial comum do Art. 33 CP.' },
           ],
-          explicacao: regraTexto,
+          explicacao: `${regraTexto} ${aplicacaoRegime}`,
           conceitoChave: 'Art. 33, caput e § 2º, CP + Súmula 269 STJ',
           armadilha: 'Esquecer que detenção nunca começa em fechado ou ignorar a Súmula 269 STJ para reincidente com pena <= 4 anos e circunstâncias favoráveis.',
           estrategia: 'Cheque 3 variáveis em ordem: (1) reclusão ou detenção? (2) pena <=4, >4..<=8 ou >8? (3) primário ou reincidente + Art. 59?',
@@ -441,7 +443,7 @@ export function gerarQuestoesPenalProcessoLegEspMassivo(): Questao[] {
           topicoNome: 'Aplicação da Pena e Regime Inicial (Art. 33 CP)',
           enunciado: `Em sentença condenatória de crime comum, ${nome} (${descReu}) recebeu pena de ${anos} ${anos === 1 ? 'ano' : 'anos'} de ${pf.tipoPena}. À luz do Art. 33 do CP e da Súmula 269 do STJ, é juridicamente cabível a fixação do regime inicial ${regimeCorreto.toLowerCase()}.`,
           gabarito: 'C',
-          explicacao: regraTexto,
+          explicacao: `${regraTexto} ${aplicacaoRegime}`,
           justC: `CORRETA. ${regraTexto}`,
           justE: `INCORRETA. A fixação está perfeitamente conforme o Art. 33 CP / Súmula 269 STJ.`,
           conceitoChave: 'Regime Inicial — Art. 33 CP e Súmula 269 STJ',
@@ -467,7 +469,7 @@ export function gerarQuestoesPenalProcessoLegEspMassivo(): Questao[] {
           topicoNome: 'Aplicação da Pena e Regime Inicial (Art. 33 CP)',
           enunciado: `No cálculo do regime prisional inicial para ${nome}, réu ${descReu} condenado por crime comum a ${anos} ${anos === 1 ? 'ano' : 'anos'} de ${pf.tipoPena}, a lei penal brasileira e a jurisprudência do STJ determinam a fixação obrigatória do regime inicial ${regimeFalso.toLowerCase()}.`,
           gabarito: 'E',
-          explicacao: `Errado: o regime cabível é o ${regimeCorreto.toLowerCase()}. ${regraTexto}`,
+          explicacao: `Errado: o regime cabível é o ${regimeCorreto.toLowerCase()}. ${regraTexto} ${aplicacaoRegime}`,
           justC: `INCORRETA. O regime correto é o ${regimeCorreto.toLowerCase()}, e não o ${regimeFalso.toLowerCase()}.`,
           justE: `CORRETA. ${regraTexto}`,
           conceitoChave: 'Regime Inicial — Art. 33 CP e Súmula 269 STJ',
@@ -500,6 +502,9 @@ export function gerarQuestoesPenalProcessoLegEspMassivo(): Questao[] {
       const ano = 2023 + ((nIdx + cIdx) % 4);
       const ab = formatosAbordagem[(nIdx + cIdx) % formatosAbordagem.length];
 
+      const distratorNucleo = n.distratores[cIdx % n.distratores.length];
+      const analiseNucleo = `Neste recorte (${ctx}), confronte a tese correta com o distrator prioritário "${distratorNucleo}" e com a formulação errada "${n.falsa}". A decisão depende de aplicar precisamente ${n.fundamento}, sem substituir a regra por intuição operacional.`;
+
       lista.push(
         criarMC({
           id: `ppl-nuc-mc-${seq++}`,
@@ -519,7 +524,7 @@ export function gerarQuestoesPenalProcessoLegEspMassivo(): Questao[] {
             texto: d.charAt(0).toUpperCase() + d.slice(1) + '.',
             just: `Incorreta segundo ${n.fundamento}.`,
           })),
-          explicacao: `Fundamento (${n.fundamento}): ${n.correta}.`,
+          explicacao: `Fundamento (${n.fundamento}): ${n.correta}. ${analiseNucleo}`,
           conceitoChave: n.fundamento,
           armadilha: 'Pegadinha recorrente de provas policiais: inversão de súmulas do STF/STJ ou desatualização legislativa.',
           estrategia: 'Valide se a alternativa respeita as reformas recentes (Pacote Anticrime, Lei 14.994/24, Tema 506 STF, SV 14 e SV 25).',
@@ -545,7 +550,7 @@ export function gerarQuestoesPenalProcessoLegEspMassivo(): Questao[] {
           topicoNome: n.topicoNome,
           enunciado: `${ctx}, no tocante a ${n.tema}, julgue a assertiva a seguir: ${ehCerto ? n.correta : n.falsa}.`,
           gabarito: ehCerto ? 'C' : 'E',
-          explicacao: `Conforme ${n.fundamento}: ${n.correta}.`,
+          explicacao: `Conforme ${n.fundamento}: ${n.correta}. ${analiseNucleo}`,
           justC: ehCerto ? `CORRETA. Reproduz com exatidão ${n.fundamento}.` : `INCORRETA. A tese contraria ${n.fundamento}.`,
           justE: ehCerto ? `INCORRETA. A afirmação está correta nos termos de ${n.fundamento}.` : `CORRETA. O item incorre em erro clássico de prova frente a ${n.fundamento}.`,
           conceitoChave: n.fundamento,
@@ -575,7 +580,7 @@ export function gerarQuestoesPenalProcessoLegEspMassivo(): Questao[] {
             topicoNome: n.topicoNome,
             enunciado: `Considerando ${ctx.toLowerCase()} e o regime jurídico de ${n.tema}, julgue o posicionamento doutrinário-legal: ${ehCertoExtra ? n.correta : distAlvo}.`,
             gabarito: ehCertoExtra ? 'C' : 'E',
-            explicacao: `${n.fundamento}: ${n.correta}.`,
+            explicacao: `${n.fundamento}: ${n.correta}. ${analiseNucleo}`,
             justC: ehCertoExtra ? `CORRETA. Alinhada ao entendimento consolidado em ${n.fundamento}.` : `INCORRETA. Contraria diretamente ${n.fundamento}.`,
             justE: ehCertoExtra ? `INCORRETA. A assertiva é verdadeira conforme ${n.fundamento}.` : `CORRETA. O enunciado reproduz um distrator clássico rejeitado por ${n.fundamento}.`,
             conceitoChave: n.fundamento,

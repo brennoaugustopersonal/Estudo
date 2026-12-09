@@ -347,7 +347,7 @@ export function gerarQuestoesTransitoContran(): Questao[] {
           { texto: ehInf ? 'Isenção total de penalidade administrativa.' : 'Infração média (4 pts) com advertência.', just: 'Infração administrativa começa em 0,05 mg/L medido (0,01 considerado).' },
           { texto: 'Infração gravíssima com multa 1x sem suspensão.', just: 'Art. 165 CTB prevê sempre multa 10x e suspensão por 12 meses.' },
         ],
-        explicacao: `<= 0,04 medido -> 0,00 (nada); 0,05–0,33 medido -> Art. 165 (multa 10x + suspensão 12m); >= 0,34 medido (>= 0,30 considerado) -> Art. 165 + Crime Art. 306.`,
+        explicacao: `<= 0,04 medido -> 0,00 (nada); 0,05–0,33 medido -> Art. 165 (multa 10x + suspensão 12m); >= 0,34 medido (>= 0,30 considerado) -> Art. 165 + Crime Art. 306. Aplicação ao caso: leitura ${formatarNum(med, 2)} mg/L, desconto ${formatarNum(desconto, 2)} mg/L e valor considerado ${formatarNum(cons, 2)} mg/L geram o enquadramento "${classe.toLowerCase()}".`,
         conceitoChave: 'Etilômetro: <=0,04 nada | 0,05–0,33 multa 10x | >=0,34 crime + multa 10x.',
         armadilha: 'Confundir valor medido (0,34) com valor considerado (0,30).',
         estrategia: 'Visor: 0,05 = multa; 0,34 = crime.',
@@ -399,7 +399,7 @@ export function gerarQuestoesTransitoContran(): Questao[] {
             : 'o condutor já atingiu o patamar etilométrico objetivo do crime de embriaguez ao volante (art. 306 do CTB).'
         }`,
         gabarito: 'E',
-        explicacao: `ERRADO. Nos termos do Art. 306, § 1º do CTB e da Res. CONTRAN nº 1.031/2026, o patamar objetivo de crime no etilômetro inicia-se em 0,34 mg/L no visor (equivalente a >= 0,30 mg/L descontada a margem metrológica de 0,04 mg/L); entre 0,05 e 0,33 mg/L há apenas infração gravíssima (Art. 165 — multa 10x + suspensão 12m).`,
+        explicacao: `ERRADO. Nos termos do Art. 306, § 1º do CTB e da Res. CONTRAN nº 1.031/2026, o patamar objetivo de crime no etilômetro inicia-se em 0,34 mg/L no visor (equivalente a >= 0,30 mg/L descontada a margem metrológica de 0,04 mg/L); entre 0,05 e 0,33 mg/L há apenas infração gravíssima (Art. 165 — multa 10x + suspensão 12m). No item, a leitura foi ${formatarNum(med, 2)} mg/L e o valor considerado ${formatarNum(cons, 2)} mg/L, portanto o enquadramento correto é: ${classe.toLowerCase()}.`,
         justC: 'INCORRETA. Viola o critério objetivo do art. 306 do CTB.',
         justE: 'CORRETA. O limite objetivo criminal no bafômetro é >= 0,34 mg/L no visor.',
         conceitoChave: 'Crime Art. 306: >= 0,34 mg/L medido (>= 0,30 considerado) ou >= 6 dg/L sangue.',
