@@ -1,6 +1,8 @@
 import { CadernoCompletoOficial } from '../types/autonomy';
 import {
+  QUESTOES_REAIS_FGV_PCMA_2012,
   QUESTOES_REAIS_PCMA_2018,
+  QUESTOES_REAIS_PCMA_2018_ESPECIFICAS,
   QUESTOES_REAIS_PF_2025_BLOCO1,
   TEXTO_REAL_PCMA2018_ASSEDIO,
   TEXTO_REAL_PCMA2018_AVIACAO,
@@ -1828,6 +1830,88 @@ const CADERNOS_COMPLETOS_RAW: CadernoCompletoRaw[] = [
           : q.numeroOriginal <= 28
             ? 'bloco-real-pf2025-penal-processual'
             : 'bloco-real-pf2025-direitos-humanos',
+    })),
+  },
+  {
+    id: 'caderno-real-pcma2018-especificas-q35-q44',
+    concursoId: 'pcma-investigador',
+    titulo: 'Simulado Real PCMA 2018 — Específicas, questões oficiais 35 a 44',
+    subtitulo: 'Recorte oficial verificado do caderno Cebraspe de Conhecimentos Específicos: Constitucional, Penal e concursos/crimes contra o patrimônio, questões 35–44.',
+    banca: 'CEBRASPE / CESPE',
+    anoReferencia: 2018,
+    formato: 'MULTIPLA_ESCOLHA',
+    duracaoMinutos: 25,
+    fatorPenalidade: 0,
+    notaCortePercentual: 50,
+    textosBase: [
+      {
+        id: 'txt-real-pcma2018-especificas',
+        titulo: 'Recorte jurídico oficial — PCMA 2018',
+        referencia: 'Caderno oficial Cebraspe PCMA 2018 · Conhecimentos Específicos · questões 35 a 44',
+        categoria: 'LEGISLACAO_ESPECIAL',
+        paragrafos: [
+          'As questões deste recorte foram transcritas da prova oficial e não dependem de texto-base. Elas concentram cobranças de Constitucional, Direito Penal e classificação de crimes úteis para carreiras policiais.',
+          'Por se tratar de prova histórica, use o comentário como ponto de partida e reconfronte a legislação vigente antes de transformar a resposta em regra de estudo atual.',
+        ],
+      },
+    ],
+    blocos: [
+      {
+        id: 'bloco-real-pcma2018esp-juridico',
+        nome: 'Questões 35–44 — Constitucional e Penal',
+        descricao: 'Polícias civis, Ministério Público, súmula vinculante, legítima defesa, concussão, legalidade, tentativa, patrimônio e conflito de normas.',
+        notaMinimaBloco: 4,
+        questoesIds: [
+          'real-pcma2018esp-q35', 'real-pcma2018esp-q36', 'real-pcma2018esp-q37', 'real-pcma2018esp-q38', 'real-pcma2018esp-q39',
+          'real-pcma2018esp-q40', 'real-pcma2018esp-q41', 'real-pcma2018esp-q42', 'real-pcma2018esp-q43', 'real-pcma2018esp-q44',
+        ],
+      },
+    ],
+    questoes: QUESTOES_REAIS_PCMA_2018_ESPECIFICAS.map((q) => ({
+      ...q,
+      textoBaseId: 'txt-real-pcma2018-especificas',
+      blocoId: 'bloco-real-pcma2018esp-juridico',
+    })),
+  },
+  {
+    id: 'caderno-real-fgv-pcma2012-q56-q65',
+    concursoId: 'pcma-investigador',
+    titulo: 'Simulado Real FGV PCMA 2012 — questões oficiais 56 a 65',
+    subtitulo: 'Recorte oficial verificado da prova FGV de Investigador PCMA 2012: Processo Penal, Lei Maria da Penha e teoria penal, questões 56–65.',
+    banca: 'FGV',
+    anoReferencia: 2012,
+    formato: 'MULTIPLA_ESCOLHA',
+    duracaoMinutos: 25,
+    fatorPenalidade: 0,
+    notaCortePercentual: 50,
+    textosBase: [
+      {
+        id: 'txt-real-fgv2012-penal-processual',
+        titulo: 'Recorte jurídico oficial — FGV PCMA 2012',
+        referencia: 'Caderno oficial FGV PCMA 2012 · Prova Tipo 1 Branca · questões 56 a 65',
+        categoria: 'LEGISLACAO_ESPECIAL',
+        paragrafos: [
+          'As questões deste recorte foram transcritas da prova objetiva oficial FGV de 2012 e não dependem de texto-base.',
+          'Este é um recorte histórico de banca: o gabarito exibido é o definitivo da própria prova, mas pontos processuais e jurisprudenciais devem ser reconfrontados com a legislação vigente antes do uso como regra atual.',
+        ],
+      },
+    ],
+    blocos: [
+      {
+        id: 'bloco-real-fgv2012-penal-processual',
+        nome: 'Questões 56–65 — Penal e Processual Penal',
+        descricao: 'Flagrante, denúncia, inquérito, provas, competência, Lei Maria da Penha, excludentes, prescrição, omissão e lei penal no tempo.',
+        notaMinimaBloco: 4,
+        questoesIds: [
+          'real-fgv2012-q56', 'real-fgv2012-q57', 'real-fgv2012-q58', 'real-fgv2012-q59', 'real-fgv2012-q60',
+          'real-fgv2012-q61', 'real-fgv2012-q62', 'real-fgv2012-q63', 'real-fgv2012-q64', 'real-fgv2012-q65',
+        ],
+      },
+    ],
+    questoes: QUESTOES_REAIS_FGV_PCMA_2012.map((q) => ({
+      ...q,
+      textoBaseId: 'txt-real-fgv2012-penal-processual',
+      blocoId: 'bloco-real-fgv2012-penal-processual',
     })),
   },
 ];
