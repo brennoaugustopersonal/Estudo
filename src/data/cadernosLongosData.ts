@@ -25,6 +25,7 @@ import {
   QUESTOES_REAIS_PF_2025_BLOCO1,
   QUESTOES_REAIS_PF_2025_I1_I16,
   QUESTOES_REAIS_PF_2025_I35_I44,
+  QUESTOES_REAIS_PF_2025_I45_I51,
   QUESTOES_REAIS_PF_2025_I53_I60,
   QUESTOES_REAIS_PMMA_2026_CG,
   QUESTOES_REAIS_PMMA_2026_I1_I21,
@@ -1908,6 +1909,46 @@ const CADERNOS_COMPLETOS_RAW: CadernoCompletoRaw[] = [
       ...q,
       textoBaseId: 'txt-real-pf2025-legislacao-especial',
       blocoId: 'bloco-real-pf2025-legislacao-especial',
+    })),
+  },
+  {
+    id: 'caderno-real-pf2025-i45-i51',
+    concursoId: 'pf-agente',
+    titulo: 'Simulado Real PF 2025 — Bloco I, itens oficiais válidos 45 a 51',
+    subtitulo: 'Recorte oficial Certo/Errado do caderno Cebraspe PF 2025: estatística, normalidade, regressão e inferência. Item 52 excluído por anulação; não é a prova completa.',
+    banca: 'CEBRASPE / CESPE',
+    anoReferencia: 2025,
+    formato: 'CERTO_ERRADO',
+    duracaoMinutos: 14,
+    fatorPenalidade: 1,
+    notaCortePercentual: 50,
+    textosBase: [
+      {
+        id: 'txt-real-pf2025-estatistica',
+        titulo: 'Comandos oficiais — estatística PF 2025',
+        referencia: 'Caderno oficial 106_PF_CB2_01 — itens válidos 45 a 51',
+        categoria: 'LEGISLACAO_ESPECIAL',
+        paragrafos: [
+          'Os itens 45 a 48 consideraram uma população X com distribuição normal de média M e variância V, amostra aleatória simples de tamanho n = 4 e soma S = X1 + X2 + X3 + X4.',
+          'Os itens 49 a 51 consideraram uma perícia em contratos licitatórios, com diferença D = VL − VP, amostra de 36 contratos, média amostral de R$ 5 mil, desvio-padrão amostral de R$ 3 mil e regressão VL = 0,5 + 1,1 × VP.',
+        ],
+      },
+    ],
+    blocos: [
+      {
+        id: 'bloco-real-pf2025-estatistica',
+        nome: 'Itens 45–51 — Estatística',
+        descricao: 'Distribuição normal, probabilidade pontual, variância, correlação, intervalo de confiança e regressão.',
+        notaMinimaBloco: 4,
+        questoesIds: [
+          'real-pf2025-i45', 'real-pf2025-i46', 'real-pf2025-i47', 'real-pf2025-i48', 'real-pf2025-i49', 'real-pf2025-i50', 'real-pf2025-i51',
+        ],
+      },
+    ],
+    questoes: QUESTOES_REAIS_PF_2025_I45_I51.map((q) => ({
+      ...q,
+      textoBaseId: 'txt-real-pf2025-estatistica',
+      blocoId: 'bloco-real-pf2025-estatistica',
     })),
   },
   {
