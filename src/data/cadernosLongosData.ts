@@ -9,6 +9,7 @@ import {
   QUESTOES_REAIS_DEPEN_2020_I91_I99,
   QUESTOES_REAIS_DEPEN_2020_I1_I10,
   QUESTOES_REAIS_DEPEN_2020_I11_I21,
+  QUESTOES_REAIS_DEPEN_2020_I22_I30,
   QUESTOES_REAIS_FGV_PCMA_2012,
   QUESTOES_REAIS_FGV_PCMA_2012_CONST_ADM,
   QUESTOES_REAIS_PCMA_2018,
@@ -2542,6 +2543,44 @@ const CADERNOS_COMPLETOS_RAW: CadernoCompletoRaw[] = [
       ...q,
       textoBaseId: 'txt-real-depen2020-misto-inicial',
       blocoId: 'bloco-real-depen2020-misto-inicial',
+    })),
+  },
+  {
+    id: 'caderno-real-depen2020-i22-i30',
+    concursoId: 'policia-penal',
+    titulo: 'Simulado Real DEPEN 2020/2021 — itens oficiais 22 a 30',
+    subtitulo: 'Recorte oficial verificado Cebraspe da prova de Agente Federal de Execução Penal: raciocínio lógico, Microsoft Office e conceitos de informática. Não é a prova completa.',
+    banca: 'CEBRASPE / CESPE',
+    anoReferencia: 2021,
+    formato: 'CERTO_ERRADO',
+    duracaoMinutos: 18,
+    fatorPenalidade: 1,
+    notaCortePercentual: 50,
+    textosBase: [
+      {
+        id: 'txt-real-depen2020-logica-informatica',
+        titulo: 'Recorte oficial DEPEN 2020/2021 — raciocínio lógico e informática',
+        referencia: 'Caderno oficial Cebraspe DEPEN Edital nº 1/2020, aplicação 27/06/2021 — cargo 8 Agente Federal de Execução Penal — itens 22 a 30; base de gabarito CB2',
+        categoria: 'PORTUGUES',
+        paragrafos: ['Cada item apresenta uma situação hipotética seguida de assertiva a ser julgada com relação a raciocínio lógico, Microsoft Office ou conceitos básicos de informática.'],
+      },
+    ],
+    blocos: [
+      {
+        id: 'bloco-real-depen2020-logica-informatica',
+        nome: 'Itens 22–30 — Raciocínio lógico e informática',
+        descricao: 'Distribuição numérica, trabalho conjunto, porcentagem, Word/Excel, redes, Power BI e segurança.',
+        notaMinimaBloco: 5,
+        questoesIds: [
+          'real-depen2020-i22', 'real-depen2020-i23', 'real-depen2020-i24', 'real-depen2020-i25', 'real-depen2020-i26',
+          'real-depen2020-i27', 'real-depen2020-i28', 'real-depen2020-i29', 'real-depen2020-i30',
+        ],
+      },
+    ],
+    questoes: QUESTOES_REAIS_DEPEN_2020_I22_I30.map((q) => ({
+      ...q,
+      textoBaseId: 'txt-real-depen2020-logica-informatica',
+      blocoId: 'bloco-real-depen2020-logica-informatica',
     })),
   },
   {
