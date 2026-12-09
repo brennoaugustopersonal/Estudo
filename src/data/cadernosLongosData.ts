@@ -6,6 +6,7 @@ import {
   QUESTOES_REAIS_DEPEN_2020_I65_I70,
   QUESTOES_REAIS_DEPEN_2020_I71_I80,
   QUESTOES_REAIS_DEPEN_2020_I81_I90,
+  QUESTOES_REAIS_DEPEN_2020_I91_I99,
   QUESTOES_REAIS_FGV_PCMA_2012,
   QUESTOES_REAIS_FGV_PCMA_2012_CONST_ADM,
   QUESTOES_REAIS_PCMA_2018,
@@ -2410,6 +2411,44 @@ const CADERNOS_COMPLETOS_RAW: CadernoCompletoRaw[] = [
       ...q,
       textoBaseId: 'txt-real-depen2020-complementar',
       blocoId: 'bloco-real-depen2020-complementar',
+    })),
+  },
+  {
+    id: 'caderno-real-depen2020-i91-i99',
+    concursoId: 'policia-penal',
+    titulo: 'Simulado Real DEPEN 2020/2021 — itens válidos oficiais 91 a 99',
+    subtitulo: 'Recorte oficial verificado Cebraspe da prova de Agente Federal de Execução Penal: jurisdicionalização da execução, visitas e política nacional de segurança. Não é a prova completa; item 100 foi excluído por anulação.',
+    banca: 'CEBRASPE / CESPE',
+    anoReferencia: 2021,
+    formato: 'CERTO_ERRADO',
+    duracaoMinutos: 18,
+    fatorPenalidade: 1,
+    notaCortePercentual: 50,
+    textosBase: [
+      {
+        id: 'txt-real-depen2020-execucao-visitas',
+        titulo: 'Recorte oficial DEPEN 2020/2021 — execução penal, visitas e segurança pública',
+        referencia: 'Caderno oficial Cebraspe DEPEN Edital nº 1/2020, aplicação 27/06/2021 — cargo 8 Agente Federal de Execução Penal — itens válidos 91 a 99',
+        categoria: 'LEGISLACAO_ESPECIAL',
+        paragrafos: ['Quanto à jurisdicionalização da execução penal, às regras vigentes quanto a visitas sociais em estabelecimentos penais federais de segurança máxima e às ações proclamadas pela Política Nacional de Segurança Pública, julgue os itens a seguir.'],
+      },
+    ],
+    blocos: [
+      {
+        id: 'bloco-real-depen2020-execucao-visitas',
+        nome: 'Itens válidos 91–99 — Execução penal, visitas e segurança pública',
+        descricao: 'Natureza processual da execução, execução provisória, progressão, detração, videoconferência, visitas e valorização pericial.',
+        notaMinimaBloco: 5,
+        questoesIds: [
+          'real-depen2020-i91', 'real-depen2020-i92', 'real-depen2020-i93', 'real-depen2020-i94', 'real-depen2020-i95',
+          'real-depen2020-i96', 'real-depen2020-i97', 'real-depen2020-i98', 'real-depen2020-i99',
+        ],
+      },
+    ],
+    questoes: QUESTOES_REAIS_DEPEN_2020_I91_I99.map((q) => ({
+      ...q,
+      textoBaseId: 'txt-real-depen2020-execucao-visitas',
+      blocoId: 'bloco-real-depen2020-execucao-visitas',
     })),
   },
   {
