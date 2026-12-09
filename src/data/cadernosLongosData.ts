@@ -23,6 +23,7 @@ import {
   QUESTOES_REAIS_PF_2021,
   QUESTOES_REAIS_PCMA_DELEGADO_2026,
   QUESTOES_REAIS_PF_2025_BLOCO1,
+  QUESTOES_REAIS_PF_2025_I1_I16,
   QUESTOES_REAIS_PMMA_2026_CG,
   QUESTOES_REAIS_PMMA_2026_I1_I21,
   QUESTOES_REAIS_PMMA_2026_I36_I44,
@@ -1796,6 +1797,75 @@ const CADERNOS_COMPLETOS_RAW: CadernoCompletoRaw[] = [
             ? 'txt-real-pcma2018-assedio'
             : 'txt-real-pcma2018-independente',
       blocoId: q.numeroOriginal <= 5 ? 'bloco-real-pcma2018-portugues' : 'bloco-real-pcma2018-administracao',
+    })),
+  },
+  {
+    id: 'caderno-real-pf2025-i1-i16',
+    concursoId: 'pf-agente',
+    titulo: 'Simulado Real PF 2025 — Bloco I, itens oficiais 1 a 16',
+    subtitulo: 'Recorte oficial Certo/Errado do caderno Cebraspe PF 2025: narrativas policiais, redação oficial e noções de Direito Administrativo, com penalidade 1:1. Não é a prova completa.',
+    banca: 'CEBRASPE / CESPE',
+    anoReferencia: 2025,
+    formato: 'CERTO_ERRADO',
+    duracaoMinutos: 32,
+    fatorPenalidade: 1,
+    notaCortePercentual: 50,
+    textosBase: [
+      {
+        id: 'txt-real-pf2025-narrativas',
+        titulo: 'Narrativas policiais — texto-base oficial',
+        referencia: 'Caderno oficial 106_PF_CB2_01 — texto de Camila Furuzawa, adaptado pela Cebraspe, associado aos itens 1 a 8',
+        categoria: 'LEGISLACAO_ESPECIAL',
+        paragrafos: [
+          'Muitas obras cinematográficas e séries televisivas são inspiradas ou baseadas em obras literárias. Inúmeros filmes, desde o surgimento do cinema até a atualidade, seguem transpondo para a tela histórias relatadas nos livros, como atesta a crescente quantidade de best-sellers adaptados para o cinema.',
+          'Segundo Carlos Gerbase, cineasta e jornalista brasileiro, a prevalência do estilo narrativo é quase natural, visto que as histórias contadas nos livros e nos filmes são uma forma de compreender a vida como uma progressão de acontecimentos. O autor explica que as histórias têm começo, meio e fim e que, nelas, os acontecimentos levam a outros acontecimentos — assim como em nossas vidas. Logo, as narrativas aproximam o público porque este se identifica nelas. Além disso, livros e filmes permitem viagens por diversos mundos e possibilitam reflexões e compreensões, novos conhecimentos e novas experiências.',
+          'Ainda de acordo com Gerbase, quando nos identificamos com determinado personagem, aprendemos a como agir socialmente (ou antissocialmente). Nesse sentido, a literatura funciona como uma espécie de guia universal de boas maneiras para a convivência de comunidades às vezes muito diferentes culturalmente.',
+          'Histórias sobre a polícia, segundo Jonathan Nichols-Pethick, acadêmico especialista em mídia e cinema, representam mais do que uma disputa entre o bem e o mal. Elas responderiam a algumas das nossas mais prementes preocupações sociais: preocupações sobre como imaginamos e mantemos um senso de comunidade em uma sociedade vasta e muitas vezes alienante, e também sobre como enxergamos os nossos direitos e as nossas responsabilidades como cidadãos.',
+          'De acordo com Nichols-Pethick, o sucesso do gênero policial desde a literatura do século XIX, passando pelo cinema e pela televisão, se justificaria por essa relação estabelecida entre a narrativa policial e os indivíduos, que buscam nela sanar suas preocupações com a segurança ou buscar um senso de justiça.',
+        ],
+      },
+      {
+        id: 'txt-real-pf2025-manual-administrativo',
+        titulo: 'Comandos oficiais — redação oficial e administração',
+        referencia: 'Caderno oficial 106_PF_CB2_01 — comandos dos itens 9 a 16',
+        categoria: 'LEGISLACAO_ESPECIAL',
+        paragrafos: [
+          'Os itens 9 e 10 foram vinculados ao Manual de Redação da Presidência da República.',
+          'Os itens 11 a 16 foram vinculados a noções de direito administrativo.',
+        ],
+      },
+    ],
+    blocos: [
+      {
+        id: 'bloco-real-pf2025-portugues',
+        nome: 'Itens 1–8 — Língua Portuguesa',
+        descricao: 'Interpretação, léxico, pontuação, coesão e referência no texto sobre narrativas policiais.',
+        notaMinimaBloco: 4,
+        questoesIds: [
+          'real-pf2025-i01', 'real-pf2025-i02', 'real-pf2025-i03', 'real-pf2025-i04', 'real-pf2025-i05', 'real-pf2025-i06', 'real-pf2025-i07', 'real-pf2025-i08',
+        ],
+      },
+      {
+        id: 'bloco-real-pf2025-manual',
+        nome: 'Itens 9–10 — Redação oficial',
+        descricao: 'Impessoalidade e pronomes de tratamento conforme o Manual de Redação da Presidência da República.',
+        notaMinimaBloco: 1,
+        questoesIds: ['real-pf2025-i09', 'real-pf2025-i10'],
+      },
+      {
+        id: 'bloco-real-pf2025-administrativo',
+        nome: 'Itens 11–16 — Direito Administrativo',
+        descricao: 'Atributos do ato, responsabilidade, administração indireta, disciplina, licitação e razoabilidade.',
+        notaMinimaBloco: 3,
+        questoesIds: [
+          'real-pf2025-i11', 'real-pf2025-i12', 'real-pf2025-i13', 'real-pf2025-i14', 'real-pf2025-i15', 'real-pf2025-i16',
+        ],
+      },
+    ],
+    questoes: QUESTOES_REAIS_PF_2025_I1_I16.map((q) => ({
+      ...q,
+      textoBaseId: (q.numeroOriginal || 0) <= 8 ? 'txt-real-pf2025-narrativas' : 'txt-real-pf2025-manual-administrativo',
+      blocoId: (q.numeroOriginal || 0) <= 8 ? 'bloco-real-pf2025-portugues' : (q.numeroOriginal || 0) <= 10 ? 'bloco-real-pf2025-manual' : 'bloco-real-pf2025-administrativo',
     })),
   },
   {
