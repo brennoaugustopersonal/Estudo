@@ -80,6 +80,24 @@ export interface LeiSecaPreset {
   busca?: string;
 }
 
+type EntradaTentativaLote = {
+  questao: Questao;
+  respostaUsuario: string;
+  tempoSegundos: number;
+  confianca: 'BAIXA' | 'MEDIA' | 'ALTA';
+  tipoErro?: TentativaRegistro['tipoErro'];
+};
+
+type DadosSimuladoContexto = {
+  aprovado: boolean;
+  titulo: string;
+  pontosLiquidos: number;
+};
+
+type ResultadoSimuladoContexto = DadosSimuladoContexto & {
+  entradas: EntradaTentativaLote[];
+};
+
 const PROGRESSO_LEI_SECA_PADRAO: ProgressoLeiSeca = {
   artigosLidos: [],
   artigosFavoritos: [],
@@ -131,15 +149,8 @@ interface AppContextType {
     confianca: 'BAIXA' | 'MEDIA' | 'ALTA',
     tipoErro?: TentativaRegistro['tipoErro']
   ) => void;
-  registrarTentativasLote: (
-    entradas: {
-      questao: Questao;
-      respostaUsuario: string;
-      tempoSegundos: number;
-      confianca: 'BAIXA' | 'MEDIA' | 'ALTA';
-      tipoErro?: TentativaRegistro['tipoErro'];
-    }[]
-  ) => void;
+  registrarTentativasLote: (entradas: EntradaTentativaLote[]) => void;
+  registrarResultadoSimulado: (resultado: ResultadoSimuladoContexto) => void;
   atualizarTipoErroTentativa: (
     questaoId: string,
     tipoErro: NonNullable<TentativaRegistro['tipoErro']>
@@ -628,61 +639,11 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     }
   };
 
-  const registrarSimuladoConcluido = (params: {
-    aprovado: boolean;
-    titulo: string;
-    pontosLiquidos: number;
-  }) => {
-    const xpBase = params.aprovado ? 150 : 80;
-    const descricao = `Simulado Concluído (${params.titulo}) - ${
-      params.aprovado ? 'Aprovado' : 'Treino'
-    } · Nota Líquida: ${params.pontosLiquidos}`;
-
-    const novoRegistro: RegistroHistoricoXP = {
-      id: `xp-${Date.now()}-${Math.random().toString(36).substring(2, 6)}`,
-      descricao,
-      pontosXP: xpBase,
-      data: new Date().toISOString(),
-      origem: 'SIMULADO',
-    };
-
-    const historicoAtualizado = [novoRegistro, ...historicoXP];
-    setXpTotal((prev) => prev + xpBase);
-    setHistoricoXP((prev) => [novoRegistro, ...prev]);
-
-    const { prontidaoPercentual, simuladosAprovados } = calcularIndiceProntidaoReal(
-      tentativas,
-      historicoAtualizado,
-      topicosEstudados
-    );
-
-    const check = verificarMedalhas({
-      tentativas,
-      licoesConcluidas,
-      simuladosAprovados,
-      revisoesRealizadas: itensRevisao.length,
-      prontidaoPercentual,
-      medalhasAtuais: medalhas,
-    });
-
-    if (check.novasMedalhasDesbloqueadas.length > 0) {
-      setMedalhas(check.medalhasAtualizadas);
-      setXpTotal((prev) => prev + check.xpGanhoTotal);
-      setHistoricoXP((prev) => [...check.historicoNovos, ...prev]);
-      setNotificacaoMedalhaRecente(check.novasMedalhasDesbloqueadas[0]);
-    }
-  };
-
-  const registrarTentativasLote = (
-    entradas: {
-      questao: Questao;
-      respostaUsuario: string;
-      tempoSegundos: number;
-      confianca: 'BAIXA' | 'MEDIA' | 'ALTA';
-      tipoErro?: TentativaRegistro['tipoErro'];
-    }[]
+  const processarTentativasLote = (
+    entradas: EntradaTentativaLote[],
+    simulado?: DadosSimuladoContexto
   ) => {
-    if (!entradas.length) return;
+    if (!entradas.length && !simulado) return null;
 
     const agoraIso = new Date().toISOString();
     const hojeStrQuestoes = agoraIso.split('T')[0];
@@ -707,8 +668,21 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       };
     });
 
-    const novasTentativasConsolidadas = [...criadas].reverse().concat(tentativas);
-    setTentativas((prev) => [...criadas].reverse().concat(prev));
+    const tentativasConsolidadas = [...criadas].reverse().concat(tentativas);
+    const registrosXPCriados: RegistroHistoricoXP[] = [];
+    const adicionarRegistroLocal = (
+      pontos: number,
+      descricao: string,
+      origem: RegistroHistoricoXP['origem']
+    ) => {
+      registrosXPCriados.push({
+        id: `xp-${Date.now()}-${registrosXPCriados.length}-${Math.random().toString(36).substring(2, 6)}`,
+        descricao,
+        pontosXP: pontos,
+        data: agoraIso,
+        origem,
+      });
+    };
 
     entradas.forEach((entrada, index) => {
       const tentativa = criadas[index];
@@ -716,7 +690,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       if (tentativa.acertou) {
         pontosXP = entrada.confianca === 'ALTA' ? 30 : entrada.confianca === 'MEDIA' ? 20 : 15;
       }
-      adicionarXP(
+      adicionarRegistroLocal(
         pontosXP,
         tentativa.acertou
           ? `Acerto em Questão ${entrada.questao.tipo} (${entrada.questao.banca})`
@@ -725,72 +699,74 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       );
     });
 
-    // O bônus diário é calculado uma única vez por lote, evitando perda/duplicidade no fim do simulado.
     const questoesHojeAntes = tentativas.filter((t) => t.dataTentativa.startsWith(hojeStrQuestoes)).length;
     const questoesHojeDepois = questoesHojeAntes + criadas.length;
     if (
+      criadas.length > 0 &&
       questoesHojeAntes < metasEstudo.metaQuestoesDiaria &&
       questoesHojeDepois >= metasEstudo.metaQuestoesDiaria
     ) {
-      adicionarXP(
+      adicionarRegistroLocal(
         50,
         `🎯 Meta Diária Concluída: ${metasEstudo.metaQuestoesDiaria} questões resolvidas hoje!`,
         'QUESTAO'
       );
     }
 
-    // Atualiza status dos tópicos em uma única transação de estado.
-    setTopicosEstudados((prev) => {
-      const atualizado = { ...prev };
-      entradas.forEach((entrada, index) => {
-        const tentativa = criadas[index];
-        const statusAtual = atualizado[entrada.questao.topicoId];
-        if (tentativa.acertou && entrada.confianca === 'ALTA') {
-          atualizado[entrada.questao.topicoId] = 'DOMINADO';
-        } else if (statusAtual !== 'DOMINADO') {
-          atualizado[entrada.questao.topicoId] = 'PRATICADO';
-        }
-      });
-      return atualizado;
+    if (simulado) {
+      adicionarRegistroLocal(
+        simulado.aprovado ? 150 : 80,
+        `Simulado Concluído (${simulado.titulo}) - ${simulado.aprovado ? 'Aprovado' : 'Treino'} · Nota Líquida: ${simulado.pontosLiquidos}`,
+        'SIMULADO'
+      );
+    }
+
+    const historicoAntesMedalhas = [...registrosXPCriados].reverse().concat(historicoXP);
+
+    const topicosAtualizados = { ...topicosEstudados };
+    entradas.forEach((entrada, index) => {
+      const tentativa = criadas[index];
+      const statusAtual = topicosAtualizados[entrada.questao.topicoId];
+      if (tentativa.acertou && entrada.confianca === 'ALTA') {
+        topicosAtualizados[entrada.questao.topicoId] = 'DOMINADO';
+      } else if (statusAtual !== 'DOMINADO') {
+        topicosAtualizados[entrada.questao.topicoId] = 'PRATICADO';
+      }
     });
 
-    // Atualiza repetição espaçada SM-2 em lote; questões repetidas dentro do simulado são processadas sequencialmente.
-    setItensRevisao((prev) => {
-      const mapa = new Map(prev.map((item) => [item.questaoId, item]));
-      entradas.forEach((entrada, index) => {
-        const tentativa = criadas[index];
-        const itemExistente = mapa.get(entrada.questao.id) || null;
-        const proxima = calcularProximaRevisao({
-          intervaloAtualDias: itemExistente?.intervaloDias || 1,
-          fatorFacilidade: itemExistente?.fatorFacilidade || 2.5,
-          repeticoesConsecutivas: itemExistente?.repeticoes || 0,
-          acertou: tentativa.acertou,
-          confianca: entrada.confianca,
-          tipoErro: tentativa.tipoErro,
-        });
-
-        mapa.set(entrada.questao.id, {
-          questaoId: entrada.questao.id,
-          topicoId: entrada.questao.topicoId,
-          disciplinaId: entrada.questao.disciplinaId,
-          intervaloDias: proxima.novoIntervaloDias,
-          fatorFacilidade: proxima.novoFatorFacilidade,
-          repeticoes: proxima.novasRepeticoes,
-          proximaRevisaoData: proxima.proximaDataIso,
-          ultimaRevisaoData: agoraIso.split('T')[0],
-          historicoAcertos: itemExistente
-            ? [...itemExistente.historicoAcertos, tentativa.acertou]
-            : [tentativa.acertou],
-        });
+    const mapaRevisao = new Map(itensRevisao.map((item) => [item.questaoId, item]));
+    entradas.forEach((entrada, index) => {
+      const tentativa = criadas[index];
+      const itemExistente = mapaRevisao.get(entrada.questao.id) || null;
+      const proxima = calcularProximaRevisao({
+        intervaloAtualDias: itemExistente?.intervaloDias || 1,
+        fatorFacilidade: itemExistente?.fatorFacilidade || 2.5,
+        repeticoesConsecutivas: itemExistente?.repeticoes || 0,
+        acertou: tentativa.acertou,
+        confianca: entrada.confianca,
+        tipoErro: tentativa.tipoErro,
       });
-      return Array.from(mapa.values());
-    });
 
-    // Verificação de medalhas usa o lote consolidado, não o snapshot parcial de cada questão.
+      mapaRevisao.set(entrada.questao.id, {
+        questaoId: entrada.questao.id,
+        topicoId: entrada.questao.topicoId,
+        disciplinaId: entrada.questao.disciplinaId,
+        intervaloDias: proxima.novoIntervaloDias,
+        fatorFacilidade: proxima.novoFatorFacilidade,
+        repeticoes: proxima.novasRepeticoes,
+        proximaRevisaoData: proxima.proximaDataIso,
+        ultimaRevisaoData: agoraIso.split('T')[0],
+        historicoAcertos: itemExistente
+          ? [...itemExistente.historicoAcertos, tentativa.acertou]
+          : [tentativa.acertou],
+      });
+    });
+    const itensRevisaoAtualizados = Array.from(mapaRevisao.values());
+
     const { prontidaoPercentual, simuladosAprovados } = calcularIndiceProntidaoReal(
-      novasTentativasConsolidadas,
-      historicoXP,
-      topicosEstudados
+      tentativasConsolidadas,
+      historicoAntesMedalhas,
+      topicosAtualizados
     );
 
     const revisoesEstimadas = new Set([
@@ -799,7 +775,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     ]).size;
 
     const check = verificarMedalhas({
-      tentativas: novasTentativasConsolidadas,
+      tentativas: tentativasConsolidadas,
       licoesConcluidas,
       simuladosAprovados,
       revisoesRealizadas: revisoesEstimadas,
@@ -807,12 +783,53 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       medalhasAtuais: medalhas,
     });
 
-    if (check.novasMedalhasDesbloqueadas.length > 0) {
-      setMedalhas(check.medalhasAtualizadas);
-      setXpTotal((prev) => prev + check.xpGanhoTotal);
-      setHistoricoXP((prev) => [...check.historicoNovos, ...prev]);
-      setNotificacaoMedalhaRecente(check.novasMedalhasDesbloqueadas[0]);
+    return {
+      tentativasConsolidadas,
+      topicosAtualizados,
+      itensRevisaoAtualizados,
+      historicoXPAtualizado: check.novasMedalhasDesbloqueadas.length
+        ? [...check.historicoNovos, ...historicoAntesMedalhas]
+        : historicoAntesMedalhas,
+      xpBaseTotal: registrosXPCriados.reduce((acc, registro) => acc + registro.pontosXP, 0),
+      check,
+    };
+  };
+
+  const aplicarProcessamentoTentativas = (
+    entradas: EntradaTentativaLote[],
+    simulado?: DadosSimuladoContexto
+  ) => {
+    const processado = processarTentativasLote(entradas, simulado);
+    if (!processado) return;
+
+    setTentativas(processado.tentativasConsolidadas);
+    setTopicosEstudados(processado.topicosAtualizados);
+    setItensRevisao(processado.itensRevisaoAtualizados);
+    setXpTotal((prev) => prev + processado.xpBaseTotal + processado.check.xpGanhoTotal);
+    setHistoricoXP(processado.historicoXPAtualizado);
+
+    if (processado.check.novasMedalhasDesbloqueadas.length > 0) {
+      setMedalhas(processado.check.medalhasAtualizadas);
+      setNotificacaoMedalhaRecente(processado.check.novasMedalhasDesbloqueadas[0]);
+    } else {
+      setMedalhas(processado.check.medalhasAtualizadas);
     }
+  };
+
+  const registrarSimuladoConcluido = (params: DadosSimuladoContexto) => {
+    aplicarProcessamentoTentativas([], params);
+  };
+
+  const registrarResultadoSimulado = (resultado: ResultadoSimuladoContexto) => {
+    aplicarProcessamentoTentativas(resultado.entradas, {
+      aprovado: resultado.aprovado,
+      titulo: resultado.titulo,
+      pontosLiquidos: resultado.pontosLiquidos,
+    });
+  };
+
+  const registrarTentativasLote = (entradas: EntradaTentativaLote[]) => {
+    aplicarProcessamentoTentativas(entradas);
   };
 
   const registrarTentativa = (
@@ -1269,6 +1286,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         tentativas,
         registrarTentativa,
         registrarTentativasLote,
+        registrarResultadoSimulado,
         atualizarTipoErroTentativa,
         itensRevisao,
         estatisticas,

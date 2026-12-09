@@ -65,8 +65,7 @@ export const SimuladoView: React.FC = () => {
     concursoAtivo,
     todasQuestoes,
     bancoQuestoesCarregando,
-    registrarTentativasLote,
-    registrarSimuladoConcluido,
+    registrarResultadoSimulado,
     simuladoPreset,
     setSimuladoPreset,
   } = useApp();
@@ -369,6 +368,60 @@ export const SimuladoView: React.FC = () => {
     fatorPenalidadeCustom,
   ]);
 
+  // Garante escrita final ao trocar de aba/fechar, sem voltar a serializar a cada segundo.
+  useEffect(() => {
+    if (!simuladoIniciado || finalizado || questoesEmExecucao.length === 0) return;
+    const gravarSaida = () => {
+      const idsConhecidos = new Set(todasQuestoes.map((q) => q.id));
+      const questoesExtras = questoesEmExecucao.filter((q) => !idsConhecidos.has(q.id));
+      const sessao: SimuladoSessionData = {
+        tituloSimulado: tituloSimuladoAtivo,
+        tempoRestanteSegundos,
+        tempoTotalSegundos,
+        questaoIds: questoesEmExecucao.map((q) => q.id),
+        questoesExtras,
+        indiceAtual,
+        respostas,
+        alternativasRiscadas,
+        marcadasRevisao,
+        modoCorrecao,
+        fatorPenalidade: fatorPenalidadeCustom,
+        emPausa,
+        iniciado: true,
+        timestamp: Date.now(),
+      };
+      try {
+        localStorage.setItem(SESSION_STORAGE_KEY, JSON.stringify(sessao));
+      } catch {
+        // O aviso persistente de quota já é tratado na persistência principal do app.
+      }
+    };
+    const aoMudarVisibilidade = () => {
+      if (document.visibilityState === 'hidden') gravarSaida();
+    };
+    window.addEventListener('beforeunload', gravarSaida);
+    document.addEventListener('visibilitychange', aoMudarVisibilidade);
+    return () => {
+      window.removeEventListener('beforeunload', gravarSaida);
+      document.removeEventListener('visibilitychange', aoMudarVisibilidade);
+    };
+  }, [
+    simuladoIniciado,
+    finalizado,
+    tituloSimuladoAtivo,
+    tempoRestanteSegundos,
+    tempoTotalSegundos,
+    questoesEmExecucao,
+    todasQuestoes,
+    indiceAtual,
+    respostas,
+    alternativasRiscadas,
+    marcadasRevisao,
+    emPausa,
+    modoCorrecao,
+    fatorPenalidadeCustom,
+  ]);
+
   const handleFinalizarSimuladoDirect = useCallback(() => {
     if (finalizacaoRegistradaRef.current) return;
     finalizacaoRegistradaRef.current = true;
@@ -401,18 +454,15 @@ export const SimuladoView: React.FC = () => {
     setResultado(res);
 
     const tempoMedioPorQuestao = Math.max(1, Math.round(gasto / Math.max(1, questoesEmExecucao.length)));
-    registrarTentativasLote(
-      questoesEmExecucao
+    registrarResultadoSimulado({
+      entradas: questoesEmExecucao
         .filter((q) => Boolean(respostas[q.id]))
         .map((q) => ({
           questao: q,
           respostaUsuario: respostas[q.id],
           tempoSegundos: tempoMedioPorQuestao,
           confianca: 'MEDIA' as const,
-        }))
-    );
-
-    registrarSimuladoConcluido({
+        })),
       aprovado: res.aprovado,
       titulo: tituloSimuladoAtivo || concursoAtivo.sigla,
       pontosLiquidos: res.pontosLiquidos,
@@ -423,8 +473,7 @@ export const SimuladoView: React.FC = () => {
     questoesEmExecucao,
     respostas,
     fatorPenalidadeCustom,
-    registrarTentativasLote,
-    registrarSimuladoConcluido,
+    registrarResultadoSimulado,
     tituloSimuladoAtivo,
     concursoAtivo.sigla,
   ]);
