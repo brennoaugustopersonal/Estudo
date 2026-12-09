@@ -10,8 +10,9 @@ import {
   normalizarNomeBanca,
   obterGrupoProvaOrigem,
 } from '../utils/examClipper';
-import { sanitizarUrlExterna } from '../utils/urlSecurity';
+import { selecionarQuestoesAdaptativas } from '../utils/adaptiveSelection';
 import { RecortadorProvaPanel } from './RecortadorProvaPanel';
+import { QuestionExplanation } from './QuestionExplanation';
 import { CadernoLongoPlayer } from './CadernoLongoPlayer';
 import { Questao } from '../types';
 import {
@@ -34,7 +35,6 @@ import {
   Strikethrough,
   X,
   BookOpenText,
-  ExternalLink,
 } from 'lucide-react';
 
 const SESSION_STORAGE_KEY = 'metaconcursos_simulado_session_v3';
@@ -68,6 +68,8 @@ export const SimuladoView: React.FC = () => {
     registrarResultadoSimulado,
     simuladoPreset,
     setSimuladoPreset,
+    tentativas,
+    itensRevisao,
   } = useApp();
 
   // Abas do Estúdio de Provas
@@ -80,7 +82,7 @@ export const SimuladoView: React.FC = () => {
   const [anoSelecionado, setAnoSelecionado] = useState<string>('TODOS');
   const [formatoSelecionado, setFormatoSelecionado] = useState<'TODOS' | 'MULTIPLA_ESCOLHA' | 'CERTO_ERRADO'>('TODOS');
   const [disciplinasSelecionadas, setDisciplinasSelecionadas] = useState<string[]>([]);
-  const [ordemQuestoes, setOrdemQuestoes] = useState<'ORIGINAL' | 'ALEATORIA'>('ORIGINAL');
+  const [ordemQuestoes, setOrdemQuestoes] = useState<'ADAPTATIVA' | 'ORIGINAL' | 'ALEATORIA'>('ADAPTATIVA');
   const [quantidadeMaxima, setQuantidadeMaxima] = useState<number>(15);
   const [idsExcluidosManualmente, setIdsExcluidosManualmente] = useState<string[]>([]);
   const [limitePreview, setLimitePreview] = useState<number>(40);
@@ -192,15 +194,47 @@ export const SimuladoView: React.FC = () => {
     [idsExcluidosManualmente]
   );
 
-  const questoesProntasParaIniciar = useMemo(() => {
+  const selecaoCaderno = useMemo(() => {
     const ativas = questoesDisponiveisNoFiltro.filter((q) => !idsExcluidosSet.has(q.id));
     const limiteEfetivo = quantidadeMaxima > 0 ? quantidadeMaxima : 120;
+    if (ordemQuestoes === 'ADAPTATIVA') {
+      return selecionarQuestoesAdaptativas(
+        ativas,
+        {
+          tentativas,
+          itensRevisao,
+          concursoAtivoId: concursoAtivo.id,
+          questoesReferencia: todasQuestoes,
+        },
+        limiteEfetivo
+      );
+    }
+
     if (ordemQuestoes === 'ALEATORIA') {
       const embaralhadas = [...ativas].sort(() => Math.random() - 0.5);
-      return embaralhadas.slice(0, limiteEfetivo);
+      return {
+        selecionadas: embaralhadas.slice(0, limiteEfetivo),
+        estatisticas: null,
+        motivosPorQuestao: {},
+      };
     }
-    return ativas.slice(0, limiteEfetivo);
-  }, [questoesDisponiveisNoFiltro, idsExcluidosSet, ordemQuestoes, quantidadeMaxima]);
+
+    return {
+      selecionadas: ativas.slice(0, limiteEfetivo),
+      estatisticas: null,
+      motivosPorQuestao: {},
+    };
+  }, [
+    questoesDisponiveisNoFiltro,
+    idsExcluidosSet,
+    ordemQuestoes,
+    quantidadeMaxima,
+    tentativas,
+    itensRevisao,
+    concursoAtivo.id,
+  ]);
+
+  const questoesProntasParaIniciar = selecaoCaderno.selecionadas;
 
   const iniciarSessaoComQuestoes = useCallback(
     (lista: Questao[], titulo: string, penalidadeOverride?: number) => {
@@ -517,9 +551,9 @@ export const SimuladoView: React.FC = () => {
     if (questoesProntasParaIniciar.length === 0) return;
     const titulo =
       bannerPreset ||
-      `${bancaSelecionada === 'TODAS' ? 'Multibancas' : bancaSelecionada} · ${
-        provaSelecionada === 'TODAS' ? 'Caderno Personalizado' : provaSelecionada
-      }`;
+      `${ordemQuestoes === 'ADAPTATIVA' ? 'Adaptativo · ' : ''}${
+        bancaSelecionada === 'TODAS' ? 'Multibancas' : bancaSelecionada
+      } · ${provaSelecionada === 'TODAS' ? 'Caderno Personalizado' : provaSelecionada}`;
     iniciarSessaoComQuestoes(questoesProntasParaIniciar, titulo);
   };
 
@@ -1036,17 +1070,27 @@ export const SimuladoView: React.FC = () => {
 
                     <div className="space-y-1">
                       <label htmlFor="sim-ordem" className="font-semibold text-slate-700 block">
-                        Ordem das Questões
+                        Estratégia do Caderno
                       </label>
                       <select
                         id="sim-ordem"
                         value={ordemQuestoes}
-                        onChange={(e) => setOrdemQuestoes(e.target.value as 'ORIGINAL' | 'ALEATORIA')}
+                        onChange={(e) => setOrdemQuestoes(e.target.value as 'ADAPTATIVA' | 'ORIGINAL' | 'ALEATORIA')}
                         className="w-full px-3 py-2 rounded-lg border border-slate-300 bg-white text-slate-900"
                       >
+                        <option value="ADAPTATIVA">Adaptativa Inteligente (recomendada)</option>
                         <option value="ORIGINAL">Ordem Original do Caderno (Q#)</option>
                         <option value="ALEATORIA">Ordem Embaralhada</option>
                       </select>
+                      {ordemQuestoes === 'ADAPTATIVA' && selecaoCaderno.estatisticas && (
+                        <div className="bg-indigo-50/70 border border-indigo-100 rounded-lg p-2.5 text-[11px] text-indigo-950 leading-relaxed">
+                          <strong className="block mb-0.5">Critério adaptativo transparente:</strong>
+                          {selecaoCaderno.estatisticas.revisoesVencidas} revisões vencidas ·{' '}
+                          {selecaoCaderno.estatisticas.topicosFragis} de temas frágeis ·{' '}
+                          {selecaoCaderno.estatisticas.naoVistas} ainda não vistas ·{' '}
+                          {selecaoCaderno.estatisticas.questoesReais} questões reais. O algoritmo evita repetições recentes e diversifica disciplinas.
+                        </div>
+                      )}
                     </div>
 
                     <div className="space-y-1">
@@ -1303,13 +1347,11 @@ export const SimuladoView: React.FC = () => {
 
             {/* Feedback imediato no Modo Estudo */}
             {modoCorrecao === 'IMEDIATA' && respostas[questaoAtiva.id] && (
-              <div className="bg-slate-50 p-4 rounded-lg border border-slate-200 text-xs text-slate-700 space-y-1">
-                <span className="font-semibold text-slate-900 block">
-                  Gabarito: {questaoAtiva.gabaritoOficial} · Comentário Preliminar:
-                </span>
-                <p className="text-[11px] leading-relaxed text-slate-600 whitespace-pre-line">
-                  {questaoAtiva.explicacao}
-                </p>
+              <div className="space-y-2">
+                <div className="text-xs font-semibold text-slate-900">
+                  Gabarito: {questaoAtiva.gabaritoOficial} · Comentário pedagógico
+                </div>
+                <QuestionExplanation questao={questaoAtiva} compact />
               </div>
             )}
 
@@ -1765,47 +1807,7 @@ export const SimuladoView: React.FC = () => {
                         </div>
                       </div>
 
-                      <div className="text-xs text-slate-700 space-y-2">
-                        <div>
-                          <strong className="text-slate-900 block mb-0.5">Fundamentação:</strong>
-                          <p className="leading-relaxed whitespace-pre-line text-slate-600">
-                            {q.explicacao}
-                          </p>
-                        </div>
-
-                        {q.armadilhaIdentificada && (
-                          <div className="bg-amber-50/70 p-3 rounded border border-amber-200/80 text-[11px] text-amber-900">
-                            <strong className="block mb-0.5">Pegadinha da Banca:</strong>
-                            {q.armadilhaIdentificada}
-                          </div>
-                        )}
-
-                        {q.estrategiaResolucao && (
-                          <div className="bg-indigo-50/60 p-3 rounded border border-indigo-200/80 text-[11px] text-indigo-950">
-                            <strong className="block mb-0.5">Estratégia &amp; Macete Rápido:</strong>
-                            {q.estrategiaResolucao}
-                          </div>
-                        )}
-
-                        {(() => {
-                          const urlSegura = sanitizarUrlExterna(q.fonteOficialUrl);
-                          if (!urlSegura) return null;
-                          return (
-                            <div className="pt-1 flex items-center justify-between gap-2 text-[11px]">
-                              <span className="text-slate-500 truncate">{q.fonteNome}</span>
-                              <a
-                                href={urlSegura}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className="inline-flex items-center gap-1 font-semibold text-indigo-700 hover:underline shrink-0"
-                              >
-                                <span>Conferir Fonte Oficial</span>
-                                <ExternalLink className="w-3 h-3" />
-                              </a>
-                            </div>
-                          );
-                        })()}
-                      </div>
+                      <QuestionExplanation questao={q} compact mostrarAcoes={false} />
                     </div>
                   );
                 })}
