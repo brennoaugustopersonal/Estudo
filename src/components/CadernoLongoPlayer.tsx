@@ -3,6 +3,7 @@ import { useApp } from '../context/AppContext';
 import { CADERNOS_COMPLETOS_DATA } from '../data/cadernosLongosData';
 import { CadernoCompletoOficial } from '../types/autonomy';
 import { QuestionExplanation } from './QuestionExplanation';
+import { comandoCurtoQuestao, comandoRevisaoCurtoQuestao } from '../utils/cadernoTexto';
 import {
   calcularResultadoSimulado,
   calcularDesempenhoPorDisciplina,
@@ -38,24 +39,6 @@ function rotuloQuestaoCaderno(
     return `${substantivo} oficial ${questao.numeroOriginal} · posição ${indice + 1}/${total}`;
   }
   return `${substantivo} ${indice + 1} de ${total}`;
-}
-
-function normalizarTextoComparacao(texto: string) {
-  return texto.replace(/\s+/g, ' ').trim().toLowerCase();
-}
-
-function comandoCurtoQuestao(
-  questao: CadernoCompletoOficial['questoes'][number],
-  textoVinculado?: CadernoCompletoOficial['textosBase'][number]
-) {
-  const comando = questao.textoBase?.trim();
-  if (!comando || comando.length > 1000) return null;
-  const comandoNormalizado = normalizarTextoComparacao(comando);
-  const jaEstaNoTextoBase = textoVinculado?.paragrafos.some((paragrafo) => {
-    const textoNormalizado = normalizarTextoComparacao(paragrafo);
-    return textoNormalizado.includes(comandoNormalizado) || comandoNormalizado.includes(textoNormalizado);
-  });
-  return jaEstaNoTextoBase ? null : comando;
 }
 
 export const CadernoLongoPlayer: React.FC<CadernoLongoPlayerProps> = ({ cadernoInicialId }) => {
@@ -392,7 +375,7 @@ export const CadernoLongoPlayer: React.FC<CadernoLongoPlayerProps> = ({ cadernoI
             const resp = respostas[q.id];
             const acertou = resp && resp.toUpperCase() === q.gabaritoOficial.toUpperCase();
             const textoRevisao = cadernoAtivo.textosBase.find((t) => t.id === q.textoBaseId) || cadernoAtivo.textosBase[0];
-            const comandoRevisao = comandoCurtoQuestao(q, textoRevisao);
+            const comandoRevisao = comandoRevisaoCurtoQuestao(q);
             return (
               <div key={q.id} className="bg-white border border-slate-200 rounded-xl p-5 space-y-2.5 text-xs">
                 <div className="flex flex-wrap items-center justify-between gap-2">

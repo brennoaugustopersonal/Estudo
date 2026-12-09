@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { QUESTOES_DATA } from '../data/questoes';
+import { comandoCurtoQuestao, comandoRevisaoCurtoQuestao } from './cadernoTexto';
 
 function numeroSequencial(id: string): number {
   return Number(id.split('-').pop());
@@ -113,4 +114,13 @@ test('questionBankQuality: questões curadas PCMA 2026 comentam cada distrator s
       `${questao.id} possui distrator sem análise específica`
     );
   }
+});
+
+test('caderno: revisão preserva comando curto mesmo quando ele já consta no texto-base da sala', () => {
+  const comando = 'Jorge determinou tratamento respeitoso, mas Bruno insultou Fernanda em serviço.';
+  const questao = { textoBase: comando } as any;
+  const textoVinculado = { paragrafos: [comando] } as any;
+
+  assert.equal(comandoCurtoQuestao(questao, textoVinculado), null);
+  assert.equal(comandoRevisaoCurtoQuestao(questao), comando);
 });

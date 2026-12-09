@@ -2,6 +2,7 @@ import { CadernoCompletoOficial } from '../types/autonomy';
 import {
   QUESTOES_REAIS_DEPEN_2020,
   QUESTOES_REAIS_DEPEN_2020_I31_I40,
+  QUESTOES_REAIS_DEPEN_2020_I41_I53,
   QUESTOES_REAIS_DEPEN_2020_I65_I70,
   QUESTOES_REAIS_DEPEN_2020_I71_I80,
   QUESTOES_REAIS_FGV_PCMA_2012,
@@ -2252,6 +2253,48 @@ const CADERNOS_COMPLETOS_RAW: CadernoCompletoRaw[] = [
       ...q,
       textoBaseId: 'txt-real-depen2020-const-adm',
       blocoId: 'bloco-real-depen2020-const-adm',
+    })),
+  },
+  {
+    id: 'caderno-real-depen2020-i41-i53',
+    concursoId: 'policia-penal',
+    titulo: 'Simulado Real DEPEN 2020/2021 — itens oficiais 41 a 53',
+    subtitulo: 'Recorte oficial verificado Cebraspe da prova de Agente Federal de Execução Penal: administrativo e penal. Não é a prova completa; item 52 foi excluído por anulação.',
+    banca: 'CEBRASPE / CESPE',
+    anoReferencia: 2021,
+    formato: 'CERTO_ERRADO',
+    duracaoMinutos: 24,
+    fatorPenalidade: 1,
+    notaCortePercentual: 50,
+    textosBase: [
+      {
+        id: 'txt-real-depen2020-adm-penal',
+        titulo: 'Recorte oficial DEPEN 2020/2021 — administrativo e penal',
+        referencia: 'Caderno oficial Cebraspe DEPEN Edital nº 1/2020, aplicação 27/06/2021 — cargo 8 Agente Federal de Execução Penal — itens válidos 41 a 53',
+        categoria: 'LEGISLACAO_ESPECIAL',
+        paragrafos: [
+          'Jorge, chefe de repartição vinculada a órgão público federal, determinou, de forma expressa, que todos os servidores deveriam tratar os administrados com respeito e urbanidade e que não toleraria ofensa verbal. No entanto, Bruno, um de seus subordinados que exerce cargo em comissão e não possui cargo efetivo, cometeu grave insubordinação em serviço ao insultar Fernanda, uma administrada que havia solicitado informações sobre o andamento de processo que tramitava no referido órgão.',
+          'Jorge, na figura de autoridade pública competente, abriu processo administrativo disciplinar contra Bruno, que culminou na aplicação de pena de suspensão por 90 dias ao insubordinado. Considerando essa situação hipotética e os dispositivos da Lei n.º 8.112/1990 e da Lei n.º 9.784/1999, bem como as disposições a respeito dos poderes administrativos e da responsabilidade civil do Estado no direito brasileiro, julgue os itens subsequentes.',
+          'Com relação a direito penal e crimes contra a administração pública, julgue os itens seguintes.',
+        ],
+      },
+    ],
+    blocos: [
+      {
+        id: 'bloco-real-depen2020-adm-penal',
+        nome: 'Itens 41–53 — Administrativo e Penal',
+        descricao: 'Insubordinação, poderes administrativos, responsabilidade estatal, licitação emergencial, excludentes, falsidade, patrimônio, aplicação da lei penal e crimes contra administração.',
+        notaMinimaBloco: 6,
+        questoesIds: [
+          'real-depen2020-i41', 'real-depen2020-i42', 'real-depen2020-i43', 'real-depen2020-i44', 'real-depen2020-i45', 'real-depen2020-i46',
+          'real-depen2020-i47', 'real-depen2020-i48', 'real-depen2020-i49', 'real-depen2020-i50', 'real-depen2020-i51', 'real-depen2020-i53',
+        ],
+      },
+    ],
+    questoes: QUESTOES_REAIS_DEPEN_2020_I41_I53.map((q) => ({
+      ...q,
+      textoBaseId: 'txt-real-depen2020-adm-penal',
+      blocoId: 'bloco-real-depen2020-adm-penal',
     })),
   },
   {
