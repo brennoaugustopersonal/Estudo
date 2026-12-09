@@ -32,6 +32,7 @@ import {
   QUESTOES_REAIS_PCMA_DELEGADO_2026_Q61_Q64,
   QUESTOES_REAIS_PCMA_DELEGADO_2026_Q65_Q70,
   QUESTOES_REAIS_PCMA_DELEGADO_2026_Q71_Q80,
+  QUESTOES_REAIS_PCMA_DELEGADO_2026_Q81_Q100,
   QUESTOES_REAIS_PF_2025_BLOCO1,
   QUESTOES_REAIS_PF_2025_I1_I16,
   QUESTOES_REAIS_PF_2025_I35_I44,
@@ -2486,6 +2487,46 @@ const CADERNOS_COMPLETOS_RAW: CadernoCompletoRaw[] = [
       ...q,
       textoBaseId: 'txt-real-pmma2026-uc-logica',
       blocoId: 'bloco-real-pmma2026-uc-logica',
+    })),
+  },
+  {
+    id: 'caderno-real-pcmadelegado2026-q81-q100',
+    concursoId: 'pcma-investigador',
+    titulo: 'Simulado Real PCMA Delegado 2026 — questões oficiais 81 a 100',
+    subtitulo: 'Recorte oficial múltipla escolha do caderno Cebraspe PCMA Delegado 2026: Legislação Especial e Criminologia. Não é a prova completa.',
+    banca: 'CEBRASPE / CESPE',
+    anoReferencia: 2026,
+    formato: 'MULTIPLA_ESCOLHA',
+    duracaoMinutos: 60,
+    fatorPenalidade: 0,
+    notaCortePercentual: 50,
+    textosBase: [
+      {
+        id: 'txt-real-pcmadelegado2026-q81-100',
+        titulo: 'Comandos oficiais — PCMA Delegado 2026 q81–100',
+        referencia: 'Caderno oficial 244_PCMA_DELEGADO_001_01 — questões 81 a 100',
+        categoria: 'LEGISLACAO_ESPECIAL',
+        paragrafos: [
+          'As questões 81 a 88 trataram de abuso de autoridade, ECA, Maria da Penha, lavagem, tortura, entrega vigiada, progressão e autolavagem.',
+          'As questões 89 a 100 trataram de controle social, modelos de reação ao crime, método, vitimização, prevenção, teorias criminológicas e labelling approach.',
+        ],
+      },
+    ],
+    blocos: [
+      {
+        id: 'bloco-real-pcmadelegado2026-q81-100',
+        nome: 'Questões 81–100 — Legislação Especial e Criminologia',
+        descricao: 'Leis penais extravagantes e fundamentos de criminologia moderna.',
+        notaMinimaBloco: 10,
+        questoesIds: [
+          'real-pcmadelegado2026-q81', 'real-pcmadelegado2026-q82', 'real-pcmadelegado2026-q83', 'real-pcmadelegado2026-q84', 'real-pcmadelegado2026-q85', 'real-pcmadelegado2026-q86', 'real-pcmadelegado2026-q87', 'real-pcmadelegado2026-q88', 'real-pcmadelegado2026-q89', 'real-pcmadelegado2026-q90', 'real-pcmadelegado2026-q91', 'real-pcmadelegado2026-q92', 'real-pcmadelegado2026-q93', 'real-pcmadelegado2026-q94', 'real-pcmadelegado2026-q95', 'real-pcmadelegado2026-q96', 'real-pcmadelegado2026-q97', 'real-pcmadelegado2026-q98', 'real-pcmadelegado2026-q99', 'real-pcmadelegado2026-q100',
+        ],
+      },
+    ],
+    questoes: QUESTOES_REAIS_PCMA_DELEGADO_2026_Q81_Q100.map((q) => ({
+      ...q,
+      textoBaseId: 'txt-real-pcmadelegado2026-q81-100',
+      blocoId: 'bloco-real-pcmadelegado2026-q81-100',
     })),
   },
   {
