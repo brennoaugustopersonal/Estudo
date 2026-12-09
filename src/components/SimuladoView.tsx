@@ -10,7 +10,10 @@ import {
   normalizarNomeBanca,
   obterGrupoProvaOrigem,
 } from '../utils/examClipper';
-import { selecionarQuestoesAdaptativas } from '../utils/adaptiveSelection';
+import {
+  selecionarQuestoesAdaptativas,
+  type ResultadoSelecaoAdaptativa,
+} from '../utils/adaptiveSelection';
 import { RecortadorProvaPanel } from './RecortadorProvaPanel';
 import { QuestionExplanation } from './QuestionExplanation';
 import { CadernoLongoPlayer } from './CadernoLongoPlayer';
@@ -195,7 +198,11 @@ export const SimuladoView: React.FC = () => {
     [idsExcluidosManualmente]
   );
 
-  const selecaoCaderno = useMemo(() => {
+  const selecaoCaderno = useMemo<{
+    selecionadas: Questao[];
+    estatisticas: ResultadoSelecaoAdaptativa['estatisticas'] | null;
+    motivosPorQuestao: Record<string, string[]>;
+  }>(() => {
     const ativas = questoesDisponiveisNoFiltro.filter((q) => !idsExcluidosSet.has(q.id));
     const limiteEfetivo = quantidadeMaxima > 0 ? quantidadeMaxima : 120;
     if (ordemQuestoes === 'ADAPTATIVA') {
@@ -625,6 +632,70 @@ export const SimuladoView: React.FC = () => {
   const totalEmBranco = totalQuestoes - totalRespondidas;
   const totalMarcadas = marcadasRevisao.length;
 
+  const desempenhoDisciplinas = useMemo(
+    () =>
+      calcularDesempenhoPorDisciplina(
+        questoesEmExecucao.map((q) => ({
+          disciplinaId: q.disciplinaId,
+          disciplinaNome: q.disciplinaNome,
+          respostaUsuario: respostas[q.id] || '',
+          gabaritoOficial: q.gabaritoOficial,
+          foiAnulada: q.foiAnulada,
+        })),
+        fatorPenalidadeCustom
+      ),
+    [questoesEmExecucao, respostas, fatorPenalidadeCustom]
+  );
+
+  const treinoCorretivo = useMemo(() => {
+    if (!finalizado || questoesEmExecucao.length === 0) return null;
+
+    const questoesComPendencia = questoesEmExecucao.filter((q) => {
+      const resp = respostas[q.id];
+      return !resp || resp.toUpperCase() !== q.gabaritoOficial.toUpperCase();
+    });
+    if (questoesComPendencia.length === 0) return null;
+
+    const topicosPrioritarios = new Set(questoesComPendencia.map((q) => q.topicoId));
+    const idsJaExibidos = new Set(questoesEmExecucao.map((q) => q.id));
+    const poolDoTopico = todasQuestoes.filter((q) => topicosPrioritarios.has(q.topicoId));
+    const poolInedito = poolDoTopico.filter((q) => !idsJaExibidos.has(q.id));
+    const poolFinal = poolInedito.length >= 5 ? poolInedito : poolDoTopico;
+    if (poolFinal.length === 0) return null;
+
+    const quantidade = Math.min(20, Math.max(8, Math.ceil(questoesComPendencia.length * 1.5)));
+    const selecao = selecionarQuestoesAdaptativas(
+      poolFinal,
+      {
+        tentativas,
+        itensRevisao,
+        concursoAtivoId: concursoAtivo.id,
+        questoesReferencia: todasQuestoes,
+      },
+      quantidade
+    );
+
+    const nomesTopicos = Array.from(new Set(questoesComPendencia.map((q) => q.topicoNome))).slice(0, 4);
+    return {
+      questoes: selecao.selecionadas,
+      quantidadePendencias: questoesComPendencia.length,
+      quantidadeTopicos: topicosPrioritarios.size,
+      nomesTopicos,
+      estatisticas: selecao.estatisticas,
+    };
+  }, [
+    finalizado,
+    questoesEmExecucao,
+    respostas,
+    todasQuestoes,
+    tentativas,
+    itensRevisao,
+    concursoAtivo.id,
+  ]);
+
+  const questoesPreviewBase =
+    ordemQuestoes === 'ADAPTATIVA' ? questoesProntasParaIniciar : questoesDisponiveisNoFiltro;
+
   if (bancoQuestoesCarregando && todasQuestoes.length === 0 && !simuladoIniciado) {
     return (
       <div className="bg-white border border-slate-200 rounded-xl p-8 text-center text-sm text-slate-600">
@@ -945,7 +1016,9 @@ export const SimuladoView: React.FC = () => {
                         Recorte de Itens do Caderno ({questoesProntasParaIniciar.length.toLocaleString('pt-BR')} selecionadas de {questoesDisponiveisNoFiltro.length.toLocaleString('pt-BR')})
                       </h3>
                       <p className="text-[11px] text-slate-500">
-                        Desmarque itens específicos para montar um caderno sob medida mantendo a numeração original.
+                        {ordemQuestoes === 'ADAPTATIVA'
+                          ? 'A prévia mostra exatamente as questões escolhidas pelo motor adaptativo e o motivo de cada escolha.'
+                          : 'Desmarque itens específicos para montar um caderno sob medida mantendo a numeração original.'}
                       </p>
                     </div>
                     <div className="flex items-center gap-2 text-xs">
@@ -982,7 +1055,7 @@ export const SimuladoView: React.FC = () => {
                     </div>
                   ) : (
                     <div className="divide-y divide-slate-100 max-h-80 overflow-y-auto pr-1">
-                      {questoesDisponiveisNoFiltro.slice(0, limitePreview).map((q) => {
+                      {questoesPreviewBase.slice(0, limitePreview).map((q) => {
                         const incluida = !idsExcluidosSet.has(q.id);
                         return (
                           <label
@@ -1010,11 +1083,18 @@ export const SimuladoView: React.FC = () => {
                               <p className="text-slate-800 line-clamp-2 mt-0.5 leading-relaxed">
                                 {q.enunciado}
                               </p>
+                              {ordemQuestoes === 'ADAPTATIVA' &&
+                                selecaoCaderno.motivosPorQuestao?.[q.id]?.length > 0 && (
+                                  <p className="text-[10px] text-indigo-700 mt-1 leading-relaxed">
+                                    Prioridade:{' '}
+                                    {selecaoCaderno.motivosPorQuestao[q.id].slice(0, 3).join(' · ')}
+                                  </p>
+                                )}
                             </div>
                           </label>
                         );
                       })}
-                      {questoesDisponiveisNoFiltro.length > limitePreview && (
+                      {questoesPreviewBase.length > limitePreview && (
                         <div className="pt-3 pb-1 text-center">
                           <button
                             type="button"
@@ -1022,7 +1102,7 @@ export const SimuladoView: React.FC = () => {
                             className="px-3.5 py-1.5 text-xs font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 rounded-lg transition-colors cursor-pointer"
                           >
                             Carregar mais (+40) · exibindo {limitePreview} de{' '}
-                            {questoesDisponiveisNoFiltro.length.toLocaleString('pt-BR')}
+                            {questoesPreviewBase.length.toLocaleString('pt-BR')}
                           </button>
                         </div>
                       )}
@@ -1607,77 +1687,104 @@ export const SimuladoView: React.FC = () => {
               </div>
             </div>
 
-            {/* Desempenho por Disciplina */}
-            {(() => {
-              const porDisciplina = calcularDesempenhoPorDisciplina(
-                questoesEmExecucao.map((q) => ({
-                  disciplinaId: q.disciplinaId,
-                  disciplinaNome: q.disciplinaNome,
-                  respostaUsuario: respostas[q.id] || '',
-                  gabaritoOficial: q.gabaritoOficial,
-                  foiAnulada: q.foiAnulada,
-                })),
-                fatorPenalidadeCustom
-              );
-              if (porDisciplina.length === 0) return null;
-              return (
-                <div className="pt-4 border-t border-slate-200 space-y-2.5">
-                  <div className="flex items-center justify-between text-xs">
-                    <h3 className="font-bold text-slate-900 uppercase tracking-wider text-[11px]">
-                      Desempenho por Disciplina
+            {/* Plano corretivo imediato */}
+            {treinoCorretivo && treinoCorretivo.questoes.length > 0 && (
+              <div className="pt-4 border-t border-slate-200">
+                <div className="bg-indigo-50 border border-indigo-100 rounded-xl p-4 flex flex-wrap items-center justify-between gap-3">
+                  <div className="space-y-1 max-w-xl">
+                    <h3 className="text-sm font-bold text-indigo-950">
+                      Plano corretivo recomendado agora
                     </h3>
-                    <span className="text-[11px] text-slate-500">
-                      {porDisciplina.length} {porDisciplina.length === 1 ? 'matéria avaliada' : 'matérias avaliadas'}
-                    </span>
+                    <p className="text-xs text-indigo-900 leading-relaxed">
+                      Você teve {treinoCorretivo.quantidadePendencias} pendências em{' '}
+                      {treinoCorretivo.quantidadeTopicos}{' '}
+                      {treinoCorretivo.quantidadeTopicos === 1 ? 'tema' : 'temas'}
+                      {treinoCorretivo.nomesTopicos.length > 0
+                        ? ` — incluindo ${treinoCorretivo.nomesTopicos.join(', ')}`
+                        : ''}
+                      . O próximo treino prioriza esses tópicos, evita repetir imediatamente as questões vistas e reforça itens ainda não medidos.
+                    </p>
+                    <p className="text-[11px] text-indigo-700">
+                      Caderno sugerido: {treinoCorretivo.questoes.length} questões ·{' '}
+                      {treinoCorretivo.estatisticas.naoVistas} inéditas ·{' '}
+                      {treinoCorretivo.estatisticas.revisoesVencidas} revisões vencidas.
+                    </p>
                   </div>
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
-                    {porDisciplina.map((disc) => (
-                      <div
-                        key={disc.disciplinaId}
-                        className="p-3 rounded-lg border border-slate-200 bg-slate-50/70 space-y-1.5"
-                      >
-                        <div className="flex items-center justify-between gap-2">
-                          <span className="font-semibold text-slate-900 truncate">
-                            {disc.disciplinaNome}
-                          </span>
-                          <span
-                            className={`font-mono font-bold tabular-nums shrink-0 ${
-                              disc.percentual >= 70
-                                ? 'text-emerald-700'
-                                : disc.percentual >= 50
-                                ? 'text-amber-700'
-                                : 'text-rose-700'
-                            }`}
-                          >
-                            {disc.percentual}%
-                          </span>
-                        </div>
-                        <div className="w-full h-1.5 bg-slate-200 rounded-full overflow-hidden">
-                          <div
-                            className={`h-full rounded-full ${
-                              disc.percentual >= 70
-                                ? 'bg-emerald-600'
-                                : disc.percentual >= 50
-                                ? 'bg-amber-500'
-                                : 'bg-rose-600'
-                            }`}
-                            style={{ width: `${Math.min(100, Math.max(0, disc.percentual))}%` }}
-                          />
-                        </div>
-                        <div className="flex items-center justify-between text-[11px] text-slate-500 font-mono tabular-nums">
-                          <span>
-                            {disc.acertos}✓ · {disc.erros}✗ · {disc.emBranco} br. ({disc.totalQuestoes} q.)
-                          </span>
-                          <span className="font-semibold text-slate-700">
-                            {disc.pontosLiquidos} pts líq.
-                          </span>
-                        </div>
-                      </div>
-                    ))}
-                  </div>
+                  <button
+                    type="button"
+                    onClick={() =>
+                      iniciarSessaoComQuestoes(
+                        treinoCorretivo.questoes,
+                        'Treino Corretivo Adaptativo'
+                      )
+                    }
+                    className="px-4 py-2.5 text-xs font-bold text-white bg-indigo-700 hover:bg-indigo-800 rounded-lg transition-colors cursor-pointer shrink-0"
+                  >
+                    Iniciar treino corretivo
+                  </button>
                 </div>
-              );
-            })()}
+              </div>
+            )}
+
+            {/* Desempenho por Disciplina */}
+            {desempenhoDisciplinas.length > 0 && (
+              <div className="pt-4 border-t border-slate-200 space-y-2.5">
+                <div className="flex items-center justify-between text-xs">
+                  <h3 className="font-bold text-slate-900 uppercase tracking-wider text-[11px]">
+                    Desempenho por Disciplina
+                  </h3>
+                  <span className="text-[11px] text-slate-500">
+                    {desempenhoDisciplinas.length}{' '}
+                    {desempenhoDisciplinas.length === 1 ? 'matéria avaliada' : 'matérias avaliadas'}
+                  </span>
+                </div>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
+                  {desempenhoDisciplinas.map((disc) => (
+                    <div
+                      key={disc.disciplinaId}
+                      className="p-3 rounded-lg border border-slate-200 bg-slate-50/70 space-y-1.5"
+                    >
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="font-semibold text-slate-900 truncate">
+                          {disc.disciplinaNome}
+                        </span>
+                        <span
+                          className={`font-mono font-bold tabular-nums shrink-0 ${
+                            disc.percentual >= 70
+                              ? 'text-emerald-700'
+                              : disc.percentual >= 50
+                              ? 'text-amber-700'
+                              : 'text-rose-700'
+                          }`}
+                        >
+                          {disc.percentual}%
+                        </span>
+                      </div>
+                      <div className="w-full h-1.5 bg-slate-200 rounded-full overflow-hidden">
+                        <div
+                          className={`h-full rounded-full ${
+                            disc.percentual >= 70
+                              ? 'bg-emerald-600'
+                              : disc.percentual >= 50
+                              ? 'bg-amber-500'
+                              : 'bg-rose-600'
+                          }`}
+                          style={{ width: `${Math.min(100, Math.max(0, disc.percentual))}%` }}
+                        />
+                      </div>
+                      <div className="flex items-center justify-between text-[11px] text-slate-500 font-mono tabular-nums">
+                        <span>
+                          {disc.acertos}✓ · {disc.erros}✗ · {disc.emBranco} br. ({disc.totalQuestoes} q.)
+                        </span>
+                        <span className="font-semibold text-slate-700">
+                          {disc.pontosLiquidos} pts líq.
+                        </span>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
 
             <div className="pt-4 border-t border-slate-200 flex flex-wrap items-center justify-between gap-3">
               <div className="flex items-center gap-2 text-xs text-slate-500">
