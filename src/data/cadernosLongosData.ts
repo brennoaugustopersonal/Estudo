@@ -26,6 +26,7 @@ import {
   QUESTOES_REAIS_PF_2018,
   QUESTOES_REAIS_PF_2021,
   QUESTOES_REAIS_PCMA_DELEGADO_2026,
+  QUESTOES_REAIS_PCMA_DELEGADO_2026_Q35_Q40,
   QUESTOES_REAIS_PF_2025_BLOCO1,
   QUESTOES_REAIS_PF_2025_I1_I16,
   QUESTOES_REAIS_PF_2025_I35_I44,
@@ -2480,6 +2481,46 @@ const CADERNOS_COMPLETOS_RAW: CadernoCompletoRaw[] = [
       ...q,
       textoBaseId: 'txt-real-pmma2026-uc-logica',
       blocoId: 'bloco-real-pmma2026-uc-logica',
+    })),
+  },
+  {
+    id: 'caderno-real-pcmadelegado2026-q35-q40',
+    concursoId: 'pcma-investigador',
+    titulo: 'Simulado Real PCMA Delegado 2026 — questões oficiais 35 a 40',
+    subtitulo: 'Recorte oficial múltipla escolha do caderno Cebraspe PCMA Delegado 2026: Constitucional/CEMA e Medicina Legal. Não é a prova completa.',
+    banca: 'CEBRASPE / CESPE',
+    anoReferencia: 2026,
+    formato: 'MULTIPLA_ESCOLHA',
+    duracaoMinutos: 18,
+    fatorPenalidade: 0,
+    notaCortePercentual: 50,
+    textosBase: [
+      {
+        id: 'txt-real-pcmadelegado2026-q35-40',
+        titulo: 'Comandos oficiais — PCMA Delegado 2026 q35–40',
+        referencia: 'Caderno oficial 244_PCMA_DELEGADO_001_01 — questões 35 a 40',
+        categoria: 'LEGISLACAO_ESPECIAL',
+        paragrafos: [
+          'As questões 35 e 36 trataram de tratados internacionais de direitos humanos e terras públicas na Constituição do Maranhão.',
+          'As questões 37 a 40 trataram de Protocolo de Istambul, traumatologia forense, balística e asfixia mecânica.',
+        ],
+      },
+    ],
+    blocos: [
+      {
+        id: 'bloco-real-pcmadelegado2026-q35-40',
+        nome: 'Questões 35–40 — Constitucional e Medicina Legal',
+        descricao: 'Tratados de direitos humanos, terras estaduais, tortura, feridas, balística e asfixia.',
+        notaMinimaBloco: 3,
+        questoesIds: [
+          'real-pcmadelegado2026-q35', 'real-pcmadelegado2026-q36', 'real-pcmadelegado2026-q37', 'real-pcmadelegado2026-q38', 'real-pcmadelegado2026-q39', 'real-pcmadelegado2026-q40',
+        ],
+      },
+    ],
+    questoes: QUESTOES_REAIS_PCMA_DELEGADO_2026_Q35_Q40.map((q) => ({
+      ...q,
+      textoBaseId: 'txt-real-pcmadelegado2026-q35-40',
+      blocoId: 'bloco-real-pcmadelegado2026-q35-40',
     })),
   },
   {
