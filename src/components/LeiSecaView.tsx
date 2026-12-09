@@ -2,6 +2,7 @@ import React, { useState, useMemo, useEffect } from 'react';
 import { useApp } from '../context/AppContext';
 import { DIPLOMAS_LEI_SECA } from '../data/leiSecaData';
 import { ArtigoLeiSeca, GrifoArtigo, TipoGrifoLei } from '../types/autonomy';
+import { artigoLeiSecaCorrespondeBusca, resolverPresetQuestoesArtigo } from '../utils/leiSecaSearch';
 import {
   Scale,
   Search,
@@ -104,7 +105,10 @@ function mapearDisciplinaLeiParaQuestoes(diplomaId: string, disciplinaId: string
     case 'execucao-penal':
       return 'execucao-penal';
     case 'legislacao-guarda':
+    case 'especifica-gmi':
       return 'especifica-gmi';
+    case 'direito-militar':
+      return 'direito-militar';
     case 'legislacao-especial':
       return 'legislacao-especial';
     case 'direito-penal-militar':
@@ -129,6 +133,7 @@ export const LeiSecaView: React.FC = () => {
     abrirQuestoesComFiltro,
     leiSecaPreset,
     setLeiSecaPreset,
+    todasQuestoes,
   } = useApp();
 
   // Ordena diplomas priorizando os vinculados ao concurso ativo
@@ -178,7 +183,7 @@ export const LeiSecaView: React.FC = () => {
   );
 
   const artigosFiltrados = useMemo(() => {
-    const q = busca.trim().toLowerCase();
+    const q = busca.trim();
     const base: { artigo: ArtigoLeiSeca; diplomaSigla: string }[] = q
       ? diplomasOrdenados.flatMap((d) =>
           d.artigos.map((artigo) => ({ artigo, diplomaSigla: d.sigla }))
@@ -200,12 +205,7 @@ export const LeiSecaView: React.FC = () => {
         return false;
       }
       if (!q) return true;
-      return (
-        artigo.numero.toLowerCase().includes(q) ||
-        artigo.epigrafe.toLowerCase().includes(q) ||
-        artigo.texto.toLowerCase().includes(q) ||
-        artigo.topicoRelacionado.toLowerCase().includes(q)
-      );
+      return artigoLeiSecaCorrespondeBusca(artigo, q);
     });
   }, [busca, diplomaAtual, diplomasOrdenados, filtroTipo, progressoLeiSeca.artigosFavoritos]);
 
@@ -635,9 +635,13 @@ export const LeiSecaView: React.FC = () => {
                           concursoId: diplomaAtual.concursosAlvo.includes(concursoAtivo.id)
                             ? concursoAtivo.id
                             : 'TODOS',
-                          disciplinaId: mapearDisciplinaLeiParaQuestoes(
-                            diplomaAtual.id,
-                            artigo.disciplinaId
+                          ...resolverPresetQuestoesArtigo(
+                            artigo,
+                            todasQuestoes,
+                            mapearDisciplinaLeiParaQuestoes(
+                              diplomaAtual.id,
+                              artigo.disciplinaId
+                            )
                           ),
                         })
                       }

@@ -12,6 +12,7 @@ interface TopicoNovoInput {
   comparacaoErrada: string;
   questoesIds: string[];
   questoesDisciplinaId: string;
+  leiSecaDiplomaId?: string;
   leiSecaBusca?: string;
 }
 
@@ -67,6 +68,7 @@ function topico(input: TopicoNovoInput): TopicoTeoriaItem {
       },
     ],
     questoesDisciplinaId: input.questoesDisciplinaId,
+    leiSecaDiplomaId: input.leiSecaDiplomaId,
     leiSecaBusca: input.leiSecaBusca,
   };
 }
@@ -91,6 +93,7 @@ export const TEORIA_EXPANSAO_CARREIRAS_2026: Record<string, TopicoTeoriaItem[]> 
       comparacaoErrada: 'a PM é órgão federal comandado operacionalmente pelo Exército e estranho ao SUSP.',
       questoesIds: ['pmma26-lei14751-natureza-mc', 'pmma26-lei14751-principios-ce'],
       questoesDisciplinaId: 'direito-militar',
+      leiSecaDiplomaId: 'leis-carreiras-militar-guarda-2026',
       leiSecaBusca: 'Lei 14.751/2023',
     }),
     topico({
@@ -111,6 +114,7 @@ export const TEORIA_EXPANSAO_CARREIRAS_2026: Record<string, TopicoTeoriaItem[]> 
       comparacaoErrada: 'a PMMA subordina-se hierarquicamente ao Ministério da Justiça ou ao Comando Militar do Norte.',
       questoesIds: ['pmma26-lob-subordinacao-mc', 'pmma26-lob-estrutura-ce'],
       questoesDisciplinaId: 'direito-militar',
+      leiSecaDiplomaId: 'leis-carreiras-militar-guarda-2026',
       leiSecaBusca: 'Lei 12.896/2026 Maranhão',
     }),
   ],
@@ -133,6 +137,7 @@ export const TEORIA_EXPANSAO_CARREIRAS_2026: Record<string, TopicoTeoriaItem[]> 
       comparacaoErrada: 'a Lei nº 11.342/2020 criou a Polícia Civil do Maranhão ou substituiu a LEP federal.',
       questoesIds: ['seap26-ppma-lei-11342-mc', 'seap26-susp-13675-ce'],
       questoesDisciplinaId: 'legislacao-especial',
+      leiSecaDiplomaId: 'lep-lei-7210',
       leiSecaBusca: 'Lei 11.342/2020 Maranhão',
     }),
     topico({
@@ -195,6 +200,7 @@ export const TEORIA_EXPANSAO_CARREIRAS_2026: Record<string, TopicoTeoriaItem[]> 
       comparacaoErrada: 'guarda municipal é instituição militar subordinada a regulamento disciplinar militar.',
       questoesIds: ['gmi19-gmi-natureza-civil-mc', 'gmi19-gmi-controle-ce', 'gmi19-gmi-transito-mc'],
       questoesDisciplinaId: 'especifica-gmi',
+      leiSecaDiplomaId: 'estatuto-guardas-13022',
       leiSecaBusca: 'Lei 13.022/2014',
     }),
   ],
@@ -217,6 +223,7 @@ export const TEORIA_EXPANSAO_CARREIRAS_2026: Record<string, TopicoTeoriaItem[]> 
       comparacaoErrada: 'a placa de regulamentação prevalece sobre a ordem direta do agente de trânsito.',
       questoesIds: ['trn19-ctb-velocidades-mc', 'trn19-ctb-prevalencia-sinalizacao-ce', 'trn19-ctb-pontuacao-suspensao-mc'],
       questoesDisciplinaId: 'ctb-especifica',
+      leiSecaDiplomaId: 'ctb-lei-9503',
       leiSecaBusca: 'CTB arts. 61, 89 e 261',
     }),
   ],
