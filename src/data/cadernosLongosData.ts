@@ -1,5 +1,6 @@
 import { CadernoCompletoOficial } from '../types/autonomy';
 import {
+  QUESTOES_REAIS_DEPEN_2020,
   QUESTOES_REAIS_FGV_PCMA_2012,
   QUESTOES_REAIS_PCMA_2018,
   QUESTOES_REAIS_PCMA_2018_ESPECIFICAS,
@@ -1998,6 +1999,47 @@ const CADERNOS_COMPLETOS_RAW: CadernoCompletoRaw[] = [
       ...q,
       textoBaseId: 'txt-real-pcmadelegado2026-adm-const',
       blocoId: 'bloco-real-pcmadelegado2026-adm-const',
+    })),
+  },
+  {
+    id: 'caderno-real-depen2020-i55-i64',
+    concursoId: 'policia-penal',
+    titulo: 'Simulado Real DEPEN 2020/2021 — itens oficiais 55 a 64',
+    subtitulo: 'Recorte oficial verificado Cebraspe da prova de Agente Federal de Execução Penal: processo penal e direitos humanos. Não é a prova completa.',
+    banca: 'CEBRASPE / CESPE',
+    anoReferencia: 2021,
+    formato: 'CERTO_ERRADO',
+    duracaoMinutos: 20,
+    fatorPenalidade: 1,
+    notaCortePercentual: 50,
+    textosBase: [
+      {
+        id: 'txt-real-depen2020-processo-direitos',
+        titulo: 'Recorte oficial DEPEN 2020/2021 — processo penal e direitos humanos',
+        referencia: 'Caderno oficial Cebraspe DEPEN Edital nº 1/2020, aplicação 2021 · cargo 8 · itens 55 a 64',
+        categoria: 'LEGISLACAO_ESPECIAL',
+        paragrafos: [
+          'Os itens deste recorte foram transcritos do caderno oficial Cebraspe da prova de Agente Federal de Execução Penal e conferidos contra o gabarito oficial definitivo publicado pela banca.',
+          'Este não é o caderno completo: compõe um recorte contínuo de processo penal e direitos humanos, preservando a numeração original dos itens 55 a 64.',
+        ],
+      },
+    ],
+    blocos: [
+      {
+        id: 'bloco-real-depen2020-processo-direitos',
+        nome: 'Itens 55–64 — Processo penal e direitos humanos',
+        descricao: 'Habeas corpus, inquérito, punibilidade, denúncia, ANPP, lei processual no tempo, prisão especial, audiência de custódia e tratados internacionais.',
+        notaMinimaBloco: 5,
+        questoesIds: [
+          'real-depen2020-i55', 'real-depen2020-i56', 'real-depen2020-i57', 'real-depen2020-i58', 'real-depen2020-i59',
+          'real-depen2020-i60', 'real-depen2020-i61', 'real-depen2020-i62', 'real-depen2020-i63', 'real-depen2020-i64',
+        ],
+      },
+    ],
+    questoes: QUESTOES_REAIS_DEPEN_2020.map((q) => ({
+      ...q,
+      textoBaseId: 'txt-real-depen2020-processo-direitos',
+      blocoId: 'bloco-real-depen2020-processo-direitos',
     })),
   },
 ];
