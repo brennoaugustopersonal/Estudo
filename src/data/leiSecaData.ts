@@ -1020,4 +1020,133 @@ export const DIPLOMAS_LEI_SECA: DiplomaLegal[] = [
       },
     ],
   },
+  {
+    id: 'leis-carreiras-militar-guarda-2026',
+    sigla: 'PM/GM',
+    titulo: 'Lei Orgânica Nacional, PMMA 2026 e Estatuto das Guardas',
+    numeroNorma: 'Lei nº 14.751/2023, Lei MA nº 12.896/2026 e Lei nº 13.022/2014',
+    esfera: 'NORMATIVO',
+    ultimaAtualizacao: 'Textos oficiais até a Lei nº 12.896/2026 do Maranhão',
+    resumoEstrategico:
+      'Núcleo literal para PMMA 2026 e GMI: separar natureza militar estadual da natureza civil da Guarda, comando hierárquico, princípios, competências e controle institucional. É o bloco em que uma única troca de sujeito ou natureza transforma o item Certo/Errado em erro.',
+    concursosAlvo: ['pmma-soldado', 'gmi-imperatriz', 'policia-penal', 'pcma-investigador'],
+    artigos: [
+      {
+        id: 'lei14751-art2-natureza',
+        numero: 'Lei nº 14.751/2023, art. 2º',
+        epigrafe: 'Natureza das PMs e CBMs',
+        texto:
+          'As polícias militares e os corpos de bombeiros militares dos Estados, do Distrito Federal e dos Territórios são instituições militares permanentes, exclusivas e típicas de Estado, essenciais à Justiça Militar, na condição de forças auxiliares e reserva do Exército, organizadas com base na hierarquia e na disciplina militares e comandadas por oficial da ativa do último posto, integrante do Quadro de Oficiais de Estado-Maior (QOEM) da respectiva instituição.',
+        grifos: [
+          {
+            trecho: 'instituições militares permanentes, exclusivas e típicas de Estado',
+            tipo: 'PEGADINHA',
+            nota: 'PM é estadual e militar. Não é órgão civil, federal ou subordinado operacionalmente ao Judiciário.',
+          },
+          {
+            trecho: 'forças auxiliares e reserva do Exército',
+            tipo: 'EXCECAO',
+            nota: 'A condição de reserva do Exército não transfere o comando ordinário da PM ao Comando Militar.',
+          },
+        ],
+        lacunas: ['instituições militares permanentes', 'típicas de Estado', 'forças auxiliares e reserva do Exército', 'hierarquia e na disciplina militares'],
+        disciplinaId: 'direito-militar',
+        topicoRelacionado: 'Lei Orgânica Nacional das PMs e CBMs',
+        incidencia: 'ALTISSIMA',
+      },
+      {
+        id: 'lei14751-art3-principios',
+        numero: 'Lei nº 14.751/2023, art. 3º',
+        epigrafe: 'Princípios básicos',
+        texto:
+          'São princípios básicos a serem observados pelas polícias militares e pelos corpos de bombeiros militares: hierarquia; disciplina; proteção, promoção e respeito aos direitos humanos; legalidade; impessoalidade; publicidade, com transparência e prestação de contas; moralidade; eficiência; efetividade; razoabilidade e proporcionalidade; universalidade na prestação do serviço; participação e interação comunitária.',
+        grifos: [
+          {
+            trecho: 'razoabilidade e proporcionalidade',
+            tipo: 'PEGADINHA',
+            nota: 'A banca tenta excluir razoabilidade/proporcionalidade da atuação militar ou tratá-las como valores apenas civis.',
+          },
+          {
+            trecho: 'participação e interação comunitária',
+            tipo: 'EXCECAO',
+            nota: 'A interação comunitária permanece expressa na lei orgânica nacional.',
+          },
+        ],
+        lacunas: ['direitos humanos', 'razoabilidade e proporcionalidade', 'participação e interação comunitária'],
+        disciplinaId: 'direito-militar',
+        topicoRelacionado: 'Lei Orgânica Nacional das PMs e CBMs',
+        incidencia: 'ALTISSIMA',
+      },
+      {
+        id: 'lei12896-art1-3-subordinacao',
+        numero: 'Lei MA nº 12.896/2026, arts. 1º a 3º',
+        epigrafe: 'PMMA: natureza, princípios e subordinação',
+        texto:
+          'A Polícia Militar do Maranhão, instituição militar permanente, exclusiva e típica de Estado, considerada força auxiliar e reserva do Exército, integrante do Sistema de Segurança Pública do Estado e do Sistema Único de Segurança Pública, fica reorganizada nos termos desta Lei. A PMMA rege-se pelos princípios e diretrizes da Lei Federal nº 14.751/2023. Como órgão da administração direta, de regime especial, subordina-se hierarquicamente ao Governador do Estado e vincula-se à Secretaria de Estado da Segurança Pública.',
+        grifos: [
+          {
+            trecho: 'subordina-se hierarquicamente ao Governador do Estado',
+            tipo: 'PEGADINHA',
+            nota: 'Não confundir vinculação administrativa com subordinação operacional ao Exército ou ao Ministério da Justiça.',
+          },
+          {
+            trecho: 'vincula-se à Secretaria de Estado da Segurança Pública',
+            tipo: 'EXCECAO',
+            nota: 'A vinculação é à secretaria estadual de segurança pública, não ao Poder Judiciário.',
+          },
+        ],
+        lacunas: ['administração direta', 'regime especial', 'Governador do Estado', 'Secretaria de Estado da Segurança Pública'],
+        disciplinaId: 'direito-militar',
+        topicoRelacionado: 'Organização Básica da PMMA',
+        incidencia: 'ALTISSIMA',
+        atualizacao: 'Lei nº 12.896/2026',
+      },
+      {
+        id: 'lei13022-art2-3-guarda',
+        numero: 'Lei nº 13.022/2014, arts. 2º e 3º',
+        epigrafe: 'Natureza e princípios das Guardas Municipais',
+        texto:
+          'Incumbe às guardas municipais, instituições de caráter civil, uniformizadas e armadas conforme previsto em lei, a função de proteção municipal preventiva. São princípios mínimos de atuação: proteção dos direitos humanos fundamentais, preservação da vida, patrulhamento preventivo, compromisso com a evolução social da comunidade e uso progressivo da força.',
+        grifos: [
+          {
+            trecho: 'caráter civil, uniformizadas e armadas',
+            tipo: 'PEGADINHA',
+            nota: 'Caráter civil não significa desarmada nem sem uniforme; significa ausência de natureza militar.',
+          },
+          {
+            trecho: 'uso progressivo da força',
+            tipo: 'EXCECAO',
+            nota: 'A progressividade exige escalonamento; uso máximo/imediato como regra é formulação errada.',
+          },
+        ],
+        lacunas: ['caráter civil', 'proteção municipal preventiva', 'uso progressivo da força'],
+        disciplinaId: 'especifica-gmi',
+        topicoRelacionado: 'Estatuto Geral das Guardas Municipais',
+        incidencia: 'ALTISSIMA',
+      },
+      {
+        id: 'lei13022-art13-controle',
+        numero: 'Lei nº 13.022/2014, art. 13',
+        epigrafe: 'Controle interno e externo das Guardas',
+        texto:
+          'O funcionamento das guardas municipais será acompanhado por órgãos próprios, permanentes, autônomos e com atribuições de fiscalização, investigação e auditoria, mediante controle interno, exercido por corregedoria, e controle externo, exercido por ouvidoria independente em relação à direção da respectiva guarda.',
+        grifos: [
+          {
+            trecho: 'controle interno, exercido por corregedoria',
+            tipo: 'PEGADINHA',
+            nota: 'Corregedoria é interna; ouvidoria é externa. Inversão de rótulos é pegadinha recorrente.',
+          },
+          {
+            trecho: 'ouvidoria independente em relação à direção',
+            tipo: 'EXCECAO',
+            nota: 'A independência é em relação à direção da guarda; não é controle diretamente subordinado ao comandante.',
+          },
+        ],
+        lacunas: ['corregedoria', 'ouvidoria independente', 'fiscalização, investigação e auditoria'],
+        disciplinaId: 'especifica-gmi',
+        topicoRelacionado: 'Controle institucional da Guarda Municipal',
+        incidencia: 'ALTA',
+      },
+    ],
+  },
 ];

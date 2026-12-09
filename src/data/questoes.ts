@@ -8,6 +8,7 @@ import { QUESTOES_EXPANSAO_CARREIRAS_2 } from './questoesExpansaoCarreiras2';
 import { QUESTOES_EXPANSAO_PF_PRF } from './questoesExpansaoPFPRF';
 import { gerarBancoQuestoesMassivo } from '../utils/questionBankEngine';
 import { gerarQuestoesPcma2026 } from './questoesExpansaoPcma2026';
+import { gerarQuestoesCarreiras2026 } from './questoesExpansaoCarreiras2026';
 
 function padronizarBancaExibicao(banca: string): string {
   const upper = banca.toUpperCase();
@@ -2073,6 +2074,7 @@ const QUESTOES_CURADAS_BRUTAS: Questao[] = [
   ...QUESTOES_EXPANSAO_CARREIRAS_2,
   ...QUESTOES_EXPANSAO_PF_PRF,
   ...gerarQuestoesPcma2026(),
+  ...gerarQuestoesCarreiras2026(),
 ];
 
 const IDS_CURADOS = new Set(QUESTOES_CURADAS_BRUTAS.map((q) => q.id));

@@ -259,4 +259,33 @@ it('PMMA 2026, SEAP/MA 2026 e PF 2025 seguem formato e distribuição oficiais c
   assert.equal(pf.regrasPontuacao.temPenalizacaoErro, true);
   assert.equal(pf.regrasPontuacao.pesoDiscursiva, 20);
   assert.ok(pf.legislacaoPrincipal.some((l) => l.includes('14.967/2024')));
+
+  for (const prefixo of ['pmma26-', 'seap26-', 'pf25-']) {
+    const questoes = QUESTOES_DATA.filter((q) => q.id.startsWith(prefixo));
+    assert.ok(questoes.length >= 10, `${prefixo} precisa de núcleo próprio de questões curadas`);
+    assert.ok(questoes.every((q) => q.tipo === 'INEDITA'), `${prefixo} não deve rotular expansão curada como REAL`);
+  }
+});
+
+it('GMI e Trânsito mantêm base histórica honesta e ganham núcleo atualizado de conteúdo', () => {
+  const gmi = CONCURSOS_DATA.find((c) => c.id === 'gmi-imperatriz');
+  const transitoItz = CONCURSOS_DATA.find((c) => c.id === 'transito-imperatriz');
+  const transitoNac = CONCURSOS_DATA.find((c) => c.id === 'transito-nacional');
+  assert.ok(gmi && transitoItz && transitoNac, 'carreiras municipais/trânsito ausentes');
+  assert.equal(gmi.anoReferencia, 2019);
+  assert.equal(transitoItz.anoReferencia, 2019);
+  assert.ok(gmi.observacaoEdital?.includes('edital histórico municipal de 2019'));
+  assert.ok(transitoItz.observacaoEdital?.includes('edital histórico municipal de 2019'));
+  assert.ok(transitoNac.observacaoEdital?.includes('não representa um edital único vigente'));
+
+  const gmiQuestoes = QUESTOES_DATA.filter((q) => q.id.startsWith('gmi19-'));
+  const transitoQuestoes = QUESTOES_DATA.filter((q) => q.id.startsWith('trn19-'));
+  assert.ok(gmiQuestoes.length >= 10, 'GMI precisa de núcleo próprio de questões curadas');
+  assert.ok(transitoQuestoes.length >= 10, 'Trânsito precisa de núcleo próprio de questões curadas');
+  assert.ok(gmiQuestoes.every((q) => q.tipo === 'INEDITA'));
+  assert.ok(transitoQuestoes.every((q) => q.tipo === 'INEDITA'));
+
+  const teoriaIds = new Set(TEORIA_COMPLETA_DATA.flatMap((m) => m.topicos.map((t) => t.id)));
+  assert.ok(teoriaIds.has('estatuto-gm-natureza-controle-transito'));
+  assert.ok(teoriaIds.has('ctb-velocidade-prevalencia-pontuacao'));
 });
