@@ -1475,18 +1475,6 @@ export const QUESTOES_REAIS_PMMA_2026_CG: Questao[] = [
     estrategia: 'Associe Balaiada a revolta popular do interior e à disputa social, não a uma revolta de grandes proprietários orientais.',
   }),
   itemPmma2026({
-    numero: 29,
-    textoBase: PMMA2026_CMD_IMPERIAL,
-    topicoId: 'adesao-independencia-ma',
-    topicoNome: 'Adesão do Maranhão à Independência',
-    enunciado: 'Os "portugueses" do Maranhão, assim denominados pelas relações que mantinham com a administração lusa, apenas reconheceram a Independência do Brasil após Portugal tê-lo feito.',
-    gabarito: 'C',
-    explicacao: 'O item corresponde ao reconhecimento tardio da Independência pelos grupos ligados à administração portuguesa no Maranhão, cuja resistência só foi superada no processo de consolidação política posterior.',
-    conceito: 'Resistência lusa e adesão tardia do Maranhão à Independência.',
-    armadilha: 'A expressão entre aspas pode parecer informal, mas identifica historicamente os partidários da manutenção do domínio português.',
-    estrategia: 'Entenda “portugueses” como grupo político ligado à administração lusa, não simplesmente origem de nascimento.',
-  }),
-  itemPmma2026({
     numero: 30,
     textoBase: PMMA2026_CMD_IMPERIAL,
     topicoId: 'cerimonia-adesao-ma',

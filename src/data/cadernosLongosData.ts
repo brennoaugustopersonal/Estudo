@@ -1940,7 +1940,7 @@ const CADERNOS_COMPLETOS_RAW: CadernoCompletoRaw[] = [
     id: 'caderno-real-pmma2026-cg-i22-i34',
     concursoId: 'pmma-soldado',
     titulo: 'Simulado Real PMMA 2026 — Conhecimentos Gerais, itens oficiais 22 a 34',
-    subtitulo: 'Recorte oficial verificado Cebraspe da prova PMMA 2026: história do Maranhão, industrialização e população, excluído o item 25 anulado pela banca.',
+    subtitulo: 'Recorte oficial verificado Cebraspe da prova PMMA 2026: história do Maranhão, industrialização e população, excluídos os itens 25 e 29 anulados pela banca.',
     banca: 'CEBRASPE / CESPE',
     anoReferencia: 2026,
     formato: 'CERTO_ERRADO',
@@ -1951,11 +1951,11 @@ const CADERNOS_COMPLETOS_RAW: CadernoCompletoRaw[] = [
       {
         id: 'txt-real-pmma2026-cg-historia-geografia',
         titulo: 'Recorte oficial PMMA 2026 — História, industrialização e população',
-        referencia: 'Caderno oficial Cebraspe PMMA 2026 · Conhecimentos Gerais cargo 1 · itens 22 a 34, exceto o item 25 anulado',
+        referencia: 'Caderno oficial Cebraspe PMMA 2026 · Conhecimentos Gerais cargo 1 · itens 22 a 34, exceto os itens 25 e 29 anulados',
         categoria: 'LEGISLACAO_ESPECIAL',
         paragrafos: [
           'Os itens deste recorte foram transcritos do caderno oficial Cebraspe da PMMA 2026 e conferidos contra o gabarito oficial definitivo publicado pela banca.',
-          'Este não é o caderno completo: o item 25 foi excluído porque consta como anulado no gabarito oficial; os demais itens do intervalo compõem um recorte de história do Maranhão, industrialização e população.',
+          'Este não é o caderno completo: os itens 25 e 29 foram excluídos porque constam como anulados no gabarito oficial; os demais itens do intervalo compõem um recorte de história do Maranhão, industrialização e população.',
         ],
       },
     ],
@@ -1967,7 +1967,7 @@ const CADERNOS_COMPLETOS_RAW: CadernoCompletoRaw[] = [
         notaMinimaBloco: 5,
         questoesIds: [
           'real-pmma2026-i22', 'real-pmma2026-i23', 'real-pmma2026-i24', 'real-pmma2026-i26',
-          'real-pmma2026-i27', 'real-pmma2026-i28', 'real-pmma2026-i29', 'real-pmma2026-i30',
+          'real-pmma2026-i27', 'real-pmma2026-i28', 'real-pmma2026-i30',
           'real-pmma2026-i31', 'real-pmma2026-i32', 'real-pmma2026-i33', 'real-pmma2026-i34',
         ],
       },
