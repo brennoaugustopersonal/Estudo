@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { useApp } from '../context/AppContext';
 import { MATRIZ_COMPARTILHADA, CARREIRAS_COLUNAS_MATRIZ } from '../data/matrizCompartilhada';
 import {
@@ -103,6 +103,14 @@ export const EditalMatrixView: React.FC = () => {
       })
       .filter((disc) => disc.topicos.length > 0);
   }, [concursoAtivo, termoBusca, filtro, editalVerticalizado]);
+
+  useEffect(() => {
+    const mapa: Record<string, boolean> = {};
+    concursoAtivo.disciplinas.forEach((d) => {
+      mapa[d.id] = true;
+    });
+    setDisciplinasRecolhidas(mapa);
+  }, [concursoAtivo.id]);
 
   const alternarDisciplina = (discId: string) => {
     setDisciplinasRecolhidas((prev) => ({

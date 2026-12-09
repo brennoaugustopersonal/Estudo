@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useMemo } from 'react';
+import React, { useState, useEffect, useMemo, useDeferredValue } from 'react';
 import { useApp } from '../context/AppContext';
 import { CONCURSOS_DATA } from '../data/concursos';
 import { normalizarNomeBanca } from '../utils/examClipper';
@@ -38,6 +38,7 @@ export const QuestionSolverView: React.FC = () => {
   const [filtroTipo, setFiltroTipo] = useState<string>('TODOS');
   const [filtroDisciplina, setFiltroDisciplina] = useState<string>(questoesPreset?.disciplinaId || 'TODAS');
   const [termoBusca, setTermoBusca] = useState<string>(questoesPreset?.busca || '');
+  const termoBuscaDiferido = useDeferredValue(termoBusca);
   const [sementeEmbaralhar, setSementeEmbaralhar] = useState<number>(0);
   const [irParaInput, setIrParaInput] = useState<string>('');
 
@@ -104,36 +105,47 @@ export const QuestionSolverView: React.FC = () => {
     [todasQuestoes]
   );
 
+  const questoesIndexadas = useMemo(
+    () =>
+      todasQuestoes.map((questao) => ({
+        questao,
+        bancaNormalizada: normalizarNomeBanca(questao.banca),
+        textoBusca: `${questao.enunciado} ${questao.topicoNome} ${questao.conceitoChave} ${questao.concursoOrigem}`
+          .normalize('NFD')
+          .replace(/[\u0300-\u036f]/g, '')
+          .toLowerCase(),
+      })),
+    [todasQuestoes]
+  );
+
   // Lista filtrada memoizada para suportar 5.000+ questões sem lag
   const questoesFiltradas = useMemo(() => {
-    const termoNorm = termoBusca
+    const termoNorm = termoBuscaDiferido
       .normalize('NFD')
       .replace(/[\u0300-\u036f]/g, '')
       .trim()
       .toLowerCase();
 
-    const base = todasQuestoes.filter((q) => {
-      if (filtroConcurso !== 'TODOS' && !q.concursoAlvo.includes(filtroConcurso as any)) {
-        return false;
-      }
-      if (filtroBanca !== 'TODAS' && normalizarNomeBanca(q.banca) !== filtroBanca) {
-        return false;
-      }
-      if (filtroTipo !== 'TODOS' && q.tipo !== filtroTipo) {
-        return false;
-      }
-      if (filtroDisciplina !== 'TODAS' && q.disciplinaId !== filtroDisciplina) {
-        return false;
-      }
-      if (termoNorm) {
-        const alvo = `${q.enunciado} ${q.topicoNome} ${q.conceitoChave} ${q.concursoOrigem}`
-          .normalize('NFD')
-          .replace(/[\u0300-\u036f]/g, '')
-          .toLowerCase();
-        if (!alvo.includes(termoNorm)) return false;
-      }
-      return true;
-    });
+    const base = questoesIndexadas
+      .filter(({ questao: q, bancaNormalizada, textoBusca }) => {
+        if (filtroConcurso !== 'TODOS' && !q.concursoAlvo.includes(filtroConcurso as any)) {
+          return false;
+        }
+        if (filtroBanca !== 'TODAS' && bancaNormalizada !== filtroBanca) {
+          return false;
+        }
+        if (filtroTipo !== 'TODOS' && q.tipo !== filtroTipo) {
+          return false;
+        }
+        if (filtroDisciplina !== 'TODAS' && q.disciplinaId !== filtroDisciplina) {
+          return false;
+        }
+        if (termoNorm && !textoBusca.includes(termoNorm)) {
+          return false;
+        }
+        return true;
+      })
+      .map(({ questao }) => questao);
 
     if (sementeEmbaralhar === 0) return base;
 
@@ -147,7 +159,7 @@ export const QuestionSolverView: React.FC = () => {
       copia[j] = tmp;
     }
     return copia;
-  }, [todasQuestoes, filtroConcurso, filtroBanca, filtroTipo, filtroDisciplina, termoBusca, sementeEmbaralhar]);
+  }, [questoesIndexadas, filtroConcurso, filtroBanca, filtroTipo, filtroDisciplina, termoBuscaDiferido, sementeEmbaralhar]);
 
   const indiceSeguro = Math.min(indiceQuestao, Math.max(0, questoesFiltradas.length - 1));
   const questaoAtual: Questao | undefined = questoesFiltradas[indiceSeguro];
