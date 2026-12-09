@@ -13,6 +13,10 @@ const FONTES = {
     url: 'https://conhecimento.fgv.br/sites/default/files/concursos/policia_civil_investigador_de_policia_caderno_01.pdf',
     nome: 'Caderno oficial FGV — PCMA 2012, Investigador de Polícia, prova tipo 1 branca; gabarito definitivo oficial publicado pela banca',
   },
+  pmma2026: {
+    url: 'https://www.cebraspe.org.br/concursos/pm_ma_26',
+    nome: 'Caderno e gabarito oficial definitivo Cebraspe — PMMA 2026, Conhecimentos Gerais, cargo 1 Soldado QP (transcrição com normalização de espaçamento e acentuação)',
+  },
 };
 
 
@@ -1317,9 +1321,212 @@ export const QUESTOES_REAIS_FGV_PCMA_2012: Questao[] = [
 ];
 
 
+const PMMA2026_CMD_COLONIAL = 'Acerca da história do Maranhão no período colonial, julgue os próximos itens.';
+const PMMA2026_CMD_IMPERIAL = 'Julgue os itens que se seguem, referentes à história do Maranhão durante o período imperial.';
+const PMMA2026_CMD_INDUSTRIA = 'A respeito da industrialização brasileira e de suas relações com a estrutura urbana, a rede de transportes, o setor agrícola e os recursos naturais no Brasil, julgue os itens a seguir.';
+const PMMA2026_CMD_POPULACAO = 'Acerca da população brasileira, julgue os itens seguintes.';
+
+function itemPmma2026(args: {
+  numero: number;
+  enunciado: string;
+  gabarito: 'C' | 'E';
+  textoBase: string;
+  topicoId: string;
+  topicoNome: string;
+  explicacao: string;
+  conceito: string;
+  armadilha: string;
+  estrategia: string;
+  dificuldade?: Questao['nivelDificuldade'];
+}): Questao {
+  return questaoReal({
+    id: `real-pmma2026-i${String(args.numero).padStart(2, '0')}`,
+    concursoAlvo: ['pmma-soldado'],
+    formato: 'CERTO_ERRADO',
+    banca: 'CEBRASPE / CESPE',
+    concursoOrigem: 'Polícia Militar do Maranhão — Edital nº 1/2026',
+    cargoOrigem: 'Soldado do Quadro de Praças — Conhecimentos Gerais',
+    ano: 2026,
+    numeroOriginal: args.numero,
+    disciplinaId: 'geohistoria-imperatriz',
+    disciplinaNome: 'História e Geografia de Imperatriz e do Maranhão',
+    topicoId: args.topicoId,
+    topicoNome: args.topicoNome,
+    enunciado: args.enunciado,
+    textoBase: args.textoBase,
+    alternativas: alternativasCE(),
+    gabarito: args.gabarito,
+    explicacao: args.explicacao,
+    justificativaAlternativas: {
+      C: args.gabarito === 'C' ? `CERTO. ${args.explicacao}` : `Incorreta. ${args.explicacao}`,
+      E: args.gabarito === 'E' ? `ERRADO. ${args.explicacao}` : `Incorreta. ${args.explicacao}`,
+    },
+    conceitoChave: args.conceito,
+    padraoCobranca: 'Julgamento Certo/Errado com penalidade em proposição factual ou histórica fechada.',
+    padraoErroExplorado: 'Aceitar uma narrativa plausível com erro de data, local, agente histórico ou generalização geográfica.',
+    armadilhaIdentificada: args.armadilha,
+    estrategiaResolucao: args.estrategia,
+    nivelDificuldade: args.dificuldade || 'Médio',
+    fonte: 'pmma2026',
+  });
+}
+
+export const QUESTOES_REAIS_PMMA_2026_CG: Questao[] = [
+  itemPmma2026({
+    numero: 22,
+    textoBase: PMMA2026_CMD_COLONIAL,
+    topicoId: 'maranhao-colonial-capital',
+    topicoNome: 'Maranhão colonial e capital do Estado',
+    enunciado: 'No século XVII, após a expulsão dos holandeses do território maranhense, a elite branca latifundiária local obteve sucesso na tentativa de transferir a capital do recém-criado estado do Maranhão para Caxias.',
+    gabarito: 'E',
+    explicacao: 'A proposição é errada porque Caxias não passou a ser capital do Estado do Maranhão no século XVII; São Luís permaneceu como centro político-administrativo colonial, apesar das disputas e dos interesses das elites locais.',
+    conceito: 'Permanência de São Luís como capital colonial do Maranhão.',
+    armadilha: 'A banca usa uma cidade historicamente relevante, Caxias, para induzir uma transferência de capital que não ocorreu.',
+    estrategia: 'Em história local, marque primeiro o fato nuclear: capital permaneceu em São Luís; depois avalie o adorno narrativo.',
+  }),
+  itemPmma2026({
+    numero: 23,
+    textoBase: PMMA2026_CMD_COLONIAL,
+    topicoId: 'revolta-bequimao',
+    topicoNome: 'Revolta de Bequimão',
+    enunciado: 'A Revolta de Bequimão é considerada uma revolta nativista contra o monopólio estatal português, motivada especialmente pelo alto custo e pelas falhas no fornecimento de escravizados pela Companhia de Comércio do Maranhão.',
+    gabarito: 'C',
+    explicacao: 'A revolta liderada por Antônio Bequimão no século XVII teve caráter nativista e reagiu ao monopólio e aos problemas da Companhia de Comércio do Maranhão, incluindo preço e abastecimento de escravizados.',
+    conceito: 'Revolta nativista contra monopólio colonial e companhia privilegiada.',
+    armadilha: 'O enunciado parece detalhado demais, mas os elementos centrais são historicamente corretos.',
+    estrategia: 'Associe Bequimão a nativismo, Companhia de Comércio e reação ao monopólio português.',
+  }),
+  itemPmma2026({
+    numero: 24,
+    textoBase: PMMA2026_CMD_COLONIAL,
+    topicoId: 'franca-equinocial',
+    topicoNome: 'França Equinocial e Daniel de La Touche',
+    enunciado: 'A expedição do francês Daniel de La Touche à ilha de Maragnan, feita com vistas à fundação de uma colônia protestante na região, representou uma das maiores ameaças ao domínio luso no norte do Brasil no período colonial.',
+    gabarito: 'E',
+    explicacao: 'A expedição de Daniel de La Touche, ligada à França Equinocial, ameaçou o domínio português, mas a proposição erra ao caracterizar o projeto como fundação de colônia protestante.',
+    conceito: 'França Equinocial e disputa europeia pelo Maranhão colonial.',
+    armadilha: 'A maior parte da frase é verdadeira; o erro está apenas na qualificação religiosa da colônia.',
+    estrategia: 'Separe os núcleos: ameaça ao domínio luso = correta; colônia protestante = incorreta.',
+  }),
+  itemPmma2026({
+    numero: 26,
+    textoBase: PMMA2026_CMD_COLONIAL,
+    topicoId: 'fundacao-sao-luis',
+    topicoNome: 'Fundação de São Luís',
+    enunciado: 'A cidade de São Luís foi formalmente instituída pelos franceses em 1615, sob a França equinocial, sendo marcos da presença francesa na região o Fort Saint-Louis e o Port Sainte-Marie (atual Praia Grande).',
+    gabarito: 'E',
+    explicacao: 'São Luís foi fundada pelos franceses em 1612, não em 1615. O erro de data invalida a proposição, ainda que Fort Saint-Louis e a região da atual Praia Grande estejam associados à presença francesa.',
+    conceito: 'Data de fundação de São Luís: 1612.',
+    armadilha: 'A banca mistura marcos corretos com uma data errada para induzir validação global da frase.',
+    estrategia: 'Confira datas-chave da história maranhense antes de aceitar detalhes complementares.',
+    dificuldade: 'Fácil',
+  }),
+  itemPmma2026({
+    numero: 27,
+    textoBase: PMMA2026_CMD_IMPERIAL,
+    topicoId: 'batalha-jenipapo',
+    topicoNome: 'Batalha do Jenipapo e Independência',
+    enunciado: 'A Batalha do Jenipapo, embora tenha acontecido no Piauí, contou com a participação de maranhenses e foi um evento importante para a expulsão do exército lusitano da região, razão pela qual foi integrada aos marcos da memória da Independência do Brasil.',
+    gabarito: 'C',
+    explicacao: 'A Batalha do Jenipapo ocorreu no Piauí em 1823, contou com participação de maranhenses e ficou associada à consolidação da Independência e à expulsão das forças portuguesas da região.',
+    conceito: 'Participação maranhense na Batalha do Jenipapo e memória da Independência.',
+    armadilha: 'O fato de o evento ter ocorrido fora do Maranhão pode induzir erro, mas não anula a participação maranhense.',
+    estrategia: 'Lembre que memória regional pode envolver batalhas fora do território estadual quando há participação local.',
+  }),
+  itemPmma2026({
+    numero: 28,
+    textoBase: PMMA2026_CMD_IMPERIAL,
+    topicoId: 'balaiada-localizacao',
+    topicoNome: 'Balaiada e geografia da revolta',
+    enunciado: 'A Balaiada foi uma revolta predominantemente situada na região oriental do Maranhão, especialmente no Vale do Parnaíba, onde predominavam as formas privadas de uso da terra e residiam grandes proprietários de lavouras de algodão insatisfeitos com os altos impostos.',
+    gabarito: 'E',
+    explicacao: 'A Balaiada não foi predominantemente oriental nem centrada no Vale do Parnaíba; teve epicentro no interior maranhense, com forte presença de populações pobres, vaqueiros e setores subalternos em regiões de pecuária.',
+    conceito: 'Caráter social e espacial da Balaiada.',
+    armadilha: 'A proposição mistura localização incorreta com explicação econômica simplificada.',
+    estrategia: 'Associe Balaiada a revolta popular do interior e à disputa social, não a uma revolta de grandes proprietários orientais.',
+  }),
+  itemPmma2026({
+    numero: 29,
+    textoBase: PMMA2026_CMD_IMPERIAL,
+    topicoId: 'adesao-independencia-ma',
+    topicoNome: 'Adesão do Maranhão à Independência',
+    enunciado: 'Os "portugueses" do Maranhão, assim denominados pelas relações que mantinham com a administração lusa, apenas reconheceram a Independência do Brasil após Portugal tê-lo feito.',
+    gabarito: 'C',
+    explicacao: 'O item corresponde ao reconhecimento tardio da Independência pelos grupos ligados à administração portuguesa no Maranhão, cuja resistência só foi superada no processo de consolidação política posterior.',
+    conceito: 'Resistência lusa e adesão tardia do Maranhão à Independência.',
+    armadilha: 'A expressão entre aspas pode parecer informal, mas identifica historicamente os partidários da manutenção do domínio português.',
+    estrategia: 'Entenda “portugueses” como grupo político ligado à administração lusa, não simplesmente origem de nascimento.',
+  }),
+  itemPmma2026({
+    numero: 30,
+    textoBase: PMMA2026_CMD_IMPERIAL,
+    topicoId: 'cerimonia-adesao-ma',
+    topicoNome: 'Cerimônia de adesão do Maranhão ao Império',
+    enunciado: 'O caráter público e efusivo da cerimônia que marcou a adesão do Maranhão ao Império do Brasil expressou o sucesso do projeto da elite local interessada em romper os vínculos administrativos e comerciais com Portugal.',
+    gabarito: 'E',
+    explicacao: 'A proposição exagera o caráter público e efusivo da adesão e simplifica o projeto das elites locais; o processo foi marcado por resistências, negociações e continuidade de interesses, não por ruptura popular ampla e imediata.',
+    conceito: 'Natureza negociada e elitizada da adesão maranhense ao Império.',
+    armadilha: 'A frase converte um processo político complexo em celebração popular bem-sucedida.',
+    estrategia: 'Desconfie de adjetivos totais como “público e efusivo” quando o tema é adesão elitizada e conflituosa.',
+  }),
+  itemPmma2026({
+    numero: 31,
+    textoBase: PMMA2026_CMD_INDUSTRIA,
+    topicoId: 'arranjos-produtivos-locais',
+    topicoNome: 'Arranjos produtivos locais',
+    enunciado: 'No Brasil, os arranjos produtivos locais (APLs) são constituídos por aglomerações territoriais de agentes econômicos, políticos e sociais que compartilham infraestruturas e recursos presentes no território, sem, entretanto, estabelecer relações de cooperação ou articulação entre si.',
+    gabarito: 'E',
+    explicacao: 'APLs pressupõem justamente cooperação, articulação e interações entre agentes concentrados territorialmente. A negação dessas relações torna a proposição errada.',
+    conceito: 'Cooperação e articulação como elementos constitutivos dos APLs.',
+    armadilha: 'O item descreve corretamente a aglomeração territorial e depois nega a cooperação, elemento essencial.',
+    estrategia: 'Quando houver “sem cooperação” em APL, marque contradição conceitual.',
+  }),
+  itemPmma2026({
+    numero: 32,
+    textoBase: PMMA2026_CMD_INDUSTRIA,
+    topicoId: 'industria-recursos-hidricos',
+    topicoNome: 'Indústria pesada e recursos hídricos',
+    enunciado: 'Os processos produtivos das indústrias de siderurgia e de metalurgia demandam grandes volumes de água, bem como podem gerar substâncias tóxicas que impactam a qualidade dos recursos hídricos.',
+    gabarito: 'C',
+    explicacao: 'Siderurgia e metalurgia são atividades industriais de elevado consumo hídrico e podem gerar efluentes e resíduos com metais e outras substâncias tóxicas, afetando corpos hídricos.',
+    conceito: 'Impacto ambiental industrial sobre recursos hídricos.',
+    armadilha: 'A proposição é ampla, mas permanece correta porque usa “podem”, sem afirmar que toda planta industrial polui.',
+    estrategia: 'Avalie modalizadores: “podem gerar” descreve potencialidade plausível, não universalização absoluta.',
+    dificuldade: 'Fácil',
+  }),
+  itemPmma2026({
+    numero: 33,
+    textoBase: PMMA2026_CMD_INDUSTRIA,
+    topicoId: 'transporte-soja-brasil',
+    topicoNome: 'Matriz de transporte e escoamento da soja',
+    enunciado: 'O transporte ferroviário é a principal modalidade de transporte utilizada no Brasil para o escoamento da produção de soja.',
+    gabarito: 'E',
+    explicacao: 'O escoamento da produção de soja no Brasil é predominantemente rodoviário, apesar da importância crescente de ferrovias e hidrovias em corredores de exportação.',
+    conceito: 'Predominância rodoviária na logística agrícola brasileira.',
+    armadilha: 'A banca explora a presença de ferrovias em corredores de exportação para trocar a modalidade predominante.',
+    estrategia: 'Para escoamento agrícola no Brasil, pense primeiro em rodovia; ferrovia é relevante, mas não principal.',
+    dificuldade: 'Fácil',
+  }),
+  itemPmma2026({
+    numero: 34,
+    textoBase: PMMA2026_CMD_POPULACAO,
+    topicoId: 'urbanizacao-exodo-rural',
+    topicoNome: 'Urbanização e êxodo rural',
+    enunciado: 'Desde a década de 70 do século XX, a população rural brasileira tem diminuído, enquanto a população urbana tem aumentado, dinâmica relacionada a fatores como o processo de êxodo rural e a mecanização do campo.',
+    gabarito: 'C',
+    explicacao: 'A urbanização brasileira intensificou-se nas últimas décadas do século XX, com redução relativa da população rural impulsionada por êxodo rural, industrialização, mecanização agrícola e concentração de oportunidades nas cidades.',
+    conceito: 'Transição rural-urbana da população brasileira.',
+    armadilha: 'O item usa “população rural tem diminuído” em sentido demográfico geral; a dinâmica central é de urbanização crescente.',
+    estrategia: 'Associe êxodo rural + mecanização + crescimento urbano como cadeia causal clássica da geografia brasileira.',
+    dificuldade: 'Fácil',
+  }),
+];
+
+
 export const QUESTOES_REAIS_OFICIAIS: Questao[] = [
   ...QUESTOES_REAIS_PCMA_2018,
   ...QUESTOES_REAIS_PF_2025_BLOCO1,
   ...QUESTOES_REAIS_PCMA_2018_ESPECIFICAS,
   ...QUESTOES_REAIS_FGV_PCMA_2012,
+  ...QUESTOES_REAIS_PMMA_2026_CG,
 ];

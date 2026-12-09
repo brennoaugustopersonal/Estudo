@@ -4,6 +4,7 @@ import {
   QUESTOES_REAIS_PCMA_2018,
   QUESTOES_REAIS_PCMA_2018_ESPECIFICAS,
   QUESTOES_REAIS_PF_2025_BLOCO1,
+  QUESTOES_REAIS_PMMA_2026_CG,
   TEXTO_REAL_PCMA2018_ASSEDIO,
   TEXTO_REAL_PCMA2018_AVIACAO,
 } from './questoesReaisOficiais';
@@ -1912,6 +1913,48 @@ const CADERNOS_COMPLETOS_RAW: CadernoCompletoRaw[] = [
       ...q,
       textoBaseId: 'txt-real-fgv2012-penal-processual',
       blocoId: 'bloco-real-fgv2012-penal-processual',
+    })),
+  },
+  {
+    id: 'caderno-real-pmma2026-cg-i22-i34',
+    concursoId: 'pmma-soldado',
+    titulo: 'Simulado Real PMMA 2026 — Conhecimentos Gerais, itens oficiais 22 a 34',
+    subtitulo: 'Recorte oficial verificado Cebraspe da prova PMMA 2026: história do Maranhão, industrialização e população, excluído o item 25 anulado pela banca.',
+    banca: 'CEBRASPE / CESPE',
+    anoReferencia: 2026,
+    formato: 'CERTO_ERRADO',
+    duracaoMinutos: 24,
+    fatorPenalidade: 1,
+    notaCortePercentual: 40,
+    textosBase: [
+      {
+        id: 'txt-real-pmma2026-cg-historia-geografia',
+        titulo: 'Recorte oficial PMMA 2026 — História, industrialização e população',
+        referencia: 'Caderno oficial Cebraspe PMMA 2026 · Conhecimentos Gerais cargo 1 · itens 22 a 34, exceto o item 25 anulado',
+        categoria: 'LEGISLACAO_ESPECIAL',
+        paragrafos: [
+          'Os itens deste recorte foram transcritos do caderno oficial Cebraspe da PMMA 2026 e conferidos contra o gabarito oficial definitivo publicado pela banca.',
+          'Este não é o caderno completo: o item 25 foi excluído porque consta como anulado no gabarito oficial; os demais itens do intervalo compõem um recorte de história do Maranhão, industrialização e população.',
+        ],
+      },
+    ],
+    blocos: [
+      {
+        id: 'bloco-real-pmma2026-historia-geo',
+        nome: 'Itens 22–34 — História e Geografia',
+        descricao: 'Maranhão colonial e imperial, arranjos produtivos, indústria, transporte e população brasileira.',
+        notaMinimaBloco: 5,
+        questoesIds: [
+          'real-pmma2026-i22', 'real-pmma2026-i23', 'real-pmma2026-i24', 'real-pmma2026-i26',
+          'real-pmma2026-i27', 'real-pmma2026-i28', 'real-pmma2026-i29', 'real-pmma2026-i30',
+          'real-pmma2026-i31', 'real-pmma2026-i32', 'real-pmma2026-i33', 'real-pmma2026-i34',
+        ],
+      },
+    ],
+    questoes: QUESTOES_REAIS_PMMA_2026_CG.map((q) => ({
+      ...q,
+      textoBaseId: 'txt-real-pmma2026-cg-historia-geografia',
+      blocoId: 'bloco-real-pmma2026-historia-geo',
     })),
   },
 ];
