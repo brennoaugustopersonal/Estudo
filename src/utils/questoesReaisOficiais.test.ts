@@ -22,6 +22,7 @@ import {
   QUESTOES_REAIS_PF_2021,
   QUESTOES_REAIS_PF_2025_BLOCO1,
   QUESTOES_REAIS_PMMA_2026_CG,
+  QUESTOES_REAIS_PMMA_2026_I1_I21,
   QUESTOES_REAIS_PMMA_2026_I36_I44,
   QUESTOES_REAIS_PMMA_2026_I45_I50,
   QUESTOES_REAIS_PRF_2018,
@@ -32,7 +33,7 @@ import {
 import { CADERNOS_COMPLETOS_DATA } from '../data/cadernosLongosData';
 
 test('questões reais oficiais possuem procedência, gabarito e comentário por alternativa', () => {
-  assert.equal(QUESTOES_REAIS_OFICIAIS.length, 255);
+  assert.equal(QUESTOES_REAIS_OFICIAIS.length, 276);
   assert.ok(QUESTOES_REAIS_OFICIAIS.every((q) => q.tipo === 'REAL'));
   assert.ok(QUESTOES_REAIS_OFICIAIS.every((q) => q.fonteOficialUrl.startsWith('https://')));
   assert.ok(QUESTOES_REAIS_OFICIAIS.every((q) => q.explicacao.length > 40));
@@ -41,7 +42,7 @@ test('questões reais oficiais possuem procedência, gabarito e comentário por 
   assert.ok(QUESTOES_REAIS_OFICIAIS.every((q) => idsBanco.has(q.id)), 'todas as questões reais devem entrar no banco geral');
   assert.equal(
     QUESTOES_DATA.filter((q) => q.tipo === 'REAL').length,
-    255,
+    276,
     'somente questões com caderno e gabarito oficial verificados podem permanecer como REAL'
   );
 
@@ -65,6 +66,7 @@ test('recortes reais PCMA e PF estão presentes nos cadernos longos com gabarito
   const prfPenal = CADERNOS_COMPLETOS_DATA.find((c) => c.id === 'caderno-real-prf2018-i101-i110');
   const prfDh = CADERNOS_COMPLETOS_DATA.find((c) => c.id === 'caderno-real-prf2018-i111-i120');
   const fgvFinal = CADERNOS_COMPLETOS_DATA.find((c) => c.id === 'caderno-real-fgv2012-q66-q70');
+  const pmmaInicial = CADERNOS_COMPLETOS_DATA.find((c) => c.id === 'caderno-real-pmma2026-i1-i21');
   const pmmaGeo = CADERNOS_COMPLETOS_DATA.find((c) => c.id === 'caderno-real-pmma2026-i36-i44');
   const pmmaLogic = CADERNOS_COMPLETOS_DATA.find((c) => c.id === 'caderno-real-pmma2026-i45-i50');
   const pf2021 = CADERNOS_COMPLETOS_DATA.find((c) => c.id === 'caderno-real-pf2021-i25-i36');
@@ -80,7 +82,7 @@ test('recortes reais PCMA e PF estão presentes nos cadernos longos com gabarito
   const depenPortInicial = CADERNOS_COMPLETOS_DATA.find((c) => c.id === 'caderno-real-depen2020-i1-i10');
   const depenMistoInicial = CADERNOS_COMPLETOS_DATA.find((c) => c.id === 'caderno-real-depen2020-i11-i21');
   const depenLogicaInfo = CADERNOS_COMPLETOS_DATA.find((c) => c.id === 'caderno-real-depen2020-i22-i30');
-  assert.ok(pcma && pf && pcmaEsp && fgv && fgvFinal && pmma && pmmaGeo && pmmaLogic && pcmaDelegado && depen && prf && prfPenal && prfDh && pf2021 && prf2021 && pf2018 && depenInicial && fgvConstAdm && depenDireitosHumanos && depenLegislacao && depenAdmPenal && depenComplementar && depenExecucao && depenPortInicial && depenMistoInicial && depenLogicaInfo, 'recortes reais oficiais ausentes');
+  assert.ok(pcma && pf && pcmaEsp && fgv && fgvFinal && pmma && pmmaInicial && pmmaGeo && pmmaLogic && pcmaDelegado && depen && prf && prfPenal && prfDh && pf2021 && prf2021 && pf2018 && depenInicial && fgvConstAdm && depenDireitosHumanos && depenLegislacao && depenAdmPenal && depenComplementar && depenExecucao && depenPortInicial && depenMistoInicial && depenLogicaInfo, 'recortes reais oficiais ausentes');
 
   assert.equal(pcma.questoes.length, 10);
   assert.deepEqual(
@@ -186,6 +188,16 @@ test('recortes reais PCMA e PF estão presentes nos cadernos longos com gabarito
     pmmaGeo.questoes.map((q) => q.gabaritoOficial),
     ['E', 'C', 'E', 'C', 'E', 'E', 'E', 'C', 'C']
   );
+  assert.equal(pmmaInicial.questoes.length, 21);
+  assert.deepEqual(
+    pmmaInicial.questoes.map((q) => q.gabaritoOficial),
+    ['C', 'E', 'E', 'C', 'E', 'C', 'C', 'C', 'E', 'E', 'E', 'C', 'C', 'C', 'E', 'C', 'C', 'E', 'C', 'E', 'E']
+  );
+  assert.deepEqual(
+    QUESTOES_REAIS_PMMA_2026_I1_I21.map((q) => q.numeroOriginal),
+    Array.from({ length: 21 }, (_, i) => i + 1)
+  );
+
   assert.deepEqual(
     QUESTOES_REAIS_PMMA_2026_I36_I44.map((q) => q.numeroOriginal),
     [36, 37, 38, 39, 40, 41, 42, 43, 44]

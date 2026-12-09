@@ -24,6 +24,7 @@ import {
   QUESTOES_REAIS_PCMA_DELEGADO_2026,
   QUESTOES_REAIS_PF_2025_BLOCO1,
   QUESTOES_REAIS_PMMA_2026_CG,
+  QUESTOES_REAIS_PMMA_2026_I1_I21,
   QUESTOES_REAIS_PMMA_2026_I36_I44,
   QUESTOES_REAIS_PMMA_2026_I45_I50,
   TEXTO_REAL_PCMA2018_ASSEDIO,
@@ -1976,6 +1977,67 @@ const CADERNOS_COMPLETOS_RAW: CadernoCompletoRaw[] = [
       ...q,
       textoBaseId: 'txt-real-pmma2026-cg-historia-geografia',
       blocoId: 'bloco-real-pmma2026-historia-geo',
+    })),
+  },
+  {
+    id: 'caderno-real-pmma2026-i1-i21',
+    concursoId: 'pmma-soldado',
+    titulo: 'Simulado Real PMMA 2026 — itens oficiais 1 a 21',
+    subtitulo: 'Recorte oficial verificado Cebraspe da prova de Conhecimentos Gerais para Soldado: interpretação e gramática de textos, regime militar e história política/econômica da primeira metade do século XX. Não é a prova completa.',
+    banca: 'CEBRASPE / CESPE',
+    anoReferencia: 2026,
+    formato: 'CERTO_ERRADO',
+    duracaoMinutos: 42,
+    fatorPenalidade: 1,
+    notaCortePercentual: 50,
+    textosBase: [
+      {
+        id: 'txt-real-pmma2026-portugues',
+        titulo: 'Recorte oficial PMMA 2026 — Língua Portuguesa',
+        referencia: 'Caderno oficial Cebraspe PMMA 2026, Conhecimentos Gerais cargo 1 — itens 1 a 15',
+        categoria: 'LEGISLACAO_ESPECIAL',
+        paragrafos: [
+          'Os itens 1 a 7 exploram um texto sobre mobilidade urbana, veículos particulares e insuficiência de incentivo ao transporte público.',
+          'Os itens 8 a 15 exploram reportagem sobre a contaminação do rio Tietê, com foco em interpretação, vocabulário, concordância e reescrita.',
+        ],
+      },
+      {
+        id: 'txt-real-pmma2026-historia-brasil',
+        titulo: 'Recorte oficial PMMA 2026 — História do Brasil',
+        referencia: 'Caderno oficial Cebraspe PMMA 2026, Conhecimentos Gerais cargo 1 — itens 16 a 21',
+        categoria: 'LEGISLACAO_ESPECIAL',
+        paragrafos: [
+          'Os itens 16 a 18 tratam da crise democrática, do regime militar e da redemocratização.',
+          'Os itens 19 a 21 tratam de transformações políticas e econômicas da primeira metade do século XX.',
+        ],
+      },
+    ],
+    blocos: [
+      {
+        id: 'bloco-real-pmma2026-portugues',
+        nome: 'Itens 1–15 — Língua Portuguesa',
+        descricao: 'Interpretação, tipologia, pontuação, conjunções, concordância, voz passiva e reescrita.',
+        notaMinimaBloco: 8,
+        questoesIds: [
+          'real-pmma2026-i01', 'real-pmma2026-i02', 'real-pmma2026-i03', 'real-pmma2026-i04', 'real-pmma2026-i05',
+          'real-pmma2026-i06', 'real-pmma2026-i07', 'real-pmma2026-i08', 'real-pmma2026-i09', 'real-pmma2026-i10',
+          'real-pmma2026-i11', 'real-pmma2026-i12', 'real-pmma2026-i13', 'real-pmma2026-i14', 'real-pmma2026-i15',
+        ],
+      },
+      {
+        id: 'bloco-real-pmma2026-historia-brasil',
+        nome: 'Itens 16–21 — História do Brasil',
+        descricao: 'Regime militar, redemocratização, integralismo, Lei Agamenon e industrialização.',
+        notaMinimaBloco: 3,
+        questoesIds: [
+          'real-pmma2026-i16', 'real-pmma2026-i17', 'real-pmma2026-i18', 'real-pmma2026-i19', 'real-pmma2026-i20', 'real-pmma2026-i21',
+        ],
+      },
+    ],
+    questoes: QUESTOES_REAIS_PMMA_2026_I1_I21.map((q) => ({
+      ...q,
+      textoBaseId: (q.numeroOriginal || 0) <= 15 ? 'txt-real-pmma2026-portugues' : 'txt-real-pmma2026-historia-brasil',
+      blocoId: (q.numeroOriginal || 0) <= 15 ? 'bloco-real-pmma2026-portugues' : 'bloco-real-pmma2026-historia-brasil',
     })),
   },
   {
