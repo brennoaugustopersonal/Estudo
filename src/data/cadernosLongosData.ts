@@ -24,6 +24,7 @@ import {
   QUESTOES_REAIS_PCMA_DELEGADO_2026,
   QUESTOES_REAIS_PF_2025_BLOCO1,
   QUESTOES_REAIS_PMMA_2026_CG,
+  QUESTOES_REAIS_PMMA_2026_I36_I44,
   TEXTO_REAL_PCMA2018_ASSEDIO,
   TEXTO_REAL_PCMA2018_AVIACAO,
 } from './questoesReaisOficiais';
@@ -1974,6 +1975,48 @@ const CADERNOS_COMPLETOS_RAW: CadernoCompletoRaw[] = [
       ...q,
       textoBaseId: 'txt-real-pmma2026-cg-historia-geografia',
       blocoId: 'bloco-real-pmma2026-historia-geo',
+    })),
+  },
+  {
+    id: 'caderno-real-pmma2026-i36-i44',
+    concursoId: 'pmma-soldado',
+    titulo: 'Simulado Real PMMA 2026 — itens válidos oficiais 36 a 44',
+    subtitulo: 'Recorte oficial verificado Cebraspe da prova de Conhecimentos Gerais para Soldado: população indígena, MATOPIBA, agricultura familiar, relevo, Baixada Maranhense e áreas protegidas. Não é a prova completa; item 35 foi excluído por anulação.',
+    banca: 'CEBRASPE / CESPE',
+    anoReferencia: 2026,
+    formato: 'CERTO_ERRADO',
+    duracaoMinutos: 18,
+    fatorPenalidade: 1,
+    notaCortePercentual: 50,
+    textosBase: [
+      {
+        id: 'txt-real-pmma2026-geografia',
+        titulo: 'Recorte oficial PMMA 2026 — Geografia do Brasil e do Maranhão',
+        referencia: 'Caderno oficial Cebraspe PMMA 2026, Conhecimentos Gerais cargo 1 — itens válidos 36 a 44; item 35 anulado excluído',
+        categoria: 'LEGISLACAO_ESPECIAL',
+        paragrafos: [
+          'Os itens 36 e seguintes trataram da população brasileira, da agropecuária maranhense e da segurança alimentar.',
+          'Em seguida, a prova examinou o relevo maranhense, incluindo chapadas, reentrâncias e Baixada Maranhense.',
+          'Os itens finais cobraram parques nacionais e áreas de proteção ambiental no Maranhão.',
+        ],
+      },
+    ],
+    blocos: [
+      {
+        id: 'bloco-real-pmma2026-geografia',
+        nome: 'Itens válidos 36–44 — Geografia do Brasil e do Maranhão',
+        descricao: 'População indígena, MATOPIBA, agricultura familiar, relevo, Lençóis Maranhenses e APA costeira.',
+        notaMinimaBloco: 5,
+        questoesIds: [
+          'real-pmma2026-i36', 'real-pmma2026-i37', 'real-pmma2026-i38', 'real-pmma2026-i39', 'real-pmma2026-i40',
+          'real-pmma2026-i41', 'real-pmma2026-i42', 'real-pmma2026-i43', 'real-pmma2026-i44',
+        ],
+      },
+    ],
+    questoes: QUESTOES_REAIS_PMMA_2026_I36_I44.map((q) => ({
+      ...q,
+      textoBaseId: 'txt-real-pmma2026-geografia',
+      blocoId: 'bloco-real-pmma2026-geografia',
     })),
   },
   {
