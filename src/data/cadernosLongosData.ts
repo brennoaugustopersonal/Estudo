@@ -5,6 +5,7 @@ import {
   QUESTOES_REAIS_PCMA_2018,
   QUESTOES_REAIS_PCMA_2018_ESPECIFICAS,
   QUESTOES_REAIS_PRF_2018,
+  QUESTOES_REAIS_PRF_2021,
   QUESTOES_REAIS_PF_2021,
   QUESTOES_REAIS_PCMA_DELEGADO_2026,
   QUESTOES_REAIS_PF_2025_BLOCO1,
@@ -2124,6 +2125,47 @@ const CADERNOS_COMPLETOS_RAW: CadernoCompletoRaw[] = [
       ...q,
       textoBaseId: 'txt-real-pf2021-administrativo-penal',
       blocoId: 'bloco-real-pf2021-administrativo-penal',
+    })),
+  },
+  {
+    id: 'caderno-real-prf2021-i100-i108',
+    concursoId: 'transito-nacional',
+    titulo: 'Simulado Real PRF 2021 — itens oficiais 100 a 108',
+    subtitulo: 'Recorte oficial verificado Cebraspe da prova de Policial Rodoviário Federal: penal e processual penal. Não é a prova completa.',
+    banca: 'CEBRASPE / CESPE',
+    anoReferencia: 2021,
+    formato: 'CERTO_ERRADO',
+    duracaoMinutos: 18,
+    fatorPenalidade: 1,
+    notaCortePercentual: 50,
+    textosBase: [
+      {
+        id: 'txt-real-prf2021-penal-processual',
+        titulo: 'Recorte oficial PRF 2021 — penal e processual penal',
+        referencia: 'Caderno oficial Cebraspe PRF Edital nº 1/2021, aplicação 2021 · itens 100 a 108',
+        categoria: 'LEGISLACAO_ESPECIAL',
+        paragrafos: [
+          'Os itens deste recorte foram transcritos do caderno oficial Cebraspe da prova de Policial Rodoviário Federal e conferidos contra o gabarito oficial definitivo publicado pela banca.',
+          'Este não é o caderno completo: compõe um recorte contínuo de Direito Penal e Processual Penal, preservando a numeração original dos itens 100 a 108.',
+        ],
+      },
+    ],
+    blocos: [
+      {
+        id: 'bloco-real-prf2021-penal-processual',
+        nome: 'Itens 100–108 — Penal e Processual Penal',
+        descricao: 'Crimes contra a fé pública, corrupção ativa, crime impossível, busca veicular, flagrante, identificação criminal e valor probatório.',
+        notaMinimaBloco: 5,
+        questoesIds: [
+          'real-prf2021-i100', 'real-prf2021-i101', 'real-prf2021-i102', 'real-prf2021-i103', 'real-prf2021-i104',
+          'real-prf2021-i105', 'real-prf2021-i106', 'real-prf2021-i107', 'real-prf2021-i108',
+        ],
+      },
+    ],
+    questoes: QUESTOES_REAIS_PRF_2021.map((q) => ({
+      ...q,
+      textoBaseId: 'txt-real-prf2021-penal-processual',
+      blocoId: 'bloco-real-prf2021-penal-processual',
     })),
   },
 ];

@@ -21,6 +21,10 @@ const FONTES = {
     url: 'https://www.cebraspe.org.br/concursos/PF_21',
     nome: 'Caderno e gabarito oficial definitivo Cebraspe — PF 2021, Agente de Polícia Federal cargo 2 (transcrição com normalização de espaçamento e acentuação)',
   },
+  prf2021: {
+    url: 'https://www.cebraspe.org.br/concursos/PRF_21',
+    nome: 'Caderno e gabarito oficial definitivo Cebraspe — PRF 2021, Policial Rodoviário Federal (transcrição com normalização de espaçamento e acentuação)',
+  },
   prf2018: {
     url: 'https://www.cebraspe.org.br/concursos/PRF_18',
     nome: 'Caderno e gabarito oficial definitivo Cebraspe — PRF 2018/2019, Policial Rodoviário Federal (transcrição com normalização de espaçamento e acentuação)',
@@ -2578,6 +2582,215 @@ export const QUESTOES_REAIS_PF_2021: Questao[] = [
 ];
 
 
+const PRF2021_CMD_CHASSI = 'Em uma abordagem durante blitz de rotina em rodovia federal, o policial constatou alteração no chassi do veículo que estava sendo fiscalizado. Questionado pelo policial, o condutor ofereceu-lhe grande quantia em dinheiro para que fosse liberado de imediato. Considerando a situação hipotética apresentada, julgue os itens a seguir.';
+const PRF2021_CMD_BUSCA = 'Durante uma abordagem em via pública, tendo suspeitado do comportamento de determinado condutor e constatado rasura na carteira nacional de habilitação (CNH) por ele apresentada, o policial rodoviário, após efetuar busca no veículo e apreender mercadoria proibida, deu-lhe voz de prisão, em razão da prática de crime de ação penal pública. Com referência a essa situação hipotética, julgue os itens seguintes.';
+
+function itemPrf2021(args: {
+  numero: number;
+  enunciado: string;
+  gabarito: 'C' | 'E';
+  textoBase: string;
+  disciplina: 'dir-penal' | 'dir-processual-penal';
+  topicoId: string;
+  topicoNome: string;
+  explicacao: string;
+  certo: string;
+  errado: string;
+  conceito: string;
+  padrao: string;
+  erro: string;
+  armadilha: string;
+  estrategia: string;
+  dificuldade?: Questao['nivelDificuldade'];
+}): Questao {
+  return questaoReal({
+    id: `real-prf2021-i${args.numero}`,
+    concursoAlvo: ['transito-nacional'],
+    formato: 'CERTO_ERRADO',
+    banca: 'CEBRASPE / CESPE',
+    concursoOrigem: 'Polícia Rodoviária Federal — Edital Concurso PRF nº 1/2021, aplicação 2021',
+    cargoOrigem: 'Policial Rodoviário Federal',
+    ano: 2021,
+    numeroOriginal: args.numero,
+    disciplinaId: args.disciplina,
+    disciplinaNome: args.disciplina === 'dir-penal' ? 'Direito Penal' : 'Direito Processual Penal',
+    topicoId: args.topicoId,
+    topicoNome: args.topicoNome,
+    enunciado: args.enunciado,
+    textoBase: args.textoBase,
+    alternativas: alternativasCE(),
+    gabarito: args.gabarito,
+    explicacao: args.explicacao,
+    justificativaAlternativas: { C: args.certo, E: args.errado },
+    conceitoChave: args.conceito,
+    padraoCobranca: args.padrao,
+    padraoErroExplorado: args.erro,
+    armadilhaIdentificada: args.armadilha,
+    estrategiaResolucao: args.estrategia,
+    nivelDificuldade: args.dificuldade || 'Médio',
+    fonte: 'prf2021',
+  });
+}
+
+export const QUESTOES_REAIS_PRF_2021: Questao[] = [
+  itemPrf2021({
+    numero: 100,
+    textoBase: PRF2021_CMD_CHASSI,
+    disciplina: 'dir-penal',
+    topicoId: 'adulteracao-chassi-documento-publico',
+    topicoNome: 'Crimes contra a fé pública e sinal identificador',
+    enunciado: 'A remarcação de novo número no chassi e a falsificação do certificado de registro do veículo caracterizam crime único de falsificação de documento público.',
+    gabarito: 'E',
+    explicacao: 'Errado. A adulteração do sinal identificador do veículo e a falsificação do certificado de registro possuem núcleos e bens jurídicos distintos; a situação não se reduz a um crime único de falsificação de documento público.',
+    certo: 'Incorreta como resposta ao item. Há condutas juridicamente distintas, não crime único de falsificação documental.',
+    errado: 'Correta. A adulteração do chassi não se confunde automaticamente com a falsificação do documento.',
+    conceito: 'Distinção entre adulteração de sinal identificador veicular e falsificação de documento público.',
+    padrao: 'Situação hipotética com duas condutas e redução indevida a um único tipo penal.',
+    erro: 'Unir crimes distintos porque foram praticados no mesmo contexto.',
+    armadilha: 'A coocorrência das condutas sugere concurso unitário, mas unidade fática não significa crime único.',
+    estrategia: 'Analise cada núcleo separadamente: adulterar chassi e falsificar documento não são sinônimos típicos.',
+  }),
+  itemPrf2021({
+    numero: 101,
+    textoBase: PRF2021_CMD_CHASSI,
+    disciplina: 'dir-penal',
+    topicoId: 'remarcacao-numero-original',
+    topicoNome: 'Remarcação do chassi com número original',
+    enunciado: 'A remarcação do chassi com o mesmo número original do veículo caracteriza crime contra a fé pública e infração administrativa de trânsito.',
+    gabarito: 'E',
+    explicacao: 'Errado. A simples remarcação com o mesmo número original não se confunde automaticamente com adulteração criminosa nem caracteriza, por si só, a infração administrativa indicada; é necessário alterar ou falsear o elemento identificador.',
+    certo: 'Incorreta como resposta ao item. Repetir o número original não configura, por si só, falsificação/adulteração.',
+    errado: 'Correta. Sem alteração do sinal identificador, não basta afirmar crime contra a fé pública e infração administrativa.',
+    conceito: 'Elemento de falsidade na adulteração de sinal identificador.',
+    padrao: 'Certo/Errado sobre a diferença entre remarcação material e alteração fraudulenta.',
+    erro: 'Tratar qualquer nova gravação no chassi como crime, mesmo sem alteração do número.',
+    armadilha: 'A palavra “remarcação” parece suficiente, mas o mesmo número original retira o elemento de falsificação.',
+    estrategia: 'Pergunte se houve mudança ou falseamento do identificador; sem isso, não há a configuração automática descrita.',
+  }),
+  itemPrf2021({
+    numero: 102,
+    textoBase: PRF2021_CMD_CHASSI,
+    disciplina: 'dir-penal',
+    topicoId: 'corrupcao-ativa',
+    topicoNome: 'Corrupção ativa',
+    enunciado: 'Ao oferecer dinheiro para ser irregularmente liberado da blitz, o condutor praticou o crime de corrupção ativa.',
+    gabarito: 'C',
+    explicacao: 'Certo. Oferecer vantagem indevida a funcionário público em razão de sua função configura corrupção ativa, independentemente de o policial aceitar a oferta.',
+    certo: 'Correta. A corrupção ativa se consuma pelo oferecimento da vantagem indevida.',
+    errado: 'Incorreta como resposta ao item. A aceitação pelo funcionário não é elemento do tipo ativo.',
+    conceito: 'Consumação da corrupção ativa pelo oferecimento de vantagem indevida.',
+    padrao: 'Certo/Errado direto sobre crimes contra a administração pública.',
+    erro: 'Exigir aceitação ou efetivo recebimento da vantagem para a consumação.',
+    armadilha: 'A recusa do policial pode parecer impedir o crime, mas o núcleo “oferecer” já basta.',
+    estrategia: 'Associe corrupção ativa ao polo do particular: oferecer ou prometer vantagem já consuma.',
+    dificuldade: 'Fácil',
+  }),
+  itemPrf2021({
+    numero: 103,
+    textoBase: PRF2021_CMD_CHASSI,
+    disciplina: 'dir-penal',
+    topicoId: 'corrupcao-ativa-tentativa',
+    topicoNome: 'Iter criminis da corrupção ativa',
+    enunciado: 'Nessa situação, se o policial não aceitar o dinheiro oferecido, a conduta da pessoa deve ser punida na modalidade tentada.',
+    gabarito: 'E',
+    explicacao: 'Errado. A recusa do funcionário não converte a corrupção ativa em tentativa: o crime se consuma com o oferecimento da vantagem indevida. A aceitação pertence ao tipo de corrupção passiva ou a outras consequências, não à consumação do crime ativo.',
+    certo: 'Incorreta como resposta ao item. Não há tentativa quando o oferecimento já ocorreu.',
+    errado: 'Correta. O crime ativo consuma-se independentemente da aceitação do policial.',
+    conceito: 'Consumação da corrupção ativa independentemente da aceitação da vantagem.',
+    padrao: 'Certo/Errado de iter criminis em crime formal.',
+    erro: 'Aplicar intuição de crime material e exigir resultado para consumação.',
+    armadilha: 'O fracasso do plano de suborno sugere tentativa, mas o tipo penal não exige aceitação.',
+    estrategia: 'Diferencie crime formal de crime material: na corrupção ativa, oferecer já esgota a conduta típica.',
+  }),
+  itemPrf2021({
+    numero: 104,
+    textoBase: PRF2021_CMD_CHASSI,
+    disciplina: 'dir-penal',
+    topicoId: 'crime-impossivel-adulteracao',
+    topicoNome: 'Crime impossível e adulteração veicular',
+    enunciado: 'A adulteração grosseira do chassi do veículo não caracteriza crime impossível.',
+    gabarito: 'C',
+    explicacao: 'Certo. A grosseria da adulteração não torna absolutamente inidôneo o meio nem absolutamente impossível o objeto; ela pode, inclusive, facilitar a descoberta da conduta. Por isso, não configura crime impossível.',
+    certo: 'Correta. A má qualidade da adulteração não equivale a crime impossível.',
+    errado: 'Incorreta como resposta ao item. Crime impossível exige inidoneidade absoluta do meio ou absoluta impropriedade do objeto.',
+    conceito: 'Requisitos estritos do crime impossível.',
+    padrao: 'Certo/Errado sobre qualidade do meio empregado versus inidoneidade absoluta.',
+    erro: 'Confundir meio mal executado ou facilmente detectável com meio absolutamente inidôneo.',
+    armadilha: 'A palavra “grosseira” induz a achar que não poderia haver crime, mas ineficácia prática não é inidoneidade absoluta.',
+    estrategia: 'Pergunte se o meio era absolutamente inapto. Se apenas era ruim ou visível, não há crime impossível.',
+  }),
+  itemPrf2021({
+    numero: 105,
+    textoBase: PRF2021_CMD_BUSCA,
+    disciplina: 'dir-processual-penal',
+    topicoId: 'busca-veicular-autorizacao-judicial',
+    topicoNome: 'Busca e apreensão em veículo',
+    enunciado: 'A busca e a apreensão no veículo foram ilícitas, já que o policial as realizou sem autorização judicial.',
+    gabarito: 'E',
+    explicacao: 'Errado. Veículo não goza da mesma proteção constitucional inviolável do domicílio; em abordagem com fundadas razões/flagrante, a busca veicular pode ser realizada sem autorização judicial, observados legalidade, razoabilidade e cadeia de custódia.',
+    certo: 'Incorreta como resposta ao item. Autorização judicial não é requisito absoluto para busca em veículo.',
+    errado: 'Correta. A ausência de mandado não torna automaticamente ilícita a busca veicular no contexto descrito.',
+    conceito: 'Distinção entre inviolabilidade domiciliar e busca em veículo.',
+    padrao: 'Certo/Errado de exigência de mandado judicial em prova cautelar.',
+    erro: 'Transportar automaticamente a regra da casa para veículos em via pública.',
+    armadilha: '“Sem autorização judicial” parece tornar a prova ilícita, mas veículo não é casa.',
+    estrategia: 'Primeiro identifique o espaço protegido: domicílio exige regra estrita; veículo admite busca fundamentada em abordagem legítima.',
+  }),
+  itemPrf2021({
+    numero: 106,
+    textoBase: PRF2021_CMD_BUSCA,
+    disciplina: 'dir-processual-penal',
+    topicoId: 'flagrante-proprio-nota-culpa',
+    topicoNome: 'Flagrante próprio e nota de culpa',
+    enunciado: 'A situação caracteriza flagrante próprio e, em até vinte e quatro horas após a realização da prisão, deverá ser entregue a nota de culpa ao preso.',
+    gabarito: 'C',
+    explicacao: 'Certo. O condutor foi preso no contexto da própria abordagem, configurando flagrante da espécie própria/facultativa conforme a leitura da situação apresentada, e a nota de culpa deve ser entregue ao preso no prazo legal de até 24 horas.',
+    certo: 'Correta. O enquadramento do flagrante e o prazo da nota de culpa estão adequados.',
+    errado: 'Incorreta como resposta ao item. Não se exige mandado para a prisão em flagrante descrita.',
+    conceito: 'Espécies de flagrante e formalidades da nota de culpa.',
+    padrao: 'Certo/Errado combinando classificação do flagrante e prazo processual.',
+    erro: 'Reconhecer o flagrante, mas trocar o prazo ou a obrigação da nota de culpa.',
+    armadilha: 'O item junta duas informações; ambas precisam estar corretas para marcá-lo como certo.',
+    estrategia: 'Valide em duas etapas: primeiro a espécie de flagrante; depois a entrega da nota de culpa em até 24 horas.',
+  }),
+  itemPrf2021({
+    numero: 107,
+    textoBase: PRF2021_CMD_BUSCA,
+    disciplina: 'dir-processual-penal',
+    topicoId: 'identificacao-criminal-civil',
+    topicoNome: 'Identificação criminal apesar de identificação civil',
+    enunciado: 'A identificação criminal do condutor não poderá ser feita, uma vez que ele foi identificado civilmente pela CNH.',
+    gabarito: 'E',
+    explicacao: 'Errado. A identificação civil não impede, em regra, a identificação criminal quando houver dúvida sobre a identidade, registros policiais de outros nomes/qualificações ou necessidade de garantir a correta individualização do indiciado/acusado.',
+    certo: 'Incorreta como resposta ao item. Documento civil não torna a identificação criminal absolutamente proibida.',
+    errado: 'Correta. Há hipóteses legais de identificação criminal mesmo após identificação civil.',
+    conceito: 'Regras de identificação criminal e exceções à dispensa.',
+    padrao: 'Certo/Errado de proposição absoluta sobre prova/documento de identidade.',
+    erro: 'Aplicar a dispensa de identificação criminal como se fosse vedação absoluta.',
+    armadilha: 'A CNH parece suficiente, mas rasura e inconsistências podem justificar a identificação criminal.',
+    estrategia: 'Desconfie de “não poderá”; identifique se há dúvida, falsidade ou registros divergentes antes de dispensar a identificação.',
+  }),
+  itemPrf2021({
+    numero: 108,
+    textoBase: PRF2021_CMD_BUSCA,
+    disciplina: 'dir-processual-penal',
+    topicoId: 'testemunha-valor-probativo',
+    topicoNome: 'Policial como testemunha e valoração da prova',
+    enunciado: 'O policial poderá ser arrolado como testemunha, caso em que seu depoimento terá valor probatório superior ao do interrogatório do condutor.',
+    gabarito: 'E',
+    explicacao: 'Errado. O policial pode ser arrolado como testemunha, mas não existe hierarquia legal automática que torne seu depoimento probatoriamente superior ao interrogatório; a valoração segue o livre convencimento motivado e o conjunto probatório.',
+    certo: 'Incorreta como resposta ao item. A possibilidade de testemunhar não implica hierarquia probatória automática.',
+    errado: 'Correta. Não há superioridade probatória legal do policial sobre o interrogatório.',
+    conceito: 'Livre convencimento motivado e ausência de tarifa legal da prova.',
+    padrao: 'Certo/Errado misturando premissa verdadeira com conclusão falsa.',
+    erro: 'Aceitar a primeira parte correta e não perceber a segunda parte ilegal.',
+    armadilha: '“Poderá ser arrolado” é verdadeiro; “valor superior” é a inserção que torna o item errado.',
+    estrategia: 'Julgue cada núcleo: admissibilidade da testemunha não significa prevalência automática do depoimento.',
+    dificuldade: 'Fácil',
+  }),
+];
+
+
 export const QUESTOES_REAIS_OFICIAIS: Questao[] = [
   ...QUESTOES_REAIS_PCMA_2018,
   ...QUESTOES_REAIS_PF_2025_BLOCO1,
@@ -2588,4 +2801,5 @@ export const QUESTOES_REAIS_OFICIAIS: Questao[] = [
   ...QUESTOES_REAIS_DEPEN_2020,
   ...QUESTOES_REAIS_PRF_2018,
   ...QUESTOES_REAIS_PF_2021,
+  ...QUESTOES_REAIS_PRF_2021,
 ];
