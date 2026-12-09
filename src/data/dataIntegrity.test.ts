@@ -79,10 +79,12 @@ test('TEORIA_COMPLETA_DATA tem 20 módulos, 147 tópicos 100% curados e questoes
         enriquecido.secoesDoutrina.length >= 2,
         `Menos de 2 seções doutrinárias em ${topico.id}`
       );
-      assert.ok(
-        enriquecido.mnemonicos.length >= 1,
-        `Sem mnemônicos em ${topico.id}`
-      );
+      for (const mnemonico of enriquecido.mnemonicos) {
+        assert.ok(
+          mnemonico.significado.trim().length >= 20,
+          `Mnemônico sem conteúdo memorizável em ${topico.id}`
+        );
+      }
       assert.ok(
         enriquecido.dicasProva.length >= 1,
         `Sem dicas de prova em ${topico.id}`
@@ -90,6 +92,12 @@ test('TEORIA_COMPLETA_DATA tem 20 módulos, 147 tópicos 100% curados e questoes
       assert.ok(
         enriquecido.pegadinhasComparadas.length >= 1,
         `Sem pegadinhas comparadas em ${topico.id}`
+      );
+      assert.ok(
+        enriquecido.pegadinhasComparadas.every(
+          (item) => !item.pegadinha.includes('Restringir ou dispensar injustificadamente')
+        ),
+        `Pegadinha genérica sem valor pedagógico em ${topico.id}`
       );
       assert.ok(
         enriquecido.miniQuizFixacao.length >= 1,

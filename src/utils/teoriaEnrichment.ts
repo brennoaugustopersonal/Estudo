@@ -159,18 +159,6 @@ function construirExemploPadrao(modulo: ModuloDisciplinaTeoria, topico: TopicoTe
   };
 }
 
-function extrairSiglaMnemonica(topico: TopicoTeoriaItem, modulo: ModuloDisciplinaTeoria): string {
-  const palavras = topico.titulo
-    .replace(/[^A-Za-zÀ-ÿ0-9\s]/g, ' ')
-    .split(/\s+/)
-    .filter((p) => p.length > 3)
-    .slice(0, 3);
-  if (palavras.length >= 2) {
-    return `${palavras.map((p) => p[0].toUpperCase()).join('-')} (${modulo.sigla})`;
-  }
-  return `NÚCLEO ${modulo.sigla}`;
-}
-
 function sintetizarDicasProva(
   topico: TopicoTeoriaItem,
   exemplo: ExemploAplicadoBanca,
@@ -197,9 +185,6 @@ function sintetizarPegadinhasComparadas(
 ): { certo: string; pegadinha: string }[] {
   const certoPrincipal =
     topico.artigosOuFundamentos[0] || exemplo.conclusaoBanca || topico.subtitulo;
-  const certoSecundario =
-    topico.artigosOuFundamentos[1] || exemplo.conclusaoBanca;
-
   const pegadinhaPrincipal = topico.armadilhaBanca
     ? topico.armadilhaBanca
     : `Generalizar ou inverter os prazos/requisitos legais aplicáveis a ${topico.titulo}.`;
@@ -210,13 +195,6 @@ function sintetizarPegadinhasComparadas(
       pegadinha: pegadinhaPrincipal,
     },
   ];
-
-  if (certoSecundario && certoSecundario !== certoPrincipal) {
-    lista.push({
-      certo: certoSecundario,
-      pegadinha: `Restringir ou dispensar injustificadamente a regra complementar de "${topico.titulo}" por analogia indevida.`,
-    });
-  }
 
   return lista;
 }
@@ -290,13 +268,7 @@ export function enriquecerTopicoTeoria(
       ? topico.mnemonicos
       : curado?.mnemonicos && curado.mnemonicos.length > 0
       ? curado.mnemonicos
-      : [
-          {
-            sigla: extrairSiglaMnemonica(topico, modulo),
-            significado: topico.artigosOuFundamentos[0] || topico.subtitulo,
-            aplicacao: `Regra-base de memorização para neutralizar pegadinhas em "${topico.titulo}".`,
-          },
-        ];
+      : [];
 
   const dicasProva =
     topico.dicasProva && topico.dicasProva.length > 0
