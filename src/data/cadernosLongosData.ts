@@ -31,6 +31,7 @@ import {
   QUESTOES_REAIS_PCMA_DELEGADO_2026_Q53_Q60,
   QUESTOES_REAIS_PCMA_DELEGADO_2026_Q61_Q64,
   QUESTOES_REAIS_PCMA_DELEGADO_2026_Q65_Q70,
+  QUESTOES_REAIS_PCMA_DELEGADO_2026_Q71_Q80,
   QUESTOES_REAIS_PF_2025_BLOCO1,
   QUESTOES_REAIS_PF_2025_I1_I16,
   QUESTOES_REAIS_PF_2025_I35_I44,
@@ -2485,6 +2486,46 @@ const CADERNOS_COMPLETOS_RAW: CadernoCompletoRaw[] = [
       ...q,
       textoBaseId: 'txt-real-pmma2026-uc-logica',
       blocoId: 'bloco-real-pmma2026-uc-logica',
+    })),
+  },
+  {
+    id: 'caderno-real-pcmadelegado2026-q71-q80',
+    concursoId: 'pcma-investigador',
+    titulo: 'Simulado Real PCMA Delegado 2026 — questões oficiais válidas 71 a 80',
+    subtitulo: 'Recorte oficial múltipla escolha do caderno Cebraspe PCMA Delegado 2026: Processual Penal e Legislação Especial; q76 anulada. Não é a prova completa.',
+    banca: 'CEBRASPE / CESPE',
+    anoReferencia: 2026,
+    formato: 'MULTIPLA_ESCOLHA',
+    duracaoMinutos: 27,
+    fatorPenalidade: 0,
+    notaCortePercentual: 50,
+    textosBase: [
+      {
+        id: 'txt-real-pcmadelegado2026-q71-80',
+        titulo: 'Comandos oficiais — PCMA Delegado 2026 q71–80',
+        referencia: 'Caderno oficial 244_PCMA_DELEGADO_001_01 — questões válidas 71 a 80',
+        categoria: 'LEGISLACAO_ESPECIAL',
+        paragrafos: [
+          'As questões 71 a 75 trataram de flagrante, reconhecimento fotográfico, testemunho indireto, nulidades e recursos.',
+          'As questões 77 a 80 trataram de prisão temporária, injúria racial, Estatuto do Desarmamento e tráfico privilegiado; a questão 76 foi anulada.',
+        ],
+      },
+    ],
+    blocos: [
+      {
+        id: 'bloco-real-pcmadelegado2026-q71-80',
+        nome: 'Questões válidas 71–80 — Processual Penal e Legislação Especial',
+        descricao: 'Flagrante, prova, nulidades, prisão temporária, racismo, armas e drogas.',
+        notaMinimaBloco: 4,
+        questoesIds: [
+          'real-pcmadelegado2026-q71', 'real-pcmadelegado2026-q72', 'real-pcmadelegado2026-q73', 'real-pcmadelegado2026-q74', 'real-pcmadelegado2026-q75', 'real-pcmadelegado2026-q77', 'real-pcmadelegado2026-q78', 'real-pcmadelegado2026-q79', 'real-pcmadelegado2026-q80',
+        ],
+      },
+    ],
+    questoes: QUESTOES_REAIS_PCMA_DELEGADO_2026_Q71_Q80.map((q) => ({
+      ...q,
+      textoBaseId: 'txt-real-pcmadelegado2026-q71-80',
+      blocoId: 'bloco-real-pcmadelegado2026-q71-80',
     })),
   },
   {
