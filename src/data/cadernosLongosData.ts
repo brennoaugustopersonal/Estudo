@@ -14,6 +14,7 @@ import {
   QUESTOES_REAIS_FGV_PCMA_2012_CONST_ADM,
   QUESTOES_REAIS_FGV_PCMA_2012_FINAL,
   QUESTOES_REAIS_PCMA_2018,
+  QUESTOES_REAIS_PCMA_2018_Q11_Q20,
   QUESTOES_REAIS_PCMA_2018_ESPECIFICAS,
   QUESTOES_REAIS_PRF_2018,
   QUESTOES_REAIS_PRF_2018_I101_I110,
@@ -1739,6 +1740,47 @@ const CADERNOS_COMPLETOS_RAW: CadernoCompletoRaw[] = [
   // =========================================================
   // RECORTES OFICIAIS REAIS VERIFICADOS — PROVAS PÚBLICAS CEBRASPE
   // =========================================================
+  {
+    id: 'caderno-real-pcma2018-q11-q20',
+    concursoId: 'pcma-investigador',
+    titulo: 'Simulado Real PCMA 2018 — Conhecimentos Gerais, questões oficiais 11 a 20',
+    subtitulo: 'Recorte oficial múltipla escolha do caderno Cebraspe PCMA 2018: atualidades, informática e raciocínio lógico. Complementa as questões 1 a 10; não é a prova completa.',
+    banca: 'CEBRASPE / CESPE',
+    anoReferencia: 2018,
+    formato: 'MULTIPLA_ESCOLHA',
+    duracaoMinutos: 30,
+    fatorPenalidade: 0,
+    notaCortePercentual: 50,
+    textosBase: [
+      {
+        id: 'txt-real-pcma2018-cg11-20',
+        titulo: 'Comandos oficiais — Conhecimentos Gerais PCMA 2018',
+        referencia: 'Caderno oficial 373_SSPMA_APC_CG2_01 — questões 11 a 20',
+        categoria: 'CASO_POLICIAL',
+        paragrafos: [
+          'As questões 11 e 12 trataram de atualidades sobre trabalho análogo ao de escravo e crise do sistema prisional brasileiro.',
+          'As questões 13 a 17 trataram de Windows 8, Word 2016, Google Chrome, compactação ZIP e vírus de macro.',
+          'As questões 18 a 20 usaram a proposição CG1A5AAA: “A qualidade da educação dos jovens sobe ou a sensação de segurança da sociedade diminui”.',
+        ],
+      },
+    ],
+    blocos: [
+      {
+        id: 'bloco-real-pcma2018-cg11-20',
+        nome: 'Questões 11–20 — Conhecimentos Gerais',
+        descricao: 'Atualidades, informática e lógica proposicional.',
+        notaMinimaBloco: 5,
+        questoesIds: [
+          'real-pcma2018-q11', 'real-pcma2018-q12', 'real-pcma2018-q13', 'real-pcma2018-q14', 'real-pcma2018-q15', 'real-pcma2018-q16', 'real-pcma2018-q17', 'real-pcma2018-q18', 'real-pcma2018-q19', 'real-pcma2018-q20',
+        ],
+      },
+    ],
+    questoes: QUESTOES_REAIS_PCMA_2018_Q11_Q20.map((q) => ({
+      ...q,
+      textoBaseId: 'txt-real-pcma2018-cg11-20',
+      blocoId: 'bloco-real-pcma2018-cg11-20',
+    })),
+  },
   {
     id: 'caderno-real-pcma2018-investigador-q1-q10',
     concursoId: 'pcma-investigador',
