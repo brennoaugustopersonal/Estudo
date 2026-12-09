@@ -40,6 +40,24 @@ function rotuloQuestaoCaderno(
   return `${substantivo} ${indice + 1} de ${total}`;
 }
 
+function normalizarTextoComparacao(texto: string) {
+  return texto.replace(/\s+/g, ' ').trim().toLowerCase();
+}
+
+function comandoCurtoQuestao(
+  questao: CadernoCompletoOficial['questoes'][number],
+  textoVinculado?: CadernoCompletoOficial['textosBase'][number]
+) {
+  const comando = questao.textoBase?.trim();
+  if (!comando || comando.length > 1000) return null;
+  const comandoNormalizado = normalizarTextoComparacao(comando);
+  const jaEstaNoTextoBase = textoVinculado?.paragrafos.some((paragrafo) => {
+    const textoNormalizado = normalizarTextoComparacao(paragrafo);
+    return textoNormalizado.includes(comandoNormalizado) || comandoNormalizado.includes(textoNormalizado);
+  });
+  return jaEstaNoTextoBase ? null : comando;
+}
+
 export const CadernoLongoPlayer: React.FC<CadernoLongoPlayerProps> = ({ cadernoInicialId }) => {
   const { concursoAtivo, registrarTentativa, registrarSimuladoConcluido } = useApp();
 
@@ -373,6 +391,8 @@ export const CadernoLongoPlayer: React.FC<CadernoLongoPlayerProps> = ({ cadernoI
           {cadernoAtivo.questoes.map((q, idx) => {
             const resp = respostas[q.id];
             const acertou = resp && resp.toUpperCase() === q.gabaritoOficial.toUpperCase();
+            const textoRevisao = cadernoAtivo.textosBase.find((t) => t.id === q.textoBaseId) || cadernoAtivo.textosBase[0];
+            const comandoRevisao = comandoCurtoQuestao(q, textoRevisao);
             return (
               <div key={q.id} className="bg-white border border-slate-200 rounded-xl p-5 space-y-2.5 text-xs">
                 <div className="flex flex-wrap items-center justify-between gap-2">
@@ -397,6 +417,11 @@ export const CadernoLongoPlayer: React.FC<CadernoLongoPlayerProps> = ({ cadernoI
                     )}
                   </span>
                 </div>
+                {comandoRevisao && (
+                  <div className="rounded-lg border border-slate-200 bg-slate-50 p-3 text-slate-700 whitespace-pre-line leading-relaxed">
+                    {comandoRevisao}
+                  </div>
+                )}
                 <p className="text-slate-800 whitespace-pre-line leading-relaxed">{q.enunciado}</p>
                 <QuestionExplanation questao={q} compact mostrarAcoes={false} />
               </div>
@@ -412,6 +437,7 @@ export const CadernoLongoPlayer: React.FC<CadernoLongoPlayerProps> = ({ cadernoI
   const textoVinculado =
     cadernoAtivo.textosBase.find((t) => t.id === questao.textoBaseId) || cadernoAtivo.textosBase[0];
   const blocoVinculado = cadernoAtivo.blocos.find((b) => b.id === questao.blocoId);
+  const comandoQuestao = comandoCurtoQuestao(questao, textoVinculado);
 
   const min = Math.floor(tempoRestanteSeg / 60);
   const seg = tempoRestanteSeg % 60;
@@ -569,6 +595,12 @@ export const CadernoLongoPlayer: React.FC<CadernoLongoPlayerProps> = ({ cadernoI
                 <span>{marcadasRevisao.includes(questao.id) ? 'Marcada' : 'Revisar'}</span>
               </button>
             </div>
+
+            {comandoQuestao && (
+              <div className="rounded-lg border border-slate-200 bg-slate-50 p-3.5 font-serif text-[15px] leading-relaxed text-slate-800 whitespace-pre-line">
+                {comandoQuestao}
+              </div>
+            )}
 
             <div className="font-serif text-[15px] leading-relaxed text-slate-900 whitespace-pre-line">
               {questao.enunciado}

@@ -5,6 +5,7 @@ import {
   QUESTOES_REAIS_PCMA_2018,
   QUESTOES_REAIS_PCMA_2018_ESPECIFICAS,
   QUESTOES_REAIS_PRF_2018,
+  QUESTOES_REAIS_PF_2021,
   QUESTOES_REAIS_PCMA_DELEGADO_2026,
   QUESTOES_REAIS_PF_2025_BLOCO1,
   QUESTOES_REAIS_PMMA_2026_CG,
@@ -2082,6 +2083,47 @@ const CADERNOS_COMPLETOS_RAW: CadernoCompletoRaw[] = [
       ...q,
       textoBaseId: 'txt-real-prf2018-adm-const',
       blocoId: 'bloco-real-prf2018-adm-const',
+    })),
+  },
+  {
+    id: 'caderno-real-pf2021-i25-i36',
+    concursoId: 'pf-agente',
+    titulo: 'Simulado Real PF 2021 Agente — itens oficiais 25 a 36',
+    subtitulo: 'Recorte oficial verificado Cebraspe da prova de Agente de Polícia Federal: administrativo, constitucional, penal, processual penal e legislação especial. Não é a prova completa; item 28 foi excluído por anulação.',
+    banca: 'CEBRASPE / CESPE',
+    anoReferencia: 2021,
+    formato: 'CERTO_ERRADO',
+    duracaoMinutos: 22,
+    fatorPenalidade: 1,
+    notaCortePercentual: 50,
+    textosBase: [
+      {
+        id: 'txt-real-pf2021-administrativo-penal',
+        titulo: 'Recorte oficial PF 2021 — administrativo, penal e legislação especial',
+        referencia: 'Caderno oficial Cebraspe PF Edital nº 1 DGP/PF de 15/01/2021, aplicação 2021 · cargo 2 Agente · itens 25 a 36, após exclusão do item 28 anulado',
+        categoria: 'LEGISLACAO_ESPECIAL',
+        paragrafos: [
+          'Os itens deste recorte foram transcritos do caderno oficial Cebraspe da prova de Agente de Polícia Federal e conferidos contra o gabarito oficial definitivo publicado pela banca.',
+          'Este não é o caderno completo: compõe um recorte selecionado de Direito Administrativo, Constitucional, Penal, Processual Penal e Legislação Especial. O item 28 consta como anulado no gabarito definitivo e não entra no recorte.',
+        ],
+      },
+    ],
+    blocos: [
+      {
+        id: 'bloco-real-pf2021-administrativo-penal',
+        nome: 'Itens 25–36 — Administrativo, Constitucional, Penal e Legislação Especial',
+        descricao: 'PAD, poder disciplinar, controle administrativo, extradição, cadeia de custódia, descaminho, flagrante preparado, tráfico transnacional, expulsão e crimes ambientais.',
+        notaMinimaBloco: 6,
+        questoesIds: [
+          'real-pf2021-i25', 'real-pf2021-i26', 'real-pf2021-i27', 'real-pf2021-i29', 'real-pf2021-i30',
+          'real-pf2021-i31', 'real-pf2021-i32', 'real-pf2021-i33', 'real-pf2021-i34', 'real-pf2021-i35', 'real-pf2021-i36',
+        ],
+      },
+    ],
+    questoes: QUESTOES_REAIS_PF_2021.map((q) => ({
+      ...q,
+      textoBaseId: 'txt-real-pf2021-administrativo-penal',
+      blocoId: 'bloco-real-pf2021-administrativo-penal',
     })),
   },
 ];
