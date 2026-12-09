@@ -15,6 +15,7 @@ import {
   QUESTOES_REAIS_FGV_PCMA_2012_FINAL,
   QUESTOES_REAIS_PCMA_2018,
   QUESTOES_REAIS_PCMA_2018_Q11_Q20,
+  QUESTOES_REAIS_PCMA_2018_ESP_Q21_Q34,
   QUESTOES_REAIS_PCMA_2018_ESPECIFICAS,
   QUESTOES_REAIS_PRF_2018,
   QUESTOES_REAIS_PRF_2018_I101_I110,
@@ -2088,6 +2089,47 @@ const CADERNOS_COMPLETOS_RAW: CadernoCompletoRaw[] = [
           : q.numeroOriginal <= 28
             ? 'bloco-real-pf2025-penal-processual'
             : 'bloco-real-pf2025-direitos-humanos',
+    })),
+  },
+  {
+    id: 'caderno-real-pcma2018-especificas-q21-q34',
+    concursoId: 'pcma-investigador',
+    titulo: 'Simulado Real PCMA 2018 — Específicos, questões oficiais 21 a 34',
+    subtitulo: 'Recorte oficial múltipla escolha do caderno Cebraspe PCMA 2018: Administrativo, Estatuto/RJU e Constitucional. Complementa as questões 35 a 44; não é a prova completa.',
+    banca: 'CEBRASPE / CESPE',
+    anoReferencia: 2018,
+    formato: 'MULTIPLA_ESCOLHA',
+    duracaoMinutos: 42,
+    fatorPenalidade: 0,
+    notaCortePercentual: 50,
+    textosBase: [
+      {
+        id: 'txt-real-pcma2018-esp21-34',
+        titulo: 'Comandos oficiais — Conhecimentos Específicos PCMA 2018',
+        referencia: 'Caderno oficial 373_SSPMA_APC_002_01 — questões 21 a 34',
+        categoria: 'LEGISLACAO_ESPECIAL',
+        paragrafos: [
+          'As questões 21 a 26 trataram de atos administrativos, improbidade e poder de polícia.',
+          'As questões 27 a 29 trataram da Polícia Civil do Maranhão e do Regime Jurídico Único dos servidores estaduais.',
+          'As questões 30 a 34 trataram de direitos sociais, princípios fundamentais, improbidade e organização político-administrativa na Constituição Federal.',
+        ],
+      },
+    ],
+    blocos: [
+      {
+        id: 'bloco-real-pcma2018-esp21-34',
+        nome: 'Questões 21–34 — Administrativo, Estatuto e Constitucional',
+        descricao: 'Atos administrativos, improbidade, poder de polícia, PCMA/RJU-MA e princípios constitucionais.',
+        notaMinimaBloco: 7,
+        questoesIds: [
+          'real-pcma2018esp-q21', 'real-pcma2018esp-q22', 'real-pcma2018esp-q23', 'real-pcma2018esp-q24', 'real-pcma2018esp-q25', 'real-pcma2018esp-q26', 'real-pcma2018esp-q27', 'real-pcma2018esp-q28', 'real-pcma2018esp-q29', 'real-pcma2018esp-q30', 'real-pcma2018esp-q31', 'real-pcma2018esp-q32', 'real-pcma2018esp-q33', 'real-pcma2018esp-q34',
+        ],
+      },
+    ],
+    questoes: QUESTOES_REAIS_PCMA_2018_ESP_Q21_Q34.map((q) => ({
+      ...q,
+      textoBaseId: 'txt-real-pcma2018-esp21-34',
+      blocoId: 'bloco-real-pcma2018-esp21-34',
     })),
   },
   {
