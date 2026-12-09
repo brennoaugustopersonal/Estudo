@@ -131,6 +131,19 @@ interface AppContextType {
     confianca: 'BAIXA' | 'MEDIA' | 'ALTA',
     tipoErro?: TentativaRegistro['tipoErro']
   ) => void;
+  registrarTentativasLote: (
+    entradas: {
+      questao: Questao;
+      respostaUsuario: string;
+      tempoSegundos: number;
+      confianca: 'BAIXA' | 'MEDIA' | 'ALTA';
+      tipoErro?: TentativaRegistro['tipoErro'];
+    }[]
+  ) => void;
+  atualizarTipoErroTentativa: (
+    questaoId: string,
+    tipoErro: NonNullable<TentativaRegistro['tipoErro']>
+  ) => void;
   itensRevisao: ItemRevisaoEspacada[];
   estatisticas: EstatisticasUsuario;
   topicosEstudados: Record<string, 'LIDO' | 'PRATICADO' | 'REVISADO' | 'DOMINADO'>;
@@ -660,109 +673,136 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     }
   };
 
-  const registrarTentativa = (
-    questao: Questao,
-    respostaUsuario: string,
-    tempoSegundos: number,
-    confianca: 'BAIXA' | 'MEDIA' | 'ALTA',
-    tipoErro?: TentativaRegistro['tipoErro']
+  const registrarTentativasLote = (
+    entradas: {
+      questao: Questao;
+      respostaUsuario: string;
+      tempoSegundos: number;
+      confianca: 'BAIXA' | 'MEDIA' | 'ALTA';
+      tipoErro?: TentativaRegistro['tipoErro'];
+    }[]
   ) => {
-    const acertou = questao.gabaritoOficial.toUpperCase() === respostaUsuario.toUpperCase();
+    if (!entradas.length) return;
 
-    const novaTentativa: TentativaRegistro = {
-      id: `tentativa-${Date.now()}-${Math.random().toString(36).substring(2, 7)}`,
-      questaoId: questao.id,
-      respostaUsuario,
-      acertou,
-      tempoSegundos,
-      confianca,
-      tipoErro: acertou ? (tipoErro === 'CHUTE' ? 'CHUTE' : undefined) : tipoErro || 'FALTA_CONHECIMENTO',
-      dataTentativa: new Date().toISOString(),
-    };
-
-    const novasTentativas = [novaTentativa, ...tentativas];
-    setTentativas((prev) => [novaTentativa, ...prev]);
-
-    // XP pela questão
-    let pontosXP = 5;
-    if (acertou) {
-      pontosXP = confianca === 'ALTA' ? 30 : confianca === 'MEDIA' ? 20 : 15;
-    }
-    const xpGanhoQuestoes = pontosXP;
-    adicionarXP(
-      xpGanhoQuestoes,
-      acertou
-        ? `Acerto em Questão ${questao.tipo} (${questao.banca})`
-        : `Resolução de Questão (${questao.banca})`,
-      'QUESTAO'
-    );
-
-    // Bônus se atingiu a meta diária de questões hoje
-    const hojeStrQuestoes = new Date().toISOString().split('T')[0];
-    const questoesHojeAntes = tentativas.filter(t => t.dataTentativa.startsWith(hojeStrQuestoes)).length;
-    if (questoesHojeAntes + 1 === metasEstudo.metaQuestoesDiaria) {
-      adicionarXP(50, `🎯 Meta Diária Concluída: ${metasEstudo.metaQuestoesDiaria} questões resolvidas hoje!`, 'QUESTAO');
-    }
-
-    // Atualiza status do tópico
-    setTopicosEstudados((prev) => {
-      const statusAtual = prev[questao.topicoId];
-      if (acertou && confianca === 'ALTA') {
-        return { ...prev, [questao.topicoId]: 'DOMINADO' };
-      }
-      if (statusAtual !== 'DOMINADO') {
-        return { ...prev, [questao.topicoId]: 'PRATICADO' };
-      }
-      return prev;
-    });
-
-    // Atualiza repetição espaçada SM-2
-    setItensRevisao((prev) => {
-      const index = prev.findIndex((i) => i.questaoId === questao.id);
-      const itemExistente = index >= 0 ? prev[index] : null;
-
-      const proxima = calcularProximaRevisao({
-        intervaloAtualDias: itemExistente?.intervaloDias || 1,
-        fatorFacilidade: itemExistente?.fatorFacilidade || 2.5,
-        repeticoesConsecutivas: itemExistente?.repeticoes || 0,
+    const agoraIso = new Date().toISOString();
+    const hojeStrQuestoes = agoraIso.split('T')[0];
+    const criadas: TentativaRegistro[] = entradas.map((entrada, index) => {
+      const acertou =
+        entrada.questao.gabaritoOficial.toUpperCase() === entrada.respostaUsuario.toUpperCase();
+      const tipoErroEfetivo =
+        entrada.tipoErro || (entrada.confianca === 'BAIXA' ? 'CHUTE' : undefined);
+      return {
+        id: `tentativa-${Date.now()}-${index}-${Math.random().toString(36).substring(2, 7)}`,
+        questaoId: entrada.questao.id,
+        respostaUsuario: entrada.respostaUsuario,
         acertou,
-        confianca,
-        tipoErro: novaTentativa.tipoErro,
-      });
-
-      const novoItem: ItemRevisaoEspacada = {
-        questaoId: questao.id,
-        topicoId: questao.topicoId,
-        disciplinaId: questao.disciplinaId,
-        intervaloDias: proxima.novoIntervaloDias,
-        fatorFacilidade: proxima.novoFatorFacilidade,
-        repeticoes: proxima.novasRepeticoes,
-        proximaRevisaoData: proxima.proximaDataIso,
-        ultimaRevisaoData: new Date().toISOString().split('T')[0],
-        historicoAcertos: itemExistente ? [...itemExistente.historicoAcertos, acertou] : [acertou],
+        tempoSegundos: entrada.tempoSegundos,
+        confianca: entrada.confianca,
+        tipoErro: acertou
+          ? tipoErroEfetivo === 'CHUTE'
+            ? 'CHUTE'
+            : undefined
+          : tipoErroEfetivo || 'FALTA_CONHECIMENTO',
+        dataTentativa: agoraIso,
       };
-
-      if (index >= 0) {
-        const atualizada = [...prev];
-        atualizada[index] = novoItem;
-        return atualizada;
-      } else {
-        return [...prev, novoItem];
-      }
     });
 
-    // Verificação de Medalhas pós-tentativa
+    const novasTentativasConsolidadas = [...criadas].reverse().concat(tentativas);
+    setTentativas((prev) => [...criadas].reverse().concat(prev));
+
+    entradas.forEach((entrada, index) => {
+      const tentativa = criadas[index];
+      let pontosXP = 5;
+      if (tentativa.acertou) {
+        pontosXP = entrada.confianca === 'ALTA' ? 30 : entrada.confianca === 'MEDIA' ? 20 : 15;
+      }
+      adicionarXP(
+        pontosXP,
+        tentativa.acertou
+          ? `Acerto em Questão ${entrada.questao.tipo} (${entrada.questao.banca})`
+          : `Resolução de Questão (${entrada.questao.banca})`,
+        'QUESTAO'
+      );
+    });
+
+    // O bônus diário é calculado uma única vez por lote, evitando perda/duplicidade no fim do simulado.
+    const questoesHojeAntes = tentativas.filter((t) => t.dataTentativa.startsWith(hojeStrQuestoes)).length;
+    const questoesHojeDepois = questoesHojeAntes + criadas.length;
+    if (
+      questoesHojeAntes < metasEstudo.metaQuestoesDiaria &&
+      questoesHojeDepois >= metasEstudo.metaQuestoesDiaria
+    ) {
+      adicionarXP(
+        50,
+        `🎯 Meta Diária Concluída: ${metasEstudo.metaQuestoesDiaria} questões resolvidas hoje!`,
+        'QUESTAO'
+      );
+    }
+
+    // Atualiza status dos tópicos em uma única transação de estado.
+    setTopicosEstudados((prev) => {
+      const atualizado = { ...prev };
+      entradas.forEach((entrada, index) => {
+        const tentativa = criadas[index];
+        const statusAtual = atualizado[entrada.questao.topicoId];
+        if (tentativa.acertou && entrada.confianca === 'ALTA') {
+          atualizado[entrada.questao.topicoId] = 'DOMINADO';
+        } else if (statusAtual !== 'DOMINADO') {
+          atualizado[entrada.questao.topicoId] = 'PRATICADO';
+        }
+      });
+      return atualizado;
+    });
+
+    // Atualiza repetição espaçada SM-2 em lote; questões repetidas dentro do simulado são processadas sequencialmente.
+    setItensRevisao((prev) => {
+      const mapa = new Map(prev.map((item) => [item.questaoId, item]));
+      entradas.forEach((entrada, index) => {
+        const tentativa = criadas[index];
+        const itemExistente = mapa.get(entrada.questao.id) || null;
+        const proxima = calcularProximaRevisao({
+          intervaloAtualDias: itemExistente?.intervaloDias || 1,
+          fatorFacilidade: itemExistente?.fatorFacilidade || 2.5,
+          repeticoesConsecutivas: itemExistente?.repeticoes || 0,
+          acertou: tentativa.acertou,
+          confianca: entrada.confianca,
+          tipoErro: tentativa.tipoErro,
+        });
+
+        mapa.set(entrada.questao.id, {
+          questaoId: entrada.questao.id,
+          topicoId: entrada.questao.topicoId,
+          disciplinaId: entrada.questao.disciplinaId,
+          intervaloDias: proxima.novoIntervaloDias,
+          fatorFacilidade: proxima.novoFatorFacilidade,
+          repeticoes: proxima.novasRepeticoes,
+          proximaRevisaoData: proxima.proximaDataIso,
+          ultimaRevisaoData: agoraIso.split('T')[0],
+          historicoAcertos: itemExistente
+            ? [...itemExistente.historicoAcertos, tentativa.acertou]
+            : [tentativa.acertou],
+        });
+      });
+      return Array.from(mapa.values());
+    });
+
+    // Verificação de medalhas usa o lote consolidado, não o snapshot parcial de cada questão.
     const { prontidaoPercentual, simuladosAprovados } = calcularIndiceProntidaoReal(
-      novasTentativas,
+      novasTentativasConsolidadas,
       historicoXP,
       topicosEstudados
     );
 
+    const revisoesEstimadas = new Set([
+      ...itensRevisao.map((item) => item.questaoId),
+      ...entradas.map((entrada) => entrada.questao.id),
+    ]).size;
+
     const check = verificarMedalhas({
-      tentativas: novasTentativas,
+      tentativas: novasTentativasConsolidadas,
       licoesConcluidas,
       simuladosAprovados,
-      revisoesRealizadas: itensRevisao.length + 1,
+      revisoesRealizadas: revisoesEstimadas,
       prontidaoPercentual,
       medalhasAtuais: medalhas,
     });
@@ -772,6 +812,50 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       setXpTotal((prev) => prev + check.xpGanhoTotal);
       setHistoricoXP((prev) => [...check.historicoNovos, ...prev]);
       setNotificacaoMedalhaRecente(check.novasMedalhasDesbloqueadas[0]);
+    }
+  };
+
+  const registrarTentativa = (
+    questao: Questao,
+    respostaUsuario: string,
+    tempoSegundos: number,
+    confianca: 'BAIXA' | 'MEDIA' | 'ALTA',
+    tipoErro?: TentativaRegistro['tipoErro']
+  ) => {
+    registrarTentativasLote([{ questao, respostaUsuario, tempoSegundos, confianca, tipoErro }]);
+  };
+
+  const atualizarTipoErroTentativa = (
+    questaoId: string,
+    tipoErro: NonNullable<TentativaRegistro['tipoErro']>
+  ) => {
+    setTentativas((prev) => {
+      const index = prev.findIndex((t) => t.questaoId === questaoId);
+      if (index < 0) return prev;
+      const atualizado = [...prev];
+      atualizado[index] = { ...atualizado[index], tipoErro };
+      return atualizado;
+    });
+
+    // Invariante pedagógica: acerto admitido como chute nunca consolida domínio.
+    if (tipoErro === 'CHUTE') {
+      const tentativa = tentativas.find((t) => t.questaoId === questaoId);
+      if (tentativa?.acertou) {
+        const amanha = new Date();
+        amanha.setDate(amanha.getDate() + 1);
+        setItensRevisao((prev) =>
+          prev.map((item) =>
+            item.questaoId === questaoId
+              ? {
+                  ...item,
+                  intervaloDias: 1,
+                  repeticoes: 0,
+                  proximaRevisaoData: amanha.toISOString().split('T')[0],
+                }
+              : item
+          )
+        );
+      }
     }
   };
 
@@ -1184,6 +1268,8 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         setAbaAtiva,
         tentativas,
         registrarTentativa,
+        registrarTentativasLote,
+        atualizarTipoErroTentativa,
         itensRevisao,
         estatisticas,
         topicosEstudados,

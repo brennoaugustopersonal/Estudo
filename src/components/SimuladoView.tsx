@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useMemo, useCallback } from 'react';
+import React, { useState, useEffect, useMemo, useCallback, useRef } from 'react';
 import { useApp } from '../context/AppContext';
 import {
   calcularResultadoSimulado,
@@ -43,7 +43,10 @@ interface SimuladoSessionData {
   tituloSimulado: string;
   tempoRestanteSegundos: number;
   tempoTotalSegundos: number;
-  questoes: Questao[];
+  questaoIds?: string[];
+  questoesExtras?: Questao[];
+  /** Formato legado v3, mantido apenas para migração de sessões antigas. */
+  questoes?: Questao[];
   indiceAtual: number;
   respostas: Record<string, string>;
   alternativasRiscadas: Record<string, string[]>;
@@ -61,7 +64,8 @@ export const SimuladoView: React.FC = () => {
   const {
     concursoAtivo,
     todasQuestoes,
-    registrarTentativa,
+    bancoQuestoesCarregando,
+    registrarTentativasLote,
     registrarSimuladoConcluido,
     simuladoPreset,
     setSimuladoPreset,
@@ -109,6 +113,9 @@ export const SimuladoView: React.FC = () => {
   const [resultado, setResultado] = useState<ResultadoSimuladoCalculado | null>(null);
   const [tempoGastoSegundos, setTempoGastoSegundos] = useState(0);
   const [filtroGabarito, setFiltroGabarito] = useState<'TODAS' | 'ERRADAS' | 'ACERTOS' | 'BRANCO'>('TODAS');
+  const finalizacaoRegistradaRef = useRef(false);
+  const sessaoRestauradaRef = useRef(false);
+  const ultimaGravacaoSessaoRef = useRef(0);
 
   // Opções dinâmicas extraídas do banco completo (oficiais + recortes salvos)
   const opcoesBancas = useMemo(
@@ -211,6 +218,7 @@ export const SimuladoView: React.FC = () => {
       setRespostas({});
       setAlternativasRiscadas({});
       setMarcadasRevisao([]);
+      finalizacaoRegistradaRef.current = false;
       setFinalizado(false);
       setResultado(null);
       setEmPausa(false);
@@ -261,42 +269,73 @@ export const SimuladoView: React.FC = () => {
     setSimuladoPreset(null);
   }, [simuladoPreset, setSimuladoPreset, iniciarSessaoComQuestoes]);
 
-  // Recupera sessão em andamento recente (somente se não houver preset pendente)
+  // Recupera sessão em andamento recente depois que o banco sob demanda estiver disponível.
   useEffect(() => {
-    if (simuladoPreset) return;
+    if (
+      simuladoPreset ||
+      sessaoRestauradaRef.current ||
+      simuladoIniciado ||
+      finalizado ||
+      bancoQuestoesCarregando
+    ) {
+      return;
+    }
+
+    sessaoRestauradaRef.current = true;
     try {
       const sessaoSalva = localStorage.getItem(SESSION_STORAGE_KEY);
-      if (sessaoSalva) {
-        const dados: SimuladoSessionData = JSON.parse(sessaoSalva);
-        const ehRecente = Date.now() - dados.timestamp < 6 * 3600 * 1000;
-        if (ehRecente && dados.iniciado && Array.isArray(dados.questoes) && dados.questoes.length > 0) {
-          setTituloSimuladoAtivo(dados.tituloSimulado || 'Simulado Oficial');
-          setQuestoesEmExecucao(dados.questoes);
-          setTempoRestanteSegundos(dados.tempoRestanteSegundos);
-          setTempoTotalSegundos(dados.tempoTotalSegundos);
-          setIndiceAtual(Math.min(dados.indiceAtual, dados.questoes.length - 1));
-          setRespostas(dados.respostas || {});
-          setAlternativasRiscadas(dados.alternativasRiscadas || {});
-          setMarcadasRevisao(dados.marcadasRevisao || []);
-          setModoCorrecao(dados.modoCorrecao || 'AO_FINAL');
-          setFatorPenalidadeCustom(dados.fatorPenalidade ?? 0);
-          setEmPausa(!!dados.emPausa);
-          setSimuladoIniciado(true);
-        }
+      if (!sessaoSalva) return;
+      const dados: SimuladoSessionData = JSON.parse(sessaoSalva);
+      const ehRecente = Date.now() - dados.timestamp < 6 * 3600 * 1000;
+      if (!ehRecente || !dados.iniciado) return;
+
+      const mapaBanco = new Map(todasQuestoes.map((q) => [q.id, q]));
+      const extras = Array.isArray(dados.questoesExtras) ? dados.questoesExtras : [];
+      const mapaExtras = new Map(extras.map((q) => [q.id, q]));
+      const ids = Array.isArray(dados.questaoIds)
+        ? dados.questaoIds
+        : Array.isArray(dados.questoes)
+        ? dados.questoes.map((q) => q.id)
+        : [];
+      const legadoPorId = new Map((dados.questoes || []).map((q) => [q.id, q]));
+      const questoesRestauradas = ids
+        .map((id) => mapaBanco.get(id) || mapaExtras.get(id) || legadoPorId.get(id))
+        .filter((q): q is Questao => Boolean(q));
+
+      if (questoesRestauradas.length > 0) {
+        finalizacaoRegistradaRef.current = false;
+        setTituloSimuladoAtivo(dados.tituloSimulado || 'Simulado Oficial');
+        setQuestoesEmExecucao(questoesRestauradas);
+        setTempoRestanteSegundos(Math.max(0, Number(dados.tempoRestanteSegundos) || 0));
+        setTempoTotalSegundos(Math.max(1, Number(dados.tempoTotalSegundos) || 1));
+        setIndiceAtual(Math.min(Number(dados.indiceAtual) || 0, questoesRestauradas.length - 1));
+        setRespostas(dados.respostas || {});
+        setAlternativasRiscadas(dados.alternativasRiscadas || {});
+        setMarcadasRevisao(Array.isArray(dados.marcadasRevisao) ? dados.marcadasRevisao : []);
+        setModoCorrecao(dados.modoCorrecao || 'AO_FINAL');
+        setFatorPenalidadeCustom(dados.fatorPenalidade ?? 0);
+        setEmPausa(!!dados.emPausa);
+        setSimuladoIniciado(true);
       }
     } catch (e) {
       console.warn('Erro ao restaurar sessão de simulado:', e);
     }
-  }, []);
+  }, [simuladoPreset, bancoQuestoesCarregando, todasQuestoes, simuladoIniciado, finalizado]);
 
   // Persistência contínua durante a prova
   useEffect(() => {
     if (simuladoIniciado && !finalizado && questoesEmExecucao.length > 0) {
+      const agora = Date.now();
+      if (agora - ultimaGravacaoSessaoRef.current < 5000) return;
+      ultimaGravacaoSessaoRef.current = agora;
+      const idsConhecidos = new Set(todasQuestoes.map((q) => q.id));
+      const questoesExtras = questoesEmExecucao.filter((q) => !idsConhecidos.has(q.id));
       const sessao: SimuladoSessionData = {
         tituloSimulado: tituloSimuladoAtivo,
         tempoRestanteSegundos,
         tempoTotalSegundos,
-        questoes: questoesEmExecucao,
+        questaoIds: questoesEmExecucao.map((q) => q.id),
+        questoesExtras,
         indiceAtual,
         respostas,
         alternativasRiscadas,
@@ -305,7 +344,7 @@ export const SimuladoView: React.FC = () => {
         fatorPenalidade: fatorPenalidadeCustom,
         emPausa,
         iniciado: true,
-        timestamp: Date.now(),
+        timestamp: agora,
       };
       try {
         localStorage.setItem(SESSION_STORAGE_KEY, JSON.stringify(sessao));
@@ -320,6 +359,7 @@ export const SimuladoView: React.FC = () => {
     tempoRestanteSegundos,
     tempoTotalSegundos,
     questoesEmExecucao,
+    todasQuestoes,
     indiceAtual,
     respostas,
     alternativasRiscadas,
@@ -330,6 +370,8 @@ export const SimuladoView: React.FC = () => {
   ]);
 
   const handleFinalizarSimuladoDirect = useCallback(() => {
+    if (finalizacaoRegistradaRef.current) return;
+    finalizacaoRegistradaRef.current = true;
     setModalConfirmacaoAberto(false);
     setFinalizado(true);
     setSimuladoIniciado(false);
@@ -358,17 +400,17 @@ export const SimuladoView: React.FC = () => {
 
     setResultado(res);
 
-    questoesEmExecucao.forEach((q) => {
-      const resp = respostas[q.id];
-      if (resp) {
-        registrarTentativa(
-          q,
-          resp,
-          Math.max(1, Math.round(gasto / Math.max(1, questoesEmExecucao.length))),
-          'MEDIA'
-        );
-      }
-    });
+    const tempoMedioPorQuestao = Math.max(1, Math.round(gasto / Math.max(1, questoesEmExecucao.length)));
+    registrarTentativasLote(
+      questoesEmExecucao
+        .filter((q) => Boolean(respostas[q.id]))
+        .map((q) => ({
+          questao: q,
+          respostaUsuario: respostas[q.id],
+          tempoSegundos: tempoMedioPorQuestao,
+          confianca: 'MEDIA' as const,
+        }))
+    );
 
     registrarSimuladoConcluido({
       aprovado: res.aprovado,
@@ -381,7 +423,7 @@ export const SimuladoView: React.FC = () => {
     questoesEmExecucao,
     respostas,
     fatorPenalidadeCustom,
-    registrarTentativa,
+    registrarTentativasLote,
     registrarSimuladoConcluido,
     tituloSimuladoAtivo,
     concursoAtivo.sigla,
@@ -392,18 +434,17 @@ export const SimuladoView: React.FC = () => {
     if (!simuladoIniciado || finalizado || emPausa) return;
 
     const interval = setInterval(() => {
-      setTempoRestanteSegundos((prev) => {
-        if (prev <= 1) {
-          clearInterval(interval);
-          handleFinalizarSimuladoDirect();
-          return 0;
-        }
-        return prev - 1;
-      });
+      setTempoRestanteSegundos((prev) => Math.max(0, prev - 1));
     }, 1000);
 
     return () => clearInterval(interval);
-  }, [simuladoIniciado, finalizado, emPausa, handleFinalizarSimuladoDirect]);
+  }, [simuladoIniciado, finalizado, emPausa]);
+
+  useEffect(() => {
+    if (simuladoIniciado && !finalizado && !emPausa && tempoRestanteSegundos === 0) {
+      handleFinalizarSimuladoDirect();
+    }
+  }, [simuladoIniciado, finalizado, emPausa, tempoRestanteSegundos, handleFinalizarSimuladoDirect]);
 
   // Atalhos de teclado na Sala de Prova (← e →)
   useEffect(() => {
@@ -499,6 +540,14 @@ export const SimuladoView: React.FC = () => {
   const totalRespondidas = Object.keys(respostas).length;
   const totalEmBranco = totalQuestoes - totalRespondidas;
   const totalMarcadas = marcadasRevisao.length;
+
+  if (bancoQuestoesCarregando && todasQuestoes.length === 0 && !simuladoIniciado) {
+    return (
+      <div className="bg-white border border-slate-200 rounded-xl p-8 text-center text-sm text-slate-600">
+        Carregando banco de provas sob demanda...
+      </div>
+    );
+  }
 
   return (
     <div className="space-y-6">

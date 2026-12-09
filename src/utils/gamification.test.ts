@@ -64,3 +64,44 @@ test('gamification: conclusão da lição de crase desbloqueia Mestre da Crase',
   assert.equal(mestreCrase?.progressoAtual, 1);
   assert.equal(resultado.xpGanhoTotal, 150);
 });
+
+test('regressão: outra lição qualquer não desbloqueia Mestre da Crase', () => {
+  const resultado = verificarMedalhas({
+    tentativas: [],
+    licoesConcluidas: ['outra-licao'],
+    simuladosAprovados: 0,
+    revisoesRealizadas: 0,
+    prontidaoPercentual: 10,
+    medalhasAtuais: MEDALHAS_PADRAO,
+  });
+
+  const mestreCrase = resultado.medalhasAtualizadas.find((m) => m.id === 'badge-mestre-crase');
+  assert.equal(mestreCrase?.desbloqueada, false);
+  assert.equal(mestreCrase?.progressoAtual, 0);
+});
+
+test('regressão: erro consciente não conta como chute, mas baixa confiança não entra na medalha Estrategista', () => {
+  const tentativas: TentativaRegistro[] = Array.from({ length: 10 }, (_, i) => ({
+    id: 't-sem-chute-' + i,
+    questaoId: 'q-' + i,
+    respostaUsuario: 'A',
+    acertou: i % 2 === 0,
+    tempoSegundos: 40,
+    confianca: i === 0 ? 'BAIXA' : 'MEDIA',
+    tipoErro: i % 2 === 0 ? undefined : 'FALTA_CONHECIMENTO',
+    dataTentativa: new Date().toISOString(),
+  }));
+
+  const resultado = verificarMedalhas({
+    tentativas,
+    licoesConcluidas: [],
+    simuladosAprovados: 0,
+    revisoesRealizadas: 0,
+    prontidaoPercentual: 10,
+    medalhasAtuais: MEDALHAS_PADRAO,
+  });
+
+  const estrategista = resultado.medalhasAtualizadas.find((m) => m.id === 'badge-sem-chute');
+  assert.equal(estrategista?.progressoAtual, 9);
+  assert.equal(estrategista?.desbloqueada, false);
+});

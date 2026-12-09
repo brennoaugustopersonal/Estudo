@@ -177,8 +177,9 @@ export function verificarMedalhas(
   // Cálculos de progresso do candidato
   const totalQuestoesResolvidas = tentativas.length;
   const acertosAltaConfianca = tentativas.filter((t) => t.acertou && t.confianca === 'ALTA').length;
-  const licoesQtd = licoesConcluidas.length;
-  const questoesSemChute = tentativas.filter((t) => t.tipoErro !== 'CHUTE').length;
+  const questoesSemChute = tentativas.filter(
+    (t) => t.tipoErro !== 'CHUTE' && t.confianca !== 'BAIXA'
+  ).length;
 
   // Questões específicas de imperatriz / segurança
   const acertosImperatrizOuGuarda = tentativas.filter(
@@ -200,7 +201,7 @@ export function verificarMedalhas(
         progresso = acertosAltaConfianca;
         break;
       case 'badge-mestre-crase':
-        progresso = licoesConcluidas.includes('aula-crase-23-subtopicos') ? 1 : licoesQtd;
+        progresso = licoesConcluidas.includes('aula-crase-23-subtopicos') ? 1 : 0;
         break;
       case 'badge-sentinela-imperatriz':
         progresso = acertosImperatrizOuGuarda;

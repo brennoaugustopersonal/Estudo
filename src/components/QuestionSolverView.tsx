@@ -21,6 +21,7 @@ export const QuestionSolverView: React.FC = () => {
   const {
     concursoAtivoId,
     registrarTentativa,
+    atualizarTipoErroTentativa,
     questoesFavoritas,
     alternarFavorito,
     questaoFocadaId,
@@ -28,6 +29,7 @@ export const QuestionSolverView: React.FC = () => {
     questoesPreset,
     setQuestoesPreset,
     todasQuestoes,
+    bancoQuestoesCarregando,
   } = useApp();
 
   // Filtros
@@ -157,6 +159,14 @@ export const QuestionSolverView: React.FC = () => {
     setRespondida(false);
     setTipoErro(undefined);
   }, [indiceSeguro, filtroConcurso, filtroBanca, filtroTipo, filtroDisciplina, termoBusca, sementeEmbaralhar]);
+
+  if (bancoQuestoesCarregando && todasQuestoes.length === 0) {
+    return (
+      <div className="bg-white border border-slate-200 rounded-xl p-8 text-center text-sm text-slate-600">
+        Carregando banco local de questões sob demanda...
+      </div>
+    );
+  }
 
   if (!questaoAtual) {
     return (
@@ -504,7 +514,11 @@ export const QuestionSolverView: React.FC = () => {
                   <span className="text-slate-600 font-semibold">Motivo do erro:</span>
                   <select
                     value={tipoErro || (confianca === 'BAIXA' ? 'CHUTE' : 'FALTA_CONHECIMENTO')}
-                    onChange={(e) => setTipoErro(e.target.value as TipoErroClassificacao)}
+                    onChange={(e) => {
+                      const classificacao = e.target.value as TipoErroClassificacao;
+                      setTipoErro(classificacao);
+                      atualizarTipoErroTentativa(questaoAtual.id, classificacao);
+                    }}
                     className="text-xs font-medium px-2 py-1 rounded bg-white border border-slate-300 text-slate-800 focus:outline-none"
                   >
                     <option value="FALTA_CONHECIMENTO">Falta de Conhecimento</option>
