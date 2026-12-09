@@ -5,6 +5,7 @@ import {
   QUESTOES_REAIS_DEPEN_2020_I41_I53,
   QUESTOES_REAIS_DEPEN_2020_I65_I70,
   QUESTOES_REAIS_DEPEN_2020_I71_I80,
+  QUESTOES_REAIS_DEPEN_2020_I81_I90,
   QUESTOES_REAIS_FGV_PCMA_2012,
   QUESTOES_REAIS_FGV_PCMA_2012_CONST_ADM,
   QUESTOES_REAIS_PCMA_2018,
@@ -2371,6 +2372,44 @@ const CADERNOS_COMPLETOS_RAW: CadernoCompletoRaw[] = [
       ...q,
       textoBaseId: 'txt-real-depen2020-legislacao',
       blocoId: 'bloco-real-depen2020-legislacao',
+    })),
+  },
+  {
+    id: 'caderno-real-depen2020-i81-i90',
+    concursoId: 'policia-penal',
+    titulo: 'Simulado Real DEPEN 2020/2021 — itens oficiais 81 a 90',
+    subtitulo: 'Recorte oficial verificado Cebraspe da prova de Agente Federal de Execução Penal: conhecimentos complementares de política penitenciária, LEP, SUSP e execução penal. Não é a prova completa.',
+    banca: 'CEBRASPE / CESPE',
+    anoReferencia: 2021,
+    formato: 'CERTO_ERRADO',
+    duracaoMinutos: 20,
+    fatorPenalidade: 1,
+    notaCortePercentual: 50,
+    textosBase: [
+      {
+        id: 'txt-real-depen2020-complementar',
+        titulo: 'Recorte oficial DEPEN 2020/2021 — conhecimentos complementares',
+        referencia: 'Caderno oficial Cebraspe DEPEN Edital nº 1/2020, aplicação 27/06/2021 — cargo 8 Agente Federal de Execução Penal — itens 81 a 90',
+        categoria: 'LEGISLACAO_ESPECIAL',
+        paragrafos: ['Com base nas disposições do Plano Nacional de Política Criminal e Penitenciária 2020–2023, nas sanções disciplinares, na Lei de Execução Penal e no Sistema Único de Segurança Pública, julgue os itens a seguir.'],
+      },
+    ],
+    blocos: [
+      {
+        id: 'bloco-real-depen2020-complementar',
+        nome: 'Itens 81–90 — Política penitenciária, LEP e SUSP',
+        descricao: 'PNCP, monitoramento, faltas graves, RDD, FTIP, visitas, integrantes do SUSP, CNSP e jurisdição da execução.',
+        notaMinimaBloco: 5,
+        questoesIds: [
+          'real-depen2020-i81', 'real-depen2020-i82', 'real-depen2020-i83', 'real-depen2020-i84', 'real-depen2020-i85',
+          'real-depen2020-i86', 'real-depen2020-i87', 'real-depen2020-i88', 'real-depen2020-i89', 'real-depen2020-i90',
+        ],
+      },
+    ],
+    questoes: QUESTOES_REAIS_DEPEN_2020_I81_I90.map((q) => ({
+      ...q,
+      textoBaseId: 'txt-real-depen2020-complementar',
+      blocoId: 'bloco-real-depen2020-complementar',
     })),
   },
   {
