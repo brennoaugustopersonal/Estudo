@@ -26,6 +26,8 @@ import { calcularProximaRevisao, recalcularRevisaoAposReclassificacao } from '..
 import {
   MEDALHAS_PADRAO,
   calcularNivelUsuario,
+  contarAvaliacoesRevisaoRealizadas,
+  normalizarProgressoMemoriaAco,
   verificarMedalhas,
 } from '../utils/gamification';
 import { METAS_PADRAO, sanitizarMetas } from '../utils/goals';
@@ -325,7 +327,10 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         const concursoSalvo = sanitizarConcursoId(dados.concursoAtivoId);
         if (concursoSalvo) setConcursoAtivoId(concursoSalvo);
         if (Array.isArray(dados.tentativas)) setTentativas(sanitizarTentativasImportadas(dados.tentativas));
-        if (Array.isArray(dados.itensRevisao)) setItensRevisao(sanitizarItensRevisaoImportados(dados.itensRevisao));
+        const itensRevisaoCarregados = Array.isArray(dados.itensRevisao)
+          ? sanitizarItensRevisaoImportados(dados.itensRevisao)
+          : [];
+        if (Array.isArray(dados.itensRevisao)) setItensRevisao(itensRevisaoCarregados);
         if (dados.topicosEstudados) {
           const statusValidos = new Set(['LIDO', 'PRATICADO', 'REVISADO', 'DOMINADO']);
           setTopicosEstudados(
@@ -341,7 +346,10 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
           setAnotacoesQuestoes(sanitizarMapaSeguro(dados.anotacoesQuestoes, (v): v is string => typeof v === 'string'));
         }
         if (typeof dados.xpTotal === 'number') setXpTotal(dados.xpTotal);
-        if (Array.isArray(dados.medalhas)) setMedalhas(sanitizarMedalhasImportadas(dados.medalhas, MEDALHAS_PADRAO));
+        if (Array.isArray(dados.medalhas)) {
+          const medalhasCarregadas = sanitizarMedalhasImportadas(dados.medalhas, MEDALHAS_PADRAO);
+          setMedalhas(normalizarProgressoMemoriaAco(medalhasCarregadas, itensRevisaoCarregados));
+        }
         if (Array.isArray(dados.licoesConcluidas)) setLicoesConcluidas(sanitizarListaIdsImportada(dados.licoesConcluidas));
         if (Array.isArray(dados.historicoXP)) setHistoricoXP(sanitizarHistoricoXPImportado(dados.historicoXP));
         if (dados.metasEstudo) setMetasEstudo(sanitizarMetas(dados.metasEstudo));
@@ -626,7 +634,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       tentativas,
       licoesConcluidas: novasLicoes,
       simuladosAprovados,
-      revisoesRealizadas: itensRevisao.length,
+      revisoesRealizadas: contarAvaliacoesRevisaoRealizadas(itensRevisao),
       prontidaoPercentual,
       medalhasAtuais: medalhas,
     });
@@ -772,10 +780,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       topicosAtualizados
     );
 
-    const revisoesEstimadas = new Set([
-      ...itensRevisao.map((item) => item.questaoId),
-      ...entradas.map((entrada) => entrada.questao.id),
-    ]).size;
+    const revisoesEstimadas = contarAvaliacoesRevisaoRealizadas(itensRevisaoAtualizados);
 
     const check = verificarMedalhas({
       tentativas: tentativasConsolidadas,

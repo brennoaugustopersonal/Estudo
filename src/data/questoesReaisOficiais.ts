@@ -17,6 +17,10 @@ const FONTES = {
     url: 'https://www.cebraspe.org.br/concursos/pm_ma_26',
     nome: 'Caderno e gabarito oficial definitivo Cebraspe — PMMA 2026, Conhecimentos Gerais, cargo 1 Soldado QP (transcrição com normalização de espaçamento e acentuação)',
   },
+  prf2018: {
+    url: 'https://www.cebraspe.org.br/concursos/PRF_18',
+    nome: 'Caderno e gabarito oficial definitivo Cebraspe — PRF 2018/2019, Policial Rodoviário Federal (transcrição com normalização de espaçamento e acentuação)',
+  },
   depen2020: {
     url: 'https://www.cebraspe.org.br/concursos/DEPEN_20',
     nome: 'Caderno e gabaritos oficiais definitivos Cebraspe — DEPEN 2020/2021, cargo 8 Agente Federal de Execução Penal (transcrição com normalização de espaçamento e acentuação)',
@@ -2098,6 +2102,221 @@ export const QUESTOES_REAIS_DEPEN_2020: Questao[] = [
 ];
 
 
+const PRF2018_CMD_ATOS = 'No tocante a atos administrativos, julgue o item a seguir.';
+const PRF2018_CMD_PODERES = 'No tocante aos poderes administrativos e à responsabilidade civil do Estado, julgue os próximos itens.';
+const PRF2018_CMD_CF = 'À luz da Constituição Federal de 1988, julgue os itens que se seguem, a respeito de direitos e garantias fundamentais e da defesa do Estado e das instituições democráticas.';
+
+function itemPrf2018(args: {
+  numero: number;
+  enunciado: string;
+  gabarito: 'C' | 'E';
+  textoBase: string;
+  disciplina: 'dir-administrativo' | 'constitucional';
+  topicoId: string;
+  topicoNome: string;
+  explicacao: string;
+  certo: string;
+  errado: string;
+  conceito: string;
+  padrao: string;
+  erro: string;
+  armadilha: string;
+  estrategia: string;
+  dificuldade?: Questao['nivelDificuldade'];
+}): Questao {
+  return questaoReal({
+    id: `real-prf2018-i${args.numero}`,
+    concursoAlvo: ['transito-nacional'],
+    formato: 'CERTO_ERRADO',
+    banca: 'CEBRASPE / CESPE',
+    concursoOrigem: 'Polícia Rodoviária Federal — Edital 2018, prova objetiva aplicada em 2019',
+    cargoOrigem: 'Policial Rodoviário Federal',
+    ano: 2019,
+    numeroOriginal: args.numero,
+    disciplinaId: args.disciplina,
+    disciplinaNome: args.disciplina === 'dir-administrativo' ? 'Direito Administrativo' : 'Direito Constitucional',
+    topicoId: args.topicoId,
+    topicoNome: args.topicoNome,
+    enunciado: args.enunciado,
+    textoBase: args.textoBase,
+    alternativas: alternativasCE(),
+    gabarito: args.gabarito,
+    explicacao: args.explicacao,
+    justificativaAlternativas: { C: args.certo, E: args.errado },
+    conceitoChave: args.conceito,
+    padraoCobranca: args.padrao,
+    padraoErroExplorado: args.erro,
+    armadilhaIdentificada: args.armadilha,
+    estrategiaResolucao: args.estrategia,
+    nivelDificuldade: args.dificuldade || 'Médio',
+    fonte: 'prf2018',
+  });
+}
+
+export const QUESTOES_REAIS_PRF_2018: Questao[] = [
+  itemPrf2018({
+    numero: 92,
+    textoBase: PRF2018_CMD_ATOS,
+    disciplina: 'dir-administrativo',
+    topicoId: 'vicio-motivo-ato-administrativo',
+    topicoNome: 'Vício de motivo no ato administrativo',
+    enunciado: 'Tanto a inexistência da matéria de fato quanto a sua inadequação jurídica podem configurar o vício de motivo de um ato administrativo.',
+    gabarito: 'C',
+    explicacao: 'Certo. O motivo é a situação de fato e de direito que fundamenta o ato. Se o fato não existir ou for juridicamente inadequado para sustentar a decisão, há vício de motivo e o ato fica inválido.',
+    certo: 'Correta. Inexistência material e inadequação jurídica da motivação são vícios clássicos de motivo.',
+    errado: 'Incorreta como resposta ao item. Ambas as hipóteses comprometem a validade do ato.',
+    conceito: 'Motivo como pressuposto fático e jurídico do ato administrativo.',
+    padrao: 'Certo/Errado doutrinário direto sobre elementos e vícios do ato administrativo.',
+    erro: 'Restringir vício de motivo apenas à inexistência do fato, ignorando a inadequação jurídica.',
+    armadilha: 'A conjunção “tanto... quanto” amplia corretamente o alcance; quem memoriza só uma hipótese marca errado.',
+    estrategia: 'Lembre do binômio fato + enquadramento jurídico: falha em qualquer lado contamina o motivo.',
+    dificuldade: 'Fácil',
+  }),
+  itemPrf2018({
+    numero: 93,
+    textoBase: PRF2018_CMD_PODERES,
+    disciplina: 'dir-administrativo',
+    topicoId: 'poder-policia-conceito',
+    topicoNome: 'Conceito de poder de polícia',
+    enunciado: 'Constitui poder de polícia a atividade da administração pública ou de empresa privada ou concessionária com delegação para disciplinar ou limitar direito, interesse ou liberdade, de modo a regular a prática de ato em razão do interesse público relativo à segurança.',
+    gabarito: 'E',
+    explicacao: 'Errado. O poder de polícia é, em sua essência, atividade estatal de limitação ou disciplina de direitos e liberdades em favor do interesse público. A delegação a particulares, quando admitida em aspectos operacionais, não transforma o núcleo do poder de polícia em atividade privada.',
+    certo: 'Incorreta como resposta ao item. A definição amplia indevidamente o poder de polícia para empresa privada ou concessionária.',
+    errado: 'Correta. Poder de polícia tem núcleo estatal e não se confunde com simples execução delegada de serviço.',
+    conceito: 'Natureza estatal e limitada delegabilidade do poder de polícia.',
+    padrao: 'Certo/Errado conceitual com expansão indevida do sujeito que exerce o poder.',
+    erro: 'Confundir delegação de execução material com delegação do próprio poder coercitivo.',
+    armadilha: 'A frase parece técnica porque usa “disciplinar” e “limitar”, mas o erro está no sujeito privado/concessionário.',
+    estrategia: 'Ao ver poder de polícia, avalie separadamente conceito, sujeito e objeto; o sujeito costuma ser a armadilha.',
+  }),
+  itemPrf2018({
+    numero: 94,
+    textoBase: PRF2018_CMD_PODERES,
+    disciplina: 'dir-administrativo',
+    topicoId: 'abuso-poder-omissao',
+    topicoNome: 'Abuso de poder por omissão',
+    enunciado: 'O abuso de poder, que inclui o excesso de poder e o desvio de finalidade, não decorre de conduta omissiva de agente público.',
+    gabarito: 'E',
+    explicacao: 'Errado. O abuso de poder pode decorrer tanto de conduta comissiva quanto omissiva. O agente pode abusar agindo além da competência/finalidade ou deixando de agir quando a lei lhe impõe dever de atuar.',
+    certo: 'Incorreta como resposta ao item. A omissão também pode configurar abuso de poder.',
+    errado: 'Correta. O abuso não se limita a ações positivas; a inércia diante de dever legal pode abusar do poder.',
+    conceito: 'Abuso de poder comissivo e omissivo.',
+    padrao: 'Negativa absoluta usada para testar exceção doutrinária.',
+    erro: 'Associar abuso de poder somente a atos ativos e ostensivos.',
+    armadilha: 'O trecho inicial está correto ao incluir excesso e desvio, mas o final impõe uma exclusão falsa.',
+    estrategia: 'Desconfie de “não decorre” quando a matéria admite conduta omissiva; verifique se há dever jurídico de agir.',
+    dificuldade: 'Fácil',
+  }),
+  itemPrf2018({
+    numero: 95,
+    textoBase: PRF2018_CMD_PODERES,
+    disciplina: 'dir-administrativo',
+    topicoId: 'responsabilidade-civil-estado',
+    topicoNome: 'Responsabilidade civil objetiva do Estado',
+    enunciado: 'A responsabilidade civil do Estado por ato comissivo é subjetiva e baseada na teoria do risco administrativo, devendo o particular, que foi a vítima, comprovar a culpa ou o dolo do agente público.',
+    gabarito: 'E',
+    explicacao: 'Errado. A regra constitucional é a responsabilidade objetiva do Estado por atos comissivos de seus agentes, na teoria do risco administrativo: basta demonstrar conduta estatal, dano e nexo causal, sem exigir prova de culpa ou dolo do agente.',
+    certo: 'Incorreta como resposta ao item. Teoria do risco administrativo é incompatível com responsabilidade subjetiva.',
+    errado: 'Correta. A vítima não precisa comprovar culpa ou dolo; a responsabilidade é objetiva.',
+    conceito: 'Responsabilidade objetiva do Estado por ato comissivo.',
+    padrao: 'Mistura proposital de termos incompatíveis: subjetiva + risco administrativo.',
+    erro: 'Não perceber que risco administrativo pressupõe objetividade.',
+    armadilha: 'A menção correta à teoria do risco administrativo mascara a exigência indevida de culpa/dolo.',
+    estrategia: 'Monte a tríade: conduta estatal, dano e nexo. Culpa/dolo não integram a regra objetiva.',
+    dificuldade: 'Fácil',
+  }),
+  itemPrf2018({
+    numero: 96,
+    textoBase: PRF2018_CMD_CF,
+    disciplina: 'constitucional',
+    topicoId: 'requisicao-administrativa',
+    topicoNome: 'Requisição administrativa',
+    enunciado: 'Em caso de iminente perigo público, autoridade pública competente poderá usar a propriedade particular, desde que assegure a consequente indenização, independentemente da comprovação da existência de dano, que, nesse caso, é presumido.',
+    gabarito: 'E',
+    explicacao: 'Errado. A Constituição permite requisição de propriedade em caso de iminente perigo público, mas garante indenização ulterior e justa se houver dano. A indenização não é automática nem independente da existência de dano.',
+    certo: 'Incorreta como resposta ao item. A Constituição condiciona a indenização à ocorrência de dano.',
+    errado: 'Correta. Não há presunção absoluta de dano nem indenização automática em qualquer requisição.',
+    conceito: 'Requisição administrativa e indenização condicionada a dano.',
+    padrao: 'Certo/Errado literal da CF com acréscimo de presunção inexistente.',
+    erro: 'Transformar toda requisição em indenização automática.',
+    armadilha: 'A primeira parte é verdadeira; o erro está no “independentemente” e na presunção de dano.',
+    estrategia: 'Decore a fórmula constitucional: iminente perigo público + uso de propriedade + indenização ulterior justa se houver dano.',
+    dificuldade: 'Fácil',
+  }),
+  itemPrf2018({
+    numero: 97,
+    textoBase: PRF2018_CMD_CF,
+    disciplina: 'constitucional',
+    topicoId: 'competencia-prf-rodovias',
+    topicoNome: 'Competência constitucional da PRF',
+    enunciado: 'A competência da PRF, instituição permanente, organizada e mantida pela União, inclui o patrulhamento ostensivo das rodovias e das ferrovias federais.',
+    gabarito: 'E',
+    explicacao: 'Errado. A PRF é instituição permanente organizada e mantida pela União, mas sua competência constitucional é o patrulhamento ostensivo das rodovias federais, não das ferrovias federais.',
+    certo: 'Incorreta como resposta ao item. A inclusão das ferrovias federais torna a afirmação errada.',
+    errado: 'Correta. O patrulhamento ostensivo constitucional da PRF abrange rodovias federais.',
+    conceito: 'Competência constitucional da Polícia Rodoviária Federal.',
+    padrao: 'Troca de objeto em literalidade constitucional.',
+    erro: 'Memorizar “rodovias e ferrovias” como um bloco único de segurança federal.',
+    armadilha: 'A parte institucional é correta e induz validação da competência ampliada.',
+    estrategia: 'Associe PRF exclusivamente a rodovias federais; ferrovias não entram na cláusula constitucional.',
+    dificuldade: 'Fácil',
+  }),
+  itemPrf2018({
+    numero: 98,
+    textoBase: PRF2018_CMD_CF,
+    disciplina: 'constitucional',
+    topicoId: 'elegibilidade-prf-militar',
+    topicoNome: 'Elegibilidade e regras aplicáveis ao policial rodoviário',
+    enunciado: 'Policial rodoviário federal com mais de dez anos de serviço pode candidatar-se ao cargo de deputado federal, devendo, no caso de ser eleito, passar para inatividade a partir do ato de sua diplomação.',
+    gabarito: 'E',
+    explicacao: 'Errado. O policial rodoviário federal é integrante de instituição policial federal de natureza civil, não militar. A regra de agregação e transferência para inatividade aplicável aos militares não se aplica automaticamente ao PRF.',
+    certo: 'Incorreta como resposta ao item. A regra invocada trata de militar, não do policial rodoviário federal.',
+    errado: 'Correta. Não se pode aplicar ao PRF o regime constitucional de inatividade dos militares.',
+    conceito: 'Distinção entre policial civil/rodoviário federal e militar para elegibilidade.',
+    padrao: 'Aplicação indevida de regra constitucional de militar a carreira policial civil.',
+    erro: 'Classificar todo policial como militar para fins de inelegibilidade/desincompatibilização.',
+    armadilha: 'Os dez anos de serviço reproduzem regra constitucional real, mas de sujeito diverso.',
+    estrategia: 'Antes de aplicar regra de elegibilidade, identifique se o cargo é militar ou civil; PRF é polícia federal ostensiva, não militar.',
+  }),
+  itemPrf2018({
+    numero: 99,
+    textoBase: PRF2018_CMD_CF,
+    disciplina: 'constitucional',
+    topicoId: 'direitos-preso-identificacao-silencio',
+    topicoNome: 'Direitos do preso',
+    enunciado: 'São constitucionalmente assegurados ao preso o direito à identificação dos agentes estatais responsáveis pela sua prisão e o direito de permanecer em silêncio.',
+    gabarito: 'C',
+    explicacao: 'Certo. A Constituição assegura ao preso o direito de permanecer em silêncio e o direito à identificação dos responsáveis por sua prisão ou interrogatório policial.',
+    certo: 'Correta. Ambos os direitos constam das garantias fundamentais do preso.',
+    errado: 'Incorreta como resposta ao item. Silêncio e identificação dos agentes são direitos constitucionais.',
+    conceito: 'Garantias constitucionais do preso.',
+    padrao: 'Certo/Errado literal de direitos e garantias individuais.',
+    erro: 'Lembrar apenas do silêncio e esquecer a identificação dos agentes.',
+    armadilha: 'A simplicidade da afirmação pode gerar desconfiança indevida, mas a redação é constitucionalmente correta.',
+    estrategia: 'Associe preso a três proteções centrais: silêncio, identificação dos responsáveis e respeito à integridade física/moral.',
+    dificuldade: 'Fácil',
+  }),
+  itemPrf2018({
+    numero: 100,
+    textoBase: PRF2018_CMD_CF,
+    disciplina: 'constitucional',
+    topicoId: 'seguranca-viaria-componentes',
+    topicoNome: 'Segurança viária e mobilidade',
+    enunciado: 'A segurança viária compreende a educação, a engenharia e a fiscalização de trânsito, vetores que asseguram ao cidadão o direito à mobilidade urbana eficiente.',
+    gabarito: 'C',
+    explicacao: 'Certo. Em sentido constitucional e de política pública, segurança viária envolve educação, engenharia e fiscalização de trânsito como vetores de proteção da mobilidade e da vida no espaço urbano.',
+    certo: 'Correta. Educação, engenharia e fiscalização integram o núcleo da segurança viária.',
+    errado: 'Incorreta como resposta ao item. A formulação está alinhada à compreensão constitucional adotada pela banca.',
+    conceito: 'Educação, engenharia e fiscalização como dimensões da segurança viária.',
+    padrao: 'Certo/Errado conceitual de política pública de trânsito.',
+    erro: 'Reduzir segurança viária apenas à fiscalização policial.',
+    armadilha: 'A expressão “mobilidade urbana eficiente” pode parecer ampla, mas não invalida os três vetores centrais.',
+    estrategia: 'Pense no trinômio educação–engenharia–fiscalização e na finalidade de mobilidade segura.',
+    dificuldade: 'Fácil',
+  }),
+];
+
+
 export const QUESTOES_REAIS_OFICIAIS: Questao[] = [
   ...QUESTOES_REAIS_PCMA_2018,
   ...QUESTOES_REAIS_PF_2025_BLOCO1,
@@ -2106,4 +2325,5 @@ export const QUESTOES_REAIS_OFICIAIS: Questao[] = [
   ...QUESTOES_REAIS_PMMA_2026_CG,
   ...QUESTOES_REAIS_PCMA_DELEGADO_2026,
   ...QUESTOES_REAIS_DEPEN_2020,
+  ...QUESTOES_REAIS_PRF_2018,
 ];

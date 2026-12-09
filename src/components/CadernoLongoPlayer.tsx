@@ -28,6 +28,18 @@ interface CadernoLongoPlayerProps {
   cadernoInicialId?: string | null;
 }
 
+function rotuloQuestaoCaderno(
+  questao: CadernoCompletoOficial['questoes'][number],
+  indice: number,
+  total: number
+) {
+  const substantivo = questao.formato === 'CERTO_ERRADO' ? 'Item' : 'Questão';
+  if (questao.tipo === 'REAL') {
+    return `${substantivo} oficial ${questao.numeroOriginal} · posição ${indice + 1}/${total}`;
+  }
+  return `${substantivo} ${indice + 1} de ${total}`;
+}
+
 export const CadernoLongoPlayer: React.FC<CadernoLongoPlayerProps> = ({ cadernoInicialId }) => {
   const { concursoAtivo, registrarTentativa, registrarSimuladoConcluido } = useApp();
 
@@ -365,7 +377,7 @@ export const CadernoLongoPlayer: React.FC<CadernoLongoPlayerProps> = ({ cadernoI
               <div key={q.id} className="bg-white border border-slate-200 rounded-xl p-5 space-y-2.5 text-xs">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <span className="font-mono font-bold text-slate-900">
-                    Item {idx + 1} · {q.disciplinaNome} ({q.topicoNome})
+                    {rotuloQuestaoCaderno(q, idx, cadernoAtivo.questoes.length)} · {q.disciplinaNome} ({q.topicoNome})
                   </span>
                   <span
                     className={`font-bold inline-flex items-center gap-1 ${
@@ -532,7 +544,7 @@ export const CadernoLongoPlayer: React.FC<CadernoLongoPlayerProps> = ({ cadernoI
             <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-100 text-xs">
               <div className="flex items-center gap-2">
                 <span className="font-mono font-bold text-slate-900">
-                  Questão {indiceAtual + 1} de {cadernoAtivo.questoes.length}
+                  {rotuloQuestaoCaderno(questao, indiceAtual, cadernoAtivo.questoes.length)}
                 </span>
                 <span className="text-slate-300">·</span>
                 <span className="text-slate-600 font-medium">{questao.disciplinaNome}</span>

@@ -9,11 +9,12 @@ import {
   QUESTOES_REAIS_PCMA_DELEGADO_2026,
   QUESTOES_REAIS_PF_2025_BLOCO1,
   QUESTOES_REAIS_PMMA_2026_CG,
+  QUESTOES_REAIS_PRF_2018,
 } from '../data/questoesReaisOficiais';
 import { CADERNOS_COMPLETOS_DATA } from '../data/cadernosLongosData';
 
 test('questões reais oficiais possuem procedência, gabarito e comentário por alternativa', () => {
-  assert.equal(QUESTOES_REAIS_OFICIAIS.length, 80);
+  assert.equal(QUESTOES_REAIS_OFICIAIS.length, 89);
   assert.ok(QUESTOES_REAIS_OFICIAIS.every((q) => q.tipo === 'REAL'));
   assert.ok(QUESTOES_REAIS_OFICIAIS.every((q) => q.fonteOficialUrl.startsWith('https://')));
   assert.ok(QUESTOES_REAIS_OFICIAIS.every((q) => q.explicacao.length > 40));
@@ -22,7 +23,7 @@ test('questões reais oficiais possuem procedência, gabarito e comentário por 
   assert.ok(QUESTOES_REAIS_OFICIAIS.every((q) => idsBanco.has(q.id)), 'todas as questões reais devem entrar no banco geral');
   assert.equal(
     QUESTOES_DATA.filter((q) => q.tipo === 'REAL').length,
-    80,
+    89,
     'somente questões com caderno e gabarito oficial verificados podem permanecer como REAL'
   );
 
@@ -42,7 +43,8 @@ test('recortes reais PCMA e PF estão presentes nos cadernos longos com gabarito
   const pmma = CADERNOS_COMPLETOS_DATA.find((c) => c.id === 'caderno-real-pmma2026-cg-i22-i34');
   const pcmaDelegado = CADERNOS_COMPLETOS_DATA.find((c) => c.id === 'caderno-real-pcmadelegado2026-q24-q34');
   const depen = CADERNOS_COMPLETOS_DATA.find((c) => c.id === 'caderno-real-depen2020-i55-i64');
-  assert.ok(pcma && pf && pcmaEsp && fgv && pmma && pcmaDelegado && depen, 'recortes reais oficiais ausentes');
+  const prf = CADERNOS_COMPLETOS_DATA.find((c) => c.id === 'caderno-real-prf2018-i92-i100');
+  assert.ok(pcma && pf && pcmaEsp && fgv && pmma && pcmaDelegado && depen && prf, 'recortes reais oficiais ausentes');
 
   assert.equal(pcma.questoes.length, 10);
   assert.deepEqual(
@@ -110,5 +112,16 @@ test('recortes reais PCMA e PF estão presentes nos cadernos longos com gabarito
   assert.deepEqual(
     QUESTOES_REAIS_DEPEN_2020.map((q) => q.numeroOriginal),
     [55, 56, 57, 58, 59, 60, 61, 62, 63, 64]
+  );
+
+
+  assert.equal(prf.questoes.length, 9);
+  assert.deepEqual(
+    prf.questoes.map((q) => q.gabaritoOficial),
+    ['C', 'E', 'E', 'E', 'E', 'E', 'E', 'C', 'C']
+  );
+  assert.deepEqual(
+    QUESTOES_REAIS_PRF_2018.map((q) => q.numeroOriginal),
+    [92, 93, 94, 95, 96, 97, 98, 99, 100]
   );
 });

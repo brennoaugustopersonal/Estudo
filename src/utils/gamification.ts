@@ -140,6 +140,25 @@ export const MEDALHAS_PADRAO: Medalha[] = [
   },
 ];
 
+export function contarAvaliacoesRevisaoRealizadas(itens: ItemRevisaoEspacada[]): number {
+  return itens.reduce(
+    (total, item) => total + Math.max(0, (item.historicoAcertos?.length || 1) - 1),
+    0
+  );
+}
+
+export function normalizarProgressoMemoriaAco(
+  medalhas: Medalha[],
+  itensRevisao: ItemRevisaoEspacada[]
+): Medalha[] {
+  const revisoesRealizadas = contarAvaliacoesRevisaoRealizadas(itensRevisao);
+  return medalhas.map((medalha) =>
+    medalha.id === 'badge-memoria-aco' && !medalha.desbloqueada
+      ? { ...medalha, progressoAtual: Math.min(medalha.metaProgresso, revisoesRealizadas) }
+      : medalha
+  );
+}
+
 export interface VerificacaoMedalhasEntrada {
   tentativas: TentativaRegistro[];
   licoesConcluidas: string[];

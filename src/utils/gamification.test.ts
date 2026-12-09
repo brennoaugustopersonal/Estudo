@@ -1,7 +1,13 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { calcularNivelUsuario, verificarMedalhas, MEDALHAS_PADRAO } from './gamification';
-import { TentativaRegistro } from '../types';
+import {
+  calcularNivelUsuario,
+  contarAvaliacoesRevisaoRealizadas,
+  normalizarProgressoMemoriaAco,
+  verificarMedalhas,
+  MEDALHAS_PADRAO,
+} from './gamification';
+import { ItemRevisaoEspacada, TentativaRegistro } from '../types';
 
 test('gamification: cálculo progressivo de níveis por XP', () => {
   const n1 = calcularNivelUsuario(0);
@@ -104,4 +110,47 @@ test('regressão: erro consciente não conta como chute, mas baixa confiança n�
   const estrategista = resultado.medalhasAtualizadas.find((m) => m.id === 'badge-sem-chute');
   assert.equal(estrategista?.progressoAtual, 9);
   assert.equal(estrategista?.desbloqueada, false);
+});
+
+test('regressão: primeira inserção na fila SM-2 não conta como avaliação de revisão realizada', () => {
+  const itens = Array.from({ length: 5 }, (_, index): ItemRevisaoEspacada => ({
+    questaoId: `q-${index}`,
+    topicoId: 'topico',
+    disciplinaId: 'disciplina',
+    intervaloDias: 1,
+    fatorFacilidade: 2.5,
+    repeticoes: 1,
+    proximaRevisaoData: '2026-01-01',
+    ultimaRevisaoData: '2025-12-31',
+    historicoAcertos: [true],
+  }));
+
+  assert.equal(contarAvaliacoesRevisaoRealizadas(itens), 0);
+
+  const comReavaliacoes = itens.map((item) => ({ ...item, historicoAcertos: [true, true] }));
+  assert.equal(contarAvaliacoesRevisaoRealizadas(comReavaliacoes), 5);
+
+  const normalizadasLegadas = normalizarProgressoMemoriaAco(
+    MEDALHAS_PADRAO.map((medalha) =>
+      medalha.id === 'badge-memoria-aco' ? { ...medalha, progressoAtual: 4 } : medalha
+    ),
+    itens
+  );
+  assert.equal(normalizadasLegadas.find((m) => m.id === 'badge-memoria-aco')?.progressoAtual, 0);
+});
+
+test('regressão: Memória Blindada não desbloqueia com apenas 4 avaliações de revisão', () => {
+  const resultado = verificarMedalhas({
+    tentativas: [],
+    licoesConcluidas: [],
+    simuladosAprovados: 0,
+    revisoesRealizadas: 4,
+    prontidaoPercentual: 10,
+    medalhasAtuais: MEDALHAS_PADRAO,
+  });
+
+  const memoria = resultado.medalhasAtualizadas.find((m) => m.id === 'badge-memoria-aco');
+  assert.equal(memoria?.progressoAtual, 4);
+  assert.equal(memoria?.desbloqueada, false);
+  assert.equal(resultado.novasMedalhasDesbloqueadas.some((m) => m.id === 'badge-memoria-aco'), false);
 });

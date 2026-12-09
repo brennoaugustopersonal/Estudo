@@ -4,6 +4,7 @@ import {
   QUESTOES_REAIS_FGV_PCMA_2012,
   QUESTOES_REAIS_PCMA_2018,
   QUESTOES_REAIS_PCMA_2018_ESPECIFICAS,
+  QUESTOES_REAIS_PRF_2018,
   QUESTOES_REAIS_PCMA_DELEGADO_2026,
   QUESTOES_REAIS_PF_2025_BLOCO1,
   QUESTOES_REAIS_PMMA_2026_CG,
@@ -2040,6 +2041,47 @@ const CADERNOS_COMPLETOS_RAW: CadernoCompletoRaw[] = [
       ...q,
       textoBaseId: 'txt-real-depen2020-processo-direitos',
       blocoId: 'bloco-real-depen2020-processo-direitos',
+    })),
+  },
+  {
+    id: 'caderno-real-prf2018-i92-i100',
+    concursoId: 'transito-nacional',
+    titulo: 'Simulado Real PRF 2018/2019 — itens oficiais 92 a 100',
+    subtitulo: 'Recorte oficial verificado Cebraspe da prova de Policial Rodoviário Federal: administrativo e constitucional. Não é a prova completa; item 91 foi excluído por anulação.',
+    banca: 'CEBRASPE / CESPE',
+    anoReferencia: 2019,
+    formato: 'CERTO_ERRADO',
+    duracaoMinutos: 18,
+    fatorPenalidade: 1,
+    notaCortePercentual: 50,
+    textosBase: [
+      {
+        id: 'txt-real-prf2018-adm-const',
+        titulo: 'Recorte oficial PRF 2018/2019 — administrativo e constitucional',
+        referencia: 'Caderno oficial Cebraspe PRF Edital 2018, aplicação 2019 · itens 92 a 100, após exclusão do item 91 anulado',
+        categoria: 'LEGISLACAO_ESPECIAL',
+        paragrafos: [
+          'Os itens deste recorte foram transcritos do caderno oficial Cebraspe da prova de Policial Rodoviário Federal e conferidos contra o gabarito oficial definitivo publicado pela banca.',
+          'Este não é o caderno completo: compõe um recorte de Direito Administrativo e Constitucional. O item 91 consta como anulado no gabarito definitivo e não entra no recorte.',
+        ],
+      },
+    ],
+    blocos: [
+      {
+        id: 'bloco-real-prf2018-adm-const',
+        nome: 'Itens 92–100 — Administrativo e Constitucional',
+        descricao: 'Atos administrativos, poder de polícia, responsabilidade do Estado, requisição, competência da PRF, elegibilidade, direitos do preso e segurança viária.',
+        notaMinimaBloco: 5,
+        questoesIds: [
+          'real-prf2018-i92', 'real-prf2018-i93', 'real-prf2018-i94', 'real-prf2018-i95', 'real-prf2018-i96',
+          'real-prf2018-i97', 'real-prf2018-i98', 'real-prf2018-i99', 'real-prf2018-i100',
+        ],
+      },
+    ],
+    questoes: QUESTOES_REAIS_PRF_2018.map((q) => ({
+      ...q,
+      textoBaseId: 'txt-real-prf2018-adm-const',
+      blocoId: 'bloco-real-prf2018-adm-const',
     })),
   },
 ];
