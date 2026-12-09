@@ -2,12 +2,12 @@ import React, { useState, useEffect, useMemo } from 'react';
 import { useApp } from '../context/AppContext';
 import { CADERNOS_COMPLETOS_DATA } from '../data/cadernosLongosData';
 import { CadernoCompletoOficial } from '../types/autonomy';
+import { QuestionExplanation } from './QuestionExplanation';
 import {
   calcularResultadoSimulado,
   calcularDesempenhoPorDisciplina,
   ResultadoSimuladoCalculado,
 } from '../utils/scoring';
-import { sanitizarUrlExterna } from '../utils/urlSecurity';
 import {
   BookOpenText,
   Clock,
@@ -22,7 +22,6 @@ import {
   ChevronUp,
   Award,
   RotateCcw,
-  ExternalLink,
 } from 'lucide-react';
 
 interface CadernoLongoPlayerProps {
@@ -352,7 +351,6 @@ export const CadernoLongoPlayer: React.FC<CadernoLongoPlayerProps> = ({ cadernoI
           {cadernoAtivo.questoes.map((q, idx) => {
             const resp = respostas[q.id];
             const acertou = resp && resp.toUpperCase() === q.gabaritoOficial.toUpperCase();
-            const urlSegura = sanitizarUrlExterna(q.fonteOficialUrl);
             return (
               <div key={q.id} className="bg-white border border-slate-200 rounded-xl p-5 space-y-2.5 text-xs">
                 <div className="flex flex-wrap items-center justify-between gap-2">
@@ -378,36 +376,7 @@ export const CadernoLongoPlayer: React.FC<CadernoLongoPlayerProps> = ({ cadernoI
                   </span>
                 </div>
                 <p className="text-slate-800 whitespace-pre-line leading-relaxed">{q.enunciado}</p>
-                <div className="p-3 bg-slate-50 border border-slate-200 rounded-lg text-slate-700 leading-relaxed whitespace-pre-line">
-                  <strong className="text-slate-900">Comentário Oficial: </strong>
-                  {q.explicacao}
-                </div>
-                {q.armadilhaIdentificada && (
-                  <div className="p-2.5 bg-amber-50/70 border border-amber-200 rounded-lg text-[11px] text-amber-950">
-                    <strong className="text-amber-900">Pegadinha da Banca: </strong>
-                    {q.armadilhaIdentificada}
-                  </div>
-                )}
-                {q.estrategiaResolucao && (
-                  <div className="p-2.5 bg-indigo-50/60 border border-indigo-200 rounded-lg text-[11px] text-indigo-950">
-                    <strong className="text-indigo-900">Estratégia Rápida: </strong>
-                    {q.estrategiaResolucao}
-                  </div>
-                )}
-                {urlSegura && (
-                  <div className="flex items-center justify-between gap-2 pt-1 text-[11px] text-slate-500">
-                    <span className="truncate">{q.fonteNome}</span>
-                    <a
-                      href={urlSegura}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1 font-semibold text-indigo-700 hover:underline shrink-0"
-                    >
-                      <span>Fonte Oficial</span>
-                      <ExternalLink className="w-3 h-3" />
-                    </a>
-                  </div>
-                )}
+                <QuestionExplanation questao={q} compact mostrarAcoes={false} />
               </div>
             );
           })}

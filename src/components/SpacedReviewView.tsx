@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { useApp } from '../context/AppContext';
 import { obterProximaDataRevisaoFormatada } from '../utils/studyAnalytics';
+import { QuestionExplanation } from './QuestionExplanation';
 import { RotateCw, CheckCircle2, Calendar } from 'lucide-react';
 
 export const SpacedReviewView: React.FC = () => {
@@ -169,9 +170,11 @@ export const SpacedReviewView: React.FC = () => {
             </div>
           ) : (
             <div className="space-y-4 pt-4 border-t border-slate-200 text-xs">
-              <div className="bg-emerald-50 border border-emerald-200 rounded-xl p-4 text-emerald-950 space-y-1">
-                <span className="font-bold text-sm block">Gabarito Oficial: Letra {questaoAssociada.gabaritoOficial}</span>
-                <p className="text-slate-700 leading-relaxed pt-1 whitespace-pre-line">{questaoAssociada.explicacao}</p>
+              <div className="space-y-2">
+                <span className="font-bold text-sm block text-emerald-950">
+                  Gabarito Oficial: Letra {questaoAssociada.gabaritoOficial}
+                </span>
+                <QuestionExplanation questao={questaoAssociada} compact mostrarAcoes={false} />
               </div>
 
               {/* Avaliação do Aluno para recalcular intervalo SM-2 */}

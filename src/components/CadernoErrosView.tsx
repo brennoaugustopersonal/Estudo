@@ -6,6 +6,7 @@ import {
   contarAnotacoesPreenchidas,
   obterRotuloTipoErro,
 } from '../utils/studyAnalytics';
+import { QuestionExplanation } from './QuestionExplanation';
 import {
   Printer,
   CheckCircle,
@@ -467,24 +468,12 @@ export const CadernoErrosView: React.FC = () => {
                   </div>
                 )}
 
-                {/* Explicação Oficial & Pegadinha da Banca */}
-                <div className="bg-slate-50 p-4 rounded-xl border border-slate-200 text-xs text-slate-700 space-y-2">
-                  <div>
-                    <strong className="text-slate-900 block mb-0.5">
-                      Fundamento Oficial da Banca:
-                    </strong>
-                    <p className="leading-relaxed text-slate-600 whitespace-pre-line">
-                      {questao.explicacao}
-                    </p>
-                  </div>
-
-                  {questao.armadilhaIdentificada && (
-                    <div className="bg-amber-50 p-3 rounded-lg border border-amber-200 text-amber-900 text-[11px] space-y-0.5">
-                      <strong className="block font-semibold">Pegadinha Mapeada:</strong>
-                      <p>{questao.armadilhaIdentificada}</p>
-                    </div>
-                  )}
-                </div>
+                {/* Comentário pedagógico completo orientado pela causa do erro */}
+                <QuestionExplanation
+                  questao={questao}
+                  tipoErro={tentativas.find((t) => t.questaoId === questao.id)?.tipoErro}
+                  compact
+                />
 
                 {/* Minha Anotação de Aprendizado (Salva em localStorage) */}
                 <div className="bg-indigo-50/50 p-4 rounded-xl border border-indigo-200/70 space-y-2 print:border-slate-300 print:bg-white">

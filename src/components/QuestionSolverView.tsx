@@ -3,6 +3,7 @@ import { useApp } from '../context/AppContext';
 import { CONCURSOS_DATA } from '../data/concursos';
 import { normalizarNomeBanca } from '../utils/examClipper';
 import { sanitizarUrlExterna } from '../utils/urlSecurity';
+import { QuestionExplanation } from './QuestionExplanation';
 import { Questao, GrauConfiancaUsuario, TipoErroClassificacao } from '../types';
 import {
   ExternalLink,
@@ -563,39 +564,10 @@ export const QuestionSolverView: React.FC = () => {
               )}
             </div>
 
-            {/* Fundamentação Completa */}
-            <div className="bg-slate-50 p-4 rounded-xl border border-slate-200 space-y-3">
-              <div>
-                <span className="font-bold text-slate-900 block mb-1">Fundamentação e Explicação Oficial:</span>
-                <p className="text-slate-700 whitespace-pre-line leading-relaxed">{questaoAtual.explicacao}</p>
-              </div>
-
-              {/* Justificativa de Cada Distrator */}
-              {questaoAtual.justificativaAlternativas && (
-                <div className="pt-2 border-t border-slate-200">
-                  <span className="font-bold text-slate-900 block mb-2">Análise de Todas as Alternativas:</span>
-                  <div className="space-y-1.5">
-                    {Object.entries(questaoAtual.justificativaAlternativas).map(([letra, just]) => (
-                      <div key={letra} className="text-[11px] text-slate-700 bg-white p-2.5 rounded border border-slate-100">
-                        <strong className="text-slate-900">Opção {letra}: </strong> {just}
-                      </div>
-                    ))}
-                  </div>
-                </div>
-              )}
-
-              {/* Análise de Inteligência de Prova */}
-              <div className="pt-2 border-t border-slate-200 grid grid-cols-1 sm:grid-cols-2 gap-3 text-[11px]">
-                <div className="bg-white p-3 rounded border border-slate-100">
-                  <strong className="text-slate-900 block mb-0.5">Conceito Decisivo:</strong>
-                  <span className="text-slate-600">{questaoAtual.conceitoChave}</span>
-                </div>
-                <div className="bg-white p-3 rounded border border-slate-100">
-                  <strong className="text-slate-900 block mb-0.5">Armadilha Mapeada:</strong>
-                  <span className="text-slate-600">{questaoAtual.armadilhaIdentificada}</span>
-                </div>
-              </div>
-            </div>
+            <QuestionExplanation
+              questao={questaoAtual}
+              tipoErro={tipoErro || (confianca === 'BAIXA' ? 'CHUTE' : undefined)}
+            />
           </div>
         )}
 
