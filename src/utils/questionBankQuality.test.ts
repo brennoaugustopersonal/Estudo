@@ -50,3 +50,27 @@ test('questionBankQuality: núcleos LEP/militar decompõem teses compostas em re
     );
   }
 });
+
+
+test('questionBankQuality: núcleos de trânsito e TI decompõem teses compostas em recortes pedagógicos', () => {
+  for (const [prefixo, quantidadeTopicos] of [
+    ['trm-nuc-', 19],
+    ['ex-ti-', 8],
+  ] as const) {
+    const porTopico = new Map<string, Set<string>>();
+
+    for (const questao of QUESTOES_DATA.filter((q) => q.id.startsWith(prefixo))) {
+      const explicacoes = porTopico.get(questao.topicoId) || new Set<string>();
+      explicacoes.add(questao.explicacao);
+      porTopico.set(questao.topicoId, explicacoes);
+    }
+
+    assert.equal(porTopico.size, quantidadeTopicos);
+    for (const [topicoId, explicacoes] of porTopico) {
+      assert.ok(
+        explicacoes.size >= 6,
+        `${prefixo}${topicoId} continua com explicação excessivamente repetida (${explicacoes.size} variações)`
+      );
+    }
+  }
+});

@@ -202,6 +202,62 @@ const CONTEXTOS_TI = [
   'No treinamento de agentes sobre boas práticas de segurança digital',
 ];
 
+
+interface AspectoTiInfo {
+  rotulo: string;
+  texto: string;
+}
+
+const ASPECTOS_TI_INFO: Record<string, AspectoTiInfo[]> = {
+  ti01: [
+    { rotulo: 'função da cláusula WHERE', texto: 'em SQL, WHERE filtra linhas individuais antes do agrupamento e não aceita funções de agregação' },
+    { rotulo: 'função da cláusula HAVING', texto: 'em SQL, HAVING filtra grupos já formados e aceita agregações como SUM, COUNT e AVG' },
+    { rotulo: 'COUNT asterisco versus COUNT coluna', texto: 'COUNT(*) conta todas as tuplas inclusive nulas, enquanto COUNT(coluna) ignora valores NULL' },
+  ],
+  ti02: [
+    { rotulo: 'primeira forma normal', texto: 'na normalização relacional, a 1FN exige atributos atômicos, sem grupos repetitivos' },
+    { rotulo: 'segunda e terceira formas normais', texto: 'a 2FN elimina dependências parciais da chave composta e a 3FN elimina dependências transitivas entre atributos não-chave' },
+    { rotulo: 'propriedades ACID', texto: 'ACID significa Atomicidade, Consistência, Isolamento e Durabilidade' },
+  ],
+  ti03: [
+    { rotulo: 'TCP orientado à conexão', texto: 'TCP é orientado à conexão e confiável, com controle de fluxo, controle de congestionamento e handshake em três vias SYN, SYN-ACK e ACK' },
+    { rotulo: 'UDP não orientado à conexão', texto: 'UDP é não orientado à conexão, não garante entrega e é usado em aplicações como DNS, streaming e VoIP' },
+    { rotulo: 'cálculo de hosts em /26', texto: 'em IPv4 com máscara /26, restam 6 bits de host e existem 2⁶ menos 2, ou seja, 62 endereços válidos para hosts' },
+  ],
+  ti04: [
+    { rotulo: 'mutabilidade em Python', texto: 'em Python, listas e dicionários são mutáveis, enquanto tuplas e strings são imutáveis' },
+    { rotulo: 'aprendizado supervisionado', texto: 'algoritmos supervisionados de Machine Learning, como regressão e classificação, usam dados rotulados' },
+    { rotulo: 'aprendizado não supervisionado', texto: 'algoritmos não supervisionados, como clusterização K-Means e regras de associação, encontram padrões sem rótulos prévios' },
+  ],
+  in01: [
+    { rotulo: 'confidencialidade com chave pública', texto: 'na criptografia assimétrica, para garantir confidencialidade cifra-se com a chave pública do destinatário, que decifra com sua chave privada' },
+    { rotulo: 'assinatura digital com chave privada', texto: 'para assinatura digital, cifra-se o resumo criptográfico com a chave privada do remetente e verifica-se com sua chave pública' },
+    { rotulo: 'garantias da assinatura digital', texto: 'a assinatura digital preserva autenticidade, integridade e não repúdio' },
+  ],
+  in02: [
+    { rotulo: 'comportamento de worm', texto: 'worm se propaga automaticamente pela rede explorando vulnerabilidades, sem precisar de hospedeiro' },
+    { rotulo: 'comportamento de ransomware', texto: 'ransomware sequestra dados por criptografia e exige resgate' },
+    { rotulo: 'backup incremental', texto: 'backup incremental copia apenas o alterado desde o último backup de qualquer tipo e limpa o bit de arquivamento' },
+    { rotulo: 'backup diferencial', texto: 'backup diferencial copia tudo o que foi alterado desde o último backup completo e não limpa o bit de arquivamento' },
+  ],
+  in03: [
+    { rotulo: 'referências absolutas e mistas', texto: 'em Excel e Calc, o cifrão fixa coluna ou linha na cópia de fórmulas, como em $A$1 absoluta e $A1 ou A$1 mistas' },
+    { rotulo: 'PROCV com correspondência exata', texto: 'PROCV com o último argumento FALSO busca correspondência exata na primeira coluna à esquerda da matriz' },
+    { rotulo: 'precedência aritmética', texto: 'na precedência aritmética de planilhas, exponenciação precede multiplicação e divisão, que precedem adição e subtração' },
+  ],
+  in04: [
+    { rotulo: 'SMTP para envio', texto: 'SMTP, nas portas 25, 465 ou 587, realiza o envio de e-mails' },
+    { rotulo: 'POP3 versus IMAP', texto: 'POP3 baixa mensagens, em regra removendo-as do servidor, enquanto IMAP sincroniza mensagens mantendo-as no servidor' },
+    { rotulo: 'modelos de computação em nuvem', texto: 'em nuvem, IaaS fornece infraestrutura, PaaS fornece plataforma de desenvolvimento e SaaS entrega software pronto ao usuário final' },
+  ],
+};
+
+function obterAspectosTiInfo(nucleo: NucleoTiInfo): AspectoTiInfo[] {
+  return ASPECTOS_TI_INFO[nucleo.id] || [
+    { rotulo: nucleo.tema, texto: nucleo.correta },
+  ];
+}
+
 export function gerarQuestoesExatasTiContabMassivo(): Questao[] {
   const lista: Questao[] = [];
   let seq = 1;
@@ -708,6 +764,9 @@ export function gerarQuestoesExatasTiContabMassivo(): Questao[] {
       const bancaMC = BANCAS_PADRAO[(nIdx + cIdx) % BANCAS_PADRAO.length];
       const bancaCE = cIdx % 2 === 0 ? 'CEBRASPE / CESPE' : BANCAS_PADRAO[(nIdx * 3 + cIdx) % BANCAS_PADRAO.length];
       const ano = 2023 + ((nIdx + cIdx) % 4);
+      const aspectos = obterAspectosTiInfo(n);
+      const aspecto = aspectos[cIdx % aspectos.length];
+      const regraFoco = aspecto.texto.charAt(0).toUpperCase() + aspecto.texto.slice(1) + '.';
 
       lista.push(
         criarMC({
@@ -721,14 +780,14 @@ export function gerarQuestoesExatasTiContabMassivo(): Questao[] {
           disciplinaId: n.disciplinaId,
           topicoId: n.topicoId,
           topicoNome: n.topicoNome,
-          enunciado: `(${bancaMC}) ${ctx}, avalia-se conhecimento técnico sobre ${n.tema}. Assinale a alternativa tecnicamente correta:`,
-          corretaTexto: n.correta.charAt(0).toUpperCase() + n.correta.slice(1) + '.',
+          enunciado: `(${bancaMC}) ${ctx}, avalia-se conhecimento técnico sobre ${n.tema}, com foco em ${aspecto.rotulo}. Assinale a alternativa tecnicamente correta:`,
+          corretaTexto: regraFoco,
           corretaJust: `Em conformidade técnica com ${n.fundamento}.`,
           distratores: n.distratores.map((d) => ({
             texto: d.charAt(0).toUpperCase() + d.slice(1) + '.',
             just: `Conceito incorreto segundo ${n.fundamento}.`,
           })),
-          explicacao: `${n.fundamento}: ${n.correta}.`,
+          explicacao: `${n.fundamento}: no recorte cobrado (${aspecto.rotulo}), a regra técnica correta é que ${aspecto.texto}. Regra completa do núcleo: ${n.correta}.`,
           conceitoChave: n.fundamento,
           armadilha: 'Inversão de chaves na assinatura digital, troca de WHERE/HAVING ou confusão entre backups/protocolos.',
           estrategia: 'Associe cada protocolo ou conceito à sua função exata antes de marcar.',
@@ -738,7 +797,17 @@ export function gerarQuestoesExatasTiContabMassivo(): Questao[] {
         })
       );
 
-      const ehCerto = (nIdx + cIdx) % 2 === 0;
+      const modoAssertiva = cIdx % 4;
+      const aspectoAlternativo = aspectos[(cIdx + 1) % aspectos.length];
+      const tesesIncorretas = [n.falsa, ...n.distratores];
+      const assertivaJulgada =
+        modoAssertiva === 0
+          ? aspecto.texto
+          : modoAssertiva === 1
+          ? aspectoAlternativo.texto
+          : tesesIncorretas[(cIdx + nIdx) % tesesIncorretas.length];
+      const ehCerto = modoAssertiva <= 1;
+      const aspectoResposta = modoAssertiva === 1 ? aspectoAlternativo : aspecto;
       lista.push(
         criarCE({
           id: `ex-ti-ce-${seq++}`,
@@ -751,10 +820,12 @@ export function gerarQuestoesExatasTiContabMassivo(): Questao[] {
           disciplinaId: n.disciplinaId,
           topicoId: n.topicoId,
           topicoNome: n.topicoNome,
-          enunciado: `${ctx}, acerca de ${n.tema}, julgue o item seguinte: ${ehCerto ? n.correta : n.falsa}.`,
+          enunciado: `${ctx}, acerca de ${n.tema}, julgue o item seguinte: ${assertivaJulgada}.`,
           gabarito: ehCerto ? 'C' : 'E',
-          explicacao: `${n.fundamento}: ${n.correta}.`,
-          justC: ehCerto ? 'CORRETA. Tecnicamente exata.' : 'INCORRETA. Há inversão técnica no enunciado.',
+          explicacao: ehCerto
+            ? `CERTO. ${n.fundamento}: no recorte de ${aspectoResposta.rotulo}, a assertiva reproduz a regra técnica vigente (${aspectoResposta.texto}). Regra completa do núcleo: ${n.correta}.`
+            : `ERRADO. A proposição analisada contraria ${n.fundamento}. A regra técnica correta do núcleo é: ${n.correta}.`,
+          justC: ehCerto ? `CORRETA. Reproduz o recorte de ${aspectoResposta.rotulo}.` : 'INCORRETA. Há inversão técnica no enunciado.',
           justE: ehCerto ? 'INCORRETA. A afirmação técnica está correta.' : 'CORRETA. O item contraria os fundamentos técnicos.',
           conceitoChave: n.fundamento,
           armadilha: 'Pegadinha clássica de inversão de conceitos técnicos de TI.',
@@ -766,8 +837,12 @@ export function gerarQuestoesExatasTiContabMassivo(): Questao[] {
       );
 
       if (cIdx < 12) {
-        const dist = n.distratores[cIdx % n.distratores.length];
         const ehCertoEx = (nIdx + cIdx) % 2 === 1;
+        const aspectoExtra = aspectos[(cIdx + 2) % aspectos.length];
+        const tesesIncorretasExtra = [n.falsa, ...n.distratores];
+        const assertivaExtra = ehCertoEx
+          ? aspectoExtra.texto
+          : tesesIncorretasExtra[(cIdx + nIdx + 1) % tesesIncorretasExtra.length];
         const bancaEx = BANCAS_PADRAO[(nIdx + cIdx + 5) % BANCAS_PADRAO.length];
         lista.push(
           criarCE({
@@ -781,10 +856,12 @@ export function gerarQuestoesExatasTiContabMassivo(): Questao[] {
             disciplinaId: n.disciplinaId,
             topicoId: n.topicoId,
             topicoNome: n.topicoNome,
-            enunciado: `Em verificação técnica (${ctx.toLowerCase()}) sobre ${n.tema}, julgue a afirmação: ${ehCertoEx ? n.correta : dist}.`,
+            enunciado: `Em verificação técnica (${ctx.toLowerCase()}) sobre ${n.tema}, julgue a afirmação: ${assertivaExtra}.`,
             gabarito: ehCertoEx ? 'C' : 'E',
-            explicacao: `${n.fundamento}: ${n.correta}.`,
-            justC: ehCertoEx ? 'CORRETA.' : 'INCORRETA.',
+            explicacao: ehCertoEx
+              ? `CERTO. ${n.fundamento}: a proposição reproduz o recorte de ${aspectoExtra.rotulo} (${aspectoExtra.texto}). Regra completa do núcleo: ${n.correta}.`
+              : `ERRADO. A proposição reproduz um distrator técnico e contraria ${n.fundamento}. A regra correta do núcleo é: ${n.correta}.`,
+            justC: ehCertoEx ? `CORRETA. Reproduz o recorte de ${aspectoExtra.rotulo}.` : 'INCORRETA.',
             justE: ehCertoEx ? 'INCORRETA.' : 'CORRETA.',
             conceitoChave: n.fundamento,
             armadilha: 'Distrator técnico comum em provas da PF e carreiras policiais.',

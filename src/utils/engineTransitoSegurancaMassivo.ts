@@ -301,6 +301,126 @@ const CONTEXTOS_TRANSITO = [
   'Em bateria simulada com foco em bancas municipais, estaduais e nacionais',
 ];
 
+
+interface AspectoTransito {
+  rotulo: string;
+  texto: string;
+}
+
+/**
+ * Recortes pedagógicos dos núcleos compostos de trânsito/legislação local.
+ * Cada texto é uma parte literal da tese curada do núcleo, evitando repetição artificial.
+ */
+const ASPECTOS_TRANSITO: Record<string, AspectoTransito[]> = {
+  tr01: [
+    { rotulo: 'fiscalização operacional municipal', texto: 'após a Lei 14.599/2023, o órgão executivo municipal de trânsito passou a fiscalizar circulação, estacionamento, parada e excesso de peso ou dimensões em sua circunscrição' },
+    { rotulo: 'registro, licenciamento e habilitação', texto: 'após a Lei 14.599/2023, o órgão executivo municipal de trânsito também passou a fiscalizar infrações relativas a registro, licenciamento e habilitação em sua circunscrição' },
+    { rotulo: 'limite territorial da competência', texto: 'a competência municipal ampliada pela Lei 14.599/2023 é exercida dentro da circunscrição do órgão executivo municipal de trânsito' },
+  ],
+  tr02: [
+    { rotulo: 'validade da CNH por idade', texto: 'a validade da CNH é de 10 anos para condutores com menos de 50 anos, 5 anos para condutores de 50 a menos de 70 anos e 3 anos para condutores com 70 anos ou mais' },
+    { rotulo: 'requisitos da categoria D', texto: 'a categoria D exige idade mínima de 21 anos e habilitação B há pelo menos 2 anos ou habilitação C há pelo menos 1 ano' },
+    { rotulo: 'barreira por infração gravíssima', texto: 'a categoria D exige ausência de mais de uma infração gravíssima nos últimos 12 meses' },
+  ],
+  tr03: [
+    { rotulo: 'limite de 20 pontos', texto: 'o limite de pontos em 12 meses é de 20 pontos quando o condutor cometeu 2 ou mais infrações gravíssimas' },
+    { rotulo: 'limites de 30 e 40 pontos', texto: 'o limite em 12 meses é de 30 pontos quando houve 1 infração gravíssima e de 40 pontos quando não houve infração gravíssima' },
+    { rotulo: 'limite de quem exerce EAR', texto: 'quem exerce atividade remunerada em veículo possui limite de 40 pontos em 12 meses independentemente da quantidade de infrações gravíssimas' },
+    { rotulo: 'advertência por escrito obrigatória', texto: 'a advertência por escrito do Art. 267 é obrigatória para infração leve ou média quando o condutor não cometeu outra infração nos últimos 12 meses' },
+  ],
+  tr04: [
+    { rotulo: 'embriaguez como perigo abstrato', texto: 'o Art. 306 é crime de perigo abstrato, configurado pela concentração legal de álcool no sangue ou ar alveolar ou por sinais de alteração psicomotora' },
+    { rotulo: 'limites quantitativos da embriaguez', texto: 'a embriaguez ao volante pode ser configurada por concentração igual ou superior a 6 decigramas por litro de sangue ou 0,3 miligrama por litro de ar alveolar' },
+    { rotulo: 'vedação de substituição da pena', texto: 'no homicídio ou lesão grave sob embriaguez, é vedada a substituição da pena privativa por restritiva de direitos conforme o Art. 312-B' },
+  ],
+  tr05: [
+    { rotulo: 'preferência em cruzamento não sinalizado', texto: 'em cruzamento não sinalizado tem preferência quem circula por rodovia, depois quem circula por rotatória e, nos demais casos, o veículo que vier pela direita do condutor' },
+    { rotulo: 'preferência de rodovia e rotatória', texto: 'na ordem de preferência em cruzamento não sinalizado, quem circula por rodovia passa antes de quem circula por rotatória' },
+    { rotulo: 'distância lateral de ciclistas', texto: 'ao ultrapassar bicicleta, deve-se guardar distância lateral mínima de 1,50 metro' },
+  ],
+  tr06: [
+    { rotulo: 'prazo da notificação de autuação', texto: 'a Notificação de Autuação deve ser expedida em no máximo 30 dias da infração, sob pena de arquivamento do AIT' },
+    { rotulo: 'prazo da notificação de penalidade', texto: 'a Notificação de Penalidade deve ser expedida em até 180 dias sem defesa prévia ou 360 dias com defesa tempestiva' },
+    { rotulo: 'decadência do processo administrativo', texto: 'o não cumprimento dos prazos do Art. 282, § 6º, do CTB implica decadência da pretensão punitiva administrativa' },
+  ],
+  cm01: [
+    { rotulo: 'campo de observações no MBFT', texto: 'no MBFT da Resolução 985/2022, o campo de observações é obrigatório sempre que a ficha exigir descrição complementar' },
+    { rotulo: 'autuação por videomonitoramento', texto: 'o videomonitoramento permite autuação online sem abordagem em vias devidamente sinalizadas, conforme a Resolução 909/2022' },
+    { rotulo: 'um AIT para cada infração', texto: 'cada infração de trânsito exige a lavratura de um Auto de Infração de Trânsito próprio' },
+  ],
+  cm02: [
+    { rotulo: 'prazo mínimo de defesa', texto: 'pela Resolução 918/2022 e pelo CTB atualizado, o prazo mínimo para defesa da autuação e indicação de real infrator é de 30 dias da notificação' },
+    { rotulo: 'indicação do real infrator', texto: 'a indicação do real infrator observa o mesmo prazo mínimo de 30 dias da notificação previsto para defesa da autuação' },
+    { rotulo: 'efeito suspensivo do recurso', texto: 'o recurso não julgado no prazo legal de 24 meses ou sem decisão tempestiva tem regime expresso de efeito suspensivo no Art. 285' },
+  ],
+  cm03: [
+    { rotulo: 'formato padrão das placas de regulamentação', texto: 'na Resolução 973/2022, as placas de regulamentação são circulares, com fundo branco e orla vermelha' },
+    { rotulo: 'exceções R-1 e R-2', texto: 'as exceções geométricas das placas de regulamentação são a R-1 Parada Obrigatória, octogonal vermelha, e a R-2 Dê a Preferência, triângulo equilátero invertido' },
+    { rotulo: 'cores das marcas longitudinais', texto: 'linhas longitudinais amarelas separam fluxos opostos e linhas brancas separam fluxos no mesmo sentido' },
+  ],
+  cm04: [
+    { rotulo: 'bicicleta elétrica', texto: 'pela Resolução 996/2023, bicicleta elétrica tem motor auxiliar de até 1.000 watts acionado apenas ao pedalar, sem acelerador, e corte em 32 km/h' },
+    { rotulo: 'dispensa da bicicleta elétrica', texto: 'a bicicleta elétrica enquadrada na Resolução 996/2023 dispensa emplacamento e CNH' },
+    { rotulo: 'ciclomotor', texto: 'o ciclomotor de até 50 cilindradas ou 4 kW e velocidade máxima de 50 km/h exige registro, emplacamento e ACC ou CNH categoria A' },
+    { rotulo: 'erro metrológico do etilômetro', texto: 'na Resolução 432/2013, o erro máximo admissível do etilômetro fixa autuação a partir de 0,05 mg/L, com 0,04 descontado' },
+  ],
+  cm05: [
+    { rotulo: 'regra do banco traseiro infantil', texto: 'crianças com idade inferior a 10 anos que não tenham atingido 1,45 metro de altura devem ser transportadas no banco traseiro' },
+    { rotulo: 'dispositivo de retenção infantil', texto: 'as crianças abrangidas pela regra do Art. 64 devem usar dispositivo de retenção adequado à idade, peso e altura' },
+    { rotulo: 'crianças em motocicletas', texto: 'é proibido transportar em motocicleta criança menor de 10 anos ou sem condições de cuidar da própria segurança, conforme o Art. 244, V, do CTB' },
+  ],
+  li01: [
+    { rotulo: 'estabilidade do servidor', texto: 'no regime estatutário de Imperatriz, a estabilidade adquire-se após 3 anos de efetivo exercício mediante avaliação especial de desempenho' },
+    { rotulo: 'posse e nomeação', texto: 'a posse ocorre no prazo legal após a nomeação do servidor' },
+    { rotulo: 'início do exercício', texto: 'o efetivo desempenho das funções inicia-se com o exercício do cargo' },
+  ],
+  li02: [
+    { rotulo: 'organização do poder executivo', texto: 'a Lei Orgânica de Imperatriz organiza o Poder Executivo municipal, composto pelo Prefeito e por Secretarias como a SETRAN' },
+    { rotulo: 'organização do poder legislativo', texto: 'a Lei Orgânica de Imperatriz organiza o Poder Legislativo municipal exercido pela Câmara Municipal' },
+    { rotulo: 'competência municipal de trânsito', texto: 'o Município exerce competência sobre interesse local, ordenamento territorial e trânsito urbano integrado ao SNT' },
+  ],
+  gm01: [
+    { rotulo: 'policiamento ostensivo comunitário', texto: 'pela Lei 13.022/2014 e pelo STF no Tema 656, é constitucional lei municipal atribuir à Guarda Municipal o policiamento ostensivo comunitário' },
+    { rotulo: 'prisões em flagrante', texto: 'o STF admitiu que a Guarda Municipal realize prisões em flagrante, respeitadas as atribuições das demais forças de segurança' },
+    { rotulo: 'vedação à polícia judiciária', texto: 'a atuação da Guarda Municipal não pode invadir a atividade de polícia judiciária' },
+    { rotulo: 'controle externo pelo Ministério Público', texto: 'o controle externo da atividade da Guarda Municipal cabe ao Ministério Público' },
+  ],
+  gm02: [
+    { rotulo: 'porte funcional sem restrição populacional', texto: 'o STF declarou inconstitucional a restrição populacional do Art. 6º do Estatuto do Desarmamento para guardas municipais' },
+    { rotulo: 'requisitos técnicos do porte', texto: 'o porte funcional de arma de fogo assegurado aos guardas municipais depende do cumprimento dos requisitos técnicos legais' },
+    { rotulo: 'corregedoria e ouvidoria', texto: 'guardas armadas ou com mais de 50 servidores devem possuir corregedoria e ouvidoria próprias e independentes' },
+  ],
+  pc01: [
+    { rotulo: 'princípios institucionais da PCMA', texto: 'a Polícia Civil do Maranhão rege-se pelos princípios da hierarquia, disciplina, legalidade e indivisibilidade' },
+    { rotulo: 'função de polícia judiciária', texto: 'a Polícia Civil exerce funções de polícia judiciária e apuração de infrações penais, exceto as militares' },
+    { rotulo: 'direção por delegado de carreira', texto: 'a atuação da Polícia Civil é dirigida por Delegado de Polícia de carreira' },
+    { rotulo: 'harmonia com a Lei 14.735/2023', texto: 'a organização da Polícia Civil do Maranhão deve harmonizar-se com a Lei Orgânica Nacional das Polícias Civis, Lei 14.735/2023' },
+  ],
+  pc02: [
+    { rotulo: 'aplicação subsidiária da Lei 6.107/1994', texto: 'na ausência de norma específica na Lei 8.508/2006, aplica-se subsidiariamente o Estatuto dos Servidores Públicos Civis do Estado do Maranhão, Lei Estadual 6.107/1994' },
+    { rotulo: 'devido processo disciplinar', texto: 'a aplicação de sanções disciplinares deve observar o devido processo legal e a ampla defesa' },
+    { rotulo: 'proporcionalidade disciplinar', texto: 'as sanções disciplinares devem observar proporcionalidade em relação à infração funcional apurada' },
+  ],
+  gh01: [
+    { rotulo: 'fundação de Imperatriz', texto: 'Imperatriz foi fundada em 16 de julho de 1852 por Frei Manoel Procópio do Coração de Maria às margens do Rio Tocantins' },
+    { rotulo: 'Santa Teresa do Tocantins', texto: 'a povoação que originou Imperatriz era inicialmente chamada Santa Teresa do Tocantins' },
+    { rotulo: 'impacto da BR-010', texto: 'Imperatriz experimentou grande salto demográfico e econômico com a abertura da Rodovia Belém-Brasília, a BR-010, a partir do final da década de 1950' },
+    { rotulo: 'ciclos econômicos', texto: 'a história econômica local passou por ciclos do arroz, madeira, pecuária e celulose' },
+  ],
+  gh02: [
+    { rotulo: 'transição biogeográfica do Maranhão', texto: 'o Maranhão destaca-se como área de transição biogeográfica, com Amazônia a oeste, Cerrado ao centro-sul e Mata dos Cocais ou babaçu' },
+    { rotulo: 'polo regional de Imperatriz', texto: 'Imperatriz é a segunda maior cidade do Maranhão e polo da Região Tocantina ou Sudoeste Maranhense na divisa com o Tocantins' },
+    { rotulo: 'Ponte Dom Affonso Felippe Gregory', texto: 'Imperatriz é ligada ao Tocantins pela Ponte Dom Affonso Felippe Gregory' },
+    { rotulo: 'corredores logísticos', texto: 'a posição estratégica de Imperatriz envolve a BR-010 e a proximidade com a Ferrovia Norte-Sul' },
+  ],
+};
+
+function obterAspectosTransito(nucleo: NucleoTransito): AspectoTransito[] {
+  return ASPECTOS_TRANSITO[nucleo.id] || [
+    { rotulo: nucleo.tema, texto: nucleo.correta },
+  ];
+}
+
 export function gerarQuestoesTransitoSegurancaMassivo(): Questao[] {
   const lista: Questao[] = [];
   let seq = 1;
@@ -463,6 +583,9 @@ export function gerarQuestoesTransitoSegurancaMassivo(): Questao[] {
       const bancaMC = BANCAS_PADRAO[(nIdx + cIdx) % BANCAS_PADRAO.length];
       const bancaCE = cIdx % 2 === 0 ? 'CEBRASPE / CESPE' : BANCAS_PADRAO[(nIdx * 3 + cIdx) % BANCAS_PADRAO.length];
       const ano = 2023 + ((nIdx + cIdx) % 4);
+      const aspectos = obterAspectosTransito(n);
+      const aspecto = aspectos[cIdx % aspectos.length];
+      const regraFoco = aspecto.texto.charAt(0).toUpperCase() + aspecto.texto.slice(1) + '.';
 
       lista.push(
         criarMC({
@@ -476,14 +599,14 @@ export function gerarQuestoesTransitoSegurancaMassivo(): Questao[] {
           disciplinaId: n.disciplinaId,
           topicoId: n.topicoId,
           topicoNome: n.topicoNome,
-          enunciado: `(${bancaMC}) ${ctx}, analisa-se regra essencial sobre ${n.tema}. Com base na legislação vigente e na jurisprudência atualizada, assinale a alternativa correta:`,
-          corretaTexto: n.correta.charAt(0).toUpperCase() + n.correta.slice(1) + '.',
+          enunciado: `(${bancaMC}) ${ctx}, analisa-se regra essencial sobre ${n.tema}, com foco em ${aspecto.rotulo}. Com base na legislação vigente e na jurisprudência atualizada, assinale a alternativa correta:`,
+          corretaTexto: regraFoco,
           corretaJust: `Em exata conformidade com ${n.fundamento}.`,
           distratores: n.distratores.map((d) => ({
             texto: d.charAt(0).toUpperCase() + d.slice(1) + '.',
             just: `Contraria diretamente ${n.fundamento}.`,
           })),
-          explicacao: `${n.fundamento}: ${n.correta}.`,
+          explicacao: `${n.fundamento}: no recorte cobrado (${aspecto.rotulo}), a regra correta é que ${aspecto.texto}. Regra completa do núcleo: ${n.correta}.`,
           conceitoChave: n.fundamento,
           armadilha: 'Cobrança de normas desatualizadas (antes das Leis 14.071/20, 14.229/21, 14.599/23 ou RE 608.588/25).',
           estrategia: 'Verifique datas de vigência das alterações recentes do CTB, Resoluções do CONTRAN e decisões recentes do STF.',
@@ -493,7 +616,17 @@ export function gerarQuestoesTransitoSegurancaMassivo(): Questao[] {
         })
       );
 
-      const ehCerto = (nIdx + cIdx) % 2 === 0;
+      const modoAssertiva = cIdx % 4;
+      const aspectoAlternativo = aspectos[(cIdx + 1) % aspectos.length];
+      const tesesIncorretas = [n.falsa, ...n.distratores];
+      const assertivaJulgada =
+        modoAssertiva === 0
+          ? aspecto.texto
+          : modoAssertiva === 1
+          ? aspectoAlternativo.texto
+          : tesesIncorretas[(cIdx + nIdx) % tesesIncorretas.length];
+      const ehCerto = modoAssertiva <= 1;
+      const aspectoResposta = modoAssertiva === 1 ? aspectoAlternativo : aspecto;
       lista.push(
         criarCE({
           id: `trm-nuc-ce-${seq++}`,
@@ -506,10 +639,12 @@ export function gerarQuestoesTransitoSegurancaMassivo(): Questao[] {
           disciplinaId: n.disciplinaId,
           topicoId: n.topicoId,
           topicoNome: n.topicoNome,
-          enunciado: `${ctx}, no tocante a ${n.tema}, julgue o item a seguir: ${ehCerto ? n.correta : n.falsa}.`,
+          enunciado: `${ctx}, no tocante a ${n.tema}, julgue o item a seguir: ${assertivaJulgada}.`,
           gabarito: ehCerto ? 'C' : 'E',
-          explicacao: `${n.fundamento}: ${n.correta}.`,
-          justC: ehCerto ? `CORRETA. Corresponde fielmente a ${n.fundamento}.` : `INCORRETA. O item viola ${n.fundamento}.`,
+          explicacao: ehCerto
+            ? `CERTO. ${n.fundamento}: no recorte de ${aspectoResposta.rotulo}, a assertiva reproduz a regra vigente (${aspectoResposta.texto}). Regra completa do núcleo: ${n.correta}.`
+            : `ERRADO. A proposição analisada contraria ${n.fundamento}. A regra correta do núcleo é: ${n.correta}.`,
+          justC: ehCerto ? `CORRETA. Corresponde fielmente ao recorte de ${aspectoResposta.rotulo}.` : `INCORRETA. O item viola ${n.fundamento}.`,
           justE: ehCerto ? `INCORRETA. A afirmação está correta nos termos de ${n.fundamento}.` : `CORRETA. O item apresenta tese superada ou contrária a ${n.fundamento}.`,
           conceitoChave: n.fundamento,
           armadilha: 'Troca de prazos, competências de órgãos do SNT ou limites legais municipais/estaduais.',
@@ -522,8 +657,12 @@ export function gerarQuestoesTransitoSegurancaMassivo(): Questao[] {
 
       if (cIdx < focosExtras.length) {
         const foco = focosExtras[cIdx];
-        const distFalso = n.distratores[cIdx % n.distratores.length];
         const ehCertoExtra = (nIdx + cIdx) % 2 === 1;
+        const aspectoExtra = aspectos[(cIdx + 2) % aspectos.length];
+        const tesesIncorretasExtra = [n.falsa, ...n.distratores];
+        const assertivaExtra = ehCertoExtra
+          ? aspectoExtra.texto
+          : tesesIncorretasExtra[(cIdx + nIdx + 1) % tesesIncorretasExtra.length];
         const bancaEx = BANCAS_PADRAO[(nIdx + cIdx + 4) % BANCAS_PADRAO.length];
         lista.push(
           criarCE({
@@ -537,10 +676,12 @@ export function gerarQuestoesTransitoSegurancaMassivo(): Questao[] {
             disciplinaId: n.disciplinaId,
             topicoId: n.topicoId,
             topicoNome: n.topicoNome,
-            enunciado: `Analisando ${n.tema} ${foco}, julgue a proposição seguinte: ${ehCertoExtra ? n.correta : distFalso}.`,
+            enunciado: `Analisando ${n.tema} ${foco}, julgue a proposição seguinte: ${assertivaExtra}.`,
             gabarito: ehCertoExtra ? 'C' : 'E',
-            explicacao: `${n.fundamento}: ${n.correta}.`,
-            justC: ehCertoExtra ? `CORRETA. Reproduz fielmente ${n.fundamento}.` : `INCORRETA. Contraria diretamente ${n.fundamento}.`,
+            explicacao: ehCertoExtra
+              ? `CERTO. ${n.fundamento}: a proposição reproduz o recorte de ${aspectoExtra.rotulo} (${aspectoExtra.texto}). Regra completa do núcleo: ${n.correta}.`
+              : `ERRADO. A proposição reproduz um distrator clássico e contraria ${n.fundamento}. A regra correta do núcleo é: ${n.correta}.`,
+            justC: ehCertoExtra ? `CORRETA. Reproduz fielmente o recorte de ${aspectoExtra.rotulo}.` : `INCORRETA. Contraria diretamente ${n.fundamento}.`,
             justE: ehCertoExtra ? `INCORRETA. A proposição está plenamente correta.` : `CORRETA. Trata-se de erro clássico rejeitado por ${n.fundamento}.`,
             conceitoChave: n.fundamento,
             armadilha: 'Pegadinha de exceções normativas ou confusão de competência.',
