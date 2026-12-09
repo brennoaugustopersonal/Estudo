@@ -14,7 +14,7 @@ import { selecionarQuestoesAdaptativas } from '../utils/adaptiveSelection';
 import { RecortadorProvaPanel } from './RecortadorProvaPanel';
 import { QuestionExplanation } from './QuestionExplanation';
 import { CadernoLongoPlayer } from './CadernoLongoPlayer';
-import { Questao } from '../types';
+import { Questao, TipoErroClassificacao } from '../types';
 import {
   Clock,
   CheckCircle2,
@@ -70,6 +70,7 @@ export const SimuladoView: React.FC = () => {
     setSimuladoPreset,
     tentativas,
     itensRevisao,
+    atualizarTipoErroTentativa,
   } = useApp();
 
   // Abas do Estúdio de Provas
@@ -1753,6 +1754,8 @@ export const SimuladoView: React.FC = () => {
                   const resp = respostas[q.id];
                   const acertou = resp && resp.toUpperCase() === q.gabaritoOficial.toUpperCase();
                   const emBranco = !resp;
+                  const tentativaRegistrada = tentativas.find((t) => t.questaoId === q.id);
+                  const tipoErroAtual = tentativaRegistrada?.tipoErro;
 
                   return (
                     <div
@@ -1805,9 +1808,37 @@ export const SimuladoView: React.FC = () => {
                           <span className="text-slate-500 mr-1.5">Gabarito Oficial:</span>
                           <strong className="text-emerald-700">Opção {q.gabaritoOficial}</strong>
                         </div>
+                        {resp && !acertou && (
+                          <label className="flex items-center gap-1.5 text-slate-600">
+                            <span>Motivo do erro:</span>
+                            <select
+                              value={tipoErroAtual || 'FALTA_CONHECIMENTO'}
+                              onChange={(e) =>
+                                atualizarTipoErroTentativa(
+                                  q.id,
+                                  e.target.value as TipoErroClassificacao
+                                )
+                              }
+                              className="text-xs font-medium px-2 py-1 rounded bg-white border border-slate-300 text-slate-800 focus:outline-none"
+                            >
+                              <option value="FALTA_CONHECIMENTO">Falta de Conhecimento</option>
+                              <option value="DESATENCAO">Desatenção / Pegadinha</option>
+                              <option value="INTERPRETACAO">Erro de Interpretação</option>
+                              <option value="CONFUSAO_CONCEITUAL">Confusão entre Conceitos</option>
+                              <option value="ESQUECIMENTO">Esquecimento</option>
+                              <option value="FALTA_TEMPO">Falta de Tempo</option>
+                              <option value="CHUTE">Chute</option>
+                            </select>
+                          </label>
+                        )}
                       </div>
 
-                      <QuestionExplanation questao={q} compact mostrarAcoes={false} />
+                      <QuestionExplanation
+                        questao={q}
+                        tipoErro={tipoErroAtual}
+                        compact
+                        mostrarAcoes={false}
+                      />
                     </div>
                   );
                 })}

@@ -5,7 +5,7 @@ import { QuestionExplanation } from './QuestionExplanation';
 import { RotateCw, CheckCircle2, Calendar } from 'lucide-react';
 
 export const SpacedReviewView: React.FC = () => {
-  const { itensRevisao, todasQuestoes, registrarTentativa, setAbaAtiva } = useApp();
+  const { itensRevisao, todasQuestoes, registrarTentativa, setAbaAtiva, tentativas } = useApp();
   const [itemAtivoIndex, setItemAtivoIndex] = useState(0);
   const [revelado, setRevelado] = useState(false);
   const [ultimoFeedback, setUltimoFeedback] = useState<string | null>(null);
@@ -27,6 +27,9 @@ export const SpacedReviewView: React.FC = () => {
   const questaoAssociada = itemAtual
     ? todasQuestoes.find((q) => q.id === itemAtual.questaoId) || null
     : null;
+  const tipoErroRecente = questaoAssociada
+    ? tentativas.find((t) => t.questaoId === questaoAssociada.id)?.tipoErro
+    : undefined;
 
   const proximaDataFormatada = obterProximaDataRevisaoFormatada(itensRevisao, hojeIso);
 
@@ -174,7 +177,7 @@ export const SpacedReviewView: React.FC = () => {
                 <span className="font-bold text-sm block text-emerald-950">
                   Gabarito Oficial: Letra {questaoAssociada.gabaritoOficial}
                 </span>
-                <QuestionExplanation questao={questaoAssociada} compact mostrarAcoes={false} />
+                <QuestionExplanation questao={questaoAssociada} tipoErro={tipoErroRecente} compact mostrarAcoes={false} />
               </div>
 
               {/* Avaliação do Aluno para recalcular intervalo SM-2 */}

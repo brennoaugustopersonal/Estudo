@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { Questao, TentativaRegistro } from '../types';
 import { montarComentarioPedagogico } from '../utils/questionPedagogy';
 import { sanitizarUrlExterna } from '../utils/urlSecurity';
@@ -33,6 +33,7 @@ export const QuestionExplanation: React.FC<QuestionExplanationProps> = ({
   mostrarAcoes = true,
 }) => {
   const { abrirQuestoesComFiltro } = useApp();
+  const [mostrarJustificativas, setMostrarJustificativas] = useState(!compact);
   const comentario = montarComentarioPedagogico(questao, tipoErro);
   const fonteSegura = sanitizarUrlExterna(comentario.fonteOficialUrl);
 
@@ -111,23 +112,32 @@ export const QuestionExplanation: React.FC<QuestionExplanationProps> = ({
         </div>
 
         {comentario.justificativas.length > 0 && (
-          <details className="bg-white rounded-lg border border-slate-100 group" open={!compact}>
-            <summary className="cursor-pointer list-none px-3 py-2.5 font-bold text-slate-900 flex items-center justify-between">
+          <div className="bg-white rounded-lg border border-slate-100">
+            <button
+              type="button"
+              onClick={() => setMostrarJustificativas((prev) => !prev)}
+              aria-expanded={mostrarJustificativas}
+              className="w-full cursor-pointer px-3 py-2.5 font-bold text-slate-900 flex items-center justify-between text-left"
+            >
               <span className="flex items-center gap-1.5">
                 <Lightbulb className="w-3.5 h-3.5 text-amber-600" />
                 Análise alternativa por alternativa
               </span>
-              <span className="text-[10px] text-slate-400 group-open:hidden">abrir</span>
-            </summary>
-            <div className="px-3 pb-3 space-y-1.5 border-t border-slate-100 pt-2">
-              {comentario.justificativas.map((item) => (
-                <div key={item.letra} className="text-[11px] text-slate-700 bg-slate-50 p-2.5 rounded border border-slate-100">
-                  <strong className="text-slate-900">{item.letra}: </strong>
-                  {item.texto}
-                </div>
-              ))}
-            </div>
-          </details>
+              <span className="text-[10px] text-slate-400">
+                {mostrarJustificativas ? 'ocultar' : 'abrir'}
+              </span>
+            </button>
+            {mostrarJustificativas && (
+              <div className="px-3 pb-3 space-y-1.5 border-t border-slate-100 pt-2">
+                {comentario.justificativas.map((item) => (
+                  <div key={item.letra} className="text-[11px] text-slate-700 bg-slate-50 p-2.5 rounded border border-slate-100">
+                    <strong className="text-slate-900">{item.letra}: </strong>
+                    {item.texto}
+                  </div>
+                ))}
+              </div>
+            )}
+          </div>
         )}
       </div>
 
