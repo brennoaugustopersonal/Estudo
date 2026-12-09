@@ -3,6 +3,7 @@ import {
   QUESTOES_REAIS_DEPEN_2020,
   QUESTOES_REAIS_DEPEN_2020_I31_I40,
   QUESTOES_REAIS_DEPEN_2020_I65_I70,
+  QUESTOES_REAIS_DEPEN_2020_I71_I80,
   QUESTOES_REAIS_FGV_PCMA_2012,
   QUESTOES_REAIS_FGV_PCMA_2012_CONST_ADM,
   QUESTOES_REAIS_PCMA_2018,
@@ -2289,6 +2290,44 @@ const CADERNOS_COMPLETOS_RAW: CadernoCompletoRaw[] = [
       ...q,
       textoBaseId: 'txt-real-depen2020-direitos-humanos',
       blocoId: 'bloco-real-depen2020-direitos-humanos',
+    })),
+  },
+  {
+    id: 'caderno-real-depen2020-i71-i80',
+    concursoId: 'policia-penal',
+    titulo: 'Simulado Real DEPEN 2020/2021 — itens oficiais 71 a 80',
+    subtitulo: 'Recorte oficial verificado Cebraspe da prova de Agente Federal de Execução Penal: regras mínimas da ONU e legislação especial penal. Não é a prova completa.',
+    banca: 'CEBRASPE / CESPE',
+    anoReferencia: 2021,
+    formato: 'CERTO_ERRADO',
+    duracaoMinutos: 20,
+    fatorPenalidade: 1,
+    notaCortePercentual: 50,
+    textosBase: [
+      {
+        id: 'txt-real-depen2020-legislacao',
+        titulo: 'Recorte oficial DEPEN 2020/2021 — regras mínimas e legislação especial',
+        referencia: 'Caderno oficial Cebraspe DEPEN Edital nº 1/2020, aplicação 27/06/2021 — cargo 8 Agente Federal de Execução Penal — itens 71 a 80',
+        categoria: 'LEGISLACAO_ESPECIAL',
+        paragrafos: ['De acordo com as regras mínimas da ONU para o tratamento de pessoas presas e com base na legislação especial penal, julgue os itens a seguir.'],
+      },
+    ],
+    blocos: [
+      {
+        id: 'bloco-real-depen2020-legislacao',
+        nome: 'Itens 71–80 — Regras mínimas e legislação especial',
+        descricao: 'Regras Mandela, infiltração, armas, drogas, tortura, abuso de autoridade, organização criminosa e porte funcional.',
+        notaMinimaBloco: 5,
+        questoesIds: [
+          'real-depen2020-i71', 'real-depen2020-i72', 'real-depen2020-i73', 'real-depen2020-i74', 'real-depen2020-i75',
+          'real-depen2020-i76', 'real-depen2020-i77', 'real-depen2020-i78', 'real-depen2020-i79', 'real-depen2020-i80',
+        ],
+      },
+    ],
+    questoes: QUESTOES_REAIS_DEPEN_2020_I71_I80.map((q) => ({
+      ...q,
+      textoBaseId: 'txt-real-depen2020-legislacao',
+      blocoId: 'bloco-real-depen2020-legislacao',
     })),
   },
   {
