@@ -27,6 +27,7 @@ import {
   QUESTOES_REAIS_PF_2021,
   QUESTOES_REAIS_PCMA_DELEGADO_2026,
   QUESTOES_REAIS_PCMA_DELEGADO_2026_Q35_Q40,
+  QUESTOES_REAIS_PCMA_DELEGADO_2026_Q41_Q50,
   QUESTOES_REAIS_PF_2025_BLOCO1,
   QUESTOES_REAIS_PF_2025_I1_I16,
   QUESTOES_REAIS_PF_2025_I35_I44,
@@ -2481,6 +2482,46 @@ const CADERNOS_COMPLETOS_RAW: CadernoCompletoRaw[] = [
       ...q,
       textoBaseId: 'txt-real-pmma2026-uc-logica',
       blocoId: 'bloco-real-pmma2026-uc-logica',
+    })),
+  },
+  {
+    id: 'caderno-real-pcmadelegado2026-q41-q50',
+    concursoId: 'pcma-investigador',
+    titulo: 'Simulado Real PCMA Delegado 2026 — questões oficiais válidas 41 a 50',
+    subtitulo: 'Recorte oficial múltipla escolha do caderno Cebraspe PCMA Delegado 2026: Medicina Legal e Direitos Humanos; q46 anulada. Não é a prova completa.',
+    banca: 'CEBRASPE / CESPE',
+    anoReferencia: 2026,
+    formato: 'MULTIPLA_ESCOLHA',
+    duracaoMinutos: 27,
+    fatorPenalidade: 0,
+    notaCortePercentual: 50,
+    textosBase: [
+      {
+        id: 'txt-real-pcmadelegado2026-q41-50',
+        titulo: 'Comandos oficiais — PCMA Delegado 2026 q41–50',
+        referencia: 'Caderno oficial 244_PCMA_DELEGADO_001_01 — questões válidas 41 a 50',
+        categoria: 'LEGISLACAO_ESPECIAL',
+        paragrafos: [
+          'As questões 41 a 44 trataram de entomologia forense, Protocolo de Minnesota, docimásias e substâncias cáusticas.',
+          'As questões 45 e 47 a 50 trataram de dimensões dos direitos humanos, Pacto de San José, Corte Interamericana, Convenção 169 da OIT e uso da força; a questão 46 foi anulada.',
+        ],
+      },
+    ],
+    blocos: [
+      {
+        id: 'bloco-real-pcmadelegado2026-q41-50',
+        nome: 'Questões válidas 41–50 — Medicina Legal e Direitos Humanos',
+        descricao: 'Entomologia, Minnesota, docimásias, cáusticos e instrumentos internacionais de direitos humanos.',
+        notaMinimaBloco: 4,
+        questoesIds: [
+          'real-pcmadelegado2026-q41', 'real-pcmadelegado2026-q42', 'real-pcmadelegado2026-q43', 'real-pcmadelegado2026-q44', 'real-pcmadelegado2026-q45', 'real-pcmadelegado2026-q47', 'real-pcmadelegado2026-q48', 'real-pcmadelegado2026-q49', 'real-pcmadelegado2026-q50',
+        ],
+      },
+    ],
+    questoes: QUESTOES_REAIS_PCMA_DELEGADO_2026_Q41_Q50.map((q) => ({
+      ...q,
+      textoBaseId: 'txt-real-pcmadelegado2026-q41-50',
+      blocoId: 'bloco-real-pcmadelegado2026-q41-50',
     })),
   },
   {
