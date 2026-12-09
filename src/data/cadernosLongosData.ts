@@ -1,4 +1,10 @@
 import { CadernoCompletoOficial } from '../types/autonomy';
+import {
+  QUESTOES_REAIS_PCMA_2018,
+  QUESTOES_REAIS_PF_2025_BLOCO1,
+  TEXTO_REAL_PCMA2018_ASSEDIO,
+  TEXTO_REAL_PCMA2018_AVIACAO,
+} from './questoesReaisOficiais';
 
 type QuestaoCadernoRaw = Omit<
   CadernoCompletoOficial['questoes'][number],
@@ -1699,6 +1705,130 @@ const CADERNOS_COMPLETOS_RAW: CadernoCompletoRaw[] = [
         statusLegislacao: 'VIGENTE',
       },
     ],
+  },
+
+  // =========================================================
+  // RECORTES OFICIAIS REAIS VERIFICADOS — PROVAS PÚBLICAS CEBRASPE
+  // =========================================================
+  {
+    id: 'caderno-real-pcma2018-investigador-q1-q10',
+    concursoId: 'pcma-investigador',
+    titulo: 'Simulado Real PCMA 2018 — Investigador, questões oficiais 1 a 10',
+    subtitulo: 'Recorte oficial verificado do caderno Cebraspe de Conhecimentos Gerais: Língua Portuguesa com textos-base e Administração/Ética, questões 1–10.',
+    banca: 'CEBRASPE / CESPE',
+    anoReferencia: 2018,
+    formato: 'MULTIPLA_ESCOLHA',
+    duracaoMinutos: 25,
+    fatorPenalidade: 0,
+    notaCortePercentual: 50,
+    textosBase: [
+      {
+        id: 'txt-real-pcma2018-aviação',
+        titulo: 'Texto 1A1AAA — Ano mais seguro da aviação',
+        referencia: 'Caderno oficial Cebraspe PCMA 2018 · texto transcrito com normalização editorial mínima',
+        categoria: 'PORTUGUES',
+        paragrafos: TEXTO_REAL_PCMA2018_AVIACAO.split('\n\n'),
+      },
+      {
+        id: 'txt-real-pcma2018-assedio',
+        titulo: 'Texto 1A1BBB — Assédio sexual no trabalho',
+        referencia: 'Caderno oficial Cebraspe PCMA 2018 · texto transcrito com normalização editorial mínima',
+        categoria: 'PORTUGUES',
+        paragrafos: TEXTO_REAL_PCMA2018_ASSEDIO.split('\n\n'),
+      },
+      {
+        id: 'txt-real-pcma2018-independente',
+        titulo: 'Questões independentes — Administração e Ética',
+        referencia: 'As questões 6 a 10 não dependem de texto-base no caderno oficial.',
+        categoria: 'CASO_POLICIAL',
+        paragrafos: [
+          'As questões deste bloco foram transcritas da prova oficial e não dependem de texto-base. Leia cada comando com atenção às alternativas completas antes de responder.',
+        ],
+      },
+    ],
+    blocos: [
+      {
+        id: 'bloco-real-pcma2018-portugues',
+        nome: 'Questões 1–5 — Língua Portuguesa',
+        descricao: 'Interpretação, referenciação, pontuação, reescrita, função sintática e conectivos.',
+        notaMinimaBloco: 2,
+        questoesIds: ['real-pcma2018-q01', 'real-pcma2018-q02', 'real-pcma2018-q03', 'real-pcma2018-q04', 'real-pcma2018-q05'],
+      },
+      {
+        id: 'bloco-real-pcma2018-administracao',
+        nome: 'Questões 6–10 — Administração e Ética',
+        descricao: 'Funções administrativas, poder, liderança e Código de Ética do Servidor Público.',
+        notaMinimaBloco: 2,
+        questoesIds: ['real-pcma2018-q06', 'real-pcma2018-q07', 'real-pcma2018-q08', 'real-pcma2018-q09', 'real-pcma2018-q10'],
+      },
+    ],
+    questoes: QUESTOES_REAIS_PCMA_2018.map((q) => ({
+      ...q,
+      textoBaseId:
+        q.numeroOriginal <= 2
+          ? 'txt-real-pcma2018-aviação'
+          : q.numeroOriginal <= 5
+            ? 'txt-real-pcma2018-assedio'
+            : 'txt-real-pcma2018-independente',
+      blocoId: q.numeroOriginal <= 5 ? 'bloco-real-pcma2018-portugues' : 'bloco-real-pcma2018-administracao',
+    })),
+  },
+  {
+    id: 'caderno-real-pf2025-bloco1-i17-i34',
+    concursoId: 'pf-agente',
+    titulo: 'Simulado Real PF 2025 — Bloco I, itens jurídicos 17 a 34',
+    subtitulo: 'Recorte oficial Certo/Errado do caderno Cebraspe PF 2025: Constitucional, Penal, Processual Penal e Direitos Humanos, com penalidade 1:1.',
+    banca: 'CEBRASPE / CESPE',
+    anoReferencia: 2025,
+    formato: 'CERTO_ERRADO',
+    duracaoMinutos: 35,
+    fatorPenalidade: 1,
+    notaCortePercentual: 40,
+    textosBase: [
+      {
+        id: 'txt-real-pf2025-bloco1',
+        titulo: 'Recorte jurídico oficial — PF 2025',
+        referencia: 'Caderno oficial 106_PF_CB2_01 · itens 17 a 34; enunciados transcritos com normalização editorial mínima',
+        categoria: 'LEGISLACAO_ESPECIAL',
+        paragrafos: [
+          'Este recorte reproduz itens objetivos Certo/Errado da prova real PF 2025. Os itens foram selecionados por formarem um núcleo jurídico contínuo e verificável no caderno oficial e no gabarito definitivo da banca.',
+          'Como na prova original, cada item errado anula um item certo. Em caso de dúvida relevante, deixar em branco pode ser estrategicamente melhor do que chutar.',
+        ],
+      },
+    ],
+    blocos: [
+      {
+        id: 'bloco-real-pf2025-constitucional',
+        nome: 'Itens 17–22 — Constitucional e segurança pública',
+        descricao: 'Sigilo, forma/sistema de governo, segurança pública, meio ambiente e terras indígenas.',
+        notaMinimaBloco: 2,
+        questoesIds: ['real-pf2025-i17', 'real-pf2025-i18', 'real-pf2025-i19', 'real-pf2025-i20', 'real-pf2025-i21', 'real-pf2025-i22'],
+      },
+      {
+        id: 'bloco-real-pf2025-penal-processual',
+        nome: 'Itens 23–28 — Penal e Processual Penal',
+        descricao: 'Prevaricação, roubo, furto, inquérito policial e lei penal no espaço.',
+        notaMinimaBloco: 2,
+        questoesIds: ['real-pf2025-i23', 'real-pf2025-i24', 'real-pf2025-i25', 'real-pf2025-i26', 'real-pf2025-i27', 'real-pf2025-i28'],
+      },
+      {
+        id: 'bloco-real-pf2025-direitos-humanos',
+        nome: 'Itens 29–34 — Direitos Humanos',
+        descricao: 'Regras de Mandela, devido processo internacional, tortura e refugiados.',
+        notaMinimaBloco: 2,
+        questoesIds: ['real-pf2025-i29', 'real-pf2025-i30', 'real-pf2025-i31', 'real-pf2025-i32', 'real-pf2025-i33', 'real-pf2025-i34'],
+      },
+    ],
+    questoes: QUESTOES_REAIS_PF_2025_BLOCO1.map((q) => ({
+      ...q,
+      textoBaseId: 'txt-real-pf2025-bloco1',
+      blocoId:
+        q.numeroOriginal <= 22
+          ? 'bloco-real-pf2025-constitucional'
+          : q.numeroOriginal <= 28
+            ? 'bloco-real-pf2025-penal-processual'
+            : 'bloco-real-pf2025-direitos-humanos',
+    })),
   },
 ];
 

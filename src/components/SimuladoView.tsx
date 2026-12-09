@@ -764,7 +764,7 @@ export const SimuladoView: React.FC = () => {
               }`}
             >
               <BookOpenText className="w-3.5 h-3.5 shrink-0" />
-              <span>1. Cadernos Longos (7 Carreiras)</span>
+              <span>1. Cadernos Longos e Recortes Oficiais</span>
             </button>
 
             <button

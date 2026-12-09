@@ -9,6 +9,7 @@ import { QUESTOES_EXPANSAO_PF_PRF } from './questoesExpansaoPFPRF';
 import { gerarBancoQuestoesMassivo } from '../utils/questionBankEngine';
 import { gerarQuestoesPcma2026 } from './questoesExpansaoPcma2026';
 import { gerarQuestoesCarreiras2026 } from './questoesExpansaoCarreiras2026';
+import { QUESTOES_REAIS_OFICIAIS } from './questoesReaisOficiais';
 
 function padronizarBancaExibicao(banca: string): string {
   const upper = banca.toUpperCase();
@@ -2073,6 +2074,7 @@ const QUESTOES_CURADAS_BRUTAS: Questao[] = [
   ...QUESTOES_EXPANSAO_CARREIRAS_1,
   ...QUESTOES_EXPANSAO_CARREIRAS_2,
   ...QUESTOES_EXPANSAO_PF_PRF,
+  ...QUESTOES_REAIS_OFICIAIS,
   ...gerarQuestoesPcma2026(),
   ...gerarQuestoesCarreiras2026(),
 ];
@@ -2089,17 +2091,34 @@ const ENUNCIADOS_CURADOS = new Set(
   )
 );
 
+const IDS_REAIS_VERIFICADOS = new Set(QUESTOES_REAIS_OFICIAIS.map((q) => q.id));
+
 export const QUESTOES_DATA: Questao[] = [
   ...QUESTOES_CURADAS_BRUTAS,
   ...gerarBancoQuestoesMassivo(IDS_CURADOS, ENUNCIADOS_CURADOS),
 ].map((q) => {
   const canon = DISCIPLINA_CANONICA[q.disciplinaId];
-  return {
+  const canonico = {
     ...q,
     banca: padronizarBancaExibicao(q.banca),
     disciplinaId: canon ? canon.id : q.disciplinaId,
     disciplinaNome: canon ? canon.nome : q.disciplinaNome,
   };
+
+  if (canonico.tipo === 'REAL' && !IDS_REAIS_VERIFICADOS.has(canonico.id)) {
+    return {
+      ...canonico,
+      tipo: 'ADAPTADA',
+      notaAdaptacao:
+        canonico.notaAdaptacao ||
+        'Item legado preservado como adaptação/inspiração de prova porque o enunciado e o gabarito não foram revalidados integralmente contra caderno oficial público.',
+      fonteNome: canonico.fonteNome.startsWith('[ADAPTADA]')
+        ? canonico.fonteNome
+        : `[ADAPTADA] ${canonico.fonteNome}`,
+    };
+  }
+
+  return canonico;
 });
 
 
