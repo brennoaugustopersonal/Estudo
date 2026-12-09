@@ -24,6 +24,7 @@ import {
   QUESTOES_REAIS_PCMA_DELEGADO_2026,
   QUESTOES_REAIS_PCMA_DELEGADO_2026_Q35_Q40,
   QUESTOES_REAIS_PCMA_DELEGADO_2026_Q41_Q50,
+  QUESTOES_REAIS_PCMA_DELEGADO_2026_Q53_Q60,
   QUESTOES_REAIS_PF_2018,
   QUESTOES_REAIS_PF_2021,
   QUESTOES_REAIS_PF_2025_BLOCO1,
@@ -43,7 +44,7 @@ import {
 import { CADERNOS_COMPLETOS_DATA } from '../data/cadernosLongosData';
 
 test('questões reais oficiais possuem procedência, gabarito e comentário por alternativa', () => {
-  assert.equal(QUESTOES_REAIS_OFICIAIS.length, 369);
+  assert.equal(QUESTOES_REAIS_OFICIAIS.length, 376);
   assert.ok(QUESTOES_REAIS_OFICIAIS.every((q) => q.tipo === 'REAL'));
   assert.ok(QUESTOES_REAIS_OFICIAIS.every((q) => q.fonteOficialUrl.startsWith('https://')));
   assert.ok(QUESTOES_REAIS_OFICIAIS.every((q) => q.explicacao.length > 40));
@@ -52,7 +53,7 @@ test('questões reais oficiais possuem procedência, gabarito e comentário por 
   assert.ok(QUESTOES_REAIS_OFICIAIS.every((q) => idsBanco.has(q.id)), 'todas as questões reais devem entrar no banco geral');
   assert.equal(
     QUESTOES_DATA.filter((q) => q.tipo === 'REAL').length,
-    369,
+    376,
     'somente questões com caderno e gabarito oficial verificados podem permanecer como REAL'
   );
 
@@ -264,6 +265,15 @@ test('recortes reais PCMA e PF estão presentes nos cadernos longos com gabarito
   assert.deepEqual(
     QUESTOES_REAIS_PCMA_DELEGADO_2026_Q41_Q50.map((q) => q.gabaritoOficial),
     ['C', 'D', 'E', 'D', 'C', 'C', 'E', 'D', 'A']
+  );
+
+  assert.deepEqual(
+    QUESTOES_REAIS_PCMA_DELEGADO_2026_Q53_Q60.map((q) => q.numeroOriginal),
+    [53, 54, 55, 56, 57, 59, 60]
+  );
+  assert.deepEqual(
+    QUESTOES_REAIS_PCMA_DELEGADO_2026_Q53_Q60.map((q) => q.gabaritoOficial),
+    ['B', 'E', 'D', 'A', 'D', 'E', 'E']
   );
 
   assert.equal(pfLogic.questoes.length, 8);

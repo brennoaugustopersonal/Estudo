@@ -28,6 +28,7 @@ import {
   QUESTOES_REAIS_PCMA_DELEGADO_2026,
   QUESTOES_REAIS_PCMA_DELEGADO_2026_Q35_Q40,
   QUESTOES_REAIS_PCMA_DELEGADO_2026_Q41_Q50,
+  QUESTOES_REAIS_PCMA_DELEGADO_2026_Q53_Q60,
   QUESTOES_REAIS_PF_2025_BLOCO1,
   QUESTOES_REAIS_PF_2025_I1_I16,
   QUESTOES_REAIS_PF_2025_I35_I44,
@@ -2482,6 +2483,46 @@ const CADERNOS_COMPLETOS_RAW: CadernoCompletoRaw[] = [
       ...q,
       textoBaseId: 'txt-real-pmma2026-uc-logica',
       blocoId: 'bloco-real-pmma2026-uc-logica',
+    })),
+  },
+  {
+    id: 'caderno-real-pcmadelegado2026-q53-q60',
+    concursoId: 'pcma-investigador',
+    titulo: 'Simulado Real PCMA Delegado 2026 — questões oficiais válidas 53 a 60',
+    subtitulo: 'Recorte oficial múltipla escolha do caderno Cebraspe PCMA Delegado 2026: Direito Penal; q58 anulada. Não é a prova completa.',
+    banca: 'CEBRASPE / CESPE',
+    anoReferencia: 2026,
+    formato: 'MULTIPLA_ESCOLHA',
+    duracaoMinutos: 21,
+    fatorPenalidade: 0,
+    notaCortePercentual: 50,
+    textosBase: [
+      {
+        id: 'txt-real-pcmadelegado2026-q53-60',
+        titulo: 'Comandos oficiais — PCMA Delegado 2026 q53–60',
+        referencia: 'Caderno oficial 244_PCMA_DELEGADO_001_01 — questões válidas 53 a 60',
+        categoria: 'LEGISLACAO_ESPECIAL',
+        paragrafos: [
+          'As questões válidas 53 a 60 trataram de legalidade penal, lei temporária, tentativa, descriminante putativa, obediência hierárquica, estupro de vulnerável e receptação.',
+          'A questão 58 foi anulada e não integra o recorte.',
+        ],
+      },
+    ],
+    blocos: [
+      {
+        id: 'bloco-real-pcmadelegado2026-q53-60',
+        nome: 'Questões válidas 53–60 — Direito Penal',
+        descricao: 'Legalidade, lei penal no tempo/espaço, iter criminis, excludentes, crimes sexuais e receptação.',
+        notaMinimaBloco: 3,
+        questoesIds: [
+          'real-pcmadelegado2026-q53', 'real-pcmadelegado2026-q54', 'real-pcmadelegado2026-q55', 'real-pcmadelegado2026-q56', 'real-pcmadelegado2026-q57', 'real-pcmadelegado2026-q59', 'real-pcmadelegado2026-q60',
+        ],
+      },
+    ],
+    questoes: QUESTOES_REAIS_PCMA_DELEGADO_2026_Q53_Q60.map((q) => ({
+      ...q,
+      textoBaseId: 'txt-real-pcmadelegado2026-q53-60',
+      blocoId: 'bloco-real-pcmadelegado2026-q53-60',
     })),
   },
   {
