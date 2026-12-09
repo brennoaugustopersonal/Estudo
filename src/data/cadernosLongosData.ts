@@ -25,6 +25,7 @@ import {
   QUESTOES_REAIS_PF_2025_BLOCO1,
   QUESTOES_REAIS_PF_2025_I1_I16,
   QUESTOES_REAIS_PF_2025_I35_I44,
+  QUESTOES_REAIS_PF_2025_I53_I60,
   QUESTOES_REAIS_PMMA_2026_CG,
   QUESTOES_REAIS_PMMA_2026_I1_I21,
   QUESTOES_REAIS_PMMA_2026_I36_I44,
@@ -1907,6 +1908,46 @@ const CADERNOS_COMPLETOS_RAW: CadernoCompletoRaw[] = [
       ...q,
       textoBaseId: 'txt-real-pf2025-legislacao-especial',
       blocoId: 'bloco-real-pf2025-legislacao-especial',
+    })),
+  },
+  {
+    id: 'caderno-real-pf2025-i53-i60',
+    concursoId: 'pf-agente',
+    titulo: 'Simulado Real PF 2025 — Bloco I, itens oficiais 53 a 60',
+    subtitulo: 'Recorte oficial Certo/Errado do caderno Cebraspe PF 2025: lógica sentencial, argumentação, probabilidade, contagem e conjuntos. Não é a prova completa.',
+    banca: 'CEBRASPE / CESPE',
+    anoReferencia: 2025,
+    formato: 'CERTO_ERRADO',
+    duracaoMinutos: 16,
+    fatorPenalidade: 1,
+    notaCortePercentual: 50,
+    textosBase: [
+      {
+        id: 'txt-real-pf2025-logica',
+        titulo: 'Comandos oficiais — lógica PF 2025',
+        referencia: 'Caderno oficial 106_PF_CB2_01 — itens 53 a 60',
+        categoria: 'LEGISLACAO_ESPECIAL',
+        paragrafos: [
+          'Os itens 53 a 56 foram vinculados a estruturas lógicas, lógica de argumentação e lógica sentencial.',
+          'Os itens 57 a 60 foram vinculados à situação hipotética de 1.000 veículos de carga fiscalizados em fronteira, sendo 800 regulares e 200 irregulares.',
+        ],
+      },
+    ],
+    blocos: [
+      {
+        id: 'bloco-real-pf2025-logica',
+        nome: 'Itens 53–60 — Raciocínio lógico',
+        descricao: 'Tabela-verdade, mentiras, condicionais, quantificadores, probabilidade, casa dos pombos e conjuntos.',
+        notaMinimaBloco: 4,
+        questoesIds: [
+          'real-pf2025-i53', 'real-pf2025-i54', 'real-pf2025-i55', 'real-pf2025-i56', 'real-pf2025-i57', 'real-pf2025-i58', 'real-pf2025-i59', 'real-pf2025-i60',
+        ],
+      },
+    ],
+    questoes: QUESTOES_REAIS_PF_2025_I53_I60.map((q) => ({
+      ...q,
+      textoBaseId: 'txt-real-pf2025-logica',
+      blocoId: 'bloco-real-pf2025-logica',
     })),
   },
   {
