@@ -6,6 +6,7 @@ import { TEORIA_EXPANSAO_PROFUNDA_1 } from './teoriaExpansaoProfunda1';
 import { TEORIA_EXPANSAO_PROFUNDA_2 } from './teoriaExpansaoProfunda2';
 import { TEORIA_EXPANSAO_PROFUNDA_3 } from './teoriaExpansaoProfunda3';
 import { TEORIA_EXPANSAO_PF_PRF } from './teoriaExpansaoPFPRF';
+import { TEORIA_EXPANSAO_PCMA_2026, TEORIA_NOVOS_MODULOS_PCMA_2026 } from './teoriaExpansaoPcma2026';
 
 export interface SecaoDoutrinaria {
   titulo: string;
@@ -835,6 +836,7 @@ const CONCURSOS_EXTRA_POR_MODULO: Record<string, string[]> = {
 const TODOS_MODULOS_BRUTOS: ModuloDisciplinaTeoria[] = [
   ...TEORIA_BASE_DATA,
   ...TEORIA_NOVOS_MODULOS_CARREIRAS,
+  ...TEORIA_NOVOS_MODULOS_PCMA_2026,
 ];
 
 export const TEORIA_COMPLETA_DATA: ModuloDisciplinaTeoria[] = TODOS_MODULOS_BRUTOS.map((modulo) => ({
@@ -851,5 +853,6 @@ export const TEORIA_COMPLETA_DATA: ModuloDisciplinaTeoria[] = TODOS_MODULOS_BRUT
     ...(TEORIA_EXPANSAO_PROFUNDA_2[modulo.id] || []),
     ...(TEORIA_EXPANSAO_PROFUNDA_3[modulo.id] || []),
     ...(TEORIA_EXPANSAO_PF_PRF[modulo.id] || []),
+    ...(TEORIA_EXPANSAO_PCMA_2026[modulo.id] || []),
   ],
 }));

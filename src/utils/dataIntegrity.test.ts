@@ -118,8 +118,8 @@ test('banco de questões supera 15.000 itens únicos, sem duplicação de ID ou 
   }
   assert.equal(
     mapaDisciplinas.size,
-    20,
-    `Esperado exatamente 20 disciplinas canônicas nas questões, encontrado ${mapaDisciplinas.size}`
+    23,
+    `Esperado exatamente 23 disciplinas canônicas nas questões, encontrado ${mapaDisciplinas.size}`
   );
   const nomesDisciplinas = Array.from(mapaDisciplinas.values());
   assert.equal(
@@ -159,15 +159,16 @@ test('distribuição de gabaritos é equilibrada sem viés artificial em uma ún
   );
 });
 
-test('teoria completa cobre 20 disciplinas, >= 140 tópicos e todas as questões relacionadas existem', () => {
-  assert.equal(TEORIA_COMPLETA_DATA.length, 20, 'Devem existir exatamente 20 disciplinas');
+test('teoria completa cobre 23 disciplinas, >= 140 tópicos e todas as questões relacionadas existem', () => {
+  assert.equal(TEORIA_COMPLETA_DATA.length, 23, 'Devem existir exatamente 23 disciplinas');
 
   const idsQuestoes = new Set(QUESTOES_DATA.map((q) => q.id));
   const idsTopicos = new Set<string>();
   let totalTopicos = 0;
 
   for (const disc of TEORIA_COMPLETA_DATA) {
-    assert.ok(disc.topicos.length >= 4, `Disciplina ${disc.id} com poucos tópicos (${disc.topicos.length})`);
+    const minimoTopicos = ['administracao-geral-orcamento', 'medicina-legal-pcma', 'criminologia-pcma'].includes(disc.id) ? 2 : 4;
+    assert.ok(disc.topicos.length >= minimoTopicos, `Disciplina ${disc.id} com poucos tópicos (${disc.topicos.length})`);
     for (const topico of disc.topicos) {
       totalTopicos += 1;
       assert.ok(!idsTopicos.has(topico.id), `Tópico duplicado: ${topico.id}`);

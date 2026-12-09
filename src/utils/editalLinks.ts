@@ -134,6 +134,19 @@ export const MAPA_MODULO_TEORIA_PARA_ESTUDO: Record<
   'ti-avancada-pf': {
     questoesDisciplinaId: 'ti-avancada-pf',
   },
+  'administracao-geral-orcamento': {
+    questoesDisciplinaId: 'administracao-geral',
+    leiSecaDiplomaId: 'cf88-seguranca',
+    leiSecaBusca: '166',
+  },
+  'medicina-legal-pcma': {
+    questoesDisciplinaId: 'medicina-legal',
+    leiSecaDiplomaId: 'codigo-processo-penal',
+    leiSecaBusca: '158',
+  },
+  'criminologia-pcma': {
+    questoesDisciplinaId: 'criminologia',
+  },
 };
 
 const MAPA_TOPICO_EDITAL_PARA_TEORIA: Record<string, { moduloId: string; topicoId: string; questoesDisciplinaId?: string; leiSecaDiplomaId?: string; leiSecaBusca?: string }> = {
@@ -267,6 +280,12 @@ const MAPA_DISCIPLINA_EDITAL_PARA_MODULO: Record<string, string> = {
   'contabilidade-pf': 'contabilidade-pf',
   'estatistica-pf': 'estatistica-pf',
   'ti-avancada-pf': 'ti-avancada-pf',
+  contabilidade: 'contabilidade-pf',
+  estatistica: 'estatistica-pf',
+  'administracao-geral': 'administracao-geral-orcamento',
+  'geohistoria-maranhao': 'historia-geo-imperatriz-ma',
+  'medicina-legal': 'medicina-legal-pcma',
+  criminologia: 'criminologia-pcma',
 };
 
 export function resolverLinksTopicoEdital(

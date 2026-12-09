@@ -81,8 +81,8 @@ describe('Integridade do Edital Verticalizado, Links Profundos e Manual Teórico
     }
   });
 
-  it('enriquece 100% dos tópicos nos 20 módulos com seções doutrinárias, caso aplicado e mini-quiz', () => {
-    assert.equal(TEORIA_COMPLETA_DATA.length, 20);
+  it('enriquece 100% dos tópicos nos 23 módulos com seções doutrinárias, caso aplicado e mini-quiz', () => {
+    assert.equal(TEORIA_COMPLETA_DATA.length, 23);
     const disciplinasQuestoesIds = new Set(QUESTOES_DATA.map((q) => q.disciplinaId));
     const diplomasLeiSecaIds = new Set(DIPLOMAS_LEI_SECA.map((d) => d.id));
 
@@ -161,4 +161,47 @@ describe('Integridade do Edital Verticalizado, Links Profundos e Manual Teórico
       nota: 'Revisar prazo',
     });
   });
+});
+
+it('PCMA 2026 segue distribuição objetiva oficial e cobre disciplinas novas com conteúdo próprio', () => {
+  const pcma = CONCURSOS_DATA.find((c) => c.id === 'pcma-investigador');
+  assert.ok(pcma, 'PCMA ausente');
+  assert.equal(pcma.regrasPontuacao.totalQuestoes, 100);
+  assert.equal(pcma.regrasPontuacao.pontuacaoMaxima, 100);
+  assert.equal(pcma.regrasPontuacao.notaMinimaAprovacao, 50);
+  assert.equal(pcma.regrasPontuacao.pesoDiscursiva, 20);
+
+  const distribuicao = Object.fromEntries(pcma.disciplinas.map((d) => [d.id, d.questoesQtd]));
+  assert.deepEqual(distribuicao, {
+    portugues: 10,
+    informatica: 12,
+    rlm: 6,
+    contabilidade: 6,
+    estatistica: 4,
+    'administracao-geral': 4,
+    'geohistoria-maranhao': 3,
+    'dir-penal': 10,
+    'dir-processual-penal': 8,
+    'dir-administrativo': 8,
+    'dir-constitucional': 8,
+    'legislacao-especial': 8,
+    'direitos-humanos': 5,
+    'medicina-legal': 5,
+    criminologia: 3,
+  });
+  assert.equal(pcma.disciplinas.reduce((acc, d) => acc + d.questoesQtd, 0), 100);
+
+  for (const disciplinaId of ['administracao-geral', 'medicina-legal', 'criminologia']) {
+    const questoes = QUESTOES_DATA.filter((q) => q.disciplinaId === disciplinaId && q.id.startsWith('pcma26-'));
+    assert.ok(questoes.length >= 8, `${disciplinaId} precisa de núcleo próprio de questões PCMA 2026`);
+    assert.ok(
+      questoes.every((q) => q.tipo === 'INEDITA'),
+      `${disciplinaId} não deve rotular conteúdo curado novo como questão REAL`
+    );
+  }
+
+  const moduloAdm = TEORIA_COMPLETA_DATA.find((m) => m.id === 'administracao-geral-orcamento');
+  const moduloMed = TEORIA_COMPLETA_DATA.find((m) => m.id === 'medicina-legal-pcma');
+  const moduloCrim = TEORIA_COMPLETA_DATA.find((m) => m.id === 'criminologia-pcma');
+  assert.ok(moduloAdm && moduloMed && moduloCrim, 'Módulos próprios das disciplinas novas ausentes');
 });

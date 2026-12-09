@@ -53,7 +53,7 @@ export interface TopicoEdital {
   incidenciaHistorica: number; // Porcentagem de questões na amostra real
   prioridadeEstudo: 'Alta' | 'Média' | 'Baixa';
   projecaoCobranca: 'Muito Alta' | 'Alta' | 'Moderada';
-  grauConfianca: 'Alto (amostra robusta)' | 'Médio (amostra parcial)' | 'Baixo (poucas ocorrências)';
+  grauConfianca: 'Alto (amostra robusta)' | 'Alto (edital oficial 2026)' | 'Médio (amostra parcial)' | 'Baixo (poucas ocorrências)';
   justificativaPrioridade: string;
   teoriaModuloId?: string;
   teoriaTopicoId?: string;

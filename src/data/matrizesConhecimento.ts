@@ -62,6 +62,9 @@ export const DISCIPLINAS_CANONICAS_MAP: Record<string, string> = {
   'contabilidade-pf': 'Contabilidade Geral (Polícia Federal / PC — Bloco III)',
   'estatistica-pf': 'Estatística Descritiva, Probabilidade & Inferência (PF)',
   'ti-avancada-pf': 'TI Avançada PF: Banco de Dados, SQL, Redes, Python & Big Data',
+  'administracao-geral': 'Administração Gerencial, Orçamento Público e Finanças',
+  'medicina-legal': 'Medicina Legal e Perícia Médico-Legal',
+  criminologia: 'Criminologia',
 };
 
 const TODAS_POLICIAS: ConcursoId[] = ['pcma-investigador', 'pf-agente', 'pmma-soldado', 'policia-penal', 'gmi-imperatriz'];
