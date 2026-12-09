@@ -6,6 +6,7 @@ import {
   QUESTOES_REAIS_PCMA_2018_ESPECIFICAS,
   QUESTOES_REAIS_PRF_2018,
   QUESTOES_REAIS_PRF_2021,
+  QUESTOES_REAIS_PF_2018,
   QUESTOES_REAIS_PF_2021,
   QUESTOES_REAIS_PCMA_DELEGADO_2026,
   QUESTOES_REAIS_PF_2025_BLOCO1,
@@ -2167,7 +2168,48 @@ const CADERNOS_COMPLETOS_RAW: CadernoCompletoRaw[] = [
       textoBaseId: 'txt-real-prf2021-penal-processual',
       blocoId: 'bloco-real-prf2021-penal-processual',
     })),
+  },  {
+    id: 'caderno-real-pf2018-i31-i40',
+    concursoId: 'pf-agente',
+    titulo: 'Simulado Real PF 2018 Agente — itens oficiais 31 a 40',
+    subtitulo: 'Recorte oficial verificado Cebraspe da prova de Agente de Polícia Federal: constitucional, penal, processual penal e legislação especial. Não é a prova completa.',
+    banca: 'CEBRASPE / CESPE',
+    anoReferencia: 2018,
+    formato: 'CERTO_ERRADO',
+    duracaoMinutos: 20,
+    fatorPenalidade: 1,
+    notaCortePercentual: 50,
+    textosBase: [
+      {
+        id: 'txt-real-pf2018-const-penal',
+        titulo: 'Recorte oficial PF 2018 — constitucional, penal e legislação especial',
+        referencia: 'Caderno oficial Cebraspe PF 2018, aplicação 16/09/2018 · cargo 12 Agente de Polícia Federal · itens 31 a 40',
+        categoria: 'LEGISLACAO_ESPECIAL',
+        paragrafos: [
+          'Os itens deste recorte foram transcritos do caderno oficial Cebraspe da prova de Agente de Polícia Federal e conferidos contra o gabarito oficial definitivo publicado pela banca.',
+          'Este não é o caderno completo: compõe um recorte contínuo dos itens 31 a 40, preservando a numeração oficial e as situações hipotéticas vinculadas.',
+        ],
+      },
+    ],
+    blocos: [
+      {
+        id: 'bloco-real-pf2018-const-penal',
+        nome: 'Itens 31–40 — Constitucional, Penal, Processual Penal e Legislação Especial',
+        descricao: 'Competência da PF, receptação, lei penal no tempo, inquérito, acareação, flagrante, tráfico interestadual, deportação e crimes ambientais.',
+        notaMinimaBloco: 5,
+        questoesIds: [
+          'real-pf2018-i31', 'real-pf2018-i32', 'real-pf2018-i33', 'real-pf2018-i34', 'real-pf2018-i35',
+          'real-pf2018-i36', 'real-pf2018-i37', 'real-pf2018-i38', 'real-pf2018-i39', 'real-pf2018-i40',
+        ],
+      },
+    ],
+    questoes: QUESTOES_REAIS_PF_2018.map((q) => ({
+      ...q,
+      textoBaseId: 'txt-real-pf2018-const-penal',
+      blocoId: 'bloco-real-pf2018-const-penal',
+    })),
   },
+
 ];
 
 export const CADERNOS_COMPLETOS_DATA: CadernoCompletoOficial[] = CADERNOS_COMPLETOS_RAW.map(

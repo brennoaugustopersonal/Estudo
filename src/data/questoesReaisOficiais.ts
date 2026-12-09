@@ -17,6 +17,10 @@ const FONTES = {
     url: 'https://www.cebraspe.org.br/concursos/pm_ma_26',
     nome: 'Caderno e gabarito oficial definitivo Cebraspe — PMMA 2026, Conhecimentos Gerais, cargo 1 Soldado QP (transcrição com normalização de espaçamento e acentuação)',
   },
+  pf2018: {
+    url: 'https://www.cebraspe.org.br/concursos/PF_18',
+    nome: 'Caderno e gabarito oficial definitivo Cebraspe — PF 2018, Agente de Polícia Federal cargo 12 (transcrição com normalização de espaçamento e acentuação)',
+  },
   pf2021: {
     url: 'https://www.cebraspe.org.br/concursos/PF_21',
     nome: 'Caderno e gabarito oficial definitivo Cebraspe — PF 2021, Agente de Polícia Federal cargo 2 (transcrição com normalização de espaçamento e acentuação)',
@@ -2791,6 +2795,238 @@ export const QUESTOES_REAIS_PRF_2021: Questao[] = [
 ];
 
 
+const PF2018_CMD_ARMA = 'Depois de adquirir um revólver calibre 38, que sabia ser produto de crime, José passou a portá-lo municiado, sem autorização e em desacordo com determinação legal. O comportamento suspeito de José levou-o a ser abordado em operação policial de rotina. Sem a autorização de porte de arma de fogo, José foi conduzido à delegacia, onde foi instaurado inquérito policial. Tendo como referência essa situação hipotética, julgue os itens seguintes.';
+const PF2018_CMD_LEGISLACAO = 'Em cada um dos itens que se seguem, é apresentada uma situação hipotética, seguida de uma assertiva a ser julgada com base em disposições das Leis n.os 9.605/1998, 11.343/2006 e 13.445/2017.';
+
+function itemPf2018(args: {
+  numero: number;
+  enunciado: string;
+  gabarito: 'C' | 'E';
+  textoBase?: string;
+  disciplina: 'constitucional' | 'dir-penal' | 'dir-processual-penal' | 'legislacao-especial';
+  topicoId: string;
+  topicoNome: string;
+  explicacao: string;
+  certo: string;
+  errado: string;
+  conceito: string;
+  padrao: string;
+  erro: string;
+  armadilha: string;
+  estrategia: string;
+  dificuldade?: Questao['nivelDificuldade'];
+}): Questao {
+  const nomes: Record<string, string> = {
+    constitucional: 'Direito Constitucional',
+    'dir-penal': 'Direito Penal',
+    'dir-processual-penal': 'Direito Processual Penal',
+    'legislacao-especial': 'Legislação Especial',
+  };
+  return questaoReal({
+    id: `real-pf2018-i${args.numero}`,
+    concursoAlvo: ['pf-agente'],
+    formato: 'CERTO_ERRADO',
+    banca: 'CEBRASPE / CESPE',
+    concursoOrigem: 'Polícia Federal — concurso 2018, aplicação 16/09/2018',
+    cargoOrigem: 'Agente de Polícia Federal — cargo 12',
+    ano: 2018,
+    numeroOriginal: args.numero,
+    disciplinaId: args.disciplina,
+    disciplinaNome: nomes[args.disciplina],
+    topicoId: args.topicoId,
+    topicoNome: args.topicoNome,
+    enunciado: args.enunciado,
+    textoBase: args.textoBase,
+    alternativas: alternativasCE(),
+    gabarito: args.gabarito,
+    explicacao: args.explicacao,
+    justificativaAlternativas: { C: args.certo, E: args.errado },
+    conceitoChave: args.conceito,
+    padraoCobranca: args.padrao,
+    padraoErroExplorado: args.erro,
+    armadilhaIdentificada: args.armadilha,
+    estrategiaResolucao: args.estrategia,
+    nivelDificuldade: args.dificuldade || 'Médio',
+    fonte: 'pf2018',
+  });
+}
+
+export const QUESTOES_REAIS_PF_2018: Questao[] = [
+  itemPf2018({
+    numero: 31,
+    disciplina: 'constitucional',
+    topicoId: 'competencia-pf-repercussao',
+    topicoNome: 'Competência constitucional da Polícia Federal',
+    enunciado: 'A Polícia Federal tem a atribuição de apurar infrações que exijam repressão uniforme e tenham repercussão internacional; infrações que exijam repressão uniforme, mas que tenham repercussão interestadual, devem ser apuradas pelas polícias civis e militares.',
+    gabarito: 'E',
+    explicacao: 'Errado. A Constituição atribui à Polícia Federal a apuração de infrações penais que exijam repressão uniforme tanto quando houver repercussão interestadual quanto internacional. A segunda parte do item retira indevidamente a competência federal na repercussão interestadual.',
+    certo: 'Incorreta como resposta ao item. Repercussão interestadual também atrai a atuação da Polícia Federal.',
+    errado: 'Correta. A divisão proposta entre internacional e interestadual está errada.',
+    conceito: 'Repercussão interestadual ou internacional como critério de competência da PF.',
+    padrao: 'Certo/Errado de literalidade constitucional com troca de competência.',
+    erro: 'Memorizar apenas repercussão internacional e esquecer a interestadual.',
+    armadilha: 'A primeira parte parece correta e induz a aceitar a restrição indevida da segunda parte.',
+    estrategia: 'Marque a fórmula completa: repercussão interestadual ou internacional que exija repressão uniforme.',
+    dificuldade: 'Fácil',
+  }),
+  itemPf2018({
+    numero: 32,
+    disciplina: 'constitucional',
+    topicoId: 'policia-judiciaria-uniao',
+    topicoNome: 'Funções de polícia judiciária da União',
+    enunciado: 'Compete à Polícia Federal exercer, com exclusividade, as funções de polícia judiciária da União.',
+    gabarito: 'C',
+    explicacao: 'Certo. A Constituição atribui à Polícia Federal, instituída como órgão permanente e organizado e mantido pela União, exercer com exclusividade as funções de polícia judiciária da União.',
+    certo: 'Correta. A exclusividade da função de polícia judiciária da União é da Polícia Federal.',
+    errado: 'Incorreta como resposta ao item. A atribuição constitucional é expressa.',
+    conceito: 'Exclusividade constitucional da PF como polícia judiciária da União.',
+    padrao: 'Certo/Errado direto de texto constitucional.',
+    erro: 'Confundir polícia judiciária da União com competência geral exclusiva para investigar todos os crimes federais.',
+    armadilha: 'A palavra “exclusividade” costuma ser sinal de erro, mas aqui é exatamente a literalidade constitucional.',
+    estrategia: 'Não use heurística automática contra “exclusividade”; confirme a literalidade do art. 144, §1º, IV.',
+    dificuldade: 'Fácil',
+  }),
+  itemPf2018({
+    numero: 33,
+    textoBase: PF2018_CMD_ARMA,
+    disciplina: 'dir-penal',
+    topicoId: 'receptacao-consumacao',
+    topicoNome: 'Consumação da receptação',
+    enunciado: 'A receptação praticada por José consumou-se a partir do momento em que ele adquiriu o armamento.',
+    gabarito: 'C',
+    explicacao: 'Certo. A receptação consuma-se com a aquisição da coisa produto de crime, sabendo o agente dessa origem criminosa. No caso, a aquisição do revólver já esgota o núcleo típico, independentemente de posterior porte ou apreensão.',
+    certo: 'Correta. Adquirir coisa sabidamente produto de crime consuma a receptação.',
+    errado: 'Incorreta como resposta ao item. Não é necessário porte posterior nem revenda da arma.',
+    conceito: 'Consumação da receptação pela aquisição da coisa criminosa.',
+    padrao: 'Situação hipotética seguida de subsunção ao iter criminis.',
+    erro: 'Exigir posse prolongada, revenda ou apreensão para a consumação.',
+    armadilha: 'O porte posterior da arma mistura outro possível crime e desvia o foco da receptação já consumada.',
+    estrategia: 'Isole os fatos: aquisição sabida de produto de crime = receptação; portar sem autorização = outra análise típica.',
+    dificuldade: 'Fácil',
+  }),
+  itemPf2018({
+    numero: 34,
+    textoBase: PF2018_CMD_ARMA,
+    disciplina: 'dir-penal',
+    topicoId: 'lei-penal-tempo-benefica',
+    topicoNome: 'Lei penal mais benéfica no tempo',
+    enunciado: 'Se, durante o processo judicial a que José for submetido, for editada nova lei que diminua a pena para o crime de receptação, ele não poderá se beneficiar desse fato, pois o direito penal brasileiro norteia-se pelo princípio de aplicação da lei vigente à época do fato.',
+    gabarito: 'E',
+    explicacao: 'Errado. Embora a lei da época do fato seja o ponto de partida, a lei posterior mais benéfica retroage em favor do réu, inclusive durante o processo. Redução de pena é benefício típico.',
+    certo: 'Incorreta como resposta ao item. A lei posterior mais benéfica pode beneficiar José.',
+    errado: 'Correta. O item ignora a retroatividade da lei penal mais benéfica.',
+    conceito: 'Tempus criminis como regra inicial e retroatividade da lex mitior.',
+    padrao: 'Certo/Errado de exceção ao princípio tempus regit actum.',
+    erro: 'Aplicar a lei do tempo do crime de forma absoluta.',
+    armadilha: 'A justificativa contém uma regra verdadeira, mas omitir a exceção torna a conclusão errada.',
+    estrategia: 'Pergunte sempre: a lei posterior é mais benéfica? Se sim, em regra retroage.',
+  }),
+  itemPf2018({
+    numero: 35,
+    textoBase: PF2018_CMD_ARMA,
+    disciplina: 'dir-processual-penal',
+    topicoId: 'natureza-finalidade-inquerito',
+    topicoNome: 'Natureza e finalidade do inquérito policial',
+    enunciado: 'O inquérito instaurado contra José é procedimento de natureza administrativa, cuja finalidade é obter informações a respeito da autoria e da materialidade do delito.',
+    gabarito: 'C',
+    explicacao: 'Certo. O inquérito policial é procedimento administrativo investigatório destinado a reunir elementos de informação sobre materialidade, autoria e circunstâncias do crime, servindo de base para a persecução penal.',
+    certo: 'Correta. Natureza administrativa e finalidade investigatória estão corretas.',
+    errado: 'Incorreta como resposta ao item. Inquérito não é processo judicial.',
+    conceito: 'Natureza administrativa e finalidade informativa do inquérito.',
+    padrao: 'Certo/Errado conceitual direto de processo penal.',
+    erro: 'Confundir inquérito com ação penal ou processo judicial.',
+    armadilha: 'A palavra “processo” pode induzir a natureza jurisdicional; o inquérito é procedimento, não processo.',
+    estrategia: 'Associe inquérito à fase pré-processual, inquisitiva e administrativa de colheita de elementos.',
+    dificuldade: 'Fácil',
+  }),
+  itemPf2018({
+    numero: 36,
+    textoBase: PF2018_CMD_ARMA,
+    disciplina: 'dir-processual-penal',
+    topicoId: 'acareacao-fase-investigatoria',
+    topicoNome: 'Acareação no inquérito e no processo',
+    enunciado: 'Caso declarações de José sejam divergentes de declarações de testemunhas da receptação praticada, poderá ser realizada a acareação, que é uma medida cabível exclusivamente na fase investigatória.',
+    gabarito: 'E',
+    explicacao: 'Errado. A acareação é admitida tanto na investigação quanto na instrução judicial sempre que houver divergência relevante entre declarações de acusados, testemunhas ou outras pessoas legalmente ouvidas. A exclusividade investigatória está errada.',
+    certo: 'Incorreta como resposta ao item. Acareação não é exclusiva do inquérito.',
+    errado: 'Correta. A medida também pode ocorrer na fase judicial.',
+    conceito: 'Acareação como meio de esclarecimento de divergências em qualquer fase.',
+    padrao: 'Certo/Errado com restrição absoluta de fase processual.',
+    erro: 'Aplicar regra verdadeira da investigação como se fosse exclusiva.',
+    armadilha: 'A primeira parte é correta; a palavra “exclusivamente” invalida o restante.',
+    estrategia: 'Desconfie de exclusividade processual sem base legal expressa.',
+  }),
+  itemPf2018({
+    numero: 37,
+    textoBase: PF2018_CMD_ARMA,
+    disciplina: 'dir-processual-penal',
+    topicoId: 'obrigatoriedade-flagrante',
+    topicoNome: 'Dever de efetivar prisão em flagrante',
+    enunciado: 'Os agentes de polícia podem decidir, discricionariamente, acerca da conveniência ou não de efetivar a prisão em flagrante de José.',
+    gabarito: 'E',
+    explicacao: 'Errado. Presentes os requisitos legais do flagrante, a prisão não é opção discricionária de conveniência do agente; trata-se de medida legalmente imposta, sob pena de responsabilidade por prevaricação ou abuso, conforme o caso.',
+    certo: 'Incorreta como resposta ao item. Não há discricionariedade quanto à conveniência de prender em flagrante.',
+    errado: 'Correta. A obrigatoriedade decorre da lei, não da escolha pessoal do policial.',
+    conceito: 'Prisão em flagrante como dever legal quando presentes seus requisitos.',
+    padrao: 'Certo/Errado sobre vinculação versus discricionariedade policial.',
+    erro: 'Confundir avaliação da existência do flagrante com liberdade de decidir se cumpre a lei.',
+    armadilha: 'Atividade policial envolve juízo técnico, mas isso não equivale a opção de não prender quando o flagrante está configurado.',
+    estrategia: 'Separe verificação dos pressupostos — que exige juízo — da consequência legal obrigatória uma vez configurado o flagrante.',
+  }),
+  itemPf2018({
+    numero: 38,
+    textoBase: PF2018_CMD_LEGISLACAO,
+    disciplina: 'legislacao-especial',
+    topicoId: 'trafico-interestadual-intencao',
+    topicoNome: 'Majorante do tráfico interestadual',
+    enunciado: 'Durante uma vistoria, no estado do Paraná, em passageiros que viajavam de ônibus de Foz do Iguaçu – PR para Florianópolis – SC, policiais rodoviários federais encontraram seis quilos de maconha na mochila de Lucas, que foi preso em flagrante delito. Nessa situação, no cálculo da pena de Lucas, não se considerará a majorante do tráfico interestadual de drogas, pois a transposição da fronteira entre os estados ainda não tinha ocorrido.',
+    gabarito: 'E',
+    explicacao: 'Errado. Para a majorante do tráfico interestadual, a efetiva transposição de fronteiras é desnecessária: basta demonstração inequívoca da intenção de realizar tráfico entre estados, conforme a Súmula 587 do STJ.',
+    certo: 'Incorreta como resposta ao item. A transposição efetiva não é exigida.',
+    errado: 'Correta. A intenção inequívoca de tráfico interestadual pode bastar para a majorante.',
+    conceito: 'Tráfico interestadual sem consumada transposição de fronteira.',
+    padrao: 'Certo/Errado de jurisprudência sumulada aplicada à rota da viagem.',
+    erro: 'Exigir o cruzamento físico da fronteira estadual.',
+    armadilha: 'O paralelo com o tráfico transnacional induz a exigir consumação territorial, mas ambas as majorantes admitem prova da destinação/intenção.',
+    estrategia: 'Súmula 587/STJ: intenção inequívoca de tráfico interestadual basta, ainda que a fronteira não tenha sido transposta.',
+  }),
+  itemPf2018({
+    numero: 39,
+    textoBase: PF2018_CMD_LEGISLACAO,
+    disciplina: 'legislacao-especial',
+    topicoId: 'deportacao-prazo-dpu',
+    topicoNome: 'Deportação, prazo de regularização e Defensoria',
+    enunciado: 'Em determinado estado da Federação, vários imigrantes foram encontrados em situação irregular e notificados pessoalmente para proceder à regularização migratória em prazo não superior a sessenta dias. Nesse caso, o imigrante que não regularizar sua situação poderá ser deportado e, iniciado o procedimento administrativo de deportação, a Defensoria Pública da União deverá ser notificada para que possa prestar a devida assistência ao deportando.',
+    gabarito: 'E',
+    explicacao: 'Errado. A notificação para regularização deve observar prazo não inferior a sessenta dias, não “não superior” a sessenta dias. Embora a parte sobre notificação da Defensoria Pública da União seja correta, o prazo descrito viola a Lei de Migração.',
+    certo: 'Incorreta como resposta ao item. O prazo legal é não inferior a 60 dias.',
+    errado: 'Correta. A inversão do limite temporal torna o item errado, apesar da parte correta sobre a DPU.',
+    conceito: 'Prazo mínimo de 60 dias para regularização migratória antes da deportação.',
+    padrao: 'Certo/Errado com uma parte verdadeira e uma inversão técnica de prazo.',
+    erro: 'Ler “sessenta dias” sem perceber a troca de inferior por superior.',
+    armadilha: 'A assistência da DPU é realmente prevista e pode fazer o candidato aceitar o erro de prazo.',
+    estrategia: 'Sublinhe operadores jurídicos: não inferior, não superior, mínimo e máximo alteram completamente a resposta.',
+  }),
+  itemPf2018({
+    numero: 40,
+    textoBase: PF2018_CMD_LEGISLACAO,
+    disciplina: 'legislacao-especial',
+    topicoId: 'crimes-ambientais-pesca',
+    topicoNome: 'Crimes ambientais contra a fauna',
+    enunciado: 'Em operação da Polícia Federal, um cidadão foi flagrado tentando pescar em local interditado por órgão federal. O pescador argumentou que, apesar da tentativa, não obteve êxito na pesca. Nessa situação, mesmo sem o sucesso pretendido, o pescador responderá por crime previsto na lei que tipifica os crimes ambientais.',
+    gabarito: 'C',
+    explicacao: 'Certo. Nas condutas de pesca previstas na Lei de Crimes Ambientais, a punibilidade não depende do efetivo êxito na captura; iniciada a execução da conduta típica, a resposta penal pode incidir conforme a natureza formal/material da infração e as regras de tentativa aplicáveis.',
+    certo: 'Correta. A ausência de captura não afasta automaticamente a tipicidade/responsabilidade penal.',
+    errado: 'Incorreta como resposta ao item. Não é exigido resultado de efetiva captura para a incidência descrita.',
+    conceito: 'Crimes ambientais de conduta e independência do resultado captura.',
+    padrao: 'Certo/Errado de subsunção com argumento defensivo de ausência de resultado.',
+    erro: 'Exigir efetivo abate ou captura do espécime para qualquer resposta penal.',
+    armadilha: 'A palavra “tentando” sugere crime impossível ou atípico, mas a lei ambiental pune a própria conduta proibida.',
+    estrategia: 'Verifique se o tipo exige resultado naturalístico ou se pune a ação de pescar em local/periodicidade/proibida; aqui a conduta já é relevante.',
+  }),
+];
+
+
 export const QUESTOES_REAIS_OFICIAIS: Questao[] = [
   ...QUESTOES_REAIS_PCMA_2018,
   ...QUESTOES_REAIS_PF_2025_BLOCO1,
@@ -2800,6 +3036,7 @@ export const QUESTOES_REAIS_OFICIAIS: Questao[] = [
   ...QUESTOES_REAIS_PCMA_DELEGADO_2026,
   ...QUESTOES_REAIS_DEPEN_2020,
   ...QUESTOES_REAIS_PRF_2018,
+  ...QUESTOES_REAIS_PF_2018,
   ...QUESTOES_REAIS_PF_2021,
   ...QUESTOES_REAIS_PRF_2021,
 ];
