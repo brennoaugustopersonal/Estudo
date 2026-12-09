@@ -22,7 +22,7 @@ import {
 import { Medalha, RegistroHistoricoXP, NivelUsuario } from '../types/gamification';
 import { MetasEstudo } from '../types/goals';
 import { CONCURSOS_DATA } from '../data/concursos';
-import { calcularProximaRevisao } from '../utils/spacedRepetition';
+import { calcularProximaRevisao, recalcularRevisaoAposReclassificacao } from '../utils/spacedRepetition';
 import {
   MEDALHAS_PADRAO,
   calcularNivelUsuario,
@@ -756,6 +756,9 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         repeticoes: proxima.novasRepeticoes,
         proximaRevisaoData: proxima.proximaDataIso,
         ultimaRevisaoData: agoraIso.split('T')[0],
+        intervaloAnteriorDias: itemExistente?.intervaloDias || 1,
+        fatorFacilidadeAnterior: itemExistente?.fatorFacilidade || 2.5,
+        repeticoesAnteriores: itemExistente?.repeticoes || 0,
         historicoAcertos: itemExistente
           ? [...itemExistente.historicoAcertos, tentativa.acertou]
           : [tentativa.acertou],
@@ -846,6 +849,10 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     questaoId: string,
     tipoErro: NonNullable<TentativaRegistro['tipoErro']>
   ) => {
+    const tentativaAtual = tentativas.find((t) => t.questaoId === questaoId);
+    if (!tentativaAtual) return;
+
+    const tentativaReclassificada = { ...tentativaAtual, tipoErro };
     setTentativas((prev) => {
       const index = prev.findIndex((t) => t.questaoId === questaoId);
       if (index < 0) return prev;
@@ -854,26 +861,27 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       return atualizado;
     });
 
-    // Invariante pedagógica: acerto admitido como chute nunca consolida domínio.
-    if (tipoErro === 'CHUTE') {
-      const tentativa = tentativas.find((t) => t.questaoId === questaoId);
-      if (tentativa?.acertou) {
-        const amanha = new Date();
-        amanha.setDate(amanha.getDate() + 1);
-        setItensRevisao((prev) =>
-          prev.map((item) =>
-            item.questaoId === questaoId
-              ? {
-                  ...item,
-                  intervaloDias: 1,
-                  repeticoes: 0,
-                  proximaRevisaoData: amanha.toISOString().split('T')[0],
-                }
-              : item
-          )
-        );
-      }
-    }
+    setItensRevisao((prev) =>
+      prev.map((item) => {
+        if (item.questaoId !== questaoId) return item;
+
+        const recalculado = recalcularRevisaoAposReclassificacao(item, tentativaReclassificada);
+        if (recalculado) return recalculado;
+
+        // Fallback para dados legados sem snapshot anterior: preserva apenas a invariante de chute.
+        if (tipoErro === 'CHUTE' && tentativaReclassificada.acertou) {
+          const amanha = new Date();
+          amanha.setDate(amanha.getDate() + 1);
+          return {
+            ...item,
+            intervaloDias: 1,
+            repeticoes: 0,
+            proximaRevisaoData: amanha.toISOString().split('T')[0],
+          };
+        }
+        return item;
+      })
+    );
   };
 
   // Estatísticas agregadas

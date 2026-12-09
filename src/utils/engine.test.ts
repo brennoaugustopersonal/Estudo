@@ -1,7 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { calcularResultadoSimulado, calcularDesempenhoPorDisciplina } from './scoring';
-import { calcularProximaRevisao } from './spacedRepetition';
+import { calcularProximaRevisao, recalcularRevisaoAposReclassificacao } from './spacedRepetition';
+import type { ItemRevisaoEspacada } from '../types';
 import { calcularProntidaoPreparacao } from './readiness';
 import { analisarOcorrenciaCrase } from './craseEngine';
 
@@ -141,6 +142,91 @@ test('spacedRepetition: erro conceitual reduz fator de facilidade e gera interve
   assert.equal(resultado.novasRepeticoes, 0);
   assert.ok(resultado.novoFatorFacilidade < 2.5);
   assert.equal(resultado.requerIntervencaoDidatica, true);
+});
+
+
+test('spacedRepetition: reclassificação usa snapshot anterior e não acumula efeitos antigos', () => {
+  const item: ItemRevisaoEspacada = {
+    questaoId: 'q1',
+    topicoId: 't1',
+    disciplinaId: 'd1',
+    intervaloDias: 13,
+    fatorFacilidade: 2.6,
+    repeticoes: 3,
+    proximaRevisaoData: '2025-01-14',
+    ultimaRevisaoData: '2025-01-01',
+    historicoAcertos: [true, true, true],
+    intervaloAnteriorDias: 5,
+    fatorFacilidadeAnterior: 2.5,
+    repeticoesAnteriores: 2,
+  };
+
+  const comoChute = recalcularRevisaoAposReclassificacao(
+    item,
+    { acertou: true, confianca: 'ALTA', tipoErro: 'CHUTE' },
+    new Date('2025-01-01T12:00:00Z')
+  );
+  assert.equal(comoChute?.intervaloDias, 1);
+  assert.equal(comoChute?.repeticoes, 0);
+  assert.equal(comoChute?.fatorFacilidade, 2.5);
+
+  const semChute = recalcularRevisaoAposReclassificacao(
+    item,
+    { acertou: true, confianca: 'ALTA', tipoErro: undefined },
+    new Date('2025-01-01T12:00:00Z')
+  );
+  assert.equal(semChute?.intervaloDias, 13);
+  assert.equal(semChute?.repeticoes, 3);
+  assert.equal(semChute?.fatorFacilidade, 2.6);
+});
+
+test('spacedRepetition: reclassificação entre causas de erro recalcula fator sem dupla penalidade', () => {
+  const item: ItemRevisaoEspacada = {
+    questaoId: 'q2',
+    topicoId: 't1',
+    disciplinaId: 'd1',
+    intervaloDias: 1,
+    fatorFacilidade: 2.25,
+    repeticoes: 0,
+    proximaRevisaoData: '2025-01-02',
+    ultimaRevisaoData: '2025-01-01',
+    historicoAcertos: [false],
+    intervaloAnteriorDias: 8,
+    fatorFacilidadeAnterior: 2.5,
+    repeticoesAnteriores: 4,
+  };
+
+  const recalculado = recalcularRevisaoAposReclassificacao(
+    item,
+    { acertou: false, confianca: 'MEDIA', tipoErro: 'DESATENCAO' },
+    new Date('2025-01-01T12:00:00Z')
+  );
+  assert.equal(recalculado?.fatorFacilidade, 2.45);
+  assert.equal(recalculado?.intervaloDias, 1);
+  assert.equal(recalculado?.repeticoes, 0);
+});
+
+test('spacedRepetition: item legado sem snapshot não recebe recálculo especulativo', () => {
+  const item: ItemRevisaoEspacada = {
+    questaoId: 'q3',
+    topicoId: 't1',
+    disciplinaId: 'd1',
+    intervaloDias: 1,
+    fatorFacilidade: 2.25,
+    repeticoes: 0,
+    proximaRevisaoData: '2025-01-02',
+    ultimaRevisaoData: '2025-01-01',
+    historicoAcertos: [false],
+  };
+
+  assert.equal(
+    recalcularRevisaoAposReclassificacao(item, {
+      acertou: false,
+      confianca: 'MEDIA',
+      tipoErro: 'DESATENCAO',
+    }),
+    null
+  );
 });
 
 test('readiness: calcula índice proporcional sem prometer aprovação garantida', () => {

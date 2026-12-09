@@ -1,4 +1,4 @@
-import { GrauConfiancaUsuario, TipoErroClassificacao } from '../types';
+import { GrauConfiancaUsuario, ItemRevisaoEspacada, TentativaRegistro, TipoErroClassificacao } from '../types';
 
 export interface ParametrosRevisaoItem {
   intervaloAtualDias: number;
@@ -117,5 +117,44 @@ export function calcularProximaRevisao(
     proximaDataIso: proximaData.toISOString().split('T')[0],
     requerIntervencaoDidatica,
     intervencaoRecomendada,
+  };
+}
+
+/**
+ * Recalcula o agendamento da última tentativa quando o usuário reclassifica a causa
+ * do erro/acerto. Usa o estado SM-2 anterior àquela tentativa para não acumular
+ * penalidades ou bônus sobre um valor já calculado com a classificação antiga.
+ */
+export function recalcularRevisaoAposReclassificacao(
+  item: ItemRevisaoEspacada,
+  tentativa: Pick<TentativaRegistro, 'acertou' | 'confianca' | 'tipoErro'>,
+  dataBase: Date = new Date()
+): ItemRevisaoEspacada | null {
+  if (
+    item.intervaloAnteriorDias === undefined ||
+    item.fatorFacilidadeAnterior === undefined ||
+    item.repeticoesAnteriores === undefined
+  ) {
+    return null;
+  }
+
+  const recalculado = calcularProximaRevisao(
+    {
+      intervaloAtualDias: item.intervaloAnteriorDias,
+      fatorFacilidade: item.fatorFacilidadeAnterior,
+      repeticoesConsecutivas: item.repeticoesAnteriores,
+      acertou: tentativa.acertou,
+      confianca: tentativa.confianca,
+      tipoErro: tentativa.tipoErro,
+    },
+    dataBase
+  );
+
+  return {
+    ...item,
+    intervaloDias: recalculado.novoIntervaloDias,
+    fatorFacilidade: recalculado.novoFatorFacilidade,
+    repeticoes: recalculado.novasRepeticoes,
+    proximaRevisaoData: recalculado.proximaDataIso,
   };
 }

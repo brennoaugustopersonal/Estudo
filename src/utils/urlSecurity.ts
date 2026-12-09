@@ -505,7 +505,7 @@ export function sanitizarItensRevisaoImportados(lista: unknown): ItemRevisaoEspa
       continue;
     }
 
-    validos.push({
+    const sanitizado: ItemRevisaoEspacada = {
       questaoId: r.questaoId.trim().slice(0, 140),
       topicoId: r.topicoId.trim().slice(0, 120),
       disciplinaId: r.disciplinaId.trim().slice(0, 120),
@@ -517,7 +517,21 @@ export function sanitizarItensRevisaoImportados(lista: unknown): ItemRevisaoEspa
       historicoAcertos: Array.isArray(r.historicoAcertos)
         ? r.historicoAcertos.filter((v): v is boolean => typeof v === 'boolean').slice(-100)
         : [],
-    });
+    };
+
+    const intervaloAnterior = Number(r.intervaloAnteriorDias);
+    const fatorAnterior = Number(r.fatorFacilidadeAnterior);
+    const repeticoesAnteriores = Number(r.repeticoesAnteriores);
+    if (Number.isFinite(intervaloAnterior) && intervaloAnterior >= 1 && intervaloAnterior <= 3650) {
+      sanitizado.intervaloAnteriorDias = Math.round(intervaloAnterior);
+    }
+    if (Number.isFinite(fatorAnterior) && fatorAnterior >= 1.3 && fatorAnterior <= 3) {
+      sanitizado.fatorFacilidadeAnterior = Math.round(fatorAnterior * 100) / 100;
+    }
+    if (Number.isInteger(repeticoesAnteriores) && repeticoesAnteriores >= 0 && repeticoesAnteriores <= 1000) {
+      sanitizado.repeticoesAnteriores = repeticoesAnteriores;
+    }
+    validos.push(sanitizado);
   }
 
   return validos;

@@ -208,6 +208,10 @@ export interface ItemRevisaoEspacada {
   proximaRevisaoData: string;
   ultimaRevisaoData: string;
   historicoAcertos: boolean[];
+  /** Estado anterior à última tentativa; permite reclassificar tipoErro sem perder o cálculo SM-2 original. */
+  intervaloAnteriorDias?: number;
+  fatorFacilidadeAnterior?: number;
+  repeticoesAnteriores?: number;
 }
 
 export interface EstatisticasUsuario {
