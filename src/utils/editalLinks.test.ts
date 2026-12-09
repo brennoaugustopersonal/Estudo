@@ -20,7 +20,7 @@ describe('Integridade do Edital Verticalizado, Links Profundos e Manual Teórico
     assert.equal(CARREIRAS_COLUNAS_MATRIZ.length, 7);
 
     for (const concurso of CONCURSOS_DATA) {
-      assert.ok(concurso.disciplinas.length >= 4, `${concurso.id} deve ter disciplinas detalhadas`);
+      assert.ok(concurso.disciplinas.length >= 2, `${concurso.id} deve ter disciplinas/blocos oficiais detalhados`);
       let totalSubitensCarreira = 0;
       for (const disc of concurso.disciplinas) {
         assert.ok(disc.topicos.length >= 2, `${concurso.id}/${disc.id} deve ter tópicos detalhados`);
@@ -204,4 +204,59 @@ it('PCMA 2026 segue distribuição objetiva oficial e cobre disciplinas novas co
   const moduloMed = TEORIA_COMPLETA_DATA.find((m) => m.id === 'medicina-legal-pcma');
   const moduloCrim = TEORIA_COMPLETA_DATA.find((m) => m.id === 'criminologia-pcma');
   assert.ok(moduloAdm && moduloMed && moduloCrim, 'Módulos próprios das disciplinas novas ausentes');
+});
+
+
+it('PMMA 2026, SEAP/MA 2026 e PF 2025 seguem formato e distribuição oficiais corrigidos', () => {
+  const pmma = CONCURSOS_DATA.find((c) => c.id === 'pmma-soldado');
+  const ppma = CONCURSOS_DATA.find((c) => c.id === 'policia-penal');
+  const pf = CONCURSOS_DATA.find((c) => c.id === 'pf-agente');
+  assert.ok(pmma && ppma && pf, 'carreiras atualizadas ausentes');
+
+  assert.equal(pmma.anoReferencia, 2026);
+  assert.equal(pmma.formatoProva, 'Certo / Errado com Penalidade');
+  assert.deepEqual(
+    pmma.disciplinas.map((d) => [d.id, d.questoesQtd]),
+    [
+      ['conhecimentos-gerais-pmma', 50],
+      ['conhecimentos-especificos-pmma', 70],
+    ]
+  );
+  assert.equal(pmma.regrasPontuacao.totalQuestoes, 120);
+  assert.equal(pmma.regrasPontuacao.notaMinimaAprovacao, 36);
+  assert.equal(pmma.regrasPontuacao.temPenalizacaoErro, true);
+  assert.equal(pmma.regrasPontuacao.temDiscursiva, false);
+  assert.ok(pmma.legislacaoPrincipal.some((l) => l.includes('14.751/2023')));
+  assert.ok(pmma.legislacaoPrincipal.some((l) => l.includes('12.896/2026')));
+
+  assert.equal(ppma.anoReferencia, 2026);
+  assert.equal(ppma.formatoProva, 'Múltipla Escolha (A, B, C, D, E)');
+  assert.deepEqual(
+    ppma.disciplinas.map((d) => [d.id, d.questoesQtd]),
+    [
+      ['conhecimentos-gerais-ppma', 30],
+      ['conhecimentos-especificos-ppma', 50],
+    ]
+  );
+  assert.equal(ppma.regrasPontuacao.totalQuestoes, 80);
+  assert.equal(ppma.regrasPontuacao.notaMinimaAprovacao, 40);
+  assert.equal(ppma.regrasPontuacao.temPenalizacaoErro, false);
+  assert.equal(ppma.regrasPontuacao.pesoDiscursiva, 10);
+  assert.ok(ppma.legislacaoPrincipal.some((l) => l.includes('11.342/2020')));
+
+  assert.equal(pf.anoReferencia, 2025);
+  assert.equal(pf.formatoProva, 'Certo / Errado com Penalidade');
+  assert.deepEqual(
+    pf.disciplinas.map((d) => [d.id, d.questoesQtd]),
+    [
+      ['bloco1-pf', 60],
+      ['ti-avancada-pf', 36],
+      ['contabilidade-pf', 24],
+    ]
+  );
+  assert.equal(pf.regrasPontuacao.totalQuestoes, 120);
+  assert.equal(pf.regrasPontuacao.notaMinimaAprovacao, 48);
+  assert.equal(pf.regrasPontuacao.temPenalizacaoErro, true);
+  assert.equal(pf.regrasPontuacao.pesoDiscursiva, 20);
+  assert.ok(pf.legislacaoPrincipal.some((l) => l.includes('14.967/2024')));
 });
