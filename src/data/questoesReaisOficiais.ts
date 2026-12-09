@@ -3027,6 +3027,221 @@ export const QUESTOES_REAIS_PF_2018: Questao[] = [
 ];
 
 
+const DEPEN2020_CMD_RACISMO = 'Agente penitenciário iniciou procedimento visando apurar suposta prática de ato racista, ocorrido dentro do estabelecimento prisional, cometido por um fornecedor contra um detento. A partir dessa situação hipotética, julgue os itens que se seguem.';
+const DEPEN2020_CMD_LICITACAO = 'Na pretensão de celebrar contrato administrativo com empresa fornecedora de serviço de mão de obra, João, servidor público competente de determinado órgão público, elaborou edital de licitação prevendo em uma de suas cláusulas que a empresa contratada reserve percentual mínimo de sua mão de obra a pessoas oriundas do sistema prisional. Tomando conhecimento do fato, o chefe de João, autoridade máxima do órgão, sem apresentar justificativa, suspendeu o edital e determinou a contratação direta da empresa por dispensa de licitação. Contrariado com a atitude do seu superior hierárquico, João foi embora para casa no meio do expediente sem autorização do seu chefe, coisa que nunca antes fizera. Considerando essa situação hipotética, julgue os itens que se seguem.';
+const DEPEN2020_CMD_INSUBORDINACAO = 'Jorge, chefe de repartição vinculada a órgão público federal, determinou, de forma expressa, que todos os servidores deveriam tratar os administrados com respeito e urbanidade e que não toleraria ofensa verbal. No entanto, Bruno, um de seus subordinados que exerce cargo em comissão e não possui cargo efetivo, cometeu grave insubordinação em serviço ao insultar Fernanda, uma administrada que havia solicitado informações sobre o andamento de processo que tramitava no referido órgão. Jorge, na figura de autoridade pública competente, abriu processo administrativo disciplinar contra Bruno, que culminou na aplicação de pena de suspensão por 90 dias ao insubordinado. Considerando essa situação hipotética e os dispositivos da Lei n.º 8.112/1990 e da Lei n.º 9.784/1999, bem como as disposições a respeito dos poderes administrativos e da responsabilidade civil do Estado no direito brasileiro, julgue os itens subsequentes.';
+
+function itemDepen2020Inicial(args: {
+  numero: number;
+  enunciado: string;
+  gabarito: 'C' | 'E';
+  textoBase?: string;
+  disciplina: 'constitucional' | 'dir-administrativo' | 'dir-penal';
+  topicoId: string;
+  topicoNome: string;
+  explicacao: string;
+  certo: string;
+  errado: string;
+  conceito: string;
+  padrao: string;
+  erro: string;
+  armadilha: string;
+  estrategia: string;
+  dificuldade?: Questao['nivelDificuldade'];
+}): Questao {
+  const nomes: Record<string, string> = {
+    constitucional: 'Direito Constitucional',
+    'dir-administrativo': 'Direito Administrativo',
+    'dir-penal': 'Direito Penal',
+  };
+  return questaoReal({
+    id: `real-depen2020-i${args.numero}`,
+    concursoAlvo: ['policia-penal'],
+    formato: 'CERTO_ERRADO',
+    banca: 'CEBRASPE / CESPE',
+    concursoOrigem: 'Departamento Penitenciário Nacional — Edital nº 1/2020, aplicação 2021',
+    cargoOrigem: 'Agente Federal de Execução Penal — cargo 8',
+    ano: 2021,
+    numeroOriginal: args.numero,
+    disciplinaId: args.disciplina,
+    disciplinaNome: nomes[args.disciplina],
+    topicoId: args.topicoId,
+    topicoNome: args.topicoNome,
+    enunciado: args.enunciado,
+    textoBase: args.textoBase,
+    alternativas: alternativasCE(),
+    gabarito: args.gabarito,
+    explicacao: args.explicacao,
+    justificativaAlternativas: { C: args.certo, E: args.errado },
+    conceitoChave: args.conceito,
+    padraoCobranca: args.padrao,
+    padraoErroExplorado: args.erro,
+    armadilhaIdentificada: args.armadilha,
+    estrategiaResolucao: args.estrategia,
+    nivelDificuldade: args.dificuldade || 'Médio',
+    fonte: 'depen2020',
+  });
+}
+
+export const QUESTOES_REAIS_DEPEN_2020_I31_I40: Questao[] = [
+  itemDepen2020Inicial({
+    numero: 31,
+    textoBase: DEPEN2020_CMD_RACISMO,
+    disciplina: 'dir-penal',
+    topicoId: 'crimes-raciais-afiançabilidade',
+    topicoNome: 'Crimes resultantes de preconceito de raça ou cor',
+    enunciado: 'A prática do racismo constitui crime afiançável, sujeito a pena de detenção.',
+    gabarito: 'E',
+    explicacao: 'Errado. Os crimes de racismo são inafiançáveis e imprescritíveis pela Constituição. Além disso, a conduta típica de praticar, induzir ou incitar discriminação ou preconceito de raça, cor, etnia, religião ou procedência nacional tem pena de reclusão, não de detenção.',
+    certo: 'Incorreta como resposta ao item. Racismo é inafiançável e a pena típica mencionada é de reclusão.',
+    errado: 'Correta. O item erra tanto a afiançabilidade quanto a espécie de pena.',
+    conceito: 'Racismo: inafiançável, imprescritível e punido com reclusão.',
+    padrao: 'Certo/Errado combinando natureza constitucional do crime e espécie de pena.',
+    erro: 'Confundir racismo com injúria racial ou crime de menor potencial ofensivo.',
+    armadilha: 'O uso genérico de “prática do racismo” parece amplo, mas a palavra afiançável já invalida a assertiva.',
+    estrategia: 'Antes da pena, aplique a regra constitucional: racismo é inafiançável e imprescritível.',
+  }),
+  itemDepen2020Inicial({
+    numero: 32,
+    textoBase: DEPEN2020_CMD_RACISMO,
+    disciplina: 'constitucional',
+    topicoId: 'prisao-flagrante-mandado',
+    topicoNome: 'Hipóteses constitucionais de prisão',
+    enunciado: 'Sem ordem escrita e fundamentada de autoridade judiciária competente, o fornecedor mencionado apenas poderá ser preso em caso de flagrante delito.',
+    gabarito: 'C',
+    explicacao: 'Certo. A Constituição veda prisão civil ou criminal fora das hipóteses legais e estabelece que ninguém será preso senão em flagrante delito ou por ordem escrita e fundamentada de autoridade judiciária competente, ressalvados os casos militares disciplinares.',
+    certo: 'Correta. Sem ordem judicial escrita e fundamentada, a prisão criminal depende de flagrante.',
+    errado: 'Incorreta como resposta ao item. A regra reproduz a garantia constitucional do art. 5º, LXI.',
+    conceito: 'Prisão somente em flagrante ou por ordem judicial escrita e fundamentada.',
+    padrao: 'Literalidade constitucional aplicada a situação investigatória.',
+    erro: 'Acreditar que instauração de procedimento investigatório autoriza prisão.',
+    armadilha: 'A investigação administrativa pode colher provas, mas não substitui flagrante nem ordem judicial.',
+    estrategia: 'Marque a fórmula constitucional: flagrante + ordem judicial escrita e fundamentada.',
+    dificuldade: 'Fácil',
+  }),
+  itemDepen2020Inicial({
+    numero: 33,
+    textoBase: DEPEN2020_CMD_RACISMO,
+    disciplina: 'constitucional',
+    topicoId: 'policia-penal-competencias',
+    topicoNome: 'Segurança de estabelecimentos penais',
+    enunciado: 'A ação do agente penitenciário de iniciar procedimento de apuração foi correta, uma vez que competem às polícias penais a segurança dos estabelecimentos penais e a apuração de infrações penais ocorridas nesses estabelecimentos.',
+    gabarito: 'E',
+    explicacao: 'Errado. As polícias penais têm competência constitucional pela segurança dos estabelecimentos penais, mas a apuração de infrações penais é função de polícia judiciária, atribuída em regra às polícias civis — ou à Polícia Federal nas hipóteses legais.',
+    certo: 'Incorreta como resposta ao item. Segurança do estabelecimento não equivale à investigação criminal.',
+    errado: 'Correta. A segunda parte atribui indevidamente à polícia penal a apuração de infrações penais.',
+    conceito: 'Distinção entre polícia ostensiva/penal e polícia judiciária investigativa.',
+    padrao: 'Certo/Errado com parte inicial verdadeira e complemento falso.',
+    erro: 'Transformar competência de segurança prisional em competência investigatória.',
+    armadilha: 'Como o fato ocorreu no presídio, parece natural centralizar tudo no agente penitenciário; a divisão constitucional não permite essa simplificação.',
+    estrategia: 'Separe: segurança do estabelecimento = polícia penal; apuração de infração penal = polícia judiciária competente.',
+  }),
+  itemDepen2020Inicial({
+    numero: 35,
+    disciplina: 'constitucional',
+    topicoId: 'direitos-politicos-cassacao-suspensao',
+    topicoNome: 'Perda e suspensão dos direitos políticos',
+    enunciado: 'Em razão da condenação criminal transitada em julgado, os direitos políticos do apenado são cassados.',
+    gabarito: 'E',
+    explicacao: 'Errado. A Constituição veda a cassação de direitos políticos. A condenação criminal transitada em julgado pode produzir suspensão dos direitos políticos, enquanto durarem seus efeitos, mas não cassação.',
+    certo: 'Incorreta como resposta ao item. Não há cassação de direitos políticos no Brasil.',
+    errado: 'Correta. O efeito correto é suspensão, não cassação.',
+    conceito: 'Vedação constitucional à cassação de direitos políticos.',
+    padrao: 'Certo/Errado com troca de instituto constitucional.',
+    erro: 'Confundir perda/suspensão constitucional com a expressão popular “cassar direitos”.',
+    armadilha: 'A condenação transitada em julgado realmente produz efeito político, mas não o efeito descrito no item.',
+    estrategia: 'Memorize: cassação é vedada; condenação criminal definitiva pode suspender direitos políticos.',
+    dificuldade: 'Fácil',
+  }),
+  itemDepen2020Inicial({
+    numero: 36,
+    disciplina: 'constitucional',
+    topicoId: 'chefe-estado-governo',
+    topicoNome: 'Chefe de Estado e chefe de governo no presidencialismo brasileiro',
+    enunciado: 'No Brasil, as funções de chefe de Estado e chefe de governo são desempenhadas pela mesma pessoa: quando o presidente da República nomeia ministro de Estado, exerce função de chefe de Estado, e, quando mantém relações com Estado estrangeiro, exerce função de chefe de governo.',
+    gabarito: 'E',
+    explicacao: 'Errado. A primeira parte é verdadeira — o presidente acumula as duas funções —, mas os exemplos estão invertidos: nomear ministros relaciona-se à função de chefe de governo, enquanto representar o país perante Estados estrangeiros caracteriza a função de chefe de Estado.',
+    certo: 'Incorreta como resposta ao item. As funções foram invertidas nos exemplos.',
+    errado: 'Correta. Nomear ministros é função de governo; relações exteriores são função de Estado.',
+    conceito: 'Acúmulo das funções de chefe de Estado e chefe de governo pelo presidente, com exemplos corretos.',
+    padrao: 'Certo/Errado com premissa correta e aplicação invertida.',
+    erro: 'Aceitar a primeira frase e não conferir os exemplos.',
+    armadilha: 'O item mistura uma verdade teórica com exemplos trocados, padrão clássico de pegadinha.',
+    estrategia: 'Associe chefe de governo à administração interna e chefe de Estado à representação externa.',
+    dificuldade: 'Fácil',
+  }),
+  itemDepen2020Inicial({
+    numero: 37,
+    textoBase: DEPEN2020_CMD_LICITACAO,
+    disciplina: 'dir-administrativo',
+    topicoId: 'penalidades-8112-assiduidade',
+    topicoNome: 'Penalidades disciplinares e assiduidade',
+    enunciado: 'Por se ausentar do serviço durante o expediente, sem prévia autorização do chefe imediato, João está sujeito a pena de suspensão.',
+    gabarito: 'E',
+    explicacao: 'Errado. A ausência pontual no meio do expediente não se enquadra automaticamente como hipótese de suspensão. Abandono de cargo por mais de trinta dias consecutivos e inassiduidade habitual configuram hipóteses de demissão, não a falta única descrita.',
+    certo: 'Incorreta como resposta ao item. A penalidade não decorre automaticamente da ausência narrada.',
+    errado: 'Correta. O enquadramento disciplinar exige tipificação e proporcionalidade; a falta isolada não gera suspensão automática.',
+    conceito: 'Distinção entre falta funcional pontual, inassiduidade habitual e abandono de cargo.',
+    padrao: 'Situação hipotética com salto automático para penalidade grave.',
+    erro: 'Presumir penalidade de suspensão sem analisar o tipo funcional e a reincidência/gravidade.',
+    armadilha: 'A conduta é irregular, o que seduz para marcar certo; mas a sanção específica não se segue automaticamente.',
+    estrategia: 'Não basta haver infração: confira se a penalidade afirmada corresponde exatamente à hipótese legal.',
+  }),
+  itemDepen2020Inicial({
+    numero: 38,
+    textoBase: DEPEN2020_CMD_LICITACAO,
+    disciplina: 'dir-administrativo',
+    topicoId: 'licitacao-mao-obra-prisional',
+    topicoNome: 'Reserva de mão de obra de presos e egressos em contratações',
+    enunciado: 'É legítimo à administração pública exigir de empresa contratada, em editais de licitação para a contratação de serviços, que um percentual mínimo de sua mão de obra seja proveniente do sistema prisional.',
+    gabarito: 'C',
+    explicacao: 'Certo. A Política Nacional de Trabalho no âmbito do Sistema Prisional prevê exigência de emprego de percentual mínimo de pessoas presas ou egressas em contratações públicas de serviços, nos limites e condições regulamentares, como medida de reinserção social.',
+    certo: 'Correta. A reserva percentual de mão de obra de presos/egressos é mecanismo legalmente previsto.',
+    errado: 'Incorreta como resposta ao item. A exigência não viola por si só a isonomia quando prevista e regulamentada.',
+    conceito: 'Cotas de trabalho para presos e egressos em contratações administrativas.',
+    padrao: 'Certo/Errado de política pública regulamentar em licitações.',
+    erro: 'Tratar toda reserva percentual como restrição proibida à competitividade.',
+    armadilha: 'A exigência parece incomum em licitação, mas tem fundamento específico na política de trabalho prisional.',
+    estrategia: 'Reconheça exceções normativas de inclusão social que podem constar do edital sem violar a isonomia.',
+  }),
+  itemDepen2020Inicial({
+    numero: 39,
+    textoBase: DEPEN2020_CMD_LICITACAO,
+    disciplina: 'dir-administrativo',
+    topicoId: 'motivacao-ato-licitatorio',
+    topicoNome: 'Motivação de atos administrativos em licitação',
+    enunciado: 'A atitude do chefe de João foi equivocada, uma vez que os atos administrativos que dispensem processo licitatório deverão ser motivados com indicação dos fatos e dos fundamentos jurídicos.',
+    gabarito: 'C',
+    explicacao: 'Certo. A motivação é elemento essencial de controle e validade dos atos administrativos. A decisão que dispensa licitação deve indicar os fatos e fundamentos jurídicos que autorizam a contratação direta, o que não ocorreu na situação narrada.',
+    certo: 'Correta. A dispensa de licitação exige motivação fática e jurídica.',
+    errado: 'Incorreta como resposta ao item. Atuar sem justificativa compromete o controle e a validade do ato.',
+    conceito: 'Motivação do ato administrativo e contratação direta.',
+    padrao: 'Certo/Errado de princípio administrativo aplicado a caso concreto.',
+    erro: 'Confundir competência hierárquica para suspender edital com liberdade de agir sem motivação.',
+    armadilha: 'O chefe pode ter autoridade hierárquica, mas poder de decidir não dispensa fundamentação.',
+    estrategia: 'Separe competência e exercício válido do poder: ainda que competente, a autoridade deve motivar a dispensa.',
+  }),
+  itemDepen2020Inicial({
+    numero: 40,
+    textoBase: DEPEN2020_CMD_INSUBORDINACAO,
+    disciplina: 'dir-administrativo',
+    topicoId: 'lei-8112-cargo-comissao',
+    topicoNome: 'Abrangência da Lei 8.112/1990',
+    enunciado: 'A Lei n.º 8.112/1990 é inaplicável a Bruno, uma vez que ele exerce cargo em comissão e não possui cargo efetivo.',
+    gabarito: 'E',
+    explicacao: 'Errado. O regime jurídico da Lei n.º 8.112/1990 abrange também servidores ocupantes de cargo em comissão na administração pública federal direta, autárquica e fundacional, ainda que não possuam cargo efetivo.',
+    certo: 'Incorreta como resposta ao item. Cargo em comissão está no âmbito do regime da Lei 8.112.',
+    errado: 'Correta. A ausência de cargo efetivo não torna Bruno automaticamente estranho ao regime.',
+    conceito: 'Cargo em comissão submetido ao regime jurídico federal.',
+    padrao: 'Certo/Errado de abrangência subjetiva da lei de regime.',
+    erro: 'Associar a lei apenas a servidores efetivos e esquecer cargos em comissão.',
+    armadilha: 'Como Bruno não tem efetividade, o item sugere ausência de regime estatutário; a lei expressamente inclui cargo em comissão.',
+    estrategia: 'Confira a definição de servidor no regime: abrange cargo efetivo e cargo em comissão.',
+    dificuldade: 'Fácil',
+  }),
+];
+
+
 export const QUESTOES_REAIS_OFICIAIS: Questao[] = [
   ...QUESTOES_REAIS_PCMA_2018,
   ...QUESTOES_REAIS_PF_2025_BLOCO1,
@@ -3035,6 +3250,7 @@ export const QUESTOES_REAIS_OFICIAIS: Questao[] = [
   ...QUESTOES_REAIS_PMMA_2026_CG,
   ...QUESTOES_REAIS_PCMA_DELEGADO_2026,
   ...QUESTOES_REAIS_DEPEN_2020,
+  ...QUESTOES_REAIS_DEPEN_2020_I31_I40,
   ...QUESTOES_REAIS_PRF_2018,
   ...QUESTOES_REAIS_PF_2018,
   ...QUESTOES_REAIS_PF_2021,

@@ -1,6 +1,7 @@
 import { CadernoCompletoOficial } from '../types/autonomy';
 import {
   QUESTOES_REAIS_DEPEN_2020,
+  QUESTOES_REAIS_DEPEN_2020_I31_I40,
   QUESTOES_REAIS_FGV_PCMA_2012,
   QUESTOES_REAIS_PCMA_2018,
   QUESTOES_REAIS_PCMA_2018_ESPECIFICAS,
@@ -2207,6 +2208,47 @@ const CADERNOS_COMPLETOS_RAW: CadernoCompletoRaw[] = [
       ...q,
       textoBaseId: 'txt-real-pf2018-const-penal',
       blocoId: 'bloco-real-pf2018-const-penal',
+    })),
+  },
+  {
+    id: 'caderno-real-depen2020-i31-i40',
+    concursoId: 'policia-penal',
+    titulo: 'Simulado Real DEPEN 2020/2021 — itens oficiais 31 a 40',
+    subtitulo: 'Recorte oficial verificado Cebraspe da prova de Agente Federal de Execução Penal: constitucional e administrativo. Não é a prova completa; item 34 foi excluído por anulação.',
+    banca: 'CEBRASPE / CESPE',
+    anoReferencia: 2021,
+    formato: 'CERTO_ERRADO',
+    duracaoMinutos: 18,
+    fatorPenalidade: 1,
+    notaCortePercentual: 50,
+    textosBase: [
+      {
+        id: 'txt-real-depen2020-const-adm',
+        titulo: 'Recorte oficial DEPEN 2020/2021 — constitucional e administrativo',
+        referencia: 'Caderno oficial Cebraspe DEPEN Edital nº 1/2020, aplicação 27/06/2021 · cargo 8 Agente Federal de Execução Penal · itens 31 a 40, após exclusão do item 34 anulado',
+        categoria: 'LEGISLACAO_ESPECIAL',
+        paragrafos: [
+          'Os itens deste recorte foram transcritos do caderno oficial Cebraspe da prova de Agente Federal de Execução Penal e conferidos contra o gabarito oficial definitivo publicado pela banca.',
+          'Este não é o caderno completo: compõe um recorte dos itens 31 a 40. O item 34 consta como anulado no gabarito definitivo e não entra no recorte.',
+        ],
+      },
+    ],
+    blocos: [
+      {
+        id: 'bloco-real-depen2020-const-adm',
+        nome: 'Itens 31–40 — Constitucional e Administrativo',
+        descricao: 'Racismo, prisão em flagrante, polícia penal, direitos políticos, chefia de Estado/governo, penalidades, licitação, trabalho prisional e Lei 8.112.',
+        notaMinimaBloco: 5,
+        questoesIds: [
+          'real-depen2020-i31', 'real-depen2020-i32', 'real-depen2020-i33', 'real-depen2020-i35', 'real-depen2020-i36',
+          'real-depen2020-i37', 'real-depen2020-i38', 'real-depen2020-i39', 'real-depen2020-i40',
+        ],
+      },
+    ],
+    questoes: QUESTOES_REAIS_DEPEN_2020_I31_I40.map((q) => ({
+      ...q,
+      textoBaseId: 'txt-real-depen2020-const-adm',
+      blocoId: 'bloco-real-depen2020-const-adm',
     })),
   },
 
