@@ -17,6 +17,7 @@ export interface Concurso {
   bancaId: 'cebraspe' | 'fsadu' | 'fgv' | 'fcc' | 'vunesp' | 'ibfc';
   anoReferencia: number;
   statusEdital: 'Vigente / Oficial' | 'Histórico Oficial' | 'Histórico Oficial (Edital nº 001/2019)' | 'Previsto / Termo de Referência';
+  observacaoEdital?: string;
   linkEdital: string;
   linkPaginaOficial: string;
   totalVagas: string;

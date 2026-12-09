@@ -293,7 +293,7 @@ export const QUESTOES_EXPANSAO_AVANCADA: Questao[] = [
     estrategiaResolucao: 'Teste da passiva: "Os autos FORAM lavrados" faz sentido -> PA! "De reforço foi necessitado" não faz -> IIS!',
     nivelDificuldade: 'Médio',
     statusLegislacao: 'VIGENTE',
-    fonteOficialUrl: 'https://conhecimento.fgv.br/concursos/pcma12',
+    fonteOficialUrl: 'https://conhecimento.fgv.br/sites/default/files/concursos/policia_civil_investigador_de_policia_caderno_01.pdf',
     fonteNome: 'Padrão FGV / CEBRASPE — Funções do "SE"',
   },
   {

@@ -273,6 +273,13 @@ export const EditalMatrixView: React.FC = () => {
               </div>
             </div>
 
+            {concursoAtivo.observacaoEdital && (
+              <div className="pt-4 border-t border-amber-100 bg-amber-50/70 -mx-5 sm:-mx-6 px-5 sm:px-6 pb-1 text-xs text-amber-900 leading-relaxed">
+                <strong className="font-semibold">Atenção à procedência do edital: </strong>
+                {concursoAtivo.observacaoEdital}
+              </div>
+            )}
+
             <div className="pt-4 border-t border-slate-100 text-xs text-slate-600 leading-relaxed">
               <strong className="text-slate-900">Estratégia de Banca: </strong>
               {concursoAtivo.resumoBanca}

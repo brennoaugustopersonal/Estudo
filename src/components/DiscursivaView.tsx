@@ -2,6 +2,7 @@ import React, { useState, useEffect, useMemo } from 'react';
 import { useApp } from '../context/AppContext';
 import { CASOS_DISCURSIVOS, ProvaDiscursivaCaso } from '../data/discursivas';
 import { avaliarDiscursivaOffline } from '../utils/discursivaEvaluator';
+import { fetchIA } from '../utils/aiClient';
 import {
   AvaliacaoDiscursivaIA,
   AvaliacaoDiscursivaOffline,
@@ -180,7 +181,7 @@ export const DiscursivaView: React.FC = () => {
     setErroIA(null);
 
     try {
-      const resp = await fetch('/api/discursiva/corrigir', {
+      const resp = await fetchIA('/api/discursiva/corrigir', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({

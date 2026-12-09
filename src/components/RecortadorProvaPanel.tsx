@@ -7,6 +7,7 @@ import {
   recortarTextoDeProvaOriginal,
 } from '../utils/examClipper';
 import { sanitizarUrlExterna } from '../utils/urlSecurity';
+import { fetchIA } from '../utils/aiClient';
 import {
   Search,
   Scissors,
@@ -103,7 +104,7 @@ export const RecortadorProvaPanel: React.FC<RecortadorProvaPanelProps> = ({
 
     setCarregando(true);
     try {
-      const response = await fetch('/api/provas/pesquisar-recortar', {
+      const response = await fetchIA('/api/provas/pesquisar-recortar', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
@@ -114,6 +115,7 @@ export const RecortadorProvaPanel: React.FC<RecortadorProvaPanelProps> = ({
           disciplina: disciplina.trim(),
           formato: formatoPesquisa,
           quantidade: quantidadePesquisa,
+          concursoAlvo: concursoAtivoId,
         }),
       });
 

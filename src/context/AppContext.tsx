@@ -22,7 +22,6 @@ import {
 import { Medalha, RegistroHistoricoXP, NivelUsuario } from '../types/gamification';
 import { MetasEstudo } from '../types/goals';
 import { CONCURSOS_DATA } from '../data/concursos';
-import { QUESTOES_DATA } from '../data/questoes';
 import { calcularProximaRevisao } from '../utils/spacedRepetition';
 import {
   MEDALHAS_PADRAO,
@@ -46,6 +45,11 @@ import {
   sanitizarHistoricoDiscursivasImportado,
   sanitizarEstadoTAFImportado,
   sanitizarEditalVerticalizadoImportado,
+  sanitizarTentativasImportadas,
+  sanitizarItensRevisaoImportados,
+  sanitizarHistoricoXPImportado,
+  sanitizarMedalhasImportadas,
+  sanitizarListaIdsImportada,
 } from '../utils/urlSecurity';
 
 export interface SimuladoPreset {
@@ -169,6 +173,7 @@ interface AppContextType {
   // Recortes de Provas Originais & Estúdio de Simulados
   questoesRecortadas: Questao[];
   todasQuestoes: Questao[];
+  bancoQuestoesCarregando: boolean;
   adicionarQuestoesRecortadas: (novas: Questao[]) => void;
   removerQuestaoRecortada: (id: string) => void;
   simuladoPreset: SimuladoPreset | null;
@@ -197,6 +202,8 @@ interface AppContextType {
   definirSexoTAF: (sexo: SexoTAF) => void;
   registrarTesteTAF: (novo: Omit<RegistroTesteTAF, 'id'>) => void;
   removerTesteTAF: (id: string) => void;
+
+  erroPersistencia: string | null;
 
   // Central de Backup Offline Inteligente
   metadadosBackup: MetadadosBackup;
@@ -263,7 +270,27 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   const [teoriaPreset, setTeoriaPreset] = useState<TeoriaPreset | null>(null);
   const [questoesPreset, setQuestoesPreset] = useState<QuestoesPreset | null>(null);
   const [leiSecaPreset, setLeiSecaPreset] = useState<LeiSecaPreset | null>(null);
+  const [questoesBase, setQuestoesBase] = useState<Questao[]>([]);
+  const [bancoQuestoesCarregando, setBancoQuestoesCarregando] = useState(true);
+  const [erroPersistencia, setErroPersistencia] = useState<string | null>(null);
   const [hidratado, setHidratado] = useState(false);
+
+  useEffect(() => {
+    let ativo = true;
+    import('../data/questoes')
+      .then((modulo) => {
+        if (ativo) setQuestoesBase(modulo.QUESTOES_DATA);
+      })
+      .catch((erro) => {
+        console.error('Erro ao carregar banco local de questões:', erro);
+      })
+      .finally(() => {
+        if (ativo) setBancoQuestoesCarregando(false);
+      });
+    return () => {
+      ativo = false;
+    };
+  }, []);
 
   // Carregar dados salvos do localStorage
   useEffect(() => {
@@ -271,18 +298,28 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       const salvo = localStorage.getItem(STORAGE_KEY);
       if (salvo) {
         const dados = JSON.parse(salvo);
-        if (dados.concursoAtivoId) setConcursoAtivoId(dados.concursoAtivoId);
-        if (Array.isArray(dados.tentativas)) setTentativas(dados.tentativas);
-        if (Array.isArray(dados.itensRevisao)) setItensRevisao(dados.itensRevisao);
-        if (dados.topicosEstudados) setTopicosEstudados(dados.topicosEstudados);
-        if (Array.isArray(dados.questoesFavoritas)) setQuestoesFavoritas(dados.questoesFavoritas);
+        const concursoSalvo = sanitizarConcursoId(dados.concursoAtivoId);
+        if (concursoSalvo) setConcursoAtivoId(concursoSalvo);
+        if (Array.isArray(dados.tentativas)) setTentativas(sanitizarTentativasImportadas(dados.tentativas));
+        if (Array.isArray(dados.itensRevisao)) setItensRevisao(sanitizarItensRevisaoImportados(dados.itensRevisao));
+        if (dados.topicosEstudados) {
+          const statusValidos = new Set(['LIDO', 'PRATICADO', 'REVISADO', 'DOMINADO']);
+          setTopicosEstudados(
+            sanitizarMapaSeguro(
+              dados.topicosEstudados,
+              (v): v is 'LIDO' | 'PRATICADO' | 'REVISADO' | 'DOMINADO' =>
+                typeof v === 'string' && statusValidos.has(v)
+            )
+          );
+        }
+        if (Array.isArray(dados.questoesFavoritas)) setQuestoesFavoritas(sanitizarListaIdsImportada(dados.questoesFavoritas));
         if (dados.anotacoesQuestoes && typeof dados.anotacoesQuestoes === 'object') {
-          setAnotacoesQuestoes(dados.anotacoesQuestoes);
+          setAnotacoesQuestoes(sanitizarMapaSeguro(dados.anotacoesQuestoes, (v): v is string => typeof v === 'string'));
         }
         if (typeof dados.xpTotal === 'number') setXpTotal(dados.xpTotal);
-        if (Array.isArray(dados.medalhas)) setMedalhas(dados.medalhas);
-        if (Array.isArray(dados.licoesConcluidas)) setLicoesConcluidas(dados.licoesConcluidas);
-        if (Array.isArray(dados.historicoXP)) setHistoricoXP(dados.historicoXP);
+        if (Array.isArray(dados.medalhas)) setMedalhas(sanitizarMedalhasImportadas(dados.medalhas, MEDALHAS_PADRAO));
+        if (Array.isArray(dados.licoesConcluidas)) setLicoesConcluidas(sanitizarListaIdsImportada(dados.licoesConcluidas));
+        if (Array.isArray(dados.historicoXP)) setHistoricoXP(sanitizarHistoricoXPImportado(dados.historicoXP));
         if (dados.metasEstudo) setMetasEstudo(sanitizarMetas(dados.metasEstudo));
         if (dados.progressoLeiSeca && typeof dados.progressoLeiSeca === 'object') {
           setProgressoLeiSeca({
@@ -300,26 +337,13 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
           });
         }
         if (Array.isArray(dados.historicoDiscursivas)) {
-          setHistoricoDiscursivas(dados.historicoDiscursivas);
+          setHistoricoDiscursivas(sanitizarHistoricoDiscursivasImportado(dados.historicoDiscursivas));
         }
         if (dados.estadoCronograma && typeof dados.estadoCronograma === 'object') {
-          setEstadoCronograma({
-            config: {
-              ...CONFIG_CRONOGRAMA_PADRAO,
-              ...(dados.estadoCronograma.config || {}),
-            },
-            blocosConcluidosPorData:
-              dados.estadoCronograma.blocosConcluidosPorData &&
-              typeof dados.estadoCronograma.blocosConcluidosPorData === 'object'
-                ? dados.estadoCronograma.blocosConcluidosPorData
-                : {},
-          });
+          setEstadoCronograma(sanitizarEstadoCronogramaImportado(dados.estadoCronograma, CONFIG_CRONOGRAMA_PADRAO));
         }
         if (dados.estadoTAF && typeof dados.estadoTAF === 'object') {
-          setEstadoTAF({
-            sexo: dados.estadoTAF.sexo === 'FEMININO' ? 'FEMININO' : 'MASCULINO',
-            registros: Array.isArray(dados.estadoTAF.registros) ? dados.estadoTAF.registros : [],
-          });
+          setEstadoTAF(sanitizarEstadoTAFImportado(dados.estadoTAF));
         }
         if (dados.metadadosBackup && typeof dados.metadadosBackup === 'object') {
           setMetadadosBackup({
@@ -338,7 +362,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       if (recortesSalvos) {
         const parsedRecortes = JSON.parse(recortesSalvos);
         if (Array.isArray(parsedRecortes)) {
-          setQuestoesRecortadas(parsedRecortes);
+          setQuestoesRecortadas(sanitizarQuestoesRecortadasImportadas(parsedRecortes));
         }
       }
     } catch (e) {
@@ -357,33 +381,40 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     }
   }, [questoesRecortadas, hidratado]);
 
-  // Salvar alterações
+  // Salvar alterações com pequeno debounce para não serializar o estado inteiro a cada tecla/timer.
   useEffect(() => {
     if (!hidratado) return;
-    try {
-      const dados = {
-        concursoAtivoId,
-        tentativas,
-        itensRevisao,
-        topicosEstudados,
-        questoesFavoritas,
-        anotacoesQuestoes,
-        xpTotal,
-        medalhas,
-        licoesConcluidas,
-        historicoXP,
-        metasEstudo,
-        progressoLeiSeca,
-        historicoDiscursivas,
-        estadoCronograma,
-        estadoTAF,
-        metadadosBackup,
-        editalVerticalizado,
-      };
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(dados));
-    } catch (e) {
-      console.warn('Erro ao salvar no localStorage:', e);
-    }
+    const timeout = window.setTimeout(() => {
+      try {
+        const dados = {
+          concursoAtivoId,
+          tentativas,
+          itensRevisao,
+          topicosEstudados,
+          questoesFavoritas,
+          anotacoesQuestoes,
+          xpTotal,
+          medalhas,
+          licoesConcluidas,
+          historicoXP,
+          metasEstudo,
+          progressoLeiSeca,
+          historicoDiscursivas,
+          estadoCronograma,
+          estadoTAF,
+          metadadosBackup,
+          editalVerticalizado,
+        };
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(dados));
+        setErroPersistencia(null);
+      } catch (e) {
+        console.warn('Erro ao salvar no localStorage:', e);
+        setErroPersistencia(
+          'Não foi possível salvar o progresso local. Exporte um backup JSON antes de fechar o navegador.'
+        );
+      }
+    }, 500);
+    return () => window.clearTimeout(timeout);
   }, [
     hidratado,
     concursoAtivoId,
@@ -407,8 +438,8 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
 
   const concursoAtivo = CONCURSOS_DATA.find((c) => c.id === concursoAtivoId) || CONCURSOS_DATA[0];
   const todasQuestoes = useMemo(
-    () => mesclarQuestoesComRecortes(QUESTOES_DATA, questoesRecortadas),
-    [questoesRecortadas]
+    () => mesclarQuestoesComRecortes(questoesBase, questoesRecortadas),
+    [questoesBase, questoesRecortadas]
   );
   const mapaQuestoes = useMemo(
     () => new Map(todasQuestoes.map((q) => [q.id, q])),
@@ -1038,8 +1069,8 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
 
       const concursoValido = sanitizarConcursoId(parsed.concursoAtivoId);
       if (concursoValido) setConcursoAtivoId(concursoValido);
-      if (Array.isArray(parsed.tentativas)) setTentativas(parsed.tentativas);
-      if (Array.isArray(parsed.itensRevisao)) setItensRevisao(parsed.itensRevisao);
+      if (Array.isArray(parsed.tentativas)) setTentativas(sanitizarTentativasImportadas(parsed.tentativas));
+      if (Array.isArray(parsed.itensRevisao)) setItensRevisao(sanitizarItensRevisaoImportados(parsed.itensRevisao));
       if (parsed.topicosEstudados && typeof parsed.topicosEstudados === 'object') {
         const statusValidos = new Set(['LIDO', 'PRATICADO', 'REVISADO', 'DOMINADO']);
         setTopicosEstudados(
@@ -1051,9 +1082,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         );
       }
       if (Array.isArray(parsed.questoesFavoritas)) {
-        setQuestoesFavoritas(
-          parsed.questoesFavoritas.filter((id: unknown): id is string => typeof id === 'string')
-        );
+        setQuestoesFavoritas(sanitizarListaIdsImportada(parsed.questoesFavoritas));
       }
       if (parsed.anotacoesQuestoes && typeof parsed.anotacoesQuestoes === 'object') {
         setAnotacoesQuestoes(
@@ -1069,22 +1098,20 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       if (typeof parsed.xpTotal === 'number' && Number.isFinite(parsed.xpTotal) && parsed.xpTotal >= 0) {
         setXpTotal(Math.trunc(parsed.xpTotal));
       }
-      if (Array.isArray(parsed.medalhas)) setMedalhas(parsed.medalhas);
+      if (Array.isArray(parsed.medalhas)) setMedalhas(sanitizarMedalhasImportadas(parsed.medalhas, MEDALHAS_PADRAO));
       if (Array.isArray(parsed.licoesConcluidas)) {
-        setLicoesConcluidas(
-          parsed.licoesConcluidas.filter((id: unknown): id is string => typeof id === 'string')
-        );
+        setLicoesConcluidas(sanitizarListaIdsImportada(parsed.licoesConcluidas));
       }
-      if (Array.isArray(parsed.historicoXP)) setHistoricoXP(parsed.historicoXP);
+      if (Array.isArray(parsed.historicoXP)) setHistoricoXP(sanitizarHistoricoXPImportado(parsed.historicoXP));
       if (parsed.metasEstudo) setMetasEstudo(sanitizarMetas(parsed.metasEstudo));
 
       if (parsed.progressoLeiSeca && typeof parsed.progressoLeiSeca === 'object') {
         setProgressoLeiSeca({
           artigosLidos: Array.isArray(parsed.progressoLeiSeca.artigosLidos)
-            ? parsed.progressoLeiSeca.artigosLidos.filter((s: unknown): s is string => typeof s === 'string')
+            ? sanitizarListaIdsImportada(parsed.progressoLeiSeca.artigosLidos, 20000)
             : [],
           artigosFavoritos: Array.isArray(parsed.progressoLeiSeca.artigosFavoritos)
-            ? parsed.progressoLeiSeca.artigosFavoritos.filter((s: unknown): s is string => typeof s === 'string')
+            ? sanitizarListaIdsImportada(parsed.progressoLeiSeca.artigosFavoritos, 20000)
             : [],
           notasArtigos:
             parsed.progressoLeiSeca.notasArtigos && typeof parsed.progressoLeiSeca.notasArtigos === 'object'
@@ -1188,6 +1215,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
 
         questoesRecortadas,
         todasQuestoes,
+        bancoQuestoesCarregando,
         adicionarQuestoesRecortadas,
         removerQuestaoRecortada,
         simuladoPreset,
@@ -1213,6 +1241,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         registrarTesteTAF,
         removerTesteTAF,
 
+        erroPersistencia,
         metadadosBackup,
         registrarBackupRealizado,
 

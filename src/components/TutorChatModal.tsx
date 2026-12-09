@@ -1,6 +1,7 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { useApp } from '../context/AppContext';
 import { sanitizarUrlExterna } from '../utils/urlSecurity';
+import { fetchIA } from '../utils/aiClient';
 import {
   Sparkles,
   Send,
@@ -88,7 +89,7 @@ export const TutorChatModal: React.FC<TutorChatModalProps> = ({ aberto, aoFechar
           content: m.content,
         }));
 
-      const res = await fetch('/api/tutor/chat', {
+      const res = await fetchIA('/api/tutor/chat', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({

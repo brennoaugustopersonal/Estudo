@@ -1992,7 +1992,7 @@ const QUESTOES_BASE_DATA: Questao[] = [
     estrategiaResolucao: 'Macete definitivo: PORquanto começa com POR (= PORque -> causa). CONquanto começa com CON (= CONcessão -> embora).',
     nivelDificuldade: 'Médio',
     statusLegislacao: 'VIGENTE',
-    fonteOficialUrl: 'https://conhecimento.fgv.br/concursos/pcma12',
+    fonteOficialUrl: 'https://conhecimento.fgv.br/sites/default/files/concursos/policia_civil_investigador_de_policia_caderno_01.pdf',
     fonteNome: 'Caderno Oficial FGV - Polícia Civil do Estado do Maranhão (2012)',
   },
 
@@ -2057,7 +2057,7 @@ const QUESTOES_BASE_DATA: Questao[] = [
     estrategiaResolucao: 'O bandido precisou da ajuda da vítima (senha/PIX)? É EXTORSÃO (Art. 158). Súmula 96 STJ: consuma-se mesmo sem receber o dinheiro!',
     nivelDificuldade: 'Difícil',
     statusLegislacao: 'VIGENTE',
-    fonteOficialUrl: 'https://conhecimento.fgv.br/concursos/pcma12',
+    fonteOficialUrl: 'https://conhecimento.fgv.br/sites/default/files/concursos/policia_civil_investigador_de_policia_caderno_01.pdf',
     fonteNome: 'Caderno Oficial FGV - Polícia Civil do Maranhão (adaptada ao PIX / Súmula 96 STJ)',
   },
 ];

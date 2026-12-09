@@ -1,23 +1,24 @@
-import React, { useState } from 'react';
+import React, { Suspense, lazy, useState } from 'react';
 import { AppProvider, useApp } from './context/AppContext';
 import { TopBar } from './components/TopBar';
-import { PerformanceDashboard } from './components/PerformanceDashboard';
-import { EditalMatrixView } from './components/EditalMatrixView';
-import { LessonView } from './components/LessonView';
-import { QuestionSolverView } from './components/QuestionSolverView';
-import { SimuladoView } from './components/SimuladoView';
-import { SpacedReviewView } from './components/SpacedReviewView';
-import { BancaProfileView } from './components/BancaProfileView';
-import { ExamInventoryView } from './components/ExamInventoryView';
-import { DiscursivaView } from './components/DiscursivaView';
-import { CadernoErrosView } from './components/CadernoErrosView';
-import { JurisprudenciaView } from './components/JurisprudenciaView';
-import { TeoriaCompletaView } from './components/TeoriaCompletaView';
-import { LeiSecaView } from './components/LeiSecaView';
-import { CronogramaTAFView } from './components/CronogramaTAFView';
 import { TutorChatModal } from './components/TutorChatModal';
 import { MedalIcon } from './components/MedalIcon';
 import { X } from 'lucide-react';
+
+const PerformanceDashboard = lazy(() => import('./components/PerformanceDashboard').then((m) => ({ default: m.PerformanceDashboard })));
+const EditalMatrixView = lazy(() => import('./components/EditalMatrixView').then((m) => ({ default: m.EditalMatrixView })));
+const LessonView = lazy(() => import('./components/LessonView').then((m) => ({ default: m.LessonView })));
+const QuestionSolverView = lazy(() => import('./components/QuestionSolverView').then((m) => ({ default: m.QuestionSolverView })));
+const SimuladoView = lazy(() => import('./components/SimuladoView').then((m) => ({ default: m.SimuladoView })));
+const SpacedReviewView = lazy(() => import('./components/SpacedReviewView').then((m) => ({ default: m.SpacedReviewView })));
+const BancaProfileView = lazy(() => import('./components/BancaProfileView').then((m) => ({ default: m.BancaProfileView })));
+const ExamInventoryView = lazy(() => import('./components/ExamInventoryView').then((m) => ({ default: m.ExamInventoryView })));
+const DiscursivaView = lazy(() => import('./components/DiscursivaView').then((m) => ({ default: m.DiscursivaView })));
+const CadernoErrosView = lazy(() => import('./components/CadernoErrosView').then((m) => ({ default: m.CadernoErrosView })));
+const JurisprudenciaView = lazy(() => import('./components/JurisprudenciaView').then((m) => ({ default: m.JurisprudenciaView })));
+const TeoriaCompletaView = lazy(() => import('./components/TeoriaCompletaView').then((m) => ({ default: m.TeoriaCompletaView })));
+const LeiSecaView = lazy(() => import('./components/LeiSecaView').then((m) => ({ default: m.LeiSecaView })));
+const CronogramaTAFView = lazy(() => import('./components/CronogramaTAFView').then((m) => ({ default: m.CronogramaTAFView })));
 
 const MainContent: React.FC = () => {
   const {
@@ -25,6 +26,7 @@ const MainContent: React.FC = () => {
     setAbaAtiva,
     notificacaoMedalhaRecente,
     fecharNotificacaoMedalha,
+    erroPersistencia,
   } = useApp();
   const [tutorAberto, setTutorAberto] = useState(false);
 
@@ -33,6 +35,12 @@ const MainContent: React.FC = () => {
       <TopBar aoAbrirTutor={() => setTutorAberto(true)} />
 
       <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        {erroPersistencia && (
+          <div role="alert" className="mb-4 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-800">
+            {erroPersistencia}
+          </div>
+        )}
+        <Suspense fallback={<div className="py-16 text-center text-sm text-slate-500">Carregando módulo de estudo...</div>}>
         {abaAtiva === 'dashboard' && <PerformanceDashboard />}
         {abaAtiva === 'teoria' && <TeoriaCompletaView />}
         {abaAtiva === 'lei-seca' && <LeiSecaView />}
@@ -47,6 +55,7 @@ const MainContent: React.FC = () => {
         {abaAtiva === 'discursiva' && <DiscursivaView />}
         {abaAtiva === 'caderno-erros' && <CadernoErrosView />}
         {abaAtiva === 'jurisprudencia' && <JurisprudenciaView />}
+        </Suspense>
       </main>
 
       {/* Toast Notificação de Medalha Desbloqueada */}

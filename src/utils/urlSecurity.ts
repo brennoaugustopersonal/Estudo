@@ -1,4 +1,5 @@
-import { ConcursoId, Questao } from '../types';
+import { ConcursoId, ItemRevisaoEspacada, Questao, TentativaRegistro } from '../types';
+import type { Medalha, RegistroHistoricoXP } from '../types/gamification';
 import type {
   ConfiguracaoCronograma,
   EstadoCronograma,
@@ -412,3 +413,189 @@ export function sanitizarEditalVerticalizadoImportado(raw: unknown): MapaEditalV
 }
 
 
+
+const TIPOS_ERRO_VALIDOS = new Set([
+  'FALTA_CONHECIMENTO',
+  'ESQUECIMENTO',
+  'INTERPRETACAO',
+  'DESATENCAO',
+  'CONFUSAO_CONCEITUAL',
+  'ERRO_CALCULO',
+  'APLICACAO_INADEQUADA',
+  'FALTA_TEMPO',
+  'CHUTE',
+]);
+
+function dataValida(valor: unknown): valor is string {
+  return typeof valor === 'string' && valor.length <= 40 && Number.isFinite(Date.parse(valor));
+}
+
+/** Sanitiza tentativas importadas preservando apenas registros estruturalmente válidos. */
+export function sanitizarTentativasImportadas(lista: unknown): TentativaRegistro[] {
+  if (!Array.isArray(lista)) return [];
+  const validas: TentativaRegistro[] = [];
+
+  for (const item of lista.slice(0, 20000)) {
+    if (!item || typeof item !== 'object' || Array.isArray(item)) continue;
+    const r = item as Record<string, unknown>;
+    const tempo = Number(r.tempoSegundos);
+    if (
+      typeof r.id !== 'string' ||
+      !r.id.trim() ||
+      typeof r.questaoId !== 'string' ||
+      !r.questaoId.trim() ||
+      typeof r.respostaUsuario !== 'string' ||
+      typeof r.acertou !== 'boolean' ||
+      !Number.isFinite(tempo) ||
+      tempo < 0 ||
+      tempo > 86400 ||
+      !dataValida(r.dataTentativa)
+    ) {
+      continue;
+    }
+
+    validas.push({
+      id: r.id.trim().slice(0, 120),
+      questaoId: r.questaoId.trim().slice(0, 140),
+      respostaUsuario: r.respostaUsuario.trim().toUpperCase().slice(0, 2),
+      acertou: r.acertou,
+      tempoSegundos: Math.round(tempo),
+      confianca:
+        r.confianca === 'BAIXA' || r.confianca === 'MEDIA' || r.confianca === 'ALTA'
+          ? r.confianca
+          : 'MEDIA',
+      ...(typeof r.tipoErro === 'string' && TIPOS_ERRO_VALIDOS.has(r.tipoErro)
+        ? { tipoErro: r.tipoErro as TentativaRegistro['tipoErro'] }
+        : {}),
+      dataTentativa: r.dataTentativa,
+    });
+  }
+
+  return validas;
+}
+
+/** Sanitiza itens SM-2 importados e impede fatores/intervalos corrompidos. */
+export function sanitizarItensRevisaoImportados(lista: unknown): ItemRevisaoEspacada[] {
+  if (!Array.isArray(lista)) return [];
+  const validos: ItemRevisaoEspacada[] = [];
+
+  for (const item of lista.slice(0, 10000)) {
+    if (!item || typeof item !== 'object' || Array.isArray(item)) continue;
+    const r = item as Record<string, unknown>;
+    const intervalo = Number(r.intervaloDias);
+    const fator = Number(r.fatorFacilidade);
+    const repeticoes = Number(r.repeticoes);
+    if (
+      typeof r.questaoId !== 'string' ||
+      !r.questaoId.trim() ||
+      typeof r.topicoId !== 'string' ||
+      typeof r.disciplinaId !== 'string' ||
+      !Number.isFinite(intervalo) ||
+      intervalo < 1 ||
+      intervalo > 3650 ||
+      !Number.isFinite(fator) ||
+      fator < 1.3 ||
+      fator > 3 ||
+      !Number.isInteger(repeticoes) ||
+      repeticoes < 0 ||
+      repeticoes > 1000 ||
+      !dataValida(r.proximaRevisaoData) ||
+      !dataValida(r.ultimaRevisaoData)
+    ) {
+      continue;
+    }
+
+    validos.push({
+      questaoId: r.questaoId.trim().slice(0, 140),
+      topicoId: r.topicoId.trim().slice(0, 120),
+      disciplinaId: r.disciplinaId.trim().slice(0, 120),
+      intervaloDias: Math.round(intervalo),
+      fatorFacilidade: Math.round(fator * 100) / 100,
+      repeticoes,
+      proximaRevisaoData: r.proximaRevisaoData,
+      ultimaRevisaoData: r.ultimaRevisaoData,
+      historicoAcertos: Array.isArray(r.historicoAcertos)
+        ? r.historicoAcertos.filter((v): v is boolean => typeof v === 'boolean').slice(-100)
+        : [],
+    });
+  }
+
+  return validos;
+}
+
+/** Sanitiza histórico de XP importado, mantendo apenas origens e valores conhecidos. */
+export function sanitizarHistoricoXPImportado(lista: unknown): RegistroHistoricoXP[] {
+  if (!Array.isArray(lista)) return [];
+  const origens = new Set(['QUESTAO', 'LICAO', 'SIMULADO', 'REVISAO', 'MEDALHA', 'DISCURSIVA']);
+  const validos: RegistroHistoricoXP[] = [];
+
+  for (const item of lista.slice(0, 5000)) {
+    if (!item || typeof item !== 'object' || Array.isArray(item)) continue;
+    const r = item as Record<string, unknown>;
+    const xp = Number(r.pontosXP);
+    if (
+      typeof r.id !== 'string' ||
+      !r.id.trim() ||
+      typeof r.descricao !== 'string' ||
+      !Number.isFinite(xp) ||
+      xp < -10000 ||
+      xp > 10000 ||
+      !dataValida(r.data) ||
+      typeof r.origem !== 'string' ||
+      !origens.has(r.origem)
+    ) {
+      continue;
+    }
+
+    validos.push({
+      id: r.id.trim().slice(0, 120),
+      descricao: r.descricao.slice(0, 300),
+      pontosXP: Math.round(xp),
+      data: r.data,
+      origem: r.origem as RegistroHistoricoXP['origem'],
+    });
+  }
+
+  return validos;
+}
+
+/** Mescla medalhas importadas com o catálogo padrão, sem aceitar medalhas ou campos arbitrários. */
+export function sanitizarMedalhasImportadas(lista: unknown, medalhasPadrao: Medalha[]): Medalha[] {
+  if (!Array.isArray(lista)) return medalhasPadrao;
+  const importadas = new Map<string, Record<string, unknown>>();
+
+  for (const item of lista.slice(0, 300)) {
+    if (!item || typeof item !== 'object' || Array.isArray(item)) continue;
+    const r = item as Record<string, unknown>;
+    if (typeof r.id === 'string' && r.id.trim()) importadas.set(r.id.trim(), r);
+  }
+
+  return medalhasPadrao.map((padrao) => {
+    const r = importadas.get(padrao.id);
+    if (!r) return padrao;
+    const desbloqueada = typeof r.desbloqueada === 'boolean' ? r.desbloqueada : padrao.desbloqueada;
+    const progresso = Number(r.progressoAtual);
+    return {
+      ...padrao,
+      desbloqueada,
+      progressoAtual: Number.isFinite(progresso)
+        ? Math.min(padrao.metaProgresso, Math.max(0, Math.round(progresso)))
+        : padrao.progressoAtual,
+      ...(desbloqueada && dataValida(r.dataDesbloqueio)
+        ? { dataDesbloqueio: r.dataDesbloqueio }
+        : {}),
+    };
+  });
+}
+
+/** Sanitiza listas simples de IDs importadas. */
+export function sanitizarListaIdsImportada(lista: unknown, limite = 5000): string[] {
+  if (!Array.isArray(lista)) return [];
+  return Array.from(
+    new Set(
+      lista
+        .filter((v): v is string => typeof v === 'string' && v.trim().length > 0)
+        .map((v) => v.trim().slice(0, 180))
+    )
+  ).slice(0, limite);
+}

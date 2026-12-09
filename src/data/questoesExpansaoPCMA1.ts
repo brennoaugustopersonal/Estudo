@@ -1047,7 +1047,7 @@ export const QUESTOES_EXPANSAO_PCMA_1: Questao[] = [
     estrategiaResolucao: '"Haver" existir CONTAMINA o auxiliar -> "deve haver", "pode haver", "possa haver", sempre no singular!',
     nivelDificuldade: 'Médio',
     statusLegislacao: 'VIGENTE',
-    fonteOficialUrl: 'https://conhecimento.fgv.br/concursos/pcma12',
+    fonteOficialUrl: 'https://conhecimento.fgv.br/sites/default/files/concursos/policia_civil_investigador_de_policia_caderno_01.pdf',
     fonteNome: 'Padrão FGV / CEBRASPE — Concordância Verbal',
   },
   {

@@ -1,5 +1,7 @@
 import express from 'express';
 import type { Request, Response, NextFunction } from 'express';
+import compression from 'compression';
+import crypto from 'crypto';
 import path from 'path';
 import { fileURLToPath } from 'url';
 import dotenv from 'dotenv';
@@ -12,14 +14,70 @@ const __dirname = path.dirname(__filename);
 
 const app = express();
 const PORT = process.env.PORT ? parseInt(process.env.PORT, 10) : 3000;
+const IS_PROD = process.env.NODE_ENV === 'production';
+const AI_ACCESS_TOKEN = process.env.AI_ACCESS_TOKEN || '';
+const ALLOW_UNAUTHENTICATED_AI = process.env.ALLOW_UNAUTHENTICATED_AI === 'true' || !IS_PROD;
 
+app.disable('x-powered-by');
+app.use(compression());
 app.use(express.json({ limit: '64kb' }));
 
 app.use((_req: Request, res: Response, next: NextFunction) => {
   res.setHeader('X-Content-Type-Options', 'nosniff');
   res.setHeader('Referrer-Policy', 'no-referrer');
+  res.setHeader('X-Frame-Options', 'DENY');
+  res.setHeader('Permissions-Policy', 'camera=(), microphone=(), geolocation=()');
+  if (IS_PROD) {
+    res.setHeader(
+      'Content-Security-Policy',
+      [
+        "default-src 'self'",
+        "script-src 'self'",
+        "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
+        "font-src 'self' https://fonts.gstatic.com",
+        "img-src 'self' data: https:",
+        "connect-src 'self'",
+        "object-src 'none'",
+        "base-uri 'self'",
+        "frame-ancestors 'none'",
+        "form-action 'self'",
+      ].join('; ')
+    );
+    res.setHeader('Strict-Transport-Security', 'max-age=31536000; includeSubDomains');
+  }
   next();
 });
+
+function extrairTokenIA(req: Request): string {
+  const bearer = req.get('authorization') || '';
+  if (bearer.toLowerCase().startsWith('bearer ')) return bearer.slice(7).trim();
+  return String(req.get('x-ai-access-token') || '').trim();
+}
+
+function tokenConfere(token: string, esperado: string): boolean {
+  if (!token || !esperado) return false;
+  const a = Buffer.from(token);
+  const b = Buffer.from(esperado);
+  return a.length === b.length && crypto.timingSafeEqual(a, b);
+}
+
+function protegerRotaIA(req: Request, res: Response, next: NextFunction) {
+  if (ALLOW_UNAUTHENTICATED_AI) return next();
+  if (!AI_ACCESS_TOKEN) {
+    return res.status(503).json({
+      error:
+        'As rotas de IA estão protegidas. Configure AI_ACCESS_TOKEN no servidor ou, apenas para ambiente controlado, ALLOW_UNAUTHENTICATED_AI=true.',
+      authRequired: true,
+    });
+  }
+  if (!tokenConfere(extrairTokenIA(req), AI_ACCESS_TOKEN)) {
+    return res.status(401).json({
+      error: 'Acesso à IA não autorizado. Configure o token de acesso no aplicativo.',
+      authRequired: true,
+    });
+  }
+  return next();
+}
 
 function sanitizarUrlHttp(url: unknown): string | null {
   if (typeof url !== 'string') return null;
@@ -97,12 +155,13 @@ app.get('/api/health', (_req: Request, res: Response) => {
   res.json({
     status: 'ok',
     aiAvailable: !!ai,
+    aiAuthRequired: !ALLOW_UNAUTHENTICATED_AI,
     timestamp: new Date().toISOString(),
   });
 });
 
 // Endpoint do Tutor Inteligente com Gemini e Google Search Grounding
-app.post('/api/tutor/chat', limitarRotasIA, async (req: Request, res: Response) => {
+app.post('/api/tutor/chat', protegerRotaIA, limitarRotasIA, async (req: Request, res: Response) => {
   try {
     const { messages, context } = req.body || {};
 
@@ -200,7 +259,7 @@ ${contextoSeguro ? `Contexto atual de estudo do aluno: ${contextoSeguro}` : ''}`
 });
 
 // Endpoint de Pesquisa e Recorte Original de Provas (Google Search Grounding + Extração Estruturada)
-app.post('/api/provas/pesquisar-recortar', limitarRotasIA, async (req: Request, res: Response) => {
+app.post('/api/provas/pesquisar-recortar', protegerRotaIA, limitarRotasIA, async (req: Request, res: Response) => {
   try {
     const body = req.body && typeof req.body === 'object' ? req.body : {};
     const banca = sanitizarTextoCurto(body.banca, 'CEBRASPE / CESPE', 100);
@@ -212,6 +271,18 @@ app.post('/api/provas/pesquisar-recortar', limitarRotasIA, async (req: Request, 
         ? Math.trunc(anoNumero)
         : 2018;
     const disciplina = sanitizarTextoCurto(body.disciplina, 'Direito Processual Penal', 120);
+    const CONCURSOS_VALIDOS = new Set([
+      'pcma-investigador',
+      'gmi-imperatriz',
+      'transito-imperatriz',
+      'transito-nacional',
+      'pmma-soldado',
+      'policia-penal',
+      'pf-agente',
+    ]);
+    const concursoAlvo = CONCURSOS_VALIDOS.has(String(body.concursoAlvo))
+      ? [String(body.concursoAlvo)]
+      : ['pcma-investigador'];
     const formato = body.formato === 'CERTO_ERRADO' ? 'CERTO_ERRADO' : 'MULTIPLA_ESCOLHA';
     const qtdSegura = Math.min(10, Math.max(1, Math.trunc(Number(body.quantidade)) || 5));
 
@@ -319,16 +390,8 @@ REGRAS ESTRITAS:
 
         return {
           id: `web-${slug(banca)}-${ano}-${idx + 1}-${timestamp}`,
-          tipo: 'REAL',
-          concursoAlvo: [
-            'pcma-investigador',
-            'gmi-imperatriz',
-            'transito-imperatriz',
-            'transito-nacional',
-            'pmma-soldado',
-            'policia-penal',
-            'pf-agente',
-          ],
+          tipo: 'ADAPTADA',
+          concursoAlvo,
           formato: alternativas.length === 2 && letrasValidas.includes('C') && letrasValidas.includes('E') ? 'CERTO_ERRADO' : 'MULTIPLA_ESCOLHA',
           banca: String(banca),
           concursoOrigem: String(orgao),
@@ -343,22 +406,22 @@ REGRAS ESTRITAS:
           enunciado: String(q.enunciado),
           alternativas,
           gabaritoOficial,
-          explicacao: String(q.explicacao || 'Questão pesquisada e comentada com base no edital oficial.'),
+          explicacao: String(q.explicacao || 'Questão pesquisada e comentada com base em fontes públicas. Confira o caderno e o gabarito oficiais antes de usar como referência final.'),
           justificativaAlternativas: sanitizarMapaStringServidor(q.justificativaAlternativas, 600),
           conceitoChave: String(q.conceitoChave || topNome),
-          padraoCobranca: `Recorte pesquisado no padrão ${banca} (${ano}).`,
-          padraoErroExplorado: 'Distratores originais da banca examinadora.',
+          padraoCobranca: `Recorte pesquisado por IA no padrão declarado da banca ${banca} (${ano}); exige conferência documental.`,
+          padraoErroExplorado: 'Material pesquisado por IA: confirme enunciado e gabarito no caderno oficial antes de tratar como questão real.',
           armadilhaIdentificada: String(q.armadilhaIdentificada || 'Atenção à literalidade legal e aos comandos de exceção.'),
           estrategiaResolucao: String(q.estrategiaResolucao || 'Elimine as alternativas incompatíveis com a norma vigente.'),
           nivelDificuldade: ['Fácil', 'Médio', 'Difícil'].includes(q.nivelDificuldade) ? q.nivelDificuldade : 'Médio',
           statusLegislacao: 'VIGENTE',
-          fonteOficialUrl: sources[0]?.url || 'https://www.cebraspe.org.br',
-          fonteNome: String(q.fonteNome || `${orgao} · ${banca} (${ano})`),
+          fonteOficialUrl: sources[0]?.url || '',
+          fonteNome: String(q.fonteNome || `${orgao} · ${banca} (${ano}) — pesquisa IA não verificada`),
         };
       });
 
     return res.json({
-      resumoPesquisa: parsed.resumoPesquisa || `Recorte estruturado para ${orgao} (${banca}, ${ano}).`,
+      resumoPesquisa: `Material pesquisado por IA e não verificado documento a documento; confira caderno e gabarito oficiais antes de salvar. ${parsed.resumoPesquisa || `Recorte estruturado para ${orgao} (${banca}, ${ano}).`}`,
       questoes: questoesFormatadas,
       fontes: sources.map((s) => ({ titulo: s.title, url: s.url })),
       sources,
@@ -373,7 +436,7 @@ REGRAS ESTRITAS:
 });
 
 // Endpoint de Correção Profunda de Discursiva / Redação com Gemini (Structured JSON Output)
-app.post('/api/discursiva/corrigir', limitarRotasIA, async (req: Request, res: Response) => {
+app.post('/api/discursiva/corrigir', protegerRotaIA, limitarRotasIA, async (req: Request, res: Response) => {
   try {
     const body = req.body && typeof req.body === 'object' ? req.body : {};
     const textoCandidato = typeof body.texto === 'string' ? body.texto.trim() : '';
@@ -501,9 +564,7 @@ app.use((err: any, _req: Request, res: Response, next: NextFunction) => {
 });
 
 async function startServer() {
-  const isProd = process.env.NODE_ENV === 'production';
-
-  if (!isProd) {
+  if (!IS_PROD) {
     // Monta os middlewares do Vite em modo dev conforme diretrizes
     const { createServer: createViteServer } = await import('vite');
     const vite = await createViteServer({
@@ -514,11 +575,25 @@ async function startServer() {
   } else {
     // Modo produção
     const distPath = path.resolve(__dirname, 'dist');
-    app.use(express.static(distPath));
+    app.use(
+      express.static(distPath, {
+        setHeaders(res, filePath) {
+          const normalized = filePath.replace(/\\/g, '/');
+          if (normalized.includes('/assets/')) {
+            res.setHeader('Cache-Control', 'public, max-age=31536000, immutable');
+          } else if (normalized.endsWith('/favicon.ico')) {
+            res.setHeader('Cache-Control', 'public, max-age=604800');
+          } else {
+            res.setHeader('Cache-Control', 'no-cache');
+          }
+        },
+      })
+    );
     app.use((req: Request, res: Response, next: NextFunction) => {
       if (req.method !== 'GET' || req.path.startsWith('/api')) {
         return next();
       }
+      res.setHeader('Cache-Control', 'no-cache');
       res.sendFile(path.join(distPath, 'index.html'));
     });
   }
