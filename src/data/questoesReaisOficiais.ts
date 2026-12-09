@@ -1362,6 +1362,10 @@ function itemPmma2026(args: {
   conceito: string;
   armadilha: string;
   estrategia: string;
+  disciplinaId?: string;
+  disciplinaNome?: string;
+  padraoCobranca?: string;
+  padraoErro?: string;
   dificuldade?: Questao['nivelDificuldade'];
 }): Questao {
   return questaoReal({
@@ -1373,8 +1377,8 @@ function itemPmma2026(args: {
     cargoOrigem: 'Soldado do Quadro de Praças — Conhecimentos Gerais',
     ano: 2026,
     numeroOriginal: args.numero,
-    disciplinaId: 'geohistoria-imperatriz',
-    disciplinaNome: 'História e Geografia de Imperatriz e do Maranhão',
+    disciplinaId: args.disciplinaId || 'geohistoria-imperatriz',
+    disciplinaNome: args.disciplinaNome || 'História e Geografia de Imperatriz e do Maranhão',
     topicoId: args.topicoId,
     topicoNome: args.topicoNome,
     enunciado: args.enunciado,
@@ -1387,8 +1391,8 @@ function itemPmma2026(args: {
       E: args.gabarito === 'E' ? `ERRADO. ${args.explicacao}` : `Incorreta. ${args.explicacao}`,
     },
     conceitoChave: args.conceito,
-    padraoCobranca: 'Julgamento Certo/Errado com penalidade em proposição factual ou histórica fechada.',
-    padraoErroExplorado: 'Aceitar uma narrativa plausível com erro de data, local, agente histórico ou generalização geográfica.',
+    padraoCobranca: args.padraoCobranca || 'Julgamento Certo/Errado com penalidade em proposição factual ou histórica fechada.',
+    padraoErroExplorado: args.padraoErro || 'Aceitar uma narrativa plausível com erro de data, local, agente histórico ou generalização geográfica.',
     armadilhaIdentificada: args.armadilha,
     estrategiaResolucao: args.estrategia,
     nivelDificuldade: args.dificuldade || 'Médio',
@@ -5589,6 +5593,103 @@ export const QUESTOES_REAIS_PMMA_2026_I36_I44: Questao[] = [
   }),
 ];
 
+
+export const QUESTOES_REAIS_PMMA_2026_I45_I50: Questao[] = [
+  itemPmma2026({
+    numero: 45,
+    enunciado: 'As unidades de conservação presentes no Maranhão, protegidas pela legislação estadual em decorrência da relevância de suas características naturais, restringem-se às áreas amazônicas e litorâneas do estado.',
+    gabarito: 'E',
+    textoBase: 'A respeito de áreas de proteção ambiental e parques nacionais no Maranhão, julgue os itens que se seguem.',
+    topicoId: 'unidades-conservacao-maranhao',
+    topicoNome: 'Unidades de conservação no Maranhão',
+    explicacao: 'O item está errado porque as unidades de conservação maranhenses não se restringem às áreas amazônicas e litorâneas. Há unidades e áreas protegidas distribuídas em diferentes compartimentos territoriais do estado, incluindo porções de cerrado e transição.',
+    conceito: 'Distribuição territorial das unidades de conservação estaduais.',
+    armadilha: 'Transformar exemplos conhecidos da costa e da Amazônia em restrição territorial absoluta.',
+    estrategia: 'Desconfie do verbo restringir-se: em Cebraspe, ele costuma impor exclusão territorial indevida.',
+  }),
+  itemPmma2026({
+    numero: 46,
+    enunciado: 'A sentença a seguir pode ser corretamente expressa pela proposição lógica composta P ∧ Q. “As organizações de segurança pública, principalmente aquelas mais próximas da comunidade em que estão inseridas, buscam atuar de forma preventiva como agentes de segurança.”',
+    gabarito: 'E',
+    textoBase: 'Considerando os símbolos lógicos usuais e sabendo que as letras maiúsculas representam proposições lógicas, julgue os itens seguintes, a respeito de lógica proposicional e de argumentação.',
+    topicoId: 'proposicao-simples-conjuncao',
+    topicoNome: 'Proposição simples e conjunção',
+    disciplinaId: 'raciocinio-logico',
+    disciplinaNome: 'Raciocínio Lógico',
+    padraoCobranca: 'Julgamento Certo/Errado de formalização de sentenças em lógica proposicional.',
+    padraoErro: 'Confundir uma sentença gramaticalmente longa com proposição composta.',
+    explicacao: 'A sentença não pode ser expressa como P ∧ Q porque não apresenta duas proposições independentes ligadas pelo conectivo “e”. As expressões intermediárias apenas qualificam as organizações; trata-se de uma única proposição simples.',
+    conceito: 'Diferença entre proposição simples e conjunção lógica.',
+    armadilha: 'O tamanho da frase induz o candidato a procurar dois núcleos proposicionais inexistentes.',
+    estrategia: 'Procure dois conteúdos declarativos completos unidos por “e”. Se houver apenas qualificadores do sujeito, não há conjunção.',
+  }),
+  itemPmma2026({
+    numero: 47,
+    enunciado: 'A proposição ~(P → Q) é equivalente à proposição P ∧ (~Q).',
+    gabarito: 'C',
+    textoBase: 'Considerando os símbolos lógicos usuais e sabendo que as letras maiúsculas representam proposições lógicas, julgue os itens seguintes, a respeito de lógica proposicional e de argumentação.',
+    topicoId: 'negacao-condicional-equivalencia',
+    topicoNome: 'Negação da condicional',
+    disciplinaId: 'raciocinio-logico',
+    disciplinaNome: 'Raciocínio Lógico',
+    padraoCobranca: 'Julgamento Certo/Errado de equivalências e negações proposicionais.',
+    padraoErro: 'Negar a condicional invertendo seus termos ou negando apenas o consequente.',
+    explicacao: 'A negação de uma condicional P → Q mantém o antecedente verdadeiro e nega o consequente. Por isso, ~(P → Q) equivale a P ∧ ~Q.',
+    conceito: 'Negação da condicional: manter a primeira e negar a segunda.',
+    armadilha: 'Aplicar indevidamente a equivalência contrapositiva ou transformar a negação em outra condicional.',
+    estrategia: 'Decore a estrutura MANÉ: mantém o antecedente e nega o consequente, ligando-os por conjunção.',
+  }),
+  itemPmma2026({
+    numero: 48,
+    enunciado: 'A tabela-verdade referente à proposição lógica (P ∧ Q ∧ R) → (S ∧ (~T)) tem mais de 30 linhas.',
+    gabarito: 'C',
+    textoBase: 'Considerando os símbolos lógicos usuais e sabendo que as letras maiúsculas representam proposições lógicas, julgue os itens seguintes, a respeito de lógica proposicional e de argumentação.',
+    topicoId: 'tabela-verdade-linhas',
+    topicoNome: 'Número de linhas da tabela-verdade',
+    disciplinaId: 'raciocinio-logico',
+    disciplinaNome: 'Raciocínio Lógico',
+    padraoCobranca: 'Julgamento Certo/Errado de contagem de combinações em tabela-verdade.',
+    padraoErro: 'Contar conectivos ou negações como proposições simples.',
+    explicacao: 'Há cinco proposições simples distintas: P, Q, R, S e T. A tabela-verdade tem 2^5 = 32 linhas, portanto mais de 30 linhas.',
+    conceito: 'Uma tabela-verdade com n proposições simples tem 2^n linhas.',
+    armadilha: 'A presença de ~T pode induzir a contar seis linhas de base ou a descontar variáveis repetidas.',
+    estrategia: 'Liste apenas as letras simples distintas e aplique 2^n; não conte conectivos nem negações.',
+  }),
+  itemPmma2026({
+    numero: 49,
+    enunciado: 'Aplicando-se as leis de Morgan à proposição P ∧ (Q ∨ R), obtém-se a proposição (P ∨ Q) ∧ (P ∨ R).',
+    gabarito: 'E',
+    textoBase: 'Considerando os símbolos lógicos usuais e sabendo que as letras maiúsculas representam proposições lógicas, julgue os itens seguintes, a respeito de lógica proposicional e de argumentação.',
+    topicoId: 'leis-morgan-distributividade',
+    topicoNome: 'Leis de Morgan e distributividade',
+    disciplinaId: 'raciocinio-logico',
+    disciplinaNome: 'Raciocínio Lógico',
+    padraoCobranca: 'Julgamento Certo/Errado de equivalências algébricas em lógica proposicional.',
+    padraoErro: 'Confundir distributividade com lei de Morgan.',
+    explicacao: 'A transformação apresentada não decorre das leis de Morgan. Além disso, a distributiva correta seria (P ∧ Q) ∨ (P ∧ R), não a expressão indicada. As leis de Morgan tratam da negação de conjunções e disjunções.',
+    conceito: 'Distinção entre lei de Morgan e distributividade dos conectivos.',
+    armadilha: 'O enunciado usa uma transformação de aparência algébrica familiar para esconder a troca incorreta de regra lógica.',
+    estrategia: 'Verifique primeiro se há negação aplicada ao conectivo. Sem negação distribuída, não se trata de lei de Morgan.',
+  }),
+  itemPmma2026({
+    numero: 50,
+    enunciado: 'A sentença a seguir apresenta um argumento válido. “Paulo ama Renata, Renata ama João e João ama Amélia.”',
+    gabarito: 'E',
+    textoBase: 'Considerando os símbolos lógicos usuais e sabendo que as letras maiúsculas representam proposições lógicas, julgue os itens seguintes, a respeito de lógica proposicional e de argumentação.',
+    topicoId: 'validade-argumento-relacional',
+    topicoNome: 'Validade de argumentos',
+    disciplinaId: 'raciocinio-logico',
+    disciplinaNome: 'Raciocínio Lógico',
+    padraoCobranca: 'Julgamento Certo/Errado de validade inferencial em argumento.',
+    padraoErro: 'Presumir transitividade de uma relação que não é transitiva.',
+    explicacao: 'As afirmações apenas encadeiam relações de afeto entre pessoas diferentes. “Amar” não é uma relação transitiva e a sentença não apresenta uma conclusão que decorra necessariamente das premissas; logo, não há argumento válido.',
+    conceito: 'Validade depende de consequência lógica necessária, não de encadeamento narrativo.',
+    armadilha: 'O encadeamento Paulo-Renata-João-Amélia sugere continuidade, mas não transfere a relação de amor de um termo a outro.',
+    estrategia: 'Pergunte se a conclusão é obrigatória quando as premissas são verdadeiras. Relações como amar não são transitivas.',
+  }),
+];
+
+
 export const QUESTOES_REAIS_OFICIAIS: Questao[] = [
   ...QUESTOES_REAIS_PCMA_2018,
   ...QUESTOES_REAIS_PF_2025_BLOCO1,
@@ -5598,6 +5699,7 @@ export const QUESTOES_REAIS_OFICIAIS: Questao[] = [
   ...QUESTOES_REAIS_FGV_PCMA_2012_FINAL,
   ...QUESTOES_REAIS_PMMA_2026_CG,
   ...QUESTOES_REAIS_PMMA_2026_I36_I44,
+  ...QUESTOES_REAIS_PMMA_2026_I45_I50,
   ...QUESTOES_REAIS_PCMA_DELEGADO_2026,
   ...QUESTOES_REAIS_DEPEN_2020,
   ...QUESTOES_REAIS_DEPEN_2020_I31_I40,

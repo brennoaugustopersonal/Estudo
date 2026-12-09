@@ -25,6 +25,7 @@ import {
   QUESTOES_REAIS_PF_2025_BLOCO1,
   QUESTOES_REAIS_PMMA_2026_CG,
   QUESTOES_REAIS_PMMA_2026_I36_I44,
+  QUESTOES_REAIS_PMMA_2026_I45_I50,
   TEXTO_REAL_PCMA2018_ASSEDIO,
   TEXTO_REAL_PCMA2018_AVIACAO,
 } from './questoesReaisOficiais';
@@ -2017,6 +2018,47 @@ const CADERNOS_COMPLETOS_RAW: CadernoCompletoRaw[] = [
       ...q,
       textoBaseId: 'txt-real-pmma2026-geografia',
       blocoId: 'bloco-real-pmma2026-geografia',
+    })),
+  },
+  {
+    id: 'caderno-real-pmma2026-i45-i50',
+    concursoId: 'pmma-soldado',
+    titulo: 'Simulado Real PMMA 2026 — itens oficiais 45 a 50',
+    subtitulo: 'Recorte oficial verificado Cebraspe da prova de Conhecimentos Gerais para Soldado: unidades de conservação e raciocínio lógico. Não é a prova completa.',
+    banca: 'CEBRASPE / CESPE',
+    anoReferencia: 2026,
+    formato: 'CERTO_ERRADO',
+    duracaoMinutos: 12,
+    fatorPenalidade: 1,
+    notaCortePercentual: 50,
+    textosBase: [
+      {
+        id: 'txt-real-pmma2026-uc-logica',
+        titulo: 'Recorte oficial PMMA 2026 — unidades de conservação e lógica',
+        referencia: 'Caderno oficial Cebraspe PMMA 2026, Conhecimentos Gerais cargo 1 — itens 45 a 50',
+        categoria: 'LEGISLACAO_ESPECIAL',
+        paragrafos: [
+          'O item 45 encerra a sequência sobre áreas de proteção ambiental e parques nacionais no Maranhão.',
+          'A partir do item 46, o caderno apresenta um comando específico sobre símbolos lógicos usuais, proposições e argumentação.',
+          'Os itens de lógica cobram proposição simples, negação da condicional, tabela-verdade, leis de Morgan e validade de argumento.',
+        ],
+      },
+    ],
+    blocos: [
+      {
+        id: 'bloco-real-pmma2026-uc-logica',
+        nome: 'Itens 45–50 — Unidades de conservação e raciocínio lógico',
+        descricao: 'Distribuição de unidades de conservação, formalização proposicional, equivalências, tabela-verdade e validade.',
+        notaMinimaBloco: 3,
+        questoesIds: [
+          'real-pmma2026-i45', 'real-pmma2026-i46', 'real-pmma2026-i47', 'real-pmma2026-i48', 'real-pmma2026-i49', 'real-pmma2026-i50',
+        ],
+      },
+    ],
+    questoes: QUESTOES_REAIS_PMMA_2026_I45_I50.map((q) => ({
+      ...q,
+      textoBaseId: 'txt-real-pmma2026-uc-logica',
+      blocoId: 'bloco-real-pmma2026-uc-logica',
     })),
   },
   {
