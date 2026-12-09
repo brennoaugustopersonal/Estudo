@@ -3565,6 +3565,129 @@ export const QUESTOES_REAIS_FGV_PCMA_2012_CONST_ADM: Questao[] = [
 ];
 
 
+function itemDepen2020DireitosHumanos(args: {
+  numero: number;
+  enunciado: string;
+  gabarito: 'C' | 'E';
+  explicacao: string;
+  certo: string;
+  errado: string;
+  conceito: string;
+  padrao: string;
+  erro: string;
+  armadilha: string;
+  estrategia: string;
+}): Questao {
+  return questaoReal({
+    id: `real-depen2020-i${args.numero}`,
+    concursoAlvo: ['policia-penal'],
+    formato: 'CERTO_ERRADO',
+    banca: 'CEBRASPE / CESPE',
+    concursoOrigem: 'Departamento Penitenciário Nacional — Edital nº 1/2020, aplicação 2021',
+    cargoOrigem: 'Agente Federal de Execução Penal — cargo 8',
+    ano: 2021,
+    numeroOriginal: args.numero,
+    disciplinaId: 'constitucional',
+    disciplinaNome: 'Direitos Humanos e Participação Social',
+    topicoId: 'direitos-humanos-participacao-social',
+    topicoNome: 'Direitos humanos e participação social',
+    enunciado: args.enunciado,
+    alternativas: alternativasCE(),
+    gabarito: args.gabarito,
+    explicacao: args.explicacao,
+    justificativaAlternativas: { C: args.certo, E: args.errado },
+    conceitoChave: args.conceito,
+    padraoCobranca: args.padrao,
+    padraoErroExplorado: args.erro,
+    armadilhaIdentificada: args.armadilha,
+    estrategiaResolucao: args.estrategia,
+    nivelDificuldade: 'Médio',
+    fonte: 'depen2020',
+  });
+}
+
+export const QUESTOES_REAIS_DEPEN_2020_I65_I70: Questao[] = [
+  itemDepen2020DireitosHumanos({
+    numero: 65,
+    enunciado: 'Sob determinadas condições, a criação de um colegiado interministerial para tratar temas sobre política penitenciária pode se dar por meio de portaria.',
+    gabarito: 'C',
+    explicacao: 'A criação de colegiado interministerial para tratar de política penitenciária pode ocorrer por portaria quando preenchidas as condições normativas aplicáveis, sem exigir lei em sentido formal. A banca cobra a forma instrumental adequada do ato de organização administrativa.',
+    certo: 'Certo. Em situações regulamentares, colegiado interministerial dessa natureza pode ser instituído por portaria.',
+    errado: 'Errado seria exigir lei para todo colegiado administrativo; nem toda estrutura de coordenação depende de reserva legal.',
+    conceito: 'Instrumento normativo de criação de colegiado interministerial.',
+    padrao: 'Cebraspe explora a forma do ato administrativo em políticas públicas penitenciárias.',
+    erro: 'Assumir reserva de lei para qualquer colegiado ou programa interministerial.',
+    armadilha: 'A palavra “portaria” parece hierarquicamente fraca demais para tema nacional, mas pode ser adequada conforme a norma.',
+    estrategia: 'Identifique se a hipótese envolve organização interna ou coordenação administrativa; nesse campo, portaria pode bastar.',
+  }),
+  itemDepen2020DireitosHumanos({
+    numero: 66,
+    enunciado: 'O estabelecimento de diretrizes na política penitenciária nacional com o objetivo de fortalecer o processo de reintegração social dos presos, internados e egressos, é de responsabilidade exclusiva do Ministério da Justiça e Segurança Pública.',
+    gabarito: 'E',
+    explicacao: 'A política penitenciária não é responsabilidade exclusiva de um único ministério. O modelo normativo envolve cooperação federativa e participação de órgãos e conselhos, inclusive no fortalecimento da reintegração social de presos, internados e egressos.',
+    certo: 'Certo seria afirmar responsabilidade compartilhada ou articulada entre entes e órgãos competentes.',
+    errado: 'Errado. A exclusividade ministerial do enunciado suprime a dimensão cooperativa e participativa da política penitenciária.',
+    conceito: 'Cooperação federativa e participação institucional na política penitenciária.',
+    padrao: 'A banca insere “exclusiva” para tornar incorreta uma regra de atuação compartilhada.',
+    erro: 'Concentrar políticas penitenciárias apenas no Ministério da Justiça.',
+    armadilha: 'O órgão federal é central na execução, mas isso não significa exclusividade normativa.',
+    estrategia: 'Desconfie de “exclusiva” quando o tema envolve políticas públicas integradas, conselhos e cooperação federativa.',
+  }),
+  itemDepen2020DireitosHumanos({
+    numero: 67,
+    enunciado: 'O registro de armas de fogo destruídas no Sistema Nacional de Armas é de incumbência do Ministério da Defesa.',
+    gabarito: 'C',
+    explicacao: 'Segundo a resposta oficial definitiva, a incumbência indicada é do Ministério da Defesa. A questão cobra distribuição específica de competências no contexto normativo utilizado pela banca e deve ser estudada como regra oficial da prova.',
+    certo: 'Certo. A banca atribuiu ao Ministério da Defesa a incumbência relativa ao registro das armas destruídas no sistema indicado.',
+    errado: 'Errado seria deslocar automaticamente toda competência sobre armas para o Ministério da Justiça ou para a polícia judiciária.',
+    conceito: 'Competência institucional em controle e registro de armas.',
+    padrao: 'Cebraspe cobra competência formal específica, não inferência genérica sobre segurança pública.',
+    erro: 'Distribuir competências apenas por afinidade temática sem conferir a norma.',
+    armadilha: '“Armas” e “polícia penal” induzem resposta intuitiva ligada ao sistema prisional, mas a competência é de Defesa.',
+    estrategia: 'Em competências institucionais, memorize o órgão legalmente designado e evite analogias administrativas.',
+  }),
+  itemDepen2020DireitosHumanos({
+    numero: 68,
+    enunciado: 'Ao Conselho Nacional de Política Criminal e Penitenciária cabe estimular e promover a pesquisa criminológica.',
+    gabarito: 'C',
+    explicacao: 'Entre as atribuições do Conselho Nacional de Política Criminal e Penitenciária está estimular e promover a pesquisa criminológica. A função complementa a formulação de política criminal com base técnica e empírica.',
+    certo: 'Certo. Estimular e promover pesquisa criminológica integra as atribuições institucionais do CNPCP.',
+    errado: 'Errado seria tratar o conselho apenas como órgão executivo ou fiscalizador, ignorando sua função técnico-normativa e de incentivo científico.',
+    conceito: 'Atribuição técnica do CNPCP.',
+    padrao: 'A banca reproduz competência específica do conselho nacional.',
+    erro: 'Reduzir o CNPCP a visitação ou fiscalização de presídios.',
+    armadilha: 'Conselhos penitenciários e conselho nacional são confundidos; cada um tem competências distintas.',
+    estrategia: 'Vincule CNPCP a política nacional, normas técnicas e pesquisa; não a tarefas locais de inspeção.',
+  }),
+  itemDepen2020DireitosHumanos({
+    numero: 69,
+    enunciado: 'O estabelecimento de regras acerca de arquitetura e construção de estabelecimentos penais e casas de albergados é de responsabilidade dos conselhos penitenciários.',
+    gabarito: 'E',
+    explicacao: 'As regras sobre arquitetura e construção de estabelecimentos penais e casas de albergado são atribuição do âmbito nacional, notadamente do CNPCP, e não dos conselhos penitenciários estaduais, que exercem função de acompanhamento e fiscalização local.',
+    certo: 'Certo seria atribuir a definição dessas regras ao CNPCP ou ao nível normativo nacional competente.',
+    errado: 'Errado. Os conselhos penitenciários não estabelecem essas regras gerais de arquitetura e construção; atuam sobretudo no acompanhamento local.',
+    conceito: 'Distinção entre CNPCP e conselhos penitenciários.',
+    padrao: 'Cebraspe troca competências de órgãos com nomes próximos.',
+    erro: 'Confundir conselho nacional com conselhos penitenciários locais.',
+    armadilha: 'A palavra “conselho” induz o candidato a não perceber a diferença de nível e função.',
+    estrategia: 'Separe formulação normativa nacional de fiscalização e acompanhamento local antes de marcar.',
+  }),
+  itemDepen2020DireitosHumanos({
+    numero: 70,
+    enunciado: 'O conselho da comunidade deve visitar, no mínimo, uma vez por mês os estabelecimentos penais existentes na comarca.',
+    gabarito: 'C',
+    explicacao: 'A legislação atribui ao conselho da comunidade a visitação periódica aos estabelecimentos penais da comarca, com periodicidade mínima mensal. Essa atuação aproxima a sociedade civil da fiscalização da execução penal.',
+    certo: 'Certo. A visita mínima mensal aos estabelecimentos penais integra as atribuições do conselho da comunidade.',
+    errado: 'Errado seria negar a periodicidade mensal ou reduzir o conselho a função meramente consultiva sem presença local.',
+    conceito: 'Participação social e visitação mensal pelo conselho da comunidade.',
+    padrao: 'A banca cobra detalhe quantitativo exato da periodicidade legal.',
+    erro: 'Trocar mensal por anual, semestral ou eventual.',
+    armadilha: 'A frequência parece alta para um órgão comunitário, mas é exigência normativa específica.',
+    estrategia: 'Guarde os marcos temporais: conselho da comunidade, visitação mensal e vinculação à comarca.',
+  }),
+];
+
+
 export const QUESTOES_REAIS_OFICIAIS: Questao[] = [
   ...QUESTOES_REAIS_PCMA_2018,
   ...QUESTOES_REAIS_PF_2025_BLOCO1,
@@ -3575,6 +3698,7 @@ export const QUESTOES_REAIS_OFICIAIS: Questao[] = [
   ...QUESTOES_REAIS_PCMA_DELEGADO_2026,
   ...QUESTOES_REAIS_DEPEN_2020,
   ...QUESTOES_REAIS_DEPEN_2020_I31_I40,
+  ...QUESTOES_REAIS_DEPEN_2020_I65_I70,
   ...QUESTOES_REAIS_PRF_2018,
   ...QUESTOES_REAIS_PF_2018,
   ...QUESTOES_REAIS_PF_2021,

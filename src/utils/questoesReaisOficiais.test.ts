@@ -4,6 +4,7 @@ import { QUESTOES_DATA } from '../data/questoes';
 import {
   QUESTOES_REAIS_DEPEN_2020,
   QUESTOES_REAIS_DEPEN_2020_I31_I40,
+  QUESTOES_REAIS_DEPEN_2020_I65_I70,
   QUESTOES_REAIS_FGV_PCMA_2012,
   QUESTOES_REAIS_FGV_PCMA_2012_CONST_ADM,
   QUESTOES_REAIS_OFICIAIS,
@@ -19,7 +20,7 @@ import {
 import { CADERNOS_COMPLETOS_DATA } from '../data/cadernosLongosData';
 
 test('questões reais oficiais possuem procedência, gabarito e comentário por alternativa', () => {
-  assert.equal(QUESTOES_REAIS_OFICIAIS.length, 143);
+  assert.equal(QUESTOES_REAIS_OFICIAIS.length, 149);
   assert.ok(QUESTOES_REAIS_OFICIAIS.every((q) => q.tipo === 'REAL'));
   assert.ok(QUESTOES_REAIS_OFICIAIS.every((q) => q.fonteOficialUrl.startsWith('https://')));
   assert.ok(QUESTOES_REAIS_OFICIAIS.every((q) => q.explicacao.length > 40));
@@ -28,7 +29,7 @@ test('questões reais oficiais possuem procedência, gabarito e comentário por 
   assert.ok(QUESTOES_REAIS_OFICIAIS.every((q) => idsBanco.has(q.id)), 'todas as questões reais devem entrar no banco geral');
   assert.equal(
     QUESTOES_DATA.filter((q) => q.tipo === 'REAL').length,
-    143,
+    149,
     'somente questões com caderno e gabarito oficial verificados podem permanecer como REAL'
   );
 
@@ -54,7 +55,8 @@ test('recortes reais PCMA e PF estão presentes nos cadernos longos com gabarito
   const pf2018 = CADERNOS_COMPLETOS_DATA.find((c) => c.id === 'caderno-real-pf2018-i31-i40');
   const depenInicial = CADERNOS_COMPLETOS_DATA.find((c) => c.id === 'caderno-real-depen2020-i31-i40');
   const fgvConstAdm = CADERNOS_COMPLETOS_DATA.find((c) => c.id === 'caderno-real-fgv-pcma2012-q41-q55');
-  assert.ok(pcma && pf && pcmaEsp && fgv && pmma && pcmaDelegado && depen && prf && pf2021 && prf2021 && pf2018 && depenInicial && fgvConstAdm, 'recortes reais oficiais ausentes');
+  const depenDireitosHumanos = CADERNOS_COMPLETOS_DATA.find((c) => c.id === 'caderno-real-depen2020-i65-i70');
+  assert.ok(pcma && pf && pcmaEsp && fgv && pmma && pcmaDelegado && depen && prf && pf2021 && prf2021 && pf2018 && depenInicial && fgvConstAdm && depenDireitosHumanos, 'recortes reais oficiais ausentes');
 
   assert.equal(pcma.questoes.length, 10);
   assert.deepEqual(
@@ -157,6 +159,25 @@ test('recortes reais PCMA e PF estão presentes nos cadernos longos com gabarito
     QUESTOES_REAIS_FGV_PCMA_2012_CONST_ADM.map((q) => q.numeroOriginal),
     [41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55]
   );
+
+
+  assert.equal(depenDireitosHumanos.questoes.length, 6);
+  assert.deepEqual(
+    depenDireitosHumanos.questoes.map((q) => q.gabaritoOficial),
+    ['C', 'E', 'C', 'C', 'E', 'C']
+  );
+  assert.deepEqual(
+    QUESTOES_REAIS_DEPEN_2020_I65_I70.map((q) => q.numeroOriginal),
+    [65, 66, 67, 68, 69, 70]
+  );
+
+  assert.equal(
+    depenDireitosHumanos.questoes.every((q) => q.textoBaseId === 'txt-real-depen2020-direitos-humanos'),
+    true,
+    'o recorte 65–70 não pode reutilizar o texto-base de processo penal'
+  );
+  assert.match(depenDireitosHumanos.textosBase[0].referencia, /itens 65 a 70/);
+  assert.doesNotMatch(depenDireitosHumanos.textosBase[0].titulo, /processo penal/i);
 
   assert.equal(depenInicial.questoes.length, 9);
   assert.deepEqual(

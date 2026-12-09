@@ -2,6 +2,7 @@ import { CadernoCompletoOficial } from '../types/autonomy';
 import {
   QUESTOES_REAIS_DEPEN_2020,
   QUESTOES_REAIS_DEPEN_2020_I31_I40,
+  QUESTOES_REAIS_DEPEN_2020_I65_I70,
   QUESTOES_REAIS_FGV_PCMA_2012,
   QUESTOES_REAIS_FGV_PCMA_2012_CONST_ADM,
   QUESTOES_REAIS_PCMA_2018,
@@ -1869,7 +1870,7 @@ const CADERNOS_COMPLETOS_RAW: CadernoCompletoRaw[] = [
         id: 'bloco-real-pcma2018esp-juridico',
         nome: 'Questões 35–44 — Constitucional e Penal',
         descricao: 'Polícias civis, Ministério Público, súmula vinculante, legítima defesa, concussão, legalidade, tentativa, patrimônio e conflito de normas.',
-        notaMinimaBloco: 4,
+        notaMinimaBloco: 3,
         questoesIds: [
           'real-pcma2018esp-q35', 'real-pcma2018esp-q36', 'real-pcma2018esp-q37', 'real-pcma2018esp-q38', 'real-pcma2018esp-q39',
           'real-pcma2018esp-q40', 'real-pcma2018esp-q41', 'real-pcma2018esp-q42', 'real-pcma2018esp-q43', 'real-pcma2018esp-q44',
@@ -1910,7 +1911,7 @@ const CADERNOS_COMPLETOS_RAW: CadernoCompletoRaw[] = [
         id: 'bloco-real-fgv2012-penal-processual',
         nome: 'Questões 56–65 — Penal e Processual Penal',
         descricao: 'Flagrante, denúncia, inquérito, provas, competência, Lei Maria da Penha, excludentes, prescrição, omissão e lei penal no tempo.',
-        notaMinimaBloco: 4,
+        notaMinimaBloco: 3,
         questoesIds: [
           'real-fgv2012-q56', 'real-fgv2012-q57', 'real-fgv2012-q58', 'real-fgv2012-q59', 'real-fgv2012-q60',
           'real-fgv2012-q61', 'real-fgv2012-q62', 'real-fgv2012-q63', 'real-fgv2012-q64', 'real-fgv2012-q65',
@@ -2037,8 +2038,8 @@ const CADERNOS_COMPLETOS_RAW: CadernoCompletoRaw[] = [
         descricao: 'Habeas corpus, inquérito, punibilidade, denúncia, ANPP, lei processual no tempo, prisão especial, audiência de custódia e tratados internacionais.',
         notaMinimaBloco: 5,
         questoesIds: [
-          'real-depen2020-i55', 'real-depen2020-i56', 'real-depen2020-i57', 'real-depen2020-i58', 'real-depen2020-i59',
-          'real-depen2020-i60', 'real-depen2020-i61', 'real-depen2020-i62', 'real-depen2020-i63', 'real-depen2020-i64',
+          'real-depen2020-i59',
+          'real-depen2020-i63', 'real-depen2020-i64',
         ],
       },
     ],
@@ -2250,6 +2251,44 @@ const CADERNOS_COMPLETOS_RAW: CadernoCompletoRaw[] = [
       ...q,
       textoBaseId: 'txt-real-depen2020-const-adm',
       blocoId: 'bloco-real-depen2020-const-adm',
+    })),
+  },
+  {
+    id: 'caderno-real-depen2020-i65-i70',
+    concursoId: 'policia-penal',
+    titulo: 'Simulado Real DEPEN 2020/2021 — itens oficiais 65 a 70',
+    subtitulo: 'Recorte oficial verificado Cebraspe da prova de Agente Federal de Execução Penal: direitos humanos e participação social. Não é a prova completa.',
+    banca: 'CEBRASPE / CESPE',
+    anoReferencia: 2021,
+    formato: 'CERTO_ERRADO',
+    duracaoMinutos: 12,
+    fatorPenalidade: 1,
+    notaCortePercentual: 50,
+    textosBase: [
+      {
+        id: 'txt-real-depen2020-direitos-humanos',
+        titulo: 'Recorte oficial DEPEN 2020/2021 — direitos humanos e participação social',
+        referencia: 'Caderno oficial Cebraspe DEPEN Edital nº 1/2020, aplicação 27/06/2021 — cargo 8 Agente Federal de Execução Penal — itens 65 a 70',
+        categoria: 'LEGISLACAO_ESPECIAL',
+        paragrafos: ['Com relação a direitos humanos e participação social, julgue os itens a seguir.'],
+      },
+    ],
+    blocos: [
+      {
+        id: 'bloco-real-depen2020-direitos-humanos',
+        nome: 'Itens 65–70 — Direitos humanos e participação social',
+        descricao: 'Colegiados interministeriais, política penitenciária, competências institucionais, CNPCP, conselhos penitenciários e conselho da comunidade.',
+        notaMinimaBloco: 3,
+        questoesIds: [
+          'real-depen2020-i65', 'real-depen2020-i66', 'real-depen2020-i67',
+          'real-depen2020-i68', 'real-depen2020-i69', 'real-depen2020-i70',
+        ],
+      },
+    ],
+    questoes: QUESTOES_REAIS_DEPEN_2020_I65_I70.map((q) => ({
+      ...q,
+      textoBaseId: 'txt-real-depen2020-direitos-humanos',
+      blocoId: 'bloco-real-depen2020-direitos-humanos',
     })),
   },
   {
