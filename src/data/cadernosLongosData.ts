@@ -16,6 +16,7 @@ import {
   QUESTOES_REAIS_PCMA_2018_ESPECIFICAS,
   QUESTOES_REAIS_PRF_2018,
   QUESTOES_REAIS_PRF_2018_I101_I110,
+  QUESTOES_REAIS_PRF_2018_I111_I120,
   QUESTOES_REAIS_PRF_2021,
   QUESTOES_REAIS_PF_2018,
   QUESTOES_REAIS_PF_2021,
@@ -2139,6 +2140,48 @@ const CADERNOS_COMPLETOS_RAW: CadernoCompletoRaw[] = [
       ...q,
       textoBaseId: 'txt-real-prf2018-penal-processual',
       blocoId: 'bloco-real-prf2018-penal-processual',
+    })),
+  },
+  {
+    id: 'caderno-real-prf2018-i111-i120',
+    concursoId: 'transito-nacional',
+    titulo: 'Simulado Real PRF 2018/2019 — itens válidos oficiais 111 a 120',
+    subtitulo: 'Recorte oficial verificado Cebraspe da prova de Policial Rodoviário Federal: desarmamento, ECA, política de enfrentamento ao tráfico de pessoas, crimes ambientais e direitos humanos. Não é a prova completa; item 113 foi excluído por anulação.',
+    banca: 'CEBRASPE / CESPE',
+    anoReferencia: 2019,
+    formato: 'CERTO_ERRADO',
+    duracaoMinutos: 18,
+    fatorPenalidade: 1,
+    notaCortePercentual: 50,
+    textosBase: [
+      {
+        id: 'txt-real-prf2018-legislacao-dh',
+        titulo: 'Recorte oficial PRF 2018/2019 — legislação especial e direitos humanos',
+        referencia: 'Caderno oficial Cebraspe PRF Edital 2018, aplicação 2019 — Policial Rodoviário Federal — itens válidos 111 a 120; item 113 anulado excluído',
+        categoria: 'LEGISLACAO_ESPECIAL',
+        paragrafos: [
+          'As situações hipotéticas iniciais foram avaliadas conforme o Estatuto do Desarmamento, o Estatuto da Criança e do Adolescente e o Sistema Nacional de Políticas Públicas sobre Drogas.',
+          'Em seguida, a prova examinou a Lei dos Crimes contra o Meio Ambiente e a legislação nacional acerca do tráfico de pessoas.',
+          'Os itens finais trataram da teoria geral dos direitos humanos, da sua afirmação histórica, da responsabilidade do Estado e do tratamento constitucional dos tratados internacionais de direitos humanos.',
+        ],
+      },
+    ],
+    blocos: [
+      {
+        id: 'bloco-real-prf2018-legislacao-dh',
+        nome: 'Itens válidos 111–120 — Legislação especial e direitos humanos',
+        descricao: 'Estatuto do Desarmamento, ECA, tráfico de pessoas, crimes ambientais, responsabilidade internacional e tratados de direitos humanos.',
+        notaMinimaBloco: 5,
+        questoesIds: [
+          'real-prf2018-i111', 'real-prf2018-i112', 'real-prf2018-i114', 'real-prf2018-i115', 'real-prf2018-i116',
+          'real-prf2018-i117', 'real-prf2018-i118', 'real-prf2018-i119', 'real-prf2018-i120',
+        ],
+      },
+    ],
+    questoes: QUESTOES_REAIS_PRF_2018_I111_I120.map((q) => ({
+      ...q,
+      textoBaseId: 'txt-real-prf2018-legislacao-dh',
+      blocoId: 'bloco-real-prf2018-legislacao-dh',
     })),
   },
   {
