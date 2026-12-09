@@ -1,0 +1,52 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { QUESTOES_DATA } from '../data/questoes';
+
+function numeroSequencial(id: string): number {
+  return Number(id.split('-').pop());
+}
+
+test('questionBankQuality: julgamentos de lógica usam 10 assertivas distintas por proposição', () => {
+  const logicas = QUESTOES_DATA
+    .filter((q) => q.id.startsWith('ci-log-ce-'))
+    .sort((a, b) => numeroSequencial(a.id) - numeroSequencial(b.id));
+
+  assert.equal(logicas.length % 10, 0);
+  assert.equal(logicas.length, 200);
+
+  for (let inicio = 0; inicio < logicas.length; inicio += 10) {
+    const grupo = logicas.slice(inicio, inicio + 10);
+    const enunciados = new Set(grupo.map((q) => q.enunciado));
+    const explicacoes = new Set(grupo.map((q) => q.explicacao));
+    const gabaritos = grupo.map((q) => q.gabaritoOficial);
+
+    assert.equal(enunciados.size, 10, `assertivas repetidas no bloco ${inicio / 10 + 1}`);
+    assert.equal(explicacoes.size, 10, `explicações repetidas no bloco ${inicio / 10 + 1}`);
+    assert.deepEqual(
+      gabaritos.reduce<Record<string, number>>((acc, gabarito) => {
+        acc[gabarito] = (acc[gabarito] || 0) + 1;
+        return acc;
+      }, {}),
+      { C: 5, E: 5 },
+      `gabaritos desequilibrados no bloco ${inicio / 10 + 1}`
+    );
+  }
+});
+
+test('questionBankQuality: núcleos LEP/militar decompõem teses compostas em recortes pedagógicos', () => {
+  const porTopico = new Map<string, Set<string>>();
+
+  for (const questao of QUESTOES_DATA.filter((q) => q.id.startsWith('lm-nuc-'))) {
+    const explicacoes = porTopico.get(questao.topicoId) || new Set<string>();
+    explicacoes.add(questao.explicacao);
+    porTopico.set(questao.topicoId, explicacoes);
+  }
+
+  assert.equal(porTopico.size, 16);
+  for (const [topicoId, explicacoes] of porTopico) {
+    assert.ok(
+      explicacoes.size >= 4,
+      `${topicoId} continua com explicação excessivamente repetida (${explicacoes.size} variações)`
+    );
+  }
+});

@@ -182,6 +182,102 @@ const CONTEXTOS_EXTRA = [
   'Em avaliação diagnóstica de domínio normativo e lógico',
 ];
 
+
+interface VarianteJulgamentoLogico {
+  rotulo: string;
+  texto: string;
+  gabarito: 'C' | 'E';
+  fundamento: string;
+  armadilha: string;
+  estrategia: string;
+}
+
+function montarVariantesJulgamentoLogico(pr: ProposicaoLogica, condicional: string): VarianteJulgamentoLogico[] {
+  const pMaiusculo = pr.p.charAt(0).toUpperCase() + pr.p.slice(1);
+  return [
+    {
+      rotulo: 'negação pelo MANÉ',
+      texto: `a negação lógica de "${condicional}" equivale a "${pr.p} e não ocorre que ${pr.q}"`,
+      gabarito: 'C',
+      fundamento: 'A negação da condicional é ~(P → Q) ⇔ (P ∧ ~Q): mantém a primeira, troca por E e nega a segunda.',
+      armadilha: 'Negar a condicional com outro Se-Então.',
+      estrategia: 'Aplique o MANÉ: Mantém a primeira E Nega a segunda.',
+    },
+    {
+      rotulo: 'inversa não equivalente',
+      texto: `a proposição "${condicional}" é logicamente equivalente à sua inversa "se não ocorre que ${pr.p}, então não ocorre que ${pr.q}"`,
+      gabarito: 'E',
+      fundamento: 'A inversa (~P → ~Q) não equivale a (P → Q): quando P é falso e Q é verdadeiro, a condicional original é verdadeira e a inversa é falsa.',
+      armadilha: 'Negar as duas partes sem inverter a ordem.',
+      estrategia: 'Para equivalência contrapositiva, inverta a ordem e negue as duas partes.',
+    },
+    {
+      rotulo: 'contrapositiva equivalente',
+      texto: `a proposição "${condicional}" é logicamente equivalente a "se não ocorre que ${pr.q}, então não ocorre que ${pr.p}"`,
+      gabarito: 'C',
+      fundamento: 'A contrapositiva (P → Q) ⇔ (~Q → ~P) inverte a ordem das proposições e nega ambas.',
+      armadilha: 'Inverter sem negar, ou negar sem inverter.',
+      estrategia: 'Use o esquema “volta negando”: troque P e Q de posição e negue as duas.',
+    },
+    {
+      rotulo: 'recíproca não equivalente',
+      texto: `a proposição "${condicional}" é logicamente equivalente à sua recíproca "se ${pr.q}, então ${pr.p}"`,
+      gabarito: 'E',
+      fundamento: 'A recíproca (Q → P) não preserva o valor lógico de (P → Q); equivalência exige contrapositiva ou disjunção equivalente.',
+      armadilha: 'Confundir recíproca com contrapositiva.',
+      estrategia: 'Não basta inverter; também é obrigatório negar as duas proposições.',
+    },
+    {
+      rotulo: 'equivalência disjuntiva NEyMAr',
+      texto: `a proposição "${condicional}" é logicamente equivalente a "não ocorre que ${pr.p} ou ${pr.q}"`,
+      gabarito: 'C',
+      fundamento: 'A equivalência disjuntiva é (P → Q) ⇔ (~P ∨ Q): nega a primeira, usa OU e mantém a segunda.',
+      armadilha: 'Trocar o conectivo OU por E.',
+      estrategia: 'Aplique o NEyMAr: NEga a primeira, OU, MAntém a segunda.',
+    },
+    {
+      rotulo: 'disjunção com negação invertida',
+      texto: `a proposição "${condicional}" é logicamente equivalente a "${pr.p} ou não ocorre que ${pr.q}"`,
+      gabarito: 'E',
+      fundamento: 'Na equivalência disjuntiva, a negação recai sobre a primeira proposição: (~P ∨ Q), nunca (P ∨ ~Q).',
+      armadilha: 'Negar a segunda em vez da primeira.',
+      estrategia: 'Verifique qual proposição foi negada antes de marcar equivalência por OU.',
+    },
+    {
+      rotulo: 'única linha falsa da condicional',
+      texto: `a condicional "${condicional}" é falsa somente quando ocorre que ${pr.p}, mas não ocorre que ${pr.q}`,
+      gabarito: 'C',
+      fundamento: 'Na tabela-verdade, P → Q é falsa apenas na linha P verdadeiro e Q falso.',
+      armadilha: 'Achar que a condicional é falsa sempre que a consequente é falsa.',
+      estrategia: 'Procure a única combinação V → F.',
+    },
+    {
+      rotulo: 'linha falsa invertida',
+      texto: `a condicional "${condicional}" é falsa sempre que não ocorre que ${pr.p}, mas ocorre que ${pr.q}`,
+      gabarito: 'E',
+      fundamento: 'Quando P é falso, a condicional é verdadeira independentemente do valor de Q; a única linha falsa é P verdadeiro e Q falso.',
+      armadilha: 'Confundir falsidade da condicional com falsidade da antecedente.',
+      estrategia: 'Na condicional, antecedente falso torna a proposição automaticamente verdadeira.',
+    },
+    {
+      rotulo: 'dupla negação por De Morgan',
+      texto: `negar que "${pMaiusculo} e não ocorre que ${pr.q}" equivale a afirmar "não ocorre que ${pr.p} ou ${pr.q}"`,
+      gabarito: 'C',
+      fundamento: 'Por De Morgan, ~(P ∧ ~Q) equivale a (~P ∨ Q), que também é equivalente à condicional original.',
+      armadilha: 'Negar conjunção sem trocar E por OU.',
+      estrategia: 'Negue cada parte e troque o conectivo E por OU.',
+    },
+    {
+      rotulo: 'conjunção não equivalente',
+      texto: `a conjunção "${pMaiusculo} e ${pr.q}" é logicamente equivalente à condicional "${condicional}"`,
+      gabarito: 'E',
+      fundamento: 'A conjunção (P ∧ Q) não equivale a (P → Q); por exemplo, quando P é falso e Q é falso, a conjunção é falsa, mas a condicional é verdadeira.',
+      armadilha: 'Confundir equivalência lógica com conjunção das duas proposições.',
+      estrategia: 'Compare a linha P falso e Q falso na tabela-verdade.',
+    },
+  ];
+}
+
 export function gerarQuestoesCasuisticaIntegradaMassivo(): Questao[] {
   const lista: Questao[] = [];
   let seq = 1;
@@ -299,11 +395,10 @@ export function gerarQuestoesCasuisticaIntegradaMassivo(): Questao[] {
         );
       }
 
-      // Par Certo/Errado equilibrado (20 × 10 = 200 CE)
-      const ehCerto = (i + k) % 2 === 0;
-      const assertivaLog = ehCerto
-        ? `a negação lógica de "${enunciadoBase}" equivale a "${pr.p} e não ocorre que ${pr.q}"`
-        : `a proposição "${enunciadoBase}" é logicamente equivalente à sua inversa "se não ocorre que ${pr.p}, então não ocorre que ${pr.q}"`;
+      // Dez julgamentos logicamente distintos por proposição (negação, contrapositiva,
+      // recíproca/inversa, disjunção, tabela-verdade e De Morgan), sem repetir a mesma assertiva.
+      const variantesLog = montarVariantesJulgamentoLogico(pr, enunciadoBase);
+      const varianteLog = variantesLog[k % variantesLog.length];
       lista.push(
         criarCE({
           id: `ci-log-ce-${seq++}`,
@@ -316,14 +411,14 @@ export function gerarQuestoesCasuisticaIntegradaMassivo(): Questao[] {
           disciplinaId: 'raciocinio-logico',
           topicoId: 'negacao-equivalencia-logica',
           topicoNome: 'Lógica Proposicional: Negações e Equivalências',
-          enunciado: `(${pr.tema} — item #${k + 1}) Julgue a equivalência lógica a seguir: ${assertivaLog}.`,
-          gabarito: ehCerto ? 'C' : 'E',
-          explicacao: `${ehCerto ? 'CERTO' : 'ERRADO'}. Pela tabela-verdade, a negação da condicional é ~(P → Q) ⇔ (P ∧ ~Q); já a inversa (~P → ~Q) não equivale a (P → Q), pois quando P é falso e Q é verdadeiro a original é V, mas a inversa vira F.`,
-          justC: ehCerto ? 'CORRETA. Aplica exatamente a regra ~(P → Q) ⇔ P ∧ ~Q.' : 'INCORRETA. A inversa (~P → ~Q) não equivale a (P → Q).',
-          justE: ehCerto ? 'INCORRETA. A regra de negação está exata.' : 'CORRETA. Para ser equivalente precisa inverter E negar (~Q → ~P).',
-          conceitoChave: 'Regras de equivalência e negação do condicional',
-          armadilha: 'Achar que negar ambas as partes sem inverter mantém equivalência.',
-          estrategia: 'Monte mentalmente a tabela-verdade para F → V (único caso que derruba a inversa).',
+          enunciado: `(${pr.tema} — ${varianteLog.rotulo}) Julgue a proposição metalógica a seguir: ${varianteLog.texto}.`,
+          gabarito: varianteLog.gabarito,
+          explicacao: `${varianteLog.gabarito === 'C' ? 'CERTO' : 'ERRADO'}. ${varianteLog.fundamento} Estratégia de resolução: ${varianteLog.estrategia}`,
+          justC: varianteLog.gabarito === 'C' ? `CORRETA. ${varianteLog.fundamento}` : 'INCORRETA. A relação lógica apresentada não preserva o valor-verdade da proposição original.',
+          justE: varianteLog.gabarito === 'E' ? `CORRETA. ${varianteLog.fundamento}` : 'INCORRETA. A proposição apresentada está logicamente correta.',
+          conceitoChave: 'Regras de equivalência, negação e tabela-verdade do condicional',
+          armadilha: varianteLog.armadilha,
+          estrategia: varianteLog.estrategia,
           dificuldade: 'Médio',
           fonteUrl: URL_CF,
           fonteNome: 'Lógica Proposicional Clássica',

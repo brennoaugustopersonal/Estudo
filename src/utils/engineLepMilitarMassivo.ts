@@ -264,6 +264,106 @@ const CONTEXTOS_LEP_MIL = [
   'Durante avaliação técnica de legalidade de medida disciplinar',
 ];
 
+
+interface AspectoNucleo {
+  rotulo: string;
+  texto: string;
+}
+
+/**
+ * Recortes pedagógicos dos núcleos compostos. Eles evitam que dezenas de questões
+ * repitam sempre a mesma tese completa e permitem treinar cada regra decisiva separadamente.
+ */
+const ASPECTOS_NUCLEOS: Record<string, AspectoNucleo[]> = {
+  lp01: [
+    { rotulo: 'percentuais objetivos de progressão', texto: 'os percentuais de progressão de regime variam de 16% para primário sem violência até 70% para reincidente em crime hediondo com resultado morte' },
+    { rotulo: 'feminicídio e vedação de livramento', texto: 'o primário condenado por feminicídio cumpre 55% da pena para progressão e não faz jus a livramento condicional' },
+    { rotulo: 'requisitos subjetivos da progressão', texto: 'a progressão de regime exige exame criminológico e boa conduta carcerária, além do percentual objetivo de cumprimento da pena' },
+  ],
+  lp02: [
+    { rotulo: 'rol taxativo de faltas graves', texto: 'o rol de faltas graves do Art. 50 da LEP é taxativo e inclui fuga, posse de celular ou componentes e recusa ao exame de perfil genético' },
+    { rotulo: 'falta grave e livramento condicional', texto: 'a falta grave interrompe o prazo para progressão de regime, mas não interrompe o prazo para livramento condicional, conforme a Súmula 441 do STJ' },
+    { rotulo: 'falta grave, indulto e comutação', texto: 'a falta grave não interrompe o prazo para indulto ou comutação de pena, conforme a Súmula 535 do STJ' },
+  ],
+  lp03: [
+    { rotulo: 'duração máxima do RDD', texto: 'após o Pacote Anticrime, o RDD tem duração máxima de até 2 anos, sem prejuízo de nova repetição em caso de nova falta grave' },
+    { rotulo: 'visitas e entrevista no RDD', texto: 'no RDD, as visitas são quinzenais, de 2 pessoas por até 2 horas, com gravação em áudio e vídeo, salvo a entrevista com advogado' },
+    { rotulo: 'banho de sol no RDD', texto: 'o preso em RDD tem direito a banho de sol diário de 2 horas, em grupos de até 4 presos, sem integrantes da mesma facção criminosa' },
+  ],
+  lp04: [
+    { rotulo: 'natureza judicial da saída temporária', texto: 'a saída temporária é benefício exclusivo do regime semiaberto e depende de concessão pelo juiz da execução' },
+    { rotulo: 'restrições da Lei 14.843/2024', texto: 'a Lei 14.843/2024 limitou a saída temporária à frequência de curso supletivo profissionalizante, ensino médio ou superior, vedando a visita à família' },
+    { rotulo: 'diferença para permissão de saída', texto: 'a permissão de saída do Art. 120 da LEP é concedida pelo diretor do estabelecimento, com escolta, em caso de falecimento, doença grave de familiar ou tratamento médico' },
+  ],
+  lp05: [
+    { rotulo: 'prazo inicial em presídio federal', texto: 'a permanência em estabelecimento penal federal de segurança máxima tem prazo inicial de até 3 anos' },
+    { rotulo: 'renovação da permanência federal', texto: 'a permanência em presídio federal de segurança máxima pode ser renovada por períodos iguais quando permanecerem os motivos de interesse da segurança pública ou do próprio preso' },
+    { rotulo: 'controle judicial da transferência', texto: 'a permanência e a renovação em estabelecimento penal federal exigem decisão judicial fundamentada' },
+  ],
+  lp06: [
+    { rotulo: 'Polícias Penais na Constituição', texto: 'a EC 104/2019 incluiu as Polícias Penais federal, estaduais e distrital no Art. 144 da CF/88 como órgãos de segurança pública' },
+    { rotulo: 'competência constitucional das Polícias Penais', texto: 'compete às Polícias Penais a segurança dos estabelecimentos penais' },
+    { rotulo: 'estrutura da Polícia Penal do Maranhão', texto: 'a Lei 11.342/2020 estruturou a Polícia Penal do Maranhão vinculada à SEAP-MA, com atribuições de custódia, escolta e inteligência penitenciária' },
+  ],
+  lp07: [
+    { rotulo: 'tipos de estabelecimento penal', texto: 'a penitenciária destina-se ao regime fechado, a colônia agrícola ou industrial ao semiaberto, a casa do albergado ao aberto e a cadeia pública ao preso provisório' },
+    { rotulo: 'obrigatoriedade do trabalho prisional', texto: 'o trabalho interno é obrigatório para o condenado e facultativo para o preso provisório' },
+    { rotulo: 'remuneração do trabalho prisional', texto: 'o trabalho do condenado é remunerado em no mínimo três quartos do salário mínimo, sem vínculo empregatício celetista' },
+    { rotulo: 'superlotação e Súmula Vinculante 56', texto: 'pela Súmula Vinculante 56 do STF, a falta de vagas não autoriza a manutenção do condenado em regime mais gravoso' },
+  ],
+  lp08: [
+    { rotulo: 'seis assistências da LEP', texto: 'a LEP assegura seis assistências ao preso: material, à saúde, jurídica, educacional, social e religiosa' },
+    { rotulo: 'conceito legal de egresso', texto: 'a LEP considera egresso o liberado definitivo pelo prazo de 1 ano da saída e o liberado condicional durante o período de prova' },
+    { rotulo: 'monitoração eletrônica e regressão', texto: 'a violação dos deveres da monitoração eletrônica pode ensejar regressão de regime ou revogação do benefício' },
+  ],
+  dm01: [
+    { rotulo: 'crime doloso contra vida de civil', texto: 'crime doloso contra a vida de civil praticado por policial militar estadual é julgado pelo Tribunal do Júri' },
+    { rotulo: 'vedação ao julgamento de civis', texto: 'a Justiça Militar estadual julga somente militares estaduais e não pode julgar civis' },
+    { rotulo: 'crimes militares por extensão', texto: 'crimes da legislação penal comum praticados por militar estadual em serviço passaram a ser crimes militares por extensão após a Lei 13.491/2017' },
+  ],
+  dm02: [
+    { rotulo: 'prazo de graça da deserção', texto: 'configura deserção ausentar-se o militar sem licença por mais de 8 dias, contados a partir da zero hora do dia seguinte à ausência' },
+    { rotulo: 'insubmissão do civil convocado', texto: 'a insubmissão do Art. 183 do CPM é crime praticado pelo civil convocado que deixa de apresentar-se ao serviço militar' },
+    { rotulo: 'distinção entre motim e revolta', texto: 'o motim ocorre quando os militares agem sem armas, enquanto a revolta exige que estejam armados' },
+  ],
+  dm03: [
+    { rotulo: 'prazo do IPM com indiciado preso', texto: 'o IPM deve encerrar-se em 20 dias quando o indiciado estiver preso, contados da execução da prisão' },
+    { rotulo: 'prazo do IPM com indiciado solto', texto: 'o IPM deve encerrar-se em 40 dias quando o indiciado estiver solto, prorrogáveis por mais 20 dias pela autoridade militar superior' },
+    { rotulo: 'indisponibilidade do IPM', texto: 'a autoridade militar não pode arquivar autos de inquérito policial militar, cabendo o arquivamento apenas ao juiz mediante requerimento do Ministério Público Militar' },
+  ],
+  dm04: [
+    { rotulo: 'limite penal da menagem', texto: 'a menagem é medida cautelar alternativa à prisão aplicável em crimes cuja pena máxima não seja superior a 4 anos' },
+    { rotulo: 'formas de cumprimento da menagem', texto: 'a menagem pode ser cumprida em quartel, residência ou outro local designado pela autoridade competente' },
+    { rotulo: 'fim da prisão disciplinar administrativa', texto: 'a Lei 13.967/2019 vedou a pena de prisão disciplinar administrativa nas Polícias Militares e Corpos de Bombeiros Militares estaduais' },
+  ],
+  dm05: [
+    { rotulo: 'hierarquia e disciplina na PMMA', texto: 'no Estatuto da PMMA, a hierarquia e a disciplina são a base institucional da organização policial militar' },
+    { rotulo: 'postos de oficiais e graduações de praças', texto: 'os postos são privativos dos oficiais e conferidos por ato do Governador, enquanto as graduações pertencem às praças' },
+    { rotulo: 'reserva remunerada e reforma', texto: 'a reforma desvincula definitivamente o militar do serviço ativo, enquanto a reserva remunerada ainda permite convocação' },
+  ],
+  dm06: [
+    { rotulo: 'vedações político-sindicais do militar', texto: 'ao militar estadual são proibidas a sindicalização, a greve e a filiação partidária enquanto permanecer na ativa' },
+    { rotulo: 'acumulação de cargos após a EC 101/2019', texto: 'a EC 101/2019 estendeu aos militares estaduais a acumulação remunerada de cargos públicos nas hipóteses do Art. 37, XVI, com prevalência da atividade militar' },
+    { rotulo: 'perda de posto e graduação', texto: 'a perda da graduação das praças e do posto e patente dos oficiais depende de decisão do tribunal competente' },
+  ],
+  dm07: [
+    { rotulo: 'penas principais do CPM', texto: 'as penas principais do CPM incluem reclusão, detenção, prisão, impedimento, suspensão do exercício e reforma' },
+    { rotulo: 'pena de morte militar em guerra', texto: 'a pena de morte militar somente é admitida em caso de guerra declarada, nos termos do Art. 5º, XLVII, da CF/88' },
+    { rotulo: 'conversão em pena de prisão', texto: 'a pena de reclusão ou detenção até 2 anos aplicada a militar é convertida em pena de prisão pelo Art. 59 do CPM' },
+  ],
+  dm08: [
+    { rotulo: 'escabinato na Justiça Militar', texto: 'na Justiça Militar vigora o sistema do escabinato, com participação de juízes militares nos Conselhos de Justiça' },
+    { rotulo: 'Conselho Especial e Conselho Permanente', texto: 'o Conselho Especial de Justiça julga oficiais, exceto oficiais-generais, e o Conselho Permanente julga praças' },
+    { rotulo: 'conselhos administrativos disciplinares', texto: 'o Conselho de Justificação avalia indignidade ou incompatibilidade de oficiais, e o Conselho de Disciplina avalia praças com estabilidade' },
+  ],
+};
+
+function obterAspectosNucleo(nucleo: NucleoLepMil): AspectoNucleo[] {
+  return ASPECTOS_NUCLEOS[nucleo.id] || [
+    { rotulo: nucleo.tema, texto: nucleo.correta },
+  ];
+}
+
 export function gerarQuestoesLepMilitarMassivo(): Questao[] {
   const lista: Questao[] = [];
   let seq = 1;
@@ -544,6 +644,9 @@ export function gerarQuestoesLepMilitarMassivo(): Questao[] {
       const bancaMC = BANCAS_PADRAO[(nIdx + cIdx) % BANCAS_PADRAO.length];
       const bancaCE = cIdx % 2 === 0 ? 'CEBRASPE / CESPE' : BANCAS_PADRAO[(nIdx * 3 + cIdx) % BANCAS_PADRAO.length];
       const ano = 2023 + ((nIdx + cIdx) % 4);
+      const aspectos = obterAspectosNucleo(n);
+      const aspecto = aspectos[cIdx % aspectos.length];
+      const regraFoco = aspecto.texto.charAt(0).toUpperCase() + aspecto.texto.slice(1) + '.';
 
       lista.push(
         criarMC({
@@ -557,14 +660,14 @@ export function gerarQuestoesLepMilitarMassivo(): Questao[] {
           disciplinaId: n.disciplinaId,
           topicoId: n.topicoId,
           topicoNome: n.topicoNome,
-          enunciado: `(${bancaMC}) ${ctx}, analisa-se questão relativa a ${n.tema}. À luz da legislação vigente e dos Tribunais Superiores, assinale a alternativa correta:`,
-          corretaTexto: n.correta.charAt(0).toUpperCase() + n.correta.slice(1) + '.',
+          enunciado: `(${bancaMC}) ${ctx}, analisa-se questão relativa a ${n.tema}, com foco em ${aspecto.rotulo}. À luz da legislação vigente e dos Tribunais Superiores, assinale a alternativa correta:`,
+          corretaTexto: regraFoco,
           corretaJust: `Alinhada rigorosamente a ${n.fundamento}.`,
           distratores: n.distratores.map((d) => ({
             texto: d.charAt(0).toUpperCase() + d.slice(1) + '.',
             just: `Contraria diretamente ${n.fundamento}.`,
           })),
-          explicacao: `${n.fundamento}: ${n.correta}.`,
+          explicacao: `${n.fundamento}: no recorte cobrado (${aspecto.rotulo}), a regra correta é que ${aspecto.texto}. Regra completa do núcleo: ${n.correta}.`,
           conceitoChave: n.fundamento,
           armadilha: 'Uso de regras revogadas (antes da Lei 13.491/17, Lei 13.967/19, Pacote Anticrime ou Lei 14.843/24).',
           estrategia: 'Valide sempre competência judicial, prazos numéricos e se houve reforma legislativa recente.',
@@ -574,7 +677,17 @@ export function gerarQuestoesLepMilitarMassivo(): Questao[] {
         })
       );
 
-      const ehCerto = (nIdx + cIdx) % 2 === 0;
+      const modoAssertiva = cIdx % 4;
+      const aspectoAlternativo = aspectos[(cIdx + 1) % aspectos.length];
+      const tesesIncorretas = [n.falsa, ...n.distratores];
+      const assertivaJulgada =
+        modoAssertiva === 0
+          ? aspecto.texto
+          : modoAssertiva === 1
+          ? aspectoAlternativo.texto
+          : tesesIncorretas[(cIdx + nIdx) % tesesIncorretas.length];
+      const ehCerto = modoAssertiva <= 1;
+      const aspectoResposta = modoAssertiva === 1 ? aspectoAlternativo : aspecto;
       lista.push(
         criarCE({
           id: `lm-nuc-ce-${seq++}`,
@@ -587,10 +700,12 @@ export function gerarQuestoesLepMilitarMassivo(): Questao[] {
           disciplinaId: n.disciplinaId,
           topicoId: n.topicoId,
           topicoNome: n.topicoNome,
-          enunciado: `${ctx}, no tocante a ${n.tema}, julgue o item seguinte: ${ehCerto ? n.correta : n.falsa}.`,
+          enunciado: `${ctx}, no tocante a ${n.tema}, julgue o item seguinte: ${assertivaJulgada}.`,
           gabarito: ehCerto ? 'C' : 'E',
-          explicacao: `${n.fundamento}: ${n.correta}.`,
-          justC: ehCerto ? `CORRETA. Reproduz com fidelidade ${n.fundamento}.` : `INCORRETA. O item contraria ${n.fundamento}.`,
+          explicacao: ehCerto
+            ? `CERTO. ${n.fundamento}: no recorte de ${aspectoResposta.rotulo}, a assertiva reproduz a regra vigente (${aspectoResposta.texto}). Regra completa do núcleo: ${n.correta}.`
+            : `ERRADO. A proposição analisada contraria ${n.fundamento}. A regra correta do núcleo é: ${n.correta}.`,
+          justC: ehCerto ? `CORRETA. Reproduz com fidelidade o recorte de ${aspectoResposta.rotulo}.` : `INCORRETA. O item contraria ${n.fundamento}.`,
           justE: ehCerto ? `INCORRETA. A assertiva está plenamente correta.` : `CORRETA. O enunciado contém erro normativo frente a ${n.fundamento}.`,
           conceitoChave: n.fundamento,
           armadilha: 'Inversão de prazos, competência ou vedações legais.',
