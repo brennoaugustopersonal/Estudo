@@ -524,6 +524,90 @@ export const TEORIA_NOVOS_MODULOS_PCMA_2026: ModuloDisciplinaTeoria[] = [
 ];
 
 export const TEORIA_EXPANSAO_PCMA_2026: Record<string, TopicoTeoriaItem[]> = {
+  'legislacao-penal-extravagante': [
+    {
+      id: 'leg-especial-pcma-vulneraveis-investigacao',
+      titulo: 'ECA, Idoso, Crimes Ambientais, Investigação Criminal e Juizados',
+      subtitulo: 'Núcleo ampliado da legislação especial exigido pelo edital PCMA 2026',
+      artigosOuFundamentos: [
+        'ECA (Lei nº 8.069/1990): proteção integral e prioridade absoluta de crianças e adolescentes',
+        'Estatuto da Pessoa Idosa (Lei nº 10.741/2003): proteção de pessoa com 60 anos ou mais',
+        'Lei nº 12.830/2013: investigação criminal dirigida pelo delegado como procedimento administrativo inquisitivo e indisponível',
+        'Lei nº 9.605/1998: responsabilidade ambiental administrativa, civil e penal; Lei nº 9.099/1995 e limites em violência doméstica',
+      ],
+      resumoDoutrinario:
+        'O edital PCMA 2026 amplia a legislação especial para além de drogas, abuso de autoridade, Maria da Penha e desarmamento. Este núcleo organiza proteção de vulneráveis, investigação criminal, responsabilidade ambiental e limites dos Juizados Especiais Criminais, evitando memorização solta de leis sem função prática.',
+      secoesDoutrina: [
+        {
+          titulo: 'Proteção de vulneráveis: não misture ECA com Estatuto do Idoso',
+          conteudo:
+            'O ECA adota a doutrina da proteção integral e estabelece prioridade absoluta para crianças e adolescentes. Isso não significa apenas responder penalmente adolescente infrator: envolve direitos fundamentais, políticas públicas, proteção familiar, comunitária, social e estatal. O Estatuto da Pessoa Idosa protege pessoa com 60 anos ou mais e prevê atendimento preferencial, medidas de proteção contra violência, negligência, discriminação e abuso. A pegadinha consiste em fundir destinatários e regimes: adolescente não é idoso; prioridade absoluta da infância não se converte automaticamente na mesma regra para idoso; cada diploma tem finalidade e mecanismos próprios. Em investigação, a relevância prática aparece em oitivas especializadas, preservação da vítima, comunicação obrigatória e atenção a vulnerabilidade.',
+          pontosChave: [
+            'ECA = proteção integral e prioridade absoluta de criança/adolescente',
+            'Estatuto do Idoso = pessoa com 60 anos ou mais',
+            'Vulnerabilidade altera cuidados operacionais e de proteção, não elimina regras legais',
+          ],
+        },
+        {
+          titulo: 'Investigação, meio ambiente e Juizados: função de cada diploma',
+          conteudo:
+            'A Lei nº 12.830/2013 disciplina a investigação criminal conduzida pelo delegado de polícia como procedimento administrativo, inquisitivo e indisponível, destinado a produzir elementos para a persecução penal. Ela não transforma a investigação em ação penal judicial. A Lei nº 9.605/1998 articula sanções administrativas, civis e penais por infrações ambientais, alcançando pessoas físicas e jurídicas e prevendo penas restritivas de direitos. A Lei nº 9.099/1995 cria mecanismos simplificados em sua área própria, mas possui limites: em violência doméstica e familiar contra a mulher, a Lei Maria da Penha afasta a competência dos Juizados Especiais Criminais. A lógica de estudo é separar diploma, finalidade e limite de aplicação, em vez de decorar números isolados.',
+          pontosChave: [
+            'Investigação criminal ≠ ação penal judicial',
+            'Responsabilidade ambiental pode envolver esferas administrativa, civil e penal',
+            'Violência doméstica contra mulher afasta a regra geral dos Juizados Especiais Criminais',
+          ],
+        },
+      ],
+      exemploAplicado: {
+        titulo: 'Ocorrência ambiental com investigação preliminar',
+        cenario:
+          'Uma empresa é apontada como responsável por despejo irregular. A autoridade policial instaura investigação preliminar, colhe documentos e encaminha os elementos ao Ministério Público.',
+        analisePassoAPasso: [
+          'A investigação preliminar é procedimento administrativo dirigido pelo delegado; não é ação penal.',
+          'A pessoa jurídica pode sofrer consequências administrativas, civis e penais conforme a Lei 9.605/1998.',
+          'A reparação do dano não elimina automaticamente outras sanções previstas em lei.',
+        ],
+        conclusaoBanca:
+          'A resposta correta separa natureza da investigação, responsabilidade ambiental e possibilidade de sanções paralelas.',
+      },
+      mnemonicos: [
+        {
+          sigla: 'A-I-I',
+          significado: 'Investigação criminal dirigida pelo delegado: Administrativa, Inquisitiva e Indisponível.',
+          aplicacao: 'Use para eliminar alternativas que tratam a investigação preliminar como ação penal judicial ou contraditória.',
+        },
+      ],
+      dicasProva: [
+        'Antes de marcar, identifique se a questão pergunta destinatário, natureza do procedimento ou esfera de responsabilidade.',
+        'Palavras absolutas como sempre, apenas e nunca são especialmente perigosas em leis especiais.',
+      ],
+      pegadinhasComparadas: [
+        {
+          certo: 'A investigação criminal dirigida pelo delegado é procedimento administrativo inquisitivo e indisponível.',
+          pegadinha: 'Afirmar que a investigação criminal é ação penal judicial dirigida pelas partes.',
+        },
+      ],
+      armadilhaBanca:
+        'A banca mistura estatutos de vulneráveis, transforma investigação preliminar em processo judicial e nega responsabilidade ambiental de pessoas jurídicas.',
+      questoesRelacionadasIds: ['pcma26-leg-mc-33', 'pcma26-leg-ce-34', 'pcma26-leg-mc-35', 'pcma26-leg-mc-37', 'pcma26-leg-mc-39'],
+      miniQuizFixacao: [
+        {
+          pergunta: 'A investigação criminal dirigida pelo delegado, segundo a Lei nº 12.830/2013, é:',
+          opcoes: ['Ação penal judicial', 'Procedimento administrativo inquisitivo e indisponível', 'Procedimento civil contraditório', 'Medida de execução penal'],
+          corretaIndex: 1,
+          explicacao: 'A investigação preliminar é administrativa, inquisitiva e indisponível; não se confunde com a ação penal.',
+        },
+        {
+          pergunta: 'O Estatuto da Pessoa Idosa protege, em regra, pessoas com:',
+          opcoes: ['55 anos ou mais', '60 anos ou mais', '65 anos ou mais', '70 anos ou mais'],
+          corretaIndex: 1,
+          explicacao: 'A referência etária do Estatuto da Pessoa Idosa é 60 anos ou mais.',
+        },
+      ],
+      questoesDisciplinaId: 'legislacao-especial',
+    },
+  ],
   'historia-geo-imperatriz-ma': [
     {
       id: 'historia-maranhao-estado-completo',

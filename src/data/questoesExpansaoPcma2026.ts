@@ -3,7 +3,7 @@ import { criarCE, criarMC } from '../utils/questionEngineHelpers';
 
 interface FatoPcma2026 {
   id: string;
-  nucleo: 'adm' | 'med' | 'crim' | 'geo';
+  nucleo: 'adm' | 'med' | 'crim' | 'geo' | 'leg';
   disciplinaId: string;
   topicoId: string;
   topicoNome: string;
@@ -362,6 +362,91 @@ const FATOS_PCMA_2026: FatoPcma2026[] = [
     fonteUrl: FONTES.ibge,
     fonteNome: 'Geografia do Maranhão — IBGE',
   },
+  {
+    id: 'leg-eca-idoso-protecao',
+    nucleo: 'leg',
+    disciplinaId: 'legislacao-especial',
+    topicoId: 'leg-especial-vulneraveis-investigacao-edital',
+    topicoNome: 'ECA, Estatuto do Idoso, Investigação Criminal e Leis Especiais',
+    tema: 'proteção de crianças, adolescentes e pessoas idosas',
+    correta: 'o ECA adota proteção integral e prioridade absoluta para crianças e adolescentes, enquanto o Estatuto da Pessoa Idosa protege pessoas com 60 anos ou mais e assegura atendimento preferencial e medidas de proteção',
+    falsa: 'o ECA e o Estatuto da Pessoa Idosa possuem exatamente o mesmo destinatário, de modo que a prioridade absoluta da infância se aplica automaticamente a qualquer pessoa com 60 anos ou mais',
+    distratores: [
+      'o Estatuto da Pessoa Idosa protege apenas pessoas com 65 anos ou mais',
+      'o ECA limita-se à responsabilidade penal do adolescente infrator',
+      'a proteção integral do ECA exclui prioridade em políticas públicas e atendimento',
+      'pessoa idosa e adolescente possuem a mesma definição etária nos dois estatutos',
+    ],
+    explicacao: 'O ECA protege criança e adolescente com doutrina da proteção integral e prioridade absoluta. O Estatuto da Pessoa Idosa tem destinatário próprio: pessoa com 60 anos ou mais, com atendimento preferencial e proteção contra violência e negligência.',
+    conceito: 'ECA = criança/adolescente e prioridade absoluta; Estatuto do Idoso = 60 anos ou mais.',
+    armadilha: 'Fundir os dois estatutos como se tivessem o mesmo destinatário ou a mesma regra etária.',
+    fonteUrl: FONTES.cf,
+    fonteNome: 'ECA e Estatuto da Pessoa Idosa — proteção de vulneráveis',
+  },
+  {
+    id: 'leg-investigacao-12830',
+    nucleo: 'leg',
+    disciplinaId: 'legislacao-especial',
+    topicoId: 'leg-especial-vulneraveis-investigacao-edital',
+    topicoNome: 'ECA, Estatuto do Idoso, Investigação Criminal e Leis Especiais',
+    tema: 'investigação criminal conduzida pelo delegado de polícia',
+    correta: 'a Lei nº 12.830/2013 caracteriza a investigação criminal dirigida pelo delegado de polícia como procedimento administrativo, inquisitivo e indisponível, voltado à produção de elementos para a persecução penal',
+    falsa: 'pela Lei nº 12.830/2013, a investigação criminal é procedimento judicial contraditório, disponível à vontade das partes e desvinculado da direção funcional do delegado de polícia',
+    distratores: [
+      'a investigação criminal é etapa jurisdicional dirigida diretamente pelo juiz da instrução',
+      'o inquérito policial é procedimento administrativo contraditório e sempre público',
+      'a Lei nº 12.830/2013 eliminou a atribuição funcional do delegado na investigação criminal',
+      'o investigado pode renunciar à investigação e torná-la automaticamente indisponível',
+    ],
+    explicacao: 'A investigação criminal dirigida pelo delegado é procedimento administrativo, inquisitivo e indisponível. Não se confunde com ação penal, que é judicial, nem com procedimento contraditório das partes.',
+    conceito: 'Lei 12.830/2013: investigação criminal dirigida por delegado, procedimento administrativo inquisitivo e indisponível.',
+    armadilha: 'Confundir inquérito/investigação preliminar com ação penal judicial e contraditória.',
+    fonteUrl: FONTES.cpp,
+    fonteNome: 'Lei nº 12.830/2013 — Investigação Criminal',
+  },
+  {
+    id: 'leg-crimes-ambientais',
+    nucleo: 'leg',
+    disciplinaId: 'legislacao-especial',
+    topicoId: 'leg-especial-vulneraveis-investigacao-edital',
+    topicoNome: 'ECA, Estatuto do Idoso, Investigação Criminal e Leis Especiais',
+    tema: 'responsabilização na Lei de Crimes Ambientais',
+    correta: 'a Lei nº 9.605/1998 prevê responsabilização nas esferas administrativa, civil e penal de pessoas físicas e jurídicas, além de penas restritivas de direitos como suspensão ou interdição de atividades',
+    falsa: 'a Lei nº 9.605/1998 alcança apenas pessoas físicas e impede qualquer pena restritiva de direitos contra pessoas jurídicas infratoras',
+    distratores: [
+      'a responsabilidade ambiental existe apenas na esfera administrativa, nunca na penal ou civil',
+      'pessoas jurídicas estão constitucionalmente imunes a sanções ambientais',
+      'toda infração ambiental é automaticamente crime de perigo abstrato sem conduta ou resultado',
+      'a obrigação de reparar dano ambiental exclui completamente sanções penais e administrativas',
+    ],
+    explicacao: 'A Lei de Crimes Ambientais articula responsabilidade administrativa, civil e penal. Pessoas jurídicas podem ser alcançadas e a lei prevê penas restritivas de direitos, como suspensão ou interdição de atividades, além da reparação do dano.',
+    conceito: 'Lei 9.605/1998: esferas administrativa, civil e penal + pessoas físicas/jurídicas + restritivas de direitos.',
+    armadilha: 'Negar responsabilidade de pessoa jurídica ou transformar reparação civil em excludente automática de sanção.',
+    fonteUrl: FONTES.cf,
+    fonteNome: 'Lei nº 9.605/1998 — Crimes Ambientais',
+  },
+  {
+    id: 'leg-jec-9099-limites',
+    nucleo: 'leg',
+    disciplinaId: 'legislacao-especial',
+    topicoId: 'leg-especial-vulneraveis-investigacao-edital',
+    topicoNome: 'ECA, Estatuto do Idoso, Investigação Criminal e Leis Especiais',
+    tema: 'limites de aplicação da Lei nº 9.099/1995',
+    correta: 'a Lei nº 9.099/1995 possui limites próprios de aplicação e, em crimes de violência doméstica e familiar contra a mulher, a jurisdição dos Juizados Especiais Criminais é afastada pela Lei Maria da Penha',
+    falsa: 'a Lei nº 9.099/1995 aplica-se obrigatoriamente a todos os crimes de menor potencial ofensivo, inclusive violência doméstica e familiar contra a mulher, sem exceção legal',
+    distratores: [
+      'a Lei nº 9.099/1995 impede qualquer composição civil dos danos em sua área de incidência',
+      'os Juizados Especiais Criminais substituem integralmente o tribunal do júri',
+      'a Lei Maria da Penha ampliou a competência dos Juizados para lesão corporal doméstica dolosa',
+      'a transação penal é medida de execução aplicável após trânsito em julgado',
+    ],
+    explicacao: 'A Lei 9.099/1995 não é universal para todos os delitos. Em violência doméstica e familiar contra a mulher, a Lei Maria da Penha afasta os Juizados Especiais Criminais. A composição civil, quando cabível, possui requisitos próprios.',
+    conceito: 'Lei 9.099/1995 tem limites; violência doméstica contra mulher afasta JEC conforme Lei Maria da Penha.',
+    armadilha: 'Afirmar aplicação obrigatória e irrestrita dos Juizados em crimes contra mulher no contexto doméstico.',
+    fonteUrl: FONTES.cf,
+    fonteNome: 'Lei nº 9.099/1995 e Lei nº 11.340/2006',
+  },
+
 ];
 
 export function gerarQuestoesPcma2026(): Questao[] {
