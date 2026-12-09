@@ -5,13 +5,14 @@ import {
   QUESTOES_REAIS_FGV_PCMA_2012,
   QUESTOES_REAIS_OFICIAIS,
   QUESTOES_REAIS_PCMA_2018_ESPECIFICAS,
+  QUESTOES_REAIS_PCMA_DELEGADO_2026,
   QUESTOES_REAIS_PF_2025_BLOCO1,
   QUESTOES_REAIS_PMMA_2026_CG,
 } from '../data/questoesReaisOficiais';
 import { CADERNOS_COMPLETOS_DATA } from '../data/cadernosLongosData';
 
 test('questões reais oficiais possuem procedência, gabarito e comentário por alternativa', () => {
-  assert.equal(QUESTOES_REAIS_OFICIAIS.length, 60);
+  assert.equal(QUESTOES_REAIS_OFICIAIS.length, 70);
   assert.ok(QUESTOES_REAIS_OFICIAIS.every((q) => q.tipo === 'REAL'));
   assert.ok(QUESTOES_REAIS_OFICIAIS.every((q) => q.fonteOficialUrl.startsWith('https://')));
   assert.ok(QUESTOES_REAIS_OFICIAIS.every((q) => q.explicacao.length > 40));
@@ -20,7 +21,7 @@ test('questões reais oficiais possuem procedência, gabarito e comentário por 
   assert.ok(QUESTOES_REAIS_OFICIAIS.every((q) => idsBanco.has(q.id)), 'todas as questões reais devem entrar no banco geral');
   assert.equal(
     QUESTOES_DATA.filter((q) => q.tipo === 'REAL').length,
-    60,
+    70,
     'somente questões com caderno e gabarito oficial verificados podem permanecer como REAL'
   );
 
@@ -38,7 +39,8 @@ test('recortes reais PCMA e PF estão presentes nos cadernos longos com gabarito
   const pcmaEsp = CADERNOS_COMPLETOS_DATA.find((c) => c.id === 'caderno-real-pcma2018-especificas-q35-q44');
   const fgv = CADERNOS_COMPLETOS_DATA.find((c) => c.id === 'caderno-real-fgv-pcma2012-q56-q65');
   const pmma = CADERNOS_COMPLETOS_DATA.find((c) => c.id === 'caderno-real-pmma2026-cg-i22-i34');
-  assert.ok(pcma && pf && pcmaEsp && fgv && pmma, 'recortes reais oficiais ausentes');
+  const pcmaDelegado = CADERNOS_COMPLETOS_DATA.find((c) => c.id === 'caderno-real-pcmadelegado2026-q24-q34');
+  assert.ok(pcma && pf && pcmaEsp && fgv && pmma && pcmaDelegado, 'recortes reais oficiais ausentes');
 
   assert.equal(pcma.questoes.length, 10);
   assert.deepEqual(
@@ -86,5 +88,15 @@ test('recortes reais PCMA e PF estão presentes nos cadernos longos com gabarito
   assert.deepEqual(
     QUESTOES_REAIS_PMMA_2026_CG.map((q) => q.numeroOriginal),
     [22, 23, 24, 26, 27, 28, 29, 30, 31, 32, 33, 34]
+  );
+
+  assert.equal(pcmaDelegado.questoes.length, 10);
+  assert.deepEqual(
+    pcmaDelegado.questoes.map((q) => q.gabaritoOficial),
+    ['C', 'E', 'D', 'B', 'A', 'D', 'B', 'D', 'E', 'E']
+  );
+  assert.deepEqual(
+    QUESTOES_REAIS_PCMA_DELEGADO_2026.map((q) => q.numeroOriginal),
+    [24, 25, 26, 27, 28, 29, 30, 32, 33, 34]
   );
 });

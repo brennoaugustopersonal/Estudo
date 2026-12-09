@@ -3,6 +3,7 @@ import {
   QUESTOES_REAIS_FGV_PCMA_2012,
   QUESTOES_REAIS_PCMA_2018,
   QUESTOES_REAIS_PCMA_2018_ESPECIFICAS,
+  QUESTOES_REAIS_PCMA_DELEGADO_2026,
   QUESTOES_REAIS_PF_2025_BLOCO1,
   QUESTOES_REAIS_PMMA_2026_CG,
   TEXTO_REAL_PCMA2018_ASSEDIO,
@@ -1955,6 +1956,48 @@ const CADERNOS_COMPLETOS_RAW: CadernoCompletoRaw[] = [
       ...q,
       textoBaseId: 'txt-real-pmma2026-cg-historia-geografia',
       blocoId: 'bloco-real-pmma2026-historia-geo',
+    })),
+  },
+  {
+    id: 'caderno-real-pcmadelegado2026-q24-q34',
+    concursoId: 'pcma-investigador',
+    titulo: 'Simulado Real PCMA Delegado 2026 — questões oficiais 24 a 34',
+    subtitulo: 'Recorte oficial verificado Cebraspe da prova de Delegado PCMA 2026: Direito Administrativo e Constitucional, excluída a questão 31 anulada pela banca.',
+    banca: 'CEBRASPE / CESPE',
+    anoReferencia: 2026,
+    formato: 'MULTIPLA_ESCOLHA',
+    duracaoMinutos: 25,
+    fatorPenalidade: 0,
+    notaCortePercentual: 50,
+    textosBase: [
+      {
+        id: 'txt-real-pcmadelegado2026-adm-const',
+        titulo: 'Recorte oficial PCMA Delegado 2026 — Direito Administrativo e Constitucional',
+        referencia: 'Caderno oficial Cebraspe PCMA Delegado 2026 · questões 24 a 34, exceto a questão 31 anulada',
+        categoria: 'LEGISLACAO_ESPECIAL',
+        paragrafos: [
+          'As questões deste recorte foram transcritas do caderno oficial Cebraspe da prova de Delegado de Polícia Civil do Maranhão 2026 e conferidas contra o gabarito oficial definitivo publicado pela banca.',
+          'Este não é o caderno completo: compõe um recorte de Direito Administrativo e Constitucional, com exclusão da questão 31 porque consta como anulada no gabarito definitivo.',
+        ],
+      },
+    ],
+    blocos: [
+      {
+        id: 'bloco-real-pcmadelegado2026-adm-const',
+        nome: 'Questões 24–34 — Administrativo e Constitucional',
+        descricao: 'Bens públicos, agentes públicos, agências, improbidade, tributação, nacionalidade, segurança pública, prisões e CPI.',
+        notaMinimaBloco: 5,
+        questoesIds: [
+          'real-pcmadelegado2026-q24', 'real-pcmadelegado2026-q25', 'real-pcmadelegado2026-q26', 'real-pcmadelegado2026-q27',
+          'real-pcmadelegado2026-q28', 'real-pcmadelegado2026-q29', 'real-pcmadelegado2026-q30', 'real-pcmadelegado2026-q32',
+          'real-pcmadelegado2026-q33', 'real-pcmadelegado2026-q34',
+        ],
+      },
+    ],
+    questoes: QUESTOES_REAIS_PCMA_DELEGADO_2026.map((q) => ({
+      ...q,
+      textoBaseId: 'txt-real-pcmadelegado2026-adm-const',
+      blocoId: 'bloco-real-pcmadelegado2026-adm-const',
     })),
   },
 ];
