@@ -3,6 +3,7 @@ import {
   QUESTOES_REAIS_DEPEN_2020,
   QUESTOES_REAIS_DEPEN_2020_I31_I40,
   QUESTOES_REAIS_FGV_PCMA_2012,
+  QUESTOES_REAIS_FGV_PCMA_2012_CONST_ADM,
   QUESTOES_REAIS_PCMA_2018,
   QUESTOES_REAIS_PCMA_2018_ESPECIFICAS,
   QUESTOES_REAIS_PRF_2018,
@@ -2249,6 +2250,48 @@ const CADERNOS_COMPLETOS_RAW: CadernoCompletoRaw[] = [
       ...q,
       textoBaseId: 'txt-real-depen2020-const-adm',
       blocoId: 'bloco-real-depen2020-const-adm',
+    })),
+  },
+  {
+    id: 'caderno-real-fgv-pcma2012-q41-q55',
+    concursoId: 'pcma-investigador',
+    titulo: 'Simulado Real FGV PCMA 2012 — questões oficiais 41 a 55',
+    subtitulo: 'Recorte oficial verificado FGV da prova de Investigador de Polícia: constitucional e administrativo. Não é a prova completa.',
+    banca: 'FGV',
+    anoReferencia: 2012,
+    formato: 'MULTIPLA_ESCOLHA',
+    duracaoMinutos: 30,
+    fatorPenalidade: 0,
+    notaCortePercentual: 50,
+    textosBase: [
+      {
+        id: 'txt-real-fgv2012-const-adm',
+        titulo: 'Recorte oficial FGV PCMA 2012 — constitucional e administrativo',
+        referencia: 'Caderno oficial FGV PCMA 2012, Investigador de Polícia, prova tipo 1 branca · questões 41 a 55',
+        categoria: 'LEGISLACAO_ESPECIAL',
+        paragrafos: [
+          'As questões deste recorte foram transcritas do caderno oficial FGV e conferidas contra o gabarito definitivo oficial publicado pela banca.',
+          'Este não é o caderno completo: compõe um recorte contínuo de Noções de Direito Constitucional e Administrativo, preservando a numeração original das questões 41 a 55.',
+        ],
+      },
+    ],
+    blocos: [
+      {
+        id: 'bloco-real-fgv2012-const-adm',
+        nome: 'Questões 41–55 — Constitucional e Administrativo',
+        descricao: 'Organização federativa, princípios, direitos políticos, nacionalidade, domicílio, imunidades, remédios, desapropriação, responsabilidade e serviço público.',
+        notaMinimaBloco: 8,
+        questoesIds: [
+          'real-fgv2012-q41', 'real-fgv2012-q42', 'real-fgv2012-q43', 'real-fgv2012-q44', 'real-fgv2012-q45',
+          'real-fgv2012-q46', 'real-fgv2012-q47', 'real-fgv2012-q48', 'real-fgv2012-q49', 'real-fgv2012-q50',
+          'real-fgv2012-q51', 'real-fgv2012-q52', 'real-fgv2012-q53', 'real-fgv2012-q54', 'real-fgv2012-q55',
+        ],
+      },
+    ],
+    questoes: QUESTOES_REAIS_FGV_PCMA_2012_CONST_ADM.map((q) => ({
+      ...q,
+      textoBaseId: 'txt-real-fgv2012-const-adm',
+      blocoId: 'bloco-real-fgv2012-const-adm',
     })),
   },
 
