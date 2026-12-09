@@ -8,6 +8,7 @@ import {
   QUESTOES_REAIS_DEPEN_2020_I81_I90,
   QUESTOES_REAIS_DEPEN_2020_I91_I99,
   QUESTOES_REAIS_DEPEN_2020_I1_I10,
+  QUESTOES_REAIS_DEPEN_2020_I11_I21,
   QUESTOES_REAIS_FGV_PCMA_2012,
   QUESTOES_REAIS_FGV_PCMA_2012_CONST_ADM,
   QUESTOES_REAIS_PCMA_2018,
@@ -2497,6 +2498,50 @@ const CADERNOS_COMPLETOS_RAW: CadernoCompletoRaw[] = [
       ...q,
       textoBaseId: 'txt-real-depen2020-portugues-inicial',
       blocoId: 'bloco-real-depen2020-portugues-inicial',
+    })),
+  },
+  {
+    id: 'caderno-real-depen2020-i11-i21',
+    concursoId: 'policia-penal',
+    titulo: 'Simulado Real DEPEN 2020/2021 — itens oficiais 11 a 21',
+    subtitulo: 'Recorte oficial verificado Cebraspe da prova de Agente Federal de Execução Penal: português, lei anticorrupção, ética, sindicância e lógica proposicional. Não é a prova completa.',
+    banca: 'CEBRASPE / CESPE',
+    anoReferencia: 2021,
+    formato: 'CERTO_ERRADO',
+    duracaoMinutos: 22,
+    fatorPenalidade: 1,
+    notaCortePercentual: 50,
+    textosBase: [
+      {
+        id: 'txt-real-depen2020-misto-inicial',
+        titulo: 'Recorte oficial DEPEN 2020/2021 — textos-base dos itens 11 a 21',
+        referencia: 'Caderno oficial Cebraspe DEPEN Edital nº 1/2020, aplicação 27/06/2021 — cargo 8 Agente Federal de Execução Penal — itens 11 a 21; base de gabarito CB2',
+        categoria: 'PORTUGUES',
+        paragrafos: [
+          'Enquanto as mulheres que tinham voltado do tribunal estavam em pé do lado de fora dos portões de ferro, a autora foi levada para fora da sala. Lá havia o mesmo piso de cimento imundo, paredes de azulejos amarelados descorados e duas escrivaninhas velhas de escritório.',
+          'A autora ainda estava esperando naquela sala suja quando houve a troca de turno. Outra agente prisional foi enviada para vigiá-la. Ela era negra, jovem, usava cabelos crespos naturais e, ao se aproximar, não demonstrou nenhum tipo de arrogância.',
+          'Imaginando que a autora pudesse obter dela alguma informação sobre a própria situação, ela perguntou por que a demora era tão longa. A agente não sabia detalhes, disse, mas achava que estavam tentando decidir como mantê-la separada da população prisional.',
+          'Seu pressentimento era de que a autora seria colocada na área da prisão reservada para mulheres com transtornos psicológicos. Angela Y. Davis. Uma autobiografia (com adaptações).',
+          'Os itens seguintes tratam da Lei nº 12.846/2013, ética, moral, espécies de sindicância e lógica proposicional.',
+        ],
+      },
+    ],
+    blocos: [
+      {
+        id: 'bloco-real-depen2020-misto-inicial',
+        nome: 'Itens 11–21 — Básicos mistos',
+        descricao: 'Português, Lei Anticorrupção, ética, sindicância e lógica proposicional.',
+        notaMinimaBloco: 6,
+        questoesIds: [
+          'real-depen2020-i11', 'real-depen2020-i12', 'real-depen2020-i13', 'real-depen2020-i14', 'real-depen2020-i15',
+          'real-depen2020-i16', 'real-depen2020-i17', 'real-depen2020-i18', 'real-depen2020-i19', 'real-depen2020-i20', 'real-depen2020-i21',
+        ],
+      },
+    ],
+    questoes: QUESTOES_REAIS_DEPEN_2020_I11_I21.map((q) => ({
+      ...q,
+      textoBaseId: 'txt-real-depen2020-misto-inicial',
+      blocoId: 'bloco-real-depen2020-misto-inicial',
     })),
   },
   {
