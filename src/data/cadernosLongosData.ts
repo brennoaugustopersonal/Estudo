@@ -17,6 +17,7 @@ import {
   QUESTOES_REAIS_PCMA_2018_Q11_Q20,
   QUESTOES_REAIS_PCMA_2018_ESP_Q21_Q34,
   QUESTOES_REAIS_PCMA_2018_ESP_Q45_Q52,
+  QUESTOES_REAIS_PCMA_2018_ESP_Q54_Q60,
   QUESTOES_REAIS_PCMA_2018_ESPECIFICAS,
   QUESTOES_REAIS_PRF_2018,
   QUESTOES_REAIS_PRF_2018_I101_I110,
@@ -2090,6 +2091,46 @@ const CADERNOS_COMPLETOS_RAW: CadernoCompletoRaw[] = [
           : q.numeroOriginal <= 28
             ? 'bloco-real-pf2025-penal-processual'
             : 'bloco-real-pf2025-direitos-humanos',
+    })),
+  },
+  {
+    id: 'caderno-real-pcma2018-especificas-q54-q60',
+    concursoId: 'pcma-investigador',
+    titulo: 'Simulado Real PCMA 2018 — Específicos, questões oficiais válidas 54 a 60',
+    subtitulo: 'Recorte oficial múltipla escolha do caderno Cebraspe PCMA 2018: HC, crimes de responsabilidade, tortura, lavagem e Estatuto do Idoso. Item 59 excluído por anulação; item 53 também anulado. Não é a prova completa.',
+    banca: 'CEBRASPE / CESPE',
+    anoReferencia: 2018,
+    formato: 'MULTIPLA_ESCOLHA',
+    duracaoMinutos: 18,
+    fatorPenalidade: 0,
+    notaCortePercentual: 50,
+    textosBase: [
+      {
+        id: 'txt-real-pcma2018-esp54-60',
+        titulo: 'Comandos oficiais — final dos Específicos PCMA 2018',
+        referencia: 'Caderno oficial 373_SSPMA_APC_002_01 — questões válidas 54 a 60',
+        categoria: 'LEGISLACAO_ESPECIAL',
+        paragrafos: [
+          'As questões 54 a 57 trataram de habeas corpus, crimes de responsabilidade e Lei de Tortura.',
+          'As questões 58 e 60 trataram de lavagem de bens e Estatuto do Idoso; os itens 53 e 59 foram anulados no gabarito oficial definitivo.',
+        ],
+      },
+    ],
+    blocos: [
+      {
+        id: 'bloco-real-pcma2018-esp54-60',
+        nome: 'Questões válidas 54–60 — Processual Penal e Legislação Especial',
+        descricao: 'Habeas corpus, crimes de responsabilidade, tortura, lavagem e Estatuto do Idoso.',
+        notaMinimaBloco: 3,
+        questoesIds: [
+          'real-pcma2018esp-q54', 'real-pcma2018esp-q55', 'real-pcma2018esp-q56', 'real-pcma2018esp-q57', 'real-pcma2018esp-q58', 'real-pcma2018esp-q60',
+        ],
+      },
+    ],
+    questoes: QUESTOES_REAIS_PCMA_2018_ESP_Q54_Q60.map((q) => ({
+      ...q,
+      textoBaseId: 'txt-real-pcma2018-esp54-60',
+      blocoId: 'bloco-real-pcma2018-esp54-60',
     })),
   },
   {
