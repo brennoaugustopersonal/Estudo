@@ -30,6 +30,7 @@ import {
   QUESTOES_REAIS_PRF_2021_I56_I60,
   QUESTOES_REAIS_PRF_2021_I51_I55,
   QUESTOES_REAIS_PRF_2021_I46_I50,
+  QUESTOES_REAIS_PRF_2021_I31_I38,
   QUESTOES_REAIS_PRF_2021_I61_I65,
   QUESTOES_REAIS_PRF_2021_I66_I70,
   QUESTOES_REAIS_PF_2018,
@@ -3085,6 +3086,15 @@ const CADERNOS_COMPLETOS_RAW: CadernoCompletoRaw[] = [
     textosBase: [{ id: 'txt-real-prf2021-i61-i65', titulo: 'Recorte oficial PRF 2021 — itens 61–65', referencia: 'Caderno oficial Cebraspe PRF 2021 — itens 61 a 65', categoria: 'LEGISLACAO_ESPECIAL', paragrafos: ['Videomonitoramento, CRLV-e, campanha educativa de 2021, medidores de velocidade e segunda placa traseira.'] }],
     blocos: [{ id: 'bloco-real-prf2021-i61-i65', nome: 'Itens 61–65 — Fiscalização e Identificação', descricao: 'Fiscalização eletrônica, documentos veiculares, campanhas e identificação.', notaMinimaBloco: 3, questoesIds: ['real-prf2021-i61','real-prf2021-i62','real-prf2021-i63','real-prf2021-i64','real-prf2021-i65'] }],
     questoes: QUESTOES_REAIS_PRF_2021_I61_I65.map((q) => ({ ...q, textoBaseId: 'txt-real-prf2021-i61-i65', blocoId: 'bloco-real-prf2021-i61-i65' })),
+  },
+  {
+    id: 'caderno-real-prf2021-i31-i38', concursoId: 'transito-nacional', titulo: 'Simulado Real PRF 2021 — itens oficiais válidos 31 a 38', subtitulo: 'Recorte oficial Certo/Errado Cebraspe de sequências numéricas, Internet, Windows, IoT, big data, segurança e nuvem. Não é a prova completa.', banca: 'CEBRASPE / CESPE', anoReferencia: 2021, formato: 'CERTO_ERRADO', duracaoMinutos: 16, fatorPenalidade: 1, notaCortePercentual: 50,
+    textosBase: [
+      { id: 'txt-real-prf2021-i31-i38-operacao', titulo: 'Operação de fiscalização com padrão numérico', referencia: 'Caderno oficial Cebraspe PRF 2021 — situação dos itens 31 e 32', categoria: 'LEGISLACAO_ESPECIAL', paragrafos: ['Em uma operação da PRF, foram fiscalizados 20 veículos até o fim da primeira hora, 60 até o fim da segunda, 120 até o fim da terceira, 200 até o fim da quarta e 300 até o fim da quinta. O padrão observado manteve-se até o fim da décima hora.'] },
+      { id: 'txt-real-prf2021-i31-i38-informatica', titulo: 'Recorte oficial PRF 2021 — itens 33–38', referencia: 'Caderno oficial Cebraspe PRF 2021 — itens 33 a 38', categoria: 'LEGISLACAO_ESPECIAL', paragrafos: ['Internet, intranet, Windows, transformação digital, segurança e cloud computing. O item 39 foi anulado e não integra este recorte.'] },
+    ],
+    blocos: [{ id: 'bloco-real-prf2021-i31-i38', nome: 'Itens válidos 31–38 — Lógica e Informática', descricao: 'Sequências numéricas, Internet, Windows, IoT, segurança e nuvem.', notaMinimaBloco: 4, questoesIds: ['real-prf2021-i31','real-prf2021-i32','real-prf2021-i33','real-prf2021-i34','real-prf2021-i35','real-prf2021-i36','real-prf2021-i37','real-prf2021-i38'] }],
+    questoes: QUESTOES_REAIS_PRF_2021_I31_I38.map((q) => ({ ...q, textoBaseId: q.numeroOriginal <= 32 ? 'txt-real-prf2021-i31-i38-operacao' : 'txt-real-prf2021-i31-i38-informatica', blocoId: 'bloco-real-prf2021-i31-i38' })),
   },
   {
     id: 'caderno-real-prf2021-i46-i50', concursoId: 'transito-nacional', titulo: 'Simulado Real PRF 2021 — itens oficiais válidos 46 a 50', subtitulo: 'Recorte oficial Certo/Errado Cebraspe de ética, governança, transparência e contratação pública. Não é a prova completa.', banca: 'CEBRASPE / CESPE', anoReferencia: 2021, formato: 'CERTO_ERRADO', duracaoMinutos: 10, fatorPenalidade: 1, notaCortePercentual: 50,
