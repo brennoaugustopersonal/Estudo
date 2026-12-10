@@ -30,6 +30,7 @@ import {
   QUESTOES_REAIS_PRF_2021_I56_I60,
   QUESTOES_REAIS_PRF_2021_I51_I55,
   QUESTOES_REAIS_PRF_2021_I46_I50,
+  QUESTOES_REAIS_PRF_2021_I40_I44,
   QUESTOES_REAIS_PRF_2021_I31_I38,
   QUESTOES_REAIS_PRF_2021_I27_I30,
   QUESTOES_REAIS_PRF_2021_I22_I26,
@@ -3089,6 +3090,15 @@ const CADERNOS_COMPLETOS_RAW: CadernoCompletoRaw[] = [
     textosBase: [{ id: 'txt-real-prf2021-i61-i65', titulo: 'Recorte oficial PRF 2021 — itens 61–65', referencia: 'Caderno oficial Cebraspe PRF 2021 — itens 61 a 65', categoria: 'LEGISLACAO_ESPECIAL', paragrafos: ['Videomonitoramento, CRLV-e, campanha educativa de 2021, medidores de velocidade e segunda placa traseira.'] }],
     blocos: [{ id: 'bloco-real-prf2021-i61-i65', nome: 'Itens 61–65 — Fiscalização e Identificação', descricao: 'Fiscalização eletrônica, documentos veiculares, campanhas e identificação.', notaMinimaBloco: 3, questoesIds: ['real-prf2021-i61','real-prf2021-i62','real-prf2021-i63','real-prf2021-i64','real-prf2021-i65'] }],
     questoes: QUESTOES_REAIS_PRF_2021_I61_I65.map((q) => ({ ...q, textoBaseId: 'txt-real-prf2021-i61-i65', blocoId: 'bloco-real-prf2021-i61-i65' })),
+  },
+  {
+    id: 'caderno-real-prf2021-i40-i44', concursoId: 'transito-nacional', titulo: 'Simulado Real PRF 2021 — itens oficiais 40 a 44', subtitulo: 'Recorte oficial Certo/Errado Cebraspe de mecânica clássica, lançamento oblíquo, colisão e energia. Não é a prova completa.', banca: 'CEBRASPE / CESPE', anoReferencia: 2021, formato: 'CERTO_ERRADO', duracaoMinutos: 10, fatorPenalidade: 1, notaCortePercentual: 50,
+    textosBase: [
+      { id: 'txt-real-prf2021-i40-i42', titulo: 'Lançamento oblíquo de projétil', referencia: 'Caderno oficial Cebraspe PRF 2021 — situação dos itens 40 a 42', categoria: 'LEGISLACAO_ESPECIAL', paragrafos: ['Um projétil foi lançado obliquamente em relação ao solo em um local onde a aceleração da gravidade é constante e a resistência do ar é desprezível. Considerando essa situação hipotética bem como a mecânica clássica e áreas a ela relacionadas, julgue os itens que se seguem.'] },
+      { id: 'txt-real-prf2021-i43-i44', titulo: 'Colisão com bloco e mola', referencia: 'Caderno oficial Cebraspe PRF 2021 — situação dos itens 43 e 44', categoria: 'LEGISLACAO_ESPECIAL', paragrafos: ['Um projétil, de massa m e velocidade v, colidiu frontalmente com um bloco de madeira de massa M que estava em repouso em uma superfície horizontal sem atrito, preso a uma mola ideal de constante elástica k. Após a colisão, o projétil e o bloco desenvolveram um movimento solidário, provocando compressão máxima x na mola.'] },
+    ],
+    blocos: [{ id: 'bloco-real-prf2021-i40-i44', nome: 'Itens 40–44 — Mecânica Clássica', descricao: 'Lançamento oblíquo, força resultante, colisão inelástica e energia.', notaMinimaBloco: 2, questoesIds: ['real-prf2021-i40','real-prf2021-i41','real-prf2021-i42','real-prf2021-i43','real-prf2021-i44'] }],
+    questoes: QUESTOES_REAIS_PRF_2021_I40_I44.map((q) => ({ ...q, textoBaseId: q.numeroOriginal && q.numeroOriginal <= 42 ? 'txt-real-prf2021-i40-i42' : 'txt-real-prf2021-i43-i44', blocoId: 'bloco-real-prf2021-i40-i44' })),
   },
   {
     id: 'caderno-real-prf2021-i9-i21', concursoId: 'transito-nacional', titulo: 'Simulado Real PRF 2021 — itens oficiais 9 a 21', subtitulo: 'Recorte oficial Certo/Errado Cebraspe de interpretação e aspectos linguísticos do texto sobre história da polícia. Não é a prova completa.', banca: 'CEBRASPE / CESPE', anoReferencia: 2021, formato: 'CERTO_ERRADO', duracaoMinutos: 26, fatorPenalidade: 1, notaCortePercentual: 50,
