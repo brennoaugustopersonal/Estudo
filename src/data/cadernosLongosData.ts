@@ -42,6 +42,7 @@ import {
   QUESTOES_REAIS_PF_2018_I61_I72,
   QUESTOES_REAIS_PF_2018_I73_I80,
   QUESTOES_REAIS_PF_2018_I84_I90,
+  QUESTOES_REAIS_PF_2018_I92_I96,
   QUESTOES_REAIS_PF_2018_I81_I83,
   QUESTOES_REAIS_PF_2018_I25_I28,
   QUESTOES_REAIS_PF_2018_I1_I8,
@@ -3330,6 +3331,12 @@ const CADERNOS_COMPLETOS_RAW: CadernoCompletoRaw[] = [
     textosBase: [{ id: 'txt-real-pf2018-i25-i28', titulo: 'Recorte oficial PF 2018 — itens 25–28', referencia: 'Caderno oficial Cebraspe PF 2018 Agente — itens 25 a 28', categoria: 'LEGISLACAO_ESPECIAL', paragrafos: ['Organização da administração pública, critério formal, desconcentração/descentralização, autotutela e controle judicial de atos discricionários.'] }],
     blocos: [{ id: 'bloco-real-pf2018-i25-i28', nome: 'Itens 25–28 — Organização e Controle Administrativo', descricao: 'Critério formal, descentralização, autotutela e controle judicial.', notaMinimaBloco: 2, questoesIds: ['real-pf2018-q25','real-pf2018-q26','real-pf2018-q27','real-pf2018-q28'] }],
     questoes: QUESTOES_REAIS_PF_2018_I25_I28.map((q) => ({ ...q, textoBaseId: 'txt-real-pf2018-i25-i28', blocoId: 'bloco-real-pf2018-i25-i28' })),
+  },
+  {
+    id: 'caderno-real-pf2018-i92-i96', concursoId: 'pf-agente', titulo: 'Simulado Real PF 2018 Agente — itens oficiais 92 a 96', subtitulo: 'Recorte oficial Certo/Errado Cebraspe de DNS/UDP e noções de programação Python e R. Não é a prova completa.', banca: 'CEBRASPE / CESPE', anoReferencia: 2018, formato: 'CERTO_ERRADO', duracaoMinutos: 10, fatorPenalidade: 1, notaCortePercentual: 50,
+    textosBase: [{ id: 'txt-real-pf2018-i92-i96', titulo: 'Redes e programação Python/R', referencia: 'Caderno oficial Cebraspe PF Agente 2018 — comandos dos itens 92 a 96', categoria: 'LEGISLACAO_ESPECIAL', paragrafos: ['Julgue os itens subsequentes, relativos a redes de computadores. Julgue os próximos itens, relativos a noções de programação Python e R.'] }],
+    blocos: [{ id: 'bloco-real-pf2018-i92-i96', nome: 'Itens 92–96 — Redes e Programação', descricao: 'DNS/UDP, vetores em R e sintaxe de Python.', notaMinimaBloco: 2, questoesIds: ['real-pf2018-i92','real-pf2018-i93','real-pf2018-i94','real-pf2018-i95','real-pf2018-i96'] }],
+    questoes: QUESTOES_REAIS_PF_2018_I92_I96.map((q) => ({ ...q, textoBaseId: 'txt-real-pf2018-i92-i96', blocoId: 'bloco-real-pf2018-i92-i96' })),
   },
   {
     id: 'caderno-real-pf2018-i81-i83', concursoId: 'pf-agente', titulo: 'Simulado Real PF 2018 Agente — itens oficiais 81 a 83', subtitulo: 'Recorte oficial Certo/Errado Cebraspe de modelo entidade-relacionamento e banco de dados. Não é a prova completa.', banca: 'CEBRASPE / CESPE', anoReferencia: 2018, formato: 'CERTO_ERRADO', duracaoMinutos: 6, fatorPenalidade: 1, notaCortePercentual: 50,
