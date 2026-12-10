@@ -44,6 +44,7 @@ import {
   QUESTOES_REAIS_PF_2018_I84_I90,
   QUESTOES_REAIS_PF_2018_I92_I96,
   QUESTOES_REAIS_PF_2018_I97_I105,
+  QUESTOES_REAIS_PF_2018_I106_I111,
   QUESTOES_REAIS_PF_2018_I81_I83,
   QUESTOES_REAIS_PF_2018_I25_I28,
   QUESTOES_REAIS_PF_2018_I1_I8,
@@ -3332,6 +3333,12 @@ const CADERNOS_COMPLETOS_RAW: CadernoCompletoRaw[] = [
     textosBase: [{ id: 'txt-real-pf2018-i25-i28', titulo: 'Recorte oficial PF 2018 — itens 25–28', referencia: 'Caderno oficial Cebraspe PF 2018 Agente — itens 25 a 28', categoria: 'LEGISLACAO_ESPECIAL', paragrafos: ['Organização da administração pública, critério formal, desconcentração/descentralização, autotutela e controle judicial de atos discricionários.'] }],
     blocos: [{ id: 'bloco-real-pf2018-i25-i28', nome: 'Itens 25–28 — Organização e Controle Administrativo', descricao: 'Critério formal, descentralização, autotutela e controle judicial.', notaMinimaBloco: 2, questoesIds: ['real-pf2018-q25','real-pf2018-q26','real-pf2018-q27','real-pf2018-q28'] }],
     questoes: QUESTOES_REAIS_PF_2018_I25_I28.map((q) => ({ ...q, textoBaseId: 'txt-real-pf2018-i25-i28', blocoId: 'bloco-real-pf2018-i25-i28' })),
+  },
+  {
+    id: 'caderno-real-pf2018-i106-i111', concursoId: 'pf-agente', titulo: 'Simulado Real PF 2018 Agente — itens oficiais 106 a 111', subtitulo: 'Recorte oficial Certo/Errado Cebraspe de escrituração, regime de competência, desconto de duplicata e depreciação. Não é a prova completa.', banca: 'CEBRASPE / CESPE', anoReferencia: 2018, formato: 'CERTO_ERRADO', duracaoMinutos: 12, fatorPenalidade: 1, notaCortePercentual: 50,
+    textosBase: [{ id: 'txt-real-pf2018-i106-i111', titulo: 'Escrituração e transações comerciais', referencia: 'Caderno oficial Cebraspe PF Agente 2018 — comandos dos itens 106 a 111', categoria: 'LEGISLACAO_ESPECIAL', paragrafos: ['Itens sobre escrituração contábil nos livros das sociedades e situação hipotética com depreciação, desconto de duplicata e venda de mercadorias.'] }],
+    blocos: [{ id: 'bloco-real-pf2018-i106-i111', nome: 'Itens 106–111 — Escrituração e Operações', descricao: 'Fórmulas de lançamento, competência, desconto de duplicata, resultado e depreciação.', notaMinimaBloco: 3, questoesIds: ['real-pf2018-i106','real-pf2018-i107','real-pf2018-i108','real-pf2018-i109','real-pf2018-i110','real-pf2018-i111'] }],
+    questoes: QUESTOES_REAIS_PF_2018_I106_I111.map((q) => ({ ...q, textoBaseId: 'txt-real-pf2018-i106-i111', blocoId: 'bloco-real-pf2018-i106-i111' })),
   },
   {
     id: 'caderno-real-pf2018-i97-i105', concursoId: 'pf-agente', titulo: 'Simulado Real PF 2018 Agente — itens oficiais 97 a 105', subtitulo: 'Recorte oficial Certo/Errado Cebraspe de contabilidade: patrimônio, fatos contábeis e estoques em trânsito. Não é a prova completa.', banca: 'CEBRASPE / CESPE', anoReferencia: 2018, formato: 'CERTO_ERRADO', duracaoMinutos: 18, fatorPenalidade: 1, notaCortePercentual: 50,
