@@ -36,6 +36,7 @@ import {
   QUESTOES_REAIS_PF_2018_I41_I60,
   QUESTOES_REAIS_PF_2018_I61_I72,
   QUESTOES_REAIS_PF_2018_I73_I80,
+  QUESTOES_REAIS_PF_2018_I84_I90,
   QUESTOES_REAIS_PF_2021,
   QUESTOES_REAIS_PCMA_DELEGADO_2026,
   QUESTOES_REAIS_PCMA_DELEGADO_2026_Q35_Q40,
@@ -3261,6 +3262,12 @@ const CADERNOS_COMPLETOS_RAW: CadernoCompletoRaw[] = [
       blocoId: 'bloco-real-prf2021-penal-processual',
     })),
   },  {
+    id: 'caderno-real-pf2018-i84-i90', concursoId: 'pf-agente', titulo: 'Simulado Real PF 2018 Agente — itens oficiais 84 a 90', subtitulo: 'Recorte oficial Certo/Errado Cebraspe de mineração de dados, big data, aprendizado de máquina e redes de computadores. Não é a prova completa.', banca: 'CEBRASPE / CESPE', anoReferencia: 2018, formato: 'CERTO_ERRADO', duracaoMinutos: 14, fatorPenalidade: 1, notaCortePercentual: 50,
+    textosBase: [{ id: 'txt-real-pf2018-i84-i90', titulo: 'Recorte oficial PF 2018 — itens 84–90', referencia: 'Caderno oficial Cebraspe PF 2018 Agente — itens 84 a 90', categoria: 'LEGISLACAO_ESPECIAL', paragrafos: ['Mineração de dados, big data, aprendizado de máquina, comutação de pacotes, canais de difusão, LAN/MAN/WAN e camada de transporte.'] }],
+    blocos: [{ id: 'bloco-real-pf2018-i84-i90', nome: 'Itens 84–90 — Dados e Redes', descricao: 'Aprendizado de máquina, big data, mineração e fundamentos de redes.', notaMinimaBloco: 4, questoesIds: ['real-pf2018-q84','real-pf2018-q85','real-pf2018-q86','real-pf2018-q87','real-pf2018-q88','real-pf2018-q89','real-pf2018-q90'] }],
+    questoes: QUESTOES_REAIS_PF_2018_I84_I90.map((q) => ({ ...q, textoBaseId: 'txt-real-pf2018-i84-i90', blocoId: 'bloco-real-pf2018-i84-i90' })),
+  },
+  {
     id: 'caderno-real-pf2018-i73-i80', concursoId: 'pf-agente', titulo: 'Simulado Real PF 2018 Agente — itens oficiais válidos 73 a 80', subtitulo: 'Recorte oficial Certo/Errado Cebraspe de teoria de sistemas, Internet, multimídia, BrOffice e sistemas de informação. Não é a prova completa.', banca: 'CEBRASPE / CESPE', anoReferencia: 2018, formato: 'CERTO_ERRADO', duracaoMinutos: 14, fatorPenalidade: 1, notaCortePercentual: 50,
     textosBase: [{ id: 'txt-real-pf2018-i73-i80', titulo: 'Recorte oficial PF 2018 — itens válidos 73–80', referencia: 'Caderno oficial Cebraspe PF 2018 Agente — itens válidos 73 a 80', categoria: 'LEGISLACAO_ESPECIAL', paragrafos: ['O item 77 foi anulado no gabarito definitivo e não integra este recorte.', 'Temas: teoria geral dos sistemas, ferramentas de busca, fluxo contínuo, multimídia, BrOffice Draw, teoria da informação e desenvolvimento de sistemas.'] }],
     blocos: [{ id: 'bloco-real-pf2018-i73-i80', nome: 'Itens válidos 73–80 — Internet, Software e Sistemas', descricao: 'Teoria de sistemas, busca, multimídia, BrOffice e requisitos/projeto.', notaMinimaBloco: 4, questoesIds: ['real-pf2018-q73','real-pf2018-q74','real-pf2018-q75','real-pf2018-q76','real-pf2018-q78','real-pf2018-q79','real-pf2018-q80'] }],
