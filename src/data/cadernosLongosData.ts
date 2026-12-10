@@ -110,6 +110,7 @@ import {
   QUESTOES_REAIS_ANTRA_2013_Q31_Q40,
   QUESTOES_REAIS_ANTRA_2013_Q41_Q50,
   QUESTOES_REAIS_ANTRA_2013_Q51_Q60,
+  QUESTOES_REAIS_ANTRA_2013_Q61_Q70,
   QUESTOES_REAIS_ASTRA_2013_Q1_Q10,
   QUESTOES_REAIS_ASTRA_2013_Q12_Q20,
   QUESTOES_REAIS_ASTRA_2013_Q21_Q30,
@@ -2554,6 +2555,26 @@ const CADERNOS_COMPLETOS_RAW: CadernoCompletoRaw[] = [
     ],
     blocos: [{ id: 'bloco-real-astra2013-portugues-q12-q20', nome: 'Questões válidas 12–20 — Língua Portuguesa', descricao: 'Comprovação textual, demonstrativos, siglas, finalidade, concessão, ortografia, regência, complementos nominais e polêmica.', notaMinimaBloco: 4.5, questoesIds: QUESTOES_REAIS_ASTRA_2013_Q12_Q20.map((q) => q.id) }],
     questoes: QUESTOES_REAIS_ASTRA_2013_Q12_Q20.map((q) => ({ ...q, textoBaseId: 'txt-real-astra2013-educacao-transito-q12-q20', blocoId: 'bloco-real-astra2013-portugues-q12-q20' })),
+  },
+  {
+    id: 'caderno-real-antra2013-q61-q70',
+    concursoId: 'transito-nacional',
+    titulo: 'Simulado Real Analista de Trânsito DETRAN/MA 2013 — questões oficiais 61 a 70',
+    subtitulo: 'Recorte oficial verificado FGV da prova DETRAN/MA Analista de Trânsito 2013 Tipo 1 Branca: questões finais de Engenharia de Tráfego e Legislação Institucional.',
+    banca: 'FGV',
+    anoReferencia: 2013,
+    formato: 'MULTIPLA_ESCOLHA',
+    duracaoMinutos: 25,
+    fatorPenalidade: 0,
+    notaCortePercentual: 50,
+    textosBase: [
+      { id: 'txt-real-antra2013-q61-q70', titulo: 'Questões oficiais finais 61 a 70', referencia: 'Caderno oficial FGV DETRAN/MA Analista de Trânsito 2013 · questões 61 a 70', categoria: 'OCORRENCIA_TRANSITO', paragrafos: ['Questões incluídas: 61 a 70, completas.', 'A questão 61 preserva a rótula e as alternativas visuais oficiais em imagem; as opções textuais descrevem a direção das setas para permitir a resposta na interface.', 'Gabarito definitivo oficial FGV verificado para Tipo 1 Branca.'] }
+    ],
+    blocos: [
+      { id: 'bloco-real-antra2013-engenharia-q61-q65', nome: 'Questões 61–65 — Engenharia de Tráfego', descricao: 'Rótulas, interseções, classificação de vias e controle semafórico.', notaMinimaBloco: 2.5, questoesIds: QUESTOES_REAIS_ANTRA_2013_Q61_Q70.filter((q) => Number(q.numeroOriginal) <= 65).map((q) => q.id) },
+      { id: 'bloco-real-antra2013-institucional-q66-q70', nome: 'Questões 66–70 — Legislação Institucional', descricao: 'Constituição estadual, servidores, mandato eletivo e progressão.', notaMinimaBloco: 2.5, questoesIds: QUESTOES_REAIS_ANTRA_2013_Q61_Q70.filter((q) => Number(q.numeroOriginal) >= 66).map((q) => q.id) },
+    ],
+    questoes: QUESTOES_REAIS_ANTRA_2013_Q61_Q70.map((q) => ({ ...q, textoBaseId: 'txt-real-antra2013-q61-q70', blocoId: Number(q.numeroOriginal) <= 65 ? 'bloco-real-antra2013-engenharia-q61-q65' : 'bloco-real-antra2013-institucional-q66-q70' })),
   },
   {
     id: 'caderno-real-antra2013-q51-q60',
