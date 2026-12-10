@@ -64,6 +64,7 @@ import {
   QUESTOES_REAIS_PMMA_2026_I1_I21,
   QUESTOES_REAIS_PMMA_2026_I36_I44,
   QUESTOES_REAIS_PMMA_2026_I45_I50,
+  QUESTOES_REAIS_PRF_2018_I81_I90,
   QUESTOES_REAIS_PRF_2018_I73_I80,
   QUESTOES_REAIS_PRF_2018_I63_I70,
   QUESTOES_REAIS_PRF_2018_I51_I60,
@@ -91,7 +92,7 @@ import {
 import { CADERNOS_COMPLETOS_DATA } from '../data/cadernosLongosData';
 
 test('questões reais oficiais possuem procedência, gabarito e comentário por alternativa', () => {
-  assert.equal(QUESTOES_REAIS_OFICIAIS.length, 841);
+  assert.equal(QUESTOES_REAIS_OFICIAIS.length, 847);
   assert.ok(QUESTOES_REAIS_OFICIAIS.every((q) => q.tipo === 'REAL'));
   assert.ok(QUESTOES_REAIS_OFICIAIS.every((q) => q.fonteOficialUrl.startsWith('https://')));
   assert.ok(QUESTOES_REAIS_OFICIAIS.every((q) => q.explicacao.length > 40));
@@ -100,7 +101,7 @@ test('questões reais oficiais possuem procedência, gabarito e comentário por 
   assert.ok(QUESTOES_REAIS_OFICIAIS.every((q) => idsBanco.has(q.id)), 'todas as questões reais devem entrar no banco geral');
   assert.equal(
     QUESTOES_DATA.filter((q) => q.tipo === 'REAL').length,
-    841,
+    847,
     'somente questões com caderno e gabarito oficial verificados podem permanecer como REAL'
   );
 
@@ -512,6 +513,9 @@ test('recortes reais PCMA e PF estão presentes nos cadernos longos com gabarito
   assert.deepEqual(QUESTOES_REAIS_PRF_2018_I63_I70.map((q) => q.gabaritoOficial), ['C', 'E', 'E', 'E', 'C', 'C', 'C', 'E']);
   assert.deepEqual(QUESTOES_REAIS_PRF_2018_I73_I80.map((q) => q.numeroOriginal), [73, 75, 76, 77, 78, 79, 80]);
   assert.deepEqual(QUESTOES_REAIS_PRF_2018_I73_I80.map((q) => q.gabaritoOficial), ['E', 'E', 'E', 'E', 'C', 'C', 'E']);
+  assert.deepEqual(QUESTOES_REAIS_PRF_2018_I81_I90.map((q) => q.numeroOriginal), [81, 86, 87, 88, 89, 90]);
+  assert.deepEqual(QUESTOES_REAIS_PRF_2018_I81_I90.map((q) => q.gabaritoOficial), ['C', 'C', 'E', 'C', 'E', 'E']);
+  assert.equal(QUESTOES_REAIS_PRF_2018_I81_I90.some((q) => q.numeroOriginal === 83), false, 'Item 83 PRF 2018 está anulado e deve ficar fora');
   assert.equal(QUESTOES_REAIS_PRF_2018_I73_I80.some((q) => q.numeroOriginal === 71 || q.numeroOriginal === 72 || q.numeroOriginal === 74), false, 'Itens 71, 72 e 74 PRF 2018 estão anulados e devem ficar fora');
   assert.equal(QUESTOES_REAIS_PRF_2018_I63_I70.some((q) => q.numeroOriginal === 61 || q.numeroOriginal === 62), false, 'Itens 61 e 62 PRF 2018 estão anulados e devem ficar fora');
 

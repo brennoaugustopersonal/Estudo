@@ -19,6 +19,7 @@ import {
   QUESTOES_REAIS_PCMA_2018_ESP_Q45_Q52,
   QUESTOES_REAIS_PCMA_2018_ESP_Q54_Q60,
   QUESTOES_REAIS_PCMA_2018_ESPECIFICAS,
+  QUESTOES_REAIS_PRF_2018_I81_I90,
   QUESTOES_REAIS_PRF_2018_I73_I80,
   QUESTOES_REAIS_PRF_2018_I63_I70,
   QUESTOES_REAIS_PRF_2018_I51_I60,
@@ -2914,6 +2915,12 @@ const CADERNOS_COMPLETOS_RAW: CadernoCompletoRaw[] = [
       textoBaseId: 'txt-real-depen2020-processo-direitos',
       blocoId: 'bloco-real-depen2020-processo-direitos',
     })),
+  },
+  {
+    id: 'caderno-real-prf2018-i81-i90', concursoId: 'transito-nacional', titulo: 'Simulado Real PRF 2018 — itens válidos 81 a 90', subtitulo: 'Recorte oficial Certo/Errado Cebraspe de restrição de tráfego, capacetes e penalidades. Itens 82, 84 e 85 dependem de figuras e o item 83 é anulado; por isso ficaram fora. Não é a prova completa.', banca: 'CEBRASPE / CESPE', anoReferencia: 2019, formato: 'CERTO_ERRADO', duracaoMinutos: 12, fatorPenalidade: 1, notaCortePercentual: 50,
+    textosBase: [{ id: 'txt-real-prf2018-penalidades', titulo: 'Restrição, capacetes e penalidades — itens válidos 81 a 90', referencia: 'Caderno oficial Cebraspe PRF 2018 — comandos dos itens válidos 81 a 90', categoria: 'LEGISLACAO_ESPECIAL', paragrafos: ['Item 81: cegonha com autorização especial e descumprimento de restrição de tráfego. Itens 86–87: motocicletas, quadriciclos e uso de capacete. Itens 88–90: autuação, notificação, destinação de receitas e competência para suspensão do direito de dirigir.'] }],
+    blocos: [{ id: 'bloco-real-prf2018-penalidades', nome: 'Itens válidos 81–90 — Restrição, capacetes e penalidades', descricao: 'AET, capacete, notificação, multas e suspensão.', notaMinimaBloco: 3, questoesIds: ['real-prf2018-i81','real-prf2018-i86','real-prf2018-i87','real-prf2018-i88','real-prf2018-i89','real-prf2018-i90'] }],
+    questoes: QUESTOES_REAIS_PRF_2018_I81_I90.map((q) => ({ ...q, textoBaseId: 'txt-real-prf2018-penalidades', blocoId: 'bloco-real-prf2018-penalidades' })),
   },
   {
     id: 'caderno-real-prf2018-i73-i80', concursoId: 'transito-nacional', titulo: 'Simulado Real PRF 2018 — itens válidos 73 a 80', subtitulo: 'Recorte oficial Certo/Errado Cebraspe de fiscalização, bicicletas e jornada de motorista. Itens 71, 72 e 74 anulados ficaram fora. Não é a prova completa.', banca: 'CEBRASPE / CESPE', anoReferencia: 2019, formato: 'CERTO_ERRADO', duracaoMinutos: 14, fatorPenalidade: 1, notaCortePercentual: 50,
