@@ -28,6 +28,7 @@ import {
   QUESTOES_REAIS_PRF_2021_I86_I88,
   QUESTOES_REAIS_PRF_2021_I71_I85,
   QUESTOES_REAIS_PRF_2021_I56_I60,
+  QUESTOES_REAIS_PRF_2021_I61_I65,
   QUESTOES_REAIS_PF_2018,
   QUESTOES_REAIS_PF_2018_I41_I60,
   QUESTOES_REAIS_PF_2021,
@@ -3065,6 +3066,12 @@ const CADERNOS_COMPLETOS_RAW: CadernoCompletoRaw[] = [
       textoBaseId: 'txt-real-prf2021-final',
       blocoId: 'bloco-real-prf2021-final',
     })),
+  },
+  {
+    id: 'caderno-real-prf2021-i61-i65', concursoId: 'transito-nacional', titulo: 'Simulado Real PRF 2021 — itens oficiais 61 a 65', subtitulo: 'Recorte oficial Certo/Errado Cebraspe de fiscalização eletrônica, CRLV-e, campanha educativa, medidores e placas. Não é a prova completa.', banca: 'CEBRASPE / CESPE', anoReferencia: 2021, formato: 'CERTO_ERRADO', duracaoMinutos: 10, fatorPenalidade: 1, notaCortePercentual: 50,
+    textosBase: [{ id: 'txt-real-prf2021-i61-i65', titulo: 'Recorte oficial PRF 2021 — itens 61–65', referencia: 'Caderno oficial Cebraspe PRF 2021 — itens 61 a 65', categoria: 'LEGISLACAO_ESPECIAL', paragrafos: ['Videomonitoramento, CRLV-e, campanha educativa de 2021, medidores de velocidade e segunda placa traseira.'] }],
+    blocos: [{ id: 'bloco-real-prf2021-i61-i65', nome: 'Itens 61–65 — Fiscalização e Identificação', descricao: 'Fiscalização eletrônica, documentos veiculares, campanhas e identificação.', notaMinimaBloco: 3, questoesIds: ['real-prf2021-i61','real-prf2021-i62','real-prf2021-i63','real-prf2021-i64','real-prf2021-i65'] }],
+    questoes: QUESTOES_REAIS_PRF_2021_I61_I65.map((q) => ({ ...q, textoBaseId: 'txt-real-prf2021-i61-i65', blocoId: 'bloco-real-prf2021-i61-i65' })),
   },
   {
     id: 'caderno-real-prf2021-i56-i60', concursoId: 'transito-nacional', titulo: 'Simulado Real PRF 2021 — itens oficiais 56 a 60', subtitulo: 'Recorte oficial Certo/Errado Cebraspe de legislação de trânsito. Não é a prova completa.', banca: 'CEBRASPE / CESPE', anoReferencia: 2021, formato: 'CERTO_ERRADO', duracaoMinutos: 10, fatorPenalidade: 1, notaCortePercentual: 50,
