@@ -29,6 +29,7 @@ import {
   QUESTOES_REAIS_PRF_2021_I71_I85,
   QUESTOES_REAIS_PRF_2021_I56_I60,
   QUESTOES_REAIS_PRF_2021_I51_I55,
+  QUESTOES_REAIS_PRF_2021_I46_I50,
   QUESTOES_REAIS_PRF_2021_I61_I65,
   QUESTOES_REAIS_PRF_2021_I66_I70,
   QUESTOES_REAIS_PF_2018,
@@ -3080,6 +3081,12 @@ const CADERNOS_COMPLETOS_RAW: CadernoCompletoRaw[] = [
     textosBase: [{ id: 'txt-real-prf2021-i61-i65', titulo: 'Recorte oficial PRF 2021 — itens 61–65', referencia: 'Caderno oficial Cebraspe PRF 2021 — itens 61 a 65', categoria: 'LEGISLACAO_ESPECIAL', paragrafos: ['Videomonitoramento, CRLV-e, campanha educativa de 2021, medidores de velocidade e segunda placa traseira.'] }],
     blocos: [{ id: 'bloco-real-prf2021-i61-i65', nome: 'Itens 61–65 — Fiscalização e Identificação', descricao: 'Fiscalização eletrônica, documentos veiculares, campanhas e identificação.', notaMinimaBloco: 3, questoesIds: ['real-prf2021-i61','real-prf2021-i62','real-prf2021-i63','real-prf2021-i64','real-prf2021-i65'] }],
     questoes: QUESTOES_REAIS_PRF_2021_I61_I65.map((q) => ({ ...q, textoBaseId: 'txt-real-prf2021-i61-i65', blocoId: 'bloco-real-prf2021-i61-i65' })),
+  },
+  {
+    id: 'caderno-real-prf2021-i46-i50', concursoId: 'transito-nacional', titulo: 'Simulado Real PRF 2021 — itens oficiais válidos 46 a 50', subtitulo: 'Recorte oficial Certo/Errado Cebraspe de ética, governança, transparência e contratação pública. Não é a prova completa.', banca: 'CEBRASPE / CESPE', anoReferencia: 2021, formato: 'CERTO_ERRADO', duracaoMinutos: 10, fatorPenalidade: 1, notaCortePercentual: 50,
+    textosBase: [{ id: 'txt-real-prf2021-i46-i50', titulo: 'Recorte oficial PRF 2021 — itens válidos 46–50', referencia: 'Caderno oficial Cebraspe PRF 2021 — itens válidos 46 a 50', categoria: 'LEGISLACAO_ESPECIAL', paragrafos: ['O item 45 foi anulado no gabarito definitivo e não integra este recorte. Ética profissional, governança, acesso a autos/informações e contratação direta.'] }],
+    blocos: [{ id: 'bloco-real-prf2021-i46-i50', nome: 'Itens válidos 46–50 — Ética e Administração', descricao: 'Ética profissional, governança, transparência e impedimentos em contratação.', notaMinimaBloco: 3, questoesIds: ['real-prf2021-i46','real-prf2021-i47','real-prf2021-i48','real-prf2021-i49','real-prf2021-i50'] }],
+    questoes: QUESTOES_REAIS_PRF_2021_I46_I50.map((q) => ({ ...q, textoBaseId: 'txt-real-prf2021-i46-i50', blocoId: 'bloco-real-prf2021-i46-i50' })),
   },
   {
     id: 'caderno-real-prf2021-i51-i55', concursoId: 'transito-nacional', titulo: 'Simulado Real PRF 2021 — itens oficiais 51 a 55', subtitulo: 'Recorte oficial Certo/Errado Cebraspe de redes de transporte, espaço geográfico e hierarquia urbana. Não é a prova completa.', banca: 'CEBRASPE / CESPE', anoReferencia: 2021, formato: 'CERTO_ERRADO', duracaoMinutos: 10, fatorPenalidade: 1, notaCortePercentual: 50,
