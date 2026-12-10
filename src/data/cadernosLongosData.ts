@@ -51,6 +51,7 @@ import {
   QUESTOES_REAIS_PF_2018_I1_I8,
   QUESTOES_REAIS_PF_2018_I9_I11,
   QUESTOES_REAIS_PF_2018_I12_I24,
+  QUESTOES_REAIS_PF_2021_I37_I48,
   QUESTOES_REAIS_PF_2021_I19_I24,
   QUESTOES_REAIS_PF_2021_I9_I18,
   QUESTOES_REAIS_PF_2021_I1_I8,
@@ -3337,6 +3338,12 @@ const CADERNOS_COMPLETOS_RAW: CadernoCompletoRaw[] = [
     textosBase: [{ id: 'txt-real-pf2018-i25-i28', titulo: 'Recorte oficial PF 2018 — itens 25–28', referencia: 'Caderno oficial Cebraspe PF 2018 Agente — itens 25 a 28', categoria: 'LEGISLACAO_ESPECIAL', paragrafos: ['Organização da administração pública, critério formal, desconcentração/descentralização, autotutela e controle judicial de atos discricionários.'] }],
     blocos: [{ id: 'bloco-real-pf2018-i25-i28', nome: 'Itens 25–28 — Organização e Controle Administrativo', descricao: 'Critério formal, descentralização, autotutela e controle judicial.', notaMinimaBloco: 2, questoesIds: ['real-pf2018-q25','real-pf2018-q26','real-pf2018-q27','real-pf2018-q28'] }],
     questoes: QUESTOES_REAIS_PF_2018_I25_I28.map((q) => ({ ...q, textoBaseId: 'txt-real-pf2018-i25-i28', blocoId: 'bloco-real-pf2018-i25-i28' })),
+  },
+  {
+    id: 'caderno-real-pf2021-i37-i48', concursoId: 'pf-agente', titulo: 'Simulado Real PF 2021 Agente — itens oficiais 37 a 48', subtitulo: 'Recorte oficial Certo/Errado Cebraspe de estatística: densidades, estimação e regressão. Não é a prova completa.', banca: 'CEBRASPE / CESPE', anoReferencia: 2021, formato: 'CERTO_ERRADO', duracaoMinutos: 24, fatorPenalidade: 1, notaCortePercentual: 50,
+    textosBase: [{ id: 'txt-real-pf2021-i37-i48', titulo: 'Densidades, amostra e regressão', referencia: 'Caderno oficial Cebraspe PF Agente 2021 — comandos dos itens 37 a 48', categoria: 'LEGISLACAO_ESPECIAL', paragrafos: ['Itens sobre densidade f(x)=γ(x−12)²; densidade conjunta f(x,y)=x+y; amostra 3,5 5,3 3,8 3,1 3,5 com distribuição dependente de β; regressão Ŷ=5−0,1×T com tabela de erros/p-valores.'] }],
+    blocos: [{ id: 'bloco-real-pf2021-i37-i48', nome: 'Itens 37–48 — Estatística', descricao: 'Densidades, independência, EMV, suficiência, correlação e regressão.', notaMinimaBloco: 6, questoesIds: ['real-pf2021-i37','real-pf2021-i38','real-pf2021-i39','real-pf2021-i40','real-pf2021-i41','real-pf2021-i42','real-pf2021-i43','real-pf2021-i44','real-pf2021-i45','real-pf2021-i46','real-pf2021-i47','real-pf2021-i48'] }],
+    questoes: QUESTOES_REAIS_PF_2021_I37_I48.map((q) => ({ ...q, textoBaseId: 'txt-real-pf2021-i37-i48', blocoId: 'bloco-real-pf2021-i37-i48' })),
   },
   {
     id: 'caderno-real-pf2021-i19-i24', concursoId: 'pf-agente', titulo: 'Simulado Real PF 2021 Agente — itens oficiais 19 a 24', subtitulo: 'Recorte oficial Certo/Errado Cebraspe de redação oficial conforme Manual de Redação da Presidência da República. Não é a prova completa.', banca: 'CEBRASPE / CESPE', anoReferencia: 2021, formato: 'CERTO_ERRADO', duracaoMinutos: 12, fatorPenalidade: 1, notaCortePercentual: 50,
