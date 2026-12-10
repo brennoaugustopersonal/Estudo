@@ -34,6 +34,7 @@ import {
   QUESTOES_REAIS_PRF_2021_I66_I70,
   QUESTOES_REAIS_PF_2018,
   QUESTOES_REAIS_PF_2018_I41_I60,
+  QUESTOES_REAIS_PF_2018_I61_I72,
   QUESTOES_REAIS_PF_2021,
   QUESTOES_REAIS_PCMA_DELEGADO_2026,
   QUESTOES_REAIS_PCMA_DELEGADO_2026_Q35_Q40,
@@ -3259,6 +3260,15 @@ const CADERNOS_COMPLETOS_RAW: CadernoCompletoRaw[] = [
       blocoId: 'bloco-real-prf2021-penal-processual',
     })),
   },  {
+    id: 'caderno-real-pf2018-i61-i72', concursoId: 'pf-agente', titulo: 'Simulado Real PF 2018 Agente — itens oficiais 61 a 72', subtitulo: 'Recorte oficial Certo/Errado Cebraspe de informática: redes, segurança, malware e computação em nuvem. Não é a prova completa.', banca: 'CEBRASPE / CESPE', anoReferencia: 2018, formato: 'CERTO_ERRADO', duracaoMinutos: 24, fatorPenalidade: 1, notaCortePercentual: 50,
+    textosBase: [
+      { id: 'txt-real-pf2018-i61-i72-marta', titulo: 'Situação de rede de Marta', referencia: 'Caderno oficial Cebraspe PF 2018 Agente — situação dos itens 61 a 65', categoria: 'LEGISLACAO_ESPECIAL', paragrafos: ['Marta utiliza uma estação de trabalho com Windows 10 conectada à rede local da empresa. Ela acessa sítios da intranet e da Internet pública. Após navegar por vários sítios, verificou o histórico e identificou acesso HTTP bem-sucedido ao endereço 172.20.1.1.', 'Os itens 66 a 69 tratam de proteção, segurança, vírus, worms e pragas virtuais.'] },
+      { id: 'txt-real-pf2018-i61-i72-nuvem', titulo: 'Adoção de computação em nuvem', referencia: 'Caderno oficial Cebraspe PF 2018 Agente — situação dos itens 70 a 72', categoria: 'LEGISLACAO_ESPECIAL', paragrafos: ['Gestores de um órgão público decidiram adotar computação em nuvem para dificuldades de gerenciamento de recursos de TI. Para cada contexto, análises devem compatibilizar gerenciamento e segurança com os modelos técnicos de contratação.'] },
+    ],
+    blocos: [{ id: 'bloco-real-pf2018-i61-i72', nome: 'Itens 61–72 — Informática, Segurança e Nuvem', descricao: 'Redes, proxy, Windows Defender, malware, autenticação, dados pessoais e modelos de nuvem.', notaMinimaBloco: 6, questoesIds: ['real-pf2018-q61','real-pf2018-q62','real-pf2018-q63','real-pf2018-q64','real-pf2018-q65','real-pf2018-q66','real-pf2018-q67','real-pf2018-q68','real-pf2018-q69','real-pf2018-q70','real-pf2018-q71','real-pf2018-q72'] }],
+    questoes: QUESTOES_REAIS_PF_2018_I61_I72.map((q) => ({ ...q, textoBaseId: q.numeroOriginal >= 70 ? 'txt-real-pf2018-i61-i72-nuvem' : 'txt-real-pf2018-i61-i72-marta', blocoId: 'bloco-real-pf2018-i61-i72' })),
+  },
+  {
     id: 'caderno-real-pf2018-i41-i60',
     concursoId: 'pf-agente',
     titulo: 'Simulado Real PF 2018 Agente — itens oficiais válidos 41 a 60',
