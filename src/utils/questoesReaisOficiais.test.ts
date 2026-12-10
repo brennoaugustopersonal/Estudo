@@ -50,11 +50,12 @@ import {
   QUESTOES_REAIS_PRF_2021_I90_I97,
   QUESTOES_REAIS_PRF_2021_I86_I88,
   QUESTOES_REAIS_PRF_2021_I71_I85,
+  QUESTOES_REAIS_PRF_2021_I56_I60,
 } from '../data/questoesReaisOficiais';
 import { CADERNOS_COMPLETOS_DATA } from '../data/cadernosLongosData';
 
 test('questões reais oficiais possuem procedência, gabarito e comentário por alternativa', () => {
-  assert.equal(QUESTOES_REAIS_OFICIAIS.length, 488);
+  assert.equal(QUESTOES_REAIS_OFICIAIS.length, 493);
   assert.ok(QUESTOES_REAIS_OFICIAIS.every((q) => q.tipo === 'REAL'));
   assert.ok(QUESTOES_REAIS_OFICIAIS.every((q) => q.fonteOficialUrl.startsWith('https://')));
   assert.ok(QUESTOES_REAIS_OFICIAIS.every((q) => q.explicacao.length > 40));
@@ -63,7 +64,7 @@ test('questões reais oficiais possuem procedência, gabarito e comentário por 
   assert.ok(QUESTOES_REAIS_OFICIAIS.every((q) => idsBanco.has(q.id)), 'todas as questões reais devem entrar no banco geral');
   assert.equal(
     QUESTOES_DATA.filter((q) => q.tipo === 'REAL').length,
-    488,
+    493,
     'somente questões com caderno e gabarito oficial verificados podem permanecer como REAL'
   );
 
@@ -366,6 +367,9 @@ test('recortes reais PCMA e PF estão presentes nos cadernos longos com gabarito
     QUESTOES_REAIS_PRF_2021_I71_I85.map((q) => q.gabaritoOficial),
     ['C', 'C', 'E', 'E', 'E', 'C', 'E', 'E', 'C', 'E', 'E', 'C', 'E']
   );
+
+  assert.deepEqual(QUESTOES_REAIS_PRF_2021_I56_I60.map((q) => q.numeroOriginal), [56, 57, 58, 59, 60]);
+  assert.deepEqual(QUESTOES_REAIS_PRF_2021_I56_I60.map((q) => q.gabaritoOficial), ['C', 'C', 'E', 'E', 'C']);
 
   assert.equal(pfLogic.questoes.length, 8);
   assert.deepEqual(
