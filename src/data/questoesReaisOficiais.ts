@@ -6906,7 +6906,7 @@ function itemPf2018(args: {
   enunciado: string;
   gabarito: 'C' | 'E';
   textoBase?: string;
-  disciplina: 'constitucional' | 'dir-penal' | 'dir-processual-penal' | 'legislacao-especial' | 'estatistica-pf' | 'raciocinio-logico' | 'informatica';
+  disciplina: 'constitucional' | 'dir-penal' | 'dir-processual-penal' | 'legislacao-especial' | 'estatistica-pf' | 'raciocinio-logico' | 'informatica' | 'dir-administrativo';
   topicoId: string;
   topicoNome: string;
   explicacao: string;
@@ -6927,6 +6927,7 @@ function itemPf2018(args: {
     'estatistica-pf': 'Estatística',
     'raciocinio-logico': 'Raciocínio Lógico',
     informatica: 'Informática',
+    'dir-administrativo': 'Direito Administrativo',
   };
   return questaoReal({
     id: `real-pf2018-i${args.numero}`,
@@ -7587,6 +7588,78 @@ export const QUESTOES_REAIS_PF_2018_I84_I90: Questao[] = [
     erro: 'Confundir comunicação processo a processo com comunicação roteador a roteador.',
     armadilha: 'A banca cobra definição técnica precisa e diferencia conceitos próximos.',
     estrategia: 'Associe cada afirmativa à definição técnica central antes de julgar exemplos.',
+  }),
+
+];
+
+export const QUESTOES_REAIS_PF_2018_I25_I28: Questao[] = [
+  itemPf2018({
+    numero: 25,
+    textoBase: 'Acerca da organização da administração pública brasileira, julgue os itens subsequentes.',
+    disciplina: 'dir-administrativo',
+    topicoId: 'criterio-formal-administracao',
+    topicoNome: 'Critério formal de administração pública.',
+    enunciado: 'Sob a perspectiva do critério formal adotado pelo Brasil, somente é administração pública aquilo determinado como tal pelo ordenamento jurídico brasileiro, independentemente da atividade exercida. Assim, a administração pública é composta exclusivamente pelos órgãos integrantes da administração direta e pelas entidades da administração indireta.',
+    gabarito: 'C',
+    explicacao: 'Certo. No critério formal adotado no Brasil, a administração pública é definida pelo ordenamento jurídico e compreende órgãos da administração direta e entidades da administração indireta.',
+    certo: 'Correta. No critério formal adotado no Brasil, a administração pública é definida pelo ordenamento jurídico e compreende órgãos da administração direta e entidades da administração indireta.',
+    errado: 'Incorreta como resposta ao item. Confundir critério formal com critério material/funcional.',
+    conceito: 'Critério formal de administração pública.',
+    padrao: 'Certo/Errado de organização administrativa e controle da administração.',
+    erro: 'Confundir critério formal com critério material/funcional.',
+    armadilha: 'A banca explora distinção clássica entre conceitos administrativos próximos.',
+    estrategia: 'Classifique primeiro se a situação é interna/externa e se o controle alcança legalidade ou mérito.',
+  }),
+  itemPf2018({
+    numero: 26,
+    textoBase: 'Acerca da organização da administração pública brasileira, julgue os itens subsequentes.',
+    disciplina: 'dir-administrativo',
+    topicoId: 'desconcentracao-descentralizacao',
+    topicoNome: 'Desconcentração e descentralização.',
+    enunciado: 'Ao outorgar determinada atribuição a pessoa não integrante de sua administração direta, o Estado serve-se da denominada desconcentração administrativa.',
+    gabarito: 'E',
+    explicacao: 'Errado. A outorga de atribuição a pessoa fora da administração direta caracteriza descentralização; desconcentração é a distribuição interna de competências entre órgãos da mesma pessoa jurídica.',
+    certo: 'Incorreta como resposta ao item. Confundir desconcentração interna com descentralização por outorga.',
+    errado: 'Correta. A outorga de atribuição a pessoa fora da administração direta caracteriza descentralização; desconcentração é a distribuição interna de competências entre órgãos da mesma pessoa jurídica.',
+    conceito: 'Desconcentração e descentralização.',
+    padrao: 'Certo/Errado de organização administrativa e controle da administração.',
+    erro: 'Confundir desconcentração interna com descentralização por outorga.',
+    armadilha: 'A banca explora distinção clássica entre conceitos administrativos próximos.',
+    estrategia: 'Classifique primeiro se a situação é interna/externa e se o controle alcança legalidade ou mérito.',
+  }),
+  itemPf2018({
+    numero: 27,
+    textoBase: 'A administração pública, além de estar sujeita ao controle dos Poderes Legislativo e Judiciário, exerce controle sobre seus próprios atos. Tendo como referência inicial essas informações, julgue os itens a seguir, acerca do controle da administração pública.',
+    disciplina: 'dir-administrativo',
+    topicoId: 'autotutela-controle-administrativo',
+    topicoNome: 'Autotutela administrativa.',
+    enunciado: 'O poder de autotutela tem fundamento, preponderantemente, nos princípios da legalidade e da preponderância do interesse público e pode ser exercido de ofício quando a autoridade competente verificar ilegalidade em ato da própria administração.',
+    gabarito: 'C',
+    explicacao: 'Certo. A autotutela fundamenta-se na legalidade e no interesse público, permitindo à administração rever seus próprios atos e anular de ofício os ilegais.',
+    certo: 'Correta. A autotutela fundamenta-se na legalidade e no interesse público, permitindo à administração rever seus próprios atos e anular de ofício os ilegais.',
+    errado: 'Incorreta como resposta ao item. Restringir a autotutela à provocação do particular.',
+    conceito: 'Autotutela administrativa.',
+    padrao: 'Certo/Errado de organização administrativa e controle da administração.',
+    erro: 'Restringir a autotutela à provocação do particular.',
+    armadilha: 'A banca explora distinção clássica entre conceitos administrativos próximos.',
+    estrategia: 'Classifique primeiro se a situação é interna/externa e se o controle alcança legalidade ou mérito.',
+  }),
+  itemPf2018({
+    numero: 28,
+    textoBase: 'A administração pública, além de estar sujeita ao controle dos Poderes Legislativo e Judiciário, exerce controle sobre seus próprios atos. Tendo como referência inicial essas informações, julgue os itens a seguir, acerca do controle da administração pública.',
+    disciplina: 'dir-administrativo',
+    topicoId: 'judiciario-merito-discricionario',
+    topicoNome: 'Controle judicial de atos discricionários.',
+    enunciado: 'O Poder Judiciário tem competência para apreciar o mérito dos atos discricionários exarados pela administração pública, devendo, no entanto, restringir-se à análise da legalidade desses atos.',
+    gabarito: 'E',
+    explicacao: 'Errado. O Poder Judiciário não aprecia o mérito dos atos discricionários; seu controle restringe-se à legalidade e à legitimidade, sem substituir a escolha administrativa.',
+    certo: 'Incorreta como resposta ao item. Confundir controle de legalidade com revisão de mérito administrativo.',
+    errado: 'Correta. O Poder Judiciário não aprecia o mérito dos atos discricionários; seu controle restringe-se à legalidade e à legitimidade, sem substituir a escolha administrativa.',
+    conceito: 'Controle judicial de atos discricionários.',
+    padrao: 'Certo/Errado de organização administrativa e controle da administração.',
+    erro: 'Confundir controle de legalidade com revisão de mérito administrativo.',
+    armadilha: 'A banca explora distinção clássica entre conceitos administrativos próximos.',
+    estrategia: 'Classifique primeiro se a situação é interna/externa e se o controle alcança legalidade ou mérito.',
   }),
 
 ];
@@ -10650,6 +10723,7 @@ export const QUESTOES_REAIS_OFICIAIS: Questao[] = [
   ...QUESTOES_REAIS_PF_2018_I61_I72,
   ...QUESTOES_REAIS_PF_2018_I73_I80,
   ...QUESTOES_REAIS_PF_2018_I84_I90,
+  ...QUESTOES_REAIS_PF_2018_I25_I28,
   ...QUESTOES_REAIS_PF_2021,
   ...QUESTOES_REAIS_PRF_2021,
   ...QUESTOES_REAIS_PRF_2021_I109_I120,

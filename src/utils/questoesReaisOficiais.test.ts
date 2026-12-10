@@ -35,6 +35,7 @@ import {
   QUESTOES_REAIS_PF_2018_I61_I72,
   QUESTOES_REAIS_PF_2018_I73_I80,
   QUESTOES_REAIS_PF_2018_I84_I90,
+  QUESTOES_REAIS_PF_2018_I25_I28,
   QUESTOES_REAIS_PF_2021,
   QUESTOES_REAIS_PF_2025_BLOCO1,
   QUESTOES_REAIS_PF_2025_I1_I16,
@@ -62,7 +63,7 @@ import {
 import { CADERNOS_COMPLETOS_DATA } from '../data/cadernosLongosData';
 
 test('questões reais oficiais possuem procedência, gabarito e comentário por alternativa', () => {
-  assert.equal(QUESTOES_REAIS_OFICIAIS.length, 537);
+  assert.equal(QUESTOES_REAIS_OFICIAIS.length, 541);
   assert.ok(QUESTOES_REAIS_OFICIAIS.every((q) => q.tipo === 'REAL'));
   assert.ok(QUESTOES_REAIS_OFICIAIS.every((q) => q.fonteOficialUrl.startsWith('https://')));
   assert.ok(QUESTOES_REAIS_OFICIAIS.every((q) => q.explicacao.length > 40));
@@ -71,7 +72,7 @@ test('questões reais oficiais possuem procedência, gabarito e comentário por 
   assert.ok(QUESTOES_REAIS_OFICIAIS.every((q) => idsBanco.has(q.id)), 'todas as questões reais devem entrar no banco geral');
   assert.equal(
     QUESTOES_DATA.filter((q) => q.tipo === 'REAL').length,
-    537,
+    541,
     'somente questões com caderno e gabarito oficial verificados podem permanecer como REAL'
   );
 

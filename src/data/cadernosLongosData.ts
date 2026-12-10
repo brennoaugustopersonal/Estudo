@@ -37,6 +37,7 @@ import {
   QUESTOES_REAIS_PF_2018_I61_I72,
   QUESTOES_REAIS_PF_2018_I73_I80,
   QUESTOES_REAIS_PF_2018_I84_I90,
+  QUESTOES_REAIS_PF_2018_I25_I28,
   QUESTOES_REAIS_PF_2021,
   QUESTOES_REAIS_PCMA_DELEGADO_2026,
   QUESTOES_REAIS_PCMA_DELEGADO_2026_Q35_Q40,
@@ -3262,6 +3263,12 @@ const CADERNOS_COMPLETOS_RAW: CadernoCompletoRaw[] = [
       blocoId: 'bloco-real-prf2021-penal-processual',
     })),
   },  {
+    id: 'caderno-real-pf2018-i25-i28', concursoId: 'pf-agente', titulo: 'Simulado Real PF 2018 Agente — itens oficiais 25 a 28', subtitulo: 'Recorte oficial Certo/Errado Cebraspe de organização administrativa, descentralização, autotutela e controle judicial. Não é a prova completa.', banca: 'CEBRASPE / CESPE', anoReferencia: 2018, formato: 'CERTO_ERRADO', duracaoMinutos: 8, fatorPenalidade: 1, notaCortePercentual: 50,
+    textosBase: [{ id: 'txt-real-pf2018-i25-i28', titulo: 'Recorte oficial PF 2018 — itens 25–28', referencia: 'Caderno oficial Cebraspe PF 2018 Agente — itens 25 a 28', categoria: 'LEGISLACAO_ESPECIAL', paragrafos: ['Organização da administração pública, critério formal, desconcentração/descentralização, autotutela e controle judicial de atos discricionários.'] }],
+    blocos: [{ id: 'bloco-real-pf2018-i25-i28', nome: 'Itens 25–28 — Organização e Controle Administrativo', descricao: 'Critério formal, descentralização, autotutela e controle judicial.', notaMinimaBloco: 2, questoesIds: ['real-pf2018-q25','real-pf2018-q26','real-pf2018-q27','real-pf2018-q28'] }],
+    questoes: QUESTOES_REAIS_PF_2018_I25_I28.map((q) => ({ ...q, textoBaseId: 'txt-real-pf2018-i25-i28', blocoId: 'bloco-real-pf2018-i25-i28' })),
+  },
+  {
     id: 'caderno-real-pf2018-i84-i90', concursoId: 'pf-agente', titulo: 'Simulado Real PF 2018 Agente — itens oficiais 84 a 90', subtitulo: 'Recorte oficial Certo/Errado Cebraspe de mineração de dados, big data, aprendizado de máquina e redes de computadores. Não é a prova completa.', banca: 'CEBRASPE / CESPE', anoReferencia: 2018, formato: 'CERTO_ERRADO', duracaoMinutos: 14, fatorPenalidade: 1, notaCortePercentual: 50,
     textosBase: [{ id: 'txt-real-pf2018-i84-i90', titulo: 'Recorte oficial PF 2018 — itens 84–90', referencia: 'Caderno oficial Cebraspe PF 2018 Agente — itens 84 a 90', categoria: 'LEGISLACAO_ESPECIAL', paragrafos: ['Mineração de dados, big data, aprendizado de máquina, comutação de pacotes, canais de difusão, LAN/MAN/WAN e camada de transporte.'] }],
     blocos: [{ id: 'bloco-real-pf2018-i84-i90', nome: 'Itens 84–90 — Dados e Redes', descricao: 'Aprendizado de máquina, big data, mineração e fundamentos de redes.', notaMinimaBloco: 4, questoesIds: ['real-pf2018-q84','real-pf2018-q85','real-pf2018-q86','real-pf2018-q87','real-pf2018-q88','real-pf2018-q89','real-pf2018-q90'] }],
