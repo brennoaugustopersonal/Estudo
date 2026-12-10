@@ -76,6 +76,7 @@ import {
   QUESTOES_REAIS_AGPEN_MA_2013_Q21_Q30,
   QUESTOES_REAIS_AGPEN_MA_2013_Q31_Q40,
   QUESTOES_REAIS_AGPEN_MA_2013_Q42_Q50,
+  QUESTOES_REAIS_AGPEN_MA_2013_Q51_Q60,
   QUESTOES_REAIS_PMMA_2026_I1_I21,
   QUESTOES_REAIS_PMMA_2026_I36_I44,
   QUESTOES_REAIS_PMMA_2026_I45_I50,
@@ -110,7 +111,7 @@ import {
 import { CADERNOS_COMPLETOS_DATA } from '../data/cadernosLongosData';
 
 test('questões reais oficiais possuem procedência, gabarito e comentário por alternativa', () => {
-  assert.equal(QUESTOES_REAIS_OFICIAIS.length, 1079);
+  assert.equal(QUESTOES_REAIS_OFICIAIS.length, 1089);
   assert.ok(QUESTOES_REAIS_OFICIAIS.every((q) => q.tipo === 'REAL'));
   assert.ok(QUESTOES_REAIS_OFICIAIS.every((q) => q.fonteOficialUrl.startsWith('https://')));
   assert.ok(QUESTOES_REAIS_OFICIAIS.every((q) => q.explicacao.length > 40));
@@ -119,7 +120,7 @@ test('questões reais oficiais possuem procedência, gabarito e comentário por 
   assert.ok(QUESTOES_REAIS_OFICIAIS.every((q) => idsBanco.has(q.id)), 'todas as questões reais devem entrar no banco geral');
   assert.equal(
     QUESTOES_DATA.filter((q) => q.tipo === 'REAL').length,
-    1079,
+    1089,
     'somente questões com caderno e gabarito oficial verificados podem permanecer como REAL'
   );
 
@@ -555,6 +556,8 @@ assert.deepEqual(QUESTOES_REAIS_AGPEN_MA_2013_Q31_Q40.map((q) => q.numeroOrigina
 assert.deepEqual(QUESTOES_REAIS_AGPEN_MA_2013_Q31_Q40.map((q) => q.gabaritoOficial), ['D','B','E','A','A','E','C','D','B','E']);
 assert.deepEqual(QUESTOES_REAIS_AGPEN_MA_2013_Q42_Q50.map((q) => q.numeroOriginal), Array.from({ length: 9 }, (_, i) => 42 + i));
 assert.deepEqual(QUESTOES_REAIS_AGPEN_MA_2013_Q42_Q50.map((q) => q.gabaritoOficial), ['E','D','C','B','D','A','B','E','A']);
+assert.deepEqual(QUESTOES_REAIS_AGPEN_MA_2013_Q51_Q60.map((q) => q.numeroOriginal), Array.from({ length: 10 }, (_, i) => 51 + i));
+assert.deepEqual(QUESTOES_REAIS_AGPEN_MA_2013_Q51_Q60.map((q) => q.gabaritoOficial), ['E','C','A','B','D','E','D','B','E','C']);
 assert.deepEqual(QUESTOES_REAIS_PCMA_DELEGADO_2018_Q21_Q30.map((q) => q.numeroOriginal), Array.from({ length: 10 }, (_, i) => 21 + i));
   assert.deepEqual(QUESTOES_REAIS_PCMA_DELEGADO_2018_Q21_Q30.map((q) => q.gabaritoOficial), ['C', 'D', 'A', 'E', 'A', 'B', 'B', 'C', 'A', 'E']);
   assert.deepEqual(QUESTOES_REAIS_PCMA_DELEGADO_2018_Q31_Q40.map((q) => q.numeroOriginal), Array.from({ length: 10 }, (_, i) => 31 + i));
