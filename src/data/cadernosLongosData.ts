@@ -31,6 +31,7 @@ import {
   QUESTOES_REAIS_PRF_2021_I51_I55,
   QUESTOES_REAIS_PRF_2021_I46_I50,
   QUESTOES_REAIS_PRF_2021_I31_I38,
+  QUESTOES_REAIS_PRF_2021_I27_I30,
   QUESTOES_REAIS_PRF_2021_I61_I65,
   QUESTOES_REAIS_PRF_2021_I66_I70,
   QUESTOES_REAIS_PF_2018,
@@ -3086,6 +3087,12 @@ const CADERNOS_COMPLETOS_RAW: CadernoCompletoRaw[] = [
     textosBase: [{ id: 'txt-real-prf2021-i61-i65', titulo: 'Recorte oficial PRF 2021 — itens 61–65', referencia: 'Caderno oficial Cebraspe PRF 2021 — itens 61 a 65', categoria: 'LEGISLACAO_ESPECIAL', paragrafos: ['Videomonitoramento, CRLV-e, campanha educativa de 2021, medidores de velocidade e segunda placa traseira.'] }],
     blocos: [{ id: 'bloco-real-prf2021-i61-i65', nome: 'Itens 61–65 — Fiscalização e Identificação', descricao: 'Fiscalização eletrônica, documentos veiculares, campanhas e identificação.', notaMinimaBloco: 3, questoesIds: ['real-prf2021-i61','real-prf2021-i62','real-prf2021-i63','real-prf2021-i64','real-prf2021-i65'] }],
     questoes: QUESTOES_REAIS_PRF_2021_I61_I65.map((q) => ({ ...q, textoBaseId: 'txt-real-prf2021-i61-i65', blocoId: 'bloco-real-prf2021-i61-i65' })),
+  },
+  {
+    id: 'caderno-real-prf2021-i27-i30', concursoId: 'transito-nacional', titulo: 'Simulado Real PRF 2021 — itens oficiais 27 a 30', subtitulo: 'Recorte oficial Certo/Errado Cebraspe de modelagem matemática do espalhamento de uma notícia. Não é a prova completa.', banca: 'CEBRASPE / CESPE', anoReferencia: 2021, formato: 'CERTO_ERRADO', duracaoMinutos: 8, fatorPenalidade: 1, notaCortePercentual: 50,
+    textosBase: [{ id: 'txt-real-prf2021-i27-i30', titulo: 'Modelagem do espalhamento de uma notícia', referencia: 'Caderno oficial Cebraspe PRF 2021 — situação dos itens 27 a 30', categoria: 'LEGISLACAO_ESPECIAL', paragrafos: ['O espalhamento de uma notícia, em percentual por unidade de tempo, é diretamente proporcional ao produto entre o percentual da população que já conhece a notícia e o percentual que ainda não a conhece. Para a notícia considerada, k = 1.'] }],
+    blocos: [{ id: 'bloco-real-prf2021-i27-i30', nome: 'Itens 27–30 — Modelagem Matemática', descricao: 'Produto de percentuais, equação quadrática, máximo e monotonicidade.', notaMinimaBloco: 2, questoesIds: ['real-prf2021-i27','real-prf2021-i28','real-prf2021-i29','real-prf2021-i30'] }],
+    questoes: QUESTOES_REAIS_PRF_2021_I27_I30.map((q) => ({ ...q, textoBaseId: 'txt-real-prf2021-i27-i30', blocoId: 'bloco-real-prf2021-i27-i30' })),
   },
   {
     id: 'caderno-real-prf2021-i31-i38', concursoId: 'transito-nacional', titulo: 'Simulado Real PRF 2021 — itens oficiais válidos 31 a 38', subtitulo: 'Recorte oficial Certo/Errado Cebraspe de sequências numéricas, Internet, Windows, IoT, big data, segurança e nuvem. Não é a prova completa.', banca: 'CEBRASPE / CESPE', anoReferencia: 2021, formato: 'CERTO_ERRADO', duracaoMinutos: 16, fatorPenalidade: 1, notaCortePercentual: 50,

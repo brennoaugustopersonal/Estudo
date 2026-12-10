@@ -7039,6 +7039,78 @@ export const QUESTOES_REAIS_PRF_2021_I31_I38: Questao[] = [
 
 ];
 
+export const QUESTOES_REAIS_PRF_2021_I27_I30: Questao[] = [
+  itemPrf2021({
+    numero: 27,
+    textoBase: 'Foi modelado que o espalhamento de uma notícia em uma população — entendido como o percentual de indivíduos dessa população que recebe essa notícia por unidade de tempo — é diretamente proporcional ao percentual de indivíduos da população que já conhecem a notícia multiplicado pelo percentual de indivíduos dessa população que ainda não a conhecem até aquele instante. A constante k de proporcionalidade depende, entre outros fatores, do impacto da notícia na vida dos envolvidos e de propriedades dos meios de comunicação disponíveis. Tendo como base essas informações e considerando que, para certa notícia, k = 1, julgue os itens seguintes.',
+    disciplina: 'raciocinio-logico',
+    topicoId: 'modelagem-espalhamento-30',
+    topicoNome: 'Modelagem proporcional do espalhamento.',
+    enunciado: 'Se, em determinado instante, 30% da população já conhece a notícia, então, nesse instante, o seu espalhamento estaria em patamar superior a 20% por unidade de tempo.',
+    gabarito: 'C',
+    explicacao: 'Certo. Com k = 1, o espalhamento é 0,30 × 0,70 = 0,21, ou 21% por unidade de tempo, superior a 20%.',
+    certo: 'Correta. Com k = 1, o espalhamento é 0,30 × 0,70 = 0,21, ou 21% por unidade de tempo, superior a 20%.',
+    errado: 'Incorreta como resposta ao item. Multiplicar percentuais sem converter corretamente para taxa percentual.',
+    conceito: 'Modelagem proporcional do espalhamento.',
+    padrao: 'Certo/Errado de modelagem matemática e função quadrática.',
+    erro: 'Multiplicar percentuais sem converter corretamente para taxa percentual.',
+    armadilha: 'A banca explora soluções duplas, ponto de máximo e falsa monotonicidade.',
+    estrategia: 'Modele x(1−x), calcule as soluções e verifique se a conclusão é necessária em todos os casos.',
+  }),
+  itemPrf2021({
+    numero: 28,
+    textoBase: 'Foi modelado que o espalhamento de uma notícia em uma população — entendido como o percentual de indivíduos dessa população que recebe essa notícia por unidade de tempo — é diretamente proporcional ao percentual de indivíduos da população que já conhecem a notícia multiplicado pelo percentual de indivíduos dessa população que ainda não a conhecem até aquele instante. A constante k de proporcionalidade depende, entre outros fatores, do impacto da notícia na vida dos envolvidos e de propriedades dos meios de comunicação disponíveis. Tendo como base essas informações e considerando que, para certa notícia, k = 1, julgue os itens seguintes.',
+    disciplina: 'raciocinio-logico',
+    topicoId: 'modelagem-espalhamento-16',
+    topicoNome: 'Equação quadrática na modelagem.',
+    enunciado: 'Se, em determinado instante, o espalhamento de uma notícia é igual a 16% por unidade de tempo, então, nesse instante, mais de 75% da população ainda desconhece a notícia.',
+    gabarito: 'E',
+    explicacao: 'Errado. Se x(1−x)=0,16, há duas soluções possíveis, x=0,20 ou x=0,80; no segundo caso apenas 20% desconhecem a notícia, logo a conclusão não é necessária.',
+    certo: 'Incorreta como resposta ao item. Escolher apenas uma solução da equação e ignorar a outra.',
+    errado: 'Correta. Se x(1−x)=0,16, há duas soluções possíveis, x=0,20 ou x=0,80; no segundo caso apenas 20% desconhecem a notícia, logo a conclusão não é necessária.',
+    conceito: 'Equação quadrática na modelagem.',
+    padrao: 'Certo/Errado de modelagem matemática e função quadrática.',
+    erro: 'Escolher apenas uma solução da equação e ignorar a outra.',
+    armadilha: 'A banca explora soluções duplas, ponto de máximo e falsa monotonicidade.',
+    estrategia: 'Modele x(1−x), calcule as soluções e verifique se a conclusão é necessária em todos os casos.',
+  }),
+  itemPrf2021({
+    numero: 29,
+    textoBase: 'Foi modelado que o espalhamento de uma notícia em uma população — entendido como o percentual de indivíduos dessa população que recebe essa notícia por unidade de tempo — é diretamente proporcional ao percentual de indivíduos da população que já conhecem a notícia multiplicado pelo percentual de indivíduos dessa população que ainda não a conhecem até aquele instante. A constante k de proporcionalidade depende, entre outros fatores, do impacto da notícia na vida dos envolvidos e de propriedades dos meios de comunicação disponíveis. Tendo como base essas informações e considerando que, para certa notícia, k = 1, julgue os itens seguintes.',
+    disciplina: 'raciocinio-logico',
+    topicoId: 'modelagem-limite-maximo',
+    topicoNome: 'Máximo de função quadrática.',
+    enunciado: 'De acordo com a modelagem realizada, é possível que, em determinado instante, o espalhamento da notícia seja superior a 50% por unidade de tempo.',
+    gabarito: 'E',
+    explicacao: 'Errado. O produto x(1−x) tem valor máximo 0,25 quando x=0,50; portanto o espalhamento não pode superar 25%, muito menos 50%.',
+    certo: 'Incorreta como resposta ao item. Não perceber o máximo da parábola x(1−x).',
+    errado: 'Correta. O produto x(1−x) tem valor máximo 0,25 quando x=0,50; portanto o espalhamento não pode superar 25%, muito menos 50%.',
+    conceito: 'Máximo de função quadrática.',
+    padrao: 'Certo/Errado de modelagem matemática e função quadrática.',
+    erro: 'Não perceber o máximo da parábola x(1−x).',
+    armadilha: 'A banca explora soluções duplas, ponto de máximo e falsa monotonicidade.',
+    estrategia: 'Modele x(1−x), calcule as soluções e verifique se a conclusão é necessária em todos os casos.',
+  }),
+  itemPrf2021({
+    numero: 30,
+    textoBase: 'Foi modelado que o espalhamento de uma notícia em uma população — entendido como o percentual de indivíduos dessa população que recebe essa notícia por unidade de tempo — é diretamente proporcional ao percentual de indivíduos da população que já conhecem a notícia multiplicado pelo percentual de indivíduos dessa população que ainda não a conhecem até aquele instante. A constante k de proporcionalidade depende, entre outros fatores, do impacto da notícia na vida dos envolvidos e de propriedades dos meios de comunicação disponíveis. Tendo como base essas informações e considerando que, para certa notícia, k = 1, julgue os itens seguintes.',
+    disciplina: 'raciocinio-logico',
+    topicoId: 'modelagem-monotonicidade',
+    topicoNome: 'Comportamento não monotônico da função.',
+    enunciado: 'O espalhamento de uma notícia será tanto maior quanto maior for o número de pessoas que dela tiverem tomado conhecimento.',
+    gabarito: 'E',
+    explicacao: 'Errado. O espalhamento x(1−x) cresce até 50% de conhecimento e depois diminui; não aumenta indefinidamente com o número de pessoas informadas.',
+    certo: 'Incorreta como resposta ao item. Assumir crescimento linear em uma relação quadrática com máximo.',
+    errado: 'Correta. O espalhamento x(1−x) cresce até 50% de conhecimento e depois diminui; não aumenta indefinidamente com o número de pessoas informadas.',
+    conceito: 'Comportamento não monotônico da função.',
+    padrao: 'Certo/Errado de modelagem matemática e função quadrática.',
+    erro: 'Assumir crescimento linear em uma relação quadrática com máximo.',
+    armadilha: 'A banca explora soluções duplas, ponto de máximo e falsa monotonicidade.',
+    estrategia: 'Modele x(1−x), calcule as soluções e verifique se a conclusão é necessária em todos os casos.',
+  }),
+
+];
+
 
 const PF2018_CMD_ARMA = 'Depois de adquirir um revólver calibre 38, que sabia ser produto de crime, José passou a portá-lo municiado, sem autorização e em desacordo com determinação legal. O comportamento suspeito de José levou-o a ser abordado em operação policial de rotina. Sem a autorização de porte de arma de fogo, José foi conduzido à delegacia, onde foi instaurado inquérito policial. Tendo como referência essa situação hipotética, julgue os itens seguintes.';
 const PF2018_CMD_LEGISLACAO = 'Em cada um dos itens que se seguem, é apresentada uma situação hipotética, seguida de uma assertiva a ser julgada com base em disposições das Leis n.os 9.605/1998, 11.343/2006 e 13.445/2017.';
@@ -10876,6 +10948,7 @@ export const QUESTOES_REAIS_OFICIAIS: Questao[] = [
   ...QUESTOES_REAIS_PRF_2021_I51_I55,
   ...QUESTOES_REAIS_PRF_2021_I46_I50,
   ...QUESTOES_REAIS_PRF_2021_I31_I38,
+  ...QUESTOES_REAIS_PRF_2021_I27_I30,
   ...QUESTOES_REAIS_PRF_2021_I61_I65,
   ...QUESTOES_REAIS_PRF_2021_I66_I70,
 ];
