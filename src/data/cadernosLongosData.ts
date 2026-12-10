@@ -44,6 +44,7 @@ import {
   QUESTOES_REAIS_PF_2018_I84_I90,
   QUESTOES_REAIS_PF_2018_I25_I28,
   QUESTOES_REAIS_PF_2018_I1_I8,
+  QUESTOES_REAIS_PF_2018_I9_I11,
   QUESTOES_REAIS_PF_2021,
   QUESTOES_REAIS_PCMA_DELEGADO_2026,
   QUESTOES_REAIS_PCMA_DELEGADO_2026_Q35_Q40,
@@ -3305,6 +3306,12 @@ const CADERNOS_COMPLETOS_RAW: CadernoCompletoRaw[] = [
       blocoId: 'bloco-real-prf2021-penal-processual',
     })),
   },  {
+    id: 'caderno-real-pf2018-i9-i11', concursoId: 'pf-agente', titulo: 'Simulado Real PF 2018 Agente — itens oficiais 9 a 11', subtitulo: 'Recorte oficial Certo/Errado Cebraspe de redação oficial conforme o MRPR. Não é a prova completa.', banca: 'CEBRASPE / CESPE', anoReferencia: 2018, formato: 'CERTO_ERRADO', duracaoMinutos: 6, fatorPenalidade: 1, notaCortePercentual: 50,
+    textosBase: [{ id: 'txt-real-pf2018-i9-i11', titulo: 'Clareza e concisão no MRPR', referencia: 'Caderno oficial Cebraspe PF Agente 2018 — fragmento do Manual de Redação da Presidência da República', categoria: 'PORTUGUES', paragrafos: ['Não se concebe que um ato normativo de qualquer natureza seja redigido de forma obscura, que dificulte ou impossibilite sua compreensão. A transparência do sentido dos atos normativos, bem como sua inteligibilidade, são requisitos do próprio Estado de direito: é inaceitável que um texto legal não seja entendido pelos cidadãos. A publicidade implica, pois, necessariamente, clareza e concisão.'] }],
+    blocos: [{ id: 'bloco-real-pf2018-i9-i11', nome: 'Itens 9–11 — Redação Oficial', descricao: 'Interpretação de texto legal, linguagem administrativa e concisão.', notaMinimaBloco: 1, questoesIds: ['real-pf2018-i9','real-pf2018-i10','real-pf2018-i11'] }],
+    questoes: QUESTOES_REAIS_PF_2018_I9_I11.map((q) => ({ ...q, textoBaseId: 'txt-real-pf2018-i9-i11', blocoId: 'bloco-real-pf2018-i9-i11' })),
+  },
+  {
     id: 'caderno-real-pf2018-i1-i8', concursoId: 'pf-agente', titulo: 'Simulado Real PF 2018 Agente — itens oficiais 1 a 8', subtitulo: 'Recorte oficial Certo/Errado Cebraspe de interpretação e linguagem do texto sobre o software Nudetective. Não é a prova completa.', banca: 'CEBRASPE / CESPE', anoReferencia: 2018, formato: 'CERTO_ERRADO', duracaoMinutos: 16, fatorPenalidade: 1, notaCortePercentual: 50,
     textosBase: [{ id: 'txt-real-pf2018-i1-i8', titulo: 'Nudetective e investigação de pornografia infantil', referencia: 'Caderno oficial Cebraspe PF Agente 2018 — texto inicial', categoria: 'PORTUGUES', paragrafos: ['Imagine uma operação de busca na selva. Sem mapas, binóculos ou apoio logístico; somente com um facão. Assim eram feitas as operações de combate à pornografia infantil pela Polícia Federal até o dia em que peritos criminais federais desenvolveram, no estado de Mato Grosso do Sul, o Nudetective.', 'O programa executa em minutos uma busca que poderia levar meses, encontrando conteúdo pornográfico de pedofilia em computadores, pendrives, smartphones e demais mídias de armazenamento. Logo nos primeiros testes, a detecção de imagens apresentou mais de 90% de acerto; em um HD já periciado, o programa alcançou 95% de acerto em 12 minutos.', 'A licença do software é gratuita e disponibilizada apenas para forças da lei e pesquisas acadêmicas. Desde o lançamento, o Nudetective já foi compartilhado com Argentina, Paraguai, Suécia, Áustria, Noruega, Nova Zelândia e Portugal.'] }],
     blocos: [{ id: 'bloco-real-pf2018-i1-i8', nome: 'Itens 1–8 — Interpretação e Linguagem', descricao: 'Inferências sobre o Nudetective, pontuação, sentido de “logo” e crase.', notaMinimaBloco: 3, questoesIds: ['real-pf2018-i1','real-pf2018-i2','real-pf2018-i3','real-pf2018-i4','real-pf2018-i5','real-pf2018-i6','real-pf2018-i7','real-pf2018-i8'] }],

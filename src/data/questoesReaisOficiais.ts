@@ -7655,6 +7655,61 @@ export const QUESTOES_REAIS_PF_2018_I1_I8: Questao[] = [
 
 ];
 
+export const QUESTOES_REAIS_PF_2018_I9_I11: Questao[] = [
+  itemPf2018({
+    numero: 9,
+    textoBase: 'Não se concebe que um ato normativo de qualquer natureza seja redigido de forma obscura, que dificulte ou impossibilite sua compreensão. A transparência do sentido dos atos normativos, bem como sua inteligibilidade, são requisitos do próprio Estado de direito: é inaceitável que um texto legal não seja entendido pelos cidadãos. A publicidade implica, pois, necessariamente, clareza e concisão. Brasil. Presidência da República. Manual de Redação da Presidência da República. 2. ed. Brasília, 2002. Considerando o fragmento de texto apresentado, julgue os seguintes itens, de acordo com o disposto no Manual de Redação da Presidência da República (MRPR).',
+    disciplina: 'portugues',
+    topicoId: 'interpretacao-texto-legal-cidadao',
+    topicoNome: 'Clareza e inteligibilidade dos atos normativos.',
+    enunciado: 'A redação dos atos normativos deve permitir que cada cidadão, a partir de suas condições próprias de leitura, atribua ao texto legal sua própria interpretação.',
+    gabarito: 'E',
+    explicacao: 'Errado. O manual exige clareza e inteligibilidade para que o texto legal seja compreendido, não para autorizar interpretações subjetivas divergentes conforme as condições particulares de cada leitor.',
+    certo: 'Incorreta como resposta ao item. Confundir compreensão do texto com liberdade interpretativa subjetiva.',
+    errado: 'Correta. O manual exige clareza e inteligibilidade para que o texto legal seja compreendido, não para autorizar interpretações subjetivas divergentes conforme as condições particulares de cada leitor.',
+    conceito: 'Clareza e inteligibilidade dos atos normativos.',
+    padrao: 'Certo/Errado de redação oficial conforme o MRPR.',
+    erro: 'Confundir compreensão do texto com liberdade interpretativa subjetiva.',
+    armadilha: 'A banca aproxima conceitos correlatos de clareza, interpretação e economia linguística para induzir extrapolação.',
+    estrategia: 'Volte ao fragmento do manual e compare a afirmativa com a finalidade comunicativa da redação oficial.',
+  }),
+  itemPf2018({
+    numero: 10,
+    textoBase: 'Não se concebe que um ato normativo de qualquer natureza seja redigido de forma obscura, que dificulte ou impossibilite sua compreensão. A transparência do sentido dos atos normativos, bem como sua inteligibilidade, são requisitos do próprio Estado de direito: é inaceitável que um texto legal não seja entendido pelos cidadãos. A publicidade implica, pois, necessariamente, clareza e concisão. Brasil. Presidência da República. Manual de Redação da Presidência da República. 2. ed. Brasília, 2002. Considerando o fragmento de texto apresentado, julgue os seguintes itens, de acordo com o disposto no Manual de Redação da Presidência da República (MRPR).',
+    disciplina: 'portugues',
+    topicoId: 'padrao-linguagem-administrativa-mrpr',
+    topicoNome: 'Linguagem administrativa no MRPR.',
+    enunciado: 'Embora estabeleça parâmetros para o uso da língua em redações oficiais, o MRPR rejeita a adoção de um padrão de escrita baseado em uma linguagem administrativa específica, alheia à evolução natural da língua.',
+    gabarito: 'C',
+    explicacao: 'Certo. O manual orienta o uso correto e claro da língua em expedientes oficiais sem criar uma língua administrativa artificial dissociada da evolução natural do idioma.',
+    certo: 'Correta. O manual orienta o uso correto e claro da língua em expedientes oficiais sem criar uma língua administrativa artificial dissociada da evolução natural do idioma.',
+    errado: 'Incorreta como resposta ao item. Imaginar que redação oficial exige jargão administrativo separado da língua comum.',
+    conceito: 'Linguagem administrativa no MRPR.',
+    padrao: 'Certo/Errado de redação oficial conforme o MRPR.',
+    erro: 'Imaginar que redação oficial exige jargão administrativo separado da língua comum.',
+    armadilha: 'A banca aproxima conceitos correlatos de clareza, interpretação e economia linguística para induzir extrapolação.',
+    estrategia: 'Volte ao fragmento do manual e compare a afirmativa com a finalidade comunicativa da redação oficial.',
+  }),
+  itemPf2018({
+    numero: 11,
+    textoBase: 'Não se concebe que um ato normativo de qualquer natureza seja redigido de forma obscura, que dificulte ou impossibilite sua compreensão. A transparência do sentido dos atos normativos, bem como sua inteligibilidade, são requisitos do próprio Estado de direito: é inaceitável que um texto legal não seja entendido pelos cidadãos. A publicidade implica, pois, necessariamente, clareza e concisão. Brasil. Presidência da República. Manual de Redação da Presidência da República. 2. ed. Brasília, 2002. Considerando o fragmento de texto apresentado, julgue os seguintes itens, de acordo com o disposto no Manual de Redação da Presidência da República (MRPR).',
+    disciplina: 'portugues',
+    topicoId: 'conciso-economia-linguistica',
+    topicoNome: 'Concisão e economia linguística.',
+    enunciado: 'A concisão é uma qualidade da redação oficial que atende ao princípio da economia linguística, segundo o qual se deve reduzir ao mínimo de palavras possível o conteúdo a ser comunicado, evitando-se redundâncias ou trechos inúteis.',
+    gabarito: 'C',
+    explicacao: 'Certo. A concisão consiste em transmitir o máximo de informação com o mínimo de palavras, eliminando redundâncias, preciosismos e passagens inúteis, sem sacrificar clareza e precisão.',
+    certo: 'Correta. A concisão consiste em transmitir o máximo de informação com o mínimo de palavras, eliminando redundâncias, preciosismos e passagens inúteis, sem sacrificar clareza e precisão.',
+    errado: 'Incorreta como resposta ao item. Confundir concisão com corte excessivo que prejudique o sentido.',
+    conceito: 'Concisão e economia linguística.',
+    padrao: 'Certo/Errado de redação oficial conforme o MRPR.',
+    erro: 'Confundir concisão com corte excessivo que prejudique o sentido.',
+    armadilha: 'A banca aproxima conceitos correlatos de clareza, interpretação e economia linguística para induzir extrapolação.',
+    estrategia: 'Volte ao fragmento do manual e compare a afirmativa com a finalidade comunicativa da redação oficial.',
+  }),
+
+];
+
 
 const PF2018_CMD_ARMA = 'Depois de adquirir um revólver calibre 38, que sabia ser produto de crime, José passou a portá-lo municiado, sem autorização e em desacordo com determinação legal. O comportamento suspeito de José levou-o a ser abordado em operação policial de rotina. Sem a autorização de porte de arma de fogo, José foi conduzido à delegacia, onde foi instaurado inquérito policial. Tendo como referência essa situação hipotética, julgue os itens seguintes.';
 const PF2018_CMD_LEGISLACAO = 'Em cada um dos itens que se seguem, é apresentada uma situação hipotética, seguida de uma assertiva a ser julgada com base em disposições das Leis n.os 9.605/1998, 11.343/2006 e 13.445/2017.';
@@ -11484,6 +11539,7 @@ export const QUESTOES_REAIS_OFICIAIS: Questao[] = [
   ...QUESTOES_REAIS_PF_2018_I84_I90,
   ...QUESTOES_REAIS_PF_2018_I25_I28,
   ...QUESTOES_REAIS_PF_2018_I1_I8,
+  ...QUESTOES_REAIS_PF_2018_I9_I11,
   ...QUESTOES_REAIS_PF_2021,
   ...QUESTOES_REAIS_PRF_2021,
   ...QUESTOES_REAIS_PRF_2021_I109_I120,
