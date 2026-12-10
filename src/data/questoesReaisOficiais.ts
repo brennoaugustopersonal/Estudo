@@ -6659,6 +6659,61 @@ export const QUESTOES_REAIS_PRF_2021_I61_I65: Questao[] = [
 
 ];
 
+export const QUESTOES_REAIS_PRF_2021_I66_I70: Questao[] = [
+  itemPrf2021({
+    numero: 66,
+    textoBase: PRF2021_CMD_TRANSITO_FINAL,
+    disciplina: 'legislacao-especial',
+    topicoId: 'infracao-concomitante-conceito',
+    topicoNome: 'Conceito de infração concomitante.',
+    enunciado: 'Infração de trânsito concomitante é aquela em que o cometimento de uma infração tem como pressuposto o cometimento de outra.',
+    gabarito: 'E',
+    explicacao: 'Errado. A definição apresentada não corresponde ao conceito técnico de infração concomitante; a relação descrita como pressuposto não é a caracterização regulamentar correta.',
+    certo: 'Incorreta como resposta ao item. Confundir concomitância com relação de pressuposto ou dependência causal.',
+    errado: 'Correta. A definição apresentada não corresponde ao conceito técnico de infração concomitante; a relação descrita como pressuposto não é a caracterização regulamentar correta.',
+    conceito: 'Conceito de infração concomitante.',
+    padrao: 'Certo/Errado de regulamentação de trânsito.',
+    erro: 'Confundir concomitância com relação de pressuposto ou dependência causal.',
+    armadilha: 'O item mistura regra real com uma consequência ou extensão indevida.',
+    estrategia: 'Verifique a regra regulamentar exata e não generalize a exceção.',
+  }),
+  itemPrf2021({
+    numero: 68,
+    textoBase: PRF2021_CMD_TRANSITO_FINAL,
+    disciplina: 'legislacao-especial',
+    topicoId: 'transporte-passageiro-veiculo-carga',
+    topicoNome: 'Transporte precário em veículo de carga ou misto.',
+    enunciado: 'A circulação de veículos em via pode ocorrer a título precário, sendo vedado o transporte de passageiro que esteja em pé no veículo ou que tenha menos de dezoito anos de idade no caso de transporte de passageiros em veículos de carga ou misto.',
+    gabarito: 'E',
+    explicacao: 'Errado. A regra etária e as condições de transporte foram descritas incorretamente; não existe a vedação genérica a menores de dezoito anos nos termos afirmados.',
+    certo: 'Incorreta como resposta ao item. Transformar restrições pontuais em proibição ampla por idade.',
+    errado: 'Correta. A regra etária e as condições de transporte foram descritas incorretamente; não existe a vedação genérica a menores de dezoito anos nos termos afirmados.',
+    conceito: 'Transporte precário em veículo de carga ou misto.',
+    padrao: 'Certo/Errado de regulamentação de trânsito.',
+    erro: 'Transformar restrições pontuais em proibição ampla por idade.',
+    armadilha: 'O item mistura regra real com uma consequência ou extensão indevida.',
+    estrategia: 'Verifique a regra regulamentar exata e não generalize a exceção.',
+  }),
+  itemPrf2021({
+    numero: 70,
+    textoBase: PRF2021_CMD_TRANSITO_FINAL,
+    disciplina: 'legislacao-especial',
+    topicoId: 'trincas-parabrisa-limite',
+    topicoNome: 'Condições do para-brisa e segurança veicular.',
+    enunciado: 'É permitido que veículos de passageiros, ônibus, micro-ônibus e caminhões transitem em rodovia com trincas em seus para-brisas, desde que elas estejam dentro do limite previsto em norma específica e não haja fratura de configuração circular.',
+    gabarito: 'E',
+    explicacao: 'Errado. A permissão ampla descrita não corresponde aos requisitos técnicos de segurança e visibilidade do para-brisa; a ausência de fratura circular não autoriza a circulação nos termos do item.',
+    certo: 'Incorreta como resposta ao item. Tratar trinca dentro de dimensão normativa como sempre permitida.',
+    errado: 'Correta. A permissão ampla descrita não corresponde aos requisitos técnicos de segurança e visibilidade do para-brisa; a ausência de fratura circular não autoriza a circulação nos termos do item.',
+    conceito: 'Condições do para-brisa e segurança veicular.',
+    padrao: 'Certo/Errado de regulamentação de trânsito.',
+    erro: 'Tratar trinca dentro de dimensão normativa como sempre permitida.',
+    armadilha: 'O item mistura regra real com uma consequência ou extensão indevida.',
+    estrategia: 'Verifique a regra regulamentar exata e não generalize a exceção.',
+  }),
+
+];
+
 
 const PF2018_CMD_ARMA = 'Depois de adquirir um revólver calibre 38, que sabia ser produto de crime, José passou a portá-lo municiado, sem autorização e em desacordo com determinação legal. O comportamento suspeito de José levou-o a ser abordado em operação policial de rotina. Sem a autorização de porte de arma de fogo, José foi conduzido à delegacia, onde foi instaurado inquérito policial. Tendo como referência essa situação hipotética, julgue os itens seguintes.';
 const PF2018_CMD_LEGISLACAO = 'Em cada um dos itens que se seguem, é apresentada uma situação hipotética, seguida de uma assertiva a ser julgada com base em disposições das Leis n.os 9.605/1998, 11.343/2006 e 13.445/2017.';
@@ -9962,4 +10017,5 @@ export const QUESTOES_REAIS_OFICIAIS: Questao[] = [
   ...QUESTOES_REAIS_PRF_2021_I71_I85,
   ...QUESTOES_REAIS_PRF_2021_I56_I60,
   ...QUESTOES_REAIS_PRF_2021_I61_I65,
+  ...QUESTOES_REAIS_PRF_2021_I66_I70,
 ];

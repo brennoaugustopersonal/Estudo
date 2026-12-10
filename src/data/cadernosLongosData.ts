@@ -29,6 +29,7 @@ import {
   QUESTOES_REAIS_PRF_2021_I71_I85,
   QUESTOES_REAIS_PRF_2021_I56_I60,
   QUESTOES_REAIS_PRF_2021_I61_I65,
+  QUESTOES_REAIS_PRF_2021_I66_I70,
   QUESTOES_REAIS_PF_2018,
   QUESTOES_REAIS_PF_2018_I41_I60,
   QUESTOES_REAIS_PF_2021,
@@ -3066,6 +3067,12 @@ const CADERNOS_COMPLETOS_RAW: CadernoCompletoRaw[] = [
       textoBaseId: 'txt-real-prf2021-final',
       blocoId: 'bloco-real-prf2021-final',
     })),
+  },
+  {
+    id: 'caderno-real-prf2021-i66-i70', concursoId: 'transito-nacional', titulo: 'Simulado Real PRF 2021 — itens oficiais válidos 66 a 70', subtitulo: 'Recorte oficial Certo/Errado Cebraspe de infrações concomitantes, transporte precário e para-brisa. Não é a prova completa.', banca: 'CEBRASPE / CESPE', anoReferencia: 2021, formato: 'CERTO_ERRADO', duracaoMinutos: 6, fatorPenalidade: 1, notaCortePercentual: 50,
+    textosBase: [{ id: 'txt-real-prf2021-i66-i70', titulo: 'Recorte oficial PRF 2021 — itens válidos 66–70', referencia: 'Caderno oficial Cebraspe PRF 2021 — itens válidos 66 a 70', categoria: 'LEGISLACAO_ESPECIAL', paragrafos: ['Os itens 67 e 69 foram anulados no gabarito definitivo e não integram este recorte.'] }],
+    blocos: [{ id: 'bloco-real-prf2021-i66-i70', nome: 'Itens válidos 66–70 — Regras de Trânsito', descricao: 'Infração concomitante, transporte em veículo de carga e trincas no para-brisa.', notaMinimaBloco: 2, questoesIds: ['real-prf2021-i66','real-prf2021-i68','real-prf2021-i70'] }],
+    questoes: QUESTOES_REAIS_PRF_2021_I66_I70.map((q) => ({ ...q, textoBaseId: 'txt-real-prf2021-i66-i70', blocoId: 'bloco-real-prf2021-i66-i70' })),
   },
   {
     id: 'caderno-real-prf2021-i61-i65', concursoId: 'transito-nacional', titulo: 'Simulado Real PRF 2021 — itens oficiais 61 a 65', subtitulo: 'Recorte oficial Certo/Errado Cebraspe de fiscalização eletrônica, CRLV-e, campanha educativa, medidores e placas. Não é a prova completa.', banca: 'CEBRASPE / CESPE', anoReferencia: 2021, formato: 'CERTO_ERRADO', duracaoMinutos: 10, fatorPenalidade: 1, notaCortePercentual: 50,
