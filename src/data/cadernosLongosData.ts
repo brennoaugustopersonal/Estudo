@@ -45,6 +45,7 @@ import {
   QUESTOES_REAIS_PF_2018_I25_I28,
   QUESTOES_REAIS_PF_2018_I1_I8,
   QUESTOES_REAIS_PF_2018_I9_I11,
+  QUESTOES_REAIS_PF_2018_I12_I24,
   QUESTOES_REAIS_PF_2021,
   QUESTOES_REAIS_PCMA_DELEGADO_2026,
   QUESTOES_REAIS_PCMA_DELEGADO_2026_Q35_Q40,
@@ -3306,6 +3307,12 @@ const CADERNOS_COMPLETOS_RAW: CadernoCompletoRaw[] = [
       blocoId: 'bloco-real-prf2021-penal-processual',
     })),
   },  {
+    id: 'caderno-real-pf2018-i12-i24', concursoId: 'pf-agente', titulo: 'Simulado Real PF 2018 Agente — itens oficiais 12 a 24', subtitulo: 'Recorte oficial Certo/Errado Cebraspe de interpretação e linguagem do texto “A carta roubada”, de Edgar Allan Poe. Não é a prova completa.', banca: 'CEBRASPE / CESPE', anoReferencia: 2018, formato: 'CERTO_ERRADO', duracaoMinutos: 26, fatorPenalidade: 1, notaCortePercentual: 50,
+    textosBase: [{ id: 'txt-real-pf2018-i12-i24', titulo: 'A carta roubada, de Edgar Allan Poe', referencia: 'Caderno oficial Cebraspe PF Agente 2018 — texto 12A1AAA', categoria: 'PORTUGUES', paragrafos: ['“A polícia parisiense — disse ele — é extremamente hábil à sua maneira. Seus agentes são perseverantes, engenhosos, astutos e perfeitamente versados nos conhecimentos que seus deveres parecem exigir de modo especial.” As medidas do delegado, embora bem executadas, eram inaplicáveis ao caso porque não consideravam corretamente a inteligência do adversário.', 'Dupin explica que os investigadores consideram engenhosas apenas as próprias ideias e procuram objetos pelos meios que eles próprios empregariam. Segundo ele, a fonte remota do fracasso do delegado foi supor que o ministro era idiota por ter renome de poeta.', 'O ministro, afirma Dupin, é poeta e matemático: “Como poeta e matemático, raciocinaria bem; como mero matemático, não raciocinaria de modo algum, e ficaria, assim, à mercê do delegado.”'] }],
+    blocos: [{ id: 'bloco-real-pf2018-i12-i24', nome: 'Itens 12–24 — Interpretação e Linguagem', descricao: 'Tipologia, inferência, reescrita, referência, elipse, crase e pontuação.', notaMinimaBloco: 5, questoesIds: ['real-pf2018-i12','real-pf2018-i13','real-pf2018-i14','real-pf2018-i15','real-pf2018-i16','real-pf2018-i17','real-pf2018-i18','real-pf2018-i19','real-pf2018-i20','real-pf2018-i21','real-pf2018-i22','real-pf2018-i23','real-pf2018-i24'] }],
+    questoes: QUESTOES_REAIS_PF_2018_I12_I24.map((q) => ({ ...q, textoBaseId: 'txt-real-pf2018-i12-i24', blocoId: 'bloco-real-pf2018-i12-i24' })),
+  },
+  {
     id: 'caderno-real-pf2018-i9-i11', concursoId: 'pf-agente', titulo: 'Simulado Real PF 2018 Agente — itens oficiais 9 a 11', subtitulo: 'Recorte oficial Certo/Errado Cebraspe de redação oficial conforme o MRPR. Não é a prova completa.', banca: 'CEBRASPE / CESPE', anoReferencia: 2018, formato: 'CERTO_ERRADO', duracaoMinutos: 6, fatorPenalidade: 1, notaCortePercentual: 50,
     textosBase: [{ id: 'txt-real-pf2018-i9-i11', titulo: 'Clareza e concisão no MRPR', referencia: 'Caderno oficial Cebraspe PF Agente 2018 — fragmento do Manual de Redação da Presidência da República', categoria: 'PORTUGUES', paragrafos: ['Não se concebe que um ato normativo de qualquer natureza seja redigido de forma obscura, que dificulte ou impossibilite sua compreensão. A transparência do sentido dos atos normativos, bem como sua inteligibilidade, são requisitos do próprio Estado de direito: é inaceitável que um texto legal não seja entendido pelos cidadãos. A publicidade implica, pois, necessariamente, clareza e concisão.'] }],
     blocos: [{ id: 'bloco-real-pf2018-i9-i11', nome: 'Itens 9–11 — Redação Oficial', descricao: 'Interpretação de texto legal, linguagem administrativa e concisão.', notaMinimaBloco: 1, questoesIds: ['real-pf2018-i9','real-pf2018-i10','real-pf2018-i11'] }],
