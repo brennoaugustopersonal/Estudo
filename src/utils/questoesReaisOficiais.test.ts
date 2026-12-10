@@ -64,6 +64,7 @@ import {
   QUESTOES_REAIS_PMMA_2026_I1_I21,
   QUESTOES_REAIS_PMMA_2026_I36_I44,
   QUESTOES_REAIS_PMMA_2026_I45_I50,
+  QUESTOES_REAIS_PRF_2018_I51_I60,
   QUESTOES_REAIS_PRF_2018_I41_I50,
   QUESTOES_REAIS_PRF_2018_I1_I20,
   QUESTOES_REAIS_PRF_2018,
@@ -88,7 +89,7 @@ import {
 import { CADERNOS_COMPLETOS_DATA } from '../data/cadernosLongosData';
 
 test('questões reais oficiais possuem procedência, gabarito e comentário por alternativa', () => {
-  assert.equal(QUESTOES_REAIS_OFICIAIS.length, 816);
+  assert.equal(QUESTOES_REAIS_OFICIAIS.length, 826);
   assert.ok(QUESTOES_REAIS_OFICIAIS.every((q) => q.tipo === 'REAL'));
   assert.ok(QUESTOES_REAIS_OFICIAIS.every((q) => q.fonteOficialUrl.startsWith('https://')));
   assert.ok(QUESTOES_REAIS_OFICIAIS.every((q) => q.explicacao.length > 40));
@@ -97,7 +98,7 @@ test('questões reais oficiais possuem procedência, gabarito e comentário por 
   assert.ok(QUESTOES_REAIS_OFICIAIS.every((q) => idsBanco.has(q.id)), 'todas as questões reais devem entrar no banco geral');
   assert.equal(
     QUESTOES_DATA.filter((q) => q.tipo === 'REAL').length,
-    816,
+    826,
     'somente questões com caderno e gabarito oficial verificados podem permanecer como REAL'
   );
 
@@ -503,6 +504,8 @@ test('recortes reais PCMA e PF estão presentes nos cadernos longos com gabarito
   assert.equal(QUESTOES_REAIS_PRF_2018_I1_I20.some((q) => q.numeroOriginal === 3), false, 'Item 3 PRF 2018 está anulado e deve ficar fora');
   assert.deepEqual(QUESTOES_REAIS_PRF_2018_I41_I50.map((q) => q.numeroOriginal), Array.from({ length: 10 }, (_, i) => 41 + i));
   assert.deepEqual(QUESTOES_REAIS_PRF_2018_I41_I50.map((q) => q.gabaritoOficial), ['E', 'E', 'C', 'C', 'C', 'E', 'E', 'C', 'E', 'C']);
+  assert.deepEqual(QUESTOES_REAIS_PRF_2018_I51_I60.map((q) => q.numeroOriginal), Array.from({ length: 10 }, (_, i) => 51 + i));
+  assert.deepEqual(QUESTOES_REAIS_PRF_2018_I51_I60.map((q) => q.gabaritoOficial), ['C', 'C', 'E', 'E', 'E', 'C', 'C', 'E', 'E', 'E']);
 
   assert.equal(pmmaInicial.questoes.length, 21);
   assert.deepEqual(

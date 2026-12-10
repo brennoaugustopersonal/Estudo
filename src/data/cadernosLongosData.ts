@@ -19,6 +19,7 @@ import {
   QUESTOES_REAIS_PCMA_2018_ESP_Q45_Q52,
   QUESTOES_REAIS_PCMA_2018_ESP_Q54_Q60,
   QUESTOES_REAIS_PCMA_2018_ESPECIFICAS,
+  QUESTOES_REAIS_PRF_2018_I51_I60,
   QUESTOES_REAIS_PRF_2018_I41_I50,
   QUESTOES_REAIS_PRF_2018_I1_I20,
   QUESTOES_REAIS_PRF_2018,
@@ -2911,6 +2912,12 @@ const CADERNOS_COMPLETOS_RAW: CadernoCompletoRaw[] = [
       textoBaseId: 'txt-real-depen2020-processo-direitos',
       blocoId: 'bloco-real-depen2020-processo-direitos',
     })),
+  },
+  {
+    id: 'caderno-real-prf2018-i51-i60', concursoId: 'transito-nacional', titulo: 'Simulado Real PRF 2018 — itens oficiais 51 a 60', subtitulo: 'Recorte oficial Certo/Errado Cebraspe de crimes e infrações de trânsito no CTB. Não é a prova completa.', banca: 'CEBRASPE / CESPE', anoReferencia: 2019, formato: 'CERTO_ERRADO', duracaoMinutos: 20, fatorPenalidade: 1, notaCortePercentual: 50,
+    textosBase: [{ id: 'txt-real-prf2018-ctb-crimes', titulo: 'Situações de crimes e infrações de trânsito — itens 51 a 60', referencia: 'Caderno oficial Cebraspe PRF 2018 — comandos dos itens 51 a 60', categoria: 'LEGISLACAO_ESPECIAL', paragrafos: ['Itens 51–53: disputa automobilística não autorizada com lesão corporal grave em transeunte. Itens 54–57: omissão de socorro, direção com direito suspenso, homicídio culposo e circunstâncias de agravamento. Itens 58–59: entrega de veículo a pessoa não habilitada e condução sem habilitação. Item 60: CNH vencida há mais de trinta dias e medidas administrativas.'] }],
+    blocos: [{ id: 'bloco-real-prf2018-ctb-crimes', nome: 'Itens 51–60 — Crimes e infrações de trânsito', descricao: 'Racha, omissão de socorro, homicídio culposo, habilitação e CNH vencida.', notaMinimaBloco: 5, questoesIds: ['real-prf2018-i51','real-prf2018-i52','real-prf2018-i53','real-prf2018-i54','real-prf2018-i55','real-prf2018-i56','real-prf2018-i57','real-prf2018-i58','real-prf2018-i59','real-prf2018-i60'] }],
+    questoes: QUESTOES_REAIS_PRF_2018_I51_I60.map((q) => ({ ...q, textoBaseId: 'txt-real-prf2018-ctb-crimes', blocoId: 'bloco-real-prf2018-ctb-crimes' })),
   },
   {
     id: 'caderno-real-prf2018-i41-i50', concursoId: 'transito-nacional', titulo: 'Simulado Real PRF 2018 — itens oficiais 41 a 50', subtitulo: 'Recorte oficial Certo/Errado Cebraspe de ética, geografia, transporte e história da PRF. Não é a prova completa.', banca: 'CEBRASPE / CESPE', anoReferencia: 2019, formato: 'CERTO_ERRADO', duracaoMinutos: 20, fatorPenalidade: 1, notaCortePercentual: 50,
