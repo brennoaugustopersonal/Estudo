@@ -51,6 +51,7 @@ import {
   QUESTOES_REAIS_PF_2018_I1_I8,
   QUESTOES_REAIS_PF_2018_I9_I11,
   QUESTOES_REAIS_PF_2018_I12_I24,
+  QUESTOES_REAIS_PF_2021_I19_I24,
   QUESTOES_REAIS_PF_2021_I9_I18,
   QUESTOES_REAIS_PF_2021_I1_I8,
   QUESTOES_REAIS_PF_2021,
@@ -3336,6 +3337,12 @@ const CADERNOS_COMPLETOS_RAW: CadernoCompletoRaw[] = [
     textosBase: [{ id: 'txt-real-pf2018-i25-i28', titulo: 'Recorte oficial PF 2018 — itens 25–28', referencia: 'Caderno oficial Cebraspe PF 2018 Agente — itens 25 a 28', categoria: 'LEGISLACAO_ESPECIAL', paragrafos: ['Organização da administração pública, critério formal, desconcentração/descentralização, autotutela e controle judicial de atos discricionários.'] }],
     blocos: [{ id: 'bloco-real-pf2018-i25-i28', nome: 'Itens 25–28 — Organização e Controle Administrativo', descricao: 'Critério formal, descentralização, autotutela e controle judicial.', notaMinimaBloco: 2, questoesIds: ['real-pf2018-q25','real-pf2018-q26','real-pf2018-q27','real-pf2018-q28'] }],
     questoes: QUESTOES_REAIS_PF_2018_I25_I28.map((q) => ({ ...q, textoBaseId: 'txt-real-pf2018-i25-i28', blocoId: 'bloco-real-pf2018-i25-i28' })),
+  },
+  {
+    id: 'caderno-real-pf2021-i19-i24', concursoId: 'pf-agente', titulo: 'Simulado Real PF 2021 Agente — itens oficiais 19 a 24', subtitulo: 'Recorte oficial Certo/Errado Cebraspe de redação oficial conforme Manual de Redação da Presidência da República. Não é a prova completa.', banca: 'CEBRASPE / CESPE', anoReferencia: 2021, formato: 'CERTO_ERRADO', duracaoMinutos: 12, fatorPenalidade: 1, notaCortePercentual: 50,
+    textosBase: [{ id: 'txt-real-pf2021-i19-i24', titulo: 'Manual de Redação da Presidência da República', referencia: 'Caderno oficial Cebraspe PF Agente 2021 — comando dos itens 19 a 24', categoria: 'PORTUGUES', paragrafos: ['Considerando o Manual de Redação da Presidência da República, julgue os itens que se seguem.'] }],
+    blocos: [{ id: 'bloco-real-pf2021-i19-i24', nome: 'Itens 19–24 — Redação Oficial', descricao: 'E-mail oficial, exposição de motivos, endereçamento, datas, vocativos e padrão ofício.', notaMinimaBloco: 3, questoesIds: ['real-pf2021-i19','real-pf2021-i20','real-pf2021-i21','real-pf2021-i22','real-pf2021-i23','real-pf2021-i24'] }],
+    questoes: QUESTOES_REAIS_PF_2021_I19_I24.map((q) => ({ ...q, textoBaseId: 'txt-real-pf2021-i19-i24', blocoId: 'bloco-real-pf2021-i19-i24' })),
   },
   {
     id: 'caderno-real-pf2021-i9-i18', concursoId: 'pf-agente', titulo: 'Simulado Real PF 2021 Agente — itens oficiais 9 a 18', subtitulo: 'Recorte oficial Certo/Errado Cebraspe do texto de Zygmunt Bauman sobre encarceramento. Não é a prova completa.', banca: 'CEBRASPE / CESPE', anoReferencia: 2021, formato: 'CERTO_ERRADO', duracaoMinutos: 20, fatorPenalidade: 1, notaCortePercentual: 50,
