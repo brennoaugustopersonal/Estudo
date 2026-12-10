@@ -5705,7 +5705,7 @@ function itemPrf2021(args: {
   enunciado: string;
   gabarito: 'C' | 'E';
   textoBase: string;
-  disciplina: 'dir-penal' | 'dir-processual-penal' | 'legislacao-especial' | 'constitucional' | 'direitos-humanos' | 'dir-administrativo';
+  disciplina: 'dir-penal' | 'dir-processual-penal' | 'legislacao-especial' | 'constitucional' | 'direitos-humanos' | 'dir-administrativo' | 'geohistoria';
   topicoId: string;
   topicoNome: string;
   explicacao: string;
@@ -5735,6 +5735,7 @@ function itemPrf2021(args: {
       constitucional: 'Direito Constitucional',
       'direitos-humanos': 'Direitos Humanos',
       'dir-administrativo': 'Direito Administrativo',
+      geohistoria: 'História e Geografia',
     } as Record<string, string>)[args.disciplina],
     topicoId: args.topicoId,
     topicoNome: args.topicoNome,
@@ -6710,6 +6711,97 @@ export const QUESTOES_REAIS_PRF_2021_I66_I70: Questao[] = [
     erro: 'Tratar trinca dentro de dimensão normativa como sempre permitida.',
     armadilha: 'O item mistura regra real com uma consequência ou extensão indevida.',
     estrategia: 'Verifique a regra regulamentar exata e não generalize a exceção.',
+  }),
+
+];
+
+const PRF2021_CMD_GEO_TRANSPORTE = 'Acerca das redes de transporte, da organização do espaço geográfico brasileiro e da hierarquia urbana, julgue os itens a seguir.';
+
+export const QUESTOES_REAIS_PRF_2021_I51_I55: Questao[] = [
+  itemPrf2021({
+    numero: 51,
+    textoBase: PRF2021_CMD_GEO_TRANSPORTE,
+    disciplina: 'geohistoria',
+    topicoId: 'redes-transporte-desenvolvimento',
+    topicoNome: 'Redes de transporte e desenvolvimento regional.',
+    enunciado: 'A duplicação dos principais eixos rodoviários, a reestruturação do modelo de investimento e de exploração das ferrovias e a expansão e o aumento da capacidade da malha ferroviária são considerados condições para o desenvolvimento das regiões brasileiras no que diz respeito às redes de transporte.',
+    gabarito: 'C',
+    explicacao: 'Certo. Investimentos em eixos rodoviários e na capacidade ferroviária são condições relevantes para integração e desenvolvimento regional no Brasil.',
+    certo: 'Correta. Investimentos em eixos rodoviários e na capacidade ferroviária são condições relevantes para integração e desenvolvimento regional no Brasil.',
+    errado: 'Incorreta como resposta ao item. Tratar transporte apenas como infraestrutura isolada, sem efeito territorial.',
+    conceito: 'Redes de transporte e desenvolvimento regional.',
+    padrao: 'Certo/Errado de geografia dos transportes e rede urbana.',
+    erro: 'Tratar transporte apenas como infraestrutura isolada, sem efeito territorial.',
+    armadilha: 'A proposição usa descrição ampla e plausível para esconder exagero hierárquico ou histórico.',
+    estrategia: 'Diferencie característica real da matriz/região de descrição idealizada.',
+  }),
+  itemPrf2021({
+    numero: 52,
+    textoBase: PRF2021_CMD_GEO_TRANSPORTE,
+    disciplina: 'geohistoria',
+    topicoId: 'rede-transportes-integrada-brasil',
+    topicoNome: 'Matriz de transporte brasileira.',
+    enunciado: 'Na escala interurbana, o Brasil apresenta uma rede de transportes integrada, diversa e eficiente, o que resulta em integração regional e competitividade no contexto da economia nacional.',
+    gabarito: 'E',
+    explicacao: 'Errado. A matriz brasileira é marcada por forte concentração rodoviária e integração limitada entre modais; não corresponde à descrição idealizada de rede diversa e eficiente.',
+    certo: 'Incorreta como resposta ao item. Aceitar uma descrição normativa ideal como realidade geográfica.',
+    errado: 'Correta. A matriz brasileira é marcada por forte concentração rodoviária e integração limitada entre modais; não corresponde à descrição idealizada de rede diversa e eficiente.',
+    conceito: 'Matriz de transporte brasileira.',
+    padrao: 'Certo/Errado de geografia dos transportes e rede urbana.',
+    erro: 'Aceitar uma descrição normativa ideal como realidade geográfica.',
+    armadilha: 'A proposição usa descrição ampla e plausível para esconder exagero hierárquico ou histórico.',
+    estrategia: 'Diferencie característica real da matriz/região de descrição idealizada.',
+  }),
+  itemPrf2021({
+    numero: 53,
+    textoBase: PRF2021_CMD_GEO_TRANSPORTE,
+    disciplina: 'geohistoria',
+    topicoId: 'priorizacao-transporte-rodoviario',
+    topicoNome: 'Rodovização da matriz de transporte brasileira.',
+    enunciado: 'As políticas públicas no Brasil, sobretudo as implementadas a partir da segunda metade do século passado, incentivaram o transporte rodoviário de pessoas e de cargas em detrimento de outros modais de transporte.',
+    gabarito: 'C',
+    explicacao: 'Certo. Políticas públicas do século XX favoreceram a rodovização, com prioridade ao transporte rodoviário em detrimento de ferrovias, hidrovias e outros modais.',
+    certo: 'Correta. Políticas públicas do século XX favoreceram a rodovização, com prioridade ao transporte rodoviário em detrimento de ferrovias, hidrovias e outros modais.',
+    errado: 'Incorreta como resposta ao item. Ignorar o papel histórico das políticas públicas na concentração rodoviária.',
+    conceito: 'Rodovização da matriz de transporte brasileira.',
+    padrao: 'Certo/Errado de geografia dos transportes e rede urbana.',
+    erro: 'Ignorar o papel histórico das políticas públicas na concentração rodoviária.',
+    armadilha: 'A proposição usa descrição ampla e plausível para esconder exagero hierárquico ou histórico.',
+    estrategia: 'Diferencie característica real da matriz/região de descrição idealizada.',
+  }),
+  itemPrf2021({
+    numero: 54,
+    textoBase: PRF2021_CMD_GEO_TRANSPORTE,
+    disciplina: 'geohistoria',
+    topicoId: 'metropoles-hierarquia-urbana',
+    topicoNome: 'Metrópoles e hierarquia urbana.',
+    enunciado: 'As metrópoles brasileiras são arranjos populacionais acima de um milhão de habitantes que exercem influência direta sobre os demais níveis de cidades na rede urbana.',
+    gabarito: 'C',
+    explicacao: 'Certo. As metrópoles concentram grande população e exercem influência articuladora sobre os demais níveis da rede urbana brasileira.',
+    certo: 'Correta. As metrópoles concentram grande população e exercem influência articuladora sobre os demais níveis da rede urbana brasileira.',
+    errado: 'Incorreta como resposta ao item. Reduzir metrópole a tamanho populacional sem função de articulação territorial.',
+    conceito: 'Metrópoles e hierarquia urbana.',
+    padrao: 'Certo/Errado de geografia dos transportes e rede urbana.',
+    erro: 'Reduzir metrópole a tamanho populacional sem função de articulação territorial.',
+    armadilha: 'A proposição usa descrição ampla e plausível para esconder exagero hierárquico ou histórico.',
+    estrategia: 'Diferencie característica real da matriz/região de descrição idealizada.',
+  }),
+  itemPrf2021({
+    numero: 55,
+    textoBase: PRF2021_CMD_GEO_TRANSPORTE,
+    disciplina: 'geohistoria',
+    topicoId: 'metropoles-ascensao-hierarquia',
+    topicoNome: 'Hierarquia urbana e metrópoles em ascensão.',
+    enunciado: 'Os arranjos populacionais de Campinas e Ribeirão Preto, no estado de São Paulo, e de Uberlândia, em Minas Gerais, configuram-se como metrópoles em ascensão na rede urbana brasileira e encontram-se no primeiro nível da hierarquia urbana.',
+    gabarito: 'E',
+    explicacao: 'Errado. Esses arranjos não ocupam o primeiro nível da hierarquia urbana brasileira; a classificação como primeiro nível exagera sua posição funcional na rede.',
+    certo: 'Incorreta como resposta ao item. Confundir importância regional ou ascensão metropolitana com topo da hierarquia nacional.',
+    errado: 'Correta. Esses arranjos não ocupam o primeiro nível da hierarquia urbana brasileira; a classificação como primeiro nível exagera sua posição funcional na rede.',
+    conceito: 'Hierarquia urbana e metrópoles em ascensão.',
+    padrao: 'Certo/Errado de geografia dos transportes e rede urbana.',
+    erro: 'Confundir importância regional ou ascensão metropolitana com topo da hierarquia nacional.',
+    armadilha: 'A proposição usa descrição ampla e plausível para esconder exagero hierárquico ou histórico.',
+    estrategia: 'Diferencie característica real da matriz/região de descrição idealizada.',
   }),
 
 ];
@@ -10016,6 +10108,7 @@ export const QUESTOES_REAIS_OFICIAIS: Questao[] = [
   ...QUESTOES_REAIS_PRF_2021_I86_I88,
   ...QUESTOES_REAIS_PRF_2021_I71_I85,
   ...QUESTOES_REAIS_PRF_2021_I56_I60,
+  ...QUESTOES_REAIS_PRF_2021_I51_I55,
   ...QUESTOES_REAIS_PRF_2021_I61_I65,
   ...QUESTOES_REAIS_PRF_2021_I66_I70,
 ];
