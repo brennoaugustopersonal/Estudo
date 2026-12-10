@@ -43,6 +43,7 @@ import {
   QUESTOES_REAIS_PF_2018_I73_I80,
   QUESTOES_REAIS_PF_2018_I84_I90,
   QUESTOES_REAIS_PF_2018_I92_I96,
+  QUESTOES_REAIS_PF_2018_I97_I105,
   QUESTOES_REAIS_PF_2018_I81_I83,
   QUESTOES_REAIS_PF_2018_I25_I28,
   QUESTOES_REAIS_PF_2018_I1_I8,
@@ -3331,6 +3332,12 @@ const CADERNOS_COMPLETOS_RAW: CadernoCompletoRaw[] = [
     textosBase: [{ id: 'txt-real-pf2018-i25-i28', titulo: 'Recorte oficial PF 2018 — itens 25–28', referencia: 'Caderno oficial Cebraspe PF 2018 Agente — itens 25 a 28', categoria: 'LEGISLACAO_ESPECIAL', paragrafos: ['Organização da administração pública, critério formal, desconcentração/descentralização, autotutela e controle judicial de atos discricionários.'] }],
     blocos: [{ id: 'bloco-real-pf2018-i25-i28', nome: 'Itens 25–28 — Organização e Controle Administrativo', descricao: 'Critério formal, descentralização, autotutela e controle judicial.', notaMinimaBloco: 2, questoesIds: ['real-pf2018-q25','real-pf2018-q26','real-pf2018-q27','real-pf2018-q28'] }],
     questoes: QUESTOES_REAIS_PF_2018_I25_I28.map((q) => ({ ...q, textoBaseId: 'txt-real-pf2018-i25-i28', blocoId: 'bloco-real-pf2018-i25-i28' })),
+  },
+  {
+    id: 'caderno-real-pf2018-i97-i105', concursoId: 'pf-agente', titulo: 'Simulado Real PF 2018 Agente — itens oficiais 97 a 105', subtitulo: 'Recorte oficial Certo/Errado Cebraspe de contabilidade: patrimônio, fatos contábeis e estoques em trânsito. Não é a prova completa.', banca: 'CEBRASPE / CESPE', anoReferencia: 2018, formato: 'CERTO_ERRADO', duracaoMinutos: 18, fatorPenalidade: 1, notaCortePercentual: 50,
+    textosBase: [{ id: 'txt-real-pf2018-i97-i105', titulo: 'Conceitos e grupos de contas contábeis', referencia: 'Caderno oficial Cebraspe PF Agente 2018 — comandos dos itens 97 a 105', categoria: 'LEGISLACAO_ESPECIAL', paragrafos: ['Itens sobre conceitos, objetivos e finalidades da contabilidade; quadro de contas em quatro grupos; situação hipotética de rubrica para estoques em trânsito.'] }],
+    blocos: [{ id: 'bloco-real-pf2018-i97-i105', nome: 'Itens 97–105 — Contabilidade', descricao: 'Patrimônio, equação patrimonial, fatos contábeis e estoques em trânsito.', notaMinimaBloco: 4, questoesIds: ['real-pf2018-i97','real-pf2018-i98','real-pf2018-i99','real-pf2018-i100','real-pf2018-i101','real-pf2018-i102','real-pf2018-i103','real-pf2018-i104','real-pf2018-i105'] }],
+    questoes: QUESTOES_REAIS_PF_2018_I97_I105.map((q) => ({ ...q, textoBaseId: 'txt-real-pf2018-i97-i105', blocoId: 'bloco-real-pf2018-i97-i105' })),
   },
   {
     id: 'caderno-real-pf2018-i92-i96', concursoId: 'pf-agente', titulo: 'Simulado Real PF 2018 Agente — itens oficiais 92 a 96', subtitulo: 'Recorte oficial Certo/Errado Cebraspe de DNS/UDP e noções de programação Python e R. Não é a prova completa.', banca: 'CEBRASPE / CESPE', anoReferencia: 2018, formato: 'CERTO_ERRADO', duracaoMinutos: 10, fatorPenalidade: 1, notaCortePercentual: 50,
