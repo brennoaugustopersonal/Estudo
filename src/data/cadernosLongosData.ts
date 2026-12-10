@@ -106,6 +106,7 @@ import {
   QUESTOES_REAIS_AGPEN_MA_2013_Q66_Q70,
   QUESTOES_REAIS_ANTRA_2013_Q1_Q10,
   QUESTOES_REAIS_ANTRA_2013_Q11_Q20,
+  QUESTOES_REAIS_ANTRA_2013_Q21_Q30,
   QUESTOES_REAIS_ASTRA_2013_Q1_Q10,
   QUESTOES_REAIS_ASTRA_2013_Q12_Q20,
   QUESTOES_REAIS_ASTRA_2013_Q21_Q30,
@@ -2550,6 +2551,26 @@ const CADERNOS_COMPLETOS_RAW: CadernoCompletoRaw[] = [
     ],
     blocos: [{ id: 'bloco-real-astra2013-portugues-q12-q20', nome: 'Questões válidas 12–20 — Língua Portuguesa', descricao: 'Comprovação textual, demonstrativos, siglas, finalidade, concessão, ortografia, regência, complementos nominais e polêmica.', notaMinimaBloco: 4.5, questoesIds: QUESTOES_REAIS_ASTRA_2013_Q12_Q20.map((q) => q.id) }],
     questoes: QUESTOES_REAIS_ASTRA_2013_Q12_Q20.map((q) => ({ ...q, textoBaseId: 'txt-real-astra2013-educacao-transito-q12-q20', blocoId: 'bloco-real-astra2013-portugues-q12-q20' })),
+  },
+  {
+    id: 'caderno-real-antra2013-q21-q30',
+    concursoId: 'transito-nacional',
+    titulo: 'Simulado Real Analista de Trânsito DETRAN/MA 2013 — questões oficiais 21 a 30',
+    subtitulo: 'Recorte oficial verificado FGV da prova DETRAN/MA Analista de Trânsito 2013 Tipo 1 Branca: cinco questões finais de Raciocínio Lógico e cinco iniciais de Constitucional/Administrativo.',
+    banca: 'FGV',
+    anoReferencia: 2013,
+    formato: 'MULTIPLA_ESCOLHA',
+    duracaoMinutos: 25,
+    fatorPenalidade: 0,
+    notaCortePercentual: 50,
+    textosBase: [
+      { id: 'txt-real-antra2013-q21-q30', titulo: 'Questões oficiais 21 a 30', referencia: 'Caderno oficial FGV DETRAN/MA Analista de Trânsito 2013 · questões 21 a 30', categoria: 'LEGISLACAO_ESPECIAL', paragrafos: ['Questões 21 a 25: lógica proposicional, velocidade média, progressões, fluxo relativo e conjuntos.', 'Questões 26 a 30: controle de constitucionalidade, regiões metropolitanas, regulamentos, seguridade e competência legislativa concorrente.', 'Gabarito definitivo oficial FGV verificado para Tipo 1 Branca.'] }
+    ],
+    blocos: [
+      { id: 'bloco-real-antra2013-logica-q21-q25', nome: 'Questões 21–25 — Raciocínio Lógico', descricao: 'Contrapositiva, razão inversa, PA/PG, fluxo relativo e inclusão-exclusão.', notaMinimaBloco: 2.5, questoesIds: QUESTOES_REAIS_ANTRA_2013_Q21_Q30.filter((q) => Number(q.numeroOriginal) <= 25).map((q) => q.id) },
+      { id: 'bloco-real-antra2013-constitucional-q26-q30', nome: 'Questões 26–30 — Constitucional/Administrativo', descricao: 'Controle difuso, regiões metropolitanas, regulamento, seguridade social e competência concorrente.', notaMinimaBloco: 2.5, questoesIds: QUESTOES_REAIS_ANTRA_2013_Q21_Q30.filter((q) => Number(q.numeroOriginal) >= 26).map((q) => q.id) },
+    ],
+    questoes: QUESTOES_REAIS_ANTRA_2013_Q21_Q30.map((q) => ({ ...q, textoBaseId: 'txt-real-antra2013-q21-q30', blocoId: Number(q.numeroOriginal) <= 25 ? 'bloco-real-antra2013-logica-q21-q25' : 'bloco-real-antra2013-constitucional-q26-q30' })),
   },
   {
     id: 'caderno-real-antra2013-q11-q20',
