@@ -977,6 +977,8 @@ interface ItemMcOficialInput {
   topicoId: string;
   topicoNome: string;
   enunciado: string;
+  imagemBaseUrl?: string;
+  imagemBaseAlt?: string;
   alternativas: [string, string, string, string, string];
   gabarito: 'A' | 'B' | 'C' | 'D' | 'E';
   explicacao: string;
@@ -1004,6 +1006,8 @@ function itemMcOficial(args: ItemMcOficialInput): Questao {
     topicoId: args.topicoId,
     topicoNome: args.topicoNome,
     enunciado: args.enunciado,
+    imagemBaseUrl: args.imagemBaseUrl,
+    imagemBaseAlt: args.imagemBaseAlt,
     alternativas: alternativasMc(args.alternativas),
     gabarito: args.gabarito,
     explicacao: args.explicacao,
@@ -5557,6 +5561,29 @@ export const QUESTOES_REAIS_AGPEN_MA_2013_Q31_Q40: Questao[] = [
     conceito: 'Atalhos localizados do Word BR',
     armadilha: 'Aplicar negrito por analogia ao inglês Bold.',
     estrategia: 'Em Word BR, diferencie Ctrl + B (salvar) de Ctrl + N (negrito).',
+  }),
+  itemAgpen2013({
+    numero: 34,
+    disciplinaId: 'informatica',
+    disciplinaNome: 'Informática',
+    topicoId: 'agpen2013-q34',
+    topicoNome: 'Ícones de alinhamento e recuo no Word',
+    enunciado: 'No MS Word 2007 BR para Windows, um funcionário da SEJAP executou os dois procedimentos descritos a seguir. Primeiro selecionou o título do documento e aplicou alinhamento centralizado, por meio do acionamento do ícone C1. A seguir, selecionou o 2º parágrafo do texto e acionou o ícone C2, para aumentar o nível de recuo do parágrafo. Assinale a alternativa que apresente as figuras que correspondem, respectivamente, aos ícones C1 e C2.',
+    imagemBaseUrl: '/provas/agpen2013/q34-icones.png',
+    imagemBaseAlt: 'Recorte oficial da questão 34 da prova FGV Agente Penitenciário MA 2013, com os cinco pares de ícones do Word correspondentes às alternativas A a E.',
+    alternativas: [
+      'Figura A do caderno oficial: alinhamento centralizado e aumento do nível de recuo.',
+      'Figura B do caderno oficial: alinhamento centralizado e espaçamento vertical entre linhas.',
+      'Figura C do caderno oficial: alinhamento à esquerda e aumento do nível de recuo.',
+      'Figura D do caderno oficial: alinhamento à esquerda e espaçamento vertical entre linhas.',
+      'Figura E do caderno oficial: alinhamento à esquerda e redução do nível de recuo.',
+    ],
+    gabarito: 'A',
+    explicacao: 'No Word 2007 em português, a figura A combina o ícone de alinhamento centralizado para C1 com o ícone de aumento do nível de recuo para C2, conforme o par exibido no caderno oficial.',
+    erroComum: 'Confundir aumento de recuo com alteração de espaçamento entre linhas ou associar centralização a alinhamento à esquerda.',
+    conceito: 'Ícones de alinhamento e recuo no Word',
+    armadilha: 'As figuras são visualmente próximas e exigem distinguir recuo horizontal de espaçamento vertical.',
+    estrategia: 'Observe primeiro o alinhamento das linhas e depois se a seta atua horizontalmente sobre o recuo.',
   }),
   itemAgpen2013({
     numero: 35,
