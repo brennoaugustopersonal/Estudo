@@ -105,6 +105,7 @@ import {
   QUESTOES_REAIS_AGPEN_MA_2013_Q61_Q65,
   QUESTOES_REAIS_AGPEN_MA_2013_Q66_Q70,
   QUESTOES_REAIS_PMMA_2012_COMBATENTE_Q1_Q10,
+  QUESTOES_REAIS_PMMA_2012_COMBATENTE_Q11_Q20,
   QUESTOES_REAIS_PMMA_2012_COMBATENTE_Q21_Q30,
   QUESTOES_REAIS_PMMA_2012_COMBATENTE_Q31_Q40,
   QUESTOES_REAIS_PMMA_2012_COMBATENTE_Q41_Q50,
@@ -2437,6 +2438,24 @@ const CADERNOS_COMPLETOS_RAW: CadernoCompletoRaw[] = [
     textosBase: [{ id: 'txt-real-pmma2012-combatente-q31-q40', titulo: 'Informática — questões oficiais 31 a 40', referencia: 'Caderno oficial FGV SEGEP/MA Soldado Combatente 2012 · questões 31 a 40', categoria: 'CASO_POLICIAL', paragrafos: ['Questões incluídas: 31 a 40, completas.', 'As questões 34, 35 e 37 incorporam recortes visuais oficiais extraídos do caderno.', 'Gabarito definitivo oficial FGV verificado para Tipo 1 Branca.'] }],
     blocos: [{ id: 'bloco-real-pmma2012-combatente-informatica', nome: 'Questões 31–40 — Informática', descricao: 'Internet Explorer, PowerPoint, Excel, Windows Explorer, e-mail e formatação.', notaMinimaBloco: 5, questoesIds: QUESTOES_REAIS_PMMA_2012_COMBATENTE_Q31_Q40.map((q) => q.id) }],
     questoes: QUESTOES_REAIS_PMMA_2012_COMBATENTE_Q31_Q40.map((q) => ({ ...q, textoBaseId: 'txt-real-pmma2012-combatente-q31-q40', blocoId: 'bloco-real-pmma2012-combatente-informatica' })),
+  },
+  {
+    id: 'caderno-real-pmma2012-combatente-q11-q20',
+    concursoId: 'pmma-soldado',
+    titulo: 'Simulado Real PMMA Soldado Combatente 2012 — questões oficiais 11 a 20',
+    subtitulo: 'Recorte oficial verificado FGV da prova SEGEP/MA Soldado Combatente 2012 Tipo 1 Branca: dez questões completas de Língua Portuguesa, interpretação e gramática.',
+    banca: 'FGV',
+    anoReferencia: 2012,
+    formato: 'MULTIPLA_ESCOLHA',
+    duracaoMinutos: 25,
+    fatorPenalidade: 0,
+    notaCortePercentual: 50,
+    textosBase: [
+      { id: 'txt-real-pmma2012-combatente-q11-q20', titulo: 'Língua Portuguesa — questões oficiais 11 a 20', referencia: 'Caderno oficial FGV SEGEP/MA Soldado Combatente 2012 · questões 11 a 20', categoria: 'PORTUGUES', paragrafos: ['Questões incluídas: 11 a 20, completas.', 'A questão 11 usa o mesmo texto oficial da OAB já transcrito no recorte anterior.', 'Gabarito definitivo oficial FGV verificado para Tipo 1 Branca.'] },
+      { id: 'txt-real-pmma2012-combatente-seguranca-brasil', titulo: 'A Segurança Pública no Brasil', referencia: 'observatoriodeseguranca.org — texto-base oficial das questões 12 a 14', categoria: 'PORTUGUES', paragrafos: ['Na última década, a questão da segurança pública passou a ser considerada problema fundamental e principal desafio ao estado de direito no Brasil. A segurança ganhou enorme visibilidade pública e jamais, em nossa história recente, esteve tão presente nos debates tanto de especialistas como do público em geral.', 'Os problemas relacionados com o aumento das taxas de criminalidade, o aumento da sensação de insegurança, sobretudo nos grandes centros urbanos, a degradação do espaço público, as dificuldades relacionadas à reforma das instituições da administração da justiça criminal, a violência policial, a ineficiência preventiva de nossas instituições, a superpopulação nos presídios, as rebeliões, as fugas, a degradação das condições de internação de jovens em conflito com a lei, a corrupção, o aumento dos custos operacionais do sistema, os problemas relacionados à eficiência da investigação criminal e das perícias policiais e a morosidade judicial, entre tantos outros, representam desafios para o sucesso do processo de consolidação política da democracia no Brasil.'] }
+    ],
+    blocos: [{ id: 'bloco-real-pmma2012-combatente-portugues-q11-q20', nome: 'Questões 11–20 — Língua Portuguesa', descricao: 'Inferência, manchetes, nominalização, finalidade da pena, conectivos, coesão e vírgula.', notaMinimaBloco: 5, questoesIds: QUESTOES_REAIS_PMMA_2012_COMBATENTE_Q11_Q20.map((q) => q.id) }],
+    questoes: QUESTOES_REAIS_PMMA_2012_COMBATENTE_Q11_Q20.map((q) => ({ ...q, textoBaseId: (q.numeroOriginal || 0) >= 12 && (q.numeroOriginal || 0) <= 14 ? 'txt-real-pmma2012-combatente-seguranca-brasil' : 'txt-real-pmma2012-combatente-q11-q20', blocoId: 'bloco-real-pmma2012-combatente-portugues-q11-q20' })),
   },
   {
     id: 'caderno-real-pmma2012-combatente-q1-q10',
