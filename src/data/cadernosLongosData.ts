@@ -23,6 +23,7 @@ import {
   QUESTOES_REAIS_PRF_2018_I101_I110,
   QUESTOES_REAIS_PRF_2018_I111_I120,
   QUESTOES_REAIS_PRF_2021,
+  QUESTOES_REAIS_PRF_2021_I109_I120,
   QUESTOES_REAIS_PF_2018,
   QUESTOES_REAIS_PF_2018_I41_I60,
   QUESTOES_REAIS_PF_2021,
@@ -3019,6 +3020,46 @@ const CADERNOS_COMPLETOS_RAW: CadernoCompletoRaw[] = [
       ...q,
       textoBaseId: 'txt-real-pf2021-administrativo-penal',
       blocoId: 'bloco-real-pf2021-administrativo-penal',
+    })),
+  },
+  {
+    id: 'caderno-real-prf2021-i109-i120',
+    concursoId: 'transito-nacional',
+    titulo: 'Simulado Real PRF 2021 — itens oficiais 109 a 120',
+    subtitulo: 'Recorte oficial Certo/Errado Cebraspe da prova PRF 2021: processual penal, legislação especial, garantias fundamentais e direitos humanos. Não é a prova completa.',
+    banca: 'CEBRASPE / CESPE',
+    anoReferencia: 2021,
+    formato: 'CERTO_ERRADO',
+    duracaoMinutos: 24,
+    fatorPenalidade: 1,
+    notaCortePercentual: 50,
+    textosBase: [
+      {
+        id: 'txt-real-prf2021-final',
+        titulo: 'Recorte oficial PRF 2021 — itens finais 109–120',
+        referencia: 'Caderno oficial Cebraspe PRF 2021 — Policial Rodoviário Federal — itens 109 a 120',
+        categoria: 'LEGISLACAO_ESPECIAL',
+        paragrafos: [
+          'Os itens 109 a 115 trataram de prisão, crime hediondo, abuso de autoridade, identificação criminal, prevenção de drogas, armas e tortura.',
+          'Os itens 116 a 120 trataram de inviolabilidade domiciliar, reunião, alteração de gênero, DUDH e Convenção dos Direitos das Pessoas com Deficiência.',
+        ],
+      },
+    ],
+    blocos: [
+      {
+        id: 'bloco-real-prf2021-final',
+        nome: 'Itens 109–120 — Legislação, Garantias e Direitos Humanos',
+        descricao: 'Prisão, abuso de autoridade, identificação criminal, tortura, garantias fundamentais e tratados de direitos humanos.',
+        notaMinimaBloco: 6,
+        questoesIds: [
+          'real-prf2021-i109', 'real-prf2021-i110', 'real-prf2021-i111', 'real-prf2021-i112', 'real-prf2021-i113', 'real-prf2021-i114', 'real-prf2021-i115', 'real-prf2021-i116', 'real-prf2021-i117', 'real-prf2021-i118', 'real-prf2021-i119', 'real-prf2021-i120',
+        ],
+      },
+    ],
+    questoes: QUESTOES_REAIS_PRF_2021_I109_I120.map((q) => ({
+      ...q,
+      textoBaseId: 'txt-real-prf2021-final',
+      blocoId: 'bloco-real-prf2021-final',
     })),
   },
   {
