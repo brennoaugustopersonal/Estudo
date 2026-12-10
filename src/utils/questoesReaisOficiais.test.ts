@@ -70,6 +70,7 @@ import {
   QUESTOES_REAIS_PF_2025_I53_I60,
   QUESTOES_REAIS_PMMA_2026_CG,
   QUESTOES_REAIS_PMMA_2026_CE_Q51_Q75,
+  QUESTOES_REAIS_PMMA_2026_CE_Q76_Q100,
   QUESTOES_REAIS_PMMA_2026_I1_I21,
   QUESTOES_REAIS_PMMA_2026_I36_I44,
   QUESTOES_REAIS_PMMA_2026_I45_I50,
@@ -104,7 +105,7 @@ import {
 import { CADERNOS_COMPLETOS_DATA } from '../data/cadernosLongosData';
 
 test('questões reais oficiais possuem procedência, gabarito e comentário por alternativa', () => {
-  assert.equal(QUESTOES_REAIS_OFICIAIS.length, 987);
+  assert.equal(QUESTOES_REAIS_OFICIAIS.length, 1012);
   assert.ok(QUESTOES_REAIS_OFICIAIS.every((q) => q.tipo === 'REAL'));
   assert.ok(QUESTOES_REAIS_OFICIAIS.every((q) => q.fonteOficialUrl.startsWith('https://')));
   assert.ok(QUESTOES_REAIS_OFICIAIS.every((q) => q.explicacao.length > 40));
@@ -113,7 +114,7 @@ test('questões reais oficiais possuem procedência, gabarito e comentário por 
   assert.ok(QUESTOES_REAIS_OFICIAIS.every((q) => idsBanco.has(q.id)), 'todas as questões reais devem entrar no banco geral');
   assert.equal(
     QUESTOES_DATA.filter((q) => q.tipo === 'REAL').length,
-    987,
+    1012,
     'somente questões com caderno e gabarito oficial verificados podem permanecer como REAL'
   );
 
@@ -537,6 +538,8 @@ test('recortes reais PCMA e PF estão presentes nos cadernos longos com gabarito
 assert.deepEqual(QUESTOES_REAIS_PCMA_DELEGADO_2018_Q1_Q20.map((q) => q.gabaritoOficial), ['C','A','D','A','A','B','A','C','A','B','A','E','C','E','D','A','E','A','D']);
 assert.deepEqual(QUESTOES_REAIS_PMMA_2026_CE_Q51_Q75.map((q) => q.numeroOriginal), [51,52,53,54,55,56,57,58,59,60,61,62,63,64,65,67,68,69,70,71,72,73,74,75]);
 assert.deepEqual(QUESTOES_REAIS_PMMA_2026_CE_Q51_Q75.map((q) => q.gabaritoOficial), ['E','C','E','E','E','E','E','C','C','C','C','C','C','E','E','C','C','E','E','C','E','C','E','E']);
+assert.deepEqual(QUESTOES_REAIS_PMMA_2026_CE_Q76_Q100.map((q) => q.numeroOriginal), Array.from({ length: 25 }, (_, i) => 76 + i));
+assert.deepEqual(QUESTOES_REAIS_PMMA_2026_CE_Q76_Q100.map((q) => q.gabaritoOficial), ['C','C','C','E','E','C','C','E','E','E','C','E','C','C','E','E','C','C','C','E','C','E','E','C','E']);
 assert.deepEqual(QUESTOES_REAIS_PCMA_DELEGADO_2018_Q21_Q30.map((q) => q.numeroOriginal), Array.from({ length: 10 }, (_, i) => 21 + i));
   assert.deepEqual(QUESTOES_REAIS_PCMA_DELEGADO_2018_Q21_Q30.map((q) => q.gabaritoOficial), ['C', 'D', 'A', 'E', 'A', 'B', 'B', 'C', 'A', 'E']);
   assert.deepEqual(QUESTOES_REAIS_PCMA_DELEGADO_2018_Q31_Q40.map((q) => q.numeroOriginal), Array.from({ length: 10 }, (_, i) => 31 + i));
