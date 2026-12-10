@@ -104,6 +104,7 @@ import {
   QUESTOES_REAIS_AGPEN_MA_2013_Q51_Q60,
   QUESTOES_REAIS_AGPEN_MA_2013_Q61_Q65,
   QUESTOES_REAIS_AGPEN_MA_2013_Q66_Q70,
+  QUESTOES_REAIS_ANTRA_2013_Q1_Q10,
   QUESTOES_REAIS_ASTRA_2013_Q1_Q10,
   QUESTOES_REAIS_ASTRA_2013_Q12_Q20,
   QUESTOES_REAIS_ASTRA_2013_Q21_Q30,
@@ -2548,6 +2549,23 @@ const CADERNOS_COMPLETOS_RAW: CadernoCompletoRaw[] = [
     ],
     blocos: [{ id: 'bloco-real-astra2013-portugues-q12-q20', nome: 'Questões válidas 12–20 — Língua Portuguesa', descricao: 'Comprovação textual, demonstrativos, siglas, finalidade, concessão, ortografia, regência, complementos nominais e polêmica.', notaMinimaBloco: 4.5, questoesIds: QUESTOES_REAIS_ASTRA_2013_Q12_Q20.map((q) => q.id) }],
     questoes: QUESTOES_REAIS_ASTRA_2013_Q12_Q20.map((q) => ({ ...q, textoBaseId: 'txt-real-astra2013-educacao-transito-q12-q20', blocoId: 'bloco-real-astra2013-portugues-q12-q20' })),
+  },
+  {
+    id: 'caderno-real-antra2013-q1-q10',
+    concursoId: 'transito-nacional',
+    titulo: 'Simulado Real Analista de Trânsito DETRAN/MA 2013 — questões oficiais 1 a 10',
+    subtitulo: 'Recorte oficial verificado FGV da prova DETRAN/MA Analista de Trânsito 2013 Tipo 1 Branca: dez questões completas de Língua Portuguesa com texto-base integral.',
+    banca: 'FGV',
+    anoReferencia: 2013,
+    formato: 'MULTIPLA_ESCOLHA',
+    duracaoMinutos: 25,
+    fatorPenalidade: 0,
+    notaCortePercentual: 50,
+    textosBase: [
+      { id: 'txt-real-antra2013-q1-q10', titulo: 'Não é a chuva — Carlos Alberto Sardenberg', referencia: 'Caderno oficial FGV DETRAN/MA Analista de Trânsito 2013 · questões 1 a 10', categoria: 'PORTUGUES', paragrafos: ['Não é a chuva (fragmento)', 'Tem saído nos jornais: chuvas deixam São Paulo no caos. É verdade que os moradores estão sofrendo além da conta, quer estejam circulando pela cidade com seus carros ou nos ônibus e metrô, quer estejam em casa ou no trabalho. Três fatores criam a confusão: semáforos desligados; alagamentos nas ruas; falta de energia. Então, tudo culpa da chuva, certo?', 'Errado.', 'Semáforos, por exemplo. Eles poderiam ter a fiação enterrada ou a fonte de energia e os sistemas de controle automático protegidos por caixas blindadas. Isso não é nenhuma maravilha da tecnologia, algo revolucionário. Existe em qualquer cidade organizada. E tanto é acessível que já há projetos para a instalação desses equipamentos em São Paulo. Se não avança, é culpa dos administradores – não da chuva.', 'Quanto aos alagamentos, ocorrem por falta de algum serviço ou obra, esta já prevista. Podem reparar. Sempre aparece alguma autoridade municipal ou estadual dizendo que a enchente aqui será resolvida com um piscinão, ali com a canalização de um córrego, em outra rua com a simples limpeza dos bueiros, e assim vai. De novo, sabe-se o que é preciso fazer, mas não se faz. Também não é culpa da chuva.', 'A falta de energia é outro estrago. Caem postes, desabam árvores, fiações são destruídas, transformadores pifam. Um amigo conta a situação na sua rua: os galhos de uma árvore cresceram muito e encostaram no transformador; quando chove com vento, os galhos vão batendo no transformador, já molhado, até desligá-lo. Sempre acontece isso.', 'Ora, por que não podam a árvore? Porque é preciso uma autorização formal da prefeitura, o que significa uma solicitação formal, um trâmite formal, a visita pessoal de um fiscal. Não sai antes da próxima chuva.', 'Podem reparar: em toda queda de árvore, sempre aparece um morador para dizer que aquilo era esperado, que já havia sido solicitada a poda ou a retirada.', 'De novo, não tem nada a ver com a chuva.', '(Carlos Alberto Sardenberg. O Globo, 28/02/2013)'] }
+    ],
+    blocos: [{ id: 'bloco-real-antra2013-portugues-q1-q10', nome: 'Questões 1–10 — Língua Portuguesa', descricao: 'Interpretação, coesão, pontuação, grafia e estratégia argumentativa no texto de Carlos Alberto Sardenberg.', notaMinimaBloco: 5, questoesIds: QUESTOES_REAIS_ANTRA_2013_Q1_Q10.map((q) => q.id) }],
+    questoes: QUESTOES_REAIS_ANTRA_2013_Q1_Q10.map((q) => ({ ...q, textoBaseId: 'txt-real-antra2013-q1-q10', blocoId: 'bloco-real-antra2013-portugues-q1-q10' })),
   },
   {
     id: 'caderno-real-astra2013-q1-q10',
