@@ -25,6 +25,7 @@ import {
   QUESTOES_REAIS_PRF_2021,
   QUESTOES_REAIS_PRF_2021_I109_I120,
   QUESTOES_REAIS_PRF_2021_I90_I97,
+  QUESTOES_REAIS_PRF_2021_I86_I88,
   QUESTOES_REAIS_PF_2018,
   QUESTOES_REAIS_PF_2018_I41_I60,
   QUESTOES_REAIS_PF_2021,
@@ -3061,6 +3062,44 @@ const CADERNOS_COMPLETOS_RAW: CadernoCompletoRaw[] = [
       ...q,
       textoBaseId: 'txt-real-prf2021-final',
       blocoId: 'bloco-real-prf2021-final',
+    })),
+  },
+  {
+    id: 'caderno-real-prf2021-i86-i88',
+    concursoId: 'transito-nacional',
+    titulo: 'Simulado Real PRF 2021 — itens oficiais 86 a 88',
+    subtitulo: 'Recorte oficial Certo/Errado Cebraspe da situação hipotética de contrato administrativo da prova PRF 2021. Não é a prova completa.',
+    banca: 'CEBRASPE / CESPE',
+    anoReferencia: 2021,
+    formato: 'CERTO_ERRADO',
+    duracaoMinutos: 6,
+    fatorPenalidade: 1,
+    notaCortePercentual: 50,
+    textosBase: [
+      {
+        id: 'txt-real-prf2021-i86-i88',
+        titulo: 'Recorte oficial PRF 2021 — contrato administrativo',
+        referencia: 'Caderno oficial Cebraspe PRF 2021 — Policial Rodoviário Federal — itens 86 a 88',
+        categoria: 'LEGISLACAO_ESPECIAL',
+        paragrafos: [
+          'O item 89 foi anulado no gabarito definitivo e não integra este recorte.',
+          'O recorte cobre mandado de segurança, organização administrativa e forma legal de contratação direta por serviço singular.',
+        ],
+      },
+    ],
+    blocos: [
+      {
+        id: 'bloco-real-prf2021-i86-i88',
+        nome: 'Itens 86–88 — Contrato Administrativo',
+        descricao: 'Mandado de segurança, desconcentração organizacional e inexigibilidade de licitação.',
+        notaMinimaBloco: 2,
+        questoesIds: ['real-prf2021-i86', 'real-prf2021-i87', 'real-prf2021-i88'],
+      },
+    ],
+    questoes: QUESTOES_REAIS_PRF_2021_I86_I88.map((q) => ({
+      ...q,
+      textoBaseId: 'txt-real-prf2021-i86-i88',
+      blocoId: 'bloco-real-prf2021-i86-i88',
     })),
   },
   {

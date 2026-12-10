@@ -6269,6 +6269,61 @@ export const QUESTOES_REAIS_PRF_2021_I90_I97: Questao[] = [
 
 ];
 
+export const QUESTOES_REAIS_PRF_2021_I86_I88: Questao[] = [
+  itemPrf2021({
+    numero: 86,
+    textoBase: PRF2021_CMD_CONTRATO,
+    disciplina: 'dir-administrativo',
+    topicoId: 'mandado-seguranca-controle-merito',
+    topicoNome: 'Mandado de segurança e controle judicial',
+    enunciado: 'A impetração de mandado de segurança configura controle judicial de mérito administrativo.',
+    gabarito: 'E',
+    explicacao: 'Errado. O mandado de segurança protege direito líquido e certo diante de ilegalidade ou abuso de poder; não serve para o Judiciário substituir o mérito administrativo ou reavaliar conveniência/oportunidade.',
+    certo: 'Incorreta como resposta ao item. Confundir controle de legalidade com juízo de conveniência administrativa.',
+    errado: 'Correta. O mandado de segurança protege direito líquido e certo diante de ilegalidade ou abuso de poder; não serve para o Judiciário substituir o mérito administrativo ou reavaliar conveniência/oportunidade.',
+    conceito: 'Mandado de segurança não é controle de mérito.',
+    padrao: 'Remédio constitucional em contrato administrativo.',
+    erro: 'Confundir controle de legalidade com juízo de conveniência administrativa.',
+    armadilha: 'A impetração de MS atrai a ideia de revisão ampla, mas o writ tem alcance restrito.',
+    estrategia: 'Separe legalidade/juridicidade de mérito administrativo.',
+  }),
+  itemPrf2021({
+    numero: 87,
+    textoBase: PRF2021_CMD_CONTRATO,
+    disciplina: 'dir-administrativo',
+    topicoId: 'orgao-desconcentracao-descentralizacao',
+    topicoNome: 'Órgão público e desconcentração',
+    enunciado: 'Órgão público é ente descentralizado da administração indireta que possui personalidade jurídica de direito público.',
+    gabarito: 'E',
+    explicacao: 'Errado. Órgão público é unidade despersonalizada de desconcentração interna; não é ente da administração indireta nem possui personalidade jurídica própria.',
+    certo: 'Incorreta como resposta ao item. Atribuir personalidade jurídica própria ao órgão.',
+    errado: 'Correta. Órgão público é unidade despersonalizada de desconcentração interna; não é ente da administração indireta nem possui personalidade jurídica própria.',
+    conceito: 'Desconcentração versus descentralização administrativa.',
+    padrao: 'Estrutura da administração direta e indireta.',
+    erro: 'Atribuir personalidade jurídica própria ao órgão.',
+    armadilha: 'A expressão órgão público pode parecer entidade pública, mas juridicamente é centro de competências.',
+    estrategia: 'Pergunte se há desconcentração interna ou descentralização a entidade com personalidade.',
+  }),
+  itemPrf2021({
+    numero: 88,
+    textoBase: PRF2021_CMD_CONTRATO,
+    disciplina: 'dir-administrativo',
+    topicoId: 'inexigibilidade-dispensa-licitacao',
+    topicoNome: 'Inexigibilidade de licitação',
+    enunciado: 'Essa situação caracteriza contratação direta por dispensa de licitação.',
+    gabarito: 'E',
+    explicacao: 'Errado. A situação descreve serviço de natureza singular prestado por empresa de reconhecida especialização, hipótese clássica de inexigibilidade de licitação, não de dispensa.',
+    certo: 'Incorreta como resposta ao item. Classificar qualquer contratação direta como dispensa.',
+    errado: 'Correta. A situação descreve serviço de natureza singular prestado por empresa de reconhecida especialização, hipótese clássica de inexigibilidade de licitação, não de dispensa.',
+    conceito: 'Inexigibilidade versus dispensa de licitação.',
+    padrao: 'Contratação direta por inviabilidade de competição.',
+    erro: 'Classificar qualquer contratação direta como dispensa.',
+    armadilha: 'As duas espécies são contratações diretas, mas têm fundamentos jurídicos diferentes.',
+    estrategia: 'Na singularidade/inviabilidade de competição, marque inexigibilidade.',
+  }),
+
+];
+
 
 const PF2018_CMD_ARMA = 'Depois de adquirir um revólver calibre 38, que sabia ser produto de crime, José passou a portá-lo municiado, sem autorização e em desacordo com determinação legal. O comportamento suspeito de José levou-o a ser abordado em operação policial de rotina. Sem a autorização de porte de arma de fogo, José foi conduzido à delegacia, onde foi instaurado inquérito policial. Tendo como referência essa situação hipotética, julgue os itens seguintes.';
 const PF2018_CMD_LEGISLACAO = 'Em cada um dos itens que se seguem, é apresentada uma situação hipotética, seguida de uma assertiva a ser julgada com base em disposições das Leis n.os 9.605/1998, 11.343/2006 e 13.445/2017.';
@@ -9568,4 +9623,5 @@ export const QUESTOES_REAIS_OFICIAIS: Questao[] = [
   ...QUESTOES_REAIS_PRF_2021,
   ...QUESTOES_REAIS_PRF_2021_I109_I120,
   ...QUESTOES_REAIS_PRF_2021_I90_I97,
+  ...QUESTOES_REAIS_PRF_2021_I86_I88,
 ];
