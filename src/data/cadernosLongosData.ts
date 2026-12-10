@@ -35,6 +35,7 @@ import {
   QUESTOES_REAIS_PF_2018,
   QUESTOES_REAIS_PF_2018_I41_I60,
   QUESTOES_REAIS_PF_2018_I61_I72,
+  QUESTOES_REAIS_PF_2018_I73_I80,
   QUESTOES_REAIS_PF_2021,
   QUESTOES_REAIS_PCMA_DELEGADO_2026,
   QUESTOES_REAIS_PCMA_DELEGADO_2026_Q35_Q40,
@@ -3260,6 +3261,12 @@ const CADERNOS_COMPLETOS_RAW: CadernoCompletoRaw[] = [
       blocoId: 'bloco-real-prf2021-penal-processual',
     })),
   },  {
+    id: 'caderno-real-pf2018-i73-i80', concursoId: 'pf-agente', titulo: 'Simulado Real PF 2018 Agente — itens oficiais válidos 73 a 80', subtitulo: 'Recorte oficial Certo/Errado Cebraspe de teoria de sistemas, Internet, multimídia, BrOffice e sistemas de informação. Não é a prova completa.', banca: 'CEBRASPE / CESPE', anoReferencia: 2018, formato: 'CERTO_ERRADO', duracaoMinutos: 14, fatorPenalidade: 1, notaCortePercentual: 50,
+    textosBase: [{ id: 'txt-real-pf2018-i73-i80', titulo: 'Recorte oficial PF 2018 — itens válidos 73–80', referencia: 'Caderno oficial Cebraspe PF 2018 Agente — itens válidos 73 a 80', categoria: 'LEGISLACAO_ESPECIAL', paragrafos: ['O item 77 foi anulado no gabarito definitivo e não integra este recorte.', 'Temas: teoria geral dos sistemas, ferramentas de busca, fluxo contínuo, multimídia, BrOffice Draw, teoria da informação e desenvolvimento de sistemas.'] }],
+    blocos: [{ id: 'bloco-real-pf2018-i73-i80', nome: 'Itens válidos 73–80 — Internet, Software e Sistemas', descricao: 'Teoria de sistemas, busca, multimídia, BrOffice e requisitos/projeto.', notaMinimaBloco: 4, questoesIds: ['real-pf2018-q73','real-pf2018-q74','real-pf2018-q75','real-pf2018-q76','real-pf2018-q78','real-pf2018-q79','real-pf2018-q80'] }],
+    questoes: QUESTOES_REAIS_PF_2018_I73_I80.map((q) => ({ ...q, textoBaseId: 'txt-real-pf2018-i73-i80', blocoId: 'bloco-real-pf2018-i73-i80' })),
+  },
+  {
     id: 'caderno-real-pf2018-i61-i72', concursoId: 'pf-agente', titulo: 'Simulado Real PF 2018 Agente — itens oficiais 61 a 72', subtitulo: 'Recorte oficial Certo/Errado Cebraspe de informática: redes, segurança, malware e computação em nuvem. Não é a prova completa.', banca: 'CEBRASPE / CESPE', anoReferencia: 2018, formato: 'CERTO_ERRADO', duracaoMinutos: 24, fatorPenalidade: 1, notaCortePercentual: 50,
     textosBase: [
       { id: 'txt-real-pf2018-i61-i72-marta', titulo: 'Situação de rede de Marta', referencia: 'Caderno oficial Cebraspe PF 2018 Agente — situação dos itens 61 a 65', categoria: 'LEGISLACAO_ESPECIAL', paragrafos: ['Marta utiliza uma estação de trabalho com Windows 10 conectada à rede local da empresa. Ela acessa sítios da intranet e da Internet pública. Após navegar por vários sítios, verificou o histórico e identificou acesso HTTP bem-sucedido ao endereço 172.20.1.1.', 'Os itens 66 a 69 tratam de proteção, segurança, vírus, worms e pragas virtuais.'] },
