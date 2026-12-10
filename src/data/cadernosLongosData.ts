@@ -51,6 +51,7 @@ import {
   QUESTOES_REAIS_PF_2018_I1_I8,
   QUESTOES_REAIS_PF_2018_I9_I11,
   QUESTOES_REAIS_PF_2018_I12_I24,
+  QUESTOES_REAIS_PF_2021_I9_I18,
   QUESTOES_REAIS_PF_2021_I1_I8,
   QUESTOES_REAIS_PF_2021,
   QUESTOES_REAIS_PCMA_DELEGADO_2026,
@@ -3335,6 +3336,12 @@ const CADERNOS_COMPLETOS_RAW: CadernoCompletoRaw[] = [
     textosBase: [{ id: 'txt-real-pf2018-i25-i28', titulo: 'Recorte oficial PF 2018 — itens 25–28', referencia: 'Caderno oficial Cebraspe PF 2018 Agente — itens 25 a 28', categoria: 'LEGISLACAO_ESPECIAL', paragrafos: ['Organização da administração pública, critério formal, desconcentração/descentralização, autotutela e controle judicial de atos discricionários.'] }],
     blocos: [{ id: 'bloco-real-pf2018-i25-i28', nome: 'Itens 25–28 — Organização e Controle Administrativo', descricao: 'Critério formal, descentralização, autotutela e controle judicial.', notaMinimaBloco: 2, questoesIds: ['real-pf2018-q25','real-pf2018-q26','real-pf2018-q27','real-pf2018-q28'] }],
     questoes: QUESTOES_REAIS_PF_2018_I25_I28.map((q) => ({ ...q, textoBaseId: 'txt-real-pf2018-i25-i28', blocoId: 'bloco-real-pf2018-i25-i28' })),
+  },
+  {
+    id: 'caderno-real-pf2021-i9-i18', concursoId: 'pf-agente', titulo: 'Simulado Real PF 2021 Agente — itens oficiais 9 a 18', subtitulo: 'Recorte oficial Certo/Errado Cebraspe do texto de Zygmunt Bauman sobre encarceramento. Não é a prova completa.', banca: 'CEBRASPE / CESPE', anoReferencia: 2021, formato: 'CERTO_ERRADO', duracaoMinutos: 20, fatorPenalidade: 1, notaCortePercentual: 50,
+    textosBase: [{ id: 'txt-real-pf2021-i9-i18', titulo: 'Texto 2A1-II — Globalização e prisões', referencia: 'Caderno oficial Cebraspe PF Agente 2021 — texto-base real dos itens 9 a 18', categoria: 'PORTUGUES', paragrafos: ['Cresce rapidamente, em quase todos os países, o número de pessoas na prisão ou que esperam prováveis sentenças de prisão. Em quase toda parte, a rede de prisões está se ampliando intensamente. Os gastos orçamentários do Estado com as forças da lei e da ordem, principalmente os efetivos policiais e os serviços penitenciários, crescem em todo o planeta. Mais importante, a proporção da população em conflito direto com a lei e sujeita à prisão cresce em ritmo que indica uma mudança mais que meramente quantitativa e sugere uma “significação muito ampliada da solução institucional como componente da política criminal” — e assinala, além disso, que muitos governos alimentam a pressuposição, que goza de amplo apoio na opinião pública, de que “há uma crescente necessidade de disciplinar importantes grupos e segmentos populacionais”.', 'A proporção da população que cumpre sentenças de prisão é distinta em cada país, refletindo idiossincrasias de tradições culturais e histórias de pensamento e de práticas penais, mas o rápido crescimento parece ser um fenômeno universal em toda a ponta “mais desenvolvida” do mundo.'] }],
+    blocos: [{ id: 'bloco-real-pf2021-i9-i18', nome: 'Itens 9–18 — Texto Zygmunt Bauman', descricao: 'Interpretação, pontuação, concordância e classes gramaticais.', notaMinimaBloco: 5, questoesIds: ['real-pf2021-i9','real-pf2021-i10','real-pf2021-i11','real-pf2021-i12','real-pf2021-i13','real-pf2021-i14','real-pf2021-i15','real-pf2021-i16','real-pf2021-i17','real-pf2021-i18'] }],
+    questoes: QUESTOES_REAIS_PF_2021_I9_I18.map((q) => ({ ...q, textoBaseId: 'txt-real-pf2021-i9-i18', blocoId: 'bloco-real-pf2021-i9-i18' })),
   },
   {
     id: 'caderno-real-pf2021-i1-i8', concursoId: 'pf-agente', titulo: 'Simulado Real PF 2021 Agente — itens oficiais 1 a 8', subtitulo: 'Recorte oficial Certo/Errado Cebraspe de interpretação e aspectos linguísticos do texto de Antônio Maria. Não é a prova completa.', banca: 'CEBRASPE / CESPE', anoReferencia: 2021, formato: 'CERTO_ERRADO', duracaoMinutos: 16, fatorPenalidade: 1, notaCortePercentual: 50,
