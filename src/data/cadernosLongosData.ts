@@ -26,6 +26,7 @@ import {
   QUESTOES_REAIS_PRF_2021_I109_I120,
   QUESTOES_REAIS_PRF_2021_I90_I97,
   QUESTOES_REAIS_PRF_2021_I86_I88,
+  QUESTOES_REAIS_PRF_2021_I71_I85,
   QUESTOES_REAIS_PF_2018,
   QUESTOES_REAIS_PF_2018_I41_I60,
   QUESTOES_REAIS_PF_2021,
@@ -3062,6 +3063,46 @@ const CADERNOS_COMPLETOS_RAW: CadernoCompletoRaw[] = [
       ...q,
       textoBaseId: 'txt-real-prf2021-final',
       blocoId: 'bloco-real-prf2021-final',
+    })),
+  },
+  {
+    id: 'caderno-real-prf2021-i71-i85',
+    concursoId: 'transito-nacional',
+    titulo: 'Simulado Real PRF 2021 — itens oficiais válidos 71 a 85',
+    subtitulo: 'Recorte oficial Certo/Errado Cebraspe da prova PRF 2021: tacógrafo, jornada, dimensões, peso e amarração de cargas. Não é a prova completa.',
+    banca: 'CEBRASPE / CESPE',
+    anoReferencia: 2021,
+    formato: 'CERTO_ERRADO',
+    duracaoMinutos: 26,
+    fatorPenalidade: 1,
+    notaCortePercentual: 50,
+    textosBase: [
+      {
+        id: 'txt-real-prf2021-i71-i85',
+        titulo: 'Recorte oficial PRF 2021 — trânsito, peso e carga',
+        referencia: 'Caderno oficial Cebraspe PRF 2021 — Policial Rodoviário Federal — itens válidos 71 a 85',
+        categoria: 'LEGISLACAO_ESPECIAL',
+        paragrafos: [
+          'Os itens 76 e 83 foram anulados no gabarito definitivo e não integram este recorte.',
+          'O recorte cobre registrador de velocidade e tempo, fiscalização de jornada, dimensões, peso, tolerância de balança e amarração de carga.',
+        ],
+      },
+    ],
+    blocos: [
+      {
+        id: 'bloco-real-prf2021-i71-i85',
+        nome: 'Itens válidos 71–85 — Trânsito, Peso e Carga',
+        descricao: 'Tacógrafo, direção e descanso, dimensões, peso bruto, balança rodoviária e amarração.',
+        notaMinimaBloco: 7,
+        questoesIds: [
+          'real-prf2021-i71', 'real-prf2021-i72', 'real-prf2021-i73', 'real-prf2021-i74', 'real-prf2021-i75', 'real-prf2021-i77', 'real-prf2021-i78', 'real-prf2021-i79', 'real-prf2021-i80', 'real-prf2021-i81', 'real-prf2021-i82', 'real-prf2021-i84', 'real-prf2021-i85',
+        ],
+      },
+    ],
+    questoes: QUESTOES_REAIS_PRF_2021_I71_I85.map((q) => ({
+      ...q,
+      textoBaseId: 'txt-real-prf2021-i71-i85',
+      blocoId: 'bloco-real-prf2021-i71-i85',
     })),
   },
   {
