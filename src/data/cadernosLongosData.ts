@@ -104,6 +104,7 @@ import {
   QUESTOES_REAIS_AGPEN_MA_2013_Q51_Q60,
   QUESTOES_REAIS_AGPEN_MA_2013_Q61_Q65,
   QUESTOES_REAIS_AGPEN_MA_2013_Q66_Q70,
+  QUESTOES_REAIS_PMMA_2012_COMBATENTE_Q1_Q10,
   QUESTOES_REAIS_PMMA_2012_COMBATENTE_Q21_Q30,
   QUESTOES_REAIS_PMMA_2012_COMBATENTE_Q31_Q40,
   QUESTOES_REAIS_PMMA_2012_COMBATENTE_Q41_Q50,
@@ -2436,6 +2437,24 @@ const CADERNOS_COMPLETOS_RAW: CadernoCompletoRaw[] = [
     textosBase: [{ id: 'txt-real-pmma2012-combatente-q31-q40', titulo: 'Informática — questões oficiais 31 a 40', referencia: 'Caderno oficial FGV SEGEP/MA Soldado Combatente 2012 · questões 31 a 40', categoria: 'CASO_POLICIAL', paragrafos: ['Questões incluídas: 31 a 40, completas.', 'As questões 34, 35 e 37 incorporam recortes visuais oficiais extraídos do caderno.', 'Gabarito definitivo oficial FGV verificado para Tipo 1 Branca.'] }],
     blocos: [{ id: 'bloco-real-pmma2012-combatente-informatica', nome: 'Questões 31–40 — Informática', descricao: 'Internet Explorer, PowerPoint, Excel, Windows Explorer, e-mail e formatação.', notaMinimaBloco: 5, questoesIds: QUESTOES_REAIS_PMMA_2012_COMBATENTE_Q31_Q40.map((q) => q.id) }],
     questoes: QUESTOES_REAIS_PMMA_2012_COMBATENTE_Q31_Q40.map((q) => ({ ...q, textoBaseId: 'txt-real-pmma2012-combatente-q31-q40', blocoId: 'bloco-real-pmma2012-combatente-informatica' })),
+  },
+  {
+    id: 'caderno-real-pmma2012-combatente-q1-q10',
+    concursoId: 'pmma-soldado',
+    titulo: 'Simulado Real PMMA Soldado Combatente 2012 — questões oficiais 1 a 10',
+    subtitulo: 'Recorte oficial verificado FGV da prova SEGEP/MA Soldado Combatente 2012 Tipo 1 Branca: dez questões completas de Língua Portuguesa, incluindo charge, gráfico e cartaz oficiais.',
+    banca: 'FGV',
+    anoReferencia: 2012,
+    formato: 'MULTIPLA_ESCOLHA',
+    duracaoMinutos: 25,
+    fatorPenalidade: 0,
+    notaCortePercentual: 50,
+    textosBase: [
+      { id: 'txt-real-pmma2012-combatente-q1-q10', titulo: 'Língua Portuguesa — questões oficiais 1 a 10', referencia: 'Caderno oficial FGV SEGEP/MA Soldado Combatente 2012 · questões 1 a 10', categoria: 'PORTUGUES', paragrafos: ['Questões incluídas: 1 a 10, completas.', 'As questões 1, 2 e 5 incorporam recortes visuais oficiais extraídos do caderno.', 'Gabarito definitivo oficial FGV verificado para Tipo 1 Branca.'] },
+      { id: 'txt-real-pmma2012-combatente-oab', titulo: 'OAB: reforma do Código Penal é um retrocesso na democracia do país', referencia: 'Jornal do Brasil, 30/10/2012 — texto-base oficial das questões 6 a 11', categoria: 'PORTUGUES', paragrafos: ['O anteprojeto de reforma do Código Penal, elaborado de modo açodado por uma comissão de juristas, atualmente em fase de tramitação no Senado Federal, vai representar um retrocesso para a democracia brasileira. A afirmação é do presidente da OAB do Rio de Janeiro (OAB-RJ), Wadih Damous, que promove seminário sobre a reforma do Código Penal. O Brasil possui a quarta população carcerária do mundo e um déficit de 200 mil vagas nos estabelecimentos prisionais.', 'Segundo Damous, não há dúvida de que o Código Penal brasileiro, em vigor desde 1942 e inspirado no código da Itália fascista de Mussolini, merece ser reformado. A questão é: como deve ser feita a reforma? Quais condutas merecem ser criminalizadas? Que políticas criminais e penitenciárias nosso país deve adotar? Com o desafio de unificar em um único código toda a legislação penal aprovada nas últimas décadas, a comissão não teve tempo de incorporar propostas da sociedade, tampouco de especialistas em Direito criminal.', 'No anteprojeto, a comissão de juristas chegou a aumentar penas e dificultar a concessão de benefícios aos que já estão presos, além de considerar, equivocadamente, que a prisão pode ser a solução para todos os males. No entanto, há algo de bom no debate: a proposta trouxe à tona temas considerados tabus e há muito evitados: aborto, eutanásia e prostituição.', 'O presidente da OAB acentuou que são temas impregnados de preconceitos e que precisam ser discutidos de modo multidisciplinar. Participam dos debates juristas, médicos, psicólogos e líderes sociais.'] }
+    ],
+    blocos: [{ id: 'bloco-real-pmma2012-combatente-portugues-q1-q10', nome: 'Questões 1–10 — Língua Portuguesa', descricao: 'Interpretação visual, segurança pública, título, autoridade, vocabulário e pontuação.', notaMinimaBloco: 5, questoesIds: QUESTOES_REAIS_PMMA_2012_COMBATENTE_Q1_Q10.map((q) => q.id) }],
+    questoes: QUESTOES_REAIS_PMMA_2012_COMBATENTE_Q1_Q10.map((q) => ({ ...q, textoBaseId: (q.numeroOriginal || 0) >= 6 ? 'txt-real-pmma2012-combatente-oab' : 'txt-real-pmma2012-combatente-q1-q10', blocoId: 'bloco-real-pmma2012-combatente-portugues-q1-q10' })),
   },
   {
     id: 'caderno-real-pmma2012-combatente-q21-q30',
