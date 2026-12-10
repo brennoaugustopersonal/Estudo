@@ -45,6 +45,7 @@ import {
   QUESTOES_REAIS_PF_2018_I92_I96,
   QUESTOES_REAIS_PF_2018_I97_I105,
   QUESTOES_REAIS_PF_2018_I106_I111,
+  QUESTOES_REAIS_PF_2018_I112_I120,
   QUESTOES_REAIS_PF_2018_I81_I83,
   QUESTOES_REAIS_PF_2018_I25_I28,
   QUESTOES_REAIS_PF_2018_I1_I8,
@@ -3333,6 +3334,12 @@ const CADERNOS_COMPLETOS_RAW: CadernoCompletoRaw[] = [
     textosBase: [{ id: 'txt-real-pf2018-i25-i28', titulo: 'Recorte oficial PF 2018 — itens 25–28', referencia: 'Caderno oficial Cebraspe PF 2018 Agente — itens 25 a 28', categoria: 'LEGISLACAO_ESPECIAL', paragrafos: ['Organização da administração pública, critério formal, desconcentração/descentralização, autotutela e controle judicial de atos discricionários.'] }],
     blocos: [{ id: 'bloco-real-pf2018-i25-i28', nome: 'Itens 25–28 — Organização e Controle Administrativo', descricao: 'Critério formal, descentralização, autotutela e controle judicial.', notaMinimaBloco: 2, questoesIds: ['real-pf2018-q25','real-pf2018-q26','real-pf2018-q27','real-pf2018-q28'] }],
     questoes: QUESTOES_REAIS_PF_2018_I25_I28.map((q) => ({ ...q, textoBaseId: 'txt-real-pf2018-i25-i28', blocoId: 'bloco-real-pf2018-i25-i28' })),
+  },
+  {
+    id: 'caderno-real-pf2018-i112-i120', concursoId: 'pf-agente', titulo: 'Simulado Real PF 2018 Agente — itens oficiais válidos 112 a 120', subtitulo: 'Recorte oficial Certo/Errado Cebraspe final de contabilidade; item 117 anulado excluído. Não é a prova completa.', banca: 'CEBRASPE / CESPE', anoReferencia: 2018, formato: 'CERTO_ERRADO', duracaoMinutos: 16, fatorPenalidade: 1, notaCortePercentual: 50,
+    textosBase: [{ id: 'txt-real-pf2018-i112-i120', titulo: 'Balancete, tabela contábil e NBC TSP', referencia: 'Caderno oficial Cebraspe PF Agente 2018 — comandos dos itens válidos 112 a 120', categoria: 'LEGISLACAO_ESPECIAL', paragrafos: ['Itens sobre balancete de verificação, tabela contábil de sociedade empresarial e disposto na Lei nº 6.404/1976/NBC TSP Estrutura Conceitual. O item 117 foi anulado no gabarito oficial definitivo e ficou fora do recorte.'] }],
+    blocos: [{ id: 'bloco-real-pf2018-i112-i120', nome: 'Itens 112–120 — Contabilidade Final', descricao: 'Balancete, ativo/lucro bruto, Lei 6.404 e características qualitativas.', notaMinimaBloco: 4, questoesIds: ["real-pf2018-i112", "real-pf2018-i113", "real-pf2018-i114", "real-pf2018-i115", "real-pf2018-i116", "real-pf2018-i118", "real-pf2018-i119", "real-pf2018-i120"] }],
+    questoes: QUESTOES_REAIS_PF_2018_I112_I120.map((q) => ({ ...q, textoBaseId: 'txt-real-pf2018-i112-i120', blocoId: 'bloco-real-pf2018-i112-i120' })),
   },
   {
     id: 'caderno-real-pf2018-i106-i111', concursoId: 'pf-agente', titulo: 'Simulado Real PF 2018 Agente — itens oficiais 106 a 111', subtitulo: 'Recorte oficial Certo/Errado Cebraspe de escrituração, regime de competência, desconto de duplicata e depreciação. Não é a prova completa.', banca: 'CEBRASPE / CESPE', anoReferencia: 2018, formato: 'CERTO_ERRADO', duracaoMinutos: 12, fatorPenalidade: 1, notaCortePercentual: 50,
