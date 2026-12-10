@@ -69,6 +69,7 @@ import {
   QUESTOES_REAIS_PCMA_DELEGADO_2026_Q71_Q80,
   QUESTOES_REAIS_PCMA_DELEGADO_2026_Q81_Q100,
   QUESTOES_REAIS_PCMA_DELEGADO_2026_Q2_Q21,
+  QUESTOES_REAIS_PF_2025_BLOCO2_I61_I96,
   QUESTOES_REAIS_PF_2025_BLOCO1,
   QUESTOES_REAIS_PF_2025_I1_I16,
   QUESTOES_REAIS_PF_2025_I35_I44,
@@ -1889,6 +1890,12 @@ const CADERNOS_COMPLETOS_RAW: CadernoCompletoRaw[] = [
             : 'txt-real-pcma2018-independente',
       blocoId: q.numeroOriginal <= 5 ? 'bloco-real-pcma2018-portugues' : 'bloco-real-pcma2018-administracao',
     })),
+  },
+  {
+    id: 'caderno-real-pf2025-bloco2-i61-i96', concursoId: 'pf-agente', titulo: 'Simulado Real PF 2025 Básicos Bloco II — itens oficiais 61 a 96', subtitulo: 'Recorte oficial Certo/Errado Cebraspe de informática básica. Não é a prova completa; itens anulados 62, 69, 85, 91 e 94 ficaram fora.', banca: 'CEBRASPE / CESPE', anoReferencia: 2025, formato: 'CERTO_ERRADO', duracaoMinutos: 62, fatorPenalidade: 1, notaCortePercentual: 50,
+    textosBase: [{ id: 'txt-real-pf2025-bloco2-informatica', titulo: 'Informática básica — Bloco II', referencia: 'Caderno oficial Cebraspe PF 2025 Conhecimentos Básicos Bloco II — comandos dos itens 61 a 96', categoria: 'LEGISLACAO_ESPECIAL', paragrafos: ['Itens sobre Internet, intranet, redes, proteção e segurança, computação em nuvem, teoria geral de sistemas, teoria da informação, bancos de dados, transmissão de dados, modelo OSI, Python, biometria, machine learning, Linux, DNS, ameaças digitais, SQL e APIs. Os itens 62, 69, 85, 91 e 94 constam anulados no gabarito oficial e não integram o recorte.'] }],
+    blocos: [{ id: 'bloco-real-pf2025-bloco2-informatica', nome: 'Itens 61–96 — Informática básica', descricao: 'Internet, redes, nuvem, dados, segurança, Linux, SQL e APIs.', notaMinimaBloco: 16, questoesIds: ['real-pf2025-i61','real-pf2025-i63','real-pf2025-i64','real-pf2025-i65','real-pf2025-i66','real-pf2025-i67','real-pf2025-i68','real-pf2025-i70','real-pf2025-i71','real-pf2025-i72','real-pf2025-i73','real-pf2025-i74','real-pf2025-i75','real-pf2025-i76','real-pf2025-i77','real-pf2025-i78','real-pf2025-i79','real-pf2025-i80','real-pf2025-i81','real-pf2025-i82','real-pf2025-i83','real-pf2025-i84','real-pf2025-i86','real-pf2025-i87','real-pf2025-i88','real-pf2025-i89','real-pf2025-i90','real-pf2025-i92','real-pf2025-i93','real-pf2025-i95','real-pf2025-i96'] }],
+    questoes: QUESTOES_REAIS_PF_2025_BLOCO2_I61_I96.map((q) => ({ ...q, textoBaseId: 'txt-real-pf2025-bloco2-informatica', blocoId: 'bloco-real-pf2025-bloco2-informatica' })),
   },
   {
     id: 'caderno-real-pf2025-i1-i16',
