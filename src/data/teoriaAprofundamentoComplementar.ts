@@ -861,4 +861,194 @@ export const TEORIA_APROFUNDAMENTO_COMPLEMENTAR: Record<string, ConteudoAprofund
       },
     ],
   },
+  'direito-digital-lgpd-marco-civil-iag': {
+    secoesDoutrina: [
+      {
+        titulo: '1. Núcleo normativo de Direito digital e prova eletrônica',
+        conteudo: 'A guarda de registros no Marco Civil distingue provedor de conexão e provedor de aplicação. A conexão é o acesso à rede; a aplicação é o serviço utilizado por meio dela. Operadoras guardam registros de conexão por 1 ano; provedores de aplicações guardam registros de acesso por 6 meses, em ambiente controlado e sob sigilo.',
+        pontosChave: ['Identifique o instituto jurídico antes de aplicar a regra', 'Diferencie regra geral, exceção e consequência processual'],
+      },
+      {
+        titulo: '2. Aplicação em questões Cebraspe',
+        conteudo: 'Na LGPD, a ANPD exerce fiscalização e os agentes regulados devem colaborar. Recusar atendimento, não enviar dados ou enviar informações fora do prazo pode caracterizar obstrução. Em investigação criminal, inteligência artificial generativa exige controle de racionalidade porque pode produzir alucinação e reforçar viés de confirmação.',
+        pontosChave: ['Leia a hipótese concreta antes de memorizar o resultado', 'Desconfie de generalizações absolutas ou automáticas'],
+      },
+    ],
+    exemploAplicado: {
+      titulo: 'Aplicação prática — Direito digital e prova eletrônica',
+      cenario: 'Uma questão apresenta caso concreto do edital PCMA Delegado e mistura a regra correta com uma solução aparentemente simples, mas juridicamente indevida.',
+      analisePassoAPasso: [
+        'Primeiro, delimite o instituto cobrado e a fonte normativa ou jurisprudencial aplicável.',
+        'Depois, confronte cada elemento do caso com os requisitos da regra, sem presumir efeito automático.',
+      ],
+      conclusaoBanca: 'A resposta correta é a que aplica a regra ao fato concreto, e não a que repete fórmula ampla ou automática.',
+    },
+    jurisprudenciaVinculada: ['Questões oficiais PCMA Delegado 2026 Cebraspe usadas como recorte de aplicação prática.'],
+    miniQuizFixacao: [
+      {
+        pergunta: 'Qual é a melhor estratégia inicial para resolver questão de Direito digital e prova eletrônica?',
+        opcoes: ['Identificar o instituto e seus requisitos antes de escolher a alternativa', 'Escolher sempre a alternativa mais ampla', 'Presumir que todo vício produz automaticamente o mesmo efeito'],
+        corretaIndex: 0,
+        explicacao: 'A banca explora a aplicação precisa da regra ao caso concreto, não apenas a memorização de conceitos.',
+      },
+      {
+        pergunta: 'Qual erro é mais frequente nesse tema?',
+        opcoes: ['Confundir regra geral com exceção ou tratá-las como equivalentes', 'Ler o enunciado completo', 'Comparar os requisitos antes de responder'],
+        corretaIndex: 0,
+        explicacao: 'A pegadinha típica altera um requisito ou transforma exceção em regra automática.',
+      },
+    ],
+  },
+  'responsabilidade-civil-nascituro-negocios': {
+    secoesDoutrina: [
+      {
+        titulo: '1. Núcleo normativo de Responsabilidade civil e negócios jurídicos',
+        conteudo: 'A Súmula 479 do STJ atribui às instituições financeiras responsabilidade por fortuito interno. Operação incompatível com o perfil do cliente, realizada de madrugada e sem bloqueio ou alerta, pode evidenciar falha no mecanismo antifraude.',
+        pontosChave: ['Identifique o instituto jurídico antes de aplicar a regra', 'Diferencie regra geral, exceção e consequência processual'],
+      },
+      {
+        titulo: '2. Aplicação em questões Cebraspe',
+        conteudo: 'O art. 2º do Código Civil estabelece que a personalidade começa do nascimento com vida, mas protege os direitos do nascituro desde a concepção. Isso não significa personalidade plena antes do nascimento. Nos negócios jurídicos, o dolo do representante convencional gera responsabilidade solidária; o do representante legal limita-se ao proveito do representado.',
+        pontosChave: ['Leia a hipótese concreta antes de memorizar o resultado', 'Desconfie de generalizações absolutas ou automáticas'],
+      },
+    ],
+    exemploAplicado: {
+      titulo: 'Aplicação prática — Responsabilidade civil e negócios jurídicos',
+      cenario: 'Uma questão apresenta caso concreto do edital PCMA Delegado e mistura a regra correta com uma solução aparentemente simples, mas juridicamente indevida.',
+      analisePassoAPasso: [
+        'Primeiro, delimite o instituto cobrado e a fonte normativa ou jurisprudencial aplicável.',
+        'Depois, confronte cada elemento do caso com os requisitos da regra, sem presumir efeito automático.',
+      ],
+      conclusaoBanca: 'A resposta correta é a que aplica a regra ao fato concreto, e não a que repete fórmula ampla ou automática.',
+    },
+    jurisprudenciaVinculada: ['Questões oficiais PCMA Delegado 2026 Cebraspe usadas como recorte de aplicação prática.'],
+    miniQuizFixacao: [
+      {
+        pergunta: 'Qual é a melhor estratégia inicial para resolver questão de Responsabilidade civil e negócios jurídicos?',
+        opcoes: ['Identificar o instituto e seus requisitos antes de escolher a alternativa', 'Escolher sempre a alternativa mais ampla', 'Presumir que todo vício produz automaticamente o mesmo efeito'],
+        corretaIndex: 0,
+        explicacao: 'A banca explora a aplicação precisa da regra ao caso concreto, não apenas a memorização de conceitos.',
+      },
+      {
+        pergunta: 'Qual erro é mais frequente nesse tema?',
+        opcoes: ['Confundir regra geral com exceção ou tratá-las como equivalentes', 'Ler o enunciado completo', 'Comparar os requisitos antes de responder'],
+        corretaIndex: 0,
+        explicacao: 'A pegadinha típica altera um requisito ou transforma exceção em regra automática.',
+      },
+    ],
+  },
+  'processo-civil-competencia-tutela-hc': {
+    secoesDoutrina: [
+      {
+        titulo: '1. Núcleo normativo de Processo civil e jurisdição',
+        conteudo: 'Competência territorial é relativa, sujeita a preclusão e não pode ser reconhecida de ofício. Conflito negativo entre juízos estaduais de primeiro grau do mesmo estado é julgado pelo tribunal de justiça respectivo.',
+        pontosChave: ['Identifique o instituto jurídico antes de aplicar a regra', 'Diferencie regra geral, exceção e consequência processual'],
+      },
+      {
+        titulo: '2. Aplicação em questões Cebraspe',
+        conteudo: 'A tutela de urgência pode ser requerida em ação de conhecimento e até antes da citação, mas não pode ser concedida de ofício. Imóvel situado no Brasil atrai competência exclusiva da jurisdição brasileira. Habeas corpus pode ser usado contra prisão civil ilegal, como prisão por alimentos após comprovada impossibilidade de pagamento.',
+        pontosChave: ['Leia a hipótese concreta antes de memorizar o resultado', 'Desconfie de generalizações absolutas ou automáticas'],
+      },
+    ],
+    exemploAplicado: {
+      titulo: 'Aplicação prática — Processo civil e jurisdição',
+      cenario: 'Uma questão apresenta caso concreto do edital PCMA Delegado e mistura a regra correta com uma solução aparentemente simples, mas juridicamente indevida.',
+      analisePassoAPasso: [
+        'Primeiro, delimite o instituto cobrado e a fonte normativa ou jurisprudencial aplicável.',
+        'Depois, confronte cada elemento do caso com os requisitos da regra, sem presumir efeito automático.',
+      ],
+      conclusaoBanca: 'A resposta correta é a que aplica a regra ao fato concreto, e não a que repete fórmula ampla ou automática.',
+    },
+    jurisprudenciaVinculada: ['Questões oficiais PCMA Delegado 2026 Cebraspe usadas como recorte de aplicação prática.'],
+    miniQuizFixacao: [
+      {
+        pergunta: 'Qual é a melhor estratégia inicial para resolver questão de Processo civil e jurisdição?',
+        opcoes: ['Identificar o instituto e seus requisitos antes de escolher a alternativa', 'Escolher sempre a alternativa mais ampla', 'Presumir que todo vício produz automaticamente o mesmo efeito'],
+        corretaIndex: 0,
+        explicacao: 'A banca explora a aplicação precisa da regra ao caso concreto, não apenas a memorização de conceitos.',
+      },
+      {
+        pergunta: 'Qual erro é mais frequente nesse tema?',
+        opcoes: ['Confundir regra geral com exceção ou tratá-las como equivalentes', 'Ler o enunciado completo', 'Comparar os requisitos antes de responder'],
+        corretaIndex: 0,
+        explicacao: 'A pegadinha típica altera um requisito ou transforma exceção em regra automática.',
+      },
+    ],
+  },
+  'direito-agrario-reforma-contratos-terras': {
+    secoesDoutrina: [
+      {
+        titulo: '1. Núcleo normativo de Direito agrário e terras protegidas',
+        conteudo: 'No Estatuto da Terra, a habilitação de beneficiário do PNRA observa limite de renda familiar proveniente de atividade não agrária: três salários mínimos mensais ou um salário mínimo per capita. Arrendamento rural não deve ser confundido com parceria.',
+        pontosChave: ['Identifique o instituto jurídico antes de aplicar a regra', 'Diferencie regra geral, exceção e consequência processual'],
+      },
+      {
+        titulo: '2. Aplicação em questões Cebraspe',
+        conteudo: 'Arrendamento é cessão de uso e gozo mediante retribuição; parceria envolve partilha de resultados e riscos. Contratos agrários podem ser verbais ou escritos e devem preservar recursos naturais. Terras indígenas e quilombolas possuem proteção própria, incluindo marcos demarcatórios, autodeclaração e políticas preferenciais.',
+        pontosChave: ['Leia a hipótese concreta antes de memorizar o resultado', 'Desconfie de generalizações absolutas ou automáticas'],
+      },
+    ],
+    exemploAplicado: {
+      titulo: 'Aplicação prática — Direito agrário e terras protegidas',
+      cenario: 'Uma questão apresenta caso concreto do edital PCMA Delegado e mistura a regra correta com uma solução aparentemente simples, mas juridicamente indevida.',
+      analisePassoAPasso: [
+        'Primeiro, delimite o instituto cobrado e a fonte normativa ou jurisprudencial aplicável.',
+        'Depois, confronte cada elemento do caso com os requisitos da regra, sem presumir efeito automático.',
+      ],
+      conclusaoBanca: 'A resposta correta é a que aplica a regra ao fato concreto, e não a que repete fórmula ampla ou automática.',
+    },
+    jurisprudenciaVinculada: ['Questões oficiais PCMA Delegado 2026 Cebraspe usadas como recorte de aplicação prática.'],
+    miniQuizFixacao: [
+      {
+        pergunta: 'Qual é a melhor estratégia inicial para resolver questão de Direito agrário e terras protegidas?',
+        opcoes: ['Identificar o instituto e seus requisitos antes de escolher a alternativa', 'Escolher sempre a alternativa mais ampla', 'Presumir que todo vício produz automaticamente o mesmo efeito'],
+        corretaIndex: 0,
+        explicacao: 'A banca explora a aplicação precisa da regra ao caso concreto, não apenas a memorização de conceitos.',
+      },
+      {
+        pergunta: 'Qual erro é mais frequente nesse tema?',
+        opcoes: ['Confundir regra geral com exceção ou tratá-las como equivalentes', 'Ler o enunciado completo', 'Comparar os requisitos antes de responder'],
+        corretaIndex: 0,
+        explicacao: 'A pegadinha típica altera um requisito ou transforma exceção em regra automática.',
+      },
+    ],
+  },
+  'responsabilidade-ambiental-unidades-conservacao-sancoes': {
+    secoesDoutrina: [
+      {
+        titulo: '1. Núcleo normativo de Responsabilidade ambiental e sanções',
+        conteudo: 'No processo administrativo ambiental, nulidade de intimação por edital depende de efetivo prejuízo à defesa, segundo tese repetitiva do STJ. A pretensão de executar multa ambiental prescreve em cinco anos do término do processo administrativo.',
+        pontosChave: ['Identifique o instituto jurídico antes de aplicar a regra', 'Diferencie regra geral, exceção e consequência processual'],
+      },
+      {
+        titulo: '2. Aplicação em questões Cebraspe',
+        conteudo: 'A reparação de dano ambiental possui proteção reforçada, mas não deve ser confundida com a multa administrativa. Nas unidades de conservação, ingressar sem licença portando instrumentos próprios para caça ou exploração configura crime específico. A substituição de pena depende dos requisitos legais e da vedação aplicável ao crime concreto.',
+        pontosChave: ['Leia a hipótese concreta antes de memorizar o resultado', 'Desconfie de generalizações absolutas ou automáticas'],
+      },
+    ],
+    exemploAplicado: {
+      titulo: 'Aplicação prática — Responsabilidade ambiental e sanções',
+      cenario: 'Uma questão apresenta caso concreto do edital PCMA Delegado e mistura a regra correta com uma solução aparentemente simples, mas juridicamente indevida.',
+      analisePassoAPasso: [
+        'Primeiro, delimite o instituto cobrado e a fonte normativa ou jurisprudencial aplicável.',
+        'Depois, confronte cada elemento do caso com os requisitos da regra, sem presumir efeito automático.',
+      ],
+      conclusaoBanca: 'A resposta correta é a que aplica a regra ao fato concreto, e não a que repete fórmula ampla ou automática.',
+    },
+    jurisprudenciaVinculada: ['Questões oficiais PCMA Delegado 2026 Cebraspe usadas como recorte de aplicação prática.'],
+    miniQuizFixacao: [
+      {
+        pergunta: 'Qual é a melhor estratégia inicial para resolver questão de Responsabilidade ambiental e sanções?',
+        opcoes: ['Identificar o instituto e seus requisitos antes de escolher a alternativa', 'Escolher sempre a alternativa mais ampla', 'Presumir que todo vício produz automaticamente o mesmo efeito'],
+        corretaIndex: 0,
+        explicacao: 'A banca explora a aplicação precisa da regra ao caso concreto, não apenas a memorização de conceitos.',
+      },
+      {
+        pergunta: 'Qual erro é mais frequente nesse tema?',
+        opcoes: ['Confundir regra geral com exceção ou tratá-las como equivalentes', 'Ler o enunciado completo', 'Comparar os requisitos antes de responder'],
+        corretaIndex: 0,
+        explicacao: 'A pegadinha típica altera um requisito ou transforma exceção em regra automática.',
+      },
+    ],
+  },
 };

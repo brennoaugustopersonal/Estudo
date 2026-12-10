@@ -65,6 +65,7 @@ export const DISCIPLINAS_CANONICAS_MAP: Record<string, string> = {
   'administracao-geral': 'Administração Gerencial, Orçamento Público e Finanças',
   'medicina-legal': 'Medicina Legal e Perícia Médico-Legal',
   criminologia: 'Criminologia',
+  'direito-digital-civil-agrario-ambiental': 'Direito Digital, Civil, Processual Civil, Agrário e Ambiental',
 };
 
 const TODAS_POLICIAS: ConcursoId[] = ['pcma-investigador', 'pf-agente', 'pmma-soldado', 'policia-penal', 'gmi-imperatriz'];

@@ -8,6 +8,96 @@ import type { ModuloDisciplinaTeoria, TopicoTeoriaItem } from './teoriaCompleta'
  */
 export const TEORIA_NOVOS_MODULOS_PCMA_2026: ModuloDisciplinaTeoria[] = [
   {
+    id: 'direito-digital-civil-agrario-ambiental',
+    nome: 'Direito Digital, Civil, Processual Civil, Agrário e Ambiental',
+    sigla: 'DIG/CIV/AGR/AMB',
+    concursosAlvo: ['pcma-investigador'],
+    descricao:
+      'Núcleo do Grupo I da prova PCMA Delegado 2026: direito digital, responsabilidade civil, negócios jurídicos, processo civil, reforma agrária, contratos agrários, terras indígenas/quilombolas e responsabilidade ambiental.',
+    topicos: [
+      {
+        id: 'direito-digital-lgpd-marco-civil-iag',
+        titulo: 'Direito Digital: LGPD, Marco Civil da Internet e Inteligência Artificial',
+        subtitulo: 'Fiscalização da ANPD, registros de conexão/acesso e limites probatórios da IAG',
+        artigosOuFundamentos: [
+          'LGPD: atuação fiscalizatória da ANPD e dever de colaboração dos agentes regulados',
+          'Marco Civil da Internet: registros de conexão por 1 ano e registros de acesso a aplicações por 6 meses, sob sigilo e ambiente controlado',
+          'STJ: relatório produzido por inteligência artificial generativa exige racionalidade, controle e fundamentação antes de uso decisório',
+        ],
+        resumoDoutrinario:
+          'O direito digital cobra a distinção entre provedor de conexão e provedor de aplicação. A conexão é o acesso à internet; a aplicação é o serviço utilizado sobre ela, como mensagens ou redes sociais. O Marco Civil impõe guarda de registros em ambiente controlado e sigiloso: em regra, 1 ano para registros de conexão e 6 meses para registros de acesso a aplicações. Na LGPD, a ANPD pode fiscalizar agentes de tratamento; recusar atendimento, omitir informações ou enviar dados intempestivamente pode caracterizar obstrução à fiscalização. Em prova criminal, inteligência artificial não deve ser tratada como fonte neutra e infalível: padrões estatísticos, alucinação e viés de confirmação exigem controle racional antes de qualquer uso decisório.',
+        questoesDisciplinaId: 'direito-digital-civil-agrario-ambiental',
+        armadilhaBanca:
+          'A banca mistura os prazos do Marco Civil e trata qualquer relatório de IA como prova técnica automaticamente válida.',
+        questoesRelacionadasIds: ['real-pcmadelegado2026-q03', 'real-pcmadelegado2026-q04'],
+      },
+      {
+        id: 'responsabilidade-civil-nascituro-negocios',
+        titulo: 'Responsabilidade Civil, Nascituro e Vícios dos Negócios Jurídicos',
+        subtitulo: 'Fortuito interno bancário, tutela do nascituro, simulação e dolo de representante',
+        artigosOuFundamentos: [
+          'Súmula 479 do STJ: instituições financeiras respondem por fortuito interno relativo a fraudes praticadas por terceiros',
+          'Código Civil, art. 2º: personalidade civil começa do nascimento com vida, mas a lei põe a salvo os direitos do nascituro desde a concepção',
+          'Código Civil: dolo do representante convencional gera responsabilidade solidária; dolo do representante legal limita-se ao proveito do representado',
+        ],
+        resumoDoutrinario:
+          'Na responsabilidade civil bancária, a ausência de bloqueio ou alerta diante de operação atípica pode evidenciar falha interna de segurança e atrair a Súmula 479 do STJ. A tutela do nascituro não deve ser confundida com personalidade plena desde a concepção: o Código Civil protege expectativas de direito, mas a personalidade civil começa com o nascimento com vida. Em negócios jurídicos, distinga nulidade, anulabilidade, simulação e vícios de consentimento. O dolo de representante convencional tem consequência mais intensa que o dolo de representante legal porque este último limita a responsabilidade do representado ao proveito obtido.',
+        questoesDisciplinaId: 'direito-digital-civil-agrario-ambiental',
+        armadilhaBanca:
+          'O erro clássico é afirmar que o nascituro possui personalidade civil plena desde a fecundação ou que qualquer fraude digital exclui automaticamente a responsabilidade do banco.',
+        questoesRelacionadasIds: ['real-pcmadelegado2026-q02', 'real-pcmadelegado2026-q05', 'real-pcmadelegado2026-q06'],
+      },
+      {
+        id: 'processo-civil-competencia-tutela-hc',
+        titulo: 'Processo Civil: Competência, Tutela de Urgência, Jurisdição Internacional e Habeas Corpus',
+        subtitulo: 'Competência territorial relativa, tutela não ex officio, imóveis no Brasil e HC contra prisão civil ilegal',
+        artigosOuFundamentos: [
+          'CPC: incompetência relativa não pode ser reconhecida de ofício e está sujeita a preclusão',
+          'CPC: tutela de urgência não pode ser concedida de ofício',
+          'Competência internacional: ações sobre imóveis situados no Brasil pertencem à jurisdição brasileira',
+        ],
+        resumoDoutrinario:
+          'Competência absoluta trata de matéria, função e hierarquia; competência relativa envolve principalmente território e pode se modificar por prorrogação ou preclusão. O juiz não declina de ofício de competência territorial. A tutela de urgência pode antecipar ou garantir resultado prático, mas depende de provocação da parte, não de iniciativa oficiosa. No plano internacional, imóvel situado no Brasil atrai competência exclusiva da jurisdição brasileira, impedindo execução de decisão estrangeira sobre a propriedade desse bem. Por fim, o habeas corpus pode ser usado contra coerção ilegal à liberdade no processo civil, como prisão por alimentos mantida apesar da impossibilidade comprovada de pagamento.',
+        questoesDisciplinaId: 'direito-digital-civil-agrario-ambiental',
+        armadilhaBanca:
+          'A pegadinha mais frequente é tratar competência territorial como absoluta ou autorizar tutela de ofício porque o réu estaria oculto.',
+        questoesRelacionadasIds: ['real-pcmadelegado2026-q09', 'real-pcmadelegado2026-q10', 'real-pcmadelegado2026-q11', 'real-pcmadelegado2026-q12'],
+      },
+      {
+        id: 'direito-agrario-reforma-contratos-terras',
+        titulo: 'Direito Agrário: Reforma Agrária, Contratos Agrários e Terras Indígenas/Quilombolas',
+        subtitulo: 'Habilitação ao PNRA, arrendamento/parceria, proteção de terras e procedimento quilombola',
+        artigosOuFundamentos: [
+          'Estatuto da Terra: renda familiar não agrária para habilitação ao PNRA observa limite de três salários mínimos mensais ou um salário mínimo per capita',
+          'Arrendamento rural não implica partilha de riscos; a partilha caracteriza a parceria rural',
+          'Remanescentes de quilombos têm direito a assistência técnica e financiamento preferenciais, e a autoidentificação é critério relevante',
+        ],
+        resumoDoutrinario:
+          'No direito agrário, a banca explora classificações contratuais e proteções fundiárias. Arrendamento rural é cessão de uso e gozo do imóvel mediante retribuição, sem a partilha de riscos própria da parceria. Contratos agrários podem ser verbais ou escritos, mas devem preservar cláusulas de conservação dos recursos naturais. Nas terras indígenas, danificar placas e marcos delimitadores configura infração aos direitos dos povos indígenas. Nas terras quilombolas, o procedimento administrativo reconhece a relevância da autodeclaração étnico-racial e a necessidade de políticas preferenciais de assistência técnica e financiamento.',
+        questoesDisciplinaId: 'direito-digital-civil-agrario-ambiental',
+        armadilhaBanca:
+          'A banca troca arrendamento por parceria e tenta restringir a autodeclaração quilombola ou negar tratamento preferencial aos remanescentes.',
+        questoesRelacionadasIds: ['real-pcmadelegado2026-q13', 'real-pcmadelegado2026-q14', 'real-pcmadelegado2026-q15', 'real-pcmadelegado2026-q16'],
+      },
+      {
+        id: 'responsabilidade-ambiental-unidades-conservacao-sancoes',
+        titulo: 'Responsabilidade Ambiental, Unidades de Conservação e Sanções',
+        subtitulo: 'Intimação por edital, prescrição, unidades de conservação e substituição de pena',
+        artigosOuFundamentos: [
+          'STJ: nulidade de intimação por edital em processo administrativo ambiental exige demonstração de efetivo prejuízo à defesa',
+          'STJ: pretensão de execução de multa ambiental prescreve em cinco anos do término do processo administrativo',
+          'Lei de Crimes Ambientais: penetração em unidade de conservação com instrumentos próprios para caça ou exploração tem pena de detenção e multa',
+        ],
+        resumoDoutrinario:
+          'A responsabilidade ambiental combina normas administrativas, civis e penais. No processo administrativo, o vício formal não gera nulidade automática se não houver prejuízo à defesa. A multa administrativa ambiental possui regime de prescrição próprio na execução. A reparação do dano ambiental tem proteção reforçada, mas a conversão da obrigação em perdas e danos deve ser analisada com cuidado. Nas unidades de conservação, condutas como ingressar com instrumentos destinados à caça ou à exploração de produtos configuram ilícitos específicos. Nas sanções, a substituição de pena privativa de liberdade depende dos requisitos legais e da vedação aplicável ao crime concreto.',
+        questoesDisciplinaId: 'direito-digital-civil-agrario-ambiental',
+        armadilhaBanca:
+          'A banca mistura prescrição da multa administrativa com imprescritibilidade da reparação ambiental e trata nulidades formais como automáticas.',
+        questoesRelacionadasIds: ['real-pcmadelegado2026-q17', 'real-pcmadelegado2026-q18', 'real-pcmadelegado2026-q20'],
+      },
+    ],
+  },
+  {
     id: 'administracao-geral-orcamento',
     nome: 'Administração Gerencial, Orçamento Público e Finanças',
     sigla: 'ADM/ORÇ',

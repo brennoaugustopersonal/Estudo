@@ -118,8 +118,8 @@ test('banco de questões supera 15.000 itens únicos, sem duplicação de ID ou 
   }
   assert.equal(
     mapaDisciplinas.size,
-    23,
-    `Esperado exatamente 23 disciplinas canônicas nas questões, encontrado ${mapaDisciplinas.size}`
+    24,
+    `Esperado exatamente 24 disciplinas canônicas nas questões, encontrado ${mapaDisciplinas.size}`
   );
   const nomesDisciplinas = Array.from(mapaDisciplinas.values());
   assert.equal(
@@ -159,8 +159,8 @@ test('distribuição de gabaritos é equilibrada sem viés artificial em uma ún
   );
 });
 
-test('teoria completa cobre 23 disciplinas, >= 140 tópicos e todas as questões relacionadas existem', () => {
-  assert.equal(TEORIA_COMPLETA_DATA.length, 23, 'Devem existir exatamente 23 disciplinas');
+test('teoria completa cobre 24 disciplinas, >= 140 tópicos e todas as questões relacionadas existem', () => {
+  assert.equal(TEORIA_COMPLETA_DATA.length, 24, 'Devem existir exatamente 24 disciplinas');
 
   const idsQuestoes = new Set(QUESTOES_DATA.map((q) => q.id));
   const idsTopicos = new Set<string>();

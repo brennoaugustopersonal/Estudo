@@ -81,8 +81,8 @@ describe('Integridade do Edital Verticalizado, Links Profundos e Manual Teórico
     }
   });
 
-  it('enriquece 100% dos tópicos nos 23 módulos com seções doutrinárias, caso aplicado e mini-quiz', () => {
-    assert.equal(TEORIA_COMPLETA_DATA.length, 23);
+  it('enriquece 100% dos tópicos nos 24 módulos com seções doutrinárias, caso aplicado e mini-quiz', () => {
+    assert.equal(TEORIA_COMPLETA_DATA.length, 24);
     const disciplinasQuestoesIds = new Set(QUESTOES_DATA.map((q) => q.disciplinaId));
     const diplomasLeiSecaIds = new Set(DIPLOMAS_LEI_SECA.map((d) => d.id));
 

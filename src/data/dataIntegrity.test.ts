@@ -48,11 +48,11 @@ test('QUESTOES_DATA tem IDs únicos, explicações completas (>= 80 chars), URLs
   assert.ok(ids.has('pfprf-forense-03'), 'Deve incluir Forense/COBIT PF');
 });
 
-test('TEORIA_COMPLETA_DATA tem 23 módulos, 163 tópicos 100% curados e questoesRelacionadasIds válidos', () => {
+test('TEORIA_COMPLETA_DATA tem 24 módulos, 168 tópicos 100% curados e questoesRelacionadasIds válidos', () => {
   assert.equal(
     TEORIA_COMPLETA_DATA.length,
-    23,
-    `Esperado exatamente 23 módulos, encontrado ${TEORIA_COMPLETA_DATA.length}`
+    24,
+    `Esperado exatamente 24 módulos, encontrado ${TEORIA_COMPLETA_DATA.length}`
   );
 
   const idsValidos = new Set(QUESTOES_DATA.map((q) => q.id));
@@ -106,6 +106,6 @@ test('TEORIA_COMPLETA_DATA tem 23 módulos, 163 tópicos 100% curados e questoes
     }
   }
 
-  assert.equal(totalTopicos, 163, `Esperado 163 tópicos teóricos, encontrado ${totalTopicos}`);
+  assert.equal(totalTopicos, 168, `Esperado 168 tópicos teóricos, encontrado ${totalTopicos}`);
 });
 

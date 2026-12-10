@@ -33,6 +33,7 @@ import {
   QUESTOES_REAIS_PCMA_DELEGADO_2026_Q65_Q70,
   QUESTOES_REAIS_PCMA_DELEGADO_2026_Q71_Q80,
   QUESTOES_REAIS_PCMA_DELEGADO_2026_Q81_Q100,
+  QUESTOES_REAIS_PCMA_DELEGADO_2026_Q2_Q21,
   QUESTOES_REAIS_PF_2025_BLOCO1,
   QUESTOES_REAIS_PF_2025_I1_I16,
   QUESTOES_REAIS_PF_2025_I35_I44,
@@ -2487,6 +2488,46 @@ const CADERNOS_COMPLETOS_RAW: CadernoCompletoRaw[] = [
       ...q,
       textoBaseId: 'txt-real-pmma2026-uc-logica',
       blocoId: 'bloco-real-pmma2026-uc-logica',
+    })),
+  },
+  {
+    id: 'caderno-real-pcmadelegado2026-q2-q21',
+    concursoId: 'pcma-investigador',
+    titulo: 'Simulado Real PCMA Delegado 2026 — questões oficiais válidas 2 a 21',
+    subtitulo: 'Recorte oficial múltipla escolha do caderno Cebraspe PCMA Delegado 2026: Direito Digital, Civil, Processual Civil, Agrário, Ambiental e início de Administrativo. Não é a prova completa.',
+    banca: 'CEBRASPE / CESPE',
+    anoReferencia: 2026,
+    formato: 'MULTIPLA_ESCOLHA',
+    duracaoMinutos: 54,
+    fatorPenalidade: 0,
+    notaCortePercentual: 50,
+    textosBase: [
+      {
+        id: 'txt-real-pcmadelegado2026-q2-21',
+        titulo: 'Comandos oficiais — PCMA Delegado 2026 q2–21',
+        referencia: 'Caderno oficial 244_PCMA_DELEGADO_001_01 — questões válidas 2 a 21',
+        categoria: 'LEGISLACAO_ESPECIAL',
+        paragrafos: [
+          'As questões 1, 7 e 19 foram anuladas no gabarito definitivo e não integram o recorte.',
+          'As questões válidas do intervalo cobriram responsabilidade civil bancária, LGPD, Marco Civil, nascituro, negócios jurídicos, processo civil, reforma agrária, terras indígenas/quilombolas, responsabilidade ambiental e regime jurídico-administrativo.',
+        ],
+      },
+    ],
+    blocos: [
+      {
+        id: 'bloco-real-pcmadelegado2026-q2-21',
+        nome: 'Questões válidas 2–21 — Direito Digital, Civil, Agrário, Ambiental e Administrativo',
+        descricao: 'Grupo I completo das questões válidas e primeira questão de Direito Administrativo.',
+        notaMinimaBloco: 9,
+        questoesIds: [
+          'real-pcmadelegado2026-q02', 'real-pcmadelegado2026-q03', 'real-pcmadelegado2026-q04', 'real-pcmadelegado2026-q05', 'real-pcmadelegado2026-q06', 'real-pcmadelegado2026-q08', 'real-pcmadelegado2026-q09', 'real-pcmadelegado2026-q10', 'real-pcmadelegado2026-q11', 'real-pcmadelegado2026-q12', 'real-pcmadelegado2026-q13', 'real-pcmadelegado2026-q14', 'real-pcmadelegado2026-q15', 'real-pcmadelegado2026-q16', 'real-pcmadelegado2026-q17', 'real-pcmadelegado2026-q18', 'real-pcmadelegado2026-q20', 'real-pcmadelegado2026-q21',
+        ],
+      },
+    ],
+    questoes: QUESTOES_REAIS_PCMA_DELEGADO_2026_Q2_Q21.map((q) => ({
+      ...q,
+      textoBaseId: 'txt-real-pcmadelegado2026-q2-21',
+      blocoId: 'bloco-real-pcmadelegado2026-q2-21',
     })),
   },
   {
