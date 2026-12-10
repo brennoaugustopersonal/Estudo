@@ -19,6 +19,7 @@ import {
   QUESTOES_REAIS_PCMA_2018_ESP_Q45_Q52,
   QUESTOES_REAIS_PCMA_2018_ESP_Q54_Q60,
   QUESTOES_REAIS_PCMA_2018_ESPECIFICAS,
+  QUESTOES_REAIS_PRF_2018_I63_I70,
   QUESTOES_REAIS_PRF_2018_I51_I60,
   QUESTOES_REAIS_PRF_2018_I41_I50,
   QUESTOES_REAIS_PRF_2018_I1_I20,
@@ -2912,6 +2913,12 @@ const CADERNOS_COMPLETOS_RAW: CadernoCompletoRaw[] = [
       textoBaseId: 'txt-real-depen2020-processo-direitos',
       blocoId: 'bloco-real-depen2020-processo-direitos',
     })),
+  },
+  {
+    id: 'caderno-real-prf2018-i63-i70', concursoId: 'transito-nacional', titulo: 'Simulado Real PRF 2018 — itens válidos 63 a 70', subtitulo: 'Recorte oficial Certo/Errado Cebraspe de infrações, sinalização e Sistema Nacional de Trânsito. Itens 61 e 62 anulados ficaram fora. Não é a prova completa.', banca: 'CEBRASPE / CESPE', anoReferencia: 2019, formato: 'CERTO_ERRADO', duracaoMinutos: 16, fatorPenalidade: 1, notaCortePercentual: 50,
+    textosBase: [{ id: 'txt-real-prf2018-sinalizacao-snt', titulo: 'Infrações, sinalização e SNT — itens 63 a 70', referencia: 'Caderno oficial Cebraspe PRF 2018 — comandos dos itens 63 a 70', categoria: 'LEGISLACAO_ESPECIAL', paragrafos: ['Itens 63–66: infrações administrativas, emissão de fumaça, atividade remunerada ao volante e veículo licenciado no exterior. Itens 67–68: velocidade máxima em rodovia rural de pista dupla e hierarquia da sinalização. Itens 69–70: papel da PRF no Sistema Nacional de Trânsito e natureza normativa/consultiva do CONTRAN.'] }],
+    blocos: [{ id: 'bloco-real-prf2018-sinalizacao-snt', nome: 'Itens válidos 63–70 — Infrações, sinalização e SNT', descricao: 'Medidas administrativas, velocidade, sinalização, PRF e CONTRAN.', notaMinimaBloco: 4, questoesIds: ['real-prf2018-i63','real-prf2018-i64','real-prf2018-i65','real-prf2018-i66','real-prf2018-i67','real-prf2018-i68','real-prf2018-i69','real-prf2018-i70'] }],
+    questoes: QUESTOES_REAIS_PRF_2018_I63_I70.map((q) => ({ ...q, textoBaseId: 'txt-real-prf2018-sinalizacao-snt', blocoId: 'bloco-real-prf2018-sinalizacao-snt' })),
   },
   {
     id: 'caderno-real-prf2018-i51-i60', concursoId: 'transito-nacional', titulo: 'Simulado Real PRF 2018 — itens oficiais 51 a 60', subtitulo: 'Recorte oficial Certo/Errado Cebraspe de crimes e infrações de trânsito no CTB. Não é a prova completa.', banca: 'CEBRASPE / CESPE', anoReferencia: 2019, formato: 'CERTO_ERRADO', duracaoMinutos: 20, fatorPenalidade: 1, notaCortePercentual: 50,
