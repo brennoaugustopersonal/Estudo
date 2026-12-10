@@ -53,6 +53,7 @@ import {
   QUESTOES_REAIS_PF_2018_I9_I11,
   QUESTOES_REAIS_PF_2018_I12_I24,
   QUESTOES_REAIS_PF_2021,
+  QUESTOES_REAIS_PF_2025_ESPECIFICO_I97_I120,
   QUESTOES_REAIS_PF_2025_BLOCO2_I61_I96,
   QUESTOES_REAIS_PF_2025_BLOCO1,
   QUESTOES_REAIS_PF_2025_I1_I16,
@@ -85,7 +86,7 @@ import {
 import { CADERNOS_COMPLETOS_DATA } from '../data/cadernosLongosData';
 
 test('questões reais oficiais possuem procedência, gabarito e comentário por alternativa', () => {
-  assert.equal(QUESTOES_REAIS_OFICIAIS.length, 766);
+  assert.equal(QUESTOES_REAIS_OFICIAIS.length, 787);
   assert.ok(QUESTOES_REAIS_OFICIAIS.every((q) => q.tipo === 'REAL'));
   assert.ok(QUESTOES_REAIS_OFICIAIS.every((q) => q.fonteOficialUrl.startsWith('https://')));
   assert.ok(QUESTOES_REAIS_OFICIAIS.every((q) => q.explicacao.length > 40));
@@ -94,7 +95,7 @@ test('questões reais oficiais possuem procedência, gabarito e comentário por 
   assert.ok(QUESTOES_REAIS_OFICIAIS.every((q) => idsBanco.has(q.id)), 'todas as questões reais devem entrar no banco geral');
   assert.equal(
     QUESTOES_DATA.filter((q) => q.tipo === 'REAL').length,
-    766,
+    787,
     'somente questões com caderno e gabarito oficial verificados podem permanecer como REAL'
   );
 
@@ -492,6 +493,9 @@ test('recortes reais PCMA e PF estão presentes nos cadernos longos com gabarito
   assert.deepEqual(QUESTOES_REAIS_PF_2025_BLOCO2_I61_I96.map((q) => q.numeroOriginal), [61, 63, 64, 65, 66, 67, 68, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 86, 87, 88, 89, 90, 92, 93, 95, 96]);
   assert.deepEqual(QUESTOES_REAIS_PF_2025_BLOCO2_I61_I96.map((q) => q.gabaritoOficial), ['C', 'E', 'C', 'E', 'C', 'E', 'E', 'E', 'E', 'C', 'E', 'C', 'C', 'E', 'E', 'E', 'E', 'C', 'C', 'C', 'E', 'C', 'C', 'E', 'C', 'E', 'C', 'E', 'C', 'E', 'E']);
   assert.ok(![62, 69, 85, 91, 94].some((n) => QUESTOES_REAIS_PF_2025_BLOCO2_I61_I96.some((q) => q.numeroOriginal === n)), 'Itens 62, 69, 85, 91 e 94 do Bloco II PF 2025 estão anulados e devem ficar fora');
+  assert.deepEqual(QUESTOES_REAIS_PF_2025_ESPECIFICO_I97_I120.map((q) => q.numeroOriginal), [97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 113, 114, 115, 116, 118, 119, 120]);
+  assert.deepEqual(QUESTOES_REAIS_PF_2025_ESPECIFICO_I97_I120.map((q) => q.gabaritoOficial), ['E', 'E', 'E', 'E', 'C', 'E', 'C', 'C', 'E', 'C', 'E', 'C', 'C', 'C', 'C', 'C', 'E', 'E', 'E', 'C', 'E']);
+  assert.ok(![111, 112, 117].some((n) => QUESTOES_REAIS_PF_2025_ESPECIFICO_I97_I120.some((q) => q.numeroOriginal === n)), 'Itens 111, 112 e 117 do específico PF 2025 Agente estão anulados e devem ficar fora');
 
   assert.equal(pmmaInicial.questoes.length, 21);
   assert.deepEqual(

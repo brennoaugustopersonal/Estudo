@@ -69,6 +69,7 @@ import {
   QUESTOES_REAIS_PCMA_DELEGADO_2026_Q71_Q80,
   QUESTOES_REAIS_PCMA_DELEGADO_2026_Q81_Q100,
   QUESTOES_REAIS_PCMA_DELEGADO_2026_Q2_Q21,
+  QUESTOES_REAIS_PF_2025_ESPECIFICO_I97_I120,
   QUESTOES_REAIS_PF_2025_BLOCO2_I61_I96,
   QUESTOES_REAIS_PF_2025_BLOCO1,
   QUESTOES_REAIS_PF_2025_I1_I16,
@@ -1890,6 +1891,12 @@ const CADERNOS_COMPLETOS_RAW: CadernoCompletoRaw[] = [
             : 'txt-real-pcma2018-independente',
       blocoId: q.numeroOriginal <= 5 ? 'bloco-real-pcma2018-portugues' : 'bloco-real-pcma2018-administracao',
     })),
+  },
+  {
+    id: 'caderno-real-pf2025-especifico-i97-i120', concursoId: 'pf-agente', titulo: 'Simulado Real PF 2025 Agente — itens específicos 97 a 120', subtitulo: 'Recorte oficial Certo/Errado Cebraspe do Bloco III — Conhecimentos Específicos de Agente. Não é a prova completa; itens anulados 111, 112 e 117 ficaram fora.', banca: 'CEBRASPE / CESPE', anoReferencia: 2025, formato: 'CERTO_ERRADO', duracaoMinutos: 42, fatorPenalidade: 1, notaCortePercentual: 50,
+    textosBase: [{ id: 'txt-real-pf2025-especifico-contabilidade', titulo: 'Contabilidade Geral — Conhecimentos Específicos Agente', referencia: 'Caderno oficial Cebraspe PF 2025 Conhecimentos Específicos Cargo 16 — comandos dos itens 97 a 120', categoria: 'LEGISLACAO_ESPECIAL', paragrafos: ['Itens sobre finalidade da contabilidade, patrimônio, atos e fatos administrativos, contas e plano de contas, escrituração, balancete, balanço patrimonial, DRE, operações contábeis e Estrutura Conceitual CPC 00 (R2). Os itens 111, 112 e 117 constam anulados no gabarito oficial e não integram o recorte.'] }],
+    blocos: [{ id: 'bloco-real-pf2025-especifico-contabilidade', nome: 'Itens 97–120 — Contabilidade Geral', descricao: 'Patrimônio, escrituração, demonstrações, operações e CPC 00.', notaMinimaBloco: 11, questoesIds: ['real-pf2025-i97','real-pf2025-i98','real-pf2025-i99','real-pf2025-i100','real-pf2025-i101','real-pf2025-i102','real-pf2025-i103','real-pf2025-i104','real-pf2025-i105','real-pf2025-i106','real-pf2025-i107','real-pf2025-i108','real-pf2025-i109','real-pf2025-i110','real-pf2025-i113','real-pf2025-i114','real-pf2025-i115','real-pf2025-i116','real-pf2025-i118','real-pf2025-i119','real-pf2025-i120'] }],
+    questoes: QUESTOES_REAIS_PF_2025_ESPECIFICO_I97_I120.map((q) => ({ ...q, textoBaseId: 'txt-real-pf2025-especifico-contabilidade', blocoId: 'bloco-real-pf2025-especifico-contabilidade' })),
   },
   {
     id: 'caderno-real-pf2025-bloco2-i61-i96', concursoId: 'pf-agente', titulo: 'Simulado Real PF 2025 Básicos Bloco II — itens oficiais 61 a 96', subtitulo: 'Recorte oficial Certo/Errado Cebraspe de informática básica. Não é a prova completa; itens anulados 62, 69, 85, 91 e 94 ficaram fora.', banca: 'CEBRASPE / CESPE', anoReferencia: 2025, formato: 'CERTO_ERRADO', duracaoMinutos: 62, fatorPenalidade: 1, notaCortePercentual: 50,
