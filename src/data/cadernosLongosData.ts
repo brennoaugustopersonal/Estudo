@@ -109,6 +109,7 @@ import {
   QUESTOES_REAIS_ANTRA_2013_Q21_Q30,
   QUESTOES_REAIS_ANTRA_2013_Q31_Q40,
   QUESTOES_REAIS_ANTRA_2013_Q41_Q50,
+  QUESTOES_REAIS_ANTRA_2013_Q51_Q60,
   QUESTOES_REAIS_ASTRA_2013_Q1_Q10,
   QUESTOES_REAIS_ASTRA_2013_Q12_Q20,
   QUESTOES_REAIS_ASTRA_2013_Q21_Q30,
@@ -2553,6 +2554,23 @@ const CADERNOS_COMPLETOS_RAW: CadernoCompletoRaw[] = [
     ],
     blocos: [{ id: 'bloco-real-astra2013-portugues-q12-q20', nome: 'Questões válidas 12–20 — Língua Portuguesa', descricao: 'Comprovação textual, demonstrativos, siglas, finalidade, concessão, ortografia, regência, complementos nominais e polêmica.', notaMinimaBloco: 4.5, questoesIds: QUESTOES_REAIS_ASTRA_2013_Q12_Q20.map((q) => q.id) }],
     questoes: QUESTOES_REAIS_ASTRA_2013_Q12_Q20.map((q) => ({ ...q, textoBaseId: 'txt-real-astra2013-educacao-transito-q12-q20', blocoId: 'bloco-real-astra2013-portugues-q12-q20' })),
+  },
+  {
+    id: 'caderno-real-antra2013-q51-q60',
+    concursoId: 'transito-nacional',
+    titulo: 'Simulado Real Analista de Trânsito DETRAN/MA 2013 — questões oficiais válidas 51 a 60',
+    subtitulo: 'Recorte oficial verificado FGV da prova DETRAN/MA Analista de Trânsito 2013 Tipo 1 Branca: nove questões válidas de Engenharia de Tráfego, excluída a questão 59 anulada oficialmente.',
+    banca: 'FGV',
+    anoReferencia: 2013,
+    formato: 'MULTIPLA_ESCOLHA',
+    duracaoMinutos: 23,
+    fatorPenalidade: 0,
+    notaCortePercentual: 50,
+    textosBase: [
+      { id: 'txt-real-antra2013-q51-q60', titulo: 'Engenharia de Tráfego — questões oficiais válidas 51 a 60', referencia: 'Caderno oficial FGV DETRAN/MA Analista de Trânsito 2013 · questões 51 a 60', categoria: 'OCORRENCIA_TRANSITO', paragrafos: ['Questões incluídas: 51 a 58 e 60, completas.', 'A questão 59 foi anulada oficialmente e não entra no recorte.', 'As figuras oficiais das questões 55, 56 e 58 foram extraídas do caderno e são exibidas nas próprias questões.', 'Gabarito definitivo oficial FGV verificado para Tipo 1 Branca.'] }
+    ],
+    blocos: [{ id: 'bloco-real-antra2013-engenharia-q51-q60', nome: 'Questões válidas 51–60 — Engenharia de Tráfego', descricao: 'Percepção-reação, frenagem, fluxo, greide, interseções, sinalização, rótulas e subsídios.', notaMinimaBloco: 4.5, questoesIds: QUESTOES_REAIS_ANTRA_2013_Q51_Q60.map((q) => q.id) }],
+    questoes: QUESTOES_REAIS_ANTRA_2013_Q51_Q60.map((q) => ({ ...q, textoBaseId: 'txt-real-antra2013-q51-q60', blocoId: 'bloco-real-antra2013-engenharia-q51-q60' })),
   },
   {
     id: 'caderno-real-antra2013-q41-q50',
