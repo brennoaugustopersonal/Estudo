@@ -110,6 +110,7 @@ import {
   QUESTOES_REAIS_ASTRA_2013_Q31_Q40,
   QUESTOES_REAIS_ASTRA_2013_Q41_Q50,
   QUESTOES_REAIS_ASTRA_2013_Q51_Q60,
+  QUESTOES_REAIS_ASTRA_2013_Q61_Q70,
   QUESTOES_REAIS_PMMA_2012_COMBATENTE_Q1_Q10,
   QUESTOES_REAIS_PMMA_2012_COMBATENTE_Q11_Q20,
   QUESTOES_REAIS_PMMA_2012_COMBATENTE_Q21_Q30,
@@ -2444,6 +2445,23 @@ const CADERNOS_COMPLETOS_RAW: CadernoCompletoRaw[] = [
     textosBase: [{ id: 'txt-real-pmma2012-combatente-q31-q40', titulo: 'Informática — questões oficiais 31 a 40', referencia: 'Caderno oficial FGV SEGEP/MA Soldado Combatente 2012 · questões 31 a 40', categoria: 'CASO_POLICIAL', paragrafos: ['Questões incluídas: 31 a 40, completas.', 'As questões 34, 35 e 37 incorporam recortes visuais oficiais extraídos do caderno.', 'Gabarito definitivo oficial FGV verificado para Tipo 1 Branca.'] }],
     blocos: [{ id: 'bloco-real-pmma2012-combatente-informatica', nome: 'Questões 31–40 — Informática', descricao: 'Internet Explorer, PowerPoint, Excel, Windows Explorer, e-mail e formatação.', notaMinimaBloco: 5, questoesIds: QUESTOES_REAIS_PMMA_2012_COMBATENTE_Q31_Q40.map((q) => q.id) }],
     questoes: QUESTOES_REAIS_PMMA_2012_COMBATENTE_Q31_Q40.map((q) => ({ ...q, textoBaseId: 'txt-real-pmma2012-combatente-q31-q40', blocoId: 'bloco-real-pmma2012-combatente-informatica' })),
+  },
+  {
+    id: 'caderno-real-astra2013-q61-q70',
+    concursoId: 'transito-nacional',
+    titulo: 'Simulado Real Assistente de Trânsito DETRAN/MA 2013 — questões oficiais 61 a 70',
+    subtitulo: 'Recorte oficial verificado FGV da prova DETRAN/MA Assistente de Trânsito 2013 Tipo 1 Branca: dez questões completas de Legislação Institucional e Constituição Estadual.',
+    banca: 'FGV',
+    anoReferencia: 2013,
+    formato: 'MULTIPLA_ESCOLHA',
+    duracaoMinutos: 25,
+    fatorPenalidade: 0,
+    notaCortePercentual: 50,
+    textosBase: [
+      { id: 'txt-real-astra2013-q61-q70', titulo: 'Legislação Institucional — questões oficiais 61 a 70', referencia: 'Caderno oficial FGV DETRAN/MA Assistente de Trânsito 2013 · questões 61 a 70', categoria: 'LEGISLACAO_ESPECIAL', paragrafos: ['Questões incluídas: 61 a 70, completas.', 'Conteúdo cobrado: Constituição do Maranhão, Lei 9.664/2012, Lei 6.107/1994, Lei 9.298/2010 e processo legislativo estadual.', 'Gabarito definitivo oficial FGV verificado para Tipo 1 Branca.'] }
+    ],
+    blocos: [{ id: 'bloco-real-astra2013-institucional-q61-q70', nome: 'Questões 61–70 — Legislação Institucional', descricao: 'Iniciativa privativa, municípios, carreiras, estatuto do servidor, atribuições e processo legislativo estadual.', notaMinimaBloco: 5, questoesIds: QUESTOES_REAIS_ASTRA_2013_Q61_Q70.map((q) => q.id) }],
+    questoes: QUESTOES_REAIS_ASTRA_2013_Q61_Q70.map((q) => ({ ...q, textoBaseId: 'txt-real-astra2013-q61-q70', blocoId: 'bloco-real-astra2013-institucional-q61-q70' })),
   },
   {
     id: 'caderno-real-astra2013-q51-q60',
