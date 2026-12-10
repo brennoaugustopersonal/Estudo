@@ -101,6 +101,8 @@ export interface Questao {
   formato: 'MULTIPLA_ESCOLHA' | 'CERTO_ERRADO';
   enunciado: string;
   textoBase?: string;
+  imagemBaseUrl?: string;
+  imagemBaseAlt?: string;
   alternativas?: QuestaoAlternativa[];
   gabaritoOficial: string;
   gabaritoPreliminar?: string;

@@ -405,6 +405,14 @@ export const CadernoLongoPlayer: React.FC<CadernoLongoPlayerProps> = ({ cadernoI
                     {comandoRevisao}
                   </div>
                 )}
+                {q.imagemBaseUrl && (
+                  <img
+                    src={q.imagemBaseUrl}
+                    alt={q.imagemBaseAlt || 'Figura oficial associada ao item'}
+                    className="max-h-64 max-w-full rounded-lg border border-slate-200 bg-white object-contain p-2"
+                    loading="lazy"
+                  />
+                )}
                 <p className="text-slate-800 whitespace-pre-line leading-relaxed">{q.enunciado}</p>
                 <QuestionExplanation questao={q} compact mostrarAcoes={false} />
               </div>
@@ -583,6 +591,20 @@ export const CadernoLongoPlayer: React.FC<CadernoLongoPlayerProps> = ({ cadernoI
               <div className="rounded-lg border border-slate-200 bg-slate-50 p-3.5 font-serif text-[15px] leading-relaxed text-slate-800 whitespace-pre-line">
                 {comandoQuestao}
               </div>
+            )}
+
+            {questao.imagemBaseUrl && (
+              <figure className="rounded-lg border border-slate-200 bg-white p-3">
+                <img
+                  src={questao.imagemBaseUrl}
+                  alt={questao.imagemBaseAlt || 'Figura oficial associada ao item'}
+                  className="mx-auto max-h-[360px] max-w-full object-contain"
+                  loading="lazy"
+                />
+                {questao.imagemBaseAlt && (
+                  <figcaption className="mt-2 text-center text-[11px] text-slate-500">{questao.imagemBaseAlt}</figcaption>
+                )}
+              </figure>
             )}
 
             <div className="font-serif text-[15px] leading-relaxed text-slate-900 whitespace-pre-line">

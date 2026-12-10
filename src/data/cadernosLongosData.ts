@@ -19,6 +19,8 @@ import {
   QUESTOES_REAIS_PCMA_2018_ESP_Q45_Q52,
   QUESTOES_REAIS_PCMA_2018_ESP_Q54_Q60,
   QUESTOES_REAIS_PCMA_2018_ESPECIFICAS,
+  QUESTOES_REAIS_PRF_2018_FIGURAS_I24_I26,
+  QUESTOES_REAIS_PRF_2018_FIGURAS_I82_I85,
   QUESTOES_REAIS_PRF_2018_I21_I40,
   QUESTOES_REAIS_PRF_2018_I81_I90,
   QUESTOES_REAIS_PRF_2018_I73_I80,
@@ -2916,6 +2918,18 @@ const CADERNOS_COMPLETOS_RAW: CadernoCompletoRaw[] = [
       textoBaseId: 'txt-real-depen2020-processo-direitos',
       blocoId: 'bloco-real-depen2020-processo-direitos',
     })),
+  },
+  {
+    id: 'caderno-real-prf2018-figuras-i24-i26', concursoId: 'transito-nacional', titulo: 'Simulado Real PRF 2018 — itens visuais 24 a 26', subtitulo: 'Recorte oficial Certo/Errado Cebraspe de vistas espaciais com figuras oficiais. Não é a prova completa.', banca: 'CEBRASPE / CESPE', anoReferencia: 2019, formato: 'CERTO_ERRADO', duracaoMinutos: 6, fatorPenalidade: 1, notaCortePercentual: 50,
+    textosBase: [{ id: 'txt-real-prf2018-solido-cubos', titulo: 'Vistas frontal, esquerda e superior — itens 24 a 26', referencia: 'Caderno oficial Cebraspe PRF 2018 — comando e figuras dos itens 24 a 26', categoria: 'CASO_POLICIAL', paragrafos: ['As figuras oficiais ilustram a vista frontal e a vista da esquerda de um sólido formado por cubos de mesmo tamanho. Em cada item, uma configuração deve ser julgada quanto à possibilidade de representar a vista superior do sólido. As imagens oficiais estão incorporadas aos itens.'] }],
+    blocos: [{ id: 'bloco-real-prf2018-solido-cubos', nome: 'Itens 24–26 — Vistas espaciais', descricao: 'Projeções ortogonais de sólido formado por cubos.', notaMinimaBloco: 1.5, questoesIds: ['real-prf2018-i24','real-prf2018-i25','real-prf2018-i26'] }],
+    questoes: QUESTOES_REAIS_PRF_2018_FIGURAS_I24_I26.map((q) => ({ ...q, textoBaseId: 'txt-real-prf2018-solido-cubos', blocoId: 'bloco-real-prf2018-solido-cubos' })),
+  },
+  {
+    id: 'caderno-real-prf2018-figuras-i82-i85', concursoId: 'transito-nacional', titulo: 'Simulado Real PRF 2018 — itens visuais 82, 84 e 85', subtitulo: 'Recorte oficial Certo/Errado Cebraspe de amarração de carga e dispositivos em motocicletas com figuras oficiais. Item 83 é anulado. Não é a prova completa.', banca: 'CEBRASPE / CESPE', anoReferencia: 2019, formato: 'CERTO_ERRADO', duracaoMinutos: 6, fatorPenalidade: 1, notaCortePercentual: 50,
+    textosBase: [{ id: 'txt-real-prf2018-figuras-contran', titulo: 'Figuras CONTRAN de carga e motocicletas — itens 82, 84 e 85', referencia: 'Caderno oficial Cebraspe PRF 2018 — comandos e figuras dos itens 82, 84 e 85', categoria: 'LEGISLACAO_ESPECIAL', paragrafos: ['Itens 82 e 84: requisitos mínimos de segurança para amarração de cargas transportadas em veículos de carga, incluindo carroceria aberta, baú frigorífico e baú lonado. Item 85: regras de circulação e dispositivos permitidos para transporte de galões em motocicletas. As imagens oficiais estão incorporadas aos itens.'] }],
+    blocos: [{ id: 'bloco-real-prf2018-figuras-contran', nome: 'Itens 82/84/85 — Figuras CONTRAN', descricao: 'Amarração de carga e dispositivos em motocicletas.', notaMinimaBloco: 1.5, questoesIds: ['real-prf2018-i82','real-prf2018-i84','real-prf2018-i85'] }],
+    questoes: QUESTOES_REAIS_PRF_2018_FIGURAS_I82_I85.map((q) => ({ ...q, textoBaseId: 'txt-real-prf2018-figuras-contran', blocoId: 'bloco-real-prf2018-figuras-contran' })),
   },
   {
     id: 'caderno-real-prf2018-i21-i40', concursoId: 'transito-nacional', titulo: 'Simulado Real PRF 2018 — itens válidos 21 a 40', subtitulo: 'Recorte oficial Certo/Errado Cebraspe de sequência, informática e física. Itens 24–26 dependem de figuras e itens 31/33 são anulados; por isso ficaram fora. Não é a prova completa.', banca: 'CEBRASPE / CESPE', anoReferencia: 2019, formato: 'CERTO_ERRADO', duracaoMinutos: 30, fatorPenalidade: 1, notaCortePercentual: 50,
