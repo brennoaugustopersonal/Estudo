@@ -83,6 +83,7 @@ import {
   QUESTOES_REAIS_ANTRA_2013_Q11_Q20,
   QUESTOES_REAIS_ANTRA_2013_Q21_Q30,
   QUESTOES_REAIS_ANTRA_2013_Q31_Q40,
+  QUESTOES_REAIS_ANTRA_2013_Q41_Q50,
   QUESTOES_REAIS_ASTRA_2013_Q1_Q10,
   QUESTOES_REAIS_ASTRA_2013_Q12_Q20,
   QUESTOES_REAIS_ASTRA_2013_Q21_Q30,
@@ -130,7 +131,7 @@ import {
 import { CADERNOS_COMPLETOS_DATA } from '../data/cadernosLongosData';
 
 test('questões reais oficiais possuem procedência, gabarito e comentário por alternativa', () => {
-  assert.equal(QUESTOES_REAIS_OFICIAIS.length, 1267);
+  assert.equal(QUESTOES_REAIS_OFICIAIS.length, 1277);
   assert.ok(QUESTOES_REAIS_OFICIAIS.every((q) => q.tipo === 'REAL'));
   assert.ok(QUESTOES_REAIS_OFICIAIS.every((q) => q.fonteOficialUrl.startsWith('https://')));
   assert.ok(QUESTOES_REAIS_OFICIAIS.every((q) => q.explicacao.length > 40));
@@ -139,7 +140,7 @@ test('questões reais oficiais possuem procedência, gabarito e comentário por 
   assert.ok(QUESTOES_REAIS_OFICIAIS.every((q) => idsBanco.has(q.id)), 'todas as questões reais devem entrar no banco geral');
   assert.equal(
     QUESTOES_DATA.filter((q) => q.tipo === 'REAL').length,
-    1267,
+    1277,
     'somente questões com caderno e gabarito oficial verificados podem permanecer como REAL'
   );
 
@@ -591,6 +592,8 @@ assert.deepEqual(QUESTOES_REAIS_ANTRA_2013_Q21_Q30.map((q) => q.numeroOriginal),
 assert.deepEqual(QUESTOES_REAIS_ANTRA_2013_Q21_Q30.map((q) => q.gabaritoOficial), ['A','C','D','D','A','B','A','E','A','A']);
 assert.deepEqual(QUESTOES_REAIS_ANTRA_2013_Q31_Q40.map((q) => q.numeroOriginal), Array.from({ length: 10 }, (_, i) => 31 + i));
 assert.deepEqual(QUESTOES_REAIS_ANTRA_2013_Q31_Q40.map((q) => q.gabaritoOficial), ['C','B','D','B','C','B','E','D','B','E']);
+assert.deepEqual(QUESTOES_REAIS_ANTRA_2013_Q41_Q50.map((q) => q.numeroOriginal), Array.from({ length: 10 }, (_, i) => 41 + i));
+assert.deepEqual(QUESTOES_REAIS_ANTRA_2013_Q41_Q50.map((q) => q.gabaritoOficial), ['D','C','C','C','E','A','A','B','E','E']);
 assert.deepEqual(QUESTOES_REAIS_ASTRA_2013_Q12_Q20.map((q) => q.numeroOriginal), Array.from({ length: 9 }, (_, i) => 12 + i));
 assert.deepEqual(QUESTOES_REAIS_ASTRA_2013_Q12_Q20.map((q) => q.gabaritoOficial), ['A','C','D','D','E','A','D','C','A']);
 assert.deepEqual(QUESTOES_REAIS_ASTRA_2013_Q21_Q30.map((q) => q.numeroOriginal), Array.from({ length: 10 }, (_, i) => 21 + i));

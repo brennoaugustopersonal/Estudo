@@ -108,6 +108,7 @@ import {
   QUESTOES_REAIS_ANTRA_2013_Q11_Q20,
   QUESTOES_REAIS_ANTRA_2013_Q21_Q30,
   QUESTOES_REAIS_ANTRA_2013_Q31_Q40,
+  QUESTOES_REAIS_ANTRA_2013_Q41_Q50,
   QUESTOES_REAIS_ASTRA_2013_Q1_Q10,
   QUESTOES_REAIS_ASTRA_2013_Q12_Q20,
   QUESTOES_REAIS_ASTRA_2013_Q21_Q30,
@@ -2552,6 +2553,23 @@ const CADERNOS_COMPLETOS_RAW: CadernoCompletoRaw[] = [
     ],
     blocos: [{ id: 'bloco-real-astra2013-portugues-q12-q20', nome: 'Questões válidas 12–20 — Língua Portuguesa', descricao: 'Comprovação textual, demonstrativos, siglas, finalidade, concessão, ortografia, regência, complementos nominais e polêmica.', notaMinimaBloco: 4.5, questoesIds: QUESTOES_REAIS_ASTRA_2013_Q12_Q20.map((q) => q.id) }],
     questoes: QUESTOES_REAIS_ASTRA_2013_Q12_Q20.map((q) => ({ ...q, textoBaseId: 'txt-real-astra2013-educacao-transito-q12-q20', blocoId: 'bloco-real-astra2013-portugues-q12-q20' })),
+  },
+  {
+    id: 'caderno-real-antra2013-q41-q50',
+    concursoId: 'transito-nacional',
+    titulo: 'Simulado Real Analista de Trânsito DETRAN/MA 2013 — questões oficiais 41 a 50',
+    subtitulo: 'Recorte oficial verificado FGV da prova DETRAN/MA Analista de Trânsito 2013 Tipo 1 Branca: dez questões completas de Legislação de Trânsito.',
+    banca: 'FGV',
+    anoReferencia: 2013,
+    formato: 'MULTIPLA_ESCOLHA',
+    duracaoMinutos: 25,
+    fatorPenalidade: 0,
+    notaCortePercentual: 50,
+    textosBase: [
+      { id: 'txt-real-antra2013-q41-q50', titulo: 'Legislação de Trânsito — questões oficiais 41 a 50', referencia: 'Caderno oficial FGV DETRAN/MA Analista de Trânsito 2013 · questões 41 a 50', categoria: 'LEGISLACAO_ESPECIAL', paragrafos: ['Questões incluídas: 41 a 50, completas.', 'Conteúdo cobrado: circulação, tipos de vias, eventos, licenciamento, RENAVAM, CNH, crianças, infrações gravíssimas, publicidade e preferência a pedestres.', 'Gabarito definitivo oficial FGV verificado para Tipo 1 Branca.'] }
+    ],
+    blocos: [{ id: 'bloco-real-antra2013-transito-q41-q50', nome: 'Questões 41–50 — Legislação de Trânsito', descricao: 'Normas de circulação, licenciamento, habilitação, publicidade e segurança de pedestres.', notaMinimaBloco: 5, questoesIds: QUESTOES_REAIS_ANTRA_2013_Q41_Q50.map((q) => q.id) }],
+    questoes: QUESTOES_REAIS_ANTRA_2013_Q41_Q50.map((q) => ({ ...q, textoBaseId: 'txt-real-antra2013-q41-q50', blocoId: 'bloco-real-antra2013-transito-q41-q50' })),
   },
   {
     id: 'caderno-real-antra2013-q31-q40',
