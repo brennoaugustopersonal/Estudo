@@ -105,6 +105,7 @@ import {
   QUESTOES_REAIS_AGPEN_MA_2013_Q61_Q65,
   QUESTOES_REAIS_AGPEN_MA_2013_Q66_Q70,
   QUESTOES_REAIS_ANTRA_2013_Q1_Q10,
+  QUESTOES_REAIS_ANTRA_2013_Q11_Q20,
   QUESTOES_REAIS_ASTRA_2013_Q1_Q10,
   QUESTOES_REAIS_ASTRA_2013_Q12_Q20,
   QUESTOES_REAIS_ASTRA_2013_Q21_Q30,
@@ -2549,6 +2550,26 @@ const CADERNOS_COMPLETOS_RAW: CadernoCompletoRaw[] = [
     ],
     blocos: [{ id: 'bloco-real-astra2013-portugues-q12-q20', nome: 'Questões válidas 12–20 — Língua Portuguesa', descricao: 'Comprovação textual, demonstrativos, siglas, finalidade, concessão, ortografia, regência, complementos nominais e polêmica.', notaMinimaBloco: 4.5, questoesIds: QUESTOES_REAIS_ASTRA_2013_Q12_Q20.map((q) => q.id) }],
     questoes: QUESTOES_REAIS_ASTRA_2013_Q12_Q20.map((q) => ({ ...q, textoBaseId: 'txt-real-astra2013-educacao-transito-q12-q20', blocoId: 'bloco-real-astra2013-portugues-q12-q20' })),
+  },
+  {
+    id: 'caderno-real-antra2013-q11-q20',
+    concursoId: 'transito-nacional',
+    titulo: 'Simulado Real Analista de Trânsito DETRAN/MA 2013 — questões oficiais 11 a 20',
+    subtitulo: 'Recorte oficial verificado FGV da prova DETRAN/MA Analista de Trânsito 2013 Tipo 1 Branca: cinco questões finais de Português e cinco iniciais de Raciocínio Lógico-matemático.',
+    banca: 'FGV',
+    anoReferencia: 2013,
+    formato: 'MULTIPLA_ESCOLHA',
+    duracaoMinutos: 25,
+    fatorPenalidade: 0,
+    notaCortePercentual: 50,
+    textosBase: [
+      { id: 'txt-real-antra2013-q11-q20', titulo: 'Questões oficiais 11 a 20', referencia: 'Caderno oficial FGV DETRAN/MA Analista de Trânsito 2013 · questões 11 a 20', categoria: 'PORTUGUES', paragrafos: ['Questões 11 a 15 dependem do texto “Não é a chuva”, transcrito integralmente em cada questão.', 'Questões 16 a 20 são de raciocínio lógico-matemático e independem de texto-base externo.', 'A questão 17 preserva o gabarito oficial B e documenta explicitamente a tensão matemática da contagem literal, que indicaria 48.', 'Gabarito definitivo oficial FGV verificado para Tipo 1 Branca.'] }
+    ],
+    blocos: [
+      { id: 'bloco-real-antra2013-portugues-q11-q15', nome: 'Questões 11–15 — Português', descricao: 'Interpretação do artigo de opinião e mecanismos de referência/reescrita.', notaMinimaBloco: 2.5, questoesIds: QUESTOES_REAIS_ANTRA_2013_Q11_Q20.filter((q) => Number(q.numeroOriginal) <= 15).map((q) => q.id) },
+      { id: 'bloco-real-antra2013-logica-q16-q20', nome: 'Questões 16–20 — Raciocínio Lógico', descricao: 'Equivalência, contagem, negação, probabilidade e pontos de infrações.', notaMinimaBloco: 2.5, questoesIds: QUESTOES_REAIS_ANTRA_2013_Q11_Q20.filter((q) => Number(q.numeroOriginal) >= 16).map((q) => q.id) },
+    ],
+    questoes: QUESTOES_REAIS_ANTRA_2013_Q11_Q20.map((q) => ({ ...q, textoBaseId: 'txt-real-antra2013-q11-q20', blocoId: Number(q.numeroOriginal) <= 15 ? 'bloco-real-antra2013-portugues-q11-q15' : 'bloco-real-antra2013-logica-q16-q20' })),
   },
   {
     id: 'caderno-real-antra2013-q1-q10',
