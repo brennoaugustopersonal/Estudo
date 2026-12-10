@@ -64,6 +64,7 @@ import {
   QUESTOES_REAIS_PMMA_2026_I1_I21,
   QUESTOES_REAIS_PMMA_2026_I36_I44,
   QUESTOES_REAIS_PMMA_2026_I45_I50,
+  QUESTOES_REAIS_PRF_2018_I1_I20,
   QUESTOES_REAIS_PRF_2018,
   QUESTOES_REAIS_PRF_2018_I101_I110,
   QUESTOES_REAIS_PRF_2018_I111_I120,
@@ -86,7 +87,7 @@ import {
 import { CADERNOS_COMPLETOS_DATA } from '../data/cadernosLongosData';
 
 test('questões reais oficiais possuem procedência, gabarito e comentário por alternativa', () => {
-  assert.equal(QUESTOES_REAIS_OFICIAIS.length, 787);
+  assert.equal(QUESTOES_REAIS_OFICIAIS.length, 806);
   assert.ok(QUESTOES_REAIS_OFICIAIS.every((q) => q.tipo === 'REAL'));
   assert.ok(QUESTOES_REAIS_OFICIAIS.every((q) => q.fonteOficialUrl.startsWith('https://')));
   assert.ok(QUESTOES_REAIS_OFICIAIS.every((q) => q.explicacao.length > 40));
@@ -95,7 +96,7 @@ test('questões reais oficiais possuem procedência, gabarito e comentário por 
   assert.ok(QUESTOES_REAIS_OFICIAIS.every((q) => idsBanco.has(q.id)), 'todas as questões reais devem entrar no banco geral');
   assert.equal(
     QUESTOES_DATA.filter((q) => q.tipo === 'REAL').length,
-    787,
+    806,
     'somente questões com caderno e gabarito oficial verificados podem permanecer como REAL'
   );
 
@@ -496,6 +497,9 @@ test('recortes reais PCMA e PF estão presentes nos cadernos longos com gabarito
   assert.deepEqual(QUESTOES_REAIS_PF_2025_ESPECIFICO_I97_I120.map((q) => q.numeroOriginal), [97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 113, 114, 115, 116, 118, 119, 120]);
   assert.deepEqual(QUESTOES_REAIS_PF_2025_ESPECIFICO_I97_I120.map((q) => q.gabaritoOficial), ['E', 'E', 'E', 'E', 'C', 'E', 'C', 'C', 'E', 'C', 'E', 'C', 'C', 'C', 'C', 'C', 'E', 'E', 'E', 'C', 'E']);
   assert.ok(![111, 112, 117].some((n) => QUESTOES_REAIS_PF_2025_ESPECIFICO_I97_I120.some((q) => q.numeroOriginal === n)), 'Itens 111, 112 e 117 do específico PF 2025 Agente estão anulados e devem ficar fora');
+  assert.deepEqual(QUESTOES_REAIS_PRF_2018_I1_I20.map((q) => q.numeroOriginal), [1, 2, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20]);
+  assert.deepEqual(QUESTOES_REAIS_PRF_2018_I1_I20.map((q) => q.gabaritoOficial), ['C', 'E', 'C', 'E', 'C', 'E', 'E', 'C', 'C', 'E', 'C', 'C', 'E', 'E', 'E', 'E', 'C', 'C', 'E']);
+  assert.equal(QUESTOES_REAIS_PRF_2018_I1_I20.some((q) => q.numeroOriginal === 3), false, 'Item 3 PRF 2018 está anulado e deve ficar fora');
 
   assert.equal(pmmaInicial.questoes.length, 21);
   assert.deepEqual(

@@ -19,6 +19,7 @@ import {
   QUESTOES_REAIS_PCMA_2018_ESP_Q45_Q52,
   QUESTOES_REAIS_PCMA_2018_ESP_Q54_Q60,
   QUESTOES_REAIS_PCMA_2018_ESPECIFICAS,
+  QUESTOES_REAIS_PRF_2018_I1_I20,
   QUESTOES_REAIS_PRF_2018,
   QUESTOES_REAIS_PRF_2018_I101_I110,
   QUESTOES_REAIS_PRF_2018_I111_I120,
@@ -95,6 +96,14 @@ type QuestaoCadernoRaw = Omit<
 type CadernoCompletoRaw = Omit<CadernoCompletoOficial, 'questoes'> & {
   questoes: QuestaoCadernoRaw[];
 };
+
+function paragrafosTextoBasePorNumero(
+  questoes: Array<{ textoBase?: string; numeroOriginal?: number }>,
+  numero: number
+): string[] {
+  const texto = questoes.find((q) => q.numeroOriginal === numero)?.textoBase || '';
+  return texto.split(/\n\s*\n/).map((parte) => parte.trim()).filter(Boolean);
+}
 
 const CADERNOS_COMPLETOS_RAW: CadernoCompletoRaw[] = [
   // =========================================================
@@ -2901,6 +2910,16 @@ const CADERNOS_COMPLETOS_RAW: CadernoCompletoRaw[] = [
       textoBaseId: 'txt-real-depen2020-processo-direitos',
       blocoId: 'bloco-real-depen2020-processo-direitos',
     })),
+  },
+  {
+    id: 'caderno-real-prf2018-i1-i20', concursoId: 'transito-nacional', titulo: 'Simulado Real PRF 2018 — itens oficiais 1 a 20', subtitulo: 'Recorte oficial Certo/Errado Cebraspe de Língua Portuguesa. Não é a prova completa; item anulado 3 ficou fora.', banca: 'CEBRASPE / CESPE', anoReferencia: 2019, formato: 'CERTO_ERRADO', duracaoMinutos: 38, fatorPenalidade: 1, notaCortePercentual: 50,
+    textosBase: [
+      { id: 'txt-real-prf2018-luz', titulo: 'Texto I — “Luz! Mais luz”, de Reinaldo Moraes', referencia: 'Caderno oficial Cebraspe PRF 2018 — base dos itens 1 a 9', categoria: 'PORTUGUES', paragrafos: paragrafosTextoBasePorNumero(QUESTOES_REAIS_PRF_2018_I1_I20, 1) },
+      { id: 'txt-real-prf2018-trabalho', titulo: 'Texto II — “Trabalho”, de Thiago de Mello', referencia: 'Caderno oficial Cebraspe PRF 2018 — base dos itens 10 a 16', categoria: 'PORTUGUES', paragrafos: paragrafosTextoBasePorNumero(QUESTOES_REAIS_PRF_2018_I1_I20, 10) },
+      { id: 'txt-real-prf2018-homonimo', titulo: 'Texto III — “Homônimo”, de João Anzanello Carrascoza', referencia: 'Caderno oficial Cebraspe PRF 2018 — base dos itens 17 a 20', categoria: 'PORTUGUES', paragrafos: paragrafosTextoBasePorNumero(QUESTOES_REAIS_PRF_2018_I1_I20, 17) },
+    ],
+    blocos: [{ id: 'bloco-real-prf2018-portugues', nome: 'Itens 1–20 — Língua Portuguesa', descricao: 'Interpretação, gramática e coesão textual.', notaMinimaBloco: 10, questoesIds: ['real-prf2018-i1','real-prf2018-i2','real-prf2018-i4','real-prf2018-i5','real-prf2018-i6','real-prf2018-i7','real-prf2018-i8','real-prf2018-i9','real-prf2018-i10','real-prf2018-i11','real-prf2018-i12','real-prf2018-i13','real-prf2018-i14','real-prf2018-i15','real-prf2018-i16','real-prf2018-i17','real-prf2018-i18','real-prf2018-i19','real-prf2018-i20'] }],
+    questoes: QUESTOES_REAIS_PRF_2018_I1_I20.map((q) => ({ ...q, textoBaseId: (q.numeroOriginal || 0) <= 9 ? 'txt-real-prf2018-luz' : (q.numeroOriginal || 0) <= 16 ? 'txt-real-prf2018-trabalho' : 'txt-real-prf2018-homonimo', blocoId: 'bloco-real-prf2018-portugues' })),
   },
   {
     id: 'caderno-real-prf2018-i92-i100',
