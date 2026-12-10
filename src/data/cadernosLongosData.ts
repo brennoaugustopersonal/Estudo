@@ -51,6 +51,7 @@ import {
   QUESTOES_REAIS_PF_2018_I1_I8,
   QUESTOES_REAIS_PF_2018_I9_I11,
   QUESTOES_REAIS_PF_2018_I12_I24,
+  QUESTOES_REAIS_PF_2021_I61_I80,
   QUESTOES_REAIS_PF_2021_I49_I60,
   QUESTOES_REAIS_PF_2021_I37_I48,
   QUESTOES_REAIS_PF_2021_I19_I24,
@@ -3339,6 +3340,12 @@ const CADERNOS_COMPLETOS_RAW: CadernoCompletoRaw[] = [
     textosBase: [{ id: 'txt-real-pf2018-i25-i28', titulo: 'Recorte oficial PF 2018 — itens 25–28', referencia: 'Caderno oficial Cebraspe PF 2018 Agente — itens 25 a 28', categoria: 'LEGISLACAO_ESPECIAL', paragrafos: ['Organização da administração pública, critério formal, desconcentração/descentralização, autotutela e controle judicial de atos discricionários.'] }],
     blocos: [{ id: 'bloco-real-pf2018-i25-i28', nome: 'Itens 25–28 — Organização e Controle Administrativo', descricao: 'Critério formal, descentralização, autotutela e controle judicial.', notaMinimaBloco: 2, questoesIds: ['real-pf2018-q25','real-pf2018-q26','real-pf2018-q27','real-pf2018-q28'] }],
     questoes: QUESTOES_REAIS_PF_2018_I25_I28.map((q) => ({ ...q, textoBaseId: 'txt-real-pf2018-i25-i28', blocoId: 'bloco-real-pf2018-i25-i28' })),
+  },
+  {
+    id: 'caderno-real-pf2021-i61-i80', concursoId: 'pf-agente', titulo: 'Simulado Real PF 2021 Agente — itens oficiais 61 a 80', subtitulo: 'Recorte oficial Certo/Errado Cebraspe de informática, redes, segurança, nuvem e sistemas. Não é a prova completa.', banca: 'CEBRASPE / CESPE', anoReferencia: 2021, formato: 'CERTO_ERRADO', duracaoMinutos: 40, fatorPenalidade: 1, notaCortePercentual: 50,
+    textosBase: [{ id: 'txt-real-pf2021-i61-i80', titulo: 'Informática e sistemas', referencia: 'Caderno oficial Cebraspe PF Agente 2021 — comandos dos itens 61 a 80', categoria: 'LEGISLACAO_ESPECIAL', paragrafos: ['Itens sobre Internet, intranet, Linux, Excel, redes TCP/IP, proteção e segurança, cloud computing, teoria geral de sistemas, gráfico de idade dos traficantes e conceitos de redes.'] }],
+    blocos: [{ id: 'bloco-real-pf2021-i61-i80', nome: 'Itens 61–80 — Informática', descricao: 'Internet, Excel, redes, segurança, nuvem, sistemas e dados/informação.', notaMinimaBloco: 10, questoesIds: ['real-pf2021-i61','real-pf2021-i62','real-pf2021-i63','real-pf2021-i64','real-pf2021-i65','real-pf2021-i66','real-pf2021-i67','real-pf2021-i68','real-pf2021-i69','real-pf2021-i70','real-pf2021-i71','real-pf2021-i72','real-pf2021-i73','real-pf2021-i74','real-pf2021-i75','real-pf2021-i76','real-pf2021-i77','real-pf2021-i78','real-pf2021-i79','real-pf2021-i80'] }],
+    questoes: QUESTOES_REAIS_PF_2021_I61_I80.map((q) => ({ ...q, textoBaseId: 'txt-real-pf2021-i61-i80', blocoId: 'bloco-real-pf2021-i61-i80' })),
   },
   {
     id: 'caderno-real-pf2021-i49-i60', concursoId: 'pf-agente', titulo: 'Simulado Real PF 2021 Agente — itens oficiais 49 a 60', subtitulo: 'Recorte oficial Certo/Errado Cebraspe de contagem, argumentação lógica e conjuntos. Não é a prova completa.', banca: 'CEBRASPE / CESPE', anoReferencia: 2021, formato: 'CERTO_ERRADO', duracaoMinutos: 24, fatorPenalidade: 1, notaCortePercentual: 50,
