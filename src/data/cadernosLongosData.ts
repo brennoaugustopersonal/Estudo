@@ -109,6 +109,7 @@ import {
   QUESTOES_REAIS_ASTRA_2013_Q21_Q30,
   QUESTOES_REAIS_ASTRA_2013_Q31_Q40,
   QUESTOES_REAIS_ASTRA_2013_Q41_Q50,
+  QUESTOES_REAIS_ASTRA_2013_Q51_Q60,
   QUESTOES_REAIS_PMMA_2012_COMBATENTE_Q1_Q10,
   QUESTOES_REAIS_PMMA_2012_COMBATENTE_Q11_Q20,
   QUESTOES_REAIS_PMMA_2012_COMBATENTE_Q21_Q30,
@@ -2443,6 +2444,23 @@ const CADERNOS_COMPLETOS_RAW: CadernoCompletoRaw[] = [
     textosBase: [{ id: 'txt-real-pmma2012-combatente-q31-q40', titulo: 'Informática — questões oficiais 31 a 40', referencia: 'Caderno oficial FGV SEGEP/MA Soldado Combatente 2012 · questões 31 a 40', categoria: 'CASO_POLICIAL', paragrafos: ['Questões incluídas: 31 a 40, completas.', 'As questões 34, 35 e 37 incorporam recortes visuais oficiais extraídos do caderno.', 'Gabarito definitivo oficial FGV verificado para Tipo 1 Branca.'] }],
     blocos: [{ id: 'bloco-real-pmma2012-combatente-informatica', nome: 'Questões 31–40 — Informática', descricao: 'Internet Explorer, PowerPoint, Excel, Windows Explorer, e-mail e formatação.', notaMinimaBloco: 5, questoesIds: QUESTOES_REAIS_PMMA_2012_COMBATENTE_Q31_Q40.map((q) => q.id) }],
     questoes: QUESTOES_REAIS_PMMA_2012_COMBATENTE_Q31_Q40.map((q) => ({ ...q, textoBaseId: 'txt-real-pmma2012-combatente-q31-q40', blocoId: 'bloco-real-pmma2012-combatente-informatica' })),
+  },
+  {
+    id: 'caderno-real-astra2013-q51-q60',
+    concursoId: 'transito-nacional',
+    titulo: 'Simulado Real Assistente de Trânsito DETRAN/MA 2013 — questões oficiais 51 a 60',
+    subtitulo: 'Recorte oficial verificado FGV da prova DETRAN/MA Assistente de Trânsito 2013 Tipo 1 Branca: dez questões completas de Legislação de Trânsito, direção defensiva e primeiros socorros.',
+    banca: 'FGV',
+    anoReferencia: 2013,
+    formato: 'MULTIPLA_ESCOLHA',
+    duracaoMinutos: 25,
+    fatorPenalidade: 0,
+    notaCortePercentual: 50,
+    textosBase: [
+      { id: 'txt-real-astra2013-q51-q60', titulo: 'Legislação de Trânsito — questões oficiais 51 a 60', referencia: 'Caderno oficial FGV DETRAN/MA Assistente de Trânsito 2013 · questões 51 a 60', categoria: 'LEGISLACAO_ESPECIAL', paragrafos: ['Questões incluídas: 51 a 60, completas.', 'Conteúdo cobrado: transporte escolar, infrações, licenciamento, Sistema Nacional de Trânsito, velocidade, primeiros socorros e direção defensiva.', 'Gabarito definitivo oficial FGV verificado para Tipo 1 Branca.'] }
+    ],
+    blocos: [{ id: 'bloco-real-astra2013-transito-q51-q60', nome: 'Questões 51–60 — Legislação de Trânsito', descricao: 'Escolares, infrações gravíssimas, licenciamento, SNT, velocidade mínima, PAS, fadiga e direção defensiva.', notaMinimaBloco: 5, questoesIds: QUESTOES_REAIS_ASTRA_2013_Q51_Q60.map((q) => q.id) }],
+    questoes: QUESTOES_REAIS_ASTRA_2013_Q51_Q60.map((q) => ({ ...q, textoBaseId: 'txt-real-astra2013-q51-q60', blocoId: 'bloco-real-astra2013-transito-q51-q60' })),
   },
   {
     id: 'caderno-real-astra2013-q41-q50',
