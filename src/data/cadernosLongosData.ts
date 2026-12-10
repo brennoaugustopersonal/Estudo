@@ -51,6 +51,7 @@ import {
   QUESTOES_REAIS_PF_2018_I1_I8,
   QUESTOES_REAIS_PF_2018_I9_I11,
   QUESTOES_REAIS_PF_2018_I12_I24,
+  QUESTOES_REAIS_PF_2021_I49_I60,
   QUESTOES_REAIS_PF_2021_I37_I48,
   QUESTOES_REAIS_PF_2021_I19_I24,
   QUESTOES_REAIS_PF_2021_I9_I18,
@@ -3338,6 +3339,12 @@ const CADERNOS_COMPLETOS_RAW: CadernoCompletoRaw[] = [
     textosBase: [{ id: 'txt-real-pf2018-i25-i28', titulo: 'Recorte oficial PF 2018 — itens 25–28', referencia: 'Caderno oficial Cebraspe PF 2018 Agente — itens 25 a 28', categoria: 'LEGISLACAO_ESPECIAL', paragrafos: ['Organização da administração pública, critério formal, desconcentração/descentralização, autotutela e controle judicial de atos discricionários.'] }],
     blocos: [{ id: 'bloco-real-pf2018-i25-i28', nome: 'Itens 25–28 — Organização e Controle Administrativo', descricao: 'Critério formal, descentralização, autotutela e controle judicial.', notaMinimaBloco: 2, questoesIds: ['real-pf2018-q25','real-pf2018-q26','real-pf2018-q27','real-pf2018-q28'] }],
     questoes: QUESTOES_REAIS_PF_2018_I25_I28.map((q) => ({ ...q, textoBaseId: 'txt-real-pf2018-i25-i28', blocoId: 'bloco-real-pf2018-i25-i28' })),
+  },
+  {
+    id: 'caderno-real-pf2021-i49-i60', concursoId: 'pf-agente', titulo: 'Simulado Real PF 2021 Agente — itens oficiais 49 a 60', subtitulo: 'Recorte oficial Certo/Errado Cebraspe de contagem, argumentação lógica e conjuntos. Não é a prova completa.', banca: 'CEBRASPE / CESPE', anoReferencia: 2021, formato: 'CERTO_ERRADO', duracaoMinutos: 24, fatorPenalidade: 1, notaCortePercentual: 50,
+    textosBase: [{ id: 'txt-real-pf2021-i49-i60', titulo: 'Equipes, argumento e conjuntos', referencia: 'Caderno oficial Cebraspe PF Agente 2021 — comandos dos itens 49 a 60', categoria: 'LEGISLACAO_ESPECIAL', paragrafos: ['Itens sobre formação de duas equipes de busca e apreensão; argumento com proposições P1 a P3 e conclusão C; conjuntos P, P1, P2 e P3 conforme anos de experiência de policiais federais.'] }],
+    blocos: [{ id: 'bloco-real-pf2021-i49-i60', nome: 'Itens 49–60 — Raciocínio lógico', descricao: 'Contagem, equivalências, validade de argumento e conjuntos/probabilidade.', notaMinimaBloco: 6, questoesIds: ['real-pf2021-i49','real-pf2021-i50','real-pf2021-i51','real-pf2021-i52','real-pf2021-i53','real-pf2021-i54','real-pf2021-i55','real-pf2021-i56','real-pf2021-i57','real-pf2021-i58','real-pf2021-i59','real-pf2021-i60'] }],
+    questoes: QUESTOES_REAIS_PF_2021_I49_I60.map((q) => ({ ...q, textoBaseId: 'txt-real-pf2021-i49-i60', blocoId: 'bloco-real-pf2021-i49-i60' })),
   },
   {
     id: 'caderno-real-pf2021-i37-i48', concursoId: 'pf-agente', titulo: 'Simulado Real PF 2021 Agente — itens oficiais 37 a 48', subtitulo: 'Recorte oficial Certo/Errado Cebraspe de estatística: densidades, estimação e regressão. Não é a prova completa.', banca: 'CEBRASPE / CESPE', anoReferencia: 2021, formato: 'CERTO_ERRADO', duracaoMinutos: 24, fatorPenalidade: 1, notaCortePercentual: 50,
