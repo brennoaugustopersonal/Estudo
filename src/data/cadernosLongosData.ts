@@ -51,6 +51,7 @@ import {
   QUESTOES_REAIS_PF_2018_I1_I8,
   QUESTOES_REAIS_PF_2018_I9_I11,
   QUESTOES_REAIS_PF_2018_I12_I24,
+  QUESTOES_REAIS_PF_2021_I81_I96,
   QUESTOES_REAIS_PF_2021_I61_I80,
   QUESTOES_REAIS_PF_2021_I49_I60,
   QUESTOES_REAIS_PF_2021_I37_I48,
@@ -3340,6 +3341,12 @@ const CADERNOS_COMPLETOS_RAW: CadernoCompletoRaw[] = [
     textosBase: [{ id: 'txt-real-pf2018-i25-i28', titulo: 'Recorte oficial PF 2018 — itens 25–28', referencia: 'Caderno oficial Cebraspe PF 2018 Agente — itens 25 a 28', categoria: 'LEGISLACAO_ESPECIAL', paragrafos: ['Organização da administração pública, critério formal, desconcentração/descentralização, autotutela e controle judicial de atos discricionários.'] }],
     blocos: [{ id: 'bloco-real-pf2018-i25-i28', nome: 'Itens 25–28 — Organização e Controle Administrativo', descricao: 'Critério formal, descentralização, autotutela e controle judicial.', notaMinimaBloco: 2, questoesIds: ['real-pf2018-q25','real-pf2018-q26','real-pf2018-q27','real-pf2018-q28'] }],
     questoes: QUESTOES_REAIS_PF_2018_I25_I28.map((q) => ({ ...q, textoBaseId: 'txt-real-pf2018-i25-i28', blocoId: 'bloco-real-pf2018-i25-i28' })),
+  },
+  {
+    id: 'caderno-real-pf2021-i81-i96', concursoId: 'pf-agente', titulo: 'Simulado Real PF 2021 Agente — itens oficiais 81 a 96', subtitulo: 'Recorte oficial Certo/Errado Cebraspe de redes, programação, dados e bancos de dados. Não é a prova completa; item 92 anulado ficou fora.', banca: 'CEBRASPE / CESPE', anoReferencia: 2021, formato: 'CERTO_ERRADO', duracaoMinutos: 30, fatorPenalidade: 1, notaCortePercentual: 50,
+    textosBase: [{ id: 'txt-real-pf2021-i81-i96', titulo: 'Dados e bancos de dados', referencia: 'Caderno oficial Cebraspe PF Agente 2021 — comandos dos itens 81 a 96', categoria: 'LEGISLACAO_ESPECIAL', paragrafos: ['Itens sobre redes, metadados, Python, R, clustering, big data, modelagem conceitual, integridade, transações e API. O item 92 consta como anulado no gabarito oficial e não integra o recorte.'] }],
+    blocos: [{ id: 'bloco-real-pf2021-i81-i96', nome: 'Itens 81–96 — Informática e dados', descricao: 'Redes, programação, big data, modelagem e bancos de dados.', notaMinimaBloco: 8, questoesIds: ['real-pf2021-i81','real-pf2021-i82','real-pf2021-i83','real-pf2021-i84','real-pf2021-i85','real-pf2021-i86','real-pf2021-i87','real-pf2021-i88','real-pf2021-i89','real-pf2021-i90','real-pf2021-i91','real-pf2021-i93','real-pf2021-i94','real-pf2021-i95','real-pf2021-i96'] }],
+    questoes: QUESTOES_REAIS_PF_2021_I81_I96.map((q) => ({ ...q, textoBaseId: 'txt-real-pf2021-i81-i96', blocoId: 'bloco-real-pf2021-i81-i96' })),
   },
   {
     id: 'caderno-real-pf2021-i61-i80', concursoId: 'pf-agente', titulo: 'Simulado Real PF 2021 Agente — itens oficiais 61 a 80', subtitulo: 'Recorte oficial Certo/Errado Cebraspe de informática, redes, segurança, nuvem e sistemas. Não é a prova completa.', banca: 'CEBRASPE / CESPE', anoReferencia: 2021, formato: 'CERTO_ERRADO', duracaoMinutos: 40, fatorPenalidade: 1, notaCortePercentual: 50,
