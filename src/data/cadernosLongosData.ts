@@ -104,6 +104,7 @@ import {
   QUESTOES_REAIS_AGPEN_MA_2013_Q51_Q60,
   QUESTOES_REAIS_AGPEN_MA_2013_Q61_Q65,
   QUESTOES_REAIS_AGPEN_MA_2013_Q66_Q70,
+  QUESTOES_REAIS_ASTRA_2013_Q1_Q10,
   QUESTOES_REAIS_PMMA_2012_COMBATENTE_Q1_Q10,
   QUESTOES_REAIS_PMMA_2012_COMBATENTE_Q11_Q20,
   QUESTOES_REAIS_PMMA_2012_COMBATENTE_Q21_Q30,
@@ -2438,6 +2439,24 @@ const CADERNOS_COMPLETOS_RAW: CadernoCompletoRaw[] = [
     textosBase: [{ id: 'txt-real-pmma2012-combatente-q31-q40', titulo: 'Informática — questões oficiais 31 a 40', referencia: 'Caderno oficial FGV SEGEP/MA Soldado Combatente 2012 · questões 31 a 40', categoria: 'CASO_POLICIAL', paragrafos: ['Questões incluídas: 31 a 40, completas.', 'As questões 34, 35 e 37 incorporam recortes visuais oficiais extraídos do caderno.', 'Gabarito definitivo oficial FGV verificado para Tipo 1 Branca.'] }],
     blocos: [{ id: 'bloco-real-pmma2012-combatente-informatica', nome: 'Questões 31–40 — Informática', descricao: 'Internet Explorer, PowerPoint, Excel, Windows Explorer, e-mail e formatação.', notaMinimaBloco: 5, questoesIds: QUESTOES_REAIS_PMMA_2012_COMBATENTE_Q31_Q40.map((q) => q.id) }],
     questoes: QUESTOES_REAIS_PMMA_2012_COMBATENTE_Q31_Q40.map((q) => ({ ...q, textoBaseId: 'txt-real-pmma2012-combatente-q31-q40', blocoId: 'bloco-real-pmma2012-combatente-informatica' })),
+  },
+  {
+    id: 'caderno-real-astra2013-q1-q10',
+    concursoId: 'transito-nacional',
+    titulo: 'Simulado Real Assistente de Trânsito DETRAN/MA 2013 — questões oficiais 1 a 10',
+    subtitulo: 'Recorte oficial verificado FGV da prova DETRAN/MA Assistente de Trânsito 2013 Tipo 1 Branca: dez questões completas de Língua Portuguesa com o texto-base oficial.',
+    banca: 'FGV',
+    anoReferencia: 2013,
+    formato: 'MULTIPLA_ESCOLHA',
+    duracaoMinutos: 25,
+    fatorPenalidade: 0,
+    notaCortePercentual: 50,
+    textosBase: [
+      { id: 'txt-real-astra2013-educacao-transito', titulo: 'A Educação no Trânsito', referencia: 'Pedro Ivo Alcântara — texto-base oficial das questões 1 a 14', categoria: 'PORTUGUES', paragrafos: ['A comunicação é uma arma poderosa na batalha cotidiana pela queda dos números de acidentes, servindo ao mesmo tempo como instrumento de educação e conscientização. Campanhas de mobilização pelo uso de cinto de segurança, das práticas positivas na direção, da não utilização de bebidas alcoólicas ao dirigir, do uso da faixa de pedestres, entre outras, são comprovadamente eficientes. É crescente a preocupação com o ensino dos princípios básicos do trânsito desde a infância e ele pode acontecer no espaço escolar, com aulas específicas, ou também nos ambientes especialmente desenvolvidos para o público infantil nos departamentos de trânsito. Com a chegada do Código Brasileiro de Trânsito (CBT), em 1998, os condutores imprudentes passaram a frequentar aulas de reciclagem, com o propósito de reeducação.', 'Como se vê, alguma coisa já vem sendo feita para reduzir o problema. Mas há muito mais a fazer. A experiência mundial mostra que as campanhas para alertar e convencer a população, de forma periódica, da necessidade de obedecer regras básicas de trânsito, não são suficientes para frear veículos em alta velocidade e evitar infrações nos semáforos. O bolso, nessas horas, ajuda a persuadir condutores e transeuntes a andar na linha. A Capital Federal é um exemplo de casamento bem-sucedido entre comunicação de massa e fiscalização. Um conjunto de ações foi responsável por significativa queda no número de vítimas fatais do trânsito na cidade. O governo local, a partir da década de 1990, adotou uma série de medidas preventivas. Foram veiculadas campanhas de conscientização, foi adotado o controle eletrônico de velocidade e foi implementado o respeito às faixas de pedestres. Essas providências, associadas à promulgação do novo Código de Trânsito, levaram a uma expressiva redução nos índices de mortalidade por 10 mil veículos em Brasília — de 14,9 em 1995 para 6,4 em 2002. Nesse período, apesar do crescimento da frota de 436 mil para 469 mil veículos, o número de mortes por ano caiu de 652 em 1995 para 444 em 2002.', 'Foi um processo polêmico. O governo foi acusado de estar encabeçando uma indústria de multas, devido ao grande número de notificações aplicadas. Reclamações à parte, o saldo das ações se apresentou bastante positivo. Recentemente as estatísticas mostram que o problema voltou a se agravar. O número de vítimas fatais de acidentes no trânsito passou de 444 em 2002 para 512 em 2003. Pesquisas do DETRAN apontam que um dos principais motivos desse aumento é o uso de álcool por motoristas.'] },
+      { id: 'txt-real-astra2013-q1-q10', titulo: 'Língua Portuguesa — questões oficiais 1 a 10', referencia: 'Caderno oficial FGV DETRAN/MA Assistente de Trânsito 2013 · questões 1 a 10', categoria: 'PORTUGUES', paragrafos: ['Questões incluídas: 1 a 10, completas.', 'O texto oficial “A Educação no Trânsito” aparece no painel para as questões que dele dependem.', 'Gabarito definitivo oficial FGV verificado para Tipo 1 Branca.'] }
+    ],
+    blocos: [{ id: 'bloco-real-astra2013-portugues-q1-q10', nome: 'Questões 1–10 — Língua Portuguesa', descricao: 'Sinônimos, pontuação, relação entre períodos, formação de palavras, coesão, inferência e conjugação verbal.', notaMinimaBloco: 5, questoesIds: QUESTOES_REAIS_ASTRA_2013_Q1_Q10.map((q) => q.id) }],
+    questoes: QUESTOES_REAIS_ASTRA_2013_Q1_Q10.map((q) => ({ ...q, textoBaseId: 'txt-real-astra2013-educacao-transito', blocoId: 'bloco-real-astra2013-portugues-q1-q10' })),
   },
   {
     id: 'caderno-real-pmma2012-combatente-q11-q20',
