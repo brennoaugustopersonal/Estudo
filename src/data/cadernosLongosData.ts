@@ -19,6 +19,7 @@ import {
   QUESTOES_REAIS_PCMA_2018_ESP_Q45_Q52,
   QUESTOES_REAIS_PCMA_2018_ESP_Q54_Q60,
   QUESTOES_REAIS_PCMA_2018_ESPECIFICAS,
+  QUESTOES_REAIS_PRF_2018_I21_I40,
   QUESTOES_REAIS_PRF_2018_I81_I90,
   QUESTOES_REAIS_PRF_2018_I73_I80,
   QUESTOES_REAIS_PRF_2018_I63_I70,
@@ -2915,6 +2916,12 @@ const CADERNOS_COMPLETOS_RAW: CadernoCompletoRaw[] = [
       textoBaseId: 'txt-real-depen2020-processo-direitos',
       blocoId: 'bloco-real-depen2020-processo-direitos',
     })),
+  },
+  {
+    id: 'caderno-real-prf2018-i21-i40', concursoId: 'transito-nacional', titulo: 'Simulado Real PRF 2018 — itens válidos 21 a 40', subtitulo: 'Recorte oficial Certo/Errado Cebraspe de sequência, informática e física. Itens 24–26 dependem de figuras e itens 31/33 são anulados; por isso ficaram fora. Não é a prova completa.', banca: 'CEBRASPE / CESPE', anoReferencia: 2019, formato: 'CERTO_ERRADO', duracaoMinutos: 30, fatorPenalidade: 1, notaCortePercentual: 50,
+    textosBase: [{ id: 'txt-real-prf2018-logica-fisica', titulo: 'Sequência, modelagem, informática e física — itens válidos 21 a 40', referencia: 'Caderno oficial Cebraspe PRF 2018 — comandos dos itens válidos 21 a 40', categoria: 'CASO_POLICIAL', paragrafos: ['Itens 21–23: sequência intercalada de notas fiscais falsas 25, 75, 50, 150, 100, 300, 200, 600, 400, 1.200, 800, ... Itens 27–28: função f(x) = 350 + 150e⁻ˣ de acidentes após campanha educativa. Itens 29–34: navegadores/protocolos, acesso remoto, vírus de script e SaaS. Itens 35–37: lançamento horizontal de projétil contra alvo. Itens 38–40: curva circular, atrito, aceleração centrípeta e conservação da quantidade de movimento.'] }],
+    blocos: [{ id: 'bloco-real-prf2018-logica-fisica', nome: 'Itens válidos 21–40 — Lógica, informática e física', descricao: 'Sequência, função exponencial, Internet, segurança, nuvem e cinemática/dinâmica.', notaMinimaBloco: 7.5, questoesIds: ['real-prf2018-i21','real-prf2018-i22','real-prf2018-i23','real-prf2018-i27','real-prf2018-i28','real-prf2018-i29','real-prf2018-i30','real-prf2018-i32','real-prf2018-i34','real-prf2018-i35','real-prf2018-i36','real-prf2018-i37','real-prf2018-i38','real-prf2018-i39','real-prf2018-i40'] }],
+    questoes: QUESTOES_REAIS_PRF_2018_I21_I40.map((q) => ({ ...q, textoBaseId: 'txt-real-prf2018-logica-fisica', blocoId: 'bloco-real-prf2018-logica-fisica' })),
   },
   {
     id: 'caderno-real-prf2018-i81-i90', concursoId: 'transito-nacional', titulo: 'Simulado Real PRF 2018 — itens válidos 81 a 90', subtitulo: 'Recorte oficial Certo/Errado Cebraspe de restrição de tráfego, capacetes e penalidades. Itens 82, 84 e 85 dependem de figuras e o item 83 é anulado; por isso ficaram fora. Não é a prova completa.', banca: 'CEBRASPE / CESPE', anoReferencia: 2019, formato: 'CERTO_ERRADO', duracaoMinutos: 12, fatorPenalidade: 1, notaCortePercentual: 50,
