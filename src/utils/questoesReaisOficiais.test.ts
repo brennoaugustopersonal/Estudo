@@ -39,6 +39,7 @@ import {
   QUESTOES_REAIS_PF_2018_I97_I105,
   QUESTOES_REAIS_PF_2018_I106_I111,
   QUESTOES_REAIS_PF_2018_I112_I120,
+  QUESTOES_REAIS_PF_2021_I97_I120,
   QUESTOES_REAIS_PF_2021_I81_I96,
   QUESTOES_REAIS_PF_2021_I61_I80,
   QUESTOES_REAIS_PF_2021_I49_I60,
@@ -83,7 +84,7 @@ import {
 import { CADERNOS_COMPLETOS_DATA } from '../data/cadernosLongosData';
 
 test('questões reais oficiais possuem procedência, gabarito e comentário por alternativa', () => {
-  assert.equal(QUESTOES_REAIS_OFICIAIS.length, 714);
+  assert.equal(QUESTOES_REAIS_OFICIAIS.length, 735);
   assert.ok(QUESTOES_REAIS_OFICIAIS.every((q) => q.tipo === 'REAL'));
   assert.ok(QUESTOES_REAIS_OFICIAIS.every((q) => q.fonteOficialUrl.startsWith('https://')));
   assert.ok(QUESTOES_REAIS_OFICIAIS.every((q) => q.explicacao.length > 40));
@@ -92,7 +93,7 @@ test('questões reais oficiais possuem procedência, gabarito e comentário por 
   assert.ok(QUESTOES_REAIS_OFICIAIS.every((q) => idsBanco.has(q.id)), 'todas as questões reais devem entrar no banco geral');
   assert.equal(
     QUESTOES_DATA.filter((q) => q.tipo === 'REAL').length,
-    714,
+    735,
     'somente questões com caderno e gabarito oficial verificados podem permanecer como REAL'
   );
 
@@ -451,6 +452,9 @@ test('recortes reais PCMA e PF estão presentes nos cadernos longos com gabarito
   assert.deepEqual(QUESTOES_REAIS_PF_2021_I81_I96.map((q) => q.numeroOriginal), [81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 93, 94, 95, 96]);
   assert.deepEqual(QUESTOES_REAIS_PF_2021_I81_I96.map((q) => q.gabaritoOficial), ['E', 'E', 'E', 'E', 'E', 'C', 'E', 'E', 'E', 'C', 'C', 'E', 'C', 'C', 'E']);
   assert.ok(!QUESTOES_REAIS_PF_2021_I81_I96.some((q) => q.numeroOriginal === 92), 'Item 92 da PF 2021 está anulado e deve ficar fora do recorte');
+  assert.deepEqual(QUESTOES_REAIS_PF_2021_I97_I120.map((q) => q.numeroOriginal), [97, 98, 99, 100, 101, 102, 103, 104, 105, 107, 109, 110, 111, 112, 113, 114, 115, 116, 117, 118, 120]);
+  assert.deepEqual(QUESTOES_REAIS_PF_2021_I97_I120.map((q) => q.gabaritoOficial), ['C', 'C', 'E', 'E', 'E', 'C', 'C', 'E', 'C', 'E', 'E', 'C', 'E', 'C', 'C', 'E', 'E', 'E', 'C', 'C', 'C']);
+  assert.ok(![106, 108, 119].some((n) => QUESTOES_REAIS_PF_2021_I97_I120.some((q) => q.numeroOriginal === n)), 'Itens 106, 108 e 119 da PF 2021 estão anulados e devem ficar fora do recorte');
 
   assert.deepEqual(QUESTOES_REAIS_PRF_2021_I66_I70.map((q) => q.numeroOriginal), [66, 68, 70]);
   assert.deepEqual(QUESTOES_REAIS_PRF_2021_I66_I70.map((q) => q.gabaritoOficial), ['E', 'E', 'E']);

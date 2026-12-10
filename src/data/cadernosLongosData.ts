@@ -51,6 +51,7 @@ import {
   QUESTOES_REAIS_PF_2018_I1_I8,
   QUESTOES_REAIS_PF_2018_I9_I11,
   QUESTOES_REAIS_PF_2018_I12_I24,
+  QUESTOES_REAIS_PF_2021_I97_I120,
   QUESTOES_REAIS_PF_2021_I81_I96,
   QUESTOES_REAIS_PF_2021_I61_I80,
   QUESTOES_REAIS_PF_2021_I49_I60,
@@ -3341,6 +3342,12 @@ const CADERNOS_COMPLETOS_RAW: CadernoCompletoRaw[] = [
     textosBase: [{ id: 'txt-real-pf2018-i25-i28', titulo: 'Recorte oficial PF 2018 — itens 25–28', referencia: 'Caderno oficial Cebraspe PF 2018 Agente — itens 25 a 28', categoria: 'LEGISLACAO_ESPECIAL', paragrafos: ['Organização da administração pública, critério formal, desconcentração/descentralização, autotutela e controle judicial de atos discricionários.'] }],
     blocos: [{ id: 'bloco-real-pf2018-i25-i28', nome: 'Itens 25–28 — Organização e Controle Administrativo', descricao: 'Critério formal, descentralização, autotutela e controle judicial.', notaMinimaBloco: 2, questoesIds: ['real-pf2018-q25','real-pf2018-q26','real-pf2018-q27','real-pf2018-q28'] }],
     questoes: QUESTOES_REAIS_PF_2018_I25_I28.map((q) => ({ ...q, textoBaseId: 'txt-real-pf2018-i25-i28', blocoId: 'bloco-real-pf2018-i25-i28' })),
+  },
+  {
+    id: 'caderno-real-pf2021-i97-i120', concursoId: 'pf-agente', titulo: 'Simulado Real PF 2021 Agente — itens oficiais 97 a 120', subtitulo: 'Recorte oficial Certo/Errado Cebraspe de contabilidade. Não é a prova completa; itens anulados 106, 108 e 119 ficaram fora.', banca: 'CEBRASPE / CESPE', anoReferencia: 2021, formato: 'CERTO_ERRADO', duracaoMinutos: 42, fatorPenalidade: 1, notaCortePercentual: 50,
+    textosBase: [{ id: 'txt-real-pf2021-i97-i120', titulo: 'Patrimônio e escrituração contábil', referencia: 'Caderno oficial Cebraspe PF Agente 2021 — comandos dos itens 97 a 120', categoria: 'LEGISLACAO_ESPECIAL', paragrafos: ['Bloco III do caderno oficial: elementos patrimoniais da empresa em 31/12/2020; quitação antecipada de dívida com desconto; escrituração; NBC TSP Estrutura Conceitual; recebíveis de liquidação duvidosa; demonstração do resultado e mensuração de ativos/passivos. Os itens 106, 108 e 119 constam anulados no gabarito oficial e não integram o recorte.'] }],
+    blocos: [{ id: 'bloco-real-pf2021-i97-i120', nome: 'Itens 97–120 — Contabilidade', descricao: 'Equação patrimonial, escrituração, mensuração, DRE e ativos/passivos.', notaMinimaBloco: 11, questoesIds: ['real-pf2021-i97','real-pf2021-i98','real-pf2021-i99','real-pf2021-i100','real-pf2021-i101','real-pf2021-i102','real-pf2021-i103','real-pf2021-i104','real-pf2021-i105','real-pf2021-i107','real-pf2021-i109','real-pf2021-i110','real-pf2021-i111','real-pf2021-i112','real-pf2021-i113','real-pf2021-i114','real-pf2021-i115','real-pf2021-i116','real-pf2021-i117','real-pf2021-i118','real-pf2021-i120'] }],
+    questoes: QUESTOES_REAIS_PF_2021_I97_I120.map((q) => ({ ...q, textoBaseId: 'txt-real-pf2021-i97-i120', blocoId: 'bloco-real-pf2021-i97-i120' })),
   },
   {
     id: 'caderno-real-pf2021-i81-i96', concursoId: 'pf-agente', titulo: 'Simulado Real PF 2021 Agente — itens oficiais 81 a 96', subtitulo: 'Recorte oficial Certo/Errado Cebraspe de redes, programação, dados e bancos de dados. Não é a prova completa; item 92 anulado ficou fora.', banca: 'CEBRASPE / CESPE', anoReferencia: 2021, formato: 'CERTO_ERRADO', duracaoMinutos: 30, fatorPenalidade: 1, notaCortePercentual: 50,
