@@ -43,6 +43,7 @@ import {
   QUESTOES_REAIS_PF_2018_I73_I80,
   QUESTOES_REAIS_PF_2018_I84_I90,
   QUESTOES_REAIS_PF_2018_I25_I28,
+  QUESTOES_REAIS_PF_2018_I1_I8,
   QUESTOES_REAIS_PF_2021,
   QUESTOES_REAIS_PCMA_DELEGADO_2026,
   QUESTOES_REAIS_PCMA_DELEGADO_2026_Q35_Q40,
@@ -3304,6 +3305,12 @@ const CADERNOS_COMPLETOS_RAW: CadernoCompletoRaw[] = [
       blocoId: 'bloco-real-prf2021-penal-processual',
     })),
   },  {
+    id: 'caderno-real-pf2018-i1-i8', concursoId: 'pf-agente', titulo: 'Simulado Real PF 2018 Agente — itens oficiais 1 a 8', subtitulo: 'Recorte oficial Certo/Errado Cebraspe de interpretação e linguagem do texto sobre o software Nudetective. Não é a prova completa.', banca: 'CEBRASPE / CESPE', anoReferencia: 2018, formato: 'CERTO_ERRADO', duracaoMinutos: 16, fatorPenalidade: 1, notaCortePercentual: 50,
+    textosBase: [{ id: 'txt-real-pf2018-i1-i8', titulo: 'Nudetective e investigação de pornografia infantil', referencia: 'Caderno oficial Cebraspe PF Agente 2018 — texto inicial', categoria: 'PORTUGUES', paragrafos: ['Imagine uma operação de busca na selva. Sem mapas, binóculos ou apoio logístico; somente com um facão. Assim eram feitas as operações de combate à pornografia infantil pela Polícia Federal até o dia em que peritos criminais federais desenvolveram, no estado de Mato Grosso do Sul, o Nudetective.', 'O programa executa em minutos uma busca que poderia levar meses, encontrando conteúdo pornográfico de pedofilia em computadores, pendrives, smartphones e demais mídias de armazenamento. Logo nos primeiros testes, a detecção de imagens apresentou mais de 90% de acerto; em um HD já periciado, o programa alcançou 95% de acerto em 12 minutos.', 'A licença do software é gratuita e disponibilizada apenas para forças da lei e pesquisas acadêmicas. Desde o lançamento, o Nudetective já foi compartilhado com Argentina, Paraguai, Suécia, Áustria, Noruega, Nova Zelândia e Portugal.'] }],
+    blocos: [{ id: 'bloco-real-pf2018-i1-i8', nome: 'Itens 1–8 — Interpretação e Linguagem', descricao: 'Inferências sobre o Nudetective, pontuação, sentido de “logo” e crase.', notaMinimaBloco: 3, questoesIds: ['real-pf2018-i1','real-pf2018-i2','real-pf2018-i3','real-pf2018-i4','real-pf2018-i5','real-pf2018-i6','real-pf2018-i7','real-pf2018-i8'] }],
+    questoes: QUESTOES_REAIS_PF_2018_I1_I8.map((q) => ({ ...q, textoBaseId: 'txt-real-pf2018-i1-i8', blocoId: 'bloco-real-pf2018-i1-i8' })),
+  },
+  {
     id: 'caderno-real-pf2018-i25-i28', concursoId: 'pf-agente', titulo: 'Simulado Real PF 2018 Agente — itens oficiais 25 a 28', subtitulo: 'Recorte oficial Certo/Errado Cebraspe de organização administrativa, descentralização, autotutela e controle judicial. Não é a prova completa.', banca: 'CEBRASPE / CESPE', anoReferencia: 2018, formato: 'CERTO_ERRADO', duracaoMinutos: 8, fatorPenalidade: 1, notaCortePercentual: 50,
     textosBase: [{ id: 'txt-real-pf2018-i25-i28', titulo: 'Recorte oficial PF 2018 — itens 25–28', referencia: 'Caderno oficial Cebraspe PF 2018 Agente — itens 25 a 28', categoria: 'LEGISLACAO_ESPECIAL', paragrafos: ['Organização da administração pública, critério formal, desconcentração/descentralização, autotutela e controle judicial de atos discricionários.'] }],
     blocos: [{ id: 'bloco-real-pf2018-i25-i28', nome: 'Itens 25–28 — Organização e Controle Administrativo', descricao: 'Critério formal, descentralização, autotutela e controle judicial.', notaMinimaBloco: 2, questoesIds: ['real-pf2018-q25','real-pf2018-q26','real-pf2018-q27','real-pf2018-q28'] }],
