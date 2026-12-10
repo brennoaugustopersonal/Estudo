@@ -32,6 +32,7 @@ import {
   QUESTOES_REAIS_PRF_2021_I46_I50,
   QUESTOES_REAIS_PRF_2021_I31_I38,
   QUESTOES_REAIS_PRF_2021_I27_I30,
+  QUESTOES_REAIS_PRF_2021_I22_I26,
   QUESTOES_REAIS_PRF_2021_I61_I65,
   QUESTOES_REAIS_PRF_2021_I66_I70,
   QUESTOES_REAIS_PF_2018,
@@ -3087,6 +3088,12 @@ const CADERNOS_COMPLETOS_RAW: CadernoCompletoRaw[] = [
     textosBase: [{ id: 'txt-real-prf2021-i61-i65', titulo: 'Recorte oficial PRF 2021 — itens 61–65', referencia: 'Caderno oficial Cebraspe PRF 2021 — itens 61 a 65', categoria: 'LEGISLACAO_ESPECIAL', paragrafos: ['Videomonitoramento, CRLV-e, campanha educativa de 2021, medidores de velocidade e segunda placa traseira.'] }],
     blocos: [{ id: 'bloco-real-prf2021-i61-i65', nome: 'Itens 61–65 — Fiscalização e Identificação', descricao: 'Fiscalização eletrônica, documentos veiculares, campanhas e identificação.', notaMinimaBloco: 3, questoesIds: ['real-prf2021-i61','real-prf2021-i62','real-prf2021-i63','real-prf2021-i64','real-prf2021-i65'] }],
     questoes: QUESTOES_REAIS_PRF_2021_I61_I65.map((q) => ({ ...q, textoBaseId: 'txt-real-prf2021-i61-i65', blocoId: 'bloco-real-prf2021-i61-i65' })),
+  },
+  {
+    id: 'caderno-real-prf2021-i22-i26', concursoId: 'transito-nacional', titulo: 'Simulado Real PRF 2021 — itens oficiais 22 a 26', subtitulo: 'Recorte oficial Certo/Errado Cebraspe de redação oficial conforme o MRPR. Não é a prova completa.', banca: 'CEBRASPE / CESPE', anoReferencia: 2021, formato: 'CERTO_ERRADO', duracaoMinutos: 10, fatorPenalidade: 1, notaCortePercentual: 50,
+    textosBase: [{ id: 'txt-real-prf2021-i22-i26', titulo: 'Manual de Redação da Presidência da República', referencia: 'Caderno oficial Cebraspe PRF 2021 — comando dos itens 22 a 26', categoria: 'PORTUGUES', paragrafos: ['Considerando as disposições do Manual de Redação da Presidência da República (MRPR) acerca da redação oficial, julgue os itens a seguir.'] }],
+    blocos: [{ id: 'bloco-real-prf2021-i22-i26', nome: 'Itens 22–26 — Redação Oficial', descricao: 'Características, signatário, vocativo, e-mail institucional e assunto.', notaMinimaBloco: 2, questoesIds: ['real-prf2021-i22','real-prf2021-i23','real-prf2021-i24','real-prf2021-i25','real-prf2021-i26'] }],
+    questoes: QUESTOES_REAIS_PRF_2021_I22_I26.map((q) => ({ ...q, textoBaseId: 'txt-real-prf2021-i22-i26', blocoId: 'bloco-real-prf2021-i22-i26' })),
   },
   {
     id: 'caderno-real-prf2021-i27-i30', concursoId: 'transito-nacional', titulo: 'Simulado Real PRF 2021 — itens oficiais 27 a 30', subtitulo: 'Recorte oficial Certo/Errado Cebraspe de modelagem matemática do espalhamento de uma notícia. Não é a prova completa.', banca: 'CEBRASPE / CESPE', anoReferencia: 2021, formato: 'CERTO_ERRADO', duracaoMinutos: 8, fatorPenalidade: 1, notaCortePercentual: 50,

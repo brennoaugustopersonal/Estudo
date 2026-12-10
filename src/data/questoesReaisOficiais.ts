@@ -5705,7 +5705,7 @@ function itemPrf2021(args: {
   enunciado: string;
   gabarito: 'C' | 'E';
   textoBase: string;
-  disciplina: 'dir-penal' | 'dir-processual-penal' | 'legislacao-especial' | 'constitucional' | 'direitos-humanos' | 'dir-administrativo' | 'geohistoria' | 'informatica' | 'raciocinio-logico';
+  disciplina: 'dir-penal' | 'dir-processual-penal' | 'legislacao-especial' | 'constitucional' | 'direitos-humanos' | 'dir-administrativo' | 'geohistoria' | 'informatica' | 'raciocinio-logico' | 'portugues';
   topicoId: string;
   topicoNome: string;
   explicacao: string;
@@ -5738,6 +5738,7 @@ function itemPrf2021(args: {
       geohistoria: 'História e Geografia',
       informatica: 'Informática',
       'raciocinio-logico': 'Raciocínio Lógico',
+      portugues: 'Língua Portuguesa',
     } as Record<string, string>)[args.disciplina],
     topicoId: args.topicoId,
     topicoNome: args.topicoNome,
@@ -7107,6 +7108,95 @@ export const QUESTOES_REAIS_PRF_2021_I27_I30: Questao[] = [
     erro: 'Assumir crescimento linear em uma relação quadrática com máximo.',
     armadilha: 'A banca explora soluções duplas, ponto de máximo e falsa monotonicidade.',
     estrategia: 'Modele x(1−x), calcule as soluções e verifique se a conclusão é necessária em todos os casos.',
+  }),
+
+];
+
+export const QUESTOES_REAIS_PRF_2021_I22_I26: Questao[] = [
+  itemPrf2021({
+    numero: 22,
+    textoBase: 'Considerando as disposições do Manual de Redação da Presidência da República (MRPR) acerca da redação oficial, julgue os itens a seguir.',
+    disciplina: 'portugues',
+    topicoId: 'caracteristicas-redacao-oficial',
+    topicoNome: 'Características da redação oficial.',
+    enunciado: 'Entre as características da redação oficial incluem-se a objetividade, a impessoalidade e a informatividade.',
+    gabarito: 'E',
+    explicacao: 'Errado. O MRPR trabalha com atributos como impessoalidade, clareza, uniformidade, formalidade e padronização; a lista do item não reproduz corretamente o conjunto característico cobrado.',
+    certo: 'Incorreta como resposta ao item. Misturar características plausíveis ao conjunto normativo do manual.',
+    errado: 'Correta. O MRPR trabalha com atributos como impessoalidade, clareza, uniformidade, formalidade e padronização; a lista do item não reproduz corretamente o conjunto característico cobrado.',
+    conceito: 'Características da redação oficial.',
+    padrao: 'Certo/Errado de redação oficial conforme o MRPR.',
+    erro: 'Misturar características plausíveis ao conjunto normativo do manual.',
+    armadilha: 'A banca usa regra parcialmente plausível, mas incompatível com a formulação normativa do manual.',
+    estrategia: 'Verifique se a afirmativa reproduz a regra do MRPR ou apenas uma ideia aproximada.',
+  }),
+  itemPrf2021({
+    numero: 23,
+    textoBase: 'Considerando as disposições do Manual de Redação da Presidência da República (MRPR) acerca da redação oficial, julgue os itens a seguir.',
+    disciplina: 'portugues',
+    topicoId: 'signatario-genero-cargo',
+    topicoNome: 'Identificação do signatário.',
+    enunciado: 'Na identificação do signatário de uma comunicação oficial destinada a uma pessoa do sexo feminino, dispensa-se flexão de gênero no nome do cargo.',
+    gabarito: 'E',
+    explicacao: 'Errado. Na identificação do signatário, o cargo deve adequar-se ao gênero da pessoa quando houver forma flexionada; não se dispensa a flexão de gênero nos termos do item.',
+    certo: 'Incorreta como resposta ao item. Tratar o nome do cargo como invariável quando o manual exige adequação.',
+    errado: 'Correta. Na identificação do signatário, o cargo deve adequar-se ao gênero da pessoa quando houver forma flexionada; não se dispensa a flexão de gênero nos termos do item.',
+    conceito: 'Identificação do signatário.',
+    padrao: 'Certo/Errado de redação oficial conforme o MRPR.',
+    erro: 'Tratar o nome do cargo como invariável quando o manual exige adequação.',
+    armadilha: 'A banca usa regra parcialmente plausível, mas incompatível com a formulação normativa do manual.',
+    estrategia: 'Verifique se a afirmativa reproduz a regra do MRPR ou apenas uma ideia aproximada.',
+  }),
+  itemPrf2021({
+    numero: 24,
+    textoBase: 'Considerando as disposições do Manual de Redação da Presidência da República (MRPR) acerca da redação oficial, julgue os itens a seguir.',
+    disciplina: 'portugues',
+    topicoId: 'vocativo-virgula',
+    topicoNome: 'Vocativo em comunicações oficiais.',
+    enunciado: 'O vocativo, nas comunicações oficiais, deverá ser sempre seguido de vírgula.',
+    gabarito: 'C',
+    explicacao: 'Certo. Nas comunicações oficiais, o vocativo é seguido de vírgula, conforme o padrão de redação oficial.',
+    certo: 'Correta. Nas comunicações oficiais, o vocativo é seguido de vírgula, conforme o padrão de redação oficial.',
+    errado: 'Incorreta como resposta ao item. Omitir a vírgula exigida após o vocativo.',
+    conceito: 'Vocativo em comunicações oficiais.',
+    padrao: 'Certo/Errado de redação oficial conforme o MRPR.',
+    erro: 'Omitir a vírgula exigida após o vocativo.',
+    armadilha: 'A banca usa regra parcialmente plausível, mas incompatível com a formulação normativa do manual.',
+    estrategia: 'Verifique se a afirmativa reproduz a regra do MRPR ou apenas uma ideia aproximada.',
+  }),
+  itemPrf2021({
+    numero: 25,
+    textoBase: 'Considerando as disposições do Manual de Redação da Presidência da República (MRPR) acerca da redação oficial, julgue os itens a seguir.',
+    disciplina: 'portugues',
+    topicoId: 'email-institucional-documento-original',
+    topicoNome: 'E-mail institucional e valor documental.',
+    enunciado: 'De acordo com a legislação vigente, o e-mail institucional tem valor documental e, por isso, deve ser aceito como documento original.',
+    gabarito: 'E',
+    explicacao: 'Errado. O valor documental de e-mail institucional não gera aceitação automática como documento original em qualquer hipótese; a afirmativa extrapola a legislação e as condições de validade.',
+    certo: 'Incorreta como resposta ao item. Transformar valor documental potencial em originalidade automática.',
+    errado: 'Correta. O valor documental de e-mail institucional não gera aceitação automática como documento original em qualquer hipótese; a afirmativa extrapola a legislação e as condições de validade.',
+    conceito: 'E-mail institucional e valor documental.',
+    padrao: 'Certo/Errado de redação oficial conforme o MRPR.',
+    erro: 'Transformar valor documental potencial em originalidade automática.',
+    armadilha: 'A banca usa regra parcialmente plausível, mas incompatível com a formulação normativa do manual.',
+    estrategia: 'Verifique se a afirmativa reproduz a regra do MRPR ou apenas uma ideia aproximada.',
+  }),
+  itemPrf2021({
+    numero: 26,
+    textoBase: 'Considerando as disposições do Manual de Redação da Presidência da República (MRPR) acerca da redação oficial, julgue os itens a seguir.',
+    disciplina: 'portugues',
+    topicoId: 'assunto-comunicacao-oficial',
+    topicoNome: 'Assunto em comunicações oficiais.',
+    enunciado: 'O assunto das comunicações oficiais deve apresentar de forma geral o que será tratado no documento e seu formato deve seguir as orientações do MRPR, conforme o exemplo a seguir. Assunto: Realização de concurso público.',
+    gabarito: 'C',
+    explicacao: 'Certo. O assunto resume de forma geral o conteúdo do documento e deve seguir a formatação orientada pelo MRPR, como no exemplo apresentado.',
+    certo: 'Correta. O assunto resume de forma geral o conteúdo do documento e deve seguir a formatação orientada pelo MRPR, como no exemplo apresentado.',
+    errado: 'Incorreta como resposta ao item. Confundir resumo conciso do assunto com descrição detalhada do documento.',
+    conceito: 'Assunto em comunicações oficiais.',
+    padrao: 'Certo/Errado de redação oficial conforme o MRPR.',
+    erro: 'Confundir resumo conciso do assunto com descrição detalhada do documento.',
+    armadilha: 'A banca usa regra parcialmente plausível, mas incompatível com a formulação normativa do manual.',
+    estrategia: 'Verifique se a afirmativa reproduz a regra do MRPR ou apenas uma ideia aproximada.',
   }),
 
 ];
@@ -10949,6 +11039,7 @@ export const QUESTOES_REAIS_OFICIAIS: Questao[] = [
   ...QUESTOES_REAIS_PRF_2021_I46_I50,
   ...QUESTOES_REAIS_PRF_2021_I31_I38,
   ...QUESTOES_REAIS_PRF_2021_I27_I30,
+  ...QUESTOES_REAIS_PRF_2021_I22_I26,
   ...QUESTOES_REAIS_PRF_2021_I61_I65,
   ...QUESTOES_REAIS_PRF_2021_I66_I70,
 ];
