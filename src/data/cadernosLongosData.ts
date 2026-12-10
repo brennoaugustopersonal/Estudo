@@ -24,6 +24,7 @@ import {
   QUESTOES_REAIS_PRF_2018_I111_I120,
   QUESTOES_REAIS_PRF_2021,
   QUESTOES_REAIS_PRF_2021_I109_I120,
+  QUESTOES_REAIS_PRF_2021_I90_I97,
   QUESTOES_REAIS_PF_2018,
   QUESTOES_REAIS_PF_2018_I41_I60,
   QUESTOES_REAIS_PF_2021,
@@ -3060,6 +3061,46 @@ const CADERNOS_COMPLETOS_RAW: CadernoCompletoRaw[] = [
       ...q,
       textoBaseId: 'txt-real-prf2021-final',
       blocoId: 'bloco-real-prf2021-final',
+    })),
+  },
+  {
+    id: 'caderno-real-prf2021-i90-i97',
+    concursoId: 'transito-nacional',
+    titulo: 'Simulado Real PRF 2021 — itens oficiais 90 a 97',
+    subtitulo: 'Recorte oficial Certo/Errado Cebraspe da prova PRF 2021: administração, carreira PRF, direitos fundamentais e remédios constitucionais. Não é a prova completa.',
+    banca: 'CEBRASPE / CESPE',
+    anoReferencia: 2021,
+    formato: 'CERTO_ERRADO',
+    duracaoMinutos: 16,
+    fatorPenalidade: 1,
+    notaCortePercentual: 50,
+    textosBase: [
+      {
+        id: 'txt-real-prf2021-i90-i97',
+        titulo: 'Recorte oficial PRF 2021 — administração, carreira e direitos fundamentais',
+        referencia: 'Caderno oficial Cebraspe PRF 2021 — Policial Rodoviário Federal — itens 90 a 97',
+        categoria: 'LEGISLACAO_ESPECIAL',
+        paragrafos: [
+          'O item 90 encerra a situação hipotética de contrato administrativo com multa e mandado de segurança.',
+          'Os itens 91 e 92 tratam da carreira PRF; os itens 93 a 97 tratam de liberdade de reunião, confisco, nacionalidade, escusa de consciência e habeas data.',
+        ],
+      },
+    ],
+    blocos: [
+      {
+        id: 'bloco-real-prf2021-i90-i97',
+        nome: 'Itens 90–97 — Administração, Carreira e Direitos Fundamentais',
+        descricao: 'Sindicabilidade, promoção e atribuições PRF, reunião, confisco, nacionalidade, escusa de consciência e habeas data.',
+        notaMinimaBloco: 4,
+        questoesIds: [
+          'real-prf2021-i90', 'real-prf2021-i91', 'real-prf2021-i92', 'real-prf2021-i93', 'real-prf2021-i94', 'real-prf2021-i95', 'real-prf2021-i96', 'real-prf2021-i97',
+        ],
+      },
+    ],
+    questoes: QUESTOES_REAIS_PRF_2021_I90_I97.map((q) => ({
+      ...q,
+      textoBaseId: 'txt-real-prf2021-i90-i97',
+      blocoId: 'bloco-real-prf2021-i90-i97',
     })),
   },
   {
