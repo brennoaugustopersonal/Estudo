@@ -51,6 +51,7 @@ import {
   QUESTOES_REAIS_PF_2018_I1_I8,
   QUESTOES_REAIS_PF_2018_I9_I11,
   QUESTOES_REAIS_PF_2018_I12_I24,
+  QUESTOES_REAIS_PF_2021_I1_I8,
   QUESTOES_REAIS_PF_2021,
   QUESTOES_REAIS_PCMA_DELEGADO_2026,
   QUESTOES_REAIS_PCMA_DELEGADO_2026_Q35_Q40,
@@ -3334,6 +3335,12 @@ const CADERNOS_COMPLETOS_RAW: CadernoCompletoRaw[] = [
     textosBase: [{ id: 'txt-real-pf2018-i25-i28', titulo: 'Recorte oficial PF 2018 — itens 25–28', referencia: 'Caderno oficial Cebraspe PF 2018 Agente — itens 25 a 28', categoria: 'LEGISLACAO_ESPECIAL', paragrafos: ['Organização da administração pública, critério formal, desconcentração/descentralização, autotutela e controle judicial de atos discricionários.'] }],
     blocos: [{ id: 'bloco-real-pf2018-i25-i28', nome: 'Itens 25–28 — Organização e Controle Administrativo', descricao: 'Critério formal, descentralização, autotutela e controle judicial.', notaMinimaBloco: 2, questoesIds: ['real-pf2018-q25','real-pf2018-q26','real-pf2018-q27','real-pf2018-q28'] }],
     questoes: QUESTOES_REAIS_PF_2018_I25_I28.map((q) => ({ ...q, textoBaseId: 'txt-real-pf2018-i25-i28', blocoId: 'bloco-real-pf2018-i25-i28' })),
+  },
+  {
+    id: 'caderno-real-pf2021-i1-i8', concursoId: 'pf-agente', titulo: 'Simulado Real PF 2021 Agente — itens oficiais 1 a 8', subtitulo: 'Recorte oficial Certo/Errado Cebraspe de interpretação e aspectos linguísticos do texto de Antônio Maria. Não é a prova completa.', banca: 'CEBRASPE / CESPE', anoReferencia: 2021, formato: 'CERTO_ERRADO', duracaoMinutos: 16, fatorPenalidade: 1, notaCortePercentual: 50,
+    textosBase: [{ id: 'txt-real-pf2021-i1-i8', titulo: 'Texto 2A1-I — Com vocês, Antônio Maria', referencia: 'Caderno oficial Cebraspe PF Agente 2021 — texto-base real dos itens 1 a 8', categoria: 'PORTUGUES', paragrafos: ['Tinha de deixar aquela casa. Não sentia saudades. Era uma casa escura, com um cheiro doce e enjoado que nunca passou. Não tinha vista a não ser a da janela que dava para o edifício ao lado. E só via as cozinhas. Quando anoitecia, toda aquela vizinhança começava, ao mesmo tempo, a fazer bife, e o ar ficava cheirando a cebola e alho. Ia-se embora, com alegria até, porque o outro apartamento tinha uma janela de onde era possível ver o mar, não todo, mas um pedacinho que, lá um dia, talvez lhe mostrasse um navio passando. Claro, arejado.', 'Mas era preciso levar suas poucas coisas. Uma calça, duas camisas, um rádio de cabeceira, talcos, dentifrícios, uma lavanda, quatro ou cinco toalhas. Cabia tudo em uma mala só. Mas tinha a gaveta. Tinha de desocupar aquela gaveta. Cinco ou seis cartas guardadas ali. Resolveu ler, a começar pela primeira, pondo-as em ordem pelas datas. Ela dizia tanto “te amo, te amo”... e contava que andara chorando na rua, que o fora esperar na estação, que a parenta já andava desconfiada de sua tristeza. No fundo de um envelope, o raminho de cabelo. Havia escurecido com o tempo, mas era um pedacinho de sua beleza e, de qualquer forma, um pouco de presença a querer bem.'] }],
+    blocos: [{ id: 'bloco-real-pf2021-i1-i8', nome: 'Itens 1–8 — Texto Antônio Maria', descricao: 'Interpretação, coesão referencial, reescritura e análise sintática.', notaMinimaBloco: 4, questoesIds: ['real-pf2021-i1','real-pf2021-i2','real-pf2021-i3','real-pf2021-i4','real-pf2021-i5','real-pf2021-i6','real-pf2021-i7','real-pf2021-i8'] }],
+    questoes: QUESTOES_REAIS_PF_2021_I1_I8.map((q) => ({ ...q, textoBaseId: 'txt-real-pf2021-i1-i8', blocoId: 'bloco-real-pf2021-i1-i8' })),
   },
   {
     id: 'caderno-real-pf2018-i112-i120', concursoId: 'pf-agente', titulo: 'Simulado Real PF 2018 Agente — itens oficiais válidos 112 a 120', subtitulo: 'Recorte oficial Certo/Errado Cebraspe final de contabilidade; item 117 anulado excluído. Não é a prova completa.', banca: 'CEBRASPE / CESPE', anoReferencia: 2018, formato: 'CERTO_ERRADO', duracaoMinutos: 16, fatorPenalidade: 1, notaCortePercentual: 50,

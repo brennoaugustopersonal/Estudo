@@ -39,6 +39,7 @@ import {
   QUESTOES_REAIS_PF_2018_I97_I105,
   QUESTOES_REAIS_PF_2018_I106_I111,
   QUESTOES_REAIS_PF_2018_I112_I120,
+  QUESTOES_REAIS_PF_2021_I1_I8,
   QUESTOES_REAIS_PF_2018_I81_I83,
   QUESTOES_REAIS_PF_2018_I25_I28,
   QUESTOES_REAIS_PF_2018_I1_I8,
@@ -76,7 +77,7 @@ import {
 import { CADERNOS_COMPLETOS_DATA } from '../data/cadernosLongosData';
 
 test('questões reais oficiais possuem procedência, gabarito e comentário por alternativa', () => {
-  assert.equal(QUESTOES_REAIS_OFICIAIS.length, 631);
+  assert.equal(QUESTOES_REAIS_OFICIAIS.length, 639);
   assert.ok(QUESTOES_REAIS_OFICIAIS.every((q) => q.tipo === 'REAL'));
   assert.ok(QUESTOES_REAIS_OFICIAIS.every((q) => q.fonteOficialUrl.startsWith('https://')));
   assert.ok(QUESTOES_REAIS_OFICIAIS.every((q) => q.explicacao.length > 40));
@@ -85,7 +86,7 @@ test('questões reais oficiais possuem procedência, gabarito e comentário por 
   assert.ok(QUESTOES_REAIS_OFICIAIS.every((q) => idsBanco.has(q.id)), 'todas as questões reais devem entrar no banco geral');
   assert.equal(
     QUESTOES_DATA.filter((q) => q.tipo === 'REAL').length,
-    631,
+    639,
     'somente questões com caderno e gabarito oficial verificados podem permanecer como REAL'
   );
 
@@ -429,6 +430,8 @@ test('recortes reais PCMA e PF estão presentes nos cadernos longos com gabarito
   assert.deepEqual(QUESTOES_REAIS_PF_2018_I106_I111.map((q) => q.gabaritoOficial), ['C', 'C', 'E', 'C', 'C', 'C']);
   assert.deepEqual(QUESTOES_REAIS_PF_2018_I112_I120.map((q) => q.numeroOriginal), [112, 113, 114, 115, 116, 118, 119, 120]);
   assert.deepEqual(QUESTOES_REAIS_PF_2018_I112_I120.map((q) => q.gabaritoOficial), ['E', 'E', 'E', 'C', 'E', 'C', 'C', 'E']);
+  assert.deepEqual(QUESTOES_REAIS_PF_2021_I1_I8.map((q) => q.numeroOriginal), [1, 2, 3, 4, 5, 6, 7, 8]);
+  assert.deepEqual(QUESTOES_REAIS_PF_2021_I1_I8.map((q) => q.gabaritoOficial), ['E', 'C', 'E', 'E', 'E', 'C', 'E', 'C']);
 
   assert.deepEqual(QUESTOES_REAIS_PRF_2021_I66_I70.map((q) => q.numeroOriginal), [66, 68, 70]);
   assert.deepEqual(QUESTOES_REAIS_PRF_2021_I66_I70.map((q) => q.gabaritoOficial), ['E', 'E', 'E']);
