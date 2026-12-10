@@ -7935,6 +7935,61 @@ export const QUESTOES_REAIS_PF_2018_I12_I24: Questao[] = [
 
 ];
 
+export const QUESTOES_REAIS_PF_2018_I81_I83: Questao[] = [
+  itemPf2018({
+    numero: 81,
+    textoBase: 'Considerando o modelo entidade-relacionamento (ER) precedente, julgue os seguintes itens, relativos a banco de dados. No diagrama, a entidade produto possui os atributos preço, descrição e código — sendo código identificador — e relaciona-se com a entidade tipo de produto, que possui descrição e código identificador. A cardinalidade indicada é n no lado de produto e 1 no lado de tipo de produto.',
+    disciplina: 'informatica',
+    topicoId: 'cardinalidade-tipo-produto',
+    topicoNome: 'Cardinalidade em modelo entidade-relacionamento.',
+    enunciado: 'Conforme o modelo ER em questão, um tipo de produto pode estar associado a somente 1 produto e cada produto possui um preço e uma descrição.',
+    gabarito: 'E',
+    explicacao: 'Errado. A cardinalidade n no lado de produto indica que um tipo de produto pode estar associado a vários produtos, não a somente um; embora produto tenha preço e descrição, a primeira afirmativa torna o item errado.',
+    certo: 'Incorreta como resposta ao item. Inverter a leitura das cardinalidades 1 e n.',
+    errado: 'Correta. A cardinalidade n no lado de produto indica que um tipo de produto pode estar associado a vários produtos, não a somente um; embora produto tenha preço e descrição, a primeira afirmativa torna o item errado.',
+    conceito: 'Cardinalidade em modelo entidade-relacionamento.',
+    padrao: 'Certo/Errado de modelagem entidade-relacionamento e transformação para o modelo relacional.',
+    erro: 'Inverter a leitura das cardinalidades 1 e n.',
+    armadilha: 'A banca testa leitura precisa de cardinalidade e limites conceituais de chave primária.',
+    estrategia: 'Leia cardinalidade no lado correto e separe unicidade de valores dentro da relação de nomes de atributos entre entidades.',
+  }),
+  itemPf2018({
+    numero: 82,
+    textoBase: 'Considerando o modelo entidade-relacionamento (ER) precedente, julgue os seguintes itens, relativos a banco de dados. No diagrama, a entidade produto possui os atributos preço, descrição e código — sendo código identificador — e relaciona-se com a entidade tipo de produto, que possui descrição e código identificador. A cardinalidade indicada é n no lado de produto e 1 no lado de tipo de produto.',
+    disciplina: 'informatica',
+    topicoId: 'transformacao-er-relacional-fusao',
+    topicoNome: 'Mapeamento ER para modelo relacional.',
+    enunciado: 'Considerando-se apenas o diagrama apresentado, infere-se que, na aplicação das regras para a transformação do modelo ER em um modelo relacional, é necessário realizar a fusão das tabelas referentes às entidades envolvidas no relacionamento.',
+    gabarito: 'E',
+    explicacao: 'Errado. No relacionamento um-para-muitos apresentado, não é necessário fundir as tabelas das entidades; a representação usual ocorre por chave estrangeira na relação do lado muitos.',
+    certo: 'Incorreta como resposta ao item. Achar que todo relacionamento exige fusão das tabelas.',
+    errado: 'Correta. No relacionamento um-para-muitos apresentado, não é necessário fundir as tabelas das entidades; a representação usual ocorre por chave estrangeira na relação do lado muitos.',
+    conceito: 'Mapeamento ER para modelo relacional.',
+    padrao: 'Certo/Errado de modelagem entidade-relacionamento e transformação para o modelo relacional.',
+    erro: 'Achar que todo relacionamento exige fusão das tabelas.',
+    armadilha: 'A banca testa leitura precisa de cardinalidade e limites conceituais de chave primária.',
+    estrategia: 'Leia cardinalidade no lado correto e separe unicidade de valores dentro da relação de nomes de atributos entre entidades.',
+  }),
+  itemPf2018({
+    numero: 83,
+    textoBase: 'Considerando o modelo entidade-relacionamento (ER) precedente, julgue os seguintes itens, relativos a banco de dados. No diagrama, a entidade produto possui os atributos preço, descrição e código — sendo código identificador — e relaciona-se com a entidade tipo de produto, que possui descrição e código identificador. A cardinalidade indicada é n no lado de produto e 1 no lado de tipo de produto.',
+    disciplina: 'informatica',
+    topicoId: 'chaves-mesmo-nome-entidades-distintas',
+    topicoNome: 'Chaves primárias em entidades distintas.',
+    enunciado: 'Situação hipotética: Ao analisar o modelo ER em questão, Paulo verificou que há duas chaves identificadas com o mesmo nome: código — em tipo de produto e em produto. Paulo sabe que o conceito de chaves é básico para estabelecer relações entre linhas de tabelas de um banco de dados relacional e que as chaves primárias devem ser únicas. Assertiva: Nessa situação, Paulo deve invalidar o modelo ER em questão, pois ele está semanticamente errado, já que não pode haver chaves primárias com nomes iguais, ainda que em entidades distintas.',
+    gabarito: 'E',
+    explicacao: 'Errado. A unicidade da chave primária é exigida dentro de cada entidade/relação, não entre nomes de atributos de entidades distintas; usar código como identificador em produto e tipo de produto não invalida semanticamente o modelo.',
+    certo: 'Incorreta como resposta ao item. Confundir unicidade de valores de chave com unicidade global de nomes de atributos.',
+    errado: 'Correta. A unicidade da chave primária é exigida dentro de cada entidade/relação, não entre nomes de atributos de entidades distintas; usar código como identificador em produto e tipo de produto não invalida semanticamente o modelo.',
+    conceito: 'Chaves primárias em entidades distintas.',
+    padrao: 'Certo/Errado de modelagem entidade-relacionamento e transformação para o modelo relacional.',
+    erro: 'Confundir unicidade de valores de chave com unicidade global de nomes de atributos.',
+    armadilha: 'A banca testa leitura precisa de cardinalidade e limites conceituais de chave primária.',
+    estrategia: 'Leia cardinalidade no lado correto e separe unicidade de valores dentro da relação de nomes de atributos entre entidades.',
+  }),
+
+];
+
 
 const PF2018_CMD_ARMA = 'Depois de adquirir um revólver calibre 38, que sabia ser produto de crime, José passou a portá-lo municiado, sem autorização e em desacordo com determinação legal. O comportamento suspeito de José levou-o a ser abordado em operação policial de rotina. Sem a autorização de porte de arma de fogo, José foi conduzido à delegacia, onde foi instaurado inquérito policial. Tendo como referência essa situação hipotética, julgue os itens seguintes.';
 const PF2018_CMD_LEGISLACAO = 'Em cada um dos itens que se seguem, é apresentada uma situação hipotética, seguida de uma assertiva a ser julgada com base em disposições das Leis n.os 9.605/1998, 11.343/2006 e 13.445/2017.';
@@ -11762,6 +11817,7 @@ export const QUESTOES_REAIS_OFICIAIS: Questao[] = [
   ...QUESTOES_REAIS_PF_2018_I61_I72,
   ...QUESTOES_REAIS_PF_2018_I73_I80,
   ...QUESTOES_REAIS_PF_2018_I84_I90,
+  ...QUESTOES_REAIS_PF_2018_I81_I83,
   ...QUESTOES_REAIS_PF_2018_I25_I28,
   ...QUESTOES_REAIS_PF_2018_I1_I8,
   ...QUESTOES_REAIS_PF_2018_I9_I11,
