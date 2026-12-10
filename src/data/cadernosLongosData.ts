@@ -19,6 +19,7 @@ import {
   QUESTOES_REAIS_PCMA_2018_ESP_Q45_Q52,
   QUESTOES_REAIS_PCMA_2018_ESP_Q54_Q60,
   QUESTOES_REAIS_PCMA_2018_ESPECIFICAS,
+  QUESTOES_REAIS_PRF_2018_I41_I50,
   QUESTOES_REAIS_PRF_2018_I1_I20,
   QUESTOES_REAIS_PRF_2018,
   QUESTOES_REAIS_PRF_2018_I101_I110,
@@ -2910,6 +2911,12 @@ const CADERNOS_COMPLETOS_RAW: CadernoCompletoRaw[] = [
       textoBaseId: 'txt-real-depen2020-processo-direitos',
       blocoId: 'bloco-real-depen2020-processo-direitos',
     })),
+  },
+  {
+    id: 'caderno-real-prf2018-i41-i50', concursoId: 'transito-nacional', titulo: 'Simulado Real PRF 2018 — itens oficiais 41 a 50', subtitulo: 'Recorte oficial Certo/Errado Cebraspe de ética, geografia, transporte e história da PRF. Não é a prova completa.', banca: 'CEBRASPE / CESPE', anoReferencia: 2019, formato: 'CERTO_ERRADO', duracaoMinutos: 20, fatorPenalidade: 1, notaCortePercentual: 50,
+    textosBase: [{ id: 'txt-real-prf2018-etica-geohistoria', titulo: 'Ética, transporte e espaço econômico — itens 41 a 50', referencia: 'Caderno oficial Cebraspe PRF 2018 — comandos dos itens 41 a 50', categoria: 'LEGISLACAO_ESPECIAL', paragrafos: ['Itens 41–44: ética no serviço público. Itens 45–46: modal rodoviário, fretes, integração territorial e competitividade; a figura oficial citada no comando é o Mapa rodoviário 2016 do Ministério dos Transportes e é representada textualmente no app. Itens 47–48: território, espaço econômico global e complexificação da agropecuária, com referência a Milton Santos. Itens 49–50: história e atuação institucional da PRF em grandes eventos, fiscalização, repressão e educação no trânsito.'] }],
+    blocos: [{ id: 'bloco-real-prf2018-etica-geohistoria', nome: 'Itens 41–50 — Ética, geografia e história PRF', descricao: 'Ética pública, transporte, território e atuação institucional.', notaMinimaBloco: 5, questoesIds: ['real-prf2018-i41','real-prf2018-i42','real-prf2018-i43','real-prf2018-i44','real-prf2018-i45','real-prf2018-i46','real-prf2018-i47','real-prf2018-i48','real-prf2018-i49','real-prf2018-i50'] }],
+    questoes: QUESTOES_REAIS_PRF_2018_I41_I50.map((q) => ({ ...q, textoBaseId: 'txt-real-prf2018-etica-geohistoria', blocoId: 'bloco-real-prf2018-etica-geohistoria' })),
   },
   {
     id: 'caderno-real-prf2018-i1-i20', concursoId: 'transito-nacional', titulo: 'Simulado Real PRF 2018 — itens oficiais 1 a 20', subtitulo: 'Recorte oficial Certo/Errado Cebraspe de Língua Portuguesa. Não é a prova completa; item anulado 3 ficou fora.', banca: 'CEBRASPE / CESPE', anoReferencia: 2019, formato: 'CERTO_ERRADO', duracaoMinutos: 38, fatorPenalidade: 1, notaCortePercentual: 50,
