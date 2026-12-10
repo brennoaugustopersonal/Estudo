@@ -27,6 +27,7 @@ import {
   QUESTOES_REAIS_PCMA_DELEGADO_2018_Q51_Q60,
   QUESTOES_REAIS_PCMA_DELEGADO_2018_Q61_Q70,
   QUESTOES_REAIS_PCMA_DELEGADO_2018_Q71_Q80,
+  QUESTOES_REAIS_PCMA_DELEGADO_2018_Q81_Q100,
   QUESTOES_REAIS_PCMA_DELEGADO_2026,
   QUESTOES_REAIS_PCMA_DELEGADO_2026_Q35_Q40,
   QUESTOES_REAIS_PCMA_DELEGADO_2026_Q41_Q50,
@@ -101,7 +102,7 @@ import {
 import { CADERNOS_COMPLETOS_DATA } from '../data/cadernosLongosData';
 
 test('questões reais oficiais possuem procedência, gabarito e comentário por alternativa', () => {
-  assert.equal(QUESTOES_REAIS_OFICIAIS.length, 925);
+  assert.equal(QUESTOES_REAIS_OFICIAIS.length, 944);
   assert.ok(QUESTOES_REAIS_OFICIAIS.every((q) => q.tipo === 'REAL'));
   assert.ok(QUESTOES_REAIS_OFICIAIS.every((q) => q.fonteOficialUrl.startsWith('https://')));
   assert.ok(QUESTOES_REAIS_OFICIAIS.every((q) => q.explicacao.length > 40));
@@ -110,7 +111,7 @@ test('questões reais oficiais possuem procedência, gabarito e comentário por 
   assert.ok(QUESTOES_REAIS_OFICIAIS.every((q) => idsBanco.has(q.id)), 'todas as questões reais devem entrar no banco geral');
   assert.equal(
     QUESTOES_DATA.filter((q) => q.tipo === 'REAL').length,
-    925,
+    944,
     'somente questões com caderno e gabarito oficial verificados podem permanecer como REAL'
   );
 
@@ -545,6 +546,9 @@ assert.deepEqual(QUESTOES_REAIS_PCMA_DELEGADO_2018_Q61_Q70.map((q) => q.gabarito
 
 assert.deepEqual(QUESTOES_REAIS_PCMA_DELEGADO_2018_Q71_Q80.map((q) => q.numeroOriginal), [71, 72, 73, 74, 75, 76, 77, 78, 80]);
 assert.deepEqual(QUESTOES_REAIS_PCMA_DELEGADO_2018_Q71_Q80.map((q) => q.gabaritoOficial), ['A', 'A', 'C', 'A', 'B', 'C', 'A', 'D', 'C']);
+
+assert.deepEqual(QUESTOES_REAIS_PCMA_DELEGADO_2018_Q81_Q100.map((q) => q.numeroOriginal), [81,82,83,84,85,86,87,88,89,90,91,92,93,94,95,96,98,99,100]);
+assert.deepEqual(QUESTOES_REAIS_PCMA_DELEGADO_2018_Q81_Q100.map((q) => q.gabaritoOficial), ['D','D','C','B','C','C','A','E','C','C','C','B','A','D','E','E','C','B','E']);
   assert.ok(QUESTOES_REAIS_PRF_2018_FIGURAS_I24_I26.every((q) => q.imagemBaseUrl?.startsWith('/provas/prf2018/')), 'Itens 24–26 devem carregar figuras oficiais');
   assert.ok(QUESTOES_REAIS_PRF_2018_FIGURAS_I82_I85.every((q) => q.imagemBaseUrl?.startsWith('/provas/prf2018/')), 'Itens 82/84/85 devem carregar figuras oficiais');
   assert.equal(QUESTOES_REAIS_PRF_2018_I21_I40.some((q) => q.numeroOriginal === 31 || q.numeroOriginal === 33), false, 'Itens 31 e 33 PRF 2018 estão anulados e devem ficar fora');
