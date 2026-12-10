@@ -24,6 +24,7 @@ import {
   QUESTOES_REAIS_PRF_2018_I111_I120,
   QUESTOES_REAIS_PRF_2021,
   QUESTOES_REAIS_PF_2018,
+  QUESTOES_REAIS_PF_2018_I41_I60,
   QUESTOES_REAIS_PF_2021,
   QUESTOES_REAIS_PCMA_DELEGADO_2026,
   QUESTOES_REAIS_PCMA_DELEGADO_2026_Q35_Q40,
@@ -3061,6 +3062,46 @@ const CADERNOS_COMPLETOS_RAW: CadernoCompletoRaw[] = [
       blocoId: 'bloco-real-prf2021-penal-processual',
     })),
   },  {
+    id: 'caderno-real-pf2018-i41-i60',
+    concursoId: 'pf-agente',
+    titulo: 'Simulado Real PF 2018 Agente — itens oficiais válidos 41 a 60',
+    subtitulo: 'Recorte oficial Certo/Errado Cebraspe da prova de Agente de Polícia Federal: estatística, regressão, normal, lógica proposicional e contagem. Não é a prova completa.',
+    banca: 'CEBRASPE / CESPE',
+    anoReferencia: 2018,
+    formato: 'CERTO_ERRADO',
+    duracaoMinutos: 38,
+    fatorPenalidade: 1,
+    notaCortePercentual: 50,
+    textosBase: [
+      {
+        id: 'txt-real-pf2018-estat-logica',
+        titulo: 'Recorte oficial PF 2018 — estatística e raciocínio lógico',
+        referencia: 'Caderno oficial Cebraspe PF 2018, aplicação 16/09/2018 — cargo 12 Agente de Polícia Federal — itens 41 a 60',
+        categoria: 'CASO_POLICIAL',
+        paragrafos: [
+          'O item 51 foi anulado no gabarito definitivo e não integra este recorte.',
+          'Os itens 41 a 50 cobraram binomial, intervalo de confiança, regressão linear e distribuição normal; os itens válidos 52 a 60 cobraram lógica proposicional, conjuntos, probabilidade e contagem.',
+        ],
+      },
+    ],
+    blocos: [
+      {
+        id: 'bloco-real-pf2018-estat-logica',
+        nome: 'Itens válidos 41–60 — Estatística e Raciocínio Lógico',
+        descricao: 'Binomial, ANOVA/regressão, normal, proposições, conjuntos, probabilidade e contagem.',
+        notaMinimaBloco: 10,
+        questoesIds: [
+          'real-pf2018-i41', 'real-pf2018-i42', 'real-pf2018-i43', 'real-pf2018-i44', 'real-pf2018-i45', 'real-pf2018-i46', 'real-pf2018-i47', 'real-pf2018-i48', 'real-pf2018-i49', 'real-pf2018-i50', 'real-pf2018-i52', 'real-pf2018-i53', 'real-pf2018-i54', 'real-pf2018-i55', 'real-pf2018-i56', 'real-pf2018-i57', 'real-pf2018-i58', 'real-pf2018-i59', 'real-pf2018-i60',
+        ],
+      },
+    ],
+    questoes: QUESTOES_REAIS_PF_2018_I41_I60.map((q) => ({
+      ...q,
+      textoBaseId: 'txt-real-pf2018-estat-logica',
+      blocoId: 'bloco-real-pf2018-estat-logica',
+    })),
+  },
+  {
     id: 'caderno-real-pf2018-i31-i40',
     concursoId: 'pf-agente',
     titulo: 'Simulado Real PF 2018 Agente — itens oficiais 31 a 40',
