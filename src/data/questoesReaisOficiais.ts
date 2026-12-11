@@ -1111,6 +1111,70 @@ function itemFgv2012Delegado(args: Omit<ItemMcOficialInput, 'id' | 'concursoAlvo
 
 
 
+
+export const QUESTOES_REAIS_FGV_PCMA_DELEGADO_2012_Q61_Q65: Questao[] = [
+  itemFgv2012Delegado({
+    numero: 61, disciplinaId: 'dir-penal', disciplinaNome: 'Direito Penal',
+    topicoId: 'fgv2012delegado-q61', topicoNome: 'Furto e receptação qualificada', enunciado: 'Tício ingressa na residência de Mévio e subtrai o cofre que encontra na sala, levando-o para um matagal distante. Não conhecendo o segredo do cofre, utiliza-se de um machado para abri-lo, subtraindo as jóias que estavam em seu interior. Após abandonar o cofre violado, leva as jóias para José, um comerciante local, que efetua a compra sem se importar em apurar a origem das jóias adquiridas. Algum tempo depois o fato é descoberto e o caso é levado à sua consideração para a devida capitulação. Tício e José deverão responder, respectivamente, por',
+    alternativas: [
+      'furto qualificado pelo rompimento de obstáculo (Art. 155, § 4º, I, do CP) e receptação simples (Art. 180, do CP).',
+      'furto simples (Art. 155, do CP) e receptação qualificada (Art. 180, § 1º, do CP).',
+      'furto qualificado pelo rompimento de obstáculo (Art. 155, § 4º, I, do CP) e receptação qualificada (Art. 180, § 1º, do CP).',
+      'furto simples (Art. 155, do CP) e receptação simples (Art. 180, do CP).',
+      'furto qualificado pelo rompimento de obstáculo (Art. 155, § 4º, I, do CP) e receptação culposa (Art. 180, § 3º, do CP).',
+    ],
+    gabarito: 'B', explicacao: 'A chave oficial é B: furto simples de Tício e receptação qualificada de José, comerciante que adquire bens de origem criminosa no exercício da atividade. Há tensão doutrinária sobre rompimento do cofre, mas preservamos a chave oficial definitiva da FGV.', erroComum: 'Presumir receptação simples apesar de o adquirente ser comerciante que lucra com a circulação de mercadorias.', conceito: 'Furto e receptação qualificada', armadilha: 'Atribuir automaticamente rompimento de obstáculo à abertura posterior do cofre sem confrontar a interpretação adotada pela banca.', estrategia: 'Separe a conduta do autor do furto da conduta do receptador e verifique atividade comercial/profissional.',
+  }),
+  itemFgv2012Delegado({
+    numero: 62, disciplinaId: 'dir-penal', disciplinaNome: 'Direito Penal',
+    topicoId: 'fgv2012delegado-q62', topicoNome: 'Roubo por violência imprópria e corrupção de menores', enunciado: 'Aproveitando-se da condição de um turista que bebia em um quiosque da praia, José se apresenta como guia e o leva a diversos pontos turísticos da cidade. Posteriormente, obtendo a confiança do turista, retorna com ele ao hotel e juntos consomem bebida alcoólica. Aproveitando-se dessa situação e contando com a ajuda do adolescente FMO, aprendiz de garçom, ministra substância entorpecente na bebida do turista, que, sem consciência, a ele entrega todo o seu dinheiro e bens que estavam no quarto. A partir do caso exposto, José deverá responder',
+    alternativas: [
+      'pelo crime de extorsão (Art. 158, do CP).',
+      'pelo crime de extorsão majorada pelo concurso de pessoas (Art. 158, § 1º, do CP).',
+      'pelos crimes de extorsão majorada pelo concurso de pessoas (Art. 158, § 1º, do CP) e corrupção de menores (Art. 244-B, da Lei 8.069/90).',
+      'pelos crimes de roubo (Art. 157, do CP) e corrupção de menores (Art. 244-B, da Lei 8.069/90).',
+      'pelos crimes de roubo majorado pelo concurso de pessoas (Art. 157 § 2º, II, do CP) e corrupção de menores (Art. 244-B da Lei 8.069/90).',
+    ],
+    gabarito: 'E', explicacao: 'A substância entorpecente funcionou como violência imprópria, configurando roubo majorado pelo concurso de pessoas; o aproveitamento do adolescente em crime caracteriza corrupção de menores. Por isso a chave E.', erroComum: 'Classificar o sono/entorpecimento como mero meio fraudulento de estelionato ou extorsão.', conceito: 'Roubo por violência imprópria e corrupção de menores', armadilha: 'Ignorar a majorante do concurso de pessoas ou a participação criminosa do adolescente.', estrategia: 'Pergunte se a vítima foi incapacitada para resistir e se o adolescente foi instrumentalizado para prática criminosa.',
+  }),
+  itemFgv2012Delegado({
+    numero: 63, disciplinaId: 'dir-penal', disciplinaNome: 'Direito Penal',
+    topicoId: 'fgv2012delegado-q63', topicoNome: 'Peculato e suas modalidades', enunciado: 'Com relação ao crime de peculato, assinale a afirmativa incorreta.',
+    alternativas: [
+      'É possível que a pessoa que não é funcionário público venha a responder por peculato.',
+      'O carcereiro que recebe os objetos do preso e deles se apropria, responde por peculato.',
+      'O funcionário público que deixa o cofre da repartição aberto, do que se aproveita outro funcionário para se apropriar de bens públicos, responde por peculato culposo, ficando extinta a punibilidade se ocorre a reparação do dano antes da sentença.',
+      'O funcionário público que ao visitar um colega de outro órgão e se aproveita para subtrair bem público, responde por peculato furto.',
+      'É possível a tentativa no crime de peculato, salvo na modalidade culposa.',
+    ],
+    gabarito: 'D', explicacao: 'A afirmativa incorreta é D: o funcionário que subtrai bem em outro órgão, sem valer-se da posse/facilidade própria da função que ocupa, não pratica peculato-furto; a subtração é tratada fora da apropriação funcional típica do peculato.', erroComum: 'Presumir peculato apenas porque o autor é funcionário público, sem verificar vínculo funcional com o bem.', conceito: 'Peculato e suas modalidades', armadilha: 'Confundir peculato-furto com furto simples praticado por funcionário em contexto estranho às suas funções.', estrategia: 'Pergunte se o agente tinha posse/detenção funcional ou facilitação especial da própria função sobre o bem.',
+  }),
+  itemFgv2012Delegado({
+    numero: 64, disciplinaId: 'dir-penal', disciplinaNome: 'Direito Penal',
+    topicoId: 'fgv2012delegado-q64', topicoNome: 'Extorsão simulada e isenção penal entre cônjuges', enunciado: 'Maria é casada com José, mas é amante de João. O casal de amantes resolve simular o sequestro de Maria para que José pague o respectivo resgate. João liga para José e anuncia o sequestro de sua esposa e cobra a quantia de 500 mil reais para que Maria seja libertada. José, acreditando que sua esposa realmente estivesse sequestrada, até porque ela estava desaparecida há mais de 24 horas, efetua o respectivo pagamento. Meses depois, o fato é descoberto e o caso é levado à sua consideração para a devida capitulação. A partir do exposto, assinale a afirmativa correta.',
+    alternativas: [
+      'Maria e João deverão responder pelo crime de extorsão mediante sequestro qualificado por ter durado mais de 24 horas (Art. 159, § 1º, do CP).',
+      'João deverá responder pelo crime de extorsão mediante sequestro qualificado por ter durado mais de 24 horas (Art. 159, § 1º, do CP), ficando Maria isenta de pena porque o crime foi praticado contra seu esposo na constância do casamento (Art. 181, I, do CP).',
+      'João deverá responder pelo crime de estelionato (Art. 171 do CP), ficando Maria isenta de pena porque o crime foi praticado contra seu esposo na constância do casamento (Art. 181, I, do CP).',
+      'Maria e João deverão responder pelo crime de extorsão majorada (Art. 158, § 1º, do CP).',
+      'João deverá responder pelo crime de extorsão majorada (Art. 158, § 1º do CP), ficando Maria isenta de pena porque o crime foi praticado contra seu esposo na constância do casamento (Art. 181, I, do CP).',
+    ],
+    gabarito: 'D', explicacao: 'A falsa privação de liberdade não configura extorsão mediante sequestro, mas extorsão comum; Maria é isenta de pena porque o crime patrimonial sem violência/grave ameaça à pessoa foi praticado contra o cônjuge na constância do casamento, conforme o art. 181, I, na leitura oficial da banca. Assim, João responde por extorsão majorada e Maria é isenta.', erroComum: 'Confundir simulação de sequestro com extorsão mediante sequestro consumada.', conceito: 'Extorsão simulada e isenção penal entre cônjuges', armadilha: 'Ignorar a isenção matrimonial ou aplicar incorretamente o art. 159.', estrategia: 'Primeiro defina o crime contra o patrimônio; depois verifique se há privação real de liberdade e isenção pessoal.',
+  }),
+  itemFgv2012Delegado({
+    numero: 65, disciplinaId: 'dir-penal', disciplinaNome: 'Direito Penal',
+    topicoId: 'fgv2012delegado-q65', topicoNome: 'Perdão judicial no homicídio culposo no trânsito', enunciado: 'Paulo dirigia seu veículo em que estavam sua filha Juliana e uma amiga desta de nome Janaina. Na ocasião, em excessiva velocidade, perde a direção do veículo e invade a mão contrária, colidindo com um caminhão que vinha em sua mão correta de direção. Do acidente, resultaram as mortes de Juliana e Janaina, sem que Paulo sofresse qualquer lesão. Paulo foi denunciado pela prática do injusto do Art. 302, da Lei n. 9.503/97 (homicídio culposo no trânsito), por duas vezes, na forma do Art. 70, do CP (concurso formal). No curso da instrução, a culpa de Paulo foi demonstrada, ficando comprovada a sua primariedade, bons antecedentes, excelente comportamento social, sendo o fato dos autos um caso isolado, nunca tendo se envolvido em outro acidente, apesar de possuir carteira de habilitação há mais de 20 anos. A defesa requereu ao final a extinção da punibilidade pelo perdão judicial, eis que uma das vítimas era sua própria filha. Diante desse quadro',
+    alternativas: [
+      'Paulo não faz jus ao perdão (Art. 107, IX, do CP), eis que tal causa de extinção da punibilidade não se aplica aos crimes da Lei n. 9.503/97, porquanto o artigo que dispunha de tal regra na referida lei especial foi vetado.',
+      'Paulo terá direito ao perdão somente com relação à morte de sua filha, devendo ser condenado com relação à morte de Janaina.',
+      'Paulo terá direito ao perdão judicial com relação a ambos os crimes.',
+      'Paulo somente terá direito ao perdão se houver a concordância dos pais de Janaina.',
+      'Paulo não terá direito ao perdão judicial, sob pena de tal decisão impedir a reparação civil respectiva.',
+    ],
+    gabarito: 'C', explicacao: 'Preenchidos os requisitos e demonstrada a situação pessoal excepcional — a perda da própria filha em acidente isolado — o perdão judicial pode abranger ambos os homicídios culposos decorrentes do mesmo fato, conforme a chave oficial.', erroComum: 'Achar que a existência de vítima estranha à família impede automaticamente o perdão ou exige consentimento de seus pais.', conceito: 'Perdão judicial no homicídio culposo no trânsito', armadilha: 'Tratar o perdão judicial como incompatível com a responsabilidade civil ou como dependente de concordância da família.', estrategia: 'Confira requisitos subjetivos, proporção da pena e impacto humano do fato antes de decidir o alcance do perdão.',
+  }),
+];
+
 export const QUESTOES_REAIS_FGV_PCMA_DELEGADO_2012_Q56_Q60: Questao[] = [
   itemFgv2012Delegado({
     numero: 56, disciplinaId: 'direito-digital-civil-agrario-ambiental', disciplinaNome: 'Direito Civil e Empresarial',
@@ -22344,6 +22408,7 @@ export const QUESTOES_REAIS_OFICIAIS: Questao[] = [
   ...QUESTOES_REAIS_FGV_PCMA_DELEGADO_2012_Q46_Q50,
   ...QUESTOES_REAIS_FGV_PCMA_DELEGADO_2012_Q51_Q55,
   ...QUESTOES_REAIS_FGV_PCMA_DELEGADO_2012_Q56_Q60,
+  ...QUESTOES_REAIS_FGV_PCMA_DELEGADO_2012_Q61_Q65,
   ...QUESTOES_REAIS_FGV_PCMA_2012,
   ...QUESTOES_REAIS_FGV_PCMA_2012_CONST_ADM,
   ...QUESTOES_REAIS_FGV_PCMA_2012_FINAL,
