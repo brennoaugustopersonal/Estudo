@@ -13,6 +13,7 @@ import {
   QUESTOES_REAIS_FGV_PCMA_2012,
   QUESTOES_REAIS_FGV_PCMA_2012_Q1_Q10,
   QUESTOES_REAIS_FGV_PCMA_2012_Q11_Q20,
+  QUESTOES_REAIS_FGV_PCMA_2012_Q21_Q30,
   QUESTOES_REAIS_FGV_PCMA_2012_CONST_ADM,
   QUESTOES_REAIS_FGV_PCMA_2012_FINAL,
   QUESTOES_REAIS_PCMA_2018,
@@ -2368,6 +2369,23 @@ const CADERNOS_COMPLETOS_RAW: CadernoCompletoRaw[] = [
       textoBaseId: 'txt-real-pcma2018-especificas',
       blocoId: 'bloco-real-pcma2018esp-juridico',
     })),
+  },
+  {
+    id: 'caderno-real-fgv-pcma2012-q21-q30',
+    concursoId: 'pcma-investigador',
+    titulo: 'Simulado Real FGV PCMA 2012 — questões oficiais 21 a 30',
+    subtitulo: 'Recorte oficial verificado da prova FGV de Investigador PCMA 2012: dez questões completas de Raciocínio Lógico-matemático, incluindo três figuras oficiais.',
+    banca: 'FGV',
+    anoReferencia: 2012,
+    formato: 'MULTIPLA_ESCOLHA',
+    duracaoMinutos: 25,
+    fatorPenalidade: 0,
+    notaCortePercentual: 50,
+    textosBase: [
+      { id: 'txt-real-fgv2012-rlm-q21-q30', titulo: 'Raciocínio Lógico-matemático — questões 21 a 30', referencia: 'Caderno oficial FGV PCMA 2012 · questões 21 a 30', categoria: 'CASO_POLICIAL', paragrafos: ['Questões incluídas: 21 a 30, completas.', 'As questões 26, 27 e 30 incorporam recortes visuais oficiais extraídos do caderno.', 'A questão 30 preserva a equação da trajetória no enunciado, pois a extração textual do PDF omitia sua formatação.', 'Gabarito definitivo oficial FGV verificado para Tipo 1 Branca.'] }
+    ],
+    blocos: [{ id: 'bloco-real-fgv2012-rlm-q21-q30', nome: 'Questões 21–30 — Raciocínio Lógico-matemático', descricao: 'Divisores, probabilidade, vetores, razões, combinações, geometria, trigonometria e lógica proposicional.', notaMinimaBloco: 5, questoesIds: QUESTOES_REAIS_FGV_PCMA_2012_Q21_Q30.map((q) => q.id) }],
+    questoes: QUESTOES_REAIS_FGV_PCMA_2012_Q21_Q30.map((q) => ({ ...q, textoBaseId: 'txt-real-fgv2012-rlm-q21-q30', blocoId: 'bloco-real-fgv2012-rlm-q21-q30' })),
   },
   {
     id: 'caderno-real-fgv-pcma2012-q11-q20',
