@@ -15,6 +15,7 @@ import {
   QUESTOES_REAIS_FGV_PCMA_2012_Q11_Q20,
   QUESTOES_REAIS_FGV_PCMA_2012_Q21_Q30,
   QUESTOES_REAIS_FGV_PCMA_2012_Q31_Q40,
+  QUESTOES_REAIS_FGV_PCMA_DELEGADO_2012_Q1_Q10,
   QUESTOES_REAIS_FGV_PCMA_2012_CONST_ADM,
   QUESTOES_REAIS_FGV_PCMA_2012_FINAL,
   QUESTOES_REAIS_PCMA_2018,
@@ -2369,6 +2370,33 @@ const CADERNOS_COMPLETOS_RAW: CadernoCompletoRaw[] = [
       ...q,
       textoBaseId: 'txt-real-pcma2018-especificas',
       blocoId: 'bloco-real-pcma2018esp-juridico',
+    })),
+  },
+  {
+    id: 'caderno-real-fgv-pcmadelegado2012-q01-q10',
+    concursoId: 'pcma-investigador',
+    titulo: 'Simulado Real FGV PCMA Delegado 2012 — questões oficiais 1 a 10',
+    subtitulo: 'Recorte oficial verificado da prova FGV de Delegado PCMA 2012: dez questões completas de Língua Portuguesa, com charge, gráfico, cartaz e textos-base oficiais.',
+    banca: 'FGV',
+    anoReferencia: 2012,
+    formato: 'MULTIPLA_ESCOLHA',
+    duracaoMinutos: 25,
+    fatorPenalidade: 0,
+    notaCortePercentual: 50,
+    textosBase: [
+      { id: 'txt-real-fgv2012delegado-visuais', titulo: 'Textos e suportes visuais — questões 1 a 3', referencia: 'Caderno oficial FGV Delegado PCMA 2012 · questões 1 a 3', categoria: 'PORTUGUES', paragrafos: ['Questões incluídas: 1, 2 e 3, completas.', 'A charge de segurança pública, o gráfico de roubo/furto de veículos e o cartaz contra bullying foram extraídos diretamente do caderno oficial.', 'Gabarito definitivo oficial FGV verificado para Tipo 1 Branca.'] },
+      { id: 'txt-real-fgv2012delegado-policial', titulo: 'Policial – mediador de conflitos', referencia: 'Azor Lopes da Silva Junior · caderno oficial FGV Delegado PCMA 2012 · questões 4 a 9', categoria: 'PORTUGUES', paragrafos: ['No momento em que começa a existir essa transformação política e social, a compreensão da sociedade como um ambiente conflitivo, no qual os problemas da violência e da criminalidade são complexos, a polícia passa a ser demandada para garantir não mais uma ordem pública determinada, mas sim os direitos, como está colocado na constituição de 88. Nesse novo contexto, a ordem pública passa a ser definida também no cotidiano, exigindo uma atuação estatal mediadora dos conflitos e interesses difusos e, muitas vezes, confusos. Por isso, a democracia exige justamente uma função policial protetora de direitos dos cidadãos em um ambiente conflitivo.', 'A ação da polícia ocorre em um ambiente de incertezas, ou seja, o policial, quando sai para a rua, não sabe o que vai encontrar diretamente; ele tem uma ação determinada a fazer e entra num campo de conflitividade social. Isso exige não uma garantia da ordem pública, como na polícia tradicional, sustentada somente nas ações repressivas, pelas quais o ato consiste em reprimir para resolver o problema. O campo de garantia de direitos exige uma ação mais preventiva, porque não tem um ponto determinado e certo para resolver.'] },
+      { id: 'txt-real-fgv2012delegado-drogas', titulo: 'O Brasil e as drogas', referencia: 'Fábio Sérgio do Amaral · caderno oficial FGV Delegado PCMA 2012 · questões 10 a 13', categoria: 'PORTUGUES', paragrafos: ['Algumas recentes notícias divulgadas na mídia, especialmente a que dá conta de que o Brasil ocupa a 2ª colocação no ranking mundial de consumo de cocaína e derivados (crack, por exemplo), atrás apenas dos Estados Unidos, aumentaram a preocupação das autoridades e da população em geral com relação ao problema das drogas em nosso país.', 'Certamente, a indesejada posição no ranking mundial de consumo de drogas levanta a questão sobre o papel de cada entidade pública e de cada cidadão no enfrentamento da questão das drogas. Contudo, é preciso avaliar inúmeros outros aspectos na constante busca de aperfeiçoamento da atividade de cada envolvido, de forma que se possa dar a devida contribuição para o enfrentamento da questão com eficiência.', 'O combate militarizado ao tráfico, de forma isolada, certamente será medida ineficiente na luta contra as drogas. Seu efeito, ao contrário, somente aumentará o custo da operação do tráfico, o que aumentará ainda mais sua lucratividade e fomentará a corrupção.'] }
+    ],
+    blocos: [
+      { id: 'bloco-real-fgv2012delegado-visuais', nome: 'Questões 1–3 — suportes visuais', descricao: 'Charge, gráfico e cartaz oficial.', notaMinimaBloco: 2, questoesIds: QUESTOES_REAIS_FGV_PCMA_DELEGADO_2012_Q1_Q10.slice(0, 3).map((q) => q.id) },
+      { id: 'bloco-real-fgv2012delegado-policial', nome: 'Questões 4–9 — Policial mediador de conflitos', descricao: 'Interpretação, referenciação e oposições argumentativas.', notaMinimaBloco: 3, questoesIds: QUESTOES_REAIS_FGV_PCMA_DELEGADO_2012_Q1_Q10.slice(3, 9).map((q) => q.id) },
+      { id: 'bloco-real-fgv2012delegado-drogas', nome: 'Questão 10 — O Brasil e as drogas', descricao: 'Inferência a partir de texto argumentativo.', notaMinimaBloco: 1, questoesIds: QUESTOES_REAIS_FGV_PCMA_DELEGADO_2012_Q1_Q10.slice(9, 10).map((q) => q.id) }
+    ],
+    questoes: QUESTOES_REAIS_FGV_PCMA_DELEGADO_2012_Q1_Q10.map((q) => ({
+      ...q,
+      textoBaseId: q.numeroOriginal && q.numeroOriginal <= 3 ? 'txt-real-fgv2012delegado-visuais' : q.numeroOriginal && q.numeroOriginal <= 9 ? 'txt-real-fgv2012delegado-policial' : 'txt-real-fgv2012delegado-drogas',
+      blocoId: q.numeroOriginal && q.numeroOriginal <= 3 ? 'bloco-real-fgv2012delegado-visuais' : q.numeroOriginal && q.numeroOriginal <= 9 ? 'bloco-real-fgv2012delegado-policial' : 'bloco-real-fgv2012delegado-drogas',
     })),
   },
   {
