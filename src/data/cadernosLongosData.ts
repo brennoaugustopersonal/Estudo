@@ -26,6 +26,7 @@ import {
   QUESTOES_REAIS_FGV_PCMA_DELEGADO_2012_Q56_Q60,
   QUESTOES_REAIS_FGV_PCMA_DELEGADO_2012_Q61_Q65,
   QUESTOES_REAIS_FGV_PCMA_DELEGADO_2012_Q66_Q70,
+  QUESTOES_REAIS_FGV_PCMA_DELEGADO_2012_Q71_Q75,
   QUESTOES_REAIS_FGV_PCMA_2012_CONST_ADM,
   QUESTOES_REAIS_FGV_PCMA_2012_FINAL,
   QUESTOES_REAIS_PCMA_2018,
@@ -2381,6 +2382,15 @@ const CADERNOS_COMPLETOS_RAW: CadernoCompletoRaw[] = [
       textoBaseId: 'txt-real-pcma2018-especificas',
       blocoId: 'bloco-real-pcma2018esp-juridico',
     })),
+  },
+  {
+    id: 'caderno-real-fgv-pcmadelegado2012-q71-q75', concursoId: 'pcma-investigador',
+    titulo: 'Simulado Real FGV PCMA Delegado 2012 — questões oficiais 71, 73, 74 e 75',
+    subtitulo: 'Recorte oficial verificado da prova FGV de Delegado PCMA 2012: quatro questões completas finais de Direito Penal, excluída a questão 72 anulada oficialmente.',
+    banca: 'FGV', anoReferencia: 2012, formato: 'MULTIPLA_ESCOLHA', duracaoMinutos: 12, fatorPenalidade: 0, notaCortePercentual: 50,
+    textosBase: [{ id: 'txt-real-fgv2012delegado-penal-q71-q75', titulo: 'Direito Penal — questões válidas 71 a 75', referencia: 'Caderno oficial FGV Delegado PCMA 2012 · questões válidas 71 a 75', categoria: 'LEGISLACAO_ESPECIAL', paragrafos: ['Questões incluídas: 71, 73, 74 e 75, completas.', 'A questão 72 está excluída porque foi anulada no gabarito definitivo oficial.', 'Temas: culpabilidade, lesão corporal, documento falso/estelionato e estupro de vulnerável por omissão.', 'Gabarito definitivo oficial FGV verificado para Tipo 1 Branca.'] }],
+    blocos: [{ id: 'bloco-real-fgv2012delegado-penal-q71-q75', nome: 'Questões 71–75 válidas — Direito Penal', descricao: 'Teoria do crime, crimes contra a pessoa, documentos e vulneráveis.', notaMinimaBloco: 2, questoesIds: QUESTOES_REAIS_FGV_PCMA_DELEGADO_2012_Q71_Q75.map((q) => q.id) }],
+    questoes: QUESTOES_REAIS_FGV_PCMA_DELEGADO_2012_Q71_Q75.map((q) => ({ ...q, textoBaseId: 'txt-real-fgv2012delegado-penal-q71-q75', blocoId: 'bloco-real-fgv2012delegado-penal-q71-q75' })),
   },
   {
     id: 'caderno-real-fgv-pcmadelegado2012-q66-q70', concursoId: 'pcma-investigador',

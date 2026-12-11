@@ -1113,6 +1113,58 @@ function itemFgv2012Delegado(args: Omit<ItemMcOficialInput, 'id' | 'concursoAlvo
 
 
 
+
+export const QUESTOES_REAIS_FGV_PCMA_DELEGADO_2012_Q71_Q75: Questao[] = [
+  itemFgv2012Delegado({
+    numero: 71, disciplinaId: 'dir-penal', disciplinaNome: 'Direito Penal',
+    topicoId: 'fgv2012delegado-q71', topicoNome: 'Culpabilidade e erro de proibição', enunciado: 'Acerca da culpabilidade no estudo da teoria do crime, assinale a afirmativa incorreta.',
+    alternativas: [
+      'Para a teoria normativa que surgiu com o finalismo, houve a migração do dolo e da culpa para a tipicidade, passando a culpabilidade a ser um juízo de valor que se faz sobre a conduta típica e ilícita.',
+      'No tocante a imputabilidade, o Código Penal adotou o critério bio-psicológico, sendo indispensável que a causa geradora da imputabilidade esteja presente no momento da conduta.',
+      'No erro de proibição o erro recai sobre a ilicitude do fato, imaginando o agente ser lícito o que é ilícito, podendo atenuar a culpabilidade, nunca, porém, a excluindo.',
+      'Para a teoria limitada da culpabilidade, o erro de tipo permissivo exclui o dolo; se o erro for vencível há crime culposo se previsto em lei.',
+      'A coação moral irresistível pode ser exercida diretamente sobre o agente ou sobre um terceiro, somente respondendo o autor da coação.',
+    ],
+    gabarito: 'C', explicacao: 'A afirmativa incorreta é C porque o erro de proibição inevitável exclui a culpabilidade; apenas quando evitável a conduta é punível, com possibilidade de redução de pena. Não é correto dizer que “nunca” exclui.', erroComum: 'Esquecer a diferença entre erro evitável e inevitável no erro de proibição.', conceito: 'Culpabilidade e erro de proibição', armadilha: 'Confundir atenuação do erro evitável com exclusão pelo erro inevitável.', estrategia: 'Sempre classifique o erro como evitável ou inevitável antes de concluir sobre culpabilidade.',
+  }),
+  itemFgv2012Delegado({
+    numero: 73, disciplinaId: 'dir-penal', disciplinaNome: 'Direito Penal',
+    topicoId: 'fgv2012delegado-q73', topicoNome: 'Lesão corporal grave, aborto e competência', enunciado: 'No curso de uma discussão entre irmãs, o marido de uma delas desfere um chute na barriga da cunhada, causando-lhe lesões que ocasionaram o aborto, certo que a gravidez da vítima não era do conhecimento do agressor. A vítima, que trabalhava na prostituição, ficou impedida de exercer a sua atividade “profissional” por prazo superior a 30 dias, o que foi reconhecido pela perícia. Com base no exposto, assinale a alternativa que indica a tipificação correta e o juízo competente para decidir o fato.',
+    alternativas: [
+      'Artigo 129, do CP (lesão corporal simples), sendo a competência do JECRIM.',
+      'Artigo 129, §§ 1º, I (lesão corporal grave pela incapacidade para ocupações habituais por mais de 30 dias), e 2º, V (lesão corporal gravíssima pelo aborto), do CP, sendo a competência da Vara criminal comum.',
+      'Artigo 129, §§ 1º, I (lesão corporal grave pela incapacidade para ocupações habituais por mais de 30 dias), e 2º, V (lesão corporal gravíssima pelo aborto), do CP, sendo a competência da Vara da violência doméstica.',
+      'Artigo 129, § 1º, I (lesão corporal grave pela incapacidade para ocupações habituais por mais de 30 dias), do CP, sendo a competência da Vara da violência doméstica.',
+      'Artigo 129, § 1º, I (lesão corporal grave pela incapacidade para ocupações habituais por mais de 30 dias), sendo a competência da Vara criminal comum.',
+    ],
+    gabarito: 'E', explicacao: 'A chave oficial é E: sem conhecimento da gravidez, não se imputa a forma gravíssima pelo aborto; permanece a lesão grave pela incapacidade superior a 30 dias, com competência da vara criminal comum na leitura da banca.', erroComum: 'Atribuir automaticamente o resultado abortivo mesmo sem elemento subjetivo que o alcance.', conceito: 'Lesão corporal grave, aborto e competência', armadilha: 'Confundir lesão doméstica/familiar com competência automática da vara de violência doméstica.', estrategia: 'Verifique primeiro elemento subjetivo do resultado agravado; depois vínculo/domesticidade para competência.',
+  }),
+  itemFgv2012Delegado({
+    numero: 74, disciplinaId: 'dir-penal', disciplinaNome: 'Direito Penal',
+    topicoId: 'fgv2012delegado-q74', topicoNome: 'Estelionato, uso de documento falso e concurso formal', enunciado: 'Com o escopo de obter indevida vantagem econômica, Jorgina adquire mercadorias em um Supermercado e efetua o pagamento com um cheque roubado, ocasião em que apresentou uma carteira de identidade falsa, eis que houve troca de fotografia, em nome do titular do cheque. O fato foi descoberto pelo caixa do estabelecimento comercial que desconfiou do nervosismo apresentado pela “cliente”. Com base no exposto, assinale a alternativa que capitule o fato.',
+    alternativas: [
+      'Artigo 171, c/c 14, II, do CP (estelionato tentado), de acordo com a Súmula 17, do STJ.',
+      'Artigo 304, c/c 297, do CP (uso de documento público falso), devendo o crime mais grave prevalecer sobre o crime fim de menor gravidade.',
+      'Artigos 171, c/c 14, II, 297 (falsificação de documento público) e 304 (o uso de documento falso), na forma do Art. 69, (concurso material) todos do CP.',
+      'Artigos 171, c/c 14, II, 304 c/c 297, na forma do Art. 70 (concurso formal), todos do CP.',
+      'Artigos 171, c/c 14, II, 297 e 304 c/c 297, na forma do Art. 70 (concurso formal), todos do CP.',
+    ],
+    gabarito: 'D', explicacao: 'A chave oficial é D: estelionato tentado e uso de documento falso em concurso formal, com o uso absorvendo a falsificação conforme a relação articulada pela banca (304 c/c 297).', erroComum: 'Somar automaticamente falsificação e uso como crimes materiais independentes quando um é meio do outro.', conceito: 'Estelionato, uso de documento falso e concurso formal', armadilha: 'Confundir crime-meio e crime-fim ou aplicar indevidamente a Súmula 17 do STJ como excludente total.', estrategia: 'Identifique primeiro as vantagens/meios usados; depois avalie se há unidade de desígnios e absorção entre documentos.',
+  }),
+  itemFgv2012Delegado({
+    numero: 75, disciplinaId: 'dir-penal', disciplinaNome: 'Direito Penal',
+    topicoId: 'fgv2012delegado-q75', topicoNome: 'Estupro de vulnerável, crime continuado e comissão por omissão', enunciado: 'No ano de 2011, Giovane, com a anuência de sua companheira Fernanda, pratica com Pérola, filha desta e sua enteada, de apenas 10 anos, atos libidinosos diversos, o que ocorreu em três dias distintos no mesmo mês, sempre agindo da mesma forma e nas mesmas condições. O fato foi levado ao conhecimento da autoridade policial que instaurou o procedimento próprio. Diante deste quadro, assinale a alternativa que indica os crimes pelos quais Giovane e Fernanda deverão responder.',
+    alternativas: [
+      'Giovane deverá responder por estupro com a causa de aumento por ser a vítima sua enteada, por três vezes, na forma continuada, e Fernanda não praticou qualquer fato típico.',
+      'Giovane deverá responder por estupro de vulnerável com a causa de aumento por ser a vítima sua enteada, por três vezes, na forma continuada, e Fernanda não praticou qualquer fato típico.',
+      'Giovane deverá responder por estupro de vulnerável com a causa de aumento por ser a vítima sua enteada, por três vezes, na forma continuada, e Fernanda pela mesma infração por força de sua omissão, eis que tinha o dever jurídico de impedir o resultado.',
+      'Giovane deverá responder por estupro de vulnerável, por três vezes, na forma continuada, e Fernanda pela mesma infração por força de sua omissão, eis que tinha o dever jurídico de impedir o resultado, com relação a ela incidindo a causa de aumento por ser a vítima sua filha.',
+      'Giovane deverá responder por estupro de vulnerável com a causa de aumento por ser a vítima sua enteada, por três vezes, em concurso material, e Fernanda pela mesma infração por força de sua omissão, eis que tinha o dever jurídico de impedir o resultado.',
+    ],
+    gabarito: 'C', explicacao: 'A vítima de 10 anos torna o crime estupro de vulnerável; a repetição nas mesmas condições sustenta crime continuado na leitura oficial, e Fernanda responde pela mesma infração na forma omissiva porque, como mãe, tinha dever jurídico de impedir o resultado.', erroComum: 'Pensar que a omissão da mãe é irrelevante ou exigir ação comissiva direta para atribuir o crime.', conceito: 'Estupro de vulnerável, crime continuado e comissão por omissão', armadilha: 'Confundir estupro comum com estupro de vulnerável ou ignorar posição de garantidor da mãe.', estrategia: 'Verifique idade da vítima, repetição unitária da conduta e dever jurídico de intervenção do omitente.',
+  }),
+];
+
 export const QUESTOES_REAIS_FGV_PCMA_DELEGADO_2012_Q66_Q70: Questao[] = [
   itemFgv2012Delegado({
     numero: 66, disciplinaId: 'dir-penal', disciplinaNome: 'Direito Penal',
@@ -22474,6 +22526,7 @@ export const QUESTOES_REAIS_OFICIAIS: Questao[] = [
   ...QUESTOES_REAIS_FGV_PCMA_DELEGADO_2012_Q56_Q60,
   ...QUESTOES_REAIS_FGV_PCMA_DELEGADO_2012_Q61_Q65,
   ...QUESTOES_REAIS_FGV_PCMA_DELEGADO_2012_Q66_Q70,
+  ...QUESTOES_REAIS_FGV_PCMA_DELEGADO_2012_Q71_Q75,
   ...QUESTOES_REAIS_FGV_PCMA_2012,
   ...QUESTOES_REAIS_FGV_PCMA_2012_CONST_ADM,
   ...QUESTOES_REAIS_FGV_PCMA_2012_FINAL,
