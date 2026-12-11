@@ -4097,6 +4097,130 @@ export const QUESTOES_REAIS_FGV_PCMA_2012_Q21_Q30: Questao[] = [
 
 
 
+
+export const QUESTOES_REAIS_FGV_PCRJ_2021_Q51_Q60: Questao[] = [
+  itemPcrj2021Investigador({
+    numero: 51, disciplinaId: 'administrativo', disciplinaNome: 'Direito Administrativo',
+    topicoId: 'pcrj2021-q51', topicoNome: 'Função de confiança', enunciado: 'Joana é servidora pública e exerce função de confiança na Polícia Civil do Estado Alfa, sendo diretora do Departamento de Recursos Humanos. Observadas as disposições sobre o tema previstas na Constituição da República de 1988, é correto afirmar que Joana é necessariamente servidora:',
+    alternativas: [
+      'celetista;',
+      'não concursada;',
+      'contratada temporariamente;',
+      'ocupante de cargo efetivo;',
+      'ocupante de cargo em comissão.',
+    ],
+    gabarito: 'D', explicacao: 'Função de confiança é exercida por servidor ocupante de cargo efetivo previamente aprovado em concurso. Diferentemente, cargo em comissão pode ser ocupado por pessoa de fora do quadro efetivo.', erroComum: 'Confundir função de confiança com cargo em comissão por ambos envolverem confiança institucional.', conceito: 'Função de confiança', armadilha: 'Presumir que qualquer cargo de direção pode ser preenchido por pessoa sem cargo efetivo.', estrategia: 'Associe função de confiança ao prévio ingresso em cargo efetivo por concurso.',
+  }),
+  itemPcrj2021Investigador({
+    numero: 52, disciplinaId: 'administrativo', disciplinaNome: 'Direito Administrativo',
+    topicoId: 'pcrj2021-q52', topicoNome: 'Inexigibilidade de licitação', enunciado: 'Em fevereiro de 2022, a Polícia Civil do Estado Alfa instaurou processo administrativo com vistas à contratação de serviços técnicos especializados de natureza predominantemente intelectual a serem prestados por determinada sociedade empresária de notória especialização, para fins de treinamento e aperfeiçoamento de seu pessoal, visando ao aprimoramento funcional dos servidores na área de inteligência policial. Sabe-se que o valor estimado da contratação é de R$ 800.000,00. De acordo com a nova Lei de Licitações (Lei nº 14.133/2021), a contratação em tela ocorrerá mediante:',
+    alternativas: [
+      'dispensa de licitação, por expressa previsão legal;',
+      'prévia licitação, na modalidade concorrência;',
+      'inexigibilidade de licitação, por expressa previsão legal;',
+      'prévia licitação, na modalidade pregão;',
+      'prévia licitação, na modalidade diálogo competitivo.',
+    ],
+    gabarito: 'C', explicacao: 'A contratação de serviço técnico especializado predominantemente intelectual, prestado por profissional ou empresa de notória especialização, é hipótese de inexigibilidade. O valor elevado não transforma, por si só, inexigibilidade em licitação obrigatória.', erroComum: 'Usar o valor da contratação como critério isolado para descartar a inexigibilidade legalmente prevista.', conceito: 'Inexigibilidade de licitação', armadilha: 'Confundir notória especialização com simples preferência administrativa.', estrategia: 'Verifique natureza intelectual e notória especialização antes de pensar em valor.',
+  }),
+  itemPcrj2021Investigador({
+    numero: 53, disciplinaId: 'administrativo', disciplinaNome: 'Direito Administrativo',
+    topicoId: 'pcrj2021-q53', topicoNome: 'Controle externo e registro de admissão', enunciado: 'Joana foi aprovada no concurso público para o cargo efetivo de investigador policial da Polícia Civil do Estado do Rio de Janeiro e acaba de ser nomeada. No caso em tela, em matéria de controle externo da administração pública, de acordo com o texto constitucional, compete:',
+    alternativas: [
+      'ao Tribunal de Contas do Estado do Rio de Janeiro apreciar, para fins de registro, a legalidade dos atos de admissão de pessoal, a qualquer título, na Polícia Civil, excetuadas as nomeações para cargos de provimento em comissão;',
+      'ao Tribunal de Justiça do Estado do Rio de Janeiro apreciar, para fins de registro, a legalidade dos atos de admissão de pessoal, a qualquer título, na Polícia Civil, incluindo as nomeações para cargos de provimento em comissão;',
+      'ao Ministério Público do Estado do Rio de Janeiro apreciar, para fins de registro, a legalidade dos atos de admissão de pessoal, a qualquer título, na Polícia Civil, incluindo as nomeações para cargos de provimento em comissão;',
+      'ao governador do Estado do Rio de Janeiro apreciar, para fins de registro, a legalidade dos atos de admissão de pessoal, a qualquer título, na Polícia Civil, incluindo as nomeações para cargos de provimento em comissão;',
+      'à Controladoria Geral do Estado do Rio de Janeiro apreciar, para fins de registro, a legalidade dos atos de admissão de pessoal, a qualquer título, na Polícia Civil, excetuadas as nomeações para cargos de provimento em comissão.',
+    ],
+    gabarito: 'A', explicacao: 'O controle externo previsto na Constituição atribui ao Tribunal de Contas a apreciação, para fins de registro, da legalidade dos atos de admissão de pessoal a qualquer título, exceto nomeações para cargo em comissão.', erroComum: 'Confundir controle externo exercido pelo Tribunal de Contas com controle interno ou judicial.', conceito: 'Controle externo e registro de admissão', armadilha: 'Incluir cargos em comissão no controle de registro constitucional.', estrategia: 'Lembre da expressão “a qualquer título” e da exceção dos cargos em comissão.',
+  }),
+  itemPcrj2021Investigador({
+    numero: 54, disciplinaId: 'administrativo', disciplinaNome: 'Direito Administrativo',
+    topicoId: 'pcrj2021-q54', topicoNome: 'Responsabilidade objetiva do Estado', enunciado: 'João, investigador policial da Polícia Civil do Estado Alfa, cumpria diligência determinada por delegado de polícia no bojo de inquérito policial que apura crime de associação para o tráfico de drogas. Para tanto, João realizava o mapeamento de determinada rua, quando, por descuido, deixou sua arma cair no chão, causando um disparo que atingiu a perna de Maria, moradora da comunidade. Após receber alta no hospital onde foi atendida, Maria procurou a Defensoria Pública e ajuizou ação indenizatória em face:',
+    alternativas: [
+      'de João, diretamente, com base em sua responsabilidade civil objetiva, sendo desnecessária a comprovação de ter o policial agido com culpa ou dolo;',
+      'de João, diretamente, com base em sua responsabilidade civil subjetiva e solidária, sendo necessária a comprovação de ter o policial agido com culpa ou dolo;',
+      'da Polícia Civil do Estado Alfa, com base em sua responsabilidade civil objetiva, sendo desnecessária a comprovação de ter agido João com culpa ou dolo;',
+      'do Estado Alfa, com base em sua responsabilidade civil objetiva, sendo desnecessária a comprovação de ter agido João com culpa ou dolo;',
+      'do Estado Alfa, com base em sua responsabilidade civil subjetiva, sendo necessária a comprovação de ter agido João com culpa ou dolo.',
+    ],
+    gabarito: 'C', explicacao: 'A vítima demanda contra o ente público estatal — não contra a “Polícia Civil” como pessoa jurídica nem diretamente contra o agente — com base na responsabilidade objetiva da administração. A culpa do agente é relevante em eventual regresso, não na ação da vítima.', erroComum: 'Demandar diretamente contra o agente quando ele agia no exercício da função pública.', conceito: 'Responsabilidade objetiva do Estado', armadilha: 'Confundir ação regressiva contra agente com ação principal da vítima contra o Estado.', estrategia: 'Identifique o ente federativo correto e lembre que culpa é examinada no regresso.',
+  }),
+  itemPcrj2021Investigador({
+    numero: 55, disciplinaId: 'administrativo', disciplinaNome: 'Direito Administrativo',
+    topicoId: 'pcrj2021-q55', topicoNome: 'Poder de polícia', enunciado: 'O Município Alfa recebeu representação informando que José estava ocupando determinada calçada com um trailer do tipo food truck, sem prévio consentimento do poder público. Os agentes públicos municipais de posturas, ao realizarem diligência formal no local, verificaram a veracidade do que foi noticiado e constataram, ainda, que o trailer estava obstruindo a passagem dos pedestres pela calçada, os obrigando a passar pela via pública, com risco de serem atropelados. Após a negativa de José de retirar seu trailer do local, os agentes municipais, com base em lei, o fizeram diretamente. De acordo com a doutrina de Direito Administrativo, o poder administrativo que embasou a providência adotada pelos agentes municipais é o poder:',
+    alternativas: [
+      'de polícia;',
+      'de gestão;',
+      'disciplinar;',
+      'hierárquico;',
+      'sanitário.',
+    ],
+    gabarito: 'A', explicacao: 'A retirada coercitiva do trailer que obstruía uso indevido de bem público e gerava risco é exercício de poder de polícia, que limita atividade individual em prol de interesse coletivo, podendo ser executado diretamente quando a lei permite.', erroComum: 'Confundir sanção disciplinar interna com restrição administrativa à atividade de particular.', conceito: 'Poder de polícia', armadilha: 'Achar que poder de polícia depende sempre de ordem judicial prévia.', estrategia: 'Observe uso indevido de bem público, risco coletivo e coerção administrativa autorizada por lei.',
+  }),
+  itemPcrj2021Investigador({
+    numero: 56, disciplinaId: 'administrativo', disciplinaNome: 'Direito Administrativo',
+    topicoId: 'pcrj2021-q56', topicoNome: 'Licenças e ausências estatutárias', enunciado: 'Joana é servidora pública estável ocupante do cargo de investigador policial da Polícia Civil do Estado do Rio de Janeiro. Com o objetivo de alcançar seu maior sonho profissional, ser aprovada em concurso público para o cargo de delegado de polícia, Joana atualmente cursa faculdade de Direito. Na próxima semana, Joana terá prova de Direito Administrativo na faculdade, justamente no horário de seu expediente na delegacia onde está lotada. Consoante dispõe o Regulamento do Estatuto dos Policiais Civis do Estado do Rio de Janeiro (Decreto nº 3.044/1980), no caso em tela, a Joana:',
+    alternativas: [
+      'será permitido faltar ao serviço, sem direito a vencimento ou quaisquer vantagens, mediante apresentação de atestado fornecido pela faculdade;',
+      'será permitido faltar ao serviço, sem prejuízo de seu vencimento ou de quaisquer direito e vantagens, mediante apresentação de atestado fornecido pela faculdade;',
+      'não será permitido faltar ao serviço, pelo princípio da isonomia com os demais policiais lotados na delegacia, mas Joana poderá obter licença para trato de assuntos particulares;',
+      'não será permitido faltar ao serviço, pelo princípio da isonomia com os demais policiais lotados na delegacia, mas Joana poderá trocar de plantão com algum colega lotado na mesma delegacia;',
+      'não será permitido faltar ao serviço, pelo princípio da isonomia com os demais policiais lotados na delegacia, mas Joana poderá usar seu banco de horas para folgar, caso possua saldo suficiente.',
+    ],
+    gabarito: 'B', explicacao: 'O regulamento permite a ausência para prova acadêmica mediante atestado da faculdade, sem prejuízo de vencimento, direitos ou vantagens, conforme a chave oficial e o texto estatutário citado.', erroComum: 'Presumir que falta por compromisso estudantil sempre exige compensação ou licença sem vencimento.', conceito: 'Licenças e ausências estatutárias', armadilha: 'Ignorar regra estatutária específica citada no enunciado.', estrategia: 'Responda conforme o estatuto indicado, não por analogia genérica ao regime comum.',
+  }),
+  itemPcrj2021Investigador({
+    numero: 57, disciplinaId: 'administrativo', disciplinaNome: 'Direito Administrativo',
+    topicoId: 'pcrj2021-q57', topicoNome: 'Penalidades disciplinares estatutárias', enunciado: 'Joaquim, investigador policial da Polícia Civil do Estado do Rio de Janeiro, praticou transgressão disciplinar consistente em deixar, sem justa causa, de submeter-se à inspeção médica determinada em lei. Sabe-se que as circunstâncias do ilícito administrativo não foram graves e que Joaquim até então nunca tinha respondido a qualquer processo ou sindicância disciplinar. Dessa forma, no caso em tela, após as formalidades legais, de acordo com o Estatuto dos Policiais Civis do Estado do Rio de Janeiro (Decreto-Lei nº 218/1975), a autoridade competente aplicou a Joaquim, em particular e verbalmente, a pena de:',
+    alternativas: [
+      'censura, cujo prazo prescricional é de dois anos;',
+      'advertência, cujo prazo prescricional é de dois anos;',
+      'repreensão, cujo prazo prescricional é de cento e oitenta dias;',
+      'suspensão por cinco dias, cujo prazo prescricional é de cento e oitenta dias;',
+      'multa equivalente à remuneração de cinco dias, cujo prazo prescricional é de cento e oitenta dias.',
+    ],
+    gabarito: 'B', explicacao: 'A chave oficial é B: diante da gravidade reduzida, da ausência de antecedentes disciplinares e da aplicação particular e verbal, a pena é a advertência, com prazo prescricional de dois anos conforme a sistemática citada.', erroComum: 'Aplicar automaticamente sanção mais grave por tratar-se de recusa à inspeção médica.', conceito: 'Penalidades disciplinares estatutárias', armadilha: 'Ignorar circunstâncias atenuantes e modo de aplicação descritos no enunciado.', estrategia: 'Leia as circunstâncias antes de escolher a pena; não responda apenas pela infração abstrata.',
+  }),
+  itemPcrj2021Investigador({
+    numero: 58, disciplinaId: 'administrativo', disciplinaNome: 'Direito Administrativo',
+    topicoId: 'pcrj2021-q58', topicoNome: 'Licença por casamento', enunciado: 'Márcia, servidora pública ocupante do cargo de investigador policial da Polícia Civil do Estado do Rio de Janeiro, vai se casar e está programando sua lua de mel. Ao proceder à leitura do Estatuto dos Funcionários Públicos Civis do Poder Executivo do Estado do Rio de Janeiro (Decreto-Lei nº 220/1975), Márcia verificou que, em razão do casamento, poderá se afastar por até:',
+    alternativas: [
+      'quinze dias, período considerado como efetivo exercício;',
+      'cinco dias, período considerado como efetivo exercício;',
+      'oito dias, período considerado como efetivo exercício;',
+      'cinco dias, período considerado como efetivo exercício, exceto para promoção por merecimento;',
+      'oito dias, período considerado como efetivo exercício, exceto para promoção por merecimento.',
+    ],
+    gabarito: 'C', explicacao: 'O estatuto citado assegura afastamento de até oito dias em razão de casamento, considerado como efetivo exercício, sem a ressalva de promoção por merecimento presente nas alternativas incorretas.', erroComum: 'Confundir licença-gala com licença por luto ou afastamentos de cinco/quinze dias.', conceito: 'Licença por casamento', armadilha: 'Adicionar exceção não prevista para promoção por merecimento.', estrategia: 'Decore o prazo específico do estatuto indicado: casamento, oito dias.',
+  }),
+  itemPcrj2021Investigador({
+    numero: 59, disciplinaId: 'administrativo', disciplinaNome: 'Direito Administrativo',
+    topicoId: 'pcrj2021-q59', topicoNome: 'Readaptação de servidor', enunciado: 'José, servidor público estável ocupante do cargo de investigador policial da Polícia Civil do Estado do Rio de Janeiro, sofreu um acidente de carro que lhe causou incapacidade física para exercer as funções que até então exercia. No caso em tela, de acordo com a Constituição da República de 1988 e o Decreto nº 2.479/1979, que consiste no Regulamento do Estatuto dos Funcionários Públicos Civis do Poder Executivo do Estado do Rio de Janeiro, José será:',
+    alternativas: [
+      'transferido para outro cargo integrante da administração direta ou autárquica estadual, de equivalentes escolaridade e vencimentos;',
+      'aproveitado em cargo de natureza e vencimento superiores ao anteriormente ocupado, mediante prévio processo administrativo;',
+      'aposentado por invalidez, com proventos proporcionais ao tempo de serviço, mediante prévia inspeção realizada por junta médica do órgão oficial competente e desde que não possa mais desenvolver as atividades afetas a seu cargo;',
+      'reintegrado em cargo equivalente ao anteriormente ocupado e, se alterado o cargo, no resultante da alteração e, ainda, se extinto o cargo, noutro observada a habilitação profissional e a equivalência de vencimentos;',
+      'readaptado para exercício de cargo cujas atribuições e responsabilidades sejam compatíveis com a limitação que sofreu, mediante prévia inspeção realizada por junta médica do órgão oficial competente.',
+    ],
+    gabarito: 'E', explicacao: 'A incapacidade parcial para as funções do cargo, com possibilidade de exercer atribuições compatíveis, configura readaptação. A constatação depende de inspeção médica oficial, conforme a solução constitucional e estatutária.', erroComum: 'Confundir readaptação com aposentadoria por invalidez ou aproveitamento.', conceito: 'Readaptação de servidor', armadilha: 'Tratar qualquer incapacidade funcional como invalidez total e definitiva.', estrategia: 'Compare grau de incapacidade: parcial/compatível aponta readaptação; total e permanente aponta invalidez.',
+  }),
+  itemPcrj2021Investigador({
+    numero: 60, disciplinaId: 'administrativo', disciplinaNome: 'Direito Administrativo',
+    topicoId: 'pcrj2021-q60', topicoNome: 'Processo administrativo disciplinar', enunciado: 'João, investigador policial da Polícia Civil do Estado do Rio de Janeiro, praticou ato que, em tese, configura falta funcional punível com pena de demissão. De acordo com o Estatuto dos Policiais Civis do Estado do Rio de Janeiro (Decreto-Lei nº 218/1975), para a apuração dos fatos deverá ser instaurado(a):',
+    alternativas: [
+      'sindicância administrativa disciplinar, constituída por três delegados de polícia civil;',
+      'sindicância administrativa disciplinar, constituída por três policiais de igual ou maior antiguidade na carreira do que João;',
+      'processo administrativo disciplinar, distribuído a uma das comissões permanentes de inquérito administrativo, presidida por delegado de polícia;',
+      'processo administrativo disciplinar, diante de uma comissão constituída por três investigadores de polícia e presidida por um delegado de polícia;',
+      'processo administrativo disciplinar, diante de uma comissão constituída por três policiais de igual ou maior hierarquia na Polícia Civil do que João.',
+    ],
+    gabarito: 'C', explicacao: 'Falta punível com demissão exige processo administrativo disciplinar, não simples sindicância, com distribuição a comissão permanente de inquérito administrativo presidida por delegado de polícia conforme o estatuto.', erroComum: 'Usar sindicância para apuração de infração passível de demissão.', conceito: 'Processo administrativo disciplinar', armadilha: 'Ignorar a exigência de comissão permanente e presidência por delegado no estatuto local.', estrategia: 'Vincule gravidade da sanção abstrata ao rito processual exigido.',
+  }),
+];
+
 export const QUESTOES_REAIS_FGV_PCRJ_2021_Q41_Q50: Questao[] = [
   itemPcrj2021Investigador({
     numero: 41, disciplinaId: 'constitucional', disciplinaNome: 'Direito Constitucional',
@@ -23428,6 +23552,7 @@ export const QUESTOES_REAIS_OFICIAIS: Questao[] = [
   ...QUESTOES_REAIS_FGV_PCRJ_2021_Q21_Q30,
   ...QUESTOES_REAIS_FGV_PCRJ_2021_Q31_Q40,
   ...QUESTOES_REAIS_FGV_PCRJ_2021_Q41_Q50,
+  ...QUESTOES_REAIS_FGV_PCRJ_2021_Q51_Q60,
   ...QUESTOES_REAIS_FGV_PCMA_2012_Q21_Q30,
   ...QUESTOES_REAIS_FGV_PCMA_2012_Q31_Q40,
   ...QUESTOES_REAIS_FGV_PCMA_DELEGADO_2012_Q1_Q10,
