@@ -29,6 +29,7 @@ import {
   QUESTOES_REAIS_FGV_PCMA_DELEGADO_2012_Q71_Q75,
   QUESTOES_REAIS_FGV_PCMA_DELEGADO_2012_Q76_Q79,
   QUESTOES_REAIS_FGV_PCMA_DELEGADO_2012_Q81_Q85,
+  QUESTOES_REAIS_FGV_PCMA_DELEGADO_2012_Q86_Q90,
   QUESTOES_REAIS_FGV_PCMA_2012_CONST_ADM,
   QUESTOES_REAIS_FGV_PCMA_2012_FINAL,
   QUESTOES_REAIS_PCMA_2018,
@@ -2384,6 +2385,15 @@ const CADERNOS_COMPLETOS_RAW: CadernoCompletoRaw[] = [
       textoBaseId: 'txt-real-pcma2018-especificas',
       blocoId: 'bloco-real-pcma2018esp-juridico',
     })),
+  },
+  {
+    id: 'caderno-real-fgv-pcmadelegado2012-q86-q90', concursoId: 'pcma-investigador',
+    titulo: 'Simulado Real FGV PCMA Delegado 2012 — questões oficiais 86 a 90',
+    subtitulo: 'Recorte oficial verificado da prova FGV de Delegado PCMA 2012: quatro questões completas finais de Direito Processual Penal, excluída a questão 89 anulada oficialmente.',
+    banca: 'FGV', anoReferencia: 2012, formato: 'MULTIPLA_ESCOLHA', duracaoMinutos: 12, fatorPenalidade: 0, notaCortePercentual: 50,
+    textosBase: [{ id: 'txt-real-fgv2012delegado-cpp-q86-q90', titulo: 'Direito Processual Penal — questões 86 a 90', referencia: 'Caderno oficial FGV Delegado PCMA 2012 · questões 86 a 90', categoria: 'LEGISLACAO_ESPECIAL', paragrafos: ['Questões incluídas: 86, 87, 88 e 90, completas.', 'A questão 89 está excluída porque foi anulada no gabarito definitivo oficial.', 'Temas: prisão em flagrante, súmulas processuais, prova testemunhal e princípios da ação penal privada.', 'A q87 preserva a chave oficial C e documenta a tensão com a leitura plausível da alternativa B sobre latrocínio e Tribunal do Júri.', 'Gabarito definitivo oficial FGV verificado para Tipo 1 Branca.'] }],
+    blocos: [{ id: 'bloco-real-fgv2012delegado-cpp-q86-q90', nome: 'Questões 86–90 — Direito Processual Penal', descricao: 'Flagrante, súmulas, prova e ação penal privada.', notaMinimaBloco: 2, questoesIds: QUESTOES_REAIS_FGV_PCMA_DELEGADO_2012_Q86_Q90.map((q) => q.id) }],
+    questoes: QUESTOES_REAIS_FGV_PCMA_DELEGADO_2012_Q86_Q90.map((q) => ({ ...q, textoBaseId: 'txt-real-fgv2012delegado-cpp-q86-q90', blocoId: 'bloco-real-fgv2012delegado-cpp-q86-q90' })),
   },
   {
     id: 'caderno-real-fgv-pcmadelegado2012-q81-q85', concursoId: 'pcma-investigador',

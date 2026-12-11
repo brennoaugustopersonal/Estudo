@@ -1116,6 +1116,58 @@ function itemFgv2012Delegado(args: Omit<ItemMcOficialInput, 'id' | 'concursoAlvo
 
 
 
+
+export const QUESTOES_REAIS_FGV_PCMA_DELEGADO_2012_Q86_Q90: Questao[] = [
+  itemFgv2012Delegado({
+    numero: 86, disciplinaId: 'dir-processual-penal', disciplinaNome: 'Direito Processual Penal',
+    topicoId: 'fgv2012delegado-q86', topicoNome: 'Modalidades de flagrante', enunciado: 'Com relação à prisão em flagrante, assinale a afirmativa correta.',
+    alternativas: [
+      'O flagrante impróprio é aquele em que o agente é preso quando está cometendo a infração penal ou logo após cometê-la.',
+      'O flagrante esperado se diferencia do flagrante preparado, pois naquele está presente a figura do agente provocador, enquanto neste não encontramos tal figura.',
+      'O flagrante forjado não é considerado ilegal.',
+      'O flagrante protelado ou diferido é aquele em que a prisão em flagrante é retardada para um momento posterior ao cometimento do crime, mais adequado do ponto de vista da perseguição penal.',
+      'Tanto o flagrante esperado quanto o flagrante provocado são considerados ilegais pela doutrina amplamente majoritária, tendo em vista que configuram hipótese de crime impossível.',
+    ],
+    gabarito: 'D', explicacao: 'O flagrante protelado/diferido ocorre quando a prisão é retardada para momento posterior mais adequado à perseguição penal, preservando a necessidade de evitar situações provocadas ou forjadas.', erroComum: 'Confundir flagrante impróprio, presumido, esperado, preparado, provocado e protelado.', conceito: 'Modalidades de flagrante', armadilha: 'Tratar toda prisão diferida como ilegal ou todo flagrante preparado como válido.', estrategia: 'Classifique primeiro quem induziu ou retardou a prisão e se houve crime impossível.',
+  }),
+  itemFgv2012Delegado({
+    numero: 87, disciplinaId: 'dir-processual-penal', disciplinaNome: 'Direito Processual Penal',
+    topicoId: 'fgv2012delegado-q87', topicoNome: 'Súmulas processuais penais', enunciado: 'Os verbetes de súmula produzidos pelo Superior Tribunal de Justiça e pelo Supremo Tribunal Federal, apesar de, em regra, não vincularem a atuação dos juízes dos diversos tribunais do país, funcionam como orientação, de modo a buscar a uniformização das decisões judiciais. De acordo com tais enunciados, assinale a afirmativa correta.',
+    alternativas: [
+      'A autoridade policial poderá fazer uso das algemas no caso de resistência à prisão ou risco para integridade física própria ou alheia, mas não quando houver fundado receio de fuga.',
+      'O crime de latrocínio é de competência do Tribunal do Júri, tendo em vista que para subtração ocorre a morte da vítima.',
+      'Intimada a defesa da expedição da carta precatória, torna-se desnecessária intimação da data da audiência no juízo deprecado.',
+      'A participação do membro do Ministério Público na fase investigatória criminal acarreta o seu impedimento ou suspeição para oferecimento da denúncia.',
+      'O crime contra a honra praticado contra um magistrado, no exercício de suas funções, somente permite que o ofendido faça representação para posterior denúncia, mas não que ele mesmo ofereça queixa.',
+    ],
+    gabarito: 'C', explicacao: 'A chave oficial definitiva é C, alinhada à orientação súmula sobre a possibilidade de citação em carta precatória sem a exigência rígida de intimação posterior da data no juízo deprecado quando a defesa já foi intimada da expedição. A questão é delicada porque B contém leitura juridicamente plausível sobre latrocínio no Júri; preservamos a chave oficial e registramos a tensão.', erroComum: 'Ignorar que a Súmula 199 exige resistência ou fundado receio de fuga para uso legítimo de algemas.', conceito: 'Súmulas processuais penais', armadilha: 'Confundir carta precatória, intimação do réu e intimação da defesa.', estrategia: 'Compare a redação exata do enunciado de súmula e não apenas a tese processual genérica.',
+  }),
+  itemFgv2012Delegado({
+    numero: 88, disciplinaId: 'dir-processual-penal', disciplinaNome: 'Direito Processual Penal',
+    topicoId: 'fgv2012delegado-q88', topicoNome: 'Prova testemunhal e contraditório', enunciado: 'Com relação ao capítulo da prova, assinale a afirmativa incorreta.',
+    alternativas: [
+      'Admite-se a prova pericial, apesar de o juiz não ficar adstrito ao laudo, podendo aceitá-lo ou rejeitá-lo, no todo ou em parte.',
+      'De acordo com o Art. 212, do CPP, as perguntas serão formuladas pelas partes diretamente às testemunhas, podendo o juiz complementar a inquirição formulando perguntas sobre pontos não esclarecidos.',
+      'Havendo mais de um réu, cada um deles deverá ser interrogado separadamente, podendo a defesa e a acusação formular perguntas ao final.',
+      'Apesar de a lei processual penal dispor que o assistente de acusação pode propor meios de prova (Art. 271), em regra não poderá arrolar testemunhas, eis que somente pode o assistente ser admitido após o oferecimento e recebimento da denúncia com o rol respectivo.',
+      'Por força do princípio constitucional da ampla defesa, a testemunha deverá ser ouvida em juízo na presença do acusado e da defesa técnica, não se admitindo exceção a esta regra.',
+    ],
+    gabarito: 'E', explicacao: 'A afirmativa incorreta é E porque a ampla defesa não transforma a presença do acusado e da defesa técnica em regra absoluta sem exceção; há situações legalmente admitidas de produção antecipada ou especial da prova testemunhal.', erroComum: 'Converter garantia constitucional ampla em exigência absoluta sem exceção legal.', conceito: 'Prova testemunhal e contraditório', armadilha: 'Desconhecer as exceções de produção antecipada ou especial da prova.', estrategia: 'Pergunte se a regra é absoluta ou se o CPP admite hipóteses excepcionais.',
+  }),
+  itemFgv2012Delegado({
+    numero: 90, disciplinaId: 'dir-processual-penal', disciplinaNome: 'Direito Processual Penal',
+    topicoId: 'fgv2012delegado-q90', topicoNome: 'Princípios da ação penal privada', enunciado: 'Nas ações penais de natureza privada, os princípios a seguir são aplicáveis, à exceção de um. Assinale-o.',
+    alternativas: [
+      'Oportunidade.',
+      'Conveniência.',
+      'Indivisibilidade.',
+      'Indisponibilidade.',
+      'Intranscendência.',
+    ],
+    gabarito: 'D', explicacao: 'A exceção é indisponibilidade: a ação penal privada caracteriza-se justamente pela disponibilidade do direito de agir pelo ofendido ou representante, com aplicação de oportunidade, conveniência, indivisibilidade e intranscendência.', erroComum: 'Aplicar automaticamente os princípios da ação penal pública incondicionada à ação penal privada.', conceito: 'Princípios da ação penal privada', armadilha: 'Confundir disponibilidade da ação penal privada com indisponibilidade da ação penal pública.', estrategia: 'Liste os princípios próprios da ação privada antes de marcar a exceção.',
+  }),
+];
+
 export const QUESTOES_REAIS_FGV_PCMA_DELEGADO_2012_Q81_Q85: Questao[] = [
   itemFgv2012Delegado({
     numero: 81, disciplinaId: 'dir-processual-penal', disciplinaNome: 'Direito Processual Penal',
@@ -1151,7 +1203,7 @@ export const QUESTOES_REAIS_FGV_PCMA_DELEGADO_2012_Q81_Q85: Questao[] = [
       'A revisão criminal poderá ser requerida por procurador regularmente habilitado, mas não pelo próprio réu.',
       'Da decisão que não receber a denúncia ou queixa caberá agravo.',
     ],
-    gabarito: 'C', explicacao: 'Segundo a chave oficial, cabe habeas corpus contra decisão que condena exclusivamente à pena de multa, pois o ato pode gerar coação/constrangimento passível de impugnação independentemente.', erroComum: 'Confundir a regra de decisão não recorrível com impossibilidade absoluta de habeas corpus.', conceito: 'Recursos e ações autônomas de impugnação', armadilha: 'Tratar habeas corpus como substituto amplo de recurso em todos os casos.', estrategia: 'Observe se o ato apontado viola direito de locomoção ou é decisão expressamente irrecorrível.',
+    gabarito: 'B', explicacao: 'A alternativa correta é B porque, nos recursos de apelação contra decisões do Tribunal do Júri, o efeito devolutivo é adstrito aos fundamentos de interposição, em observância à soberania dos veredictos e à vedação de substituição ampla do julgamento colegiado popular. O habeas corpus não é meio amplo para reexaminar condenação exclusiva à multa.', erroComum: 'Confundir apelação comum com a apelação contra decisões do Tribunal do Júri, cuja devolução é restringida pelos fundamentos recursais.', conceito: 'Recursos e ações autônomas de impugnação', armadilha: 'Tratar habeas corpus como substituto amplo de recurso em todos os casos.', estrategia: 'Observe se o ato apontado viola direito de locomoção ou é decisão expressamente irrecorrível.',
   }),
   itemFgv2012Delegado({
     numero: 84, disciplinaId: 'dir-processual-penal', disciplinaNome: 'Direito Processual Penal',
@@ -22645,6 +22697,7 @@ export const QUESTOES_REAIS_OFICIAIS: Questao[] = [
   ...QUESTOES_REAIS_FGV_PCMA_DELEGADO_2012_Q71_Q75,
   ...QUESTOES_REAIS_FGV_PCMA_DELEGADO_2012_Q76_Q79,
   ...QUESTOES_REAIS_FGV_PCMA_DELEGADO_2012_Q81_Q85,
+  ...QUESTOES_REAIS_FGV_PCMA_DELEGADO_2012_Q86_Q90,
   ...QUESTOES_REAIS_FGV_PCMA_2012,
   ...QUESTOES_REAIS_FGV_PCMA_2012_CONST_ADM,
   ...QUESTOES_REAIS_FGV_PCMA_2012_FINAL,
