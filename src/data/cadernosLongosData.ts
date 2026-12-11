@@ -21,6 +21,7 @@ import {
   QUESTOES_REAIS_FGV_PCRJ_2021_Q51_Q60,
   QUESTOES_REAIS_FGV_PCRJ_2021_Q61_Q70,
   QUESTOES_REAIS_FGV_PCRJ_2021_Q71_Q80,
+  QUESTOES_REAIS_FGV_PCRJ_2021_Q81_Q90,
   QUESTOES_REAIS_FGV_PCMA_2012_Q21_Q30,
   QUESTOES_REAIS_FGV_PCMA_2012_Q31_Q40,
   QUESTOES_REAIS_FGV_PCMA_DELEGADO_2012_Q1_Q10,
@@ -1872,6 +1873,15 @@ const CADERNOS_COMPLETOS_RAW: CadernoCompletoRaw[] = [
   // =========================================================
   // RECORTES OFICIAIS REAIS VERIFICADOS — PROVAS PÚBLICAS CEBRASPE
   // =========================================================
+  {
+    id: 'caderno-real-fgv-pcrj2021-q81-q90', concursoId: 'pcma-investigador',
+    titulo: 'Simulado Real FGV PCRJ Investigador 2021 — questões oficiais 81 a 90',
+    subtitulo: 'Recorte oficial verificado da prova FGV PCRJ Investigador Policial 2021/2022 Tipo 1 Branca: bloco final de Processual Penal.',
+    banca: 'FGV', anoReferencia: 2021, formato: 'MULTIPLA_ESCOLHA', duracaoMinutos: 30, fatorPenalidade: 0, notaCortePercentual: 50,
+    textosBase: [{ id: 'txt-real-fgvpcrj2021-q81-q90', titulo: 'Processual Penal — questões 81 a 90', referencia: 'Caderno oficial FGV PCRJ Investigador 2021 · questões 81 a 90', categoria: 'LEGISLACAO_ESPECIAL', paragrafos: ['Questões incluídas: 81 a 90, completas.', 'Temas: atribuições investigativas, sigilo, ação penal, diligências, violência doméstica, cadeia de custódia, flagrante e foro privilegiado.', 'Gabarito definitivo oficial FGV verificado para Tipo 1 Branca.'] }],
+    blocos: [{ id: 'bloco-real-fgvpcrj2021-procpenal-q81-q90', nome: 'Questões 81–90 — Processual Penal', descricao: 'Investigação, prova, violência doméstica e garantias processuais.', notaMinimaBloco: 5, questoesIds: QUESTOES_REAIS_FGV_PCRJ_2021_Q81_Q90.map((q) => q.id) }],
+    questoes: QUESTOES_REAIS_FGV_PCRJ_2021_Q81_Q90.map((q) => ({ ...q, textoBaseId: 'txt-real-fgvpcrj2021-q81-q90', blocoId: 'bloco-real-fgvpcrj2021-procpenal-q81-q90' })),
+  },
   {
     id: 'caderno-real-fgv-pcrj2021-q71-q80', concursoId: 'pcma-investigador',
     titulo: 'Simulado Real FGV PCRJ Investigador 2021 — questões oficiais 71 a 80',

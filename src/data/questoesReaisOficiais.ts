@@ -4100,6 +4100,130 @@ export const QUESTOES_REAIS_FGV_PCMA_2012_Q21_Q30: Questao[] = [
 
 
 
+
+export const QUESTOES_REAIS_FGV_PCRJ_2021_Q81_Q90: Questao[] = [
+  itemPcrj2021Investigador({
+    numero: 81, disciplinaId: 'dir-processual-penal', disciplinaNome: 'Direito Processual Penal',
+    topicoId: 'pcrj2021-q81', topicoNome: 'Distribuição de atribuições investigativas', enunciado: 'São critérios utilizados para distribuição de atribuições da polícia judiciária entre as diversas autoridades policiais:',
+    alternativas: [
+      'territorial e funcional;',
+      'funcional e material;',
+      'territorial e temporal;',
+      'funcional e temporal;',
+      'territorial e material.',
+    ],
+    gabarito: 'E', explicacao: 'A distribuição de atribuições entre autoridades de polícia judiciária observa critérios territoriais e materiais, definindo circunscrição e natureza da infração ou matéria investigada.', erroComum: 'Confundir critério funcional de organização administrativa com critério constitucional/legal de distribuição investigativa.', conceito: 'Distribuição de atribuições investigativas', armadilha: 'Adicionar temporalidade como critério geral de competência investigativa.', estrategia: 'Associe a distribuição a território e matéria.',
+  }),
+  itemPcrj2021Investigador({
+    numero: 82, disciplinaId: 'dir-processual-penal', disciplinaNome: 'Direito Processual Penal',
+    topicoId: 'pcrj2021-q82', topicoNome: 'Sigilo em delação premiada', enunciado: 'Nas hipóteses de investigação criminal que envolvam delação premiada, o sigilo do inquérito policial poderá ser mantido até o(a):',
+    alternativas: [
+      'indiciamento;',
+      'relatório do inquérito policial;',
+      'oferecimento da denúncia;',
+      'recebimento da denúncia;',
+      'sentença.',
+    ],
+    gabarito: 'D', explicacao: 'A regra especial permite manutenção do sigilo até o recebimento da denúncia, preservando a utilidade da colaboração premiada e a segurança das diligências.', erroComum: 'Encerrar o sigilo automaticamente no relatório ou no oferecimento da denúncia.', conceito: 'Sigilo em delação premiada', armadilha: 'Confundir oferecimento com recebimento judicial da denúncia.', estrategia: 'Marque o marco processual posterior: recebimento da denúncia.',
+  }),
+  itemPcrj2021Investigador({
+    numero: 83, disciplinaId: 'dir-processual-penal', disciplinaNome: 'Direito Processual Penal',
+    topicoId: 'pcrj2021-q83', topicoNome: 'Ação penal condicionada à representação', enunciado: 'Em decorrência de divórcio judicialmente homologado, Afrodite e Ares tiveram fixada a guarda compartilhada dos seus filhos Eros, Antero e Harmonia. Em determinada data, ao levar as crianças para a residência paterna, Afrodite aproveitou-se da distração de Ares para subtrair, para si, envelope contendo R$ 1.500,00, que seriam usados para o pagamento da cota condominial. Tempos depois, ao identificar o desaparecimento do dinheiro e verificar no circuito interno de câmeras da sua casa, Ares descobriu a ação de Afrodite, passando a desabafar em sua rede social sobre a dificuldade do relacionamento com a ex-mulher. Zeus, delegado de polícia que seguia o perfil de Ares, ao tomar conhecimento do fato:',
+    alternativas: [
+      'poderá dar início ao inquérito policial, por se tratar de crime de ação penal pública incondicionada;',
+      'deverá aguardar expressa manifestação da vítima, por se tratar de crime de ação penal pública condicionada à representação;',
+      'deverá aguardar requerimento do ofendido, por se tratar de crime de ação penal de iniciativa privada;',
+      'poderá dar início ao termo circunstanciado, por se tratar de infração de menor potencial ofensivo;',
+      'poderá dar início ao inquérito policial, por se tratar de crime de ação penal pública incondicionada, já que envolve questão doméstica e familiar.',
+    ],
+    gabarito: 'B', explicacao: 'A subtração patrimonial entre ex-cônjuges, em situação que envolve o núcleo familiar, é tratada pela chave oficial como crime de ação penal pública condicionada à representação, exigindo manifestação expressa da vítima.', erroComum: 'Confundir a gravidade patrimonial ou o contexto doméstico com ação pública incondicionada.', conceito: 'Ação penal condicionada à representação', armadilha: 'Tomar conhecimento por rede social como se fosse representação válida da vítima.', estrategia: 'Verifique a relação familiar e a exigência legal de manifestação expressa.',
+  }),
+  itemPcrj2021Investigador({
+    numero: 84, disciplinaId: 'dir-processual-penal', disciplinaNome: 'Direito Processual Penal',
+    topicoId: 'pcrj2021-q84', topicoNome: 'Diligências investigativas', enunciado: 'O rol do Art. 6º do Código de Processo Penal (diligências que poderão ser realizadas pela autoridade policial) não é taxativo, havendo outras diligências que poderão ser tomadas pela autoridade policial, independentemente de autorização judicial, como:',
+    alternativas: [
+      'reprodução simulada dos fatos;',
+      'produção antecipada de prova;',
+      'infiltração de agentes policiais;',
+      'afastamento do sigilo financeiro;',
+      'busca e apreensão.',
+    ],
+    gabarito: 'A', explicacao: 'A reprodução simulada dos fatos é diligência investigativa que pode ser realizada pela autoridade policial sem autorização judicial, observados os limites legais e a vontade do investigado. As demais opções dependem de controle judicial específico.', erroComum: 'Tratar toda diligência invasiva ou técnica como disponível à polícia sem controle judicial.', conceito: 'Diligências investigativas', armadilha: 'Confundir investigação independente com medidas de reserva de jurisdição.', estrategia: 'Pergunte se a medida invade direitos fundamentais ou exige autorização judicial específica.',
+  }),
+  itemPcrj2021Investigador({
+    numero: 85, disciplinaId: 'dir-processual-penal', disciplinaNome: 'Direito Processual Penal',
+    topicoId: 'pcrj2021-q85', topicoNome: 'Sinal Vermelho contra violência doméstica', enunciado: 'A respeito da campanha Sinal Vermelho contra a Violência Doméstica, cabe afirmar que o sinal “X” feito com batom vermelho (ou qualquer outro material), na palma da mão ou em um pedaço de papel, permitirá que a pessoa que atende reconheça que aquela mulher foi vítima de violência doméstica e, assim, promova o acionamento da polícia. Quando a pessoa mostrar o referido “X”, o atendente deverá preferencialmente:',
+    alternativas: [
+      'de forma reservada, usando os meios à sua disposição, registrar o nome, o telefone e o endereço da vítima, e ligar para o 190 para acionar a Polícia Militar, conduzindo, se possível, a vítima a um espaço reservado;',
+      'interromper imediatamente qualquer outra atividade não essencial para realizar o acolhimento da vítima e seu encaminhamento para atendimento médico e/ou policial;',
+      'de forma reservada, usando os meios à sua disposição, registrar o nome, o telefone e o endereço da vítima, e ligar para o 190 para acionar a Polícia Militar, conduzindo, se possível, a vítima imediatamente para atendimento médico;',
+      'interromper imediatamente qualquer outra atividade não essencial, ligando para o 190 para acionar a Polícia Militar, mantendo o agressor sob supervisão ao longo da espera;',
+      'de forma reservada, usando os meios à sua disposição, registrar o nome, o telefone e o endereço da vítima, e ligar para o 190 para acionar a Polícia Militar, conduzindo, se possível, a vítima imediatamente para a unidade policial.',
+    ],
+    gabarito: 'A', explicacao: 'O protocolo orienta atendimento reservado, registro dos dados essenciais da vítima, acionamento do 190 e condução, quando possível, a espaço reservado, preservando segurança e discrição.', erroComum: 'Expor a vítima ou improvisar vigilância sobre o possível agressor sem seguir o protocolo de acolhimento.', conceito: 'Sinal Vermelho contra violência doméstica', armadilha: 'Trocar acolhimento reservado por abordagem ostensiva ou exposição desnecessária.', estrategia: 'Lembre de dados essenciais, 190, reserva e proteção da vítima.',
+  }),
+  itemPcrj2021Investigador({
+    numero: 86, disciplinaId: 'dir-processual-penal', disciplinaNome: 'Direito Processual Penal',
+    topicoId: 'pcrj2021-q86', topicoNome: 'Providências da Lei Maria da Penha', enunciado: 'Na hipótese da iminência ou da prática de violência doméstica e familiar contra a mulher, a autoridade policial que tomar conhecimento da ocorrência adotará, de imediato, as seguintes providências legais:',
+    alternativas: [
+      'escoltar a ofendida para acompanhar a retirada dos pertences do agressor do local da ocorrência ou do domicílio familiar;',
+      'garantir proteção policial, quando necessário, após comunicação realizada pelo Ministério Público ou Poder Judiciário;',
+      'fornecer transporte para a ofendida e seus dependentes para abrigo ou local seguro, quando houver risco de vida;',
+      'encaminhar a ofendida para exame de corpo de delito ou prova suplementar no Instituto de Criminalística ou em posto de atendimento médico;',
+      'informar à ofendida os direitos a ela conferidos, os serviços disponíveis e as medidas que podem ser adotadas contra o agressor junto ao Poder Judiciário.',
+    ],
+    gabarito: 'C', explicacao: 'A Lei Maria da Penha determina transporte da ofendida e dependentes para abrigo ou local seguro quando houver risco de vida. As demais alternativas alteram detalhes importantes das providências legais ou misturam institutos.', erroComum: 'Trocar titularidade dos pertences ou omitir o risco de vida ao aplicar as providências legais.', conceito: 'Providências da Lei Maria da Penha', armadilha: 'Confundir proteção imediata da vítima com informação genérica posterior.', estrategia: 'Leia cada alternativa literalmente contra os incisos da lei, pois pequenos desvios importam.',
+  }),
+  itemPcrj2021Investigador({
+    numero: 87, disciplinaId: 'dir-processual-penal', disciplinaNome: 'Direito Processual Penal',
+    topicoId: 'pcrj2021-q87', topicoNome: 'Cadeia de custódia e prova testemunhal', enunciado: 'Tendo em vista a pluralidade de testemunhas que presenciaram determinado evento delitivo, a autoridade policial e seus agentes envidaram esforços para que todos fossem ouvidos em sede inquisitorial. Todas as testemunhas ouvidas, com mínimas alterações, apontaram a autoria do delito para Hermes e Príapo, delineando o modus operandi da dupla. No entanto, dada a urgência da atuação, alguns depoimentos não foram encartados nos autos do inquérito. Os agentes foram capturados em decorrência de mandado de prisão preventiva pugnado pelo Ministério Público, que imediatamente ofereceu a respectiva ação penal, momento em que foi descoberta a não completude do acervo probatório constituído. Diante desse cenário, é correto afirmar que:',
+    alternativas: [
+      'houve quebra da cadeia de custódia, por violação do ato de coleta da prova;',
+      'não houve quebra da cadeia de custódia, diante da pluralidade de fontes probatórias no mesmo sentido;',
+      'houve quebra da cadeia de custódia, por violação do ato de processamento da prova;',
+      'não houve quebra da cadeia de custódia, pois o descarte, na fase preliminar, compete ao delegado de polícia;',
+      'houve quebra da cadeia de custódia, por violação do ato de armazenamento da prova.',
+    ],
+    gabarito: 'B', explicacao: 'A chave oficial é B: a ausência do encarte de alguns depoimentos testemunhais não quebra automaticamente a cadeia de custódia quando há pluralidade de fontes probatórias convergentes no mesmo sentido.', erroComum: 'Tratar qualquer incompletude documental do inquérito como violação da cadeia de custódia de prova material.', conceito: 'Cadeia de custódia e prova testemunhal', armadilha: 'Confundir prova testemunhal/documental com vestígio físico submetido a cadeia de custódia.', estrategia: 'Diferencie custódia de vestígios da completude do conjunto probatório inquisitorial.',
+  }),
+  itemPcrj2021Investigador({
+    numero: 88, disciplinaId: 'dir-processual-penal', disciplinaNome: 'Direito Processual Penal',
+    topicoId: 'pcrj2021-q88', topicoNome: 'Direito ao silêncio no flagrante', enunciado: 'Eventual irregularidade na informação acerca do direito de permanecer em silêncio ao sujeito capturado em flagrante delito é causa de:',
+    alternativas: [
+      'inexistência do ato jurídico;',
+      'nulidade absoluta;',
+      'nulidade relativa;',
+      'anulabilidade;',
+      'irregularidade.',
+    ],
+    gabarito: 'C', explicacao: 'A chave oficial é C e é preservada: a banca classifica a irregularidade na informação sobre o direito de silêncio como nulidade relativa. Há tensão com a linha estrita da Súmula 19/STF sobre o exercício do silêncio, registrada para estudo crítico.', erroComum: 'Tratar automaticamente como irregularidade irrelevante ou como nulidade absoluta sem examinar a chave adotada.', conceito: 'Direito ao silêncio no flagrante', armadilha: 'Confundir inobservância do silêncio com ausência de informação prévia ao custodiado.', estrategia: 'Compare a literalidade da questão com o enunciado do gabarito e registre divergência jurisprudencial quando houver.',
+  }),
+  itemPcrj2021Investigador({
+    numero: 89, disciplinaId: 'dir-processual-penal', disciplinaNome: 'Direito Processual Penal',
+    topicoId: 'pcrj2021-q89', topicoNome: 'Garantias constitucionais do preso', enunciado: 'Em relação às garantias constitucionais do processo penal, é correto afirmar que:',
+    alternativas: [
+      'após a prisão preventiva, o delegado deve entregar nota de culpa ao preso;',
+      'a materialização do direito à informação sobre a prisão se dá na realização da audiência de custódia;',
+      'deixar de identificar-se por ocasião da prisão dá causa à nulidade, mas não configura crime;',
+      'o preso tem direito à identificação dos responsáveis por seu interrogatório policial;',
+      'a nota de culpa, entregue após a prisão preventiva, deve conter nome do condutor e motivo da prisão.',
+    ],
+    gabarito: 'D', explicacao: 'A Constituição assegura ao preso o direito à identificação dos responsáveis por seu interrogatório policial. A nota de culpa e a audiência de custódia têm finalidades distintas e não se confundem.', erroComum: 'Confundir nota de culpa, audiência de custódia e direito à identificação dos interrogadores.', conceito: 'Garantias constitucionais do preso', armadilha: 'Achar que toda informação sobre prisão só ocorre em audiência de custódia.', estrategia: 'Separe os direitos no momento da prisão, do interrogatório e da apresentação judicial.',
+  }),
+  itemPcrj2021Investigador({
+    numero: 90, disciplinaId: 'dir-processual-penal', disciplinaNome: 'Direito Processual Penal',
+    topicoId: 'pcrj2021-q90', topicoNome: 'Foro por prerrogativa de função na investigação', enunciado: 'Durante o cumprimento de mandado de busca e apreensão, a descoberta de prova envolvendo detentor de foro por prerrogativa de função importa em:',
+    alternativas: [
+      'prosseguimento da investigação, com ampliação subjetiva de seu objeto;',
+      'paralisação de toda a investigação, com remessa do procedimento para a competência penal originária;',
+      'prosseguimento da investigação, mediante delegação da investigação originária;',
+      'cisão da investigação, com remessa da prova referente ao detentor de foro para a competência penal originária;',
+      'prosseguimento da investigação, mediante supervisão da autoridade judiciária competente.',
+    ],
+    gabarito: 'B', explicacao: 'A chave oficial é B: quando a prova atinge detentor de foro, a investigação é paralisada e remetida à competência penal originária, observada a especial sistemática processual apontada pela banca.', erroComum: 'Separar automaticamente a prova e continuar o restante da investigação na mesma autoridade.', conceito: 'Foro por prerrogativa de função na investigação', armadilha: 'Confundir regra geral de conexão com regra especial de busca que revela investigado com foro.', estrategia: 'Identifique primeiro se a questão cobra regra específica de mandado de busca e apreensão.',
+  }),
+];
+
 export const QUESTOES_REAIS_FGV_PCRJ_2021_Q71_Q80: Questao[] = [
   itemPcrj2021Investigador({
     numero: 71, disciplinaId: 'dir-penal', disciplinaNome: 'Direito Penal',
@@ -23803,6 +23927,7 @@ export const QUESTOES_REAIS_OFICIAIS: Questao[] = [
   ...QUESTOES_REAIS_FGV_PCRJ_2021_Q51_Q60,
   ...QUESTOES_REAIS_FGV_PCRJ_2021_Q61_Q70,
   ...QUESTOES_REAIS_FGV_PCRJ_2021_Q71_Q80,
+  ...QUESTOES_REAIS_FGV_PCRJ_2021_Q81_Q90,
   ...QUESTOES_REAIS_FGV_PCMA_2012_Q21_Q30,
   ...QUESTOES_REAIS_FGV_PCMA_2012_Q31_Q40,
   ...QUESTOES_REAIS_FGV_PCMA_DELEGADO_2012_Q1_Q10,
