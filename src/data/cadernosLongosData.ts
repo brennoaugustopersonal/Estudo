@@ -52,6 +52,7 @@ import {
   QUESTOES_REAIS_FGV_PCAM_2021_DELEGADO_Q81_Q90,
   QUESTOES_REAIS_FGV_PCAM_2021_DELEGADO_Q91_Q100,
   QUESTOES_REAIS_FGV_PCMG_2024_DELEGADO_Q1_Q10,
+  QUESTOES_REAIS_FGV_PCMG_2024_DELEGADO_Q11_Q20,
   QUESTOES_REAIS_FGV_PCAM_2021_DELEGADO_Q21_Q30,
   QUESTOES_REAIS_FGV_PCAM_2021_DELEGADO_Q11_Q20,
   QUESTOES_REAIS_FGV_PCMA_2012_Q21_Q30,
@@ -5493,6 +5494,16 @@ const CADERNOS_COMPLETOS_RAW: CadernoCompletoRaw[] = [
     textosBase: [{ id: 'txt-real-fgvpcmg2024del-q1-q10', titulo: 'Recorte oficial q1–10', referencia: 'Caderno oficial FGV PCMG Delegado 2024/2025 — Direito Administrativo', categoria: 'LEGISLACAO_ESPECIAL', paragrafos: ['As questões 1 a 10 tratam de responsabilidade civil do Estado, processo administrativo, organização da PCMG, mandado de segurança, princípios, regime disciplinar, previdência e poder de polícia.'] }],
     blocos: [{ id: 'bloco-real-fgvpcmg2024del-q1-q10', nome: 'Questões 1–10 — Direito Administrativo', descricao: 'Responsabilidade estatal, processo administrativo, PCMG, mandado de segurança, disciplina e previdência.', notaMinimaBloco: 5, questoesIds: Array.from({ length: 10 }, (_, i) => `real-fgvpcmg2024del-q${i + 1}`) }],
     questoes: QUESTOES_REAIS_FGV_PCMG_2024_DELEGADO_Q1_Q10.map((q) => ({ ...q, textoBaseId: 'txt-real-fgvpcmg2024del-q1-q10', blocoId: 'bloco-real-fgvpcmg2024del-q1-q10' })),
+  },
+
+  {
+    id: 'caderno-real-fgv-pcmg2024del-q11-q20', concursoId: 'pcma-investigador',
+    titulo: 'Simulado Real FGV PCMG Delegado 2024/2025 — questões oficiais 11 a 20',
+    subtitulo: 'Recorte oficial verificado da prova FGV PCMG Delegado de Polícia Substituto Tipo 1 Branca: regime policial mineiro e Direito Constitucional.',
+    banca: 'FGV', anoReferencia: 2025, formato: 'MULTIPLA_ESCOLHA', duracaoMinutos: 30, fatorPenalidade: 0, notaCortePercentual: 50,
+    textosBase: [{ id: 'txt-real-fgvpcmg2024del-q11-q20', titulo: 'Recorte oficial q11–20', referencia: 'Caderno oficial FGV PCMG Delegado 2024/2025 — regime policial e Direito Constitucional', categoria: 'LEGISLACAO_ESPECIAL', paragrafos: ['As questões 11 a 20 tratam de processo administrativo disciplinar, vedações funcionais, autonomia e corregedoria da PCMG, remoção disciplinar, poder reformador estadual, saneamento regional, nacionalidade, eficácia constitucional e gravação ambiental.'] }],
+    blocos: [{ id: 'bloco-real-fgvpcmg2024del-q11-q20', nome: 'Questões 11–20 — Regime policial e Constitucional', descricao: 'PAD, vedações funcionais, PCMG, remoção disciplinar e temas constitucionais.', notaMinimaBloco: 5, questoesIds: Array.from({ length: 10 }, (_, i) => `real-fgvpcmg2024del-q${i + 11}`) }],
+    questoes: QUESTOES_REAIS_FGV_PCMG_2024_DELEGADO_Q11_Q20.map((q) => ({ ...q, textoBaseId: 'txt-real-fgvpcmg2024del-q11-q20', blocoId: 'bloco-real-fgvpcmg2024del-q11-q20' })),
   },
 ];
 
