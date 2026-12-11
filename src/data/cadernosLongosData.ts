@@ -36,6 +36,7 @@ import {
   QUESTOES_REAIS_FGV_PCRN_2020_DELEGADO_Q1_Q10,
   QUESTOES_REAIS_FGV_PCRN_2020_DELEGADO_Q11_Q20,
   QUESTOES_REAIS_FGV_PCRN_2020_DELEGADO_Q21_Q30,
+  QUESTOES_REAIS_FGV_PCRN_2020_DELEGADO_Q31_Q40,
   QUESTOES_REAIS_FGV_PCMA_2012_Q21_Q30,
   QUESTOES_REAIS_FGV_PCMA_2012_Q31_Q40,
   QUESTOES_REAIS_FGV_PCMA_DELEGADO_2012_Q1_Q10,
@@ -5295,6 +5296,16 @@ const CADERNOS_COMPLETOS_RAW: CadernoCompletoRaw[] = [
     textosBase: [{ id: 'txt-real-fgvpcrn2020del-q21-q30', titulo: 'Recorte oficial q21–30', referencia: 'Caderno oficial FGV PCRN Delegado 2021 — Direito Penal', categoria: 'LEGISLACAO_ESPECIAL', paragrafos: ['As questões 21 a 30 abordam tipicidade, participação, erro de tipo, crimes contra a vida, patrimônio, dignidade sexual, administração pública e tempo do crime.'] }],
     blocos: [{ id: 'bloco-real-fgvpcrn2020del-q21-q30', nome: 'Questões 21–30 — Direito Penal', descricao: 'Tipificação penal, concurso de pessoas, prescrição, vulnerabilidade e crimes contra a administração.', notaMinimaBloco: 5, questoesIds: Array.from({ length: 10 }, (_, i) => `real-fgvpcrn2020del-q${i + 21}`) }],
     questoes: QUESTOES_REAIS_FGV_PCRN_2020_DELEGADO_Q21_Q30.map((q) => ({ ...q, textoBaseId: 'txt-real-fgvpcrn2020del-q21-q30', blocoId: 'bloco-real-fgvpcrn2020del-q21-q30' })),
+  },
+
+  {
+    id: 'caderno-real-fgv-pcrn2020del-q31-q40', concursoId: 'pcma-investigador',
+    titulo: 'Simulado Real FGV PCRN Delegado 2021 — questões oficiais 31 a 40',
+    subtitulo: 'Recorte oficial verificado da prova FGV PCRN Delegado de Polícia Civil Substituto 2021 Tipo 1 Branca: Direito Processual Penal.',
+    banca: 'FGV', anoReferencia: 2021, formato: 'MULTIPLA_ESCOLHA', duracaoMinutos: 30, fatorPenalidade: 0, notaCortePercentual: 50,
+    textosBase: [{ id: 'txt-real-fgvpcrn2020del-q31-q40', titulo: 'Recorte oficial q31–40', referencia: 'Caderno oficial FGV PCRN Delegado 2021 — Processual Penal', categoria: 'LEGISLACAO_ESPECIAL', paragrafos: ['As questões 31 a 40 abordam inquérito policial, direito ao silêncio, prova, prisão em flagrante, incidente de insanidade mental, competência territorial e espécies de flagrante.'] }],
+    blocos: [{ id: 'bloco-real-fgvpcrn2020del-q31-q40', nome: 'Questões 31–40 — Direito Processual Penal', descricao: 'Investigação criminal, autoincriminação, flagrante, fiança e competência.', notaMinimaBloco: 5, questoesIds: Array.from({ length: 10 }, (_, i) => `real-fgvpcrn2020del-q${i + 31}`) }],
+    questoes: QUESTOES_REAIS_FGV_PCRN_2020_DELEGADO_Q31_Q40.map((q) => ({ ...q, textoBaseId: 'txt-real-fgvpcrn2020del-q31-q40', blocoId: 'bloco-real-fgvpcrn2020del-q31-q40' })),
   },
 ];
 
