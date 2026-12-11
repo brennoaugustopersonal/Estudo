@@ -35,6 +35,7 @@ import {
   QUESTOES_REAIS_FGV_PCRJ_2021_INSPETOR_Q91_Q100,
   QUESTOES_REAIS_FGV_PCRN_2020_DELEGADO_Q1_Q10,
   QUESTOES_REAIS_FGV_PCRN_2020_DELEGADO_Q11_Q20,
+  QUESTOES_REAIS_FGV_PCRN_2020_DELEGADO_Q21_Q30,
   QUESTOES_REAIS_FGV_PCMA_2012_Q21_Q30,
   QUESTOES_REAIS_FGV_PCMA_2012_Q31_Q40,
   QUESTOES_REAIS_FGV_PCMA_DELEGADO_2012_Q1_Q10,
@@ -5284,6 +5285,16 @@ const CADERNOS_COMPLETOS_RAW: CadernoCompletoRaw[] = [
     textosBase: [{ id: 'txt-real-fgvpcrn2020del-q11-q20', titulo: 'Recorte oficial q11–20', referencia: 'Caderno oficial FGV PCRN Delegado 2021 — Constitucional/Penal', categoria: 'LEGISLACAO_ESPECIAL', paragrafos: ['As questões 11 a 15 fecham Direito Constitucional e as questões 16 a 20 iniciam Direito Penal.'] }],
     blocos: [{ id: 'bloco-real-fgvpcrn2020del-q11-q20', nome: 'Questões 11–20 — Constitucional e Penal', descricao: 'Direitos políticos, acessibilidade, competência judicial, reincidência, omissão imprópria, arrependimento posterior e legítima defesa.', notaMinimaBloco: 5, questoesIds: Array.from({ length: 10 }, (_, i) => `real-fgvpcrn2020del-q${i + 11}`) }],
     questoes: QUESTOES_REAIS_FGV_PCRN_2020_DELEGADO_Q11_Q20.map((q) => ({ ...q, textoBaseId: 'txt-real-fgvpcrn2020del-q11-q20', blocoId: 'bloco-real-fgvpcrn2020del-q11-q20' })),
+  },
+
+  {
+    id: 'caderno-real-fgv-pcrn2020del-q21-q30', concursoId: 'pcma-investigador',
+    titulo: 'Simulado Real FGV PCRN Delegado 2021 — questões oficiais 21 a 30',
+    subtitulo: 'Recorte oficial verificado da prova FGV PCRN Delegado de Polícia Civil Substituto 2021 Tipo 1 Branca: Direito Penal.',
+    banca: 'FGV', anoReferencia: 2021, formato: 'MULTIPLA_ESCOLHA', duracaoMinutos: 30, fatorPenalidade: 0, notaCortePercentual: 50,
+    textosBase: [{ id: 'txt-real-fgvpcrn2020del-q21-q30', titulo: 'Recorte oficial q21–30', referencia: 'Caderno oficial FGV PCRN Delegado 2021 — Direito Penal', categoria: 'LEGISLACAO_ESPECIAL', paragrafos: ['As questões 21 a 30 abordam tipicidade, participação, erro de tipo, crimes contra a vida, patrimônio, dignidade sexual, administração pública e tempo do crime.'] }],
+    blocos: [{ id: 'bloco-real-fgvpcrn2020del-q21-q30', nome: 'Questões 21–30 — Direito Penal', descricao: 'Tipificação penal, concurso de pessoas, prescrição, vulnerabilidade e crimes contra a administração.', notaMinimaBloco: 5, questoesIds: Array.from({ length: 10 }, (_, i) => `real-fgvpcrn2020del-q${i + 21}`) }],
+    questoes: QUESTOES_REAIS_FGV_PCRN_2020_DELEGADO_Q21_Q30.map((q) => ({ ...q, textoBaseId: 'txt-real-fgvpcrn2020del-q21-q30', blocoId: 'bloco-real-fgvpcrn2020del-q21-q30' })),
   },
 ];
 
