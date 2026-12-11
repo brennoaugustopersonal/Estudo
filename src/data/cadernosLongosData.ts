@@ -31,6 +31,7 @@ import {
   QUESTOES_REAIS_FGV_PCRJ_2021_INSPETOR_Q51_Q60,
   QUESTOES_REAIS_FGV_PCRJ_2021_INSPETOR_Q61_Q70,
   QUESTOES_REAIS_FGV_PCRJ_2021_INSPETOR_Q71_Q80,
+  QUESTOES_REAIS_FGV_PCRJ_2021_INSPETOR_Q81_Q90,
   QUESTOES_REAIS_FGV_PCMA_2012_Q21_Q30,
   QUESTOES_REAIS_FGV_PCMA_2012_Q31_Q40,
   QUESTOES_REAIS_FGV_PCMA_DELEGADO_2012_Q1_Q10,
@@ -5240,6 +5241,16 @@ const CADERNOS_COMPLETOS_RAW: CadernoCompletoRaw[] = [
     textosBase: [{ id: 'txt-real-fgvpcrj2021insp-q71-q80', titulo: 'Recorte oficial q71–80', referencia: 'Caderno oficial FGV PCRJ Inspetor 2021 — final de Direito Penal e início de Processual Penal', categoria: 'LEGISLACAO_ESPECIAL', paragrafos: ['As questões 71 a 80 abordam autoria, atipicidade, feminicídio, colaboração premiada, sentença, retratação, prova da lesão e flagrante.'] }],
     blocos: [{ id: 'bloco-real-fgvpcrj2021insp-q71-q80', nome: 'Questões 71–80 — final de Direito Penal e início de Processual Penal', descricao: 'Atipicidade, feminicídio, processo penal e flagrante.', notaMinimaBloco: 5, questoesIds: Array.from({ length: 10 }, (_, i) => `real-fgvpcrj2021insp-q${i + 71}`) }],
     questoes: QUESTOES_REAIS_FGV_PCRJ_2021_INSPETOR_Q71_Q80.map((q) => ({ ...q, textoBaseId: 'txt-real-fgvpcrj2021insp-q71-q80', blocoId: 'bloco-real-fgvpcrj2021insp-q71-q80' })),
+  },
+
+  {
+    id: 'caderno-real-fgv-pcrj2021insp-q81-q90', concursoId: 'pcma-investigador',
+    titulo: 'Simulado Real FGV PCRJ Inspetor 2021 — questões oficiais 81 a 90',
+    subtitulo: 'Recorte oficial verificado da prova FGV PCRJ Inspetor de Polícia 2021/2022 Tipo 1 Branca: Direito Processual Penal.',
+    banca: 'FGV', anoReferencia: 2021, formato: 'MULTIPLA_ESCOLHA', duracaoMinutos: 30, fatorPenalidade: 0, notaCortePercentual: 50,
+    textosBase: [{ id: 'txt-real-fgvpcrj2021insp-q81-q90', titulo: 'Recorte oficial q81–90', referencia: 'Caderno oficial FGV PCRJ Inspetor 2021 — Processual Penal', categoria: 'LEGISLACAO_ESPECIAL', paragrafos: ['As questões 81 a 90 abordam audiência de custódia, cautelares, monitoramento de prisões, contemporaneidade, algemas, flagrante, investigação preliminar e cadeia de custódia.'] }],
+    blocos: [{ id: 'bloco-real-fgvpcrj2021insp-q81-q90', nome: 'Questões 81–90 — Processual Penal', descricao: 'Audiência de custódia, cautelares, monitoramento, flagrante, inquérito e cadeia de custódia.', notaMinimaBloco: 5, questoesIds: Array.from({ length: 10 }, (_, i) => `real-fgvpcrj2021insp-q${i + 81}`) }],
+    questoes: QUESTOES_REAIS_FGV_PCRJ_2021_INSPETOR_Q81_Q90.map((q) => ({ ...q, textoBaseId: 'txt-real-fgvpcrj2021insp-q81-q90', blocoId: 'bloco-real-fgvpcrj2021insp-q81-q90' })),
   },
 ];
 
