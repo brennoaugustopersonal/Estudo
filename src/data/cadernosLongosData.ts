@@ -50,6 +50,7 @@ import {
   QUESTOES_REAIS_FGV_PCAM_2021_DELEGADO_Q61_Q70,
   QUESTOES_REAIS_FGV_PCAM_2021_DELEGADO_Q71_Q80,
   QUESTOES_REAIS_FGV_PCAM_2021_DELEGADO_Q81_Q90,
+  QUESTOES_REAIS_FGV_PCAM_2021_DELEGADO_Q91_Q100,
   QUESTOES_REAIS_FGV_PCAM_2021_DELEGADO_Q21_Q30,
   QUESTOES_REAIS_FGV_PCAM_2021_DELEGADO_Q11_Q20,
   QUESTOES_REAIS_FGV_PCMA_2012_Q21_Q30,
@@ -5471,6 +5472,16 @@ const CADERNOS_COMPLETOS_RAW: CadernoCompletoRaw[] = [
     textosBase: [{ id: 'txt-real-fgvpcam2021del-q81-q90', titulo: 'Recorte oficial q81–90', referencia: 'Caderno oficial FGV PCAM Delegado 2021 — Medicina Legal, Criminalística e Criminologia', categoria: 'LEGISLACAO_ESPECIAL', paragrafos: ['As questões válidas 81 a 90 tratam de tanatologia, sexologia forense, cena de crime, corpo de delito, laudo pericial e criminologia crítica. As questões 88 e 89 foram anuladas oficialmente.'] }],
     blocos: [{ id: 'bloco-real-fgvpcam2021del-q81-q90', nome: 'Questões válidas 81–90 — Medicina Legal e Criminologia', descricao: 'Tanatologia, himenologia, local de crime, laudo e seletividade penal.', notaMinimaBloco: 4, questoesIds: ['real-fgvpcam2021del-q81','real-fgvpcam2021del-q82','real-fgvpcam2021del-q83','real-fgvpcam2021del-q84','real-fgvpcam2021del-q85','real-fgvpcam2021del-q86','real-fgvpcam2021del-q87','real-fgvpcam2021del-q90'] }],
     questoes: QUESTOES_REAIS_FGV_PCAM_2021_DELEGADO_Q81_Q90.map((q) => ({ ...q, textoBaseId: 'txt-real-fgvpcam2021del-q81-q90', blocoId: 'bloco-real-fgvpcam2021del-q81-q90' })),
+  },
+
+  {
+    id: 'caderno-real-fgv-pcam2021del-q91-q100', concursoId: 'pcma-investigador',
+    titulo: 'Simulado Real FGV PCAM Delegado 2021 — questões oficiais 91 a 100',
+    subtitulo: 'Recorte oficial verificado da prova FGV PCAM Delegado de Polícia 4ª Classe 2021 Tipo 1 Branca: Criminologia e Direitos Humanos.',
+    banca: 'FGV', anoReferencia: 2021, formato: 'MULTIPLA_ESCOLHA', duracaoMinutos: 30, fatorPenalidade: 0, notaCortePercentual: 50,
+    textosBase: [{ id: 'txt-real-fgvpcam2021del-q91-q100', titulo: 'Recorte oficial q91–100', referencia: 'Caderno oficial FGV PCAM Delegado 2021 — Criminologia e Direitos Humanos', categoria: 'LEGISLACAO_ESPECIAL', paragrafos: ['As questões 91 a 100 tratam de labeling approach, Beccaria, prisionalização, criminalização primária, Declaração Universal, Convenção contra a Tortura, armas menos letais, pessoas com deficiência e Corte Interamericana.'] }],
+    blocos: [{ id: 'bloco-real-fgvpcam2021del-q91-q100', nome: 'Questões 91–100 — Criminologia e Direitos Humanos', descricao: 'Labeling, Beccaria, prisionalização, seletividade, DUDH, tortura, armas menos letais e CIDH.', notaMinimaBloco: 5, questoesIds: Array.from({ length: 10 }, (_, i) => `real-fgvpcam2021del-q${i + 91}`) }],
+    questoes: QUESTOES_REAIS_FGV_PCAM_2021_DELEGADO_Q91_Q100.map((q) => ({ ...q, textoBaseId: 'txt-real-fgvpcam2021del-q91-q100', blocoId: 'bloco-real-fgvpcam2021del-q91-q100' })),
   },
 ];
 
