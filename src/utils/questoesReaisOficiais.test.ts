@@ -94,6 +94,7 @@ import {
   QUESTOES_REAIS_FGV_PCRJ_2021_Q31_Q40,
   QUESTOES_REAIS_FGV_PCRJ_2021_Q41_Q50,
   QUESTOES_REAIS_FGV_PCRJ_2021_Q51_Q60,
+  QUESTOES_REAIS_FGV_PCRJ_2021_Q61_Q70,
   QUESTOES_REAIS_FGV_PCMA_2012_Q21_Q30,
   QUESTOES_REAIS_FGV_PCMA_2012_Q31_Q40,
   QUESTOES_REAIS_FGV_PCMA_DELEGADO_2012_Q1_Q10,
@@ -160,7 +161,7 @@ import {
 import { CADERNOS_COMPLETOS_DATA } from '../data/cadernosLongosData';
 
 test('questões reais oficiais possuem procedência, gabarito e comentário por alternativa', () => {
-  assert.equal(QUESTOES_REAIS_OFICIAIS.length, 1490);
+  assert.equal(QUESTOES_REAIS_OFICIAIS.length, 1500);
   assert.ok(QUESTOES_REAIS_OFICIAIS.every((q) => q.tipo === 'REAL'));
   assert.ok(QUESTOES_REAIS_OFICIAIS.every((q) => q.fonteOficialUrl.startsWith('https://')));
   assert.ok(QUESTOES_REAIS_OFICIAIS.every((q) => q.explicacao.length > 40));
@@ -169,7 +170,7 @@ test('questões reais oficiais possuem procedência, gabarito e comentário por 
   assert.ok(QUESTOES_REAIS_OFICIAIS.every((q) => idsBanco.has(q.id)), 'todas as questões reais devem entrar no banco geral');
   assert.equal(
     QUESTOES_DATA.filter((q) => q.tipo === 'REAL').length,
-    1490,
+    1500,
     'somente questões com caderno e gabarito oficial verificados podem permanecer como REAL'
   );
 
@@ -906,4 +907,6 @@ assert.deepEqual(QUESTOES_REAIS_FGV_PCRJ_2021_Q41_Q50.map((q) => q.numeroOrigina
 assert.deepEqual(QUESTOES_REAIS_FGV_PCRJ_2021_Q41_Q50.map((q) => q.gabaritoOficial), ['C','E','D','A','A','C','E','B','C','A']);
 assert.deepEqual(QUESTOES_REAIS_FGV_PCRJ_2021_Q51_Q60.map((q) => q.numeroOriginal), Array.from({ length: 10 }, (_, i) => 51 + i));
 assert.deepEqual(QUESTOES_REAIS_FGV_PCRJ_2021_Q51_Q60.map((q) => q.gabaritoOficial), ['D','C','A','D','A','B','B','C','E','C']);
+assert.deepEqual(QUESTOES_REAIS_FGV_PCRJ_2021_Q61_Q70.map((q) => q.numeroOriginal), Array.from({ length: 10 }, (_, i) => 61 + i));
+assert.deepEqual(QUESTOES_REAIS_FGV_PCRJ_2021_Q61_Q70.map((q) => q.gabaritoOficial), ['E','E','C','A','B','E','D','E','C','D']);
 });

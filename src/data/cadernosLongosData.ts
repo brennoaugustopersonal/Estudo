@@ -19,6 +19,7 @@ import {
   QUESTOES_REAIS_FGV_PCRJ_2021_Q31_Q40,
   QUESTOES_REAIS_FGV_PCRJ_2021_Q41_Q50,
   QUESTOES_REAIS_FGV_PCRJ_2021_Q51_Q60,
+  QUESTOES_REAIS_FGV_PCRJ_2021_Q61_Q70,
   QUESTOES_REAIS_FGV_PCMA_2012_Q21_Q30,
   QUESTOES_REAIS_FGV_PCMA_2012_Q31_Q40,
   QUESTOES_REAIS_FGV_PCMA_DELEGADO_2012_Q1_Q10,
@@ -1870,6 +1871,15 @@ const CADERNOS_COMPLETOS_RAW: CadernoCompletoRaw[] = [
   // =========================================================
   // RECORTES OFICIAIS REAIS VERIFICADOS — PROVAS PÚBLICAS CEBRASPE
   // =========================================================
+  {
+    id: 'caderno-real-fgv-pcrj2021-q61-q70', concursoId: 'pcma-investigador',
+    titulo: 'Simulado Real FGV PCRJ Investigador 2021 — questões oficiais 61 a 70',
+    subtitulo: 'Recorte oficial verificado da prova FGV PCRJ Investigador Policial 2021/2022 Tipo 1 Branca: início de Direito Penal.',
+    banca: 'FGV', anoReferencia: 2021, formato: 'MULTIPLA_ESCOLHA', duracaoMinutos: 30, fatorPenalidade: 0, notaCortePercentual: 50,
+    textosBase: [{ id: 'txt-real-fgvpcrj2021-q61-q70', titulo: 'Penal — questões 61 a 70', referencia: 'Caderno oficial FGV PCRJ Investigador 2021 · questões 61 a 70', categoria: 'LEGISLACAO_ESPECIAL', paragrafos: ['Questões incluídas: 61 a 70, completas.', 'Temas: concurso de crimes, inimputabilidade, crime permanente, continuidade normativo-típica, imunidades, alternatividade, crimes de empreendimento, dolo geral, iter criminis e tentativa.', 'Gabarito definitivo oficial FGV verificado para Tipo 1 Branca.'] }],
+    blocos: [{ id: 'bloco-real-fgvpcrj2021-penal-q61-q70', nome: 'Questões 61–70 — Direito Penal', descricao: 'Teoria do crime, imputabilidade e iter criminis.', notaMinimaBloco: 5, questoesIds: QUESTOES_REAIS_FGV_PCRJ_2021_Q61_Q70.map((q) => q.id) }],
+    questoes: QUESTOES_REAIS_FGV_PCRJ_2021_Q61_Q70.map((q) => ({ ...q, textoBaseId: 'txt-real-fgvpcrj2021-q61-q70', blocoId: 'bloco-real-fgvpcrj2021-penal-q61-q70' })),
+  },
   {
     id: 'caderno-real-fgv-pcrj2021-q51-q60', concursoId: 'pcma-investigador',
     titulo: 'Simulado Real FGV PCRJ Investigador 2021 — questões oficiais 51 a 60',

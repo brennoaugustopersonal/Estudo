@@ -4098,6 +4098,130 @@ export const QUESTOES_REAIS_FGV_PCMA_2012_Q21_Q30: Questao[] = [
 
 
 
+
+export const QUESTOES_REAIS_FGV_PCRJ_2021_Q61_Q70: Questao[] = [
+  itemPcrj2021Investigador({
+    numero: 61, disciplinaId: 'dir-penal', disciplinaNome: 'Direito Penal',
+    topicoId: 'pcrj2021-q61', topicoNome: 'Exercício arbitrário e concurso de crimes', enunciado: 'Em determinado dia, durante a saída dos alunos da escola municipal Beta, Hermes, pai da aluna Harmonia, invadiu a sala de aula e agrediu o professor Ares com socos e chutes. As agressões foram geradas em razão de Harmonia, de 14 anos, ter informado que vinha sofrendo assédio por parte do professor, consistente em insistentes toques não consentidos em seu cabelo e sua cintura. Após as agressões, Hermes deixou a escola acompanhado por sua filha. Ares foi atendido, medicado e retomou suas atividades rotineiras três dias depois. Nessa hipótese, Hermes:',
+    alternativas: [
+      'está isento de pena;',
+      'responderá por lesões corporais leves;',
+      'responderá por exercício arbitrário das próprias razões;',
+      'responderá por exercício arbitrário das próprias razões em concurso formal com lesões corporais leves;',
+      'responderá por exercício arbitrário das próprias razões em concurso material com lesões corporais leves.',
+    ],
+    gabarito: 'E', explicacao: 'A mesma conduta de agredir o professor configura lesão corporal leve e exercício arbitrário das próprias razões, mas a chave oficial adota concurso material por entender que há pluralidade de ofensas jurídicas/autonomia típica na linha da banca.', erroComum: 'Somar automaticamente todo crime conexo em concurso material ou reduzir tudo a concurso formal sem examinar a linha adotada.', conceito: 'Exercício arbitrário e concurso de crimes', armadilha: 'Confundir reação a suposto assédio com isenção de pena ou justificante.', estrategia: 'Identifique primeiro se há exercício arbitrário e depois se a banca trata a lesão como crime autônomo.',
+  }),
+  itemPcrj2021Investigador({
+    numero: 62, disciplinaId: 'dir-penal', disciplinaNome: 'Direito Penal',
+    topicoId: 'pcrj2021-q62', topicoNome: 'Inimputabilidade penal', enunciado: 'Insatisfeito com uma disputa acirrada num jogo de futebol, Ares, que contava com 17 anos e 11 meses de vida, aguarda a saída de Príapo de um curso preparatório, efetuando cinco disparos com revólver adquirido com aquela finalidade. Tendo alvejado seu alvo e sem munição extra, Ares deixa o local, tomando rumo ignorado. Príapo é socorrido por transeuntes e levado ao hospital, onde permanece internado por dois meses, quando, então, vem a óbito, em razão exclusiva dos ferimentos sofridos. De acordo com o Código Penal, Ares deverá:',
+    alternativas: [
+      'responder pelo crime, em razão da teoria do resultado;',
+      'responder pelo crime, em razão da teoria mista;',
+      'responder pelo crime, em razão da teoria da ação;',
+      'não responder por crime, em razão da teoria da ubiquidade;',
+      'não responder por crime, em razão da teoria da atividade.',
+    ],
+    gabarito: 'E', explicacao: 'Menor de dezoito anos é penalmente inimputável. Como a ação foi praticada quando Ares tinha 17 anos e 11 meses, não há responsabilidade penal, independentemente da morte ocorrer meses depois.', erroComum: 'Usar a data do resultado em crime comum para imputar responsabilidade penal a menor de idade.', conceito: 'Inimputabilidade penal', armadilha: 'Confundir teoria do lugar/momento do crime com critério de imputabilidade etária.', estrategia: 'Verifique a idade no momento da conduta em crime não permanente.',
+  }),
+  itemPcrj2021Investigador({
+    numero: 63, disciplinaId: 'dir-penal', disciplinaNome: 'Direito Penal',
+    topicoId: 'pcrj2021-q63', topicoNome: 'Crime permanente e teoria da ação', enunciado: 'Insatisfeito com uma disputa acirrada num jogo de futebol, Ares, que contava com 17 anos e 11 meses de vida, aguarda a saída de Príapo de um curso preparatório, sequestrando seu desafeto, mantendo-o em cárcere privado por dois meses, quando o cativeiro é descoberto pela polícia e a vítima é resgatada. De acordo com o Código Penal, Ares deverá:',
+    alternativas: [
+      'responder pelo crime, em razão da teoria do resultado;',
+      'responder pelo crime, em razão da teoria mista;',
+      'responder pelo crime, em razão da teoria da ação;',
+      'não responder por crime, em razão da teoria da ubiquidade;',
+      'não responder por crime, em razão da teoria da atividade.',
+    ],
+    gabarito: 'C', explicacao: 'A chave oficial é C porque o sequestro/cárcere privado é crime permanente: a conduta se prolonga enquanto a vítima permanece privada da liberdade. Ao manter o cativeiro após completar dezoito anos, a ação criminosa continua e atrai responsabilidade penal pela teoria da ação.', erroComum: 'Aplicar a inimputabilidade do início da conduta sem observar a natureza permanente do crime.', conceito: 'Crime permanente e teoria da ação', armadilha: 'Tratar sequestro como crime instantâneo consumado no primeiro instante.', estrategia: 'Em crime permanente, verifique se a ação se prolongou para momento em que o autor já era imputável.',
+  }),
+  itemPcrj2021Investigador({
+    numero: 64, disciplinaId: 'dir-penal', disciplinaNome: 'Direito Penal',
+    topicoId: 'pcrj2021-q64', topicoNome: 'Continuidade normativo-típica', enunciado: 'O crime de atentado violento ao pudor, a partir da vigência da Lei nº 12.015/2009, deixou de estar descrito no Art. 214 do Código Penal, mas todas as elementares passaram a integrar o tipo de estupro (Art. 213 do Código Penal). A tal fenômeno se dá o nome de:',
+    alternativas: [
+      'princípio da continuidade normativo-típica;',
+      'abolitio criminis;',
+      'extra-atividade;',
+      'novatio legis in mellius;',
+      'ultra-atividade.',
+    ],
+    gabarito: 'A', explicacao: 'O princípio da continuidade normativo-típica impede a aplicação da abolitio criminis quando as elementares do tipo revogado passam a integrar outra figura penal, mantendo a punibilidade da mesma conduta.', erroComum: 'Aplicar abolitio criminis apenas porque o artigo antigo foi formalmente revogado.', conceito: 'Continuidade normativo-típica', armadilha: 'Confundir mudança formal de rótulo penal com descriminalização material.', estrategia: 'Compare as elementares do tipo antigo com o novo antes de falar em abolição.',
+  }),
+  itemPcrj2021Investigador({
+    numero: 65, disciplinaId: 'dir-penal', disciplinaNome: 'Direito Penal',
+    topicoId: 'pcrj2021-q65', topicoNome: 'Imunidade consular e território', enunciado: 'Dionísio, durante a realização do carnaval de rua no Rio de Janeiro, é flagrado subtraindo um aparelho celular de pessoa embriagada. Ao ser submetido à revista, são encontrados seis outros aparelhos de telefonia móvel. Conduzido à Delegacia de Polícia, se identifica como agente consular grego, informação que é verificada e confirmada. Diante desse quadro, em termos de responsabilidade penal, Dionísio:',
+    alternativas: [
+      'não responderá por crime, por ter imunidade diplomática;',
+      'responderá de acordo com a lei penal brasileira;',
+      'não responderá por crime, por ter imunidade total;',
+      'não responderá de acordo com a lei penal grega;',
+      'não responderá por crime, por ter imunidade funcional.',
+    ],
+    gabarito: 'B', explicacao: 'Crime comum praticado no território brasileiro submete-se à lei penal brasileira. A qualidade de agente consular não confere imunidade total por atos estranhos à função, diferentemente da proteção funcional em atos oficiais.', erroComum: 'Estender imunidade funcional a crimes comuns praticados em atividade privada.', conceito: 'Imunidade consular e território', armadilha: 'Confundir agente consular com diplomata portador de imunidade penal ampla.', estrategia: 'Pergunte se a conduta foi oficial ou particular e onde o crime ocorreu.',
+  }),
+  itemPcrj2021Investigador({
+    numero: 66, disciplinaId: 'dir-penal', disciplinaNome: 'Direito Penal',
+    topicoId: 'pcrj2021-q66', topicoNome: 'Alternatividade penal', enunciado: 'Nos crimes de ação múltipla ou conteúdo variado, a prática, pelo agente, de mais de um núcleo da mesma norma penal incriminadora no mesmo contexto fático implica crime único em razão do princípio da:',
+    alternativas: [
+      'especialidade;',
+      'subsidiariedade;',
+      'consunção;',
+      'absorção;',
+      'alternatividade.',
+    ],
+    gabarito: 'E', explicacao: 'O princípio da alternatividade explica que, em tipo de ação múltipla ou conteúdo variado, a prática de mais de um núcleo no mesmo contexto não gera concurso de crimes, mas crime único.', erroComum: 'Multiplicar delitos pelo número de verbos núcleo praticados no mesmo tipo e contexto.', conceito: 'Alternatividade penal', armadilha: 'Confundir alternatividade com absorção/consunção, que tratam de tipos ou condutas distintos.', estrategia: 'Observe se os núcleos pertencem ao mesmo tipo penal e ao mesmo contexto fático.',
+  }),
+  itemPcrj2021Investigador({
+    numero: 67, disciplinaId: 'dir-penal', disciplinaNome: 'Direito Penal',
+    topicoId: 'pcrj2021-q67', topicoNome: 'Crimes de empreendimento', enunciado: 'Dentro da teoria geral do crime, entende-se por “crimes de empreendimento” aqueles em que:',
+    alternativas: [
+      'todas as elementares do tipo penal precisam ser praticadas para que o resultado seja alcançado;',
+      'o agente pratica os atos de execução, mas a configuração do crime depende da colaboração da própria vítima;',
+      'há exigência de reiteração da conduta e finalidade de obtenção de lucro;',
+      'o legislador equipara a forma tentada à forma consumada do delito, prevendo a mesma pena para ambas as modalidades;',
+      'o crime é cometido por meio da profissão lícita do agente, como meio para realizar uma conduta criminosa.',
+    ],
+    gabarito: 'D', explicacao: 'A chave oficial é D e deve ser preservada: a banca associa crimes de empreendimento à equiparação entre tentativa e consumação. A terminologia é técnica e controversa, porque a descrição de reiteração habitual/lucro costuma remeter a crimes habituais ou profissionais.', erroComum: 'Rejeitar a chave oficial por familiaridade intuitiva com crimes habituais, sem registrar a terminologia adotada pela banca.', conceito: 'Crimes de empreendimento', armadilha: 'Confundir habitualidade/lucro com o conceito usado no gabarito oficial.', estrategia: 'Quando a doutrina for controversa, contraste a terminologia com a alternativa exatamente correspondente ao gabarito.',
+  }),
+  itemPcrj2021Investigador({
+    numero: 68, disciplinaId: 'dir-penal', disciplinaNome: 'Direito Penal',
+    topicoId: 'pcrj2021-q68', topicoNome: 'Dolo geral', enunciado: 'Determinado agente pretende matar uma vítima por asfixia e, achando equivocadamente que ela estaria morta, joga o corpo no rio, causando a morte por afogamento. Em tal cenário, o agente responderá por:',
+    alternativas: [
+      'crime culposo;',
+      'crime preterdoloso;',
+      'dolo genérico;',
+      'dolo de perigo;',
+      'dolo geral.',
+    ],
+    gabarito: 'E', explicacao: 'Aplicável o dolo geral: o comportamento integra uma única sequência causal dirigida à morte, de modo que a divergência sobre o momento causal exato não desloca o caso para culpa ou preterdolo.', erroComum: 'Separar artificialmente a asfixia e o afogamento como dois comportamentos independentes.', conceito: 'Dolo geral', armadilha: 'Transformar erro sobre o iter causal em crime culposo.', estrategia: 'Pergunte se a conduta posterior ainda integrava o plano homicida unitário.',
+  }),
+  itemPcrj2021Investigador({
+    numero: 69, disciplinaId: 'dir-penal', disciplinaNome: 'Direito Penal',
+    topicoId: 'pcrj2021-q69', topicoNome: 'Iter criminis', enunciado: 'No que diz respeito a consumação e tentativa, corresponde a uma das etapas da fase interna ou mental:',
+    alternativas: [
+      'manifestação;',
+      'preparação;',
+      'resolução;',
+      'execução;',
+      'consumação.',
+    ],
+    gabarito: 'C', explicacao: 'A resolução integra a fase interna ou mental do iter criminis, ligada à decisão criminosa. Preparação, execução e consumação pertencem a etapas externas/fático-objetivas.', erroComum: 'Classificar qualquer ato preparatório como fase interna por ainda não ser punível em regra.', conceito: 'Iter criminis', armadilha: 'Confundir cogitação/resolução mental com manifestação externa.', estrategia: 'Separe decisão mental de atos materiais preparatórios e executórios.',
+  }),
+  itemPcrj2021Investigador({
+    numero: 70, disciplinaId: 'dir-penal', disciplinaNome: 'Direito Penal',
+    topicoId: 'pcrj2021-q70', topicoNome: 'Tentativa, desistência e arrependimento', enunciado: 'Insatisfeito com o término de sua relação amorosa, Hélios passa a monitorar as atividades de Atena, vindo a descobrir que, em curto espaço de tempo, ela assumiu um novo relacionamento com Eros. Após elaborar uma emboscada, de posse de uma faca de cozinha, Hélios surpreende o casal numa praça pública, atentando contra a vida de Eros, desferindo três facadas. Com a vítima já caída ao solo, Atena passa a suplicar pela interrupção da ação, prometendo reatar o romance com Hélios, que, satisfeito com o que ouviu, cessa os golpes e providencia o transporte de Eros até o hospital. Em que pese a gravidade das lesões, a vítima é salva, retomando suas ocupações habituais após trinta dias de internação. O caso narrado retrata hipótese de:',
+    alternativas: [
+      'desistência voluntária;',
+      'arrependimento eficaz;',
+      'arrependimento posterior;',
+      'crime tentado;',
+      'crime consumado.',
+    ],
+    gabarito: 'D', explicacao: 'A chave oficial é D: como a morte não ocorreu, a classificação central é crime tentado. A desistência/arrependimento não foi tratada como causa redutora na linha do gabarito, possivelmente porque a interrupção decorreu da promessa da vítima e da gravidade das lesões já produzidas; a tensão é registrada.', erroComum: 'Assumir automaticamente arrependimento eficaz sempre que o autor ajuda a salvar a vítima.', conceito: 'Tentativa, desistência e arrependimento', armadilha: 'Ignorar que a promessa condicionada da vítima pode comprometer a espontaneidade/voluntariedade exigida pela banca.', estrategia: 'Verifique se o abandono foi livre e eficaz para impedir o resultado antes de afastar a tentativa.',
+  }),
+];
+
 export const QUESTOES_REAIS_FGV_PCRJ_2021_Q51_Q60: Questao[] = [
   itemPcrj2021Investigador({
     numero: 51, disciplinaId: 'administrativo', disciplinaNome: 'Direito Administrativo',
@@ -23553,6 +23677,7 @@ export const QUESTOES_REAIS_OFICIAIS: Questao[] = [
   ...QUESTOES_REAIS_FGV_PCRJ_2021_Q31_Q40,
   ...QUESTOES_REAIS_FGV_PCRJ_2021_Q41_Q50,
   ...QUESTOES_REAIS_FGV_PCRJ_2021_Q51_Q60,
+  ...QUESTOES_REAIS_FGV_PCRJ_2021_Q61_Q70,
   ...QUESTOES_REAIS_FGV_PCMA_2012_Q21_Q30,
   ...QUESTOES_REAIS_FGV_PCMA_2012_Q31_Q40,
   ...QUESTOES_REAIS_FGV_PCMA_DELEGADO_2012_Q1_Q10,
