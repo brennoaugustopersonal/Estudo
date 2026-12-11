@@ -23,6 +23,7 @@ import {
   QUESTOES_REAIS_FGV_PCRJ_2021_Q71_Q80,
   QUESTOES_REAIS_FGV_PCRJ_2021_Q81_Q90,
   QUESTOES_REAIS_FGV_PCRJ_2021_Q91_Q100,
+  QUESTOES_REAIS_FGV_PCRJ_2021_INSPETOR_Q1_Q10,
   QUESTOES_REAIS_FGV_PCMA_2012_Q21_Q30,
   QUESTOES_REAIS_FGV_PCMA_2012_Q31_Q40,
   QUESTOES_REAIS_FGV_PCMA_DELEGADO_2012_Q1_Q10,
@@ -5147,6 +5148,22 @@ const CADERNOS_COMPLETOS_RAW: CadernoCompletoRaw[] = [
     })),
   },
 
+  {
+    id: 'caderno-real-fgv-pcrj2021insp-q1-q10', concursoId: 'pcma-investigador',
+    titulo: 'Simulado Real FGV PCRJ Inspetor 2021 — questões oficiais 1 a 10',
+    subtitulo: 'Recorte oficial verificado da prova FGV PCRJ Inspetor de Polícia 2021/2022 Tipo 1 Branca: dez questões iniciais de Língua Portuguesa.',
+    banca: 'FGV', anoReferencia: 2021, formato: 'MULTIPLA_ESCOLHA', duracaoMinutos: 30, fatorPenalidade: 0, notaCortePercentual: 50,
+    textosBase: [
+      { id: 'txt-real-fgvpcrj2021insp-t1', titulo: 'Texto 1 — tentativa de feminicídio', referencia: 'Caderno oficial FGV PCRJ Inspetor 2021 — Texto 1', categoria: 'PORTUGUES', paragrafos: ['Um homem acusado de tentativa de feminicídio foi preso, neste sábado (13/11), por policiais civis da 48ª DP (Seropédica). O acusado já possuía dois registros de agressões contra a vítima. De acordo com agentes, no dia 06 de novembro, ele voltou a agredir a companheira e tentou matá-la. O criminoso foi encaminhado para o sistema prisional, onde ficará à disposição da Justiça.'] },
+      { id: 'txt-real-fgvpcrj2021insp-t2', titulo: 'Texto 2 — tráfico de drogas', referencia: 'Caderno oficial FGV PCRJ Inspetor 2021 — Texto 2', categoria: 'PORTUGUES', paragrafos: ['Um homem acusado de tráfico de drogas e associação para o tráfico foi preso, neste sábado (13/11), por policiais civis da 110ª DP (Teresópolis) e militares. Contra ele foi cumprido um mandado de prisão. O criminoso foi capturado após informações de inteligência. Ele foi encaminhado para o sistema prisional, onde ficará à disposição da Justiça.'] },
+    ],
+    blocos: [{ id: 'bloco-real-fgvpcrj2021insp-port-q1-q10', nome: 'Questões 1–10 — Língua Portuguesa', descricao: 'Tipologia, parônimos, objetividade, argumentação e léxico.', notaMinimaBloco: 5, questoesIds: Array.from({ length: 10 }, (_, i) => `real-fgvpcrj2021insp-q${i + 1}`) }],
+    questoes: QUESTOES_REAIS_FGV_PCRJ_2021_INSPETOR_Q1_Q10.map((q) => ({
+      ...q,
+      textoBaseId: q.numeroOriginal === 1 ? 'txt-real-fgvpcrj2021insp-t1' : (q.numeroOriginal === 2 || q.numeroOriginal === 3 ? 'txt-real-fgvpcrj2021insp-t2' : undefined),
+      blocoId: 'bloco-real-fgvpcrj2021insp-port-q1-q10',
+    })),
+  },
 ];
 
 export const CADERNOS_COMPLETOS_DATA: CadernoCompletoOficial[] = CADERNOS_COMPLETOS_RAW.map(
