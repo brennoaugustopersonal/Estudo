@@ -4095,6 +4095,130 @@ export const QUESTOES_REAIS_FGV_PCMA_2012_Q21_Q30: Questao[] = [
 
 
 
+
+export const QUESTOES_REAIS_FGV_PCRJ_2021_Q31_Q40: Questao[] = [
+  itemPcrj2021Investigador({
+    numero: 31, disciplinaId: 'constitucional', disciplinaNome: 'Direito Constitucional',
+    topicoId: 'pcrj2021-q31', topicoNome: 'Direitos fundamentais e direitos políticos', enunciado: 'Maria, de nacionalidade brasileira nata, e João, de nacionalidade alemã nata, mas que estava residindo no território brasileiro, travaram intenso debate a respeito dos direitos de cada qual perante a Constituição da República de 1988. Ao final, concluíram, corretamente, que:',
+    alternativas: [
+      'somente Maria é cidadã, requisito para a fruição dos direitos fundamentais;',
+      'somente Maria possui direitos fundamentais e pode ter direitos políticos;',
+      'João tem direitos idênticos aos de Maria, desde que haja reciprocidade na Alemanha;',
+      'somente Maria pode ter direitos políticos, embora ela e João possuam direitos fundamentais;',
+      'Maria e João possuem direitos idênticos sob o prisma constitucional, mas a lei pode restringir os direitos de João.',
+    ],
+    gabarito: 'D', explicacao: 'A Constituição assegura direitos fundamentais a brasileiros e estrangeiros residentes, mas reserva direitos políticos aos brasileiros. Assim, ambos têm direitos fundamentais, porém somente Maria pode ter direitos políticos na forma constitucional.', erroComum: 'Confundir igualdade na proteção de direitos fundamentais com extensão automática de direitos políticos a estrangeiros.', conceito: 'Direitos fundamentais e direitos políticos', armadilha: 'Achar que reciprocidade internacional iguala direitos políticos.', estrategia: 'Separe proteção jurídica geral de participação política constitucionalmente reservada.',
+  }),
+  itemPcrj2021Investigador({
+    numero: 32, disciplinaId: 'constitucional', disciplinaNome: 'Direito Constitucional',
+    topicoId: 'pcrj2021-q32', topicoNome: 'Fundo partidário', enunciado: 'O Partido Político Alfa, pela primeira vez em sua história, teve filiados eleitos para cargos eletivos do Congresso Nacional. Para que esse partido faça jus aos recursos do fundo partidário, preenchidos os demais requisitos exigidos, é necessário que, nas eleições para:',
+    alternativas: [
+      'o Senado Federal, tenha elegido pelo menos três senadores;',
+      'a Câmara dos Deputados, tenha elegido pelo menos quinze deputados federais;',
+      'o Congresso Nacional, considerado em sua inteireza, tenha elegido pelo menos quinze parlamentares;',
+      'a Câmara dos Deputados e para o Senado Federal, tenha elegido pelo menos três parlamentares em cada Casa;',
+      'a Câmara dos Deputados e para o Senado Federal, tenha elegido pelo menos cinco parlamentares em cada Casa.',
+    ],
+    gabarito: 'B', explicacao: 'A representação mínima exigida pela sistemática do fundo partidário é de quinze deputados federais. O enunciado exige observação dos demais requisitos legais e distribuição prevista, mas a chave oficial se concentra nesse número na Câmara.', erroComum: 'Somar parlamentares das duas Casas em vez de verificar a representação mínima na Câmara dos Deputados.', conceito: 'Fundo partidário', armadilha: 'Confundir representação no Congresso inteiro com representação mínima na Câmara.', estrategia: 'Associe o acesso ao fundo ao patamar mínimo de deputados federais eleitos.',
+  }),
+  itemPcrj2021Investigador({
+    numero: 33, disciplinaId: 'constitucional', disciplinaNome: 'Direito Constitucional',
+    topicoId: 'pcrj2021-q33', topicoNome: 'Intranscendência da pena', enunciado: 'João foi condenado, em sentença penal transitada em julgado, pela prática de crime, (1) à pena privativa de liberdade; (2) à pena restritiva de direitos, consistente na prestação de serviços em um abrigo de idosos; (3) a reparar o dano causado à vítima; e (4) a perder os bens adquiridos ilicitamente. Poucos dias depois, João faleceu. Nesse caso, à luz da ordem constitucional, uma vez preenchidos os requisitos legais e observados os limites estabelecidos, podem ser transmitidas aos herdeiros de João as consequências descritas:',
+    alternativas: [
+      'somente em 1 e 2;',
+      'somente em 1 e 3;',
+      'somente em 3 e 4;',
+      'somente em 2, 3 e 4;',
+      'em 1, 2, 3 e 4.',
+    ],
+    gabarito: 'C', explicacao: 'As penas privativas de liberdade e restritivas de direitos são pessoais e não passam da pessoa do condenado. A reparação civil e a perda de bens ilícitos podem alcançar a herança, observados os limites legais.', erroComum: 'Tratar todas as consequências da condenação como transmissíveis aos herdeiros.', conceito: 'Intranscendência da pena', armadilha: 'Estender penas pessoais ao patrimônio dos herdeiros.', estrategia: 'Distinga obrigações patrimoniais de sanções estritamente penais.',
+  }),
+  itemPcrj2021Investigador({
+    numero: 34, disciplinaId: 'constitucional', disciplinaNome: 'Direito Constitucional',
+    topicoId: 'pcrj2021-q34', topicoNome: 'Habeas data', enunciado: 'Maria compareceu a uma repartição pública e solicitou o acesso às suas informações pessoais, o que foi negado sob o argumento de que existiam avaliações concernentes ao seu comportamento e que direcionavam a atuação do fisco. Em razão do interesse público envolvido, Maria não poderia conhecê-las. Para que seja assegurado o acesso de Maria às referidas informações, preenchidos os demais requisitos exigidos, é cabível a seguinte ação constitucional:',
+    alternativas: [
+      'habeas data;',
+      'habeas corpus;',
+      'mandado de injunção;',
+      'mandado de segurança;',
+      'reclamação constitucional.',
+    ],
+    gabarito: 'A', explicacao: 'O habeas data é ação destinada a assegurar o conhecimento de informações relativas à própria pessoa constantes de registros ou bancos de dados públicos, cabendo exatamente à situação descrita.', erroComum: 'Confundir habeas data com mandado de segurança por tratar-se de direito líquido e certo.', conceito: 'Habeas data', armadilha: 'Ignorar que o objeto é informação pessoal do próprio impetrante.', estrategia: 'Quando houver acesso ou retificação de informação pessoal, pense primeiro em habeas data.',
+  }),
+  itemPcrj2021Investigador({
+    numero: 35, disciplinaId: 'constitucional', disciplinaNome: 'Direito Constitucional',
+    topicoId: 'pcrj2021-q35', topicoNome: 'Competência legislativa concorrente', enunciado: 'Pedro, deputado federal, decidiu apresentar projeto de lei em matéria de competência legislativa concorrente da União, dos Estados e do Distrito Federal. Nesse caso, o referido projeto:',
+    alternativas: [
+      'deve incursionar apenas nas normas gerais sobre a respectiva matéria;',
+      'deve disciplinar de modo exauriente a matéria, mas apenas no plano federal;',
+      'deve disciplinar de modo exauriente a matéria em todos os níveis federativos, revogando as demais normas existentes;',
+      'pode permanecer adstrito à esfera da União e também indicar os demais entes federativos nos quais será aplicado;',
+      'pode permanecer adstrito à esfera da União e também disciplinar a matéria, de modo exauriente, nos demais níveis.',
+    ],
+    gabarito: 'A', explicacao: 'Na competência legislativa concorrente, a União atua por normas gerais; Estados e Distrito Federal podem suplementar ou exercer competência plena na inércia federal. A chave oficial é A.', erroComum: 'Confundir competência concorrente com competência privativa ou exclusiva da União.', conceito: 'Competência legislativa concorrente', armadilha: 'Achar que a União pode esgotar todos os detalhes e expulsar a suplementação estadual.', estrategia: 'Lembre do núcleo: União legisla sobre normas gerais na concorrência.',
+  }),
+  itemPcrj2021Investigador({
+    numero: 36, disciplinaId: 'constitucional', disciplinaNome: 'Direito Constitucional',
+    topicoId: 'pcrj2021-q36', topicoNome: 'Iniciativa popular municipal', enunciado: 'Um grupo de moradores do Município Alfa decidiu iniciar uma grande mobilização para alterar a Lei municipal nº XX, que estabelecia o horário de funcionamento do comércio local de modo, a seu ver, inadequado. Nesse caso, de acordo com a ordem constitucional:',
+    alternativas: [
+      'o grupo pode solicitar à Assembleia Legislativa que uniformize a matéria em todo o Estado;',
+      'pode ser apresentado projeto de lei de iniciativa popular por, pelo menos, 5% do eleitorado;',
+      'o grupo apenas pode sugerir aos vereadores que alterem a lei, o que exige que algum deles apresente o projeto;',
+      'o grupo apenas pode sugerir ao prefeito municipal que apresente o projeto de lei de alteração, pois apenas ele pode fazê-lo;',
+      'pode ser apresentada a requisição de realização de plebiscito sobre a matéria, a ser obrigatoriamente organizado pela Câmara Municipal de Alfa.',
+    ],
+    gabarito: 'B', explicacao: 'A iniciativa popular no âmbito municipal pode ser exercida mediante projeto de lei subscrito por pelo menos 5% do eleitorado, preservados os demais requisitos formais.', erroComum: 'Restringir a participação popular a sugestões encaminhadas a vereadores ou ao prefeito.', conceito: 'Iniciativa popular municipal', armadilha: 'Confundir iniciativa popular com plebiscito obrigatório.', estrategia: 'Marque o percentual mínimo de 5% do eleitorado municipal.',
+  }),
+  itemPcrj2021Investigador({
+    numero: 37, disciplinaId: 'constitucional', disciplinaNome: 'Direito Constitucional',
+    topicoId: 'pcrj2021-q37', topicoNome: 'Cargo em comissão e função de confiança', enunciado: 'O prefeito do Município Beta, sensível com a situação de Joana, pessoa extremamente competente e confiável, com elevado poder de liderança e que se encontrava desempregada, decidiu aproveitá-la em sua gestão. Para tanto, solicitou que sua assessoria lhe indicasse como isso poderia ser feito, sendo-lhe respondido, corretamente, que Joana poderia ser nomeada:',
+    alternativas: [
+      'para cargo de provimento efetivo, cargo em comissão ou função de confiança;',
+      'apenas para cargo em comissão ou função de confiança;',
+      'tão somente após a aprovação em concurso público;',
+      'apenas para uma função de confiança;',
+      'apenas para cargo em comissão.',
+    ],
+    gabarito: 'E', explicacao: 'Sem aprovação em concurso ou vínculo de cargo efetivo, Joana poderia ser nomeada apenas para cargo em comissão, que admite livre nomeação e exoneração. Função de confiança é destinada a servidor efetivo previamente investido.', erroComum: 'Confundir cargo em comissão com função de confiança.', conceito: 'Cargo em comissão e função de confiança', armadilha: 'Achar que confiança pessoal sempre permite nomeação sem vínculo/concurso.', estrategia: 'Verifique primeiro se a pessoa já é servidora efetiva; se não for, só cargo em comissão.',
+  }),
+  itemPcrj2021Investigador({
+    numero: 38, disciplinaId: 'constitucional', disciplinaNome: 'Direito Constitucional',
+    topicoId: 'pcrj2021-q38', topicoNome: 'Responsabilidade civil objetiva do Estado', enunciado: 'João, motorista do Município Alfa, durante o horário de expediente, utilizando o veículo da repartição e no pleno exercício de suas funções, atropelou uma pessoa, causando-lhe lesões. O procurador do Município, ao tomar conhecimento dos fatos, disse, corretamente, que:',
+    alternativas: [
+      'o Município Alfa, observados os demais requisitos, poderia responder pelo dano, ainda que não provada a culpa de João;',
+      'tanto o Município Alfa como João são responsáveis, desde que provada a culpa deste último;',
+      'apenas João poderia ser responsabilizado, ainda que não provada a sua culpa;',
+      'o Município Alfa responderia pelo dano, desde que provado o dolo de João;',
+      'apenas João poderia ser responsabilizado, desde que provada a sua culpa.',
+    ],
+    gabarito: 'A', explicacao: 'A responsabilidade da pessoa jurídica de direito público por atos de seus agentes é objetiva, na modalidade risco administrativo, não dependendo de prova de culpa do agente.', erroComum: 'Exigir culpa ou dolo do agente para responsabilizar a entidade pública.', conceito: 'Responsabilidade civil objetiva do Estado', armadilha: 'Confundir responsabilidade objetiva do ente com responsabilidade subjetiva regressiva do agente.', estrategia: 'Para a vítima, foque no ente público e na objetividade; para regresso, examine dolo ou culpa do agente.',
+  }),
+  itemPcrj2021Investigador({
+    numero: 39, disciplinaId: 'constitucional', disciplinaNome: 'Direito Constitucional',
+    topicoId: 'pcrj2021-q39', topicoNome: 'Competência da polícia federal', enunciado: 'João, estudioso do Direito Constitucional e da área de segurança pública, deparou-se com a existência de zonas de possível conflito na atuação da polícia federal e das polícias civis. Ao fim de suas reflexões, concluiu, corretamente, que, de acordo com a sistemática constitucional:',
+    alternativas: [
+      'ambas as polícias possuem competência concorrente na apuração de infrações penais, distinguindo-se apenas em relação ao ente federativo mantenedor;',
+      'as atribuições da polícia federal estão previstas, de maneira exaustiva, na ordem constitucional, não podendo ser ampliadas pela lei;',
+      'à polícia federal compete apurar as infrações penais praticadas em detrimento das sociedades de economia mista da União;',
+      'à polícia federal compete apurar as infrações penais praticadas em detrimento da ordem social;',
+      'à polícia federal compete apurar toda e qualquer infração penal com repercussão interestadual.',
+    ],
+    gabarito: 'D', explicacao: 'A polícia federal atua, entre outras hipóteses, na apuração de infrações penais contra a ordem política e social ou em detrimento de bens, serviços e interesses da União ou de suas entidades. A chave oficial é D pela formulação do caderno.', erroComum: 'Achar que toda repercussão interestadual automaticamente atrai competência da polícia federal.', conceito: 'Competência da polícia federal', armadilha: 'Confundir repercussão geográfica com interesse federal constitucionalmente relevante.', estrategia: 'Vincule a atuação da PF aos núcleos de interesse da União e hipóteses constitucionais.',
+  }),
+  itemPcrj2021Investigador({
+    numero: 40, disciplinaId: 'constitucional', disciplinaNome: 'Direito Constitucional',
+    topicoId: 'pcrj2021-q40', topicoNome: 'Seguridade social', enunciado: 'O governador do Estado Alfa recebeu a notícia de que, em razão da não realização da receita estimada para o exercício financeiro, não seria possível implementar diversos programas de trabalho da área de seguridade social, que abrange, à luz da ordem constitucional:',
+    alternativas: [
+      'segurança pública, segurança patrimonial e segurança privada apoiada;',
+      'a generalidade dos direitos sociais de natureza prestacional;',
+      'segurança pública, previdência e assistência social;',
+      'saúde, previdência e assistência social;',
+      'previdência e assistência social.',
+    ],
+    gabarito: 'D', explicacao: 'A seguridade social compreende um conjunto integrado de ações de iniciativa dos poderes públicos e da sociedade destinadas a assegurar direitos relativos à saúde, à previdência e à assistência social.', erroComum: 'Incluir segurança pública ou resumir a seguridade social a previdência e assistência.', conceito: 'Seguridade social', armadilha: 'Confundir seguridade social com segurança pública.', estrategia: 'Memorize o tripé saúde–previdência–assistência social.',
+  }),
+];
+
 export const QUESTOES_REAIS_FGV_PCRJ_2021_Q21_Q30: Questao[] = [
   itemPcrj2021Investigador({
     numero: 21, disciplinaId: 'portugues', disciplinaNome: 'Língua Portuguesa',
@@ -23178,6 +23302,7 @@ export const QUESTOES_REAIS_OFICIAIS: Questao[] = [
   ...QUESTOES_REAIS_FGV_PCRJ_2021_Q1_Q10,
   ...QUESTOES_REAIS_FGV_PCRJ_2021_Q11_Q20,
   ...QUESTOES_REAIS_FGV_PCRJ_2021_Q21_Q30,
+  ...QUESTOES_REAIS_FGV_PCRJ_2021_Q31_Q40,
   ...QUESTOES_REAIS_FGV_PCMA_2012_Q21_Q30,
   ...QUESTOES_REAIS_FGV_PCMA_2012_Q31_Q40,
   ...QUESTOES_REAIS_FGV_PCMA_DELEGADO_2012_Q1_Q10,
