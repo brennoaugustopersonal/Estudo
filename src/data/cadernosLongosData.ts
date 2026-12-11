@@ -56,6 +56,7 @@ import {
   QUESTOES_REAIS_FGV_PCMG_2024_DELEGADO_Q21_Q30,
   QUESTOES_REAIS_FGV_PCMG_2024_DELEGADO_Q31_Q40,
   QUESTOES_REAIS_FGV_PCMG_2024_DELEGADO_Q41_Q50,
+  QUESTOES_REAIS_FGV_PCMG_2024_DELEGADO_Q51_Q60,
   QUESTOES_REAIS_FGV_PCAM_2021_DELEGADO_Q21_Q30,
   QUESTOES_REAIS_FGV_PCAM_2021_DELEGADO_Q11_Q20,
   QUESTOES_REAIS_FGV_PCMA_2012_Q21_Q30,
@@ -5537,6 +5538,16 @@ const CADERNOS_COMPLETOS_RAW: CadernoCompletoRaw[] = [
     textosBase: [{ id: 'txt-real-fgvpcmg2024del-q41-q50', titulo: 'Recorte oficial q41–50', referencia: 'Caderno oficial FGV PCMG Delegado 2024/2025 — legislação extravagante e processo penal', categoria: 'LEGISLACAO_ESPECIAL', paragrafos: ['As questões 41 a 50 tratam de peculato culposo, Lei de Drogas, Lei Maria da Penha, crimes de trânsito, crimes ambientais, inquérito policial, prisão temporária, fiança, restituição e prisão domiciliar humanitária.'] }],
     blocos: [{ id: 'bloco-real-fgvpcmg2024del-q41-q50', nome: 'Questões 41–50 — Penal extravagante e Processual Penal', descricao: 'Peculato, drogas, Maria da Penha, trânsito, ambiente, inquérito, prisões, fiança e restituição.', notaMinimaBloco: 5, questoesIds: Array.from({ length: 10 }, (_, i) => `real-fgvpcmg2024del-q${i + 41}`) }],
     questoes: QUESTOES_REAIS_FGV_PCMG_2024_DELEGADO_Q41_Q50.map((q) => ({ ...q, textoBaseId: 'txt-real-fgvpcmg2024del-q41-q50', blocoId: 'bloco-real-fgvpcmg2024del-q41-q50' })),
+  },
+
+  {
+    id: 'caderno-real-fgv-pcmg2024del-q51-q60', concursoId: 'pcma-investigador',
+    titulo: 'Simulado Real FGV PCMG Delegado 2024/2025 — questões oficiais 51 a 60',
+    subtitulo: 'Recorte oficial verificado da prova FGV PCMG Delegado de Polícia Substituto Tipo 1 Branca: processo penal, execução e legislação processual extravagante.',
+    banca: 'FGV', anoReferencia: 2025, formato: 'MULTIPLA_ESCOLHA', duracaoMinutos: 30, fatorPenalidade: 0, notaCortePercentual: 50,
+    textosBase: [{ id: 'txt-real-fgvpcmg2024del-q51-q60', titulo: 'Recorte oficial q51–60', referencia: 'Caderno oficial FGV PCMG Delegado 2024/2025 — processo penal e legislação processual extravagante', categoria: 'LEGISLACAO_ESPECIAL', paragrafos: ['As questões 51 a 60 tratam de foro, recurso contra relaxamento de flagrante, TCO, acareação, ANPP, ação controlada, progressão de regime, Lei Maria da Penha, destinação ambiental e apreensão de bens na Lei de Drogas.'] }],
+    blocos: [{ id: 'bloco-real-fgvpcmg2024del-q51-q60', nome: 'Questões 51–60 — Processual Penal e legislação extravagante', descricao: 'Foro, recursos, inquérito, medidas cautelares, ANPP, ação controlada e execução.', notaMinimaBloco: 5, questoesIds: Array.from({ length: 10 }, (_, i) => `real-fgvpcmg2024del-q${i + 51}`) }],
+    questoes: QUESTOES_REAIS_FGV_PCMG_2024_DELEGADO_Q51_Q60.map((q) => ({ ...q, textoBaseId: 'txt-real-fgvpcmg2024del-q51-q60', blocoId: 'bloco-real-fgvpcmg2024del-q51-q60' })),
   },
 ];
 
