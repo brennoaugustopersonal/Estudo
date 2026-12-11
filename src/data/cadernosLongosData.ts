@@ -39,6 +39,7 @@ import {
   QUESTOES_REAIS_FGV_PCRN_2020_DELEGADO_Q31_Q40,
   QUESTOES_REAIS_FGV_PCRN_2020_DELEGADO_Q41_Q50,
   QUESTOES_REAIS_FGV_PCRN_2020_DELEGADO_Q51_Q60,
+  QUESTOES_REAIS_FGV_PCRN_2020_DELEGADO_Q61_Q70,
   QUESTOES_REAIS_FGV_PCMA_2012_Q21_Q30,
   QUESTOES_REAIS_FGV_PCMA_2012_Q31_Q40,
   QUESTOES_REAIS_FGV_PCMA_DELEGADO_2012_Q1_Q10,
@@ -5328,6 +5329,16 @@ const CADERNOS_COMPLETOS_RAW: CadernoCompletoRaw[] = [
     textosBase: [{ id: 'txt-real-fgvpcrn2020del-q51-q60', titulo: 'Recorte oficial q51–60', referencia: 'Caderno oficial FGV PCRN Delegado 2021 — Legislação Extravagante', categoria: 'LEGISLACAO_ESPECIAL', paragrafos: ['As questões 51 a 60 abordam trânsito, execução penal, ordem tributária, licitações, organização criminosa, Juizados, prisão temporária e legislação de drogas.'] }],
     blocos: [{ id: 'bloco-real-fgvpcrn2020del-q51-q60', nome: 'Questões 51–60 — Legislação penal e processual extravagante', descricao: 'Leis especiais de trânsito, drogas, organização criminosa, licitações, execução e prisão temporária.', notaMinimaBloco: 5, questoesIds: Array.from({ length: 10 }, (_, i) => `real-fgvpcrn2020del-q${i + 51}`) }],
     questoes: QUESTOES_REAIS_FGV_PCRN_2020_DELEGADO_Q51_Q60.map((q) => ({ ...q, textoBaseId: 'txt-real-fgvpcrn2020del-q51-q60', blocoId: 'bloco-real-fgvpcrn2020del-q51-q60' })),
+  },
+
+  {
+    id: 'caderno-real-fgv-pcrn2020del-q61-q70', concursoId: 'pcma-investigador',
+    titulo: 'Simulado Real FGV PCRN Delegado 2021 — questões oficiais 61 a 70',
+    subtitulo: 'Recorte oficial verificado da prova FGV PCRN Delegado de Polícia Civil Substituto 2021 Tipo 1 Branca: Direito Administrativo.',
+    banca: 'FGV', anoReferencia: 2021, formato: 'MULTIPLA_ESCOLHA', duracaoMinutos: 30, fatorPenalidade: 0, notaCortePercentual: 50,
+    textosBase: [{ id: 'txt-real-fgvpcrn2020del-q61-q70', titulo: 'Recorte oficial q61–70', referencia: 'Caderno oficial FGV PCRN Delegado 2021 — Direito Administrativo', categoria: 'LEGISLACAO_ESPECIAL', paragrafos: ['As questões 61 a 70 abordam delegação de competência, nepotismo, concurso público, improbidade, intervenção na propriedade, leniência, responsabilidade estatal, controle externo, pessoa com deficiência e PAD.'] }],
+    blocos: [{ id: 'bloco-real-fgvpcrn2020del-q61-q70', nome: 'Questões 61–70 — Direito Administrativo', descricao: 'Administração pública, improbidade, responsabilidade estatal, controle externo e processo administrativo.', notaMinimaBloco: 5, questoesIds: Array.from({ length: 10 }, (_, i) => `real-fgvpcrn2020del-q${i + 61}`) }],
+    questoes: QUESTOES_REAIS_FGV_PCRN_2020_DELEGADO_Q61_Q70.map((q) => ({ ...q, textoBaseId: 'txt-real-fgvpcrn2020del-q61-q70', blocoId: 'bloco-real-fgvpcrn2020del-q61-q70' })),
   },
 ];
 
