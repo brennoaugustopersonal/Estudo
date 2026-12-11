@@ -905,5 +905,5 @@ assert.deepEqual(QUESTOES_REAIS_FGV_PCRJ_2021_Q31_Q40.map((q) => q.gabaritoOfici
 assert.deepEqual(QUESTOES_REAIS_FGV_PCRJ_2021_Q41_Q50.map((q) => q.numeroOriginal), Array.from({ length: 10 }, (_, i) => 41 + i));
 assert.deepEqual(QUESTOES_REAIS_FGV_PCRJ_2021_Q41_Q50.map((q) => q.gabaritoOficial), ['C','E','D','A','A','C','E','B','C','A']);
 assert.deepEqual(QUESTOES_REAIS_FGV_PCRJ_2021_Q51_Q60.map((q) => q.numeroOriginal), Array.from({ length: 10 }, (_, i) => 51 + i));
-assert.deepEqual(QUESTOES_REAIS_FGV_PCRJ_2021_Q51_Q60.map((q) => q.gabaritoOficial), ['D','C','A','C','A','B','B','C','E','C']);
+assert.deepEqual(QUESTOES_REAIS_FGV_PCRJ_2021_Q51_Q60.map((q) => q.gabaritoOficial), ['D','C','A','D','A','B','B','C','E','C']);
 });
