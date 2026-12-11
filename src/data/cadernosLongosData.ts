@@ -27,6 +27,7 @@ import {
   QUESTOES_REAIS_FGV_PCRJ_2021_INSPETOR_Q11_Q20,
   QUESTOES_REAIS_FGV_PCRJ_2021_INSPETOR_Q21_Q30,
   QUESTOES_REAIS_FGV_PCRJ_2021_INSPETOR_Q31_Q40,
+  QUESTOES_REAIS_FGV_PCRJ_2021_INSPETOR_Q41_Q50,
   QUESTOES_REAIS_FGV_PCMA_2012_Q21_Q30,
   QUESTOES_REAIS_FGV_PCMA_2012_Q31_Q40,
   QUESTOES_REAIS_FGV_PCMA_DELEGADO_2012_Q1_Q10,
@@ -5196,6 +5197,16 @@ const CADERNOS_COMPLETOS_RAW: CadernoCompletoRaw[] = [
     textosBase: [{ id: 'txt-real-fgvpcrj2021insp-const-q31-q40', titulo: 'Recorte oficial q31–40', referencia: 'Caderno oficial FGV PCRJ Inspetor 2021 — Direito Constitucional', categoria: 'LEGISLACAO_ESPECIAL', paragrafos: ['As questões 31 a 40 cobram direito adquirido, eficácia normativa, inelegibilidade, prerrogativas parlamentares, teto remuneratório, súmula vinculante, estado de defesa, justiça desportiva, imprensa e proteção ambiental.'] }],
     blocos: [{ id: 'bloco-real-fgvpcrj2021insp-const-q31-q40', nome: 'Questões 31–40 — Direito Constitucional', descricao: 'Direitos fundamentais, organização política e controle normativo.', notaMinimaBloco: 5, questoesIds: Array.from({ length: 10 }, (_, i) => `real-fgvpcrj2021insp-q${i + 31}`) }],
     questoes: QUESTOES_REAIS_FGV_PCRJ_2021_INSPETOR_Q31_Q40.map((q) => ({ ...q, textoBaseId: 'txt-real-fgvpcrj2021insp-const-q31-q40', blocoId: 'bloco-real-fgvpcrj2021insp-const-q31-q40' })),
+  },
+
+  {
+    id: 'caderno-real-fgv-pcrj2021insp-q41-q50', concursoId: 'pcma-investigador',
+    titulo: 'Simulado Real FGV PCRJ Inspetor 2021 — questões oficiais 41 a 50',
+    subtitulo: 'Recorte oficial verificado da prova FGV PCRJ Inspetor de Polícia 2021/2022 Tipo 1 Branca: final de Constitucional e início de Administrativo.',
+    banca: 'FGV', anoReferencia: 2021, formato: 'MULTIPLA_ESCOLHA', duracaoMinutos: 30, fatorPenalidade: 0, notaCortePercentual: 50,
+    textosBase: [{ id: 'txt-real-fgvpcrj2021insp-q41-q50', titulo: 'Recorte oficial q41–50', referencia: 'Caderno oficial FGV PCRJ Inspetor 2021 — Constitucional e Administrativo', categoria: 'LEGISLACAO_ESPECIAL', paragrafos: ['As questões 41 a 45 encerram Direito Constitucional; as questões 46 a 50 iniciam Direito Administrativo com poder de polícia, autoexecutoriedade, desconcentração, abuso de poder e controle judicial.'] }],
+    blocos: [{ id: 'bloco-real-fgvpcrj2021insp-q41-q50', nome: 'Questões 41–50 — Constitucional e Administrativo', descricao: 'Direitos sociais, associação, poder de polícia, organização administrativa e abuso de poder.', notaMinimaBloco: 5, questoesIds: Array.from({ length: 10 }, (_, i) => `real-fgvpcrj2021insp-q${i + 41}`) }],
+    questoes: QUESTOES_REAIS_FGV_PCRJ_2021_INSPETOR_Q41_Q50.map((q) => ({ ...q, textoBaseId: 'txt-real-fgvpcrj2021insp-q41-q50', blocoId: 'bloco-real-fgvpcrj2021insp-q41-q50' })),
   },
 ];
 
