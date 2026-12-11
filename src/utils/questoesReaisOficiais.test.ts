@@ -97,6 +97,7 @@ import {
   QUESTOES_REAIS_FGV_PCMA_DELEGADO_2012_Q36_Q40,
   QUESTOES_REAIS_FGV_PCMA_DELEGADO_2012_Q41_Q45,
   QUESTOES_REAIS_FGV_PCMA_DELEGADO_2012_Q46_Q50,
+  QUESTOES_REAIS_FGV_PCMA_DELEGADO_2012_Q51_Q55,
   QUESTOES_REAIS_ASTRA_2013_Q1_Q10,
   QUESTOES_REAIS_ASTRA_2013_Q12_Q20,
   QUESTOES_REAIS_ASTRA_2013_Q21_Q30,
@@ -144,7 +145,7 @@ import {
 import { CADERNOS_COMPLETOS_DATA } from '../data/cadernosLongosData';
 
 test('questões reais oficiais possuem procedência, gabarito e comentário por alternativa', () => {
-  assert.equal(QUESTOES_REAIS_OFICIAIS.length, 1385);
+  assert.equal(QUESTOES_REAIS_OFICIAIS.length, 1390);
   assert.ok(QUESTOES_REAIS_OFICIAIS.every((q) => q.tipo === 'REAL'));
   assert.ok(QUESTOES_REAIS_OFICIAIS.every((q) => q.fonteOficialUrl.startsWith('https://')));
   assert.ok(QUESTOES_REAIS_OFICIAIS.every((q) => q.explicacao.length > 40));
@@ -153,7 +154,7 @@ test('questões reais oficiais possuem procedência, gabarito e comentário por 
   assert.ok(QUESTOES_REAIS_OFICIAIS.every((q) => idsBanco.has(q.id)), 'todas as questões reais devem entrar no banco geral');
   assert.equal(
     QUESTOES_DATA.filter((q) => q.tipo === 'REAL').length,
-    1385,
+    1390,
     'somente questões com caderno e gabarito oficial verificados podem permanecer como REAL'
   );
 
@@ -858,4 +859,6 @@ assert.deepEqual(QUESTOES_REAIS_FGV_PCMA_DELEGADO_2012_Q41_Q45.map((q) => q.nume
 assert.deepEqual(QUESTOES_REAIS_FGV_PCMA_DELEGADO_2012_Q41_Q45.map((q) => q.gabaritoOficial), ['C','B','A','C','A']);
 assert.deepEqual(QUESTOES_REAIS_FGV_PCMA_DELEGADO_2012_Q46_Q50.map((q) => q.numeroOriginal), Array.from({ length: 5 }, (_, i) => 46 + i));
 assert.deepEqual(QUESTOES_REAIS_FGV_PCMA_DELEGADO_2012_Q46_Q50.map((q) => q.gabaritoOficial), ['E','D','E','C','B']);
+assert.deepEqual(QUESTOES_REAIS_FGV_PCMA_DELEGADO_2012_Q51_Q55.map((q) => q.numeroOriginal), Array.from({ length: 5 }, (_, i) => 51 + i));
+assert.deepEqual(QUESTOES_REAIS_FGV_PCMA_DELEGADO_2012_Q51_Q55.map((q) => q.gabaritoOficial), ['E','E','A','B','A']);
 });

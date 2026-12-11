@@ -1109,6 +1109,70 @@ function itemFgv2012Delegado(args: Omit<ItemMcOficialInput, 'id' | 'concursoAlvo
 
 
 
+
+export const QUESTOES_REAIS_FGV_PCMA_DELEGADO_2012_Q51_Q55: Questao[] = [
+  itemFgv2012Delegado({
+    numero: 51, disciplinaId: 'direito-digital-civil-agrario-ambiental', disciplinaNome: 'Direito Civil e Empresarial',
+    topicoId: 'fgv2012delegado-q51', topicoNome: 'Requisitos e autorização para casamento', enunciado: 'A respeito do instituto do casamento, analise as afirmativas a seguir. I. Os pais, tutores ou curadores podem revogar a autorização até à data da celebração do casamento. II. Quando injusta, a denegação do consentimento pode ser suprida pelo juiz. III. Será permitido, excepcionalmente, o casamento de quem ainda não alcançou a idade núbil para evitar imposição ou cumprimento de pena criminal ou em caso de gravidez. Assinale:',
+    alternativas: [
+      'se somente a afirmativa I estiver correta.',
+      'se somente a afirmativa II estiver correta.',
+      'se somente a afirmativa III estiver correta.',
+      'se somente as afirmativas I e III estiverem corretas.',
+      'se todas as afirmativas estiverem corretas.',
+    ],
+    gabarito: 'E', explicacao: 'As três afirmativas estão corretas: a autorização é revogável até a celebração; a recusa injusta pode ser suprida judicialmente; e a lei admite exceções à idade núbil em caso de gravidez ou para evitar imposição/cumprimento de pena criminal.', erroComum: 'Desconhecer as exceções legais ao requisito da idade núbil ou imaginar irrevogabilidade da autorização.', conceito: 'Requisitos e autorização para casamento', armadilha: 'Confundir suprimento judicial de consentimento com dispensa irrestrita de autorização.', estrategia: 'Leia as três afirmativas isoladamente e compare cada uma com a hipótese legal correspondente.',
+  }),
+  itemFgv2012Delegado({
+    numero: 52, disciplinaId: 'direito-digital-civil-agrario-ambiental', disciplinaNome: 'Direito Civil e Empresarial',
+    topicoId: 'fgv2012delegado-q52', topicoNome: 'Pessoas jurídicas e atos dos administradores', enunciado: 'Sobre pessoas jurídicas, é correto afirmar que',
+    alternativas: [
+      'os partidos políticos e as empresas individuais de responsabilidade limitada não são pessoas jurídicas de direito privado.',
+      'é vedado ao Poder Público negar reconhecimento ou registro dos atos constitutivos das organizações religiosas, sendo permitido, porém, determinar as formas de organização, estruturação interna e funcionamento.',
+      'a qualidade de associado é intransmissível, não podendo o estatuto dispor de forma contrária.',
+      'após a constituição de uma fundação por negócio jurídico entre vivos, o instituidor tem a faculdade de não transferir-lhe a propriedade, ou outro direito real, sobre os bens dotados.',
+      'os atos dos administradores, exercidos nos limites dos poderes determinados nos atos constitutivos, obrigam a pessoa jurídica.',
+    ],
+    gabarito: 'E', explicacao: 'Os administradores representam e vinculam a pessoa jurídica quando atuam dentro dos poderes conferidos pelos atos constitutivos. As demais alternativas invertem regras sobre natureza jurídica, liberdade religiosa, transmissibilidade associativa e dotação da fundação.', erroComum: 'Tratar a pessoa jurídica como alheia aos atos dos próprios administradores regulares.', conceito: 'Pessoas jurídicas e atos dos administradores', armadilha: 'Confundir excesso de poder com ato praticado dentro dos limites constitutivos.', estrategia: 'Pergunte se o administrador agiu dentro ou fora dos poderes estatutários antes de atribuir efeito à pessoa jurídica.',
+  }),
+  itemFgv2012Delegado({
+    numero: 53, disciplinaId: 'direito-digital-civil-agrario-ambiental', disciplinaNome: 'Direito Civil e Empresarial',
+    topicoId: 'fgv2012delegado-q53', topicoNome: 'Responsabilidade civil dos hoteleiros', enunciado: 'Cláudio se hospedou num hotel em Maranguape e deixou seus pertences pessoais no quarto. Ao retornar de um passeio pela cidade, foi surpreendido com vários itens de sua bagagem danificados por uma placa de gesso que havia se descolado do teto e caído. Ao se dirigir à Direção do estabelecimento, soube que não seria ressarcido pelo hotel, pois o gerente desconfiava de um antigo funcionário a quem iria atribuir a autoria e, portanto, responsabilidade pelo ilícito. Considerando o fato narrado, assinale a afirmativa correta.',
+    alternativas: [
+      'Os donos de hotéis são responsáveis, independentemente de culpa, pelos bens de seus hóspedes, devendo, portanto, Cláudio ser ressarcido pelo hotel.',
+      'Somente comete ato ilícito aquele que, por ação ou omissão voluntária, negligência ou imprudência, violar direito e causar dano a outrem, e, portanto, o hotel não tem obrigação de indenizar Cláudio.',
+      'Como o hotel suspeita que o antigo funcionário seja o responsável pelo ilícito, haverá necessidade de aguardar que o fato seja apurado no juízo criminal, para após analisar o fato no juízo civil.',
+      'O hotel não deve indenizar Cláudio, pois houve culpa exclusiva da vítima, já que ele deveria ter deixado, aos cuidados do gerente, seus pertences pessoais para que houvesse essa garantia.',
+      'O hotel deve indenizar Cláudio, pois cometeu ato ilícito.',
+    ],
+    gabarito: 'A', explicacao: 'Os donos de hotéis respondem objetivamente pelos bens dos hóspedes, independentemente de culpa, conforme a regra civil aplicável; a suspeita contra terceiro não afasta o dever de ressarcimento.', erroComum: 'Exigir prova de culpa ou ato ilícito do próprio hoteleiro para obrigar a indenização.', conceito: 'Responsabilidade civil dos hoteleiros', armadilha: 'Transformar eventual autoria de terceiro em excludente automática da responsabilidade objetiva.', estrategia: 'Identifique primeiro a hipótese legal de responsabilidade objetiva; depois avalie excludentes específicas.',
+  }),
+  itemFgv2012Delegado({
+    numero: 54, disciplinaId: 'direito-digital-civil-agrario-ambiental', disciplinaNome: 'Direito Civil e Empresarial',
+    topicoId: 'fgv2012delegado-q54', topicoNome: 'Poder familiar e vulnerabilidade socioeconômica', enunciado: 'Juliana deu à luz uma menina na Maternidade São Judas Tadeu. Juliana e o pai da criança, por não terem condições financeiras para a criar a filha e por serem viciados em tóxicos, a abandonaram na porta da casa dos avós maternos, não a procurando mais e jamais exercendo o poder familiar. Considerando o fato narrado, assinale a afirmativa correta.',
+    alternativas: [
+      'Os casos de perda e de suspensão do poder familiar serão decretados judicialmente, em procedimento contraditório, apenas nos casos de descumprimento dos deveres e obrigações de sustento, guarda e educação dos filhos menores.',
+      'A falta ou a carência de recursos materiais não constitui motivo suficiente para a perda ou a suspensão do poder familiar.',
+      'As medidas de proteção à criança e ao adolescente somente serão aplicáveis quando os seus direitos forem ameaçados ou violados por falta, omissão ou abuso dos pais.',
+      'A criança ou o adolescente tem direito a ser criado e educado no seio de sua família, assegurada a convivência familiar e comunitária, mesmo em ambiente com a presença de pessoas dependentes de substâncias entorpecentes.',
+      'A criança ou o adolescente tem direito a ser criado e educado no seio de sua família e, excepcionalmente, em família extensa.',
+    ],
+    gabarito: 'B', explicacao: 'A pobreza, por si só, não justifica perda ou suspensão do poder familiar; a intervenção deve proteger a criança sem punir a família pela falta de recursos materiais. Por isso a chave oficial é B.', erroComum: 'Confundir vulnerabilidade socioeconômica com abandono afetivo/material imputável aos pais.', conceito: 'Poder familiar e vulnerabilidade socioeconômica', armadilha: 'Usar a falta de recursos como fundamento autônomo para retirada do poder familiar.', estrategia: 'Separe pobreza de descumprimento doloso/omissivo dos deveres parentais.',
+  }),
+  itemFgv2012Delegado({
+    numero: 55, disciplinaId: 'direito-digital-civil-agrario-ambiental', disciplinaNome: 'Direito Civil e Empresarial',
+    topicoId: 'fgv2012delegado-q55', topicoNome: 'Validade e nulidade dos negócios jurídicos', enunciado: 'A respeito do plano de validade dos negócios jurídicos, assinale a afirmativa correta.',
+    alternativas: [
+      'A nulidade de um negócio jurídico decorrente de fraude de lei imperativa pode ser alegada pelo Ministério Público quando lhe couber intervir.',
+      'As hipóteses de anulabilidade devem ser pronunciadas pelo juiz, quando conhecer do negócio jurídico ou dos seus efeitos e as encontrar provadas, sendo-lhe permitido supri-las.',
+      'O negócio jurídico nulo convalence pelo decurso do tempo por razões de segurança jurídica.',
+      'O erro, o dolo e a coação são as únicas hipóteses de anulabilidade do negócio jurídico previstas pelo Código Civil.',
+      'É anulável um negócio jurídico que não revestir a forma prescrita em lei.',
+    ],
+    gabarito: 'A', explicacao: 'A nulidade, em especial decorrente de fraude à lei imperativa, interessa à ordem jurídica e pode ser alegada pelo Ministério Público quando couber sua intervenção. A forma prescrita ausente gera nulidade, não mera anulabilidade.', erroComum: 'Tratar nulidade absoluta e anulabilidade como regime único.', conceito: 'Validade e nulidade dos negócios jurídicos', armadilha: 'Confundir sanção de nulidade por vício de forma ou fraude a lei com hipóteses de anulabilidade.', estrategia: 'Classifique o vício antes de escolher consequência: nulidade, anulabilidade, convalescimento ou confirmação.',
+  }),
+];
+
 export const QUESTOES_REAIS_FGV_PCMA_DELEGADO_2012_Q46_Q50: Questao[] = [
   itemFgv2012Delegado({
     numero: 46, disciplinaId: 'administrativo', disciplinaNome: 'Direito Administrativo',
@@ -22214,6 +22278,7 @@ export const QUESTOES_REAIS_OFICIAIS: Questao[] = [
   ...QUESTOES_REAIS_FGV_PCMA_DELEGADO_2012_Q36_Q40,
   ...QUESTOES_REAIS_FGV_PCMA_DELEGADO_2012_Q41_Q45,
   ...QUESTOES_REAIS_FGV_PCMA_DELEGADO_2012_Q46_Q50,
+  ...QUESTOES_REAIS_FGV_PCMA_DELEGADO_2012_Q51_Q55,
   ...QUESTOES_REAIS_FGV_PCMA_2012,
   ...QUESTOES_REAIS_FGV_PCMA_2012_CONST_ADM,
   ...QUESTOES_REAIS_FGV_PCMA_2012_FINAL,
