@@ -13,6 +13,7 @@ import {
   QUESTOES_REAIS_FGV_PCMA_2012,
   QUESTOES_REAIS_FGV_PCMA_2012_Q1_Q10,
   QUESTOES_REAIS_FGV_PCMA_2012_Q11_Q20,
+  QUESTOES_REAIS_FGV_PCRJ_2021_Q1_Q10,
   QUESTOES_REAIS_FGV_PCMA_2012_Q21_Q30,
   QUESTOES_REAIS_FGV_PCMA_2012_Q31_Q40,
   QUESTOES_REAIS_FGV_PCMA_DELEGADO_2012_Q1_Q10,
@@ -1864,6 +1865,20 @@ const CADERNOS_COMPLETOS_RAW: CadernoCompletoRaw[] = [
   // =========================================================
   // RECORTES OFICIAIS REAIS VERIFICADOS — PROVAS PÚBLICAS CEBRASPE
   // =========================================================
+  {
+    id: 'caderno-real-fgv-pcrj2021-q1-q10', concursoId: 'pcma-investigador',
+    titulo: 'Simulado Real FGV PCRJ Investigador 2021 — questões oficiais 1 a 10',
+    subtitulo: 'Recorte oficial verificado da prova FGV PCRJ Investigador Policial 2021/2022 Tipo 1 Branca: dez questões completas iniciais de Língua Portuguesa.',
+    banca: 'FGV', anoReferencia: 2021, formato: 'MULTIPLA_ESCOLHA', duracaoMinutos: 30, fatorPenalidade: 0, notaCortePercentual: 50,
+    textosBase: [
+      { id: 'txt-real-fgvpcrj2021-t1', titulo: 'Texto 1 — Investigação', referencia: 'Caderno oficial FGV PCRJ Investigador 2021 · Texto 1', categoria: 'PORTUGUES', paragrafos: ['Investigação é o ato ou efeito de investigar, busca, pesquisa. Ou seja, investigação criminal pode ser definida como a atividade preliminar de produzir e colher elementos de convicção acerca da materialidade, de autoria ou participação referente a um fato tido como criminoso (Jus.com.br).'] },
+      { id: 'txt-real-fgvpcrj2021-t2', titulo: 'Texto 2 — Local do crime', referencia: 'Caderno oficial FGV PCRJ Investigador 2021 · Texto 2', categoria: 'PORTUGUES', paragrafos: ['Os policiais militares são os primeiros a chegar ao local do crime, para isolar a área e preservar as provas. Delegado e investigadores da Delegacia de Homicídios (DH) vão até o local, onde conversam com testemunhas e familiares das vítimas. Os peritos criminais também comparecem para analisar provas e colher informações. O corpo é recolhido pelo Instituto Médico Legal (IML) (Gazeta do Povo, 30/11/2021).'] },
+      { id: 'txt-real-fgvpcrj2021-t3', titulo: 'Texto 3 — Investigação complexa da PCDF', referencia: 'Caderno oficial FGV PCRJ Investigador 2021 · Texto 3', categoria: 'PORTUGUES', paragrafos: ['Uma investigação complexa da Polícia Civil do Distrito Federal (PCDF) que durou 16 meses resultou na prisão do homem apontado como o maior traficante de cocaína da capital, Wesley do Espírito Santo, vulgo Macarrão, de 42 anos. Além disso, rendeu também a desarticulação de uma quadrilha especializada em abastecer o DF com uma das drogas mais caras, a escama de peixe, variedade mais valiosa e refinada, em 2013. O Correio revelou, com exclusividade, como funcionava o esquema criminoso comandado pelo traficante, condenado à pena mais alta da história de Brasília e executado enquanto trabalhava, em Taguatinga. Na reportagem deste domingo (31/10), a atuação de cada um dos envolvidos é detalhada (Adaptado. Correio Braziliense, 2/12/2021).'] },
+      { id: 'txt-real-fgvpcrj2021-aviso', titulo: 'Proveniência do recorte', referencia: 'Gabarito oficial definitivo FGV PCRJ 2021 Tipo 1', categoria: 'LEGISLACAO_ESPECIAL', paragrafos: ['Questões incluídas: 1 a 10, completas.', 'Gabarito definitivo oficial FGV verificado para Tipo 1 Branca.', 'A q10 preserva a leitura contextual oficial de sinonímia entre anônimos e desimportantes.'] },
+    ],
+    blocos: [{ id: 'bloco-real-fgvpcrj2021-port-q1-q10', nome: 'Questões 1–10 — Língua Portuguesa', descricao: 'Tipologia, regência, paralelismo, coesão e léxico.', notaMinimaBloco: 5, questoesIds: QUESTOES_REAIS_FGV_PCRJ_2021_Q1_Q10.map((q) => q.id) }],
+    questoes: QUESTOES_REAIS_FGV_PCRJ_2021_Q1_Q10.map((q) => ({ ...q, textoBaseId: q.numeroOriginal && q.numeroOriginal <= 5 ? 'txt-real-fgvpcrj2021-t1' : q.numeroOriginal && q.numeroOriginal <= 8 ? 'txt-real-fgvpcrj2021-t2' : 'txt-real-fgvpcrj2021-t3', blocoId: 'bloco-real-fgvpcrj2021-port-q1-q10' })),
+  },
   {
     id: 'caderno-real-pcma2018-q11-q20',
     concursoId: 'pcma-investigador',

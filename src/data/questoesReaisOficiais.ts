@@ -25,6 +25,10 @@ const FONTES = {
     url: 'https://conhecimento.fgv.br/sites/default/files/concursos/policia_militar_soldado_combatente_caderno_01.pdf',
     nome: 'Caderno oficial FGV — SEGEP/MA 2012, Soldado Combatente da Polícia Militar, prova objetiva Tipo 1 Branca; gabarito definitivo oficial publicado pela banca',
   },
+  fgvPcrj2021Investigador: {
+    url: 'https://conhecimento.fgv.br/sites/default/files/concursos/investigador_policial_de_3a_classeinvest_tipo_1_revisada.pdf',
+    nome: 'Caderno oficial FGV — PCRJ 2021, Investigador Policial de 3ª Classe, prova Tipo 1 Branca; gabarito definitivo oficial publicado pela banca',
+  },
   fgv2012delegado: {
     url: 'https://conhecimento.fgv.br/sites/default/files/concursos/delegado_caderno_01.pdf',
     nome: 'Caderno oficial FGV – SEGEP/MA 2012, Delegado de Polícia Civil, prova objetiva Tipo 1 Branca; gabarito oficial definitivo publicado pela banca',
@@ -1087,6 +1091,20 @@ function itemFgv2012(args: Omit<ItemMcOficialInput, 'id' | 'concursoAlvo' | 'ban
   });
 }
 
+
+
+function itemPcrj2021Investigador(args: Omit<ItemMcOficialInput, 'id' | 'concursoAlvo' | 'banca' | 'concursoOrigem' | 'cargoOrigem' | 'ano' | 'fonte'>): Questao {
+  return itemMcOficial({
+    ...args,
+    id: `real-fgvpcrj2021-q${args.numero}`,
+    concursoAlvo: ['pcma-investigador'],
+    banca: 'FGV',
+    concursoOrigem: 'Polícia Civil do Estado do Rio de Janeiro (PCRJ)',
+    cargoOrigem: 'Investigador Policial de 3ª Classe — Prova Tipo 1 Branca',
+    ano: 2021,
+    fonte: 'fgvPcrj2021Investigador',
+  });
+}
 
 function itemFgv2012Delegado(args: Omit<ItemMcOficialInput, 'id' | 'concursoAlvo' | 'banca' | 'concursoOrigem' | 'cargoOrigem' | 'ano' | 'fonte'>): Questao {
   return itemMcOficial({
@@ -4071,6 +4089,130 @@ export const QUESTOES_REAIS_FGV_PCMA_2012_Q21_Q30: Questao[] = [
     conceito: 'Geometria analítica e lugares geométricos',
     armadilha: 'Confundir mediatriz com ponto médio ou com a própria trajetória do navio.',
     estrategia: 'Escreva a equação de equidistância e resolva o sistema com a equação da trajetória.',
+  }),
+];
+
+
+export const QUESTOES_REAIS_FGV_PCRJ_2021_Q1_Q10: Questao[] = [
+  itemPcrj2021Investigador({
+    numero: 1, disciplinaId: 'portugues', disciplinaNome: 'Língua Portuguesa',
+    topicoId: 'pcrj2021-q1', topicoNome: 'Tipologia textual', textoBase: 'Investigação é o ato ou efeito de investigar, busca, pesquisa. Ou seja, investigação criminal pode ser definida como a atividade preliminar de produzir e colher elementos de convicção acerca da materialidade, de autoria ou participação referente a um fato tido como criminoso (Jus.com.br).', enunciado: 'O texto 1 pode ser classificado como:',
+    alternativas: [
+      'argumentativo, já que defende uma ideia;',
+      'expositivo, já que mostra como se faz uma investigação;',
+      'narrativo, pois relata as etapas de um processo investigativo;',
+      'descritivo, já que define o termo “investigação”;',
+      'expositivo-argumentativo, visto que expõe fatos.',
+    ],
+    gabarito: 'D', explicacao: 'O texto é predominantemente descritivo porque delimita o conceito de investigação e suas características, sem narrar eventos nem defender uma tese.', erroComum: 'Classificar como expositivo apenas por conter informação conceitual.', conceito: 'Tipologia textual', armadilha: 'Confundir exposição conceitual com descrição definicional.', estrategia: 'Observe se o texto conta fatos, defende tese ou delimita características de um termo.',
+  }),
+  itemPcrj2021Investigador({
+    numero: 2, disciplinaId: 'portugues', disciplinaNome: 'Língua Portuguesa',
+    topicoId: 'pcrj2021-q2', topicoNome: 'Regência e valor gramatical da preposição', textoBase: 'Investigação é o ato ou efeito de investigar, busca, pesquisa. Ou seja, investigação criminal pode ser definida como a atividade preliminar de produzir e colher elementos de convicção acerca da materialidade, de autoria ou participação referente a um fato tido como criminoso (Jus.com.br).', enunciado: '“Investigação é o ato ou efeito de investigar, busca, pesquisa. Ou seja, investigação criminal pode ser definida como a atividade preliminar de produzir e colher elementos de convicção...”. Nesse segmento do texto 1, há três ocorrências da preposição DE, sem que nenhuma delas seja solicitada por um termo anterior. A frase abaixo em que a preposição DE tem valor gramatical, ou seja, é uma exigência de um termo anterior, é:',
+    alternativas: [
+      'Não pedi a empresário nenhum que chegasse com malas DE dólares em minha casa;',
+      'Ninguém quer ser mulher DE malandro. O Brasil não precisa sofrer gol para depois marcar;',
+      'Tenho certeza DE que, no Brasil, mais jovens fumaram maconha do que gente comeu carne;',
+      'Os gerentes do banco, como diz o ditado, estão mais perdidos que cachorro em dia DE mudança;',
+      'Beijar a boca DE uma mulher bonita é fácil.',
+    ],
+    gabarito: 'C', explicacao: 'Em “certeza de que”, a preposição é exigida pela regência do nome certeza; nas demais, de integra expressões ou complementos sem a mesma exigência regencial destacada.', erroComum: 'Buscar qualquer ocorrência de “de” sem verificar qual termo a exige.', conceito: 'Regência e valor gramatical da preposição', armadilha: 'Confundir preposição acidental com preposição regida por nome/verbo.', estrategia: 'Pergunte: se retirar o complemento, o termo anterior perde complemento obrigatório?',
+  }),
+  itemPcrj2021Investigador({
+    numero: 3, disciplinaId: 'portugues', disciplinaNome: 'Língua Portuguesa',
+    topicoId: 'pcrj2021-q3', topicoNome: 'Paralelismo sintático', textoBase: 'Investigação é o ato ou efeito de investigar, busca, pesquisa. Ou seja, investigação criminal pode ser definida como a atividade preliminar de produzir e colher elementos de convicção acerca da materialidade, de autoria ou participação referente a um fato tido como criminoso (Jus.com.br).', enunciado: '“Investigação é o ato ou efeito de investigar, busca, pesquisa”. Para que esse período inicial do texto 1 mostre construção uniforme e adequada, sua estruturação deveria ser:',
+    alternativas: [
+      'Investigação é o ato ou efeito de investigar, buscar, pesquisar;',
+      'Investigação é o ato ou efeito de investigação, busca, pesquisa;',
+      'Investigação é o ato ou efeito de investigar, buscar e de pesquisa;',
+      'Investigar é o ato ou efeito de investigar, de busca e de pesquisa;',
+      'Investigação é o ato ou efeito de investigação, de busca e de pesquisa.',
+    ],
+    gabarito: 'A', explicacao: 'A construção uniforme usa os três infinitivos paralelos — investigar, buscar, pesquisar — mantendo a mesma categoria gramatical na série.', erroComum: 'Corrigir para substantivos e quebrar o paralelismo com o primeiro infinitivo.', conceito: 'Paralelismo sintático', armadilha: 'Misturar infinitivo e substantivo dentro da mesma série.', estrategia: 'Padronize a forma gramatical repetida na enumeração.',
+  }),
+  itemPcrj2021Investigador({
+    numero: 4, disciplinaId: 'portugues', disciplinaNome: 'Língua Portuguesa',
+    topicoId: 'pcrj2021-q4', topicoNome: 'Derivação e nominalização', textoBase: 'Investigação é o ato ou efeito de investigar, busca, pesquisa. Ou seja, investigação criminal pode ser definida como a atividade preliminar de produzir e colher elementos de convicção acerca da materialidade, de autoria ou participação referente a um fato tido como criminoso (Jus.com.br).', enunciado: '“Investigação é o ato ou efeito de investigar, busca, pesquisa. Ou seja, investigação criminal pode ser definida como a atividade preliminar de produzir e colher elementos de convicção...”; esse segmento do texto 1 traz dois infinitivos sublinhados. A substituição adequada desses verbos pelos substantivos cognatos a eles correspondentes é:',
+    alternativas: [
+      'atividade preliminar de produção e colhida de elementos;',
+      'atividade preliminar de produção e coleta de elementos;',
+      'atividade preliminar de produto e coleta de elementos;',
+      'atividade preliminar de produto e colheita de elementos;',
+      'atividade preliminar de produção e colheita de elementos.',
+    ],
+    gabarito: 'B', explicacao: 'Os substantivos cognatos adequados são produção, de produzir, e coleta, de colher; “colhida” não é o substantivo processual adequado nesse contexto.', erroComum: 'Confundir colheita/colhida agrícolas com coleta de elementos probatórios.', conceito: 'Derivação e nominalização', armadilha: 'Escolher cognato formalmente próximo, mas semanticamente inadequado.', estrategia: 'Teste o substantivo no contexto: produção de elementos e coleta de elementos.',
+  }),
+  itemPcrj2021Investigador({
+    numero: 5, disciplinaId: 'portugues', disciplinaNome: 'Língua Portuguesa',
+    topicoId: 'pcrj2021-q5', topicoNome: 'Conectivos e reestabelecimento de sentido', textoBase: 'Investigação é o ato ou efeito de investigar, busca, pesquisa. Ou seja, investigação criminal pode ser definida como a atividade preliminar de produzir e colher elementos de convicção acerca da materialidade, de autoria ou participação referente a um fato tido como criminoso (Jus.com.br).', enunciado: 'No texto 1, a expressão ou seja serve para:',
+    alternativas: [
+      'corrigir uma falha no segmento anterior;',
+      'ampliar informações sobre algo que foi dito antes;',
+      'repetir uma informação importante anterior;',
+      'definir termos anteriormente expressos;',
+      'alterar dados já fornecidos.',
+    ],
+    gabarito: 'B', explicacao: 'Na leitura oficial, “ou seja” amplia a informação inicial ao especificar o sentido de investigação criminal; não há correção de erro nem mera repetição literal. A banca não optou por “definir termos”, embora a nuance seja próxima.', erroComum: 'Tomar “ou seja” sempre como marcador de correção ou simples repetição.', conceito: 'Conectivos e reestabelecimento de sentido', armadilha: 'Confundir ampliação/especificação com definição estrita.', estrategia: 'Veja se o segundo enunciado corrige, repete ou adiciona precisão ao primeiro.',
+  }),
+  itemPcrj2021Investigador({
+    numero: 6, disciplinaId: 'portugues', disciplinaNome: 'Língua Portuguesa',
+    topicoId: 'pcrj2021-q6', topicoNome: 'Concordância com coletivos', textoBase: 'Os policiais militares são os primeiros a chegar ao local do crime, para isolar a área e preservar as provas. Delegado e investigadores da Delegacia de Homicídios (DH) vão até o local, onde conversam com testemunhas e familiares das vítimas. Os peritos criminais também comparecem para analisar provas e colher informações. O corpo é recolhido pelo Instituto Médico Legal (IML) (Gazeta do Povo, 30/11/2021).', enunciado: '“Os policiais militares são os primeiros a chegar ao local do crime, para isolar a área e preservar as provas”; nesse segmento do texto 2, as formas verbais “isolar” e “preservar” poderiam também aparecer no plural “isolarem” e “preservarem”. A frase abaixo em que há dupla possibilidade de concordância do termo destacado é:',
+    alternativas: [
+      'Quem inventou o trabalho não tinha o que fazer;',
+      'Só quem é superficial conhece a si mesmo;',
+      'Uma descoberta consiste em ver o que todo mundo já viu e pensar o que ninguém pensou;',
+      'A família é um conjunto de pessoas que se defendem em bloco e se atacam em particular;',
+      'Originalidade é a arte de esconder suas fontes.',
+    ],
+    gabarito: 'D', explicacao: 'Em “a família ... que se defendem”, o sujeito coletivo família permite leitura plural pelos membros que o compõem, possibilitando também concordância formal no singular: que se defende.', erroComum: 'Procurar plural apenas quando há sujeito composto explícito.', conceito: 'Concordância com coletivos', armadilha: 'Confundir concordância facultativa com erro gramatical.', estrategia: 'Identifique se o termo é coletivo singular com núcleo semanticamente plural.',
+  }),
+  itemPcrj2021Investigador({
+    numero: 7, disciplinaId: 'portugues', disciplinaNome: 'Língua Portuguesa',
+    topicoId: 'pcrj2021-q7', topicoNome: 'Orações reduzidas e desenvolvidas', textoBase: 'Os policiais militares são os primeiros a chegar ao local do crime, para isolar a área e preservar as provas. Delegado e investigadores da Delegacia de Homicídios (DH) vão até o local, onde conversam com testemunhas e familiares das vítimas. Os peritos criminais também comparecem para analisar provas e colher informações. O corpo é recolhido pelo Instituto Médico Legal (IML) (Gazeta do Povo, 30/11/2021).', enunciado: '“Os policiais militares são os primeiros a chegar ao local do crime, para isolar a área e preservar as provas.” Se transformarmos as orações reduzidas sublinhadas em orações desenvolvidas, a forma adequada será:',
+    alternativas: [
+      'para que isolem a área e preservem as provas;',
+      'para o isolamento da área e preservação das provas;',
+      'para isolarem a área e preservarem as provas;',
+      'para que isolassem a área e preservassem as provas;',
+      'para que isolem a área e para preservação das provas.',
+    ],
+    gabarito: 'A', explicacao: 'A oração desenvolvida exige conjunção integrante e verbo flexionado; o sujeito plural policiais militares leva a isolem e preservem, no presente do subjuntivo.', erroComum: 'Manter a forma reduzida ou deslocar indevidamente o tempo verbal para o pretérito.', conceito: 'Orações reduzidas e desenvolvidas', armadilha: 'Confundir infinitivo flexionado com oração desenvolvida por conjunção.', estrategia: 'Introduza “que” e flexione o verbo conforme sujeito e valor finalístico.',
+  }),
+  itemPcrj2021Investigador({
+    numero: 8, disciplinaId: 'portugues', disciplinaNome: 'Língua Portuguesa',
+    topicoId: 'pcrj2021-q8', topicoNome: 'Coesão referencial', textoBase: 'Os policiais militares são os primeiros a chegar ao local do crime, para isolar a área e preservar as provas. Delegado e investigadores da Delegacia de Homicídios (DH) vão até o local, onde conversam com testemunhas e familiares das vítimas. Os peritos criminais também comparecem para analisar provas e colher informações. O corpo é recolhido pelo Instituto Médico Legal (IML) (Gazeta do Povo, 30/11/2021).', enunciado: 'Observe bem a frase final do texto 2: “O corpo é recolhido pelo Instituto Médico Legal (IML)”. Essa frase se mostra estranha na estruturação do texto porque:',
+    alternativas: [
+      'não foi informado anteriormente o número de vítimas;',
+      'o leitor desconhece o tipo de crime cometido;',
+      'o leitor não sabe o sexo das vítimas;',
+      'a referência anterior está no plural: vítimas;',
+      'se ignora a localização do crime referido.',
+    ],
+    gabarito: 'D', explicacao: 'A estranheza decorre da referência: antes o texto menciona familiares das vítimas, no plural, mas depois menciona o corpo, no singular, sem esclarecer a redução referencial.', erroComum: 'Buscar estranheza em dados externos que o texto não precisa informar.', conceito: 'Coesão referencial', armadilha: 'Confundir ausência de detalhe narrativo com problema interno de referência.', estrategia: 'Compare o número e a identidade do termo retomado com o antecedente.',
+  }),
+  itemPcrj2021Investigador({
+    numero: 9, disciplinaId: 'portugues', disciplinaNome: 'Língua Portuguesa',
+    topicoId: 'pcrj2021-q9', topicoNome: 'Função semântica do adjetivo', textoBase: 'Uma investigação complexa da Polícia Civil do Distrito Federal (PCDF) que durou 16 meses resultou na prisão do homem apontado como o maior traficante de cocaína da capital, Wesley do Espírito Santo, vulgo Macarrão, de 42 anos. Além disso, rendeu também a desarticulação de uma quadrilha especializada em abastecer o DF com uma das drogas mais caras, a escama de peixe, variedade mais valiosa e refinada, em 2013. O Correio revelou, com exclusividade, como funcionava o esquema criminoso comandado pelo traficante, condenado à pena mais alta da história de Brasília e executado enquanto trabalhava, em Taguatinga. Na reportagem deste domingo (31/10), a atuação de cada um dos envolvidos é detalhada (Adaptado. Correio Braziliense, 2/12/2021).', enunciado: '“Uma investigação complexa da Polícia Civil do Distrito Federal (PCDF) que durou 16 meses resultou na prisão do homem apontado como o maior traficante de cocaína da capital, Wesley do Espírito Santo, vulgo Macarrão, de 42 anos.” Nesse segmento do texto 3, o adjetivo sublinhado tem a função de:',
+    alternativas: [
+      'valorizar, indiretamente, o trabalho da polícia;',
+      'justificar o pouco tempo dedicado à investigação;',
+      'mostrar o preparo intelectual dos agentes policiais;',
+      'indicar uma opinião do jornal sobre a prisão realizada;',
+      'informar a população sobre o trabalho diário da polícia.',
+    ],
+    gabarito: 'A', explicacao: 'Ao chamar a investigação de complexa e mencionar os 16 meses, o texto valoriza indiretamente o trabalho policial necessário para chegar à prisão e desarticulação.', erroComum: 'Ler o adjetivo como informação neutra sem efeito avaliativo sobre a ação policial.', conceito: 'Função semântica do adjetivo', armadilha: 'Confundir valorização indireta com opinião explícita do jornal.', estrategia: 'Pergunte que imagem da investigação o adjetivo constrói no contexto.',
+  }),
+  itemPcrj2021Investigador({
+    numero: 10, disciplinaId: 'portugues', disciplinaNome: 'Língua Portuguesa',
+    topicoId: 'pcrj2021-q10', topicoNome: 'Sinonímia contextual', textoBase: 'Uma investigação complexa da Polícia Civil do Distrito Federal (PCDF) que durou 16 meses resultou na prisão do homem apontado como o maior traficante de cocaína da capital, Wesley do Espírito Santo, vulgo Macarrão, de 42 anos. Além disso, rendeu também a desarticulação de uma quadrilha especializada em abastecer o DF com uma das drogas mais caras, a escama de peixe, variedade mais valiosa e refinada, em 2013. O Correio revelou, com exclusividade, como funcionava o esquema criminoso comandado pelo traficante, condenado à pena mais alta da história de Brasília e executado enquanto trabalhava, em Taguatinga. Na reportagem deste domingo (31/10), a atuação de cada um dos envolvidos é detalhada (Adaptado. Correio Braziliense, 2/12/2021).', enunciado: 'A palavra vulgo, presente no texto 3, tem por sinônimos apelido ou alcunha. A frase abaixo em que os termos destacados são sinônimos é:',
+    alternativas: [
+      'São coisas em comum que fazem relacionamentos agradáveis, mas são as diferenças que os tornam interessantes;',
+      'Não incorremos em cabotinismo ou ufanismo ao afirmar que o Mobral é o mais bem-sucedido programa de educação de adultos do mundo;',
+      'Não quero participar da batalha de adjetivos para rotular como plena, relativa, popular ou social a democracia;',
+      'Nós somos o que repetidamente fazemos. Excelência, assim, não é um ato, mas um hábito;',
+      'Eu fui tão culpado quanto a maioria das pessoas nesta indústria (cinema) por gastar rolos de filmes baleando indivíduos anônimos e desimportantes.',
+    ],
+    gabarito: 'E', explicacao: 'Na leitura oficial, anônimos e desimportantes funcionam como sinônimos contextuais: indivíduos sem relevância pública. A sinonímia é contextual, não necessariamente absoluta em dicionário.', erroComum: 'Exigir sinonímia lexical absoluta e ignorar equivalência construída pelo contexto.', conceito: 'Sinonímia contextual', armadilha: 'Confundir antônimos, termos relacionados e equivalência contextual.', estrategia: 'Teste se os termos podem cumprir a mesma função sem alteração relevante do sentido na frase.',
   }),
 ];
 
@@ -22785,6 +22927,7 @@ export const QUESTOES_REAIS_OFICIAIS: Questao[] = [
   ...QUESTOES_REAIS_PCMA_2018_ESPECIFICAS,
   ...QUESTOES_REAIS_FGV_PCMA_2012_Q1_Q10,
   ...QUESTOES_REAIS_FGV_PCMA_2012_Q11_Q20,
+  ...QUESTOES_REAIS_FGV_PCRJ_2021_Q1_Q10,
   ...QUESTOES_REAIS_FGV_PCMA_2012_Q21_Q30,
   ...QUESTOES_REAIS_FGV_PCMA_2012_Q31_Q40,
   ...QUESTOES_REAIS_FGV_PCMA_DELEGADO_2012_Q1_Q10,
