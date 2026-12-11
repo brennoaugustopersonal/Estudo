@@ -21,6 +21,7 @@ import {
   QUESTOES_REAIS_FGV_PCMA_DELEGADO_2012_Q31_Q35,
   QUESTOES_REAIS_FGV_PCMA_DELEGADO_2012_Q36_Q40,
   QUESTOES_REAIS_FGV_PCMA_DELEGADO_2012_Q41_Q45,
+  QUESTOES_REAIS_FGV_PCMA_DELEGADO_2012_Q46_Q50,
   QUESTOES_REAIS_FGV_PCMA_2012_CONST_ADM,
   QUESTOES_REAIS_FGV_PCMA_2012_FINAL,
   QUESTOES_REAIS_PCMA_2018,
@@ -2376,6 +2377,15 @@ const CADERNOS_COMPLETOS_RAW: CadernoCompletoRaw[] = [
       textoBaseId: 'txt-real-pcma2018-especificas',
       blocoId: 'bloco-real-pcma2018esp-juridico',
     })),
+  },
+  {
+    id: 'caderno-real-fgv-pcmadelegado2012-q46-q50', concursoId: 'pcma-investigador',
+    titulo: 'Simulado Real FGV PCMA Delegado 2012 — questões oficiais 46 a 50',
+    subtitulo: 'Recorte oficial verificado da prova FGV de Delegado PCMA 2012: cinco questões completas finais de Direito Administrativo.',
+    banca: 'FGV', anoReferencia: 2012, formato: 'MULTIPLA_ESCOLHA', duracaoMinutos: 15, fatorPenalidade: 0, notaCortePercentual: 50,
+    textosBase: [{ id: 'txt-real-fgv2012delegado-admin-q46-q50', titulo: 'Direito Administrativo — questões 46 a 50', referencia: 'Caderno oficial FGV Delegado PCMA 2012 · questões 46 a 50', categoria: 'LEGISLACAO_ESPECIAL', paragrafos: ['Questões incluídas: 46 a 50, completas.', 'Temas: extinção de concessão, poder de polícia, inadimplemento contratual, responsabilidade estatal por custodiado e improbidade administrativa.', 'Gabarito definitivo oficial FGV verificado para Tipo 1 Branca.'] }],
+    blocos: [{ id: 'bloco-real-fgv2012delegado-admin-q46-q50', nome: 'Questões 46–50 — Direito Administrativo', descricao: 'Concessões, polícia administrativa, contratos, responsabilidade estatal e improbidade.', notaMinimaBloco: 3, questoesIds: QUESTOES_REAIS_FGV_PCMA_DELEGADO_2012_Q46_Q50.map((q) => q.id) }],
+    questoes: QUESTOES_REAIS_FGV_PCMA_DELEGADO_2012_Q46_Q50.map((q) => ({ ...q, textoBaseId: 'txt-real-fgv2012delegado-admin-q46-q50', blocoId: 'bloco-real-fgv2012delegado-admin-q46-q50' })),
   },
   {
     id: 'caderno-real-fgv-pcmadelegado2012-q41-q45', concursoId: 'pcma-investigador',

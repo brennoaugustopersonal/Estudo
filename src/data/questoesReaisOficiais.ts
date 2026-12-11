@@ -1108,6 +1108,70 @@ function itemFgv2012Delegado(args: Omit<ItemMcOficialInput, 'id' | 'concursoAlvo
 
 
 
+
+export const QUESTOES_REAIS_FGV_PCMA_DELEGADO_2012_Q46_Q50: Questao[] = [
+  itemFgv2012Delegado({
+    numero: 46, disciplinaId: 'administrativo', disciplinaNome: 'Direito Administrativo',
+    topicoId: 'fgv2012delegado-q46', topicoNome: 'Extinção da concessão de serviço público', enunciado: 'Tendo em vista a disciplina da Lei n. 8.987/95 sobre os modos de extinção de concessões de serviços públicos, assinale a afirmativa correta.',
+    alternativas: [
+      'A concessão pode ser extinta pela caducidade, que ocorre com o advento do termo final do contrato.',
+      'A concessão pode ser extinta pela encampação, que ocorre quando a concessionária não atender à intimação do poder concedente no sentido de regularizar a prestação do serviço, e independe de prévio pagamento de indenização.',
+      'Na rescisão, o contrato pode ser extinto por iniciativa do concessionário em caso de descumprimento de normas contratuais pelo poder concedente, mediante notificação administrativa para que sejam sanadas as irregularidades.',
+      'A encampação consiste na retomada do serviço pelo poder concedente, durante o prazo de concessão, por motivo de interesse público, após prévio pagamento de indenização, independentemente de autorização legislativa.',
+      'A caducidade da concessão pode ser declarada quando a concessionária não cumprir tempestivamente as penalidades impostas por infrações.',
+    ],
+    gabarito: 'E', explicacao: 'A chave oficial é E: a caducidade decorre de inadimplemento grave da concessionária, incluindo o não cumprimento tempestivo das penalidades impostas por infrações, nos termos então lidos pela banca na Lei 8.987/95.', erroComum: 'Confundir caducidade com encampação, rescisão ou término normal do contrato.', conceito: 'Extinção da concessão de serviço público', armadilha: 'Trocar os elementos de cada modo de extinção em alternativas parcialmente plausíveis.', estrategia: 'Monte um quadro de caducidade, encampação, rescisão e término contratual.',
+  }),
+  itemFgv2012Delegado({
+    numero: 47, disciplinaId: 'administrativo', disciplinaNome: 'Direito Administrativo',
+    topicoId: 'fgv2012delegado-q47', topicoNome: 'Poder de polícia preventivo e cautelares administrativas', enunciado: 'João, sem solicitar permissão ou autorização ao Poder Público, inaugurou uma rádio comunitária, por meio da qual pretendia prestar serviço de radiodifusão. Constatado o fato, o Poder Executivo, sem prévia oitiva de João, interditou a rádio, interrompendo as transmissões, e lacrou os aparelhos. Considerando a jurisprudência dos Tribunais Superiores acerca da matéria, assinale a afirmativa correta.',
+    alternativas: [
+      'O ato praticado pelo Executivo configura sanção administrativa e é ilegal, pois o interessado possui direito a prévio contraditório e ampla defesa.',
+      'O ato praticado pelo Executivo configura sanção administrativa e é válido, pois o interessado não possuía permissão ou autorização para operar rádio comunitária.',
+      'O ato praticado pelo Executivo configura medida cautelar da Administração, inerente ao poder de polícia, e é ilegal, pois o interessado possui direito a prévio contraditório e ampla defesa.',
+      'O ato praticado pelo Executivo configura medida cautelar da Administração, manifestação do poder de polícia administrativa preventiva, e é válido, pois a rádio operava sem permissão ou autorização.',
+      'O ato praticado pelo Executivo é ilegal, pois, além de não ter havido o prévio contraditório, não há necessidade de autorização ou permissão para a prestação de serviços de radiodifusão.',
+    ],
+    gabarito: 'D', explicacao: 'A interdição/lacração é medida cautelar de polícia administrativa preventiva, cabível diante de operação clandestina de rádio; a caracterização como cautelar válida explica a chave D.', erroComum: 'Classificar automaticamente toda interdição/lacração como sanção que exige contraditório prévio.', conceito: 'Poder de polícia preventivo e cautelares administrativas', armadilha: 'Presumir que não há exigência de autorização para radiodifusão.', estrategia: 'Identifique se a medida reprime passado ilícito ou previne continuação de atividade irregular.',
+  }),
+  itemFgv2012Delegado({
+    numero: 48, disciplinaId: 'administrativo', disciplinaNome: 'Direito Administrativo',
+    topicoId: 'fgv2012delegado-q48', topicoNome: 'Suspensão do contrato por inadimplemento administrativo', enunciado: 'A Secretaria Estadual de Segurança Pública, após o regular processo licitatório, celebrou contrato com uma empresa prestadora de serviços de limpeza. Contudo, dois meses após a contínua prestação dos serviços, a Administração suspendeu o pagamento até então realizado, sob a alegação de inexistirem verbas orçamentárias para fazer frente a tais despesas. Ocorre que, quase quatro meses depois, a empresa continua sem receber pelos serviços prestados. Acerca da situação acima narrada, assinale a afirmativa correta.',
+    alternativas: [
+      'Em razão do princípio da supremacia do interesse público, a ausência de pagamento não é justificativa razoável para que a empresa contratada suspenda a prestação do serviço de limpeza no prédio da Secretaria.',
+      'Em razão do princípio da continuidade do serviço público, a empresa contratada não poderá interromper a prestação do serviço de limpeza, a não ser mediante decisão judicial transitada em julgado.',
+      'Ainda que sem receber a contraprestação financeira pelos serviços prestados, a empresa não poderá interromper ou paralisar o serviço de limpeza na Secretaria, visto que não há previsão legal nesse sentido.',
+      'O princípio da supremacia do interesse público não pode servir de justificativa para a Administração deixar de cumprir suas obrigações contratuais, mesmo nos casos de calamidade pública.',
+      'Caso não queira pleitear a rescisão do contrato, poderá a empresa suspender a prestação dos serviços, independentemente de qualquer medida judicial.',
+    ],
+    gabarito: 'E', explicacao: 'Após inexecução prolongada da contraprestação pela Administração — no caso, quase quatro meses — o contratado pode suspender a prestação até a regularização, sem necessidade de decisão judicial, conforme a lógica do art. 78 da Lei 8.666/93.', erroComum: 'Tratar a continuidade do serviço como obrigação absoluta do contratado mesmo sem pagamento.', conceito: 'Suspensão do contrato por inadimplemento administrativo', armadilha: 'Confundir supremacia do interesse público com imunidade da Administração ao inadimplemento.', estrategia: 'Meça o tempo de inadimplemento e verifique se a lei permite suspensão antes da rescisão.',
+  }),
+  itemFgv2012Delegado({
+    numero: 49, disciplinaId: 'administrativo', disciplinaNome: 'Direito Administrativo',
+    topicoId: 'fgv2012delegado-q49', topicoNome: 'Responsabilidade civil do Estado por custodiado', enunciado: 'No interior de determinada cela de cadeia pública do Estado “Y”, o detento Pedro cometeu suicídio. Diante da situação narrada, tendo em vista a jurisprudência recente do Supremo Tribunal Federal (STF), é correto afirmar que',
+    alternativas: [
+      'o Estado não pode ser responsabilizado civilmente pela morte de Pedro, tendo em vista que o fato lesivo foi praticado exclusivamente pela vítima.',
+      'essa situação configura hipótese de conduta comissiva, que enseja a responsabilidade subjetiva do Estado, caso comprovada sua culpa.',
+      'essa situação configura hipótese de conduta omissiva, que enseja a responsabilidade objetiva, tendo em vista o dever estatal de preservar a integridade física do preso.',
+      'houve conduta omissiva estatal, de modo que a reparação só seria possível caso fosse demonstrado que o Estado intencionalmente permitiu a ocorrência do resultado.',
+      'o caso permite a aplicação da teoria da responsabilidade civil pelo risco integral.',
+    ],
+    gabarito: 'C', explicacao: 'O suicídio de custodiado configura omissão estatal diante do dever de vigilância e proteção da integridade física do preso, gerando responsabilidade objetiva, sem exigir culpa ou dolo comprovados.', erroComum: 'Excluir responsabilidade só porque o resultado foi produzido diretamente pela vítima.', conceito: 'Responsabilidade civil do Estado por custodiado', armadilha: 'Confundir responsabilidade objetiva por omissão qualificada com risco integral ou culpa comum.', estrategia: 'Pergunte se o Estado tinha dever legal específico de custódia/proteção da vítima.',
+  }),
+  itemFgv2012Delegado({
+    numero: 50, disciplinaId: 'administrativo', disciplinaNome: 'Direito Administrativo',
+    topicoId: 'fgv2012delegado-q50', topicoNome: 'Improbidade por violação de princípios', enunciado: 'José, servidor público, permitiu que chegasse ao conhecimento de João, antes da respectiva divulgação oficial, teor de medida econômica capaz de afetar o preço de mercadoria, do qual teve notícia em razão de sua função. Diante do caso narrado, tendo em vista a jurisprudência dos Tribunais Superiores, assinale a afirmativa correta.',
+    alternativas: [
+      'A aferição acerca da configuração de ato de improbidade administrativa dependerá da comprovação de dolo específico de José. Caso este seja comprovado, José poderá sofrer a punição de suspensão dos direitos políticos pelo período de cinco a oito anos.',
+      'Para a verificação da prática de ato de improbidade administrativa no caso narrado, é suficiente a constatação de dolo genérico de José. Caso haja comprovação, José poderá ter seus direitos políticos suspensos pelo período de três a cinco anos.',
+      'Para que se configure ato de improbidade administrativa no caso, é essencial que João também seja servidor público.',
+      'A verificação de prática de ato de improbidade administrativa dependerá da comprovação de dolo específico de José. Caso este seja comprovado, José poderá sofrer a punição de suspensão de direitos políticos pelo período de oito a dezesseis anos ou pagamento de multa.',
+      'Para a aferição da prática de ato de improbidade administrativa, é suficiente a constatação de dolo genérico de José. Caso este seja comprovado, José poderá perder a função pública e ter seus direitos políticos suspensos pelo período de cinco a oito anos.',
+    ],
+    gabarito: 'B', explicacao: 'Revelar teor de medida econômica antes da divulgação oficial é ato que atenta contra princípios da Administração; no regime então aplicável, bastava dolo genérico e a suspensão de direitos políticos variava de três a cinco anos. Por isso a chave oficial é B.', erroComum: 'Exigir dolo específico ou confundir a faixa de sanções com a de enriquecimento ilícito/lesão ao erário.', conceito: 'Improbidade por violação de princípios', armadilha: 'Misturar dolo genérico/específico e faixas de suspensão dos direitos políticos das espécies de improbidade.', estrategia: 'Classifique primeiro a espécie de improbidade; depois aplique elemento subjetivo e sanções.',
+  }),
+];
+
 export const QUESTOES_REAIS_FGV_PCMA_DELEGADO_2012_Q41_Q45: Questao[] = [
   itemFgv2012Delegado({
     numero: 41, disciplinaId: 'administrativo', disciplinaNome: 'Direito Administrativo',
@@ -22149,6 +22213,7 @@ export const QUESTOES_REAIS_OFICIAIS: Questao[] = [
   ...QUESTOES_REAIS_FGV_PCMA_DELEGADO_2012_Q31_Q35,
   ...QUESTOES_REAIS_FGV_PCMA_DELEGADO_2012_Q36_Q40,
   ...QUESTOES_REAIS_FGV_PCMA_DELEGADO_2012_Q41_Q45,
+  ...QUESTOES_REAIS_FGV_PCMA_DELEGADO_2012_Q46_Q50,
   ...QUESTOES_REAIS_FGV_PCMA_2012,
   ...QUESTOES_REAIS_FGV_PCMA_2012_CONST_ADM,
   ...QUESTOES_REAIS_FGV_PCMA_2012_FINAL,
