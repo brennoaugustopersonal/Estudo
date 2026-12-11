@@ -14,6 +14,7 @@ import {
   QUESTOES_REAIS_FGV_PCMA_2012_Q1_Q10,
   QUESTOES_REAIS_FGV_PCMA_2012_Q11_Q20,
   QUESTOES_REAIS_FGV_PCMA_2012_Q21_Q30,
+  QUESTOES_REAIS_FGV_PCMA_2012_Q31_Q40,
   QUESTOES_REAIS_FGV_PCMA_2012_CONST_ADM,
   QUESTOES_REAIS_FGV_PCMA_2012_FINAL,
   QUESTOES_REAIS_PCMA_2018,
@@ -2369,6 +2370,23 @@ const CADERNOS_COMPLETOS_RAW: CadernoCompletoRaw[] = [
       textoBaseId: 'txt-real-pcma2018-especificas',
       blocoId: 'bloco-real-pcma2018esp-juridico',
     })),
+  },
+  {
+    id: 'caderno-real-fgv-pcma2012-q31-q40',
+    concursoId: 'pcma-investigador',
+    titulo: 'Simulado Real FGV PCMA 2012 — questões oficiais válidas 31 a 40',
+    subtitulo: 'Recorte oficial verificado da prova FGV de Investigador PCMA 2012: nove questões completas de Informática, excluída a questão 38 anulada.',
+    banca: 'FGV',
+    anoReferencia: 2012,
+    formato: 'MULTIPLA_ESCOLHA',
+    duracaoMinutos: 23,
+    fatorPenalidade: 0,
+    notaCortePercentual: 50,
+    textosBase: [
+      { id: 'txt-real-fgv2012-info-q31-q40', titulo: 'Informática — questões válidas 31 a 40', referencia: 'Caderno oficial FGV PCMA 2012 · questões válidas 31 a 40', categoria: 'CASO_POLICIAL', paragrafos: ['Questões incluídas: 31, 32, 33, 34, 35, 36, 37, 39 e 40.', 'Questão excluída por anulação oficial: 38.', 'As questões 35 e 39 incorporam recortes visuais oficiais extraídos do caderno.', 'Na questão 35, as alternativas textuais identificam os botões visuais exibidos na ordem oficial de A para E.', 'Gabarito definitivo oficial FGV verificado para Tipo 1 Branca.'] }
+    ],
+    blocos: [{ id: 'bloco-real-fgv2012-info-q31-q40', nome: 'Questões válidas 31–40 — Informática', descricao: 'Windows, Word, mídias, arquivos, revisão de idioma e conversão de texto em tabela.', notaMinimaBloco: 5, questoesIds: QUESTOES_REAIS_FGV_PCMA_2012_Q31_Q40.map((q) => q.id) }],
+    questoes: QUESTOES_REAIS_FGV_PCMA_2012_Q31_Q40.map((q) => ({ ...q, textoBaseId: 'txt-real-fgv2012-info-q31-q40', blocoId: 'bloco-real-fgv2012-info-q31-q40' })),
   },
   {
     id: 'caderno-real-fgv-pcma2012-q21-q30',
