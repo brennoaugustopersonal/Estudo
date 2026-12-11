@@ -41,6 +41,7 @@ import {
   QUESTOES_REAIS_FGV_PCRN_2020_DELEGADO_Q51_Q60,
   QUESTOES_REAIS_FGV_PCRN_2020_DELEGADO_Q61_Q70,
   QUESTOES_REAIS_FGV_PCRN_2020_DELEGADO_Q71_Q80,
+  QUESTOES_REAIS_FGV_PCRN_2020_DELEGADO_Q81_Q90,
   QUESTOES_REAIS_FGV_PCMA_2012_Q21_Q30,
   QUESTOES_REAIS_FGV_PCMA_2012_Q31_Q40,
   QUESTOES_REAIS_FGV_PCMA_DELEGADO_2012_Q1_Q10,
@@ -5350,6 +5351,16 @@ const CADERNOS_COMPLETOS_RAW: CadernoCompletoRaw[] = [
     textosBase: [{ id: 'txt-real-fgvpcrn2020del-q71-q80', titulo: 'Recorte oficial q71–80', referencia: 'Caderno oficial FGV PCRN Delegado 2021 — Administrativo/Financeiro e Tributário', categoria: 'LEGISLACAO_ESPECIAL', paragrafos: ['As questões 71 a 75 tratam da Lei Orgânica e do Estatuto da Polícia Civil do RN; as questões 76 a 80 iniciam Direito Financeiro e Tributário.'] }],
     blocos: [{ id: 'bloco-real-fgvpcrn2020del-q71-q80', nome: 'Questões 71–80 — Administrativo local e Tributário', descricao: 'Estatuto PCRN, estrutura institucional, transparência fiscal, orçamento e tributos.', notaMinimaBloco: 5, questoesIds: Array.from({ length: 10 }, (_, i) => `real-fgvpcrn2020del-q${i + 71}`) }],
     questoes: QUESTOES_REAIS_FGV_PCRN_2020_DELEGADO_Q71_Q80.map((q) => ({ ...q, textoBaseId: 'txt-real-fgvpcrn2020del-q71-q80', blocoId: 'bloco-real-fgvpcrn2020del-q71-q80' })),
+  },
+
+  {
+    id: 'caderno-real-fgv-pcrn2020del-q81-q90', concursoId: 'pcma-investigador',
+    titulo: 'Simulado Real FGV PCRN Delegado 2021 — questões oficiais 81 a 90',
+    subtitulo: 'Recorte oficial verificado da prova FGV PCRN Delegado de Polícia Civil Substituto 2021 Tipo 1 Branca: Direito Ambiental e Medicina Legal.',
+    banca: 'FGV', anoReferencia: 2021, formato: 'MULTIPLA_ESCOLHA', duracaoMinutos: 30, fatorPenalidade: 0, notaCortePercentual: 50,
+    textosBase: [{ id: 'txt-real-fgvpcrn2020del-q81-q90', titulo: 'Recorte oficial q81–90', referencia: 'Caderno oficial FGV PCRN Delegado 2021 — Ambiental/Medicina Legal', categoria: 'LEGISLACAO_ESPECIAL', paragrafos: ['As questões 81 a 85 tratam de Direito Ambiental e política urbana; as questões 86 a 90 tratam de Medicina Legal e Criminalística.'] }],
+    blocos: [{ id: 'bloco-real-fgvpcrn2020del-q81-q90', nome: 'Questões 81–90 — Ambiental e Medicina Legal', descricao: 'Cooperação federativa, crimes ambientais, asfixias, balística, toxicologia e idade pericial.', notaMinimaBloco: 5, questoesIds: Array.from({ length: 10 }, (_, i) => `real-fgvpcrn2020del-q${i + 81}`) }],
+    questoes: QUESTOES_REAIS_FGV_PCRN_2020_DELEGADO_Q81_Q90.map((q) => ({ ...q, textoBaseId: 'txt-real-fgvpcrn2020del-q81-q90', blocoId: 'bloco-real-fgvpcrn2020del-q81-q90' })),
   },
 ];
 
