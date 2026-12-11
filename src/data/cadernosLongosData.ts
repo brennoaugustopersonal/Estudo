@@ -33,6 +33,7 @@ import {
   QUESTOES_REAIS_FGV_PCRJ_2021_INSPETOR_Q71_Q80,
   QUESTOES_REAIS_FGV_PCRJ_2021_INSPETOR_Q81_Q90,
   QUESTOES_REAIS_FGV_PCRJ_2021_INSPETOR_Q91_Q100,
+  QUESTOES_REAIS_FGV_PCRN_2020_DELEGADO_Q1_Q10,
   QUESTOES_REAIS_FGV_PCMA_2012_Q21_Q30,
   QUESTOES_REAIS_FGV_PCMA_2012_Q31_Q40,
   QUESTOES_REAIS_FGV_PCMA_DELEGADO_2012_Q1_Q10,
@@ -5262,6 +5263,16 @@ const CADERNOS_COMPLETOS_RAW: CadernoCompletoRaw[] = [
     textosBase: [{ id: 'txt-real-fgvpcrj2021insp-q91-q100', titulo: 'Recorte oficial q91–100', referencia: 'Caderno oficial FGV PCRJ Inspetor 2021 — Informática', categoria: 'LEGISLACAO_ESPECIAL', paragrafos: ['As questões 91 a 100 encerram a prova com informática básica: senhas, arquivos, Word/LibreOffice, Excel, URLs e interface do Windows 10.'] }],
     blocos: [{ id: 'bloco-real-fgvpcrj2021insp-q91-q100', nome: 'Questões 91–100 — Informática', descricao: 'Senhas, editores, planilhas, URLs, associação de arquivos e Windows 10.', notaMinimaBloco: 5, questoesIds: Array.from({ length: 10 }, (_, i) => `real-fgvpcrj2021insp-q${i + 91}`) }],
     questoes: QUESTOES_REAIS_FGV_PCRJ_2021_INSPETOR_Q91_Q100.map((q) => ({ ...q, textoBaseId: 'txt-real-fgvpcrj2021insp-q91-q100', blocoId: 'bloco-real-fgvpcrj2021insp-q91-q100' })),
+  },
+
+  {
+    id: 'caderno-real-fgv-pcrn2020del-q1-q10', concursoId: 'pcma-investigador',
+    titulo: 'Simulado Real FGV PCRN Delegado 2021 — questões oficiais 1 a 10',
+    subtitulo: 'Recorte oficial verificado da prova FGV PCRN Delegado de Polícia Civil Substituto 2021 Tipo 1 Branca: Direito Constitucional.',
+    banca: 'FGV', anoReferencia: 2021, formato: 'MULTIPLA_ESCOLHA', duracaoMinutos: 30, fatorPenalidade: 0, notaCortePercentual: 50,
+    textosBase: [{ id: 'txt-real-fgvpcrn2020del-q1-q10', titulo: 'Recorte oficial q1–10', referencia: 'Caderno oficial FGV PCRN Delegado 2021 — Direito Constitucional', categoria: 'LEGISLACAO_ESPECIAL', paragrafos: ['As questões 1 a 10 abordam responsabilidade estatal, direitos fundamentais, medida provisória, inquérito sigiloso, hermenêutica constitucional, controle de constitucionalidade e imunidades.'] }],
+    blocos: [{ id: 'bloco-real-fgvpcrn2020del-q1-q10', nome: 'Questões 1–10 — Direito Constitucional', descricao: 'Responsabilidade estatal, direitos fundamentais, processo legislativo e controle de constitucionalidade.', notaMinimaBloco: 5, questoesIds: Array.from({ length: 10 }, (_, i) => `real-fgvpcrn2020del-q${i + 1}`) }],
+    questoes: QUESTOES_REAIS_FGV_PCRN_2020_DELEGADO_Q1_Q10.map((q) => ({ ...q, textoBaseId: 'txt-real-fgvpcrn2020del-q1-q10', blocoId: 'bloco-real-fgvpcrn2020del-q1-q10' })),
   },
 ];
 
