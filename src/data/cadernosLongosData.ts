@@ -29,6 +29,7 @@ import {
   QUESTOES_REAIS_FGV_PCRJ_2021_INSPETOR_Q31_Q40,
   QUESTOES_REAIS_FGV_PCRJ_2021_INSPETOR_Q41_Q50,
   QUESTOES_REAIS_FGV_PCRJ_2021_INSPETOR_Q51_Q60,
+  QUESTOES_REAIS_FGV_PCRJ_2021_INSPETOR_Q61_Q70,
   QUESTOES_REAIS_FGV_PCMA_2012_Q21_Q30,
   QUESTOES_REAIS_FGV_PCMA_2012_Q31_Q40,
   QUESTOES_REAIS_FGV_PCMA_DELEGADO_2012_Q1_Q10,
@@ -5218,6 +5219,16 @@ const CADERNOS_COMPLETOS_RAW: CadernoCompletoRaw[] = [
     textosBase: [{ id: 'txt-real-fgvpcrj2021insp-q51-q60', titulo: 'Recorte oficial q51–60', referencia: 'Caderno oficial FGV PCRJ Inspetor 2021 — Administrativo e regime jurídico', categoria: 'LEGISLACAO_ESPECIAL', paragrafos: ['As questões 51 a 60 abordam greve policial, responsabilidade civil, licitações, improbidade, eficiência administrativa e regime disciplinar dos policiais civis do Rio de Janeiro.'] }],
     blocos: [{ id: 'bloco-real-fgvpcrj2021insp-q51-q60', nome: 'Questões 51–60 — Administrativo e regime jurídico', descricao: 'Responsabilidade civil, diálogo competitivo, improbidade, eficiência e estatuto disciplinar RJ.', notaMinimaBloco: 5, questoesIds: Array.from({ length: 10 }, (_, i) => `real-fgvpcrj2021insp-q${i + 51}`) }],
     questoes: QUESTOES_REAIS_FGV_PCRJ_2021_INSPETOR_Q51_Q60.map((q) => ({ ...q, textoBaseId: 'txt-real-fgvpcrj2021insp-q51-q60', blocoId: 'bloco-real-fgvpcrj2021insp-q51-q60' })),
+  },
+
+  {
+    id: 'caderno-real-fgv-pcrj2021insp-q61-q70', concursoId: 'pcma-investigador',
+    titulo: 'Simulado Real FGV PCRJ Inspetor 2021 — questões oficiais 61 a 70',
+    subtitulo: 'Recorte oficial verificado da prova FGV PCRJ Inspetor de Polícia 2021/2022 Tipo 1 Branca: Direito Penal e leis especiais.',
+    banca: 'FGV', anoReferencia: 2021, formato: 'MULTIPLA_ESCOLHA', duracaoMinutos: 30, fatorPenalidade: 0, notaCortePercentual: 50,
+    textosBase: [{ id: 'txt-real-fgvpcrj2021insp-q61-q70', titulo: 'Recorte oficial q61–70', referencia: 'Caderno oficial FGV PCRJ Inspetor 2021 — Direito Penal e leis especiais', categoria: 'LEGISLACAO_ESPECIAL', paragrafos: ['As questões 61 a 70 abordam autoria, crimes patrimoniais, estupro, violência doméstica, prescrição e proteção penal de vulneráveis.'] }],
+    blocos: [{ id: 'bloco-real-fgvpcrj2021insp-q61-q70', nome: 'Questões 61–70 — Direito Penal e leis especiais', descricao: 'Crimes contra o patrimônio, dignidade sexual, violência doméstica e prescrição.', notaMinimaBloco: 5, questoesIds: Array.from({ length: 10 }, (_, i) => `real-fgvpcrj2021insp-q${i + 61}`) }],
+    questoes: QUESTOES_REAIS_FGV_PCRJ_2021_INSPETOR_Q61_Q70.map((q) => ({ ...q, textoBaseId: 'txt-real-fgvpcrj2021insp-q61-q70', blocoId: 'bloco-real-fgvpcrj2021insp-q61-q70' })),
   },
 ];
 
