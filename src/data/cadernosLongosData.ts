@@ -16,6 +16,7 @@ import {
   QUESTOES_REAIS_FGV_PCMA_2012_Q21_Q30,
   QUESTOES_REAIS_FGV_PCMA_2012_Q31_Q40,
   QUESTOES_REAIS_FGV_PCMA_DELEGADO_2012_Q1_Q10,
+  QUESTOES_REAIS_FGV_PCMA_DELEGADO_2012_Q11_Q20,
   QUESTOES_REAIS_FGV_PCMA_2012_CONST_ADM,
   QUESTOES_REAIS_FGV_PCMA_2012_FINAL,
   QUESTOES_REAIS_PCMA_2018,
@@ -2370,6 +2371,32 @@ const CADERNOS_COMPLETOS_RAW: CadernoCompletoRaw[] = [
       ...q,
       textoBaseId: 'txt-real-pcma2018-especificas',
       blocoId: 'bloco-real-pcma2018esp-juridico',
+    })),
+  },
+  {
+    id: 'caderno-real-fgv-pcmadelegado2012-q11-q20',
+    concursoId: 'pcma-investigador',
+    titulo: 'Simulado Real FGV PCMA Delegado 2012 — questões oficiais 11 a 20',
+    subtitulo: 'Recorte oficial verificado da prova FGV de Delegado PCMA 2012: final de Português e início de Legislação Específica, com cartaz oficial e texto-base completo.',
+    banca: 'FGV',
+    anoReferencia: 2012,
+    formato: 'MULTIPLA_ESCOLHA',
+    duracaoMinutos: 25,
+    fatorPenalidade: 0,
+    notaCortePercentual: 50,
+    textosBase: [
+      { id: 'txt-real-fgv2012delegado-drogas-q11-q20', titulo: 'O Brasil e as drogas', referencia: 'Fábio Sérgio do Amaral · caderno oficial FGV Delegado PCMA 2012 · questões 10 a 13', categoria: 'PORTUGUES', paragrafos: ['Algumas recentes notícias divulgadas na mídia, especialmente a que dá conta de que o Brasil ocupa a 2ª colocação no ranking mundial de consumo de cocaína e derivados (crack, por exemplo), atrás apenas dos Estados Unidos, aumentaram a preocupação das autoridades e da população em geral com relação ao problema das drogas em nosso país.', 'Certamente, a indesejada posição no ranking mundial de consumo de drogas levanta a questão sobre o papel de cada entidade pública e de cada cidadão no enfrentamento da questão das drogas. Contudo, é preciso avaliar inúmeros outros aspectos na constante busca de aperfeiçoamento da atividade de cada envolvido, de forma que se possa dar a devida contribuição para o enfrentamento da questão com eficiência.', 'O combate militarizado ao tráfico, de forma isolada, certamente será medida ineficiente na luta contra as drogas. Seu efeito, ao contrário, somente aumentará o custo da operação do tráfico, o que aumentará ainda mais sua lucratividade e fomentará a corrupção.'] },
+      { id: 'txt-real-fgv2012delegado-cartaz-q14-q15', titulo: 'Cartaz Vida eu quero — questões 14 e 15', referencia: 'Caderno oficial FGV Delegado PCMA 2012 · questões 14 e 15', categoria: 'PORTUGUES', paragrafos: ['O cartaz oficial “Vida eu quero! Drogas, tô fora!” foi extraído diretamente do caderno e é exibido nas questões 14 e 15.', 'Gabarito definitivo oficial FGV verificado para Tipo 1 Branca.'] },
+      { id: 'txt-real-fgv2012delegado-legislacao-q16-q20', titulo: 'Legislação Específica — questões 16 a 20', referencia: 'Caderno oficial FGV Delegado PCMA 2012 · questões 16 a 20', categoria: 'LEGISLACAO_ESPECIAL', paragrafos: ['Questões baseadas no Estatuto dos Servidores Públicos do Estado do Maranhão, na Lei Estadual nº 8.508/06 e na Constituição do Estado do Maranhão.', 'Gabarito definitivo oficial FGV verificado para Tipo 1 Branca.'] }
+    ],
+    blocos: [
+      { id: 'bloco-real-fgv2012delegado-portugues-q11-q15', nome: 'Questões 11–15 — Língua Portuguesa', descricao: 'Inferência, função textual, valores semânticos e leitura de cartaz.', notaMinimaBloco: 3, questoesIds: QUESTOES_REAIS_FGV_PCMA_DELEGADO_2012_Q11_Q20.slice(0, 5).map((q) => q.id) },
+      { id: 'bloco-real-fgv2012delegado-legislacao-q16-q20', nome: 'Questões 16–20 — Legislação Específica', descricao: 'Estatuto estadual, Lei 8.508/06 e Constituição do Maranhão.', notaMinimaBloco: 3, questoesIds: QUESTOES_REAIS_FGV_PCMA_DELEGADO_2012_Q11_Q20.slice(5, 10).map((q) => q.id) }
+    ],
+    questoes: QUESTOES_REAIS_FGV_PCMA_DELEGADO_2012_Q11_Q20.map((q) => ({
+      ...q,
+      textoBaseId: q.numeroOriginal && q.numeroOriginal <= 13 ? 'txt-real-fgv2012delegado-drogas-q11-q20' : q.numeroOriginal && q.numeroOriginal <= 15 ? 'txt-real-fgv2012delegado-cartaz-q14-q15' : 'txt-real-fgv2012delegado-legislacao-q16-q20',
+      blocoId: q.numeroOriginal && q.numeroOriginal <= 15 ? 'bloco-real-fgv2012delegado-portugues-q11-q15' : 'bloco-real-fgv2012delegado-legislacao-q16-q20',
     })),
   },
   {
