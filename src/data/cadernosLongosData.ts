@@ -38,6 +38,7 @@ import {
   QUESTOES_REAIS_FGV_PCRN_2020_DELEGADO_Q21_Q30,
   QUESTOES_REAIS_FGV_PCRN_2020_DELEGADO_Q31_Q40,
   QUESTOES_REAIS_FGV_PCRN_2020_DELEGADO_Q41_Q50,
+  QUESTOES_REAIS_FGV_PCRN_2020_DELEGADO_Q51_Q60,
   QUESTOES_REAIS_FGV_PCMA_2012_Q21_Q30,
   QUESTOES_REAIS_FGV_PCMA_2012_Q31_Q40,
   QUESTOES_REAIS_FGV_PCMA_DELEGADO_2012_Q1_Q10,
@@ -5317,6 +5318,16 @@ const CADERNOS_COMPLETOS_RAW: CadernoCompletoRaw[] = [
     textosBase: [{ id: 'txt-real-fgvpcrn2020del-q41-q50', titulo: 'Recorte oficial q41–50', referencia: 'Caderno oficial FGV PCRN Delegado 2021 — Processual Penal/Legislação Extravagante', categoria: 'LEGISLACAO_ESPECIAL', paragrafos: ['As questões 41 a 45 encerram Direito Processual Penal e as questões 46 a 50 iniciam legislação penal e processual penal extravagante.'] }],
     blocos: [{ id: 'bloco-real-fgvpcrn2020del-q41-q50', nome: 'Questões 41–50 — Processual Penal e legislação extravagante', descricao: 'Busca e apreensão, habeas corpus, custódia, sequestro, Maria da Penha, drogas e armas.', notaMinimaBloco: 5, questoesIds: Array.from({ length: 10 }, (_, i) => `real-fgvpcrn2020del-q${i + 41}`) }],
     questoes: QUESTOES_REAIS_FGV_PCRN_2020_DELEGADO_Q41_Q50.map((q) => ({ ...q, textoBaseId: 'txt-real-fgvpcrn2020del-q41-q50', blocoId: 'bloco-real-fgvpcrn2020del-q41-q50' })),
+  },
+
+  {
+    id: 'caderno-real-fgv-pcrn2020del-q51-q60', concursoId: 'pcma-investigador',
+    titulo: 'Simulado Real FGV PCRN Delegado 2021 — questões oficiais 51 a 60',
+    subtitulo: 'Recorte oficial verificado da prova FGV PCRN Delegado de Polícia Civil Substituto 2021 Tipo 1 Branca: legislação penal e processual penal extravagante.',
+    banca: 'FGV', anoReferencia: 2021, formato: 'MULTIPLA_ESCOLHA', duracaoMinutos: 30, fatorPenalidade: 0, notaCortePercentual: 50,
+    textosBase: [{ id: 'txt-real-fgvpcrn2020del-q51-q60', titulo: 'Recorte oficial q51–60', referencia: 'Caderno oficial FGV PCRN Delegado 2021 — Legislação Extravagante', categoria: 'LEGISLACAO_ESPECIAL', paragrafos: ['As questões 51 a 60 abordam trânsito, execução penal, ordem tributária, licitações, organização criminosa, Juizados, prisão temporária e legislação de drogas.'] }],
+    blocos: [{ id: 'bloco-real-fgvpcrn2020del-q51-q60', nome: 'Questões 51–60 — Legislação penal e processual extravagante', descricao: 'Leis especiais de trânsito, drogas, organização criminosa, licitações, execução e prisão temporária.', notaMinimaBloco: 5, questoesIds: Array.from({ length: 10 }, (_, i) => `real-fgvpcrn2020del-q${i + 51}`) }],
+    questoes: QUESTOES_REAIS_FGV_PCRN_2020_DELEGADO_Q51_Q60.map((q) => ({ ...q, textoBaseId: 'txt-real-fgvpcrn2020del-q51-q60', blocoId: 'bloco-real-fgvpcrn2020del-q51-q60' })),
   },
 ];
 
