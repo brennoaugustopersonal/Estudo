@@ -34,6 +34,7 @@ import {
   QUESTOES_REAIS_FGV_PCRJ_2021_INSPETOR_Q81_Q90,
   QUESTOES_REAIS_FGV_PCRJ_2021_INSPETOR_Q91_Q100,
   QUESTOES_REAIS_FGV_PCRN_2020_DELEGADO_Q1_Q10,
+  QUESTOES_REAIS_FGV_PCRN_2020_DELEGADO_Q11_Q20,
   QUESTOES_REAIS_FGV_PCMA_2012_Q21_Q30,
   QUESTOES_REAIS_FGV_PCMA_2012_Q31_Q40,
   QUESTOES_REAIS_FGV_PCMA_DELEGADO_2012_Q1_Q10,
@@ -5273,6 +5274,16 @@ const CADERNOS_COMPLETOS_RAW: CadernoCompletoRaw[] = [
     textosBase: [{ id: 'txt-real-fgvpcrn2020del-q1-q10', titulo: 'Recorte oficial q1–10', referencia: 'Caderno oficial FGV PCRN Delegado 2021 — Direito Constitucional', categoria: 'LEGISLACAO_ESPECIAL', paragrafos: ['As questões 1 a 10 abordam responsabilidade estatal, direitos fundamentais, medida provisória, inquérito sigiloso, hermenêutica constitucional, controle de constitucionalidade e imunidades.'] }],
     blocos: [{ id: 'bloco-real-fgvpcrn2020del-q1-q10', nome: 'Questões 1–10 — Direito Constitucional', descricao: 'Responsabilidade estatal, direitos fundamentais, processo legislativo e controle de constitucionalidade.', notaMinimaBloco: 5, questoesIds: Array.from({ length: 10 }, (_, i) => `real-fgvpcrn2020del-q${i + 1}`) }],
     questoes: QUESTOES_REAIS_FGV_PCRN_2020_DELEGADO_Q1_Q10.map((q) => ({ ...q, textoBaseId: 'txt-real-fgvpcrn2020del-q1-q10', blocoId: 'bloco-real-fgvpcrn2020del-q1-q10' })),
+  },
+
+  {
+    id: 'caderno-real-fgv-pcrn2020del-q11-q20', concursoId: 'pcma-investigador',
+    titulo: 'Simulado Real FGV PCRN Delegado 2021 — questões oficiais 11 a 20',
+    subtitulo: 'Recorte oficial verificado da prova FGV PCRN Delegado de Polícia Civil Substituto 2021 Tipo 1 Branca: fim de Constitucional e início de Penal.',
+    banca: 'FGV', anoReferencia: 2021, formato: 'MULTIPLA_ESCOLHA', duracaoMinutos: 30, fatorPenalidade: 0, notaCortePercentual: 50,
+    textosBase: [{ id: 'txt-real-fgvpcrn2020del-q11-q20', titulo: 'Recorte oficial q11–20', referencia: 'Caderno oficial FGV PCRN Delegado 2021 — Constitucional/Penal', categoria: 'LEGISLACAO_ESPECIAL', paragrafos: ['As questões 11 a 15 fecham Direito Constitucional e as questões 16 a 20 iniciam Direito Penal.'] }],
+    blocos: [{ id: 'bloco-real-fgvpcrn2020del-q11-q20', nome: 'Questões 11–20 — Constitucional e Penal', descricao: 'Direitos políticos, acessibilidade, competência judicial, reincidência, omissão imprópria, arrependimento posterior e legítima defesa.', notaMinimaBloco: 5, questoesIds: Array.from({ length: 10 }, (_, i) => `real-fgvpcrn2020del-q${i + 11}`) }],
+    questoes: QUESTOES_REAIS_FGV_PCRN_2020_DELEGADO_Q11_Q20.map((q) => ({ ...q, textoBaseId: 'txt-real-fgvpcrn2020del-q11-q20', blocoId: 'bloco-real-fgvpcrn2020del-q11-q20' })),
   },
 ];
 
