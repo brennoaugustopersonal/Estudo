@@ -27,6 +27,7 @@ import {
   QUESTOES_REAIS_FGV_PCMA_DELEGADO_2012_Q61_Q65,
   QUESTOES_REAIS_FGV_PCMA_DELEGADO_2012_Q66_Q70,
   QUESTOES_REAIS_FGV_PCMA_DELEGADO_2012_Q71_Q75,
+  QUESTOES_REAIS_FGV_PCMA_DELEGADO_2012_Q76_Q79,
   QUESTOES_REAIS_FGV_PCMA_2012_CONST_ADM,
   QUESTOES_REAIS_FGV_PCMA_2012_FINAL,
   QUESTOES_REAIS_PCMA_2018,
@@ -2382,6 +2383,15 @@ const CADERNOS_COMPLETOS_RAW: CadernoCompletoRaw[] = [
       textoBaseId: 'txt-real-pcma2018-especificas',
       blocoId: 'bloco-real-pcma2018esp-juridico',
     })),
+  },
+  {
+    id: 'caderno-real-fgv-pcmadelegado2012-q76-q79', concursoId: 'pcma-investigador',
+    titulo: 'Simulado Real FGV PCMA Delegado 2012 — questões oficiais 76 a 79',
+    subtitulo: 'Recorte oficial verificado da prova FGV de Delegado PCMA 2012: quatro questões completas iniciais de Direito Processual Penal.',
+    banca: 'FGV', anoReferencia: 2012, formato: 'MULTIPLA_ESCOLHA', duracaoMinutos: 12, fatorPenalidade: 0, notaCortePercentual: 50,
+    textosBase: [{ id: 'txt-real-fgv2012delegado-cpp-q76-q79', titulo: 'Direito Processual Penal — questões 76 a 79', referencia: 'Caderno oficial FGV Delegado PCMA 2012 · questões 76 a 79', categoria: 'LEGISLACAO_ESPECIAL', paragrafos: ['Questões incluídas: 76 a 79, completas.', 'Temas: competência territorial, prazo de inquérito na Lei de Drogas, arquivamento do inquérito e conexão/continência.', 'A q77 preserva a chave oficial D e documenta a tensão com a redação legal reproduzida na alternativa C.', 'Gabarito definitivo oficial FGV verificado para Tipo 1 Branca.'] }],
+    blocos: [{ id: 'bloco-real-fgv2012delegado-cpp-q76-q79', nome: 'Questões 76–79 — Direito Processual Penal', descricao: 'Competência, inquérito e regras de investigação.', notaMinimaBloco: 2, questoesIds: QUESTOES_REAIS_FGV_PCMA_DELEGADO_2012_Q76_Q79.map((q) => q.id) }],
+    questoes: QUESTOES_REAIS_FGV_PCMA_DELEGADO_2012_Q76_Q79.map((q) => ({ ...q, textoBaseId: 'txt-real-fgv2012delegado-cpp-q76-q79', blocoId: 'bloco-real-fgv2012delegado-cpp-q76-q79' })),
   },
   {
     id: 'caderno-real-fgv-pcmadelegado2012-q71-q75', concursoId: 'pcma-investigador',

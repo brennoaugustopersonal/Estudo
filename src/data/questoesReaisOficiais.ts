@@ -1114,6 +1114,58 @@ function itemFgv2012Delegado(args: Omit<ItemMcOficialInput, 'id' | 'concursoAlvo
 
 
 
+
+export const QUESTOES_REAIS_FGV_PCMA_DELEGADO_2012_Q76_Q79: Questao[] = [
+  itemFgv2012Delegado({
+    numero: 76, disciplinaId: 'dir-processual-penal', disciplinaNome: 'Direito Processual Penal',
+    topicoId: 'fgv2012delegado-q76', topicoNome: 'Competência territorial e juiz natural', enunciado: 'Em respeito ao princípio do juiz natural, o julgamento de determinado processo deve ser realizado por um juiz competente, de acordo com as regras constitucionais e legais sobre o tema. De acordo com a Constituição da República, com a legislação em matéria penal e com a jurisprudência dominante do Superior Tribunal de Justiça em matéria de competência, assinale a afirmativa correta.',
+    alternativas: [
+      'Para a definição do momento da prática de um crime, adota-se a Teoria da Atividade. Contudo, no momento de definir a competência territorial para julgamento, qualquer que seja o crime cometido, o critério adotado é o da Teoria do Resultado.',
+      'O juiz de direito vinculado ao Tribunal de Justiça do Maranhão que cometer um crime de homicídio doloso na Bahia, deverá ser julgado pelo Tribunal do Júri do Maranhão, tendo em vista que o critério da territorialidade fica afastado diante da existência de foro por prerrogativa de função.',
+      'Eventualmente, para facilitar a instrução probatória, poderá ser competente o juízo do local em que o crime foi praticado, ainda que o local da consumação seja diverso.',
+      'O Delegado de Polícia do Maranhão que cometer um crime de homicídio doloso na Bahia, deverá ser julgado pelo Tribunal de Justiça do Maranhão, tendo em vista que o critério da territorialidade fica afastado diante da existência de foro por prerrogativa de função.',
+      'Tratando-se de infração continuada ou permanente, praticada em território de duas ou mais jurisdições, a competência será definida pelo local em que foi iniciada a prática da conduta criminosa.',
+    ],
+    gabarito: 'C', explicacao: 'A competência territorial pode ser fixada pelo lugar da ação ou omissão, ainda que a consumação ocorra em local diverso; a alternativa C reproduz corretamente essa possibilidade prevista no CPP.', erroComum: 'Confundir teoria da atividade para momento do crime com critérios legais de competência territorial.', conceito: 'Competência territorial e juiz natural', armadilha: 'Tratar todo crime como julgado exclusivamente onde ocorre o resultado.', estrategia: 'Separe momento consumativo, lugar da ação/omissão, lugar do resultado e regras especiais de foro.',
+  }),
+  itemFgv2012Delegado({
+    numero: 77, disciplinaId: 'dir-processual-penal', disciplinaNome: 'Direito Processual Penal',
+    topicoId: 'fgv2012delegado-q77', topicoNome: 'Prazo do inquérito na Lei de Drogas', enunciado: 'Com relação ao prazo para a conclusão do inquérito policial instaurado para apurar a prática do crime de tráfico de entorpecentes, de acordo com a Lei n. 11.343, de 23 de agosto de 2006, assinale a afirmativa correta.',
+    alternativas: [
+      'Será de 10 (dez) dias, se o indiciado estiver preso, e de 30, na hipótese de o indiciado estar solto.',
+      'Não poderá ultrapassar 30 dias, se o indiciado estiver preso.',
+      'Será de 30 dias, se o indiciado estiver preso, e de 90 dias, quando estiver solto, podendo o juiz, ouvido o Ministério Público, mediante pedido justificado da autoridade de polícia judiciária, duplicar tal prazo.',
+      'Excepcionalmente, quando requerido de forma fundamentada pela autoridade de polícia judiciária, ouvido o Ministério Público, poderá ser de 180 dias, se o indiciado estiver solto.',
+      'Será de 30 dias, se o indiciado estiver preso, e de 60 dias, quando estiver solto, podendo o juiz, ouvido o Ministério Público, mediante pedido justificado da autoridade de polícia judiciária, duplicar tal prazo.',
+    ],
+    gabarito: 'D', explicacao: 'A chave oficial definitiva é D: excepcionalmente, com pedido fundamentado da autoridade policial e audiência do Ministério Público, o prazo de 90 dias para indiciado solto pode ser duplicado e chegar a 180 dias. A questão é problemática porque a alternativa C também reproduz a regra legal básica; preservamos a chave oficial e registramos a tensão.', erroComum: 'Decorar apenas o prazo geral do CPP sem observar a regra especial da Lei de Drogas.', conceito: 'Prazo do inquérito na Lei de Drogas', armadilha: 'Confundir prazo inicial com prazo máximo após duplicação judicial excepcional.', estrategia: 'Identifique situação de custódia, prazo-base e possibilidade de duplicação.',
+  }),
+  itemFgv2012Delegado({
+    numero: 78, disciplinaId: 'dir-processual-penal', disciplinaNome: 'Direito Processual Penal',
+    topicoId: 'fgv2012delegado-q78', topicoNome: 'Inquérito policial e arquivamento', enunciado: 'Aury Lopes Júnior leciona que “o inquérito é o ato ou efeito de inquirir, isto é, procurar informações sobre algo, colher informações acerca de um fato, perquirir”. Já o Art. 4º, do CPP destaca que será realizado pela Polícia Judiciária e terá por fim a apuração das infrações penais e sua autoria. A esse respeito, assinale a afirmativa incorreta.',
+    alternativas: [
+      'Entendendo a autoridade policial que o fato apurado não configura crime, deverá realizar o arquivamento do inquérito, evitando o prosseguimento de um constrangimento ilegal sobre o indiciado.',
+      'O réu não é obrigado a participar da reconstituição do crime, pois ninguém é obrigado a produzir prova contra si.',
+      'O sigilo e a indispensabilidade são algumas das características do inquérito policial, repetidamente citadas pela doutrina brasileira.',
+      'Não deve a autoridade policial proibir o acesso do defensor do indiciado aos elementos de prova já documentados no âmbito do procedimento investigatório e que digam respeito ao exercício do direito de defesa.',
+      'Do despacho que indeferir o requerimento de abertura de inquérito caberá recurso para o chefe de Polícia.',
+    ],
+    gabarito: 'A', explicacao: 'A afirmativa incorreta é A porque a autoridade policial não tem competência para arquivar o inquérito; o arquivamento depende de requerimento do Ministério Público e decisão judicial, observado o sistema acusatório.', erroComum: 'Atribuir ao delegado poder final de arquivamento por sua natureza de autoridade investigadora.', conceito: 'Inquérito policial e arquivamento', armadilha: 'Confundir conclusão/indiciamento ou relatório final com arquivamento formal.', estrategia: 'Diferencie atos da autoridade policial, requerimento ministerial e decisão judicial.',
+  }),
+  itemFgv2012Delegado({
+    numero: 79, disciplinaId: 'dir-processual-penal', disciplinaNome: 'Direito Processual Penal',
+    topicoId: 'fgv2012delegado-q79', topicoNome: 'Conexão e continência', enunciado: 'Com relação ao instituto da competência, analise as afirmativas a seguir. I. Na continência, existe pluralidade de agentes e unidade de crime. Já a conexão pode ser identificada em situações de pluralidade de crimes e unidade ou pluralidade de agentes. II. A conexão intersubjetiva por reciprocidade é aquela em que duas ou mais infrações são praticadas ao mesmo tempo, por várias pessoas reunidas. III. A conexão intersubjetiva concursal ocorre quando duas ou mais infrações forem cometidas por várias pessoas em concurso, ainda que não estejam na mesma situação de tempo e lugar. Assinale:',
+    alternativas: [
+      'se somente as afirmativas I e II estiverem corretas.',
+      'se somente as afirmativas I e III estiverem corretas.',
+      'se somente as afirmativas II e III estiverem corretas.',
+      'se somente a afirmativa I estiver correta.',
+      'se somente a afirmativa II estiver correta.',
+    ],
+    gabarito: 'B', explicacao: 'I e III estão corretas: continência envolve pluralidade de agentes e unidade de crime; conexão concursal decorre de infrações cometidas por várias pessoas em concurso, independentemente da mesma situação de tempo e lugar. II é incompleta porque a reciprocidade exige infrações praticadas uma em virtude da outra.', erroComum: 'Tratar mera simultaneidade de crimes como reciprocidade.', conceito: 'Conexão e continência', armadilha: 'Confundir conexão instrumental, concursal e intersubjetiva por reciprocidade.', estrategia: 'Desenhe quem praticou, quantos crimes houve e qual vínculo os relaciona.',
+  }),
+];
+
 export const QUESTOES_REAIS_FGV_PCMA_DELEGADO_2012_Q71_Q75: Questao[] = [
   itemFgv2012Delegado({
     numero: 71, disciplinaId: 'dir-penal', disciplinaNome: 'Direito Penal',
@@ -22527,6 +22579,7 @@ export const QUESTOES_REAIS_OFICIAIS: Questao[] = [
   ...QUESTOES_REAIS_FGV_PCMA_DELEGADO_2012_Q61_Q65,
   ...QUESTOES_REAIS_FGV_PCMA_DELEGADO_2012_Q66_Q70,
   ...QUESTOES_REAIS_FGV_PCMA_DELEGADO_2012_Q71_Q75,
+  ...QUESTOES_REAIS_FGV_PCMA_DELEGADO_2012_Q76_Q79,
   ...QUESTOES_REAIS_FGV_PCMA_2012,
   ...QUESTOES_REAIS_FGV_PCMA_2012_CONST_ADM,
   ...QUESTOES_REAIS_FGV_PCMA_2012_FINAL,
