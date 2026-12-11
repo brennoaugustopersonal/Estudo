@@ -4096,6 +4096,130 @@ export const QUESTOES_REAIS_FGV_PCMA_2012_Q21_Q30: Questao[] = [
 
 
 
+
+export const QUESTOES_REAIS_FGV_PCRJ_2021_Q41_Q50: Questao[] = [
+  itemPcrj2021Investigador({
+    numero: 41, disciplinaId: 'constitucional', disciplinaNome: 'Direito Constitucional',
+    topicoId: 'pcrj2021-q41', topicoNome: 'Prevenção e precaução ambiental', enunciado: 'A fiscalização do Município Beta, ao tomar conhecimento de que determinada incorporadora estava iniciando a construção de um grande empreendimento, constatou que esse proceder poderia gerar significativa degradação ambiental. Nesse caso:',
+    alternativas: [
+      'como não foi causado nenhum dano ambiental, não há nenhuma medida passível de ser adotada ou exigida pela fiscalização;',
+      'tanto o estudo prévio de impacto ambiental como o posterior exigem a demonstração de dano, sob pena de afronta à presunção de inocência;',
+      'ainda que não tenha sido causado dano ambiental, a existência de risco em potencial permite que seja exigido o estudo prévio de impacto ambiental;',
+      'pode ser exigido o estudo de impacto ambiental, mas apenas após a conclusão do empreendimento, já que somente nesse momento será conhecido o seu potencial lesivo;',
+      'o empreendimento pode ser concluído sem nenhum óbice, mas isso não impede a realização de estudos para identificar a forma como irá interagir com o meio ambiente.',
+    ],
+    gabarito: 'C', explicacao: 'A prevenção ambiental autoriza exigir estudo prévio de impacto diante de risco potencial significativo, mesmo antes da consumação de dano. Esperar a consumação inverteria a lógica precautória e preventiva da proteção ambiental.', erroComum: 'Exigir dano já consumado para permitir atuação preventiva da administração ambiental.', conceito: 'Prevenção e precaução ambiental', armadilha: 'Confundir repressão ao dano com prevenção do risco.', estrategia: 'Veja se a atividade é potencialmente poluidora ou degradadora antes de exigir demonstração de dano.',
+  }),
+  itemPcrj2021Investigador({
+    numero: 42, disciplinaId: 'constitucional', disciplinaNome: 'Direito Constitucional',
+    topicoId: 'pcrj2021-q42', topicoNome: 'Prioridade absoluta de crianças e adolescentes', enunciado: 'Antônio, eminente humanista, defende que direitos de crianças, adolescentes e jovens, como saúde, alimentação e educação, devem ser assegurados com absoluta prioridade em relação ao restante da população. Considerando os termos da sistemática constitucional, é correto afirmar que a absoluta prioridade referida por Antônio:',
+    alternativas: [
+      'pode ser consagrada pela lei, não sendo prevista na Constituição da República de 1988;',
+      'é objetivo filosófico, não determinação constitucional ou legal;',
+      'não pertence ao grupo por ele mencionado, mas aos idosos;',
+      'não pode ser acolhida, em razão do princípio da igualdade;',
+      'é, de fato, determinação constitucional.',
+    ],
+    gabarito: 'E', explicacao: 'A Constituição determina que seja assegurada, com absoluta prioridade, a efetivação dos direitos de crianças e adolescentes à vida, saúde, alimentação, educação, esporte, lazer, profissionalização, cultura, dignidade, respeito, liberdade e convivência familiar e comunitária.', erroComum: 'Tratar prioridade absoluta como simples finalidade política sem densidade normativa constitucional.', conceito: 'Prioridade absoluta de crianças e adolescentes', armadilha: 'Confundir norma constitucional operante com recomendação filosófica.', estrategia: 'Associe crianças e adolescentes à cláusula de absoluta prioridade no art. 227.',
+  }),
+  itemPcrj2021Investigador({
+    numero: 43, disciplinaId: 'constitucional', disciplinaNome: 'Direito Constitucional',
+    topicoId: 'pcrj2021-q43', topicoNome: 'Mobilidade da federação', enunciado: 'João e Maria travaram intenso debate a respeito da existência, ou não, de mobilidade intrínseca da federação brasileira, tendo concluído, corretamente, à luz da ordem constitucional, que:',
+    alternativas: [
+      'é possível que se tenha mobilidade máxima, de modo que Estados se separem da Federação, desde que haja decisão da população diretamente interessada por meio de plebiscito;',
+      'a federação é caracterizada justamente pela ausência da referida mobilidade, já que os entes federativos não podem ser objeto de fusão ou desmembramento;',
+      'os Municípios, como entes federativos menores, podem ser redesenhados, nos planos territorial e político, por decisão do Estado em que estejam inseridos;',
+      'tal mobilidade torna possível a incorporação, a subdivisão ou o desmembramento dos Estados para se anexarem a outros ou formarem novos Estados;',
+      'é possível apenas a incorporação e o desmembramento de Municípios, não de Estados, que são caracterizados pela imobilidade.',
+    ],
+    gabarito: 'D', explicacao: 'A federação brasileira admite mobilidade territorial interna por incorporação, subdivisão ou desmembramento de Estados, desde que observados os requisitos constitucionais de consulta popular e aprovação legislativa. Não há, contudo, direito de secessão.', erroComum: 'Confundir mobilidade interna da federação com possibilidade de separação/secessão.', conceito: 'Mobilidade da federação', armadilha: 'Trocar os requisitos de consulta popular e aprovação legislativa por decisão unilateral estadual.', estrategia: 'Distinga reconfiguração interna de ruptura da unidade federativa.',
+  }),
+  itemPcrj2021Investigador({
+    numero: 44, disciplinaId: 'constitucional', disciplinaNome: 'Direito Constitucional',
+    topicoId: 'pcrj2021-q44', topicoNome: 'Direitos políticos e cidadania', enunciado: 'Pedro, servidor público efetivo, foi condenado à sanção de demissão após regular processo administrativo disciplinar, sendo informado, por seu advogado, que, de acordo com o que determina a lei complementar que rege a matéria, sua cidadania foi restringida apenas na acepção passiva. A explicação do advogado indica que Pedro:',
+    alternativas: [
+      'está inelegível;',
+      'perdeu os direitos políticos;',
+      'sofreu a sanção de inabilitação;',
+      'está com os direitos políticos suspensos;',
+      'não preenche nenhuma das condições de elegibilidade.',
+    ],
+    gabarito: 'A', explicacao: 'A chave oficial é A: a restrição da cidadania na acepção passiva indica inelegibilidade, porque impede que Pedro seja votado ou ocupe cargo eletivo. A formulação é sutil e deve ser lida na linha adotada pela banca.', erroComum: 'Confundir perda, suspensão e mera inelegibilidade como se fossem institutos idênticos.', conceito: 'Direitos políticos e cidadania', armadilha: 'Achar que toda restrição de cidadania significa suspensão, sem atentar para a acepção indicada pela banca.', estrategia: 'Identifique se a questão fala em perda, suspensão ou inelegibilidade e verifique a chave oficial com cautela.',
+  }),
+  itemPcrj2021Investigador({
+    numero: 45, disciplinaId: 'constitucional', disciplinaNome: 'Direito Constitucional',
+    topicoId: 'pcrj2021-q45', topicoNome: 'Gratuidade do direito de petição', enunciado: 'Maria, no exercício do direito de petição, compareceu à Secretaria Municipal de Obras para solicitar que fossem adotadas as providências necessárias ao recapeamento asfáltico das ruas do seu bairro. Afinal, a falta de manutenção contribuiu para o aumento dos buracos e os acidentes se multiplicaram. O servidor responsável pelo protocolo solicitou de Maria o comprovante de recolhimento da “taxa de expediente”, o que seria necessário para que o seu pleito fosse apreciado. À luz da sistemática constitucional, a taxa mencionada pelo servidor:',
+    alternativas: [
+      'não pode ser exigida;',
+      'pode ser exigida, desde que prevista em lei orgânica;',
+      'pode ser exigida, desde que prevista em lei ordinária;',
+      'pode ser exigida, desde que fixada em patamares módicos;',
+      'pode ser exigida e será reembolsada se o pleito for acolhido.',
+    ],
+    gabarito: 'A', explicacao: 'O direito de petição é exercido gratuitamente; não é lícita a exigência de taxa de expediente para apreciação do pedido. A prestação de serviço ou emolumento deve ter base legal e finalidade compatível, o que não ocorre no caso.', erroComum: 'Aceitar taxa de baixo valor como se custo módico pudesse legitimar cobrança de direito fundamental gratuito.', conceito: 'Gratuidade do direito de petição', armadilha: 'Confundir gratuidade constitucional com reembolso posterior.', estrategia: 'Quando houver exercício de direito fundamental, desconfie de cobrança prévia de taxa.',
+  }),
+  itemPcrj2021Investigador({
+    numero: 46, disciplinaId: 'administrativo', disciplinaNome: 'Direito Administrativo',
+    topicoId: 'pcrj2021-q46', topicoNome: 'Avaliação de políticas públicas de segurança', enunciado: 'Em tema de regime jurídico-administrativo e de organização administrativa, de acordo com a Constituição da República de 1988, observada a pertinência temática, a Polícia Civil do Estado do Rio de Janeiro, individual ou conjuntamente com outros órgãos e entidades da administração pública, deve:',
+    alternativas: [
+      'abster-se de realizar avaliação das políticas públicas, sob pena de usurpação de competência privativa do governador do Estado;',
+      'abster-se de realizar avaliação das políticas públicas, sob pena de violação do princípio da separação dos poderes e usurpação de competência do Legislativo;',
+      'realizar avaliação das políticas públicas, inclusive com divulgação do objeto a ser avaliado e dos resultados alcançados, na forma da lei;',
+      'realizar planejamento e execução das políticas públicas, vedada a divulgação do objeto a ser avaliado e dos resultados alcançados, por questão de sigilo inerente à área de segurança pública, na forma da lei;',
+      'executar políticas públicas em matéria criminal, previamente planejadas pelo Ministério Público, vedada a divulgação do objeto a ser avaliado e dos resultados alcançados, por questão de sigilo inerente à área de segurança pública, na forma da lei.',
+    ],
+    gabarito: 'C', explicacao: 'A Constituição prevê o dever de avaliação de políticas públicas no âmbito da segurança pública, com participação da comunidade e divulgação do objeto avaliado e dos resultados, na forma da lei.', erroComum: 'Tratar segurança pública como atividade sempre sigilosa, dispensando controle social e transparência legal.', conceito: 'Avaliação de políticas públicas de segurança', armadilha: 'Confundir sigilo operacional pontual com ausência de avaliação e divulgação institucional.', estrategia: 'Diferencie informação operacional sigilosa do dever constitucional de avaliação e transparência.',
+  }),
+  itemPcrj2021Investigador({
+    numero: 47, disciplinaId: 'constitucional', disciplinaNome: 'Direito Constitucional',
+    topicoId: 'pcrj2021-q47', topicoNome: 'Princípios da Lei 14.133/2021', enunciado: 'O procedimento licitatório deve observar os princípios expressos e implícitos da administração pública, assim como aqueles específicos previstos na Lei de Licitações. Nesse contexto, de acordo com a Lei nº 14.133/2021, são exemplos de princípios aplicáveis de forma direta às licitações o:',
+    alternativas: [
+      'da continuidade e o do julgamento subjetivo;',
+      'da vinculação ao edital e o da concentração de funções;',
+      'do julgamento subjetivo e o da vinculação ao edital;',
+      'da vinculação ao instrumento convocatório e o da ausência de motivação;',
+      'da segregação de funções e o do desenvolvimento nacional sustentável.',
+    ],
+    gabarito: 'E', explicacao: 'A Lei nº 14.133/2021 elenca, entre outros, os princípios da segregação de funções e do desenvolvimento nacional sustentável como diretrizes aplicáveis ao procedimento licitatório.', erroComum: 'Confundir princípios expressos com institutos estranhos à nova lei, como julgamento subjetivo e concentração de funções.', conceito: 'Princípios da Lei 14.133/2021', armadilha: 'Decorar apenas o princípio da legalidade e esquecer os princípios licitatórios expressos.', estrategia: 'Separe o elenco legal específico de princípios administrativos genéricos.',
+  }),
+  itemPcrj2021Investigador({
+    numero: 48, disciplinaId: 'administrativo', disciplinaNome: 'Direito Administrativo',
+    topicoId: 'pcrj2021-q48', topicoNome: 'Estabilidade e avaliação de desempenho', enunciado: 'Rodrigo é servidor público estável ocupante do cargo de investigador policial da Polícia Civil do Estado Alfa. De acordo com o texto da Constituição da República de 1988, Rodrigo apenas poderá perder o cargo em algumas hipóteses, como, por exemplo:',
+    alternativas: [
+      'em virtude de sentença judicial confirmada em segunda instância, ainda que não transitada em julgado, assegurados o contraditório e a ampla defesa;',
+      'mediante procedimento de avaliação periódica de desempenho, na forma de lei complementar, assegurada a ampla defesa;',
+      'em virtude de sentença judicial, independentemente de confirmação pela segunda instância ou do trânsito em julgado;',
+      'mediante sindicância administrativa disciplinar, iniciada por imputação feita pelo Ministério Público, assegurada a ampla defesa desempenhada pela Defensoria Pública ou advocacia privada;',
+      'mediante processo administrativo disciplinar em que lhe seja assegurada a ampla defesa, sendo que a falta de defesa técnica por advogado ofende a Constituição da República de 1988 e gera nulidade absoluta e insanável.',
+    ],
+    gabarito: 'B', explicacao: 'O servidor estável pode perder o cargo mediante procedimento de avaliação periódica de desempenho, na forma de lei complementar, assegurada ampla defesa. A Constituição exige esse formato específico para a hipótese.', erroComum: 'Confundir avaliação periódica de desempenho com sindicância comum ou PAD.', conceito: 'Estabilidade e avaliação de desempenho', armadilha: 'Achar que mera ampla defesa em qualquer procedimento já autoriza demissão do servidor estável.', estrategia: 'Vincule a hipótese de avaliação de desempenho à exigência de lei complementar e ampla defesa.',
+  }),
+  itemPcrj2021Investigador({
+    numero: 49, disciplinaId: 'administrativo', disciplinaNome: 'Direito Administrativo',
+    topicoId: 'pcrj2021-q49', topicoNome: 'Poderes administrativos', enunciado: 'O secretário de Estado de Polícia Civil do Rio de Janeiro editou a Resolução Sepol nº 282, de 20 de agosto de 2021, que disciplina a rotina administrativa para a concessão de passagens aéreas e diárias, no âmbito daquela secretaria, e dá outras providências. O poder administrativo que embasou diretamente a edição da citada resolução, conferindo ao administrador público a possibilidade de expedir normas gerais complementares à lei, é o poder:',
+    alternativas: [
+      'legiferante;',
+      'disciplinar;',
+      'normativo;',
+      'legislativo;',
+      'hierárquico.',
+    ],
+    gabarito: 'C', explicacao: 'O poder normativo ou regulamentar permite à administração expedir atos gerais para complementar a lei, sem inovar contra ela. “Poder disciplinar”, em doutrina usual, trata de punição interna de servidores e particulares vinculados.', erroComum: 'Confundir poder normativo/regulamentar com poder disciplinar pelo uso cotidiano da palavra disciplinar.', conceito: 'Poderes administrativos', armadilha: 'Usar nomes parecidos sem observar o conteúdo jurídico do poder exercido.', estrategia: 'Pergunte se o ato complementa lei geral ou pune alguém; complementar indica poder normativo/regulamentar.',
+  }),
+  itemPcrj2021Investigador({
+    numero: 50, disciplinaId: 'administrativo', disciplinaNome: 'Direito Administrativo',
+    topicoId: 'pcrj2021-q50', topicoNome: 'Elementos do ato administrativo', enunciado: 'Em matéria de ato administrativo, competência administrativa pode ser definida como a atribuição normativa da legitimação para a prática de um ato administrativo. De acordo com a doutrina de Direito Administrativo, são características da competência administrativa:',
+    alternativas: [
+      'imprescritível, improrrogável e irrenunciável;',
+      'indelegável, irrenunciável e prorrogável;',
+      'indisponível, indelegável e renunciável;',
+      'imprescritível, prorrogável e renunciável;',
+      'indelegável, prorrogável e imprescritível.',
+    ],
+    gabarito: 'A', explicacao: 'Na doutrina administrativista, a competência é indelegável, irrenunciável, improrrogável e imprescritível. A opção A reúne três dessas características; prorrogar ou renunciar contrariaria a natureza vinculada da competência.', erroComum: 'Tratar competência como livremente delegável ou renunciável pelo agente público.', conceito: 'Elementos do ato administrativo', armadilha: 'Confundir competência legal vinculada com poder discricionário de delegar, prorrogar ou renunciar.', estrategia: 'Marque improrrogabilidade, irrenunciabilidade e indelegabilidade como núcleo da competência.',
+  }),
+];
+
 export const QUESTOES_REAIS_FGV_PCRJ_2021_Q31_Q40: Questao[] = [
   itemPcrj2021Investigador({
     numero: 31, disciplinaId: 'constitucional', disciplinaNome: 'Direito Constitucional',
@@ -23303,6 +23427,7 @@ export const QUESTOES_REAIS_OFICIAIS: Questao[] = [
   ...QUESTOES_REAIS_FGV_PCRJ_2021_Q11_Q20,
   ...QUESTOES_REAIS_FGV_PCRJ_2021_Q21_Q30,
   ...QUESTOES_REAIS_FGV_PCRJ_2021_Q31_Q40,
+  ...QUESTOES_REAIS_FGV_PCRJ_2021_Q41_Q50,
   ...QUESTOES_REAIS_FGV_PCMA_2012_Q21_Q30,
   ...QUESTOES_REAIS_FGV_PCMA_2012_Q31_Q40,
   ...QUESTOES_REAIS_FGV_PCMA_DELEGADO_2012_Q1_Q10,
