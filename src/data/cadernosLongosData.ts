@@ -23,6 +23,7 @@ import {
   QUESTOES_REAIS_FGV_PCMA_DELEGADO_2012_Q41_Q45,
   QUESTOES_REAIS_FGV_PCMA_DELEGADO_2012_Q46_Q50,
   QUESTOES_REAIS_FGV_PCMA_DELEGADO_2012_Q51_Q55,
+  QUESTOES_REAIS_FGV_PCMA_DELEGADO_2012_Q56_Q60,
   QUESTOES_REAIS_FGV_PCMA_2012_CONST_ADM,
   QUESTOES_REAIS_FGV_PCMA_2012_FINAL,
   QUESTOES_REAIS_PCMA_2018,
@@ -2378,6 +2379,15 @@ const CADERNOS_COMPLETOS_RAW: CadernoCompletoRaw[] = [
       textoBaseId: 'txt-real-pcma2018-especificas',
       blocoId: 'bloco-real-pcma2018esp-juridico',
     })),
+  },
+  {
+    id: 'caderno-real-fgv-pcmadelegado2012-q56-q60', concursoId: 'pcma-investigador',
+    titulo: 'Simulado Real FGV PCMA Delegado 2012 — questões oficiais 56 a 60',
+    subtitulo: 'Recorte oficial verificado da prova FGV de Delegado PCMA 2012: cinco questões completas finais de Direito Civil e Empresarial.',
+    banca: 'FGV', anoReferencia: 2012, formato: 'MULTIPLA_ESCOLHA', duracaoMinutos: 15, fatorPenalidade: 0, notaCortePercentual: 50,
+    textosBase: [{ id: 'txt-real-fgv2012delegado-civil-q56-q60', titulo: 'Direito Civil e Empresarial — questões 56 a 60', referencia: 'Caderno oficial FGV Delegado PCMA 2012 · questões 56 a 60', categoria: 'LEGISLACAO_ESPECIAL', paragrafos: ['Questões incluídas: 56 a 60, completas.', 'Temas: prescrição contra incapaz, obrigações solidárias, formação de contratos, recuperação judicial e endosso-mandato.', 'Gabarito definitivo oficial FGV verificado para Tipo 1 Branca.'] }],
+    blocos: [{ id: 'bloco-real-fgv2012delegado-civil-q56-q60', nome: 'Questões 56–60 — Direito Civil e Empresarial', descricao: 'Obrigações, contratos, recuperação empresarial e títulos de crédito.', notaMinimaBloco: 3, questoesIds: QUESTOES_REAIS_FGV_PCMA_DELEGADO_2012_Q56_Q60.map((q) => q.id) }],
+    questoes: QUESTOES_REAIS_FGV_PCMA_DELEGADO_2012_Q56_Q60.map((q) => ({ ...q, textoBaseId: 'txt-real-fgv2012delegado-civil-q56-q60', blocoId: 'bloco-real-fgv2012delegado-civil-q56-q60' })),
   },
   {
     id: 'caderno-real-fgv-pcmadelegado2012-q51-q55', concursoId: 'pcma-investigador',

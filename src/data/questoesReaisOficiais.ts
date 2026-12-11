@@ -1110,6 +1110,70 @@ function itemFgv2012Delegado(args: Omit<ItemMcOficialInput, 'id' | 'concursoAlvo
 
 
 
+
+export const QUESTOES_REAIS_FGV_PCMA_DELEGADO_2012_Q56_Q60: Questao[] = [
+  itemFgv2012Delegado({
+    numero: 56, disciplinaId: 'direito-digital-civil-agrario-ambiental', disciplinaNome: 'Direito Civil e Empresarial',
+    topicoId: 'fgv2012delegado-q56', topicoNome: 'Prescrição contra relativamente incapaz', enunciado: 'Pedro, relativamente incapaz, assistido por João, celebrou um negócio jurídico com Maria. O contrato possuía uma cláusula prevendo a majoração do prazo prescricional. Considerando o fato narrado, assinale a afirmativa correta.',
+    alternativas: [
+      'Em razão de Pedro ser absolutamente incapaz, o prazo prescricional pode ser majorado por acordo das partes.',
+      'A prescrição só pode ser alegada em 1º grau de jurisdição, pela parte a quem aproveita.',
+      'Pedro pode acionar João, caso este dê causa à prescrição, ou não a alegue oportunamente.',
+      'A renúncia da prescrição só valerá se for expressa e for feita depois que a prescrição se consumar.',
+      'Corre a prescrição contra absolutamente incapaz.',
+    ],
+    gabarito: 'C', explicacao: 'A prescrição corre contra relativamente incapaz, mas este pode agir contra o representante/assistente que tenha dado causa à prescrição ou deixado de alegá-la oportunamente. Por isso a chave oficial é C.', erroComum: 'Confundir relativa e absoluta incapacidade ou tratar a majoração convencional como livre.', conceito: 'Prescrição contra relativamente incapaz', armadilha: 'Esquecer a responsabilização do representante/assistente pela perda da ação.', estrategia: 'Identifique o tipo de incapacidade e a conduta do assistente antes de avaliar a prescrição.',
+  }),
+  itemFgv2012Delegado({
+    numero: 57, disciplinaId: 'direito-digital-civil-agrario-ambiental', disciplinaNome: 'Direito Civil e Empresarial',
+    topicoId: 'fgv2012delegado-q57', topicoNome: 'Obrigações solidárias', enunciado: 'João, Joaquim e Manoel são devedores solidários da quantia de R$ 150.000,00 a Paulo Roberto. No dia do vencimento, apenas Manoel honrou com o pagamento de sua quota-parte. Considerando o fato narrado, assinale a afirmativa incorreta.',
+    alternativas: [
+      'A solidariedade entre os devedores não pode ser presumida, devendo resultar da lei ou da vontade das partes.',
+      'Paulo Roberto não tem direito de exigir e de receber de um ou de todos os devedores, parcial ou totalmente, a dívida comum.',
+      'Caso Manoel tivesse satisfeito a dívida por inteiro, teria direito a exigir de cada um dos co-devedores a sua quota.',
+      'Se João falecer deixando herdeiros, nenhum destes será obrigado a pagar senão a quota que corresponder ao seu quinhão hereditário, pois a obrigação é divisível.',
+      'Caso um dos devedores solidários seja demandado, pode opor ao credor as exceções que lhe forem pessoais e as comuns a todos.',
+    ],
+    gabarito: 'B', explicacao: 'A afirmativa incorreta é B: na solidariedade passiva, o credor pode exigir e receber de um ou de todos os devedores, parcial ou totalmente, a dívida comum.', erroComum: 'Esquecer que o pagamento de apenas uma quota por um devedor não extingue a solidariedade pelo restante.', conceito: 'Obrigações solidárias', armadilha: 'Confundir ação regressiva interna entre co-devedores com a faculdade externa do credor.', estrategia: 'Separe relação externa credor-devedores da relação interna de regresso.',
+  }),
+  itemFgv2012Delegado({
+    numero: 58, disciplinaId: 'direito-digital-civil-agrario-ambiental', disciplinaNome: 'Direito Civil e Empresarial',
+    topicoId: 'fgv2012delegado-q58', topicoNome: 'Formação dos contratos e retratação da proposta', enunciado: 'A respeito da formação dos contratos, assinale a afirmativa incorreta.',
+    alternativas: [
+      'Considera-se celebrado o contrato no lugar em que foi proposto.',
+      'A proposta deixa de ser obrigatória se, feita sem prazo a pessoa presente, não foi imediatamente aceita.',
+      'Será considerada nova proposta a aceitação fora do prazo, com adições, restrições, ou modificações.',
+      'A proposta de contrato obriga o proponente, se o contrário não resultar dos termos dela, da natureza do negócio, ou das circunstâncias do caso.',
+      'Continua sendo obrigatória a proposta mesmo se, antes dela, ou simultaneamente, chegar ao conhecimento da outra parte a retratação do proponente.',
+    ],
+    gabarito: 'E', explicacao: 'A afirmativa incorreta é E: se a retratação chega antes ou simultaneamente à proposta ao conhecimento do destinatário, a proposta deixa de ser obrigatória.', erroComum: 'Confundir retratação eficaz com revogação posterior à recepção da proposta.', conceito: 'Formação dos contratos e retratação da proposta', armadilha: 'Ignorar o momento em que a retratação chega ao conhecimento do destinatário.', estrategia: 'Compare tempos de chegada da proposta e da retratação.',
+  }),
+  itemFgv2012Delegado({
+    numero: 59, disciplinaId: 'direito-digital-civil-agrario-ambiental', disciplinaNome: 'Direito Civil e Empresarial',
+    topicoId: 'fgv2012delegado-q59', topicoNome: 'Recuperação extrajudicial e judicial', enunciado: 'Sociedade empresária regular, atuando desde 2009 no mercado imobiliário em Tuntum, obteve a homologação de plano de recuperação extrajudicial. Decorridos 18 (dezoito) meses da homologação, com o agravamento substancial de sua situação financeira e incapacidade de cumprir o plano, a devedora viu-se obrigada, em 2012, a requerer recuperação judicial, que não teve deferido seu processamento pelo juiz por não ter a sociedade atendido a requisitos legais. Com base nas disposições da Lei nº 11.101/2005, é possível afirmar que',
+    alternativas: [
+      'A decisão do juiz está correta, porque o devedor não pode requerer recuperação judicial enquanto estiver pendente o cumprimento de plano de recuperação extrajudicial.',
+      'A decisão do juiz não está correta, porque o devedor pode requerer recuperação judicial, se decorridos mais de 2 (dois) anos da data da homologação do plano de recuperação.',
+      'A decisão do juiz está correta, porque o devedor somente poderia requerer recuperação judicial se tivesse decorrido mais de 5 (cinco) anos da data da homologação do plano de recuperação.',
+      'A decisão do juiz está correta, porque a recuperação judicial não se aplica às sociedades que atuam no mercado imobiliário, por não serem empresárias.',
+      'A decisão do juiz não está correta, porque o devedor pode requerer recuperação judicial enquanto estiver pendente o cumprimento de plano de recuperação extrajudicial.',
+    ],
+    gabarito: 'E', explicacao: 'A chave oficial é E: no regime aplicável à prova, o simples cumprimento pendente do plano extrajudicial não impedia o pedido de recuperação judicial, desde que atendidos os requisitos legais; a recusa fundamentada nessa pendência era incorreta.', erroComum: 'Transformar a existência do plano extrajudicial em impedimento automático à recuperação judicial.', conceito: 'Recuperação extrajudicial e judicial', armadilha: 'Confundir prazo de impedimento para nova recuperação com mera pendência de plano extrajudicial.', estrategia: 'Verifique se o requisito invocado decorre de prazo legal específico ou apenas da existência do plano.',
+  }),
+  itemFgv2012Delegado({
+    numero: 60, disciplinaId: 'direito-digital-civil-agrario-ambiental', disciplinaNome: 'Direito Civil e Empresarial',
+    topicoId: 'fgv2012delegado-q60', topicoNome: 'Endosso-mandato e protesto indevido', enunciado: 'Luiz Domingues emitiu uma nota promissória em favor de Alexandre Costa, com pagamento no dia 15/07/2012 na praça de Carutapera. Este endossou a cártula para Humberto de Campos para fins de cobrança. Exercendo fielmente os poderes recebidos do endossante, o endossatário levou o título a protesto, que foi lavrado pelo tabelião. Ocorre que a dívida já havia sido paga antes do aponte do título, sem que Humberto de Campos tenha sido informado do fato pelo endossante. Com base nas informações prestadas, assinale a afirmativa correta.',
+    alternativas: [
+      'O endossatário responde, independentemente de culpa, pelos danos decorrentes do aponte indevido do título a protesto.',
+      'O endossatário não responde pelos danos decorrentes de protesto indevido porque o título já havia sido pago antes do protesto.',
+      'O endossatário não responde pelos danos decorrentes de protesto indevido porque não extrapolou os poderes de mandatário.',
+      'O endossante e o endossatário respondem solidariamente pelos danos decorrentes de protesto indevido pelo simples aponte do título a protesto.',
+      'O endossatário não responde pelos danos decorrentes de protesto indevido porque o endosso-mandato não lhe transfere o domínio da cártula.',
+    ],
+    gabarito: 'C', explicacao: 'O endossatário agiu fielmente dentro dos poderes de cobrança recebidos e não foi informado do pagamento; sem extrapolação do mandato, não responde pelos danos do protesto indevido. Por isso a chave oficial é C.', erroComum: 'Atribuir responsabilidade objetiva ao endossatário-mandatário que apenas exerceu os poderes conferidos.', conceito: 'Endosso-mandato e protesto indevido', armadilha: 'Confundir não transferência de domínio com ausência de poderes de cobrança/protesto.', estrategia: 'Analise separadamente poderes conferidos, informação disponível ao mandatário e eventual extrapolação do mandato.',
+  }),
+];
+
 export const QUESTOES_REAIS_FGV_PCMA_DELEGADO_2012_Q51_Q55: Questao[] = [
   itemFgv2012Delegado({
     numero: 51, disciplinaId: 'direito-digital-civil-agrario-ambiental', disciplinaNome: 'Direito Civil e Empresarial',
@@ -22279,6 +22343,7 @@ export const QUESTOES_REAIS_OFICIAIS: Questao[] = [
   ...QUESTOES_REAIS_FGV_PCMA_DELEGADO_2012_Q41_Q45,
   ...QUESTOES_REAIS_FGV_PCMA_DELEGADO_2012_Q46_Q50,
   ...QUESTOES_REAIS_FGV_PCMA_DELEGADO_2012_Q51_Q55,
+  ...QUESTOES_REAIS_FGV_PCMA_DELEGADO_2012_Q56_Q60,
   ...QUESTOES_REAIS_FGV_PCMA_2012,
   ...QUESTOES_REAIS_FGV_PCMA_2012_CONST_ADM,
   ...QUESTOES_REAIS_FGV_PCMA_2012_FINAL,
