@@ -44,6 +44,7 @@ import {
   QUESTOES_REAIS_FGV_PCRN_2020_DELEGADO_Q81_Q90,
   QUESTOES_REAIS_FGV_PCRN_2020_DELEGADO_Q91_Q100,
   QUESTOES_REAIS_FGV_PCAM_2021_DELEGADO_Q1_Q10,
+  QUESTOES_REAIS_FGV_PCAM_2021_DELEGADO_Q11_Q20,
   QUESTOES_REAIS_FGV_PCMA_2012_Q21_Q30,
   QUESTOES_REAIS_FGV_PCMA_2012_Q31_Q40,
   QUESTOES_REAIS_FGV_PCMA_DELEGADO_2012_Q1_Q10,
@@ -5383,6 +5384,16 @@ const CADERNOS_COMPLETOS_RAW: CadernoCompletoRaw[] = [
     textosBase: [{ id: 'txt-real-fgvpcam2021del-q1-q10', titulo: 'Recorte oficial q1–10', referencia: 'Caderno oficial FGV PCAM Delegado 2021 — Direito Constitucional', categoria: 'LEGISLACAO_ESPECIAL', paragrafos: ['As questões 1 a 10 tratam de classificação da Constituição, controle de constitucionalidade, reforma, nacionalidade, elegibilidade e acesso à informação.'] }],
     blocos: [{ id: 'bloco-real-fgvpcam2021del-q1-q10', nome: 'Questões 1–10 — Direito Constitucional', descricao: 'Classificação da Constituição, ADO/ADPF, mutação, reforma, regime jurídico, nacionalidade, mandado de injunção e informação pública.', notaMinimaBloco: 5, questoesIds: Array.from({ length: 10 }, (_, i) => `real-fgvpcam2021del-q${i + 1}`) }],
     questoes: QUESTOES_REAIS_FGV_PCAM_2021_DELEGADO_Q1_Q10.map((q) => ({ ...q, textoBaseId: 'txt-real-fgvpcam2021del-q1-q10', blocoId: 'bloco-real-fgvpcam2021del-q1-q10' })),
+  },
+
+  {
+    id: 'caderno-real-fgv-pcam2021del-q11-q20', concursoId: 'pcma-investigador',
+    titulo: 'Simulado Real FGV PCAM Delegado 2021 — questões oficiais 11 a 20',
+    subtitulo: 'Recorte oficial verificado da prova FGV PCAM Delegado de Polícia 4ª Classe 2021 Tipo 1 Branca: final de Constitucional e início de Direito Penal.',
+    banca: 'FGV', anoReferencia: 2021, formato: 'MULTIPLA_ESCOLHA', duracaoMinutos: 30, fatorPenalidade: 0, notaCortePercentual: 50,
+    textosBase: [{ id: 'txt-real-fgvpcam2021del-q11-q20', titulo: 'Recorte oficial q11–20', referencia: 'Caderno oficial FGV PCAM Delegado 2021 — Constitucional/Penal', categoria: 'LEGISLACAO_ESPECIAL', paragrafos: ['As questões 11 a 15 completam o bloco de Direito Constitucional; as questões 16 a 20 iniciam Direito Penal.'] }],
+    blocos: [{ id: 'bloco-real-fgvpcam2021del-q11-q20', nome: 'Questões 11–20 — Constitucional e Penal', descricao: 'Competência, cargos comissionados, imunidades, liberdade de imprensa, garantismo, despenalização e crimes de posse.', notaMinimaBloco: 5, questoesIds: Array.from({ length: 10 }, (_, i) => `real-fgvpcam2021del-q${i + 11}`) }],
+    questoes: QUESTOES_REAIS_FGV_PCAM_2021_DELEGADO_Q11_Q20.map((q) => ({ ...q, textoBaseId: 'txt-real-fgvpcam2021del-q11-q20', blocoId: 'bloco-real-fgvpcam2021del-q11-q20' })),
   },
 ];
 
