@@ -126,6 +126,7 @@ import {
   QUESTOES_REAIS_FGV_PCAM_2021_DELEGADO_Q71_Q80,
   QUESTOES_REAIS_FGV_PCAM_2021_DELEGADO_Q81_Q90,
   QUESTOES_REAIS_FGV_PCAM_2021_DELEGADO_Q91_Q100,
+  QUESTOES_REAIS_FGV_PCMG_2024_DELEGADO_Q1_Q10,
   QUESTOES_REAIS_FGV_PCAM_2021_DELEGADO_Q21_Q30,
   QUESTOES_REAIS_FGV_PCAM_2021_DELEGADO_Q11_Q20,
   QUESTOES_REAIS_FGV_PCMA_2012_Q21_Q30,
@@ -194,7 +195,7 @@ import {
 import { CADERNOS_COMPLETOS_DATA } from '../data/cadernosLongosData';
 
 test('questões reais oficiais possuem procedência, gabarito e comentário por alternativa', () => {
-  assert.equal(QUESTOES_REAIS_OFICIAIS.length, 1828);
+  assert.equal(QUESTOES_REAIS_OFICIAIS.length, 1838);
   assert.ok(QUESTOES_REAIS_OFICIAIS.every((q) => q.tipo === 'REAL'));
   assert.ok(QUESTOES_REAIS_OFICIAIS.every((q) => q.fonteOficialUrl.startsWith('https://')));
   assert.ok(QUESTOES_REAIS_OFICIAIS.every((q) => q.explicacao.length > 40));
@@ -203,15 +204,28 @@ test('questões reais oficiais possuem procedência, gabarito e comentário por 
   assert.ok(QUESTOES_REAIS_OFICIAIS.every((q) => idsBanco.has(q.id)), 'todas as questões reais devem entrar no banco geral');
   assert.equal(
     QUESTOES_DATA.filter((q) => q.tipo === 'REAL').length,
-    1828,
+    1838,
     'somente questões com caderno e gabarito oficial verificados podem permanecer como REAL'
   );
 
+  const caudasDeExtracao = [
+    'CONCURSO PARA POLÍCIA',
+    'Realização',
+    'Direito Administrativo',
+    'Lei Orgânica da PCMG',
+    'Criminalística',
+    'Medicina Legal',
+    'Tipo Branca',
+  ];
   for (const q of QUESTOES_REAIS_OFICIAIS) {
     const letras = (q.alternativas || []).map((a) => a.letra);
     assert.ok(letras.includes(q.gabaritoOficial), `gabarito inválido em ${q.id}`);
     assert.ok(q.justificativaAlternativas, `${q.id} sem análise de alternativas`);
     assert.ok(letras.every((letra) => q.justificativaAlternativas?.[letra]), `${q.id} sem comentário completo`);
+    for (const alternativa of q.alternativas || []) {
+      assert.ok(!caudasDeExtracao.some((cauda) => alternativa.texto.endsWith(cauda)), `${q.id} alternativa ${alternativa.letra} com cauda de extração`);
+      assert.ok(!alternativa.texto.includes('\ufffd'), `${q.id} alternativa ${alternativa.letra} com caractere inválido`);
+    }
   }
 });
 
@@ -1004,6 +1018,8 @@ assert.deepEqual(QUESTOES_REAIS_FGV_PCAM_2021_DELEGADO_Q81_Q90.map((q) => q.nume
 assert.deepEqual(QUESTOES_REAIS_FGV_PCAM_2021_DELEGADO_Q81_Q90.map((q) => q.gabaritoOficial), ['A','B','B','C','D','C','D','C']);
 assert.deepEqual(QUESTOES_REAIS_FGV_PCAM_2021_DELEGADO_Q91_Q100.map((q) => q.numeroOriginal), Array.from({ length: 10 }, (_, i) => 91 + i));
 assert.deepEqual(QUESTOES_REAIS_FGV_PCAM_2021_DELEGADO_Q91_Q100.map((q) => q.gabaritoOficial), ['D','C','B','B','E','B','B','E','B','D']);
+assert.deepEqual(QUESTOES_REAIS_FGV_PCMG_2024_DELEGADO_Q1_Q10.map((q) => q.numeroOriginal), Array.from({ length: 10 }, (_, i) => 1 + i));
+assert.deepEqual(QUESTOES_REAIS_FGV_PCMG_2024_DELEGADO_Q1_Q10.map((q) => q.gabaritoOficial), ['E','B','B','B','E','E','A','D','E','D']);
 assert.deepEqual(QUESTOES_REAIS_FGV_PCAM_2021_DELEGADO_Q21_Q30.map((q) => q.numeroOriginal), Array.from({ length: 10 }, (_, i) => 21 + i));
 assert.deepEqual(QUESTOES_REAIS_FGV_PCAM_2021_DELEGADO_Q21_Q30.map((q) => q.gabaritoOficial), ['A','C','B','E','E','E','D','B','A','D']);
 assert.deepEqual(QUESTOES_REAIS_FGV_PCAM_2021_DELEGADO_Q11_Q20.map((q) => q.numeroOriginal), Array.from({ length: 10 }, (_, i) => 11 + i));

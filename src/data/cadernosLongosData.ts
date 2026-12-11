@@ -51,6 +51,7 @@ import {
   QUESTOES_REAIS_FGV_PCAM_2021_DELEGADO_Q71_Q80,
   QUESTOES_REAIS_FGV_PCAM_2021_DELEGADO_Q81_Q90,
   QUESTOES_REAIS_FGV_PCAM_2021_DELEGADO_Q91_Q100,
+  QUESTOES_REAIS_FGV_PCMG_2024_DELEGADO_Q1_Q10,
   QUESTOES_REAIS_FGV_PCAM_2021_DELEGADO_Q21_Q30,
   QUESTOES_REAIS_FGV_PCAM_2021_DELEGADO_Q11_Q20,
   QUESTOES_REAIS_FGV_PCMA_2012_Q21_Q30,
@@ -5482,6 +5483,16 @@ const CADERNOS_COMPLETOS_RAW: CadernoCompletoRaw[] = [
     textosBase: [{ id: 'txt-real-fgvpcam2021del-q91-q100', titulo: 'Recorte oficial q91–100', referencia: 'Caderno oficial FGV PCAM Delegado 2021 — Criminologia e Direitos Humanos', categoria: 'LEGISLACAO_ESPECIAL', paragrafos: ['As questões 91 a 100 tratam de labeling approach, Beccaria, prisionalização, criminalização primária, Declaração Universal, Convenção contra a Tortura, armas menos letais, pessoas com deficiência e Corte Interamericana.'] }],
     blocos: [{ id: 'bloco-real-fgvpcam2021del-q91-q100', nome: 'Questões 91–100 — Criminologia e Direitos Humanos', descricao: 'Labeling, Beccaria, prisionalização, seletividade, DUDH, tortura, armas menos letais e CIDH.', notaMinimaBloco: 5, questoesIds: Array.from({ length: 10 }, (_, i) => `real-fgvpcam2021del-q${i + 91}`) }],
     questoes: QUESTOES_REAIS_FGV_PCAM_2021_DELEGADO_Q91_Q100.map((q) => ({ ...q, textoBaseId: 'txt-real-fgvpcam2021del-q91-q100', blocoId: 'bloco-real-fgvpcam2021del-q91-q100' })),
+  },
+
+  {
+    id: 'caderno-real-fgv-pcmg2024del-q1-q10', concursoId: 'pcma-investigador',
+    titulo: 'Simulado Real FGV PCMG Delegado 2024/2025 — questões oficiais 1 a 10',
+    subtitulo: 'Recorte oficial verificado da prova FGV PCMG Delegado de Polícia Substituto Tipo 1 Branca: Direito Administrativo e regime policial.',
+    banca: 'FGV', anoReferencia: 2025, formato: 'MULTIPLA_ESCOLHA', duracaoMinutos: 30, fatorPenalidade: 0, notaCortePercentual: 50,
+    textosBase: [{ id: 'txt-real-fgvpcmg2024del-q1-q10', titulo: 'Recorte oficial q1–10', referencia: 'Caderno oficial FGV PCMG Delegado 2024/2025 — Direito Administrativo', categoria: 'LEGISLACAO_ESPECIAL', paragrafos: ['As questões 1 a 10 tratam de responsabilidade civil do Estado, processo administrativo, organização da PCMG, mandado de segurança, princípios, regime disciplinar, previdência e poder de polícia.'] }],
+    blocos: [{ id: 'bloco-real-fgvpcmg2024del-q1-q10', nome: 'Questões 1–10 — Direito Administrativo', descricao: 'Responsabilidade estatal, processo administrativo, PCMG, mandado de segurança, disciplina e previdência.', notaMinimaBloco: 5, questoesIds: Array.from({ length: 10 }, (_, i) => `real-fgvpcmg2024del-q${i + 1}`) }],
+    questoes: QUESTOES_REAIS_FGV_PCMG_2024_DELEGADO_Q1_Q10.map((q) => ({ ...q, textoBaseId: 'txt-real-fgvpcmg2024del-q1-q10', blocoId: 'bloco-real-fgvpcmg2024del-q1-q10' })),
   },
 ];
 
