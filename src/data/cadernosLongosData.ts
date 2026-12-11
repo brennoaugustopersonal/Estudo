@@ -48,6 +48,7 @@ import {
   QUESTOES_REAIS_FGV_PCAM_2021_DELEGADO_Q41_Q50,
   QUESTOES_REAIS_FGV_PCAM_2021_DELEGADO_Q51_Q60,
   QUESTOES_REAIS_FGV_PCAM_2021_DELEGADO_Q61_Q70,
+  QUESTOES_REAIS_FGV_PCAM_2021_DELEGADO_Q71_Q80,
   QUESTOES_REAIS_FGV_PCAM_2021_DELEGADO_Q21_Q30,
   QUESTOES_REAIS_FGV_PCAM_2021_DELEGADO_Q11_Q20,
   QUESTOES_REAIS_FGV_PCMA_2012_Q21_Q30,
@@ -5449,6 +5450,16 @@ const CADERNOS_COMPLETOS_RAW: CadernoCompletoRaw[] = [
     textosBase: [{ id: 'txt-real-fgvpcam2021del-q61-q70', titulo: 'Recorte oficial q61–70', referencia: 'Caderno oficial FGV PCAM Delegado 2021 — Administrativo e ambiental', categoria: 'LEGISLACAO_ESPECIAL', paragrafos: ['As questões 61 a 70 tratam de improbidade, subsídios, controle externo, licitações, estatuto policial, aposentadoria e crimes ambientais.'] }],
     blocos: [{ id: 'bloco-real-fgvpcam2021del-q61-q70', nome: 'Questões 61–70 — Administrativo e ambiental', descricao: 'Improbidade, subsídios, TCE, licitações, estatuto, aposentadoria, SNUC e crimes ambientais.', notaMinimaBloco: 5, questoesIds: Array.from({ length: 10 }, (_, i) => `real-fgvpcam2021del-q${i + 61}`) }],
     questoes: QUESTOES_REAIS_FGV_PCAM_2021_DELEGADO_Q61_Q70.map((q) => ({ ...q, textoBaseId: 'txt-real-fgvpcam2021del-q61-q70', blocoId: 'bloco-real-fgvpcam2021del-q61-q70' })),
+  },
+
+  {
+    id: 'caderno-real-fgv-pcam2021del-q71-q80', concursoId: 'pcma-investigador',
+    titulo: 'Simulado Real FGV PCAM Delegado 2021 — questões oficiais 71 a 80',
+    subtitulo: 'Recorte oficial verificado da prova FGV PCAM Delegado de Polícia 4ª Classe 2021 Tipo 1 Branca: Direito Administrativo/Financeiro e Medicina Legal.',
+    banca: 'FGV', anoReferencia: 2021, formato: 'MULTIPLA_ESCOLHA', duracaoMinutos: 30, fatorPenalidade: 0, notaCortePercentual: 50,
+    textosBase: [{ id: 'txt-real-fgvpcam2021del-q71-q80', titulo: 'Recorte oficial q71–80', referencia: 'Caderno oficial FGV PCAM Delegado 2021 — Administrativo, Financeiro e Medicina Legal', categoria: 'LEGISLACAO_ESPECIAL', paragrafos: ['As questões 71 a 80 tratam de responsabilidade ambiental, depósito de bens, sigilo fiscal, LRF, imunidade tributária, orçamento, lançamento de ofício e traumatologia forense.'] }],
+    blocos: [{ id: 'bloco-real-fgvpcam2021del-q71-q80', nome: 'Questões 71–80 — Administrativo/Financeiro e Medicina Legal', descricao: 'Responsabilidade ambiental, tributos, orçamento, lançamento fiscal, identificação e feridas.', notaMinimaBloco: 5, questoesIds: Array.from({ length: 10 }, (_, i) => `real-fgvpcam2021del-q${i + 71}`) }],
+    questoes: QUESTOES_REAIS_FGV_PCAM_2021_DELEGADO_Q71_Q80.map((q) => ({ ...q, textoBaseId: 'txt-real-fgvpcam2021del-q71-q80', blocoId: 'bloco-real-fgvpcam2021del-q71-q80' })),
   },
 ];
 
