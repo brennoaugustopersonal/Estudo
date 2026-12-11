@@ -26,6 +26,7 @@ import {
   QUESTOES_REAIS_FGV_PCRJ_2021_INSPETOR_Q1_Q10,
   QUESTOES_REAIS_FGV_PCRJ_2021_INSPETOR_Q11_Q20,
   QUESTOES_REAIS_FGV_PCRJ_2021_INSPETOR_Q21_Q30,
+  QUESTOES_REAIS_FGV_PCRJ_2021_INSPETOR_Q31_Q40,
   QUESTOES_REAIS_FGV_PCMA_2012_Q21_Q30,
   QUESTOES_REAIS_FGV_PCMA_2012_Q31_Q40,
   QUESTOES_REAIS_FGV_PCMA_DELEGADO_2012_Q1_Q10,
@@ -5185,6 +5186,16 @@ const CADERNOS_COMPLETOS_RAW: CadernoCompletoRaw[] = [
     textosBase: [{ id: 'txt-real-fgvpcrj2021insp-t3', titulo: 'Texto 3 — reforço policial em Balneário Camboriú', referencia: 'Caderno oficial FGV PCRJ Inspetor 2021 — Texto 3', categoria: 'PORTUGUES', paragrafos: ['Com a chegada da temporada de verão, a Polícia Militar contará com o reforço de efetivo em Balneário Camboriú, buscando manter os indicadores dos crimes violentos em queda. No ano de 2019 ocorreram 13 homicídios. Já no ano passado, este número foi reduzido para 10.', 'Diante a intensificação das ações policiais, o 12º Batalhão de Polícia Militar conseguiu alcançar em 2021, até o dia de hoje, a impressionante marca de apenas 6 homicídios dolosos. Isto significa uma redução de 40% no triênio, e se comparado ao ano de 2019, a redução ultrapassaria a 50%.', 'O reforço de efetivo em Balneário Camboriú busca manter os indicadores dos crimes violentos em queda, visando a manutenção da qualidade de vida da cidade, que é referência tanto no âmbito estadual, como nacional.'] }],
     blocos: [{ id: 'bloco-real-fgvpcrj2021insp-port-q21-q30', nome: 'Questões 21–30 — Língua Portuguesa', descricao: 'Discurso indireto, impessoalidade, definição, figuras de linguagem e precisão informativa.', notaMinimaBloco: 5, questoesIds: Array.from({ length: 10 }, (_, i) => `real-fgvpcrj2021insp-q${i + 21}`) }],
     questoes: QUESTOES_REAIS_FGV_PCRJ_2021_INSPETOR_Q21_Q30.map((q) => ({ ...q, textoBaseId: q.numeroOriginal === 29 || q.numeroOriginal === 30 ? 'txt-real-fgvpcrj2021insp-t3' : undefined, blocoId: 'bloco-real-fgvpcrj2021insp-port-q21-q30' })),
+  },
+
+  {
+    id: 'caderno-real-fgv-pcrj2021insp-q31-q40', concursoId: 'pcma-investigador',
+    titulo: 'Simulado Real FGV PCRJ Inspetor 2021 — questões oficiais 31 a 40',
+    subtitulo: 'Recorte oficial verificado da prova FGV PCRJ Inspetor de Polícia 2021/2022 Tipo 1 Branca: bloco inicial de Direito Constitucional.',
+    banca: 'FGV', anoReferencia: 2021, formato: 'MULTIPLA_ESCOLHA', duracaoMinutos: 30, fatorPenalidade: 0, notaCortePercentual: 50,
+    textosBase: [{ id: 'txt-real-fgvpcrj2021insp-const-q31-q40', titulo: 'Recorte oficial q31–40', referencia: 'Caderno oficial FGV PCRJ Inspetor 2021 — Direito Constitucional', categoria: 'LEGISLACAO_ESPECIAL', paragrafos: ['As questões 31 a 40 cobram direito adquirido, eficácia normativa, inelegibilidade, prerrogativas parlamentares, teto remuneratório, súmula vinculante, estado de defesa, justiça desportiva, imprensa e proteção ambiental.'] }],
+    blocos: [{ id: 'bloco-real-fgvpcrj2021insp-const-q31-q40', nome: 'Questões 31–40 — Direito Constitucional', descricao: 'Direitos fundamentais, organização política e controle normativo.', notaMinimaBloco: 5, questoesIds: Array.from({ length: 10 }, (_, i) => `real-fgvpcrj2021insp-q${i + 31}`) }],
+    questoes: QUESTOES_REAIS_FGV_PCRJ_2021_INSPETOR_Q31_Q40.map((q) => ({ ...q, textoBaseId: 'txt-real-fgvpcrj2021insp-const-q31-q40', blocoId: 'bloco-real-fgvpcrj2021insp-const-q31-q40' })),
   },
 ];
 
