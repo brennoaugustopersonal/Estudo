@@ -118,6 +118,7 @@ import {
   QUESTOES_REAIS_FGV_PCRN_2020_DELEGADO_Q71_Q80,
   QUESTOES_REAIS_FGV_PCRN_2020_DELEGADO_Q81_Q90,
   QUESTOES_REAIS_FGV_PCRN_2020_DELEGADO_Q91_Q100,
+  QUESTOES_REAIS_FGV_PCAM_2021_DELEGADO_Q1_Q10,
   QUESTOES_REAIS_FGV_PCMA_2012_Q21_Q30,
   QUESTOES_REAIS_FGV_PCMA_2012_Q31_Q40,
   QUESTOES_REAIS_FGV_PCMA_DELEGADO_2012_Q1_Q10,
@@ -184,7 +185,7 @@ import {
 import { CADERNOS_COMPLETOS_DATA } from '../data/cadernosLongosData';
 
 test('questões reais oficiais possuem procedência, gabarito e comentário por alternativa', () => {
-  assert.equal(QUESTOES_REAIS_OFICIAIS.length, 1730);
+  assert.equal(QUESTOES_REAIS_OFICIAIS.length, 1740);
   assert.ok(QUESTOES_REAIS_OFICIAIS.every((q) => q.tipo === 'REAL'));
   assert.ok(QUESTOES_REAIS_OFICIAIS.every((q) => q.fonteOficialUrl.startsWith('https://')));
   assert.ok(QUESTOES_REAIS_OFICIAIS.every((q) => q.explicacao.length > 40));
@@ -193,7 +194,7 @@ test('questões reais oficiais possuem procedência, gabarito e comentário por 
   assert.ok(QUESTOES_REAIS_OFICIAIS.every((q) => idsBanco.has(q.id)), 'todas as questões reais devem entrar no banco geral');
   assert.equal(
     QUESTOES_DATA.filter((q) => q.tipo === 'REAL').length,
-    1730,
+    1740,
     'somente questões com caderno e gabarito oficial verificados podem permanecer como REAL'
   );
 
@@ -978,4 +979,6 @@ assert.deepEqual(QUESTOES_REAIS_FGV_PCRN_2020_DELEGADO_Q81_Q90.map((q) => q.nume
 assert.deepEqual(QUESTOES_REAIS_FGV_PCRN_2020_DELEGADO_Q81_Q90.map((q) => q.gabaritoOficial), ['E','A','C','D','B','C','A','E','A','C']);
 assert.deepEqual(QUESTOES_REAIS_FGV_PCRN_2020_DELEGADO_Q91_Q100.map((q) => q.numeroOriginal), Array.from({ length: 10 }, (_, i) => 91 + i));
 assert.deepEqual(QUESTOES_REAIS_FGV_PCRN_2020_DELEGADO_Q91_Q100.map((q) => q.gabaritoOficial), ['E','D','A','E','A','D','D','E','C','C']);
+assert.deepEqual(QUESTOES_REAIS_FGV_PCAM_2021_DELEGADO_Q1_Q10.map((q) => q.numeroOriginal), Array.from({ length: 10 }, (_, i) => 1 + i));
+assert.deepEqual(QUESTOES_REAIS_FGV_PCAM_2021_DELEGADO_Q1_Q10.map((q) => q.gabaritoOficial), ['B','E','C','E','B','B','C','B','A','D']);
 });
