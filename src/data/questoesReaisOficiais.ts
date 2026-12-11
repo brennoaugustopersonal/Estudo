@@ -4099,6 +4099,130 @@ export const QUESTOES_REAIS_FGV_PCMA_2012_Q21_Q30: Questao[] = [
 
 
 
+
+export const QUESTOES_REAIS_FGV_PCRJ_2021_Q71_Q80: Questao[] = [
+  itemPcrj2021Investigador({
+    numero: 71, disciplinaId: 'dir-penal', disciplinaNome: 'Direito Penal',
+    topicoId: 'pcrj2021-q71', topicoNome: 'Erro acidental no furto', enunciado: 'Perseu, funcionário da loja Olimpo, tem sua atenção chamada para um telefone celular de última geração, exibido por Medusa, outra funcionária do estabelecimento. Ciente de que o salário que ambos recebem não permitiria a aquisição do referido aparelho, Perseu passa a questionar a origem do bem, sendo informado que Medusa o havia recebido de presente de Teseu, seu namorado. Perseu, então, monta um plano para furtar o celular, aproveitando o término antecipado do seu expediente para levar a bolsa de Medusa. Chegando em casa, constata que no interior da bolsa havia uma carteira com cartões e sem dinheiro, maquiagem, guarda-chuva, óculos de sol, óculos de grau, fones de ouvido e o carregador do celular, vindo a descobrir, por terceiros, que o telefone estava em poder de Medusa, permanecendo o tempo todo no bolso traseiro da sua calça. Diante do narrado, Perseu:',
+    alternativas: [
+      'responderá por furto, por erro acidental;',
+      'responderá por furto, por erro na execução do crime;',
+      'não responderá por furto, por erro acidental;',
+      'não responderá por furto, por erro na execução do crime;',
+      'não responderá por furto, por erro de proibição.',
+    ],
+    gabarito: 'A', explicacao: 'Perseu responde pelo furto efetivamente praticado porque subtraiu a bolsa e seus objetos com intenção de apropriação. O engano sobre a presença do celular é erro acidental quanto ao conteúdo do bem, não erro de tipo capaz de excluir o furto.', erroComum: 'Tratar a ausência do objeto principal imaginado como se apagasse a subtração dos demais bens.', conceito: 'Erro acidental no furto', armadilha: 'Confundir erro sobre conteúdo acessório com erro de tipo essencial.', estrategia: 'Verifique primeiro se houve subtração dolosa de algum bem alheio móvel.',
+  }),
+  itemPcrj2021Investigador({
+    numero: 72, disciplinaId: 'dir-penal', disciplinaNome: 'Direito Penal',
+    topicoId: 'pcrj2021-q72', topicoNome: 'Cooperação dolosamente distinta', enunciado: 'Agamenon, Aquiles, Ájax e Cadmo combinam de furtar pneus de veículos automotores do interior de um galpão cercado de mato e aparentemente abandonado. Agamenon e Cadmo permanecem no carro, ao passo que Ájax arromba o portão e Aquiles ingressa, se deparando, pouco depois, com um vigia. Diante da reação ao ingresso não consentido, de posse de um vergalhão, Aquiles golpeia, perfura e mata o vigia. Considerando esse cenário, é correto afirmar que Agamenon, Ájax e Cadmo responderão por:',
+    alternativas: [
+      'participação de menor importância;',
+      'cooperação dolosamente distinta;',
+      'autoria colateral;',
+      'participação mediante omissão;',
+      'coautoria sucessiva.',
+    ],
+    gabarito: 'B', explicacao: 'Agamenon, Ájax e Cadmo responderão pelo furto sob cooperação dolosamente distinta, sem atribuir automaticamente o excesso homicida praticado por Aquiles, pois sua contribuição dolosa estava limitada ao empreendimento de furto.', erroComum: 'Responder todos pelos mesmos crimes apenas por haver acordo inicial.', conceito: 'Cooperação dolosamente distinta', armadilha: 'Estender excesso doloso de um participante aos demais sem previsão ou contribuição causal qualificada.', estrategia: 'Delimite o objeto doloso comum antes de atribuir excessos individuais.',
+  }),
+  itemPcrj2021Investigador({
+    numero: 73, disciplinaId: 'dir-penal', disciplinaNome: 'Direito Penal',
+    topicoId: 'pcrj2021-q73', topicoNome: 'Concurso formal de crimes', enunciado: 'Calíope, pretendendo matar Erato, saca uma arma de fogo e efetua disparos contra seu desafeto, atingindo-o e também a Euterpe, que passava pelo local. As duas pessoas alvejadas morrem em razão dos ferimentos sofridos. Na hipótese, é correto afirmar que haverá:',
+    alternativas: [
+      'crime único;',
+      'concurso material;',
+      'concurso formal perfeito;',
+      'concurso formal imperfeito;',
+      'crime continuado.',
+    ],
+    gabarito: 'C', explicacao: 'A chave oficial é C: os dois resultados morte são tratados como produzidos por uma única conduta dolosa, configurando concurso formal perfeito. A questão é sutil porque o texto não detalha o elemento subjetivo quanto a Euterpe; preservamos a linha adotada pela banca.', erroComum: 'Presumir automaticamente que a segunda vítima foi atingida apenas por culpa.', conceito: 'Concurso formal de crimes', armadilha: 'Confundir concurso formal imperfeito com perfeito sem analisar o dolo em relação a cada resultado.', estrategia: 'Verifique quantos comportamentos houve e qual elemento subjetivo a banca atribui a cada resultado.',
+  }),
+  itemPcrj2021Investigador({
+    numero: 74, disciplinaId: 'dir-penal', disciplinaNome: 'Direito Penal',
+    topicoId: 'pcrj2021-q74', topicoNome: 'Embriaguez e violência doméstica', enunciado: 'Ao término do expediente de trabalho, Eros vai a um bar e passa a ingerir cerveja e doses de cachaça. Após se embriagar, retorna para sua residência, onde encontra Atena, sua companheira, dormindo. Eros acorda Atena com tapas, socos e chutes, reclamando que seu jantar não estava na mesa e que, enquanto ele não chegasse em casa, ela deveria ficar à disposição para atendê-lo. Com base no exposto, é correto afirmar que:',
+    alternativas: [
+      'a embriaguez deverá servir de fator de qualificação do delito;',
+      'Eros responderá de maneira atenuada, diante do estado de embriaguez;',
+      'a embriaguez deverá servir de fator para exasperar a pena-base;',
+      'a embriaguez deverá servir de fator de causa de aumento de pena;',
+      'Eros não responderá criminalmente, diante do estado de embriaguez.',
+    ],
+    gabarito: 'C', explicacao: 'A chave oficial é C porque a embriaguez voluntária em contexto de violência doméstica/familiar é considerada circunstância agravante, repercutindo na primeira fase da dosimetria da pena. Não elimina a responsabilidade penal.', erroComum: 'Tratar embriaguez voluntária como atenuante ou excludente de responsabilidade.', conceito: 'Embriaguez e violência doméstica', armadilha: 'Confundir agravante genérica/pena-base com causa de aumento específica ou qualificadora.', estrategia: 'Verifique se a embriaguez foi voluntária e se o fato envolve relação doméstica/familiar.',
+  }),
+  itemPcrj2021Investigador({
+    numero: 75, disciplinaId: 'dir-penal', disciplinaNome: 'Direito Penal',
+    topicoId: 'pcrj2021-q75', topicoNome: 'Violência doméstica contra a mulher', enunciado: 'Aproveitando-se que seu pai, Laio, havia saído para o trabalho, Édipo passa a alterar os aparelhos eletrônicos da residência de lugar, colocando sua televisão velha e defeituosa na sala de estar e levando o aparelho novo e recém-comprado pelo genitor, para o interior do seu quarto. Indignada com isso, Jocasta, mãe de Édipo e juíza de Direito, interpela o filho, que, insatisfeito com a intervenção, passa a agredir a genitora com tapas e socos. Jocasta aciona a polícia e o fato é apresentado à unidade policial. A conduta de Édipo quanto a Jocasta corresponde à lesão corporal em contexto:',
+    alternativas: [
+      'de violência doméstica, pela presunção de hipossuficiência e vulnerabilidade da mulher;',
+      'não especial, pela ausência de demonstração de vulnerabilidade da mulher;',
+      'de violência doméstica, pela demonstração de subjugação feminina;',
+      'não especial, pela ausência de demonstração de subjugação feminina;',
+      'de violência doméstica, pela relação hierárquica da mãe em referência ao filho.',
+    ],
+    gabarito: 'A', explicacao: 'A chave oficial é A porque a agressão do filho contra a mãe integra violência doméstica e familiar contra a mulher, com a vulnerabilidade tratada pela banca como presumida no contexto legal, independentemente da profissão ou força aparente da vítima.', erroComum: 'Exigir prova concreta de fragilidade física/econômica da mulher em toda agressão intrafamiliar.', conceito: 'Violência doméstica contra a mulher', armadilha: 'Usar o status profissional da vítima para excluir a vulnerabilidade legal.', estrategia: 'Observe vínculo familiar e gênero da vítima antes de exigir hipossuficiência concreta adicional.',
+  }),
+  itemPcrj2021Investigador({
+    numero: 76, disciplinaId: 'dir-processual-penal', disciplinaNome: 'Direito Processual Penal',
+    topicoId: 'pcrj2021-q76', topicoNome: 'Advogado no inquérito policial', enunciado: 'Com as alterações normativas introduzidas pela Lei nº 13.245/2016, que alterou o Estatuto da Ordem dos Advogados do Brasil, quanto ao inquérito policial, além da ampliação do direito de acesso aos autos do inquérito policial pelos advogados, é correto afirmar que foi assegurado(a) o(a):',
+    alternativas: [
+      'direito ao contraditório no inquérito policial ou investigações de qualquer natureza, com a possibilidade de reação a cada um dos atos de investigação;',
+      'direito de os advogados assistirem seus clientes investigados, sob pena de nulidade relativa do interrogatório ou depoimento;',
+      'direito ao contraditório no inquérito policial ou investigações de qualquer natureza, com a necessidade de intimação do advogado para os atos de investigação;',
+      'direito de os advogados assistirem seus clientes investigados, sob pena de nulidade absoluta do interrogatório ou depoimento;',
+      'possibilidade de os advogados acompanharem todos os atos de investigação realizados a partir da ciência da existência do inquérito.',
+    ],
+    gabarito: 'D', explicacao: 'A chave oficial é D: o advogado pode assistir o cliente investigado em interrogatório ou depoimento, e a violação gera nulidade absoluta conforme a sistemática do Estatuto da Advocacia.', erroComum: 'Reduzir a sanção processual a nulidade relativa ou presumir contraditório pleno no inquérito.', conceito: 'Advogado no inquérito policial', armadilha: 'Confundir ampliação de assistência ao investigado com contraditório judicializado no inquérito.', estrategia: 'Distinga direito de assistência em interrogatório/depoimento da participação em todos os atos investigativos.',
+  }),
+  itemPcrj2021Investigador({
+    numero: 77, disciplinaId: 'dir-processual-penal', disciplinaNome: 'Direito Processual Penal',
+    topicoId: 'pcrj2021-q77', topicoNome: 'Uso da força letal por policiais', enunciado: 'De acordo com a alteração determinada pela Lei nº 13.964/2019, o indiciado poderá constituir defensor nos casos em que policiais figurarem como investigados em inquéritos policiais ou qualquer outra forma de investigação preliminar, cujo objeto seja fato relacionado ao uso da força letal:',
+    alternativas: [
+      'desde que praticado no exercício profissional, de forma consumada;',
+      'que envolva aspecto da atividade funcional policial, de forma consumada;',
+      'desde que praticado no exercício profissional, de forma tentada;',
+      'que envolva aspecto da atividade funcional policial, de forma tentada;',
+      'desde que praticado no exercício profissional, de forma consumada ou tentada.',
+    ],
+    gabarito: 'E', explicacao: 'A regra abrange investigação sobre uso da força letal por policiais no exercício profissional, nas formas consumada ou tentada, admitindo defensor desde a investigação preliminar.', erroComum: 'Restringir a proteção apenas ao resultado consumado ou apenas à tentativa.', conceito: 'Uso da força letal por policiais', armadilha: 'Confundir exercício profissional com qualquer aspecto funcional genérico.', estrategia: 'Marque os dois elementos: exercício profissional e forma consumada ou tentada.',
+  }),
+  itemPcrj2021Investigador({
+    numero: 78, disciplinaId: 'dir-processual-penal', disciplinaNome: 'Direito Processual Penal',
+    topicoId: 'pcrj2021-q78', topicoNome: 'Uso de algemas', enunciado: 'Sobre o uso de algemas, é correto afirmar que:',
+    alternativas: [
+      'é permitido o emprego de algemas apenas em caso de resistência e de fundado receio de fuga ou de perigo à integridade física própria ou alheia, causada pelo preso ou por terceiros;',
+      'o regramento para sua utilização é delineado na Lei de Execuções Penais e deve ser aplicado analogicamente para a fase de investigação preliminar e persecução penal em juízo;',
+      'diante da ausência de regulamentação legal, incumbirá à autoridade ou ao agente avaliar as condições concretas que justifiquem ou não o seu emprego;',
+      'é permitido o emprego de algemas em mulheres presas, no trajeto da parturiente entre a unidade prisional e a unidade hospitalar, desde que justificado por escrito;',
+      'é permitido o emprego de algemas em mulheres presas, após o parto, durante o período em que se encontrar hospitalizada, desde que justificado por escrito.',
+    ],
+    gabarito: 'A', explicacao: 'O uso de algemas é excepcional e só se legitima diante de resistência, fundado receio de fuga ou perigo à integridade física própria ou alheia. Não é medida automática ou simbólica.', erroComum: 'Tratar algemas como regra de segurança em qualquer prisão ou condução.', conceito: 'Uso de algemas', armadilha: 'Confundir conveniência genérica de segurança com fundado receio concreto.', estrategia: 'Procure resistência, risco de fuga ou risco físico concretamente indicados.',
+  }),
+  itemPcrj2021Investigador({
+    numero: 79, disciplinaId: 'dir-processual-penal', disciplinaNome: 'Direito Processual Penal',
+    topicoId: 'pcrj2021-q79', topicoNome: 'Intervenção policial e uso moderado da força', enunciado: 'Nos casos de ocorrências em que haja como resultado lesão corporal ou morte decorrentes de oposição à intervenção policial, é correto afirmar que:',
+    alternativas: [
+      'os dirigentes dos órgãos de polícia judiciária providenciarão para que referidas ocorrências sejam registradas com a classificação “lesão corporal decorrente de auto de resistência” ou “homicídio decorrente de oposição a auto de resistência”;',
+      'havendo resistência à legítima ação policial de natureza preventiva ou repressiva, ainda que por terceiros, o delegado de polícia verificará se o executor e as pessoas que o auxiliaram se valeram, moderadamente, dos meios necessários e disponíveis para defender-se ou para vencer a resistência;',
+      'se do emprego da força resultar ofensa à integridade corporal ou à vida do resistente, a instauração do inquérito policial deverá ser imediatamente comunicada ao órgão correcional correspondente;',
+      'se do emprego da força resultar ofensa à integridade corporal ou à vida do resistente, o delegado de polícia responsável pela investigação do evento danoso deverá requisitar o exame pericial do local, após a remoção de pessoas e coisas;',
+      'o delegado responsável pela investigação deverá solicitar ao Ministério Público as medidas cautelares necessárias à identificação de todos os policiais envolvidos na ação, ainda que não figurem entre aqueles qualificados na comunicação do fato.',
+    ],
+    gabarito: 'B', explicacao: 'A autoridade policial deve verificar se o executor e auxiliares usaram moderadamente os meios necessários e disponíveis para defesa própria ou para vencer resistência, sem admitir rótulo automático de auto de resistência.', erroComum: 'Registrar automaticamente lesão/morte como auto de resistência sem examinar proporcionalidade.', conceito: 'Intervenção policial e uso moderado da força', armadilha: 'Confundir legítima ação policial com carta branca para qualquer meio empregado.', estrategia: 'Avalie necessidade, disponibilidade e moderação dos meios usados.',
+  }),
+  itemPcrj2021Investigador({
+    numero: 80, disciplinaId: 'dir-processual-penal', disciplinaNome: 'Direito Processual Penal',
+    topicoId: 'pcrj2021-q80', topicoNome: 'Autoridade policial militar', enunciado: 'A autoridade que, por expressa previsão legal, mesmo não se enquadrando no conceito de delegado de polícia, pode conduzir inquérito policial é:',
+    alternativas: [
+      'magistrado;',
+      'promotor de justiça;',
+      'procurador da República;',
+      'oficial militar;',
+      'parlamentar.',
+    ],
+    gabarito: 'D', explicacao: 'Oficiais militares podem conduzir inquéritos militares em razão de expressa previsão legal, mesmo sem serem delegados de polícia civil. Magistrados, promotores e parlamentares não conduzem inquérito policial nessa lógica.', erroComum: 'Confundir competência investigatória estatal com função jurisdicional ou ministerial.', conceito: 'Autoridade policial militar', armadilha: 'Achar que qualquer agente público pode conduzir inquérito policial comum.', estrategia: 'Verifique previsão legal específica e a natureza militar da investigação.',
+  }),
+];
+
 export const QUESTOES_REAIS_FGV_PCRJ_2021_Q61_Q70: Questao[] = [
   itemPcrj2021Investigador({
     numero: 61, disciplinaId: 'dir-penal', disciplinaNome: 'Direito Penal',
@@ -23678,6 +23802,7 @@ export const QUESTOES_REAIS_OFICIAIS: Questao[] = [
   ...QUESTOES_REAIS_FGV_PCRJ_2021_Q41_Q50,
   ...QUESTOES_REAIS_FGV_PCRJ_2021_Q51_Q60,
   ...QUESTOES_REAIS_FGV_PCRJ_2021_Q61_Q70,
+  ...QUESTOES_REAIS_FGV_PCRJ_2021_Q71_Q80,
   ...QUESTOES_REAIS_FGV_PCMA_2012_Q21_Q30,
   ...QUESTOES_REAIS_FGV_PCMA_2012_Q31_Q40,
   ...QUESTOES_REAIS_FGV_PCMA_DELEGADO_2012_Q1_Q10,

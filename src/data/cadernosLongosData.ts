@@ -20,6 +20,7 @@ import {
   QUESTOES_REAIS_FGV_PCRJ_2021_Q41_Q50,
   QUESTOES_REAIS_FGV_PCRJ_2021_Q51_Q60,
   QUESTOES_REAIS_FGV_PCRJ_2021_Q61_Q70,
+  QUESTOES_REAIS_FGV_PCRJ_2021_Q71_Q80,
   QUESTOES_REAIS_FGV_PCMA_2012_Q21_Q30,
   QUESTOES_REAIS_FGV_PCMA_2012_Q31_Q40,
   QUESTOES_REAIS_FGV_PCMA_DELEGADO_2012_Q1_Q10,
@@ -1871,6 +1872,15 @@ const CADERNOS_COMPLETOS_RAW: CadernoCompletoRaw[] = [
   // =========================================================
   // RECORTES OFICIAIS REAIS VERIFICADOS — PROVAS PÚBLICAS CEBRASPE
   // =========================================================
+  {
+    id: 'caderno-real-fgv-pcrj2021-q71-q80', concursoId: 'pcma-investigador',
+    titulo: 'Simulado Real FGV PCRJ Investigador 2021 — questões oficiais 71 a 80',
+    subtitulo: 'Recorte oficial verificado da prova FGV PCRJ Investigador Policial 2021/2022 Tipo 1 Branca: final de Penal e início de Processual Penal.',
+    banca: 'FGV', anoReferencia: 2021, formato: 'MULTIPLA_ESCOLHA', duracaoMinutos: 30, fatorPenalidade: 0, notaCortePercentual: 50,
+    textosBase: [{ id: 'txt-real-fgvpcrj2021-q71-q80', titulo: 'Penal e Processual Penal — questões 71 a 80', referencia: 'Caderno oficial FGV PCRJ Investigador 2021 · questões 71 a 80', categoria: 'LEGISLACAO_ESPECIAL', paragrafos: ['Questões incluídas: 71 a 80, completas.', 'Temas: erro no furto, concurso de pessoas/crimes, embriaguez, violência doméstica, investigação, algemas e autoridade policial.', 'Gabarito definitivo oficial FGV verificado para Tipo 1 Branca.'] }],
+    blocos: [{ id: 'bloco-real-fgvpcrj2021-penalproc-q71-q80', nome: 'Questões 71–80 — Penal e Processual Penal', descricao: 'Crimes contra a vida/patrimônio, violência doméstica e investigação preliminar.', notaMinimaBloco: 5, questoesIds: QUESTOES_REAIS_FGV_PCRJ_2021_Q71_Q80.map((q) => q.id) }],
+    questoes: QUESTOES_REAIS_FGV_PCRJ_2021_Q71_Q80.map((q) => ({ ...q, textoBaseId: 'txt-real-fgvpcrj2021-q71-q80', blocoId: 'bloco-real-fgvpcrj2021-penalproc-q71-q80' })),
+  },
   {
     id: 'caderno-real-fgv-pcrj2021-q61-q70', concursoId: 'pcma-investigador',
     titulo: 'Simulado Real FGV PCRJ Investigador 2021 — questões oficiais 61 a 70',
