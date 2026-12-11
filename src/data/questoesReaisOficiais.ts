@@ -1106,6 +1106,70 @@ function itemFgv2012Delegado(args: Omit<ItemMcOficialInput, 'id' | 'concursoAlvo
 
 
 
+
+export const QUESTOES_REAIS_FGV_PCMA_DELEGADO_2012_Q36_Q40: Questao[] = [
+  itemFgv2012Delegado({
+    numero: 36, disciplinaId: 'administrativo', disciplinaNome: 'Direito Administrativo',
+    topicoId: 'fgv2012delegado-q36', topicoNome: 'Anulação de ato administrativo e contraditório', enunciado: 'José, servidor público federal, recebia há anos gratificação de dedicação exclusiva, sem ter notícia de qualquer impugnação quanto ao respectivo pagamento. Na semana passada, José foi surpreendido com o corte do pagamento da gratificação e com a notificação, pelo órgão ao qual é vinculado, de que deveria devolver todas as quantias já recebidas a título de dedicação exclusiva. Ambas as medidas decorreram de determinação exarada em processo administrativo que tramitou no Tribunal de Contas da União (TCU). Diante da situação narrada, assinale a afirmativa correta.',
+    alternativas: [
+      'O imediato corte no pagamento e a cobrança dos valores recebidos foram medidas adotadas de forma adequada, tendo em vista que o dever do TCU de fiscalizar pagamentos a servidores legitima a pronta anulação de quaisquer atos irregulares.',
+      'As medidas adotadas foram viciadas, eis que não foram observados o contraditório e a ampla defesa no processo administrativo que tramitou perante o TCU, do qual resultou a anulação do ato que concedeu a gratificação a José.',
+      'A determinação exarada pelo TCU foi apenas parcialmente correta, eis que apenas o imediato corte no pagamento da gratificação poderia ter sido determinado de forma válida.',
+      'As medidas determinadas pelo TCU não poderiam ter sido imediatamente implementadas, pois dependeriam de prévia autorização judicial.',
+      'A competência constitucional do TCU não abrange a possibilidade de determinação de quaisquer das medidas aplicadas.',
+    ],
+    gabarito: 'B', explicacao: 'A anulação de ato administrativo com efeitos favoráveis ao servidor exige processo regular com contraditório e ampla defesa. Como José não foi ouvido antes do corte/cobrança, as medidas são viciadas.', erroComum: 'Presumir que a competência fiscalizatória do TCU dispensa defesa do beneficiário.', conceito: 'Anulação de ato administrativo e contraditório', armadilha: 'Confundir legitimidade da fiscalização com regularidade do procedimento.', estrategia: 'Separe competência do órgão de controle da validade formal do processo de anulação.',
+  }),
+  itemFgv2012Delegado({
+    numero: 37, disciplinaId: 'administrativo', disciplinaNome: 'Direito Administrativo',
+    topicoId: 'fgv2012delegado-q37', topicoNome: 'PAD, defesa técnica e independência das instâncias', enunciado: 'Jorge, delegado, praticou ato passível, em tese, de aplicação de penalidade de demissão. Instaurado processo administrativo disciplinar (PAD), Jorge atuou em causa própria, dispensando representação por advogado. Ao final do PAD, foi aplicada a pena de demissão. Antes de proferida a decisão administrativa, houve trânsito em julgado de sentença prolatada em processo judicial de natureza penal, referente ao mesmo ato, no qual Jorge foi absolvido por falta de provas. Jorge, então, interpôs recurso administrativo, no qual alegou: I. que a decisão judicial, neste caso específico, deveria necessariamente repercutir sobre a decisão administrativa. II. que houve nulidade no processo administrativo disciplinar, tendo em vista a ausência de defesa técnica, que resultou em evidente prejuízo, consistente na aplicação da pena de demissão. Diante do caso narrado, assinale a afirmativa correta.',
+    alternativas: [
+      'A demissão deve ser anulada, tendo em vista que os dois argumentos alegados por Jorge estão corretos.',
+      'A demissão deve ser anulada, mas só é possível o acolhimento do argumento referente à repercussão da esfera penal na esfera administrativa nos casos de absolvição.',
+      'A demissão deve ser anulada, mas só é possível o acolhimento do argumento de vício no PAD, pois a defesa técnica é direito indisponível da parte, de modo que nem mesmo a dispensa de representação feita por Jorge permite a superação do vício.',
+      'A demissão não deve ser anulada, pois, no caso narrado, não há repercussão da esfera penal na esfera administrativa, e a falta de defesa técnica por advogado no PAD não ofende a Constituição.',
+      'A demissão não deve ser anulada, eis que qualquer decisão proferida na esfera penal jamais teria o condão de repercutir na esfera administrativa, tendo em vista a absoluta independência entre ambas, conforme entendimento consolidado em súmula vinculante do Supremo Tribunal Federal.',
+    ],
+    gabarito: 'D', explicacao: 'No contexto da prova, absolvição por falta de provas não repercute necessariamente no administrativo; e a inexistência de advogado no PAD, quando o servidor atuou por opção própria, não violava a Constituição segundo a orientação então aplicável. Por isso a chave oficial é D.', erroComum: 'Generalizar qualquer absolvição penal como causa automática de anulação da demissão.', conceito: 'PAD, defesa técnica e independência das instâncias', armadilha: 'Ignorar que somente certas causas de absolvição penal repercutem na esfera administrativa.', estrategia: 'Classifique o motivo da absolvição penal antes de discutir repercussão e observe o marco temporal da tese.',
+  }),
+  itemFgv2012Delegado({
+    numero: 38, disciplinaId: 'administrativo', disciplinaNome: 'Direito Administrativo',
+    topicoId: 'fgv2012delegado-q38', topicoNome: 'Área valorizada extraordinariamente na desapropriação', enunciado: 'O estado “X” deseja desapropriar, por utilidade pública, um imóvel pertencente a particular, razão pela qual edita decreto declaratório de utilidade pública de determinada área. Diante do caso narrado, e tendo em vista as disposições do Decreto-Lei n. 3.365/41, assinale a afirmativa correta.',
+    alternativas: [
+      'Após a declaração de utilidade pública, caso o Estado não efetive a desapropriação em até dois anos contados da data da expedição do respectivo decreto, este caducará.',
+      'As autoridades administrativas, declarada a utilidade pública, podem penetrar nos prédios compreendidos na declaração, desde que possuam prévia autorização judicial.',
+      'Os proprietários de imóveis contíguos prejudicados extraordinariamente em sua destinação econômica deverão reclamar perdas e danos do proprietário do imóvel expropriado, pelo fato de este ter recebido integralmente o pagamento do preço.',
+      'O proprietário do imóvel poderá discutir em juízo se estão presentes ou não os casos de utilidade pública, hipótese em que, procedentes os pedidos do autor, este poderá reivindicar o imóvel mesmo após incorporado à Fazenda Pública, e obter indenização por perdas e danos.',
+      'A desapropriação poderá abranger as zonas que se valorizaram extraordinariamente em consequência da realização do serviço, as quais deverão estar compreendidas na declaração de utilidade pública.',
+    ],
+    gabarito: 'E', explicacao: 'O Decreto-Lei 3.365/41 permite que a desapropriação alcance zonas valorizadas extraordinariamente em razão da obra/serviço público, desde que compreendidas na declaração de utilidade pública.', erroComum: 'Pensar que a desapropriação só pode atingir a área estritamente ocupada pela obra.', conceito: 'Área valorizada extraordinariamente na desapropriação', armadilha: 'Exigir autorização judicial para atos administrativos vinculados à declaração de utilidade pública.', estrategia: 'Leia o decreto de utilidade pública para identificar a extensão territorial autorizada.',
+  }),
+  itemFgv2012Delegado({
+    numero: 39, disciplinaId: 'administrativo', disciplinaNome: 'Direito Administrativo',
+    topicoId: 'fgv2012delegado-q39', topicoNome: 'Autoexecutoriedade dos atos administrativos', enunciado: 'A respeito da autoexecutoriedade dos atos da Administração Pública, analise as afirmativas a seguir. I. É vedada a autoexecutoriedade dos atos administrativos que imponham ao particular a obrigação de pagar dinheiro, devendo a Administração valer-se da via judicial para a cobrança. II. A remoção de construções de áreas de risco iminente de desabamento somente pode ser feita após autorização judicial. III. Admite-se, excepcionalmente, que a Administração execute seus atos, assegurando o exercício do contraditório e da ampla defesa apenas posteriormente. Assinale:',
+    alternativas: [
+      'se somente as afirmativas I e II estiverem corretas.',
+      'se somente as afirmativas I e III estiverem corretas.',
+      'se somente as afirmativas II e III estiverem corretas.',
+      'se somente a afirmativa II estiver correta.',
+      'se somente a afirmativa III estiver correta.',
+    ],
+    gabarito: 'B', explicacao: 'I é correta porque cobrança de dinheiro, em regra, não se executa administrativamente contra o particular. III também é correta: em situações excepcionais, a execução pode anteceder o contraditório, assegurado posteriormente. II é falsa porque urgência/risco iminente admite autoexecutoriedade.', erroComum: 'Estender a necessidade de autorização judicial a situações de urgência administrativa.', conceito: 'Autoexecutoriedade dos atos administrativos', armadilha: 'Confundir a regra da cobrança judicial de créditos com a impossibilidade geral de execução administrativa.', estrategia: 'Pergunte se o ato exige cobrança de dinheiro ou resposta imediata a risco/norma legal.',
+  }),
+  itemFgv2012Delegado({
+    numero: 40, disciplinaId: 'administrativo', disciplinaNome: 'Direito Administrativo',
+    topicoId: 'fgv2012delegado-q40', topicoNome: 'Registro de preços e vigência contratual', enunciado: 'O estado “X”, após regular processo licitatório, elabora ata de registro de preço para locação de microcomputadores, com manutenção preventiva e corretiva. A ata é publicada em 11 de novembro de 2011. Considerando a situação hipotética descrita, assinale a afirmativa correta.',
+    alternativas: [
+      'A duração da validade da ata de registro de preço submete-se ao Art. 57 da lei de licitações, sendo possível a sua prorrogação até o limite de 48 meses, por se tratar de bens e serviços de informática.',
+      'O contrato assinado em decorrência de uma ata de registro de preços terá sua vigência obrigatoriamente limitada à duração da própria ata, sob pena de se caracterizar burla à licitação.',
+      'A ata de registro de preços, por consubstanciar situação excepcional em que não se fará licitação, não admite prorrogação de sua vigência.',
+      'O contrato decorrente de sistema de registro de preços deve ser formalizado dentro do prazo de validade da respectiva ata; todavia, uma vez assinado, a ele aplica-se o Art. 57 da Lei n. 8.666/93, permitindo-se prorrogações ainda que a ata não seja prorrogada.',
+      'Com o sistema de registro de preços, o Estado “X” está dispensado da necessidade de formalizar um contrato com a empresa vencedora da concorrência durante o prazo de vigência da ata; todavia, caso outros entes adiram à ata (“efeito carona”), precisarão celebrar contrato administrativo.',
+    ],
+    gabarito: 'D', explicacao: 'O contrato precisa ser formalizado na vigência da ata, mas sua duração/prorrogação segue o art. 57 da Lei 8.666/93, ainda que ultrapasse a validade da própria ata. Por isso a chave oficial é D.', erroComum: 'Confundir validade da ata com prazo máximo de execução contratual.', conceito: 'Registro de preços e vigência contratual', armadilha: 'Tratar a ata como contrato ou dispensar contrato formal do órgão gerenciador.', estrategia: 'Separe validade da ata, momento da contratação e regime de duração do contrato administrativo.',
+  }),
+];
+
 export const QUESTOES_REAIS_FGV_PCMA_DELEGADO_2012_Q31_Q35: Questao[] = [
   itemFgv2012Delegado({
     numero: 31,
@@ -22019,6 +22083,7 @@ export const QUESTOES_REAIS_OFICIAIS: Questao[] = [
   ...QUESTOES_REAIS_FGV_PCMA_DELEGADO_2012_Q11_Q20,
   ...QUESTOES_REAIS_FGV_PCMA_DELEGADO_2012_Q21_Q30,
   ...QUESTOES_REAIS_FGV_PCMA_DELEGADO_2012_Q31_Q35,
+  ...QUESTOES_REAIS_FGV_PCMA_DELEGADO_2012_Q36_Q40,
   ...QUESTOES_REAIS_FGV_PCMA_2012,
   ...QUESTOES_REAIS_FGV_PCMA_2012_CONST_ADM,
   ...QUESTOES_REAIS_FGV_PCMA_2012_FINAL,

@@ -94,6 +94,7 @@ import {
   QUESTOES_REAIS_FGV_PCMA_DELEGADO_2012_Q11_Q20,
   QUESTOES_REAIS_FGV_PCMA_DELEGADO_2012_Q21_Q30,
   QUESTOES_REAIS_FGV_PCMA_DELEGADO_2012_Q31_Q35,
+  QUESTOES_REAIS_FGV_PCMA_DELEGADO_2012_Q36_Q40,
   QUESTOES_REAIS_ASTRA_2013_Q1_Q10,
   QUESTOES_REAIS_ASTRA_2013_Q12_Q20,
   QUESTOES_REAIS_ASTRA_2013_Q21_Q30,
@@ -141,7 +142,7 @@ import {
 import { CADERNOS_COMPLETOS_DATA } from '../data/cadernosLongosData';
 
 test('questões reais oficiais possuem procedência, gabarito e comentário por alternativa', () => {
-  assert.equal(QUESTOES_REAIS_OFICIAIS.length, 1370);
+  assert.equal(QUESTOES_REAIS_OFICIAIS.length, 1375);
   assert.ok(QUESTOES_REAIS_OFICIAIS.every((q) => q.tipo === 'REAL'));
   assert.ok(QUESTOES_REAIS_OFICIAIS.every((q) => q.fonteOficialUrl.startsWith('https://')));
   assert.ok(QUESTOES_REAIS_OFICIAIS.every((q) => q.explicacao.length > 40));
@@ -150,7 +151,7 @@ test('questões reais oficiais possuem procedência, gabarito e comentário por 
   assert.ok(QUESTOES_REAIS_OFICIAIS.every((q) => idsBanco.has(q.id)), 'todas as questões reais devem entrar no banco geral');
   assert.equal(
     QUESTOES_DATA.filter((q) => q.tipo === 'REAL').length,
-    1370,
+    1375,
     'somente questões com caderno e gabarito oficial verificados podem permanecer como REAL'
   );
 
@@ -849,4 +850,6 @@ assert.deepEqual(QUESTOES_REAIS_FGV_PCMA_DELEGADO_2012_Q21_Q30.map((q) => q.nume
 assert.deepEqual(QUESTOES_REAIS_FGV_PCMA_DELEGADO_2012_Q21_Q30.map((q) => q.gabaritoOficial), ['D','E','C','D','C','B','B','D','A','E']);
 assert.deepEqual(QUESTOES_REAIS_FGV_PCMA_DELEGADO_2012_Q31_Q35.map((q) => q.numeroOriginal), Array.from({ length: 5 }, (_, i) => 31 + i));
 assert.deepEqual(QUESTOES_REAIS_FGV_PCMA_DELEGADO_2012_Q31_Q35.map((q) => q.gabaritoOficial), ['A','D','B','D','C']);
+assert.deepEqual(QUESTOES_REAIS_FGV_PCMA_DELEGADO_2012_Q36_Q40.map((q) => q.numeroOriginal), Array.from({ length: 5 }, (_, i) => 36 + i));
+assert.deepEqual(QUESTOES_REAIS_FGV_PCMA_DELEGADO_2012_Q36_Q40.map((q) => q.gabaritoOficial), ['B','D','E','B','D']);
 });
