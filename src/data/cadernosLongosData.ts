@@ -54,6 +54,7 @@ import {
   QUESTOES_REAIS_FGV_PCMG_2024_DELEGADO_Q1_Q10,
   QUESTOES_REAIS_FGV_PCMG_2024_DELEGADO_Q11_Q20,
   QUESTOES_REAIS_FGV_PCMG_2024_DELEGADO_Q21_Q30,
+  QUESTOES_REAIS_FGV_PCMG_2024_DELEGADO_Q31_Q40,
   QUESTOES_REAIS_FGV_PCAM_2021_DELEGADO_Q21_Q30,
   QUESTOES_REAIS_FGV_PCAM_2021_DELEGADO_Q11_Q20,
   QUESTOES_REAIS_FGV_PCMA_2012_Q21_Q30,
@@ -5515,6 +5516,16 @@ const CADERNOS_COMPLETOS_RAW: CadernoCompletoRaw[] = [
     textosBase: [{ id: 'txt-real-fgvpcmg2024del-q21-q30', titulo: 'Recorte oficial q21–30', referencia: 'Caderno oficial FGV PCMG Delegado 2024/2025 — Constitucional e Direito Civil', categoria: 'LEGISLACAO_ESPECIAL', paragrafos: ['As questões 21 a 30 tratam de emenda tributária, hermenêutica constitucional, militares, competência recursal do STF, ação afirmativa, personalidade civil, dano moral, Estatuto do Idoso, classificação de bens e teorias da pessoa jurídica.'] }],
     blocos: [{ id: 'bloco-real-fgvpcmg2024del-q21-q30', nome: 'Questões 21–30 — Constitucional e Civil', descricao: 'Processo legislativo, hermenêutica, militares, ações afirmativas, personalidade civil e bens.', notaMinimaBloco: 5, questoesIds: Array.from({ length: 10 }, (_, i) => `real-fgvpcmg2024del-q${i + 21}`) }],
     questoes: QUESTOES_REAIS_FGV_PCMG_2024_DELEGADO_Q21_Q30.map((q) => ({ ...q, textoBaseId: 'txt-real-fgvpcmg2024del-q21-q30', blocoId: 'bloco-real-fgvpcmg2024del-q21-q30' })),
+  },
+
+  {
+    id: 'caderno-real-fgv-pcmg2024del-q31-q40', concursoId: 'pcma-investigador',
+    titulo: 'Simulado Real FGV PCMG Delegado 2024/2025 — questões oficiais 31 a 40',
+    subtitulo: 'Recorte oficial verificado da prova FGV PCMG Delegado de Polícia Substituto Tipo 1 Branca: Direito Penal.',
+    banca: 'FGV', anoReferencia: 2025, formato: 'MULTIPLA_ESCOLHA', duracaoMinutos: 30, fatorPenalidade: 0, notaCortePercentual: 50,
+    textosBase: [{ id: 'txt-real-fgvpcmg2024del-q31-q40', titulo: 'Recorte oficial q31–40', referencia: 'Caderno oficial FGV PCMG Delegado 2024/2025 — Direito Penal', categoria: 'LEGISLACAO_ESPECIAL', paragrafos: ['As questões 31 a 40 tratam de dosimetria, dano, favorecimento, lesão corporal, crime continuado, rufianismo, unificação de penas, medida de segurança, falsidade documental e suspensão condicional da pena.'] }],
+    blocos: [{ id: 'bloco-real-fgvpcmg2024del-q31-q40', nome: 'Questões 31–40 — Direito Penal', descricao: 'Penas, dosimetria, crimes contra patrimônio, pessoa, dignidade sexual, fé pública e sursis.', notaMinimaBloco: 5, questoesIds: Array.from({ length: 10 }, (_, i) => `real-fgvpcmg2024del-q${i + 31}`) }],
+    questoes: QUESTOES_REAIS_FGV_PCMG_2024_DELEGADO_Q31_Q40.map((q) => ({ ...q, textoBaseId: 'txt-real-fgvpcmg2024del-q31-q40', blocoId: 'bloco-real-fgvpcmg2024del-q31-q40' })),
   },
 ];
 

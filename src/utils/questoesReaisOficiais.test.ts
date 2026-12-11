@@ -129,6 +129,7 @@ import {
   QUESTOES_REAIS_FGV_PCMG_2024_DELEGADO_Q1_Q10,
   QUESTOES_REAIS_FGV_PCMG_2024_DELEGADO_Q11_Q20,
   QUESTOES_REAIS_FGV_PCMG_2024_DELEGADO_Q21_Q30,
+  QUESTOES_REAIS_FGV_PCMG_2024_DELEGADO_Q31_Q40,
   QUESTOES_REAIS_FGV_PCAM_2021_DELEGADO_Q21_Q30,
   QUESTOES_REAIS_FGV_PCAM_2021_DELEGADO_Q11_Q20,
   QUESTOES_REAIS_FGV_PCMA_2012_Q21_Q30,
@@ -197,7 +198,7 @@ import {
 import { CADERNOS_COMPLETOS_DATA } from '../data/cadernosLongosData';
 
 test('questões reais oficiais possuem procedência, gabarito e comentário por alternativa', () => {
-  assert.equal(QUESTOES_REAIS_OFICIAIS.length, 1858);
+  assert.equal(QUESTOES_REAIS_OFICIAIS.length, 1868);
   assert.ok(QUESTOES_REAIS_OFICIAIS.every((q) => q.tipo === 'REAL'));
   assert.ok(QUESTOES_REAIS_OFICIAIS.every((q) => q.fonteOficialUrl.startsWith('https://')));
   assert.ok(QUESTOES_REAIS_OFICIAIS.every((q) => q.explicacao.length > 40));
@@ -206,7 +207,7 @@ test('questões reais oficiais possuem procedência, gabarito e comentário por 
   assert.ok(QUESTOES_REAIS_OFICIAIS.every((q) => idsBanco.has(q.id)), 'todas as questões reais devem entrar no banco geral');
   assert.equal(
     QUESTOES_DATA.filter((q) => q.tipo === 'REAL').length,
-    1858,
+    1868,
     'somente questões com caderno e gabarito oficial verificados podem permanecer como REAL'
   );
 
@@ -224,9 +225,12 @@ test('questões reais oficiais possuem procedência, gabarito e comentário por 
     assert.ok(letras.includes(q.gabaritoOficial), `gabarito inválido em ${q.id}`);
     assert.ok(q.justificativaAlternativas, `${q.id} sem análise de alternativas`);
     assert.ok(letras.every((letra) => q.justificativaAlternativas?.[letra]), `${q.id} sem comentário completo`);
+    const hifenQuebrado = /[A-Za-zÀ-ÖØ-öø-ÿ]+-\s+[a-zà-öø-ÿ]/;
+    assert.ok(!hifenQuebrado.test(q.enunciado), `${q.id} enunciado com hifenização de PDF não recomposta`);
     for (const alternativa of q.alternativas || []) {
       assert.ok(!caudasDeExtracao.some((cauda) => alternativa.texto.endsWith(cauda)), `${q.id} alternativa ${alternativa.letra} com cauda de extração`);
       assert.ok(!alternativa.texto.includes('\ufffd'), `${q.id} alternativa ${alternativa.letra} com caractere inválido`);
+      assert.ok(!hifenQuebrado.test(alternativa.texto), `${q.id} alternativa ${alternativa.letra} com hifenização de PDF não recomposta`);
     }
   }
 });
@@ -1033,3 +1037,6 @@ assert.deepEqual(QUESTOES_REAIS_FGV_PCMG_2024_DELEGADO_Q11_Q20.map((q) => q.gaba
 
 assert.deepEqual(QUESTOES_REAIS_FGV_PCMG_2024_DELEGADO_Q21_Q30.map((q) => q.numeroOriginal), Array.from({ length: 10 }, (_, i) => 21 + i));
 assert.deepEqual(QUESTOES_REAIS_FGV_PCMG_2024_DELEGADO_Q21_Q30.map((q) => q.gabaritoOficial), ['E','E','B','A','C','A','A','C','D','C']);
+
+assert.deepEqual(QUESTOES_REAIS_FGV_PCMG_2024_DELEGADO_Q31_Q40.map((q) => q.numeroOriginal), Array.from({ length: 10 }, (_, i) => 31 + i));
+assert.deepEqual(QUESTOES_REAIS_FGV_PCMG_2024_DELEGADO_Q31_Q40.map((q) => q.gabaritoOficial), ['C','D','A','B','A','B','E','C','A','B']);
