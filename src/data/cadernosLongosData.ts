@@ -200,6 +200,7 @@ import {
   TEXTO_REAL_PCMA2018_AVIACAO,
   QUESTOES_REAIS_FGV_PCRJ_2021_PERITO_LEGISTA_Q1_Q10,
   QUESTOES_REAIS_FGV_PCRJ_2021_PERITO_LEGISTA_Q11_Q20,
+  QUESTOES_REAIS_FGV_PCRJ_2021_PERITO_LEGISTA_Q21_Q30,
 } from './questoesReaisOficiais';
 
 type QuestaoCadernoRaw = Omit<
@@ -5591,6 +5592,16 @@ const CADERNOS_COMPLETOS_RAW: CadernoCompletoRaw[] = [
     textosBase: [{ id: 'txt-real-fgvpcrj2021perleg-q11-q20', titulo: 'Recorte oficial q11–20', referencia: 'Caderno oficial FGV PCRJ Perito Legista 2021 — Língua Portuguesa', categoria: 'PORTUGUES', paragrafos: ['As questões 11 a 20 tratam de misantropia, conjunções, significado contextual, polissemia, inferência, atos de fala indiretos, vírgula e anacoluto.'] }],
     blocos: [{ id: 'bloco-real-fgvpcrj2021perleg-q11-q20', nome: 'Questões 11–20 — Língua Portuguesa', descricao: 'Semântica, inferência, pragmática e sintaxe.', notaMinimaBloco: 5, questoesIds: Array.from({ length: 10 }, (_, i) => `real-fgvpcrj2021perleg-q${i + 11}`) }],
     questoes: QUESTOES_REAIS_FGV_PCRJ_2021_PERITO_LEGISTA_Q11_Q20.map((q) => ({ ...q, textoBaseId: 'txt-real-fgvpcrj2021perleg-q11-q20', blocoId: 'bloco-real-fgvpcrj2021perleg-q11-q20' })),
+  },
+
+  {
+    id: 'caderno-real-fgv-pcrj2021perleg-q21-q30', concursoId: 'pcma-investigador',
+    titulo: 'Simulado Real FGV PCRJ Perito Legista 2021 — questões oficiais 21 a 30',
+    subtitulo: 'Recorte oficial verificado da prova FGV PCRJ Perito Legista 2021 Tipo 1 Branca: estrutura nominal, referência, gradação, coesão e tipologia.',
+    banca: 'FGV', anoReferencia: 2021, formato: 'MULTIPLA_ESCOLHA', duracaoMinutos: 30, fatorPenalidade: 0, notaCortePercentual: 50,
+    textosBase: [{ id: 'txt-real-fgvpcrj2021perleg-q21-q30', titulo: 'Recorte oficial q21–30', referencia: 'Caderno oficial FGV PCRJ Perito Legista 2021 — Língua Portuguesa', categoria: 'PORTUGUES', paragrafos: ['As questões 21 a 30 tratam de frase nominal, referência individual, gradação adverbial, relações de sentido, pronomes relativos, coordenação, ironia e tipologia textual.'] }],
+    blocos: [{ id: 'bloco-real-fgvpcrj2021perleg-q21-q30', nome: 'Questões 21–30 — Língua Portuguesa', descricao: 'Estrutura nominal, semântica, coesão e tipologia.', notaMinimaBloco: 5, questoesIds: Array.from({ length: 10 }, (_, i) => `real-fgvpcrj2021perleg-q${i + 21}`) }],
+    questoes: QUESTOES_REAIS_FGV_PCRJ_2021_PERITO_LEGISTA_Q21_Q30.map((q) => ({ ...q, textoBaseId: 'txt-real-fgvpcrj2021perleg-q21-q30', blocoId: 'bloco-real-fgvpcrj2021perleg-q21-q30' })),
   },
 
 ];
