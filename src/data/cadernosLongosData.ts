@@ -24,6 +24,7 @@ import {
   QUESTOES_REAIS_FGV_PCRJ_2021_Q81_Q90,
   QUESTOES_REAIS_FGV_PCRJ_2021_Q91_Q100,
   QUESTOES_REAIS_FGV_PCRJ_2021_INSPETOR_Q1_Q10,
+  QUESTOES_REAIS_FGV_PCRJ_2021_INSPETOR_Q11_Q20,
   QUESTOES_REAIS_FGV_PCMA_2012_Q21_Q30,
   QUESTOES_REAIS_FGV_PCMA_2012_Q31_Q40,
   QUESTOES_REAIS_FGV_PCMA_DELEGADO_2012_Q1_Q10,
@@ -5163,6 +5164,16 @@ const CADERNOS_COMPLETOS_RAW: CadernoCompletoRaw[] = [
       textoBaseId: q.numeroOriginal === 1 ? 'txt-real-fgvpcrj2021insp-t1' : (q.numeroOriginal === 2 || q.numeroOriginal === 3 ? 'txt-real-fgvpcrj2021insp-t2' : undefined),
       blocoId: 'bloco-real-fgvpcrj2021insp-port-q1-q10',
     })),
+  },
+
+  {
+    id: 'caderno-real-fgv-pcrj2021insp-q11-q20', concursoId: 'pcma-investigador',
+    titulo: 'Simulado Real FGV PCRJ Inspetor 2021 — questões oficiais 11 a 20',
+    subtitulo: 'Recorte oficial verificado da prova FGV PCRJ Inspetor de Polícia 2021/2022 Tipo 1 Branca: semântica, reescrita e pragmática.',
+    banca: 'FGV', anoReferencia: 2021, formato: 'MULTIPLA_ESCOLHA', duracaoMinutos: 30, fatorPenalidade: 0, notaCortePercentual: 50,
+    textosBase: [{ id: 'txt-real-fgvpcrj2021insp-q11-q20', titulo: 'Recorte oficial q11–20', referencia: 'Caderno oficial FGV PCRJ Inspetor 2021 — questões 11 a 20', categoria: 'PORTUGUES', paragrafos: ['As questões 11 a 20 cobram graduação semântica, pronome cujo, equivalência lexical, preservação de sentido, campos semânticos, objetividade e atos de fala indiretos.'] }],
+    blocos: [{ id: 'bloco-real-fgvpcrj2021insp-port-q11-q20', nome: 'Questões 11–20 — Língua Portuguesa', descricao: 'Semântica, reescrita, objetividade e função da linguagem.', notaMinimaBloco: 5, questoesIds: Array.from({ length: 10 }, (_, i) => `real-fgvpcrj2021insp-q${i + 11}`) }],
+    questoes: QUESTOES_REAIS_FGV_PCRJ_2021_INSPETOR_Q11_Q20.map((q) => ({ ...q, textoBaseId: 'txt-real-fgvpcrj2021insp-q11-q20', blocoId: 'bloco-real-fgvpcrj2021insp-port-q11-q20' })),
   },
 ];
 

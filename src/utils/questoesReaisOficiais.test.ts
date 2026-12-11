@@ -99,6 +99,7 @@ import {
   QUESTOES_REAIS_FGV_PCRJ_2021_Q81_Q90,
   QUESTOES_REAIS_FGV_PCRJ_2021_Q91_Q100,
   QUESTOES_REAIS_FGV_PCRJ_2021_INSPETOR_Q1_Q10,
+  QUESTOES_REAIS_FGV_PCRJ_2021_INSPETOR_Q11_Q20,
   QUESTOES_REAIS_FGV_PCMA_2012_Q21_Q30,
   QUESTOES_REAIS_FGV_PCMA_2012_Q31_Q40,
   QUESTOES_REAIS_FGV_PCMA_DELEGADO_2012_Q1_Q10,
@@ -165,7 +166,7 @@ import {
 import { CADERNOS_COMPLETOS_DATA } from '../data/cadernosLongosData';
 
 test('questões reais oficiais possuem procedência, gabarito e comentário por alternativa', () => {
-  assert.equal(QUESTOES_REAIS_OFICIAIS.length, 1540);
+  assert.equal(QUESTOES_REAIS_OFICIAIS.length, 1550);
   assert.ok(QUESTOES_REAIS_OFICIAIS.every((q) => q.tipo === 'REAL'));
   assert.ok(QUESTOES_REAIS_OFICIAIS.every((q) => q.fonteOficialUrl.startsWith('https://')));
   assert.ok(QUESTOES_REAIS_OFICIAIS.every((q) => q.explicacao.length > 40));
@@ -174,7 +175,7 @@ test('questões reais oficiais possuem procedência, gabarito e comentário por 
   assert.ok(QUESTOES_REAIS_OFICIAIS.every((q) => idsBanco.has(q.id)), 'todas as questões reais devem entrar no banco geral');
   assert.equal(
     QUESTOES_DATA.filter((q) => q.tipo === 'REAL').length,
-    1540,
+    1550,
     'somente questões com caderno e gabarito oficial verificados podem permanecer como REAL'
   );
 
@@ -921,4 +922,6 @@ assert.deepEqual(QUESTOES_REAIS_FGV_PCRJ_2021_Q91_Q100.map((q) => q.numeroOrigin
 assert.deepEqual(QUESTOES_REAIS_FGV_PCRJ_2021_Q91_Q100.map((q) => q.gabaritoOficial), ['C','C','C','A','D','D','A','E','D','D']);
 assert.deepEqual(QUESTOES_REAIS_FGV_PCRJ_2021_INSPETOR_Q1_Q10.map((q) => q.numeroOriginal), Array.from({ length: 10 }, (_, i) => 1 + i));
 assert.deepEqual(QUESTOES_REAIS_FGV_PCRJ_2021_INSPETOR_Q1_Q10.map((q) => q.gabaritoOficial), ['B','E','A','B','C','D','A','C','E','D']);
+assert.deepEqual(QUESTOES_REAIS_FGV_PCRJ_2021_INSPETOR_Q11_Q20.map((q) => q.numeroOriginal), Array.from({ length: 10 }, (_, i) => 11 + i));
+assert.deepEqual(QUESTOES_REAIS_FGV_PCRJ_2021_INSPETOR_Q11_Q20.map((q) => q.gabaritoOficial), ['B','C','A','E','D','E','D','D','A','C']);
 });
