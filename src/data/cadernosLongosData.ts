@@ -58,6 +58,7 @@ import {
   QUESTOES_REAIS_FGV_PCMG_2024_DELEGADO_Q41_Q50,
   QUESTOES_REAIS_FGV_PCMG_2024_DELEGADO_Q51_Q60,
   QUESTOES_REAIS_FGV_PCMG_2024_DELEGADO_Q61_Q70,
+  QUESTOES_REAIS_FGV_PCMG_2024_DELEGADO_Q71_Q80,
   QUESTOES_REAIS_FGV_PCAM_2021_DELEGADO_Q21_Q30,
   QUESTOES_REAIS_FGV_PCAM_2021_DELEGADO_Q11_Q20,
   QUESTOES_REAIS_FGV_PCMA_2012_Q21_Q30,
@@ -5559,6 +5560,16 @@ const CADERNOS_COMPLETOS_RAW: CadernoCompletoRaw[] = [
     textosBase: [{ id: 'txt-real-fgvpcmg2024del-q61-q70', titulo: 'Recorte oficial q61–70', referencia: 'Caderno oficial FGV PCMG Delegado 2024/2025 — Direitos Humanos', categoria: 'LEGISLACAO_ESPECIAL', paragrafos: ['As questões 61 a 70 tratam de sistema interamericano, CEDAW, refúgio, Agenda 2030, PNDH, mecanismos constitucionais, tratados com status de emenda e Convenção sobre Pessoas com Deficiência.'] }],
     blocos: [{ id: 'bloco-real-fgvpcmg2024del-q61-q70', nome: 'Questões 61–70 — Direitos Humanos', descricao: 'Sistema interamericano, CEDAW, refúgio, ODS, PNDH e tratados internacionais.', notaMinimaBloco: 5, questoesIds: Array.from({ length: 10 }, (_, i) => `real-fgvpcmg2024del-q${i + 61}`) }],
     questoes: QUESTOES_REAIS_FGV_PCMG_2024_DELEGADO_Q61_Q70.map((q) => ({ ...q, textoBaseId: 'txt-real-fgvpcmg2024del-q61-q70', blocoId: 'bloco-real-fgvpcmg2024del-q61-q70' })),
+  },
+
+  {
+    id: 'caderno-real-fgv-pcmg2024del-q71-q80', concursoId: 'pcma-investigador',
+    titulo: 'Simulado Real FGV PCMG Delegado 2024/2025 — questões oficiais 71 a 80',
+    subtitulo: 'Recorte oficial verificado da prova FGV PCMG Delegado de Polícia Substituto Tipo 1 Branca: Medicina Legal e Criminologia.',
+    banca: 'FGV', anoReferencia: 2025, formato: 'MULTIPLA_ESCOLHA', duracaoMinutos: 30, fatorPenalidade: 0, notaCortePercentual: 50,
+    textosBase: [{ id: 'txt-real-fgvpcmg2024del-q71-q80', titulo: 'Recorte oficial q71–80', referencia: 'Caderno oficial FGV PCMG Delegado 2024/2025 — Medicina Legal e Criminologia', categoria: 'LEGISLACAO_ESPECIAL', paragrafos: ['As questões 71 a 80 tratam de antropologia forense, toxicologia, maus-tratos, energia elétrica, crimes sexuais, escolas criminológicas, vitimologia, criminologia queer e criminologia clínica.'] }],
+    blocos: [{ id: 'bloco-real-fgvpcmg2024del-q71-q80', nome: 'Questões 71–80 — Medicina Legal e Criminologia', descricao: 'Antropologia forense, toxicologia, crimes sexuais, escolas criminológicas e vitimologia.', notaMinimaBloco: 5, questoesIds: Array.from({ length: 10 }, (_, i) => `real-fgvpcmg2024del-q${i + 71}`) }],
+    questoes: QUESTOES_REAIS_FGV_PCMG_2024_DELEGADO_Q71_Q80.map((q) => ({ ...q, textoBaseId: 'txt-real-fgvpcmg2024del-q71-q80', blocoId: 'bloco-real-fgvpcmg2024del-q71-q80' })),
   },
 ];
 
