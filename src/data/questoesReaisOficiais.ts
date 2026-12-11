@@ -1112,6 +1112,70 @@ function itemFgv2012Delegado(args: Omit<ItemMcOficialInput, 'id' | 'concursoAlvo
 
 
 
+
+export const QUESTOES_REAIS_FGV_PCMA_DELEGADO_2012_Q66_Q70: Questao[] = [
+  itemFgv2012Delegado({
+    numero: 66, disciplinaId: 'dir-penal', disciplinaNome: 'Direito Penal',
+    topicoId: 'fgv2012delegado-q66', topicoNome: 'Homicídio privilegiado', enunciado: 'Juca, transtornado, após ter flagrado seu pai praticando violência sexual com sua irmã de apenas 05 anos de idade, que vem a falecer em razão da violência praticada, desfere uma facada contra a cabeça do seu genitor que também vem a falecer. Após desferir o golpe contra seu pai, e certificar-se da morte deste, Juca foge levando o relógio que a vítima usava na ocasião. O agressor sexual era solteiro e possuía somente estes dois filhos. Mais tarde, com a prisão de Juca, o fato foi levado ao conhecimento da autoridade policial. Com base no exposto, assinale a alternativa que apresenta a tipificação correta.',
+    alternativas: [
+      'Juca deverá responder por homicídio qualificado pelo meio cruel (Art. 121, § 2º, III, do CP) e por furto simples (Art. 155, do CP).',
+      'Juca deverá responder por homicídio privilegiado (Art. 121, § 1º, do CP) e por furto simples (Art. 155, do CP).',
+      'Juca não deverá responder por qualquer crime por ter agido escorado pela excludente de ilicitude da legítima defesa de terceiro.',
+      'Juca deverá responder por homicídio privilegiado (Art. 121, § 1º, do CP).',
+      'Juca deverá responder por homicídio privilegiado (Art. 121, § 1º, do CP) e por roubo simples (Art. 157, do CP).',
+    ],
+    gabarito: 'D', explicacao: 'A chave oficial é D: o homicídio foi praticado sob relevante valor moral, logo após injusta agressão contra a irmã, caracterizando homicídio privilegiado; a subtração posterior do relógio não gerou capitulação autônoma na leitura oficial da banca.', erroComum: 'Converter emoção após injusta agressão em legítima defesa, que exige agressão atual ou iminente.', conceito: 'Homicídio privilegiado', armadilha: 'Confundir estado emocional relevante com meio cruel ou tratar qualquer subtração posterior como roubo.', estrategia: 'Verifique temporalidade da agressão, razão da emoção e autonomia real da subtração posterior.',
+  }),
+  itemFgv2012Delegado({
+    numero: 67, disciplinaId: 'dir-penal', disciplinaNome: 'Direito Penal',
+    topicoId: 'fgv2012delegado-q67', topicoNome: 'Porte de arma e iter criminis', enunciado: 'No curso de uma investigação policial, Júlio é flagrado com uma bolsa contendo várias armas e munições, algumas de uso permitido e outras de uso restrito, sem autorização legal para portá-las. Certamente ele iria utilizá-las na prática de um roubo, estando inclusive na porta de um estabelecimento comercial, aguardando a chegada do empregado que iria abri-lo. Diante deste quadro, foi encaminhado à delegacia própria, vindo o laudo confirmando a potencialidade ofensiva das armas. Com base no exposto, Júlio deverá responder',
+    alternativas: [
+      'pela prática dos injustos dos artigos 14 (porte de arma de uso permitido) e 16 (porte de arma de uso restrito) da Lei n. 10.826/03, na forma do artigo 70 do CP (concurso formal), e 157, § 2º, I, c/c 14, II, do CP (roubo majorado pelo emprego de arma na forma tentada).',
+      'pela prática dos injustos dos artigos 14 (porte de arma de uso permitido) e 16 (porte de arma de uso restrito) da Lei n. 10.826/03, na forma do artigo 69 do CP (concurso material).',
+      'pela prática do injusto do artigo 16 (porte de arma de uso restrito) da Lei n. 10.826/03.',
+      'pela prática dos injustos dos artigos 14 (porte de arma de uso permitido) e 16 (porte de arma de uso restrito) da Lei n. 10.826/03, na forma do artigo 70 do CP (concurso formal).',
+      'pela prática dos injustos dos artigos 14 (porte de arma de uso permitido) e 16 (porte de arma de uso restrito) da Lei n. 10.826/03, na forma do artigo 69 do CP (concurso material), e 157, § 2º, I, c/c 14, II, do CP (roubo majorado pelo emprego de arma na forma tentada).',
+    ],
+    gabarito: 'C', explicacao: 'A chave oficial é C: responde pelo porte de arma de uso restrito do art. 16 do Estatuto do Desarmamento; a simples espera com intenção futura ainda não inicia execução do roubo, e a banca não acumulou o porte de arma permitida. Há leitura restritiva específica preservada do gabarito definitivo.', erroComum: 'Confundir atos preparatórios ou aproximação inicial com início de execução da subtração violenta.', conceito: 'Porte de arma e iter criminis', armadilha: 'Somar automaticamente todos os portes e o roubo tentado sem analisar início de execução.', estrategia: 'Diferencie posse/porte, atos preparatórios e ato executivo do crime patrimonial.',
+  }),
+  itemFgv2012Delegado({
+    numero: 68, disciplinaId: 'dir-penal', disciplinaNome: 'Direito Penal',
+    topicoId: 'fgv2012delegado-q68', topicoNome: 'Crime de quadrilha', enunciado: 'No tocante ao crime de quadrilha, assinale a afirmativa correta.',
+    alternativas: [
+      'Basta a união de mais de três pessoas para a prática de crime determinado para a configuração do tipo respectivo.',
+      'O delito se consuma no momento em que se verifica a efetivação da associação, independentemente da prática de qualquer crime por parte dos seus membros.',
+      'Para a configuração do crime de quadrilha pode ser considerado no número mínimo a presença de inimputável, certo, porém, que todos os agentes devem ser identificados.',
+      'Não pode ser reconhecida a forma qualificada quando apenas um dos seus membros esteja armado.',
+      'Segundo a jurisprudência majoritária dos Tribunais Superiores, não é possível o reconhecimento do crime de quadrilha e roubo majorado pelo concurso de agentes.',
+    ],
+    gabarito: 'B', explicacao: 'O crime de quadrilha é formal: consuma-se com a efetivação da associação voltada à prática de crimes, sem exigir que os membros cheguem a praticar o crime planejado.', erroComum: 'Exigir a prática do crime-fim como elemento de consumação da associação criminosa.', conceito: 'Crime de quadrilha', armadilha: 'Confundir quadrilha/associação criminosa com mero concurso de agentes ou exigir identificação de todos os participantes.', estrategia: 'Classifique o tipo como formal e verifique estabilidade/organização da associação.',
+  }),
+  itemFgv2012Delegado({
+    numero: 69, disciplinaId: 'dir-penal', disciplinaNome: 'Direito Penal',
+    topicoId: 'fgv2012delegado-q69', topicoNome: 'Concurso de crimes', enunciado: 'Com relação a concurso de crimes, assinale a afirmativa incorreta.',
+    alternativas: [
+      'O Código Penal trata da matéria no Título DAS PENAS, apesar da relevância da análise da conduta criminosa quando do exame da forma aplicável à espécie.',
+      'No concurso material é adotado o sistema do cúmulo material, enquanto no concurso formal e no crime continuado é adotado o sistema da exasperação.',
+      'Na hipótese do concurso formal, a pena final não poderá exceder aquela que seria cabível pela regra do concurso material.',
+      'O crime continuado tem como requisitos a pluralidade de condutas e de crimes da mesma espécie, além de condições objetivas de tempo, lugar, maneira de execução e outras semelhantes, bem como unidade de desígnios, devendo ser havidos os crimes subsequentes como continuação do primeiro.',
+      'A lei penal mais grave aplica-se ao crime continuado, se a sua vigência é anterior à cessão da continuidade.',
+    ],
+    gabarito: 'B', explicacao: 'A afirmativa incorreta é B porque o concurso formal admite alternativamente cúmulo ou exasperação, conforme a mais severa; não se pode dizer que nesse concurso só se adota a exasperação.', erroComum: 'Memorizar apenas a exasperação e esquecer a alternativa de cúmulo no concurso formal.', conceito: 'Concurso de crimes', armadilha: 'Generalizar o regime do crime continuado para o concurso formal.', estrategia: 'Monte um quadro comparativo de concurso material, formal e crime continuado.',
+  }),
+  itemFgv2012Delegado({
+    numero: 70, disciplinaId: 'dir-penal', disciplinaNome: 'Direito Penal',
+    topicoId: 'fgv2012delegado-q70', topicoNome: 'Conflito aparente de normas', enunciado: 'Ocorrido um fato criminoso, às vezes duas ou mais normas se apresentam para regulá-lo, surgindo o chamado conflito aparente de normas. A respeito de tal questão, assinale a afirmativa incorreta.',
+    alternativas: [
+      'A pluralidade de fatos e a pluralidade de normas são pressupostos do conflito, que aparentemente com eles se identificam.',
+      'O princípio da subsidiariedade atua como “soldado de reserva”, aplicando a norma subsidiária menos grave quando impossível a aplicação da norma principal mais grave.',
+      'A questão da progressão criminosa e do crime progressivo é resolvida pelo princípio da absorção ou consunção.',
+      'Na progressão criminosa, o agente inicialmente pretender praticar um crime menos grave, e, depois, resolve progredir para o mais grave.',
+      'No crime progressivo, o sujeito, para alcançar o crime querido, passa necessariamente por outro menos grave que aquele desejado.',
+    ],
+    gabarito: 'A', explicacao: 'A afirmativa incorreta é A: o conflito aparente de normas não pressupõe pluralidade de fatos; surge quando um mesmo fato é aparentemente alcançado por mais de uma norma penal.', erroComum: 'Confundir concurso de crimes — pluralidade de fatos — com conflito aparente de normas.', conceito: 'Conflito aparente de normas', armadilha: 'Tratar progressão criminosa e crime progressivo como idênticos.', estrategia: 'Primeiro conte os fatos; depois verifique quantas normas aparentemente incidem sobre cada fato.',
+  }),
+];
+
 export const QUESTOES_REAIS_FGV_PCMA_DELEGADO_2012_Q61_Q65: Questao[] = [
   itemFgv2012Delegado({
     numero: 61, disciplinaId: 'dir-penal', disciplinaNome: 'Direito Penal',
@@ -22409,6 +22473,7 @@ export const QUESTOES_REAIS_OFICIAIS: Questao[] = [
   ...QUESTOES_REAIS_FGV_PCMA_DELEGADO_2012_Q51_Q55,
   ...QUESTOES_REAIS_FGV_PCMA_DELEGADO_2012_Q56_Q60,
   ...QUESTOES_REAIS_FGV_PCMA_DELEGADO_2012_Q61_Q65,
+  ...QUESTOES_REAIS_FGV_PCMA_DELEGADO_2012_Q66_Q70,
   ...QUESTOES_REAIS_FGV_PCMA_2012,
   ...QUESTOES_REAIS_FGV_PCMA_2012_CONST_ADM,
   ...QUESTOES_REAIS_FGV_PCMA_2012_FINAL,

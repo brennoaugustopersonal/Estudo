@@ -25,6 +25,7 @@ import {
   QUESTOES_REAIS_FGV_PCMA_DELEGADO_2012_Q51_Q55,
   QUESTOES_REAIS_FGV_PCMA_DELEGADO_2012_Q56_Q60,
   QUESTOES_REAIS_FGV_PCMA_DELEGADO_2012_Q61_Q65,
+  QUESTOES_REAIS_FGV_PCMA_DELEGADO_2012_Q66_Q70,
   QUESTOES_REAIS_FGV_PCMA_2012_CONST_ADM,
   QUESTOES_REAIS_FGV_PCMA_2012_FINAL,
   QUESTOES_REAIS_PCMA_2018,
@@ -2380,6 +2381,15 @@ const CADERNOS_COMPLETOS_RAW: CadernoCompletoRaw[] = [
       textoBaseId: 'txt-real-pcma2018-especificas',
       blocoId: 'bloco-real-pcma2018esp-juridico',
     })),
+  },
+  {
+    id: 'caderno-real-fgv-pcmadelegado2012-q66-q70', concursoId: 'pcma-investigador',
+    titulo: 'Simulado Real FGV PCMA Delegado 2012 — questões oficiais 66 a 70',
+    subtitulo: 'Recorte oficial verificado da prova FGV de Delegado PCMA 2012: cinco questões completas de Direito Penal.',
+    banca: 'FGV', anoReferencia: 2012, formato: 'MULTIPLA_ESCOLHA', duracaoMinutos: 15, fatorPenalidade: 0, notaCortePercentual: 50,
+    textosBase: [{ id: 'txt-real-fgv2012delegado-penal-q66-q70', titulo: 'Direito Penal — questões 66 a 70', referencia: 'Caderno oficial FGV Delegado PCMA 2012 · questões 66 a 70', categoria: 'LEGISLACAO_ESPECIAL', paragrafos: ['Questões incluídas: 66 a 70, completas.', 'Temas: homicídio privilegiado, porte de arma, quadrilha, concurso de crimes e conflito aparente de normas.', 'Gabarito definitivo oficial FGV verificado para Tipo 1 Branca.'] }],
+    blocos: [{ id: 'bloco-real-fgv2012delegado-penal-q66-q70', nome: 'Questões 66–70 — Direito Penal', descricao: 'Crimes contra a vida, armas, associação criminosa e teoria do concurso.', notaMinimaBloco: 3, questoesIds: QUESTOES_REAIS_FGV_PCMA_DELEGADO_2012_Q66_Q70.map((q) => q.id) }],
+    questoes: QUESTOES_REAIS_FGV_PCMA_DELEGADO_2012_Q66_Q70.map((q) => ({ ...q, textoBaseId: 'txt-real-fgv2012delegado-penal-q66-q70', blocoId: 'bloco-real-fgv2012delegado-penal-q66-q70' })),
   },
   {
     id: 'caderno-real-fgv-pcmadelegado2012-q61-q65', concursoId: 'pcma-investigador',
