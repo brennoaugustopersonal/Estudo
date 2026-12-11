@@ -14,6 +14,7 @@ import {
   QUESTOES_REAIS_FGV_PCMA_2012_Q1_Q10,
   QUESTOES_REAIS_FGV_PCMA_2012_Q11_Q20,
   QUESTOES_REAIS_FGV_PCRJ_2021_Q1_Q10,
+  QUESTOES_REAIS_FGV_PCRJ_2021_Q11_Q20,
   QUESTOES_REAIS_FGV_PCMA_2012_Q21_Q30,
   QUESTOES_REAIS_FGV_PCMA_2012_Q31_Q40,
   QUESTOES_REAIS_FGV_PCMA_DELEGADO_2012_Q1_Q10,
@@ -1865,6 +1866,19 @@ const CADERNOS_COMPLETOS_RAW: CadernoCompletoRaw[] = [
   // =========================================================
   // RECORTES OFICIAIS REAIS VERIFICADOS — PROVAS PÚBLICAS CEBRASPE
   // =========================================================
+  {
+    id: 'caderno-real-fgv-pcrj2021-q11-q20', concursoId: 'pcma-investigador',
+    titulo: 'Simulado Real FGV PCRJ Investigador 2021 — questões oficiais 11 a 20',
+    subtitulo: 'Recorte oficial verificado da prova FGV PCRJ Investigador Policial 2021/2022 Tipo 1 Branca: dez questões completas finais de Língua Portuguesa.',
+    banca: 'FGV', anoReferencia: 2021, formato: 'MULTIPLA_ESCOLHA', duracaoMinutos: 30, fatorPenalidade: 0, notaCortePercentual: 50,
+    textosBase: [
+      { id: 'txt-real-fgvpcrj2021-t4', titulo: 'Texto 4 — Inquérito Policial', referencia: 'Caderno oficial FGV PCRJ Investigador 2021 · Texto 4', categoria: 'PORTUGUES', paragrafos: ['O primeiro passo para delimitar os aspectos gerais do que seria o inquérito policial pode partir do próprio vernáculo, inquérito, que pode ser entendido como “ato ou efeito de inquirir; conjunto de atos ou diligências com o que se visa a apurar alguma coisa”, ao passo que o verbo inquirir, do qual o substantivo deriva, pode ser definido como “procurar informações acerca de; indagar; investigar; pesquisar”, ou ainda, “fazer indagações, investigações, pesquisas, perquirições, de natureza filosófica ou científica; investigar, indagar, pesquisar, esquadrinhar”. Assim, sob um ponto de vista geral, podemos entender o inquérito como o conjunto de atos e diligências que, por meio de investigação, pesquisa e perquirição, busca apurar as causas de algo (Jusbrasil.com.br).'] },
+      { id: 'txt-real-fgvpcrj2021-t5', titulo: 'Texto 5 — Investigador de crimes cibernéticos', referencia: 'Caderno oficial FGV PCRJ Investigador 2021 · Texto 5', categoria: 'PORTUGUES', paragrafos: ['Um investigador de crimes cibernéticos é um agente da lei especializado na avaliação de casos envolvendo crimes de computador. Esse pessoal pode trabalhar para agências policiais e empresas privadas e também pode ser conhecido como técnico em computação forense. O trabalho nesse campo requer treinamento em tecnologia da informação e aplicação da lei, para que as pessoas tenham as ferramentas para localizar evidências, bem como as habilidades para protegê-las e garantir que sejam utilizáveis em tribunal.', 'Quando membros do público denunciam crimes cibernéticos, um investigador de crimes cibernéticos participa da investigação. Isso pode incluir qualquer coisa, desde testar a rede de um banco para determinar como e quando ocorreu um vazamento de dados até avaliar um computador individual que pode ter sido usado em um crime. Os investigadores de crimes cibernéticos podem recuperar e reconstruir dados se forem danificados ou destruídos, acidental ou intencionalmente. Eles também podem explorar redes de computadores, computadores individuais e discos rígidos para identificar evidências de atividade criminosa (Netinbag.com).'] },
+      { id: 'txt-real-fgvpcrj2021-aviso-q11q20', titulo: 'Proveniência do recorte', referencia: 'Gabarito oficial definitivo FGV PCRJ 2021 Tipo 1', categoria: 'LEGISLACAO_ESPECIAL', paragrafos: ['Questões incluídas: 11 a 20, completas.', 'Gabarito definitivo oficial FGV verificado para Tipo 1 Branca.', 'A q12 preserva a leitura oficial de ausência de metalinguagem na afirmativa sobre o dicionário.'] },
+    ],
+    blocos: [{ id: 'bloco-real-fgvpcrj2021-port-q11-q20', nome: 'Questões 11–20 — Língua Portuguesa', descricao: 'Coesão, metalinguagem, tipologia e redundância.', notaMinimaBloco: 5, questoesIds: QUESTOES_REAIS_FGV_PCRJ_2021_Q11_Q20.map((q) => q.id) }],
+    questoes: QUESTOES_REAIS_FGV_PCRJ_2021_Q11_Q20.map((q) => ({ ...q, textoBaseId: q.numeroOriginal && q.numeroOriginal <= 16 ? 'txt-real-fgvpcrj2021-t4' : 'txt-real-fgvpcrj2021-t5', blocoId: 'bloco-real-fgvpcrj2021-port-q11-q20' })),
+  },
   {
     id: 'caderno-real-fgv-pcrj2021-q1-q10', concursoId: 'pcma-investigador',
     titulo: 'Simulado Real FGV PCRJ Investigador 2021 — questões oficiais 1 a 10',

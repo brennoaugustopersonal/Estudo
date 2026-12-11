@@ -4093,6 +4093,130 @@ export const QUESTOES_REAIS_FGV_PCMA_2012_Q21_Q30: Questao[] = [
 ];
 
 
+
+export const QUESTOES_REAIS_FGV_PCRJ_2021_Q11_Q20: Questao[] = [
+  itemPcrj2021Investigador({
+    numero: 11, disciplinaId: 'portugues', disciplinaNome: 'Língua Portuguesa',
+    topicoId: 'pcrj2021-q11', topicoNome: 'Retomada por termo geral', textoBase: 'Caderno oficial FGV PCRJ 2021 · Texto 3', enunciado: '“...que durou 16 meses resultou na prisão do homem apontado como o maior traficante de cocaína da capital, Wesley do Espírito Santo, vulgo Macarrão, de 42 anos. Além disso, rendeu também a desarticulação de uma quadrilha especializada em abastecer o DF com uma das drogas mais caras...” Nesse segmento do texto 3, há a substituição de um termo inicial (cocaína) por outro de valor geral (drogas); o mesmo acontece em:',
+    alternativas: [
+      'O que é uma erva daninha senão uma planta cujas virtudes ainda não foram descobertas?',
+      'O maior segredo é não haver mistério algum;',
+      'Uma gafe é apenas uma verdade dita na hora errada;',
+      'A história da pintura é uma história de pessoas que veem a obra de forma distinta das outras;',
+      'A corrupção não é uma invenção brasileira, mas a impunidade é muito nossa.',
+    ],
+    gabarito: 'A', explicacao: 'Assim como cocaína é um caso particular dentro da categoria mais ampla drogas, erva daninha é retomada pela categoria geral planta.', erroComum: 'Escolher termos apenas semanticamente relacionados sem relação de hiperonímia.', conceito: 'Retomada por termo geral', armadilha: 'Confundir substituição sinonímica com generalização.', estrategia: 'Verifique se o segundo termo é categoria ampla que inclui o primeiro.',
+  }),
+  itemPcrj2021Investigador({
+    numero: 12, disciplinaId: 'portugues', disciplinaNome: 'Língua Portuguesa',
+    topicoId: 'pcrj2021-q12', topicoNome: 'Metalinguagem', textoBase: 'O primeiro passo para delimitar os aspectos gerais do que seria o inquérito policial pode partir do próprio vernáculo, inquérito, que pode ser entendido como “ato ou efeito de inquirir; conjunto de atos ou diligências com o que se visa a apurar alguma coisa”, ao passo que o verbo inquirir, do qual o substantivo deriva, pode ser definido como “procurar informações acerca de; indagar; investigar; pesquisar”, ou ainda, “fazer indagações, investigações, pesquisas, perquirições, de natureza filosófica ou científica; investigar, indagar, pesquisar, esquadrinhar”. Assim, sob um ponto de vista geral, podemos entender o inquérito como o conjunto de atos e diligências que, por meio de investigação, pesquisa e perquirição, busca apurar as causas de algo (Jusbrasil.com.br).', enunciado: 'O texto 4 tem caráter metalinguístico, ou seja, parte da análise da língua para entendimento de algo. A frase abaixo em que essa preocupação com a língua está ausente é:',
+    alternativas: [
+      'No Rio, os alunos dizem colar, mas na Bahia é pescar;',
+      'O nome preconceito abrange uma série de problemas;',
+      'A gíria registra maneiro em lugar de elegante;',
+      'O nome Amazonas tem documentação histórica;',
+      'O dicionário registra um conjunto de palavras.',
+    ],
+    gabarito: 'E', explicacao: 'A chave oficial é E: “o dicionário registra um conjunto de palavras” comunica uma informação sobre o dicionário sem empreender análise metalinguística de uso, sentido ou origem de um termo específico. A questão é sutil porque a frase menciona palavras; preservamos a leitura oficial.', erroComum: 'Pensar que mencionar palavra ou dicionário já configura metalinguagem.', conceito: 'Metalinguagem', armadilha: 'Confundir referência superficial à língua com análise da língua.', estrategia: 'Pergunte se a frase explica uso/sentido/origem ou apenas informa um fato sobre o repositório.',
+  }),
+  itemPcrj2021Investigador({
+    numero: 13, disciplinaId: 'portugues', disciplinaNome: 'Língua Portuguesa',
+    topicoId: 'pcrj2021-q13', topicoNome: 'Definição e sinonímia', textoBase: 'O primeiro passo para delimitar os aspectos gerais do que seria o inquérito policial pode partir do próprio vernáculo, inquérito, que pode ser entendido como “ato ou efeito de inquirir; conjunto de atos ou diligências com o que se visa a apurar alguma coisa”, ao passo que o verbo inquirir, do qual o substantivo deriva, pode ser definido como “procurar informações acerca de; indagar; investigar; pesquisar”, ou ainda, “fazer indagações, investigações, pesquisas, perquirições, de natureza filosófica ou científica; investigar, indagar, pesquisar, esquadrinhar”. Assim, sob um ponto de vista geral, podemos entender o inquérito como o conjunto de atos e diligências que, por meio de investigação, pesquisa e perquirição, busca apurar as causas de algo (Jusbrasil.com.br).', enunciado: '“...fazer indagações, investigações, pesquisas, perquirições, de natureza filosófica ou científica; investigar, indagar, pesquisar, esquadrinhar.” Esse segmento final do primeiro parágrafo do texto 4 mostra:',
+    alternativas: [
+      'uma série de sinônimos;',
+      'uma definição e sinônimos;',
+      'informações sobre a origem do vocábulo;',
+      'classificações variadas de um mesmo vocábulo;',
+      'um conjunto de definições.',
+    ],
+    gabarito: 'B', explicacao: 'O trecho combina uma formulação definidora inicial — fazer indagações, investigações etc. — com verbos próximos em sentido — investigar, indagar, pesquisar, esquadrinhar —, logo apresenta definição e sinônimos.', erroComum: 'Reduzir todo o trecho a uma única série sinonímica sem notar a formulação definidora.', conceito: 'Definição e sinonímia', armadilha: 'Confundir enumeração de ações com etimologia ou classificação gramatical.', estrategia: 'Separe primeiro o que delimita o conceito do que apenas aproxima sentidos.',
+  }),
+  itemPcrj2021Investigador({
+    numero: 14, disciplinaId: 'portugues', disciplinaNome: 'Língua Portuguesa',
+    topicoId: 'pcrj2021-q14', topicoNome: 'Nominalização e conversão verbal', textoBase: 'O primeiro passo para delimitar os aspectos gerais do que seria o inquérito policial pode partir do próprio vernáculo, inquérito, que pode ser entendido como “ato ou efeito de inquirir; conjunto de atos ou diligências com o que se visa a apurar alguma coisa”, ao passo que o verbo inquirir, do qual o substantivo deriva, pode ser definido como “procurar informações acerca de; indagar; investigar; pesquisar”, ou ainda, “fazer indagações, investigações, pesquisas, perquirições, de natureza filosófica ou científica; investigar, indagar, pesquisar, esquadrinhar”. Assim, sob um ponto de vista geral, podemos entender o inquérito como o conjunto de atos e diligências que, por meio de investigação, pesquisa e perquirição, busca apurar as causas de algo (Jusbrasil.com.br).', enunciado: 'A expressão do texto 4 “fazer indagações” equivale a indagar; a substituição adequada de fazer + substantivo por um só verbo de valor equivalente é:',
+    alternativas: [
+      'O réu fez exclamações durante o interrogatório / expressou-se;',
+      'O advogado fez reclamações sobre a validade do processo / questionou;',
+      'O policial fez alusão a um outro ponto obscuro / aludiu;',
+      'O depoente fez referência a alguém mais / referendou;',
+      'O menino fez piadas sobre o assunto / apiedou-se.',
+    ],
+    gabarito: 'C', explicacao: '“Fez alusão” equivale a “aludiu”, verbo único com o mesmo sentido. As demais conversões mudam o significado ou escolhem verbo inadequado.', erroComum: 'Escolher verbo parecido morfologicamente sem checar equivalência semântica.', conceito: 'Nominalização e conversão verbal', armadilha: 'Confundir referência/referendar ou exclamação/expressão.', estrategia: 'Compare o significado lexical exato, não apenas a raiz.',
+  }),
+  itemPcrj2021Investigador({
+    numero: 15, disciplinaId: 'portugues', disciplinaNome: 'Língua Portuguesa',
+    topicoId: 'pcrj2021-q15', topicoNome: 'Aposição e explicitação', textoBase: 'O primeiro passo para delimitar os aspectos gerais do que seria o inquérito policial pode partir do próprio vernáculo, inquérito, que pode ser entendido como “ato ou efeito de inquirir; conjunto de atos ou diligências com o que se visa a apurar alguma coisa”, ao passo que o verbo inquirir, do qual o substantivo deriva, pode ser definido como “procurar informações acerca de; indagar; investigar; pesquisar”, ou ainda, “fazer indagações, investigações, pesquisas, perquirições, de natureza filosófica ou científica; investigar, indagar, pesquisar, esquadrinhar”. Assim, sob um ponto de vista geral, podemos entender o inquérito como o conjunto de atos e diligências que, por meio de investigação, pesquisa e perquirição, busca apurar as causas de algo (Jusbrasil.com.br).', enunciado: 'Observe a seguinte frase do texto 4: “...fazer indagações, investigações, pesquisas, perquirições, de natureza filosófica ou científica”. Nessa frase, o segmento destacado corresponde a uma explicitação de termos anteriores (indagações, investigações, pesquisas, perquirições). Partindo da frase “O deputado apresentou um projeto de lei”, as opções abaixo mostram explicitação de componentes da frase inicial. A opção em que o processo de explicitação está corretamente identificado é:',
+    alternativas: [
+      'O deputado do PSDB apresentou um projeto de lei / acréscimo de um complemento nominal;',
+      'O deputado José Freitas apresentou um projeto de lei / aposição de um nome próprio;',
+      'O deputado apresentou um novo projeto de lei / adverbialização;',
+      'O deputado apresentou de repente um projeto de lei / complemento de objeto direto;',
+      'O deputado apresentou um projeto de lei, que será bastante útil / oração coordenada.',
+    ],
+    gabarito: 'B', explicacao: '“José Freitas” explicita a identidade do deputado por aposição de um nome próprio, restringindo/especificando o termo anterior.', erroComum: 'Confundir aposto explicativo com complemento nominal ou adjunto.', conceito: 'Aposição e explicitação', armadilha: 'Classificar qualquer acréscimo como complemento nominal.', estrategia: 'Veja se o acréscimo nomeia/individualiza o termo anterior sem preposição.',
+  }),
+  itemPcrj2021Investigador({
+    numero: 16, disciplinaId: 'portugues', disciplinaNome: 'Língua Portuguesa',
+    topicoId: 'pcrj2021-q16', topicoNome: 'Vírgula em enumeração', textoBase: 'O primeiro passo para delimitar os aspectos gerais do que seria o inquérito policial pode partir do próprio vernáculo, inquérito, que pode ser entendido como “ato ou efeito de inquirir; conjunto de atos ou diligências com o que se visa a apurar alguma coisa”, ao passo que o verbo inquirir, do qual o substantivo deriva, pode ser definido como “procurar informações acerca de; indagar; investigar; pesquisar”, ou ainda, “fazer indagações, investigações, pesquisas, perquirições, de natureza filosófica ou científica; investigar, indagar, pesquisar, esquadrinhar”. Assim, sob um ponto de vista geral, podemos entender o inquérito como o conjunto de atos e diligências que, por meio de investigação, pesquisa e perquirição, busca apurar as causas de algo (Jusbrasil.com.br).', enunciado: '“...fazer indagações, investigações, pesquisas, perquirições, de natureza filosófica ou científica; investigar, indagar, pesquisar, esquadrinhar.” Nesse segmento do texto 4, há uma série de vírgulas empregadas pela mesma razão da que ocorre na seguinte frase:',
+    alternativas: [
+      'Cansa-se de ser herói, mas não se cansa de ser rico;',
+      'Se uma mulher quer fazer uma coisa, não há homem que consiga impedi-la;',
+      'Querendo abolir a pena de morte, que comecem os senhores assassinos;',
+      'Eu sou um homem honrado: nunca assassinei, nunca roubei, nunca violei, salvo em minha imaginação;',
+      'Para alcançar o bem, mais vale habilidade que sabedoria.',
+    ],
+    gabarito: 'D', explicacao: 'As vírgulas separam elementos de uma enumeração paralela de ações — assassinar, roubar, violentar — assim como separam os substantivos e verbos enumerados no texto 4.', erroComum: 'Procurar vírgula de enumeração em frases com orações subordinadas ou oposição.', conceito: 'Vírgula em enumeração', armadilha: 'Confundir vírgula de oração adjetiva/adverbial com separação de itens enumerados.', estrategia: 'Observe se os termos repetidos desempenham a mesma função em série.',
+  }),
+  itemPcrj2021Investigador({
+    numero: 17, disciplinaId: 'portugues', disciplinaNome: 'Língua Portuguesa',
+    topicoId: 'pcrj2021-q17', topicoNome: 'Tipologia textual informativa', textoBase: 'Um investigador de crimes cibernéticos é um agente da lei especializado na avaliação de casos envolvendo crimes de computador. Esse pessoal pode trabalhar para agências policiais e empresas privadas e também pode ser conhecido como técnico em computação forense. O trabalho nesse campo requer treinamento em tecnologia da informação e aplicação da lei, para que as pessoas tenham as ferramentas para localizar evidências, bem como as habilidades para protegê-las e garantir que sejam utilizáveis em tribunal. Quando membros do público denunciam crimes cibernéticos, um investigador de crimes cibernéticos participa da investigação. Isso pode incluir qualquer coisa, desde testar a rede de um banco para determinar como e quando ocorreu um vazamento de dados até avaliar um computador individual que pode ter sido usado em um crime. Os investigadores de crimes cibernéticos podem recuperar e reconstruir dados se forem danificados ou destruídos, acidental ou intencionalmente. Eles também podem explorar redes de computadores, computadores individuais e discos rígidos para identificar evidências de atividade criminosa (Netinbag.com).', enunciado: 'O texto 5 deve ser classificado predominantemente como:',
+    alternativas: [
+      'publicitário, pois faz propaganda da atividade policial;',
+      'informativo, pois dá a conhecer fatos novos;',
+      'normativo, pois indica regras a serem seguidas;',
+      'didático, pois ensina como proceder;',
+      'metalinguístico, pois indica significados de palavras.',
+    ],
+    gabarito: 'B', explicacao: 'O texto informa o que é e o que faz um investigador de crimes cibernéticos, apresentando dados e funções sem caráter publicitário, normativo ou estritamente didático.', erroComum: 'Classificar como didático apenas porque explica uma profissão.', conceito: 'Tipologia textual informativa', armadilha: 'Confundir descrição de procedimentos com manual de instruções.', estrategia: 'Verifique finalidade dominante: informar, orientar conduta, vender ideia ou ensinar passo a passo.',
+  }),
+  itemPcrj2021Investigador({
+    numero: 18, disciplinaId: 'portugues', disciplinaNome: 'Língua Portuguesa',
+    topicoId: 'pcrj2021-q18', topicoNome: 'Valor semântico do conectivo e', textoBase: 'Um investigador de crimes cibernéticos é um agente da lei especializado na avaliação de casos envolvendo crimes de computador. Esse pessoal pode trabalhar para agências policiais e empresas privadas e também pode ser conhecido como técnico em computação forense. O trabalho nesse campo requer treinamento em tecnologia da informação e aplicação da lei, para que as pessoas tenham as ferramentas para localizar evidências, bem como as habilidades para protegê-las e garantir que sejam utilizáveis em tribunal. Quando membros do público denunciam crimes cibernéticos, um investigador de crimes cibernéticos participa da investigação. Isso pode incluir qualquer coisa, desde testar a rede de um banco para determinar como e quando ocorreu um vazamento de dados até avaliar um computador individual que pode ter sido usado em um crime. Os investigadores de crimes cibernéticos podem recuperar e reconstruir dados se forem danificados ou destruídos, acidental ou intencionalmente. Eles também podem explorar redes de computadores, computadores individuais e discos rígidos para identificar evidências de atividade criminosa (Netinbag.com).', enunciado: '“Esse pessoal pode trabalhar para agências policiais e empresas privadas e também pode ser conhecido como técnico em computação forense.” Nesse segmento do texto 5, há duas ocorrências do conectivo E com valor de adição; a frase abaixo em que esse mesmo conectivo mostra valor diferente é:',
+    alternativas: [
+      'A crítica é fácil, e a arte é difícil;',
+      'Quando penso que Mozart na minha idade já estava morto, fico mais sério e pensativo;',
+      'Quando viu que tinha ladrão no filme, Maria Antônia, imediata e precavidamente, tirou os brincos das orelhinhas e guardou na bolsa;',
+      'Eu usei o mesmo terno e o mesmo diálogo durante seis anos. Só trocava o título do filme e a mocinha;',
+      'Eu pego as lendas e as transformo em coisas comuns; Mozart pega as coisas comuns e as transforma em lendas.',
+    ],
+    gabarito: 'A', explicacao: 'Em “a crítica é fácil, e a arte é difícil”, o e introduz contraste/oposição — ideia próxima de mas — e não simples adição.', erroComum: 'Presumir que o conectivo e tenha sempre valor aditivo.', conceito: 'Valor semântico do conectivo e', armadilha: 'Ignorar oposição quando os predicados são contrários.', estrategia: 'Compare o sentido dos núcleos unidos: acréscimo ou contraste?',
+  }),
+  itemPcrj2021Investigador({
+    numero: 19, disciplinaId: 'portugues', disciplinaNome: 'Língua Portuguesa',
+    topicoId: 'pcrj2021-q19', topicoNome: 'Coesão referencial', textoBase: 'Um investigador de crimes cibernéticos é um agente da lei especializado na avaliação de casos envolvendo crimes de computador. Esse pessoal pode trabalhar para agências policiais e empresas privadas e também pode ser conhecido como técnico em computação forense. O trabalho nesse campo requer treinamento em tecnologia da informação e aplicação da lei, para que as pessoas tenham as ferramentas para localizar evidências, bem como as habilidades para protegê-las e garantir que sejam utilizáveis em tribunal. Quando membros do público denunciam crimes cibernéticos, um investigador de crimes cibernéticos participa da investigação. Isso pode incluir qualquer coisa, desde testar a rede de um banco para determinar como e quando ocorreu um vazamento de dados até avaliar um computador individual que pode ter sido usado em um crime. Os investigadores de crimes cibernéticos podem recuperar e reconstruir dados se forem danificados ou destruídos, acidental ou intencionalmente. Eles também podem explorar redes de computadores, computadores individuais e discos rígidos para identificar evidências de atividade criminosa (Netinbag.com).', enunciado: '“Um investigador de crimes cibernéticos é um agente da lei especializado na avaliação de casos envolvendo crimes de computador. Esse pessoal pode trabalhar para agências policiais e empresas privadas e também pode ser conhecido como técnico em computação forense. O trabalho nesse campo requer treinamento em tecnologia da informação e aplicação da lei, para que as pessoas tenham as ferramentas para localizar evidências, bem como as habilidades para protegê-las e garantir que sejam utilizáveis em tribunal.” De todos os termos destacados nesse segmento do texto 5, o único que tem antecedente claramente identificado é:',
+    alternativas: [
+      'Esse pessoal;',
+      'nesse campo;',
+      'da lei;',
+      'as pessoas;',
+      'as habilidades.',
+    ],
+    gabarito: 'B', explicacao: 'A chave oficial é B: “nesse campo” retoma claramente o campo de atuação em crimes cibernéticos delimitado no texto. A questão é sutil porque “esse pessoal” também aparenta retomar os investigadores; preservamos a chave oficial e registramos a tensão referencial.', erroComum: 'Tratar qualquer termo anafórico como igualmente claro sem checar o antecedente.', conceito: 'Coesão referencial', armadilha: 'Confundir continuidade temática com identificação referencial clara.', estrategia: 'Volte ao período anterior e pergunte exatamente quem ou o que está sendo retomado.',
+  }),
+  itemPcrj2021Investigador({
+    numero: 20, disciplinaId: 'portugues', disciplinaNome: 'Língua Portuguesa',
+    topicoId: 'pcrj2021-q20', topicoNome: 'Redundância e pleonasmo', textoBase: 'Um investigador de crimes cibernéticos é um agente da lei especializado na avaliação de casos envolvendo crimes de computador. Esse pessoal pode trabalhar para agências policiais e empresas privadas e também pode ser conhecido como técnico em computação forense. O trabalho nesse campo requer treinamento em tecnologia da informação e aplicação da lei, para que as pessoas tenham as ferramentas para localizar evidências, bem como as habilidades para protegê-las e garantir que sejam utilizáveis em tribunal. Quando membros do público denunciam crimes cibernéticos, um investigador de crimes cibernéticos participa da investigação. Isso pode incluir qualquer coisa, desde testar a rede de um banco para determinar como e quando ocorreu um vazamento de dados até avaliar um computador individual que pode ter sido usado em um crime. Os investigadores de crimes cibernéticos podem recuperar e reconstruir dados se forem danificados ou destruídos, acidental ou intencionalmente. Eles também podem explorar redes de computadores, computadores individuais e discos rígidos para identificar evidências de atividade criminosa (Netinbag.com).', enunciado: '“Um investigador de crimes cibernéticos é um agente da lei especializado na avaliação de casos envolvendo crimes de computador. Esse pessoal pode trabalhar para agências policiais e empresas privadas e também pode ser conhecido como técnico em computação forense.” Nesse segmento do texto 5, há a ocorrência de uma redundância no emprego de “e também”, pois a presença somente do E já seria suficiente; a opção abaixo em que os termos destacados NÃO mostram redundância é:',
+    alternativas: [
+      'Nem todos chegaram à mesma conclusão;',
+      'A conclusão final da CPI não foi bem recebida;',
+      'Os fregueses ganharam grátis um presente;',
+      'A prova foi antecipada para antes do prazo;',
+      'A população deve aprender a conviver junto com a Covid.',
+    ],
+    gabarito: 'A', explicacao: '“Mesma conclusão” não é redundante: mesma indica identidade/igualdade entre as conclusões e é necessária ao sentido. Nas demais há pleonasmos como conclusão final, ganhar grátis, antecipar para antes e conviver junto.', erroComum: 'Marcar qualquer expressão lexical reforçada como redundante sem testar se há repetição de sentido.', conceito: 'Redundância e pleonasmo', armadilha: 'Confundir intensificação necessária com redundância viciosa.', estrategia: 'Suprima um termo mentalmente; se nada essencial se perde, há redundância.',
+  }),
+];
+
 export const QUESTOES_REAIS_FGV_PCRJ_2021_Q1_Q10: Questao[] = [
   itemPcrj2021Investigador({
     numero: 1, disciplinaId: 'portugues', disciplinaNome: 'Língua Portuguesa',
@@ -22928,6 +23052,7 @@ export const QUESTOES_REAIS_OFICIAIS: Questao[] = [
   ...QUESTOES_REAIS_FGV_PCMA_2012_Q1_Q10,
   ...QUESTOES_REAIS_FGV_PCMA_2012_Q11_Q20,
   ...QUESTOES_REAIS_FGV_PCRJ_2021_Q1_Q10,
+  ...QUESTOES_REAIS_FGV_PCRJ_2021_Q11_Q20,
   ...QUESTOES_REAIS_FGV_PCMA_2012_Q21_Q30,
   ...QUESTOES_REAIS_FGV_PCMA_2012_Q31_Q40,
   ...QUESTOES_REAIS_FGV_PCMA_DELEGADO_2012_Q1_Q10,
