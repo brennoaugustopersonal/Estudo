@@ -1107,6 +1107,70 @@ function itemFgv2012Delegado(args: Omit<ItemMcOficialInput, 'id' | 'concursoAlvo
 
 
 
+
+export const QUESTOES_REAIS_FGV_PCMA_DELEGADO_2012_Q41_Q45: Questao[] = [
+  itemFgv2012Delegado({
+    numero: 41, disciplinaId: 'administrativo', disciplinaNome: 'Direito Administrativo',
+    topicoId: 'fgv2012delegado-q41', topicoNome: 'Responsabilidade em concessão de serviço público', enunciado: 'O Estado do Maranhão resolveu realizar a concessão de serviço público para a operação de uma rodovia estadual. Considerando a situação fática apresentada, assinale a afirmativa correta.',
+    alternativas: [
+      'A concessão de serviço público, tal como no caso, deve ser realizada mediante licitação, em modalidade a ser definida conforme o valor da obra necessária.',
+      'O critério de julgamento previsto no edital de concessão de serviço público somente poderá ser o da menor tarifa pelo serviço prestado.',
+      'As responsabilidades penal e administrativa dos agentes operadores da concessionária são subjetivas, já a civil, quanto ao serviço da concessionária, será objetiva.',
+      'A outorga do contrato de concessão de serviço público deve ser sempre precedida de autorização legislativa, ao licitante vencedor.',
+      'A concessão poderá ser transferida a terceiros, direito que assiste ao concessionário e que não necessita de anuência por parte do poder concedente.',
+    ],
+    gabarito: 'C', explicacao: 'Os agentes respondem penal e administrativamente conforme culpa/dolo, enquanto a concessionária responde civilmente de forma objetiva por falhas na prestação do serviço. Por isso a chave oficial é C.', erroComum: 'Atribuir responsabilidade subjetiva ou objetiva indistintamente a todas as esferas.', conceito: 'Responsabilidade em concessão de serviço público', armadilha: 'Confundir responsabilidade civil objetiva da concessionária com responsabilidade penal/administrativa dos agentes.', estrategia: 'Separe sujeito responsável e esfera jurídica antes de concluir sobre culpa ou objetividade.',
+  }),
+  itemFgv2012Delegado({
+    numero: 42, disciplinaId: 'administrativo', disciplinaNome: 'Direito Administrativo',
+    topicoId: 'fgv2012delegado-q42', topicoNome: 'Silêncio administrativo', enunciado: 'Ana da Silva, servidora estadual, formula junto à Administração pleito para obter autorização para a venda de empadinhas na repartição em que trabalha, durante o horário de almoço e sem prejuízo do desempenho de suas atribuições. A Administração não responde ao seu requerimento. Considerando que a legislação daquele estado nada menciona quanto ao silêncio da Administração, assinale a afirmativa correta.',
+    alternativas: [
+      'O silêncio administrativo viola o direito de petição, a todos assegurado pelo artigo 5º, XXXIV, “a”, da Constituição, e produz como efeito jurídico, via de regra, a autorização tácita para a prática de atos.',
+      'Apenas nas hipóteses em que a lei expressamente atribuir efeitos positivos ao silêncio da Administração, após o decurso de determinado prazo, será possível extrair a concordância do Poder Público.',
+      'A jurisprudência do Supremo Tribunal Federal de longa data considera inconstitucional a aprovação tácita de pleitos de particulares por meio do silêncio da autoridade administrativa.',
+      'O silêncio administrativo somente deixa de produzir efeitos de aprovação tácita nas hipóteses em que houver ônus para a Administração, como nos casos de utilização privativa de bem público ou parcelamento de débitos, não em relação aos atos de pura autorização para a prática de atos.',
+      'Com a ausência de manifestação por parte da Administração, presume-se a sua aceitação, tendo o Poder Público o prazo de cinco anos para rever seu ato, proferindo negativa expressa, sob pena de decair do seu direito.',
+    ],
+    gabarito: 'B', explicacao: 'A aprovação tácita é exceção: somente opera quando a lei expressamente atribui efeitos positivos ao silêncio após prazo determinado. Sem previsão legal, o silêncio não equivale a autorização.', erroComum: 'Transformar a omissão administrativa em concordância automática.', conceito: 'Silêncio administrativo', armadilha: 'Confundir direito de petição/resposta com aprovação tácita do pedido.', estrategia: 'Procure previsão legal expressa de efeito positivo ao silêncio antes de admitir autorização tácita.',
+  }),
+  itemFgv2012Delegado({
+    numero: 43, disciplinaId: 'administrativo', disciplinaNome: 'Direito Administrativo',
+    topicoId: 'fgv2012delegado-q43', topicoNome: 'Alteração unilateral e equilíbrio contratual', enunciado: 'A respeito dos contratos administrativos, tendo em vista as disposições da Lei n. 8.666/93, assinale a afirmativa correta.',
+    alternativas: [
+      'Os contratos administrativos podem ser alterados unilateralmente pela Administração Pública em casos específicos, situações em que esta deverá restabelecer o equilíbrio econômico-financeiro inicial, caso haja aumento dos encargos do contratado.',
+      'Nos contratos administrativos, fica facultado à Administração inserir cláusula de reconhecimento dos direitos da Administração, em caso de rescisão administrativa decorrente de inexecução total ou parcial do contrato.',
+      'O instrumento de contrato, em regra, é obrigatório apenas nos casos de concorrência, bem como nas dispensas e inexigibilidades cujos preços estejam compreendidos no limite desta modalidade de licitação.',
+      'A Administração poderá, pela inexecução total ou parcial do contrato, aplicar as sanções de advertência, multa, suspensão temporária ou declaração de inidoneidade, independentemente de prévia oitiva da parte contratada.',
+      'Os contratos relativos a direitos reais sobre imóveis deverão ser lavrados nas repartições interessadas, as quais deverão manter arquivo cronológico dos seus autógrafos e registro sistemático do seu extrato.',
+    ],
+    gabarito: 'A', explicacao: 'A Lei 8.666/93 admite alteração unilateral nas hipóteses legais, desde que restabelecido o equilíbrio econômico-financeiro quando houver aumento dos encargos do contratado. Por isso a chave oficial é A.', erroComum: 'Pensar que a Administração pode alterar unilateralmente sem compensação econômica.', conceito: 'Alteração unilateral e equilíbrio contratual', armadilha: 'Confundir poder de alterar com poder de impor sacrifício financeiro ao contratado.', estrategia: 'Verifique hipótese legal da alteração e necessidade de compensação para manter a equação inicial.',
+  }),
+  itemFgv2012Delegado({
+    numero: 44, disciplinaId: 'administrativo', disciplinaNome: 'Direito Administrativo',
+    topicoId: 'fgv2012delegado-q44', topicoNome: 'Direito subjetivo à nomeação em concurso', enunciado: 'João recebeu a notícia de que havia sido aprovado na 12ª colocação no concurso para Delegado de Polícia e, agora, somente aguarda ser chamado para começar a exercer a tão sonhada profissão. O Edital previra a existência das atuais 10 vagas, além da formação de cadastro de reserva com outros 10 candidatos aprovados. Considerando a situação acima e o atual entendimento sobre o tema, assinale a afirmativa correta.',
+    alternativas: [
+      'Mesmo que João já tenha sido nomeado, ele não tem direito subjetivo a tomar posse no cargo de Delegado de Polícia, vez que foi aprovado em 12º para um concurso que somente previra 10 vagas.',
+      'João tem direito subjetivo à nomeação e à posse, vez que aprovado no concurso dentro do número previsto para o cadastro de reserva, o que demonstra a necessidade do Estado no preenchimento do cargo.',
+      'Se houver a desistência de dois candidatos aprovados em melhor colocação que João, terá ele direito subjetivo à nomeação e à posse, vez que o edital ao estabelecer o número de vagas vincula o Estado.',
+      'Mesmo os candidatos aprovados até a 10ª colocação não têm direito a nomeação e posse, pois a aprovação em concurso público gera mera expectativa de direito, ficando a convocação sujeita à discricionariedade do Administrador Público.',
+      'Mesmo que o 13º colocado seja nomeado e empossado, João não terá direito subjetivo à nomeação e à posse, vez que não foi aprovado dentro do número de vagas no concurso.',
+    ],
+    gabarito: 'C', explicacao: 'Candidatos dentro das vagas imediatas têm direito subjetivo à nomeação. Se dois dos dez primeiros desistem, João passa a integrar esse grupo, adquirindo direito subjetivo; logo a chave é C.', erroComum: 'Tratar cadastro de reserva como se fosse número de vagas imediatas ou ignorar a vinculação do edital.', conceito: 'Direito subjetivo à nomeação em concurso', armadilha: 'Confundir expectativa do cadastro de reserva com direito automático à nomeação.', estrategia: 'Verifique vagas imediatas, posição do candidato e desistências/nomeações em preterimento.',
+  }),
+  itemFgv2012Delegado({
+    numero: 45, disciplinaId: 'administrativo', disciplinaNome: 'Direito Administrativo',
+    topicoId: 'fgv2012delegado-q45', topicoNome: 'Greve de servidores públicos', enunciado: 'Acerca do direito de greve dos servidores públicos, analise as afirmativas a seguir. I. Caso o servidor público venha a aderir a greve, é facultado à Administração efetuar o desconto na remuneração pelos dias não trabalhados. II. Embora o Supremo Tribunal Federal tenha concretizado o direito de greve do servidor público, acabou por fixar entendimento que os policiais civis não têm direito de fazer greve. III. A participação de servidor público em estágio probatório em movimento grevista acarreta a sua exoneração, visto que o mesmo não detém estabilidade. Assinale:',
+    alternativas: [
+      'se somente as afirmativas I e II estiverem corretas.',
+      'se somente as afirmativas II e III estiverem corretas.',
+      'se somente as afirmativas I, II e III estiverem corretas.',
+      'se somente a afirmativa III estiver correta.',
+      'se somente a afirmativa II estiver correta.',
+    ],
+    gabarito: 'A', explicacao: 'I e II estão corretas no contexto da prova: dias paralisados podem ser descontados e o STF restringia greve de policiais civis por sua natureza armada/estatal. III é falsa: estágio probatório não autoriza exoneração automática por greve.', erroComum: 'Converter ausência de estabilidade em permissão para punição automática por exercício de greve.', conceito: 'Greve de servidores públicos', armadilha: 'Confundir desconto por dias não trabalhados com demissão/exoneração automática.', estrategia: 'Separe efeitos remuneratórios da greve, restrições a categorias armadas e garantias do estágio probatório.',
+  }),
+];
+
 export const QUESTOES_REAIS_FGV_PCMA_DELEGADO_2012_Q36_Q40: Questao[] = [
   itemFgv2012Delegado({
     numero: 36, disciplinaId: 'administrativo', disciplinaNome: 'Direito Administrativo',
@@ -22084,6 +22148,7 @@ export const QUESTOES_REAIS_OFICIAIS: Questao[] = [
   ...QUESTOES_REAIS_FGV_PCMA_DELEGADO_2012_Q21_Q30,
   ...QUESTOES_REAIS_FGV_PCMA_DELEGADO_2012_Q31_Q35,
   ...QUESTOES_REAIS_FGV_PCMA_DELEGADO_2012_Q36_Q40,
+  ...QUESTOES_REAIS_FGV_PCMA_DELEGADO_2012_Q41_Q45,
   ...QUESTOES_REAIS_FGV_PCMA_2012,
   ...QUESTOES_REAIS_FGV_PCMA_2012_CONST_ADM,
   ...QUESTOES_REAIS_FGV_PCMA_2012_FINAL,
