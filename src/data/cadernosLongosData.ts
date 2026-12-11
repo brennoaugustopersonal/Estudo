@@ -198,6 +198,7 @@ import {
   QUESTOES_REAIS_PMMA_2026_I45_I50,
   TEXTO_REAL_PCMA2018_ASSEDIO,
   TEXTO_REAL_PCMA2018_AVIACAO,
+  QUESTOES_REAIS_FGV_PCRJ_2021_PERITO_LEGISTA_Q1_Q10,
 } from './questoesReaisOficiais';
 
 type QuestaoCadernoRaw = Omit<
@@ -5571,6 +5572,16 @@ const CADERNOS_COMPLETOS_RAW: CadernoCompletoRaw[] = [
     blocos: [{ id: 'bloco-real-fgvpcmg2024del-q71-q80', nome: 'Questões 71–80 — Medicina Legal e Criminologia', descricao: 'Antropologia forense, toxicologia, crimes sexuais, escolas criminológicas e vitimologia.', notaMinimaBloco: 5, questoesIds: Array.from({ length: 10 }, (_, i) => `real-fgvpcmg2024del-q${i + 71}`) }],
     questoes: QUESTOES_REAIS_FGV_PCMG_2024_DELEGADO_Q71_Q80.map((q) => ({ ...q, textoBaseId: 'txt-real-fgvpcmg2024del-q71-q80', blocoId: 'bloco-real-fgvpcmg2024del-q71-q80' })),
   },
+  {
+    id: 'caderno-real-fgv-pcrj2021perleg-q1-q10', concursoId: 'pcma-investigador',
+    titulo: 'Simulado Real FGV PCRJ Perito Legista 2021 — questões oficiais 1 a 10',
+    subtitulo: 'Recorte oficial verificado da prova FGV PCRJ Perito Legista 2021 Tipo 1 Branca: Língua Portuguesa.',
+    banca: 'FGV', anoReferencia: 2021, formato: 'MULTIPLA_ESCOLHA', duracaoMinutos: 30, fatorPenalidade: 0, notaCortePercentual: 50,
+    textosBase: [{ id: 'txt-real-fgvpcrj2021perleg-q1-q10', titulo: 'Recorte oficial q1–10', referencia: 'Caderno oficial FGV PCRJ Perito Legista 2021 — Língua Portuguesa', categoria: 'PORTUGUES', paragrafos: ['As questões 1 a 10 tratam de estratégias argumentativas, testemunho de autoridade, tipologia textual, neologismo semântico, marcadores discursivos, raciocínio indutivo e coesão anafórica.'] }],
+    blocos: [{ id: 'bloco-real-fgvpcrj2021perleg-q1-q10', nome: 'Questões 1–10 — Língua Portuguesa', descricao: 'Argumentação, tipologia, neologismo, marcadores e coesão.', notaMinimaBloco: 5, questoesIds: Array.from({ length: 10 }, (_, i) => `real-fgvpcrj2021perleg-q${i + 1}`) }],
+    questoes: QUESTOES_REAIS_FGV_PCRJ_2021_PERITO_LEGISTA_Q1_Q10.map((q) => ({ ...q, textoBaseId: 'txt-real-fgvpcrj2021perleg-q1-q10', blocoId: 'bloco-real-fgvpcrj2021perleg-q1-q10' })),
+  },
+
 ];
 
 export const CADERNOS_COMPLETOS_DATA: CadernoCompletoOficial[] = CADERNOS_COMPLETOS_RAW.map(
