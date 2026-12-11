@@ -30,6 +30,7 @@ import {
   QUESTOES_REAIS_FGV_PCRJ_2021_INSPETOR_Q41_Q50,
   QUESTOES_REAIS_FGV_PCRJ_2021_INSPETOR_Q51_Q60,
   QUESTOES_REAIS_FGV_PCRJ_2021_INSPETOR_Q61_Q70,
+  QUESTOES_REAIS_FGV_PCRJ_2021_INSPETOR_Q71_Q80,
   QUESTOES_REAIS_FGV_PCMA_2012_Q21_Q30,
   QUESTOES_REAIS_FGV_PCMA_2012_Q31_Q40,
   QUESTOES_REAIS_FGV_PCMA_DELEGADO_2012_Q1_Q10,
@@ -5229,6 +5230,16 @@ const CADERNOS_COMPLETOS_RAW: CadernoCompletoRaw[] = [
     textosBase: [{ id: 'txt-real-fgvpcrj2021insp-q61-q70', titulo: 'Recorte oficial q61–70', referencia: 'Caderno oficial FGV PCRJ Inspetor 2021 — Direito Penal e leis especiais', categoria: 'LEGISLACAO_ESPECIAL', paragrafos: ['As questões 61 a 70 abordam autoria, crimes patrimoniais, estupro, violência doméstica, prescrição e proteção penal de vulneráveis.'] }],
     blocos: [{ id: 'bloco-real-fgvpcrj2021insp-q61-q70', nome: 'Questões 61–70 — Direito Penal e leis especiais', descricao: 'Crimes contra o patrimônio, dignidade sexual, violência doméstica e prescrição.', notaMinimaBloco: 5, questoesIds: Array.from({ length: 10 }, (_, i) => `real-fgvpcrj2021insp-q${i + 61}`) }],
     questoes: QUESTOES_REAIS_FGV_PCRJ_2021_INSPETOR_Q61_Q70.map((q) => ({ ...q, textoBaseId: 'txt-real-fgvpcrj2021insp-q61-q70', blocoId: 'bloco-real-fgvpcrj2021insp-q61-q70' })),
+  },
+
+  {
+    id: 'caderno-real-fgv-pcrj2021insp-q71-q80', concursoId: 'pcma-investigador',
+    titulo: 'Simulado Real FGV PCRJ Inspetor 2021 — questões oficiais 71 a 80',
+    subtitulo: 'Recorte oficial verificado da prova FGV PCRJ Inspetor de Polícia 2021/2022 Tipo 1 Branca: final de Direito Penal e início de Processual Penal.',
+    banca: 'FGV', anoReferencia: 2021, formato: 'MULTIPLA_ESCOLHA', duracaoMinutos: 30, fatorPenalidade: 0, notaCortePercentual: 50,
+    textosBase: [{ id: 'txt-real-fgvpcrj2021insp-q71-q80', titulo: 'Recorte oficial q71–80', referencia: 'Caderno oficial FGV PCRJ Inspetor 2021 — final de Direito Penal e início de Processual Penal', categoria: 'LEGISLACAO_ESPECIAL', paragrafos: ['As questões 71 a 80 abordam autoria, atipicidade, feminicídio, colaboração premiada, sentença, retratação, prova da lesão e flagrante.'] }],
+    blocos: [{ id: 'bloco-real-fgvpcrj2021insp-q71-q80', nome: 'Questões 71–80 — final de Direito Penal e início de Processual Penal', descricao: 'Atipicidade, feminicídio, processo penal e flagrante.', notaMinimaBloco: 5, questoesIds: Array.from({ length: 10 }, (_, i) => `real-fgvpcrj2021insp-q${i + 71}`) }],
+    questoes: QUESTOES_REAIS_FGV_PCRJ_2021_INSPETOR_Q71_Q80.map((q) => ({ ...q, textoBaseId: 'txt-real-fgvpcrj2021insp-q71-q80', blocoId: 'bloco-real-fgvpcrj2021insp-q71-q80' })),
   },
 ];
 
