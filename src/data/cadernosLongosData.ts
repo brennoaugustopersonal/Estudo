@@ -30,6 +30,7 @@ import {
   QUESTOES_REAIS_FGV_PCMA_DELEGADO_2012_Q76_Q79,
   QUESTOES_REAIS_FGV_PCMA_DELEGADO_2012_Q81_Q85,
   QUESTOES_REAIS_FGV_PCMA_DELEGADO_2012_Q86_Q90,
+  QUESTOES_REAIS_FGV_PCMA_DELEGADO_2012_Q91_Q95,
   QUESTOES_REAIS_FGV_PCMA_2012_CONST_ADM,
   QUESTOES_REAIS_FGV_PCMA_2012_FINAL,
   QUESTOES_REAIS_PCMA_2018,
@@ -2385,6 +2386,15 @@ const CADERNOS_COMPLETOS_RAW: CadernoCompletoRaw[] = [
       textoBaseId: 'txt-real-pcma2018-especificas',
       blocoId: 'bloco-real-pcma2018esp-juridico',
     })),
+  },
+  {
+    id: 'caderno-real-fgv-pcmadelegado2012-q91-q95', concursoId: 'pcma-investigador',
+    titulo: 'Simulado Real FGV PCMA Delegado 2012 — questões oficiais 91 a 95',
+    subtitulo: 'Recorte oficial verificado da prova FGV de Delegado PCMA 2012: cinco questões completas iniciais de Medicina Legal.',
+    banca: 'FGV', anoReferencia: 2012, formato: 'MULTIPLA_ESCOLHA', duracaoMinutos: 15, fatorPenalidade: 0, notaCortePercentual: 50,
+    textosBase: [{ id: 'txt-real-fgv2012delegado-med-q91-q95', titulo: 'Medicina Legal — questões 91 a 95', referencia: 'Caderno oficial FGV Delegado PCMA 2012 · questões 91 a 95', categoria: 'LEGISLACAO_ESPECIAL', paragrafos: ['Questões incluídas: 91 a 95, completas.', 'Temas: síndrome do bebê sacudido, sistema dactiloscópico de Vucetich, compressão torácica, ação elétrica e feridas em sedenho.', 'Gabarito definitivo oficial FGV verificado para Tipo 1 Branca.'] }],
+    blocos: [{ id: 'bloco-real-fgv2012delegado-med-q91-q95', nome: 'Questões 91–95 — Medicina Legal', descricao: 'Traumatologia, asfixia, dactiloscopia e ação elétrica.', notaMinimaBloco: 2.5, questoesIds: QUESTOES_REAIS_FGV_PCMA_DELEGADO_2012_Q91_Q95.map((q) => q.id) }],
+    questoes: QUESTOES_REAIS_FGV_PCMA_DELEGADO_2012_Q91_Q95.map((q) => ({ ...q, textoBaseId: 'txt-real-fgv2012delegado-med-q91-q95', blocoId: 'bloco-real-fgv2012delegado-med-q91-q95' })),
   },
   {
     id: 'caderno-real-fgv-pcmadelegado2012-q86-q90', concursoId: 'pcma-investigador',

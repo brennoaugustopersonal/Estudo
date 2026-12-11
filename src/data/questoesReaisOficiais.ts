@@ -1117,6 +1117,70 @@ function itemFgv2012Delegado(args: Omit<ItemMcOficialInput, 'id' | 'concursoAlvo
 
 
 
+
+export const QUESTOES_REAIS_FGV_PCMA_DELEGADO_2012_Q91_Q95: Questao[] = [
+  itemFgv2012Delegado({
+    numero: 91, disciplinaId: 'medicina-legal', disciplinaNome: 'Medicina Legal',
+    topicoId: 'fgv2012delegado-q91', topicoNome: 'Síndrome do bebê sacudido', enunciado: 'A Síndrome do Bebê Sacudido compreende um conjunto de sinais e sintomas causados pela violenta sacudida manual da criança. A rápida aceleração e desaceleração da cabeça resultam nas lesões relacionadas a seguir, à exceção de uma. Assinale-a.',
+    alternativas: [
+      'Hematomas subdurais bilaterais.',
+      'Hemorragias retinianas.',
+      'Alargamento das suturas cranianas.',
+      'Aumento do perímetro cefálico.',
+      'Microftalmia.',
+    ],
+    gabarito: 'E', explicacao: 'A exceção é microftalmia: a síndrome do bebê sacudido associa-se classicamente a hematomas subdurais bilaterais, hemorragias retinianas e sinais de hipertensão intracraniana como alargamento de suturas e aumento do perímetro cefálico, mas não a microftalmia.', erroComum: 'Decorar apenas lesões oculares e tratar qualquer alteração oftalmológica como típica.', conceito: 'Síndrome do bebê sacudido', armadilha: 'Confundir microftalmia com hemorragia retiniana.', estrategia: 'Agrupe lesões cranianas, subdurais e retinianas típicas antes de procurar a exceção.',
+  }),
+  itemFgv2012Delegado({
+    numero: 92, disciplinaId: 'medicina-legal', disciplinaNome: 'Medicina Legal',
+    topicoId: 'fgv2012delegado-q92', topicoNome: 'Sistema dactiloscópico de Vucetich', enunciado: 'O sistema dactiloscópico de Vucetich é um dos principais métodos utilizados na identificação policial e judiciária. Numa individual dactiloscópica expressa pela fórmula E 0.3.1.3 sobre A X.4.4.2, verifica-se que a pessoa identificada apresenta',
+    alternativas: [
+      'amputação do dedo polegar esquerdo.',
+      'amputação do dedo indicador direito.',
+      'amputação do dedo indicador esquerdo.',
+      'amputação do dedo polegar direito.',
+      'amputação do dedo mínimo esquerdo.',
+    ],
+    gabarito: 'B', explicacao: 'Na fórmula dactiloscópica apresentada, o marcador X no segmento correspondente indica impossibilidade de classificação por amputação; a posição X.4.4.2 identifica a amputação do dedo indicador direito, conforme a chave oficial.', erroComum: 'Olhar apenas a presença de X sem vincular sua posição ao dedo e à mão correspondentes.', conceito: 'Sistema dactiloscópico de Vucetich', armadilha: 'Confundir posição da fórmula com o número do dedo e inverter mãos.', estrategia: 'Localize primeiro a posição do símbolo especial e só depois mapeie dedo/mão.',
+  }),
+  itemFgv2012Delegado({
+    numero: 93, disciplinaId: 'medicina-legal', disciplinaNome: 'Medicina Legal',
+    topicoId: 'fgv2012delegado-q93', topicoNome: 'Asfixia mecânica por compressão torácica', enunciado: 'Na sufocação indireta por compressão torácica, a vítima asfixia-se pela restrição aos movimentos de inspiração e expiração. O achado de necropsia típico desta modalidade de asfixia caracteriza-se por',
+    alternativas: [
+      'rotura das camadas interna e externa das artérias carótidas.',
+      'fratura do osso hioide.',
+      'petéquias subpleurais e subepicárdicas.',
+      'máscara equimótica ou equimose cérvico-facial.',
+      'cogumelo de espuma eliminado pelos orifícios da face.',
+    ],
+    gabarito: 'D', explicacao: 'Na compressão torácica, a restrição dos movimentos respiratórios produz congestão venosa intensa cérvico-facial, caracterizando a máscara equimótica. Petéquias são achados asfíxicos gerais e menos característicos dessa modalidade.', erroComum: 'Escolher um achado asfíxico genérico em vez do sinal típico da compressão torácica.', conceito: 'Asfixia mecânica por compressão torácica', armadilha: 'Confundir achados de enforcamento, afogamento e compressão torácica.', estrategia: 'Identifique o mecanismo causal e ligue-o ao achado anatomopatológico mais específico.',
+  }),
+  itemFgv2012Delegado({
+    numero: 94, disciplinaId: 'medicina-legal', disciplinaNome: 'Medicina Legal',
+    topicoId: 'fgv2012delegado-q94', topicoNome: 'Lesões por ação elétrica', enunciado: 'Com relação às lesões provocadas por ação elétrica, analise as afirmativas a seguir. I. Nos acidentes com correntes elétricas de baixa voltagem, a morte é geralmente provocada por fibrilação ventricular. II. A morte por parada respiratória central é causada pela contração involuntária da musculatura respiratória, durante a passagem da corrente elétrica pelo tronco da vítima. III. A marca elétrica de Jellinek é uma lesão vascular, de aspecto arborescente, tipicamente observada nos acidentes de fulguração. Assinale:',
+    alternativas: [
+      'se somente a afirmativa I estiver correta.',
+      'se somente a afirmativa II estiver correta.',
+      'se somente a afirmativa III estiver correta.',
+      'se somente as afirmativas I e II estiverem corretas.',
+      'se todas as afirmativas estiverem corretas.',
+    ],
+    gabarito: 'A', explicacao: 'Somente I está correta: em baixa voltagem, a fibrilação ventricular é a causa usual de morte. II inverte a explicação da parada respiratória central; III confunde a marca de Jellinek com a figura de Lichtenberg/arborescente da fulguração.', erroComum: 'Misturar efeitos da baixa e da alta voltagem.', conceito: 'Lesões por ação elétrica', armadilha: 'Confundir marca de Jellinek com marca de Lichtenberg.', estrategia: 'Classifique voltagem, mecanismo de morte e tipo de marca antes de combinar as assertivas.',
+  }),
+  itemFgv2012Delegado({
+    numero: 95, disciplinaId: 'medicina-legal', disciplinaNome: 'Medicina Legal',
+    topicoId: 'fgv2012delegado-q95', topicoNome: 'Feridas em sedenho', enunciado: 'As feridas em sedenho resultam da',
+    alternativas: [
+      'ação penetrante de um instrumento cortante na região anterior do pescoço.',
+      'transfixação de vísceras ocas por instrumentos perfurantes.',
+      'ação mutilante dos instrumentos corto-contundentes nas extremidades dos membros.',
+      'ação subcutânea dos instrumentos pérfuro-contundentes nos tiros oblíquos.',
+      'escoriação da pele nos tiros tangenciais.',
+    ],
+    gabarito: 'D', explicacao: 'As feridas em sedenho decorrem da ação subcutânea de instrumentos pérfuro-contundentes nos tiros oblíquos, configurando trajeto característico.', erroComum: 'Confundir ferida em sedenho com escoriação tangencial superficial.', conceito: 'Feridas em sedenho', armadilha: 'Associar o termo apenas à região do pescoço ou a instrumento cortante.', estrategia: 'Memorize a relação entre trajeto oblíquo, instrumento pérfuro-contundente e lesão subcutânea.',
+  }),
+];
+
 export const QUESTOES_REAIS_FGV_PCMA_DELEGADO_2012_Q86_Q90: Questao[] = [
   itemFgv2012Delegado({
     numero: 86, disciplinaId: 'dir-processual-penal', disciplinaNome: 'Direito Processual Penal',
@@ -22698,6 +22762,7 @@ export const QUESTOES_REAIS_OFICIAIS: Questao[] = [
   ...QUESTOES_REAIS_FGV_PCMA_DELEGADO_2012_Q76_Q79,
   ...QUESTOES_REAIS_FGV_PCMA_DELEGADO_2012_Q81_Q85,
   ...QUESTOES_REAIS_FGV_PCMA_DELEGADO_2012_Q86_Q90,
+  ...QUESTOES_REAIS_FGV_PCMA_DELEGADO_2012_Q91_Q95,
   ...QUESTOES_REAIS_FGV_PCMA_2012,
   ...QUESTOES_REAIS_FGV_PCMA_2012_CONST_ADM,
   ...QUESTOES_REAIS_FGV_PCMA_2012_FINAL,
