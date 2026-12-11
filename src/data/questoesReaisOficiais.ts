@@ -4101,6 +4101,130 @@ export const QUESTOES_REAIS_FGV_PCMA_2012_Q21_Q30: Questao[] = [
 
 
 
+
+export const QUESTOES_REAIS_FGV_PCRJ_2021_Q91_Q100: Questao[] = [
+  itemPcrj2021Investigador({
+    numero: 91, disciplinaId: 'informatica', disciplinaNome: 'Informática',
+    topicoId: 'pcrj2021-q91', topicoNome: 'Referência circular', enunciado: 'No âmbito das planilhas do LibreOffice Calc, a fórmula que provocaria uma referência circular quando inserida na célula D10 é:',
+    alternativas: [
+      '=10-D2',
+      '=D1+D15',
+      '=SOMA(A2:F21)',
+      '=SOMA(C1:D9)+MÁXIMO(D11:D20)',
+      '=SOMA(D1;D15)',
+    ],
+    gabarito: 'C', explicacao: 'A fórmula `=SOMA(A2:F21)` inclui a própria célula D10 no intervalo somado quando inserida em D10, criando dependência circular. As demais não referenciam D10.', erroComum: 'Procurar apenas referências explícitas a D10 e ignorar intervalos amplos que a contenham.', conceito: 'Referência circular', armadilha: 'Não expandir mentalmente o intervalo da função SOMA.', estrategia: 'Verifique se a célula de destino está dentro de qualquer intervalo referenciado.',
+  }),
+  itemPcrj2021Investigador({
+    numero: 92, disciplinaId: 'informatica', disciplinaNome: 'Informática',
+    topicoId: 'pcrj2021-q92', topicoNome: 'Endereçamento de colunas no Excel', enunciado: 'No MS Excel 2010, quando todas as colunas estão visíveis, o título da coluna que antecede a coluna AA é:',
+    alternativas: [
+      'AO;',
+      'AZ;',
+      'Z;',
+      'ZA;',
+      'ZZ.',
+    ],
+    gabarito: 'C', explicacao: 'Na numeração alfabética de colunas, depois de Z vem AA; portanto, a coluna imediatamente anterior a AA é Z.', erroComum: 'Aplicar lógica decimal ou inserir letra adicional sem compreender a sequência alfabética das colunas.', conceito: 'Endereçamento de colunas no Excel', armadilha: 'Confundir coluna anterior com prefixo alfabético futuro.', estrategia: 'Lembre da sequência ..., X, Y, Z, AA, AB.',
+  }),
+  itemPcrj2021Investigador({
+    numero: 93, disciplinaId: 'informatica', disciplinaNome: 'Informática',
+    topicoId: 'pcrj2021-q93', topicoNome: 'Referências relativas e propagação de fórmulas', enunciado: 'Joana abriu uma pasta de trabalho nova no MS Excel e executou as seguintes operações na planilha Plan1: 1. Selecionou a célula A1; 2. Digitou 5 no teclado; 3. Selecionou a célula A2; 4. Digitou a fórmula =A1+7 seguida da tecla Enter no teclado; 5. Selecionou a célula A2; 6. Digitou Ctrl+C no teclado; 7. Selecionou as células de A3 até A100; 8. Digitou Ctrl+V. Depois dessas operações, a célula A99 exibe o valor:',
+    alternativas: [
+      '0;',
+      '621;',
+      '691;',
+      '693;',
+      '698.',
+    ],
+    gabarito: 'C', explicacao: 'A fórmula copiada é relativa e cada célula soma 7 à anterior. Assim, A2 vale 12 e cada linha adicional acrescenta 7; em A99, o valor é 5 + 98×7 = 691.', erroComum: 'Copiar a fórmula como referência absoluta ou repetir o valor 12 em todas as células.', conceito: 'Referências relativas e propagação de fórmulas', armadilha: 'Errar a contagem dos incrementos ao propagar a fórmula.', estrategia: 'Calcule primeiro quantos passos de +7 existem entre A1 e a célula pedida.',
+  }),
+  itemPcrj2021Investigador({
+    numero: 94, disciplinaId: 'informatica', disciplinaNome: 'Informática',
+    topicoId: 'pcrj2021-q94', topicoNome: 'Limpeza de Disco do Windows', enunciado: 'No Windows 10, o aplicativo Limpeza de Disco, disponível em Ferramentas Administrativas do Windows, no menu Iniciar, oferece diversas opções de grupos de arquivos que podem ser removidos, EXCETO:',
+    alternativas: [
+      'arquivos da Área de Trabalho;',
+      'arquivos de Internet Temporários;',
+      'Lixeira;',
+      'Miniaturas;',
+      'relatórios de erros do Windows.',
+    ],
+    gabarito: 'A', explicacao: 'A Limpeza de Disco remove categorias temporárias e de sistema, como Internet temporária, Lixeira, miniaturas e relatórios de erro, mas não oferece como grupo os arquivos da Área de Trabalho do usuário.', erroComum: 'Achar que a ferramenta apaga conteúdo pessoal organizado apenas por local de armazenamento.', conceito: 'Limpeza de Disco do Windows', armadilha: 'Confundir limpeza automatizada de categorias temporárias com gerenciamento de arquivos pessoais.', estrategia: 'Diferencie arquivos temporários/sistema de documentos do usuário.',
+  }),
+  itemPcrj2021Investigador({
+    numero: 95, disciplinaId: 'informatica', disciplinaNome: 'Informática',
+    topicoId: 'pcrj2021-q95', topicoNome: 'Barra de Tarefas do Windows', enunciado: 'No âmbito do Windows 10, analise as afirmativas a seguir sobre a Barra de Tarefas. I. Permite armazenar arquivos frequentemente utilizados. II. Permite fixar programas e aplicativos para acesso rápido. III. Pode ser usada para abrir o Gerenciador de Tarefas. Está correto o que se afirma em:',
+    alternativas: [
+      'somente I;',
+      'somente II;',
+      'somente III;',
+      'somente II e III;',
+      'I, II e III.',
+    ],
+    gabarito: 'D', explicacao: 'A barra de tarefas permite fixar programas para acesso rápido e abrir o Gerenciador de Tarefas pelo menu de contexto/atalhos, mas não é local destinado a armazenar arquivos frequentemente utilizados.', erroComum: 'Confundir fixação de programas e acesso rápido com armazenamento de arquivos.', conceito: 'Barra de Tarefas do Windows', armadilha: 'Tratar atalhos como se fossem armazenamento do próprio arquivo.', estrategia: 'Diferencie atalhos/fixação de programas de pastas e arquivos armazenados.',
+  }),
+  itemPcrj2021Investigador({
+    numero: 96, disciplinaId: 'informatica', disciplinaNome: 'Informática',
+    topicoId: 'pcrj2021-q96', topicoNome: 'Criptografia e compactação', enunciado: 'Sobre criptografia e compactação de arquivos, analise as afirmativas a seguir. I. Todo arquivo criptografado está necessariamente compactado. II. O processo de compactação usualmente explora a repetição de trechos e/ou padrões presentes no arquivo. III. A compactação de arquivos de texto (.txt) alcança bons índices de compactação em relação a outros tipos de arquivos. Está correto o que se afirma em:',
+    alternativas: [
+      'somente I;',
+      'somente II;',
+      'somente III;',
+      'somente II e III;',
+      'I, II e III.',
+    ],
+    gabarito: 'D', explicacao: 'Compactação explora redundâncias e padrões repetidos, alcançando bons resultados em texto por sua alta redundância. Criptografia e compactação são processos independentes; um não implica o outro.', erroComum: 'Associar criptografia automaticamente a compactação porque ambos transformam o arquivo.', conceito: 'Criptografia e compactação', armadilha: 'Ignorar que algoritmos de compactação dependem de redundância estatística.', estrategia: 'Separe finalidade de sigilo (criptografia) de finalidade de redução de tamanho (compactação).',
+  }),
+  itemPcrj2021Investigador({
+    numero: 97, disciplinaId: 'informatica', disciplinaNome: 'Informática',
+    topicoId: 'pcrj2021-q97', topicoNome: 'Controle de alterações no Word', enunciado: 'Júlia e Mariana pretendem produzir um relatório em conjunto. Como estão trabalhando em locais distintos, afastados entre si, será preciso enviar o arquivo de uma para outra diversas vezes durante sua confecção. Nesse processo, é importante que cada uma das autoras possa saber precisamente as alterações introduzidas no texto em cada etapa. O mecanismo do MS Word que pode ajudá-las decisivamente nessa empreitada é o:',
+    alternativas: [
+      'controle de alterações, disponível na guia Revisão;',
+      'menu Selecionar Destinatários, disponível na guia Correspondências;',
+      'modo Estrutura de Tópicos, disponível na guia Exibição;',
+      'modo Rascunho, disponível na guia Exibição;',
+      'recurso SmartArt, disponível na guia Inserir.',
+    ],
+    gabarito: 'A', explicacao: 'O Controle de Alterações, na guia Revisão, registra inserções, exclusões e modificações feitas por cada colaborador, permitindo acompanhar e revisar as alterações do documento.', erroComum: 'Usar modo de exibição ou recurso gráfico como se registrassem autoria e histórico de edição.', conceito: 'Controle de alterações no Word', armadilha: 'Confundir colaboração textual com mala direta ou visualização do documento.', estrategia: 'Quando houver rastreio de edições por colaboradores, associe à guia Revisão.',
+  }),
+  itemPcrj2021Investigador({
+    numero: 98, disciplinaId: 'informatica', disciplinaNome: 'Informática',
+    topicoId: 'pcrj2021-q98', topicoNome: 'Campos Para, Cc e Cco', enunciado: 'Beatriz enviou um e-mail para os destinatários M1, M2 e M3 da seguinte forma: Para: M1; Cc: M2; Cco: M3. Está correto concluir que:',
+    alternativas: [
+      'M1 não sabe que M2 recebeu o e-mail;',
+      'M1 sabe que M3 recebeu o e-mail;',
+      'M2 sabe que M3 recebeu o e-mail;',
+      'M3 não sabe que M2 recebeu o e-mail;',
+      'M3 sabe que M1 recebeu o e-mail.',
+    ],
+    gabarito: 'E', explicacao: 'O destinatário em Cco é oculto dos demais, mas consegue ver os campos visíveis Para e Cc. Assim, M3 sabe que M1 recebeu a mensagem, enquanto M1 e M2 não sabem que M3 a recebeu.', erroComum: 'Presumir que destinatário oculto também não vê os destinatários visíveis.', conceito: 'Campos Para, Cc e Cco', armadilha: 'Confundir ocultação do Cco com invisibilidade recíproca de todos os campos.', estrategia: 'Distinga quem é ocultado de quem: Cco fica oculto, mas enxerga os campos visíveis.',
+  }),
+  itemPcrj2021Investigador({
+    numero: 99, disciplinaId: 'informatica', disciplinaNome: 'Informática',
+    topicoId: 'pcrj2021-q99', topicoNome: 'Pincel de Formatação', enunciado: '“Copiar a formatação de um local e aplicá-la a outro”. Na interface do MS Word, essa é a descrição resumida do recurso/função:',
+    alternativas: [
+      'Alterar Estilos;',
+      'Marcar Entrada;',
+      'Painel de Seleção;',
+      'Pincel de Formatação;',
+      'Temas.',
+    ],
+    gabarito: 'D', explicacao: 'O Pincel de Formatação copia atributos de formatação de um trecho e os aplica a outro, sem alterar o conteúdo textual em si.', erroComum: 'Confundir aplicação pontual de formatação com alteração global de estilos ou temas.', conceito: 'Pincel de Formatação', armadilha: 'Confundir copiar formatação com copiar conteúdo.', estrategia: 'Associe o verbo “copiar formatação” diretamente ao Pincel de Formatação.',
+  }),
+  itemPcrj2021Investigador({
+    numero: 100, disciplinaId: 'informatica', disciplinaNome: 'Informática',
+    topicoId: 'pcrj2021-q100', topicoNome: 'Operadores de pesquisa do Google', enunciado: 'No contexto do mecanismo de busca por meio do Google, considere os seguintes textos de busca: site:youtube.com furadeira; $50..$100; “maior time do mundo”; agua OR H2O; www.bb.com.br; jaguar -automovel. Nessa lista, o número de textos que contêm na pesquisa algum símbolo ou palavra com a função exclusiva de tornar os resultados mais precisos é:',
+    alternativas: [
+      'dois;',
+      'três;',
+      'quatro;',
+      'cinco;',
+      'seis.',
+    ],
+    gabarito: 'D', explicacao: 'Cinco pesquisas usam operadores ou símbolos de refinamento na leitura da banca: `site:` restringe domínio, `..` delimita intervalo numérico, aspas exigem expressão exata, `OR` explicita combinação/alternativa controlada de termos e o hífen exclui termo. Apenas `www.bb.com.br` não contém operador especial. Há sutileza porque OR pode ampliar resultados, mas a chave oficial o trata como operador de precisão semântica.', erroComum: 'Confundir um operador booleano sem respaldo da leitura da banca com refinamento automático.', conceito: 'Operadores de pesquisa do Google', armadilha: 'Incluir termos comuns de busca como se fossem operadores especiais.', estrategia: 'Classifique cada símbolo/palavra pela função de restringir, exigir, excluir ou ampliar resultados.',
+  }),
+];
+
 export const QUESTOES_REAIS_FGV_PCRJ_2021_Q81_Q90: Questao[] = [
   itemPcrj2021Investigador({
     numero: 81, disciplinaId: 'dir-processual-penal', disciplinaNome: 'Direito Processual Penal',
@@ -23928,6 +24052,7 @@ export const QUESTOES_REAIS_OFICIAIS: Questao[] = [
   ...QUESTOES_REAIS_FGV_PCRJ_2021_Q61_Q70,
   ...QUESTOES_REAIS_FGV_PCRJ_2021_Q71_Q80,
   ...QUESTOES_REAIS_FGV_PCRJ_2021_Q81_Q90,
+  ...QUESTOES_REAIS_FGV_PCRJ_2021_Q91_Q100,
   ...QUESTOES_REAIS_FGV_PCMA_2012_Q21_Q30,
   ...QUESTOES_REAIS_FGV_PCMA_2012_Q31_Q40,
   ...QUESTOES_REAIS_FGV_PCMA_DELEGADO_2012_Q1_Q10,

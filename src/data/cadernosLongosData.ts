@@ -22,6 +22,7 @@ import {
   QUESTOES_REAIS_FGV_PCRJ_2021_Q61_Q70,
   QUESTOES_REAIS_FGV_PCRJ_2021_Q71_Q80,
   QUESTOES_REAIS_FGV_PCRJ_2021_Q81_Q90,
+  QUESTOES_REAIS_FGV_PCRJ_2021_Q91_Q100,
   QUESTOES_REAIS_FGV_PCMA_2012_Q21_Q30,
   QUESTOES_REAIS_FGV_PCMA_2012_Q31_Q40,
   QUESTOES_REAIS_FGV_PCMA_DELEGADO_2012_Q1_Q10,
@@ -1873,6 +1874,15 @@ const CADERNOS_COMPLETOS_RAW: CadernoCompletoRaw[] = [
   // =========================================================
   // RECORTES OFICIAIS REAIS VERIFICADOS — PROVAS PÚBLICAS CEBRASPE
   // =========================================================
+  {
+    id: 'caderno-real-fgv-pcrj2021-q91-q100', concursoId: 'pcma-investigador',
+    titulo: 'Simulado Real FGV PCRJ Investigador 2021 — questões oficiais 91 a 100',
+    subtitulo: 'Recorte oficial verificado da prova FGV PCRJ Investigador Policial 2021/2022 Tipo 1 Branca: bloco final de Informática.',
+    banca: 'FGV', anoReferencia: 2021, formato: 'MULTIPLA_ESCOLHA', duracaoMinutos: 30, fatorPenalidade: 0, notaCortePercentual: 50,
+    textosBase: [{ id: 'txt-real-fgvpcrj2021-q91-q100', titulo: 'Informática — questões 91 a 100', referencia: 'Caderno oficial FGV PCRJ Investigador 2021 · questões 91 a 100', categoria: 'LEGISLACAO_ESPECIAL', paragrafos: ['Questões incluídas: 91 a 100, completas.', 'Temas: Excel/Calc, Windows, criptografia e compactação, Word, e-mail e operadores de pesquisa Google.', 'Gabarito definitivo oficial FGV verificado para Tipo 1 Branca.'] }],
+    blocos: [{ id: 'bloco-real-fgvpcrj2021-info-q91-q100', nome: 'Questões 91–100 — Informática', descricao: 'Planilhas, sistema operacional, editores de texto, e-mail e busca.', notaMinimaBloco: 5, questoesIds: QUESTOES_REAIS_FGV_PCRJ_2021_Q91_Q100.map((q) => q.id) }],
+    questoes: QUESTOES_REAIS_FGV_PCRJ_2021_Q91_Q100.map((q) => ({ ...q, textoBaseId: 'txt-real-fgvpcrj2021-q91-q100', blocoId: 'bloco-real-fgvpcrj2021-info-q91-q100' })),
+  },
   {
     id: 'caderno-real-fgv-pcrj2021-q81-q90', concursoId: 'pcma-investigador',
     titulo: 'Simulado Real FGV PCRJ Investigador 2021 — questões oficiais 81 a 90',
