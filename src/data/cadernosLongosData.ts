@@ -44,6 +44,7 @@ import {
   QUESTOES_REAIS_FGV_PCRN_2020_DELEGADO_Q81_Q90,
   QUESTOES_REAIS_FGV_PCRN_2020_DELEGADO_Q91_Q100,
   QUESTOES_REAIS_FGV_PCAM_2021_DELEGADO_Q1_Q10,
+  QUESTOES_REAIS_FGV_PCAM_2021_DELEGADO_Q31_Q40,
   QUESTOES_REAIS_FGV_PCAM_2021_DELEGADO_Q21_Q30,
   QUESTOES_REAIS_FGV_PCAM_2021_DELEGADO_Q11_Q20,
   QUESTOES_REAIS_FGV_PCMA_2012_Q21_Q30,
@@ -5405,6 +5406,16 @@ const CADERNOS_COMPLETOS_RAW: CadernoCompletoRaw[] = [
     textosBase: [{ id: 'txt-real-fgvpcam2021del-q21-q30', titulo: 'Recorte oficial q21–30', referencia: 'Caderno oficial FGV PCAM Delegado 2021 — Direito Penal', categoria: 'LEGISLACAO_ESPECIAL', paragrafos: ['As questões 21 a 30 tratam de crimes contra a ordem tributária, administração pública, falsidade, milícia e institutos gerais do Direito Penal.'] }],
     blocos: [{ id: 'bloco-real-fgvpcam2021del-q21-q30', nome: 'Questões 21–30 — Direito Penal', descricao: 'Insignificância, descaminho, denunciação caluniosa, prescrição, concurso de crimes, concussão, falsidade e milícia.', notaMinimaBloco: 5, questoesIds: Array.from({ length: 10 }, (_, i) => `real-fgvpcam2021del-q${i + 21}`) }],
     questoes: QUESTOES_REAIS_FGV_PCAM_2021_DELEGADO_Q21_Q30.map((q) => ({ ...q, textoBaseId: 'txt-real-fgvpcam2021del-q21-q30', blocoId: 'bloco-real-fgvpcam2021del-q21-q30' })),
+  },
+
+  {
+    id: 'caderno-real-fgv-pcam2021del-q31-q40', concursoId: 'pcma-investigador',
+    titulo: 'Simulado Real FGV PCAM Delegado 2021 — questões oficiais 31 a 40',
+    subtitulo: 'Recorte oficial verificado da prova FGV PCAM Delegado de Polícia 4ª Classe 2021 Tipo 1 Branca: Direito Processual Penal.',
+    banca: 'FGV', anoReferencia: 2021, formato: 'MULTIPLA_ESCOLHA', duracaoMinutos: 30, fatorPenalidade: 0, notaCortePercentual: 50,
+    textosBase: [{ id: 'txt-real-fgvpcam2021del-q31-q40', titulo: 'Recorte oficial q31–40', referencia: 'Caderno oficial FGV PCAM Delegado 2021 — Direito Processual Penal', categoria: 'LEGISLACAO_ESPECIAL', paragrafos: ['As questões 31 a 40 tratam de prisões cautelares, admissibilidade da acusação, recursos, sequestro de bens e colaboração premiada.'] }],
+    blocos: [{ id: 'bloco-real-fgvpcam2021del-q31-q40', nome: 'Questões 31–40 — Direito Processual Penal', descricao: 'Prisão preventiva, temporária, admissibilidade da denúncia, sequestro, contagem em dobro, aditamento e colaboração premiada.', notaMinimaBloco: 5, questoesIds: Array.from({ length: 10 }, (_, i) => `real-fgvpcam2021del-q${i + 31}`) }],
+    questoes: QUESTOES_REAIS_FGV_PCAM_2021_DELEGADO_Q31_Q40.map((q) => ({ ...q, textoBaseId: 'txt-real-fgvpcam2021del-q31-q40', blocoId: 'bloco-real-fgvpcam2021del-q31-q40' })),
   },
 ];
 
