@@ -44,6 +44,7 @@ import {
   QUESTOES_REAIS_FGV_PCRN_2020_DELEGADO_Q81_Q90,
   QUESTOES_REAIS_FGV_PCRN_2020_DELEGADO_Q91_Q100,
   QUESTOES_REAIS_FGV_PCAM_2021_DELEGADO_Q1_Q10,
+  QUESTOES_REAIS_FGV_PCAM_2021_DELEGADO_Q21_Q30,
   QUESTOES_REAIS_FGV_PCAM_2021_DELEGADO_Q11_Q20,
   QUESTOES_REAIS_FGV_PCMA_2012_Q21_Q30,
   QUESTOES_REAIS_FGV_PCMA_2012_Q31_Q40,
@@ -5394,6 +5395,16 @@ const CADERNOS_COMPLETOS_RAW: CadernoCompletoRaw[] = [
     textosBase: [{ id: 'txt-real-fgvpcam2021del-q11-q20', titulo: 'Recorte oficial q11–20', referencia: 'Caderno oficial FGV PCAM Delegado 2021 — Constitucional/Penal', categoria: 'LEGISLACAO_ESPECIAL', paragrafos: ['As questões 11 a 15 completam o bloco de Direito Constitucional; as questões 16 a 20 iniciam Direito Penal.'] }],
     blocos: [{ id: 'bloco-real-fgvpcam2021del-q11-q20', nome: 'Questões 11–20 — Constitucional e Penal', descricao: 'Competência, cargos comissionados, imunidades, liberdade de imprensa, garantismo, despenalização e crimes de posse.', notaMinimaBloco: 5, questoesIds: Array.from({ length: 10 }, (_, i) => `real-fgvpcam2021del-q${i + 11}`) }],
     questoes: QUESTOES_REAIS_FGV_PCAM_2021_DELEGADO_Q11_Q20.map((q) => ({ ...q, textoBaseId: 'txt-real-fgvpcam2021del-q11-q20', blocoId: 'bloco-real-fgvpcam2021del-q11-q20' })),
+  },
+
+  {
+    id: 'caderno-real-fgv-pcam2021del-q21-q30', concursoId: 'pcma-investigador',
+    titulo: 'Simulado Real FGV PCAM Delegado 2021 — questões oficiais 21 a 30',
+    subtitulo: 'Recorte oficial verificado da prova FGV PCAM Delegado de Polícia 4ª Classe 2021 Tipo 1 Branca: Direito Penal.',
+    banca: 'FGV', anoReferencia: 2021, formato: 'MULTIPLA_ESCOLHA', duracaoMinutos: 30, fatorPenalidade: 0, notaCortePercentual: 50,
+    textosBase: [{ id: 'txt-real-fgvpcam2021del-q21-q30', titulo: 'Recorte oficial q21–30', referencia: 'Caderno oficial FGV PCAM Delegado 2021 — Direito Penal', categoria: 'LEGISLACAO_ESPECIAL', paragrafos: ['As questões 21 a 30 tratam de crimes contra a ordem tributária, administração pública, falsidade, milícia e institutos gerais do Direito Penal.'] }],
+    blocos: [{ id: 'bloco-real-fgvpcam2021del-q21-q30', nome: 'Questões 21–30 — Direito Penal', descricao: 'Insignificância, descaminho, denunciação caluniosa, prescrição, concurso de crimes, concussão, falsidade e milícia.', notaMinimaBloco: 5, questoesIds: Array.from({ length: 10 }, (_, i) => `real-fgvpcam2021del-q${i + 21}`) }],
+    questoes: QUESTOES_REAIS_FGV_PCAM_2021_DELEGADO_Q21_Q30.map((q) => ({ ...q, textoBaseId: 'txt-real-fgvpcam2021del-q21-q30', blocoId: 'bloco-real-fgvpcam2021del-q21-q30' })),
   },
 ];
 
