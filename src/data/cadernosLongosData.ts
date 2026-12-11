@@ -15,6 +15,7 @@ import {
   QUESTOES_REAIS_FGV_PCMA_2012_Q11_Q20,
   QUESTOES_REAIS_FGV_PCRJ_2021_Q1_Q10,
   QUESTOES_REAIS_FGV_PCRJ_2021_Q11_Q20,
+  QUESTOES_REAIS_FGV_PCRJ_2021_Q21_Q30,
   QUESTOES_REAIS_FGV_PCMA_2012_Q21_Q30,
   QUESTOES_REAIS_FGV_PCMA_2012_Q31_Q40,
   QUESTOES_REAIS_FGV_PCMA_DELEGADO_2012_Q1_Q10,
@@ -1866,6 +1867,15 @@ const CADERNOS_COMPLETOS_RAW: CadernoCompletoRaw[] = [
   // =========================================================
   // RECORTES OFICIAIS REAIS VERIFICADOS — PROVAS PÚBLICAS CEBRASPE
   // =========================================================
+  {
+    id: 'caderno-real-fgv-pcrj2021-q21-q30', concursoId: 'pcma-investigador',
+    titulo: 'Simulado Real FGV PCRJ Investigador 2021 — questões oficiais 21 a 30',
+    subtitulo: 'Recorte oficial verificado da prova FGV PCRJ Investigador Policial 2021/2022 Tipo 1 Branca: dez questões finais de linguagem antes dos conhecimentos específicos.',
+    banca: 'FGV', anoReferencia: 2021, formato: 'MULTIPLA_ESCOLHA', duracaoMinutos: 30, fatorPenalidade: 0, notaCortePercentual: 50,
+    textosBase: [{ id: 'txt-real-fgvpcrj2021-q21-q30', titulo: 'Linguagem — questões 21 a 30', referencia: 'Caderno oficial FGV PCRJ Investigador 2021 · questões 21 a 30', categoria: 'PORTUGUES', paragrafos: ['Questões incluídas: 21 a 30, completas.', 'Temas: coesão, substituições lexicais, conectivos, humor, registro formal e estruturação textual.', 'Gabarito definitivo oficial FGV verificado para Tipo 1 Branca.'] }],
+    blocos: [{ id: 'bloco-real-fgvpcrj2021-port-q21-q30', nome: 'Questões 21–30 — Língua Portuguesa', descricao: 'Coesão, léxico, pontuação e estruturação textual.', notaMinimaBloco: 5, questoesIds: QUESTOES_REAIS_FGV_PCRJ_2021_Q21_Q30.map((q) => q.id) }],
+    questoes: QUESTOES_REAIS_FGV_PCRJ_2021_Q21_Q30.map((q) => ({ ...q, textoBaseId: 'txt-real-fgvpcrj2021-q21-q30', blocoId: 'bloco-real-fgvpcrj2021-port-q21-q30' })),
+  },
   {
     id: 'caderno-real-fgv-pcrj2021-q11-q20', concursoId: 'pcma-investigador',
     titulo: 'Simulado Real FGV PCRJ Investigador 2021 — questões oficiais 11 a 20',

@@ -4094,6 +4094,130 @@ export const QUESTOES_REAIS_FGV_PCMA_2012_Q21_Q30: Questao[] = [
 
 
 
+
+export const QUESTOES_REAIS_FGV_PCRJ_2021_Q21_Q30: Questao[] = [
+  itemPcrj2021Investigador({
+    numero: 21, disciplinaId: 'portugues', disciplinaNome: 'Língua Portuguesa',
+    topicoId: 'pcrj2021-q21', topicoNome: 'Coesão e relação temática', enunciado: '“Um investigador de crimes cibernéticos é um agente da lei especializado na avaliação de casos envolvendo crimes de computador. Esse pessoal pode trabalhar para agências policiais e empresas privadas e também pode ser conhecido como técnico em computação forense.” Nesse segmento do texto 5, o trecho sublinhado não está bem estruturado já que não deveria estar ligado por E ao trecho anterior, por não tratar de assunto a ele relacionado. O mesmo acontece em:',
+    alternativas: [
+      'Quem diz que o futebol não tem lógica não entende de futebol e não sabe o que é lógica;',
+      'O mundo é um livro e aquele que viaja lê apenas uma página;',
+      'Camping é o modo que a natureza tem de promover o negócio hoteleiro e o turista é alguém que viaja para ver coisas diferentes;',
+      'Você é um ser espiritual imerso em uma experiência humana e não um ser humano em busca de uma experiência espiritual;',
+      'A vida espiritual nos remove do mundo cotidiano e nos leva a um aprofundamento nesse mundo.',
+    ],
+    gabarito: 'C', explicacao: 'A alternativa C liga por e duas proposições sem relação temática suficiente — camping como promoção do negócio hoteleiro e definição de turista — reproduzindo a inadequação apontada no texto.', erroComum: 'Procurar erro gramatical quando o problema é de coerência entre os conteúdos conectados.', conceito: 'Coesão e relação temática', armadilha: 'Confundir correção gramatical com adequação lógica da conexão.', estrategia: 'Pergunte se o segundo segmento desenvolve o mesmo tema ou apenas foi agregado por e.',
+  }),
+  itemPcrj2021Investigador({
+    numero: 22, disciplinaId: 'portugues', disciplinaNome: 'Língua Portuguesa',
+    topicoId: 'pcrj2021-q22', topicoNome: 'Coesão por substituição referencial', enunciado: '“Quando membros do público denunciam crimes cibernéticos, um investigador de crimes cibernéticos participa da investigação.” Nesse segmento do texto 5, há uma repetição indevida de termos que poderia ser evitada, mantendo-se o conteúdo original, do seguinte modo:',
+    alternativas: [
+      'Quando membros do público denunciam crimes cibernéticos, um investigador desses crimes cibernéticos participa da investigação;',
+      'Quando membros do público denunciam, um investigador de crimes cibernéticos participa da investigação;',
+      'Quando membros do público denunciam crimes, um investigador de crimes cibernéticos participa da investigação;',
+      'Quando membros do público denunciam crimes cibernéticos, um investigador desses crimes participa da investigação;',
+      'Quando membros do público denunciam crimes, um investigador desses crimes participa da investigação.',
+    ],
+    gabarito: 'D', explicacao: 'A forma D evita a repetição imediata de crimes cibernéticos usando a referência “desses crimes”, sem apagar a informação necessária nem alterar o conteúdo original.', erroComum: 'Eliminar informação essencial em vez de substituir a repetição por referência coesiva.', conceito: 'Coesão por substituição referencial', armadilha: 'Confundir economia textual com supressão de conteúdo relevante.', estrategia: 'Substitua a segunda ocorrência por expressão referencial que recupere o termo anterior.',
+  }),
+  itemPcrj2021Investigador({
+    numero: 23, disciplinaId: 'portugues', disciplinaNome: 'Língua Portuguesa',
+    topicoId: 'pcrj2021-q23', topicoNome: 'Locução adjetiva e adjetivo', enunciado: 'Um antigo ministro brasileiro declarou certa vez: “O grande mal do Brasil tem sido o crime sem castigo. O que reduz a criminalidade é a certeza da punição”. Nessa frase, a locução “sem castigo” pode ser adequadamente substituída por “impune”; a frase abaixo em que uma substituição de uma locução por um adjetivo foi feita de forma adequada é:',
+    alternativas: [
+      'O melhor equipamento de segurança já inventado foi um espelho retrovisor com um carro de polícia refletido nele / seguro;',
+      'Cadeia é castigo e não colônia de férias / festiva;',
+      'Não é permitido fazer em nome de outro o que não podemos fazer em nosso nome / alheio;',
+      'Um diamante é um pedaço de carvão que se saiu bem sob pressão / carbonizado;',
+      'A noite é a mãe dos pensamentos / pensativa.',
+    ],
+    gabarito: 'C', explicacao: '“Em nome de outro” é substituída adequadamente pelo adjetivo “alheio”, que expressa pertencimento ou referência a outra pessoa.', erroComum: 'Converter qualquer locução preposicionada em adjetivo sem preservar o sentido.', conceito: 'Locução adjetiva e adjetivo', armadilha: 'Confundir relação lexical aparente com equivalência semântica real.', estrategia: 'Teste o adjetivo no lugar da locução sem mudar o sentido da frase.',
+  }),
+  itemPcrj2021Investigador({
+    numero: 24, disciplinaId: 'portugues', disciplinaNome: 'Língua Portuguesa',
+    topicoId: 'pcrj2021-q24', topicoNome: 'Conjunções e relações de sentido', enunciado: '“O grande mal do Brasil tem sido o crime sem castigo. O que reduz a criminalidade é a certeza da punição.” Todas as frases abaixo são construídas por dois segmentos, com algum tipo de pontuação entre eles; a substituição adequada dessa pontuação por uma conjunção, de modo a preservar o sentido da frase, é:',
+    alternativas: [
+      'Deus fez o campo. O homem fez a cidade / portanto;',
+      'A natureza não se engana nunca; somos nós que nos enganamos / no entanto;',
+      'A felicidade consiste em ser feliz. Não consiste em fazer crer aos demais que o somos / pois;',
+      'Sucesso é conseguir o que você quer. Felicidade é gostar do que você conseguiu / embora;',
+      'Milhares de velas podem ser acesas de uma única vela e a vida da vela não será encurtada. Felicidade nunca diminui ao ser compartilhada / assim como.',
+    ],
+    gabarito: 'E', explicacao: '“Assim como” preserva a relação de comparação: a felicidade, tal como a vela compartilhada, não diminui quando distribuída. As demais conjunções alteram causalidade, oposição ou concessão.', erroComum: 'Escolher conector apenas gramaticalmente possível, sem preservar a relação semântica entre os segmentos.', conceito: 'Conjunções e relações de sentido', armadilha: 'Confundir comparação, oposição, explicação e concessão.', estrategia: 'Reescreva mentalmente a relação lógica antes de escolher o conector.',
+  }),
+  itemPcrj2021Investigador({
+    numero: 25, disciplinaId: 'portugues', disciplinaNome: 'Língua Portuguesa',
+    topicoId: 'pcrj2021-q25', topicoNome: 'Ilogicidade e humor', enunciado: 'Uma das marcas da estruturação adequada de um texto é a adequação lógica entre seus componentes, salvo em textos especiais, como no caso do humor. A frase abaixo que mostra ilogicidade é:',
+    alternativas: [
+      'Antigamente as coisas eram piores, mas foram piorando;',
+      'Nunca faça hoje o que você pode adiar para amanhã;',
+      'Ninguém está nos negócios por diversão, mas isso não quer dizer que não há diversão nos negócios;',
+      'Pessoas persistentes começam seu sucesso onde os outros terminam com fracasso;',
+      'Uma empresa que trata mal seus funcionários trata mal seus clientes.',
+    ],
+    gabarito: 'A', explicacao: 'Há ilogicidade humorística em dizer que as coisas eram piores no passado e, ao mesmo tempo, “foram piorando”, pois a progressão contradiz a comparação inicial.', erroComum: 'Confundir ilogicidade proposital/humorística com simples construção paradoxal coerente.', conceito: 'Ilogicidade e humor', armadilha: 'Não perceber contradição temporal explícita.', estrategia: 'Compare o valor inicial com a direção da mudança afirmada no segundo segmento.',
+  }),
+  itemPcrj2021Investigador({
+    numero: 26, disciplinaId: 'portugues', disciplinaNome: 'Língua Portuguesa',
+    topicoId: 'pcrj2021-q26', topicoNome: 'Registro formal e informal', enunciado: 'A frase abaixo em que todos os vocábulos pertencem à linguagem formal é:',
+    alternativas: [
+      'Pagar a dívida externa com a desgraça interna não dá pé;',
+      'O Brasil é um investimento, uma fazenda que o homem da cidade comprou, lá nos confins do Judas, para ganhar dinheiro;',
+      'O Mundial de Futebol é competição e competição é guilhotina. Quem perder, dança;',
+      'Temos que fazer sacrifícios de cabo a rabo, ou seja, do governo até o operário;',
+      'Não me considero um jogador violento. O problema é que às vezes fico nervoso e tenho reações inesperadas.',
+    ],
+    gabarito: 'E', explicacao: 'A alternativa E usa vocabulário e construções compatíveis com registro formal, sem gírias, expressões coloquiais ou metáforas populares como “não dá pé”, “confins do Judas” e “dança”.', erroComum: 'Avaliar apenas correção gramatical e ignorar nível de formalidade lexical.', conceito: 'Registro formal e informal', armadilha: 'Confundir aceitabilidade coloquial com adequação formal.', estrategia: 'Procure gírias, expressões populares e metáforas informais em cada alternativa.',
+  }),
+  itemPcrj2021Investigador({
+    numero: 27, disciplinaId: 'portugues', disciplinaNome: 'Língua Portuguesa',
+    topicoId: 'pcrj2021-q27', topicoNome: 'Atenuação lexical', enunciado: 'Em todas as frases abaixo foram empregadas palavras de carga semântica negativa (sublinhadas); a forma adequada de modificar esse valor negativo por um vocábulo positivo ou atenuador de sentido equivalente é:',
+    alternativas: [
+      'Timbalada é o ‘roll’ do rock. É a ausência de grunhidos da guitarra e a evidência da bateria / berros;',
+      'O marido abandonou a mulher depois de 15 anos de casados / largou;',
+      'É uma pobre ilusão achar que o consumo de quinquilharias vai nos fazer modernos / bugigangas;',
+      'Empanturrei-me de comida mineira em Barbacena / Enchi-me;',
+      'Pessoas espertas tomam atitudes estúpidas por razões amorosas / impensadas.',
+    ],
+    gabarito: 'E', explicacao: '“Impensadas” atenua a carga negativa de “estúpidas”, mantendo a ideia de ações irrefletidas sem o insulto forte. As demais opções mantêm ou agravam a negatividade.', erroComum: 'Trocar a palavra por sinônimo igualmente negativo achando que houve atenuação.', conceito: 'Atenuação lexical', armadilha: 'Confundir eufemismo com simples sinonímia.', estrategia: 'Compare a intensidade avaliativa antes e depois da substituição.',
+  }),
+  itemPcrj2021Investigador({
+    numero: 28, disciplinaId: 'portugues', disciplinaNome: 'Língua Portuguesa',
+    topicoId: 'pcrj2021-q28', topicoNome: 'Locuções adverbiais', enunciado: 'Todas as frases abaixo mostram locuções adverbiais sublinhadas; a frase em que a locução destacada foi substituída de forma adequada é:',
+    alternativas: [
+      'Nenhum banco morre de repente / repentinamente;',
+      'As mudanças nunca ocorrem sem inconvenientes, até mesmo do pior para o melhor / complexamente;',
+      'Repreende o amigo em segredo e elogia-o em público / descaradamente;',
+      'Um homem muito lido nunca cita com precisão / necessariamente;',
+      'O sol se põe de novo a cada noite / repetidamente.',
+    ],
+    gabarito: 'A', explicacao: '“De repente” é substituída adequadamente pelo advérbio “repentinamente”, com equivalente valor de modo/tempo.', erroComum: 'Trocar locução adverbial por advérbio sem equivalência semântica.', conceito: 'Locuções adverbiais', armadilha: 'Confundir classe gramatical superficial com equivalência de sentido.', estrategia: 'Compare o valor semântico exato da locução e do advérbio.',
+  }),
+  itemPcrj2021Investigador({
+    numero: 29, disciplinaId: 'portugues', disciplinaNome: 'Língua Portuguesa',
+    topicoId: 'pcrj2021-q29', topicoNome: 'Nominalização de orações reduzidas', enunciado: 'Em cada frase abaixo há uma oração reduzida sublinhada; a substituição indevida dessa oração por uma forma nominal equivalente é:',
+    alternativas: [
+      'Para resolver problemas do país, eu conversaria até com o demônio / Para a solução dos problemas do país;',
+      'Protegendo os macacos, estaremos protegendo a nós mesmos, porque eles são os animais mais próximos do homem / Com a proteção aos macacos;',
+      'Estarão os brasileiros menos preparados que os bolivianos para participar de um regime democrático? / para a repartição de um regime democrático;',
+      'Não basta salvar focas e baleias. É preciso garantir a vida das crianças / a garantia da vida das crianças;',
+      'Eu não vou me opor à proposta de transformar a Amazônia em patrimônio da humanidade / de transformação da Amazônia em patrimônio da humanidade.',
+    ],
+    gabarito: 'C', explicacao: 'A substituição indevida é C porque “participar de um regime democrático” não equivale a “repartição de um regime democrático”; participação e repartição têm sentidos distintos.', erroComum: 'Observar apenas a nominalização formal sem verificar se o sentido do verbo foi preservado.', conceito: 'Nominalização de orações reduzidas', armadilha: 'Escolher nominalização gramaticalmente possível, mas semanticamente inadequada.', estrategia: 'Traduza o substantivo de volta para verbo e compare com a oração original.',
+  }),
+  itemPcrj2021Investigador({
+    numero: 30, disciplinaId: 'portugues', disciplinaNome: 'Língua Portuguesa',
+    topicoId: 'pcrj2021-q30', topicoNome: 'Estruturação textual e termos preposicionados', enunciado: 'A investigação de um crime pode demorar muito ou pouco tempo, conforme a complexidade da cena do crime, daí que seja absolutamente indispensável que o investigador possa dispor do tempo necessário e que seja possuidor de treinamento capaz de torná-lo eficiente. Sobre a estruturação desse pequeno texto, a afirmação adequada é:',
+    alternativas: [
+      'o termo “de um crime” mostra o mesmo papel textual de “de treinamento”;',
+      'o conector “conforme” pode ser adequadamente substituído por “dada a”;',
+      'o termo “daí que” indica uma confirmação da frase anterior;',
+      'o pronome “lo” em “torná-lo” se refere a “treinamento”;',
+      'os adjetivos “necessário” e “eficiente” se referem a “investigador”.',
+    ],
+    gabarito: 'A', explicacao: 'Tanto “de um crime” quanto “de treinamento” funcionam como especificações/complementos ligados a nomes anteriores — investigação e possuidor/dispor, respectivamente — desempenhando papel semelhante de adjunto adnominal na estrutura.', erroComum: 'Confundir valor semântico específico com papel sintático textual.', conceito: 'Estruturação textual e termos preposicionados', armadilha: 'Atribuir o pronome a um antecedente errado ou confundir causa com conformidade.', estrategia: 'Identifique primeiro o termo regente de cada preposição antes de comparar papéis.',
+  }),
+];
+
 export const QUESTOES_REAIS_FGV_PCRJ_2021_Q11_Q20: Questao[] = [
   itemPcrj2021Investigador({
     numero: 11, disciplinaId: 'portugues', disciplinaNome: 'Língua Portuguesa',
@@ -23053,6 +23177,7 @@ export const QUESTOES_REAIS_OFICIAIS: Questao[] = [
   ...QUESTOES_REAIS_FGV_PCMA_2012_Q11_Q20,
   ...QUESTOES_REAIS_FGV_PCRJ_2021_Q1_Q10,
   ...QUESTOES_REAIS_FGV_PCRJ_2021_Q11_Q20,
+  ...QUESTOES_REAIS_FGV_PCRJ_2021_Q21_Q30,
   ...QUESTOES_REAIS_FGV_PCMA_2012_Q21_Q30,
   ...QUESTOES_REAIS_FGV_PCMA_2012_Q31_Q40,
   ...QUESTOES_REAIS_FGV_PCMA_DELEGADO_2012_Q1_Q10,
