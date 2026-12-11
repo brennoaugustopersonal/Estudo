@@ -46,6 +46,7 @@ import {
   QUESTOES_REAIS_FGV_PCAM_2021_DELEGADO_Q1_Q10,
   QUESTOES_REAIS_FGV_PCAM_2021_DELEGADO_Q31_Q40,
   QUESTOES_REAIS_FGV_PCAM_2021_DELEGADO_Q41_Q50,
+  QUESTOES_REAIS_FGV_PCAM_2021_DELEGADO_Q51_Q60,
   QUESTOES_REAIS_FGV_PCAM_2021_DELEGADO_Q21_Q30,
   QUESTOES_REAIS_FGV_PCAM_2021_DELEGADO_Q11_Q20,
   QUESTOES_REAIS_FGV_PCMA_2012_Q21_Q30,
@@ -5427,6 +5428,16 @@ const CADERNOS_COMPLETOS_RAW: CadernoCompletoRaw[] = [
     textosBase: [{ id: 'txt-real-fgvpcam2021del-q41-q50', titulo: 'Recorte oficial q41–50', referencia: 'Caderno oficial FGV PCAM Delegado 2021 — Processual Penal e legislação extravagante', categoria: 'LEGISLACAO_ESPECIAL', paragrafos: ['As questões 41 a 50 tratam de coisa julgada, reconhecimento, execução penal, lavagem de dinheiro, colaboração premiada e organização criminosa.'] }],
     blocos: [{ id: 'bloco-real-fgvpcam2021del-q41-q50', nome: 'Questões 41–50 — Processual Penal e legislação especial', descricao: 'Coisa julgada, reconhecimento, benefícios, lavagem, colaboração e organização criminosa.', notaMinimaBloco: 5, questoesIds: Array.from({ length: 10 }, (_, i) => `real-fgvpcam2021del-q${i + 41}`) }],
     questoes: QUESTOES_REAIS_FGV_PCAM_2021_DELEGADO_Q41_Q50.map((q) => ({ ...q, textoBaseId: 'txt-real-fgvpcam2021del-q41-q50', blocoId: 'bloco-real-fgvpcam2021del-q41-q50' })),
+  },
+
+  {
+    id: 'caderno-real-fgv-pcam2021del-q51-q60', concursoId: 'pcma-investigador',
+    titulo: 'Simulado Real FGV PCAM Delegado 2021 — questões oficiais 51 a 60',
+    subtitulo: 'Recorte oficial verificado da prova FGV PCAM Delegado de Polícia 4ª Classe 2021 Tipo 1 Branca: legislação penal e processual penal extravagante.',
+    banca: 'FGV', anoReferencia: 2021, formato: 'MULTIPLA_ESCOLHA', duracaoMinutos: 30, fatorPenalidade: 0, notaCortePercentual: 50,
+    textosBase: [{ id: 'txt-real-fgvpcam2021del-q51-q60', titulo: 'Recorte oficial q51–60', referencia: 'Caderno oficial FGV PCAM Delegado 2021 — legislação extravagante', categoria: 'LEGISLACAO_ESPECIAL', paragrafos: ['As questões 51 a 60 tratam de crimes tributários, dignidade sexual, armas, prova, colaboração premiada, violência doméstica e interceptação telefônica.'] }],
+    blocos: [{ id: 'bloco-real-fgvpcam2021del-q51-q60', nome: 'Questões 51–60 — Legislação Especial Penal', descricao: 'Tributos, ECA, desarmamento, colaboração, Maria da Penha e interceptação.', notaMinimaBloco: 5, questoesIds: Array.from({ length: 10 }, (_, i) => `real-fgvpcam2021del-q${i + 51}`) }],
+    questoes: QUESTOES_REAIS_FGV_PCAM_2021_DELEGADO_Q51_Q60.map((q) => ({ ...q, textoBaseId: 'txt-real-fgvpcam2021del-q51-q60', blocoId: 'bloco-real-fgvpcam2021del-q51-q60' })),
   },
 ];
 
