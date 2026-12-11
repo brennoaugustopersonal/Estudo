@@ -1115,6 +1115,70 @@ function itemFgv2012Delegado(args: Omit<ItemMcOficialInput, 'id' | 'concursoAlvo
 
 
 
+
+export const QUESTOES_REAIS_FGV_PCMA_DELEGADO_2012_Q81_Q85: Questao[] = [
+  itemFgv2012Delegado({
+    numero: 81, disciplinaId: 'dir-processual-penal', disciplinaNome: 'Direito Processual Penal',
+    topicoId: 'fgv2012delegado-q81', topicoNome: 'Juizado Especial Criminal', enunciado: 'Com relação ao procedimento nos Juizados Especiais Criminais, assinale a afirmativa incorreta.',
+    alternativas: [
+      'A composição dos danos civis acarreta renúncia ao direito de queixa ou representação nas ações penais privadas e públicas condicionadas à representação.',
+      'Acolhendo a transação penal proposta pelas partes, o juiz, em decisão irrecorrível, aplicará pena restritiva de direito ou multa, que não importará em reincidência.',
+      'De acordo com a jurisprudência majoritária do Superior Tribunal de Justiça, no caso de concurso de crimes, as penas deverão ser somadas ou exasperadas para fins de verificação do cabimento da suspensão condicional do processo.',
+      'Os embargos de declaração podem ser propostos oralmente e o prazo será de 5 dias da ciência da decisão.',
+      'A transação penal e a composição dos danos civis não são institutos privativos do Juizado Especial Criminal.',
+    ],
+    gabarito: 'B', explicacao: 'A afirmativa incorreta é B porque a decisão que acolhe a transação penal não é irrecorrível: da decisão judicial que acolhe ou rejeita a proposta cabe recurso em sentido estrito. É verdade que a aplicação da pena restritiva de direitos ou multa, com base na transação, não importa em reincidência.', erroComum: 'Ignorar que a decisão sobre a transação admite recurso em sentido estrito e concentrar-se apenas na parte correta sobre reincidência.', conceito: 'Juizado Especial Criminal', armadilha: 'Confundir homologação da transação, composição civil e efeitos da reincidência.', estrategia: 'Na Lei 9.099, acompanhe exatamente a ordem: composição, transação, representação, resposta, audiência e sentença.',
+  }),
+  itemFgv2012Delegado({
+    numero: 82, disciplinaId: 'dir-processual-penal', disciplinaNome: 'Direito Processual Penal',
+    topicoId: 'fgv2012delegado-q82', topicoNome: 'Medidas assecuratórias', enunciado: 'As medidas assecuratórias possuem uma natureza acautelatória. Buscam proteger a efetividade do procedimento ou garantir o ressarcimento ou reparação civil do dano causado pela infração penal. A esse respeito, assinale a afirmativa correta.',
+    alternativas: [
+      'De acordo com o CPP, a restituição de coisas apreendidas poderá ser feita pela autoridade policial quando não existir dúvida acerca do direito do reclamante, ainda que as coisas sejam apreendidas em poder de terceiro de boa-fé.',
+      'Não poderá ser feito o sequestro de bens imóveis adquiridos com proveito do crime quando transferidos para terceiros.',
+      'A hipoteca legal, que poderá ser requerida pelo ofendido em qualquer fase do processo, exige a certeza da infração e indícios suficientes da autoria.',
+      'O mandado que autoriza realização de busca e apreensão em determinada favela, sem especificar as casas atingidas, pode ser considerado válido.',
+      'A autoridade policial poderá adentrar na residência de determinada pessoa, a qualquer hora do dia ou da noite, se houver consentimento do morador, flagrante delito, situação de desastre ou mandado judicial.',
+    ],
+    gabarito: 'C', explicacao: 'A hipoteca legal pode ser requerida pelo ofendido em qualquer fase do processo, mediante certeza da infração e indícios suficientes da autoria, nos termos do CPP. As demais alternativas desrespeitam requisitos de boa-fé de terceiros, especificidade do mandado ou regras constitucionais de domicílio.', erroComum: 'Sublinhar apenas a palavra busca/apreensão e ignorar os requisitos constitucionais e legais.', conceito: 'Medidas assecuratórias', armadilha: 'Confundir restituição, sequestro, hipoteca legal e arresto.', estrategia: 'Localize a finalidade cautelar e o momento processual permitido.',
+  }),
+  itemFgv2012Delegado({
+    numero: 83, disciplinaId: 'dir-processual-penal', disciplinaNome: 'Direito Processual Penal',
+    topicoId: 'fgv2012delegado-q83', topicoNome: 'Recursos e ações autônomas de impugnação', enunciado: 'Apesar de predominar na doutrina o entendimento de que o duplo grau de jurisdição não é um princípio constitucional absoluto, o Código de Processo Penal contém uma série de dispositivos sobre este tema, já que os recursos, juntamente com as ações autônomas de impugnação, possibilitam um amplo exercício do direito de defesa. A esse respeito, assinale a afirmativa correta.',
+    alternativas: [
+      'Caberá recurso de apelação da decisão que pronunciar o réu.',
+      'O efeito devolutivo da apelação contra decisões do Tribunal do Júri é adstrito aos fundamentos de sua interposição.',
+      'De acordo com a jurisprudência majoritária do Superior Tribunal de Justiça, cabe habeas corpus questionando decisão que condene o réu exclusivamente à pena de multa.',
+      'A revisão criminal poderá ser requerida por procurador regularmente habilitado, mas não pelo próprio réu.',
+      'Da decisão que não receber a denúncia ou queixa caberá agravo.',
+    ],
+    gabarito: 'C', explicacao: 'Segundo a chave oficial, cabe habeas corpus contra decisão que condena exclusivamente à pena de multa, pois o ato pode gerar coação/constrangimento passível de impugnação independentemente.', erroComum: 'Confundir a regra de decisão não recorrível com impossibilidade absoluta de habeas corpus.', conceito: 'Recursos e ações autônomas de impugnação', armadilha: 'Tratar habeas corpus como substituto amplo de recurso em todos os casos.', estrategia: 'Observe se o ato apontado viola direito de locomoção ou é decisão expressamente irrecorrível.',
+  }),
+  itemFgv2012Delegado({
+    numero: 84, disciplinaId: 'dir-processual-penal', disciplinaNome: 'Direito Processual Penal',
+    topicoId: 'fgv2012delegado-q84', topicoNome: 'Prova oral e direito ao silêncio', enunciado: 'Analise as afirmativas a seguir. I. Desde a reforma do Código de Processo Penal realizada pela Lei 11.690 de 2008, as perguntas às testemunhas devem ser formuladas diretamente pelas partes. Contudo, de acordo com a jurisprudência majoritária dos Tribunais Superiores, se o magistrado iniciar as perguntas haverá apenas nulidade relativa. II. Conferindo efetividade ao princípio de que ninguém é obrigado a produzir prova contra si e ao direito ao silêncio, o Superior Tribunal de Justiça decidiu que o condutor de veículo automotor não é obrigado a se submeter ao teste do bafômetro e que tal recusa não pode implicar consequências penais. III. De acordo com o Código de Processo Penal, entendendo conveniente, o juiz poderá ouvir as pessoas referidas pelas testemunhas, ainda que não constassem originalmente do rol indicado pelas partes. Assinale:',
+    alternativas: [
+      'se somente a afirmativa I estiver correta.',
+      'se somente a afirmativa II estiver correta.',
+      'se somente as afirmativas I e II estiverem corretas.',
+      'se somente as afirmativas II e III estiverem corretas.',
+      'se todas as afirmativas estiverem corretas.',
+    ],
+    gabarito: 'E', explicacao: 'As três afirmativas estão corretas na leitura oficial: inversão interrogatório gera nulidade relativa; o condutor não é obrigado ao teste do bafômetro; e o juiz pode ouvir pessoas referidas por testemunhas mesmo fora do rol inicial.', erroComum: 'Tratar qualquer erro na forma do interrogatório como nulidade absoluta.', conceito: 'Prova oral e direito ao silêncio', armadilha: 'Confundir consequência penal com consequência administrativa da recusa ao bafômetro.', estrategia: 'Avalie cada assertiva isoladamente antes de escolher a combinação.',
+  }),
+  itemFgv2012Delegado({
+    numero: 85, disciplinaId: 'dir-processual-penal', disciplinaNome: 'Direito Processual Penal',
+    topicoId: 'fgv2012delegado-q85', topicoNome: 'Impedimentos e suspeições', enunciado: 'O sistema acusatório tem como propósito a realização de um julgamento imparcial. A respeito desse tema, assinale a afirmativa incorreta.',
+    alternativas: [
+      'O juiz estará impedido de exercer jurisdição no processo em que ele próprio ou seu cônjuge ou parente, consanguíneo ou afim em linha reta ou colateral até o terceiro grau, inclusive, por parte ou diretamente interessado no feito.',
+      'A suspeição dos jurados deverá ser arguida oralmente, decidindo de plano o presidente do Tribunal do Júri. Já a exceção de incompetência do juízo poderá ser oposta verbalmente ou por escrito, no prazo de defesa.',
+      'O acusado poderá arguir a suspeição do magistrado, do membro do Ministério Público, da autoridade policial por atos de inquérito, do intérprete, dos jurados e dos peritos, na defesa de um julgamento imparcial.',
+      'A arguição de suspeição precederá a qualquer outra, salvo quando fundada em motivo superveniente.',
+      'O juiz dar-se-á por suspeito se tiver aconselhado qualquer das partes.',
+    ],
+    gabarito: 'C', explicacao: 'A afirmativa incorreta é C porque as regras de suspeição e impedimento dirigem-se ao juiz, aos jurados e aos peritos/intérpretes, não servindo para afastar o membro do Ministério Público ou a autoridade policial na forma ampla apresentada.', erroComum: 'Estender ao MP e à autoridade policial os mecanismos próprios de controle da imparcialidade judicial.', conceito: 'Impedimentos e suspeições', armadilha: 'Confundir exceção de incompetência, impedimento e suspeição.', estrategia: 'Pergunte quem é o destinatário da regra e qual é o prazo processual próprio.',
+  }),
+];
+
 export const QUESTOES_REAIS_FGV_PCMA_DELEGADO_2012_Q76_Q79: Questao[] = [
   itemFgv2012Delegado({
     numero: 76, disciplinaId: 'dir-processual-penal', disciplinaNome: 'Direito Processual Penal',
@@ -22580,6 +22644,7 @@ export const QUESTOES_REAIS_OFICIAIS: Questao[] = [
   ...QUESTOES_REAIS_FGV_PCMA_DELEGADO_2012_Q66_Q70,
   ...QUESTOES_REAIS_FGV_PCMA_DELEGADO_2012_Q71_Q75,
   ...QUESTOES_REAIS_FGV_PCMA_DELEGADO_2012_Q76_Q79,
+  ...QUESTOES_REAIS_FGV_PCMA_DELEGADO_2012_Q81_Q85,
   ...QUESTOES_REAIS_FGV_PCMA_2012,
   ...QUESTOES_REAIS_FGV_PCMA_2012_CONST_ADM,
   ...QUESTOES_REAIS_FGV_PCMA_2012_FINAL,

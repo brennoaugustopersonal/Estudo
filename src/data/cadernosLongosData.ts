@@ -28,6 +28,7 @@ import {
   QUESTOES_REAIS_FGV_PCMA_DELEGADO_2012_Q66_Q70,
   QUESTOES_REAIS_FGV_PCMA_DELEGADO_2012_Q71_Q75,
   QUESTOES_REAIS_FGV_PCMA_DELEGADO_2012_Q76_Q79,
+  QUESTOES_REAIS_FGV_PCMA_DELEGADO_2012_Q81_Q85,
   QUESTOES_REAIS_FGV_PCMA_2012_CONST_ADM,
   QUESTOES_REAIS_FGV_PCMA_2012_FINAL,
   QUESTOES_REAIS_PCMA_2018,
@@ -2383,6 +2384,15 @@ const CADERNOS_COMPLETOS_RAW: CadernoCompletoRaw[] = [
       textoBaseId: 'txt-real-pcma2018-especificas',
       blocoId: 'bloco-real-pcma2018esp-juridico',
     })),
+  },
+  {
+    id: 'caderno-real-fgv-pcmadelegado2012-q81-q85', concursoId: 'pcma-investigador',
+    titulo: 'Simulado Real FGV PCMA Delegado 2012 — questões oficiais 81 a 85',
+    subtitulo: 'Recorte oficial verificado da prova FGV de Delegado PCMA 2012: cinco questões completas de Direito Processual Penal, excluída a questão 80 anulada oficialmente.',
+    banca: 'FGV', anoReferencia: 2012, formato: 'MULTIPLA_ESCOLHA', duracaoMinutos: 15, fatorPenalidade: 0, notaCortePercentual: 50,
+    textosBase: [{ id: 'txt-real-fgv2012delegado-cpp-q81-q85', titulo: 'Direito Processual Penal — questões 81 a 85', referencia: 'Caderno oficial FGV Delegado PCMA 2012 · questões 81 a 85', categoria: 'LEGISLACAO_ESPECIAL', paragrafos: ['Questões incluídas: 81 a 85, completas.', 'A questão 80 está excluída porque foi anulada no gabarito definitivo oficial.', 'Temas: Juizados Especiais Criminais, medidas assecuratórias, recursos, prova oral e impedimentos/suspeições.', 'Gabarito definitivo oficial FGV verificado para Tipo 1 Branca.'] }],
+    blocos: [{ id: 'bloco-real-fgv2012delegado-cpp-q81-q85', nome: 'Questões 81–85 — Direito Processual Penal', descricao: 'Juizados, medidas assecuratórias, recursos e imparcialidade.', notaMinimaBloco: 2.5, questoesIds: QUESTOES_REAIS_FGV_PCMA_DELEGADO_2012_Q81_Q85.map((q) => q.id) }],
+    questoes: QUESTOES_REAIS_FGV_PCMA_DELEGADO_2012_Q81_Q85.map((q) => ({ ...q, textoBaseId: 'txt-real-fgv2012delegado-cpp-q81-q85', blocoId: 'bloco-real-fgv2012delegado-cpp-q81-q85' })),
   },
   {
     id: 'caderno-real-fgv-pcmadelegado2012-q76-q79', concursoId: 'pcma-investigador',

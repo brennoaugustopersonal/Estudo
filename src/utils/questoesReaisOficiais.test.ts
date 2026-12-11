@@ -103,6 +103,7 @@ import {
   QUESTOES_REAIS_FGV_PCMA_DELEGADO_2012_Q66_Q70,
   QUESTOES_REAIS_FGV_PCMA_DELEGADO_2012_Q71_Q75,
   QUESTOES_REAIS_FGV_PCMA_DELEGADO_2012_Q76_Q79,
+  QUESTOES_REAIS_FGV_PCMA_DELEGADO_2012_Q81_Q85,
   QUESTOES_REAIS_ASTRA_2013_Q1_Q10,
   QUESTOES_REAIS_ASTRA_2013_Q12_Q20,
   QUESTOES_REAIS_ASTRA_2013_Q21_Q30,
@@ -150,7 +151,7 @@ import {
 import { CADERNOS_COMPLETOS_DATA } from '../data/cadernosLongosData';
 
 test('questões reais oficiais possuem procedência, gabarito e comentário por alternativa', () => {
-  assert.equal(QUESTOES_REAIS_OFICIAIS.length, 1413);
+  assert.equal(QUESTOES_REAIS_OFICIAIS.length, 1418);
   assert.ok(QUESTOES_REAIS_OFICIAIS.every((q) => q.tipo === 'REAL'));
   assert.ok(QUESTOES_REAIS_OFICIAIS.every((q) => q.fonteOficialUrl.startsWith('https://')));
   assert.ok(QUESTOES_REAIS_OFICIAIS.every((q) => q.explicacao.length > 40));
@@ -159,7 +160,7 @@ test('questões reais oficiais possuem procedência, gabarito e comentário por 
   assert.ok(QUESTOES_REAIS_OFICIAIS.every((q) => idsBanco.has(q.id)), 'todas as questões reais devem entrar no banco geral');
   assert.equal(
     QUESTOES_DATA.filter((q) => q.tipo === 'REAL').length,
-    1413,
+    1418,
     'somente questões com caderno e gabarito oficial verificados podem permanecer como REAL'
   );
 
@@ -876,4 +877,6 @@ assert.deepEqual(QUESTOES_REAIS_FGV_PCMA_DELEGADO_2012_Q71_Q75.map((q) => q.nume
 assert.deepEqual(QUESTOES_REAIS_FGV_PCMA_DELEGADO_2012_Q71_Q75.map((q) => q.gabaritoOficial), ['C','E','D','C']);
 assert.deepEqual(QUESTOES_REAIS_FGV_PCMA_DELEGADO_2012_Q76_Q79.map((q) => q.numeroOriginal), Array.from({ length: 4 }, (_, i) => 76 + i));
 assert.deepEqual(QUESTOES_REAIS_FGV_PCMA_DELEGADO_2012_Q76_Q79.map((q) => q.gabaritoOficial), ['C','D','A','B']);
+assert.deepEqual(QUESTOES_REAIS_FGV_PCMA_DELEGADO_2012_Q81_Q85.map((q) => q.numeroOriginal), Array.from({ length: 5 }, (_, i) => 81 + i));
+assert.deepEqual(QUESTOES_REAIS_FGV_PCMA_DELEGADO_2012_Q81_Q85.map((q) => q.gabaritoOficial), ['B','C','C','E','C']);
 });
