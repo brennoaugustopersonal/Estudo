@@ -42,6 +42,7 @@ import {
   QUESTOES_REAIS_FGV_PCRN_2020_DELEGADO_Q61_Q70,
   QUESTOES_REAIS_FGV_PCRN_2020_DELEGADO_Q71_Q80,
   QUESTOES_REAIS_FGV_PCRN_2020_DELEGADO_Q81_Q90,
+  QUESTOES_REAIS_FGV_PCRN_2020_DELEGADO_Q91_Q100,
   QUESTOES_REAIS_FGV_PCMA_2012_Q21_Q30,
   QUESTOES_REAIS_FGV_PCMA_2012_Q31_Q40,
   QUESTOES_REAIS_FGV_PCMA_DELEGADO_2012_Q1_Q10,
@@ -5361,6 +5362,16 @@ const CADERNOS_COMPLETOS_RAW: CadernoCompletoRaw[] = [
     textosBase: [{ id: 'txt-real-fgvpcrn2020del-q81-q90', titulo: 'Recorte oficial q81–90', referencia: 'Caderno oficial FGV PCRN Delegado 2021 — Ambiental/Medicina Legal', categoria: 'LEGISLACAO_ESPECIAL', paragrafos: ['As questões 81 a 85 tratam de Direito Ambiental e política urbana; as questões 86 a 90 tratam de Medicina Legal e Criminalística.'] }],
     blocos: [{ id: 'bloco-real-fgvpcrn2020del-q81-q90', nome: 'Questões 81–90 — Ambiental e Medicina Legal', descricao: 'Cooperação federativa, crimes ambientais, asfixias, balística, toxicologia e idade pericial.', notaMinimaBloco: 5, questoesIds: Array.from({ length: 10 }, (_, i) => `real-fgvpcrn2020del-q${i + 81}`) }],
     questoes: QUESTOES_REAIS_FGV_PCRN_2020_DELEGADO_Q81_Q90.map((q) => ({ ...q, textoBaseId: 'txt-real-fgvpcrn2020del-q81-q90', blocoId: 'bloco-real-fgvpcrn2020del-q81-q90' })),
+  },
+
+  {
+    id: 'caderno-real-fgv-pcrn2020del-q91-q100', concursoId: 'pcma-investigador',
+    titulo: 'Simulado Real FGV PCRN Delegado 2021 — questões oficiais 91 a 100',
+    subtitulo: 'Recorte oficial verificado da prova FGV PCRN Delegado de Polícia Civil Substituto 2021 Tipo 1 Branca: provas processuais penais e Criminologia.',
+    banca: 'FGV', anoReferencia: 2021, formato: 'MULTIPLA_ESCOLHA', duracaoMinutos: 30, fatorPenalidade: 0, notaCortePercentual: 50,
+    textosBase: [{ id: 'txt-real-fgvpcrn2020del-q91-q100', titulo: 'Recorte oficial q91–100', referencia: 'Caderno oficial FGV PCRN Delegado 2021 — Provas/Criminologia', categoria: 'LEGISLACAO_ESPECIAL', paragrafos: ['As questões 91 a 95 tratam de prova no processo penal; as questões 96 a 100 tratam de teorias criminológicas e controle social.'] }],
+    blocos: [{ id: 'bloco-real-fgvpcrn2020del-q91-q100', nome: 'Questões 91–100 — Provas e Criminologia', descricao: 'Perícia, confissão, testemunhas, prova ilícita, anomia, vitimização, seletividade e etiquetamento.', notaMinimaBloco: 5, questoesIds: Array.from({ length: 10 }, (_, i) => `real-fgvpcrn2020del-q${i + 91}`) }],
+    questoes: QUESTOES_REAIS_FGV_PCRN_2020_DELEGADO_Q91_Q100.map((q) => ({ ...q, textoBaseId: 'txt-real-fgvpcrn2020del-q91-q100', blocoId: 'bloco-real-fgvpcrn2020del-q91-q100' })),
   },
 ];
 
