@@ -1118,6 +1118,46 @@ function itemFgv2012Delegado(args: Omit<ItemMcOficialInput, 'id' | 'concursoAlvo
 
 
 
+
+export const QUESTOES_REAIS_FGV_PCMA_DELEGADO_2012_Q96_Q100: Questao[] = [
+  itemFgv2012Delegado({
+    numero: 97, disciplinaId: 'medicina-legal', disciplinaNome: 'Medicina Legal',
+    topicoId: 'fgv2012delegado-q97', topicoNome: 'Morte encefálica', enunciado: 'A morte encefálica é definida como a parada total e irreversível das atividades encefálicas e equivale, para fins de remoção de órgãos para transplante, à morte clínica. Assinale a alternativa que indica a condição que permite o diagnóstico de morte encefálica.',
+    alternativas: [
+      'Lesão axonal difusa pós traumática.',
+      'Intoxicação por barbitúricos.',
+      'Intoxicação por benzodiazepínicos.',
+      'Intoxicação por neurolépticos.',
+      'Hipotermia.',
+    ],
+    gabarito: 'A', explicacao: 'A condição que permite o diagnóstico é a lesão axonal difusa pós-traumática, causa estrutural irreversível compatível com morte encefálica. Intoxicações medicamentosas e hipotermia são condições que simulam ou confundem o quadro e precisam ser afastadas antes do diagnóstico.', erroComum: 'Tratar causas reversíveis como se permitissem fechar o diagnóstico.', conceito: 'Morte encefálica', armadilha: 'Confundir condição causal irreversível com fator de confusão diagnóstica.', estrategia: 'Primeiro afaste intoxicação/hipotermia; depois procure lesão estrutural irreversível.',
+  }),
+  itemFgv2012Delegado({
+    numero: 99, disciplinaId: 'medicina-legal', disciplinaNome: 'Medicina Legal',
+    topicoId: 'fgv2012delegado-q99', topicoNome: 'Oniomania', enunciado: 'O transtorno que se manifesta pela compulsão do indivíduo em comprar tudo o que vê e que pode levar à dissipação do patrimônio da própria pessoa, denomina-se',
+    alternativas: [
+      'dipsomania.',
+      'riparofilia.',
+      'cibomania.',
+      'amusia.',
+      'oniomania.',
+    ],
+    gabarito: 'E', explicacao: 'A compulsão persistente por compras, capaz de levar à dissipação do patrimônio da própria pessoa, recebe o nome técnico de oniomania.', erroComum: 'Confundir o radical grego/latino do transtorno com outras compulsões ou sintomas neurológicos.', conceito: 'Oniomania', armadilha: 'Confundir oniomania com dipsomania ou cibomania.', estrategia: 'Associe o objeto principal da compulsão ao nome técnico.',
+  }),
+  itemFgv2012Delegado({
+    numero: 100, disciplinaId: 'medicina-legal', disciplinaNome: 'Medicina Legal',
+    topicoId: 'fgv2012delegado-q100', topicoNome: 'Transtornos por substância psicoativa', enunciado: 'O exame psiquiátrico-forense de uma jovem diagnosticou um transtorno mental e comportamental devido ao uso de substância psicoativa. As alternativas a seguir atendem ao diagnóstico firmado, à exceção de uma. Assinale-a.',
+    alternativas: [
+      'Síndrome de abstinência.',
+      'Psicossíndrome orgânica.',
+      'Síndrome amnésica.',
+      'Síndrome de Korsakov.',
+      'Intoxicação patológica.',
+    ],
+    gabarito: 'B', explicacao: 'A exceção é psicossíndrome orgânica, expressão ampla de comprometimento neuropsiquiátrico orgânico que não corresponde especificamente ao grupo de transtornos mentais e comportamentais devidos ao uso de substância psicoativa. Abstinência, síndrome amnésica, Korsakov e intoxicação patológica podem relacionar-se a esse uso.', erroComum: 'Escolher a síndrome associada ao álcool e ignorar que a exceção pedida é a categoria orgânica ampla.', conceito: 'Transtornos por substância psicoativa', armadilha: 'Confundir síndrome orgânica ampla com diagnóstico específico por substância.', estrategia: 'Atente à palavra “exceção” e à especificidade etiológica exigida pelo enunciado.',
+  }),
+];
+
 export const QUESTOES_REAIS_FGV_PCMA_DELEGADO_2012_Q91_Q95: Questao[] = [
   itemFgv2012Delegado({
     numero: 91, disciplinaId: 'medicina-legal', disciplinaNome: 'Medicina Legal',
@@ -22763,6 +22803,7 @@ export const QUESTOES_REAIS_OFICIAIS: Questao[] = [
   ...QUESTOES_REAIS_FGV_PCMA_DELEGADO_2012_Q81_Q85,
   ...QUESTOES_REAIS_FGV_PCMA_DELEGADO_2012_Q86_Q90,
   ...QUESTOES_REAIS_FGV_PCMA_DELEGADO_2012_Q91_Q95,
+  ...QUESTOES_REAIS_FGV_PCMA_DELEGADO_2012_Q96_Q100,
   ...QUESTOES_REAIS_FGV_PCMA_2012,
   ...QUESTOES_REAIS_FGV_PCMA_2012_CONST_ADM,
   ...QUESTOES_REAIS_FGV_PCMA_2012_FINAL,

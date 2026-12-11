@@ -31,6 +31,7 @@ import {
   QUESTOES_REAIS_FGV_PCMA_DELEGADO_2012_Q81_Q85,
   QUESTOES_REAIS_FGV_PCMA_DELEGADO_2012_Q86_Q90,
   QUESTOES_REAIS_FGV_PCMA_DELEGADO_2012_Q91_Q95,
+  QUESTOES_REAIS_FGV_PCMA_DELEGADO_2012_Q96_Q100,
   QUESTOES_REAIS_FGV_PCMA_2012_CONST_ADM,
   QUESTOES_REAIS_FGV_PCMA_2012_FINAL,
   QUESTOES_REAIS_PCMA_2018,
@@ -2386,6 +2387,15 @@ const CADERNOS_COMPLETOS_RAW: CadernoCompletoRaw[] = [
       textoBaseId: 'txt-real-pcma2018-especificas',
       blocoId: 'bloco-real-pcma2018esp-juridico',
     })),
+  },
+  {
+    id: 'caderno-real-fgv-pcmadelegado2012-q96-q100', concursoId: 'pcma-investigador',
+    titulo: 'Simulado Real FGV PCMA Delegado 2012 — questões oficiais 96 a 100',
+    subtitulo: 'Recorte oficial verificado da prova FGV de Delegado PCMA 2012: três questões completas finais de Medicina Legal, excluídas as questões 96 e 98 anuladas oficialmente.',
+    banca: 'FGV', anoReferencia: 2012, formato: 'MULTIPLA_ESCOLHA', duracaoMinutos: 9, fatorPenalidade: 0, notaCortePercentual: 50,
+    textosBase: [{ id: 'txt-real-fgv2012delegado-med-q96-q100', titulo: 'Medicina Legal — questões 96 a 100', referencia: 'Caderno oficial FGV Delegado PCMA 2012 · questões 96 a 100', categoria: 'LEGISLACAO_ESPECIAL', paragrafos: ['Questões incluídas: 97, 99 e 100, completas.', 'As questões 96 e 98 estão excluídas porque foram anuladas no gabarito definitivo oficial.', 'Temas: morte encefálica, oniomania e transtornos por substância psicoativa.', 'Gabarito definitivo oficial FGV verificado para Tipo 1 Branca.'] }],
+    blocos: [{ id: 'bloco-real-fgv2012delegado-med-q96-q100', nome: 'Questões 96–100 — Medicina Legal', descricao: 'Tanatologia, psiquiatria forense e substâncias psicoativas.', notaMinimaBloco: 1.5, questoesIds: QUESTOES_REAIS_FGV_PCMA_DELEGADO_2012_Q96_Q100.map((q) => q.id) }],
+    questoes: QUESTOES_REAIS_FGV_PCMA_DELEGADO_2012_Q96_Q100.map((q) => ({ ...q, textoBaseId: 'txt-real-fgv2012delegado-med-q96-q100', blocoId: 'bloco-real-fgv2012delegado-med-q96-q100' })),
   },
   {
     id: 'caderno-real-fgv-pcmadelegado2012-q91-q95', concursoId: 'pcma-investigador',
