@@ -40,6 +40,7 @@ import {
   QUESTOES_REAIS_FGV_PCRN_2020_DELEGADO_Q41_Q50,
   QUESTOES_REAIS_FGV_PCRN_2020_DELEGADO_Q51_Q60,
   QUESTOES_REAIS_FGV_PCRN_2020_DELEGADO_Q61_Q70,
+  QUESTOES_REAIS_FGV_PCRN_2020_DELEGADO_Q71_Q80,
   QUESTOES_REAIS_FGV_PCMA_2012_Q21_Q30,
   QUESTOES_REAIS_FGV_PCMA_2012_Q31_Q40,
   QUESTOES_REAIS_FGV_PCMA_DELEGADO_2012_Q1_Q10,
@@ -5339,6 +5340,16 @@ const CADERNOS_COMPLETOS_RAW: CadernoCompletoRaw[] = [
     textosBase: [{ id: 'txt-real-fgvpcrn2020del-q61-q70', titulo: 'Recorte oficial q61–70', referencia: 'Caderno oficial FGV PCRN Delegado 2021 — Direito Administrativo', categoria: 'LEGISLACAO_ESPECIAL', paragrafos: ['As questões 61 a 70 abordam delegação de competência, nepotismo, concurso público, improbidade, intervenção na propriedade, leniência, responsabilidade estatal, controle externo, pessoa com deficiência e PAD.'] }],
     blocos: [{ id: 'bloco-real-fgvpcrn2020del-q61-q70', nome: 'Questões 61–70 — Direito Administrativo', descricao: 'Administração pública, improbidade, responsabilidade estatal, controle externo e processo administrativo.', notaMinimaBloco: 5, questoesIds: Array.from({ length: 10 }, (_, i) => `real-fgvpcrn2020del-q${i + 61}`) }],
     questoes: QUESTOES_REAIS_FGV_PCRN_2020_DELEGADO_Q61_Q70.map((q) => ({ ...q, textoBaseId: 'txt-real-fgvpcrn2020del-q61-q70', blocoId: 'bloco-real-fgvpcrn2020del-q61-q70' })),
+  },
+
+  {
+    id: 'caderno-real-fgv-pcrn2020del-q71-q80', concursoId: 'pcma-investigador',
+    titulo: 'Simulado Real FGV PCRN Delegado 2021 — questões oficiais 71 a 80',
+    subtitulo: 'Recorte oficial verificado da prova FGV PCRN Delegado de Polícia Civil Substituto 2021 Tipo 1 Branca: Administrativo local e Direito Financeiro/Tributário.',
+    banca: 'FGV', anoReferencia: 2021, formato: 'MULTIPLA_ESCOLHA', duracaoMinutos: 30, fatorPenalidade: 0, notaCortePercentual: 50,
+    textosBase: [{ id: 'txt-real-fgvpcrn2020del-q71-q80', titulo: 'Recorte oficial q71–80', referencia: 'Caderno oficial FGV PCRN Delegado 2021 — Administrativo/Financeiro e Tributário', categoria: 'LEGISLACAO_ESPECIAL', paragrafos: ['As questões 71 a 75 tratam da Lei Orgânica e do Estatuto da Polícia Civil do RN; as questões 76 a 80 iniciam Direito Financeiro e Tributário.'] }],
+    blocos: [{ id: 'bloco-real-fgvpcrn2020del-q71-q80', nome: 'Questões 71–80 — Administrativo local e Tributário', descricao: 'Estatuto PCRN, estrutura institucional, transparência fiscal, orçamento e tributos.', notaMinimaBloco: 5, questoesIds: Array.from({ length: 10 }, (_, i) => `real-fgvpcrn2020del-q${i + 71}`) }],
+    questoes: QUESTOES_REAIS_FGV_PCRN_2020_DELEGADO_Q71_Q80.map((q) => ({ ...q, textoBaseId: 'txt-real-fgvpcrn2020del-q71-q80', blocoId: 'bloco-real-fgvpcrn2020del-q71-q80' })),
   },
 ];
 
