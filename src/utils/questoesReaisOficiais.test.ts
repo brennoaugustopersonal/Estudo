@@ -20,6 +20,7 @@ import {
   QUESTOES_REAIS_FGV_PCMA_2012_ESCRIVAO_Q21_Q30,
   QUESTOES_REAIS_FGV_PCMA_2012_ESCRIVAO_Q31_Q40,
   QUESTOES_REAIS_FGV_PCMA_2012_ESCRIVAO_Q41_Q70,
+  QUESTOES_REAIS_FGV_PCMA_2012_AUX_PERICIA_Q1_Q10,
   QUESTOES_REAIS_OFICIAIS,
   QUESTOES_REAIS_PCMA_2018_ESPECIFICAS,
   QUESTOES_REAIS_PCMA_2018_ESP_Q21_Q34,
@@ -217,7 +218,7 @@ import {
 import { CADERNOS_COMPLETOS_DATA } from '../data/cadernosLongosData';
 
 test('questões reais oficiais possuem procedência, gabarito e comentário por alternativa', () => {
-  assert.equal(QUESTOES_REAIS_OFICIAIS.length, 2074);
+  assert.equal(QUESTOES_REAIS_OFICIAIS.length, 2084);
   assert.ok(QUESTOES_REAIS_OFICIAIS.every((q) => q.tipo === 'REAL'));
   assert.ok(QUESTOES_REAIS_OFICIAIS.every((q) => q.fonteOficialUrl.startsWith('https://')));
   assert.ok(QUESTOES_REAIS_OFICIAIS.every((q) => q.explicacao.length > 40));
@@ -226,7 +227,7 @@ test('questões reais oficiais possuem procedência, gabarito e comentário por 
   assert.ok(QUESTOES_REAIS_OFICIAIS.every((q) => idsBanco.has(q.id)), 'todas as questões reais devem entrar no banco geral');
   assert.equal(
     QUESTOES_DATA.filter((q) => q.tipo === 'REAL').length,
-    2074,
+    2084,
     'somente questões com caderno e gabarito oficial verificados podem permanecer como REAL'
   );
 
@@ -1116,3 +1117,6 @@ assert.deepEqual(QUESTOES_REAIS_FGV_PCMA_2012_ESCRIVAO_Q31_Q40.map((q) => q.gaba
 
 assert.deepEqual(QUESTOES_REAIS_FGV_PCMA_2012_ESCRIVAO_Q41_Q70.map((q) => q.numeroOriginal), [41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 69, 70]);
 assert.deepEqual(QUESTOES_REAIS_FGV_PCMA_2012_ESCRIVAO_Q41_Q70.map((q) => q.gabaritoOficial), ['B', 'E', 'C', 'D', 'D', 'D', 'C', 'D', 'C', 'A', 'E', 'E', 'C', 'E', 'B', 'D', 'A', 'E', 'E', 'B', 'D', 'E', 'C', 'D', 'E', 'E', 'C', 'B', 'A']);
+
+assert.deepEqual(QUESTOES_REAIS_FGV_PCMA_2012_AUX_PERICIA_Q1_Q10.map((q) => q.numeroOriginal), [1,2,3,4,5,6,7,8,9,10]);
+assert.deepEqual(QUESTOES_REAIS_FGV_PCMA_2012_AUX_PERICIA_Q1_Q10.map((q) => q.gabaritoOficial), ['B','A','B','E','C','D','D','C','A','E']);

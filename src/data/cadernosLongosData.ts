@@ -87,6 +87,7 @@ import {
   QUESTOES_REAIS_FGV_PCMA_2012_ESCRIVAO_Q21_Q30,
   QUESTOES_REAIS_FGV_PCMA_2012_ESCRIVAO_Q31_Q40,
   QUESTOES_REAIS_FGV_PCMA_2012_ESCRIVAO_Q41_Q70,
+  QUESTOES_REAIS_FGV_PCMA_2012_AUX_PERICIA_Q1_Q10,
   QUESTOES_REAIS_PCMA_2018,
   QUESTOES_REAIS_PCMA_DELEGADO_2018_Q1_Q20,
   QUESTOES_REAIS_PCMA_DELEGADO_2018_Q21_Q30,
@@ -5737,6 +5738,25 @@ const CADERNOS_COMPLETOS_RAW: CadernoCompletoRaw[] = [
     textosBase: [{ id: 'txt-real-pcma2012esc-q41-q70', titulo: 'Recorte oficial q41–70', referencia: 'Caderno oficial FGV PCMA Escrivão 2012 — conhecimentos jurídicos e legislação especial', categoria: 'LEGISLACAO_ESPECIAL', paragrafos: ['As questões válidas 41 a 70 cobrem Direito Constitucional, Administrativo, Penal, Processual Penal e legislação especial. A questão 68 foi anulada oficialmente e ficou fora do recorte.'] }],
     blocos: [{ id: 'bloco-real-pcma2012esc-q41-q70', nome: 'Questões válidas 41–70 — Conhecimentos jurídicos', descricao: 'Bloco final da prova objetiva; q68 anulada oficialmente fora.', notaMinimaBloco: 14, questoesIds: ["real-fgvpcma2012esc-q41", "real-fgvpcma2012esc-q42", "real-fgvpcma2012esc-q43", "real-fgvpcma2012esc-q44", "real-fgvpcma2012esc-q45", "real-fgvpcma2012esc-q46", "real-fgvpcma2012esc-q47", "real-fgvpcma2012esc-q48", "real-fgvpcma2012esc-q49", "real-fgvpcma2012esc-q50", "real-fgvpcma2012esc-q51", "real-fgvpcma2012esc-q52", "real-fgvpcma2012esc-q53", "real-fgvpcma2012esc-q54", "real-fgvpcma2012esc-q55", "real-fgvpcma2012esc-q56", "real-fgvpcma2012esc-q57", "real-fgvpcma2012esc-q58", "real-fgvpcma2012esc-q59", "real-fgvpcma2012esc-q60", "real-fgvpcma2012esc-q61", "real-fgvpcma2012esc-q62", "real-fgvpcma2012esc-q63", "real-fgvpcma2012esc-q64", "real-fgvpcma2012esc-q65", "real-fgvpcma2012esc-q66", "real-fgvpcma2012esc-q67", "real-fgvpcma2012esc-q69", "real-fgvpcma2012esc-q70"] }],
     questoes: QUESTOES_REAIS_FGV_PCMA_2012_ESCRIVAO_Q41_Q70.map((q) => ({ ...q, textoBaseId: 'txt-real-pcma2012esc-q41-q70', blocoId: 'bloco-real-pcma2012esc-q41-q70' })),
+  },
+
+  {
+    id: 'caderno-real-fgv-pcma2012aux-q01-q10', concursoId: 'pcma-investigador',
+    titulo: 'Simulado Real FGV PCMA Auxiliar de Perícia 2012 — questões oficiais 1 a 10',
+    subtitulo: 'Recorte oficial verificado da prova FGV PCMA Auxiliar de Perícia Médica Legal 2012 Tipo 1 Branca: Português sobre o texto “As causas da violência urbana”.',
+    banca: 'FGV', anoReferencia: 2012, formato: 'MULTIPLA_ESCOLHA', duracaoMinutos: 30, fatorPenalidade: 0, notaCortePercentual: 50,
+    textosBase: [{ id: 'txt-real-pcma2012aux-q01-q10', titulo: 'As causas da violência urbana', referencia: 'Luís Antonio Francisco de Souza — sociólogo; texto-base oficial das questões 1–10', categoria: 'PORTUGUES', paragrafos: [
+      "Se a violência é urbana, pode-se concluir que uma de suas causas é o próprio espaço urbano? Os especialistas na questão afirmam que sim: nas periferias das cidades, sejam grandes, médias ou pequenas, nas quais a presença do Poder Público é fraca, o crime consegue instalar-se mais facilmente. São os chamados espaços segregados, áreas urbanas em que a infraestrutura urbana de equipamentos e serviços (saneamento básico, sistema viário, energia elétrica e iluminação pública, transporte, lazer, equipamentos culturais, segurança pública e acesso à justiça) é precária ou insuficiente, e há baixa oferta de postos de trabalho.",
+      "Esse e os demais fatores apontados pelos especialistas não são exclusivos do Brasil, mas ocorrem em toda a América Latina, em intensidades diferentes. Não é a pobreza que causa a violência. Se assim fosse, áreas extremamente pobres do Nordeste não apresentariam, como apresentam, índices de violência muito menores do que aqueles verificados em áreas como São Paulo, Rio de Janeiro e outras grandes cidades. E o país estaria completamente desestruturado, caso toda a população de baixa renda ou que está abaixo da linha de pobreza começasse a cometer crimes.",
+      "Outros dois fatores para o crescimento do crime são a impessoalidade das relações nas grandes metrópoles e a desestruturação familiar. Esta última é causa e também efeito. É causa porque sem laços familiares fortes, a probabilidade de uma criança vir a cometer um crime na adolescência é maior. Mas a desestruturação de sua família pode ter sido iniciada pelo assassinato do pai ou da mãe, ou de ambos.",
+      "No entanto, alguns especialistas afirmam que essa causa deve ser vista com cautela. Desestrutura familiar, por exemplo, não quer dizer, necessariamente, ausência de pai ou de mãe; ou modelo familiar alternativo. A desestrutura tem a ver com as condições mínimas de afeto e convivência dentro da família, o que pode ocorrer em qualquer modelo familiar.",
+      "Também não é o desemprego. Mas o desemprego de ingresso — quando o jovem procura o primeiro emprego, objetivando sua inserção no mercado formal de trabalho, e não obtém sucesso — tem relação direta com o aumento da violência, porque torna o jovem mais vulnerável ao ingresso na criminalidade. Na verdade, o desemprego, ou o subemprego, mexe com a autoestima do jovem e o faz pensar em outras formas de conseguir espaço na sociedade, de ser, enfim, reconhecido.",
+      "Sem conseguir entrar no mercado de trabalho, recebendo um estímulo forte para o consumo, sem modelos próximos que se contraponham ao que o crime organizado oferece (o apoio, o sentimento de pertencer a um grupo, o poder que uma arma representa, o prestígio) um indivíduo em formação torna-se mais vulnerável.",
+      "O crescimento do tráfico de drogas, por si só, é também fator relevante no aumento de crimes violentos. As taxas de homicídio, por exemplo, são elevadas pelos “acertos de conta”, chacinas e outras disputas entre traficantes rivais.",
+      "E, ainda, outro fator que infla o número de homicídios no Brasil é a disseminação das armas de fogo, principalmente das armas leves. Discussões banais, como brigas familiares, de bar e de trânsito, terminam em assassinato porque há uma arma de fogo envolvida."
+    ] }],
+    blocos: [{ id: 'bloco-real-pcma2012aux-q01-q10', nome: 'Questões 1–10 — Língua Portuguesa', descricao: 'Interpretação, coesão e organização argumentativa do texto-base.', notaMinimaBloco: 5, questoesIds: [1,2,3,4,5,6,7,8,9,10].map((n) => `real-fgvpcma2012aux-q${n}`) }],
+    questoes: QUESTOES_REAIS_FGV_PCMA_2012_AUX_PERICIA_Q1_Q10.map((q) => ({ ...q, textoBaseId: 'txt-real-pcma2012aux-q01-q10', blocoId: 'bloco-real-pcma2012aux-q01-q10' })),
   },
 
 ];
