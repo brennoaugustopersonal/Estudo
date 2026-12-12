@@ -23,6 +23,7 @@ import {
   QUESTOES_REAIS_FGV_PCMA_2012_ODONTO_Q11_Q20,
   QUESTOES_REAIS_FGV_PCMA_2012_ODONTO_Q21_Q30,
   QUESTOES_REAIS_FGV_PCMA_2012_ODONTO_Q31_Q40,
+  QUESTOES_REAIS_FGV_PCMA_2012_ODONTO_Q41_Q50,
   QUESTOES_REAIS_FGV_PCMA_2012_Q11_Q20,
   QUESTOES_REAIS_FGV_PCRJ_2021_Q1_Q10,
   QUESTOES_REAIS_FGV_PCRJ_2021_Q11_Q20,
@@ -6016,6 +6017,16 @@ const CADERNOS_COMPLETOS_RAW: CadernoCompletoRaw[] = [
     textosBase: [{ id: 'txt-real-pcma2012odonto-q31-q40', titulo: 'Recorte oficial q31–40', referencia: 'Caderno oficial FGV PCMA Odontolegista 2012 — Odontologia Legal', categoria: 'LEGISLACAO_ESPECIAL', paragrafos: ['Questões incluídas: 31 a 40, completas.'] }],
     blocos: [{ id: 'bloco-real-pcma2012odonto-q31-q40', nome: 'Questões 31–40 — Odontologia Legal', descricao: 'Anatomia dentária, lesões, infortunística, morte aparente e documentos odontolegais.', notaMinimaBloco: 5, questoesIds: [31,32,33,34,35,36,37,38,39,40].map((n) => `real-fgvpcma2012odonto-q${n}`) }],
     questoes: QUESTOES_REAIS_FGV_PCMA_2012_ODONTO_Q31_Q40.map((q) => ({ ...q, textoBaseId: 'txt-real-pcma2012odonto-q31-q40', blocoId: 'bloco-real-pcma2012odonto-q31-q40' })),
+  },
+
+  {
+    id: 'caderno-real-fgv-pcma2012odonto-q41-q50', concursoId: 'pcma-investigador',
+    titulo: 'Simulado Real FGV PCMA Odontolegista 2012 — questões oficiais 41 a 50',
+    subtitulo: 'Recorte oficial verificado da prova FGV PCMA Odontolegista 2012 Tipo 1 Branca: continuação de Odontologia Legal.',
+    banca: 'FGV', anoReferencia: 2012, formato: 'MULTIPLA_ESCOLHA', duracaoMinutos: 30, fatorPenalidade: 0, notaCortePercentual: 50,
+    textosBase: [{ id: 'txt-real-pcma2012odonto-q41-q50', titulo: 'Recorte oficial q41–50', referencia: 'Caderno oficial FGV PCMA Odontolegista 2012 — Odontologia Legal', categoria: 'LEGISLACAO_ESPECIAL', paragrafos: ['Questões incluídas: 41 a 50, completas.'] }],
+    blocos: [{ id: 'bloco-real-pcma2012odonto-q41-q50', nome: 'Questões 41–50 — Odontologia Legal', descricao: 'Numeração FDI, Interpol, prontuário, erro odontológico, identificação e reconstrução facial.', notaMinimaBloco: 5, questoesIds: [41,42,43,44,45,46,47,48,49,50].map((n) => `real-fgvpcma2012odonto-q${n}`) }],
+    questoes: QUESTOES_REAIS_FGV_PCMA_2012_ODONTO_Q41_Q50.map((q) => ({ ...q, textoBaseId: 'txt-real-pcma2012odonto-q41-q50', blocoId: 'bloco-real-pcma2012odonto-q41-q50' })),
   },
 
 ];
