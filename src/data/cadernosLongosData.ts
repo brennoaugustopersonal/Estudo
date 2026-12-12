@@ -258,6 +258,7 @@ import {
   QUESTOES_REAIS_PMAM_2021_OFICIAL_Q62_Q65,
   QUESTOES_REAIS_PMAM_2021_OFICIAL_Q66_Q68,
   QUESTOES_REAIS_PMAM_2021_OFICIAL_Q69_Q72,
+  QUESTOES_REAIS_PMAM_2021_OFICIAL_Q73_Q80,
   QUESTOES_REAIS_PMMA_2012_BOMBEIRO_Q51_Q60,
   QUESTOES_REAIS_PMMA_2012_COMBATENTE_Q31_Q40,
   QUESTOES_REAIS_PMMA_2012_COMBATENTE_Q41_Q50,
@@ -6653,6 +6654,17 @@ const CADERNOS_COMPLETOS_RAW: CadernoCompletoRaw[] = [
     textosBase: [{ id: 'txt-real-pmam2021-oficial-q69-q72', titulo: 'Processual Penal — questões oficiais 69 a 72', referencia: 'Caderno oficial FGV PMAM Aluno Oficial 2021 · questões 69 a 72', categoria: 'LEGISLACAO_ESPECIAL', paragrafos: ['Questões incluídas: 69 a 72, completas.', 'Gabarito definitivo oficial FGV retificado em 26/04/2022 verificado para Tipo 1 Branca.'] }],
     blocos: [{ id: 'bloco-real-pmam2021-oficial-processual-penal-q69-q72', nome: 'Questões 69–72 — Processual Penal', descricao: 'Inquérito, busca domiciliar, crime permanente e audiência.', notaMinimaBloco: 2, questoesIds: QUESTOES_REAIS_PMAM_2021_OFICIAL_Q69_Q72.map((q) => q.id) }],
     questoes: QUESTOES_REAIS_PMAM_2021_OFICIAL_Q69_Q72.map((q) => ({ ...q, textoBaseId: 'txt-real-pmam2021-oficial-q69-q72', blocoId: 'bloco-real-pmam2021-oficial-processual-penal-q69-q72' })),
+  },
+
+  {
+    id: 'caderno-real-pmam2021-oficial-q73-q80',
+    concursoId: 'pmma-soldado',
+    titulo: 'Simulado Real PMAM Aluno Oficial 2021 — questões oficiais 73 a 80',
+    subtitulo: 'Recorte oficial verificado FGV da prova Aluno Oficial da PM 2021 Tipo 1 Branca: Legislação Especial Penal e Direitos Humanos.',
+    banca: 'FGV', anoReferencia: 2021, formato: 'MULTIPLA_ESCOLHA', duracaoMinutos: 28, fatorPenalidade: 0, notaCortePercentual: 50,
+    textosBase: [{ id: 'txt-real-pmam2021-oficial-q73-q80', titulo: 'Legislação Especial e Direitos Humanos — questões oficiais 73 a 80', referencia: 'Caderno oficial FGV PMAM Aluno Oficial 2021 · questões 73 a 80', categoria: 'LEGISLACAO_ESPECIAL', paragrafos: ['Questões incluídas: 73 a 80, completas.', 'Gabarito definitivo oficial FGV retificado em 26/04/2022 verificado para Tipo 1 Branca.'] }],
+    blocos: [{ id: 'bloco-real-pmam2021-oficial-especial-humanos-q73-q80', nome: 'Questões 73–80 — Legislação Especial e Direitos Humanos', descricao: 'Abuso de autoridade, tortura, colaboração premiada, hediondos, racismo, tratados e violência doméstica.', notaMinimaBloco: 4, questoesIds: QUESTOES_REAIS_PMAM_2021_OFICIAL_Q73_Q80.map((q) => q.id) }],
+    questoes: QUESTOES_REAIS_PMAM_2021_OFICIAL_Q73_Q80.map((q) => ({ ...q, textoBaseId: 'txt-real-pmam2021-oficial-q73-q80', blocoId: 'bloco-real-pmam2021-oficial-especial-humanos-q73-q80' })),
   },
 
 ];
