@@ -241,6 +241,7 @@ import {
   QUESTOES_REAIS_PMMA_2012_MUSICO_Q51_Q60,
   QUESTOES_REAIS_PMAM_2021_SOLDADO_Q1_Q10,
   QUESTOES_REAIS_PMAM_2021_SOLDADO_Q11_Q20,
+  QUESTOES_REAIS_PMAM_2021_SOLDADO_Q21_Q30,
   QUESTOES_REAIS_PMMA_2012_BOMBEIRO_Q51_Q60,
   QUESTOES_REAIS_PMMA_2012_COMBATENTE_Q31_Q40,
   QUESTOES_REAIS_PMMA_2012_COMBATENTE_Q41_Q50,
@@ -6449,6 +6450,17 @@ const CADERNOS_COMPLETOS_RAW: CadernoCompletoRaw[] = [
     textosBase: [{ id: 'txt-real-pmam2021-soldado-q11-q20', titulo: 'Geografia do Amazonas — questões oficiais 11 a 20', referencia: 'Caderno oficial FGV PMAM Aluno Soldado 2021 · questões 11 a 20', categoria: 'CASO_POLICIAL', paragrafos: ['Questões incluídas: 11 a 20, completas.', 'Gabarito definitivo oficial FGV retificado em 26/04/2022 verificado para Tipo 1 Branca.'] }],
     blocos: [{ id: 'bloco-real-pmam2021-soldado-geografia', nome: 'Questões 11–20 — Geografia do Amazonas', descricao: 'Friagem, biodiversidade, mineração, borracha, povos tradicionais, hidrelétricas, ZFM e fronteiras.', notaMinimaBloco: 5, questoesIds: QUESTOES_REAIS_PMAM_2021_SOLDADO_Q11_Q20.map((q) => q.id) }],
     questoes: QUESTOES_REAIS_PMAM_2021_SOLDADO_Q11_Q20.map((q) => ({ ...q, textoBaseId: 'txt-real-pmam2021-soldado-q11-q20', blocoId: 'bloco-real-pmam2021-soldado-geografia' })),
+  },
+
+  {
+    id: 'caderno-real-pmam2021-soldado-q21-q30',
+    concursoId: 'pmma-soldado',
+    titulo: 'Simulado Real PMAM Aluno Soldado 2021 — questões oficiais 21 a 30',
+    subtitulo: 'Recorte oficial verificado FGV da prova Aluno Soldado da PM 2021 Tipo 1 Branca: História do Amazonas.',
+    banca: 'FGV', anoReferencia: 2021, formato: 'MULTIPLA_ESCOLHA', duracaoMinutos: 25, fatorPenalidade: 0, notaCortePercentual: 50,
+    textosBase: [{ id: 'txt-real-pmam2021-soldado-q21-q30', titulo: 'História do Amazonas — questões oficiais 21 a 30', referencia: 'Caderno oficial FGV PMAM Aluno Soldado 2021 · questões 21 a 30', categoria: 'CASO_POLICIAL', paragrafos: ['Questões incluídas: 21 a 30, completas.', 'A questão 21 incorpora o mapa oficial da expedição amazônica extraído do caderno.', 'Gabarito definitivo oficial FGV retificado em 26/04/2022 verificado para Tipo 1 Branca.'] }],
+    blocos: [{ id: 'bloco-real-pmam2021-soldado-historia', nome: 'Questões 21–30 — História do Amazonas', descricao: 'Orellana, tratados, Diretório, Independência, Cabanagem, borracha, Comuna, Clube da Madrugada e ZFM.', notaMinimaBloco: 5, questoesIds: QUESTOES_REAIS_PMAM_2021_SOLDADO_Q21_Q30.map((q) => q.id) }],
+    questoes: QUESTOES_REAIS_PMAM_2021_SOLDADO_Q21_Q30.map((q) => ({ ...q, textoBaseId: 'txt-real-pmam2021-soldado-q21-q30', blocoId: 'bloco-real-pmam2021-soldado-historia' })),
   },
 
 ];
