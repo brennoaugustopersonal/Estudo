@@ -202,6 +202,7 @@ import {
   QUESTOES_REAIS_FGV_PCRJ_2021_PERITO_LEGISTA_Q11_Q20,
   QUESTOES_REAIS_FGV_PCRJ_2021_PERITO_LEGISTA_Q21_Q30,
   QUESTOES_REAIS_FGV_PCRJ_2021_PERITO_LEGISTA_Q31_Q40,
+  QUESTOES_REAIS_FGV_PCRJ_2021_PERITO_LEGISTA_Q41_Q50,
 } from './questoesReaisOficiais';
 
 type QuestaoCadernoRaw = Omit<
@@ -5613,6 +5614,16 @@ const CADERNOS_COMPLETOS_RAW: CadernoCompletoRaw[] = [
     textosBase: [{ id: 'txt-real-fgvpcrj2021perleg-q31-q40', titulo: 'Recorte oficial q31–40', referencia: 'Caderno oficial FGV PCRJ Perito Legista 2021 — Medicina Legal I', categoria: 'LEGISLACAO_ESPECIAL', paragrafos: ['As questões 31 a 40 tratam de normas éticas e jurídicas, corpo de delito, causa jurídica da morte, entomologia forense, autolesões, evolução de lesões, hemorragias cranianas, afogamento e balística.'] }],
     blocos: [{ id: 'bloco-real-fgvpcrj2021perleg-q31-q40', nome: 'Questões 31–40 — Medicina Legal I', descricao: 'Ética pericial, corpo de delito, tanatologia, lesões e balística forense.', notaMinimaBloco: 5, questoesIds: Array.from({ length: 10 }, (_, i) => `real-fgvpcrj2021perleg-q${i + 31}`) }],
     questoes: QUESTOES_REAIS_FGV_PCRJ_2021_PERITO_LEGISTA_Q31_Q40.map((q) => ({ ...q, textoBaseId: 'txt-real-fgvpcrj2021perleg-q31-q40', blocoId: 'bloco-real-fgvpcrj2021perleg-q31-q40' })),
+  },
+
+  {
+    id: 'caderno-real-fgv-pcrj2021perleg-q41-q50', concursoId: 'pcma-investigador',
+    titulo: 'Simulado Real FGV PCRJ Perito Legista 2021 — questões válidas 41 a 50',
+    subtitulo: 'Recorte oficial verificado da prova FGV PCRJ Perito Legista 2021 Tipo 1 Branca; questão 42 excluída por anulação oficial.',
+    banca: 'FGV', anoReferencia: 2021, formato: 'MULTIPLA_ESCOLHA', duracaoMinutos: 28, fatorPenalidade: 0, notaCortePercentual: 50,
+    textosBase: [{ id: 'txt-real-fgvpcrj2021perleg-q41-q50', titulo: 'Recorte oficial q41–50', referencia: 'Caderno oficial FGV PCRJ Perito Legista 2021 — Medicina Legal II; q42 anulada', categoria: 'LEGISLACAO_ESPECIAL', paragrafos: ['As questões válidas 41 a 50 tratam de orlas de disparo, embriaguez, afogamento branco, tentativa de aborto, imputabilidade, monóxido de carbono, maus-tratos, calor difuso e negligência de cuidados. A questão 42 foi oficialmente anulada e não entra no recorte.'] }],
+    blocos: [{ id: 'bloco-real-fgvpcrj2021perleg-q41-q50', nome: 'Questões válidas 41–50 — Medicina Legal II', descricao: 'Traumatologia forense, toxicologia, imputabilidade e vulneráveis.', notaMinimaBloco: 5, questoesIds: ['real-fgvpcrj2021perleg-q41','real-fgvpcrj2021perleg-q43','real-fgvpcrj2021perleg-q44','real-fgvpcrj2021perleg-q45','real-fgvpcrj2021perleg-q46','real-fgvpcrj2021perleg-q47','real-fgvpcrj2021perleg-q48','real-fgvpcrj2021perleg-q49','real-fgvpcrj2021perleg-q50'] }],
+    questoes: QUESTOES_REAIS_FGV_PCRJ_2021_PERITO_LEGISTA_Q41_Q50.map((q) => ({ ...q, textoBaseId: 'txt-real-fgvpcrj2021perleg-q41-q50', blocoId: 'bloco-real-fgvpcrj2021perleg-q41-q50' })),
   },
 
 ];
