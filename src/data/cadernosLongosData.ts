@@ -88,6 +88,7 @@ import {
   QUESTOES_REAIS_FGV_PCMA_2012_ESCRIVAO_Q31_Q40,
   QUESTOES_REAIS_FGV_PCMA_2012_ESCRIVAO_Q41_Q70,
   QUESTOES_REAIS_FGV_PCMA_2012_AUX_PERICIA_Q1_Q10,
+  QUESTOES_REAIS_FGV_PCMA_2012_AUX_PERICIA_Q11_Q20,
   QUESTOES_REAIS_PCMA_2018,
   QUESTOES_REAIS_PCMA_DELEGADO_2018_Q1_Q20,
   QUESTOES_REAIS_PCMA_DELEGADO_2018_Q21_Q30,
@@ -5757,6 +5758,16 @@ const CADERNOS_COMPLETOS_RAW: CadernoCompletoRaw[] = [
     ] }],
     blocos: [{ id: 'bloco-real-pcma2012aux-q01-q10', nome: 'Questões 1–10 — Língua Portuguesa', descricao: 'Interpretação, coesão e organização argumentativa do texto-base.', notaMinimaBloco: 5, questoesIds: [1,2,3,4,5,6,7,8,9,10].map((n) => `real-fgvpcma2012aux-q${n}`) }],
     questoes: QUESTOES_REAIS_FGV_PCMA_2012_AUX_PERICIA_Q1_Q10.map((q) => ({ ...q, textoBaseId: 'txt-real-pcma2012aux-q01-q10', blocoId: 'bloco-real-pcma2012aux-q01-q10' })),
+  },
+
+  {
+    id: 'caderno-real-fgv-pcma2012aux-q11-q20', concursoId: 'pcma-investigador',
+    titulo: 'Simulado Real FGV PCMA Auxiliar de Perícia 2012 — questões válidas 11 a 20',
+    subtitulo: 'Recorte oficial verificado da prova FGV PCMA Auxiliar de Perícia Médica Legal 2012 Tipo 1 Branca: final de Português. A q15 foi oficialmente anulada.',
+    banca: 'FGV', anoReferencia: 2012, formato: 'MULTIPLA_ESCOLHA', duracaoMinutos: 30, fatorPenalidade: 0, notaCortePercentual: 50,
+    textosBase: [{ id: 'txt-real-pcma2012aux-q11-q20', titulo: 'Recorte oficial q11–20', referencia: 'Caderno oficial FGV PCMA Auxiliar de Perícia Médica Legal 2012 — Língua Portuguesa', categoria: 'PORTUGUES', paragrafos: ['As questões válidas 11 a 20 retomam o texto “As causas da violência urbana” e cobram inferência, regência, pontuação, concordância e valores semânticos. A questão 15 foi anulada oficialmente e ficou fora do recorte.'] }],
+    blocos: [{ id: 'bloco-real-pcma2012aux-q11-q20', nome: 'Questões válidas 11–20 — Língua Portuguesa', descricao: 'Itens finais de Português; q15 anulada oficialmente fora.', notaMinimaBloco: 5, questoesIds: [11,12,13,14,16,17,18,19,20].map((n) => `real-fgvpcma2012aux-q${n}`) }],
+    questoes: QUESTOES_REAIS_FGV_PCMA_2012_AUX_PERICIA_Q11_Q20.map((q) => ({ ...q, textoBaseId: 'txt-real-pcma2012aux-q11-q20', blocoId: 'bloco-real-pcma2012aux-q11-q20' })),
   },
 
 ];
