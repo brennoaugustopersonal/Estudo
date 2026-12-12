@@ -13,6 +13,7 @@ import {
   QUESTOES_REAIS_FGV_PCMA_2012,
   QUESTOES_REAIS_FGV_PCMA_2012_Q1_Q10,
   QUESTOES_REAIS_FGV_PCMA_2012_PERITO_Q1_Q10,
+  QUESTOES_REAIS_FGV_PCMA_2012_PERITO_Q11_Q20,
   QUESTOES_REAIS_FGV_PCMA_2012_Q11_Q20,
   QUESTOES_REAIS_FGV_PCRJ_2021_Q1_Q10,
   QUESTOES_REAIS_FGV_PCRJ_2021_Q11_Q20,
@@ -5853,6 +5854,28 @@ const CADERNOS_COMPLETOS_RAW: CadernoCompletoRaw[] = [
     ],
     blocos: [{ id: 'bloco-real-fgv2012perito-portugues-q1-q10', nome: 'Questões 1–10 — Língua Portuguesa', descricao: 'Charge, cartaz, gráfico, interpretação, referenciação, tipologia e tempos verbais.', notaMinimaBloco: 5, questoesIds: QUESTOES_REAIS_FGV_PCMA_2012_PERITO_Q1_Q10.map((q) => q.id) }],
     questoes: QUESTOES_REAIS_FGV_PCMA_2012_PERITO_Q1_Q10.map((q) => ({ ...q, textoBaseId: Number(q.numeroOriginal) <= 8 ? 'txt-real-fgv2012perito-politicas-seguranca' : 'txt-real-fgv2012perito-enem', blocoId: 'bloco-real-fgv2012perito-portugues-q1-q10' })),
+  },
+  {
+    id: 'caderno-real-fgv-pcma2012perito-q11-q20',
+    concursoId: 'pcma-investigador',
+    titulo: 'Simulado Real FGV PCMA Perito Criminal 2012 — questões oficiais 11 a 20',
+    subtitulo: 'Recorte oficial verificado da prova FGV de Perito Criminal PCMA 2012: final de Língua Portuguesa e início de Legislação Específica.',
+    banca: 'FGV',
+    anoReferencia: 2012,
+    formato: 'MULTIPLA_ESCOLHA',
+    duracaoMinutos: 25,
+    fatorPenalidade: 0,
+    notaCortePercentual: 50,
+    textosBase: [
+      { id: 'txt-real-fgv2012perito-q11q20-enem-q11-q20', titulo: 'Segurança no processo do Enem 2012', referencia: 'Caderno oficial FGV PCMA 2012 · texto das questões 9 a 12', categoria: 'PORTUGUES', paragrafos: ['A Polícia Militar de Mato Grosso do Sul vai disponibilizar 1.200 homens e mulheres para garantir a segurança no processo do Exame Nacional do Ensino Médio 2012, que será aplicado no sábado (3) e no domingo (4). Os policiais estarão em todos os locais de provas. Também haverá escoltas para transporte de cadernos e cartões-respostas.', 'A operação começa amanhã (1º), devido à interiorização das provas. Os cadernos saem da distribuição no 18º Blog transportados pela Empresa de Correios e Telégrafos para os 40 municípios do interior que irão realizar o exame. Todo o trajeto será feito com escolta policial. Os PMs ainda farão a guarda dos locais de armazenamento. A PM irá acompanhar o transporte dos cadernos do centro de distribuição para os locais de exame, ficará de prontidão e depois escoltará o retorno dos cartões-respostas.'] },
+      { id: 'txt-real-fgv2012perito-q11q20-consideracoes-finais', titulo: 'Considerações finais — campo de estudo da polícia', referencia: 'Caderno oficial FGV PCMA 2012 · texto das questões 13 e 14', categoria: 'PORTUGUES', paragrafos: ['Percebeu-se que o campo de estudo da polícia é bastante vasto. A polícia está diretamente ligada à vida das pessoas e, por essa razão, o maior sentido dela é exatamente garantir que as pessoas vivam em comum, felizes, em paz, com qualidade de vida. Assim, percebe-se o debate acirrado, quer pelos letrados, quer pelos cientistas, quer, sobretudo, pelas pessoas comuns, da necessidade de segurança de forma mais democrática, na nova dimensão da teoria francesa.'] },
+      { id: 'txt-real-fgv2012perito-q11q20-legislacao-q16-q20', titulo: 'Legislação Específica — questões 16 a 20', referencia: 'Caderno oficial FGV PCMA 2012 · questões 16 a 20', categoria: 'LEGISLACAO_ESPECIAL', paragrafos: ['Questões incluídas: 16 a 20, completas.', 'Conteúdo cobrado: Estatuto dos Servidores Públicos Civis do Maranhão, Constituição Estadual e Lei nº 8.957/09.', 'Gabarito definitivo oficial FGV verificado para Tipo 1 Branca.'] },
+    ],
+    blocos: [
+      { id: 'bloco-real-fgv2012perito-portugues-q11-q15', nome: 'Questões 11–15 — Língua Portuguesa', descricao: 'Função sintática, reescrita, inferência, coerência e metáfora.', notaMinimaBloco: 2.5, questoesIds: QUESTOES_REAIS_FGV_PCMA_2012_PERITO_Q11_Q20.filter((q) => Number(q.numeroOriginal) <= 15).map((q) => q.id) },
+      { id: 'bloco-real-fgv2012perito-legislacao-q16-q20', nome: 'Questões 16–20 — Legislação Específica', descricao: 'Estatuto, Judiciário estadual, carreiras, assistência social e deveres.', notaMinimaBloco: 2.5, questoesIds: QUESTOES_REAIS_FGV_PCMA_2012_PERITO_Q11_Q20.filter((q) => Number(q.numeroOriginal) >= 16).map((q) => q.id) },
+    ],
+    questoes: QUESTOES_REAIS_FGV_PCMA_2012_PERITO_Q11_Q20.map((q) => ({ ...q, textoBaseId: Number(q.numeroOriginal) <= 12 ? 'txt-real-fgv2012perito-q11q20-enem-q11-q20' : Number(q.numeroOriginal) <= 15 ? 'txt-real-fgv2012perito-q11q20-consideracoes-finais' : 'txt-real-fgv2012perito-q11q20-legislacao-q16-q20', blocoId: Number(q.numeroOriginal) <= 15 ? 'bloco-real-fgv2012perito-portugues-q11-q15' : 'bloco-real-fgv2012perito-legislacao-q16-q20' })),
   },
 
 ];
