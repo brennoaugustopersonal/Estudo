@@ -240,6 +240,7 @@ import {
   QUESTOES_REAIS_PMMA_2012_MUSICO_Q41_Q50,
   QUESTOES_REAIS_PMMA_2012_MUSICO_Q51_Q60,
   QUESTOES_REAIS_PMAM_2021_SOLDADO_Q1_Q10,
+  QUESTOES_REAIS_PMAM_2021_SOLDADO_Q11_Q20,
   QUESTOES_REAIS_PMMA_2012_BOMBEIRO_Q51_Q60,
   QUESTOES_REAIS_PMMA_2012_COMBATENTE_Q31_Q40,
   QUESTOES_REAIS_PMMA_2012_COMBATENTE_Q41_Q50,
@@ -6437,6 +6438,17 @@ const CADERNOS_COMPLETOS_RAW: CadernoCompletoRaw[] = [
     textosBase: [{ id: 'txt-real-pmam2021-soldado-q1-q10', titulo: 'Língua Portuguesa — questões oficiais 1 a 10', referencia: 'Caderno oficial FGV PMAM Aluno Soldado 2021 · questões 1 a 10', categoria: 'PORTUGUES', paragrafos: ['Questões incluídas: 1 a 10, completas.', 'As questões utilizam pequenos fragmentos textuais transcritos no próprio enunciado, conforme o caderno oficial.', 'Gabarito definitivo oficial FGV retificado em 26/04/2022 verificado para Tipo 1 Branca.'] }],
     blocos: [{ id: 'bloco-real-pmam2021-soldado-portugues', nome: 'Questões 1–10 — Língua Portuguesa', descricao: 'Interpretação, equivalência, ironia, sinônimos, coesão, metáfora e polissemia.', notaMinimaBloco: 5, questoesIds: QUESTOES_REAIS_PMAM_2021_SOLDADO_Q1_Q10.map((q) => q.id) }],
     questoes: QUESTOES_REAIS_PMAM_2021_SOLDADO_Q1_Q10.map((q) => ({ ...q, textoBaseId: 'txt-real-pmam2021-soldado-q1-q10', blocoId: 'bloco-real-pmam2021-soldado-portugues' })),
+  },
+
+  {
+    id: 'caderno-real-pmam2021-soldado-q11-q20',
+    concursoId: 'pmma-soldado',
+    titulo: 'Simulado Real PMAM Aluno Soldado 2021 — questões oficiais 11 a 20',
+    subtitulo: 'Recorte oficial verificado FGV da prova Aluno Soldado da PM 2021 Tipo 1 Branca: Geografia do Amazonas.',
+    banca: 'FGV', anoReferencia: 2021, formato: 'MULTIPLA_ESCOLHA', duracaoMinutos: 25, fatorPenalidade: 0, notaCortePercentual: 50,
+    textosBase: [{ id: 'txt-real-pmam2021-soldado-q11-q20', titulo: 'Geografia do Amazonas — questões oficiais 11 a 20', referencia: 'Caderno oficial FGV PMAM Aluno Soldado 2021 · questões 11 a 20', categoria: 'CASO_POLICIAL', paragrafos: ['Questões incluídas: 11 a 20, completas.', 'Gabarito definitivo oficial FGV retificado em 26/04/2022 verificado para Tipo 1 Branca.'] }],
+    blocos: [{ id: 'bloco-real-pmam2021-soldado-geografia', nome: 'Questões 11–20 — Geografia do Amazonas', descricao: 'Friagem, biodiversidade, mineração, borracha, povos tradicionais, hidrelétricas, ZFM e fronteiras.', notaMinimaBloco: 5, questoesIds: QUESTOES_REAIS_PMAM_2021_SOLDADO_Q11_Q20.map((q) => q.id) }],
+    questoes: QUESTOES_REAIS_PMAM_2021_SOLDADO_Q11_Q20.map((q) => ({ ...q, textoBaseId: 'txt-real-pmam2021-soldado-q11-q20', blocoId: 'bloco-real-pmam2021-soldado-geografia' })),
   },
 
 ];
