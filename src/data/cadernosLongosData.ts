@@ -25,6 +25,7 @@ import {
   QUESTOES_REAIS_FGV_PCMA_2012_FARMACIA_Q1_Q10,
   QUESTOES_REAIS_FGV_PCMA_2012_FARMACIA_Q11_Q20,
   QUESTOES_REAIS_FGV_PCMA_2012_FARMACIA_Q21_Q30,
+  QUESTOES_REAIS_FGV_PCMA_2012_FARMACIA_Q31_Q40,
   QUESTOES_REAIS_FGV_PCMA_2012_MEDICO_Q31_Q40,
   QUESTOES_REAIS_FGV_PCMA_2012_MEDICO_Q41_Q50,
   QUESTOES_REAIS_FGV_PCMA_2012_MEDICO_Q51_Q60,
@@ -6199,6 +6200,18 @@ const CADERNOS_COMPLETOS_RAW: CadernoCompletoRaw[] = [
     ],
     blocos: [{ id: 'bloco-real-fgv2012-rlm-q21-q30', nome: 'Questões 21–30 — Raciocínio Lógico-matemático', descricao: 'Divisores, probabilidade, vetores, razões, combinações, geometria, trigonometria e lógica proposicional.', notaMinimaBloco: 5, questoesIds: QUESTOES_REAIS_FGV_PCMA_2012_FARMACIA_Q21_Q30.map((q) => q.id) }],
     questoes: QUESTOES_REAIS_FGV_PCMA_2012_FARMACIA_Q21_Q30.map((q) => ({ ...q, textoBaseId: 'txt-real-fgv2012-rlm-q21-q30', blocoId: 'bloco-real-fgv2012-rlm-q21-q30' })),
+  },
+  {
+    id: 'caderno-real-fgv-pcma2012farmacia-q31-q40',
+    concursoId: 'pcma-investigador',
+    titulo: 'Simulado Real FGV PCMA Farmacêutico Legista 2012 — questões oficiais 31 a 40',
+    subtitulo: 'Recorte oficial verificado da prova FGV de Farmacêutico Legista PCMA 2012: início de Farmacologia Legal.',
+    banca: 'FGV', anoReferencia: 2012, formato: 'MULTIPLA_ESCOLHA', duracaoMinutos: 25, fatorPenalidade: 0, notaCortePercentual: 50,
+    textosBase: [
+      { id: 'txt-real-fgv2012farmacia-q31-q40', titulo: 'Farmacologia Legal — questões 31 a 40', referencia: 'Caderno oficial FGV PCMA Farmacêutico Legista 2012 · questões 31 a 40', categoria: 'LEGISLACAO_ESPECIAL', paragrafos: ['Questões incluídas: 31 a 40, completas.', 'A q40 preserva a estrutura química oficial do topiramato extraída do caderno.', 'Gabarito definitivo oficial FGV verificado para Tipo 1 Branca.'] }
+    ],
+    blocos: [{ id: 'bloco-real-fgv2012farmacia-q31-q40', nome: 'Questões 31–40 — Farmacologia Legal', descricao: 'Extratos vegetais, AINEs, quinolonas, fitoquímica, química forense, cromatografia e reatividade orgânica.', notaMinimaBloco: 5, questoesIds: QUESTOES_REAIS_FGV_PCMA_2012_FARMACIA_Q31_Q40.map((q) => q.id) }],
+    questoes: QUESTOES_REAIS_FGV_PCMA_2012_FARMACIA_Q31_Q40.map((q) => ({ ...q, textoBaseId: 'txt-real-fgv2012farmacia-q31-q40', blocoId: 'bloco-real-fgv2012farmacia-q31-q40' })),
   },
 
 ];
