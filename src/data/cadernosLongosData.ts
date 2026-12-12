@@ -205,6 +205,7 @@ import {
   QUESTOES_REAIS_PMMA_2017_SOLDADO_CG_Q1_Q20,
   QUESTOES_REAIS_PMMA_2017_SOLDADO_CG_Q21_Q40,
   QUESTOES_REAIS_PMMA_2017_SOLDADO_CG_Q41_Q60,
+  QUESTOES_REAIS_PMMA_2017_SOLDADO_ESP_Q61_Q80,
   QUESTOES_REAIS_PMMA_2026_CE_Q76_Q100,
   QUESTOES_REAIS_PMMA_2026_CE_Q101_Q120,
   QUESTOES_REAIS_AGPEN_MA_2013_Q1_Q20,
@@ -6699,6 +6700,16 @@ const CADERNOS_COMPLETOS_RAW: CadernoCompletoRaw[] = [
     textosBase: [{ id: 'txt-real-pmma2017-soldado-cg-q41-q60', titulo: 'Conhecimentos Gerais — itens válidos 41 a 60', referencia: 'Caderno oficial Cebraspe PMMA 2017 CG2 · itens 41 a 60', categoria: 'PORTUGUES', paragrafos: ['Itens incluídos: 41 a 48 e 51 a 60, completos.', 'Itens 49 e 50 excluídos porque constam como anulados no gabarito definitivo oficial.', 'Gabarito definitivo oficial Cebraspe de 19/01/2018 verificado.'] }],
     blocos: [{ id: 'bloco-real-pmma2017-soldado-cg-q41-q60', nome: 'Itens 41–60 válidos — Geografia e Raciocínio Lógico', descricao: 'Agronegócio, migrações, geodiversidade, industrialização, biomas, combinatória e geometria.', notaMinimaBloco: 10, questoesIds: QUESTOES_REAIS_PMMA_2017_SOLDADO_CG_Q41_Q60.map((q) => q.id) }],
     questoes: QUESTOES_REAIS_PMMA_2017_SOLDADO_CG_Q41_Q60.map((q) => ({ ...q, textoBaseId: 'txt-real-pmma2017-soldado-cg-q41-q60', blocoId: 'bloco-real-pmma2017-soldado-cg-q41-q60' })),
+  },
+
+  {
+    id: 'caderno-real-pmma2017-soldado-esp-q61-q80', concursoId: 'pmma-soldado',
+    titulo: 'Simulado Real PMMA Soldado 2017 — itens válidos 61 a 80',
+    subtitulo: 'Recorte oficial verificado Cebraspe da prova PMMA 2017 Conhecimentos Específicos: Estatuto PMMA. O item 73 foi anulado oficialmente e não integra o recorte.',
+    banca: 'CEBRASPE / CESPE', anoReferencia: 2017, formato: 'CERTO_ERRADO', duracaoMinutos: 45, fatorPenalidade: 1, notaCortePercentual: 50,
+    textosBase: [{ id: 'txt-real-pmma2017-soldado-esp-q61-q80', titulo: 'Conhecimentos Específicos — itens válidos 61 a 80', referencia: 'Caderno oficial Cebraspe PMMA 2017 Específicos · itens 61 a 80', categoria: 'LEGISLACAO_ESPECIAL', paragrafos: ['Itens incluídos: 61 a 72 e 74 a 80, completos.', 'Item 73 excluído porque consta como anulado no gabarito definitivo oficial.', 'Gabarito definitivo oficial Cebraspe de 19/01/2018 verificado.'] }],
+    blocos: [{ id: 'bloco-real-pmma2017-soldado-esp-q61-q80', nome: 'Itens 61–80 válidos — Estatuto PMMA', descricao: 'Hierarquia, obrigações, direitos, licenças e agregação.', notaMinimaBloco: 10, questoesIds: QUESTOES_REAIS_PMMA_2017_SOLDADO_ESP_Q61_Q80.map((q) => q.id) }],
+    questoes: QUESTOES_REAIS_PMMA_2017_SOLDADO_ESP_Q61_Q80.map((q) => ({ ...q, textoBaseId: 'txt-real-pmma2017-soldado-esp-q61-q80', blocoId: 'bloco-real-pmma2017-soldado-esp-q61-q80' })),
   },
 
 ];
