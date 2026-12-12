@@ -37,6 +37,7 @@ import {
   QUESTOES_REAIS_FGV_PCMA_2012_ODONTO_Q1_Q10,
   QUESTOES_REAIS_FGV_PCMA_2012_ODONTO_Q11_Q20,
   QUESTOES_REAIS_FGV_PCMA_2012_ODONTO_Q21_Q30,
+  QUESTOES_REAIS_FGV_PCMA_2012_ODONTO_Q31_Q40,
   QUESTOES_REAIS_FGV_PCMA_2012_AUX_PERICIA_Q48_Q50,
   QUESTOES_REAIS_OFICIAIS,
   QUESTOES_REAIS_PCMA_2018_ESPECIFICAS,
@@ -235,7 +236,7 @@ import {
 import { CADERNOS_COMPLETOS_DATA } from '../data/cadernosLongosData';
 
 test('questões reais oficiais possuem procedência, gabarito e comentário por alternativa', () => {
-  assert.equal(QUESTOES_REAIS_OFICIAIS.length, 2241);
+  assert.equal(QUESTOES_REAIS_OFICIAIS.length, 2251);
   assert.ok(QUESTOES_REAIS_OFICIAIS.every((q) => q.tipo === 'REAL'));
   assert.ok(QUESTOES_REAIS_OFICIAIS.every((q) => q.fonteOficialUrl.startsWith('https://')));
   assert.ok(QUESTOES_REAIS_OFICIAIS.every((q) => q.explicacao.length > 40));
@@ -244,7 +245,7 @@ test('questões reais oficiais possuem procedência, gabarito e comentário por 
   assert.ok(QUESTOES_REAIS_OFICIAIS.every((q) => idsBanco.has(q.id)), 'todas as questões reais devem entrar no banco geral');
   assert.equal(
     QUESTOES_DATA.filter((q) => q.tipo === 'REAL').length,
-    2241,
+    2251,
     'somente questões com caderno e gabarito oficial verificados podem permanecer como REAL'
   );
 
@@ -1182,3 +1183,6 @@ assert.deepEqual(QUESTOES_REAIS_FGV_PCMA_2012_PERITO_Q61_Q70.map((q) => q.gabari
 
 assert.deepEqual([...QUESTOES_REAIS_FGV_PCMA_2012_ODONTO_Q1_Q10, ...QUESTOES_REAIS_FGV_PCMA_2012_ODONTO_Q11_Q20, ...QUESTOES_REAIS_FGV_PCMA_2012_ODONTO_Q21_Q30].map((q) => q.numeroOriginal), Array.from({length:30},(_,i)=>i+1));
 assert.deepEqual([...QUESTOES_REAIS_FGV_PCMA_2012_ODONTO_Q1_Q10, ...QUESTOES_REAIS_FGV_PCMA_2012_ODONTO_Q11_Q20, ...QUESTOES_REAIS_FGV_PCMA_2012_ODONTO_Q21_Q30].map((q) => q.gabaritoOficial), ['B','A','E','C','A','D','C','B','A','D','A','E','C','B','D','D','C','E','B','A','D','E','B','C','B','D','B','D','D','E']);
+
+assert.deepEqual(QUESTOES_REAIS_FGV_PCMA_2012_ODONTO_Q31_Q40.map((q) => q.numeroOriginal), [31,32,33,34,35,36,37,38,39,40]);
+assert.deepEqual(QUESTOES_REAIS_FGV_PCMA_2012_ODONTO_Q31_Q40.map((q) => q.gabaritoOficial), ['D','A','E','A','C','E','B','C','C','E']);
