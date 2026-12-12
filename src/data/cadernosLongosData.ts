@@ -242,6 +242,7 @@ import {
   QUESTOES_REAIS_PMAM_2021_SOLDADO_Q1_Q10,
   QUESTOES_REAIS_PMAM_2021_SOLDADO_Q11_Q20,
   QUESTOES_REAIS_PMAM_2021_SOLDADO_Q21_Q30,
+  QUESTOES_REAIS_PMAM_2021_SOLDADO_Q31_Q40,
   QUESTOES_REAIS_PMMA_2012_BOMBEIRO_Q51_Q60,
   QUESTOES_REAIS_PMMA_2012_COMBATENTE_Q31_Q40,
   QUESTOES_REAIS_PMMA_2012_COMBATENTE_Q41_Q50,
@@ -6461,6 +6462,17 @@ const CADERNOS_COMPLETOS_RAW: CadernoCompletoRaw[] = [
     textosBase: [{ id: 'txt-real-pmam2021-soldado-q21-q30', titulo: 'História do Amazonas — questões oficiais 21 a 30', referencia: 'Caderno oficial FGV PMAM Aluno Soldado 2021 · questões 21 a 30', categoria: 'CASO_POLICIAL', paragrafos: ['Questões incluídas: 21 a 30, completas.', 'A questão 21 incorpora o mapa oficial da expedição amazônica extraído do caderno.', 'Gabarito definitivo oficial FGV retificado em 26/04/2022 verificado para Tipo 1 Branca.'] }],
     blocos: [{ id: 'bloco-real-pmam2021-soldado-historia', nome: 'Questões 21–30 — História do Amazonas', descricao: 'Orellana, tratados, Diretório, Independência, Cabanagem, borracha, Comuna, Clube da Madrugada e ZFM.', notaMinimaBloco: 5, questoesIds: QUESTOES_REAIS_PMAM_2021_SOLDADO_Q21_Q30.map((q) => q.id) }],
     questoes: QUESTOES_REAIS_PMAM_2021_SOLDADO_Q21_Q30.map((q) => ({ ...q, textoBaseId: 'txt-real-pmam2021-soldado-q21-q30', blocoId: 'bloco-real-pmam2021-soldado-historia' })),
+  },
+
+  {
+    id: 'caderno-real-pmam2021-soldado-q31-q40',
+    concursoId: 'pmma-soldado',
+    titulo: 'Simulado Real PMAM Aluno Soldado 2021 — questões oficiais 31 a 40',
+    subtitulo: 'Recorte oficial verificado FGV da prova Aluno Soldado da PM 2021 Tipo 1 Branca: Raciocínio Lógico-Matemático.',
+    banca: 'FGV', anoReferencia: 2021, formato: 'MULTIPLA_ESCOLHA', duracaoMinutos: 25, fatorPenalidade: 0, notaCortePercentual: 50,
+    textosBase: [{ id: 'txt-real-pmam2021-soldado-q31-q40', titulo: 'Raciocínio Lógico — questões oficiais 31 a 40', referencia: 'Caderno oficial FGV PMAM Aluno Soldado 2021 · questões 31 a 40', categoria: 'CASO_POLICIAL', paragrafos: ['Questões incluídas: 31 a 40, completas.', 'Gabarito definitivo oficial FGV retificado em 26/04/2022 verificado para Tipo 1 Branca.'] }],
+    blocos: [{ id: 'bloco-real-pmam2021-soldado-rlm', nome: 'Questões 31–40 — Raciocínio Lógico-Matemático', descricao: 'Filas, MMC, probabilidade, lógica proposicional, porcentagem, medidas, juros e conjuntos.', notaMinimaBloco: 5, questoesIds: QUESTOES_REAIS_PMAM_2021_SOLDADO_Q31_Q40.map((q) => q.id) }],
+    questoes: QUESTOES_REAIS_PMAM_2021_SOLDADO_Q31_Q40.map((q) => ({ ...q, textoBaseId: 'txt-real-pmam2021-soldado-q31-q40', blocoId: 'bloco-real-pmam2021-soldado-rlm' })),
   },
 
 ];
