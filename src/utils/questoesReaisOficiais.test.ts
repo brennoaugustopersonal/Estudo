@@ -207,11 +207,12 @@ import {
   QUESTOES_REAIS_FGV_PCRJ_2021_PERITO_LEGISTA_Q61_Q70,
   QUESTOES_REAIS_FGV_PCRJ_2021_PERITO_LEGISTA_Q71_Q80,
   QUESTOES_REAIS_FGV_PCRJ_2021_PERITO_LEGISTA_Q81_Q90,
+  QUESTOES_REAIS_FGV_PCRJ_2021_PERITO_LEGISTA_Q91_Q100,
 } from '../data/questoesReaisOficiais';
 import { CADERNOS_COMPLETOS_DATA } from '../data/cadernosLongosData';
 
 test('questões reais oficiais possuem procedência, gabarito e comentário por alternativa', () => {
-  assert.equal(QUESTOES_REAIS_OFICIAIS.length, 1996);
+  assert.equal(QUESTOES_REAIS_OFICIAIS.length, 2006);
   assert.ok(QUESTOES_REAIS_OFICIAIS.every((q) => q.tipo === 'REAL'));
   assert.ok(QUESTOES_REAIS_OFICIAIS.every((q) => q.fonteOficialUrl.startsWith('https://')));
   assert.ok(QUESTOES_REAIS_OFICIAIS.every((q) => q.explicacao.length > 40));
@@ -220,7 +221,7 @@ test('questões reais oficiais possuem procedência, gabarito e comentário por 
   assert.ok(QUESTOES_REAIS_OFICIAIS.every((q) => idsBanco.has(q.id)), 'todas as questões reais devem entrar no banco geral');
   assert.equal(
     QUESTOES_DATA.filter((q) => q.tipo === 'REAL').length,
-    1996,
+    2006,
     'somente questões com caderno e gabarito oficial verificados podem permanecer como REAL'
   );
 
@@ -238,7 +239,7 @@ test('questões reais oficiais possuem procedência, gabarito e comentário por 
     assert.ok(letras.includes(q.gabaritoOficial), `gabarito inválido em ${q.id}`);
     assert.ok(q.justificativaAlternativas, `${q.id} sem análise de alternativas`);
     assert.ok(letras.every((letra) => q.justificativaAlternativas?.[letra]), `${q.id} sem comentário completo`);
-    const hifenQuebrado = /[A-Za-zÀ-ÖØ-öø-ÿ]+-\s+[a-zà-öø-ÿ]/;
+    const hifenQuebrado = /[A-Za-zÀ-ÖØ-öø-ÿ]+-\s+[A-Za-zÀ-ÖØ-öø-ÿ]/;
     assert.ok(!hifenQuebrado.test(q.enunciado), `${q.id} enunciado com hifenização de PDF não recomposta`);
     for (const alternativa of q.alternativas || []) {
       assert.ok(!caudasDeExtracao.some((cauda) => alternativa.texto.endsWith(cauda)), `${q.id} alternativa ${alternativa.letra} com cauda de extração`);
@@ -1092,3 +1093,6 @@ assert.deepEqual(QUESTOES_REAIS_FGV_PCRJ_2021_PERITO_LEGISTA_Q71_Q80.map((q) => 
 
 assert.deepEqual(QUESTOES_REAIS_FGV_PCRJ_2021_PERITO_LEGISTA_Q81_Q90.map((q) => q.numeroOriginal), Array.from({ length: 10 }, (_, i) => 81 + i));
 assert.deepEqual(QUESTOES_REAIS_FGV_PCRJ_2021_PERITO_LEGISTA_Q81_Q90.map((q) => q.gabaritoOficial), ['D','A','E','A','D','A','C','B','E','E']);
+
+assert.deepEqual(QUESTOES_REAIS_FGV_PCRJ_2021_PERITO_LEGISTA_Q91_Q100.map((q) => q.numeroOriginal), Array.from({ length: 10 }, (_, i) => 91 + i));
+assert.deepEqual(QUESTOES_REAIS_FGV_PCRJ_2021_PERITO_LEGISTA_Q91_Q100.map((q) => q.gabaritoOficial), ['C','A','B','E','D','C','A','D','E','C']);

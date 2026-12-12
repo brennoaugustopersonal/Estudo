@@ -207,6 +207,7 @@ import {
   QUESTOES_REAIS_FGV_PCRJ_2021_PERITO_LEGISTA_Q61_Q70,
   QUESTOES_REAIS_FGV_PCRJ_2021_PERITO_LEGISTA_Q71_Q80,
   QUESTOES_REAIS_FGV_PCRJ_2021_PERITO_LEGISTA_Q81_Q90,
+  QUESTOES_REAIS_FGV_PCRJ_2021_PERITO_LEGISTA_Q91_Q100,
 } from './questoesReaisOficiais';
 
 type QuestaoCadernoRaw = Omit<
@@ -5668,6 +5669,16 @@ const CADERNOS_COMPLETOS_RAW: CadernoCompletoRaw[] = [
     textosBase: [{ id: 'txt-real-fgvpcrj2021perleg-q81-q90', titulo: 'Recorte oficial q81–90', referencia: 'Caderno oficial FGV PCRJ Perito Legista 2021 — Noções de Direito I', categoria: 'LEGISLACAO_ESPECIAL', paragrafos: ['As questões 81 a 90 tratam de reunião, ordem social, segurança pública, chefia de Estado/governo, atos administrativos, responsabilidade do Estado, suspensão preventiva, cadeia de custódia e inquirição em violência doméstica.'] }],
     blocos: [{ id: 'bloco-real-fgvpcrj2021perleg-q81-q90', nome: 'Questões 81–90 — Noções de Direito I', descricao: 'Constitucional, administrativo, prova e violência doméstica.', notaMinimaBloco: 5, questoesIds: Array.from({ length: 10 }, (_, i) => `real-fgvpcrj2021perleg-q${i + 81}`) }],
     questoes: QUESTOES_REAIS_FGV_PCRJ_2021_PERITO_LEGISTA_Q81_Q90.map((q) => ({ ...q, textoBaseId: 'txt-real-fgvpcrj2021perleg-q81-q90', blocoId: 'bloco-real-fgvpcrj2021perleg-q81-q90' })),
+  },
+
+  {
+    id: 'caderno-real-fgv-pcrj2021perleg-q91-q100', concursoId: 'pcma-investigador',
+    titulo: 'Simulado Real FGV PCRJ Perito Legista 2021 — questões oficiais 91 a 100',
+    subtitulo: 'Recorte oficial verificado da prova FGV PCRJ Perito Legista 2021 Tipo 1 Branca: prova técnica e Direito Penal.',
+    banca: 'FGV', anoReferencia: 2021, formato: 'MULTIPLA_ESCOLHA', duracaoMinutos: 30, fatorPenalidade: 0, notaCortePercentual: 50,
+    textosBase: [{ id: 'txt-real-fgvpcrj2021perleg-q91-q100', titulo: 'Recorte oficial q91–100', referencia: 'Caderno oficial FGV PCRJ Perito Legista 2021 — Noções de Direito II', categoria: 'LEGISLACAO_ESPECIAL', paragrafos: ['As questões 91 a 100 tratam de coleta e preservação de vestígios, uso de algemas, intervenção policial, prova pericial, consumação/tentativa, teoria do tipo e crimes contra a vida, domicílio e ameaça.'] }],
+    blocos: [{ id: 'bloco-real-fgvpcrj2021perleg-q91-q100', nome: 'Questões 91–100 — Noções de Direito II', descricao: 'Prova técnica, Processual Penal e Direito Penal.', notaMinimaBloco: 5, questoesIds: Array.from({ length: 10 }, (_, i) => `real-fgvpcrj2021perleg-q${i + 91}`) }],
+    questoes: QUESTOES_REAIS_FGV_PCRJ_2021_PERITO_LEGISTA_Q91_Q100.map((q) => ({ ...q, textoBaseId: 'txt-real-fgvpcrj2021perleg-q91-q100', blocoId: 'bloco-real-fgvpcrj2021perleg-q91-q100' })),
   },
 
 ];

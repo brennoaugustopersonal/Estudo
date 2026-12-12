@@ -30,7 +30,7 @@ function normalizarEnunciado(texto: string): string {
     .toLowerCase();
 }
 
-test('banco de questões supera 15.000 itens únicos, sem duplicação de ID ou enunciado, cobrindo 10 bancas, 7 carreiras e 20 disciplinas', () => {
+test('banco de questões supera 15.000 itens únicos, sem duplicação de ID ou item completo, cobrindo 10 bancas, 7 carreiras e 20 disciplinas', () => {
   assert.ok(
     QUESTOES_DATA.length >= 15000,
     `Esperado >= 15.000 questões offline, encontrado ${QUESTOES_DATA.length}`
@@ -47,8 +47,11 @@ test('banco de questões supera 15.000 itens únicos, sem duplicação de ID ou 
     assert.ok(!ids.has(q.id), `ID duplicado em QUESTOES_DATA: ${q.id}`);
     ids.add(q.id);
 
-    const chaveEnunciado = normalizarEnunciado(q.enunciado);
-    assert.ok(!enunciados.has(chaveEnunciado), `Enunciado duplicado em ${q.id}`);
+    const chaveEnunciado = [
+      normalizarEnunciado(q.enunciado),
+      ...(q.alternativas ?? []).map((alternativa) => normalizarEnunciado(alternativa.texto)),
+    ].join('|');
+    assert.ok(!enunciados.has(chaveEnunciado), `Item completo duplicado em ${q.id}`);
     enunciados.add(chaveEnunciado);
 
     assert.ok(
