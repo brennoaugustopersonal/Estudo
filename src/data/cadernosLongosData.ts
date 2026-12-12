@@ -202,6 +202,7 @@ import {
   QUESTOES_REAIS_PF_2025_I53_I60,
   QUESTOES_REAIS_PMMA_2026_CG,
   QUESTOES_REAIS_PMMA_2026_CE_Q51_Q75,
+  QUESTOES_REAIS_PMMA_2017_SOLDADO_CG_Q1_Q20,
   QUESTOES_REAIS_PMMA_2026_CE_Q76_Q100,
   QUESTOES_REAIS_PMMA_2026_CE_Q101_Q120,
   QUESTOES_REAIS_AGPEN_MA_2013_Q1_Q20,
@@ -6665,6 +6666,17 @@ const CADERNOS_COMPLETOS_RAW: CadernoCompletoRaw[] = [
     textosBase: [{ id: 'txt-real-pmam2021-oficial-q73-q80', titulo: 'Legislação Especial e Direitos Humanos — questões oficiais 73 a 80', referencia: 'Caderno oficial FGV PMAM Aluno Oficial 2021 · questões 73 a 80', categoria: 'LEGISLACAO_ESPECIAL', paragrafos: ['Questões incluídas: 73 a 80, completas.', 'Gabarito definitivo oficial FGV retificado em 26/04/2022 verificado para Tipo 1 Branca.'] }],
     blocos: [{ id: 'bloco-real-pmam2021-oficial-especial-humanos-q73-q80', nome: 'Questões 73–80 — Legislação Especial e Direitos Humanos', descricao: 'Abuso de autoridade, tortura, colaboração premiada, hediondos, racismo, tratados e violência doméstica.', notaMinimaBloco: 4, questoesIds: QUESTOES_REAIS_PMAM_2021_OFICIAL_Q73_Q80.map((q) => q.id) }],
     questoes: QUESTOES_REAIS_PMAM_2021_OFICIAL_Q73_Q80.map((q) => ({ ...q, textoBaseId: 'txt-real-pmam2021-oficial-q73-q80', blocoId: 'bloco-real-pmam2021-oficial-especial-humanos-q73-q80' })),
+  },
+
+  {
+    id: 'caderno-real-pmma2017-soldado-cg-q1-q20',
+    concursoId: 'pmma-soldado',
+    titulo: 'Simulado Real PMMA Soldado 2017 — itens válidos 1 a 20',
+    subtitulo: 'Recorte oficial verificado Cebraspe da prova PMMA 2017 Conhecimentos Gerais CG2: Português e História. O item 11 foi anulado oficialmente e não integra o recorte.',
+    banca: 'CEBRASPE / CESPE', anoReferencia: 2017, formato: 'CERTO_ERRADO', duracaoMinutos: 45, fatorPenalidade: 1, notaCortePercentual: 50,
+    textosBase: [{ id: 'txt-real-pmma2017-soldado-cg-q1-q20', titulo: 'Conhecimentos Gerais — itens válidos 1 a 20', referencia: 'Caderno oficial Cebraspe PMMA 2017 CG2 · itens 1 a 20', categoria: 'PORTUGUES', paragrafos: ['Itens incluídos: 1 a 10 e 12 a 20, completos.', 'Item 11 excluído porque consta como anulado no gabarito definitivo oficial.', 'Gabarito definitivo oficial Cebraspe de 19/01/2018 verificado.'] }],
+    blocos: [{ id: 'bloco-real-pmma2017-soldado-cg-q1-q20', nome: 'Itens 1–20 válidos — Português e História', descricao: 'Interpretação, linguagem, República Velha e crise de 1961.', notaMinimaBloco: 10, questoesIds: QUESTOES_REAIS_PMMA_2017_SOLDADO_CG_Q1_Q20.map((q) => q.id) }],
+    questoes: QUESTOES_REAIS_PMMA_2017_SOLDADO_CG_Q1_Q20.map((q) => ({ ...q, textoBaseId: 'txt-real-pmma2017-soldado-cg-q1-q20', blocoId: 'bloco-real-pmma2017-soldado-cg-q1-q20' })),
   },
 
 ];
