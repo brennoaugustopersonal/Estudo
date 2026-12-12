@@ -92,6 +92,7 @@ import {
   QUESTOES_REAIS_FGV_PCMA_2012_AUX_PERICIA_Q21_Q30,
   QUESTOES_REAIS_FGV_PCMA_2012_AUX_PERICIA_Q31_Q40,
   QUESTOES_REAIS_FGV_PCMA_2012_AUX_PERICIA_Q41_Q47,
+  QUESTOES_REAIS_FGV_PCMA_2012_AUX_PERICIA_Q51_Q60,
   QUESTOES_REAIS_FGV_PCMA_2012_AUX_PERICIA_Q48_Q50,
   QUESTOES_REAIS_PCMA_2018,
   QUESTOES_REAIS_PCMA_DELEGADO_2018_Q1_Q20,
@@ -5812,6 +5813,16 @@ const CADERNOS_COMPLETOS_RAW: CadernoCompletoRaw[] = [
     textosBase: [{ id: 'txt-real-pcma2012aux-q48-q50', titulo: 'Recorte oficial q48–50', referencia: 'Caderno oficial FGV PCMA Auxiliar de Perícia Médica Legal 2012 — Física', categoria: 'LEGISLACAO_ESPECIAL', paragrafos: ['As questões 48 a 50 completam Física com associação de resistores, energia elástica e hidrostática.'] }],
     blocos: [{ id: 'bloco-real-pcma2012aux-q48-q50', nome: 'Questões 48–50 — Física', descricao: 'Parte final do bloco oficial de Física.', notaMinimaBloco: 2, questoesIds: [48,49,50].map((n) => `real-fgvpcma2012aux-q${n}`) }],
     questoes: QUESTOES_REAIS_FGV_PCMA_2012_AUX_PERICIA_Q48_Q50.map((q) => ({ ...q, textoBaseId: 'txt-real-pcma2012aux-q48-q50', blocoId: 'bloco-real-pcma2012aux-q48-q50' })),
+  },
+
+  {
+    id: 'caderno-real-fgv-pcma2012aux-q51-q60', concursoId: 'pcma-investigador',
+    titulo: 'Simulado Real FGV PCMA Auxiliar de Perícia 2012 — questões oficiais 51 a 60',
+    subtitulo: 'Recorte oficial verificado da prova FGV PCMA Auxiliar de Perícia Médica Legal 2012 Tipo 1 Branca: Química, incluindo as estruturas oficiais do teste de Ehrlich.',
+    banca: 'FGV', anoReferencia: 2012, formato: 'MULTIPLA_ESCOLHA', duracaoMinutos: 35, fatorPenalidade: 0, notaCortePercentual: 50,
+    textosBase: [{ id: 'txt-real-pcma2012aux-q51-q60', titulo: 'Recorte oficial q51–60', referencia: 'Caderno oficial FGV PCMA Auxiliar de Perícia Médica Legal 2012 — Química', categoria: 'LEGISLACAO_ESPECIAL', paragrafos: ['As questões 51 a 60 cobrem estequiometria, peróxidos, estrutura orgânica, gases, tabela periódica, corrosão e pH.'] }],
+    blocos: [{ id: 'bloco-real-pcma2012aux-q51-q60', nome: 'Questões 51–60 — Química', descricao: 'Bloco oficial completo de Química.', notaMinimaBloco: 5, questoesIds: [51,52,53,54,55,56,57,58,59,60].map((n) => `real-fgvpcma2012aux-q${n}`) }],
+    questoes: QUESTOES_REAIS_FGV_PCMA_2012_AUX_PERICIA_Q51_Q60.map((q) => ({ ...q, textoBaseId: 'txt-real-pcma2012aux-q51-q60', blocoId: 'bloco-real-pcma2012aux-q51-q60' })),
   },
 
 ];

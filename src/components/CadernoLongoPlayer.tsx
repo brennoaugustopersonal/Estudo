@@ -401,7 +401,7 @@ export const CadernoLongoPlayer: React.FC<CadernoLongoPlayerProps> = ({ cadernoI
                   </span>
                 </div>
                 {comandoRevisao && (
-                  <div className="rounded-lg border border-slate-200 bg-slate-50 p-3 text-slate-700 whitespace-pre-line leading-relaxed">
+                  <div className="rounded-lg border border-slate-200 bg-slate-50 p-3 text-slate-700 whitespace-pre-line leading-relaxed [overflow-wrap:anywhere]">
                     {comandoRevisao}
                   </div>
                 )}
@@ -413,7 +413,7 @@ export const CadernoLongoPlayer: React.FC<CadernoLongoPlayerProps> = ({ cadernoI
                     loading="lazy"
                   />
                 )}
-                <p className="text-slate-800 whitespace-pre-line leading-relaxed">{q.enunciado}</p>
+                <p className="text-slate-800 whitespace-pre-line leading-relaxed [overflow-wrap:anywhere]">{q.enunciado}</p>
                 <QuestionExplanation questao={q} compact mostrarAcoes={false} />
               </div>
             );
@@ -607,7 +607,7 @@ export const CadernoLongoPlayer: React.FC<CadernoLongoPlayerProps> = ({ cadernoI
               </figure>
             )}
 
-            <div className="font-serif text-[15px] leading-relaxed text-slate-900 whitespace-pre-line">
+            <div className="font-serif text-[15px] leading-relaxed text-slate-900 whitespace-pre-line [overflow-wrap:anywhere]">
               {questao.enunciado}
             </div>
 
