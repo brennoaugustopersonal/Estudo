@@ -24,6 +24,7 @@ import {
   QUESTOES_REAIS_FGV_PCMA_2012_ODONTO_Q21_Q30,
   QUESTOES_REAIS_FGV_PCMA_2012_ODONTO_Q31_Q40,
   QUESTOES_REAIS_FGV_PCMA_2012_ODONTO_Q41_Q50,
+  QUESTOES_REAIS_FGV_PCMA_2012_ODONTO_Q51_Q60,
   QUESTOES_REAIS_FGV_PCMA_2012_Q11_Q20,
   QUESTOES_REAIS_FGV_PCRJ_2021_Q1_Q10,
   QUESTOES_REAIS_FGV_PCRJ_2021_Q11_Q20,
@@ -6027,6 +6028,16 @@ const CADERNOS_COMPLETOS_RAW: CadernoCompletoRaw[] = [
     textosBase: [{ id: 'txt-real-pcma2012odonto-q41-q50', titulo: 'Recorte oficial q41–50', referencia: 'Caderno oficial FGV PCMA Odontolegista 2012 — Odontologia Legal', categoria: 'LEGISLACAO_ESPECIAL', paragrafos: ['Questões incluídas: 41 a 50, completas.'] }],
     blocos: [{ id: 'bloco-real-pcma2012odonto-q41-q50', nome: 'Questões 41–50 — Odontologia Legal', descricao: 'Numeração FDI, Interpol, prontuário, erro odontológico, identificação e reconstrução facial.', notaMinimaBloco: 5, questoesIds: [41,42,43,44,45,46,47,48,49,50].map((n) => `real-fgvpcma2012odonto-q${n}`) }],
     questoes: QUESTOES_REAIS_FGV_PCMA_2012_ODONTO_Q41_Q50.map((q) => ({ ...q, textoBaseId: 'txt-real-pcma2012odonto-q41-q50', blocoId: 'bloco-real-pcma2012odonto-q41-q50' })),
+  },
+
+  {
+    id: 'caderno-real-fgv-pcma2012odonto-q51-q60', concursoId: 'pcma-investigador',
+    titulo: 'Simulado Real FGV PCMA Odontolegista 2012 — questões oficiais válidas 51 a 60',
+    subtitulo: 'Recorte oficial verificado da prova FGV PCMA Odontolegista 2012 Tipo 1 Branca: final de Odontologia Legal, excluída a q58 anulada oficialmente.',
+    banca: 'FGV', anoReferencia: 2012, formato: 'MULTIPLA_ESCOLHA', duracaoMinutos: 27, fatorPenalidade: 0, notaCortePercentual: 50,
+    textosBase: [{ id: 'txt-real-pcma2012odonto-q51-q60', titulo: 'Recorte oficial q51–60', referencia: 'Caderno oficial FGV PCMA Odontolegista 2012 — Odontologia Legal', categoria: 'LEGISLACAO_ESPECIAL', paragrafos: ['Questões válidas incluídas: 51, 52, 53, 54, 55, 56, 57, 59 e 60.', 'A questão 58 foi oficialmente anulada e não integra o recorte.'] }],
+    blocos: [{ id: 'bloco-real-pcma2012odonto-q51-q60', nome: 'Questões válidas 51–60 — Odontologia Legal', descricao: 'Craniometria, rugoscopia, DNA, documentos, tanatologia e avaliação dentária pericial.', notaMinimaBloco: 4.5, questoesIds: [51,52,53,54,55,56,57,59,60].map((n) => `real-fgvpcma2012odonto-q${n}`) }],
+    questoes: QUESTOES_REAIS_FGV_PCMA_2012_ODONTO_Q51_Q60.map((q) => ({ ...q, textoBaseId: 'txt-real-pcma2012odonto-q51-q60', blocoId: 'bloco-real-pcma2012odonto-q51-q60' })),
   },
 
 ];
