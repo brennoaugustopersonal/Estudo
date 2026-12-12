@@ -203,6 +203,7 @@ import {
   QUESTOES_REAIS_PMMA_2026_CG,
   QUESTOES_REAIS_PMMA_2026_CE_Q51_Q75,
   QUESTOES_REAIS_PMMA_2017_SOLDADO_CG_Q1_Q20,
+  QUESTOES_REAIS_PMMA_2017_SOLDADO_CG_Q21_Q40,
   QUESTOES_REAIS_PMMA_2026_CE_Q76_Q100,
   QUESTOES_REAIS_PMMA_2026_CE_Q101_Q120,
   QUESTOES_REAIS_AGPEN_MA_2013_Q1_Q20,
@@ -6677,6 +6678,16 @@ const CADERNOS_COMPLETOS_RAW: CadernoCompletoRaw[] = [
     textosBase: [{ id: 'txt-real-pmma2017-soldado-cg-q1-q20', titulo: 'Conhecimentos Gerais — itens válidos 1 a 20', referencia: 'Caderno oficial Cebraspe PMMA 2017 CG2 · itens 1 a 20', categoria: 'PORTUGUES', paragrafos: ['Itens incluídos: 1 a 10 e 12 a 20, completos.', 'Item 11 excluído porque consta como anulado no gabarito definitivo oficial.', 'Gabarito definitivo oficial Cebraspe de 19/01/2018 verificado.'] }],
     blocos: [{ id: 'bloco-real-pmma2017-soldado-cg-q1-q20', nome: 'Itens 1–20 válidos — Português e História', descricao: 'Interpretação, linguagem, República Velha e crise de 1961.', notaMinimaBloco: 10, questoesIds: QUESTOES_REAIS_PMMA_2017_SOLDADO_CG_Q1_Q20.map((q) => q.id) }],
     questoes: QUESTOES_REAIS_PMMA_2017_SOLDADO_CG_Q1_Q20.map((q) => ({ ...q, textoBaseId: 'txt-real-pmma2017-soldado-cg-q1-q20', blocoId: 'bloco-real-pmma2017-soldado-cg-q1-q20' })),
+  },
+
+  {
+    id: 'caderno-real-pmma2017-soldado-cg-q21-q40', concursoId: 'pmma-soldado',
+    titulo: 'Simulado Real PMMA Soldado 2017 — itens válidos 21 a 40',
+    subtitulo: 'Recorte oficial verificado Cebraspe da prova PMMA 2017 Conhecimentos Gerais CG2: história do Brasil/Maranhão e geografia. O item 30 foi anulado oficialmente e não integra o recorte.',
+    banca: 'CEBRASPE / CESPE', anoReferencia: 2017, formato: 'CERTO_ERRADO', duracaoMinutos: 45, fatorPenalidade: 1, notaCortePercentual: 50,
+    textosBase: [{ id: 'txt-real-pmma2017-soldado-cg-q21-q40', titulo: 'Conhecimentos Gerais — itens válidos 21 a 40', referencia: 'Caderno oficial Cebraspe PMMA 2017 CG2 · itens 21 a 40', categoria: 'PORTUGUES', paragrafos: ['Itens incluídos: 21 a 29 e 31 a 40, completos.', 'Item 30 excluído porque consta como anulado no gabarito definitivo oficial.', 'Gabarito definitivo oficial Cebraspe de 19/01/2018 verificado.'] }],
+    blocos: [{ id: 'bloco-real-pmma2017-soldado-cg-q21-q40', nome: 'Itens 21–40 válidos — História e Geografia', descricao: 'República, Maranhão colonial, Balaiada, espaço produtivo e agronegócio.', notaMinimaBloco: 10, questoesIds: QUESTOES_REAIS_PMMA_2017_SOLDADO_CG_Q21_Q40.map((q) => q.id) }],
+    questoes: QUESTOES_REAIS_PMMA_2017_SOLDADO_CG_Q21_Q40.map((q) => ({ ...q, textoBaseId: 'txt-real-pmma2017-soldado-cg-q21-q40', blocoId: 'bloco-real-pmma2017-soldado-cg-q21-q40' })),
   },
 
 ];
