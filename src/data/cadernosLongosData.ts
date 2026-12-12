@@ -204,6 +204,7 @@ import {
   QUESTOES_REAIS_PMMA_2026_CE_Q51_Q75,
   QUESTOES_REAIS_PMMA_2017_SOLDADO_CG_Q1_Q20,
   QUESTOES_REAIS_PMMA_2017_SOLDADO_CG_Q21_Q40,
+  QUESTOES_REAIS_PMMA_2017_SOLDADO_CG_Q41_Q60,
   QUESTOES_REAIS_PMMA_2026_CE_Q76_Q100,
   QUESTOES_REAIS_PMMA_2026_CE_Q101_Q120,
   QUESTOES_REAIS_AGPEN_MA_2013_Q1_Q20,
@@ -6688,6 +6689,16 @@ const CADERNOS_COMPLETOS_RAW: CadernoCompletoRaw[] = [
     textosBase: [{ id: 'txt-real-pmma2017-soldado-cg-q21-q40', titulo: 'Conhecimentos Gerais — itens válidos 21 a 40', referencia: 'Caderno oficial Cebraspe PMMA 2017 CG2 · itens 21 a 40', categoria: 'PORTUGUES', paragrafos: ['Itens incluídos: 21 a 29 e 31 a 40, completos.', 'Item 30 excluído porque consta como anulado no gabarito definitivo oficial.', 'Gabarito definitivo oficial Cebraspe de 19/01/2018 verificado.'] }],
     blocos: [{ id: 'bloco-real-pmma2017-soldado-cg-q21-q40', nome: 'Itens 21–40 válidos — História e Geografia', descricao: 'República, Maranhão colonial, Balaiada, espaço produtivo e agronegócio.', notaMinimaBloco: 10, questoesIds: QUESTOES_REAIS_PMMA_2017_SOLDADO_CG_Q21_Q40.map((q) => q.id) }],
     questoes: QUESTOES_REAIS_PMMA_2017_SOLDADO_CG_Q21_Q40.map((q) => ({ ...q, textoBaseId: 'txt-real-pmma2017-soldado-cg-q21-q40', blocoId: 'bloco-real-pmma2017-soldado-cg-q21-q40' })),
+  },
+
+  {
+    id: 'caderno-real-pmma2017-soldado-cg-q41-q60', concursoId: 'pmma-soldado',
+    titulo: 'Simulado Real PMMA Soldado 2017 — itens válidos 41 a 60',
+    subtitulo: 'Recorte oficial verificado Cebraspe da prova PMMA 2017 Conhecimentos Gerais CG2: geografia, população e raciocínio lógico. Os itens 49 e 50 foram anulados oficialmente e não integram o recorte.',
+    banca: 'CEBRASPE / CESPE', anoReferencia: 2017, formato: 'CERTO_ERRADO', duracaoMinutos: 45, fatorPenalidade: 1, notaCortePercentual: 50,
+    textosBase: [{ id: 'txt-real-pmma2017-soldado-cg-q41-q60', titulo: 'Conhecimentos Gerais — itens válidos 41 a 60', referencia: 'Caderno oficial Cebraspe PMMA 2017 CG2 · itens 41 a 60', categoria: 'PORTUGUES', paragrafos: ['Itens incluídos: 41 a 48 e 51 a 60, completos.', 'Itens 49 e 50 excluídos porque constam como anulados no gabarito definitivo oficial.', 'Gabarito definitivo oficial Cebraspe de 19/01/2018 verificado.'] }],
+    blocos: [{ id: 'bloco-real-pmma2017-soldado-cg-q41-q60', nome: 'Itens 41–60 válidos — Geografia e Raciocínio Lógico', descricao: 'Agronegócio, migrações, geodiversidade, industrialização, biomas, combinatória e geometria.', notaMinimaBloco: 10, questoesIds: QUESTOES_REAIS_PMMA_2017_SOLDADO_CG_Q41_Q60.map((q) => q.id) }],
+    questoes: QUESTOES_REAIS_PMMA_2017_SOLDADO_CG_Q41_Q60.map((q) => ({ ...q, textoBaseId: 'txt-real-pmma2017-soldado-cg-q41-q60', blocoId: 'bloco-real-pmma2017-soldado-cg-q41-q60' })),
   },
 
 ];
