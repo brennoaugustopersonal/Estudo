@@ -24,6 +24,7 @@ import {
   QUESTOES_REAIS_FGV_PCMA_2012_MEDICO_Q21_Q30,
   QUESTOES_REAIS_FGV_PCMA_2012_MEDICO_Q31_Q40,
   QUESTOES_REAIS_FGV_PCMA_2012_MEDICO_Q41_Q50,
+  QUESTOES_REAIS_FGV_PCMA_2012_MEDICO_Q51_Q60,
   QUESTOES_REAIS_FGV_PCMA_2012_ODONTO_Q1_Q10,
   QUESTOES_REAIS_FGV_PCMA_2012_ODONTO_Q11_Q20,
   QUESTOES_REAIS_FGV_PCMA_2012_ODONTO_Q21_Q30,
@@ -6124,6 +6125,18 @@ const CADERNOS_COMPLETOS_RAW: CadernoCompletoRaw[] = [
     ],
     blocos: [{ id: 'bloco-real-fgv2012medico-q41-q50', nome: 'Questões válidas 41–50 — Medicina Legal', descricao: 'Toxicologia, incapacidade civil, anatomia, sigilo médico, craniotomia, gravidez, tanatologia e metais.', notaMinimaBloco: 5, questoesIds: QUESTOES_REAIS_FGV_PCMA_2012_MEDICO_Q41_Q50.map((q) => q.id) }],
     questoes: QUESTOES_REAIS_FGV_PCMA_2012_MEDICO_Q41_Q50.map((q) => ({ ...q, textoBaseId: 'txt-real-fgv2012medico-q41-q50', blocoId: 'bloco-real-fgv2012medico-q41-q50' })),
+  },
+  {
+    id: 'caderno-real-fgv-pcma2012medico-q51-q60',
+    concursoId: 'pcma-investigador',
+    titulo: 'Simulado Real FGV PCMA Médico Legista 2012 — questões oficiais 51 a 60',
+    subtitulo: 'Recorte oficial verificado da prova FGV de Médico Legista PCMA 2012: final de Medicina Legal e fechamento da prova objetiva.',
+    banca: 'FGV', anoReferencia: 2012, formato: 'MULTIPLA_ESCOLHA', duracaoMinutos: 25, fatorPenalidade: 0, notaCortePercentual: 50,
+    textosBase: [
+      { id: 'txt-real-fgv2012medico-q51-q60', titulo: 'Medicina Legal — questões 51 a 60', referencia: 'Caderno oficial FGV PCMA Médico Legista 2012 · questões 51 a 60', categoria: 'LEGISLACAO_ESPECIAL', paragrafos: ['Questões incluídas: 51 a 60, completas.', 'Gabarito definitivo oficial FGV verificado para Tipo 1 Branca.', 'Com este recorte, a prova objetiva fica completa nas 58 questões válidas de 60, excluídas apenas q33 e q46 anuladas oficialmente.'] }
+    ],
+    blocos: [{ id: 'bloco-real-fgv2012medico-q51-q60', nome: 'Questões 51–60 — Medicina Legal', descricao: 'Risco biológico, DST, asma, alienação mental, anatomia vascular, parafilias, tanatologia, fraturas, choque e neurologia.', notaMinimaBloco: 5, questoesIds: QUESTOES_REAIS_FGV_PCMA_2012_MEDICO_Q51_Q60.map((q) => q.id) }],
+    questoes: QUESTOES_REAIS_FGV_PCMA_2012_MEDICO_Q51_Q60.map((q) => ({ ...q, textoBaseId: 'txt-real-fgv2012medico-q51-q60', blocoId: 'bloco-real-fgv2012medico-q51-q60' })),
   },
 
 ];
