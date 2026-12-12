@@ -206,6 +206,8 @@ import {
   QUESTOES_REAIS_PMMA_2017_SOLDADO_CG_Q21_Q40,
   QUESTOES_REAIS_PMMA_2017_SOLDADO_CG_Q41_Q60,
   QUESTOES_REAIS_PMMA_2017_SOLDADO_ESP_Q61_Q80,
+  QUESTOES_REAIS_PMMA_2017_SOLDADO_ESP_Q81_Q100,
+  QUESTOES_REAIS_PMMA_2017_SOLDADO_ESP_Q101_Q120,
   QUESTOES_REAIS_PMMA_2026_CE_Q76_Q100,
   QUESTOES_REAIS_PMMA_2026_CE_Q101_Q120,
   QUESTOES_REAIS_AGPEN_MA_2013_Q1_Q20,
@@ -6710,6 +6712,26 @@ const CADERNOS_COMPLETOS_RAW: CadernoCompletoRaw[] = [
     textosBase: [{ id: 'txt-real-pmma2017-soldado-esp-q61-q80', titulo: 'Conhecimentos Específicos — itens válidos 61 a 80', referencia: 'Caderno oficial Cebraspe PMMA 2017 Específicos · itens 61 a 80', categoria: 'LEGISLACAO_ESPECIAL', paragrafos: ['Itens incluídos: 61 a 72 e 74 a 80, completos.', 'Item 73 excluído porque consta como anulado no gabarito definitivo oficial.', 'Gabarito definitivo oficial Cebraspe de 19/01/2018 verificado.'] }],
     blocos: [{ id: 'bloco-real-pmma2017-soldado-esp-q61-q80', nome: 'Itens 61–80 válidos — Estatuto PMMA', descricao: 'Hierarquia, obrigações, direitos, licenças e agregação.', notaMinimaBloco: 10, questoesIds: QUESTOES_REAIS_PMMA_2017_SOLDADO_ESP_Q61_Q80.map((q) => q.id) }],
     questoes: QUESTOES_REAIS_PMMA_2017_SOLDADO_ESP_Q61_Q80.map((q) => ({ ...q, textoBaseId: 'txt-real-pmma2017-soldado-esp-q61-q80', blocoId: 'bloco-real-pmma2017-soldado-esp-q61-q80' })),
+  },
+
+  {
+    id: 'caderno-real-pmma2017-soldado-esp-q81-q100', concursoId: 'pmma-soldado',
+    titulo: 'Simulado Real PMMA Soldado 2017 — itens 81 a 100',
+    subtitulo: 'Recorte oficial verificado Cebraspe da prova PMMA 2017 Conhecimentos Específicos: Estatuto PMMA, Windows 7, Office 2007 e arquivos.',
+    banca: 'CEBRASPE / CESPE', anoReferencia: 2017, formato: 'CERTO_ERRADO', duracaoMinutos: 45, fatorPenalidade: 1, notaCortePercentual: 50,
+    textosBase: [{ id: 'txt-real-pmma2017-soldado-esp-q81-q100', titulo: 'Conhecimentos Específicos — itens 81 a 100', referencia: 'Caderno oficial Cebraspe PMMA 2017 Específicos · itens 81 a 100', categoria: 'LEGISLACAO_ESPECIAL', paragrafos: ['Itens incluídos: 81 a 100, completos.', 'Gabarito definitivo oficial Cebraspe de 19/01/2018 verificado.'] }],
+    blocos: [{ id: 'bloco-real-pmma2017-soldado-esp-q81-q100', nome: 'Itens 81–100 — Estatuto e Informática', descricao: 'Agregação/exclusão, Windows 7, Office 2007 e gerenciamento de arquivos.', notaMinimaBloco: 10, questoesIds: QUESTOES_REAIS_PMMA_2017_SOLDADO_ESP_Q81_Q100.map((q) => q.id) }],
+    questoes: QUESTOES_REAIS_PMMA_2017_SOLDADO_ESP_Q81_Q100.map((q) => ({ ...q, textoBaseId: 'txt-real-pmma2017-soldado-esp-q81-q100', blocoId: 'bloco-real-pmma2017-soldado-esp-q81-q100' })),
+  },
+
+  {
+    id: 'caderno-real-pmma2017-soldado-esp-q101-q120', concursoId: 'pmma-soldado',
+    titulo: 'Simulado Real PMMA Soldado 2017 — itens 101 a 120',
+    subtitulo: 'Recorte oficial verificado Cebraspe da prova PMMA 2017 Conhecimentos Específicos: Internet, software livre, hardware, backup e segurança da informação.',
+    banca: 'CEBRASPE / CESPE', anoReferencia: 2017, formato: 'CERTO_ERRADO', duracaoMinutos: 45, fatorPenalidade: 1, notaCortePercentual: 50,
+    textosBase: [{ id: 'txt-real-pmma2017-soldado-esp-q101-q120', titulo: 'Conhecimentos Específicos — itens 101 a 120', referencia: 'Caderno oficial Cebraspe PMMA 2017 Específicos · itens 101 a 120', categoria: 'LEGISLACAO_ESPECIAL', paragrafos: ['Itens incluídos: 101 a 120, completos.', 'Os itens 108 a 112 incorporam recorte visual oficial do Gerenciador de Tarefas usado pela banca.', 'Gabarito definitivo oficial Cebraspe de 19/01/2018 verificado.'] }],
+    blocos: [{ id: 'bloco-real-pmma2017-soldado-esp-q101-q120', nome: 'Itens 101–120 — Informática e segurança', descricao: 'Protocolos, software livre, hardware, backup, ransomware, bot e worm.', notaMinimaBloco: 10, questoesIds: QUESTOES_REAIS_PMMA_2017_SOLDADO_ESP_Q101_Q120.map((q) => q.id) }],
+    questoes: QUESTOES_REAIS_PMMA_2017_SOLDADO_ESP_Q101_Q120.map((q) => ({ ...q, textoBaseId: 'txt-real-pmma2017-soldado-esp-q101-q120', blocoId: 'bloco-real-pmma2017-soldado-esp-q101-q120' })),
   },
 
 ];
