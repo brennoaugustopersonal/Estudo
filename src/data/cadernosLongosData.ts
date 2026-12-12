@@ -251,6 +251,7 @@ import {
   QUESTOES_REAIS_PMAM_2021_OFICIAL_Q26_Q30,
   QUESTOES_REAIS_PMAM_2021_OFICIAL_Q31_Q34,
   QUESTOES_REAIS_PMAM_2021_OFICIAL_Q35_Q40,
+  QUESTOES_REAIS_PMAM_2021_OFICIAL_Q41_Q45,
   QUESTOES_REAIS_PMMA_2012_BOMBEIRO_Q51_Q60,
   QUESTOES_REAIS_PMMA_2012_COMBATENTE_Q31_Q40,
   QUESTOES_REAIS_PMMA_2012_COMBATENTE_Q41_Q50,
@@ -6569,6 +6570,17 @@ const CADERNOS_COMPLETOS_RAW: CadernoCompletoRaw[] = [
     textosBase: [{ id: 'txt-real-pmam2021-oficial-q35-q40', titulo: 'Direito Constitucional — questões oficiais 35 a 40', referencia: 'Caderno oficial FGV PMAM Aluno Oficial 2021 · questões 35 a 40', categoria: 'LEGISLACAO_ESPECIAL', paragrafos: ['Questões incluídas: 35 a 40, completas.', 'Gabarito definitivo oficial FGV retificado em 26/04/2022 verificado para Tipo 1 Branca.'] }],
     blocos: [{ id: 'bloco-real-pmam2021-oficial-constitucional-q35-q40', nome: 'Questões 35–40 — Direito Constitucional', descricao: 'Eficácia das normas, súmula vinculante, mandado de injunção, transparência, cargos e educação.', notaMinimaBloco: 3, questoesIds: QUESTOES_REAIS_PMAM_2021_OFICIAL_Q35_Q40.map((q) => q.id) }],
     questoes: QUESTOES_REAIS_PMAM_2021_OFICIAL_Q35_Q40.map((q) => ({ ...q, textoBaseId: 'txt-real-pmam2021-oficial-q35-q40', blocoId: 'bloco-real-pmam2021-oficial-constitucional-q35-q40' })),
+  },
+
+  {
+    id: 'caderno-real-pmam2021-oficial-q41-q45',
+    concursoId: 'pmma-soldado',
+    titulo: 'Simulado Real PMAM Aluno Oficial 2021 — questões oficiais 41 a 45',
+    subtitulo: 'Recorte oficial verificado FGV da prova Aluno Oficial da PM 2021 Tipo 1 Branca: Constitucional e início de Administrativo.',
+    banca: 'FGV', anoReferencia: 2021, formato: 'MULTIPLA_ESCOLHA', duracaoMinutos: 18, fatorPenalidade: 0, notaCortePercentual: 50,
+    textosBase: [{ id: 'txt-real-pmam2021-oficial-q41-q45', titulo: 'Constitucional e Administrativo — questões oficiais 41 a 45', referencia: 'Caderno oficial FGV PMAM Aluno Oficial 2021 · questões 41 a 45', categoria: 'LEGISLACAO_ESPECIAL', paragrafos: ['Questões incluídas: 41 a 45, completas.', 'Gabarito definitivo oficial FGV retificado em 26/04/2022 verificado para Tipo 1 Branca.'] }],
+    blocos: [{ id: 'bloco-real-pmam2021-oficial-constitucional-administrativo-q41-q45', nome: 'Questões 41–45 — Constitucional e Administrativo', descricao: 'Parlamentares, ADC, militares, autoexecutoridade e poder de polícia.', notaMinimaBloco: 3, questoesIds: QUESTOES_REAIS_PMAM_2021_OFICIAL_Q41_Q45.map((q) => q.id) }],
+    questoes: QUESTOES_REAIS_PMAM_2021_OFICIAL_Q41_Q45.map((q) => ({ ...q, textoBaseId: 'txt-real-pmam2021-oficial-q41-q45', blocoId: 'bloco-real-pmam2021-oficial-constitucional-administrativo-q41-q45' })),
   },
 
 ];
