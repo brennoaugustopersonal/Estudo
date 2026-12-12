@@ -48,6 +48,7 @@ test('banco de questões supera 15.000 itens únicos, sem duplicação de ID ou 
     ids.add(q.id);
 
     const chaveEnunciado = [
+      normalizarEnunciado(q.cargoOrigem ?? ''),
       normalizarEnunciado(q.enunciado),
       ...(q.alternativas ?? []).map((alternativa) => normalizarEnunciado(alternativa.texto)),
     ].join('|');

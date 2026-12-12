@@ -83,6 +83,7 @@ import {
   QUESTOES_REAIS_FGV_PCMA_2012_CONST_ADM,
   QUESTOES_REAIS_FGV_PCMA_2012_FINAL,
   QUESTOES_REAIS_FGV_PCMA_2012_ESCRIVAO_Q1_Q10,
+  QUESTOES_REAIS_FGV_PCMA_2012_ESCRIVAO_Q11_Q20,
   QUESTOES_REAIS_PCMA_2018,
   QUESTOES_REAIS_PCMA_DELEGADO_2018_Q1_Q20,
   QUESTOES_REAIS_PCMA_DELEGADO_2018_Q21_Q30,
@@ -5693,6 +5694,16 @@ const CADERNOS_COMPLETOS_RAW: CadernoCompletoRaw[] = [
     ],
     blocos: [{ id: 'bloco-real-pcma2012esc-q1-q10', nome: 'Questões 1–10 — Português', descricao: 'Interpretação, gramática, charge, gráfico e reescrita.', notaMinimaBloco: 5, questoesIds: Array.from({ length: 10 }, (_, i) => `real-fgvpcma2012esc-q${i + 1}`) }],
     questoes: QUESTOES_REAIS_FGV_PCMA_2012_ESCRIVAO_Q1_Q10.map((q) => ({ ...q, textoBaseId: q.numeroOriginal && q.numeroOriginal <= 6 ? 'txt-real-pcma2012esc-q1-q6' : q.numeroOriginal && q.numeroOriginal >= 9 ? 'txt-real-pcma2012esc-q9-q13' : undefined, blocoId: 'bloco-real-pcma2012esc-q1-q10' })),
+  },
+
+  {
+    id: 'caderno-real-fgv-pcma2012esc-q11-q20', concursoId: 'pcma-investigador',
+    titulo: 'Simulado Real FGV PCMA Escrivão 2012 — questões oficiais 11 a 20',
+    subtitulo: 'Recorte oficial verificado da prova FGV PCMA Escrivão 2012 Tipo 1 Branca: final de Português e Legislação Específica.',
+    banca: 'FGV', anoReferencia: 2012, formato: 'MULTIPLA_ESCOLHA', duracaoMinutos: 30, fatorPenalidade: 0, notaCortePercentual: 50,
+    textosBase: [{ id: 'txt-real-pcma2012esc-q9-q13-b', titulo: 'Sofrimento psíquico em policiais civis: uma questão de gênero', referencia: 'Caderno oficial FGV PCMA Escrivão 2012 — texto das questões 9 a 13', categoria: 'PORTUGUES', paragrafos: ["Sofrimento psíquico em policiais civis: uma questão de gênero Apesar de concebida pelo senso comum como uma instituição predominantemente masculina, a Polícia Civil do Estado do Rio de Janeiro admite também mulheres entre seus servidores. Em suas atividades diárias, elas relatam enfrentar dificuldades, frustrações e cobranças. Um estudo realizado pelo Centro Latino-americano de Estudos de Violência e Saúde (Claves), vinculado à Escola Nacional de Saúde Pública Sergio Arouca (Ensp), uma unidade da Fiocruz, questionou 2.746 policiais, dos quais cerca de 19% eram mulheres, e descobriu que elas apresentam mais sofrimento psíquico que seus colegas de trabalho. \"Sofrimento psíquico é um conjunto de condições psicológicas que, apesar de não caracterizar uma doença, gera determinados sinais e sintomas que indicam sofrimento\" explica a psicóloga Edinilsa Ramos de Souza, coordenadora do projeto. O problema pode ser causado por diversos fatores, inclusive as condições de trabalho, como falta de instalações adequadas, estresse e falta de preparo para a função. \"No dia-a-dia, o policial precisa continuar com o seu trabalho e não pode demonstrar fragilidade\", acrescenta. \"Isso aumenta o sofrimento e, muitas vezes, faz com que o profissional somatize as questões psicológicas em problemas de saúde, como pressão alta, insônia e dores de cabeça\". (Catarina Chagas)"] }],
+    blocos: [{ id: 'bloco-real-pcma2012esc-q11-q20', nome: 'Questões 11–20 — Português e Legislação', descricao: 'Aspas, manchete, campanha visual, estatuto e Constituição estadual.', notaMinimaBloco: 5, questoesIds: Array.from({ length: 10 }, (_, i) => `real-fgvpcma2012esc-q${i + 11}`) }],
+    questoes: QUESTOES_REAIS_FGV_PCMA_2012_ESCRIVAO_Q11_Q20.map((q) => ({ ...q, textoBaseId: q.numeroOriginal && q.numeroOriginal <= 13 ? 'txt-real-pcma2012esc-q9-q13-b' : undefined, blocoId: 'bloco-real-pcma2012esc-q11-q20' })),
   },
 
 ];
