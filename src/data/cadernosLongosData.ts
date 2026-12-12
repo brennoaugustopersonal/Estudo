@@ -204,6 +204,7 @@ import {
   QUESTOES_REAIS_FGV_PCRJ_2021_PERITO_LEGISTA_Q31_Q40,
   QUESTOES_REAIS_FGV_PCRJ_2021_PERITO_LEGISTA_Q41_Q50,
   QUESTOES_REAIS_FGV_PCRJ_2021_PERITO_LEGISTA_Q51_Q60,
+  QUESTOES_REAIS_FGV_PCRJ_2021_PERITO_LEGISTA_Q61_Q70,
 } from './questoesReaisOficiais';
 
 type QuestaoCadernoRaw = Omit<
@@ -5635,6 +5636,16 @@ const CADERNOS_COMPLETOS_RAW: CadernoCompletoRaw[] = [
     textosBase: [{ id: 'txt-real-fgvpcrj2021perleg-q51-q60', titulo: 'Recorte oficial q51–60', referencia: 'Caderno oficial FGV PCRJ Perito Legista 2021 — Medicina Legal III', categoria: 'LEGISLACAO_ESPECIAL', paragrafos: ['As questões 51 a 60 tratam de adipocera, fenômenos cadavéricos, livores, estrangulamento, sexologia forense, alcoolismo, enforcamento, urgência pericial, eletrocussão e medida de segurança.'] }],
     blocos: [{ id: 'bloco-real-fgvpcrj2021perleg-q51-q60', nome: 'Questões 51–60 — Medicina Legal III', descricao: 'Tanatologia, sexologia forense, toxicologia e psiquiatria forense.', notaMinimaBloco: 5, questoesIds: Array.from({ length: 10 }, (_, i) => `real-fgvpcrj2021perleg-q${i + 51}`) }],
     questoes: QUESTOES_REAIS_FGV_PCRJ_2021_PERITO_LEGISTA_Q51_Q60.map((q) => ({ ...q, textoBaseId: 'txt-real-fgvpcrj2021perleg-q51-q60', blocoId: 'bloco-real-fgvpcrj2021perleg-q51-q60' })),
+  },
+
+  {
+    id: 'caderno-real-fgv-pcrj2021perleg-q61-q70', concursoId: 'pcma-investigador',
+    titulo: 'Simulado Real FGV PCRJ Perito Legista 2021 — questões válidas 61 a 70',
+    subtitulo: 'Recorte oficial verificado da prova FGV PCRJ Perito Legista 2021 Tipo 1 Branca; questão 67 excluída por anulação oficial.',
+    banca: 'FGV', anoReferencia: 2021, formato: 'MULTIPLA_ESCOLHA', duracaoMinutos: 28, fatorPenalidade: 0, notaCortePercentual: 50,
+    textosBase: [{ id: 'txt-real-fgvpcrj2021perleg-q61-q70', titulo: 'Recorte oficial q61–70', referencia: 'Caderno oficial FGV PCRJ Perito Legista 2021 — Medicina Legal IV; q67 anulada', categoria: 'LEGISLACAO_ESPECIAL', paragrafos: ['As questões válidas 61 a 70 tratam de exaustão térmica, cianose, infanticídio, fulminação, golpe e contragolpe, sexologia forense e aceleração de parto. A questão 67 foi oficialmente anulada e não entra no recorte.'] }],
+    blocos: [{ id: 'bloco-real-fgvpcrj2021perleg-q61-q70', nome: 'Questões válidas 61–70 — Medicina Legal IV', descricao: 'Hipertermia, infanticídio, trauma craniano e sexologia forense.', notaMinimaBloco: 5, questoesIds: ['real-fgvpcrj2021perleg-q61','real-fgvpcrj2021perleg-q62','real-fgvpcrj2021perleg-q63','real-fgvpcrj2021perleg-q64','real-fgvpcrj2021perleg-q65','real-fgvpcrj2021perleg-q66','real-fgvpcrj2021perleg-q68','real-fgvpcrj2021perleg-q69','real-fgvpcrj2021perleg-q70'] }],
+    questoes: QUESTOES_REAIS_FGV_PCRJ_2021_PERITO_LEGISTA_Q61_Q70.map((q) => ({ ...q, textoBaseId: 'txt-real-fgvpcrj2021perleg-q61-q70', blocoId: 'bloco-real-fgvpcrj2021perleg-q61-q70' })),
   },
 
 ];
