@@ -42,6 +42,7 @@ import {
   QUESTOES_REAIS_FGV_PCMA_2012_FARMACIA_Q11_Q20,
   QUESTOES_REAIS_FGV_PCMA_2012_FARMACIA_Q1_Q10,
   QUESTOES_REAIS_FGV_PCMA_2012_FARMACIA_Q31_Q40,
+  QUESTOES_REAIS_FGV_PCMA_2012_FARMACIA_Q41_Q50,
   QUESTOES_REAIS_FGV_PCMA_2012_MEDICO_Q41_Q50,
   QUESTOES_REAIS_FGV_PCMA_2012_MEDICO_Q51_Q60,
   QUESTOES_REAIS_FGV_PCMA_2012_ODONTO_Q1_Q10,
@@ -248,7 +249,7 @@ import {
 import { CADERNOS_COMPLETOS_DATA } from '../data/cadernosLongosData';
 
 test('questões reais oficiais possuem procedência, gabarito e comentário por alternativa', () => {
-  assert.equal(QUESTOES_REAIS_OFICIAIS.length, 2368);
+  assert.equal(QUESTOES_REAIS_OFICIAIS.length, 2378);
   assert.ok(QUESTOES_REAIS_OFICIAIS.every((q) => q.tipo === 'REAL'));
   assert.ok(QUESTOES_REAIS_OFICIAIS.every((q) => q.fonteOficialUrl.startsWith('https://')));
   assert.ok(QUESTOES_REAIS_OFICIAIS.every((q) => q.explicacao.length > 40));
@@ -257,7 +258,7 @@ test('questões reais oficiais possuem procedência, gabarito e comentário por 
   assert.ok(QUESTOES_REAIS_OFICIAIS.every((q) => idsBanco.has(q.id)), 'todas as questões reais devem entrar no banco geral');
   assert.equal(
     QUESTOES_DATA.filter((q) => q.tipo === 'REAL').length,
-    2368,
+    2378,
     'somente questões com caderno e gabarito oficial verificados podem permanecer como REAL'
   );
 
@@ -1222,3 +1223,6 @@ assert.deepEqual([...QUESTOES_REAIS_FGV_PCMA_2012_FARMACIA_Q1_Q10, ...QUESTOES_R
 
 assert.deepEqual(QUESTOES_REAIS_FGV_PCMA_2012_FARMACIA_Q31_Q40.map((q) => q.numeroOriginal), Array.from({length:10},(_,i)=>i+31));
 assert.deepEqual(QUESTOES_REAIS_FGV_PCMA_2012_FARMACIA_Q31_Q40.map((q) => q.gabaritoOficial), ['E','C','C','B','A','A','E','D','D','C']);
+
+assert.deepEqual(QUESTOES_REAIS_FGV_PCMA_2012_FARMACIA_Q41_Q50.map((q) => q.numeroOriginal), Array.from({length:10},(_,i)=>i+41));
+assert.deepEqual(QUESTOES_REAIS_FGV_PCMA_2012_FARMACIA_Q41_Q50.map((q) => q.gabaritoOficial), ['D','C','D','A','E','A','C','C','D','A']);
