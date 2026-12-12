@@ -231,6 +231,7 @@ import {
   QUESTOES_REAIS_PMMA_2012_BOMBEIRO_Q1_Q10,
   QUESTOES_REAIS_PMMA_2012_BOMBEIRO_Q11_Q20,
   QUESTOES_REAIS_PMMA_2012_BOMBEIRO_Q21_Q30,
+  QUESTOES_REAIS_PMMA_2012_BOMBEIRO_Q31_Q40,
   QUESTOES_REAIS_PMMA_2012_COMBATENTE_Q31_Q40,
   QUESTOES_REAIS_PMMA_2012_COMBATENTE_Q41_Q50,
   QUESTOES_REAIS_PMMA_2012_COMBATENTE_Q51_Q60,
@@ -2925,7 +2926,7 @@ const CADERNOS_COMPLETOS_RAW: CadernoCompletoRaw[] = [
     fatorPenalidade: 0,
     notaCortePercentual: 50,
     textosBase: [{ id: 'txt-real-pmma2012-combatente-q41-q50', titulo: 'Geografia — questões oficiais 41 a 50', referencia: 'Caderno oficial FGV SEGEP/MA Soldado Combatente 2012 · questões 41 a 50', categoria: 'CASO_POLICIAL', paragrafos: ['Questões incluídas: 41 a 50, completas.', 'A questão 41 incorpora os três mapas oficiais de fluxos migratórios; a questão 49 incorpora a pirâmide etária oficial do IBGE/Censo 2010.', 'Gabarito definitivo oficial FGV verificado para Tipo 1 Branca.'] }],
-    blocos: [{ id: 'bloco-real-pmma2012-combatente-geografia', nome: 'Questões 41–50 — Geografia', descricao: 'Migrações, agronegócio, metrópoles, Lençóis, bacias, soja, população e babaçu.', notaMinimaBloco: 5, questoesIds: QUESTOES_REAIS_PMMA_2012_COMBATENTE_Q41_Q50.map((q) => q.id) }],
+    blocos: [{ id: 'bloco-real-pmma2012-combatente-geografia', nome: 'Questões 31–40 — Geografia', descricao: 'Migrações, agronegócio, metrópoles, Lençóis, bacias, soja, população e babaçu.', notaMinimaBloco: 5, questoesIds: QUESTOES_REAIS_PMMA_2012_COMBATENTE_Q41_Q50.map((q) => q.id) }],
     questoes: QUESTOES_REAIS_PMMA_2012_COMBATENTE_Q41_Q50.map((q) => ({ ...q, textoBaseId: 'txt-real-pmma2012-combatente-q41-q50', blocoId: 'bloco-real-pmma2012-combatente-geografia' })),
   },
   {
@@ -6294,6 +6295,21 @@ const CADERNOS_COMPLETOS_RAW: CadernoCompletoRaw[] = [
     textosBase: [{ id: 'txt-real-pmma2012-bombeiro-q21-q30', titulo: 'Raciocínio Lógico — questões oficiais 21 a 30', referencia: 'Caderno oficial FGV SEGEP/MA Soldado Bombeiro Militar 2012 · questões 21 a 30', categoria: 'CASO_POLICIAL', paragrafos: ['Questões incluídas: 21 a 30, completas.', 'As tabelas e expressões matemáticas foram transcritas em formato textual fiel ao caderno oficial.', 'Gabarito definitivo oficial FGV verificado para Tipo 1 Branca.'] }],
     blocos: [{ id: 'bloco-real-pmma2012-bombeiro-logica', nome: 'Questões 21–30 — Raciocínio Lógico', descricao: 'Proporcionalidade, probabilidade, contagem, retas e ordenação lógica.', notaMinimaBloco: 3.5, questoesIds: QUESTOES_REAIS_PMMA_2012_BOMBEIRO_Q21_Q30.map((q) => q.id) }],
     questoes: QUESTOES_REAIS_PMMA_2012_BOMBEIRO_Q21_Q30.map((q) => ({ ...q, textoBaseId: 'txt-real-pmma2012-bombeiro-q21-q30', blocoId: 'bloco-real-pmma2012-bombeiro-logica' })),
+  },
+  {
+    id: 'caderno-real-pmma2012-bombeiro-q31-q40',
+    concursoId: 'pmma-soldado',
+    titulo: 'Simulado Real PMMA Soldado Bombeiro Militar 2012 — questões oficiais 31 a 40',
+    subtitulo: 'Recorte oficial verificado FGV da prova SEGEP/MA Soldado Bombeiro Militar 2012 Tipo 1 Branca: dez questões completas de Geografia do Brasil e do Maranhão, incluindo mapas e pirâmide oficiais.',
+    banca: 'FGV',
+    anoReferencia: 2012,
+    formato: 'MULTIPLA_ESCOLHA',
+    duracaoMinutos: 25,
+    fatorPenalidade: 0,
+    notaCortePercentual: 50,
+    textosBase: [{ id: 'txt-real-pmma2012-bombeiro-q31-q40', titulo: 'Geografia — questões oficiais 31 a 40', referencia: 'Caderno oficial FGV SEGEP/MA Soldado Bombeiro Militar 2012 · questões 31 a 40', categoria: 'CASO_POLICIAL', paragrafos: ['Questões incluídas: 31 a 40, completas.', 'A questão 32 incorpora os três mapas oficiais de fluxos migratórios; a questão 39 incorpora a pirâmide etária oficial do IBGE/Censo 2010.', 'Gabarito definitivo oficial FGV verificado para Tipo 1 Branca.'] }],
+    blocos: [{ id: 'bloco-real-pmma2012-bombeiro-geografia', nome: 'Questões 31–40 — Geografia', descricao: 'Migrações, agronegócio, metrópoles, Lençóis, bacias, soja, população e babaçu.', notaMinimaBloco: 5, questoesIds: QUESTOES_REAIS_PMMA_2012_BOMBEIRO_Q31_Q40.map((q) => q.id) }],
+    questoes: QUESTOES_REAIS_PMMA_2012_BOMBEIRO_Q31_Q40.map((q) => ({ ...q, textoBaseId: 'txt-real-pmma2012-bombeiro-q31-q40', blocoId: 'bloco-real-pmma2012-bombeiro-geografia' })),
   },
 ];
 
