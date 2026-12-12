@@ -203,11 +203,12 @@ import {
   QUESTOES_REAIS_FGV_PCRJ_2021_PERITO_LEGISTA_Q21_Q30,
   QUESTOES_REAIS_FGV_PCRJ_2021_PERITO_LEGISTA_Q31_Q40,
   QUESTOES_REAIS_FGV_PCRJ_2021_PERITO_LEGISTA_Q41_Q50,
+  QUESTOES_REAIS_FGV_PCRJ_2021_PERITO_LEGISTA_Q51_Q60,
 } from '../data/questoesReaisOficiais';
 import { CADERNOS_COMPLETOS_DATA } from '../data/cadernosLongosData';
 
 test('questões reais oficiais possuem procedência, gabarito e comentário por alternativa', () => {
-  assert.equal(QUESTOES_REAIS_OFICIAIS.length, 1957);
+  assert.equal(QUESTOES_REAIS_OFICIAIS.length, 1967);
   assert.ok(QUESTOES_REAIS_OFICIAIS.every((q) => q.tipo === 'REAL'));
   assert.ok(QUESTOES_REAIS_OFICIAIS.every((q) => q.fonteOficialUrl.startsWith('https://')));
   assert.ok(QUESTOES_REAIS_OFICIAIS.every((q) => q.explicacao.length > 40));
@@ -216,7 +217,7 @@ test('questões reais oficiais possuem procedência, gabarito e comentário por 
   assert.ok(QUESTOES_REAIS_OFICIAIS.every((q) => idsBanco.has(q.id)), 'todas as questões reais devem entrar no banco geral');
   assert.equal(
     QUESTOES_DATA.filter((q) => q.tipo === 'REAL').length,
-    1957,
+    1967,
     'somente questões com caderno e gabarito oficial verificados podem permanecer como REAL'
   );
 
@@ -1076,3 +1077,6 @@ assert.deepEqual(QUESTOES_REAIS_FGV_PCRJ_2021_PERITO_LEGISTA_Q31_Q40.map((q) => 
 
 assert.deepEqual(QUESTOES_REAIS_FGV_PCRJ_2021_PERITO_LEGISTA_Q41_Q50.map((q) => q.numeroOriginal), [41,43,44,45,46,47,48,49,50]);
 assert.deepEqual(QUESTOES_REAIS_FGV_PCRJ_2021_PERITO_LEGISTA_Q41_Q50.map((q) => q.gabaritoOficial), ['D','B','B','D','C','C','A','D','C']);
+
+assert.deepEqual(QUESTOES_REAIS_FGV_PCRJ_2021_PERITO_LEGISTA_Q51_Q60.map((q) => q.numeroOriginal), Array.from({ length: 10 }, (_, i) => 51 + i));
+assert.deepEqual(QUESTOES_REAIS_FGV_PCRJ_2021_PERITO_LEGISTA_Q51_Q60.map((q) => q.gabaritoOficial), ['E','C','B','C','D','B','C','B','E','B']);
