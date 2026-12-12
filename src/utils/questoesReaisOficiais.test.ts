@@ -213,6 +213,7 @@ import {
   QUESTOES_REAIS_PMMA_2012_MUSICO_Q21_Q30,
   QUESTOES_REAIS_PMMA_2012_MUSICO_Q31_Q40,
   QUESTOES_REAIS_PMMA_2012_MUSICO_Q41_Q50,
+  QUESTOES_REAIS_PMMA_2012_MUSICO_Q51_Q60,
   QUESTOES_REAIS_PMMA_2012_BOMBEIRO_Q51_Q60,
   QUESTOES_REAIS_PMMA_2012_COMBATENTE_Q31_Q40,
   QUESTOES_REAIS_PMMA_2012_COMBATENTE_Q41_Q50,
@@ -261,7 +262,7 @@ import {
 import { CADERNOS_COMPLETOS_DATA } from '../data/cadernosLongosData';
 
 test('questões reais oficiais possuem procedência, gabarito e comentário por alternativa', () => {
-  assert.equal(QUESTOES_REAIS_OFICIAIS.length, 2498);
+  assert.equal(QUESTOES_REAIS_OFICIAIS.length, 2506);
   assert.ok(QUESTOES_REAIS_OFICIAIS.every((q) => q.tipo === 'REAL'));
   assert.ok(QUESTOES_REAIS_OFICIAIS.every((q) => q.fonteOficialUrl.startsWith('https://')));
   assert.ok(QUESTOES_REAIS_OFICIAIS.every((q) => q.explicacao.length > 40));
@@ -270,7 +271,7 @@ test('questões reais oficiais possuem procedência, gabarito e comentário por 
   assert.ok(QUESTOES_REAIS_OFICIAIS.every((q) => idsBanco.has(q.id)), 'todas as questões reais devem entrar no banco geral');
   assert.equal(
     QUESTOES_DATA.filter((q) => q.tipo === 'REAL').length,
-    2498,
+    2506,
     'somente questões com caderno e gabarito oficial verificados podem permanecer como REAL'
   );
 
@@ -1256,3 +1257,6 @@ assert.deepEqual(QUESTOES_REAIS_PMMA_2012_BOMBEIRO_Q51_Q60.map((q) => q.gabarito
 
 assert.deepEqual([...QUESTOES_REAIS_PMMA_2012_MUSICO_Q1_Q10,...QUESTOES_REAIS_PMMA_2012_MUSICO_Q11_Q20,...QUESTOES_REAIS_PMMA_2012_MUSICO_Q21_Q30,...QUESTOES_REAIS_PMMA_2012_MUSICO_Q31_Q40,...QUESTOES_REAIS_PMMA_2012_MUSICO_Q41_Q50].map((q) => q.numeroOriginal), Array.from({length:50},(_,i)=>i+1));
 assert.deepEqual([...QUESTOES_REAIS_PMMA_2012_MUSICO_Q1_Q10,...QUESTOES_REAIS_PMMA_2012_MUSICO_Q11_Q20,...QUESTOES_REAIS_PMMA_2012_MUSICO_Q21_Q30,...QUESTOES_REAIS_PMMA_2012_MUSICO_Q31_Q40,...QUESTOES_REAIS_PMMA_2012_MUSICO_Q41_Q50].map((q) => q.gabaritoOficial), ['E','B','A','E','C','A','A','C','D','E','D','A','B','C','C','A','E','D','B','E','D','C','B','D','B','C','E','A','D','A','E','E','C','B','B','A','E','D','C','D','E','C','C','D','A','D','A','B','B','B']);
+
+assert.deepEqual(QUESTOES_REAIS_PMMA_2012_MUSICO_Q51_Q60.map((q) => q.numeroOriginal), [51,52,54,55,57,58,59,60]);
+assert.deepEqual(QUESTOES_REAIS_PMMA_2012_MUSICO_Q51_Q60.map((q) => q.gabaritoOficial), ['B','D','D','A','D','D','A','C']);

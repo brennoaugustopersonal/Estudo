@@ -238,6 +238,7 @@ import {
   QUESTOES_REAIS_PMMA_2012_MUSICO_Q21_Q30,
   QUESTOES_REAIS_PMMA_2012_MUSICO_Q31_Q40,
   QUESTOES_REAIS_PMMA_2012_MUSICO_Q41_Q50,
+  QUESTOES_REAIS_PMMA_2012_MUSICO_Q51_Q60,
   QUESTOES_REAIS_PMMA_2012_BOMBEIRO_Q51_Q60,
   QUESTOES_REAIS_PMMA_2012_COMBATENTE_Q31_Q40,
   QUESTOES_REAIS_PMMA_2012_COMBATENTE_Q41_Q50,
@@ -6415,6 +6416,17 @@ const CADERNOS_COMPLETOS_RAW: CadernoCompletoRaw[] = [
     blocos: [{ id: 'bloco-real-pmma2012-musico-historia', nome: 'Questões 41–50 — História', descricao: 'Conflitos agrários, independência, Diretas Já, Balaiada, cabresto, Vargas, imigração, Beckman, voto e Plano de Metas.', notaMinimaBloco: 5, questoesIds: QUESTOES_REAIS_PMMA_2012_MUSICO_Q41_Q50.map((q) => q.id) }],
     questoes: QUESTOES_REAIS_PMMA_2012_MUSICO_Q41_Q50.map((q) => ({ ...q, textoBaseId: 'txt-real-pmma2012-musico-q41-q50', blocoId: 'bloco-real-pmma2012-musico-historia' })),
   },
+  {
+    id: 'caderno-real-pmma2012-musico-q51-q60',
+    concursoId: 'pmma-soldado',
+    titulo: 'Simulado Real PMMA/Bombeiro Soldado Músico 2012 — questões válidas 51 a 60',
+    subtitulo: 'Recorte oficial verificado FGV da prova Soldado Músico 2012 Tipo 1 Branca: Teoria Musical, excluindo as questões 53 e 56 oficialmente anuladas.',
+    banca: 'FGV', anoReferencia: 2012, formato: 'MULTIPLA_ESCOLHA', duracaoMinutos: 20, fatorPenalidade: 0, notaCortePercentual: 50,
+    textosBase: [{ id: 'txt-real-pmma2012-musico-q51-q60', titulo: 'Teoria Musical — questões válidas 51 a 60', referencia: 'Caderno oficial FGV SEGEP/MA Soldado Músico 2012 · questões 51 a 60', categoria: 'CASO_POLICIAL', paragrafos: ['Questões válidas incluídas: 51, 52, 54, 55, 57, 58, 59 e 60.', 'As questões 53 e 56 foram oficialmente anuladas pela FGV e não entram como itens válidos.', 'As questões 55, 57, 58, 59 e 60 incorporam recortes visuais oficiais de partitura extraídos do caderno.', 'Gabarito definitivo oficial FGV verificado para Tipo 1 Branca.'] }],
+    blocos: [{ id: 'bloco-real-pmma2012-musico-teoria', nome: 'Questões válidas 51–60 — Teoria Musical', descricao: 'Tropicalismo, forma musical, compassos, acordes, tonalidade, escala e transposição.', notaMinimaBloco: 4, questoesIds: QUESTOES_REAIS_PMMA_2012_MUSICO_Q51_Q60.map((q) => q.id) }],
+    questoes: QUESTOES_REAIS_PMMA_2012_MUSICO_Q51_Q60.map((q) => ({ ...q, textoBaseId: 'txt-real-pmma2012-musico-q51-q60', blocoId: 'bloco-real-pmma2012-musico-teoria' })),
+  },
+
 ];
 
 export const CADERNOS_COMPLETOS_DATA: CadernoCompletoOficial[] = CADERNOS_COMPLETOS_RAW.map(
