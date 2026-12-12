@@ -201,6 +201,7 @@ import {
   QUESTOES_REAIS_FGV_PCRJ_2021_PERITO_LEGISTA_Q1_Q10,
   QUESTOES_REAIS_FGV_PCRJ_2021_PERITO_LEGISTA_Q11_Q20,
   QUESTOES_REAIS_FGV_PCRJ_2021_PERITO_LEGISTA_Q21_Q30,
+  QUESTOES_REAIS_FGV_PCRJ_2021_PERITO_LEGISTA_Q31_Q40,
 } from './questoesReaisOficiais';
 
 type QuestaoCadernoRaw = Omit<
@@ -5602,6 +5603,16 @@ const CADERNOS_COMPLETOS_RAW: CadernoCompletoRaw[] = [
     textosBase: [{ id: 'txt-real-fgvpcrj2021perleg-q21-q30', titulo: 'Recorte oficial q21–30', referencia: 'Caderno oficial FGV PCRJ Perito Legista 2021 — Língua Portuguesa', categoria: 'PORTUGUES', paragrafos: ['As questões 21 a 30 tratam de frase nominal, referência individual, gradação adverbial, relações de sentido, pronomes relativos, coordenação, ironia e tipologia textual.'] }],
     blocos: [{ id: 'bloco-real-fgvpcrj2021perleg-q21-q30', nome: 'Questões 21–30 — Língua Portuguesa', descricao: 'Estrutura nominal, semântica, coesão e tipologia.', notaMinimaBloco: 5, questoesIds: Array.from({ length: 10 }, (_, i) => `real-fgvpcrj2021perleg-q${i + 21}`) }],
     questoes: QUESTOES_REAIS_FGV_PCRJ_2021_PERITO_LEGISTA_Q21_Q30.map((q) => ({ ...q, textoBaseId: 'txt-real-fgvpcrj2021perleg-q21-q30', blocoId: 'bloco-real-fgvpcrj2021perleg-q21-q30' })),
+  },
+
+  {
+    id: 'caderno-real-fgv-pcrj2021perleg-q31-q40', concursoId: 'pcma-investigador',
+    titulo: 'Simulado Real FGV PCRJ Perito Legista 2021 — questões oficiais 31 a 40',
+    subtitulo: 'Recorte oficial verificado da prova FGV PCRJ Perito Legista 2021 Tipo 1 Branca: fundamentos de Medicina Legal e balística forense.',
+    banca: 'FGV', anoReferencia: 2021, formato: 'MULTIPLA_ESCOLHA', duracaoMinutos: 30, fatorPenalidade: 0, notaCortePercentual: 50,
+    textosBase: [{ id: 'txt-real-fgvpcrj2021perleg-q31-q40', titulo: 'Recorte oficial q31–40', referencia: 'Caderno oficial FGV PCRJ Perito Legista 2021 — Medicina Legal I', categoria: 'LEGISLACAO_ESPECIAL', paragrafos: ['As questões 31 a 40 tratam de normas éticas e jurídicas, corpo de delito, causa jurídica da morte, entomologia forense, autolesões, evolução de lesões, hemorragias cranianas, afogamento e balística.'] }],
+    blocos: [{ id: 'bloco-real-fgvpcrj2021perleg-q31-q40', nome: 'Questões 31–40 — Medicina Legal I', descricao: 'Ética pericial, corpo de delito, tanatologia, lesões e balística forense.', notaMinimaBloco: 5, questoesIds: Array.from({ length: 10 }, (_, i) => `real-fgvpcrj2021perleg-q${i + 31}`) }],
+    questoes: QUESTOES_REAIS_FGV_PCRJ_2021_PERITO_LEGISTA_Q31_Q40.map((q) => ({ ...q, textoBaseId: 'txt-real-fgvpcrj2021perleg-q31-q40', blocoId: 'bloco-real-fgvpcrj2021perleg-q31-q40' })),
   },
 
 ];
