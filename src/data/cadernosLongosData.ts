@@ -16,6 +16,7 @@ import {
   QUESTOES_REAIS_FGV_PCMA_2012_PERITO_Q11_Q20,
   QUESTOES_REAIS_FGV_PCMA_2012_PERITO_Q21_Q30,
   QUESTOES_REAIS_FGV_PCMA_2012_PERITO_Q31_Q40,
+  QUESTOES_REAIS_FGV_PCMA_2012_PERITO_Q41_Q50,
   QUESTOES_REAIS_FGV_PCMA_2012_Q11_Q20,
   QUESTOES_REAIS_FGV_PCRJ_2021_Q1_Q10,
   QUESTOES_REAIS_FGV_PCRJ_2021_Q11_Q20,
@@ -5912,6 +5913,16 @@ const CADERNOS_COMPLETOS_RAW: CadernoCompletoRaw[] = [
     ],
     blocos: [{ id: 'bloco-real-fgv2012perito-info-q31-q40', nome: 'Questões válidas 31–40 — Informática', descricao: 'Windows, Word, mídias, arquivos, revisão de idioma e conversão de texto em tabela.', notaMinimaBloco: 5, questoesIds: QUESTOES_REAIS_FGV_PCMA_2012_PERITO_Q31_Q40.map((q) => q.id) }],
     questoes: QUESTOES_REAIS_FGV_PCMA_2012_PERITO_Q31_Q40.map((q) => ({ ...q, textoBaseId: 'txt-real-fgv2012perito-info-q31-q40', blocoId: 'bloco-real-fgv2012perito-info-q31-q40' })),
+  },
+
+  {
+    id: 'caderno-real-fgv-pcma2012perito-q41-q50', concursoId: 'pcma-investigador',
+    titulo: 'Simulado Real FGV PCMA Perito Criminal 2012 — questões oficiais válidas 41 a 50',
+    subtitulo: 'Recorte oficial verificado da prova FGV PCMA Perito Criminal 2012 Tipo 1 Branca: Física q41–48 e início de Química, excluída a q44 anulada oficialmente.',
+    banca: 'FGV', anoReferencia: 2012, formato: 'MULTIPLA_ESCOLHA', duracaoMinutos: 28, fatorPenalidade: 0, notaCortePercentual: 50,
+    textosBase: [{ id: 'txt-real-pcma2012perito-q41-q50', titulo: 'Recorte oficial q41–50', referencia: 'Caderno oficial FGV PCMA Perito Criminal 2012 — Física/Química', categoria: 'LEGISLACAO_ESPECIAL', paragrafos: ['Questões válidas incluídas: 41, 42, 43, 45, 46, 47, 48, 49 e 50.', 'A questão 44 foi oficialmente anulada e não integra o recorte.', 'As figuras oficiais das questões 43, 45, 46 e 50 foram extraídas do caderno e incluídas nos itens.'] }],
+    blocos: [{ id: 'bloco-real-pcma2012perito-q41-q50', nome: 'Questões válidas 41–50 — Física e Química', descricao: 'Eletrostática, dinâmica, energia, termodinâmica, espelhos, estados físicos e derivatização orgânica.', notaMinimaBloco: 4.5, questoesIds: [41,42,43,45,46,47,48,49,50].map((n) => `real-fgvpcma2012perito-q${n}`) }],
+    questoes: QUESTOES_REAIS_FGV_PCMA_2012_PERITO_Q41_Q50.map((q) => ({ ...q, textoBaseId: 'txt-real-pcma2012perito-q41-q50', blocoId: 'bloco-real-pcma2012perito-q41-q50' })),
   },
 
 ];
