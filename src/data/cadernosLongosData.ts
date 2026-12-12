@@ -27,6 +27,7 @@ import {
   QUESTOES_REAIS_FGV_PCMA_2012_FARMACIA_Q21_Q30,
   QUESTOES_REAIS_FGV_PCMA_2012_FARMACIA_Q31_Q40,
   QUESTOES_REAIS_FGV_PCMA_2012_FARMACIA_Q41_Q50,
+  QUESTOES_REAIS_FGV_PCMA_2012_FARMACIA_Q51_Q60,
   QUESTOES_REAIS_FGV_PCMA_2012_MEDICO_Q31_Q40,
   QUESTOES_REAIS_FGV_PCMA_2012_MEDICO_Q41_Q50,
   QUESTOES_REAIS_FGV_PCMA_2012_MEDICO_Q51_Q60,
@@ -6225,6 +6226,18 @@ const CADERNOS_COMPLETOS_RAW: CadernoCompletoRaw[] = [
     ],
     blocos: [{ id: 'bloco-real-fgv2012farmacia-q41-q50', nome: 'Questões 41–50 — Farmacologia Legal', descricao: 'Topiramato, cocaína, espectrofotometria, cromatografia, toxidromos, antídotos, alcaloides, AMPc e toxicidade.', notaMinimaBloco: 5, questoesIds: QUESTOES_REAIS_FGV_PCMA_2012_FARMACIA_Q41_Q50.map((q) => q.id) }],
     questoes: QUESTOES_REAIS_FGV_PCMA_2012_FARMACIA_Q41_Q50.map((q) => ({ ...q, textoBaseId: 'txt-real-fgv2012farmacia-q41-q50', blocoId: 'bloco-real-fgv2012farmacia-q41-q50' })),
+  },
+  {
+    id: 'caderno-real-fgv-pcma2012farmacia-q51-q60',
+    concursoId: 'pcma-investigador',
+    titulo: 'Simulado Real FGV PCMA Farmacêutico Legista 2012 — questões oficiais 51 a 60',
+    subtitulo: 'Recorte oficial verificado da prova FGV de Farmacêutico Legista PCMA 2012: fechamento da prova objetiva em Farmacologia Legal.',
+    banca: 'FGV', anoReferencia: 2012, formato: 'MULTIPLA_ESCOLHA', duracaoMinutos: 25, fatorPenalidade: 0, notaCortePercentual: 50,
+    textosBase: [
+      { id: 'txt-real-fgv2012farmacia-q51-q60', titulo: 'Farmacologia Legal — questões 51 a 60', referencia: 'Caderno oficial FGV PCMA Farmacêutico Legista 2012 · questões 51 a 60', categoria: 'LEGISLACAO_ESPECIAL', paragrafos: ['Questões incluídas: 51 a 60, completas.', 'Gabarito definitivo oficial FGV verificado para Tipo 1 Branca.'] }
+    ],
+    blocos: [{ id: 'bloco-real-fgv2012farmacia-q51-q60', nome: 'Questões 51–60 — Farmacologia Legal', descricao: 'Estatística, cinética química, padrões, métodos físicos, fármacos, toxicologia, RMN, flavonoides e produtos naturais.', notaMinimaBloco: 5, questoesIds: QUESTOES_REAIS_FGV_PCMA_2012_FARMACIA_Q51_Q60.map((q) => q.id) }],
+    questoes: QUESTOES_REAIS_FGV_PCMA_2012_FARMACIA_Q51_Q60.map((q) => ({ ...q, textoBaseId: 'txt-real-fgv2012farmacia-q51-q60', blocoId: 'bloco-real-fgv2012farmacia-q51-q60' })),
   },
 
 ];
