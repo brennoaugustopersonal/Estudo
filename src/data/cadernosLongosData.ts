@@ -206,6 +206,7 @@ import {
   QUESTOES_REAIS_FGV_PCRJ_2021_PERITO_LEGISTA_Q51_Q60,
   QUESTOES_REAIS_FGV_PCRJ_2021_PERITO_LEGISTA_Q61_Q70,
   QUESTOES_REAIS_FGV_PCRJ_2021_PERITO_LEGISTA_Q71_Q80,
+  QUESTOES_REAIS_FGV_PCRJ_2021_PERITO_LEGISTA_Q81_Q90,
 } from './questoesReaisOficiais';
 
 type QuestaoCadernoRaw = Omit<
@@ -5657,6 +5658,16 @@ const CADERNOS_COMPLETOS_RAW: CadernoCompletoRaw[] = [
     textosBase: [{ id: 'txt-real-fgvpcrj2021perleg-q71-q80', titulo: 'Recorte oficial q71–80', referencia: 'Caderno oficial FGV PCRJ Perito Legista 2021 — Medicina Legal V', categoria: 'LEGISLACAO_ESPECIAL', paragrafos: ['As questões 71 a 80 tratam de lesões corporais, docimasia, inimputabilidade, parafilias, feridas perfurantes, declaração de óbito, energia balística, toxicologia, afogamento e aborto legal.'] }],
     blocos: [{ id: 'bloco-real-fgvpcrj2021perleg-q71-q80', nome: 'Questões 71–80 — Medicina Legal V', descricao: 'Traumatologia, toxicologia, docimasia e aborto legal.', notaMinimaBloco: 5, questoesIds: Array.from({ length: 10 }, (_, i) => `real-fgvpcrj2021perleg-q${i + 71}`) }],
     questoes: QUESTOES_REAIS_FGV_PCRJ_2021_PERITO_LEGISTA_Q71_Q80.map((q) => ({ ...q, textoBaseId: 'txt-real-fgvpcrj2021perleg-q71-q80', blocoId: 'bloco-real-fgvpcrj2021perleg-q71-q80' })),
+  },
+
+  {
+    id: 'caderno-real-fgv-pcrj2021perleg-q81-q90', concursoId: 'pcma-investigador',
+    titulo: 'Simulado Real FGV PCRJ Perito Legista 2021 — questões oficiais 81 a 90',
+    subtitulo: 'Recorte oficial verificado da prova FGV PCRJ Perito Legista 2021 Tipo 1 Branca: Constitucional, Administrativo e prova/cadeia de custódia.',
+    banca: 'FGV', anoReferencia: 2021, formato: 'MULTIPLA_ESCOLHA', duracaoMinutos: 30, fatorPenalidade: 0, notaCortePercentual: 50,
+    textosBase: [{ id: 'txt-real-fgvpcrj2021perleg-q81-q90', titulo: 'Recorte oficial q81–90', referencia: 'Caderno oficial FGV PCRJ Perito Legista 2021 — Noções de Direito I', categoria: 'LEGISLACAO_ESPECIAL', paragrafos: ['As questões 81 a 90 tratam de reunião, ordem social, segurança pública, chefia de Estado/governo, atos administrativos, responsabilidade do Estado, suspensão preventiva, cadeia de custódia e inquirição em violência doméstica.'] }],
+    blocos: [{ id: 'bloco-real-fgvpcrj2021perleg-q81-q90', nome: 'Questões 81–90 — Noções de Direito I', descricao: 'Constitucional, administrativo, prova e violência doméstica.', notaMinimaBloco: 5, questoesIds: Array.from({ length: 10 }, (_, i) => `real-fgvpcrj2021perleg-q${i + 81}`) }],
+    questoes: QUESTOES_REAIS_FGV_PCRJ_2021_PERITO_LEGISTA_Q81_Q90.map((q) => ({ ...q, textoBaseId: 'txt-real-fgvpcrj2021perleg-q81-q90', blocoId: 'bloco-real-fgvpcrj2021perleg-q81-q90' })),
   },
 
 ];
