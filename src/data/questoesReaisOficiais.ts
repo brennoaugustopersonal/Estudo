@@ -57,6 +57,10 @@ const FONTES = {
     url: 'https://conhecimento.fgv.br/sites/default/files/concursos/policia_civil_investigador_de_policia_caderno_01.pdf',
     nome: 'Caderno oficial FGV — PCMA 2012, Investigador de Polícia, prova tipo 1 branca; gabarito definitivo oficial publicado pela banca',
   },
+  fgv2012escrivao: {
+    url: 'https://conhecimento.fgv.br/sites/default/files/concursos/policia_civil_escrivao_de_policia_caderno_01.pdf',
+    nome: 'Caderno oficial FGV — PCMA 2012, Escrivão de Polícia, prova tipo 1 branca; gabarito definitivo oficial publicado pela banca',
+  },
   pmma2026: {
     url: 'https://www.cebraspe.org.br/concursos/pm_ma_26',
     nome: 'Caderno e gabarito oficial definitivo Cebraspe — PMMA 2026, Conhecimentos Gerais, cargo 1 Soldado QP (transcrição com normalização de espaçamento e acentuação)',
@@ -29975,6 +29979,157 @@ export const QUESTOES_REAIS_FGV_PCRJ_2021_PERITO_LEGISTA_Q91_Q100: Questao[] = [
   }),
 ];
 
+function itemFgv2012Escrivao(args: Omit<ItemMcOficialInput, 'id' | 'concursoAlvo' | 'banca' | 'concursoOrigem' | 'cargoOrigem' | 'ano' | 'fonte'>): Questao {
+  return itemMcOficial({
+    ...args,
+    id: `real-fgvpcma2012esc-q${args.numero}`,
+    concursoAlvo: ['pcma-investigador'],
+    banca: 'FGV',
+    concursoOrigem: 'Polícia Civil do Estado do Maranhão (PCMA)',
+    cargoOrigem: 'Escrivão de Polícia — Prova Objetiva Tipo 1 Branca',
+    ano: 2012,
+    fonte: 'fgv2012escrivao',
+  });
+}
+
+
+export const QUESTOES_REAIS_FGV_PCMA_2012_ESCRIVAO_Q1_Q10: Questao[] = [
+  itemFgv2012Escrivao({
+    numero: 1, disciplinaId: 'portugues', disciplinaNome: 'Língua Portuguesa',
+    topicoId: 'pcesc2012-q1', topicoNome: "Inferência em pergunta de entrevista",
+    enunciado: "“Hélio Bicudo, em sua opinião, como devem ser resolvidos os problemas do acesso à Justiça brasileira e de sua eficiência?”. Na pergunta do entrevistador há uma série de dados implícitos; assinale a afirmativa que não pode ser inferida da pergunta feita pelo jornalista.",
+
+    alternativas: ["a opinião do entrevistador é importante para o trabalho do jornalista.", "a intenção do jornalista é mostrar certa formalidade na entrevista.", "o entrevistador considera que há problemas no acesso à justiça no Brasil.", "o jornalista acha que a justiça brasileira carece de mais eficiência.", "o jornalista considera que ele e o entrevistado possuem opiniões semelhantes em alguns pontos."],
+    gabarito: 'B',
+    explicacao: "A formalidade da entrevista não pode ser inferida da pergunta: ela é apenas uma possível impressão estilística, não um dado implícito necessário. As demais inferências decorrem da escolha do entrevistado e da formulação da pergunta, que pressupõe problemas de acesso e eficiência.",
+    erroComum: "Confundir presuposição temática com avaliação sobre estilo ou formalidade.",
+    conceito: "Inferência é informação que pode ser obtida a partir do enunciado linguístico e de seus pressupostos.",
+    armadilha: "Perguntas de entrevista costumam carregar pressupostos do entrevistador, mas nem todo traço de estilo é conteúdo inferível.",
+    estrategia: "Separe o que a pergunta pressupõe sobre o tema do que seria apenas especulação sobre intenção estilística.",
+  }),
+  itemFgv2012Escrivao({
+    numero: 2, disciplinaId: 'portugues', disciplinaNome: 'Língua Portuguesa',
+    topicoId: 'pcesc2012-q2', topicoNome: "Finalidade do texto de apresentação",
+    enunciado: "A entrevista é precedida de um pequeno texto cuja finalidade é",
+
+    alternativas: ["apresentar o entrevistado aos leitores que não o conhecem.", "dar autoridade às opiniões emitidas pelo entrevistado.", "acrescentar credibilidade às respostas do entrevistado.", "adicionar qualidade ao trabalho realizado pelo jornalista.", "demonstrar o valor político da atuação do entrevistado."],
+    gabarito: 'E',
+    explicacao: "A chave oficial entende que a apresentação enfatiza o valor público/político da atuação de Hélio Bicudo — defesa de perseguidos, acesso à Justiça e combate ao Esquadrão da Morte — e não apenas o apresenta biograficamente. Há tensão com a alternativa A, mas preservamos o gabarito definitivo e explicitamos a nuance.",
+    erroComum: "Escolher a função mais genérica de apresentação sem ponderar o destaque dado à trajetória política e institucional.",
+    conceito: "Textos de apresentação de entrevistado podem situar autoridade, trajetória e relevância pública do entrevistado.",
+    armadilha: "A alternativa A é plausível como função básica; a chave oficial privilegia a valorização da atuação política destacada no lead.",
+    estrategia: "Quando houver duas finalidades plausíveis, pergunte qual traço o texto efetivamente enfatiza: identificação básica ou valor da trajetória pública.",
+  }),
+  itemFgv2012Escrivao({
+    numero: 3, disciplinaId: 'portugues', disciplinaNome: 'Língua Portuguesa',
+    topicoId: 'pcesc2012-q3', topicoNome: "Reescrita de “é importante salientar”",
+    enunciado: "“É importante salientar que essa é uma reforma que não necessita de alterações no texto constitucional”. Se desenvolvermos a forma sublinhada nesse segmento do texto, a forma verbal adequada será:",
+
+    alternativas: ["que se saliente.", "que salientemos.", "salientarmos.", "que se salientasse.", "que salientássemos."],
+    gabarito: 'A',
+    explicacao: "“É importante salientar” desenvolve-se como “é importante que se saliente”, com verbo no presente do subjuntivo e partícula se, preservando o sentido impessoal da recomendação.",
+    erroComum: "Manter infinitivo ou optar por pretérito quando a estrutura exige presente do subjuntivo.",
+    conceito: "Desenvolvimento de oração subordinada substantiva subjetiva após expressão impessoal.",
+    armadilha: "A forma “que salientemos” altera o sujeito implícito para nós, e “salientarmos” não mantém a estrutura clausal esperada.",
+    estrategia: "Após “é importante”, teste a construção “que + verbo no subjuntivo”.",
+  }),
+  itemFgv2012Escrivao({
+    numero: 4, disciplinaId: 'portugues', disciplinaNome: 'Língua Portuguesa',
+    topicoId: 'pcesc2012-q4', topicoNome: "Regência e preposição não exigida",
+    enunciado: "“É importante salientar que essa é uma reforma que não necessita de alterações no texto constitucional”. A preposição sublinhada é de presença obrigatória no texto, porque assim o exige o verbo “necessitar”; assinale a alternativa em que a preposição sublinhada não é solicitada por qualquer termo anterior.",
+
+    alternativas: ["Os juízes não gostam de atrasos nos depoimentos.", "A justiça precisa de mais descentralização.", "Os processos que vêm de longe tardam mais a ser julgados.", "Alguns advogados se esquecem de partes importantes do processo.", "Certos policiais não se lembram de todos os detalhes das ocorrências."],
+    gabarito: 'C',
+    explicacao: "Em “vêm de longe”, a preposição de integra uma expressão adverbial de origem/lugar e não é exigida por regência de termo anterior. Nas demais, de é regida por gostar, precisar, esquecer-se ou lembrar-se.",
+    erroComum: "Analisar toda preposição “de” como se fosse sempre regência verbal ou nominal.",
+    conceito: "Regência é a relação de exigência entre um termo regente e seu complemento.",
+    armadilha: "A presença da mesma preposição não implica a mesma função sintática.",
+    estrategia: "Pergunte qual termo exige a preposição; se nenhum termo a exigir, ela integra adjunto adverbial.",
+  }),
+  itemFgv2012Escrivao({
+    numero: 5, disciplinaId: 'portugues', disciplinaNome: 'Língua Portuguesa',
+    topicoId: 'pcesc2012-q5', topicoNome: "Descentralização da Justiça",
+    enunciado: "O texto fala da descentralização da justiça. Segundo o texto, isso significa:",
+
+    alternativas: ["ampliar o número de juizados.", "transferir o Fórum Criminal para a periferia da cidade.", "fazer com que um só juiz julgue o mesmo réu.", "conseguir aumentar o número de Varas no Fórum Criminal.", "reduzir o número de réus passíveis de julgamento."],
+    gabarito: 'A',
+    explicacao: "No texto, descentralizar significa ampliar o número de juizados/unidades judiciais, aproximando o juiz do cidadão — como na comparação com as delegacias distritais e na proposta de 250 ou 300 juizados.",
+    erroComum: "Confundir descentralização com mudança física isolada do Fórum ou aumento interno de varas no mesmo centro.",
+    conceito: "Descentralização judicial busca aproximar estruturas decisórias das comunidades atendidas.",
+    armadilha: "O distrator sobre transferir o Fórum para a periferia parece geográfico, mas não reproduz a proposta de multiplicação de juizados.",
+    estrategia: "Volte ao exemplo numérico do texto: delegacias distribuídas justificam mais juizados distribuídos.",
+  }),
+  itemFgv2012Escrivao({
+    numero: 6, disciplinaId: 'portugues', disciplinaNome: 'Língua Portuguesa',
+    topicoId: 'pcesc2012-q6', topicoNome: "Valor semântico de conectivos",
+    enunciado: "“Além disso, temos a maneira pela qual se desenvolve o processo. Por exemplo, o juiz que recebe a denúncia não é o mesmo que interroga, não é o mesmo que ouve as testemunhas, não é o que examina a prova. No final, é um quarto ou um quinto juiz que decide, a partir de um documento inserido no papelório. Sempre acreditei que, para diminuir a distância entre o juiz e o cidadão, é preciso descentralizar o Poder Judiciário. Ora, se em São Paulo há cerca de cem delegacias policiais distritais, por que não se pode ter também 250 ou trezentos juizados?” Assinale a alternativa em que o significado do elemento textual sublinhado tem seu valor semântico corretamente indicado.",
+
+    alternativas: ["além disso – lugar", "pela qual – modo", "a partir de – tempo", "sempre – intensidade", "para – finalidade"],
+    gabarito: 'E',
+    explicacao: "“Para diminuir a distância” introduz finalidade: indica o objetivo da descentralização do Poder Judiciário.",
+    erroComum: "Atribuir valor de modo, tempo ou intensidade a conectivos sem testar substituição contextual.",
+    conceito: "Conectivos e expressões textuais estabelecem relações de finalidade, modo, tempo, lugar e intensidade.",
+    armadilha: "“Além disso” é adição, “pela qual” envolve modo/meio, “a partir de” é origem e “sempre” é frequência/tempo.",
+    estrategia: "Substitua por “com o objetivo de”; se preservar o sentido, é finalidade.",
+  }),
+  itemFgv2012Escrivao({
+    numero: 7, disciplinaId: 'portugues', disciplinaNome: 'Língua Portuguesa',
+    topicoId: 'pcesc2012-q7', topicoNome: "Interpretação de charge sobre insegurança",
+    enunciado: "Observe a charge abaixo com atenção: Em relação à mensagem da charge, assinale a afirmativa que não é coerente.",
+    imagemBaseUrl: '/provas/pcesc2012/q07-charge-inseguranca.png',
+    imagemBaseAlt: 'Charge oficial da questão 7 da prova FGV PCMA Escrivão 2012.',
+
+    alternativas: ["A circunstância de a charge trazer na parte superior o termo “Insegurança nacional...” já indica o conteúdo crítico em relação às políticas de segurança.", "Na fala do cidadão, a presença de reticências indica as pausas características de vacilação da língua falada.", "O fato de a polícia auxiliar o cidadão com uma oração representa a ausência absoluta de as autoridades lhe providenciarem segurança.", "Na verdade, entre as duas falas atribuídas à polícia há uma contradição evidente.", "Estar o cidadão a pé e apelar para um orelhão em lugar de utilizar um celular são marcas de já ter sido ele vítima de um assalto anterior."],
+    gabarito: 'E',
+    explicacao: "A alternativa E não é coerente porque estar a pé e usar orelhão não permite inferir que o cidadão já foi vítima de assalto anterior; é inferência sem suporte suficiente nos elementos visuais. As demais leem corretamente crítica, hesitação, contradição e substituição da segurança pela oração.",
+    erroComum: "Transformar detalhe visual possível em fato narrativo necessário.",
+    conceito: "A interpretação de charge combina elementos visuais, fala e pressupostos críticos.",
+    armadilha: "A banca explora a diferença entre leitura apoiada na imagem e extrapolação sem evidência.",
+    estrategia: "Marque como incorreta a alternativa que acrescenta um evento passado não representado.",
+  }),
+  itemFgv2012Escrivao({
+    numero: 8, disciplinaId: 'portugues', disciplinaNome: 'Língua Portuguesa',
+    topicoId: 'pcesc2012-q8', topicoNome: "Leitura de gráfico de orçamento",
+    enunciado: "Observe o gráfico a seguir. Orçamento Segurança Pública Da leitura do gráfico pode-se depreender corretamente que",
+    imagemBaseUrl: '/provas/pcesc2012/q08-grafico-orcamento-seguranca.png',
+    imagemBaseAlt: 'Gráfico oficial da questão 8 da prova FGV PCMA Escrivão 2012.',
+
+    alternativas: ["o orçamento da segurança tem aumentado continuamente de 2002 a 2010.", "ao aumento da população correspondeu proporcionalmente o da segurança.", "só a partir de 2006 o orçamento da segurança passou a atender às necessidades.", "só a partir de 2005 o orçamento da segurança passou a ser atualizado pelo IPCA.", "nos últimos anos têm surgido mais preocupações com a segurança."],
+    gabarito: 'E',
+    explicacao: "O gráfico mostra crescimento especialmente nos anos finais da série, permitindo depreender que surgiram mais preocupações com segurança nos últimos anos. Não há aumento contínuo ano a ano nem dados sobre população, necessidades ou IPCA.",
+    erroComum: "Extrapolar o gráfico para causas ou políticas monetárias não representadas.",
+    conceito: "Leitura de gráfico exige distinguir tendência observável de explicação causal externa.",
+    armadilha: "A série pode subir no conjunto sem aumentar continuamente em todos os anos.",
+    estrategia: "Verifique primeiro se a alternativa usa apenas informação efetivamente presente no gráfico.",
+  }),
+  itemFgv2012Escrivao({
+    numero: 9, disciplinaId: 'portugues', disciplinaNome: 'Língua Portuguesa',
+    topicoId: 'pcesc2012-q9', topicoNome: "Reescrita com alteração de sentido",
+    enunciado: "“Apesar de concebida pelo senso comum como uma instituição predominantemente masculina, a Polícia Civil do Estado do Rio de Janeiro admite também mulheres entre seus servidores”. A maneira de reescrever-se essa frase do texto que altera o seu sentido original é:",
+
+    alternativas: ["Embora concebida pelo senso comum como uma instituição predominantemente masculina, a Polícia Civil do Estado do Rio de Janeiro admite também mulheres entre seus servidores.", "A Polícia Civil do Estado do Rio de Janeiro admite também mulheres entre seus servidores, ainda que seja concebida pelo senso comum como uma instituição predominantemente masculina.", "Conquanto concebida pelo senso comum como uma instituição predominantemente masculina, a Polícia Civil do Estado do Rio de Janeiro admite também mulheres entre seus servidores.", "Apesar de admitir mulheres entre seus servidores, também a Polícia Civil do Estado do Rio de Janeiro é concebida pelo senso comum como uma instituição predominantemente masculina.", "Mesmo que admita também mulheres entre seus servidores, a Polícia Civil do Estado do Rio de Janeiro é concebida pelo senso comum como uma instituição predominantemente masculina."],
+    gabarito: 'D',
+    explicacao: "A reescrita em D altera o sentido ao deslocar o concessivo: passa a sugerir que, apesar de admitir mulheres, a Polícia é concebida como masculina; a relação original é inversa — apesar de ser concebida como masculina, admite mulheres.",
+    erroComum: "Preservar conectivos concessivos sem observar qual oração passou a ocupar o papel de concessão.",
+    conceito: "Orações concessivas introduzem obstáculo contrário à expectativa sem impedir o fato principal.",
+    armadilha: "Conquanto, embora, apesar de e mesmo que podem preservar sentido, mas a reorganização das orações pode invertê-lo.",
+    estrategia: "Identifique qual é o fato principal e qual é a concessão antes de comparar reescritas.",
+  }),
+  itemFgv2012Escrivao({
+    numero: 10, disciplinaId: 'portugues', disciplinaNome: 'Língua Portuguesa',
+    topicoId: 'pcesc2012-q10', topicoNome: "Questão de gênero no sofrimento psíquico",
+    enunciado: "O título e o texto informam ao leitor que o sofrimento psíquico entre policiais é uma questão de gênero, ou seja,",
+
+    alternativas: ["atinge os policiais em geral de diferentes formas.", "está mais presente entre as mulheres que entre os homens.", "trata-se mais de uma questão psicológica do que física.", "apresenta relações com a maior fragilidade das mulheres.", "mostra relações com o despreparo das mulheres para a função policial."],
+    gabarito: 'B',
+    explicacao: "O texto informa que mulheres apresentam mais sofrimento psíquico que colegas homens; por isso o tema é tratado como questão de gênero.",
+    erroComum: "Confundir questão de gênero com fragilidade/despreparo das mulheres ou com distinção entre problema psicológico e físico.",
+    conceito: "Questão de gênero refere-se à incidência e às condições diferenciadas relacionadas ao gênero, não a inferioridade das mulheres.",
+    armadilha: "As alternativas D e E reproduzem preconceitos que o estudo não afirma.",
+    estrategia: "Volte ao dado quantitativo: 19% eram mulheres e elas apresentavam mais sofrimento psíquico.",
+  }),
+];
+
 
 export const QUESTOES_REAIS_OFICIAIS: Questao[] = [
   ...QUESTOES_REAIS_FGV_PCRJ_2021_PERITO_LEGISTA_Q1_Q10,
@@ -30072,6 +30227,7 @@ export const QUESTOES_REAIS_OFICIAIS: Questao[] = [
   ...QUESTOES_REAIS_FGV_PCMA_2012,
   ...QUESTOES_REAIS_FGV_PCMA_2012_CONST_ADM,
   ...QUESTOES_REAIS_FGV_PCMA_2012_FINAL,
+  ...QUESTOES_REAIS_FGV_PCMA_2012_ESCRIVAO_Q1_Q10,
   ...QUESTOES_REAIS_PMMA_2026_CG,
   ...QUESTOES_REAIS_PMMA_2026_CE_Q51_Q75,
   ...QUESTOES_REAIS_PMMA_2026_CE_Q76_Q100,
