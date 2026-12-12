@@ -85,6 +85,7 @@ import {
   QUESTOES_REAIS_FGV_PCMA_2012_ESCRIVAO_Q1_Q10,
   QUESTOES_REAIS_FGV_PCMA_2012_ESCRIVAO_Q11_Q20,
   QUESTOES_REAIS_FGV_PCMA_2012_ESCRIVAO_Q21_Q30,
+  QUESTOES_REAIS_FGV_PCMA_2012_ESCRIVAO_Q31_Q40,
   QUESTOES_REAIS_PCMA_2018,
   QUESTOES_REAIS_PCMA_DELEGADO_2018_Q1_Q20,
   QUESTOES_REAIS_PCMA_DELEGADO_2018_Q21_Q30,
@@ -5715,6 +5716,16 @@ const CADERNOS_COMPLETOS_RAW: CadernoCompletoRaw[] = [
     textosBase: [{ id: 'txt-real-pcma2012esc-q21-q30', titulo: 'Recorte oficial q21–30', referencia: 'Caderno oficial FGV PCMA Escrivão 2012 — Raciocínio Lógico-matemático', categoria: 'LEGISLACAO_ESPECIAL', paragrafos: ['As questões 21 a 30 cobrem divisores, probabilidade, vetores, razão, contagem, geometria, trigonometria, lógica proposicional, coordenadas cartesianas e dedução.'] }],
     blocos: [{ id: 'bloco-real-pcma2012esc-q21-q30', nome: 'Questões 21–30 — Raciocínio Lógico', descricao: 'Matemática, geometria analítica e lógica.', notaMinimaBloco: 5, questoesIds: Array.from({ length: 10 }, (_, i) => `real-fgvpcma2012esc-q${i + 21}`) }],
     questoes: QUESTOES_REAIS_FGV_PCMA_2012_ESCRIVAO_Q21_Q30.map((q) => ({ ...q, textoBaseId: 'txt-real-pcma2012esc-q21-q30', blocoId: 'bloco-real-pcma2012esc-q21-q30' })),
+  },
+
+  {
+    id: 'caderno-real-fgv-pcma2012esc-q31-q40', concursoId: 'pcma-investigador',
+    titulo: 'Simulado Real FGV PCMA Escrivão 2012 — questões oficiais válidas 31 a 40',
+    subtitulo: 'Recorte oficial verificado da prova FGV PCMA Escrivão 2012 Tipo 1 Branca: Informática. A q38 foi oficialmente anulada.',
+    banca: 'FGV', anoReferencia: 2012, formato: 'MULTIPLA_ESCOLHA', duracaoMinutos: 30, fatorPenalidade: 0, notaCortePercentual: 50,
+    textosBase: [{ id: 'txt-real-pcma2012esc-q31-q40', titulo: 'Recorte oficial q31–40', referencia: 'Caderno oficial FGV PCMA Escrivão 2012 — Noções de Informática', categoria: 'LEGISLACAO_ESPECIAL', paragrafos: ['As questões válidas 31 a 40 cobrem Windows, Word 2010, revisão de idioma, quebras e tabelas. A questão 38 foi anulada oficialmente e ficou fora do recorte.'] }],
+    blocos: [{ id: 'bloco-real-pcma2012esc-q31-q40', nome: 'Questões válidas 31–40 — Informática', descricao: 'Windows e Microsoft Word; q38 anulada oficialmente fora.', notaMinimaBloco: 5, questoesIds: [31,32,33,34,35,36,37,39,40].map((n) => `real-fgvpcma2012esc-q${n}`) }],
+    questoes: QUESTOES_REAIS_FGV_PCMA_2012_ESCRIVAO_Q31_Q40.map((q) => ({ ...q, textoBaseId: 'txt-real-pcma2012esc-q31-q40', blocoId: 'bloco-real-pcma2012esc-q31-q40' })),
   },
 
 ];
