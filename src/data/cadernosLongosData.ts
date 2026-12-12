@@ -18,6 +18,7 @@ import {
   QUESTOES_REAIS_FGV_PCMA_2012_PERITO_Q31_Q40,
   QUESTOES_REAIS_FGV_PCMA_2012_PERITO_Q41_Q50,
   QUESTOES_REAIS_FGV_PCMA_2012_PERITO_Q51_Q60,
+  QUESTOES_REAIS_FGV_PCMA_2012_PERITO_Q61_Q70,
   QUESTOES_REAIS_FGV_PCMA_2012_Q11_Q20,
   QUESTOES_REAIS_FGV_PCRJ_2021_Q1_Q10,
   QUESTOES_REAIS_FGV_PCRJ_2021_Q11_Q20,
@@ -5934,6 +5935,16 @@ const CADERNOS_COMPLETOS_RAW: CadernoCompletoRaw[] = [
     textosBase: [{ id: 'txt-real-pcma2012perito-q51-q60', titulo: 'Recorte oficial q51–60', referencia: 'Caderno oficial FGV PCMA Perito Criminal 2012 — Química/Biologia', categoria: 'LEGISLACAO_ESPECIAL', paragrafos: ['Questões incluídas: 51 a 60, completas.', 'As figuras oficiais das questões 55 e 60 foram extraídas do caderno e incluídas nos itens.'] }],
     blocos: [{ id: 'bloco-real-pcma2012perito-q51-q60', nome: 'Questões 51–60 — Química e Biologia', descricao: 'Gases, isótopos, análise qualitativa, redox, acidez, grafeno, osmose, cartilagem, autólise e citologia.', notaMinimaBloco: 5, questoesIds: [51,52,53,54,55,56,57,58,59,60].map((n) => `real-fgvpcma2012perito-q${n}`) }],
     questoes: QUESTOES_REAIS_FGV_PCMA_2012_PERITO_Q51_Q60.map((q) => ({ ...q, textoBaseId: 'txt-real-pcma2012perito-q51-q60', blocoId: 'bloco-real-pcma2012perito-q51-q60' })),
+  },
+
+  {
+    id: 'caderno-real-fgv-pcma2012perito-q61-q70', concursoId: 'pcma-investigador',
+    titulo: 'Simulado Real FGV PCMA Perito Criminal 2012 — questões oficiais 61 a 70',
+    subtitulo: 'Recorte oficial verificado da prova FGV PCMA Perito Criminal 2012 Tipo 1 Branca: final de Biologia e Contabilidade pública.',
+    banca: 'FGV', anoReferencia: 2012, formato: 'MULTIPLA_ESCOLHA', duracaoMinutos: 30, fatorPenalidade: 0, notaCortePercentual: 50,
+    textosBase: [{ id: 'txt-real-pcma2012perito-q61-q70', titulo: 'Recorte oficial q61–70', referencia: 'Caderno oficial FGV PCMA Perito Criminal 2012 — Biologia/Contabilidade', categoria: 'LEGISLACAO_ESPECIAL', paragrafos: ['Questões incluídas: 61 a 70, completas.', 'As figuras/tabelas oficiais das questões 62, 67–68 e 69–70 foram extraídas do caderno e incluídas nos itens.'] }],
+    blocos: [{ id: 'bloco-real-pcma2012perito-q61-q70', nome: 'Questões 61–70 — Biologia e Contabilidade', descricao: 'Ecologia, meiose, impactos ambientais, contas de resultado, equivalência patrimonial, receita e despesa pública.', notaMinimaBloco: 5, questoesIds: [61,62,63,64,65,66,67,68,69,70].map((n) => `real-fgvpcma2012perito-q${n}`) }],
+    questoes: QUESTOES_REAIS_FGV_PCMA_2012_PERITO_Q61_Q70.map((q) => ({ ...q, textoBaseId: 'txt-real-pcma2012perito-q61-q70', blocoId: 'bloco-real-pcma2012perito-q61-q70' })),
   },
 
 ];
