@@ -257,6 +257,7 @@ import {
   QUESTOES_REAIS_PMAM_2021_OFICIAL_Q57_Q60,
   QUESTOES_REAIS_PMAM_2021_OFICIAL_Q62_Q65,
   QUESTOES_REAIS_PMAM_2021_OFICIAL_Q66_Q68,
+  QUESTOES_REAIS_PMAM_2021_OFICIAL_Q69_Q72,
   QUESTOES_REAIS_PMMA_2012_BOMBEIRO_Q51_Q60,
   QUESTOES_REAIS_PMMA_2012_COMBATENTE_Q31_Q40,
   QUESTOES_REAIS_PMMA_2012_COMBATENTE_Q41_Q50,
@@ -6641,6 +6642,17 @@ const CADERNOS_COMPLETOS_RAW: CadernoCompletoRaw[] = [
     textosBase: [{ id: 'txt-real-pmam2021-oficial-q66-q68', titulo: 'Penal — questões oficiais 66 a 68', referencia: 'Caderno oficial FGV PMAM Aluno Oficial 2021 · questões 66 a 68', categoria: 'LEGISLACAO_ESPECIAL', paragrafos: ['Questões incluídas: 66 a 68, completas.', 'Gabarito definitivo oficial FGV retificado em 26/04/2022 verificado para Tipo 1 Branca.'] }],
     blocos: [{ id: 'bloco-real-pmam2021-oficial-penal-q66-q68', nome: 'Questões 66–68 — Direito Penal', descricao: 'Erro de tipo, furto domiciliar e dosimetria trifásica.', notaMinimaBloco: 2, questoesIds: QUESTOES_REAIS_PMAM_2021_OFICIAL_Q66_Q68.map((q) => q.id) }],
     questoes: QUESTOES_REAIS_PMAM_2021_OFICIAL_Q66_Q68.map((q) => ({ ...q, textoBaseId: 'txt-real-pmam2021-oficial-q66-q68', blocoId: 'bloco-real-pmam2021-oficial-penal-q66-q68' })),
+  },
+
+  {
+    id: 'caderno-real-pmam2021-oficial-q69-q72',
+    concursoId: 'pmma-soldado',
+    titulo: 'Simulado Real PMAM Aluno Oficial 2021 — questões oficiais 69 a 72',
+    subtitulo: 'Recorte oficial verificado FGV da prova Aluno Oficial da PM 2021 Tipo 1 Branca: Direito Processual Penal.',
+    banca: 'FGV', anoReferencia: 2021, formato: 'MULTIPLA_ESCOLHA', duracaoMinutos: 15, fatorPenalidade: 0, notaCortePercentual: 50,
+    textosBase: [{ id: 'txt-real-pmam2021-oficial-q69-q72', titulo: 'Processual Penal — questões oficiais 69 a 72', referencia: 'Caderno oficial FGV PMAM Aluno Oficial 2021 · questões 69 a 72', categoria: 'LEGISLACAO_ESPECIAL', paragrafos: ['Questões incluídas: 69 a 72, completas.', 'Gabarito definitivo oficial FGV retificado em 26/04/2022 verificado para Tipo 1 Branca.'] }],
+    blocos: [{ id: 'bloco-real-pmam2021-oficial-processual-penal-q69-q72', nome: 'Questões 69–72 — Processual Penal', descricao: 'Inquérito, busca domiciliar, crime permanente e audiência.', notaMinimaBloco: 2, questoesIds: QUESTOES_REAIS_PMAM_2021_OFICIAL_Q69_Q72.map((q) => q.id) }],
+    questoes: QUESTOES_REAIS_PMAM_2021_OFICIAL_Q69_Q72.map((q) => ({ ...q, textoBaseId: 'txt-real-pmam2021-oficial-q69-q72', blocoId: 'bloco-real-pmam2021-oficial-processual-penal-q69-q72' })),
   },
 
 ];
