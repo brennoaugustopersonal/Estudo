@@ -86,6 +86,7 @@ import {
   QUESTOES_REAIS_FGV_PCMA_2012_ESCRIVAO_Q11_Q20,
   QUESTOES_REAIS_FGV_PCMA_2012_ESCRIVAO_Q21_Q30,
   QUESTOES_REAIS_FGV_PCMA_2012_ESCRIVAO_Q31_Q40,
+  QUESTOES_REAIS_FGV_PCMA_2012_ESCRIVAO_Q41_Q70,
   QUESTOES_REAIS_PCMA_2018,
   QUESTOES_REAIS_PCMA_DELEGADO_2018_Q1_Q20,
   QUESTOES_REAIS_PCMA_DELEGADO_2018_Q21_Q30,
@@ -5726,6 +5727,16 @@ const CADERNOS_COMPLETOS_RAW: CadernoCompletoRaw[] = [
     textosBase: [{ id: 'txt-real-pcma2012esc-q31-q40', titulo: 'Recorte oficial q31–40', referencia: 'Caderno oficial FGV PCMA Escrivão 2012 — Noções de Informática', categoria: 'LEGISLACAO_ESPECIAL', paragrafos: ['As questões válidas 31 a 40 cobrem Windows, Word 2010, revisão de idioma, quebras e tabelas. A questão 38 foi anulada oficialmente e ficou fora do recorte.'] }],
     blocos: [{ id: 'bloco-real-pcma2012esc-q31-q40', nome: 'Questões válidas 31–40 — Informática', descricao: 'Windows e Microsoft Word; q38 anulada oficialmente fora.', notaMinimaBloco: 5, questoesIds: [31,32,33,34,35,36,37,39,40].map((n) => `real-fgvpcma2012esc-q${n}`) }],
     questoes: QUESTOES_REAIS_FGV_PCMA_2012_ESCRIVAO_Q31_Q40.map((q) => ({ ...q, textoBaseId: 'txt-real-pcma2012esc-q31-q40', blocoId: 'bloco-real-pcma2012esc-q31-q40' })),
+  },
+
+  {
+    id: 'caderno-real-fgv-pcma2012esc-q41-q70', concursoId: 'pcma-investigador',
+    titulo: 'Simulado Real FGV PCMA Escrivão 2012 — questões oficiais válidas 41 a 70',
+    subtitulo: 'Recorte oficial verificado da prova FGV PCMA Escrivão 2012 Tipo 1 Branca: Constitucional, Administrativo, Penal, Processual Penal e legislação especial. A q68 foi oficialmente anulada.',
+    banca: 'FGV', anoReferencia: 2012, formato: 'MULTIPLA_ESCOLHA', duracaoMinutos: 90, fatorPenalidade: 0, notaCortePercentual: 50,
+    textosBase: [{ id: 'txt-real-pcma2012esc-q41-q70', titulo: 'Recorte oficial q41–70', referencia: 'Caderno oficial FGV PCMA Escrivão 2012 — conhecimentos jurídicos e legislação especial', categoria: 'LEGISLACAO_ESPECIAL', paragrafos: ['As questões válidas 41 a 70 cobrem Direito Constitucional, Administrativo, Penal, Processual Penal e legislação especial. A questão 68 foi anulada oficialmente e ficou fora do recorte.'] }],
+    blocos: [{ id: 'bloco-real-pcma2012esc-q41-q70', nome: 'Questões válidas 41–70 — Conhecimentos jurídicos', descricao: 'Bloco final da prova objetiva; q68 anulada oficialmente fora.', notaMinimaBloco: 14, questoesIds: ["real-fgvpcma2012esc-q41", "real-fgvpcma2012esc-q42", "real-fgvpcma2012esc-q43", "real-fgvpcma2012esc-q44", "real-fgvpcma2012esc-q45", "real-fgvpcma2012esc-q46", "real-fgvpcma2012esc-q47", "real-fgvpcma2012esc-q48", "real-fgvpcma2012esc-q49", "real-fgvpcma2012esc-q50", "real-fgvpcma2012esc-q51", "real-fgvpcma2012esc-q52", "real-fgvpcma2012esc-q53", "real-fgvpcma2012esc-q54", "real-fgvpcma2012esc-q55", "real-fgvpcma2012esc-q56", "real-fgvpcma2012esc-q57", "real-fgvpcma2012esc-q58", "real-fgvpcma2012esc-q59", "real-fgvpcma2012esc-q60", "real-fgvpcma2012esc-q61", "real-fgvpcma2012esc-q62", "real-fgvpcma2012esc-q63", "real-fgvpcma2012esc-q64", "real-fgvpcma2012esc-q65", "real-fgvpcma2012esc-q66", "real-fgvpcma2012esc-q67", "real-fgvpcma2012esc-q69", "real-fgvpcma2012esc-q70"] }],
+    questoes: QUESTOES_REAIS_FGV_PCMA_2012_ESCRIVAO_Q41_Q70.map((q) => ({ ...q, textoBaseId: 'txt-real-pcma2012esc-q41-q70', blocoId: 'bloco-real-pcma2012esc-q41-q70' })),
   },
 
 ];
