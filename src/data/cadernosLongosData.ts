@@ -244,6 +244,7 @@ import {
   QUESTOES_REAIS_PMAM_2021_SOLDADO_Q21_Q30,
   QUESTOES_REAIS_PMAM_2021_SOLDADO_Q31_Q40,
   QUESTOES_REAIS_PMAM_2021_SOLDADO_Q41_Q50,
+  QUESTOES_REAIS_PMAM_2021_SOLDADO_Q51_Q60,
   QUESTOES_REAIS_PMMA_2012_BOMBEIRO_Q51_Q60,
   QUESTOES_REAIS_PMMA_2012_COMBATENTE_Q31_Q40,
   QUESTOES_REAIS_PMMA_2012_COMBATENTE_Q41_Q50,
@@ -6485,6 +6486,17 @@ const CADERNOS_COMPLETOS_RAW: CadernoCompletoRaw[] = [
     textosBase: [{ id: 'txt-real-pmam2021-soldado-q41-q50', titulo: 'Informática — questões oficiais 41 a 50', referencia: 'Caderno oficial FGV PMAM Aluno Soldado 2021 · questões 41 a 50', categoria: 'CASO_POLICIAL', paragrafos: ['Questões incluídas: 41 a 50, completas.', 'A questão 44 representa o efeito tachado visualmente, conforme o caderno impresso.', 'Gabarito definitivo oficial FGV retificado em 26/04/2022 verificado para Tipo 1 Branca.'] }],
     blocos: [{ id: 'bloco-real-pmam2021-soldado-informatica', nome: 'Questões 41–50 — Informática', descricao: 'Excel, Calc, Word, Windows, clipboard, protocolos e buscas.', notaMinimaBloco: 5, questoesIds: QUESTOES_REAIS_PMAM_2021_SOLDADO_Q41_Q50.map((q) => q.id) }],
     questoes: QUESTOES_REAIS_PMAM_2021_SOLDADO_Q41_Q50.map((q) => ({ ...q, textoBaseId: 'txt-real-pmam2021-soldado-q41-q50', blocoId: 'bloco-real-pmam2021-soldado-informatica' })),
+  },
+
+  {
+    id: 'caderno-real-pmam2021-soldado-q51-q60',
+    concursoId: 'pmma-soldado',
+    titulo: 'Simulado Real PMAM Aluno Soldado 2021 — questões oficiais 51 a 60',
+    subtitulo: 'Recorte oficial verificado FGV da prova Aluno Soldado da PM 2021 Tipo 1 Branca: Legislação Institucional, fechando a prova objetiva.',
+    banca: 'FGV', anoReferencia: 2021, formato: 'MULTIPLA_ESCOLHA', duracaoMinutos: 25, fatorPenalidade: 0, notaCortePercentual: 50,
+    textosBase: [{ id: 'txt-real-pmam2021-soldado-q51-q60', titulo: 'Legislação Institucional — questões oficiais 51 a 60', referencia: 'Caderno oficial FGV PMAM Aluno Soldado 2021 · questões 51 a 60', categoria: 'LEGISLACAO_ESPECIAL', paragrafos: ['Questões incluídas: 51 a 60, completas.', 'Gabarito definitivo oficial FGV retificado em 26/04/2022 verificado para Tipo 1 Branca.', 'Este recorte fecha as 60 questões objetivas oficiais da prova.'] }],
+    blocos: [{ id: 'bloco-real-pmam2021-soldado-legislacao', nome: 'Questões 51–60 — Legislação Institucional', descricao: 'Estatuto PMAM, ética, licença especial, organização básica, hierarquia e promoção.', notaMinimaBloco: 5, questoesIds: QUESTOES_REAIS_PMAM_2021_SOLDADO_Q51_Q60.map((q) => q.id) }],
+    questoes: QUESTOES_REAIS_PMAM_2021_SOLDADO_Q51_Q60.map((q) => ({ ...q, textoBaseId: 'txt-real-pmam2021-soldado-q51-q60', blocoId: 'bloco-real-pmam2021-soldado-legislacao' })),
   },
 
 ];
