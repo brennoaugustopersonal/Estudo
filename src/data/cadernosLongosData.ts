@@ -255,6 +255,7 @@ import {
   QUESTOES_REAIS_PMAM_2021_OFICIAL_Q46_Q50,
   QUESTOES_REAIS_PMAM_2021_OFICIAL_Q51_Q56,
   QUESTOES_REAIS_PMAM_2021_OFICIAL_Q57_Q60,
+  QUESTOES_REAIS_PMAM_2021_OFICIAL_Q62_Q65,
   QUESTOES_REAIS_PMMA_2012_BOMBEIRO_Q51_Q60,
   QUESTOES_REAIS_PMMA_2012_COMBATENTE_Q31_Q40,
   QUESTOES_REAIS_PMMA_2012_COMBATENTE_Q41_Q50,
@@ -6617,6 +6618,17 @@ const CADERNOS_COMPLETOS_RAW: CadernoCompletoRaw[] = [
     textosBase: [{ id: 'txt-real-pmam2021-oficial-q57-q60', titulo: 'Processual Penal Militar — questões oficiais 57 a 60', referencia: 'Caderno oficial FGV PMAM Aluno Oficial 2021 · questões 57 a 60', categoria: 'LEGISLACAO_ESPECIAL', paragrafos: ['Questões incluídas: 57 a 60, completas.', 'Gabarito definitivo oficial FGV retificado em 26/04/2022 verificado para Tipo 1 Branca.'] }],
     blocos: [{ id: 'bloco-real-pmam2021-oficial-processual-penal-militar-q57-q60', nome: 'Questões 57–60 — Processual Penal Militar', descricao: 'CPPM, IPM, detenção provisória e deserção.', notaMinimaBloco: 2, questoesIds: QUESTOES_REAIS_PMAM_2021_OFICIAL_Q57_Q60.map((q) => q.id) }],
     questoes: QUESTOES_REAIS_PMAM_2021_OFICIAL_Q57_Q60.map((q) => ({ ...q, textoBaseId: 'txt-real-pmam2021-oficial-q57-q60', blocoId: 'bloco-real-pmam2021-oficial-processual-penal-militar-q57-q60' })),
+  },
+
+  {
+    id: 'caderno-real-pmam2021-oficial-q62-q65',
+    concursoId: 'pmma-soldado',
+    titulo: 'Simulado Real PMAM Aluno Oficial 2021 — questões oficiais 62 a 65',
+    subtitulo: 'Recorte oficial verificado FGV da prova Aluno Oficial da PM 2021 Tipo 1 Branca: Processual Penal Militar e início de Direito Penal.',
+    banca: 'FGV', anoReferencia: 2021, formato: 'MULTIPLA_ESCOLHA', duracaoMinutos: 15, fatorPenalidade: 0, notaCortePercentual: 50,
+    textosBase: [{ id: 'txt-real-pmam2021-oficial-q62-q65', titulo: 'Processual/Penal — questões oficiais 62 a 65', referencia: 'Caderno oficial FGV PMAM Aluno Oficial 2021 · questões 62 a 65', categoria: 'LEGISLACAO_ESPECIAL', paragrafos: ['Questões incluídas: 62 a 65, completas.', 'Gabarito definitivo oficial FGV retificado em 26/04/2022 verificado para Tipo 1 Branca.'] }],
+    blocos: [{ id: 'bloco-real-pmam2021-oficial-penal-q62-q65', nome: 'Questões 62–65 — Processual Militar e Penal', descricao: 'Flagrante, preventiva militar, stalking, crimes sexuais e classificação dos crimes.', notaMinimaBloco: 2, questoesIds: QUESTOES_REAIS_PMAM_2021_OFICIAL_Q62_Q65.map((q) => q.id) }],
+    questoes: QUESTOES_REAIS_PMAM_2021_OFICIAL_Q62_Q65.map((q) => ({ ...q, textoBaseId: 'txt-real-pmam2021-oficial-q62-q65', blocoId: 'bloco-real-pmam2021-oficial-penal-q62-q65' })),
   },
 
 ];
