@@ -92,6 +92,7 @@ import {
   QUESTOES_REAIS_FGV_PCMA_2012_AUX_PERICIA_Q21_Q30,
   QUESTOES_REAIS_FGV_PCMA_2012_AUX_PERICIA_Q31_Q40,
   QUESTOES_REAIS_FGV_PCMA_2012_AUX_PERICIA_Q41_Q47,
+  QUESTOES_REAIS_FGV_PCMA_2012_AUX_PERICIA_Q48_Q50,
   QUESTOES_REAIS_PCMA_2018,
   QUESTOES_REAIS_PCMA_DELEGADO_2018_Q1_Q20,
   QUESTOES_REAIS_PCMA_DELEGADO_2018_Q21_Q30,
@@ -5801,6 +5802,16 @@ const CADERNOS_COMPLETOS_RAW: CadernoCompletoRaw[] = [
     textosBase: [{ id: 'txt-real-pcma2012aux-q41-q47', titulo: 'Recorte oficial q41–47', referencia: 'Caderno oficial FGV PCMA Auxiliar de Perícia Médica Legal 2012 — Física', categoria: 'LEGISLACAO_ESPECIAL', paragrafos: ['As questões 41 a 47 cobrem cinemática relativa, dinâmica circular, calorimetria, estática, óptica, impulso e densidade.'] }],
     blocos: [{ id: 'bloco-real-pcma2012aux-q41-q47', nome: 'Questões 41–47 — Física', descricao: 'Primeira parte do bloco oficial de Física.', notaMinimaBloco: 4, questoesIds: [41,42,43,44,45,46,47].map((n) => `real-fgvpcma2012aux-q${n}`) }],
     questoes: QUESTOES_REAIS_FGV_PCMA_2012_AUX_PERICIA_Q41_Q47.map((q) => ({ ...q, textoBaseId: 'txt-real-pcma2012aux-q41-q47', blocoId: 'bloco-real-pcma2012aux-q41-q47' })),
+  },
+
+  {
+    id: 'caderno-real-fgv-pcma2012aux-q48-q50', concursoId: 'pcma-investigador',
+    titulo: 'Simulado Real FGV PCMA Auxiliar de Perícia 2012 — questões oficiais 48 a 50',
+    subtitulo: 'Recorte oficial verificado da prova FGV PCMA Auxiliar de Perícia Médica Legal 2012 Tipo 1 Branca: final de Física, com circuitos, mola e tubo em U oficiais.',
+    banca: 'FGV', anoReferencia: 2012, formato: 'MULTIPLA_ESCOLHA', duracaoMinutos: 15, fatorPenalidade: 0, notaCortePercentual: 50,
+    textosBase: [{ id: 'txt-real-pcma2012aux-q48-q50', titulo: 'Recorte oficial q48–50', referencia: 'Caderno oficial FGV PCMA Auxiliar de Perícia Médica Legal 2012 — Física', categoria: 'LEGISLACAO_ESPECIAL', paragrafos: ['As questões 48 a 50 completam Física com associação de resistores, energia elástica e hidrostática.'] }],
+    blocos: [{ id: 'bloco-real-pcma2012aux-q48-q50', nome: 'Questões 48–50 — Física', descricao: 'Parte final do bloco oficial de Física.', notaMinimaBloco: 2, questoesIds: [48,49,50].map((n) => `real-fgvpcma2012aux-q${n}`) }],
+    questoes: QUESTOES_REAIS_FGV_PCMA_2012_AUX_PERICIA_Q48_Q50.map((q) => ({ ...q, textoBaseId: 'txt-real-pcma2012aux-q48-q50', blocoId: 'bloco-real-pcma2012aux-q48-q50' })),
   },
 
 ];

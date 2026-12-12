@@ -409,7 +409,7 @@ export const CadernoLongoPlayer: React.FC<CadernoLongoPlayerProps> = ({ cadernoI
                   <img
                     src={q.imagemBaseUrl}
                     alt={q.imagemBaseAlt || 'Figura oficial associada ao item'}
-                    className="max-h-64 max-w-full rounded-lg border border-slate-200 bg-white object-contain p-2"
+                    className="max-w-full rounded-lg border border-slate-200 bg-white object-contain p-2"
                     loading="lazy"
                   />
                 )}
@@ -598,7 +598,7 @@ export const CadernoLongoPlayer: React.FC<CadernoLongoPlayerProps> = ({ cadernoI
                 <img
                   src={questao.imagemBaseUrl}
                   alt={questao.imagemBaseAlt || 'Figura oficial associada ao item'}
-                  className="mx-auto max-h-[360px] max-w-full object-contain"
+                  className="mx-auto max-w-full object-contain"
                   loading="lazy"
                 />
                 {questao.imagemBaseAlt && (

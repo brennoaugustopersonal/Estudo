@@ -31468,6 +31468,51 @@ export const QUESTOES_REAIS_FGV_PCMA_2012_AUX_PERICIA_Q41_Q47: Questao[] = [
   }),
 ];
 
+export const QUESTOES_REAIS_FGV_PCMA_2012_AUX_PERICIA_Q48_Q50: Questao[] = [
+  itemFgv2012AuxPericia({
+    numero: 48, disciplinaId: 'medicina-legal', disciplinaNome: 'Conhecimentos Específicos — Física',
+    topicoId: 'pcaux2012-q48', topicoNome: "Associação de resistores e potência elétrica",
+    enunciado: "O forno elétrico utilizado para esterilizar instrumentos cirúrgicos, constituído por quatro resistores, todos de mesma resistência R, associados como ilustra o esquema abaixo, desenvolve uma potência P quando ligado sob 110 V. Por necessidade do serviço, esse forno foi transferido para uma ala onde, em qualquer tomada, a tensão é 220 V. Para que, sob 220 V, o forno desenvolva a mesma potência P, os resistores devem ser associados, por exemplo, como mostra o esquema:",
+    imagemBaseUrl: '/provas/pcaux2012/q48-associacoes-resistores.png',
+    imagemBaseAlt: "Esquemas oficiais de associação de resistores da questão 48 da prova FGV PCMA Auxiliar de Perícia 2012.",
+    alternativas: ["Associação mostrada no esquema A da figura oficial.", "Associação mostrada no esquema B da figura oficial.", "Associação mostrada no esquema C da figura oficial.", "Associação mostrada no esquema D da figura oficial.", "Associação mostrada no esquema E da figura oficial."],
+    gabarito: 'B',
+    explicacao: "No circuito original, os quatro resistores estão em paralelo, Req=R/4. Como P=V²/Req, ao dobrar a tensão é preciso quadruplicar a resistência equivalente para manter a potência; a nova equivalente deve ser R. No esquema B, cada par em paralelo vale R/2 e os dois pares em série somam R.",
+    erroComum: "Analisar a potência sem elevar a tensão ao quadrado ou confundir ligações série/paralelo no desenho.",
+    conceito: "Associação de resistores e potência elétrica",
+    armadilha: "A banca usa geometrias de circuito visualmente próximas, mas equivalentes diferentes.",
+    estrategia: "Calcule a resistência equivalente exigida antes de analisar cada esquema.",
+  }),
+  itemFgv2012AuxPericia({
+    numero: 49, disciplinaId: 'medicina-legal', disciplinaNome: 'Conhecimentos Específicos — Física',
+    topicoId: 'pcaux2012-q49', topicoNome: "Trabalho da força elástica",
+    enunciado: "Alguns fisioterapeutas fazem o uso de aparelhos com molas no tratamento de seus pacientes. Para um determinado tratamento, uma mola de comprimento natural igual a 30 cm e constante elástica 100 N/m, é presa a um suporte fixo sobre uma mesa, como mostra a figura 1. Na extremidade livre, prende-se uma bola de borracha, que deve ser puxada pelo paciente até o ponto P da mesa a 70 cm do suporte como mostra a figura 2. Assim que a bola de borracha chega ao ponto P, ela deve ser liberada, ou seja, o paciente deve largar a bola. Na volta, o trabalho realizado pela força elástica enquanto a bola se desloca do ponto P até o ponto Q localizado a 60 cm do suporte é de",
+    imagemBaseUrl: '/provas/pcaux2012/q49-mola-figuras.png',
+    imagemBaseAlt: "Figuras oficiais da mola e das posições P e Q da questão 49 da prova FGV PCMA Auxiliar de Perícia 2012.",
+    alternativas: ["2,0 J", "3,0 J", "3,5 J", "5,0 J", "5,5 J"],
+    gabarito: 'C',
+    explicacao: "Em P, a distensão é 70−30=40 cm=0,40 m; em Q, é 60−30=30 cm=0,30 m. O trabalho da força elástica no retorno é a perda de energia potencial elástica: W=(k/2)(0,40²−0,30²)=50×0,07=3,5 J.",
+    erroComum: "Usar a distância percorrida de 10 cm como se fosse a deformação total da mola.",
+    conceito: "Energia potencial elástica e trabalho",
+    armadilha: "A banca mistura posição medida do suporte com deformação medida a partir do comprimento natural.",
+    estrategia: "Subtraia primeiro o comprimento natural e depois aplique a diferença de energias entre os dois pontos.",
+  }),
+  itemFgv2012AuxPericia({
+    numero: 50, disciplinaId: 'medicina-legal', disciplinaNome: 'Conhecimentos Específicos — Física',
+    topicoId: 'pcaux2012-q50', topicoNome: "Equilíbrio hidrostático em tubo em U",
+    enunciado: "Um tubo em U, muito utilizado nos laboratórios de análises clínicas, de seção uniforme e aberto em ambos os ramos contém mercúrio em equilíbrio hidrostático em sua porção interior, estando as superfícies livres do mercúrio, em ambos os ramos a 26,2 cm das bocas do tubo, como mostra a figura 1. Verte-se água no ramo da esquerda até enchê-lo até a boca, como ilustra a figura 2. Considere a densidade do mercúrio 13,6 g/cm³ e a da água 1 g/cm³. A diferença de nível y entre a superfície livre do mercúrio no ramo da direita e a superfície de separação entre o mercúrio e a água no ramo da esquerda é",
+    imagemBaseUrl: '/provas/pcaux2012/q50-tubo-u-figuras.png',
+    imagemBaseAlt: "Figuras oficiais do tubo em U com mercúrio e água da questão 50 da prova FGV PCMA Auxiliar de Perícia 2012.",
+    alternativas: ["1 cm", "2 cm", "3 cm", "4 cm", "5 cm"],
+    gabarito: 'B',
+    explicacao: "Se o mercúrio desce x no ramo esquerdo e sobe x no direito, a diferença de nível é y=2x. A coluna de água tem altura aproximada 26,2+x cm e equilibra a pressão da diferença de mercúrio: 1·(26,2+x)=13,6·(2x). Resolvendo, 26,2=26,2x, logo x=1 cm e y=2 cm.",
+    erroComum: "Ignorar que o mercúrio sobe no outro ramo quando desce no ramo com água.",
+    conceito: "Equilíbrio hidrostático em tubo em U",
+    armadilha: "A banca explora a dupla movimentação do mercúrio e a diferença de densidades.",
+    estrategia: "Relacione o deslocamento dos dois ramos antes de igualar pressões no mesmo nível.",
+  }),
+];
+
 
 export const QUESTOES_REAIS_OFICIAIS: Questao[] = [
   ...QUESTOES_REAIS_FGV_PCRJ_2021_PERITO_LEGISTA_Q1_Q10,
@@ -31575,6 +31620,7 @@ export const QUESTOES_REAIS_OFICIAIS: Questao[] = [
   ...QUESTOES_REAIS_FGV_PCMA_2012_AUX_PERICIA_Q21_Q30,
   ...QUESTOES_REAIS_FGV_PCMA_2012_AUX_PERICIA_Q31_Q40,
   ...QUESTOES_REAIS_FGV_PCMA_2012_AUX_PERICIA_Q41_Q47,
+  ...QUESTOES_REAIS_FGV_PCMA_2012_AUX_PERICIA_Q48_Q50,
   ...QUESTOES_REAIS_PMMA_2026_CG,
   ...QUESTOES_REAIS_PMMA_2026_CE_Q51_Q75,
   ...QUESTOES_REAIS_PMMA_2026_CE_Q76_Q100,
