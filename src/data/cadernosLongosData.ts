@@ -205,6 +205,7 @@ import {
   QUESTOES_REAIS_FGV_PCRJ_2021_PERITO_LEGISTA_Q41_Q50,
   QUESTOES_REAIS_FGV_PCRJ_2021_PERITO_LEGISTA_Q51_Q60,
   QUESTOES_REAIS_FGV_PCRJ_2021_PERITO_LEGISTA_Q61_Q70,
+  QUESTOES_REAIS_FGV_PCRJ_2021_PERITO_LEGISTA_Q71_Q80,
 } from './questoesReaisOficiais';
 
 type QuestaoCadernoRaw = Omit<
@@ -5646,6 +5647,16 @@ const CADERNOS_COMPLETOS_RAW: CadernoCompletoRaw[] = [
     textosBase: [{ id: 'txt-real-fgvpcrj2021perleg-q61-q70', titulo: 'Recorte oficial q61–70', referencia: 'Caderno oficial FGV PCRJ Perito Legista 2021 — Medicina Legal IV; q67 anulada', categoria: 'LEGISLACAO_ESPECIAL', paragrafos: ['As questões válidas 61 a 70 tratam de exaustão térmica, cianose, infanticídio, fulminação, golpe e contragolpe, sexologia forense e aceleração de parto. A questão 67 foi oficialmente anulada e não entra no recorte.'] }],
     blocos: [{ id: 'bloco-real-fgvpcrj2021perleg-q61-q70', nome: 'Questões válidas 61–70 — Medicina Legal IV', descricao: 'Hipertermia, infanticídio, trauma craniano e sexologia forense.', notaMinimaBloco: 5, questoesIds: ['real-fgvpcrj2021perleg-q61','real-fgvpcrj2021perleg-q62','real-fgvpcrj2021perleg-q63','real-fgvpcrj2021perleg-q64','real-fgvpcrj2021perleg-q65','real-fgvpcrj2021perleg-q66','real-fgvpcrj2021perleg-q68','real-fgvpcrj2021perleg-q69','real-fgvpcrj2021perleg-q70'] }],
     questoes: QUESTOES_REAIS_FGV_PCRJ_2021_PERITO_LEGISTA_Q61_Q70.map((q) => ({ ...q, textoBaseId: 'txt-real-fgvpcrj2021perleg-q61-q70', blocoId: 'bloco-real-fgvpcrj2021perleg-q61-q70' })),
+  },
+
+  {
+    id: 'caderno-real-fgv-pcrj2021perleg-q71-q80', concursoId: 'pcma-investigador',
+    titulo: 'Simulado Real FGV PCRJ Perito Legista 2021 — questões oficiais 71 a 80',
+    subtitulo: 'Recorte oficial verificado da prova FGV PCRJ Perito Legista 2021 Tipo 1 Branca: traumatologia, toxicologia, tanatologia e direito penal aplicado.',
+    banca: 'FGV', anoReferencia: 2021, formato: 'MULTIPLA_ESCOLHA', duracaoMinutos: 30, fatorPenalidade: 0, notaCortePercentual: 50,
+    textosBase: [{ id: 'txt-real-fgvpcrj2021perleg-q71-q80', titulo: 'Recorte oficial q71–80', referencia: 'Caderno oficial FGV PCRJ Perito Legista 2021 — Medicina Legal V', categoria: 'LEGISLACAO_ESPECIAL', paragrafos: ['As questões 71 a 80 tratam de lesões corporais, docimasia, inimputabilidade, parafilias, feridas perfurantes, declaração de óbito, energia balística, toxicologia, afogamento e aborto legal.'] }],
+    blocos: [{ id: 'bloco-real-fgvpcrj2021perleg-q71-q80', nome: 'Questões 71–80 — Medicina Legal V', descricao: 'Traumatologia, toxicologia, docimasia e aborto legal.', notaMinimaBloco: 5, questoesIds: Array.from({ length: 10 }, (_, i) => `real-fgvpcrj2021perleg-q${i + 71}`) }],
+    questoes: QUESTOES_REAIS_FGV_PCRJ_2021_PERITO_LEGISTA_Q71_Q80.map((q) => ({ ...q, textoBaseId: 'txt-real-fgvpcrj2021perleg-q71-q80', blocoId: 'bloco-real-fgvpcrj2021perleg-q71-q80' })),
   },
 
 ];
