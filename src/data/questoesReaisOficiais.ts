@@ -57,6 +57,10 @@ const FONTES = {
     url: 'https://conhecimento.fgv.br/sites/default/files/concursos/pcrn-delegado-de-policia-civil-substituto-deleg-01-tipo-1.pdf',
     nome: 'Caderno oficial FGV — PCRN 2021, Delegado de Polícia Civil Substituto, prova Tipo 1 Branca; gabarito definitivo oficial publicado pela banca',
   },
+  fgvPcrn2020AgenteEscrivao: {
+    url: 'https://conhecimento.fgv.br/sites/default/files/concursos/anexo-sem-titulo-00312-1.pdf',
+    nome: 'Caderno oficial FGV — PCRN 2021, Agente e Escrivão de Polícia Civil Substituto, prova Tipo 1 Branca; gabarito definitivo oficial publicado pela banca',
+  },
   fgvPcam2021Delegado: {
     url: 'https://conhecimento.fgv.br/sites/default/files/concursos/ns001_-_delegado_de_policia_-_4a_classe_prova_objetivans001_tipo_1.pdf',
     nome: 'Caderno oficial FGV — PCAM 2021, Delegado de Polícia 4ª Classe, prova Tipo 1 Branca; gabarito definitivo oficial publicado pela banca',
@@ -1215,6 +1219,18 @@ function itemPcrn2020Delegado(args: Omit<ItemMcOficialInput, 'id' | 'concursoAlv
   });
 }
 
+function itemPcrn2020AgenteEscrivao(args: Omit<ItemMcOficialInput, 'id' | 'concursoAlvo' | 'banca' | 'concursoOrigem' | 'cargoOrigem' | 'ano' | 'fonte'>): Questao {
+  return itemMcOficial({
+    ...args,
+    id: `real-fgvpcrn2020ageesc-q${args.numero}`,
+    concursoAlvo: ['pcma-investigador'],
+    banca: 'FGV',
+    concursoOrigem: 'Polícia Civil do Estado do Rio Grande do Norte (PCRN)',
+    cargoOrigem: 'Agente e Escrivão de Polícia Civil Substituto — Prova Tipo 1 Branca',
+    ano: 2021,
+    fonte: 'fgvPcrn2020AgenteEscrivao',
+  });
+}
 
 function itemPcam2021Delegado(args: Omit<ItemMcOficialInput, 'id' | 'concursoAlvo' | 'banca' | 'concursoOrigem' | 'cargoOrigem' | 'ano' | 'fonte'>): Questao {
   return itemMcOficial({
@@ -41581,7 +41597,121 @@ export const QUESTOES_REAIS_PMMA_2017_SOLDADO_ESP_Q101_Q120: Questao[] = [
   itemPmma2017Esp({ numero: 120, disciplinaId: 'informatica', disciplinaNome: 'Informática', topicoId: 'pmma2017soldadoesp-i120', topicoNome: 'Segurança da informação', textoBase: 'Três situações hipotéticas envolvem sequestro de dados mediante pagamento, computador usado sem conhecimento em ataque e arquivo infectado por worm.', enunciado: 'As três situações apresentadas poderiam ter sido evitadas se um antiadware atualizado e funcional estivesse instalado nos computadores em questão, uma vez que esse é um tipo de programa capaz de evitar infecções e ataques.', gabarito: 'E', explicacao: 'Errado: antiadware não é proteção abrangente contra ransomware, bot e worm; seriam necessárias medidas de segurança mais amplas.', conceito: 'Defesa em profundidade', armadilha: 'Tratar antiadware como antivírus ou solução completa.', estrategia: 'Reconheça limites de cada ferramenta de segurança.' }),
 ];
 
+export const QUESTOES_REAIS_FGV_PCRN_2020_AGENTE_ESCRIVAO_Q1_Q10: Questao[] = [
+  itemPcrn2020AgenteEscrivao({
+    numero: 1, disciplinaId: 'portugues', disciplinaNome: 'Língua Portuguesa',
+    topicoId: 'pcrn2020ageesc-q1', topicoNome: "Coesão explicativa", enunciado: "“É minha opinião que não se deve dizer mal de ninguém, e ainda menos da polícia. A polícia é uma instituição necessária à ordem e à vida da cidade.” (Machado de Assis, A Semana – 1871) Sobre a estruturação desse pensamento de Machado de Assis, a única observação correta é:",
+    alternativas: ["há uma contradição lógica entre os dois períodos que compõem esse pensamento;", "o texto mostra fraco poder argumentativo por tratar-se de uma opinião;", "o segundo período é uma explicação que justifica o período anterior;", "o segmento “e ainda menos da polícia” retifica uma afirmação anterior;", "os dois períodos do texto poderiam trocar de posição sem alteração do sentido global."],
+    gabarito: 'C',
+    explicacao: "O segundo período explica e justifica a opinião inicial: a polícia não deve ser maltratada porque é necessária à ordem e à vida da cidade.",
+    erroComum: 'Confundir a pista gramatical ou semântica decisiva com uma leitura superficialmente plausível do enunciado.',
+    conceito: "Coesão explicativa em interpretação e norma culta.",
+    armadilha: 'A banca aproxima alternativas gramaticalmente aceitáveis ou interpretações parciais da única resposta integralmente correta.',
+    estrategia: 'Volte ao trecho citado, identifique a relação linguística pedida e elimine opções que extrapolam o texto ou violam a norma culta.',
+  }),
+  itemPcrn2020AgenteEscrivao({
+    numero: 2, disciplinaId: 'portugues', disciplinaNome: 'Língua Portuguesa',
+    topicoId: 'pcrn2020ageesc-q2', topicoNome: "Grafia de mal/mau", enunciado: "“É minha opinião que não se deve dizer mal de ninguém, e ainda menos da polícia. A polícia é uma instituição necessária à ordem e à vida da cidade.” (Machado de Assis, A Semana – 1871) Ao redigirmos um texto devemos ter cuidado com a grafia das palavras empregadas; no caso do pensamento de Machado, há o emprego graficamente correto da palavra mal. A frase abaixo em que o emprego da mesma palavra está INCORRETO é:",
+    alternativas: ["O mal é combatido pela polícia;", "O mal-educado nunca é bem-vindo;", "Desrespeitar as leis é um mal hábito;", "Mal chegou a polícia, todos se retiraram;", "Não há mal que sempre dure."],
+    gabarito: 'C',
+    explicacao: "A forma correta seria “mau hábito”, com mau adjetivo contrário de bom; “mal” é inadequado nesse contexto e torna a alternativa incorreta.",
+    erroComum: 'Confundir a pista gramatical ou semântica decisiva com uma leitura superficialmente plausível do enunciado.',
+    conceito: "Grafia de mal/mau em interpretação e norma culta.",
+    armadilha: 'A banca aproxima alternativas gramaticalmente aceitáveis ou interpretações parciais da única resposta integralmente correta.',
+    estrategia: 'Volte ao trecho citado, identifique a relação linguística pedida e elimine opções que extrapolam o texto ou violam a norma culta.',
+  }),
+  itemPcrn2020AgenteEscrivao({
+    numero: 3, disciplinaId: 'portugues', disciplinaNome: 'Língua Portuguesa',
+    topicoId: 'pcrn2020ageesc-q3', topicoNome: "Crase", enunciado: "“É minha opinião que não se deve dizer mal de ninguém, e ainda menos da polícia. A polícia é uma instituição necessária à ordem e à vida da cidade.” (Machado de Assis, A Semana – 1871) Nesse texto, Machado emprega corretamente o acento grave indicativo da crase; a frase abaixo em que esse mesmo acento está empregado de forma adequada é:",
+    alternativas: ["Os clientes pagaram a compra à crédito;", "A ordem é necessária à todo grupo social;", "Ninguém abandonou o local à correr;", "O motorista deu à documentação ao policial;", "Todos os policiais saíram à mesma hora."],
+    gabarito: 'E',
+    explicacao: "Em “à mesma hora”, o acento grave é adequado porque a expressão exige preposição a diante de termo feminino determinado, formando crase.",
+    erroComum: 'Confundir a pista gramatical ou semântica decisiva com uma leitura superficialmente plausível do enunciado.',
+    conceito: "Crase em interpretação e norma culta.",
+    armadilha: 'A banca aproxima alternativas gramaticalmente aceitáveis ou interpretações parciais da única resposta integralmente correta.',
+    estrategia: 'Volte ao trecho citado, identifique a relação linguística pedida e elimine opções que extrapolam o texto ou violam a norma culta.',
+  }),
+  itemPcrn2020AgenteEscrivao({
+    numero: 4, disciplinaId: 'portugues', disciplinaNome: 'Língua Portuguesa',
+    topicoId: 'pcrn2020ageesc-q4', topicoNome: "Coerência textual", enunciado: "Um escritor americano é autor da seguinte frase: “Não grite por socorro à noite. Pode acordar os vizinhos.” Tal frase apresenta um problema textual, que é:",
+    alternativas: ["a falta de coerência;", "a inadequação vocabular;", "a pontuação equivocada;", "a ausência de coesão;", "o desrespeito à norma culta."],
+    gabarito: 'A',
+    explicacao: "A frase é incoerente porque pedir socorro deveria atrair os vizinhos; o humor nasce justamente da contradição lógica entre as duas ideias.",
+    erroComum: 'Confundir a pista gramatical ou semântica decisiva com uma leitura superficialmente plausível do enunciado.',
+    conceito: "Coerência textual em interpretação e norma culta.",
+    armadilha: 'A banca aproxima alternativas gramaticalmente aceitáveis ou interpretações parciais da única resposta integralmente correta.',
+    estrategia: 'Volte ao trecho citado, identifique a relação linguística pedida e elimine opções que extrapolam o texto ou violam a norma culta.',
+  }),
+  itemPcrn2020AgenteEscrivao({
+    numero: 5, disciplinaId: 'portugues', disciplinaNome: 'Língua Portuguesa',
+    topicoId: 'pcrn2020ageesc-q5', topicoNome: "Objetivo do texto", enunciado: "“Scotland Yard é o Departamento de Investigações Criminais da Polícia Metropolitana de Londres. Seu nome vem do nome da rua onde funcionou seu primeiro quartel central e onde, por outro lado, localizou-se o palácio que utilizavam os reis da Escócia quando visitavam a Inglaterra.” (Atrás das palavras, Charlie Lopes) O objetivo principal deste pequeno texto é:",
+    alternativas: ["informar aos leitores o que é a Scotland Yard;", "retirar de circulação informações erradas;", "justificar a denominação da instituição;", "divulgar informações turísticas interessantes;", "localizar a sede da Scotland Yard."],
+    gabarito: 'C',
+    explicacao: "O texto explica principalmente a origem da denominação Scotland Yard, ligando o nome da instituição à rua de seu primeiro quartel central.",
+    erroComum: 'Confundir a pista gramatical ou semântica decisiva com uma leitura superficialmente plausível do enunciado.',
+    conceito: "Objetivo do texto em interpretação e norma culta.",
+    armadilha: 'A banca aproxima alternativas gramaticalmente aceitáveis ou interpretações parciais da única resposta integralmente correta.',
+    estrategia: 'Volte ao trecho citado, identifique a relação linguística pedida e elimine opções que extrapolam o texto ou violam a norma culta.',
+  }),
+  itemPcrn2020AgenteEscrivao({
+    numero: 6, disciplinaId: 'portugues', disciplinaNome: 'Língua Portuguesa',
+    topicoId: 'pcrn2020ageesc-q6', topicoNome: "Referência de pronomes", enunciado: "“Scotland Yard é o Departamento de Investigações Criminais da Polícia Metropolitana de Londres. Seu nome vem do nome da rua onde funcionou seu primeiro quartel central e onde, por outro lado, localizou-se o palácio que utilizavam os reis da Escócia quando visitavam a Inglaterra.” (Atrás das palavras, Charlie Lopes) A afirmação correta sobre um dos termos sublinhados é:",
+    alternativas: ["Seu se refere à Polícia Metropolitana de Londres;", "a primeira ocorrência de onde se refere à cidade de Londres;", "quartel não aparece citada anteriormente, mas se liga a polícia;", "a segunda ocorrência de onde se refere a primeiro quartel central;", "o relativo que tem por antecedente quartel central."],
+    gabarito: 'C',
+    explicacao: "A segunda ocorrência de “onde” retoma “primeiro quartel central”; as demais leituras atribuem referentes incorretos aos termos sublinhados.",
+    erroComum: 'Confundir a pista gramatical ou semântica decisiva com uma leitura superficialmente plausível do enunciado.',
+    conceito: "Referência de pronomes em interpretação e norma culta.",
+    armadilha: 'A banca aproxima alternativas gramaticalmente aceitáveis ou interpretações parciais da única resposta integralmente correta.',
+    estrategia: 'Volte ao trecho citado, identifique a relação linguística pedida e elimine opções que extrapolam o texto ou violam a norma culta.',
+  }),
+  itemPcrn2020AgenteEscrivao({
+    numero: 7, disciplinaId: 'portugues', disciplinaNome: 'Língua Portuguesa',
+    topicoId: 'pcrn2020ageesc-q7', topicoNome: "Imperativo e concordância", enunciado: "O célebre escritor Emerson declarou certa vez: “Cometa um crime e tu descobrirás como o mundo é de vidro.” Para que essa frase esteja enquadrada na norma culta da língua, a forma que lhe devemos dar é:",
+    alternativas: ["Comete um crime e você descobrirá como o mundo é de vidro;", "Cometa um crime e tu vais descobrir como o mundo é de vidro;", "Comete um crime e você vai descobrir como o mundo é de vidro;", "Comete um crime e tu descobrirás como o mundo é de vidro;", "Cometa um crime e descobrirás como o mundo é de vidro."],
+    gabarito: 'D',
+    explicacao: "Na norma culta, o imperativo afirmativo de segunda pessoa é “comete”, mantendo a concordância com “tu descobrirás” no segundo segmento.",
+    erroComum: 'Confundir a pista gramatical ou semântica decisiva com uma leitura superficialmente plausível do enunciado.',
+    conceito: "Imperativo e concordância em interpretação e norma culta.",
+    armadilha: 'A banca aproxima alternativas gramaticalmente aceitáveis ou interpretações parciais da única resposta integralmente correta.',
+    estrategia: 'Volte ao trecho citado, identifique a relação linguística pedida e elimine opções que extrapolam o texto ou violam a norma culta.',
+  }),
+  itemPcrn2020AgenteEscrivao({
+    numero: 8, disciplinaId: 'portugues', disciplinaNome: 'Língua Portuguesa',
+    topicoId: 'pcrn2020ageesc-q8', topicoNome: "Interpretação de frase", enunciado: "Todas as frases abaixo têm o crime como tema; a frase em que se apresenta uma visão positiva do crime é:",
+    alternativas: ["O crime não compensa;", "Vivemos numa época de igualdade. Hoje em dia, por exemplo, todas as classes são criminosas;", "Não entendo como alguns escolhem o crime, quando há tantas maneiras legais de ser desonesto;", "O crime é a extensão lógica de um tipo de comportamento perfeitamente respeitável no mundo dos negócios;", "Há muitos anos cheguei à conclusão de que quase todo crime se deve a um desejo reprimido de expressão estética."],
+    gabarito: 'E',
+    explicacao: "A visão positiva aparece na associação do crime a um desejo de expressão estética, deslocando-o do campo exclusivamente negativo ou moral.",
+    erroComum: 'Confundir a pista gramatical ou semântica decisiva com uma leitura superficialmente plausível do enunciado.',
+    conceito: "Interpretação de frase em interpretação e norma culta.",
+    armadilha: 'A banca aproxima alternativas gramaticalmente aceitáveis ou interpretações parciais da única resposta integralmente correta.',
+    estrategia: 'Volte ao trecho citado, identifique a relação linguística pedida e elimine opções que extrapolam o texto ou violam a norma culta.',
+  }),
+  itemPcrn2020AgenteEscrivao({
+    numero: 9, disciplinaId: 'portugues', disciplinaNome: 'Língua Portuguesa',
+    topicoId: 'pcrn2020ageesc-q9', topicoNome: "Função da fonte documental", enunciado: "No texto 1, o trecho “segundo documentação existente no Museu Nacional do Rio de Janeiro” tem a função de:", textoBase: "A instituição policial brasileira, segundo documentação existente no Museu Nacional do Rio de Janeiro, data de 1530, quando da chegada de Martim Afonso de Sousa enviado ao Brasil – Colônia por D. João III. A pesquisa histórica revela que no dia 20 de novembro de 1530, a polícia brasileira iniciava as suas ações, promovendo justiça e organizando os serviços de ordem pública, como melhor entendesse nas terras conquistadas do Brasil. A partir de então a instituição policial brasileira passou por seguidas reformulações nos anos de 1534, 1538, 1557, 1565, 1566, 1603, e, assim, sucessivamente. Somente em 1808, com a chegada do príncipe Dom João ao Brasil, a polícia começou a ser estruturada, comandada por um delegado e composta por escrivães e agentes.",
+    alternativas: ["mostrar a antiguidade da instituição;", "indicar a importância histórica da polícia;", "revelar a fonte de informação do texto;", "dar credibilidade ao que é dito a seguir;", "valorizar a preservação de documentos."],
+    gabarito: 'D',
+    explicacao: "A menção à documentação do Museu Nacional funciona como recurso de credibilidade, sustentando a informação histórica apresentada a seguir.",
+    erroComum: 'Confundir a pista gramatical ou semântica decisiva com uma leitura superficialmente plausível do enunciado.',
+    conceito: "Função da fonte documental em interpretação e norma culta.",
+    armadilha: 'A banca aproxima alternativas gramaticalmente aceitáveis ou interpretações parciais da única resposta integralmente correta.',
+    estrategia: 'Volte ao trecho citado, identifique a relação linguística pedida e elimine opções que extrapolam o texto ou violam a norma culta.',
+  }),
+  itemPcrn2020AgenteEscrivao({
+    numero: 10, disciplinaId: 'portugues', disciplinaNome: 'Língua Portuguesa',
+    topicoId: 'pcrn2020ageesc-q10', topicoNome: "Valor semântico de conectivos", enunciado: "Os termos sublinhados no texto 1 são conectores, ou seja, ligam partes do texto; a opção abaixo em que o valor semântico de um desses termos NÃO está corretamente indicado é:", textoBase: "A instituição policial brasileira, segundo documentação existente no Museu Nacional do Rio de Janeiro, data de 1530, quando da chegada de Martim Afonso de Sousa enviado ao Brasil – Colônia por D. João III. A pesquisa histórica revela que no dia 20 de novembro de 1530, a polícia brasileira iniciava as suas ações, promovendo justiça e organizando os serviços de ordem pública, como melhor entendesse nas terras conquistadas do Brasil. A partir de então a instituição policial brasileira passou por seguidas reformulações nos anos de 1534, 1538, 1557, 1565, 1566, 1603, e, assim, sucessivamente. Somente em 1808, com a chegada do príncipe Dom João ao Brasil, a polícia começou a ser estruturada, comandada por um delegado e composta por escrivães e agentes.",
+    alternativas: ["segundo = conformidade;", "quando = tempo;", "como = conformidade;", "assim = modo;", "com = companhia."],
+    gabarito: 'E',
+    explicacao: "O conectivo “com” não indica companhia no trecho; introduz circunstância associada à chegada do príncipe, não um acompanhante literal.",
+    erroComum: 'Confundir a pista gramatical ou semântica decisiva com uma leitura superficialmente plausível do enunciado.',
+    conceito: "Valor semântico de conectivos em interpretação e norma culta.",
+    armadilha: 'A banca aproxima alternativas gramaticalmente aceitáveis ou interpretações parciais da única resposta integralmente correta.',
+    estrategia: 'Volte ao trecho citado, identifique a relação linguística pedida e elimine opções que extrapolam o texto ou violam a norma culta.',
+  }),
+];
+
 export const QUESTOES_REAIS_OFICIAIS: Questao[] = [
+  ...QUESTOES_REAIS_FGV_PCRN_2020_AGENTE_ESCRIVAO_Q1_Q10,
   ...QUESTOES_REAIS_FGV_PCRJ_2021_PERITO_LEGISTA_Q1_Q10,
   ...QUESTOES_REAIS_FGV_PCRJ_2021_PERITO_LEGISTA_Q11_Q20,
   ...QUESTOES_REAIS_FGV_PCRJ_2021_PERITO_LEGISTA_Q21_Q30,

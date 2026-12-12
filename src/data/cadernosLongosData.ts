@@ -58,6 +58,7 @@ import {
   QUESTOES_REAIS_FGV_PCRJ_2021_INSPETOR_Q71_Q80,
   QUESTOES_REAIS_FGV_PCRJ_2021_INSPETOR_Q81_Q90,
   QUESTOES_REAIS_FGV_PCRJ_2021_INSPETOR_Q91_Q100,
+  QUESTOES_REAIS_FGV_PCRN_2020_AGENTE_ESCRIVAO_Q1_Q10,
   QUESTOES_REAIS_FGV_PCRN_2020_DELEGADO_Q1_Q10,
   QUESTOES_REAIS_FGV_PCRN_2020_DELEGADO_Q11_Q20,
   QUESTOES_REAIS_FGV_PCRN_2020_DELEGADO_Q21_Q30,
@@ -6732,6 +6733,16 @@ const CADERNOS_COMPLETOS_RAW: CadernoCompletoRaw[] = [
     textosBase: [{ id: 'txt-real-pmma2017-soldado-esp-q101-q120', titulo: 'Conhecimentos Específicos — itens 101 a 120', referencia: 'Caderno oficial Cebraspe PMMA 2017 Específicos · itens 101 a 120', categoria: 'LEGISLACAO_ESPECIAL', paragrafos: ['Itens incluídos: 101 a 120, completos.', 'Os itens 108 a 112 incorporam recorte visual oficial do Gerenciador de Tarefas usado pela banca.', 'Gabarito definitivo oficial Cebraspe de 19/01/2018 verificado.'] }],
     blocos: [{ id: 'bloco-real-pmma2017-soldado-esp-q101-q120', nome: 'Itens 101–120 — Informática e segurança', descricao: 'Protocolos, software livre, hardware, backup, ransomware, bot e worm.', notaMinimaBloco: 10, questoesIds: QUESTOES_REAIS_PMMA_2017_SOLDADO_ESP_Q101_Q120.map((q) => q.id) }],
     questoes: QUESTOES_REAIS_PMMA_2017_SOLDADO_ESP_Q101_Q120.map((q) => ({ ...q, textoBaseId: 'txt-real-pmma2017-soldado-esp-q101-q120', blocoId: 'bloco-real-pmma2017-soldado-esp-q101-q120' })),
+  },
+
+  {
+    id: 'caderno-real-pcrn2021-agente-escrivao-q1-q10', concursoId: 'pcma-investigador',
+    titulo: 'Simulado Real PCRN Agente/Escrivão 2021 — Português q1 a q10',
+    subtitulo: 'Recorte oficial verificado FGV da prova PCRN Agente e Escrivão 2021: interpretação, coerência, crase, grafia e conectivos.',
+    banca: 'FGV', anoReferencia: 2021, formato: 'MULTIPLA_ESCOLHA', duracaoMinutos: 25, fatorPenalidade: 0, notaCortePercentual: 50,
+    textosBase: [{ id: 'txt-real-pcrn2021-ageesc-q1-q10', titulo: 'Português — questões 1 a 10', referencia: 'Caderno oficial FGV PCRN Agente/Escrivão 2021 — questões 1 a 10', categoria: 'PORTUGUES', paragrafos: ['Questões incluídas: 1 a 10, completas.', 'Texto 1 transcrito nas questões 9 e 10 quando necessário à resolução.', 'Gabarito definitivo oficial FGV verificado: C,C,E,A,C,C,D,E,D,E.'] }],
+    blocos: [{ id: 'bloco-real-pcrn2021-ageesc-q1-q10', nome: 'Questões 1–10 — Língua Portuguesa', descricao: 'Interpretação de texto, coesão, grafia, crase, concordância e conectivos.', notaMinimaBloco: 5, questoesIds: QUESTOES_REAIS_FGV_PCRN_2020_AGENTE_ESCRIVAO_Q1_Q10.map((q) => q.id) }],
+    questoes: QUESTOES_REAIS_FGV_PCRN_2020_AGENTE_ESCRIVAO_Q1_Q10.map((q) => ({ ...q, textoBaseId: 'txt-real-pcrn2021-ageesc-q1-q10', blocoId: 'bloco-real-pcrn2021-ageesc-q1-q10' })),
   },
 
 ];
