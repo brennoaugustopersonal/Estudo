@@ -17,6 +17,7 @@ import {
   QUESTOES_REAIS_FGV_PCMA_2012_PERITO_Q21_Q30,
   QUESTOES_REAIS_FGV_PCMA_2012_PERITO_Q31_Q40,
   QUESTOES_REAIS_FGV_PCMA_2012_PERITO_Q41_Q50,
+  QUESTOES_REAIS_FGV_PCMA_2012_PERITO_Q51_Q60,
   QUESTOES_REAIS_FGV_PCMA_2012_Q11_Q20,
   QUESTOES_REAIS_FGV_PCRJ_2021_Q1_Q10,
   QUESTOES_REAIS_FGV_PCRJ_2021_Q11_Q20,
@@ -5923,6 +5924,16 @@ const CADERNOS_COMPLETOS_RAW: CadernoCompletoRaw[] = [
     textosBase: [{ id: 'txt-real-pcma2012perito-q41-q50', titulo: 'Recorte oficial q41–50', referencia: 'Caderno oficial FGV PCMA Perito Criminal 2012 — Física/Química', categoria: 'LEGISLACAO_ESPECIAL', paragrafos: ['Questões válidas incluídas: 41, 42, 43, 45, 46, 47, 48, 49 e 50.', 'A questão 44 foi oficialmente anulada e não integra o recorte.', 'As figuras oficiais das questões 43, 45, 46 e 50 foram extraídas do caderno e incluídas nos itens.'] }],
     blocos: [{ id: 'bloco-real-pcma2012perito-q41-q50', nome: 'Questões válidas 41–50 — Física e Química', descricao: 'Eletrostática, dinâmica, energia, termodinâmica, espelhos, estados físicos e derivatização orgânica.', notaMinimaBloco: 4.5, questoesIds: [41,42,43,45,46,47,48,49,50].map((n) => `real-fgvpcma2012perito-q${n}`) }],
     questoes: QUESTOES_REAIS_FGV_PCMA_2012_PERITO_Q41_Q50.map((q) => ({ ...q, textoBaseId: 'txt-real-pcma2012perito-q41-q50', blocoId: 'bloco-real-pcma2012perito-q41-q50' })),
+  },
+
+  {
+    id: 'caderno-real-fgv-pcma2012perito-q51-q60', concursoId: 'pcma-investigador',
+    titulo: 'Simulado Real FGV PCMA Perito Criminal 2012 — questões oficiais 51 a 60',
+    subtitulo: 'Recorte oficial verificado da prova FGV PCMA Perito Criminal 2012 Tipo 1 Branca: final de Química e início de Biologia.',
+    banca: 'FGV', anoReferencia: 2012, formato: 'MULTIPLA_ESCOLHA', duracaoMinutos: 30, fatorPenalidade: 0, notaCortePercentual: 50,
+    textosBase: [{ id: 'txt-real-pcma2012perito-q51-q60', titulo: 'Recorte oficial q51–60', referencia: 'Caderno oficial FGV PCMA Perito Criminal 2012 — Química/Biologia', categoria: 'LEGISLACAO_ESPECIAL', paragrafos: ['Questões incluídas: 51 a 60, completas.', 'As figuras oficiais das questões 55 e 60 foram extraídas do caderno e incluídas nos itens.'] }],
+    blocos: [{ id: 'bloco-real-pcma2012perito-q51-q60', nome: 'Questões 51–60 — Química e Biologia', descricao: 'Gases, isótopos, análise qualitativa, redox, acidez, grafeno, osmose, cartilagem, autólise e citologia.', notaMinimaBloco: 5, questoesIds: [51,52,53,54,55,56,57,58,59,60].map((n) => `real-fgvpcma2012perito-q${n}`) }],
+    questoes: QUESTOES_REAIS_FGV_PCMA_2012_PERITO_Q51_Q60.map((q) => ({ ...q, textoBaseId: 'txt-real-pcma2012perito-q51-q60', blocoId: 'bloco-real-pcma2012perito-q51-q60' })),
   },
 
 ];
