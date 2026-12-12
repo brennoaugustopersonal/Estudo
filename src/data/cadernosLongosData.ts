@@ -246,6 +246,7 @@ import {
   QUESTOES_REAIS_PMAM_2021_SOLDADO_Q41_Q50,
   QUESTOES_REAIS_PMAM_2021_SOLDADO_Q51_Q60,
   QUESTOES_REAIS_PMAM_2021_OFICIAL_Q1_Q10,
+  QUESTOES_REAIS_PMAM_2021_OFICIAL_Q11_Q20,
   QUESTOES_REAIS_PMMA_2012_BOMBEIRO_Q51_Q60,
   QUESTOES_REAIS_PMMA_2012_COMBATENTE_Q31_Q40,
   QUESTOES_REAIS_PMMA_2012_COMBATENTE_Q41_Q50,
@@ -6509,6 +6510,17 @@ const CADERNOS_COMPLETOS_RAW: CadernoCompletoRaw[] = [
     textosBase: [{ id: 'txt-real-pmam2021-oficial-q1-q10', titulo: 'Língua Portuguesa — questões oficiais 1 a 10', referencia: 'Caderno oficial FGV PMAM Aluno Oficial 2021 · questões 1 a 10', categoria: 'PORTUGUES', paragrafos: ['Texto base oficial das questões 1 a 3: “Os deuses certamente não revelaram tudo aos mortais desde o princípio, mas, procurando, os homens encontram pouco a pouco o melhor”. (Xenófanes, poeta e filósofo grego)', 'Questões incluídas: 1 a 10, completas.', 'Gabarito definitivo oficial FGV retificado em 26/04/2022 verificado para Tipo 1 Branca.'] }],
     blocos: [{ id: 'bloco-real-pmam2021-oficial-portugues-q1-q10', nome: 'Questões 1–10 — Língua Portuguesa', descricao: 'Interpretação, gramática e estratégias argumentativas.', notaMinimaBloco: 5, questoesIds: QUESTOES_REAIS_PMAM_2021_OFICIAL_Q1_Q10.map((q) => q.id) }],
     questoes: QUESTOES_REAIS_PMAM_2021_OFICIAL_Q1_Q10.map((q) => ({ ...q, textoBaseId: 'txt-real-pmam2021-oficial-q1-q10', blocoId: 'bloco-real-pmam2021-oficial-portugues-q1-q10' })),
+  },
+
+  {
+    id: 'caderno-real-pmam2021-oficial-q11-q20',
+    concursoId: 'pmma-soldado',
+    titulo: 'Simulado Real PMAM Aluno Oficial 2021 — questões oficiais 11 a 20',
+    subtitulo: 'Recorte oficial verificado FGV da prova Aluno Oficial da PM 2021 Tipo 1 Branca: Geografia e História do Amazonas.',
+    banca: 'FGV', anoReferencia: 2021, formato: 'MULTIPLA_ESCOLHA', duracaoMinutos: 30, fatorPenalidade: 0, notaCortePercentual: 50,
+    textosBase: [{ id: 'txt-real-pmam2021-oficial-q11-q20', titulo: 'Geografia e História — questões oficiais 11 a 20', referencia: 'Caderno oficial FGV PMAM Aluno Oficial 2021 · questões 11 a 20', categoria: 'LEGISLACAO_ESPECIAL', paragrafos: ['Questões incluídas: 11 a 20, completas.', 'Questão 15 acompanhada do mapa oficial de rodovias/eixos viários amazônicos.', 'Gabarito definitivo oficial FGV retificado em 26/04/2022 verificado para Tipo 1 Branca.'] }],
+    blocos: [{ id: 'bloco-real-pmam2021-oficial-geografia-historia', nome: 'Questões 11–20 — Geografia e História do Amazonas', descricao: 'Modelo de desenvolvimento, ciclagem, clima, rodovias, expedições, autonomismo, pombalino, belle époque e borracha.', notaMinimaBloco: 5, questoesIds: QUESTOES_REAIS_PMAM_2021_OFICIAL_Q11_Q20.map((q) => q.id) }],
+    questoes: QUESTOES_REAIS_PMAM_2021_OFICIAL_Q11_Q20.map((q) => ({ ...q, textoBaseId: 'txt-real-pmam2021-oficial-q11-q20', blocoId: 'bloco-real-pmam2021-oficial-geografia-historia' })),
   },
 
 ];
