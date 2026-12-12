@@ -12,6 +12,7 @@ import {
   QUESTOES_REAIS_DEPEN_2020_I22_I30,
   QUESTOES_REAIS_FGV_PCMA_2012,
   QUESTOES_REAIS_FGV_PCMA_2012_Q1_Q10,
+  QUESTOES_REAIS_FGV_PCMA_2012_PERITO_Q1_Q10,
   QUESTOES_REAIS_FGV_PCMA_2012_Q11_Q20,
   QUESTOES_REAIS_FGV_PCRJ_2021_Q1_Q10,
   QUESTOES_REAIS_FGV_PCRJ_2021_Q11_Q20,
@@ -5834,6 +5835,24 @@ const CADERNOS_COMPLETOS_RAW: CadernoCompletoRaw[] = [
     textosBase: [{ id: 'txt-real-pcma2012aux-q61-q70', titulo: 'Recorte oficial q61–70', referencia: 'Caderno oficial FGV PCMA Auxiliar de Perícia Médica Legal 2012 — Biologia', categoria: 'LEGISLACAO_ESPECIAL', paragrafos: ['As questões 61 a 70 cobrem entomologia forense, probabilidade, parasitologia, luminal, circulação, evolução, heredogramas, ecologia, produtividade e meiose.'] }],
     blocos: [{ id: 'bloco-real-pcma2012aux-q61-q70', nome: 'Questões 61–70 — Biologia', descricao: 'Bloco oficial completo de Biologia.', notaMinimaBloco: 5, questoesIds: [61,62,63,64,65,66,67,68,69,70].map((n) => `real-fgvpcma2012aux-q${n}`) }],
     questoes: QUESTOES_REAIS_FGV_PCMA_2012_AUX_PERICIA_Q61_Q70.map((q) => ({ ...q, textoBaseId: 'txt-real-pcma2012aux-q61-q70', blocoId: 'bloco-real-pcma2012aux-q61-q70' })),
+  },
+  {
+    id: 'caderno-real-fgv-pcma2012perito-q01-q10',
+    concursoId: 'pcma-investigador',
+    titulo: 'Simulado Real FGV PCMA Perito Criminal 2012 — questões oficiais 1 a 10',
+    subtitulo: 'Recorte oficial verificado da prova FGV de Perito Criminal PCMA 2012: dez questões completas de Língua Portuguesa, incluindo charge, cartaz, gráfico e textos-base oficiais.',
+    banca: 'FGV',
+    anoReferencia: 2012,
+    formato: 'MULTIPLA_ESCOLHA',
+    duracaoMinutos: 25,
+    fatorPenalidade: 0,
+    notaCortePercentual: 50,
+    textosBase: [
+      { id: 'txt-real-fgv2012perito-politicas-seguranca', titulo: 'Políticas Públicas de Segurança no Brasil — Cláudio C. Beato Filho', referencia: 'Caderno oficial FGV PCMA 2012 · texto das questões 4 a 8', categoria: 'PORTUGUES', paragrafos: ['Parece que uma das razões do fracasso e da inexistência de políticas nessa área reside num plano puramente cognitivo. A proposição de políticas públicas de segurança, no Brasil, consiste num movimento pendular, oscilando entre a reforma social e a dissuasão individual. A ideia da reforma decorre da crença de que o crime resulta de fatores socioeconômicos que bloqueiam o acesso a meios legítimos de se ganhar a vida. Esta deterioração das condições de vida traduz-se no acesso restrito de alguns setores da população a oportunidades no mercado de trabalho e de bens e serviços, assim como na má socialização a que são submetidos nos âmbitos familiar, escolar e na convivência com subgrupos desviantes. Consequentemente, propostas de controle da criminalidade passam inevitavelmente tanto por reformas sociais de profundidade como por reformas individuais voltadas a reeducar e ressocializar criminosos para o convívio em sociedade.', 'A par das políticas convencionais de geração de empregos e combate à fome e à miséria, ações de cunho assistencialista visariam minimizar os efeitos mais imediatos da carência, além de incutir em jovens candidatos potenciais ao crime novos valores através da educação, da prática de esportes, do ensino profissionalizante e do aprendizado de artes e na convivência pacífica e harmoniosa com seus semelhantes. Quando isto já não é mais possível, que se reformem então aqueles indivíduos que caíram no mundo do crime através do trabalho e da reeducação nas prisões.'] },
+      { id: 'txt-real-fgv2012perito-enem', titulo: 'Segurança no processo do Enem 2012', referencia: 'Caderno oficial FGV PCMA 2012 · texto das questões 9 a 12', categoria: 'PORTUGUES', paragrafos: ['A Polícia Militar de Mato Grosso do Sul vai disponibilizar 1.200 homens e mulheres para garantir a segurança no processo do Exame Nacional do Ensino Médio 2012, que será aplicado no sábado (3) e no domingo (4). Os policiais estarão em todos os locais de provas. Também haverá escoltas para transporte de cadernos e cartões-respostas.', 'A operação começa amanhã (1º), devido à interiorização das provas. Os cadernos saem da distribuição no 18º Blog transportados pela Empresa de Correios e Telégrafos para os 40 municípios do interior que irão realizar o exame. Todo o trajeto será feito com escolta policial. Os PMs ainda farão a guarda dos locais de armazenamento. A PM irá acompanhar o transporte dos cadernos do centro de distribuição para os locais de exame, ficará de prontidão e depois escoltará o retorno dos cartões-respostas.'] },
+    ],
+    blocos: [{ id: 'bloco-real-fgv2012perito-portugues-q1-q10', nome: 'Questões 1–10 — Língua Portuguesa', descricao: 'Charge, cartaz, gráfico, interpretação, referenciação, tipologia e tempos verbais.', notaMinimaBloco: 5, questoesIds: QUESTOES_REAIS_FGV_PCMA_2012_PERITO_Q1_Q10.map((q) => q.id) }],
+    questoes: QUESTOES_REAIS_FGV_PCMA_2012_PERITO_Q1_Q10.map((q) => ({ ...q, textoBaseId: Number(q.numeroOriginal) <= 8 ? 'txt-real-fgv2012perito-politicas-seguranca' : 'txt-real-fgv2012perito-enem', blocoId: 'bloco-real-fgv2012perito-portugues-q1-q10' })),
   },
 
 ];
