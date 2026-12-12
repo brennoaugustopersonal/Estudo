@@ -89,6 +89,7 @@ import {
   QUESTOES_REAIS_FGV_PCMA_2012_ESCRIVAO_Q41_Q70,
   QUESTOES_REAIS_FGV_PCMA_2012_AUX_PERICIA_Q1_Q10,
   QUESTOES_REAIS_FGV_PCMA_2012_AUX_PERICIA_Q11_Q20,
+  QUESTOES_REAIS_FGV_PCMA_2012_AUX_PERICIA_Q21_Q30,
   QUESTOES_REAIS_PCMA_2018,
   QUESTOES_REAIS_PCMA_DELEGADO_2018_Q1_Q20,
   QUESTOES_REAIS_PCMA_DELEGADO_2018_Q21_Q30,
@@ -5768,6 +5769,16 @@ const CADERNOS_COMPLETOS_RAW: CadernoCompletoRaw[] = [
     textosBase: [{ id: 'txt-real-pcma2012aux-q11-q20', titulo: 'Recorte oficial q11–20', referencia: 'Caderno oficial FGV PCMA Auxiliar de Perícia Médica Legal 2012 — Língua Portuguesa', categoria: 'PORTUGUES', paragrafos: ['As questões válidas 11 a 20 retomam o texto “As causas da violência urbana” e cobram inferência, regência, pontuação, concordância e valores semânticos. A questão 15 foi anulada oficialmente e ficou fora do recorte.'] }],
     blocos: [{ id: 'bloco-real-pcma2012aux-q11-q20', nome: 'Questões válidas 11–20 — Língua Portuguesa', descricao: 'Itens finais de Português; q15 anulada oficialmente fora.', notaMinimaBloco: 5, questoesIds: [11,12,13,14,16,17,18,19,20].map((n) => `real-fgvpcma2012aux-q${n}`) }],
     questoes: QUESTOES_REAIS_FGV_PCMA_2012_AUX_PERICIA_Q11_Q20.map((q) => ({ ...q, textoBaseId: 'txt-real-pcma2012aux-q11-q20', blocoId: 'bloco-real-pcma2012aux-q11-q20' })),
+  },
+
+  {
+    id: 'caderno-real-fgv-pcma2012aux-q21-q30', concursoId: 'pcma-investigador',
+    titulo: 'Simulado Real FGV PCMA Auxiliar de Perícia 2012 — questões oficiais 21 a 30',
+    subtitulo: 'Recorte oficial verificado da prova FGV PCMA Auxiliar de Perícia Médica Legal 2012 Tipo 1 Branca: Raciocínio Lógico-quantitativo.',
+    banca: 'FGV', anoReferencia: 2012, formato: 'MULTIPLA_ESCOLHA', duracaoMinutos: 30, fatorPenalidade: 0, notaCortePercentual: 50,
+    textosBase: [{ id: 'txt-real-pcma2012aux-q21-q30', titulo: 'Recorte oficial q21–30', referencia: 'Caderno oficial FGV PCMA Auxiliar de Perícia Médica Legal 2012 — Raciocínio Lógico-quantitativo', categoria: 'LEGISLACAO_ESPECIAL', paragrafos: ['As questões 21 a 30 cobrem contagem, probabilidade, porcentagem, conjuntos, vetores e trigonometria básica.'] }],
+    blocos: [{ id: 'bloco-real-pcma2012aux-q21-q30', nome: 'Questões 21–30 — Raciocínio Lógico-quantitativo', descricao: 'Bloco oficial completo de matemática/raciocínio lógico.', notaMinimaBloco: 5, questoesIds: [21,22,23,24,25,26,27,28,29,30].map((n) => `real-fgvpcma2012aux-q${n}`) }],
+    questoes: QUESTOES_REAIS_FGV_PCMA_2012_AUX_PERICIA_Q21_Q30.map((q) => ({ ...q, textoBaseId: 'txt-real-pcma2012aux-q21-q30', blocoId: 'bloco-real-pcma2012aux-q21-q30' })),
   },
 
 ];
