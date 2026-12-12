@@ -247,6 +247,7 @@ import {
   QUESTOES_REAIS_PMAM_2021_SOLDADO_Q51_Q60,
   QUESTOES_REAIS_PMAM_2021_OFICIAL_Q1_Q10,
   QUESTOES_REAIS_PMAM_2021_OFICIAL_Q11_Q20,
+  QUESTOES_REAIS_PMAM_2021_OFICIAL_Q21_Q25,
   QUESTOES_REAIS_PMMA_2012_BOMBEIRO_Q51_Q60,
   QUESTOES_REAIS_PMMA_2012_COMBATENTE_Q31_Q40,
   QUESTOES_REAIS_PMMA_2012_COMBATENTE_Q41_Q50,
@@ -6521,6 +6522,17 @@ const CADERNOS_COMPLETOS_RAW: CadernoCompletoRaw[] = [
     textosBase: [{ id: 'txt-real-pmam2021-oficial-q11-q20', titulo: 'Geografia e História — questões oficiais 11 a 20', referencia: 'Caderno oficial FGV PMAM Aluno Oficial 2021 · questões 11 a 20', categoria: 'LEGISLACAO_ESPECIAL', paragrafos: ['Questões incluídas: 11 a 20, completas.', 'Questão 15 acompanhada do mapa oficial de rodovias/eixos viários amazônicos.', 'Gabarito definitivo oficial FGV retificado em 26/04/2022 verificado para Tipo 1 Branca.'] }],
     blocos: [{ id: 'bloco-real-pmam2021-oficial-geografia-historia', nome: 'Questões 11–20 — Geografia e História do Amazonas', descricao: 'Modelo de desenvolvimento, ciclagem, clima, rodovias, expedições, autonomismo, pombalino, belle époque e borracha.', notaMinimaBloco: 5, questoesIds: QUESTOES_REAIS_PMAM_2021_OFICIAL_Q11_Q20.map((q) => q.id) }],
     questoes: QUESTOES_REAIS_PMAM_2021_OFICIAL_Q11_Q20.map((q) => ({ ...q, textoBaseId: 'txt-real-pmam2021-oficial-q11-q20', blocoId: 'bloco-real-pmam2021-oficial-geografia-historia' })),
+  },
+
+  {
+    id: 'caderno-real-pmam2021-oficial-q21-q25',
+    concursoId: 'pmma-soldado',
+    titulo: 'Simulado Real PMAM Aluno Oficial 2021 — questões oficiais 21 a 25',
+    subtitulo: 'Recorte oficial verificado FGV da prova Aluno Oficial da PM 2021 Tipo 1 Branca: início de Legislação Institucional.',
+    banca: 'FGV', anoReferencia: 2021, formato: 'MULTIPLA_ESCOLHA', duracaoMinutos: 15, fatorPenalidade: 0, notaCortePercentual: 50,
+    textosBase: [{ id: 'txt-real-pmam2021-oficial-q21-q25', titulo: 'Legislação Institucional — questões oficiais 21 a 25', referencia: 'Caderno oficial FGV PMAM Aluno Oficial 2021 · questões 21 a 25', categoria: 'LEGISLACAO_ESPECIAL', paragrafos: ['Questões incluídas: 21 a 25, completas.', 'Gabarito definitivo oficial FGV retificado em 26/04/2022 verificado para Tipo 1 Branca.'] }],
+    blocos: [{ id: 'bloco-real-pmam2021-oficial-legislacao-q21-q25', nome: 'Questões 21–25 — Legislação Institucional', descricao: 'Hierarquia, disciplina, prisão, licença, reversão e estrutura de execução.', notaMinimaBloco: 3, questoesIds: QUESTOES_REAIS_PMAM_2021_OFICIAL_Q21_Q25.map((q) => q.id) }],
+    questoes: QUESTOES_REAIS_PMAM_2021_OFICIAL_Q21_Q25.map((q) => ({ ...q, textoBaseId: 'txt-real-pmam2021-oficial-q21-q25', blocoId: 'bloco-real-pmam2021-oficial-legislacao-q21-q25' })),
   },
 
 ];
