@@ -282,7 +282,7 @@ import {
 import { CADERNOS_COMPLETOS_DATA } from '../data/cadernosLongosData';
 
 test('questões reais oficiais possuem procedência, gabarito e comentário por alternativa', () => {
-  assert.equal(QUESTOES_REAIS_OFICIAIS.length, 2644);
+  assert.equal(QUESTOES_REAIS_OFICIAIS.length, 2642);
   assert.ok(QUESTOES_REAIS_OFICIAIS.every((q) => q.tipo === 'REAL'));
   assert.ok(QUESTOES_REAIS_OFICIAIS.every((q) => q.fonteOficialUrl.startsWith('https://')));
   assert.ok(QUESTOES_REAIS_OFICIAIS.every((q) => q.explicacao.length > 40));
@@ -291,7 +291,7 @@ test('questões reais oficiais possuem procedência, gabarito e comentário por 
   assert.ok(QUESTOES_REAIS_OFICIAIS.every((q) => idsBanco.has(q.id)), 'todas as questões reais devem entrar no banco geral');
   assert.equal(
     QUESTOES_DATA.filter((q) => q.tipo === 'REAL').length,
-    2644,
+    2642,
     'somente questões com caderno e gabarito oficial verificados podem permanecer como REAL'
   );
 
@@ -783,8 +783,8 @@ assert.deepEqual(QUESTOES_REAIS_PMMA_2012_COMBATENTE_Q11_Q20.map((q) => q.numero
 assert.deepEqual(QUESTOES_REAIS_PMMA_2012_COMBATENTE_Q11_Q20.map((q) => q.gabaritoOficial), ['D','A','B','C','C','A','E','D','B','E']);
 assert.deepEqual(QUESTOES_REAIS_PMMA_2012_COMBATENTE_Q21_Q30.map((q) => q.numeroOriginal), [21,22,23,24,25,26,27,28,29,30]);
 assert.deepEqual(QUESTOES_REAIS_PMMA_2012_COMBATENTE_Q21_Q30.map((q) => q.gabaritoOficial), ['D','C','B','D','B','C','E','A','D','A']);
-assert.deepEqual(QUESTOES_REAIS_PMMA_2012_COMBATENTE_Q31_Q40.map((q) => q.numeroOriginal), Array.from({ length: 10 }, (_, i) => 31 + i));
-assert.deepEqual(QUESTOES_REAIS_PMMA_2012_COMBATENTE_Q31_Q40.map((q) => q.gabaritoOficial), ['E','B','A','D','C','B','B','C','D','C']);
+assert.deepEqual(QUESTOES_REAIS_PMMA_2012_COMBATENTE_Q31_Q40.map((q) => q.numeroOriginal), [31,32,33,34,35,36,37,40]);
+assert.deepEqual(QUESTOES_REAIS_PMMA_2012_COMBATENTE_Q31_Q40.map((q) => q.gabaritoOficial), ['E','B','A','D','C','B','B','C']);
 assert.deepEqual(QUESTOES_REAIS_PMMA_2012_COMBATENTE_Q41_Q50.map((q) => q.numeroOriginal), Array.from({ length: 10 }, (_, i) => 41 + i));
 assert.deepEqual(QUESTOES_REAIS_PMMA_2012_COMBATENTE_Q41_Q50.map((q) => q.gabaritoOficial), ['E','E','C','B','B','A','E','D','C','D']);
 assert.deepEqual(QUESTOES_REAIS_PMMA_2012_COMBATENTE_Q51_Q60.map((q) => q.numeroOriginal), Array.from({ length: 10 }, (_, i) => 51 + i));
