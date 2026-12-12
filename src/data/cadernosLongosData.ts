@@ -250,6 +250,7 @@ import {
   QUESTOES_REAIS_PMAM_2021_OFICIAL_Q21_Q25,
   QUESTOES_REAIS_PMAM_2021_OFICIAL_Q26_Q30,
   QUESTOES_REAIS_PMAM_2021_OFICIAL_Q31_Q34,
+  QUESTOES_REAIS_PMAM_2021_OFICIAL_Q35_Q40,
   QUESTOES_REAIS_PMMA_2012_BOMBEIRO_Q51_Q60,
   QUESTOES_REAIS_PMMA_2012_COMBATENTE_Q31_Q40,
   QUESTOES_REAIS_PMMA_2012_COMBATENTE_Q41_Q50,
@@ -6557,6 +6558,17 @@ const CADERNOS_COMPLETOS_RAW: CadernoCompletoRaw[] = [
     textosBase: [{ id: 'txt-real-pmam2021-oficial-q31-q34', titulo: 'Informática — questões oficiais 31 a 34', referencia: 'Caderno oficial FGV PMAM Aluno Oficial 2021 · questões 31 a 34', categoria: 'LEGISLACAO_ESPECIAL', paragrafos: ['Questões incluídas: 31 a 34, completas.', 'Gabarito definitivo oficial FGV retificado em 26/04/2022 verificado para Tipo 1 Branca.'] }],
     blocos: [{ id: 'bloco-real-pmam2021-oficial-informatica-q31-q34', nome: 'Questões 31–34 — Informática', descricao: 'Excel, Windows Explorer, extensões e Prompt de Comando.', notaMinimaBloco: 2, questoesIds: QUESTOES_REAIS_PMAM_2021_OFICIAL_Q31_Q34.map((q) => q.id) }],
     questoes: QUESTOES_REAIS_PMAM_2021_OFICIAL_Q31_Q34.map((q) => ({ ...q, textoBaseId: 'txt-real-pmam2021-oficial-q31-q34', blocoId: 'bloco-real-pmam2021-oficial-informatica-q31-q34' })),
+  },
+
+  {
+    id: 'caderno-real-pmam2021-oficial-q35-q40',
+    concursoId: 'pmma-soldado',
+    titulo: 'Simulado Real PMAM Aluno Oficial 2021 — questões oficiais 35 a 40',
+    subtitulo: 'Recorte oficial verificado FGV da prova Aluno Oficial da PM 2021 Tipo 1 Branca: Direito Constitucional.',
+    banca: 'FGV', anoReferencia: 2021, formato: 'MULTIPLA_ESCOLHA', duracaoMinutos: 20, fatorPenalidade: 0, notaCortePercentual: 50,
+    textosBase: [{ id: 'txt-real-pmam2021-oficial-q35-q40', titulo: 'Direito Constitucional — questões oficiais 35 a 40', referencia: 'Caderno oficial FGV PMAM Aluno Oficial 2021 · questões 35 a 40', categoria: 'LEGISLACAO_ESPECIAL', paragrafos: ['Questões incluídas: 35 a 40, completas.', 'Gabarito definitivo oficial FGV retificado em 26/04/2022 verificado para Tipo 1 Branca.'] }],
+    blocos: [{ id: 'bloco-real-pmam2021-oficial-constitucional-q35-q40', nome: 'Questões 35–40 — Direito Constitucional', descricao: 'Eficácia das normas, súmula vinculante, mandado de injunção, transparência, cargos e educação.', notaMinimaBloco: 3, questoesIds: QUESTOES_REAIS_PMAM_2021_OFICIAL_Q35_Q40.map((q) => q.id) }],
+    questoes: QUESTOES_REAIS_PMAM_2021_OFICIAL_Q35_Q40.map((q) => ({ ...q, textoBaseId: 'txt-real-pmam2021-oficial-q35-q40', blocoId: 'bloco-real-pmam2021-oficial-constitucional-q35-q40' })),
   },
 
 ];
