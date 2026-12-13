@@ -147,6 +147,7 @@ import {
   QUESTOES_REAIS_PCSE_2021_CG_Q1_Q30_VALIDAS,
   QUESTOES_REAIS_PCSE_2021_AGENTE_Q31_Q50_VALIDAS,
   QUESTOES_REAIS_PCSE_2021_AGENTE_Q51_Q70_VALIDAS,
+  QUESTOES_REAIS_PCSE_2021_AGENTE_Q79_Q90_VALIDAS,
   QUESTOES_REAIS_PMRO_2022_OFICIAL_Q11_Q20,
   QUESTOES_REAIS_SDSPE_2016_DELEGADO_Q61_Q80,
   QUESTOES_REAIS_SDSPE_2016_DELEGADO_Q41_Q60,
@@ -7693,6 +7694,14 @@ const CADERNOS_COMPLETOS_RAW: CadernoCompletoRaw[] = [
     textosBase: [{ id: 'txt-real-pcse2021-agente-q51-q70', titulo: 'Itens 51 a 70 válidos', referencia: 'Caderno oficial Cebraspe PC/SE 2021 — Agente, Conhecimentos Específicos', categoria: 'LEGISLACAO_ESPECIAL', paragrafos: ['Itens válidos incluídos: 51 a 57 e 59 a 70.', 'Item 58 excluído por anulação oficial no gabarito definitivo.', 'Gabarito definitivo oficial Cebraspe conferido item a item.'] }],
     blocos: [{ id: 'bloco-real-pcse2021-agente-q51-q70', nome: 'Itens 51–70 — Persecução penal e legislação especial', descricao: 'Audiência de custódia, prisões, inquérito, lei penal, drogas, lavagem de dinheiro e abuso de autoridade.', notaMinimaBloco: 10, questoesIds: QUESTOES_REAIS_PCSE_2021_AGENTE_Q51_Q70_VALIDAS.map((q) => q.id) }],
     questoes: QUESTOES_REAIS_PCSE_2021_AGENTE_Q51_Q70_VALIDAS.map((q) => ({ ...q, textoBaseId: 'txt-real-pcse2021-agente-q51-q70', blocoId: 'bloco-real-pcse2021-agente-q51-q70' })),
+  },
+  {
+    id: 'caderno-real-pcse2021-agente-q79-q90-validas', concursoId: 'pcma-investigador', titulo: 'Simulado Real PC/SE Agente 2021 — q79 a q90',
+    subtitulo: 'Recorte oficial verificado Cebraspe de Contabilidade e Informática, com situação oficial de email malicioso.',
+    banca: 'CEBRASPE / CESPE', anoReferencia: 2021, formato: 'CERTO_ERRADO', duracaoMinutos: 24, fatorPenalidade: 1, notaCortePercentual: 50,
+    textosBase: [{ id: 'txt-real-pcse2021-agente-q79-q90', titulo: 'Itens 79 a 90', referencia: 'Caderno oficial Cebraspe PC/SE 2021 — Agente, Conhecimentos Específicos', categoria: 'LEGISLACAO_ESPECIAL', paragrafos: ['Itens incluídos: 79 a 90, sem anulações oficiais nesse intervalo.', 'A situação hipotética do email corporativo acompanha os itens 87 a 90 no texto-base.', 'Gabarito definitivo oficial conferido visualmente no PDF da banca.'] }],
+    blocos: [{ id: 'bloco-real-pcse2021-agente-q79-q90', nome: 'Itens 79–90 — Contabilidade e Informática', descricao: 'Partidas dobradas, demonstrações contábeis, nuvem, email, metadados e protocolos de segurança.', notaMinimaBloco: 6, questoesIds: QUESTOES_REAIS_PCSE_2021_AGENTE_Q79_Q90_VALIDAS.map((q) => q.id) }],
+    questoes: QUESTOES_REAIS_PCSE_2021_AGENTE_Q79_Q90_VALIDAS.map((q) => ({ ...q, textoBaseId: 'txt-real-pcse2021-agente-q79-q90', blocoId: 'bloco-real-pcse2021-agente-q79-q90' })),
   },
   {
     id: 'caderno-real-pcal2021-agente-q101-q110', concursoId: 'pcma-investigador', titulo: 'Simulado Real PC/AL Agente 2021 — q101 a q110',

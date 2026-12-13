@@ -46482,6 +46482,97 @@ export const QUESTOES_REAIS_PCSE_2021_AGENTE_Q51_Q70_VALIDAS: Questao[] = [
     estrategia: 'Identifique primeiro o instituto e depois confronte competência, requisitos, prazo e consequência com a norma específica.',
   }),
 ];
+export const QUESTOES_REAIS_PCSE_2021_AGENTE_Q79_Q90_VALIDAS: Questao[] = [
+  itemPcse2021AgenteEspTexto({
+    numero: 79, disciplinaId: 'contabilidade-pf', disciplinaNome: 'Contabilidade Geral e Pública', topicoId: 'pcse2021agente-i79', topicoNome: "Partidas dobradas em aquisição mista", enunciado: "A aquisição de um bem mediante uma parte a vista e outra a prazo exige, no mínimo, uma partida de terceira fórmula para ser registrada contabilmente.",
+    gabarito: 'E', explicacao: "O item está ERRADO porque a aquisição com parte à vista e parte a prazo usa um débito no bem e dois créditos, configurando partida de segunda fórmula, não necessariamente terceira.",
+    erroComum: 'Confundir uma consequência parcialmente plausível com a regra técnica exigida pela contabilidade ou pela tecnologia da informação.',
+    conceito: "Partidas dobradas em aquisição mista cobrado em item Certo/Errado oficial.", armadilha: 'A banca troca fórmula contábil, momento de mensuração, camada de protocolo ou efeito real de uma configuração.',
+    estrategia: 'Verifique o objeto técnico da afirmativa e diferencie conceito, finalidade e efeito jurídico ou operacional.',
+  }),
+  itemPcse2021AgenteEspTexto({
+    numero: 80, disciplinaId: 'contabilidade-pf', disciplinaNome: 'Contabilidade Geral e Pública', topicoId: 'pcse2021agente-i80', topicoNome: "Objeto da contabilidade e equação patrimonial", enunciado: "Contabilidade é a ciência que estuda, interpreta e registra as variações expressas na equação fundamental do patrimônio, as quais afetam a situação líquida patrimonial.",
+    gabarito: 'C', explicacao: "O item está CERTO porque a contabilidade estuda, registra e interpreta as variações patrimoniais expressas na equação fundamental do patrimônio.",
+    erroComum: 'Confundir uma consequência parcialmente plausível com a regra técnica exigida pela contabilidade ou pela tecnologia da informação.',
+    conceito: "Objeto da contabilidade e equação patrimonial cobrado em item Certo/Errado oficial.", armadilha: 'A banca troca fórmula contábil, momento de mensuração, camada de protocolo ou efeito real de uma configuração.',
+    estrategia: 'Verifique o objeto técnico da afirmativa e diferencie conceito, finalidade e efeito jurídico ou operacional.',
+  }),
+  itemPcse2021AgenteEspTexto({
+    numero: 81, disciplinaId: 'contabilidade-pf', disciplinaNome: 'Contabilidade Geral e Pública', topicoId: 'pcse2021agente-i81', topicoNome: "Depreciação acumulada e efeito no patrimônio líquido", enunciado: "Enquanto um acréscimo no saldo da conta depreciação acumulada gera impacto negativo sobre o patrimônio líquido, um débito não necessariamente melhora a situação patrimonial líquida da entidade.",
+    gabarito: 'C', explicacao: "O item está CERTO porque o aumento da depreciação acumulada reduz o ativo e impacta negativamente o resultado/patrimônio líquido; débito, isoladamente, não significa melhora patrimonial.",
+    erroComum: 'Confundir uma consequência parcialmente plausível com a regra técnica exigida pela contabilidade ou pela tecnologia da informação.',
+    conceito: "Depreciação acumulada e efeito no patrimônio líquido cobrado em item Certo/Errado oficial.", armadilha: 'A banca troca fórmula contábil, momento de mensuração, camada de protocolo ou efeito real de uma configuração.',
+    estrategia: 'Verifique o objeto técnico da afirmativa e diferencie conceito, finalidade e efeito jurídico ou operacional.',
+  }),
+  itemPcse2021AgenteEspTexto({
+    numero: 82, disciplinaId: 'contabilidade-pf', disciplinaNome: 'Contabilidade Geral e Pública', topicoId: 'pcse2021agente-i82', topicoNome: "Fatos modificativos e permutativos", enunciado: "Um fato contábil modificativo e um fato contábil permutativo necessariamente diferem no número mínimo de contas que seus registros exigem.",
+    gabarito: 'E', explicacao: "O item está ERRADO porque fatos modificativos e permutativos diferem pelo efeito no patrimônio líquido, não necessariamente pelo número mínimo de contas envolvidas.",
+    erroComum: 'Confundir uma consequência parcialmente plausível com a regra técnica exigida pela contabilidade ou pela tecnologia da informação.',
+    conceito: "Fatos modificativos e permutativos cobrado em item Certo/Errado oficial.", armadilha: 'A banca troca fórmula contábil, momento de mensuração, camada de protocolo ou efeito real de uma configuração.',
+    estrategia: 'Verifique o objeto técnico da afirmativa e diferencie conceito, finalidade e efeito jurídico ou operacional.',
+  }),
+  itemPcse2021AgenteEspTexto({
+    numero: 83, disciplinaId: 'contabilidade-pf', disciplinaNome: 'Contabilidade Geral e Pública', topicoId: 'pcse2021agente-i83', topicoNome: "Custo de aquisição de bem importado", enunciado: "O valor de registro inicial de um bem produtivo adquirido no exterior corresponde ao custo desse bem em moeda estrangeira, acrescido do imposto de importação, taxas e outros custos, se existentes e expressos em moeda estrangeira, multiplicado pela taxa de câmbio na data da entrada do bem em operação mais outros custos incorridos para colocação do bem em condições de uso.",
+    gabarito: 'E', explicacao: "O item está ERRADO porque o custo em moeda estrangeira deve ser convertido pela taxa cambial da data de reconhecimento/aquisição, não pela data de entrada do bem em operação.",
+    erroComum: 'Confundir uma consequência parcialmente plausível com a regra técnica exigida pela contabilidade ou pela tecnologia da informação.',
+    conceito: "Custo de aquisição de bem importado cobrado em item Certo/Errado oficial.", armadilha: 'A banca troca fórmula contábil, momento de mensuração, camada de protocolo ou efeito real de uma configuração.',
+    estrategia: 'Verifique o objeto técnico da afirmativa e diferencie conceito, finalidade e efeito jurídico ou operacional.',
+  }),
+  itemPcse2021AgenteEspTexto({
+    numero: 84, disciplinaId: 'contabilidade-pf', disciplinaNome: 'Contabilidade Geral e Pública', topicoId: 'pcse2021agente-i84', topicoNome: "Natureza de saldos e balancete", enunciado: "Para saber se os saldos iniciais e finais de determinadas contas são devedores ou credores, é necessário recorrer a um balancete de oito colunas.",
+    gabarito: 'E', explicacao: "O item está ERRADO porque a natureza devedora ou credora dos saldos decorre da classificação das contas e do razão, não exigindo necessariamente balancete de oito colunas.",
+    erroComum: 'Confundir uma consequência parcialmente plausível com a regra técnica exigida pela contabilidade ou pela tecnologia da informação.',
+    conceito: "Natureza de saldos e balancete cobrado em item Certo/Errado oficial.", armadilha: 'A banca troca fórmula contábil, momento de mensuração, camada de protocolo ou efeito real de uma configuração.',
+    estrategia: 'Verifique o objeto técnico da afirmativa e diferencie conceito, finalidade e efeito jurídico ou operacional.',
+  }),
+  itemPcse2021AgenteEspTexto({
+    numero: 85, disciplinaId: 'contabilidade-pf', disciplinaNome: 'Contabilidade Geral e Pública', topicoId: 'pcse2021agente-i85', topicoNome: "Custo histórico e passivos atuariais", enunciado: "Ainda que de grande valia para a mensuração de passivos que serão liquidados nos termos estabelecidos em contrato, os custos históricos são de difícil aplicação para passivos atuariais.",
+    gabarito: 'C', explicacao: "O item está CERTO porque o custo histórico tem aplicação limitada para passivos atuariais, que dependem de premissas e mensurações atuariais específicas.",
+    erroComum: 'Confundir uma consequência parcialmente plausível com a regra técnica exigida pela contabilidade ou pela tecnologia da informação.',
+    conceito: "Custo histórico e passivos atuariais cobrado em item Certo/Errado oficial.", armadilha: 'A banca troca fórmula contábil, momento de mensuração, camada de protocolo ou efeito real de uma configuração.',
+    estrategia: 'Verifique o objeto técnico da afirmativa e diferencie conceito, finalidade e efeito jurídico ou operacional.',
+  }),
+  itemPcse2021AgenteEspTexto({
+    numero: 86, disciplinaId: 'contabilidade-pf', disciplinaNome: 'Contabilidade Geral e Pública', topicoId: 'pcse2021agente-i86', topicoNome: "Demonstração do resultado do exercício", enunciado: "A demonstração de resultados do exercício é o relatório contábil que apresenta o conjunto de contas que impactaram na situação patrimonial líquida da empresa, aumentando ou diminuindo o patrimônio líquido.",
+    gabarito: 'E', explicacao: "O item está ERRADO porque a DRE apura o resultado do exercício por receitas e despesas; não é o relatório que apresenta diretamente o conjunto de contas da situação patrimonial líquida.",
+    erroComum: 'Confundir uma consequência parcialmente plausível com a regra técnica exigida pela contabilidade ou pela tecnologia da informação.',
+    conceito: "Demonstração do resultado do exercício cobrado em item Certo/Errado oficial.", armadilha: 'A banca troca fórmula contábil, momento de mensuração, camada de protocolo ou efeito real de uma configuração.',
+    estrategia: 'Verifique o objeto técnico da afirmativa e diferencie conceito, finalidade e efeito jurídico ou operacional.',
+  }),
+  itemPcse2021AgenteEspTexto({
+    numero: 87, disciplinaId: 'informatica', disciplinaNome: 'Informática', topicoId: 'pcse2021agente-i87', topicoNome: "Computação em nuvem e intranet", enunciado: "Uma nuvem pode tanto armazenar arquivos pessoais de um usuário quanto hospedar a intranet de uma organização.",
+    textoBase: "Paulo, servidor de determinado órgão público, recebeu a seguinte mensagem em seu email corporativo. Assunto: Seu dispositivo está infectado e hackeado. Oi! Eu tenho más notícias para você. Há alguns meses tive acesso aos dispositivos que você usa para navegar na Web. Instalei um cavalo de Troia nos sistemas operacionais de todos os dispositivos que você usa para acessar seu email (celular, computador e tablet). Eu bloqueei o acesso aos seus sistemas por meio de criptografia de todas as suas informações, tais como imposto de renda, fotos e arquivos de trabalho. Tenho acesso a todos os seus arquivos, como, por exemplo, o arquivo curriculum.docx no diretório Meus documentos. Para comprovar, veja a última data de atualização desse arquivo — está datado no mês de agosto deste ano. Posso publicar todos os seus dados pessoais na nuvem, incluindo os dados financeiros e, ainda, deixar seus arquivos indisponíveis para sempre. Acho que você não quer que isso aconteça, pois será um verdadeiro desastre em sua vida. Vamos resolver assim: você me transfere $ 1.000,00 (em bitcoin equivalente à taxa de câmbio no momento da transferência) e, assim que a transferência for recebida, eu removerei imediatamente o vírus de sua máquina e devolverei seu acesso. Minha carteira bitcoin para pagamento é 123456789abcdef. Se eu descobrir que você compartilhou esta mensagem com outra pessoa ou avisou à polícia, destruirei seus arquivos e sua privacidade financeira para sempre e todos os seus dados se tornarão públicos.",
+    gabarito: 'C', explicacao: "O item está CERTO porque a nuvem pode armazenar arquivos pessoais e também hospedar serviços organizacionais acessados por intranet, conforme a arquitetura contratada.",
+    erroComum: 'Confundir uma consequência parcialmente plausível com a regra técnica exigida pela contabilidade ou pela tecnologia da informação.',
+    conceito: "Computação em nuvem e intranet cobrado em item Certo/Errado oficial.", armadilha: 'A banca troca fórmula contábil, momento de mensuração, camada de protocolo ou efeito real de uma configuração.',
+    estrategia: 'Verifique o objeto técnico da afirmativa e diferencie conceito, finalidade e efeito jurídico ou operacional.',
+  }),
+  itemPcse2021AgenteEspTexto({
+    numero: 88, disciplinaId: 'informatica', disciplinaNome: 'Informática', topicoId: 'pcse2021agente-i88', topicoNome: "Bloqueio de remetente no Outlook", enunciado: "Caso Paulo acesse o email apresentado por meio do Outlook do MS Office 365, ele poderá bloquear o remetente e, desse modo, este (usuário externo) será impedido de enviar novas mensagens para o email corporativo de Paulo.",
+    textoBase: "Paulo, servidor de determinado órgão público, recebeu a seguinte mensagem em seu email corporativo. Assunto: Seu dispositivo está infectado e hackeado. Oi! Eu tenho más notícias para você. Há alguns meses tive acesso aos dispositivos que você usa para navegar na Web. Instalei um cavalo de Troia nos sistemas operacionais de todos os dispositivos que você usa para acessar seu email (celular, computador e tablet). Eu bloqueei o acesso aos seus sistemas por meio de criptografia de todas as suas informações, tais como imposto de renda, fotos e arquivos de trabalho. Tenho acesso a todos os seus arquivos, como, por exemplo, o arquivo curriculum.docx no diretório Meus documentos. Para comprovar, veja a última data de atualização desse arquivo — está datado no mês de agosto deste ano. Posso publicar todos os seus dados pessoais na nuvem, incluindo os dados financeiros e, ainda, deixar seus arquivos indisponíveis para sempre. Acho que você não quer que isso aconteça, pois será um verdadeiro desastre em sua vida. Vamos resolver assim: você me transfere $ 1.000,00 (em bitcoin equivalente à taxa de câmbio no momento da transferência) e, assim que a transferência for recebida, eu removerei imediatamente o vírus de sua máquina e devolverei seu acesso. Minha carteira bitcoin para pagamento é 123456789abcdef. Se eu descobrir que você compartilhou esta mensagem com outra pessoa ou avisou à polícia, destruirei seus arquivos e sua privacidade financeira para sempre e todos os seus dados se tornarão públicos.",
+    gabarito: 'E', explicacao: "O item está ERRADO porque bloquear o remetente no Outlook não impede que o usuário externo envie mensagens; impede ou desvia sua entrega na caixa do usuário.",
+    erroComum: 'Confundir uma consequência parcialmente plausível com a regra técnica exigida pela contabilidade ou pela tecnologia da informação.',
+    conceito: "Bloqueio de remetente no Outlook cobrado em item Certo/Errado oficial.", armadilha: 'A banca troca fórmula contábil, momento de mensuração, camada de protocolo ou efeito real de uma configuração.',
+    estrategia: 'Verifique o objeto técnico da afirmativa e diferencie conceito, finalidade e efeito jurídico ou operacional.',
+  }),
+  itemPcse2021AgenteEspTexto({
+    numero: 89, disciplinaId: 'informatica', disciplinaNome: 'Informática', topicoId: 'pcse2021agente-i89', topicoNome: "Metadados de arquivo no Windows 10", enunciado: "Na verificação dos metadados do arquivo curriculum.docx no diretório Meus documentos no Windows 10, Paulo poderá conferir, além da data de modificação do arquivo, a data de sua criação e do último acesso ao arquivo.",
+    textoBase: "Paulo, servidor de determinado órgão público, recebeu a seguinte mensagem em seu email corporativo. Assunto: Seu dispositivo está infectado e hackeado. Oi! Eu tenho más notícias para você. Há alguns meses tive acesso aos dispositivos que você usa para navegar na Web. Instalei um cavalo de Troia nos sistemas operacionais de todos os dispositivos que você usa para acessar seu email (celular, computador e tablet). Eu bloqueei o acesso aos seus sistemas por meio de criptografia de todas as suas informações, tais como imposto de renda, fotos e arquivos de trabalho. Tenho acesso a todos os seus arquivos, como, por exemplo, o arquivo curriculum.docx no diretório Meus documentos. Para comprovar, veja a última data de atualização desse arquivo — está datado no mês de agosto deste ano. Posso publicar todos os seus dados pessoais na nuvem, incluindo os dados financeiros e, ainda, deixar seus arquivos indisponíveis para sempre. Acho que você não quer que isso aconteça, pois será um verdadeiro desastre em sua vida. Vamos resolver assim: você me transfere $ 1.000,00 (em bitcoin equivalente à taxa de câmbio no momento da transferência) e, assim que a transferência for recebida, eu removerei imediatamente o vírus de sua máquina e devolverei seu acesso. Minha carteira bitcoin para pagamento é 123456789abcdef. Se eu descobrir que você compartilhou esta mensagem com outra pessoa ou avisou à polícia, destruirei seus arquivos e sua privacidade financeira para sempre e todos os seus dados se tornarão públicos.",
+    gabarito: 'C', explicacao: "O item está CERTO porque as propriedades de arquivo do Windows 10 podem exibir data de criação, modificação e último acesso do arquivo.",
+    erroComum: 'Confundir uma consequência parcialmente plausível com a regra técnica exigida pela contabilidade ou pela tecnologia da informação.',
+    conceito: "Metadados de arquivo no Windows 10 cobrado em item Certo/Errado oficial.", armadilha: 'A banca troca fórmula contábil, momento de mensuração, camada de protocolo ou efeito real de uma configuração.',
+    estrategia: 'Verifique o objeto técnico da afirmativa e diferencie conceito, finalidade e efeito jurídico ou operacional.',
+  }),
+  itemPcse2021AgenteEspTexto({
+    numero: 90, disciplinaId: 'informatica', disciplinaNome: 'Informática', topicoId: 'pcse2021agente-i90', topicoNome: "SSL, camada de transporte e segurança de endpoint", enunciado: "Se Paulo usasse o browser para acessar sua caixa de emails no órgão por meio do protocolo SSL (Secure Sockets Layer), que opera na camada de rede da pilha de protocolos TCP/IP, tal protocolo garantiria a segurança dos seus dados, diminuindo riscos de ataque aos seus dispositivos, de modo que o invasor não teria acesso aos arquivos do usuário.",
+    textoBase: "Paulo, servidor de determinado órgão público, recebeu a seguinte mensagem em seu email corporativo. Assunto: Seu dispositivo está infectado e hackeado. Oi! Eu tenho más notícias para você. Há alguns meses tive acesso aos dispositivos que você usa para navegar na Web. Instalei um cavalo de Troia nos sistemas operacionais de todos os dispositivos que você usa para acessar seu email (celular, computador e tablet). Eu bloqueei o acesso aos seus sistemas por meio de criptografia de todas as suas informações, tais como imposto de renda, fotos e arquivos de trabalho. Tenho acesso a todos os seus arquivos, como, por exemplo, o arquivo curriculum.docx no diretório Meus documentos. Para comprovar, veja a última data de atualização desse arquivo — está datado no mês de agosto deste ano. Posso publicar todos os seus dados pessoais na nuvem, incluindo os dados financeiros e, ainda, deixar seus arquivos indisponíveis para sempre. Acho que você não quer que isso aconteça, pois será um verdadeiro desastre em sua vida. Vamos resolver assim: você me transfere $ 1.000,00 (em bitcoin equivalente à taxa de câmbio no momento da transferência) e, assim que a transferência for recebida, eu removerei imediatamente o vírus de sua máquina e devolverei seu acesso. Minha carteira bitcoin para pagamento é 123456789abcdef. Se eu descobrir que você compartilhou esta mensagem com outra pessoa ou avisou à polícia, destruirei seus arquivos e sua privacidade financeira para sempre e todos os seus dados se tornarão públicos.",
+    gabarito: 'E', explicacao: "O item está ERRADO porque SSL/TLS opera na proteção do canal em camada de transporte/aplicação, não na camada de rede, e não garante segurança contra comprometimento do dispositivo.",
+    erroComum: 'Confundir uma consequência parcialmente plausível com a regra técnica exigida pela contabilidade ou pela tecnologia da informação.',
+    conceito: "SSL, camada de transporte e segurança de endpoint cobrado em item Certo/Errado oficial.", armadilha: 'A banca troca fórmula contábil, momento de mensuração, camada de protocolo ou efeito real de uma configuração.',
+    estrategia: 'Verifique o objeto técnico da afirmativa e diferencie conceito, finalidade e efeito jurídico ou operacional.',
+  }),
+];
+
 
 
 function itemPcse2021Cg(args: {
@@ -49990,6 +50081,7 @@ export const QUESTOES_REAIS_OFICIAIS: Questao[] = [
   ...QUESTOES_REAIS_PCSE_2021_CG_Q1_Q30_VALIDAS,
   ...QUESTOES_REAIS_PCSE_2021_AGENTE_Q31_Q50_VALIDAS,
   ...QUESTOES_REAIS_PCSE_2021_AGENTE_Q51_Q70_VALIDAS,
+  ...QUESTOES_REAIS_PCSE_2021_AGENTE_Q79_Q90_VALIDAS,
   ...QUESTOES_REAIS_SDSPE_2016_DELEGADO_Q61_Q80,
   ...QUESTOES_REAIS_SDSPE_2016_DELEGADO_Q41_Q60,
   ...QUESTOES_REAIS_SDSPE_2016_DELEGADO_Q21_Q40,
