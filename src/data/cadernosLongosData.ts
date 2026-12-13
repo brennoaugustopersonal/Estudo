@@ -66,6 +66,7 @@ import {
   QUESTOES_REAIS_FGV_PCRN_2020_AGENTE_ESCRIVAO_Q51_Q60,
   QUESTOES_REAIS_FGV_PCRN_2020_AGENTE_ESCRIVAO_Q61_Q70,
   QUESTOES_REAIS_FGV_PCRN_2020_AGENTE_ESCRIVAO_Q71_Q80,
+  QUESTOES_REAIS_FGV_PCRN_2020_AGENTE_ESCRIVAO_Q81_Q90,
   QUESTOES_REAIS_FGV_PCRN_2020_DELEGADO_Q1_Q10,
   QUESTOES_REAIS_FGV_PCRN_2020_DELEGADO_Q11_Q20,
   QUESTOES_REAIS_FGV_PCRN_2020_DELEGADO_Q21_Q30,
@@ -6820,6 +6821,16 @@ const CADERNOS_COMPLETOS_RAW: CadernoCompletoRaw[] = [
     textosBase: [{ id: 'txt-real-pcrn2021-ageesc-q71-q80', titulo: 'Penal e Processual Penal — questões 71 a 80', referencia: 'Caderno oficial FGV PCRN Agente/Escrivão 2021 — questões 71 a 80', categoria: 'LEGISLACAO_ESPECIAL', paragrafos: ['Questões incluídas: 71 a 80, completas.', 'A tensão técnica da questão 74 sobre a natureza da ação penal do estelionato foi documentada sem alterar o gabarito oficial definitivo.', 'Gabarito definitivo oficial FGV verificado: A,C,C,B,A,A,B,E,C,C.'] }],
     blocos: [{ id: 'bloco-real-pcrn2021-ageesc-q71-q80', nome: 'Questões 71–80 — Direito Penal e Processual Penal', descricao: 'Tentativa, concurso de crimes, excludentes, crimes patrimoniais, peculato, inquérito, flagrante e prisões.', notaMinimaBloco: 5, questoesIds: QUESTOES_REAIS_FGV_PCRN_2020_AGENTE_ESCRIVAO_Q71_Q80.map((q) => q.id) }],
     questoes: QUESTOES_REAIS_FGV_PCRN_2020_AGENTE_ESCRIVAO_Q71_Q80.map((q) => ({ ...q, textoBaseId: 'txt-real-pcrn2021-ageesc-q71-q80', blocoId: 'bloco-real-pcrn2021-ageesc-q71-q80' })),
+  },
+
+  {
+    id: 'caderno-real-pcrn2021-agente-escrivao-q81-q90', concursoId: 'pcma-investigador',
+    titulo: 'Simulado Real PCRN Agente/Escrivão 2021 — Provas e Administrativo q81 a q90',
+    subtitulo: 'Recorte oficial verificado FGV da prova PCRN Agente e Escrivão 2021: provas, prisões, interceptação, cargos, atos administrativos, controle externo e improbidade.',
+    banca: 'FGV', anoReferencia: 2021, formato: 'MULTIPLA_ESCOLHA', duracaoMinutos: 30, fatorPenalidade: 0, notaCortePercentual: 50,
+    textosBase: [{ id: 'txt-real-pcrn2021-ageesc-q81-q90', titulo: 'Processual Penal e Administrativo — questões 81 a 90', referencia: 'Caderno oficial FGV PCRN Agente/Escrivão 2021 — questões 81 a 90', categoria: 'LEGISLACAO_ESPECIAL', paragrafos: ['Questões incluídas: 81 a 90, completas.', 'Não há itens anulados neste intervalo.', 'Gabarito definitivo oficial FGV verificado: C,B,A,E,C,C,C,B,E,B.'] }],
+    blocos: [{ id: 'bloco-real-pcrn2021-ageesc-q81-q90', nome: 'Questões 81–90 — Processual Penal e Direito Administrativo', descricao: 'Exame de corpo de delito, flagrante, fiança, interceptação, trânsito, mandato eletivo, convalidação, poderes, controle externo e improbidade.', notaMinimaBloco: 5, questoesIds: QUESTOES_REAIS_FGV_PCRN_2020_AGENTE_ESCRIVAO_Q81_Q90.map((q) => q.id) }],
+    questoes: QUESTOES_REAIS_FGV_PCRN_2020_AGENTE_ESCRIVAO_Q81_Q90.map((q) => ({ ...q, textoBaseId: 'txt-real-pcrn2021-ageesc-q81-q90', blocoId: 'bloco-real-pcrn2021-ageesc-q81-q90' })),
   },
 
 ];
