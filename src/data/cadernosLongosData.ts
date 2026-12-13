@@ -116,6 +116,7 @@ import {
   QUESTOES_REAIS_PCAL_2022_DELEGADO_CG_Q30,
   QUESTOES_REAIS_PCAL_2022_DELEGADO_ESP_Q31_Q40,
   QUESTOES_REAIS_PCAL_2022_DELEGADO_ESP_Q41_Q50,
+  QUESTOES_REAIS_PCAL_2022_DELEGADO_ESP_Q51_Q60_VALIDOS,
   QUESTOES_REAIS_SDSPE_2016_DELEGADO_Q61_Q80,
   QUESTOES_REAIS_SDSPE_2016_DELEGADO_Q41_Q60,
   QUESTOES_REAIS_SDSPE_2016_DELEGADO_Q21_Q40,
@@ -7405,6 +7406,14 @@ const CADERNOS_COMPLETOS_RAW: CadernoCompletoRaw[] = [
     textosBase: [{ id: 'txt-real-pcal2022-delegado-esp-q41-q50', titulo: 'Itens 41 a 50', referencia: 'Caderno oficial Cebraspe PC/AL Delegado 2022 — Conhecimentos Específicos, itens 41 a 50', categoria: 'LEGISLACAO_ESPECIAL', paragrafos: ['Itens válidos incluídos: 41 a 50.', 'Bloco misto de Direito Penal e Direito Processual Penal.', 'Gabarito definitivo oficial Cebraspe conferido documentalmente.'] }],
     blocos: [{ id: 'bloco-real-pcal2022-delegado-esp-q41-q50', nome: 'Itens 41–50 — Penal e Processual Penal', descricao: 'Erro de proibição, medida de segurança, inquérito, prova e TCO.', notaMinimaBloco: 5, questoesIds: QUESTOES_REAIS_PCAL_2022_DELEGADO_ESP_Q41_Q50.map((q) => q.id) }],
     questoes: QUESTOES_REAIS_PCAL_2022_DELEGADO_ESP_Q41_Q50.map((q) => ({ ...q, textoBaseId: 'txt-real-pcal2022-delegado-esp-q41-q50', blocoId: 'bloco-real-pcal2022-delegado-esp-q41-q50' })),
+  },
+  {
+    id: 'caderno-real-pcal2022-delegado-esp-q51-q60', concursoId: 'pcma-investigador', titulo: 'Simulado Real PC/AL Delegado 2022 — Específicos q51 a q60 válidos',
+    subtitulo: 'Recorte oficial verificado Cebraspe do cargo Delegado: processo penal e Direito Constitucional. Q52 oficialmente anulada.',
+    banca: 'CEBRASPE / CESPE', anoReferencia: 2022, formato: 'CERTO_ERRADO', duracaoMinutos: 18, fatorPenalidade: 1, notaCortePercentual: 50,
+    textosBase: [{ id: 'txt-real-pcal2022-delegado-esp-q51-q60', titulo: 'Itens 51 a 60 válidos', referencia: 'Caderno oficial Cebraspe PC/AL Delegado 2022 — Conhecimentos Específicos, itens 51 a 60', categoria: 'LEGISLACAO_ESPECIAL', paragrafos: ['Itens válidos incluídos: 51, 53, 54, 55, 56, 57, 58, 59 e 60.', 'O item 52 foi oficialmente anulado e excluído.', 'Gabarito definitivo oficial Cebraspe conferido documentalmente.'] }],
+    blocos: [{ id: 'bloco-real-pcal2022-delegado-esp-q51-q60', nome: 'Itens 51–60 válidos — Processual e Constitucional', descricao: 'Inquérito, intimação militar, fontes constitucionais, poder constituinte e direitos fundamentais.', notaMinimaBloco: 5, questoesIds: QUESTOES_REAIS_PCAL_2022_DELEGADO_ESP_Q51_Q60_VALIDOS.map((q) => q.id) }],
+    questoes: QUESTOES_REAIS_PCAL_2022_DELEGADO_ESP_Q51_Q60_VALIDOS.map((q) => ({ ...q, textoBaseId: 'txt-real-pcal2022-delegado-esp-q51-q60', blocoId: 'bloco-real-pcal2022-delegado-esp-q51-q60' })),
   },
   {
     id: 'caderno-real-pcal2021-agente-q101-q110', concursoId: 'pcma-investigador', titulo: 'Simulado Real PC/AL Agente 2021 — q101 a q110',
