@@ -48212,6 +48212,12 @@ export const QUESTOES_REAIS_PCAL_2022_DELEGADO_CG_Q21_Q29: Questao[] = [
   itemPcal2022Delegado({ numero: 29, disciplinaId: 'informatica', disciplinaNome: 'Noções de Informática', topicoId: 'pcal2022delegado-cg-i29', topicoNome: "Phishing, spyware e nuvem IaaS", enunciado: "Considere que um agente de polícia tenha de enviar arquivos, por meio da Internet, da rede da delegacia para o diretório do Instituto de Medicina Legal (IML), o qual é configurado em nuvem sob a forma de IaaS. Nesse caso, para evitar o phishing, que é a infecção de arquivos por spyware, o referido agente deve proceder à varredura, por meio de antivírus, da rede da delegacia antes de gravar os arquivos na nuvem do IML.", textoBase: "Em relação a segurança na Internet, periféricos de computadores, computação em nuvem e editores de texto e planilhas eletrônicas.", gabarito: 'E', explicacao: "O item está ERRADO porque phishing não é infecção de arquivos por spyware, e a simples varredura da rede antes da gravação não caracteriza a prevenção descrita.", erroComum: 'Confundir finalidades de recursos de rede, segurança, hardware e editores.', conceito: "Phishing, spyware e nuvem IaaS cobrado em item Certo/Errado do caderno oficial.", armadilha: 'A banca mistura conceitos próximos e troca finalidades de ferramentas.', estrategia: 'Identifique a ferramenta citada e verifique separadamente finalidade, limitações e ambiente operacional.' }),
 ];
 
+export const QUESTOES_REAIS_PCAL_2022_DELEGADO_CG_Q30: Questao[] = [
+  itemPcal2022Delegado({ numero: 30, disciplinaId: 'informatica', disciplinaNome: 'Noções de Informática', topicoId: 'pcal2022delegado-cg-i30', topicoNome: 'Classificação de seleção parcial no Excel 365', enunciado: "Considere a próxima planilha, criada no Microsoft Excel 365. Suponha que o usuário tenha selecionado somente as células de B2 a B8 na coluna B; em seguida, selecionado a opção de classificação crescente na guia Dados; e, por fim, escolhido a opção Continuar com a seleção atual no aviso de classificação. Nessa situação, ao se realizar a classificação, é obtido o resultado expresso na planilha a seguir.", textoBase: 'Em relação a segurança na Internet, periféricos de computadores, computação em nuvem e editores de texto e planilhas eletrônicas.', gabarito: 'E', explicacao: "O item está ERRADO porque continuar com a seleção atual ordena apenas as células B2:B8 e mantém os códigos da coluna A fora da reorganização; o resultado não seria a planilha apresentada.", erroComum: 'Ignorar o efeito da opção Continuar com a seleção atual.', conceito: 'Classificação parcial de planilha cobrada em item Certo/Errado do caderno oficial.', armadilha: 'A banca apresenta uma reorganização visualmente plausível, mas incompatível com a seleção restrita.', estrategia: 'Identifique quais colunas foram selecionadas antes de prever a reordenação.' }),
+];
+QUESTOES_REAIS_PCAL_2022_DELEGADO_CG_Q30[0].imagemBaseUrl = '/provas/pcal2022delegado/q30-excel-classificacao.png';
+QUESTOES_REAIS_PCAL_2022_DELEGADO_CG_Q30[0].imagemBaseAlt = 'Planilhas oficiais da questão 30 mostrando os dados originais e o resultado alegado após classificação no Excel 365.';
+
 function itemPcce2025Delegado(args: Omit<ItemMcOficialInput, 'id' | 'concursoAlvo' | 'banca' | 'concursoOrigem' | 'cargoOrigem' | 'ano' | 'fonte'>): Questao {
   return itemMcOficial({
     ...args,
@@ -48919,6 +48925,7 @@ export const QUESTOES_REAIS_OFICIAIS: Questao[] = [
   ...QUESTOES_REAIS_PCAL_2022_DELEGADO_CG_Q1_Q10,
   ...QUESTOES_REAIS_PCAL_2022_DELEGADO_CG_Q11_Q20_VALIDOS,
   ...QUESTOES_REAIS_PCAL_2022_DELEGADO_CG_Q21_Q29,
+  ...QUESTOES_REAIS_PCAL_2022_DELEGADO_CG_Q30,
   ...QUESTOES_REAIS_SDSPE_2016_DELEGADO_Q61_Q80,
   ...QUESTOES_REAIS_SDSPE_2016_DELEGADO_Q41_Q60,
   ...QUESTOES_REAIS_SDSPE_2016_DELEGADO_Q21_Q40,
