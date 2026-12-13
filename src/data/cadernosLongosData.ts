@@ -4177,8 +4177,16 @@ const CADERNOS_COMPLETOS_RAW: CadernoCompletoRaw[] = [
         descricao: 'Habeas corpus, inquérito, punibilidade, denúncia, ANPP, lei processual no tempo, prisão especial, audiência de custódia e tratados internacionais.',
         notaMinimaBloco: 5,
         questoesIds: [
+          'real-depen2020-i55',
+          'real-depen2020-i56',
+          'real-depen2020-i57',
+          'real-depen2020-i58',
           'real-depen2020-i59',
-          'real-depen2020-i63', 'real-depen2020-i64',
+          'real-depen2020-i60',
+          'real-depen2020-i61',
+          'real-depen2020-i62',
+          'real-depen2020-i63',
+          'real-depen2020-i64',
         ],
       },
     ],
@@ -4698,7 +4706,7 @@ const CADERNOS_COMPLETOS_RAW: CadernoCompletoRaw[] = [
   {
     id: 'caderno-real-pf2018-i25-i28', concursoId: 'pf-agente', titulo: 'Simulado Real PF 2018 Agente — itens oficiais 25 a 28', subtitulo: 'Recorte oficial Certo/Errado Cebraspe de organização administrativa, descentralização, autotutela e controle judicial. Não é a prova completa.', banca: 'CEBRASPE / CESPE', anoReferencia: 2018, formato: 'CERTO_ERRADO', duracaoMinutos: 8, fatorPenalidade: 1, notaCortePercentual: 50,
     textosBase: [{ id: 'txt-real-pf2018-i25-i28', titulo: 'Recorte oficial PF 2018 — itens 25–28', referencia: 'Caderno oficial Cebraspe PF 2018 Agente — itens 25 a 28', categoria: 'LEGISLACAO_ESPECIAL', paragrafos: ['Organização da administração pública, critério formal, desconcentração/descentralização, autotutela e controle judicial de atos discricionários.'] }],
-    blocos: [{ id: 'bloco-real-pf2018-i25-i28', nome: 'Itens 25–28 — Organização e Controle Administrativo', descricao: 'Critério formal, descentralização, autotutela e controle judicial.', notaMinimaBloco: 2, questoesIds: ['real-pf2018-q25','real-pf2018-q26','real-pf2018-q27','real-pf2018-q28'] }],
+    blocos: [{ id: 'bloco-real-pf2018-i25-i28', nome: 'Itens 25–28 — Organização e Controle Administrativo', descricao: 'Critério formal, descentralização, autotutela e controle judicial.', notaMinimaBloco: 2, questoesIds: ['real-pf2018-i25','real-pf2018-i26','real-pf2018-i27','real-pf2018-i28'] }],
     questoes: QUESTOES_REAIS_PF_2018_I25_I28.map((q) => ({ ...q, textoBaseId: 'txt-real-pf2018-i25-i28', blocoId: 'bloco-real-pf2018-i25-i28' })),
   },
   {
@@ -4782,13 +4790,13 @@ const CADERNOS_COMPLETOS_RAW: CadernoCompletoRaw[] = [
   {
     id: 'caderno-real-pf2018-i84-i90', concursoId: 'pf-agente', titulo: 'Simulado Real PF 2018 Agente — itens oficiais 84 a 90', subtitulo: 'Recorte oficial Certo/Errado Cebraspe de mineração de dados, big data, aprendizado de máquina e redes de computadores. Não é a prova completa.', banca: 'CEBRASPE / CESPE', anoReferencia: 2018, formato: 'CERTO_ERRADO', duracaoMinutos: 14, fatorPenalidade: 1, notaCortePercentual: 50,
     textosBase: [{ id: 'txt-real-pf2018-i84-i90', titulo: 'Recorte oficial PF 2018 — itens 84–90', referencia: 'Caderno oficial Cebraspe PF 2018 Agente — itens 84 a 90', categoria: 'LEGISLACAO_ESPECIAL', paragrafos: ['Mineração de dados, big data, aprendizado de máquina, comutação de pacotes, canais de difusão, LAN/MAN/WAN e camada de transporte.'] }],
-    blocos: [{ id: 'bloco-real-pf2018-i84-i90', nome: 'Itens 84–90 — Dados e Redes', descricao: 'Aprendizado de máquina, big data, mineração e fundamentos de redes.', notaMinimaBloco: 4, questoesIds: ['real-pf2018-q84','real-pf2018-q85','real-pf2018-q86','real-pf2018-q87','real-pf2018-q88','real-pf2018-q89','real-pf2018-q90'] }],
+    blocos: [{ id: 'bloco-real-pf2018-i84-i90', nome: 'Itens 84–90 — Dados e Redes', descricao: 'Aprendizado de máquina, big data, mineração e fundamentos de redes.', notaMinimaBloco: 4, questoesIds: ['real-pf2018-i84','real-pf2018-i85','real-pf2018-i86','real-pf2018-i87','real-pf2018-i88','real-pf2018-i89','real-pf2018-i90'] }],
     questoes: QUESTOES_REAIS_PF_2018_I84_I90.map((q) => ({ ...q, textoBaseId: 'txt-real-pf2018-i84-i90', blocoId: 'bloco-real-pf2018-i84-i90' })),
   },
   {
     id: 'caderno-real-pf2018-i73-i80', concursoId: 'pf-agente', titulo: 'Simulado Real PF 2018 Agente — itens oficiais válidos 73 a 80', subtitulo: 'Recorte oficial Certo/Errado Cebraspe de teoria de sistemas, Internet, multimídia, BrOffice e sistemas de informação. Não é a prova completa.', banca: 'CEBRASPE / CESPE', anoReferencia: 2018, formato: 'CERTO_ERRADO', duracaoMinutos: 14, fatorPenalidade: 1, notaCortePercentual: 50,
     textosBase: [{ id: 'txt-real-pf2018-i73-i80', titulo: 'Recorte oficial PF 2018 — itens válidos 73–80', referencia: 'Caderno oficial Cebraspe PF 2018 Agente — itens válidos 73 a 80', categoria: 'LEGISLACAO_ESPECIAL', paragrafos: ['O item 77 foi anulado no gabarito definitivo e não integra este recorte.', 'Temas: teoria geral dos sistemas, ferramentas de busca, fluxo contínuo, multimídia, BrOffice Draw, teoria da informação e desenvolvimento de sistemas.'] }],
-    blocos: [{ id: 'bloco-real-pf2018-i73-i80', nome: 'Itens válidos 73–80 — Internet, Software e Sistemas', descricao: 'Teoria de sistemas, busca, multimídia, BrOffice e requisitos/projeto.', notaMinimaBloco: 4, questoesIds: ['real-pf2018-q73','real-pf2018-q74','real-pf2018-q75','real-pf2018-q76','real-pf2018-q78','real-pf2018-q79','real-pf2018-q80'] }],
+    blocos: [{ id: 'bloco-real-pf2018-i73-i80', nome: 'Itens válidos 73–80 — Internet, Software e Sistemas', descricao: 'Teoria de sistemas, busca, multimídia, BrOffice e requisitos/projeto.', notaMinimaBloco: 4, questoesIds: ['real-pf2018-i73','real-pf2018-i74','real-pf2018-i75','real-pf2018-i76','real-pf2018-i78','real-pf2018-i79','real-pf2018-i80'] }],
     questoes: QUESTOES_REAIS_PF_2018_I73_I80.map((q) => ({ ...q, textoBaseId: 'txt-real-pf2018-i73-i80', blocoId: 'bloco-real-pf2018-i73-i80' })),
   },
   {
@@ -4797,7 +4805,7 @@ const CADERNOS_COMPLETOS_RAW: CadernoCompletoRaw[] = [
       { id: 'txt-real-pf2018-i61-i72-marta', titulo: 'Situação de rede de Marta', referencia: 'Caderno oficial Cebraspe PF 2018 Agente — situação dos itens 61 a 65', categoria: 'LEGISLACAO_ESPECIAL', paragrafos: ['Marta utiliza uma estação de trabalho com Windows 10 conectada à rede local da empresa. Ela acessa sítios da intranet e da Internet pública. Após navegar por vários sítios, verificou o histórico e identificou acesso HTTP bem-sucedido ao endereço 172.20.1.1.', 'Os itens 66 a 69 tratam de proteção, segurança, vírus, worms e pragas virtuais.'] },
       { id: 'txt-real-pf2018-i61-i72-nuvem', titulo: 'Adoção de computação em nuvem', referencia: 'Caderno oficial Cebraspe PF 2018 Agente — situação dos itens 70 a 72', categoria: 'LEGISLACAO_ESPECIAL', paragrafos: ['Gestores de um órgão público decidiram adotar computação em nuvem para dificuldades de gerenciamento de recursos de TI. Para cada contexto, análises devem compatibilizar gerenciamento e segurança com os modelos técnicos de contratação.'] },
     ],
-    blocos: [{ id: 'bloco-real-pf2018-i61-i72', nome: 'Itens 61–72 — Informática, Segurança e Nuvem', descricao: 'Redes, proxy, Windows Defender, malware, autenticação, dados pessoais e modelos de nuvem.', notaMinimaBloco: 6, questoesIds: ['real-pf2018-q61','real-pf2018-q62','real-pf2018-q63','real-pf2018-q64','real-pf2018-q65','real-pf2018-q66','real-pf2018-q67','real-pf2018-q68','real-pf2018-q69','real-pf2018-q70','real-pf2018-q71','real-pf2018-q72'] }],
+    blocos: [{ id: 'bloco-real-pf2018-i61-i72', nome: 'Itens 61–72 — Informática, Segurança e Nuvem', descricao: 'Redes, proxy, Windows Defender, malware, autenticação, dados pessoais e modelos de nuvem.', notaMinimaBloco: 6, questoesIds: ['real-pf2018-i61','real-pf2018-i62','real-pf2018-i63','real-pf2018-i64','real-pf2018-i65','real-pf2018-i66','real-pf2018-i67','real-pf2018-i68','real-pf2018-i69','real-pf2018-i70','real-pf2018-i71','real-pf2018-i72'] }],
     questoes: QUESTOES_REAIS_PF_2018_I61_I72.map((q) => ({ ...q, textoBaseId: q.numeroOriginal >= 70 ? 'txt-real-pf2018-i61-i72-nuvem' : 'txt-real-pf2018-i61-i72-marta', blocoId: 'bloco-real-pf2018-i61-i72' })),
   },
   {

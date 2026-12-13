@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { QUESTOES_DATA } from '../data/questoes';
+import { CADERNOS_COMPLETOS_DATA } from '../data/cadernosLongosData';
 import { comandoCurtoQuestao, comandoRevisaoCurtoQuestao } from './cadernoTexto';
 
 function numeroSequencial(id: string): number {
@@ -132,4 +133,21 @@ test('caderno: texto-base oficial longo não é ocultado da questão', () => {
 
   assert.equal(comandoRevisaoCurtoQuestao(questao), textoLongo);
   assert.equal(comandoCurtoQuestao(questao, textoVinculado), textoLongo);
+});
+
+
+test('caderno: blocos oficiais pontuam exatamente as questões vinculadas', () => {
+  for (const caderno of CADERNOS_COMPLETOS_DATA) {
+    const idsQuestoes = new Set(caderno.questoes.map((q) => q.id));
+    for (const bloco of caderno.blocos || []) {
+      const idsBloco = bloco.questoesIds || [];
+      const ausentes = idsBloco.filter((id) => !idsQuestoes.has(id));
+      const foraDoBloco = caderno.questoes
+        .filter((q) => q.blocoId === bloco.id && !idsBloco.includes(q.id))
+        .map((q) => q.id);
+
+      assert.deepEqual(ausentes, [], `${caderno.id}/${bloco.id} referencia questões inexistentes`);
+      assert.deepEqual(foraDoBloco, [], `${caderno.id}/${bloco.id} deixa questões fora da pontuação`);
+    }
+  }
 });
