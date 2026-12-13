@@ -178,6 +178,7 @@ import {
   QUESTOES_REAIS_PCPE_2023_DELEGADO_Q41_Q60,
   QUESTOES_REAIS_SDSPE_2016_CG_Q1_Q20,
   QUESTOES_REAIS_SDSPE_2016_ESCRIVAO_Q21_Q60,
+  QUESTOES_REAIS_SDSPE_2016_DELEGADO_Q21_Q40,
   QUESTOES_REAIS_SDSPE_2016_DELEGADO_Q1_Q20,
   QUESTOES_REAIS_SDSPE_2016_AGENTE_Q21_Q60,
   QUESTOES_REAIS_FGV_PCRN_2020_DELEGADO_Q1_Q10,
@@ -316,7 +317,7 @@ import {
 import { CADERNOS_COMPLETOS_DATA } from '../data/cadernosLongosData';
 
 test('questões reais oficiais possuem procedência, gabarito e comentário por alternativa', () => {
-  assert.equal(QUESTOES_REAIS_OFICIAIS.length, 3181);
+  assert.equal(QUESTOES_REAIS_OFICIAIS.length, 3200);
   assert.ok(QUESTOES_REAIS_OFICIAIS.every((q) => q.tipo === 'REAL'));
   assert.ok(QUESTOES_REAIS_OFICIAIS.every((q) => q.fonteOficialUrl.startsWith('https://')));
   assert.ok(QUESTOES_REAIS_OFICIAIS.every((q) => q.explicacao.length > 40));
@@ -325,7 +326,7 @@ test('questões reais oficiais possuem procedência, gabarito e comentário por 
   assert.ok(QUESTOES_REAIS_OFICIAIS.every((q) => idsBanco.has(q.id)), 'todas as questões reais devem entrar no banco geral');
   assert.equal(
     QUESTOES_DATA.filter((q) => q.tipo === 'REAL').length,
-    3181,
+    3200,
     'somente questões com caderno e gabarito oficial verificados podem permanecer como REAL'
   );
 
@@ -1476,3 +1477,6 @@ assert.deepEqual(QUESTOES_REAIS_SDSPE_2016_ESCRIVAO_Q21_Q60.map((q) => q.gabarit
 
 assert.deepEqual(QUESTOES_REAIS_SDSPE_2016_DELEGADO_Q1_Q20.map((q) => q.numeroOriginal), [2,3,5,6,7,8,9,10,11,12,13,15,16,17,18,19,20]);
 assert.deepEqual(QUESTOES_REAIS_SDSPE_2016_DELEGADO_Q1_Q20.map((q) => q.gabaritoOficial), ['B','B','A','A','B','D','D','D','A','C','E','B','B','A','D','A','E']);
+
+assert.deepEqual(QUESTOES_REAIS_SDSPE_2016_DELEGADO_Q21_Q40.map((q) => q.numeroOriginal), [21,22,23,24,25,26,27,28,30,31,32,33,34,35,36,37,38,39,40]);
+assert.deepEqual(QUESTOES_REAIS_SDSPE_2016_DELEGADO_Q21_Q40.map((q) => q.gabaritoOficial), ['D','B','B','B','A','D','C','E','C','D','A','A','C','C','D','A','A','B','B']);
