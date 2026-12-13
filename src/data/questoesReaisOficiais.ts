@@ -57,6 +57,10 @@ const FONTES = {
     url: 'https://conhecimento.fgv.br/sites/default/files/concursos/pcrn-delegado-de-policia-civil-substituto-deleg-01-tipo-1.pdf',
     nome: 'Caderno oficial FGV — PCRN 2021, Delegado de Polícia Civil Substituto, prova Tipo 1 Branca; gabarito definitivo oficial publicado pela banca',
   },
+  pcpe2023AgenteCb: {
+    url: 'https://cdn.cebraspe.org.br/concursos/PC_PE_23/arquivos/MATRIZ_954PC_PECB1_00_COM_JUSTIFICATIVA.PDF',
+    nome: 'Matriz de avaliação oficial Cebraspe — PCPE 2023, Agente de Polícia Civil, Conhecimentos Básicos; gabarito definitivo oficial publicado pela banca',
+  },
   pmpa2023CfpCb: {
     url: 'https://cdn.cebraspe.org.br/concursos/PM_PA_23_CFP/arquivos/916_PMPA_CFP_CB1_01.PDF',
     nome: 'Caderno oficial Cebraspe — PMPA 2023, Curso de Formação de Praças, Conhecimentos Básicos; gabarito definitivo oficial publicado pela banca',
@@ -42726,6 +42730,20 @@ export const QUESTOES_REAIS_FGV_PCRN_2020_AGENTE_ESCRIVAO_Q91_Q100: Questao[] = 
 ];
 
 
+
+function itemPcpe2023Agente(args: Omit<ItemMcOficialInput, 'id' | 'concursoAlvo' | 'banca' | 'concursoOrigem' | 'cargoOrigem' | 'ano' | 'fonte'>): Questao {
+  return itemMcOficial({
+    ...args,
+    id: `real-pcpe2023agente-q${args.numero}`,
+    concursoAlvo: ['pmma-soldado'],
+    banca: 'CEBRASPE / CESPE',
+    concursoOrigem: 'Polícia Civil do Estado de Pernambuco (PCPE)',
+    cargoOrigem: 'Agente de Polícia Civil — Prova Objetiva',
+    ano: 2023,
+    fonte: 'pcpe2023AgenteCb',
+  });
+}
+
 function itemPmpa2023CfpCb(args: Omit<ItemMcOficialInput, 'id' | 'concursoAlvo' | 'banca' | 'concursoOrigem' | 'cargoOrigem' | 'ano' | 'fonte'>): Questao {
   return itemMcOficial({
     ...args,
@@ -43499,6 +43517,135 @@ export const QUESTOES_REAIS_PMPA_2023_CFP_Q41_Q60: Questao[] = [
   }),
 ];
 
+export const QUESTOES_REAIS_PCPE_2023_AGENTE_Q1_Q20: Questao[] = [
+  itemPcpe2023Agente({
+    numero: 1, disciplinaId: 'legislacao-especial', disciplinaNome: 'Legislação Institucional de Pernambuco', topicoId: 'pcpe2023agente-q1', topicoNome: "Guardas municipais na Constituição de Pernambuco", enunciado: "De acordo com a Constituição do Estado de Pernambuco, os municípios",
+    alternativas: ["deverão constituir guardas municipais destinadas à preservação da ordem pública.", "deverão constituir guardas municipais destinadas ao policiamento ostensivo.", "deverão constituir guardas municipais destinadas à preservação de seus bens.", "poderão constituir guardas municipais destinadas à preservação da ordem pública.", "poderão constituir guardas municipais destinadas à preservação de seus bens."], gabarito: 'E', explicacao: "De acordo com o artigo 105-B da Constituição do Estado de Pernambuco, os municípios poderão constituir guardas municipais destinadas à prevenção, proteção e preservação de seus bens, serviços e instalações, observados os preceitos da lei federal.",
+    erroComum: 'Confundir o dispositivo legal exato, a tese jurisprudencial ou a competência envolvida na situação.',
+    conceito: "Guardas municipais na Constituição de Pernambuco conforme a Constituição, legislação especial ou jurisprudência indicada pela banca.", armadilha: 'Distratores ampliam ou restringem indevidamente requisitos legais e trocam competências processuais.',
+    estrategia: 'Identifique o diploma ou precedente cobrado e compare cada requisito com a situação concreta antes de marcar.',
+  }),
+  itemPcpe2023Agente({
+    numero: 2, disciplinaId: 'legislacao-especial', disciplinaNome: 'Legislação Institucional de Pernambuco', topicoId: 'pcpe2023agente-q2', topicoNome: "Pena de demissão no Estatuto do Policial Civil", enunciado: "Carlos, Gabriel e Juan são policiais civis do estado de Pernambuco e estão respondendo a processo disciplinar pelas seguintes razões: Carlos abandonou o cargo; Gabriel aplicou irregularmente dinheiro público no exercício da função; e Juan participou de manifestações contra atos da administração pública em geral. Nenhum dos três é reincidente nas citadas condutas. Nessa situação hipotética, conforme as disposições da Lei n.º 6.425/1972 (Estatuto do Policial Civil), a pena de demissão é aplicável a",
+    alternativas: ["Carlos, Gabriel e Juan.", "Carlos e Juan, somente.", "Gabriel e Carlos, somente.", "Gabriel, somente.", "Juan, somente."], gabarito: 'C', explicacao: "Somente Gabriel e Carlos estarão sujeitos a pena de demissão, nos termos da Lei n.º 6.425/1972: “Art. 49. A pena de demissão será aplicada nos casos de: (...) III – abandono do cargo; (...) VI – aplicação irregular de dinheiros públicos; (...) XII – prática das transgressões disciplinares previstas nos itens I, VI, VII, VIII, XII, XIII, XXI, XXIII, XXXI, XXXIV, XXXV, XXXVI, XL, XLIII e XLVIII, do artigo 31 deste Estatuto”.",
+    erroComum: 'Confundir o dispositivo legal exato, a tese jurisprudencial ou a competência envolvida na situação.',
+    conceito: "Pena de demissão no Estatuto do Policial Civil conforme a Constituição, legislação especial ou jurisprudência indicada pela banca.", armadilha: 'Distratores ampliam ou restringem indevidamente requisitos legais e trocam competências processuais.',
+    estrategia: 'Identifique o diploma ou precedente cobrado e compare cada requisito com a situação concreta antes de marcar.',
+  }),
+  itemPcpe2023Agente({
+    numero: 3, disciplinaId: 'legislacao-especial', disciplinaNome: 'Legislação Institucional de Pernambuco', topicoId: 'pcpe2023agente-q3', topicoNome: "Reintegração de servidor público", enunciado: "Suponha que um funcionário público civil do estado de Pernambuco tenha sido demitido ilegalmente do serviço público e, por decisão judicial, reingressado no serviço público. Nessa situação hipotética, o seu reingresso denomina-se",
+    alternativas: ["reversão, fazendo ele jus ao ressarcimento das vantagens ligadas ao cargo.", "reversão, não fazendo ele jus ao ressarcimento das vantagens ligadas ao cargo.", "reintegração, não fazendo ele jus ao ressarcimento das vantagens ligadas ao cargo.", "reintegração, fazendo ele jus ao ressarcimento das vantagens ligadas ao cargo.", "recondução, não fazendo ele jus ao ressarcimento das vantagens ligadas ao cargo."], gabarito: 'D', explicacao: "Segundo o artigo 66 da Lei n.º 6.123/1968, reintegração é o ato pelo qual o funcionário demitido ou exonerado ilegalmente reingressa no serviço público com o ressarcimento das vantagens ligadas ao cargo.",
+    erroComum: 'Confundir o dispositivo legal exato, a tese jurisprudencial ou a competência envolvida na situação.',
+    conceito: "Reintegração de servidor público conforme a Constituição, legislação especial ou jurisprudência indicada pela banca.", armadilha: 'Distratores ampliam ou restringem indevidamente requisitos legais e trocam competências processuais.',
+    estrategia: 'Identifique o diploma ou precedente cobrado e compare cada requisito com a situação concreta antes de marcar.',
+  }),
+  itemPcpe2023Agente({
+    numero: 5, disciplinaId: 'constitucional', disciplinaNome: 'Direito Constitucional', topicoId: 'pcpe2023agente-q5', topicoNome: "Princípios fundamentais da CF", enunciado: "Com fundamento na Constituição Federal de 1988 (CF) e na doutrina majoritária em matéria constitucional, julgue os itens a seguir. I A dignidade da pessoa humana e a promoção do bem de todos, sem preconceitos de origem, raça, sexo, cor, idade e quaisquer outras formas de discriminação, são princípios fundamentais previstos na CF. II O poder constituinte originário é caracterizado pela momentaneidade, já que se exaure após estabelecida a Constituição de um país. III A norma constitucional que dispõe sobre a identificação criminal do civilmente identificado tem aplicabilidade indireta, mediata e reduzida. IV A CF veda, expressa e integralmente, a retroatividade da lei penal. V Será declarada a perda da nacionalidade do brasileiro que fizer pedido expresso nesse sentido perante autoridade brasileira competente, ressalvadas situações que acarretem apatridia. Assinale a opção correta.",
+    alternativas: ["Apenas os itens I e V estão certos.", "Apenas os itens II e IV estão certos.", "Apenas os itens I, III e V estão certos.", "Apenas os itens II, III e IV estão certos.", "Todos os itens estão certos."], gabarito: 'A', explicacao: "O item I está certo, pois os princípios fundamentais estão previstos nos arts. de 1.º a 4.º da CF, entre eles: a dignidade da pessoa humana (art. 1.º, III) e a promoção do bem de todos, sem preconceitos de origem, raça, sexo, cor, idade e quaisquer outras formas de discriminação (art. 3.º, IV).",
+    erroComum: 'Confundir o dispositivo legal exato, a tese jurisprudencial ou a competência envolvida na situação.',
+    conceito: "Princípios fundamentais da CF conforme a Constituição, legislação especial ou jurisprudência indicada pela banca.", armadilha: 'Distratores ampliam ou restringem indevidamente requisitos legais e trocam competências processuais.',
+    estrategia: 'Identifique o diploma ou precedente cobrado e compare cada requisito com a situação concreta antes de marcar.',
+  }),
+  itemPcpe2023Agente({
+    numero: 6, disciplinaId: 'constitucional', disciplinaNome: 'Direito Constitucional', topicoId: 'pcpe2023agente-q6', topicoNome: "Organização político-administrativa", enunciado: "Julgue os seguintes itens, com base no texto da CF vigente e na jurisprudência do Supremo Tribunal Federal (STF). I A organização político-administrativa do Brasil compreende a União, os estados, o Distrito Federal e os municípios, todos dotados de autonomia, nos termos da CF. II É vedado ao estado de Pernambuco estabelecer idade e tempo de contribuição diferenciados para aposentadoria dos ocupantes dos cargos de agente e de escrivão da Polícia Civil de Pernambuco. III Segundo o STF, o exercício do direito de greve, sob qualquer forma ou modalidade, é vedado aos policiais civis e a todos os servidores públicos que atuem diretamente na área de segurança pública. Assinale a opção correta.",
+    alternativas: ["Apenas o item I está certo.", "Apenas o item II está certo.", "Apenas os itens I e III estão certos.", "Apenas os itens II e III estão certos.", "Todos os itens estão certos."], gabarito: 'C', explicacao: "O item I está certo, porque a organização político-administrativa da República Federativa do Brasil compreende a União, os estados, o Distrito Federal e os municípios, todos autônomos, nos termos da CF (art. 18).",
+    erroComum: 'Confundir o dispositivo legal exato, a tese jurisprudencial ou a competência envolvida na situação.',
+    conceito: "Organização político-administrativa conforme a Constituição, legislação especial ou jurisprudência indicada pela banca.", armadilha: 'Distratores ampliam ou restringem indevidamente requisitos legais e trocam competências processuais.',
+    estrategia: 'Identifique o diploma ou precedente cobrado e compare cada requisito com a situação concreta antes de marcar.',
+  }),
+  itemPcpe2023Agente({
+    numero: 7, disciplinaId: 'constitucional', disciplinaNome: 'Direito Constitucional', topicoId: 'pcpe2023agente-q7', topicoNome: "Separação e exercício dos Poderes", enunciado: "Julgue os itens que se seguem, referentes aos Poderes Executivo, Legislativo e Judiciário. I No âmbito federal, o Poder Legislativo é exercido pelo Congresso Nacional, cujos membros são eleitos segundo o princípio majoritário, para mandato de quatro anos. II Em caso de impedimento do presidente e do vice-presidente da República, ou na vacância dos respectivos cargos, serão chamados ao exercício da Presidência, sucessivamente, o presidente da Câmara dos Deputados, o do Senado Federal e o do STF. III O Conselho Nacional de Justiça e o Superior Tribunal de Justiça Desportiva são órgãos integrantes do Poder Judiciário. Assinale a opção correta.",
+    alternativas: ["Apenas o item I está certo.", "Apenas o item II está certo.", "Apenas os itens I e III estão certos.", "Apenas os itens II e III estão certos.", "Todos os itens estão certos."], gabarito: 'B', explicacao: "O item I está errado, pois o Poder Legislativo é exercido pelo Congresso Nacional, que se compõe da Câmara dos Deputados e do Senado Federal (CF, art. 44). A Câmara dos Deputados compõe-se de representantes do povo, eleitos, pelo sistema proporcional (CF, art. 45). O Senado Federal compõe-se de representantes dos estados e do Distrito Federal, eleitos segundo o princípio majoritário (CF, art.",
+    erroComum: 'Confundir o dispositivo legal exato, a tese jurisprudencial ou a competência envolvida na situação.',
+    conceito: "Separação e exercício dos Poderes conforme a Constituição, legislação especial ou jurisprudência indicada pela banca.", armadilha: 'Distratores ampliam ou restringem indevidamente requisitos legais e trocam competências processuais.',
+    estrategia: 'Identifique o diploma ou precedente cobrado e compare cada requisito com a situação concreta antes de marcar.',
+  }),
+  itemPcpe2023Agente({
+    numero: 8, disciplinaId: 'administracao-geral', disciplinaNome: 'Administração Pública', topicoId: 'pcpe2023agente-q8', topicoNome: "Administração pública, serviços e contratos", enunciado: "Com fundamento na legislação vigente e na doutrina majoritária a respeito da administração pública, de serviços públicos e de contratos administrativos, julgue os próximos itens. I Em sentido subjetivo, formal ou orgânico, a expressão administração pública designa os entes que exercem a atividade administrativa, tais como pessoas jurídicas, órgãos e agentes públicos. II É corolário do princípio da supremacia do interesse público a previsão, em lei, de cláusulas exorbitantes aplicáveis aos contratos administrativos. III É legítima a interrupção do fornecimento de energia elétrica por razões de ordem técnica, de segurança das instalações, ou, ainda, em virtude do inadimplemento do usuário, quando houver o devido aviso prévio pela concessionária sobre o possível corte no fornecimento do serviço. IV As polícias civis integram a administração pública indireta dos respectivos estados. Estão certos apenas os itens",
+    alternativas: ["I e III.", "I e IV.", "II e IV.", "I, II e III.", "II, III e IV."], gabarito: 'D', explicacao: "Apenas os itens I, II e III estão certos. Essa conclusão decorre diretamente do dispositivo legal ou da tese citada oficialmente pela banca.",
+    erroComum: 'Confundir o dispositivo legal exato, a tese jurisprudencial ou a competência envolvida na situação.',
+    conceito: "Administração pública, serviços e contratos conforme a Constituição, legislação especial ou jurisprudência indicada pela banca.", armadilha: 'Distratores ampliam ou restringem indevidamente requisitos legais e trocam competências processuais.',
+    estrategia: 'Identifique o diploma ou precedente cobrado e compare cada requisito com a situação concreta antes de marcar.',
+  }),
+  itemPcpe2023Agente({
+    numero: 9, disciplinaId: 'administracao-geral', disciplinaNome: 'Administração Pública', topicoId: 'pcpe2023agente-q9', topicoNome: "Responsabilidade civil do Estado", enunciado: "Considerando as disposições da CF acerca da responsabilidade civil do Estado, julgue os itens a seguir. I As polícias civis responderão pelos danos que seus agentes, nessa qualidade, eventualmente causarem a terceiros. II O direito de regresso do Estado contra o responsável pelo dano é assegurado nos casos de dolo ou culpa do agente causador do dano. III A responsabilidade civil por danos nucleares independe da existência de culpa. Assinale a opção correta.",
+    alternativas: ["Apenas o item I está certo.", "Apenas o item II está certo.", "Apenas os itens I e II estão certos.", "Apenas os itens II e III estão certos.", "Todos os itens estão certos."], gabarito: 'D', explicacao: "O item I está errado. De acordo com a CF, as pessoas jurídicas de direito público e as de direito privado prestadoras de serviços públicos responderão pelos danos que seus agentes, nessa qualidade, causarem a terceiros, assegurado o direito de regresso contra o responsável nos casos de dolo ou culpa (CF, art. 37, § 6.º).",
+    erroComum: 'Confundir o dispositivo legal exato, a tese jurisprudencial ou a competência envolvida na situação.',
+    conceito: "Responsabilidade civil do Estado conforme a Constituição, legislação especial ou jurisprudência indicada pela banca.", armadilha: 'Distratores ampliam ou restringem indevidamente requisitos legais e trocam competências processuais.',
+    estrategia: 'Identifique o diploma ou precedente cobrado e compare cada requisito com a situação concreta antes de marcar.',
+  }),
+  itemPcpe2023Agente({
+    numero: 10, disciplinaId: 'administracao-geral', disciplinaNome: 'Administração Pública', topicoId: 'pcpe2023agente-q10', topicoNome: "Improbidade administrativa", enunciado: "À luz da CF e da jurisprudência do STF, julgue os seguintes itens. I Os atos de improbidade administrativa importarão a suspensão dos direitos políticos, a perda da função pública, a indisponibilidade dos bens e o ressarcimento ao erário, na forma e gradação previstas em lei, sem prejuízo da ação penal cabível. II Os cargos, empregos e funções públicas são acessíveis aos estrangeiros, na forma da lei. III A administração pública pode anular os próprios atos, quando eivados de vícios que os tornam ilegais, ou revogá-los, por motivo de conveniência ou oportunidade. Assinale a opção correta.",
+    alternativas: ["Apenas o item I está certo.", "Apenas o item III está certo.", "Apenas os itens I e II estão certos.", "Apenas os itens II e III estão certos.", "Todos os itens estão certos."], gabarito: 'E', explicacao: "O item I está certo. Os atos de improbidade administrativa importarão a suspensão dos direitos políticos, a perda da função pública, a indisponibilidade dos bens e o ressarcimento ao erário, na forma e gradação previstas em lei, sem prejuízo da ação penal cabível (CF, art. 37, § 4.º). O item II está certo.",
+    erroComum: 'Confundir o dispositivo legal exato, a tese jurisprudencial ou a competência envolvida na situação.',
+    conceito: "Improbidade administrativa conforme a Constituição, legislação especial ou jurisprudência indicada pela banca.", armadilha: 'Distratores ampliam ou restringem indevidamente requisitos legais e trocam competências processuais.',
+    estrategia: 'Identifique o diploma ou precedente cobrado e compare cada requisito com a situação concreta antes de marcar.',
+  }),
+  itemPcpe2023Agente({
+    numero: 11, disciplinaId: 'dir-penal', disciplinaNome: 'Direito Penal', topicoId: 'pcpe2023agente-q11', topicoNome: "Furto noturno e Tema 1.144 do STJ", enunciado: "Durante a noite, uma pessoa adentrou clandestinamente em uma loja que comercializa aparelhos eletrônicos e subtraiu diversos celulares, mas foi detida em flagrante pela polícia. A partir dessa situação hipotética, assinale a opção correta em relação à causa de aumento de pena no caso de furto noturno, à luz do entendimento consolidado pelo Superior Tribunal de Justiça (STJ).",
+    alternativas: ["O fato de a ação delitiva ter ocorrido em estabelecimento comercial enseja, por si só, o aumento da pena aplicável ao furto noturno.", "A presença de outra pessoa dentro do estabelecimento comercial no momento da ação delituosa seria causa de aumento de pena relativa ao furto noturno.", "Para a incidência de causa de aumento de pena relativa ao furto noturno, é imprescindível a comprovação de falta de iluminação adequada no local de ocorrência do delito.", "Para a incidência de causa de aumento de pena relativa ao furto noturno, é preciso representação da vítima.", "A ocorrência do furto à noite e em situação de repouso configura causa de aumento de pena relativa ao furto noturno, independentemente de o local estar ou não habitado."], gabarito: 'E', explicacao: "O STJ firmou, em sede de recurso repetitivo (Tema 1.144), a tese de que “são irrelevantes os fatos das vítimas estarem, ou não, dormindo no momento do crime, ou o local de sua ocorrência, em estabelecimento comercial, via pública, residência desabitada ou em veículos, bastando que o furto ocorra, obrigatoriamente, à noite e em situação de repouso”.",
+    erroComum: 'Confundir o dispositivo legal exato, a tese jurisprudencial ou a competência envolvida na situação.',
+    conceito: "Furto noturno e Tema 1.144 do STJ conforme a Constituição, legislação especial ou jurisprudência indicada pela banca.", armadilha: 'Distratores ampliam ou restringem indevidamente requisitos legais e trocam competências processuais.',
+    estrategia: 'Identifique o diploma ou precedente cobrado e compare cada requisito com a situação concreta antes de marcar.',
+  }),
+  itemPcpe2023Agente({
+    numero: 12, disciplinaId: 'dir-penal', disciplinaNome: 'Direito Penal', topicoId: 'pcpe2023agente-q12', topicoNome: "Abuso de autoridade", enunciado: "De acordo com a Lei n.º 13.869/2019, que dispõe acerca do abuso de autoridade, assinale a opção correta.",
+    alternativas: ["Divergência na interpretação de lei ou na avaliação de fatos e provas não configura abuso de autoridade.", "Para que agente público responda pelo crime de abuso de autoridade, é suficiente que sua conduta tenha sido praticada mediante dolo geral.", "O rol de sujeitos ativos do crime de abuso de autoridade estabelecido na citada lei é taxativo.", "Os sujeitos ativos do crime de abuso de autoridade são necessariamente servidores públicos, ocupantes de cargo efetivo.", "Os crimes previstos na lei citada são processados mediante ação penal pública condicionada à representação."], gabarito: 'A', explicacao: "A assertiva está em consonância com o § 2.º do art. 1.º da Lei n.º 13.869/2019. Essa conclusão decorre diretamente do dispositivo legal ou da tese citada oficialmente pela banca.",
+    erroComum: 'Confundir o dispositivo legal exato, a tese jurisprudencial ou a competência envolvida na situação.',
+    conceito: "Abuso de autoridade conforme a Constituição, legislação especial ou jurisprudência indicada pela banca.", armadilha: 'Distratores ampliam ou restringem indevidamente requisitos legais e trocam competências processuais.',
+    estrategia: 'Identifique o diploma ou precedente cobrado e compare cada requisito com a situação concreta antes de marcar.',
+  }),
+  itemPcpe2023Agente({
+    numero: 13, disciplinaId: 'dir-penal', disciplinaNome: 'Direito Penal', topicoId: 'pcpe2023agente-q13', topicoNome: "Crimes contra a dignidade sexual", enunciado: "Marta, com 18 anos de idade, conheceu Jacinto em uma festa. Após algum tempo de conversa, Jacinto, simulando portar uma arma de fogo, constrangeu Marta fisicamente a fazer sexo oral, sem o consentimento dela. Acerca dessa situação hipotética, julgue os itens subsecutivos, considerando a legislação penal brasileira e o entendimento jurisprudencial do STJ. I O ato praticado por Jacinto configura apenas constrangimento ilegal, uma vez que não houve conjunção carnal. II Jacinto praticou o crime de importunação sexual. III A simulação do porte de arma de fogo pode configurar grave ameaça para fins de estupro. Assinale a opção correta.",
+    alternativas: ["Apenas o item I está certo.", "Apenas o item II está certo.", "Apenas o item III está certo.", "Apenas os itens I e III estão certos.", "Apenas os itens II e III estão certos."], gabarito: 'C', explicacao: "O item III está certo, pois a jurisprudência do STJ tem-se firmado no sentido de que a simulação de porte de arma de fogo, desde que seja fato comprovado e confirmado pelas instâncias ordinárias, pode configurar grave ameaça, pois é esse de fato o sentimento unilateral provocado no espírito da vítima subjugada.",
+    erroComum: 'Confundir o dispositivo legal exato, a tese jurisprudencial ou a competência envolvida na situação.',
+    conceito: "Crimes contra a dignidade sexual conforme a Constituição, legislação especial ou jurisprudência indicada pela banca.", armadilha: 'Distratores ampliam ou restringem indevidamente requisitos legais e trocam competências processuais.',
+    estrategia: 'Identifique o diploma ou precedente cobrado e compare cada requisito com a situação concreta antes de marcar.',
+  }),
+  itemPcpe2023Agente({
+    numero: 15, disciplinaId: 'dir-penal', disciplinaNome: 'Direito Penal', topicoId: 'pcpe2023agente-q15', topicoNome: "Corrupção passiva", enunciado: "O agente de polícia Júlio, ao tomar conhecimento da prática de um furto qualificado, solicitou dinheiro a um suspeito, com a promessa de não incluir o nome deste no relatório oficial. Nessa situação hipotética, Júlio cometeu o crime de",
+    alternativas: ["concussão.", "corrupção passiva.", "peculato.", "prevaricação.", "emprego irregular de verbas ou rendas públicas."], gabarito: 'B', explicacao: "Nos termos do art. 317 do Código Penal, a corrupção passiva ocorre quando o agente solicita ou recebe vantagem indevida em razão de sua função. No caso em apreço, Júlio utilizou-se de sua posição como policial para obter vantagem pessoal.",
+    erroComum: 'Confundir o dispositivo legal exato, a tese jurisprudencial ou a competência envolvida na situação.',
+    conceito: "Corrupção passiva conforme a Constituição, legislação especial ou jurisprudência indicada pela banca.", armadilha: 'Distratores ampliam ou restringem indevidamente requisitos legais e trocam competências processuais.',
+    estrategia: 'Identifique o diploma ou precedente cobrado e compare cada requisito com a situação concreta antes de marcar.',
+  }),
+  itemPcpe2023Agente({
+    numero: 16, disciplinaId: 'dir-processual-penal', disciplinaNome: 'Direito Processual Penal', topicoId: 'pcpe2023agente-q16', topicoNome: "Fontes do processo penal", enunciado: "Assinale a opção correta em relação às normas gerais do processo penal.",
+    alternativas: ["Os crimes militares são apurados segundo as regras do Código de Processo Penal (CPP), sendo o Código de Processo Penal Militar aplicado de forma subsidiária.", "A superveniência de nova lei processual invalida os atos processuais praticados na vigência da lei anterior, salvo se houver ratificação.", "Em regra, a nova lei processual só alcança as ações penais referentes a crimes praticados após a sua vigência, sob pena de violação ao princípio da irretroatividade.", "É vedada a interpretação extensiva das normas processuais penais, uma vez que vigora o princípio da estrita legalidade.", "Admite-se a aplicação analógica de leis processuais penais, bem como a suplementação pelos princípios gerais do direito."], gabarito: 'E', explicacao: "Código de Processo Penal: “Art. 3.º A lei processual penal admitirá interpretação extensiva e aplicação analógica, bem como o suplemento dos princípios gerais de direito”.",
+    erroComum: 'Confundir o dispositivo legal exato, a tese jurisprudencial ou a competência envolvida na situação.',
+    conceito: "Fontes do processo penal conforme a Constituição, legislação especial ou jurisprudência indicada pela banca.", armadilha: 'Distratores ampliam ou restringem indevidamente requisitos legais e trocam competências processuais.',
+    estrategia: 'Identifique o diploma ou precedente cobrado e compare cada requisito com a situação concreta antes de marcar.',
+  }),
+  itemPcpe2023Agente({
+    numero: 17, disciplinaId: 'dir-processual-penal', disciplinaNome: 'Direito Processual Penal', topicoId: 'pcpe2023agente-q17', topicoNome: "Requisição de informações no inquérito", enunciado: "Considere que tenha sido instaurado inquérito para apurar a ocorrência de crime de tráfico de pessoas e que, no curso do procedimento para o esclarecimento do fato, tenha-se revelado necessária a requisição de informações cadastrais do investigado constantes do banco de dados de uma empresa privada. Nesse caso,",
+    alternativas: ["apenas o Ministério Público poderá requisitar tais informações, porém a diligência dependerá de autorização judicial.", "a autoridade policial e o Ministério Público poderão requisitar tais informações diretamente à empresa, a qual terá prazo de 24 horas para atender essa requisição.", "apenas a autoridade policial poderá requisitar tais informações, sendo a diligência dependente de autorização judicial.", "a autoridade policial e o Ministério Público poderão requisitar tais informações, porém a diligência dependerá de autorização judicial.", "a autoridade policial e o Ministério Público poderão requisitar tais informações; porém, no caso da autoridade policial, a diligência dependerá de autorização judicial."], gabarito: 'B', explicacao: "Código de Processo Penal: “Art. 13-A. Nos crimes previstos nos arts. 148, 149 e 149- A [tráfico de pessoas], no § 3.º do art. 158 e no art. 159 do Decreto-lei n.º 2.848, de 7 de dezembro de 1940 (Código Penal), e no art.",
+    erroComum: 'Confundir o dispositivo legal exato, a tese jurisprudencial ou a competência envolvida na situação.',
+    conceito: "Requisição de informações no inquérito conforme a Constituição, legislação especial ou jurisprudência indicada pela banca.", armadilha: 'Distratores ampliam ou restringem indevidamente requisitos legais e trocam competências processuais.',
+    estrategia: 'Identifique o diploma ou precedente cobrado e compare cada requisito com a situação concreta antes de marcar.',
+  }),
+  itemPcpe2023Agente({
+    numero: 18, disciplinaId: 'dir-processual-penal', disciplinaNome: 'Direito Processual Penal', topicoId: 'pcpe2023agente-q18', topicoNome: "Intervenção do ofendido no inquérito", enunciado: "José está sendo investigado pela prática do crime de roubo contra Maria. Tanto José quanto Maria têm mais de 18 anos de idade. No curso do inquérito nessa situação hipotética,",
+    alternativas: ["José e Maria poderão requerer qualquer diligência, ficando a autoridade policial vinculada ao pedido.", "apenas José poderá requerer qualquer diligência, ficando a autoridade policial vinculada ao pedido.", "apenas Maria poderá requerer qualquer diligência, cuja realização ficará a juízo da autoridade policial.", "José e Maria poderão requerer qualquer diligência, cuja realização ficará a juízo da autoridade policial.", "apenas José poderá requerer qualquer diligência, cuja realização ficará a juízo da autoridade judicial."], gabarito: 'D', explicacao: "Código de Processo Penal: “Art. 14. O ofendido, ou seu representante legal, e o indiciado poderão requerer qualquer diligência, que será realizada, ou não, a juízo da autoridade”.",
+    erroComum: 'Confundir o dispositivo legal exato, a tese jurisprudencial ou a competência envolvida na situação.',
+    conceito: "Intervenção do ofendido no inquérito conforme a Constituição, legislação especial ou jurisprudência indicada pela banca.", armadilha: 'Distratores ampliam ou restringem indevidamente requisitos legais e trocam competências processuais.',
+    estrategia: 'Identifique o diploma ou precedente cobrado e compare cada requisito com a situação concreta antes de marcar.',
+  }),
+  itemPcpe2023Agente({
+    numero: 19, disciplinaId: 'dir-processual-penal', disciplinaNome: 'Direito Processual Penal', topicoId: 'pcpe2023agente-q19', topicoNome: "Prova e assistente técnico no CPP", enunciado: "No que se refere à prova no processo penal, julgue os itens a seguir, à luz do CPP. I É vedada a indicação de assistente técnico pelo assistente de acusação para acompanhamento da realização da perícia criminal. II Nas perícias de laboratório, os peritos devem guardar material suficiente para a eventualidade de nova perícia. III O juiz está vinculado à conclusão do laudo pericial, por ser este uma prova técnica. IV O exame de corpo de delito pode ser feito em qualquer dia e a qualquer hora. Estão certos apenas os itens",
+    alternativas: ["I e II.", "I e III.", "II e IV.", "I, III e IV.", "II, III e IV."], gabarito: 'C', explicacao: "O item I está errado, de acordo com o Código de Processo Penal: “Art. 159. O exame de corpo de delito e outras perícias serão realizados por perito oficial, portador de diploma de curso superior. (...) § 3.º Serão facultadas ao Ministério Público, ao assistente de acusação, ao ofendido, ao querelante e ao acusado a formulação de quesitos e indicação de assistente técnico.”.",
+    erroComum: 'Confundir o dispositivo legal exato, a tese jurisprudencial ou a competência envolvida na situação.',
+    conceito: "Prova e assistente técnico no CPP conforme a Constituição, legislação especial ou jurisprudência indicada pela banca.", armadilha: 'Distratores ampliam ou restringem indevidamente requisitos legais e trocam competências processuais.',
+    estrategia: 'Identifique o diploma ou precedente cobrado e compare cada requisito com a situação concreta antes de marcar.',
+  }),
+  itemPcpe2023Agente({
+    numero: 20, disciplinaId: 'dir-processual-penal', disciplinaNome: 'Direito Processual Penal', topicoId: 'pcpe2023agente-q20', topicoNome: "Medidas cautelares diversas da prisão", enunciado: "Acerca do crime de furto qualificado, para o qual é cabível a pena de 2 a 8 anos de reclusão e multa, assinale a opção correta de acordo com o CPP.",
+    alternativas: ["Caso seja constatado que o acusado não possui residência e trabalho fixos, será inviável a fixação da medida cautelar de recolhimento domiciliar noturno.", "Caso seja constatado por perícia que o acusado é inimputável, será cabível sua internação provisória.", "Em caso de prisão em flagrante, a liberação do acusado será possível mediante o pagamento de fiança arbitrada pela autoridade policial.", "Em razão da pena prevista e da natureza do delito, não é cabível a prisão preventiva.", "Em caso de prisão em flagrante, caberá a concessão de prisão domiciliar caso o acusado comprove ser o único responsável por adolescente de 14 anos de idade."], gabarito: 'A', explicacao: "Código de Processo Penal: “Art. 319. São medidas cautelares diversas da prisão: (...) V – recolhimento domiciliar no período noturno e nos dias de folga quando o investigado ou acusado tenha residência e trabalho fixos”.",
+    erroComum: 'Confundir o dispositivo legal exato, a tese jurisprudencial ou a competência envolvida na situação.',
+    conceito: "Medidas cautelares diversas da prisão conforme a Constituição, legislação especial ou jurisprudência indicada pela banca.", armadilha: 'Distratores ampliam ou restringem indevidamente requisitos legais e trocam competências processuais.',
+    estrategia: 'Identifique o diploma ou precedente cobrado e compare cada requisito com a situação concreta antes de marcar.',
+  }),
+];
+
 export const QUESTOES_REAIS_OFICIAIS: Questao[] = [
   ...QUESTOES_REAIS_FGV_PCRN_2020_AGENTE_ESCRIVAO_Q1_Q10,
   ...QUESTOES_REAIS_FGV_PCRN_2020_AGENTE_ESCRIVAO_Q11_Q20,
@@ -43518,6 +43665,7 @@ export const QUESTOES_REAIS_OFICIAIS: Questao[] = [
   ...QUESTOES_REAIS_PMPA_2023_CFP_Q1_Q20,
   ...QUESTOES_REAIS_PMPA_2023_CFP_Q21_Q40,
   ...QUESTOES_REAIS_PMPA_2023_CFP_Q41_Q60,
+  ...QUESTOES_REAIS_PCPE_2023_AGENTE_Q1_Q20,
   ...QUESTOES_REAIS_FGV_PCRJ_2021_PERITO_LEGISTA_Q1_Q10,
   ...QUESTOES_REAIS_FGV_PCRJ_2021_PERITO_LEGISTA_Q11_Q20,
   ...QUESTOES_REAIS_FGV_PCRJ_2021_PERITO_LEGISTA_Q21_Q30,
