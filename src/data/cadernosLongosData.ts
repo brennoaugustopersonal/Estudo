@@ -70,6 +70,7 @@ import {
   QUESTOES_REAIS_FGV_PCRN_2020_AGENTE_ESCRIVAO_Q91_Q100,
   QUESTOES_REAIS_PMSC_2023_SOLDADO_Q1_Q10,
   QUESTOES_REAIS_PMSC_2023_SOLDADO_Q11_Q20,
+  QUESTOES_REAIS_PMSC_2023_SOLDADO_Q21_Q30,
   QUESTOES_REAIS_FGV_PCRN_2020_DELEGADO_Q1_Q10,
   QUESTOES_REAIS_FGV_PCRN_2020_DELEGADO_Q11_Q20,
   QUESTOES_REAIS_FGV_PCRN_2020_DELEGADO_Q21_Q30,
@@ -6862,6 +6863,15 @@ const CADERNOS_COMPLETOS_RAW: CadernoCompletoRaw[] = [
     textosBase: [{ id: 'txt-real-pmsc2023-q11-q20', titulo: 'Penal e Processual Penal — questões 11 a 20', referencia: 'Caderno oficial Cebraspe PMSC Soldado 2023 — questões 11 a 20', categoria: 'LEGISLACAO_ESPECIAL', paragrafos: ['Questões incluídas: 11 a 18 e 20.', 'Questão 19 excluída por anulação oficial definitiva.', 'Gabarito definitivo oficial Cebraspe verificado nas questões válidas.'] }],
     blocos: [{ id: 'bloco-real-pmsc2023-q11-q20', nome: 'Questões 11–20 — Direito Penal e Processual Penal', descricao: 'Concurso de pessoas, crimes contra a vida e patrimônio, crimes funcionais, falsidade, lei processual e garantias constitucionais.', notaMinimaBloco: 4, questoesIds: QUESTOES_REAIS_PMSC_2023_SOLDADO_Q11_Q20.map((q) => q.id) }],
     questoes: QUESTOES_REAIS_PMSC_2023_SOLDADO_Q11_Q20.map((q) => ({ ...q, textoBaseId: 'txt-real-pmsc2023-q11-q20', blocoId: 'bloco-real-pmsc2023-q11-q20' })),
+  },
+
+  {
+    id: 'caderno-real-pmsc2023-soldado-q21-q30', concursoId: 'pmma-soldado', titulo: 'Simulado Real PMSC Soldado 2023 — Inquérito e Legislação q21 a q30',
+    subtitulo: 'Recorte oficial verificado Cebraspe da prova PMSC Soldado 2023: inquérito policial, Estatuto PMSC, proteção social e R-200.',
+    banca: 'CEBRASPE / CESPE', anoReferencia: 2023, formato: 'MULTIPLA_ESCOLHA', duracaoMinutos: 27, fatorPenalidade: 0, notaCortePercentual: 50,
+    textosBase: [{ id: 'txt-real-pmsc2023-q21-q30', titulo: 'Inquérito e Legislação Institucional — questões 21 a 30', referencia: 'Caderno oficial Cebraspe PMSC Soldado 2023 — questões 21 a 30', categoria: 'LEGISLACAO_ESPECIAL', paragrafos: ['Questões incluídas: 21 a 29.', 'Questão 30 excluída por anulação oficial definitiva.', 'Gabarito definitivo oficial Cebraspe verificado nas questões válidas.'] }],
+    blocos: [{ id: 'bloco-real-pmsc2023-q21-q30', nome: 'Questões 21–30 — Processual Penal e Legislação Institucional', descricao: 'Inquérito policial, Estatuto PMSC, Regulamento Disciplinar, Decreto-lei 667/1969, R-200 e promoção de oficiais.', notaMinimaBloco: 4, questoesIds: QUESTOES_REAIS_PMSC_2023_SOLDADO_Q21_Q30.map((q) => q.id) }],
+    questoes: QUESTOES_REAIS_PMSC_2023_SOLDADO_Q21_Q30.map((q) => ({ ...q, textoBaseId: 'txt-real-pmsc2023-q21-q30', blocoId: 'bloco-real-pmsc2023-q21-q30' })),
   },
 
 ];
