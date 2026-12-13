@@ -80,10 +80,12 @@ export const QuestionSolverView: React.FC = () => {
           (q) => q.id === questaoFocadaId
         );
         setIndiceQuestao(idx >= 0 ? idx : 0);
+        setQuestaoFocadaId(null);
+      } else if (!bancoQuestoesCarregando) {
+        setQuestaoFocadaId(null);
       }
-      setQuestaoFocadaId(null);
     }
-  }, [questaoFocadaId, setQuestaoFocadaId, todasQuestoes]);
+  }, [questaoFocadaId, setQuestaoFocadaId, todasQuestoes, bancoQuestoesCarregando]);
 
   // Atualizar filtro quando o concurso ativo mudar manualmente
   useEffect(() => {
