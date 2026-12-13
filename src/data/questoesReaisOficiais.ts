@@ -69,6 +69,10 @@ const FONTES = {
     url: 'https://cdn.cebraspe.org.br/concursos/PC_CE_25_DELEGADO/arquivos/084_PC_CE_001_01.pdf',
     nome: 'Caderno oficial Cebraspe — PC/CE 2025, Delegado de Polícia; gabarito definitivo oficial publicado pela banca',
   },
+  pcse2018DelegadoCg: {
+    url: 'https://cdn.cebraspe.org.br/concursos/PC_SE_18_DELEGADO/arquivos/CONHECIMENTOS_GERAIS_MATRIZ.PDF',
+    nome: 'Matriz de avaliação oficial Cebraspe — PC/SE 2018, Delegado de Polícia Substituto, Conhecimentos Gerais; gabarito definitivo oficial publicado pela banca',
+  },
   pcse2018DelegadoEsp: {
     url: 'https://cdn.cebraspe.org.br/concursos/PC_SE_18_DELEGADO/arquivos/CONHECIMENTOS_ESPECFICOS_MATRIZ.PDF',
     nome: 'Matriz de avaliação oficial Cebraspe — PC/SE 2018, Delegado de Polícia Substituto, Conhecimentos Específicos; gabarito definitivo oficial publicado pela banca',
@@ -45789,6 +45793,53 @@ export const QUESTOES_REAIS_SDSPE_2016_DELEGADO_Q81_Q100: Questao[] = [
 ];
 
 
+function itemPcse2018DelegadoCg(args: {
+  numero: number;
+  disciplinaId: string;
+  disciplinaNome: string;
+  topicoId: string;
+  topicoNome: string;
+  enunciado: string;
+  textoBase?: string;
+  gabarito: 'C' | 'E';
+  explicacao: string;
+  erroComum: string;
+  conceito: string;
+  armadilha: string;
+  estrategia: string;
+}): Questao {
+  return questaoReal({
+    id: `real-pcse2018delegado-cg-i${args.numero}`,
+    concursoAlvo: ['pcma-investigador'],
+    formato: 'CERTO_ERRADO',
+    banca: 'CEBRASPE / CESPE',
+    concursoOrigem: 'Polícia Civil do Estado de Sergipe (PC/SE)',
+    cargoOrigem: 'Delegado de Polícia Substituto — Prova Objetiva',
+    ano: 2018,
+    numeroOriginal: args.numero,
+    disciplinaId: args.disciplinaId,
+    disciplinaNome: args.disciplinaNome,
+    topicoId: args.topicoId,
+    topicoNome: args.topicoNome,
+    enunciado: args.enunciado,
+    ...(args.textoBase ? { textoBase: args.textoBase } : {}),
+    alternativas: alternativasCE(),
+    gabarito: args.gabarito,
+    explicacao: args.explicacao,
+    justificativaAlternativas: {
+      C: args.gabarito === 'C' ? `CERTO. ${args.explicacao}` : `Incorreta. ${args.explicacao}`,
+      E: args.gabarito === 'E' ? `ERRADO. ${args.explicacao}` : `Incorreta. ${args.explicacao}`,
+    },
+    conceitoChave: args.conceito,
+    padraoCobranca: 'Julgamento Certo/Errado de proposição de conhecimentos gerais em matriz oficial Cebraspe.',
+    padraoErroExplorado: args.erroComum,
+    armadilhaIdentificada: args.armadilha,
+    estrategiaResolucao: args.estrategia,
+    nivelDificuldade: 'Médio',
+    fonte: 'pcse2018DelegadoCg',
+  });
+}
+
 function itemPcse2018DelegadoCe(args: {
   numero: number;
   disciplinaId: string;
@@ -46740,6 +46791,121 @@ export const QUESTOES_REAIS_PCSE_2018_DELEGADO_Q131_Q150: Questao[] = [
   }),
 ];
 
+export const QUESTOES_REAIS_PCSE_2018_DELEGADO_CG_Q1_Q14: Questao[] = [
+  itemPcse2018DelegadoCg({
+    numero: 1, disciplinaId: 'portugues', disciplinaNome: 'Língua Portuguesa', topicoId: 'pcse2018delegado-cg-i1', topicoNome: "Interpretação da função da polícia no texto", enunciado: "De acordo com o texto, a polícia atua a serviço do Estado democrático, assegurando tanto o poder de coerção como a manutenção do Estado.",
+    textoBase: "A existência da polícia se justifica pela imprescindibilidade dessa agência de segurança para a viabilidade do poder de coerção estatal. Em outras palavras, como atestam clássicos do pensamento político, a sua ausência culminaria na impossibilidade de manutenção de relações pacificadas. Devido a seu protagonismo e sua importância na organização e garantia da reprodução das normas legais, o Estado democrático não pode abdicar dessa instituição. Para que a atuação policial ocorra dentro dos parâmetros democráticos, é essencial que haja a implementação de um modelo de policiamento que corresponda aos preceitos constitucionais, promovendo-se o equilíbrio entre os pressupostos de liberdade e segurança. No que tange às organizações policiais, falar em participação na segurança pública envolve, necessariamente, a discussão sobre o desenvolvimento do policiamento comunitário, o único modelo de policiamento que define a participação social como um de seus componentes centrais. Para analisar essa participação, é preciso verificar se a ação promovida pelo modelo de policiamento comunitário é efetiva como ferramenta de controle social legítimo da atividade policial e se ela produz uma participação equânime. Almir de Oliveira Junior (Org.) Instituições participativas no âmbito da segurança pública: programas impulsionados por instituições policiais. Rio de Janeiro: IPEA, 2016, p. 13 (com adaptações).",
+    gabarito: 'E', explicacao: "O item está ERRADO porque o texto atribui à polícia papel indispensável ao poder de coerção estatal, mas não afirma que ela assegure a manutenção do Estado em sentido amplo.",
+    erroComum: 'Responder por intuição sem confrontar a proposição com o trecho exato do texto-base.',
+    conceito: "Interpretação da função da polícia no texto cobrado em item Certo/Errado da matriz oficial.", armadilha: 'A banca explora extrapolação interpretativa, deslocamento gramatical ou reescrita aparentemente equivalente.',
+    estrategia: 'Localize o trecho indicado no texto e verifique separadamente sentido, regência, coesão e correção gramatical.',
+  }),
+  itemPcse2018DelegadoCg({
+    numero: 2, disciplinaId: 'portugues', disciplinaNome: 'Língua Portuguesa', topicoId: 'pcse2018delegado-cg-i2', topicoNome: "Policiamento comunitário e participação social", enunciado: "Por ser o único modelo de policiamento que tem na participação social um de seus componentes centrais, o policiamento comunitário garante a real participação dos membros da população na segurança pública.",
+    textoBase: "A existência da polícia se justifica pela imprescindibilidade dessa agência de segurança para a viabilidade do poder de coerção estatal. Em outras palavras, como atestam clássicos do pensamento político, a sua ausência culminaria na impossibilidade de manutenção de relações pacificadas. Devido a seu protagonismo e sua importância na organização e garantia da reprodução das normas legais, o Estado democrático não pode abdicar dessa instituição. Para que a atuação policial ocorra dentro dos parâmetros democráticos, é essencial que haja a implementação de um modelo de policiamento que corresponda aos preceitos constitucionais, promovendo-se o equilíbrio entre os pressupostos de liberdade e segurança. No que tange às organizações policiais, falar em participação na segurança pública envolve, necessariamente, a discussão sobre o desenvolvimento do policiamento comunitário, o único modelo de policiamento que define a participação social como um de seus componentes centrais. Para analisar essa participação, é preciso verificar se a ação promovida pelo modelo de policiamento comunitário é efetiva como ferramenta de controle social legítimo da atividade policial e se ela produz uma participação equânime. Almir de Oliveira Junior (Org.) Instituições participativas no âmbito da segurança pública: programas impulsionados por instituições policiais. Rio de Janeiro: IPEA, 2016, p. 13 (com adaptações).",
+    gabarito: 'E', explicacao: "O item está ERRADO porque o texto não apresenta o policiamento comunitário como garantia automática de participação real; exige verificar efetividade e equanimidade dessa participação.",
+    erroComum: 'Responder por intuição sem confrontar a proposição com o trecho exato do texto-base.',
+    conceito: "Policiamento comunitário e participação social cobrado em item Certo/Errado da matriz oficial.", armadilha: 'A banca explora extrapolação interpretativa, deslocamento gramatical ou reescrita aparentemente equivalente.',
+    estrategia: 'Localize o trecho indicado no texto e verifique separadamente sentido, regência, coesão e correção gramatical.',
+  }),
+  itemPcse2018DelegadoCg({
+    numero: 3, disciplinaId: 'portugues', disciplinaNome: 'Língua Portuguesa', topicoId: 'pcse2018delegado-cg-i3', topicoNome: "Retomada coesiva de expressão referencial", enunciado: "A expressão “a polícia” presente em “da polícia” (ℓ.1) é retomada, ao longo do primeiro parágrafo do texto, por meio das expressões “dessa agência de segurança” (ℓ.2), “sua” (ℓ.5), “seu” (ℓ.6), “sua” (ℓ.6) e “dessa instituição” (ℓ.9).",
+    textoBase: "A existência da polícia se justifica pela imprescindibilidade dessa agência de segurança para a viabilidade do poder de coerção estatal. Em outras palavras, como atestam clássicos do pensamento político, a sua ausência culminaria na impossibilidade de manutenção de relações pacificadas. Devido a seu protagonismo e sua importância na organização e garantia da reprodução das normas legais, o Estado democrático não pode abdicar dessa instituição. Para que a atuação policial ocorra dentro dos parâmetros democráticos, é essencial que haja a implementação de um modelo de policiamento que corresponda aos preceitos constitucionais, promovendo-se o equilíbrio entre os pressupostos de liberdade e segurança. No que tange às organizações policiais, falar em participação na segurança pública envolve, necessariamente, a discussão sobre o desenvolvimento do policiamento comunitário, o único modelo de policiamento que define a participação social como um de seus componentes centrais. Para analisar essa participação, é preciso verificar se a ação promovida pelo modelo de policiamento comunitário é efetiva como ferramenta de controle social legítimo da atividade policial e se ela produz uma participação equânime. Almir de Oliveira Junior (Org.) Instituições participativas no âmbito da segurança pública: programas impulsionados por instituições policiais. Rio de Janeiro: IPEA, 2016, p. 13 (com adaptações).",
+    gabarito: 'C', explicacao: "O item está CERTO porque as expressões indicadas retomam coesivamente a referência à polícia ao longo do primeiro parágrafo.",
+    erroComum: 'Responder por intuição sem confrontar a proposição com o trecho exato do texto-base.',
+    conceito: "Retomada coesiva de expressão referencial cobrado em item Certo/Errado da matriz oficial.", armadilha: 'A banca explora extrapolação interpretativa, deslocamento gramatical ou reescrita aparentemente equivalente.',
+    estrategia: 'Localize o trecho indicado no texto e verifique separadamente sentido, regência, coesão e correção gramatical.',
+  }),
+  itemPcse2018DelegadoCg({
+    numero: 4, disciplinaId: 'portugues', disciplinaNome: 'Língua Portuguesa', topicoId: 'pcse2018delegado-cg-i4', topicoNome: "Valor semântico do conectivo como", enunciado: "Na linha 4, o termo “como” estabelece uma comparação de igualdade entre o que se afirma no primeiro período do texto e a informação presente na oração “a sua ausência culminaria na impossibilidade de manutenção de relações pacificadas” (ℓ. 4 a 6).",
+    textoBase: "A existência da polícia se justifica pela imprescindibilidade dessa agência de segurança para a viabilidade do poder de coerção estatal. Em outras palavras, como atestam clássicos do pensamento político, a sua ausência culminaria na impossibilidade de manutenção de relações pacificadas. Devido a seu protagonismo e sua importância na organização e garantia da reprodução das normas legais, o Estado democrático não pode abdicar dessa instituição. Para que a atuação policial ocorra dentro dos parâmetros democráticos, é essencial que haja a implementação de um modelo de policiamento que corresponda aos preceitos constitucionais, promovendo-se o equilíbrio entre os pressupostos de liberdade e segurança. No que tange às organizações policiais, falar em participação na segurança pública envolve, necessariamente, a discussão sobre o desenvolvimento do policiamento comunitário, o único modelo de policiamento que define a participação social como um de seus componentes centrais. Para analisar essa participação, é preciso verificar se a ação promovida pelo modelo de policiamento comunitário é efetiva como ferramenta de controle social legítimo da atividade policial e se ela produz uma participação equânime. Almir de Oliveira Junior (Org.) Instituições participativas no âmbito da segurança pública: programas impulsionados por instituições policiais. Rio de Janeiro: IPEA, 2016, p. 13 (com adaptações).",
+    gabarito: 'E', explicacao: "O item está ERRADO porque o conectivo como introduz referência ao que atestam clássicos do pensamento político, sem estabelecer comparação de igualdade com o primeiro período.",
+    erroComum: 'Responder por intuição sem confrontar a proposição com o trecho exato do texto-base.',
+    conceito: "Valor semântico do conectivo como cobrado em item Certo/Errado da matriz oficial.", armadilha: 'A banca explora extrapolação interpretativa, deslocamento gramatical ou reescrita aparentemente equivalente.',
+    estrategia: 'Localize o trecho indicado no texto e verifique separadamente sentido, regência, coesão e correção gramatical.',
+  }),
+  itemPcse2018DelegadoCg({
+    numero: 5, disciplinaId: 'portugues', disciplinaNome: 'Língua Portuguesa', topicoId: 'pcse2018delegado-cg-i5', topicoNome: "Pontuação e correção gramatical", enunciado: "A eliminação da vírgula logo após “legais” (ℓ.8) prejudicaria a correção gramatical do texto.",
+    textoBase: "A existência da polícia se justifica pela imprescindibilidade dessa agência de segurança para a viabilidade do poder de coerção estatal. Em outras palavras, como atestam clássicos do pensamento político, a sua ausência culminaria na impossibilidade de manutenção de relações pacificadas. Devido a seu protagonismo e sua importância na organização e garantia da reprodução das normas legais, o Estado democrático não pode abdicar dessa instituição. Para que a atuação policial ocorra dentro dos parâmetros democráticos, é essencial que haja a implementação de um modelo de policiamento que corresponda aos preceitos constitucionais, promovendo-se o equilíbrio entre os pressupostos de liberdade e segurança. No que tange às organizações policiais, falar em participação na segurança pública envolve, necessariamente, a discussão sobre o desenvolvimento do policiamento comunitário, o único modelo de policiamento que define a participação social como um de seus componentes centrais. Para analisar essa participação, é preciso verificar se a ação promovida pelo modelo de policiamento comunitário é efetiva como ferramenta de controle social legítimo da atividade policial e se ela produz uma participação equânime. Almir de Oliveira Junior (Org.) Instituições participativas no âmbito da segurança pública: programas impulsionados por instituições policiais. Rio de Janeiro: IPEA, 2016, p. 13 (com adaptações).",
+    gabarito: 'C', explicacao: "O item está CERTO porque a vírgula após legais isola estrutura exigida pela organização sintática do período; sua eliminação prejudicaria a correção gramatical.",
+    erroComum: 'Responder por intuição sem confrontar a proposição com o trecho exato do texto-base.',
+    conceito: "Pontuação e correção gramatical cobrado em item Certo/Errado da matriz oficial.", armadilha: 'A banca explora extrapolação interpretativa, deslocamento gramatical ou reescrita aparentemente equivalente.',
+    estrategia: 'Localize o trecho indicado no texto e verifique separadamente sentido, regência, coesão e correção gramatical.',
+  }),
+  itemPcse2018DelegadoCg({
+    numero: 6, disciplinaId: 'portugues', disciplinaNome: 'Língua Portuguesa', topicoId: 'pcse2018delegado-cg-i6', topicoNome: "Função sintática de oração subordinada", enunciado: "A oração “que haja a implementação de um modelo de policiamento” (ℓ. 11 e 12) tem a função de qualificar o adjetivo que a antecede: “essencial” (ℓ.11).",
+    textoBase: "A existência da polícia se justifica pela imprescindibilidade dessa agência de segurança para a viabilidade do poder de coerção estatal. Em outras palavras, como atestam clássicos do pensamento político, a sua ausência culminaria na impossibilidade de manutenção de relações pacificadas. Devido a seu protagonismo e sua importância na organização e garantia da reprodução das normas legais, o Estado democrático não pode abdicar dessa instituição. Para que a atuação policial ocorra dentro dos parâmetros democráticos, é essencial que haja a implementação de um modelo de policiamento que corresponda aos preceitos constitucionais, promovendo-se o equilíbrio entre os pressupostos de liberdade e segurança. No que tange às organizações policiais, falar em participação na segurança pública envolve, necessariamente, a discussão sobre o desenvolvimento do policiamento comunitário, o único modelo de policiamento que define a participação social como um de seus componentes centrais. Para analisar essa participação, é preciso verificar se a ação promovida pelo modelo de policiamento comunitário é efetiva como ferramenta de controle social legítimo da atividade policial e se ela produz uma participação equânime. Almir de Oliveira Junior (Org.) Instituições participativas no âmbito da segurança pública: programas impulsionados por instituições policiais. Rio de Janeiro: IPEA, 2016, p. 13 (com adaptações).",
+    gabarito: 'E', explicacao: "O item está ERRADO porque a oração indicada não qualifica o adjetivo essencial; funciona como complemento exigido pela construção nominal.",
+    erroComum: 'Responder por intuição sem confrontar a proposição com o trecho exato do texto-base.',
+    conceito: "Função sintática de oração subordinada cobrado em item Certo/Errado da matriz oficial.", armadilha: 'A banca explora extrapolação interpretativa, deslocamento gramatical ou reescrita aparentemente equivalente.',
+    estrategia: 'Localize o trecho indicado no texto e verifique separadamente sentido, regência, coesão e correção gramatical.',
+  }),
+  itemPcse2018DelegadoCg({
+    numero: 7, disciplinaId: 'portugues', disciplinaNome: 'Língua Portuguesa', topicoId: 'pcse2018delegado-cg-i7', topicoNome: "Reescrita preservando correção e sentido", enunciado: "A correção gramatical e os sentidos do texto serão preservados caso se reescreva o último período do texto da seguinte forma: Para analisar essa participação, é preciso verificar se ela funciona como controle social legítimo da atividade policial e se acaso ela produz uma participação equânime.",
+    textoBase: "A existência da polícia se justifica pela imprescindibilidade dessa agência de segurança para a viabilidade do poder de coerção estatal. Em outras palavras, como atestam clássicos do pensamento político, a sua ausência culminaria na impossibilidade de manutenção de relações pacificadas. Devido a seu protagonismo e sua importância na organização e garantia da reprodução das normas legais, o Estado democrático não pode abdicar dessa instituição. Para que a atuação policial ocorra dentro dos parâmetros democráticos, é essencial que haja a implementação de um modelo de policiamento que corresponda aos preceitos constitucionais, promovendo-se o equilíbrio entre os pressupostos de liberdade e segurança. No que tange às organizações policiais, falar em participação na segurança pública envolve, necessariamente, a discussão sobre o desenvolvimento do policiamento comunitário, o único modelo de policiamento que define a participação social como um de seus componentes centrais. Para analisar essa participação, é preciso verificar se a ação promovida pelo modelo de policiamento comunitário é efetiva como ferramenta de controle social legítimo da atividade policial e se ela produz uma participação equânime. Almir de Oliveira Junior (Org.) Instituições participativas no âmbito da segurança pública: programas impulsionados por instituições policiais. Rio de Janeiro: IPEA, 2016, p. 13 (com adaptações).",
+    gabarito: 'E', explicacao: "O item está ERRADO porque a reescrita proposta altera a estrutura e compromete a preservação conjunta da correção gramatical e dos sentidos do texto.",
+    erroComum: 'Responder por intuição sem confrontar a proposição com o trecho exato do texto-base.',
+    conceito: "Reescrita preservando correção e sentido cobrado em item Certo/Errado da matriz oficial.", armadilha: 'A banca explora extrapolação interpretativa, deslocamento gramatical ou reescrita aparentemente equivalente.',
+    estrategia: 'Localize o trecho indicado no texto e verifique separadamente sentido, regência, coesão e correção gramatical.',
+  }),
+  itemPcse2018DelegadoCg({
+    numero: 8, disciplinaId: 'portugues', disciplinaNome: 'Língua Portuguesa', topicoId: 'pcse2018delegado-cg-i8', topicoNome: "Tipologia textual predominante", enunciado: "Predomina no texto a tipologia narrativa, a qual é adequada ao propósito comunicativo de apresentar ao leitor um relato linear e objetivo da história do DAGV desde o seu surgimento até os dias atuais.",
+    textoBase: "O Departamento de Atendimento a Grupos Vulneráveis (DAGV) da Polícia Civil de Sergipe atende a um público específico, que frequentemente se torna vítima de diversos tipos de violência. Idosos, homossexuais, mulheres, crianças e adolescentes têm recebido atenção constante no DAGV, onde o atendimento ganha força e se especializa diariamente. A unidade surgiu como delegacia especializada em setembro de 2004. Agentes e delegados de atendimento a grupos vulneráveis realizam atendimento às vítimas, centralizam procedimentos relativos a crimes contra o público vulnerável registrados em outras delegacias, abrem inquéritos e termos circunstanciados e fazem investigações de queixas. Internet: <www.ssp.se.gov.br> (com adaptações).",
+    gabarito: 'E', explicacao: "O item está ERRADO porque predomina tipologia dissertativo-informativa, não narrativa, pois o texto apresenta funções institucionais e informações sem sequência linear de acontecimentos.",
+    erroComum: 'Responder por intuição sem confrontar a proposição com o trecho exato do texto-base.',
+    conceito: "Tipologia textual predominante cobrado em item Certo/Errado da matriz oficial.", armadilha: 'A banca explora extrapolação interpretativa, deslocamento gramatical ou reescrita aparentemente equivalente.',
+    estrategia: 'Localize o trecho indicado no texto e verifique separadamente sentido, regência, coesão e correção gramatical.',
+  }),
+  itemPcse2018DelegadoCg({
+    numero: 9, disciplinaId: 'portugues', disciplinaNome: 'Língua Portuguesa', topicoId: 'pcse2018delegado-cg-i9', topicoNome: "Compreensão da função institucional do DAGV", enunciado: "De acordo com o segundo período do texto, o DAGV é um espaço destinado a alojar grupos vulneráveis, como idosos, homossexuais, mulheres, crianças e adolescentes, dando-lhes refúgio e proteção constante.",
+    textoBase: "O Departamento de Atendimento a Grupos Vulneráveis (DAGV) da Polícia Civil de Sergipe atende a um público específico, que frequentemente se torna vítima de diversos tipos de violência. Idosos, homossexuais, mulheres, crianças e adolescentes têm recebido atenção constante no DAGV, onde o atendimento ganha força e se especializa diariamente. A unidade surgiu como delegacia especializada em setembro de 2004. Agentes e delegados de atendimento a grupos vulneráveis realizam atendimento às vítimas, centralizam procedimentos relativos a crimes contra o público vulnerável registrados em outras delegacias, abrem inquéritos e termos circunstanciados e fazem investigações de queixas. Internet: <www.ssp.se.gov.br> (com adaptações).",
+    gabarito: 'E', explicacao: "O item está ERRADO porque o DAGV é unidade de atendimento policial especializado, não espaço de alojamento ou refúgio permanente dos grupos vulneráveis.",
+    erroComum: 'Responder por intuição sem confrontar a proposição com o trecho exato do texto-base.',
+    conceito: "Compreensão da função institucional do DAGV cobrado em item Certo/Errado da matriz oficial.", armadilha: 'A banca explora extrapolação interpretativa, deslocamento gramatical ou reescrita aparentemente equivalente.',
+    estrategia: 'Localize o trecho indicado no texto e verifique separadamente sentido, regência, coesão e correção gramatical.',
+  }),
+  itemPcse2018DelegadoCg({
+    numero: 10, disciplinaId: 'portugues', disciplinaNome: 'Língua Portuguesa', topicoId: 'pcse2018delegado-cg-i10', topicoNome: "Regência e complemento nominal", enunciado: "A correção gramatical e o sentido do texto seriam preservados se, no trecho “a um público específico” (ℓ. 2 e 3), a preposição “a” fosse suprimida.",
+    textoBase: "O Departamento de Atendimento a Grupos Vulneráveis (DAGV) da Polícia Civil de Sergipe atende a um público específico, que frequentemente se torna vítima de diversos tipos de violência. Idosos, homossexuais, mulheres, crianças e adolescentes têm recebido atenção constante no DAGV, onde o atendimento ganha força e se especializa diariamente. A unidade surgiu como delegacia especializada em setembro de 2004. Agentes e delegados de atendimento a grupos vulneráveis realizam atendimento às vítimas, centralizam procedimentos relativos a crimes contra o público vulnerável registrados em outras delegacias, abrem inquéritos e termos circunstanciados e fazem investigações de queixas. Internet: <www.ssp.se.gov.br> (com adaptações).",
+    gabarito: 'C', explicacao: "O item está CERTO porque a preposição é exigida pela regência de atende no trecho; sua supressão comprometeria correção e sentido.",
+    erroComum: 'Responder por intuição sem confrontar a proposição com o trecho exato do texto-base.',
+    conceito: "Regência e complemento nominal cobrado em item Certo/Errado da matriz oficial.", armadilha: 'A banca explora extrapolação interpretativa, deslocamento gramatical ou reescrita aparentemente equivalente.',
+    estrategia: 'Localize o trecho indicado no texto e verifique separadamente sentido, regência, coesão e correção gramatical.',
+  }),
+  itemPcse2018DelegadoCg({
+    numero: 11, disciplinaId: 'portugues', disciplinaNome: 'Língua Portuguesa', topicoId: 'pcse2018delegado-cg-i11', topicoNome: "Complementos nominais no texto", enunciado: "Os termos “a crimes contra o público” (ℓ. 11 e 12) e “de queixas” (ℓ.14) complementam, respectivamente, os termos “relativos” e “investigações”.",
+    textoBase: "O Departamento de Atendimento a Grupos Vulneráveis (DAGV) da Polícia Civil de Sergipe atende a um público específico, que frequentemente se torna vítima de diversos tipos de violência. Idosos, homossexuais, mulheres, crianças e adolescentes têm recebido atenção constante no DAGV, onde o atendimento ganha força e se especializa diariamente. A unidade surgiu como delegacia especializada em setembro de 2004. Agentes e delegados de atendimento a grupos vulneráveis realizam atendimento às vítimas, centralizam procedimentos relativos a crimes contra o público vulnerável registrados em outras delegacias, abrem inquéritos e termos circunstanciados e fazem investigações de queixas. Internet: <www.ssp.se.gov.br> (com adaptações).",
+    gabarito: 'C', explicacao: "O item está CERTO porque as expressões indicadas funcionam como complementos nominais de relativos e investigações, respectivamente.",
+    erroComum: 'Responder por intuição sem confrontar a proposição com o trecho exato do texto-base.',
+    conceito: "Complementos nominais no texto cobrado em item Certo/Errado da matriz oficial.", armadilha: 'A banca explora extrapolação interpretativa, deslocamento gramatical ou reescrita aparentemente equivalente.',
+    estrategia: 'Localize o trecho indicado no texto e verifique separadamente sentido, regência, coesão e correção gramatical.',
+  }),
+  itemPcse2018DelegadoCg({
+    numero: 12, disciplinaId: 'portugues', disciplinaNome: 'Língua Portuguesa', topicoId: 'pcse2018delegado-cg-i12', topicoNome: "Interpretação metafórica de grades e prisão", enunciado: "No trecho apresentado, a associação de “As grades do condomínio” (v.5) com as palavras “proteção” (v.6) e “prisão” (v.8) remete a uma solução encontrada pelos cidadãos que, para se proteger da violência, se privam de sua liberdade, tornando-se prisioneiros em seus lares.",
+    textoBase: "(...) Às vezes eu falo com a vida Às vezes é ela quem diz Qual a paz que eu não quero Conservar para tentar ser feliz As grades do condomínio São para trazer proteção Mas também trazem a dúvida Se é você que está nessa prisão Me abrace e me dê um beijo Faça um filho comigo Mas não me deixe sentar Na poltrona no dia de domingo. (...) O Rappa. Minha Alma (A Paz Que Eu Não Quero). In: Álbum Lado B Lado A. Warner Music Group, 1999 (com adaptações).",
+    gabarito: 'C', explicacao: "O item está CERTO porque a letra associa proteção e aprisionamento para representar a paradoxal privação de liberdade de quem busca segurança.",
+    erroComum: 'Responder por intuição sem confrontar a proposição com o trecho exato do texto-base.',
+    conceito: "Interpretação metafórica de grades e prisão cobrado em item Certo/Errado da matriz oficial.", armadilha: 'A banca explora extrapolação interpretativa, deslocamento gramatical ou reescrita aparentemente equivalente.',
+    estrategia: 'Localize o trecho indicado no texto e verifique separadamente sentido, regência, coesão e correção gramatical.',
+  }),
+  itemPcse2018DelegadoCg({
+    numero: 13, disciplinaId: 'portugues', disciplinaNome: 'Língua Portuguesa', topicoId: 'pcse2018delegado-cg-i13', topicoNome: "Supressão de elementos e coerência", enunciado: "No verso “Às vezes é ela quem diz” (v.2), a supressão de “é” e “quem” prejudicaria a coerência do trecho.",
+    textoBase: "(...) Às vezes eu falo com a vida Às vezes é ela quem diz Qual a paz que eu não quero Conservar para tentar ser feliz As grades do condomínio São para trazer proteção Mas também trazem a dúvida Se é você que está nessa prisão Me abrace e me dê um beijo Faça um filho comigo Mas não me deixe sentar Na poltrona no dia de domingo. (...) O Rappa. Minha Alma (A Paz Que Eu Não Quero). In: Álbum Lado B Lado A. Warner Music Group, 1999 (com adaptações).",
+    gabarito: 'E', explicacao: "O item está ERRADO porque a supressão de é e quem não prejudicaria necessariamente a coerência, pois às vezes ela diz preservaria sentido gramaticalmente aceitável.",
+    erroComum: 'Responder por intuição sem confrontar a proposição com o trecho exato do texto-base.',
+    conceito: "Supressão de elementos e coerência cobrado em item Certo/Errado da matriz oficial.", armadilha: 'A banca explora extrapolação interpretativa, deslocamento gramatical ou reescrita aparentemente equivalente.',
+    estrategia: 'Localize o trecho indicado no texto e verifique separadamente sentido, regência, coesão e correção gramatical.',
+  }),
+  itemPcse2018DelegadoCg({
+    numero: 14, disciplinaId: 'portugues', disciplinaNome: 'Língua Portuguesa', topicoId: 'pcse2018delegado-cg-i14', topicoNome: "Colocação pronominal em contexto negativo", enunciado: "Em “Mas não me deixe sentar” (v.11), a colocação do pronome “me” após a forma verbal “deixe” — deixe-me — prejudicaria a correção gramatical do trecho.",
+    textoBase: "(...) Às vezes eu falo com a vida Às vezes é ela quem diz Qual a paz que eu não quero Conservar para tentar ser feliz As grades do condomínio São para trazer proteção Mas também trazem a dúvida Se é você que está nessa prisão Me abrace e me dê um beijo Faça um filho comigo Mas não me deixe sentar Na poltrona no dia de domingo. (...) O Rappa. Minha Alma (A Paz Que Eu Não Quero). In: Álbum Lado B Lado A. Warner Music Group, 1999 (com adaptações).",
+    gabarito: 'C', explicacao: "O item está CERTO porque o elemento negativo não atrai o pronome para antes do verbo; deslocá-lo para depois prejudicaria a colocação pronominal esperada.",
+    erroComum: 'Responder por intuição sem confrontar a proposição com o trecho exato do texto-base.',
+    conceito: "Colocação pronominal em contexto negativo cobrado em item Certo/Errado da matriz oficial.", armadilha: 'A banca explora extrapolação interpretativa, deslocamento gramatical ou reescrita aparentemente equivalente.',
+    estrategia: 'Localize o trecho indicado no texto e verifique separadamente sentido, regência, coesão e correção gramatical.',
+  }),
+];
+
 function itemPcce2025Delegado(args: Omit<ItemMcOficialInput, 'id' | 'concursoAlvo' | 'banca' | 'concursoOrigem' | 'cargoOrigem' | 'ano' | 'fonte'>): Questao {
   return itemMcOficial({
     ...args,
@@ -47430,6 +47596,7 @@ export const QUESTOES_REAIS_OFICIAIS: Questao[] = [
   ...QUESTOES_REAIS_PCSE_2018_DELEGADO_Q91_Q110,
   ...QUESTOES_REAIS_PCSE_2018_DELEGADO_Q111_Q130,
   ...QUESTOES_REAIS_PCSE_2018_DELEGADO_Q131_Q150,
+  ...QUESTOES_REAIS_PCSE_2018_DELEGADO_CG_Q1_Q14,
   ...QUESTOES_REAIS_SDSPE_2016_DELEGADO_Q61_Q80,
   ...QUESTOES_REAIS_SDSPE_2016_DELEGADO_Q41_Q60,
   ...QUESTOES_REAIS_SDSPE_2016_DELEGADO_Q21_Q40,

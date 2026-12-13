@@ -96,6 +96,7 @@ import {
   QUESTOES_REAIS_PCSE_2018_DELEGADO_Q91_Q110,
   QUESTOES_REAIS_PCSE_2018_DELEGADO_Q111_Q130,
   QUESTOES_REAIS_PCSE_2018_DELEGADO_Q131_Q150,
+  QUESTOES_REAIS_PCSE_2018_DELEGADO_CG_Q1_Q14,
   QUESTOES_REAIS_SDSPE_2016_DELEGADO_Q61_Q80,
   QUESTOES_REAIS_SDSPE_2016_DELEGADO_Q41_Q60,
   QUESTOES_REAIS_SDSPE_2016_DELEGADO_Q21_Q40,
@@ -7278,6 +7279,14 @@ const CADERNOS_COMPLETOS_RAW: CadernoCompletoRaw[] = [
     textosBase: [{ id: 'txt-real-pcse2018-delegado-q131-q150', titulo: 'Itens 131 a 150', referencia: 'Matriz oficial Cebraspe PC/SE Delegado 2018 — itens 131 a 150', categoria: 'LEGISLACAO_ESPECIAL', paragrafos: ['Itens válidos incluídos: 131 a 147 e 149 a 150.', 'Item 148 excluído por anulação oficial definitiva.', 'As situações hipotéticas acompanham os respectivos itens no texto-base.', 'Gabarito definitivo oficial Cebraspe verificado nos itens válidos.'] }],
     blocos: [{ id: 'bloco-real-pcse2018-delegado-q131-q150', nome: 'Itens 131–150 — Criminologia e Medicina Legal', descricao: 'Pesquisa criminológica, teorias sociológicas, prevenção, vitimologia, identificação médico-legal, toxicomanias, tanatologia e causa jurídica da morte.', notaMinimaBloco: 10, questoesIds: QUESTOES_REAIS_PCSE_2018_DELEGADO_Q131_Q150.map((q) => q.id) }],
     questoes: QUESTOES_REAIS_PCSE_2018_DELEGADO_Q131_Q150.map((q) => ({ ...q, textoBaseId: 'txt-real-pcse2018-delegado-q131-q150', blocoId: 'bloco-real-pcse2018-delegado-q131-q150' })),
+  },
+  {
+    id: 'caderno-real-pcse2018-delegado-cg-q1-q14', concursoId: 'pcma-investigador', titulo: 'Simulado Real PC/SE Delegado 2018 — CG q1 a q14',
+    subtitulo: 'Recorte oficial verificado Cebraspe do cargo Delegado Substituto: Língua Portuguesa com textos integrais.',
+    banca: 'CEBRASPE / CESPE', anoReferencia: 2018, formato: 'CERTO_ERRADO', duracaoMinutos: 32, fatorPenalidade: 1, notaCortePercentual: 50,
+    textosBase: [{ id: 'txt-real-pcse2018-delegado-cg-q1-q14', titulo: 'Itens 1 a 14', referencia: 'Matriz oficial Cebraspe PC/SE Delegado 2018 — Conhecimentos Gerais, itens 1 a 14', categoria: 'PORTUGUES', paragrafos: ['Itens válidos incluídos: 1 a 14.', 'Os três textos oficiais acompanham os respectivos itens no texto-base.', 'Gabarito definitivo oficial Cebraspe verificado nos itens válidos.'] }],
+    blocos: [{ id: 'bloco-real-pcse2018-delegado-cg-q1-q14', nome: 'Itens 1–14 — Língua Portuguesa', descricao: 'Interpretação, coesão, tipologia, pontuação, regência e colocação pronominal.', notaMinimaBloco: 7, questoesIds: QUESTOES_REAIS_PCSE_2018_DELEGADO_CG_Q1_Q14.map((q) => q.id) }],
+    questoes: QUESTOES_REAIS_PCSE_2018_DELEGADO_CG_Q1_Q14.map((q) => ({ ...q, textoBaseId: 'txt-real-pcse2018-delegado-cg-q1-q14', blocoId: 'bloco-real-pcse2018-delegado-cg-q1-q14' })),
   },
 
 ];
