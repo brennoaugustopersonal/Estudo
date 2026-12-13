@@ -78,6 +78,7 @@ import {
   QUESTOES_REAIS_PMPA_2023_CFP_Q41_Q60,
   QUESTOES_REAIS_PCPE_2023_AGENTE_Q1_Q20,
   QUESTOES_REAIS_PCPE_2023_AGENTE_Q21_Q40,
+  QUESTOES_REAIS_PCPE_2023_AGENTE_Q41_Q60,
   QUESTOES_REAIS_FGV_PCRN_2020_DELEGADO_Q1_Q10,
   QUESTOES_REAIS_FGV_PCRN_2020_DELEGADO_Q11_Q20,
   QUESTOES_REAIS_FGV_PCRN_2020_DELEGADO_Q21_Q30,
@@ -7024,6 +7025,30 @@ const CADERNOS_COMPLETOS_RAW: CadernoCompletoRaw[] = [
     ],
     blocos: [{ id: 'bloco-real-pcpe2023-q21-q40', nome: 'Questões 21–40 — Português, Informática e Raciocínio Lógico', descricao: 'Interpretação, redação oficial, Word, Excel, PowerPoint, redes e regra de três.', notaMinimaBloco: 8, questoesIds: QUESTOES_REAIS_PCPE_2023_AGENTE_Q21_Q40.map((q) => q.id) }],
     questoes: QUESTOES_REAIS_PCPE_2023_AGENTE_Q21_Q40.map((q) => ({ ...q, textoBaseId: q.numeroOriginal >= 21 && q.numeroOriginal <= 28 ? 'txt-real-pcpe2023-1a1i' : q.numeroOriginal === 39 ? 'txt-real-pcpe2023-1a3i' : undefined, blocoId: 'bloco-real-pcpe2023-q21-q40' })),
+  },
+
+  {
+    id: 'caderno-real-pcpe2023-agente-q41-q60', concursoId: 'pmma-soldado', titulo: 'Simulado Real PCPE Agente 2023 — Específicos q41 a q60',
+    subtitulo: 'Recorte oficial verificado Cebraspe da matriz PCPE Agente 2023: Raciocínio Lógico, Contabilidade e Estatística.',
+    banca: 'CEBRASPE / CESPE', anoReferencia: 2023, formato: 'MULTIPLA_ESCOLHA', duracaoMinutos: 54, fatorPenalidade: 0, notaCortePercentual: 50,
+    textosBase: [
+      {
+        id: 'txt-real-pcpe2023-q41-1a3i',
+        titulo: 'Situação hipotética 1A3-I — Agência de inteligência',
+        referencia: 'Situação hipotética oficial da matriz Cebraspe PCPE Agente 2023',
+        categoria: 'PORTUGUES',
+        paragrafos: ["Em uma agência de inteligência, em certo momento, havia 90 casos a serem investigados — 78 deles envolviam roubos e 63 envolviam assassinatos. 30 agentes, trabalhando 6 horas por dia, conseguiram, em 40 dias, reduzir para 70 o número total de casos a serem investigados."],
+      },
+      {
+        id: 'txt-real-pcpe2023-1a3ii',
+        titulo: 'Situação hipotética 1A3-II — Defesa de Pablo',
+        referencia: 'Situação hipotética oficial da matriz Cebraspe PCPE Agente 2023',
+        categoria: 'PORTUGUES',
+        paragrafos: ["Pablo, estudante de direito aprovado em concurso público, foi preso por suspeita de tentativa de roubo, à mão armada, de um celular avaliado em R$ 800,00. Seu nome, o de sua mãe, sua idade e seu local de nascimento coincidiam com as informações apuradas na investigação. Além disso, dados de localização do celular de Pablo, um aparelho de última geração avaliado em mais de R$ 5 mil, indicaram que ele estava na cidade na época do crime.", "Em sua defesa, ele alegou o que se segue. P1: “Eu estava na cidade porque fui fazer concurso público.” P2: “Meu celular vale muito mais que o que me acusam de tentar roubar.” P3: “Se meu celular vale muito mais que o que me acusam de tentar roubar, não preciso tentar roubá-lo.” P4: “Se não preciso tentar roubá-lo, não cometi esse crime.” C: “Logo, não cometi esse crime.”"],
+      },
+    ],
+    blocos: [{ id: 'bloco-real-pcpe2023-q41-q60', nome: 'Questões 41–60 — Raciocínio Lógico, Contabilidade e Estatística', descricao: 'Porcentagem, lógica proposicional, contabilidade geral, probabilidade e amostragem.', notaMinimaBloco: 9, questoesIds: QUESTOES_REAIS_PCPE_2023_AGENTE_Q41_Q60.map((q) => q.id) }],
+    questoes: QUESTOES_REAIS_PCPE_2023_AGENTE_Q41_Q60.map((q) => ({ ...q, textoBaseId: q.numeroOriginal === 41 ? 'txt-real-pcpe2023-q41-1a3i' : q.numeroOriginal >= 42 && q.numeroOriginal <= 45 ? 'txt-real-pcpe2023-1a3ii' : undefined, blocoId: 'bloco-real-pcpe2023-q41-q60' })),
   },
 
 ];
