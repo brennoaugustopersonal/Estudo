@@ -47238,6 +47238,79 @@ export const QUESTOES_REAIS_PCAL_2021_AGENTE_Q11_Q20_VALIDOS: Questao[] = [
   }),
 ];
 
+export const QUESTOES_REAIS_PCAL_2021_AGENTE_Q21_Q30: Questao[] = [
+  itemPcal2021Agente({
+    numero: 21, disciplinaId: 'administracao-geral', disciplinaNome: 'Administração Geral', topicoId: 'pcal2021agente-i21', topicoNome: "Objeto de estudo da ética", enunciado: "O objeto de estudo da ética é o comportamento moral dos homens em sociedade.",
+    gabarito: 'C', explicacao: "O item está CERTO porque a ética investiga o comportamento moral dos homens em sociedade.",
+    erroComum: 'Tratar ética como senso comum sem distinguir dever jurídico, interesse público e regra do código funcional.',
+    conceito: "Objeto de estudo da ética cobrado em item Certo/Errado da matriz oficial.", armadilha: 'A banca usa proposições parcialmente intuitivas que reduzem a ética à lei ou ao juízo pessoal.',
+    estrategia: 'Identifique se o item trata de ética geral, dever cidadão ou regra expressa do Código de Ética Funcional antes de julgar.',
+  }),
+  itemPcal2021Agente({
+    numero: 22, disciplinaId: 'administracao-geral', disciplinaNome: 'Administração Geral', topicoId: 'pcal2021agente-i22', topicoNome: "Ética e alteração de regras morais", enunciado: "A ética pode alterar as regras morais enraizadas na sociedade ao discutir princípios e valores morais até então estabelecidos.",
+    gabarito: 'C', explicacao: "O item está CERTO porque a reflexão ética pode revisar princípios e valores morais estabelecidos.",
+    erroComum: 'Tratar ética como senso comum sem distinguir dever jurídico, interesse público e regra do código funcional.',
+    conceito: "Ética e alteração de regras morais cobrado em item Certo/Errado da matriz oficial.", armadilha: 'A banca usa proposições parcialmente intuitivas que reduzem a ética à lei ou ao juízo pessoal.',
+    estrategia: 'Identifique se o item trata de ética geral, dever cidadão ou regra expressa do Código de Ética Funcional antes de julgar.',
+  }),
+  itemPcal2021Agente({
+    numero: 23, disciplinaId: 'administracao-geral', disciplinaNome: 'Administração Geral', topicoId: 'pcal2021agente-i23', topicoNome: "Ética e cumprimento da lei no serviço público", enunciado: "No serviço público a ética é mitigada, já que o servidor deve cumprimento à lei, a qual contempla explicitamente os valores éticos relativos ao assunto de que trata.",
+    gabarito: 'E', explicacao: "O item está ERRADO porque a ética não é mitigada pela lei; no serviço público, ela orienta a conduta inclusive quando a lei não esgota o juízo moral.",
+    erroComum: 'Tratar ética como senso comum sem distinguir dever jurídico, interesse público e regra do código funcional.',
+    conceito: "Ética e cumprimento da lei no serviço público cobrado em item Certo/Errado da matriz oficial.", armadilha: 'A banca usa proposições parcialmente intuitivas que reduzem a ética à lei ou ao juízo pessoal.',
+    estrategia: 'Identifique se o item trata de ética geral, dever cidadão ou regra expressa do Código de Ética Funcional antes de julgar.',
+  }),
+  itemPcal2021Agente({
+    numero: 24, disciplinaId: 'administracao-geral', disciplinaNome: 'Administração Geral', topicoId: 'pcal2021agente-i24', topicoNome: "Voto como direito e dever cidadão", enunciado: "O exercício da cidadania por meio da eleição de representantes pelo voto é um direito, mas não um dever, do cidadão.",
+    gabarito: 'E', explicacao: "O item está ERRADO porque o voto é direito e também dever do cidadão no contexto constitucional brasileiro.",
+    erroComum: 'Tratar ética como senso comum sem distinguir dever jurídico, interesse público e regra do código funcional.',
+    conceito: "Voto como direito e dever cidadão cobrado em item Certo/Errado da matriz oficial.", armadilha: 'A banca usa proposições parcialmente intuitivas que reduzem a ética à lei ou ao juízo pessoal.',
+    estrategia: 'Identifique se o item trata de ética geral, dever cidadão ou regra expressa do Código de Ética Funcional antes de julgar.',
+  }),
+  itemPcal2021Agente({
+    numero: 25, disciplinaId: 'administracao-geral', disciplinaNome: 'Administração Geral', topicoId: 'pcal2021agente-i25', topicoNome: "Ética e valores pessoais", enunciado: "A ética pode ser entendida como uma escolha embasada em um conjunto de valores pessoais.",
+    gabarito: 'E', explicacao: "O item está ERRADO porque a ética não se reduz a escolhas fundamentadas apenas em valores pessoais.",
+    erroComum: 'Tratar ética como senso comum sem distinguir dever jurídico, interesse público e regra do código funcional.',
+    conceito: "Ética e valores pessoais cobrado em item Certo/Errado da matriz oficial.", armadilha: 'A banca usa proposições parcialmente intuitivas que reduzem a ética à lei ou ao juízo pessoal.',
+    estrategia: 'Identifique se o item trata de ética geral, dever cidadão ou regra expressa do Código de Ética Funcional antes de julgar.',
+  }),
+  itemPcal2021Agente({
+    numero: 26, disciplinaId: 'administracao-geral', disciplinaNome: 'Administração Geral', topicoId: 'pcal2021agente-i26', topicoNome: "Decoro dentro e fora do cargo", enunciado: "O decoro e a consciência dos princípios morais devem nortear o servidor público tanto no exercício de cargo quanto fora dele.",
+    gabarito: 'C', explicacao: "O item está CERTO porque o decoro e a consciência moral devem orientar o servidor no exercício do cargo e fora dele.",
+    erroComum: 'Tratar ética como senso comum sem distinguir dever jurídico, interesse público e regra do código funcional.',
+    conceito: "Decoro dentro e fora do cargo cobrado em item Certo/Errado da matriz oficial.", armadilha: 'A banca usa proposições parcialmente intuitivas que reduzem a ética à lei ou ao juízo pessoal.',
+    estrategia: 'Identifique se o item trata de ética geral, dever cidadão ou regra expressa do Código de Ética Funcional antes de julgar.',
+  }),
+  itemPcal2021Agente({
+    numero: 27, disciplinaId: 'administracao-geral', disciplinaNome: 'Administração Geral', topicoId: 'pcal2021agente-i27', topicoNome: "Vedação de associação a empreendimento duvidoso", enunciado: "É vedado ao servidor ligar o seu nome a empreendimento de cunho duvidoso.",
+    gabarito: 'C', explicacao: "O item está CERTO porque o servidor não deve vincular seu nome a empreendimentos de cunho duvidoso.",
+    erroComum: 'Tratar ética como senso comum sem distinguir dever jurídico, interesse público e regra do código funcional.',
+    conceito: "Vedação de associação a empreendimento duvidoso cobrado em item Certo/Errado da matriz oficial.", armadilha: 'A banca usa proposições parcialmente intuitivas que reduzem a ética à lei ou ao juízo pessoal.',
+    estrategia: 'Identifique se o item trata de ética geral, dever cidadão ou regra expressa do Código de Ética Funcional antes de julgar.',
+  }),
+  itemPcal2021Agente({
+    numero: 28, disciplinaId: 'administracao-geral', disciplinaNome: 'Administração Geral', topicoId: 'pcal2021agente-i28', topicoNome: "Serviço excepcional e comprometimento ético", enunciado: "A prestação de serviço de natureza excepcional, sem remuneração, a um órgão do Estado afasta a apuração de comprometimento ético.",
+    gabarito: 'E', explicacao: "O item está ERRADO porque a excepcionalidade ou ausência de remuneração do serviço não afasta automaticamente a apuração de comprometimento ético.",
+    erroComum: 'Tratar ética como senso comum sem distinguir dever jurídico, interesse público e regra do código funcional.',
+    conceito: "Serviço excepcional e comprometimento ético cobrado em item Certo/Errado da matriz oficial.", armadilha: 'A banca usa proposições parcialmente intuitivas que reduzem a ética à lei ou ao juízo pessoal.',
+    estrategia: 'Identifique se o item trata de ética geral, dever cidadão ou regra expressa do Código de Ética Funcional antes de julgar.',
+  }),
+  itemPcal2021Agente({
+    numero: 29, disciplinaId: 'administracao-geral', disciplinaNome: 'Administração Geral', topicoId: 'pcal2021agente-i29', topicoNome: "Omissão de nomes nas decisões da Comissão de Ética", enunciado: "Nas decisões tomadas pela Comissão de Ética em análise de ato por ela levantado serão omitidos os nomes dos interessados.",
+    gabarito: 'C', explicacao: "O item está CERTO porque as decisões da Comissão de Ética omitirão os nomes dos interessados quando analisarem ato levantado pela própria comissão.",
+    erroComum: 'Tratar ética como senso comum sem distinguir dever jurídico, interesse público e regra do código funcional.',
+    conceito: "Omissão de nomes nas decisões da Comissão de Ética cobrado em item Certo/Errado da matriz oficial.", armadilha: 'A banca usa proposições parcialmente intuitivas que reduzem a ética à lei ou ao juízo pessoal.',
+    estrategia: 'Identifique se o item trata de ética geral, dever cidadão ou regra expressa do Código de Ética Funcional antes de julgar.',
+  }),
+  itemPcal2021Agente({
+    numero: 30, disciplinaId: 'administracao-geral', disciplinaNome: 'Administração Geral', topicoId: 'pcal2021agente-i30', topicoNome: "Escolha entre opções legais", enunciado: "O servidor público, quando estiver diante de duas opções legais, deverá escolher a mais condizente com o bom senso.",
+    gabarito: 'E', explicacao: "O item está ERRADO porque entre opções legais, a escolha não se reduz ao bom senso genérico; deve observar finalidade pública, moralidade e interesse público.",
+    erroComum: 'Tratar ética como senso comum sem distinguir dever jurídico, interesse público e regra do código funcional.',
+    conceito: "Escolha entre opções legais cobrado em item Certo/Errado da matriz oficial.", armadilha: 'A banca usa proposições parcialmente intuitivas que reduzem a ética à lei ou ao juízo pessoal.',
+    estrategia: 'Identifique se o item trata de ética geral, dever cidadão ou regra expressa do Código de Ética Funcional antes de julgar.',
+  }),
+];
+
 function itemPcce2025Delegado(args: Omit<ItemMcOficialInput, 'id' | 'concursoAlvo' | 'banca' | 'concursoOrigem' | 'cargoOrigem' | 'ano' | 'fonte'>): Questao {
   return itemMcOficial({
     ...args,
@@ -47932,6 +48005,7 @@ export const QUESTOES_REAIS_OFICIAIS: Questao[] = [
   ...QUESTOES_REAIS_PCSE_2018_DELEGADO_CG_Q15_Q30,
   ...QUESTOES_REAIS_PCAL_2021_AGENTE_Q1_Q10,
   ...QUESTOES_REAIS_PCAL_2021_AGENTE_Q11_Q20_VALIDOS,
+  ...QUESTOES_REAIS_PCAL_2021_AGENTE_Q21_Q30,
   ...QUESTOES_REAIS_SDSPE_2016_DELEGADO_Q61_Q80,
   ...QUESTOES_REAIS_SDSPE_2016_DELEGADO_Q41_Q60,
   ...QUESTOES_REAIS_SDSPE_2016_DELEGADO_Q21_Q40,
