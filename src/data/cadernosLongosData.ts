@@ -91,6 +91,7 @@ import {
   QUESTOES_REAIS_PCCE_2025_DELEGADO_Q61_Q80,
   QUESTOES_REAIS_PCCE_2025_DELEGADO_Q81_Q100,
   QUESTOES_REAIS_PCSE_2018_DELEGADO_Q31_Q50,
+  QUESTOES_REAIS_PCSE_2018_DELEGADO_Q51_Q70,
   QUESTOES_REAIS_SDSPE_2016_DELEGADO_Q61_Q80,
   QUESTOES_REAIS_SDSPE_2016_DELEGADO_Q41_Q60,
   QUESTOES_REAIS_SDSPE_2016_DELEGADO_Q21_Q40,
@@ -7233,6 +7234,14 @@ const CADERNOS_COMPLETOS_RAW: CadernoCompletoRaw[] = [
     textosBase: [{ id: 'txt-real-pcse2018-delegado-q31-q50', titulo: 'Itens 31 a 50', referencia: 'Matriz oficial Cebraspe PC/SE Delegado 2018 — itens 31 a 50', categoria: 'LEGISLACAO_ESPECIAL', paragrafos: ['Itens válidos incluídos: 31 a 50.', 'A situação hipotética inicial acompanha os itens 31 a 33 no texto-base das questões.', 'Gabarito definitivo oficial Cebraspe verificado nos itens válidos.'] }],
     blocos: [{ id: 'bloco-real-pcse2018-delegado-q31-q50', nome: 'Itens 31–50 — Administrativo, Constitucional e garantias penais', descricao: 'Improbidade, organização administrativa, poder de polícia, segurança pública e garantias constitucionais penais.', notaMinimaBloco: 10, questoesIds: QUESTOES_REAIS_PCSE_2018_DELEGADO_Q31_Q50.map((q) => q.id) }],
     questoes: QUESTOES_REAIS_PCSE_2018_DELEGADO_Q31_Q50.map((q) => ({ ...q, textoBaseId: 'txt-real-pcse2018-delegado-q31-q50', blocoId: 'bloco-real-pcse2018-delegado-q31-q50' })),
+  },
+  {
+    id: 'caderno-real-pcse2018-delegado-q51-q70', concursoId: 'pcma-investigador', titulo: 'Simulado Real PC/SE Delegado 2018 — q51 a q70',
+    subtitulo: 'Recorte oficial verificado Cebraspe do cargo Delegado Substituto: Processual, Civil, Consumidor e Empresarial.',
+    banca: 'CEBRASPE / CESPE', anoReferencia: 2018, formato: 'CERTO_ERRADO', duracaoMinutos: 38, fatorPenalidade: 1, notaCortePercentual: 50,
+    textosBase: [{ id: 'txt-real-pcse2018-delegado-q51-q70', titulo: 'Itens 51 a 70', referencia: 'Matriz oficial Cebraspe PC/SE Delegado 2018 — itens 51 a 70', categoria: 'LEGISLACAO_ESPECIAL', paragrafos: ['Itens válidos incluídos: 51 a 63 e 65 a 70.', 'Item 64 excluído por anulação oficial definitiva.', 'As situações hipotéticas acompanham os respectivos itens no texto-base.', 'Gabarito definitivo oficial Cebraspe verificado nos itens válidos.'] }],
+    blocos: [{ id: 'bloco-real-pcse2018-delegado-q51-q70', nome: 'Itens 51–70 — Processual, Civil, Consumidor e Empresarial', descricao: 'Inquérito, competência, responsabilidade civil, ação civil pública, sociedades, LINDB e atividade empresarial.', notaMinimaBloco: 9, questoesIds: QUESTOES_REAIS_PCSE_2018_DELEGADO_Q51_Q70.map((q) => q.id) }],
+    questoes: QUESTOES_REAIS_PCSE_2018_DELEGADO_Q51_Q70.map((q) => ({ ...q, textoBaseId: 'txt-real-pcse2018-delegado-q51-q70', blocoId: 'bloco-real-pcse2018-delegado-q51-q70' })),
   },
 
 ];
