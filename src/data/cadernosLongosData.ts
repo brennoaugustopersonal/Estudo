@@ -121,6 +121,7 @@ import {
   QUESTOES_REAIS_PCAL_2022_DELEGADO_ESP_Q71_Q80,
   QUESTOES_REAIS_PCAL_2022_DELEGADO_ESP_Q81_Q90_VALIDOS,
   QUESTOES_REAIS_PCAL_2022_DELEGADO_ESP_Q91_Q100_VALIDOS,
+  QUESTOES_REAIS_PCAL_2022_DELEGADO_ESP_Q101_Q110_VALIDOS,
   QUESTOES_REAIS_SDSPE_2016_DELEGADO_Q61_Q80,
   QUESTOES_REAIS_SDSPE_2016_DELEGADO_Q41_Q60,
   QUESTOES_REAIS_SDSPE_2016_DELEGADO_Q21_Q40,
@@ -7450,6 +7451,14 @@ const CADERNOS_COMPLETOS_RAW: CadernoCompletoRaw[] = [
     textosBase: [{ id: 'txt-real-pcal2022-delegado-esp-q91-q100', titulo: 'Itens 91 a 100 válidos', referencia: 'Caderno oficial Cebraspe PC/AL Delegado 2022 — Conhecimentos Específicos, itens 91 a 100', categoria: 'LEGISLACAO_ESPECIAL', paragrafos: ['Itens válidos incluídos: 91, 92, 93, 94, 95, 96, 97, 99 e 100.', 'O item 98 foi oficialmente anulado e excluído.', 'Gabarito definitivo oficial Cebraspe conferido documentalmente.'] }],
     blocos: [{ id: 'bloco-real-pcal2022-delegado-esp-q91-q100', nome: 'Itens 91–100 válidos — Civil e Legislação Especial', descricao: 'Prescrição, decadência, responsabilidade civil, Estatuto PC/AL, ECA e anterioridade penal.', notaMinimaBloco: 5, questoesIds: QUESTOES_REAIS_PCAL_2022_DELEGADO_ESP_Q91_Q100_VALIDOS.map((q) => q.id) }],
     questoes: QUESTOES_REAIS_PCAL_2022_DELEGADO_ESP_Q91_Q100_VALIDOS.map((q) => ({ ...q, textoBaseId: 'txt-real-pcal2022-delegado-esp-q91-q100', blocoId: 'bloco-real-pcal2022-delegado-esp-q91-q100' })),
+  },
+  {
+    id: 'caderno-real-pcal2022-delegado-esp-q101-q110', concursoId: 'pcma-investigador', titulo: 'Simulado Real PC/AL Delegado 2022 — Específicos q101 a q110 válidos',
+    subtitulo: 'Recorte oficial verificado Cebraspe: legislação especial e medicina legal. Q106 oficialmente anulada.',
+    banca: 'CEBRASPE / CESPE', anoReferencia: 2022, formato: 'CERTO_ERRADO', duracaoMinutos: 18, fatorPenalidade: 1, notaCortePercentual: 50,
+    textosBase: [{ id: 'txt-real-pcal2022-delegado-esp-q101-q110', titulo: 'Itens 101 a 110 válidos', referencia: 'Caderno oficial Cebraspe PC/AL Delegado 2022 — Conhecimentos Específicos, itens 101 a 110', categoria: 'LEGISLACAO_ESPECIAL', paragrafos: ['Itens válidos incluídos: 101, 102, 103, 104, 105, 107, 108, 109 e 110.', 'O item 106 foi oficialmente anulado e excluído.', 'Gabarito definitivo oficial Cebraspe conferido documentalmente.'] }],
+    blocos: [{ id: 'bloco-real-pcal2022-delegado-esp-q101-q110', nome: 'Itens 101–110 válidos — Legislação Especial e Medicina Legal', descricao: 'Lei de drogas, organização criminosa, tortura, propriedade intelectual, idoso e perícia.', notaMinimaBloco: 5, questoesIds: QUESTOES_REAIS_PCAL_2022_DELEGADO_ESP_Q101_Q110_VALIDOS.map((q) => q.id) }],
+    questoes: QUESTOES_REAIS_PCAL_2022_DELEGADO_ESP_Q101_Q110_VALIDOS.map((q) => ({ ...q, textoBaseId: 'txt-real-pcal2022-delegado-esp-q101-q110', blocoId: 'bloco-real-pcal2022-delegado-esp-q101-q110' })),
   },
   {
     id: 'caderno-real-pcal2021-agente-q101-q110', concursoId: 'pcma-investigador', titulo: 'Simulado Real PC/AL Agente 2021 — q101 a q110',

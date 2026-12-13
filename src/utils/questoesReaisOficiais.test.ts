@@ -215,6 +215,7 @@ import {
   QUESTOES_REAIS_PCAL_2022_DELEGADO_ESP_Q71_Q80,
   QUESTOES_REAIS_PCAL_2022_DELEGADO_ESP_Q81_Q90_VALIDOS,
   QUESTOES_REAIS_PCAL_2022_DELEGADO_ESP_Q91_Q100_VALIDOS,
+  QUESTOES_REAIS_PCAL_2022_DELEGADO_ESP_Q101_Q110_VALIDOS,
   QUESTOES_REAIS_SDSPE_2016_DELEGADO_Q61_Q80,
   QUESTOES_REAIS_SDSPE_2016_DELEGADO_Q41_Q60,
   QUESTOES_REAIS_SDSPE_2016_DELEGADO_Q21_Q40,
@@ -356,7 +357,7 @@ import {
 import { CADERNOS_COMPLETOS_DATA } from '../data/cadernosLongosData';
 
 test('questões reais oficiais possuem procedência, gabarito e comentário por alternativa', () => {
-  assert.equal(QUESTOES_REAIS_OFICIAIS.length, 3705);
+  assert.equal(QUESTOES_REAIS_OFICIAIS.length, 3714);
   assert.ok(QUESTOES_REAIS_OFICIAIS.every((q) => q.tipo === 'REAL'));
   assert.ok(QUESTOES_REAIS_OFICIAIS.every((q) => q.fonteOficialUrl.startsWith('https://')));
   assert.ok(QUESTOES_REAIS_OFICIAIS.every((q) => q.explicacao.length > 40));
@@ -365,7 +366,7 @@ test('questões reais oficiais possuem procedência, gabarito e comentário por 
   assert.ok(QUESTOES_REAIS_OFICIAIS.every((q) => idsBanco.has(q.id)), 'todas as questões reais devem entrar no banco geral');
   assert.equal(
     QUESTOES_DATA.filter((q) => q.tipo === 'REAL').length,
-    3705,
+    3714,
     'somente questões com caderno e gabarito oficial verificados podem permanecer como REAL'
   );
 
@@ -1636,3 +1637,6 @@ assert.deepEqual(QUESTOES_REAIS_PCAL_2022_DELEGADO_ESP_Q81_Q90_VALIDOS.map((q) =
 
 assert.deepEqual(QUESTOES_REAIS_PCAL_2022_DELEGADO_ESP_Q91_Q100_VALIDOS.map((q) => q.numeroOriginal), [91,92,93,94,95,96,97,99,100]);
 assert.deepEqual(QUESTOES_REAIS_PCAL_2022_DELEGADO_ESP_Q91_Q100_VALIDOS.map((q) => q.gabaritoOficial), ['E','C','C','E','C','E','C','E','E']);
+
+assert.deepEqual(QUESTOES_REAIS_PCAL_2022_DELEGADO_ESP_Q101_Q110_VALIDOS.map((q) => q.numeroOriginal), [101,102,103,104,105,107,108,109,110]);
+assert.deepEqual(QUESTOES_REAIS_PCAL_2022_DELEGADO_ESP_Q101_Q110_VALIDOS.map((q) => q.gabaritoOficial), ['E','E','E','C','E','E','E','C','E']);
