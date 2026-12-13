@@ -239,6 +239,7 @@ import {
   QUESTOES_REAIS_PMRO_2022_OFICIAL_Q86_Q95,
   QUESTOES_REAIS_PMRO_2022_OFICIAL_Q96_Q100,
   QUESTOES_REAIS_PCSE_2021_CG_Q1_Q30_VALIDAS,
+  QUESTOES_REAIS_PCSE_2021_AGENTE_Q31_Q50_VALIDAS,
   QUESTOES_REAIS_PMRO_2022_OFICIAL_Q11_Q20,
   QUESTOES_REAIS_SDSPE_2016_DELEGADO_Q61_Q80,
   QUESTOES_REAIS_SDSPE_2016_DELEGADO_Q41_Q60,
@@ -381,7 +382,7 @@ import {
 import { CADERNOS_COMPLETOS_DATA } from '../data/cadernosLongosData';
 
 test('questões reais oficiais possuem procedência, gabarito e comentário por alternativa', () => {
-  assert.equal(QUESTOES_REAIS_OFICIAIS.length, 3944);
+  assert.equal(QUESTOES_REAIS_OFICIAIS.length, 3962);
   assert.ok(QUESTOES_REAIS_OFICIAIS.every((q) => q.tipo === 'REAL'));
   assert.ok(QUESTOES_REAIS_OFICIAIS.every((q) => q.fonteOficialUrl.startsWith('https://')));
   assert.ok(QUESTOES_REAIS_OFICIAIS.every((q) => q.explicacao.length > 40));
@@ -390,7 +391,7 @@ test('questões reais oficiais possuem procedência, gabarito e comentário por 
   assert.ok(QUESTOES_REAIS_OFICIAIS.every((q) => idsBanco.has(q.id)), 'todas as questões reais devem entrar no banco geral');
   assert.equal(
     QUESTOES_DATA.filter((q) => q.tipo === 'REAL').length,
-    3944,
+    3962,
     'somente questões com caderno e gabarito oficial verificados podem permanecer como REAL'
   );
 
@@ -1713,3 +1714,6 @@ assert.deepEqual(QUESTOES_REAIS_SDSPE_2016_CIENTIFICA_CG_Q9_Q12.map((q) => q.gab
 
 assert.deepEqual(QUESTOES_REAIS_PCSE_2021_CG_Q1_Q30_VALIDAS.map((q) => q.numeroOriginal), [1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,24,25,26,27,28,29,30]);
 assert.deepEqual(QUESTOES_REAIS_PCSE_2021_CG_Q1_Q30_VALIDAS.map((q) => q.gabaritoOficial), ['E','C','E','E','C','E','E','C','E','C','E','C','E','E','E','C','C','E','E','E','C','C','E','C','C','E','C','C','E']);
+
+assert.deepEqual(QUESTOES_REAIS_PCSE_2021_AGENTE_Q31_Q50_VALIDAS.map((q) => q.numeroOriginal), [32,33,34,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50]);
+assert.deepEqual(QUESTOES_REAIS_PCSE_2021_AGENTE_Q31_Q50_VALIDAS.map((q) => q.gabaritoOficial), ['E','C','E','C','E','E','E','C','E','E','C','C','C','C','E','E','C','E']);
