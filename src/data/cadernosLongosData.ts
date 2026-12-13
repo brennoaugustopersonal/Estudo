@@ -64,6 +64,7 @@ import {
   QUESTOES_REAIS_FGV_PCRN_2020_AGENTE_ESCRIVAO_Q31_Q40,
   QUESTOES_REAIS_FGV_PCRN_2020_AGENTE_ESCRIVAO_Q41_Q50,
   QUESTOES_REAIS_FGV_PCRN_2020_AGENTE_ESCRIVAO_Q51_Q60,
+  QUESTOES_REAIS_FGV_PCRN_2020_AGENTE_ESCRIVAO_Q61_Q70,
   QUESTOES_REAIS_FGV_PCRN_2020_DELEGADO_Q1_Q10,
   QUESTOES_REAIS_FGV_PCRN_2020_DELEGADO_Q11_Q20,
   QUESTOES_REAIS_FGV_PCRN_2020_DELEGADO_Q21_Q30,
@@ -6798,6 +6799,16 @@ const CADERNOS_COMPLETOS_RAW: CadernoCompletoRaw[] = [
     textosBase: [{ id: 'txt-real-pcrn2021-ageesc-q51-q60', titulo: 'Contabilidade — questões 51 a 60', referencia: 'Caderno oficial FGV PCRN Agente/Escrivão 2021 — questões 51 a 60', categoria: 'LEGISLACAO_ESPECIAL', paragrafos: ['Questões incluídas: 51 a 60, completas.', 'Os textos-base 1 e 2 foram transcritos nas questões dependentes.', 'Gabarito definitivo oficial FGV verificado: D,E,B,E,B,B,C,A,A,D.'] }],
     blocos: [{ id: 'bloco-real-pcrn2021-ageesc-q51-q60', nome: 'Questões 51–60 — Contabilidade Geral', descricao: 'Patrimônio, contas, retificação, regime de competência, depreciação, estoques e DRE.', notaMinimaBloco: 5, questoesIds: QUESTOES_REAIS_FGV_PCRN_2020_AGENTE_ESCRIVAO_Q51_Q60.map((q) => q.id) }],
     questoes: QUESTOES_REAIS_FGV_PCRN_2020_AGENTE_ESCRIVAO_Q51_Q60.map((q) => ({ ...q, textoBaseId: 'txt-real-pcrn2021-ageesc-q51-q60', blocoId: 'bloco-real-pcrn2021-ageesc-q51-q60' })),
+  },
+
+  {
+    id: 'caderno-real-pcrn2021-agente-escrivao-q61-q70', concursoId: 'pcma-investigador',
+    titulo: 'Simulado Real PCRN Agente/Escrivão 2021 — Constitucional q61 a q70',
+    subtitulo: 'Recorte oficial verificado FGV da prova PCRN Agente e Escrivão 2021: direitos fundamentais, competências, segurança, orçamento e nacionalidade.',
+    banca: 'FGV', anoReferencia: 2021, formato: 'MULTIPLA_ESCOLHA', duracaoMinutos: 30, fatorPenalidade: 0, notaCortePercentual: 50,
+    textosBase: [{ id: 'txt-real-pcrn2021-ageesc-q61-q70', titulo: 'Direito Constitucional — questões 61 a 70', referencia: 'Caderno oficial FGV PCRN Agente/Escrivão 2021 — questões 61 a 70', categoria: 'LEGISLACAO_ESPECIAL', paragrafos: ['Questões incluídas: 61 a 70, completas.', 'Não há itens anulados neste intervalo.', 'Gabarito definitivo oficial FGV verificado: B,E,A,B,E,E,D,D,A,E.'] }],
+    blocos: [{ id: 'bloco-real-pcrn2021-ageesc-q61-q70', nome: 'Questões 61–70 — Direito Constitucional', descricao: 'Inimputabilidade, competências, direitos fundamentais, polícia penal, ação popular, seguridade e extradição.', notaMinimaBloco: 5, questoesIds: QUESTOES_REAIS_FGV_PCRN_2020_AGENTE_ESCRIVAO_Q61_Q70.map((q) => q.id) }],
+    questoes: QUESTOES_REAIS_FGV_PCRN_2020_AGENTE_ESCRIVAO_Q61_Q70.map((q) => ({ ...q, textoBaseId: 'txt-real-pcrn2021-ageesc-q61-q70', blocoId: 'bloco-real-pcrn2021-ageesc-q61-q70' })),
   },
 
 ];
