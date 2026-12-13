@@ -115,6 +115,7 @@ import {
   QUESTOES_REAIS_PCAL_2022_DELEGADO_CG_Q21_Q29,
   QUESTOES_REAIS_PCAL_2022_DELEGADO_CG_Q30,
   QUESTOES_REAIS_PCAL_2022_DELEGADO_ESP_Q31_Q40,
+  QUESTOES_REAIS_PCAL_2022_DELEGADO_ESP_Q41_Q50,
   QUESTOES_REAIS_SDSPE_2016_DELEGADO_Q61_Q80,
   QUESTOES_REAIS_SDSPE_2016_DELEGADO_Q41_Q60,
   QUESTOES_REAIS_SDSPE_2016_DELEGADO_Q21_Q40,
@@ -7396,6 +7397,14 @@ const CADERNOS_COMPLETOS_RAW: CadernoCompletoRaw[] = [
     textosBase: [{ id: 'txt-real-pcal2022-delegado-esp-q31-q40', titulo: 'Itens 31 a 40', referencia: 'Caderno oficial Cebraspe PC/AL Delegado 2022 — Conhecimentos Específicos, itens 31 a 40', categoria: 'LEGISLACAO_ESPECIAL', paragrafos: ['Itens válidos incluídos: 31 a 40.', 'Os itens 36 a 38 compartilham a situação hipotética oficial de Pedro, Teresa e João.', 'Gabarito definitivo oficial Cebraspe conferido documentalmente.'] }],
     blocos: [{ id: 'bloco-real-pcal2022-delegado-esp-q31-q40', nome: 'Itens 31–40 — Direito Penal', descricao: 'Crimes contra a pessoa, fé pública, receptação, prescrição e iter criminis.', notaMinimaBloco: 5, questoesIds: QUESTOES_REAIS_PCAL_2022_DELEGADO_ESP_Q31_Q40.map((q) => q.id) }],
     questoes: QUESTOES_REAIS_PCAL_2022_DELEGADO_ESP_Q31_Q40.map((q) => ({ ...q, textoBaseId: 'txt-real-pcal2022-delegado-esp-q31-q40', blocoId: 'bloco-real-pcal2022-delegado-esp-q31-q40' })),
+  },
+  {
+    id: 'caderno-real-pcal2022-delegado-esp-q41-q50', concursoId: 'pcma-investigador', titulo: 'Simulado Real PC/AL Delegado 2022 — Específicos q41 a q50',
+    subtitulo: 'Recorte oficial verificado Cebraspe do cargo Delegado: institutos penais e processo penal brasileiro.',
+    banca: 'CEBRASPE / CESPE', anoReferencia: 2022, formato: 'CERTO_ERRADO', duracaoMinutos: 20, fatorPenalidade: 1, notaCortePercentual: 50,
+    textosBase: [{ id: 'txt-real-pcal2022-delegado-esp-q41-q50', titulo: 'Itens 41 a 50', referencia: 'Caderno oficial Cebraspe PC/AL Delegado 2022 — Conhecimentos Específicos, itens 41 a 50', categoria: 'LEGISLACAO_ESPECIAL', paragrafos: ['Itens válidos incluídos: 41 a 50.', 'Bloco misto de Direito Penal e Direito Processual Penal.', 'Gabarito definitivo oficial Cebraspe conferido documentalmente.'] }],
+    blocos: [{ id: 'bloco-real-pcal2022-delegado-esp-q41-q50', nome: 'Itens 41–50 — Penal e Processual Penal', descricao: 'Erro de proibição, medida de segurança, inquérito, prova e TCO.', notaMinimaBloco: 5, questoesIds: QUESTOES_REAIS_PCAL_2022_DELEGADO_ESP_Q41_Q50.map((q) => q.id) }],
+    questoes: QUESTOES_REAIS_PCAL_2022_DELEGADO_ESP_Q41_Q50.map((q) => ({ ...q, textoBaseId: 'txt-real-pcal2022-delegado-esp-q41-q50', blocoId: 'bloco-real-pcal2022-delegado-esp-q41-q50' })),
   },
   {
     id: 'caderno-real-pcal2021-agente-q101-q110', concursoId: 'pcma-investigador', titulo: 'Simulado Real PC/AL Agente 2021 — q101 a q110',
