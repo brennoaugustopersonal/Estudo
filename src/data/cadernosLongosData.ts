@@ -92,6 +92,7 @@ import {
   QUESTOES_REAIS_PCCE_2025_DELEGADO_Q81_Q100,
   QUESTOES_REAIS_PCSE_2018_DELEGADO_Q31_Q50,
   QUESTOES_REAIS_PCSE_2018_DELEGADO_Q51_Q70,
+  QUESTOES_REAIS_PCSE_2018_DELEGADO_Q71_Q90,
   QUESTOES_REAIS_SDSPE_2016_DELEGADO_Q61_Q80,
   QUESTOES_REAIS_SDSPE_2016_DELEGADO_Q41_Q60,
   QUESTOES_REAIS_SDSPE_2016_DELEGADO_Q21_Q40,
@@ -7242,6 +7243,14 @@ const CADERNOS_COMPLETOS_RAW: CadernoCompletoRaw[] = [
     textosBase: [{ id: 'txt-real-pcse2018-delegado-q51-q70', titulo: 'Itens 51 a 70', referencia: 'Matriz oficial Cebraspe PC/SE Delegado 2018 — itens 51 a 70', categoria: 'LEGISLACAO_ESPECIAL', paragrafos: ['Itens válidos incluídos: 51 a 63 e 65 a 70.', 'Item 64 excluído por anulação oficial definitiva.', 'As situações hipotéticas acompanham os respectivos itens no texto-base.', 'Gabarito definitivo oficial Cebraspe verificado nos itens válidos.'] }],
     blocos: [{ id: 'bloco-real-pcse2018-delegado-q51-q70', nome: 'Itens 51–70 — Processual, Civil, Consumidor e Empresarial', descricao: 'Inquérito, competência, responsabilidade civil, ação civil pública, sociedades, LINDB e atividade empresarial.', notaMinimaBloco: 9, questoesIds: QUESTOES_REAIS_PCSE_2018_DELEGADO_Q51_Q70.map((q) => q.id) }],
     questoes: QUESTOES_REAIS_PCSE_2018_DELEGADO_Q51_Q70.map((q) => ({ ...q, textoBaseId: 'txt-real-pcse2018-delegado-q51-q70', blocoId: 'bloco-real-pcse2018-delegado-q51-q70' })),
+  },
+  {
+    id: 'caderno-real-pcse2018-delegado-q71-q90', concursoId: 'pcma-investigador', titulo: 'Simulado Real PC/SE Delegado 2018 — q71 a q90',
+    subtitulo: 'Recorte oficial verificado Cebraspe do cargo Delegado Substituto: Empresarial, Processual Penal e Penal.',
+    banca: 'CEBRASPE / CESPE', anoReferencia: 2018, formato: 'CERTO_ERRADO', duracaoMinutos: 38, fatorPenalidade: 1, notaCortePercentual: 50,
+    textosBase: [{ id: 'txt-real-pcse2018-delegado-q71-q90', titulo: 'Itens 71 a 90', referencia: 'Matriz oficial Cebraspe PC/SE Delegado 2018 — itens 71 a 90', categoria: 'LEGISLACAO_ESPECIAL', paragrafos: ['Itens válidos incluídos: 71 a 90.', 'As situações hipotéticas acompanham os respectivos itens no texto-base.', 'Gabarito definitivo oficial Cebraspe verificado nos itens válidos.'] }],
+    blocos: [{ id: 'bloco-real-pcse2018-delegado-q71-q90', nome: 'Itens 71–90 — Empresarial e Penal', descricao: 'Atividade empresarial, transação penal, concurso de pessoas, autoria e homicídio qualificado.', notaMinimaBloco: 10, questoesIds: QUESTOES_REAIS_PCSE_2018_DELEGADO_Q71_Q90.map((q) => q.id) }],
+    questoes: QUESTOES_REAIS_PCSE_2018_DELEGADO_Q71_Q90.map((q) => ({ ...q, textoBaseId: 'txt-real-pcse2018-delegado-q71-q90', blocoId: 'bloco-real-pcse2018-delegado-q71-q90' })),
   },
 
 ];
