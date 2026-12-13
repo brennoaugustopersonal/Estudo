@@ -47311,6 +47311,72 @@ export const QUESTOES_REAIS_PCAL_2021_AGENTE_Q21_Q30: Questao[] = [
   }),
 ];
 
+export const QUESTOES_REAIS_PCAL_2021_AGENTE_Q31_Q40_VALIDOS: Questao[] = [
+  itemPcal2021Agente({
+    numero: 31, disciplinaId: 'legislacao-especial', disciplinaNome: 'Legislação Especial', topicoId: 'pcal2021agente-i31', topicoNome: "Finalidade da pena de reclusão", enunciado: "A pena de reclusão tem por principal finalidade a proteção da sociedade.",
+    gabarito: 'E', explicacao: "O item está ERRADO porque a proteção da sociedade não é apresentada como a principal finalidade da pena de reclusão no marco convencional invocado.",
+    erroComum: 'Responder por senso comum sem distinguir tratado internacional, declaração e norma constitucional.',
+    conceito: "Finalidade da pena de reclusão cobrado em item Certo/Errado da matriz oficial.", armadilha: 'A banca mistura Convenção Americana, DUDH e Constituição para induzir generalizações incorretas.',
+    estrategia: 'Identifique primeiro a fonte invocada e depois verifique finalidade, abrangência e exceções.',
+  }),
+  itemPcal2021Agente({
+    numero: 32, disciplinaId: 'legislacao-especial', disciplinaNome: 'Legislação Especial', topicoId: 'pcal2021agente-i32', topicoNome: "Abolição e restabelecimento da pena de morte", enunciado: "O Estado que abolir a pena de morte não poderá restabelecê-la.",
+    gabarito: 'C', explicacao: "O item está CERTO porque a Convenção Americana impede o restabelecimento da pena de morte nos Estados que a tenham abolido.",
+    erroComum: 'Responder por senso comum sem distinguir tratado internacional, declaração e norma constitucional.',
+    conceito: "Abolição e restabelecimento da pena de morte cobrado em item Certo/Errado da matriz oficial.", armadilha: 'A banca mistura Convenção Americana, DUDH e Constituição para induzir generalizações incorretas.',
+    estrategia: 'Identifique primeiro a fonte invocada e depois verifique finalidade, abrangência e exceções.',
+  }),
+  itemPcal2021Agente({
+    numero: 33, disciplinaId: 'legislacao-especial', disciplinaNome: 'Legislação Especial', topicoId: 'pcal2021agente-i33', topicoNome: "Participação política na Convenção Americana", enunciado: "Todos os cidadãos devem possuir o direito de participar da direção dos assuntos públicos.",
+    gabarito: 'C', explicacao: "O item está CERTO porque o direito de participar da direção dos assuntos públicos é assegurado aos cidadãos.",
+    erroComum: 'Responder por senso comum sem distinguir tratado internacional, declaração e norma constitucional.',
+    conceito: "Participação política na Convenção Americana cobrado em item Certo/Errado da matriz oficial.", armadilha: 'A banca mistura Convenção Americana, DUDH e Constituição para induzir generalizações incorretas.',
+    estrategia: 'Identifique primeiro a fonte invocada e depois verifique finalidade, abrangência e exceções.',
+  }),
+  itemPcal2021Agente({
+    numero: 34, disciplinaId: 'legislacao-especial', disciplinaNome: 'Legislação Especial', topicoId: 'pcal2021agente-i34', topicoNome: "Medida restritiva e liberdade religiosa", enunciado: "A sujeição do réu à medida restritiva representa exceção à proibição da limitação de sua liberdade de conservar sua religião.",
+    gabarito: 'E', explicacao: "O item está ERRADO porque a restrição da liberdade pela medida imposta ao réu não configura exceção à proteção da liberdade religiosa nos termos do item.",
+    erroComum: 'Responder por senso comum sem distinguir tratado internacional, declaração e norma constitucional.',
+    conceito: "Medida restritiva e liberdade religiosa cobrado em item Certo/Errado da matriz oficial.", armadilha: 'A banca mistura Convenção Americana, DUDH e Constituição para induzir generalizações incorretas.',
+    estrategia: 'Identifique primeiro a fonte invocada e depois verifique finalidade, abrangência e exceções.',
+  }),
+  itemPcal2021Agente({
+    numero: 35, disciplinaId: 'legislacao-especial', disciplinaNome: 'Legislação Especial', topicoId: 'pcal2021agente-i35', topicoNome: "Apologia ao ódio religioso", enunciado: "A apologia ao ódio religioso que constitua incitação à hostilidade deve ser vedada por lei.",
+    gabarito: 'C', explicacao: "O item está CERTO porque a apologia ao ódio religioso que incite hostilidade deve ser proibida por lei.",
+    erroComum: 'Responder por senso comum sem distinguir tratado internacional, declaração e norma constitucional.',
+    conceito: "Apologia ao ódio religioso cobrado em item Certo/Errado da matriz oficial.", armadilha: 'A banca mistura Convenção Americana, DUDH e Constituição para induzir generalizações incorretas.',
+    estrategia: 'Identifique primeiro a fonte invocada e depois verifique finalidade, abrangência e exceções.',
+  }),
+  itemPcal2021Agente({
+    numero: 36, disciplinaId: 'legislacao-especial', disciplinaNome: 'Legislação Especial', topicoId: 'pcal2021agente-i36', topicoNome: "Trabalho noturno de menores", enunciado: "A fim de garantir a proteção dos direitos humanos, a Constituição Federal de 1988 proíbe o trabalho noturno aos menores de dezoito anos de idade.",
+    gabarito: 'C', explicacao: "O item está CERTO porque a Constituição proíbe trabalho noturno ao menor de dezoito anos.",
+    erroComum: 'Responder por senso comum sem distinguir tratado internacional, declaração e norma constitucional.',
+    conceito: "Trabalho noturno de menores cobrado em item Certo/Errado da matriz oficial.", armadilha: 'A banca mistura Convenção Americana, DUDH e Constituição para induzir generalizações incorretas.',
+    estrategia: 'Identifique primeiro a fonte invocada e depois verifique finalidade, abrangência e exceções.',
+  }),
+  itemPcal2021Agente({
+    numero: 37, disciplinaId: 'legislacao-especial', disciplinaNome: 'Legislação Especial', topicoId: 'pcal2021agente-i37', topicoNome: "Universalidade dos direitos humanos", enunciado: "Os direitos humanos são classificados como universais porque mudam ao longo do tempo em diferentes países.",
+    gabarito: 'E', explicacao: "O item está ERRADO porque a universalidade decorre da titularidade por todos os seres humanos, não de variação temporal ou territorial.",
+    erroComum: 'Responder por senso comum sem distinguir tratado internacional, declaração e norma constitucional.',
+    conceito: "Universalidade dos direitos humanos cobrado em item Certo/Errado da matriz oficial.", armadilha: 'A banca mistura Convenção Americana, DUDH e Constituição para induzir generalizações incorretas.',
+    estrategia: 'Identifique primeiro a fonte invocada e depois verifique finalidade, abrangência e exceções.',
+  }),
+  itemPcal2021Agente({
+    numero: 38, disciplinaId: 'legislacao-especial', disciplinaNome: 'Legislação Especial', topicoId: 'pcal2021agente-i38', topicoNome: "Declaração Universal como proclamação", enunciado: "A Declaração Universal dos Direitos Humanos não cria os direitos humanos, apenas os proclama.",
+    gabarito: 'C', explicacao: "O item está CERTO porque a Declaração Universal proclama direitos humanos preexistentes, sem criá-los.",
+    erroComum: 'Responder por senso comum sem distinguir tratado internacional, declaração e norma constitucional.',
+    conceito: "Declaração Universal como proclamação cobrado em item Certo/Errado da matriz oficial.", armadilha: 'A banca mistura Convenção Americana, DUDH e Constituição para induzir generalizações incorretas.',
+    estrategia: 'Identifique primeiro a fonte invocada e depois verifique finalidade, abrangência e exceções.',
+  }),
+  itemPcal2021Agente({
+    numero: 40, disciplinaId: 'legislacao-especial', disciplinaNome: 'Legislação Especial', topicoId: 'pcal2021agente-i40', topicoNome: "Direitos humanos essenciais à vida", enunciado: "Os direitos humanos são os direitos básicos essenciais à vida.",
+    gabarito: 'C', explicacao: "O item está CERTO porque os direitos humanos são direitos básicos essenciais à vida.",
+    erroComum: 'Responder por senso comum sem distinguir tratado internacional, declaração e norma constitucional.',
+    conceito: "Direitos humanos essenciais à vida cobrado em item Certo/Errado da matriz oficial.", armadilha: 'A banca mistura Convenção Americana, DUDH e Constituição para induzir generalizações incorretas.',
+    estrategia: 'Identifique primeiro a fonte invocada e depois verifique finalidade, abrangência e exceções.',
+  }),
+];
+
 function itemPcce2025Delegado(args: Omit<ItemMcOficialInput, 'id' | 'concursoAlvo' | 'banca' | 'concursoOrigem' | 'cargoOrigem' | 'ano' | 'fonte'>): Questao {
   return itemMcOficial({
     ...args,
@@ -48006,6 +48072,7 @@ export const QUESTOES_REAIS_OFICIAIS: Questao[] = [
   ...QUESTOES_REAIS_PCAL_2021_AGENTE_Q1_Q10,
   ...QUESTOES_REAIS_PCAL_2021_AGENTE_Q11_Q20_VALIDOS,
   ...QUESTOES_REAIS_PCAL_2021_AGENTE_Q21_Q30,
+  ...QUESTOES_REAIS_PCAL_2021_AGENTE_Q31_Q40_VALIDOS,
   ...QUESTOES_REAIS_SDSPE_2016_DELEGADO_Q61_Q80,
   ...QUESTOES_REAIS_SDSPE_2016_DELEGADO_Q41_Q60,
   ...QUESTOES_REAIS_SDSPE_2016_DELEGADO_Q21_Q40,
