@@ -222,6 +222,11 @@ import {
   QUESTOES_REAIS_SDSPE_2016_CIENTIFICA_CG_Q13_Q20,
   QUESTOES_REAIS_SDSPE_2016_CIENTIFICA_CG_Q21_Q30,
   QUESTOES_REAIS_SDSPE_2016_CIENTIFICA_ESP_Q31_Q40_VALIDAS,
+  QUESTOES_REAIS_SDSPE_2016_CIENTIFICA_ESP_Q41_Q50,
+  QUESTOES_REAIS_SDSPE_2016_CIENTIFICA_ESP_Q51_Q60,
+  QUESTOES_REAIS_SDSPE_2016_CIENTIFICA_ESP_Q61_Q70,
+  QUESTOES_REAIS_SDSPE_2016_CIENTIFICA_ESP_Q71_Q80,
+  QUESTOES_REAIS_SDSPE_2016_CIENTIFICA_ESP_Q81_Q90_VALIDAS,
   QUESTOES_REAIS_SDSPE_2016_DELEGADO_Q61_Q80,
   QUESTOES_REAIS_SDSPE_2016_DELEGADO_Q41_Q60,
   QUESTOES_REAIS_SDSPE_2016_DELEGADO_Q21_Q40,
@@ -375,6 +380,19 @@ test('questões reais oficiais possuem procedência, gabarito e comentário por 
     3809,
     'somente questões com caderno e gabarito oficial verificados podem permanecer como REAL'
   );
+
+  assert.deepEqual(QUESTOES_REAIS_SDSPE_2016_CIENTIFICA_ESP_Q31_Q40_VALIDAS.map((q) => q.numeroOriginal), [32,33,34,35,37,38,40]);
+  assert.deepEqual(QUESTOES_REAIS_SDSPE_2016_CIENTIFICA_ESP_Q31_Q40_VALIDAS.map((q) => q.gabaritoOficial), ['C','E','C','D','A','E','D']);
+  assert.deepEqual(QUESTOES_REAIS_SDSPE_2016_CIENTIFICA_ESP_Q41_Q50.map((q) => q.numeroOriginal), [41,42,43,44,45,46,47,48,49,50]);
+  assert.deepEqual(QUESTOES_REAIS_SDSPE_2016_CIENTIFICA_ESP_Q41_Q50.map((q) => q.gabaritoOficial), ['D','B','D','E','E','E','B','C','D','E']);
+  assert.deepEqual(QUESTOES_REAIS_SDSPE_2016_CIENTIFICA_ESP_Q51_Q60.map((q) => q.numeroOriginal), [51,52,53,54,55,56,57,58,59,60]);
+  assert.deepEqual(QUESTOES_REAIS_SDSPE_2016_CIENTIFICA_ESP_Q51_Q60.map((q) => q.gabaritoOficial), ['E','C','A','C','D','C','E','D','A','A']);
+  assert.deepEqual(QUESTOES_REAIS_SDSPE_2016_CIENTIFICA_ESP_Q61_Q70.map((q) => q.numeroOriginal), [61,62,63,64,65,66,67,68,69,70]);
+  assert.deepEqual(QUESTOES_REAIS_SDSPE_2016_CIENTIFICA_ESP_Q61_Q70.map((q) => q.gabaritoOficial), ['D','D','B','D','D','E','A','C','A','B']);
+  assert.deepEqual(QUESTOES_REAIS_SDSPE_2016_CIENTIFICA_ESP_Q71_Q80.map((q) => q.numeroOriginal), [71,72,73,74,75,76,77,78,79,80]);
+  assert.deepEqual(QUESTOES_REAIS_SDSPE_2016_CIENTIFICA_ESP_Q71_Q80.map((q) => q.gabaritoOficial), ['E','B','A','A','D','B','E','E','E','B']);
+  assert.deepEqual(QUESTOES_REAIS_SDSPE_2016_CIENTIFICA_ESP_Q81_Q90_VALIDAS.map((q) => q.numeroOriginal), [81,82,83,84,87,88,89,90]);
+  assert.deepEqual(QUESTOES_REAIS_SDSPE_2016_CIENTIFICA_ESP_Q81_Q90_VALIDAS.map((q) => q.gabaritoOficial), ['A','B','C','E','B','B','C','B']);
 
   const caudasDeExtracao = [
     'CONCURSO PARA POLÍCIA',
