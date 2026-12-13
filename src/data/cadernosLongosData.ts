@@ -59,6 +59,7 @@ import {
   QUESTOES_REAIS_FGV_PCRJ_2021_INSPETOR_Q81_Q90,
   QUESTOES_REAIS_FGV_PCRJ_2021_INSPETOR_Q91_Q100,
   QUESTOES_REAIS_FGV_PCRN_2020_AGENTE_ESCRIVAO_Q1_Q10,
+  QUESTOES_REAIS_FGV_PCRN_2020_AGENTE_ESCRIVAO_Q11_Q20,
   QUESTOES_REAIS_FGV_PCRN_2020_DELEGADO_Q1_Q10,
   QUESTOES_REAIS_FGV_PCRN_2020_DELEGADO_Q11_Q20,
   QUESTOES_REAIS_FGV_PCRN_2020_DELEGADO_Q21_Q30,
@@ -6743,6 +6744,16 @@ const CADERNOS_COMPLETOS_RAW: CadernoCompletoRaw[] = [
     textosBase: [{ id: 'txt-real-pcrn2021-ageesc-q1-q10', titulo: 'Português — questões 1 a 10', referencia: 'Caderno oficial FGV PCRN Agente/Escrivão 2021 — questões 1 a 10', categoria: 'PORTUGUES', paragrafos: ['Questões incluídas: 1 a 10, completas.', 'Texto 1 transcrito nas questões 9 e 10 quando necessário à resolução.', 'Gabarito definitivo oficial FGV verificado: C,C,E,A,C,C,D,E,D,E.'] }],
     blocos: [{ id: 'bloco-real-pcrn2021-ageesc-q1-q10', nome: 'Questões 1–10 — Língua Portuguesa', descricao: 'Interpretação de texto, coesão, grafia, crase, concordância e conectivos.', notaMinimaBloco: 5, questoesIds: QUESTOES_REAIS_FGV_PCRN_2020_AGENTE_ESCRIVAO_Q1_Q10.map((q) => q.id) }],
     questoes: QUESTOES_REAIS_FGV_PCRN_2020_AGENTE_ESCRIVAO_Q1_Q10.map((q) => ({ ...q, textoBaseId: 'txt-real-pcrn2021-ageesc-q1-q10', blocoId: 'bloco-real-pcrn2021-ageesc-q1-q10' })),
+  },
+
+  {
+    id: 'caderno-real-pcrn2021-agente-escrivao-q11-q20', concursoId: 'pcma-investigador',
+    titulo: 'Simulado Real PCRN Agente/Escrivão 2021 — Português q11 a q20',
+    subtitulo: 'Recorte oficial verificado FGV da prova PCRN Agente e Escrivão 2021: pontuação, regência, coesão, inferência e norma culta.',
+    banca: 'FGV', anoReferencia: 2021, formato: 'MULTIPLA_ESCOLHA', duracaoMinutos: 25, fatorPenalidade: 0, notaCortePercentual: 50,
+    textosBase: [{ id: 'txt-real-pcrn2021-ageesc-q11-q20', titulo: 'Português — questões 11 a 20', referencia: 'Caderno oficial FGV PCRN Agente/Escrivão 2021 — questões 11 a 20', categoria: 'PORTUGUES', paragrafos: ['Questões incluídas: 11 a 20, completas.', 'Enunciados mantêm os fragmentos textuais necessários à resolução.', 'Gabarito definitivo oficial FGV verificado: A,C,E,D,C,C,E,D,D,A.'] }],
+    blocos: [{ id: 'bloco-real-pcrn2021-ageesc-q11-q20', nome: 'Questões 11–20 — Língua Portuguesa', descricao: 'Pontuação, artigo, regência, conectivos, inferência e interpretação.', notaMinimaBloco: 5, questoesIds: QUESTOES_REAIS_FGV_PCRN_2020_AGENTE_ESCRIVAO_Q11_Q20.map((q) => q.id) }],
+    questoes: QUESTOES_REAIS_FGV_PCRN_2020_AGENTE_ESCRIVAO_Q11_Q20.map((q) => ({ ...q, textoBaseId: 'txt-real-pcrn2021-ageesc-q11-q20', blocoId: 'bloco-real-pcrn2021-ageesc-q11-q20' })),
   },
 
 ];
