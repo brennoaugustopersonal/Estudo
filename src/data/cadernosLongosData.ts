@@ -152,6 +152,7 @@ import {
   QUESTOES_REAIS_PCSE_2021_AGENTE_Q91_Q100_VALIDAS,
   QUESTOES_REAIS_PCSE_2021_ESCRIVAO_Q31_Q50_VALIDAS,
   QUESTOES_REAIS_PCSE_2021_ESCRIVAO_Q51_Q70_VALIDAS,
+  QUESTOES_REAIS_PCSE_2021_ESCRIVAO_Q71_Q90_VALIDAS,
   QUESTOES_REAIS_PMRO_2022_OFICIAL_Q11_Q20,
   QUESTOES_REAIS_SDSPE_2016_DELEGADO_Q61_Q80,
   QUESTOES_REAIS_SDSPE_2016_DELEGADO_Q41_Q60,
@@ -7738,6 +7739,14 @@ const CADERNOS_COMPLETOS_RAW: CadernoCompletoRaw[] = [
     textosBase: [{ id: 'txt-real-pcse2021-escrivao-q51-q70', titulo: 'Itens 51 a 70', referencia: 'Caderno oficial Cebraspe PC/SE 2021 — Escrivão, Conhecimentos Específicos', categoria: 'LEGISLACAO_ESPECIAL', paragrafos: ['Todos os itens 51–70 são válidos no gabarito definitivo.', 'Os comandos oficiais de usuário de drogas, lavagem, abuso de autoridade e estatística foram vinculados aos itens dependentes.', 'Gabarito definitivo oficial conferido visualmente no PDF da banca.'] }],
     blocos: [{ id: 'bloco-real-pcse2021-escrivao-q51-q70', nome: 'Itens 51–70 — Processo penal, legislação especial e estatística', descricao: 'Extraterritorialidade, inquérito, drogas, lavagem, abuso de autoridade, probabilidade e teste de hipóteses.', notaMinimaBloco: 10, questoesIds: QUESTOES_REAIS_PCSE_2021_ESCRIVAO_Q51_Q70_VALIDAS.map((q) => q.id) }],
     questoes: QUESTOES_REAIS_PCSE_2021_ESCRIVAO_Q51_Q70_VALIDAS.map((q) => ({ ...q, textoBaseId: 'txt-real-pcse2021-escrivao-q51-q70', blocoId: 'bloco-real-pcse2021-escrivao-q51-q70' })),
+  },
+  {
+    id: 'caderno-real-pcse2021-escrivao-q71-q90-validas', concursoId: 'pcma-investigador', titulo: 'Simulado Real PC/SE Escrivão 2021 — q71 a q90 válidas',
+    subtitulo: 'Recorte oficial verificado Cebraspe de contabilidade, informática e medicina legal para Escrivão de Polícia.',
+    banca: 'CEBRASPE / CESPE', anoReferencia: 2021, formato: 'CERTO_ERRADO', duracaoMinutos: 36, fatorPenalidade: 1, notaCortePercentual: 50,
+    textosBase: [{ id: 'txt-real-pcse2021-escrivao-q71-q90', titulo: 'Itens 71 a 90 válidos', referencia: 'Caderno oficial Cebraspe PC/SE 2021 — Escrivão, Conhecimentos Específicos', categoria: 'LEGISLACAO_ESPECIAL', paragrafos: ['Itens válidos incluídos: 71 a 83 e 85 a 90.', 'Itens 84 e 88 excluídos por anulação oficial no gabarito definitivo.', 'Gabarito definitivo oficial conferido visualmente no PDF da banca.'] }],
+    blocos: [{ id: 'bloco-real-pcse2021-escrivao-q71-q90', nome: 'Itens 71–90 — Contabilidade, informática e medicina legal', descricao: 'Escrituração contábil, segurança da informação, lesões por arma de fogo e exame de corpo de delito.', notaMinimaBloco: 9, questoesIds: QUESTOES_REAIS_PCSE_2021_ESCRIVAO_Q71_Q90_VALIDAS.map((q) => q.id) }],
+    questoes: QUESTOES_REAIS_PCSE_2021_ESCRIVAO_Q71_Q90_VALIDAS.map((q) => ({ ...q, textoBaseId: 'txt-real-pcse2021-escrivao-q71-q90', blocoId: 'bloco-real-pcse2021-escrivao-q71-q90' })),
   },
   {
     id: 'caderno-real-pcal2021-agente-q101-q110', concursoId: 'pcma-investigador', titulo: 'Simulado Real PC/AL Agente 2021 — q101 a q110',
