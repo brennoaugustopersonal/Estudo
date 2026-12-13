@@ -47941,6 +47941,89 @@ export const QUESTOES_REAIS_PCAL_2021_AGENTE_Q101_Q110: Questao[] = [
   }),
 ];
 
+export const QUESTOES_REAIS_PCAL_2021_AGENTE_Q111_Q120: Questao[] = [
+  itemPcal2021Agente({
+    numero: 111, disciplinaId: 'administracao-geral', disciplinaNome: 'Administração Geral', topicoId: 'pcal2021agente-i111', topicoNome: "Remoção de ofício no serviço público estadual", enunciado: "A remoção de ofício poderá se dar entre órgãos distintos e de poderes diferentes.",
+    textoBase: "",
+    gabarito: 'E', explicacao: "O item está ERRADO porque a remoção de ofício não pode ocorrer entre órgãos distintos e de poderes diferentes nos termos do item.",
+    erroComum: 'Confundir autonomia, delegação, hierarquia e competências normativas.',
+    conceito: "Remoção de ofício no serviço público estadual cobrado em item Certo/Errado da matriz oficial.", armadilha: 'A banca cobra literalidade de normas estaduais e transforma exceções em regras absolutas.',
+    estrategia: 'Compare cada afirmação com a literalidade da norma estadual e desconfie de termos absolutos.',
+  }),
+  itemPcal2021Agente({
+    numero: 112, disciplinaId: 'constitucional', disciplinaNome: 'Direito Constitucional', topicoId: 'pcal2021agente-i112', topicoNome: "Fixação do homem no campo na Constituição de Alagoas", enunciado: "É finalidade do estado de Alagoas a promoção das condições necessárias para a fixação do homem no campo.",
+    textoBase: "",
+    gabarito: 'C', explicacao: "O item está CERTO porque a Constituição estadual prevê a promoção das condições necessárias à fixação do homem no campo.",
+    erroComum: 'Confundir autonomia, delegação, hierarquia e competências normativas.',
+    conceito: "Fixação do homem no campo na Constituição de Alagoas cobrado em item Certo/Errado da matriz oficial.", armadilha: 'A banca cobra literalidade de normas estaduais e transforma exceções em regras absolutas.',
+    estrategia: 'Compare cada afirmação com a literalidade da norma estadual e desconfie de termos absolutos.',
+  }),
+  itemPcal2021Agente({
+    numero: 113, disciplinaId: 'constitucional', disciplinaNome: 'Direito Constitucional', topicoId: 'pcal2021agente-i113', topicoNome: "Audiência do procurador-geral de justiça na ADI estadual", enunciado: "Salvo se proposta pelo governador do estado ou pela mesa da assembleia legislativa, o procurador-geral de justiça deverá ser previamente ouvido na ação de inconstitucionalidade.",
+    textoBase: "",
+    gabarito: 'E', explicacao: "O item está ERRADO porque a regra de audiência do procurador-geral de justiça não corresponde exatamente à restrição descrita no item.",
+    erroComum: 'Confundir autonomia, delegação, hierarquia e competências normativas.',
+    conceito: "Audiência do procurador-geral de justiça na ADI estadual cobrado em item Certo/Errado da matriz oficial.", armadilha: 'A banca cobra literalidade de normas estaduais e transforma exceções em regras absolutas.',
+    estrategia: 'Compare cada afirmação com a literalidade da norma estadual e desconfie de termos absolutos.',
+  }),
+  itemPcal2021Agente({
+    numero: 114, disciplinaId: 'constitucional', disciplinaNome: 'Direito Constitucional', topicoId: 'pcal2021agente-i114', topicoNome: "Criação legal de cargos públicos estaduais", enunciado: "A lei é indispensável para a criação de cargos, funções e empregos públicos nas administrações direta, autárquica e fundacional do estado.",
+    textoBase: "",
+    gabarito: 'C', explicacao: "O item está CERTO porque a lei é indispensável para criar cargos, funções e empregos públicos nas administrações direta, autárquica e fundacional.",
+    erroComum: 'Confundir autonomia, delegação, hierarquia e competências normativas.',
+    conceito: "Criação legal de cargos públicos estaduais cobrado em item Certo/Errado da matriz oficial.", armadilha: 'A banca cobra literalidade de normas estaduais e transforma exceções em regras absolutas.',
+    estrategia: 'Compare cada afirmação com a literalidade da norma estadual e desconfie de termos absolutos.',
+  }),
+  itemPcal2021Agente({
+    numero: 115, disciplinaId: 'constitucional', disciplinaNome: 'Direito Constitucional', topicoId: 'pcal2021agente-i115', topicoNome: "Delegação de atribuições do governador e secretários", enunciado: "São indelegáveis as atribuições do governador e dos secretários de estado previstas na Constituição Estadual.",
+    textoBase: "",
+    gabarito: 'E', explicacao: "O item está ERRADO porque não são todas indelegáveis as atribuições mencionadas; a afirmação ampla é incorreta.",
+    erroComum: 'Confundir autonomia, delegação, hierarquia e competências normativas.',
+    conceito: "Delegação de atribuições do governador e secretários cobrado em item Certo/Errado da matriz oficial.", armadilha: 'A banca cobra literalidade de normas estaduais e transforma exceções em regras absolutas.',
+    estrategia: 'Compare cada afirmação com a literalidade da norma estadual e desconfie de termos absolutos.',
+  }),
+  itemPcal2021Agente({
+    numero: 116, disciplinaId: 'constitucional', disciplinaNome: 'Direito Constitucional', topicoId: 'pcal2021agente-i116', topicoNome: "Autonomia municipal na Constituição de Alagoas", enunciado: "Os municípios do estado de Alagoas subordinam-se administrativa e financeiramente ao estado.",
+    textoBase: "",
+    gabarito: 'E', explicacao: "O item está ERRADO porque os municípios possuem autonomia e não se subordinam administrativa e financeiramente ao estado.",
+    erroComum: 'Confundir autonomia, delegação, hierarquia e competências normativas.',
+    conceito: "Autonomia municipal na Constituição de Alagoas cobrado em item Certo/Errado da matriz oficial.", armadilha: 'A banca cobra literalidade de normas estaduais e transforma exceções em regras absolutas.',
+    estrategia: 'Compare cada afirmação com a literalidade da norma estadual e desconfie de termos absolutos.',
+  }),
+  itemPcal2021Agente({
+    numero: 117, disciplinaId: 'legislacao-especial', disciplinaNome: 'Legislação Especial', topicoId: 'pcal2021agente-i117', topicoNome: "Magistério por membro da polícia judiciária", enunciado: "É permitido ao membro da polícia judiciária, observados os requisitos legais, o exercício da atividade de magistério.",
+    textoBase: "",
+    gabarito: 'C', explicacao: "O item está CERTO porque o exercício da atividade de magistério é permitido ao membro da polícia judiciária, observados os requisitos legais.",
+    erroComum: 'Confundir autonomia, delegação, hierarquia e competências normativas.',
+    conceito: "Magistério por membro da polícia judiciária cobrado em item Certo/Errado da matriz oficial.", armadilha: 'A banca cobra literalidade de normas estaduais e transforma exceções em regras absolutas.',
+    estrategia: 'Compare cada afirmação com a literalidade da norma estadual e desconfie de termos absolutos.',
+  }),
+  itemPcal2021Agente({
+    numero: 118, disciplinaId: 'legislacao-especial', disciplinaNome: 'Legislação Especial', topicoId: 'pcal2021agente-i118', topicoNome: "Hierarquia na Polícia Civil de Alagoas", enunciado: "Embora a Polícia Civil de Alagoas não possua um caráter militar, a precedência hierárquica é preceito observado na corporação.",
+    textoBase: "",
+    gabarito: 'C', explicacao: "O item está CERTO porque apesar do caráter não militar, a corporação observa a precedência hierárquica.",
+    erroComum: 'Confundir autonomia, delegação, hierarquia e competências normativas.',
+    conceito: "Hierarquia na Polícia Civil de Alagoas cobrado em item Certo/Errado da matriz oficial.", armadilha: 'A banca cobra literalidade de normas estaduais e transforma exceções em regras absolutas.',
+    estrategia: 'Compare cada afirmação com a literalidade da norma estadual e desconfie de termos absolutos.',
+  }),
+  itemPcal2021Agente({
+    numero: 119, disciplinaId: 'legislacao-especial', disciplinaNome: 'Legislação Especial', topicoId: 'pcal2021agente-i119', topicoNome: "Gratificação por serviço extraordinário", enunciado: "É vedada a concessão de gratificação pela prestação de serviço extraordinário ao funcionário policial.",
+    textoBase: "",
+    gabarito: 'E', explicacao: "O item está ERRADO porque a gratificação por serviço extraordinário não é vedada nos termos absolutos do item.",
+    erroComum: 'Confundir autonomia, delegação, hierarquia e competências normativas.',
+    conceito: "Gratificação por serviço extraordinário cobrado em item Certo/Errado da matriz oficial.", armadilha: 'A banca cobra literalidade de normas estaduais e transforma exceções em regras absolutas.',
+    estrategia: 'Compare cada afirmação com a literalidade da norma estadual e desconfie de termos absolutos.',
+  }),
+  itemPcal2021Agente({
+    numero: 120, disciplinaId: 'legislacao-especial', disciplinaNome: 'Legislação Especial', topicoId: 'pcal2021agente-i120', topicoNome: "Poder normativo do Conselho Superior de Polícia", enunciado: "O Conselho Superior de Polícia é órgão consultivo e opinativo para assuntos de polícia em geral, não dispondo de poderes normativos.",
+    textoBase: "",
+    gabarito: 'E', explicacao: "O item está ERRADO porque o Conselho Superior de Polícia não se limita à função consultiva descrita, pois possui competência normativa.",
+    erroComum: 'Confundir autonomia, delegação, hierarquia e competências normativas.',
+    conceito: "Poder normativo do Conselho Superior de Polícia cobrado em item Certo/Errado da matriz oficial.", armadilha: 'A banca cobra literalidade de normas estaduais e transforma exceções em regras absolutas.',
+    estrategia: 'Compare cada afirmação com a literalidade da norma estadual e desconfie de termos absolutos.',
+  }),
+];
+
 function itemPcce2025Delegado(args: Omit<ItemMcOficialInput, 'id' | 'concursoAlvo' | 'banca' | 'concursoOrigem' | 'cargoOrigem' | 'ano' | 'fonte'>): Questao {
   return itemMcOficial({
     ...args,
@@ -48644,6 +48727,7 @@ export const QUESTOES_REAIS_OFICIAIS: Questao[] = [
   ...QUESTOES_REAIS_PCAL_2021_AGENTE_Q81_Q90,
   ...QUESTOES_REAIS_PCAL_2021_AGENTE_Q91_Q100,
   ...QUESTOES_REAIS_PCAL_2021_AGENTE_Q101_Q110,
+  ...QUESTOES_REAIS_PCAL_2021_AGENTE_Q111_Q120,
   ...QUESTOES_REAIS_SDSPE_2016_DELEGADO_Q61_Q80,
   ...QUESTOES_REAIS_SDSPE_2016_DELEGADO_Q41_Q60,
   ...QUESTOES_REAIS_SDSPE_2016_DELEGADO_Q21_Q40,
