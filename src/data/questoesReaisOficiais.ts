@@ -57,6 +57,10 @@ const FONTES = {
     url: 'https://conhecimento.fgv.br/sites/default/files/concursos/pcrn-delegado-de-policia-civil-substituto-deleg-01-tipo-1.pdf',
     nome: 'Caderno oficial FGV — PCRN 2021, Delegado de Polícia Civil Substituto, prova Tipo 1 Branca; gabarito definitivo oficial publicado pela banca',
   },
+  pmsc2023Soldado: {
+    url: 'https://cdn.cebraspe.org.br/concursos/PM_SC_23_SOLDADO/arquivos/862_PMSC_SOLDADO_001_01.PDF',
+    nome: 'Caderno oficial Cebraspe — PMSC 2023, Soldado da Polícia Militar, prova objetiva; gabarito definitivo oficial publicado pela banca',
+  },
   fgvPcrn2020AgenteEscrivao: {
     url: 'https://conhecimento.fgv.br/sites/default/files/concursos/anexo-sem-titulo-00312-1.pdf',
     nome: 'Caderno oficial FGV — PCRN 2021, Agente e Escrivão de Polícia Civil Substituto, prova Tipo 1 Branca; gabarito definitivo oficial publicado pela banca',
@@ -42717,6 +42721,88 @@ export const QUESTOES_REAIS_FGV_PCRN_2020_AGENTE_ESCRIVAO_Q91_Q100: Questao[] = 
   }),
 ];
 
+
+function itemPmsc2023Soldado(args: Omit<ItemMcOficialInput, 'id' | 'concursoAlvo' | 'banca' | 'concursoOrigem' | 'cargoOrigem' | 'ano' | 'fonte'>): Questao {
+  return itemMcOficial({
+    ...args,
+    id: `real-pmsc2023soldado-q${args.numero}`,
+    concursoAlvo: ['pmma-soldado'],
+    banca: 'CEBRASPE / CESPE',
+    concursoOrigem: 'Polícia Militar de Santa Catarina (PMSC)',
+    cargoOrigem: 'Soldado da Polícia Militar — Prova Objetiva',
+    ano: 2023,
+    fonte: 'pmsc2023Soldado',
+  });
+}
+
+export const QUESTOES_REAIS_PMSC_2023_SOLDADO_Q1_Q10: Questao[] = [
+  itemPmsc2023Soldado({
+    numero: 1, disciplinaId: 'constitucional', disciplinaNome: 'Direito Constitucional', topicoId: 'pmsc2023-q1', topicoNome: "Objetivos fundamentais da República", enunciado: "Considerando os princípios fundamentais, os direitos de nacionalidade e a organização do Estado brasileiro, assinale a opção correta de acordo com a Constituição Federal de 1988 (CF).",
+    alternativas: ["Os entes da Federação, em seus três níveis — União, estados e municípios —, possuem soberania.", "Para fins constitucionais, a população do Brasil é formada apenas por brasileiros natos.", "A erradicação da pobreza e da marginalização é objetivo fundamental da República Federativa do Brasil.", "A CF adota a separação rígida dos Poderes, de modo que cada Poder possui funções especializadas que os demais não podem exercer, ainda que excepcionalmente.", "A CF expressamente elenca a orientação sexual entre os fatores com base nos quais não se admite tratamento jurídico diferenciado de pessoas."], gabarito: 'C', explicacao: "Erradicar a pobreza e a marginalização e reduzir desigualdades é objetivo fundamental expresso da República Federativa do Brasil.",
+    erroComum: 'Confundir regra geral com exceção ou aplicar absolutos não previstos no texto normativo.',
+    conceito: "Objetivos fundamentais da República conforme o direito constitucional ou penal cobrado.", armadilha: 'Alternativas invertem competências, criam requisitos inexistentes ou transformam exceções em regra.',
+    estrategia: 'Verifique o dispositivo normativo exato e elimine alternativas com generalizações absolutas ou competência errada.',
+  }),
+  itemPmsc2023Soldado({
+    numero: 2, disciplinaId: 'constitucional', disciplinaNome: 'Direito Constitucional', topicoId: 'pmsc2023-q2', topicoNome: "Eficácia das normas constitucionais", enunciado: "A respeito da eficácia das normas constitucionais, assinale a opção correta.",
+    alternativas: ["Mesmo normas constitucionais programáticas possuem algum nível de eficácia.", "Certas normas constitucionais são completamente destituídas de efeito.", "A norma constitucional que define um plano de ação para os órgãos públicos é de eficácia plena.", "A eficácia das normas constitucionais não pode, em nenhum caso, depender de normas hierarquicamente inferiores.", "Apenas as normas constitucionais de eficácia plena produzem o efeito de condicionar aos seus preceitos novas normas criadas posteriormente pelo Poder Legislativo."], gabarito: 'A', explicacao: "Normas programáticas não são destituídas de eficácia: possuem eficácia limitada e orientam a atuação do legislador e da administração.",
+    erroComum: 'Confundir regra geral com exceção ou aplicar absolutos não previstos no texto normativo.',
+    conceito: "Eficácia das normas constitucionais conforme o direito constitucional ou penal cobrado.", armadilha: 'Alternativas invertem competências, criam requisitos inexistentes ou transformam exceções em regra.',
+    estrategia: 'Verifique o dispositivo normativo exato e elimine alternativas com generalizações absolutas ou competência errada.',
+  }),
+  itemPmsc2023Soldado({
+    numero: 4, disciplinaId: 'constitucional', disciplinaNome: 'Direito Constitucional', topicoId: 'pmsc2023-q4', topicoNome: "Partidos políticos", enunciado: "No Brasil, os partidos políticos",
+    alternativas: ["têm direito de acesso gratuito ao rádio e à televisão, desde que sejam registrados na justiça eleitoral.", "não são indispensáveis ao funcionamento do regime democrático.", "não necessitam de autorização estatal prévia para se constituir.", "integram a estrutura da administração pública.", "podem ter qualquer finalidade e receber recursos de qualquer origem, em virtude do princípio da liberdade partidária."], gabarito: 'C', explicacao: "Os partidos políticos têm direito de acesso gratuito ao rádio e à televisão, na forma da lei, desde que registrados na Justiça Eleitoral.",
+    erroComum: 'Confundir regra geral com exceção ou aplicar absolutos não previstos no texto normativo.',
+    conceito: "Partidos políticos conforme o direito constitucional ou penal cobrado.", armadilha: 'Alternativas invertem competências, criam requisitos inexistentes ou transformam exceções em regra.',
+    estrategia: 'Verifique o dispositivo normativo exato e elimine alternativas com generalizações absolutas ou competência errada.',
+  }),
+  itemPmsc2023Soldado({
+    numero: 5, disciplinaId: 'constitucional', disciplinaNome: 'Direito Constitucional', topicoId: 'pmsc2023-q5', topicoNome: "Autonomia estadual e intervenção", enunciado: "Na Federação brasileira, os estados",
+    alternativas: ["detêm soberania frente às decisões da União.", "podem organizar-se livremente por meio de Constituição estadual, dispensada de observar as regras da Constituição Federal.", "possuem a mesma estrutura de Poderes que os municípios.", "têm Poder Legislativo organizado de forma bicameral, com dois órgãos legislativos, tal qual a União.", "podem, apesar da autonomia municipal, intervir nos municípios, em algumas circunstâncias."], gabarito: 'E', explicacao: "A autonomia municipal não é absoluta; a Constituição admite intervenção estadual nos municípios nas hipóteses nela previstas.",
+    erroComum: 'Confundir regra geral com exceção ou aplicar absolutos não previstos no texto normativo.',
+    conceito: "Autonomia estadual e intervenção conforme o direito constitucional ou penal cobrado.", armadilha: 'Alternativas invertem competências, criam requisitos inexistentes ou transformam exceções em regra.',
+    estrategia: 'Verifique o dispositivo normativo exato e elimine alternativas com generalizações absolutas ou competência errada.',
+  }),
+  itemPmsc2023Soldado({
+    numero: 6, disciplinaId: 'constitucional', disciplinaNome: 'Direito Constitucional', topicoId: 'pmsc2023-q6', topicoNome: "Organização municipal", enunciado: "Em relação aos municípios da Federação brasileira, assinale a opção correta.",
+    alternativas: ["Em todas as câmaras municipais, o controle externo será exercido com o auxílio do tribunal de contas dos municípios.", "A lei orgânica dos municípios deve ser aprovada pela assembleia legislativa dos respectivos estados.", "A lei orgânica dos municípios define livremente o número de vereadores das respectivas câmaras municipais, de acordo com a realidade e a decisão política de cada município.", "Os prefeitos municipais que praticarem crime comum no exercício da função e em razão dela deverão ser julgados, em regra, pelo tribunal de justiça estadual.", "No caso de divergência entre a orientação do Poder Executivo municipal e a do estadual, esta última deverá prevalecer."], gabarito: 'D', explicacao: "Em regra, prefeitos que praticam crime comum no exercício da função e em razão dela são julgados pelo tribunal de justiça estadual.",
+    erroComum: 'Confundir regra geral com exceção ou aplicar absolutos não previstos no texto normativo.',
+    conceito: "Organização municipal conforme o direito constitucional ou penal cobrado.", armadilha: 'Alternativas invertem competências, criam requisitos inexistentes ou transformam exceções em regra.',
+    estrategia: 'Verifique o dispositivo normativo exato e elimine alternativas com generalizações absolutas ou competência errada.',
+  }),
+  itemPmsc2023Soldado({
+    numero: 7, disciplinaId: 'constitucional', disciplinaNome: 'Direito Constitucional', topicoId: 'pmsc2023-q7', topicoNome: "Princípios da administração pública", enunciado: "Considerando as disposições gerais da CF acerca da administração pública, assinale a opção correta.",
+    alternativas: ["Em razão do princípio da legalidade, todas as normas constitucionais devem ser objeto de lei ordinária para que a administração pública possa agir de forma legítima com base nelas.", "Todos os princípios aplicáveis à administração pública devem estar expressos na CF, que não admite princípios implícitos.", "Em regra, se não houver norma específica que imponha a publicidade de um ato administrativo, não é necessário torná-lo público.", "Atos jurídicos da administração pública devem considerar apenas as regras jurídicas objetivas; considerações sobre moralidade, por exemplo, não interferem na validade desses atos.", "Por força do princípio da impessoalidade, os atos da administração pública não são atribuídos à pessoa física que os pratica, mas ao órgão ou ente público que esta representa. 862001_01N171339 CEBRASPE – PM/SC – Edital: 2023"], gabarito: 'E', explicacao: "Pela impessoalidade, o ato administrativo é imputado ao órgão ou ente público, não à pessoa física do agente que o pratica.",
+    erroComum: 'Confundir regra geral com exceção ou aplicar absolutos não previstos no texto normativo.',
+    conceito: "Princípios da administração pública conforme o direito constitucional ou penal cobrado.", armadilha: 'Alternativas invertem competências, criam requisitos inexistentes ou transformam exceções em regra.',
+    estrategia: 'Verifique o dispositivo normativo exato e elimine alternativas com generalizações absolutas ou competência errada.',
+  }),
+  itemPmsc2023Soldado({
+    numero: 8, disciplinaId: 'constitucional', disciplinaNome: 'Direito Constitucional', topicoId: 'pmsc2023-q8', topicoNome: "Acumulação de cargos públicos", enunciado: "Com base nas normas da CF acerca dos servidores públicos e de aspectos a eles relacionados, assinale a opção correta.",
+    alternativas: ["Em regra, é inadmitida a acumulação de cargos e empregos públicos.", "Cada estado-membro e cada município, devido a sua autonomia, decidem livremente, em lei, o regime jurídico de seus servidores públicos.", "O prazo de validade dos concursos públicos é, em regra, de quatro anos, prorrogável uma vez, por igual período.", "Todo agente público é contratado por prazo indeterminado, não sendo admitidos no serviço público vínculos profissionais de caráter temporário.", "Eventuais acréscimos pecuniários percebidos por servidor público serão computados para fins de concessão de acréscimos ulteriores. NOÇÕES DE DIREITO PENAL COMUM"], gabarito: 'A', explicacao: "A regra constitucional é a inadmissão da acumulação remunerada de cargos e empregos públicos, ressalvadas as exceções expressas na Constituição.",
+    erroComum: 'Confundir regra geral com exceção ou aplicar absolutos não previstos no texto normativo.',
+    conceito: "Acumulação de cargos públicos conforme o direito constitucional ou penal cobrado.", armadilha: 'Alternativas invertem competências, criam requisitos inexistentes ou transformam exceções em regra.',
+    estrategia: 'Verifique o dispositivo normativo exato e elimine alternativas com generalizações absolutas ou competência errada.',
+  }),
+  itemPmsc2023Soldado({
+    numero: 9, disciplinaId: 'dir-penal', disciplinaNome: 'Direito Penal', topicoId: 'pmsc2023-q9', topicoNome: "Aplicação da lei penal no espaço", enunciado: "Acerca da aplicação da lei penal, assinale a opção correta.",
+    alternativas: ["Compete ao juízo das execuções a aplicação da lei penal mais benéfica ao acusado, ainda que não transitada em julgado a sentença condenatória.", "Sem prejuízo de convenções, tratados e regras de direito internacional, aplica-se a lei penal brasileira aos fatos ocorridos em aeronaves privadas estrangeiras durante seu voo sobre o território brasileiro.", "A lei excepcional ou temporária, quando decorrido o período de sua duração ou cessadas as circunstâncias que a determinaram, não se aplica ao fato praticado durante sua vigência.", "Para efeito de análise do local do crime, a legislação brasileira adota a teoria da atividade.", "Na contagem dos prazos previstos no Código Penal (CP), exclui-se o dia do começo do prazo e inclui-se o do vencimento."], gabarito: 'B', explicacao: "Sem prejuízo de convenções, tratados e regras de direito internacional, aplica-se a lei penal brasileira aos fatos ocorridos em aeronaves privadas estrangeiras durante voo sobre o território brasileiro.",
+    erroComum: 'Confundir regra geral com exceção ou aplicar absolutos não previstos no texto normativo.',
+    conceito: "Aplicação da lei penal no espaço conforme o direito constitucional ou penal cobrado.", armadilha: 'Alternativas invertem competências, criam requisitos inexistentes ou transformam exceções em regra.',
+    estrategia: 'Verifique o dispositivo normativo exato e elimine alternativas com generalizações absolutas ou competência errada.',
+  }),
+  itemPmsc2023Soldado({
+    numero: 10, disciplinaId: 'dir-penal', disciplinaNome: 'Direito Penal', topicoId: 'pmsc2023-q10', topicoNome: "Tentativa nos crimes dolosos", enunciado: "Admite-se punição para a forma tentada de",
+    alternativas: ["contravenção penal.", "crime habitual.", "crime culposo.", "crime praticado com dolo eventual.", "crime omissivo próprio."], gabarito: 'D', explicacao: "A tentativa é punível nos crimes dolosos, e o dolo eventual é modalidade de dolo; não há punição por tentativa de crime culposo nem de contravenção penal.",
+    erroComum: 'Confundir regra geral com exceção ou aplicar absolutos não previstos no texto normativo.',
+    conceito: "Tentativa nos crimes dolosos conforme o direito constitucional ou penal cobrado.", armadilha: 'Alternativas invertem competências, criam requisitos inexistentes ou transformam exceções em regra.',
+    estrategia: 'Verifique o dispositivo normativo exato e elimine alternativas com generalizações absolutas ou competência errada.',
+  }),
+];
+
+
+
 export const QUESTOES_REAIS_OFICIAIS: Questao[] = [
   ...QUESTOES_REAIS_FGV_PCRN_2020_AGENTE_ESCRIVAO_Q1_Q10,
   ...QUESTOES_REAIS_FGV_PCRN_2020_AGENTE_ESCRIVAO_Q11_Q20,
@@ -42728,6 +42814,7 @@ export const QUESTOES_REAIS_OFICIAIS: Questao[] = [
   ...QUESTOES_REAIS_FGV_PCRN_2020_AGENTE_ESCRIVAO_Q71_Q80,
   ...QUESTOES_REAIS_FGV_PCRN_2020_AGENTE_ESCRIVAO_Q81_Q90,
   ...QUESTOES_REAIS_FGV_PCRN_2020_AGENTE_ESCRIVAO_Q91_Q100,
+  ...QUESTOES_REAIS_PMSC_2023_SOLDADO_Q1_Q10,
   ...QUESTOES_REAIS_FGV_PCRJ_2021_PERITO_LEGISTA_Q1_Q10,
   ...QUESTOES_REAIS_FGV_PCRJ_2021_PERITO_LEGISTA_Q11_Q20,
   ...QUESTOES_REAIS_FGV_PCRJ_2021_PERITO_LEGISTA_Q21_Q30,

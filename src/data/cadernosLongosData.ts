@@ -68,6 +68,7 @@ import {
   QUESTOES_REAIS_FGV_PCRN_2020_AGENTE_ESCRIVAO_Q71_Q80,
   QUESTOES_REAIS_FGV_PCRN_2020_AGENTE_ESCRIVAO_Q81_Q90,
   QUESTOES_REAIS_FGV_PCRN_2020_AGENTE_ESCRIVAO_Q91_Q100,
+  QUESTOES_REAIS_PMSC_2023_SOLDADO_Q1_Q10,
   QUESTOES_REAIS_FGV_PCRN_2020_DELEGADO_Q1_Q10,
   QUESTOES_REAIS_FGV_PCRN_2020_DELEGADO_Q11_Q20,
   QUESTOES_REAIS_FGV_PCRN_2020_DELEGADO_Q21_Q30,
@@ -5394,7 +5395,7 @@ const CADERNOS_COMPLETOS_RAW: CadernoCompletoRaw[] = [
     subtitulo: 'Recorte oficial verificado da prova FGV PCRN Delegado de Polícia Civil Substituto 2021 Tipo 1 Branca: Direito Constitucional.',
     banca: 'FGV', anoReferencia: 2021, formato: 'MULTIPLA_ESCOLHA', duracaoMinutos: 30, fatorPenalidade: 0, notaCortePercentual: 50,
     textosBase: [{ id: 'txt-real-fgvpcrn2020del-q1-q10', titulo: 'Recorte oficial q1–10', referencia: 'Caderno oficial FGV PCRN Delegado 2021 — Direito Constitucional', categoria: 'LEGISLACAO_ESPECIAL', paragrafos: ['As questões 1 a 10 abordam responsabilidade estatal, direitos fundamentais, medida provisória, inquérito sigiloso, hermenêutica constitucional, controle de constitucionalidade e imunidades.'] }],
-    blocos: [{ id: 'bloco-real-fgvpcrn2020del-q1-q10', nome: 'Questões 1–10 — Direito Constitucional', descricao: 'Responsabilidade estatal, direitos fundamentais, processo legislativo e controle de constitucionalidade.', notaMinimaBloco: 5, questoesIds: Array.from({ length: 10 }, (_, i) => `real-fgvpcrn2020del-q${i + 1}`) }],
+    blocos: [{ id: 'bloco-real-fgvpcrn2020del-q1-q10', nome: 'Questões 1–10 — Direito Constitucional e Direito Penal', descricao: 'Responsabilidade estatal, direitos fundamentais, processo legislativo e controle de constitucionalidade.', notaMinimaBloco: 5, questoesIds: Array.from({ length: 10 }, (_, i) => `real-fgvpcrn2020del-q${i + 1}`) }],
     questoes: QUESTOES_REAIS_FGV_PCRN_2020_DELEGADO_Q1_Q10.map((q) => ({ ...q, textoBaseId: 'txt-real-fgvpcrn2020del-q1-q10', blocoId: 'bloco-real-fgvpcrn2020del-q1-q10' })),
   },
 
@@ -5494,7 +5495,7 @@ const CADERNOS_COMPLETOS_RAW: CadernoCompletoRaw[] = [
     subtitulo: 'Recorte oficial verificado da prova FGV PCAM Delegado de Polícia 4ª Classe 2021 Tipo 1 Branca: Direito Constitucional.',
     banca: 'FGV', anoReferencia: 2021, formato: 'MULTIPLA_ESCOLHA', duracaoMinutos: 30, fatorPenalidade: 0, notaCortePercentual: 50,
     textosBase: [{ id: 'txt-real-fgvpcam2021del-q1-q10', titulo: 'Recorte oficial q1–10', referencia: 'Caderno oficial FGV PCAM Delegado 2021 — Direito Constitucional', categoria: 'LEGISLACAO_ESPECIAL', paragrafos: ['As questões 1 a 10 tratam de classificação da Constituição, controle de constitucionalidade, reforma, nacionalidade, elegibilidade e acesso à informação.'] }],
-    blocos: [{ id: 'bloco-real-fgvpcam2021del-q1-q10', nome: 'Questões 1–10 — Direito Constitucional', descricao: 'Classificação da Constituição, ADO/ADPF, mutação, reforma, regime jurídico, nacionalidade, mandado de injunção e informação pública.', notaMinimaBloco: 5, questoesIds: Array.from({ length: 10 }, (_, i) => `real-fgvpcam2021del-q${i + 1}`) }],
+    blocos: [{ id: 'bloco-real-fgvpcam2021del-q1-q10', nome: 'Questões 1–10 — Direito Constitucional e Direito Penal', descricao: 'Classificação da Constituição, ADO/ADPF, mutação, reforma, regime jurídico, nacionalidade, mandado de injunção e informação pública.', notaMinimaBloco: 5, questoesIds: Array.from({ length: 10 }, (_, i) => `real-fgvpcam2021del-q${i + 1}`) }],
     questoes: QUESTOES_REAIS_FGV_PCAM_2021_DELEGADO_Q1_Q10.map((q) => ({ ...q, textoBaseId: 'txt-real-fgvpcam2021del-q1-q10', blocoId: 'bloco-real-fgvpcam2021del-q1-q10' })),
   },
 
@@ -6842,6 +6843,15 @@ const CADERNOS_COMPLETOS_RAW: CadernoCompletoRaw[] = [
     textosBase: [{ id: 'txt-real-pcrn2021-ageesc-q91-q100', titulo: 'Administrativo e Medicina Legal — questões 91 a 100', referencia: 'Caderno oficial FGV PCRN Agente/Escrivão 2021 — questões 91 a 100', categoria: 'LEGISLACAO_ESPECIAL', paragrafos: ['Questões incluídas: 91 a 100, completas.', 'Este recorte fecha a prova objetiva válida, com q43 excluída em bloco anterior por anulação oficial.', 'Gabarito definitivo oficial FGV verificado: A,D,B,C,A,C,E,A,E,C.'] }],
     blocos: [{ id: 'bloco-real-pcrn2021-ageesc-q91-q100', nome: 'Questões 91–100 — Direito Administrativo e Medicina Legal', descricao: 'Responsabilidade civil, pessoa com deficiência, Lei Orgânica e Estatuto PCRN, traumatologia e tanatologia.', notaMinimaBloco: 5, questoesIds: QUESTOES_REAIS_FGV_PCRN_2020_AGENTE_ESCRIVAO_Q91_Q100.map((q) => q.id) }],
     questoes: QUESTOES_REAIS_FGV_PCRN_2020_AGENTE_ESCRIVAO_Q91_Q100.map((q) => ({ ...q, textoBaseId: 'txt-real-pcrn2021-ageesc-q91-q100', blocoId: 'bloco-real-pcrn2021-ageesc-q91-q100' })),
+  },
+
+  {
+    id: 'caderno-real-pmsc2023-soldado-q1-q10', concursoId: 'pmma-soldado', titulo: 'Simulado Real PMSC Soldado 2023 — Constitucional e Penal q1 a q10',
+    subtitulo: 'Recorte oficial verificado Cebraspe da prova PMSC Soldado 2023: princípios, organização federativa, administração e servidores.',
+    banca: 'CEBRASPE / CESPE', anoReferencia: 2023, formato: 'MULTIPLA_ESCOLHA', duracaoMinutos: 27, fatorPenalidade: 0, notaCortePercentual: 50,
+    textosBase: [{ id: 'txt-real-pmsc2023-q1-q10', titulo: 'Direito Constitucional — questões 1 a 10', referencia: 'Caderno oficial Cebraspe PMSC Soldado 2023 — questões 1 a 10', categoria: 'LEGISLACAO_ESPECIAL', paragrafos: ['Questões incluídas: 1, 2 e 4 a 10.', 'Questão 3 excluída por anulação oficial definitiva.', 'Gabarito definitivo oficial Cebraspe verificado nas questões válidas.'] }],
+    blocos: [{ id: 'bloco-real-pmsc2023-q1-q10', nome: 'Questões 1–10 — Direito Constitucional e Direito Penal', descricao: 'Princípios fundamentais, federação, administração pública, servidores e direitos políticos.', notaMinimaBloco: 4, questoesIds: QUESTOES_REAIS_PMSC_2023_SOLDADO_Q1_Q10.map((q) => q.id) }],
+    questoes: QUESTOES_REAIS_PMSC_2023_SOLDADO_Q1_Q10.map((q) => ({ ...q, textoBaseId: 'txt-real-pmsc2023-q1-q10', blocoId: 'bloco-real-pmsc2023-q1-q10' })),
   },
 
 ];
