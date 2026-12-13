@@ -110,6 +110,7 @@ import {
   QUESTOES_REAIS_PCAL_2021_AGENTE_Q91_Q100,
   QUESTOES_REAIS_PCAL_2021_AGENTE_Q101_Q110,
   QUESTOES_REAIS_PCAL_2021_AGENTE_Q111_Q120,
+  QUESTOES_REAIS_PCAL_2022_DELEGADO_CG_Q1_Q10,
   QUESTOES_REAIS_SDSPE_2016_DELEGADO_Q61_Q80,
   QUESTOES_REAIS_SDSPE_2016_DELEGADO_Q41_Q60,
   QUESTOES_REAIS_SDSPE_2016_DELEGADO_Q21_Q40,
@@ -7340,6 +7341,14 @@ const CADERNOS_COMPLETOS_RAW: CadernoCompletoRaw[] = [
     textosBase: [{ id: 'txt-real-pcal2021-agente-q111-q120', titulo: 'Itens 111 a 120', referencia: 'Matriz oficial Cebraspe PC/AL Agente 2021 — itens 111 a 120', categoria: 'LEGISLACAO_ESPECIAL', paragrafos: ['Itens válidos incluídos: 111 a 120.', 'Os itens trazem as referências oficiais à Lei n.º 5.247/1991, à Constituição de Alagoas e à Lei n.º 3.437/1975, conforme o bloco.', 'Gabarito definitivo oficial Cebraspe verificado nos itens válidos.'] }],
     blocos: [{ id: 'bloco-real-pcal2021-agente-q111-q120', nome: 'Itens 111–120 — Legislação estadual', descricao: 'Regime estatutário estadual, Constituição de Alagoas e Estatuto da Polícia Civil.', notaMinimaBloco: 5, questoesIds: QUESTOES_REAIS_PCAL_2021_AGENTE_Q111_Q120.map((q) => q.id) }],
     questoes: QUESTOES_REAIS_PCAL_2021_AGENTE_Q111_Q120.map((q) => ({ ...q, textoBaseId: 'txt-real-pcal2021-agente-q111-q120', blocoId: 'bloco-real-pcal2021-agente-q111-q120' })),
+  },
+  {
+    id: 'caderno-real-pcal2022-delegado-cg-q1-q10', concursoId: 'pcma-investigador', titulo: 'Simulado Real PC/AL Delegado 2022 — CG q1 a q10',
+    subtitulo: 'Recorte oficial verificado Cebraspe do cargo Delegado: interpretação e gramática com texto integral.',
+    banca: 'CEBRASPE / CESPE', anoReferencia: 2022, formato: 'CERTO_ERRADO', duracaoMinutos: 22, fatorPenalidade: 1, notaCortePercentual: 50,
+    textosBase: [{ id: 'txt-real-pcal2022-delegado-cg-q1-q10', titulo: 'Itens 1 a 10', referencia: 'Caderno oficial Cebraspe PC/AL Delegado 2022 — Conhecimentos Gerais, itens 1 a 10', categoria: 'PORTUGUES', paragrafos: ['Itens válidos incluídos: 1 a 10.', 'O texto oficial sobre violência contra crianças e adolescentes acompanha todos os itens.', 'Gabarito definitivo oficial Cebraspe verificado.'] }],
+    blocos: [{ id: 'bloco-real-pcal2022-delegado-cg-q1-q10', nome: 'Itens 1–10 — Língua Portuguesa', descricao: 'Interpretação, coesão, concordância, regência, aspecto verbal e reescrita.', notaMinimaBloco: 5, questoesIds: QUESTOES_REAIS_PCAL_2022_DELEGADO_CG_Q1_Q10.map((q) => q.id) }],
+    questoes: QUESTOES_REAIS_PCAL_2022_DELEGADO_CG_Q1_Q10.map((q) => ({ ...q, textoBaseId: 'txt-real-pcal2022-delegado-cg-q1-q10', blocoId: 'bloco-real-pcal2022-delegado-cg-q1-q10' })),
   },
   {
     id: 'caderno-real-pcal2021-agente-q101-q110', concursoId: 'pcma-investigador', titulo: 'Simulado Real PC/AL Agente 2021 — q101 a q110',
