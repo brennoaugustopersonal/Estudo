@@ -61,6 +61,7 @@ import {
   QUESTOES_REAIS_FGV_PCRN_2020_AGENTE_ESCRIVAO_Q1_Q10,
   QUESTOES_REAIS_FGV_PCRN_2020_AGENTE_ESCRIVAO_Q11_Q20,
   QUESTOES_REAIS_FGV_PCRN_2020_AGENTE_ESCRIVAO_Q21_Q30,
+  QUESTOES_REAIS_FGV_PCRN_2020_AGENTE_ESCRIVAO_Q31_Q40,
   QUESTOES_REAIS_FGV_PCRN_2020_DELEGADO_Q1_Q10,
   QUESTOES_REAIS_FGV_PCRN_2020_DELEGADO_Q11_Q20,
   QUESTOES_REAIS_FGV_PCRN_2020_DELEGADO_Q21_Q30,
@@ -6765,6 +6766,16 @@ const CADERNOS_COMPLETOS_RAW: CadernoCompletoRaw[] = [
     textosBase: [{ id: 'txt-real-pcrn2021-ageesc-q21-q30', titulo: 'Raciocínio Lógico-Matemático — questões 21 a 30', referencia: 'Caderno oficial FGV PCRN Agente/Escrivão 2021 — questões 21 a 30', categoria: 'LEGISLACAO_ESPECIAL', paragrafos: ['Questões incluídas: 21 a 30, completas.', 'A questão 29 incorpora recorte visual oficial das Figuras 1 e 2 necessário à resolução.', 'Gabarito definitivo oficial FGV verificado: D,C,B,E,A,A,D,D,D,A.'] }],
     blocos: [{ id: 'bloco-real-pcrn2021-ageesc-q21-q30', nome: 'Questões 21–30 — Raciocínio Lógico-Matemático', descricao: 'Equações, conjuntos, proposições, ciclos, porcentagem, probabilidade e perímetro.', notaMinimaBloco: 5, questoesIds: QUESTOES_REAIS_FGV_PCRN_2020_AGENTE_ESCRIVAO_Q21_Q30.map((q) => q.id) }],
     questoes: QUESTOES_REAIS_FGV_PCRN_2020_AGENTE_ESCRIVAO_Q21_Q30.map((q) => ({ ...q, textoBaseId: 'txt-real-pcrn2021-ageesc-q21-q30', blocoId: 'bloco-real-pcrn2021-ageesc-q21-q30' })),
+  },
+
+  {
+    id: 'caderno-real-pcrn2021-agente-escrivao-q31-q40', concursoId: 'pcma-investigador',
+    titulo: 'Simulado Real PCRN Agente/Escrivão 2021 — Informática q31 a q40',
+    subtitulo: 'Recorte oficial verificado FGV da prova PCRN Agente e Escrivão 2021: planilhas, Word, Writer, Windows e Chrome.',
+    banca: 'FGV', anoReferencia: 2021, formato: 'MULTIPLA_ESCOLHA', duracaoMinutos: 30, fatorPenalidade: 0, notaCortePercentual: 50,
+    textosBase: [{ id: 'txt-real-pcrn2021-ageesc-q31-q40', titulo: 'Informática — questões 31 a 40', referencia: 'Caderno oficial FGV PCRN Agente/Escrivão 2021 — questões 31 a 40', categoria: 'LEGISLACAO_ESPECIAL', paragrafos: ['Questões incluídas: 31 a 40, completas.', 'Não há itens anulados neste intervalo.', 'Gabarito definitivo oficial FGV verificado: D,D,D,E,A,D,A,C,C,A.'] }],
+    blocos: [{ id: 'bloco-real-pcrn2021-ageesc-q31-q40', nome: 'Questões 31–40 — Informática', descricao: 'Excel/Calc, Word/Writer, Windows 10 e privacidade no Chrome.', notaMinimaBloco: 5, questoesIds: QUESTOES_REAIS_FGV_PCRN_2020_AGENTE_ESCRIVAO_Q31_Q40.map((q) => q.id) }],
+    questoes: QUESTOES_REAIS_FGV_PCRN_2020_AGENTE_ESCRIVAO_Q31_Q40.map((q) => ({ ...q, textoBaseId: 'txt-real-pcrn2021-ageesc-q31-q40', blocoId: 'bloco-real-pcrn2021-ageesc-q31-q40' })),
   },
 
 ];
