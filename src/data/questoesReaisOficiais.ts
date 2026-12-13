@@ -69,6 +69,10 @@ const FONTES = {
     url: 'https://cdn.cebraspe.org.br/concursos/PC_CE_25_DELEGADO/arquivos/084_PC_CE_001_01.pdf',
     nome: 'Caderno oficial Cebraspe — PC/CE 2025, Delegado de Polícia; gabarito definitivo oficial publicado pela banca',
   },
+  pcal2021Agente: {
+    url: 'https://cdn.cebraspe.org.br/concursos/PC_AL_21/arquivos/MATRIZ_600_PCAL_001.PDF',
+    nome: 'Matriz de avaliação oficial Cebraspe — PC/AL 2021, Agente de Polícia, itens objetivos; gabarito definitivo oficial publicado pela banca',
+  },
   pcse2018DelegadoCg: {
     url: 'https://cdn.cebraspe.org.br/concursos/PC_SE_18_DELEGADO/arquivos/CONHECIMENTOS_GERAIS_MATRIZ.PDF',
     nome: 'Matriz de avaliação oficial Cebraspe — PC/SE 2018, Delegado de Polícia Substituto, Conhecimentos Gerais; gabarito definitivo oficial publicado pela banca',
@@ -45887,6 +45891,53 @@ function itemPcse2018DelegadoCe(args: {
   });
 }
 
+function itemPcal2021Agente(args: {
+  numero: number;
+  disciplinaId: string;
+  disciplinaNome: string;
+  topicoId: string;
+  topicoNome: string;
+  enunciado: string;
+  textoBase?: string;
+  gabarito: 'C' | 'E';
+  explicacao: string;
+  erroComum: string;
+  conceito: string;
+  armadilha: string;
+  estrategia: string;
+}): Questao {
+  return questaoReal({
+    id: `real-pcal2021agente-i${args.numero}`,
+    concursoAlvo: ['pcma-investigador'],
+    formato: 'CERTO_ERRADO',
+    banca: 'CEBRASPE / CESPE',
+    concursoOrigem: 'Polícia Civil do Estado de Alagoas (PC/AL)',
+    cargoOrigem: 'Agente de Polícia — Prova Objetiva',
+    ano: 2021,
+    numeroOriginal: args.numero,
+    disciplinaId: args.disciplinaId,
+    disciplinaNome: args.disciplinaNome,
+    topicoId: args.topicoId,
+    topicoNome: args.topicoNome,
+    enunciado: args.enunciado,
+    ...(args.textoBase ? { textoBase: args.textoBase } : {}),
+    alternativas: alternativasCE(),
+    gabarito: args.gabarito,
+    explicacao: args.explicacao,
+    justificativaAlternativas: {
+      C: args.gabarito === 'C' ? `CERTO. ${args.explicacao}` : `Incorreta. ${args.explicacao}`,
+      E: args.gabarito === 'E' ? `ERRADO. ${args.explicacao}` : `Incorreta. ${args.explicacao}`,
+    },
+    conceitoChave: args.conceito,
+    padraoCobranca: 'Julgamento Certo/Errado de proposição objetiva Certo/Errado em matriz oficial Cebraspe.',
+    padraoErroExplorado: args.erroComum,
+    armadilhaIdentificada: args.armadilha,
+    estrategiaResolucao: args.estrategia,
+    nivelDificuldade: 'Médio',
+    fonte: 'pcal2021Agente',
+  });
+}
+
 export const QUESTOES_REAIS_PCSE_2018_DELEGADO_Q31_Q50: Questao[] = [
   itemPcse2018DelegadoCe({
     numero: 31, disciplinaId: 'dir-administrativo', disciplinaNome: 'Direito Administrativo', topicoId: 'pcse2018delegado-i31', topicoNome: "Improbidade administrativa e ato contra particular", enunciado: "A prisão ilegal do suspeito, por caracterizar ato praticado contra particular, não configurou a prática de ato ímprobo, que é aquele praticado em prejuízo da administração pública.",
@@ -47037,6 +47088,89 @@ export const QUESTOES_REAIS_PCSE_2018_DELEGADO_CG_Q15_Q30: Questao[] = [
   }),
 ];
 
+export const QUESTOES_REAIS_PCAL_2021_AGENTE_Q1_Q10: Questao[] = [
+  itemPcal2021Agente({
+    numero: 1, disciplinaId: 'portugues', disciplinaNome: 'Língua Portuguesa', topicoId: 'pcal2021agente-i1', topicoNome: "Pontuação após expressão adverbial inicial", enunciado: "Sem prejuízo da correção gramatical e do sentido do primeiro período do primeiro parágrafo, poderia ser inserida uma vírgula logo após o trecho “O século XIX”, por tratar-se de termo de natureza adverbial que delimita o recorte temporal dos eventos narrados no parágrafo.",
+    textoBase: "O século XIX constituiu-se em marco fundamental para o desenvolvimento das instituições de segurança pública, com as polícias buscando maior legitimidade e profissionalização. Como referência ocidental, a Polícia Metropolitana da Inglaterra, fundada em 1829, mudou paradigmas, dando preponderância ao papel preventivo de suas ações e foco à proteção da comunidade. O consenso, em detrimento do poder de coerção, e a prevenção, em detrimento da repressão, reforçaram a proximidade da polícia com a sociedade, com atenção integral ao cidadão. O modelo inglês retirou as polícias do isolamento, apresentando-as à comunidade como importante parceira da segurança pública e elemento fundamental para a redução da violência. Com isso, surgiu o conceito de uma organização policial moderna, estatal e pública, em oposição ao controle e à subordinação política da polícia. No Brasil, as primeiras iniciativas de implantação da polícia comunitária ocorreram com a Constituição Federal de 1988 e a necessidade de uma nova concepção para as atividades policiais. Foram adotadas estratégias de fortalecimento das relações das forças policiais com a comunidade, com destaque para a conscientização sobre a importância do trabalho policial e sobre o valor da participação do cidadão para a construção de um sistema que busca a melhoria da qualidade de vida de todos. Brasil. Ministério da Justiça e Segurança Pública. Secretaria Nacional de Segurança Pública (SENASP). Diretriz Nacional de Polícia Comunitária. Brasília – DF, 2019. p. 11-12 (com adaptações).",
+    gabarito: 'E', explicacao: "O item está ERRADO porque a vírgula após O século XIX separaria indevidamente o sujeito do predicado, prejudicando a correção.",
+    erroComum: 'Responder por intuição sem confrontar a proposição com o trecho exato do texto-base.',
+    conceito: "Pontuação após expressão adverbial inicial cobrado em item Certo/Errado da matriz oficial.", armadilha: 'A banca explora pequenas alterações gramaticais e extrapolações interpretativas aparentemente plausíveis.',
+    estrategia: 'Volte ao trecho indicado e compare separadamente sentido, concordância, pontuação e função textual.',
+  }),
+  itemPcal2021Agente({
+    numero: 2, disciplinaId: 'portugues', disciplinaNome: 'Língua Portuguesa', topicoId: 'pcal2021agente-i2', topicoNome: "Tipologia textual dissertativo-expositiva", enunciado: "O texto, que se classifica como dissertativo-expositivo quanto à tipologia, informa o leitor acerca de aspectos históricos ligados ao surgimento da polícia comunitária.",
+    textoBase: "O século XIX constituiu-se em marco fundamental para o desenvolvimento das instituições de segurança pública, com as polícias buscando maior legitimidade e profissionalização. Como referência ocidental, a Polícia Metropolitana da Inglaterra, fundada em 1829, mudou paradigmas, dando preponderância ao papel preventivo de suas ações e foco à proteção da comunidade. O consenso, em detrimento do poder de coerção, e a prevenção, em detrimento da repressão, reforçaram a proximidade da polícia com a sociedade, com atenção integral ao cidadão. O modelo inglês retirou as polícias do isolamento, apresentando-as à comunidade como importante parceira da segurança pública e elemento fundamental para a redução da violência. Com isso, surgiu o conceito de uma organização policial moderna, estatal e pública, em oposição ao controle e à subordinação política da polícia. No Brasil, as primeiras iniciativas de implantação da polícia comunitária ocorreram com a Constituição Federal de 1988 e a necessidade de uma nova concepção para as atividades policiais. Foram adotadas estratégias de fortalecimento das relações das forças policiais com a comunidade, com destaque para a conscientização sobre a importância do trabalho policial e sobre o valor da participação do cidadão para a construção de um sistema que busca a melhoria da qualidade de vida de todos. Brasil. Ministério da Justiça e Segurança Pública. Secretaria Nacional de Segurança Pública (SENASP). Diretriz Nacional de Polícia Comunitária. Brasília – DF, 2019. p. 11-12 (com adaptações).",
+    gabarito: 'C', explicacao: "O item está CERTO porque o texto expõe informações históricas e conceituais sobre a polícia comunitária, com predominância dissertativo-expositiva.",
+    erroComum: 'Responder por intuição sem confrontar a proposição com o trecho exato do texto-base.',
+    conceito: "Tipologia textual dissertativo-expositiva cobrado em item Certo/Errado da matriz oficial.", armadilha: 'A banca explora pequenas alterações gramaticais e extrapolações interpretativas aparentemente plausíveis.',
+    estrategia: 'Volte ao trecho indicado e compare separadamente sentido, concordância, pontuação e função textual.',
+  }),
+  itemPcal2021Agente({
+    numero: 3, disciplinaId: 'portugues', disciplinaNome: 'Língua Portuguesa', topicoId: 'pcal2021agente-i3', topicoNome: "Inferência sobre policiamento comunitário", enunciado: "Embora o primeiro período do segundo parágrafo se refira especificamente ao que ocorreu na Inglaterra, é possível inferir-se do texto que o consenso e a prevenção caracterizam a atuação da polícia comunitária em geral.",
+    textoBase: "O século XIX constituiu-se em marco fundamental para o desenvolvimento das instituições de segurança pública, com as polícias buscando maior legitimidade e profissionalização. Como referência ocidental, a Polícia Metropolitana da Inglaterra, fundada em 1829, mudou paradigmas, dando preponderância ao papel preventivo de suas ações e foco à proteção da comunidade. O consenso, em detrimento do poder de coerção, e a prevenção, em detrimento da repressão, reforçaram a proximidade da polícia com a sociedade, com atenção integral ao cidadão. O modelo inglês retirou as polícias do isolamento, apresentando-as à comunidade como importante parceira da segurança pública e elemento fundamental para a redução da violência. Com isso, surgiu o conceito de uma organização policial moderna, estatal e pública, em oposição ao controle e à subordinação política da polícia. No Brasil, as primeiras iniciativas de implantação da polícia comunitária ocorreram com a Constituição Federal de 1988 e a necessidade de uma nova concepção para as atividades policiais. Foram adotadas estratégias de fortalecimento das relações das forças policiais com a comunidade, com destaque para a conscientização sobre a importância do trabalho policial e sobre o valor da participação do cidadão para a construção de um sistema que busca a melhoria da qualidade de vida de todos. Brasil. Ministério da Justiça e Segurança Pública. Secretaria Nacional de Segurança Pública (SENASP). Diretriz Nacional de Polícia Comunitária. Brasília – DF, 2019. p. 11-12 (com adaptações).",
+    gabarito: 'C', explicacao: "O item está CERTO porque a caracterização do modelo inglês permite inferir que consenso e prevenção orientam o policiamento comunitário em geral.",
+    erroComum: 'Responder por intuição sem confrontar a proposição com o trecho exato do texto-base.',
+    conceito: "Inferência sobre policiamento comunitário cobrado em item Certo/Errado da matriz oficial.", armadilha: 'A banca explora pequenas alterações gramaticais e extrapolações interpretativas aparentemente plausíveis.',
+    estrategia: 'Volte ao trecho indicado e compare separadamente sentido, concordância, pontuação e função textual.',
+  }),
+  itemPcal2021Agente({
+    numero: 4, disciplinaId: 'portugues', disciplinaNome: 'Língua Portuguesa', topicoId: 'pcal2021agente-i4', topicoNome: "Reescrita e concordância verbal", enunciado: "Mantendo-se a correção gramatical e o sentido original do texto, o primeiro período do terceiro parágrafo poderia ser reescrito da seguinte maneira: No Brasil, as primeiras iniciativas de implantação da polícia comunitária ocorreu com a Constituição Federal de 1988, em que se enxergou a necessidade de uma nova concepção para as atividades policiais.",
+    textoBase: "O século XIX constituiu-se em marco fundamental para o desenvolvimento das instituições de segurança pública, com as polícias buscando maior legitimidade e profissionalização. Como referência ocidental, a Polícia Metropolitana da Inglaterra, fundada em 1829, mudou paradigmas, dando preponderância ao papel preventivo de suas ações e foco à proteção da comunidade. O consenso, em detrimento do poder de coerção, e a prevenção, em detrimento da repressão, reforçaram a proximidade da polícia com a sociedade, com atenção integral ao cidadão. O modelo inglês retirou as polícias do isolamento, apresentando-as à comunidade como importante parceira da segurança pública e elemento fundamental para a redução da violência. Com isso, surgiu o conceito de uma organização policial moderna, estatal e pública, em oposição ao controle e à subordinação política da polícia. No Brasil, as primeiras iniciativas de implantação da polícia comunitária ocorreram com a Constituição Federal de 1988 e a necessidade de uma nova concepção para as atividades policiais. Foram adotadas estratégias de fortalecimento das relações das forças policiais com a comunidade, com destaque para a conscientização sobre a importância do trabalho policial e sobre o valor da participação do cidadão para a construção de um sistema que busca a melhoria da qualidade de vida de todos. Brasil. Ministério da Justiça e Segurança Pública. Secretaria Nacional de Segurança Pública (SENASP). Diretriz Nacional de Polícia Comunitária. Brasília – DF, 2019. p. 11-12 (com adaptações).",
+    gabarito: 'E', explicacao: "O item está ERRADO porque a reescrita usa ocorreu no singular, mas o sujeito é as primeiras iniciativas, que exige ocorreram.",
+    erroComum: 'Responder por intuição sem confrontar a proposição com o trecho exato do texto-base.',
+    conceito: "Reescrita e concordância verbal cobrado em item Certo/Errado da matriz oficial.", armadilha: 'A banca explora pequenas alterações gramaticais e extrapolações interpretativas aparentemente plausíveis.',
+    estrategia: 'Volte ao trecho indicado e compare separadamente sentido, concordância, pontuação e função textual.',
+  }),
+  itemPcal2021Agente({
+    numero: 5, disciplinaId: 'portugues', disciplinaNome: 'Língua Portuguesa', topicoId: 'pcal2021agente-i5', topicoNome: "Substituição preservando sentido e correção", enunciado: "Sem prejuízo da correção gramatical do texto e das informações nele veiculadas, o trecho “relações das forças policiais com a comunidade” (terceiro parágrafo) poderia ser substituído por relações entre as forças policiais e a comunidade.",
+    textoBase: "O século XIX constituiu-se em marco fundamental para o desenvolvimento das instituições de segurança pública, com as polícias buscando maior legitimidade e profissionalização. Como referência ocidental, a Polícia Metropolitana da Inglaterra, fundada em 1829, mudou paradigmas, dando preponderância ao papel preventivo de suas ações e foco à proteção da comunidade. O consenso, em detrimento do poder de coerção, e a prevenção, em detrimento da repressão, reforçaram a proximidade da polícia com a sociedade, com atenção integral ao cidadão. O modelo inglês retirou as polícias do isolamento, apresentando-as à comunidade como importante parceira da segurança pública e elemento fundamental para a redução da violência. Com isso, surgiu o conceito de uma organização policial moderna, estatal e pública, em oposição ao controle e à subordinação política da polícia. No Brasil, as primeiras iniciativas de implantação da polícia comunitária ocorreram com a Constituição Federal de 1988 e a necessidade de uma nova concepção para as atividades policiais. Foram adotadas estratégias de fortalecimento das relações das forças policiais com a comunidade, com destaque para a conscientização sobre a importância do trabalho policial e sobre o valor da participação do cidadão para a construção de um sistema que busca a melhoria da qualidade de vida de todos. Brasil. Ministério da Justiça e Segurança Pública. Secretaria Nacional de Segurança Pública (SENASP). Diretriz Nacional de Polícia Comunitária. Brasília – DF, 2019. p. 11-12 (com adaptações).",
+    gabarito: 'C', explicacao: "O item está CERTO porque relações das forças policiais com a comunidade e relações entre as forças policiais e a comunidade preservam sentido e correção.",
+    erroComum: 'Responder por intuição sem confrontar a proposição com o trecho exato do texto-base.',
+    conceito: "Substituição preservando sentido e correção cobrado em item Certo/Errado da matriz oficial.", armadilha: 'A banca explora pequenas alterações gramaticais e extrapolações interpretativas aparentemente plausíveis.',
+    estrategia: 'Volte ao trecho indicado e compare separadamente sentido, concordância, pontuação e função textual.',
+  }),
+  itemPcal2021Agente({
+    numero: 6, disciplinaId: 'portugues', disciplinaNome: 'Língua Portuguesa', topicoId: 'pcal2021agente-i6', topicoNome: "Substituição de modo verbal e correção", enunciado: "A substituição da forma verbal “busca” (último período do texto) por busque alteraria o sentido original do texto, mas não prejudicaria sua correção gramatical.",
+    textoBase: "O século XIX constituiu-se em marco fundamental para o desenvolvimento das instituições de segurança pública, com as polícias buscando maior legitimidade e profissionalização. Como referência ocidental, a Polícia Metropolitana da Inglaterra, fundada em 1829, mudou paradigmas, dando preponderância ao papel preventivo de suas ações e foco à proteção da comunidade. O consenso, em detrimento do poder de coerção, e a prevenção, em detrimento da repressão, reforçaram a proximidade da polícia com a sociedade, com atenção integral ao cidadão. O modelo inglês retirou as polícias do isolamento, apresentando-as à comunidade como importante parceira da segurança pública e elemento fundamental para a redução da violência. Com isso, surgiu o conceito de uma organização policial moderna, estatal e pública, em oposição ao controle e à subordinação política da polícia. No Brasil, as primeiras iniciativas de implantação da polícia comunitária ocorreram com a Constituição Federal de 1988 e a necessidade de uma nova concepção para as atividades policiais. Foram adotadas estratégias de fortalecimento das relações das forças policiais com a comunidade, com destaque para a conscientização sobre a importância do trabalho policial e sobre o valor da participação do cidadão para a construção de um sistema que busca a melhoria da qualidade de vida de todos. Brasil. Ministério da Justiça e Segurança Pública. Secretaria Nacional de Segurança Pública (SENASP). Diretriz Nacional de Polícia Comunitária. Brasília – DF, 2019. p. 11-12 (com adaptações).",
+    gabarito: 'C', explicacao: "O item está CERTO porque a substituição do indicativo busca pelo subjuntivo busque altera a modalização do enunciado, sem torná-lo gramaticalmente incorreto.",
+    erroComum: 'Responder por intuição sem confrontar a proposição com o trecho exato do texto-base.',
+    conceito: "Substituição de modo verbal e correção cobrado em item Certo/Errado da matriz oficial.", armadilha: 'A banca explora pequenas alterações gramaticais e extrapolações interpretativas aparentemente plausíveis.',
+    estrategia: 'Volte ao trecho indicado e compare separadamente sentido, concordância, pontuação e função textual.',
+  }),
+  itemPcal2021Agente({
+    numero: 7, disciplinaId: 'portugues', disciplinaNome: 'Língua Portuguesa', topicoId: 'pcal2021agente-i7', topicoNome: "Responsável pelo programa Ronda no Bairro", enunciado: "Depreende-se do texto que a prefeitura de Maceió direcionou no mínimo cinquenta policiais para trabalhar diariamente no programa Ronda no Bairro.",
+    textoBase: "A manhã desta segunda-feira foi diferente para boa parte dos moradores do Jacintinho, um dos bairros mais populosos de Maceió. O Ronda no Bairro, programa do Governo de Alagoas que combina policiamento de proximidade com ações sociais, promoveu uma série de ações culturais e de cidadania no bairro. Há pouco mais de um ano atuando no Jacintinho, o Ronda no Bairro já contribui efetivamente para a redução dos índices de violência na região, sempre aliando as ações sociais — como aulas de judô, tae kwon do, assistência escolar, música, pintura e desenho — com o policiamento de proximidade, feito por quase cinquenta agentes todos os dias. “O programa teve início aqui no Jacintinho, sempre conciliando o operacional com o social. Felizmente, com isso, conseguimos contribuir ativamente com a redução dos índices de criminalidade como, por exemplo, no que se refere aos assaltos a coletivos. Em novembro de 2018, chegamos a zerar as ocorrências desse tipo no Jacintinho e isso já é uma grande vitória. O policiamento de proximidade tem feito a diferença na vida das pessoas”, conta o capitão subcomandante do Ronda no Bairro. Internet: <agenciaalagoas.al.gov.br> (com adaptações).",
+    gabarito: 'E', explicacao: "O item está ERRADO porque o texto atribui o programa ao Governo de Alagoas, não à prefeitura, e fala em quase cinquenta agentes, não no mínimo cinquenta policiais.",
+    erroComum: 'Responder por intuição sem confrontar a proposição com o trecho exato do texto-base.',
+    conceito: "Responsável pelo programa Ronda no Bairro cobrado em item Certo/Errado da matriz oficial.", armadilha: 'A banca explora pequenas alterações gramaticais e extrapolações interpretativas aparentemente plausíveis.',
+    estrategia: 'Volte ao trecho indicado e compare separadamente sentido, concordância, pontuação e função textual.',
+  }),
+  itemPcal2021Agente({
+    numero: 8, disciplinaId: 'portugues', disciplinaNome: 'Língua Portuguesa', topicoId: 'pcal2021agente-i8', topicoNome: "Alcance dos resultados do programa", enunciado: "De acordo com a fala do capitão subcomandante apresentada no terceiro parágrafo do texto, os resultados do programa Ronda no Bairro estão limitados à diminuição de ocorrência de crimes de menor potencial ofensivo, como os assaltos a ônibus.",
+    textoBase: "A manhã desta segunda-feira foi diferente para boa parte dos moradores do Jacintinho, um dos bairros mais populosos de Maceió. O Ronda no Bairro, programa do Governo de Alagoas que combina policiamento de proximidade com ações sociais, promoveu uma série de ações culturais e de cidadania no bairro. Há pouco mais de um ano atuando no Jacintinho, o Ronda no Bairro já contribui efetivamente para a redução dos índices de violência na região, sempre aliando as ações sociais — como aulas de judô, tae kwon do, assistência escolar, música, pintura e desenho — com o policiamento de proximidade, feito por quase cinquenta agentes todos os dias. “O programa teve início aqui no Jacintinho, sempre conciliando o operacional com o social. Felizmente, com isso, conseguimos contribuir ativamente com a redução dos índices de criminalidade como, por exemplo, no que se refere aos assaltos a coletivos. Em novembro de 2018, chegamos a zerar as ocorrências desse tipo no Jacintinho e isso já é uma grande vitória. O policiamento de proximidade tem feito a diferença na vida das pessoas”, conta o capitão subcomandante do Ronda no Bairro. Internet: <agenciaalagoas.al.gov.br> (com adaptações).",
+    gabarito: 'E', explicacao: "O item está ERRADO porque a fala não limita os resultados a crimes de menor potencial ofensivo; menciona redução da criminalidade em geral e dos assaltos a coletivos como exemplo.",
+    erroComum: 'Responder por intuição sem confrontar a proposição com o trecho exato do texto-base.',
+    conceito: "Alcance dos resultados do programa cobrado em item Certo/Errado da matriz oficial.", armadilha: 'A banca explora pequenas alterações gramaticais e extrapolações interpretativas aparentemente plausíveis.',
+    estrategia: 'Volte ao trecho indicado e compare separadamente sentido, concordância, pontuação e função textual.',
+  }),
+  itemPcal2021Agente({
+    numero: 9, disciplinaId: 'portugues', disciplinaNome: 'Língua Portuguesa', topicoId: 'pcal2021agente-i9', topicoNome: "Coesão lexical e conjugação de ações", enunciado: "O emprego dos termos “combina”, “aliando” e ‘conciliando’ no texto contribui para realçar uma característica essencial do programa Ronda no Bairro: o fato de o programa conjugar policiamento de proximidade com ações sociais.",
+    textoBase: "A manhã desta segunda-feira foi diferente para boa parte dos moradores do Jacintinho, um dos bairros mais populosos de Maceió. O Ronda no Bairro, programa do Governo de Alagoas que combina policiamento de proximidade com ações sociais, promoveu uma série de ações culturais e de cidadania no bairro. Há pouco mais de um ano atuando no Jacintinho, o Ronda no Bairro já contribui efetivamente para a redução dos índices de violência na região, sempre aliando as ações sociais — como aulas de judô, tae kwon do, assistência escolar, música, pintura e desenho — com o policiamento de proximidade, feito por quase cinquenta agentes todos os dias. “O programa teve início aqui no Jacintinho, sempre conciliando o operacional com o social. Felizmente, com isso, conseguimos contribuir ativamente com a redução dos índices de criminalidade como, por exemplo, no que se refere aos assaltos a coletivos. Em novembro de 2018, chegamos a zerar as ocorrências desse tipo no Jacintinho e isso já é uma grande vitória. O policiamento de proximidade tem feito a diferença na vida das pessoas”, conta o capitão subcomandante do Ronda no Bairro. Internet: <agenciaalagoas.al.gov.br> (com adaptações).",
+    gabarito: 'C', explicacao: "O item está CERTO porque combina, aliando e conciliando reforçam a junção entre policiamento de proximidade e ações sociais.",
+    erroComum: 'Responder por intuição sem confrontar a proposição com o trecho exato do texto-base.',
+    conceito: "Coesão lexical e conjugação de ações cobrado em item Certo/Errado da matriz oficial.", armadilha: 'A banca explora pequenas alterações gramaticais e extrapolações interpretativas aparentemente plausíveis.',
+    estrategia: 'Volte ao trecho indicado e compare separadamente sentido, concordância, pontuação e função textual.',
+  }),
+  itemPcal2021Agente({
+    numero: 10, disciplinaId: 'portugues', disciplinaNome: 'Língua Portuguesa', topicoId: 'pcal2021agente-i10', topicoNome: "Função explicativa de apostos", enunciado: "No primeiro parágrafo do texto, tanto o trecho “um dos bairros mais populosos de Maceió” quanto o trecho “programa do Governo de Alagoas que combina policiamento de proximidade com ações sociais” fornecem uma explicação a respeito do termo que os antecede.",
+    textoBase: "A manhã desta segunda-feira foi diferente para boa parte dos moradores do Jacintinho, um dos bairros mais populosos de Maceió. O Ronda no Bairro, programa do Governo de Alagoas que combina policiamento de proximidade com ações sociais, promoveu uma série de ações culturais e de cidadania no bairro. Há pouco mais de um ano atuando no Jacintinho, o Ronda no Bairro já contribui efetivamente para a redução dos índices de violência na região, sempre aliando as ações sociais — como aulas de judô, tae kwon do, assistência escolar, música, pintura e desenho — com o policiamento de proximidade, feito por quase cinquenta agentes todos os dias. “O programa teve início aqui no Jacintinho, sempre conciliando o operacional com o social. Felizmente, com isso, conseguimos contribuir ativamente com a redução dos índices de criminalidade como, por exemplo, no que se refere aos assaltos a coletivos. Em novembro de 2018, chegamos a zerar as ocorrências desse tipo no Jacintinho e isso já é uma grande vitória. O policiamento de proximidade tem feito a diferença na vida das pessoas”, conta o capitão subcomandante do Ronda no Bairro. Internet: <agenciaalagoas.al.gov.br> (com adaptações).",
+    gabarito: 'C', explicacao: "O item está CERTO porque os dois trechos funcionam como explicações ou especificações dos termos imediatamente anteriores.",
+    erroComum: 'Responder por intuição sem confrontar a proposição com o trecho exato do texto-base.',
+    conceito: "Função explicativa de apostos cobrado em item Certo/Errado da matriz oficial.", armadilha: 'A banca explora pequenas alterações gramaticais e extrapolações interpretativas aparentemente plausíveis.',
+    estrategia: 'Volte ao trecho indicado e compare separadamente sentido, concordância, pontuação e função textual.',
+  }),
+];
+
 function itemPcce2025Delegado(args: Omit<ItemMcOficialInput, 'id' | 'concursoAlvo' | 'banca' | 'concursoOrigem' | 'cargoOrigem' | 'ano' | 'fonte'>): Questao {
   return itemMcOficial({
     ...args,
@@ -47729,6 +47863,7 @@ export const QUESTOES_REAIS_OFICIAIS: Questao[] = [
   ...QUESTOES_REAIS_PCSE_2018_DELEGADO_Q131_Q150,
   ...QUESTOES_REAIS_PCSE_2018_DELEGADO_CG_Q1_Q14,
   ...QUESTOES_REAIS_PCSE_2018_DELEGADO_CG_Q15_Q30,
+  ...QUESTOES_REAIS_PCAL_2021_AGENTE_Q1_Q10,
   ...QUESTOES_REAIS_SDSPE_2016_DELEGADO_Q61_Q80,
   ...QUESTOES_REAIS_SDSPE_2016_DELEGADO_Q41_Q60,
   ...QUESTOES_REAIS_SDSPE_2016_DELEGADO_Q21_Q40,

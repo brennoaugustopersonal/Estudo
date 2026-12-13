@@ -98,6 +98,7 @@ import {
   QUESTOES_REAIS_PCSE_2018_DELEGADO_Q131_Q150,
   QUESTOES_REAIS_PCSE_2018_DELEGADO_CG_Q1_Q14,
   QUESTOES_REAIS_PCSE_2018_DELEGADO_CG_Q15_Q30,
+  QUESTOES_REAIS_PCAL_2021_AGENTE_Q1_Q10,
   QUESTOES_REAIS_SDSPE_2016_DELEGADO_Q61_Q80,
   QUESTOES_REAIS_SDSPE_2016_DELEGADO_Q41_Q60,
   QUESTOES_REAIS_SDSPE_2016_DELEGADO_Q21_Q40,
@@ -7296,6 +7297,14 @@ const CADERNOS_COMPLETOS_RAW: CadernoCompletoRaw[] = [
     textosBase: [{ id: 'txt-real-pcse2018-delegado-cg-q15-q30', titulo: 'Itens 15 a 30', referencia: 'Matriz oficial Cebraspe PC/SE Delegado 2018 — Conhecimentos Gerais, itens 15 a 30', categoria: 'PORTUGUES', paragrafos: ['Itens válidos incluídos: 15 a 30.', 'Os itens 15 a 24 são autoportantes; o fragmento de geografia acompanha os itens 25 a 30.', 'Gabarito definitivo oficial Cebraspe verificado nos itens válidos.'] }],
     blocos: [{ id: 'bloco-real-pcse2018-delegado-cg-q15-q30', nome: 'Itens 15–30 — Legislação e Geografia/História', descricao: 'Regime jurídico da carreira e organização socioespacial sergipana.', notaMinimaBloco: 7, questoesIds: QUESTOES_REAIS_PCSE_2018_DELEGADO_CG_Q15_Q30.map((q) => q.id) }],
     questoes: QUESTOES_REAIS_PCSE_2018_DELEGADO_CG_Q15_Q30.map((q) => ({ ...q, textoBaseId: 'txt-real-pcse2018-delegado-cg-q15-q30', blocoId: 'bloco-real-pcse2018-delegado-cg-q15-q30' })),
+  },
+  {
+    id: 'caderno-real-pcal2021-agente-q1-q10', concursoId: 'pcma-investigador', titulo: 'Simulado Real PC/AL Agente 2021 — q1 a q10',
+    subtitulo: 'Recorte oficial verificado Cebraspe do cargo Agente de Polícia: Língua Portuguesa em textos sobre polícia comunitária e Ronda no Bairro.',
+    banca: 'CEBRASPE / CESPE', anoReferencia: 2021, formato: 'CERTO_ERRADO', duracaoMinutos: 25, fatorPenalidade: 1, notaCortePercentual: 50,
+    textosBase: [{ id: 'txt-real-pcal2021-agente-q1-q10', titulo: 'Itens 1 a 10', referencia: 'Matriz oficial Cebraspe PC/AL Agente 2021 — itens 1 a 10', categoria: 'PORTUGUES', paragrafos: ['Itens válidos incluídos: 1 a 10.', 'Os textos oficiais de polícia comunitária e Ronda no Bairro acompanham os respectivos itens.', 'Gabarito definitivo oficial Cebraspe verificado nos itens válidos.'] }],
+    blocos: [{ id: 'bloco-real-pcal2021-agente-q1-q10', nome: 'Itens 1–10 — Língua Portuguesa', descricao: 'Interpretação, tipologia, pontuação, concordância e coesão.', notaMinimaBloco: 5, questoesIds: QUESTOES_REAIS_PCAL_2021_AGENTE_Q1_Q10.map((q) => q.id) }],
+    questoes: QUESTOES_REAIS_PCAL_2021_AGENTE_Q1_Q10.map((q) => ({ ...q, textoBaseId: 'txt-real-pcal2021-agente-q1-q10', blocoId: 'bloco-real-pcal2021-agente-q1-q10' })),
   },
 
 ];
