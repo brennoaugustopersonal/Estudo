@@ -4,24 +4,23 @@ import { TopBar } from './components/TopBar';
 import { TutorChatModal } from './components/TutorChatModal';
 import { MedalIcon } from './components/MedalIcon';
 import { X } from 'lucide-react';
+import { limparRecargaLazy, prepararRecargaLazy, recargaLazyJaTentada } from './utils/navegacaoRecarga';
 
 function lazyComRecarregamento<T extends React.ComponentType<object>>(
   chave: string,
   importar: () => Promise<{ default: T }>
 ) {
   return lazy(async (): Promise<{ default: T }> => {
-    const storageKey = `lazy-reload:${chave}`;
     try {
       const modulo = await importar();
-      sessionStorage.removeItem(storageKey);
+      limparRecargaLazy(chave);
       return modulo;
     } catch (erro) {
-      if (sessionStorage.getItem(storageKey) !== '1') {
-        sessionStorage.setItem(storageKey, '1');
+      if (!recargaLazyJaTentada(chave) && prepararRecargaLazy(chave)) {
         window.location.reload();
         return new Promise<{ default: T }>(() => {});
       }
-      sessionStorage.removeItem(storageKey);
+      limparRecargaLazy(chave);
       console.error(`Falha ao carregar módulo ${chave}:`, erro);
       const FallbackModulo = () => (
         <div role="alert" className="rounded-xl border border-amber-200 bg-amber-50 p-5 text-sm text-amber-900">

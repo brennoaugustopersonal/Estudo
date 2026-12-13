@@ -53,6 +53,7 @@ import {
   sanitizarMedalhasImportadas,
   sanitizarListaIdsImportada,
 } from '../utils/urlSecurity';
+import { consumirEstadoNavegacaoRecarregado, registrarEstadoNavegacao } from '../utils/navegacaoRecarga';
 
 export interface SimuladoPreset {
   banca?: string;
@@ -255,9 +256,76 @@ const RECORTES_STORAGE_KEY = 'concursos_recortes_v1';
 
 const AppContext = createContext<AppContextType | undefined>(undefined);
 
+const ABAS_VALIDAS = new Set<AppContextType['abaAtiva']>([
+  'dashboard', 'teoria', 'lei-seca', 'cronograma', 'edital', 'questoes', 'aulas', 'simulado',
+  'revisao', 'bancas', 'inventario', 'discursiva', 'tutor', 'caderno-erros', 'jurisprudencia',
+]);
+
+function objetoRecuperado(valor: unknown): Record<string, unknown> | null {
+  return valor && typeof valor === 'object' && !Array.isArray(valor) ? valor as Record<string, unknown> : null;
+}
+
+function textoOpcional(valor: unknown): string | undefined {
+  return typeof valor === 'string' ? valor : undefined;
+}
+
+function recuperarSimuladoPreset(valor: unknown): SimuladoPreset | null {
+  const bruto = objetoRecuperado(valor);
+  if (!bruto) return null;
+  const preset: SimuladoPreset = {
+    banca: textoOpcional(bruto.banca),
+    provaOrigem: textoOpcional(bruto.provaOrigem),
+    ano: textoOpcional(bruto.ano),
+    tituloCustom: textoOpcional(bruto.tituloCustom),
+    cadernoCompletoId: textoOpcional(bruto.cadernoCompletoId),
+  };
+  if (bruto.formato === 'TODOS' || bruto.formato === 'MULTIPLA_ESCOLHA' || bruto.formato === 'CERTO_ERRADO') preset.formato = bruto.formato;
+  if (typeof bruto.iniciarAutomaticamente === 'boolean') preset.iniciarAutomaticamente = bruto.iniciarAutomaticamente;
+  if (Array.isArray(bruto.questoesCustom)) preset.questoesCustom = bruto.questoesCustom as Questao[];
+  return Object.values(preset).some((v) => v !== undefined) ? preset : null;
+}
+
+function recuperarTeoriaPreset(valor: unknown): TeoriaPreset | null {
+  const bruto = objetoRecuperado(valor);
+  if (!bruto || typeof bruto.moduloId !== 'string') return null;
+  return { moduloId: bruto.moduloId, topicoId: textoOpcional(bruto.topicoId) };
+}
+
+function recuperarQuestoesPreset(valor: unknown): QuestoesPreset | null {
+  const bruto = objetoRecuperado(valor);
+  if (!bruto) return null;
+  const preset: QuestoesPreset = {
+    concursoId: textoOpcional(bruto.concursoId),
+    disciplinaId: textoOpcional(bruto.disciplinaId),
+    questaoId: textoOpcional(bruto.questaoId),
+    busca: textoOpcional(bruto.busca),
+  };
+  return Object.values(preset).some(Boolean) ? preset : null;
+}
+
+function recuperarLeiSecaPreset(valor: unknown): LeiSecaPreset | null {
+  const bruto = objetoRecuperado(valor);
+  if (!bruto) return null;
+  const preset: LeiSecaPreset = {
+    diplomaId: textoOpcional(bruto.diplomaId),
+    busca: textoOpcional(bruto.busca),
+  };
+  return Object.values(preset).some(Boolean) ? preset : null;
+}
+
 export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
-  const [concursoAtivoId, setConcursoAtivoId] = useState<ConcursoId>('pcma-investigador');
-  const [abaAtiva, setAbaAtiva] = useState<AppContextType['abaAtiva']>('dashboard');
+  const estadoNavegacaoRecuperado = useMemo(() => consumirEstadoNavegacaoRecarregado(), []);
+  const concursoInicial = sanitizarConcursoId(estadoNavegacaoRecuperado?.concursoAtivoId) || 'pcma-investigador';
+  const abaInicial = estadoNavegacaoRecuperado?.abaAtiva && ABAS_VALIDAS.has(estadoNavegacaoRecuperado.abaAtiva as AppContextType['abaAtiva'])
+    ? estadoNavegacaoRecuperado.abaAtiva as AppContextType['abaAtiva']
+    : 'dashboard';
+  const simuladoPresetInicial = recuperarSimuladoPreset(estadoNavegacaoRecuperado?.simuladoPreset);
+  const teoriaPresetInicial = recuperarTeoriaPreset(estadoNavegacaoRecuperado?.teoriaPreset);
+  const questoesPresetInicial = recuperarQuestoesPreset(estadoNavegacaoRecuperado?.questoesPreset);
+  const leiSecaPresetInicial = recuperarLeiSecaPreset(estadoNavegacaoRecuperado?.leiSecaPreset);
+  const questaoFocadaInicial = typeof estadoNavegacaoRecuperado?.questaoFocadaId === 'string' ? estadoNavegacaoRecuperado.questaoFocadaId : null;
+  const [concursoAtivoId, setConcursoAtivoId] = useState<ConcursoId>(concursoInicial);
+  const [abaAtiva, setAbaAtiva] = useState<AppContextType['abaAtiva']>(abaInicial);
   const [tentativas, setTentativas] = useState<TentativaRegistro[]>([]);
   const [itensRevisao, setItensRevisao] = useState<ItemRevisaoEspacada[]>([]);
   const [topicosEstudados, setTopicosEstudados] = useState<Record<string, 'LIDO' | 'PRATICADO' | 'REVISADO' | 'DOMINADO'>>({
@@ -282,9 +350,9 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   ]);
   const [notificacaoMedalhaRecente, setNotificacaoMedalhaRecente] = useState<Medalha | null>(null);
   const [metasEstudo, setMetasEstudo] = useState<MetasEstudo>(METAS_PADRAO);
-  const [questaoFocadaId, setQuestaoFocadaId] = useState<string | null>(null);
+  const [questaoFocadaId, setQuestaoFocadaId] = useState<string | null>(questaoFocadaInicial);
   const [questoesRecortadas, setQuestoesRecortadas] = useState<Questao[]>([]);
-  const [simuladoPreset, setSimuladoPreset] = useState<SimuladoPreset | null>(null);
+  const [simuladoPreset, setSimuladoPreset] = useState<SimuladoPreset | null>(simuladoPresetInicial);
 
   // Novos estados de autonomia (Vade Mecum, Discursivas, Cronograma, TAF e Backup)
   const [progressoLeiSeca, setProgressoLeiSeca] = useState<ProgressoLeiSeca>(PROGRESSO_LEI_SECA_PADRAO);
@@ -293,13 +361,25 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   const [estadoTAF, setEstadoTAF] = useState<EstadoTAF>(ESTADO_TAF_PADRAO);
   const [metadadosBackup, setMetadadosBackup] = useState<MetadadosBackup>(METADADOS_BACKUP_PADRAO);
   const [editalVerticalizado, setEditalVerticalizado] = useState<MapaEditalVerticalizado>({});
-  const [teoriaPreset, setTeoriaPreset] = useState<TeoriaPreset | null>(null);
-  const [questoesPreset, setQuestoesPreset] = useState<QuestoesPreset | null>(null);
-  const [leiSecaPreset, setLeiSecaPreset] = useState<LeiSecaPreset | null>(null);
+  const [teoriaPreset, setTeoriaPreset] = useState<TeoriaPreset | null>(teoriaPresetInicial);
+  const [questoesPreset, setQuestoesPreset] = useState<QuestoesPreset | null>(questoesPresetInicial);
+  const [leiSecaPreset, setLeiSecaPreset] = useState<LeiSecaPreset | null>(leiSecaPresetInicial);
   const [questoesBase, setQuestoesBase] = useState<Questao[]>([]);
   const [bancoQuestoesCarregando, setBancoQuestoesCarregando] = useState(true);
   const [erroPersistencia, setErroPersistencia] = useState<string | null>(null);
   const [hidratado, setHidratado] = useState(false);
+
+  useEffect(() => {
+    registrarEstadoNavegacao({
+      abaAtiva,
+      concursoAtivoId,
+      simuladoPreset,
+      teoriaPreset,
+      questoesPreset,
+      leiSecaPreset,
+      questaoFocadaId,
+    });
+  }, [abaAtiva, concursoAtivoId, simuladoPreset, teoriaPreset, questoesPreset, leiSecaPreset, questaoFocadaId]);
 
   useEffect(() => {
     let ativo = true;
