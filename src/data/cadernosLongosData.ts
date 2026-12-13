@@ -85,6 +85,7 @@ import {
   QUESTOES_REAIS_SDSPE_2016_CG_Q1_Q20,
   QUESTOES_REAIS_SDSPE_2016_ESCRIVAO_Q21_Q60,
   QUESTOES_REAIS_SDSPE_2016_DELEGADO_Q81_Q100,
+  QUESTOES_REAIS_PCCE_2025_DELEGADO_Q1_Q20,
   QUESTOES_REAIS_SDSPE_2016_DELEGADO_Q61_Q80,
   QUESTOES_REAIS_SDSPE_2016_DELEGADO_Q41_Q60,
   QUESTOES_REAIS_SDSPE_2016_DELEGADO_Q21_Q40,
@@ -7174,6 +7175,15 @@ const CADERNOS_COMPLETOS_RAW: CadernoCompletoRaw[] = [
     textosBase: [{ id: 'txt-real-sdspe2016-delegado-q81-q100', titulo: 'Questões 81 a 100', referencia: 'Caderno oficial Cebraspe SDS/PE Delegado 2016 — questões 81 a 100', categoria: 'LEGISLACAO_ESPECIAL', paragrafos: ['Questões válidas incluídas: 81 a 100.', 'Nenhuma questão deste bloco foi anulada no gabarito definitivo oficial.', 'Gabarito definitivo oficial Cebraspe verificado nas questões válidas.'] }],
     blocos: [{ id: 'bloco-real-sdspe2016-delegado-q81-q100', nome: 'Questões 81–100 — Tributário, Ambiental e Eleitoral', descricao: 'Crédito tributário, meio ambiente, unidades de conservação, partidos e alistamento eleitoral.', notaMinimaBloco: 8, questoesIds: QUESTOES_REAIS_SDSPE_2016_DELEGADO_Q81_Q100.map((q) => q.id) }],
     questoes: QUESTOES_REAIS_SDSPE_2016_DELEGADO_Q81_Q100.map((q) => ({ ...q, textoBaseId: 'txt-real-sdspe2016-delegado-q81-q100', blocoId: 'bloco-real-sdspe2016-delegado-q81-q100' })),
+  },
+
+  {
+    id: 'caderno-real-pcce2025-delegado-q1-q20', concursoId: 'pmma-soldado', titulo: 'Simulado Real PC/CE Delegado 2025 — q1 a q20',
+    subtitulo: 'Recorte oficial verificado Cebraspe do cargo Delegado: Constitucional, Administrativo e legislação de polícia civil.',
+    banca: 'CEBRASPE / CESPE', anoReferencia: 2025, formato: 'MULTIPLA_ESCOLHA', duracaoMinutos: 51, fatorPenalidade: 0, notaCortePercentual: 50,
+    textosBase: [{ id: 'txt-real-pcce2025-delegado-q1-q20', titulo: 'Questões 1 a 20', referencia: 'Caderno oficial Cebraspe PC/CE Delegado 2025 — questões 1 a 20', categoria: 'LEGISLACAO_ESPECIAL', paragrafos: ['Questões válidas incluídas: 1 a 4, 6 a 10, 12 a 17, 19 e 20.', 'Questões 5, 11 e 18 excluídas por anulação oficial definitiva.', 'Gabarito definitivo oficial Cebraspe verificado nas questões válidas.'] }],
+    blocos: [{ id: 'bloco-real-pcce2025-delegado-q1-q20', nome: 'Questões 1–20 — Constitucional, Administrativo e polícia civil', descricao: 'Constituições Federal/estadual, PAD, improbidade, processo administrativo e Lei Orgânica das Polícias Civis.', notaMinimaBloco: 8, questoesIds: QUESTOES_REAIS_PCCE_2025_DELEGADO_Q1_Q20.map((q) => q.id) }],
+    questoes: QUESTOES_REAIS_PCCE_2025_DELEGADO_Q1_Q20.map((q) => ({ ...q, textoBaseId: 'txt-real-pcce2025-delegado-q1-q20', blocoId: 'bloco-real-pcce2025-delegado-q1-q20' })),
   },
 
 ];
