@@ -97,6 +97,7 @@ import {
   QUESTOES_REAIS_PCSE_2018_DELEGADO_Q111_Q130,
   QUESTOES_REAIS_PCSE_2018_DELEGADO_Q131_Q150,
   QUESTOES_REAIS_PCSE_2018_DELEGADO_CG_Q1_Q14,
+  QUESTOES_REAIS_PCSE_2018_DELEGADO_CG_Q15_Q30,
   QUESTOES_REAIS_SDSPE_2016_DELEGADO_Q61_Q80,
   QUESTOES_REAIS_SDSPE_2016_DELEGADO_Q41_Q60,
   QUESTOES_REAIS_SDSPE_2016_DELEGADO_Q21_Q40,
@@ -7287,6 +7288,14 @@ const CADERNOS_COMPLETOS_RAW: CadernoCompletoRaw[] = [
     textosBase: [{ id: 'txt-real-pcse2018-delegado-cg-q1-q14', titulo: 'Itens 1 a 14', referencia: 'Matriz oficial Cebraspe PC/SE Delegado 2018 — Conhecimentos Gerais, itens 1 a 14', categoria: 'PORTUGUES', paragrafos: ['Itens válidos incluídos: 1 a 14.', 'Os três textos oficiais acompanham os respectivos itens no texto-base.', 'Gabarito definitivo oficial Cebraspe verificado nos itens válidos.'] }],
     blocos: [{ id: 'bloco-real-pcse2018-delegado-cg-q1-q14', nome: 'Itens 1–14 — Língua Portuguesa', descricao: 'Interpretação, coesão, tipologia, pontuação, regência e colocação pronominal.', notaMinimaBloco: 7, questoesIds: QUESTOES_REAIS_PCSE_2018_DELEGADO_CG_Q1_Q14.map((q) => q.id) }],
     questoes: QUESTOES_REAIS_PCSE_2018_DELEGADO_CG_Q1_Q14.map((q) => ({ ...q, textoBaseId: 'txt-real-pcse2018-delegado-cg-q1-q14', blocoId: 'bloco-real-pcse2018-delegado-cg-q1-q14' })),
+  },
+  {
+    id: 'caderno-real-pcse2018-delegado-cg-q15-q30', concursoId: 'pcma-investigador', titulo: 'Simulado Real PC/SE Delegado 2018 — CG q15 a q30',
+    subtitulo: 'Recorte oficial verificado Cebraspe do cargo Delegado Substituto: legislação da carreira e geografia/história de Sergipe.',
+    banca: 'CEBRASPE / CESPE', anoReferencia: 2018, formato: 'CERTO_ERRADO', duracaoMinutos: 32, fatorPenalidade: 1, notaCortePercentual: 50,
+    textosBase: [{ id: 'txt-real-pcse2018-delegado-cg-q15-q30', titulo: 'Itens 15 a 30', referencia: 'Matriz oficial Cebraspe PC/SE Delegado 2018 — Conhecimentos Gerais, itens 15 a 30', categoria: 'PORTUGUES', paragrafos: ['Itens válidos incluídos: 15 a 30.', 'Os itens 15 a 24 são autoportantes; o fragmento de geografia acompanha os itens 25 a 30.', 'Gabarito definitivo oficial Cebraspe verificado nos itens válidos.'] }],
+    blocos: [{ id: 'bloco-real-pcse2018-delegado-cg-q15-q30', nome: 'Itens 15–30 — Legislação e Geografia/História', descricao: 'Regime jurídico da carreira e organização socioespacial sergipana.', notaMinimaBloco: 7, questoesIds: QUESTOES_REAIS_PCSE_2018_DELEGADO_CG_Q15_Q30.map((q) => q.id) }],
+    questoes: QUESTOES_REAIS_PCSE_2018_DELEGADO_CG_Q15_Q30.map((q) => ({ ...q, textoBaseId: 'txt-real-pcse2018-delegado-cg-q15-q30', blocoId: 'bloco-real-pcse2018-delegado-cg-q15-q30' })),
   },
 
 ];
