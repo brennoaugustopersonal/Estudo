@@ -254,6 +254,7 @@ import {
   QUESTOES_REAIS_PCPB_2021_AGENTE_ESP_Q61_Q80_VALIDAS,
   QUESTOES_REAIS_PCPB_2021_ESCRIVAO_CG_VALIDAS,
   QUESTOES_REAIS_PCPB_2021_ESCRIVAO_ESP_Q21_Q40_VALIDAS,
+  QUESTOES_REAIS_PCPB_2021_ESCRIVAO_ESP_Q41_Q60_VALIDAS,
   QUESTOES_REAIS_PMRO_2022_OFICIAL_Q11_Q20,
   QUESTOES_REAIS_SDSPE_2016_DELEGADO_Q61_Q80,
   QUESTOES_REAIS_SDSPE_2016_DELEGADO_Q41_Q60,
@@ -396,7 +397,7 @@ import {
 import { CADERNOS_COMPLETOS_DATA } from '../data/cadernosLongosData';
 
 test('questões reais oficiais possuem procedência, gabarito e comentário por alternativa', () => {
-  assert.equal(QUESTOES_REAIS_OFICIAIS.length, 4182);
+  assert.equal(QUESTOES_REAIS_OFICIAIS.length, 4202);
   assert.ok(QUESTOES_REAIS_OFICIAIS.every((q) => q.tipo === 'REAL'));
   assert.ok(QUESTOES_REAIS_OFICIAIS.every((q) => q.fonteOficialUrl.startsWith('https://')));
   assert.ok(QUESTOES_REAIS_OFICIAIS.every((q) => q.explicacao.length > 40));
@@ -405,7 +406,7 @@ test('questões reais oficiais possuem procedência, gabarito e comentário por 
   assert.ok(QUESTOES_REAIS_OFICIAIS.every((q) => idsBanco.has(q.id)), 'todas as questões reais devem entrar no banco geral');
   assert.equal(
     QUESTOES_DATA.filter((q) => q.tipo === 'REAL').length,
-    4182,
+    4202,
     'somente questões com caderno e gabarito oficial verificados podem permanecer como REAL'
   );
 
@@ -1773,3 +1774,6 @@ assert.deepEqual(QUESTOES_REAIS_PCPB_2021_ESCRIVAO_CG_VALIDAS.map((q) => q.gabar
 
 assert.deepEqual(QUESTOES_REAIS_PCPB_2021_ESCRIVAO_ESP_Q21_Q40_VALIDAS.map((q) => q.numeroOriginal), [21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,40]);
 assert.deepEqual(QUESTOES_REAIS_PCPB_2021_ESCRIVAO_ESP_Q21_Q40_VALIDAS.map((q) => q.gabaritoOficial), ['E','A','A','A','B','D','C','E','A','E','B','C','E','C','A','A','C','C','B']);
+
+assert.deepEqual(QUESTOES_REAIS_PCPB_2021_ESCRIVAO_ESP_Q41_Q60_VALIDAS.map((q) => q.numeroOriginal), [41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60]);
+assert.deepEqual(QUESTOES_REAIS_PCPB_2021_ESCRIVAO_ESP_Q41_Q60_VALIDAS.map((q) => q.gabaritoOficial), ['E','B','C','A','B','A','E','E','B','B','D','A','C','A','E','C','A','D','B','E']);

@@ -160,6 +160,7 @@ import {
   QUESTOES_REAIS_PCPB_2021_AGENTE_ESP_Q61_Q80_VALIDAS,
   QUESTOES_REAIS_PCPB_2021_ESCRIVAO_CG_VALIDAS,
   QUESTOES_REAIS_PCPB_2021_ESCRIVAO_ESP_Q21_Q40_VALIDAS,
+  QUESTOES_REAIS_PCPB_2021_ESCRIVAO_ESP_Q41_Q60_VALIDAS,
   QUESTOES_REAIS_PMRO_2022_OFICIAL_Q11_Q20,
   QUESTOES_REAIS_SDSPE_2016_DELEGADO_Q61_Q80,
   QUESTOES_REAIS_SDSPE_2016_DELEGADO_Q41_Q60,
@@ -7814,6 +7815,14 @@ const CADERNOS_COMPLETOS_RAW: CadernoCompletoRaw[] = [
     textosBase: [{ id: 'txt-real-pcpb2021-escrivao-esp-21-40', titulo: 'Conhecimentos Específicos q21–40', referencia: 'Caderno oficial Cebraspe PC/PB 2021 — Escrivão de Polícia', categoria: 'LEGISLACAO_ESPECIAL', paragrafos: ['Questões válidas incluídas: 21 a 38 e 40.', 'Questão 39 excluída por anulação oficial no gabarito definitivo.', 'Gabarito definitivo oficial conferido visualmente no PDF da banca.'] }],
     blocos: [{ id: 'bloco-real-pcpb2021-escrivao-esp-21-40', nome: 'Questões 21–40 — Penal e Processual Penal', descricao: 'Crimes, culpabilidade, inquérito, prova, cadeia de custódia e prisões; q39 anulada oficialmente.', notaMinimaBloco: 9.5, questoesIds: QUESTOES_REAIS_PCPB_2021_ESCRIVAO_ESP_Q21_Q40_VALIDAS.map((q) => q.id) }],
     questoes: QUESTOES_REAIS_PCPB_2021_ESCRIVAO_ESP_Q21_Q40_VALIDAS.map((q) => ({ ...q, textoBaseId: 'txt-real-pcpb2021-escrivao-esp-21-40', blocoId: 'bloco-real-pcpb2021-escrivao-esp-21-40' })),
+  },
+  {
+    id: 'caderno-real-pcpb2021-escrivao-esp-q41-q60-validas', concursoId: 'pcma-investigador', titulo: 'Simulado Real PC/PB Escrivão 2021 — Específicos q41 a q60',
+    subtitulo: 'Recorte oficial verificado Cebraspe de legislação especial penal e informática para Escrivão de Polícia.',
+    banca: 'CEBRASPE / CESPE', anoReferencia: 2021, formato: 'MULTIPLA_ESCOLHA', duracaoMinutos: 40, fatorPenalidade: 0, notaCortePercentual: 50,
+    textosBase: [{ id: 'txt-real-pcpb2021-escrivao-esp-41-60', titulo: 'Conhecimentos Específicos q41–60', referencia: 'Caderno oficial Cebraspe PC/PB 2021 — Escrivão de Polícia', categoria: 'LEGISLACAO_ESPECIAL', paragrafos: ['Todas as questões 41 a 60 são válidas no gabarito definitivo.', 'Q41–52 cobrem legislação penal especial; q53–60 cobrem informática.', 'Gabarito definitivo oficial conferido visualmente no PDF da banca.'] }],
+    blocos: [{ id: 'bloco-real-pcpb2021-escrivao-esp-41-60', nome: 'Questões 41–60 — Legislação especial e informática', descricao: 'Lei de Tortura, interceptações, Maria da Penha, drogas, armas, ECA e fundamentos de informática.', notaMinimaBloco: 10, questoesIds: QUESTOES_REAIS_PCPB_2021_ESCRIVAO_ESP_Q41_Q60_VALIDAS.map((q) => q.id) }],
+    questoes: QUESTOES_REAIS_PCPB_2021_ESCRIVAO_ESP_Q41_Q60_VALIDAS.map((q) => ({ ...q, textoBaseId: 'txt-real-pcpb2021-escrivao-esp-41-60', blocoId: 'bloco-real-pcpb2021-escrivao-esp-41-60' })),
   },
   {
     id: 'caderno-real-pcal2021-agente-q101-q110', concursoId: 'pcma-investigador', titulo: 'Simulado Real PC/AL Agente 2021 — q101 a q110',
