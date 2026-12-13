@@ -83,6 +83,7 @@ import {
   QUESTOES_REAIS_PCPE_2023_DELEGADO_Q21_Q40,
   QUESTOES_REAIS_PCPE_2023_DELEGADO_Q41_Q60,
   QUESTOES_REAIS_SDSPE_2016_CG_Q1_Q20,
+  QUESTOES_REAIS_SDSPE_2016_ESCRIVAO_Q21_Q60,
   QUESTOES_REAIS_SDSPE_2016_AGENTE_Q21_Q60,
   QUESTOES_REAIS_FGV_PCRN_2020_DELEGADO_Q1_Q10,
   QUESTOES_REAIS_FGV_PCRN_2020_DELEGADO_Q11_Q20,
@@ -7112,6 +7113,17 @@ const CADERNOS_COMPLETOS_RAW: CadernoCompletoRaw[] = [
     ],
     blocos: [{ id: 'bloco-real-sdspe2016-agente-q21-q60', nome: 'Questões 21–60 — Direito e legislação policial', descricao: 'Constitucional, Administrativo, Penal, Processual Penal e organizações criminosas.', notaMinimaBloco: 19, questoesIds: QUESTOES_REAIS_SDSPE_2016_AGENTE_Q21_Q60.map((q) => q.id) }],
     questoes: QUESTOES_REAIS_SDSPE_2016_AGENTE_Q21_Q60.map((q) => ({ ...q, textoBaseId: q.numeroOriginal === 45 || q.numeroOriginal === 46 ? 'txt-real-sdspe2016-agente-ce1a04aaa' : 'txt-real-sdspe2016-agente-q21-q60', blocoId: 'bloco-real-sdspe2016-agente-q21-q60' })),
+  },
+
+  {
+    id: 'caderno-real-sdspe2016-escrivao-q21-q60', concursoId: 'pmma-soldado', titulo: 'Simulado Real SDS/PE Escrivão 2016 — Específicos q21 a q60',
+    subtitulo: 'Recorte oficial verificado Cebraspe do cargo Escrivão de Polícia: Constitucional, Administrativo, Penal, Processual Penal e legislação especial.',
+    banca: 'CEBRASPE / CESPE', anoReferencia: 2016, formato: 'MULTIPLA_ESCOLHA', duracaoMinutos: 114, fatorPenalidade: 0, notaCortePercentual: 50,
+    textosBase: [
+      { id: 'txt-real-sdspe2016-escrivao-q21-q60', titulo: 'Conhecimentos Específicos — questões 21 a 60', referencia: 'Caderno oficial Cebraspe SDS/PE Escrivão 2016 — questões 21 a 60', categoria: 'LEGISLACAO_ESPECIAL', paragrafos: ['Questões válidas incluídas: 21 a 60.', 'Gabarito definitivo oficial Cebraspe verificado nas questões válidas.'] },
+    ],
+    blocos: [{ id: 'bloco-real-sdspe2016-escrivao-q21-q60', nome: 'Questões 21–60 — Direito e legislação policial', descricao: 'Constitucional, Administrativo, Penal, Processual Penal e organizações criminosas.', notaMinimaBloco: 19, questoesIds: QUESTOES_REAIS_SDSPE_2016_ESCRIVAO_Q21_Q60.map((q) => q.id) }],
+    questoes: QUESTOES_REAIS_SDSPE_2016_ESCRIVAO_Q21_Q60.map((q) => ({ ...q, textoBaseId: 'txt-real-sdspe2016-escrivao-q21-q60', blocoId: 'bloco-real-sdspe2016-escrivao-q21-q60' })),
   },
 
 ];

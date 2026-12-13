@@ -177,6 +177,7 @@ import {
   QUESTOES_REAIS_PCPE_2023_DELEGADO_Q21_Q40,
   QUESTOES_REAIS_PCPE_2023_DELEGADO_Q41_Q60,
   QUESTOES_REAIS_SDSPE_2016_CG_Q1_Q20,
+  QUESTOES_REAIS_SDSPE_2016_ESCRIVAO_Q21_Q60,
   QUESTOES_REAIS_SDSPE_2016_AGENTE_Q21_Q60,
   QUESTOES_REAIS_FGV_PCRN_2020_DELEGADO_Q1_Q10,
   QUESTOES_REAIS_FGV_PCRN_2020_DELEGADO_Q11_Q20,
@@ -314,7 +315,7 @@ import {
 import { CADERNOS_COMPLETOS_DATA } from '../data/cadernosLongosData';
 
 test('questões reais oficiais possuem procedência, gabarito e comentário por alternativa', () => {
-  assert.equal(QUESTOES_REAIS_OFICIAIS.length, 3124);
+  assert.equal(QUESTOES_REAIS_OFICIAIS.length, 3164);
   assert.ok(QUESTOES_REAIS_OFICIAIS.every((q) => q.tipo === 'REAL'));
   assert.ok(QUESTOES_REAIS_OFICIAIS.every((q) => q.fonteOficialUrl.startsWith('https://')));
   assert.ok(QUESTOES_REAIS_OFICIAIS.every((q) => q.explicacao.length > 40));
@@ -323,7 +324,7 @@ test('questões reais oficiais possuem procedência, gabarito e comentário por 
   assert.ok(QUESTOES_REAIS_OFICIAIS.every((q) => idsBanco.has(q.id)), 'todas as questões reais devem entrar no banco geral');
   assert.equal(
     QUESTOES_DATA.filter((q) => q.tipo === 'REAL').length,
-    3124,
+    3164,
     'somente questões com caderno e gabarito oficial verificados podem permanecer como REAL'
   );
 
@@ -1468,3 +1469,6 @@ assert.deepEqual(QUESTOES_REAIS_SDSPE_2016_CG_Q1_Q20.map((q) => q.gabaritoOficia
 
 assert.deepEqual(QUESTOES_REAIS_SDSPE_2016_AGENTE_Q21_Q60.map((q) => q.numeroOriginal), [21,22,23,24,25,26,27,28,29,30,31,32,34,35,36,37,38,39,40,41,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60]);
 assert.deepEqual(QUESTOES_REAIS_SDSPE_2016_AGENTE_Q21_Q60.map((q) => q.gabaritoOficial), ['D','A','A','E','B','D','E','E','D','D','A','B','E','C','A','B','B','E','E','C','C','D','E','B','E','D','E','A','E','E','E','D','C','E','D','B','A','B']);
+
+assert.deepEqual(QUESTOES_REAIS_SDSPE_2016_ESCRIVAO_Q21_Q60.map((q) => q.numeroOriginal), [21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60]);
+assert.deepEqual(QUESTOES_REAIS_SDSPE_2016_ESCRIVAO_Q21_Q60.map((q) => q.gabaritoOficial), ['B','E','B','B','D','D','A','A','E','A','C','B','A','D','B','A','C','B','E','B','C','E','C','C','D','B','B','D','D','D','A','E','E','B','C','A','C','C','E','C']);
