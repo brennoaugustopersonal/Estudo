@@ -135,6 +135,7 @@ import {
   QUESTOES_REAIS_SDSPE_2016_CIENTIFICA_ESP_Q81_Q90_VALIDAS,
   QUESTOES_REAIS_SDSPE_2016_CIENTIFICA_ESP_Q91_Q100_VALIDAS,
   QUESTOES_REAIS_PMRO_2022_OFICIAL_Q1_Q10,
+  QUESTOES_REAIS_PMRO_2022_OFICIAL_Q11_Q20,
   QUESTOES_REAIS_SDSPE_2016_DELEGADO_Q61_Q80,
   QUESTOES_REAIS_SDSPE_2016_DELEGADO_Q41_Q60,
   QUESTOES_REAIS_SDSPE_2016_DELEGADO_Q21_Q40,
@@ -7576,6 +7577,14 @@ const CADERNOS_COMPLETOS_RAW: CadernoCompletoRaw[] = [
     textosBase: [],
     blocos: [{ id: 'bloco-real-pmro2022-oficial-q1-q10', nome: 'Questões 1–10 — Direito Constitucional', descricao: 'Associações militares, competências, decretos, normas programáticas e organização constitucional.', notaMinimaBloco: 5, questoesIds: QUESTOES_REAIS_PMRO_2022_OFICIAL_Q1_Q10.map((q) => q.id) }],
     questoes: QUESTOES_REAIS_PMRO_2022_OFICIAL_Q1_Q10.map((q) => ({ ...q, blocoId: 'bloco-real-pmro2022-oficial-q1-q10' })),
+  },
+  {
+    id: 'caderno-real-pmro2022-oficial-q11-q20', concursoId: 'pcma-investigador', titulo: 'Simulado Real PM/RO Oficial 2022 — q11 a q20',
+    subtitulo: 'Recorte oficial verificado Cebraspe de Direito Penal.',
+    banca: 'CEBRASPE / CESPE', anoReferencia: 2022, formato: 'MULTIPLA_ESCOLHA', duracaoMinutos: 20, fatorPenalidade: 0, notaCortePercentual: 50,
+    textosBase: [],
+    blocos: [{ id: 'bloco-real-pmro2022-oficial-q11-q20', nome: 'Questões 11–20 — Direito Penal', descricao: 'Legalidade, lei penal no tempo, concurso de pessoas, falsidade, prescrição e crimes funcionais.', notaMinimaBloco: 5, questoesIds: QUESTOES_REAIS_PMRO_2022_OFICIAL_Q11_Q20.map((q) => q.id) }],
+    questoes: QUESTOES_REAIS_PMRO_2022_OFICIAL_Q11_Q20.map((q) => ({ ...q, blocoId: 'bloco-real-pmro2022-oficial-q11-q20' })),
   },
   {
     id: 'caderno-real-pcal2021-agente-q101-q110', concursoId: 'pcma-investigador', titulo: 'Simulado Real PC/AL Agente 2021 — q101 a q110',
