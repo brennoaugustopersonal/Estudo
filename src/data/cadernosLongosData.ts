@@ -172,6 +172,7 @@ import {
   QUESTOES_REAIS_PCRJ_2021_DELEGADO_Q11_Q20_VALIDAS,
   QUESTOES_REAIS_PCRJ_2021_DELEGADO_Q21_Q30_VALIDAS,
   QUESTOES_REAIS_PCRJ_2021_DELEGADO_Q31_Q40_VALIDAS,
+  QUESTOES_REAIS_PCRJ_2021_DELEGADO_Q41_Q50_VALIDAS,
   QUESTOES_REAIS_PMRO_2022_OFICIAL_Q11_Q20,
   QUESTOES_REAIS_SDSPE_2016_DELEGADO_Q61_Q80,
   QUESTOES_REAIS_SDSPE_2016_DELEGADO_Q41_Q60,
@@ -7922,6 +7923,14 @@ const CADERNOS_COMPLETOS_RAW: CadernoCompletoRaw[] = [
     textosBase: [{ id: 'txt-real-pcrj2021-delegado-q31-q40', titulo: 'Questões 31–40 válidas — Processo Penal', referencia: 'Caderno oficial Cebraspe PC/RJ 2021 — Delegado de Polícia', categoria: 'LEGISLACAO_ESPECIAL', paragrafos: ['Recorte com nove questões válidas; a q33 foi anulada oficialmente.', 'Os gabaritos foram conferidos contra o gabarito definitivo oficial.', 'Inclui inquérito, colaboração premiada, busca e apreensão, flagrante e fiança.'] }],
     blocos: [{ id: 'bloco-real-pcrj2021-delegado-q31-q40', nome: 'Questões 31–40 válidas — Processo Penal', descricao: 'Inquérito, investigação defensiva, escritório de advocacia, flagrante e fiança.', notaMinimaBloco: 4.5, questoesIds: QUESTOES_REAIS_PCRJ_2021_DELEGADO_Q31_Q40_VALIDAS.map((q) => q.id) }],
     questoes: QUESTOES_REAIS_PCRJ_2021_DELEGADO_Q31_Q40_VALIDAS.map((q) => ({ ...q, textoBaseId: 'txt-real-pcrj2021-delegado-q31-q40', blocoId: 'bloco-real-pcrj2021-delegado-q31-q40' })),
+  },
+  {
+    id: 'caderno-real-pcrj2021-delegado-q41-q50', concursoId: 'pcma-investigador', titulo: 'Simulado Real PC/RJ Delegado 2021 — questões 41 a 50',
+    subtitulo: 'Recorte oficial verificado Cebraspe de Direito Administrativo; q50 anulada oficialmente.',
+    banca: 'CEBRASPE / CESPE', anoReferencia: 2021, formato: 'MULTIPLA_ESCOLHA', duracaoMinutos: 18, fatorPenalidade: 0, notaCortePercentual: 50,
+    textosBase: [{ id: 'txt-real-pcrj2021-delegado-q41-q50', titulo: 'Questões 41–50 válidas — Direito Administrativo', referencia: 'Caderno oficial Cebraspe PC/RJ 2021 — Delegado de Polícia', categoria: 'LEGISLACAO_ESPECIAL', paragrafos: ['Recorte com nove questões válidas; a q50 foi anulada oficialmente.', 'Os gabaritos foram conferidos contra o gabarito definitivo oficial.', 'Inclui transparência, improbidade, poder de polícia, responsabilidade civil e controle externo.'] }],
+    blocos: [{ id: 'bloco-real-pcrj2021-delegado-q41-q50', nome: 'Questões 41–50 válidas — Administrativo', descricao: 'Transparência, improbidade, disciplina, responsabilidade civil, mandado de segurança e controle.', notaMinimaBloco: 4.5, questoesIds: QUESTOES_REAIS_PCRJ_2021_DELEGADO_Q41_Q50_VALIDAS.map((q) => q.id) }],
+    questoes: QUESTOES_REAIS_PCRJ_2021_DELEGADO_Q41_Q50_VALIDAS.map((q) => ({ ...q, textoBaseId: 'txt-real-pcrj2021-delegado-q41-q50', blocoId: 'bloco-real-pcrj2021-delegado-q41-q50' })),
   },
   {
     id: 'caderno-real-pcal2021-agente-q101-q110', concursoId: 'pcma-investigador', titulo: 'Simulado Real PC/AL Agente 2021 — q101 a q110',
