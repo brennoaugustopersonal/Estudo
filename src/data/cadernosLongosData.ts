@@ -84,6 +84,7 @@ import {
   QUESTOES_REAIS_PCPE_2023_DELEGADO_Q41_Q60,
   QUESTOES_REAIS_SDSPE_2016_CG_Q1_Q20,
   QUESTOES_REAIS_SDSPE_2016_ESCRIVAO_Q21_Q60,
+  QUESTOES_REAIS_SDSPE_2016_DELEGADO_Q1_Q20,
   QUESTOES_REAIS_SDSPE_2016_AGENTE_Q21_Q60,
   QUESTOES_REAIS_FGV_PCRN_2020_DELEGADO_Q1_Q10,
   QUESTOES_REAIS_FGV_PCRN_2020_DELEGADO_Q11_Q20,
@@ -7124,6 +7125,15 @@ const CADERNOS_COMPLETOS_RAW: CadernoCompletoRaw[] = [
     ],
     blocos: [{ id: 'bloco-real-sdspe2016-escrivao-q21-q60', nome: 'Questões 21–60 — Direito e legislação policial', descricao: 'Constitucional, Administrativo, Penal, Processual Penal e organizações criminosas.', notaMinimaBloco: 19, questoesIds: QUESTOES_REAIS_SDSPE_2016_ESCRIVAO_Q21_Q60.map((q) => q.id) }],
     questoes: QUESTOES_REAIS_SDSPE_2016_ESCRIVAO_Q21_Q60.map((q) => ({ ...q, textoBaseId: 'txt-real-sdspe2016-escrivao-q21-q60', blocoId: 'bloco-real-sdspe2016-escrivao-q21-q60' })),
+  },
+
+  {
+    id: 'caderno-real-sdspe2016-delegado-q1-q20', concursoId: 'pmma-soldado', titulo: 'Simulado Real SDS/PE Delegado 2016 — q1 a q20',
+    subtitulo: 'Recorte oficial verificado Cebraspe do cargo Delegado: Medicina Legal, Criminologia, legislação institucional e Penal.',
+    banca: 'CEBRASPE / CESPE', anoReferencia: 2016, formato: 'MULTIPLA_ESCOLHA', duracaoMinutos: 51, fatorPenalidade: 0, notaCortePercentual: 50,
+    textosBase: [{ id: 'txt-real-sdspe2016-delegado-q1-q20', titulo: 'Questões 1 a 20', referencia: 'Caderno oficial Cebraspe SDS/PE Delegado 2016 — questões 1 a 20', categoria: 'LEGISLACAO_ESPECIAL', paragrafos: ['Questões válidas incluídas: 2, 3, 5 a 13 e 15 a 20.', 'Questões 1, 4 e 14 excluídas por anulação oficial definitiva.', 'Gabarito definitivo oficial Cebraspe verificado nas questões válidas.'] }],
+    blocos: [{ id: 'bloco-real-sdspe2016-delegado-q1-q20', nome: 'Questões 1–20 — Medicina Legal, Criminologia e Direito', descricao: 'Perícias, criminologia, legislação institucional e teoria do crime.', notaMinimaBloco: 8, questoesIds: QUESTOES_REAIS_SDSPE_2016_DELEGADO_Q1_Q20.map((q) => q.id) }],
+    questoes: QUESTOES_REAIS_SDSPE_2016_DELEGADO_Q1_Q20.map((q) => ({ ...q, textoBaseId: 'txt-real-sdspe2016-delegado-q1-q20', blocoId: 'bloco-real-sdspe2016-delegado-q1-q20' })),
   },
 
 ];
