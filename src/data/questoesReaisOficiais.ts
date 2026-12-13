@@ -42935,6 +42935,78 @@ export const QUESTOES_REAIS_PMSC_2023_SOLDADO_Q21_Q30: Questao[] = [
   }),
 ];
 
+export const QUESTOES_REAIS_PMSC_2023_SOLDADO_Q31_Q40: Questao[] = [
+  itemPmsc2023Soldado({
+    numero: 31, disciplinaId: 'legislacao-especial', disciplinaNome: 'Legislação Institucional', topicoId: 'pmsc2023-q31', topicoNome: "Subsídio mensal dos militares SC", enunciado: "Com relação ao subsídio mensal dos militares de Santa Catarina disposto na Lei Complementar n.º 614/2013, assinale a opção correta.",
+    alternativas: ["O regime de compensação de horas consiste no registro do quantitativo de horas, excedentes ou insuficientes, em relação ao quantitativo estabelecido para a jornada de trabalho individual do militar estadual.", "O subtenente militar estadual, ao ingressar na inatividade, perceberá proventos correspondentes ao subsídio que possuía enquanto militar da ativa.", "O subsídio dos militares estaduais não exclui o direito à percepção das vantagens pessoais nominalmente identificadas (VPNI), de qualquer origem e natureza.", "A indenização por regime especial de serviço ativo constitui verba de natureza remuneratória e se incorpora ao subsídio, aos proventos e à pensão por morte, não sendo isenta da incidência de contribuição previdenciária.", "A ajuda de custo devida ao militar estadual corresponderá a 75% do respectivo subsídio quando ele não possuir dependentes."], gabarito: 'A', explicacao: "O regime de compensação registra horas excedentes ou insuficientes em relação à jornada individual estabelecida para o militar estadual.",
+    erroComum: 'Confundir regra legal específica ou relação linguística aparente com o sentido exato no texto normativo ou de apoio.',
+    conceito: "Subsídio mensal dos militares SC conforme legislação militar ou análise linguística.", armadilha: 'Alternativas usam sinonímia aproximada, competências próximas ou reformulações gramaticalmente inadequadas.',
+    estrategia: 'Retorne ao texto-base ou ao dispositivo legal e teste a substituição no contexto completo.',
+  }),
+  itemPmsc2023Soldado({
+    numero: 32, disciplinaId: 'legislacao-especial', disciplinaNome: 'Legislação Institucional', topicoId: 'pmsc2023-q32', topicoNome: "Organização básica da PMSC", enunciado: "Em consonância com o Decreto n.º 1.601/2021, que aprova o regulamento da Lei n.º 6.217/1983, acerca da organização básica da PMSC, assinale a opção correta.",
+    alternativas: ["O planejamento, a coordenação e a direção da execução da polícia ostensiva e da preservação da ordem pública constituem uma das competências da PMSC.", "Os pelotões são frações de tropa com dois ou mais grupos de policiais militares e podem ser incorporados, destacados ou independentes.", "Os órgãos de execução são as organizações policiais militares que desenvolvem as atividades finalísticas da PMSC, podendo ser grandes comandos, unidades e subunidades.", "São órgãos de direção setorial da PMSC a Diretoria de Pessoal, a Divisão de Inteligência, a Divisão Operacional e a Diretoria de Apoio Logístico e Finanças.", "Os Comandos Regionais de Polícia Militar (CRPM) são grandes comandos responsáveis pela polícia ostensiva e pela preservação da ordem pública em circunscrições delimitadas às quais são subordinadas duas ou mais subunidades."], gabarito: 'A', explicacao: "Planejar, coordenar e dirigir a execução da polícia ostensiva e da preservação da ordem pública é competência institucional da PMSC.",
+    erroComum: 'Confundir regra legal específica ou relação linguística aparente com o sentido exato no texto normativo ou de apoio.',
+    conceito: "Organização básica da PMSC conforme legislação militar ou análise linguística.", armadilha: 'Alternativas usam sinonímia aproximada, competências próximas ou reformulações gramaticalmente inadequadas.',
+    estrategia: 'Retorne ao texto-base ou ao dispositivo legal e teste a substituição no contexto completo.',
+  }),
+  itemPmsc2023Soldado({
+    numero: 33, disciplinaId: 'portugues', disciplinaNome: 'Língua Portuguesa', topicoId: 'pmsc2023-q33', topicoNome: "Comprovação por exemplos", enunciado: "A afirmação que inicia o texto 1A5-I é confirmada, entre outros fatores, por meio da",
+    alternativas: ["descrição de estudos sobre a aplicabilidade dos algoritmos.", "indicação de que um algoritmo pode ter uma dezena de linhas de programação ou milhões delas.", "informação de dados estatísticos do uso de algoritmos em diversas áreas.", "apresentação de exemplos do uso dos algoritmos em diferentes setores da sociedade.", "definição de que algoritmo é uma sequência de etapas para resolver um problema."], gabarito: 'D', explicacao: "A afirmação inicial é confirmada por exemplos concretos de uso de algoritmos na bolsa, em pesquisas na web e em carros autônomos.",
+    erroComum: 'Confundir regra legal específica ou relação linguística aparente com o sentido exato no texto normativo ou de apoio.',
+    conceito: "Comprovação por exemplos conforme legislação militar ou análise linguística.", armadilha: 'Alternativas usam sinonímia aproximada, competências próximas ou reformulações gramaticalmente inadequadas.',
+    estrategia: 'Retorne ao texto-base ou ao dispositivo legal e teste a substituição no contexto completo.',
+  }),
+  itemPmsc2023Soldado({
+    numero: 34, disciplinaId: 'portugues', disciplinaNome: 'Língua Portuguesa', topicoId: 'pmsc2023-q34', topicoNome: "Substituição vocabular", enunciado: "Nos segmentos “atividades cotidianas prosaicas” e “objetos intangíveis” (primeiro período do segundo parágrafo), os vocábulos “prosaicas” e “intangíveis” poderiam ser respectivamente substituídos, sem prejuízo da coerência das ideias do texto 1A5-I, por",
+    alternativas: ["comuns e incompreensíveis.", "banais e inatacáveis.", "triviais e imprecisos.", "práticas e inalcançáveis.", "vulgares e incontestáveis."], gabarito: 'A', explicacao: "“Prosaicas” aproxima-se de comuns/cotidianas e “intangíveis”, no contexto, de incompreensíveis para a população em geral.",
+    erroComum: 'Confundir regra legal específica ou relação linguística aparente com o sentido exato no texto normativo ou de apoio.',
+    conceito: "Substituição vocabular conforme legislação militar ou análise linguística.", armadilha: 'Alternativas usam sinonímia aproximada, competências próximas ou reformulações gramaticalmente inadequadas.',
+    estrategia: 'Retorne ao texto-base ou ao dispositivo legal e teste a substituição no contexto completo.',
+  }),
+  itemPmsc2023Soldado({
+    numero: 35, disciplinaId: 'portugues', disciplinaNome: 'Língua Portuguesa', topicoId: 'pmsc2023-q35', topicoNome: "Preposições e sentido", enunciado: "No terceiro período do primeiro parágrafo, o termo “ante” poderia ser substituído, sem prejuízo da correção gramatical e do sentido original do texto 1A5-I, por I diante de. II perante. III face à. Assinale a opção correta.",
+    alternativas: ["Apenas o item II está certo.", "Apenas o item III está certo.", "Apenas os itens I e II estão certos.", "Apenas os itens I e III estão certos.", "Todos os itens estão certos."], gabarito: 'C', explicacao: "“Ante” pode ser substituído por “diante de” ou “perante”; a forma “face à” altera a construção e não preserva o uso exigido no período.",
+    erroComum: 'Confundir regra legal específica ou relação linguística aparente com o sentido exato no texto normativo ou de apoio.',
+    conceito: "Preposições e sentido conforme legislação militar ou análise linguística.", armadilha: 'Alternativas usam sinonímia aproximada, competências próximas ou reformulações gramaticalmente inadequadas.',
+    estrategia: 'Retorne ao texto-base ou ao dispositivo legal e teste a substituição no contexto completo.',
+  }),
+  itemPmsc2023Soldado({
+    numero: 36, disciplinaId: 'portugues', disciplinaNome: 'Língua Portuguesa', topicoId: 'pmsc2023-q36', topicoNome: "Oração concessiva", enunciado: "No segundo parágrafo do texto 1A5-I, a oração introduzida pelo vocábulo “Embora” exprime, em relação à oração seguinte, circunstância de",
+    alternativas: ["condição.", "concessão.", "explicação.", "conformidade.", "comparação."], gabarito: 'B', explicacao: "“Embora” introduz oração subordinada adverbial concessiva, apresentando obstáculo que não impede a informação da oração principal.",
+    erroComum: 'Confundir regra legal específica ou relação linguística aparente com o sentido exato no texto normativo ou de apoio.',
+    conceito: "Oração concessiva conforme legislação militar ou análise linguística.", armadilha: 'Alternativas usam sinonímia aproximada, competências próximas ou reformulações gramaticalmente inadequadas.',
+    estrategia: 'Retorne ao texto-base ou ao dispositivo legal e teste a substituição no contexto completo.',
+  }),
+  itemPmsc2023Soldado({
+    numero: 37, disciplinaId: 'portugues', disciplinaNome: 'Língua Portuguesa', topicoId: 'pmsc2023-q37', topicoNome: "Travessão explicativo", enunciado: "Estariam mantidos os sentidos e a correção gramatical do texto1A5-I caso o travessão empregado no primeiro período do segundo parágrafo fosse substituído por",
+    alternativas: ["ponto final, pois as orações que seguem o travessão podem constituir um período isolado.", "pelo vocábulo e, pois o travessão, no contexto em questão, é empregado para separar orações coordenadas aditivas.", "ponto e vírgula, pois o travessão, no contexto em que se insere, separa ideias distintas e orações independentes.", "vírgula, pois o travessão separa uma oração de sentido explicativo.", "dois-pontos, pois o travessão introduz uma enumeração em relação à ideia anterior."], gabarito: 'D', explicacao: "O travessão separa oração de valor explicativo e pode ser substituído por vírgula sem prejuízo dos sentidos e da correção.",
+    erroComum: 'Confundir regra legal específica ou relação linguística aparente com o sentido exato no texto normativo ou de apoio.',
+    conceito: "Travessão explicativo conforme legislação militar ou análise linguística.", armadilha: 'Alternativas usam sinonímia aproximada, competências próximas ou reformulações gramaticalmente inadequadas.',
+    estrategia: 'Retorne ao texto-base ou ao dispositivo legal e teste a substituição no contexto completo.',
+  }),
+  itemPmsc2023Soldado({
+    numero: 38, disciplinaId: 'portugues', disciplinaNome: 'Língua Portuguesa', topicoId: 'pmsc2023-q38', topicoNome: "Locuções conjuntivas consecutivas", enunciado: "Estariam mantidos os sentidos e a correção gramatical do texto 1A5-II caso se substituísse a expressão “de modo que (último período do primeiro parágrafo) por",
+    alternativas: ["de forma à que.", "na medida em que.", "desde que.", "ainda que.", "de sorte que."], gabarito: 'E', explicacao: "“De modo que” e “de sorte que” introduzem consequência e preservam a relação consecutiva do último período do primeiro parágrafo.",
+    erroComum: 'Confundir regra legal específica ou relação linguística aparente com o sentido exato no texto normativo ou de apoio.',
+    conceito: "Locuções conjuntivas consecutivas conforme legislação militar ou análise linguística.", armadilha: 'Alternativas usam sinonímia aproximada, competências próximas ou reformulações gramaticalmente inadequadas.',
+    estrategia: 'Retorne ao texto-base ou ao dispositivo legal e teste a substituição no contexto completo.',
+  }),
+  itemPmsc2023Soldado({
+    numero: 39, disciplinaId: 'portugues', disciplinaNome: 'Língua Portuguesa', topicoId: 'pmsc2023-q39', topicoNome: "Reescrita de frase", enunciado: "Assinale a opção em que a proposta de reescrita do último período do texto1A5-II preserva os seus sentidos e a correção gramatical.",
+    alternativas: ["Isso nos coloca no jogo de criatividade e pensamento crítico.", "Isso nos coloca em situação duvidosa no que se refere à criatividade e ao pensamento crítico.", "Isso nos coloca em dúvida a cerca da criatividade e do pensamento crítico.", "O que nos coloca em perigo no que concerne a criatividade e ao pensamento crítico.", "Fato que nos ameaça no tocante a criatividade e o pensamento crítico."], gabarito: 'B', explicacao: "A expressão “coloca em xeque” significa colocar em situação duvidosa ou sob questionamento quanto à criatividade e ao pensamento crítico.",
+    erroComum: 'Confundir regra legal específica ou relação linguística aparente com o sentido exato no texto normativo ou de apoio.',
+    conceito: "Reescrita de frase conforme legislação militar ou análise linguística.", armadilha: 'Alternativas usam sinonímia aproximada, competências próximas ou reformulações gramaticalmente inadequadas.',
+    estrategia: 'Retorne ao texto-base ou ao dispositivo legal e teste a substituição no contexto completo.',
+  }),
+  itemPmsc2023Soldado({
+    numero: 40, disciplinaId: 'portugues', disciplinaNome: 'Língua Portuguesa', topicoId: 'pmsc2023-q40', topicoNome: "Coesão referencial em ofício", enunciado: "Considerando que coesão e coerência, segundo o Manual de Redação da Presidência da República, são atributos que favorecem a conexão, a ligação e a harmonia entre os elementos de um texto, é correto afirmar que, no texto 1A5-III, a expressão “Essa ação” (segundo parágrafo do texto do documento) é empregada em relação",
+    alternativas: ["ao ofício em si.", "à solicitação de senha.", "ao acesso ao sistema SISREG.", "à humanização dos serviços, ao controle do fluxo e à otimização na utilização dos recursos.", "à implantação da Central de Regulação de Consultas e Exames do Município."], gabarito: 'E', explicacao: "“Essa ação” retoma a implantação da Central de Regulação de Consultas e Exames do Município, não apenas o pedido de senha.",
+    erroComum: 'Confundir regra legal específica ou relação linguística aparente com o sentido exato no texto normativo ou de apoio.',
+    conceito: "Coesão referencial em ofício conforme legislação militar ou análise linguística.", armadilha: 'Alternativas usam sinonímia aproximada, competências próximas ou reformulações gramaticalmente inadequadas.',
+    estrategia: 'Retorne ao texto-base ou ao dispositivo legal e teste a substituição no contexto completo.',
+  }),];
+
 export const QUESTOES_REAIS_OFICIAIS: Questao[] = [
   ...QUESTOES_REAIS_FGV_PCRN_2020_AGENTE_ESCRIVAO_Q1_Q10,
   ...QUESTOES_REAIS_FGV_PCRN_2020_AGENTE_ESCRIVAO_Q11_Q20,
@@ -42949,6 +43021,7 @@ export const QUESTOES_REAIS_OFICIAIS: Questao[] = [
   ...QUESTOES_REAIS_PMSC_2023_SOLDADO_Q1_Q10,
   ...QUESTOES_REAIS_PMSC_2023_SOLDADO_Q11_Q20,
   ...QUESTOES_REAIS_PMSC_2023_SOLDADO_Q21_Q30,
+  ...QUESTOES_REAIS_PMSC_2023_SOLDADO_Q31_Q40,
   ...QUESTOES_REAIS_FGV_PCRJ_2021_PERITO_LEGISTA_Q1_Q10,
   ...QUESTOES_REAIS_FGV_PCRJ_2021_PERITO_LEGISTA_Q11_Q20,
   ...QUESTOES_REAIS_FGV_PCRJ_2021_PERITO_LEGISTA_Q21_Q30,

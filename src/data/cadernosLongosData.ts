@@ -71,6 +71,7 @@ import {
   QUESTOES_REAIS_PMSC_2023_SOLDADO_Q1_Q10,
   QUESTOES_REAIS_PMSC_2023_SOLDADO_Q11_Q20,
   QUESTOES_REAIS_PMSC_2023_SOLDADO_Q21_Q30,
+  QUESTOES_REAIS_PMSC_2023_SOLDADO_Q31_Q40,
   QUESTOES_REAIS_FGV_PCRN_2020_DELEGADO_Q1_Q10,
   QUESTOES_REAIS_FGV_PCRN_2020_DELEGADO_Q11_Q20,
   QUESTOES_REAIS_FGV_PCRN_2020_DELEGADO_Q21_Q30,
@@ -6872,6 +6873,37 @@ const CADERNOS_COMPLETOS_RAW: CadernoCompletoRaw[] = [
     textosBase: [{ id: 'txt-real-pmsc2023-q21-q30', titulo: 'Inquérito e Legislação Institucional — questões 21 a 30', referencia: 'Caderno oficial Cebraspe PMSC Soldado 2023 — questões 21 a 30', categoria: 'LEGISLACAO_ESPECIAL', paragrafos: ['Questões incluídas: 21 a 29.', 'Questão 30 excluída por anulação oficial definitiva.', 'Gabarito definitivo oficial Cebraspe verificado nas questões válidas.'] }],
     blocos: [{ id: 'bloco-real-pmsc2023-q21-q30', nome: 'Questões 21–30 — Processual Penal e Legislação Institucional', descricao: 'Inquérito policial, Estatuto PMSC, Regulamento Disciplinar, Decreto-lei 667/1969, R-200 e promoção de oficiais.', notaMinimaBloco: 4, questoesIds: QUESTOES_REAIS_PMSC_2023_SOLDADO_Q21_Q30.map((q) => q.id) }],
     questoes: QUESTOES_REAIS_PMSC_2023_SOLDADO_Q21_Q30.map((q) => ({ ...q, textoBaseId: 'txt-real-pmsc2023-q21-q30', blocoId: 'bloco-real-pmsc2023-q21-q30' })),
+  },
+
+  {
+    id: 'caderno-real-pmsc2023-soldado-q31-q40', concursoId: 'pmma-soldado', titulo: 'Simulado Real PMSC Soldado 2023 — Legislação e Português q31 a q40',
+    subtitulo: 'Recorte oficial verificado Cebraspe da prova PMSC Soldado 2023: organização da PMSC e análise linguística dos textos 1A5-I a III.',
+    banca: 'CEBRASPE / CESPE', anoReferencia: 2023, formato: 'MULTIPLA_ESCOLHA', duracaoMinutos: 30, fatorPenalidade: 0, notaCortePercentual: 50,
+    textosBase: [
+      {
+        id: 'txt-real-pmsc2023-1a5i',
+        titulo: 'Texto 1A5-I — Os algoritmos estão em toda parte',
+        referencia: 'Texto-base oficial do caderno Cebraspe PMSC Soldado 2023',
+        categoria: 'PORTUGUES',
+        paragrafos: ["Os algoritmos estão em toda parte. Quando a bolsa de valores sobe ou desce, eles geralmente estão envolvidos. Segundo dados divulgados em 2016 pelo Instituto de Pesquisa Econômica Aplicada (IPEA), robôs investidores programados para reagir instantaneamente ante determinadas situações são responsáveis por mais de 40% das decisões de compra e venda no mercado de ações no país — nos Estados Unidos, o percentual chegou a 70%. O sucesso de uma simples pesquisa no Google depende de uma dessas receitas escritas em linguagem de programação computacional, que é capaz de filtrar, em segundos, bilhões de páginas na Web — a importância de uma página, definida por um algoritmo, baseia-se na quantidade e na boa procedência de links que remetem a ela. Na fronteira da pesquisa em engenharia automotiva, conjuntos de algoritmos utilizados por carros autônomos processam informações captadas por câmeras e sensores, tomando instantaneamente as decisões ao volante sem intervenção humana. Embora influenciem até mesmo atividades cotidianas prosaicas, como a procura de atalhos no trânsito com a ajuda de aplicativos de celular, os algoritmos costumam ser vistos como objetos intangíveis pela população em geral — que sente seus efeitos, mas não conhece ou compreende seu formato e modo de ação. Um algoritmo nada mais é do que uma sequência de etapas para resolver um problema ou realizar uma tarefa de forma automática, quer ele tenha apenas uma dezena de linhas de programação ou milhões delas empilhadas em uma espécie de pergaminho virtual. “É o átomo de qualquer processo computacional”, define o cientista da computação Roberto Marcondes Cesar Junior, pesquisador do Instituto de Matemática e Estatística da Universidade de São Paulo (IME-USP). Bruno de Pierro. O mundo mediado por algoritmos. Internet: <revistapesquisa.fapesp.br> (com adaptações)."],
+      },
+      {
+        id: 'txt-real-pmsc2023-1a5ii',
+        titulo: 'Texto 1A5-II — Chatbot e pensamento crítico',
+        referencia: 'Texto-base oficial do caderno Cebraspe PMSC Soldado 2023',
+        categoria: 'PORTUGUES',
+        paragrafos: ["Um chatbot pode ser resumido em sua tradução — “robô de bate-papo”. Porém, atualmente, o ChatGPT, um tipo de chatbot, tem chamado atenção pela sua capacidade de manter a coesão e a coerência: “Ele funciona como um modelo de linguagem e consegue fazer uma redação com conteúdo e produção de sentido, de modo que não se sabe se aquele texto foi produzido por um humano ou por um robô”, explica o professor Rogério de Almeida da Faculdade de Educação da USP. O professor brinca e pergunta para o chatbot como ele vê a principal preocupação dos acadêmicos com o chat. O próprio ChatGPT pontua cinco questões: a primeira seria a existência de um viés, mediado pelos algoritmos, que pode reproduzir preconceitos; a segunda, ética, relacionada a como o chat seria utilizado; a terceira tem relação com a privacidade, já que ele funciona com o uso de diversos dados; a quarta está relacionada a controle, pois ele é imprevisível e é importante prezar pelo bem-estar das pessoas; a quinta, a transparência de como essa ferramenta funciona. Porém, o especialista não segue a linha de raciocínio dessa inteligência artificial: “Eu vou por outro caminho. O que eu acho que ele nos coloca é uma questão muito interessante daquilo que nós consideramos humano. Porque, de certa forma, a inteligência artificial aprende conosco, ela é treinada com os textos que nós produzimos. Isso nos coloca em xeque em relação à criatividade e ao pensamento crítico”. Internet: <jornal.usp.br> (com adaptações)."],
+      },
+      {
+        id: 'txt-real-pmsc2023-1a5iii',
+        titulo: 'Texto 1A5-III — Ofício de solicitação de senha',
+        referencia: 'Texto-base oficial do caderno Cebraspe PMSC Soldado 2023',
+        categoria: 'PORTUGUES',
+        paragrafos: ["OFÍCIO No 000/ano/siglas do setor Cidade-UF, data. Ao Senhor [Nome] Gerente dos Complexos Reguladores Endereço CEP Cidade/UF Assunto: Solicitação de senha. Senhor Gerente, Tenho o prazer de dirigir-me ao Senhor para solicitar senha de acesso ao sistema SISREG, perfil administrador, objetivando a implantação da Central de Regulação de Consultas e Exames do Município. Essa ação visa à humanização dos serviços, ao controle do fluxo e à otimização na utilização dos recursos. Agradecendo a colaboração, renovo protestos de estima, (espaço para assinatura) [NOME DO SIGNATÁRIO] Secretário Municipal de Saúde"],
+      }
+    ],
+    blocos: [{ id: 'bloco-real-pmsc2023-q31-q40', nome: 'Questões 31–40 — Legislação Institucional e Português', descricao: 'Subsídio, organização da PMSC, interpretação, coesão, classes de palavras e reescrita.', notaMinimaBloco: 5, questoesIds: QUESTOES_REAIS_PMSC_2023_SOLDADO_Q31_Q40.map((q) => q.id) }],
+    questoes: QUESTOES_REAIS_PMSC_2023_SOLDADO_Q31_Q40.map((q) => ({ ...q, textoBaseId: q.numeroOriginal >= 33 && q.numeroOriginal <= 37 ? 'txt-real-pmsc2023-1a5i' : q.numeroOriginal >= 38 && q.numeroOriginal <= 39 ? 'txt-real-pmsc2023-1a5ii' : q.numeroOriginal === 40 ? 'txt-real-pmsc2023-1a5iii' : undefined, blocoId: 'bloco-real-pmsc2023-q31-q40' })),
   },
 
 ];
