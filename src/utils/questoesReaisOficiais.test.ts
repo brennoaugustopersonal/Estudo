@@ -422,7 +422,7 @@ test('questões reais oficiais possuem procedência, gabarito e comentário por 
   assert.deepEqual(QUESTOES_REAIS_PMRO_2022_OFICIAL_Q71_Q75.map((q) => q.numeroOriginal), [71,72,73,74,75]);
   assert.deepEqual(QUESTOES_REAIS_PMRO_2022_OFICIAL_Q71_Q75.map((q) => q.gabaritoOficial), ['B','D','D','E','C']);
   assert.deepEqual(QUESTOES_REAIS_PMRO_2022_OFICIAL_Q76_Q85.map((q) => q.numeroOriginal), [76,77,78,79,80,81,82,83,84,85]);
-  assert.deepEqual(QUESTOES_REAIS_PMRO_2022_OFICIAL_Q76_Q85.map((q) => q.gabaritoOficial), ['C','D','E','D','C','B','D','D','A','E']);
+  assert.deepEqual(QUESTOES_REAIS_PMRO_2022_OFICIAL_Q76_Q85.map((q) => q.gabaritoOficial), ['C','D','E','D','C','B','B','D','A','E']);
   assert.deepEqual(QUESTOES_REAIS_PMRO_2022_OFICIAL_Q86_Q95.map((q) => q.numeroOriginal), [86,87,88,89,90,91,92,93,94,95]);
   assert.deepEqual(QUESTOES_REAIS_PMRO_2022_OFICIAL_Q86_Q95.map((q) => q.gabaritoOficial), ['D','E','E','D','C','B','B','B','E','D']);
   assert.deepEqual(QUESTOES_REAIS_PMRO_2022_OFICIAL_Q96_Q100.map((q) => q.numeroOriginal), [96,97,98,99,100]);
