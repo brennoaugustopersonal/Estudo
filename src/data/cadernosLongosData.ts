@@ -81,6 +81,7 @@ import {
   QUESTOES_REAIS_PCPE_2023_AGENTE_Q41_Q60,
   QUESTOES_REAIS_PCPE_2023_DELEGADO_Q1_Q20,
   QUESTOES_REAIS_PCPE_2023_DELEGADO_Q21_Q40,
+  QUESTOES_REAIS_PCPE_2023_DELEGADO_Q41_Q60,
   QUESTOES_REAIS_FGV_PCRN_2020_DELEGADO_Q1_Q10,
   QUESTOES_REAIS_FGV_PCRN_2020_DELEGADO_Q11_Q20,
   QUESTOES_REAIS_FGV_PCRN_2020_DELEGADO_Q21_Q30,
@@ -7072,6 +7073,18 @@ const CADERNOS_COMPLETOS_RAW: CadernoCompletoRaw[] = [
     ],
     blocos: [{ id: 'bloco-real-pcpe2023-del-q21-q40', nome: 'Questões 21–40 — Português, Informática e Raciocínio Lógico', descricao: 'Interpretação, gramática, redação oficial, informática e matemática.', notaMinimaBloco: 9, questoesIds: QUESTOES_REAIS_PCPE_2023_DELEGADO_Q21_Q40.map((q) => q.id) }],
     questoes: QUESTOES_REAIS_PCPE_2023_DELEGADO_Q21_Q40.map((q) => ({ ...q, textoBaseId: q.numeroOriginal >= 21 && q.numeroOriginal <= 27 ? 'txt-real-pcpe2023-del-2a1i' : q.numeroOriginal >= 28 && q.numeroOriginal <= 31 ? 'txt-real-pcpe2023-del-2a1ii' : undefined, blocoId: 'bloco-real-pcpe2023-del-q21-q40' })),
+  },
+
+  {
+    id: 'caderno-real-pcpe2023-delegado-q41-q60', concursoId: 'pmma-soldado', titulo: 'Simulado Real PCPE Delegado 2023 — Específicos q41 a q60',
+    subtitulo: 'Recorte oficial verificado Cebraspe da matriz PCPE Delegado 2023: Raciocínio Lógico, Estatística e Arquivologia.',
+    banca: 'CEBRASPE / CESPE', anoReferencia: 2023, formato: 'MULTIPLA_ESCOLHA', duracaoMinutos: 54, fatorPenalidade: 0, notaCortePercentual: 50,
+    textosBase: [
+      { id: 'txt-real-pcpe2023-del-2a4i', titulo: 'Texto 2A4-I — Caixa de munições', referencia: 'Texto-base oficial da matriz Cebraspe PCPE Delegado 2023', categoria: 'PORTUGUES', paragrafos: ["Em uma caixa de munições de calibre 38, há 5 tipos de cartuchos com comprimentos distintos. Certo policial contabilizou: 14 munições do tipo Super Comp, de comprimento igual a 32,5 mm; 12 munições do tipo S&W, de comprimento igual a 30,5 mm; 8 munições do tipo Revolver Short, de comprimento igual a 27,9 mm; 10 munições do tipo Revolver Long, de comprimento igual a 35,6 mm; e 6 munições do tipo Winchester, de comprimento igual a 40,4 mm."] },
+      { id: 'txt-real-pcpe2023-del-2a4ii', titulo: 'Texto 2A4-II — Homicídios por ano', referencia: 'Texto-base oficial da matriz Cebraspe PCPE Delegado 2023', categoria: 'PORTUGUES', paragrafos: ["Os números de homicídios por 100 mil habitantes, de 2011 a 2021, de determinado país foram: 2011 — 3.471; 2012 — 3.327; 2013 — 3.124; 2014 — 3.358; 2015 — 3.847; 2016 — 4.447; 2017 — 5.419; 2018 — 4.190; 2019 — 3.474; 2020 — 3.786; 2021 — 3.439."] },
+    ],
+    blocos: [{ id: 'bloco-real-pcpe2023-del-q41-q60', nome: 'Questões 41–60 — Raciocínio Lógico, Estatística e Arquivologia', descricao: 'Cálculo, probabilidade, estatística descritiva, gestão documental, protocolo e preservação.', notaMinimaBloco: 9, questoesIds: QUESTOES_REAIS_PCPE_2023_DELEGADO_Q41_Q60.map((q) => q.id) }],
+    questoes: QUESTOES_REAIS_PCPE_2023_DELEGADO_Q41_Q60.map((q) => ({ ...q, textoBaseId: q.numeroOriginal >= 44 && q.numeroOriginal <= 46 ? 'txt-real-pcpe2023-del-2a4i' : q.numeroOriginal === 48 || q.numeroOriginal === 49 ? 'txt-real-pcpe2023-del-2a4ii' : undefined, blocoId: 'bloco-real-pcpe2023-del-q41-q60' })),
   },
 
 ];
