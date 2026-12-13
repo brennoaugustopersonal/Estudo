@@ -250,6 +250,7 @@ import {
   QUESTOES_REAIS_PCSE_2021_ESCRIVAO_Q91_Q100_VALIDAS,
   QUESTOES_REAIS_PCPB_2021_AGENTE_CG_Q1_Q18_VALIDAS,
   QUESTOES_REAIS_PCPB_2021_AGENTE_ESP_Q21_Q40_VALIDAS,
+  QUESTOES_REAIS_PCPB_2021_AGENTE_ESP_Q41_Q60_VALIDAS,
   QUESTOES_REAIS_PMRO_2022_OFICIAL_Q11_Q20,
   QUESTOES_REAIS_SDSPE_2016_DELEGADO_Q61_Q80,
   QUESTOES_REAIS_SDSPE_2016_DELEGADO_Q41_Q60,
@@ -392,7 +393,7 @@ import {
 import { CADERNOS_COMPLETOS_DATA } from '../data/cadernosLongosData';
 
 test('questões reais oficiais possuem procedência, gabarito e comentário por alternativa', () => {
-  assert.equal(QUESTOES_REAIS_OFICIAIS.length, 4111);
+  assert.equal(QUESTOES_REAIS_OFICIAIS.length, 4129);
   assert.ok(QUESTOES_REAIS_OFICIAIS.every((q) => q.tipo === 'REAL'));
   assert.ok(QUESTOES_REAIS_OFICIAIS.every((q) => q.fonteOficialUrl.startsWith('https://')));
   assert.ok(QUESTOES_REAIS_OFICIAIS.every((q) => q.explicacao.length > 40));
@@ -401,7 +402,7 @@ test('questões reais oficiais possuem procedência, gabarito e comentário por 
   assert.ok(QUESTOES_REAIS_OFICIAIS.every((q) => idsBanco.has(q.id)), 'todas as questões reais devem entrar no banco geral');
   assert.equal(
     QUESTOES_DATA.filter((q) => q.tipo === 'REAL').length,
-    4111,
+    4129,
     'somente questões com caderno e gabarito oficial verificados podem permanecer como REAL'
   );
 
@@ -1757,3 +1758,6 @@ assert.deepEqual(QUESTOES_REAIS_PCPB_2021_AGENTE_CG_Q1_Q18_VALIDAS.map((q) => q.
 
 assert.deepEqual(QUESTOES_REAIS_PCPB_2021_AGENTE_ESP_Q21_Q40_VALIDAS.map((q) => q.numeroOriginal), [21,22,23,24,25,26,27,28,30,32,33,34,35,36,38,39,40]);
 assert.deepEqual(QUESTOES_REAIS_PCPB_2021_AGENTE_ESP_Q21_Q40_VALIDAS.map((q) => q.gabaritoOficial), ['C','E','B','A','E','B','B','D','C','D','A','D','E','D','B','C','D']);
+
+assert.deepEqual(QUESTOES_REAIS_PCPB_2021_AGENTE_ESP_Q41_Q60_VALIDAS.map((q) => q.numeroOriginal), [41,42,43,44,46,47,48,49,50,51,52,53,54,56,57,58,59,60]);
+assert.deepEqual(QUESTOES_REAIS_PCPB_2021_AGENTE_ESP_Q41_Q60_VALIDAS.map((q) => q.gabaritoOficial), ['C','A','B','B','D','E','D','B','B','C','E','C','D','A','D','A','E','C']);
