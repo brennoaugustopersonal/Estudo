@@ -143,6 +143,7 @@ import {
   QUESTOES_REAIS_PMRO_2022_OFICIAL_Q71_Q75,
   QUESTOES_REAIS_PMRO_2022_OFICIAL_Q76_Q85,
   QUESTOES_REAIS_PMRO_2022_OFICIAL_Q86_Q95,
+  QUESTOES_REAIS_PMRO_2022_OFICIAL_Q96_Q100,
   QUESTOES_REAIS_PMRO_2022_OFICIAL_Q11_Q20,
   QUESTOES_REAIS_SDSPE_2016_DELEGADO_Q61_Q80,
   QUESTOES_REAIS_SDSPE_2016_DELEGADO_Q41_Q60,
@@ -7657,6 +7658,14 @@ const CADERNOS_COMPLETOS_RAW: CadernoCompletoRaw[] = [
     textosBase: [],
     blocos: [{ id: 'bloco-real-pmro2022-oficial-q86-q95', nome: "Questões 86–95 — História e Geografia de Rondônia", descricao: "Evolução político-administrativa, economia, colonização, rios, Tratado de Petrópolis, ferrovia e hidrelétricas.", notaMinimaBloco: 5, questoesIds: QUESTOES_REAIS_PMRO_2022_OFICIAL_Q86_Q95.map((q) => q.id) }],
     questoes: QUESTOES_REAIS_PMRO_2022_OFICIAL_Q86_Q95.map((q) => ({ ...q, blocoId: 'bloco-real-pmro2022-oficial-q86-q95' })),
+  },
+  {
+    id: 'caderno-real-pmro2022-oficial-q96-q100', concursoId: 'pcma-investigador', titulo: "Simulado Real PM/RO Oficial 2022 — q96 a q100",
+    subtitulo: "Recorte oficial verificado Cebraspe de legislação institucional da PM/RO.",
+    banca: 'CEBRASPE / CESPE', anoReferencia: 2022, formato: 'MULTIPLA_ESCOLHA', duracaoMinutos: 20, fatorPenalidade: 0, notaCortePercentual: 50,
+    textosBase: [],
+    blocos: [{ id: 'bloco-real-pmro2022-oficial-q96-q100', nome: "Questões 96–100 — Legislação institucional", descricao: "Reserva remunerada, precedência, assistência jurídica, organização administrativa e Conselho de Disciplina.", notaMinimaBloco: 5, questoesIds: QUESTOES_REAIS_PMRO_2022_OFICIAL_Q96_Q100.map((q) => q.id) }],
+    questoes: QUESTOES_REAIS_PMRO_2022_OFICIAL_Q96_Q100.map((q) => ({ ...q, blocoId: 'bloco-real-pmro2022-oficial-q96-q100' })),
   },
   {
     id: 'caderno-real-pcal2021-agente-q101-q110', concursoId: 'pcma-investigador', titulo: 'Simulado Real PC/AL Agente 2021 — q101 a q110',
