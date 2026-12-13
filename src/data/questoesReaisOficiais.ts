@@ -109,6 +109,10 @@ const FONTES = {
     url: 'https://cdn.cebraspe.org.br/concursos/PC_SE_21/arquivos/605_PCSE_001_01.PDF',
     nome: 'Caderno oficial Cebraspe — PC/SE 2021, Agente de Polícia Judiciária, Conhecimentos Específicos; gabarito definitivo oficial publicado pela banca',
   },
+  pcse2021EscrivaoEsp: {
+    url: 'https://cdn.cebraspe.org.br/concursos/PC_SE_21/arquivos/605_PCSE_002_01.PDF',
+    nome: 'Caderno oficial Cebraspe — PC/SE 2021, Escrivão de Polícia, Conhecimentos Específicos; gabarito definitivo oficial publicado pela banca',
+  },
   sdspe2016EscrivaoEsp: {
     url: 'https://cdn.cebraspe.org.br/concursos/SDS_PE_16_CIVIL/arquivos/258_SDS_PE_002_01.PDF',
     nome: 'Caderno oficial Cebraspe — SDS/PE 2016, Escrivão de Polícia, Conhecimentos Específicos; gabarito definitivo oficial publicado pela banca',
@@ -46168,6 +46172,191 @@ function itemPcse2018DelegadoCg(args: {
   });
 }
 
+function itemPcse2021EscrivaoEsp(args: {
+  numero: number;
+  disciplinaId: string;
+  disciplinaNome: string;
+  topicoId: string;
+  topicoNome: string;
+  enunciado: string;
+  textoBase?: string;
+  gabarito: 'C' | 'E';
+  explicacao: string;
+  erroComum: string;
+  conceito: string;
+  armadilha: string;
+  estrategia: string;
+}): Questao {
+  return questaoReal({
+    id: `real-pcse2021escrivao-i${args.numero}`,
+    concursoAlvo: ['pcma-investigador'],
+    formato: 'CERTO_ERRADO',
+    banca: 'CEBRASPE / CESPE',
+    concursoOrigem: 'Polícia Civil do Estado de Sergipe (PC/SE)',
+    cargoOrigem: 'Escrivão de Polícia — Conhecimentos Específicos',
+    ano: 2021,
+    numeroOriginal: args.numero,
+    disciplinaId: args.disciplinaId,
+    disciplinaNome: args.disciplinaNome,
+    topicoId: args.topicoId,
+    topicoNome: args.topicoNome,
+    enunciado: args.enunciado,
+    ...(args.textoBase ? { textoBase: args.textoBase } : {}),
+    alternativas: alternativasCE(),
+    gabarito: args.gabarito,
+    explicacao: args.explicacao,
+    justificativaAlternativas: {
+      C: args.gabarito === 'C' ? `CERTO. ${args.explicacao}` : `Incorreta. ${args.explicacao}`,
+      E: args.gabarito === 'E' ? `ERRADO. ${args.explicacao}` : `Incorreta. ${args.explicacao}`,
+    },
+    conceitoChave: args.conceito,
+    padraoCobranca: 'Julgamento Certo/Errado oficial validado contra gabarito definitivo.',
+    padraoErroExplorado: args.erroComum,
+    armadilhaIdentificada: args.armadilha,
+    estrategiaResolucao: args.estrategia,
+    nivelDificuldade: 'Médio',
+    fonte: 'pcse2021EscrivaoEsp',
+  });
+}
+
+export const QUESTOES_REAIS_PCSE_2021_ESCRIVAO_Q31_Q50_VALIDAS: Questao[] = [
+  itemPcse2021EscrivaoEsp({
+    numero: 31, disciplinaId: 'dir-administrativo', disciplinaNome: 'Direito Administrativo', topicoId: 'pcse2021escrivao-i31', topicoNome: "Presunção de legitimidade da nomeação", enunciado: "A nomeação do candidato aprovado em concurso público é um ato administrativo que se presume legítimo, legal e válido, embora tal presunção não seja absoluta.",
+    textoBase: "A respeito de atos públicos e do disposto na Lei Estadual n.º 2.148/1977, julgue os itens a seguir.",
+    gabarito: 'C', explicacao: "O item está CERTO porque a nomeação é ato administrativo revestido de presunção relativa de legitimidade e validade, que pode ser afastada por prova em contrário.",
+    erroComum: 'Tratar uma proposição parcialmente verdadeira como integralmente correta sem conferir prazo, competência ou requisito constitucional exato.',
+    conceito: "Presunção de legitimidade da nomeação cobrado em item Certo/Errado oficial.", armadilha: 'A banca mistura institutos próximos, inverte prazos ou estende indevidamente uma competência.',
+    estrategia: 'Separe cada núcleo da proposição e compare-o com a regra constitucional, administrativa ou processual aplicável.',
+  }),
+  itemPcse2021EscrivaoEsp({
+    numero: 32, disciplinaId: 'dir-administrativo', disciplinaNome: 'Direito Administrativo', topicoId: 'pcse2021escrivao-i32', topicoNome: "Exoneração em estágio probatório", enunciado: "A exoneração durante o estágio probatório, que é de quatro anos, deverá ser confirmada judicialmente.",
+    textoBase: "A respeito de atos públicos e do disposto na Lei Estadual n.º 2.148/1977, julgue os itens a seguir.",
+    gabarito: 'E', explicacao: "O item está ERRADO porque a exoneração no estágio probatório decorre de avaliação administrativa e não depende de confirmação judicial.",
+    erroComum: 'Tratar uma proposição parcialmente verdadeira como integralmente correta sem conferir prazo, competência ou requisito constitucional exato.',
+    conceito: "Exoneração em estágio probatório cobrado em item Certo/Errado oficial.", armadilha: 'A banca mistura institutos próximos, inverte prazos ou estende indevidamente uma competência.',
+    estrategia: 'Separe cada núcleo da proposição e compare-o com a regra constitucional, administrativa ou processual aplicável.',
+  }),
+  itemPcse2021EscrivaoEsp({
+    numero: 34, disciplinaId: 'dir-administrativo', disciplinaNome: 'Direito Administrativo', topicoId: 'pcse2021escrivao-i34', topicoNome: "Ação regressiva do Estado e falta disciplinar", enunciado: "Caso seja condenado por ato cometido por um agente de sua polícia, o estado de Sergipe poderá exercer o direito de regresso contra esse agente em caso de culpa ou dolo, além de proceder à apuração de eventual falta disciplinar.",
+    gabarito: 'C', explicacao: "O item está CERTO porque condenado por dano causado por agente policial, o Estado pode regressar contra o agente em caso de dolo ou culpa e apurar a falta disciplinar.",
+    erroComum: 'Tratar uma proposição parcialmente verdadeira como integralmente correta sem conferir prazo, competência ou requisito constitucional exato.',
+    conceito: "Ação regressiva do Estado e falta disciplinar cobrado em item Certo/Errado oficial.", armadilha: 'A banca mistura institutos próximos, inverte prazos ou estende indevidamente uma competência.',
+    estrategia: 'Separe cada núcleo da proposição e compare-o com a regra constitucional, administrativa ou processual aplicável.',
+  }),
+  itemPcse2021EscrivaoEsp({
+    numero: 35, disciplinaId: 'dir-administrativo', disciplinaNome: 'Direito Administrativo', topicoId: 'pcse2021escrivao-i35', topicoNome: "Fuga de preso e nexo causal", enunciado: "Na hipótese de fuga de um preso recluso em uma penitenciária do estado de Sergipe, o estado responderá objetivamente por crime praticado pelo foragido, ainda que cometido vários meses após a fuga, uma vez que o nexo causal independe do tempo transcorrido.",
+    gabarito: 'E', explicacao: "O item está ERRADO porque o nexo causal não se preserva por tempo indeterminado após a fuga; crime praticado muito depois pode romper a cadeia causal.",
+    erroComum: 'Tratar uma proposição parcialmente verdadeira como integralmente correta sem conferir prazo, competência ou requisito constitucional exato.',
+    conceito: "Fuga de preso e nexo causal cobrado em item Certo/Errado oficial.", armadilha: 'A banca mistura institutos próximos, inverte prazos ou estende indevidamente uma competência.',
+    estrategia: 'Separe cada núcleo da proposição e compare-o com a regra constitucional, administrativa ou processual aplicável.',
+  }),
+  itemPcse2021EscrivaoEsp({
+    numero: 36, disciplinaId: 'dir-administrativo', disciplinaNome: 'Direito Administrativo', topicoId: 'pcse2021escrivao-i36', topicoNome: "Responsabilidade de concessionária de serviço público", enunciado: "Concessionária de serviço público somente pode responder subjetivamente ao dano que causar ao usuário, uma vez que se trata de um serviço não prestado diretamente pelo Estado.",
+    gabarito: 'E', explicacao: "O item está ERRADO porque concessionária de serviço público responde objetivamente por danos causados a usuários, conforme a jurisprudência aplicável.",
+    erroComum: 'Tratar uma proposição parcialmente verdadeira como integralmente correta sem conferir prazo, competência ou requisito constitucional exato.',
+    conceito: "Responsabilidade de concessionária de serviço público cobrado em item Certo/Errado oficial.", armadilha: 'A banca mistura institutos próximos, inverte prazos ou estende indevidamente uma competência.',
+    estrategia: 'Separe cada núcleo da proposição e compare-o com a regra constitucional, administrativa ou processual aplicável.',
+  }),
+  itemPcse2021EscrivaoEsp({
+    numero: 37, disciplinaId: 'dir-administrativo', disciplinaNome: 'Direito Administrativo', topicoId: 'pcse2021escrivao-i37', topicoNome: "Responsabilidade objetiva por disparo de agente estatal", enunciado: "Caso um cidadão do município de Aracaju seja atingido por um disparo de pistola realizado por um agente policial do estado, a responsabilidade do estado de Sergipe será subjetiva, sendo necessário que o cidadão comprove a imperícia do policial para que seja indenizado.",
+    gabarito: 'E', explicacao: "O item está ERRADO porque a responsabilidade do Estado por dano causado por agente no exercício da função é objetiva, não dependendo de comprovação de imperícia.",
+    erroComum: 'Tratar uma proposição parcialmente verdadeira como integralmente correta sem conferir prazo, competência ou requisito constitucional exato.',
+    conceito: "Responsabilidade objetiva por disparo de agente estatal cobrado em item Certo/Errado oficial.", armadilha: 'A banca mistura institutos próximos, inverte prazos ou estende indevidamente uma competência.',
+    estrategia: 'Separe cada núcleo da proposição e compare-o com a regra constitucional, administrativa ou processual aplicável.',
+  }),
+  itemPcse2021EscrivaoEsp({
+    numero: 38, disciplinaId: 'dir-administrativo', disciplinaNome: 'Direito Administrativo', topicoId: 'pcse2021escrivao-i38', topicoNome: "Culpa exclusiva da vítima", enunciado: "Caso um cidadão seja atingido por disparo de arma de fogo realizado por policial civil de Sergipe, o estado poderá isentar-se da responsabilidade caso consiga comprovar culpa exclusiva da vítima.",
+    gabarito: 'C', explicacao: "O item está CERTO porque a culpa exclusiva da vítima rompe o nexo causal e pode isentar o Estado da responsabilidade pelo dano.",
+    erroComum: 'Tratar uma proposição parcialmente verdadeira como integralmente correta sem conferir prazo, competência ou requisito constitucional exato.',
+    conceito: "Culpa exclusiva da vítima cobrado em item Certo/Errado oficial.", armadilha: 'A banca mistura institutos próximos, inverte prazos ou estende indevidamente uma competência.',
+    estrategia: 'Separe cada núcleo da proposição e compare-o com a regra constitucional, administrativa ou processual aplicável.',
+  }),
+  itemPcse2021EscrivaoEsp({
+    numero: 39, disciplinaId: 'constitucional', disciplinaNome: 'Direito Constitucional', topicoId: 'pcse2021escrivao-i39', topicoNome: "Crimes inafiançáveis e imprescritíveis", enunciado: "São inafiançáveis e imprescritíveis os crimes de racismo e terrorismo, bem como a ação de grupos armados contra a ordem constitucional e o Estado democrático.",
+    gabarito: 'E', explicacao: "O item está ERRADO porque a CF não atribui simultaneamente inafiançabilidade e imprescritibilidade a todos os crimes listados; racismo é imprescritível, enquanto terrorismo e grupos armados são inafiançáveis.",
+    erroComum: 'Tratar uma proposição parcialmente verdadeira como integralmente correta sem conferir prazo, competência ou requisito constitucional exato.',
+    conceito: "Crimes inafiançáveis e imprescritíveis cobrado em item Certo/Errado oficial.", armadilha: 'A banca mistura institutos próximos, inverte prazos ou estende indevidamente uma competência.',
+    estrategia: 'Separe cada núcleo da proposição e compare-o com a regra constitucional, administrativa ou processual aplicável.',
+  }),
+  itemPcse2021EscrivaoEsp({
+    numero: 40, disciplinaId: 'constitucional', disciplinaNome: 'Direito Constitucional', topicoId: 'pcse2021escrivao-i40', topicoNome: "Perda e suspensão dos direitos políticos", enunciado: "No tocante às limitações ao exercício da vida política, além de hipóteses de inelegibilidade, nas quais se macula a capacidade eleitoral passiva, o constituinte elencou situações de perda ou suspensão dos direitos políticos, a exemplo da incapacidade civil absoluta, quando se restringem tanto a capacidade eleitoral ativa quanto a passiva.",
+    gabarito: 'C', explicacao: "O item está CERTO porque a incapacidade civil absoluta acarreta suspensão dos direitos políticos, restringindo capacidade eleitoral ativa e passiva enquanto persistir.",
+    erroComum: 'Tratar uma proposição parcialmente verdadeira como integralmente correta sem conferir prazo, competência ou requisito constitucional exato.',
+    conceito: "Perda e suspensão dos direitos políticos cobrado em item Certo/Errado oficial.", armadilha: 'A banca mistura institutos próximos, inverte prazos ou estende indevidamente uma competência.',
+    estrategia: 'Separe cada núcleo da proposição e compare-o com a regra constitucional, administrativa ou processual aplicável.',
+  }),
+  itemPcse2021EscrivaoEsp({
+    numero: 41, disciplinaId: 'constitucional', disciplinaNome: 'Direito Constitucional', topicoId: 'pcse2021escrivao-i41', topicoNome: "Liberdade de expressão e vedação do anonimato", enunciado: "A CF, ao garantir a liberdade de expressão, vedou o anonimato, prestigiando o direito de resposta e eventual pleito judicial por indenização em relação a dano material, moral ou à imagem.",
+    gabarito: 'C', explicacao: "O item está CERTO porque a liberdade de expressão é garantida com vedação ao anonimato, assegurado direito de resposta e indenização por dano material, moral ou à imagem.",
+    erroComum: 'Tratar uma proposição parcialmente verdadeira como integralmente correta sem conferir prazo, competência ou requisito constitucional exato.',
+    conceito: "Liberdade de expressão e vedação do anonimato cobrado em item Certo/Errado oficial.", armadilha: 'A banca mistura institutos próximos, inverte prazos ou estende indevidamente uma competência.',
+    estrategia: 'Separe cada núcleo da proposição e compare-o com a regra constitucional, administrativa ou processual aplicável.',
+  }),
+  itemPcse2021EscrivaoEsp({
+    numero: 42, disciplinaId: 'constitucional', disciplinaNome: 'Direito Constitucional', topicoId: 'pcse2021escrivao-i42', topicoNome: "Recuperação ambiental pelo explorador de recursos minerais", enunciado: "O explorador de recursos minerais está obrigado a recuperar a degradação ocasionada ao meio ambiente, não havendo discricionariedade na adoção da solução técnica a ser implementada, cuja escolha é de responsabilidade do órgão público competente, na forma da lei.",
+    gabarito: 'C', explicacao: "O item está CERTO porque o explorador de recursos minerais deve recuperar o meio ambiente degradado, observando a solução técnica exigida pelo órgão público competente.",
+    erroComum: 'Tratar uma proposição parcialmente verdadeira como integralmente correta sem conferir prazo, competência ou requisito constitucional exato.',
+    conceito: "Recuperação ambiental pelo explorador de recursos minerais cobrado em item Certo/Errado oficial.", armadilha: 'A banca mistura institutos próximos, inverte prazos ou estende indevidamente uma competência.',
+    estrategia: 'Separe cada núcleo da proposição e compare-o com a regra constitucional, administrativa ou processual aplicável.',
+  }),
+  itemPcse2021EscrivaoEsp({
+    numero: 43, disciplinaId: 'constitucional', disciplinaNome: 'Direito Constitucional', topicoId: 'pcse2021escrivao-i43', topicoNome: "Riquezas minerais em terras indígenas", enunciado: "Aos índios é garantido o usufruto exclusivo das riquezas do solo, dos rios e dos lagos nas terras por eles tradicionalmente ocupadas, sendo vedadas a pesquisa e a lavra de minérios por particulares nesses territórios.",
+    gabarito: 'E', explicacao: "O item está ERRADO porque o usufruto indígena não impede categoricamente pesquisa e lavra, que dependem de autorização do Congresso Nacional e audiência das comunidades afetadas.",
+    erroComum: 'Tratar uma proposição parcialmente verdadeira como integralmente correta sem conferir prazo, competência ou requisito constitucional exato.',
+    conceito: "Riquezas minerais em terras indígenas cobrado em item Certo/Errado oficial.", armadilha: 'A banca mistura institutos próximos, inverte prazos ou estende indevidamente uma competência.',
+    estrategia: 'Separe cada núcleo da proposição e compare-o com a regra constitucional, administrativa ou processual aplicável.',
+  }),
+  itemPcse2021EscrivaoEsp({
+    numero: 44, disciplinaId: 'constitucional', disciplinaNome: 'Direito Constitucional', topicoId: 'pcse2021escrivao-i44', topicoNome: "Forma de governo e sistema presidencialista", enunciado: "A CF adota o presidencialismo como forma de governo, cabendo ao presidente da República a chefia de Estado e de governo.",
+    gabarito: 'E', explicacao: "O item está ERRADO porque a CF adota a República como forma de governo e o presidencialismo como sistema de governo; o item confunde os conceitos.",
+    erroComum: 'Tratar uma proposição parcialmente verdadeira como integralmente correta sem conferir prazo, competência ou requisito constitucional exato.',
+    conceito: "Forma de governo e sistema presidencialista cobrado em item Certo/Errado oficial.", armadilha: 'A banca mistura institutos próximos, inverte prazos ou estende indevidamente uma competência.',
+    estrategia: 'Separe cada núcleo da proposição e compare-o com a regra constitucional, administrativa ou processual aplicável.',
+  }),
+  itemPcse2021EscrivaoEsp({
+    numero: 45, disciplinaId: 'constitucional', disciplinaNome: 'Direito Constitucional', topicoId: 'pcse2021escrivao-i45', topicoNome: "Polícia judiciária da União", enunciado: "O exercício das funções de polícia judiciária da União é de competência exclusiva da Polícia Federal.",
+    gabarito: 'C', explicacao: "O item está CERTO porque a Polícia Federal exerce, com exclusividade, as funções de polícia judiciária da União.",
+    erroComum: 'Tratar uma proposição parcialmente verdadeira como integralmente correta sem conferir prazo, competência ou requisito constitucional exato.',
+    conceito: "Polícia judiciária da União cobrado em item Certo/Errado oficial.", armadilha: 'A banca mistura institutos próximos, inverte prazos ou estende indevidamente uma competência.',
+    estrategia: 'Separe cada núcleo da proposição e compare-o com a regra constitucional, administrativa ou processual aplicável.',
+  }),
+  itemPcse2021EscrivaoEsp({
+    numero: 46, disciplinaId: 'constitucional', disciplinaNome: 'Direito Constitucional', topicoId: 'pcse2021escrivao-i46', topicoNome: "Competências constitucionais das polícias civis", enunciado: "As polícias civis são subordinadas aos governadores dos estados-membros, e a elas competem as funções de polícia judiciária, a apuração de infrações penais — à exceção das militares — e a execução das atividades de defesa civil.",
+    gabarito: 'E', explicacao: "O item está ERRADO porque as atividades de defesa civil não são competência constitucional das polícias civis, ainda que estas exerçam polícia judiciária e apurem infrações penais não militares.",
+    erroComum: 'Tratar uma proposição parcialmente verdadeira como integralmente correta sem conferir prazo, competência ou requisito constitucional exato.',
+    conceito: "Competências constitucionais das polícias civis cobrado em item Certo/Errado oficial.", armadilha: 'A banca mistura institutos próximos, inverte prazos ou estende indevidamente uma competência.',
+    estrategia: 'Separe cada núcleo da proposição e compare-o com a regra constitucional, administrativa ou processual aplicável.',
+  }),
+  itemPcse2021EscrivaoEsp({
+    numero: 47, disciplinaId: 'dir-processual-penal', disciplinaNome: 'Direito Processual Penal', topicoId: 'pcse2021escrivao-i47', topicoNome: "Hipóteses de prisão temporária", enunciado: "A prisão temporária poderá ser decretada somente em determinados crimes, não abrangendo toda e qualquer infração penal.",
+    gabarito: 'C', explicacao: "O item está CERTO porque a prisão temporária admite decretação apenas nos crimes taxativamente previstos em lei, não em qualquer infração penal.",
+    erroComum: 'Tratar uma proposição parcialmente verdadeira como integralmente correta sem conferir prazo, competência ou requisito constitucional exato.',
+    conceito: "Hipóteses de prisão temporária cobrado em item Certo/Errado oficial.", armadilha: 'A banca mistura institutos próximos, inverte prazos ou estende indevidamente uma competência.',
+    estrategia: 'Separe cada núcleo da proposição e compare-o com a regra constitucional, administrativa ou processual aplicável.',
+  }),
+  itemPcse2021EscrivaoEsp({
+    numero: 48, disciplinaId: 'dir-processual-penal', disciplinaNome: 'Direito Processual Penal', topicoId: 'pcse2021escrivao-i48', topicoNome: "Finalidade da audiência de custódia", enunciado: "Por ocasião da apresentação do preso, caberá à autoridade judicial formular perguntas relativas ao mérito dos fatos, visando à produção de provas para a ação penal correspondente.",
+    gabarito: 'E', explicacao: "O item está ERRADO porque na audiência de custódia, o juiz verifica legalidade, necessidade e circunstâncias da prisão, não formulando perguntas de mérito para produzir prova da ação penal.",
+    erroComum: 'Tratar uma proposição parcialmente verdadeira como integralmente correta sem conferir prazo, competência ou requisito constitucional exato.',
+    conceito: "Finalidade da audiência de custódia cobrado em item Certo/Errado oficial.", armadilha: 'A banca mistura institutos próximos, inverte prazos ou estende indevidamente uma competência.',
+    estrategia: 'Separe cada núcleo da proposição e compare-o com a regra constitucional, administrativa ou processual aplicável.',
+  }),
+  itemPcse2021EscrivaoEsp({
+    numero: 49, disciplinaId: 'dir-processual-penal', disciplinaNome: 'Direito Processual Penal', topicoId: 'pcse2021escrivao-i49', topicoNome: "Audiência de custódia nas modalidades de prisão", enunciado: "As audiências de custódia devem ser feitas em todas as modalidades de prisão, o que alcança, também, a prisão temporária.",
+    gabarito: 'C', explicacao: "O item está CERTO porque a audiência de custódia deve ocorrer em todas as modalidades de prisão, incluída a prisão temporária.",
+    erroComum: 'Tratar uma proposição parcialmente verdadeira como integralmente correta sem conferir prazo, competência ou requisito constitucional exato.',
+    conceito: "Audiência de custódia nas modalidades de prisão cobrado em item Certo/Errado oficial.", armadilha: 'A banca mistura institutos próximos, inverte prazos ou estende indevidamente uma competência.',
+    estrategia: 'Separe cada núcleo da proposição e compare-o com a regra constitucional, administrativa ou processual aplicável.',
+  }),
+  itemPcse2021EscrivaoEsp({
+    numero: 50, disciplinaId: 'dir-processual-penal', disciplinaNome: 'Direito Processual Penal', topicoId: 'pcse2021escrivao-i50', topicoNome: "Conversão de flagrante em preventiva", enunciado: "Considere que um indiciado preso pelo crime de tráfico de drogas tenha sido apresentado para audiência de custódia, ocasião em que o juiz, de ofício, converteu a prisão em flagrante em prisão preventiva. Nessa situação, dada a gravidade do crime, é legal o procedimento adotado pelo magistrado.",
+    gabarito: 'E', explicacao: "O item está ERRADO porque o juiz não pode converter de ofício a prisão em flagrante em preventiva; a conversão depende de representação da autoridade policial ou requerimento do Ministério Público.",
+    erroComum: 'Tratar uma proposição parcialmente verdadeira como integralmente correta sem conferir prazo, competência ou requisito constitucional exato.',
+    conceito: "Conversão de flagrante em preventiva cobrado em item Certo/Errado oficial.", armadilha: 'A banca mistura institutos próximos, inverte prazos ou estende indevidamente uma competência.',
+    estrategia: 'Separe cada núcleo da proposição e compare-o com a regra constitucional, administrativa ou processual aplicável.',
+  }),
+];
+
 function itemPcse2021AgenteEsp(args: {
   numero: number;
   disciplinaId: string;
@@ -50225,6 +50414,7 @@ export const QUESTOES_REAIS_OFICIAIS: Questao[] = [
   ...QUESTOES_REAIS_PCSE_2021_AGENTE_Q71_Q78_VALIDAS,
   ...QUESTOES_REAIS_PCSE_2021_AGENTE_Q79_Q90_VALIDAS,
   ...QUESTOES_REAIS_PCSE_2021_AGENTE_Q91_Q100_VALIDAS,
+  ...QUESTOES_REAIS_PCSE_2021_ESCRIVAO_Q31_Q50_VALIDAS,
   ...QUESTOES_REAIS_SDSPE_2016_DELEGADO_Q61_Q80,
   ...QUESTOES_REAIS_SDSPE_2016_DELEGADO_Q41_Q60,
   ...QUESTOES_REAIS_SDSPE_2016_DELEGADO_Q21_Q40,
