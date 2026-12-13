@@ -122,6 +122,7 @@ import {
   QUESTOES_REAIS_PCAL_2022_DELEGADO_ESP_Q81_Q90_VALIDOS,
   QUESTOES_REAIS_PCAL_2022_DELEGADO_ESP_Q91_Q100_VALIDOS,
   QUESTOES_REAIS_PCAL_2022_DELEGADO_ESP_Q101_Q110_VALIDOS,
+  QUESTOES_REAIS_PCAL_2022_DELEGADO_ESP_Q111_Q120,
   QUESTOES_REAIS_SDSPE_2016_DELEGADO_Q61_Q80,
   QUESTOES_REAIS_SDSPE_2016_DELEGADO_Q41_Q60,
   QUESTOES_REAIS_SDSPE_2016_DELEGADO_Q21_Q40,
@@ -7459,6 +7460,14 @@ const CADERNOS_COMPLETOS_RAW: CadernoCompletoRaw[] = [
     textosBase: [{ id: 'txt-real-pcal2022-delegado-esp-q101-q110', titulo: 'Itens 101 a 110 válidos', referencia: 'Caderno oficial Cebraspe PC/AL Delegado 2022 — Conhecimentos Específicos, itens 101 a 110', categoria: 'LEGISLACAO_ESPECIAL', paragrafos: ['Itens válidos incluídos: 101, 102, 103, 104, 105, 107, 108, 109 e 110.', 'O item 106 foi oficialmente anulado e excluído.', 'Gabarito definitivo oficial Cebraspe conferido documentalmente.'] }],
     blocos: [{ id: 'bloco-real-pcal2022-delegado-esp-q101-q110', nome: 'Itens 101–110 válidos — Legislação Especial e Medicina Legal', descricao: 'Lei de drogas, organização criminosa, tortura, propriedade intelectual, idoso e perícia.', notaMinimaBloco: 5, questoesIds: QUESTOES_REAIS_PCAL_2022_DELEGADO_ESP_Q101_Q110_VALIDOS.map((q) => q.id) }],
     questoes: QUESTOES_REAIS_PCAL_2022_DELEGADO_ESP_Q101_Q110_VALIDOS.map((q) => ({ ...q, textoBaseId: 'txt-real-pcal2022-delegado-esp-q101-q110', blocoId: 'bloco-real-pcal2022-delegado-esp-q101-q110' })),
+  },
+  {
+    id: 'caderno-real-pcal2022-delegado-esp-q111-q120', concursoId: 'pcma-investigador', titulo: 'Simulado Real PC/AL Delegado 2022 — Específicos q111 a q120',
+    subtitulo: 'Recorte oficial verificado Cebraspe de Medicina Legal do cargo Delegado.',
+    banca: 'CEBRASPE / CESPE', anoReferencia: 2022, formato: 'CERTO_ERRADO', duracaoMinutos: 20, fatorPenalidade: 1, notaCortePercentual: 50,
+    textosBase: [{ id: 'txt-real-pcal2022-delegado-esp-q111-q120', titulo: 'Itens 111 a 120', referencia: 'Caderno oficial Cebraspe PC/AL Delegado 2022 — Conhecimentos Específicos, itens 111 a 120', categoria: 'LEGISLACAO_ESPECIAL', paragrafos: ['Itens incluídos: 111, 112, 113, 114, 115, 116, 117, 118, 119 e 120.', 'Gabarito definitivo oficial Cebraspe conferido documentalmente.'] }],
+    blocos: [{ id: 'bloco-real-pcal2022-delegado-esp-q111-q120', nome: 'Itens 111–120 — Medicina Legal', descricao: 'Documentos médico-legais, datiloscopia, traumatologia forense, tanatologia e queimaduras.', notaMinimaBloco: 5, questoesIds: QUESTOES_REAIS_PCAL_2022_DELEGADO_ESP_Q111_Q120.map((q) => q.id) }],
+    questoes: QUESTOES_REAIS_PCAL_2022_DELEGADO_ESP_Q111_Q120.map((q) => ({ ...q, textoBaseId: 'txt-real-pcal2022-delegado-esp-q111-q120', blocoId: 'bloco-real-pcal2022-delegado-esp-q111-q120' })),
   },
   {
     id: 'caderno-real-pcal2021-agente-q101-q110', concursoId: 'pcma-investigador', titulo: 'Simulado Real PC/AL Agente 2021 — q101 a q110',
