@@ -47443,6 +47443,89 @@ export const QUESTOES_REAIS_PCAL_2021_AGENTE_Q41_Q50_VALIDOS: Questao[] = [
   }),
 ];
 
+export const QUESTOES_REAIS_PCAL_2021_AGENTE_Q51_Q60: Questao[] = [
+  itemPcal2021Agente({
+    numero: 51, disciplinaId: 'dir-administrativo', disciplinaNome: 'Direito Administrativo', topicoId: 'pcal2021agente-i51', topicoNome: "Funções constitucionais das polícias civis", enunciado: "Às polícias civis incumbem, ressalvada a competência da União, as funções de polícia judiciária e a apuração de infrações penais, administrativas e, eventualmente, militares.",
+    textoBase: "",
+    gabarito: 'E', explicacao: "O item está ERRADO porque às polícias civis incumbem polícia judiciária e apuração de infrações penais, exceto as militares, não infrações administrativas em geral.",
+    erroComum: 'Confundir excesso, desvio, autotutela, discricionariedade e regras de licitação.',
+    conceito: "Funções constitucionais das polícias civis cobrado em item Certo/Errado da matriz oficial.", armadilha: 'A banca mistura figuras próximas do direito administrativo para induzir troca de conceitos.',
+    estrategia: 'Classifique primeiro a figura jurídica cobrada e confronte com a hipótese legal específica.',
+  }),
+  itemPcal2021Agente({
+    numero: 52, disciplinaId: 'dir-administrativo', disciplinaNome: 'Direito Administrativo', topicoId: 'pcal2021agente-i52', topicoNome: "Exercício de funções públicas", enunciado: "As funções públicas podem ser exercidas apenas por agentes públicos aprovados em concurso público.",
+    textoBase: "",
+    gabarito: 'E', explicacao: "O item está ERRADO porque funções públicas não são exercidas apenas por concursados; há outras formas de investidura e exercício previstas em lei.",
+    erroComum: 'Confundir excesso, desvio, autotutela, discricionariedade e regras de licitação.',
+    conceito: "Exercício de funções públicas cobrado em item Certo/Errado da matriz oficial.", armadilha: 'A banca mistura figuras próximas do direito administrativo para induzir troca de conceitos.',
+    estrategia: 'Classifique primeiro a figura jurídica cobrada e confronte com a hipótese legal específica.',
+  }),
+  itemPcal2021Agente({
+    numero: 53, disciplinaId: 'dir-administrativo', disciplinaNome: 'Direito Administrativo', topicoId: 'pcal2021agente-i53', topicoNome: "Invalidação de ato com abuso de poder", enunciado: "Ato praticado com abuso de poder somente pode ser invalidado mediante revisão judicial.",
+    textoBase: "Os agentes de polícia do estado de Alagoas, no exercício de sua função, devem comedir a aplicação do uso de força em suas abordagens e ações, buscando agir de maneira adequada, sem extrapolar os limites legais impostos ao exercício do poder que lhes é conferido.",
+    gabarito: 'E', explicacao: "O item está ERRADO porque a administração pode invalidar ato ilegal ou abusivo por autotutela, sem depender exclusivamente de revisão judicial.",
+    erroComum: 'Confundir excesso, desvio, autotutela, discricionariedade e regras de licitação.',
+    conceito: "Invalidação de ato com abuso de poder cobrado em item Certo/Errado da matriz oficial.", armadilha: 'A banca mistura figuras próximas do direito administrativo para induzir troca de conceitos.',
+    estrategia: 'Classifique primeiro a figura jurídica cobrada e confronte com a hipótese legal específica.',
+  }),
+  itemPcal2021Agente({
+    numero: 54, disciplinaId: 'dir-administrativo', disciplinaNome: 'Direito Administrativo', topicoId: 'pcal2021agente-i54', topicoNome: "Excesso de poder e desvio de finalidade", enunciado: "Ato praticado de forma abusiva e com finalidade diversa daquela atribuída pela lei é configurado como excesso de poder.",
+    textoBase: "Os agentes de polícia do estado de Alagoas, no exercício de sua função, devem comedir a aplicação do uso de força em suas abordagens e ações, buscando agir de maneira adequada, sem extrapolar os limites legais impostos ao exercício do poder que lhes é conferido.",
+    gabarito: 'E', explicacao: "O item está ERRADO porque finalidade diversa da legal configura desvio de poder, não excesso de poder.",
+    erroComum: 'Confundir excesso, desvio, autotutela, discricionariedade e regras de licitação.',
+    conceito: "Excesso de poder e desvio de finalidade cobrado em item Certo/Errado da matriz oficial.", armadilha: 'A banca mistura figuras próximas do direito administrativo para induzir troca de conceitos.',
+    estrategia: 'Classifique primeiro a figura jurídica cobrada e confronte com a hipótese legal específica.',
+  }),
+  itemPcal2021Agente({
+    numero: 55, disciplinaId: 'dir-administrativo', disciplinaNome: 'Direito Administrativo', topicoId: 'pcal2021agente-i55', topicoNome: "Autotutela e convalidação", enunciado: "Quando há convalidação da conduta abusiva na esfera administrativa, é exercido o poder de autotutela, em que a própria administração pode reavaliar o mérito do ato administrativo.",
+    textoBase: "Os agentes de polícia do estado de Alagoas, no exercício de sua função, devem comedir a aplicação do uso de força em suas abordagens e ações, buscando agir de maneira adequada, sem extrapolar os limites legais impostos ao exercício do poder que lhes é conferido.",
+    gabarito: 'C', explicacao: "O item está CERTO porque a autotutela permite à própria administração reavaliar o mérito e convalidar conduta quando cabível.",
+    erroComum: 'Confundir excesso, desvio, autotutela, discricionariedade e regras de licitação.',
+    conceito: "Autotutela e convalidação cobrado em item Certo/Errado da matriz oficial.", armadilha: 'A banca mistura figuras próximas do direito administrativo para induzir troca de conceitos.',
+    estrategia: 'Classifique primeiro a figura jurídica cobrada e confronte com a hipótese legal específica.',
+  }),
+  itemPcal2021Agente({
+    numero: 56, disciplinaId: 'dir-administrativo', disciplinaNome: 'Direito Administrativo', topicoId: 'pcal2021agente-i56', topicoNome: "Discricionariedade no poder de polícia", enunciado: "A discricionariedade é um dos atributos do poder de polícia, mas não se faz presente, por exemplo, na concessão de alvarás de construção e de licenças para dirigir veículos.",
+    textoBase: "Os agentes de polícia do estado de Alagoas, no exercício de sua função, devem comedir a aplicação do uso de força em suas abordagens e ações, buscando agir de maneira adequada, sem extrapolar os limites legais impostos ao exercício do poder que lhes é conferido.",
+    gabarito: 'C', explicacao: "O item está CERTO porque a discricionariedade não se faz presente em alvarás e licenças vinculados quando preenchidos os requisitos legais.",
+    erroComum: 'Confundir excesso, desvio, autotutela, discricionariedade e regras de licitação.',
+    conceito: "Discricionariedade no poder de polícia cobrado em item Certo/Errado da matriz oficial.", armadilha: 'A banca mistura figuras próximas do direito administrativo para induzir troca de conceitos.',
+    estrategia: 'Classifique primeiro a figura jurídica cobrada e confronte com a hipótese legal específica.',
+  }),
+  itemPcal2021Agente({
+    numero: 57, disciplinaId: 'dir-administrativo', disciplinaNome: 'Direito Administrativo', topicoId: 'pcal2021agente-i57', topicoNome: "Poder disciplinar e poder de polícia", enunciado: "O poder disciplinar não abrange as sanções impostas a particulares que não estejam sujeitos à disciplina interna da administração; nesse caso, as medidas punitivas encontram fundamento no poder de polícia.",
+    textoBase: "Os agentes de polícia do estado de Alagoas, no exercício de sua função, devem comedir a aplicação do uso de força em suas abordagens e ações, buscando agir de maneira adequada, sem extrapolar os limites legais impostos ao exercício do poder que lhes é conferido.",
+    gabarito: 'C', explicacao: "O item está CERTO porque sanções a particulares sem vínculo disciplinar interno encontram fundamento no poder de polícia.",
+    erroComum: 'Confundir excesso, desvio, autotutela, discricionariedade e regras de licitação.',
+    conceito: "Poder disciplinar e poder de polícia cobrado em item Certo/Errado da matriz oficial.", armadilha: 'A banca mistura figuras próximas do direito administrativo para induzir troca de conceitos.',
+    estrategia: 'Classifique primeiro a figura jurídica cobrada e confronte com a hipótese legal específica.',
+  }),
+  itemPcal2021Agente({
+    numero: 58, disciplinaId: 'dir-administrativo', disciplinaNome: 'Direito Administrativo', topicoId: 'pcal2021agente-i58', topicoNome: "Dispensa de licitação para obra", enunciado: "Nessa situação, a licitação poderá ser dispensada, conforme a lei.",
+    textoBase: "A Polícia Civil do Estado de Alagoas verificou a necessidade de realizar licitação para a execução de obras de renovação em seu edifício sede. Nesse caso, o órgão pretende gastar necessariamente cem mil reais.",
+    gabarito: 'E', explicacao: "O item está ERRADO porque obra de cem mil reais não se enquadra na hipótese de dispensa afirmada para o caso.",
+    erroComum: 'Confundir excesso, desvio, autotutela, discricionariedade e regras de licitação.',
+    conceito: "Dispensa de licitação para obra cobrado em item Certo/Errado da matriz oficial.", armadilha: 'A banca mistura figuras próximas do direito administrativo para induzir troca de conceitos.',
+    estrategia: 'Classifique primeiro a figura jurídica cobrada e confronte com a hipótese legal específica.',
+  }),
+  itemPcal2021Agente({
+    numero: 59, disciplinaId: 'dir-administrativo', disciplinaNome: 'Direito Administrativo', topicoId: 'pcal2021agente-i59', topicoNome: "Divulgação de aviso de contratação", enunciado: "A contratação pretendida deverá ser precedida de divulgação de aviso em sítio eletrônico oficial, com a especificação do objeto pretendido e com a manifestação de interesse da administração em obter possíveis propostas adicionais de eventuais interessados.",
+    textoBase: "A Polícia Civil do Estado de Alagoas verificou a necessidade de realizar licitação para a execução de obras de renovação em seu edifício sede. Nesse caso, o órgão pretende gastar necessariamente cem mil reais.",
+    gabarito: 'E', explicacao: "O item está ERRADO porque a obrigação de divulgação de aviso com essas especificações não se aplica da forma descrita no item.",
+    erroComum: 'Confundir excesso, desvio, autotutela, discricionariedade e regras de licitação.',
+    conceito: "Divulgação de aviso de contratação cobrado em item Certo/Errado da matriz oficial.", armadilha: 'A banca mistura figuras próximas do direito administrativo para induzir troca de conceitos.',
+    estrategia: 'Classifique primeiro a figura jurídica cobrada e confronte com a hipótese legal específica.',
+  }),
+  itemPcal2021Agente({
+    numero: 60, disciplinaId: 'dir-administrativo', disciplinaNome: 'Direito Administrativo', topicoId: 'pcal2021agente-i60', topicoNome: "Publicidade do procedimento licitatório", enunciado: "A licitação não poderá sigilosa, sendo públicos e acessíveis todos os atos de seu procedimento desde o início, inclusive o conteúdo das propostas das empresas licitantes, em respeito ao princípio da publicidade.",
+    textoBase: "A Polícia Civil do Estado de Alagoas verificou a necessidade de realizar licitação para a execução de obras de renovação em seu edifício sede. Nesse caso, o órgão pretende gastar necessariamente cem mil reais.",
+    gabarito: 'C', explicacao: "O item está CERTO porque a licitação é pública e seus atos devem ser acessíveis desde o início, conforme o princípio da publicidade.",
+    erroComum: 'Confundir excesso, desvio, autotutela, discricionariedade e regras de licitação.',
+    conceito: "Publicidade do procedimento licitatório cobrado em item Certo/Errado da matriz oficial.", armadilha: 'A banca mistura figuras próximas do direito administrativo para induzir troca de conceitos.',
+    estrategia: 'Classifique primeiro a figura jurídica cobrada e confronte com a hipótese legal específica.',
+  }),
+];
+
 function itemPcce2025Delegado(args: Omit<ItemMcOficialInput, 'id' | 'concursoAlvo' | 'banca' | 'concursoOrigem' | 'cargoOrigem' | 'ano' | 'fonte'>): Questao {
   return itemMcOficial({
     ...args,
@@ -48140,6 +48223,7 @@ export const QUESTOES_REAIS_OFICIAIS: Questao[] = [
   ...QUESTOES_REAIS_PCAL_2021_AGENTE_Q21_Q30,
   ...QUESTOES_REAIS_PCAL_2021_AGENTE_Q31_Q40_VALIDOS,
   ...QUESTOES_REAIS_PCAL_2021_AGENTE_Q41_Q50_VALIDOS,
+  ...QUESTOES_REAIS_PCAL_2021_AGENTE_Q51_Q60,
   ...QUESTOES_REAIS_SDSPE_2016_DELEGADO_Q61_Q80,
   ...QUESTOES_REAIS_SDSPE_2016_DELEGADO_Q41_Q60,
   ...QUESTOES_REAIS_SDSPE_2016_DELEGADO_Q21_Q40,

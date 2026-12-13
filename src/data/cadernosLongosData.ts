@@ -103,6 +103,7 @@ import {
   QUESTOES_REAIS_PCAL_2021_AGENTE_Q21_Q30,
   QUESTOES_REAIS_PCAL_2021_AGENTE_Q31_Q40_VALIDOS,
   QUESTOES_REAIS_PCAL_2021_AGENTE_Q41_Q50_VALIDOS,
+  QUESTOES_REAIS_PCAL_2021_AGENTE_Q51_Q60,
   QUESTOES_REAIS_SDSPE_2016_DELEGADO_Q61_Q80,
   QUESTOES_REAIS_SDSPE_2016_DELEGADO_Q41_Q60,
   QUESTOES_REAIS_SDSPE_2016_DELEGADO_Q21_Q40,
@@ -7317,6 +7318,14 @@ const CADERNOS_COMPLETOS_RAW: CadernoCompletoRaw[] = [
     textosBase: [{ id: 'txt-real-pcal2021-agente-q11-q20', titulo: 'Itens 11 a 20', referencia: 'Matriz oficial Cebraspe PC/AL Agente 2021 — itens 11 a 20', categoria: 'PORTUGUES', paragrafos: ['Itens válidos incluídos: 11, 13 a 19; excluídos 12 e 20 por anulação oficial.', 'Os textos oficiais de Ronda no Bairro e folclore alagoano acompanham os respectivos itens.', 'Gabarito definitivo oficial Cebraspe verificado nos itens válidos.'] }],
     blocos: [{ id: 'bloco-real-pcal2021-agente-q11-q20', nome: 'Itens 11–20 válidos — Língua Portuguesa', descricao: 'Interpretação, tipologia, pontuação, concordância e coesão.', notaMinimaBloco: 5, questoesIds: QUESTOES_REAIS_PCAL_2021_AGENTE_Q11_Q20_VALIDOS.map((q) => q.id) }],
     questoes: QUESTOES_REAIS_PCAL_2021_AGENTE_Q11_Q20_VALIDOS.map((q) => ({ ...q, textoBaseId: 'txt-real-pcal2021-agente-q11-q20', blocoId: 'bloco-real-pcal2021-agente-q11-q20' })),
+  },
+  {
+    id: 'caderno-real-pcal2021-agente-q51-q60', concursoId: 'pcma-investigador', titulo: 'Simulado Real PC/AL Agente 2021 — q51 a q60',
+    subtitulo: 'Recorte oficial verificado Cebraspe do cargo Agente de Polícia: agentes públicos, uso e abuso de poder, licitação e administração pública.',
+    banca: 'CEBRASPE / CESPE', anoReferencia: 2021, formato: 'CERTO_ERRADO', duracaoMinutos: 25, fatorPenalidade: 1, notaCortePercentual: 50,
+    textosBase: [{ id: 'txt-real-pcal2021-agente-q51-q60', titulo: 'Itens 51 a 60', referencia: 'Matriz oficial Cebraspe PC/AL Agente 2021 — itens 51 a 60', categoria: 'LEGISLACAO_ESPECIAL', paragrafos: ['Itens válidos incluídos: 51 a 60.', 'Os itens 51 e 52 são autoportantes; os cenários oficiais de uso da força e licitação acompanham os blocos correspondentes.', 'Gabarito definitivo oficial Cebraspe verificado nos itens válidos.'] }],
+    blocos: [{ id: 'bloco-real-pcal2021-agente-q51-q60', nome: 'Itens 51–60 — Direito Administrativo', descricao: 'Agentes públicos, poderes administrativos e licitação.', notaMinimaBloco: 5, questoesIds: QUESTOES_REAIS_PCAL_2021_AGENTE_Q51_Q60.map((q) => q.id) }],
+    questoes: QUESTOES_REAIS_PCAL_2021_AGENTE_Q51_Q60.map((q) => ({ ...q, textoBaseId: 'txt-real-pcal2021-agente-q51-q60', blocoId: 'bloco-real-pcal2021-agente-q51-q60' })),
   },
   {
     id: 'caderno-real-pcal2021-agente-q41-q50', concursoId: 'pcma-investigador', titulo: 'Simulado Real PC/AL Agente 2021 — q41 a q50',
