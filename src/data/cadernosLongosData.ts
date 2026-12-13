@@ -140,6 +140,7 @@ import {
   QUESTOES_REAIS_PMRO_2022_OFICIAL_Q41_Q50,
   QUESTOES_REAIS_PMRO_2022_OFICIAL_Q51_Q60,
   QUESTOES_REAIS_PMRO_2022_OFICIAL_Q61_Q70,
+  QUESTOES_REAIS_PMRO_2022_OFICIAL_Q71_Q75,
   QUESTOES_REAIS_PMRO_2022_OFICIAL_Q11_Q20,
   QUESTOES_REAIS_SDSPE_2016_DELEGADO_Q61_Q80,
   QUESTOES_REAIS_SDSPE_2016_DELEGADO_Q41_Q60,
@@ -7630,6 +7631,14 @@ const CADERNOS_COMPLETOS_RAW: CadernoCompletoRaw[] = [
     textosBase: [],
     blocos: [{ id: 'bloco-real-pmro2022-oficial-q61-q70', nome: "Questões 61–70 — Direito Penal Militar", descricao: "Crime militar, obediência, excesso de força, imputabilidade, concurso, tentativa, penas e confisco.", notaMinimaBloco: 5, questoesIds: QUESTOES_REAIS_PMRO_2022_OFICIAL_Q61_Q70.map((q) => q.id) }],
     questoes: QUESTOES_REAIS_PMRO_2022_OFICIAL_Q61_Q70.map((q) => ({ ...q, blocoId: 'bloco-real-pmro2022-oficial-q61-q70' })),
+  },
+  {
+    id: 'caderno-real-pmro2022-oficial-q71-q75', concursoId: 'pcma-investigador', titulo: "Simulado Real PM/RO Oficial 2022 — q71 a q75",
+    subtitulo: "Recorte oficial verificado Cebraspe de Direito Penal Militar.",
+    banca: 'CEBRASPE / CESPE', anoReferencia: 2022, formato: 'MULTIPLA_ESCOLHA', duracaoMinutos: 20, fatorPenalidade: 0, notaCortePercentual: 50,
+    textosBase: [],
+    blocos: [{ id: 'bloco-real-pmro2022-oficial-q71-q75', nome: "Questões 71–75 — Direito Penal Militar", descricao: "Deserção, furto, tráfico no contexto militar, concussão e classificação dos crimes militares.", notaMinimaBloco: 5, questoesIds: QUESTOES_REAIS_PMRO_2022_OFICIAL_Q71_Q75.map((q) => q.id) }],
+    questoes: QUESTOES_REAIS_PMRO_2022_OFICIAL_Q71_Q75.map((q) => ({ ...q, blocoId: 'bloco-real-pmro2022-oficial-q71-q75' })),
   },
   {
     id: 'caderno-real-pcal2021-agente-q101-q110', concursoId: 'pcma-investigador', titulo: 'Simulado Real PC/AL Agente 2021 — q101 a q110',
