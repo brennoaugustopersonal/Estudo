@@ -46653,6 +46653,89 @@ export const QUESTOES_REAIS_PCSE_2021_ESCRIVAO_Q71_Q90_VALIDAS: Questao[] = [
   }),
 ];
 
+export const QUESTOES_REAIS_PCSE_2021_ESCRIVAO_Q91_Q100_VALIDAS: Questao[] = [
+  itemPcse2021EscrivaoEsp({
+    numero: 91, disciplinaId: 'administracao-geral', disciplinaNome: 'Arquivologia', topicoId: 'pcse2021escrivao-i91', topicoNome: "Valor primário e secundário dos documentos de arquivo", enunciado: "Os documentos de arquivo oferecem dois gêneros de valor: primário e secundário. O primário interessa à organização que o acumulou, e o secundário, a outras entidades e ao público em geral.",
+    textoBase: "Acerca de princípios e conceitos de arquivologia e de suas normas, julgue os itens a seguir.",
+    gabarito: 'C', explicacao: "O item está CERTO porque os documentos de arquivo possuem valor primário para a entidade produtora/acumuladora e valor secundário para outras entidades e para o público.",
+    erroComum: 'Confundir conceitos arquivísticos próximos ou aceitar uma analogia tecnológica sem a definição normativa exata.',
+    conceito: "Valor primário e secundário dos documentos de arquivo cobrado em item Certo/Errado oficial.", armadilha: 'A banca troca espécie por tipo, valor por destinação ou tecnologia de preservação por forma de aquisição.',
+    estrategia: 'Compare o termo cobrado com a definição arquivística precisa e identifique se a proposição mistura categorias distintas.',
+  }),
+  itemPcse2021EscrivaoEsp({
+    numero: 92, disciplinaId: 'administracao-geral', disciplinaNome: 'Arquivologia', topicoId: 'pcse2021escrivao-i92', topicoNome: "NOBRADE e área de conteúdo e estrutura", enunciado: "A área de conteúdo e estrutura da Norma Brasileira de Descrição Arquivística registra informação sobre o assunto e a organização da unidade de descrição.",
+    textoBase: "Acerca de princípios e conceitos de arquivologia e de suas normas, julgue os itens a seguir.",
+    gabarito: 'C', explicacao: "O item está CERTO porque a área de conteúdo e estrutura da NOBRADE registra informações sobre o assunto e a organização intelectual da unidade de descrição.",
+    erroComum: 'Confundir conceitos arquivísticos próximos ou aceitar uma analogia tecnológica sem a definição normativa exata.',
+    conceito: "NOBRADE e área de conteúdo e estrutura cobrado em item Certo/Errado oficial.", armadilha: 'A banca troca espécie por tipo, valor por destinação ou tecnologia de preservação por forma de aquisição.',
+    estrategia: 'Compare o termo cobrado com a definição arquivística precisa e identifique se a proposição mistura categorias distintas.',
+  }),
+  itemPcse2021EscrivaoEsp({
+    numero: 93, disciplinaId: 'administracao-geral', disciplinaNome: 'Arquivologia', topicoId: 'pcse2021escrivao-i93', topicoNome: "Recolhimento de documentos de instituições extintas", enunciado: "Os documentos de arquivo de instituições do governo do estado de Sergipe cujas atividades tenham sido extintas deverão ser recolhidos ao Arquivo Nacional.",
+    textoBase: "Acerca de princípios e conceitos de arquivologia e de suas normas, julgue os itens a seguir.",
+    gabarito: 'E', explicacao: "O item está ERRADO porque documentos de instituições estaduais extintas devem ser recolhidos ao arquivo público estadual competente, não ao Arquivo Nacional.",
+    erroComum: 'Confundir conceitos arquivísticos próximos ou aceitar uma analogia tecnológica sem a definição normativa exata.',
+    conceito: "Recolhimento de documentos de instituições extintas cobrado em item Certo/Errado oficial.", armadilha: 'A banca troca espécie por tipo, valor por destinação ou tecnologia de preservação por forma de aquisição.',
+    estrategia: 'Compare o termo cobrado com a definição arquivística precisa e identifique se a proposição mistura categorias distintas.',
+  }),
+  itemPcse2021EscrivaoEsp({
+    numero: 94, disciplinaId: 'administracao-geral', disciplinaNome: 'Arquivologia', topicoId: 'pcse2021escrivao-i94', topicoNome: "Vínculo arquivístico na classificação", enunciado: "Entre os objetivos da classificação de documentos de arquivo inclui-se o vínculo arquivístico.",
+    textoBase: "Acerca de gestão de documentos, protocolo e funções arquivísticas, julgue os próximos itens.",
+    gabarito: 'C', explicacao: "O item está CERTO porque a classificação de documentos de arquivo busca, entre outros objetivos, preservar o vínculo arquivístico e as relações orgânicas dos documentos.",
+    erroComum: 'Confundir conceitos arquivísticos próximos ou aceitar uma analogia tecnológica sem a definição normativa exata.',
+    conceito: "Vínculo arquivístico na classificação cobrado em item Certo/Errado oficial.", armadilha: 'A banca troca espécie por tipo, valor por destinação ou tecnologia de preservação por forma de aquisição.',
+    estrategia: 'Compare o termo cobrado com a definição arquivística precisa e identifique se a proposição mistura categorias distintas.',
+  }),
+  itemPcse2021EscrivaoEsp({
+    numero: 95, disciplinaId: 'administracao-geral', disciplinaNome: 'Arquivologia', topicoId: 'pcse2021escrivao-i95', topicoNome: "Plano de destinação e gestão de documentos", enunciado: "O plano de destinação é o instrumento de avaliação do programa de gestão de documentos a ser aplicado em arquivos correntes.",
+    textoBase: "Acerca de gestão de documentos, protocolo e funções arquivísticas, julgue os próximos itens.",
+    gabarito: 'E', explicacao: "O item está ERRADO porque o plano de destinação disciplina prazos de guarda e destinação, não sendo o instrumento geral de avaliação do programa de gestão documental em arquivos correntes.",
+    erroComum: 'Confundir conceitos arquivísticos próximos ou aceitar uma analogia tecnológica sem a definição normativa exata.',
+    conceito: "Plano de destinação e gestão de documentos cobrado em item Certo/Errado oficial.", armadilha: 'A banca troca espécie por tipo, valor por destinação ou tecnologia de preservação por forma de aquisição.',
+    estrategia: 'Compare o termo cobrado com a definição arquivística precisa e identifique se a proposição mistura categorias distintas.',
+  }),
+  itemPcse2021EscrivaoEsp({
+    numero: 96, disciplinaId: 'administracao-geral', disciplinaNome: 'Arquivologia', topicoId: 'pcse2021escrivao-i96', topicoNome: "Metadados e registro em protocolo", enunciado: "Os metadados do documento de arquivo são os elementos que servem ao registro no protocolo.",
+    textoBase: "Acerca de gestão de documentos, protocolo e funções arquivísticas, julgue os próximos itens.",
+    gabarito: 'C', explicacao: "O item está CERTO porque os metadados são elementos descritivos e de controle que subsidiam o registro e a tramitação documental no protocolo.",
+    erroComum: 'Confundir conceitos arquivísticos próximos ou aceitar uma analogia tecnológica sem a definição normativa exata.',
+    conceito: "Metadados e registro em protocolo cobrado em item Certo/Errado oficial.", armadilha: 'A banca troca espécie por tipo, valor por destinação ou tecnologia de preservação por forma de aquisição.',
+    estrategia: 'Compare o termo cobrado com a definição arquivística precisa e identifique se a proposição mistura categorias distintas.',
+  }),
+  itemPcse2021EscrivaoEsp({
+    numero: 97, disciplinaId: 'administracao-geral', disciplinaNome: 'Arquivologia', topicoId: 'pcse2021escrivao-i97', topicoNome: "Formas de aquisição de documentos", enunciado: "Uma das formas de aquisição é a emulação.",
+    textoBase: "Acerca de gestão de documentos, protocolo e funções arquivísticas, julgue os próximos itens.",
+    gabarito: 'E', explicacao: "O item está ERRADO porque a emulação é estratégia de preservação/acesso digital, não forma de aquisição arquivística, que inclui transferência, doação, permuta ou compra.",
+    erroComum: 'Confundir conceitos arquivísticos próximos ou aceitar uma analogia tecnológica sem a definição normativa exata.',
+    conceito: "Formas de aquisição de documentos cobrado em item Certo/Errado oficial.", armadilha: 'A banca troca espécie por tipo, valor por destinação ou tecnologia de preservação por forma de aquisição.',
+    estrategia: 'Compare o termo cobrado com a definição arquivística precisa e identifique se a proposição mistura categorias distintas.',
+  }),
+  itemPcse2021EscrivaoEsp({
+    numero: 98, disciplinaId: 'administracao-geral', disciplinaNome: 'Arquivologia', topicoId: 'pcse2021escrivao-i98', topicoNome: "Espécie e tipo documental", enunciado: "O documento intitulado relatório é um exemplo de tipo documental.",
+    textoBase: "Acerca de aspectos diversos da arquivologia, julgue os itens a seguir.",
+    gabarito: 'E', explicacao: "O item está ERRADO porque relatório corresponde a espécie documental pela sua forma e finalidade; tipo documental é categoria classificatória distinta.",
+    erroComum: 'Confundir conceitos arquivísticos próximos ou aceitar uma analogia tecnológica sem a definição normativa exata.',
+    conceito: "Espécie e tipo documental cobrado em item Certo/Errado oficial.", armadilha: 'A banca troca espécie por tipo, valor por destinação ou tecnologia de preservação por forma de aquisição.',
+    estrategia: 'Compare o termo cobrado com a definição arquivística precisa e identifique se a proposição mistura categorias distintas.',
+  }),
+  itemPcse2021EscrivaoEsp({
+    numero: 99, disciplinaId: 'administracao-geral', disciplinaNome: 'Arquivologia', topicoId: 'pcse2021escrivao-i99', topicoNome: "Digitalização e microfilmagem", enunciado: "A legalização da digitalização de documentos extinguiu a legislação sobre microfilmagem de documentos.",
+    textoBase: "Acerca de aspectos diversos da arquivologia, julgue os itens a seguir.",
+    gabarito: 'E', explicacao: "O item está ERRADO porque a digitalização não extinguiu a legislação de microfilmagem, que permanece como tecnologia e regime próprio quando aplicável.",
+    erroComum: 'Confundir conceitos arquivísticos próximos ou aceitar uma analogia tecnológica sem a definição normativa exata.',
+    conceito: "Digitalização e microfilmagem cobrado em item Certo/Errado oficial.", armadilha: 'A banca troca espécie por tipo, valor por destinação ou tecnologia de preservação por forma de aquisição.',
+    estrategia: 'Compare o termo cobrado com a definição arquivística precisa e identifique se a proposição mistura categorias distintas.',
+  }),
+  itemPcse2021EscrivaoEsp({
+    numero: 100, disciplinaId: 'administracao-geral', disciplinaNome: 'Arquivologia', topicoId: 'pcse2021escrivao-i100', topicoNome: "Requisitos do SIGAD", enunciado: "O sistema informatizado de gestão arquivística de documentos tem como requisitos obrigatórios incluir o plano de classificação do órgão e ser compatível com ele.",
+    textoBase: "Acerca de aspectos diversos da arquivologia, julgue os itens a seguir.",
+    gabarito: 'C', explicacao: "O item está CERTO porque o SIGAD deve incorporar o plano de classificação da instituição e ser compatível com ele para gerenciar corretamente os documentos.",
+    erroComum: 'Confundir conceitos arquivísticos próximos ou aceitar uma analogia tecnológica sem a definição normativa exata.',
+    conceito: "Requisitos do SIGAD cobrado em item Certo/Errado oficial.", armadilha: 'A banca troca espécie por tipo, valor por destinação ou tecnologia de preservação por forma de aquisição.',
+    estrategia: 'Compare o termo cobrado com a definição arquivística precisa e identifique se a proposição mistura categorias distintas.',
+  }),
+];
+
 function itemPcse2021AgenteEsp(args: {
   numero: number;
   disciplinaId: string;
@@ -50713,6 +50796,7 @@ export const QUESTOES_REAIS_OFICIAIS: Questao[] = [
   ...QUESTOES_REAIS_PCSE_2021_ESCRIVAO_Q31_Q50_VALIDAS,
   ...QUESTOES_REAIS_PCSE_2021_ESCRIVAO_Q51_Q70_VALIDAS,
   ...QUESTOES_REAIS_PCSE_2021_ESCRIVAO_Q71_Q90_VALIDAS,
+  ...QUESTOES_REAIS_PCSE_2021_ESCRIVAO_Q91_Q100_VALIDAS,
   ...QUESTOES_REAIS_SDSPE_2016_DELEGADO_Q61_Q80,
   ...QUESTOES_REAIS_SDSPE_2016_DELEGADO_Q41_Q60,
   ...QUESTOES_REAIS_SDSPE_2016_DELEGADO_Q21_Q40,

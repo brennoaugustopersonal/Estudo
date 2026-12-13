@@ -247,6 +247,7 @@ import {
   QUESTOES_REAIS_PCSE_2021_ESCRIVAO_Q31_Q50_VALIDAS,
   QUESTOES_REAIS_PCSE_2021_ESCRIVAO_Q51_Q70_VALIDAS,
   QUESTOES_REAIS_PCSE_2021_ESCRIVAO_Q71_Q90_VALIDAS,
+  QUESTOES_REAIS_PCSE_2021_ESCRIVAO_Q91_Q100_VALIDAS,
   QUESTOES_REAIS_PMRO_2022_OFICIAL_Q11_Q20,
   QUESTOES_REAIS_SDSPE_2016_DELEGADO_Q61_Q80,
   QUESTOES_REAIS_SDSPE_2016_DELEGADO_Q41_Q60,
@@ -389,7 +390,7 @@ import {
 import { CADERNOS_COMPLETOS_DATA } from '../data/cadernosLongosData';
 
 test('questões reais oficiais possuem procedência, gabarito e comentário por alternativa', () => {
-  assert.equal(QUESTOES_REAIS_OFICIAIS.length, 4066);
+  assert.equal(QUESTOES_REAIS_OFICIAIS.length, 4076);
   assert.ok(QUESTOES_REAIS_OFICIAIS.every((q) => q.tipo === 'REAL'));
   assert.ok(QUESTOES_REAIS_OFICIAIS.every((q) => q.fonteOficialUrl.startsWith('https://')));
   assert.ok(QUESTOES_REAIS_OFICIAIS.every((q) => q.explicacao.length > 40));
@@ -398,7 +399,7 @@ test('questões reais oficiais possuem procedência, gabarito e comentário por 
   assert.ok(QUESTOES_REAIS_OFICIAIS.every((q) => idsBanco.has(q.id)), 'todas as questões reais devem entrar no banco geral');
   assert.equal(
     QUESTOES_DATA.filter((q) => q.tipo === 'REAL').length,
-    4066,
+    4076,
     'somente questões com caderno e gabarito oficial verificados podem permanecer como REAL'
   );
 
@@ -1745,3 +1746,6 @@ assert.deepEqual(QUESTOES_REAIS_PCSE_2021_ESCRIVAO_Q51_Q70_VALIDAS.map((q) => q.
 
 assert.deepEqual(QUESTOES_REAIS_PCSE_2021_ESCRIVAO_Q71_Q90_VALIDAS.map((q) => q.numeroOriginal), [71,72,73,74,75,76,77,78,79,80,81,82,83,85,86,87,89,90]);
 assert.deepEqual(QUESTOES_REAIS_PCSE_2021_ESCRIVAO_Q71_Q90_VALIDAS.map((q) => q.gabaritoOficial), ['C','E','C','E','E','E','C','E','E','E','C','E','E','C','C','E','E','E']);
+
+assert.deepEqual(QUESTOES_REAIS_PCSE_2021_ESCRIVAO_Q91_Q100_VALIDAS.map((q) => q.numeroOriginal), Array.from({ length: 10 }, (_, index) => index + 91));
+assert.deepEqual(QUESTOES_REAIS_PCSE_2021_ESCRIVAO_Q91_Q100_VALIDAS.map((q) => q.gabaritoOficial), ['C','C','E','C','E','C','E','E','E','C']);
