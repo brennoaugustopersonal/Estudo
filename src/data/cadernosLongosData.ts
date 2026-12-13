@@ -90,6 +90,7 @@ import {
   QUESTOES_REAIS_PCCE_2025_DELEGADO_Q41_Q60,
   QUESTOES_REAIS_PCCE_2025_DELEGADO_Q61_Q80,
   QUESTOES_REAIS_PCCE_2025_DELEGADO_Q81_Q100,
+  QUESTOES_REAIS_PCSE_2018_DELEGADO_Q31_Q50,
   QUESTOES_REAIS_SDSPE_2016_DELEGADO_Q61_Q80,
   QUESTOES_REAIS_SDSPE_2016_DELEGADO_Q41_Q60,
   QUESTOES_REAIS_SDSPE_2016_DELEGADO_Q21_Q40,
@@ -7224,6 +7225,14 @@ const CADERNOS_COMPLETOS_RAW: CadernoCompletoRaw[] = [
     textosBase: [{ id: 'txt-real-pcce2025-delegado-q81-q100', titulo: 'Questões 81 a 100', referencia: 'Caderno oficial Cebraspe PC/CE Delegado 2025 — questões 81 a 100', categoria: 'LEGISLACAO_ESPECIAL', paragrafos: ['Questões válidas incluídas: 81, 83 a 95 e 97 a 100.', 'Questões 82 e 96 excluídas por anulação oficial definitiva.', 'Gabarito definitivo oficial Cebraspe verificado nas questões válidas.'] }],
     blocos: [{ id: 'bloco-real-pcce2025-delegado-q81-q100', nome: 'Questões 81–100 — Processual Civil, Tributário e Ambiental', descricao: 'Competência, provas, tutela de urgência, tributos, crédito tributário, crimes e sanções ambientais e unidades de conservação.', notaMinimaBloco: 9, questoesIds: QUESTOES_REAIS_PCCE_2025_DELEGADO_Q81_Q100.map((q) => q.id) }],
     questoes: QUESTOES_REAIS_PCCE_2025_DELEGADO_Q81_Q100.map((q) => ({ ...q, textoBaseId: 'txt-real-pcce2025-delegado-q81-q100', blocoId: 'bloco-real-pcce2025-delegado-q81-q100' })),
+  },
+  {
+    id: 'caderno-real-pcse2018-delegado-q31-q50', concursoId: 'pcma-investigador', titulo: 'Simulado Real PC/SE Delegado 2018 — q31 a q50',
+    subtitulo: 'Recorte oficial verificado Cebraspe do cargo Delegado Substituto: Administrativo, Constitucional e garantias penais.',
+    banca: 'CEBRASPE / CESPE', anoReferencia: 2018, formato: 'CERTO_ERRADO', duracaoMinutos: 40, fatorPenalidade: 1, notaCortePercentual: 50,
+    textosBase: [{ id: 'txt-real-pcse2018-delegado-q31-q50', titulo: 'Itens 31 a 50', referencia: 'Matriz oficial Cebraspe PC/SE Delegado 2018 — itens 31 a 50', categoria: 'LEGISLACAO_ESPECIAL', paragrafos: ['Itens válidos incluídos: 31 a 50.', 'A situação hipotética inicial acompanha os itens 31 a 33 no texto-base das questões.', 'Gabarito definitivo oficial Cebraspe verificado nos itens válidos.'] }],
+    blocos: [{ id: 'bloco-real-pcse2018-delegado-q31-q50', nome: 'Itens 31–50 — Administrativo, Constitucional e garantias penais', descricao: 'Improbidade, organização administrativa, poder de polícia, segurança pública e garantias constitucionais penais.', notaMinimaBloco: 10, questoesIds: QUESTOES_REAIS_PCSE_2018_DELEGADO_Q31_Q50.map((q) => q.id) }],
+    questoes: QUESTOES_REAIS_PCSE_2018_DELEGADO_Q31_Q50.map((q) => ({ ...q, textoBaseId: 'txt-real-pcse2018-delegado-q31-q50', blocoId: 'bloco-real-pcse2018-delegado-q31-q50' })),
   },
 
 ];

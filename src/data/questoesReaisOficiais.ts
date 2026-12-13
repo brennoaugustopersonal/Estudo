@@ -69,6 +69,10 @@ const FONTES = {
     url: 'https://cdn.cebraspe.org.br/concursos/PC_CE_25_DELEGADO/arquivos/084_PC_CE_001_01.pdf',
     nome: 'Caderno oficial Cebraspe — PC/CE 2025, Delegado de Polícia; gabarito definitivo oficial publicado pela banca',
   },
+  pcse2018DelegadoEsp: {
+    url: 'https://cdn.cebraspe.org.br/concursos/PC_SE_18_DELEGADO/arquivos/CONHECIMENTOS_ESPECFICOS_MATRIZ.PDF',
+    nome: 'Matriz de avaliação oficial Cebraspe — PC/SE 2018, Delegado de Polícia Substituto, Conhecimentos Específicos; gabarito definitivo oficial publicado pela banca',
+  },
   sdspe2016EscrivaoEsp: {
     url: 'https://cdn.cebraspe.org.br/concursos/SDS_PE_16_CIVIL/arquivos/258_SDS_PE_002_01.PDF',
     nome: 'Caderno oficial Cebraspe — SDS/PE 2016, Escrivão de Polícia, Conhecimentos Específicos; gabarito definitivo oficial publicado pela banca',
@@ -45785,6 +45789,199 @@ export const QUESTOES_REAIS_SDSPE_2016_DELEGADO_Q81_Q100: Questao[] = [
 ];
 
 
+function itemPcse2018DelegadoCe(args: {
+  numero: number;
+  disciplinaId: string;
+  disciplinaNome: string;
+  topicoId: string;
+  topicoNome: string;
+  enunciado: string;
+  textoBase?: string;
+  gabarito: 'C' | 'E';
+  explicacao: string;
+  erroComum: string;
+  conceito: string;
+  armadilha: string;
+  estrategia: string;
+}): Questao {
+  return questaoReal({
+    id: `real-pcse2018delegado-i${args.numero}`,
+    concursoAlvo: ['pcma-investigador'],
+    formato: 'CERTO_ERRADO',
+    banca: 'CEBRASPE / CESPE',
+    concursoOrigem: 'Polícia Civil do Estado de Sergipe (PC/SE)',
+    cargoOrigem: 'Delegado de Polícia Substituto — Prova Objetiva',
+    ano: 2018,
+    numeroOriginal: args.numero,
+    disciplinaId: args.disciplinaId,
+    disciplinaNome: args.disciplinaNome,
+    topicoId: args.topicoId,
+    topicoNome: args.topicoNome,
+    enunciado: args.enunciado,
+    ...(args.textoBase ? { textoBase: args.textoBase } : {}),
+    alternativas: alternativasCE(),
+    gabarito: args.gabarito,
+    explicacao: args.explicacao,
+    justificativaAlternativas: {
+      C: args.gabarito === 'C' ? `CERTO. ${args.explicacao}` : `Incorreta. ${args.explicacao}`,
+      E: args.gabarito === 'E' ? `ERRADO. ${args.explicacao}` : `Incorreta. ${args.explicacao}`,
+    },
+    conceitoChave: args.conceito,
+    padraoCobranca: 'Julgamento Certo/Errado de proposição jurídica fechada em matriz oficial Cebraspe.',
+    padraoErroExplorado: args.erroComum,
+    armadilhaIdentificada: args.armadilha,
+    estrategiaResolucao: args.estrategia,
+    nivelDificuldade: 'Médio',
+    fonte: 'pcse2018DelegadoEsp',
+  });
+}
+
+export const QUESTOES_REAIS_PCSE_2018_DELEGADO_Q31_Q50: Questao[] = [
+  itemPcse2018DelegadoCe({
+    numero: 31, disciplinaId: 'dir-administrativo', disciplinaNome: 'Direito Administrativo', topicoId: 'pcse2018delegado-i31', topicoNome: "Improbidade administrativa e ato contra particular", enunciado: "A prisão ilegal do suspeito, por caracterizar ato praticado contra particular, não configurou a prática de ato ímprobo, que é aquele praticado em prejuízo da administração pública.",
+    textoBase: "Em fevereiro de 2018, o delegado de polícia de uma cidade determinou a realização de diligências para apurar delito de furto em uma padaria do local. Sem mandado judicial, os agentes de polícia conduziram um suspeito à delegacia. Interrogado pelos próprios agentes, o suspeito negou a autoria do crime e, sem que lhe fosse permitido se comunicar com parentes, foi trancafiado em uma cela da delegacia. A ação dos agentes foi levada ao conhecimento do delegado, que determinou a abertura de processo administrativo disciplinar contra eles para se apurar a suposta ilicitude nos atos praticados.",
+    gabarito: 'E', explicacao: "O item está ERRADO porque a improbidade administrativa não se limita a prejuízo direto da administração pública, podendo envolver lesão a princípios e interesses jurídicos protegidos. A banca cobra a delimitação literal do instituto em improbidade administrativa e ato contra particular.",
+    erroComum: 'Aceitar uma proposição próxima do texto legal sem verificar a inversão ou ampliação indevida do instituto.',
+    conceito: "Improbidade administrativa e ato contra particular cobrado em item Certo/Errado da matriz oficial.", armadilha: 'A banca explora inversões conceituais, requisitos omitidos ou prazos constitucionais alterados.',
+    estrategia: 'Identifique o instituto jurídico e compare cada núcleo da proposição com a regra constitucional ou administrativa aplicável.',
+  }),
+  itemPcse2018DelegadoCe({
+    numero: 32, disciplinaId: 'dir-administrativo', disciplinaNome: 'Direito Administrativo', topicoId: 'pcse2018delegado-i32', topicoNome: "Independência das esferas administrativa e judicial", enunciado: "De acordo com o entendimento jurisprudencial do STJ, eventual punição dos agentes de polícia no âmbito administrativo não impedirá a aplicação a eles das penas previstas na Lei de Improbidade Administrativa.",
+    textoBase: "Em fevereiro de 2018, o delegado de polícia de uma cidade determinou a realização de diligências para apurar delito de furto em uma padaria do local. Sem mandado judicial, os agentes de polícia conduziram um suspeito à delegacia. Interrogado pelos próprios agentes, o suspeito negou a autoria do crime e, sem que lhe fosse permitido se comunicar com parentes, foi trancafiado em uma cela da delegacia. A ação dos agentes foi levada ao conhecimento do delegado, que determinou a abertura de processo administrativo disciplinar contra eles para se apurar a suposta ilicitude nos atos praticados.",
+    gabarito: 'C', explicacao: "O item está CERTO porque o STJ reconhece a independência das instâncias administrativa, civil e judicial, de modo que punição disciplinar não impede sanção por improbidade. A banca cobra a delimitação literal do instituto em independência das esferas administrativa e judicial.",
+    erroComum: 'Aceitar uma proposição próxima do texto legal sem verificar a inversão ou ampliação indevida do instituto.',
+    conceito: "Independência das esferas administrativa e judicial cobrado em item Certo/Errado da matriz oficial.", armadilha: 'A banca explora inversões conceituais, requisitos omitidos ou prazos constitucionais alterados.',
+    estrategia: 'Identifique o instituto jurídico e compare cada núcleo da proposição com a regra constitucional ou administrativa aplicável.',
+  }),
+  itemPcse2018DelegadoCe({
+    numero: 33, disciplinaId: 'dir-administrativo', disciplinaNome: 'Direito Administrativo', topicoId: 'pcse2018delegado-i33', topicoNome: "Responsabilidade civil e conduta dolosa ou culposa", enunciado: "A apuração de eventual responsabilidade civil dos agentes dispensa a presença de conduta dolosa ou culposa.",
+    textoBase: "Em fevereiro de 2018, o delegado de polícia de uma cidade determinou a realização de diligências para apurar delito de furto em uma padaria do local. Sem mandado judicial, os agentes de polícia conduziram um suspeito à delegacia. Interrogado pelos próprios agentes, o suspeito negou a autoria do crime e, sem que lhe fosse permitido se comunicar com parentes, foi trancafiado em uma cela da delegacia. A ação dos agentes foi levada ao conhecimento do delegado, que determinou a abertura de processo administrativo disciplinar contra eles para se apurar a suposta ilicitude nos atos praticados.",
+    gabarito: 'E', explicacao: "O item está ERRADO porque a responsabilidade civil subjetiva exige conduta dolosa ou culposa, além de dano e nexo causal; a dispensa desses elementos torna o item incorreto. A banca cobra a delimitação literal do instituto em responsabilidade civil e conduta dolosa ou culposa.",
+    erroComum: 'Aceitar uma proposição próxima do texto legal sem verificar a inversão ou ampliação indevida do instituto.',
+    conceito: "Responsabilidade civil e conduta dolosa ou culposa cobrado em item Certo/Errado da matriz oficial.", armadilha: 'A banca explora inversões conceituais, requisitos omitidos ou prazos constitucionais alterados.',
+    estrategia: 'Identifique o instituto jurídico e compare cada núcleo da proposição com a regra constitucional ou administrativa aplicável.',
+  }),
+  itemPcse2018DelegadoCe({
+    numero: 34, disciplinaId: 'dir-administrativo', disciplinaNome: 'Direito Administrativo', topicoId: 'pcse2018delegado-i34', topicoNome: "Descentralização e desconcentração administrativa", enunciado: "A diferença preponderante entre os institutos da descentralização e da desconcentração é que, no primeiro, há a ruptura do vínculo hierárquico e, no segundo, esse vínculo permanece.",
+    gabarito: 'C', explicacao: "O item está CERTO porque na descentralização há ruptura do vínculo hierárquico, enquanto na desconcentração a hierarquia permanece dentro da mesma pessoa jurídica. A banca cobra a delimitação literal do instituto em descentralização e desconcentração administrativa.",
+    erroComum: 'Aceitar uma proposição próxima do texto legal sem verificar a inversão ou ampliação indevida do instituto.',
+    conceito: "Descentralização e desconcentração administrativa cobrado em item Certo/Errado da matriz oficial.", armadilha: 'A banca explora inversões conceituais, requisitos omitidos ou prazos constitucionais alterados.',
+    estrategia: 'Identifique o instituto jurídico e compare cada núcleo da proposição com a regra constitucional ou administrativa aplicável.',
+  }),
+  itemPcse2018DelegadoCe({
+    numero: 35, disciplinaId: 'dir-administrativo', disciplinaNome: 'Direito Administrativo', topicoId: 'pcse2018delegado-i35', topicoNome: "Desconcentração administrativa", enunciado: "Na administração pública, desconcentrar significa atribuir competências a órgãos de uma mesma entidade administrativa.",
+    gabarito: 'C', explicacao: "O item está CERTO porque desconcentrar é distribuir competências entre órgãos da mesma entidade administrativa, sem criar nova pessoa jurídica. A banca cobra a delimitação literal do instituto em desconcentração administrativa.",
+    erroComum: 'Aceitar uma proposição próxima do texto legal sem verificar a inversão ou ampliação indevida do instituto.',
+    conceito: "Desconcentração administrativa cobrado em item Certo/Errado da matriz oficial.", armadilha: 'A banca explora inversões conceituais, requisitos omitidos ou prazos constitucionais alterados.',
+    estrategia: 'Identifique o instituto jurídico e compare cada núcleo da proposição com a regra constitucional ou administrativa aplicável.',
+  }),
+  itemPcse2018DelegadoCe({
+    numero: 36, disciplinaId: 'dir-administrativo', disciplinaNome: 'Direito Administrativo', topicoId: 'pcse2018delegado-i36', topicoNome: "Centralização administrativa", enunciado: "A centralização consiste na execução de tarefas administrativas pelo próprio Estado, por meio de órgãos internos e integrantes da administração pública direta.",
+    gabarito: 'C', explicacao: "O item está CERTO porque centralização é a execução direta das tarefas pelo próprio Estado, por órgãos integrantes da administração direta. A banca cobra a delimitação literal do instituto em centralização administrativa.",
+    erroComum: 'Aceitar uma proposição próxima do texto legal sem verificar a inversão ou ampliação indevida do instituto.',
+    conceito: "Centralização administrativa cobrado em item Certo/Errado da matriz oficial.", armadilha: 'A banca explora inversões conceituais, requisitos omitidos ou prazos constitucionais alterados.',
+    estrategia: 'Identifique o instituto jurídico e compare cada núcleo da proposição com a regra constitucional ou administrativa aplicável.',
+  }),
+  itemPcse2018DelegadoCe({
+    numero: 37, disciplinaId: 'dir-administrativo', disciplinaNome: 'Direito Administrativo', topicoId: 'pcse2018delegado-i37', topicoNome: "Anulação, revogação e efeitos temporais", enunciado: "Tanto a anulação como a revogação retiram do mundo jurídico atos com defeitos e produzem efeitos prospectivos.",
+    gabarito: 'E', explicacao: "O item está ERRADO porque a anulação produz efeitos retroativos por vício de legalidade; apenas a revogação tem efeitos prospectivos. A banca cobra a delimitação literal do instituto em anulação, revogação e efeitos temporais.",
+    erroComum: 'Aceitar uma proposição próxima do texto legal sem verificar a inversão ou ampliação indevida do instituto.',
+    conceito: "Anulação, revogação e efeitos temporais cobrado em item Certo/Errado da matriz oficial.", armadilha: 'A banca explora inversões conceituais, requisitos omitidos ou prazos constitucionais alterados.',
+    estrategia: 'Identifique o instituto jurídico e compare cada núcleo da proposição com a regra constitucional ou administrativa aplicável.',
+  }),
+  itemPcse2018DelegadoCe({
+    numero: 38, disciplinaId: 'dir-administrativo', disciplinaNome: 'Direito Administrativo', topicoId: 'pcse2018delegado-i38', topicoNome: "Cassação de ato administrativo", enunciado: "A cassação de um ato administrativo corresponde a extingui-lo por descumprimento dos requisitos estabelecidos para a sua execução.",
+    gabarito: 'C', explicacao: "O item está CERTO porque a cassação extingue o ato porque seu destinatário descumpriu condições ou requisitos exigidos para a sua continuidade. A banca cobra a delimitação literal do instituto em cassação de ato administrativo.",
+    erroComum: 'Aceitar uma proposição próxima do texto legal sem verificar a inversão ou ampliação indevida do instituto.',
+    conceito: "Cassação de ato administrativo cobrado em item Certo/Errado da matriz oficial.", armadilha: 'A banca explora inversões conceituais, requisitos omitidos ou prazos constitucionais alterados.',
+    estrategia: 'Identifique o instituto jurídico e compare cada núcleo da proposição com a regra constitucional ou administrativa aplicável.',
+  }),
+  itemPcse2018DelegadoCe({
+    numero: 39, disciplinaId: 'dir-administrativo', disciplinaNome: 'Direito Administrativo', topicoId: 'pcse2018delegado-i39', topicoNome: "Anulação e revogação de atos administrativos", enunciado: "A anulação de ato administrativo fundamenta-se na ilegalidade do ato, enquanto a revogação funciona como uma espécie de sanção para aqueles que deixaram de cumprir as condições determinadas pelo ato.",
+    gabarito: 'E', explicacao: "O item está ERRADO porque o item inverte os institutos: anulação decorre de ilegalidade, enquanto revogação decorre de conveniência e oportunidade, não de sanção. A banca cobra a delimitação literal do instituto em anulação e revogação de atos administrativos.",
+    erroComum: 'Aceitar uma proposição próxima do texto legal sem verificar a inversão ou ampliação indevida do instituto.',
+    conceito: "Anulação e revogação de atos administrativos cobrado em item Certo/Errado da matriz oficial.", armadilha: 'A banca explora inversões conceituais, requisitos omitidos ou prazos constitucionais alterados.',
+    estrategia: 'Identifique o instituto jurídico e compare cada núcleo da proposição com a regra constitucional ou administrativa aplicável.',
+  }),
+  itemPcse2018DelegadoCe({
+    numero: 40, disciplinaId: 'dir-administrativo', disciplinaNome: 'Direito Administrativo', topicoId: 'pcse2018delegado-i40', topicoNome: "Características do poder de polícia", enunciado: "São características do poder de polícia a discricionariedade, a autoexecutoriedade e a coercibilidade.",
+    gabarito: 'C', explicacao: "O item está CERTO porque discricionariedade, autoexecutoriedade e coercibilidade são características clássicas do exercício do poder de polícia. A banca cobra a delimitação literal do instituto em características do poder de polícia.",
+    erroComum: 'Aceitar uma proposição próxima do texto legal sem verificar a inversão ou ampliação indevida do instituto.',
+    conceito: "Características do poder de polícia cobrado em item Certo/Errado da matriz oficial.", armadilha: 'A banca explora inversões conceituais, requisitos omitidos ou prazos constitucionais alterados.',
+    estrategia: 'Identifique o instituto jurídico e compare cada núcleo da proposição com a regra constitucional ou administrativa aplicável.',
+  }),
+  itemPcse2018DelegadoCe({
+    numero: 41, disciplinaId: 'dir-administrativo', disciplinaNome: 'Direito Administrativo', topicoId: 'pcse2018delegado-i41', topicoNome: "Polícia administrativa e caráter preventivo", enunciado: "A polícia administrativa propõe-se a restringir o exercício de atividades ilícitas e, em regra, tem caráter preventivo.",
+    gabarito: 'C', explicacao: "O item está CERTO porque a polícia administrativa atua predominantemente de forma preventiva para restringir atividades contrárias ao interesse público. A banca cobra a delimitação literal do instituto em polícia administrativa e caráter preventivo.",
+    erroComum: 'Aceitar uma proposição próxima do texto legal sem verificar a inversão ou ampliação indevida do instituto.',
+    conceito: "Polícia administrativa e caráter preventivo cobrado em item Certo/Errado da matriz oficial.", armadilha: 'A banca explora inversões conceituais, requisitos omitidos ou prazos constitucionais alterados.',
+    estrategia: 'Identifique o instituto jurídico e compare cada núcleo da proposição com a regra constitucional ou administrativa aplicável.',
+  }),
+  itemPcse2018DelegadoCe({
+    numero: 42, disciplinaId: 'dir-administrativo', disciplinaNome: 'Direito Administrativo', topicoId: 'pcse2018delegado-i42', topicoNome: "Delegação do poder de polícia", enunciado: "O poder de polícia é indelegável.",
+    gabarito: 'E', explicacao: "O item está ERRADO porque o poder de polícia admite delegação em determinadas dimensões operacionais, sem transferência do poder decisório estatal. A banca cobra a delimitação literal do instituto em delegação do poder de polícia.",
+    erroComum: 'Aceitar uma proposição próxima do texto legal sem verificar a inversão ou ampliação indevida do instituto.',
+    conceito: "Delegação do poder de polícia cobrado em item Certo/Errado da matriz oficial.", armadilha: 'A banca explora inversões conceituais, requisitos omitidos ou prazos constitucionais alterados.',
+    estrategia: 'Identifique o instituto jurídico e compare cada núcleo da proposição com a regra constitucional ou administrativa aplicável.',
+  }),
+  itemPcse2018DelegadoCe({
+    numero: 43, disciplinaId: 'constitucional', disciplinaNome: 'Direito Constitucional', topicoId: 'pcse2018delegado-i43', topicoNome: "Segurança pública como responsabilidade de todos", enunciado: "A segurança pública, exercida para preservação da ordem pública e da incolumidade das pessoas e do patrimônio, é responsabilidade de todos.",
+    gabarito: 'C', explicacao: "O item está CERTO porque o art. 144 da Constituição afirma que a segurança pública é dever do Estado e direito e responsabilidade de todos. A banca cobra a delimitação literal do instituto em segurança pública como responsabilidade de todos.",
+    erroComum: 'Aceitar uma proposição próxima do texto legal sem verificar a inversão ou ampliação indevida do instituto.',
+    conceito: "Segurança pública como responsabilidade de todos cobrado em item Certo/Errado da matriz oficial.", armadilha: 'A banca explora inversões conceituais, requisitos omitidos ou prazos constitucionais alterados.',
+    estrategia: 'Identifique o instituto jurídico e compare cada núcleo da proposição com a regra constitucional ou administrativa aplicável.',
+  }),
+  itemPcse2018DelegadoCe({
+    numero: 44, disciplinaId: 'constitucional', disciplinaNome: 'Direito Constitucional', topicoId: 'pcse2018delegado-i44', topicoNome: "Subordinação das polícias estaduais", enunciado: "As polícias militares, os corpos de bombeiros militares e as polícias civis subordinam-se aos governadores dos estados, do Distrito Federal e dos territórios.",
+    gabarito: 'C', explicacao: "O item está CERTO porque as polícias militares, corpos de bombeiros militares e polícias civis subordinam-se aos governadores estaduais conforme a Constituição. A banca cobra a delimitação literal do instituto em subordinação das polícias estaduais.",
+    erroComum: 'Aceitar uma proposição próxima do texto legal sem verificar a inversão ou ampliação indevida do instituto.',
+    conceito: "Subordinação das polícias estaduais cobrado em item Certo/Errado da matriz oficial.", armadilha: 'A banca explora inversões conceituais, requisitos omitidos ou prazos constitucionais alterados.',
+    estrategia: 'Identifique o instituto jurídico e compare cada núcleo da proposição com a regra constitucional ou administrativa aplicável.',
+  }),
+  itemPcse2018DelegadoCe({
+    numero: 45, disciplinaId: 'constitucional', disciplinaNome: 'Direito Constitucional', topicoId: 'pcse2018delegado-i45', topicoNome: "Funções constitucionais da polícia civil", enunciado: "Incumbem às polícias civis a função de polícia judiciária e a apuração de infrações penais contra a ordem política e social, excetuadas as infrações de natureza militar.",
+    gabarito: 'E', explicacao: "O item está ERRADO porque a Constituição não restringe a atuação da polícia civil a infrações contra a ordem política e social; essa limitação torna o item incorreto. A banca cobra a delimitação literal do instituto em funções constitucionais da polícia civil.",
+    erroComum: 'Aceitar uma proposição próxima do texto legal sem verificar a inversão ou ampliação indevida do instituto.',
+    conceito: "Funções constitucionais da polícia civil cobrado em item Certo/Errado da matriz oficial.", armadilha: 'A banca explora inversões conceituais, requisitos omitidos ou prazos constitucionais alterados.',
+    estrategia: 'Identifique o instituto jurídico e compare cada núcleo da proposição com a regra constitucional ou administrativa aplicável.',
+  }),
+  itemPcse2018DelegadoCe({
+    numero: 46, disciplinaId: 'constitucional', disciplinaNome: 'Direito Constitucional', topicoId: 'pcse2018delegado-i46', topicoNome: "Normas gerais da União sobre polícias civis", enunciado: "Compete à União estabelecer normas gerais sobre a organização das polícias civis.",
+    gabarito: 'C', explicacao: "O item está CERTO porque compete à União estabelecer normas gerais sobre organização das polícias civis, sem suprimir a autonomia estadual de execução. A banca cobra a delimitação literal do instituto em normas gerais da união sobre polícias civis.",
+    erroComum: 'Aceitar uma proposição próxima do texto legal sem verificar a inversão ou ampliação indevida do instituto.',
+    conceito: "Normas gerais da União sobre polícias civis cobrado em item Certo/Errado da matriz oficial.", armadilha: 'A banca explora inversões conceituais, requisitos omitidos ou prazos constitucionais alterados.',
+    estrategia: 'Identifique o instituto jurídico e compare cada núcleo da proposição com a regra constitucional ou administrativa aplicável.',
+  }),
+  itemPcse2018DelegadoCe({
+    numero: 47, disciplinaId: 'constitucional', disciplinaNome: 'Direito Constitucional', topicoId: 'pcse2018delegado-i47', topicoNome: "Segurança pública e segurança viária na Constituição", enunciado: "O poder constituinte originário, ao tratar da segurança pública no ordenamento constitucional vigente, fez menção expressa à segurança viária, atividade exercida para a preservação da ordem pública, da incolumidade das pessoas e de seu patrimônio nas vias públicas.",
+    gabarito: 'E', explicacao: "O item está ERRADO porque a Constituição não faz menção expressa à segurança viária como categoria autônoma no capítulo da segurança pública. A banca cobra a delimitação literal do instituto em segurança pública e segurança viária na constituição.",
+    erroComum: 'Aceitar uma proposição próxima do texto legal sem verificar a inversão ou ampliação indevida do instituto.',
+    conceito: "Segurança pública e segurança viária na Constituição cobrado em item Certo/Errado da matriz oficial.", armadilha: 'A banca explora inversões conceituais, requisitos omitidos ou prazos constitucionais alterados.',
+    estrategia: 'Identifique o instituto jurídico e compare cada núcleo da proposição com a regra constitucional ou administrativa aplicável.',
+  }),
+  itemPcse2018DelegadoCe({
+    numero: 48, disciplinaId: 'dir-penal', disciplinaNome: 'Direito Penal', topicoId: 'pcse2018delegado-i48', topicoNome: "Princípio da legalidade penal", enunciado: "Em razão do princípio da legalidade penal, a tipificação de conduta como crime deve ser feita por meio de lei em sentido material, não se exigindo, em regra, a lei em sentido formal.",
+    gabarito: 'E', explicacao: "O item está ERRADO porque a legalidade penal exige lei em sentido formal, não simplesmente norma materialmente legal. A banca cobra a delimitação literal do instituto em princípio da legalidade penal.",
+    erroComum: 'Aceitar uma proposição próxima do texto legal sem verificar a inversão ou ampliação indevida do instituto.',
+    conceito: "Princípio da legalidade penal cobrado em item Certo/Errado da matriz oficial.", armadilha: 'A banca explora inversões conceituais, requisitos omitidos ou prazos constitucionais alterados.',
+    estrategia: 'Identifique o instituto jurídico e compare cada núcleo da proposição com a regra constitucional ou administrativa aplicável.',
+  }),
+  itemPcse2018DelegadoCe({
+    numero: 49, disciplinaId: 'dir-penal', disciplinaNome: 'Direito Penal', topicoId: 'pcse2018delegado-i49', topicoNome: "Princípio da individualização da pena", enunciado: "O princípio da individualização da pena determina que nenhuma pena passará da pessoa do condenado, razão pela qual as sanções relativas à restrição de liberdade não alcançarão parentes do autor do delito.",
+    gabarito: 'E', explicacao: "O item está ERRADO porque a proposição distorce o princípio da intranscendência da pena ao tratá-lo como regra absoluta sobre restrição de liberdade de terceiros. A banca cobra a delimitação literal do instituto em princípio da individualização da pena.",
+    erroComum: 'Aceitar uma proposição próxima do texto legal sem verificar a inversão ou ampliação indevida do instituto.',
+    conceito: "Princípio da individualização da pena cobrado em item Certo/Errado da matriz oficial.", armadilha: 'A banca explora inversões conceituais, requisitos omitidos ou prazos constitucionais alterados.',
+    estrategia: 'Identifique o instituto jurídico e compare cada núcleo da proposição com a regra constitucional ou administrativa aplicável.',
+  }),
+  itemPcse2018DelegadoCe({
+    numero: 50, disciplinaId: 'constitucional', disciplinaNome: 'Direito Constitucional', topicoId: 'pcse2018delegado-i50', topicoNome: "Comunicação da prisão ao juiz e à família", enunciado: "Conforme texto constitucional vigente, a prisão de qualquer pessoa e o local onde se encontra terão de ser comunicados em até vinte e quatro horas ao juiz competente e à família do preso ou a pessoa por ele indicada.",
+    gabarito: 'E', explicacao: "O item está ERRADO porque a Constituição exige comunicação imediata à família e ao juiz, não comunicação em até vinte e quatro horas. A banca cobra a delimitação literal do instituto em comunicação da prisão ao juiz e à família.",
+    erroComum: 'Aceitar uma proposição próxima do texto legal sem verificar a inversão ou ampliação indevida do instituto.',
+    conceito: "Comunicação da prisão ao juiz e à família cobrado em item Certo/Errado da matriz oficial.", armadilha: 'A banca explora inversões conceituais, requisitos omitidos ou prazos constitucionais alterados.',
+    estrategia: 'Identifique o instituto jurídico e compare cada núcleo da proposição com a regra constitucional ou administrativa aplicável.',
+  }),
+];
+
 function itemPcce2025Delegado(args: Omit<ItemMcOficialInput, 'id' | 'concursoAlvo' | 'banca' | 'concursoOrigem' | 'cargoOrigem' | 'ano' | 'fonte'>): Questao {
   return itemMcOficial({
     ...args,
@@ -46469,6 +46666,7 @@ export const QUESTOES_REAIS_OFICIAIS: Questao[] = [
   ...QUESTOES_REAIS_PCCE_2025_DELEGADO_Q41_Q60,
   ...QUESTOES_REAIS_PCCE_2025_DELEGADO_Q61_Q80,
   ...QUESTOES_REAIS_PCCE_2025_DELEGADO_Q81_Q100,
+  ...QUESTOES_REAIS_PCSE_2018_DELEGADO_Q31_Q50,
   ...QUESTOES_REAIS_SDSPE_2016_DELEGADO_Q61_Q80,
   ...QUESTOES_REAIS_SDSPE_2016_DELEGADO_Q41_Q60,
   ...QUESTOES_REAIS_SDSPE_2016_DELEGADO_Q21_Q40,
