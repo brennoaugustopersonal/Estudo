@@ -94,6 +94,7 @@ import {
   QUESTOES_REAIS_PCSE_2018_DELEGADO_Q51_Q70,
   QUESTOES_REAIS_PCSE_2018_DELEGADO_Q71_Q90,
   QUESTOES_REAIS_PCSE_2018_DELEGADO_Q91_Q110,
+  QUESTOES_REAIS_PCSE_2018_DELEGADO_Q111_Q130,
   QUESTOES_REAIS_SDSPE_2016_DELEGADO_Q61_Q80,
   QUESTOES_REAIS_SDSPE_2016_DELEGADO_Q41_Q60,
   QUESTOES_REAIS_SDSPE_2016_DELEGADO_Q21_Q40,
@@ -7260,6 +7261,14 @@ const CADERNOS_COMPLETOS_RAW: CadernoCompletoRaw[] = [
     textosBase: [{ id: 'txt-real-pcse2018-delegado-q91-q110', titulo: 'Itens 91 a 110', referencia: 'Matriz oficial Cebraspe PC/SE Delegado 2018 — itens 91 a 110', categoria: 'LEGISLACAO_ESPECIAL', paragrafos: ['Itens válidos incluídos: 91 a 110.', 'As situações hipotéticas acompanham os respectivos itens no texto-base.', 'Gabarito definitivo oficial Cebraspe verificado nos itens válidos.'] }],
     blocos: [{ id: 'bloco-real-pcse2018-delegado-q91-q110', nome: 'Itens 91–110 — Penal, Legislação Especial e Ambiental', descricao: 'Homicídio, Estatuto do Idoso, medidas socioeducativas, crimes consumeristas, armas, trânsito, drogas, organização criminosa, tortura e licenciamento ambiental.', notaMinimaBloco: 10, questoesIds: QUESTOES_REAIS_PCSE_2018_DELEGADO_Q91_Q110.map((q) => q.id) }],
     questoes: QUESTOES_REAIS_PCSE_2018_DELEGADO_Q91_Q110.map((q) => ({ ...q, textoBaseId: 'txt-real-pcse2018-delegado-q91-q110', blocoId: 'bloco-real-pcse2018-delegado-q91-q110' })),
+  },
+  {
+    id: 'caderno-real-pcse2018-delegado-q111-q130', concursoId: 'pcma-investigador', titulo: 'Simulado Real PC/SE Delegado 2018 — q111 a q130',
+    subtitulo: 'Recorte oficial verificado Cebraspe do cargo Delegado Substituto: Ambiental, Eleitoral, Tributário e Criminologia.',
+    banca: 'CEBRASPE / CESPE', anoReferencia: 2018, formato: 'CERTO_ERRADO', duracaoMinutos: 38, fatorPenalidade: 1, notaCortePercentual: 50,
+    textosBase: [{ id: 'txt-real-pcse2018-delegado-q111-q130', titulo: 'Itens 111 a 130', referencia: 'Matriz oficial Cebraspe PC/SE Delegado 2018 — itens 111 a 130', categoria: 'LEGISLACAO_ESPECIAL', paragrafos: ['Itens válidos incluídos: 111 a 115 e 117 a 130.', 'Item 116 excluído por anulação oficial definitiva.', 'As situações hipotéticas acompanham os respectivos itens no texto-base.', 'Gabarito definitivo oficial Cebraspe verificado nos itens válidos.'] }],
+    blocos: [{ id: 'bloco-real-pcse2018-delegado-q111-q130', nome: 'Itens 111–130 — Ambiental, Eleitoral, Tributário e Criminologia', descricao: 'Licenciamento ambiental, pesquisa eleitoral, captação de sufrágio, registro empresarial, Simples Nacional, crimes tributários e criminologia.', notaMinimaBloco: 10, questoesIds: QUESTOES_REAIS_PCSE_2018_DELEGADO_Q111_Q130.map((q) => q.id) }],
+    questoes: QUESTOES_REAIS_PCSE_2018_DELEGADO_Q111_Q130.map((q) => ({ ...q, textoBaseId: 'txt-real-pcse2018-delegado-q111-q130', blocoId: 'bloco-real-pcse2018-delegado-q111-q130' })),
   },
 
 ];
