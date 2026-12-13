@@ -84,6 +84,7 @@ import {
   QUESTOES_REAIS_PCPE_2023_DELEGADO_Q41_Q60,
   QUESTOES_REAIS_SDSPE_2016_CG_Q1_Q20,
   QUESTOES_REAIS_SDSPE_2016_ESCRIVAO_Q21_Q60,
+  QUESTOES_REAIS_SDSPE_2016_DELEGADO_Q81_Q100,
   QUESTOES_REAIS_SDSPE_2016_DELEGADO_Q61_Q80,
   QUESTOES_REAIS_SDSPE_2016_DELEGADO_Q41_Q60,
   QUESTOES_REAIS_SDSPE_2016_DELEGADO_Q21_Q40,
@@ -7164,6 +7165,15 @@ const CADERNOS_COMPLETOS_RAW: CadernoCompletoRaw[] = [
     textosBase: [{ id: 'txt-real-sdspe2016-delegado-q61-q80', titulo: 'Questões 61 a 80', referencia: 'Caderno oficial Cebraspe SDS/PE Delegado 2016 — questões 61 a 80', categoria: 'LEGISLACAO_ESPECIAL', paragrafos: ['Questões válidas incluídas: 61 a 76 e 78 a 80.', 'Questão 77 excluída por anulação oficial definitiva.', 'Gabarito definitivo oficial Cebraspe verificado nas questões válidas.'] }],
     blocos: [{ id: 'bloco-real-sdspe2016-delegado-q61-q80', nome: 'Questões 61–80 — Administrativo, Civil, Empresarial e Tributário', descricao: 'Poderes administrativos, capacidade, negócio jurídico, sociedades e crédito tributário.', notaMinimaBloco: 8, questoesIds: QUESTOES_REAIS_SDSPE_2016_DELEGADO_Q61_Q80.map((q) => q.id) }],
     questoes: QUESTOES_REAIS_SDSPE_2016_DELEGADO_Q61_Q80.map((q) => ({ ...q, textoBaseId: 'txt-real-sdspe2016-delegado-q61-q80', blocoId: 'bloco-real-sdspe2016-delegado-q61-q80' })),
+  },
+
+  {
+    id: 'caderno-real-sdspe2016-delegado-q81-q100', concursoId: 'pmma-soldado', titulo: 'Simulado Real SDS/PE Delegado 2016 — q81 a q100',
+    subtitulo: 'Recorte oficial verificado Cebraspe do cargo Delegado: Tributário, Ambiental e Eleitoral.',
+    banca: 'CEBRASPE / CESPE', anoReferencia: 2016, formato: 'MULTIPLA_ESCOLHA', duracaoMinutos: 51, fatorPenalidade: 0, notaCortePercentual: 50,
+    textosBase: [{ id: 'txt-real-sdspe2016-delegado-q81-q100', titulo: 'Questões 81 a 100', referencia: 'Caderno oficial Cebraspe SDS/PE Delegado 2016 — questões 81 a 100', categoria: 'LEGISLACAO_ESPECIAL', paragrafos: ['Questões válidas incluídas: 81 a 100.', 'Nenhuma questão deste bloco foi anulada no gabarito definitivo oficial.', 'Gabarito definitivo oficial Cebraspe verificado nas questões válidas.'] }],
+    blocos: [{ id: 'bloco-real-sdspe2016-delegado-q81-q100', nome: 'Questões 81–100 — Tributário, Ambiental e Eleitoral', descricao: 'Crédito tributário, meio ambiente, unidades de conservação, partidos e alistamento eleitoral.', notaMinimaBloco: 8, questoesIds: QUESTOES_REAIS_SDSPE_2016_DELEGADO_Q81_Q100.map((q) => q.id) }],
+    questoes: QUESTOES_REAIS_SDSPE_2016_DELEGADO_Q81_Q100.map((q) => ({ ...q, textoBaseId: 'txt-real-sdspe2016-delegado-q81-q100', blocoId: 'bloco-real-sdspe2016-delegado-q81-q100' })),
   },
 
 ];
