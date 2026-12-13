@@ -47858,6 +47858,89 @@ export const QUESTOES_REAIS_PCAL_2021_AGENTE_Q91_Q100: Questao[] = [
   }),
 ];
 
+export const QUESTOES_REAIS_PCAL_2021_AGENTE_Q101_Q110: Questao[] = [
+  itemPcal2021Agente({
+    numero: 101, disciplinaId: 'dir-processual-penal', disciplinaNome: 'Direito Processual Penal', topicoId: 'pcal2021agente-i101', topicoNome: "Elementos do inquérito e contraditório", enunciado: "Condenação baseada em elementos do inquérito policial complementados por provas produzidas em juízo não fere o princípio do contraditório.",
+    textoBase: "",
+    gabarito: 'C', explicacao: "O item está CERTO porque elementos do inquérito podem fundamentar a condenação quando complementados por provas produzidas sob contraditório em juízo.",
+    erroComum: 'Confundir competências do delegado, do MP e regras estatutárias de servidores.',
+    conceito: "Elementos do inquérito e contraditório cobrado em item Certo/Errado da matriz oficial.", armadilha: 'A banca explora competências investigativas e detalhes do estatuto estadual.',
+    estrategia: 'Separe a regra processual penal da norma estatutária e verifique se o enunciado usa termo absoluto.',
+  }),
+  itemPcal2021Agente({
+    numero: 102, disciplinaId: 'dir-processual-penal', disciplinaNome: 'Direito Processual Penal', topicoId: 'pcal2021agente-i102', topicoNome: "Instauração de inquérito em crime de ação privada", enunciado: "Em se tratando de crime de ação privada, o inquérito poderá ser instaurado por requisição do Ministério Público.",
+    textoBase: "",
+    gabarito: 'E', explicacao: "O item está ERRADO porque a instauração de inquérito por crime de ação privada não decorre de simples requisição do Ministério Público nos termos do item.",
+    erroComum: 'Confundir competências do delegado, do MP e regras estatutárias de servidores.',
+    conceito: "Instauração de inquérito em crime de ação privada cobrado em item Certo/Errado da matriz oficial.", armadilha: 'A banca explora competências investigativas e detalhes do estatuto estadual.',
+    estrategia: 'Separe a regra processual penal da norma estatutária e verifique se o enunciado usa termo absoluto.',
+  }),
+  itemPcal2021Agente({
+    numero: 103, disciplinaId: 'dir-processual-penal', disciplinaNome: 'Direito Processual Penal', topicoId: 'pcal2021agente-i103', topicoNome: "Arquivamento do inquérito pelo delegado", enunciado: "Verificado equívoco na instauração de inquérito para apurar crime de ação privada, deverá o delegado promover seu arquivamento.",
+    textoBase: "",
+    gabarito: 'E', explicacao: "O item está ERRADO porque o delegado não tem competência para arquivar o inquérito por equívoco de instauração.",
+    erroComum: 'Confundir competências do delegado, do MP e regras estatutárias de servidores.',
+    conceito: "Arquivamento do inquérito pelo delegado cobrado em item Certo/Errado da matriz oficial.", armadilha: 'A banca explora competências investigativas e detalhes do estatuto estadual.',
+    estrategia: 'Separe a regra processual penal da norma estatutária e verifique se o enunciado usa termo absoluto.',
+  }),
+  itemPcal2021Agente({
+    numero: 104, disciplinaId: 'dir-processual-penal', disciplinaNome: 'Direito Processual Penal', topicoId: 'pcal2021agente-i104', topicoNome: "Dispensa do inquérito por elementos civis", enunciado: "O inquérito policial pode ser dispensado com base em elementos colhidos em inquérito civil instaurado para apurar ilícitos administrativos.",
+    textoBase: "",
+    gabarito: 'C', explicacao: "O item está CERTO porque o inquérito pode ser dispensado quando elementos colhidos em inquérito civil forem suficientes para a persecução penal.",
+    erroComum: 'Confundir competências do delegado, do MP e regras estatutárias de servidores.',
+    conceito: "Dispensa do inquérito por elementos civis cobrado em item Certo/Errado da matriz oficial.", armadilha: 'A banca explora competências investigativas e detalhes do estatuto estadual.',
+    estrategia: 'Separe a regra processual penal da norma estatutária e verifique se o enunciado usa termo absoluto.',
+  }),
+  itemPcal2021Agente({
+    numero: 105, disciplinaId: 'dir-processual-penal', disciplinaNome: 'Direito Processual Penal', topicoId: 'pcal2021agente-i105', topicoNome: "Deferimento de prova no inquérito", enunciado: "Pode a autoridade policial deferir ou indeferir pedido de prova feito pelo indiciado ou pelo ofendido no inquérito.",
+    textoBase: "",
+    gabarito: 'C', explicacao: "O item está CERTO porque a autoridade policial pode deferir ou indeferir pedidos de prova formulados no inquérito.",
+    erroComum: 'Confundir competências do delegado, do MP e regras estatutárias de servidores.',
+    conceito: "Deferimento de prova no inquérito cobrado em item Certo/Errado da matriz oficial.", armadilha: 'A banca explora competências investigativas e detalhes do estatuto estadual.',
+    estrategia: 'Separe a regra processual penal da norma estatutária e verifique se o enunciado usa termo absoluto.',
+  }),
+  itemPcal2021Agente({
+    numero: 106, disciplinaId: 'dir-processual-penal', disciplinaNome: 'Direito Processual Penal', topicoId: 'pcal2021agente-i106', topicoNome: "Inquérito por lesão corporal leve e representação", enunciado: "Tratando-se de crime de lesão corporal leve, o inquérito policial só poderá ser iniciado mediante representação da vítima.",
+    textoBase: "",
+    gabarito: 'E', explicacao: "O item está ERRADO porque a lesão corporal leve não exige, em todos os casos, representação da vítima para o início do inquérito nos termos absolutos do item.",
+    erroComum: 'Confundir competências do delegado, do MP e regras estatutárias de servidores.',
+    conceito: "Inquérito por lesão corporal leve e representação cobrado em item Certo/Errado da matriz oficial.", armadilha: 'A banca explora competências investigativas e detalhes do estatuto estadual.',
+    estrategia: 'Separe a regra processual penal da norma estatutária e verifique se o enunciado usa termo absoluto.',
+  }),
+  itemPcal2021Agente({
+    numero: 107, disciplinaId: 'administracao-geral', disciplinaNome: 'Administração Geral', topicoId: 'pcal2021agente-i107', topicoNome: "Requisitos de ingresso no serviço público estadual", enunciado: "Em razão da sua natureza restritiva, é taxativo o rol de requisitos para ingresso no serviço público, não se admitindo outros critérios específicos em razão da natureza do cargo.",
+    textoBase: "",
+    gabarito: 'E', explicacao: "O item está ERRADO porque o rol não é taxativo porque critérios específicos podem ser exigidos em razão da natureza do cargo.",
+    erroComum: 'Confundir competências do delegado, do MP e regras estatutárias de servidores.',
+    conceito: "Requisitos de ingresso no serviço público estadual cobrado em item Certo/Errado da matriz oficial.", armadilha: 'A banca explora competências investigativas e detalhes do estatuto estadual.',
+    estrategia: 'Separe a regra processual penal da norma estatutária e verifique se o enunciado usa termo absoluto.',
+  }),
+  itemPcal2021Agente({
+    numero: 108, disciplinaId: 'administracao-geral', disciplinaNome: 'Administração Geral', topicoId: 'pcal2021agente-i108', topicoNome: "Adicionais de insalubridade e periculosidade", enunciado: "O direito aos adicionais de insalubridade ou periculosidade condiciona-se à continuidade das condições ou riscos que deram causa às suas concessões.",
+    textoBase: "",
+    gabarito: 'C', explicacao: "O item está CERTO porque os adicionais de insalubridade ou periculosidade dependem da continuidade das condições ou riscos que os justificaram.",
+    erroComum: 'Confundir competências do delegado, do MP e regras estatutárias de servidores.',
+    conceito: "Adicionais de insalubridade e periculosidade cobrado em item Certo/Errado da matriz oficial.", armadilha: 'A banca explora competências investigativas e detalhes do estatuto estadual.',
+    estrategia: 'Separe a regra processual penal da norma estatutária e verifique se o enunciado usa termo absoluto.',
+  }),
+  itemPcal2021Agente({
+    numero: 109, disciplinaId: 'administracao-geral', disciplinaNome: 'Administração Geral', topicoId: 'pcal2021agente-i109', topicoNome: "Licença para interesses particulares", enunciado: "São prerrogativas da administração pública tanto a concessão quanto a interrupção da licença para tratar de interesses particulares.",
+    textoBase: "",
+    gabarito: 'C', explicacao: "O item está CERTO porque a concessão e a interrupção da licença para tratar de interesses particulares são prerrogativas administrativas.",
+    erroComum: 'Confundir competências do delegado, do MP e regras estatutárias de servidores.',
+    conceito: "Licença para interesses particulares cobrado em item Certo/Errado da matriz oficial.", armadilha: 'A banca explora competências investigativas e detalhes do estatuto estadual.',
+    estrategia: 'Separe a regra processual penal da norma estatutária e verifique se o enunciado usa termo absoluto.',
+  }),
+  itemPcal2021Agente({
+    numero: 110, disciplinaId: 'administracao-geral', disciplinaNome: 'Administração Geral', topicoId: 'pcal2021agente-i110', topicoNome: "Investidura regular em cargo público", enunciado: "Considera-se regularmente investido em cargo público aquele que, mesmo não tendo sido empossado, entre em exercício no prazo legal.",
+    textoBase: "",
+    gabarito: 'E', explicacao: "O item está ERRADO porque a investidura regular exige posse e exercício; apenas entrar em exercício sem empossamento não basta.",
+    erroComum: 'Confundir competências do delegado, do MP e regras estatutárias de servidores.',
+    conceito: "Investidura regular em cargo público cobrado em item Certo/Errado da matriz oficial.", armadilha: 'A banca explora competências investigativas e detalhes do estatuto estadual.',
+    estrategia: 'Separe a regra processual penal da norma estatutária e verifique se o enunciado usa termo absoluto.',
+  }),
+];
+
 function itemPcce2025Delegado(args: Omit<ItemMcOficialInput, 'id' | 'concursoAlvo' | 'banca' | 'concursoOrigem' | 'cargoOrigem' | 'ano' | 'fonte'>): Questao {
   return itemMcOficial({
     ...args,
@@ -48560,6 +48643,7 @@ export const QUESTOES_REAIS_OFICIAIS: Questao[] = [
   ...QUESTOES_REAIS_PCAL_2021_AGENTE_Q71_Q80,
   ...QUESTOES_REAIS_PCAL_2021_AGENTE_Q81_Q90,
   ...QUESTOES_REAIS_PCAL_2021_AGENTE_Q91_Q100,
+  ...QUESTOES_REAIS_PCAL_2021_AGENTE_Q101_Q110,
   ...QUESTOES_REAIS_SDSPE_2016_DELEGADO_Q61_Q80,
   ...QUESTOES_REAIS_SDSPE_2016_DELEGADO_Q41_Q60,
   ...QUESTOES_REAIS_SDSPE_2016_DELEGADO_Q21_Q40,
