@@ -121,6 +121,10 @@ const FONTES = {
     url: 'https://cdn.cebraspe.org.br/concursos/PC_PB_21/arquivos/629_PC_PB_003_01.PDF',
     nome: 'Caderno oficial Cebraspe — PC/PB 2021, Agente de Investigação, Conhecimentos Específicos; gabarito definitivo oficial publicado pela banca',
   },
+  pcpb2021EscrivaoCg: {
+    url: 'https://cdn.cebraspe.org.br/concursos/PC_PB_21/arquivos/628_PCPB_CG1_01.PDF',
+    nome: 'Caderno oficial Cebraspe — PC/PB 2021, Escrivão de Polícia, Conhecimentos Gerais; gabarito definitivo oficial publicado pela banca',
+  },
   sdspe2016EscrivaoEsp: {
     url: 'https://cdn.cebraspe.org.br/concursos/SDS_PE_16_CIVIL/arquivos/258_SDS_PE_002_01.PDF',
     nome: 'Caderno oficial Cebraspe — SDS/PE 2016, Escrivão de Polícia, Conhecimentos Específicos; gabarito definitivo oficial publicado pela banca',
@@ -43410,6 +43414,148 @@ export const QUESTOES_REAIS_PCPB_2021_AGENTE_ESP_Q61_Q80_VALIDAS: Questao[] = [
   }),
 ];
 
+function itemPcpb2021EscrivaoCg(args: Omit<ItemMcOficialInput, 'id' | 'concursoAlvo' | 'banca' | 'concursoOrigem' | 'cargoOrigem' | 'ano' | 'fonte'>): Questao {
+  return itemMcOficial({
+    ...args,
+    id: `real-pcpb2021escrivao-cg-q${args.numero}`,
+    concursoAlvo: ['pcma-investigador'],
+    banca: 'CEBRASPE / CESPE',
+    concursoOrigem: 'Polícia Civil do Estado da Paraíba (PC/PB)',
+    cargoOrigem: 'Escrivão de Polícia — Conhecimentos Gerais',
+    ano: 2021,
+    fonte: 'pcpb2021EscrivaoCg',
+  });
+}
+
+export const QUESTOES_REAIS_PCPB_2021_ESCRIVAO_CG_VALIDAS: Questao[] = [
+  itemPcpb2021EscrivaoCg({
+    numero: 1, disciplinaId: 'portugues', disciplinaNome: 'Língua Portuguesa', topicoId: 'pcpb2021escrivao-cg-q1', topicoNome: "Interpretação de texto — linguagem simbólica e civilização", enunciado: "De acordo com o texto CG1A1-I,",
+    alternativas: ["o surgimento da capacidade de simbolizar marcou a entrada da espécie humana na civilização.", "a língua é um intrincado sistema de comunicação e um instrumento artificial de representação das identidades e da realidade.", "o andar ereto, o cérebro superdesenvolvido e a linguagem articulada são três das características mais importantes que destacam os seres humanos entre os animais.", "a linguagem é tão presente nas atividades humanas que os seres humanos se esquecem de refletir sobre suas propriedades.", "o estudo da língua foi, por muito tempo, motivado por questões pedagógicas associadas à descrição daquelas línguas de mais prestígio social."] as [string, string, string, string, string], gabarito: 'A', explicacao: "Alternativa correta: A. o texto afirma que a aptidão simbólica, primeiro em pinturas e inscrições rupestres e depois com a escrita, permitiu à espécie humana passar da organização tribal à civilização.",
+    erroComum: 'Responder pela intuição sem confrontar cada alternativa com o texto-base, com a regra formal ou com a hipótese legal específica.',
+    conceito: "Interpretação de texto — linguagem simbólica e civilização cobrado em questão oficial de múltipla escolha.", armadilha: 'A banca usa alternativas próximas e depende de distinções finas de interpretação, lógica, estatística ou regime jurídico.',
+    estrategia: 'Identifique primeiro o eixo da questão, elimine exageros e confira a alternativa completa com a informação oficial antes de responder.',
+  }),
+  itemPcpb2021EscrivaoCg({
+    numero: 2, disciplinaId: 'portugues', disciplinaNome: 'Língua Portuguesa', topicoId: 'pcpb2021escrivao-cg-q2', topicoNome: "Conjunções causais e substituição de “como”", enunciado: "Estariam preservadas as ideias e a correção gramatical do texto CG1A1-I caso se substituísse, no segmento “Como aprendemos a falar na mais tenra infância e sem maior esforço” (início do segundo parágrafo), a conjunção “Como” por",
+    alternativas: ["Visto que.", "Ao passo que.", "Logo que.", "Não obstante.", "Tal qual."] as [string, string, string, string, string], gabarito: 'A', explicacao: "Alternativa correta: A. “como” introduz causa no trecho; “visto que” preserva essa relação causal e a correção gramatical.",
+    erroComum: 'Responder pela intuição sem confrontar cada alternativa com o texto-base, com a regra formal ou com a hipótese legal específica.',
+    conceito: "Conjunções causais e substituição de “como” cobrado em questão oficial de múltipla escolha.", armadilha: 'A banca usa alternativas próximas e depende de distinções finas de interpretação, lógica, estatística ou regime jurídico.',
+    estrategia: 'Identifique primeiro o eixo da questão, elimine exageros e confira a alternativa completa com a informação oficial antes de responder.',
+  }),
+  itemPcpb2021EscrivaoCg({
+    numero: 3, disciplinaId: 'portugues', disciplinaNome: 'Língua Portuguesa', topicoId: 'pcpb2021escrivao-cg-q3', topicoNome: "Classificação morfossintática da partícula se", enunciado: "No texto CG1A1-I, em “resumindo-se a descrições pouco científicas deste ou daquele idioma de maior prestígio” (último período), a partícula “se” classifica-se como",
+    alternativas: ["partícula apassivadora.", "índice de indeterminação do sujeito.", "partícula expletiva.", "parte integrante do verbo.", "pronome reflexivo."] as [string, string, string, string, string], gabarito: 'D', explicacao: "Alternativa correta: D. em “resumindo-se”, a partícula é parte integrante do verbo pronominal resumir-se, e não apassivadora nem índice de indeterminação.",
+    erroComum: 'Responder pela intuição sem confrontar cada alternativa com o texto-base, com a regra formal ou com a hipótese legal específica.',
+    conceito: "Classificação morfossintática da partícula se cobrado em questão oficial de múltipla escolha.", armadilha: 'A banca usa alternativas próximas e depende de distinções finas de interpretação, lógica, estatística ou regime jurídico.',
+    estrategia: 'Identifique primeiro o eixo da questão, elimine exageros e confira a alternativa completa com a informação oficial antes de responder.',
+  }),
+  itemPcpb2021EscrivaoCg({
+    numero: 4, disciplinaId: 'portugues', disciplinaNome: 'Língua Portuguesa', topicoId: 'pcpb2021escrivao-cg-q4', topicoNome: "Tipologia textual dissertativo-expositiva", enunciado: "Predomina no texto CG1A1-II a tipologia",
+    alternativas: ["instrucional.", "narrativa.", "descritiva.", "dissertativo-argumentativa.", "dissertativo-expositiva."] as [string, string, string, string, string], gabarito: 'E', explicacao: "Alternativa correta: E. o texto informa e explica a evolução histórica do conceito de herói, com predominância expositiva, ainda que haja traços argumentativos.",
+    erroComum: 'Responder pela intuição sem confrontar cada alternativa com o texto-base, com a regra formal ou com a hipótese legal específica.',
+    conceito: "Tipologia textual dissertativo-expositiva cobrado em questão oficial de múltipla escolha.", armadilha: 'A banca usa alternativas próximas e depende de distinções finas de interpretação, lógica, estatística ou regime jurídico.',
+    estrategia: 'Identifique primeiro o eixo da questão, elimine exageros e confira a alternativa completa com a informação oficial antes de responder.',
+  }),
+  itemPcpb2021EscrivaoCg({
+    numero: 5, disciplinaId: 'portugues', disciplinaNome: 'Língua Portuguesa', topicoId: 'pcpb2021escrivao-cg-q5', topicoNome: "Compreensão de ideias — herói medieval e moderno", enunciado: "De acordo com as ideias do texto CG1A1-II,",
+    alternativas: ["o herói moderno é uma figura desprovida de superpoderes e de virtudes.", "a busca psicológica por proteção faz com que, no século 21, as pessoas se voltem para heróis com feições mais humanas.", "a religião e a figura de Deus têm papel importante na definição das características do herói medieval.", "a constância da figura do herói nas sociedades ao longo do tempo aponta para a existência de um conceito de herói compartilhado por essas sociedades.", "a mitologia grega apresenta um herói que, por ter sangue humano, sacrifica-se pelo bem da população."] as [string, string, string, string, string], gabarito: 'C', explicacao: "Alternativa correta: C. no trecho sobre a Idade Média, o texto relaciona heroicidade ao temor e à fidelidade a Deus, com mártires e missionários entregando a vida à causa religiosa.",
+    erroComum: 'Responder pela intuição sem confrontar cada alternativa com o texto-base, com a regra formal ou com a hipótese legal específica.',
+    conceito: "Compreensão de ideias — herói medieval e moderno cobrado em questão oficial de múltipla escolha.", armadilha: 'A banca usa alternativas próximas e depende de distinções finas de interpretação, lógica, estatística ou regime jurídico.',
+    estrategia: 'Identifique primeiro o eixo da questão, elimine exageros e confira a alternativa completa com a informação oficial antes de responder.',
+  }),
+  itemPcpb2021EscrivaoCg({
+    numero: 6, disciplinaId: 'portugues', disciplinaNome: 'Língua Portuguesa', topicoId: 'pcpb2021escrivao-cg-q6', topicoNome: "Sentido contextual de advérbio", enunciado: "Na primeira linha do texto CG1A1-II, o advérbio “profundamente” é empregado com o significado de",
+    alternativas: ["exageradamente.", "frequentemente.", "intimamente.", "realmente.", "seriamente."] as [string, string, string, string, string], gabarito: 'C', explicacao: "Alternativa correta: C. “profundamente ligado” significa ligado de modo íntimo ou essencial, e não exagerado, frequente ou sério.",
+    erroComum: 'Responder pela intuição sem confrontar cada alternativa com o texto-base, com a regra formal ou com a hipótese legal específica.',
+    conceito: "Sentido contextual de advérbio cobrado em questão oficial de múltipla escolha.", armadilha: 'A banca usa alternativas próximas e depende de distinções finas de interpretação, lógica, estatística ou regime jurídico.',
+    estrategia: 'Identifique primeiro o eixo da questão, elimine exageros e confira a alternativa completa com a informação oficial antes de responder.',
+  }),
+  itemPcpb2021EscrivaoCg({
+    numero: 7, disciplinaId: 'portugues', disciplinaNome: 'Língua Portuguesa', topicoId: 'pcpb2021escrivao-cg-q7', topicoNome: "Estrutura e finalidade do ofício", enunciado: "Levando em conta as características formais e a finalidade desse expediente, assinale a opção correta.",
+    alternativas: ["O uso de negrito em “Assunto”, bem como no texto que o especifica, é opcional.", "Trata-se de documento circular expedido pela Gerência de Recursos Humanos da Polícia Civil do estado da Paraíba.", "É apropriada a ausência de linha acima do nome do signatário.", "Verifica-se inversão entre a data de expedição e a descrição do expediente.", "O documento tem a mesma finalidade comunicativa que uma exposição de motivos."] as [string, string, string, string, string], gabarito: 'C', explicacao: "Alternativa correta: C. no ofício, não é exigida linha acima do nome do signatário; a identificação aparece adequadamente abaixo do fecho, conforme o padrão apresentado.",
+    erroComum: 'Responder pela intuição sem confrontar cada alternativa com o texto-base, com a regra formal ou com a hipótese legal específica.',
+    conceito: "Estrutura e finalidade do ofício cobrado em questão oficial de múltipla escolha.", armadilha: 'A banca usa alternativas próximas e depende de distinções finas de interpretação, lógica, estatística ou regime jurídico.',
+    estrategia: 'Identifique primeiro o eixo da questão, elimine exageros e confira a alternativa completa com a informação oficial antes de responder.',
+  }),
+  itemPcpb2021EscrivaoCg({
+    numero: 9, disciplinaId: 'raciocinio-logico', disciplinaNome: 'Raciocínio Lógico e Estatística', topicoId: 'pcpb2021escrivao-cg-q9', topicoNome: "Razão, proporção e sistema de preços", enunciado: "A empresa Vila Real comercializa três tipos de vinho: Real Prata, Real Ouro e Real Premium. O preço de uma garrafa de Real Ouro é igual ao dobro do preço de uma garrafa de Real Prata. Além disso, uma garrafa de Real Ouro é também igual à metade do preço de uma garrafa de Real Premium. No ano passado, essa empresa vendeu mil garrafas de cada um dos três tipos de vinho, tendo obtido uma receita de 350 mil reais. A partir dessas informações, conclui-se que o preço de",
+    alternativas: ["uma garrafa de vinho Real Prata é superior a R$ 62,00.", "três garrafas de vinho de tipos diferentes é superior a R$ 387,00.", "uma garrafa de vinho Real Ouro é inferior a R$ 93,00.", "uma garrafa de vinho Real Premium é superior a R$ 187,00.", "duas garrafas de vinho, sendo uma do Real Prata e outra de Real Premium, é inferior a R$ 245,00."] as [string, string, string, string, string], gabarito: 'D', explicacao: "Alternativa correta: D. se o Real Prata custa x, o Real Ouro custa 2x e o Premium, 4x; mil garrafas de cada um totalizam 7.000x = R$ 350 mil, logo x = R$ 50 e o Premium custa R$ 200, superior a R$ 187.",
+    erroComum: 'Responder pela intuição sem confrontar cada alternativa com o texto-base, com a regra formal ou com a hipótese legal específica.',
+    conceito: "Razão, proporção e sistema de preços cobrado em questão oficial de múltipla escolha.", armadilha: 'A banca usa alternativas próximas e depende de distinções finas de interpretação, lógica, estatística ou regime jurídico.',
+    estrategia: 'Identifique primeiro o eixo da questão, elimine exageros e confira a alternativa completa com a informação oficial antes de responder.',
+  }),
+  itemPcpb2021EscrivaoCg({
+    numero: 10, disciplinaId: 'raciocinio-logico', disciplinaNome: 'Raciocínio Lógico e Estatística', topicoId: 'pcpb2021escrivao-cg-q10', topicoNome: "Formalização de proposição conjuntiva", enunciado: "A Democracia e a Justiça Social estão sempre lado a lado, e a Justiça Social é consequência direta do nível de maturidade da sociedade e do aprendizado do significado de ser humano. Considerando-se os conectivos lógicos usuais e assumindo-se que as letras maiúsculas P, Q, R e S representem proposições lógicas, o texto precedente pode ser expresso corretamente pela seguinte proposição lógica:",
+    alternativas: ["P.", "P ∧ Q.", "P ∧ (Q ⇒ R).", "(P ∧ Q) ⇒ R.", "(P ∧ Q) ⇒ (R ∧ S)."] as [string, string, string, string, string], gabarito: 'B', explicacao: "Alternativa correta: B. o enunciado condensa o texto em duas proposições unidas por “e”: a convivência entre democracia e justiça social e a afirmação de que a justiça resulta da maturidade/aprendizado humano; portanto, a forma é P ∧ Q.",
+    erroComum: 'Responder pela intuição sem confrontar cada alternativa com o texto-base, com a regra formal ou com a hipótese legal específica.',
+    conceito: "Formalização de proposição conjuntiva cobrado em questão oficial de múltipla escolha.", armadilha: 'A banca usa alternativas próximas e depende de distinções finas de interpretação, lógica, estatística ou regime jurídico.',
+    estrategia: 'Identifique primeiro o eixo da questão, elimine exageros e confira a alternativa completa com a informação oficial antes de responder.',
+  }),
+  itemPcpb2021EscrivaoCg({
+    numero: 11, disciplinaId: 'raciocinio-logico', disciplinaNome: 'Raciocínio Lógico e Estatística', topicoId: 'pcpb2021escrivao-cg-q11', topicoNome: "Tabela-verdade de conjunção e disjunção", enunciado: "Considere os conectivos lógicos usuais e assuma que as letras maiúsculas P, Q e R representam proposições lógicas; considere também as primeiras três colunas da tabela-verdade da proposição lógica (P ∧ Q) ∨ R. A tabela oficial apresenta as combinações de P, Q e R na ordem: VVV, VVF, VFV, VFF, FVV, FVF, FFV e FFF. A partir dessas informações, infere-se que a última coluna da tabela-verdade, correspondente a (P ∧ Q) ∨ R, apresenta valores V ou F, de cima para baixo, na seguinte sequência",
+    alternativas: ["V F V F F V V F.", "V V F F V V V F.", "V V F V F V F V.", "V V V F V F V F.", "V V V V V F F F."] as [string, string, string, string, string], gabarito: 'D', explicacao: "Alternativa correta: D. calculando (P ∧ Q) ∨ R nas oito linhas VVV, VVF, VFV, VFF, FVV, FVF, FFV, FFF obtém-se V, V, V, F, V, F, V, F.",
+    erroComum: 'Responder pela intuição sem confrontar cada alternativa com o texto-base, com a regra formal ou com a hipótese legal específica.',
+    conceito: "Tabela-verdade de conjunção e disjunção cobrado em questão oficial de múltipla escolha.", armadilha: 'A banca usa alternativas próximas e depende de distinções finas de interpretação, lógica, estatística ou regime jurídico.',
+    estrategia: 'Identifique primeiro o eixo da questão, elimine exageros e confira a alternativa completa com a informação oficial antes de responder.',
+  }),
+  itemPcpb2021EscrivaoCg({
+    numero: 12, disciplinaId: 'raciocinio-logico', disciplinaNome: 'Raciocínio Lógico e Estatística', topicoId: 'pcpb2021escrivao-cg-q12', topicoNome: "Função densidade de probabilidade uniforme", enunciado: "Se a função de densidade de probabilidade de uma variável aleatória contínua X é f(x) = 1/10, se 0 < x ≤ 10; f(x) = 0, se x ≤ 0 ou x > 10, então a probabilidade P(X < 10) é igual a",
+    alternativas: ["0.", "0,10.", "0,90.", "0,95.", "1,00."] as [string, string, string, string, string], gabarito: 'E', explicacao: "Alternativa correta: E. a densidade vale 1/10 no intervalo (0,10]; como a distribuição é contínua, P(X<10)=1, pois o ponto x=10 tem probabilidade zero.",
+    erroComum: 'Responder pela intuição sem confrontar cada alternativa com o texto-base, com a regra formal ou com a hipótese legal específica.',
+    conceito: "Função densidade de probabilidade uniforme cobrado em questão oficial de múltipla escolha.", armadilha: 'A banca usa alternativas próximas e depende de distinções finas de interpretação, lógica, estatística ou regime jurídico.',
+    estrategia: 'Identifique primeiro o eixo da questão, elimine exageros e confira a alternativa completa com a informação oficial antes de responder.',
+  }),
+  itemPcpb2021EscrivaoCg({
+    numero: 13, disciplinaId: 'raciocinio-logico', disciplinaNome: 'Raciocínio Lógico e Estatística', topicoId: 'pcpb2021escrivao-cg-q13', topicoNome: "Estimador não viciado", enunciado: "Se T for um estimador de um parâmetro populacional θ tal que E(T) = θ, então se diz que T é um estimador",
+    alternativas: ["consistente.", "suficiente.", "não viciado.", "intervalar.", "de máxima verossimilhança."] as [string, string, string, string, string], gabarito: 'C', explicacao: "Alternativa correta: C. quando E(T)=θ, o estimador T tem valor esperado igual ao parâmetro estimado, definição de estimador não viciado.",
+    erroComum: 'Responder pela intuição sem confrontar cada alternativa com o texto-base, com a regra formal ou com a hipótese legal específica.',
+    conceito: "Estimador não viciado cobrado em questão oficial de múltipla escolha.", armadilha: 'A banca usa alternativas próximas e depende de distinções finas de interpretação, lógica, estatística ou regime jurídico.',
+    estrategia: 'Identifique primeiro o eixo da questão, elimine exageros e confira a alternativa completa com a informação oficial antes de responder.',
+  }),
+  itemPcpb2021EscrivaoCg({
+    numero: 14, disciplinaId: 'raciocinio-logico', disciplinaNome: 'Raciocínio Lógico e Estatística', topicoId: 'pcpb2021escrivao-cg-q14', topicoNome: "Amostragem estratificada", enunciado: "Uma população de 100.000 indivíduos foi segmentada em faixas etárias conforme mostra a tabela a seguir: faixa I — idade ≤ 18 anos, 30.000 indivíduos; faixa II — 18 anos < idade ≤ 40 anos, 60.000 indivíduos; faixa III — idade > 40 anos, 10.000 indivíduos; total 100.000. Um levantamento estatístico será efetuado por amostragem, sorteando-se aleatoriamente 30, 60 e 10 indivíduos que se encontram, respectivamente, nas faixas etárias I, II, III. Nessa situação hipotética, o desenho amostral descrito caracteriza-se como uma amostragem aleatória",
+    alternativas: ["simples com reposição.", "estratificada.", "sistemática.", "por conglomerados.", "simples sem reposição."] as [string, string, string, string, string], gabarito: 'B', explicacao: "Alternativa correta: B. a população foi dividida em três estratos etários proporcionais e a amostra sorteou quantidades proporcionais em cada estrato, caracterizando amostragem estratificada.",
+    erroComum: 'Responder pela intuição sem confrontar cada alternativa com o texto-base, com a regra formal ou com a hipótese legal específica.',
+    conceito: "Amostragem estratificada cobrado em questão oficial de múltipla escolha.", armadilha: 'A banca usa alternativas próximas e depende de distinções finas de interpretação, lógica, estatística ou regime jurídico.',
+    estrategia: 'Identifique primeiro o eixo da questão, elimine exageros e confira a alternativa completa com a informação oficial antes de responder.',
+  }),
+  itemPcpb2021EscrivaoCg({
+    numero: 15, disciplinaId: 'constitucional', disciplinaNome: 'Direito Constitucional', topicoId: 'pcpb2021escrivao-cg-q15', topicoNome: "Perda e cancelamento da naturalização", enunciado: "Aquele que obtiver a nacionalidade brasileira fraudulentamente, inclusive assinando declaração falsa de que nunca foi condenado nem respondeu a processo de qualquer natureza no Brasil ou no exterior, poderá",
+    alternativas: ["ter a naturalização anulada após procedimento administrativo que apurar a existência de erro.", "perder a nacionalidade, por meio de processo administrativo e formalização mediante decreto presidencial.", "ter cancelada a naturalização somente pela via judicial.", "ter cancelado o deferimento da naturalização por meio de ato administrativo do ministro de Estado da Justiça.", "ter revisto ou anulado o ato de naturalização pelo ministro de Estado da Justiça."] as [string, string, string, string, string], gabarito: 'C', explicacao: "Alternativa correta: C. a Constituição prevê o cancelamento da naturalização adquirida mediante fraude por sentença judicial, razão pela qual a via judicial é a correta.",
+    erroComum: 'Responder pela intuição sem confrontar cada alternativa com o texto-base, com a regra formal ou com a hipótese legal específica.',
+    conceito: "Perda e cancelamento da naturalização cobrado em questão oficial de múltipla escolha.", armadilha: 'A banca usa alternativas próximas e depende de distinções finas de interpretação, lógica, estatística ou regime jurídico.',
+    estrategia: 'Identifique primeiro o eixo da questão, elimine exageros e confira a alternativa completa com a informação oficial antes de responder.',
+  }),
+  itemPcpb2021EscrivaoCg({
+    numero: 16, disciplinaId: 'constitucional', disciplinaNome: 'Direito Constitucional', topicoId: 'pcpb2021escrivao-cg-q16', topicoNome: "Presunção de inocência e prisão cautelar", enunciado: "À luz da orientação prevalente no STF acerca da garantia fundamental de que ninguém será considerado culpado até o trânsito em julgado de sentença penal condenatória, assinale a opção correta.",
+    alternativas: ["Observado o devido processo legal, a decisão condenatória em segunda instância afasta o princípio da presunção de inocência e abre o caminho para a execução da pena.", "Não é cabível a prisão após julgamento em segunda instância, independentemente de decisão judicial que afirme a necessidade da custódia cautelar.", "Poderá ocorrer a prisão independentemente do trânsito em julgado da sentença penal condenatória, bastando a obediência ao devido processo legal, que se cumpre com o esgotamento da matéria de fato nas instâncias ordinárias.", "A execução provisória de acórdão penal condenatório proferido em grau de apelação, ainda que sujeito a recurso especial ou extraordinário, não compromete o princípio constitucional da presunção de inocência.", "A prisão para execução da pena só poderá ser determinada após o trânsito em julgado da sentença penal condenatória; porém, havendo necessidade e fundamentação, a segregação cautelar poderá ser determinada a qualquer momento, mesmo antes da prolação de sentença ou do julgamento do recurso em segunda instância."] as [string, string, string, string, string], gabarito: 'E', explicacao: "Alternativa correta: E. o STF exige trânsito em julgado para execução penal definitiva, mas admite prisão cautelar fundamentada em qualquer momento, inclusive antes da sentença ou do julgamento do recurso.",
+    erroComum: 'Responder pela intuição sem confrontar cada alternativa com o texto-base, com a regra formal ou com a hipótese legal específica.',
+    conceito: "Presunção de inocência e prisão cautelar cobrado em questão oficial de múltipla escolha.", armadilha: 'A banca usa alternativas próximas e depende de distinções finas de interpretação, lógica, estatística ou regime jurídico.',
+    estrategia: 'Identifique primeiro o eixo da questão, elimine exageros e confira a alternativa completa com a informação oficial antes de responder.',
+  }),
+  itemPcpb2021EscrivaoCg({
+    numero: 17, disciplinaId: 'constitucional', disciplinaNome: 'Direito Constitucional', topicoId: 'pcpb2021escrivao-cg-q17', topicoNome: "Direitos sociais e servidores da segurança pública", enunciado: "Direitos sociais, como o exercício do direito de greve, a sindicalização e a associação profissional, são garantias constitucionais, porém, para os servidores militares, integrantes da segurança pública, é vedado o direito de",
+    alternativas: ["greve para os policiais e bombeiros militares e militares das Forças Armadas, sendo-lhes permitida a sindicalização.", "greve para os policiais militares e civis e permitida a associação profissional.", "greve, sob qualquer forma ou modalidade, a todos os servidores públicos que atuem diretamente na área de segurança pública, sendo-lhes permitida a sindicalização.", "sindicalização para os policiais militares e policiais rodoviários federais, sendo-lhes permitida a associação profissional.", "sindicalização para os bombeiros militares e bombeiros civis e permitida a associação profissional."] as [string, string, string, string, string], gabarito: 'B', explicacao: "Alternativa correta: B. o gabarito definitivo adotou a leitura restritiva das carreiras policiais da segurança pública quanto à greve, preservando a possibilidade de associação profissional; as demais opções estendem indevidamente a vedação ou confundem militares estaduais, Forças Armadas e policiais civis.",
+    erroComum: 'Responder pela intuição sem confrontar cada alternativa com o texto-base, com a regra formal ou com a hipótese legal específica.',
+    conceito: "Direitos sociais e servidores da segurança pública cobrado em questão oficial de múltipla escolha.", armadilha: 'A banca usa alternativas próximas e depende de distinções finas de interpretação, lógica, estatística ou regime jurídico.',
+    estrategia: 'Identifique primeiro o eixo da questão, elimine exageros e confira a alternativa completa com a informação oficial antes de responder.',
+  }),
+  itemPcpb2021EscrivaoCg({
+    numero: 19, disciplinaId: 'legislacao-especial', disciplinaNome: 'Legislação Institucional de Polícia Civil', topicoId: 'pcpb2021escrivao-cg-q19', topicoNome: "Estatuto da Polícia Civil da Paraíba — suspensão", enunciado: "Três policiais civis cometeram as seguintes condutas, pela primeira vez, durante o exercício de suas funções policiais: • Frederico praticou usura; • Carlos provocou veladamente animosidade entre servidores policiais; • Rafael usou violência desnecessária. Nessas situações meramente hipotéticas, caso os policiais fossem regidos pela Lei Estadual Complementar n.º 85/2008 e suas alterações (Lei Orgânica e Estatuto da Polícia Civil da Paraíba), a sanção administrativa de suspensão de até noventa dias poderia ser aplicada a",
+    alternativas: ["Frederico, Carlos e Rafael.", "Frederico e Carlos, somente.", "Carlos e Rafael, somente.", "Rafael, somente.", "Frederico, somente."] as [string, string, string, string, string], gabarito: 'B', explicacao: "Alternativa correta: B. pela sistemática disciplinar estadual cobrada, praticar usura e provocar veladamente animosidade entre servidores comportam suspensão de até noventa dias; o uso desnecessário de violência tem consequência disciplinar específica distinta, associada ao afastamento compulsório, e não entra na hipótese da questão.",
+    erroComum: 'Responder pela intuição sem confrontar cada alternativa com o texto-base, com a regra formal ou com a hipótese legal específica.',
+    conceito: "Estatuto da Polícia Civil da Paraíba — suspensão cobrado em questão oficial de múltipla escolha.", armadilha: 'A banca usa alternativas próximas e depende de distinções finas de interpretação, lógica, estatística ou regime jurídico.',
+    estrategia: 'Identifique primeiro o eixo da questão, elimine exageros e confira a alternativa completa com a informação oficial antes de responder.',
+  }),
+  itemPcpb2021EscrivaoCg({
+    numero: 20, disciplinaId: 'legislacao-especial', disciplinaNome: 'Legislação Institucional de Polícia Civil', topicoId: 'pcpb2021escrivao-cg-q20', topicoNome: "Reintegração de servidor público demitido", enunciado: "Um servidor público do estado da Paraíba foi demitido e, após transitar em julgado, sentença judicial invalidou a sua demissão. Nessa situação hipotética, se o cargo que ocupava não tiver sido extinto, o servidor deverá ser",
+    alternativas: ["revertido.", "reconduzido.", "reintegrado.", "readaptado.", "posto em disponibilidade."] as [string, string, string, string, string], gabarito: 'C', explicacao: "Alternativa correta: C. invalidada judicialmente a demissão e não extinto o cargo, a forma de retorno do servidor é a reintegração, com ressarcimento das vantagens quando cabível.",
+    erroComum: 'Responder pela intuição sem confrontar cada alternativa com o texto-base, com a regra formal ou com a hipótese legal específica.',
+    conceito: "Reintegração de servidor público demitido cobrado em questão oficial de múltipla escolha.", armadilha: 'A banca usa alternativas próximas e depende de distinções finas de interpretação, lógica, estatística ou regime jurídico.',
+    estrategia: 'Identifique primeiro o eixo da questão, elimine exageros e confira a alternativa completa com a informação oficial antes de responder.',
+  }),
+];
+
 function itemPmsc2023Soldado(args: Omit<ItemMcOficialInput, 'id' | 'concursoAlvo' | 'banca' | 'concursoOrigem' | 'cargoOrigem' | 'ano' | 'fonte'>): Questao {
   return itemMcOficial({
     ...args,
@@ -51340,6 +51486,7 @@ export const QUESTOES_REAIS_OFICIAIS: Questao[] = [
   ...QUESTOES_REAIS_PCPB_2021_AGENTE_ESP_Q21_Q40_VALIDAS,
   ...QUESTOES_REAIS_PCPB_2021_AGENTE_ESP_Q41_Q60_VALIDAS,
   ...QUESTOES_REAIS_PCPB_2021_AGENTE_ESP_Q61_Q80_VALIDAS,
+  ...QUESTOES_REAIS_PCPB_2021_ESCRIVAO_CG_VALIDAS,
   ...QUESTOES_REAIS_SDSPE_2016_DELEGADO_Q61_Q80,
   ...QUESTOES_REAIS_SDSPE_2016_DELEGADO_Q41_Q60,
   ...QUESTOES_REAIS_SDSPE_2016_DELEGADO_Q21_Q40,
