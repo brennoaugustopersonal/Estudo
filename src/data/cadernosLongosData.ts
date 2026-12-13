@@ -88,6 +88,7 @@ import {
   QUESTOES_REAIS_PCCE_2025_DELEGADO_Q1_Q20,
   QUESTOES_REAIS_PCCE_2025_DELEGADO_Q21_Q40,
   QUESTOES_REAIS_PCCE_2025_DELEGADO_Q41_Q60,
+  QUESTOES_REAIS_PCCE_2025_DELEGADO_Q61_Q80,
   QUESTOES_REAIS_SDSPE_2016_DELEGADO_Q61_Q80,
   QUESTOES_REAIS_SDSPE_2016_DELEGADO_Q41_Q60,
   QUESTOES_REAIS_SDSPE_2016_DELEGADO_Q21_Q40,
@@ -7204,6 +7205,15 @@ const CADERNOS_COMPLETOS_RAW: CadernoCompletoRaw[] = [
     textosBase: [{ id: 'txt-real-pcce2025-delegado-q41-q60', titulo: 'Questões 41 a 60', referencia: 'Caderno oficial Cebraspe PC/CE Delegado 2025 — questões 41 a 60', categoria: 'LEGISLACAO_ESPECIAL', paragrafos: ['Questões válidas incluídas: 41 a 46 e 49 a 60.', 'Questões 47 e 48 excluídas por anulação oficial definitiva.', 'Gabarito definitivo oficial Cebraspe verificado nas questões válidas.'] }],
     blocos: [{ id: 'bloco-real-pcce2025-delegado-q41-q60', nome: 'Questões 41–60 — Penal especial, Medicina Legal e Criminologia', descricao: 'Leis penais especiais, transação penal, exames periciais, tanatologia e teorias criminológicas.', notaMinimaBloco: 9, questoesIds: QUESTOES_REAIS_PCCE_2025_DELEGADO_Q41_Q60.map((q) => q.id) }],
     questoes: QUESTOES_REAIS_PCCE_2025_DELEGADO_Q41_Q60.map((q) => ({ ...q, textoBaseId: 'txt-real-pcce2025-delegado-q41-q60', blocoId: 'bloco-real-pcce2025-delegado-q41-q60' })),
+  },
+
+  {
+    id: 'caderno-real-pcce2025-delegado-q61-q80', concursoId: 'pmma-soldado', titulo: 'Simulado Real PC/CE Delegado 2025 — q61 a q80',
+    subtitulo: 'Recorte oficial verificado Cebraspe do cargo Delegado: Criminologia, Civil, Empresarial e Processual Civil.',
+    banca: 'CEBRASPE / CESPE', anoReferencia: 2025, formato: 'MULTIPLA_ESCOLHA', duracaoMinutos: 57, fatorPenalidade: 0, notaCortePercentual: 50,
+    textosBase: [{ id: 'txt-real-pcce2025-delegado-q61-q80', titulo: 'Questões 61 a 80', referencia: 'Caderno oficial Cebraspe PC/CE Delegado 2025 — questões 61 a 80', categoria: 'LEGISLACAO_ESPECIAL', paragrafos: ['Questões válidas incluídas: 61 a 66, 68 a 71, 73 a 78 e 80.', 'Questões 67, 72 e 79 excluídas por anulação oficial definitiva.', 'Gabarito definitivo oficial Cebraspe verificado nas questões válidas.'] }],
+    blocos: [{ id: 'bloco-real-pcce2025-delegado-q61-q80', nome: 'Questões 61–80 — Criminologia, Civil, Empresarial e Processual Civil', descricao: 'Teorias criminológicas, pessoa natural, sociedades, falência, títulos de crédito, competência, tutelas e provas cíveis.', notaMinimaBloco: 9, questoesIds: QUESTOES_REAIS_PCCE_2025_DELEGADO_Q61_Q80.map((q) => q.id) }],
+    questoes: QUESTOES_REAIS_PCCE_2025_DELEGADO_Q61_Q80.map((q) => ({ ...q, textoBaseId: 'txt-real-pcce2025-delegado-q61-q80', blocoId: 'bloco-real-pcce2025-delegado-q61-q80' })),
   },
 
 ];
