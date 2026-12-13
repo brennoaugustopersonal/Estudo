@@ -138,6 +138,7 @@ import {
   QUESTOES_REAIS_PMRO_2022_OFICIAL_Q21_Q30,
   QUESTOES_REAIS_PMRO_2022_OFICIAL_Q31_Q40_VALIDAS,
   QUESTOES_REAIS_PMRO_2022_OFICIAL_Q41_Q50,
+  QUESTOES_REAIS_PMRO_2022_OFICIAL_Q51_Q60,
   QUESTOES_REAIS_PMRO_2022_OFICIAL_Q11_Q20,
   QUESTOES_REAIS_SDSPE_2016_DELEGADO_Q61_Q80,
   QUESTOES_REAIS_SDSPE_2016_DELEGADO_Q41_Q60,
@@ -7612,6 +7613,14 @@ const CADERNOS_COMPLETOS_RAW: CadernoCompletoRaw[] = [
     textosBase: [],
     blocos: [{ id: 'bloco-real-pmro2022-oficial-q41-q50', nome: "Questões 41–50 — Legislação especial e Administrativo", descricao: "Lei de drogas, Maria da Penha, administração pública, fontes, atos, decadência e poder de polícia.", notaMinimaBloco: 5, questoesIds: QUESTOES_REAIS_PMRO_2022_OFICIAL_Q41_Q50.map((q) => q.id) }],
     questoes: QUESTOES_REAIS_PMRO_2022_OFICIAL_Q41_Q50.map((q) => ({ ...q, blocoId: 'bloco-real-pmro2022-oficial-q41-q50' })),
+  },
+  {
+    id: 'caderno-real-pmro2022-oficial-q51-q60', concursoId: 'pcma-investigador', titulo: "Simulado Real PM/RO Oficial 2022 — q51 a q60",
+    subtitulo: "Recorte oficial verificado Cebraspe de Direito Administrativo.",
+    banca: 'CEBRASPE / CESPE', anoReferencia: 2022, formato: 'MULTIPLA_ESCOLHA', duracaoMinutos: 20, fatorPenalidade: 0, notaCortePercentual: 50,
+    textosBase: [],
+    blocos: [{ id: 'bloco-real-pmro2022-oficial-q51-q60', nome: "Questões 51–60 — Direito Administrativo", descricao: "Abuso de poder, publicidade, responsabilidade civil, recursos, ação popular, improbidade, processo administrativo e licitações.", notaMinimaBloco: 5, questoesIds: QUESTOES_REAIS_PMRO_2022_OFICIAL_Q51_Q60.map((q) => q.id) }],
+    questoes: QUESTOES_REAIS_PMRO_2022_OFICIAL_Q51_Q60.map((q) => ({ ...q, blocoId: 'bloco-real-pmro2022-oficial-q51-q60' })),
   },
   {
     id: 'caderno-real-pcal2021-agente-q101-q110', concursoId: 'pcma-investigador', titulo: 'Simulado Real PC/AL Agente 2021 — q101 a q110',
