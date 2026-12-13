@@ -168,6 +168,7 @@ import {
   QUESTOES_REAIS_PMSC_2023_SOLDADO_Q31_Q40,
   QUESTOES_REAIS_PMSC_2023_SOLDADO_Q41_Q58,
   QUESTOES_REAIS_PMPA_2023_CFP_Q1_Q20,
+  QUESTOES_REAIS_PMPA_2023_CFP_Q21_Q40,
   QUESTOES_REAIS_FGV_PCRN_2020_DELEGADO_Q1_Q10,
   QUESTOES_REAIS_FGV_PCRN_2020_DELEGADO_Q11_Q20,
   QUESTOES_REAIS_FGV_PCRN_2020_DELEGADO_Q21_Q30,
@@ -304,7 +305,7 @@ import {
 import { CADERNOS_COMPLETOS_DATA } from '../data/cadernosLongosData';
 
 test('questões reais oficiais possuem procedência, gabarito e comentário por alternativa', () => {
-  assert.equal(QUESTOES_REAIS_OFICIAIS.length, 2925);
+  assert.equal(QUESTOES_REAIS_OFICIAIS.length, 2943);
   assert.ok(QUESTOES_REAIS_OFICIAIS.every((q) => q.tipo === 'REAL'));
   assert.ok(QUESTOES_REAIS_OFICIAIS.every((q) => q.fonteOficialUrl.startsWith('https://')));
   assert.ok(QUESTOES_REAIS_OFICIAIS.every((q) => q.explicacao.length > 40));
@@ -313,7 +314,7 @@ test('questões reais oficiais possuem procedência, gabarito e comentário por 
   assert.ok(QUESTOES_REAIS_OFICIAIS.every((q) => idsBanco.has(q.id)), 'todas as questões reais devem entrar no banco geral');
   assert.equal(
     QUESTOES_DATA.filter((q) => q.tipo === 'REAL').length,
-    2925,
+    2943,
     'somente questões com caderno e gabarito oficial verificados podem permanecer como REAL'
   );
 
@@ -1428,3 +1429,6 @@ assert.deepEqual(QUESTOES_REAIS_PMSC_2023_SOLDADO_Q41_Q58.map((q) => q.gabaritoO
 
 assert.deepEqual(QUESTOES_REAIS_PMPA_2023_CFP_Q1_Q20.map((q) => q.numeroOriginal), [2,4,5,6,7,8,9,10,11,12,14,15,16,17,18,19]);
 assert.deepEqual(QUESTOES_REAIS_PMPA_2023_CFP_Q1_Q20.map((q) => q.gabaritoOficial), ['B','A','C','E','E','D','A','D','E','D','D','E','C','A','E','D']);
+
+assert.deepEqual(QUESTOES_REAIS_PMPA_2023_CFP_Q21_Q40.map((q) => q.numeroOriginal), [21,22,23,24,25,26,27,28,29,30,31,32,33,34,36,38,39,40]);
+assert.deepEqual(QUESTOES_REAIS_PMPA_2023_CFP_Q21_Q40.map((q) => q.gabaritoOficial), ['D','E','C','A','C','D','C','B','E','C','A','D','E','A','E','C','E','D']);

@@ -74,6 +74,7 @@ import {
   QUESTOES_REAIS_PMSC_2023_SOLDADO_Q31_Q40,
   QUESTOES_REAIS_PMSC_2023_SOLDADO_Q41_Q58,
   QUESTOES_REAIS_PMPA_2023_CFP_Q1_Q20,
+  QUESTOES_REAIS_PMPA_2023_CFP_Q21_Q40,
   QUESTOES_REAIS_FGV_PCRN_2020_DELEGADO_Q1_Q10,
   QUESTOES_REAIS_FGV_PCRN_2020_DELEGADO_Q11_Q20,
   QUESTOES_REAIS_FGV_PCRN_2020_DELEGADO_Q21_Q30,
@@ -6961,6 +6962,15 @@ const CADERNOS_COMPLETOS_RAW: CadernoCompletoRaw[] = [
     ],
     blocos: [{ id: 'bloco-real-pmpa2023-q1-q20', nome: 'Questões 1–20 — Conhecimentos Básicos', descricao: 'Interpretação, gramática, Internet, LibreOffice, malwares, porcentagem, conjuntos e lógica proposicional.', notaMinimaBloco: 8, questoesIds: QUESTOES_REAIS_PMPA_2023_CFP_Q1_Q20.map((q) => q.id) }],
     questoes: QUESTOES_REAIS_PMPA_2023_CFP_Q1_Q20.map((q) => ({ ...q, textoBaseId: q.numeroOriginal <= 7 ? 'txt-real-pmpa2023-cb1a1i' : q.numeroOriginal <= 10 ? 'txt-real-pmpa2023-cb1a1ii' : q.numeroOriginal === 19 ? 'txt-real-pmpa2023-cb1a3' : undefined, blocoId: 'bloco-real-pmpa2023-q1-q20' })),
+  },
+
+  {
+    id: 'caderno-real-pmpa2023-cfp-q21-q40', concursoId: 'pmma-soldado', titulo: 'Simulado Real PMPA Praças 2023 — Específicos q21 a q40',
+    subtitulo: 'Recorte oficial verificado Cebraspe da prova PMPA CFP 2023: Constitucional, Administração, Penal e Processual Penal.',
+    banca: 'CEBRASPE / CESPE', anoReferencia: 2023, formato: 'MULTIPLA_ESCOLHA', duracaoMinutos: 54, fatorPenalidade: 0, notaCortePercentual: 50,
+    textosBase: [{ id: 'txt-real-pmpa2023-q21-q40', titulo: 'Conhecimentos Específicos — questões 21 a 40', referencia: 'Caderno oficial Cebraspe PMPA CFP 2023 — questões 21 a 40', categoria: 'LEGISLACAO_ESPECIAL', paragrafos: ['Questões incluídas: 21 a 34, 36 e 38 a 40.', 'Questões 35 e 37 excluídas por anulação oficial definitiva.', 'Gabarito definitivo oficial Cebraspe verificado nas questões válidas.'] }],
+    blocos: [{ id: 'bloco-real-pmpa2023-q21-q40', nome: 'Questões 21–40 — Constitucional, Administrativo e Penal', descricao: 'Defesa do Estado, direitos fundamentais, organização administrativa, poder de polícia, crimes e flagrante.', notaMinimaBloco: 9, questoesIds: QUESTOES_REAIS_PMPA_2023_CFP_Q21_Q40.map((q) => q.id) }],
+    questoes: QUESTOES_REAIS_PMPA_2023_CFP_Q21_Q40.map((q) => ({ ...q, textoBaseId: 'txt-real-pmpa2023-q21-q40', blocoId: 'bloco-real-pmpa2023-q21-q40' })),
   },
 
 ];
