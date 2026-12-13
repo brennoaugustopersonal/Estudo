@@ -75,6 +75,7 @@ import {
   QUESTOES_REAIS_PMSC_2023_SOLDADO_Q41_Q58,
   QUESTOES_REAIS_PMPA_2023_CFP_Q1_Q20,
   QUESTOES_REAIS_PMPA_2023_CFP_Q21_Q40,
+  QUESTOES_REAIS_PMPA_2023_CFP_Q41_Q60,
   QUESTOES_REAIS_FGV_PCRN_2020_DELEGADO_Q1_Q10,
   QUESTOES_REAIS_FGV_PCRN_2020_DELEGADO_Q11_Q20,
   QUESTOES_REAIS_FGV_PCRN_2020_DELEGADO_Q21_Q30,
@@ -6971,6 +6972,23 @@ const CADERNOS_COMPLETOS_RAW: CadernoCompletoRaw[] = [
     textosBase: [{ id: 'txt-real-pmpa2023-q21-q40', titulo: 'Conhecimentos Específicos — questões 21 a 40', referencia: 'Caderno oficial Cebraspe PMPA CFP 2023 — questões 21 a 40', categoria: 'LEGISLACAO_ESPECIAL', paragrafos: ['Questões incluídas: 21 a 34, 36 e 38 a 40.', 'Questões 35 e 37 excluídas por anulação oficial definitiva.', 'Gabarito definitivo oficial Cebraspe verificado nas questões válidas.'] }],
     blocos: [{ id: 'bloco-real-pmpa2023-q21-q40', nome: 'Questões 21–40 — Constitucional, Administrativo e Penal', descricao: 'Defesa do Estado, direitos fundamentais, organização administrativa, poder de polícia, crimes e flagrante.', notaMinimaBloco: 9, questoesIds: QUESTOES_REAIS_PMPA_2023_CFP_Q21_Q40.map((q) => q.id) }],
     questoes: QUESTOES_REAIS_PMPA_2023_CFP_Q21_Q40.map((q) => ({ ...q, textoBaseId: 'txt-real-pmpa2023-q21-q40', blocoId: 'bloco-real-pmpa2023-q21-q40' })),
+  },
+
+  {
+    id: 'caderno-real-pmpa2023-cfp-q41-q60', concursoId: 'pmma-soldado', titulo: 'Simulado Real PMPA Praças 2023 — Específicos q41 a q60',
+    subtitulo: 'Recorte oficial verificado Cebraspe da prova PMPA CFP 2023: processo penal militar, legislação especial e direitos humanos.',
+    banca: 'CEBRASPE / CESPE', anoReferencia: 2023, formato: 'MULTIPLA_ESCOLHA', duracaoMinutos: 48, fatorPenalidade: 0, notaCortePercentual: 50,
+    textosBase: [
+      {
+        id: 'txt-real-pmpa2023-1a06',
+        titulo: 'Texto 1A06 — Agressão durante treinamento militar',
+        referencia: 'Texto-base oficial do caderno Cebraspe PMPA CFP 2023',
+        categoria: 'LEGISLACAO_ESPECIAL',
+        paragrafos: ["Durante um treinamento militar, um soldado foi acusado de agredir um colega de tropa, causando-lhe lesões graves."],
+      }
+    ],
+    blocos: [{ id: 'bloco-real-pmpa2023-q41-q60', nome: 'Questões 41–60 — Processo Penal Militar, Legislação e Direitos Humanos', descricao: 'IPM, ação penal militar, crimes hediondos, trânsito, desarmamento, Maria da Penha, ambiente, estatuto e direitos humanos.', notaMinimaBloco: 8, questoesIds: QUESTOES_REAIS_PMPA_2023_CFP_Q41_Q60.map((q) => q.id) }],
+    questoes: QUESTOES_REAIS_PMPA_2023_CFP_Q41_Q60.map((q) => ({ ...q, textoBaseId: q.numeroOriginal === 46 || q.numeroOriginal === 47 ? 'txt-real-pmpa2023-1a06' : undefined, blocoId: 'bloco-real-pmpa2023-q41-q60' })),
   },
 
 ];
