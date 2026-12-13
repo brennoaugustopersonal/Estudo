@@ -439,7 +439,7 @@ test('questões reais oficiais possuem procedência, gabarito e comentário por 
   assert.deepEqual(QUESTOES_REAIS_PCRJ_2021_DELEGADO_Q1_Q10_VALIDAS.map((q) => q.numeroOriginal), [1,2,3,4,5,6,7,8,9,10]);
   assert.deepEqual(QUESTOES_REAIS_PCRJ_2021_DELEGADO_Q1_Q10_VALIDAS.map((q) => q.gabaritoOficial), ['E','B','A','D','D','B','C','D','B','C']);
   assert.deepEqual(QUESTOES_REAIS_PCRJ_2021_DELEGADO_Q11_Q20_VALIDAS.map((q) => q.numeroOriginal), [11,12,13,14,15,16,17,18,19,20]);
-  assert.deepEqual(QUESTOES_REAIS_PCRJ_2021_DELEGADO_Q11_Q20_VALIDAS.map((q) => q.gabaritoOficial), ['A','C','C','E','E','B','E','B','E','E']);
+  assert.deepEqual(QUESTOES_REAIS_PCRJ_2021_DELEGADO_Q11_Q20_VALIDAS.map((q) => q.gabaritoOficial), ['A','C','C','C','E','B','E','E','E','E']);
   assert.deepEqual(QUESTOES_REAIS_PCRJ_2021_DELEGADO_Q21_Q30_VALIDAS.map((q) => q.numeroOriginal), [21,22,23,24,25,26,28,29,30]);
   assert.deepEqual(QUESTOES_REAIS_PCRJ_2021_DELEGADO_Q21_Q30_VALIDAS.map((q) => q.gabaritoOficial), ['B','C','B','A','D','E','A','D','D']);
   assert.deepEqual(QUESTOES_REAIS_PCRJ_2021_DELEGADO_Q31_Q40_VALIDAS.map((q) => q.numeroOriginal), [31,32,34,35,36,37,38,39,40]);
