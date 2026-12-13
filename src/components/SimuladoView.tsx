@@ -1354,6 +1354,20 @@ export const SimuladoView: React.FC = () => {
               </div>
             )}
 
+            {questaoAtiva.imagemBaseUrl && (
+              <figure className="rounded-lg border border-slate-200 bg-white p-3">
+                <img
+                  src={questaoAtiva.imagemBaseUrl}
+                  alt={questaoAtiva.imagemBaseAlt || 'Figura oficial associada à questão'}
+                  className="mx-auto max-w-full object-contain"
+                  loading="lazy"
+                />
+                {questaoAtiva.imagemBaseAlt && (
+                  <figcaption className="mt-2 text-center text-[11px] text-slate-500">{questaoAtiva.imagemBaseAlt}</figcaption>
+                )}
+              </figure>
+            )}
+
             {/* Enunciado Oficial */}
             <div
               className={`text-sm font-medium text-slate-900 leading-relaxed whitespace-pre-line ${
@@ -1899,6 +1913,17 @@ export const SimuladoView: React.FC = () => {
                           )}
                         </div>
                       </div>
+
+                      {q.imagemBaseUrl && (
+                        <figure className="rounded-lg border border-slate-200 bg-white p-2">
+                          <img
+                            src={q.imagemBaseUrl}
+                            alt={q.imagemBaseAlt || 'Figura oficial associada à questão'}
+                            className="mx-auto max-w-full object-contain"
+                            loading="lazy"
+                          />
+                        </figure>
+                      )}
 
                       <div className="text-xs text-slate-900 leading-relaxed font-medium whitespace-pre-line">
                         {q.enunciado}

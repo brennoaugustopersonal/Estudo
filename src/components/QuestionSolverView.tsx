@@ -442,6 +442,20 @@ export const QuestionSolverView: React.FC = () => {
           </div>
         )}
 
+        {questaoAtual.imagemBaseUrl && (
+          <figure className="rounded-lg border border-slate-200 bg-white p-3">
+            <img
+              src={questaoAtual.imagemBaseUrl}
+              alt={questaoAtual.imagemBaseAlt || 'Figura oficial associada à questão'}
+              className="mx-auto max-w-full object-contain"
+              loading="lazy"
+            />
+            {questaoAtual.imagemBaseAlt && (
+              <figcaption className="mt-2 text-center text-[11px] text-slate-500">{questaoAtual.imagemBaseAlt}</figcaption>
+            )}
+          </figure>
+        )}
+
         {/* Enunciado */}
         <div className="text-sm font-medium text-slate-900 leading-relaxed whitespace-pre-line">
           {questaoAtual.enunciado}
