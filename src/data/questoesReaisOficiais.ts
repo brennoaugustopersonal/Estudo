@@ -101,6 +101,10 @@ const FONTES = {
     url: 'https://cdn.cebraspe.org.br/concursos/PC_SE_18_DELEGADO/arquivos/CONHECIMENTOS_ESPECFICOS_MATRIZ.PDF',
     nome: 'Matriz de avaliação oficial Cebraspe — PC/SE 2018, Delegado de Polícia Substituto, Conhecimentos Específicos; gabarito definitivo oficial publicado pela banca',
   },
+  pcse2021Cg: {
+    url: 'https://cdn.cebraspe.org.br/concursos/PC_SE_21/arquivos/605_PCSE_CG1_01.PDF',
+    nome: 'Caderno oficial Cebraspe — PC/SE 2021, Conhecimentos Gerais; gabarito definitivo oficial publicado pela banca',
+  },
   sdspe2016EscrivaoEsp: {
     url: 'https://cdn.cebraspe.org.br/concursos/SDS_PE_16_CIVIL/arquivos/258_SDS_PE_002_01.PDF',
     nome: 'Caderno oficial Cebraspe — SDS/PE 2016, Escrivão de Polícia, Conhecimentos Específicos; gabarito definitivo oficial publicado pela banca',
@@ -46160,6 +46164,288 @@ function itemPcse2018DelegadoCg(args: {
   });
 }
 
+function itemPcse2021Cg(args: {
+  numero: number;
+  disciplinaId: string;
+  disciplinaNome: string;
+  topicoId: string;
+  topicoNome: string;
+  enunciado: string;
+  textoBase?: string;
+  imagemBaseUrl?: string;
+  imagemBaseAlt?: string;
+  gabarito: 'C' | 'E';
+  explicacao: string;
+  erroComum: string;
+  conceito: string;
+  armadilha: string;
+  estrategia: string;
+}): Questao {
+  return questaoReal({
+    id: `real-pcse2021cg-i${args.numero}`,
+    concursoAlvo: ['pcma-investigador'],
+    formato: 'CERTO_ERRADO',
+    banca: 'CEBRASPE / CESPE',
+    concursoOrigem: 'Polícia Civil do Estado de Sergipe (PC/SE)',
+    cargoOrigem: 'Agente de Polícia Judiciária e Escrivão — Conhecimentos Gerais',
+    ano: 2021,
+    numeroOriginal: args.numero,
+    disciplinaId: args.disciplinaId,
+    disciplinaNome: args.disciplinaNome,
+    topicoId: args.topicoId,
+    topicoNome: args.topicoNome,
+    enunciado: args.enunciado,
+    ...(args.textoBase ? { textoBase: args.textoBase } : {}),
+    ...(args.imagemBaseUrl ? { imagemBaseUrl: args.imagemBaseUrl, imagemBaseAlt: args.imagemBaseAlt } : {}),
+    alternativas: alternativasCE(),
+    gabarito: args.gabarito,
+    explicacao: args.explicacao,
+    justificativaAlternativas: {
+      C: args.gabarito === 'C' ? `CERTO. ${args.explicacao}` : `Incorreta. ${args.explicacao}`,
+      E: args.gabarito === 'E' ? `ERRADO. ${args.explicacao}` : `Incorreta. ${args.explicacao}`,
+    },
+    conceitoChave: args.conceito,
+    padraoCobranca: 'Julgamento Certo/Errado oficial com comando compartilhado e validação documental do gabarito definitivo.',
+    padraoErroExplorado: args.erroComum,
+    armadilhaIdentificada: args.armadilha,
+    estrategiaResolucao: args.estrategia,
+    nivelDificuldade: 'Médio',
+    fonte: 'pcse2021Cg',
+  });
+}
+
+export const QUESTOES_REAIS_PCSE_2021_CG_Q1_Q30_VALIDAS: Questao[] = [
+  itemPcse2021Cg({
+    numero: 1, disciplinaId: 'portugues', disciplinaNome: 'Língua Portuguesa', topicoId: 'pcse2021cg-i1', topicoNome: "Interpretação de texto sobre vítimas de stalking", enunciado: "O texto mostra que a lei que tipificou o stalking visa proteger as mulheres da violência de seus companheiros, pois prevê que elas são as únicas vítimas de tal crime.",
+    textoBase: "A palavra stalking, em inglês, significa perseguição, e é o termo utilizado pelo legislador na tipificação de um crime que engloba condutas que atentem contra a liberdade, a intimidade e a dignidade. Entende-se o stalking, ou o crime de perseguição, como um delito que exige uma perseguição reiterada pelo autor, não consentida pela vítima, que lhe cause medo, angústia e sentimentos afins, além de repercutir diretamente na sua vida de maneiras diversas. Embora, em tese, qualquer pessoa possa figurar como vítima desse crime, sabe-se que a mulher é o principal alvo nessa espécie delitiva — não é à toa que a criminalização da referida conduta era, havia tempos, uma das prioridades da bancada feminina da Câmara dos Deputados. Tanto é assim que são utilizadas como exemplo do que seria o stalking as situações em que a mulher é perseguida por um ex-companheiro que não se conforma com o término da relação ou em que alguém possui um sentimento de posse em relação à mulher e não desiste de persegui-la. Tal conduta abrange desde a violência psicológica, que pode causar danos imensuráveis à saúde da vítima, além de problemas no seu próprio cotidiano, no trabalho, na convivência profissional e familiar, até outras formas de violência, que podem culminar em resultados nefastos e irreparáveis. A tipificação do stalking, portanto, é um avanço significativo no combate à violência contra a mulher. Internet: <diplomatique.org.br> (com adaptações).",
+    gabarito: 'E', explicacao: "O item está ERRADO porque o texto afirma que, em tese, qualquer pessoa pode ser vítima de stalking, embora mulheres sejam o principal alvo.",
+    erroComum: 'Julgar apenas pela plausibilidade isolada da frase sem conferir texto-base, histórico regional, regra conceitual ou ciclo temporal exato.',
+    conceito: "Interpretação de texto sobre vítimas de stalking cobrado em item Certo/Errado oficial.", armadilha: 'A banca altera núcleos causais, generalizações, correção gramatical ou posição temporal da sequência.',
+    estrategia: 'Volte ao comando imediatamente anterior e teste cada núcleo factual da proposição contra o texto-base ou a regra específica.',
+  }),
+  itemPcse2021Cg({
+    numero: 2, disciplinaId: 'portugues', disciplinaNome: 'Língua Portuguesa', topicoId: 'pcse2021cg-i2', topicoNome: "Inferência sobre violência e resultado fatal", enunciado: "Infere-se do texto que o stalking abrange formas de violência que podem levar à morte.",
+    textoBase: "A palavra stalking, em inglês, significa perseguição, e é o termo utilizado pelo legislador na tipificação de um crime que engloba condutas que atentem contra a liberdade, a intimidade e a dignidade. Entende-se o stalking, ou o crime de perseguição, como um delito que exige uma perseguição reiterada pelo autor, não consentida pela vítima, que lhe cause medo, angústia e sentimentos afins, além de repercutir diretamente na sua vida de maneiras diversas. Embora, em tese, qualquer pessoa possa figurar como vítima desse crime, sabe-se que a mulher é o principal alvo nessa espécie delitiva — não é à toa que a criminalização da referida conduta era, havia tempos, uma das prioridades da bancada feminina da Câmara dos Deputados. Tanto é assim que são utilizadas como exemplo do que seria o stalking as situações em que a mulher é perseguida por um ex-companheiro que não se conforma com o término da relação ou em que alguém possui um sentimento de posse em relação à mulher e não desiste de persegui-la. Tal conduta abrange desde a violência psicológica, que pode causar danos imensuráveis à saúde da vítima, além de problemas no seu próprio cotidiano, no trabalho, na convivência profissional e familiar, até outras formas de violência, que podem culminar em resultados nefastos e irreparáveis. A tipificação do stalking, portanto, é um avanço significativo no combate à violência contra a mulher. Internet: <diplomatique.org.br> (com adaptações).",
+    gabarito: 'C', explicacao: "O item está CERTO porque o texto menciona violências que podem culminar em resultados nefastos e irreparáveis, o que permite inferir a possibilidade de morte.",
+    erroComum: 'Julgar apenas pela plausibilidade isolada da frase sem conferir texto-base, histórico regional, regra conceitual ou ciclo temporal exato.',
+    conceito: "Inferência sobre violência e resultado fatal cobrado em item Certo/Errado oficial.", armadilha: 'A banca altera núcleos causais, generalizações, correção gramatical ou posição temporal da sequência.',
+    estrategia: 'Volte ao comando imediatamente anterior e teste cada núcleo factual da proposição contra o texto-base ou a regra específica.',
+  }),
+  itemPcse2021Cg({
+    numero: 3, disciplinaId: 'portugues', disciplinaNome: 'Língua Portuguesa', topicoId: 'pcse2021cg-i3', topicoNome: "Inferência sobre autoria legislativa", enunciado: "Conclui-se do texto que as deputadas federais foram as responsáveis por propor a tipificação do stalking, assim como por aprovar a lei mencionada.",
+    textoBase: "A palavra stalking, em inglês, significa perseguição, e é o termo utilizado pelo legislador na tipificação de um crime que engloba condutas que atentem contra a liberdade, a intimidade e a dignidade. Entende-se o stalking, ou o crime de perseguição, como um delito que exige uma perseguição reiterada pelo autor, não consentida pela vítima, que lhe cause medo, angústia e sentimentos afins, além de repercutir diretamente na sua vida de maneiras diversas. Embora, em tese, qualquer pessoa possa figurar como vítima desse crime, sabe-se que a mulher é o principal alvo nessa espécie delitiva — não é à toa que a criminalização da referida conduta era, havia tempos, uma das prioridades da bancada feminina da Câmara dos Deputados. Tanto é assim que são utilizadas como exemplo do que seria o stalking as situações em que a mulher é perseguida por um ex-companheiro que não se conforma com o término da relação ou em que alguém possui um sentimento de posse em relação à mulher e não desiste de persegui-la. Tal conduta abrange desde a violência psicológica, que pode causar danos imensuráveis à saúde da vítima, além de problemas no seu próprio cotidiano, no trabalho, na convivência profissional e familiar, até outras formas de violência, que podem culminar em resultados nefastos e irreparáveis. A tipificação do stalking, portanto, é um avanço significativo no combate à violência contra a mulher. Internet: <diplomatique.org.br> (com adaptações).",
+    gabarito: 'E', explicacao: "O item está ERRADO porque o texto apenas registra que a criminalização era prioridade da bancada feminina, não que as deputadas propuseram e aprovaram a lei.",
+    erroComum: 'Julgar apenas pela plausibilidade isolada da frase sem conferir texto-base, histórico regional, regra conceitual ou ciclo temporal exato.',
+    conceito: "Inferência sobre autoria legislativa cobrado em item Certo/Errado oficial.", armadilha: 'A banca altera núcleos causais, generalizações, correção gramatical ou posição temporal da sequência.',
+    estrategia: 'Volte ao comando imediatamente anterior e teste cada núcleo factual da proposição contra o texto-base ou a regra específica.',
+  }),
+  itemPcse2021Cg({
+    numero: 4, disciplinaId: 'portugues', disciplinaNome: 'Língua Portuguesa', topicoId: 'pcse2021cg-i4', topicoNome: "Substituição de conectivo concessivo", enunciado: "A substituição de “Embora” (no início do segundo parágrafo) por Apesar de manteria a correção gramatical e os sentidos do texto.",
+    textoBase: "A palavra stalking, em inglês, significa perseguição, e é o termo utilizado pelo legislador na tipificação de um crime que engloba condutas que atentem contra a liberdade, a intimidade e a dignidade. Entende-se o stalking, ou o crime de perseguição, como um delito que exige uma perseguição reiterada pelo autor, não consentida pela vítima, que lhe cause medo, angústia e sentimentos afins, além de repercutir diretamente na sua vida de maneiras diversas. Embora, em tese, qualquer pessoa possa figurar como vítima desse crime, sabe-se que a mulher é o principal alvo nessa espécie delitiva — não é à toa que a criminalização da referida conduta era, havia tempos, uma das prioridades da bancada feminina da Câmara dos Deputados. Tanto é assim que são utilizadas como exemplo do que seria o stalking as situações em que a mulher é perseguida por um ex-companheiro que não se conforma com o término da relação ou em que alguém possui um sentimento de posse em relação à mulher e não desiste de persegui-la. Tal conduta abrange desde a violência psicológica, que pode causar danos imensuráveis à saúde da vítima, além de problemas no seu próprio cotidiano, no trabalho, na convivência profissional e familiar, até outras formas de violência, que podem culminar em resultados nefastos e irreparáveis. A tipificação do stalking, portanto, é um avanço significativo no combate à violência contra a mulher. Internet: <diplomatique.org.br> (com adaptações).",
+    gabarito: 'E', explicacao: "O item está ERRADO porque a substituição de Embora por Apesar de altera a construção gramatical exigida no período e não preserva os sentidos originais.",
+    erroComum: 'Julgar apenas pela plausibilidade isolada da frase sem conferir texto-base, histórico regional, regra conceitual ou ciclo temporal exato.',
+    conceito: "Substituição de conectivo concessivo cobrado em item Certo/Errado oficial.", armadilha: 'A banca altera núcleos causais, generalizações, correção gramatical ou posição temporal da sequência.',
+    estrategia: 'Volte ao comando imediatamente anterior e teste cada núcleo factual da proposição contra o texto-base ou a regra específica.',
+  }),
+  itemPcse2021Cg({
+    numero: 5, disciplinaId: 'portugues', disciplinaNome: 'Língua Portuguesa', topicoId: 'pcse2021cg-i5', topicoNome: "Substituição de travessão por ponto final", enunciado: "Feitos os devidos ajustes de maiúsculas e minúsculas, o travessão empregado no segundo parágrafo poderia ser corretamente substituído por ponto final.",
+    textoBase: "A palavra stalking, em inglês, significa perseguição, e é o termo utilizado pelo legislador na tipificação de um crime que engloba condutas que atentem contra a liberdade, a intimidade e a dignidade. Entende-se o stalking, ou o crime de perseguição, como um delito que exige uma perseguição reiterada pelo autor, não consentida pela vítima, que lhe cause medo, angústia e sentimentos afins, além de repercutir diretamente na sua vida de maneiras diversas. Embora, em tese, qualquer pessoa possa figurar como vítima desse crime, sabe-se que a mulher é o principal alvo nessa espécie delitiva — não é à toa que a criminalização da referida conduta era, havia tempos, uma das prioridades da bancada feminina da Câmara dos Deputados. Tanto é assim que são utilizadas como exemplo do que seria o stalking as situações em que a mulher é perseguida por um ex-companheiro que não se conforma com o término da relação ou em que alguém possui um sentimento de posse em relação à mulher e não desiste de persegui-la. Tal conduta abrange desde a violência psicológica, que pode causar danos imensuráveis à saúde da vítima, além de problemas no seu próprio cotidiano, no trabalho, na convivência profissional e familiar, até outras formas de violência, que podem culminar em resultados nefastos e irreparáveis. A tipificação do stalking, portanto, é um avanço significativo no combate à violência contra a mulher. Internet: <diplomatique.org.br> (com adaptações).",
+    gabarito: 'C', explicacao: "O item está CERTO porque o travessão introduz explicação no segundo parágrafo e pode ser substituído por ponto final com os ajustes de maiúsculas e minúsculas.",
+    erroComum: 'Julgar apenas pela plausibilidade isolada da frase sem conferir texto-base, histórico regional, regra conceitual ou ciclo temporal exato.',
+    conceito: "Substituição de travessão por ponto final cobrado em item Certo/Errado oficial.", armadilha: 'A banca altera núcleos causais, generalizações, correção gramatical ou posição temporal da sequência.',
+    estrategia: 'Volte ao comando imediatamente anterior e teste cada núcleo factual da proposição contra o texto-base ou a regra específica.',
+  }),
+  itemPcse2021Cg({
+    numero: 6, disciplinaId: 'portugues', disciplinaNome: 'Língua Portuguesa', topicoId: 'pcse2021cg-i6', topicoNome: "Referência pronominal em texto de stalking", enunciado: "No segundo período do primeiro parágrafo, a forma pronominal “lhe” retoma “autor”.",
+    textoBase: "A palavra stalking, em inglês, significa perseguição, e é o termo utilizado pelo legislador na tipificação de um crime que engloba condutas que atentem contra a liberdade, a intimidade e a dignidade. Entende-se o stalking, ou o crime de perseguição, como um delito que exige uma perseguição reiterada pelo autor, não consentida pela vítima, que lhe cause medo, angústia e sentimentos afins, além de repercutir diretamente na sua vida de maneiras diversas. Embora, em tese, qualquer pessoa possa figurar como vítima desse crime, sabe-se que a mulher é o principal alvo nessa espécie delitiva — não é à toa que a criminalização da referida conduta era, havia tempos, uma das prioridades da bancada feminina da Câmara dos Deputados. Tanto é assim que são utilizadas como exemplo do que seria o stalking as situações em que a mulher é perseguida por um ex-companheiro que não se conforma com o término da relação ou em que alguém possui um sentimento de posse em relação à mulher e não desiste de persegui-la. Tal conduta abrange desde a violência psicológica, que pode causar danos imensuráveis à saúde da vítima, além de problemas no seu próprio cotidiano, no trabalho, na convivência profissional e familiar, até outras formas de violência, que podem culminar em resultados nefastos e irreparáveis. A tipificação do stalking, portanto, é um avanço significativo no combate à violência contra a mulher. Internet: <diplomatique.org.br> (com adaptações).",
+    gabarito: 'E', explicacao: "O item está ERRADO porque a forma pronominal lhe retoma a vítima da perseguição, não o autor do delito.",
+    erroComum: 'Julgar apenas pela plausibilidade isolada da frase sem conferir texto-base, histórico regional, regra conceitual ou ciclo temporal exato.',
+    conceito: "Referência pronominal em texto de stalking cobrado em item Certo/Errado oficial.", armadilha: 'A banca altera núcleos causais, generalizações, correção gramatical ou posição temporal da sequência.',
+    estrategia: 'Volte ao comando imediatamente anterior e teste cada núcleo factual da proposição contra o texto-base ou a regra específica.',
+  }),
+  itemPcse2021Cg({
+    numero: 7, disciplinaId: 'portugues', disciplinaNome: 'Língua Portuguesa', topicoId: 'pcse2021cg-i7', topicoNome: "Reescrita e regência com onde", enunciado: "Sem prejuízo da correção gramatical do texto e de seus sentidos originais, o trecho “as situações em que a mulher é perseguida por um ex-companheiro que não se conforma com o término da relação” (segundo parágrafo) poderia ser reescrito da seguinte forma: aqueles casos onde a mulher é perseguida por ex-companheiro que não é conformado com o fim do relacionamento.",
+    textoBase: "A palavra stalking, em inglês, significa perseguição, e é o termo utilizado pelo legislador na tipificação de um crime que engloba condutas que atentem contra a liberdade, a intimidade e a dignidade. Entende-se o stalking, ou o crime de perseguição, como um delito que exige uma perseguição reiterada pelo autor, não consentida pela vítima, que lhe cause medo, angústia e sentimentos afins, além de repercutir diretamente na sua vida de maneiras diversas. Embora, em tese, qualquer pessoa possa figurar como vítima desse crime, sabe-se que a mulher é o principal alvo nessa espécie delitiva — não é à toa que a criminalização da referida conduta era, havia tempos, uma das prioridades da bancada feminina da Câmara dos Deputados. Tanto é assim que são utilizadas como exemplo do que seria o stalking as situações em que a mulher é perseguida por um ex-companheiro que não se conforma com o término da relação ou em que alguém possui um sentimento de posse em relação à mulher e não desiste de persegui-la. Tal conduta abrange desde a violência psicológica, que pode causar danos imensuráveis à saúde da vítima, além de problemas no seu próprio cotidiano, no trabalho, na convivência profissional e familiar, até outras formas de violência, que podem culminar em resultados nefastos e irreparáveis. A tipificação do stalking, portanto, é um avanço significativo no combate à violência contra a mulher. Internet: <diplomatique.org.br> (com adaptações).",
+    gabarito: 'E', explicacao: "O item está ERRADO porque a reescrita emprega inadequadamente onde e a forma não é conformado, ferindo correção e sentidos.",
+    erroComum: 'Julgar apenas pela plausibilidade isolada da frase sem conferir texto-base, histórico regional, regra conceitual ou ciclo temporal exato.',
+    conceito: "Reescrita e regência com onde cobrado em item Certo/Errado oficial.", armadilha: 'A banca altera núcleos causais, generalizações, correção gramatical ou posição temporal da sequência.',
+    estrategia: 'Volte ao comando imediatamente anterior e teste cada núcleo factual da proposição contra o texto-base ou a regra específica.',
+  }),
+  itemPcse2021Cg({
+    numero: 8, disciplinaId: 'portugues', disciplinaNome: 'Língua Portuguesa', topicoId: 'pcse2021cg-i8', topicoNome: "Correção gramatical em havia tempos", enunciado: "No trecho “havia tempos” (segundo parágrafo), a substituição de “havia” por faziam prejudicaria a correção gramatical do texto.",
+    textoBase: "A palavra stalking, em inglês, significa perseguição, e é o termo utilizado pelo legislador na tipificação de um crime que engloba condutas que atentem contra a liberdade, a intimidade e a dignidade. Entende-se o stalking, ou o crime de perseguição, como um delito que exige uma perseguição reiterada pelo autor, não consentida pela vítima, que lhe cause medo, angústia e sentimentos afins, além de repercutir diretamente na sua vida de maneiras diversas. Embora, em tese, qualquer pessoa possa figurar como vítima desse crime, sabe-se que a mulher é o principal alvo nessa espécie delitiva — não é à toa que a criminalização da referida conduta era, havia tempos, uma das prioridades da bancada feminina da Câmara dos Deputados. Tanto é assim que são utilizadas como exemplo do que seria o stalking as situações em que a mulher é perseguida por um ex-companheiro que não se conforma com o término da relação ou em que alguém possui um sentimento de posse em relação à mulher e não desiste de persegui-la. Tal conduta abrange desde a violência psicológica, que pode causar danos imensuráveis à saúde da vítima, além de problemas no seu próprio cotidiano, no trabalho, na convivência profissional e familiar, até outras formas de violência, que podem culminar em resultados nefastos e irreparáveis. A tipificação do stalking, portanto, é um avanço significativo no combate à violência contra a mulher. Internet: <diplomatique.org.br> (com adaptações).",
+    gabarito: 'C', explicacao: "O item está CERTO porque havia tempos tem valor de tempo decorrido; a substituição por faziam prejudicaria a correção gramatical e a concordância interpretativa.",
+    erroComum: 'Julgar apenas pela plausibilidade isolada da frase sem conferir texto-base, histórico regional, regra conceitual ou ciclo temporal exato.',
+    conceito: "Correção gramatical em havia tempos cobrado em item Certo/Errado oficial.", armadilha: 'A banca altera núcleos causais, generalizações, correção gramatical ou posição temporal da sequência.',
+    estrategia: 'Volte ao comando imediatamente anterior e teste cada núcleo factual da proposição contra o texto-base ou a regra específica.',
+  }),
+  itemPcse2021Cg({
+    numero: 9, disciplinaId: 'portugues', disciplinaNome: 'Língua Portuguesa', topicoId: 'pcse2021cg-i9', topicoNome: "Crase em danos à saúde", enunciado: "O emprego do acento indicativo de crase no trecho “pode causar danos imensuráveis à saúde da vítima” (primeiro período do último parágrafo) é facultativo.",
+    textoBase: "A palavra stalking, em inglês, significa perseguição, e é o termo utilizado pelo legislador na tipificação de um crime que engloba condutas que atentem contra a liberdade, a intimidade e a dignidade. Entende-se o stalking, ou o crime de perseguição, como um delito que exige uma perseguição reiterada pelo autor, não consentida pela vítima, que lhe cause medo, angústia e sentimentos afins, além de repercutir diretamente na sua vida de maneiras diversas. Embora, em tese, qualquer pessoa possa figurar como vítima desse crime, sabe-se que a mulher é o principal alvo nessa espécie delitiva — não é à toa que a criminalização da referida conduta era, havia tempos, uma das prioridades da bancada feminina da Câmara dos Deputados. Tanto é assim que são utilizadas como exemplo do que seria o stalking as situações em que a mulher é perseguida por um ex-companheiro que não se conforma com o término da relação ou em que alguém possui um sentimento de posse em relação à mulher e não desiste de persegui-la. Tal conduta abrange desde a violência psicológica, que pode causar danos imensuráveis à saúde da vítima, além de problemas no seu próprio cotidiano, no trabalho, na convivência profissional e familiar, até outras formas de violência, que podem culminar em resultados nefastos e irreparáveis. A tipificação do stalking, portanto, é um avanço significativo no combate à violência contra a mulher. Internet: <diplomatique.org.br> (com adaptações).",
+    gabarito: 'E', explicacao: "O item está ERRADO porque a crase em danos à saúde é obrigatória pela combinação da regência com o artigo definido, não facultativa.",
+    erroComum: 'Julgar apenas pela plausibilidade isolada da frase sem conferir texto-base, histórico regional, regra conceitual ou ciclo temporal exato.',
+    conceito: "Crase em danos à saúde cobrado em item Certo/Errado oficial.", armadilha: 'A banca altera núcleos causais, generalizações, correção gramatical ou posição temporal da sequência.',
+    estrategia: 'Volte ao comando imediatamente anterior e teste cada núcleo factual da proposição contra o texto-base ou a regra específica.',
+  }),
+  itemPcse2021Cg({
+    numero: 10, disciplinaId: 'portugues', disciplinaNome: 'Língua Portuguesa', topicoId: 'pcse2021cg-i10', topicoNome: "Substituição lexical de imensuráveis", enunciado: "Mantendo-se a coerência e a correção gramatical do texto, o vocábulo “imensuráveis”, em “que pode causar danos imensuráveis à saúde da vítima” (último parágrafo), poderia ser substituído por vastos.",
+    textoBase: "A palavra stalking, em inglês, significa perseguição, e é o termo utilizado pelo legislador na tipificação de um crime que engloba condutas que atentem contra a liberdade, a intimidade e a dignidade. Entende-se o stalking, ou o crime de perseguição, como um delito que exige uma perseguição reiterada pelo autor, não consentida pela vítima, que lhe cause medo, angústia e sentimentos afins, além de repercutir diretamente na sua vida de maneiras diversas. Embora, em tese, qualquer pessoa possa figurar como vítima desse crime, sabe-se que a mulher é o principal alvo nessa espécie delitiva — não é à toa que a criminalização da referida conduta era, havia tempos, uma das prioridades da bancada feminina da Câmara dos Deputados. Tanto é assim que são utilizadas como exemplo do que seria o stalking as situações em que a mulher é perseguida por um ex-companheiro que não se conforma com o término da relação ou em que alguém possui um sentimento de posse em relação à mulher e não desiste de persegui-la. Tal conduta abrange desde a violência psicológica, que pode causar danos imensuráveis à saúde da vítima, além de problemas no seu próprio cotidiano, no trabalho, na convivência profissional e familiar, até outras formas de violência, que podem culminar em resultados nefastos e irreparáveis. A tipificação do stalking, portanto, é um avanço significativo no combate à violência contra a mulher. Internet: <diplomatique.org.br> (com adaptações).",
+    gabarito: 'C', explicacao: "O item está CERTO porque imensuráveis pode assumir sentido amplo de muito grandes/vastos sem prejuízo relevante da coerência nesse contexto.",
+    erroComum: 'Julgar apenas pela plausibilidade isolada da frase sem conferir texto-base, histórico regional, regra conceitual ou ciclo temporal exato.',
+    conceito: "Substituição lexical de imensuráveis cobrado em item Certo/Errado oficial.", armadilha: 'A banca altera núcleos causais, generalizações, correção gramatical ou posição temporal da sequência.',
+    estrategia: 'Volte ao comando imediatamente anterior e teste cada núcleo factual da proposição contra o texto-base ou a regra específica.',
+  }),
+  itemPcse2021Cg({
+    numero: 11, disciplinaId: 'geohistoria-imperatriz', disciplinaNome: 'História e Geografia', topicoId: 'pcse2021cg-i11', topicoNome: "Transferência da capital sergipana", enunciado: "Em meados do século XIX, a transferência da capital sergipana para o povoado de Santo Antônio do Aracaju foi estratégica e planejada, devido a vantagens como o porto, para a exportação do açúcar produzido, e a facilidade de se construir uma cidade em terreno favorável e de solo bastante compacto.",
+    textoBase: "Tanto quanto se pode saber do passado do povo de Sergipe, pelo que existe escripto de sua história; tanto quanto se pode concluir seguramente da observação actual feita sobre as linhas geraes e as tendencias do caracter sergipano. Manuel Curvelo. Sergipe Republicano. 1896 (mantida a grafia original). Internet: <www2.senado.leg.br>.",
+    gabarito: 'E', explicacao: "O item está ERRADO porque o item acrescenta facilidade física e compactação do solo de modo incompatível com a leitura histórica cobrada pela banca.",
+    erroComum: 'Julgar apenas pela plausibilidade isolada da frase sem conferir texto-base, histórico regional, regra conceitual ou ciclo temporal exato.',
+    conceito: "Transferência da capital sergipana cobrado em item Certo/Errado oficial.", armadilha: 'A banca altera núcleos causais, generalizações, correção gramatical ou posição temporal da sequência.',
+    estrategia: 'Volte ao comando imediatamente anterior e teste cada núcleo factual da proposição contra o texto-base ou a regra específica.',
+  }),
+  itemPcse2021Cg({
+    numero: 12, disciplinaId: 'geohistoria-imperatriz', disciplinaNome: 'História e Geografia', topicoId: 'pcse2021cg-i12', topicoNome: "Industrialização e crescimento urbano de Aracaju", enunciado: "O crescimento urbano de Aracaju teve incremento com a industrialização acontecida na segunda metade do século XX, estimulada pela Petrobras e suas afiliadas e fomentada pelos incentivos à industrialização fornecidos pela Superintendência do Desenvolvimento do Nordeste (SUDENE).",
+    textoBase: "Tanto quanto se pode saber do passado do povo de Sergipe, pelo que existe escripto de sua história; tanto quanto se pode concluir seguramente da observação actual feita sobre as linhas geraes e as tendencias do caracter sergipano. Manuel Curvelo. Sergipe Republicano. 1896 (mantida a grafia original). Internet: <www2.senado.leg.br>.",
+    gabarito: 'C', explicacao: "O item está CERTO porque o crescimento urbano de Aracaju foi impulsionado pela industrialização da segunda metade do século XX, associada à Petrobras, suas afiliadas e incentivos da SUDENE.",
+    erroComum: 'Julgar apenas pela plausibilidade isolada da frase sem conferir texto-base, histórico regional, regra conceitual ou ciclo temporal exato.',
+    conceito: "Industrialização e crescimento urbano de Aracaju cobrado em item Certo/Errado oficial.", armadilha: 'A banca altera núcleos causais, generalizações, correção gramatical ou posição temporal da sequência.',
+    estrategia: 'Volte ao comando imediatamente anterior e teste cada núcleo factual da proposição contra o texto-base ou a regra específica.',
+  }),
+  itemPcse2021Cg({
+    numero: 13, disciplinaId: 'geohistoria-imperatriz', disciplinaNome: 'História e Geografia', topicoId: 'pcse2021cg-i13', topicoNome: "Açúcar e exportações históricas de Sergipe", enunciado: "Além de importante para economias fundadoras, como legumes, frutas e gado, o açúcar foi muito importante para a exportação, já que a infertilidade do solo para a produção fumageira tornou o açúcar mascavo produto de destaque no porto do Cotinguiba.",
+    textoBase: "Tanto quanto se pode saber do passado do povo de Sergipe, pelo que existe escripto de sua história; tanto quanto se pode concluir seguramente da observação actual feita sobre as linhas geraes e as tendencias do caracter sergipano. Manuel Curvelo. Sergipe Republicano. 1896 (mantida a grafia original). Internet: <www2.senado.leg.br>.",
+    gabarito: 'E', explicacao: "O item está ERRADO porque o item mistura elementos históricos e econômicos de forma incompatível com a trajetória de exportação açucareira cobrada pela banca.",
+    erroComum: 'Julgar apenas pela plausibilidade isolada da frase sem conferir texto-base, histórico regional, regra conceitual ou ciclo temporal exato.',
+    conceito: "Açúcar e exportações históricas de Sergipe cobrado em item Certo/Errado oficial.", armadilha: 'A banca altera núcleos causais, generalizações, correção gramatical ou posição temporal da sequência.',
+    estrategia: 'Volte ao comando imediatamente anterior e teste cada núcleo factual da proposição contra o texto-base ou a regra específica.',
+  }),
+  itemPcse2021Cg({
+    numero: 14, disciplinaId: 'geohistoria-imperatriz', disciplinaNome: 'História e Geografia', topicoId: 'pcse2021cg-i14', topicoNome: "Capitania de Sergipe Del Rey", enunciado: "A Capitania de Sergipe Del Rey foi criada pelo português Cristóvão de Barros e esteve diretamente subordinada à Capitania da Baía de Todos os Santos até a primeira metade do século XIX.",
+    textoBase: "Tanto quanto se pode saber do passado do povo de Sergipe, pelo que existe escripto de sua história; tanto quanto se pode concluir seguramente da observação actual feita sobre as linhas geraes e as tendencias do caracter sergipano. Manuel Curvelo. Sergipe Republicano. 1896 (mantida a grafia original). Internet: <www2.senado.leg.br>.",
+    gabarito: 'E', explicacao: "O item está ERRADO porque a criação e a subordinação administrativa da Capitania de Sergipe Del Rey não correspondem à formulação apresentada no item.",
+    erroComum: 'Julgar apenas pela plausibilidade isolada da frase sem conferir texto-base, histórico regional, regra conceitual ou ciclo temporal exato.',
+    conceito: "Capitania de Sergipe Del Rey cobrado em item Certo/Errado oficial.", armadilha: 'A banca altera núcleos causais, generalizações, correção gramatical ou posição temporal da sequência.',
+    estrategia: 'Volte ao comando imediatamente anterior e teste cada núcleo factual da proposição contra o texto-base ou a regra específica.',
+  }),
+  itemPcse2021Cg({
+    numero: 15, disciplinaId: 'geohistoria-imperatriz', disciplinaNome: 'História e Geografia', topicoId: 'pcse2021cg-i15', topicoNome: "Cobertura florestal de Sergipe", enunciado: "A ocupação urbana esparsa das regiões intermediárias geográficas de Aracaju e Itabaiana permite que a cobertura florestal atual ocupe a maior parte do estado sergipano.",
+    gabarito: 'E', explicacao: "O item está ERRADO porque a ocupação urbana e a transformação geoambiental não permitem afirmar que a cobertura florestal atual ocupe a maior parte de Sergipe.",
+    erroComum: 'Julgar apenas pela plausibilidade isolada da frase sem conferir texto-base, histórico regional, regra conceitual ou ciclo temporal exato.',
+    conceito: "Cobertura florestal de Sergipe cobrado em item Certo/Errado oficial.", armadilha: 'A banca altera núcleos causais, generalizações, correção gramatical ou posição temporal da sequência.',
+    estrategia: 'Volte ao comando imediatamente anterior e teste cada núcleo factual da proposição contra o texto-base ou a regra específica.',
+  }),
+  itemPcse2021Cg({
+    numero: 16, disciplinaId: 'geohistoria-imperatriz', disciplinaNome: 'História e Geografia', topicoId: 'pcse2021cg-i16', topicoNome: "Exportações contemporâneas de Sergipe", enunciado: "As exportações no estado de Sergipe estão voltadas para os produtos manufaturados, com maior volume para os sucos de frutas ou de vegetais, destacando-se o suco de laranja congelado.",
+    gabarito: 'C', explicacao: "O item está CERTO porque as exportações sergipanas têm participação relevante de manufaturados, com destaque para suco de laranja congelado entre sucos de frutas ou vegetais.",
+    erroComum: 'Julgar apenas pela plausibilidade isolada da frase sem conferir texto-base, histórico regional, regra conceitual ou ciclo temporal exato.',
+    conceito: "Exportações contemporâneas de Sergipe cobrado em item Certo/Errado oficial.", armadilha: 'A banca altera núcleos causais, generalizações, correção gramatical ou posição temporal da sequência.',
+    estrategia: 'Volte ao comando imediatamente anterior e teste cada núcleo factual da proposição contra o texto-base ou a regra específica.',
+  }),
+  itemPcse2021Cg({
+    numero: 17, disciplinaId: 'geohistoria-imperatriz', disciplinaNome: 'História e Geografia', topicoId: 'pcse2021cg-i17', topicoNome: "Indígenas Xokó em Porto da Folha", enunciado: "Mesmo diante da secular espoliação de terras e discriminação cultural, os indígenas Xokó resistem aldeados no município sergipano de Porto da Folha, com um contingente de algumas centenas de pessoas.",
+    gabarito: 'C', explicacao: "O item está CERTO porque os Xokó permanecem aldeados em Porto da Folha, com resistência histórica diante da espoliação territorial e discriminação cultural.",
+    erroComum: 'Julgar apenas pela plausibilidade isolada da frase sem conferir texto-base, histórico regional, regra conceitual ou ciclo temporal exato.',
+    conceito: "Indígenas Xokó em Porto da Folha cobrado em item Certo/Errado oficial.", armadilha: 'A banca altera núcleos causais, generalizações, correção gramatical ou posição temporal da sequência.',
+    estrategia: 'Volte ao comando imediatamente anterior e teste cada núcleo factual da proposição contra o texto-base ou a regra específica.',
+  }),
+  itemPcse2021Cg({
+    numero: 18, disciplinaId: 'geohistoria-imperatriz', disciplinaNome: 'História e Geografia', topicoId: 'pcse2021cg-i18', topicoNome: "Condicionantes geoambientais da agricultura sergipana", enunciado: "A produção agrícola no estado de Sergipe é preponderante devido à alta fertilidade do solo, que possui corretivos e fertilizantes naturais, e ao clima favorável, predominantemente quente e úmido até a região semiárida.",
+    gabarito: 'E', explicacao: "O item está ERRADO porque o item supervaloriza a fertilidade natural e o clima; a produção agrícola sergipana não decorre preponderantemente dessas condições ideais.",
+    erroComum: 'Julgar apenas pela plausibilidade isolada da frase sem conferir texto-base, histórico regional, regra conceitual ou ciclo temporal exato.',
+    conceito: "Condicionantes geoambientais da agricultura sergipana cobrado em item Certo/Errado oficial.", armadilha: 'A banca altera núcleos causais, generalizações, correção gramatical ou posição temporal da sequência.',
+    estrategia: 'Volte ao comando imediatamente anterior e teste cada núcleo factual da proposição contra o texto-base ou a regra específica.',
+  }),
+  itemPcse2021Cg({
+    numero: 19, disciplinaId: 'administracao-geral', disciplinaNome: 'Administração Gerencial, Orçamento Público e Finanças', topicoId: 'pcse2021cg-i19', topicoNome: "Coerência, universalização e juízo ético", enunciado: "Os princípios da coerência e da universalização são suficientes para se definir, diante de um conflito de valores, se uma conduta é eticamente aceitável.",
+    gabarito: 'E', explicacao: "O item está ERRADO porque coerência e universalização são critérios relevantes, mas não bastam sozinhos para resolver todo conflito de valores éticos.",
+    erroComum: 'Julgar apenas pela plausibilidade isolada da frase sem conferir texto-base, histórico regional, regra conceitual ou ciclo temporal exato.',
+    conceito: "Coerência, universalização e juízo ético cobrado em item Certo/Errado oficial.", armadilha: 'A banca altera núcleos causais, generalizações, correção gramatical ou posição temporal da sequência.',
+    estrategia: 'Volte ao comando imediatamente anterior e teste cada núcleo factual da proposição contra o texto-base ou a regra específica.',
+  }),
+  itemPcse2021Cg({
+    numero: 20, disciplinaId: 'administracao-geral', disciplinaNome: 'Administração Gerencial, Orçamento Público e Finanças', topicoId: 'pcse2021cg-i20', topicoNome: "Transformações sociais e amoralidade", enunciado: "Dado que, ao longo das últimas décadas, certas práticas sociais inovadoras têm sido desenvolvidas principalmente por meio de atores políticos que compõem um campo dito progressista e que a contestação de ideais conservadores tem tido uma maior aceitação social, por meio, por exemplo, da organização de movimentos sociais, essa realidade que se constitui representa um atual estado de amoralidade e de descrédito do discurso ético, por não buscar a manutenção dos valores e costumes tradicionais.",
+    gabarito: 'E', explicacao: "O item está ERRADO porque inovações sociais e contestação de ideais conservadores não configuram, por si, amoralidade ou descrédito do discurso ético.",
+    erroComum: 'Julgar apenas pela plausibilidade isolada da frase sem conferir texto-base, histórico regional, regra conceitual ou ciclo temporal exato.',
+    conceito: "Transformações sociais e amoralidade cobrado em item Certo/Errado oficial.", armadilha: 'A banca altera núcleos causais, generalizações, correção gramatical ou posição temporal da sequência.',
+    estrategia: 'Volte ao comando imediatamente anterior e teste cada núcleo factual da proposição contra o texto-base ou a regra específica.',
+  }),
+  itemPcse2021Cg({
+    numero: 21, disciplinaId: 'administracao-geral', disciplinaNome: 'Administração Gerencial, Orçamento Público e Finanças', topicoId: 'pcse2021cg-i21', topicoNome: "Código de ética no serviço público", enunciado: "Um código de ética no serviço público não deve ter a pretensão de uso universal, mas, sim, ser dedicado à solução de conflitos morais específicos do grupo de servidores que por ele é compreendido, não sendo, necessariamente, um instrumento repressor ou disciplinador.",
+    gabarito: 'C', explicacao: "O item está CERTO porque o código de ética deve orientar conflitos morais do grupo destinatário, sem pretensão universal e sem ser necessariamente instrumento repressor.",
+    erroComum: 'Julgar apenas pela plausibilidade isolada da frase sem conferir texto-base, histórico regional, regra conceitual ou ciclo temporal exato.',
+    conceito: "Código de ética no serviço público cobrado em item Certo/Errado oficial.", armadilha: 'A banca altera núcleos causais, generalizações, correção gramatical ou posição temporal da sequência.',
+    estrategia: 'Volte ao comando imediatamente anterior e teste cada núcleo factual da proposição contra o texto-base ou a regra específica.',
+  }),
+  itemPcse2021Cg({
+    numero: 22, disciplinaId: 'administracao-geral', disciplinaNome: 'Administração Gerencial, Orçamento Público e Finanças', topicoId: 'pcse2021cg-i22', topicoNome: "Regras constitutivas e legalidade", enunciado: "A existência de regras constitutivas, que indicam como e o que pode ser feito na atuação dos servidores públicos, não fere o princípio da legalidade, embora este tenha uma relação mais direta com as regras imperativas, que dizem o que não pode ser feito e o que deve ser feito.",
+    gabarito: 'C', explicacao: "O item está CERTO porque regras constitutivas orientam como e o que pode ser feito sem violar a legalidade, cuja relação mais direta é com regras imperativas.",
+    erroComum: 'Julgar apenas pela plausibilidade isolada da frase sem conferir texto-base, histórico regional, regra conceitual ou ciclo temporal exato.',
+    conceito: "Regras constitutivas e legalidade cobrado em item Certo/Errado oficial.", armadilha: 'A banca altera núcleos causais, generalizações, correção gramatical ou posição temporal da sequência.',
+    estrategia: 'Volte ao comando imediatamente anterior e teste cada núcleo factual da proposição contra o texto-base ou a regra específica.',
+  }),
+  itemPcse2021Cg({
+    numero: 24, disciplinaId: 'direitos-humanos', disciplinaNome: 'Direitos Humanos', topicoId: 'pcse2021cg-i24', topicoNome: "Aplicabilidade imediata dos direitos fundamentais", enunciado: "Pelo seu caráter meramente prescritivo, as regras de direitos humanos previstas na CF servem para orientar na formulação de normas concretas, de modo que o atual modelo constitucional vigente nega o princípio da aplicabilidade imediata das normas definidoras de direitos e garantias fundamentais, não sendo concretizador, mas instrutivo.",
+    gabarito: 'E', explicacao: "O item está ERRADO porque a Constituição afirma a aplicabilidade imediata das normas definidoras de direitos e garantias fundamentais.",
+    erroComum: 'Julgar apenas pela plausibilidade isolada da frase sem conferir texto-base, histórico regional, regra conceitual ou ciclo temporal exato.',
+    conceito: "Aplicabilidade imediata dos direitos fundamentais cobrado em item Certo/Errado oficial.", armadilha: 'A banca altera núcleos causais, generalizações, correção gramatical ou posição temporal da sequência.',
+    estrategia: 'Volte ao comando imediatamente anterior e teste cada núcleo factual da proposição contra o texto-base ou a regra específica.',
+  }),
+  itemPcse2021Cg({
+    numero: 25, disciplinaId: 'direitos-humanos', disciplinaNome: 'Direitos Humanos', topicoId: 'pcse2021cg-i25', topicoNome: "Código de Hamurabi e direitos humanos", enunciado: "O Código de Hamurabi pode ser considerado um dos primeiros documentos históricos importantes para o estudo dos direitos humanos, porque, ainda que em um contexto diferente do atual, reconhecia a dignidade, a propriedade e outros direitos fundamentais do homem, além de defender a supremacia das leis em relação aos governantes.",
+    gabarito: 'C', explicacao: "O item está CERTO porque o Código de Hamurabi é marco histórico por reconhecer direitos e submeter governantes à supremacia das leis, ainda em contexto diverso.",
+    erroComum: 'Julgar apenas pela plausibilidade isolada da frase sem conferir texto-base, histórico regional, regra conceitual ou ciclo temporal exato.',
+    conceito: "Código de Hamurabi e direitos humanos cobrado em item Certo/Errado oficial.", armadilha: 'A banca altera núcleos causais, generalizações, correção gramatical ou posição temporal da sequência.',
+    estrategia: 'Volte ao comando imediatamente anterior e teste cada núcleo factual da proposição contra o texto-base ou a regra específica.',
+  }),
+  itemPcse2021Cg({
+    numero: 26, disciplinaId: 'direitos-humanos', disciplinaNome: 'Direitos Humanos', topicoId: 'pcse2021cg-i26', topicoNome: "Direitos fundamentais e direitos humanos", enunciado: "Os direitos fundamentais são os reconhecidos e vinculados à esfera constitucional de determinado Estado, ao passo que os direitos humanos estão firmados por posições jurídicas internacionais, que exprimem certa consciência ética universal. Apesar dessa distinção, essas terminologias podem se confundir ou se complementar em determinados momentos.",
+    gabarito: 'C', explicacao: "O item está CERTO porque direitos fundamentais vinculam-se à esfera constitucional estatal e direitos humanos a posições jurídicas internacionais, embora os conceitos possam se complementar.",
+    erroComum: 'Julgar apenas pela plausibilidade isolada da frase sem conferir texto-base, histórico regional, regra conceitual ou ciclo temporal exato.',
+    conceito: "Direitos fundamentais e direitos humanos cobrado em item Certo/Errado oficial.", armadilha: 'A banca altera núcleos causais, generalizações, correção gramatical ou posição temporal da sequência.',
+    estrategia: 'Volte ao comando imediatamente anterior e teste cada núcleo factual da proposição contra o texto-base ou a regra específica.',
+  }),
+  itemPcse2021Cg({
+    numero: 27, disciplinaId: 'raciocinio-logico', disciplinaNome: 'Raciocínio Lógico Matemático', topicoId: 'pcse2021cg-i27', topicoNome: "Sequência temporal das lâmpadas em T45", enunciado: "No momento T = 45 segundos, a lâmpada V1 estará acesa.",
+    textoBase: "A figura precedente ilustra um aparelho que tem seis lâmpadas: duas azuis (A1 e A2), duas vermelhas (V1 e V2), e duas brancas (B1 e B2). Quando o aparelho é ligado, instantaneamente a lâmpada A1 acende; após determinado tempo, A1 apaga, depois V1 acende; em seguida, V1 apaga, depois B1 acende; e assim sucessivamente, sempre obedecendo a sequência indicada na figura. O momento em que uma lâmpada acende ou apaga é indicado por T, que mede o tempo, em segundos. Em T = 0, o aparelho será ligado, e as lâmpadas acenderão e apagarão conforme mencionado, obedecendo-se à seguinte regra: sendo T = m o momento em que uma lâmpada acende, ela ficará acesa até o momento T = m + 10 e então apagará; a próxima lâmpada acenderá no momento T = m + 20 e ficará acesa até o momento T = m + 30, quando apagará; e assim sucessivamente.",
+    imagemBaseUrl: '/provas/pcse2021/cg1_lampadas.png',
+    imagemBaseAlt: 'Figura oficial do aparelho com seis lâmpadas A1, A2, V1, V2, B1 e B2 dispostas em hexágono, com sentido circular de acendimento.',
+    gabarito: 'E', explicacao: "O item está ERRADO porque em T = 45 segundos, conforme a sequência, a lâmpada acesa é B1, e não V1.",
+    erroComum: 'Julgar apenas pela plausibilidade isolada da frase sem conferir texto-base, histórico regional, regra conceitual ou ciclo temporal exato.',
+    conceito: "Sequência temporal das lâmpadas em T45 cobrado em item Certo/Errado oficial.", armadilha: 'A banca altera núcleos causais, generalizações, correção gramatical ou posição temporal da sequência.',
+    estrategia: 'Volte ao comando imediatamente anterior e teste cada núcleo factual da proposição contra o texto-base ou a regra específica.',
+  }),
+  itemPcse2021Cg({
+    numero: 28, disciplinaId: 'raciocinio-logico', disciplinaNome: 'Raciocínio Lógico Matemático', topicoId: 'pcse2021cg-i28', topicoNome: "Sequência temporal da lâmpada V2 em T285", enunciado: "A lâmpada V2 estará apagada em T = 285 segundos.",
+    textoBase: "A figura precedente ilustra um aparelho que tem seis lâmpadas: duas azuis (A1 e A2), duas vermelhas (V1 e V2), e duas brancas (B1 e B2). Quando o aparelho é ligado, instantaneamente a lâmpada A1 acende; após determinado tempo, A1 apaga, depois V1 acende; em seguida, V1 apaga, depois B1 acende; e assim sucessivamente, sempre obedecendo a sequência indicada na figura. O momento em que uma lâmpada acende ou apaga é indicado por T, que mede o tempo, em segundos. Em T = 0, o aparelho será ligado, e as lâmpadas acenderão e apagarão conforme mencionado, obedecendo-se à seguinte regra: sendo T = m o momento em que uma lâmpada acende, ela ficará acesa até o momento T = m + 10 e então apagará; a próxima lâmpada acenderá no momento T = m + 20 e ficará acesa até o momento T = m + 30, quando apagará; e assim sucessivamente.",
+    imagemBaseUrl: '/provas/pcse2021/cg1_lampadas.png',
+    imagemBaseAlt: 'Figura oficial do aparelho com seis lâmpadas A1, A2, V1, V2, B1 e B2 dispostas em hexágono, com sentido circular de acendimento.',
+    gabarito: 'C', explicacao: "O item está CERTO porque em T = 285 segundos, V2 não está em seu intervalo de acendimento, logo permanece apagada.",
+    erroComum: 'Julgar apenas pela plausibilidade isolada da frase sem conferir texto-base, histórico regional, regra conceitual ou ciclo temporal exato.',
+    conceito: "Sequência temporal da lâmpada V2 em T285 cobrado em item Certo/Errado oficial.", armadilha: 'A banca altera núcleos causais, generalizações, correção gramatical ou posição temporal da sequência.',
+    estrategia: 'Volte ao comando imediatamente anterior e teste cada núcleo factual da proposição contra o texto-base ou a regra específica.',
+  }),
+  itemPcse2021Cg({
+    numero: 29, disciplinaId: 'raciocinio-logico', disciplinaNome: 'Raciocínio Lógico Matemático', topicoId: 'pcse2021cg-i29', topicoNome: "Múltiplos de 180 na sequência das lâmpadas", enunciado: "Quando T for múltiplo de 180, sempre haverá uma das lâmpadas azuis, A1 ou A2, acesa.",
+    textoBase: "A figura precedente ilustra um aparelho que tem seis lâmpadas: duas azuis (A1 e A2), duas vermelhas (V1 e V2), e duas brancas (B1 e B2). Quando o aparelho é ligado, instantaneamente a lâmpada A1 acende; após determinado tempo, A1 apaga, depois V1 acende; em seguida, V1 apaga, depois B1 acende; e assim sucessivamente, sempre obedecendo a sequência indicada na figura. O momento em que uma lâmpada acende ou apaga é indicado por T, que mede o tempo, em segundos. Em T = 0, o aparelho será ligado, e as lâmpadas acenderão e apagarão conforme mencionado, obedecendo-se à seguinte regra: sendo T = m o momento em que uma lâmpada acende, ela ficará acesa até o momento T = m + 10 e então apagará; a próxima lâmpada acenderá no momento T = m + 20 e ficará acesa até o momento T = m + 30, quando apagará; e assim sucessivamente.",
+    imagemBaseUrl: '/provas/pcse2021/cg1_lampadas.png',
+    imagemBaseAlt: 'Figura oficial do aparelho com seis lâmpadas A1, A2, V1, V2, B1 e B2 dispostas em hexágono, com sentido circular de acendimento.',
+    gabarito: 'C', explicacao: "O item está CERTO porque nos múltiplos de 180, a sequência recai sempre no intervalo de uma lâmpada azul, A1 ou A2.",
+    erroComum: 'Julgar apenas pela plausibilidade isolada da frase sem conferir texto-base, histórico regional, regra conceitual ou ciclo temporal exato.',
+    conceito: "Múltiplos de 180 na sequência das lâmpadas cobrado em item Certo/Errado oficial.", armadilha: 'A banca altera núcleos causais, generalizações, correção gramatical ou posição temporal da sequência.',
+    estrategia: 'Volte ao comando imediatamente anterior e teste cada núcleo factual da proposição contra o texto-base ou a regra específica.',
+  }),
+  itemPcse2021Cg({
+    numero: 30, disciplinaId: 'raciocinio-logico', disciplinaNome: 'Raciocínio Lógico Matemático', topicoId: 'pcse2021cg-i30', topicoNome: "Estado das lâmpadas em T845", enunciado: "No momento T = 845 segundos, todas as lâmpadas estarão apagadas.",
+    textoBase: "A figura precedente ilustra um aparelho que tem seis lâmpadas: duas azuis (A1 e A2), duas vermelhas (V1 e V2), e duas brancas (B1 e B2). Quando o aparelho é ligado, instantaneamente a lâmpada A1 acende; após determinado tempo, A1 apaga, depois V1 acende; em seguida, V1 apaga, depois B1 acende; e assim sucessivamente, sempre obedecendo a sequência indicada na figura. O momento em que uma lâmpada acende ou apaga é indicado por T, que mede o tempo, em segundos. Em T = 0, o aparelho será ligado, e as lâmpadas acenderão e apagarão conforme mencionado, obedecendo-se à seguinte regra: sendo T = m o momento em que uma lâmpada acende, ela ficará acesa até o momento T = m + 10 e então apagará; a próxima lâmpada acenderá no momento T = m + 20 e ficará acesa até o momento T = m + 30, quando apagará; e assim sucessivamente.",
+    imagemBaseUrl: '/provas/pcse2021/cg1_lampadas.png',
+    imagemBaseAlt: 'Figura oficial do aparelho com seis lâmpadas A1, A2, V1, V2, B1 e B2 dispostas em hexágono, com sentido circular de acendimento.',
+    gabarito: 'E', explicacao: "O item está ERRADO porque em T = 845 segundos, A1 ainda está acesa conforme o ciclo temporal, portanto não estão todas apagadas.",
+    erroComum: 'Julgar apenas pela plausibilidade isolada da frase sem conferir texto-base, histórico regional, regra conceitual ou ciclo temporal exato.',
+    conceito: "Estado das lâmpadas em T845 cobrado em item Certo/Errado oficial.", armadilha: 'A banca altera núcleos causais, generalizações, correção gramatical ou posição temporal da sequência.',
+    estrategia: 'Volte ao comando imediatamente anterior e teste cada núcleo factual da proposição contra o texto-base ou a regra específica.',
+  }),
+];
+
 function itemPcse2018DelegadoCe(args: {
   numero: number;
   disciplinaId: string;
@@ -49381,6 +49667,7 @@ export const QUESTOES_REAIS_OFICIAIS: Questao[] = [
   ...QUESTOES_REAIS_PMRO_2022_OFICIAL_Q76_Q85,
   ...QUESTOES_REAIS_PMRO_2022_OFICIAL_Q86_Q95,
   ...QUESTOES_REAIS_PMRO_2022_OFICIAL_Q96_Q100,
+  ...QUESTOES_REAIS_PCSE_2021_CG_Q1_Q30_VALIDAS,
   ...QUESTOES_REAIS_SDSPE_2016_DELEGADO_Q61_Q80,
   ...QUESTOES_REAIS_SDSPE_2016_DELEGADO_Q41_Q60,
   ...QUESTOES_REAIS_SDSPE_2016_DELEGADO_Q21_Q40,
