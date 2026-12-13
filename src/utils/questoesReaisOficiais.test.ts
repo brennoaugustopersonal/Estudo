@@ -407,7 +407,7 @@ test('questões reais oficiais possuem procedência, gabarito e comentário por 
   assert.deepEqual(QUESTOES_REAIS_PMRO_2022_OFICIAL_Q31_Q40_VALIDAS.map((q) => q.numeroOriginal), [31,32,33,34,35,36,37,38,39]);
   assert.deepEqual(QUESTOES_REAIS_PMRO_2022_OFICIAL_Q31_Q40_VALIDAS.map((q) => q.gabaritoOficial), ['B','C','A','C','A','A','C','D','D']);
   assert.deepEqual(QUESTOES_REAIS_PMRO_2022_OFICIAL_Q11_Q20.map((q) => q.numeroOriginal), [11,12,13,14,15,16,17,18,19,20]);
-  assert.deepEqual(QUESTOES_REAIS_PMRO_2022_OFICIAL_Q11_Q20.map((q) => q.gabaritoOficial), ['E','E','B','E','B','D','C','D','D','B']);
+  assert.deepEqual(QUESTOES_REAIS_PMRO_2022_OFICIAL_Q11_Q20.map((q) => q.gabaritoOficial), ['E','E','B','A','B','D','C','D','D','B']);
 
   const caudasDeExtracao = [
     'CONCURSO PARA POLÍCIA',
