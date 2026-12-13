@@ -154,6 +154,7 @@ import {
   QUESTOES_REAIS_PCSE_2021_ESCRIVAO_Q51_Q70_VALIDAS,
   QUESTOES_REAIS_PCSE_2021_ESCRIVAO_Q71_Q90_VALIDAS,
   QUESTOES_REAIS_PCSE_2021_ESCRIVAO_Q91_Q100_VALIDAS,
+  QUESTOES_REAIS_PCPB_2021_DELEGADO_ESP_Q71_Q80_VALIDAS,
   QUESTOES_REAIS_PCPB_2021_DELEGADO_ESP_Q61_Q70_VALIDAS,
   QUESTOES_REAIS_PCPB_2021_DELEGADO_ESP_Q51_Q60_VALIDAS,
   QUESTOES_REAIS_PCPB_2021_DELEGADO_ESP_Q41_Q50_VALIDAS,
@@ -7792,6 +7793,14 @@ const CADERNOS_COMPLETOS_RAW: CadernoCompletoRaw[] = [
     textosBase: [{ id: 'txt-real-pcse2021-escrivao-q91-q100', titulo: 'Itens 91 a 100', referencia: 'Caderno oficial Cebraspe PC/SE 2021 — Escrivão, Conhecimentos Específicos', categoria: 'LEGISLACAO_ESPECIAL', paragrafos: ['Todos os itens 91–100 são válidos no gabarito definitivo.', 'Comandos oficiais de princípios, gestão documental e aspectos diversos foram vinculados aos itens.', 'Gabarito definitivo oficial conferido visualmente no PDF da banca.'] }],
     blocos: [{ id: 'bloco-real-pcse2021-escrivao-q91-q100', nome: 'Itens 91–100 — Arquivologia', descricao: 'Valores documentais, NOBRADE, classificação, protocolo, aquisição, tipologia e SIGAD.', notaMinimaBloco: 5, questoesIds: QUESTOES_REAIS_PCSE_2021_ESCRIVAO_Q91_Q100_VALIDAS.map((q) => q.id) }],
     questoes: QUESTOES_REAIS_PCSE_2021_ESCRIVAO_Q91_Q100_VALIDAS.map((q) => ({ ...q, textoBaseId: 'txt-real-pcse2021-escrivao-q91-q100', blocoId: 'bloco-real-pcse2021-escrivao-q91-q100' })),
+  },
+  {
+    id: 'caderno-real-pcpb2021-delegado-esp-q71-q80', concursoId: 'pcma-investigador', titulo: 'Simulado Real PC/PB Delegado 2021 — Específicos q71 a q80',
+    subtitulo: 'Recorte oficial verificado Cebraspe de Medicina Legal, prova pericial e Criminologia.',
+    banca: 'CEBRASPE / CESPE', anoReferencia: 2021, formato: 'MULTIPLA_ESCOLHA', duracaoMinutos: 20, fatorPenalidade: 0, notaCortePercentual: 50,
+    textosBase: [{ id: 'txt-real-pcpb2021-delegado-esp-q71-q80', titulo: 'Questões 71–80 — Itens autoportantes', referencia: 'Caderno oficial Cebraspe PC/PB 2021 — Delegado, Conhecimentos Específicos', categoria: 'LEGISLACAO_ESPECIAL', paragrafos: ['Recorte final com as questões 71 a 80 do caderno oficial.', 'As questões são autoportantes; as referências jornalísticas da q77 foram mantidas apenas como contexto do enunciado.', 'Os gabaritos foram conferidos contra o gabarito definitivo oficial.'] }],
+    blocos: [{ id: 'bloco-real-pcpb2021-delegado-esp-q71-q80', nome: 'Questões 71–80 — Medicina Legal, perícia e Criminologia', descricao: 'Psiquiatria forense, vestígios, perícia, métodos criminológicos e prevenção criminal.', notaMinimaBloco: 5, questoesIds: QUESTOES_REAIS_PCPB_2021_DELEGADO_ESP_Q71_Q80_VALIDAS.map((q) => q.id) }],
+    questoes: QUESTOES_REAIS_PCPB_2021_DELEGADO_ESP_Q71_Q80_VALIDAS.map((q) => ({ ...q, textoBaseId: 'txt-real-pcpb2021-delegado-esp-q71-q80', blocoId: 'bloco-real-pcpb2021-delegado-esp-q71-q80' })),
   },
   {
     id: 'caderno-real-pcpb2021-delegado-esp-q61-q70', concursoId: 'pcma-investigador', titulo: 'Simulado Real PC/PB Delegado 2021 — Específicos q61 a q70',
