@@ -47526,6 +47526,89 @@ export const QUESTOES_REAIS_PCAL_2021_AGENTE_Q51_Q60: Questao[] = [
   }),
 ];
 
+export const QUESTOES_REAIS_PCAL_2021_AGENTE_Q61_Q70: Questao[] = [
+  itemPcal2021Agente({
+    numero: 61, disciplinaId: 'dir-administrativo', disciplinaNome: 'Direito Administrativo', topicoId: 'pcal2021agente-i61', topicoNome: "Inexigibilidade por notória especialização", enunciado: "A fiscalização ou supervisão dessa obra poderá ser contratada através de empresa com notória especialização na área, mediante processo administrativo por inexigibilidade de licitação.",
+    textoBase: "A Polícia Civil do Estado de Alagoas verificou a necessidade de realizar licitação para a execução de obras de renovação em seu edifício sede. Nesse caso, o órgão pretende gastar necessariamente cem mil reais.",
+    gabarito: 'C', explicacao: "O item está CERTO porque a notória especialização da empresa pode justificar inexigibilidade de licitação para fiscalização ou supervisão da obra.",
+    erroComum: 'Confundir organização administrativa, causalidade na responsabilidade estatal e alcance das garantias fundamentais.',
+    conceito: "Inexigibilidade por notória especialização cobrado em item Certo/Errado da matriz oficial.", armadilha: 'A banca mistura hipóteses administrativas e constitucionais próximas para induzir extrapolações.',
+    estrategia: 'Verifique a hipótese jurídica exata e diferencie apreensão do objeto, acesso ao conteúdo, nulidade e responsabilização.',
+  }),
+  itemPcal2021Agente({
+    numero: 62, disciplinaId: 'dir-administrativo', disciplinaNome: 'Direito Administrativo', topicoId: 'pcal2021agente-i62', topicoNome: "Desconcentração administrativa", enunciado: "A desconcentração administrativa caracteriza-se pela divisão de competências entre órgãos de uma mesma pessoa jurídica de direito público.",
+    textoBase: "",
+    gabarito: 'C', explicacao: "O item está CERTO porque a desconcentração distribui competências entre órgãos da mesma pessoa jurídica.",
+    erroComum: 'Confundir organização administrativa, causalidade na responsabilidade estatal e alcance das garantias fundamentais.',
+    conceito: "Desconcentração administrativa cobrado em item Certo/Errado da matriz oficial.", armadilha: 'A banca mistura hipóteses administrativas e constitucionais próximas para induzir extrapolações.',
+    estrategia: 'Verifique a hipótese jurídica exata e diferencie apreensão do objeto, acesso ao conteúdo, nulidade e responsabilização.',
+  }),
+  itemPcal2021Agente({
+    numero: 63, disciplinaId: 'dir-administrativo', disciplinaNome: 'Direito Administrativo', topicoId: 'pcal2021agente-i63', topicoNome: "Empresa pública e finalidade genérica", enunciado: "A vedação de constituição de empresa pública com finalidade genérica está em consonância com o princípio da especialidade.",
+    textoBase: "",
+    gabarito: 'E', explicacao: "O item está ERRADO porque a vedação afirmada não decorre automaticamente do princípio da especialidade nos termos do item.",
+    erroComum: 'Confundir organização administrativa, causalidade na responsabilidade estatal e alcance das garantias fundamentais.',
+    conceito: "Empresa pública e finalidade genérica cobrado em item Certo/Errado da matriz oficial.", armadilha: 'A banca mistura hipóteses administrativas e constitucionais próximas para induzir extrapolações.',
+    estrategia: 'Verifique a hipótese jurídica exata e diferencie apreensão do objeto, acesso ao conteúdo, nulidade e responsabilização.',
+  }),
+  itemPcal2021Agente({
+    numero: 64, disciplinaId: 'dir-administrativo', disciplinaNome: 'Direito Administrativo', topicoId: 'pcal2021agente-i64', topicoNome: "Responsabilidade civil do Estado e culpa da vítima", enunciado: "Caso a vítima tenha, de alguma forma, concorrido para a ocorrência do evento danoso, a responsabilidade civil do Estado será afastada.",
+    textoBase: "",
+    gabarito: 'E', explicacao: "O item está ERRADO porque a concorrência da vítima não afasta automaticamente a responsabilidade estatal; pode apenas reduzir a indenização.",
+    erroComum: 'Confundir organização administrativa, causalidade na responsabilidade estatal e alcance das garantias fundamentais.',
+    conceito: "Responsabilidade civil do Estado e culpa da vítima cobrado em item Certo/Errado da matriz oficial.", armadilha: 'A banca mistura hipóteses administrativas e constitucionais próximas para induzir extrapolações.',
+    estrategia: 'Verifique a hipótese jurídica exata e diferencie apreensão do objeto, acesso ao conteúdo, nulidade e responsabilização.',
+  }),
+  itemPcal2021Agente({
+    numero: 65, disciplinaId: 'constitucional', disciplinaNome: 'Direito Constitucional', topicoId: 'pcal2021agente-i65', topicoNome: "Manifestação do pensamento", enunciado: "Sob pena de configurar ofensa à liberdade, o exercício da manifestação do pensamento fica afastado de apreciação judicial.",
+    textoBase: "",
+    gabarito: 'C', explicacao: "O item está CERTO porque a manifestação do pensamento é liberdade fundamental protegida contra censura estatal prévia.",
+    erroComum: 'Confundir organização administrativa, causalidade na responsabilidade estatal e alcance das garantias fundamentais.',
+    conceito: "Manifestação do pensamento cobrado em item Certo/Errado da matriz oficial.", armadilha: 'A banca mistura hipóteses administrativas e constitucionais próximas para induzir extrapolações.',
+    estrategia: 'Verifique a hipótese jurídica exata e diferencie apreensão do objeto, acesso ao conteúdo, nulidade e responsabilização.',
+  }),
+  itemPcal2021Agente({
+    numero: 66, disciplinaId: 'constitucional', disciplinaNome: 'Direito Constitucional', topicoId: 'pcal2021agente-i66', topicoNome: "Entrada forçada em domicílio", enunciado: "A entrada forçada em domicílio sem mandado judicial só é lícita, mesmo em período noturno, quando, por fundadas razões, justificadas posteriormente, houver indicação de que dentro da residência ocorre situação de flagrante delito.",
+    textoBase: "",
+    gabarito: 'E', explicacao: "O item está ERRADO porque a hipótese descrita não reproduz integralmente as condições constitucionais de licitude da entrada forçada noturna.",
+    erroComum: 'Confundir organização administrativa, causalidade na responsabilidade estatal e alcance das garantias fundamentais.',
+    conceito: "Entrada forçada em domicílio cobrado em item Certo/Errado da matriz oficial.", armadilha: 'A banca mistura hipóteses administrativas e constitucionais próximas para induzir extrapolações.',
+    estrategia: 'Verifique a hipótese jurídica exata e diferencie apreensão do objeto, acesso ao conteúdo, nulidade e responsabilização.',
+  }),
+  itemPcal2021Agente({
+    numero: 67, disciplinaId: 'constitucional', disciplinaNome: 'Direito Constitucional', topicoId: 'pcal2021agente-i67', topicoNome: "Apreensão de celular em investigação", enunciado: "Dado que a autoridade policial tem a obrigação de colher todas as provas que possam influenciar na apuração do fato tido como criminoso, em se tratando de dados armazenados em celular, a sua apreensão prescinde de autorização.",
+    textoBase: "",
+    gabarito: 'C', explicacao: "O item está CERTO porque a apreensão física do celular em contexto investigativo não se confunde com o acesso ao conteúdo armazenado, que possui proteção própria.",
+    erroComum: 'Confundir organização administrativa, causalidade na responsabilidade estatal e alcance das garantias fundamentais.',
+    conceito: "Apreensão de celular em investigação cobrado em item Certo/Errado da matriz oficial.", armadilha: 'A banca mistura hipóteses administrativas e constitucionais próximas para induzir extrapolações.',
+    estrategia: 'Verifique a hipótese jurídica exata e diferencie apreensão do objeto, acesso ao conteúdo, nulidade e responsabilização.',
+  }),
+  itemPcal2021Agente({
+    numero: 68, disciplinaId: 'constitucional', disciplinaNome: 'Direito Constitucional', topicoId: 'pcal2021agente-i68', topicoNome: "Privilégio contra autoincriminação", enunciado: "Ao agente que tiver praticado fato criminoso será garantido o privilégio contra a autoincriminação, isto é, o direito de manter-se em silêncio.",
+    textoBase: "",
+    gabarito: 'C', explicacao: "O item está CERTO porque o investigado tem direito ao silêncio e ao privilégio contra autoincriminação.",
+    erroComum: 'Confundir organização administrativa, causalidade na responsabilidade estatal e alcance das garantias fundamentais.',
+    conceito: "Privilégio contra autoincriminação cobrado em item Certo/Errado da matriz oficial.", armadilha: 'A banca mistura hipóteses administrativas e constitucionais próximas para induzir extrapolações.',
+    estrategia: 'Verifique a hipótese jurídica exata e diferencie apreensão do objeto, acesso ao conteúdo, nulidade e responsabilização.',
+  }),
+  itemPcal2021Agente({
+    numero: 69, disciplinaId: 'constitucional', disciplinaNome: 'Direito Constitucional', topicoId: 'pcal2021agente-i69', topicoNome: "Prova obtida por invasão domiciliar", enunciado: "É vedada a utilização, como prova de crime, de arma de fogo com numeração raspada apreendida durante invasão desautorizada à residência do investigado.",
+    textoBase: "",
+    gabarito: 'E', explicacao: "O item está ERRADO porque prova obtida mediante invasão desautorizada ao domicílio é ilícita e inadmissível.",
+    erroComum: 'Confundir organização administrativa, causalidade na responsabilidade estatal e alcance das garantias fundamentais.',
+    conceito: "Prova obtida por invasão domiciliar cobrado em item Certo/Errado da matriz oficial.", armadilha: 'A banca mistura hipóteses administrativas e constitucionais próximas para induzir extrapolações.',
+    estrategia: 'Verifique a hipótese jurídica exata e diferencie apreensão do objeto, acesso ao conteúdo, nulidade e responsabilização.',
+  }),
+  itemPcal2021Agente({
+    numero: 70, disciplinaId: 'constitucional', disciplinaNome: 'Direito Constitucional', topicoId: 'pcal2021agente-i70', topicoNome: "Nacionalidade brasileira nata", enunciado: "Apenas após processo judicial no qual seja homologada a opção, será considerada brasileira nata a pessoa que, nascida no estrangeiro, seja filha de pai brasileiro ou mãe brasileira que esteja a serviço do Brasil.",
+    textoBase: "",
+    gabarito: 'E', explicacao: "O item está ERRADO porque a condição de brasileiro nato nessa hipótese decorre diretamente da Constituição, sem homologação judicial prévia.",
+    erroComum: 'Confundir organização administrativa, causalidade na responsabilidade estatal e alcance das garantias fundamentais.',
+    conceito: "Nacionalidade brasileira nata cobrado em item Certo/Errado da matriz oficial.", armadilha: 'A banca mistura hipóteses administrativas e constitucionais próximas para induzir extrapolações.',
+    estrategia: 'Verifique a hipótese jurídica exata e diferencie apreensão do objeto, acesso ao conteúdo, nulidade e responsabilização.',
+  }),
+];
+
 function itemPcce2025Delegado(args: Omit<ItemMcOficialInput, 'id' | 'concursoAlvo' | 'banca' | 'concursoOrigem' | 'cargoOrigem' | 'ano' | 'fonte'>): Questao {
   return itemMcOficial({
     ...args,
@@ -48224,6 +48307,7 @@ export const QUESTOES_REAIS_OFICIAIS: Questao[] = [
   ...QUESTOES_REAIS_PCAL_2021_AGENTE_Q31_Q40_VALIDOS,
   ...QUESTOES_REAIS_PCAL_2021_AGENTE_Q41_Q50_VALIDOS,
   ...QUESTOES_REAIS_PCAL_2021_AGENTE_Q51_Q60,
+  ...QUESTOES_REAIS_PCAL_2021_AGENTE_Q61_Q70,
   ...QUESTOES_REAIS_SDSPE_2016_DELEGADO_Q61_Q80,
   ...QUESTOES_REAIS_SDSPE_2016_DELEGADO_Q41_Q60,
   ...QUESTOES_REAIS_SDSPE_2016_DELEGADO_Q21_Q40,
