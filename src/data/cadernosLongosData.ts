@@ -167,6 +167,7 @@ import {
   QUESTOES_REAIS_PCDF_2026_DELEGADO_Q41_Q60_VALIDOS,
   QUESTOES_REAIS_PCDF_2026_DELEGADO_Q61_Q80_VALIDOS,
   QUESTOES_REAIS_PCDF_2026_DELEGADO_Q81_Q100_VALIDOS,
+  QUESTOES_REAIS_PCDF_2026_DELEGADO_Q101_Q120_VALIDOS,
   QUESTOES_REAIS_PMRO_2022_OFICIAL_Q11_Q20,
   QUESTOES_REAIS_SDSPE_2016_DELEGADO_Q61_Q80,
   QUESTOES_REAIS_SDSPE_2016_DELEGADO_Q41_Q60,
@@ -7877,6 +7878,14 @@ const CADERNOS_COMPLETOS_RAW: CadernoCompletoRaw[] = [
     textosBase: [{ id: 'txt-real-pcdf2026-delegado-q81-q100', titulo: 'Itens 81–100 — Medicina Legal, Processo Penal e legislação especial', referencia: 'Caderno oficial Cebraspe PC/DF 2026 — Delegado de Polícia', categoria: 'LEGISLACAO_ESPECIAL', paragrafos: ['O item 91 é anulado oficialmente e ficou fora do recorte.', 'O item 85 teve gabarito alterado oficialmente de CERTO para ERRADO.', 'Os comandos imediatamente anteriores foram preservados nos itens vinculados.'] }],
     blocos: [{ id: 'bloco-real-pcdf2026-delegado-q81-q100', nome: 'Itens 81–100 — Medicina Legal, Processo Penal e legislação especial', descricao: 'Sexologia forense, infanticídio/aborto, prova penal, Maria da Penha, Henry Borel, organizações criminosas, lavagem e drogas.', notaMinimaBloco: 10, questoesIds: QUESTOES_REAIS_PCDF_2026_DELEGADO_Q81_Q100_VALIDOS.map((q) => q.id) }],
     questoes: QUESTOES_REAIS_PCDF_2026_DELEGADO_Q81_Q100_VALIDOS.map((q) => ({ ...q, textoBaseId: 'txt-real-pcdf2026-delegado-q81-q100', blocoId: 'bloco-real-pcdf2026-delegado-q81-q100' })),
+  },
+  {
+    id: 'caderno-real-pcdf2026-delegado-q101-q120-validos', concursoId: 'pcma-investigador', titulo: 'Simulado Real PC/DF Delegado 2026 — itens 101 a 120',
+    subtitulo: 'Recorte oficial verificado Cebraspe de prisão, Direito Ambiental, RIDE, políticas para mulheres e primeiros socorros.',
+    banca: 'CEBRASPE / CESPE', anoReferencia: 2026, formato: 'CERTO_ERRADO', duracaoMinutos: 25, fatorPenalidade: 1, notaCortePercentual: 50,
+    textosBase: [{ id: 'txt-real-pcdf2026-delegado-q101-q120', titulo: 'Itens 101–120 — prisão, ambiental, legislação regional e primeiros socorros', referencia: 'Caderno oficial Cebraspe PC/DF 2026 — Delegado de Polícia', categoria: 'LEGISLACAO_ESPECIAL', paragrafos: ['O item 109 é anulado oficialmente e ficou fora do recorte.', 'Os comandos imediatamente anteriores foram preservados nos itens vinculados, inclusive quando o primeiro item do grupo foi anulado.', 'Com este recorte, a prova objetiva válida 1–120 fica integralmente coberta.'] }],
+    blocos: [{ id: 'bloco-real-pcdf2026-delegado-q101-q120', nome: 'Itens 101–120 — prisão, ambiental, RIDE, PDPM e primeiros socorros', descricao: 'Prisão e fiança, crimes ambientais, SNUC/SISNAMA, RIDE, II PDPM e suporte básico de vida.', notaMinimaBloco: 10, questoesIds: QUESTOES_REAIS_PCDF_2026_DELEGADO_Q101_Q120_VALIDOS.map((q) => q.id) }],
+    questoes: QUESTOES_REAIS_PCDF_2026_DELEGADO_Q101_Q120_VALIDOS.map((q) => ({ ...q, textoBaseId: 'txt-real-pcdf2026-delegado-q101-q120', blocoId: 'bloco-real-pcdf2026-delegado-q101-q120' })),
   },
   {
     id: 'caderno-real-pcal2021-agente-q101-q110', concursoId: 'pcma-investigador', titulo: 'Simulado Real PC/AL Agente 2021 — q101 a q110',
