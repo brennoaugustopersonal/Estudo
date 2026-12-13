@@ -159,6 +159,7 @@ import {
   QUESTOES_REAIS_PCPB_2021_AGENTE_ESP_Q41_Q60_VALIDAS,
   QUESTOES_REAIS_PCPB_2021_AGENTE_ESP_Q61_Q80_VALIDAS,
   QUESTOES_REAIS_PCPB_2021_ESCRIVAO_CG_VALIDAS,
+  QUESTOES_REAIS_PCPB_2021_ESCRIVAO_ESP_Q21_Q40_VALIDAS,
   QUESTOES_REAIS_PMRO_2022_OFICIAL_Q11_Q20,
   QUESTOES_REAIS_SDSPE_2016_DELEGADO_Q61_Q80,
   QUESTOES_REAIS_SDSPE_2016_DELEGADO_Q41_Q60,
@@ -7805,6 +7806,14 @@ const CADERNOS_COMPLETOS_RAW: CadernoCompletoRaw[] = [
     ],
     blocos: [{ id: 'bloco-real-pcpb2021-escrivao-cg', nome: 'Questões válidas 1–20 — Conhecimentos Gerais', descricao: 'Português, lógica, estatística, constitucional e legislação institucional; q8 e q18 anuladas oficialmente ficam fora.', notaMinimaBloco: 9, questoesIds: QUESTOES_REAIS_PCPB_2021_ESCRIVAO_CG_VALIDAS.map((q) => q.id) }],
     questoes: QUESTOES_REAIS_PCPB_2021_ESCRIVAO_CG_VALIDAS.map((q) => ({ ...q, ...(q.numeroOriginal && q.numeroOriginal <= 3 ? { textoBaseId: 'txt-real-pcpb2021-escrivao-cg-linguagem' } : q.numeroOriginal && q.numeroOriginal <= 6 ? { textoBaseId: 'txt-real-pcpb2021-escrivao-cg-heroi' } : q.numeroOriginal === 7 ? { textoBaseId: 'txt-real-pcpb2021-escrivao-cg-oficio' } : {}), blocoId: 'bloco-real-pcpb2021-escrivao-cg' })),
+  },
+  {
+    id: 'caderno-real-pcpb2021-escrivao-esp-q21-q40-validas', concursoId: 'pcma-investigador', titulo: 'Simulado Real PC/PB Escrivão 2021 — Específicos q21 a q40 válidas',
+    subtitulo: 'Recorte oficial verificado Cebraspe de Conhecimentos Específicos para Escrivão de Polícia; q39 excluída por anulação oficial.',
+    banca: 'CEBRASPE / CESPE', anoReferencia: 2021, formato: 'MULTIPLA_ESCOLHA', duracaoMinutos: 38, fatorPenalidade: 0, notaCortePercentual: 50,
+    textosBase: [{ id: 'txt-real-pcpb2021-escrivao-esp-21-40', titulo: 'Conhecimentos Específicos q21–40', referencia: 'Caderno oficial Cebraspe PC/PB 2021 — Escrivão de Polícia', categoria: 'LEGISLACAO_ESPECIAL', paragrafos: ['Questões válidas incluídas: 21 a 38 e 40.', 'Questão 39 excluída por anulação oficial no gabarito definitivo.', 'Gabarito definitivo oficial conferido visualmente no PDF da banca.'] }],
+    blocos: [{ id: 'bloco-real-pcpb2021-escrivao-esp-21-40', nome: 'Questões 21–40 — Penal e Processual Penal', descricao: 'Crimes, culpabilidade, inquérito, prova, cadeia de custódia e prisões; q39 anulada oficialmente.', notaMinimaBloco: 9.5, questoesIds: QUESTOES_REAIS_PCPB_2021_ESCRIVAO_ESP_Q21_Q40_VALIDAS.map((q) => q.id) }],
+    questoes: QUESTOES_REAIS_PCPB_2021_ESCRIVAO_ESP_Q21_Q40_VALIDAS.map((q) => ({ ...q, textoBaseId: 'txt-real-pcpb2021-escrivao-esp-21-40', blocoId: 'bloco-real-pcpb2021-escrivao-esp-21-40' })),
   },
   {
     id: 'caderno-real-pcal2021-agente-q101-q110', concursoId: 'pcma-investigador', titulo: 'Simulado Real PC/AL Agente 2021 — q101 a q110',
