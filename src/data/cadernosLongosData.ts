@@ -174,6 +174,7 @@ import {
   QUESTOES_REAIS_PCRJ_2021_DELEGADO_Q31_Q40_VALIDAS,
   QUESTOES_REAIS_PCRJ_2021_DELEGADO_Q41_Q50_VALIDAS,
   QUESTOES_REAIS_PCRJ_2021_DELEGADO_Q51_Q60_VALIDAS,
+  QUESTOES_REAIS_PCRJ_2021_DELEGADO_Q61_Q70_VALIDAS,
   QUESTOES_REAIS_PMRO_2022_OFICIAL_Q11_Q20,
   QUESTOES_REAIS_SDSPE_2016_DELEGADO_Q61_Q80,
   QUESTOES_REAIS_SDSPE_2016_DELEGADO_Q41_Q60,
@@ -7940,6 +7941,14 @@ const CADERNOS_COMPLETOS_RAW: CadernoCompletoRaw[] = [
     textosBase: [{ id: 'txt-real-pcrj2021-delegado-q51-q60', titulo: 'Questões 51–60 — Direito Administrativo', referencia: 'Caderno oficial Cebraspe PC/RJ 2021 — Delegado de Polícia', categoria: 'LEGISLACAO_ESPECIAL', paragrafos: ['Recorte com dez questões válidas.', 'Os gabaritos foram conferidos contra o gabarito definitivo oficial.', 'Inclui licitações, poder de polícia, princípios e responsabilidade civil estatal.'] }],
     blocos: [{ id: 'bloco-real-pcrj2021-delegado-q51-q60', nome: 'Questões 51–60 — Administrativo', descricao: 'Licitações, empresas estatais, princípios, poder de polícia e responsabilidade civil.', notaMinimaBloco: 5, questoesIds: QUESTOES_REAIS_PCRJ_2021_DELEGADO_Q51_Q60_VALIDAS.map((q) => q.id) }],
     questoes: QUESTOES_REAIS_PCRJ_2021_DELEGADO_Q51_Q60_VALIDAS.map((q) => ({ ...q, textoBaseId: 'txt-real-pcrj2021-delegado-q51-q60', blocoId: 'bloco-real-pcrj2021-delegado-q51-q60' })),
+  },
+  {
+    id: 'caderno-real-pcrj2021-delegado-q61-q70', concursoId: 'pcma-investigador', titulo: 'Simulado Real PC/RJ Delegado 2021 — questões 61 a 70',
+    subtitulo: 'Recorte oficial verificado Cebraspe de Direito Constitucional.',
+    banca: 'CEBRASPE / CESPE', anoReferencia: 2021, formato: 'MULTIPLA_ESCOLHA', duracaoMinutos: 20, fatorPenalidade: 0, notaCortePercentual: 50,
+    textosBase: [{ id: 'txt-real-pcrj2021-delegado-q61-q70', titulo: 'Questões 61–70 — Direito Constitucional', referencia: 'Caderno oficial Cebraspe PC/RJ 2021 — Delegado de Polícia', categoria: 'LEGISLACAO_ESPECIAL', paragrafos: ['Recorte com dez questões válidas.', 'Os gabaritos foram conferidos contra o gabarito definitivo oficial.', 'Inclui constitucionalismo, direitos fundamentais, intervenção, separação de poderes e interpretação constitucional.'] }],
+    blocos: [{ id: 'bloco-real-pcrj2021-delegado-q61-q70', nome: 'Questões 61–70 — Constitucional', descricao: 'Constitucionalismo, direitos fundamentais, intervenção, poderes e ponderação.', notaMinimaBloco: 5, questoesIds: QUESTOES_REAIS_PCRJ_2021_DELEGADO_Q61_Q70_VALIDAS.map((q) => q.id) }],
+    questoes: QUESTOES_REAIS_PCRJ_2021_DELEGADO_Q61_Q70_VALIDAS.map((q) => ({ ...q, textoBaseId: 'txt-real-pcrj2021-delegado-q61-q70', blocoId: 'bloco-real-pcrj2021-delegado-q61-q70' })),
   },
   {
     id: 'caderno-real-pcal2021-agente-q101-q110', concursoId: 'pcma-investigador', titulo: 'Simulado Real PC/AL Agente 2021 — q101 a q110',
