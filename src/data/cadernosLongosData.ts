@@ -166,6 +166,7 @@ import {
   QUESTOES_REAIS_PCDF_2026_DELEGADO_Q21_Q40_VALIDOS,
   QUESTOES_REAIS_PCDF_2026_DELEGADO_Q41_Q60_VALIDOS,
   QUESTOES_REAIS_PCDF_2026_DELEGADO_Q61_Q80_VALIDOS,
+  QUESTOES_REAIS_PCDF_2026_DELEGADO_Q81_Q100_VALIDOS,
   QUESTOES_REAIS_PMRO_2022_OFICIAL_Q11_Q20,
   QUESTOES_REAIS_SDSPE_2016_DELEGADO_Q61_Q80,
   QUESTOES_REAIS_SDSPE_2016_DELEGADO_Q41_Q60,
@@ -7868,6 +7869,14 @@ const CADERNOS_COMPLETOS_RAW: CadernoCompletoRaw[] = [
     textosBase: [{ id: 'txt-real-pcdf2026-delegado-q61-q80', titulo: 'Itens 61–80 — Penal, legislação especial, Tributário e Medicina Legal', referencia: 'Caderno oficial Cebraspe PC/DF 2026 — Delegado de Polícia', categoria: 'LEGISLACAO_ESPECIAL', paragrafos: ['Os itens 67, 69 e 72 são anulados oficialmente e ficaram fora do recorte.', 'Os itens válidos seguem o gabarito definitivo oficial.', 'As situações hipotéticas e comandos imediatamente anteriores foram preservados nos itens vinculados.'] }],
     blocos: [{ id: 'bloco-real-pcdf2026-delegado-q61-q80', nome: 'Itens 61–80 — Penal, especial, Tributário e Medicina Legal', descricao: 'Drogas, Maria da Penha, abuso de autoridade, penas, tributos, crédito tributário, lesões por raio e documentos médico-legais.', notaMinimaBloco: 9, questoesIds: QUESTOES_REAIS_PCDF_2026_DELEGADO_Q61_Q80_VALIDOS.map((q) => q.id) }],
     questoes: QUESTOES_REAIS_PCDF_2026_DELEGADO_Q61_Q80_VALIDOS.map((q) => ({ ...q, textoBaseId: 'txt-real-pcdf2026-delegado-q61-q80', blocoId: 'bloco-real-pcdf2026-delegado-q61-q80' })),
+  },
+  {
+    id: 'caderno-real-pcdf2026-delegado-q81-q100-validos', concursoId: 'pcma-investigador', titulo: 'Simulado Real PC/DF Delegado 2026 — itens 81 a 100',
+    subtitulo: 'Recorte oficial verificado Cebraspe de Medicina Legal, Processo Penal e legislação especial.',
+    banca: 'CEBRASPE / CESPE', anoReferencia: 2026, formato: 'CERTO_ERRADO', duracaoMinutos: 25, fatorPenalidade: 1, notaCortePercentual: 50,
+    textosBase: [{ id: 'txt-real-pcdf2026-delegado-q81-q100', titulo: 'Itens 81–100 — Medicina Legal, Processo Penal e legislação especial', referencia: 'Caderno oficial Cebraspe PC/DF 2026 — Delegado de Polícia', categoria: 'LEGISLACAO_ESPECIAL', paragrafos: ['O item 91 é anulado oficialmente e ficou fora do recorte.', 'O item 85 teve gabarito alterado oficialmente de CERTO para ERRADO.', 'Os comandos imediatamente anteriores foram preservados nos itens vinculados.'] }],
+    blocos: [{ id: 'bloco-real-pcdf2026-delegado-q81-q100', nome: 'Itens 81–100 — Medicina Legal, Processo Penal e legislação especial', descricao: 'Sexologia forense, infanticídio/aborto, prova penal, Maria da Penha, Henry Borel, organizações criminosas, lavagem e drogas.', notaMinimaBloco: 10, questoesIds: QUESTOES_REAIS_PCDF_2026_DELEGADO_Q81_Q100_VALIDOS.map((q) => q.id) }],
+    questoes: QUESTOES_REAIS_PCDF_2026_DELEGADO_Q81_Q100_VALIDOS.map((q) => ({ ...q, textoBaseId: 'txt-real-pcdf2026-delegado-q81-q100', blocoId: 'bloco-real-pcdf2026-delegado-q81-q100' })),
   },
   {
     id: 'caderno-real-pcal2021-agente-q101-q110', concursoId: 'pcma-investigador', titulo: 'Simulado Real PC/AL Agente 2021 — q101 a q110',
