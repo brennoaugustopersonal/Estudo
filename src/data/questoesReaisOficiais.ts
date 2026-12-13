@@ -42803,6 +42803,72 @@ export const QUESTOES_REAIS_PMSC_2023_SOLDADO_Q1_Q10: Questao[] = [
 
 
 
+export const QUESTOES_REAIS_PMSC_2023_SOLDADO_Q11_Q20: Questao[] = [
+  itemPmsc2023Soldado({
+    numero: 11, disciplinaId: 'dir-penal', disciplinaNome: 'Direito Penal', topicoId: 'pmsc2023-q11', topicoNome: "Concurso de pessoas", enunciado: "Em relação ao concurso de pessoas, assinale a opção correta.",
+    alternativas: ["O ajuste, a determinação ou instigação e o auxílio, salvo disposição expressa em contrário, não são puníveis se o crime houver sido tentado.", "O concurso de pessoas caracteriza-se pelo necessário ajuste prévio entre os colaboradores para a prática do delito.", "Se a participação for de menor importância, o juiz poderá aplicar o perdão judicial.", "Quem, de qualquer modo, concorre para o crime incide nas penas a este cominadas, na medida de sua personalidade.", "Se a intenção de algum dos concorrentes fosse participar de crime menos grave, ser-lhe-á aplicada a pena deste, a qual será aumentada até a metade na hipótese de ter sido previsível o resultado mais grave."], gabarito: 'E', explicacao: "Se algum concorrente pretendia crime menos grave, aplica-se a pena deste; ela pode ser aumentada até a metade quando o resultado mais grave era previsível.",
+    erroComum: 'Confundir institutos penal ou processual próximos e aplicar regra sem observar exceções legais.',
+    conceito: "Concurso de pessoas conforme o direito penal ou processual penal.", armadilha: 'Alternativas misturam exceções, requisitos e consequências de institutos semelhantes.',
+    estrategia: 'Classifique o instituto, verifique o dispositivo específico e elimine hipóteses não previstas na lei.',
+  }),
+  itemPmsc2023Soldado({
+    numero: 12, disciplinaId: 'dir-penal', disciplinaNome: 'Direito Penal', topicoId: 'pmsc2023-q12', topicoNome: "Feminicídio qualificado", enunciado: "Nos termos do CP, a pena pelo crime de feminicídio é aumentada de um terço até a metade se o crime tiver sido praticado",
+    alternativas: ["enquanto a vítima estava gestante ou nos três meses posteriores ao parto.", "em descumprimento de medida protetiva de urgência referente ao dever de pagar alimentos provisórios.", "na presença física de terceiros.", "na presença virtual de descendentes do acusado.", "em descumprimento de medida protetiva de urgência referente ao dever de comparecimento do agressor a programas de recuperação e reeducação."], gabarito: 'A', explicacao: "A pena do feminicídio aumenta de um terço até a metade quando o crime é praticado contra gestante ou mulher nos três meses posteriores ao parto.",
+    erroComum: 'Confundir institutos penal ou processual próximos e aplicar regra sem observar exceções legais.',
+    conceito: "Feminicídio qualificado conforme o direito penal ou processual penal.", armadilha: 'Alternativas misturam exceções, requisitos e consequências de institutos semelhantes.',
+    estrategia: 'Classifique o instituto, verifique o dispositivo específico e elimine hipóteses não previstas na lei.',
+  }),
+  itemPmsc2023Soldado({
+    numero: 13, disciplinaId: 'dir-penal', disciplinaNome: 'Direito Penal', topicoId: 'pmsc2023-q13', topicoNome: "Isenção de pena no furto em família", enunciado: "Caso um indivíduo seja preso em flagrante pela prática de furto a uma residência, ele será isento de pena se tiver cometido o crime em prejuízo de",
+    alternativas: ["sua namorada, desde que coabite com ela.", "sua mãe, desde que ela tenha sessenta anos ou mais de idade.", "seu irmão, desde que coabite com ele.", "seu filho, desde que coabite com ele.", "seu cônjuge, na constância da sociedade conjugal."], gabarito: 'E', explicacao: "O furto praticado contra cônjuge, na constância da sociedade conjugal, gera isenção de pena; a regra não abrange simples namoro.",
+    erroComum: 'Confundir institutos penal ou processual próximos e aplicar regra sem observar exceções legais.',
+    conceito: "Isenção de pena no furto em família conforme o direito penal ou processual penal.", armadilha: 'Alternativas misturam exceções, requisitos e consequências de institutos semelhantes.',
+    estrategia: 'Classifique o instituto, verifique o dispositivo específico e elimine hipóteses não previstas na lei.',
+  }),
+  itemPmsc2023Soldado({
+    numero: 14, disciplinaId: 'dir-penal', disciplinaNome: 'Direito Penal', topicoId: 'pmsc2023-q14', topicoNome: "Concurso material de crimes", enunciado: "Quando o agente, mediante mais de uma ação ou omissão, pratica dois ou mais crimes, idênticos ou não, aplicam-se cumulativamente as penas privativas de liberdade em que haja incorrido. Nessa hipótese, ocorre",
+    alternativas: ["crime continuado.", "concurso formal imperfeito.", "concurso formal.", "concurso material.", "crime multitudinário."], gabarito: 'D', explicacao: "Mais de uma ação ou omissão produzindo dois ou mais crimes caracteriza concurso material, com cumulação das penas privativas de liberdade.",
+    erroComum: 'Confundir institutos penal ou processual próximos e aplicar regra sem observar exceções legais.',
+    conceito: "Concurso material de crimes conforme o direito penal ou processual penal.", armadilha: 'Alternativas misturam exceções, requisitos e consequências de institutos semelhantes.',
+    estrategia: 'Classifique o instituto, verifique o dispositivo específico e elimine hipóteses não previstas na lei.',
+  }),
+  itemPmsc2023Soldado({
+    numero: 15, disciplinaId: 'dir-penal', disciplinaNome: 'Direito Penal', topicoId: 'pmsc2023-q15', topicoNome: "Concussão", enunciado: "A conduta de funcionário público, fora do exercício de sua função, mas em razão dela, exigir o pagamento de uma vantagem indevida configura o crime de",
+    alternativas: ["extorsão.", "prevaricação.", "concussão.", "corrupção passiva.", "advocacia administrativa."], gabarito: 'C', explicacao: "Exigir vantagem indevida em razão da função, ainda que fora do exercício funcional, configura concussão.",
+    erroComum: 'Confundir institutos penal ou processual próximos e aplicar regra sem observar exceções legais.',
+    conceito: "Concussão conforme o direito penal ou processual penal.", armadilha: 'Alternativas misturam exceções, requisitos e consequências de institutos semelhantes.',
+    estrategia: 'Classifique o instituto, verifique o dispositivo específico e elimine hipóteses não previstas na lei.',
+  }),
+  itemPmsc2023Soldado({
+    numero: 16, disciplinaId: 'dir-penal', disciplinaNome: 'Direito Penal', topicoId: 'pmsc2023-q16', topicoNome: "Currículo Lattes falso", enunciado: "Segundo o entendimento jurisprudencial do Superior Tribunal de Justiça (STJ), inserir informação falsa em currículo Lattes configura",
+    alternativas: ["crime de falsificação de documento particular.", "conduta atípica.", "crime de falsidade ideológica.", "crime de estelionato.", "crime de falsificação de documento público."], gabarito: 'B', explicacao: "Para o STJ, inserir informação falsa em currículo Lattes é conduta atípica, pois a plataforma não possui, por si, natureza de documento público ou particular para fins penais.",
+    erroComum: 'Confundir institutos penal ou processual próximos e aplicar regra sem observar exceções legais.',
+    conceito: "Currículo Lattes falso conforme o direito penal ou processual penal.", armadilha: 'Alternativas misturam exceções, requisitos e consequências de institutos semelhantes.',
+    estrategia: 'Classifique o instituto, verifique o dispositivo específico e elimine hipóteses não previstas na lei.',
+  }),
+  itemPmsc2023Soldado({
+    numero: 17, disciplinaId: 'dir-processual-penal', disciplinaNome: 'Direito Processual Penal', topicoId: 'pmsc2023-q17', topicoNome: "Lei processual penal no tempo", enunciado: "No que se refere à aplicação da lei processual penal no tempo, assinale a opção correta.",
+    alternativas: ["Nova lei processual penal, mesmo que favorável ao agente de crime, é aplicável aos fatos anteriores a ela, ainda que já haja decisão a respeito desses fatos em sentença condenatória transitada em julgado.", "Nova lei processual penal tem aplicação imediata em processos que já estejam em andamento.", "A lei processual penal não admite interpretação extensiva nem aplicação analógica, por força do princípio da legalidade.", "Nova lei processual penal tem aplicação imediata, o que impõe a necessidade de renovação dos atos praticados de acordo com a lei anterior, para que estejam em conformidade com a nova legislação.", "A lei processual penal será aplicada exclusivamente aos processos iniciados durante sua vigência."], gabarito: 'B', explicacao: "A lei processual penal tem aplicação imediata, inclusive aos processos em andamento, sem revogar os atos já validamente praticados.",
+    erroComum: 'Confundir institutos penal ou processual próximos e aplicar regra sem observar exceções legais.',
+    conceito: "Lei processual penal no tempo conforme o direito penal ou processual penal.", armadilha: 'Alternativas misturam exceções, requisitos e consequências de institutos semelhantes.',
+    estrategia: 'Classifique o instituto, verifique o dispositivo específico e elimine hipóteses não previstas na lei.',
+  }),
+  itemPmsc2023Soldado({
+    numero: 18, disciplinaId: 'dir-processual-penal', disciplinaNome: 'Direito Processual Penal', topicoId: 'pmsc2023-q18', topicoNome: "Contraditório e devido processo legal", enunciado: "Assinale a opção correta acerca do processo penal constitucional.",
+    alternativas: ["Ninguém será considerado culpado até o seu julgamento em segunda instância.", "Permite-se, excepcionalmente, a criação de juízo ou de tribunal especial para julgar crimes graves.", "O princípio da inadmissibilidade das provas ilícitas será afastado quando a prova, ainda que obtida por meios ilícitos, for absolutamente necessária para estabelecer a verdade real dos fatos.", "O princípio do contraditório constitui corolário do devido processo legal.", "Por força do princípio da intranscendência, é terminantemente vedado estender aos sucessores do condenado a obrigação de reparar o dano por ele causado."], gabarito: 'D', explicacao: "O contraditório decorre do devido processo legal constitucional, assegurando participação efetiva das partes na formação da decisão.",
+    erroComum: 'Confundir institutos penal ou processual próximos e aplicar regra sem observar exceções legais.',
+    conceito: "Contraditório e devido processo legal conforme o direito penal ou processual penal.", armadilha: 'Alternativas misturam exceções, requisitos e consequências de institutos semelhantes.',
+    estrategia: 'Classifique o instituto, verifique o dispositivo específico e elimine hipóteses não previstas na lei.',
+  }),
+  itemPmsc2023Soldado({
+    numero: 20, disciplinaId: 'dir-processual-penal', disciplinaNome: 'Direito Processual Penal', topicoId: 'pmsc2023-q20', topicoNome: "Nemo tenetur se detegere", enunciado: "Segundo o princípio de vedação da autoincriminação (nemo tenetur se detegere), o acusado",
+    alternativas: ["é obrigado a fornecer padrões vocais necessários para subsidiar prova pericial de verificação de interlocutor.", "é obrigado a fornecer material para exame grafotécnico, para fins de reconhecimento de escritos por comparação de letra.", "é obrigado a participar da reconstituição do crime a ele imputado.", "não pode mentir, sob pena de perjúrio.", "tem direito ao silêncio, o que não implica direito de falsear a verdade quanto à identidade pessoal."], gabarito: 'E', explicacao: "O direito ao silêncio protege o acusado contra autoincriminação, mas não autoriza falsear a verdade sobre sua identidade pessoal.",
+    erroComum: 'Confundir institutos penal ou processual próximos e aplicar regra sem observar exceções legais.',
+    conceito: "Nemo tenetur se detegere conforme o direito penal ou processual penal.", armadilha: 'Alternativas misturam exceções, requisitos e consequências de institutos semelhantes.',
+    estrategia: 'Classifique o instituto, verifique o dispositivo específico e elimine hipóteses não previstas na lei.',
+  }),
+];
+
 export const QUESTOES_REAIS_OFICIAIS: Questao[] = [
   ...QUESTOES_REAIS_FGV_PCRN_2020_AGENTE_ESCRIVAO_Q1_Q10,
   ...QUESTOES_REAIS_FGV_PCRN_2020_AGENTE_ESCRIVAO_Q11_Q20,
@@ -42815,6 +42881,7 @@ export const QUESTOES_REAIS_OFICIAIS: Questao[] = [
   ...QUESTOES_REAIS_FGV_PCRN_2020_AGENTE_ESCRIVAO_Q81_Q90,
   ...QUESTOES_REAIS_FGV_PCRN_2020_AGENTE_ESCRIVAO_Q91_Q100,
   ...QUESTOES_REAIS_PMSC_2023_SOLDADO_Q1_Q10,
+  ...QUESTOES_REAIS_PMSC_2023_SOLDADO_Q11_Q20,
   ...QUESTOES_REAIS_FGV_PCRJ_2021_PERITO_LEGISTA_Q1_Q10,
   ...QUESTOES_REAIS_FGV_PCRJ_2021_PERITO_LEGISTA_Q11_Q20,
   ...QUESTOES_REAIS_FGV_PCRJ_2021_PERITO_LEGISTA_Q21_Q30,

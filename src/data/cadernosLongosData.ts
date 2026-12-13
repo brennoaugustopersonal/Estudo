@@ -69,6 +69,7 @@ import {
   QUESTOES_REAIS_FGV_PCRN_2020_AGENTE_ESCRIVAO_Q81_Q90,
   QUESTOES_REAIS_FGV_PCRN_2020_AGENTE_ESCRIVAO_Q91_Q100,
   QUESTOES_REAIS_PMSC_2023_SOLDADO_Q1_Q10,
+  QUESTOES_REAIS_PMSC_2023_SOLDADO_Q11_Q20,
   QUESTOES_REAIS_FGV_PCRN_2020_DELEGADO_Q1_Q10,
   QUESTOES_REAIS_FGV_PCRN_2020_DELEGADO_Q11_Q20,
   QUESTOES_REAIS_FGV_PCRN_2020_DELEGADO_Q21_Q30,
@@ -6852,6 +6853,15 @@ const CADERNOS_COMPLETOS_RAW: CadernoCompletoRaw[] = [
     textosBase: [{ id: 'txt-real-pmsc2023-q1-q10', titulo: 'Direito Constitucional — questões 1 a 10', referencia: 'Caderno oficial Cebraspe PMSC Soldado 2023 — questões 1 a 10', categoria: 'LEGISLACAO_ESPECIAL', paragrafos: ['Questões incluídas: 1, 2 e 4 a 10.', 'Questão 3 excluída por anulação oficial definitiva.', 'Gabarito definitivo oficial Cebraspe verificado nas questões válidas.'] }],
     blocos: [{ id: 'bloco-real-pmsc2023-q1-q10', nome: 'Questões 1–10 — Direito Constitucional e Direito Penal', descricao: 'Princípios fundamentais, federação, administração pública, servidores e direitos políticos.', notaMinimaBloco: 4, questoesIds: QUESTOES_REAIS_PMSC_2023_SOLDADO_Q1_Q10.map((q) => q.id) }],
     questoes: QUESTOES_REAIS_PMSC_2023_SOLDADO_Q1_Q10.map((q) => ({ ...q, textoBaseId: 'txt-real-pmsc2023-q1-q10', blocoId: 'bloco-real-pmsc2023-q1-q10' })),
+  },
+
+  {
+    id: 'caderno-real-pmsc2023-soldado-q11-q20', concursoId: 'pmma-soldado', titulo: 'Simulado Real PMSC Soldado 2023 — Penal e Processual q11 a q20',
+    subtitulo: 'Recorte oficial verificado Cebraspe da prova PMSC Soldado 2023: concurso de pessoas, crimes, falsidade, lei processual e direitos do acusado.',
+    banca: 'CEBRASPE / CESPE', anoReferencia: 2023, formato: 'MULTIPLA_ESCOLHA', duracaoMinutos: 27, fatorPenalidade: 0, notaCortePercentual: 50,
+    textosBase: [{ id: 'txt-real-pmsc2023-q11-q20', titulo: 'Penal e Processual Penal — questões 11 a 20', referencia: 'Caderno oficial Cebraspe PMSC Soldado 2023 — questões 11 a 20', categoria: 'LEGISLACAO_ESPECIAL', paragrafos: ['Questões incluídas: 11 a 18 e 20.', 'Questão 19 excluída por anulação oficial definitiva.', 'Gabarito definitivo oficial Cebraspe verificado nas questões válidas.'] }],
+    blocos: [{ id: 'bloco-real-pmsc2023-q11-q20', nome: 'Questões 11–20 — Direito Penal e Processual Penal', descricao: 'Concurso de pessoas, crimes contra a vida e patrimônio, crimes funcionais, falsidade, lei processual e garantias constitucionais.', notaMinimaBloco: 4, questoesIds: QUESTOES_REAIS_PMSC_2023_SOLDADO_Q11_Q20.map((q) => q.id) }],
+    questoes: QUESTOES_REAIS_PMSC_2023_SOLDADO_Q11_Q20.map((q) => ({ ...q, textoBaseId: 'txt-real-pmsc2023-q11-q20', blocoId: 'bloco-real-pmsc2023-q11-q20' })),
   },
 
 ];
