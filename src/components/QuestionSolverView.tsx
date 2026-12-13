@@ -436,7 +436,7 @@ export const QuestionSolverView: React.FC = () => {
 
         {/* Texto Base se houver */}
         {questaoAtual.textoBase && (
-          <div className="bg-slate-50 p-4 rounded-lg border border-slate-200 text-xs text-slate-700 leading-relaxed font-serif">
+          <div className="bg-slate-50 p-4 rounded-lg border border-slate-200 text-xs text-slate-700 leading-relaxed font-serif whitespace-pre-line">
             <span className="text-[10px] font-sans font-semibold text-slate-400 uppercase tracking-wider block mb-1">
               Texto-Base Oficial
             </span>

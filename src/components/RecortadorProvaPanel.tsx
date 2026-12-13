@@ -658,7 +658,7 @@ export const RecortadorProvaPanel: React.FC<RecortadorProvaPanelProps> = ({
                   </div>
 
                   {q.textoBase && (
-                    <div className="bg-slate-50 border border-slate-200 rounded-lg p-3 text-[11px] text-slate-600 font-serif">
+                    <div className="bg-slate-50 border border-slate-200 rounded-lg p-3 text-[11px] text-slate-600 font-serif whitespace-pre-line">
                       <strong className="font-sans text-slate-800 block mb-0.5">Texto de Apoio:</strong>
                       {q.textoBase}
                     </div>

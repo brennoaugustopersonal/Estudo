@@ -331,7 +331,7 @@ export const CadernoErrosView: React.FC = () => {
 
                 {/* Texto Base se houver */}
                 {questao.textoBase && (
-                  <div className="bg-slate-50 p-3.5 rounded-lg border border-slate-200 text-xs text-slate-700 leading-relaxed font-serif">
+                  <div className="bg-slate-50 p-3.5 rounded-lg border border-slate-200 text-xs text-slate-700 leading-relaxed font-serif whitespace-pre-line">
                     {questao.textoBase}
                   </div>
                 )}

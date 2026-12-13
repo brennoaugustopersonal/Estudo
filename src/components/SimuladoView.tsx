@@ -1348,7 +1348,7 @@ export const SimuladoView: React.FC = () => {
 
             {/* Texto-Base Contextual (se existir) */}
             {questaoAtiva.textoBase && (
-              <div className="bg-slate-50 p-4 rounded-lg border border-slate-200 text-xs text-slate-700 leading-relaxed font-serif">
+              <div className="bg-slate-50 p-4 rounded-lg border border-slate-200 text-xs text-slate-700 leading-relaxed font-serif whitespace-pre-line">
                 <strong className="font-sans text-slate-900 block mb-1">Texto de Apoio:</strong>
                 {questaoAtiva.textoBase}
               </div>
