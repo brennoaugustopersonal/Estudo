@@ -77,6 +77,7 @@ import {
   QUESTOES_REAIS_PMPA_2023_CFP_Q21_Q40,
   QUESTOES_REAIS_PMPA_2023_CFP_Q41_Q60,
   QUESTOES_REAIS_PCPE_2023_AGENTE_Q1_Q20,
+  QUESTOES_REAIS_PCPE_2023_AGENTE_Q21_Q40,
   QUESTOES_REAIS_FGV_PCRN_2020_DELEGADO_Q1_Q10,
   QUESTOES_REAIS_FGV_PCRN_2020_DELEGADO_Q11_Q20,
   QUESTOES_REAIS_FGV_PCRN_2020_DELEGADO_Q21_Q30,
@@ -6999,6 +7000,30 @@ const CADERNOS_COMPLETOS_RAW: CadernoCompletoRaw[] = [
     textosBase: [{ id: 'txt-real-pcpe2023-q1-q20', titulo: 'Conhecimentos Básicos — questões 1 a 20', referencia: 'Matriz oficial Cebraspe PCPE Agente 2023 — questões 1 a 20', categoria: 'LEGISLACAO_ESPECIAL', paragrafos: ['Questões incluídas: 1 a 3 e 5 a 20.', 'Questões 4 e 14 excluídas por anulação oficial definitiva.', 'Gabarito definitivo oficial Cebraspe verificado nas questões válidas.'] }],
     blocos: [{ id: 'bloco-real-pcpe2023-q1-q20', nome: 'Questões 1–20 — Legislação e Noções de Direito', descricao: 'Legislação institucional, Constitucional, Administrativo, Penal e Processual Penal.', notaMinimaBloco: 9, questoesIds: QUESTOES_REAIS_PCPE_2023_AGENTE_Q1_Q20.map((q) => q.id) }],
     questoes: QUESTOES_REAIS_PCPE_2023_AGENTE_Q1_Q20.map((q) => ({ ...q, textoBaseId: 'txt-real-pcpe2023-q1-q20', blocoId: 'bloco-real-pcpe2023-q1-q20' })),
+  },
+
+  {
+    id: 'caderno-real-pcpe2023-agente-q21-q40', concursoId: 'pmma-soldado', titulo: 'Simulado Real PCPE Agente 2023 — Específicos q21 a q40',
+    subtitulo: 'Recorte oficial verificado Cebraspe da matriz PCPE Agente 2023: Português, Informática e Raciocínio Lógico.',
+    banca: 'CEBRASPE / CESPE', anoReferencia: 2023, formato: 'MULTIPLA_ESCOLHA', duracaoMinutos: 51, fatorPenalidade: 0, notaCortePercentual: 50,
+    textosBase: [
+      {
+        id: 'txt-real-pcpe2023-1a1i',
+        titulo: 'Texto 1A1-I — Novas configurações dos crimes patrimoniais',
+        referencia: 'Texto-base oficial da matriz Cebraspe PCPE Agente 2023',
+        categoria: 'PORTUGUES',
+        paragrafos: ["De modo geral, os dados sobre crime e segurança pública divulgados na edição de 2022 do Anuário Brasileiro de Segurança Pública são reveladores de um quadro que, em uma primeira leitura, rende boas notícias para governos e sociedade. A violência letal, aquela que envolve, sob diferentes tipos jurídicos possíveis, situações em que uma pessoa mata a outra, manteve a tendência nacional de queda iniciada em 2018, mesmo que os números de 2022 indiquem uma curva de desaceleração. Porém, em uma segunda e mais panorâmica leitura do cenário sobre crime e violência no Brasil, há movimentos preocupantes e tendências que começam a ganhar corpo e merecem maior atenção dos profissionais da segurança pública, dos tomadores de decisão política e dos pesquisadores. Esse é o caso dos crimes patrimoniais, cujos movimentos sinalizam uma forte reconfiguração de como tais crimes são cometidos, sobretudo a partir da pandemia de covid-19, incluindo-se a migração dos roubos para modalidades como furtos, estelionatos e golpes virtuais.", "Vale ressaltar, no entanto, que essa não é uma tendência exclusivamente brasileira. As oportunidades para o cometimento de ilícitos variam de acordo com as modalidades criminais. Roubos e furtos, por exemplo, dependem em grande medida do fluxo de pessoas que circulam pelas cidades, o que foi severamente restringido pelas medidas de isolamento social em todo o mundo. Já crimes que envolvem roubo e invasão de residências tornaram-se mais complexos para os criminosos, já que as famílias passaram mais tempo dentro de suas casas.", "Um estudo que analisou dados criminais de 27 cidades em 23 países, para compreender o impacto da pandemia e das medidas de isolamento social nas dinâmicas criminais, constatou redução de 37% nos crimes globalmente. Agressões tiveram queda de 35% em decorrência das restrições de circulação e os homicídios tiveram, em média, queda de 14%, com apenas três cidades com crescimento. As violações de domicílio caíram cerca de 28% após a implementação das restrições e os roubos de veículos apresentaram redução de 39%.", "No Brasil, o mesmo contexto foi observado, com queda generalizada dos indicadores de crimes patrimoniais nos anos de 2020 e 2021. A partir de 2022, no entanto, algumas modalidades criminais retomaram tendências pré-pandemia, com crescimento dos roubos e furtos de celulares e de veículos. Outras, entretanto, seguem em queda, como é o caso de roubos a instituições financeiras (-21,9%), de carga (-4,4%), a estabelecimentos comerciais (-15,6%) e a residências (-13,3%)."],
+      },
+      {
+        id: 'txt-real-pcpe2023-1a3i',
+        titulo: 'Situação hipotética 1A3-I — Agência de inteligência',
+        referencia: 'Situação hipotética oficial da matriz Cebraspe PCPE Agente 2023',
+        categoria: 'PORTUGUES',
+        paragrafos: ["Em uma agência de inteligência, em certo momento, havia 90 casos a serem investigados — 78 deles envolviam roubos e 63 envolviam assassinatos. 30 agentes, trabalhando 6 horas por dia, conseguiram, em 40 dias, reduzir para 70 o número total de casos a serem investigados."],
+      },
+    ],
+    blocos: [{ id: 'bloco-real-pcpe2023-q21-q40', nome: 'Questões 21–40 — Português, Informática e Raciocínio Lógico', descricao: 'Interpretação, redação oficial, Word, Excel, PowerPoint, redes e regra de três.', notaMinimaBloco: 8, questoesIds: QUESTOES_REAIS_PCPE_2023_AGENTE_Q21_Q40.map((q) => q.id) }],
+    questoes: QUESTOES_REAIS_PCPE_2023_AGENTE_Q21_Q40.map((q) => ({ ...q, textoBaseId: q.numeroOriginal >= 21 && q.numeroOriginal <= 28 ? 'txt-real-pcpe2023-1a1i' : q.numeroOriginal === 39 ? 'txt-real-pcpe2023-1a3i' : undefined, blocoId: 'bloco-real-pcpe2023-q21-q40' })),
   },
 
 ];

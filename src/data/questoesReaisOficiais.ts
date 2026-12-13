@@ -57,6 +57,10 @@ const FONTES = {
     url: 'https://conhecimento.fgv.br/sites/default/files/concursos/pcrn-delegado-de-policia-civil-substituto-deleg-01-tipo-1.pdf',
     nome: 'Caderno oficial FGV — PCRN 2021, Delegado de Polícia Civil Substituto, prova Tipo 1 Branca; gabarito definitivo oficial publicado pela banca',
   },
+  pcpe2023AgenteEsp: {
+    url: 'https://cdn.cebraspe.org.br/concursos/PC_PE_23/arquivos/MATRIZ_954PC_PE001_00_COM_JUSTIFICATIVA.PDF',
+    nome: 'Matriz de avaliação oficial Cebraspe — PCPE 2023, Agente de Polícia Civil, Conhecimentos Específicos; gabarito definitivo oficial publicado pela banca',
+  },
   pcpe2023AgenteCb: {
     url: 'https://cdn.cebraspe.org.br/concursos/PC_PE_23/arquivos/MATRIZ_954PC_PECB1_00_COM_JUSTIFICATIVA.PDF',
     nome: 'Matriz de avaliação oficial Cebraspe — PCPE 2023, Agente de Polícia Civil, Conhecimentos Básicos; gabarito definitivo oficial publicado pela banca',
@@ -42731,6 +42735,20 @@ export const QUESTOES_REAIS_FGV_PCRN_2020_AGENTE_ESCRIVAO_Q91_Q100: Questao[] = 
 
 
 
+
+function itemPcpe2023AgenteEsp(args: Omit<ItemMcOficialInput, 'id' | 'concursoAlvo' | 'banca' | 'concursoOrigem' | 'cargoOrigem' | 'ano' | 'fonte'>): Questao {
+  return itemMcOficial({
+    ...args,
+    id: `real-pcpe2023agente-q${args.numero}`,
+    concursoAlvo: ['pmma-soldado'],
+    banca: 'CEBRASPE / CESPE',
+    concursoOrigem: 'Polícia Civil do Estado de Pernambuco (PCPE)',
+    cargoOrigem: 'Agente de Polícia Civil — Prova Objetiva',
+    ano: 2023,
+    fonte: 'pcpe2023AgenteEsp',
+  });
+}
+
 function itemPcpe2023Agente(args: Omit<ItemMcOficialInput, 'id' | 'concursoAlvo' | 'banca' | 'concursoOrigem' | 'cargoOrigem' | 'ano' | 'fonte'>): Questao {
   return itemMcOficial({
     ...args,
@@ -43646,6 +43664,129 @@ export const QUESTOES_REAIS_PCPE_2023_AGENTE_Q1_Q20: Questao[] = [
   }),
 ];
 
+export const QUESTOES_REAIS_PCPE_2023_AGENTE_Q21_Q40: Questao[] = [
+  itemPcpe2023AgenteEsp({
+    numero: 21, disciplinaId: 'portugues', disciplinaNome: 'Língua Portuguesa', topicoId: 'pcpe2023agente-q21', topicoNome: "Interpretação de texto — crimes patrimoniais", enunciado: "A partir das ideias veiculadas no texto 1A1-I, é correto inferir que",
+    alternativas: ["os crimes que envolvem roubo e invasão de residências diminuíram durante a pandemia de covid-19, pois as famílias passavam mais tempo dentro de suas casas, o que dificultava o acesso dos criminosos a estas.", "um estudo que analisou dados criminais de cidades no Brasil para compreender o impacto da pandemia e das medidas de isolamento social nas dinâmicas criminais constatou redução de 37% nos crimes patrimoniais.", "os crimes patrimoniais diminuíram no Brasil, por isso eles não requerem mais tanta preocupação das autoridades policiais do país.", "as oportunidades para o cometimento de ilícitos variam de acordo com o país e sua população.", "a partir de 2022, algumas modalidades criminais passaram a indicar uma curva de desaceleração, como é o caso dos roubos e furtos de celular e de veículos."], gabarito: 'A', explicacao: "“Já crimes que envolvem roubo e invasão de residências tornaram-se mais complexos para os criminosos, já que as famílias passaram mais tempo dentro de suas casas”. (quarto período do segundo parágrafo). A partir desse período, é possível inferir que houve redução nesse tipo de crime.",
+    erroComum: 'Confundir o comando, regra gramatical, conceito técnico ou operação matemática exigida.',
+    conceito: "Interpretação de texto — crimes patrimoniais conforme a matriz oficial da disciplina.", armadilha: 'Distratores aproximam conceitos ou apresentam comandos e interpretações parcialmente corretos.',
+    estrategia: 'Volte ao texto-base ou ao comando cobrado e compare literalmente o procedimento, regra ou cálculo exigido.',
+  }),
+  itemPcpe2023AgenteEsp({
+    numero: 22, disciplinaId: 'portugues', disciplinaNome: 'Língua Portuguesa', topicoId: 'pcpe2023agente-q22', topicoNome: "Conjunções e relações de sentido", enunciado: "No terceiro período do primeiro parágrafo do texto 1A1-I, a conjunção “Porém” introduz ideia de",
+    alternativas: ["explicação.", "oposição.", "condição.", "comparação.", "exemplificação."], gabarito: 'B', explicacao: "A conjunção “Porém” (terceiro período do primeiro parágrafo) introduz, no período em que se insere, ideia de oposição.",
+    erroComum: 'Confundir o comando, regra gramatical, conceito técnico ou operação matemática exigida.',
+    conceito: "Conjunções e relações de sentido conforme a matriz oficial da disciplina.", armadilha: 'Distratores aproximam conceitos ou apresentam comandos e interpretações parcialmente corretos.',
+    estrategia: 'Volte ao texto-base ou ao comando cobrado e compare literalmente o procedimento, regra ou cálculo exigido.',
+  }),
+  itemPcpe2023AgenteEsp({
+    numero: 23, disciplinaId: 'portugues', disciplinaNome: 'Língua Portuguesa', topicoId: 'pcpe2023agente-q23', topicoNome: "Aspectos linguísticos e crase", enunciado: "No que se refere a aspectos linguísticos do texto 1A1-I, assinale a opção correta.",
+    alternativas: ["O emprego do sinal indicativo de crase na expressão “a ganhar” (terceiro período do primeiro parágrafo) — à ganhar — manteria a correção gramatical do texto.", "As palavras “possíveis” e “panorâmica” são acentuadas graficamente pela mesma regra de acentuação gráfica.", "No terceiro período do segundo parágrafo, a flexão da forma verbal “dependem” na terceira pessoa do plural justifica-se pela concordância do verbo com o sujeito da oração, que é composto — “roubos e furtos”.", "As formas verbais “variam” (segundo período do segundo parágrafo) e “passaram” (quarto período do segundo parágrafo) estão flexionadas no mesmo tempo verbal.", "A supressão da vírgula empregada após a forma verbal “envolve” (segundo período do primeiro parágrafo) não prejudicaria a correção gramatical do texto."], gabarito: 'C', explicacao: "A forma verbal “dependem” (terceiro período do segundo parágrafo) é flexionada no plural porque concorda com o sujeito da oração, que é composto — “roubos e furtos”.",
+    erroComum: 'Confundir o comando, regra gramatical, conceito técnico ou operação matemática exigida.',
+    conceito: "Aspectos linguísticos e crase conforme a matriz oficial da disciplina.", armadilha: 'Distratores aproximam conceitos ou apresentam comandos e interpretações parcialmente corretos.',
+    estrategia: 'Volte ao texto-base ou ao comando cobrado e compare literalmente o procedimento, regra ou cálculo exigido.',
+  }),
+  itemPcpe2023AgenteEsp({
+    numero: 24, disciplinaId: 'portugues', disciplinaNome: 'Língua Portuguesa', topicoId: 'pcpe2023agente-q24', topicoNome: "Substituição de conectivos", enunciado: "Sem prejuízo da correção gramatical e do sentido original do texto 1A1-I, a expressão “no entanto” (primeiro período do segundo parágrafo) poderia ser substituída por",
+    alternativas: ["conquanto.", "sobretudo.", "portanto.", "todavia.", "dessa forma."], gabarito: 'D', explicacao: "A substituição de “no entanto” (primeiro período do segundo parágrafo) por todavia manteria a correção gramatical e o sentido original do texto, uma vez que ambas são conjunções coordenativas adversativas.",
+    erroComum: 'Confundir o comando, regra gramatical, conceito técnico ou operação matemática exigida.',
+    conceito: "Substituição de conectivos conforme a matriz oficial da disciplina.", armadilha: 'Distratores aproximam conceitos ou apresentam comandos e interpretações parcialmente corretos.',
+    estrategia: 'Volte ao texto-base ou ao comando cobrado e compare literalmente o procedimento, regra ou cálculo exigido.',
+  }),
+  itemPcpe2023AgenteEsp({
+    numero: 26, disciplinaId: 'portugues', disciplinaNome: 'Língua Portuguesa', topicoId: 'pcpe2023agente-q26', topicoNome: "Relações sintáticas e semânticas", enunciado: "Assinale a opção correta em relação a aspectos linguísticos do seguinte período do primeiro parágrafo do texto 1A1-I: “A violência letal, aquela que envolve, sob diferentes tipos jurídicos possíveis, situações em que uma pessoa mata a outra, manteve a tendência nacional de queda iniciada em 2018, mesmo que os números de 2022 indiquem uma curva de desaceleração.”",
+    alternativas: ["Estariam mantidas a correção gramatical do texto e sua coerência caso o vocábulo “aquela” fosse suprimido do período.", "O deslocamento da expressão “sob diferentes tipos jurídicos possíveis”, com as vírgulas que a isolam, para imediatamente depois da forma verbal “manteve” não prejudicaria nem a correção gramatical nem os sentidos do período.", "Estariam mantidas a correção gramatical e a coerência das ideias do período caso se substituísse “em que” por onde.", "A forma verbal “indiquem”, empregada no modo subjuntivo, denota que os “números de 2022” são duvidosos.", "A flexão da forma verbal “manteve” na terceira pessoa do singular justifica-se pela concordância do verbo com o termo “tendência”, que é o sujeito da oração."], gabarito: 'A', explicacao: "No período “A violência letal, aquela que envolve, sob diferentes tipos jurídicos possíveis, situações em que uma pessoa mata a outra, manteve a tendência nacional de queda iniciada em 2018, mesmo que os números de 2022 indiquem uma curva de desaceleração.”, o emprego do pronome demonstrativo “aquela” é enfático, por isso sua supressão não causa prejuízo à correção gramatical nem à coerência do período.",
+    erroComum: 'Confundir o comando, regra gramatical, conceito técnico ou operação matemática exigida.',
+    conceito: "Relações sintáticas e semânticas conforme a matriz oficial da disciplina.", armadilha: 'Distratores aproximam conceitos ou apresentam comandos e interpretações parcialmente corretos.',
+    estrategia: 'Volte ao texto-base ou ao comando cobrado e compare literalmente o procedimento, regra ou cálculo exigido.',
+  }),
+  itemPcpe2023AgenteEsp({
+    numero: 27, disciplinaId: 'portugues', disciplinaNome: 'Língua Portuguesa', topicoId: 'pcpe2023agente-q27', topicoNome: "Orações subordinadas concessivas", enunciado: "A oração “mesmo que os números de 2022 indiquem uma curva de desaceleração” (segundo período do primeiro parágrafo) expressa, em relação à oração anterior, circunstância de",
+    alternativas: ["causa.", "concessão.", "condição.", "consequência.", "proporcionalidade."], gabarito: 'B', explicacao: "No período “A violência letal, aquela que envolve, sob diferentes tipos jurídicos possíveis, situações em que uma pessoa mata a outra, manteve a tendência nacional de queda iniciada em 2018, mesmo que os números de 2022 indiquem uma curva de desaceleração”, a oração “mesmo que os números de 2022 indiquem uma curva de desaceleração” é subordinada à anterior, que é a principal, tem função adverbial e expressa circunstância de.",
+    erroComum: 'Confundir o comando, regra gramatical, conceito técnico ou operação matemática exigida.',
+    conceito: "Orações subordinadas concessivas conforme a matriz oficial da disciplina.", armadilha: 'Distratores aproximam conceitos ou apresentam comandos e interpretações parcialmente corretos.',
+    estrategia: 'Volte ao texto-base ou ao comando cobrado e compare literalmente o procedimento, regra ou cálculo exigido.',
+  }),
+  itemPcpe2023AgenteEsp({
+    numero: 28, disciplinaId: 'portugues', disciplinaNome: 'Língua Portuguesa', topicoId: 'pcpe2023agente-q28', topicoNome: "Sinônimos e sentido contextual", enunciado: "A palavra “panorâmica” (terceiro período do primeiro parágrafo) é empregada, no texto 1A1-I, com o sentido de",
+    alternativas: ["resumida.", "superficial.", "ampla.", "dinâmica.", "rápida."], gabarito: 'C', explicacao: "No texto, a palavra “panorâmica” (terceiro período do primeiro parágrafo) foi empregada no sentido de ampla. Segundo o dicionário Houaiss, o adjetivo “panorâmico” designa algo “que proporciona ampla vista”.",
+    erroComum: 'Confundir o comando, regra gramatical, conceito técnico ou operação matemática exigida.',
+    conceito: "Sinônimos e sentido contextual conforme a matriz oficial da disciplina.", armadilha: 'Distratores aproximam conceitos ou apresentam comandos e interpretações parcialmente corretos.',
+    estrategia: 'Volte ao texto-base ou ao comando cobrado e compare literalmente o procedimento, regra ou cálculo exigido.',
+  }),
+  itemPcpe2023AgenteEsp({
+    numero: 29, disciplinaId: 'portugues', disciplinaNome: 'Língua Portuguesa', topicoId: 'pcpe2023agente-q29', topicoNome: "Atributos da redação oficial", enunciado: "Segundo o Manual de Redação da Presidência da República, o atributo segundo o qual a redação oficial deve ser elaborada sempre em nome do serviço público e sempre em atendimento ao interesse geral dos cidadãos é denominado",
+    alternativas: ["coerência.", "objetividade.", "formalidade.", "impessoalidade.", "padronização."], gabarito: 'D', explicacao: "“A redação oficial é elaborada sempre em nome do serviço público e sempre em atendimento ao interesse geral dos cidadãos. Sendo assim, os assuntos objetos dos expedientes oficiais não devem ser tratados de outra forma que não a estritamente impessoal.” (Manual de Redação da Presidência da República, 2018, p. 20).",
+    erroComum: 'Confundir o comando, regra gramatical, conceito técnico ou operação matemática exigida.',
+    conceito: "Atributos da redação oficial conforme a matriz oficial da disciplina.", armadilha: 'Distratores aproximam conceitos ou apresentam comandos e interpretações parcialmente corretos.',
+    estrategia: 'Volte ao texto-base ou ao comando cobrado e compare literalmente o procedimento, regra ou cálculo exigido.',
+  }),
+  itemPcpe2023AgenteEsp({
+    numero: 30, disciplinaId: 'portugues', disciplinaNome: 'Língua Portuguesa', topicoId: 'pcpe2023agente-q30', topicoNome: "Correio eletrônico em correspondência oficial", enunciado: "Em relação ao uso do correio eletrônico (email) no âmbito da correspondência oficial, assinale a opção correta, com base no Manual de Redação da Presidência da República.",
+    alternativas: ["A utilização de email para a comunicação tornou-se prática frequente, mas deve ser restrita ao âmbito privado.", "O destinatário deverá reconhecer como válido somente o email que apresentar certificação digital.", "Devido a seu formato eletrônico, email não é considerado documento oficial.", "Os emails podem ser enviados de qualquer endereço eletrônico, sem extensão definida, desde que o servidor público responsável por sua emissão se identifique com seu nome e cargo.", "Apesar de não se definir padronização da mensagem comunicada por email, há recomendação quanto ao tipo de fonte a ser empregado bem como ao seu tamanho."], gabarito: 'E', explicacao: "“Um dos atrativos de comunicação por correio eletrônico é sua flexibilidade. Assim, não interessa definir padronização da mensagem comunicada. No entanto, devem-se observar algumas orientações quanto à sua estrutura.",
+    erroComum: 'Confundir o comando, regra gramatical, conceito técnico ou operação matemática exigida.',
+    conceito: "Correio eletrônico em correspondência oficial conforme a matriz oficial da disciplina.", armadilha: 'Distratores aproximam conceitos ou apresentam comandos e interpretações parcialmente corretos.',
+    estrategia: 'Volte ao texto-base ou ao comando cobrado e compare literalmente o procedimento, regra ou cálculo exigido.',
+  }),
+  itemPcpe2023AgenteEsp({
+    numero: 31, disciplinaId: 'portugues', disciplinaNome: 'Língua Portuguesa', topicoId: 'pcpe2023agente-q31', topicoNome: "Padrão ofício", enunciado: "Acerca do padrão ofício, julgue os itens a seguir, de acordo com o Manual de Redação da Presidência da República. I O cabeçalho é utilizado apenas na primeira página do documento, centralizado na área determinada pela formatação. II Nos casos em que não seja usado para encaminhamento de documentos, o expediente deve conter a seguinte estrutura: introdução, desenvolvimento e conclusão. III Os dados do órgão emissor, tais como endereço, telefone, endereço de correspondência eletrônica e sítio eletrônico oficial da instituição, podem ser informados no rodapé do documento, centralizados. Assinale a opção correta.",
+    alternativas: ["Apenas o item I está certo.", "Apenas o item II está certo.", "Apenas os itens I e III estão certos.", "Apenas os itens II e III estão certos.", "Todos os itens estão certos."], gabarito: 'E', explicacao: "Todos os itens estão certos. I – “O cabeçalho é utilizado apenas na primeira página do documento, centralizado na área determinada pela formatação.” (Manual de Redação da Presidência da República, 2018, p. 27) II – “Nos casos em que não seja usado para encaminhamento de documentos, o expediente deve conter a seguinte estrutura: introdução, desenvolvimento e conclusão.” (Manual de Redação da Presidência da República, 2018, p.",
+    erroComum: 'Confundir o comando, regra gramatical, conceito técnico ou operação matemática exigida.',
+    conceito: "Padrão ofício conforme a matriz oficial da disciplina.", armadilha: 'Distratores aproximam conceitos ou apresentam comandos e interpretações parcialmente corretos.',
+    estrategia: 'Volte ao texto-base ou ao comando cobrado e compare literalmente o procedimento, regra ou cálculo exigido.',
+  }),
+  itemPcpe2023AgenteEsp({
+    numero: 32, disciplinaId: 'portugues', disciplinaNome: 'Língua Portuguesa', topicoId: 'pcpe2023agente-q32', topicoNome: "Formalidade e padronização de correspondências", enunciado: "Em relação à formalidade e à padronização das correspondências oficiais, assinale a opção correta, conforme o Manual de Redação da Presidência da República.",
+    alternativas: ["Não existe propriamente um padrão oficial de linguagem, portanto o uso da norma padrão nos atos e nas comunicações oficiais não é obrigatório, embora recomendado.", "A formalidade de tratamento vincula-se não só ao atendimento de regras formais, mas também à necessária uniformidade das comunicações.", "A padronização diz respeito à civilidade no próprio enfoque dado ao assunto do qual cuida a comunicação.", "O uso do padrão culto significa empregar a língua de modo rebuscado.", "A língua culta se opõe à pobreza de expressão e à simplicidade, por isso o jargão burocrático é utilizado nas correspondências oficiais."], gabarito: 'B', explicacao: "A formalidade de tratamento vincula-se, também, à necessária uniformidade das comunicações. (Manual de Redação da Presidência da República, 2018, p. 21)",
+    erroComum: 'Confundir o comando, regra gramatical, conceito técnico ou operação matemática exigida.',
+    conceito: "Formalidade e padronização de correspondências conforme a matriz oficial da disciplina.", armadilha: 'Distratores aproximam conceitos ou apresentam comandos e interpretações parcialmente corretos.',
+    estrategia: 'Volte ao texto-base ou ao comando cobrado e compare literalmente o procedimento, regra ou cálculo exigido.',
+  }),
+  itemPcpe2023AgenteEsp({
+    numero: 33, disciplinaId: 'informatica', disciplinaNome: 'Informática', topicoId: 'pcpe2023agente-q33', topicoNome: "Cabeçalho no Word", enunciado: "Assinale a opção que corresponde, em um documento Word, à seção que aparece na margem superior, que inclui informações adicionais as quais aparecerão em cada página do documento — como número de página, datas e nome do autor — e que ajuda a manter organizados documentos longos.",
+    alternativas: ["Cabeçalho", "Sumário", "Estilo", "Espaçamento", "Tabelas"], gabarito: 'A', explicacao: "O cabeçalho é uma seção do documento que aparece na margem superior. Cabeçalhos geralmente contêm informações adicionais, como números de página, datas, nome do autor, o que pode ajudar a manter documentos mais longos organizados e facilitar sua leitura. O texto inserido no cabeçalho aparecerá em cada página do documento.",
+    erroComum: 'Confundir o comando, regra gramatical, conceito técnico ou operação matemática exigida.',
+    conceito: "Cabeçalho no Word conforme a matriz oficial da disciplina.", armadilha: 'Distratores aproximam conceitos ou apresentam comandos e interpretações parcialmente corretos.',
+    estrategia: 'Volte ao texto-base ou ao comando cobrado e compare literalmente o procedimento, regra ou cálculo exigido.',
+  }),
+  itemPcpe2023AgenteEsp({
+    numero: 34, disciplinaId: 'informatica', disciplinaNome: 'Informática', topicoId: 'pcpe2023agente-q34', topicoNome: "Expressões e manipulação de texto no Excel", enunciado: "Supondo que, em uma planilha Excel, tenha sido inserida a informação 123.456.789-00 na célula A1, assinale a opção que apresenta a expressão que deverá ser aplicada para que a informação de A1 seja apresentada sem os pontos e sem o hífen na célula B1.",
+    alternativas: ["=PROCURAR(\".\";A1)", "=É.NÃO.DISP(A1)", "=CONCATENAR(ESQUERDA(A1;3);DIREITA(A1;2))", "=CARACTUNICODE(CÓDIGO(A1))", "=SUBSTITUIR(SUBSTITUIR(A1;\".\";\"\");\"-\";\"\")"], gabarito: 'E', explicacao: "A expressão indicada retorna o valor 12345678900. Essa conclusão decorre diretamente da justificativa oficial publicada pela banca.",
+    erroComum: 'Confundir o comando, regra gramatical, conceito técnico ou operação matemática exigida.',
+    conceito: "Expressões e manipulação de texto no Excel conforme a matriz oficial da disciplina.", armadilha: 'Distratores aproximam conceitos ou apresentam comandos e interpretações parcialmente corretos.',
+    estrategia: 'Volte ao texto-base ou ao comando cobrado e compare literalmente o procedimento, regra ou cálculo exigido.',
+  }),
+  itemPcpe2023AgenteEsp({
+    numero: 36, disciplinaId: 'informatica', disciplinaNome: 'Informática', topicoId: 'pcpe2023agente-q36', topicoNome: "Novo slide no PowerPoint", enunciado: "A função Novo Slide, na faixa de opções do PowerPoint, permite escolher",
+    alternativas: ["as dimensões do slide.", "a transição do slide.", "a configuração de impressão do slide.", "o layout do slide.", "a formatação da tela de fundo do slide."], gabarito: 'D', explicacao: "Layout do slide Essa conclusão decorre diretamente da justificativa oficial publicada pela banca.",
+    erroComum: 'Confundir o comando, regra gramatical, conceito técnico ou operação matemática exigida.',
+    conceito: "Novo slide no PowerPoint conforme a matriz oficial da disciplina.", armadilha: 'Distratores aproximam conceitos ou apresentam comandos e interpretações parcialmente corretos.',
+    estrategia: 'Volte ao texto-base ou ao comando cobrado e compare literalmente o procedimento, regra ou cálculo exigido.',
+  }),
+  itemPcpe2023AgenteEsp({
+    numero: 37, disciplinaId: 'informatica', disciplinaNome: 'Informática', topicoId: 'pcpe2023agente-q37', topicoNome: "Transposição de linhas e colunas no Excel", enunciado: "planilha 1 planilha 2 No Excel, para que um usuário obtenha a planilha 2 a partir da planilha 1, ele deverá selecionar as células de A1 a B7 e, então,",
+    alternativas: ["clicar na aba Dados e selecionar o comando Classificar de A a Z (do menor para o maior).", "copiar o conteúdo dessas células e, ao colá-lo em outra célula, selecionar a opção Transpor Linhas e Colunas.", "inserir tabela com o comando Ctrl + Alt + T.", "clicar, nesta ordem, na aba Página Inicial, em Estilos de Célula, em Formato do Número e, por fim, em Vírgula.", "clicar na aba Página Inicial e, em seguida, em Mesclar e Centralizar."], gabarito: 'B', explicacao: "Selecionar as células de A1 até B7 > Copiar o conteúdo das células > Colar > Transpor Linhas e Colunas Planilha 1",
+    imagemBaseUrl: '/provas/pcpe2023agente/q37-planilhas.png', imagemBaseAlt: 'Planilhas 1 e 2 oficiais da questão 37, mostrando a transformação de dados organizados em colunas para dados transpostos em linhas.',
+    erroComum: 'Confundir o comando, regra gramatical, conceito técnico ou operação matemática exigida.',
+    conceito: "Transposição de linhas e colunas no Excel conforme a matriz oficial da disciplina.", armadilha: 'Distratores aproximam conceitos ou apresentam comandos e interpretações parcialmente corretos.',
+    estrategia: 'Volte ao texto-base ou ao comando cobrado e compare literalmente o procedimento, regra ou cálculo exigido.',
+  }),
+  itemPcpe2023AgenteEsp({
+    numero: 38, disciplinaId: 'informatica', disciplinaNome: 'Informática', topicoId: 'pcpe2023agente-q38', topicoNome: "Protocolo SMTP", enunciado: "Assinale a opção que apresenta protocolo de aplicação que funciona ao nível mais elevado da pilha TCP/IP e que é um protocolo ASCII muito simples, utilizado para envio de emails transacionais.",
+    alternativas: ["SIP (session initiation protocol)", "FTP (file transfer protocol)", "HTTP (hypertext transfer protocol)", "SMTP (simple mail transfer protocol)", "RTSP (real-time streaming protocol)"], gabarito: 'D', explicacao: "O SMTP é um protocolo de aplicação que funciona ao nível mais elevado da pilha TCP/IP. É responsável pela entrega de emails, pela formatação e codificação de mensagens, bem como pela autenticação de utilizadores. O SMTP é o protocolo padrão para o envio de correio eletrônico de um sistema para outro.",
+    erroComum: 'Confundir o comando, regra gramatical, conceito técnico ou operação matemática exigida.',
+    conceito: "Protocolo SMTP conforme a matriz oficial da disciplina.", armadilha: 'Distratores aproximam conceitos ou apresentam comandos e interpretações parcialmente corretos.',
+    estrategia: 'Volte ao texto-base ou ao comando cobrado e compare literalmente o procedimento, regra ou cálculo exigido.',
+  }),
+  itemPcpe2023AgenteEsp({
+    numero: 39, disciplinaId: 'raciocinio-logico', disciplinaNome: 'Raciocínio Lógico', topicoId: 'pcpe2023agente-q39', topicoNome: "Regra de três composta", enunciado: "Considere que, na situação hipotética 1A3-I, o chefe da agência de inteligência tenha decidido realizar um mutirão, aumentando o número de agentes para 50, todos trabalhando 8 horas por dia. Nessas circunstâncias, se novos casos não surgirem e o nível de produtividade do período do mutirão permanecer o mesmo de antes, o número de casos a serem investigados será zerado",
+    alternativas: ["em menos de 45 dias.", "entre 45 e 50 dias.", "entre 50 e 55 dias.", "entre 55 e 60 dias.", "em mais de 60 dias."], gabarito: 'E', explicacao: "Sendo N o número de casos a serem investigados, A o número de agentes trabalhando, H o número de horas diárias de trabalho e D o número de dias de trabalho, a relação entre essas variáveis é dada por D = k N / A H. Quando N = 20, A = 30 e H = 6, D = 40, o que leva a: 40 = k × 20 / 30 × 6 => k = 360. Assim, para N = 70, A = 50 e H = 8, deve-se ter D = 360 × 70 / 50 × 8 = 63.",
+    erroComum: 'Confundir o comando, regra gramatical, conceito técnico ou operação matemática exigida.',
+    conceito: "Regra de três composta conforme a matriz oficial da disciplina.", armadilha: 'Distratores aproximam conceitos ou apresentam comandos e interpretações parcialmente corretos.',
+    estrategia: 'Volte ao texto-base ou ao comando cobrado e compare literalmente o procedimento, regra ou cálculo exigido.',
+  }),
+];
+
 export const QUESTOES_REAIS_OFICIAIS: Questao[] = [
   ...QUESTOES_REAIS_FGV_PCRN_2020_AGENTE_ESCRIVAO_Q1_Q10,
   ...QUESTOES_REAIS_FGV_PCRN_2020_AGENTE_ESCRIVAO_Q11_Q20,
@@ -43666,6 +43807,7 @@ export const QUESTOES_REAIS_OFICIAIS: Questao[] = [
   ...QUESTOES_REAIS_PMPA_2023_CFP_Q21_Q40,
   ...QUESTOES_REAIS_PMPA_2023_CFP_Q41_Q60,
   ...QUESTOES_REAIS_PCPE_2023_AGENTE_Q1_Q20,
+  ...QUESTOES_REAIS_PCPE_2023_AGENTE_Q21_Q40,
   ...QUESTOES_REAIS_FGV_PCRJ_2021_PERITO_LEGISTA_Q1_Q10,
   ...QUESTOES_REAIS_FGV_PCRJ_2021_PERITO_LEGISTA_Q11_Q20,
   ...QUESTOES_REAIS_FGV_PCRJ_2021_PERITO_LEGISTA_Q21_Q30,
