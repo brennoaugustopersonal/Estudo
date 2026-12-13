@@ -89,6 +89,7 @@ import {
   QUESTOES_REAIS_PCCE_2025_DELEGADO_Q21_Q40,
   QUESTOES_REAIS_PCCE_2025_DELEGADO_Q41_Q60,
   QUESTOES_REAIS_PCCE_2025_DELEGADO_Q61_Q80,
+  QUESTOES_REAIS_PCCE_2025_DELEGADO_Q81_Q100,
   QUESTOES_REAIS_SDSPE_2016_DELEGADO_Q61_Q80,
   QUESTOES_REAIS_SDSPE_2016_DELEGADO_Q41_Q60,
   QUESTOES_REAIS_SDSPE_2016_DELEGADO_Q21_Q40,
@@ -7214,6 +7215,15 @@ const CADERNOS_COMPLETOS_RAW: CadernoCompletoRaw[] = [
     textosBase: [{ id: 'txt-real-pcce2025-delegado-q61-q80', titulo: 'Questões 61 a 80', referencia: 'Caderno oficial Cebraspe PC/CE Delegado 2025 — questões 61 a 80', categoria: 'LEGISLACAO_ESPECIAL', paragrafos: ['Questões válidas incluídas: 61 a 66, 68 a 71, 73 a 78 e 80.', 'Questões 67, 72 e 79 excluídas por anulação oficial definitiva.', 'Gabarito definitivo oficial Cebraspe verificado nas questões válidas.'] }],
     blocos: [{ id: 'bloco-real-pcce2025-delegado-q61-q80', nome: 'Questões 61–80 — Criminologia, Civil, Empresarial e Processual Civil', descricao: 'Teorias criminológicas, pessoa natural, sociedades, falência, títulos de crédito, competência, tutelas e provas cíveis.', notaMinimaBloco: 9, questoesIds: QUESTOES_REAIS_PCCE_2025_DELEGADO_Q61_Q80.map((q) => q.id) }],
     questoes: QUESTOES_REAIS_PCCE_2025_DELEGADO_Q61_Q80.map((q) => ({ ...q, textoBaseId: 'txt-real-pcce2025-delegado-q61-q80', blocoId: 'bloco-real-pcce2025-delegado-q61-q80' })),
+  },
+
+  {
+    id: 'caderno-real-pcce2025-delegado-q81-q100', concursoId: 'pmma-soldado', titulo: 'Simulado Real PC/CE Delegado 2025 — q81 a q100',
+    subtitulo: 'Recorte oficial verificado Cebraspe do cargo Delegado: Processual Civil, Tributário e Ambiental.',
+    banca: 'CEBRASPE / CESPE', anoReferencia: 2025, formato: 'MULTIPLA_ESCOLHA', duracaoMinutos: 57, fatorPenalidade: 0, notaCortePercentual: 50,
+    textosBase: [{ id: 'txt-real-pcce2025-delegado-q81-q100', titulo: 'Questões 81 a 100', referencia: 'Caderno oficial Cebraspe PC/CE Delegado 2025 — questões 81 a 100', categoria: 'LEGISLACAO_ESPECIAL', paragrafos: ['Questões válidas incluídas: 81, 83 a 95 e 97 a 100.', 'Questões 82 e 96 excluídas por anulação oficial definitiva.', 'Gabarito definitivo oficial Cebraspe verificado nas questões válidas.'] }],
+    blocos: [{ id: 'bloco-real-pcce2025-delegado-q81-q100', nome: 'Questões 81–100 — Processual Civil, Tributário e Ambiental', descricao: 'Competência, provas, tutela de urgência, tributos, crédito tributário, crimes e sanções ambientais e unidades de conservação.', notaMinimaBloco: 9, questoesIds: QUESTOES_REAIS_PCCE_2025_DELEGADO_Q81_Q100.map((q) => q.id) }],
+    questoes: QUESTOES_REAIS_PCCE_2025_DELEGADO_Q81_Q100.map((q) => ({ ...q, textoBaseId: 'txt-real-pcce2025-delegado-q81-q100', blocoId: 'bloco-real-pcce2025-delegado-q81-q100' })),
   },
 
 ];

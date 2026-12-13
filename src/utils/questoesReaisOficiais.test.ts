@@ -183,6 +183,7 @@ import {
   QUESTOES_REAIS_PCCE_2025_DELEGADO_Q21_Q40,
   QUESTOES_REAIS_PCCE_2025_DELEGADO_Q41_Q60,
   QUESTOES_REAIS_PCCE_2025_DELEGADO_Q61_Q80,
+  QUESTOES_REAIS_PCCE_2025_DELEGADO_Q81_Q100,
   QUESTOES_REAIS_SDSPE_2016_DELEGADO_Q61_Q80,
   QUESTOES_REAIS_SDSPE_2016_DELEGADO_Q41_Q60,
   QUESTOES_REAIS_SDSPE_2016_DELEGADO_Q21_Q40,
@@ -324,7 +325,7 @@ import {
 import { CADERNOS_COMPLETOS_DATA } from '../data/cadernosLongosData';
 
 test('questões reais oficiais possuem procedência, gabarito e comentário por alternativa', () => {
-  assert.equal(QUESTOES_REAIS_OFICIAIS.length, 3329);
+  assert.equal(QUESTOES_REAIS_OFICIAIS.length, 3347);
   assert.ok(QUESTOES_REAIS_OFICIAIS.every((q) => q.tipo === 'REAL'));
   assert.ok(QUESTOES_REAIS_OFICIAIS.every((q) => q.fonteOficialUrl.startsWith('https://')));
   assert.ok(QUESTOES_REAIS_OFICIAIS.every((q) => q.explicacao.length > 40));
@@ -333,7 +334,7 @@ test('questões reais oficiais possuem procedência, gabarito e comentário por 
   assert.ok(QUESTOES_REAIS_OFICIAIS.every((q) => idsBanco.has(q.id)), 'todas as questões reais devem entrar no banco geral');
   assert.equal(
     QUESTOES_DATA.filter((q) => q.tipo === 'REAL').length,
-    3329,
+    3347,
     'somente questões com caderno e gabarito oficial verificados podem permanecer como REAL'
   );
 
@@ -1508,3 +1509,6 @@ assert.deepEqual(QUESTOES_REAIS_PCCE_2025_DELEGADO_Q41_Q60.map((q) => q.gabarito
 
 assert.deepEqual(QUESTOES_REAIS_PCCE_2025_DELEGADO_Q61_Q80.map((q) => q.numeroOriginal), [61,62,63,64,65,66,68,69,70,71,73,74,75,76,77,78,80]);
 assert.deepEqual(QUESTOES_REAIS_PCCE_2025_DELEGADO_Q61_Q80.map((q) => q.gabaritoOficial), ['C','B','A','A','D','D','A','E','D','E','C','D','D','D','E','D','C']);
+
+assert.deepEqual(QUESTOES_REAIS_PCCE_2025_DELEGADO_Q81_Q100.map((q) => q.numeroOriginal), [81,83,84,85,86,87,88,89,90,91,92,93,94,95,97,98,99,100]);
+assert.deepEqual(QUESTOES_REAIS_PCCE_2025_DELEGADO_Q81_Q100.map((q) => q.gabaritoOficial), ['E','E','C','D','A','E','D','A','D','C','C','C','B','A','C','C','A','D']);
