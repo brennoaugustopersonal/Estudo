@@ -315,7 +315,8 @@ function recuperarLeiSecaPreset(valor: unknown): LeiSecaPreset | null {
 
 export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const estadoNavegacaoRecuperado = useMemo(() => consumirEstadoNavegacaoRecarregado(), []);
-  const concursoInicial = sanitizarConcursoId(estadoNavegacaoRecuperado?.concursoAtivoId) || 'pcma-investigador';
+  const concursoRecuperado = sanitizarConcursoId(estadoNavegacaoRecuperado?.concursoAtivoId);
+  const concursoInicial = concursoRecuperado || 'pcma-investigador';
   const abaInicial = estadoNavegacaoRecuperado?.abaAtiva && ABAS_VALIDAS.has(estadoNavegacaoRecuperado.abaAtiva as AppContextType['abaAtiva'])
     ? estadoNavegacaoRecuperado.abaAtiva as AppContextType['abaAtiva']
     : 'dashboard';
@@ -405,7 +406,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       if (salvo) {
         const dados = JSON.parse(salvo);
         const concursoSalvo = sanitizarConcursoId(dados.concursoAtivoId);
-        if (concursoSalvo) setConcursoAtivoId(concursoSalvo);
+        if (concursoSalvo && !concursoRecuperado) setConcursoAtivoId(concursoSalvo);
         if (Array.isArray(dados.tentativas)) setTentativas(sanitizarTentativasImportadas(dados.tentativas));
         const itensRevisaoCarregados = Array.isArray(dados.itensRevisao)
           ? sanitizarItensRevisaoImportados(dados.itensRevisao)
