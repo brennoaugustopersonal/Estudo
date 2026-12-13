@@ -179,6 +179,7 @@ import {
   QUESTOES_REAIS_PCRJ_2021_DELEGADO_Q81_Q90_VALIDAS,
   QUESTOES_REAIS_PCRJ_2021_DELEGADO_Q91_Q100_VALIDAS,
   QUESTOES_REAIS_PCMA_2026_DELEGADO_Q1_Q20_VALIDAS,
+  QUESTOES_REAIS_PCMA_2026_DELEGADO_Q21_Q40_VALIDAS,
   QUESTOES_REAIS_PMRO_2022_OFICIAL_Q11_Q20,
   QUESTOES_REAIS_SDSPE_2016_DELEGADO_Q61_Q80,
   QUESTOES_REAIS_SDSPE_2016_DELEGADO_Q41_Q60,
@@ -7897,6 +7898,14 @@ const CADERNOS_COMPLETOS_RAW: CadernoCompletoRaw[] = [
     textosBase: [{ id: 'txt-real-pcdf2026-delegado-q101-q120', titulo: 'Itens 101–120 — prisão, ambiental, legislação regional e primeiros socorros', referencia: 'Caderno oficial Cebraspe PC/DF 2026 — Delegado de Polícia', categoria: 'LEGISLACAO_ESPECIAL', paragrafos: ['O item 109 é anulado oficialmente e ficou fora do recorte.', 'Os comandos imediatamente anteriores foram preservados nos itens vinculados, inclusive quando o primeiro item do grupo foi anulado.', 'Com este recorte, a prova objetiva válida 1–120 fica integralmente coberta.'] }],
     blocos: [{ id: 'bloco-real-pcdf2026-delegado-q101-q120', nome: 'Itens 101–120 — prisão, ambiental, RIDE, PDPM e primeiros socorros', descricao: 'Prisão e fiança, crimes ambientais, SNUC/SISNAMA, RIDE, II PDPM e suporte básico de vida.', notaMinimaBloco: 10, questoesIds: QUESTOES_REAIS_PCDF_2026_DELEGADO_Q101_Q120_VALIDOS.map((q) => q.id) }],
     questoes: QUESTOES_REAIS_PCDF_2026_DELEGADO_Q101_Q120_VALIDOS.map((q) => ({ ...q, textoBaseId: 'txt-real-pcdf2026-delegado-q101-q120', blocoId: 'bloco-real-pcdf2026-delegado-q101-q120' })),
+  },
+  {
+    id: 'caderno-real-pcma2026-delegado-q21-q40', concursoId: 'pcma-investigador', titulo: 'Simulado Real PC/MA Delegado 2026 — questões 21 a 40',
+    subtitulo: 'Recorte oficial verificado Cebraspe de Administrativo, Constitucional e Medicina Legal.',
+    banca: 'CEBRASPE / CESPE', anoReferencia: 2026, formato: 'MULTIPLA_ESCOLHA', duracaoMinutos: 36, fatorPenalidade: 0, notaCortePercentual: 50,
+    textosBase: [{ id: 'txt-real-pcma2026-delegado-q21-q40', titulo: 'Questões 21–40 — Grupo II', referencia: 'Caderno oficial Cebraspe PC/MA 2026 — Delegado de Polícia Civil', categoria: 'LEGISLACAO_ESPECIAL', paragrafos: ['Recorte com as questões válidas de 21 a 40.', 'As questões 22, 23 e 31 foram anuladas oficialmente e ficaram fora do recorte.', 'Os gabaritos foram conferidos contra o gabarito definitivo oficial.'] }],
+    blocos: [{ id: 'bloco-real-pcma2026-delegado-q21-q40', nome: 'Questões 21–40 válidas — Grupo II', descricao: 'Administração, Constituição, Protocolos de Istambul/Minnesota e traumatologia forense.', notaMinimaBloco: 8, questoesIds: QUESTOES_REAIS_PCMA_2026_DELEGADO_Q21_Q40_VALIDAS.map((q) => q.id) }],
+    questoes: QUESTOES_REAIS_PCMA_2026_DELEGADO_Q21_Q40_VALIDAS.map((q) => ({ ...q, textoBaseId: 'txt-real-pcma2026-delegado-q21-q40', blocoId: 'bloco-real-pcma2026-delegado-q21-q40' })),
   },
   {
     id: 'caderno-real-pcma2026-delegado-q1-q20', concursoId: 'pcma-investigador', titulo: 'Simulado Real PC/MA Delegado 2026 — questões 1 a 20',
