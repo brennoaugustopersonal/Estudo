@@ -84,6 +84,7 @@ import {
   QUESTOES_REAIS_PCPE_2023_DELEGADO_Q41_Q60,
   QUESTOES_REAIS_SDSPE_2016_CG_Q1_Q20,
   QUESTOES_REAIS_SDSPE_2016_ESCRIVAO_Q21_Q60,
+  QUESTOES_REAIS_SDSPE_2016_DELEGADO_Q41_Q60,
   QUESTOES_REAIS_SDSPE_2016_DELEGADO_Q21_Q40,
   QUESTOES_REAIS_SDSPE_2016_DELEGADO_Q1_Q20,
   QUESTOES_REAIS_SDSPE_2016_AGENTE_Q21_Q60,
@@ -7144,6 +7145,15 @@ const CADERNOS_COMPLETOS_RAW: CadernoCompletoRaw[] = [
     textosBase: [{ id: 'txt-real-sdspe2016-delegado-q21-q40', titulo: 'Questões 21 a 40', referencia: 'Caderno oficial Cebraspe SDS/PE Delegado 2016 — questões 21 a 40', categoria: 'LEGISLACAO_ESPECIAL', paragrafos: ['Questões válidas incluídas: 21 a 28 e 30 a 40.', 'Questão 29 excluída por anulação oficial definitiva.', 'Gabarito definitivo oficial Cebraspe verificado nas questões válidas.'] }],
     blocos: [{ id: 'bloco-real-sdspe2016-delegado-q21-q40', nome: 'Questões 21–40 — Penal, Processual Penal e legislação especial', descricao: 'Penas, ação penal, inquérito, prisões, investigação e leis penais especiais.', notaMinimaBloco: 8, questoesIds: QUESTOES_REAIS_SDSPE_2016_DELEGADO_Q21_Q40.map((q) => q.id) }],
     questoes: QUESTOES_REAIS_SDSPE_2016_DELEGADO_Q21_Q40.map((q) => ({ ...q, textoBaseId: 'txt-real-sdspe2016-delegado-q21-q40', blocoId: 'bloco-real-sdspe2016-delegado-q21-q40' })),
+  },
+
+  {
+    id: 'caderno-real-sdspe2016-delegado-q41-q60', concursoId: 'pmma-soldado', titulo: 'Simulado Real SDS/PE Delegado 2016 — q41 a q60',
+    subtitulo: 'Recorte oficial verificado Cebraspe do cargo Delegado: legislação penal especial, Constitucional e Administrativo.',
+    banca: 'CEBRASPE / CESPE', anoReferencia: 2016, formato: 'MULTIPLA_ESCOLHA', duracaoMinutos: 51, fatorPenalidade: 0, notaCortePercentual: 50,
+    textosBase: [{ id: 'txt-real-sdspe2016-delegado-q41-q60', titulo: 'Questões 41 a 60', referencia: 'Caderno oficial Cebraspe SDS/PE Delegado 2016 — questões 41 a 60', categoria: 'LEGISLACAO_ESPECIAL', paragrafos: ['Questões válidas incluídas: 41 a 43 e 45 a 60.', 'Questão 44 excluída por anulação oficial definitiva.', 'Gabarito definitivo oficial Cebraspe verificado nas questões válidas.'] }],
+    blocos: [{ id: 'bloco-real-sdspe2016-delegado-q41-q60', nome: 'Questões 41–60 — Penal especial, Constitucional e Administrativo', descricao: 'Leis penais especiais, direitos fundamentais, organização do Estado, atos, licitações e regime administrativo.', notaMinimaBloco: 8, questoesIds: QUESTOES_REAIS_SDSPE_2016_DELEGADO_Q41_Q60.map((q) => q.id) }],
+    questoes: QUESTOES_REAIS_SDSPE_2016_DELEGADO_Q41_Q60.map((q) => ({ ...q, textoBaseId: 'txt-real-sdspe2016-delegado-q41-q60', blocoId: 'bloco-real-sdspe2016-delegado-q41-q60' })),
   },
 
 ];
