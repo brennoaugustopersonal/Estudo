@@ -93,6 +93,7 @@ import {
   QUESTOES_REAIS_PCSE_2018_DELEGADO_Q31_Q50,
   QUESTOES_REAIS_PCSE_2018_DELEGADO_Q51_Q70,
   QUESTOES_REAIS_PCSE_2018_DELEGADO_Q71_Q90,
+  QUESTOES_REAIS_PCSE_2018_DELEGADO_Q91_Q110,
   QUESTOES_REAIS_SDSPE_2016_DELEGADO_Q61_Q80,
   QUESTOES_REAIS_SDSPE_2016_DELEGADO_Q41_Q60,
   QUESTOES_REAIS_SDSPE_2016_DELEGADO_Q21_Q40,
@@ -7251,6 +7252,14 @@ const CADERNOS_COMPLETOS_RAW: CadernoCompletoRaw[] = [
     textosBase: [{ id: 'txt-real-pcse2018-delegado-q71-q90', titulo: 'Itens 71 a 90', referencia: 'Matriz oficial Cebraspe PC/SE Delegado 2018 — itens 71 a 90', categoria: 'LEGISLACAO_ESPECIAL', paragrafos: ['Itens válidos incluídos: 71 a 90.', 'As situações hipotéticas acompanham os respectivos itens no texto-base.', 'Gabarito definitivo oficial Cebraspe verificado nos itens válidos.'] }],
     blocos: [{ id: 'bloco-real-pcse2018-delegado-q71-q90', nome: 'Itens 71–90 — Empresarial e Penal', descricao: 'Atividade empresarial, transação penal, concurso de pessoas, autoria e homicídio qualificado.', notaMinimaBloco: 10, questoesIds: QUESTOES_REAIS_PCSE_2018_DELEGADO_Q71_Q90.map((q) => q.id) }],
     questoes: QUESTOES_REAIS_PCSE_2018_DELEGADO_Q71_Q90.map((q) => ({ ...q, textoBaseId: 'txt-real-pcse2018-delegado-q71-q90', blocoId: 'bloco-real-pcse2018-delegado-q71-q90' })),
+  },
+  {
+    id: 'caderno-real-pcse2018-delegado-q91-q110', concursoId: 'pcma-investigador', titulo: 'Simulado Real PC/SE Delegado 2018 — q91 a q110',
+    subtitulo: 'Recorte oficial verificado Cebraspe do cargo Delegado Substituto: Penal, Legislação Especial e Ambiental.',
+    banca: 'CEBRASPE / CESPE', anoReferencia: 2018, formato: 'CERTO_ERRADO', duracaoMinutos: 38, fatorPenalidade: 1, notaCortePercentual: 50,
+    textosBase: [{ id: 'txt-real-pcse2018-delegado-q91-q110', titulo: 'Itens 91 a 110', referencia: 'Matriz oficial Cebraspe PC/SE Delegado 2018 — itens 91 a 110', categoria: 'LEGISLACAO_ESPECIAL', paragrafos: ['Itens válidos incluídos: 91 a 110.', 'As situações hipotéticas acompanham os respectivos itens no texto-base.', 'Gabarito definitivo oficial Cebraspe verificado nos itens válidos.'] }],
+    blocos: [{ id: 'bloco-real-pcse2018-delegado-q91-q110', nome: 'Itens 91–110 — Penal, Legislação Especial e Ambiental', descricao: 'Homicídio, Estatuto do Idoso, medidas socioeducativas, crimes consumeristas, armas, trânsito, drogas, organização criminosa, tortura e licenciamento ambiental.', notaMinimaBloco: 10, questoesIds: QUESTOES_REAIS_PCSE_2018_DELEGADO_Q91_Q110.map((q) => q.id) }],
+    questoes: QUESTOES_REAIS_PCSE_2018_DELEGADO_Q91_Q110.map((q) => ({ ...q, textoBaseId: 'txt-real-pcse2018-delegado-q91-q110', blocoId: 'bloco-real-pcse2018-delegado-q91-q110' })),
   },
 
 ];
