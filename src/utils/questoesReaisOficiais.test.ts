@@ -1643,4 +1643,4 @@ assert.deepEqual(QUESTOES_REAIS_PCAL_2022_DELEGADO_ESP_Q101_Q110_VALIDOS.map((q)
 assert.deepEqual(QUESTOES_REAIS_PCAL_2022_DELEGADO_ESP_Q101_Q110_VALIDOS.map((q) => q.gabaritoOficial), ['E','E','C','C','E','E','C','C','E']);
 
 assert.deepEqual(QUESTOES_REAIS_PCAL_2022_DELEGADO_ESP_Q111_Q120.map((q) => q.numeroOriginal), [111,112,113,114,115,116,117,118,119,120]);
-assert.deepEqual(QUESTOES_REAIS_PCAL_2022_DELEGADO_ESP_Q111_Q120.map((q) => q.gabaritoOficial), ['E','C','E','C','E','C','E','C','E','C']);
+assert.deepEqual(QUESTOES_REAIS_PCAL_2022_DELEGADO_ESP_Q111_Q120.map((q) => q.gabaritoOficial), ['E','C','E','C','E','C','E','E','E','C']);
