@@ -72,6 +72,7 @@ import {
   QUESTOES_REAIS_PMSC_2023_SOLDADO_Q11_Q20,
   QUESTOES_REAIS_PMSC_2023_SOLDADO_Q21_Q30,
   QUESTOES_REAIS_PMSC_2023_SOLDADO_Q31_Q40,
+  QUESTOES_REAIS_PMSC_2023_SOLDADO_Q41_Q58,
   QUESTOES_REAIS_FGV_PCRN_2020_DELEGADO_Q1_Q10,
   QUESTOES_REAIS_FGV_PCRN_2020_DELEGADO_Q11_Q20,
   QUESTOES_REAIS_FGV_PCRN_2020_DELEGADO_Q21_Q30,
@@ -6904,6 +6905,30 @@ const CADERNOS_COMPLETOS_RAW: CadernoCompletoRaw[] = [
     ],
     blocos: [{ id: 'bloco-real-pmsc2023-q31-q40', nome: 'Questões 31–40 — Legislação Institucional e Português', descricao: 'Subsídio, organização da PMSC, interpretação, coesão, classes de palavras e reescrita.', notaMinimaBloco: 5, questoesIds: QUESTOES_REAIS_PMSC_2023_SOLDADO_Q31_Q40.map((q) => q.id) }],
     questoes: QUESTOES_REAIS_PMSC_2023_SOLDADO_Q31_Q40.map((q) => ({ ...q, textoBaseId: q.numeroOriginal >= 33 && q.numeroOriginal <= 37 ? 'txt-real-pmsc2023-1a5i' : q.numeroOriginal >= 38 && q.numeroOriginal <= 39 ? 'txt-real-pmsc2023-1a5ii' : q.numeroOriginal === 40 ? 'txt-real-pmsc2023-1a5iii' : undefined, blocoId: 'bloco-real-pmsc2023-q31-q40' })),
+  },
+
+  {
+    id: 'caderno-real-pmsc2023-soldado-q41-q58', concursoId: 'pmma-soldado', titulo: 'Simulado Real PMSC Soldado 2023 — Redação, Informática e Lógica q41 a q58',
+    subtitulo: 'Recorte oficial verificado Cebraspe da prova PMSC Soldado 2023: comunicação oficial, informática e raciocínio lógico.',
+    banca: 'CEBRASPE / CESPE', anoReferencia: 2023, formato: 'MULTIPLA_ESCOLHA', duracaoMinutos: 48, fatorPenalidade: 0, notaCortePercentual: 50,
+    textosBase: [
+      {
+        id: 'txt-real-pmsc2023-q41-oficio',
+        titulo: 'Texto 1A5-III — Ofício de solicitação de senha',
+        referencia: 'Texto-base oficial do caderno Cebraspe PMSC Soldado 2023',
+        categoria: 'PORTUGUES',
+        paragrafos: ["OFÍCIO No 000/ano/siglas do setor Cidade-UF, data. Ao Senhor [Nome] Gerente dos Complexos Reguladores Endereço CEP Cidade/UF Assunto: Solicitação de senha. Senhor Gerente, Tenho o prazer de dirigir-me ao Senhor para solicitar senha de acesso ao sistema SISREG, perfil administrador, objetivando a implantação da Central de Regulação de Consultas e Exames do Município. Essa ação visa à humanização dos serviços, ao controle do fluxo e à otimização na utilização dos recursos. Agradecendo a colaboração, renovo protestos de estima, (espaço para assinatura) [NOME DO SIGNATÁRIO] Secretário Municipal de Saúde"],
+      },
+      {
+        id: 'txt-real-pmsc2023-1a7i',
+        titulo: 'Texto 1A7-I — Conjuntos C, L e W',
+        referencia: 'Texto-base oficial do caderno Cebraspe PMSC Soldado 2023',
+        categoria: 'PORTUGUES',
+        paragrafos: ["Considere-se que C, L e W representem, respectivamente, os conjuntos verdade das seguintes sentenças abertas, todas com a variável x = “pessoa” tomada no conjunto universo V de todos os cidadãos de determinada cidade. c(x): a pessoa confunde crime com liberdade de expressão l(x): a pessoa confunde liberdade de expressão com crime w(x): a pessoa que confunde crime com liberdade de expressão confunde liberdade de expressão com crime"],
+      }
+    ],
+    blocos: [{ id: 'bloco-real-pmsc2023-q41-q58', nome: 'Questões 41–58 — Português, Informática e Raciocínio Lógico', descricao: 'Redação oficial, Internet, LibreOffice, segurança, lógica proposicional e porcentagem.', notaMinimaBloco: 8, questoesIds: QUESTOES_REAIS_PMSC_2023_SOLDADO_Q41_Q58.map((q) => q.id) }],
+    questoes: QUESTOES_REAIS_PMSC_2023_SOLDADO_Q41_Q58.map((q) => ({ ...q, textoBaseId: q.numeroOriginal === 41 ? 'txt-real-pmsc2023-q41-oficio' : q.numeroOriginal >= 51 && q.numeroOriginal <= 54 ? 'txt-real-pmsc2023-1a7i' : undefined, blocoId: 'bloco-real-pmsc2023-q41-q58' })),
   },
 
 ];
