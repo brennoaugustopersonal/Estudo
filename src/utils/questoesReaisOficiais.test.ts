@@ -219,6 +219,7 @@ import {
   QUESTOES_REAIS_PCAL_2022_DELEGADO_ESP_Q111_Q120,
   QUESTOES_REAIS_SDSPE_2016_CIENTIFICA_CG_Q1_Q8,
   QUESTOES_REAIS_SDSPE_2016_CIENTIFICA_CG_Q9_Q12,
+  QUESTOES_REAIS_SDSPE_2016_CIENTIFICA_CG_Q13_Q20,
   QUESTOES_REAIS_SDSPE_2016_DELEGADO_Q61_Q80,
   QUESTOES_REAIS_SDSPE_2016_DELEGADO_Q41_Q60,
   QUESTOES_REAIS_SDSPE_2016_DELEGADO_Q21_Q40,
@@ -360,7 +361,7 @@ import {
 import { CADERNOS_COMPLETOS_DATA } from '../data/cadernosLongosData';
 
 test('questões reais oficiais possuem procedência, gabarito e comentário por alternativa', () => {
-  assert.equal(QUESTOES_REAIS_OFICIAIS.length, 3736);
+  assert.equal(QUESTOES_REAIS_OFICIAIS.length, 3744);
   assert.ok(QUESTOES_REAIS_OFICIAIS.every((q) => q.tipo === 'REAL'));
   assert.ok(QUESTOES_REAIS_OFICIAIS.every((q) => q.fonteOficialUrl.startsWith('https://')));
   assert.ok(QUESTOES_REAIS_OFICIAIS.every((q) => q.explicacao.length > 40));
@@ -369,7 +370,7 @@ test('questões reais oficiais possuem procedência, gabarito e comentário por 
   assert.ok(QUESTOES_REAIS_OFICIAIS.every((q) => idsBanco.has(q.id)), 'todas as questões reais devem entrar no banco geral');
   assert.equal(
     QUESTOES_DATA.filter((q) => q.tipo === 'REAL').length,
-    3736,
+    3744,
     'somente questões com caderno e gabarito oficial verificados podem permanecer como REAL'
   );
 

@@ -125,6 +125,7 @@ import {
   QUESTOES_REAIS_PCAL_2022_DELEGADO_ESP_Q111_Q120,
   QUESTOES_REAIS_SDSPE_2016_CIENTIFICA_CG_Q1_Q8,
   QUESTOES_REAIS_SDSPE_2016_CIENTIFICA_CG_Q9_Q12,
+  QUESTOES_REAIS_SDSPE_2016_CIENTIFICA_CG_Q13_Q20,
   QUESTOES_REAIS_SDSPE_2016_DELEGADO_Q61_Q80,
   QUESTOES_REAIS_SDSPE_2016_DELEGADO_Q41_Q60,
   QUESTOES_REAIS_SDSPE_2016_DELEGADO_Q21_Q40,
@@ -7486,6 +7487,14 @@ const CADERNOS_COMPLETOS_RAW: CadernoCompletoRaw[] = [
     textosBase: [{ id: 'txt-sdspe2016cientifica-cg-a2', titulo: 'Documento CG1A2AAA — comunicação oficial', referencia: 'Texto oficial do caderno SDS/PE 2016 — Conhecimentos Gerais', categoria: 'PORTUGUES', paragrafos: ["Texto oficial CG1A2AAA: SECRETARIA DE SEGURANÇA PÚBLICA DELEGACIA-GERAL DE POLÍCIA CIVIL GABINETE DO DELEGADO-GERAL XXXX n.º 165/2016–GDG Cidade X, 20 de abril de 2016. À Ilustríssima Senhora Senadora XXXXXX Assunto: Encaminhamento de documento – Ofício n.º 167/XXXX XXXXXXXX Em resposta ao Ofício n.º 167/XXXX, encaminho a Sua Excelência o Ofício n.º 281/2016–IML e seus anexos, oriundos do nosso Instituto de Medicina Legal, que apresentam o número de mulheres submetidas a exame de corpo de delito neste estado. Delegado-Geral de Polícia Civil do Estado XXX"] }],
     blocos: [{ id: 'bloco-real-sdspe2016-cientifica-cg-q9-q12', nome: 'Questões 9–12 — Redação Oficial', descricao: 'Manual de Redação da Presidência da República e ofício.', notaMinimaBloco: 2, questoesIds: QUESTOES_REAIS_SDSPE_2016_CIENTIFICA_CG_Q9_Q12.map((q) => q.id) }],
     questoes: QUESTOES_REAIS_SDSPE_2016_CIENTIFICA_CG_Q9_Q12.map((q) => ({ ...q, textoBaseId: 'txt-sdspe2016cientifica-cg-a2', blocoId: 'bloco-real-sdspe2016-cientifica-cg-q9-q12' })),
+  },
+  {
+    id: 'caderno-real-sdspe2016-cientifica-cg-q13-q20', concursoId: 'pcma-investigador', titulo: 'Simulado Real SDS/PE Científica 2016 — Conhecimentos Gerais q13 a q20',
+    subtitulo: 'Recorte oficial verificado Cebraspe de Direito Penal e Processual Penal do cargo Médico Legista.',
+    banca: 'CEBRASPE / CESPE', anoReferencia: 2016, formato: 'MULTIPLA_ESCOLHA', duracaoMinutos: 16, fatorPenalidade: 0, notaCortePercentual: 50,
+    textosBase: [],
+    blocos: [{ id: 'bloco-real-sdspe2016-cientifica-cg-q13-q20', nome: 'Questões 13–20 — Direito Penal e Processual Penal', descricao: 'Crimes, ação penal e inquérito policial.', notaMinimaBloco: 4, questoesIds: QUESTOES_REAIS_SDSPE_2016_CIENTIFICA_CG_Q13_Q20.map((q) => q.id) }],
+    questoes: QUESTOES_REAIS_SDSPE_2016_CIENTIFICA_CG_Q13_Q20.map((q) => ({ ...q, blocoId: 'bloco-real-sdspe2016-cientifica-cg-q13-q20' })),
   },
   {
     id: 'caderno-real-pcal2021-agente-q101-q110', concursoId: 'pcma-investigador', titulo: 'Simulado Real PC/AL Agente 2021 — q101 a q110',
