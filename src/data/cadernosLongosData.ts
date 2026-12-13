@@ -7384,7 +7384,7 @@ const CADERNOS_COMPLETOS_RAW: CadernoCompletoRaw[] = [
     id: 'caderno-real-pcal2022-delegado-cg-q30', concursoId: 'pcma-investigador', titulo: 'Simulado Real PC/AL Delegado 2022 — CG q30',
     subtitulo: 'Recorte oficial verificado Cebraspe do cargo Delegado: classificação no Excel com figura oficial.',
     banca: 'CEBRASPE / CESPE', anoReferencia: 2022, formato: 'CERTO_ERRADO', duracaoMinutos: 4, fatorPenalidade: 1, notaCortePercentual: 50,
-    textosBase: [{ id: 'txt-real-pcal2022-delegado-cg-q30', titulo: 'Item 30', referencia: 'Caderno oficial Cebraspe PC/AL Delegado 2022 — Conhecimentos Gerais, item 30', categoria: 'PORTUGUES', paragrafos: ['Item válido incluído: 30.', 'As planilhas oficiais são exibidas como figura da questão.', 'Gabarito definitivo oficial Cebraspe verificado: E.'] }],
+    textosBase: [{ id: 'txt-real-pcal2022-delegado-cg-q30', titulo: 'Item 30', referencia: 'Caderno oficial Cebraspe PC/AL Delegado 2022 — Conhecimentos Gerais, item 30', categoria: 'PORTUGUES', paragrafos: ['Item válido incluído: 30.', 'As planilhas oficiais são exibidas como figura da questão.', 'Gabarito definitivo oficial Cebraspe conferido documentalmente.'] }],
     blocos: [{ id: 'bloco-real-pcal2022-delegado-cg-q30', nome: 'Item 30 — Informática', descricao: 'Classificação de seleção parcial no Excel 365.', notaMinimaBloco: 1, questoesIds: QUESTOES_REAIS_PCAL_2022_DELEGADO_CG_Q30.map((q) => q.id) }],
     questoes: QUESTOES_REAIS_PCAL_2022_DELEGADO_CG_Q30.map((q) => ({ ...q, textoBaseId: 'txt-real-pcal2022-delegado-cg-q30', blocoId: 'bloco-real-pcal2022-delegado-cg-q30' })),
   },
