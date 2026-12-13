@@ -73,6 +73,7 @@ import {
   QUESTOES_REAIS_PMSC_2023_SOLDADO_Q21_Q30,
   QUESTOES_REAIS_PMSC_2023_SOLDADO_Q31_Q40,
   QUESTOES_REAIS_PMSC_2023_SOLDADO_Q41_Q58,
+  QUESTOES_REAIS_PMPA_2023_CFP_Q1_Q20,
   QUESTOES_REAIS_FGV_PCRN_2020_DELEGADO_Q1_Q10,
   QUESTOES_REAIS_FGV_PCRN_2020_DELEGADO_Q11_Q20,
   QUESTOES_REAIS_FGV_PCRN_2020_DELEGADO_Q21_Q30,
@@ -6929,6 +6930,37 @@ const CADERNOS_COMPLETOS_RAW: CadernoCompletoRaw[] = [
     ],
     blocos: [{ id: 'bloco-real-pmsc2023-q41-q58', nome: 'Questões 41–58 — Português, Informática e Raciocínio Lógico', descricao: 'Redação oficial, Internet, LibreOffice, segurança, lógica proposicional e porcentagem.', notaMinimaBloco: 8, questoesIds: QUESTOES_REAIS_PMSC_2023_SOLDADO_Q41_Q58.map((q) => q.id) }],
     questoes: QUESTOES_REAIS_PMSC_2023_SOLDADO_Q41_Q58.map((q) => ({ ...q, textoBaseId: q.numeroOriginal === 41 ? 'txt-real-pmsc2023-q41-oficio' : q.numeroOriginal >= 51 && q.numeroOriginal <= 54 ? 'txt-real-pmsc2023-1a7i' : undefined, blocoId: 'bloco-real-pmsc2023-q41-q58' })),
+  },
+
+  {
+    id: 'caderno-real-pmpa2023-cfp-q1-q20', concursoId: 'pmma-soldado', titulo: 'Simulado Real PMPA Praças 2023 — Conhecimentos Básicos q1 a q20',
+    subtitulo: 'Recorte oficial verificado Cebraspe da prova PMPA CFP 2023: Português, Informática e Raciocínio Lógico.',
+    banca: 'CEBRASPE / CESPE', anoReferencia: 2023, formato: 'MULTIPLA_ESCOLHA', duracaoMinutos: 48, fatorPenalidade: 0, notaCortePercentual: 50,
+    textosBase: [
+      {
+        id: 'txt-real-pmpa2023-cb1a1i',
+        titulo: 'Texto CB1A1-I — Permuta de agentes de segurança pública',
+        referencia: 'Texto-base oficial do caderno Cebraspe PMPA CFP 2023',
+        categoria: 'PORTUGUES',
+        paragrafos: ["Texto CB1A1-I Comissão aprova projeto que regulamenta permuta de agentes de segurança pública entre estados A Comissão de Segurança Pública da Câmara dos Deputados aprovou o Projeto de Lei n.º 2.783/2023, que define regras para a permuta de agentes de segurança pública entre os estados (incluído o Distrito Federal), mediante acordo. A remoção por permuta ocorre quando dois servidores que ocupam cargos da mesma natureza têm interesse em trocar de local de trabalho, um substituindo o outro, mediante anuência da administração pública. O relator recomendou a aprovação da proposta. “Não há dúvida nenhuma de que a medida é justa”, afirmou. Conforme o texto, os acordos entre os estados deverão prever que: • a permuta se dará em níveis hierárquicos semelhantes; • os agentes permanecerão nos seus cargos do estado de origem; • os salários desses servidores seguirão sendo pagos pela corporação original; e • as promoções seguirão os critérios do local de origem, mas levarão em conta o relatório emitido pela instituição de destino. “Os profissionais da segurança pública estão sujeitos a situações de doença de família, mazelas psicológicas pelo afastamento da convivência familiar ou, até mesmo, ameaças em virtude de sua atuação que os façam desejar retornar para o estado de origem”, disse o autor da proposta. Agência Câmara de Notícias (com adaptações)."],
+      },
+      {
+        id: 'txt-real-pmpa2023-cb1a1ii',
+        titulo: 'Texto CB1A1-II — Ciência e organizações policiais',
+        referencia: 'Texto-base oficial do caderno Cebraspe PMPA CFP 2023',
+        categoria: 'PORTUGUES',
+        paragrafos: ["Texto CB1A1-II Para contribuir com o aprimoramento de políticas de segurança pública brasileiras, pesquisadores acadêmicos antes centrados em análises sobre a presença de diferentes manifestações de violência na sociedade começam a olhar para um aspecto específico desse assunto em seu escopo de trabalho: os desafios em organizações policiais. Ao mesmo tempo, profissionais da segurança pública têm investido na carreira acadêmica como forma de identificar soluções para problemas do seu cotidiano e de suas corporações. Em um contexto antes marcado por dificuldades de diálogo, profissionais de instituições de segurança e da academia vêm buscando, nos últimos anos, desenvolver iniciativas de aproximação. Pesquisas recentes resultantes desse movimento permitem a abertura de caminhos para o enfrentamento de desafios que envolvem violência urbana, letalidade policial e morte de agentes. Cristina Queiroz. Uma ponte para a segurança. Revista Pesquisa Fapesp. Ed. 310, dez., 2021.Internet: <https://revistapesquisa.fapesp.br> (com adaptações)."],
+      },
+      {
+        id: 'txt-real-pmpa2023-cb1a3',
+        titulo: 'Texto CB1A3 — Sentença aberta P(x)',
+        referencia: 'Texto-base oficial do caderno Cebraspe PMPA CFP 2023',
+        categoria: 'PORTUGUES',
+        paragrafos: ["Texto CB1A3 Na sentença aberta P(x), a seguir apresentada, x corresponde a um indivíduo tomado no conjunto universo V. P(x): Se for pego em flagrante delito ou houver determinação judicial contra si, x será preso."],
+      }
+    ],
+    blocos: [{ id: 'bloco-real-pmpa2023-q1-q20', nome: 'Questões 1–20 — Conhecimentos Básicos', descricao: 'Interpretação, gramática, Internet, LibreOffice, malwares, porcentagem, conjuntos e lógica proposicional.', notaMinimaBloco: 8, questoesIds: QUESTOES_REAIS_PMPA_2023_CFP_Q1_Q20.map((q) => q.id) }],
+    questoes: QUESTOES_REAIS_PMPA_2023_CFP_Q1_Q20.map((q) => ({ ...q, textoBaseId: q.numeroOriginal <= 7 ? 'txt-real-pmpa2023-cb1a1i' : q.numeroOriginal <= 10 ? 'txt-real-pmpa2023-cb1a1ii' : q.numeroOriginal === 19 ? 'txt-real-pmpa2023-cb1a3' : undefined, blocoId: 'bloco-real-pmpa2023-q1-q20' })),
   },
 
 ];

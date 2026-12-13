@@ -57,6 +57,10 @@ const FONTES = {
     url: 'https://conhecimento.fgv.br/sites/default/files/concursos/pcrn-delegado-de-policia-civil-substituto-deleg-01-tipo-1.pdf',
     nome: 'Caderno oficial FGV — PCRN 2021, Delegado de Polícia Civil Substituto, prova Tipo 1 Branca; gabarito definitivo oficial publicado pela banca',
   },
+  pmpa2023CfpCb: {
+    url: 'https://cdn.cebraspe.org.br/concursos/PM_PA_23_CFP/arquivos/916_PMPA_CFP_CB1_01.PDF',
+    nome: 'Caderno oficial Cebraspe — PMPA 2023, Curso de Formação de Praças, Conhecimentos Básicos; gabarito definitivo oficial publicado pela banca',
+  },
   pmsc2023Soldado: {
     url: 'https://cdn.cebraspe.org.br/concursos/PM_SC_23_SOLDADO/arquivos/862_PMSC_SOLDADO_001_01.PDF',
     nome: 'Caderno oficial Cebraspe — PMSC 2023, Soldado da Polícia Militar, prova objetiva; gabarito definitivo oficial publicado pela banca',
@@ -42722,6 +42726,19 @@ export const QUESTOES_REAIS_FGV_PCRN_2020_AGENTE_ESCRIVAO_Q91_Q100: Questao[] = 
 ];
 
 
+function itemPmpa2023CfpCb(args: Omit<ItemMcOficialInput, 'id' | 'concursoAlvo' | 'banca' | 'concursoOrigem' | 'cargoOrigem' | 'ano' | 'fonte'>): Questao {
+  return itemMcOficial({
+    ...args,
+    id: `real-pmpa2023cfp-q${args.numero}`,
+    concursoAlvo: ['pmma-soldado'],
+    banca: 'CEBRASPE / CESPE',
+    concursoOrigem: 'Polícia Militar do Estado do Pará (PMPA)',
+    cargoOrigem: 'Praça — Curso de Formação de Praças',
+    ano: 2023,
+    fonte: 'pmpa2023CfpCb',
+  });
+}
+
 function itemPmsc2023Soldado(args: Omit<ItemMcOficialInput, 'id' | 'concursoAlvo' | 'banca' | 'concursoOrigem' | 'cargoOrigem' | 'ano' | 'fonte'>): Questao {
   return itemMcOficial({
     ...args,
@@ -43123,6 +43140,121 @@ export const QUESTOES_REAIS_PMSC_2023_SOLDADO_Q41_Q58: Questao[] = [
   }),
 ];
 
+export const QUESTOES_REAIS_PMPA_2023_CFP_Q1_Q20: Questao[] = [
+  itemPmpa2023CfpCb({
+    numero: 2, disciplinaId: 'portugues', disciplinaNome: 'Língua Portuguesa', topicoId: 'pmpa2023cfp-q2', topicoNome: "Interpretação: remoção por permuta", enunciado: "De acordo com o projeto de lei mencionado no texto CB1A1-I, é correto afirmar que",
+    alternativas: ["os agentes da administração pública poderão mudar de local de trabalho de um estado para outro, se manifestarem interesse para tanto.", "a remoção de agentes de segurança por permuta dependerá de um acordo entre as partes interessadas e da aprovação da administração pública.", "as injustiças sofridas pelos agentes de segurança pública em virtude de sua atuação profissional serão corrigidas.", "a permuta de agentes entre estados estará condicionada ao nível hierárquico de cada um deles na segurança pública.", "a permissão da administração pública para a remoção por permuta dos agentes de segurança dependerá dos motivos que os levaram a solicitá-la."], gabarito: 'B', explicacao: "A permuta depende do interesse convergente de dois servidores em cargos da mesma natureza e da anuência da administração pública.",
+    erroComum: 'Confundir interpretação literal, conceito técnico ou estrutura lógica com uma aproximação superficial do enunciado.',
+    conceito: "Interpretação: remoção por permuta conforme o caderno oficial PMPA 2023.", armadilha: 'Distratores alteram sutilmente a relação textual, a definição técnica ou o cálculo exigido.',
+    estrategia: 'Volte ao texto-base ou formalize o conceito/cálculo antes de comparar as alternativas.',
+  }),
+  itemPmpa2023CfpCb({
+    numero: 4, disciplinaId: 'portugues', disciplinaNome: 'Língua Portuguesa', topicoId: 'pmpa2023cfp-q4', topicoNome: "Sinonímia: anuência", enunciado: "A correção gramatical e os sentidos do texto CB1A1-I seriam mantidos caso a palavra “anuência” (segundo parágrafo) fosse substituída por",
+    alternativas: ["assentimento.", "informação.", "explicação.", "deferência.", "análise."], gabarito: 'A', explicacao: "“Anuência” significa assentimento, concordância ou consentimento; a substituição preserva o sentido e a correção.",
+    erroComum: 'Confundir interpretação literal, conceito técnico ou estrutura lógica com uma aproximação superficial do enunciado.',
+    conceito: "Sinonímia: anuência conforme o caderno oficial PMPA 2023.", armadilha: 'Distratores alteram sutilmente a relação textual, a definição técnica ou o cálculo exigido.',
+    estrategia: 'Volte ao texto-base ou formalize o conceito/cálculo antes de comparar as alternativas.',
+  }),
+  itemPmpa2023CfpCb({
+    numero: 5, disciplinaId: 'portugues', disciplinaNome: 'Língua Portuguesa', topicoId: 'pmpa2023cfp-q5', topicoNome: "Pontuação: ponto e vírgula", enunciado: "No quarto parágrafo do texto CB1A1-I, em que são citados os aspectos a serem previstos no âmbito dos acordos de permuta, o sinal de ponto e vírgula é empregado para",
+    alternativas: ["evitar o excesso de vírgulas nas orações.", "separar orações em que há conjunções deslocadas.", "separar elementos de uma enumeração.", "separar orações extensas, mas relacionadas entre si.", "destacar o sentido em orações independentes."], gabarito: 'C', explicacao: "Os pontos e vírgulas separam os itens da enumeração de regras que os acordos de permuta deverão prever.",
+    erroComum: 'Confundir interpretação literal, conceito técnico ou estrutura lógica com uma aproximação superficial do enunciado.',
+    conceito: "Pontuação: ponto e vírgula conforme o caderno oficial PMPA 2023.", armadilha: 'Distratores alteram sutilmente a relação textual, a definição técnica ou o cálculo exigido.',
+    estrategia: 'Volte ao texto-base ou formalize o conceito/cálculo antes de comparar as alternativas.',
+  }),
+  itemPmpa2023CfpCb({
+    numero: 6, disciplinaId: 'portugues', disciplinaNome: 'Língua Portuguesa', topicoId: 'pmpa2023cfp-q6', topicoNome: "Coesão e reescrita", enunciado: "Julgue os itens a seguir, relativos a aspectos linguísticos do texto CB1A1-I. I Estariam mantidas a correção gramatical e a coerência das ideias do texto caso o pronome “que” (primeiro parágrafo) fosse substituído por o qual. II Em “as promoções seguirão os critérios do local de origem, mas levarão em conta o relatório emitido pela instituição de destino” (quarto parágrafo), o sentido e a correção gramatical do trecho se manteriam caso se substituísse “mas” por todavia. III A conjunção “ou” (último parágrafo) poderia ser substituída pela conjunção e, sem prejuízo da correção gramatical e da coerência das ideias do texto. Assinale a opção correta.",
+    alternativas: ["Nenhum item está certo.", "Apenas o item I está certo.", "Apenas o item II está certo.", "Apenas o item III está certo.", "Todos os itens estão certos."], gabarito: 'E', explicacao: "Os três itens preservam a correção: “que” retoma projeto de lei e admite “o qual”; “todavia” mantém a adversidade; “e” permite leitura aditiva coerente no contexto.",
+    erroComum: 'Confundir interpretação literal, conceito técnico ou estrutura lógica com uma aproximação superficial do enunciado.',
+    conceito: "Coesão e reescrita conforme o caderno oficial PMPA 2023.", armadilha: 'Distratores alteram sutilmente a relação textual, a definição técnica ou o cálculo exigido.',
+    estrategia: 'Volte ao texto-base ou formalize o conceito/cálculo antes de comparar as alternativas.',
+  }),
+  itemPmpa2023CfpCb({
+    numero: 7, disciplinaId: 'portugues', disciplinaNome: 'Língua Portuguesa', topicoId: 'pmpa2023cfp-q7', topicoNome: "Argumentação e finalidade do texto", enunciado: "Entende-se da leitura do texto CB1A1-I que os fatos mencionados no último parágrafo constituem",
+    alternativas: ["fundamentos que devem constar entre os critérios de promoção do agente de segurança pública em seu local de origem.", "condições para que a remoção de agentes de segurança pública por permuta seja autorizada.", "regras que devem ser observadas na análise da proposta apresentada à Comissão de Segurança Pública da Câmara dos Deputados.", "justificativas para a aprovação de um pedido de remoção de agentes de segurança pública por permuta.", "argumentos que sustentam a apresentação e a aprovação do projeto de lei."], gabarito: 'E', explicacao: "O último parágrafo apresenta situações pessoais e profissionais que funcionam como argumentos para justificar a proposta de permuta.",
+    erroComum: 'Confundir interpretação literal, conceito técnico ou estrutura lógica com uma aproximação superficial do enunciado.',
+    conceito: "Argumentação e finalidade do texto conforme o caderno oficial PMPA 2023.", armadilha: 'Distratores alteram sutilmente a relação textual, a definição técnica ou o cálculo exigido.',
+    estrategia: 'Volte ao texto-base ou formalize o conceito/cálculo antes de comparar as alternativas.',
+  }),
+  itemPmpa2023CfpCb({
+    numero: 8, disciplinaId: 'portugues', disciplinaNome: 'Língua Portuguesa', topicoId: 'pmpa2023cfp-q8', topicoNome: "Aproximação entre ciência e polícia", enunciado: "De acordo com as ideias veiculadas no texto CB1A1-II, é correto afirmar que",
+    alternativas: ["as políticas de segurança pública são construídas com base em dados científicos.", "as instituições de segurança têm incentivado que seus profissionais invistam na carreira acadêmica.", "os estudos realizados por profissionais de segurança pública têm como foco a compreensão das diferentes manifestações de violência na sociedade.", "a aproximação entre ciência e organizações policiais pode colaborar para o enfrentamento de desafios nas corporações.", "um dos problemas do cotidiano do policial é a dificuldade de diálogo nas instituições de segurança."], gabarito: 'D', explicacao: "O texto afirma que iniciativas de aproximação entre academia e instituições policiais abrem caminhos para enfrentar desafios das corporações.",
+    erroComum: 'Confundir interpretação literal, conceito técnico ou estrutura lógica com uma aproximação superficial do enunciado.',
+    conceito: "Aproximação entre ciência e polícia conforme o caderno oficial PMPA 2023.", armadilha: 'Distratores alteram sutilmente a relação textual, a definição técnica ou o cálculo exigido.',
+    estrategia: 'Volte ao texto-base ou formalize o conceito/cálculo antes de comparar as alternativas.',
+  }),
+  itemPmpa2023CfpCb({
+    numero: 9, disciplinaId: 'portugues', disciplinaNome: 'Língua Portuguesa', topicoId: 'pmpa2023cfp-q9', topicoNome: "Coesão e regência verbal", enunciado: "Assinale a opção correta a respeito de aspectos linguísticos do texto CB1A1-II.",
+    alternativas: ["Estariam preservados os sentidos e a correção gramatical do texto caso a expressão “Ao mesmo tempo” (segundo período) fosse substituída por Paralelamente.", "O segmento “Para contribuir com o aprimoramento de políticas de segurança pública brasileiras” (primeiro período) estabelece uma condição para que os pesquisadores enfoquem os desafios em organizações policiais.", "Em “começam a olhar” (primeiro período), a forma verbal “começam” está flexionada na terceira pessoa do plural porque concorda com a expressão “diferentes manifestações de violência”.", "No trecho “começam a olhar para um aspecto específico” (primeiro período), a substituição da preposição “para” por à preservaria a coerência e a correção gramatical do texto.", "Em “de caminhos” (último período), o emprego da preposição “de” justifica-se pela regência do verbo permitir – “permitem”."], gabarito: 'A', explicacao: "“Ao mesmo tempo” e “paralelamente” indicam simultaneidade, preservando sentido e correção gramatical.",
+    erroComum: 'Confundir interpretação literal, conceito técnico ou estrutura lógica com uma aproximação superficial do enunciado.',
+    conceito: "Coesão e regência verbal conforme o caderno oficial PMPA 2023.", armadilha: 'Distratores alteram sutilmente a relação textual, a definição técnica ou o cálculo exigido.',
+    estrategia: 'Volte ao texto-base ou formalize o conceito/cálculo antes de comparar as alternativas.',
+  }),
+  itemPmpa2023CfpCb({
+    numero: 10, disciplinaId: 'portugues', disciplinaNome: 'Língua Portuguesa', topicoId: 'pmpa2023cfp-q10', topicoNome: "Dois-pontos esclarecedor", enunciado: "No primeiro período do texto CB1A1-II, o sinal de dois-pontos empregado após a palavra “trabalho” introduz",
+    alternativas: ["uma enumeração.", "uma finalidade.", "um exemplo.", "um esclarecimento.", "uma citação."], gabarito: 'D', explicacao: "Os dois-pontos introduzem o esclarecimento do aspecto específico mencionado: os desafios em organizações policiais.",
+    erroComum: 'Confundir interpretação literal, conceito técnico ou estrutura lógica com uma aproximação superficial do enunciado.',
+    conceito: "Dois-pontos esclarecedor conforme o caderno oficial PMPA 2023.", armadilha: 'Distratores alteram sutilmente a relação textual, a definição técnica ou o cálculo exigido.',
+    estrategia: 'Volte ao texto-base ou formalize o conceito/cálculo antes de comparar as alternativas.',
+  }),
+  itemPmpa2023CfpCb({
+    numero: 11, disciplinaId: 'informatica', disciplinaNome: 'Informática', topicoId: 'pmpa2023cfp-q11', topicoNome: "Internet e intranet", enunciado: "Assinale a opção correta a respeito de Internet e intranet.",
+    alternativas: ["Não é possível realizar streaming de vídeos em uma intranet.", "Por ser a Internet uma rede mundial de computadores, apenas computadores e smartphones têm capacidade de acessá-la.", "A abrangência global da Internet só é possível porque os computadores estão ligados em uma única rede física.", "A principal diferença entre Internet e intranet é que a intranet não utiliza roteadores para a comunicação entre computadores.", "A intranet é uma rede de computadores privada, utilizada internamente por organizações."], gabarito: 'E', explicacao: "A intranet é uma rede privada usada internamente por uma organização, ao contrário da Internet, de abrangência pública e global.",
+    erroComum: 'Confundir interpretação literal, conceito técnico ou estrutura lógica com uma aproximação superficial do enunciado.',
+    conceito: "Internet e intranet conforme o caderno oficial PMPA 2023.", armadilha: 'Distratores alteram sutilmente a relação textual, a definição técnica ou o cálculo exigido.',
+    estrategia: 'Volte ao texto-base ou formalize o conceito/cálculo antes de comparar as alternativas.',
+  }),
+  itemPmpa2023CfpCb({
+    numero: 12, disciplinaId: 'informatica', disciplinaNome: 'Informática', topicoId: 'pmpa2023cfp-q12', topicoNome: "Ferramentas do LibreOffice", enunciado: "Em relação às ferramentas do LibreOffice, assinale a opção correta.",
+    alternativas: ["Math é uma ferramenta utilizada para a criação de planilhas eletrônicas, similar ao Microsoft Excel.", "Impress é a ferramenta utilizada para imprimir documentos.", "Inexiste, na suíte LibreOffice, uma ferramenta para a criação de apresentações como o Microsoft Power Point.", "Writer é a ferramenta de produção de textos, similar ao Microsoft Word.", "Base é a ferramenta que permite editar fotos e figuras."], gabarito: 'D', explicacao: "O Writer é o editor de textos do LibreOffice, equivalente funcional ao Microsoft Word.",
+    erroComum: 'Confundir interpretação literal, conceito técnico ou estrutura lógica com uma aproximação superficial do enunciado.',
+    conceito: "Ferramentas do LibreOffice conforme o caderno oficial PMPA 2023.", armadilha: 'Distratores alteram sutilmente a relação textual, a definição técnica ou o cálculo exigido.',
+    estrategia: 'Volte ao texto-base ou formalize o conceito/cálculo antes de comparar as alternativas.',
+  }),
+  itemPmpa2023CfpCb({
+    numero: 14, disciplinaId: 'informatica', disciplinaNome: 'Informática', topicoId: 'pmpa2023cfp-q14', topicoNome: "Navegadores e serviços online", enunciado: "Microsoft Edge, Google Chrome, Opera, Mozilla Firefox são exemplos de aplicativos que permitem ao usuário I escrever, enviar, receber e armazenar e-mails. II realizar compras em comércio eletrônico. III assistir a vídeos e filmes. IV fazer verificações rápidas para proteção contra vírus no computador. Estão certos apenas os itens",
+    alternativas: ["I e III.", "I e IV.", "II e IV.", "I, II e III.", "II, III e IV."], gabarito: 'D', explicacao: "Os navegadores permitem acessar webmail, lojas virtuais e vídeos, mas não fazem verificação antivírus do computador.",
+    erroComum: 'Confundir interpretação literal, conceito técnico ou estrutura lógica com uma aproximação superficial do enunciado.',
+    conceito: "Navegadores e serviços online conforme o caderno oficial PMPA 2023.", armadilha: 'Distratores alteram sutilmente a relação textual, a definição técnica ou o cálculo exigido.',
+    estrategia: 'Volte ao texto-base ou formalize o conceito/cálculo antes de comparar as alternativas.',
+  }),
+  itemPmpa2023CfpCb({
+    numero: 15, disciplinaId: 'informatica', disciplinaNome: 'Informática', topicoId: 'pmpa2023cfp-q15', topicoNome: "Worm e malwares autorreplicantes", enunciado: "Assinale a opção correspondente a um programa de computador malicioso com a capacidade de se autorreplicar e se propagar sem qualquer intervenção humana.",
+    alternativas: ["spyware", "ransomware", "adware", "trojan", "worm"], gabarito: 'E', explicacao: "O worm é malware capaz de se autorreplicar e se propagar sem intervenção humana.",
+    erroComum: 'Confundir interpretação literal, conceito técnico ou estrutura lógica com uma aproximação superficial do enunciado.',
+    conceito: "Worm e malwares autorreplicantes conforme o caderno oficial PMPA 2023.", armadilha: 'Distratores alteram sutilmente a relação textual, a definição técnica ou o cálculo exigido.',
+    estrategia: 'Volte ao texto-base ou formalize o conceito/cálculo antes de comparar as alternativas.',
+  }),
+  itemPmpa2023CfpCb({
+    numero: 16, disciplinaId: 'raciocinio-logico', disciplinaNome: 'Raciocínio Lógico', topicoId: 'pmpa2023cfp-q16', topicoNome: "Aumento real e razão de preços", enunciado: "Inicialmente, um pacote com 700 gramas de certo tipo de biscoito era vendido por R$ 5,00. Após algum tempo, a quantidade de biscoitos no pacote foi reduzida pelo fabricante para 500 gramas, tendo sido mantido o preço de R$ 5,00. Mais algum tempo depois, o preço do pacote de 500 gramas foi reajustado para R$ 7,00. Nessa situação, após a última operação descrita, o aumento real, em porcentagem, pago pelo consumidor em relação aos preços praticados antes da primeira operação foi",
+    alternativas: ["inferior a 35%.", "superior a 35% e inferior a 50%.", "superior a 90%.", "superior a 50% e inferior a 75%.", "superior a 75% e inferior a 90%."], gabarito: 'C', explicacao: "Antes, o preço era 5/700 por grama; depois passou a 7/500. A razão é (7/500)/(5/700)=1,96, aumento de 96%, superior a 90%.",
+    erroComum: 'Confundir interpretação literal, conceito técnico ou estrutura lógica com uma aproximação superficial do enunciado.',
+    conceito: "Aumento real e razão de preços conforme o caderno oficial PMPA 2023.", armadilha: 'Distratores alteram sutilmente a relação textual, a definição técnica ou o cálculo exigido.',
+    estrategia: 'Volte ao texto-base ou formalize o conceito/cálculo antes de comparar as alternativas.',
+  }),
+  itemPmpa2023CfpCb({
+    numero: 17, disciplinaId: 'raciocinio-logico', disciplinaNome: 'Raciocínio Lógico', topicoId: 'pmpa2023cfp-q17', topicoNome: "Conjuntos e mínimo de dias sem ocorrências", enunciado: "Nas rondas ostensivas realizadas em certo bairro no mês de outubro, foram registradas ocorrências de agressões em 21 dias e ocorrências de furtos em 17 dias. Com base nessa situação hipotética, é correto afirmar que o menor número possível de dias do mês de outubro em que não tenham sido registradas ocorrências de nenhum dos tipos mencionados é",
+    alternativas: ["0.", "4.", "7.", "14.", "10."], gabarito: 'A', explicacao: "Em outubro há 31 dias. Para minimizar dias sem ocorrências, maximiza-se a união dos dois conjuntos, que pode cobrir todos os 31 dias; o mínimo é zero.",
+    erroComum: 'Confundir interpretação literal, conceito técnico ou estrutura lógica com uma aproximação superficial do enunciado.',
+    conceito: "Conjuntos e mínimo de dias sem ocorrências conforme o caderno oficial PMPA 2023.", armadilha: 'Distratores alteram sutilmente a relação textual, a definição técnica ou o cálculo exigido.',
+    estrategia: 'Volte ao texto-base ou formalize o conceito/cálculo antes de comparar as alternativas.',
+  }),
+  itemPmpa2023CfpCb({
+    numero: 18, disciplinaId: 'raciocinio-logico', disciplinaNome: 'Raciocínio Lógico', topicoId: 'pmpa2023cfp-q18', topicoNome: "Tautologia", enunciado: "Assinale a opção em que é apresentada uma tautologia.",
+    alternativas: ["Trabalho se, e somente se, ganho dinheiro.", "Trabalhando ou não, ganharei dinheiro.", "Se trabalho, ganho dinheiro, se não ganho dinheiro, não trabalho.", "Se trabalho, ganho dinheiro, se não trabalho, não ganho.", "Trabalho ou não e ganho dinheiro ou não."], gabarito: 'E', explicacao: "A estrutura “trabalho ou não” e “ganho dinheiro ou não” combina princípios do terceiro excluído, sendo verdadeira em qualquer valoração.",
+    erroComum: 'Confundir interpretação literal, conceito técnico ou estrutura lógica com uma aproximação superficial do enunciado.',
+    conceito: "Tautologia conforme o caderno oficial PMPA 2023.", armadilha: 'Distratores alteram sutilmente a relação textual, a definição técnica ou o cálculo exigido.',
+    estrategia: 'Volte ao texto-base ou formalize o conceito/cálculo antes de comparar as alternativas.',
+  }),
+  itemPmpa2023CfpCb({
+    numero: 19, disciplinaId: 'raciocinio-logico', disciplinaNome: 'Raciocínio Lógico', topicoId: 'pmpa2023cfp-q19', topicoNome: "Linhas da tabela-verdade", enunciado: "Considerando a sentença apresentada no texto CB1A3 e que Pedro seja um dos elementos do conjunto V, assinale a opção em que é corretamente apresentado o número de linhas da tabela-verdade da proposição P(Pedro).",
+    alternativas: ["2", "32", "4", "8", "16"], gabarito: 'D', explicacao: "P(Pedro) envolve três proposições atômicas: flagrante, determinação judicial e prisão; logo, a tabela-verdade tem 2³ = 8 linhas.",
+    erroComum: 'Confundir interpretação literal, conceito técnico ou estrutura lógica com uma aproximação superficial do enunciado.',
+    conceito: "Linhas da tabela-verdade conforme o caderno oficial PMPA 2023.", armadilha: 'Distratores alteram sutilmente a relação textual, a definição técnica ou o cálculo exigido.',
+    estrategia: 'Volte ao texto-base ou formalize o conceito/cálculo antes de comparar as alternativas.',
+  }),
+];
+
 export const QUESTOES_REAIS_OFICIAIS: Questao[] = [
   ...QUESTOES_REAIS_FGV_PCRN_2020_AGENTE_ESCRIVAO_Q1_Q10,
   ...QUESTOES_REAIS_FGV_PCRN_2020_AGENTE_ESCRIVAO_Q11_Q20,
@@ -43139,6 +43271,7 @@ export const QUESTOES_REAIS_OFICIAIS: Questao[] = [
   ...QUESTOES_REAIS_PMSC_2023_SOLDADO_Q21_Q30,
   ...QUESTOES_REAIS_PMSC_2023_SOLDADO_Q31_Q40,
   ...QUESTOES_REAIS_PMSC_2023_SOLDADO_Q41_Q58,
+  ...QUESTOES_REAIS_PMPA_2023_CFP_Q1_Q20,
   ...QUESTOES_REAIS_FGV_PCRJ_2021_PERITO_LEGISTA_Q1_Q10,
   ...QUESTOES_REAIS_FGV_PCRJ_2021_PERITO_LEGISTA_Q11_Q20,
   ...QUESTOES_REAIS_FGV_PCRJ_2021_PERITO_LEGISTA_Q21_Q30,
