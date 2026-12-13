@@ -155,6 +155,7 @@ import {
   QUESTOES_REAIS_PCSE_2021_ESCRIVAO_Q71_Q90_VALIDAS,
   QUESTOES_REAIS_PCSE_2021_ESCRIVAO_Q91_Q100_VALIDAS,
   QUESTOES_REAIS_PCPB_2021_AGENTE_CG_Q1_Q18_VALIDAS,
+  QUESTOES_REAIS_PCPB_2021_AGENTE_ESP_Q21_Q40_VALIDAS,
   QUESTOES_REAIS_PMRO_2022_OFICIAL_Q11_Q20,
   QUESTOES_REAIS_SDSPE_2016_DELEGADO_Q61_Q80,
   QUESTOES_REAIS_SDSPE_2016_DELEGADO_Q41_Q60,
@@ -7765,6 +7766,14 @@ const CADERNOS_COMPLETOS_RAW: CadernoCompletoRaw[] = [
     textosBase: [{ id: 'txt-real-pcpb2021-agente-cg', titulo: 'Texto CG1A1-I — Polícia comunitária', referencia: 'Caderno oficial Cebraspe PC/PB 2021 — Agente de Investigação, Conhecimentos Gerais', categoria: 'PORTUGUES', paragrafos: ['Questões válidas incluídas: 1 a 18.', 'Questões 19 e 20 excluídas por anulação oficial no gabarito definitivo.', 'Gabarito definitivo oficial conferido no PDF da banca.'] }],
     blocos: [{ id: 'bloco-real-pcpb2021-agente-cg', nome: 'Questões 1–18 — Conhecimentos Gerais', descricao: 'Português, redação oficial, raciocínio lógico, estatística, Constituição, direitos humanos e legislação estadual.', notaMinimaBloco: 9, questoesIds: QUESTOES_REAIS_PCPB_2021_AGENTE_CG_Q1_Q18_VALIDAS.map((q) => q.id) }],
     questoes: QUESTOES_REAIS_PCPB_2021_AGENTE_CG_Q1_Q18_VALIDAS.map((q) => ({ ...q, textoBaseId: 'txt-real-pcpb2021-agente-cg', blocoId: 'bloco-real-pcpb2021-agente-cg' })),
+  },
+  {
+    id: 'caderno-real-pcpb2021-agente-esp-q21-q40-validas', concursoId: 'pcma-investigador', titulo: 'Simulado Real PC/PB Agente 2021 — Específicos q21 a q40 válidas',
+    subtitulo: 'Recorte oficial verificado Cebraspe de Conhecimentos Específicos para Agente de Investigação.',
+    banca: 'CEBRASPE / CESPE', anoReferencia: 2021, formato: 'MULTIPLA_ESCOLHA', duracaoMinutos: 34, fatorPenalidade: 0, notaCortePercentual: 50,
+    textosBase: [{ id: 'txt-real-pcpb2021-agente-esp-21-40', titulo: 'Conhecimentos Específicos q21–40', referencia: 'Caderno oficial Cebraspe PC/PB 2021 — Agente de Investigação', categoria: 'LEGISLACAO_ESPECIAL', paragrafos: ['Questões válidas incluídas: 21 a 28, 30, 32 a 36 e 38 a 40.', 'Questões 29, 31 e 37 excluídas por anulação oficial no gabarito definitivo.', 'Q25, q38 e q40 preservam tensões doutrinárias/legais do gabarito definitivo documentadas nos comentários.', 'Gabarito definitivo oficial conferido visualmente no PDF da banca.'] }],
+    blocos: [{ id: 'bloco-real-pcpb2021-agente-esp-21-40', nome: 'Questões 21–40 — Direito Penal e Processual Penal', descricao: 'Crimes contra a administração, contra a vida, contra a honra, inquérito, provas e prisões.', notaMinimaBloco: 8.5, questoesIds: QUESTOES_REAIS_PCPB_2021_AGENTE_ESP_Q21_Q40_VALIDAS.map((q) => q.id) }],
+    questoes: QUESTOES_REAIS_PCPB_2021_AGENTE_ESP_Q21_Q40_VALIDAS.map((q) => ({ ...q, textoBaseId: 'txt-real-pcpb2021-agente-esp-21-40', blocoId: 'bloco-real-pcpb2021-agente-esp-21-40' })),
   },
   {
     id: 'caderno-real-pcal2021-agente-q101-q110', concursoId: 'pcma-investigador', titulo: 'Simulado Real PC/AL Agente 2021 — q101 a q110',
