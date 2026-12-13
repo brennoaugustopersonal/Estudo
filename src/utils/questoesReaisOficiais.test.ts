@@ -228,6 +228,7 @@ import {
   QUESTOES_REAIS_SDSPE_2016_CIENTIFICA_ESP_Q71_Q80,
   QUESTOES_REAIS_SDSPE_2016_CIENTIFICA_ESP_Q81_Q90_VALIDAS,
   QUESTOES_REAIS_SDSPE_2016_CIENTIFICA_ESP_Q91_Q100_VALIDAS,
+  QUESTOES_REAIS_PMRO_2022_OFICIAL_Q1_Q10,
   QUESTOES_REAIS_SDSPE_2016_DELEGADO_Q61_Q80,
   QUESTOES_REAIS_SDSPE_2016_DELEGADO_Q41_Q60,
   QUESTOES_REAIS_SDSPE_2016_DELEGADO_Q21_Q40,
@@ -369,7 +370,7 @@ import {
 import { CADERNOS_COMPLETOS_DATA } from '../data/cadernosLongosData';
 
 test('questões reais oficiais possuem procedência, gabarito e comentário por alternativa', () => {
-  assert.equal(QUESTOES_REAIS_OFICIAIS.length, 3816);
+  assert.equal(QUESTOES_REAIS_OFICIAIS.length, 3826);
   assert.ok(QUESTOES_REAIS_OFICIAIS.every((q) => q.tipo === 'REAL'));
   assert.ok(QUESTOES_REAIS_OFICIAIS.every((q) => q.fonteOficialUrl.startsWith('https://')));
   assert.ok(QUESTOES_REAIS_OFICIAIS.every((q) => q.explicacao.length > 40));
@@ -378,7 +379,7 @@ test('questões reais oficiais possuem procedência, gabarito e comentário por 
   assert.ok(QUESTOES_REAIS_OFICIAIS.every((q) => idsBanco.has(q.id)), 'todas as questões reais devem entrar no banco geral');
   assert.equal(
     QUESTOES_DATA.filter((q) => q.tipo === 'REAL').length,
-    3816,
+    3826,
     'somente questões com caderno e gabarito oficial verificados podem permanecer como REAL'
   );
 
@@ -396,6 +397,8 @@ test('questões reais oficiais possuem procedência, gabarito e comentário por 
   assert.deepEqual(QUESTOES_REAIS_SDSPE_2016_CIENTIFICA_ESP_Q81_Q90_VALIDAS.map((q) => q.gabaritoOficial), ['A','B','C','E','B','B','C','B']);
   assert.deepEqual(QUESTOES_REAIS_SDSPE_2016_CIENTIFICA_ESP_Q91_Q100_VALIDAS.map((q) => q.numeroOriginal), [91,92,94,95,96,99,100]);
   assert.deepEqual(QUESTOES_REAIS_SDSPE_2016_CIENTIFICA_ESP_Q91_Q100_VALIDAS.map((q) => q.gabaritoOficial), ['A','B','E','B','B','D','B']);
+  assert.deepEqual(QUESTOES_REAIS_PMRO_2022_OFICIAL_Q1_Q10.map((q) => q.numeroOriginal), [1,2,3,4,5,6,7,8,9,10]);
+  assert.deepEqual(QUESTOES_REAIS_PMRO_2022_OFICIAL_Q1_Q10.map((q) => q.gabaritoOficial), ['C','E','A','E','B','C','E','E','D','C']);
 
   const caudasDeExtracao = [
     'CONCURSO PARA POLÍCIA',
