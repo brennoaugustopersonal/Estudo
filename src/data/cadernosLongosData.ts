@@ -132,6 +132,7 @@ import {
   QUESTOES_REAIS_SDSPE_2016_CIENTIFICA_ESP_Q51_Q60,
   QUESTOES_REAIS_SDSPE_2016_CIENTIFICA_ESP_Q61_Q70,
   QUESTOES_REAIS_SDSPE_2016_CIENTIFICA_ESP_Q71_Q80,
+  QUESTOES_REAIS_SDSPE_2016_CIENTIFICA_ESP_Q81_Q90_VALIDAS,
   QUESTOES_REAIS_SDSPE_2016_DELEGADO_Q61_Q80,
   QUESTOES_REAIS_SDSPE_2016_DELEGADO_Q41_Q60,
   QUESTOES_REAIS_SDSPE_2016_DELEGADO_Q21_Q40,
@@ -7549,6 +7550,14 @@ const CADERNOS_COMPLETOS_RAW: CadernoCompletoRaw[] = [
     textosBase: [],
     blocos: [{ id: 'bloco-real-sdspe2016-cientifica-esp-q71-q80', nome: 'Questões 71–80 — Toxicologia e tanatologia', descricao: 'Drogas, venenos, morte encefálica, exumação e rigidez.', notaMinimaBloco: 5, questoesIds: QUESTOES_REAIS_SDSPE_2016_CIENTIFICA_ESP_Q71_Q80.map((q) => q.id) }],
     questoes: QUESTOES_REAIS_SDSPE_2016_CIENTIFICA_ESP_Q71_Q80.map((q) => ({ ...q, blocoId: 'bloco-real-sdspe2016-cientifica-esp-q71-q80' })),
+  },
+  {
+    id: 'caderno-real-sdspe2016-cientifica-esp-q81-q90', concursoId: 'pcma-investigador', titulo: 'Simulado Real SDS/PE Científica 2016 — Específicos q81 a q90',
+    subtitulo: 'Recorte oficial verificado Cebraspe de tanatologia e necropsia; q85/q86 anuladas oficialmente fora.',
+    banca: 'CEBRASPE / CESPE', anoReferencia: 2016, formato: 'MULTIPLA_ESCOLHA', duracaoMinutos: 16, fatorPenalidade: 0, notaCortePercentual: 50,
+    textosBase: [],
+    blocos: [{ id: 'bloco-real-sdspe2016-cientifica-esp-q81-q90', nome: 'Questões válidas 81–90 — Tanatologia e necropsia', descricao: 'Hipóstases, putrefação, vitalidade, docimasias, necropsia e causa jurídica.', notaMinimaBloco: 4, questoesIds: QUESTOES_REAIS_SDSPE_2016_CIENTIFICA_ESP_Q81_Q90_VALIDAS.map((q) => q.id) }],
+    questoes: QUESTOES_REAIS_SDSPE_2016_CIENTIFICA_ESP_Q81_Q90_VALIDAS.map((q) => ({ ...q, blocoId: 'bloco-real-sdspe2016-cientifica-esp-q81-q90' })),
   },
   {
     id: 'caderno-real-pcal2021-agente-q101-q110', concursoId: 'pcma-investigador', titulo: 'Simulado Real PC/AL Agente 2021 — q101 a q110',
