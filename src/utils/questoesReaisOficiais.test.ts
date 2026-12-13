@@ -267,6 +267,7 @@ import {
   QUESTOES_REAIS_PCMA_2026_DELEGADO_Q1_Q20_VALIDAS,
   QUESTOES_REAIS_PCMA_2026_DELEGADO_Q21_Q40_VALIDAS,
   QUESTOES_REAIS_PCMA_2026_DELEGADO_Q41_Q60_VALIDAS,
+  QUESTOES_REAIS_PCMA_2026_DELEGADO_Q61_Q80_VALIDAS,
   QUESTOES_REAIS_PCPB_2021_AGENTE_CG_Q1_Q18_VALIDAS,
   QUESTOES_REAIS_PCPB_2021_AGENTE_ESP_Q21_Q40_VALIDAS,
   QUESTOES_REAIS_PCPB_2021_AGENTE_ESP_Q41_Q60_VALIDAS,
@@ -417,7 +418,7 @@ import {
 import { CADERNOS_COMPLETOS_DATA } from '../data/cadernosLongosData';
 
 test('questões reais oficiais possuem procedência, gabarito e comentário por alternativa', () => {
-  assert.equal(QUESTOES_REAIS_OFICIAIS.length, 4480);
+  assert.equal(QUESTOES_REAIS_OFICIAIS.length, 4499);
   assert.ok(QUESTOES_REAIS_OFICIAIS.every((q) => q.tipo === 'REAL'));
   assert.ok(QUESTOES_REAIS_OFICIAIS.every((q) => q.fonteOficialUrl.startsWith('https://')));
   assert.ok(QUESTOES_REAIS_OFICIAIS.every((q) => q.explicacao.length > 40));
@@ -426,7 +427,7 @@ test('questões reais oficiais possuem procedência, gabarito e comentário por 
   assert.ok(QUESTOES_REAIS_OFICIAIS.every((q) => idsBanco.has(q.id)), 'todas as questões reais devem entrar no banco geral');
   assert.equal(
     QUESTOES_DATA.filter((q) => q.tipo === 'REAL').length,
-    4480,
+    4499,
     'somente questões com caderno e gabarito oficial verificados podem permanecer como REAL'
   );
 
@@ -468,6 +469,8 @@ test('questões reais oficiais possuem procedência, gabarito e comentário por 
   assert.deepEqual(QUESTOES_REAIS_PCMA_2026_DELEGADO_Q21_Q40_VALIDAS.map((q) => q.gabaritoOficial), ['E','C','E','D','B','A','D','B','D','E','E','A','B','B','A','B','C']);
   assert.deepEqual(QUESTOES_REAIS_PCMA_2026_DELEGADO_Q41_Q60_VALIDAS.map((q) => q.numeroOriginal), [41,42,43,44,45,47,48,49,50,53,54,55,56,57,59,60]);
   assert.deepEqual(QUESTOES_REAIS_PCMA_2026_DELEGADO_Q41_Q60_VALIDAS.map((q) => q.gabaritoOficial), ['C','D','E','D','C','C','E','D','A','B','E','D','A','D','E','E']);
+  assert.deepEqual(QUESTOES_REAIS_PCMA_2026_DELEGADO_Q61_Q80_VALIDAS.map((q) => q.numeroOriginal), [61,62,63,64,65,66,67,68,69,70,71,72,73,74,75,77,78,79,80]);
+  assert.deepEqual(QUESTOES_REAIS_PCMA_2026_DELEGADO_Q61_Q80_VALIDAS.map((q) => q.gabaritoOficial), ['A','B','A','D','C','C','B','A','C','E','A','A','E','C','B','C','C','E','B']);
   assert.deepEqual(QUESTOES_REAIS_SDSPE_2016_CIENTIFICA_ESP_Q31_Q40_VALIDAS.map((q) => q.numeroOriginal), [32,33,34,35,37,38,40]);
   assert.deepEqual(QUESTOES_REAIS_SDSPE_2016_CIENTIFICA_ESP_Q31_Q40_VALIDAS.map((q) => q.gabaritoOficial), ['C','E','C','D','A','E','D']);
   assert.deepEqual(QUESTOES_REAIS_SDSPE_2016_CIENTIFICA_ESP_Q41_Q50.map((q) => q.numeroOriginal), [41,42,43,44,45,46,47,48,49,50]);
