@@ -47775,6 +47775,89 @@ export const QUESTOES_REAIS_PCAL_2021_AGENTE_Q81_Q90: Questao[] = [
   }),
 ];
 
+export const QUESTOES_REAIS_PCAL_2021_AGENTE_Q91_Q100: Questao[] = [
+  itemPcal2021Agente({
+    numero: 91, disciplinaId: 'dir-penal', disciplinaNome: 'Direito Penal', topicoId: 'pcal2021agente-i91', topicoNome: "Latrocínio e morte de comparsa", enunciado: "Não há crime de latrocínio quando a vítima reage ao roubo e mata um dos comparsas do crime.",
+    textoBase: "",
+    gabarito: 'C', explicacao: "O item está CERTO porque não há latrocínio quando a morte do comparsa é causada pela reação da vítima, e não pela conduta dos agentes.",
+    erroComum: 'Confundir procedimentos da Lei Maria da Penha e garantias processuais fundamentais.',
+    conceito: "Latrocínio e morte de comparsa cobrado em item Certo/Errado da matriz oficial.", armadilha: 'A banca mistura hipóteses especiais de inquérito e princípios constitucionais aparentemente absolutos.',
+    estrategia: 'Identifique primeiro a regra especial aplicável e depois verifique se a garantia invocada foi efetivamente vulnerada.',
+  }),
+  itemPcal2021Agente({
+    numero: 92, disciplinaId: 'dir-processual-penal', disciplinaNome: 'Direito Processual Penal', topicoId: 'pcal2021agente-i92', topicoNome: "Inquérito por lesão doméstica sem representação", enunciado: "Por se tratar de ação pública incondicionada, é correto afirmar que a instauração do inquérito policial se deu independentemente de representação da vítima.",
+    textoBase: "A autoridade policial instaurou inquérito policial em virtude de crime de lesões corporais leves cometidos contra mulher no âmbito familiar. O inquérito foi relatado e enviado ao Poder Judiciário.",
+    gabarito: 'C', explicacao: "O item está CERTO porque a ação penal é pública incondicionada e a instauração do inquérito não depende de representação da vítima.",
+    erroComum: 'Confundir procedimentos da Lei Maria da Penha e garantias processuais fundamentais.',
+    conceito: "Inquérito por lesão doméstica sem representação cobrado em item Certo/Errado da matriz oficial.", armadilha: 'A banca mistura hipóteses especiais de inquérito e princípios constitucionais aparentemente absolutos.',
+    estrategia: 'Identifique primeiro a regra especial aplicável e depois verifique se a garantia invocada foi efetivamente vulnerada.',
+  }),
+  itemPcal2021Agente({
+    numero: 93, disciplinaId: 'dir-processual-penal', disciplinaNome: 'Direito Processual Penal', topicoId: 'pcal2021agente-i93', topicoNome: "Termo circunstanciado em violência doméstica", enunciado: "Como se trata de crime de menor potencial ofensivo, o delegado de polícia deveria ter lavrado termo circunstanciado.",
+    textoBase: "A autoridade policial instaurou inquérito policial em virtude de crime de lesões corporais leves cometidos contra mulher no âmbito familiar. O inquérito foi relatado e enviado ao Poder Judiciário.",
+    gabarito: 'E', explicacao: "O item está ERRADO porque crime de violência doméstica não admite simples termo circunstanciado como substituto do inquérito nas condições descritas.",
+    erroComum: 'Confundir procedimentos da Lei Maria da Penha e garantias processuais fundamentais.',
+    conceito: "Termo circunstanciado em violência doméstica cobrado em item Certo/Errado da matriz oficial.", armadilha: 'A banca mistura hipóteses especiais de inquérito e princípios constitucionais aparentemente absolutos.',
+    estrategia: 'Identifique primeiro a regra especial aplicável e depois verifique se a garantia invocada foi efetivamente vulnerada.',
+  }),
+  itemPcal2021Agente({
+    numero: 94, disciplinaId: 'dir-processual-penal', disciplinaNome: 'Direito Processual Penal', topicoId: 'pcal2021agente-i94', topicoNome: "Transação penal em contravenção contra mulher", enunciado: "Ausente a materialidade das lesões e tendo sido concluído pela existência da contravenção de vias de fato, poderia ser aplicada a transação penal nessa situação.",
+    textoBase: "A autoridade policial instaurou inquérito policial em virtude de crime de lesões corporais leves cometidos contra mulher no âmbito familiar. O inquérito foi relatado e enviado ao Poder Judiciário.",
+    gabarito: 'E', explicacao: "O item está ERRADO porque a transação penal não é aplicável à contravenção praticada contra a mulher no âmbito doméstico e familiar.",
+    erroComum: 'Confundir procedimentos da Lei Maria da Penha e garantias processuais fundamentais.',
+    conceito: "Transação penal em contravenção contra mulher cobrado em item Certo/Errado da matriz oficial.", armadilha: 'A banca mistura hipóteses especiais de inquérito e princípios constitucionais aparentemente absolutos.',
+    estrategia: 'Identifique primeiro a regra especial aplicável e depois verifique se a garantia invocada foi efetivamente vulnerada.',
+  }),
+  itemPcal2021Agente({
+    numero: 95, disciplinaId: 'dir-processual-penal', disciplinaNome: 'Direito Processual Penal', topicoId: 'pcal2021agente-i95', topicoNome: "Fiança em flagrante de violência doméstica", enunciado: "Caso o inquérito policial tenha sido instaurado por auto de prisão em flagrante, é incabível a concessão de fiança.",
+    textoBase: "A autoridade policial instaurou inquérito policial em virtude de crime de lesões corporais leves cometidos contra mulher no âmbito familiar. O inquérito foi relatado e enviado ao Poder Judiciário.",
+    gabarito: 'E', explicacao: "O item está ERRADO porque a concessão de fiança não é incabível de forma absoluta apenas porque o inquérito foi instaurado por flagrante.",
+    erroComum: 'Confundir procedimentos da Lei Maria da Penha e garantias processuais fundamentais.',
+    conceito: "Fiança em flagrante de violência doméstica cobrado em item Certo/Errado da matriz oficial.", armadilha: 'A banca mistura hipóteses especiais de inquérito e princípios constitucionais aparentemente absolutos.',
+    estrategia: 'Identifique primeiro a regra especial aplicável e depois verifique se a garantia invocada foi efetivamente vulnerada.',
+  }),
+  itemPcal2021Agente({
+    numero: 96, disciplinaId: 'dir-processual-penal', disciplinaNome: 'Direito Processual Penal', topicoId: 'pcal2021agente-i96', topicoNome: "Afastamento do lar por delegado fora da comarca", enunciado: "Se o município onde se deu a instauração do inquérito não for sede de comarca, o delegado poderá determinar o afastamento do agressor do lar.",
+    textoBase: "A autoridade policial instaurou inquérito policial em virtude de crime de lesões corporais leves cometidos contra mulher no âmbito familiar. O inquérito foi relatado e enviado ao Poder Judiciário.",
+    gabarito: 'C', explicacao: "O item está CERTO porque em município que não seja sede de comarca, o delegado pode determinar o afastamento do agressor do lar, nos termos legais.",
+    erroComum: 'Confundir procedimentos da Lei Maria da Penha e garantias processuais fundamentais.',
+    conceito: "Afastamento do lar por delegado fora da comarca cobrado em item Certo/Errado da matriz oficial.", armadilha: 'A banca mistura hipóteses especiais de inquérito e princípios constitucionais aparentemente absolutos.',
+    estrategia: 'Identifique primeiro a regra especial aplicável e depois verifique se a garantia invocada foi efetivamente vulnerada.',
+  }),
+  itemPcal2021Agente({
+    numero: 97, disciplinaId: 'dir-processual-penal', disciplinaNome: 'Direito Processual Penal', topicoId: 'pcal2021agente-i97', topicoNome: "Não culpabilidade e maus antecedentes", enunciado: "Fere o princípio constitucional da não culpabilidade a definição de maus antecedentes na aplicação da pena, se feita com base em outros processos criminais em curso.",
+    textoBase: "",
+    gabarito: 'C', explicacao: "O item está CERTO porque usar processos ainda em curso para definir maus antecedentes vulnera a presunção de não culpabilidade.",
+    erroComum: 'Confundir procedimentos da Lei Maria da Penha e garantias processuais fundamentais.',
+    conceito: "Não culpabilidade e maus antecedentes cobrado em item Certo/Errado da matriz oficial.", armadilha: 'A banca mistura hipóteses especiais de inquérito e princípios constitucionais aparentemente absolutos.',
+    estrategia: 'Identifique primeiro a regra especial aplicável e depois verifique se a garantia invocada foi efetivamente vulnerada.',
+  }),
+  itemPcal2021Agente({
+    numero: 98, disciplinaId: 'dir-processual-penal', disciplinaNome: 'Direito Processual Penal', topicoId: 'pcal2021agente-i98', topicoNome: "Falsa identidade e autodefesa", enunciado: "O investigado que se atribui falsa identidade perante a autoridade policial age de forma legítima, face ao princípio constitucional da autodefesa.",
+    textoBase: "",
+    gabarito: 'E', explicacao: "O item está ERRADO porque atribuir falsa identidade à autoridade não é exercício legítimo de autodefesa.",
+    erroComum: 'Confundir procedimentos da Lei Maria da Penha e garantias processuais fundamentais.',
+    conceito: "Falsa identidade e autodefesa cobrado em item Certo/Errado da matriz oficial.", armadilha: 'A banca mistura hipóteses especiais de inquérito e princípios constitucionais aparentemente absolutos.',
+    estrategia: 'Identifique primeiro a regra especial aplicável e depois verifique se a garantia invocada foi efetivamente vulnerada.',
+  }),
+  itemPcal2021Agente({
+    numero: 99, disciplinaId: 'dir-processual-penal', disciplinaNome: 'Direito Processual Penal', topicoId: 'pcal2021agente-i99', topicoNome: "Denúncia incompleta e ampla defesa", enunciado: "Ação penal iniciada por denúncia que não contenha a exposição do fato criminoso, com todas as suas circunstâncias, fere o princípio da ampla defesa.",
+    textoBase: "",
+    gabarito: 'C', explicacao: "O item está CERTO porque denúncia sem exposição do fato criminoso e suas circunstâncias compromete o exercício da ampla defesa.",
+    erroComum: 'Confundir procedimentos da Lei Maria da Penha e garantias processuais fundamentais.',
+    conceito: "Denúncia incompleta e ampla defesa cobrado em item Certo/Errado da matriz oficial.", armadilha: 'A banca mistura hipóteses especiais de inquérito e princípios constitucionais aparentemente absolutos.',
+    estrategia: 'Identifique primeiro a regra especial aplicável e depois verifique se a garantia invocada foi efetivamente vulnerada.',
+  }),
+  itemPcal2021Agente({
+    numero: 100, disciplinaId: 'dir-processual-penal', disciplinaNome: 'Direito Processual Penal', topicoId: 'pcal2021agente-i100', topicoNome: "Citação por edital e contraditório", enunciado: "Se nomeado defensor pelo juiz, a determinação de continuidade do processo de acusado citado por edital não fere o princípio do contraditório.",
+    textoBase: "",
+    gabarito: 'E', explicacao: "O item está ERRADO porque a nomeação formal de defensor não elimina automaticamente a vulneração do contraditório quando o acusado citado por edital permanece alheio ao processo.",
+    erroComum: 'Confundir procedimentos da Lei Maria da Penha e garantias processuais fundamentais.',
+    conceito: "Citação por edital e contraditório cobrado em item Certo/Errado da matriz oficial.", armadilha: 'A banca mistura hipóteses especiais de inquérito e princípios constitucionais aparentemente absolutos.',
+    estrategia: 'Identifique primeiro a regra especial aplicável e depois verifique se a garantia invocada foi efetivamente vulnerada.',
+  }),
+];
+
 function itemPcce2025Delegado(args: Omit<ItemMcOficialInput, 'id' | 'concursoAlvo' | 'banca' | 'concursoOrigem' | 'cargoOrigem' | 'ano' | 'fonte'>): Questao {
   return itemMcOficial({
     ...args,
@@ -48476,6 +48559,7 @@ export const QUESTOES_REAIS_OFICIAIS: Questao[] = [
   ...QUESTOES_REAIS_PCAL_2021_AGENTE_Q61_Q70,
   ...QUESTOES_REAIS_PCAL_2021_AGENTE_Q71_Q80,
   ...QUESTOES_REAIS_PCAL_2021_AGENTE_Q81_Q90,
+  ...QUESTOES_REAIS_PCAL_2021_AGENTE_Q91_Q100,
   ...QUESTOES_REAIS_SDSPE_2016_DELEGADO_Q61_Q80,
   ...QUESTOES_REAIS_SDSPE_2016_DELEGADO_Q41_Q60,
   ...QUESTOES_REAIS_SDSPE_2016_DELEGADO_Q21_Q40,
