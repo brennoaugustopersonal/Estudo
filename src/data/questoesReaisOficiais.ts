@@ -47609,6 +47609,89 @@ export const QUESTOES_REAIS_PCAL_2021_AGENTE_Q61_Q70: Questao[] = [
   }),
 ];
 
+export const QUESTOES_REAIS_PCAL_2021_AGENTE_Q71_Q80: Questao[] = [
+  itemPcal2021Agente({
+    numero: 71, disciplinaId: 'constitucional', disciplinaNome: 'Direito Constitucional', topicoId: 'pcal2021agente-i71', topicoNome: "Comunicação da prisão à pessoa indicada", enunciado: "Se a autoridade policial deixar de informar à pessoa indicada pelo preso a prisão e o local onde ele se encontra, mas comunicá-los ao juiz competente, estará assegurado o cumprimento da CF.",
+    textoBase: "",
+    gabarito: 'E', explicacao: "O item está ERRADO porque a comunicação ao juiz não supre a obrigação de informar a prisão e o local à pessoa indicada pelo preso.",
+    erroComum: 'Confundir competências constitucionais, circunstâncias do homicídio e limites do tipo penal.',
+    conceito: "Comunicação da prisão à pessoa indicada cobrado em item Certo/Errado da matriz oficial.", armadilha: 'A banca mistura competências institucionais e elementos subjetivos/objetivos de crimes contra a pessoa.',
+    estrategia: 'Verifique primeiro a competência ou o elemento típico exigido; depois aplique o cenário sem acrescentar fatos não narrados.',
+  }),
+  itemPcal2021Agente({
+    numero: 72, disciplinaId: 'constitucional', disciplinaNome: 'Direito Constitucional', topicoId: 'pcal2021agente-i72', topicoNome: "Direito de greve dos policiais civis", enunciado: "O exercício do direito de greve por policiais civis somente é aceito pela CF quando comprovadamente não houver prejuízo para a segurança pública.",
+    textoBase: "",
+    gabarito: 'E', explicacao: "O item está ERRADO porque a Constituição não condiciona a greve dos policiais civis à ausência de prejuízo; a atividade é tratada de forma restritiva.",
+    erroComum: 'Confundir competências constitucionais, circunstâncias do homicídio e limites do tipo penal.',
+    conceito: "Direito de greve dos policiais civis cobrado em item Certo/Errado da matriz oficial.", armadilha: 'A banca mistura competências institucionais e elementos subjetivos/objetivos de crimes contra a pessoa.',
+    estrategia: 'Verifique primeiro a competência ou o elemento típico exigido; depois aplique o cenário sem acrescentar fatos não narrados.',
+  }),
+  itemPcal2021Agente({
+    numero: 73, disciplinaId: 'constitucional', disciplinaNome: 'Direito Constitucional', topicoId: 'pcal2021agente-i73', topicoNome: "Finalidades da segurança pública", enunciado: "A segurança pública tem como finalidades precípuas preservar a ordem pública e garantir a incolumidade das pessoas e do patrimônio.",
+    textoBase: "",
+    gabarito: 'C', explicacao: "O item está CERTO porque a segurança pública destina-se a preservar a ordem pública e a incolumidade das pessoas e do patrimônio.",
+    erroComum: 'Confundir competências constitucionais, circunstâncias do homicídio e limites do tipo penal.',
+    conceito: "Finalidades da segurança pública cobrado em item Certo/Errado da matriz oficial.", armadilha: 'A banca mistura competências institucionais e elementos subjetivos/objetivos de crimes contra a pessoa.',
+    estrategia: 'Verifique primeiro a competência ou o elemento típico exigido; depois aplique o cenário sem acrescentar fatos não narrados.',
+  }),
+  itemPcal2021Agente({
+    numero: 74, disciplinaId: 'constitucional', disciplinaNome: 'Direito Constitucional', topicoId: 'pcal2021agente-i74', topicoNome: "Competência na repressão ao tráfico", enunciado: "A repressão do crime de tráfico de entorpecentes que não tenha repercussão internacional é atribuição das polícias estaduais.",
+    textoBase: "",
+    gabarito: 'E', explicacao: "O item está ERRADO porque a atribuição apontada não corresponde à repartição constitucional de competências para a repressão ao tráfico.",
+    erroComum: 'Confundir competências constitucionais, circunstâncias do homicídio e limites do tipo penal.',
+    conceito: "Competência na repressão ao tráfico cobrado em item Certo/Errado da matriz oficial.", armadilha: 'A banca mistura competências institucionais e elementos subjetivos/objetivos de crimes contra a pessoa.',
+    estrategia: 'Verifique primeiro a competência ou o elemento típico exigido; depois aplique o cenário sem acrescentar fatos não narrados.',
+  }),
+  itemPcal2021Agente({
+    numero: 75, disciplinaId: 'constitucional', disciplinaNome: 'Direito Constitucional', topicoId: 'pcal2021agente-i75', topicoNome: "Apuração de conduta de militar pela polícia civil", enunciado: "Considere que um sargento militar, de posse de cartão bancário furtado de um colega, também militar, tenha sacado quantia da conta-corrente deste. Nesse caso, a apuração da conduta do sargento militar será atribuição da polícia civil.",
+    textoBase: "",
+    gabarito: 'C', explicacao: "O item está CERTO porque a conduta descrita, embora envolva militares, caracteriza crime cuja apuração é atribuída à polícia civil.",
+    erroComum: 'Confundir competências constitucionais, circunstâncias do homicídio e limites do tipo penal.',
+    conceito: "Apuração de conduta de militar pela polícia civil cobrado em item Certo/Errado da matriz oficial.", armadilha: 'A banca mistura competências institucionais e elementos subjetivos/objetivos de crimes contra a pessoa.',
+    estrategia: 'Verifique primeiro a competência ou o elemento típico exigido; depois aplique o cenário sem acrescentar fatos não narrados.',
+  }),
+  itemPcal2021Agente({
+    numero: 76, disciplinaId: 'constitucional', disciplinaNome: 'Direito Constitucional', topicoId: 'pcal2021agente-i76', topicoNome: "Defesa civil e polícias militares", enunciado: "A execução das atividades inerentes à defesa civil, assim como das de preservação da ordem pública, cabe, precipuamente, às polícias militares.",
+    textoBase: "",
+    gabarito: 'E', explicacao: "O item está ERRADO porque as atividades de defesa civil e preservação da ordem não cabem precipuamente às polícias militares nos termos do item.",
+    erroComum: 'Confundir competências constitucionais, circunstâncias do homicídio e limites do tipo penal.',
+    conceito: "Defesa civil e polícias militares cobrado em item Certo/Errado da matriz oficial.", armadilha: 'A banca mistura competências institucionais e elementos subjetivos/objetivos de crimes contra a pessoa.',
+    estrategia: 'Verifique primeiro a competência ou o elemento típico exigido; depois aplique o cenário sem acrescentar fatos não narrados.',
+  }),
+  itemPcal2021Agente({
+    numero: 77, disciplinaId: 'dir-penal', disciplinaNome: 'Direito Penal', topicoId: 'pcal2021agente-i77', topicoNome: "Homicídio qualificado e relação de parentesco", enunciado: "Lucas cometeu crime de homicídio doloso qualificado pela impossibilidade de defesa da vítima e pela relação de parentesco dela com o policial civil que investigava Lucas.",
+    textoBase: "Em janeiro de 2021, Lucas, com 20 anos de idade e nítida vontade de matar Rafael, adquiriu uma arma de fogo e começou a procurá-lo pela cidade. Na semana anterior ao aniversário de 14 anos de Rafael, Lucas encontrou Rafael enquanto este conversava com uma pessoa e, então, disparou cinco tiros contra a vítima, que veio a óbito trinta dias depois. Posteriormente, em seu interrogatório, Lucas afirmou que havia matado Rafael por este ser enteado de um policial civil que o investigava por outros crimes.",
+    gabarito: 'E', explicacao: "O item está ERRADO porque o parentesco da vítima com o policial não configura qualificadora do homicídio; o item também extrapola a impossibilidade de defesa.",
+    erroComum: 'Confundir competências constitucionais, circunstâncias do homicídio e limites do tipo penal.',
+    conceito: "Homicídio qualificado e relação de parentesco cobrado em item Certo/Errado da matriz oficial.", armadilha: 'A banca mistura competências institucionais e elementos subjetivos/objetivos de crimes contra a pessoa.',
+    estrategia: 'Verifique primeiro a competência ou o elemento típico exigido; depois aplique o cenário sem acrescentar fatos não narrados.',
+  }),
+  itemPcal2021Agente({
+    numero: 78, disciplinaId: 'dir-penal', disciplinaNome: 'Direito Penal', topicoId: 'pcal2021agente-i78', topicoNome: "Aumento de pena pela idade da vítima", enunciado: "Ainda que Lucas soubesse a idade de Rafael quando do cometimento do crime, não haverá a incidência da previsão de aumento de pena baseada na idade da vítima, pois, no momento de sua morte, Rafael tinha mais de quatorze anos.",
+    textoBase: "Em janeiro de 2021, Lucas, com 20 anos de idade e nítida vontade de matar Rafael, adquiriu uma arma de fogo e começou a procurá-lo pela cidade. Na semana anterior ao aniversário de 14 anos de Rafael, Lucas encontrou Rafael enquanto este conversava com uma pessoa e, então, disparou cinco tiros contra a vítima, que veio a óbito trinta dias depois. Posteriormente, em seu interrogatório, Lucas afirmou que havia matado Rafael por este ser enteado de um policial civil que o investigava por outros crimes.",
+    gabarito: 'C', explicacao: "O item está CERTO porque como a morte ocorreu quando Rafael já tinha mais de quatorze anos, não incide o aumento de pena baseado na idade da vítima.",
+    erroComum: 'Confundir competências constitucionais, circunstâncias do homicídio e limites do tipo penal.',
+    conceito: "Aumento de pena pela idade da vítima cobrado em item Certo/Errado da matriz oficial.", armadilha: 'A banca mistura competências institucionais e elementos subjetivos/objetivos de crimes contra a pessoa.',
+    estrategia: 'Verifique primeiro a competência ou o elemento típico exigido; depois aplique o cenário sem acrescentar fatos não narrados.',
+  }),
+  itemPcal2021Agente({
+    numero: 79, disciplinaId: 'dir-penal', disciplinaNome: 'Direito Penal', topicoId: 'pcal2021agente-i79', topicoNome: "Infanticídio, coautoria e participação", enunciado: "O delito de infanticídio, por ser crime próprio, não admite coautoria e participação, de modo que condições e circunstâncias de caráter pessoal não serão comunicadas aos demais concorrentes.",
+    textoBase: "",
+    gabarito: 'E', explicacao: "O item está ERRADO porque crime próprio não impede necessariamente coautoria ou participação; condições pessoais não comunicáveis seguem regra própria.",
+    erroComum: 'Confundir competências constitucionais, circunstâncias do homicídio e limites do tipo penal.',
+    conceito: "Infanticídio, coautoria e participação cobrado em item Certo/Errado da matriz oficial.", armadilha: 'A banca mistura competências institucionais e elementos subjetivos/objetivos de crimes contra a pessoa.',
+    estrategia: 'Verifique primeiro a competência ou o elemento típico exigido; depois aplique o cenário sem acrescentar fatos não narrados.',
+  }),
+  itemPcal2021Agente({
+    numero: 80, disciplinaId: 'dir-penal', disciplinaNome: 'Direito Penal', topicoId: 'pcal2021agente-i80', topicoNome: "Ameaça contra pessoas indeterminadas", enunciado: "Não há crime de ameaça quando o agente promete um mal injusto e grave contra pessoas absolutamente indeterminadas.",
+    textoBase: "",
+    gabarito: 'C', explicacao: "O item está CERTO porque a ameaça exige destinatário determinado ou determinável; mal dirigido a pessoas absolutamente indeterminadas não configura o delito.",
+    erroComum: 'Confundir competências constitucionais, circunstâncias do homicídio e limites do tipo penal.',
+    conceito: "Ameaça contra pessoas indeterminadas cobrado em item Certo/Errado da matriz oficial.", armadilha: 'A banca mistura competências institucionais e elementos subjetivos/objetivos de crimes contra a pessoa.',
+    estrategia: 'Verifique primeiro a competência ou o elemento típico exigido; depois aplique o cenário sem acrescentar fatos não narrados.',
+  }),
+];
+
 function itemPcce2025Delegado(args: Omit<ItemMcOficialInput, 'id' | 'concursoAlvo' | 'banca' | 'concursoOrigem' | 'cargoOrigem' | 'ano' | 'fonte'>): Questao {
   return itemMcOficial({
     ...args,
@@ -48308,6 +48391,7 @@ export const QUESTOES_REAIS_OFICIAIS: Questao[] = [
   ...QUESTOES_REAIS_PCAL_2021_AGENTE_Q41_Q50_VALIDOS,
   ...QUESTOES_REAIS_PCAL_2021_AGENTE_Q51_Q60,
   ...QUESTOES_REAIS_PCAL_2021_AGENTE_Q61_Q70,
+  ...QUESTOES_REAIS_PCAL_2021_AGENTE_Q71_Q80,
   ...QUESTOES_REAIS_SDSPE_2016_DELEGADO_Q61_Q80,
   ...QUESTOES_REAIS_SDSPE_2016_DELEGADO_Q41_Q60,
   ...QUESTOES_REAIS_SDSPE_2016_DELEGADO_Q21_Q40,

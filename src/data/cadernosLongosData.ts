@@ -105,6 +105,7 @@ import {
   QUESTOES_REAIS_PCAL_2021_AGENTE_Q41_Q50_VALIDOS,
   QUESTOES_REAIS_PCAL_2021_AGENTE_Q51_Q60,
   QUESTOES_REAIS_PCAL_2021_AGENTE_Q61_Q70,
+  QUESTOES_REAIS_PCAL_2021_AGENTE_Q71_Q80,
   QUESTOES_REAIS_SDSPE_2016_DELEGADO_Q61_Q80,
   QUESTOES_REAIS_SDSPE_2016_DELEGADO_Q41_Q60,
   QUESTOES_REAIS_SDSPE_2016_DELEGADO_Q21_Q40,
@@ -7319,6 +7320,14 @@ const CADERNOS_COMPLETOS_RAW: CadernoCompletoRaw[] = [
     textosBase: [{ id: 'txt-real-pcal2021-agente-q11-q20', titulo: 'Itens 11 a 20', referencia: 'Matriz oficial Cebraspe PC/AL Agente 2021 — itens 11 a 20', categoria: 'PORTUGUES', paragrafos: ['Itens válidos incluídos: 11, 13 a 19; excluídos 12 e 20 por anulação oficial.', 'Os textos oficiais de Ronda no Bairro e folclore alagoano acompanham os respectivos itens.', 'Gabarito definitivo oficial Cebraspe verificado nos itens válidos.'] }],
     blocos: [{ id: 'bloco-real-pcal2021-agente-q11-q20', nome: 'Itens 11–20 válidos — Língua Portuguesa', descricao: 'Interpretação, tipologia, pontuação, concordância e coesão.', notaMinimaBloco: 5, questoesIds: QUESTOES_REAIS_PCAL_2021_AGENTE_Q11_Q20_VALIDOS.map((q) => q.id) }],
     questoes: QUESTOES_REAIS_PCAL_2021_AGENTE_Q11_Q20_VALIDOS.map((q) => ({ ...q, textoBaseId: 'txt-real-pcal2021-agente-q11-q20', blocoId: 'bloco-real-pcal2021-agente-q11-q20' })),
+  },
+  {
+    id: 'caderno-real-pcal2021-agente-q71-q80', concursoId: 'pcma-investigador', titulo: 'Simulado Real PC/AL Agente 2021 — q71 a q80',
+    subtitulo: 'Recorte oficial verificado Cebraspe do cargo Agente de Polícia: segurança pública, garantias penais e situação hipotética de homicídio.',
+    banca: 'CEBRASPE / CESPE', anoReferencia: 2021, formato: 'CERTO_ERRADO', duracaoMinutos: 25, fatorPenalidade: 1, notaCortePercentual: 50,
+    textosBase: [{ id: 'txt-real-pcal2021-agente-q71-q80', titulo: 'Itens 71 a 80', referencia: 'Matriz oficial Cebraspe PC/AL Agente 2021 — itens 71 a 80', categoria: 'LEGISLACAO_ESPECIAL', paragrafos: ['Itens válidos incluídos: 71 a 80.', 'Os itens 71 a 76, 79 e 80 são autoportantes; o cenário oficial de Lucas e Rafael acompanha os itens 77 e 78.', 'Gabarito definitivo oficial Cebraspe verificado nos itens válidos.'] }],
+    blocos: [{ id: 'bloco-real-pcal2021-agente-q71-q80', nome: 'Itens 71–80 — Constitucional e Penal', descricao: 'Segurança pública, garantias constitucionais e crimes contra a pessoa.', notaMinimaBloco: 5, questoesIds: QUESTOES_REAIS_PCAL_2021_AGENTE_Q71_Q80.map((q) => q.id) }],
+    questoes: QUESTOES_REAIS_PCAL_2021_AGENTE_Q71_Q80.map((q) => ({ ...q, textoBaseId: 'txt-real-pcal2021-agente-q71-q80', blocoId: 'bloco-real-pcal2021-agente-q71-q80' })),
   },
   {
     id: 'caderno-real-pcal2021-agente-q61-q70', concursoId: 'pcma-investigador', titulo: 'Simulado Real PC/AL Agente 2021 — q61 a q70',
