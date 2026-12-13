@@ -154,6 +154,7 @@ import {
   QUESTOES_REAIS_PCSE_2021_ESCRIVAO_Q51_Q70_VALIDAS,
   QUESTOES_REAIS_PCSE_2021_ESCRIVAO_Q71_Q90_VALIDAS,
   QUESTOES_REAIS_PCSE_2021_ESCRIVAO_Q91_Q100_VALIDAS,
+  QUESTOES_REAIS_PCPB_2021_DELEGADO_CG_Q11_Q20_VALIDAS,
   QUESTOES_REAIS_PCPB_2021_DELEGADO_CG_Q1_Q10_VALIDAS,
   QUESTOES_REAIS_PCPB_2021_AGENTE_CG_Q1_Q18_VALIDAS,
   QUESTOES_REAIS_PCPB_2021_AGENTE_ESP_Q21_Q40_VALIDAS,
@@ -7786,6 +7787,14 @@ const CADERNOS_COMPLETOS_RAW: CadernoCompletoRaw[] = [
     textosBase: [{ id: 'txt-real-pcse2021-escrivao-q91-q100', titulo: 'Itens 91 a 100', referencia: 'Caderno oficial Cebraspe PC/SE 2021 — Escrivão, Conhecimentos Específicos', categoria: 'LEGISLACAO_ESPECIAL', paragrafos: ['Todos os itens 91–100 são válidos no gabarito definitivo.', 'Comandos oficiais de princípios, gestão documental e aspectos diversos foram vinculados aos itens.', 'Gabarito definitivo oficial conferido visualmente no PDF da banca.'] }],
     blocos: [{ id: 'bloco-real-pcse2021-escrivao-q91-q100', nome: 'Itens 91–100 — Arquivologia', descricao: 'Valores documentais, NOBRADE, classificação, protocolo, aquisição, tipologia e SIGAD.', notaMinimaBloco: 5, questoesIds: QUESTOES_REAIS_PCSE_2021_ESCRIVAO_Q91_Q100_VALIDAS.map((q) => q.id) }],
     questoes: QUESTOES_REAIS_PCSE_2021_ESCRIVAO_Q91_Q100_VALIDAS.map((q) => ({ ...q, textoBaseId: 'txt-real-pcse2021-escrivao-q91-q100', blocoId: 'bloco-real-pcse2021-escrivao-q91-q100' })),
+  },
+  {
+    id: 'caderno-real-pcpb2021-delegado-cg-q11-q20', concursoId: 'pcma-investigador', titulo: 'Simulado Real PC/PB Delegado 2021 — CG q11 a q20',
+    subtitulo: 'Recorte oficial verificado Cebraspe de Conhecimentos Gerais para Delegado de Polícia Civil.',
+    banca: 'CEBRASPE / CESPE', anoReferencia: 2021, formato: 'MULTIPLA_ESCOLHA', duracaoMinutos: 20, fatorPenalidade: 0, notaCortePercentual: 50,
+    textosBase: [{ id: 'txt-real-pcpb2021-delegado-cg-q11-q20', titulo: 'Questões 11–20 — Itens autoportantes', referencia: 'Caderno oficial Cebraspe PC/PB 2021 — Delegado, Conhecimentos Gerais', categoria: 'LEGISLACAO_ESPECIAL', paragrafos: ['Recorte com as questões 11 a 20 de Direito Civil, Administrativo e Constitucional.', 'As questões são autoportantes e não dependem de texto-base adicional.', 'Os gabaritos foram conferidos contra o gabarito definitivo oficial.'] }],
+    blocos: [{ id: 'bloco-real-pcpb2021-delegado-cg-q11-q20', nome: 'Questões 11–20 — Conhecimentos Gerais', descricao: 'Responsabilidade civil, propriedade, administração, licitações, orçamento e tributos.', notaMinimaBloco: 5, questoesIds: QUESTOES_REAIS_PCPB_2021_DELEGADO_CG_Q11_Q20_VALIDAS.map((q) => q.id) }],
+    questoes: QUESTOES_REAIS_PCPB_2021_DELEGADO_CG_Q11_Q20_VALIDAS.map((q) => ({ ...q, textoBaseId: 'txt-real-pcpb2021-delegado-cg-q11-q20', blocoId: 'bloco-real-pcpb2021-delegado-cg-q11-q20' })),
   },
   {
     id: 'caderno-real-pcpb2021-delegado-cg-q1-q10', concursoId: 'pcma-investigador', titulo: 'Simulado Real PC/PB Delegado 2021 — CG q1 a q10',
