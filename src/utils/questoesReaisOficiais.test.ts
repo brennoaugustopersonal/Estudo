@@ -233,6 +233,7 @@ import {
   QUESTOES_REAIS_PMRO_2022_OFICIAL_Q31_Q40_VALIDAS,
   QUESTOES_REAIS_PMRO_2022_OFICIAL_Q41_Q50,
   QUESTOES_REAIS_PMRO_2022_OFICIAL_Q51_Q60,
+  QUESTOES_REAIS_PMRO_2022_OFICIAL_Q61_Q70,
   QUESTOES_REAIS_PMRO_2022_OFICIAL_Q11_Q20,
   QUESTOES_REAIS_SDSPE_2016_DELEGADO_Q61_Q80,
   QUESTOES_REAIS_SDSPE_2016_DELEGADO_Q41_Q60,
@@ -375,7 +376,7 @@ import {
 import { CADERNOS_COMPLETOS_DATA } from '../data/cadernosLongosData';
 
 test('questões reais oficiais possuem procedência, gabarito e comentário por alternativa', () => {
-  assert.equal(QUESTOES_REAIS_OFICIAIS.length, 3875);
+  assert.equal(QUESTOES_REAIS_OFICIAIS.length, 3885);
   assert.ok(QUESTOES_REAIS_OFICIAIS.every((q) => q.tipo === 'REAL'));
   assert.ok(QUESTOES_REAIS_OFICIAIS.every((q) => q.fonteOficialUrl.startsWith('https://')));
   assert.ok(QUESTOES_REAIS_OFICIAIS.every((q) => q.explicacao.length > 40));
@@ -384,7 +385,7 @@ test('questões reais oficiais possuem procedência, gabarito e comentário por 
   assert.ok(QUESTOES_REAIS_OFICIAIS.every((q) => idsBanco.has(q.id)), 'todas as questões reais devem entrar no banco geral');
   assert.equal(
     QUESTOES_DATA.filter((q) => q.tipo === 'REAL').length,
-    3875,
+    3885,
     'somente questões com caderno e gabarito oficial verificados podem permanecer como REAL'
   );
 
@@ -412,6 +413,8 @@ test('questões reais oficiais possuem procedência, gabarito e comentário por 
   assert.deepEqual(QUESTOES_REAIS_PMRO_2022_OFICIAL_Q41_Q50.map((q) => q.gabaritoOficial), ['E','D','D','C','D','A','D','C','E','D']);
   assert.deepEqual(QUESTOES_REAIS_PMRO_2022_OFICIAL_Q51_Q60.map((q) => q.numeroOriginal), [51,52,53,54,55,56,57,58,59,60]);
   assert.deepEqual(QUESTOES_REAIS_PMRO_2022_OFICIAL_Q51_Q60.map((q) => q.gabaritoOficial), ['C','E','A','C','A','B','E','D','C','A']);
+  assert.deepEqual(QUESTOES_REAIS_PMRO_2022_OFICIAL_Q61_Q70.map((q) => q.numeroOriginal), [61,62,63,64,65,66,67,68,69,70]);
+  assert.deepEqual(QUESTOES_REAIS_PMRO_2022_OFICIAL_Q61_Q70.map((q) => q.gabaritoOficial), ['D','B','A','A','E','E','C','B','D','A']);
   assert.deepEqual(QUESTOES_REAIS_PMRO_2022_OFICIAL_Q11_Q20.map((q) => q.numeroOriginal), [11,12,13,14,15,16,17,18,19,20]);
   assert.deepEqual(QUESTOES_REAIS_PMRO_2022_OFICIAL_Q11_Q20.map((q) => q.gabaritoOficial), ['E','E','B','A','B','D','C','D','D','B']);
 
