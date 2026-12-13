@@ -426,7 +426,14 @@ export const CadernoLongoPlayer: React.FC<CadernoLongoPlayerProps> = ({ cadernoI
   // Sala Split-Screen Ativa
   const questao = cadernoAtivo.questoes[indiceAtual];
   const textoVinculado =
-    cadernoAtivo.textosBase.find((t) => t.id === questao.textoBaseId) || cadernoAtivo.textosBase[0];
+    cadernoAtivo.textosBase.find((t) => t.id === questao.textoBaseId) ||
+    cadernoAtivo.textosBase[0] || {
+      id: 'sem-texto-base-compartilhado',
+      titulo: 'Questões autoportantes',
+      referencia: 'Este caderno não possui texto-base compartilhado',
+      categoria: 'PORTUGUES' as const,
+      paragrafos: ['As questões deste caderno são autoportantes: o enunciado e as alternativas contêm todas as informações necessárias para a resposta.'],
+    };
   const blocoVinculado = cadernoAtivo.blocos.find((b) => b.id === questao.blocoId);
   const comandoQuestao = comandoCurtoQuestao(questao, textoVinculado);
 
