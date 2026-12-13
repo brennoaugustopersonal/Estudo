@@ -126,6 +126,7 @@ import {
   QUESTOES_REAIS_SDSPE_2016_CIENTIFICA_CG_Q1_Q8,
   QUESTOES_REAIS_SDSPE_2016_CIENTIFICA_CG_Q9_Q12,
   QUESTOES_REAIS_SDSPE_2016_CIENTIFICA_CG_Q13_Q20,
+  QUESTOES_REAIS_SDSPE_2016_CIENTIFICA_CG_Q21_Q30,
   QUESTOES_REAIS_SDSPE_2016_DELEGADO_Q61_Q80,
   QUESTOES_REAIS_SDSPE_2016_DELEGADO_Q41_Q60,
   QUESTOES_REAIS_SDSPE_2016_DELEGADO_Q21_Q40,
@@ -7495,6 +7496,14 @@ const CADERNOS_COMPLETOS_RAW: CadernoCompletoRaw[] = [
     textosBase: [],
     blocos: [{ id: 'bloco-real-sdspe2016-cientifica-cg-q13-q20', nome: 'Questões 13–20 — Direito Penal e Processual Penal', descricao: 'Crimes, ação penal e inquérito policial.', notaMinimaBloco: 4, questoesIds: QUESTOES_REAIS_SDSPE_2016_CIENTIFICA_CG_Q13_Q20.map((q) => q.id) }],
     questoes: QUESTOES_REAIS_SDSPE_2016_CIENTIFICA_CG_Q13_Q20.map((q) => ({ ...q, blocoId: 'bloco-real-sdspe2016-cientifica-cg-q13-q20' })),
+  },
+  {
+    id: 'caderno-real-sdspe2016-cientifica-cg-q21-q30', concursoId: 'pcma-investigador', titulo: 'Simulado Real SDS/PE Científica 2016 — Conhecimentos Gerais q21 a q30',
+    subtitulo: 'Recorte oficial verificado Cebraspe de processo penal, legislação estadual e raciocínio lógico do cargo Médico Legista.',
+    banca: 'CEBRASPE / CESPE', anoReferencia: 2016, formato: 'MULTIPLA_ESCOLHA', duracaoMinutos: 20, fatorPenalidade: 0, notaCortePercentual: 50,
+    textosBase: [{ id: 'txt-sdspe2016cientifica-cg-logica', titulo: 'Proposições P1, P2 e P3', referencia: 'Texto oficial do caderno SDS/PE 2016 — Conhecimentos Gerais', categoria: 'PORTUGUES', paragrafos: ["Considere as seguintes proposições. P1: Se há investigação ou o suspeito é flagrado cometendo delito, então há punição de criminosos.", "P2: Se há punição de criminosos, os níveis de violência não tendem a aumentar.", "P3: Se os níveis de violência não tendem a aumentar, a população não faz justiça com as próprias mãos."] }],
+    blocos: [{ id: 'bloco-real-sdspe2016-cientifica-cg-q21-q30', nome: 'Questões 21–30 — Processo Penal, Legislação PE e Lógica', descricao: 'Ação penal, prisão temporária, estatuto policial e proposições.', notaMinimaBloco: 5, questoesIds: QUESTOES_REAIS_SDSPE_2016_CIENTIFICA_CG_Q21_Q30.map((q) => q.id) }],
+    questoes: QUESTOES_REAIS_SDSPE_2016_CIENTIFICA_CG_Q21_Q30.map((q) => ({ ...q, textoBaseId: q.numeroOriginal && q.numeroOriginal >= 28 ? 'txt-sdspe2016cientifica-cg-logica' : undefined, blocoId: 'bloco-real-sdspe2016-cientifica-cg-q21-q30' })),
   },
   {
     id: 'caderno-real-pcal2021-agente-q101-q110', concursoId: 'pcma-investigador', titulo: 'Simulado Real PC/AL Agente 2021 — q101 a q110',
