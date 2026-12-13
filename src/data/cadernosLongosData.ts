@@ -106,6 +106,7 @@ import {
   QUESTOES_REAIS_PCAL_2021_AGENTE_Q51_Q60,
   QUESTOES_REAIS_PCAL_2021_AGENTE_Q61_Q70,
   QUESTOES_REAIS_PCAL_2021_AGENTE_Q71_Q80,
+  QUESTOES_REAIS_PCAL_2021_AGENTE_Q81_Q90,
   QUESTOES_REAIS_SDSPE_2016_DELEGADO_Q61_Q80,
   QUESTOES_REAIS_SDSPE_2016_DELEGADO_Q41_Q60,
   QUESTOES_REAIS_SDSPE_2016_DELEGADO_Q21_Q40,
@@ -7320,6 +7321,14 @@ const CADERNOS_COMPLETOS_RAW: CadernoCompletoRaw[] = [
     textosBase: [{ id: 'txt-real-pcal2021-agente-q11-q20', titulo: 'Itens 11 a 20', referencia: 'Matriz oficial Cebraspe PC/AL Agente 2021 — itens 11 a 20', categoria: 'PORTUGUES', paragrafos: ['Itens válidos incluídos: 11, 13 a 19; excluídos 12 e 20 por anulação oficial.', 'Os textos oficiais de Ronda no Bairro e folclore alagoano acompanham os respectivos itens.', 'Gabarito definitivo oficial Cebraspe verificado nos itens válidos.'] }],
     blocos: [{ id: 'bloco-real-pcal2021-agente-q11-q20', nome: 'Itens 11–20 válidos — Língua Portuguesa', descricao: 'Interpretação, tipologia, pontuação, concordância e coesão.', notaMinimaBloco: 5, questoesIds: QUESTOES_REAIS_PCAL_2021_AGENTE_Q11_Q20_VALIDOS.map((q) => q.id) }],
     questoes: QUESTOES_REAIS_PCAL_2021_AGENTE_Q11_Q20_VALIDOS.map((q) => ({ ...q, textoBaseId: 'txt-real-pcal2021-agente-q11-q20', blocoId: 'bloco-real-pcal2021-agente-q11-q20' })),
+  },
+  {
+    id: 'caderno-real-pcal2021-agente-q81-q90', concursoId: 'pcma-investigador', titulo: 'Simulado Real PC/AL Agente 2021 — q81 a q90',
+    subtitulo: 'Recorte oficial verificado Cebraspe do cargo Agente de Polícia: tipos penais contra a pessoa, a administração e o patrimônio.',
+    banca: 'CEBRASPE / CESPE', anoReferencia: 2021, formato: 'CERTO_ERRADO', duracaoMinutos: 25, fatorPenalidade: 1, notaCortePercentual: 50,
+    textosBase: [{ id: 'txt-real-pcal2021-agente-q81-q90', titulo: 'Itens 81 a 90', referencia: 'Matriz oficial Cebraspe PC/AL Agente 2021 — itens 81 a 90', categoria: 'LEGISLACAO_ESPECIAL', paragrafos: ['Itens válidos incluídos: 81 a 90.', 'Os itens são autoportantes e não dependem de texto-base adicional.', 'Gabarito definitivo oficial Cebraspe verificado nos itens válidos.'] }],
+    blocos: [{ id: 'bloco-real-pcal2021-agente-q81-q90', nome: 'Itens 81–90 — Direito Penal', descricao: 'Crimes contra a pessoa, contra a administração pública e patrimoniais.', notaMinimaBloco: 5, questoesIds: QUESTOES_REAIS_PCAL_2021_AGENTE_Q81_Q90.map((q) => q.id) }],
+    questoes: QUESTOES_REAIS_PCAL_2021_AGENTE_Q81_Q90.map((q) => ({ ...q, textoBaseId: 'txt-real-pcal2021-agente-q81-q90', blocoId: 'bloco-real-pcal2021-agente-q81-q90' })),
   },
   {
     id: 'caderno-real-pcal2021-agente-q71-q80', concursoId: 'pcma-investigador', titulo: 'Simulado Real PC/AL Agente 2021 — q71 a q80',
