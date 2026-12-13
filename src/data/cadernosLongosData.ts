@@ -117,6 +117,7 @@ import {
   QUESTOES_REAIS_PCAL_2022_DELEGADO_ESP_Q31_Q40,
   QUESTOES_REAIS_PCAL_2022_DELEGADO_ESP_Q41_Q50,
   QUESTOES_REAIS_PCAL_2022_DELEGADO_ESP_Q51_Q60_VALIDOS,
+  QUESTOES_REAIS_PCAL_2022_DELEGADO_ESP_Q61_Q70_VALIDOS,
   QUESTOES_REAIS_SDSPE_2016_DELEGADO_Q61_Q80,
   QUESTOES_REAIS_SDSPE_2016_DELEGADO_Q41_Q60,
   QUESTOES_REAIS_SDSPE_2016_DELEGADO_Q21_Q40,
@@ -7414,6 +7415,14 @@ const CADERNOS_COMPLETOS_RAW: CadernoCompletoRaw[] = [
     textosBase: [{ id: 'txt-real-pcal2022-delegado-esp-q51-q60', titulo: 'Itens 51 a 60 válidos', referencia: 'Caderno oficial Cebraspe PC/AL Delegado 2022 — Conhecimentos Específicos, itens 51 a 60', categoria: 'LEGISLACAO_ESPECIAL', paragrafos: ['Itens válidos incluídos: 51, 53, 54, 55, 56, 57, 58, 59 e 60.', 'O item 52 foi oficialmente anulado e excluído.', 'Gabarito definitivo oficial Cebraspe conferido documentalmente.'] }],
     blocos: [{ id: 'bloco-real-pcal2022-delegado-esp-q51-q60', nome: 'Itens 51–60 válidos — Processual e Constitucional', descricao: 'Inquérito, intimação militar, fontes constitucionais, poder constituinte e direitos fundamentais.', notaMinimaBloco: 5, questoesIds: QUESTOES_REAIS_PCAL_2022_DELEGADO_ESP_Q51_Q60_VALIDOS.map((q) => q.id) }],
     questoes: QUESTOES_REAIS_PCAL_2022_DELEGADO_ESP_Q51_Q60_VALIDOS.map((q) => ({ ...q, textoBaseId: 'txt-real-pcal2022-delegado-esp-q51-q60', blocoId: 'bloco-real-pcal2022-delegado-esp-q51-q60' })),
+  },
+  {
+    id: 'caderno-real-pcal2022-delegado-esp-q61-q70', concursoId: 'pcma-investigador', titulo: 'Simulado Real PC/AL Delegado 2022 — Específicos q61 a q70 válidos',
+    subtitulo: 'Recorte oficial verificado Cebraspe do cargo Delegado: Constitucional e pregão. Q69 oficialmente anulada.',
+    banca: 'CEBRASPE / CESPE', anoReferencia: 2022, formato: 'CERTO_ERRADO', duracaoMinutos: 18, fatorPenalidade: 1, notaCortePercentual: 50,
+    textosBase: [{ id: 'txt-real-pcal2022-delegado-esp-q61-q70', titulo: 'Itens 61 a 70 válidos', referencia: 'Caderno oficial Cebraspe PC/AL Delegado 2022 — Conhecimentos Específicos, itens 61 a 70', categoria: 'LEGISLACAO_ESPECIAL', paragrafos: ['Itens válidos incluídos: 61, 62, 63, 64, 65, 66, 67, 68 e 70.', 'O item 69 foi oficialmente anulado e excluído.', 'Gabarito definitivo oficial Cebraspe conferido documentalmente.'] }],
+    blocos: [{ id: 'bloco-real-pcal2022-delegado-esp-q61-q70', nome: 'Itens 61–70 válidos — Constitucional e Administrativo', descricao: 'Direitos políticos, responsabilidade, Forças Armadas, ambiente e pregão.', notaMinimaBloco: 5, questoesIds: QUESTOES_REAIS_PCAL_2022_DELEGADO_ESP_Q61_Q70_VALIDOS.map((q) => q.id) }],
+    questoes: QUESTOES_REAIS_PCAL_2022_DELEGADO_ESP_Q61_Q70_VALIDOS.map((q) => ({ ...q, textoBaseId: 'txt-real-pcal2022-delegado-esp-q61-q70', blocoId: 'bloco-real-pcal2022-delegado-esp-q61-q70' })),
   },
   {
     id: 'caderno-real-pcal2021-agente-q101-q110', concursoId: 'pcma-investigador', titulo: 'Simulado Real PC/AL Agente 2021 — q101 a q110',
