@@ -147,6 +147,7 @@ import {
   QUESTOES_REAIS_PCSE_2021_CG_Q1_Q30_VALIDAS,
   QUESTOES_REAIS_PCSE_2021_AGENTE_Q31_Q50_VALIDAS,
   QUESTOES_REAIS_PCSE_2021_AGENTE_Q51_Q70_VALIDAS,
+  QUESTOES_REAIS_PCSE_2021_AGENTE_Q71_Q78_VALIDAS,
   QUESTOES_REAIS_PCSE_2021_AGENTE_Q79_Q90_VALIDAS,
   QUESTOES_REAIS_PCSE_2021_AGENTE_Q91_Q100_VALIDAS,
   QUESTOES_REAIS_PMRO_2022_OFICIAL_Q11_Q20,
@@ -7695,6 +7696,14 @@ const CADERNOS_COMPLETOS_RAW: CadernoCompletoRaw[] = [
     textosBase: [{ id: 'txt-real-pcse2021-agente-q51-q70', titulo: 'Itens 51 a 70 válidos', referencia: 'Caderno oficial Cebraspe PC/SE 2021 — Agente, Conhecimentos Específicos', categoria: 'LEGISLACAO_ESPECIAL', paragrafos: ['Itens válidos incluídos: 51 a 57 e 59 a 70.', 'Item 58 excluído por anulação oficial no gabarito definitivo.', 'Gabarito definitivo oficial Cebraspe conferido item a item.'] }],
     blocos: [{ id: 'bloco-real-pcse2021-agente-q51-q70', nome: 'Itens 51–70 — Persecução penal e legislação especial', descricao: 'Audiência de custódia, prisões, inquérito, lei penal, drogas, lavagem de dinheiro e abuso de autoridade.', notaMinimaBloco: 10, questoesIds: QUESTOES_REAIS_PCSE_2021_AGENTE_Q51_Q70_VALIDAS.map((q) => q.id) }],
     questoes: QUESTOES_REAIS_PCSE_2021_AGENTE_Q51_Q70_VALIDAS.map((q) => ({ ...q, textoBaseId: 'txt-real-pcse2021-agente-q51-q70', blocoId: 'bloco-real-pcse2021-agente-q51-q70' })),
+  },
+  {
+    id: 'caderno-real-pcse2021-agente-q71-q78-validas', concursoId: 'pcma-investigador', titulo: 'Simulado Real PC/SE Agente 2021 — q71 a q78',
+    subtitulo: 'Recorte oficial verificado Cebraspe de probabilidade e teste de hipóteses, com notação matemática restaurada a partir do caderno oficial.',
+    banca: 'CEBRASPE / CESPE', anoReferencia: 2021, formato: 'CERTO_ERRADO', duracaoMinutos: 16, fatorPenalidade: 1, notaCortePercentual: 50,
+    textosBase: [{ id: 'txt-real-pcse2021-agente-q71-q78', titulo: 'Itens 71 a 78', referencia: 'Caderno oficial Cebraspe PC/SE 2021 — Agente, Conhecimentos Específicos', categoria: 'LEGISLACAO_ESPECIAL', paragrafos: ['Itens incluídos: 71 a 78, sem anulações oficiais nesse intervalo.', 'A notação matemática foi restaurada em Unicode a partir do caderno oficial porque a extração textual do PDF apresentava caracteres de controle.', 'Gabarito definitivo oficial conferido visualmente no PDF da banca.'] }],
+    blocos: [{ id: 'bloco-real-pcse2021-agente-q71-q78', nome: 'Itens 71–78 — Probabilidade e inferência', descricao: 'Covariância, independência, variáveis contínuas, teste de hipóteses, P-valor e erro-padrão.', notaMinimaBloco: 4, questoesIds: QUESTOES_REAIS_PCSE_2021_AGENTE_Q71_Q78_VALIDAS.map((q) => q.id) }],
+    questoes: QUESTOES_REAIS_PCSE_2021_AGENTE_Q71_Q78_VALIDAS.map((q) => ({ ...q, textoBaseId: 'txt-real-pcse2021-agente-q71-q78', blocoId: 'bloco-real-pcse2021-agente-q71-q78' })),
   },
   {
     id: 'caderno-real-pcse2021-agente-q79-q90-validas', concursoId: 'pcma-investigador', titulo: 'Simulado Real PC/SE Agente 2021 — q79 a q90',

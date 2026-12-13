@@ -46482,6 +46482,74 @@ export const QUESTOES_REAIS_PCSE_2021_AGENTE_Q51_Q70_VALIDAS: Questao[] = [
     estrategia: 'Identifique primeiro o instituto e depois confronte competência, requisitos, prazo e consequência com a norma específica.',
   }),
 ];
+
+export const QUESTOES_REAIS_PCSE_2021_AGENTE_Q71_Q78_VALIDAS: Questao[] = [
+  itemPcse2021AgenteEspTexto({
+    numero: 71, disciplinaId: 'raciocinio-logico', disciplinaNome: 'Raciocínio Lógico Matemático', topicoId: 'pcse2021agente-i71', topicoNome: "Independência entre variáveis aleatórias", enunciado: "X e Y são independentes.",
+    textoBase: "Considere duas variáveis aleatórias contínuas, X e Y, tais que P(X > 0) = 1, P(X ≤ 1) = 1/10, P(X ≤ 1 | Y > 1) = 3/10, Var(X) = Var(Y) = 1 e Cov(X, Y) = 0.",
+    gabarito: 'E', explicacao: "O item está ERRADO porque covariância nula não implica independência; ela apenas indica ausência de dependência linear, salvo hipóteses adicionais não apresentadas.",
+    erroComum: 'Confundir covariância com independência, ignorar continuidade da distribuição ou usar distribuição t quando a variância populacional é conhecida.',
+    conceito: "Independência entre variáveis aleatórias cobrado em item Certo/Errado oficial.", armadilha: 'A banca explora confusões clássicas entre independência, covariância, P-valor, potência e erro-padrão.',
+    estrategia: 'Escreva as hipóteses e fórmulas antes de julgar o item; confira se a variância é conhecida e se a variável é contínua.',
+  }),
+  itemPcse2021AgenteEspTexto({
+    numero: 72, disciplinaId: 'raciocinio-logico', disciplinaNome: 'Raciocínio Lógico Matemático', topicoId: 'pcse2021agente-i72', topicoNome: "Variância da diferença de variáveis", enunciado: "A afirmativa a ser julgada é: Var(X − Y) = 2.",
+    textoBase: "Considere duas variáveis aleatórias contínuas, X e Y, tais que P(X > 0) = 1, P(X ≤ 1) = 1/10, P(X ≤ 1 | Y > 1) = 3/10, Var(X) = Var(Y) = 1 e Cov(X, Y) = 0.",
+    gabarito: 'C', explicacao: "O item está CERTO porque como Var(X) = Var(Y) = 1 e Cov(X, Y) = 0, segue que Var(X − Y) = Var(X) + Var(Y) − 2Cov(X, Y) = 2.",
+    erroComum: 'Confundir covariância com independência, ignorar continuidade da distribuição ou usar distribuição t quando a variância populacional é conhecida.',
+    conceito: "Variância da diferença de variáveis cobrado em item Certo/Errado oficial.", armadilha: 'A banca explora confusões clássicas entre independência, covariância, P-valor, potência e erro-padrão.',
+    estrategia: 'Escreva as hipóteses e fórmulas antes de julgar o item; confira se a variância é conhecida e se a variável é contínua.',
+  }),
+  itemPcse2021AgenteEspTexto({
+    numero: 73, disciplinaId: 'raciocinio-logico', disciplinaNome: 'Raciocínio Lógico Matemático', topicoId: 'pcse2021agente-i73', topicoNome: "Probabilidade em variáveis contínuas", enunciado: "P(X ≥ 1) = P(X > 1) = 0,9.",
+    textoBase: "Considere duas variáveis aleatórias contínuas, X e Y, tais que P(X > 0) = 1, P(X ≤ 1) = 1/10, P(X ≤ 1 | Y > 1) = 3/10, Var(X) = Var(Y) = 1 e Cov(X, Y) = 0.",
+    gabarito: 'C', explicacao: "O item está CERTO porque em variável contínua, P(X = 1) = 0; como P(X ≤ 1) = 0,1, tem-se P(X > 1) = 0,9 e, portanto, também P(X ≥ 1) = 0,9.",
+    erroComum: 'Confundir covariância com independência, ignorar continuidade da distribuição ou usar distribuição t quando a variância populacional é conhecida.',
+    conceito: "Probabilidade em variáveis contínuas cobrado em item Certo/Errado oficial.", armadilha: 'A banca explora confusões clássicas entre independência, covariância, P-valor, potência e erro-padrão.',
+    estrategia: 'Escreva as hipóteses e fórmulas antes de julgar o item; confira se a variância é conhecida e se a variável é contínua.',
+  }),
+  itemPcse2021AgenteEspTexto({
+    numero: 74, disciplinaId: 'raciocinio-logico', disciplinaNome: 'Raciocínio Lógico Matemático', topicoId: 'pcse2021agente-i74', topicoNome: "Valor esperado de variável positiva", enunciado: "O valor esperado da variável aleatória X é igual a zero.",
+    textoBase: "Considere duas variáveis aleatórias contínuas, X e Y, tais que P(X > 0) = 1, P(X ≤ 1) = 1/10, P(X ≤ 1 | Y > 1) = 3/10, Var(X) = Var(Y) = 1 e Cov(X, Y) = 0.",
+    gabarito: 'E', explicacao: "O item está ERRADO porque como P(X > 0) = 1, a variável é positiva com probabilidade um e não pode ter valor esperado igual a zero nas condições apresentadas.",
+    erroComum: 'Confundir covariância com independência, ignorar continuidade da distribuição ou usar distribuição t quando a variância populacional é conhecida.',
+    conceito: "Valor esperado de variável positiva cobrado em item Certo/Errado oficial.", armadilha: 'A banca explora confusões clássicas entre independência, covariância, P-valor, potência e erro-padrão.',
+    estrategia: 'Escreva as hipóteses e fórmulas antes de julgar o item; confira se a variância é conhecida e se a variável é contínua.',
+  }),
+  itemPcse2021AgenteEspTexto({
+    numero: 75, disciplinaId: 'raciocinio-logico', disciplinaNome: 'Raciocínio Lógico Matemático', topicoId: 'pcse2021agente-i75', topicoNome: "Distribuição da estatística com variância conhecida", enunciado: "Sob a hipótese nula, a estatística √n X̄/σ segue uma distribuição t de Student com 15 graus de liberdade.",
+    textoBase: "Com base em uma amostra aleatória simples de tamanho n = 16 retirada de uma população normal com média desconhecida μ e variância σ² = 9, deseja-se testar a hipótese nula H0: μ = 0 contra a hipótese alternativa H1: μ ≠ 0 por meio da estatística √n X̄/σ, na qual X̄ denota a média amostral. O valor da média amostral observado na amostra foi igual a 1 e o P-valor do teste foi igual a 0,18.",
+    gabarito: 'E', explicacao: "O item está ERRADO porque como a variância populacional σ² é conhecida e a população é normal, a estatística segue distribuição normal-padrão sob H0, não t de Student.",
+    erroComum: 'Confundir covariância com independência, ignorar continuidade da distribuição ou usar distribuição t quando a variância populacional é conhecida.',
+    conceito: "Distribuição da estatística com variância conhecida cobrado em item Certo/Errado oficial.", armadilha: 'A banca explora confusões clássicas entre independência, covariância, P-valor, potência e erro-padrão.',
+    estrategia: 'Escreva as hipóteses e fórmulas antes de julgar o item; confira se a variância é conhecida e se a variável é contínua.',
+  }),
+  itemPcse2021AgenteEspTexto({
+    numero: 76, disciplinaId: 'raciocinio-logico', disciplinaNome: 'Raciocínio Lógico Matemático', topicoId: 'pcse2021agente-i76', topicoNome: "Rejeição pelo P-valor", enunciado: "Se o nível de significância escolhido para o teste foi igual a 10%, então, nesse caso, a hipótese nula H0: μ = 0 não seria rejeitada, embora a média amostral tenha sido diferente de zero.",
+    textoBase: "Com base em uma amostra aleatória simples de tamanho n = 16 retirada de uma população normal com média desconhecida μ e variância σ² = 9, deseja-se testar a hipótese nula H0: μ = 0 contra a hipótese alternativa H1: μ ≠ 0 por meio da estatística √n X̄/σ, na qual X̄ denota a média amostral. O valor da média amostral observado na amostra foi igual a 1 e o P-valor do teste foi igual a 0,18.",
+    gabarito: 'C', explicacao: "O item está CERTO porque o P-valor 0,18 é maior que 0,10; portanto, não há evidência suficiente para rejeitar H0, ainda que a média observada tenha sido 1.",
+    erroComum: 'Confundir covariância com independência, ignorar continuidade da distribuição ou usar distribuição t quando a variância populacional é conhecida.',
+    conceito: "Rejeição pelo P-valor cobrado em item Certo/Errado oficial.", armadilha: 'A banca explora confusões clássicas entre independência, covariância, P-valor, potência e erro-padrão.',
+    estrategia: 'Escreva as hipóteses e fórmulas antes de julgar o item; confira se a variância é conhecida e se a variável é contínua.',
+  }),
+  itemPcse2021AgenteEspTexto({
+    numero: 77, disciplinaId: 'raciocinio-logico', disciplinaNome: 'Raciocínio Lógico Matemático', topicoId: 'pcse2021agente-i77', topicoNome: "Interpretação do P-valor", enunciado: "O P-valor é uma medida que representa a potência do teste em tela.",
+    textoBase: "Com base em uma amostra aleatória simples de tamanho n = 16 retirada de uma população normal com média desconhecida μ e variância σ² = 9, deseja-se testar a hipótese nula H0: μ = 0 contra a hipótese alternativa H1: μ ≠ 0 por meio da estatística √n X̄/σ, na qual X̄ denota a média amostral. O valor da média amostral observado na amostra foi igual a 1 e o P-valor do teste foi igual a 0,18.",
+    gabarito: 'E', explicacao: "O item está ERRADO porque o P-valor mede a probabilidade, sob H0, de resultado tão ou mais extremo que o observado; potência é a probabilidade de rejeitar H0 quando ela é falsa.",
+    erroComum: 'Confundir covariância com independência, ignorar continuidade da distribuição ou usar distribuição t quando a variância populacional é conhecida.',
+    conceito: "Interpretação do P-valor cobrado em item Certo/Errado oficial.", armadilha: 'A banca explora confusões clássicas entre independência, covariância, P-valor, potência e erro-padrão.',
+    estrategia: 'Escreva as hipóteses e fórmulas antes de julgar o item; confira se a variância é conhecida e se a variável é contínua.',
+  }),
+  itemPcse2021AgenteEspTexto({
+    numero: 78, disciplinaId: 'raciocinio-logico', disciplinaNome: 'Raciocínio Lógico Matemático', topicoId: 'pcse2021agente-i78', topicoNome: "Desvio-padrão da média amostral", enunciado: "O desvio padrão da média amostral X̄ é igual a 0,75.",
+    textoBase: "Com base em uma amostra aleatória simples de tamanho n = 16 retirada de uma população normal com média desconhecida μ e variância σ² = 9, deseja-se testar a hipótese nula H0: μ = 0 contra a hipótese alternativa H1: μ ≠ 0 por meio da estatística √n X̄/σ, na qual X̄ denota a média amostral. O valor da média amostral observado na amostra foi igual a 1 e o P-valor do teste foi igual a 0,18.",
+    gabarito: 'C', explicacao: "O item está CERTO porque o desvio-padrão da média amostral é σ/√n = 3/√16 = 3/4 = 0,75.",
+    erroComum: 'Confundir covariância com independência, ignorar continuidade da distribuição ou usar distribuição t quando a variância populacional é conhecida.',
+    conceito: "Desvio-padrão da média amostral cobrado em item Certo/Errado oficial.", armadilha: 'A banca explora confusões clássicas entre independência, covariância, P-valor, potência e erro-padrão.',
+    estrategia: 'Escreva as hipóteses e fórmulas antes de julgar o item; confira se a variância é conhecida e se a variável é contínua.',
+  }),
+];
+
 export const QUESTOES_REAIS_PCSE_2021_AGENTE_Q79_Q90_VALIDAS: Questao[] = [
   itemPcse2021AgenteEspTexto({
     numero: 79, disciplinaId: 'contabilidade-pf', disciplinaNome: 'Contabilidade Geral e Pública', topicoId: 'pcse2021agente-i79', topicoNome: "Partidas dobradas em aquisição mista", enunciado: "A aquisição de um bem mediante uma parte a vista e outra a prazo exige, no mínimo, uma partida de terceira fórmula para ser registrada contabilmente.",
@@ -50148,6 +50216,7 @@ export const QUESTOES_REAIS_OFICIAIS: Questao[] = [
   ...QUESTOES_REAIS_PCSE_2021_CG_Q1_Q30_VALIDAS,
   ...QUESTOES_REAIS_PCSE_2021_AGENTE_Q31_Q50_VALIDAS,
   ...QUESTOES_REAIS_PCSE_2021_AGENTE_Q51_Q70_VALIDAS,
+  ...QUESTOES_REAIS_PCSE_2021_AGENTE_Q71_Q78_VALIDAS,
   ...QUESTOES_REAIS_PCSE_2021_AGENTE_Q79_Q90_VALIDAS,
   ...QUESTOES_REAIS_PCSE_2021_AGENTE_Q91_Q100_VALIDAS,
   ...QUESTOES_REAIS_SDSPE_2016_DELEGADO_Q61_Q80,
