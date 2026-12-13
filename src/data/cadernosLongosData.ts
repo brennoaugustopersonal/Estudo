@@ -154,6 +154,7 @@ import {
   QUESTOES_REAIS_PCSE_2021_ESCRIVAO_Q51_Q70_VALIDAS,
   QUESTOES_REAIS_PCSE_2021_ESCRIVAO_Q71_Q90_VALIDAS,
   QUESTOES_REAIS_PCSE_2021_ESCRIVAO_Q91_Q100_VALIDAS,
+  QUESTOES_REAIS_PCPB_2021_AGENTE_CG_Q1_Q18_VALIDAS,
   QUESTOES_REAIS_PMRO_2022_OFICIAL_Q11_Q20,
   QUESTOES_REAIS_SDSPE_2016_DELEGADO_Q61_Q80,
   QUESTOES_REAIS_SDSPE_2016_DELEGADO_Q41_Q60,
@@ -7756,6 +7757,14 @@ const CADERNOS_COMPLETOS_RAW: CadernoCompletoRaw[] = [
     textosBase: [{ id: 'txt-real-pcse2021-escrivao-q91-q100', titulo: 'Itens 91 a 100', referencia: 'Caderno oficial Cebraspe PC/SE 2021 — Escrivão, Conhecimentos Específicos', categoria: 'LEGISLACAO_ESPECIAL', paragrafos: ['Todos os itens 91–100 são válidos no gabarito definitivo.', 'Comandos oficiais de princípios, gestão documental e aspectos diversos foram vinculados aos itens.', 'Gabarito definitivo oficial conferido visualmente no PDF da banca.'] }],
     blocos: [{ id: 'bloco-real-pcse2021-escrivao-q91-q100', nome: 'Itens 91–100 — Arquivologia', descricao: 'Valores documentais, NOBRADE, classificação, protocolo, aquisição, tipologia e SIGAD.', notaMinimaBloco: 5, questoesIds: QUESTOES_REAIS_PCSE_2021_ESCRIVAO_Q91_Q100_VALIDAS.map((q) => q.id) }],
     questoes: QUESTOES_REAIS_PCSE_2021_ESCRIVAO_Q91_Q100_VALIDAS.map((q) => ({ ...q, textoBaseId: 'txt-real-pcse2021-escrivao-q91-q100', blocoId: 'bloco-real-pcse2021-escrivao-q91-q100' })),
+  },
+  {
+    id: 'caderno-real-pcpb2021-agente-cg-q1-q18-validas', concursoId: 'pcma-investigador', titulo: 'Simulado Real PC/PB Agente 2021 — CG q1 a q18 válidas',
+    subtitulo: 'Recorte oficial verificado Cebraspe de Conhecimentos Gerais para Agente de Investigação.',
+    banca: 'CEBRASPE / CESPE', anoReferencia: 2021, formato: 'MULTIPLA_ESCOLHA', duracaoMinutos: 36, fatorPenalidade: 0, notaCortePercentual: 50,
+    textosBase: [{ id: 'txt-real-pcpb2021-agente-cg', titulo: 'Texto CG1A1-I — Polícia comunitária', referencia: 'Caderno oficial Cebraspe PC/PB 2021 — Agente de Investigação, Conhecimentos Gerais', categoria: 'PORTUGUES', paragrafos: ['Questões válidas incluídas: 1 a 18.', 'Questões 19 e 20 excluídas por anulação oficial no gabarito definitivo.', 'Gabarito definitivo oficial conferido no PDF da banca.'] }],
+    blocos: [{ id: 'bloco-real-pcpb2021-agente-cg', nome: 'Questões 1–18 — Conhecimentos Gerais', descricao: 'Português, redação oficial, raciocínio lógico, estatística, Constituição, direitos humanos e legislação estadual.', notaMinimaBloco: 9, questoesIds: QUESTOES_REAIS_PCPB_2021_AGENTE_CG_Q1_Q18_VALIDAS.map((q) => q.id) }],
+    questoes: QUESTOES_REAIS_PCPB_2021_AGENTE_CG_Q1_Q18_VALIDAS.map((q) => ({ ...q, textoBaseId: 'txt-real-pcpb2021-agente-cg', blocoId: 'bloco-real-pcpb2021-agente-cg' })),
   },
   {
     id: 'caderno-real-pcal2021-agente-q101-q110', concursoId: 'pcma-investigador', titulo: 'Simulado Real PC/AL Agente 2021 — q101 a q110',
