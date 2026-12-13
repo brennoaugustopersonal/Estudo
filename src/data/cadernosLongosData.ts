@@ -67,6 +67,7 @@ import {
   QUESTOES_REAIS_FGV_PCRN_2020_AGENTE_ESCRIVAO_Q61_Q70,
   QUESTOES_REAIS_FGV_PCRN_2020_AGENTE_ESCRIVAO_Q71_Q80,
   QUESTOES_REAIS_FGV_PCRN_2020_AGENTE_ESCRIVAO_Q81_Q90,
+  QUESTOES_REAIS_FGV_PCRN_2020_AGENTE_ESCRIVAO_Q91_Q100,
   QUESTOES_REAIS_FGV_PCRN_2020_DELEGADO_Q1_Q10,
   QUESTOES_REAIS_FGV_PCRN_2020_DELEGADO_Q11_Q20,
   QUESTOES_REAIS_FGV_PCRN_2020_DELEGADO_Q21_Q30,
@@ -6831,6 +6832,16 @@ const CADERNOS_COMPLETOS_RAW: CadernoCompletoRaw[] = [
     textosBase: [{ id: 'txt-real-pcrn2021-ageesc-q81-q90', titulo: 'Processual Penal e Administrativo — questões 81 a 90', referencia: 'Caderno oficial FGV PCRN Agente/Escrivão 2021 — questões 81 a 90', categoria: 'LEGISLACAO_ESPECIAL', paragrafos: ['Questões incluídas: 81 a 90, completas.', 'Não há itens anulados neste intervalo.', 'Gabarito definitivo oficial FGV verificado: C,B,A,E,C,C,C,B,E,B.'] }],
     blocos: [{ id: 'bloco-real-pcrn2021-ageesc-q81-q90', nome: 'Questões 81–90 — Processual Penal e Direito Administrativo', descricao: 'Exame de corpo de delito, flagrante, fiança, interceptação, trânsito, mandato eletivo, convalidação, poderes, controle externo e improbidade.', notaMinimaBloco: 5, questoesIds: QUESTOES_REAIS_FGV_PCRN_2020_AGENTE_ESCRIVAO_Q81_Q90.map((q) => q.id) }],
     questoes: QUESTOES_REAIS_FGV_PCRN_2020_AGENTE_ESCRIVAO_Q81_Q90.map((q) => ({ ...q, textoBaseId: 'txt-real-pcrn2021-ageesc-q81-q90', blocoId: 'bloco-real-pcrn2021-ageesc-q81-q90' })),
+  },
+
+  {
+    id: 'caderno-real-pcrn2021-agente-escrivao-q91-q100', concursoId: 'pcma-investigador',
+    titulo: 'Simulado Real PCRN Agente/Escrivão 2021 — Administrativo e Medicina Legal q91 a q100',
+    subtitulo: 'Recorte oficial verificado FGV que fecha a prova PCRN Agente e Escrivão 2021: responsabilidade civil, Estatuto PCRN e medicina legal.',
+    banca: 'FGV', anoReferencia: 2021, formato: 'MULTIPLA_ESCOLHA', duracaoMinutos: 30, fatorPenalidade: 0, notaCortePercentual: 50,
+    textosBase: [{ id: 'txt-real-pcrn2021-ageesc-q91-q100', titulo: 'Administrativo e Medicina Legal — questões 91 a 100', referencia: 'Caderno oficial FGV PCRN Agente/Escrivão 2021 — questões 91 a 100', categoria: 'LEGISLACAO_ESPECIAL', paragrafos: ['Questões incluídas: 91 a 100, completas.', 'Este recorte fecha a prova objetiva válida, com q43 excluída em bloco anterior por anulação oficial.', 'Gabarito definitivo oficial FGV verificado: A,D,B,C,A,C,E,A,E,C.'] }],
+    blocos: [{ id: 'bloco-real-pcrn2021-ageesc-q91-q100', nome: 'Questões 91–100 — Direito Administrativo e Medicina Legal', descricao: 'Responsabilidade civil, pessoa com deficiência, Lei Orgânica e Estatuto PCRN, traumatologia e tanatologia.', notaMinimaBloco: 5, questoesIds: QUESTOES_REAIS_FGV_PCRN_2020_AGENTE_ESCRIVAO_Q91_Q100.map((q) => q.id) }],
+    questoes: QUESTOES_REAIS_FGV_PCRN_2020_AGENTE_ESCRIVAO_Q91_Q100.map((q) => ({ ...q, textoBaseId: 'txt-real-pcrn2021-ageesc-q91-q100', blocoId: 'bloco-real-pcrn2021-ageesc-q91-q100' })),
   },
 
 ];
