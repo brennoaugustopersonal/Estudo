@@ -176,6 +176,7 @@ import {
   QUESTOES_REAIS_PCRJ_2021_DELEGADO_Q51_Q60_VALIDAS,
   QUESTOES_REAIS_PCRJ_2021_DELEGADO_Q61_Q70_VALIDAS,
   QUESTOES_REAIS_PCRJ_2021_DELEGADO_Q71_Q80_VALIDAS,
+  QUESTOES_REAIS_PCRJ_2021_DELEGADO_Q81_Q90_VALIDAS,
   QUESTOES_REAIS_PMRO_2022_OFICIAL_Q11_Q20,
   QUESTOES_REAIS_SDSPE_2016_DELEGADO_Q61_Q80,
   QUESTOES_REAIS_SDSPE_2016_DELEGADO_Q41_Q60,
@@ -7958,6 +7959,14 @@ const CADERNOS_COMPLETOS_RAW: CadernoCompletoRaw[] = [
     textosBase: [{ id: 'txt-real-pcrj2021-delegado-q71-q80', titulo: 'Questões 71–80 — Constitucional e Processual Penal', referencia: 'Caderno oficial Cebraspe PC/RJ 2021 — Delegado de Polícia', categoria: 'LEGISLACAO_ESPECIAL', paragrafos: ['Recorte com dez questões válidas.', 'A questão 72 teve gabarito alterado oficialmente de C para E e essa alteração está documentada no comentário.', 'Inclui direitos fundamentais, investigação criminal, prova digital e mandato parlamentar.'] }],
     blocos: [{ id: 'bloco-real-pcrj2021-delegado-q71-q80', nome: 'Questões 71–80 — Constitucional e Processual Penal', descricao: 'Direito ao esquecimento, organização constitucional, prova digital, crime militar e defesa.', notaMinimaBloco: 5, questoesIds: QUESTOES_REAIS_PCRJ_2021_DELEGADO_Q71_Q80_VALIDAS.map((q) => q.id) }],
     questoes: QUESTOES_REAIS_PCRJ_2021_DELEGADO_Q71_Q80_VALIDAS.map((q) => ({ ...q, textoBaseId: 'txt-real-pcrj2021-delegado-q71-q80', blocoId: 'bloco-real-pcrj2021-delegado-q71-q80' })),
+  },
+  {
+    id: 'caderno-real-pcrj2021-delegado-q81-q90', concursoId: 'pcma-investigador', titulo: 'Simulado Real PC/RJ Delegado 2021 — questões 81 a 90',
+    subtitulo: 'Recorte oficial verificado Cebraspe de Direito Civil.',
+    banca: 'CEBRASPE / CESPE', anoReferencia: 2021, formato: 'MULTIPLA_ESCOLHA', duracaoMinutos: 20, fatorPenalidade: 0, notaCortePercentual: 50,
+    textosBase: [{ id: 'txt-real-pcrj2021-delegado-q81-q90', titulo: 'Questões 81–90 — Direito Civil', referencia: 'Caderno oficial Cebraspe PC/RJ 2021 — Delegado de Polícia', categoria: 'LEGISLACAO_ESPECIAL', paragrafos: ['Recorte com dez questões válidas.', 'Inclui LGPD, direitos da personalidade, família, obrigações e defesa do consumidor.', 'Os gabaritos foram conferidos contra o gabarito definitivo oficial.'] }],
+    blocos: [{ id: 'bloco-real-pcrj2021-delegado-q81-q90', nome: 'Questões 81–90 — Civil', descricao: 'Direitos da personalidade, família, obrigações, consumidor e prescrição.', notaMinimaBloco: 5, questoesIds: QUESTOES_REAIS_PCRJ_2021_DELEGADO_Q81_Q90_VALIDAS.map((q) => q.id) }],
+    questoes: QUESTOES_REAIS_PCRJ_2021_DELEGADO_Q81_Q90_VALIDAS.map((q) => ({ ...q, textoBaseId: 'txt-real-pcrj2021-delegado-q81-q90', blocoId: 'bloco-real-pcrj2021-delegado-q81-q90' })),
   },
   {
     id: 'caderno-real-pcal2021-agente-q101-q110', concursoId: 'pcma-investigador', titulo: 'Simulado Real PC/AL Agente 2021 — q101 a q110',
