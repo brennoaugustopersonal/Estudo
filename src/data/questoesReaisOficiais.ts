@@ -57,6 +57,10 @@ const FONTES = {
     url: 'https://conhecimento.fgv.br/sites/default/files/concursos/pcrn-delegado-de-policia-civil-substituto-deleg-01-tipo-1.pdf',
     nome: 'Caderno oficial FGV — PCRN 2021, Delegado de Polícia Civil Substituto, prova Tipo 1 Branca; gabarito definitivo oficial publicado pela banca',
   },
+  pcpe2023DelegadoEsp: {
+    url: 'https://cdn.cebraspe.org.br/concursos/PC_PE_23/arquivos/MATRIZ_954PC_PE002_00_COM_JUSTIFICATIVA.PDF',
+    nome: 'Matriz de avaliação oficial Cebraspe — PCPE 2023, Delegado de Polícia, Conhecimentos Específicos; gabarito definitivo oficial publicado pela banca',
+  },
   pcpe2023DelegadoCb: {
     url: 'https://cdn.cebraspe.org.br/concursos/PC_PE_23/arquivos/MATRIZ_954PC_PECB2_00_COM_JUSTIFICATIVA.PDF',
     nome: 'Matriz de avaliação oficial Cebraspe — PCPE 2023, Delegado de Polícia, Conhecimentos Básicos; gabarito definitivo oficial publicado pela banca',
@@ -42741,6 +42745,20 @@ export const QUESTOES_REAIS_FGV_PCRN_2020_AGENTE_ESCRIVAO_Q91_Q100: Questao[] = 
 
 
 
+
+function itemPcpe2023DelegadoEsp(args: Omit<ItemMcOficialInput, 'id' | 'concursoAlvo' | 'banca' | 'concursoOrigem' | 'cargoOrigem' | 'ano' | 'fonte'>): Questao {
+  return itemMcOficial({
+    ...args,
+    id: `real-pcpe2023delegado-q${args.numero}`,
+    concursoAlvo: ['pmma-soldado'],
+    banca: 'CEBRASPE / CESPE',
+    concursoOrigem: 'Polícia Civil do Estado de Pernambuco (PCPE)',
+    cargoOrigem: 'Delegado de Polícia — Prova Objetiva',
+    ano: 2023,
+    fonte: 'pcpe2023DelegadoEsp',
+  });
+}
+
 function itemPcpe2023Delegado(args: Omit<ItemMcOficialInput, 'id' | 'concursoAlvo' | 'banca' | 'concursoOrigem' | 'cargoOrigem' | 'ano' | 'fonte'>): Questao {
   return itemMcOficial({
     ...args,
@@ -44071,6 +44089,135 @@ export const QUESTOES_REAIS_PCPE_2023_DELEGADO_Q1_Q20: Questao[] = [
   }),
 ];
 
+export const QUESTOES_REAIS_PCPE_2023_DELEGADO_Q21_Q40: Questao[] = [
+  itemPcpe2023DelegadoEsp({
+    numero: 21, disciplinaId: 'portugues', disciplinaNome: 'Língua Portuguesa', topicoId: 'pcpe2023delegado-q21', topicoNome: "Interpretação de texto — obesidade", enunciado: "De acordo com as ideias do texto 2A1-I, é correto afirmar que I obesidade é uma condição fisiológica que exige da pessoa obesa empenho em perder peso a fim de garantir que não desenvolva doenças cardíacas. II pessoas obesas desenvolvem transtornos alimentares porque são orientadas por pessoas magras a adotar medidas extremas para reduzir a massa corporal. III a obesidade é causada por fatores distintos, o que torna o emagrecimento um processo complexo, em que se faz necessária a atuação embasada de profissionais da saúde. Assinale a opção correta.",
+    alternativas: ["Apenas o item I está certo.", "Apenas o item III está certo.", "Apenas os itens I e II estão certos.", "Apenas os itens II e III estão certos.", "Todos os itens estão certos."], gabarito: 'B', explicacao: "O item III está certo, pois o texto argumenta que as causas da obesidade são múltiplas, o que torna as condições clínicas das pessoas obesas diferenciadas, assim como o processo de emagrecimento dependente de fatores diversos. Dessa forma, está correta a afirmação segundo a qual a obesidade requer a atuação de profissionais da saúde, amparados por exames que demonstrem as condições clínicas da pessoa obesa em cada caso.",
+    erroComum: 'Confundir a regra gramatical, comando técnico ou operação matemática exigida.',
+    conceito: "Interpretação de texto — obesidade conforme a matriz oficial da disciplina.", armadilha: 'Distratores aproximam conceitos ou apresentam comandos e interpretações parcialmente corretos.',
+    estrategia: 'Volte ao texto-base ou ao comando cobrado e compare literalmente o procedimento, regra ou cálculo exigido.',
+  }),
+  itemPcpe2023DelegadoEsp({
+    numero: 22, disciplinaId: 'portugues', disciplinaNome: 'Língua Portuguesa', topicoId: 'pcpe2023delegado-q22', topicoNome: "Reescrita e relações sintáticas", enunciado: "Em relação ao período “Disso decorrem diversos transtornos alimentares e até o próprio agravamento da obesidade.”, no final do penúltimo parágrafo do texto 2A1-I, assinale a opção correta.",
+    alternativas: ["O termo “Disso” retoma “a magreza”, presente no período imediatamente anterior.", "O termo “Disso” funciona como sujeito da oração que forma o período em questão.", "O sujeito da oração que forma o período em questão classifica-se como simples.", "O verbo decorrer exige complemento introduzido por preposição.", "A substituição do termo “Disso” por Nisso seria gramaticalmente correta."], gabarito: 'D', explicacao: "O verbo decorrer rege complemento introduzido pela preposição de (no caso, o termo “Disso”).",
+    erroComum: 'Confundir a regra gramatical, comando técnico ou operação matemática exigida.',
+    conceito: "Reescrita e relações sintáticas conforme a matriz oficial da disciplina.", armadilha: 'Distratores aproximam conceitos ou apresentam comandos e interpretações parcialmente corretos.',
+    estrategia: 'Volte ao texto-base ou ao comando cobrado e compare literalmente o procedimento, regra ou cálculo exigido.',
+  }),
+  itemPcpe2023DelegadoEsp({
+    numero: 23, disciplinaId: 'portugues', disciplinaNome: 'Língua Portuguesa', topicoId: 'pcpe2023delegado-q23', topicoNome: "Reorganização de período", enunciado: "Cada uma das opções a seguir apresenta uma proposta de reorganização da estrutura do seguinte período do quarto parágrafo do texto 2A1-I: “Portanto, quando alguém diz a uma pessoa gorda que ela é assim porque quer ou porque não se esforça para emagrecer, está ignorando uma série de fatores que podem dificultar muito esse processo.”. Assinale a opção em que a proposta apresentada mantém a correção gramatical e o sentido do texto.",
+    alternativas: ["Quando alguém diz a uma pessoa gorda que ela é assim porque quer ou porque não se esforça para emagrecer, está, portanto, ignorando uma série de fatores que podem dificultar muito esse processo.", "Portanto, alguém quando diz a uma pessoa gorda que ela é assim, porque quer ou porque não se esforça para emagrecer, está ignorando uma série de fatores que podem dificultar muito esse processo.", "Portanto quando alguém diz a uma pessoa gorda que ela é assim, porque quer ou porque não se esforça para emagrecer, está ignorando uma série de fatores, que podem dificultar muito esse processo.", "Quando alguém diz a uma pessoa gorda que ela é assim porque quer, ou porque não se esforça para emagrecer, está ignorando uma série de fatores, que podem, portanto, dificultar muito esse processo.", "Quando alguém diz a uma pessoa gorda que ela é assim porque quer ou porque não se esforça para emagrecer, está ignorando portanto uma série de fatores que podem dificultar muito esse processo."], gabarito: 'A', explicacao: "A intercalação do conectivo “portanto” na estrutura da oração principal do período é marcada obrigatoriamente por vírgulas, antes e depois do termo intercalado.",
+    erroComum: 'Confundir a regra gramatical, comando técnico ou operação matemática exigida.',
+    conceito: "Reorganização de período conforme a matriz oficial da disciplina.", armadilha: 'Distratores aproximam conceitos ou apresentam comandos e interpretações parcialmente corretos.',
+    estrategia: 'Volte ao texto-base ou ao comando cobrado e compare literalmente o procedimento, regra ou cálculo exigido.',
+  }),
+  itemPcpe2023DelegadoEsp({
+    numero: 25, disciplinaId: 'portugues', disciplinaNome: 'Língua Portuguesa', topicoId: 'pcpe2023delegado-q25', topicoNome: "Coesão e elementos linguísticos", enunciado: "Em relação a aspectos linguísticos do terceiro período do último parágrafo do texto 2A1-I, julgue os itens a seguir. I Os termos “de dignidade”, “de acesso pleno aos sistemas de saúde” e “de concorrência justa aos postos de trabalho” são regidos sintaticamente pelo termo “privadas”. II A inclusão da forma pronominal sua imediatamente antes de “saúde mental” preservaria a correção gramatical do texto. III A correção gramatical do período seria mantida se fosse eliminada a forma pronominal “elas”. Assinale a opção correta.",
+    alternativas: ["Apenas o item II está certo.", "Apenas o item III está certo.", "Apenas os itens I e II estão certos.", "Apenas os itens I e III estão certos.", "Todos os itens estão certos."], gabarito: 'E', explicacao: "Todos os itens estão certos. O item I é certo porque os termos citados estão coordenados entre si e são vinculados sintaticamente ao termo “privadas” como complementos nominais. O item II é certo porque o pronome sua poderia ser inserido na estrutura do sintagma nominal “saúde mental”, explicitando a relação de posse genitiva e a relação referencial com o termo “as pessoas obesas”.",
+    erroComum: 'Confundir a regra gramatical, comando técnico ou operação matemática exigida.',
+    conceito: "Coesão e elementos linguísticos conforme a matriz oficial da disciplina.", armadilha: 'Distratores aproximam conceitos ou apresentam comandos e interpretações parcialmente corretos.',
+    estrategia: 'Volte ao texto-base ou ao comando cobrado e compare literalmente o procedimento, regra ou cálculo exigido.',
+  }),
+  itemPcpe2023DelegadoEsp({
+    numero: 26, disciplinaId: 'portugues', disciplinaNome: 'Língua Portuguesa', topicoId: 'pcpe2023delegado-q26', topicoNome: "Posicionamento do autor", enunciado: "No texto 2A1-I, o autor assume posicionamento contrário",
+    alternativas: ["à aceitação do aumento indiscriminado da obesidade na população.", "às pesquisas que afirmam que a obesidade é um problema de saúde.", "às orientações de profissionais da saúde, como médicos e nutricionistas.", "à contratação de pessoas obesas.", "à culpabilização dos pais por fatores de risco para o desenvolvimento da obesidade em crianças."], gabarito: 'A', explicacao: "A opção é corroborada pelo seguinte trecho do texto: “não é correto dizer que está tudo bem se a obesidade no país aumentar drasticamente” (segundo parágrafo).",
+    erroComum: 'Confundir a regra gramatical, comando técnico ou operação matemática exigida.',
+    conceito: "Posicionamento do autor conforme a matriz oficial da disciplina.", armadilha: 'Distratores aproximam conceitos ou apresentam comandos e interpretações parcialmente corretos.',
+    estrategia: 'Volte ao texto-base ou ao comando cobrado e compare literalmente o procedimento, regra ou cálculo exigido.',
+  }),
+  itemPcpe2023DelegadoEsp({
+    numero: 27, disciplinaId: 'portugues', disciplinaNome: 'Língua Portuguesa', topicoId: 'pcpe2023delegado-q27', topicoNome: "Sentido contextual de minada", enunciado: "No segundo período do último parágrafo do texto 2A1-I, a palavra “minada” corresponde a uma forma de particípio do verbo minar, que, nesse contexto, tem o mesmo significado de",
+    alternativas: ["brotar.", "prejudicar.", "fomentar.", "despontar.", "irromper."], gabarito: 'B', explicacao: "O significado do verbo minar compatível com o texto é “prejudicar ocultamente, insidiosamente; solapar”, conforme dicionários da língua portuguesa.",
+    erroComum: 'Confundir a regra gramatical, comando técnico ou operação matemática exigida.',
+    conceito: "Sentido contextual de minada conforme a matriz oficial da disciplina.", armadilha: 'Distratores aproximam conceitos ou apresentam comandos e interpretações parcialmente corretos.',
+    estrategia: 'Volte ao texto-base ou ao comando cobrado e compare literalmente o procedimento, regra ou cálculo exigido.',
+  }),
+  itemPcpe2023DelegadoEsp({
+    numero: 28, disciplinaId: 'portugues', disciplinaNome: 'Língua Portuguesa', topicoId: 'pcpe2023delegado-q28', topicoNome: "Tipologia textual e interpretação", enunciado: "Em relação à tipologia e às ideias do texto 2A1-II, assinale a opção correta.",
+    alternativas: ["O texto desenvolve-se no tipo narrativo, apresentando o relato sobre queimaduras nos lábios do personagem pelo contato com brasas.", "O texto constitui uma narrativa centrada em mudanças provocadas pela seca, segundo a perspectiva do narrador-personagem.", "O personagem descreve os movimentos erráticos das tanajuras a fim de ressaltar como esses insetos marcaram sua infância.", "O personagem descreve seu pai como um homem pobre que costumava usar um gibão roto, com diversos enfeites, e camisa curta.", "O personagem narra que guardou na memória os gritos medonhos de revolta do pai pela chegada da seca."], gabarito: 'B', explicacao: "O texto refere-se à chegada da seca na região, reportando os efeitos sobre a paisagem e sobre o comportamento das pessoas.",
+    erroComum: 'Confundir a regra gramatical, comando técnico ou operação matemática exigida.',
+    conceito: "Tipologia textual e interpretação conforme a matriz oficial da disciplina.", armadilha: 'Distratores aproximam conceitos ou apresentam comandos e interpretações parcialmente corretos.',
+    estrategia: 'Volte ao texto-base ou ao comando cobrado e compare literalmente o procedimento, regra ou cálculo exigido.',
+  }),
+  itemPcpe2023DelegadoEsp({
+    numero: 29, disciplinaId: 'portugues', disciplinaNome: 'Língua Portuguesa', topicoId: 'pcpe2023delegado-q29', topicoNome: "Funções da linguagem e pontuação", enunciado: "Em relação a aspectos linguísticos do trecho “Espanto, e enorme, senti ao enxergar meu pai abatido na sala, o gesto lento. Habituara-me a vê-lo grave, silencioso, acumulando energia para gritos medonhos”, do último parágrafo do texto 2A1-II, julgue os itens a seguir. I O adjetivo “enorme” qualifica o termo “Espanto”. II Os termos “grave” e “silencioso” funcionam como predicativos que se referem ao pai do narrador. III O tempo em que está flexionada a forma verbal “Habituara” projeta essa ação para o futuro. Assinale a opção correta.",
+    alternativas: ["Apenas o item II está certo.", "Apenas o item III está certo.", "Apenas os itens I e II estão certos.", "Apenas os itens I e III estão certos.", "Todos os itens estão certos."], gabarito: 'C', explicacao: "Os itens I e II são certos. O item I é certo porque o termo “enorme” concorda com “Espanto”, que funciona como complemento de “senti”. O item II é certo porque os termos “grave” e “silencioso” são predicativos do objeto, que é realizado pela forma pronominal “lo”, a qual se vincula referencialmente ao termo “meu pai”.",
+    erroComum: 'Confundir a regra gramatical, comando técnico ou operação matemática exigida.',
+    conceito: "Funções da linguagem e pontuação conforme a matriz oficial da disciplina.", armadilha: 'Distratores aproximam conceitos ou apresentam comandos e interpretações parcialmente corretos.',
+    estrategia: 'Volte ao texto-base ou ao comando cobrado e compare literalmente o procedimento, regra ou cálculo exigido.',
+  }),
+  itemPcpe2023DelegadoEsp({
+    numero: 30, disciplinaId: 'portugues', disciplinaNome: 'Língua Portuguesa', topicoId: 'pcpe2023delegado-q30', topicoNome: "Coesão e referenciação", enunciado: "A respeito de aspectos linguísticos do trecho “Notava diferenças entre os indivíduos que se sentavam nas redes e os que se acocoravam no alpendre. O gibão de meu pai tinha diversos enfeites; no de Amaro havia numerosos buracos e remendos. As nossas roupas grosseiras pareciam-me luxuosas comparadas à chita de sinhá Leopoldina, à camisa de José Baía, sura, de algodão cru. (...) Meu pai era terrivelmente poderoso, e essencialmente poderoso. Não me ocorria que o poder estivesse fora dele, de repente, o abandonasse, deixando-o fraco e normal, um gibão roto sobre a camisa curta”, do texto 2A1-II, assinale a opção correta.",
+    alternativas: ["O termo “os indivíduos” exerce a função de sujeito das formas verbais “sentavam” e “acocoravam”.", "O pronome “me”, em “pareciam-me”, poderia ser suprimido, junto do hífen, sem prejuízo da correção gramatical do texto.", "Em “no de Amaro”, está elíptico o vocábulo pai diante da preposição “no”.", "O emprego do sinal indicativo de crase em “comparadas à chita de sinhá Leopoldina” deve-se ao fato de os termos da expressão “sinhá Leopoldina” serem femininos.", "Em “o abandonasse”, a forma pronominal “o” retoma “o poder”."], gabarito: 'B', explicacao: "O pronome “me” pode ser retirado, pois não é termo essencial do predicado. No texto, apenas identifica a referência do argumento que detém o ponto de vista (ou a opinião) com a primeira pessoa, mas a especificação dessa referência pode ser omitida, sem que se altere a correção gramatical do texto.",
+    erroComum: 'Confundir a regra gramatical, comando técnico ou operação matemática exigida.',
+    conceito: "Coesão e referenciação conforme a matriz oficial da disciplina.", armadilha: 'Distratores aproximam conceitos ou apresentam comandos e interpretações parcialmente corretos.',
+    estrategia: 'Volte ao texto-base ou ao comando cobrado e compare literalmente o procedimento, regra ou cálculo exigido.',
+  }),
+  itemPcpe2023DelegadoEsp({
+    numero: 31, disciplinaId: 'portugues', disciplinaNome: 'Língua Portuguesa', topicoId: 'pcpe2023delegado-q31', topicoNome: "Concordância verbal", enunciado: "Acerca das relações de concordância verbal estabelecidas no texto 2A1-II, julgue os itens seguintes. I No primeiro período do texto, a forma verbal “alterou” concorda com “vida”. II No quarto período do terceiro parágrafo, a forma verbal “Findaram” concorda com os termos “conversas”, “visitas”, “risos” e “negócios”, os quais constituem núcleos do sujeito composto da oração. III No primeiro período do quarto parágrafo, a forma verbal “faltou” concorda com “água”. Assinale a opção correta.",
+    alternativas: ["Nenhum item está certo.", "Apenas o item I está certo.", "Apenas o item II está certo.", "Apenas os itens I e III estão certos.", "Apenas os itens II e III estão certos."], gabarito: 'E', explicacao: "O item II está certo, porque o sujeito da oração em questão é todo o segmento “as longas conversas no alpendre, as visitas, os risos sonoros, os negócios lentos”. Como a concordância verbal se dá entre o verbo e o(s) núcleo(s) do sujeito, no caso, o verbo “Findaram” concorda com os citados termos. O item III está certo, porque o sujeito da oração em questão é “água”; o verbo faltar é intransitivo no caso.",
+    erroComum: 'Confundir a regra gramatical, comando técnico ou operação matemática exigida.',
+    conceito: "Concordância verbal conforme a matriz oficial da disciplina.", armadilha: 'Distratores aproximam conceitos ou apresentam comandos e interpretações parcialmente corretos.',
+    estrategia: 'Volte ao texto-base ou ao comando cobrado e compare literalmente o procedimento, regra ou cálculo exigido.',
+  }),
+  itemPcpe2023DelegadoEsp({
+    numero: 32, disciplinaId: 'portugues', disciplinaNome: 'Língua Portuguesa', topicoId: 'pcpe2023delegado-q32', topicoNome: "Pronomes de tratamento em expedientes oficiais", enunciado: "A respeito do uso dos pronomes de tratamento em expedientes oficiais, assinale a opção correta de acordo com o Manual de Redação da Presidência da República.",
+    alternativas: ["Os pronomes possessivos referidos a pronomes de tratamento são sempre os da terceira pessoa — por exemplo, Vossa Senhoria designará seu substituto.", "Independentemente do sexo do interlocutor, qualquer adjetivo empregado em referência ao pronome de tratamento deve ser mantido no gênero do substantivo que compõe a locução pronominal — por exemplo, Vossa Senhoria está convidada.", "As formas Vossa Excelência e Vossa Senhoria são as indicadas para a composição do endereçamento de comunicação oficial, conforme a autoridade a que esta se dirija.", "Não se admitem abreviaturas para as formas de tratamento Vossa Excelência e Vossa Senhoria.", "Para se dirigir, no corpo do texto da comunicação oficial, diretamente ao destinatário, deve-se empregar o pronome de terceira pessoa, em vez do de segunda pessoa, na forma de tratamento — por exemplo, Sua Excelência deverá comparecer a este departamento de polícia."], gabarito: 'A', explicacao: "É o que determina o Manual de Redação da Presidência da República (p. 24). Essa conclusão decorre diretamente da justificativa oficial publicada pela banca.",
+    erroComum: 'Confundir a regra gramatical, comando técnico ou operação matemática exigida.',
+    conceito: "Pronomes de tratamento em expedientes oficiais conforme a matriz oficial da disciplina.", armadilha: 'Distratores aproximam conceitos ou apresentam comandos e interpretações parcialmente corretos.',
+    estrategia: 'Volte ao texto-base ou ao comando cobrado e compare literalmente o procedimento, regra ou cálculo exigido.',
+  }),
+  itemPcpe2023DelegadoEsp({
+    numero: 33, disciplinaId: 'informatica', disciplinaNome: 'Informática', topicoId: 'pcpe2023delegado-q33', topicoNome: "Transições e animações no PowerPoint", enunciado: "Assinale a opção que corresponde ao tipo de transição ou animação que é nativamente suportada pelo PowerPoint.",
+    alternativas: ["efeito de holograma 3D na transição de slides", "animações que respondem ao som da voz de um apresentador", "efeitos de transição sincronizados com música de fundo", "transições automáticas de slides baseadas no tempo de leitura", "animação personalizada para sequenciar a entrada de elementos"], gabarito: 'E', explicacao: "O PowerPoint suporta criar animações personalizadas capazes de permitir que os usuários definam a ordem e o momento em que cada elemento aparece em um slide.",
+    erroComum: 'Confundir a regra gramatical, comando técnico ou operação matemática exigida.',
+    conceito: "Transições e animações no PowerPoint conforme a matriz oficial da disciplina.", armadilha: 'Distratores aproximam conceitos ou apresentam comandos e interpretações parcialmente corretos.',
+    estrategia: 'Volte ao texto-base ou ao comando cobrado e compare literalmente o procedimento, regra ou cálculo exigido.',
+  }),
+  itemPcpe2023DelegadoEsp({
+    numero: 34, disciplinaId: 'informatica', disciplinaNome: 'Informática', topicoId: 'pcpe2023delegado-q34', topicoNome: "Antivírus e atualização de segurança", enunciado: "Antivírus são capazes de detectar, prevenir e até mesmo remover malwares, garantindo proteção contra códigos maliciosos. Para manter o bom funcionamento de um software de antivírus em um contexto de surgimento de novos malwares, recomenda-se",
+    alternativas: ["acompanhar o site do fabricante do software, onde serão fornecidas informações acerca de novos malwares.", "desativar a opção de busca por malwares em tempo real.", "manter atualização contínua da solução do software de antivírus.", "substituir a solução de antivírus por uma solução de firewall pessoal.", "configurar manualmente a verificação de cada novo arquivo no computador."], gabarito: 'C', explicacao: "As atualizações contínuas garantem que o antivírus possa identificar e neutralizar as ameaças mais recentes.",
+    erroComum: 'Confundir a regra gramatical, comando técnico ou operação matemática exigida.',
+    conceito: "Antivírus e atualização de segurança conforme a matriz oficial da disciplina.", armadilha: 'Distratores aproximam conceitos ou apresentam comandos e interpretações parcialmente corretos.',
+    estrategia: 'Volte ao texto-base ou ao comando cobrado e compare literalmente o procedimento, regra ou cálculo exigido.',
+  }),
+  itemPcpe2023DelegadoEsp({
+    numero: 35, disciplinaId: 'informatica', disciplinaNome: 'Informática', topicoId: 'pcpe2023delegado-q35', topicoNome: "Boas práticas de backup", enunciado: "Assinale a opção que corresponde a uma prática recomendada em relação a backups.",
+    alternativas: ["fazer backup apenas dos dados mais recentes", "usar um único método de backup", "armazenar todas as cópias de backup no mesmo local", "ter múltiplas cópias de backup em locais diferentes", "fazer backups uma vez por ano para economizar espaço"], gabarito: 'D', explicacao: "Ter múltiplas cópias em locais diferentes protege os dados contra várias formas de perda.",
+    erroComum: 'Confundir a regra gramatical, comando técnico ou operação matemática exigida.',
+    conceito: "Boas práticas de backup conforme a matriz oficial da disciplina.", armadilha: 'Distratores aproximam conceitos ou apresentam comandos e interpretações parcialmente corretos.',
+    estrategia: 'Volte ao texto-base ou ao comando cobrado e compare literalmente o procedimento, regra ou cálculo exigido.',
+  }),
+  itemPcpe2023DelegadoEsp({
+    numero: 37, disciplinaId: 'informatica', disciplinaNome: 'Informática', topicoId: 'pcpe2023delegado-q37', topicoNome: "Configuração de página no Word", enunciado: "É um recurso nativo da configuração de página no Word",
+    alternativas: ["o ajuste automático da rede de dados.", "a sincronização com o calendário do usuário.", "a definição da orientação da página.", "a conexão direta com serviços de mensagens instantâneas.", "a tradução simultânea de páginas para línguas de sinais."], gabarito: 'C', explicacao: "A configuração de página no Word permite definir a orientação da página (retrato ou paisagem).",
+    erroComum: 'Confundir a regra gramatical, comando técnico ou operação matemática exigida.',
+    conceito: "Configuração de página no Word conforme a matriz oficial da disciplina.", armadilha: 'Distratores aproximam conceitos ou apresentam comandos e interpretações parcialmente corretos.',
+    estrategia: 'Volte ao texto-base ou ao comando cobrado e compare literalmente o procedimento, regra ou cálculo exigido.',
+  }),
+  itemPcpe2023DelegadoEsp({
+    numero: 38, disciplinaId: 'informatica', disciplinaNome: 'Informática', topicoId: 'pcpe2023delegado-q38', topicoNome: "Formatação no Excel", enunciado: "É uma funcionalidade nativa de formatação disponível no Excel",
+    alternativas: ["a criptografia de dados na célula.", "o alinhamento horizontal do texto.", "a tradução automática do conteúdo da célula.", "a conexão direta da célula com feeds de notícias.", "a geração automática de código QR a partir de dados da célula."], gabarito: 'B', explicacao: "O alinhamento horizontal do texto é uma das funcionalidades básicas de formatação no Excel.",
+    erroComum: 'Confundir a regra gramatical, comando técnico ou operação matemática exigida.',
+    conceito: "Formatação no Excel conforme a matriz oficial da disciplina.", armadilha: 'Distratores aproximam conceitos ou apresentam comandos e interpretações parcialmente corretos.',
+    estrategia: 'Volte ao texto-base ou ao comando cobrado e compare literalmente o procedimento, regra ou cálculo exigido.',
+  }),
+  itemPcpe2023DelegadoEsp({
+    numero: 39, disciplinaId: 'raciocinio-logico', disciplinaNome: 'Raciocínio Lógico', topicoId: 'pcpe2023delegado-q39', topicoNome: "Análise combinatória de senha", enunciado: "Ao voltar de férias, um escrivão esqueceu-se de um dos caracteres de sua senha do computador do trabalho. Apesar de não se recordar do caractere exato, ele se lembrava de que era uma letra e que podia ser ou não maiúscula. Nesse caso hipotético, considerando-se que o sistema faça a distinção entre caracteres maiúsculos e minúsculos, a probabilidade de o escrivão acertar o caractere de sua senha em até quatro tentativas é de",
+    alternativas: ["\u0002 \u0002\u0003\u0002.", "\u0002 \u0004\u0005.", "\u0002 \u0005\u0006.", "\u0002 \u0002\u0003.", "\u0005 \u0002\u0003."], gabarito: 'D', explicacao: "A probabilidade é calculada como a união das possibilidades de o escrivão acertar o caractere na 1.ª, na 2.ª, na 3.ª ou na 4.ª tentativa. Na primeira tentativa, a probabilidade é \u0002\u0002 \u0003 \u0002 \u0004\u0005; a segunda tentativa tem probabilidade \u0002\u0005 \u0003 \u0004\u0002 \u0004\u0005 \u0004 \u0002 \u0004\u0002 \u0003 \u0002 \u0004\u0005; a terceira tentativa tem probabilidade \u0002\u0003 \u0003 \u0004\u0002 \u0004\u0005 \u0004 \u0004\u0007 \u0004\u0002 \u0004 \u0002 \u0004\u0007 \u0003 \u0002 \u0004\u0005; e, finalmente, na quarta tentativa, a probabilidade é \u0002\b \u0003 \u0004\u0002 \u0004\u0005 \u0004 \u0004\u0007 \u0004\u0002 \u0004 \b \u0004\u0007 \u0004 \u0002 \b \u0003 \u0002 \u0004\u0005.",
+    erroComum: 'Confundir a regra gramatical, comando técnico ou operação matemática exigida.',
+    conceito: "Análise combinatória de senha conforme a matriz oficial da disciplina.", armadilha: 'Distratores aproximam conceitos ou apresentam comandos e interpretações parcialmente corretos.',
+    estrategia: 'Volte ao texto-base ou ao comando cobrado e compare literalmente o procedimento, regra ou cálculo exigido.',
+  }),
+  itemPcpe2023DelegadoEsp({
+    numero: 40, disciplinaId: 'raciocinio-logico', disciplinaNome: 'Raciocínio Lógico', topicoId: 'pcpe2023delegado-q40', topicoNome: "Progressão geométrica", enunciado: "A polícia civil iniciará a emissão de um novo documento para a população, começando com 50 emissões no mês de janeiro de 2025. A cada mês subsequente, a quantidade emitida será o triplo da quantidade do mês anterior. Nessa situação hipotética, ao final do mês de julho de 2025, a polícia civil terá emitido, ao todo,",
+    alternativas: ["18.200 documentos.", "36.450 documentos.", "54.650 documentos.", "109.350 documentos.", "164.000 documentos."], gabarito: 'C', explicacao: "A quantidade total de documentos corresponde à soma de uma progressão geométrica, isto é, a quantidade é \u0003 50 \u0007 3 ⋅50 \u0007 3\u0005 ⋅50 \u0007 ⋯\u0007 3\u0006 ⋅50 \u0003 50 ⋅ \u0003\u0004 \u0002 \u0003 \u0002 \u0003 50 \u0004 1093 \u0003 54650.",
+    erroComum: 'Confundir a regra gramatical, comando técnico ou operação matemática exigida.',
+    conceito: "Progressão geométrica conforme a matriz oficial da disciplina.", armadilha: 'Distratores aproximam conceitos ou apresentam comandos e interpretações parcialmente corretos.',
+    estrategia: 'Volte ao texto-base ou ao comando cobrado e compare literalmente o procedimento, regra ou cálculo exigido.',
+  }),
+];
+
 export const QUESTOES_REAIS_OFICIAIS: Questao[] = [
   ...QUESTOES_REAIS_FGV_PCRN_2020_AGENTE_ESCRIVAO_Q1_Q10,
   ...QUESTOES_REAIS_FGV_PCRN_2020_AGENTE_ESCRIVAO_Q11_Q20,
@@ -44094,6 +44241,7 @@ export const QUESTOES_REAIS_OFICIAIS: Questao[] = [
   ...QUESTOES_REAIS_PCPE_2023_AGENTE_Q21_Q40,
   ...QUESTOES_REAIS_PCPE_2023_AGENTE_Q41_Q60,
   ...QUESTOES_REAIS_PCPE_2023_DELEGADO_Q1_Q20,
+  ...QUESTOES_REAIS_PCPE_2023_DELEGADO_Q21_Q40,
   ...QUESTOES_REAIS_FGV_PCRJ_2021_PERITO_LEGISTA_Q1_Q10,
   ...QUESTOES_REAIS_FGV_PCRJ_2021_PERITO_LEGISTA_Q11_Q20,
   ...QUESTOES_REAIS_FGV_PCRJ_2021_PERITO_LEGISTA_Q21_Q30,
