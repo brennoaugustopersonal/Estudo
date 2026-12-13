@@ -79,6 +79,7 @@ import {
   QUESTOES_REAIS_PCPE_2023_AGENTE_Q1_Q20,
   QUESTOES_REAIS_PCPE_2023_AGENTE_Q21_Q40,
   QUESTOES_REAIS_PCPE_2023_AGENTE_Q41_Q60,
+  QUESTOES_REAIS_PCPE_2023_DELEGADO_Q1_Q20,
   QUESTOES_REAIS_FGV_PCRN_2020_DELEGADO_Q1_Q10,
   QUESTOES_REAIS_FGV_PCRN_2020_DELEGADO_Q11_Q20,
   QUESTOES_REAIS_FGV_PCRN_2020_DELEGADO_Q21_Q30,
@@ -7049,6 +7050,15 @@ const CADERNOS_COMPLETOS_RAW: CadernoCompletoRaw[] = [
     ],
     blocos: [{ id: 'bloco-real-pcpe2023-q41-q60', nome: 'Questões 41–60 — Raciocínio Lógico, Contabilidade e Estatística', descricao: 'Porcentagem, lógica proposicional, contabilidade geral, probabilidade e amostragem.', notaMinimaBloco: 9, questoesIds: QUESTOES_REAIS_PCPE_2023_AGENTE_Q41_Q60.map((q) => q.id) }],
     questoes: QUESTOES_REAIS_PCPE_2023_AGENTE_Q41_Q60.map((q) => ({ ...q, textoBaseId: q.numeroOriginal === 41 ? 'txt-real-pcpe2023-q41-1a3i' : q.numeroOriginal >= 42 && q.numeroOriginal <= 45 ? 'txt-real-pcpe2023-1a3ii' : undefined, blocoId: 'bloco-real-pcpe2023-q41-q60' })),
+  },
+
+  {
+    id: 'caderno-real-pcpe2023-delegado-q1-q20', concursoId: 'pmma-soldado', titulo: 'Simulado Real PCPE Delegado 2023 — Conhecimentos Básicos q1 a q20',
+    subtitulo: 'Recorte oficial verificado Cebraspe da matriz PCPE Delegado 2023: legislação institucional, Constitucional, Administrativo, Penal e Processual Penal.',
+    banca: 'CEBRASPE / CESPE', anoReferencia: 2023, formato: 'MULTIPLA_ESCOLHA', duracaoMinutos: 57, fatorPenalidade: 0, notaCortePercentual: 50,
+    textosBase: [{ id: 'txt-real-pcpe2023-del-q1-q20', titulo: 'Conhecimentos Básicos — questões 1 a 20', referencia: 'Matriz oficial Cebraspe PCPE Delegado 2023 — questões 1 a 20', categoria: 'LEGISLACAO_ESPECIAL', paragrafos: ['Questões incluídas: 1 a 14 e 16 a 20.', 'Questão 15 excluída por anulação oficial definitiva.', 'Gabarito definitivo oficial Cebraspe verificado nas questões válidas.'] }],
+    blocos: [{ id: 'bloco-real-pcpe2023-del-q1-q20', nome: 'Questões 1–20 — Legislação e Noções de Direito', descricao: 'Legislação institucional, Constitucional, Administrativo, Penal e Processual Penal.', notaMinimaBloco: 9, questoesIds: QUESTOES_REAIS_PCPE_2023_DELEGADO_Q1_Q20.map((q) => q.id) }],
+    questoes: QUESTOES_REAIS_PCPE_2023_DELEGADO_Q1_Q20.map((q) => ({ ...q, textoBaseId: 'txt-real-pcpe2023-del-q1-q20', blocoId: 'bloco-real-pcpe2023-del-q1-q20' })),
   },
 
 ];

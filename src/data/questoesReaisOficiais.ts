@@ -57,6 +57,10 @@ const FONTES = {
     url: 'https://conhecimento.fgv.br/sites/default/files/concursos/pcrn-delegado-de-policia-civil-substituto-deleg-01-tipo-1.pdf',
     nome: 'Caderno oficial FGV — PCRN 2021, Delegado de Polícia Civil Substituto, prova Tipo 1 Branca; gabarito definitivo oficial publicado pela banca',
   },
+  pcpe2023DelegadoCb: {
+    url: 'https://cdn.cebraspe.org.br/concursos/PC_PE_23/arquivos/MATRIZ_954PC_PECB2_00_COM_JUSTIFICATIVA.PDF',
+    nome: 'Matriz de avaliação oficial Cebraspe — PCPE 2023, Delegado de Polícia, Conhecimentos Básicos; gabarito definitivo oficial publicado pela banca',
+  },
   pcpe2023AgenteEsp: {
     url: 'https://cdn.cebraspe.org.br/concursos/PC_PE_23/arquivos/MATRIZ_954PC_PE001_00_COM_JUSTIFICATIVA.PDF',
     nome: 'Matriz de avaliação oficial Cebraspe — PCPE 2023, Agente de Polícia Civil, Conhecimentos Específicos; gabarito definitivo oficial publicado pela banca',
@@ -42736,6 +42740,20 @@ export const QUESTOES_REAIS_FGV_PCRN_2020_AGENTE_ESCRIVAO_Q91_Q100: Questao[] = 
 
 
 
+
+function itemPcpe2023Delegado(args: Omit<ItemMcOficialInput, 'id' | 'concursoAlvo' | 'banca' | 'concursoOrigem' | 'cargoOrigem' | 'ano' | 'fonte'>): Questao {
+  return itemMcOficial({
+    ...args,
+    id: `real-pcpe2023delegado-q${args.numero}`,
+    concursoAlvo: ['pmma-soldado'],
+    banca: 'CEBRASPE / CESPE',
+    concursoOrigem: 'Polícia Civil do Estado de Pernambuco (PCPE)',
+    cargoOrigem: 'Delegado de Polícia — Prova Objetiva',
+    ano: 2023,
+    fonte: 'pcpe2023DelegadoCb',
+  });
+}
+
 function itemPcpe2023AgenteEsp(args: Omit<ItemMcOficialInput, 'id' | 'concursoAlvo' | 'banca' | 'concursoOrigem' | 'cargoOrigem' | 'ano' | 'fonte'>): Questao {
   return itemMcOficial({
     ...args,
@@ -43917,6 +43935,142 @@ export const QUESTOES_REAIS_PCPE_2023_AGENTE_Q41_Q60: Questao[] = [
   }),
 ];
 
+export const QUESTOES_REAIS_PCPE_2023_DELEGADO_Q1_Q20: Questao[] = [
+  itemPcpe2023Delegado({
+    numero: 1, disciplinaId: 'legislacao-especial', disciplinaNome: 'Legislação Institucional de Pernambuco', topicoId: 'pcpe2023delegado-q1', topicoNome: "Defesa social na Constituição de Pernambuco", enunciado: "De acordo com a Constituição do Estado de Pernambuco, integram a Secretaria de Estado responsável pela defesa social",
+    alternativas: ["a Polícia Civil, a Polícia Militar, o Corpo de Bombeiros Militar e a Polícia Penal.", "a Polícia Penal, a Polícia Civil e o Corpo de Bombeiros Militar.", "a Polícia Civil, a Polícia Militar e o Corpo de Bombeiros Militar.", "a Polícia Militar, o Corpo de Bombeiros Militar e a Polícia Penal.", "a Polícia Penal, a Polícia Civil e a Polícia Militar."], gabarito: 'C', explicacao: "A Polícia Civil, a Polícia Militar e o Corpo de Bombeiros Militar são integrantes da Secretaria de Estado responsável pela defesa social, e a Polícia Penal é vinculada ao órgão administrador do sistema penal, de acordo com o artigo 102 da Constituição do Estado de Pernambuco.",
+    erroComum: 'Confundir o dispositivo legal exato, a tese jurisprudencial ou a competência envolvida na situação.',
+    conceito: "Defesa social na Constituição de Pernambuco conforme a Constituição, legislação especial ou jurisprudência indicada pela banca.", armadilha: 'Distratores ampliam ou restringem indevidamente requisitos legais e trocam competências processuais.',
+    estrategia: 'Identifique o diploma ou precedente cobrado e compare cada requisito com a situação concreta antes de marcar.',
+  }),
+  itemPcpe2023Delegado({
+    numero: 2, disciplinaId: 'legislacao-especial', disciplinaNome: 'Legislação Institucional de Pernambuco', topicoId: 'pcpe2023delegado-q2', topicoNome: "Penalidades disciplinares do policial civil", enunciado: "Três policiais civis do estado de Pernambuco respondem a processo disciplinar por razões diferentes, não constituindo nenhuma delas caso de reincidência: Pedro, por ter exercido, cumulativamente, duas funções públicas, sem resguardo das exceções previstas em lei; Lucas, por ter praticado ato que concorreu para comprometer a dignidade da função policial; e Marcos, por ter participado de manifestações de desapreço a autoridade estadual. Nessa situação hipotética, conforme disposto na Lei n.º 6.425/1972, a pena de suspensão de até trinta dias é aplicável a",
+    alternativas: ["Pedro, Lucas e Marcos.", "Pedro e Lucas, somente.", "Lucas e Marcos, somente.", "Lucas, somente.", "Marcos, somente."], gabarito: 'E', explicacao: "Somente Marcos estará sujeito à suspensão de até 30 dias, nos termos da Lei n.º 6.425/1972: “Art. 31. São transgressões disciplinares: I – exercer, cumulativamente, dois ou mais cargos ou funções públicas, salvo as exceções previstas em lei; (...) IV – promover ou participar de manifestações de apreço ou desapreço a quaisquer autoridades; (...) VIII – praticar ato que importe em escândalo ou que concorra para comprometer a.",
+    erroComum: 'Confundir o dispositivo legal exato, a tese jurisprudencial ou a competência envolvida na situação.',
+    conceito: "Penalidades disciplinares do policial civil conforme a Constituição, legislação especial ou jurisprudência indicada pela banca.", armadilha: 'Distratores ampliam ou restringem indevidamente requisitos legais e trocam competências processuais.',
+    estrategia: 'Identifique o diploma ou precedente cobrado e compare cada requisito com a situação concreta antes de marcar.',
+  }),
+  itemPcpe2023Delegado({
+    numero: 3, disciplinaId: 'legislacao-especial', disciplinaNome: 'Legislação Institucional de Pernambuco', topicoId: 'pcpe2023delegado-q3', topicoNome: "Afastamentos e situações funcionais", enunciado: "Quatro funcionários públicos civis do estado de Pernambuco encontram-se nas seguintes situações: Frederico exerce mandato eletivo municipal; João está em gozo de licença para tratar de interesse particular; Sandro está à disposição de determinada entidade da administração direta do estado de Pernambuco, para exercer cargo de chefia; e Ana está licenciada para acompanhar seu cônjuge, que é funcionário civil e foi mandado servir em outro ponto do território nacional. Considerando essa situação hipotética e as disposições da Lei n.º 6.123/1968, assinale a opção que apresenta o(s) funcionário(s) que estará(ão) impedido(s) de ser(em) promovido(s) por merecimento enquanto estiver(em) nessas condições.",
+    alternativas: ["Frederico, João, Sandro e Ana", "Frederico, João e Ana, somente", "Sandro, Frederico e Ana, somente", "Ana e João, somente", "João e Sandro, somente"], gabarito: 'B', explicacao: "Frederico, João e Ana estarão impedidos de ser promovidos enquanto estiverem nessas situações, o que não acontece com Sandro, nos termos da Lei n.º 6.123/1968: “Art. 59. Não poderá ser promovido por merecimento: I – o funcionário em exercício de mandato eletivo federal, estadual ou municipal; II – o funcionário que, para tratar de interesse particular, esteja licenciado na época da promoção ou tenha estado nos dois semestres.",
+    erroComum: 'Confundir o dispositivo legal exato, a tese jurisprudencial ou a competência envolvida na situação.',
+    conceito: "Afastamentos e situações funcionais conforme a Constituição, legislação especial ou jurisprudência indicada pela banca.", armadilha: 'Distratores ampliam ou restringem indevidamente requisitos legais e trocam competências processuais.',
+    estrategia: 'Identifique o diploma ou precedente cobrado e compare cada requisito com a situação concreta antes de marcar.',
+  }),
+  itemPcpe2023Delegado({
+    numero: 4, disciplinaId: 'legislacao-especial', disciplinaNome: 'Legislação Institucional de Pernambuco', topicoId: 'pcpe2023delegado-q4', topicoNome: "Níveis de escolaridade no PCCV", enunciado: "De acordo com a Lei Complementar n.º 137/2008, o conjunto de classes e faixas salariais sequenciadas, estruturadas segundo a formação, habilitação, titulação ou qualificação profissional com respectivos valores nominais de vencimento base, denomina-se",
+    alternativas: ["grupo ocupacional.", "nível.", "faixa.", "matriz.", "grade."], gabarito: 'D', explicacao: "Considerar-se-á matriz o conjunto de classes e faixas salariais sequenciadas, estruturadas segundo a formação, habilitação, titulação ou qualificação profissional com respectivos valores nominais de vencimento base, nos termos do artigo 5.º, X, da Lei Complementar n.º 137/2008.",
+    erroComum: 'Confundir o dispositivo legal exato, a tese jurisprudencial ou a competência envolvida na situação.',
+    conceito: "Níveis de escolaridade no PCCV conforme a Constituição, legislação especial ou jurisprudência indicada pela banca.", armadilha: 'Distratores ampliam ou restringem indevidamente requisitos legais e trocam competências processuais.',
+    estrategia: 'Identifique o diploma ou precedente cobrado e compare cada requisito com a situação concreta antes de marcar.',
+  }),
+  itemPcpe2023Delegado({
+    numero: 5, disciplinaId: 'constitucional', disciplinaNome: 'Direito Constitucional', topicoId: 'pcpe2023delegado-q5', topicoNome: "Competência legislativa sobre polícias civis", enunciado: "Segundo a Constituição Federal de 1988 (CF), a edição de normas de organização, garantias, direitos e deveres das polícias civis é competência legislativa",
+    alternativas: ["privativa da União.", "concorrente da União, dos estados e do Distrito Federal, apenas.", "privativa dos estados e do Distrito Federal.", "concorrente dos estados, do Distrito Federal e dos municípios, apenas.", "concorrente da União, dos estados, do Distrito Federal e dos municípios."], gabarito: 'B', explicacao: "Conforme o art. 24 da Constituição Federal de 1988, “Compete à União, aos Estados e ao Distrito Federal legislar concorrentemente sobre: XVI - organização, garantias, direitos e deveres das polícias civis.”",
+    erroComum: 'Confundir o dispositivo legal exato, a tese jurisprudencial ou a competência envolvida na situação.',
+    conceito: "Competência legislativa sobre polícias civis conforme a Constituição, legislação especial ou jurisprudência indicada pela banca.", armadilha: 'Distratores ampliam ou restringem indevidamente requisitos legais e trocam competências processuais.',
+    estrategia: 'Identifique o diploma ou precedente cobrado e compare cada requisito com a situação concreta antes de marcar.',
+  }),
+  itemPcpe2023Delegado({
+    numero: 6, disciplinaId: 'constitucional', disciplinaNome: 'Direito Constitucional', topicoId: 'pcpe2023delegado-q6', topicoNome: "Controle externo da atividade policial", enunciado: "Conforme a CF, o controle externo da atividade policial será exercido pelo",
+    alternativas: ["Poder Judiciário, na forma disciplinada em lei ordinária.", "Poder Executivo, na forma disciplinada em lei complementar.", "Ministério Público, na forma disciplinada em lei complementar.", "Poder Executivo, na forma disciplinada em lei ordinária.", "Ministério Público, na forma disciplinada em lei ordinária."], gabarito: 'C', explicacao: "À luz da Constituição Federal de 1988, “Art. 128. O Ministério Público abrange: (...) § 5º Leis complementares da União e dos Estados, cuja iniciativa é facultada aos respectivos Procuradores-Gerais, estabelecerão a organização, as atribuições e o estatuto de cada Ministério Público, observadas, relativamente a seus membros:” “Art. 129.",
+    erroComum: 'Confundir o dispositivo legal exato, a tese jurisprudencial ou a competência envolvida na situação.',
+    conceito: "Controle externo da atividade policial conforme a Constituição, legislação especial ou jurisprudência indicada pela banca.", armadilha: 'Distratores ampliam ou restringem indevidamente requisitos legais e trocam competências processuais.',
+    estrategia: 'Identifique o diploma ou precedente cobrado e compare cada requisito com a situação concreta antes de marcar.',
+  }),
+  itemPcpe2023Delegado({
+    numero: 7, disciplinaId: 'constitucional', disciplinaNome: 'Direito Constitucional', topicoId: 'pcpe2023delegado-q7', topicoNome: "Atribuições da Polícia Civil de Pernambuco", enunciado: "De acordo com a Constituição do Estado de Pernambuco, incumbe privativamente à Polícia Civil (PC), entre outras atribuições e ressalvada a competência da União,",
+    alternativas: ["apurar infrações penais, inclusive as militares, cabendo a direção da PC a delegado de polícia que esteja no cargo há, pelo menos, cinco anos.", "exercer as funções de polícia judiciária e executar as atividades técnicas e científicas de realização de identificação civil e criminal, cabendo a direção da PC a delegado de polícia que esteja no cargo há, pelo menos, dez anos.", "apurar atos infracionais praticados por menores, cabendo a direção da PC a delegado de polícia que esteja no cargo há, pelo menos, cinco anos.", "apurar infrações penais, exceto as militares, cabendo a direção da PC a delegado de polícia que ocupe o último nível da carreira.", "executar atividades técnicas e científicas de realização de perícia criminais, cabendo a direção da PC a delegado de polícia que esteja no cargo há, pelo menos, dez anos."], gabarito: 'D', explicacao: "Constituição do Estado de Pernambuco: “Art. 103. À Polícia Civil, dirigida por Delegado de Polícia, ocupante do último nível da carreira, incumbem, privativamente, ressalvada a competência da União: I - as funções de Polícia Judiciária e a apuração de infrações penais, exceto as militares; II - a repressão da criminalidade; § 1º A lei a que se refere o inciso VII, do parágrafo único, do art.",
+    erroComum: 'Confundir o dispositivo legal exato, a tese jurisprudencial ou a competência envolvida na situação.',
+    conceito: "Atribuições da Polícia Civil de Pernambuco conforme a Constituição, legislação especial ou jurisprudência indicada pela banca.", armadilha: 'Distratores ampliam ou restringem indevidamente requisitos legais e trocam competências processuais.',
+    estrategia: 'Identifique o diploma ou precedente cobrado e compare cada requisito com a situação concreta antes de marcar.',
+  }),
+  itemPcpe2023Delegado({
+    numero: 8, disciplinaId: 'administracao-geral', disciplinaNome: 'Administração Pública', topicoId: 'pcpe2023delegado-q8', topicoNome: "Poderes administrativos e atos administrativos", enunciado: "Acerca dos poderes da administração pública e dos atos administrativos, assinale a opção correta.",
+    alternativas: ["O poder hierárquico da administração pública pode ser definido como o poder de punir as infrações funcionais dos servidores e demais indivíduos que estejam sujeitos à disciplina de órgãos públicos.", "O poder regulamentar da administração pública consiste na possibilidade de expedição de atos normativos, ainda que primários, desde que não sejam contrários à lei.", "O poder de polícia da administração pública consiste na possibilidade de condicionar, restringir, frenar o exercício de atividade, o uso e o gozo de bens e direitos pelos particulares, em nome do interesse da coletividade.", "O ato administrativo discricionário depende da conveniência e oportunidade do órgão público, razão pela qual está imune ao controle do Poder Judiciário.", "O ato administrativo goza de presunção absoluta de legitimidade."], gabarito: 'C', explicacao: "Esse conceito de poder de polícia está difundido amplamente na doutrina majoritária. Segundo o conceito moderno, adotado no direito brasileiro, o poder de polícia é a atividade do Estado consistente em limitar o exercício dos direitos individuais em benefício do interesse público.",
+    erroComum: 'Confundir o dispositivo legal exato, a tese jurisprudencial ou a competência envolvida na situação.',
+    conceito: "Poderes administrativos e atos administrativos conforme a Constituição, legislação especial ou jurisprudência indicada pela banca.", armadilha: 'Distratores ampliam ou restringem indevidamente requisitos legais e trocam competências processuais.',
+    estrategia: 'Identifique o diploma ou precedente cobrado e compare cada requisito com a situação concreta antes de marcar.',
+  }),
+  itemPcpe2023Delegado({
+    numero: 9, disciplinaId: 'administracao-geral', disciplinaNome: 'Administração Pública', topicoId: 'pcpe2023delegado-q9', topicoNome: "Princípios da administração pública", enunciado: "No que se refere aos princípios da administração pública, assinale a opção correta.",
+    alternativas: ["O princípio da legalidade na administração pública é aplicado de forma que esta somente pode praticar ato previsto em lei aprovada pelo Congresso Nacional.", "De acordo com o princípio constitucional da publicidade, todo ato da administração pública deve ser divulgado, não havendo exceção, em decorrência de seu dever de transparência.", "Devido ao princípio da supremacia do interesse público, não há aplicação do princípio da segurança jurídica na administração pública.", "O princípio da proporcionalidade impõe à administração pública permanente adequação entre os meios e os fins, de forma a evitar medidas abusivas.", "Os princípios explícitos guardam supremacia sobre os princípios implícitos, mesmo que ambos decorram da Constituição Federal."], gabarito: 'D', explicacao: "Segundo a doutrina, o princípio da proporcionalidade impõe à administração pública permanente adequação entre os meios e os fins, de forma a evitar medidas abusivas, devendo-se verificar se a medida é necessária e adequada a seu objetivo, bem como a relação proporcional entre os benefícios ocasionados e seus gravames.",
+    erroComum: 'Confundir o dispositivo legal exato, a tese jurisprudencial ou a competência envolvida na situação.',
+    conceito: "Princípios da administração pública conforme a Constituição, legislação especial ou jurisprudência indicada pela banca.", armadilha: 'Distratores ampliam ou restringem indevidamente requisitos legais e trocam competências processuais.',
+    estrategia: 'Identifique o diploma ou precedente cobrado e compare cada requisito com a situação concreta antes de marcar.',
+  }),
+  itemPcpe2023Delegado({
+    numero: 10, disciplinaId: 'administracao-geral', disciplinaNome: 'Administração Pública', topicoId: 'pcpe2023delegado-q10', topicoNome: "Responsabilidade civil de concessionária", enunciado: "A responsabilidade civil de concessionária de transporte rodoviário no exercício do serviço público é",
+    alternativas: ["subjetiva, devendo-se demonstrar a ação, o resultado e o nexo causal, além do dolo ou da culpa.", "objetiva, fundada no risco administrativo, devendo-se demonstrar a ação, o resultado e o nexo de causalidade.", "objetiva, fundada no risco integral, devendo-se demonstrar apenas o resultado.", "objetiva, fundada no risco do negócio, devendo-se demonstrar a ação, o resultado e o nexo de causalidade.", "objetiva, fundada no risco integral, devendo-se demonstrar a ação, o resultado e o nexo de causalidade."], gabarito: 'B', explicacao: "Em conformidade com o § 6º do artigo 37 da Constituição Federal de 1988, as pessoas jurídicas de direito privado prestadoras de serviços públicos responderão pelos danos causados a terceiros pelos seus agentes nesta qualidade.",
+    erroComum: 'Confundir o dispositivo legal exato, a tese jurisprudencial ou a competência envolvida na situação.',
+    conceito: "Responsabilidade civil de concessionária conforme a Constituição, legislação especial ou jurisprudência indicada pela banca.", armadilha: 'Distratores ampliam ou restringem indevidamente requisitos legais e trocam competências processuais.',
+    estrategia: 'Identifique o diploma ou precedente cobrado e compare cada requisito com a situação concreta antes de marcar.',
+  }),
+  itemPcpe2023Delegado({
+    numero: 11, disciplinaId: 'dir-penal', disciplinaNome: 'Direito Penal', topicoId: 'pcpe2023delegado-q11', topicoNome: "Direitos do preso e condução à delegacia", enunciado: "Durante uma investigação conduzida pela polícia civil, um cidadão foi detido e conduzido à delegacia para prestar esclarecimentos sobre sua suposta participação em um crime. Ao chegar à delegacia, o cidadão manifestou o desejo de consultar seu advogado antes de prestar qualquer declaração. O policial civil, porém, se recusou a permitir o acesso imediato do suspeito ao advogado, alegando a necessidade de esclarecimentos urgentes. A respeito dessa situação hipotética, assinale a opção correta com base na Lei n.º 13.869/2019, que dispõe sobre abuso de autoridade.",
+    alternativas: ["O policial civil agiu corretamente, pois a referida lei não garante ao suspeito o direito imediato de acesso a advogado durante a fase de investigação.", "A recusa do policial civil em permitir o contato do suspeito com advogado configura crime descrito na referida lei.", "O cidadão só tem o direito de consultar seu advogado após a formalização de um processo judicial.", "O policial civil pode permitir o contato do suspeito com advogado, desde que tenha autorização judicial específica.", "A citada lei pune apenas como infração administrativa a conduta do policial civil de impedir o acesso do investigado ao seu defensor."], gabarito: 'B', explicacao: "Trata-se de crime previsto no art. 20 da Lei de Abuso de Autoridade. Essa conclusão decorre diretamente da justificativa oficial publicada pela banca.",
+    erroComum: 'Confundir o dispositivo legal exato, a tese jurisprudencial ou a competência envolvida na situação.',
+    conceito: "Direitos do preso e condução à delegacia conforme a Constituição, legislação especial ou jurisprudência indicada pela banca.", armadilha: 'Distratores ampliam ou restringem indevidamente requisitos legais e trocam competências processuais.',
+    estrategia: 'Identifique o diploma ou precedente cobrado e compare cada requisito com a situação concreta antes de marcar.',
+  }),
+  itemPcpe2023Delegado({
+    numero: 12, disciplinaId: 'dir-penal', disciplinaNome: 'Direito Penal', topicoId: 'pcpe2023delegado-q12', topicoNome: "Tempo do crime e lei penal mais grave", enunciado: "Sônia cometeu crime de furto em julho de 2023. Em agosto do mesmo ano, uma nova lei penal foi promulgada, aumentando a pena para esse delito. A partir da situação hipotética precedente, assinale a opção correta conforme o princípio da irretroatividade da lei penal.",
+    alternativas: ["A nova lei penal não se aplica a Sônia, pois o citado princípio impede a retroatividade da legislação penal mais gravosa.", "Aplica-se a Sônia a nova lei penal, mais gravosa.", "A nova lei penal pode ser aplicada retroativamente a Sônia, desde que ela não tenha sido julgada até a data de promulgação da lei.", "Sônia só poderia ser submetida à pena estabelecida na nova lei se houvesse cometido crime grave.", "O citado princípio só se aplica a casos já sentenciados, não influenciando processos em andamento, exceto quando a nova lei for mais benéfica ao réu."], gabarito: 'A', explicacao: "O princípio da irretroatividade da lei penal visa impedir que uma nova lei penal prejudique o acusado com base em fatos anteriores à sua vigência (CP, art. 2.º, parágrafo único).",
+    erroComum: 'Confundir o dispositivo legal exato, a tese jurisprudencial ou a competência envolvida na situação.',
+    conceito: "Tempo do crime e lei penal mais grave conforme a Constituição, legislação especial ou jurisprudência indicada pela banca.", armadilha: 'Distratores ampliam ou restringem indevidamente requisitos legais e trocam competências processuais.',
+    estrategia: 'Identifique o diploma ou precedente cobrado e compare cada requisito com a situação concreta antes de marcar.',
+  }),
+  itemPcpe2023Delegado({
+    numero: 13, disciplinaId: 'dir-penal', disciplinaNome: 'Direito Penal', topicoId: 'pcpe2023delegado-q13', topicoNome: "Aplicação da lei penal brasileira no exterior", enunciado: "Durante sua estadia nos Estados Unidos da América, Caroline, brasileira, foi acusada de conduta tipificada como crime tanto na legislação estadunidense quanto na legislação brasileira. Considerando a situação hipotética anterior e a legislação brasileira referente à extraterritorialidade da lei penal, assinale a opção correta.",
+    alternativas: ["A extraterritorialidade da lei penal brasileira não se aplica à situação em apreço.", "A extraterritorialidade da lei penal brasileira só se aplica a crimes cometidos por estrangeiros no exterior.", "Para que Caroline possa ser processada no Brasil, basta que haja acordo de extradição entre o Brasil e os Estados Unidos da América.", "Caroline poderá ser processada no Brasil, independentemente do interesse dos Estados Unidos da América.", "A extraterritorialidade da lei penal brasileira só se aplica a crimes imprescritíveis e inafiançáveis."], gabarito: 'D', explicacao: "Conforme o artigo 7.º, II, “b”, do Código Penal, a lei brasileira é aplicável aos crimes cometidos por brasileiro no estrangeiro. Portanto, Caroline, sendo brasileira, pode ser processada no Brasil pelo crime que cometeu nos Estados Unidos da América.",
+    erroComum: 'Confundir o dispositivo legal exato, a tese jurisprudencial ou a competência envolvida na situação.',
+    conceito: "Aplicação da lei penal brasileira no exterior conforme a Constituição, legislação especial ou jurisprudência indicada pela banca.", armadilha: 'Distratores ampliam ou restringem indevidamente requisitos legais e trocam competências processuais.',
+    estrategia: 'Identifique o diploma ou precedente cobrado e compare cada requisito com a situação concreta antes de marcar.',
+  }),
+  itemPcpe2023Delegado({
+    numero: 14, disciplinaId: 'dir-penal', disciplinaNome: 'Direito Penal', topicoId: 'pcpe2023delegado-q14', topicoNome: "Extorsão mediante ameaça", enunciado: "Durante uma reestruturação em determinada empresa, Diana, descontente com as atitudes de Bruno, seu colega de trabalho que exerce cargo de chefia, o chantageou para obter vantagens pessoais no trabalho. Diana, mediante grave ameaça, afirmou que divulgaria informações confidenciais sobre a vida pessoal de Bruno caso ele não lhe concedesse um cargo mais elevado na empresa. Nessa situação hipotética, Diana praticou o crime de",
+    alternativas: ["extorsão qualificada pelo meio grave de ameaça.", "extorsão privilegiada por motivo de vingança.", "extorsão comum.", "extorsão mediante sequestro.", "extorsão tentada."], gabarito: 'C', explicacao: "A extorsão comum ocorre quando alguém constrange outra pessoa, mediante grave ameaça, com o intuito de obter vantagem econômica indevida, o que se encaixa na situação apresentada.",
+    erroComum: 'Confundir o dispositivo legal exato, a tese jurisprudencial ou a competência envolvida na situação.',
+    conceito: "Extorsão mediante ameaça conforme a Constituição, legislação especial ou jurisprudência indicada pela banca.", armadilha: 'Distratores ampliam ou restringem indevidamente requisitos legais e trocam competências processuais.',
+    estrategia: 'Identifique o diploma ou precedente cobrado e compare cada requisito com a situação concreta antes de marcar.',
+  }),
+  itemPcpe2023Delegado({
+    numero: 16, disciplinaId: 'dir-processual-penal', disciplinaNome: 'Direito Processual Penal', topicoId: 'pcpe2023delegado-q16', topicoNome: "Juiz das garantias", enunciado: "Entre outras atribuições estabelecidas no Código de Processo Penal (CPP), compete ao juiz das garantias",
+    alternativas: ["zelar pela observância dos direitos do preso, desde que a ordem de prisão seja proferida no curso da ação penal.", "ser informado sobre a instauração de qualquer investigação criminal.", "julgar habeas corpus impetrado depois do oferecimento da denúncia.", "decidir sobre a homologação de acordo de não persecução penal ou os de colaboração premiada, quando formalizados no curso da ação penal.", "decidir sobre o requerimento de medidas cautelares, exceto prisão."], gabarito: 'B', explicacao: "CPP: “Art. 3.º-B. O juiz das garantias é responsável pelo controle da legalidade da investigação criminal e pela salvaguarda dos direitos individuais cuja franquia tenha sido reservada à autorização prévia do Poder Judiciário, competindo-lhe especialmente: (...) IV – ser informado sobre a instauração de qualquer investigação criminal”.",
+    erroComum: 'Confundir o dispositivo legal exato, a tese jurisprudencial ou a competência envolvida na situação.',
+    conceito: "Juiz das garantias conforme a Constituição, legislação especial ou jurisprudência indicada pela banca.", armadilha: 'Distratores ampliam ou restringem indevidamente requisitos legais e trocam competências processuais.',
+    estrategia: 'Identifique o diploma ou precedente cobrado e compare cada requisito com a situação concreta antes de marcar.',
+  }),
+  itemPcpe2023Delegado({
+    numero: 17, disciplinaId: 'dir-processual-penal', disciplinaNome: 'Direito Processual Penal', topicoId: 'pcpe2023delegado-q17', topicoNome: "Instauração do inquérito policial", enunciado: "Em relação ao inquérito policial, assinale a opção correta.",
+    alternativas: ["Nos casos de crimes processados mediante ação penal privada, a autoridade policial somente poderá proceder ao inquérito por requerimento de quem tenha qualidade para intentá-la ou do Ministério Público.", "Para verificar a possibilidade de a infração haver sido praticada de determinado modo, a autoridade policial só poderá proceder à reprodução simulada dos fatos, desde que esta não contrarie a moralidade ou a ordem pública, após autorização judicial.", "Depois de ordenado o arquivamento do inquérito pela autoridade judiciária, por falta de base para a denúncia, a autoridade policial não poderá proceder a novas pesquisas.", "O inquérito é procedimento indispensável para o oferecimento da denúncia.", "O inquérito não poderá ser iniciado sem representação nos casos de crimes em que a cabível ação pública depender de representação."], gabarito: 'E', explicacao: "CPP: “Art. 5.º (...) § 4.º O inquérito, nos crimes em que a ação pública depender de representação, não poderá sem ela ser iniciado”.",
+    erroComum: 'Confundir o dispositivo legal exato, a tese jurisprudencial ou a competência envolvida na situação.',
+    conceito: "Instauração do inquérito policial conforme a Constituição, legislação especial ou jurisprudência indicada pela banca.", armadilha: 'Distratores ampliam ou restringem indevidamente requisitos legais e trocam competências processuais.',
+    estrategia: 'Identifique o diploma ou precedente cobrado e compare cada requisito com a situação concreta antes de marcar.',
+  }),
+  itemPcpe2023Delegado({
+    numero: 18, disciplinaId: 'dir-processual-penal', disciplinaNome: 'Direito Processual Penal', topicoId: 'pcpe2023delegado-q18', topicoNome: "Confissão e prova no processo penal", enunciado: "Acerca da prova no processo penal, assinale a opção correta.",
+    alternativas: ["A confissão será divisível e retratável, sem prejuízo do livre convencimento do juiz, fundado no exame das provas em conjunto.", "É vedada a nomeação de defensor ao investigado em inquérito policial, haja vista o caráter inquisitivo do procedimento.", "O interrogatório dos investigados por um mesmo fato deverá ser tomado em conjunto.", "Não terá efeito a confissão feita pelo investigado fora do interrogatório.", "Se o juiz, ao pronunciar sentença final, reconhecer que alguma testemunha fez afirmação falsa, ele deverá, desde logo, condená-la por falso testemunho."], gabarito: 'A', explicacao: "CPP: “Art. 200. A confissão será divisível e retratável, sem prejuízo do livre convencimento do juiz, fundado no exame das provas em conjunto”.",
+    erroComum: 'Confundir o dispositivo legal exato, a tese jurisprudencial ou a competência envolvida na situação.',
+    conceito: "Confissão e prova no processo penal conforme a Constituição, legislação especial ou jurisprudência indicada pela banca.", armadilha: 'Distratores ampliam ou restringem indevidamente requisitos legais e trocam competências processuais.',
+    estrategia: 'Identifique o diploma ou precedente cobrado e compare cada requisito com a situação concreta antes de marcar.',
+  }),
+  itemPcpe2023Delegado({
+    numero: 19, disciplinaId: 'dir-processual-penal', disciplinaNome: 'Direito Processual Penal', topicoId: 'pcpe2023delegado-q19', topicoNome: "Suspensão condicional do processo", enunciado: "José praticou crime punido com pena de 1 a 2 anos de detenção. Maria cometeu contravenção penal punida com pena de prisão simples de 6 meses a 2 anos. Antônio incorreu em crime punido com pena de 6 meses a 3 anos de detenção. Na situação hipotética precedente, compete ao juizado especial criminal processar e julgar",
+    alternativas: ["José, Maria e Antônio.", "Maria, apenas.", "José e Maria, apenas.", "Maria e Antônio, apenas.", "José, apenas."], gabarito: 'C', explicacao: "CPP: “Art. 60. O Juizado Especial Criminal, provido por juízes togados ou togados e leigos, tem competência para a conciliação, o julgamento e a execução das infrações penais de menor potencial ofensivo, respeitadas as regras de conexão e continência. Art. 61.",
+    erroComum: 'Confundir o dispositivo legal exato, a tese jurisprudencial ou a competência envolvida na situação.',
+    conceito: "Suspensão condicional do processo conforme a Constituição, legislação especial ou jurisprudência indicada pela banca.", armadilha: 'Distratores ampliam ou restringem indevidamente requisitos legais e trocam competências processuais.',
+    estrategia: 'Identifique o diploma ou precedente cobrado e compare cada requisito com a situação concreta antes de marcar.',
+  }),
+  itemPcpe2023Delegado({
+    numero: 20, disciplinaId: 'dir-processual-penal', disciplinaNome: 'Direito Processual Penal', topicoId: 'pcpe2023delegado-q20', topicoNome: "Direitos fundamentais no processo penal", enunciado: "Com base nas disposições constitucionais referentes ao processo penal, assinale a opção correta.",
+    alternativas: ["São imprescritíveis e insuscetíveis de graça ou anistia a prática da tortura, o tráfico ilícito de entorpecentes e drogas afins, o terrorismo e os crimes definidos como hediondos.", "São princípios constitucionais do tribunal do júri a plenitude de defesa, a publicidade das votações, a soberania dos vereditos e a competência para o julgamento dos crimes dolosos contra a vida.", "Às presidiárias que sejam mães de recém-nascidos serão asseguradas condições para que possam permanecer com seus filhos durante o período de amamentação, salvo as condenadas por crimes praticados com violência.", "No caso de crime político praticado por estrangeiro, autoriza-se a concessão de extradição.", "Ninguém será preso senão em flagrante delito ou por ordem escrita e fundamentada de autoridade judiciária competente, salvo nos casos de transgressão militar ou crime propriamente militar, definidos em lei."], gabarito: 'E', explicacao: "Constituição Federal de 1988: “Art. 5.º (...) LXI – ninguém será preso senão em flagrante delito ou por ordem escrita e fundamentada de autoridade judiciária competente, salvo nos casos de transgressão militar ou crime propriamente militar, definidos em lei”.",
+    erroComum: 'Confundir o dispositivo legal exato, a tese jurisprudencial ou a competência envolvida na situação.',
+    conceito: "Direitos fundamentais no processo penal conforme a Constituição, legislação especial ou jurisprudência indicada pela banca.", armadilha: 'Distratores ampliam ou restringem indevidamente requisitos legais e trocam competências processuais.',
+    estrategia: 'Identifique o diploma ou precedente cobrado e compare cada requisito com a situação concreta antes de marcar.',
+  }),
+];
+
 export const QUESTOES_REAIS_OFICIAIS: Questao[] = [
   ...QUESTOES_REAIS_FGV_PCRN_2020_AGENTE_ESCRIVAO_Q1_Q10,
   ...QUESTOES_REAIS_FGV_PCRN_2020_AGENTE_ESCRIVAO_Q11_Q20,
@@ -43939,6 +44093,7 @@ export const QUESTOES_REAIS_OFICIAIS: Questao[] = [
   ...QUESTOES_REAIS_PCPE_2023_AGENTE_Q1_Q20,
   ...QUESTOES_REAIS_PCPE_2023_AGENTE_Q21_Q40,
   ...QUESTOES_REAIS_PCPE_2023_AGENTE_Q41_Q60,
+  ...QUESTOES_REAIS_PCPE_2023_DELEGADO_Q1_Q20,
   ...QUESTOES_REAIS_FGV_PCRJ_2021_PERITO_LEGISTA_Q1_Q10,
   ...QUESTOES_REAIS_FGV_PCRJ_2021_PERITO_LEGISTA_Q11_Q20,
   ...QUESTOES_REAIS_FGV_PCRJ_2021_PERITO_LEGISTA_Q21_Q30,
