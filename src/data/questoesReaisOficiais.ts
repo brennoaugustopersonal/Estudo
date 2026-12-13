@@ -57,6 +57,10 @@ const FONTES = {
     url: 'https://conhecimento.fgv.br/sites/default/files/concursos/pcrn-delegado-de-policia-civil-substituto-deleg-01-tipo-1.pdf',
     nome: 'Caderno oficial FGV — PCRN 2021, Delegado de Polícia Civil Substituto, prova Tipo 1 Branca; gabarito definitivo oficial publicado pela banca',
   },
+  sdspe2016Cg: {
+    url: 'https://cdn.cebraspe.org.br/concursos/SDS_PE_16_CIVIL/arquivos/258_SDS_PE_CG1_01.PDF',
+    nome: 'Caderno oficial Cebraspe — SDS/PE 2016, Polícia Civil, Conhecimentos Gerais; gabarito definitivo oficial publicado pela banca',
+  },
   pcpe2023DelegadoEsp: {
     url: 'https://cdn.cebraspe.org.br/concursos/PC_PE_23/arquivos/MATRIZ_954PC_PE002_00_COM_JUSTIFICATIVA.PDF',
     nome: 'Matriz de avaliação oficial Cebraspe — PCPE 2023, Delegado de Polícia, Conhecimentos Específicos; gabarito definitivo oficial publicado pela banca',
@@ -44347,6 +44351,156 @@ export const QUESTOES_REAIS_PCPE_2023_DELEGADO_Q41_Q60: Questao[] = [
   }),
 ];
 
+
+function itemSdspe2016Cg(args: Omit<ItemMcOficialInput, 'id' | 'concursoAlvo' | 'banca' | 'concursoOrigem' | 'cargoOrigem' | 'ano' | 'fonte'>): Questao {
+  return itemMcOficial({
+    ...args,
+    id: `real-sdspe2016cg-q${args.numero}`,
+    concursoAlvo: ['pmma-soldado'],
+    banca: 'CEBRASPE / CESPE',
+    concursoOrigem: 'Secretaria de Defesa Social de Pernambuco (SDS/PE) — Polícia Civil',
+    cargoOrigem: 'Agente/Escrivão de Polícia — Conhecimentos Gerais',
+    ano: 2016,
+    fonte: 'sdspe2016Cg',
+  });
+}
+
+export const QUESTOES_REAIS_SDSPE_2016_CG_Q1_Q20: Questao[] = [
+  itemSdspe2016Cg({
+    numero: 1, disciplinaId: 'portugues', disciplinaNome: 'Língua Portuguesa', topicoId: 'sdspe2016cg-q1', topicoNome: "Compreensão textual", enunciado: "De acordo com o texto CG1A01AAA,",
+    alternativas: ["poucas são as modalidades de crime que podem ser tipificadas como crime organizado.", "nem sempre o que o senso comum supõe ser crime organizado é de fato crime organizado.", "há registros da associação de pessoas para o cometimento de crimes desde a Antiguidade.", "as primeiras organizações criminosas estruturavam-se de modo totalmente impreciso e amador, em comparação com as organizações criminosas da atualidade.", "o conceito da expressão crime organizado foi distorcido porque a imprensa passou a empregá-la para tratar de qualquer crime que envolva entorpecentes."], gabarito: 'B', explicacao: "O gabarito oficial é sustentado pela alternativa correta: “nem sempre o que o senso comum supõe ser crime organizado é de fato crime organizado.”. Em compreensão textual, essa opção é a única que traduz fielmente a regra gramatical, o comando do enunciado ou o procedimento computacional exigido pela banca.",
+    erroComum: 'Confundir a interpretação gramatical ou o procedimento computacional cobrado com regras próximas.',
+    conceito: "Compreensão textual cobrado no caderno oficial de Conhecimentos Gerais.", armadilha: 'As alternativas exploram reescritas, classificações ou comandos parcialmente corretos.',
+    estrategia: 'Retorne ao texto-base ou execute mentalmente o procedimento indicado antes de comparar as alternativas.',
+  }),
+  itemSdspe2016Cg({
+    numero: 2, disciplinaId: 'portugues', disciplinaNome: 'Língua Portuguesa', topicoId: 'sdspe2016cg-q2', topicoNome: "Reescrita e correção gramatical", enunciado: "Em cada uma das opções a seguir, é apresentado um trecho do texto CG1A01AAA, seguido de uma proposta de reescritura. Assinale a opção em que a reescritura proposta mantém a correção gramatical do texto e o sentido original do trecho.",
+    alternativas: ["“O crime pode ser praticado por um indivíduo, uma quadrilha ou uma organização” (R. 24 e 25): O crime ser praticado por um indivíduo, uma quadrilha ou uma organização é permitido", "“Mesmo quando se trata de uma pequena apreensão de crack em um local remoto” (R. 9 e 10): Ainda que trata-se de uma pequena apreensão de crack em um local distante", "“o varejo do tráfico é um dos crimes mais desorganizados que existe” (R. 12 e 13): o varejo do tráfico é um dos crimes mais desorganizados que existem", "“muitas vezes um indivíduo que nem mesmo vê a droga” (R. 17 e 18): muitas vezes um indivíduo que se quer enxerga a droga", "“Só utiliza seu dinheiro para financiar o tráfico ou seus contatos para facilitar as transações” (R. 18 e 19): Só utiliza seu dinheiro ou seus contatos para financiar o tráfico ou para facilitar as transações"], gabarito: 'C', explicacao: "O gabarito oficial é sustentado pela alternativa correta: ““o varejo do tráfico é um dos crimes mais desorganizados que existe” (R. 12 e 13): o varejo do tráfico é um dos crimes mais desorganizados que existem”. Em reescrita e correção gramatical, essa opção é a única que traduz fielmente a regra gramatical, o comando do enunciado ou o procedimento computacional exigido pela banca.",
+    erroComum: 'Confundir a interpretação gramatical ou o procedimento computacional cobrado com regras próximas.',
+    conceito: "Reescrita e correção gramatical cobrado no caderno oficial de Conhecimentos Gerais.", armadilha: 'As alternativas exploram reescritas, classificações ou comandos parcialmente corretos.',
+    estrategia: 'Retorne ao texto-base ou execute mentalmente o procedimento indicado antes de comparar as alternativas.',
+  }),
+  itemSdspe2016Cg({
+    numero: 3, disciplinaId: 'portugues', disciplinaNome: 'Língua Portuguesa', topicoId: 'sdspe2016cg-q3', topicoNome: "Pontuação e vírgula explicativa", enunciado: "No texto CG1A01AAA, isola um trecho de natureza explicativa a vírgula empregada logo após",
+    alternativas: ["“traficante” (R.17).", "“vezes” (R.21).", "“indivíduo” (R.24).", "“remoto” (R.10).", "“casos” (R.12)."], gabarito: 'A', explicacao: "O gabarito oficial é sustentado pela alternativa correta: ““traficante” (R.17).”. Em pontuação e vírgula explicativa, essa opção é a única que traduz fielmente a regra gramatical, o comando do enunciado ou o procedimento computacional exigido pela banca.",
+    erroComum: 'Confundir a interpretação gramatical ou o procedimento computacional cobrado com regras próximas.',
+    conceito: "Pontuação e vírgula explicativa cobrado no caderno oficial de Conhecimentos Gerais.", armadilha: 'As alternativas exploram reescritas, classificações ou comandos parcialmente corretos.',
+    estrategia: 'Retorne ao texto-base ou execute mentalmente o procedimento indicado antes de comparar as alternativas.',
+  }),
+  itemSdspe2016Cg({
+    numero: 4, disciplinaId: 'portugues', disciplinaNome: 'Língua Portuguesa', topicoId: 'sdspe2016cg-q4', topicoNome: "Complemento nominal", enunciado: "No texto CG1A01AAA, funciona como complemento nominal a oração",
+    alternativas: ["“que identifica a existência de crime organizado” (R.26).", "“que as organizações criminosas se tornaram mais precisas, mais profissionais” (R. 5 a 7).", "“de que tudo é crime organizado” (R. 8 e 9).", "“para facilitar as transações” (R.19).", "“que compra de alguém umas poucas pedras de crack” (R. 13 e 14)."], gabarito: 'C', explicacao: "O gabarito oficial é sustentado pela alternativa correta: ““de que tudo é crime organizado” (R. 8 e 9).”. Em complemento nominal, essa opção é a única que traduz fielmente a regra gramatical, o comando do enunciado ou o procedimento computacional exigido pela banca.",
+    erroComum: 'Confundir a interpretação gramatical ou o procedimento computacional cobrado com regras próximas.',
+    conceito: "Complemento nominal cobrado no caderno oficial de Conhecimentos Gerais.", armadilha: 'As alternativas exploram reescritas, classificações ou comandos parcialmente corretos.',
+    estrategia: 'Retorne ao texto-base ou execute mentalmente o procedimento indicado antes de comparar as alternativas.',
+  }),
+  itemSdspe2016Cg({
+    numero: 5, disciplinaId: 'portugues', disciplinaNome: 'Língua Portuguesa', topicoId: 'sdspe2016cg-q5', topicoNome: "Compreensão de políticas públicas", enunciado: "O Pacto pela Vida é caracterizado no texto CG1A01BBB como uma política exitosa porque",
+    alternativas: ["teve como objetivos a redução da criminalidade e o controle da violência no estado de Pernambuco.", "tratou a questão da violência como um problema social complexo e inaugurou uma estratégia de contenção desse problema compatível com sua complexidade.", "definiu, no estado de Pernambuco, um novo paradigma de segurança pública, embasado em uma rede de ações de combate e de repressão à violência.", "foi fruto de um plano acertado que elegeu a área da segurança pública como prioridade.", "resultou em uma redução visível no número de crimes contra a vida no estado de Pernambuco."], gabarito: 'E', explicacao: "O gabarito oficial é sustentado pela alternativa correta: “resultou em uma redução visível no número de crimes contra a vida no estado de Pernambuco.”. Em compreensão de políticas públicas, essa opção é a única que traduz fielmente a regra gramatical, o comando do enunciado ou o procedimento computacional exigido pela banca.",
+    erroComum: 'Confundir a interpretação gramatical ou o procedimento computacional cobrado com regras próximas.',
+    conceito: "Compreensão de políticas públicas cobrado no caderno oficial de Conhecimentos Gerais.", armadilha: 'As alternativas exploram reescritas, classificações ou comandos parcialmente corretos.',
+    estrategia: 'Retorne ao texto-base ou execute mentalmente o procedimento indicado antes de comparar as alternativas.',
+  }),
+  itemSdspe2016Cg({
+    numero: 6, disciplinaId: 'portugues', disciplinaNome: 'Língua Portuguesa', topicoId: 'sdspe2016cg-q6', topicoNome: "Indeterminação do sujeito", enunciado: "No texto CG1A01BBB, a partícula “se” foi empregada para indeterminar o sujeito em",
+    alternativas: ["“se pensa” (R.11).", "“se considera” (R.12).", "“associar-se” (R.15).", "“definiu-se” (R.25).", "“se deve destacar” (R.11)."], gabarito: 'A', explicacao: "O gabarito oficial é sustentado pela alternativa correta: ““se pensa” (R.11).”. Em indeterminação do sujeito, essa opção é a única que traduz fielmente a regra gramatical, o comando do enunciado ou o procedimento computacional exigido pela banca.",
+    erroComum: 'Confundir a interpretação gramatical ou o procedimento computacional cobrado com regras próximas.',
+    conceito: "Indeterminação do sujeito cobrado no caderno oficial de Conhecimentos Gerais.", armadilha: 'As alternativas exploram reescritas, classificações ou comandos parcialmente corretos.',
+    estrategia: 'Retorne ao texto-base ou execute mentalmente o procedimento indicado antes de comparar as alternativas.',
+  }),
+  itemSdspe2016Cg({
+    numero: 7, disciplinaId: 'portugues', disciplinaNome: 'Língua Portuguesa', topicoId: 'sdspe2016cg-q7', topicoNome: "Valor semântico de conjunção comparativa", enunciado: "No trecho “Muitas autoridades públicas não só evitam associar-se ao assunto como também o tratam de modo simplista” (R. 14 a 16), do texto CG1A01BBB, o vocábulo “como” integra uma expressão que introduz no período uma ideia de",
+    alternativas: ["proporcionalidade.", "adição.", "comparação.", "explicação.", "oposição."], gabarito: 'B', explicacao: "O gabarito oficial é sustentado pela alternativa correta: “adição.”. Em valor semântico de conjunção comparativa, essa opção é a única que traduz fielmente a regra gramatical, o comando do enunciado ou o procedimento computacional exigido pela banca.",
+    erroComum: 'Confundir a interpretação gramatical ou o procedimento computacional cobrado com regras próximas.',
+    conceito: "Valor semântico de conjunção comparativa cobrado no caderno oficial de Conhecimentos Gerais.", armadilha: 'As alternativas exploram reescritas, classificações ou comandos parcialmente corretos.',
+    estrategia: 'Retorne ao texto-base ou execute mentalmente o procedimento indicado antes de comparar as alternativas.',
+  }),
+  itemSdspe2016Cg({
+    numero: 8, disciplinaId: 'portugues', disciplinaNome: 'Língua Portuguesa', topicoId: 'sdspe2016cg-q8', topicoNome: "Classe morfossintática de palavras", enunciado: "Assinale a opção na qual a palavra apresentada no texto CG1A01BBB classifica-se, do ponto de vista morfossintático, como advérbio.",
+    alternativas: ["“historicamente” (R.13)", "“modo” (R.15)", "“intenso” (R.30)", "“muitas” (R.1)", "“quando” (R.11)"], gabarito: 'A', explicacao: "O gabarito oficial é sustentado pela alternativa correta: ““historicamente” (R.13)”. Em classe morfossintática de palavras, essa opção é a única que traduz fielmente a regra gramatical, o comando do enunciado ou o procedimento computacional exigido pela banca.",
+    erroComum: 'Confundir a interpretação gramatical ou o procedimento computacional cobrado com regras próximas.',
+    conceito: "Classe morfossintática de palavras cobrado no caderno oficial de Conhecimentos Gerais.", armadilha: 'As alternativas exploram reescritas, classificações ou comandos parcialmente corretos.',
+    estrategia: 'Retorne ao texto-base ou execute mentalmente o procedimento indicado antes de comparar as alternativas.',
+  }),
+  itemSdspe2016Cg({
+    numero: 9, disciplinaId: 'portugues', disciplinaNome: 'Língua Portuguesa', topicoId: 'sdspe2016cg-q9', topicoNome: "Aviso e ofício no MRPR", enunciado: "De acordo com o Manual de Redação da Presidência da República (MRPR), o aviso e o ofício são",
+    alternativas: ["modalidades de comunicação entre unidades administrativas de um mesmo órgão.", "instrumentos de comunicação oficial entre os chefes dos poderes públicos.", "documentos que compartilham a mesma diagramação, uma vez que seguem o padrão ofício.", "expedientes utilizados para o tratamento de assuntos oficiais entre órgãos da administração pública e particulares.", "correspondências usualmente remetidas por particulares a órgãos do serviço público."], gabarito: 'C', explicacao: "O gabarito oficial é sustentado pela alternativa correta: “documentos que compartilham a mesma diagramação, uma vez que seguem o padrão ofício.”. Em aviso e ofício no mrpr, essa opção é a única que traduz fielmente a regra gramatical, o comando do enunciado ou o procedimento computacional exigido pela banca.",
+    erroComum: 'Confundir a interpretação gramatical ou o procedimento computacional cobrado com regras próximas.',
+    conceito: "Aviso e ofício no MRPR cobrado no caderno oficial de Conhecimentos Gerais.", armadilha: 'As alternativas exploram reescritas, classificações ou comandos parcialmente corretos.',
+    estrategia: 'Retorne ao texto-base ou execute mentalmente o procedimento indicado antes de comparar as alternativas.',
+  }),
+  itemSdspe2016Cg({
+    numero: 10, disciplinaId: 'portugues', disciplinaNome: 'Língua Portuguesa', topicoId: 'sdspe2016cg-q10', topicoNome: "Vocativo em expediente oficial", enunciado: "Considerando as disposições do MRPR, assinale a opção que apresenta o vocativo adequado para ser empregado em um expediente cujo destinatário seja um delegado de polícia civil.",
+    alternativas: ["Magnífico Delegado,", "Digníssimo Delegado,", "Senhor Delegado,", "Excelentíssimo Senhor Delegado,", "Ilustríssimo Senhor Delegado,"], gabarito: 'C', explicacao: "O gabarito oficial é sustentado pela alternativa correta: “Senhor Delegado,”. Em vocativo em expediente oficial, essa opção é a única que traduz fielmente a regra gramatical, o comando do enunciado ou o procedimento computacional exigido pela banca.",
+    erroComum: 'Confundir a interpretação gramatical ou o procedimento computacional cobrado com regras próximas.',
+    conceito: "Vocativo em expediente oficial cobrado no caderno oficial de Conhecimentos Gerais.", armadilha: 'As alternativas exploram reescritas, classificações ou comandos parcialmente corretos.',
+    estrategia: 'Retorne ao texto-base ou execute mentalmente o procedimento indicado antes de comparar as alternativas.',
+  }),
+  itemSdspe2016Cg({
+    numero: 12, disciplinaId: 'portugues', disciplinaNome: 'Língua Portuguesa', topicoId: 'sdspe2016cg-q12', topicoNome: "Fecho de comunicação oficial", enunciado: "Considerando que, conforme o MRPR, a finalidade do fecho de comunicações oficiais é arrematar o texto e saudar o destinatário, assinale a opção que contém o fecho a ser empregado corretamente em correspondência oficial a ser subscrita por um delegado de polícia civil e remetida para o secretário de Defesa Social do Estado de Pernambuco.",
+    alternativas: ["Gentilmente,", "Respeitosamente,", "Cordialmente,", "Sinceramente,", "Atenciosamente,"], gabarito: 'B', explicacao: "O gabarito oficial é sustentado pela alternativa correta: “Respeitosamente,”. Em fecho de comunicação oficial, essa opção é a única que traduz fielmente a regra gramatical, o comando do enunciado ou o procedimento computacional exigido pela banca.",
+    erroComum: 'Confundir a interpretação gramatical ou o procedimento computacional cobrado com regras próximas.',
+    conceito: "Fecho de comunicação oficial cobrado no caderno oficial de Conhecimentos Gerais.", armadilha: 'As alternativas exploram reescritas, classificações ou comandos parcialmente corretos.',
+    estrategia: 'Retorne ao texto-base ou execute mentalmente o procedimento indicado antes de comparar as alternativas.',
+  }),
+  itemSdspe2016Cg({
+    numero: 13, disciplinaId: 'informatica', disciplinaNome: 'Informática', topicoId: 'sdspe2016cg-q13', topicoNome: "Compartilhamento e edição no Excel", enunciado: "Utilizando o Excel 2010, um analista desenvolveu e compartilhou com os demais servidores de sua seção de trabalho uma planilha eletrônica que pode ser editada por todos os servidores e que, ainda, permite a identificação do usuário responsável por realizar a última modificação. Para compartilhar suas atualizações individuais na planilha, o analista tem de selecionar a opção correspondente em Compartilhar Pasta de Trabalho, do menu Revisão, do Excel 2010. Com relação a essa situação hipotética, assinale a opção correta.",
+    alternativas: ["Caso dois servidores editem a mesma célula, será impossível resolver conflitos de edição.", "Dois ou mais servidores não poderão editar o mesmo arquivo simultaneamente.", "Se um servidor acessar a planilha para edição, este procedimento causará o bloqueio do arquivo, de modo que outro servidor não poderá abri-lo, ainda que seja somente para consulta.", "O Word é o único programa do Microsoft Office que permite que mais de um usuário edite, simultaneamente, arquivos de texto.", "A planilha poderá ser editada por mais de um servidor simultaneamente."], gabarito: 'E', explicacao: "O gabarito oficial é sustentado pela alternativa correta: “A planilha poderá ser editada por mais de um servidor simultaneamente.”. Em compartilhamento e edição no excel, essa opção é a única que traduz fielmente a regra gramatical, o comando do enunciado ou o procedimento computacional exigido pela banca.",
+    erroComum: 'Confundir a interpretação gramatical ou o procedimento computacional cobrado com regras próximas.',
+    conceito: "Compartilhamento e edição no Excel cobrado no caderno oficial de Conhecimentos Gerais.", armadilha: 'As alternativas exploram reescritas, classificações ou comandos parcialmente corretos.',
+    estrategia: 'Retorne ao texto-base ou execute mentalmente o procedimento indicado antes de comparar as alternativas.',
+  }),
+  itemSdspe2016Cg({
+    numero: 14, disciplinaId: 'informatica', disciplinaNome: 'Informática', topicoId: 'sdspe2016cg-q14', topicoNome: "Google Drive e sincronização", enunciado: "Dois analistas, que compartilham a mesma estação de trabalho ao longo do dia — um no turno matutino e outro no turno vespertino —, utilizam a versão mais recente do Google Chrome e desejam que esse navegador memorize os dados de formulários dos sistemas web do órgão em que atuam, sem que as senhas desses formulários sejam memorizadas. Considerando essa situação hipotética, assinale a opção correta.",
+    alternativas: ["É possível configurar o browser para memorizar dados dos formulários, entretanto isso implica necessariamente o armazenamento das respectivas senhas, ainda que de modo independente para cada analista.", "Não é possível memorizar nomes de usuários e senhas para cada analista individualmente, visto que o navegador em questão armazena os dados de formulários no mesmo local, independentemente do perfil do usuário na estação de trabalho.", "Cada analista deve, ao fim de seu turno, limpar os dados de navegação e de privacidade para evitar sobreposição e compartilhamento de dados dos formulários no navegador, pois independentemente da configuração os dados do browser são únicos para todos os usuários que acessem a estação.", "Não é possível realizar quaisquer configurações adicionais no navegador, uma vez que este, necessariamente, armazena dados e senhas de formulários.", "É possível configurar o browser para memorizar dados dos formulários e não armazenar senhas de modo independente para cada analista."], gabarito: 'E', explicacao: "O gabarito oficial é sustentado pela alternativa correta: “É possível configurar o browser para memorizar dados dos formulários e não armazenar senhas de modo independente para cada analista.”. Em google drive e sincronização, essa opção é a única que traduz fielmente a regra gramatical, o comando do enunciado ou o procedimento computacional exigido pela banca.",
+    erroComum: 'Confundir a interpretação gramatical ou o procedimento computacional cobrado com regras próximas.',
+    conceito: "Google Drive e sincronização cobrado no caderno oficial de Conhecimentos Gerais.", armadilha: 'As alternativas exploram reescritas, classificações ou comandos parcialmente corretos.',
+    estrategia: 'Retorne ao texto-base ou execute mentalmente o procedimento indicado antes de comparar as alternativas.',
+  }),
+  itemSdspe2016Cg({
+    numero: 15, disciplinaId: 'informatica', disciplinaNome: 'Informática', topicoId: 'sdspe2016cg-q15', topicoNome: "Perfis de usuário no Windows", enunciado: "Considerando que diversos usuários compartilham uma estação de trabalho na qual está instalado o Windows 8.1 e que, para acessar a rede e o sistema, é necessário realizar a autenticação por meio de nome de usuário e senha, assinale a opção correta.",
+    alternativas: ["Cada usuário pode utilizar seu nome de usuário e senha particular para acessar a rede, entretanto todos os usuários devem utilizar o mesmo nome de usuário e a mesma senha para acessar o sistema, uma vez que não é possível criar atalhos para o mesmo sistema em perfis distintos na estação.", "Cada usuário pode acessar a rede usando nome de usuário e senha distintos daqueles usados para acessar o sistema.", "Como não é possível criar perfis distintos para cada usuário, a estação de trabalho deve ser configurada para solicitar apenas senha no sistema, e não senha de rede.", "Para cada usuário, o nome da conta e a senha devem ser os mesmos para realizar a autenticação no sistema e na rede.", "Para que os usuários acessem o sistema instalado na estação de trabalho, deve haver usuário e senha únicos e iguais para todos."], gabarito: 'B', explicacao: "O gabarito oficial é sustentado pela alternativa correta: “Cada usuário pode acessar a rede usando nome de usuário e senha distintos daqueles usados para acessar o sistema.”. Em perfis de usuário no windows, essa opção é a única que traduz fielmente a regra gramatical, o comando do enunciado ou o procedimento computacional exigido pela banca.",
+    erroComum: 'Confundir a interpretação gramatical ou o procedimento computacional cobrado com regras próximas.',
+    conceito: "Perfis de usuário no Windows cobrado no caderno oficial de Conhecimentos Gerais.", armadilha: 'As alternativas exploram reescritas, classificações ou comandos parcialmente corretos.',
+    estrategia: 'Retorne ao texto-base ou execute mentalmente o procedimento indicado antes de comparar as alternativas.',
+  }),
+  itemSdspe2016Cg({
+    numero: 16, disciplinaId: 'informatica', disciplinaNome: 'Informática', topicoId: 'sdspe2016cg-q16', topicoNome: "Comandos Linux de monitoramento", enunciado: "Para aferir o uso da CPU e da memória de uma estação de trabalho instalada com Linux, deve(m) ser utilizado(s) o(s) comando(s)",
+    alternativas: ["top.", "system.", "proc e mem.", "cpu e memory.", "fs e du."], gabarito: 'A', explicacao: "O gabarito oficial é sustentado pela alternativa correta: “top.”. Em comandos linux de monitoramento, essa opção é a única que traduz fielmente a regra gramatical, o comando do enunciado ou o procedimento computacional exigido pela banca.",
+    erroComum: 'Confundir a interpretação gramatical ou o procedimento computacional cobrado com regras próximas.',
+    conceito: "Comandos Linux de monitoramento cobrado no caderno oficial de Conhecimentos Gerais.", armadilha: 'As alternativas exploram reescritas, classificações ou comandos parcialmente corretos.',
+    estrategia: 'Retorne ao texto-base ou execute mentalmente o procedimento indicado antes de comparar as alternativas.',
+  }),
+  itemSdspe2016Cg({
+    numero: 17, disciplinaId: 'informatica', disciplinaNome: 'Informática', topicoId: 'sdspe2016cg-q17', topicoNome: "Operadores de pesquisa Google", enunciado: "Assinale a opção que apresenta corretamente o texto que, ao ser digitado no sítio de buscas Google, permite localizar, na web, arquivos no formato pdf que contenham a frase “valorização do policial civil”, mas não contenham o vocábulo “concurso”.",
+    alternativas: ["‘valorização do policial civil’ without ‘concurso’ type(pdf)", "‘valorização do policial civil’ no:concurso archive(pdf)", "“valorização do policial civil” not(concurso) in:pdf", "“Valorização do Policial Civil.” -concurso filetype:pdf", "valorização and do and policial and civil exclude(concurso) in:pdf"], gabarito: 'D', explicacao: "O gabarito oficial é sustentado pela alternativa correta: ““Valorização do Policial Civil.” -concurso filetype:pdf”. Em operadores de pesquisa google, essa opção é a única que traduz fielmente a regra gramatical, o comando do enunciado ou o procedimento computacional exigido pela banca.",
+    erroComum: 'Confundir a interpretação gramatical ou o procedimento computacional cobrado com regras próximas.',
+    conceito: "Operadores de pesquisa Google cobrado no caderno oficial de Conhecimentos Gerais.", armadilha: 'As alternativas exploram reescritas, classificações ou comandos parcialmente corretos.',
+    estrategia: 'Retorne ao texto-base ou execute mentalmente o procedimento indicado antes de comparar as alternativas.',
+  }),
+  itemSdspe2016Cg({
+    numero: 18, disciplinaId: 'informatica', disciplinaNome: 'Informática', topicoId: 'sdspe2016cg-q18', topicoNome: "Formatação de parágrafos no Writer", enunciado: "Assinale a opção que apresenta corretamente os passos que devem ser executados no BrOffice Writer para que os parágrafos de um texto selecionado sejam formatados com avanço de 2 cm na primeira linha e espaçamento 12 entre eles.",
+    alternativas: ["Acessar o menu Editar, selecionar a opção Texto e inserir os valores desejados no campo Recuos e Espaçamento.", "Acessar o menu Formatar, selecionar a opção Parágrafo e inserir os valores desejados no campo Recuos e Espaçamento.", "Acessar o menu Formatar, selecionar a opção Texto e inserir os valores desejados no campo Espaçamento.", "Acessar o menu Editar, selecionar a opção Recuos e inserir os valores desejados no campo Recuos e Espaçamento.", "Pressionar, no início da primeira linha, a tecla Tab e, em seguida, a tecla Enter duas vezes após o primeiro parágrafo do texto selecionado. Assim, o Writer repetirá essa ação para os demais parágrafos selecionados."], gabarito: 'B', explicacao: "O gabarito oficial é sustentado pela alternativa correta: “Acessar o menu Formatar, selecionar a opção Parágrafo e inserir os valores desejados no campo Recuos e Espaçamento.”. Em formatação de parágrafos no writer, essa opção é a única que traduz fielmente a regra gramatical, o comando do enunciado ou o procedimento computacional exigido pela banca.",
+    erroComum: 'Confundir a interpretação gramatical ou o procedimento computacional cobrado com regras próximas.',
+    conceito: "Formatação de parágrafos no Writer cobrado no caderno oficial de Conhecimentos Gerais.", armadilha: 'As alternativas exploram reescritas, classificações ou comandos parcialmente corretos.',
+    estrategia: 'Retorne ao texto-base ou execute mentalmente o procedimento indicado antes de comparar as alternativas.',
+  }),
+  itemSdspe2016Cg({
+    numero: 19, disciplinaId: 'informatica', disciplinaNome: 'Informática', topicoId: 'sdspe2016cg-q19', topicoNome: "Armazenamento em nuvem", enunciado: "Um usuário instalou e configurou, em uma estação de trabalho do órgão onde atua, um aplicativo de disco virtual, que permite armazenamento de dados em nuvem (Cloud storage), e sincronizou uma pasta que continha apenas um arquivo nomeado como xyz.doc. Em seguida, ele inseriu três arquivos nessa pasta e modificou o conteúdo do arquivo xyz.doc. Posteriormente, esse usuário configurou, em um computador na sua residência, o mesmo aplicativo com a mesma conta utilizada no seu trabalho, mas não realizou quaisquer edições ou inserção de arquivos na referida pasta. Com base nas informações apresentadas nessa situação hipotética, é correto afirmar que, no computador na residência do usuário, a pasta utilizada para sincronizar os dados conterá",
+    alternativas: ["quatro arquivos, porém o arquivo xyz.doc não conterá as modificações realizadas no órgão, uma vez que cloud storage sincroniza inserções, e não atualizações.", "somente o arquivo xyz.doc sem as modificações realizadas no órgão, uma vez que cloud storage sincroniza apenas arquivos que já existiam antes da instalação e da configuração do programa.", "somente o arquivo xyz.doc com as modificações realizadas no órgão, uma vez que cloud storage sincroniza apenas arquivos que já existiam antes da instalação e da configuração do programa com suas devidas atualizações.", "quatro arquivos, incluindo o arquivo xyz.doc com as modificações realizadas no órgão em que o usuário atua.", "três arquivos, uma vez que cloud storage sincroniza apenas arquivos inseridos após a instalação e a configuração do programa."], gabarito: 'D', explicacao: "O gabarito oficial é sustentado pela alternativa correta: “quatro arquivos, incluindo o arquivo xyz.doc com as modificações realizadas no órgão em que o usuário atua.”. Em armazenamento em nuvem, essa opção é a única que traduz fielmente a regra gramatical, o comando do enunciado ou o procedimento computacional exigido pela banca.",
+    erroComum: 'Confundir a interpretação gramatical ou o procedimento computacional cobrado com regras próximas.',
+    conceito: "Armazenamento em nuvem cobrado no caderno oficial de Conhecimentos Gerais.", armadilha: 'As alternativas exploram reescritas, classificações ou comandos parcialmente corretos.',
+    estrategia: 'Retorne ao texto-base ou execute mentalmente o procedimento indicado antes de comparar as alternativas.',
+  }),
+  itemSdspe2016Cg({
+    numero: 20, disciplinaId: 'informatica', disciplinaNome: 'Informática', topicoId: 'sdspe2016cg-q20', topicoNome: "Criação de pastas no Windows", enunciado: "Um usuário deseja criar no Windows 10 as cinco pastas e subpastas, conforme apresentado a seguir. C:\\MeusDocumentos\\Furto C:\\MeusDocumentos\\BOs C:\\MeusDocumentos\\BOs\\Homicidios C:\\MeusDocumentos\\BOs\\Roubo C:\\MeusDocumentos\\BOs\\Furto Considerando-se que todas as pastas sejam configuradas para guardar documentos e possuam permissão de escrita e leitura para todos os usuários da estação de trabalho, assinale a opção correta.",
+    alternativas: ["A quinta estrutura apresentada não poderá ser criada, se as pastas forem criadas na ordem apresentada.", "A primeira estrutura apresentada será imune a pragas virtuais, devido ao fato de ser uma pasta-raiz.", "É possível criar todas as pastas e subpastas apresentadas, mas não será possível inserir nas pastas e nas subpastas arquivos do tipo imagem.", "É possível criar a estrutura apresentada, mas, caso não haja proteção adequada, os arquivos inseridos em todas pastas e subpastas estarão suscetíveis a infecção por pragas virtuais.", "Não é possível sincronizar essas pastas por meio de cloud storage, visto que armazenamentos na nuvem não suportam estrutura com subpastas."], gabarito: 'D', explicacao: "O gabarito oficial é sustentado pela alternativa correta: “É possível criar a estrutura apresentada, mas, caso não haja proteção adequada, os arquivos inseridos em todas pastas e subpastas estarão suscetíveis a infecção por pragas virtuais.”. Em criação de pastas no windows, essa opção é a única que traduz fielmente a regra gramatical, o comando do enunciado ou o procedimento computacional exigido pela banca.",
+    erroComum: 'Confundir a interpretação gramatical ou o procedimento computacional cobrado com regras próximas.',
+    conceito: "Criação de pastas no Windows cobrado no caderno oficial de Conhecimentos Gerais.", armadilha: 'As alternativas exploram reescritas, classificações ou comandos parcialmente corretos.',
+    estrategia: 'Retorne ao texto-base ou execute mentalmente o procedimento indicado antes de comparar as alternativas.',
+  }),
+];
+
 export const QUESTOES_REAIS_OFICIAIS: Questao[] = [
   ...QUESTOES_REAIS_FGV_PCRN_2020_AGENTE_ESCRIVAO_Q1_Q10,
   ...QUESTOES_REAIS_FGV_PCRN_2020_AGENTE_ESCRIVAO_Q11_Q20,
@@ -44372,6 +44526,7 @@ export const QUESTOES_REAIS_OFICIAIS: Questao[] = [
   ...QUESTOES_REAIS_PCPE_2023_DELEGADO_Q1_Q20,
   ...QUESTOES_REAIS_PCPE_2023_DELEGADO_Q21_Q40,
   ...QUESTOES_REAIS_PCPE_2023_DELEGADO_Q41_Q60,
+  ...QUESTOES_REAIS_SDSPE_2016_CG_Q1_Q20,
   ...QUESTOES_REAIS_FGV_PCRJ_2021_PERITO_LEGISTA_Q1_Q10,
   ...QUESTOES_REAIS_FGV_PCRJ_2021_PERITO_LEGISTA_Q11_Q20,
   ...QUESTOES_REAIS_FGV_PCRJ_2021_PERITO_LEGISTA_Q21_Q30,
