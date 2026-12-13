@@ -169,6 +169,7 @@ import {
   QUESTOES_REAIS_PCDF_2026_DELEGADO_Q81_Q100_VALIDOS,
   QUESTOES_REAIS_PCDF_2026_DELEGADO_Q101_Q120_VALIDOS,
   QUESTOES_REAIS_PCRJ_2021_DELEGADO_Q1_Q10_VALIDAS,
+  QUESTOES_REAIS_PCRJ_2021_DELEGADO_Q11_Q20_VALIDAS,
   QUESTOES_REAIS_PMRO_2022_OFICIAL_Q11_Q20,
   QUESTOES_REAIS_SDSPE_2016_DELEGADO_Q61_Q80,
   QUESTOES_REAIS_SDSPE_2016_DELEGADO_Q41_Q60,
@@ -7895,6 +7896,14 @@ const CADERNOS_COMPLETOS_RAW: CadernoCompletoRaw[] = [
     textosBase: [{ id: 'txt-real-pcrj2021-delegado-q1-q10', titulo: 'Questões 1–10 — Direito Penal e legislação especial', referencia: 'Caderno oficial Cebraspe PC/RJ 2021 — Delegado de Polícia', categoria: 'LEGISLACAO_ESPECIAL', paragrafos: ['Recorte com as dez primeiras questões objetivas oficiais.', 'As situações hipotéticas longas foram preservadas como texto-base das questões.', 'Gabaritos conferidos contra o gabarito definitivo oficial.'] }],
     blocos: [{ id: 'bloco-real-pcrj2021-delegado-q1-q10', nome: 'Questões 1–10 — Direito Penal', descricao: 'Insignificância tributária, armas, crimes patrimoniais, aborto, imunidade diplomática e Lei Antidrogas.', notaMinimaBloco: 5, questoesIds: QUESTOES_REAIS_PCRJ_2021_DELEGADO_Q1_Q10_VALIDAS.map((q) => q.id) }],
     questoes: QUESTOES_REAIS_PCRJ_2021_DELEGADO_Q1_Q10_VALIDAS.map((q) => ({ ...q, textoBaseId: 'txt-real-pcrj2021-delegado-q1-q10', blocoId: 'bloco-real-pcrj2021-delegado-q1-q10' })),
+  },
+  {
+    id: 'caderno-real-pcrj2021-delegado-q11-q20', concursoId: 'pcma-investigador', titulo: 'Simulado Real PC/RJ Delegado 2021 — questões 11 a 20',
+    subtitulo: 'Recorte oficial verificado Cebraspe de Direito Penal e legislação especial.',
+    banca: 'CEBRASPE / CESPE', anoReferencia: 2021, formato: 'MULTIPLA_ESCOLHA', duracaoMinutos: 20, fatorPenalidade: 0, notaCortePercentual: 50,
+    textosBase: [{ id: 'txt-real-pcrj2021-delegado-q11-q20', titulo: 'Questões 11–20 — Direito Penal e legislação especial', referencia: 'Caderno oficial Cebraspe PC/RJ 2021 — Delegado de Polícia', categoria: 'LEGISLACAO_ESPECIAL', paragrafos: ['Recorte com questões oficiais de crimes patrimoniais, sexuais, funcionais e violência doméstica.', 'As situações hipotéticas longas foram preservadas como texto-base das questões.', 'Gabaritos conferidos contra o gabarito definitivo oficial.'] }],
+    blocos: [{ id: 'bloco-real-pcrj2021-delegado-q11-q20', nome: 'Questões 11–20 — Direito Penal', descricao: 'Estatuto do Torcedor, Maria da Penha, organizações criminosas, crimes funcionais e sexuais.', notaMinimaBloco: 5, questoesIds: QUESTOES_REAIS_PCRJ_2021_DELEGADO_Q11_Q20_VALIDAS.map((q) => q.id) }],
+    questoes: QUESTOES_REAIS_PCRJ_2021_DELEGADO_Q11_Q20_VALIDAS.map((q) => ({ ...q, textoBaseId: 'txt-real-pcrj2021-delegado-q11-q20', blocoId: 'bloco-real-pcrj2021-delegado-q11-q20' })),
   },
   {
     id: 'caderno-real-pcal2021-agente-q101-q110', concursoId: 'pcma-investigador', titulo: 'Simulado Real PC/AL Agente 2021 — q101 a q110',
