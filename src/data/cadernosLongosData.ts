@@ -102,6 +102,7 @@ import {
   QUESTOES_REAIS_PCAL_2021_AGENTE_Q11_Q20_VALIDOS,
   QUESTOES_REAIS_PCAL_2021_AGENTE_Q21_Q30,
   QUESTOES_REAIS_PCAL_2021_AGENTE_Q31_Q40_VALIDOS,
+  QUESTOES_REAIS_PCAL_2021_AGENTE_Q41_Q50_VALIDOS,
   QUESTOES_REAIS_SDSPE_2016_DELEGADO_Q61_Q80,
   QUESTOES_REAIS_SDSPE_2016_DELEGADO_Q41_Q60,
   QUESTOES_REAIS_SDSPE_2016_DELEGADO_Q21_Q40,
@@ -7316,6 +7317,14 @@ const CADERNOS_COMPLETOS_RAW: CadernoCompletoRaw[] = [
     textosBase: [{ id: 'txt-real-pcal2021-agente-q11-q20', titulo: 'Itens 11 a 20', referencia: 'Matriz oficial Cebraspe PC/AL Agente 2021 — itens 11 a 20', categoria: 'PORTUGUES', paragrafos: ['Itens válidos incluídos: 11, 13 a 19; excluídos 12 e 20 por anulação oficial.', 'Os textos oficiais de Ronda no Bairro e folclore alagoano acompanham os respectivos itens.', 'Gabarito definitivo oficial Cebraspe verificado nos itens válidos.'] }],
     blocos: [{ id: 'bloco-real-pcal2021-agente-q11-q20', nome: 'Itens 11–20 válidos — Língua Portuguesa', descricao: 'Interpretação, tipologia, pontuação, concordância e coesão.', notaMinimaBloco: 5, questoesIds: QUESTOES_REAIS_PCAL_2021_AGENTE_Q11_Q20_VALIDOS.map((q) => q.id) }],
     questoes: QUESTOES_REAIS_PCAL_2021_AGENTE_Q11_Q20_VALIDOS.map((q) => ({ ...q, textoBaseId: 'txt-real-pcal2021-agente-q11-q20', blocoId: 'bloco-real-pcal2021-agente-q11-q20' })),
+  },
+  {
+    id: 'caderno-real-pcal2021-agente-q41-q50', concursoId: 'pcma-investigador', titulo: 'Simulado Real PC/AL Agente 2021 — q41 a q50',
+    subtitulo: 'Recorte oficial verificado Cebraspe do cargo Agente de Polícia: redes de computadores, organização de arquivos e segurança da informação.',
+    banca: 'CEBRASPE / CESPE', anoReferencia: 2021, formato: 'CERTO_ERRADO', duracaoMinutos: 25, fatorPenalidade: 1, notaCortePercentual: 50,
+    textosBase: [{ id: 'txt-real-pcal2021-agente-q41-q50', titulo: 'Itens 41 a 50', referencia: 'Matriz oficial Cebraspe PC/AL Agente 2021 — itens 41 a 50', categoria: 'LEGISLACAO_ESPECIAL', paragrafos: ['Itens válidos incluídos: 41 a 47, 49 e 50; excluído 48 por anulação oficial.', 'Os itens são autoportantes e não dependem de texto-base adicional.', 'Gabarito definitivo oficial Cebraspe verificado nos itens válidos.'] }],
+    blocos: [{ id: 'bloco-real-pcal2021-agente-q41-q50', nome: 'Itens 41–50 válidos — Informática', descricao: 'Redes, computação em nuvem, arquivos e segurança contra malware.', notaMinimaBloco: 5, questoesIds: QUESTOES_REAIS_PCAL_2021_AGENTE_Q41_Q50_VALIDOS.map((q) => q.id) }],
+    questoes: QUESTOES_REAIS_PCAL_2021_AGENTE_Q41_Q50_VALIDOS.map((q) => ({ ...q, textoBaseId: 'txt-real-pcal2021-agente-q41-q50', blocoId: 'bloco-real-pcal2021-agente-q41-q50' })),
   },
   {
     id: 'caderno-real-pcal2021-agente-q31-q40', concursoId: 'pcma-investigador', titulo: 'Simulado Real PC/AL Agente 2021 — q31 a q40',

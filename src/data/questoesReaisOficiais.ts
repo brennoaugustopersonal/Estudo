@@ -47377,6 +47377,72 @@ export const QUESTOES_REAIS_PCAL_2021_AGENTE_Q31_Q40_VALIDOS: Questao[] = [
   }),
 ];
 
+export const QUESTOES_REAIS_PCAL_2021_AGENTE_Q41_Q50_VALIDOS: Questao[] = [
+  itemPcal2021Agente({
+    numero: 41, disciplinaId: 'legislacao-especial', disciplinaNome: 'Legislação Especial', topicoId: 'pcal2021agente-i41', topicoNome: "Programa Nacional de Direitos Humanos", enunciado: "O Brasil ainda não possui um programa nacional de direitos humanos, com regras estabelecidas, de modo que está obrigado a garantir apenas os direitos expressos na Constituição Federal de 1988.",
+    gabarito: 'E', explicacao: "O item está ERRADO porque o Brasil possui programa nacional de direitos humanos; a assertiva nega indevidamente essa existência.",
+    erroComum: 'Responder por senso comum sem verificar conceitos técnicos e limites exatos.',
+    conceito: "Programa Nacional de Direitos Humanos cobrado em item Certo/Errado da matriz oficial.", armadilha: 'A banca inverte conceitos técnicos e usa números próximos aos limites reais para induzir erro.',
+    estrategia: 'Verifique o conceito técnico exato e desconfie de inversões entre tecnologias ou limites numéricos.',
+  }),
+  itemPcal2021Agente({
+    numero: 42, disciplinaId: 'legislacao-especial', disciplinaNome: 'Legislação Especial', topicoId: 'pcal2021agente-i42', topicoNome: "Direitos fundamentais e alinhamento internacional", enunciado: "A inserção de regras sobre os direitos fundamentais na Constituição Federal de 1988 alinhou o Brasil com a comunidade internacional no que se refere ao tratamento desse assunto.",
+    gabarito: 'C', explicacao: "O item está CERTO porque a inclusão de direitos fundamentais na Constituição aproximou o Brasil do tratamento internacional dos direitos humanos.",
+    erroComum: 'Responder por senso comum sem verificar conceitos técnicos e limites exatos.',
+    conceito: "Direitos fundamentais e alinhamento internacional cobrado em item Certo/Errado da matriz oficial.", armadilha: 'A banca inverte conceitos técnicos e usa números próximos aos limites reais para induzir erro.',
+    estrategia: 'Verifique o conceito técnico exato e desconfie de inversões entre tecnologias ou limites numéricos.',
+  }),
+  itemPcal2021Agente({
+    numero: 43, disciplinaId: 'informatica', disciplinaNome: 'Informática', topicoId: 'pcal2021agente-i43', topicoNome: "Conceito de rede metropolitana", enunciado: "Rede metropolitana (MAN) é aquela que abrange uma grande área geográfica — com frequência um país ou continente — e contém um conjunto de máquinas cuja finalidade é executar os programas (ou seja, as aplicações) do usuário.",
+    gabarito: 'E', explicacao: "O item está ERRADO porque rede que abrange país ou continente é WAN; MAN abrange área metropolitana.",
+    erroComum: 'Responder por senso comum sem verificar conceitos técnicos e limites exatos.',
+    conceito: "Conceito de rede metropolitana cobrado em item Certo/Errado da matriz oficial.", armadilha: 'A banca inverte conceitos técnicos e usa números próximos aos limites reais para induzir erro.',
+    estrategia: 'Verifique o conceito técnico exato e desconfie de inversões entre tecnologias ou limites numéricos.',
+  }),
+  itemPcal2021Agente({
+    numero: 44, disciplinaId: 'informatica', disciplinaNome: 'Informática', topicoId: 'pcal2021agente-i44', topicoNome: "Características do cabo coaxial", enunciado: "Denomina-se cabo coaxial, em uma rede de comunicação, o tipo de mídia de comunicação que realiza a conexão entre pontos, é imune a ruídos elétricos e é responsável pela transmissão de dados com capacidade de largura de banda muito maior do que os pares trançados.",
+    gabarito: 'E', explicacao: "O item está ERRADO porque a imunidade a ruídos elétricos e a largura de banda muito superior são características da fibra óptica, não do cabo coaxial.",
+    erroComum: 'Responder por senso comum sem verificar conceitos técnicos e limites exatos.',
+    conceito: "Características do cabo coaxial cobrado em item Certo/Errado da matriz oficial.", armadilha: 'A banca inverte conceitos técnicos e usa números próximos aos limites reais para induzir erro.',
+    estrategia: 'Verifique o conceito técnico exato e desconfie de inversões entre tecnologias ou limites numéricos.',
+  }),
+  itemPcal2021Agente({
+    numero: 45, disciplinaId: 'informatica', disciplinaNome: 'Informática', topicoId: 'pcal2021agente-i45', topicoNome: "Sensibilidade a maiúsculas no Google", enunciado: "No sítio de buscas do Google, uma pesquisa pela expressão “CIDADE DE MACEIÓ”, em letras maiúsculas, ou pela expressão “Cidade de Maceió”, em letras minúsculas, retornará ao usuário resultados idênticos.",
+    gabarito: 'C', explicacao: "O item está CERTO porque a pesquisa do Google não diferencia maiúsculas de minúsculas nessa consulta.",
+    erroComum: 'Responder por senso comum sem verificar conceitos técnicos e limites exatos.',
+    conceito: "Sensibilidade a maiúsculas no Google cobrado em item Certo/Errado da matriz oficial.", armadilha: 'A banca inverte conceitos técnicos e usa números próximos aos limites reais para induzir erro.',
+    estrategia: 'Verifique o conceito técnico exato e desconfie de inversões entre tecnologias ou limites numéricos.',
+  }),
+  itemPcal2021Agente({
+    numero: 46, disciplinaId: 'informatica', disciplinaNome: 'Informática', topicoId: 'pcal2021agente-i46', topicoNome: "Computação em nuvem", enunciado: "A computação na nuvem (cloud computing) possibilita que aplicações executadas em servidores isolados sejam também executadas na nuvem (Internet) em um ambiente de larga escala e com o uso “elástico” de recursos.",
+    gabarito: 'C', explicacao: "O item está CERTO porque cloud computing permite execução escalável e uso elástico de recursos na Internet.",
+    erroComum: 'Responder por senso comum sem verificar conceitos técnicos e limites exatos.',
+    conceito: "Computação em nuvem cobrado em item Certo/Errado da matriz oficial.", armadilha: 'A banca inverte conceitos técnicos e usa números próximos aos limites reais para induzir erro.',
+    estrategia: 'Verifique o conceito técnico exato e desconfie de inversões entre tecnologias ou limites numéricos.',
+  }),
+  itemPcal2021Agente({
+    numero: 47, disciplinaId: 'informatica', disciplinaNome: 'Informática', topicoId: 'pcal2021agente-i47', topicoNome: "Limite de caracteres em nomes de arquivos", enunciado: "Em se tratando do sistema operacional Windows 10, os nomes de arquivos podem ter até 256 caracteres, desde que não incluam símbolos como os seguintes: ? \" / \\ < > * | : “.",
+    gabarito: 'E', explicacao: "O item está ERRADO porque o limite do nome do arquivo no Windows 10 é de 255 caracteres, não 256.",
+    erroComum: 'Responder por senso comum sem verificar conceitos técnicos e limites exatos.',
+    conceito: "Limite de caracteres em nomes de arquivos cobrado em item Certo/Errado da matriz oficial.", armadilha: 'A banca inverte conceitos técnicos e usa números próximos aos limites reais para induzir erro.',
+    estrategia: 'Verifique o conceito técnico exato e desconfie de inversões entre tecnologias ou limites numéricos.',
+  }),
+  itemPcal2021Agente({
+    numero: 49, disciplinaId: 'informatica', disciplinaNome: 'Informática', topicoId: 'pcal2021agente-i49', topicoNome: "Diferença entre vírus e worms", enunciado: "A grande diferença entre vírus e worms está na forma como eles se propagam: o vírus, ao contrário do worm, não se propaga por meio da inclusão de cópias de si mesmo em outros programas, mas pela execução direta de uma de suas cópias.",
+    gabarito: 'E', explicacao: "O item está ERRADO porque o item inverte a distinção: vírus se insere em outros programas, enquanto worms se propagam autonomamente.",
+    erroComum: 'Responder por senso comum sem verificar conceitos técnicos e limites exatos.',
+    conceito: "Diferença entre vírus e worms cobrado em item Certo/Errado da matriz oficial.", armadilha: 'A banca inverte conceitos técnicos e usa números próximos aos limites reais para induzir erro.',
+    estrategia: 'Verifique o conceito técnico exato e desconfie de inversões entre tecnologias ou limites numéricos.',
+  }),
+  itemPcal2021Agente({
+    numero: 50, disciplinaId: 'informatica', disciplinaNome: 'Informática', topicoId: 'pcal2021agente-i50', topicoNome: "Detecção heurística de malware", enunciado: "A heurística é um dos métodos de detecção das ferramentas antimalware — como antivírus, antirootkit e antispyware — que se baseiam nas estruturas, instruções e características que o código malicioso possui para identificá-lo.",
+    gabarito: 'C', explicacao: "O item está CERTO porque a heurística identifica código malicioso por estruturas, instruções e características suspeitas.",
+    erroComum: 'Responder por senso comum sem verificar conceitos técnicos e limites exatos.',
+    conceito: "Detecção heurística de malware cobrado em item Certo/Errado da matriz oficial.", armadilha: 'A banca inverte conceitos técnicos e usa números próximos aos limites reais para induzir erro.',
+    estrategia: 'Verifique o conceito técnico exato e desconfie de inversões entre tecnologias ou limites numéricos.',
+  }),
+];
+
 function itemPcce2025Delegado(args: Omit<ItemMcOficialInput, 'id' | 'concursoAlvo' | 'banca' | 'concursoOrigem' | 'cargoOrigem' | 'ano' | 'fonte'>): Questao {
   return itemMcOficial({
     ...args,
@@ -48073,6 +48139,7 @@ export const QUESTOES_REAIS_OFICIAIS: Questao[] = [
   ...QUESTOES_REAIS_PCAL_2021_AGENTE_Q11_Q20_VALIDOS,
   ...QUESTOES_REAIS_PCAL_2021_AGENTE_Q21_Q30,
   ...QUESTOES_REAIS_PCAL_2021_AGENTE_Q31_Q40_VALIDOS,
+  ...QUESTOES_REAIS_PCAL_2021_AGENTE_Q41_Q50_VALIDOS,
   ...QUESTOES_REAIS_SDSPE_2016_DELEGADO_Q61_Q80,
   ...QUESTOES_REAIS_SDSPE_2016_DELEGADO_Q41_Q60,
   ...QUESTOES_REAIS_SDSPE_2016_DELEGADO_Q21_Q40,
