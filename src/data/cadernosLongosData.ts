@@ -99,6 +99,7 @@ import {
   QUESTOES_REAIS_PCSE_2018_DELEGADO_CG_Q1_Q14,
   QUESTOES_REAIS_PCSE_2018_DELEGADO_CG_Q15_Q30,
   QUESTOES_REAIS_PCAL_2021_AGENTE_Q1_Q10,
+  QUESTOES_REAIS_PCAL_2021_AGENTE_Q11_Q20_VALIDOS,
   QUESTOES_REAIS_SDSPE_2016_DELEGADO_Q61_Q80,
   QUESTOES_REAIS_SDSPE_2016_DELEGADO_Q41_Q60,
   QUESTOES_REAIS_SDSPE_2016_DELEGADO_Q21_Q40,
@@ -7305,6 +7306,14 @@ const CADERNOS_COMPLETOS_RAW: CadernoCompletoRaw[] = [
     textosBase: [{ id: 'txt-real-pcal2021-agente-q1-q10', titulo: 'Itens 1 a 10', referencia: 'Matriz oficial Cebraspe PC/AL Agente 2021 — itens 1 a 10', categoria: 'PORTUGUES', paragrafos: ['Itens válidos incluídos: 1 a 10.', 'Os textos oficiais de polícia comunitária e Ronda no Bairro acompanham os respectivos itens.', 'Gabarito definitivo oficial Cebraspe verificado nos itens válidos.'] }],
     blocos: [{ id: 'bloco-real-pcal2021-agente-q1-q10', nome: 'Itens 1–10 — Língua Portuguesa', descricao: 'Interpretação, tipologia, pontuação, concordância e coesão.', notaMinimaBloco: 5, questoesIds: QUESTOES_REAIS_PCAL_2021_AGENTE_Q1_Q10.map((q) => q.id) }],
     questoes: QUESTOES_REAIS_PCAL_2021_AGENTE_Q1_Q10.map((q) => ({ ...q, textoBaseId: 'txt-real-pcal2021-agente-q1-q10', blocoId: 'bloco-real-pcal2021-agente-q1-q10' })),
+  },
+  {
+    id: 'caderno-real-pcal2021-agente-q11-q20', concursoId: 'pcma-investigador', titulo: 'Simulado Real PC/AL Agente 2021 — q11 a q20',
+    subtitulo: 'Recorte oficial verificado Cebraspe do cargo Agente de Polícia: Língua Portuguesa em textos sobre polícia comunitária e Ronda no Bairro.',
+    banca: 'CEBRASPE / CESPE', anoReferencia: 2021, formato: 'CERTO_ERRADO', duracaoMinutos: 25, fatorPenalidade: 1, notaCortePercentual: 50,
+    textosBase: [{ id: 'txt-real-pcal2021-agente-q11-q20', titulo: 'Itens 11 a 20', referencia: 'Matriz oficial Cebraspe PC/AL Agente 2021 — itens 11 a 20', categoria: 'PORTUGUES', paragrafos: ['Itens válidos incluídos: 11, 13 a 19; excluídos 12 e 20 por anulação oficial.', 'Os textos oficiais de Ronda no Bairro e folclore alagoano acompanham os respectivos itens.', 'Gabarito definitivo oficial Cebraspe verificado nos itens válidos.'] }],
+    blocos: [{ id: 'bloco-real-pcal2021-agente-q11-q20', nome: 'Itens 11–20 válidos — Língua Portuguesa', descricao: 'Interpretação, tipologia, pontuação, concordância e coesão.', notaMinimaBloco: 5, questoesIds: QUESTOES_REAIS_PCAL_2021_AGENTE_Q11_Q20_VALIDOS.map((q) => q.id) }],
+    questoes: QUESTOES_REAIS_PCAL_2021_AGENTE_Q11_Q20_VALIDOS.map((q) => ({ ...q, textoBaseId: 'txt-real-pcal2021-agente-q11-q20', blocoId: 'bloco-real-pcal2021-agente-q11-q20' })),
   },
 
 ];
