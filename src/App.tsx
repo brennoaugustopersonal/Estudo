@@ -5,20 +5,52 @@ import { TutorChatModal } from './components/TutorChatModal';
 import { MedalIcon } from './components/MedalIcon';
 import { X } from 'lucide-react';
 
-const PerformanceDashboard = lazy(() => import('./components/PerformanceDashboard').then((m) => ({ default: m.PerformanceDashboard })));
-const EditalMatrixView = lazy(() => import('./components/EditalMatrixView').then((m) => ({ default: m.EditalMatrixView })));
-const LessonView = lazy(() => import('./components/LessonView').then((m) => ({ default: m.LessonView })));
-const QuestionSolverView = lazy(() => import('./components/QuestionSolverView').then((m) => ({ default: m.QuestionSolverView })));
-const SimuladoView = lazy(() => import('./components/SimuladoView').then((m) => ({ default: m.SimuladoView })));
-const SpacedReviewView = lazy(() => import('./components/SpacedReviewView').then((m) => ({ default: m.SpacedReviewView })));
-const BancaProfileView = lazy(() => import('./components/BancaProfileView').then((m) => ({ default: m.BancaProfileView })));
-const ExamInventoryView = lazy(() => import('./components/ExamInventoryView').then((m) => ({ default: m.ExamInventoryView })));
-const DiscursivaView = lazy(() => import('./components/DiscursivaView').then((m) => ({ default: m.DiscursivaView })));
-const CadernoErrosView = lazy(() => import('./components/CadernoErrosView').then((m) => ({ default: m.CadernoErrosView })));
-const JurisprudenciaView = lazy(() => import('./components/JurisprudenciaView').then((m) => ({ default: m.JurisprudenciaView })));
-const TeoriaCompletaView = lazy(() => import('./components/TeoriaCompletaView').then((m) => ({ default: m.TeoriaCompletaView })));
-const LeiSecaView = lazy(() => import('./components/LeiSecaView').then((m) => ({ default: m.LeiSecaView })));
-const CronogramaTAFView = lazy(() => import('./components/CronogramaTAFView').then((m) => ({ default: m.CronogramaTAFView })));
+function lazyComRecarregamento<T extends React.ComponentType<object>>(
+  chave: string,
+  importar: () => Promise<{ default: T }>
+) {
+  return lazy(async (): Promise<{ default: T }> => {
+    const storageKey = `lazy-reload:${chave}`;
+    try {
+      const modulo = await importar();
+      sessionStorage.removeItem(storageKey);
+      return modulo;
+    } catch (erro) {
+      if (sessionStorage.getItem(storageKey) !== '1') {
+        sessionStorage.setItem(storageKey, '1');
+        window.location.reload();
+        return new Promise<{ default: T }>(() => {});
+      }
+      sessionStorage.removeItem(storageKey);
+      console.error(`Falha ao carregar módulo ${chave}:`, erro);
+      const FallbackModulo = () => (
+        <div role="alert" className="rounded-xl border border-amber-200 bg-amber-50 p-5 text-sm text-amber-900">
+          <strong>Não foi possível carregar esta seção.</strong>
+          <p className="mt-1">A versão do aplicativo foi atualizada ou a conexão falhou. Recarregue a página para continuar.</p>
+          <button type="button" onClick={() => window.location.reload()} className="mt-3 rounded-lg bg-slate-900 px-3 py-1.5 text-xs font-bold text-white">
+            Recarregar agora
+          </button>
+        </div>
+      );
+      return { default: FallbackModulo as unknown as T };
+    }
+  });
+}
+
+const PerformanceDashboard = lazyComRecarregamento('PerformanceDashboard', () => import('./components/PerformanceDashboard').then((m) => ({ default: m.PerformanceDashboard })));
+const EditalMatrixView = lazyComRecarregamento('EditalMatrixView', () => import('./components/EditalMatrixView').then((m) => ({ default: m.EditalMatrixView })));
+const LessonView = lazyComRecarregamento('LessonView', () => import('./components/LessonView').then((m) => ({ default: m.LessonView })));
+const QuestionSolverView = lazyComRecarregamento('QuestionSolverView', () => import('./components/QuestionSolverView').then((m) => ({ default: m.QuestionSolverView })));
+const SimuladoView = lazyComRecarregamento('SimuladoView', () => import('./components/SimuladoView').then((m) => ({ default: m.SimuladoView })));
+const SpacedReviewView = lazyComRecarregamento('SpacedReviewView', () => import('./components/SpacedReviewView').then((m) => ({ default: m.SpacedReviewView })));
+const BancaProfileView = lazyComRecarregamento('BancaProfileView', () => import('./components/BancaProfileView').then((m) => ({ default: m.BancaProfileView })));
+const ExamInventoryView = lazyComRecarregamento('ExamInventoryView', () => import('./components/ExamInventoryView').then((m) => ({ default: m.ExamInventoryView })));
+const DiscursivaView = lazyComRecarregamento('DiscursivaView', () => import('./components/DiscursivaView').then((m) => ({ default: m.DiscursivaView })));
+const CadernoErrosView = lazyComRecarregamento('CadernoErrosView', () => import('./components/CadernoErrosView').then((m) => ({ default: m.CadernoErrosView })));
+const JurisprudenciaView = lazyComRecarregamento('JurisprudenciaView', () => import('./components/JurisprudenciaView').then((m) => ({ default: m.JurisprudenciaView })));
+const TeoriaCompletaView = lazyComRecarregamento('TeoriaCompletaView', () => import('./components/TeoriaCompletaView').then((m) => ({ default: m.TeoriaCompletaView })));
+const LeiSecaView = lazyComRecarregamento('LeiSecaView', () => import('./components/LeiSecaView').then((m) => ({ default: m.LeiSecaView })));
+const CronogramaTAFView = lazyComRecarregamento('CronogramaTAFView', () => import('./components/CronogramaTAFView').then((m) => ({ default: m.CronogramaTAFView })));
 
 const MainContent: React.FC = () => {
   const {
