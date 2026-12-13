@@ -63,6 +63,7 @@ import {
   QUESTOES_REAIS_FGV_PCRN_2020_AGENTE_ESCRIVAO_Q21_Q30,
   QUESTOES_REAIS_FGV_PCRN_2020_AGENTE_ESCRIVAO_Q31_Q40,
   QUESTOES_REAIS_FGV_PCRN_2020_AGENTE_ESCRIVAO_Q41_Q50,
+  QUESTOES_REAIS_FGV_PCRN_2020_AGENTE_ESCRIVAO_Q51_Q60,
   QUESTOES_REAIS_FGV_PCRN_2020_DELEGADO_Q1_Q10,
   QUESTOES_REAIS_FGV_PCRN_2020_DELEGADO_Q11_Q20,
   QUESTOES_REAIS_FGV_PCRN_2020_DELEGADO_Q21_Q30,
@@ -6787,6 +6788,16 @@ const CADERNOS_COMPLETOS_RAW: CadernoCompletoRaw[] = [
     textosBase: [{ id: 'txt-real-pcrn2021-ageesc-q41-q50', titulo: 'Administração — questões 41 a 50', referencia: 'Caderno oficial FGV PCRN Agente/Escrivão 2021 — questões válidas 41 a 50', categoria: 'LEGISLACAO_ESPECIAL', paragrafos: ['Questões incluídas: 41, 42 e 44 a 50.', 'Questão 43 excluída por anulação oficial definitiva.', 'Gabarito definitivo oficial FGV verificado nas questões válidas.'] }],
     blocos: [{ id: 'bloco-real-pcrn2021-ageesc-q41-q50', nome: 'Questões válidas 41–50 — Administração', descricao: 'Mintzberg, funções administrativas, estrutura, indicadores, motivação, comunicação e Fiedler.', notaMinimaBloco: 5, questoesIds: QUESTOES_REAIS_FGV_PCRN_2020_AGENTE_ESCRIVAO_Q41_Q50.map((q) => q.id) }],
     questoes: QUESTOES_REAIS_FGV_PCRN_2020_AGENTE_ESCRIVAO_Q41_Q50.map((q) => ({ ...q, textoBaseId: 'txt-real-pcrn2021-ageesc-q41-q50', blocoId: 'bloco-real-pcrn2021-ageesc-q41-q50' })),
+  },
+
+  {
+    id: 'caderno-real-pcrn2021-agente-escrivao-q51-q60', concursoId: 'pcma-investigador',
+    titulo: 'Simulado Real PCRN Agente/Escrivão 2021 — Contabilidade q51 a q60',
+    subtitulo: 'Recorte oficial verificado FGV da prova PCRN Agente e Escrivão 2021: patrimônio, lançamentos, seguros, depreciação, estoques e DRE.',
+    banca: 'FGV', anoReferencia: 2021, formato: 'MULTIPLA_ESCOLHA', duracaoMinutos: 30, fatorPenalidade: 0, notaCortePercentual: 50,
+    textosBase: [{ id: 'txt-real-pcrn2021-ageesc-q51-q60', titulo: 'Contabilidade — questões 51 a 60', referencia: 'Caderno oficial FGV PCRN Agente/Escrivão 2021 — questões 51 a 60', categoria: 'LEGISLACAO_ESPECIAL', paragrafos: ['Questões incluídas: 51 a 60, completas.', 'Os textos-base 1 e 2 foram transcritos nas questões dependentes.', 'Gabarito definitivo oficial FGV verificado: D,E,B,E,B,B,C,A,A,D.'] }],
+    blocos: [{ id: 'bloco-real-pcrn2021-ageesc-q51-q60', nome: 'Questões 51–60 — Contabilidade Geral', descricao: 'Patrimônio, contas, retificação, regime de competência, depreciação, estoques e DRE.', notaMinimaBloco: 5, questoesIds: QUESTOES_REAIS_FGV_PCRN_2020_AGENTE_ESCRIVAO_Q51_Q60.map((q) => q.id) }],
+    questoes: QUESTOES_REAIS_FGV_PCRN_2020_AGENTE_ESCRIVAO_Q51_Q60.map((q) => ({ ...q, textoBaseId: 'txt-real-pcrn2021-ageesc-q51-q60', blocoId: 'bloco-real-pcrn2021-ageesc-q51-q60' })),
   },
 
 ];
