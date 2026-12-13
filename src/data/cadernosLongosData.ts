@@ -83,6 +83,7 @@ import {
   QUESTOES_REAIS_PCPE_2023_DELEGADO_Q21_Q40,
   QUESTOES_REAIS_PCPE_2023_DELEGADO_Q41_Q60,
   QUESTOES_REAIS_SDSPE_2016_CG_Q1_Q20,
+  QUESTOES_REAIS_SDSPE_2016_AGENTE_Q21_Q60,
   QUESTOES_REAIS_FGV_PCRN_2020_DELEGADO_Q1_Q10,
   QUESTOES_REAIS_FGV_PCRN_2020_DELEGADO_Q11_Q20,
   QUESTOES_REAIS_FGV_PCRN_2020_DELEGADO_Q21_Q30,
@@ -7099,6 +7100,18 @@ const CADERNOS_COMPLETOS_RAW: CadernoCompletoRaw[] = [
     ],
     blocos: [{ id: 'bloco-real-sdspe2016-cg-q1-q20', nome: 'Questões 1–20 — Português e Informática', descricao: 'Interpretação, gramática, redação oficial, planilhas, sistemas operacionais e ferramentas web.', notaMinimaBloco: 9, questoesIds: QUESTOES_REAIS_SDSPE_2016_CG_Q1_Q20.map((q) => q.id) }],
     questoes: QUESTOES_REAIS_SDSPE_2016_CG_Q1_Q20.map((q) => ({ ...q, textoBaseId: q.numeroOriginal <= 4 ? 'txt-real-sdspe2016-cg1a01aaa' : q.numeroOriginal >= 5 && q.numeroOriginal <= 8 ? 'txt-real-sdspe2016-cg1a01bbb' : 'txt-real-sdspe2016-cg-q1-q20', blocoId: 'bloco-real-sdspe2016-cg-q1-q20' })),
+  },
+
+  {
+    id: 'caderno-real-sdspe2016-agente-q21-q60', concursoId: 'pmma-soldado', titulo: 'Simulado Real SDS/PE Agente 2016 — Específicos q21 a q60',
+    subtitulo: 'Recorte oficial verificado Cebraspe do cargo Agente de Polícia: Constitucional, Administrativo, Penal, Processual Penal e legislação especial.',
+    banca: 'CEBRASPE / CESPE', anoReferencia: 2016, formato: 'MULTIPLA_ESCOLHA', duracaoMinutos: 114, fatorPenalidade: 0, notaCortePercentual: 50,
+    textosBase: [
+      { id: 'txt-real-sdspe2016-agente-ce1a04aaa', titulo: 'Texto CE1A04AAA — Situação de furto', referencia: 'Texto-base oficial Cebraspe SDS/PE Agente 2016', categoria: 'LEGISLACAO_ESPECIAL', paragrafos: ["Roberto, Pedro e Lucas planejaram furtar uma relojoaria. Para a consecução desse objetivo, eles passaram a vigiar a movimentação da loja durante algumas noites. Quando perceberam que o lugar era habitado pela proprietária, uma senhora de setenta anos de idade, que dormia, quase todos os dias, em um quarto nos fundos do estabelecimento, eles desistiram de seu plano. Certa noite depois dessa desistência, sem a ajuda de Roberto, quando passavam pela frente da loja, Pedro e Lucas perceberam que a proprietária não estava presente e decidiram, naquele momento, realizar o furto. Pedro ficou apenas vigiando de longe as imediações, e Lucas entrou na relojoaria com uma sacola, quebrou a máquina registradora, pegou o dinheiro ali depositado e alguns relógios, saiu em seguida, encontrou-se com Pedro e deu-lhe 10% dos valores que conseguiu subtrair da loja."] },
+      { id: 'txt-real-sdspe2016-agente-q21-q60', titulo: 'Conhecimentos Específicos — questões 21 a 60', referencia: 'Caderno oficial Cebraspe SDS/PE Agente 2016 — questões 21 a 60', categoria: 'LEGISLACAO_ESPECIAL', paragrafos: ['Questões válidas incluídas: 21 a 32, 34 a 41 e 43 a 60.', 'Questões 33 e 42 excluídas por anulação oficial definitiva.', 'Gabarito definitivo oficial Cebraspe verificado nas questões válidas.'] },
+    ],
+    blocos: [{ id: 'bloco-real-sdspe2016-agente-q21-q60', nome: 'Questões 21–60 — Direito e legislação policial', descricao: 'Constitucional, Administrativo, Penal, Processual Penal e organizações criminosas.', notaMinimaBloco: 19, questoesIds: QUESTOES_REAIS_SDSPE_2016_AGENTE_Q21_Q60.map((q) => q.id) }],
+    questoes: QUESTOES_REAIS_SDSPE_2016_AGENTE_Q21_Q60.map((q) => ({ ...q, textoBaseId: q.numeroOriginal === 45 || q.numeroOriginal === 46 ? 'txt-real-sdspe2016-agente-ce1a04aaa' : 'txt-real-sdspe2016-agente-q21-q60', blocoId: 'bloco-real-sdspe2016-agente-q21-q60' })),
   },
 
 ];
