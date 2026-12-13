@@ -124,3 +124,12 @@ test('caderno: revisão preserva comando curto mesmo quando ele já consta no te
   assert.equal(comandoCurtoQuestao(questao, textoVinculado), null);
   assert.equal(comandoRevisaoCurtoQuestao(questao), comando);
 });
+
+test('caderno: texto-base oficial longo não é ocultado da questão', () => {
+  const textoLongo = `Texto oficial ${'muito extenso '.repeat(140)}final.`;
+  const questao = { textoBase: textoLongo } as any;
+  const textoVinculado = { paragrafos: ['metadados do recorte'] } as any;
+
+  assert.equal(comandoRevisaoCurtoQuestao(questao), textoLongo);
+  assert.equal(comandoCurtoQuestao(questao, textoVinculado), textoLongo);
+});

@@ -20,6 +20,6 @@ export function comandoCurtoQuestao(
 
 export function comandoRevisaoCurtoQuestao(questao: CadernoCompletoOficial['questoes'][number]) {
   const comando = questao.textoBase?.trim();
-  if (!comando || comando.length > 1000) return null;
+  if (!comando) return null;
   return comando;
 }
