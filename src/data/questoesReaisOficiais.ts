@@ -46175,6 +46175,7 @@ function itemPcse2021AgenteEsp(args: {
   topicoId: string;
   topicoNome: string;
   enunciado: string;
+  textoBase?: string;
   gabarito: 'C' | 'E';
   explicacao: string;
   erroComum: string;
@@ -46196,6 +46197,7 @@ function itemPcse2021AgenteEsp(args: {
     topicoId: args.topicoId,
     topicoNome: args.topicoNome,
     enunciado: args.enunciado,
+    ...(args.textoBase ? { textoBase: args.textoBase } : {}),
     alternativas: alternativasCE(),
     gabarito: args.gabarito,
     explicacao: args.explicacao,
@@ -46341,6 +46343,146 @@ export const QUESTOES_REAIS_PCSE_2021_AGENTE_Q31_Q50_VALIDAS: Questao[] = [
     estrategia: 'Separe cada núcleo da proposição e compare-o com a regra constitucional, administrativa ou estatutária aplicável.',
   }),
 ];
+const itemPcse2021AgenteEspTexto = itemPcse2021AgenteEsp;
+
+export const QUESTOES_REAIS_PCSE_2021_AGENTE_Q51_Q70_VALIDAS: Questao[] = [
+  itemPcse2021AgenteEspTexto({
+    numero: 51, disciplinaId: 'dir-processual-penal', disciplinaNome: 'Direito Processual Penal', topicoId: 'pcse2021agente-i51', topicoNome: "Finalidade da audiência de custódia", enunciado: "Por ocasião da apresentação do preso, caberá à autoridade judicial formular perguntas relativas ao mérito dos fatos, visando à produção de provas para a ação penal correspondente.",
+    gabarito: 'E', explicacao: "O item está ERRADO porque na audiência de custódia, o juiz verifica legalidade, necessidade e circunstâncias da prisão, não formulando perguntas de mérito para produzir prova da ação penal.",
+    erroComum: 'Aceitar a consequência processual ou penal sem observar requisito legal, hipótese taxativa ou limite de atuação da autoridade.',
+    conceito: "Finalidade da audiência de custódia cobrado em item Certo/Errado oficial.", armadilha: 'A banca amplia poderes cautelares, confunde penas alternativas com privativas ou mistura regras de persecução penal.',
+    estrategia: 'Identifique primeiro o instituto e depois confronte competência, requisitos, prazo e consequência com a norma específica.',
+  }),
+  itemPcse2021AgenteEspTexto({
+    numero: 52, disciplinaId: 'dir-processual-penal', disciplinaNome: 'Direito Processual Penal', topicoId: 'pcse2021agente-i52', topicoNome: "Audiência de custódia nas modalidades de prisão", enunciado: "As audiências de custódia devem ser feitas em todas as modalidades de prisão, o que alcança, também, a prisão temporária.",
+    gabarito: 'C', explicacao: "O item está CERTO porque a audiência de custódia deve ocorrer em todas as modalidades de prisão, incluída a prisão temporária.",
+    erroComum: 'Aceitar a consequência processual ou penal sem observar requisito legal, hipótese taxativa ou limite de atuação da autoridade.',
+    conceito: "Audiência de custódia nas modalidades de prisão cobrado em item Certo/Errado oficial.", armadilha: 'A banca amplia poderes cautelares, confunde penas alternativas com privativas ou mistura regras de persecução penal.',
+    estrategia: 'Identifique primeiro o instituto e depois confronte competência, requisitos, prazo e consequência com a norma específica.',
+  }),
+  itemPcse2021AgenteEspTexto({
+    numero: 53, disciplinaId: 'dir-processual-penal', disciplinaNome: 'Direito Processual Penal', topicoId: 'pcse2021agente-i53', topicoNome: "Prisão domiciliar", enunciado: "A prisão domiciliar é destinada exclusivamente a presos já condenados, em cumprimento da pena em regime aberto.",
+    gabarito: 'E', explicacao: "O item está ERRADO porque a prisão domiciliar não se restringe a condenado em regime aberto, podendo ser aplicada também à prisão cautelar em hipóteses legais.",
+    erroComum: 'Aceitar a consequência processual ou penal sem observar requisito legal, hipótese taxativa ou limite de atuação da autoridade.',
+    conceito: "Prisão domiciliar cobrado em item Certo/Errado oficial.", armadilha: 'A banca amplia poderes cautelares, confunde penas alternativas com privativas ou mistura regras de persecução penal.',
+    estrategia: 'Identifique primeiro o instituto e depois confronte competência, requisitos, prazo e consequência com a norma específica.',
+  }),
+  itemPcse2021AgenteEspTexto({
+    numero: 54, disciplinaId: 'dir-processual-penal', disciplinaNome: 'Direito Processual Penal', topicoId: 'pcse2021agente-i54', topicoNome: "Hipóteses de prisão temporária", enunciado: "A prisão temporária poderá ser decretada somente em determinados crimes, não abrangendo toda e qualquer infração penal.",
+    gabarito: 'C', explicacao: "O item está CERTO porque a prisão temporária admite decretação apenas nos crimes taxativamente previstos em lei, não em qualquer infração penal.",
+    erroComum: 'Aceitar a consequência processual ou penal sem observar requisito legal, hipótese taxativa ou limite de atuação da autoridade.',
+    conceito: "Hipóteses de prisão temporária cobrado em item Certo/Errado oficial.", armadilha: 'A banca amplia poderes cautelares, confunde penas alternativas com privativas ou mistura regras de persecução penal.',
+    estrategia: 'Identifique primeiro o instituto e depois confronte competência, requisitos, prazo e consequência com a norma específica.',
+  }),
+  itemPcse2021AgenteEspTexto({
+    numero: 55, disciplinaId: 'dir-processual-penal', disciplinaNome: 'Direito Processual Penal', topicoId: 'pcse2021agente-i55', topicoNome: "Conversão de flagrante em preventiva", enunciado: "Considere que um indiciado preso pelo crime de tráfico de drogas tenha sido apresentado para audiência de custódia, ocasião em que o juiz, de ofício, converteu a prisão em flagrante em prisão preventiva. Nessa situação, dada a gravidade do crime, é legal o procedimento adotado pelo magistrado.",
+    gabarito: 'E', explicacao: "O item está ERRADO porque o juiz não pode converter de ofício a prisão em flagrante em preventiva; a conversão depende de representação da autoridade policial ou requerimento do Ministério Público.",
+    erroComum: 'Aceitar a consequência processual ou penal sem observar requisito legal, hipótese taxativa ou limite de atuação da autoridade.',
+    conceito: "Conversão de flagrante em preventiva cobrado em item Certo/Errado oficial.", armadilha: 'A banca amplia poderes cautelares, confunde penas alternativas com privativas ou mistura regras de persecução penal.',
+    estrategia: 'Identifique primeiro o instituto e depois confronte competência, requisitos, prazo e consequência com a norma específica.',
+  }),
+  itemPcse2021AgenteEspTexto({
+    numero: 56, disciplinaId: 'dir-penal', disciplinaNome: 'Direito Penal', topicoId: 'pcse2021agente-i56', topicoNome: "Extra-atividade da lei penal mais favorável", enunciado: "Na sucessão de leis penais no tempo, é aplicável aquela mais favorável ao réu, seja ela contemporânea ao crime, seja aquela em vigor na data da prolação da sentença.",
+    gabarito: 'C', explicacao: "O item está CERTO porque a lei mais favorável ao réu aplica-se retroativamente ou ultrativamente, ainda que o fato já esteja sob vigência de lei posterior.",
+    erroComum: 'Aceitar a consequência processual ou penal sem observar requisito legal, hipótese taxativa ou limite de atuação da autoridade.',
+    conceito: "Extra-atividade da lei penal mais favorável cobrado em item Certo/Errado oficial.", armadilha: 'A banca amplia poderes cautelares, confunde penas alternativas com privativas ou mistura regras de persecução penal.',
+    estrategia: 'Identifique primeiro o instituto e depois confronte competência, requisitos, prazo e consequência com a norma específica.',
+  }),
+  itemPcse2021AgenteEspTexto({
+    numero: 57, disciplinaId: 'dir-penal', disciplinaNome: 'Direito Penal', topicoId: 'pcse2021agente-i57', topicoNome: "Lei penal brasileira no espaço e brasileiro naturalizado", enunciado: "Considere que um cidadão nascido no Chile tenha cometido um crime de estupro naquele país, após a obtenção de sua naturalização secundária como brasileiro, com todos os efeitos legais a ela inerentes. Nesse caso, é possível a aplicação da lei penal brasileira, sendo condição de procedibilidade para o início da ação penal a entrada do agente em território nacional.",
+    gabarito: 'C', explicacao: "O item está CERTO porque a lei brasileira pode alcançar crime cometido no estrangeiro por brasileiro naturalizado, sendo a entrada do agente em território nacional condição de procedibilidade.",
+    erroComum: 'Aceitar a consequência processual ou penal sem observar requisito legal, hipótese taxativa ou limite de atuação da autoridade.',
+    conceito: "Lei penal brasileira no espaço e brasileiro naturalizado cobrado em item Certo/Errado oficial.", armadilha: 'A banca amplia poderes cautelares, confunde penas alternativas com privativas ou mistura regras de persecução penal.',
+    estrategia: 'Identifique primeiro o instituto e depois confronte competência, requisitos, prazo e consequência com a norma específica.',
+  }),
+  itemPcse2021AgenteEspTexto({
+    numero: 59, disciplinaId: 'dir-processual-penal', disciplinaNome: 'Direito Processual Penal', topicoId: 'pcse2021agente-i59', topicoNome: "Requisição direta de dados telefônicos no tráfico de pessoas", enunciado: "No caso de repressão a um crime relacionado ao tráfico de pessoas, poderá a autoridade policial requisitar diretamente às empresas de telefonia, independentemente de manifestação judicial, as informações necessárias à localização da vítima ou dos suspeitos do delito em execução.",
+    gabarito: 'E', explicacao: "O item está ERRADO porque a requisição direta pretendida não se sustenta sem a autorização judicial ou amparo legal específico exigido para acesso a dados protegidos.",
+    erroComum: 'Aceitar a consequência processual ou penal sem observar requisito legal, hipótese taxativa ou limite de atuação da autoridade.',
+    conceito: "Requisição direta de dados telefônicos no tráfico de pessoas cobrado em item Certo/Errado oficial.", armadilha: 'A banca amplia poderes cautelares, confunde penas alternativas com privativas ou mistura regras de persecução penal.',
+    estrategia: 'Identifique primeiro o instituto e depois confronte competência, requisitos, prazo e consequência com a norma específica.',
+  }),
+  itemPcse2021AgenteEspTexto({
+    numero: 60, disciplinaId: 'dir-processual-penal', disciplinaNome: 'Direito Processual Penal', topicoId: 'pcse2021agente-i60', topicoNome: "Indiciamento formal no inquérito policial", enunciado: "O indiciamento formal nos autos do inquérito policial consiste exclusivamente em despacho fundamentado da autoridade policial, no qual aponta determinado suspeito de um crime como o seu efetivo autor.",
+    gabarito: 'E', explicacao: "O item está ERRADO porque o indiciamento não se limita exclusivamente ao despacho formal da autoridade policial, pois a peça pode indicar autoria e materialidade sem essa exclusividade formalística.",
+    erroComum: 'Aceitar a consequência processual ou penal sem observar requisito legal, hipótese taxativa ou limite de atuação da autoridade.',
+    conceito: "Indiciamento formal no inquérito policial cobrado em item Certo/Errado oficial.", armadilha: 'A banca amplia poderes cautelares, confunde penas alternativas com privativas ou mistura regras de persecução penal.',
+    estrategia: 'Identifique primeiro o instituto e depois confronte competência, requisitos, prazo e consequência com a norma específica.',
+  }),
+  itemPcse2021AgenteEspTexto({
+    numero: 61, disciplinaId: 'dir-processual-penal', disciplinaNome: 'Direito Processual Penal', topicoId: 'pcse2021agente-i61', topicoNome: "Entrega dos autos em crime de ação penal privada", enunciado: "Concluído o inquérito policial em que se investiga crime de ação penal privada, os autos deverão, obrigatoriamente, ser entregues ao ofendido ou seu representante legal, mediante traslado.",
+    gabarito: 'E', explicacao: "O item está ERRADO porque a entrega obrigatória dos autos ao ofendido ou representante não ocorre nos termos absolutos afirmados; o traslado observa o procedimento legal aplicável.",
+    erroComum: 'Aceitar a consequência processual ou penal sem observar requisito legal, hipótese taxativa ou limite de atuação da autoridade.',
+    conceito: "Entrega dos autos em crime de ação penal privada cobrado em item Certo/Errado oficial.", armadilha: 'A banca amplia poderes cautelares, confunde penas alternativas com privativas ou mistura regras de persecução penal.',
+    estrategia: 'Identifique primeiro o instituto e depois confronte competência, requisitos, prazo e consequência com a norma específica.',
+  }),
+  itemPcse2021AgenteEspTexto({
+    numero: 62, disciplinaId: 'dir-processual-penal', disciplinaNome: 'Direito Processual Penal', topicoId: 'pcse2021agente-i62', topicoNome: "Provas não repetíveis na fase investigativa", enunciado: "As provas não repetíveis colhidas na fase investigativa não dependem, em regra, de autorização judicial.",
+    gabarito: 'C', explicacao: "O item está CERTO porque provas não repetíveis, quando urgentes e relevantes, podem ser colhidas na investigação sem dependência de autorização judicial prévia em regra.",
+    erroComum: 'Aceitar a consequência processual ou penal sem observar requisito legal, hipótese taxativa ou limite de atuação da autoridade.',
+    conceito: "Provas não repetíveis na fase investigativa cobrado em item Certo/Errado oficial.", armadilha: 'A banca amplia poderes cautelares, confunde penas alternativas com privativas ou mistura regras de persecução penal.',
+    estrategia: 'Identifique primeiro o instituto e depois confronte competência, requisitos, prazo e consequência com a norma específica.',
+  }),
+  itemPcse2021AgenteEspTexto({
+    numero: 63, disciplinaId: 'legislacao-especial', disciplinaNome: 'Legislação Penal e Processual Penal Especial', topicoId: 'pcse2021agente-i63', topicoNome: "Pena privativa de liberdade para usuário de drogas", enunciado: "Aplica-se a esse indivíduo pena privativa de liberdade, desde que evidenciado o descumprimento reiterado das penas que substituem a prisão, ouvidos o Ministério Público e o defensor público.",
+    textoBase: "Acerca das penas aplicáveis a indivíduo flagrado com pequena quantidade de cocaína para consumo pessoal, sem autorização legal, julgue os itens a seguir.",
+    gabarito: 'E', explicacao: "O item está ERRADO porque o usuário de drogas responde pelas penas alternativas do art. 28 da Lei de Drogas, não por pena privativa de liberdade.",
+    erroComum: 'Aceitar a consequência processual ou penal sem observar requisito legal, hipótese taxativa ou limite de atuação da autoridade.',
+    conceito: "Pena privativa de liberdade para usuário de drogas cobrado em item Certo/Errado oficial.", armadilha: 'A banca amplia poderes cautelares, confunde penas alternativas com privativas ou mistura regras de persecução penal.',
+    estrategia: 'Identifique primeiro o instituto e depois confronte competência, requisitos, prazo e consequência com a norma específica.',
+  }),
+  itemPcse2021AgenteEspTexto({
+    numero: 64, disciplinaId: 'legislacao-especial', disciplinaNome: 'Legislação Penal e Processual Penal Especial', topicoId: 'pcse2021agente-i64', topicoNome: "Prestação de serviços à comunidade no art. 28", enunciado: "Nesse caso, a pena é de prestação de serviços à comunidade pelo prazo de cinco meses, se o usuário for primário, ou de dez meses, em caso de reincidência.",
+    textoBase: "Acerca das penas aplicáveis a indivíduo flagrado com pequena quantidade de cocaína para consumo pessoal, sem autorização legal, julgue os itens a seguir.",
+    gabarito: 'C', explicacao: "O item está CERTO porque para o usuário primário, a prestação de serviços à comunidade pode ser fixada em cinco meses; em reincidência, em dez meses, nos termos legais.",
+    erroComum: 'Aceitar a consequência processual ou penal sem observar requisito legal, hipótese taxativa ou limite de atuação da autoridade.',
+    conceito: "Prestação de serviços à comunidade no art. 28 cobrado em item Certo/Errado oficial.", armadilha: 'A banca amplia poderes cautelares, confunde penas alternativas com privativas ou mistura regras de persecução penal.',
+    estrategia: 'Identifique primeiro o instituto e depois confronte competência, requisitos, prazo e consequência com a norma específica.',
+  }),
+  itemPcse2021AgenteEspTexto({
+    numero: 65, disciplinaId: 'legislacao-especial', disciplinaNome: 'Legislação Penal e Processual Penal Especial', topicoId: 'pcse2021agente-i65', topicoNome: "Proveito econômico no crime de lavagem", enunciado: "Não se caracteriza o crime de lavagem de dinheiro se da infração produtora não resultar proveito econômico ou valores passíveis de mascaramento.",
+    gabarito: 'C', explicacao: "O item está CERTO porque a lavagem exige bens, direitos ou valores decorrentes de infração penal; sem proveito ou valores passíveis de ocultação, falta elemento essencial.",
+    erroComum: 'Aceitar a consequência processual ou penal sem observar requisito legal, hipótese taxativa ou limite de atuação da autoridade.',
+    conceito: "Proveito econômico no crime de lavagem cobrado em item Certo/Errado oficial.", armadilha: 'A banca amplia poderes cautelares, confunde penas alternativas com privativas ou mistura regras de persecução penal.',
+    estrategia: 'Identifique primeiro o instituto e depois confronte competência, requisitos, prazo e consequência com a norma específica.',
+  }),
+  itemPcse2021AgenteEspTexto({
+    numero: 66, disciplinaId: 'legislacao-especial', disciplinaNome: 'Legislação Penal e Processual Penal Especial', topicoId: 'pcse2021agente-i66', topicoNome: "Afastamento de servidor indiciado por lavagem", enunciado: "Servidor público indiciado, em tese, pela prática de crime de lavagem de dinheiro deverá ser afastado imediatamente do cargo ou função, com prejuízo de remunerações, até que o juiz competente autorize o seu retorno às atividades.",
+    gabarito: 'E', explicacao: "O item está ERRADO porque o afastamento não é automático nem acarreta, por si só, prejuízo remuneratório imediato; observa-se o procedimento cautelar legal.",
+    erroComum: 'Aceitar a consequência processual ou penal sem observar requisito legal, hipótese taxativa ou limite de atuação da autoridade.',
+    conceito: "Afastamento de servidor indiciado por lavagem cobrado em item Certo/Errado oficial.", armadilha: 'A banca amplia poderes cautelares, confunde penas alternativas com privativas ou mistura regras de persecução penal.',
+    estrategia: 'Identifique primeiro o instituto e depois confronte competência, requisitos, prazo e consequência com a norma específica.',
+  }),
+  itemPcse2021AgenteEspTexto({
+    numero: 67, disciplinaId: 'legislacao-especial', disciplinaNome: 'Legislação Penal e Processual Penal Especial', topicoId: 'pcse2021agente-i67', topicoNome: "Requisição de dados a administradora de cartão", enunciado: "Considere que a autoridade policial, no curso de investigação de crime de lavagem de dinheiro, tenha solicitado a determinada administradora de cartão de crédito o acesso aos dados relativos às movimentações e operações de determinado usuário. Nessa situação, é ilegal a solicitação da autoridade policial e a administradora deve negar o acesso aos dados do usuário.",
+    gabarito: 'C', explicacao: "O item está CERTO porque a lei de lavagem admite requisição da autoridade policial a instituições financeiras e administradoras de cartão, que devem fornecer os dados necessários à investigação.",
+    erroComum: 'Aceitar a consequência processual ou penal sem observar requisito legal, hipótese taxativa ou limite de atuação da autoridade.',
+    conceito: "Requisição de dados a administradora de cartão cobrado em item Certo/Errado oficial.", armadilha: 'A banca amplia poderes cautelares, confunde penas alternativas com privativas ou mistura regras de persecução penal.',
+    estrategia: 'Identifique primeiro o instituto e depois confronte competência, requisitos, prazo e consequência com a norma específica.',
+  }),
+  itemPcse2021AgenteEspTexto({
+    numero: 68, disciplinaId: 'legislacao-especial', disciplinaNome: 'Legislação Penal e Processual Penal Especial', topicoId: 'pcse2021agente-i68', topicoNome: "Interrogatório em repouso noturno", enunciado: "Não caracteriza abuso de autoridade a submissão de preso a interrogatório durante o período de repouso noturno em caso de flagrante delito ou se ele, devidamente assistido, consentir em prestar declarações.",
+    gabarito: 'C', explicacao: "O item está CERTO porque o interrogatório em repouso noturno não configura abuso em flagrante delito ou quando o preso, devidamente assistido, consente em prestar declarações.",
+    erroComum: 'Aceitar a consequência processual ou penal sem observar requisito legal, hipótese taxativa ou limite de atuação da autoridade.',
+    conceito: "Interrogatório em repouso noturno cobrado em item Certo/Errado oficial.", armadilha: 'A banca amplia poderes cautelares, confunde penas alternativas com privativas ou mistura regras de persecução penal.',
+    estrategia: 'Identifique primeiro o instituto e depois confronte competência, requisitos, prazo e consequência com a norma específica.',
+  }),
+  itemPcse2021AgenteEspTexto({
+    numero: 69, disciplinaId: 'legislacao-especial', disciplinaNome: 'Legislação Penal e Processual Penal Especial', topicoId: 'pcse2021agente-i69', topicoNome: "Ação penal no crime de abuso de autoridade", enunciado: "A ação penal, nesse caso, será pública incondicionada, podendo a autoridade policial instaurar inquérito de ofício sem qualquer provocação.",
+    gabarito: 'C', explicacao: "O item está CERTO porque o crime de abuso de autoridade é de ação penal pública incondicionada, permitindo instauração de inquérito sem provocação.",
+    erroComum: 'Aceitar a consequência processual ou penal sem observar requisito legal, hipótese taxativa ou limite de atuação da autoridade.',
+    conceito: "Ação penal no crime de abuso de autoridade cobrado em item Certo/Errado oficial.", armadilha: 'A banca amplia poderes cautelares, confunde penas alternativas com privativas ou mistura regras de persecução penal.',
+    estrategia: 'Identifique primeiro o instituto e depois confronte competência, requisitos, prazo e consequência com a norma específica.',
+  }),
+  itemPcse2021AgenteEspTexto({
+    numero: 70, disciplinaId: 'legislacao-especial', disciplinaNome: 'Legislação Penal e Processual Penal Especial', topicoId: 'pcse2021agente-i70', topicoNome: "Perda do cargo por abuso de autoridade", enunciado: "A perda do cargo em razão de condenação por crime de abuso de autoridade é de efeito automático, procedendo-se o afastamento do servidor público a partir do recebimento da denúncia.",
+    gabarito: 'E', explicacao: "O item está ERRADO porque a perda do cargo não é efeito automático da denúncia; depende de condenação e observância das garantias do processo.",
+    erroComum: 'Aceitar a consequência processual ou penal sem observar requisito legal, hipótese taxativa ou limite de atuação da autoridade.',
+    conceito: "Perda do cargo por abuso de autoridade cobrado em item Certo/Errado oficial.", armadilha: 'A banca amplia poderes cautelares, confunde penas alternativas com privativas ou mistura regras de persecução penal.',
+    estrategia: 'Identifique primeiro o instituto e depois confronte competência, requisitos, prazo e consequência com a norma específica.',
+  }),
+];
+
 
 function itemPcse2021Cg(args: {
   numero: number;
@@ -49847,6 +49989,7 @@ export const QUESTOES_REAIS_OFICIAIS: Questao[] = [
   ...QUESTOES_REAIS_PMRO_2022_OFICIAL_Q96_Q100,
   ...QUESTOES_REAIS_PCSE_2021_CG_Q1_Q30_VALIDAS,
   ...QUESTOES_REAIS_PCSE_2021_AGENTE_Q31_Q50_VALIDAS,
+  ...QUESTOES_REAIS_PCSE_2021_AGENTE_Q51_Q70_VALIDAS,
   ...QUESTOES_REAIS_SDSPE_2016_DELEGADO_Q61_Q80,
   ...QUESTOES_REAIS_SDSPE_2016_DELEGADO_Q41_Q60,
   ...QUESTOES_REAIS_SDSPE_2016_DELEGADO_Q21_Q40,

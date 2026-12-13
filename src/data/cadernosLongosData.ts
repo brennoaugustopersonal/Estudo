@@ -146,6 +146,7 @@ import {
   QUESTOES_REAIS_PMRO_2022_OFICIAL_Q96_Q100,
   QUESTOES_REAIS_PCSE_2021_CG_Q1_Q30_VALIDAS,
   QUESTOES_REAIS_PCSE_2021_AGENTE_Q31_Q50_VALIDAS,
+  QUESTOES_REAIS_PCSE_2021_AGENTE_Q51_Q70_VALIDAS,
   QUESTOES_REAIS_PMRO_2022_OFICIAL_Q11_Q20,
   QUESTOES_REAIS_SDSPE_2016_DELEGADO_Q61_Q80,
   QUESTOES_REAIS_SDSPE_2016_DELEGADO_Q41_Q60,
@@ -7684,6 +7685,14 @@ const CADERNOS_COMPLETOS_RAW: CadernoCompletoRaw[] = [
     textosBase: [{ id: 'txt-real-pcse2021-agente-q31-q50', titulo: 'Itens 31 a 50 válidos', referencia: 'Caderno oficial Cebraspe PC/SE 2021 — Agente, Conhecimentos Específicos', categoria: 'LEGISLACAO_ESPECIAL', paragrafos: ['Itens válidos incluídos: 32 a 34 e 36 a 50.', 'Itens 31 e 35 excluídos por anulação oficial no gabarito definitivo.', 'Gabarito definitivo oficial Cebraspe conferido item a item.'] }],
     blocos: [{ id: 'bloco-real-pcse2021-agente-q31-q50', nome: 'Itens 31–50 — Administrativo e Constitucional', descricao: 'Provimento, responsabilidade civil do Estado, direitos fundamentais, seguridade social, meio ambiente e organização policial.', notaMinimaBloco: 9, questoesIds: QUESTOES_REAIS_PCSE_2021_AGENTE_Q31_Q50_VALIDAS.map((q) => q.id) }],
     questoes: QUESTOES_REAIS_PCSE_2021_AGENTE_Q31_Q50_VALIDAS.map((q) => ({ ...q, textoBaseId: 'txt-real-pcse2021-agente-q31-q50', blocoId: 'bloco-real-pcse2021-agente-q31-q50' })),
+  },
+  {
+    id: 'caderno-real-pcse2021-agente-q51-q70-validas', concursoId: 'pcma-investigador', titulo: 'Simulado Real PC/SE Agente 2021 — q51 a q70 válidas',
+    subtitulo: 'Recorte oficial verificado Cebraspe de Processo Penal, lei penal no tempo e espaço, drogas, lavagem e abuso de autoridade.',
+    banca: 'CEBRASPE / CESPE', anoReferencia: 2021, formato: 'CERTO_ERRADO', duracaoMinutos: 38, fatorPenalidade: 1, notaCortePercentual: 50,
+    textosBase: [{ id: 'txt-real-pcse2021-agente-q51-q70', titulo: 'Itens 51 a 70 válidos', referencia: 'Caderno oficial Cebraspe PC/SE 2021 — Agente, Conhecimentos Específicos', categoria: 'LEGISLACAO_ESPECIAL', paragrafos: ['Itens válidos incluídos: 51 a 57 e 59 a 70.', 'Item 58 excluído por anulação oficial no gabarito definitivo.', 'Gabarito definitivo oficial Cebraspe conferido item a item.'] }],
+    blocos: [{ id: 'bloco-real-pcse2021-agente-q51-q70', nome: 'Itens 51–70 — Persecução penal e legislação especial', descricao: 'Audiência de custódia, prisões, inquérito, lei penal, drogas, lavagem de dinheiro e abuso de autoridade.', notaMinimaBloco: 10, questoesIds: QUESTOES_REAIS_PCSE_2021_AGENTE_Q51_Q70_VALIDAS.map((q) => q.id) }],
+    questoes: QUESTOES_REAIS_PCSE_2021_AGENTE_Q51_Q70_VALIDAS.map((q) => ({ ...q, textoBaseId: 'txt-real-pcse2021-agente-q51-q70', blocoId: 'bloco-real-pcse2021-agente-q51-q70' })),
   },
   {
     id: 'caderno-real-pcal2021-agente-q101-q110', concursoId: 'pcma-investigador', titulo: 'Simulado Real PC/AL Agente 2021 — q101 a q110',
