@@ -62,6 +62,7 @@ import {
   QUESTOES_REAIS_FGV_PCRN_2020_AGENTE_ESCRIVAO_Q11_Q20,
   QUESTOES_REAIS_FGV_PCRN_2020_AGENTE_ESCRIVAO_Q21_Q30,
   QUESTOES_REAIS_FGV_PCRN_2020_AGENTE_ESCRIVAO_Q31_Q40,
+  QUESTOES_REAIS_FGV_PCRN_2020_AGENTE_ESCRIVAO_Q41_Q50,
   QUESTOES_REAIS_FGV_PCRN_2020_DELEGADO_Q1_Q10,
   QUESTOES_REAIS_FGV_PCRN_2020_DELEGADO_Q11_Q20,
   QUESTOES_REAIS_FGV_PCRN_2020_DELEGADO_Q21_Q30,
@@ -6776,6 +6777,16 @@ const CADERNOS_COMPLETOS_RAW: CadernoCompletoRaw[] = [
     textosBase: [{ id: 'txt-real-pcrn2021-ageesc-q31-q40', titulo: 'Informática — questões 31 a 40', referencia: 'Caderno oficial FGV PCRN Agente/Escrivão 2021 — questões 31 a 40', categoria: 'LEGISLACAO_ESPECIAL', paragrafos: ['Questões incluídas: 31 a 40, completas.', 'Não há itens anulados neste intervalo.', 'Gabarito definitivo oficial FGV verificado: D,D,D,E,A,D,A,C,C,A.'] }],
     blocos: [{ id: 'bloco-real-pcrn2021-ageesc-q31-q40', nome: 'Questões 31–40 — Informática', descricao: 'Excel/Calc, Word/Writer, Windows 10 e privacidade no Chrome.', notaMinimaBloco: 5, questoesIds: QUESTOES_REAIS_FGV_PCRN_2020_AGENTE_ESCRIVAO_Q31_Q40.map((q) => q.id) }],
     questoes: QUESTOES_REAIS_FGV_PCRN_2020_AGENTE_ESCRIVAO_Q31_Q40.map((q) => ({ ...q, textoBaseId: 'txt-real-pcrn2021-ageesc-q31-q40', blocoId: 'bloco-real-pcrn2021-ageesc-q31-q40' })),
+  },
+
+  {
+    id: 'caderno-real-pcrn2021-agente-escrivao-q41-q50', concursoId: 'pcma-investigador',
+    titulo: 'Simulado Real PCRN Agente/Escrivão 2021 — Administração q41 a q50',
+    subtitulo: 'Recorte oficial verificado FGV da prova PCRN Agente e Escrivão 2021: funções administrativas, estrutura, controle, motivação, comunicação e liderança.',
+    banca: 'FGV', anoReferencia: 2021, formato: 'MULTIPLA_ESCOLHA', duracaoMinutos: 25, fatorPenalidade: 0, notaCortePercentual: 50,
+    textosBase: [{ id: 'txt-real-pcrn2021-ageesc-q41-q50', titulo: 'Administração — questões 41 a 50', referencia: 'Caderno oficial FGV PCRN Agente/Escrivão 2021 — questões válidas 41 a 50', categoria: 'LEGISLACAO_ESPECIAL', paragrafos: ['Questões incluídas: 41, 42 e 44 a 50.', 'Questão 43 excluída por anulação oficial definitiva.', 'Gabarito definitivo oficial FGV verificado nas questões válidas.'] }],
+    blocos: [{ id: 'bloco-real-pcrn2021-ageesc-q41-q50', nome: 'Questões válidas 41–50 — Administração', descricao: 'Mintzberg, funções administrativas, estrutura, indicadores, motivação, comunicação e Fiedler.', notaMinimaBloco: 5, questoesIds: QUESTOES_REAIS_FGV_PCRN_2020_AGENTE_ESCRIVAO_Q41_Q50.map((q) => q.id) }],
+    questoes: QUESTOES_REAIS_FGV_PCRN_2020_AGENTE_ESCRIVAO_Q41_Q50.map((q) => ({ ...q, textoBaseId: 'txt-real-pcrn2021-ageesc-q41-q50', blocoId: 'bloco-real-pcrn2021-ageesc-q41-q50' })),
   },
 
 ];
