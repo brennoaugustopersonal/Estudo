@@ -114,6 +114,7 @@ import {
   QUESTOES_REAIS_PCAL_2022_DELEGADO_CG_Q11_Q20_VALIDOS,
   QUESTOES_REAIS_PCAL_2022_DELEGADO_CG_Q21_Q29,
   QUESTOES_REAIS_PCAL_2022_DELEGADO_CG_Q30,
+  QUESTOES_REAIS_PCAL_2022_DELEGADO_ESP_Q31_Q40,
   QUESTOES_REAIS_SDSPE_2016_DELEGADO_Q61_Q80,
   QUESTOES_REAIS_SDSPE_2016_DELEGADO_Q41_Q60,
   QUESTOES_REAIS_SDSPE_2016_DELEGADO_Q21_Q40,
@@ -7387,6 +7388,14 @@ const CADERNOS_COMPLETOS_RAW: CadernoCompletoRaw[] = [
     textosBase: [{ id: 'txt-real-pcal2022-delegado-cg-q30', titulo: 'Item 30', referencia: 'Caderno oficial Cebraspe PC/AL Delegado 2022 — Conhecimentos Gerais, item 30', categoria: 'PORTUGUES', paragrafos: ['Item válido incluído: 30.', 'As planilhas oficiais são exibidas como figura da questão.', 'Gabarito definitivo oficial Cebraspe conferido documentalmente.'] }],
     blocos: [{ id: 'bloco-real-pcal2022-delegado-cg-q30', nome: 'Item 30 — Informática', descricao: 'Classificação de seleção parcial no Excel 365.', notaMinimaBloco: 1, questoesIds: QUESTOES_REAIS_PCAL_2022_DELEGADO_CG_Q30.map((q) => q.id) }],
     questoes: QUESTOES_REAIS_PCAL_2022_DELEGADO_CG_Q30.map((q) => ({ ...q, textoBaseId: 'txt-real-pcal2022-delegado-cg-q30', blocoId: 'bloco-real-pcal2022-delegado-cg-q30' })),
+  },
+  {
+    id: 'caderno-real-pcal2022-delegado-esp-q31-q40', concursoId: 'pcma-investigador', titulo: 'Simulado Real PC/AL Delegado 2022 — Específicos q31 a q40',
+    subtitulo: 'Recorte oficial verificado Cebraspe do cargo Delegado: crimes contra pessoa, fé pública e institutos de Direito Penal.',
+    banca: 'CEBRASPE / CESPE', anoReferencia: 2022, formato: 'CERTO_ERRADO', duracaoMinutos: 20, fatorPenalidade: 1, notaCortePercentual: 50,
+    textosBase: [{ id: 'txt-real-pcal2022-delegado-esp-q31-q40', titulo: 'Itens 31 a 40', referencia: 'Caderno oficial Cebraspe PC/AL Delegado 2022 — Conhecimentos Específicos, itens 31 a 40', categoria: 'LEGISLACAO_ESPECIAL', paragrafos: ['Itens válidos incluídos: 31 a 40.', 'Os itens 36 a 38 compartilham a situação hipotética oficial de Pedro, Teresa e João.', 'Gabarito definitivo oficial Cebraspe conferido documentalmente.'] }],
+    blocos: [{ id: 'bloco-real-pcal2022-delegado-esp-q31-q40', nome: 'Itens 31–40 — Direito Penal', descricao: 'Crimes contra a pessoa, fé pública, receptação, prescrição e iter criminis.', notaMinimaBloco: 5, questoesIds: QUESTOES_REAIS_PCAL_2022_DELEGADO_ESP_Q31_Q40.map((q) => q.id) }],
+    questoes: QUESTOES_REAIS_PCAL_2022_DELEGADO_ESP_Q31_Q40.map((q) => ({ ...q, textoBaseId: 'txt-real-pcal2022-delegado-esp-q31-q40', blocoId: 'bloco-real-pcal2022-delegado-esp-q31-q40' })),
   },
   {
     id: 'caderno-real-pcal2021-agente-q101-q110', concursoId: 'pcma-investigador', titulo: 'Simulado Real PC/AL Agente 2021 — q101 a q110',
