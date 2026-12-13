@@ -46329,6 +46329,7 @@ export const QUESTOES_REAIS_PCSE_2021_ESCRIVAO_Q31_Q50_VALIDAS: Questao[] = [
   }),
   itemPcse2021EscrivaoEsp({
     numero: 47, disciplinaId: 'dir-processual-penal', disciplinaNome: 'Direito Processual Penal', topicoId: 'pcse2021escrivao-i47', topicoNome: "Hipóteses de prisão temporária", enunciado: "A prisão temporária poderá ser decretada somente em determinados crimes, não abrangendo toda e qualquer infração penal.",
+    textoBase: "No que tange à implantação das audiências de custódia no estado de Sergipe e às modalidades de prisão previstas no ordenamento jurídico brasileiro, julgue os itens a seguir.",
     gabarito: 'C', explicacao: "O item está CERTO porque a prisão temporária admite decretação apenas nos crimes taxativamente previstos em lei, não em qualquer infração penal.",
     erroComum: 'Tratar uma proposição parcialmente verdadeira como integralmente correta sem conferir prazo, competência ou requisito constitucional exato.',
     conceito: "Hipóteses de prisão temporária cobrado em item Certo/Errado oficial.", armadilha: 'A banca mistura institutos próximos, inverte prazos ou estende indevidamente uma competência.',
@@ -46336,6 +46337,7 @@ export const QUESTOES_REAIS_PCSE_2021_ESCRIVAO_Q31_Q50_VALIDAS: Questao[] = [
   }),
   itemPcse2021EscrivaoEsp({
     numero: 48, disciplinaId: 'dir-processual-penal', disciplinaNome: 'Direito Processual Penal', topicoId: 'pcse2021escrivao-i48', topicoNome: "Finalidade da audiência de custódia", enunciado: "Por ocasião da apresentação do preso, caberá à autoridade judicial formular perguntas relativas ao mérito dos fatos, visando à produção de provas para a ação penal correspondente.",
+    textoBase: "No que tange à implantação das audiências de custódia no estado de Sergipe e às modalidades de prisão previstas no ordenamento jurídico brasileiro, julgue os itens a seguir.",
     gabarito: 'E', explicacao: "O item está ERRADO porque na audiência de custódia, o juiz verifica legalidade, necessidade e circunstâncias da prisão, não formulando perguntas de mérito para produzir prova da ação penal.",
     erroComum: 'Tratar uma proposição parcialmente verdadeira como integralmente correta sem conferir prazo, competência ou requisito constitucional exato.',
     conceito: "Finalidade da audiência de custódia cobrado em item Certo/Errado oficial.", armadilha: 'A banca mistura institutos próximos, inverte prazos ou estende indevidamente uma competência.',
@@ -46343,6 +46345,7 @@ export const QUESTOES_REAIS_PCSE_2021_ESCRIVAO_Q31_Q50_VALIDAS: Questao[] = [
   }),
   itemPcse2021EscrivaoEsp({
     numero: 49, disciplinaId: 'dir-processual-penal', disciplinaNome: 'Direito Processual Penal', topicoId: 'pcse2021escrivao-i49', topicoNome: "Audiência de custódia nas modalidades de prisão", enunciado: "As audiências de custódia devem ser feitas em todas as modalidades de prisão, o que alcança, também, a prisão temporária.",
+    textoBase: "No que tange à implantação das audiências de custódia no estado de Sergipe e às modalidades de prisão previstas no ordenamento jurídico brasileiro, julgue os itens a seguir.",
     gabarito: 'C', explicacao: "O item está CERTO porque a audiência de custódia deve ocorrer em todas as modalidades de prisão, incluída a prisão temporária.",
     erroComum: 'Tratar uma proposição parcialmente verdadeira como integralmente correta sem conferir prazo, competência ou requisito constitucional exato.',
     conceito: "Audiência de custódia nas modalidades de prisão cobrado em item Certo/Errado oficial.", armadilha: 'A banca mistura institutos próximos, inverte prazos ou estende indevidamente uma competência.',
@@ -46350,6 +46353,7 @@ export const QUESTOES_REAIS_PCSE_2021_ESCRIVAO_Q31_Q50_VALIDAS: Questao[] = [
   }),
   itemPcse2021EscrivaoEsp({
     numero: 50, disciplinaId: 'dir-processual-penal', disciplinaNome: 'Direito Processual Penal', topicoId: 'pcse2021escrivao-i50', topicoNome: "Conversão de flagrante em preventiva", enunciado: "Considere que um indiciado preso pelo crime de tráfico de drogas tenha sido apresentado para audiência de custódia, ocasião em que o juiz, de ofício, converteu a prisão em flagrante em prisão preventiva. Nessa situação, dada a gravidade do crime, é legal o procedimento adotado pelo magistrado.",
+    textoBase: "No que tange à implantação das audiências de custódia no estado de Sergipe e às modalidades de prisão previstas no ordenamento jurídico brasileiro, julgue os itens a seguir.",
     gabarito: 'E', explicacao: "O item está ERRADO porque o juiz não pode converter de ofício a prisão em flagrante em preventiva; a conversão depende de representação da autoridade policial ou requerimento do Ministério Público.",
     erroComum: 'Tratar uma proposição parcialmente verdadeira como integralmente correta sem conferir prazo, competência ou requisito constitucional exato.',
     conceito: "Conversão de flagrante em preventiva cobrado em item Certo/Errado oficial.", armadilha: 'A banca mistura institutos próximos, inverte prazos ou estende indevidamente uma competência.',
@@ -46359,15 +46363,15 @@ export const QUESTOES_REAIS_PCSE_2021_ESCRIVAO_Q31_Q50_VALIDAS: Questao[] = [
 
 export const QUESTOES_REAIS_PCSE_2021_ESCRIVAO_Q51_Q70_VALIDAS: Questao[] = [
   itemPcse2021EscrivaoEsp({
-    numero: 51, disciplinaId: 'dir-processual-penal', disciplinaNome: 'Direito Processual Penal', topicoId: 'pcse2021escrivao-i51', topicoNome: "Extraterritorialidade da lei penal e naturalizado brasileiro", enunciado: "Considere que um cidadão nascido no Chile tenha cometido um crime de estupro naquele país, após a obtenção de sua naturalização secundária como brasileiro, com todos os efeitos legais a ela inerentes. Nesse caso, é possível a aplicação da lei penal brasileira, sendo condição de procedibilidade para o início da ação penal a entrada do agente em território nacional.",
+    numero: 51, disciplinaId: 'dir-penal', disciplinaNome: 'Direito Penal', topicoId: 'pcse2021escrivao-i51', topicoNome: "Extraterritorialidade da lei penal e naturalizado brasileiro", enunciado: "Considere que um cidadão nascido no Chile tenha cometido um crime de estupro naquele país, após a obtenção de sua naturalização secundária como brasileiro, com todos os efeitos legais a ela inerentes. Nesse caso, é possível a aplicação da lei penal brasileira, sendo condição de procedibilidade para o início da ação penal a entrada do agente em território nacional.",
     gabarito: 'C', explicacao: "O item está CERTO porque a lei penal brasileira aplica-se a crime cometido por brasileiro naturalizado no estrangeiro, observada a condição de procedibilidade de entrada do agente no território nacional.",
     erroComum: 'Tratar uma proposição parcialmente verdadeira como integralmente correta sem verificar o requisito exigido pela norma ou pela definição estatística.',
     conceito: "Extraterritorialidade da lei penal e naturalizado brasileiro cobrado em item Certo/Errado oficial.", armadilha: 'A banca mistura categorias próximas ou usa uma proposição de valor superficialmente correto com requisito jurídico/matemático errado.',
     estrategia: 'Identifique o comando contextual, isole a definição exata e teste cada parte da afirmação antes de julgar.',
   }),
   itemPcse2021EscrivaoEsp({
-    numero: 52, disciplinaId: 'dir-processual-penal', disciplinaNome: 'Direito Processual Penal', topicoId: 'pcse2021escrivao-i52', topicoNome: "Aplicação retroativa da lei penal mais benéfica", enunciado: "Na sucessão de leis penais no tempo, é aplicável aquela mais favorável ao réu, seja ela contemporânea ao crime, seja aquela em vigor na data da prolação da sentença.",
-    gabarito: 'C', explicacao: "O item está CERTO porque na sucessão de leis penais, aplica-se retroativamente a norma mais benéfica ao réu, independentemente de vigir na data do fato ou da sentença.",
+    numero: 52, disciplinaId: 'dir-penal', disciplinaNome: 'Direito Penal', topicoId: 'pcse2021escrivao-i52', topicoNome: "Aplicação retroativa da lei penal mais benéfica", enunciado: "Na sucessão de leis penais no tempo, é aplicável aquela mais favorável ao réu, seja ela contemporânea ao crime, seja aquela em vigor na data da prolação da sentença.",
+    gabarito: 'C', explicacao: "O item está CERTO porque a lei penal mais benéfica se aplica tanto por ultratividade, quando vigorava no momento do crime e foi substituída por lei mais severa, quanto por retroatividade, quando é posterior e favorece o réu.",
     erroComum: 'Tratar uma proposição parcialmente verdadeira como integralmente correta sem verificar o requisito exigido pela norma ou pela definição estatística.',
     conceito: "Aplicação retroativa da lei penal mais benéfica cobrado em item Certo/Errado oficial.", armadilha: 'A banca mistura categorias próximas ou usa uma proposição de valor superficialmente correto com requisito jurídico/matemático errado.',
     estrategia: 'Identifique o comando contextual, isole a definição exata e teste cada parte da afirmação antes de julgar.',
@@ -46381,14 +46385,14 @@ export const QUESTOES_REAIS_PCSE_2021_ESCRIVAO_Q51_Q70_VALIDAS: Questao[] = [
   }),
   itemPcse2021EscrivaoEsp({
     numero: 54, disciplinaId: 'dir-processual-penal', disciplinaNome: 'Direito Processual Penal', topicoId: 'pcse2021escrivao-i54', topicoNome: "Requisição de dados telefônicos em tráfico de pessoas", enunciado: "No caso de repressão a um crime relacionado ao tráfico de pessoas, poderá a autoridade policial requisitar diretamente às empresas de telefonia, independentemente de manifestação judicial, as informações necessárias à localização da vítima ou dos suspeitos do delito em execução.",
-    gabarito: 'E', explicacao: "O item está ERRADO porque a requisição direta sem autorização judicial não alcança dados telefônicos/informações de tráfego necessários à localização; a autorização direta é restrita a dados cadastrais.",
+    gabarito: 'E', explicacao: "O item está ERRADO porque a requisição direta sem autorização judicial é restrita a dados cadastrais; dados de localização só admitem requisição excepcional após 12 horas sem manifestação judicial, com comunicação imediata ao juiz, o que o item não delimita.",
     erroComum: 'Tratar uma proposição parcialmente verdadeira como integralmente correta sem verificar o requisito exigido pela norma ou pela definição estatística.',
     conceito: "Requisição de dados telefônicos em tráfico de pessoas cobrado em item Certo/Errado oficial.", armadilha: 'A banca mistura categorias próximas ou usa uma proposição de valor superficialmente correto com requisito jurídico/matemático errado.',
     estrategia: 'Identifique o comando contextual, isole a definição exata e teste cada parte da afirmação antes de julgar.',
   }),
   itemPcse2021EscrivaoEsp({
     numero: 55, disciplinaId: 'dir-processual-penal', disciplinaNome: 'Direito Processual Penal', topicoId: 'pcse2021escrivao-i55', topicoNome: "Destino dos autos de inquérito de ação penal privada", enunciado: "Concluído o inquérito policial em que se investiga crime de ação penal privada, os autos deverão, obrigatoriamente, ser entregues ao ofendido ou seu representante legal, mediante traslado.",
-    gabarito: 'E', explicacao: "O item está ERRADO porque concluído o inquérito de crime de ação penal privada, os autos são encaminhados ao Ministério Público, que os entrega ao ofendido ou representante apenas quando necessário à iniciativa da ação.",
+    gabarito: 'E', explicacao: "O item está ERRADO porque concluído o inquérito de crime de ação penal privada, os autos seguem ao juízo competente, aguardando iniciativa do ofendido ou representante legal, ou podem ser entregues por traslado mediante requerimento; não há entrega obrigatória direta.",
     erroComum: 'Tratar uma proposição parcialmente verdadeira como integralmente correta sem verificar o requisito exigido pela norma ou pela definição estatística.',
     conceito: "Destino dos autos de inquérito de ação penal privada cobrado em item Certo/Errado oficial.", armadilha: 'A banca mistura categorias próximas ou usa uma proposição de valor superficialmente correto com requisito jurídico/matemático errado.',
     estrategia: 'Identifique o comando contextual, isole a definição exata e teste cada parte da afirmação antes de julgar.',
@@ -46401,7 +46405,7 @@ export const QUESTOES_REAIS_PCSE_2021_ESCRIVAO_Q51_Q70_VALIDAS: Questao[] = [
     estrategia: 'Identifique o comando contextual, isole a definição exata e teste cada parte da afirmação antes de julgar.',
   }),
   itemPcse2021EscrivaoEsp({
-    numero: 57, disciplinaId: 'dir-penal', disciplinaNome: 'Direito Penal', topicoId: 'pcse2021escrivao-i57', topicoNome: "Descumprimento reiterado de medidas ao usuário de drogas", enunciado: "Aplica-se a esse indivíduo pena privativa de liberdade, desde que evidenciado o descumprimento reiterado das penas que substituem a prisão, ouvidos o Ministério Público e o defensor público.",
+    numero: 57, disciplinaId: 'legislacao-especial', disciplinaNome: 'Legislação Penal Especial', topicoId: 'pcse2021escrivao-i57', topicoNome: "Descumprimento reiterado de medidas ao usuário de drogas", enunciado: "Aplica-se a esse indivíduo pena privativa de liberdade, desde que evidenciado o descumprimento reiterado das penas que substituem a prisão, ouvidos o Ministério Público e o defensor público.",
     textoBase: "Acerca das penas aplicáveis a indivíduo flagrado com pequena quantidade de cocaína para consumo pessoal, sem autorização legal, julgue os itens a seguir.",
     gabarito: 'E', explicacao: "O item está ERRADO porque o tratamento jurídico do usuário privilegia medidas educativas e de prestação de serviços; a pena privativa de liberdade não decorre automaticamente do descumprimento reiterado.",
     erroComum: 'Tratar uma proposição parcialmente verdadeira como integralmente correta sem verificar o requisito exigido pela norma ou pela definição estatística.',
@@ -46409,15 +46413,15 @@ export const QUESTOES_REAIS_PCSE_2021_ESCRIVAO_Q51_Q70_VALIDAS: Questao[] = [
     estrategia: 'Identifique o comando contextual, isole a definição exata e teste cada parte da afirmação antes de julgar.',
   }),
   itemPcse2021EscrivaoEsp({
-    numero: 58, disciplinaId: 'dir-penal', disciplinaNome: 'Direito Penal', topicoId: 'pcse2021escrivao-i58', topicoNome: "Prestação de serviços à comunidade ao usuário de drogas", enunciado: "Nesse caso, a pena é de prestação de serviços à comunidade pelo prazo de cinco meses, se o usuário for primário, ou de dez meses, em caso de reincidência.",
+    numero: 58, disciplinaId: 'legislacao-especial', disciplinaNome: 'Legislação Penal Especial', topicoId: 'pcse2021escrivao-i58', topicoNome: "Prestação de serviços à comunidade ao usuário de drogas", enunciado: "Nesse caso, a pena é de prestação de serviços à comunidade pelo prazo de cinco meses, se o usuário for primário, ou de dez meses, em caso de reincidência.",
     textoBase: "Acerca das penas aplicáveis a indivíduo flagrado com pequena quantidade de cocaína para consumo pessoal, sem autorização legal, julgue os itens a seguir.",
-    gabarito: 'C', explicacao: "O item está CERTO porque a pena de prestação de serviços à comunidade ao usuário é de cinco meses para primário e dez meses para reincidente.",
+    gabarito: 'C', explicacao: "O item está CERTO porque a Lei de Drogas prevê prestação de serviços à comunidade por prazo não superior a cinco meses para primário e a dez meses para reincidente; o gabarito trata os valores como os limites legais aplicáveis.",
     erroComum: 'Tratar uma proposição parcialmente verdadeira como integralmente correta sem verificar o requisito exigido pela norma ou pela definição estatística.',
     conceito: "Prestação de serviços à comunidade ao usuário de drogas cobrado em item Certo/Errado oficial.", armadilha: 'A banca mistura categorias próximas ou usa uma proposição de valor superficialmente correto com requisito jurídico/matemático errado.',
     estrategia: 'Identifique o comando contextual, isole a definição exata e teste cada parte da afirmação antes de julgar.',
   }),
   itemPcse2021EscrivaoEsp({
-    numero: 59, disciplinaId: 'dir-penal', disciplinaNome: 'Direito Penal', topicoId: 'pcse2021escrivao-i59', topicoNome: "Proveito econômico no crime de lavagem", enunciado: "Não se caracteriza o crime de lavagem de dinheiro se da infração produtora não resultar proveito econômico ou valores passíveis de mascaramento.",
+    numero: 59, disciplinaId: 'legislacao-especial', disciplinaNome: 'Legislação Penal Especial', topicoId: 'pcse2021escrivao-i59', topicoNome: "Proveito econômico no crime de lavagem", enunciado: "Não se caracteriza o crime de lavagem de dinheiro se da infração produtora não resultar proveito econômico ou valores passíveis de mascaramento.",
     textoBase: "Com relação aos crimes de lavagem de dinheiro, julgue os itens a seguir.",
     gabarito: 'C', explicacao: "O item está CERTO porque a lavagem pressupõe bens, direitos ou valores decorrentes de infração; sem proveito econômico ou valores passíveis de mascaramento, falta elemento essencial do crime.",
     erroComum: 'Tratar uma proposição parcialmente verdadeira como integralmente correta sem verificar o requisito exigido pela norma ou pela definição estatística.',
@@ -46425,7 +46429,7 @@ export const QUESTOES_REAIS_PCSE_2021_ESCRIVAO_Q51_Q70_VALIDAS: Questao[] = [
     estrategia: 'Identifique o comando contextual, isole a definição exata e teste cada parte da afirmação antes de julgar.',
   }),
   itemPcse2021EscrivaoEsp({
-    numero: 60, disciplinaId: 'dir-penal', disciplinaNome: 'Direito Penal', topicoId: 'pcse2021escrivao-i60', topicoNome: "Afastamento de servidor indiciado por lavagem", enunciado: "Servidor público indiciado, em tese, pela prática de crime de lavagem de dinheiro deverá ser afastado imediatamente do cargo ou função, com prejuízo de remunerações, até que o juiz competente autorize o seu retorno às atividades.",
+    numero: 60, disciplinaId: 'legislacao-especial', disciplinaNome: 'Legislação Penal Especial', topicoId: 'pcse2021escrivao-i60', topicoNome: "Afastamento de servidor indiciado por lavagem", enunciado: "Servidor público indiciado, em tese, pela prática de crime de lavagem de dinheiro deverá ser afastado imediatamente do cargo ou função, com prejuízo de remunerações, até que o juiz competente autorize o seu retorno às atividades.",
     textoBase: "Com relação aos crimes de lavagem de dinheiro, julgue os itens a seguir.",
     gabarito: 'E', explicacao: "O item está ERRADO porque o mero indiciamento não gera afastamento imediato com prejuízo de remuneração; eventual afastamento cautelar depende de fundamentação e decisão judicial.",
     erroComum: 'Tratar uma proposição parcialmente verdadeira como integralmente correta sem verificar o requisito exigido pela norma ou pela definição estatística.',
@@ -46433,7 +46437,7 @@ export const QUESTOES_REAIS_PCSE_2021_ESCRIVAO_Q51_Q70_VALIDAS: Questao[] = [
     estrategia: 'Identifique o comando contextual, isole a definição exata e teste cada parte da afirmação antes de julgar.',
   }),
   itemPcse2021EscrivaoEsp({
-    numero: 61, disciplinaId: 'dir-penal', disciplinaNome: 'Direito Penal', topicoId: 'pcse2021escrivao-i61', topicoNome: "Requisição de movimentações de cartão de crédito", enunciado: "Considere que a autoridade policial, no curso de investigação de crime de lavagem de dinheiro, tenha solicitado a determinada administradora de cartão de crédito o acesso aos dados relativos às movimentações e operações de determinado usuário. Nessa situação, é ilegal a solicitação da autoridade policial e a administradora deve negar o acesso aos dados do usuário.",
+    numero: 61, disciplinaId: 'legislacao-especial', disciplinaNome: 'Legislação Penal Especial', topicoId: 'pcse2021escrivao-i61', topicoNome: "Requisição de movimentações de cartão de crédito", enunciado: "Considere que a autoridade policial, no curso de investigação de crime de lavagem de dinheiro, tenha solicitado a determinada administradora de cartão de crédito o acesso aos dados relativos às movimentações e operações de determinado usuário. Nessa situação, é ilegal a solicitação da autoridade policial e a administradora deve negar o acesso aos dados do usuário.",
     textoBase: "Com relação aos crimes de lavagem de dinheiro, julgue os itens a seguir.",
     gabarito: 'C', explicacao: "O item está CERTO porque a requisição policial direta sem ordem judicial alcança apenas dados cadastrais; movimentações e operações do usuário exigem autorização judicial.",
     erroComum: 'Tratar uma proposição parcialmente verdadeira como integralmente correta sem verificar o requisito exigido pela norma ou pela definição estatística.',
@@ -46441,7 +46445,7 @@ export const QUESTOES_REAIS_PCSE_2021_ESCRIVAO_Q51_Q70_VALIDAS: Questao[] = [
     estrategia: 'Identifique o comando contextual, isole a definição exata e teste cada parte da afirmação antes de julgar.',
   }),
   itemPcse2021EscrivaoEsp({
-    numero: 62, disciplinaId: 'dir-penal', disciplinaNome: 'Direito Penal', topicoId: 'pcse2021escrivao-i62', topicoNome: "Ação penal dos crimes de abuso de autoridade", enunciado: "A ação penal, nesse caso, será pública incondicionada, podendo a autoridade policial instaurar inquérito de ofício sem qualquer provocação.",
+    numero: 62, disciplinaId: 'legislacao-especial', disciplinaNome: 'Legislação Penal Especial', topicoId: 'pcse2021escrivao-i62', topicoNome: "Ação penal dos crimes de abuso de autoridade", enunciado: "A ação penal, nesse caso, será pública incondicionada, podendo a autoridade policial instaurar inquérito de ofício sem qualquer provocação.",
     textoBase: "Acerca dos crimes de abuso de autoridade, julgue os itens a seguir.",
     gabarito: 'C', explicacao: "O item está CERTO porque os crimes de abuso de autoridade ensejam ação penal pública incondicionada, permitindo investigação sem representação ou provocação prévia.",
     erroComum: 'Tratar uma proposição parcialmente verdadeira como integralmente correta sem verificar o requisito exigido pela norma ou pela definição estatística.',
@@ -46449,7 +46453,7 @@ export const QUESTOES_REAIS_PCSE_2021_ESCRIVAO_Q51_Q70_VALIDAS: Questao[] = [
     estrategia: 'Identifique o comando contextual, isole a definição exata e teste cada parte da afirmação antes de julgar.',
   }),
   itemPcse2021EscrivaoEsp({
-    numero: 63, disciplinaId: 'dir-penal', disciplinaNome: 'Direito Penal', topicoId: 'pcse2021escrivao-i63', topicoNome: "Interrogatório no repouso noturno", enunciado: "Não caracteriza abuso de autoridade a submissão de preso a interrogatório durante o período de repouso noturno em caso de flagrante delito ou se ele, devidamente assistido, consentir em prestar declarações.",
+    numero: 63, disciplinaId: 'legislacao-especial', disciplinaNome: 'Legislação Penal Especial', topicoId: 'pcse2021escrivao-i63', topicoNome: "Interrogatório no repouso noturno", enunciado: "Não caracteriza abuso de autoridade a submissão de preso a interrogatório durante o período de repouso noturno em caso de flagrante delito ou se ele, devidamente assistido, consentir em prestar declarações.",
     textoBase: "Acerca dos crimes de abuso de autoridade, julgue os itens a seguir.",
     gabarito: 'C', explicacao: "O item está CERTO porque não há abuso quando o interrogatório no repouso noturno ocorre em flagrante delito ou mediante consentimento do preso devidamente assistido.",
     erroComum: 'Tratar uma proposição parcialmente verdadeira como integralmente correta sem verificar o requisito exigido pela norma ou pela definição estatística.',
@@ -46457,9 +46461,9 @@ export const QUESTOES_REAIS_PCSE_2021_ESCRIVAO_Q51_Q70_VALIDAS: Questao[] = [
     estrategia: 'Identifique o comando contextual, isole a definição exata e teste cada parte da afirmação antes de julgar.',
   }),
   itemPcse2021EscrivaoEsp({
-    numero: 64, disciplinaId: 'dir-penal', disciplinaNome: 'Direito Penal', topicoId: 'pcse2021escrivao-i64', topicoNome: "Perda do cargo por abuso de autoridade", enunciado: "A perda do cargo em razão de condenação por crime de abuso de autoridade é de efeito automático, procedendo-se o afastamento do servidor público a partir do recebimento da denúncia.",
+    numero: 64, disciplinaId: 'legislacao-especial', disciplinaNome: 'Legislação Penal Especial', topicoId: 'pcse2021escrivao-i64', topicoNome: "Perda do cargo por abuso de autoridade", enunciado: "A perda do cargo em razão de condenação por crime de abuso de autoridade é de efeito automático, procedendo-se o afastamento do servidor público a partir do recebimento da denúncia.",
     textoBase: "Acerca dos crimes de abuso de autoridade, julgue os itens a seguir.",
-    gabarito: 'E', explicacao: "O item está ERRADO porque a perda do cargo não é automática nem decorre do recebimento da denúncia; depende de condenação e da incompatibilidade expressamente reconhecida na forma legal.",
+    gabarito: 'E', explicacao: "O item está ERRADO porque a perda do cargo não é automática nem decorre do recebimento da denúncia; em caso de reincidência em abuso de autoridade, a sentença deve declarar motivadamente a perda e a inabilitação.",
     erroComum: 'Tratar uma proposição parcialmente verdadeira como integralmente correta sem verificar o requisito exigido pela norma ou pela definição estatística.',
     conceito: "Perda do cargo por abuso de autoridade cobrado em item Certo/Errado oficial.", armadilha: 'A banca mistura categorias próximas ou usa uma proposição de valor superficialmente correto com requisito jurídico/matemático errado.',
     estrategia: 'Identifique o comando contextual, isole a definição exata e teste cada parte da afirmação antes de julgar.',
@@ -46628,7 +46632,7 @@ export const QUESTOES_REAIS_PCSE_2021_ESCRIVAO_Q71_Q90_VALIDAS: Questao[] = [
     estrategia: 'Retorne ao texto-base, compare a afirmação com a definição técnica exata e rejeite saltos de causalidade absolutos.',
   }),
   itemPcse2021EscrivaoEsp({
-    numero: 87, disciplinaId: 'medicina-legal', disciplinaNome: 'Medicina Legal', topicoId: 'pcse2021escrivao-i87', topicoNome: "Indícios de distância do disparo", enunciado: "Os achados do exame necroscópico corroboram o relato dos agressores de que os tiros foram efetuados a distância. Mariana retornava para casa no sábado a noite após o trabalho quando, no meio do caminho, avistou Antônio, seu vizinho, se aproximando de carro. Antônio lhe ofereceu carona até em casa e Mariana aceitou. Após algumas horas, ela compareceu à delegacia relatando que Antônio a levara para um matagal, a agredira fisicamente com socos e chutes e a obrigara a praticar sexo com ele. Mariana informou que era virgem até então. O delegado registrou a ocorrência policial de violência sexual e Mariana foi encaminhada ao IML da cidade para a realização de exame de corpo de delito. Durante o exame, o perito médico-legista observou que a vítima apresentava equimoses arroxeadas pelo corpo, além de escoriações e marcas de mordida e rotura himenal recente.",
+    numero: 87, disciplinaId: 'medicina-legal', disciplinaNome: 'Medicina Legal', topicoId: 'pcse2021escrivao-i87', topicoNome: "Indícios de distância do disparo", enunciado: "Os achados do exame necroscópico corroboram o relato dos agressores de que os tiros foram efetuados a distância.",
     textoBase: "João, 18 anos de idade, estava em um bar quando percebeu a presença de dois desafetos, Diego, de 19 anos de idade, e Pedrinho, de 16 anos de idade. Os dois se aproximaram de João e realizaram disparos de arma de fogo, que o atingiram na cabeça, no pescoço, no tórax e no abdome. João não resistiu e faleceu no local. Diego foi preso e encaminhado à delegacia circunscricional mais próxima; Pedrinho conseguiu fugir. Em seu depoimento, Diego relatou que ambos não tinham intenção de matar a vítima, e que os tiros haviam sido disparados a distância, após verificarem que João havia sacado uma pistola e apontado em direção à dupla. Ao exame necroscópico da vítima, foram observados, na região temporal (cabeça), uma zona de tatuagem, e, na região cervical (pescoço), o sinal de Werkgaertner.",
     gabarito: 'E', explicacao: "O item está ERRADO porque zona de tatuagem e sinal de Werkgaertner indicam disparo a curta distância ou à queima-roupa, contrariando a alegação de tiros efetuados a distância.",
     erroComum: 'Confundir uma característica parcialmente plausível com a classificação técnica, alcance da medida ou inferência pericial/informática correta.',
