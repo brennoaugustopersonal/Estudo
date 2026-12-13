@@ -427,7 +427,7 @@ export const CadernoLongoPlayer: React.FC<CadernoLongoPlayerProps> = ({ cadernoI
   const questao = cadernoAtivo.questoes[indiceAtual];
   const textoVinculado =
     cadernoAtivo.textosBase.find((t) => t.id === questao.textoBaseId) ||
-    cadernoAtivo.textosBase[0] || {
+    (cadernoAtivo.questoes.every((q) => !q.textoBaseId) ? cadernoAtivo.textosBase[0] : undefined) || {
       id: 'sem-texto-base-compartilhado',
       titulo: 'Questões autoportantes',
       referencia: 'Este caderno não possui texto-base compartilhado',
