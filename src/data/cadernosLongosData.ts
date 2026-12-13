@@ -87,6 +87,7 @@ import {
   QUESTOES_REAIS_SDSPE_2016_DELEGADO_Q81_Q100,
   QUESTOES_REAIS_PCCE_2025_DELEGADO_Q1_Q20,
   QUESTOES_REAIS_PCCE_2025_DELEGADO_Q21_Q40,
+  QUESTOES_REAIS_PCCE_2025_DELEGADO_Q41_Q60,
   QUESTOES_REAIS_SDSPE_2016_DELEGADO_Q61_Q80,
   QUESTOES_REAIS_SDSPE_2016_DELEGADO_Q41_Q60,
   QUESTOES_REAIS_SDSPE_2016_DELEGADO_Q21_Q40,
@@ -7194,6 +7195,15 @@ const CADERNOS_COMPLETOS_RAW: CadernoCompletoRaw[] = [
     textosBase: [{ id: 'txt-real-pcce2025-delegado-q21-q40', titulo: 'Questões 21 a 40', referencia: 'Caderno oficial Cebraspe PC/CE Delegado 2025 — questões 21 a 40', categoria: 'LEGISLACAO_ESPECIAL', paragrafos: ['Questões válidas incluídas: 21 a 29 e 31 a 40.', 'Questão 30 excluída por anulação oficial definitiva.', 'Gabarito definitivo oficial Cebraspe verificado nas questões válidas.'] }],
     blocos: [{ id: 'bloco-real-pcce2025-delegado-q21-q40', nome: 'Questões 21–40 — Penal e Processual Penal', descricao: 'Teoria do crime, aplicação da lei penal, prescrição, ação penal, competência, flagrante e inquérito.', notaMinimaBloco: 9, questoesIds: QUESTOES_REAIS_PCCE_2025_DELEGADO_Q21_Q40.map((q) => q.id) }],
     questoes: QUESTOES_REAIS_PCCE_2025_DELEGADO_Q21_Q40.map((q) => ({ ...q, textoBaseId: 'txt-real-pcce2025-delegado-q21-q40', blocoId: 'bloco-real-pcce2025-delegado-q21-q40' })),
+  },
+
+  {
+    id: 'caderno-real-pcce2025-delegado-q41-q60', concursoId: 'pmma-soldado', titulo: 'Simulado Real PC/CE Delegado 2025 — q41 a q60',
+    subtitulo: 'Recorte oficial verificado Cebraspe do cargo Delegado: legislação especial, Medicina Legal e Criminologia.',
+    banca: 'CEBRASPE / CESPE', anoReferencia: 2025, formato: 'MULTIPLA_ESCOLHA', duracaoMinutos: 57, fatorPenalidade: 0, notaCortePercentual: 50,
+    textosBase: [{ id: 'txt-real-pcce2025-delegado-q41-q60', titulo: 'Questões 41 a 60', referencia: 'Caderno oficial Cebraspe PC/CE Delegado 2025 — questões 41 a 60', categoria: 'LEGISLACAO_ESPECIAL', paragrafos: ['Questões válidas incluídas: 41 a 46 e 49 a 60.', 'Questões 47 e 48 excluídas por anulação oficial definitiva.', 'Gabarito definitivo oficial Cebraspe verificado nas questões válidas.'] }],
+    blocos: [{ id: 'bloco-real-pcce2025-delegado-q41-q60', nome: 'Questões 41–60 — Penal especial, Medicina Legal e Criminologia', descricao: 'Leis penais especiais, transação penal, exames periciais, tanatologia e teorias criminológicas.', notaMinimaBloco: 9, questoesIds: QUESTOES_REAIS_PCCE_2025_DELEGADO_Q41_Q60.map((q) => q.id) }],
+    questoes: QUESTOES_REAIS_PCCE_2025_DELEGADO_Q41_Q60.map((q) => ({ ...q, textoBaseId: 'txt-real-pcce2025-delegado-q41-q60', blocoId: 'bloco-real-pcce2025-delegado-q41-q60' })),
   },
 
 ];
