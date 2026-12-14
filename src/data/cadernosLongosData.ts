@@ -154,6 +154,7 @@ import {
   QUESTOES_REAIS_PCSE_2021_ESCRIVAO_Q51_Q70_VALIDAS,
   QUESTOES_REAIS_PCSE_2021_ESCRIVAO_Q71_Q90_VALIDAS,
   QUESTOES_REAIS_PCSE_2021_ESCRIVAO_Q91_Q100_VALIDAS,
+  QUESTOES_REAIS_PCMA_2017_DELEGADO_Q31_Q40_VALIDAS,
   QUESTOES_REAIS_PCMA_2017_DELEGADO_Q21_Q30_VALIDAS,
   QUESTOES_REAIS_PCMA_2017_DELEGADO_Q11_Q20_VALIDAS,
   QUESTOES_REAIS_PCMA_2017_DELEGADO_Q1_Q10_VALIDAS,
@@ -7796,6 +7797,14 @@ const CADERNOS_COMPLETOS_RAW: CadernoCompletoRaw[] = [
     textosBase: [{ id: 'txt-real-pcse2021-escrivao-q91-q100', titulo: 'Itens 91 a 100', referencia: 'Caderno oficial Cebraspe PC/SE 2021 — Escrivão, Conhecimentos Específicos', categoria: 'LEGISLACAO_ESPECIAL', paragrafos: ['Todos os itens 91–100 são válidos no gabarito definitivo.', 'Comandos oficiais de princípios, gestão documental e aspectos diversos foram vinculados aos itens.', 'Gabarito definitivo oficial conferido visualmente no PDF da banca.'] }],
     blocos: [{ id: 'bloco-real-pcse2021-escrivao-q91-q100', nome: 'Itens 91–100 — Arquivologia', descricao: 'Valores documentais, NOBRADE, classificação, protocolo, aquisição, tipologia e SIGAD.', notaMinimaBloco: 5, questoesIds: QUESTOES_REAIS_PCSE_2021_ESCRIVAO_Q91_Q100_VALIDAS.map((q) => q.id) }],
     questoes: QUESTOES_REAIS_PCSE_2021_ESCRIVAO_Q91_Q100_VALIDAS.map((q) => ({ ...q, textoBaseId: 'txt-real-pcse2021-escrivao-q91-q100', blocoId: 'bloco-real-pcse2021-escrivao-q91-q100' })),
+  },
+  {
+    id: 'caderno-real-pcma2017-delegado-q31-q40', concursoId: 'pcma-investigador', titulo: 'Simulado Real PC/MA Delegado 2017 — q31 a q40',
+    subtitulo: 'Recorte oficial verificado Cebraspe de Direito Administrativo e Constitucional.',
+    banca: 'CEBRASPE / CESPE', anoReferencia: 2017, formato: 'MULTIPLA_ESCOLHA', duracaoMinutos: 20, fatorPenalidade: 0, notaCortePercentual: 50,
+    textosBase: [{ id: 'txt-real-pcma2017-delegado-q31-q40-autoportante', titulo: 'Questões 31–40 — Itens autoportantes', referencia: 'Caderno oficial Cebraspe PC/MA Delegado 2017', categoria: 'LEGISLACAO_ESPECIAL', paragrafos: ['Recorte oficial das questões 31 a 40.', 'Não há questão anulada neste bloco.', 'Os gabaritos foram conferidos contra o gabarito definitivo oficial.'] }],
+    blocos: [{ id: 'bloco-real-pcma2017-delegado-q31-q40', nome: 'Questões 31–40 — Administrativo e Constitucional', descricao: 'Intervenção na propriedade, responsabilidade do Estado, classificação constitucional, poderes e tratados.', notaMinimaBloco: 5, questoesIds: QUESTOES_REAIS_PCMA_2017_DELEGADO_Q31_Q40_VALIDAS.map((q) => q.id) }],
+    questoes: QUESTOES_REAIS_PCMA_2017_DELEGADO_Q31_Q40_VALIDAS.map((q) => ({ ...q, textoBaseId: 'txt-real-pcma2017-delegado-q31-q40-autoportante', blocoId: 'bloco-real-pcma2017-delegado-q31-q40' })),
   },
   {
     id: 'caderno-real-pcma2017-delegado-q21-q30', concursoId: 'pcma-investigador', titulo: 'Simulado Real PC/MA Delegado 2017 — q21 a q30',
