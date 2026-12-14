@@ -513,6 +513,7 @@ import {
   QUESTOES_REAIS_PCDF_2019ESC_CB_I33_I50,
   QUESTOES_REAIS_PCDF_2019ESC_ESP_I51_I70,
   QUESTOES_REAIS_PCDF_2019ESC_ESP_I71_I92,
+  QUESTOES_REAIS_PCDF_2019ESC_ESP_I93_I120,
 } from './questoesReaisOficiais';
 
 type QuestaoCadernoRaw = Omit<
@@ -9298,6 +9299,22 @@ const CADERNOS_COMPLETOS_RAW: CadernoCompletoRaw[] = [
     textosBase: [],
     blocos: [{ id: 'bloco-real-pcdf2019esc-i71-i92', nome: 'Itens 71–92 — Penal, processual penal e direitos humanos', descricao: 'Crimes contra a pessoa, inquérito, flagrante, Lei 9.099/1995 e evolução dos direitos humanos.', notaMinimaBloco: 11, questoesIds: QUESTOES_REAIS_PCDF_2019ESC_ESP_I71_I92.map((q) => q.id) }],
     questoes: QUESTOES_REAIS_PCDF_2019ESC_ESP_I71_I92.map((q) => ({ ...q, blocoId: 'bloco-real-pcdf2019esc-i71-i92' })),
+  },
+
+  {
+    id: 'caderno-real-pcdf2019esc-esp-i93-i120',
+    concursoId: 'pcma-investigador',
+    titulo: 'Simulado Real PCDF Escrivão 2019 — específicos itens 93 a 120',
+    subtitulo: 'Recorte oficial verificado Cebraspe da prova PCDF Escrivão 2019/2021: informática, redes, segurança e raciocínio lógico, com justificativas oficiais da banca. Itens 108, 111 e 113 foram anulados oficialmente e não integram este recorte.',
+    banca: 'CEBRASPE / CESPE',
+    anoReferencia: 2021,
+    formato: 'CERTO_ERRADO',
+    duracaoMinutos: 50,
+    fatorPenalidade: 1,
+    notaCortePercentual: 50,
+    textosBase: [],
+    blocos: [{ id: 'bloco-real-pcdf2019esc-i93-i120', nome: 'Itens 93–120 — Informática e raciocínio lógico', descricao: 'Internet, Office 365, redes, segurança, combinatória, PA e lógica proposicional.', notaMinimaBloco: 13, questoesIds: QUESTOES_REAIS_PCDF_2019ESC_ESP_I93_I120.map((q) => q.id) }],
+    questoes: QUESTOES_REAIS_PCDF_2019ESC_ESP_I93_I120.map((q) => ({ ...q, blocoId: 'bloco-real-pcdf2019esc-i93-i120' })),
   },
 
 ];
