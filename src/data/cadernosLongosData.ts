@@ -195,6 +195,7 @@ import {
   QUESTOES_REAIS_PMAL_2017_ESP_I111_I120,
   QUESTOES_REAIS_PMAL_2018_CB_I1_I22,
   QUESTOES_REAIS_PMAL_2018_I23_I42,
+  QUESTOES_REAIS_PMAL_2018_I43_I62,
   QUESTOES_REAIS_PMPA_2023_CFO_CB_Q1_Q10,
   QUESTOES_REAIS_PMPA_2023_CFO_CB_Q11_Q20,
   QUESTOES_REAIS_PMPA_2023_CFO_ESP_Q22_Q35,
@@ -556,6 +557,15 @@ function paragrafosTextoBasePorNumero(
 }
 
 const CADERNOS_COMPLETOS_RAW: CadernoCompletoRaw[] = [
+  {
+    id: 'caderno-real-pmal2018-geografia-atualidades', concursoId: 'pcma-investigador',
+    titulo: 'Simulado Real Cebraspe PM/AL Soldado 2018 — Geografia e Atualidades',
+    subtitulo: 'Recorte oficial verificado da prova Cebraspe PM/AL Soldado Combatente 2018: itens 43–62 (demografia, globalização, geografia de Alagoas com o mapa oficial da APACC e atualidades de 2018). Gabarito definitivo conferido item a item.',
+    banca: 'CEBRASPE / CESPE', anoReferencia: 2018, formato: 'CERTO_ERRADO', duracaoMinutos: 35, fatorPenalidade: 1, notaCortePercentual: 50,
+    textosBase: [{ id: 'txt-pmal2018-apacc', titulo: 'Área de Proteção Ambiental Costa dos Corais', referencia: 'ICMBio, 2017 — caderno oficial PM/AL 2018', categoria: 'PORTUGUES', paragrafos: ['A Área de Proteção Ambiental Costa dos Corais (APACC), mostrada na figura, é a maior unidade de conservação federal marinha do Brasil; possui mais de 400 mil hectares de área e cerca de 120 km de praia e mangues. O território da APACC estende-se por doze municípios no litoral norte do estado de Alagoas e quatro municípios no litoral sul do estado de Pernambuco.'] }],
+    blocos: [{ id: 'bloco-pmal2018-geo-atual', nome: 'Geografia e Atualidades', descricao: 'Demografia, globalização, geografia de Alagoas e fatos internacionais de 2018.', notaMinimaBloco: 5, questoesIds: QUESTOES_REAIS_PMAL_2018_I43_I62.map((q) => q.id) }],
+    questoes: QUESTOES_REAIS_PMAL_2018_I43_I62.map((q) => ({ ...q, blocoId: 'bloco-pmal2018-geo-atual' })),
+  },
   {
     id: 'caderno-real-pmal2018-informatica-historia', concursoId: 'pcma-investigador',
     titulo: 'Simulado Real Cebraspe PM/AL Soldado 2018 — Informática e História',
