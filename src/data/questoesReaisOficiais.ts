@@ -57656,7 +57656,166 @@ export const QUESTOES_REAIS_CDPLF_2026_ESP_I151_I180_VALIDAS: Questao[] = [
   }),
 ];
 
+function itemPf2021esc(args: {
+  numero: number;
+  textoBase: string;
+  disciplina: string;
+  disciplinaNome: string;
+  topicoId: string;
+  topicoNome: string;
+  enunciado: string;
+  gabarito: 'C' | 'E';
+  explicacao: string;
+  certo: string;
+  errado: string;
+  conceito: string;
+  padrao: string;
+  erro: string;
+  armadilha: string;
+  estrategia: string;
+}): Questao {
+  return questaoReal({
+    id: `real-pf2021esc-i${args.numero}`,
+    concursoAlvo: ['pf-agente'],
+    formato: 'CERTO_ERRADO',
+    banca: 'CEBRASPE / CESPE',
+    concursoOrigem: 'Polícia Federal — Edital nº 1 DGP/PF de 15/01/2021, aplicação 2021',
+    cargoOrigem: 'Escrivão de Polícia Federal — cargo 3',
+    ano: 2021,
+    numeroOriginal: args.numero,
+    disciplinaId: args.disciplina,
+    disciplinaNome: args.disciplinaNome,
+    topicoId: args.topicoId,
+    topicoNome: args.topicoNome,
+    enunciado: args.enunciado,
+    textoBase: args.textoBase,
+    alternativas: alternativasCE(),
+    gabarito: args.gabarito,
+    explicacao: args.explicacao,
+    justificativaAlternativas: { C: args.certo, E: args.errado },
+    conceitoChave: args.conceito,
+    padraoCobranca: args.padrao,
+    padraoErroExplorado: args.erro,
+    armadilhaIdentificada: args.armadilha,
+    estrategiaResolucao: args.estrategia,
+    nivelDificuldade: 'Médio',
+    fonte: 'pf2021',
+  });
+}
+
+export const QUESTOES_REAIS_PF_2021_ESCRIVAO_I115_I120: Questao[] = [
+  itemPf2021esc({
+    numero: 115,
+    textoBase: "A legislação brasileira reconhece a gestão de documentos de arquivo como instrumento de apoio à administração, à cultura, ao desenvolvimento científico e como elemento de prova e informação. Acerca da arquivologia, julgue os itens que se seguem.",
+    disciplina: 'dir-administrativo',
+    disciplinaNome: 'Arquivologia',
+    topicoId: 'principio-proveniencia',
+    topicoNome: "Princípio da proveniência.",
+    enunciado: "É o princípio da proveniência que dá ao documento de arquivo a singularidade para diferenciá-lo de outros tipos de documentos.",
+    gabarito: 'C',
+    explicacao: "Certo. O princípio da proveniência — respeito aos fundos — confere ao documento de arquivo sua singularidade, diferenciando-o de outros tipos de documentos, pois o vincula à entidade produtora e ao contexto de produção.",
+    certo: "Correta. O princípio da proveniência — respeito aos fundos — confere ao documento de arquivo sua singularidade, diferenciando-o de outros tipos de documentos, pois o vincula à entidade produtora e ao contexto de produção.",
+    errado: "Incorreta como resposta ao item. O conceito arquivístico correto deve ser verificado na doutrina e nas normas oficiais.",
+    conceito: "Princípio da proveniência.",
+    padrao: 'Certo/Errado oficial validado contra gabarito definitivo da prova PF 2021 — Escrivão.',
+    erro: 'Confundir princípios e instrumentos arquivísticos de nomes próximos.',
+    armadilha: 'A banca troca conceitos arquivísticos correlatos — proveniência e organicidade, classificação funcional e estrutural.',
+    estrategia: 'Fixar os princípios arquivísticos e os instrumentos de gestão documental antes de julgar o item.',
+  }),
+  itemPf2021esc({
+    numero: 116,
+    textoBase: "A legislação brasileira reconhece a gestão de documentos de arquivo como instrumento de apoio à administração, à cultura, ao desenvolvimento científico e como elemento de prova e informação. Acerca da arquivologia, julgue os itens que se seguem.",
+    disciplina: 'dir-administrativo',
+    disciplinaNome: 'Arquivologia',
+    topicoId: 'nobrade-multinivel',
+    topicoNome: "Descrição multinível na NOBRADE.",
+    enunciado: "Uma das limitações da Norma Brasileira de Descrição Arquivística (NOBRADE) é a ausência da descrição multinível.",
+    gabarito: 'E',
+    explicacao: "Errado. A NOBRADE adota a descrição multinível — do nível mais geral ao mais específico — como um de seus fundamentos; não há ausência desse recurso, como afirma o item.",
+    certo: "Incorreta. A NOBRADE adota a descrição multinível — do nível mais geral ao mais específico — como um de seus fundamentos; não há ausência desse recurso, como afirma o item.",
+    errado: "Incorreta como resposta ao item. O conceito arquivístico correto deve ser verificado na doutrina e nas normas oficiais.",
+    conceito: "Descrição multinível na NOBRADE.",
+    padrao: 'Certo/Errado oficial validado contra gabarito definitivo da prova PF 2021 — Escrivão.',
+    erro: 'Confundir princípios e instrumentos arquivísticos de nomes próximos.',
+    armadilha: 'A banca troca conceitos arquivísticos correlatos — proveniência e organicidade, classificação funcional e estrutural.',
+    estrategia: 'Fixar os princípios arquivísticos e os instrumentos de gestão documental antes de julgar o item.',
+  }),
+  itemPf2021esc({
+    numero: 117,
+    textoBase: "A legislação brasileira reconhece a gestão de documentos de arquivo como instrumento de apoio à administração, à cultura, ao desenvolvimento científico e como elemento de prova e informação. Acerca da arquivologia, julgue os itens que se seguem.",
+    disciplina: 'dir-administrativo',
+    disciplinaNome: 'Arquivologia',
+    topicoId: 'pgd-evidencias',
+    topicoNome: "Evidências da gestão de documentos.",
+    enunciado: "A implementação de programas de gestão de documentos pode ser constatada verificando-se se o órgão aplica planos ou códigos de classificação e tabelas de temporalidade e possui política arquivística institucional.",
+    gabarito: 'C',
+    explicacao: "Certo. A aplicação de planos ou códigos de classificação, tabelas de temporalidade e a existência de política arquivística institucional são evidências objetivas da implementação de programas de gestão de documentos.",
+    certo: "Correta. A aplicação de planos ou códigos de classificação, tabelas de temporalidade e a existência de política arquivística institucional são evidências objetivas da implementação de programas de gestão de documentos.",
+    errado: "Incorreta como resposta ao item. O conceito arquivístico correto deve ser verificado na doutrina e nas normas oficiais.",
+    conceito: "Evidências da gestão de documentos.",
+    padrao: 'Certo/Errado oficial validado contra gabarito definitivo da prova PF 2021 — Escrivão.',
+    erro: 'Confundir princípios e instrumentos arquivísticos de nomes próximos.',
+    armadilha: 'A banca troca conceitos arquivísticos correlatos — proveniência e organicidade, classificação funcional e estrutural.',
+    estrategia: 'Fixar os princípios arquivísticos e os instrumentos de gestão documental antes de julgar o item.',
+  }),
+  itemPf2021esc({
+    numero: 118,
+    textoBase: "A legislação brasileira reconhece a gestão de documentos de arquivo como instrumento de apoio à administração, à cultura, ao desenvolvimento científico e como elemento de prova e informação. Acerca da arquivologia, julgue os itens que se seguem.",
+    disciplina: 'dir-administrativo',
+    disciplinaNome: 'Arquivologia',
+    topicoId: 'classificacao-funcional-estrutural',
+    topicoNome: "Classificação funcional versus estrutural.",
+    enunciado: "A classificação de documentos de arquivo do tipo estrutural é elaborada a partir de funções, atividades e tarefas.",
+    gabarito: 'E',
+    explicacao: "Errado. A classificação elaborada a partir de funções, atividades e tarefas é a classificação funcional; a estrutural deriva da estrutura orgânica da instituição — o item confunde os conceitos.",
+    certo: "Incorreta. A classificação elaborada a partir de funções, atividades e tarefas é a classificação funcional; a estrutural deriva da estrutura orgânica da instituição — o item confunde os conceitos.",
+    errado: "Incorreta como resposta ao item. O conceito arquivístico correto deve ser verificado na doutrina e nas normas oficiais.",
+    conceito: "Classificação funcional versus estrutural.",
+    padrao: 'Certo/Errado oficial validado contra gabarito definitivo da prova PF 2021 — Escrivão.',
+    erro: 'Confundir princípios e instrumentos arquivísticos de nomes próximos.',
+    armadilha: 'A banca troca conceitos arquivísticos correlatos — proveniência e organicidade, classificação funcional e estrutural.',
+    estrategia: 'Fixar os princípios arquivísticos e os instrumentos de gestão documental antes de julgar o item.',
+  }),
+  itemPf2021esc({
+    numero: 119,
+    textoBase: "A legislação brasileira reconhece a gestão de documentos de arquivo como instrumento de apoio à administração, à cultura, ao desenvolvimento científico e como elemento de prova e informação. Acerca da arquivologia, julgue os itens que se seguem.",
+    disciplina: 'dir-administrativo',
+    disciplinaNome: 'Arquivologia',
+    topicoId: 'tabela-temporalidade-prazos',
+    topicoNome: "Prazos de guarda na tabela de temporalidade.",
+    enunciado: "Nos arquivos correntes e intermediários dos documentos de arquivo indicados na tabela de temporalidade, os prazos de guarda são estabelecidos em anos ou, quando não é possível definir com exatidão o tempo, por uma ação.",
+    gabarito: 'C',
+    explicacao: "Certo. Os prazos de guarda nas fases corrente e intermediária são estabelecidos em anos ou, quando não se pode precisar o tempo, por uma ação ou evento determinante — conforme a doutrina arquivística das tabelas de temporalidade.",
+    certo: "Correta. Os prazos de guarda nas fases corrente e intermediária são estabelecidos em anos ou, quando não se pode precisar o tempo, por uma ação ou evento determinante — conforme a doutrina arquivística das tabelas de temporalidade.",
+    errado: "Incorreta como resposta ao item. O conceito arquivístico correto deve ser verificado na doutrina e nas normas oficiais.",
+    conceito: "Prazos de guarda na tabela de temporalidade.",
+    padrao: 'Certo/Errado oficial validado contra gabarito definitivo da prova PF 2021 — Escrivão.',
+    erro: 'Confundir princípios e instrumentos arquivísticos de nomes próximos.',
+    armadilha: 'A banca troca conceitos arquivísticos correlatos — proveniência e organicidade, classificação funcional e estrutural.',
+    estrategia: 'Fixar os princípios arquivísticos e os instrumentos de gestão documental antes de julgar o item.',
+  }),
+  itemPf2021esc({
+    numero: 120,
+    textoBase: "A legislação brasileira reconhece a gestão de documentos de arquivo como instrumento de apoio à administração, à cultura, ao desenvolvimento científico e como elemento de prova e informação. Acerca da arquivologia, julgue os itens que se seguem.",
+    disciplina: 'dir-administrativo',
+    disciplinaNome: 'Arquivologia',
+    topicoId: 'sigad-classificacao',
+    topicoNome: "Classificação em sistemas informatizados.",
+    enunciado: "Os sistemas informatizados de gestão arquivística de documentos prescindem da aplicação da classificação de documentos devido à existência dos metadados.",
+    gabarito: 'E',
+    explicacao: "Errado. Os sistemas informatizados de gestão arquivística não prescindem da classificação de documentos: os metadados complementam — e não substituem — os planos de classificação, que permanecem instrumentos essenciais da gestão arquivística.",
+    certo: "Incorreta. Os sistemas informatizados de gestão arquivística não prescindem da classificação de documentos: os metadados complementam — e não substituem — os planos de classificação, que permanecem instrumentos essenciais da gestão arquivística.",
+    errado: "Incorreta como resposta ao item. O conceito arquivístico correto deve ser verificado na doutrina e nas normas oficiais.",
+    conceito: "Classificação em sistemas informatizados.",
+    padrao: 'Certo/Errado oficial validado contra gabarito definitivo da prova PF 2021 — Escrivão.',
+    erro: 'Confundir princípios e instrumentos arquivísticos de nomes próximos.',
+    armadilha: 'A banca troca conceitos arquivísticos correlatos — proveniência e organicidade, classificação funcional e estrutural.',
+    estrategia: 'Fixar os princípios arquivísticos e os instrumentos de gestão documental antes de julgar o item.',
+  }),
+];
+
 export const QUESTOES_REAIS_OFICIAIS: Questao[] = [
+  ...QUESTOES_REAIS_PF_2021_ESCRIVAO_I115_I120,
   ...QUESTOES_REAIS_CDPLF_2026_ESP_I151_I180_VALIDAS,
   ...QUESTOES_REAIS_CDPLF_2026_ESP_I131_I150_VALIDAS,
   ...QUESTOES_REAIS_CDPLF_2026_ESP_I111_I130_VALIDAS,

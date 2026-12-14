@@ -490,11 +490,15 @@ import {
   QUESTOES_REAIS_CDPLF_2026_ESP_I111_I130_VALIDAS,
   QUESTOES_REAIS_CDPLF_2026_ESP_I131_I150_VALIDAS,
   QUESTOES_REAIS_CDPLF_2026_ESP_I151_I180_VALIDAS,
+  QUESTOES_REAIS_PF_2021_ESCRIVAO_I115_I120,
 } from '../data/questoesReaisOficiais';
 import { CADERNOS_COMPLETOS_DATA } from '../data/cadernosLongosData';
 
 test('questões reais oficiais possuem procedência, gabarito e comentário por alternativa', () => {
-  assert.equal(QUESTOES_REAIS_OFICIAIS.length, 5435);
+  assert.equal(QUESTOES_REAIS_OFICIAIS.length, 5441
+  assert.deepEqual(QUESTOES_REAIS_PF_2021_ESCRIVAO_I115_I120.map((q) => q.numeroOriginal), [115,116,117,118,119,120]);
+  assert.deepEqual(QUESTOES_REAIS_PF_2021_ESCRIVAO_I115_I120.map((q) => q.gabaritoOficial), ['C','E','C','E','C','E']);
+);
   assert.ok(QUESTOES_REAIS_OFICIAIS.every((q) => q.tipo === 'REAL'));
   assert.ok(QUESTOES_REAIS_OFICIAIS.every((q) => q.fonteOficialUrl.startsWith('https://')));
   assert.ok(QUESTOES_REAIS_OFICIAIS.every((q) => q.explicacao.length > 40));
@@ -503,7 +507,7 @@ test('questões reais oficiais possuem procedência, gabarito e comentário por 
   assert.ok(QUESTOES_REAIS_OFICIAIS.every((q) => idsBanco.has(q.id)), 'todas as questões reais devem entrar no banco geral');
   assert.equal(
     QUESTOES_DATA.filter((q) => q.tipo === 'REAL').length,
-    5435,
+    5441,
     'somente questões com caderno e gabarito oficial verificados podem permanecer como REAL'
   );
 

@@ -497,6 +497,7 @@ import {
   QUESTOES_REAIS_CDPLF_2026_ESP_I111_I130_VALIDAS,
   QUESTOES_REAIS_CDPLF_2026_ESP_I131_I150_VALIDAS,
   QUESTOES_REAIS_CDPLF_2026_ESP_I151_I180_VALIDAS,
+  QUESTOES_REAIS_PF_2021_ESCRIVAO_I115_I120,
 } from './questoesReaisOficiais';
 
 type QuestaoCadernoRaw = Omit<
@@ -8985,6 +8986,33 @@ const CADERNOS_COMPLETOS_RAW: CadernoCompletoRaw[] = [
     textosBase: [],
     blocos: [{ id: 'bloco-real-cdplf2026-esp-i151-i180', nome: 'Itens 151 a 180 — Direitos humanos e inteligência', descricao: 'Convenção Americana, DUDH, uso da força e atividade de inteligência.', notaMinimaBloco: 14, questoesIds: QUESTOES_REAIS_CDPLF_2026_ESP_I151_I180_VALIDAS.map((q) => q.id) }],
     questoes: QUESTOES_REAIS_CDPLF_2026_ESP_I151_I180_VALIDAS.map((q) => ({ ...q, blocoId: 'bloco-real-cdplf2026-esp-i151-i180' })),
+  },
+
+  {
+    id: 'caderno-real-pf2021esc-i115-i120',
+    concursoId: 'pf-agente',
+    titulo: 'Simulado Real PF 2021 Escrivão — itens 115 a 120',
+    subtitulo: 'Recorte oficial verificado Cebraspe da prova de Escrivão de Polícia Federal: arquivologia. Os itens 1 a 114 são compartilhados com a prova de Agente, já disponíveis nos recortes PF 2021; os anulados oficiais ficam fora.',
+    banca: 'CEBRASPE / CESPE',
+    anoReferencia: 2021,
+    formato: 'CERTO_ERRADO',
+    duracaoMinutos: 12,
+    fatorPenalidade: 1,
+    notaCortePercentual: 50,
+    textosBase: [],
+    blocos: [
+      {
+        id: 'bloco-real-pf2021esc-arquivologia',
+        nome: 'Itens 115–120 — Arquivologia',
+        descricao: 'Proveniência, NOBRADE, gestão de documentos, classificação e sistemas informatizados.',
+        notaMinimaBloco: 3,
+        questoesIds: QUESTOES_REAIS_PF_2021_ESCRIVAO_I115_I120.map((q) => q.id),
+      },
+    ],
+    questoes: QUESTOES_REAIS_PF_2021_ESCRIVAO_I115_I120.map((q) => ({
+      ...q,
+      blocoId: 'bloco-real-pf2021esc-arquivologia',
+    })),
   },
 
 ];
