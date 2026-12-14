@@ -55640,6 +55640,11 @@ export const TEXTO_PMAL2018_CB_1A1I = "Dói. Dói muito. Dói pelo corpo inteiro
 export const TEXTO_PMAL2018_CB_1A1II = "Preguiça e covardia são as causas que explicam por que uma grande parte dos seres humanos, mesmo muito após a natureza tê-los declarado livres da orientação alheia, ainda permanecem, com gosto e por toda a vida, na condição de menoridade. As mesmas causas explicam por que parece tão fácil outros afirmarem-se como seus tutores. É tão confortável ser menor! Tenho à disposição um livro que entende por mim, um pastor que tem consciência por mim, um médico que me prescreve uma dieta etc.: então não preciso me esforçar. Não me é necessário pensar, quando posso pagar; outros assumirão a tarefa espinhosa por mim.\n\nA maioria da humanidade vê como muito perigoso, além de bastante difícil, o passo a ser dado rumo à maioridade, uma vez que tutores já tomaram para si de bom grado a sua supervisão. Após terem previamente embrutecido e cuidadosamente protegido seu gado, para que essas pacatas criaturas não ousem dar qualquer passo fora dos trilhos nos quais devem andar, os tutores lhes mostram o perigo que as ameaça caso queiram andar por conta própria. Tal perigo, porém, não é assim tão grande, pois, após algumas quedas, aprenderiam finalmente a andar; basta, entretanto, o exemplo de um tombo para intimidá-las e aterrorizá-las por completo para que não façam novas tentativas. (Kant. Resposta à pergunta: Que é esclarecimento? Tradução de Pedro Caldas. In: Danilo Marcondes. Textos básicos de ética: de Platão a Foucault. Zahar, 4.ª edição, 2008, com adaptações.)";
 export const TEXTO_PMAL2018_DESCOBRIMENTOS = "No século XV, navegadores europeus rumaram ao sul do Estreito de Gibraltar e alcançaram diferentes pontos da costa africana. Em 1492, a expedição de Colombo atravessou o Atlântico e desembarcou no Caribe. Em 1498 uma esquadra portuguesa alcançou Calicute, na Índia, e, em 1500, Cabral chegou ao Brasil. Esses eventos receberam diferentes nomes (descobrimentos, navegações etc.) e permitiram que os europeus conhecessem povos e culturas diferentes, bem como estabelecessem sistemas de trocas com eles.";
 
+export const TEXTO_PMAL2018_APACC = "A Área de Proteção Ambiental Costa dos Corais (APACC), mostrada na figura a seguir, é a maior unidade de conservação federal marinha do Brasil; possui mais de 400 mil hectares de área e cerca de 120 km de praia e mangues. O território da APACC estende-se por doze municípios no litoral norte do estado de Alagoas e quatro municípios no litoral sul do estado de Pernambuco. Instituto Chico Mendes de Biodiversidade. ICMBio, 2017.";
+export const TEXTO_PMAL2018_VIOLENCIA = "A falta de segurança custa mais de R$ 365 bilhões por ano ao Brasil. O valor equivale a 5,5% do produto interno bruto (PIB), calculado com base em dados oficiais de 2012 a 2016. Se dividida pela população, a conta seria de R$ 1,8 mil para cada brasileiro ao ano. As despesas públicas anuais com segurança e sistema prisional somaram R$ 101 bilhões, e os custos privados, R$ 264 bilhões. A violência, porém, avançou. O Globo, 1.º/7/2018, capa (com adaptações).";
+export const TEXTO_PMAL2018_IMIGRANTES = "Crianças imigrantes que passaram por abrigos depois de serem separadas dos pais na fronteira entre os Estados Unidos da América e o México apresentaram alterações de comportamento, que incluem recusa em seguir regras e apatia. Segundo a Academia Americana de Pediatria, a separação pode causar “traumas irreparáveis” nas crianças. Folha de S.Paulo, 21/7/2018, capa (com adaptações).";
+export const TEXTO_PMAL2018_CIDH = "Uma organização não governamental de proteção às mulheres, legalmente reconhecida pelo Brasil, apresentou petição à Comissão Interamericana de Direitos Humanos denunciando um hospital da rede pública de determinado estado da Federação. Na petição, foi alegado que o hospital havia realizado esterilização sem o consentimento da vítima, uma mulher portadora do vírus HIV, e que o Estado brasileiro não adotara as medidas necessárias para prevenir a referida esterilização, tendo sido, também, negligente na investigação do caso. Assim, sustenta a organização, na petição, que houve violação aos direitos à integridade pessoal, à liberdade pessoal, às garantias judiciais, à honra e à dignidade, à proteção à família, à igualdade perante a lei e à proteção judicial — todos esses, direitos previstos pela Convenção Americana sobre Direitos Humanos.";
+
 function itemPmal2018(args: {
   numero: number;
   disciplinaId: string;
@@ -55827,6 +55832,7 @@ export const QUESTOES_REAIS_PMAL_2018_I93_I113: Questao[] = [
     estrategia: 'Ancorar o julgamento no texto convencional, estatutário ou penal exato antes de marcar.',
   }),
   itemPmal2018({
+    textoBase: TEXTO_PMAL2018_CIDH,
     numero: 97, disciplinaId: 'direitos-humanos', disciplinaNome: 'Direitos Humanos',
     topicoId: 'pmal2018-i97', topicoNome: "Direitos Humanos — sistema interamericano: legitimidade",
     enunciado: "A apresentação da petição pela citada organização está amparada pelo Pacto de São José e pelo decreto anteriormente mencionado, visto que qualquer pessoa ou grupo de pessoas ou entidade não governamental legalmente reconhecida pode apresentar à Comissão ou à Corte Interamericana de Direitos Humanos petições de denúncia de violação à Convenção Americana sobre Direitos Humanos por Estado-parte.",
@@ -55838,6 +55844,7 @@ export const QUESTOES_REAIS_PMAL_2018_I93_I113: Questao[] = [
     estrategia: 'Ancorar o julgamento no texto convencional, estatutário ou penal exato antes de marcar.',
   }),
   itemPmal2018({
+    textoBase: TEXTO_PMAL2018_CIDH,
     numero: 98, disciplinaId: 'direitos-humanos', disciplinaNome: 'Direitos Humanos',
     topicoId: 'pmal2018-i98', topicoNome: "Direitos Humanos — Convenção Americana, honra e vida privada",
     enunciado: "Na referida convenção, prevê-se que a ingerência arbitrária ou abusiva na vida privada das pessoas, ainda que sejam elas portadoras de doenças contagiosas, como é o caso dessa mulher portadora do vírus HIV, fere o direito à honra e à dignidade, devendo a lei protegê-las de tais ofensas.",
@@ -55849,6 +55856,7 @@ export const QUESTOES_REAIS_PMAL_2018_I93_I113: Questao[] = [
     estrategia: 'Ancorar o julgamento no texto convencional, estatutário ou penal exato antes de marcar.',
   }),
   itemPmal2018({
+    textoBase: TEXTO_PMAL2018_CIDH,
     numero: 99, disciplinaId: 'direitos-humanos', disciplinaNome: 'Direitos Humanos',
     topicoId: 'pmal2018-i99', topicoNome: "Direitos Humanos — admissibilidade de petições",
     enunciado: "Caso uma denúncia que descreva os mesmos fatos expostos já tenha sido examinada por outro organismo internacional, a Comissão declarará a inadmissibilidade da petição.",
@@ -55860,6 +55868,7 @@ export const QUESTOES_REAIS_PMAL_2018_I93_I113: Questao[] = [
     estrategia: 'Ancorar o julgamento no texto convencional, estatutário ou penal exato antes de marcar.',
   }),
   itemPmal2018({
+    textoBase: TEXTO_PMAL2018_CIDH,
     numero: 100, disciplinaId: 'direitos-humanos', disciplinaNome: 'Direitos Humanos',
     topicoId: 'pmal2018-i100', topicoNome: "Direitos Humanos — tramitação das petições na Comissão",
     enunciado: "Ao receber e admitir a petição de denúncia, a Comissão a encaminhará à Assembleia Geral da Organização dos Estados Americanos para que sejam realizadas investigação e apuração dos fatos e, havendo materialidade, poderão ser solicitadas informações ao governo do Estado ao qual pertence a autoridade responsável pela violação alegada; no caso em tela, o brasileiro.",
@@ -55871,17 +55880,19 @@ export const QUESTOES_REAIS_PMAL_2018_I93_I113: Questao[] = [
     estrategia: 'Ancorar o julgamento no texto convencional, estatutário ou penal exato antes de marcar.',
   }),
   itemPmal2018({
+    textoBase: TEXTO_PMAL2018_CIDH,
     numero: 101, disciplinaId: 'direitos-humanos', disciplinaNome: 'Direitos Humanos',
     topicoId: 'pmal2018-i101', topicoNome: "Direitos Humanos — obrigações dos Estados-partes",
     enunciado: "O hospital da rede pública do estado federado agiu de acordo com os fundamentos legais, uma vez que os Estados-partes da Convenção se comprometem a respeitar os direitos e as liberdades nela reconhecidos e a garantir seu pleno exercício a toda pessoa que esteja sujeita à sua jurisdição, sem discriminação, salvo por motivo de saúde pública, quando serão relativizados os dispositivos dessa Convenção em favor do interesse público.",
     gabarito: 'E',
-    explicacao: "Gabarito oficial definitivo: E. A Convenção não prevê relativização dos direitos por motivo de saúde pública: a esterilização forçada viola a integridade pessoal e a dignidade, e a alegada exceção descrita no item é inexistente no texto da Convenção Americana.",
+    explicacao: "Gabarito oficial definitivo: E. A Convenção admite restrições pontuais e proporcionais a direitos específicos por razões de saúde pública (por exemplo, à circulação, no art. 22.3), mas jamais autorizaria uma esterilização forçada, que viola a integridade pessoal e a dignidade: a exceção genérica descrita no item — relativização ampla dos dispositivos da Convenção — é inexistente no texto convencional, razão pela qual o hospital não agiu conforme os fundamentos legais.",
     erroComum: 'Confundir regras do sistema interamericano ou dispositivos estatutários e penais próximos.',
     conceito: "Direitos Humanos — obrigações dos Estados-partes",
     armadilha: 'A banca explora inversões de competência no sistema interamericano e detalhes do Estatuto e do Código Penal.',
     estrategia: 'Ancorar o julgamento no texto convencional, estatutário ou penal exato antes de marcar.',
   }),
   itemPmal2018({
+    textoBase: TEXTO_PMAL2018_CIDH,
     numero: 102, disciplinaId: 'direitos-humanos', disciplinaNome: 'Direitos Humanos',
     topicoId: 'pmal2018-i102', topicoNome: "Direitos Humanos — composição da Comissão Interamericana",
     enunciado: "A Comissão em apreço, cuja função é promover a observância e a defesa dos direitos humanos, representa todos os membros da Organização dos Estados Americanos, havendo, no máximo, um representante brasileiro como membro: não é admitida a participação na Comissão de mais de um nacional de um mesmo Estado.",
@@ -55993,12 +56004,12 @@ export const QUESTOES_REAIS_PMAL_2018_I93_I113: Questao[] = [
   }),
   itemPmal2018({
     numero: 112, disciplinaId: 'dir-penal', disciplinaNome: 'Direito Penal',
-    topicoId: 'pmal2018-i112', topicoNome: "Direito Penal — arrependimento eficaz",
+    topicoId: 'pmal2018-i112', topicoNome: "Direito Penal — arrependimento posterior",
     enunciado: "Situação hipotética: Uma pessoa cometeu crime contra alguém, sem violência nem grave ameaça. Posteriormente, antes do recebimento da denúncia, essa pessoa se arrependeu e reparou o dano. Assertiva: Nessa situação, ficou caracterizado o arrependimento eficaz do autor do delito, que, assim, não poderá ser punido pelo ato praticado.",
     gabarito: 'E',
-    explicacao: "Gabarito oficial definitivo: E. O arrependimento eficaz (art. 16 do CP) não exclui a punição: nos crimes cometidos sem violência nem grave ameaça, a reparação do dano até o recebimento da denúncia ou da queixa apenas REDUZ a pena de um a dois terços — não impede a punição do autor.",
+    explicacao: "Gabarito oficial definitivo: E. O instituto descrito é o arrependimento posterior (art. 16 do CP) — e não o arrependimento eficaz do art. 15, que se dá antes da consumação: nos crimes cometidos sem violência nem grave ameaça, a reparação do dano até o recebimento da denúncia ou da queixa apenas REDUZ a pena de um a dois terços — não impede a punição do autor.",
     erroComum: 'Confundir regras do sistema interamericano ou dispositivos estatutários e penais próximos.',
-    conceito: "Direito Penal — arrependimento eficaz",
+    conceito: "Direito Penal — arrependimento posterior",
     armadilha: 'A banca explora inversões de competência no sistema interamericano e detalhes do Estatuto e do Código Penal.',
     estrategia: 'Ancorar o julgamento no texto convencional, estatutário ou penal exato antes de marcar.',
   }),
@@ -56186,7 +56197,7 @@ export const QUESTOES_REAIS_PMAL_2018_I63_I92: Questao[] = [
     topicoId: 'pmal2018-i79', topicoNome: "Direito Constitucional — intervenção estadual em município",
     enunciado: "O município que não aplicar o mínimo exigido de sua receita em ações e serviços públicos de saúde está sujeito à intervenção estadual, por meio de decreto que deverá ser submetido à assembleia legislativa do respectivo estado-membro, no prazo de vinte e quatro horas.",
     gabarito: 'C',
-    explicacao: "Gabarito oficial definitivo: C. É caso de intervenção do estado no município: deixar de aplicar o mínimo exigido da receita municipal em ações e serviços públicos de saúde (CF, art. 35, III), observada a representação da assembleia legislativa e o controle no prazo de vinte e quatro horas (art. 36).",
+    explicacao: "Gabarito oficial definitivo: C. É caso de intervenção do estado no município: deixar de aplicar o mínimo exigido da receita municipal em ações e serviços públicos de saúde (CF, art. 35, III). O decreto de intervenção é expedido pelo governador e submetido à apreciação da Assembleia Legislativa no prazo de vinte e quatro horas (art. 36, § 1.º) — trata-se de controle posterior do decreto, e não de representação da Assembleia para provocar a intervenção.",
     erroComum: 'Confundir institutos próximos (dispensa/inexigibilidade, descentralização/desconcentração) ou julgar pela intuição sem precisão normativa.',
     conceito: "Direito Constitucional — intervenção estadual em município",
     armadilha: 'A banca explora confusões conceituais clássicas e inversões de competência entre entes e institutos.',
@@ -56274,7 +56285,7 @@ export const QUESTOES_REAIS_PMAL_2018_I63_I92: Questao[] = [
     topicoId: 'pmal2018-i88', topicoNome: "Direito Processual Penal — ações condicionadas e representação",
     enunciado: "Nas ações penais públicas condicionadas que dependam de inquérito policial para o seu processamento, a representação deverá ser oferecida na própria fase de inquérito policial.",
     gabarito: 'C',
-    explicacao: "Gabarito oficial definitivo: C. Nas ações penais públicas condicionadas à representação, esta deve ser oferecida no curso do inquérito policial; a representação extemporânea (após o ajuizamento) não supre a condição de procedibilidade, conforme a orientação consolidada do STF.",
+    explicacao: "Gabarito oficial definitivo: C. Nas ações penais públicas condicionadas à representação, esta deve ser oferecida na fase investigatória — o CPP (art. 5.º, § 4.º) veda inclusive a instauração do inquérito sem ela quando a notícia do crime decorre da própria representação — e a representação extemporânea, oferecida após o ajuizamento da ação penal, não supre a condição de procedibilidade, conforme a orientação consolidada do STF.",
     erroComum: 'Confundir institutos próximos (dispensa/inexigibilidade, descentralização/desconcentração) ou julgar pela intuição sem precisão normativa.',
     conceito: "Direito Processual Penal — ações condicionadas e representação",
     armadilha: 'A banca explora confusões conceituais clássicas e inversões de competência entre entes e institutos.',
@@ -56296,7 +56307,7 @@ export const QUESTOES_REAIS_PMAL_2018_I63_I92: Questao[] = [
     topicoId: 'pmal2018-i90', topicoNome: "Direito Processual Penal — arquivamento do inquérito",
     enunciado: "Situação hipotética: Determinada autoridade policial ordenou a instauração de inquérito policial para apurar a prática e a autoria de um crime. Concluídas as investigações, não se comprovou a prática de nenhum ato criminoso. Assertiva: Nessa situação, a própria autoridade policial poderá determinar o arquivamento do inquérito.",
     gabarito: 'E',
-    explicacao: "Gabarito oficial definitivo: E. O delegado não pode arquivar o inquérito policial: o arquivamento depende de REQUERIMENTO do Ministério Público e decisão do JUIZ (art. 28 do CPP) — a autoridade policial apenas remete os autos.",
+    explicacao: "Gabarito oficial definitivo: E. O delegado não pode arquivar o inquérito policial em nenhuma hipótese — a autoridade policial apenas remete os autos ao Ministério Público. À época da prova (2018), o arquivamento dependia de requerimento do MP e homologação judicial; desde a Lei 13.964/2019 (Pacote Anticrime), é o próprio Ministério Público quem ordena o arquivamento (art. 28 do CPP), sujeito ao controle do órgão de revisão ministerial.",
     erroComum: 'Confundir institutos próximos (dispensa/inexigibilidade, descentralização/desconcentração) ou julgar pela intuição sem precisão normativa.',
     conceito: "Direito Processual Penal — arquivamento do inquérito",
     armadilha: 'A banca explora confusões conceituais clássicas e inversões de competência entre entes e institutos.',
@@ -56394,6 +56405,7 @@ export const QUESTOES_REAIS_PMAL_2018_I43_I62: Questao[] = [
     estrategia: 'Confrontar cada afirmação com dados demográficos, conceitos geográficos consolidados e os fatos internacionais de 2018.',
   }),
   itemPmal2018({
+    textoBase: TEXTO_PMAL2018_APACC,
     numero: 49, disciplinaId: 'geohistoria-imperatriz', disciplinaNome: 'Geografia',
     topicoId: 'pmal2018-i49', topicoNome: "Geografia — turismo e costa alagoana",
     enunciado: "As praias e demais áreas costeiras do litoral alagoano são exploradas pelo turismo, atividade que reorganizou o território e a economia local com a instalação de hotéis, condomínios e infraestruturas de acesso dos turistas às praias; no entanto, o turismo desordenado tem provocado problemas ambientais, como, por exemplo, a pesca predatória e a emissão de esgotos e outros resíduos para o mar.",
@@ -56407,6 +56419,7 @@ export const QUESTOES_REAIS_PMAL_2018_I43_I62: Questao[] = [
     estrategia: 'Confrontar cada afirmação com dados demográficos, conceitos geográficos consolidados e os fatos internacionais de 2018.',
   }),
   itemPmal2018({
+    textoBase: TEXTO_PMAL2018_APACC,
     numero: 50, disciplinaId: 'geohistoria-imperatriz', disciplinaNome: 'Geografia',
     topicoId: 'pmal2018-i50', topicoNome: "Geografia — unidades de conservação",
     enunciado: "A APACC, como outras áreas de proteção ambiental, é uma unidade de conservação com espaços restritos ao uso e à ocupação pelo homem: o objetivo é claramente preservação ambiental, o que impede a existência de qualquer atividade humana em diversas áreas dentro da unidade.",
@@ -56420,6 +56433,7 @@ export const QUESTOES_REAIS_PMAL_2018_I43_I62: Questao[] = [
     estrategia: 'Confrontar cada afirmação com dados demográficos, conceitos geográficos consolidados e os fatos internacionais de 2018.',
   }),
   itemPmal2018({
+    textoBase: TEXTO_PMAL2018_APACC,
     numero: 51, disciplinaId: 'geohistoria-imperatriz', disciplinaNome: 'Geografia',
     topicoId: 'pmal2018-i51', topicoNome: "Geografia — expansão urbana em Maceió",
     enunciado: "A expansão urbana na região metropolitana da capital alagoana, Maceió, tem sido eficazmente controlada; assim, por se situarem dentro de uma área de proteção ambiental, os empreendimentos imobiliários têm sido monitorados e seguem rígidos procedimentos técnicos, como a observância da reserva legal e do plano de manejo, ambos exigidos pela legislação ambiental atual.",
@@ -56433,6 +56447,7 @@ export const QUESTOES_REAIS_PMAL_2018_I43_I62: Questao[] = [
     estrategia: 'Confrontar cada afirmação com dados demográficos, conceitos geográficos consolidados e os fatos internacionais de 2018.',
   }),
   itemPmal2018({
+    textoBase: TEXTO_PMAL2018_APACC,
     numero: 52, disciplinaId: 'geohistoria-imperatriz', disciplinaNome: 'Geografia',
     topicoId: 'pmal2018-i52', topicoNome: "Geografia — manguezais e impactos antrópicos",
     enunciado: "Os manguezais alagoanos, ambientes costeiros de grande importância para a vida fluviomarinha, têm sofrido impacto negativo em função dos diversos usos antrópicos, como: expansão imobiliária, atividades agrícolas e industriais e o turismo desordenado.",
@@ -56446,6 +56461,7 @@ export const QUESTOES_REAIS_PMAL_2018_I43_I62: Questao[] = [
     estrategia: 'Confrontar cada afirmação com dados demográficos, conceitos geográficos consolidados e os fatos internacionais de 2018.',
   }),
   itemPmal2018({
+    textoBase: TEXTO_PMAL2018_VIOLENCIA,
     numero: 53, disciplinaId: 'geohistoria-imperatriz', disciplinaNome: 'Atualidades',
     topicoId: 'pmal2018-i53', topicoNome: "Atualidades — custos da violência no Brasil",
     enunciado: "Além de atingir física e emocionalmente as pessoas, a violência também causa graves prejuízos materiais ao país.",
@@ -56457,6 +56473,7 @@ export const QUESTOES_REAIS_PMAL_2018_I43_I62: Questao[] = [
     estrategia: 'Confrontar cada afirmação com dados demográficos, conceitos geográficos consolidados e os fatos internacionais de 2018.',
   }),
   itemPmal2018({
+    textoBase: TEXTO_PMAL2018_VIOLENCIA,
     numero: 54, disciplinaId: 'geohistoria-imperatriz', disciplinaNome: 'Atualidades',
     topicoId: 'pmal2018-i54', topicoNome: "Atualidades — leitura de dados do texto",
     enunciado: "Segundo o texto, o gasto da iniciativa privada com segurança foi mais que o dobro do gasto do Estado com segurança e sistema prisional.",
@@ -56468,6 +56485,7 @@ export const QUESTOES_REAIS_PMAL_2018_I43_I62: Questao[] = [
     estrategia: 'Confrontar cada afirmação com dados demográficos, conceitos geográficos consolidados e os fatos internacionais de 2018.',
   }),
   itemPmal2018({
+    textoBase: TEXTO_PMAL2018_VIOLENCIA,
     numero: 55, disciplinaId: 'geohistoria-imperatriz', disciplinaNome: 'Atualidades',
     topicoId: 'pmal2018-i55', topicoNome: "Atualidades — difusão da violência",
     enunciado: "Na atualidade, os índices elevados de violência estão restritos às capitais dos estados brasileiros e aos grandes centros urbanos, não atingindo diretamente regiões interioranas.",
@@ -56479,6 +56497,7 @@ export const QUESTOES_REAIS_PMAL_2018_I43_I62: Questao[] = [
     estrategia: 'Confrontar cada afirmação com dados demográficos, conceitos geográficos consolidados e os fatos internacionais de 2018.',
   }),
   itemPmal2018({
+    textoBase: TEXTO_PMAL2018_VIOLENCIA,
     numero: 56, disciplinaId: 'geohistoria-imperatriz', disciplinaNome: 'Atualidades',
     topicoId: 'pmal2018-i56', topicoNome: "Atualidades — crime organizado e violência",
     enunciado: "A ação de facções e grupos criminosos amplia consideravelmente os índices de violência e a sensação de insegurança coletiva.",
@@ -56490,6 +56509,7 @@ export const QUESTOES_REAIS_PMAL_2018_I43_I62: Questao[] = [
     estrategia: 'Confrontar cada afirmação com dados demográficos, conceitos geográficos consolidados e os fatos internacionais de 2018.',
   }),
   itemPmal2018({
+    textoBase: TEXTO_PMAL2018_IMIGRANTES,
     numero: 57, disciplinaId: 'geohistoria-imperatriz', disciplinaNome: 'Atualidades',
     topicoId: 'pmal2018-i57', topicoNome: "Atualidades — crime organizado transnacional",
     enunciado: "É cada vez menor a atuação do crime organizado em escala global devido, principalmente, ao êxito obtido pelos governos no combate ao tráfico de drogas ilícitas.",
@@ -56501,6 +56521,7 @@ export const QUESTOES_REAIS_PMAL_2018_I43_I62: Questao[] = [
     estrategia: 'Confrontar cada afirmação com dados demográficos, conceitos geográficos consolidados e os fatos internacionais de 2018.',
   }),
   itemPmal2018({
+    textoBase: TEXTO_PMAL2018_IMIGRANTES,
     numero: 58, disciplinaId: 'geohistoria-imperatriz', disciplinaNome: 'Atualidades',
     topicoId: 'pmal2018-i58', topicoNome: "Atualidades — imigração e política dos EUA",
     enunciado: "O texto retrata um tipo de problema agravado pela atual política norte-americana, que tem agido duramente contra a imigração ilegal.",
@@ -56512,6 +56533,7 @@ export const QUESTOES_REAIS_PMAL_2018_I43_I62: Questao[] = [
     estrategia: 'Confrontar cada afirmação com dados demográficos, conceitos geográficos consolidados e os fatos internacionais de 2018.',
   }),
   itemPmal2018({
+    textoBase: TEXTO_PMAL2018_IMIGRANTES,
     numero: 59, disciplinaId: 'geohistoria-imperatriz', disciplinaNome: 'Atualidades',
     topicoId: 'pmal2018-i59', topicoNome: "Atualidades — fatos internacionais de 2018",
     enunciado: "Na Tailândia, o resgate dos meninos do fundo de uma caverna inundada envolveu sentimentos básicos, como o medo e a esperança, além de deixar um exemplo de solidariedade universal.",
@@ -56523,6 +56545,7 @@ export const QUESTOES_REAIS_PMAL_2018_I43_I62: Questao[] = [
     estrategia: 'Confrontar cada afirmação com dados demográficos, conceitos geográficos consolidados e os fatos internacionais de 2018.',
   }),
   itemPmal2018({
+    textoBase: TEXTO_PMAL2018_IMIGRANTES,
     numero: 60, disciplinaId: 'geohistoria-imperatriz', disciplinaNome: 'Atualidades',
     topicoId: 'pmal2018-i60', topicoNome: "Atualidades — crise migratória europeia",
     enunciado: "Milhares de imigrantes, sobretudo africanos, que atravessam o mar Mediterrâneo têm recebido integral apoio de governos europeus do Leste, que os têm acolhido sem reservas.",
@@ -56534,6 +56557,7 @@ export const QUESTOES_REAIS_PMAL_2018_I43_I62: Questao[] = [
     estrategia: 'Confrontar cada afirmação com dados demográficos, conceitos geográficos consolidados e os fatos internacionais de 2018.',
   }),
   itemPmal2018({
+    textoBase: TEXTO_PMAL2018_IMIGRANTES,
     numero: 61, disciplinaId: 'geohistoria-imperatriz', disciplinaNome: 'Atualidades',
     topicoId: 'pmal2018-i61', topicoNome: "Atualidades — migrações contemporâneas",
     enunciado: "Em geral, as atuais correntes migratórias são formadas por pessoas com alta qualificação educacional e técnica, em busca de salários mais altos.",
@@ -56545,6 +56569,7 @@ export const QUESTOES_REAIS_PMAL_2018_I43_I62: Questao[] = [
     estrategia: 'Confrontar cada afirmação com dados demográficos, conceitos geográficos consolidados e os fatos internacionais de 2018.',
   }),
   itemPmal2018({
+    textoBase: TEXTO_PMAL2018_IMIGRANTES,
     numero: 62, disciplinaId: 'geohistoria-imperatriz', disciplinaNome: 'Atualidades',
     topicoId: 'pmal2018-i62', topicoNome: "Atualidades — Copa do Mundo de 2018",
     enunciado: "A Copa do Mundo da FIFA – Rússia 2018 demonstrou que o futebol também se globalizou, mas não o suficiente para aceitar que atletas de origem familiar estrangeira, como os afrodescendentes, pudessem integrar seleções europeias.",
