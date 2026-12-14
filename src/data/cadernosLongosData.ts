@@ -489,6 +489,7 @@ import {
   QUESTOES_REAIS_CDPLF_2026_CG_I2_I13_VALIDAS,
   QUESTOES_REAIS_CDPLF_2026_CG_I14_I26,
   QUESTOES_REAIS_CDPLF_2026_CG_I27_I38,
+  QUESTOES_REAIS_CDPLF_2026_CG_I39_I48_VALIDAS,
 } from './questoesReaisOficiais';
 
 type QuestaoCadernoRaw = Omit<
@@ -8900,6 +8901,18 @@ const CADERNOS_COMPLETOS_RAW: CadernoCompletoRaw[] = [
     ],
     blocos: [{ id: 'bloco-real-cdplf2026-cg-i27-i38', nome: 'Itens 27 a 38 — Língua Inglesa', descricao: 'Interpretação e aspectos linguísticos dos dois textos em inglês.', notaMinimaBloco: 6, questoesIds: QUESTOES_REAIS_CDPLF_2026_CG_I27_I38.map((q) => q.id) }],
     questoes: QUESTOES_REAIS_CDPLF_2026_CG_I27_I38.map((q) => ({ ...q, textoBaseId: (q.numeroOriginal ?? 0) <= 32 ? 'txt-real-cdplf2026-cg-en1' : 'txt-real-cdplf2026-cg-en2', blocoId: 'bloco-real-cdplf2026-cg-i27-i38' })),
+  },
+
+  {
+    id: 'caderno-real-cdplf2026-cg-i39-i48', concursoId: 'pcma-investigador', titulo: 'Simulado Real CD/PLF 2026 — Conhecimentos Gerais itens 39 a 48',
+    subtitulo: 'Recorte oficial verificado Cebraspe; itens 40 e 43 excluídos por anulação oficial. Raciocínio lógico e estatística.',
+    banca: 'CEBRASPE / CESPE', anoReferencia: 2026, formato: 'CERTO_ERRADO', duracaoMinutos: 24, fatorPenalidade: 1, notaCortePercentual: 50,
+    textosBase: [
+      { id: 'txt-real-cdplf2026-cg-comissoes', titulo: 'Situação hipotética — Comissões CP e CQ', referencia: 'Reproduzida do caderno oficial Cebraspe CD/PLF 2026.', categoria: 'LEGISLACAO_ESPECIAL', paragrafos: ["Duas comissões de avaliação serão formadas na Câmara dos Deputados — a comissão CP e a comissão CQ. A comissão CP deverá ser formada obrigatoriamente por exatos 5 membros, em que 2 devem ser deputados do partido A, 2 devem ser deputados do Partido B e 1 deve ser deputado do partido R. Por outro lado, a comissão CQ pode ser formada ou com 5 membros ou com apenas 4 membros, em casos de urgência. No caso de a comissão CQ ser formada por 5 membros, ela deverá ter 3 membros do partido S, 1 membro do partido Y e 1 membro do partido Z. Caso a comissão CQ seja formada por 4 membros, deverão ser escolhidos 2 do partido S e 2 do partido Y.", "A quantidade de deputados disponíveis de cada partido para compor as comissões consta na tabela a seguir. bancada partido quantidade governamental A 4 governamental B 5 independente R 8 independente S 5 oposição Y 4 oposição Z 6", "Dos projetos que chegam à Câmara dos Deputados para avaliação, 65% exigem a formação de uma comissão CP e 35% exigem uma comissão CQ.", "Além dessas comissões, em situações especiais, o presidente da Câmara dos Deputados pode solicitar a formação de grupos de trabalho formados por membros da bancada governamental (partidos A e B), membros da bancada independente (partidos R e S) e membros da bancada de oposição (partidos Y e Z), devendo esses grupos de trabalho ter, pelo menos, um membro de cada bancada e, no máximo, 11 membros."] },
+      { id: 'txt-real-cdplf2026-cg-salarios', titulo: 'Situação hipotética — Distribuição de salários', referencia: 'Reproduzida do caderno oficial Cebraspe CD/PLF 2026.', categoria: 'LEGISLACAO_ESPECIAL', paragrafos: ["Uma comissão da Câmara dos Deputados está analisando a distribuição de salários de determinada categoria funcional no Brasil. Durante um primeiro estudo promovido pelos deputados, um pesquisador calculou as médias, os desvios padrões e padronizou os valores dos salários brasileiros, para uma amostra de profissionais, com o intuito de comparar o desempenho salarial entre diferentes países. Esse pesquisador observou que, no Brasil, o salário médio dessa categoria é de R$ 6.000 com desvio padrão de R$ 800, enquanto, em outro país — P —, usado na comparação, o valor tabelado, em dólar, do salário médio dessa mesma categoria é $ 3.500 e o desvio padrão é $ 250."] },
+    ],
+    blocos: [{ id: 'bloco-real-cdplf2026-cg-i39-i48', nome: 'Itens 39 a 48 — Raciocínio Lógico e Estatística', descricao: 'Lógica proposicional, combinatória e estatística descritiva.', notaMinimaBloco: 4, questoesIds: QUESTOES_REAIS_CDPLF_2026_CG_I39_I48_VALIDAS.map((q) => q.id) }],
+    questoes: QUESTOES_REAIS_CDPLF_2026_CG_I39_I48_VALIDAS.map((q) => ({ ...q, textoBaseId: [44,45].includes(q.numeroOriginal ?? 0) ? 'txt-real-cdplf2026-cg-comissoes' : [46,47,48].includes(q.numeroOriginal ?? 0) ? 'txt-real-cdplf2026-cg-salarios' : undefined, blocoId: 'bloco-real-cdplf2026-cg-i39-i48' })),
   },
 
 ];
