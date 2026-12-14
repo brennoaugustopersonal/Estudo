@@ -1146,7 +1146,7 @@ export const QUESTOES_REAIS_PCMA_2018_ESCRIVAO: Questao[] = [
       `transferida ao herdeiro, que deverá saldá-la no valor integral previsto na sentença de condenação de seu pai.`,
     ],
     gabarito: 'A',
-    explicacao: `Alternativa correta A: a pena de multa estende-se aos sucessores e contra eles é executada até o limite do valor do patrimônio transferido (art. 5º, XLV, CF). Gabarito oficial A.`,
+    explicacao: `Alternativa correta A: as penas não passam da pessoa do condenado, mas a obrigação de reparar o dano causado pelo crime pode ser estendida aos sucessores e executada contra eles até o limite do valor do patrimônio transferido (art. 5º, XLV, CF). Como a herança foi de R$ 30.000, o herdeiro responde pela reparação apenas até esse limite, e não pelo valor integral de R$ 50.000. Gabarito oficial A.`,
     erroComum: `Confundir institutos jurídicos próximos ou requisitos legais específicos.`,
     conceito: `Direito Constitucional conforme caderno oficial PC/MA APC 2018 — Escrivão.`,
     armadilha: `Alternativas com inversões conceituais ou exceções legais omitidas.`,
