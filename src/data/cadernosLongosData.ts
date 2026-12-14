@@ -194,6 +194,7 @@ import {
   QUESTOES_REAIS_PMAL_2017_ESP_I91_I110,
   QUESTOES_REAIS_PMAL_2017_ESP_I111_I120,
   QUESTOES_REAIS_PMAL_2018_CB_I1_I22,
+  QUESTOES_REAIS_PMAL_2018_I23_I42,
   QUESTOES_REAIS_PMPA_2023_CFO_CB_Q1_Q10,
   QUESTOES_REAIS_PMPA_2023_CFO_CB_Q11_Q20,
   QUESTOES_REAIS_PMPA_2023_CFO_ESP_Q22_Q35,
@@ -555,6 +556,15 @@ function paragrafosTextoBasePorNumero(
 }
 
 const CADERNOS_COMPLETOS_RAW: CadernoCompletoRaw[] = [
+  {
+    id: 'caderno-real-pmal2018-informatica-historia', concursoId: 'pcma-investigador',
+    titulo: 'Simulado Real Cebraspe PM/AL Soldado 2018 — Informática e História',
+    subtitulo: 'Recorte oficial verificado da prova Cebraspe PM/AL Soldado Combatente 2018: itens 23–42 (Informática e História/Geografia), excluído o item 39, anulado oficialmente. Gabarito definitivo conferido item a item.',
+    banca: 'CEBRASPE / CESPE', anoReferencia: 2018, formato: 'CERTO_ERRADO', duracaoMinutos: 35, fatorPenalidade: 1, notaCortePercentual: 50,
+    textosBase: [{ id: 'txt-pmal2018-desc', titulo: 'Expansão marítima europeia', referencia: 'Caderno oficial PM/AL 2018', categoria: 'PORTUGUES', paragrafos: ['No século XV, navegadores europeus rumaram ao sul do Estreito de Gibraltar e alcançaram diferentes pontos da costa africana. Em 1492, a expedição de Colombo atravessou o Atlântico e desembarcou no Caribe. Em 1498 uma esquadra portuguesa alcançou Calicute, na Índia, e, em 1500, Cabral chegou ao Brasil. Esses eventos receberam diferentes nomes (descobrimentos, navegações etc.) e permitiram que os europeus conhecessem povos e culturas diferentes, bem como estabelecessem sistemas de trocas com eles.'] }],
+    blocos: [{ id: 'bloco-pmal2018-inf-hist', nome: 'Informática e História', descricao: 'Linux, PowerPoint, redes, segurança e história do Brasil e da expansão europeia.', notaMinimaBloco: 5, questoesIds: QUESTOES_REAIS_PMAL_2018_I23_I42.map((q) => q.id) }],
+    questoes: QUESTOES_REAIS_PMAL_2018_I23_I42.map((q) => ({ ...q, blocoId: 'bloco-pmal2018-inf-hist' })),
+  },
   {
     id: 'caderno-real-pmal2018-portugues', concursoId: 'pcma-investigador',
     titulo: 'Simulado Real Cebraspe PM/AL Soldado 2018 — Língua Portuguesa',

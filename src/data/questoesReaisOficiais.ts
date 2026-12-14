@@ -55638,6 +55638,7 @@ function itemPmal2017Esp(args: {
 
 export const TEXTO_PMAL2018_CB_1A1I = "Dói. Dói muito. Dói pelo corpo inteiro. Principia nas unhas, passa pelos cabelos, contagia os ossos, penaliza a memória e se estende pela altura da pele. Nada fica sem dor. Também os olhos, que só armazenam as imagens do que já fora, doem. A dor vem de afastadas distâncias, sepultados tempos, inconvenientes lugares, inseguros futuros. Não se chora pelo amanhã. Só se salga a carne morta.\n\nNo princípio, se um de nós caía, a dor doía ligeiro. Um beijo seu curava a cabeça batida na terra, o dedo espremido na dobradiça da porta, o pé tropeçado no degrau da escada, o braço torcido no galho da árvore. Seu beijo de mãe era um santo remédio. Ao machucar, pedia-se: mãe, beija aqui!\n\nHá que experimentar o prazer para, só depois, bem suportar a dor. Vim ao mundo molhado pelo desenlace. A dor do parto é também de quem nasce. Todo parto decreta um pesaroso abandono. Nascer é afastar-se — em lágrimas — do paraíso, é condenar-se à liberdade. Houve, e só depois, o tempo da alegria ao enxergar o mundo como o mais absoluto e sucessivo milagre: fogo, terra, água, ar e o impiedoso tempo.\n\nSem a mãe, a casa veio a ser um lugar provisório. Uma estação com indecifrável plataforma, onde espreitávamos um cargueiro para ignorado destino. Não se desata com delicadeza o nó que nos amarra à mãe. Impossível adivinhar, ao certo, a direção do nosso bilhete de partida. Sem poder recuar, os trilhos corriam exatos diante de nossos corações imprecisos. Os cômodos sombrios da casa — antes bem-aventurança primavera — abrigavam passageiros sem linha do horizonte. Se fora o lugar da mãe, hoje ventilava obstinado exílio. (Bartolomeu Campos de Queirós. Vermelho amargo. São Paulo: Cosac Naify, 2013, p. 5, com adaptações.)";
 export const TEXTO_PMAL2018_CB_1A1II = "Preguiça e covardia são as causas que explicam por que uma grande parte dos seres humanos, mesmo muito após a natureza tê-los declarado livres da orientação alheia, ainda permanecem, com gosto e por toda a vida, na condição de menoridade. As mesmas causas explicam por que parece tão fácil outros afirmarem-se como seus tutores. É tão confortável ser menor! Tenho à disposição um livro que entende por mim, um pastor que tem consciência por mim, um médico que me prescreve uma dieta etc.: então não preciso me esforçar. Não me é necessário pensar, quando posso pagar; outros assumirão a tarefa espinhosa por mim.\n\nA maioria da humanidade vê como muito perigoso, além de bastante difícil, o passo a ser dado rumo à maioridade, uma vez que tutores já tomaram para si de bom grado a sua supervisão. Após terem previamente embrutecido e cuidadosamente protegido seu gado, para que essas pacatas criaturas não ousem dar qualquer passo fora dos trilhos nos quais devem andar, os tutores lhes mostram o perigo que as ameaça caso queiram andar por conta própria. Tal perigo, porém, não é assim tão grande, pois, após algumas quedas, aprenderiam finalmente a andar; basta, entretanto, o exemplo de um tombo para intimidá-las e aterrorizá-las por completo para que não façam novas tentativas. (Kant. Resposta à pergunta: Que é esclarecimento? Tradução de Pedro Caldas. In: Danilo Marcondes. Textos básicos de ética: de Platão a Foucault. Zahar, 4.ª edição, 2008, com adaptações.)";
+export const TEXTO_PMAL2018_DESCOBRIMENTOS = "No século XV, navegadores europeus rumaram ao sul do Estreito de Gibraltar e alcançaram diferentes pontos da costa africana. Em 1492, a expedição de Colombo atravessou o Atlântico e desembarcou no Caribe. Em 1498 uma esquadra portuguesa alcançou Calicute, na Índia, e, em 1500, Cabral chegou ao Brasil. Esses eventos receberam diferentes nomes (descobrimentos, navegações etc.) e permitiram que os europeus conhecessem povos e culturas diferentes, bem como estabelecessem sistemas de trocas com eles.";
 
 function itemPmal2018(args: {
   numero: number;
@@ -55647,6 +55648,7 @@ function itemPmal2018(args: {
   topicoNome: string;
   enunciado: string;
   textoBaseKey?: 'TEXTO_PMAL2018_CB_1A1I' | 'TEXTO_PMAL2018_CB_1A1II';
+  textoBase?: string;
   imagemBaseUrl?: string;
   imagemBaseAlt?: string;
   gabarito: 'C' | 'E';
@@ -55670,7 +55672,7 @@ function itemPmal2018(args: {
     topicoId: args.topicoId,
     topicoNome: args.topicoNome,
     enunciado: args.enunciado,
-    ...(args.textoBaseKey ? { textoBase: args.textoBaseKey === 'TEXTO_PMAL2018_CB_1A1I' ? TEXTO_PMAL2018_CB_1A1I : TEXTO_PMAL2018_CB_1A1II } : {}),
+    ...(args.textoBase ? { textoBase: args.textoBase } : args.textoBaseKey ? { textoBase: args.textoBaseKey === 'TEXTO_PMAL2018_CB_1A1I' ? TEXTO_PMAL2018_CB_1A1I : TEXTO_PMAL2018_CB_1A1II } : {}),
     ...(args.imagemBaseUrl ? { imagemBaseUrl: args.imagemBaseUrl, imagemBaseAlt: args.imagemBaseAlt } : {}),
     alternativas: alternativasCE(),
     gabarito: args.gabarito,
@@ -55689,6 +55691,224 @@ function itemPmal2018(args: {
   });
 }
 
+
+
+export const QUESTOES_REAIS_PMAL_2018_I23_I42: Questao[] = [
+  itemPmal2018({
+    numero: 23, disciplinaId: 'informatica', disciplinaNome: 'Informática',
+    topicoId: 'pmal2018-i23', topicoNome: "Informática — comandos Linux",
+    enunciado: "Alguns comandos do Linux, como, por exemplo, man e whatis, são importantes para os usuários porque fornecem informações de outros comandos.",
+    gabarito: 'C',
+    explicacao: "Gabarito oficial definitivo: C. Os comandos man (manual) e whatis do Linux fornecem informações e descrições resumidas sobre outros comandos do sistema, sendo importantes recursos de consulta para os usuários.",
+    erroComum: 'Julgar o item pelo senso comum sem confrontar com o conteúdo efetivamente cobrado ou com o enunciado preciso.',
+    conceito: "Informática — comandos Linux",
+    armadilha: 'A banca explora generalizações plausíveis e inversões conceituais de informática e história.',
+    estrategia: 'Identificar o núcleo conceitual da afirmação e confrontá-lo com o conhecimento técnico/histórico consolidado antes de julgar.',
+  }),
+  itemPmal2018({
+    numero: 24, disciplinaId: 'informatica', disciplinaNome: 'Informática',
+    topicoId: 'pmal2018-i24', topicoNome: "Informática — sistema operacional Linux",
+    enunciado: "Na criação de um arquivo no sistema operacional Linux, o usuário deve, obrigatoriamente, inserir a extensão no nome do arquivo a ser criado.",
+    gabarito: 'E',
+    explicacao: "Gabarito oficial definitivo: E. No Linux, a extensão de arquivo não é obrigatória: o sistema identifica o tipo do arquivo pelo seu conteúdo e por metadados, não pelo sufixo do nome. O usuário pode criar arquivos sem qualquer extensão.",
+    erroComum: 'Julgar o item pelo senso comum sem confrontar com o conteúdo efetivamente cobrado ou com o enunciado preciso.',
+    conceito: "Informática — sistema operacional Linux",
+    armadilha: 'A banca explora generalizações plausíveis e inversões conceituais de informática e história.',
+    estrategia: 'Identificar o núcleo conceitual da afirmação e confrontá-lo com o conhecimento técnico/histórico consolidado antes de julgar.',
+  }),
+  itemPmal2018({
+    numero: 25, disciplinaId: 'informatica', disciplinaNome: 'Informática',
+    topicoId: 'pmal2018-i25', topicoNome: "Informática — PowerPoint 2013",
+    enunciado: "O PowerPoint 2013 possui recurso que permite duplicar um slide selecionado: realiza-se a cópia do referido slide, mantendo-se o seu conteúdo e a sua formatação.",
+    gabarito: 'C',
+    explicacao: "Gabarito oficial definitivo: C. O PowerPoint 2013 permite duplicar um slide selecionado por meio do recurso de cópia/duplicação, preservando integralmente seu conteúdo e sua formatação.",
+    erroComum: 'Julgar o item pelo senso comum sem confrontar com o conteúdo efetivamente cobrado ou com o enunciado preciso.',
+    conceito: "Informática — PowerPoint 2013",
+    armadilha: 'A banca explora generalizações plausíveis e inversões conceituais de informática e história.',
+    estrategia: 'Identificar o núcleo conceitual da afirmação e confrontá-lo com o conhecimento técnico/histórico consolidado antes de julgar.',
+  }),
+  itemPmal2018({
+    numero: 26, disciplinaId: 'informatica', disciplinaNome: 'Informática',
+    topicoId: 'pmal2018-i26', topicoNome: "Informática — PowerPoint 2013",
+    enunciado: "A opção Ocultar Slide, do PowerPoint 2013, permite ocultar um slide selecionado para que ele não seja mostrado na apresentação.",
+    gabarito: 'C',
+    explicacao: "Gabarito oficial definitivo: C. A opção Ocultar Slide do PowerPoint 2013 mantém o slide na estrutura do arquivo, mas impede que ele seja exibido durante a apresentação — exatamente o que descreve o item.",
+    erroComum: 'Julgar o item pelo senso comum sem confrontar com o conteúdo efetivamente cobrado ou com o enunciado preciso.',
+    conceito: "Informática — PowerPoint 2013",
+    armadilha: 'A banca explora generalizações plausíveis e inversões conceituais de informática e história.',
+    estrategia: 'Identificar o núcleo conceitual da afirmação e confrontá-lo com o conhecimento técnico/histórico consolidado antes de julgar.',
+  }),
+  itemPmal2018({
+    numero: 27, disciplinaId: 'informatica', disciplinaNome: 'Informática',
+    topicoId: 'pmal2018-i27', topicoNome: "Informática — redes de computadores",
+    enunciado: "Por se tratar de arquitetura ultrapassada e possuir pouco compartilhamento de recursos, redes do tipo cliente/servidor não podem ter mais que 100 clientes conectados ao respectivo servidor.",
+    gabarito: 'E',
+    explicacao: "Gabarito oficial definitivo: E. A arquitetura cliente/servidor não é ultrapassada nem limitada a 100 clientes: é o modelo predominante na Internet atual, com servidores atendendo a milhares ou milhões de clientes simultâneos.",
+    erroComum: 'Julgar o item pelo senso comum sem confrontar com o conteúdo efetivamente cobrado ou com o enunciado preciso.',
+    conceito: "Informática — redes de computadores",
+    armadilha: 'A banca explora generalizações plausíveis e inversões conceituais de informática e história.',
+    estrategia: 'Identificar o núcleo conceitual da afirmação e confrontá-lo com o conhecimento técnico/histórico consolidado antes de julgar.',
+  }),
+  itemPmal2018({
+    numero: 28, disciplinaId: 'informatica', disciplinaNome: 'Informática',
+    topicoId: 'pmal2018-i28', topicoNome: "Informática — navegadores",
+    enunciado: "O Mozilla Firefox admite que plug-ins PDF, como, por exemplo, Adobe Acrobat, possam ser utilizados para exibir documentos PDF no Firefox.",
+    gabarito: 'C',
+    explicacao: "Gabarito oficial definitivo: C. O Mozilla Firefox admite o uso de plug-ins/extensões de leitura de PDF, como o Adobe Acrobat, para exibição de documentos PDF diretamente no navegador, além de contar com visualizador próprio integrado.",
+    erroComum: 'Julgar o item pelo senso comum sem confrontar com o conteúdo efetivamente cobrado ou com o enunciado preciso.',
+    conceito: "Informática — navegadores",
+    armadilha: 'A banca explora generalizações plausíveis e inversões conceituais de informática e história.',
+    estrategia: 'Identificar o núcleo conceitual da afirmação e confrontá-lo com o conhecimento técnico/histórico consolidado antes de julgar.',
+  }),
+  itemPmal2018({
+    numero: 29, disciplinaId: 'informatica', disciplinaNome: 'Informática',
+    topicoId: 'pmal2018-i29', topicoNome: "Informática — Windows 10",
+    enunciado: "Para liberar espaço em disco, o Windows 10 permite que arquivos temporários sejam excluídos pelo usuário.",
+    gabarito: 'C',
+    explicacao: "Gabarito oficial definitivo: C. O Windows 10 oferece ferramentas como a Limpeza de Disco e as configurações de armazenamento (Sensor de Armazenamento), que permitem ao usuário excluir arquivos temporários para liberar espaço em disco.",
+    erroComum: 'Julgar o item pelo senso comum sem confrontar com o conteúdo efetivamente cobrado ou com o enunciado preciso.',
+    conceito: "Informática — Windows 10",
+    armadilha: 'A banca explora generalizações plausíveis e inversões conceituais de informática e história.',
+    estrategia: 'Identificar o núcleo conceitual da afirmação e confrontá-lo com o conhecimento técnico/histórico consolidado antes de julgar.',
+  }),
+  itemPmal2018({
+    numero: 30, disciplinaId: 'informatica', disciplinaNome: 'Informática',
+    topicoId: 'pmal2018-i30', topicoNome: "Informática — licenças de software",
+    enunciado: "A categoria de software Shareware se refere a programas distribuídos ao usuário com tempo ilimitado de utilização.",
+    gabarito: 'E',
+    explicacao: "Gabarito oficial definitivo: E. Shareware é justamente o modelo de distribuição com tempo de uso LIMITADO para avaliação (trial), após o qual se exige pagamento/registro. Programas com tempo ilimitado de uso gratuito são freeware.",
+    erroComum: 'Julgar o item pelo senso comum sem confrontar com o conteúdo efetivamente cobrado ou com o enunciado preciso.',
+    conceito: "Informática — licenças de software",
+    armadilha: 'A banca explora generalizações plausíveis e inversões conceituais de informática e história.',
+    estrategia: 'Identificar o núcleo conceitual da afirmação e confrontá-lo com o conhecimento técnico/histórico consolidado antes de julgar.',
+  }),
+  itemPmal2018({
+    numero: 31, disciplinaId: 'informatica', disciplinaNome: 'Informática',
+    topicoId: 'pmal2018-i31', topicoNome: "Informática — segurança e pragas virtuais",
+    enunciado: "Cavalo de Troia é exemplo de vírus que age especificamente em ambiente Windows, não havendo registros de ataques em outros sistemas operacionais.",
+    gabarito: 'E',
+    explicacao: "Gabarito oficial definitivo: E. Cavalos de Troia não são exclusivos do Windows: existem registros de trojans para Linux, macOS, Android e outros sistemas. Além disso, tecnicamente o cavalo de Troia não é vírus — não se autorreplica.",
+    erroComum: 'Julgar o item pelo senso comum sem confrontar com o conteúdo efetivamente cobrado ou com o enunciado preciso.',
+    conceito: "Informática — segurança e pragas virtuais",
+    armadilha: 'A banca explora generalizações plausíveis e inversões conceituais de informática e história.',
+    estrategia: 'Identificar o núcleo conceitual da afirmação e confrontá-lo com o conhecimento técnico/histórico consolidado antes de julgar.',
+  }),
+  itemPmal2018({
+    numero: 32, disciplinaId: 'informatica', disciplinaNome: 'Informática',
+    topicoId: 'pmal2018-i32', topicoNome: "Informática — segurança e pragas virtuais",
+    enunciado: "Spywares são programas instalados em computadores pessoais, capazes de identificar e remover determinados vírus, como, por exemplo, Hoax e Trojan.",
+    gabarito: 'E',
+    explicacao: "Gabarito oficial definitivo: E. Spywares são programas maliciosos que monitoram e capturam informações do usuário (hábitos, senhas, dados) sem consentimento — não identificam nem removem vírus. Quem remove pragas é antivírus/anti-malware.",
+    erroComum: 'Julgar o item pelo senso comum sem confrontar com o conteúdo efetivamente cobrado ou com o enunciado preciso.',
+    conceito: "Informática — segurança e pragas virtuais",
+    armadilha: 'A banca explora generalizações plausíveis e inversões conceituais de informática e história.',
+    estrategia: 'Identificar o núcleo conceitual da afirmação e confrontá-lo com o conhecimento técnico/histórico consolidado antes de julgar.',
+  }),
+  itemPmal2018({
+    numero: 33, disciplinaId: 'geohistoria-imperatriz', disciplinaNome: 'História',
+    topicoId: 'pmal2018-i33', topicoNome: "História — expansão marítima europeia",
+    enunciado: "Quando de sua primeira viagem ao Caribe, o almirante Colombo concluiu ter atingido os objetivos que almejara: descobrir um novo continente e dar a ele o nome de América.",
+    textoBase: TEXTO_PMAL2018_DESCOBRIMENTOS,
+    gabarito: 'E',
+    explicacao: "Gabarito oficial definitivo: E. Colombo morreu convencido de ter alcançado as Índias (a Ásia), não de ter descoberto um novo continente. O nome América foi proposto por Waldseemüller em homenagem a Américo Vespúcio — jamais por Colombo.",
+    erroComum: 'Julgar o item pelo senso comum sem confrontar com o conteúdo efetivamente cobrado ou com o enunciado preciso.',
+    conceito: "História — expansão marítima europeia",
+    armadilha: 'A banca explora generalizações plausíveis e inversões conceituais de informática e história.',
+    estrategia: 'Identificar o núcleo conceitual da afirmação e confrontá-lo com o conhecimento técnico/histórico consolidado antes de julgar.',
+  }),
+  itemPmal2018({
+    numero: 34, disciplinaId: 'geohistoria-imperatriz', disciplinaNome: 'História',
+    topicoId: 'pmal2018-i34', topicoNome: "História — expansão marítima e escravização",
+    enunciado: "A produção de açúcar para exportação, empregando-se mão de obra de trabalhadores escravizados, foi praticada em latifúndios nas ilhas atlânticas portuguesas, como nos Açores, na Madeira e em Cabo Verde.",
+    textoBase: TEXTO_PMAL2018_DESCOBRIMENTOS,
+    gabarito: 'C',
+    explicacao: "Gabarito oficial definitivo: C. Nas ilhas atlânticas portuguesas (Madeira, Açores, Cabo Verde, São Tomé) desenvolveu-se, desde o século XV, a produção açucareira em latifúndios com mão de obra escravizada — modelo depois transplantado para o Brasil.",
+    erroComum: 'Julgar o item pelo senso comum sem confrontar com o conteúdo efetivamente cobrado ou com o enunciado preciso.',
+    conceito: "História — expansão marítima e escravização",
+    armadilha: 'A banca explora generalizações plausíveis e inversões conceituais de informática e história.',
+    estrategia: 'Identificar o núcleo conceitual da afirmação e confrontá-lo com o conhecimento técnico/histórico consolidado antes de julgar.',
+  }),
+  itemPmal2018({
+    numero: 35, disciplinaId: 'geohistoria-imperatriz', disciplinaNome: 'História',
+    topicoId: 'pmal2018-i35', topicoNome: "História — escravidão na África",
+    enunciado: "Nos reinos africanos da Guiné, os portugueses introduziram a escravização dos prisioneiros de guerra, prática inexistente até então na região.",
+    textoBase: TEXTO_PMAL2018_DESCOBRIMENTOS,
+    gabarito: 'E',
+    explicacao: "Gabarito oficial definitivo: E. A escravização de prisioneiros de guerra já existia nos reinos africanos da Guiné muito antes da chegada dos portugueses, que se inseriram em redes de comércio de escravizados preexistentes — não introduziram a prática.",
+    erroComum: 'Julgar o item pelo senso comum sem confrontar com o conteúdo efetivamente cobrado ou com o enunciado preciso.',
+    conceito: "História — escravidão na África",
+    armadilha: 'A banca explora generalizações plausíveis e inversões conceituais de informática e história.',
+    estrategia: 'Identificar o núcleo conceitual da afirmação e confrontá-lo com o conhecimento técnico/histórico consolidado antes de julgar.',
+  }),
+  itemPmal2018({
+    numero: 36, disciplinaId: 'geohistoria-imperatriz', disciplinaNome: 'História',
+    topicoId: 'pmal2018-i36', topicoNome: "História — escravização indígena no Brasil colonial",
+    enunciado: "A escravização de indígenas na região açucareira do Brasil, onde hoje também se situa Alagoas, foi relativamente comum no século XVI.",
+    textoBase: TEXTO_PMAL2018_DESCOBRIMENTOS,
+    gabarito: 'C',
+    explicacao: "Gabarito oficial definitivo: C. No século XVI, a escravização de indígenas era relativamente comum na região açucareira do Nordeste brasileiro — incluída a área onde hoje fica Alagoas — antes da predominância posterior da mão de obra africana.",
+    erroComum: 'Julgar o item pelo senso comum sem confrontar com o conteúdo efetivamente cobrado ou com o enunciado preciso.',
+    conceito: "História — escravização indígena no Brasil colonial",
+    armadilha: 'A banca explora generalizações plausíveis e inversões conceituais de informática e história.',
+    estrategia: 'Identificar o núcleo conceitual da afirmação e confrontá-lo com o conhecimento técnico/histórico consolidado antes de julgar.',
+  }),
+  itemPmal2018({
+    numero: 37, disciplinaId: 'geohistoria-imperatriz', disciplinaNome: 'História',
+    topicoId: 'pmal2018-i37', topicoNome: "História — escravidão na Europa e na América",
+    enunciado: "A escravidão na Europa, ao longo de toda a Idade Média, tal como na América a partir do século XVI, fez uso intensivo de pessoas de origem africana.",
+    textoBase: TEXTO_PMAL2018_DESCOBRIMENTOS,
+    gabarito: 'E',
+    explicacao: "Gabarito oficial definitivo: E. Na Europa medieval, a escravidão não se baseou no uso intensivo de africanos — era residual e de origens diversas (eslavas, mediterrâneas). O uso intensivo de pessoas de origem africana é característica da escravidão moderna nas Américas, não da Europa medieval.",
+    erroComum: 'Julgar o item pelo senso comum sem confrontar com o conteúdo efetivamente cobrado ou com o enunciado preciso.',
+    conceito: "História — escravidão na Europa e na América",
+    armadilha: 'A banca explora generalizações plausíveis e inversões conceituais de informática e história.',
+    estrategia: 'Identificar o núcleo conceitual da afirmação e confrontá-lo com o conhecimento técnico/histórico consolidado antes de julgar.',
+  }),
+  itemPmal2018({
+    numero: 38, disciplinaId: 'geohistoria-imperatriz', disciplinaNome: 'História',
+    topicoId: 'pmal2018-i38', topicoNome: "História — industrialização e trabalhismo no Brasil",
+    enunciado: "A formação de sindicatos de trabalhadores e de outras organizações operárias pôs em xeque, ainda que lentamente, as relações políticas tradicionais, caracterizadas pelo protagonismo dos grandes proprietários rurais, nos âmbitos municipal, estadual e federal.",
+    gabarito: 'C',
+    explicacao: "Gabarito oficial definitivo: C. A organização sindical e operária, crescente com a industrialização, pressionou e corroeu lentamente as relações políticas tradicionais dominadas pelos grandes proprietários rurais nos três níveis federativos.",
+    erroComum: 'Julgar o item pelo senso comum sem confrontar com o conteúdo efetivamente cobrado ou com o enunciado preciso.',
+    conceito: "História — industrialização e trabalhismo no Brasil",
+    armadilha: 'A banca explora generalizações plausíveis e inversões conceituais de informática e história.',
+    estrategia: 'Identificar o núcleo conceitual da afirmação e confrontá-lo com o conhecimento técnico/histórico consolidado antes de julgar.',
+  }),
+  itemPmal2018({
+    numero: 40, disciplinaId: 'geohistoria-imperatriz', disciplinaNome: 'História',
+    topicoId: 'pmal2018-i40', topicoNome: "História — industrialização e intervenção estatal",
+    enunciado: "Entre as décadas de 30 e 60 do século passado, o Estado se absteve de maiores intervenções no âmbito econômico em favor da industrialização, confiando na iniciativa privada nacional.",
+    gabarito: 'E',
+    explicacao: "Gabarito oficial definitivo: E. Entre as décadas de 1930 e 1960, o Estado brasileiro interveio fortemente na economia em favor da industrialização: era Vargas (CSN, Petrobras depois), protecionismo, substituição de importações, crédito oficial e o Plano de Metas de JK — não se absteve de intervir.",
+    erroComum: 'Julgar o item pelo senso comum sem confrontar com o conteúdo efetivamente cobrado ou com o enunciado preciso.',
+    conceito: "História — industrialização e intervenção estatal",
+    armadilha: 'A banca explora generalizações plausíveis e inversões conceituais de informática e história.',
+    estrategia: 'Identificar o núcleo conceitual da afirmação e confrontá-lo com o conhecimento técnico/histórico consolidado antes de julgar.',
+  }),
+  itemPmal2018({
+    numero: 41, disciplinaId: 'geohistoria-imperatriz', disciplinaNome: 'História',
+    topicoId: 'pmal2018-i41', topicoNome: "História — políticas sociais no Brasil",
+    enunciado: "A relevância da educação e da saúde para a formação de uma sociedade industrial fez que o governo federal brasileiro, desde a década de 30 do século passado até os dias de hoje, priorizasse investimentos nessas áreas; os resultados obtidos têm sido elevados quando comparados com os de países da Europa Ocidental e dos Estados Unidos da América.",
+    gabarito: 'E',
+    explicacao: "Gabarito oficial definitivo: E. Os resultados brasileiros em educação e saúde não são elevados quando comparados aos de países da Europa Ocidental e dos Estados Unidos — os indicadores brasileiros (analfabetismo, mortalidade infantil, IDH) permanecem historicamente inferiores.",
+    erroComum: 'Julgar o item pelo senso comum sem confrontar com o conteúdo efetivamente cobrado ou com o enunciado preciso.',
+    conceito: "História — políticas sociais no Brasil",
+    armadilha: 'A banca explora generalizações plausíveis e inversões conceituais de informática e história.',
+    estrategia: 'Identificar o núcleo conceitual da afirmação e confrontá-lo com o conhecimento técnico/histórico consolidado antes de julgar.',
+  }),
+  itemPmal2018({
+    numero: 42, disciplinaId: 'geohistoria-imperatriz', disciplinaNome: 'Geografia',
+    topicoId: 'pmal2018-i42', topicoNome: "Geografia — concentração industrial brasileira",
+    enunciado: "Ainda que as indústrias estivessem distribuídas em quase todos os estados da Federação — entre os quais Alagoas —, até a década de 80 do século passado elas se concentravam mais nos estados do Sul e do Sudeste brasileiros.",
+    gabarito: 'C',
+    explicacao: "Gabarito oficial definitivo: C. Apesar da presença de indústrias em quase todos os estados, até a década de 1980 a concentração industrial nos estados do Sul e do Sudeste — sobretudo São Paulo — era marcante; a desconcentração é processo mais recente.",
+    erroComum: 'Julgar o item pelo senso comum sem confrontar com o conteúdo efetivamente cobrado ou com o enunciado preciso.',
+    conceito: "Geografia — concentração industrial brasileira",
+    armadilha: 'A banca explora generalizações plausíveis e inversões conceituais de informática e história.',
+    estrategia: 'Identificar o núcleo conceitual da afirmação e confrontá-lo com o conhecimento técnico/histórico consolidado antes de julgar.',
+  }),
+];
 
 export const QUESTOES_REAIS_PMAL_2018_CB_I1_I22: Questao[] = [
   itemPmal2018({
@@ -65585,6 +65805,7 @@ export const QUESTOES_REAIS_FGV_CBMERJ_2022_FISICA_FIGURAS: Questao[] = [
 
 
 export const QUESTOES_REAIS_OFICIAIS: Questao[] = [
+  ...QUESTOES_REAIS_PMAL_2018_I23_I42,
   ...QUESTOES_REAIS_PMAL_2018_CB_I1_I22,
   ...QUESTOES_REAIS_FGV_CBMERJ_2022_FISICA_FIGURAS,
   ...QUESTOES_REAIS_FGV_CBMERJ_2022_Q31_Q44_TEXTO,
