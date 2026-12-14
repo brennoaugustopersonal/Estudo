@@ -18,6 +18,7 @@ import {
   QUESTOES_REAIS_FGV_PMESP_2022_Q41_Q50,
   QUESTOES_REAIS_FGV_PMESP_2022_Q51_Q60,
   QUESTOES_REAIS_FGV_CBMERJ_2022_Q1_Q15,
+  QUESTOES_REAIS_FGV_CBMERJ_2022_Q16_Q30,
   QUESTOES_REAIS_FGV_PCMA_2012_Q1_Q10,
   QUESTOES_REAIS_FGV_PCMA_2012_PERITO_Q1_Q10,
   QUESTOES_REAIS_FGV_PCMA_2012_PERITO_Q11_Q20,
@@ -546,6 +547,17 @@ function paragrafosTextoBasePorNumero(
 }
 
 const CADERNOS_COMPLETOS_RAW: CadernoCompletoRaw[] = [
+
+  {
+    id: 'caderno-real-fgv-cbmerj2022-q16-q30', concursoId: 'pcma-investigador',
+    titulo: 'Simulado Real FGV CBMERJ Cadete 2022 — questões oficiais 16 a 30',
+    subtitulo: 'Recorte oficial verificado da prova FGV CBMERJ Cadete BM 2022 Tipo 1 Branca: Matemática, com frações transcritas do caderno oficial.',
+    banca: 'FGV', anoReferencia: 2022, formato: 'MULTIPLA_ESCOLHA', duracaoMinutos: 45, fatorPenalidade: 0, notaCortePercentual: 50,
+    textosBase: [{ id: 'txt-cbmerj2022-mat', titulo: 'Recorte oficial q16–30', referencia: 'Caderno oficial FGV CBMERJ Cadete 2022 — Matemática', categoria: 'PORTUGUES', paragrafos: ['As questões 16 a 30 abordam frações, proporção, progressões, estatística, geometria analítica, combinatória, sistemas, MMC, juros, inequações e probabilidade.'] }],
+    blocos: [{ id: 'bloco-real-fgv-cbmerj2022-q16-q30', nome: 'Questões 16–30 — Matemática', descricao: 'Frações, PG/PA, combinatória, geometria analítica e probabilidade.', notaMinimaBloco: 7, questoesIds: Array.from({ length: 15 }, (_, i) => `real-fgvcbmerj2022-q${i + 16}`) }],
+    questoes: QUESTOES_REAIS_FGV_CBMERJ_2022_Q16_Q30.map((q) => ({ ...q, blocoId: 'bloco-real-fgv-cbmerj2022-q16-q30' })),
+  },
+
 
   {
     id: 'caderno-real-fgv-cbmerj2022-q1-q15', concursoId: 'pcma-investigador',
