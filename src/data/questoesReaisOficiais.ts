@@ -56319,7 +56319,7 @@ const QUESTOES_REAIS_CBMAL_2021_I26_I65: Questao[] = [
     numero: 56,
     enunciado: "Para a teoria moralista, os direitos humanos são aqueles expressamente previstos na norma positiva.",
     gabarito: 'E',
-    explicacao: "Gabarito oficial definitivo: E. Para a teoria moralista (jusnaturalista), os direitos humanos decorrem da natureza humana e independem da positivação; a descrição corresponde à teoria positivista.",
+    explicacao: "Gabarito oficial definitivo: E. Para a teoria moralista, os direitos humanos fundamentam-se na experiência e na consciência moral de um povo, e não na norma positiva; a descrição apresentada no item — direitos expressamente previstos na norma positiva — corresponde à teoria positivista, o que torna o item errado.",
     disciplinaId: 'direitos-humanos',
     disciplinaNome: "Direitos Humanos",
   }),
