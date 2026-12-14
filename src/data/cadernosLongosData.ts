@@ -11,6 +11,7 @@ import {
   QUESTOES_REAIS_DEPEN_2020_I11_I21,
   QUESTOES_REAIS_DEPEN_2020_I22_I30,
   QUESTOES_REAIS_FGV_PCMA_2012,
+  QUESTOES_REAIS_FGV_PMESP_2022_Q1_Q10,
   QUESTOES_REAIS_FGV_PCMA_2012_Q1_Q10,
   QUESTOES_REAIS_FGV_PCMA_2012_PERITO_Q1_Q10,
   QUESTOES_REAIS_FGV_PCMA_2012_PERITO_Q11_Q20,
@@ -539,6 +540,19 @@ function paragrafosTextoBasePorNumero(
 }
 
 const CADERNOS_COMPLETOS_RAW: CadernoCompletoRaw[] = [
+  {
+    id: 'caderno-real-fgv-pmesp2022-q1-q10', concursoId: 'pcma-investigador',
+    titulo: 'Simulado Real FGV PM/SP Cabo 2022 — questões oficiais 1 a 10',
+    subtitulo: 'Recorte oficial verificado da prova FGV PM/SP Cabo 2022 Tipo 1 Branca: Língua Portuguesa com textos-base oficiais.',
+    banca: 'FGV', anoReferencia: 2022, formato: 'MULTIPLA_ESCOLHA', duracaoMinutos: 30, fatorPenalidade: 0, notaCortePercentual: 50,
+    textosBase: [
+      { id: 'txt-pmesp2022-t1', titulo: 'Segurança pública — conceito e finalidade', referencia: 'Texto oficial FGV PM/SP 2022 (Jus.com.br, 28-07-2015) — base das questões 1 a 7', categoria: 'PORTUGUES', paragrafos: ["“A segurança pública, de forma conceitual, é uma atividade que deve ser prestada pelos órgãos estatais e pela comunidade como um todo que visa proteger a cidadania, de forma a prevenir e controlar atos de criminalidade. Sendo que essa prestação efetiva garante o exercício pleno da cidadania nos limites da lei. Dada a importância constitucional desse serviço é que se conclui que o mesmo não pode ser executado de qualquer forma e sim de modo satisfatório, pois, quando não o é, a sociedade fica sujeita a diversos tipos de violência em diversas proporções, em que bens jurídicos como o patrimônio e a vida são gravemente violados. Por conseguinte, instituindo-se um caos de agressividade.” (Jus.com.br / 28-07-2015)"] },
+      { id: 'txt-pmesp2022-t2', titulo: 'Problemas da segurança pública', referencia: 'Texto oficial FGV PM/SP 2022 (Jus.com.br, 28-07-2015) — base da questão 10 e seguintes', categoria: 'PORTUGUES', paragrafos: ["“Esse trabalho científico se destina a realizar uma análise sobre a situação da segurança pública do Brasil, enfatizando suas falhas. Sendo abordada a violência que assola o meio social, bem como o sentimento de impunidade. Dessa forma, são apresentados os aspectos que envolvem esse serviço público, como o trabalho da polícia e o sistema das prisões. Além disso, é evidenciada a política brasileira que se torna um empecilho à garantia de uma sociedade mais segura. É importante ressaltar que nesse trabalho será evidenciada a violência que tem como praticantes agentes que delinquem reiteradamente e que são réus de diversos processos penais.” (Jus.com.br / 28-07-2015)"] },
+    ],
+    blocos: [{ id: 'bloco-real-fgv-pmesp2022-q1-q10', nome: 'Questões 1–10 — Língua Portuguesa', descricao: 'Interpretação, coesão, reescrita, tipologia e polissemia.', notaMinimaBloco: 5, questoesIds: Array.from({ length: 10 }, (_, i) => `real-fgvpmesp2022-q${i + 1}`) }],
+    questoes: QUESTOES_REAIS_FGV_PMESP_2022_Q1_Q10.map((q) => ({ ...q, textoBaseId: q.numeroOriginal && q.numeroOriginal <= 7 ? 'txt-pmesp2022-t1' : q.numeroOriginal === 10 ? 'txt-pmesp2022-t2' : undefined, blocoId: 'bloco-real-fgv-pmesp2022-q1-q10' })),
+  },
+
   // =========================================================
   // 1. PCMA — CADERNO COMPLETO COM TEXTOS LONGOS (CEBRASPE)
   // =========================================================

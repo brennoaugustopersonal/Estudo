@@ -81,6 +81,10 @@ const FONTES = {
     url: 'https://conhecimento.fgv.br/sites/default/files/concursos/policia_civil_rj_2021_-_perito_legista_perleg_tipo_1.pdf',
     nome: 'Caderno oficial FGV — PCRJ 2021, Perito Legista de 3ª Classe, prova Tipo 1 Branca; gabarito definitivo oficial publicado pela banca',
   },
+  fgvPmesp2022: {
+    url: 'https://conhecimento.fgv.br/sites/default/files/concursos/cabo-pmcnm001-tipo-1.pdf',
+    nome: 'Caderno oficial FGV — PM/SP Cabo 2022, prova Tipo 1 Branca; gabarito definitivo oficial publicado pela banca',
+  },
   fgvPcrn2020Delegado: {
     url: 'https://conhecimento.fgv.br/sites/default/files/concursos/pcrn-delegado-de-policia-civil-substituto-deleg-01-tipo-1.pdf',
     nome: 'Caderno oficial FGV — PCRN 2021, Delegado de Polícia Civil Substituto, prova Tipo 1 Branca; gabarito definitivo oficial publicado pela banca',
@@ -450,8 +454,8 @@ const A_E = [
   { letra: 'E', texto: '' },
 ];
 
-function alternativasMc(textos: [string, string, string, string, string]) {
-  return A_E.map((alt, index) => ({ letra: alt.letra, texto: textos[index] }));
+function alternativasMc(textos: string[]) {
+  return A_E.slice(0, textos.length).map((alt, index) => ({ letra: alt.letra, texto: textos[index] }));
 }
 
 function alternativasCE() {
@@ -1281,7 +1285,7 @@ interface ItemMcOficialInput {
   textoBase?: string;
   imagemBaseUrl?: string;
   imagemBaseAlt?: string;
-  alternativas: [string, string, string, string, string];
+  alternativas: string[];
   gabarito: 'A' | 'B' | 'C' | 'D' | 'E';
   explicacao: string;
   erroComum: string;
@@ -1315,7 +1319,7 @@ function itemMcOficial(args: ItemMcOficialInput): Questao {
     gabarito: args.gabarito,
     explicacao: args.explicacao,
     justificativaAlternativas: Object.fromEntries(
-      A_E.map(({ letra }) => [
+      A_E.slice(0, args.alternativas.length).map(({ letra }) => [
         letra,
         args.analiseAlternativas?.[letra as 'A' | 'B' | 'C' | 'D' | 'E'] || (letra === args.gabarito
           ? `Correta. ${args.explicacao}`
@@ -6420,7 +6424,7 @@ function itemPcmaDelegado2018(args: {
   textoBase?: string;
   imagemBaseUrl?: string;
   imagemBaseAlt?: string;
-  alternativas: [string, string, string, string, string];
+  alternativas: string[];
   gabarito: 'A' | 'B' | 'C' | 'D' | 'E';
   explicacao: string;
   justificativas: Record<'A' | 'B' | 'C' | 'D' | 'E', string>;
@@ -14931,7 +14935,7 @@ export const QUESTOES_REAIS_PMMA_2026_CG: Questao[] = [
 function itemPcmaDelegado2026(args: {
   numero: number;
   enunciado: string;
-  alternativas: [string, string, string, string, string];
+  alternativas: string[];
   gabarito: 'A' | 'B' | 'C' | 'D' | 'E';
   disciplina: 'dir-administrativo' | 'constitucional' | 'medicina-legal' | 'direitos-humanos' | 'dir-penal' | 'dir-processual-penal' | 'legislacao-especial' | 'criminologia' | 'direito-digital-civil-agrario-ambiental';
   topicoId: string;
@@ -62644,7 +62648,194 @@ export const QUESTOES_REAIS_PCDF_2020_AGENTE_ESP_I83_I89: Questao[] = [
   }),
 ];
 
+
+function itemPmesp2022(args: Omit<ItemMcOficialInput, 'id' | 'concursoAlvo' | 'banca' | 'concursoOrigem' | 'cargoOrigem' | 'ano' | 'fonte'>): Questao {
+  return itemMcOficial({
+    ...args,
+    id: `real-fgvpmesp2022-q${args.numero}`,
+    concursoAlvo: ['pcma-investigador'],
+    banca: 'FGV',
+    concursoOrigem: 'Polícia Militar do Estado de São Paulo (PM/SP)',
+    cargoOrigem: 'Cabo — Prova Tipo 1 Branca',
+    ano: 2022,
+    fonte: 'fgvPmesp2022',
+  });
+}
+
+export const QUESTOES_REAIS_FGV_PMESP_2022_Q1_Q10: Questao[] = [
+  itemPmesp2022({
+    numero: 1,
+    textoBase: "“A segurança pública, de forma conceitual, é uma atividade que deve ser prestada pelos órgãos estatais e pela comunidade como um todo que visa proteger a cidadania, de forma a prevenir e controlar atos de criminalidade. Sendo que essa prestação efetiva garante o exercício pleno da cidadania nos limites da lei. Dada a importância constitucional desse serviço é que se conclui que o mesmo não pode ser executado de qualquer forma e sim de modo satisfatório, pois, quando não o é, a sociedade fica sujeita a diversos tipos de violência em diversas proporções, em que bens jurídicos como o patrimônio e a vida são gravemente violados. Por conseguinte, instituindo-se um caos de agressividade.” (Jus.com.br / 28-07-2015)",
+    enunciado: "“A segurança pública, de forma conceitual, é uma atividade que deve ser prestada pelos órgãos estatais e pela comunidade como um todo que visa proteger a cidadania, de forma a prevenir e controlar atos de criminalidade.” Nesse primeiro período do texto, aparecem as seguintes informações sobre a segurança pública:",
+    alternativas: ["o conceito de segurança pública e a história da sua criação", "as causas e as consequência da criação da segurança pública", "a definição do que seja a segurança pública e sua finalidade", "a razão da existência da segurança pública e sua história"],
+    gabarito: 'C',
+    disciplinaId: 'portugues',
+    disciplinaNome: 'Língua Portuguesa',
+    topicoId: 'pmesp22-q1',
+    topicoNome: "Interpretação — conceito e finalidade da segurança pública",
+    explicacao: "O primeiro período define a segurança pública (conceito: atividade prestada por órgãos estatais e comunidade) e apresenta sua finalidade (proteger a cidadania, prevenindo e controlando atos de criminalidade). Não há no período qualquer referência à história da criação da segurança pública, o que invalida as alternativas que mencionam \"história\".",
+    erroComum: "As alternativas erradas introduzem \"história da criação\", elemento ausente do período analisado.",
+    conceito: "Interpretação — conceito e finalidade da segurança pública",
+    armadilha: "As alternativas erradas introduzem \"história da criação\", elemento ausente do período analisado.",
+    estrategia: 'Leia o texto-base com atenção antes de analisar as alternativas; a FGV cobra fidelidade literal ao enunciado.',
+    dificuldade: 'Médio',
+  }),
+  itemPmesp2022({
+    numero: 2,
+    textoBase: "“A segurança pública, de forma conceitual, é uma atividade que deve ser prestada pelos órgãos estatais e pela comunidade como um todo que visa proteger a cidadania, de forma a prevenir e controlar atos de criminalidade. Sendo que essa prestação efetiva garante o exercício pleno da cidadania nos limites da lei. Dada a importância constitucional desse serviço é que se conclui que o mesmo não pode ser executado de qualquer forma e sim de modo satisfatório, pois, quando não o é, a sociedade fica sujeita a diversos tipos de violência em diversas proporções, em que bens jurídicos como o patrimônio e a vida são gravemente violados. Por conseguinte, instituindo-se um caos de agressividade.” (Jus.com.br / 28-07-2015)",
+    enunciado: "“A segurança pública, de forma conceitual, é uma atividade que deve ser prestada pelos órgãos estatais e pela comunidade como um todo que visa proteger a cidadania, de forma a prevenir e controlar atos de criminalidade.” Também aprendemos, pela leitura desse segmento inicial do texto, que",
+    alternativas: ["a única responsável pela segurança é a força policial", "a comunidade também deve participar da segurança", "o controle total de atos de criminalidade é impossível", "a prevenção trata das consequências dos atos criminosos"],
+    gabarito: 'B',
+    disciplinaId: 'portugues',
+    disciplinaNome: 'Língua Portuguesa',
+    topicoId: 'pmesp22-q2',
+    topicoNome: "Interpretação — participação da comunidade na segurança",
+    explicacao: "O texto afirma expressamente que a segurança pública \"deve ser prestada pelos órgãos estatais e pela comunidade como um todo\", ou seja, a comunidade também participa. A alternativa A contradiz o texto (não é só a força policial); C e D apresentam afirmações que não constam do segmento.",
+    erroComum: "As erradas restringem a responsabilidade à força policial ou trazem afirmações sem base no texto.",
+    conceito: "Interpretação — participação da comunidade na segurança",
+    armadilha: "As erradas restringem a responsabilidade à força policial ou trazem afirmações sem base no texto.",
+    estrategia: 'Leia o texto-base com atenção antes de analisar as alternativas; a FGV cobra fidelidade literal ao enunciado.',
+    dificuldade: 'Médio',
+  }),
+  itemPmesp2022({
+    numero: 3,
+    textoBase: "“A segurança pública, de forma conceitual, é uma atividade que deve ser prestada pelos órgãos estatais e pela comunidade como um todo que visa proteger a cidadania, de forma a prevenir e controlar atos de criminalidade. Sendo que essa prestação efetiva garante o exercício pleno da cidadania nos limites da lei. Dada a importância constitucional desse serviço é que se conclui que o mesmo não pode ser executado de qualquer forma e sim de modo satisfatório, pois, quando não o é, a sociedade fica sujeita a diversos tipos de violência em diversas proporções, em que bens jurídicos como o patrimônio e a vida são gravemente violados. Por conseguinte, instituindo-se um caos de agressividade.” (Jus.com.br / 28-07-2015)",
+    enunciado: "Segundo o texto, quando o serviço de segurança deixa de ser realizado de forma satisfatória",
+    alternativas: ["torna-se necessária a mudança das regras de atuação", "a população passa a sofrer consequências graves", "a comunidade perde o direito à cidadania", "o povo perde a confiança no serviço de segurança"],
+    gabarito: 'B',
+    disciplinaId: 'portugues',
+    disciplinaNome: 'Língua Portuguesa',
+    topicoId: 'pmesp22-q3',
+    topicoNome: "Inferência — consequências do serviço insatisfatório",
+    explicacao: "Segundo o texto, quando o serviço não é executado de modo satisfatório, \"a sociedade fica sujeita a diversos tipos de violência\", com patrimônio e vida gravemente violados, instituindo-se \"um caos de agressividade\" — consequências graves para a população. As demais alternativas trazem inferências sem apoio no texto.",
+    erroComum: "As erradas propõem consequências não mencionadas (mudança de regras, perda de direito ou de confiança).",
+    conceito: "Inferência — consequências do serviço insatisfatório",
+    armadilha: "As erradas propõem consequências não mencionadas (mudança de regras, perda de direito ou de confiança).",
+    estrategia: 'Leia o texto-base com atenção antes de analisar as alternativas; a FGV cobra fidelidade literal ao enunciado.',
+    dificuldade: 'Médio',
+  }),
+  itemPmesp2022({
+    numero: 4,
+    textoBase: "“A segurança pública, de forma conceitual, é uma atividade que deve ser prestada pelos órgãos estatais e pela comunidade como um todo que visa proteger a cidadania, de forma a prevenir e controlar atos de criminalidade. Sendo que essa prestação efetiva garante o exercício pleno da cidadania nos limites da lei. Dada a importância constitucional desse serviço é que se conclui que o mesmo não pode ser executado de qualquer forma e sim de modo satisfatório, pois, quando não o é, a sociedade fica sujeita a diversos tipos de violência em diversas proporções, em que bens jurídicos como o patrimônio e a vida são gravemente violados. Por conseguinte, instituindo-se um caos de agressividade.” (Jus.com.br / 28-07-2015)",
+    enunciado: "“Dada a importância constitucional desse serviço é que se conclui que o mesmo não pode ser executado de qualquer forma”. A maneira de reescrever esse segmento do texto que está adequada, mantendo-se as informações originais, é:",
+    alternativas: ["A importância constitucional desse serviço conclui que o mesmo não pode ser executado de qualquer forma", "Conclui-se que o mesmo não pode ser executado de qualquer forma, dada a sua importância constitucional", "Não pode esse serviço ser executado de qualquer forma, pois esse serviço tem importância constitucional", "Dada a importância constitucional desse serviço, conclui-se que ele não pode ser executado de qualquer forma"],
+    gabarito: 'D',
+    disciplinaId: 'portugues',
+    disciplinaNome: 'Língua Portuguesa',
+    topicoId: 'pmesp22-q4',
+    topicoNome: "Reescrita de frase mantendo sentido original",
+    explicacao: "Apenas a alternativa D preserva integralmente a construção do original: a oração adverbial causal inicial (\"Dada a importância constitucional desse serviço\"), o valor conclusivo (\"conclui-se\") e a correta retomada pronominal (\"ele\" = o serviço). Em A, a importância passa a ser sujeito da conclusão, alterando o sentido; em B, o deslocamento da oração causal para o final e a manutenção de \"o mesmo\" comprometem a clareza referencial; em C, há perda do valor conclusivo e repetição desnecessária do termo \"serviço\".",
+    erroComum: "As erradas alteram o sujeito da conclusão, a referência pronominal ou perdem o valor conclusivo do original.",
+    conceito: "Reescrita de frase mantendo sentido original",
+    armadilha: "As erradas alteram o sujeito da conclusão, a referência pronominal ou perdem o valor conclusivo do original.",
+    estrategia: 'Leia o texto-base com atenção antes de analisar as alternativas; a FGV cobra fidelidade literal ao enunciado.',
+    dificuldade: 'Médio',
+  }),
+  itemPmesp2022({
+    numero: 5,
+    textoBase: "“A segurança pública, de forma conceitual, é uma atividade que deve ser prestada pelos órgãos estatais e pela comunidade como um todo que visa proteger a cidadania, de forma a prevenir e controlar atos de criminalidade. Sendo que essa prestação efetiva garante o exercício pleno da cidadania nos limites da lei. Dada a importância constitucional desse serviço é que se conclui que o mesmo não pode ser executado de qualquer forma e sim de modo satisfatório, pois, quando não o é, a sociedade fica sujeita a diversos tipos de violência em diversas proporções, em que bens jurídicos como o patrimônio e a vida são gravemente violados. Por conseguinte, instituindo-se um caos de agressividade.” (Jus.com.br / 28-07-2015)",
+    enunciado: "“Dada a importância constitucional desse serviço é que se conclui que o mesmo não pode ser executado de qualquer forma e sim de modo satisfatório, pois, quando não o é, a sociedade fica sujeita a diversos tipos de violência”; nesse segmento do texto, o pronome “o” sublinhado substitui um termo anterior, que é:",
+    alternativas: ["o mesmo", "executado de qualquer forma", "executado de modo satisfatório", "importância constitucional"],
+    gabarito: 'C',
+    disciplinaId: 'portugues',
+    disciplinaNome: 'Língua Portuguesa',
+    topicoId: 'pmesp22-q5',
+    topicoNome: "Coesão referencial — pronome \"o\"",
+    explicacao: "O pronome \"o\" em \"quando não o é\" retoma \"executado de modo satisfatório\": quando o serviço não é executado de modo satisfatório, a sociedade fica sujeita à violência. Trata-se de coesão referencial anafórica.",
+    erroComum: "As erradas indicam referentes que não combinam com a construção \"não o é\".",
+    conceito: "Coesão referencial — pronome \"o\"",
+    armadilha: "As erradas indicam referentes que não combinam com a construção \"não o é\".",
+    estrategia: 'Leia o texto-base com atenção antes de analisar as alternativas; a FGV cobra fidelidade literal ao enunciado.',
+    dificuldade: 'Médio',
+  }),
+  itemPmesp2022({
+    numero: 6,
+    textoBase: "“A segurança pública, de forma conceitual, é uma atividade que deve ser prestada pelos órgãos estatais e pela comunidade como um todo que visa proteger a cidadania, de forma a prevenir e controlar atos de criminalidade. Sendo que essa prestação efetiva garante o exercício pleno da cidadania nos limites da lei. Dada a importância constitucional desse serviço é que se conclui que o mesmo não pode ser executado de qualquer forma e sim de modo satisfatório, pois, quando não o é, a sociedade fica sujeita a diversos tipos de violência em diversas proporções, em que bens jurídicos como o patrimônio e a vida são gravemente violados. Por conseguinte, instituindo-se um caos de agressividade.” (Jus.com.br / 28-07-2015)",
+    enunciado: "Algumas palavras presentes no texto foram selecionadas abaixo. Assinale a opção que mostra um sinônimo adequado para a palavra selecionada.",
+    alternativas: ["atividade / profissão", "comunidade / vizinhança", "sociedade / população", "agressividade / marginalidade"],
+    gabarito: 'C',
+    disciplinaId: 'portugues',
+    disciplinaNome: 'Língua Portuguesa',
+    topicoId: 'pmesp22-q6',
+    topicoNome: "Sinônimos adequados ao contexto",
+    explicacao: "No contexto, \"sociedade\" e \"população\" funcionam como sinônimos (o conjunto de pessoas que sofre as consequências da falta de segurança). \"Atividade\" não equivale a \"profissão\"; \"comunidade\" é mais amplo que \"vizinhança\"; \"agressividade\" não é sinônimo de \"marginalidade\".",
+    erroComum: "As erradas oferecem pares que não são sinônimos no contexto.",
+    conceito: "Sinônimos adequados ao contexto",
+    armadilha: "As erradas oferecem pares que não são sinônimos no contexto.",
+    estrategia: 'Leia o texto-base com atenção antes de analisar as alternativas; a FGV cobra fidelidade literal ao enunciado.',
+    dificuldade: 'Médio',
+  }),
+  itemPmesp2022({
+    numero: 7,
+    textoBase: "“A segurança pública, de forma conceitual, é uma atividade que deve ser prestada pelos órgãos estatais e pela comunidade como um todo que visa proteger a cidadania, de forma a prevenir e controlar atos de criminalidade. Sendo que essa prestação efetiva garante o exercício pleno da cidadania nos limites da lei. Dada a importância constitucional desse serviço é que se conclui que o mesmo não pode ser executado de qualquer forma e sim de modo satisfatório, pois, quando não o é, a sociedade fica sujeita a diversos tipos de violência em diversas proporções, em que bens jurídicos como o patrimônio e a vida são gravemente violados. Por conseguinte, instituindo-se um caos de agressividade.” (Jus.com.br / 28-07-2015)",
+    enunciado: "Assinale a frase opinativa sobre o texto que está construída com sentido figurado.",
+    alternativas: ["O texto é claro como água", "O texto mostra opiniões seguras", "O texto é curto, mas preciso", "O texto traz informações de valor"],
+    gabarito: 'A',
+    disciplinaId: 'portugues',
+    disciplinaNome: 'Língua Portuguesa',
+    topicoId: 'pmesp22-q7',
+    topicoNome: "Sentido figurado e conotação",
+    explicacao: "Em \"O texto é claro como água\" há comparação figurada: a clareza do texto é equiparada à transparência da água, com sentido conotativo. As demais frases têm sentido denotativo/literal, embora opinativo.",
+    erroComum: "As erradas têm sentido literal/denotativo, sem figuração.",
+    conceito: "Sentido figurado e conotação",
+    armadilha: "As erradas têm sentido literal/denotativo, sem figuração.",
+    estrategia: 'Leia o texto-base com atenção antes de analisar as alternativas; a FGV cobra fidelidade literal ao enunciado.',
+    dificuldade: 'Médio',
+  }),
+  itemPmesp2022({
+    numero: 8,
+    enunciado: "Todas as frases abaixo iniciam um texto; assinale aquela que mostra marcas de um texto literário.",
+    alternativas: ["Diariamente o batalhão policial inicia seu trabalho cedo", "Todos os dias ele acordava e preparava-se para trabalhar", "Os quartéis militares têm atividade constante", "Os serviços de segurança são indispensáveis"],
+    gabarito: 'B',
+    disciplinaId: 'portugues',
+    disciplinaNome: 'Língua Portuguesa',
+    topicoId: 'pmesp22-q8',
+    topicoNome: "Marcas de texto literário",
+    explicacao: "A frase \"Todos os dias ele acordava e preparava-se para trabalhar\" apresenta personagem (\"ele\"), narrativa em pretérito imperfeito e foco na experiência individual — marcas típicas de texto literário/narrativo. As demais são frases informativas sobre instituições e serviços, sem elementos narrativos ficcionais.",
+    erroComum: "As erradas são frases informativas sem elementos narrativos literários.",
+    conceito: "Marcas de texto literário",
+    armadilha: "As erradas são frases informativas sem elementos narrativos literários.",
+    estrategia: 'Leia o texto-base com atenção antes de analisar as alternativas; a FGV cobra fidelidade literal ao enunciado.',
+    dificuldade: 'Médio',
+  }),
+  itemPmesp2022({
+    numero: 9,
+    enunciado: "Em todas as frases abaixo está presente a palavra segurança; assinale aquela frase em que o significado da palavra é diferente do de todas as demais frases.",
+    alternativas: ["O serviço de segurança do shopping é muito eficiente", "Os guardas respondem às perguntas com segurança", "Há muitos dispositivos eletrônicos na segurança das casas", "A polícia se encarrega da segurança do bairro."],
+    gabarito: 'B',
+    disciplinaId: 'portugues',
+    disciplinaNome: 'Língua Portuguesa',
+    topicoId: 'pmesp22-q9',
+    topicoNome: "Polissemia da palavra \"segurança\"",
+    explicacao: "Na alternativa B, \"segurança\" significa convicção, firmeza psicológica (\"respondem com segurança\"). Nas demais, significa proteção, vigilância ou defesa contra riscos — o sentido dominante do termo no contexto policial.",
+    erroComum: "As erradas usam \"segurança\" no mesmo sentido de proteção/vigilância.",
+    conceito: "Polissemia da palavra \"segurança\"",
+    armadilha: "As erradas usam \"segurança\" no mesmo sentido de proteção/vigilância.",
+    estrategia: 'Leia o texto-base com atenção antes de analisar as alternativas; a FGV cobra fidelidade literal ao enunciado.',
+    dificuldade: 'Médio',
+  }),
+  itemPmesp2022({
+    numero: 10,
+    textoBase: "“Esse trabalho científico se destina a realizar uma análise sobre a situação da segurança pública do Brasil, enfatizando suas falhas. Sendo abordada a violência que assola o meio social, bem como o sentimento de impunidade. Dessa forma, são apresentados os aspectos que envolvem esse serviço público, como o trabalho da polícia e o sistema das prisões. Além disso, é evidenciada a política brasileira que se torna um empecilho à garantia de uma sociedade mais segura. É importante ressaltar que nesse trabalho será evidenciada a violência que tem como praticantes agentes que delinquem reiteradamente e que são réus de diversos processos penais.” (Jus.com.br / 28-07-2015)",
+    enunciado: "O texto é um resumo de um trabalho escrito sobre a segurança pública no Brasil. Nesse resumo há críticas a vários aspectos dos serviços de segurança. Assinale a opção que mostra uma crítica que não está referida no texto.",
+    alternativas: ["A impunidade presente em muitos casos", "Falhas na política brasileira que prejudicam a segurança", "A violência reiterada de alguns agentes criminosos", "O trabalho mal remunerado da polícia"],
+    gabarito: 'D',
+    disciplinaId: 'portugues',
+    disciplinaNome: 'Língua Portuguesa',
+    topicoId: 'pmesp22-q10',
+    topicoNome: "Compreensão — crítica não referida no texto",
+    explicacao: "O texto critica a impunidade (\"sentimento de impunidade\"), as falhas da política brasileira (\"empecilho à garantia de uma sociedade mais segura\") e a violência reiterada de agentes criminosos (\"delinquem reiteradamente\"). O trabalho mal remunerado da polícia não é mencionado — o texto cita o trabalho da polícia, mas sem falar em remuneração.",
+    erroComum: "As erradas apontam críticas que estão efetivamente referidas no texto.",
+    conceito: "Compreensão — crítica não referida no texto",
+    armadilha: "As erradas apontam críticas que estão efetivamente referidas no texto.",
+    estrategia: 'Leia o texto-base com atenção antes de analisar as alternativas; a FGV cobra fidelidade literal ao enunciado.',
+    dificuldade: 'Médio',
+  }),
+];
+
+
 export const QUESTOES_REAIS_OFICIAIS: Questao[] = [
+  ...QUESTOES_REAIS_FGV_PMESP_2022_Q1_Q10,
   ...QUESTOES_REAIS_PCDF_2020_AGENTE_ESP_I83_I89,
   ...QUESTOES_REAIS_PCDF_2019ESC_CB_I1_I32,
   ...QUESTOES_REAIS_PCDF_2019ESC_ESP_I93_I120,
