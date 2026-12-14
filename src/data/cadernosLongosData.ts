@@ -505,6 +505,7 @@ import {
   QUESTOES_REAIS_PF_2021_DELEGADO_I81_I100,
   QUESTOES_REAIS_PF_2021_DELEGADO_I101_I120,
   QUESTOES_REAIS_PRF_2018_I71_I74_VALIDAS,
+  QUESTOES_REAIS_PRF_2021_ING_I2_I8,
 } from './questoesReaisOficiais';
 
 type QuestaoCadernoRaw = Omit<
@@ -9178,6 +9179,22 @@ const CADERNOS_COMPLETOS_RAW: CadernoCompletoRaw[] = [
     textosBase: [],
     blocos: [{ id: 'bloco-real-prf2018-i71-i74', nome: 'Itens válidos 71–74 — Fiscalização CTB', descricao: 'Etilômetro e medidores de velocidade.', notaMinimaBloco: 1, questoesIds: QUESTOES_REAIS_PRF_2018_I71_I74_VALIDAS.map((q) => q.id) }],
     questoes: QUESTOES_REAIS_PRF_2018_I71_I74_VALIDAS.map((q) => ({ ...q, blocoId: 'bloco-real-prf2018-i71-i74' })),
+  },
+
+  {
+    id: 'caderno-real-prf2021-ing-i2-i8',
+    concursoId: 'transito-nacional',
+    titulo: 'Simulado Real PRF 2021 — inglês itens válidos 2 a 8',
+    subtitulo: 'Recorte oficial verificado Cebraspe da prova PRF 2021: Língua Inglesa. Item 1 excluído por anulação oficial.',
+    banca: 'CEBRASPE / CESPE',
+    anoReferencia: 2021,
+    formato: 'CERTO_ERRADO',
+    duracaoMinutos: 14,
+    fatorPenalidade: 1,
+    notaCortePercentual: 50,
+    textosBase: [],
+    blocos: [{ id: 'bloco-real-prf2021-ing', nome: 'Itens válidos 2–8 — Língua Inglesa', descricao: 'Interpretação do texto sobre a crise energética no Texas.', notaMinimaBloco: 3.5, questoesIds: QUESTOES_REAIS_PRF_2021_ING_I2_I8.map((q) => q.id) }],
+    questoes: QUESTOES_REAIS_PRF_2021_ING_I2_I8.map((q) => ({ ...q, blocoId: 'bloco-real-prf2021-ing' })),
   },
 
 ];

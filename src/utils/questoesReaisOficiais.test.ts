@@ -498,11 +498,12 @@ import {
   QUESTOES_REAIS_PF_2021_DELEGADO_I81_I100,
   QUESTOES_REAIS_PF_2021_DELEGADO_I101_I120,
   QUESTOES_REAIS_PRF_2018_I71_I74_VALIDAS,
+  QUESTOES_REAIS_PRF_2021_ING_I2_I8,
 } from '../data/questoesReaisOficiais';
 import { CADERNOS_COMPLETOS_DATA } from '../data/cadernosLongosData';
 
 test('questões reais oficiais possuem procedência, gabarito e comentário por alternativa', () => {
-  assert.equal(QUESTOES_REAIS_OFICIAIS.length, 5557);
+  assert.equal(QUESTOES_REAIS_OFICIAIS.length, 5564);
   assert.deepEqual(QUESTOES_REAIS_PF_2021_ESCRIVAO_I115_I120.map((q) => q.numeroOriginal), [115,116,117,118,119,120]);
   assert.deepEqual(QUESTOES_REAIS_PF_2021_ESCRIVAO_I115_I120.map((q) => q.gabaritoOficial), ['C','E','C','E','C','E']);
   assert.deepEqual(QUESTOES_REAIS_PF_2021_DELEGADO_I1_I20_VALIDAS.map((q) => q.numeroOriginal), [1,3,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20]);
@@ -525,7 +526,7 @@ test('questões reais oficiais possuem procedência, gabarito e comentário por 
   assert.ok(QUESTOES_REAIS_OFICIAIS.every((q) => idsBanco.has(q.id)), 'todas as questões reais devem entrar no banco geral');
   assert.equal(
     QUESTOES_DATA.filter((q) => q.tipo === 'REAL').length,
-    5557,
+    5564,
     'somente questões com caderno e gabarito oficial verificados podem permanecer como REAL'
   );
 
@@ -1160,6 +1161,8 @@ test('recortes reais PCMA e PF estão presentes nos cadernos longos com gabarito
   assert.deepEqual(QUESTOES_REAIS_PRF_2018_I73_I80.map((q) => q.gabaritoOficial), ['E', 'E', 'C', 'C', 'E']);
   assert.deepEqual(QUESTOES_REAIS_PRF_2018_I71_I74_VALIDAS.map((q) => q.numeroOriginal), [71, 74]);
   assert.deepEqual(QUESTOES_REAIS_PRF_2018_I71_I74_VALIDAS.map((q) => q.gabaritoOficial), ['E', 'E']);
+  assert.deepEqual(QUESTOES_REAIS_PRF_2021_ING_I2_I8.map((q) => q.numeroOriginal), [2, 3, 4, 5, 6, 7, 8]);
+  assert.deepEqual(QUESTOES_REAIS_PRF_2021_ING_I2_I8.map((q) => q.gabaritoOficial), ['C', 'E', 'C', 'E', 'C', 'C', 'E']);
   assert.deepEqual(QUESTOES_REAIS_PF_2018_I73_I80.map((q) => q.numeroOriginal), [73, 74, 75, 76, 77, 79, 80]);
   assert.deepEqual(QUESTOES_REAIS_PF_2018_I73_I80.map((q) => q.gabaritoOficial), ['C', 'E', 'E', 'C', 'E', 'C', 'C']);
   assert.equal(QUESTOES_REAIS_PF_2018_I73_I80.some((q) => q.numeroOriginal === 78), false, 'Item 78 PF 2018 está anulado e deve ficar fora');
