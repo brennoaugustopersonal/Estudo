@@ -475,6 +475,7 @@ import {
   TEXTO_PCGO_DELEGADO2016_CB1A1BBB,
   TEXTO_PCGO_DELEGADO2016_CB1A2AAA,
   QUESTOES_REAIS_PCGO_DELEGADO_2016_ESP_Q17_Q30_VALIDAS,
+  QUESTOES_REAIS_PCGO_DELEGADO_2016_ESP_Q31_Q45_VALIDAS,
 } from './questoesReaisOficiais';
 
 type QuestaoCadernoRaw = Omit<
@@ -8746,6 +8747,15 @@ const CADERNOS_COMPLETOS_RAW: CadernoCompletoRaw[] = [
     textosBase: [{ id: 'txt-real-pcgodelegado2016-esp-q17-q30-autoportante', titulo: 'Questões 17–30 válidas — Itens autoportantes', referencia: 'Caderno oficial Cebraspe PC/GO Delegado 2016', categoria: 'LEGISLACAO_ESPECIAL', paragrafos: ['Recorte oficial dos Conhecimentos Específicos.', 'As questões 16 e 24 foram anuladas oficialmente e não compõem este caderno.'] }],
     blocos: [{ id: 'bloco-real-pcgodelegado2016-esp-q17-q30', nome: 'Questões 17–30 válidas', descricao: 'Criminologia, medicina legal, legislação policial de Goiás e direito penal.', notaMinimaBloco: 7, questoesIds: QUESTOES_REAIS_PCGO_DELEGADO_2016_ESP_Q17_Q30_VALIDAS.map((q) => q.id) }],
     questoes: QUESTOES_REAIS_PCGO_DELEGADO_2016_ESP_Q17_Q30_VALIDAS.map((q) => ({ ...q, textoBaseId: 'txt-real-pcgodelegado2016-esp-q17-q30-autoportante', blocoId: 'bloco-real-pcgodelegado2016-esp-q17-q30' })),
+  },
+
+  {
+    id: 'caderno-real-pcgodelegado2016-esp-q31-q45', concursoId: 'pcma-investigador', titulo: 'Simulado Real PC/GO Delegado 2016 — Específicos q31 a q45 válidas',
+    subtitulo: 'Recorte oficial verificado Cebraspe; q33 foi excluída por anulação oficial.',
+    banca: 'CEBRASPE / CESPE', anoReferencia: 2016, formato: 'MULTIPLA_ESCOLHA', duracaoMinutos: 28, fatorPenalidade: 0, notaCortePercentual: 50,
+    textosBase: [{ id: 'txt-real-pcgodelegado2016-esp-q31-q45-autoportante', titulo: 'Questões 31–45 válidas — Itens autoportantes', referencia: 'Caderno oficial Cebraspe PC/GO Delegado 2016', categoria: 'LEGISLACAO_ESPECIAL', paragrafos: ['Recorte oficial dos Conhecimentos Específicos.', 'A questão 33 foi anulada oficialmente e não compõe este caderno.'] }],
+    blocos: [{ id: 'bloco-real-pcgodelegado2016-esp-q31-q45', nome: 'Questões 31–45 válidas', descricao: 'Penal, legislação especial e processo penal.', notaMinimaBloco: 7, questoesIds: QUESTOES_REAIS_PCGO_DELEGADO_2016_ESP_Q31_Q45_VALIDAS.map((q) => q.id) }],
+    questoes: QUESTOES_REAIS_PCGO_DELEGADO_2016_ESP_Q31_Q45_VALIDAS.map((q) => ({ ...q, textoBaseId: 'txt-real-pcgodelegado2016-esp-q31-q45-autoportante', blocoId: 'bloco-real-pcgodelegado2016-esp-q31-q45' })),
   },
 
 ];
