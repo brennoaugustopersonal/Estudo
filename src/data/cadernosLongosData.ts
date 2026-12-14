@@ -496,6 +496,7 @@ import {
   QUESTOES_REAIS_CDPLF_2026_ESP_I91_I110_VALIDAS,
   QUESTOES_REAIS_CDPLF_2026_ESP_I111_I130_VALIDAS,
   QUESTOES_REAIS_CDPLF_2026_ESP_I131_I150_VALIDAS,
+  QUESTOES_REAIS_CDPLF_2026_ESP_I151_I180_VALIDAS,
 } from './questoesReaisOficiais';
 
 type QuestaoCadernoRaw = Omit<
@@ -8975,6 +8976,15 @@ const CADERNOS_COMPLETOS_RAW: CadernoCompletoRaw[] = [
     textosBase: [],
     blocos: [{ id: 'bloco-real-cdplf2026-esp-i131-i150', nome: 'Itens 131 a 150 — Custódia, investigação e direitos humanos', descricao: 'Vestígios, cadeia de custódia, local do crime, direitos humanos e Convenção Americana.', notaMinimaBloco: 8, questoesIds: QUESTOES_REAIS_CDPLF_2026_ESP_I131_I150_VALIDAS.map((q) => q.id) }],
     questoes: QUESTOES_REAIS_CDPLF_2026_ESP_I131_I150_VALIDAS.map((q) => ({ ...q, blocoId: 'bloco-real-cdplf2026-esp-i131-i150' })),
+  },
+
+  {
+    id: 'caderno-real-cdplf2026-esp-i151-i180', concursoId: 'pcma-investigador', titulo: 'Simulado Real CD/PLF 2026 — Específicos itens 151 a 180',
+    subtitulo: 'Recorte oficial verificado Cebraspe; item 165 excluído por anulação oficial. Direitos humanos, uso da força e atividade de inteligência.',
+    banca: 'CEBRASPE / CESPE', anoReferencia: 2026, formato: 'CERTO_ERRADO', duracaoMinutos: 58, fatorPenalidade: 1, notaCortePercentual: 50,
+    textosBase: [],
+    blocos: [{ id: 'bloco-real-cdplf2026-esp-i151-i180', nome: 'Itens 151 a 180 — Direitos humanos e inteligência', descricao: 'Convenção Americana, DUDH, uso da força e atividade de inteligência.', notaMinimaBloco: 14, questoesIds: QUESTOES_REAIS_CDPLF_2026_ESP_I151_I180_VALIDAS.map((q) => q.id) }],
+    questoes: QUESTOES_REAIS_CDPLF_2026_ESP_I151_I180_VALIDAS.map((q) => ({ ...q, blocoId: 'bloco-real-cdplf2026-esp-i151-i180' })),
   },
 
 ];
