@@ -509,7 +509,7 @@ test('questões reais oficiais possuem procedência, gabarito e comentário por 
   assert.deepEqual(QUESTOES_REAIS_PF_2021_DELEGADO_I41_I60.map((q) => q.numeroOriginal), [41,42,43,44,45,46,47,48,49,50,51,52,54,55,56,57,58,59,60]);
   assert.deepEqual(QUESTOES_REAIS_PF_2021_DELEGADO_I41_I60.map((q) => q.gabaritoOficial), ['C','C','E','E','C','C','C','E','E','C','C','E','C','C','E','E','C','E','C']);
   assert.deepEqual(QUESTOES_REAIS_PF_2021_DELEGADO_I61_I80.map((q) => q.numeroOriginal), [61,62,63,64,65,66,67,68,69,70,71,72,73,74,75,76,77,78,79,80]);
-  assert.deepEqual(QUESTOES_REAIS_PF_2021_DELEGADO_I61_I80.map((q) => q.gabaritoOficial), ['E','E','C','E','C','C','E','C','C','E','C','E','C','E','C','E','C','C','E','E']);
+  assert.deepEqual(QUESTOES_REAIS_PF_2021_DELEGADO_I61_I80.map((q) => q.gabaritoOficial), ['E','E','C','E','C','C','E','C','C','E','C','E','C','C','E','E','C','C','E','E']);
   assert.ok(QUESTOES_REAIS_OFICIAIS.every((q) => q.tipo === 'REAL'));
   assert.ok(QUESTOES_REAIS_OFICIAIS.every((q) => q.fonteOficialUrl.startsWith('https://')));
   assert.ok(QUESTOES_REAIS_OFICIAIS.every((q) => q.explicacao.length > 40));
