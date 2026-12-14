@@ -155,6 +155,7 @@ import {
   QUESTOES_REAIS_PCSE_2021_ESCRIVAO_Q71_Q90_VALIDAS,
   QUESTOES_REAIS_PCSE_2021_ESCRIVAO_Q91_Q100_VALIDAS,
   TEXTO_PCMA2017_DELEGADO_1A9AAA,
+  QUESTOES_REAIS_PCMA_2017_DELEGADO_Q81_Q90_VALIDAS,
   QUESTOES_REAIS_PCMA_2017_DELEGADO_Q71_Q80_VALIDAS,
   QUESTOES_REAIS_PCMA_2017_DELEGADO_Q61_Q70_VALIDAS,
   QUESTOES_REAIS_PCMA_2017_DELEGADO_Q51_Q60_VALIDAS,
@@ -7802,6 +7803,14 @@ const CADERNOS_COMPLETOS_RAW: CadernoCompletoRaw[] = [
     textosBase: [{ id: 'txt-real-pcse2021-escrivao-q91-q100', titulo: 'Itens 91 a 100', referencia: 'Caderno oficial Cebraspe PC/SE 2021 — Escrivão, Conhecimentos Específicos', categoria: 'LEGISLACAO_ESPECIAL', paragrafos: ['Todos os itens 91–100 são válidos no gabarito definitivo.', 'Comandos oficiais de princípios, gestão documental e aspectos diversos foram vinculados aos itens.', 'Gabarito definitivo oficial conferido visualmente no PDF da banca.'] }],
     blocos: [{ id: 'bloco-real-pcse2021-escrivao-q91-q100', nome: 'Itens 91–100 — Arquivologia', descricao: 'Valores documentais, NOBRADE, classificação, protocolo, aquisição, tipologia e SIGAD.', notaMinimaBloco: 5, questoesIds: QUESTOES_REAIS_PCSE_2021_ESCRIVAO_Q91_Q100_VALIDAS.map((q) => q.id) }],
     questoes: QUESTOES_REAIS_PCSE_2021_ESCRIVAO_Q91_Q100_VALIDAS.map((q) => ({ ...q, textoBaseId: 'txt-real-pcse2021-escrivao-q91-q100', blocoId: 'bloco-real-pcse2021-escrivao-q91-q100' })),
+  },
+  {
+    id: 'caderno-real-pcma2017-delegado-q81-q90', concursoId: 'pcma-investigador', titulo: 'Simulado Real PC/MA Delegado 2017 — q81 a q90',
+    subtitulo: 'Recorte oficial verificado Cebraspe de legislação especial penal e processual.',
+    banca: 'CEBRASPE / CESPE', anoReferencia: 2017, formato: 'MULTIPLA_ESCOLHA', duracaoMinutos: 20, fatorPenalidade: 0, notaCortePercentual: 50,
+    textosBase: [{ id: 'txt-real-pcma2017-delegado-q81-q90-autoportante', titulo: 'Questões 81–90 — Itens autoportantes', referencia: 'Caderno oficial Cebraspe PC/MA Delegado 2017', categoria: 'LEGISLACAO_ESPECIAL', paragrafos: ['Recorte oficial das questões 81 a 90.', 'Não há questão anulada neste bloco.', 'Os gabaritos foram conferidos contra o gabarito definitivo oficial.'] }],
+    blocos: [{ id: 'bloco-real-pcma2017-delegado-q81-q90', nome: 'Questões 81–90 — Legislação Penal e Processual Especial', descricao: 'Prisão temporária, remição, CDC, ambiente, economia popular, hediondos, juizados, ECA, lavagem e drogas.', notaMinimaBloco: 5, questoesIds: QUESTOES_REAIS_PCMA_2017_DELEGADO_Q81_Q90_VALIDAS.map((q) => q.id) }],
+    questoes: QUESTOES_REAIS_PCMA_2017_DELEGADO_Q81_Q90_VALIDAS.map((q) => ({ ...q, textoBaseId: 'txt-real-pcma2017-delegado-q81-q90-autoportante', blocoId: 'bloco-real-pcma2017-delegado-q81-q90' })),
   },
   {
     id: 'caderno-real-pcma2017-delegado-q71-q80', concursoId: 'pcma-investigador', titulo: 'Simulado Real PC/MA Delegado 2017 — q71 a q80 válidas',
