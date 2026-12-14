@@ -167,6 +167,7 @@ import {
   QUESTOES_REAIS_PMSC_2023_SOLDADO_Q21_Q30,
   QUESTOES_REAIS_PMSC_2023_SOLDADO_Q31_Q40,
   QUESTOES_REAIS_PMSC_2023_SOLDADO_Q41_Q58,
+  QUESTOES_REAIS_PMSC_2023_OFICIAL_Q61_Q70_VALIDAS,
   QUESTOES_REAIS_PMSC_2023_OFICIAL_Q51_Q60,
   QUESTOES_REAIS_PMSC_2023_OFICIAL_Q41_Q50,
   QUESTOES_REAIS_PMSC_2023_OFICIAL_Q31_Q40,
@@ -450,7 +451,7 @@ import {
 import { CADERNOS_COMPLETOS_DATA } from '../data/cadernosLongosData';
 
 test('questões reais oficiais possuem procedência, gabarito e comentário por alternativa', () => {
-  assert.equal(QUESTOES_REAIS_OFICIAIS.length, 4819);
+  assert.equal(QUESTOES_REAIS_OFICIAIS.length, 4828);
   assert.ok(QUESTOES_REAIS_OFICIAIS.every((q) => q.tipo === 'REAL'));
   assert.ok(QUESTOES_REAIS_OFICIAIS.every((q) => q.fonteOficialUrl.startsWith('https://')));
   assert.ok(QUESTOES_REAIS_OFICIAIS.every((q) => q.explicacao.length > 40));
@@ -459,7 +460,7 @@ test('questões reais oficiais possuem procedência, gabarito e comentário por 
   assert.ok(QUESTOES_REAIS_OFICIAIS.every((q) => idsBanco.has(q.id)), 'todas as questões reais devem entrar no banco geral');
   assert.equal(
     QUESTOES_DATA.filter((q) => q.tipo === 'REAL').length,
-    4819,
+    4828,
     'somente questões com caderno e gabarito oficial verificados podem permanecer como REAL'
   );
 
@@ -1950,3 +1951,7 @@ assert.deepEqual(QUESTOES_REAIS_PMSC_2023_OFICIAL_Q51_Q60.map((q) => q.numeroOri
 assert.deepEqual(QUESTOES_REAIS_PMSC_2023_OFICIAL_Q51_Q60.map((q) => q.gabaritoOficial), ['C','E','D','A','B','B','C','C','C','E']);
 assert.ok(CADERNOS_COMPLETOS_DATA.some((c) => c.id === 'caderno-real-pmscoficial2023-q51-q60' && c.questoes.length === 10));
 assert.ok(CADERNOS_COMPLETOS_DATA.some((c) => c.id === 'caderno-real-pmscoficial2023-q51-q60' && c.textosBase.some((t) => t.id === 'txt-real-pmscoficial2023-q56-q60-texto1a9i' && t.paragrafos.length === 5)));
+
+assert.deepEqual(QUESTOES_REAIS_PMSC_2023_OFICIAL_Q61_Q70_VALIDAS.map((q) => q.numeroOriginal), [61,62,63,64,65,66,67,69,70]);
+assert.deepEqual(QUESTOES_REAIS_PMSC_2023_OFICIAL_Q61_Q70_VALIDAS.map((q) => q.gabaritoOficial), ['A','B','D','B','E','D','A','D','D']);
+assert.ok(CADERNOS_COMPLETOS_DATA.some((c) => c.id === 'caderno-real-pmscoficial2023-q61-q70' && c.questoes.length === 9));

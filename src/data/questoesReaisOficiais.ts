@@ -53916,6 +53916,119 @@ export const QUESTOES_REAIS_PMSC_2023_OFICIAL_Q51_Q60: Questao[] = [
   }),
 ];
 
+
+export const QUESTOES_REAIS_PMSC_2023_OFICIAL_Q61_Q70_VALIDAS: Questao[] = [
+  itemPmscOficial2023({
+    numero: 61, disciplinaId: 'portugues', disciplinaNome: 'Língua Portuguesa', topicoId: 'pmscoficial2023-q61', topicoNome: 'Acentuação gráfica',
+    enunciado: 'No texto 1A9-I, são acentuados graficamente de acordo com a mesma regra de acentuação gráfica os vocábulos I “carcerária” e “estratégias”. II “Além” e “Já”. III “política” e “jurídicos”. IV “é” e “à”. Estão certos apenas os itens',
+    alternativas: ['I e III.', 'II e III.', 'II e IV.', 'I, II e IV.', 'I, III e IV.'], gabarito: 'A',
+    explicacao: 'Gabarito oficial definitivo: A. “Carcerária/estratégias” e “política/jurídicos” seguem a regra das proparoxítonas. “Além” é oxítona terminada em em, enquanto “já” é monossílabo tônico; “é” e “à” têm naturezas gráficas distintas.',
+    erroComum: 'Agrupar palavras acentuadas por aparência visual sem identificar tonicidade e terminação.',
+    conceito: 'Regras de acentuação de proparoxítonas, oxítonas e monossílabos tônicos.',
+    armadilha: 'Acentos diferenciados podem parecer equivalentes quando lidos rapidamente.',
+    estrategia: 'Separe sílaba tônica e terminação de cada palavra antes de comparar os pares.',
+  }),
+  itemPmscOficial2023({
+    numero: 62, disciplinaId: 'portugues', disciplinaNome: 'Língua Portuguesa', topicoId: 'pmscoficial2023-q62', topicoNome: 'Coesão referencial e crase',
+    enunciado: 'A correção gramatical e os sentidos do texto 1A9-I seriam mantidos caso',
+    alternativas: [
+      'a forma verbal “desafia” (segundo período do primeiro parágrafo) fosse flexionada no plural — desafiam.',
+      'o segmento “em que” (primeiro período do terceiro parágrafo) fosse substituído por na qual.',
+      'o termo “interessantes” (segundo período do quarto parágrafo) fosse empregado no singular.',
+      'a forma verbal “exige” (terceiro período do primeiro parágrafo) fosse flexionada no plural — exigem.',
+      'fosse empregado acento indicativo de crase no “a” presente no segmento “devem nos conduzir a profundas reflexões” (primeiro período do terceiro parágrafo).',
+    ], gabarito: 'B',
+    explicacao: 'Gabarito oficial definitivo: B. “Em que” retoma “conjuntura”, termo feminino, e pode ser substituído por “na qual” sem prejuízo gramatical ou semântico.',
+    erroComum: 'Alterar concordância verbal/nominal sem observar o sujeito ou o núcleo do adjunto.',
+    conceito: 'Substituição de pronome relativo preposicionado.',
+    armadilha: 'As demais opções alteram sujeito, concordância ou regência nominal.',
+    estrategia: 'Identifique o antecedente de “em que” e teste gênero/número da substituição.',
+  }),
+  itemPmscOficial2023({
+    numero: 63, disciplinaId: 'portugues', disciplinaNome: 'Língua Portuguesa', topicoId: 'pmscoficial2023-q63', topicoNome: 'Adjunto adverbial de lugar',
+    enunciado: 'Assinale a opção em que o termo destacado do texto 1A9-I exerce a função sintática de adjunto adverbial que exprime circunstância de lugar.',
+    alternativas: [
+      '“três Poderes da República” (terceiro período do primeiro parágrafo)',
+      '“do sistema penitenciário” (primeiro período do terceiro parágrafo)',
+      '‘porta de entrada’ (último período do terceiro parágrafo)',
+      '“nos presídios brasileiros” (segundo período do quinto parágrafo)',
+      '“nas diferentes temáticas sociais governamentais” (segundo período do quinto parágrafo)',
+    ], gabarito: 'D',
+    explicacao: 'Gabarito oficial definitivo: D. “Nos presídios brasileiros” indica o lugar em que as pessoas se encontram e funciona como adjunto adverbial de lugar.',
+    erroComum: 'Confundir complemento nominal ou termo especificativo com adjunto adverbial de lugar.',
+    conceito: 'Adjunto adverbial de lugar.',
+    armadilha: 'Outros termos preposicionados aparecem próximos, mas exercem função adnominal/complementar.',
+    estrategia: 'Pergunte “onde?” à oração; apenas o segmento que responde livremente a essa pergunta é adjunto de lugar.',
+  }),
+  itemPmscOficial2023({
+    numero: 64, disciplinaId: 'raciocinio-logico', disciplinaNome: 'Raciocínio Lógico', topicoId: 'pmscoficial2023-q64', topicoNome: 'Porcentagem composta',
+    enunciado: 'Uma pesquisa revelou que 45% dos policiais militares de Santa Catarina haviam sido surfistas e, entre esses policiais militares surfistas, 30% deles construíam suas próprias pranchas de surfe. Com base nessa situação hipotética, é correto afirmar que a porcentagem de policiais militares de Santa Catarina que tinham sido surfistas e que construíram as suas próprias pranchas de surfe é',
+    alternativas: ['inferior a 10%.', 'superior a 11% e inferior a 16%.', 'superior a 17% e inferior a 21%.', 'superior a 21% e inferior a 29%.', 'superior a 30%.'], gabarito: 'B',
+    explicacao: 'Gabarito oficial definitivo: B. 30% de 45% equivale a 0,30 × 45% = 13,5% do efetivo total, faixa superior a 11% e inferior a 16%.',
+    erroComum: 'Somar 45% e 30% ou interpretar 30% como percentual do total, e não do subgrupo de surfistas.',
+    conceito: 'Percentual de um percentual.',
+    armadilha: 'A referência populacional muda: primeiro o total de policiais, depois apenas os surfistas.',
+    estrategia: 'Multiplique as porcentagens quando a segunda incide sobre o subconjunto definido pela primeira.',
+  }),
+  itemPmscOficial2023({
+    numero: 65, disciplinaId: 'raciocinio-logico', disciplinaNome: 'Raciocínio Lógico', topicoId: 'pmscoficial2023-q65', topicoNome: 'Tautologia e contrapositiva',
+    enunciado: 'Assinale a opção que corresponde a uma tautologia lógica.',
+    alternativas: ['(P ∨ Q) ↔ (~P ∧ Q)', '(P ∨ Q) ∨ R ↔ ((R ∨ Q) → P)', '(~P ∧ Q) ↔ (P ∧ ~Q)', '(P → Q) ∧ (R ∨ S) ↔ ((P ∧ Q) ∨ R ∨ S)', '(~P → ~Q) ↔ (Q → P)'], gabarito: 'E',
+    explicacao: 'Gabarito oficial definitivo: E. (~P → ~Q) é a contrapositiva de (Q → P); como são logicamente equivalentes, a bicondicional entre elas é tautológica.',
+    erroComum: 'Confundir contrapositiva com recíproca ou inversa da condicional.',
+    conceito: 'Equivalência contrapositiva da implicação.',
+    armadilha: 'A troca de posição das negações pode parecer equivalência, mas só a contrapositiva preserva o valor lógico.',
+    estrategia: 'Negue consequente e antecedente e inverta a ordem: Q → P equivale a ~P → ~Q.',
+  }),
+  itemPmscOficial2023({
+    numero: 66, disciplinaId: 'raciocinio-logico', disciplinaNome: 'Raciocínio Lógico', topicoId: 'pmscoficial2023-q66', topicoNome: 'Tabela-verdade',
+    enunciado: '((P ∨ S) → (Q ∧ R)) → ((~R ∧ P) → (~Q ∧ ~S) O número de linhas da tabela-verdade da proposição lógica precedente é igual a',
+    alternativas: ['2.', '4.', '8.', '16.', '32.'], gabarito: 'D',
+    explicacao: 'Gabarito oficial definitivo: D. A proposição usa quatro variáveis distintas — P, Q, R e S —, logo a tabela-verdade tem 2^4 = 16 linhas.',
+    erroComum: 'Contar conectivos em vez de contar apenas variáveis proposicionais distintas.',
+    conceito: 'Número de linhas da tabela-verdade: 2 elevado ao número de variáveis.',
+    armadilha: 'Repetições de P, Q, R e S não aumentam a quantidade de linhas.',
+    estrategia: 'Liste as variáveis únicas antes de aplicar a potência de base 2.',
+  }),
+  itemPmscOficial2023({
+    numero: 67, disciplinaId: 'raciocinio-logico', disciplinaNome: 'Raciocínio Lógico', topicoId: 'pmscoficial2023-q67', topicoNome: 'Proposição simples',
+    enunciado: '“A variedade de espécies presentes na produção de plantas ornamentais no Vale do Itajaí é consequência de avanços expressivos nas áreas de pesquisa em botânica.” O trecho de texto precedente pode ser expresso corretamente pela expressão lógica',
+    alternativas: ['P.', 'P ∧ Q.', 'P ↔ Q.', 'P ∨ Q.', 'P → Q.'], gabarito: 'A',
+    explicacao: 'Gabarito oficial definitivo: A. O período apresenta uma única proposição declarativa, sem conectivo lógico explícito suficiente para decompô-la formalmente em duas proposições.',
+    erroComum: 'Traduzir automaticamente “é consequência de” como bicondicional ou implicação formal sem a estrutura lógica necessária.',
+    conceito: 'Proposição simples em linguagem natural.',
+    armadilha: 'Expressões causais da linguagem comum nem sempre equivalem a conectivos lógicos formais.',
+    estrategia: 'Verifique se há duas proposições completas conectadas logicamente; sem isso, trate como proposição simples.',
+  }),
+  itemPmscOficial2023({
+    numero: 69, disciplinaId: 'raciocinio-logico', disciplinaNome: 'Raciocínio Lógico', topicoId: 'pmscoficial2023-q69', topicoNome: 'Tabelas e porcentagem',
+    enunciado: '1.100 policiais militares foram destacados para atuar nos três distritos de Florianópolis, conforme a distribuição constante da tabela precedente. Com base nessas informações e considerando que N seja igual ao número de policiais femininos que não foram destacados para atuar em Campeche somado ao número de policiais que foram destacados para atuar em Campeche, tem-se que N corresponde a',
+    alternativas: ['menos de 33% desse efetivo de policiais militares.', 'mais de 34%, no entanto, menos de 38% desse efetivo de policiais militares.', 'mais de 39%, no entanto, menos de 44% desse efetivo de policiais militares.', 'mais de 45%, no entanto, menos de 52% desse efetivo de policiais militares.', 'mais de 53% desse efetivo de policiais militares.'], gabarito: 'D',
+    explicacao: 'Gabarito oficial definitivo: D. O efetivo feminino total é 310; fora de Campeche são 220 mulheres. Campeche reúne 330 policiais. Assim, N = 220 + 330 = 550, ou 50% de 1.100.',
+    erroComum: 'Somar diretamente mulheres fora de Campeche e homens de Campeche sem observar que o enunciado pede todo o efetivo de Campeche.',
+    analiseAlternativas: {
+      A: 'Incorreta. 550/1.100 = 50%, bem acima de 33%.',
+      B: 'Incorreta. O valor exato é 50%, não a faixa 34%–38%.',
+      C: 'Incorreta. O valor exato é 50%, não a faixa 39%–44%.',
+      D: 'Correta. 50% está entre mais de 45% e menos de 52%.',
+      E: 'Incorreta. 50% não supera 53%.',
+    },
+    conceito: 'Leitura de tabela e composição de conjuntos sobrepostos.',
+    armadilha: 'A expressão “somado ao número de policiais que foram destacados para Campeche” inclui homens e mulheres de Campeche.',
+    estrategia: 'Calcule separadamente mulheres fora de Campeche e total de Campeche; só depois some.',
+  }),
+  itemPmscOficial2023({
+    numero: 70, disciplinaId: 'raciocinio-logico', disciplinaNome: 'Raciocínio Lógico', topicoId: 'pmscoficial2023-q70', topicoNome: 'Conjuntos e exclusão',
+    enunciado: 'Uma pesquisa com participantes de uma festa tradicional de Santa Catarina revelou que 320 tinham experimentado a cerveja artesanal X, 200 não experimentaram a cerveja artesanal Y, e 220 tinham experimentado as cervejas artesanais X e Y. Com base na situação hipotética apresentada, o número de participantes dessa pesquisa que não experimentaram nenhuma dessas duas cervejas artesanais',
+    alternativas: ['é inferior ou igual a 50.', 'é superior a 50 e inferior ou igual a 70.', 'é superior a 70 e inferior ou igual a 90.', 'é superior a 90 e inferior ou igual a 110.', 'é superior a 110.'], gabarito: 'D',
+    explicacao: 'Gabarito oficial definitivo: D. Sejam T o total e Y os que experimentaram Y. Como 200 não experimentaram Y, T = Y + 200. Os que experimentaram X ou Y somam 320 + Y − 220 = Y + 100. Logo, os que não experimentaram nenhuma são T − (Y + 100) = 100.',
+    erroComum: 'Subtrair diretamente 220 de 320 sem reconstruir o total a partir do complementar de Y.',
+    conceito: 'Inclusão-exclusão com complementar.',
+    armadilha: 'O número total não é dado diretamente; deve ser inferido algebricamente.',
+    estrategia: 'Use variável para o total e para o conjunto Y; os termos se cancelam e revelam valor exato.',
+  }),
+];
+
 function itemPcgo2016(args: Omit<ItemMcOficialInput, 'id' | 'concursoAlvo' | 'banca' | 'concursoOrigem' | 'cargoOrigem' | 'ano' | 'fonte'>): Questao {
   return itemMcOficial({
     ...args,
@@ -54155,6 +54268,7 @@ export const QUESTOES_REAIS_PCGO_2016_ESP_Q61_Q70: Questao[] = [
 ];
 
 export const QUESTOES_REAIS_OFICIAIS: Questao[] = [
+  ...QUESTOES_REAIS_PMSC_2023_OFICIAL_Q61_Q70_VALIDAS,
   ...QUESTOES_REAIS_PMSC_2023_OFICIAL_Q51_Q60,
   ...QUESTOES_REAIS_PMSC_2023_OFICIAL_Q41_Q50,
   ...QUESTOES_REAIS_PMSC_2023_OFICIAL_Q31_Q40,

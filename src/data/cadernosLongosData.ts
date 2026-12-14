@@ -73,6 +73,7 @@ import {
   QUESTOES_REAIS_PMSC_2023_SOLDADO_Q21_Q30,
   QUESTOES_REAIS_PMSC_2023_SOLDADO_Q31_Q40,
   QUESTOES_REAIS_PMSC_2023_SOLDADO_Q41_Q58,
+  QUESTOES_REAIS_PMSC_2023_OFICIAL_Q61_Q70_VALIDAS,
   QUESTOES_REAIS_PMSC_2023_OFICIAL_Q51_Q60,
   QUESTOES_REAIS_PMSC_2023_OFICIAL_Q41_Q50,
   QUESTOES_REAIS_PMSC_2023_OFICIAL_Q31_Q40,
@@ -7820,6 +7821,26 @@ const CADERNOS_COMPLETOS_RAW: CadernoCompletoRaw[] = [
     textosBase: [{ id: 'txt-real-pcse2021-escrivao-q91-q100', titulo: 'Itens 91 a 100', referencia: 'Caderno oficial Cebraspe PC/SE 2021 — Escrivão, Conhecimentos Específicos', categoria: 'LEGISLACAO_ESPECIAL', paragrafos: ['Todos os itens 91–100 são válidos no gabarito definitivo.', 'Comandos oficiais de princípios, gestão documental e aspectos diversos foram vinculados aos itens.', 'Gabarito definitivo oficial conferido visualmente no PDF da banca.'] }],
     blocos: [{ id: 'bloco-real-pcse2021-escrivao-q91-q100', nome: 'Itens 91–100 — Arquivologia', descricao: 'Valores documentais, NOBRADE, classificação, protocolo, aquisição, tipologia e SIGAD.', notaMinimaBloco: 5, questoesIds: QUESTOES_REAIS_PCSE_2021_ESCRIVAO_Q91_Q100_VALIDAS.map((q) => q.id) }],
     questoes: QUESTOES_REAIS_PCSE_2021_ESCRIVAO_Q91_Q100_VALIDAS.map((q) => ({ ...q, textoBaseId: 'txt-real-pcse2021-escrivao-q91-q100', blocoId: 'bloco-real-pcse2021-escrivao-q91-q100' })),
+  },
+  {
+    id: 'caderno-real-pmscoficial2023-q61-q70', concursoId: 'pcma-investigador', titulo: 'Simulado Real PM/SC Oficial 2023 — q61 a q70 válidas',
+    subtitulo: 'Recorte oficial verificado Cebraspe; q68 excluída por anulação oficial.',
+    banca: 'CEBRASPE / CESPE', anoReferencia: 2023, formato: 'MULTIPLA_ESCOLHA', duracaoMinutos: 20, fatorPenalidade: 0, notaCortePercentual: 50,
+    textosBase: [
+      { id: 'txt-real-pmscoficial2023-q61-q63-texto1a9i', titulo: 'Texto 1A9-I — Situação carcerária', referencia: 'Tatiana W. de Moura e Natália C. T. Ribeiro. INFOPEN. Ministério da Justiça, 2014 (com adaptações).', categoria: 'PORTUGUES', paragrafos: [
+        'A situação carcerária é uma das questões mais complexas da realidade social brasileira. O retrato das prisões no Brasil desafia o sistema de justiça penal, a política criminal e a política de segurança pública. O equacionamento de seus problemas exige, necessariamente, o envolvimento dos três Poderes da República, em todos os níveis da Federação, além de se relacionar diretamente com o que a sociedade espera do Estado como agente de pacificação social.',
+        'Diante dessa complexidade, parece acertado descartar qualquer solução que se apresente como uma panaceia, seja no âmbito legislativo, seja no administrativo, seja no judicial. No entanto, isso não significa que nada possa ser feito. Ao contrário, a magnitude do problema exige que os operadores jurídicos, os gestores públicos e os legisladores intensifiquem seus esforços na busca conjunta de soluções e estratégias inteligentes, e não reducionistas, aptas a nos conduzir à construção de horizontes mais alentadores.',
+        'Os problemas do sistema penitenciário que se concretizam em nosso país devem nos conduzir a profundas reflexões, sobretudo em uma conjuntura em que o perfil das pessoas presas é majoritariamente de jovens negros, de baixa escolaridade e de baixa renda. Além da necessidade de construção de vagas para o sistema prisional, é preciso analisar a “qualidade” das prisões efetuadas e o perfil das pessoas que têm sido encarceradas, para que seja possível problematizar a “porta de entrada” e as práticas de gestão dos serviços penais, desde a baixa aplicação de medidas cautelares e de alternativas penais até a organização das diversas rotinas do cotidiano das unidades prisionais.',
+        'A necessária busca por alternativas penais tão ou mais eficazes que o encarceramento é um desafio de alta complexidade que depende de estreita articulação entre os órgãos do sistema de justiça criminal. Nesse sentido, têm sido extremamente interessantes os resultados da implantação das audiências de custódia, objeto de acordo de cooperação entre o Ministério da Justiça e o Conselho Nacional de Justiça, que consistem na garantia da rápida apresentação da pessoa presa a um juiz no caso de prisão em flagrante. Na audiência, são ouvidas as manifestações do Ministério Público, da Defensoria Pública ou do advogado da pessoa presa. Além de analisar a legalidade e a necessidade da prisão, o juiz pode verificar eventuais ocorrências de tortura ou de maus-tratos.',
+        'A humanização das condições carcerárias depende da promoção de um modelo intersetorial de políticas públicas de saúde, de educação, de trabalho, de cultura, de esporte, de assistência social e de acesso à justiça. Para que esses serviços alcancem as pessoas que se encontram nos presídios brasileiros, as políticas devem ser implementadas pelos gestores estaduais especializados nas diferentes temáticas sociais governamentais. Já se sabe que é inadequado o modelo de “instituição total”, que desafia unicamente o gestor prisional a improvisar arranjos de serviços para o ambiente intramuros, de forma frágil e desconectada das políticas sociais do Estado. Esse passo parece ser decisivo para reconhecermos, de fato, a pessoa privada de liberdade e o egresso como sujeitos de direitos.'
+      ] },
+      { id: 'txt-real-pmscoficial2023-q64-q70-tabelas', titulo: 'Tabelas e situações de lógica', referencia: 'Caderno oficial Cebraspe PM/SC 2023 — Oficial', categoria: 'LEGISLACAO_ESPECIAL', paragrafos: ['Questão 69 — tabela oficial: Centro — efetivo masculino 350 e feminino 140; Campeche — masculino 240 e feminino 90; Ribeirão da Ilha — masculino 200 e feminino 80.', 'A questão 68 consta como anulada no gabarito definitivo oficial e foi excluída do recorte.'] },
+    ],
+    blocos: [
+      { id: 'bloco-real-pmscoficial2023-q61-q63', nome: 'Questões 61–63 — Língua Portuguesa', descricao: 'Análise linguística do Texto 1A9-I.', notaMinimaBloco: 2, questoesIds: QUESTOES_REAIS_PMSC_2023_OFICIAL_Q61_Q70_VALIDAS.filter((q) => (q.numeroOriginal ?? 0) <= 63).map((q) => q.id) },
+      { id: 'bloco-real-pmscoficial2023-q64-q70', nome: 'Questões válidas 64–70 — Raciocínio Lógico', descricao: 'Porcentagem, tautologia, tabela-verdade e conjuntos.', notaMinimaBloco: 3, questoesIds: QUESTOES_REAIS_PMSC_2023_OFICIAL_Q61_Q70_VALIDAS.filter((q) => (q.numeroOriginal ?? 0) >= 64).map((q) => q.id) },
+    ],
+    questoes: QUESTOES_REAIS_PMSC_2023_OFICIAL_Q61_Q70_VALIDAS.map((q) => ({ ...q, textoBaseId: (q.numeroOriginal ?? 0) <= 63 ? 'txt-real-pmscoficial2023-q61-q63-texto1a9i' : 'txt-real-pmscoficial2023-q64-q70-tabelas', blocoId: (q.numeroOriginal ?? 0) <= 63 ? 'bloco-real-pmscoficial2023-q61-q63' : 'bloco-real-pmscoficial2023-q64-q70' })),
   },
   {
     id: 'caderno-real-pmscoficial2023-q51-q60', concursoId: 'pcma-investigador', titulo: 'Simulado Real PM/SC Oficial 2023 — q51 a q60',
