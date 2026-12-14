@@ -55867,7 +55867,7 @@ export const QUESTOES_REAIS_PMAL_2018_I23_I42: Questao[] = [
   itemPmal2018({
     numero: 38, disciplinaId: 'geohistoria-imperatriz', disciplinaNome: 'História',
     topicoId: 'pmal2018-i38', topicoNome: "História — industrialização e trabalhismo no Brasil",
-    enunciado: "A formação de sindicatos de trabalhadores e de outras organizações operárias pôs em xeque, ainda que lentamente, as relações políticas tradicionais, caracterizadas pelo protagonismo dos grandes proprietários rurais, nos âmbitos municipal, estadual e federal.",
+    enunciado: "A respeito da industrialização do Brasil e das transformações sociais e políticas que a acompanharam, julgue: A formação de sindicatos de trabalhadores e de outras organizações operárias pôs em xeque, ainda que lentamente, as relações políticas tradicionais, caracterizadas pelo protagonismo dos grandes proprietários rurais, nos âmbitos municipal, estadual e federal.",
     gabarito: 'C',
     explicacao: "Gabarito oficial definitivo: C. A organização sindical e operária, crescente com a industrialização, pressionou e corroeu lentamente as relações políticas tradicionais dominadas pelos grandes proprietários rurais nos três níveis federativos.",
     erroComum: 'Julgar o item pelo senso comum sem confrontar com o conteúdo efetivamente cobrado ou com o enunciado preciso.',
@@ -55878,7 +55878,7 @@ export const QUESTOES_REAIS_PMAL_2018_I23_I42: Questao[] = [
   itemPmal2018({
     numero: 40, disciplinaId: 'geohistoria-imperatriz', disciplinaNome: 'História',
     topicoId: 'pmal2018-i40', topicoNome: "História — industrialização e intervenção estatal",
-    enunciado: "Entre as décadas de 30 e 60 do século passado, o Estado se absteve de maiores intervenções no âmbito econômico em favor da industrialização, confiando na iniciativa privada nacional.",
+    enunciado: "A respeito da industrialização do Brasil e das transformações sociais e políticas que a acompanharam, julgue: Entre as décadas de 30 e 60 do século passado, o Estado se absteve de maiores intervenções no âmbito econômico em favor da industrialização, confiando na iniciativa privada nacional.",
     gabarito: 'E',
     explicacao: "Gabarito oficial definitivo: E. Entre as décadas de 1930 e 1960, o Estado brasileiro interveio fortemente na economia em favor da industrialização: era Vargas (CSN, Petrobras depois), protecionismo, substituição de importações, crédito oficial e o Plano de Metas de JK — não se absteve de intervir.",
     erroComum: 'Julgar o item pelo senso comum sem confrontar com o conteúdo efetivamente cobrado ou com o enunciado preciso.',
@@ -55889,7 +55889,7 @@ export const QUESTOES_REAIS_PMAL_2018_I23_I42: Questao[] = [
   itemPmal2018({
     numero: 41, disciplinaId: 'geohistoria-imperatriz', disciplinaNome: 'História',
     topicoId: 'pmal2018-i41', topicoNome: "História — políticas sociais no Brasil",
-    enunciado: "A relevância da educação e da saúde para a formação de uma sociedade industrial fez que o governo federal brasileiro, desde a década de 30 do século passado até os dias de hoje, priorizasse investimentos nessas áreas; os resultados obtidos têm sido elevados quando comparados com os de países da Europa Ocidental e dos Estados Unidos da América.",
+    enunciado: "A respeito da industrialização do Brasil e das transformações sociais e políticas que a acompanharam, julgue: A relevância da educação e da saúde para a formação de uma sociedade industrial fez que o governo federal brasileiro, desde a década de 30 do século passado até os dias de hoje, priorizasse investimentos nessas áreas; os resultados obtidos têm sido elevados quando comparados com os de países da Europa Ocidental e dos Estados Unidos da América.",
     gabarito: 'E',
     explicacao: "Gabarito oficial definitivo: E. Os resultados brasileiros em educação e saúde não são elevados quando comparados aos de países da Europa Ocidental e dos Estados Unidos — os indicadores brasileiros (analfabetismo, mortalidade infantil, IDH) permanecem historicamente inferiores.",
     erroComum: 'Julgar o item pelo senso comum sem confrontar com o conteúdo efetivamente cobrado ou com o enunciado preciso.',
@@ -55900,7 +55900,7 @@ export const QUESTOES_REAIS_PMAL_2018_I23_I42: Questao[] = [
   itemPmal2018({
     numero: 42, disciplinaId: 'geohistoria-imperatriz', disciplinaNome: 'Geografia',
     topicoId: 'pmal2018-i42', topicoNome: "Geografia — concentração industrial brasileira",
-    enunciado: "Ainda que as indústrias estivessem distribuídas em quase todos os estados da Federação — entre os quais Alagoas —, até a década de 80 do século passado elas se concentravam mais nos estados do Sul e do Sudeste brasileiros.",
+    enunciado: "A respeito da industrialização do Brasil e das transformações sociais e políticas que a acompanharam, julgue: Ainda que as indústrias estivessem distribuídas em quase todos os estados da Federação — entre os quais Alagoas —, até a década de 80 do século passado elas se concentravam mais nos estados do Sul e do Sudeste brasileiros.",
     gabarito: 'C',
     explicacao: "Gabarito oficial definitivo: C. Apesar da presença de indústrias em quase todos os estados, até a década de 1980 a concentração industrial nos estados do Sul e do Sudeste — sobretudo São Paulo — era marcante; a desconcentração é processo mais recente.",
     erroComum: 'Julgar o item pelo senso comum sem confrontar com o conteúdo efetivamente cobrado ou com o enunciado preciso.',
@@ -56013,7 +56013,7 @@ export const QUESTOES_REAIS_PMAL_2018_CB_I1_I22: Questao[] = [
     enunciado: "O emprego do acento gráfico nas palavras “Dói” (R.1), “só” (R.4) e “nós” (R.8) justifica-se pela mesma regra de acentuação.",
     textoBaseKey: 'TEXTO_PMAL2018_CB_1A1I',
     gabarito: 'E',
-    explicacao: "Gabarito oficial definitivo: E. As regras são distintas: “dói” e “só” são monossílabos tônicos, ao passo que “nós” recebe acento diferencial para distinguir o pronome pessoal da preposição contraída “nos”. Não se trata da mesma regra de acentuação.",
+    explicacao: "Gabarito oficial definitivo: E. As regras não são as mesmas: “só” e “nós” são monossílabos tônicos terminados em vogal (com ou sem -s), ao passo que “dói” é acentuado por ser monossílabo tônico terminado em ditongo aberto “ói”. Logo, não é uma única regra de acentuação que justifica as três grafias.",
     erroComum: 'Confundir inferência legítima com extrapolação do texto ou aplicar regra gramatical sem observar o contexto.',
     conceito: "Acentuação gráfica",
     armadilha: 'A banca contrasta paráfrase fiel com deslocamento de sentido ou erro de regra gramatical contextualizada.',
@@ -56157,7 +56157,7 @@ export const QUESTOES_REAIS_PMAL_2018_CB_I1_I22: Questao[] = [
     enunciado: "Seriam preservadas a correção e a coesão do texto caso fosse inserida uma vírgula imediatamente após “explicam” (R.5).",
     textoBaseKey: 'TEXTO_PMAL2018_CB_1A1II',
     gabarito: 'E',
-    explicacao: "Gabarito oficial definitivo: E. A inserção de vírgula após “explicam” separaria o verbo de seu objeto direto (“por que uma grande parte...”), violando a correção gramatical — não se separa verbo de seu complemento por vírgula.",
+    explicacao: "Gabarito oficial definitivo: E. Na linha 5, ocorre o segundo “explicam” do texto — “As mesmas causas explicam por que parece tão fácil outros afirmarem-se como seus tutores”. Inserir vírgula logo após esse “explicam” separaria o verbo de seu objeto direto (a oração “por que parece tão fácil...”), violando a correção gramatical: não se separa verbo de complemento por vírgula.",
     erroComum: 'Confundir inferência legítima com extrapolação do texto ou aplicar regra gramatical sem observar o contexto.',
     conceito: "Pontuação — vírgula indevida entre verbo e complemento",
     armadilha: 'A banca contrasta paráfrase fiel com deslocamento de sentido ou erro de regra gramatical contextualizada.',
