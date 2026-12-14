@@ -479,6 +479,7 @@ import {
   QUESTOES_REAIS_PCGO_DELEGADO_2016_ESP_Q46_Q52_VALIDAS,
   QUESTOES_REAIS_PCGO_DELEGADO_2016_ESP_Q54_Q59_VALIDAS,
   QUESTOES_REAIS_PCGO_DELEGADO_2016_ESP_Q60_Q74_VALIDAS,
+  QUESTOES_REAIS_PCGO_DELEGADO_2016_ESP_Q76_Q91_VALIDAS,
 } from './questoesReaisOficiais';
 
 type QuestaoCadernoRaw = Omit<
@@ -8786,6 +8787,15 @@ const CADERNOS_COMPLETOS_RAW: CadernoCompletoRaw[] = [
     textosBase: [{ id: 'txt-real-pcgodelegado2016-esp-q60-q74-autoportante', titulo: 'Questões 60–74 válidas — Itens autoportantes', referencia: 'Caderno oficial Cebraspe PC/GO Delegado 2016', categoria: 'LEGISLACAO_ESPECIAL', paragrafos: ['Recorte oficial dos Conhecimentos Específicos.', 'A questão 65 foi anulada oficialmente e não compõe este caderno.'] }],
     blocos: [{ id: 'bloco-real-pcgodelegado2016-esp-q60-q74', nome: 'Questões 60–74 válidas', descricao: 'Legislação especial, constitucional e administrativo.', notaMinimaBloco: 7, questoesIds: QUESTOES_REAIS_PCGO_DELEGADO_2016_ESP_Q60_Q74_VALIDAS.map((q) => q.id) }],
     questoes: QUESTOES_REAIS_PCGO_DELEGADO_2016_ESP_Q60_Q74_VALIDAS.map((q) => ({ ...q, textoBaseId: 'txt-real-pcgodelegado2016-esp-q60-q74-autoportante', blocoId: 'bloco-real-pcgodelegado2016-esp-q60-q74' })),
+  },
+
+  {
+    id: 'caderno-real-pcgodelegado2016-esp-q76-q91', concursoId: 'pcma-investigador', titulo: 'Simulado Real PC/GO Delegado 2016 — Específicos q76 a q91 válidas',
+    subtitulo: 'Recorte oficial verificado Cebraspe; q75 e q78 foram excluídas por anulação oficial.',
+    banca: 'CEBRASPE / CESPE', anoReferencia: 2016, formato: 'MULTIPLA_ESCOLHA', duracaoMinutos: 30, fatorPenalidade: 0, notaCortePercentual: 50,
+    textosBase: [{ id: 'txt-real-pcgodelegado2016-esp-q76-q91-autoportante', titulo: 'Questões 76–91 válidas — Itens autoportantes', referencia: 'Caderno oficial Cebraspe PC/GO Delegado 2016', categoria: 'LEGISLACAO_ESPECIAL', paragrafos: ['Recorte oficial dos Conhecimentos Específicos.', 'As questões 75 e 78 foram anuladas oficialmente e não compõem este caderno.'] }],
+    blocos: [{ id: 'bloco-real-pcgodelegado2016-esp-q76-q91', nome: 'Questões 76–91 válidas', descricao: 'Administrativo, civil, societário e tributário.', notaMinimaBloco: 8, questoesIds: QUESTOES_REAIS_PCGO_DELEGADO_2016_ESP_Q76_Q91_VALIDAS.map((q) => q.id) }],
+    questoes: QUESTOES_REAIS_PCGO_DELEGADO_2016_ESP_Q76_Q91_VALIDAS.map((q) => ({ ...q, textoBaseId: 'txt-real-pcgodelegado2016-esp-q76-q91-autoportante', blocoId: 'bloco-real-pcgodelegado2016-esp-q76-q91' })),
   },
 
 ];
