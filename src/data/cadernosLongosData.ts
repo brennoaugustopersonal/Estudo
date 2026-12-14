@@ -502,6 +502,7 @@ import {
   QUESTOES_REAIS_PF_2021_DELEGADO_I21_I40,
   QUESTOES_REAIS_PF_2021_DELEGADO_I41_I60,
   QUESTOES_REAIS_PF_2021_DELEGADO_I61_I80,
+  QUESTOES_REAIS_PF_2021_DELEGADO_I81_I100,
 } from './questoesReaisOficiais';
 
 type QuestaoCadernoRaw = Omit<
@@ -9124,6 +9125,33 @@ const CADERNOS_COMPLETOS_RAW: CadernoCompletoRaw[] = [
     questoes: QUESTOES_REAIS_PF_2021_DELEGADO_I61_I80.map((q) => ({
       ...q,
       blocoId: 'bloco-real-pf2021del-i61-i80',
+    })),
+  },
+
+  {
+    id: 'caderno-real-pf2021del-i81-i100',
+    concursoId: 'pf-agente',
+    titulo: 'Simulado Real PF 2021 Delegado — itens 81 a 100',
+    subtitulo: 'Recorte oficial verificado Cebraspe da prova de Delegado de Polícia Federal: legislação especial, prisões, competência e prova.',
+    banca: 'CEBRASPE / CESPE',
+    anoReferencia: 2021,
+    formato: 'CERTO_ERRADO',
+    duracaoMinutos: 40,
+    fatorPenalidade: 1,
+    notaCortePercentual: 50,
+    textosBase: [],
+    blocos: [
+      {
+        id: 'bloco-real-pf2021del-i81-i100',
+        nome: 'Itens 81–100 — Processual penal e legislação especial',
+        descricao: 'SFN, ordem tributária, prisões, competência criminal e prova.',
+        notaMinimaBloco: 10,
+        questoesIds: QUESTOES_REAIS_PF_2021_DELEGADO_I81_I100.map((q) => q.id),
+      },
+    ],
+    questoes: QUESTOES_REAIS_PF_2021_DELEGADO_I81_I100.map((q) => ({
+      ...q,
+      blocoId: 'bloco-real-pf2021del-i81-i100',
     })),
   },
 
