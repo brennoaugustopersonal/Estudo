@@ -167,6 +167,7 @@ import {
   QUESTOES_REAIS_PMSC_2023_SOLDADO_Q21_Q30,
   QUESTOES_REAIS_PMSC_2023_SOLDADO_Q31_Q40,
   QUESTOES_REAIS_PMSC_2023_SOLDADO_Q41_Q58,
+  QUESTOES_REAIS_PCES_2022_DELEGADO_CG_Q1_Q20,
   QUESTOES_REAIS_PMSC_2023_OFICIAL_Q71_Q80,
   QUESTOES_REAIS_PMSC_2023_OFICIAL_Q61_Q70_VALIDAS,
   QUESTOES_REAIS_PMSC_2023_OFICIAL_Q51_Q60,
@@ -452,7 +453,7 @@ import {
 import { CADERNOS_COMPLETOS_DATA } from '../data/cadernosLongosData';
 
 test('questões reais oficiais possuem procedência, gabarito e comentário por alternativa', () => {
-  assert.equal(QUESTOES_REAIS_OFICIAIS.length, 4838);
+  assert.equal(QUESTOES_REAIS_OFICIAIS.length, 4858);
   assert.ok(QUESTOES_REAIS_OFICIAIS.every((q) => q.tipo === 'REAL'));
   assert.ok(QUESTOES_REAIS_OFICIAIS.every((q) => q.fonteOficialUrl.startsWith('https://')));
   assert.ok(QUESTOES_REAIS_OFICIAIS.every((q) => q.explicacao.length > 40));
@@ -461,7 +462,7 @@ test('questões reais oficiais possuem procedência, gabarito e comentário por 
   assert.ok(QUESTOES_REAIS_OFICIAIS.every((q) => idsBanco.has(q.id)), 'todas as questões reais devem entrar no banco geral');
   assert.equal(
     QUESTOES_DATA.filter((q) => q.tipo === 'REAL').length,
-    4838,
+    4858,
     'somente questões com caderno e gabarito oficial verificados podem permanecer como REAL'
   );
 
@@ -1961,3 +1962,7 @@ assert.deepEqual(QUESTOES_REAIS_PMSC_2023_OFICIAL_Q71_Q80.map((q) => q.numeroOri
 assert.deepEqual(QUESTOES_REAIS_PMSC_2023_OFICIAL_Q71_Q80.map((q) => q.gabaritoOficial), ['C','C','B','C','E','E','C','A','B','E']);
 assert.ok(CADERNOS_COMPLETOS_DATA.some((c) => c.id === 'caderno-real-pmscoficial2023-q71-q80' && c.questoes.length === 10));
 assert.ok(QUESTOES_REAIS_PMSC_2023_OFICIAL_Q71_Q80.filter((q) => q.numeroOriginal === 71 || q.numeroOriginal === 72).every((q) => q.imagemBaseUrl === '/provas/pmscoficial2023/texto-1a11-i-garfield.png'));
+
+assert.deepEqual(QUESTOES_REAIS_PCES_2022_DELEGADO_CG_Q1_Q20.map((q) => q.numeroOriginal), [1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20]);
+assert.deepEqual(QUESTOES_REAIS_PCES_2022_DELEGADO_CG_Q1_Q20.map((q) => q.gabaritoOficial), ['E','B','E','D','A','D','E','D','D','C','E','A','B','A','A','D','B','B','C','D']);
+assert.ok(CADERNOS_COMPLETOS_DATA.some((c) => c.id === 'caderno-real-pces2022delegado-cg-q1-q20' && c.questoes.length === 20));
