@@ -182,6 +182,7 @@ import {
   QUESTOES_REAIS_PMPA_2023_CFO_CB_Q11_Q20,
   QUESTOES_REAIS_PMPA_2023_CFO_ESP_Q22_Q35,
   QUESTOES_REAIS_PMPA_2023_CFO_ESP_Q37_Q40,
+  QUESTOES_REAIS_PMPA_2023_CFO_ESP_Q41_Q50,
   QUESTOES_REAIS_PCGO_2016_ESP_Q51_Q60,
   QUESTOES_REAIS_PCGO_2016_CG_Q41_Q50,
   QUESTOES_REAIS_PCGO_2016_CG_Q31_Q40_VALIDAS,
@@ -7999,6 +8000,21 @@ const CADERNOS_COMPLETOS_RAW: CadernoCompletoRaw[] = [
     textosBase: [{ id: 'txt-real-pmscoficial2023-q1-q10-autoportante', titulo: 'Questões 1–10 — Constitucional e Administrativo', referencia: 'Caderno oficial Cebraspe PM/SC 2023 — Oficial', categoria: 'LEGISLACAO_ESPECIAL', paragrafos: ['Recorte oficial das questões 1 a 10 da prova objetiva do Curso de Formação de Oficiais da PM/SC.', 'Gabarito definitivo oficial conferido por coordenadas no PDF da banca; q16 e q68 são anuladas em blocos posteriores e não entram neste recorte.'] }],
     blocos: [{ id: 'bloco-real-pmscoficial2023-q1-q10', nome: 'Questões 1–10 — Constitucional e Administrativo', descricao: 'Segurança pública, direitos fundamentais, direitos políticos, estado excepcional, competências presidenciais, improbidade e atos administrativos.', notaMinimaBloco: 5, questoesIds: QUESTOES_REAIS_PMSC_2023_OFICIAL_Q1_Q10.map((q) => q.id) }],
     questoes: QUESTOES_REAIS_PMSC_2023_OFICIAL_Q1_Q10.map((q) => ({ ...q, textoBaseId: 'txt-real-pmscoficial2023-q1-q10-autoportante', blocoId: 'bloco-real-pmscoficial2023-q1-q10' })),
+  },
+  {
+    id: 'caderno-real-pmpa2023cfo-esp-q41-q50', concursoId: 'pcma-investigador', titulo: 'Simulado Real PM/PA CFO 2023 — Específicos q41 a q50',
+    subtitulo: 'Recorte oficial verificado Cebraspe, sem questões anuladas neste intervalo.',
+    banca: 'CEBRASPE / CESPE', anoReferencia: 2023, formato: 'MULTIPLA_ESCOLHA', duracaoMinutos: 25, fatorPenalidade: 0, notaCortePercentual: 50,
+    textosBase: [{ id: 'txt-real-pmpa2023cfo-esp-q41-q50-autoportante', titulo: 'Questões 41–50 — comandos autoportantes', referencia: 'Caderno oficial Cebraspe PM/PA CFO 2023 — Conhecimentos Específicos', categoria: 'LEGISLACAO_ESPECIAL', paragrafos: ['Questões autoportantes de legislação especial, Direito Militar e processo penal militar transcritas integralmente nos respectivos enunciados.'] }],
+    blocos: [
+      { id: 'bloco-real-pmpa2023cfo-esp-q41-q43', nome: 'Questões 41–43 — Legislação especial', descricao: 'Crimes de preconceito, trânsito e Lei Maria da Penha.', notaMinimaBloco: 1, questoesIds: QUESTOES_REAIS_PMPA_2023_CFO_ESP_Q41_Q50.filter((q) => (q.numeroOriginal ?? 0) <= 43).map((q) => q.id) },
+      { id: 'bloco-real-pmpa2023cfo-esp-q44-q50', nome: 'Questões 44–50 — Direito e processo penal militar', descricao: 'Penas, crimes militares, medidas de segurança, CPPM e providências investigatórias.', notaMinimaBloco: 3, questoesIds: QUESTOES_REAIS_PMPA_2023_CFO_ESP_Q41_Q50.filter((q) => (q.numeroOriginal ?? 0) >= 44).map((q) => q.id) },
+    ],
+    questoes: QUESTOES_REAIS_PMPA_2023_CFO_ESP_Q41_Q50.map((q) => ({
+      ...q,
+      textoBaseId: 'txt-real-pmpa2023cfo-esp-q41-q50-autoportante',
+      blocoId: (q.numeroOriginal ?? 0) <= 43 ? 'bloco-real-pmpa2023cfo-esp-q41-q43' : 'bloco-real-pmpa2023cfo-esp-q44-q50',
+    })),
   },
   {
     id: 'caderno-real-pmpa2023cfo-esp-q37-q40', concursoId: 'pcma-investigador', titulo: 'Simulado Real PM/PA CFO 2023 — Específicos q37 a q40',
