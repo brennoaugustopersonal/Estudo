@@ -508,6 +508,7 @@ import {
   QUESTOES_REAIS_PRF_2021_ING_I2_I8,
   PRF2021_ING_TEXTO,
   QUESTOES_REAIS_PCDF_2020_AGENTE_ESP_I51_I76,
+  QUESTOES_REAIS_PCDF_2020_AGENTE_ESP_I77_I96,
 } from './questoesReaisOficiais';
 
 type QuestaoCadernoRaw = Omit<
@@ -9213,6 +9214,22 @@ const CADERNOS_COMPLETOS_RAW: CadernoCompletoRaw[] = [
     textosBase: [],
     blocos: [{ id: 'bloco-real-pcdf2020ag-i51-i76', nome: 'Itens válidos 51–76 — Administrativo, constitucional e penal', descricao: 'Lei 8.112, licitações, direitos fundamentais, segurança pública, penal e processual penal.', notaMinimaBloco: 12, questoesIds: QUESTOES_REAIS_PCDF_2020_AGENTE_ESP_I51_I76.map((q) => q.id) }],
     questoes: QUESTOES_REAIS_PCDF_2020_AGENTE_ESP_I51_I76.map((q) => ({ ...q, blocoId: 'bloco-real-pcdf2020ag-i51-i76' })),
+  },
+
+  {
+    id: 'caderno-real-pcdf2020ag-esp-i77-i96',
+    concursoId: 'pcma-investigador',
+    titulo: 'Simulado Real PCDF Agente 2020 — específicos itens válidos 77 a 96',
+    subtitulo: 'Recorte oficial verificado Cebraspe da prova PCDF Agente 2020/2021: direitos humanos e informática, com justificativas oficiais da banca. Itens 80 e 88 excluídos por anulação oficial; itens 83 a 89, dependentes de figuras oficiais, serão adicionados em atualização própria.',
+    banca: 'CEBRASPE / CESPE',
+    anoReferencia: 2021,
+    formato: 'CERTO_ERRADO',
+    duracaoMinutos: 24,
+    fatorPenalidade: 1,
+    notaCortePercentual: 50,
+    textosBase: [],
+    blocos: [{ id: 'bloco-real-pcdf2020ag-i77-i96', nome: 'Itens válidos 77–96 — Direitos humanos e informática', descricao: 'Cultos religiosos, PNDH, mineração de dados, Python, APIs, metadados e bancos de dados.', notaMinimaBloco: 6, questoesIds: QUESTOES_REAIS_PCDF_2020_AGENTE_ESP_I77_I96.map((q) => q.id) }],
+    questoes: QUESTOES_REAIS_PCDF_2020_AGENTE_ESP_I77_I96.map((q) => ({ ...q, blocoId: 'bloco-real-pcdf2020ag-i77-i96' })),
   },
 
 ];
