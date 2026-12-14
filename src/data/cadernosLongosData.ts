@@ -73,6 +73,7 @@ import {
   QUESTOES_REAIS_PMSC_2023_SOLDADO_Q21_Q30,
   QUESTOES_REAIS_PMSC_2023_SOLDADO_Q31_Q40,
   QUESTOES_REAIS_PMSC_2023_SOLDADO_Q41_Q58,
+  QUESTOES_REAIS_PMSC_2023_OFICIAL_Q31_Q40,
   QUESTOES_REAIS_PMSC_2023_OFICIAL_Q21_Q30,
   QUESTOES_REAIS_PMSC_2023_OFICIAL_Q11_Q20_VALIDAS,
   QUESTOES_REAIS_PMSC_2023_OFICIAL_Q1_Q10,
@@ -7817,6 +7818,14 @@ const CADERNOS_COMPLETOS_RAW: CadernoCompletoRaw[] = [
     textosBase: [{ id: 'txt-real-pcse2021-escrivao-q91-q100', titulo: 'Itens 91 a 100', referencia: 'Caderno oficial Cebraspe PC/SE 2021 — Escrivão, Conhecimentos Específicos', categoria: 'LEGISLACAO_ESPECIAL', paragrafos: ['Todos os itens 91–100 são válidos no gabarito definitivo.', 'Comandos oficiais de princípios, gestão documental e aspectos diversos foram vinculados aos itens.', 'Gabarito definitivo oficial conferido visualmente no PDF da banca.'] }],
     blocos: [{ id: 'bloco-real-pcse2021-escrivao-q91-q100', nome: 'Itens 91–100 — Arquivologia', descricao: 'Valores documentais, NOBRADE, classificação, protocolo, aquisição, tipologia e SIGAD.', notaMinimaBloco: 5, questoesIds: QUESTOES_REAIS_PCSE_2021_ESCRIVAO_Q91_Q100_VALIDAS.map((q) => q.id) }],
     questoes: QUESTOES_REAIS_PCSE_2021_ESCRIVAO_Q91_Q100_VALIDAS.map((q) => ({ ...q, textoBaseId: 'txt-real-pcse2021-escrivao-q91-q100', blocoId: 'bloco-real-pcse2021-escrivao-q91-q100' })),
+  },
+  {
+    id: 'caderno-real-pmscoficial2023-q31-q40', concursoId: 'pcma-investigador', titulo: 'Simulado Real PM/SC Oficial 2023 — q31 a q40',
+    subtitulo: 'Recorte oficial verificado Cebraspe.',
+    banca: 'CEBRASPE / CESPE', anoReferencia: 2023, formato: 'MULTIPLA_ESCOLHA', duracaoMinutos: 20, fatorPenalidade: 0, notaCortePercentual: 50,
+    textosBase: [{ id: 'txt-real-pmscoficial2023-q31-q40-autoportante', titulo: 'Questões 31–40 — Penal Militar e Processual Penal Militar', referencia: 'Caderno oficial Cebraspe PM/SC 2023 — Oficial', categoria: 'LEGISLACAO_ESPECIAL', paragrafos: ['Recorte oficial das questões 31 a 40 da prova objetiva do Curso de Formação de Oficiais da PM/SC.', 'Todas as dez questões do intervalo são válidas no gabarito definitivo oficial.'] }],
+    blocos: [{ id: 'bloco-real-pmscoficial2023-q31-q40', nome: 'Questões 31–40 — Penal Militar e Processual Penal Militar', descricao: 'Crimes militares, imputabilidade, livramento, IPM, flagrante, competência e busca.', notaMinimaBloco: 5, questoesIds: QUESTOES_REAIS_PMSC_2023_OFICIAL_Q31_Q40.map((q) => q.id) }],
+    questoes: QUESTOES_REAIS_PMSC_2023_OFICIAL_Q31_Q40.map((q) => ({ ...q, textoBaseId: 'txt-real-pmscoficial2023-q31-q40-autoportante', blocoId: 'bloco-real-pmscoficial2023-q31-q40' })),
   },
   {
     id: 'caderno-real-pmscoficial2023-q21-q30', concursoId: 'pcma-investigador', titulo: 'Simulado Real PM/SC Oficial 2023 — q21 a q30',
