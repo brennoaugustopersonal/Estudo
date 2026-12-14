@@ -284,6 +284,7 @@ import {
   QUESTOES_REAIS_PMAL_2017_CB_I41_I50,
   QUESTOES_REAIS_PMAL_2017_ESP_I51_I70,
   QUESTOES_REAIS_PMAL_2017_ESP_I71_I90,
+  QUESTOES_REAIS_PMAL_2017_ESP_I91_I110,
   QUESTOES_REAIS_PCGO_2016_ESP_Q51_Q60,
   QUESTOES_REAIS_PCGO_2016_CG_Q41_Q50,
   QUESTOES_REAIS_PCGO_2016_CG_Q31_Q40_VALIDAS,
@@ -462,7 +463,7 @@ import {
 import { CADERNOS_COMPLETOS_DATA } from '../data/cadernosLongosData';
 
 test('questões reais oficiais possuem procedência, gabarito e comentário por alternativa', () => {
-  assert.equal(QUESTOES_REAIS_OFICIAIS.length, 5021);
+  assert.equal(QUESTOES_REAIS_OFICIAIS.length, 5041);
   assert.ok(QUESTOES_REAIS_OFICIAIS.every((q) => q.tipo === 'REAL'));
   assert.ok(QUESTOES_REAIS_OFICIAIS.every((q) => q.fonteOficialUrl.startsWith('https://')));
   assert.ok(QUESTOES_REAIS_OFICIAIS.every((q) => q.explicacao.length > 40));
@@ -471,7 +472,7 @@ test('questões reais oficiais possuem procedência, gabarito e comentário por 
   assert.ok(QUESTOES_REAIS_OFICIAIS.every((q) => idsBanco.has(q.id)), 'todas as questões reais devem entrar no banco geral');
   assert.equal(
     QUESTOES_DATA.filter((q) => q.tipo === 'REAL').length,
-    5021,
+    5041,
     'somente questões com caderno e gabarito oficial verificados podem permanecer como REAL'
   );
 
@@ -579,6 +580,8 @@ test('questões reais oficiais possuem procedência, gabarito e comentário por 
   assert.deepEqual(QUESTOES_REAIS_PMAL_2017_ESP_I51_I70.map((q) => q.gabaritoOficial), ['E','C','C','C','E','C','E','E','C','E','C','C','E','E','E','C','E','C','E','C']);
   assert.deepEqual(QUESTOES_REAIS_PMAL_2017_ESP_I71_I90.map((q) => q.numeroOriginal), [71,72,73,74,75,76,77,78,79,80,82,83,84,85,86,87,88,89,90]);
   assert.deepEqual(QUESTOES_REAIS_PMAL_2017_ESP_I71_I90.map((q) => q.gabaritoOficial), ['E','C','C','E','C','E','E','E','C','C','C','E','C','E','E','C','E','E','C']);
+  assert.deepEqual(QUESTOES_REAIS_PMAL_2017_ESP_I91_I110.map((q) => q.numeroOriginal), [91,92,93,94,95,96,97,98,99,100,101,102,103,104,105,106,107,108,109,110]);
+  assert.deepEqual(QUESTOES_REAIS_PMAL_2017_ESP_I91_I110.map((q) => q.gabaritoOficial), ['E','C','C','E','E','E','C','C','C','E','E','C','C','C','C','E','C','E','C','E']);
   assert.deepEqual(QUESTOES_REAIS_SDSPE_2016_CIENTIFICA_ESP_Q31_Q40_VALIDAS.map((q) => q.numeroOriginal), [32,33,34,35,37,38,40]);
   assert.deepEqual(QUESTOES_REAIS_SDSPE_2016_CIENTIFICA_ESP_Q31_Q40_VALIDAS.map((q) => q.gabaritoOficial), ['C','E','C','D','A','E','D']);
   assert.deepEqual(QUESTOES_REAIS_SDSPE_2016_CIENTIFICA_ESP_Q41_Q50.map((q) => q.numeroOriginal), [41,42,43,44,45,46,47,48,49,50]);

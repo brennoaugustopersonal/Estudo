@@ -176,6 +176,7 @@ import {
   QUESTOES_REAIS_PMAL_2017_CB_I41_I50,
   QUESTOES_REAIS_PMAL_2017_ESP_I51_I70,
   QUESTOES_REAIS_PMAL_2017_ESP_I71_I90,
+  QUESTOES_REAIS_PMAL_2017_ESP_I91_I110,
   QUESTOES_REAIS_PCGO_2016_ESP_Q51_Q60,
   QUESTOES_REAIS_PCGO_2016_CG_Q41_Q50,
   QUESTOES_REAIS_PCGO_2016_CG_Q31_Q40_VALIDAS,
@@ -7993,6 +7994,27 @@ const CADERNOS_COMPLETOS_RAW: CadernoCompletoRaw[] = [
     textosBase: [{ id: 'txt-real-pmscoficial2023-q1-q10-autoportante', titulo: 'Questões 1–10 — Constitucional e Administrativo', referencia: 'Caderno oficial Cebraspe PM/SC 2023 — Oficial', categoria: 'LEGISLACAO_ESPECIAL', paragrafos: ['Recorte oficial das questões 1 a 10 da prova objetiva do Curso de Formação de Oficiais da PM/SC.', 'Gabarito definitivo oficial conferido por coordenadas no PDF da banca; q16 e q68 são anuladas em blocos posteriores e não entram neste recorte.'] }],
     blocos: [{ id: 'bloco-real-pmscoficial2023-q1-q10', nome: 'Questões 1–10 — Constitucional e Administrativo', descricao: 'Segurança pública, direitos fundamentais, direitos políticos, estado excepcional, competências presidenciais, improbidade e atos administrativos.', notaMinimaBloco: 5, questoesIds: QUESTOES_REAIS_PMSC_2023_OFICIAL_Q1_Q10.map((q) => q.id) }],
     questoes: QUESTOES_REAIS_PMSC_2023_OFICIAL_Q1_Q10.map((q) => ({ ...q, textoBaseId: 'txt-real-pmscoficial2023-q1-q10-autoportante', blocoId: 'bloco-real-pmscoficial2023-q1-q10' })),
+  },
+  {
+    id: 'caderno-real-pmal2017-esp-i91-i110', concursoId: 'pcma-investigador', titulo: 'Simulado Real PM/AL Soldado 2017 — Específicos itens 91 a 110',
+    subtitulo: 'Recorte oficial verificado Cebraspe, sem itens anulados neste intervalo.',
+    banca: 'CEBRASPE / CESPE', anoReferencia: 2017, formato: 'CERTO_ERRADO', duracaoMinutos: 40, fatorPenalidade: 1, notaCortePercentual: 50,
+    textosBase: [
+      { id: 'txt-real-pmal2017-esp-tanques', titulo: 'Misturas dos tanques A e B', referencia: 'Caderno oficial Cebraspe PM/AL 2017 — Conhecimentos Específicos', categoria: 'LEGISLACAO_ESPECIAL', paragrafos: ['Em um tanque A, há uma mistura homogênea de 240 L de gasolina e 60 L de álcool; em outro tanque B, 150 L de gasolina estão misturados homogeneamente com 50 L de álcool.', 'A respeito dessas misturas, julgue os itens subsequentes.'] },
+      { id: 'txt-real-pmal2017-esp-guarda', titulo: 'Guarda do quartel', referencia: 'Caderno oficial Cebraspe PM/AL 2017 — Conhecimentos Específicos', categoria: 'LEGISLACAO_ESPECIAL', paragrafos: ['De um grupo formado por 10 soldados veteranos e 15 soldados novatos serão escolhidos, aleatoriamente, 3 soldados para compor a guarda do quartel durante uma noite.', 'A respeito dessa guarda, julgue o próximo item.'] },
+      { id: 'txt-real-pmal2017-esp-expansao', titulo: 'Expansão marítima portuguesa — Boris Fausto', referencia: 'Caderno oficial Cebraspe PM/AL 2017 — Conhecimentos Específicos', categoria: 'LEGISLACAO_ESPECIAL', paragrafos: ['No início do século XV, a expansão marítima correspondia aos interesses diversos de classes, grupos sociais e instituições que compunham a sociedade portuguesa. Para os comerciantes, era a perspectiva de um bom negócio; para o rei, era a oportunidade de criar novas fontes de receita; para os nobres e os membros da Igreja, servir ao rei ou servir a Deus cristianizando “povos bárbaros” resultava em recompensas e em cargos cada vez mais difíceis de conseguir, nos estreitos quadros da Metrópole; para o povo, lançar-se ao mar significava, sobretudo, emigrar, tentar uma vida melhor. Daí a expansão ter-se convertido em uma espécie de grande projeto nacional ao qual todos, ou quase todos, aderiram e que atravessou os séculos.', 'Boris Fausto. História do Brasil. São Paulo: Edusp, 1995. p. 23 (com adaptações).'] },
+      { id: 'txt-real-pmal2017-esp-i91-i110-autoportante', titulo: 'Itens autoportantes', referencia: 'Caderno oficial Cebraspe PM/AL 2017 — Conhecimentos Específicos', categoria: 'LEGISLACAO_ESPECIAL', paragrafos: ['Itens autoportantes de administração pública, raciocínio lógico e história republicana transcritos integralmente nos respectivos enunciados.'] },
+    ],
+    blocos: [
+      { id: 'bloco-real-pmal2017-esp-i91-i100', nome: 'Itens 91–100 — Direito Administrativo', descricao: 'Princípios, poder de polícia, licitações, contratos, bens públicos e controle.', notaMinimaBloco: 5, questoesIds: QUESTOES_REAIS_PMAL_2017_ESP_I91_I110.filter((q) => (q.numeroOriginal ?? 0) <= 100).map((q) => q.id) },
+      { id: 'bloco-real-pmal2017-esp-i101-i106', nome: 'Itens 101–106 — Raciocínio Lógico', descricao: 'Modelos lineares, misturas, geometria e probabilidade.', notaMinimaBloco: 3, questoesIds: QUESTOES_REAIS_PMAL_2017_ESP_I91_I110.filter((q) => (q.numeroOriginal ?? 0) >= 101 && (q.numeroOriginal ?? 0) <= 106).map((q) => q.id) },
+      { id: 'bloco-real-pmal2017-esp-i107-i110', nome: 'Itens 107–110 — História', descricao: 'Expansão marítima, colônia e República.', notaMinimaBloco: 2, questoesIds: QUESTOES_REAIS_PMAL_2017_ESP_I91_I110.filter((q) => (q.numeroOriginal ?? 0) >= 107).map((q) => q.id) },
+    ],
+    questoes: QUESTOES_REAIS_PMAL_2017_ESP_I91_I110.map((q) => ({
+      ...q,
+      textoBaseId: q.numeroOriginal === 104 || q.numeroOriginal === 105 ? 'txt-real-pmal2017-esp-tanques' : q.numeroOriginal === 106 ? 'txt-real-pmal2017-esp-guarda' : (q.numeroOriginal ?? 0) >= 107 && (q.numeroOriginal ?? 0) <= 109 ? 'txt-real-pmal2017-esp-expansao' : 'txt-real-pmal2017-esp-i91-i110-autoportante',
+      blocoId: (q.numeroOriginal ?? 0) <= 100 ? 'bloco-real-pmal2017-esp-i91-i100' : (q.numeroOriginal ?? 0) <= 106 ? 'bloco-real-pmal2017-esp-i101-i106' : 'bloco-real-pmal2017-esp-i107-i110',
+    })),
   },
   {
     id: 'caderno-real-pmal2017-esp-i71-i90', concursoId: 'pcma-investigador', titulo: 'Simulado Real PM/AL Soldado 2017 — Específicos itens 71 a 90',
