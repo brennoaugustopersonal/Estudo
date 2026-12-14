@@ -477,6 +477,7 @@ import {
   QUESTOES_REAIS_PCGO_DELEGADO_2016_ESP_Q17_Q30_VALIDAS,
   QUESTOES_REAIS_PCGO_DELEGADO_2016_ESP_Q31_Q45_VALIDAS,
   QUESTOES_REAIS_PCGO_DELEGADO_2016_ESP_Q46_Q52_VALIDAS,
+  QUESTOES_REAIS_PCGO_DELEGADO_2016_ESP_Q54_Q59_VALIDAS,
 } from './questoesReaisOficiais';
 
 type QuestaoCadernoRaw = Omit<
@@ -8766,6 +8767,15 @@ const CADERNOS_COMPLETOS_RAW: CadernoCompletoRaw[] = [
     textosBase: [{ id: 'txt-real-pcgodelegado2016-esp-q46-q52-autoportante', titulo: 'Questões 46–52 — Itens autoportantes', referencia: 'Caderno oficial Cebraspe PC/GO Delegado 2016', categoria: 'LEGISLACAO_ESPECIAL', paragrafos: ['Recorte oficial dos Conhecimentos Específicos.'] }],
     blocos: [{ id: 'bloco-real-pcgodelegado2016-esp-q46-q52', nome: 'Questões 46–52', descricao: 'Jurisdição, competência, liberdade provisória e legislação especial.', notaMinimaBloco: 4, questoesIds: QUESTOES_REAIS_PCGO_DELEGADO_2016_ESP_Q46_Q52_VALIDAS.map((q) => q.id) }],
     questoes: QUESTOES_REAIS_PCGO_DELEGADO_2016_ESP_Q46_Q52_VALIDAS.map((q) => ({ ...q, textoBaseId: 'txt-real-pcgodelegado2016-esp-q46-q52-autoportante', blocoId: 'bloco-real-pcgodelegado2016-esp-q46-q52' })),
+  },
+
+  {
+    id: 'caderno-real-pcgodelegado2016-esp-q54-q59', concursoId: 'pcma-investigador', titulo: 'Simulado Real PC/GO Delegado 2016 — Específicos q54 a q59 válidas',
+    subtitulo: 'Recorte oficial verificado Cebraspe; q53 e q60 foram excluídas por anulação oficial.',
+    banca: 'CEBRASPE / CESPE', anoReferencia: 2016, formato: 'MULTIPLA_ESCOLHA', duracaoMinutos: 12, fatorPenalidade: 0, notaCortePercentual: 50,
+    textosBase: [{ id: 'txt-real-pcgodelegado2016-esp-q54-q59-autoportante', titulo: 'Questões 54–59 válidas — Itens autoportantes', referencia: 'Caderno oficial Cebraspe PC/GO Delegado 2016', categoria: 'LEGISLACAO_ESPECIAL', paragrafos: ['Recorte oficial dos Conhecimentos Específicos.', 'As questões 53 e 60 foram anuladas oficialmente e não compõem este caderno.'] }],
+    blocos: [{ id: 'bloco-real-pcgodelegado2016-esp-q54-q59', nome: 'Questões 54–59 válidas', descricao: 'Ordem tributária, improbidade, informática e prisão temporária.', notaMinimaBloco: 3, questoesIds: QUESTOES_REAIS_PCGO_DELEGADO_2016_ESP_Q54_Q59_VALIDAS.map((q) => q.id) }],
+    questoes: QUESTOES_REAIS_PCGO_DELEGADO_2016_ESP_Q54_Q59_VALIDAS.map((q) => ({ ...q, textoBaseId: 'txt-real-pcgodelegado2016-esp-q54-q59-autoportante', blocoId: 'bloco-real-pcgodelegado2016-esp-q54-q59' })),
   },
 
 ];
