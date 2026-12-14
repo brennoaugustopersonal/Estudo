@@ -482,6 +482,7 @@ import {
   QUESTOES_REAIS_PCGO_DELEGADO_2016_ESP_Q76_Q91_VALIDAS,
   QUESTOES_REAIS_PCGO_DELEGADO_2016_ESP_Q93_Q100_VALIDAS,
   QUESTOES_REAIS_PMDF_CFO_2025_CG_Q1_Q20,
+  QUESTOES_REAIS_PMDF_CFO_2025_CG_Q21_Q36_VALIDAS,
 } from './questoesReaisOficiais';
 
 type QuestaoCadernoRaw = Omit<
@@ -8823,6 +8824,15 @@ const CADERNOS_COMPLETOS_RAW: CadernoCompletoRaw[] = [
       { id: 'bloco-real-pmdfcfo2025-cg-q13-q20', nome: 'Legislação institucional e realidade do DF', descricao: 'Estatuto PMDF, R-200, LODF e RIDE.', notaMinimaBloco: 4, questoesIds: QUESTOES_REAIS_PMDF_CFO_2025_CG_Q1_Q20.filter((q) => (q.numeroOriginal ?? 0) > 12).map((q) => q.id) },
     ],
     questoes: QUESTOES_REAIS_PMDF_CFO_2025_CG_Q1_Q20.map((q) => ({ ...q, textoBaseId: (q.numeroOriginal ?? 0) <= 8 ? 'txt-real-pmdfcfo2025-cg1a1' : (q.numeroOriginal ?? 0) <= 12 ? 'txt-real-pmdfcfo2025-cg1a7' : 'txt-real-pmdfcfo2025-cg-q13-q20-autoportante', blocoId: (q.numeroOriginal ?? 0) <= 12 ? 'bloco-real-pmdfcfo2025-cg-q1-q12' : 'bloco-real-pmdfcfo2025-cg-q13-q20' })),
+  },
+
+  {
+    id: 'caderno-real-pmdfcfo2025-cg-q21-q36', concursoId: 'pcma-investigador', titulo: 'Simulado Real PM/DF CFO 2025 — Conhecimentos Gerais q21 a q36 válidas',
+    subtitulo: 'Recorte oficial verificado Cebraspe; q29 excluída por anulação oficial.',
+    banca: 'CEBRASPE / CESPE', anoReferencia: 2025, formato: 'MULTIPLA_ESCOLHA', duracaoMinutos: 30, fatorPenalidade: 0, notaCortePercentual: 50,
+    textosBase: [{ id: 'txt-real-pmdfcfo2025-cg-q21-q36-autoportante', titulo: 'Questões 21 a 36 válidas — Itens autoportantes', referencia: 'Caderno oficial Cebraspe PM/DF CFO 2025', categoria: 'LEGISLACAO_ESPECIAL', paragrafos: ['Recorte oficial de realidade do DF, direitos humanos e criminologia.', 'A questão 29 foi anulada oficialmente e não compõe este caderno.'] }],
+    blocos: [{ id: 'bloco-real-pmdfcfo2025-cg-q21-q36', nome: 'Questões 21 a 36 válidas', descricao: 'Realidade do DF, direitos humanos e criminologia.', notaMinimaBloco: 8, questoesIds: QUESTOES_REAIS_PMDF_CFO_2025_CG_Q21_Q36_VALIDAS.map((q) => q.id) }],
+    questoes: QUESTOES_REAIS_PMDF_CFO_2025_CG_Q21_Q36_VALIDAS.map((q) => ({ ...q, textoBaseId: 'txt-real-pmdfcfo2025-cg-q21-q36-autoportante', blocoId: 'bloco-real-pmdfcfo2025-cg-q21-q36' })),
   },
 
 ];
