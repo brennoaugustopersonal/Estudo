@@ -58191,6 +58191,57 @@ const QUESTOES_REAIS_PCRO_2022_ESP_INF_ADM_CONTAB: Questao[] = [
     estrategia: 'Memorizar as definições-base de cada classificação antes de comparar.',
   }),
 ];
+const QUESTOES_REAIS_PCRO_2022_ESP_ESTAT_INF: Questao[] = [
+  itemPcro2022({
+    numero: 32, disciplinaId: 'raciocinio-logico', disciplinaNome: 'Estatística',
+    topicoId: 'pcro2022-esp-q32', topicoNome: 'Estatística — questões oficiais PC/RO 2022',
+    enunciado: "Para a estimação de uma proporção \u0006 por meio de amostragem aleatória simples (com reposição) de tamanho \u0003 \u0004 100, considere que o estimador dessa proporção seja \u0006̂ \u0004 100 , em que representa uma soma de valores 1 (sucessos) ou 0 (fracassos). Se a estimativa da variância de \u0006̂ for igual a 0,0025, então \u0006̂ será igual a",
+    alternativas: ["0,95.", "0,05.", "0,25.", "0,50.", "0,75."],
+    gabarito: 'D',
+    explicacao: "Gabarito oficial definitivo: D. Se a variância do estimador é 0,0025 = p(1-p)/100, então p(1-p) = 0,25, cuja solução é p = 0,5 — conforme confirmado pelo gabarito oficial.",
+    erroComum: 'Errar a aplicação direta da fórmula.',
+    conceito: 'Estatística',
+    armadilha: 'A banca troca parâmetros das fórmulas estatísticas.',
+    estrategia: 'Identificar a fórmula correta e substituir os valores com cuidado.',
+  }),
+  itemPcro2022({
+    numero: 34, disciplinaId: 'raciocinio-logico', disciplinaNome: 'Estatística',
+    topicoId: 'pcro2022-esp-q34', topicoNome: 'Estatística — questões oficiais PC/RO 2022',
+    enunciado: "Um andarilho pode chegar a determinado destino (C) partindo de uma origem A ou B. A probabilidade de ele chegar em C a partir de A é representada pela probabilidade condicional \u000e\u000f|\u0011\u0012 \u0004 0,3, enquanto a probabilidade de ele chegar em C a partir de B é representada pela probabilidade condicional \u000e\u000f|\u0014\u0012 \u0004 0,2. Considerando-se a situação hipotética apresentada, e ainda que \u000e\u0011\u0012 \u0004 \u000e\u0014\u0012 \u0004 0,5, é correto afirmar que \u000e\u000f\u0012 é igual a",
+    alternativas: ["0,25.", "0,30.", "1,00.", "0,50.", "0,75."],
+    gabarito: 'A',
+    explicacao: "Gabarito oficial definitivo: A. Pela probabilidade total: P(C) = P(C|A).P(A) + P(C|B).P(B) = 0,3.0,5 + 0,2.0,5 = 0,25 — conforme confirmado pelo gabarito oficial.",
+    erroComum: 'Errar a aplicação direta da fórmula.',
+    conceito: 'Estatística',
+    armadilha: 'A banca troca parâmetros das fórmulas estatísticas.',
+    estrategia: 'Identificar a fórmula correta e substituir os valores com cuidado.',
+  }),
+  itemPcro2022({
+    numero: 35, disciplinaId: 'raciocinio-logico', disciplinaNome: 'Estatística',
+    topicoId: 'pcro2022-esp-q35', topicoNome: 'Estatística — questões oficiais PC/RO 2022',
+    enunciado: "Caso uma amostra aleatória simples (com reposição) de tamanho \u0003 \u0004 400 seja retirada de uma população com média desconhecida e desvio padrão 6, então o erro padrão da média amostral será igual a",
+    alternativas: ["6.", "0,3.", "1,8.", "1.", "0,9."],
+    gabarito: 'B',
+    explicacao: "Gabarito oficial definitivo: B. O erro padrão da média amostral é σ/√n = 6/√400 = 6/20 = 0,3 — conforme confirmado pelo gabarito oficial.",
+    erroComum: 'Errar a aplicação direta da fórmula.',
+    conceito: 'Estatística',
+    armadilha: 'A banca troca parâmetros das fórmulas estatísticas.',
+    estrategia: 'Identificar a fórmula correta e substituir os valores com cuidado.',
+  }),
+  itemPcro2022({
+    numero: 36, disciplinaId: 'informatica', disciplinaNome: 'Informática',
+    topicoId: 'pcro2022-esp-q36', topicoNome: 'Informática — questões oficiais PC/RO 2022',
+    enunciado: "O dispositivo utilizado para se criar uma DMZ (zona desmilitarizada) e para se oferecer mais segurança ao ambiente de rede é chamado de",
+    alternativas: ["firewall.", "antivírus.", "arpanet.", ".mil.", "servidor."],
+    gabarito: 'A',
+    explicacao: "Gabarito oficial definitivo: A. O firewall é o dispositivo utilizado para criar uma DMZ e oferecer mais segurança ao ambiente de rede.",
+    erroComum: 'Confundir firewall com antivírus.',
+    conceito: 'Informática',
+    armadilha: 'A banca mistura dispositivos de rede com softwares de proteção.',
+    estrategia: 'Associar DMZ sempre a firewall/perímetro de rede.',
+  }),
+];
+
 
 
 
@@ -69965,6 +70016,7 @@ export const QUESTOES_REAIS_OFICIAIS: Questao[] = [
   ...QUESTOES_REAIS_PCRO_2022_ESP_PENAL_CONST,
   ...QUESTOES_REAIS_PCRO_2022_ESP_ADM_ML,
   ...QUESTOES_REAIS_PCRO_2022_ESP_INF_ADM_CONTAB,
+  ...QUESTOES_REAIS_PCRO_2022_ESP_ESTAT_INF,
   ...QUESTOES_REAIS_PCAL_2021_ESCRIVAO,
   ...QUESTOES_REAIS_PMAL_2018_I114_I120,
   ...QUESTOES_REAIS_PMAL_2018_I93_I113,
