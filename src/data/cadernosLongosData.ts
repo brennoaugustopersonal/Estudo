@@ -21,6 +21,7 @@ import {
   QUESTOES_REAIS_FGV_CBMERJ_2022_Q16_Q30,
   QUESTOES_REAIS_FGV_CBMERJ_2022_Q69_Q89_SEM_FIGURA,
   QUESTOES_REAIS_FGV_CBMERJ_2022_Q70_Q88_FIGURAS,
+  QUESTOES_REAIS_FGV_CBMERJ_2022_Q90_Q100,
   QUESTOES_REAIS_FGV_PCMA_2012_Q1_Q10,
   QUESTOES_REAIS_FGV_PCMA_2012_PERITO_Q1_Q10,
   QUESTOES_REAIS_FGV_PCMA_2012_PERITO_Q11_Q20,
@@ -549,6 +550,15 @@ function paragrafosTextoBasePorNumero(
 }
 
 const CADERNOS_COMPLETOS_RAW: CadernoCompletoRaw[] = [
+  {
+    id: 'caderno-real-fgv-cbmerj2022-q90-q100', concursoId: 'pcma-investigador',
+    titulo: 'Simulado Real FGV CBMERJ Cadete 2022 — questões oficiais 90 a 100',
+    subtitulo: 'Recorte oficial verificado da prova FGV CBMERJ Cadete BM 2022 Tipo 1 Branca: República Velha, Língua Inglesa com texto-base oficial e Sociologia.',
+    banca: 'FGV', anoReferencia: 2022, formato: 'MULTIPLA_ESCOLHA', duracaoMinutos: 35, fatorPenalidade: 0, notaCortePercentual: 50,
+    textosBase: [{ id: 'txt-cbmerj2022-final', titulo: 'Recorte oficial q90–100', referencia: 'Caderno oficial FGV CBMERJ Cadete 2022 — História, Inglês e Sociologia', categoria: 'PORTUGUES', paragrafos: ['As questões 91 a 95 dependem do texto oficial sobre tecnologias de combate a incêndios, reproduzido integralmente em cada questão. As demais abordam a política do café com leite, direitos humanos e sociologia.'] }],
+    blocos: [{ id: 'bloco-real-fgv-cbmerj2022-q90-q100', nome: 'Questões 90–100 — História, Inglês e Sociologia', descricao: 'Café com leite, interpretação de texto em inglês e sociologia.', notaMinimaBloco: 5, questoesIds: Array.from({ length: 11 }, (_, i) => `real-fgvcbmerj2022-q${i + 90}`) }],
+    questoes: QUESTOES_REAIS_FGV_CBMERJ_2022_Q90_Q100.map((q) => ({ ...q, blocoId: 'bloco-real-fgv-cbmerj2022-q90-q100' })),
+  },
   {
     id: 'caderno-real-fgv-cbmerj2022-q69-q89', concursoId: 'pcma-investigador',
     titulo: 'Simulado Real FGV CBMERJ Cadete 2022 — questões oficiais 69 a 89',
