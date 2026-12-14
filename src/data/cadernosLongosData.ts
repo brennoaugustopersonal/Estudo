@@ -9329,9 +9329,58 @@ const CADERNOS_COMPLETOS_RAW: CadernoCompletoRaw[] = [
     duracaoMinutos: 56,
     fatorPenalidade: 1,
     notaCortePercentual: 50,
-    textosBase: [],
+    textosBase: [
+      {
+        id: 'txt-pcdf2019esc-t1',
+        titulo: 'Texto I — Nova Iorque e a redução da criminalidade',
+        referencia: 'Internet: <www.bbc.com> (com adaptações) · PCDF Escrivão 2019/2021',
+        categoria: 'PORTUGUES',
+        paragrafos: paragrafosTextoBasePorNumero(QUESTOES_REAIS_PCDF_2019ESC_CB_I1_I32, 1),
+      },
+      {
+        id: 'txt-pcdf2019esc-t2',
+        titulo: 'Texto II — Moral patriarcal e feminicídio',
+        referencia: 'Débora Diniz, 2014 (com adaptações) · PCDF Escrivão 2019/2021',
+        categoria: 'PORTUGUES',
+        paragrafos: paragrafosTextoBasePorNumero(QUESTOES_REAIS_PCDF_2019ESC_CB_I1_I32, 6),
+      },
+      {
+        id: 'txt-pcdf2019esc-t3',
+        titulo: 'Texto III — Noturno Amarelo (Lygia Fagundes Telles)',
+        referencia: 'Lygia Fagundes Telles, 1981 (com adaptações) · PCDF Escrivão 2019/2021',
+        categoria: 'PORTUGUES',
+        paragrafos: paragrafosTextoBasePorNumero(QUESTOES_REAIS_PCDF_2019ESC_CB_I1_I32, 16),
+      },
+      {
+        id: 'txt-pcdf2019esc-te1',
+        titulo: 'Text IV — Cops Mentoring Kids (Hollywood Police Department)',
+        referencia: 'Internet: <https://leb.fbi.gov> (adapted) · PCDF Escrivão 2019/2021',
+        categoria: 'PORTUGUES',
+        paragrafos: paragrafosTextoBasePorNumero(QUESTOES_REAIS_PCDF_2019ESC_CB_I1_I32, 23),
+      },
+      {
+        id: 'txt-pcdf2019esc-te2',
+        titulo: 'Text V — Stress and hair graying',
+        referencia: 'Internet: <www.nytimes.com> (adapted) · PCDF Escrivão 2019/2021',
+        categoria: 'PORTUGUES',
+        paragrafos: paragrafosTextoBasePorNumero(QUESTOES_REAIS_PCDF_2019ESC_CB_I1_I32, 28),
+      },
+    ],
     blocos: [{ id: 'bloco-real-pcdf2019esc-cb-i1-i32', nome: 'Itens 1–32 — Português e inglês', descricao: 'Interpretação de texto e aspectos linguísticos em três textos de português e dois de inglês.', notaMinimaBloco: 14, questoesIds: QUESTOES_REAIS_PCDF_2019ESC_CB_I1_I32.map((q) => q.id) }],
-    questoes: QUESTOES_REAIS_PCDF_2019ESC_CB_I1_I32.map((q) => ({ ...q, blocoId: 'bloco-real-pcdf2019esc-cb-i1-i32' })),
+    questoes: QUESTOES_REAIS_PCDF_2019ESC_CB_I1_I32.map((q) => ({
+      ...q,
+      blocoId: 'bloco-real-pcdf2019esc-cb-i1-i32',
+      textoBaseId:
+        (q.numeroOriginal ?? 0) <= 4
+          ? 'txt-pcdf2019esc-t1'
+          : (q.numeroOriginal ?? 0) <= 14
+            ? 'txt-pcdf2019esc-t2'
+            : (q.numeroOriginal ?? 0) <= 22
+              ? 'txt-pcdf2019esc-t3'
+              : (q.numeroOriginal ?? 0) <= 27
+                ? 'txt-pcdf2019esc-te1'
+                : 'txt-pcdf2019esc-te2',
+    })),
   },
 
 ];
