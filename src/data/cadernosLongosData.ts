@@ -175,6 +175,7 @@ import {
   QUESTOES_REAIS_PMAL_2017_CB_I21_I40,
   QUESTOES_REAIS_PMAL_2017_CB_I41_I50,
   QUESTOES_REAIS_PMAL_2017_ESP_I51_I70,
+  QUESTOES_REAIS_PMAL_2017_ESP_I71_I90,
   QUESTOES_REAIS_PCGO_2016_ESP_Q51_Q60,
   QUESTOES_REAIS_PCGO_2016_CG_Q41_Q50,
   QUESTOES_REAIS_PCGO_2016_CG_Q31_Q40_VALIDAS,
@@ -7992,6 +7993,24 @@ const CADERNOS_COMPLETOS_RAW: CadernoCompletoRaw[] = [
     textosBase: [{ id: 'txt-real-pmscoficial2023-q1-q10-autoportante', titulo: 'Questões 1–10 — Constitucional e Administrativo', referencia: 'Caderno oficial Cebraspe PM/SC 2023 — Oficial', categoria: 'LEGISLACAO_ESPECIAL', paragrafos: ['Recorte oficial das questões 1 a 10 da prova objetiva do Curso de Formação de Oficiais da PM/SC.', 'Gabarito definitivo oficial conferido por coordenadas no PDF da banca; q16 e q68 são anuladas em blocos posteriores e não entram neste recorte.'] }],
     blocos: [{ id: 'bloco-real-pmscoficial2023-q1-q10', nome: 'Questões 1–10 — Constitucional e Administrativo', descricao: 'Segurança pública, direitos fundamentais, direitos políticos, estado excepcional, competências presidenciais, improbidade e atos administrativos.', notaMinimaBloco: 5, questoesIds: QUESTOES_REAIS_PMSC_2023_OFICIAL_Q1_Q10.map((q) => q.id) }],
     questoes: QUESTOES_REAIS_PMSC_2023_OFICIAL_Q1_Q10.map((q) => ({ ...q, textoBaseId: 'txt-real-pmscoficial2023-q1-q10-autoportante', blocoId: 'bloco-real-pmscoficial2023-q1-q10' })),
+  },
+  {
+    id: 'caderno-real-pmal2017-esp-i71-i90', concursoId: 'pcma-investigador', titulo: 'Simulado Real PM/AL Soldado 2017 — Específicos itens 71 a 90',
+    subtitulo: 'Recorte oficial verificado Cebraspe; item 81 excluído por anulação oficial.',
+    banca: 'CEBRASPE / CESPE', anoReferencia: 2017, formato: 'CERTO_ERRADO', duracaoMinutos: 38, fatorPenalidade: 1, notaCortePercentual: 50,
+    textosBase: [
+      { id: 'txt-real-pmal2017-esp-antonio', titulo: 'Situação de Antônio — comunicação de homicídio', referencia: 'Caderno oficial Cebraspe PM/AL 2017 — Conhecimentos Específicos', categoria: 'LEGISLACAO_ESPECIAL', paragrafos: ['Antônio, depois de presenciar um homicídio que ocorreu próximo de sua residência, foi à delegacia de polícia mais próxima e comunicou o crime à autoridade policial, por escrito.', 'A respeito dessa situação hipotética e de aspectos legais a ela relacionados, julgue os itens a seguir.'] },
+      { id: 'txt-real-pmal2017-esp-i71-i90-autoportante', titulo: 'Itens 76–90 — comandos autoportantes', referencia: 'Caderno oficial Cebraspe PM/AL 2017 — Conhecimentos Específicos', categoria: 'LEGISLACAO_ESPECIAL', paragrafos: ['Itens autoportantes de ação penal, direitos fundamentais, organização do Estado e defesa do Estado transcritos integralmente nos respectivos enunciados.'] },
+    ],
+    blocos: [
+      { id: 'bloco-real-pmal2017-esp-i71-i80', nome: 'Itens 71–80 — Processo Penal', descricao: 'Inquérito policial e ação penal.', notaMinimaBloco: 5, questoesIds: QUESTOES_REAIS_PMAL_2017_ESP_I71_I90.filter((q) => (q.numeroOriginal ?? 0) <= 80).map((q) => q.id) },
+      { id: 'bloco-real-pmal2017-esp-i82-i90', nome: 'Itens 82–90 — Direito Constitucional', descricao: 'Direitos fundamentais, organização do Estado e defesa do Estado; item 81 anulado.', notaMinimaBloco: 4, questoesIds: QUESTOES_REAIS_PMAL_2017_ESP_I71_I90.filter((q) => (q.numeroOriginal ?? 0) >= 82).map((q) => q.id) },
+    ],
+    questoes: QUESTOES_REAIS_PMAL_2017_ESP_I71_I90.map((q) => ({
+      ...q,
+      textoBaseId: (q.numeroOriginal ?? 0) <= 75 ? 'txt-real-pmal2017-esp-antonio' : 'txt-real-pmal2017-esp-i71-i90-autoportante',
+      blocoId: (q.numeroOriginal ?? 0) <= 80 ? 'bloco-real-pmal2017-esp-i71-i80' : 'bloco-real-pmal2017-esp-i82-i90',
+    })),
   },
   {
     id: 'caderno-real-pmal2017-esp-i51-i70', concursoId: 'pcma-investigador', titulo: 'Simulado Real PM/AL Soldado 2017 — Específicos itens 51 a 70',
