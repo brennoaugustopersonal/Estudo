@@ -154,6 +154,7 @@ import {
   QUESTOES_REAIS_PCSE_2021_ESCRIVAO_Q51_Q70_VALIDAS,
   QUESTOES_REAIS_PCSE_2021_ESCRIVAO_Q71_Q90_VALIDAS,
   QUESTOES_REAIS_PCSE_2021_ESCRIVAO_Q91_Q100_VALIDAS,
+  QUESTOES_REAIS_PCMA_2017_DELEGADO_Q41_Q50_VALIDAS,
   QUESTOES_REAIS_PCMA_2017_DELEGADO_Q31_Q40_VALIDAS,
   QUESTOES_REAIS_PCMA_2017_DELEGADO_Q21_Q30_VALIDAS,
   QUESTOES_REAIS_PCMA_2017_DELEGADO_Q11_Q20_VALIDAS,
@@ -7797,6 +7798,14 @@ const CADERNOS_COMPLETOS_RAW: CadernoCompletoRaw[] = [
     textosBase: [{ id: 'txt-real-pcse2021-escrivao-q91-q100', titulo: 'Itens 91 a 100', referencia: 'Caderno oficial Cebraspe PC/SE 2021 — Escrivão, Conhecimentos Específicos', categoria: 'LEGISLACAO_ESPECIAL', paragrafos: ['Todos os itens 91–100 são válidos no gabarito definitivo.', 'Comandos oficiais de princípios, gestão documental e aspectos diversos foram vinculados aos itens.', 'Gabarito definitivo oficial conferido visualmente no PDF da banca.'] }],
     blocos: [{ id: 'bloco-real-pcse2021-escrivao-q91-q100', nome: 'Itens 91–100 — Arquivologia', descricao: 'Valores documentais, NOBRADE, classificação, protocolo, aquisição, tipologia e SIGAD.', notaMinimaBloco: 5, questoesIds: QUESTOES_REAIS_PCSE_2021_ESCRIVAO_Q91_Q100_VALIDAS.map((q) => q.id) }],
     questoes: QUESTOES_REAIS_PCSE_2021_ESCRIVAO_Q91_Q100_VALIDAS.map((q) => ({ ...q, textoBaseId: 'txt-real-pcse2021-escrivao-q91-q100', blocoId: 'bloco-real-pcse2021-escrivao-q91-q100' })),
+  },
+  {
+    id: 'caderno-real-pcma2017-delegado-q41-q50', concursoId: 'pcma-investigador', titulo: 'Simulado Real PC/MA Delegado 2017 — q41 a q50 válidas',
+    subtitulo: 'Recorte oficial verificado Cebraspe; questão 47 anulada oficialmente.',
+    banca: 'CEBRASPE / CESPE', anoReferencia: 2017, formato: 'MULTIPLA_ESCOLHA', duracaoMinutos: 18, fatorPenalidade: 0, notaCortePercentual: 50,
+    textosBase: [{ id: 'txt-real-pcma2017-delegado-q41-q50-autoportante', titulo: 'Questões válidas 41–50 — Itens autoportantes', referencia: 'Caderno oficial Cebraspe PC/MA Delegado 2017', categoria: 'LEGISLACAO_ESPECIAL', paragrafos: ['Recorte oficial das questões válidas 41 a 50.', 'A questão 47 foi anulada no gabarito definitivo oficial e não entra no cálculo.', 'Os gabaritos foram conferidos contra o gabarito definitivo oficial.'] }],
+    blocos: [{ id: 'bloco-real-pcma2017-delegado-q41-q50', nome: 'Questões válidas 41–50 — Constitucional e Medicina Legal', descricao: 'Ordem econômica, direitos fundamentais, exames cadavéricos, vestígios sexológicos e imputabilidade.', notaMinimaBloco: 4, questoesIds: QUESTOES_REAIS_PCMA_2017_DELEGADO_Q41_Q50_VALIDAS.map((q) => q.id) }],
+    questoes: QUESTOES_REAIS_PCMA_2017_DELEGADO_Q41_Q50_VALIDAS.map((q) => ({ ...q, textoBaseId: 'txt-real-pcma2017-delegado-q41-q50-autoportante', blocoId: 'bloco-real-pcma2017-delegado-q41-q50' })),
   },
   {
     id: 'caderno-real-pcma2017-delegado-q31-q40', concursoId: 'pcma-investigador', titulo: 'Simulado Real PC/MA Delegado 2017 — q31 a q40',
