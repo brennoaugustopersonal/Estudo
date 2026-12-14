@@ -196,6 +196,7 @@ import {
   QUESTOES_REAIS_PMAL_2018_CB_I1_I22,
   QUESTOES_REAIS_PMAL_2018_I23_I42,
   QUESTOES_REAIS_PMAL_2018_I43_I62,
+  QUESTOES_REAIS_PMAL_2018_I63_I92,
   QUESTOES_REAIS_PMPA_2023_CFO_CB_Q1_Q10,
   QUESTOES_REAIS_PMPA_2023_CFO_CB_Q11_Q20,
   QUESTOES_REAIS_PMPA_2023_CFO_ESP_Q22_Q35,
@@ -557,6 +558,15 @@ function paragrafosTextoBasePorNumero(
 }
 
 const CADERNOS_COMPLETOS_RAW: CadernoCompletoRaw[] = [
+  {
+    id: 'caderno-real-pmal2018-direito-adm-const-penal', concursoId: 'pcma-investigador',
+    titulo: 'Simulado Real Cebraspe PM/AL Soldado 2018 — Administrativo, Constitucional e Processual Penal',
+    subtitulo: 'Recorte oficial verificado da prova Cebraspe PM/AL Soldado Combatente 2018: itens válidos 63–92, excluídos os itens 64 e 85, anulados oficialmente. Gabarito definitivo conferido item a item.',
+    banca: 'CEBRASPE / CESPE', anoReferencia: 2018, formato: 'CERTO_ERRADO', duracaoMinutos: 50, fatorPenalidade: 1, notaCortePercentual: 50,
+    textosBase: [{ id: 'txt-pmal2018-dir', titulo: 'Bloco de Direito — PM/AL 2018', referencia: 'Caderno oficial PM/AL 2018', categoria: 'PORTUGUES', paragrafos: ['Os itens abrangem administração pública, direitos e garantias fundamentais, organização do Estado, segurança pública, inquérito policial e ação penal.'] }],
+    blocos: [{ id: 'bloco-pmal2018-direito', nome: 'Direito Administrativo, Constitucional e Processual Penal', descricao: 'Administração pública, direitos fundamentais, organização do Estado, inquérito e ação penal.', notaMinimaBloco: 5, questoesIds: QUESTOES_REAIS_PMAL_2018_I63_I92.map((q) => q.id) }],
+    questoes: QUESTOES_REAIS_PMAL_2018_I63_I92.map((q) => ({ ...q, blocoId: 'bloco-pmal2018-direito' })),
+  },
   {
     id: 'caderno-real-pmal2018-geografia-atualidades', concursoId: 'pcma-investigador',
     titulo: 'Simulado Real Cebraspe PM/AL Soldado 2018 — Geografia e Atualidades',
