@@ -507,6 +507,7 @@ import {
   QUESTOES_REAIS_PRF_2018_I71_I74_VALIDAS,
   QUESTOES_REAIS_PRF_2021_ING_I2_I8,
   PRF2021_ING_TEXTO,
+  QUESTOES_REAIS_PCDF_2020_AGENTE_ESP_I51_I76,
 } from './questoesReaisOficiais';
 
 type QuestaoCadernoRaw = Omit<
@@ -9196,6 +9197,22 @@ const CADERNOS_COMPLETOS_RAW: CadernoCompletoRaw[] = [
     textosBase: [{ id: 'txt-real-prf2021-ing-texas', titulo: 'Texto — Energy crisis in Texas (CNN, adaptado)', referencia: 'Caderno oficial Cebraspe PRF 2021 — Língua Inglesa, itens 1 a 8', categoria: 'PORTUGUES', paragrafos: PRF2021_ING_TEXTO.split(/\n\n+/) }],
     blocos: [{ id: 'bloco-real-prf2021-ing', nome: 'Itens válidos 2–8 — Língua Inglesa', descricao: 'Interpretação do texto sobre a crise energética no Texas.', notaMinimaBloco: 3.5, questoesIds: QUESTOES_REAIS_PRF_2021_ING_I2_I8.map((q) => q.id) }],
     questoes: QUESTOES_REAIS_PRF_2021_ING_I2_I8.map((q) => ({ ...q, textoBaseId: 'txt-real-prf2021-ing-texas', blocoId: 'bloco-real-prf2021-ing' })),
+  },
+
+  {
+    id: 'caderno-real-pcdf2020ag-esp-i51-i76',
+    concursoId: 'pcma-investigador',
+    titulo: 'Simulado Real PCDF Agente 2020 — específicos itens válidos 51 a 76',
+    subtitulo: 'Recorte oficial verificado Cebraspe da prova PCDF Agente 2020/2021: administrativo, constitucional, penal e processual penal, com justificativas oficiais da banca. Itens 59 e 71 excluídos por anulação oficial.',
+    banca: 'CEBRASPE / CESPE',
+    anoReferencia: 2021,
+    formato: 'CERTO_ERRADO',
+    duracaoMinutos: 48,
+    fatorPenalidade: 1,
+    notaCortePercentual: 50,
+    textosBase: [],
+    blocos: [{ id: 'bloco-real-pcdf2020ag-i51-i76', nome: 'Itens válidos 51–76 — Administrativo, constitucional e penal', descricao: 'Lei 8.112, licitações, direitos fundamentais, segurança pública, penal e processual penal.', notaMinimaBloco: 12, questoesIds: QUESTOES_REAIS_PCDF_2020_AGENTE_ESP_I51_I76.map((q) => q.id) }],
+    questoes: QUESTOES_REAIS_PCDF_2020_AGENTE_ESP_I51_I76.map((q) => ({ ...q, blocoId: 'bloco-real-pcdf2020ag-i51-i76' })),
   },
 
 ];
