@@ -167,6 +167,7 @@ import {
   QUESTOES_REAIS_PMSC_2023_SOLDADO_Q21_Q30,
   QUESTOES_REAIS_PMSC_2023_SOLDADO_Q31_Q40,
   QUESTOES_REAIS_PMSC_2023_SOLDADO_Q41_Q58,
+  QUESTOES_REAIS_PMSC_2023_OFICIAL_Q1_Q10,
   QUESTOES_REAIS_PMPA_2023_CFP_Q1_Q20,
   QUESTOES_REAIS_PMPA_2023_CFP_Q21_Q40,
   QUESTOES_REAIS_PMPA_2023_CFP_Q41_Q60,
@@ -444,7 +445,7 @@ import {
 import { CADERNOS_COMPLETOS_DATA } from '../data/cadernosLongosData';
 
 test('questões reais oficiais possuem procedência, gabarito e comentário por alternativa', () => {
-  assert.equal(QUESTOES_REAIS_OFICIAIS.length, 4760);
+  assert.equal(QUESTOES_REAIS_OFICIAIS.length, 4770);
   assert.ok(QUESTOES_REAIS_OFICIAIS.every((q) => q.tipo === 'REAL'));
   assert.ok(QUESTOES_REAIS_OFICIAIS.every((q) => q.fonteOficialUrl.startsWith('https://')));
   assert.ok(QUESTOES_REAIS_OFICIAIS.every((q) => q.explicacao.length > 40));
@@ -453,7 +454,7 @@ test('questões reais oficiais possuem procedência, gabarito e comentário por 
   assert.ok(QUESTOES_REAIS_OFICIAIS.every((q) => idsBanco.has(q.id)), 'todas as questões reais devem entrar no banco geral');
   assert.equal(
     QUESTOES_DATA.filter((q) => q.tipo === 'REAL').length,
-    4760,
+    4770,
     'somente questões com caderno e gabarito oficial verificados podem permanecer como REAL'
   );
 
@@ -1919,3 +1920,7 @@ assert.deepEqual(QUESTOES_REAIS_PCPB_2021_ESCRIVAO_ESP_Q41_Q60_VALIDAS.map((q) =
 
 assert.deepEqual(QUESTOES_REAIS_PCPB_2021_ESCRIVAO_ESP_Q61_Q80_VALIDAS.map((q) => q.numeroOriginal), [61,62,63,64,65,66,67,68,69,70,71,72,73,74,75,76,77,78,79,80]);
 assert.deepEqual(QUESTOES_REAIS_PCPB_2021_ESCRIVAO_ESP_Q61_Q80_VALIDAS.map((q) => q.gabaritoOficial), ['B','A','D','C','E','B','E','A','A','C','D','E','A','E','D','E','C','C','E','C']);
+
+assert.deepEqual(QUESTOES_REAIS_PMSC_2023_OFICIAL_Q1_Q10.map((q) => q.numeroOriginal), [1,2,3,4,5,6,7,8,9,10]);
+assert.deepEqual(QUESTOES_REAIS_PMSC_2023_OFICIAL_Q1_Q10.map((q) => q.gabaritoOficial), ['D','B','D','E','B','C','B','A','C','C']);
+assert.ok(CADERNOS_COMPLETOS_DATA.some((c) => c.id === 'caderno-real-pmscoficial2023-q1-q10' && c.questoes.length === 10));
