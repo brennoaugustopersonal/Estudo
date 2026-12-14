@@ -278,6 +278,7 @@ import {
   QUESTOES_REAIS_PCRJ_2021_DELEGADO_Q91_Q100_VALIDAS,
   QUESTOES_REAIS_PCMA_2017_DELEGADO_Q91_Q100_VALIDAS,
   QUESTOES_REAIS_PCGO_2016_ESP_Q61_Q70,
+  QUESTOES_REAIS_PCGO_2016_ESCRIVAO_ESP_Q51_Q70,
   QUESTOES_REAIS_PCGO_2016_ESP_Q51_Q60,
   QUESTOES_REAIS_PCGO_2016_CG_Q41_Q50,
   QUESTOES_REAIS_PCGO_2016_CG_Q31_Q40_VALIDAS,
@@ -456,7 +457,7 @@ import {
 import { CADERNOS_COMPLETOS_DATA } from '../data/cadernosLongosData';
 
 test('questões reais oficiais possuem procedência, gabarito e comentário por alternativa', () => {
-  assert.equal(QUESTOES_REAIS_OFICIAIS.length, 4912);
+  assert.equal(QUESTOES_REAIS_OFICIAIS.length, 4932);
   assert.ok(QUESTOES_REAIS_OFICIAIS.every((q) => q.tipo === 'REAL'));
   assert.ok(QUESTOES_REAIS_OFICIAIS.every((q) => q.fonteOficialUrl.startsWith('https://')));
   assert.ok(QUESTOES_REAIS_OFICIAIS.every((q) => q.explicacao.length > 40));
@@ -465,7 +466,7 @@ test('questões reais oficiais possuem procedência, gabarito e comentário por 
   assert.ok(QUESTOES_REAIS_OFICIAIS.every((q) => idsBanco.has(q.id)), 'todas as questões reais devem entrar no banco geral');
   assert.equal(
     QUESTOES_DATA.filter((q) => q.tipo === 'REAL').length,
-    4912,
+    4932,
     'somente questões com caderno e gabarito oficial verificados podem permanecer como REAL'
   );
 
@@ -561,6 +562,8 @@ test('questões reais oficiais possuem procedência, gabarito e comentário por 
   assert.deepEqual(QUESTOES_REAIS_PCGO_2016_ESP_Q51_Q60.map((q) => q.gabaritoOficial), ['C','B','B','D','B','E','E','A','E','A']);
   assert.deepEqual(QUESTOES_REAIS_PCGO_2016_ESP_Q61_Q70.map((q) => q.numeroOriginal), [61,62,63,64,65,66,67,68,69,70]);
   assert.deepEqual(QUESTOES_REAIS_PCGO_2016_ESP_Q61_Q70.map((q) => q.gabaritoOficial), ['C','C','D','B','E','C','C','C','C','E']);
+  assert.deepEqual(QUESTOES_REAIS_PCGO_2016_ESCRIVAO_ESP_Q51_Q70.map((q) => q.numeroOriginal), [51,52,53,54,55,56,57,58,59,60,61,62,63,64,65,66,67,68,69,70]);
+  assert.deepEqual(QUESTOES_REAIS_PCGO_2016_ESCRIVAO_ESP_Q51_Q70.map((q) => q.gabaritoOficial), ['A','A','B','A','A','B','B','D','B','B','C','E','A','A','C','C','C','D','B','D']);
   assert.deepEqual(QUESTOES_REAIS_SDSPE_2016_CIENTIFICA_ESP_Q31_Q40_VALIDAS.map((q) => q.numeroOriginal), [32,33,34,35,37,38,40]);
   assert.deepEqual(QUESTOES_REAIS_SDSPE_2016_CIENTIFICA_ESP_Q31_Q40_VALIDAS.map((q) => q.gabaritoOficial), ['C','E','C','D','A','E','D']);
   assert.deepEqual(QUESTOES_REAIS_SDSPE_2016_CIENTIFICA_ESP_Q41_Q50.map((q) => q.numeroOriginal), [41,42,43,44,45,46,47,48,49,50]);

@@ -170,6 +170,7 @@ import {
   QUESTOES_REAIS_PCMA_2017_DELEGADO_Q91_Q100_VALIDAS,
   TEXTO_PCMA2017_DELEGADO_1A14AAA,
   QUESTOES_REAIS_PCGO_2016_ESP_Q61_Q70,
+  QUESTOES_REAIS_PCGO_2016_ESCRIVAO_ESP_Q51_Q70,
   QUESTOES_REAIS_PCGO_2016_ESP_Q51_Q60,
   QUESTOES_REAIS_PCGO_2016_CG_Q41_Q50,
   QUESTOES_REAIS_PCGO_2016_CG_Q31_Q40_VALIDAS,
@@ -7987,6 +7988,19 @@ const CADERNOS_COMPLETOS_RAW: CadernoCompletoRaw[] = [
     textosBase: [{ id: 'txt-real-pmscoficial2023-q1-q10-autoportante', titulo: 'Questões 1–10 — Constitucional e Administrativo', referencia: 'Caderno oficial Cebraspe PM/SC 2023 — Oficial', categoria: 'LEGISLACAO_ESPECIAL', paragrafos: ['Recorte oficial das questões 1 a 10 da prova objetiva do Curso de Formação de Oficiais da PM/SC.', 'Gabarito definitivo oficial conferido por coordenadas no PDF da banca; q16 e q68 são anuladas em blocos posteriores e não entram neste recorte.'] }],
     blocos: [{ id: 'bloco-real-pmscoficial2023-q1-q10', nome: 'Questões 1–10 — Constitucional e Administrativo', descricao: 'Segurança pública, direitos fundamentais, direitos políticos, estado excepcional, competências presidenciais, improbidade e atos administrativos.', notaMinimaBloco: 5, questoesIds: QUESTOES_REAIS_PMSC_2023_OFICIAL_Q1_Q10.map((q) => q.id) }],
     questoes: QUESTOES_REAIS_PMSC_2023_OFICIAL_Q1_Q10.map((q) => ({ ...q, textoBaseId: 'txt-real-pmscoficial2023-q1-q10-autoportante', blocoId: 'bloco-real-pmscoficial2023-q1-q10' })),
+  },
+  {
+    id: 'caderno-real-pcgo2016-escrivao-esp-q51-q70', concursoId: 'pcma-investigador', titulo: 'Simulado Real PC/GO Escrivão 2016 — Específicos q51 a q70',
+    subtitulo: 'Recorte oficial verificado Cebraspe, sem questões anuladas neste intervalo.',
+    banca: 'CEBRASPE / CESPE', anoReferencia: 2016, formato: 'MULTIPLA_ESCOLHA', duracaoMinutos: 40, fatorPenalidade: 0, notaCortePercentual: 50,
+    textosBase: [{ id: 'txt-real-pcgo2016-escrivao-esp-q51-q70-autoportante', titulo: 'Questões 51–70 — Conhecimentos Específicos do Escrivão', referencia: 'Caderno oficial Cebraspe PC/GO 2016 — cargo 2 Escrivão de Polícia Substituto', categoria: 'LEGISLACAO_ESPECIAL', paragrafos: ['Recorte oficial das questões 51 a 70 de Conhecimentos Específicos do cargo Escrivão de Polícia Substituto.', 'Gabarito definitivo oficial conferido visualmente. A questão 70 preserva a chave oficial e documenta tensão técnica sobre a classificação do flagrante.'] }],
+    blocos: [
+      { id: 'bloco-real-pcgo2016escrivao-q51-q55', nome: 'Questões 51–55 — Direito Constitucional', descricao: 'Fundamentos da República, direitos fundamentais, licitação, funções essenciais à justiça e controle interno.', notaMinimaBloco: 3, questoesIds: QUESTOES_REAIS_PCGO_2016_ESCRIVAO_ESP_Q51_Q70.filter((q) => q.numeroOriginal >= 51 && q.numeroOriginal <= 55).map((q) => q.id) },
+      { id: 'bloco-real-pcgo2016escrivao-q56-q60', nome: 'Questões 56–60 — Direito Administrativo', descricao: 'Impessoalidade, revogação, improbidade e controle da administração.', notaMinimaBloco: 3, questoesIds: QUESTOES_REAIS_PCGO_2016_ESCRIVAO_ESP_Q51_Q70.filter((q) => q.numeroOriginal >= 56 && q.numeroOriginal <= 60).map((q) => q.id) },
+      { id: 'bloco-real-pcgo2016escrivao-q61-q64', nome: 'Questões 61–64 — Direito Penal', descricao: 'Lei penal no tempo, crimes materiais e formais, peculato e contravenção penal.', notaMinimaBloco: 2, questoesIds: QUESTOES_REAIS_PCGO_2016_ESCRIVAO_ESP_Q51_Q70.filter((q) => q.numeroOriginal >= 61 && q.numeroOriginal <= 64).map((q) => q.id) },
+      { id: 'bloco-real-pcgo2016escrivao-q65-q70', nome: 'Questões 65–70 — Processo Penal e Legislação', descricao: 'Infiltração, inquérito, testemunhas, perícia, prisão temporária e flagrante.', notaMinimaBloco: 3, questoesIds: QUESTOES_REAIS_PCGO_2016_ESCRIVAO_ESP_Q51_Q70.filter((q) => q.numeroOriginal >= 65 && q.numeroOriginal <= 70).map((q) => q.id) },
+    ],
+    questoes: QUESTOES_REAIS_PCGO_2016_ESCRIVAO_ESP_Q51_Q70.map((q) => ({ ...q, textoBaseId: 'txt-real-pcgo2016-escrivao-esp-q51-q70-autoportante', blocoId: q.numeroOriginal <= 55 ? 'bloco-real-pcgo2016escrivao-q51-q55' : q.numeroOriginal <= 60 ? 'bloco-real-pcgo2016escrivao-q56-q60' : q.numeroOriginal <= 64 ? 'bloco-real-pcgo2016escrivao-q61-q64' : 'bloco-real-pcgo2016escrivao-q65-q70' })),
   },
   {
     id: 'caderno-real-pcgo2016-esp-q61-q70', concursoId: 'pcma-investigador', titulo: 'Simulado Real PC/GO 2016 — Esp q61 a q70',
