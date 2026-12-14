@@ -494,6 +494,7 @@ import {
   QUESTOES_REAIS_CDPLF_2026_CG_I61_I75_VALIDAS,
   QUESTOES_REAIS_CDPLF_2026_CG_I76_I90_VALIDAS,
   QUESTOES_REAIS_CDPLF_2026_ESP_I91_I110_VALIDAS,
+  QUESTOES_REAIS_CDPLF_2026_ESP_I111_I130_VALIDAS,
 } from './questoesReaisOficiais';
 
 type QuestaoCadernoRaw = Omit<
@@ -8955,6 +8956,15 @@ const CADERNOS_COMPLETOS_RAW: CadernoCompletoRaw[] = [
     ],
     blocos: [{ id: 'bloco-real-cdplf2026-esp-i91-i110', nome: 'Itens 91 a 110 — Penal e Processual Penal', descricao: 'Crimes contra a administração, concurso de agentes, lei penal no tempo e espaço, culpabilidade, juizados e prisões.', notaMinimaBloco: 9, questoesIds: QUESTOES_REAIS_CDPLF_2026_ESP_I91_I110_VALIDAS.map((q) => q.id) }],
     questoes: QUESTOES_REAIS_CDPLF_2026_ESP_I91_I110_VALIDAS.map((q) => ({ ...q, textoBaseId: (q.numeroOriginal ?? 0) <= 94 ? 'txt-real-cdplf2026-esp-luciana' : undefined, blocoId: 'bloco-real-cdplf2026-esp-i91-i110' })),
+  },
+
+  {
+    id: 'caderno-real-cdplf2026-esp-i111-i130', concursoId: 'pcma-investigador', titulo: 'Simulado Real CD/PLF 2026 — Específicos itens 111 a 130',
+    subtitulo: 'Recorte oficial verificado Cebraspe; itens 111, 112, 117 e 129 excluídos por anulação oficial. Abuso de autoridade, perícias e criminologia.',
+    banca: 'CEBRASPE / CESPE', anoReferencia: 2026, formato: 'CERTO_ERRADO', duracaoMinutos: 32, fatorPenalidade: 1, notaCortePercentual: 50,
+    textosBase: [],
+    blocos: [{ id: 'bloco-real-cdplf2026-esp-i111-i130', nome: 'Itens 113 a 130 — Abuso de autoridade, perícias e criminologia', descricao: 'Lei 13.869/2019, exames periciais, modelos de reação ao delito e teorias criminológicas.', notaMinimaBloco: 8, questoesIds: QUESTOES_REAIS_CDPLF_2026_ESP_I111_I130_VALIDAS.map((q) => q.id) }],
+    questoes: QUESTOES_REAIS_CDPLF_2026_ESP_I111_I130_VALIDAS.map((q) => ({ ...q, blocoId: 'bloco-real-cdplf2026-esp-i111-i130' })),
   },
 
 ];
