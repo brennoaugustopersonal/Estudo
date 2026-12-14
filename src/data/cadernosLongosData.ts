@@ -20,6 +20,7 @@ import {
   QUESTOES_REAIS_FGV_CBMERJ_2022_Q1_Q15,
   QUESTOES_REAIS_FGV_CBMERJ_2022_Q16_Q30,
   QUESTOES_REAIS_FGV_CBMERJ_2022_Q69_Q89_SEM_FIGURA,
+  QUESTOES_REAIS_FGV_CBMERJ_2022_Q70_Q88_FIGURAS,
   QUESTOES_REAIS_FGV_PCMA_2012_Q1_Q10,
   QUESTOES_REAIS_FGV_PCMA_2012_PERITO_Q1_Q10,
   QUESTOES_REAIS_FGV_PCMA_2012_PERITO_Q11_Q20,
@@ -550,12 +551,12 @@ function paragrafosTextoBasePorNumero(
 const CADERNOS_COMPLETOS_RAW: CadernoCompletoRaw[] = [
   {
     id: 'caderno-real-fgv-cbmerj2022-q69-q89', concursoId: 'pcma-investigador',
-    titulo: 'Simulado Real FGV CBMERJ Cadete 2022 — questões oficiais 69 a 89 (parte)',
-    subtitulo: 'Recorte oficial verificado da prova FGV CBMERJ Cadete BM 2022 Tipo 1 Branca: Geografia, História, Biologia e Atualidades. Itens 70, 81, 85 e 88 dependem de mapas/gráficos oficiais e entram na onda seguinte.',
+    titulo: 'Simulado Real FGV CBMERJ Cadete 2022 — questões oficiais 69 a 89',
+    subtitulo: 'Recorte oficial verificado da prova FGV CBMERJ Cadete BM 2022 Tipo 1 Branca: Geografia, História, Biologia e Atualidades. Itens 70, 81, 85 e 88 incluem os mapas/gráficos oficiais extraídos do caderno.',
     banca: 'FGV', anoReferencia: 2022, formato: 'MULTIPLA_ESCOLHA', duracaoMinutos: 50, fatorPenalidade: 0, notaCortePercentual: 50,
     textosBase: [{ id: 'txt-cbmerj2022-geo-hist', titulo: 'Recorte oficial q69–89', referencia: 'Caderno oficial FGV CBMERJ Cadete 2022 — Geografia, História e Atualidades', categoria: 'PORTUGUES', paragrafos: ['As questões abordam citologia, climatologia, recursos hídricos, cobertura florestal, nova ordem mundial, população, urbanização, agricultura familiar, mercado de trabalho, Renascimento, democracia clássica, fascismo, colonização, participação social e independência dos EUA.'] }],
-    blocos: [{ id: 'bloco-real-fgv-cbmerj2022-q69-q89', nome: 'Questões 69–89 — Geografia, História e Atualidades', descricao: 'Ciências humanas e atualidades.', notaMinimaBloco: 8, questoesIds: [69, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 82, 83, 84, 86, 87, 89].map((n) => `real-fgvcbmerj2022-q${n}`) }],
-    questoes: QUESTOES_REAIS_FGV_CBMERJ_2022_Q69_Q89_SEM_FIGURA.map((q) => ({ ...q, blocoId: 'bloco-real-fgv-cbmerj2022-q69-q89' })),
+    blocos: [{ id: 'bloco-real-fgv-cbmerj2022-q69-q89', nome: 'Questões 69–89 — Geografia, História e Atualidades', descricao: 'Ciências humanas e atualidades.', notaMinimaBloco: 8, questoesIds: [69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89].map((n) => `real-fgvcbmerj2022-q${n}`) }],
+    questoes: [...QUESTOES_REAIS_FGV_CBMERJ_2022_Q69_Q89_SEM_FIGURA, ...QUESTOES_REAIS_FGV_CBMERJ_2022_Q70_Q88_FIGURAS].sort((a, b) => (a.numeroOriginal || 0) - (b.numeroOriginal || 0)).map((q) => ({ ...q, blocoId: 'bloco-real-fgv-cbmerj2022-q69-q89' })),
   },
 
   {
