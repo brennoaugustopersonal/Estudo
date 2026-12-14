@@ -493,6 +493,7 @@ import {
   QUESTOES_REAIS_CDPLF_2026_CG_I49_I60_VALIDAS,
   QUESTOES_REAIS_CDPLF_2026_CG_I61_I75_VALIDAS,
   QUESTOES_REAIS_CDPLF_2026_CG_I76_I90_VALIDAS,
+  QUESTOES_REAIS_CDPLF_2026_ESP_I91_I110_VALIDAS,
 } from './questoesReaisOficiais';
 
 type QuestaoCadernoRaw = Omit<
@@ -8943,6 +8944,17 @@ const CADERNOS_COMPLETOS_RAW: CadernoCompletoRaw[] = [
     textosBase: [],
     blocos: [{ id: 'bloco-real-cdplf2026-cg-i76-i90', nome: 'Itens 76 a 90 — Licitações e Informática', descricao: 'Bens públicos, licitações, sistemas, segurança, redes, bancos de dados e IA.', notaMinimaBloco: 7, questoesIds: QUESTOES_REAIS_CDPLF_2026_CG_I76_I90_VALIDAS.map((q) => q.id) }],
     questoes: QUESTOES_REAIS_CDPLF_2026_CG_I76_I90_VALIDAS.map((q) => ({ ...q, blocoId: 'bloco-real-cdplf2026-cg-i76-i90' })),
+  },
+
+  {
+    id: 'caderno-real-cdplf2026-esp-i91-i110', concursoId: 'pcma-investigador', titulo: 'Simulado Real CD/PLF 2026 — Específicos itens 91 a 110',
+    subtitulo: 'Recorte oficial verificado Cebraspe; item 96 excluído por anulação oficial. Direito penal e processual penal.',
+    banca: 'CEBRASPE / CESPE', anoReferencia: 2026, formato: 'CERTO_ERRADO', duracaoMinutos: 38, fatorPenalidade: 1, notaCortePercentual: 50,
+    textosBase: [
+      { id: 'txt-real-cdplf2026-esp-luciana', titulo: 'Situação hipotética — Luciana', referencia: 'Reproduzida do caderno oficial Cebraspe CD/PLF 2026.', categoria: 'LEGISLACAO_ESPECIAL', paragrafos: ["Luciana, ocupante de cargo em comissão de direção no setor financeiro de um órgão público, autorizou o acesso de um subordinado ao sistema interno sem as cautelas exigidas. Em razão dessa falha, o subordinado desviou valores públicos para conta própria. Em decorrência do ocorrido, Luciana foi denunciada e, antes de sentença irrecorrível, promoveu a reparação integral do dano causado ao erário. Em outra ocasião, no exercício do cargo, Luciana recebeu, indevidamente, em sua conta pessoal, um depósito de valores públicos decorrente de erro de processamento. Ciente do equívoco, ela decidiu não comunicar o fato e permaneceu com a quantia depositada. Considerando a situação hipotética apresentada e os dispositivos do Código Penal relativos aos crimes contra a administração pública, bem como as consequências jurídicas da reparação do dano e da devolução do produto do ilícito, julgue os itens seguintes."] },
+    ],
+    blocos: [{ id: 'bloco-real-cdplf2026-esp-i91-i110', nome: 'Itens 91 a 110 — Penal e Processual Penal', descricao: 'Crimes contra a administração, concurso de agentes, lei penal no tempo e espaço, culpabilidade, juizados e prisões.', notaMinimaBloco: 9, questoesIds: QUESTOES_REAIS_CDPLF_2026_ESP_I91_I110_VALIDAS.map((q) => q.id) }],
+    questoes: QUESTOES_REAIS_CDPLF_2026_ESP_I91_I110_VALIDAS.map((q) => ({ ...q, textoBaseId: (q.numeroOriginal ?? 0) <= 94 ? 'txt-real-cdplf2026-esp-luciana' : undefined, blocoId: 'bloco-real-cdplf2026-esp-i91-i110' })),
   },
 
 ];
