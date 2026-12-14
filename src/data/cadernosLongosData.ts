@@ -499,6 +499,7 @@ import {
   QUESTOES_REAIS_CDPLF_2026_ESP_I151_I180_VALIDAS,
   QUESTOES_REAIS_PF_2021_ESCRIVAO_I115_I120,
   QUESTOES_REAIS_PF_2021_DELEGADO_I1_I20_VALIDAS,
+  QUESTOES_REAIS_PF_2021_DELEGADO_I21_I40,
 } from './questoesReaisOficiais';
 
 type QuestaoCadernoRaw = Omit<
@@ -9040,6 +9041,33 @@ const CADERNOS_COMPLETOS_RAW: CadernoCompletoRaw[] = [
     questoes: QUESTOES_REAIS_PF_2021_DELEGADO_I1_I20_VALIDAS.map((q) => ({
       ...q,
       blocoId: 'bloco-real-pf2021del-i1-i20',
+    })),
+  },
+
+  {
+    id: 'caderno-real-pf2021del-i21-i40',
+    concursoId: 'pf-agente',
+    titulo: 'Simulado Real PF 2021 Delegado — itens 21 a 40',
+    subtitulo: 'Recorte oficial verificado Cebraspe da prova de Delegado de Polícia Federal: constitucional, civil, processual civil e extradição.',
+    banca: 'CEBRASPE / CESPE',
+    anoReferencia: 2021,
+    formato: 'CERTO_ERRADO',
+    duracaoMinutos: 40,
+    fatorPenalidade: 1,
+    notaCortePercentual: 50,
+    textosBase: [],
+    blocos: [
+      {
+        id: 'bloco-real-pf2021del-i21-i40',
+        nome: 'Itens 21–40 — Constitucional, civil e processual',
+        descricao: 'STF, controle de constitucionalidade, domicílio, sociedades, jurisdição e extradição.',
+        notaMinimaBloco: 10,
+        questoesIds: QUESTOES_REAIS_PF_2021_DELEGADO_I21_I40.map((q) => q.id),
+      },
+    ],
+    questoes: QUESTOES_REAIS_PF_2021_DELEGADO_I21_I40.map((q) => ({
+      ...q,
+      blocoId: 'bloco-real-pf2021del-i21-i40',
     })),
   },
 
