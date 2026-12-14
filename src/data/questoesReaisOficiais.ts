@@ -1549,7 +1549,7 @@ export const QUESTOES_REAIS_PCMA_2018_ESCRIVAO: Questao[] = [
       `constitui ação autônoma de natureza constitucional, razão por que tem por princípios a celeridade, a formalidade e a gratuidade.`,
     ],
     gabarito: 'C',
-    explicacao: `Alternativa correta C conforme gabarito definitivo da banca: o habeas corpus pode prosperar quando a negativa da liberdade provisória se fundamenta nos mesmos elementos da preventiva já analisada, sem fundamentação autônoma. Mantido o entendimento oficial.`,
+    explicacao: `Alternativa correta C conforme gabarito definitivo da banca: o habeas corpus pode ser acolhido porque a decisão que indeferiu a liberdade provisória não demonstrou a presença dos requisitos legais para a manutenção da prisão preventiva (arts. 312 e 315 do CPP), limitando-se a fundamentos insuficientes — confissão e pena abstratamente considerada —, o que caracteriza constrangimento ilegal por falta de fundamentação adequada. Mantido o entendimento oficial.`,
     erroComum: `Confundir institutos jurídicos próximos ou requisitos legais específicos.`,
     conceito: `Direito Processual Penal conforme caderno oficial PC/MA APC 2018 — Escrivão.`,
     armadilha: `Alternativas com inversões conceituais ou exceções legais omitidas.`,
