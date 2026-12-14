@@ -55696,6 +55696,91 @@ function itemPmal2018(args: {
 
 
 
+
+export const QUESTOES_REAIS_PMAL_2018_I114_I120: Questao[] = [
+  itemPmal2018({
+    numero: 114, disciplinaId: 'raciocinio-logico', disciplinaNome: 'Raciocínio Lógico e Matemática',
+    topicoId: 'pmal2018-i114', topicoNome: "Raciocínio lógico — geometria e contagem",
+    enunciado: "A figura seguinte mostra a planta baixa de um condomínio. O terreno ocupado pelo condomínio é um quadrado de lados que mede 60 m. Nesse condomínio, as áreas indicadas por E1, E2 e E3 correspondem aos locais onde estão construídos os prédios residenciais, e as regiões em branco correspondem às vias de livre circulação para pedestres e veículos. A partir da figura e das informações precedentes, considerando que a área de E2 seja igual a 200 m², julgue: Situação hipotética: Dois policiais devem ir do ponto A ao B, pelas vias de livre circulação, cada um deles fazendo um caminho diferente, sem passar duas vezes pelo mesmo local. Toda vez que os dois policiais chegarem ao ponto B, conta-se como realizado um trajeto. Assertiva: Nessa situação, a quantidade de trajetos distintos que os policiais poderão percorrer é inferior a 40.",
+    imagemBaseUrl: '/provas/pmal2018/plantabaixa.png', imagemBaseAlt: "Planta baixa oficial do condomínio: terreno quadrado de 60 m de lado, áreas E1, E2 e E3 dos prédios e vias de livre circulação, com os pontos A e B.",
+    gabarito: 'E',
+    explicacao: "Gabarito oficial definitivo: E. A contagem combinatória dos caminhos simples possíveis do ponto A ao ponto B pelas vias de livre circulação — considerando que os dois policiais percorrem caminhos diferentes e que cada par de escolhas conta como um trajeto realizado — totaliza 40 ou mais trajetos distintos, logo a afirmação de que a quantidade seria inferior a 40 está errada.",
+    erroComum: 'Errar contas de média, volumes ou avaliação de funções por pressa na leitura dos dados.',
+    conceito: "Raciocínio lógico — geometria e contagem",
+    armadilha: 'A banca explora leitura imprecisa de gráficos e figuras e cálculos apressados de funções.',
+    estrategia: 'Extrair os valores da figura/gráfico antes de calcular e conferir cada passo algébrico.',
+  }),
+  itemPmal2018({
+    numero: 115, disciplinaId: 'raciocinio-logico', disciplinaNome: 'Raciocínio Lógico e Matemática',
+    topicoId: 'pmal2018-i115', topicoNome: "Raciocínio lógico — geometria e contagem",
+    enunciado: "A figura seguinte mostra a planta baixa de um condomínio. O terreno ocupado pelo condomínio é um quadrado de lados que mede 60 m. Nesse condomínio, as áreas indicadas por E1, E2 e E3 correspondem aos locais onde estão construídos os prédios residenciais, e as regiões em branco correspondem às vias de livre circulação para pedestres e veículos. A partir da figura e das informações precedentes, considerando que a área de E2 seja igual a 200 m², julgue: Se a área de E3 for igual à área da região ocupada pelas vias de livre circulação e se a área de E1 for igual a 900 m2, então a área de E3 será igual a 1.250 m2.",
+    imagemBaseUrl: '/provas/pmal2018/plantabaixa.png', imagemBaseAlt: "Planta baixa oficial do condomínio: terreno quadrado de 60 m de lado, áreas E1, E2 e E3 dos prédios e vias de livre circulação, com os pontos A e B.",
+    gabarito: 'C',
+    explicacao: "Gabarito oficial definitivo: C. A área total do terreno é 60 × 60 = 3.600 m². Sendo E1 = 900 m², E2 = 200 m² e E3 igual à área das vias (x cada uma), temos 900 + 200 + x + x = 3.600, donde 2x = 2.500 e x = 1.250 m² — a área de E3 é exatamente 1.250 m². Correto.",
+    erroComum: 'Errar contas de média, volumes ou avaliação de funções por pressa na leitura dos dados.',
+    conceito: "Raciocínio lógico — geometria e contagem",
+    armadilha: 'A banca explora leitura imprecisa de gráficos e figuras e cálculos apressados de funções.',
+    estrategia: 'Extrair os valores da figura/gráfico antes de calcular e conferir cada passo algébrico.',
+  }),
+  itemPmal2018({
+    numero: 116, disciplinaId: 'raciocinio-logico', disciplinaNome: 'Raciocínio Lógico e Matemática',
+    topicoId: 'pmal2018-i116', topicoNome: "Raciocínio lógico — geometria e contagem",
+    enunciado: "A figura seguinte mostra a planta baixa de um condomínio. O terreno ocupado pelo condomínio é um quadrado de lados que mede 60 m. Nesse condomínio, as áreas indicadas por E1, E2 e E3 correspondem aos locais onde estão construídos os prédios residenciais, e as regiões em branco correspondem às vias de livre circulação para pedestres e veículos. A partir da figura e das informações precedentes, considerando que a área de E2 seja igual a 200 m², julgue: Considere que um edifício residencial de 8 andares a partir do térreo ocupe toda a área E2. Nesse caso, se a altura de cada andar desse edifício for de 3 m, então o edifício forma um sólido de volume inferior a 5.000 m3. A respeito de números complexos e sua representação no plano complexo, julgue o seguinte item.",
+    imagemBaseUrl: '/provas/pmal2018/plantabaixa.png', imagemBaseAlt: "Planta baixa oficial do condomínio: terreno quadrado de 60 m de lado, áreas E1, E2 e E3 dos prédios e vias de livre circulação, com os pontos A e B.",
+    gabarito: 'C',
+    explicacao: "Gabarito oficial definitivo: C. O edifício ocupa E2 = 200 m² com 8 andares de 3 m cada — altura total de 24 m. O volume do sólido é 200 × 24 = 4.800 m³, inferior a 5.000 m³. Correto.",
+    erroComum: 'Errar contas de média, volumes ou avaliação de funções por pressa na leitura dos dados.',
+    conceito: "Raciocínio lógico — geometria e contagem",
+    armadilha: 'A banca explora leitura imprecisa de gráficos e figuras e cálculos apressados de funções.',
+    estrategia: 'Extrair os valores da figura/gráfico antes de calcular e conferir cada passo algébrico.',
+  }),
+  itemPmal2018({
+    numero: 117, disciplinaId: 'raciocinio-logico', disciplinaNome: 'Raciocínio Lógico e Matemática',
+    topicoId: 'pmal2018-i117', topicoNome: "Matemática — funções e números complexos",
+    enunciado: "Se z = 6 + 7i, então as imagens das representações geométricas de z e de z2 estão em um mesmo quadrante do plano complexo. Acerca de análise de dados, julgue o próximo item.",
+    gabarito: 'E',
+    explicacao: "Gabarito oficial definitivo: E. z = 6 + 7i tem imagem no primeiro quadrante (partes real e imaginária positivas). Já z² = (6 + 7i)² = 36 − 49 + 84i = −13 + 84i, cuja imagem está no SEGUNDO quadrante (parte real negativa e imaginária positiva). As imagens estão em quadrantes diferentes — assertiva errada.",
+    erroComum: 'Errar contas de média, volumes ou avaliação de funções por pressa na leitura dos dados.',
+    conceito: "Matemática — funções e números complexos",
+    armadilha: 'A banca explora leitura imprecisa de gráficos e figuras e cálculos apressados de funções.',
+    estrategia: 'Extrair os valores da figura/gráfico antes de calcular e conferir cada passo algébrico.',
+  }),
+  itemPmal2018({
+    numero: 118, disciplinaId: 'raciocinio-logico', disciplinaNome: 'Raciocínio Lógico e Matemática',
+    topicoId: 'pmal2018-i118', topicoNome: "Raciocínio lógico — análise de dados e médias",
+    enunciado: "O gráfico a seguir mostra a distribuição de frequência de delitos ocorridos em determinado bairro nos seis primeiros meses de 2018. Nesse caso, a média dos delitos ocorridos no semestre considerado foi superior à média dos delitos ocorridos no segundo trimestre.",
+    imagemBaseUrl: '/provas/pmal2018/grafico118.png', imagemBaseAlt: "Gráfico oficial da distribuição de frequência de delitos por mês no primeiro semestre de 2018.",
+    gabarito: 'C',
+    explicacao: "Gabarito oficial definitivo: C. Pelo gráfico, as frequências mensais são jan = 27, fev = 30, mar = 21, abr = 30, maio = 24 e jun = 18. A média do semestre é (27 + 30 + 21 + 30 + 24 + 18)/6 = 150/6 = 25 delitos; a média do segundo trimestre é (30 + 24 + 18)/3 = 72/3 = 24 delitos. Como 25 > 24, a média do semestre foi superior à do segundo trimestre. Correto.",
+    erroComum: 'Errar contas de média, volumes ou avaliação de funções por pressa na leitura dos dados.',
+    conceito: "Raciocínio lógico — análise de dados e médias",
+    armadilha: 'A banca explora leitura imprecisa de gráficos e figuras e cálculos apressados de funções.',
+    estrategia: 'Extrair os valores da figura/gráfico antes de calcular e conferir cada passo algébrico.',
+  }),
+  itemPmal2018({
+    numero: 119, disciplinaId: 'raciocinio-logico', disciplinaNome: 'Raciocínio Lógico e Matemática',
+    topicoId: 'pmal2018-i119', topicoNome: "Matemática — funções e números complexos",
+    enunciado: "Julgue os itens subsequentes, relativos às funções f(x) = 30 − log₂(x) e g(x) = 7x − 2x·cos(πx). O domínio da função f(x) é o conjunto dos números reais positivos e f(8) = 27.",
+    gabarito: 'C',
+    explicacao: "Gabarito oficial definitivo: C. Em f(x) = 30 − log₂(x), o logaritmo exige x > 0, logo o domínio é o conjunto dos reais positivos; e f(8) = 30 − log₂(8) = 30 − 3 = 27. Ambas as afirmações são verdadeiras — item certo.",
+    erroComum: 'Errar contas de média, volumes ou avaliação de funções por pressa na leitura dos dados.',
+    conceito: "Matemática — funções e números complexos",
+    armadilha: 'A banca explora leitura imprecisa de gráficos e figuras e cálculos apressados de funções.',
+    estrategia: 'Extrair os valores da figura/gráfico antes de calcular e conferir cada passo algébrico.',
+  }),
+  itemPmal2018({
+    numero: 120, disciplinaId: 'raciocinio-logico', disciplinaNome: 'Raciocínio Lógico e Matemática',
+    topicoId: 'pmal2018-i120', topicoNome: "Matemática — funções e números complexos",
+    enunciado: "Julgue os itens subsequentes, relativos às funções f(x) = 30 − log₂(x) e g(x) = 7x − 2x·cos(πx). A função g(x) é crescente e g(3) < 25.",
+    gabarito: 'E',
+    explicacao: "Gabarito oficial definitivo: E. g(3) = 7·3 − 2·3·cos(3π) = 21 − 6·(−1) = 21 + 6 = 27, que NÃO é inferior a 25. Além disso, por causa do termo oscilatório −2x·cos(πx), a função g não é monótona crescente. Assertiva errada.",
+    erroComum: 'Errar contas de média, volumes ou avaliação de funções por pressa na leitura dos dados.',
+    conceito: "Matemática — funções e números complexos",
+    armadilha: 'A banca explora leitura imprecisa de gráficos e figuras e cálculos apressados de funções.',
+    estrategia: 'Extrair os valores da figura/gráfico antes de calcular e conferir cada passo algébrico.',
+  }),
+];
+
 export const QUESTOES_REAIS_PMAL_2018_I93_I113: Questao[] = [
   itemPmal2018({
     numero: 93, disciplinaId: 'direitos-humanos', disciplinaNome: 'Direitos Humanos',
@@ -66584,6 +66669,7 @@ export const QUESTOES_REAIS_FGV_CBMERJ_2022_FISICA_FIGURAS: Questao[] = [
 
 
 export const QUESTOES_REAIS_OFICIAIS: Questao[] = [
+  ...QUESTOES_REAIS_PMAL_2018_I114_I120,
   ...QUESTOES_REAIS_PMAL_2018_I93_I113,
   ...QUESTOES_REAIS_PMAL_2018_I63_I92,
   ...QUESTOES_REAIS_PMAL_2018_I43_I62,

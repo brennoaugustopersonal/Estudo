@@ -198,6 +198,7 @@ import {
   QUESTOES_REAIS_PMAL_2018_I43_I62,
   QUESTOES_REAIS_PMAL_2018_I63_I92,
   QUESTOES_REAIS_PMAL_2018_I93_I113,
+  QUESTOES_REAIS_PMAL_2018_I114_I120,
   QUESTOES_REAIS_PMPA_2023_CFO_CB_Q1_Q10,
   QUESTOES_REAIS_PMPA_2023_CFO_CB_Q11_Q20,
   QUESTOES_REAIS_PMPA_2023_CFO_ESP_Q22_Q35,
@@ -559,6 +560,15 @@ function paragrafosTextoBasePorNumero(
 }
 
 const CADERNOS_COMPLETOS_RAW: CadernoCompletoRaw[] = [
+  {
+    id: 'caderno-real-pmal2018-matematica', concursoId: 'pcma-investigador',
+    titulo: 'Simulado Real Cebraspe PM/AL Soldado 2018 — Matemática',
+    subtitulo: 'Recorte oficial verificado da prova Cebraspe PM/AL Soldado Combatente 2018: itens 114–120 de matemática (geometria e contagem na planta baixa, números complexos, análise de dados e funções), com as figuras oficiais do caderno. Gabarito definitivo conferido item a item.',
+    banca: 'CEBRASPE / CESPE', anoReferencia: 2018, formato: 'CERTO_ERRADO', duracaoMinutos: 25, fatorPenalidade: 1, notaCortePercentual: 50,
+    textosBase: [{ id: 'txt-pmal2018-mat', titulo: 'Bloco de Matemática — PM/AL 2018', referencia: 'Caderno oficial PM/AL 2018', categoria: 'PORTUGUES' as const, paragrafos: ['Os itens 114 a 116 referem-se à planta baixa do condomínio exibida na própria questão; o item 118 refere-se ao gráfico de distribuição de frequência de delitos exibido na questão.'] }],
+    blocos: [{ id: 'bloco-pmal2018-matematica', nome: 'Matemática', descricao: 'Geometria, contagem, complexos, análise de dados e funções.', notaMinimaBloco: 4, questoesIds: QUESTOES_REAIS_PMAL_2018_I114_I120.map((q) => q.id) }],
+    questoes: QUESTOES_REAIS_PMAL_2018_I114_I120.map((q) => ({ ...q, blocoId: 'bloco-pmal2018-matematica' })),
+  },
   {
     id: 'caderno-real-pmal2018-dh-estatuto-penal', concursoId: 'pcma-investigador',
     titulo: 'Simulado Real Cebraspe PM/AL Soldado 2018 — Direitos Humanos, Estatuto PM/AL e Penal',
