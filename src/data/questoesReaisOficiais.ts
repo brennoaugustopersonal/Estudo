@@ -78,7 +78,7 @@ const FONTES = {
     nome: 'Caderno oficial Cebraspe — PC/GO 2016, Agente/Escrivão Substituto, Conhecimentos Básicos; gabarito definitivo oficial publicado pela banca',
   },
   pcgo2016Cg: {
-    url: 'https://cdn.cebraspe.org.br/concursos/PC_GO_16/arquivos/277PCGO_CG1_01.PDF',
+    url: 'https://cdn.cebraspe.org.br/concursos/PC_GO_16/arquivos/277_PCGO_CG1_01.PDF',
     nome: 'Caderno oficial Cebraspe — PC/GO 2016, Agente/Escrivão Substituto, Conhecimentos Gerais; gabarito definitivo oficial publicado pela banca',
   },
   pcgo2016Esp: {
