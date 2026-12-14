@@ -12,6 +12,7 @@ import {
   QUESTOES_REAIS_DEPEN_2020_I22_I30,
   QUESTOES_REAIS_FGV_PCMA_2012,
   QUESTOES_REAIS_FGV_PMESP_2022_Q1_Q10,
+  QUESTOES_REAIS_FGV_PMESP_2022_Q11_Q20,
   QUESTOES_REAIS_FGV_PCMA_2012_Q1_Q10,
   QUESTOES_REAIS_FGV_PCMA_2012_PERITO_Q1_Q10,
   QUESTOES_REAIS_FGV_PCMA_2012_PERITO_Q11_Q20,
@@ -540,6 +541,19 @@ function paragrafosTextoBasePorNumero(
 }
 
 const CADERNOS_COMPLETOS_RAW: CadernoCompletoRaw[] = [
+
+  {
+    id: 'caderno-real-fgv-pmesp2022-q11-q20', concursoId: 'pcma-investigador',
+    titulo: 'Simulado Real FGV PM/SP Cabo 2022 — questões oficiais 11 a 20',
+    subtitulo: 'Recorte oficial verificado da prova FGV PM/SP Cabo 2022 Tipo 1 Branca: gramática e interpretação em Língua Portuguesa.',
+    banca: 'FGV', anoReferencia: 2022, formato: 'MULTIPLA_ESCOLHA', duracaoMinutos: 30, fatorPenalidade: 0, notaCortePercentual: 50,
+    textosBase: [
+      { id: 'txt-pmesp2022-t2w2', titulo: 'Problemas da segurança pública', referencia: 'Texto oficial FGV PM/SP 2022 (Jus.com.br, 28-07-2015) — base das questões 11 a 15 e 18 a 20', categoria: 'PORTUGUES', paragrafos: ["“Esse trabalho científico se destina a realizar uma análise sobre a situação da segurança pública do Brasil, enfatizando suas falhas. Sendo abordada a violência que assola o meio social, bem como o sentimento de impunidade. Dessa forma, são apresentados os aspectos que envolvem esse serviço público, como o trabalho da polícia e o sistema das prisões. Além disso, é evidenciada a política brasileira que se torna um empecilho à garantia de uma sociedade mais segura. É importante ressaltar que nesse trabalho será evidenciada a violência que tem como praticantes agentes que delinquem reiteradamente e que são réus de diversos processos penais.” (Jus.com.br / 28-07-2015)"] },
+    ],
+    blocos: [{ id: 'bloco-real-fgv-pmesp2022-q11-q20', nome: 'Questões 11–20 — Língua Portuguesa', descricao: 'Demonstrativos, concordância, regência, acentuação e sentido contextual.', notaMinimaBloco: 5, questoesIds: Array.from({ length: 10 }, (_, i) => `real-fgvpmesp2022-q${i + 11}`) }],
+    questoes: QUESTOES_REAIS_FGV_PMESP_2022_Q11_Q20.map((q) => ({ ...q, textoBaseId: q.textoBase ? 'txt-pmesp2022-t2w2' : undefined, blocoId: 'bloco-real-fgv-pmesp2022-q11-q20' })),
+  },
+
   {
     id: 'caderno-real-fgv-pmesp2022-q1-q10', concursoId: 'pcma-investigador',
     titulo: 'Simulado Real FGV PM/SP Cabo 2022 — questões oficiais 1 a 10',
