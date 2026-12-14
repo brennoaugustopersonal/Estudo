@@ -174,6 +174,7 @@ import {
   QUESTOES_REAIS_PMAL_2017_CB_I1_I20,
   QUESTOES_REAIS_PMAL_2017_CB_I21_I40,
   QUESTOES_REAIS_PMAL_2017_CB_I41_I50,
+  QUESTOES_REAIS_PMAL_2017_ESP_I51_I70,
   QUESTOES_REAIS_PCGO_2016_ESP_Q51_Q60,
   QUESTOES_REAIS_PCGO_2016_CG_Q41_Q50,
   QUESTOES_REAIS_PCGO_2016_CG_Q31_Q40_VALIDAS,
@@ -7991,6 +7992,27 @@ const CADERNOS_COMPLETOS_RAW: CadernoCompletoRaw[] = [
     textosBase: [{ id: 'txt-real-pmscoficial2023-q1-q10-autoportante', titulo: 'Questões 1–10 — Constitucional e Administrativo', referencia: 'Caderno oficial Cebraspe PM/SC 2023 — Oficial', categoria: 'LEGISLACAO_ESPECIAL', paragrafos: ['Recorte oficial das questões 1 a 10 da prova objetiva do Curso de Formação de Oficiais da PM/SC.', 'Gabarito definitivo oficial conferido por coordenadas no PDF da banca; q16 e q68 são anuladas em blocos posteriores e não entram neste recorte.'] }],
     blocos: [{ id: 'bloco-real-pmscoficial2023-q1-q10', nome: 'Questões 1–10 — Constitucional e Administrativo', descricao: 'Segurança pública, direitos fundamentais, direitos políticos, estado excepcional, competências presidenciais, improbidade e atos administrativos.', notaMinimaBloco: 5, questoesIds: QUESTOES_REAIS_PMSC_2023_OFICIAL_Q1_Q10.map((q) => q.id) }],
     questoes: QUESTOES_REAIS_PMSC_2023_OFICIAL_Q1_Q10.map((q) => ({ ...q, textoBaseId: 'txt-real-pmscoficial2023-q1-q10-autoportante', blocoId: 'bloco-real-pmscoficial2023-q1-q10' })),
+  },
+  {
+    id: 'caderno-real-pmal2017-esp-i51-i70', concursoId: 'pcma-investigador', titulo: 'Simulado Real PM/AL Soldado 2017 — Específicos itens 51 a 70',
+    subtitulo: 'Recorte oficial verificado Cebraspe, sem itens anulados neste intervalo.',
+    banca: 'CEBRASPE / CESPE', anoReferencia: 2017, formato: 'CERTO_ERRADO', duracaoMinutos: 40, fatorPenalidade: 1, notaCortePercentual: 50,
+    textosBase: [
+      { id: 'txt-real-pmal2017-esp-autoportante', titulo: 'Itens 56–65 — comandos autoportantes', referencia: 'Caderno oficial Cebraspe PM/AL 2017 — Conhecimentos Específicos', categoria: 'LEGISLACAO_ESPECIAL', paragrafos: ['Itens autoportantes de Direito Penal e Direitos Humanos transcritos integralmente nos respectivos enunciados.'] },
+      { id: 'txt-real-pmal2017-esp-pedro', titulo: 'Situação de Pedro — ausência do serviço militar', referencia: 'Caderno oficial Cebraspe PM/AL 2017 — Conhecimentos Específicos', categoria: 'LEGISLACAO_ESPECIAL', paragrafos: ['Pedro, policial militar do estado de Alagoas, deixou de comparecer à unidade em que serve durante quinze dias do mês de agosto deste ano, sem licença, para viajar com a família. Ele, que já havia gozado férias no último mês de junho, não comunicou a seus superiores o motivo da ausência nem o período.', 'Com referência a essa situação hipotética, julgue os itens a seguir.'] },
+      { id: 'txt-real-pmal2017-esp-magalhaes', titulo: 'Situação de Magalhães — Regulamento Disciplinar', referencia: 'Caderno oficial Cebraspe PM/AL 2017 — Conhecimentos Específicos', categoria: 'LEGISLACAO_ESPECIAL', paragrafos: ['Magalhães, terceiro sargento da Polícia Militar do Estado de Alagoas, enquanto estava em serviço, se referiu ao major Fernandes sem designar o grau hierárquico.', 'A respeito dessa situação hipotética, julgue os próximos itens, com base nas disposições do Decreto Estadual n.º 37.042/1996 — Regulamento Disciplinar da Polícia Militar de Alagoas.'] },
+      { id: 'txt-real-pmal2017-esp-dh', titulo: 'Sistema global e interamericano de direitos humanos', referencia: 'Caderno oficial Cebraspe PM/AL 2017 — Conhecimentos Específicos', categoria: 'LEGISLACAO_ESPECIAL', paragrafos: ['Com as atrocidades cometidas durante a Segunda Guerra Mundial, emergiu a noção de que os direitos humanos deveriam servir como paradigma para orientar a ordem internacional, reforçando-se a ideia de que a proteção dos direitos humanos deveria ser global — e não reduzida ao domínio local dos Estados —, por se tratar de questão de legítimo interesse mundial.', 'Nesse contexto, surgiu a Organização das Nações Unidas (ONU) e foi adotada a Declaração Universal dos Direitos Humanos — que representa uma plataforma comum de ação de todos os Estados —, bem como foi aprovada a Convenção Americana sobre Direitos Humanos, no âmbito da Organização dos Estados Americanos (OEA).'] },
+    ],
+    blocos: [
+      { id: 'bloco-real-pmal2017-esp-i51-i55', nome: 'Itens 51–55 — Direito Militar', descricao: 'Deserção, demissão, agregação e transgressão disciplinar.', notaMinimaBloco: 2, questoesIds: QUESTOES_REAIS_PMAL_2017_ESP_I51_I70.filter((q) => (q.numeroOriginal ?? 0) >= 51 && (q.numeroOriginal ?? 0) <= 55).map((q) => q.id) },
+      { id: 'bloco-real-pmal2017-esp-i56-i60', nome: 'Itens 56–60 — Direito Penal', descricao: 'Aplicação da lei penal, crime e imputabilidade.', notaMinimaBloco: 2, questoesIds: QUESTOES_REAIS_PMAL_2017_ESP_I51_I70.filter((q) => (q.numeroOriginal ?? 0) >= 56 && (q.numeroOriginal ?? 0) <= 60).map((q) => q.id) },
+      { id: 'bloco-real-pmal2017-esp-i61-i70', nome: 'Itens 61–70 — Direitos Humanos', descricao: 'Evolução, alcance e sistemas de proteção dos direitos humanos.', notaMinimaBloco: 5, questoesIds: QUESTOES_REAIS_PMAL_2017_ESP_I51_I70.filter((q) => (q.numeroOriginal ?? 0) >= 61 && (q.numeroOriginal ?? 0) <= 70).map((q) => q.id) },
+    ],
+    questoes: QUESTOES_REAIS_PMAL_2017_ESP_I51_I70.map((q) => ({
+      ...q,
+      textoBaseId: (q.numeroOriginal ?? 0) <= 53 ? 'txt-real-pmal2017-esp-pedro' : (q.numeroOriginal ?? 0) <= 55 ? 'txt-real-pmal2017-esp-magalhaes' : (q.numeroOriginal ?? 0) >= 66 ? 'txt-real-pmal2017-esp-dh' : 'txt-real-pmal2017-esp-autoportante',
+      blocoId: (q.numeroOriginal ?? 0) <= 55 ? 'bloco-real-pmal2017-esp-i51-i55' : (q.numeroOriginal ?? 0) <= 60 ? 'bloco-real-pmal2017-esp-i56-i60' : 'bloco-real-pmal2017-esp-i61-i70',
+    })),
   },
   {
     id: 'caderno-real-pmal2017-cb-i41-i50', concursoId: 'pcma-investigador', titulo: 'Simulado Real PM/AL Soldado 2017 — Básicos itens 41 a 50',
