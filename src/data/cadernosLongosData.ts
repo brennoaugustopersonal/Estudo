@@ -16,6 +16,7 @@ import {
   QUESTOES_REAIS_FGV_PMESP_2022_Q21_Q30,
   QUESTOES_REAIS_FGV_PMESP_2022_Q31_Q40,
   QUESTOES_REAIS_FGV_PMESP_2022_Q41_Q50,
+  QUESTOES_REAIS_FGV_PMESP_2022_Q51_Q60,
   QUESTOES_REAIS_FGV_PCMA_2012_Q1_Q10,
   QUESTOES_REAIS_FGV_PCMA_2012_PERITO_Q1_Q10,
   QUESTOES_REAIS_FGV_PCMA_2012_PERITO_Q11_Q20,
@@ -544,6 +545,17 @@ function paragrafosTextoBasePorNumero(
 }
 
 const CADERNOS_COMPLETOS_RAW: CadernoCompletoRaw[] = [
+
+  {
+    id: 'caderno-real-fgv-pmesp2022-q51-q60', concursoId: 'pcma-investigador',
+    titulo: 'Simulado Real FGV PM/SP Cabo 2022 — questões oficiais 51 a 60',
+    subtitulo: 'Recorte oficial verificado da prova FGV PM/SP Cabo 2022 Tipo 1 Branca: normas institucionais PM/SP e Direito Penal.',
+    banca: 'FGV', anoReferencia: 2022, formato: 'MULTIPLA_ESCOLHA', duracaoMinutos: 30, fatorPenalidade: 0, notaCortePercentual: 50,
+    textosBase: [{ id: 'txt-pmesp2022-normas', titulo: 'Recorte oficial q51–60', referencia: 'Caderno oficial FGV PM/SP Cabo 2022 — Conhecimentos Específicos', categoria: 'LEGISLACAO_ESPECIAL', paragrafos: ['As questões 51 a 60 abordam afastamentos, sistemática de atendimento, procedimento disciplinar, NORSOP, abordagem policial, dispositivos luminosos, policiamento comunitário, Força Tática, atividade delegada e estupro de vulnerável.'] }],
+    blocos: [{ id: 'bloco-real-fgv-pmesp2022-q51-q60', nome: 'Questões 51–60 — Normas institucionais e penal', descricao: 'Diretrizes e instruções PM/SP, abordagem policial e crimes contra a dignidade sexual.', notaMinimaBloco: 5, questoesIds: Array.from({ length: 10 }, (_, i) => `real-fgvpmesp2022-q${i + 51}`) }],
+    questoes: QUESTOES_REAIS_FGV_PMESP_2022_Q51_Q60.map((q) => ({ ...q, blocoId: 'bloco-real-fgv-pmesp2022-q51-q60' })),
+  },
+
 
   {
     id: 'caderno-real-fgv-pmesp2022-q41-q50', concursoId: 'pcma-investigador',
