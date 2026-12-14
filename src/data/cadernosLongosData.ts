@@ -9263,7 +9263,7 @@ const CADERNOS_COMPLETOS_RAW: CadernoCompletoRaw[] = [
     fatorPenalidade: 1,
     notaCortePercentual: 50,
     textosBase: [],
-    blocos: [{ id: 'bloco-real-pcdf2019esc-i33-i50', nome: 'Itens 33–50 — Geografia do DF e legislação institucional', descricao: 'RIDE, regime jurídico PCDF, estrutura organizacional e Lei de Improbidade.', notaMinimaBloco: 8, questoesIds: QUESTOES_REAIS_PCDF_2019ESC_CB_I33_I50.map((q) => q.id) }],
+    blocos: [{ id: 'bloco-real-pcdf2019esc-i33-i50', nome: 'Itens 33–50 — Geografia do DF e legislação institucional', descricao: 'RIDE, regime jurídico PCDF, estrutura organizacional e Lei de Improbidade.', notaMinimaBloco: 9, questoesIds: QUESTOES_REAIS_PCDF_2019ESC_CB_I33_I50.map((q) => q.id) }],
     questoes: QUESTOES_REAIS_PCDF_2019ESC_CB_I33_I50.map((q) => ({ ...q, blocoId: 'bloco-real-pcdf2019esc-i33-i50' })),
   },
 
