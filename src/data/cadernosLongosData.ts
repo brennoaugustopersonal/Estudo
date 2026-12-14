@@ -501,6 +501,7 @@ import {
   QUESTOES_REAIS_PF_2021_DELEGADO_I1_I20_VALIDAS,
   QUESTOES_REAIS_PF_2021_DELEGADO_I21_I40,
   QUESTOES_REAIS_PF_2021_DELEGADO_I41_I60,
+  QUESTOES_REAIS_PF_2021_DELEGADO_I61_I80,
 } from './questoesReaisOficiais';
 
 type QuestaoCadernoRaw = Omit<
@@ -9096,6 +9097,33 @@ const CADERNOS_COMPLETOS_RAW: CadernoCompletoRaw[] = [
     questoes: QUESTOES_REAIS_PF_2021_DELEGADO_I41_I60.map((q) => ({
       ...q,
       blocoId: 'bloco-real-pf2021del-i41-i60',
+    })),
+  },
+
+  {
+    id: 'caderno-real-pf2021del-i61-i80',
+    concursoId: 'pf-agente',
+    titulo: 'Simulado Real PF 2021 Delegado — itens 61 a 80',
+    subtitulo: 'Recorte oficial verificado Cebraspe da prova de Delegado de Polícia Federal: teoria geral do direito penal, crimes especiais e lavagem.',
+    banca: 'CEBRASPE / CESPE',
+    anoReferencia: 2021,
+    formato: 'CERTO_ERRADO',
+    duracaoMinutos: 40,
+    fatorPenalidade: 1,
+    notaCortePercentual: 50,
+    textosBase: [],
+    blocos: [
+      {
+        id: 'bloco-real-pf2021del-i61-i80',
+        nome: 'Itens 61–80 — Penal e crimes especiais',
+        descricao: 'Teoria geral, administração pública, fé pública, lavagem e sistema financeiro.',
+        notaMinimaBloco: 10,
+        questoesIds: QUESTOES_REAIS_PF_2021_DELEGADO_I61_I80.map((q) => q.id),
+      },
+    ],
+    questoes: QUESTOES_REAIS_PF_2021_DELEGADO_I61_I80.map((q) => ({
+      ...q,
+      blocoId: 'bloco-real-pf2021del-i61-i80',
     })),
   },
 
