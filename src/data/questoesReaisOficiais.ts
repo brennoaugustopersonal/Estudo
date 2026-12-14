@@ -93,6 +93,10 @@ const FONTES = {
     url: 'https://cdn.cebraspe.org.br/concursos/PM_AL_17_SOLDADO/arquivos/343_PMAL_001_01.pdf',
     nome: 'Caderno oficial Cebraspe — PM/AL 2017, Soldado Combatente, Conhecimentos Específicos; gabarito definitivo oficial publicado pela banca',
   },
+  pmpa2023CfoCb: {
+    url: 'https://cdn.cebraspe.org.br/concursos/PM_PA_23_CFO/arquivos/915_PMPA_CFO_CB1_01.PDF',
+    nome: 'Caderno oficial Cebraspe — PM/PA 2023, Curso de Formação de Oficiais, Conhecimentos Básicos; gabarito definitivo oficial publicado pela banca',
+  },
   pcgo2016Cb: {
     url: 'https://cdn.cebraspe.org.br/concursos/PC_GO_16/arquivos/277_PCGO_CB1_01.PDF',
     nome: 'Caderno oficial Cebraspe — PC/GO 2016, Agente/Escrivão Substituto, Conhecimentos Básicos; gabarito definitivo oficial publicado pela banca',
@@ -55836,6 +55840,75 @@ export const QUESTOES_REAIS_PMAL_2017_ESP_I111_I120: Questao[] = [
   }),
 ];
 
+
+function itemPmpa2023CfoCb(args: Omit<ItemMcOficialInput, 'id' | 'concursoAlvo' | 'banca' | 'concursoOrigem' | 'cargoOrigem' | 'ano' | 'fonte'>): Questao {
+  return itemMcOficial({
+    ...args,
+    id: `real-pmpa2023cfo-cb-q${args.numero}`,
+    concursoAlvo: ['pcma-investigador'],
+    banca: 'CEBRASPE / CESPE',
+    concursoOrigem: 'Polícia Militar do Estado do Pará (PM/PA)',
+    cargoOrigem: 'Oficial — Curso de Formação de Oficiais, Conhecimentos Básicos (aplicação 2023)',
+    ano: 2023,
+    fonte: 'pmpa2023CfoCb',
+  });
+}
+
+const TEXTO_PMPA2023_CFO_CB1A1I = "É importante não confundir juízos de valor com julgamentos moralizadores. Todos fazemos juízos de valor sobre as qualidades que admiramos na vida; por exemplo, podemos valorizar a honestidade, a liberdade ou a paz. Os juízos de valor refletem o que acreditamos ser melhor para a vida. Fazemos julgamentos moralizadores de pessoas e comportamentos que estão em desacordo com nossos juízos de valor; por exemplo, \"A violência é ruim; pessoas que matam outras são más\". Se tivéssemos sido criados falando uma linguagem que facilitasse exprimir compaixão, teríamos aprendido a articular diretamente nossas necessidades e nossos valores, em vez de insinuarmos que algo é ou está errado quando eles não são atendidos. Por exemplo, em vez de \"A violência é ruim\", poderíamos dizer: \"Tenho medo do uso da violência para resolver conflitos; valorizo a resolução de conflitos por outros meios\".\n\nA relação entre linguagem e violência é tema das pesquisas de O. J. Harvey, professor de psicologia na Universidade do Colorado. Ele tomou amostras aleatórias de obras literárias de países mundo afora e tabulou a frequência das palavras que classificam e julgam as pessoas. Seu estudo constata elevada correlação entre o uso frequente dessas palavras e a incidência de violência. Não me surpreende saber que existe consideravelmente menos violência em culturas nas quais as pessoas pensam em termos das necessidades humanas do que em outras nas quais as pessoas se rotulam de \"boas\" ou \"más\" e acreditam que as \"más\" merecem ser punidas. Em 75% dos programas exibidos nos horários em que existe maior probabilidade de as crianças americanas estarem assistindo à TV, o herói ou mata pessoas, ou as espanca. Os telespectadores (a quem se ensinou que os maus merecem castigo) sentem prazer em ver essa violência.\n\nNa raiz de grande parte ou talvez de toda violência — verbal, psicológica ou física, entre familiares, tribos ou nações —, está um tipo de pensamento que atribui a causa do conflito ao fato de os adversários estarem errados, assim como a correspondente incapacidade de pensar em si mesmos ou nos outros em termos de vulnerabilidade — o que a pessoa pode estar sentindo, temendo, ansiando, do que pode estar sentindo falta, e assim por diante.\n\nMarshall Rosenberg. Comunicação não violenta. Técnicas para aprimorar relacionamentos pessoais e profissionais. São Paulo: Ágora, 2006, p. 34-35 (com adaptações).";
+
+export const QUESTOES_REAIS_PMPA_2023_CFO_CB_Q1_Q10: Questao[] = [
+  itemPmpa2023CfoCb({
+    numero: 1, disciplinaId: 'portugues', disciplinaNome: "Língua Portuguesa", topicoId: 'pmpa2023cfo-q1', topicoNome: "Interpretação de conceitos textuais", enunciado: "Do primeiro parágrafo do texto CB1A1-I entende-se que \"juízos de valor\" e \"julgamentos moralizantes\" são ambos", textoBase: TEXTO_PMPA2023_CFO_CB1A1I,
+    alternativas: ["subjetivos e inevitáveis, sendo os juízos apreciativos, e os julgamentos, depreciativos.", "inevitáveis, sendo os juízos objetivos e apreciativos, e os julgamentos, subjetivos e depreciativos.", "depreciativos, sendo os juízos inevitáveis e objetivos, e os julgamentos, prescindíveis e subjetivos.", "subjetivos, sendo os juízos inevitáveis e apreciativos, e os julgamentos, prescindíveis e depreciativos.", "depreciativos e subjetivos, sendo os juízos inevitáveis, e os julgamentos, prescindíveis."],
+    gabarito: 'D', explicacao: "Gabarito oficial definitivo: D. Os juízos de valor são subjetivos, inevitáveis e apreciativos porque expressam qualidades valorizadas; os julgamentos moralizadores são prescindíveis e depreciativos porque condenam pessoas e comportamentos.", erroComum: 'Confundir referentes, funções sintáticas, regência ou relações de sentido aparentemente próximas.', conceito: "Interpretação de conceitos textuais conforme texto oficial CB1A1-I.", armadilha: 'Distratores usam paráfrase parcial, inversão de causalidade ou regra gramatical aplicada fora do contexto.', estrategia: 'Voltar ao período indicado, delimitar o sintagma e comparar a paráfrase com a função e o sentido efetivos no texto.',
+  }),
+  itemPmpa2023CfoCb({
+    numero: 2, disciplinaId: 'portugues', disciplinaNome: "Língua Portuguesa", topicoId: 'pmpa2023cfo-q2', topicoNome: "Interpretação de relações ideias", enunciado: "De acordo com o texto CB1A1-I, o estudo desenvolvido por O. J. Harvey a partir das obras tomadas como amostra constata que, entre a frequência de expressões de julgamento e a ocorrência de violência, existe uma relação de", textoBase: TEXTO_PMPA2023_CFO_CB1A1I,
+    alternativas: ["redundância.", "alternância.", "discrepância.", "dependência mútua.", "causa e consequência."],
+    gabarito: 'E', explicacao: "Gabarito oficial definitivo: E. Embora o estudo mencionado fale em correlação, a questão é resolvida pela interpretação causal que o autor faz no texto ao localizar a linguagem de julgamento na raiz da violência; isso não equivale a demonstração estatística de causalidade.", erroComum: 'Confundir referentes, funções sintáticas, regência ou relações de sentido aparentemente próximas.', conceito: "Interpretação de relações ideias conforme texto oficial CB1A1-I.", armadilha: 'Distratores usam paráfrase parcial, inversão de causalidade ou regra gramatical aplicada fora do contexto.', estrategia: 'Voltar ao período indicado, delimitar o sintagma e comparar a paráfrase com a função e o sentido efetivos no texto.',
+  }),
+  itemPmpa2023CfoCb({
+    numero: 3, disciplinaId: 'portugues', disciplinaNome: "Língua Portuguesa", topicoId: 'pmpa2023cfo-q3', topicoNome: "Julgamento de itens interpretativos", enunciado: "Considerando as ideias veiculadas no texto CB1A1-I, julgue os itens a seguir.\n\nI No texto, o autor compara culturas nas quais predomina a empatia e culturas nas quais predominam julgamentos punitivos.\n\nII De acordo com o texto, julgamentos moralizadores comunicam indiretamente uma discordância entre juízos de valor.\n\nIII A violência acarreta a incapacidade de considerar a vulnerabilidade, seja própria, seja alheia.\n\nAssinale a opção correta.", textoBase: TEXTO_PMPA2023_CFO_CB1A1I,
+    alternativas: ["Apenas o item II está certo.", "Apenas o item III está certo.", "Apenas os itens I e II estão certos.", "Apenas os itens I e III estão certos.", "Todos os itens estão certos."],
+    gabarito: 'C', explicacao: "Gabarito oficial definitivo: C. Os itens I e II correspondem ao texto. O item III inverte a relação: a incapacidade de considerar vulnerabilidade está na raiz da violência, não é apresentada como consequência dela.", erroComum: 'Confundir referentes, funções sintáticas, regência ou relações de sentido aparentemente próximas.', conceito: "Julgamento de itens interpretativos conforme texto oficial CB1A1-I.", armadilha: 'Distratores usam paráfrase parcial, inversão de causalidade ou regra gramatical aplicada fora do contexto.', estrategia: 'Voltar ao período indicado, delimitar o sintagma e comparar a paráfrase com a função e o sentido efetivos no texto.',
+  }),
+  itemPmpa2023CfoCb({
+    numero: 4, disciplinaId: 'portugues', disciplinaNome: "Língua Portuguesa", topicoId: 'pmpa2023cfo-q4', topicoNome: "Função sintática", enunciado: "No texto CB1A1-I, o segmento \"de as crianças americanas estarem assistindo à TV\" (penúltimo período do segundo parágrafo) exerce a mesma função sintática que o trecho", textoBase: TEXTO_PMPA2023_CFO_CB1A1I,
+    alternativas: ["\"que admiramos na vida\" (segundo período do primeiro parágrafo).", "\"em vez de insinuarmos\" (penúltimo período do primeiro parágrafo).", "\"que existe consideravelmente menos violência\" (quarto período do segundo parágrafo).", "\"de pensar em si mesmos\" (último parágrafo).", "\"que atribui a causa do conflito ao fato\" (último parágrafo)."],
+    gabarito: 'D', explicacao: "Gabarito oficial definitivo: D. Ambos os segmentos introduzidos pela preposição \"de\" funcionam como complemento nominal: \"probabilidade de...\" e \"incapacidade de...\".", erroComum: 'Confundir referentes, funções sintáticas, regência ou relações de sentido aparentemente próximas.', conceito: "Função sintática conforme texto oficial CB1A1-I.", armadilha: 'Distratores usam paráfrase parcial, inversão de causalidade ou regra gramatical aplicada fora do contexto.', estrategia: 'Voltar ao período indicado, delimitar o sintagma e comparar a paráfrase com a função e o sentido efetivos no texto.',
+  }),
+  itemPmpa2023CfoCb({
+    numero: 5, disciplinaId: 'portugues', disciplinaNome: "Língua Portuguesa", topicoId: 'pmpa2023cfo-q5', topicoNome: "Inferência textual", enunciado: "Conforme o penúltimo período do primeiro parágrafo do texto CB1A1-I, é correto afirmar que, na perspectiva do autor,", textoBase: TEXTO_PMPA2023_CFO_CB1A1I,
+    alternativas: ["não nos ensinaram a identificar algo que está errado.", "erramos ao insinuar que algo é ou está errado.", "aprendemos, desde a infância, uma linguagem que não facilita a expressão de compaixão.", "devemos aprender a articular nossas necessidades de acordo com nossos valores.", "desconhecemos o sentimento de compaixão."],
+    gabarito: 'C', explicacao: "Gabarito oficial definitivo: C. O autor afirma que, se tivéssemos sido criados falando uma linguagem que facilitasse exprimir compaixão, articularíamos necessidades e valores; logo, a linguagem aprendida não facilita essa expressão.", erroComum: 'Confundir referentes, funções sintáticas, regência ou relações de sentido aparentemente próximas.', conceito: "Inferência textual conforme texto oficial CB1A1-I.", armadilha: 'Distratores usam paráfrase parcial, inversão de causalidade ou regra gramatical aplicada fora do contexto.', estrategia: 'Voltar ao período indicado, delimitar o sintagma e comparar a paráfrase com a função e o sentido efetivos no texto.',
+  }),
+  itemPmpa2023CfoCb({
+    numero: 6, disciplinaId: 'portugues', disciplinaNome: "Língua Portuguesa", topicoId: 'pmpa2023cfo-q6', topicoNome: "Coesão referencial", enunciado: "A respeito das relações de coesão estabelecidas no texto CB1A1-I, julgue os itens a seguir.\n\nI No penúltimo período do primeiro parágrafo, a forma pronominal \"eles\" retoma \"nossas necessidades e nossos valores\".\n\nII No quarto período do segundo parágrafo, o vocábulo \"outras\" refere-se a \"necessidades humanas\".\n\nIII No último parágrafo, o vocábulo \"outros\" reporta-se a \"adversários\".\n\nAssinale a opção correta.", textoBase: TEXTO_PMPA2023_CFO_CB1A1I,
+    alternativas: ["Apenas o item I está certo.", "Apenas o item II está certo.", "Apenas os itens I e III estão certos.", "Apenas os itens II e III estão certos.", "Todos os itens estão certos."],
+    gabarito: 'A', explicacao: "Gabarito oficial definitivo: A. Somente o item I está correto: \"eles\" retoma \"nossas necessidades e nossos valores\". \"Outras\" retoma culturas, e \"outros\" não se reporta especificamente a adversários.", erroComum: 'Confundir referentes, funções sintáticas, regência ou relações de sentido aparentemente próximas.', conceito: "Coesão referencial conforme texto oficial CB1A1-I.", armadilha: 'Distratores usam paráfrase parcial, inversão de causalidade ou regra gramatical aplicada fora do contexto.', estrategia: 'Voltar ao período indicado, delimitar o sintagma e comparar a paráfrase com a função e o sentido efetivos no texto.',
+  }),
+  itemPmpa2023CfoCb({
+    numero: 7, disciplinaId: 'portugues', disciplinaNome: "Língua Portuguesa", topicoId: 'pmpa2023cfo-q7', topicoNome: "Pontuação", enunciado: "Seriam mantidas a correção gramatical e a coerência das ideias do texto CB1A1-I caso fosse inserida uma vírgula imediatamente após", textoBase: TEXTO_PMPA2023_CFO_CB1A1I,
+    alternativas: ["o vocábulo \"pessoas\" (quarto período do primeiro parágrafo).", "a forma verbal \"saber\" (quarto período do segundo parágrafo).", "o segmento entre parênteses no último período do segundo parágrafo.", "a expressão \"em vez de\" (último período do primeiro parágrafo).", "o vocábulo \"exibidos\" (penúltimo período do segundo parágrafo)."],
+    gabarito: 'E', explicacao: "Gabarito oficial definitivo: E. A vírgula após \"exibidos\" isolaria o adjunto relativo aos horários de exibição sem comprometer a correção nem a coerência do período, conforme a leitura adotada pela banca.", erroComum: 'Confundir referentes, funções sintáticas, regência ou relações de sentido aparentemente próximas.', conceito: "Pontuação conforme texto oficial CB1A1-I.", armadilha: 'Distratores usam paráfrase parcial, inversão de causalidade ou regra gramatical aplicada fora do contexto.', estrategia: 'Voltar ao período indicado, delimitar o sintagma e comparar a paráfrase com a função e o sentido efetivos no texto.',
+  }),
+  itemPmpa2023CfoCb({
+    numero: 8, disciplinaId: 'portugues', disciplinaNome: "Língua Portuguesa", topicoId: 'pmpa2023cfo-q8', topicoNome: "Substituição de termos", enunciado: "Estariam mantidos os sentidos e a correção gramatical do texto CB1A1-I caso se substituísse", textoBase: TEXTO_PMPA2023_CFO_CB1A1I,
+    alternativas: ["\"ao\" (último parágrafo) por no.", "\"com\" (primeiro período do primeiro parágrafo) por e.", "\"entre\" (primeiro período do segundo parágrafo) por com.", "\"das\" (quarto período do segundo parágrafo) por nas.", "\"com\" (quarto período do primeiro parágrafo) por entre."],
+    gabarito: 'B', explicacao: "Gabarito oficial definitivo: B. A substituição de \"confundir juízos de valor com julgamentos moralizadores\" por \"confundir juízos de valor e julgamentos moralizadores\" preserva a ideia de não equiparar os dois conceitos.", erroComum: 'Confundir referentes, funções sintáticas, regência ou relações de sentido aparentemente próximas.', conceito: "Substituição de termos conforme texto oficial CB1A1-I.", armadilha: 'Distratores usam paráfrase parcial, inversão de causalidade ou regra gramatical aplicada fora do contexto.', estrategia: 'Voltar ao período indicado, delimitar o sintagma e comparar a paráfrase com a função e o sentido efetivos no texto.',
+  }),
+  itemPmpa2023CfoCb({
+    numero: 9, disciplinaId: 'portugues', disciplinaNome: "Língua Portuguesa", topicoId: 'pmpa2023cfo-q9', topicoNome: "Sinonímia contextual", enunciado: "No penúltimo período do primeiro parágrafo do texto CB1A1-I, o vocábulo \"criados\" está empregado com o sentido de", textoBase: TEXTO_PMPA2023_CFO_CB1A1I,
+    alternativas: ["gerados.", "inventados.", "educados.", "projetados.", "imaginados."],
+    gabarito: 'C', explicacao: "Gabarito oficial definitivo: C. No contexto, \"criados\" significa educados ou formados socialmente em determinado ambiente linguístico.", erroComum: 'Confundir referentes, funções sintáticas, regência ou relações de sentido aparentemente próximas.', conceito: "Sinonímia contextual conforme texto oficial CB1A1-I.", armadilha: 'Distratores usam paráfrase parcial, inversão de causalidade ou regra gramatical aplicada fora do contexto.', estrategia: 'Voltar ao período indicado, delimitar o sintagma e comparar a paráfrase com a função e o sentido efetivos no texto.',
+  }),
+  itemPmpa2023CfoCb({
+    numero: 10, disciplinaId: 'portugues', disciplinaNome: "Língua Portuguesa", topicoId: 'pmpa2023cfo-q10', topicoNome: "Regência verbal", enunciado: "Assinale a opção que apresenta uma forma verbal que, no texto CB1A1-I, rege complemento direto e complemento indireto.", textoBase: TEXTO_PMPA2023_CFO_CB1A1I,
+    alternativas: ["\"atribui\" (último parágrafo)", "\"refletem\" (terceiro período do primeiro parágrafo)", "\"constata\" (terceiro período do segundo parágrafo)", "\"pensar\" (último parágrafo)", "\"está\" (último parágrafo)"],
+    gabarito: 'A', explicacao: "Gabarito oficial definitivo: A. \"Atribui\" é transitivo direto e indireto: atribui a causa do conflito (objeto direto) ao fato de os adversários estarem errados (objeto indireto).", erroComum: 'Confundir referentes, funções sintáticas, regência ou relações de sentido aparentemente próximas.', conceito: "Regência verbal conforme texto oficial CB1A1-I.", armadilha: 'Distratores usam paráfrase parcial, inversão de causalidade ou regra gramatical aplicada fora do contexto.', estrategia: 'Voltar ao período indicado, delimitar o sintagma e comparar a paráfrase com a função e o sentido efetivos no texto.',
+  }),
+];
+
 function itemPcgo2016(args: Omit<ItemMcOficialInput, 'id' | 'concursoAlvo' | 'banca' | 'concursoOrigem' | 'cargoOrigem' | 'ano' | 'fonte'>): Questao {
   return itemMcOficial({
     ...args,
@@ -56173,6 +56246,7 @@ export const QUESTOES_REAIS_OFICIAIS: Questao[] = [
   ...QUESTOES_REAIS_PMAL_2017_ESP_I71_I90,
   ...QUESTOES_REAIS_PMAL_2017_ESP_I91_I110,
   ...QUESTOES_REAIS_PMAL_2017_ESP_I111_I120,
+  ...QUESTOES_REAIS_PMPA_2023_CFO_CB_Q1_Q10,
   ...QUESTOES_REAIS_PCGO_2016_ESP_Q51_Q60,
   ...QUESTOES_REAIS_PCGO_2016_CG_Q41_Q50,
   ...QUESTOES_REAIS_PCGO_2016_CG_Q31_Q40_VALIDAS,
