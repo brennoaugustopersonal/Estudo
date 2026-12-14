@@ -157,6 +157,7 @@ import {
   TEXTO_PCMA2017_DELEGADO_1A9AAA,
   QUESTOES_REAIS_PCMA_2017_DELEGADO_Q91_Q100_VALIDAS,
   TEXTO_PCMA2017_DELEGADO_1A14AAA,
+  QUESTOES_REAIS_PCGO_2016_ESP_Q61_Q70,
   QUESTOES_REAIS_PCGO_2016_ESP_Q51_Q60,
   QUESTOES_REAIS_PCGO_2016_CG_Q41_Q50,
   QUESTOES_REAIS_PCGO_2016_CG_Q31_Q40_VALIDAS,
@@ -7813,6 +7814,14 @@ const CADERNOS_COMPLETOS_RAW: CadernoCompletoRaw[] = [
     textosBase: [{ id: 'txt-real-pcse2021-escrivao-q91-q100', titulo: 'Itens 91 a 100', referencia: 'Caderno oficial Cebraspe PC/SE 2021 — Escrivão, Conhecimentos Específicos', categoria: 'LEGISLACAO_ESPECIAL', paragrafos: ['Todos os itens 91–100 são válidos no gabarito definitivo.', 'Comandos oficiais de princípios, gestão documental e aspectos diversos foram vinculados aos itens.', 'Gabarito definitivo oficial conferido visualmente no PDF da banca.'] }],
     blocos: [{ id: 'bloco-real-pcse2021-escrivao-q91-q100', nome: 'Itens 91–100 — Arquivologia', descricao: 'Valores documentais, NOBRADE, classificação, protocolo, aquisição, tipologia e SIGAD.', notaMinimaBloco: 5, questoesIds: QUESTOES_REAIS_PCSE_2021_ESCRIVAO_Q91_Q100_VALIDAS.map((q) => q.id) }],
     questoes: QUESTOES_REAIS_PCSE_2021_ESCRIVAO_Q91_Q100_VALIDAS.map((q) => ({ ...q, textoBaseId: 'txt-real-pcse2021-escrivao-q91-q100', blocoId: 'bloco-real-pcse2021-escrivao-q91-q100' })),
+  },
+  {
+    id: 'caderno-real-pcgo2016-esp-q61-q70', concursoId: 'pcma-investigador', titulo: 'Simulado Real PC/GO 2016 — Esp q61 a q70',
+    subtitulo: 'Recorte oficial verificado Cebraspe.',
+    banca: 'CEBRASPE / CESPE', anoReferencia: 2016, formato: 'MULTIPLA_ESCOLHA', duracaoMinutos: 20, fatorPenalidade: 0, notaCortePercentual: 50,
+    textosBase: [{ id: 'txt-real-pcgo2016-esp-q61-q70-autoportante', titulo: 'Questões 61–70 — Penal e Processual Penal', referencia: 'Caderno oficial Cebraspe PC/GO 2016', categoria: 'LEGISLACAO_ESPECIAL', paragrafos: ['Recorte oficial das questões 61 a 70 de Conhecimentos Específicos do cargo Agente de Polícia Substituto.', 'Os gabaritos foram conferidos contra o gabarito definitivo oficial do cargo 1.'] }],
+    blocos: [{ id: 'bloco-real-pcgo2016-esp-q61-q70', nome: 'Questões 61–70 — Penal e Processual Penal', descricao: 'Imputabilidade, dignidade sexual, tortura, Lei Maria da Penha, provas e prisões.', notaMinimaBloco: 5, questoesIds: QUESTOES_REAIS_PCGO_2016_ESP_Q61_Q70.map((q) => q.id) }],
+    questoes: QUESTOES_REAIS_PCGO_2016_ESP_Q61_Q70.map((q) => ({ ...q, textoBaseId: 'txt-real-pcgo2016-esp-q61-q70-autoportante', blocoId: 'bloco-real-pcgo2016-esp-q61-q70' })),
   },
   {
     id: 'caderno-real-pcgo2016-esp-q51-q60', concursoId: 'pcma-investigador', titulo: 'Simulado Real PC/GO 2016 — Esp q51 a q60',
