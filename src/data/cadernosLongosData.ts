@@ -487,6 +487,7 @@ import {
   QUESTOES_REAIS_PMDF_CFO_2025_ESP_Q41_Q60_VALIDAS,
   QUESTOES_REAIS_PMDF_CFO_2025_ESP_Q61_Q80_VALIDAS,
   QUESTOES_REAIS_CDPLF_2026_CG_I2_I13_VALIDAS,
+  QUESTOES_REAIS_CDPLF_2026_CG_I14_I26,
 } from './questoesReaisOficiais';
 
 type QuestaoCadernoRaw = Omit<
@@ -8875,6 +8876,17 @@ const CADERNOS_COMPLETOS_RAW: CadernoCompletoRaw[] = [
     ],
     blocos: [{ id: 'bloco-real-cdplf2026-cg-i2-i13', nome: 'Itens 2 a 13 — Língua Portuguesa', descricao: 'Interpretação e aspectos gramaticais.', notaMinimaBloco: 6, questoesIds: QUESTOES_REAIS_CDPLF_2026_CG_I2_I13_VALIDAS.map((q) => q.id) }],
     questoes: QUESTOES_REAIS_CDPLF_2026_CG_I2_I13_VALIDAS.map((q) => ({ ...q, textoBaseId: (q.numeroOriginal ?? 0) <= 8 ? 'txt-real-cdplf2026-cg-texto1' : 'txt-real-cdplf2026-cg-texto2', blocoId: 'bloco-real-cdplf2026-cg-i2-i13' })),
+  },
+
+  {
+    id: 'caderno-real-cdplf2026-cg-i14-i26', concursoId: 'pcma-investigador', titulo: 'Simulado Real CD/PLF 2026 — Conhecimentos Gerais itens 14 a 26',
+    subtitulo: 'Recorte oficial verificado Cebraspe; língua portuguesa sobre texto de Steven Pinker com texto integral.',
+    banca: 'CEBRASPE / CESPE', anoReferencia: 2026, formato: 'CERTO_ERRADO', duracaoMinutos: 26, fatorPenalidade: 1, notaCortePercentual: 50,
+    textosBase: [
+      { id: 'txt-real-cdplf2026-cg-texto3', titulo: 'Texto 3 — O cheiro do medo', referencia: 'Steven Pinker. O cheiro do medo. In: Como a mente funciona. Companhia das Letras, 1998 (com adaptações), reproduzido no caderno oficial Cebraspe CD/PLF 2026.', categoria: 'PORTUGUES', paragrafos: ["Medos e fobias compõem uma lista breve e universal. Cobras e aranhas sempre amedrontam. São o que mais comumente provoca medo e asco em estudantes universitários cujas fobias foram estudadas; isso tem sido assim por muito tempo em nossa história evolutiva. Donald Hebb constatou que chimpanzés nascidos em cativeiro gritam aterrorizados quando veem uma cobra pela primeira vez. Mesmo nas culturas que veneram as serpentes, as pessoas as tratam com muita cautela.", "Os outros medos comuns são de altura, tempestades, grandes carnívoros, escuridão, sangue, estranhos, confinamento, águas profundas, escrutínio social e deixar a casa sozinha. A linha comum é óbvia: essas são as situações que punham em perigo nossos ancestrais. Aranhas e cobras frequentemente são venenosas, em especial na África, e a maioria dos outros medos representa perigos evidentes para a saúde de um coletor de alimentos ou, no caso do escrutínio social, para o status. O medo é a emoção que motivava nossos ancestrais a lidar com os perigos que tendiam a encontrar.", "O medo provavelmente consiste em várias emoções. Fobias de coisas físicas, de escrutínio social e de deixar a casa sozinha reagem a diferentes tipos de drogas, o que é um indício de que são computadas por circuitos cerebrais distintos. O psiquiatra Isaac Marks demonstrou que as pessoas reagem de modos diferentes a diferentes estímulos atemorizantes, sendo cada reação apropriada ao perigo. Um animal desencadeia o ímpeto de fugir, mas um precipício faz a pessoa ficar petrificada. Ameaças sociais conduzem à timidez e a gestos de apaziguamento. Há pessoas que realmente desmaiam ao ver sangue, pois sua pressão sanguínea cai, presumivelmente uma reação que minimizaria uma perda adicional de sangue.", "A melhor evidência de que medos são adaptações, e não apenas erros do sistema nervoso, é que os animais que evoluíram em ilhas sem predadores perdem o medo e se tornam presas fáceis para qualquer invasor. Os medos dos atuais habitantes das cidades protegem-nos de perigos que não existem mais e deixam de nos proteger dos perigos do mundo que nos cerca. Deveríamos ter medo de armas de fogo, de dirigir em alta velocidade, de andar de carro sem cinto de segurança, de fluido de isqueiro e do secador de cabelo perto da banheira, e não de cobras e aranhas. Os responsáveis pela segurança pública tentam incutir o medo no coração dos cidadãos usando todos os recursos, das estatísticas às fotografias chocantes, geralmente em vão. Os pais gritam e castigam os filhos para impedi-los de brincar com fósforos ou de correr atrás da bola na rua, mas, quando se perguntou a estudantes de séries iniciais em Chicago o que eles mais temiam, as crianças citaram leões, tigres e cobras — perigos improváveis naquela cidade. Steven Pinker. O cheiro do medo. In: Como a mente funciona. Laura Motta (Trad.). São Paulo: Companhia das Letras, 1998 (com adaptações)."] },
+    ],
+    blocos: [{ id: 'bloco-real-cdplf2026-cg-i14-i26', nome: 'Itens 14 a 26 — Língua Portuguesa', descricao: 'Interpretação e aspectos linguísticos sobre o texto de Steven Pinker.', notaMinimaBloco: 6, questoesIds: QUESTOES_REAIS_CDPLF_2026_CG_I14_I26.map((q) => q.id) }],
+    questoes: QUESTOES_REAIS_CDPLF_2026_CG_I14_I26.map((q) => ({ ...q, textoBaseId: 'txt-real-cdplf2026-cg-texto3', blocoId: 'bloco-real-cdplf2026-cg-i14-i26' })),
   },
 
 ];
