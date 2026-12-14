@@ -22,6 +22,7 @@ import {
   QUESTOES_REAIS_FGV_CBMERJ_2022_Q69_Q89_SEM_FIGURA,
   QUESTOES_REAIS_FGV_CBMERJ_2022_Q70_Q88_FIGURAS,
   QUESTOES_REAIS_FGV_CBMERJ_2022_Q90_Q100,
+  QUESTOES_REAIS_FGV_CBMERJ_2022_Q61_Q68,
   QUESTOES_REAIS_FGV_PCMA_2012_Q1_Q10,
   QUESTOES_REAIS_FGV_PCMA_2012_PERITO_Q1_Q10,
   QUESTOES_REAIS_FGV_PCMA_2012_PERITO_Q11_Q20,
@@ -550,6 +551,15 @@ function paragrafosTextoBasePorNumero(
 }
 
 const CADERNOS_COMPLETOS_RAW: CadernoCompletoRaw[] = [
+  {
+    id: 'caderno-real-fgv-cbmerj2022-q61-q68', concursoId: 'pcma-investigador',
+    titulo: 'Simulado Real FGV CBMERJ Cadete 2022 — questões oficiais 61 a 68',
+    subtitulo: 'Recorte oficial verificado da prova FGV CBMERJ Cadete BM 2022 Tipo 1 Branca: Biologia, com os esquemas oficiais de neurônio, organelas e heredograma.',
+    banca: 'FGV', anoReferencia: 2022, formato: 'MULTIPLA_ESCOLHA', duracaoMinutos: 25, fatorPenalidade: 0, notaCortePercentual: 50,
+    textosBase: [{ id: 'txt-cbmerj2022-bio', titulo: 'Recorte oficial q61–68', referencia: 'Caderno oficial FGV CBMERJ Cadete 2022 — Biologia', categoria: 'PORTUGUES', paragrafos: ['As questões 61 a 68 abordam répteis, taxonomia, neurônios, virologia, bioenergética, cnidários, genética e botânica, com figuras oficiais nas questões 63, 65 e 67.'] }],
+    blocos: [{ id: 'bloco-real-fgv-cbmerj2022-q61-q68', nome: 'Questões 61–68 — Biologia', descricao: 'Zoologia, taxonomia, citologia, genética e botânica.', notaMinimaBloco: 4, questoesIds: Array.from({ length: 8 }, (_, i) => `real-fgvcbmerj2022-q${i + 61}`) }],
+    questoes: QUESTOES_REAIS_FGV_CBMERJ_2022_Q61_Q68.map((q) => ({ ...q, blocoId: 'bloco-real-fgv-cbmerj2022-q61-q68' })),
+  },
   {
     id: 'caderno-real-fgv-cbmerj2022-q90-q100', concursoId: 'pcma-investigador',
     titulo: 'Simulado Real FGV CBMERJ Cadete 2022 — questões oficiais 90 a 100',
