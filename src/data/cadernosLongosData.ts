@@ -506,6 +506,7 @@ import {
   QUESTOES_REAIS_PF_2021_DELEGADO_I101_I120,
   QUESTOES_REAIS_PRF_2018_I71_I74_VALIDAS,
   QUESTOES_REAIS_PRF_2021_ING_I2_I8,
+  PRF2021_ING_TEXTO,
 } from './questoesReaisOficiais';
 
 type QuestaoCadernoRaw = Omit<
@@ -9192,9 +9193,9 @@ const CADERNOS_COMPLETOS_RAW: CadernoCompletoRaw[] = [
     duracaoMinutos: 14,
     fatorPenalidade: 1,
     notaCortePercentual: 50,
-    textosBase: [],
+    textosBase: [{ id: 'txt-real-prf2021-ing-texas', titulo: 'Texto — Energy crisis in Texas (CNN, adaptado)', referencia: 'Caderno oficial Cebraspe PRF 2021 — Língua Inglesa, itens 1 a 8', categoria: 'PORTUGUES', paragrafos: PRF2021_ING_TEXTO.split(/\n\n+/) }],
     blocos: [{ id: 'bloco-real-prf2021-ing', nome: 'Itens válidos 2–8 — Língua Inglesa', descricao: 'Interpretação do texto sobre a crise energética no Texas.', notaMinimaBloco: 3.5, questoesIds: QUESTOES_REAIS_PRF_2021_ING_I2_I8.map((q) => q.id) }],
-    questoes: QUESTOES_REAIS_PRF_2021_ING_I2_I8.map((q) => ({ ...q, blocoId: 'bloco-real-prf2021-ing' })),
+    questoes: QUESTOES_REAIS_PRF_2021_ING_I2_I8.map((q) => ({ ...q, textoBaseId: 'txt-real-prf2021-ing-texas', blocoId: 'bloco-real-prf2021-ing' })),
   },
 
 ];
