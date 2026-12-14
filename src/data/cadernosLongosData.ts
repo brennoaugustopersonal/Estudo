@@ -509,6 +509,7 @@ import {
   PRF2021_ING_TEXTO,
   QUESTOES_REAIS_PCDF_2020_AGENTE_ESP_I51_I76,
   QUESTOES_REAIS_PCDF_2020_AGENTE_ESP_I77_I96,
+  QUESTOES_REAIS_PCDF_2020_AGENTE_ESP_I97_I120,
 } from './questoesReaisOficiais';
 
 type QuestaoCadernoRaw = Omit<
@@ -9230,6 +9231,22 @@ const CADERNOS_COMPLETOS_RAW: CadernoCompletoRaw[] = [
     textosBase: [],
     blocos: [{ id: 'bloco-real-pcdf2020ag-i77-i96', nome: 'Itens válidos 77–96 — Direitos humanos e informática', descricao: 'Cultos religiosos, PNDH, mineração de dados, Python, APIs, metadados e bancos de dados.', notaMinimaBloco: 6, questoesIds: QUESTOES_REAIS_PCDF_2020_AGENTE_ESP_I77_I96.map((q) => q.id) }],
     questoes: QUESTOES_REAIS_PCDF_2020_AGENTE_ESP_I77_I96.map((q) => ({ ...q, blocoId: 'bloco-real-pcdf2020ag-i77-i96' })),
+  },
+
+  {
+    id: 'caderno-real-pcdf2020ag-esp-i97-i120',
+    concursoId: 'pcma-investigador',
+    titulo: 'Simulado Real PCDF Agente 2020 — específicos itens válidos 97 a 120',
+    subtitulo: 'Recorte oficial verificado Cebraspe da prova PCDF Agente 2020/2021: estatística e contabilidade, com justificativas oficiais da banca. Itens 98, 100, 101, 104, 105 e 113 excluídos por anulação oficial.',
+    banca: 'CEBRASPE / CESPE',
+    anoReferencia: 2021,
+    formato: 'CERTO_ERRADO',
+    duracaoMinutos: 36,
+    fatorPenalidade: 1,
+    notaCortePercentual: 50,
+    textosBase: [],
+    blocos: [{ id: 'bloco-real-pcdf2020ag-i97-i120', nome: 'Itens válidos 97–120 — Estatística e contabilidade', descricao: 'Distribuição uniforme, testes de hipóteses, regressão e escrituração contábil.', notaMinimaBloco: 9, questoesIds: QUESTOES_REAIS_PCDF_2020_AGENTE_ESP_I97_I120.map((q) => q.id) }],
+    questoes: QUESTOES_REAIS_PCDF_2020_AGENTE_ESP_I97_I120.map((q) => ({ ...q, blocoId: 'bloco-real-pcdf2020ag-i97-i120' })),
   },
 
 ];
