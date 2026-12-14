@@ -1087,7 +1087,7 @@ test('recortes reais PCMA e PF estão presentes nos cadernos longos com gabarito
   assert.deepEqual(QUESTOES_REAIS_PF_2018_I97_I105.map((q) => q.gabaritoOficial), ['C', 'E', 'E', 'E', 'C', 'C', 'E', 'E', 'C']);
   assert.ok(QUESTOES_REAIS_PF_2018_I97_I105.every((q) => q.disciplinaNome === 'Contabilidade Geral'), 'Itens contábeis da PF 2018 devem renderizar disciplina própria');
   assert.deepEqual(QUESTOES_REAIS_PF_2018_I106_I111.map((q) => q.numeroOriginal), [106, 107, 108, 109, 110, 111]);
-  assert.deepEqual(QUESTOES_REAIS_PF_2018_I106_I111.map((q) => q.gabaritoOficial), ['C', 'C', 'E', 'C', 'C', 'C']);
+  assert.deepEqual(QUESTOES_REAIS_PF_2018_I106_I111.map((q) => q.gabaritoOficial), ['C', 'C', 'E', 'C', 'E', 'C']);
   assert.deepEqual(QUESTOES_REAIS_PF_2018_I112_I120.map((q) => q.numeroOriginal), [112, 113, 114, 115, 116, 118, 119, 120]);
   assert.deepEqual(QUESTOES_REAIS_PF_2018_I112_I120.map((q) => q.gabaritoOficial), ['E', 'E', 'E', 'C', 'E', 'C', 'C', 'E']);
   assert.deepEqual(QUESTOES_REAIS_PF_2021_I1_I8.map((q) => q.numeroOriginal), [1, 2, 3, 4, 5, 6, 7, 8]);
@@ -1160,6 +1160,9 @@ test('recortes reais PCMA e PF estão presentes nos cadernos longos com gabarito
   assert.deepEqual(QUESTOES_REAIS_PRF_2018_I73_I80.map((q) => q.gabaritoOficial), ['E', 'E', 'C', 'C', 'E']);
   assert.deepEqual(QUESTOES_REAIS_PRF_2018_I71_I74_VALIDAS.map((q) => q.numeroOriginal), [71, 74]);
   assert.deepEqual(QUESTOES_REAIS_PRF_2018_I71_I74_VALIDAS.map((q) => q.gabaritoOficial), ['E', 'E']);
+  assert.deepEqual(QUESTOES_REAIS_PF_2018_I73_I80.map((q) => q.numeroOriginal), [73, 74, 75, 76, 77, 79, 80]);
+  assert.deepEqual(QUESTOES_REAIS_PF_2018_I73_I80.map((q) => q.gabaritoOficial), ['C', 'E', 'E', 'C', 'E', 'C', 'C']);
+  assert.equal(QUESTOES_REAIS_PF_2018_I73_I80.some((q) => q.numeroOriginal === 78), false, 'Item 78 PF 2018 está anulado e deve ficar fora');
   assert.deepEqual(QUESTOES_REAIS_PRF_2018_I81_I90.map((q) => q.numeroOriginal), [81, 86, 87, 88, 89, 90]);
   assert.deepEqual(QUESTOES_REAIS_PRF_2018_I81_I90.map((q) => q.gabaritoOficial), ['C', 'C', 'E', 'C', 'E', 'E']);
   assert.deepEqual(QUESTOES_REAIS_PRF_2018_I21_I40.map((q) => q.numeroOriginal), [21, 22, 23, 27, 28, 29, 30, 32, 34, 35, 36, 37, 38, 39, 40]);
