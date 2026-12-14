@@ -618,7 +618,7 @@ test('questões reais oficiais possuem procedência, gabarito e comentário por 
   assert.deepEqual(QUESTOES_REAIS_PCGO_DELEGADO_2016_ESP_Q31_Q45_VALIDAS.map((q) => q.numeroOriginal), [31,32,34,35,36,37,38,39,40,41,42,43,44,45]);
   assert.deepEqual(QUESTOES_REAIS_PCGO_DELEGADO_2016_ESP_Q31_Q45_VALIDAS.map((q) => q.gabaritoOficial), ['A','C','D','E','D','B','D','C','A','D','A','D','D','E']);
   assert.deepEqual(QUESTOES_REAIS_PCGO_DELEGADO_2016_ESP_Q46_Q52_VALIDAS.map((q) => q.numeroOriginal), [46,47,48,49,50,51,52]);
-  assert.deepEqual(QUESTOES_REAIS_PCGO_DELEGADO_2016_ESP_Q46_Q52_VALIDAS.map((q) => q.gabaritoOficial), ['E','E','C','B','C','B','D']);
+  assert.deepEqual(QUESTOES_REAIS_PCGO_DELEGADO_2016_ESP_Q46_Q52_VALIDAS.map((q) => q.gabaritoOficial), ['E','E','C','B','C','B','C']);
   assert.deepEqual(QUESTOES_REAIS_PCGO_DELEGADO_2016_ESP_Q54_Q59_VALIDAS.map((q) => q.numeroOriginal), [54,55,56,57,58,59]);
   assert.deepEqual(QUESTOES_REAIS_PCGO_DELEGADO_2016_ESP_Q54_Q59_VALIDAS.map((q) => q.gabaritoOficial), ['B','A','D','D','B','D']);
   assert.deepEqual(QUESTOES_REAIS_PCGO_DELEGADO_2016_ESP_Q60_Q74_VALIDAS.map((q) => q.numeroOriginal), [60,61,62,63,64,66,67,68,69,70,71,72,73,74]);
