@@ -157,6 +157,7 @@ import {
   TEXTO_PCMA2017_DELEGADO_1A9AAA,
   QUESTOES_REAIS_PCMA_2017_DELEGADO_Q91_Q100_VALIDAS,
   TEXTO_PCMA2017_DELEGADO_1A14AAA,
+  QUESTOES_REAIS_PCGO_2016_CG_Q21_Q30,
   QUESTOES_REAIS_PCGO_2016_CB_Q11_Q20_VALIDAS,
   QUESTOES_REAIS_PCGO_2016_CB_Q1_Q10,
   TEXTO_PCGO2016_CB1A1AAA,
@@ -7809,6 +7810,14 @@ const CADERNOS_COMPLETOS_RAW: CadernoCompletoRaw[] = [
     textosBase: [{ id: 'txt-real-pcse2021-escrivao-q91-q100', titulo: 'Itens 91 a 100', referencia: 'Caderno oficial Cebraspe PC/SE 2021 — Escrivão, Conhecimentos Específicos', categoria: 'LEGISLACAO_ESPECIAL', paragrafos: ['Todos os itens 91–100 são válidos no gabarito definitivo.', 'Comandos oficiais de princípios, gestão documental e aspectos diversos foram vinculados aos itens.', 'Gabarito definitivo oficial conferido visualmente no PDF da banca.'] }],
     blocos: [{ id: 'bloco-real-pcse2021-escrivao-q91-q100', nome: 'Itens 91–100 — Arquivologia', descricao: 'Valores documentais, NOBRADE, classificação, protocolo, aquisição, tipologia e SIGAD.', notaMinimaBloco: 5, questoesIds: QUESTOES_REAIS_PCSE_2021_ESCRIVAO_Q91_Q100_VALIDAS.map((q) => q.id) }],
     questoes: QUESTOES_REAIS_PCSE_2021_ESCRIVAO_Q91_Q100_VALIDAS.map((q) => ({ ...q, textoBaseId: 'txt-real-pcse2021-escrivao-q91-q100', blocoId: 'bloco-real-pcse2021-escrivao-q91-q100' })),
+  },
+  {
+    id: 'caderno-real-pcgo2016-cg-q21-q30', concursoId: 'pcma-investigador', titulo: 'Simulado Real PC/GO 2016 — CG q21 a q30',
+    subtitulo: 'Recorte oficial verificado Cebraspe.',
+    banca: 'CEBRASPE / CESPE', anoReferencia: 2016, formato: 'MULTIPLA_ESCOLHA', duracaoMinutos: 20, fatorPenalidade: 0, notaCortePercentual: 50,
+    textosBase: [{ id: 'txt-real-pcgo2016-cg-q21-q30-autoportante', titulo: 'Questões 21–30 — Conhecimentos Gerais', referencia: 'Caderno oficial Cebraspe PC/GO 2016', categoria: 'LEGISLACAO_ESPECIAL', paragrafos: ['Recorte oficial das questões 21 a 30 de Conhecimentos Gerais.', 'Os gabaritos foram conferidos contra o gabarito definitivo oficial.'] }],
+    blocos: [{ id: 'bloco-real-pcgo2016-cg-q21-q30', nome: 'Questões 21–30 — Legislação especial', descricao: 'ECA, Estatuto do Idoso, interceptação, eleitoral e sistema financeiro.', notaMinimaBloco: 5, questoesIds: QUESTOES_REAIS_PCGO_2016_CG_Q21_Q30.map((q) => q.id) }],
+    questoes: QUESTOES_REAIS_PCGO_2016_CG_Q21_Q30.map((q) => ({ ...q, textoBaseId: 'txt-real-pcgo2016-cg-q21-q30-autoportante', blocoId: 'bloco-real-pcgo2016-cg-q21-q30' })),
   },
   {
     id: 'caderno-real-pcgo2016-cb-q11-q20', concursoId: 'pcma-investigador', titulo: 'Simulado Real PC/GO 2016 — CB q11 a q20 válidas',
