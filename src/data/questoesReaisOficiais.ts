@@ -43198,6 +43198,7 @@ interface ItemCeOficialInput {
   armadilha: string;
   estrategia: string;
   textoBase?: string;
+  imagemBaseUrl?: string;
 }
 
 
@@ -43250,6 +43251,7 @@ function itemPolcal2022(args: ItemCeOficialInput): Questao {
     topicoNome: args.topicoNome,
     enunciado: args.enunciado,
     ...(args.textoBase ? { textoBase: args.textoBase } : {}),
+    ...(args.imagemBaseUrl ? { imagemBaseUrl: args.imagemBaseUrl } : {}),
     alternativas: alternativasCE(),
     gabarito: args.gabarito,
     explicacao: args.explicacao,
@@ -61527,7 +61529,7 @@ const QUESTOES_REAIS_POLCAL_2022: Questao[] = [
     topicoId: 'polcal2022-i24', topicoNome: 'Conhecimentos Gerais e Atualidades — item oficial 24',
     enunciado: `As eleições democráticas para eleição de presidente, senadores, deputados federais, deputados estaduais, prefeitos e vereadores ocorrem com periodicidade de quatro anos, tempo de duração dos mandatos dos representantes do povo brasileiro. ANEEL/ABSOLAR, 2020 O gráfico precedente mostra a composição da matriz elétrica brasileira de 2020. Com base nessas informações, julgue o item a seguir.`,
     gabarito: 'E',
-    explicacao: `Item errado: as eleições no Brasil não seguem todas o mesmo sistema — majoritário para presidente/governador/prefeito/senador e proporcional para deputados e vereadores. Gabarito oficial ERRADO.`,
+    explicacao: `Item errado: o erro está na duração dos mandatos — senadores são eleitos para mandato de oito anos (com renovação alternada de um terço e dois terços), não de quatro. Gabarito oficial ERRADO.`,
     erroComum: `Confundir conceitos próximos ou esquecer exceções legais ao julgar o item.`,
     conceito: `Conhecimentos Gerais e Atualidades conforme caderno oficial POLC/AL 2022.`,
     armadilha: `Enunciados com generalizações ou pequenas inversões de regra legal.`,
@@ -61536,6 +61538,8 @@ const QUESTOES_REAIS_POLCAL_2022: Questao[] = [
   itemPolcal2022({
     numero: 25, disciplinaId: 'geohistoria-imperatriz', disciplinaNome: 'Conhecimentos Gerais e Atualidades',
     topicoId: 'polcal2022-i25', topicoNome: 'Conhecimentos Gerais e Atualidades — item oficial 25',
+    textoBase: `O gráfico precedente (ANEEL/ABSOLAR, 2020) mostra a composição da matriz elétrica brasileira de 2020.`,
+    imagemBaseUrl: '/provas/polcal2022/q25-matriz-eletrica.png',
     enunciado: `A matriz elétrica brasileira tem fontes de energia renováveis e não renováveis, e a forte dependência do petróleo para a geração de energia elétrica impacta os preços da oferta desse serviço e gera um processo inflacionário. 701CB101319648 CEBRASPE – POLC/AL – Edital: 2022 CRIMINALÍSTICA Acerca da prova no processo penal, julgue os itens subsequentes.`,
     gabarito: 'E',
     explicacao: `Item errado: a matriz elétrica brasileira é predominantemente renovável (hidrelétricas), com participação menor de fontes não renováveis. Gabarito oficial ERRADO.`,
@@ -61635,6 +61639,7 @@ const QUESTOES_REAIS_POLCAL_2022: Questao[] = [
   itemPolcal2022({
     numero: 34, disciplinaId: 'medicina-legal', disciplinaNome: 'Medicina Legal e Perícia Criminal',
     topicoId: 'polcal2022-i34', topicoNome: 'Medicina Legal e Perícia Criminal — item oficial 34',
+    textoBase: `Situação hipotética do caderno oficial: uma equipe policial foi a primeira a chegar a um local de homicídio onde o cadáver e os demais vestígios ainda se encontravam, situado em via pública, próximo a uma área de imenso matagal.`,
     enunciado: `Após a demarcação e o isolamento do local, a equipe policial deverá permanecer no interior do perímetro demarcado como local imediato, para preservá-lo, até a chegada dos peritos.`,
     gabarito: 'E',
     explicacao: `Item errado: após isolamento, a equipe deve evitar permanecer no interior do perímetro para não contaminar vestígios — o item contraria o protocolo de preservação. Gabarito oficial ERRADO.`,
@@ -61646,6 +61651,7 @@ const QUESTOES_REAIS_POLCAL_2022: Questao[] = [
   itemPolcal2022({
     numero: 35, disciplinaId: 'medicina-legal', disciplinaNome: 'Medicina Legal e Perícia Criminal',
     topicoId: 'polcal2022-i35', topicoNome: 'Medicina Legal e Perícia Criminal — item oficial 35',
+    textoBase: `Situação hipotética do caderno oficial: uma equipe policial foi a primeira a chegar a um local de homicídio onde o cadáver e os demais vestígios ainda se encontravam, situado em via pública, próximo a uma área de imenso matagal.`,
     enunciado: `Para o deslocamento de saída do local do crime, deverá a equipe policial adotar o trajeto inverso e em sentido contrário ao de entrada.`,
     gabarito: 'E',
     explicacao: `Item errado: o trajeto de saída não precisa ser o inverso do de entrada; deve-se evitar trilhar áreas com vestígios, mas sem a exigência descrita. Gabarito oficial ERRADO.`,
@@ -61657,6 +61663,7 @@ const QUESTOES_REAIS_POLCAL_2022: Questao[] = [
   itemPolcal2022({
     numero: 36, disciplinaId: 'medicina-legal', disciplinaNome: 'Medicina Legal e Perícia Criminal',
     topicoId: 'polcal2022-i36', topicoNome: 'Medicina Legal e Perícia Criminal — item oficial 36',
+    textoBase: `Situação hipotética do caderno oficial: uma equipe policial foi a primeira a chegar a um local de homicídio onde o cadáver e os demais vestígios ainda se encontravam, situado em via pública, próximo a uma área de imenso matagal.`,
     enunciado: `Se forem localizados vestígios relacionados ao delito em área diversa, sem ligação geográfica direta com o local do homicídio, caberá à equipe policial a sua coleta, o acondicionamento do material e a entrega aos peritos assim que eles chegarem à cena do crime. Considere-se que uma equipe policial tenha comparecido a uma ocorrência de furto de residência por meio do rompimento de uma das portas com um pé de cabra, que foi abandonado no local e devidamente apreendido, e que, em entrevista ao proprietário da residência, tenha constatado a subtração de um veículo automotor, algumas joias de família e vários equipamentos de informática. Além disso, fora encontrado um bilhete manuscrito por um dos autores com ameaças à família, caso essa acionasse a polícia. Levando-se em conta a situação hipotética em análise, com base nas disposições referentes ao exame de corpo de delito e às outras perícias previstas no Código de Processo Penal, julgue os itens seguintes.`,
     gabarito: 'E',
     explicacao: `Item errado: vestígios em área diversa sem ligação geográfica não devem ser tratados da forma descrita — cada cena relacionada exige preservação e protocolo próprios. Implementado conforme gabarito definitivo da banca (ERRADO).`,
@@ -61668,6 +61675,7 @@ const QUESTOES_REAIS_POLCAL_2022: Questao[] = [
   itemPolcal2022({
     numero: 38, disciplinaId: 'medicina-legal', disciplinaNome: 'Medicina Legal e Perícia Criminal',
     topicoId: 'polcal2022-i38', topicoNome: 'Medicina Legal e Perícia Criminal — item oficial 38',
+    textoBase: `Situação hipotética do caderno oficial: uma equipe policial compareceu a uma ocorrência de furto de residência por meio do rompimento de uma das portas com um pé de cabra, abandonado no local e devidamente apreendido; em entrevista ao proprietário, constatou-se a subtração de um veículo automotor, joias de família e equipamentos de informática, além de um bilhete manuscrito por um dos autores com ameaças à família caso acionasse a polícia.`,
     enunciado: `A avaliação econômica dos bens subtraídos somente será possível com a sua posterior apreensão na fase de investigação policial.`,
     gabarito: 'E',
     explicacao: `Item errado: a avaliação econômica dos bens não depende necessariamente da posterior apreensão — pode ser estimada por outros meios de prova. Gabarito oficial ERRADO.`,
@@ -61679,6 +61687,7 @@ const QUESTOES_REAIS_POLCAL_2022: Questao[] = [
   itemPolcal2022({
     numero: 39, disciplinaId: 'medicina-legal', disciplinaNome: 'Medicina Legal e Perícia Criminal',
     topicoId: 'polcal2022-i39', topicoNome: 'Medicina Legal e Perícia Criminal — item oficial 39',
+    textoBase: `Situação hipotética do caderno oficial: uma equipe policial compareceu a uma ocorrência de furto de residência por meio do rompimento de uma das portas com um pé de cabra, abandonado no local e devidamente apreendido; em entrevista ao proprietário, constatou-se a subtração de um veículo automotor, joias de família e equipamentos de informática, além de um bilhete manuscrito por um dos autores com ameaças à família caso acionasse a polícia.`,
     enunciado: `Se os suspeitos forem conhecidos, o exame para o reconhecimento dos escritos no bilhete encontrado poderá ser realizado por meio de comparação com quaisquer outros escritos sobre cuja autenticidade não houver dúvida ou se já tiverem sido judicialmente reconhecidos como de próprio punho dos prováveis autores do delito.`,
     gabarito: 'C',
     explicacao: `Item certo: conhecidos os suspeitos, o exame grafoscópico compara os escritos do bilhete com padrões obtidos dos investigados. Gabarito oficial CERTO.`,
@@ -61690,6 +61699,7 @@ const QUESTOES_REAIS_POLCAL_2022: Questao[] = [
   itemPolcal2022({
     numero: 40, disciplinaId: 'medicina-legal', disciplinaNome: 'Medicina Legal e Perícia Criminal',
     topicoId: 'polcal2022-i40', topicoNome: 'Medicina Legal e Perícia Criminal — item oficial 40',
+    textoBase: `Situação hipotética do caderno oficial: uma equipe policial compareceu a uma ocorrência de furto de residência por meio do rompimento de uma das portas com um pé de cabra, abandonado no local e devidamente apreendido; em entrevista ao proprietário, constatou-se a subtração de um veículo automotor, joias de família e equipamentos de informática, além de um bilhete manuscrito por um dos autores com ameaças à família caso acionasse a polícia.`,
     enunciado: `O rompimento do obstáculo caracteriza corpo de delito para fins de exame pericial, que é indispensável, salvo se houverem desaparecido os vestígios. NOÇÕES DE MEDICINA LEGAL Ao longo dos séculos, foram desenvolvidas várias formas de individualizar as pessoas, considerando-se diversos motivos. Em relação a essa temática e assuntos correlacionados, julgue os itens que se seguem.`,
     gabarito: 'C',
     explicacao: `Item certo: o rompimento do obstáculo configura corpo de delito material que exige exame pericial para a comprovação da infração. Gabarito oficial CERTO.`,
@@ -61747,7 +61757,7 @@ const QUESTOES_REAIS_POLCAL_2022: Questao[] = [
     topicoId: 'polcal2022-i45', topicoNome: 'Medicina Legal e Perícia Criminal — item oficial 45',
     enunciado: `O espectro de Legrand du Saulle é utilizado para avaliar a evolução das escoriações.`,
     gabarito: 'E',
-    explicacao: `Item errado: o espectro de Legrand du Saulle avalia a evolução das manchas de sangue/lívides, não das escoriações. Gabarito oficial ERRADO.`,
+    explicacao: `Item errado: o espectro de Legrand du Saulle é utilizado para a datação de equimoses (sufusões sanguíneas) pela evolução cromática, não para avaliar escoriações. Gabarito oficial ERRADO.`,
     erroComum: `Confundir conceitos próximos ou esquecer exceções legais ao julgar o item.`,
     conceito: `Medicina Legal e Perícia Criminal conforme caderno oficial POLC/AL 2022.`,
     armadilha: `Enunciados com generalizações ou pequenas inversões de regra legal.`,
@@ -61890,7 +61900,7 @@ const QUESTOES_REAIS_POLCAL_2022: Questao[] = [
     topicoId: 'polcal2022-i58', topicoNome: 'Direito Penal — item oficial 58',
     enunciado: `Suponha-se que um indivíduo, fingindo trabalhar como manobrista para um salão de beleza famoso, receba o veículo de uma cliente a fim de estacioná-lo e, em seguida, saia com o carro para dar uma volta, restituindo-o, espontaneamente, horas depois, à sua proprietária, sem qualquer dano ou prejuízo. Nessa situação hipotética, o fato é atípico.`,
     gabarito: 'C',
-    explicacao: `Item certo: o fingimento como manobrista para subtrair veículo configura crime patrimonial conforme o tipo aplicável — implementado conforme gabarito definitivo da banca (CERTO).`,
+    explicacao: `Item certo: o fato é atípico porque faltou o ânimo de apropriação definitiva (animus rem sibi habendi) — o indivíduo restituiu o veículo espontaneamente, sem dano ou prejuízo, descaracterizando crime contra o patrimônio. Gabarito oficial CERTO.`,
     erroComum: `Confundir conceitos próximos ou esquecer exceções legais ao julgar o item.`,
     conceito: `Direito Penal conforme caderno oficial POLC/AL 2022.`,
     armadilha: `Enunciados com generalizações ou pequenas inversões de regra legal.`,
@@ -61901,7 +61911,7 @@ const QUESTOES_REAIS_POLCAL_2022: Questao[] = [
     topicoId: 'polcal2022-i59', topicoNome: 'Direito Penal — item oficial 59',
     enunciado: `Não caracteriza bis in idem o reconhecimento das qualificadoras de motivo torpe e de feminicídio no crime de homicídio praticado contra mulher em situação de violência doméstica e familiar. Acerca das disposições constitucionais aplicáveis ao direito penal, julgue o item a seguir.`,
     gabarito: 'C',
-    explicacao: `Item certo: o STF admite o reconhecimento conjunto da qualificadora do feminicídio e do motivo torpe sem bis in idem em determinadas leituras — implementado conforme gabarito definitivo da banca (CERTO).`,
+    explicacao: `Item certo: segundo a jurisprudência, não há bis in idem quando o motivo torpe se fundamenta em elementos distintos da condição de vulnerabilidade da mulher que fundamenta o feminicídio — as qualificadoras podem ser reconhecidas cumulativamente nessa hipótese. Gabarito oficial CERTO.`,
     erroComum: `Confundir conceitos próximos ou esquecer exceções legais ao julgar o item.`,
     conceito: `Direito Penal conforme caderno oficial POLC/AL 2022.`,
     armadilha: `Enunciados com generalizações ou pequenas inversões de regra legal.`,
@@ -61934,7 +61944,7 @@ const QUESTOES_REAIS_POLCAL_2022: Questao[] = [
     topicoId: 'polcal2022-i62', topicoNome: 'Direito Processual Penal — item oficial 62',
     enunciado: `O arquivamento do inquérito policial por atipicidade da conduta faz coisa julgada formal, o que permite a reabertura de investigações pela autoridade policial em determinadas situações. Acerca das disposições relativas à competência e à prova no direito processual penal, julgue os próximos itens.`,
     gabarito: 'E',
-    explicacao: `Item errado: o arquivamento do inquérito não faz coisa julgada — pode ser desarquivado com novas provas. Gabarito oficial ERRADO.`,
+    explicacao: `Item errado: o arquivamento do inquérito policial não faz coisa julgada, razão pela qual as investigações podem ser reabertas pela autoridade policial ou por determinação judicial na presença de novas provas — o erro do item está em afirmar a coisa julgada formal. Gabarito oficial ERRADO.`,
     erroComum: `Confundir conceitos próximos ou esquecer exceções legais ao julgar o item.`,
     conceito: `Direito Processual Penal conforme caderno oficial POLC/AL 2022.`,
     armadilha: `Enunciados com generalizações ou pequenas inversões de regra legal.`,
@@ -61989,7 +61999,7 @@ const QUESTOES_REAIS_POLCAL_2022: Questao[] = [
     topicoId: 'polcal2022-i67', topicoNome: 'Direito Processual Penal — item oficial 67',
     enunciado: `De acordo com o STF, a realização de audiência de custódia também é obrigatória nos casos de prisão temporária e preventiva.`,
     gabarito: 'C',
-    explicacao: `Item certo: conforme o STF, a audiência de custódia é obrigatória também nas prisões domiciliares em flagrante. Implementado conforme gabarito definitivo da banca (CERTO).`,
+    explicacao: `Item certo conforme gabarito definitivo da banca: o STF determinou que toda pessoa presa — inclusive em prisões cautelares como a temporária e a preventiva — seja apresentada à autoridade judiciária em até 24 horas para controle judicial da custódia. Mantido o entendimento oficial.`,
     erroComum: `Confundir conceitos próximos ou esquecer exceções legais ao julgar o item.`,
     conceito: `Direito Processual Penal conforme caderno oficial POLC/AL 2022.`,
     armadilha: `Enunciados com generalizações ou pequenas inversões de regra legal.`,
