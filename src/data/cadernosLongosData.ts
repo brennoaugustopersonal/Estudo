@@ -199,6 +199,7 @@ import {
   QUESTOES_REAIS_PMAL_2018_I63_I92,
   QUESTOES_REAIS_PMAL_2018_I93_I113,
   QUESTOES_REAIS_PMAL_2018_I114_I120,
+  QUESTOES_REAIS_PCAL_2021_ESCRIVAO,
   QUESTOES_REAIS_PMPA_2023_CFO_CB_Q1_Q10,
   QUESTOES_REAIS_PMPA_2023_CFO_CB_Q11_Q20,
   QUESTOES_REAIS_PMPA_2023_CFO_ESP_Q22_Q35,
@@ -560,6 +561,15 @@ function paragrafosTextoBasePorNumero(
 }
 
 const CADERNOS_COMPLETOS_RAW: CadernoCompletoRaw[] = [
+  {
+    id: 'caderno-real-pcal2021esc-esp', concursoId: 'pcma-investigador',
+    titulo: 'Simulado Real Cebraspe PC/AL Escrivão 2021 — Conhecimentos Específicos',
+    subtitulo: 'Recorte oficial verificado da prova Cebraspe PC/AL Escrivão 2021: itens válidos 51–120 dos conhecimentos específicos (administrativo, constitucional, penal, processual penal, regime jurídico e Estatuto PC/AL), excluído apenas o item 75, anulado oficialmente. Gabarito definitivo conferido item a item. Os conhecimentos gerais são comuns aos dois cargos e já constam do recorte do Agente.',
+    banca: 'CEBRASPE / CESPE', anoReferencia: 2021, formato: 'CERTO_ERRADO', duracaoMinutos: 90, fatorPenalidade: 1, notaCortePercentual: 50,
+    textosBase: [{ id: 'txt-pcal21esc', titulo: 'Comandos oficiais — PC/AL Escrivão 2021', referencia: 'Caderno oficial PC/AL Escrivão 2021', categoria: 'PORTUGUES' as const, paragrafos: ['Cada item do recorte traz incorporado o comando ou a situação hipotética oficial a que está vinculado, conforme o caderno original da prova.'] }],
+    blocos: [{ id: 'bloco-pcal2021esc-esp', nome: 'Conhecimentos Específicos', descricao: 'Administrativo, constitucional, penal, processual penal, RJU/AL e Estatuto PC/AL.', notaMinimaBloco: 30, questoesIds: QUESTOES_REAIS_PCAL_2021_ESCRIVAO.map((q) => q.id) }],
+    questoes: QUESTOES_REAIS_PCAL_2021_ESCRIVAO.map((q) => ({ ...q, blocoId: 'bloco-pcal2021esc-esp' })),
+  },
   {
     id: 'caderno-real-pmal2018-matematica', concursoId: 'pcma-investigador',
     titulo: 'Simulado Real Cebraspe PM/AL Soldado 2018 — Matemática',
