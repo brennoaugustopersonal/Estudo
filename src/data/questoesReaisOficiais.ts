@@ -53043,7 +53043,7 @@ export const QUESTOES_REAIS_PMSC_2023_OFICIAL_Q1_Q10: Questao[] = [
       'Os estrangeiros, no Brasil, têm capacidade eleitoral ativa.',
       'A condenação criminal à pena de multa é causa de perda dos direitos políticos.',
     ], gabarito: 'B',
-    explicacao: 'Gabarito oficial definitivo: B. O art. 15, V, da CF prevê a suspensão dos direitos políticos em caso de incapacidade civil absoluta.',
+    explicacao: 'Gabarito oficial definitivo: B. O art. 15, II, da CF prevê a suspensão dos direitos políticos em caso de incapacidade civil absoluta.',
     erroComum: 'Trocar as causas de perda e suspensão dos direitos políticos ou inverter as regras de voto facultativo.',
     analiseAlternativas: {
       A: 'Incorreta. O voto é facultativo para maiores de 70 anos, não de 65.',
@@ -54970,7 +54970,7 @@ export const QUESTOES_REAIS_PCES_2022_DELEGADO_ESP_Q41_Q60_VALIDAS: Questao[] = 
       '2024, visto que o prazo prescricional de 3 anos começa a fluir do trânsito em julgado da sentença penal.',
       '2026, visto que o prazo prescricional de 5 anos começa a fluir do trânsito em julgado da sentença penal.',
     ], gabarito: 'D',
-    explicacao: 'Gabarito oficial definitivo: D. O triênio deriva do prazo prescricional civil do art. 206, § 3º, III, do Código Civil, não da prescrição da pena. No contexto cobrado pela banca, o termo inicial foi o trânsito em julgado da sentença penal extintiva, projetando-se até janeiro de 2024.',
+    explicacao: 'Gabarito oficial definitivo: D. O triênio deriva do prazo prescricional civil do art. 206, § 3º, V, do Código Civil, não da prescrição da pena. No contexto cobrado pela banca, o termo inicial foi o trânsito em julgado da sentença penal extintiva, projetando-se até janeiro de 2024.',
     erroComum: 'Contar a prescrição da reparação civil sempre do evento danoso, ignorando a ação penal extinta por ilegitimidade.',
     conceito: 'Prescrição trienal da pretensão reparatória civil em crime de ação penal pública condicionada à representação.',
     armadilha: 'A exigência de representação não transforma o estelionato contra idoso em crime de ação penal privada; o cuidado é identificar o termo inicial adotado no contexto.',
