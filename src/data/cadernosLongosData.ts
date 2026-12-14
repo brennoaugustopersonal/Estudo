@@ -157,6 +157,7 @@ import {
   TEXTO_PCMA2017_DELEGADO_1A9AAA,
   QUESTOES_REAIS_PCMA_2017_DELEGADO_Q91_Q100_VALIDAS,
   TEXTO_PCMA2017_DELEGADO_1A14AAA,
+  QUESTOES_REAIS_PCGO_2016_CG_Q41_Q50,
   QUESTOES_REAIS_PCGO_2016_CG_Q31_Q40_VALIDAS,
   QUESTOES_REAIS_PCGO_2016_CG_Q21_Q30,
   QUESTOES_REAIS_PCGO_2016_CB_Q11_Q20_VALIDAS,
@@ -7811,6 +7812,14 @@ const CADERNOS_COMPLETOS_RAW: CadernoCompletoRaw[] = [
     textosBase: [{ id: 'txt-real-pcse2021-escrivao-q91-q100', titulo: 'Itens 91 a 100', referencia: 'Caderno oficial Cebraspe PC/SE 2021 — Escrivão, Conhecimentos Específicos', categoria: 'LEGISLACAO_ESPECIAL', paragrafos: ['Todos os itens 91–100 são válidos no gabarito definitivo.', 'Comandos oficiais de princípios, gestão documental e aspectos diversos foram vinculados aos itens.', 'Gabarito definitivo oficial conferido visualmente no PDF da banca.'] }],
     blocos: [{ id: 'bloco-real-pcse2021-escrivao-q91-q100', nome: 'Itens 91–100 — Arquivologia', descricao: 'Valores documentais, NOBRADE, classificação, protocolo, aquisição, tipologia e SIGAD.', notaMinimaBloco: 5, questoesIds: QUESTOES_REAIS_PCSE_2021_ESCRIVAO_Q91_Q100_VALIDAS.map((q) => q.id) }],
     questoes: QUESTOES_REAIS_PCSE_2021_ESCRIVAO_Q91_Q100_VALIDAS.map((q) => ({ ...q, textoBaseId: 'txt-real-pcse2021-escrivao-q91-q100', blocoId: 'bloco-real-pcse2021-escrivao-q91-q100' })),
+  },
+  {
+    id: 'caderno-real-pcgo2016-cg-q41-q50', concursoId: 'pcma-investigador', titulo: 'Simulado Real PC/GO 2016 — CG q41 a q50',
+    subtitulo: 'Recorte oficial verificado Cebraspe.',
+    banca: 'CEBRASPE / CESPE', anoReferencia: 2016, formato: 'MULTIPLA_ESCOLHA', duracaoMinutos: 20, fatorPenalidade: 0, notaCortePercentual: 50,
+    textosBase: [{ id: 'txt-real-pcgo2016-cg-q41-q50-autoportante', titulo: 'Questões 41–50 — Conhecimentos Gerais', referencia: 'Caderno oficial Cebraspe PC/GO 2016', categoria: 'LEGISLACAO_ESPECIAL', paragrafos: ['Recorte oficial das questões 41 a 50 de Conhecimentos Gerais.', 'Os gabaritos foram conferidos contra o gabarito definitivo oficial.'] }],
+    blocos: [{ id: 'bloco-real-pcgo2016-cg-q41-q50', nome: 'Questões 41–50 — Leis especiais e administrativo', descricao: 'Juizados federais, LEP, CDC, Lei Orgânica da PC/GO e Estatuto do Servidor de Goiás.', notaMinimaBloco: 5, questoesIds: QUESTOES_REAIS_PCGO_2016_CG_Q41_Q50.map((q) => q.id) }],
+    questoes: QUESTOES_REAIS_PCGO_2016_CG_Q41_Q50.map((q) => ({ ...q, textoBaseId: 'txt-real-pcgo2016-cg-q41-q50-autoportante', blocoId: 'bloco-real-pcgo2016-cg-q41-q50' })),
   },
   {
     id: 'caderno-real-pcgo2016-cg-q31-q40', concursoId: 'pcma-investigador', titulo: 'Simulado Real PC/GO 2016 — CG q31 a q40 válidas',
