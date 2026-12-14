@@ -73,6 +73,7 @@ import {
   QUESTOES_REAIS_PMSC_2023_SOLDADO_Q21_Q30,
   QUESTOES_REAIS_PMSC_2023_SOLDADO_Q31_Q40,
   QUESTOES_REAIS_PMSC_2023_SOLDADO_Q41_Q58,
+  QUESTOES_REAIS_PMSC_2023_OFICIAL_Q51_Q60,
   QUESTOES_REAIS_PMSC_2023_OFICIAL_Q41_Q50,
   QUESTOES_REAIS_PMSC_2023_OFICIAL_Q31_Q40,
   QUESTOES_REAIS_PMSC_2023_OFICIAL_Q21_Q30,
@@ -7819,6 +7820,26 @@ const CADERNOS_COMPLETOS_RAW: CadernoCompletoRaw[] = [
     textosBase: [{ id: 'txt-real-pcse2021-escrivao-q91-q100', titulo: 'Itens 91 a 100', referencia: 'Caderno oficial Cebraspe PC/SE 2021 — Escrivão, Conhecimentos Específicos', categoria: 'LEGISLACAO_ESPECIAL', paragrafos: ['Todos os itens 91–100 são válidos no gabarito definitivo.', 'Comandos oficiais de princípios, gestão documental e aspectos diversos foram vinculados aos itens.', 'Gabarito definitivo oficial conferido visualmente no PDF da banca.'] }],
     blocos: [{ id: 'bloco-real-pcse2021-escrivao-q91-q100', nome: 'Itens 91–100 — Arquivologia', descricao: 'Valores documentais, NOBRADE, classificação, protocolo, aquisição, tipologia e SIGAD.', notaMinimaBloco: 5, questoesIds: QUESTOES_REAIS_PCSE_2021_ESCRIVAO_Q91_Q100_VALIDAS.map((q) => q.id) }],
     questoes: QUESTOES_REAIS_PCSE_2021_ESCRIVAO_Q91_Q100_VALIDAS.map((q) => ({ ...q, textoBaseId: 'txt-real-pcse2021-escrivao-q91-q100', blocoId: 'bloco-real-pcse2021-escrivao-q91-q100' })),
+  },
+  {
+    id: 'caderno-real-pmscoficial2023-q51-q60', concursoId: 'pcma-investigador', titulo: 'Simulado Real PM/SC Oficial 2023 — q51 a q60',
+    subtitulo: 'Recorte oficial verificado Cebraspe, com texto-base oficial das questões 56–60.',
+    banca: 'CEBRASPE / CESPE', anoReferencia: 2023, formato: 'MULTIPLA_ESCOLHA', duracaoMinutos: 20, fatorPenalidade: 0, notaCortePercentual: 50,
+    textosBase: [
+      { id: 'txt-real-pmscoficial2023-q51-q55-autoportante', titulo: 'Questões 51–55 — Legislação institucional', referencia: 'Caderno oficial Cebraspe PM/SC 2023 — Oficial', categoria: 'LEGISLACAO_ESPECIAL', paragrafos: ['Recorte oficial das questões 51 a 55 da prova objetiva do Curso de Formação de Oficiais da PM/SC.', 'Todas as cinco questões do intervalo são válidas no gabarito definitivo oficial.'] },
+      { id: 'txt-real-pmscoficial2023-q56-q60-texto1a9i', titulo: 'Texto 1A9-I — Situação carcerária', referencia: 'Tatiana W. de Moura e Natália C. T. Ribeiro. Levantamento nacional de informações penitenciárias (INFOPEN). Ministério da Justiça, 2014 (com adaptações).', categoria: 'PORTUGUES', paragrafos: [
+        'A situação carcerária é uma das questões mais complexas da realidade social brasileira. O retrato das prisões no Brasil desafia o sistema de justiça penal, a política criminal e a política de segurança pública. O equacionamento de seus problemas exige, necessariamente, o envolvimento dos três Poderes da República, em todos os níveis da Federação, além de se relacionar diretamente com o que a sociedade espera do Estado como agente de pacificação social.',
+        'Diante dessa complexidade, parece acertado descartar qualquer solução que se apresente como uma panaceia, seja no âmbito legislativo, seja no administrativo, seja no judicial. No entanto, isso não significa que nada possa ser feito. Ao contrário, a magnitude do problema exige que os operadores jurídicos, os gestores públicos e os legisladores intensifiquem seus esforços na busca conjunta de soluções e estratégias inteligentes, e não reducionistas, aptas a nos conduzir à construção de horizontes mais alentadores.',
+        'Os problemas do sistema penitenciário que se concretizam em nosso país devem nos conduzir a profundas reflexões, sobretudo em uma conjuntura em que o perfil das pessoas presas é majoritariamente de jovens negros, de baixa escolaridade e de baixa renda. Além da necessidade de construção de vagas para o sistema prisional, é preciso analisar a “qualidade” das prisões efetuadas e o perfil das pessoas que têm sido encarceradas, para que seja possível problematizar a “porta de entrada” e as práticas de gestão dos serviços penais, desde a baixa aplicação de medidas cautelares e de alternativas penais até a organização das diversas rotinas do cotidiano das unidades prisionais.',
+        'A necessária busca por alternativas penais tão ou mais eficazes que o encarceramento é um desafio de alta complexidade que depende de estreita articulação entre os órgãos do sistema de justiça criminal. Nesse sentido, têm sido extremamente interessantes os resultados da implantação das audiências de custódia, objeto de acordo de cooperação entre o Ministério da Justiça e o Conselho Nacional de Justiça, que consistem na garantia da rápida apresentação da pessoa presa a um juiz no caso de prisão em flagrante. Na audiência, são ouvidas as manifestações do Ministério Público, da Defensoria Pública ou do advogado da pessoa presa. Além de analisar a legalidade e a necessidade da prisão, o juiz pode verificar eventuais ocorrências de tortura ou de maus-tratos.',
+        'A humanização das condições carcerárias depende da promoção de um modelo intersetorial de políticas públicas de saúde, de educação, de trabalho, de cultura, de esporte, de assistência social e de acesso à justiça. Para que esses serviços alcancem as pessoas que se encontram nos presídios brasileiros, as políticas devem ser implementadas pelos gestores estaduais especializados nas diferentes temáticas sociais governamentais. Já se sabe que é inadequado o modelo de “instituição total”, que desafia unicamente o gestor prisional a improvisar arranjos de serviços para o ambiente intramuros, de forma frágil e desconectada das políticas sociais do Estado. Esse passo parece ser decisivo para reconhecermos, de fato, a pessoa privada de liberdade e o egresso como sujeitos de direitos.'
+      ] },
+    ],
+    blocos: [
+      { id: 'bloco-real-pmscoficial2023-q51-q55', nome: 'Questões 51–55 — Legislação institucional', descricao: 'Regulamento disciplinar, DL 667/1969 e R-200.', notaMinimaBloco: 2, questoesIds: QUESTOES_REAIS_PMSC_2023_OFICIAL_Q51_Q60.filter((q) => (q.numeroOriginal ?? 0) <= 55).map((q) => q.id) },
+      { id: 'bloco-real-pmscoficial2023-q56-q60', nome: 'Questões 56–60 — Língua Portuguesa', descricao: 'Compreensão e análise linguística do Texto 1A9-I.', notaMinimaBloco: 2, questoesIds: QUESTOES_REAIS_PMSC_2023_OFICIAL_Q51_Q60.filter((q) => (q.numeroOriginal ?? 0) >= 56).map((q) => q.id) },
+    ],
+    questoes: QUESTOES_REAIS_PMSC_2023_OFICIAL_Q51_Q60.map((q) => ({ ...q, textoBaseId: (q.numeroOriginal ?? 0) >= 56 ? 'txt-real-pmscoficial2023-q56-q60-texto1a9i' : 'txt-real-pmscoficial2023-q51-q55-autoportante', blocoId: (q.numeroOriginal ?? 0) >= 56 ? 'bloco-real-pmscoficial2023-q56-q60' : 'bloco-real-pmscoficial2023-q51-q55' })),
   },
   {
     id: 'caderno-real-pmscoficial2023-q41-q50', concursoId: 'pcma-investigador', titulo: 'Simulado Real PM/SC Oficial 2023 — q41 a q50',
