@@ -85,6 +85,10 @@ const FONTES = {
     url: 'https://cdn.cebraspe.org.br/concursos/PC_ES_22_DELEGADO/arquivos/729_PC_ES_CG1_01.PDF',
     nome: 'Caderno oficial Cebraspe — PC/ES 2022, Delegado de Polícia, Conhecimentos Gerais; gabarito definitivo oficial publicado pela banca',
   },
+  pmal2017Cb: {
+    url: 'https://cdn.cebraspe.org.br/concursos/PM_AL_17_SOLDADO/arquivos/343_PMAL_CB1_01.pdf',
+    nome: 'Caderno oficial Cebraspe — PM/AL 2017, Soldado Combatente, Conhecimentos Básicos; gabarito definitivo oficial publicado pela banca',
+  },
   pcgo2016Cb: {
     url: 'https://cdn.cebraspe.org.br/concursos/PC_GO_16/arquivos/277_PCGO_CB1_01.PDF',
     nome: 'Caderno oficial Cebraspe — PC/GO 2016, Agente/Escrivão Substituto, Conhecimentos Básicos; gabarito definitivo oficial publicado pela banca',
@@ -55338,6 +55342,121 @@ export const QUESTOES_REAIS_PCES_2022_DELEGADO_ESP_Q61_Q80: Questao[] = [
   }),
 ];
 
+
+const TEXTO_PMAL2017_CB1A1AAA = "A palavra violência frequentemente nos remete a crimes como assassinato, estupro, roubo e lesão corporal, ou mesmo a guerras e terrorismo. Pensamos que violência e crime violento são a mesma coisa e não levamos em conta que nem toda violência é considerada crime.\n\nA sociedade, para reafirmar seus valores e se manter, pune as transgressões, com a intenção de que a punição aplicada ao transgressor seja útil para que os demais indivíduos não sigam o mau exemplo, tendo em vista as consequências. Nesse caso, considera-se crime a transgressão de regras socialmente preestabelecidas, que variam de acordo com a sociedade e o contexto histórico.\n\nLançadas com o intuito de encontrar respostas para as possíveis causas da violência, hipóteses clássicas na sociologia do crime acabaram por defender a tese de associação entre o aumento nos índices de criminalidade e a pobreza. Essa associação sustenta a premissa de que o crime seja combatido e punido com maior rigor e frequência nas classes economicamente mais desfavorecidas, em contraposição à tolerância e à impunidade de crimes cometidos tipicamente ou ocasionalmente por indivíduos detentores de poder.\n\nO mito da criminalidade associada à pobreza cria estereótipos, marginaliza e criminaliza a pobreza — que, em si, é uma violência. Rotula os que são tidos como pobres e faz uma proporção extremamente grande da população ser prejulgada por atos ilícitos praticados por uma minoria.\n\nA violência nas cidades deve ser vista sob duas vias. Um tipo de violência é a dos crimes praticados nas ruas, principalmente nas grandes cidades, que pode atingir qualquer pessoa. O segundo tipo é a violência praticada pela própria cidade, que massacra os pobres, marginalizando e criminalizando esses cidadãos. Enquanto se diz que os pobres da cidade são violentos, a atenção da violência que eles sofrem é invertida. A violência contra quem mora próximo de condomínios de luxo e mansões fortificadas, sem ter acesso a bens básicos para garantir razoáveis condições de vida, é esquecida.\n\nGeélison Ferreira da Silva. Considerações sobre criminalidade: marginalização, medo e mitos no Brasil. In: Revista Brasileira de Segurança Pública, ano 5, 8.ª ed., São Paulo, fev. – mar./2011, p. 91-102 (com adaptações).";
+
+function itemPmal2017Cb(args: {
+  numero: number;
+  disciplinaId: string;
+  disciplinaNome: string;
+  topicoId: string;
+  topicoNome: string;
+  enunciado: string;
+  imagemBaseUrl?: string;
+  imagemBaseAlt?: string;
+  gabarito: 'C' | 'E';
+  explicacao: string;
+  erroComum: string;
+  conceito: string;
+  armadilha: string;
+  estrategia: string;
+}): Questao {
+  return questaoReal({
+    id: `real-pmal2017-cb-i${args.numero}`,
+    concursoAlvo: ['pcma-investigador'],
+    formato: 'CERTO_ERRADO',
+    banca: 'CEBRASPE / CESPE',
+    concursoOrigem: 'Polícia Militar do Estado de Alagoas (PM/AL)',
+    cargoOrigem: 'Soldado Combatente — Conhecimentos Básicos (aplicação 2017)',
+    ano: 2017,
+    numeroOriginal: args.numero,
+    disciplinaId: args.disciplinaId,
+    disciplinaNome: args.disciplinaNome,
+    topicoId: args.topicoId,
+    topicoNome: args.topicoNome,
+    enunciado: args.enunciado,
+    ...(args.numero <= 14 ? { textoBase: TEXTO_PMAL2017_CB1A1AAA } : {}),
+    ...(args.imagemBaseUrl ? { imagemBaseUrl: args.imagemBaseUrl, imagemBaseAlt: args.imagemBaseAlt } : {}),
+    alternativas: alternativasCE(),
+    gabarito: args.gabarito,
+    explicacao: args.explicacao,
+    justificativaAlternativas: {
+      C: args.gabarito === 'C' ? `CERTO. ${args.explicacao}` : `Incorreta. ${args.explicacao}`,
+      E: args.gabarito === 'E' ? `ERRADO. ${args.explicacao}` : `Incorreta. ${args.explicacao}`,
+    },
+    conceitoChave: args.conceito,
+    padraoCobranca: 'Item oficial Certo/Errado vinculado a comando interpretativo e base textual.',
+    padraoErroExplorado: args.erroComum,
+    armadilhaIdentificada: args.armadilha,
+    estrategiaResolucao: args.estrategia,
+    nivelDificuldade: 'Médio',
+    fonte: 'pmal2017Cb',
+  });
+}
+
+export const QUESTOES_REAIS_PMAL_2017_CB_I1_I20: Questao[] = [
+  itemPmal2017Cb({
+    numero: 1, disciplinaId: 'portugues', disciplinaNome: 'Língua Portuguesa', topicoId: 'pmal2017-cb-i1', topicoNome: "Interpretação e aspectos linguísticos", enunciado: "Para o autor do texto, a pobreza pode ser considerada um tipo de violência porque, entre outras razões, há uma corrente na sociologia que associa essa condição social a estereótipos de marginalidade e de criminalidade.", gabarito: 'E', explicacao: "Gabarito oficial definitivo: E. Errado. O texto afirma que a pobreza, em si, é uma violência porque marginaliza, criminaliza e priva pessoas de bens básicos; não fundamenta essa afirmação na existência de uma corrente sociológica que associe pobreza a estereótipos.", erroComum: 'Confundir inferência legítima com extrapolação do texto ou aplicar regra gramatical sem observar o contexto.', conceito: 'Interpretação de textos e recursos linguísticos conforme caderno oficial PM/AL 2017.', armadilha: 'A banca contrasta paráfrase fiel com deslocamento de sentido, generalização indevida ou erro de regra gramatical.', estrategia: 'Voltar ao trecho indicado, identificar o núcleo da afirmação e comparar cada alteração com o sentido original antes de julgar.',
+  }),
+  itemPmal2017Cb({
+    numero: 2, disciplinaId: 'portugues', disciplinaNome: 'Língua Portuguesa', topicoId: 'pmal2017-cb-i2', topicoNome: "Interpretação e aspectos linguísticos", enunciado: "No texto, o autor faz referência a um tipo de violência que é caracterizada pelos crimes praticados nas ruas e que podem atingir qualquer cidadão, e a um tipo de violência simbólica, caracterizada pela marginalização e pela criminalização de pessoas pobres.", gabarito: 'C', explicacao: "Gabarito oficial definitivo: C. Certo. O último parágrafo distingue a violência dos crimes praticados nas ruas da violência praticada pela própria cidade, que massacra, marginaliza e criminaliza os pobres.", erroComum: 'Confundir inferência legítima com extrapolação do texto ou aplicar regra gramatical sem observar o contexto.', conceito: 'Interpretação de textos e recursos linguísticos conforme caderno oficial PM/AL 2017.', armadilha: 'A banca contrasta paráfrase fiel com deslocamento de sentido, generalização indevida ou erro de regra gramatical.', estrategia: 'Voltar ao trecho indicado, identificar o núcleo da afirmação e comparar cada alteração com o sentido original antes de julgar.',
+  }),
+  itemPmal2017Cb({
+    numero: 3, disciplinaId: 'portugues', disciplinaNome: 'Língua Portuguesa', topicoId: 'pmal2017-cb-i3', topicoNome: "Interpretação e aspectos linguísticos", enunciado: "Depreende-se do último parágrafo do texto que a associação entre violência e pobreza potencializa a vulnerabilidade das classes sociais menos favorecidas.", gabarito: 'C', explicacao: "Gabarito oficial definitivo: C. Certo. A criminalização da pobreza inverte a atenção devida à violência sofrida pelos pobres e agrava sua vulnerabilidade social.", erroComum: 'Confundir inferência legítima com extrapolação do texto ou aplicar regra gramatical sem observar o contexto.', conceito: 'Interpretação de textos e recursos linguísticos conforme caderno oficial PM/AL 2017.', armadilha: 'A banca contrasta paráfrase fiel com deslocamento de sentido, generalização indevida ou erro de regra gramatical.', estrategia: 'Voltar ao trecho indicado, identificar o núcleo da afirmação e comparar cada alteração com o sentido original antes de julgar.',
+  }),
+  itemPmal2017Cb({
+    numero: 4, disciplinaId: 'portugues', disciplinaNome: 'Língua Portuguesa', topicoId: 'pmal2017-cb-i4', topicoNome: "Interpretação e aspectos linguísticos", enunciado: "O texto visa comprovar que o aumento dos índices de criminalidade está relacionado à pobreza.", gabarito: 'E', explicacao: "Gabarito oficial definitivo: E. Errado. O texto problematiza o mito da criminalidade associada à pobreza; não busca comprovar essa relação como tese defendida pelo autor.", erroComum: 'Confundir inferência legítima com extrapolação do texto ou aplicar regra gramatical sem observar o contexto.', conceito: 'Interpretação de textos e recursos linguísticos conforme caderno oficial PM/AL 2017.', armadilha: 'A banca contrasta paráfrase fiel com deslocamento de sentido, generalização indevida ou erro de regra gramatical.', estrategia: 'Voltar ao trecho indicado, identificar o núcleo da afirmação e comparar cada alteração com o sentido original antes de julgar.',
+  }),
+  itemPmal2017Cb({
+    numero: 5, disciplinaId: 'portugues', disciplinaNome: 'Língua Portuguesa', topicoId: 'pmal2017-cb-i5', topicoNome: "Interpretação e aspectos linguísticos", enunciado: "De acordo com o texto, um dos mecanismos utilizados para a manutenção da ordem social é a punição de crimes, isto é, de condutas compreendidas como transgressão de qualquer tipo de regra.", gabarito: 'E', explicacao: "Gabarito oficial definitivo: E. Errado. O texto restringe crime à transgressão de regras socialmente preestabelecidas, variáveis conforme sociedade e contexto histórico, não à transgressão de qualquer tipo de regra.", erroComum: 'Confundir inferência legítima com extrapolação do texto ou aplicar regra gramatical sem observar o contexto.', conceito: 'Interpretação de textos e recursos linguísticos conforme caderno oficial PM/AL 2017.', armadilha: 'A banca contrasta paráfrase fiel com deslocamento de sentido, generalização indevida ou erro de regra gramatical.', estrategia: 'Voltar ao trecho indicado, identificar o núcleo da afirmação e comparar cada alteração com o sentido original antes de julgar.',
+  }),
+  itemPmal2017Cb({
+    numero: 6, disciplinaId: 'portugues', disciplinaNome: 'Língua Portuguesa', topicoId: 'pmal2017-cb-i6', topicoNome: "Interpretação e aspectos linguísticos", enunciado: "Para o autor do texto, a tese que associa a criminalidade à pobreza abre margem para que a punição de crimes varie em função da condição socioeconômica do transgressor, apesar de as regras de punição serem concebidas como aplicáveis igualmente para todos.", gabarito: 'C', explicacao: "Gabarito oficial definitivo: C. Certo. O texto afirma que o crime é combatido e punido com maior rigor e frequência nas classes economicamente mais desfavorecidas, em contraste com a tolerância e a impunidade de crimes de detentores de poder.", erroComum: 'Confundir inferência legítima com extrapolação do texto ou aplicar regra gramatical sem observar o contexto.', conceito: 'Interpretação de textos e recursos linguísticos conforme caderno oficial PM/AL 2017.', armadilha: 'A banca contrasta paráfrase fiel com deslocamento de sentido, generalização indevida ou erro de regra gramatical.', estrategia: 'Voltar ao trecho indicado, identificar o núcleo da afirmação e comparar cada alteração com o sentido original antes de julgar.',
+  }),
+  itemPmal2017Cb({
+    numero: 7, disciplinaId: 'portugues', disciplinaNome: 'Língua Portuguesa', topicoId: 'pmal2017-cb-i7', topicoNome: "Interpretação e aspectos linguísticos", enunciado: "Os sentidos do texto seriam preservados caso a palavra “possíveis” (R.14) fosse deslocada para imediatamente após a palavra “respostas” (R.13).", gabarito: 'E', explicacao: "Gabarito oficial definitivo: E. Errado. Deslocar “possíveis” para logo após “respostas” altera o núcleo modificado e, portanto, o sentido da passagem.", erroComum: 'Confundir inferência legítima com extrapolação do texto ou aplicar regra gramatical sem observar o contexto.', conceito: 'Interpretação de textos e recursos linguísticos conforme caderno oficial PM/AL 2017.', armadilha: 'A banca contrasta paráfrase fiel com deslocamento de sentido, generalização indevida ou erro de regra gramatical.', estrategia: 'Voltar ao trecho indicado, identificar o núcleo da afirmação e comparar cada alteração com o sentido original antes de julgar.',
+  }),
+  itemPmal2017Cb({
+    numero: 8, disciplinaId: 'portugues', disciplinaNome: 'Língua Portuguesa', topicoId: 'pmal2017-cb-i8', topicoNome: "Interpretação e aspectos linguísticos", enunciado: "A forma verbal “diz” (R.32) poderia ser substituída por disser, sem prejuízo da correção gramatical do texto.", gabarito: 'E', explicacao: "Gabarito oficial definitivo: E. Errado. “Diz” está no presente do indicativo; “disser” é forma de futuro do subjuntivo ou infinitivo pessoal e não preserva a correção no contexto.", erroComum: 'Confundir inferência legítima com extrapolação do texto ou aplicar regra gramatical sem observar o contexto.', conceito: 'Interpretação de textos e recursos linguísticos conforme caderno oficial PM/AL 2017.', armadilha: 'A banca contrasta paráfrase fiel com deslocamento de sentido, generalização indevida ou erro de regra gramatical.', estrategia: 'Voltar ao trecho indicado, identificar o núcleo da afirmação e comparar cada alteração com o sentido original antes de julgar.',
+  }),
+  itemPmal2017Cb({
+    numero: 9, disciplinaId: 'portugues', disciplinaNome: 'Língua Portuguesa', topicoId: 'pmal2017-cb-i9', topicoNome: "Interpretação e aspectos linguísticos", enunciado: "Na linha 1, a posição do advérbio “frequentemente” justifica a ocorrência de próclise em “nos remete”.", gabarito: 'C', explicacao: "Gabarito oficial definitivo: C. Certo. O advérbio antes do verbo é fator atrativo de próclise, justificando “nos remete”.", erroComum: 'Confundir inferência legítima com extrapolação do texto ou aplicar regra gramatical sem observar o contexto.', conceito: 'Interpretação de textos e recursos linguísticos conforme caderno oficial PM/AL 2017.', armadilha: 'A banca contrasta paráfrase fiel com deslocamento de sentido, generalização indevida ou erro de regra gramatical.', estrategia: 'Voltar ao trecho indicado, identificar o núcleo da afirmação e comparar cada alteração com o sentido original antes de julgar.',
+  }),
+  itemPmal2017Cb({
+    numero: 10, disciplinaId: 'portugues', disciplinaNome: 'Língua Portuguesa', topicoId: 'pmal2017-cb-i10', topicoNome: "Interpretação e aspectos linguísticos", enunciado: "No texto, as palavras “violência” e “crime” foram empregadas como antônimas, porque a intenção do autor é explicitar que o sentido de uma é contrário ao da outra.", gabarito: 'E', explicacao: "Gabarito oficial definitivo: E. Errado. Violência e crime não são tratadas como antônimas; o autor distingue os conceitos e mostra que nem toda violência é crime.", erroComum: 'Confundir inferência legítima com extrapolação do texto ou aplicar regra gramatical sem observar o contexto.', conceito: 'Interpretação de textos e recursos linguísticos conforme caderno oficial PM/AL 2017.', armadilha: 'A banca contrasta paráfrase fiel com deslocamento de sentido, generalização indevida ou erro de regra gramatical.', estrategia: 'Voltar ao trecho indicado, identificar o núcleo da afirmação e comparar cada alteração com o sentido original antes de julgar.',
+  }),
+  itemPmal2017Cb({
+    numero: 11, disciplinaId: 'portugues', disciplinaNome: 'Língua Portuguesa', topicoId: 'pmal2017-cb-i11', topicoNome: "Interpretação e aspectos linguísticos", enunciado: "O sujeito das formas verbais “Pensamos” (R.3) e “levamos” (R.4) é indeterminado.", gabarito: 'E', explicacao: "Gabarito oficial definitivo: E. Errado. As formas estão na primeira pessoa do plural e retomam um sujeito identificável como “nós”, não se tratando de sujeito indeterminado.", erroComum: 'Confundir inferência legítima com extrapolação do texto ou aplicar regra gramatical sem observar o contexto.', conceito: 'Interpretação de textos e recursos linguísticos conforme caderno oficial PM/AL 2017.', armadilha: 'A banca contrasta paráfrase fiel com deslocamento de sentido, generalização indevida ou erro de regra gramatical.', estrategia: 'Voltar ao trecho indicado, identificar o núcleo da afirmação e comparar cada alteração com o sentido original antes de julgar.',
+  }),
+  itemPmal2017Cb({
+    numero: 12, disciplinaId: 'portugues', disciplinaNome: 'Língua Portuguesa', topicoId: 'pmal2017-cb-i12', topicoNome: "Interpretação e aspectos linguísticos", enunciado: "No texto, a expressão “de acordo com” (R.11) tem o mesmo sentido de conforme.", gabarito: 'C', explicacao: "Gabarito oficial definitivo: C. Certo. No contexto, “de acordo com” equivale semanticamente a “conforme”.", erroComum: 'Confundir inferência legítima com extrapolação do texto ou aplicar regra gramatical sem observar o contexto.', conceito: 'Interpretação de textos e recursos linguísticos conforme caderno oficial PM/AL 2017.', armadilha: 'A banca contrasta paráfrase fiel com deslocamento de sentido, generalização indevida ou erro de regra gramatical.', estrategia: 'Voltar ao trecho indicado, identificar o núcleo da afirmação e comparar cada alteração com o sentido original antes de julgar.',
+  }),
+  itemPmal2017Cb({
+    numero: 13, disciplinaId: 'portugues', disciplinaNome: 'Língua Portuguesa', topicoId: 'pmal2017-cb-i13', topicoNome: "Interpretação e aspectos linguísticos", enunciado: "O adjetivo “Lançadas” (R.13) refere-se a “possíveis causas da violência” (R.14).", gabarito: 'E', explicacao: "Gabarito oficial definitivo: E. Errado. “Lançadas” refere-se a “hipóteses clássicas na sociologia do crime”, núcleo feminino plural ao qual o particípio se articula.", erroComum: 'Confundir inferência legítima com extrapolação do texto ou aplicar regra gramatical sem observar o contexto.', conceito: 'Interpretação de textos e recursos linguísticos conforme caderno oficial PM/AL 2017.', armadilha: 'A banca contrasta paráfrase fiel com deslocamento de sentido, generalização indevida ou erro de regra gramatical.', estrategia: 'Voltar ao trecho indicado, identificar o núcleo da afirmação e comparar cada alteração com o sentido original antes de julgar.',
+  }),
+  itemPmal2017Cb({
+    numero: 14, disciplinaId: 'portugues', disciplinaNome: 'Língua Portuguesa', topicoId: 'pmal2017-cb-i14', topicoNome: "Interpretação e aspectos linguísticos", enunciado: "Os sentidos e a correção gramatical do texto seriam preservados caso o último período (R. 34 a 37) fosse assim reescrito: É esquecida a violência contra quem vive na vizinhança de condomínios de luxo e mansões fortificadas, mas não tem acesso a bens básicos para garantir razoáveis condições de vida.", gabarito: 'C', explicacao: "Gabarito oficial definitivo: C. Certo. A reescrita preserva a relação entre morar próximo de áreas de luxo e não ter acesso a bens básicos, mantendo correção e sentido.", erroComum: 'Confundir inferência legítima com extrapolação do texto ou aplicar regra gramatical sem observar o contexto.', conceito: 'Interpretação de textos e recursos linguísticos conforme caderno oficial PM/AL 2017.', armadilha: 'A banca contrasta paráfrase fiel com deslocamento de sentido, generalização indevida ou erro de regra gramatical.', estrategia: 'Voltar ao trecho indicado, identificar o núcleo da afirmação e comparar cada alteração com o sentido original antes de julgar.',
+  }),
+  itemPmal2017Cb({
+    numero: 15, disciplinaId: 'portugues', disciplinaNome: 'Língua Portuguesa', topicoId: 'pmal2017-cb-i15', topicoNome: "Interpretação de texto e quadrinhos", enunciado: "Mafalda afasta-se de Susanita porque se sentiu ofendida por ter sido chamada de pobre.", gabarito: 'E', explicacao: "Gabarito oficial definitivo: E. Errado. Mafalda se afasta diante do raciocínio preconceituoso e insensível de Susanita sobre os pobres; o texto não indica que ela tenha sido chamada de pobre.", erroComum: 'Confundir inferência legítima com extrapolação do texto ou aplicar regra gramatical sem observar o contexto.', conceito: 'Interpretação de textos e recursos linguísticos conforme caderno oficial PM/AL 2017.', armadilha: 'A banca contrasta paráfrase fiel com deslocamento de sentido, generalização indevida ou erro de regra gramatical.', estrategia: 'Voltar ao trecho indicado, identificar o núcleo da afirmação e comparar cada alteração com o sentido original antes de julgar.', imagemBaseUrl: '/provas/pmal2017/cb1a1bbb.png', imagemBaseAlt: 'Tirinha oficial CB1A1BBB de Mafalda e Susanita sobre pobreza e desigualdade social'
+  }),
+  itemPmal2017Cb({
+    numero: 16, disciplinaId: 'portugues', disciplinaNome: 'Língua Portuguesa', topicoId: 'pmal2017-cb-i16', topicoNome: "Interpretação de texto e quadrinhos", enunciado: "Na tirinha, os recursos verbais e não verbais sugerem que as personagens têm opiniões diferentes sobre a desigualdade social.", gabarito: 'C', explicacao: "Gabarito oficial definitivo: C. Certo. As falas de Susanita e a reação gestual/corporal de Mafalda evidenciam posições distintas sobre pobreza e desigualdade.", erroComum: 'Confundir inferência legítima com extrapolação do texto ou aplicar regra gramatical sem observar o contexto.', conceito: 'Interpretação de textos e recursos linguísticos conforme caderno oficial PM/AL 2017.', armadilha: 'A banca contrasta paráfrase fiel com deslocamento de sentido, generalização indevida ou erro de regra gramatical.', estrategia: 'Voltar ao trecho indicado, identificar o núcleo da afirmação e comparar cada alteração com o sentido original antes de julgar.', imagemBaseUrl: '/provas/pmal2017/cb1a1bbb.png', imagemBaseAlt: 'Tirinha oficial CB1A1BBB de Mafalda e Susanita sobre pobreza e desigualdade social'
+  }),
+  itemPmal2017Cb({
+    numero: 17, disciplinaId: 'portugues', disciplinaNome: 'Língua Portuguesa', topicoId: 'pmal2017-cb-i17', topicoNome: "Interpretação de texto e quadrinhos", enunciado: "No último quadrinho, a personagem Susanita percebe que seus argumentos estavam equivocados.", gabarito: 'E', explicacao: "Gabarito oficial definitivo: E. Errado. No último quadrinho, Susanita reafirma sua incompreensão e conclui que “não adianta” raciocinar com quem não entende; não reconhece erro nos próprios argumentos.", erroComum: 'Confundir inferência legítima com extrapolação do texto ou aplicar regra gramatical sem observar o contexto.', conceito: 'Interpretação de textos e recursos linguísticos conforme caderno oficial PM/AL 2017.', armadilha: 'A banca contrasta paráfrase fiel com deslocamento de sentido, generalização indevida ou erro de regra gramatical.', estrategia: 'Voltar ao trecho indicado, identificar o núcleo da afirmação e comparar cada alteração com o sentido original antes de julgar.', imagemBaseUrl: '/provas/pmal2017/cb1a1bbb.png', imagemBaseAlt: 'Tirinha oficial CB1A1BBB de Mafalda e Susanita sobre pobreza e desigualdade social'
+  }),
+  itemPmal2017Cb({
+    numero: 18, disciplinaId: 'portugues', disciplinaNome: 'Língua Portuguesa', topicoId: 'pmal2017-cb-i18', topicoNome: "Interpretação de texto e quadrinhos", enunciado: "O principal comportamento humano satirizado na tirinha é a indiferença para com as condições de vida a que são submetidas as pessoas pobres.", gabarito: 'C', explicacao: "Gabarito oficial definitivo: C. Certo. A tirinha satiriza a insensibilidade de quem culpa os pobres por sua condição e ignora as restrições concretas impostas pela desigualdade social.", erroComum: 'Confundir inferência legítima com extrapolação do texto ou aplicar regra gramatical sem observar o contexto.', conceito: 'Interpretação de textos e recursos linguísticos conforme caderno oficial PM/AL 2017.', armadilha: 'A banca contrasta paráfrase fiel com deslocamento de sentido, generalização indevida ou erro de regra gramatical.', estrategia: 'Voltar ao trecho indicado, identificar o núcleo da afirmação e comparar cada alteração com o sentido original antes de julgar.', imagemBaseUrl: '/provas/pmal2017/cb1a1bbb.png', imagemBaseAlt: 'Tirinha oficial CB1A1BBB de Mafalda e Susanita sobre pobreza e desigualdade social'
+  }),
+  itemPmal2017Cb({
+    numero: 19, disciplinaId: 'portugues', disciplinaNome: 'Língua Portuguesa', topicoId: 'pmal2017-cb-i19', topicoNome: "Interpretação de texto e quadrinhos", enunciado: "Na opinião de Susanita, as pessoas são pobres porque escolhem essa condição para as suas vidas.", gabarito: 'C', explicacao: "Gabarito oficial definitivo: C. Certo. Susanita atribui a pobreza a escolhas e investimentos supostamente errados, como se a condição fosse voluntariamente adotada.", erroComum: 'Confundir inferência legítima com extrapolação do texto ou aplicar regra gramatical sem observar o contexto.', conceito: 'Interpretação de textos e recursos linguísticos conforme caderno oficial PM/AL 2017.', armadilha: 'A banca contrasta paráfrase fiel com deslocamento de sentido, generalização indevida ou erro de regra gramatical.', estrategia: 'Voltar ao trecho indicado, identificar o núcleo da afirmação e comparar cada alteração com o sentido original antes de julgar.', imagemBaseUrl: '/provas/pmal2017/cb1a1bbb.png', imagemBaseAlt: 'Tirinha oficial CB1A1BBB de Mafalda e Susanita sobre pobreza e desigualdade social'
+  }),
+  itemPmal2017Cb({
+    numero: 20, disciplinaId: 'portugues', disciplinaNome: 'Língua Portuguesa', topicoId: 'pmal2017-cb-i20', topicoNome: "Interpretação de texto e quadrinhos", enunciado: "Uma propriedade característica do gênero tirinha é a presença de linguagem não verbal.", gabarito: 'C', explicacao: "Gabarito oficial definitivo: C. Certo. A tirinha combina linguagem verbal e não verbal — imagens, gestos, expressões e composição dos quadrinhos — como traço característico do gênero.", erroComum: 'Confundir inferência legítima com extrapolação do texto ou aplicar regra gramatical sem observar o contexto.', conceito: 'Interpretação de textos e recursos linguísticos conforme caderno oficial PM/AL 2017.', armadilha: 'A banca contrasta paráfrase fiel com deslocamento de sentido, generalização indevida ou erro de regra gramatical.', estrategia: 'Voltar ao trecho indicado, identificar o núcleo da afirmação e comparar cada alteração com o sentido original antes de julgar.', imagemBaseUrl: '/provas/pmal2017/cb1a1bbb.png', imagemBaseAlt: 'Tirinha oficial CB1A1BBB de Mafalda e Susanita sobre pobreza e desigualdade social'
+  }),
+];
+
 function itemPcgo2016(args: Omit<ItemMcOficialInput, 'id' | 'concursoAlvo' | 'banca' | 'concursoOrigem' | 'cargoOrigem' | 'ano' | 'fonte'>): Questao {
   return itemMcOficial({
     ...args,
@@ -55668,6 +55787,7 @@ export const QUESTOES_REAIS_OFICIAIS: Questao[] = [
   ...QUESTOES_REAIS_PMSC_2023_OFICIAL_Q1_Q10,
   ...QUESTOES_REAIS_PCGO_2016_ESP_Q61_Q70,
   ...QUESTOES_REAIS_PCGO_2016_ESCRIVAO_ESP_Q51_Q70,
+  ...QUESTOES_REAIS_PMAL_2017_CB_I1_I20,
   ...QUESTOES_REAIS_PCGO_2016_ESP_Q51_Q60,
   ...QUESTOES_REAIS_PCGO_2016_CG_Q41_Q50,
   ...QUESTOES_REAIS_PCGO_2016_CG_Q31_Q40_VALIDAS,
