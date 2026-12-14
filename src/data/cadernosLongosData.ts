@@ -497,7 +497,6 @@ import {
   QUESTOES_REAIS_CDPLF_2026_ESP_I111_I130_VALIDAS,
   QUESTOES_REAIS_CDPLF_2026_ESP_I131_I150_VALIDAS,
   QUESTOES_REAIS_CDPLF_2026_ESP_I151_I180_VALIDAS,
-  QUESTOES_REAIS_PF_2021_AGENTE_Q1_Q20,
 } from './questoesReaisOficiais';
 
 type QuestaoCadernoRaw = Omit<
@@ -8986,22 +8985,6 @@ const CADERNOS_COMPLETOS_RAW: CadernoCompletoRaw[] = [
     textosBase: [],
     blocos: [{ id: 'bloco-real-cdplf2026-esp-i151-i180', nome: 'Itens 151 a 180 — Direitos humanos e inteligência', descricao: 'Convenção Americana, DUDH, uso da força e atividade de inteligência.', notaMinimaBloco: 14, questoesIds: QUESTOES_REAIS_CDPLF_2026_ESP_I151_I180_VALIDAS.map((q) => q.id) }],
     questoes: QUESTOES_REAIS_CDPLF_2026_ESP_I151_I180_VALIDAS.map((q) => ({ ...q, blocoId: 'bloco-real-cdplf2026-esp-i151-i180' })),
-  },
-
-  {
-    id: 'caderno-real-pf2021-q1-q20', concursoId: 'pcma-investigador', titulo: 'Simulado Real PF 2021 Agente — itens 1 a 20',
-    subtitulo: 'Recorte oficial verificado Cebraspe. Língua portuguesa e redação oficial.',
-    banca: 'CEBRASPE / CESPE', anoReferencia: 2021, formato: 'CERTO_ERRADO', duracaoMinutos: 40, fatorPenalidade: 1, notaCortePercentual: 50,
-    textosBase: [
-      { id: 'pf2021-t1', titulo: 'Texto 2A1-I — Antônio Maria', conteudo: "Tinha de deixar aquela casa. Não sentia saudades. Era uma casa escura, com um cheiro doce e enjoado que nunca passou. Não tinha vista a não ser a da janela que dava para o edifício ao lado. E só via as cozinhas. Quando anoitecia, toda aquela vizinhança começava, ao mesmo tempo, a fazer bife, e o ar ficava cheirando a cebola e alho. Ia-se embora, com alegria até, porque o outro apartamento tinha uma janela de onde era possível ver o mar, não todo, mas um pedacinho que, lá um dia, talvez lhe mostrasse um navio passando. Claro, arejado.\n\nMas era preciso levar suas poucas coisas. Uma calça, duas camisas, um rádio de cabeceira, talcos, dentifrícios, uma lavanda, quatro ou cinco toalhas. Cabia tudo em uma mala só. Mas tinha a gaveta. Tinha de desocupar aquela gaveta. Cinco ou seis cartas guardadas ali.\n\nResolveu ler, a começar pela primeira, pondo-as em ordem pelas datas. Ela dizia tanto “te amo, te amo”... e contava que andara chorando na rua, que o fora esperar na estação, que a parenta já andava desconfiada de sua tristeza. No fundo de um envelope, o raminho de cabelo. Havia escurecido com o tempo, mas era um pedacinho de sua beleza e, de qualquer forma, um pouco de presença a querer bem.\n\nAntônio Maria. Com vocês, Antônio Maria. Rio de Janeiro, Paz e Terra, 1994, p. 83-84 (com adaptações)." },
-      { id: 'pf2021-t2', titulo: 'Texto 2A1-II — Zygmunt Bauman', conteudo: "Cresce rapidamente, em quase todos os países, o número de pessoas na prisão ou que esperam prováveis sentenças de prisão. Em quase toda parte, a rede de prisões está se ampliando intensamente. Os gastos orçamentários do Estado com as forças da lei e da ordem, principalmente os efetivos policiais e os serviços penitenciários, crescem em todo o planeta. Mais importante, a proporção da população em conflito direto com a lei e sujeita à prisão cresce em ritmo que indica uma mudança mais que meramente quantitativa e sugere uma “significação muito ampliada da solução institucional como componente da política criminal” — e assinala, além disso, que muitos governos alimentam a pressuposição, que goza de amplo apoio na opinião pública, de que “há uma crescente necessidade de disciplinar importantes grupos e segmentos populacionais”.\n\nA proporção da população que cumpre sentenças de prisão é distinta em cada país, refletindo idiossincrasias de tradições culturais e histórias de pensamento e de práticas penais, mas o rápido crescimento parece ser um fenômeno universal em toda a ponta “mais desenvolvida” do mundo.\n\nZygmunt Bauman. Globalização: as consequências humanas. Tradução: Marcus Penchel. Rio de Janeiro, Zahar, 1999, p. 122-123 (com adaptações)." },
-    ],
-    blocos: [{ id: 'bloco-real-pf2021-q1-q20', nome: 'Itens 1 a 20 — Português e redação oficial', descricao: 'Interpretação, gramática e Manual de Redação da Presidência da República.', notaMinimaBloco: 10, questoesIds: QUESTOES_REAIS_PF_2021_AGENTE_Q1_Q20.map((q) => q.id) }],
-    questoes: QUESTOES_REAIS_PF_2021_AGENTE_Q1_Q20.map((q) => ({
-      ...q,
-      blocoId: 'bloco-real-pf2021-q1-q20',
-      ...(q.numeroOriginal && q.numeroOriginal <= 8 ? { textoBaseId: 'pf2021-t1' } : q.numeroOriginal && q.numeroOriginal <= 18 ? { textoBaseId: 'pf2021-t2' } : {}),
-    })),
   },
 
 ];
