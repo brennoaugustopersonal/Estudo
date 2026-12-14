@@ -197,6 +197,7 @@ import {
   QUESTOES_REAIS_PMAL_2018_I23_I42,
   QUESTOES_REAIS_PMAL_2018_I43_I62,
   QUESTOES_REAIS_PMAL_2018_I63_I92,
+  QUESTOES_REAIS_PMAL_2018_I93_I113,
   QUESTOES_REAIS_PMPA_2023_CFO_CB_Q1_Q10,
   QUESTOES_REAIS_PMPA_2023_CFO_CB_Q11_Q20,
   QUESTOES_REAIS_PMPA_2023_CFO_ESP_Q22_Q35,
@@ -558,6 +559,15 @@ function paragrafosTextoBasePorNumero(
 }
 
 const CADERNOS_COMPLETOS_RAW: CadernoCompletoRaw[] = [
+  {
+    id: 'caderno-real-pmal2018-dh-estatuto-penal', concursoId: 'pcma-investigador',
+    titulo: 'Simulado Real Cebraspe PM/AL Soldado 2018 — Direitos Humanos, Estatuto PM/AL e Penal',
+    subtitulo: 'Recorte oficial verificado da prova Cebraspe PM/AL Soldado Combatente 2018: itens 93–113 (direitos humanos e sistema interamericano, Estatuto e Regulamento Disciplinar PM/AL e Código Penal). Gabarito definitivo conferido item a item.',
+    banca: 'CEBRASPE / CESPE', anoReferencia: 2018, formato: 'CERTO_ERRADO', duracaoMinutos: 40, fatorPenalidade: 1, notaCortePercentual: 50,
+    textosBase: [{ id: 'txt-pmal2018-cidh', titulo: 'Caso hipotético — Comissão Interamericana', referencia: 'Caderno oficial PM/AL 2018', categoria: 'PORTUGUES', paragrafos: ['Uma organização não governamental de proteção às mulheres, legalmente reconhecida pelo Brasil, apresentou petição à Comissão Interamericana de Direitos Humanos denunciando um hospital da rede pública de determinado estado da Federação. Na petição, foi alegado que o hospital havia realizado esterilização sem o consentimento da vítima, uma mulher portadora do vírus HIV, e que o Estado brasileiro não adotara as medidas necessárias para prevenir a referida esterilização, tendo sido, também, negligente na investigação do caso. Assim, sustenta a organização, na petição, que houve violação aos direitos à integridade pessoal, à liberdade pessoal, às garantias judiciais, à honra e à dignidade, à proteção à família, à igualdade perante a lei e à proteção judicial — todos esses, direitos previstos pela Convenção Americana sobre Direitos Humanos.'] }],
+    blocos: [{ id: 'bloco-pmal2018-dh-estatuto-penal', nome: 'Direitos Humanos, Estatuto PM/AL e Penal', descricao: 'Sistema interamericano, Estatuto e Regulamento Disciplinar PM/AL, Código Penal.', notaMinimaBloco: 5, questoesIds: QUESTOES_REAIS_PMAL_2018_I93_I113.map((q) => q.id) }],
+    questoes: QUESTOES_REAIS_PMAL_2018_I93_I113.map((q) => ({ ...q, blocoId: 'bloco-pmal2018-dh-estatuto-penal' })),
+  },
   {
     id: 'caderno-real-pmal2018-direito-adm-const-penal', concursoId: 'pcma-investigador',
     titulo: 'Simulado Real Cebraspe PM/AL Soldado 2018 — Administrativo, Constitucional e Processual Penal',
