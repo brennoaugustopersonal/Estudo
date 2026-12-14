@@ -167,6 +167,7 @@ import {
   QUESTOES_REAIS_PMSC_2023_SOLDADO_Q21_Q30,
   QUESTOES_REAIS_PMSC_2023_SOLDADO_Q31_Q40,
   QUESTOES_REAIS_PMSC_2023_SOLDADO_Q41_Q58,
+  QUESTOES_REAIS_PMSC_2023_OFICIAL_Q21_Q30,
   QUESTOES_REAIS_PMSC_2023_OFICIAL_Q11_Q20_VALIDAS,
   QUESTOES_REAIS_PMSC_2023_OFICIAL_Q1_Q10,
   QUESTOES_REAIS_PMPA_2023_CFP_Q1_Q20,
@@ -446,7 +447,7 @@ import {
 import { CADERNOS_COMPLETOS_DATA } from '../data/cadernosLongosData';
 
 test('questões reais oficiais possuem procedência, gabarito e comentário por alternativa', () => {
-  assert.equal(QUESTOES_REAIS_OFICIAIS.length, 4779);
+  assert.equal(QUESTOES_REAIS_OFICIAIS.length, 4789);
   assert.ok(QUESTOES_REAIS_OFICIAIS.every((q) => q.tipo === 'REAL'));
   assert.ok(QUESTOES_REAIS_OFICIAIS.every((q) => q.fonteOficialUrl.startsWith('https://')));
   assert.ok(QUESTOES_REAIS_OFICIAIS.every((q) => q.explicacao.length > 40));
@@ -455,7 +456,7 @@ test('questões reais oficiais possuem procedência, gabarito e comentário por 
   assert.ok(QUESTOES_REAIS_OFICIAIS.every((q) => idsBanco.has(q.id)), 'todas as questões reais devem entrar no banco geral');
   assert.equal(
     QUESTOES_DATA.filter((q) => q.tipo === 'REAL').length,
-    4779,
+    4789,
     'somente questões com caderno e gabarito oficial verificados podem permanecer como REAL'
   );
 
@@ -1929,3 +1930,7 @@ assert.ok(CADERNOS_COMPLETOS_DATA.some((c) => c.id === 'caderno-real-pmscoficial
 assert.deepEqual(QUESTOES_REAIS_PMSC_2023_OFICIAL_Q11_Q20_VALIDAS.map((q) => q.numeroOriginal), [11,12,13,14,15,17,18,19,20]);
 assert.deepEqual(QUESTOES_REAIS_PMSC_2023_OFICIAL_Q11_Q20_VALIDAS.map((q) => q.gabaritoOficial), ['C','D','C','A','E','C','B','E','D']);
 assert.ok(CADERNOS_COMPLETOS_DATA.some((c) => c.id === 'caderno-real-pmscoficial2023-q11-q20' && c.questoes.length === 9));
+
+assert.deepEqual(QUESTOES_REAIS_PMSC_2023_OFICIAL_Q21_Q30.map((q) => q.numeroOriginal), [21,22,23,24,25,26,27,28,29,30]);
+assert.deepEqual(QUESTOES_REAIS_PMSC_2023_OFICIAL_Q21_Q30.map((q) => q.gabaritoOficial), ['D','C','A','E','C','A','C','C','B','C']);
+assert.ok(CADERNOS_COMPLETOS_DATA.some((c) => c.id === 'caderno-real-pmscoficial2023-q21-q30' && c.questoes.length === 10));

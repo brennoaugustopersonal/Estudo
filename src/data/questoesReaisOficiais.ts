@@ -53214,7 +53214,7 @@ export const QUESTOES_REAIS_PMSC_2023_OFICIAL_Q11_Q20_VALIDAS: Questao[] = [
     estrategia: 'Primeiro fixe “objetiva/risco/excludentes”; depois avalie se o exemplo admite ou não responsabilização automática.',
   }),
   itemPmscOficial2023({
-    numero: 15, disciplinaId: 'penal', disciplinaNome: 'Direito Penal', topicoId: 'pmscoficial2023-q15', topicoNome: 'Medida de segurança',
+    numero: 15, disciplinaId: 'dir-penal', disciplinaNome: 'Direito Penal', topicoId: 'pmscoficial2023-q15', topicoNome: 'Medida de segurança',
     enunciado: 'Com base no disposto no Código Penal (CP) e no entendimento jurisprudencial do Superior Tribunal de Justiça (STJ), assinale a opção correta a respeito de medidas de segurança.',
     alternativas: [
       'Ainda que extinta a punibilidade do agente, pode ser imposta medida de segurança ou subsistir a que tenha sido imposta.',
@@ -53230,7 +53230,7 @@ export const QUESTOES_REAIS_PMSC_2023_OFICIAL_Q11_Q20_VALIDAS: Questao[] = [
     estrategia: 'Verifique se a medida foi imposta como consequência de inimputabilidade ou como substitutiva; os regimes não são idênticos.',
   }),
   itemPmscOficial2023({
-    numero: 17, disciplinaId: 'penal', disciplinaNome: 'Direito Penal', topicoId: 'pmscoficial2023-q17', topicoNome: 'Execução penal e extinção da punibilidade',
+    numero: 17, disciplinaId: 'dir-penal', disciplinaNome: 'Direito Penal', topicoId: 'pmscoficial2023-q17', topicoNome: 'Execução penal e extinção da punibilidade',
     enunciado: 'Considerando o entendimento dos tribunais superiores, assinale a opção correta a respeito de punibilidade, causas de extinção da pena, livramento condicional, execução das penas em espécie e incidentes de execução.',
     alternativas: [
       'A pena unificada para atender ao limite máximo de cumprimento previsto na lei deve ser considerada para a concessão de outros benefícios, como o livramento condicional ou a progressão de regime.',
@@ -53262,7 +53262,7 @@ export const QUESTOES_REAIS_PMSC_2023_OFICIAL_Q11_Q20_VALIDAS: Questao[] = [
     estrategia: 'Confirme primeiro se há hipótese expressa de hediondez/equiparação; depois descarte proposições amplas sobre indulto, colaboração e tráfico privilegiado.',
   }),
   itemPmscOficial2023({
-    numero: 19, disciplinaId: 'penal', disciplinaNome: 'Direito Penal', topicoId: 'pmscoficial2023-q19', topicoNome: 'Erro, coação e descriminantes putativas',
+    numero: 19, disciplinaId: 'dir-penal', disciplinaNome: 'Direito Penal', topicoId: 'pmscoficial2023-q19', topicoNome: 'Erro, coação e descriminantes putativas',
     enunciado: 'Acerca do arrependimento posterior, das descriminantes putativas, da coação irresistível e da obediência hierárquica, bem como do erro sobre os elementos do tipo e sobre a pessoa, assinale a opção correta.',
     alternativas: [
       'Nos crimes cometidos sem violência ou grave ameaça à pessoa, é possível a aplicação do instituto do arrependimento posterior caso o dano seja reparado integralmente, por ato voluntário do agente, até a prolação da sentença.',
@@ -53285,7 +53285,7 @@ export const QUESTOES_REAIS_PMSC_2023_OFICIAL_Q11_Q20_VALIDAS: Questao[] = [
     estrategia: 'Classifique primeiro o erro: elemento do tipo, ilicitude ou desvio causal; só então escolha a consequência jurídica.',
   }),
   itemPmscOficial2023({
-    numero: 20, disciplinaId: 'penal', disciplinaNome: 'Direito Penal', topicoId: 'pmscoficial2023-q20', topicoNome: 'Tipos penais e crimes hediondos',
+    numero: 20, disciplinaId: 'dir-penal', disciplinaNome: 'Direito Penal', topicoId: 'pmscoficial2023-q20', topicoNome: 'Tipos penais e crimes hediondos',
     enunciado: 'Com base no CP, na Lei de Crimes Hediondos e na Lei n.º 9.503/1997, que trata dos crimes de trânsito, assinale a opção correta a respeito dos diferentes tipos penais.',
     alternativas: [
       'Considere-se que um agente, conduzindo veículo automotor sob a influência de álcool ou de qualquer outra substância psicoativa que determine dependência, atropele um pedestre que venha a falecer em decorrência do atropelamento. Nessa situação, caso o agente seja condenado por homicídio culposo, a pena privativa de liberdade a ele aplicada poderá ser substituída por pena restritiva de direitos.',
@@ -53306,6 +53306,179 @@ export const QUESTOES_REAIS_PMSC_2023_OFICIAL_Q11_Q20_VALIDAS: Questao[] = [
     conceito: 'Ausência de hediondez da importunação sexual.',
     armadilha: 'A banca mistura regras de trânsito, crimes patrimoniais e sexuais para induzir generalizações.',
     estrategia: 'Para hediondez, trabalhe sempre com rol taxativo; não deduz a natureza hedionda apenas da gravidade moral do crime.',
+  }),
+];
+
+
+export const QUESTOES_REAIS_PMSC_2023_OFICIAL_Q21_Q30: Questao[] = [
+  itemPmscOficial2023({
+    numero: 21, disciplinaId: 'dir-penal', disciplinaNome: 'Direito Penal', topicoId: 'pmscoficial2023-q21', topicoNome: 'Aplicação da pena e efeitos da condenação',
+    enunciado: 'À luz do disposto no CP e na Lei Antidrogas, assinale a opção correta no que diz respeito aos efeitos da condenação, à classificação dos crimes, à aplicação da pena e à reabilitação.',
+    alternativas: [
+      'A perda de cargo, função pública ou mandato eletivo como efeito da aplicação de pena privativa de liberdade por tempo superior a 4 anos prescinde de declaração na sentença.',
+      'A reabilitação alcança quaisquer penas aplicadas em sentença definitiva, assegura ao condenado o sigilo dos registros sobre o seu processo e atinge, inclusive, os efeitos da condenação, de modo que é permitida ao reabilitado a sua reintegração ao cargo efetivo anteriormente perdido em decorrência da condenação transitada em julgado.',
+      'No que se refere ao crime de tráfico ilícito de entorpecentes, a incidência da atenuante da confissão espontânea não exige o reconhecimento da traficância pelo acusado, bastando a mera admissão da posse ou propriedade da substância entorpecente para uso próprio.',
+      'É possível a fixação de regime inicial fechado àquele que for condenado a uma pena inferior a 4 anos pela prática de crime sem violência ou grave ameaça, em decorrência do reconhecimento das circunstâncias judiciais desfavoráveis e da sua reincidência.',
+      'O crime permanente caracteriza-se, quanto ao seu momento consumativo, como o delito cuja consumação ocorre de forma instantânea, embora seus efeitos sejam duradouros.',
+    ], gabarito: 'D',
+    explicacao: 'Gabarito oficial definitivo: D. O condenado a pena inferior a quatro anos por crime sem violência ou grave ameaça pode iniciar em regime fechado quando as circunstâncias judiciais forem desfavoráveis e houver reincidência, nos termos do art. 33 do CP.',
+    erroComum: 'Transformar em automáticas consequências que dependem de declaração judicial e confundir crime permanente com crime de efeitos permanentes.',
+    conceito: 'Regime inicial de cumprimento de pena conforme circunstâncias judiciais e reincidência.',
+    armadilha: 'A questão mistura efeitos da condenação, reabilitação, confissão e classificação dos crimes.',
+    estrategia: 'Resolva primeiro a regra concreta do art. 33 e descarte proposições que atribuem automaticidade ou ampliam institutos sem base legal.',
+  }),
+  itemPmscOficial2023({
+    numero: 22, disciplinaId: 'dir-processual-penal', disciplinaNome: 'Direito Processual Penal', topicoId: 'pmscoficial2023-q22', topicoNome: 'Nulidades processuais',
+    enunciado: 'A respeito das nulidades processuais, assinale a opção correta.',
+    alternativas: [
+      'As nulidades relativas verificadas após a decisão de primeira instância deverão ser arguidas até a conclusão do julgamento pelo tribunal.',
+      'A parte poderá arguir nulidade a que haja dado causa.',
+      'A incompetência do juízo implica a anulação somente dos atos decisórios, devendo o processo, quando for declarada a nulidade, ser remetido ao juiz competente.',
+      'A falta do recurso de ofício, nos casos em que a lei o tenha estabelecido, não acarreta nulidade processual.',
+      'A nulidade por ilegitimidade do representante da parte deverá ser alegada até o final da audiência de instrução, sob pena de preclusão.',
+    ], gabarito: 'C',
+    explicacao: 'Gabarito oficial definitivo: C. A incompetência do juízo acarreta a anulação apenas dos atos decisórios; declarada a nulidade, o processo é remetido ao juiz competente.',
+    erroComum: 'Estender a anulação a todos os atos do processo ou permitir arguição de nulidade pela própria parte que lhe deu causa.',
+    conceito: 'Nulidade por incompetência e alcance dos atos anulados.',
+    armadilha: 'As alternativas invertem preclusão, venire contra factum proprium e consequências de recurso ex officio.',
+    estrategia: 'Reconheça a hipótese específica do CPP antes de aplicar a regra geral de renovação dos atos.',
+  }),
+  itemPmscOficial2023({
+    numero: 23, disciplinaId: 'dir-processual-penal', disciplinaNome: 'Direito Processual Penal', topicoId: 'pmscoficial2023-q23', topicoNome: 'Recursos nos Juizados Especiais',
+    enunciado: 'Com base na Lei dos Juizados Especiais Criminais — Lei n.º 9.099/1995 —, assinale a opção que corresponde ao recurso cabível contra a decisão que rejeita a denúncia ou a queixa.',
+    alternativas: ['apelação', 'recurso em sentido estrito', 'embargos de declaração', 'mandado de segurança', 'agravo'], gabarito: 'A',
+    explicacao: 'Gabarito oficial definitivo: A. Nos Juizados Especiais Criminais, a decisão que rejeita denúncia ou queixa é impugnada por apelação, conforme o art. 82 da Lei 9.099/1995.',
+    erroComum: 'Aplicar automaticamente o agravo do processo penal comum sem observar o sistema recursal próprio dos Juizados.',
+    conceito: 'Apelação criminal nos Juizados Especiais.',
+    armadilha: 'A banca usa recursos processuais comuns como distratores de um sistema recursal especial.',
+    estrategia: 'Decore o rol do art. 82 da Lei 9.099/1995 em vez de transportar o rol geral do CPP.',
+  }),
+  itemPmscOficial2023({
+    numero: 24, disciplinaId: 'dir-processual-penal', disciplinaNome: 'Direito Processual Penal', topicoId: 'pmscoficial2023-q24', topicoNome: 'Interceptação telefônica',
+    enunciado: 'De acordo com a Lei n.º 9.296/1996, que dispõe acerca da interceptação telefônica no Brasil, assinale a opção correta.',
+    alternativas: [
+      'A autoridade policial, durante a investigação criminal ou na instrução processual, poderá requerer ao juiz o deferimento da interceptação de comunicações telefônicas.',
+      'Admite-se a interceptação de comunicações telefônicas se o fato investigado constituir infração penal punida, no máximo, com pena de detenção.',
+      'O pedido de interceptação telefônica não poderá ser formulado verbalmente.',
+      'Admite-se a interceptação telefônica mesmo que a prova possa ser obtida por outros meios disponíveis.',
+      'A interceptação de comunicações telefônicas não será admitida quando não houver indícios razoáveis de autoria ou participação em infração penal.',
+    ], gabarito: 'E',
+    explicacao: 'Gabarito oficial definitivo: E. A interceptação telefônica é medida excepcional e não será admitida sem indícios razoáveis de autoria ou participação em infração penal, conforme a Lei 9.296/1996.',
+    erroComum: 'Ignorar os requisitos de subsidiariedade e de indícios razoáveis ou o impedimento em crimes punidos apenas com detenção.',
+    analiseAlternativas: {
+      A: 'Incorreta. O pedido parte do MP ou, mediante representação da autoridade policial, do MP; a autoridade policial não requer diretamente ao juiz.',
+      B: 'Incorreta. A lei não admite interceptação quando a infração for punida, no máximo, com pena de detenção.',
+      C: 'Incorreta. Em situações de urgência, a lei admite pedido verbal, desde que devidamente motivado e posteriormente formalizado.',
+      D: 'Incorreta. Não cabe interceptação quando a prova puder ser obtida por outros meios disponíveis.',
+      E: 'Correta. Indícios razoáveis de autoria ou participação são requisito legal expresso.',
+    },
+    conceito: 'Requisitos materiais da interceptação telefônica.',
+    armadilha: 'A banca troca legitimados e remove requisitos de excepcionalidade da medida.',
+    estrategia: 'Memorize o filtro triplo: crime compatível, indícios razoáveis e impossibilidade de obtenção da prova por outros meios.',
+  }),
+  itemPmscOficial2023({
+    numero: 25, disciplinaId: 'dir-processual-penal', disciplinaNome: 'Direito Processual Penal', topicoId: 'pmscoficial2023-q25', topicoNome: 'Prisão temporária',
+    enunciado: 'Considerando a Lei n.º 7.960/1989 e a jurisprudência dos tribunais superiores no que se refere à prisão temporária, assinale a opção correta.',
+    alternativas: [
+      'A autoridade judiciária deverá decretar, de ofício, a prisão temporária de suspeito do cometimento de crimes considerados hediondos.',
+      'Não é necessário constar do mandado de prisão temporária o dia em que o preso deverá ser libertado.',
+      'A prisão temporária somente poderá ser executada depois da expedição de mandado judicial.',
+      'O despacho que decretar a prisão temporária deverá ser fundamentado e prolatado dentro do prazo de 24 horas, contadas a partir da expedição da representação ou do requerimento.',
+      'O dia do cumprimento do mandado de prisão não será incluído no cômputo do prazo de prisão temporária.',
+    ], gabarito: 'C',
+    explicacao: 'Gabarito oficial definitivo: C. A prisão temporária só pode ser executada após expedição de mandado judicial, exigência expressa da Lei 7.960/1989.',
+    erroComum: 'Confundir prisão temporária com medida de ofício ou tratar o mandado como formalidade dispensável.',
+    conceito: 'Mandado judicial como pressuposto executivo da prisão temporária.',
+    armadilha: 'As alternativas invertem legitimação, conteúdo do mandado e cômputo do prazo.',
+    estrategia: 'Separe decretação fundamentada, expedição do mandado e execução; a execução depende do mandato judicial.',
+  }),
+  itemPmscOficial2023({
+    numero: 26, disciplinaId: 'dir-processual-penal', disciplinaNome: 'Direito Processual Penal', topicoId: 'pmscoficial2023-q26', topicoNome: 'Inquérito policial',
+    enunciado: 'Assinale a opção correta conforme as disposições do Código de Processo Penal (CPP) acerca do inquérito policial.',
+    alternativas: [
+      'O Ministério Público não poderá requerer a devolução do inquérito à autoridade policial, senão para novas diligências, imprescindíveis ao oferecimento da denúncia.',
+      'Quando o fato for de difícil elucidação e o indiciado estiver solto, a autoridade poderá requerer ao juiz a devolução dos autos, para ulteriores diligências, que serão realizadas no prazo marcado pela autoridade policial.',
+      'É inadmissível recurso do despacho que indeferir o requerimento de abertura de inquérito policial.',
+      'Os instrumentos do crime, bem como os objetos que interessarem à prova, não acompanharão os autos do inquérito.',
+      'Admite-se excepcionalmente o arquivamento do inquérito pela própria autoridade policial.',
+    ], gabarito: 'A',
+    explicacao: 'Gabarito oficial definitivo: A. O art. 16 do CPP veda a devolução do inquérito à autoridade policial senão para novas diligências imprescindíveis ao oferecimento da denúncia.',
+    erroComum: 'Atribuir à polícia poder de arquivamento ou permitir devolução genérica do inquérito sem imprescindibilidade para a denúncia.',
+    analiseAlternativas: {
+      A: 'Correta. É a regra literal do art. 16 do CPP.',
+      B: 'Incorreta. O juiz marca prazo razoável para as ulteriores diligências; não é prazo fixado unilateralmente pela polícia.',
+      C: 'Incorreta. Cabe recurso do despacho que indefere requerimento de abertura de inquérito.',
+      D: 'Incorreta. Instrumentos do crime e objetos de prova acompanham os autos, salvo hipóteses legais de entrega imediata.',
+      E: 'Incorreta. A autoridade policial não arquiva inquérito; arquivamento depende do sistema judicial/Ministério Público.',
+    },
+    conceito: 'Devolução do inquérito para diligências imprescindíveis.',
+    armadilha: 'O distrator mistura regras de devolução, prazo e arquivamento do inquérito.',
+    estrategia: 'Lembre-se da separação de funções: polícia investiga, MP requer e juiz controla; a polícia não arquiva.',
+  }),
+  itemPmscOficial2023({
+    numero: 27, disciplinaId: 'dir-processual-penal', disciplinaNome: 'Direito Processual Penal', topicoId: 'pmscoficial2023-q27', topicoNome: 'Acordo de não persecução penal',
+    enunciado: 'Com relação ao acordo de não persecução penal (ANPP), assinale a opção correta.',
+    alternativas: [
+      'Admite-se ANPP nos casos de crimes praticados no âmbito de violência doméstica ou familiar.',
+      'É dispensável a intimação da vítima quando da homologação do ANPP.',
+      'Para aferição da pena mínima cominada ao delito a que se referir o ANPP, serão consideradas as causas de aumento e de diminuição aplicáveis ao caso concreto.',
+      'Não se admite a recusa de homologação do ANPP pelo juiz.',
+      'O descumprimento do ANPP pelo investigado não poderá ser utilizado pelo Ministério Público como justificativa para não oferecimento de suspensão condicional do processo.',
+    ], gabarito: 'C',
+    explicacao: 'Gabarito oficial definitivo: C. No ANPP, aferição da pena mínima do delito considera causas de aumento e diminuição aplicáveis ao caso concreto, conforme o art. 28-A do CPP.',
+    erroComum: 'Ignorar o parâmetro legal de cálculo da pena mínima ou tratar a homologação judicial como mero ato obrigatório.',
+    conceito: 'Cálculo da pena mínima no ANPP com causas de aumento e diminuição.',
+    armadilha: 'A banca mistura vedações, papel da vítima, homologação e consequências do descumprimento.',
+    estrategia: 'Leia o art. 28-A como sistema completo; requisitos, homologação e efeitos operam em conjunto.',
+  }),
+  itemPmscOficial2023({
+    numero: 28, disciplinaId: 'dir-processual-penal', disciplinaNome: 'Direito Processual Penal', topicoId: 'pmscoficial2023-q28', topicoNome: 'Prazos dos despachos de expediente',
+    enunciado: 'Nos termos do CPP, quando não houver prazo estabelecido, o prazo legal para que os juízes singulares possam proferir seus despachos de expedientes será de',
+    alternativas: ['dez dias.', 'cinco dias.', 'um dia.', 'quinze dias.', 'quarenta e oito horas.'], gabarito: 'C',
+    explicacao: 'Gabarito oficial definitivo: C. Quando não houver prazo especial, os juízes singulares proferem despachos de expediente em um dia, conforme o art. 405 do CPP.',
+    erroComum: 'Confundir o prazo do juiz singular com os prazos de relatores e tribunais.',
+    conceito: 'Prazo de um dia para despachos de expediente de juízes singulares.',
+    armadilha: 'Os distratores correspondem a outros prazos processuais próximos do CPP.',
+    estrategia: 'Associe a escala 1-5-10 do CPP: juiz singular um dia, relator cinco, tribunal dez.',
+  }),
+  itemPmscOficial2023({
+    numero: 29, disciplinaId: 'direito-militar', disciplinaNome: 'Direito Penal Militar', topicoId: 'pmscoficial2023-q29', topicoNome: 'Penas no Código Penal Militar',
+    enunciado: 'Segundo o que dispõe o Código Penal Militar (CPM), são previstos(as) como pena principal e pena acessória, respectivamente,',
+    alternativas: [
+      'a reclusão e a reforma.',
+      'a prisão e a perda do posto e da patente.',
+      'a exclusão das Forças Armadas e o impedimento.',
+      'a indignidade para o oficialato e a incompatibilidade com o oficialato.',
+      'a suspensão dos direitos políticos e a detenção.',
+    ], gabarito: 'B',
+    explicacao: 'Gabarito oficial definitivo: B. No CPM, prisão é pena principal privativa de liberdade e a perda do posto e da patente é pena acessória.',
+    erroComum: 'Inverter penas principais e acessórias ou importar automaticamente categorias do Código Penal comum.',
+    conceito: 'Classificação das penas principais e acessórias militares.',
+    armadilha: 'A banca embaralha nomes de penas militares que pertencem a categorias diferentes.',
+    estrategia: 'Monte a tabela das penas do CPM e classifique cada instituto antes de procurar a combinação.',
+  }),
+  itemPmscOficial2023({
+    numero: 30, disciplinaId: 'direito-militar', disciplinaNome: 'Direito Penal Militar', topicoId: 'pmscoficial2023-q30', topicoNome: 'Crime militar e competência estadual',
+    enunciado: 'No que diz respeito aos crimes militares, comete crime militar e será julgado pela justiça militar estadual o',
+    alternativas: [
+      'policial militar reformado que desobedecer a ordem do comandante do 1.º Batalhão da Polícia Militar de Santa Catarina.',
+      'civil que praticar lesão corporal contra policial militar de serviço.',
+      'policial militar da ativa que, ainda que esteja de férias, publicar crítica indevida a documento oficial em suas redes sociais.',
+      'policial militar da reserva remunerada que desacatar superior, ofendendo a dignidade ou o decoro deste.',
+      'militar das Forças Armadas que praticar lesão corporal contra policial militar de serviço.',
+    ], gabarito: 'C',
+    explicacao: 'Gabarito oficial definitivo: C. O policial militar da ativa conserva a condição de militar mesmo de férias; a publicação de crítica indevida a documento oficial configura crime militar e compete à Justiça Militar estadual.',
+    erroComum: 'Imaginar que férias afastam a condição de militar da ativa ou confundir a competência da Justiça Militar estadual com a comum/federal.',
+    analiseAlternativas: {
+      A: 'Incorreta. O reformado não responde por desobediência militar pela simples ordem descrita na alternativa.',
+      B: 'Incorreta. Civil não se submete à Justiça Militar estadual por essa conduta.',
+      C: 'Correta. A condição de militar permanece durante as férias e a crítica indevida a documento oficial é tipo militar.',
+      D: 'Incorreta. O desacato pressupõe a condição funcional/circunstâncias que não se configuram pela simples reserva remunerada descrita.',
+      E: 'Incorreta. Militar das Forças Armadas submete-se à Justiça Militar da União, não à estadual.',
+    },
+    conceito: 'Permanência da condição de militar da ativa em férias e competência da Justiça Militar estadual.',
+    armadilha: 'A banca varia status do agente e natureza da vítima para testar competência.',
+    estrategia: 'Classifique primeiro o autor: ativa, reserva, reformado, civil ou militar federal; a competência decorre desse status e do tipo militar.',
   }),
 ];
 
@@ -53548,6 +53721,7 @@ export const QUESTOES_REAIS_PCGO_2016_ESP_Q61_Q70: Questao[] = [
 ];
 
 export const QUESTOES_REAIS_OFICIAIS: Questao[] = [
+  ...QUESTOES_REAIS_PMSC_2023_OFICIAL_Q21_Q30,
   ...QUESTOES_REAIS_PMSC_2023_OFICIAL_Q11_Q20_VALIDAS,
   ...QUESTOES_REAIS_PMSC_2023_OFICIAL_Q1_Q10,
   ...QUESTOES_REAIS_PCGO_2016_ESP_Q61_Q70,
