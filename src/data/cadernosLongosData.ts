@@ -179,6 +179,7 @@ import {
   QUESTOES_REAIS_PMAL_2017_ESP_I91_I110,
   QUESTOES_REAIS_PMAL_2017_ESP_I111_I120,
   QUESTOES_REAIS_PMPA_2023_CFO_CB_Q1_Q10,
+  QUESTOES_REAIS_PMPA_2023_CFO_CB_Q11_Q20,
   QUESTOES_REAIS_PCGO_2016_ESP_Q51_Q60,
   QUESTOES_REAIS_PCGO_2016_CG_Q41_Q50,
   QUESTOES_REAIS_PCGO_2016_CG_Q31_Q40_VALIDAS,
@@ -7996,6 +7997,24 @@ const CADERNOS_COMPLETOS_RAW: CadernoCompletoRaw[] = [
     textosBase: [{ id: 'txt-real-pmscoficial2023-q1-q10-autoportante', titulo: 'Questões 1–10 — Constitucional e Administrativo', referencia: 'Caderno oficial Cebraspe PM/SC 2023 — Oficial', categoria: 'LEGISLACAO_ESPECIAL', paragrafos: ['Recorte oficial das questões 1 a 10 da prova objetiva do Curso de Formação de Oficiais da PM/SC.', 'Gabarito definitivo oficial conferido por coordenadas no PDF da banca; q16 e q68 são anuladas em blocos posteriores e não entram neste recorte.'] }],
     blocos: [{ id: 'bloco-real-pmscoficial2023-q1-q10', nome: 'Questões 1–10 — Constitucional e Administrativo', descricao: 'Segurança pública, direitos fundamentais, direitos políticos, estado excepcional, competências presidenciais, improbidade e atos administrativos.', notaMinimaBloco: 5, questoesIds: QUESTOES_REAIS_PMSC_2023_OFICIAL_Q1_Q10.map((q) => q.id) }],
     questoes: QUESTOES_REAIS_PMSC_2023_OFICIAL_Q1_Q10.map((q) => ({ ...q, textoBaseId: 'txt-real-pmscoficial2023-q1-q10-autoportante', blocoId: 'bloco-real-pmscoficial2023-q1-q10' })),
+  },
+  {
+    id: 'caderno-real-pmpa2023cfo-cb-q11-q20', concursoId: 'pcma-investigador', titulo: 'Simulado Real PM/PA CFO 2023 — Básicos q11 a q20',
+    subtitulo: 'Recorte oficial verificado Cebraspe, sem questões anuladas neste intervalo.',
+    banca: 'CEBRASPE / CESPE', anoReferencia: 2023, formato: 'MULTIPLA_ESCOLHA', duracaoMinutos: 25, fatorPenalidade: 0, notaCortePercentual: 50,
+    textosBase: [
+      { id: 'txt-real-pmpa2023cfo-cb1a1i-q11-q12', titulo: 'Texto CB1A1-I — Comunicação não violenta', referencia: 'Marshall Rosenberg, apud caderno oficial Cebraspe PM/PA CFO 2023', categoria: 'PORTUGUES', paragrafos: ["É importante não confundir juízos de valor com julgamentos moralizadores. Todos fazemos juízos de valor sobre as qualidades que admiramos na vida; por exemplo, podemos valorizar a honestidade, a liberdade ou a paz. Os juízos de valor refletem o que acreditamos ser melhor para a vida. Fazemos julgamentos moralizadores de pessoas e comportamentos que estão em desacordo com nossos juízos de valor; por exemplo, \"A violência é ruim; pessoas que matam outras são más\". Se tivéssemos sido criados falando uma linguagem que facilitasse exprimir compaixão, teríamos aprendido a articular diretamente nossas necessidades e nossos valores, em vez de insinuarmos que algo é ou está errado quando eles não são atendidos. Por exemplo, em vez de \"A violência é ruim\", poderíamos dizer: \"Tenho medo do uso da violência para resolver conflitos; valorizo a resolução de conflitos por outros meios\".", "A relação entre linguagem e violência é tema das pesquisas de O. J. Harvey, professor de psicologia na Universidade do Colorado. Ele tomou amostras aleatórias de obras literárias de países mundo afora e tabulou a frequência das palavras que classificam e julgam as pessoas. Seu estudo constata elevada correlação entre o uso frequente dessas palavras e a incidência de violência. Não me surpreende saber que existe consideravelmente menos violência em culturas nas quais as pessoas pensam em termos das necessidades humanas do que em outras nas quais as pessoas se rotulam de \"boas\" ou \"más\" e acreditam que as \"más\" merecem ser punidas. Em 75% dos programas exibidos nos horários em que existe maior probabilidade de as crianças americanas estarem assistindo à TV, o herói ou mata pessoas, ou as espanca. Os telespectadores (a quem se ensinou que os maus merecem castigo) sentem prazer em ver essa violência.", "Na raiz de grande parte ou talvez de toda violência — verbal, psicológica ou física, entre familiares, tribos ou nações —, está um tipo de pensamento que atribui a causa do conflito ao fato de os adversários estarem errados, assim como a correspondente incapacidade de pensar em si mesmos ou nos outros em termos de vulnerabilidade — o que a pessoa pode estar sentindo, temendo, ansiando, do que pode estar sentindo falta, e assim por diante.", "Marshall Rosenberg. Comunicação não violenta. Técnicas para aprimorar relacionamentos pessoais e profissionais. São Paulo: Ágora, 2006, p. 34-35 (com adaptações)."] },
+      { id: 'txt-real-pmpa2023cfo-cb-q13-q20-autoportante', titulo: 'Questões 13–20 — Informática', referencia: 'Caderno oficial Cebraspe PM/PA CFO 2023 — Conhecimentos Básicos', categoria: 'PORTUGUES', paragrafos: ['Questões autoportantes de redes, aplicativos, LibreOffice, Windows, correio eletrônico e segurança da informação.'] },
+    ],
+    blocos: [
+      { id: 'bloco-real-pmpa2023cfo-cb-q11-q12', nome: 'Questões 11–12 — Língua Portuguesa', descricao: 'Reescrita, regência e coesão com base no Texto CB1A1-I.', notaMinimaBloco: 1, questoesIds: QUESTOES_REAIS_PMPA_2023_CFO_CB_Q11_Q20.filter((q) => (q.numeroOriginal ?? 0) <= 12).map((q) => q.id) },
+      { id: 'bloco-real-pmpa2023cfo-cb-q13-q20', nome: 'Questões 13–20 — Informática', descricao: 'Redes, aplicativos, Windows e segurança da informação.', notaMinimaBloco: 4, questoesIds: QUESTOES_REAIS_PMPA_2023_CFO_CB_Q11_Q20.filter((q) => (q.numeroOriginal ?? 0) >= 13).map((q) => q.id) },
+    ],
+    questoes: QUESTOES_REAIS_PMPA_2023_CFO_CB_Q11_Q20.map((q) => ({
+      ...q,
+      textoBaseId: (q.numeroOriginal ?? 0) <= 12 ? 'txt-real-pmpa2023cfo-cb1a1i-q11-q12' : 'txt-real-pmpa2023cfo-cb-q13-q20-autoportante',
+      blocoId: (q.numeroOriginal ?? 0) <= 12 ? 'bloco-real-pmpa2023cfo-cb-q11-q12' : 'bloco-real-pmpa2023cfo-cb-q13-q20',
+    })),
   },
   {
     id: 'caderno-real-pmpa2023cfo-cb-q1-q10', concursoId: 'pcma-investigador', titulo: 'Simulado Real PM/PA CFO 2023 — Básicos q1 a q10',
