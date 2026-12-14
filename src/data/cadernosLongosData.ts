@@ -474,6 +474,7 @@ import {
   TEXTO_PCGO_DELEGADO2016_CB1A1AAA,
   TEXTO_PCGO_DELEGADO2016_CB1A1BBB,
   TEXTO_PCGO_DELEGADO2016_CB1A2AAA,
+  QUESTOES_REAIS_PCGO_DELEGADO_2016_ESP_Q17_Q30_VALIDAS,
 } from './questoesReaisOficiais';
 
 type QuestaoCadernoRaw = Omit<
@@ -8737,6 +8738,14 @@ const CADERNOS_COMPLETOS_RAW: CadernoCompletoRaw[] = [
       { id: 'bloco-real-pcgodelegado2016-cb-q9-q15', nome: 'Questões 9–15 válidas — História e Geografia de Goiás', descricao: 'Ocupação, urbanização, industrialização e política goiana.', notaMinimaBloco: 3, questoesIds: QUESTOES_REAIS_PCGO_DELEGADO_2016_CB_Q1_Q15_VALIDAS.filter((q) => q.numeroOriginal >= 9).map((q) => q.id) },
     ],
     questoes: QUESTOES_REAIS_PCGO_DELEGADO_2016_CB_Q1_Q15_VALIDAS.map((q) => ({ ...q, textoBaseId: q.numeroOriginal <= 2 ? 'txt-real-pcgodelegado2016-cb1a1aaa' : q.numeroOriginal <= 4 ? 'txt-real-pcgodelegado2016-cb1a1bbb' : q.numeroOriginal <= 8 ? 'txt-real-pcgodelegado2016-cb1a2aaa' : 'txt-real-pcgodelegado2016-cb-autoportante', blocoId: q.numeroOriginal <= 8 ? 'bloco-real-pcgodelegado2016-cb-q1-q8' : 'bloco-real-pcgodelegado2016-cb-q9-q15' })),
+  },
+  {
+    id: 'caderno-real-pcgodelegado2016-esp-q17-q30', concursoId: 'pcma-investigador', titulo: 'Simulado Real PC/GO Delegado 2016 — Específicos q17 a q30 válidas',
+    subtitulo: 'Recorte oficial verificado Cebraspe; q16 e q24 foram excluídas por anulação oficial.',
+    banca: 'CEBRASPE / CESPE', anoReferencia: 2016, formato: 'MULTIPLA_ESCOLHA', duracaoMinutos: 26, fatorPenalidade: 0, notaCortePercentual: 50,
+    textosBase: [{ id: 'txt-real-pcgodelegado2016-esp-q17-q30-autoportante', titulo: 'Questões 17–30 válidas — Itens autoportantes', referencia: 'Caderno oficial Cebraspe PC/GO Delegado 2016', categoria: 'LEGISLACAO_ESPECIAL', paragrafos: ['Recorte oficial dos Conhecimentos Específicos.', 'As questões 16 e 24 foram anuladas oficialmente e não compõem este caderno.'] }],
+    blocos: [{ id: 'bloco-real-pcgodelegado2016-esp-q17-q30', nome: 'Questões 17–30 válidas', descricao: 'Criminologia, medicina legal, legislação policial de Goiás e direito penal.', notaMinimaBloco: 7, questoesIds: QUESTOES_REAIS_PCGO_DELEGADO_2016_ESP_Q17_Q30_VALIDAS.map((q) => q.id) }],
+    questoes: QUESTOES_REAIS_PCGO_DELEGADO_2016_ESP_Q17_Q30_VALIDAS.map((q) => ({ ...q, textoBaseId: 'txt-real-pcgodelegado2016-esp-q17-q30-autoportante', blocoId: 'bloco-real-pcgodelegado2016-esp-q17-q30' })),
   },
 
 ];
