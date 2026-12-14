@@ -483,6 +483,7 @@ import {
   QUESTOES_REAIS_PCGO_DELEGADO_2016_ESP_Q93_Q100_VALIDAS,
   QUESTOES_REAIS_PMDF_CFO_2025_CG_Q1_Q20,
   QUESTOES_REAIS_PMDF_CFO_2025_CG_Q21_Q36_VALIDAS,
+  QUESTOES_REAIS_PMDF_CFO_2025_CG_Q37_Q40,
 } from './questoesReaisOficiais';
 
 type QuestaoCadernoRaw = Omit<
@@ -8833,6 +8834,15 @@ const CADERNOS_COMPLETOS_RAW: CadernoCompletoRaw[] = [
     textosBase: [{ id: 'txt-real-pmdfcfo2025-cg-q21-q36-autoportante', titulo: 'Questões 21 a 36 válidas — Itens autoportantes', referencia: 'Caderno oficial Cebraspe PM/DF CFO 2025', categoria: 'LEGISLACAO_ESPECIAL', paragrafos: ['Recorte oficial de realidade do DF, direitos humanos e criminologia.', 'A questão 29 foi anulada oficialmente e não compõe este caderno.'] }],
     blocos: [{ id: 'bloco-real-pmdfcfo2025-cg-q21-q36', nome: 'Questões 21 a 36 válidas', descricao: 'Realidade do DF, direitos humanos e criminologia.', notaMinimaBloco: 8, questoesIds: QUESTOES_REAIS_PMDF_CFO_2025_CG_Q21_Q36_VALIDAS.map((q) => q.id) }],
     questoes: QUESTOES_REAIS_PMDF_CFO_2025_CG_Q21_Q36_VALIDAS.map((q) => ({ ...q, textoBaseId: 'txt-real-pmdfcfo2025-cg-q21-q36-autoportante', blocoId: 'bloco-real-pmdfcfo2025-cg-q21-q36' })),
+  },
+
+  {
+    id: 'caderno-real-pmdfcfo2025-cg-q37-q40', concursoId: 'pcma-investigador', titulo: 'Simulado Real PM/DF CFO 2025 — Conhecimentos Gerais q37 a q40',
+    subtitulo: 'Recorte oficial verificado Cebraspe de raciocínio lógico-quantitativo; tabela da q38 transcrita e conferida visualmente no caderno oficial.',
+    banca: 'CEBRASPE / CESPE', anoReferencia: 2025, formato: 'MULTIPLA_ESCOLHA', duracaoMinutos: 12, fatorPenalidade: 0, notaCortePercentual: 50,
+    textosBase: [{ id: 'txt-real-pmdfcfo2025-cg-q37-q40-autoportante', titulo: 'Questões 37 a 40 — Itens autoportantes', referencia: 'Caderno oficial Cebraspe PM/DF CFO 2025', categoria: 'LEGISLACAO_ESPECIAL', paragrafos: ['Recorte oficial de raciocínio lógico-quantitativo dos Conhecimentos Gerais.', 'Os dados tabulares da questão 38 foram transcritos integralmente no enunciado.'] }],
+    blocos: [{ id: 'bloco-real-pmdfcfo2025-cg-q37-q40', nome: 'Raciocínio lógico-quantitativo', descricao: 'Proporção, probabilidade, equação e conjuntos.', notaMinimaBloco: 2, questoesIds: QUESTOES_REAIS_PMDF_CFO_2025_CG_Q37_Q40.map((q) => q.id) }],
+    questoes: QUESTOES_REAIS_PMDF_CFO_2025_CG_Q37_Q40.map((q) => ({ ...q, textoBaseId: 'txt-real-pmdfcfo2025-cg-q37-q40-autoportante', blocoId: 'bloco-real-pmdfcfo2025-cg-q37-q40' })),
   },
 
 ];
