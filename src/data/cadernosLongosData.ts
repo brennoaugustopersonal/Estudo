@@ -17,6 +17,7 @@ import {
   QUESTOES_REAIS_FGV_PMESP_2022_Q31_Q40,
   QUESTOES_REAIS_FGV_PMESP_2022_Q41_Q50,
   QUESTOES_REAIS_FGV_PMESP_2022_Q51_Q60,
+  QUESTOES_REAIS_FGV_CBMERJ_2022_Q1_Q15,
   QUESTOES_REAIS_FGV_PCMA_2012_Q1_Q10,
   QUESTOES_REAIS_FGV_PCMA_2012_PERITO_Q1_Q10,
   QUESTOES_REAIS_FGV_PCMA_2012_PERITO_Q11_Q20,
@@ -545,6 +546,17 @@ function paragrafosTextoBasePorNumero(
 }
 
 const CADERNOS_COMPLETOS_RAW: CadernoCompletoRaw[] = [
+
+  {
+    id: 'caderno-real-fgv-cbmerj2022-q1-q15', concursoId: 'pcma-investigador',
+    titulo: 'Simulado Real FGV CBMERJ Cadete 2022 — questões oficiais 1 a 15',
+    subtitulo: 'Recorte oficial verificado da prova FGV CBMERJ Cadete BM 2022 Tipo 1 Branca: Língua Portuguesa.',
+    banca: 'FGV', anoReferencia: 2022, formato: 'MULTIPLA_ESCOLHA', duracaoMinutos: 40, fatorPenalidade: 0, notaCortePercentual: 50,
+    textosBase: [{ id: 'txt-cbmerj2022-port', titulo: 'Recorte oficial q1–15', referencia: 'Caderno oficial FGV CBMERJ Cadete 2022 — Língua Portuguesa', categoria: 'PORTUGUES', paragrafos: ['As questões 1 a 15 abordam semântica, reescrita de frases, subjetividade, grafia, locuções, metáforas, diminutivos, classes gramaticais e literatura — autoria FGV com citações de autores diversos.'] }],
+    blocos: [{ id: 'bloco-real-fgv-cbmerj2022-q1-q15', nome: 'Questões 1–15 — Língua Portuguesa', descricao: 'Semântica, gramática normativa e literatura.', notaMinimaBloco: 7, questoesIds: Array.from({ length: 15 }, (_, i) => `real-fgvcbmerj2022-q${i + 1}`) }],
+    questoes: QUESTOES_REAIS_FGV_CBMERJ_2022_Q1_Q15.map((q) => ({ ...q, blocoId: 'bloco-real-fgv-cbmerj2022-q1-q15' })),
+  },
+
 
   {
     id: 'caderno-real-fgv-pmesp2022-q51-q60', concursoId: 'pcma-investigador',
