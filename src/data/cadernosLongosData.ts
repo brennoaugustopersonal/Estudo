@@ -14,6 +14,7 @@ import {
   QUESTOES_REAIS_FGV_PMESP_2022_Q1_Q10,
   QUESTOES_REAIS_FGV_PMESP_2022_Q11_Q20,
   QUESTOES_REAIS_FGV_PMESP_2022_Q21_Q30,
+  QUESTOES_REAIS_FGV_PMESP_2022_Q31_Q40,
   QUESTOES_REAIS_FGV_PCMA_2012_Q1_Q10,
   QUESTOES_REAIS_FGV_PCMA_2012_PERITO_Q1_Q10,
   QUESTOES_REAIS_FGV_PCMA_2012_PERITO_Q11_Q20,
@@ -542,6 +543,17 @@ function paragrafosTextoBasePorNumero(
 }
 
 const CADERNOS_COMPLETOS_RAW: CadernoCompletoRaw[] = [
+
+  {
+    id: 'caderno-real-fgv-pmesp2022-q31-q40', concursoId: 'pcma-investigador',
+    titulo: 'Simulado Real FGV PM/SP Cabo 2022 — questões oficiais 31 a 40',
+    subtitulo: 'Recorte oficial verificado da prova FGV PM/SP Cabo 2022 Tipo 1 Branca: Direito Penal, Processual Penal, Direitos Humanos e Legislação Especial.',
+    banca: 'FGV', anoReferencia: 2022, formato: 'MULTIPLA_ESCOLHA', duracaoMinutos: 30, fatorPenalidade: 0, notaCortePercentual: 50,
+    textosBase: [{ id: 'txt-pmesp2022-penal', titulo: 'Recorte oficial q31–40', referencia: 'Caderno oficial FGV PM/SP Cabo 2022 — Conhecimentos Específicos', categoria: 'LEGISLACAO_ESPECIAL', paragrafos: ['As questões 31 a 40 abordam territorialidade, excludentes de ilicitude, feminicídio, Declaração Universal dos Direitos Humanos, crimes de preconceito, tortura, ECA, prisão em flagrante, abuso de autoridade e crimes de menor potencial ofensivo.'] }],
+    blocos: [{ id: 'bloco-real-fgv-pmesp2022-q31-q40', nome: 'Questões 31–40 — Legislação Penal e Processual', descricao: 'Territorialidade, excludentes, feminicídio, DUDH, tortura, ECA, flagrante, abuso de autoridade e JECrim.', notaMinimaBloco: 5, questoesIds: Array.from({ length: 10 }, (_, i) => `real-fgvpmesp2022-q${i + 31}`) }],
+    questoes: QUESTOES_REAIS_FGV_PMESP_2022_Q31_Q40.map((q) => ({ ...q, blocoId: 'bloco-real-fgv-pmesp2022-q31-q40' })),
+  },
+
 
   {
     id: 'caderno-real-fgv-pmesp2022-q21-q30', concursoId: 'pcma-investigador',
