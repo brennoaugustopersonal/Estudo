@@ -154,6 +154,7 @@ import {
   QUESTOES_REAIS_PCSE_2021_ESCRIVAO_Q51_Q70_VALIDAS,
   QUESTOES_REAIS_PCSE_2021_ESCRIVAO_Q71_Q90_VALIDAS,
   QUESTOES_REAIS_PCSE_2021_ESCRIVAO_Q91_Q100_VALIDAS,
+  QUESTOES_REAIS_PCMA_2017_DELEGADO_Q11_Q20_VALIDAS,
   QUESTOES_REAIS_PCMA_2017_DELEGADO_Q1_Q10_VALIDAS,
   QUESTOES_REAIS_PCPB_2021_DELEGADO_ESP_Q71_Q80_VALIDAS,
   QUESTOES_REAIS_PCPB_2021_DELEGADO_ESP_Q61_Q70_VALIDAS,
@@ -7794,6 +7795,14 @@ const CADERNOS_COMPLETOS_RAW: CadernoCompletoRaw[] = [
     textosBase: [{ id: 'txt-real-pcse2021-escrivao-q91-q100', titulo: 'Itens 91 a 100', referencia: 'Caderno oficial Cebraspe PC/SE 2021 — Escrivão, Conhecimentos Específicos', categoria: 'LEGISLACAO_ESPECIAL', paragrafos: ['Todos os itens 91–100 são válidos no gabarito definitivo.', 'Comandos oficiais de princípios, gestão documental e aspectos diversos foram vinculados aos itens.', 'Gabarito definitivo oficial conferido visualmente no PDF da banca.'] }],
     blocos: [{ id: 'bloco-real-pcse2021-escrivao-q91-q100', nome: 'Itens 91–100 — Arquivologia', descricao: 'Valores documentais, NOBRADE, classificação, protocolo, aquisição, tipologia e SIGAD.', notaMinimaBloco: 5, questoesIds: QUESTOES_REAIS_PCSE_2021_ESCRIVAO_Q91_Q100_VALIDAS.map((q) => q.id) }],
     questoes: QUESTOES_REAIS_PCSE_2021_ESCRIVAO_Q91_Q100_VALIDAS.map((q) => ({ ...q, textoBaseId: 'txt-real-pcse2021-escrivao-q91-q100', blocoId: 'bloco-real-pcse2021-escrivao-q91-q100' })),
+  },
+  {
+    id: 'caderno-real-pcma2017-delegado-q11-q20', concursoId: 'pcma-investigador', titulo: 'Simulado Real PC/MA Delegado 2017 — q11 a q20 válidas',
+    subtitulo: 'Recorte oficial verificado Cebraspe; questão 14 anulada oficialmente.',
+    banca: 'CEBRASPE / CESPE', anoReferencia: 2017, formato: 'MULTIPLA_ESCOLHA', duracaoMinutos: 18, fatorPenalidade: 0, notaCortePercentual: 50,
+    textosBase: [{ id: 'txt-real-pcma2017-delegado-q11-q20-autoportante', titulo: 'Questões válidas 11–20 — Itens autoportantes', referencia: 'Caderno oficial Cebraspe PC/MA Delegado 2017', categoria: 'LEGISLACAO_ESPECIAL', paragrafos: ['Recorte oficial das questões válidas 11 a 20.', 'A questão 14 foi anulada no gabarito definitivo oficial e não entra no cálculo.', 'Os gabaritos foram conferidos contra o gabarito definitivo oficial.'] }],
+    blocos: [{ id: 'bloco-real-pcma2017-delegado-q11-q20', nome: 'Questões válidas 11–20 — Processo civil, agrário, tributário e empresarial', descricao: 'Ação civil pública, competência, tutela antecipada, propriedade rural, tributário e empresarial.', notaMinimaBloco: 4, questoesIds: QUESTOES_REAIS_PCMA_2017_DELEGADO_Q11_Q20_VALIDAS.map((q) => q.id) }],
+    questoes: QUESTOES_REAIS_PCMA_2017_DELEGADO_Q11_Q20_VALIDAS.map((q) => ({ ...q, textoBaseId: 'txt-real-pcma2017-delegado-q11-q20-autoportante', blocoId: 'bloco-real-pcma2017-delegado-q11-q20' })),
   },
   {
     id: 'caderno-real-pcma2017-delegado-q1-q10', concursoId: 'pcma-investigador', titulo: 'Simulado Real PC/MA Delegado 2017 — q1 a q10',
