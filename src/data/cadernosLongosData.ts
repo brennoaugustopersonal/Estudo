@@ -177,6 +177,7 @@ import {
   QUESTOES_REAIS_PMAL_2017_ESP_I51_I70,
   QUESTOES_REAIS_PMAL_2017_ESP_I71_I90,
   QUESTOES_REAIS_PMAL_2017_ESP_I91_I110,
+  QUESTOES_REAIS_PMAL_2017_ESP_I111_I120,
   QUESTOES_REAIS_PCGO_2016_ESP_Q51_Q60,
   QUESTOES_REAIS_PCGO_2016_CG_Q41_Q50,
   QUESTOES_REAIS_PCGO_2016_CG_Q31_Q40_VALIDAS,
@@ -7994,6 +7995,14 @@ const CADERNOS_COMPLETOS_RAW: CadernoCompletoRaw[] = [
     textosBase: [{ id: 'txt-real-pmscoficial2023-q1-q10-autoportante', titulo: 'Questões 1–10 — Constitucional e Administrativo', referencia: 'Caderno oficial Cebraspe PM/SC 2023 — Oficial', categoria: 'LEGISLACAO_ESPECIAL', paragrafos: ['Recorte oficial das questões 1 a 10 da prova objetiva do Curso de Formação de Oficiais da PM/SC.', 'Gabarito definitivo oficial conferido por coordenadas no PDF da banca; q16 e q68 são anuladas em blocos posteriores e não entram neste recorte.'] }],
     blocos: [{ id: 'bloco-real-pmscoficial2023-q1-q10', nome: 'Questões 1–10 — Constitucional e Administrativo', descricao: 'Segurança pública, direitos fundamentais, direitos políticos, estado excepcional, competências presidenciais, improbidade e atos administrativos.', notaMinimaBloco: 5, questoesIds: QUESTOES_REAIS_PMSC_2023_OFICIAL_Q1_Q10.map((q) => q.id) }],
     questoes: QUESTOES_REAIS_PMSC_2023_OFICIAL_Q1_Q10.map((q) => ({ ...q, textoBaseId: 'txt-real-pmscoficial2023-q1-q10-autoportante', blocoId: 'bloco-real-pmscoficial2023-q1-q10' })),
+  },
+  {
+    id: 'caderno-real-pmal2017-esp-i111-i120', concursoId: 'pcma-investigador', titulo: 'Simulado Real PM/AL Soldado 2017 — Específicos itens 111 a 120',
+    subtitulo: 'Recorte oficial verificado Cebraspe; gabarito definitivo do item 120 foi alterado para CERTO.',
+    banca: 'CEBRASPE / CESPE', anoReferencia: 2017, formato: 'CERTO_ERRADO', duracaoMinutos: 20, fatorPenalidade: 1, notaCortePercentual: 50,
+    textosBase: [{ id: 'txt-real-pmal2017-esp-i111-i120-autoportante', titulo: 'Itens 111–120 — comandos autoportantes', referencia: 'Caderno oficial Cebraspe PM/AL 2017 — Conhecimentos Específicos', categoria: 'LEGISLACAO_ESPECIAL', paragrafos: ['Itens autoportantes de história republicana, globalização, aspectos populacionais e urbanos do Brasil e geografia de Alagoas transcritos integralmente nos respectivos enunciados.'] }],
+    blocos: [{ id: 'bloco-real-pmal2017-esp-i111-i120', nome: 'Itens 111–120 — História e Geografia', descricao: 'República, globalização, demografia urbana e Alagoas.', notaMinimaBloco: 5, questoesIds: QUESTOES_REAIS_PMAL_2017_ESP_I111_I120.map((q) => q.id) }],
+    questoes: QUESTOES_REAIS_PMAL_2017_ESP_I111_I120.map((q) => ({ ...q, textoBaseId: 'txt-real-pmal2017-esp-i111-i120-autoportante', blocoId: 'bloco-real-pmal2017-esp-i111-i120' })),
   },
   {
     id: 'caderno-real-pmal2017-esp-i91-i110', concursoId: 'pcma-investigador', titulo: 'Simulado Real PM/AL Soldado 2017 — Específicos itens 91 a 110',
