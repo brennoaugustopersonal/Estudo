@@ -515,6 +515,7 @@ import {
   QUESTOES_REAIS_PCDF_2019ESC_ESP_I71_I92,
   QUESTOES_REAIS_PCDF_2019ESC_ESP_I93_I120,
   QUESTOES_REAIS_PCDF_2019ESC_CB_I1_I32,
+  QUESTOES_REAIS_PCDF_2020_AGENTE_ESP_I83_I89,
 } from './questoesReaisOficiais';
 
 type QuestaoCadernoRaw = Omit<
@@ -9381,6 +9382,22 @@ const CADERNOS_COMPLETOS_RAW: CadernoCompletoRaw[] = [
                 ? 'txt-pcdf2019esc-te1'
                 : 'txt-pcdf2019esc-te2',
     })),
+  },
+
+  {
+    id: 'caderno-real-pcdf2020ag-esp-i83-i89',
+    concursoId: 'pcma-investigador',
+    titulo: 'Simulado Real PCDF Agente 2020 — específicos itens 83 a 89',
+    subtitulo: 'Recorte oficial verificado Cebraspe da prova PCDF Agente 2020/2021: interrupções, virtualização Hyper-V, VPN e nuvem, pesquisa avançada e planilhas, com as figuras oficiais da prova e justificativas da banca. O item 88 foi anulado oficialmente e não integra este recorte.',
+    banca: 'CEBRASPE / CESPE',
+    anoReferencia: 2021,
+    formato: 'CERTO_ERRADO',
+    duracaoMinutos: 12,
+    fatorPenalidade: 1,
+    notaCortePercentual: 50,
+    textosBase: [],
+    blocos: [{ id: 'bloco-real-pcdf2020ag-i83-i89', nome: 'Itens 83–89 — Informática', descricao: 'Interrupções, Hyper-V, VPN/nuvem, operadores Google e função MÉDIA.', notaMinimaBloco: 3, questoesIds: QUESTOES_REAIS_PCDF_2020_AGENTE_ESP_I83_I89.map((q) => q.id) }],
+    questoes: QUESTOES_REAIS_PCDF_2020_AGENTE_ESP_I83_I89.map((q) => ({ ...q, blocoId: 'bloco-real-pcdf2020ag-i83-i89' })),
   },
 
 ];
