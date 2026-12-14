@@ -514,6 +514,7 @@ import {
   QUESTOES_REAIS_PCDF_2019ESC_ESP_I51_I70,
   QUESTOES_REAIS_PCDF_2019ESC_ESP_I71_I92,
   QUESTOES_REAIS_PCDF_2019ESC_ESP_I93_I120,
+  QUESTOES_REAIS_PCDF_2019ESC_CB_I1_I32,
 } from './questoesReaisOficiais';
 
 type QuestaoCadernoRaw = Omit<
@@ -9315,6 +9316,22 @@ const CADERNOS_COMPLETOS_RAW: CadernoCompletoRaw[] = [
     textosBase: [],
     blocos: [{ id: 'bloco-real-pcdf2019esc-i93-i120', nome: 'Itens 93–120 — Informática e raciocínio lógico', descricao: 'Internet, Office 365, redes, segurança, combinatória, PA e lógica proposicional.', notaMinimaBloco: 13, questoesIds: QUESTOES_REAIS_PCDF_2019ESC_ESP_I93_I120.map((q) => q.id) }],
     questoes: QUESTOES_REAIS_PCDF_2019ESC_ESP_I93_I120.map((q) => ({ ...q, blocoId: 'bloco-real-pcdf2019esc-i93-i120' })),
+  },
+
+  {
+    id: 'caderno-real-pcdf2019esc-cb-i1-i32',
+    concursoId: 'pcma-investigador',
+    titulo: 'Simulado Real PCDF Escrivão 2019 — básicos itens 1 a 32',
+    subtitulo: 'Recorte oficial verificado Cebraspe da prova PCDF Escrivão 2019/2021: português (textos BBC, Débora Diniz e Lygia Fagundes Telles) e inglês instrumental, com justificativas oficiais da banca. Itens 5 e 15 foram anulados oficialmente e não integram este recorte.',
+    banca: 'CEBRASPE / CESPE',
+    anoReferencia: 2021,
+    formato: 'CERTO_ERRADO',
+    duracaoMinutos: 56,
+    fatorPenalidade: 1,
+    notaCortePercentual: 50,
+    textosBase: [],
+    blocos: [{ id: 'bloco-real-pcdf2019esc-cb-i1-i32', nome: 'Itens 1–32 — Português e inglês', descricao: 'Interpretação de texto e aspectos linguísticos em três textos de português e dois de inglês.', notaMinimaBloco: 14, questoesIds: QUESTOES_REAIS_PCDF_2019ESC_CB_I1_I32.map((q) => q.id) }],
+    questoes: QUESTOES_REAIS_PCDF_2019ESC_CB_I1_I32.map((q) => ({ ...q, blocoId: 'bloco-real-pcdf2019esc-cb-i1-i32' })),
   },
 
 ];
