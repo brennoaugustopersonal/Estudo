@@ -155,6 +155,8 @@ import {
   QUESTOES_REAIS_PCSE_2021_ESCRIVAO_Q71_Q90_VALIDAS,
   QUESTOES_REAIS_PCSE_2021_ESCRIVAO_Q91_Q100_VALIDAS,
   TEXTO_PCMA2017_DELEGADO_1A9AAA,
+  QUESTOES_REAIS_PCMA_2017_DELEGADO_Q91_Q100_VALIDAS,
+  TEXTO_PCMA2017_DELEGADO_1A14AAA,
   QUESTOES_REAIS_PCMA_2017_DELEGADO_Q81_Q90_VALIDAS,
   QUESTOES_REAIS_PCMA_2017_DELEGADO_Q71_Q80_VALIDAS,
   QUESTOES_REAIS_PCMA_2017_DELEGADO_Q61_Q70_VALIDAS,
@@ -7803,6 +7805,14 @@ const CADERNOS_COMPLETOS_RAW: CadernoCompletoRaw[] = [
     textosBase: [{ id: 'txt-real-pcse2021-escrivao-q91-q100', titulo: 'Itens 91 a 100', referencia: 'Caderno oficial Cebraspe PC/SE 2021 — Escrivão, Conhecimentos Específicos', categoria: 'LEGISLACAO_ESPECIAL', paragrafos: ['Todos os itens 91–100 são válidos no gabarito definitivo.', 'Comandos oficiais de princípios, gestão documental e aspectos diversos foram vinculados aos itens.', 'Gabarito definitivo oficial conferido visualmente no PDF da banca.'] }],
     blocos: [{ id: 'bloco-real-pcse2021-escrivao-q91-q100', nome: 'Itens 91–100 — Arquivologia', descricao: 'Valores documentais, NOBRADE, classificação, protocolo, aquisição, tipologia e SIGAD.', notaMinimaBloco: 5, questoesIds: QUESTOES_REAIS_PCSE_2021_ESCRIVAO_Q91_Q100_VALIDAS.map((q) => q.id) }],
     questoes: QUESTOES_REAIS_PCSE_2021_ESCRIVAO_Q91_Q100_VALIDAS.map((q) => ({ ...q, textoBaseId: 'txt-real-pcse2021-escrivao-q91-q100', blocoId: 'bloco-real-pcse2021-escrivao-q91-q100' })),
+  },
+  {
+    id: 'caderno-real-pcma2017-delegado-q91-q100', concursoId: 'pcma-investigador', titulo: 'Simulado Real PC/MA Delegado 2017 — q91 a q100 válidas',
+    subtitulo: 'Recorte oficial verificado Cebraspe; questão 97 anulada oficialmente.',
+    banca: 'CEBRASPE / CESPE', anoReferencia: 2017, formato: 'MULTIPLA_ESCOLHA', duracaoMinutos: 18, fatorPenalidade: 0, notaCortePercentual: 50,
+    textosBase: [{ id: 'txt-real-pcma2017-delegado-1a14aaa', titulo: 'Texto 1A14AAA — Situação hipotética de criminologia', referencia: 'Caderno oficial Cebraspe PC/MA Delegado 2017', categoria: 'LEGISLACAO_ESPECIAL', paragrafos: [TEXTO_PCMA2017_DELEGADO_1A14AAA] }, { id: 'txt-real-pcma2017-delegado-q91-q100-autoportante', titulo: 'Questões válidas 91–100 — Itens autoportantes', referencia: 'Caderno oficial Cebraspe PC/MA Delegado 2017', categoria: 'LEGISLACAO_ESPECIAL', paragrafos: ['Recorte oficial das questões válidas 91 a 100.', 'A questão 97 foi anulada no gabarito definitivo oficial e não entra no cálculo.', 'Os gabaritos foram conferidos contra o gabarito definitivo oficial.'] }],
+    blocos: [{ id: 'bloco-real-pcma2017-delegado-q91-q100', nome: 'Questões válidas 91–100 — Criminologia', descricao: 'Trânsito, idoso, método criminológico, política criminal, associação diferencial, etiquetamento, prevenção e justiça restaurativa.', notaMinimaBloco: 4, questoesIds: QUESTOES_REAIS_PCMA_2017_DELEGADO_Q91_Q100_VALIDAS.map((q) => q.id) }],
+    questoes: QUESTOES_REAIS_PCMA_2017_DELEGADO_Q91_Q100_VALIDAS.map((q) => ({ ...q, textoBaseId: [94,95].includes(q.numeroOriginal) ? 'txt-real-pcma2017-delegado-1a14aaa' : 'txt-real-pcma2017-delegado-q91-q100-autoportante', blocoId: 'bloco-real-pcma2017-delegado-q91-q100' })),
   },
   {
     id: 'caderno-real-pcma2017-delegado-q81-q90', concursoId: 'pcma-investigador', titulo: 'Simulado Real PC/MA Delegado 2017 — q81 a q90',
