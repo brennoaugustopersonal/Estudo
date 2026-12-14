@@ -492,6 +492,7 @@ import {
   QUESTOES_REAIS_CDPLF_2026_CG_I39_I48_VALIDAS,
   QUESTOES_REAIS_CDPLF_2026_CG_I49_I60_VALIDAS,
   QUESTOES_REAIS_CDPLF_2026_CG_I61_I75_VALIDAS,
+  QUESTOES_REAIS_CDPLF_2026_CG_I76_I90_VALIDAS,
 } from './questoesReaisOficiais';
 
 type QuestaoCadernoRaw = Omit<
@@ -8933,6 +8934,15 @@ const CADERNOS_COMPLETOS_RAW: CadernoCompletoRaw[] = [
     textosBase: [],
     blocos: [{ id: 'bloco-real-cdplf2026-cg-i61-i75', nome: 'Itens 61 a 75 — Regimento, Administração e Legislação', descricao: 'RICD, Resolução 18/2003, atos administrativos, agentes públicos, LAI/LGPD e improbidade.', notaMinimaBloco: 7, questoesIds: QUESTOES_REAIS_CDPLF_2026_CG_I61_I75_VALIDAS.map((q) => q.id) }],
     questoes: QUESTOES_REAIS_CDPLF_2026_CG_I61_I75_VALIDAS.map((q) => ({ ...q, blocoId: 'bloco-real-cdplf2026-cg-i61-i75' })),
+  },
+
+  {
+    id: 'caderno-real-cdplf2026-cg-i76-i90', concursoId: 'pcma-investigador', titulo: 'Simulado Real CD/PLF 2026 — Conhecimentos Gerais itens 76 a 90',
+    subtitulo: 'Recorte oficial verificado Cebraspe; item 82 excluído por anulação oficial. Bens públicos, licitações e informática.',
+    banca: 'CEBRASPE / CESPE', anoReferencia: 2026, formato: 'CERTO_ERRADO', duracaoMinutos: 28, fatorPenalidade: 1, notaCortePercentual: 50,
+    textosBase: [],
+    blocos: [{ id: 'bloco-real-cdplf2026-cg-i76-i90', nome: 'Itens 76 a 90 — Licitações e Informática', descricao: 'Bens públicos, licitações, sistemas, segurança, redes, bancos de dados e IA.', notaMinimaBloco: 7, questoesIds: QUESTOES_REAIS_CDPLF_2026_CG_I76_I90_VALIDAS.map((q) => q.id) }],
+    questoes: QUESTOES_REAIS_CDPLF_2026_CG_I76_I90_VALIDAS.map((q) => ({ ...q, blocoId: 'bloco-real-cdplf2026-cg-i76-i90' })),
   },
 
 ];
