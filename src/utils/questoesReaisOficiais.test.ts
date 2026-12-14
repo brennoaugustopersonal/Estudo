@@ -493,17 +493,20 @@ import {
   QUESTOES_REAIS_PF_2021_ESCRIVAO_I115_I120,
   QUESTOES_REAIS_PF_2021_DELEGADO_I1_I20_VALIDAS,
   QUESTOES_REAIS_PF_2021_DELEGADO_I21_I40,
+  QUESTOES_REAIS_PF_2021_DELEGADO_I41_I60,
 } from '../data/questoesReaisOficiais';
 import { CADERNOS_COMPLETOS_DATA } from '../data/cadernosLongosData';
 
 test('questões reais oficiais possuem procedência, gabarito e comentário por alternativa', () => {
-  assert.equal(QUESTOES_REAIS_OFICIAIS.length, 5479);
+  assert.equal(QUESTOES_REAIS_OFICIAIS.length, 5498);
   assert.deepEqual(QUESTOES_REAIS_PF_2021_ESCRIVAO_I115_I120.map((q) => q.numeroOriginal), [115,116,117,118,119,120]);
   assert.deepEqual(QUESTOES_REAIS_PF_2021_ESCRIVAO_I115_I120.map((q) => q.gabaritoOficial), ['C','E','C','E','C','E']);
   assert.deepEqual(QUESTOES_REAIS_PF_2021_DELEGADO_I1_I20_VALIDAS.map((q) => q.numeroOriginal), [1,3,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20]);
   assert.deepEqual(QUESTOES_REAIS_PF_2021_DELEGADO_I1_I20_VALIDAS.map((q) => q.gabaritoOficial), ['C','C','E','C','E','C','C','E','C','E','C','E','E','E','C','C','C','E']);
   assert.deepEqual(QUESTOES_REAIS_PF_2021_DELEGADO_I21_I40.map((q) => q.numeroOriginal), [21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40]);
   assert.deepEqual(QUESTOES_REAIS_PF_2021_DELEGADO_I21_I40.map((q) => q.gabaritoOficial), ['C','C','E','C','E','C','C','C','E','E','C','C','E','E','E','E','C','E','E','E']);
+  assert.deepEqual(QUESTOES_REAIS_PF_2021_DELEGADO_I41_I60.map((q) => q.numeroOriginal), [41,42,43,44,45,46,47,48,49,50,51,52,54,55,56,57,58,59,60]);
+  assert.deepEqual(QUESTOES_REAIS_PF_2021_DELEGADO_I41_I60.map((q) => q.gabaritoOficial), ['C','C','E','E','C','C','C','E','E','C','C','E','C','C','E','E','C','E','C']);
   assert.ok(QUESTOES_REAIS_OFICIAIS.every((q) => q.tipo === 'REAL'));
   assert.ok(QUESTOES_REAIS_OFICIAIS.every((q) => q.fonteOficialUrl.startsWith('https://')));
   assert.ok(QUESTOES_REAIS_OFICIAIS.every((q) => q.explicacao.length > 40));
@@ -512,7 +515,7 @@ test('questões reais oficiais possuem procedência, gabarito e comentário por 
   assert.ok(QUESTOES_REAIS_OFICIAIS.every((q) => idsBanco.has(q.id)), 'todas as questões reais devem entrar no banco geral');
   assert.equal(
     QUESTOES_DATA.filter((q) => q.tipo === 'REAL').length,
-    5479,
+    5498,
     'somente questões com caderno e gabarito oficial verificados podem permanecer como REAL'
   );
 

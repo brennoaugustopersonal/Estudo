@@ -500,6 +500,7 @@ import {
   QUESTOES_REAIS_PF_2021_ESCRIVAO_I115_I120,
   QUESTOES_REAIS_PF_2021_DELEGADO_I1_I20_VALIDAS,
   QUESTOES_REAIS_PF_2021_DELEGADO_I21_I40,
+  QUESTOES_REAIS_PF_2021_DELEGADO_I41_I60,
 } from './questoesReaisOficiais';
 
 type QuestaoCadernoRaw = Omit<
@@ -9068,6 +9069,33 @@ const CADERNOS_COMPLETOS_RAW: CadernoCompletoRaw[] = [
     questoes: QUESTOES_REAIS_PF_2021_DELEGADO_I21_I40.map((q) => ({
       ...q,
       blocoId: 'bloco-real-pf2021del-i21-i40',
+    })),
+  },
+
+  {
+    id: 'caderno-real-pf2021del-i41-i60',
+    concursoId: 'pf-agente',
+    titulo: 'Simulado Real PF 2021 Delegado — itens 41 a 60',
+    subtitulo: 'Recorte oficial verificado Cebraspe da prova de Delegado de Polícia Federal: extradição, legislação especial e teoria da pena. Item 53 excluído por anulação oficial.',
+    banca: 'CEBRASPE / CESPE',
+    anoReferencia: 2021,
+    formato: 'CERTO_ERRADO',
+    duracaoMinutos: 38,
+    fatorPenalidade: 1,
+    notaCortePercentual: 50,
+    textosBase: [],
+    blocos: [
+      {
+        id: 'bloco-real-pf2021del-i41-i60',
+        nome: 'Itens 41–60 — Penal e legislação especial',
+        descricao: 'Extradição, Convenção de Palermo, crimes especiais e teoria da pena.',
+        notaMinimaBloco: 10,
+        questoesIds: QUESTOES_REAIS_PF_2021_DELEGADO_I41_I60.map((q) => q.id),
+      },
+    ],
+    questoes: QUESTOES_REAIS_PF_2021_DELEGADO_I41_I60.map((q) => ({
+      ...q,
+      blocoId: 'bloco-real-pf2021del-i41-i60',
     })),
   },
 
