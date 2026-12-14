@@ -58803,6 +58803,8 @@ const QUESTOES_REAIS_PMTO_2020_Q22_Q30: Questao[] = [
     topicoId: 'pmto2020-q30', topicoNome: 'Atualidades e Conhecimentos do Tocantins — questões oficiais PM/TO 2020',
     enunciado: "Internet: <www.embrapa.br>. Matopiba é uma região formada pelo estado do Tocantins e partes dos estados do Maranhão, Piauí e Bahia, onde ocorreu forte expansão agrícola a partir da segunda metade dos anos 80 do século passado, especialmente no cultivo de grãos. O nome é um acrônimo formado pelas siglas dos quatro estados (MA + TO + PI + BA). Internet: <www.embrapa.br> (com adaptações). As manchas no mapa do Matopiba referem-se à produção de um grão que ocorre em praticamente todos os municípios do Tocantins. Esse grão é o",
     alternativas: ["trigo.", "sorgo.", "arroz.", "amendoim.", "girassol."],
+    imagemBaseUrl: '/provas/pmto2020/q30_matopiba.png',
+    imagemBaseAlt: "Mapa oficial do Matopiba com as manchas de produção do grão nos municípios do Tocantins, Maranhão, Piauí e Bahia",
     gabarito: 'C',
     explicacao: "Gabarito oficial definitivo: C. No Matopiba, o arroz está entre os cultivos de grãos que mais se expandiram na região — conforme confirmado pelo gabarito oficial.",
     erroComum: 'Confundir fatos regionais ou interpretações de texto jornalístico.',
@@ -59060,6 +59062,51 @@ const QUESTOES_REAIS_PMTO_2020_PORTUGUES: Questao[] = [
     estrategia: 'Reler o trecho no texto-base antes de julgar as opções.',
   }),
 ];
+const QUESTOES_REAIS_PMTO_2020_FIGURAS: Questao[] = [
+  itemPmto2020({
+    numero: 21, disciplinaId: 'geohistoria-imperatriz', disciplinaNome: 'Atualidades e Conhecimentos do Tocantins',
+    topicoId: 'pmto2020-q21', topicoNome: 'Atualidades e Conhecimentos do Tocantins — questões oficiais PM/TO 2020',
+    enunciado: "A figura que segue mostra uma parte da praça dos girassóis, em Palmas, com destaque para o Palácio do Araguaia. O X na imagem marca o centro da rosa dos ventos que se encontra no chão da praça para demarcar, nesse local, a centralidade geodésica do Brasil. A praça também possui referências aos indígenas e aos contextos históricos e culturais do Tocantins. Internet: <conexaoto.com.br> (com adaptações). O local marcado pelo X mencionado no texto e mostrado na figura",
+    alternativas: ["marca as coordenadas geográficas existentes no Estado.", "marca o ponto altimétrico mais culminante do estado do Tocantins.", "simboliza o planejamento urbano da cidade de Palmas.", "demarca geometricamente o centro do país na praça dos girassóis.", "mostra o mapeamento dos pontos cardeais das cidades tocantinenses no mapa."],
+    imagemBaseUrl: '/provas/pmto2020/q21_praca.png',
+    imagemBaseAlt: "Fotografia oficial da praça dos Girassóis em Palmas com o Palácio do Araguaia e o marco X da centralidade geodésica do Brasil",
+    gabarito: 'D',
+    explicacao: "Gabarito oficial definitivo: D. O X demarca geometricamente o centro do país na praça dos Girassóis — a centralidade geodésica do Brasil — conforme confirmado pelo gabarito oficial.",
+    erroComum: 'Ler incorretamente os elementos do mapa oficial.',
+    conceito: 'Atualidades e Conhecimentos do Tocantins',
+    armadilha: 'A banca explora confusão entre regiões e biomas numerados no mapa.',
+    estrategia: 'Comparar cada alternativa diretamente com a legenda da figura.',
+  }),
+  itemPmto2020({
+    numero: 26, disciplinaId: 'geohistoria-imperatriz', disciplinaNome: 'Atualidades e Conhecimentos do Tocantins',
+    topicoId: 'pmto2020-q26', topicoNome: 'Atualidades e Conhecimentos do Tocantins — questões oficiais PM/TO 2020',
+    enunciado: "A região hidrográfica Tocantins-Araguaia, incluída entre outras regiões hidrográficas na figura a seguir, corresponde a 10,8% do território brasileiro, abrangendo os estados de Goiás, Tocantins, Pará, Maranhão, Mato Grosso e o Distrito Federal. Internet: <pt.wikipedia.org> (com adaptações). No estado do Tocantins, a região hidrográfica Tocantins-Araguaia",
+    alternativas: ["divide o estado em duas sub-bacias, a do rio Tocantins e a do rio Araguaia, os quais correm de sul para norte, sendo a bacia do rio Tocantins a maior do estado.", "está totalmente contida na bacia do Tocantins, que é a segunda maior bacia do Brasil em dimensão e vazão de água, atrás apenas da bacia amazônica.", "divide o estado em duas sub-bacias, a do rio Tocantins e a do rio Araguaia, os quais correm de norte para sul, sendo a bacia do Araguaia a maior do estado.", "está totalmente contida na bacia do rio Tocantins, mas, por fazer fronteira com muitas outras bacias, possui uma drenagem de escoamento para o interior do continente.", "é a única bacia que envolve a totalidade de um estado em seu interior, fazendo a totalidade da drenagem do Tocantins pelos rios que a compõem."],
+    imagemBaseUrl: '/provas/pmto2020/q26_hidrografia.png',
+    imagemBaseAlt: "Mapa oficial das regiões hidrográficas brasileiras com destaque para a região Tocantins-Araguaia",
+    gabarito: 'A',
+    explicacao: "Gabarito oficial definitivo: A. No estado do Tocantins, a região hidrográfica Tocantins-Araguaia divide o estado em duas sub-bacias, a do rio Tocantins e a do rio Araguaia, que correm de sul para norte, sendo a bacia do rio Tocantins a maior do estado — conforme confirmado pelo gabarito oficial.",
+    erroComum: 'Ler incorretamente os elementos do mapa oficial.',
+    conceito: 'Atualidades e Conhecimentos do Tocantins',
+    armadilha: 'A banca explora confusão entre regiões e biomas numerados no mapa.',
+    estrategia: 'Comparar cada alternativa diretamente com a legenda da figura.',
+  }),
+  itemPmto2020({
+    numero: 28, disciplinaId: 'geohistoria-imperatriz', disciplinaNome: 'Atualidades e Conhecimentos do Tocantins',
+    topicoId: 'pmto2020-q28', topicoNome: 'Atualidades e Conhecimentos do Tocantins — questões oficiais PM/TO 2020',
+    enunciado: "A próxima imagem consiste no mapa da localização dos biomas e das principais regiões ecológicas do estado do Tocantins. Internet: <scielo.br> (com adaptações). Com relação às regiões demarcadas no mapa apresentado, assinale a opção correta.",
+    alternativas: ["A região 1 é o Bico do Papagaio, que possui predominância arbustiva do bioma amazônico.", "A região 2 caracteriza-se por formação florestada classificada como bioma amazônico.", "A região 3 é classificada como uma zona de cerrado com uma densa formação florestada.", "A região 4 corresponde à Ilha do Bananal, de paisagem árida e rasteira e com predominância de cerrado.", "A região 5 possui elementos herbáceos similares aos campos de alagamento do pantanal."],
+    imagemBaseUrl: '/provas/pmto2020/q28_biomas.png',
+    imagemBaseAlt: "Mapa oficial da localização dos biomas e das principais regiões ecológicas do estado do Tocantins, com regiões numeradas de 1 a 7",
+    gabarito: 'B',
+    explicacao: "Gabarito oficial definitivo: B. A região 2 caracteriza-se por formação florestada classificada como bioma amazônico — conforme o mapa oficial e o gabarito definitivo.",
+    erroComum: 'Ler incorretamente os elementos do mapa oficial.',
+    conceito: 'Atualidades e Conhecimentos do Tocantins',
+    armadilha: 'A banca explora confusão entre regiões e biomas numerados no mapa.',
+    estrategia: 'Comparar cada alternativa diretamente com a legenda da figura.',
+  }),
+];
+
 
 
 
@@ -70846,6 +70893,7 @@ export const QUESTOES_REAIS_OFICIAIS: Questao[] = [
   ...QUESTOES_REAIS_PMTO_2020_Q56_Q60,
   ...QUESTOES_REAIS_PMTO_2020_Q22_Q30,
   ...QUESTOES_REAIS_PMTO_2020_PORTUGUES,
+  ...QUESTOES_REAIS_PMTO_2020_FIGURAS,
   ...QUESTOES_REAIS_PCAL_2021_ESCRIVAO,
   ...QUESTOES_REAIS_PMAL_2018_I114_I120,
   ...QUESTOES_REAIS_PMAL_2018_I93_I113,
