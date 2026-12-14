@@ -497,6 +497,7 @@ import {
   QUESTOES_REAIS_PF_2021_DELEGADO_I61_I80,
   QUESTOES_REAIS_PF_2021_DELEGADO_I81_I100,
   QUESTOES_REAIS_PF_2021_DELEGADO_I101_I120,
+  QUESTOES_REAIS_PRF_2018_I71_I74_VALIDAS,
 } from '../data/questoesReaisOficiais';
 import { CADERNOS_COMPLETOS_DATA } from '../data/cadernosLongosData';
 
@@ -1155,8 +1156,10 @@ test('recortes reais PCMA e PF estão presentes nos cadernos longos com gabarito
   assert.deepEqual(QUESTOES_REAIS_PRF_2018_I51_I60.map((q) => q.gabaritoOficial), ['C', 'C', 'E', 'E', 'E', 'C', 'C', 'E', 'E', 'E']);
   assert.deepEqual(QUESTOES_REAIS_PRF_2018_I63_I70.map((q) => q.numeroOriginal), Array.from({ length: 8 }, (_, i) => 63 + i));
   assert.deepEqual(QUESTOES_REAIS_PRF_2018_I63_I70.map((q) => q.gabaritoOficial), ['C', 'E', 'E', 'E', 'C', 'C', 'C', 'E']);
-  assert.deepEqual(QUESTOES_REAIS_PRF_2018_I73_I80.map((q) => q.numeroOriginal), [73, 75, 76, 77, 78, 79, 80]);
-  assert.deepEqual(QUESTOES_REAIS_PRF_2018_I73_I80.map((q) => q.gabaritoOficial), ['E', 'E', 'E', 'E', 'C', 'C', 'E']);
+  assert.deepEqual(QUESTOES_REAIS_PRF_2018_I73_I80.map((q) => q.numeroOriginal), [76, 77, 78, 79, 80]);
+  assert.deepEqual(QUESTOES_REAIS_PRF_2018_I73_I80.map((q) => q.gabaritoOficial), ['E', 'E', 'C', 'C', 'E']);
+  assert.deepEqual(QUESTOES_REAIS_PRF_2018_I71_I74_VALIDAS.map((q) => q.numeroOriginal), [71, 74]);
+  assert.deepEqual(QUESTOES_REAIS_PRF_2018_I71_I74_VALIDAS.map((q) => q.gabaritoOficial), ['E', 'E']);
   assert.deepEqual(QUESTOES_REAIS_PRF_2018_I81_I90.map((q) => q.numeroOriginal), [81, 86, 87, 88, 89, 90]);
   assert.deepEqual(QUESTOES_REAIS_PRF_2018_I81_I90.map((q) => q.gabaritoOficial), ['C', 'C', 'E', 'C', 'E', 'E']);
   assert.deepEqual(QUESTOES_REAIS_PRF_2018_I21_I40.map((q) => q.numeroOriginal), [21, 22, 23, 27, 28, 29, 30, 32, 34, 35, 36, 37, 38, 39, 40]);
@@ -1249,7 +1252,7 @@ assert.deepEqual(QUESTOES_REAIS_PCMA_DELEGADO_2018_Q81_Q100.map((q) => q.gabarit
   assert.ok(QUESTOES_REAIS_PRF_2018_FIGURAS_I82_I85.every((q) => q.imagemBaseUrl?.startsWith('/provas/prf2018/')), 'Itens 82/84/85 devem carregar figuras oficiais');
   assert.equal(QUESTOES_REAIS_PRF_2018_I21_I40.some((q) => q.numeroOriginal === 31 || q.numeroOriginal === 33), false, 'Itens 31 e 33 PRF 2018 estão anulados e devem ficar fora');
   assert.equal(QUESTOES_REAIS_PRF_2018_I81_I90.some((q) => q.numeroOriginal === 83), false, 'Item 83 PRF 2018 está anulado e deve ficar fora');
-  assert.equal(QUESTOES_REAIS_PRF_2018_I73_I80.some((q) => q.numeroOriginal === 71 || q.numeroOriginal === 72 || q.numeroOriginal === 74), false, 'Itens 71, 72 e 74 PRF 2018 estão anulados e devem ficar fora');
+  assert.equal(QUESTOES_REAIS_PRF_2018_I73_I80.some((q) => q.numeroOriginal === 72 || q.numeroOriginal === 73 || q.numeroOriginal === 75), false, 'Itens 72, 73 e 75 PRF 2018 estão anulados e devem ficar fora');
   assert.equal(QUESTOES_REAIS_PRF_2018_I63_I70.some((q) => q.numeroOriginal === 61 || q.numeroOriginal === 62), false, 'Itens 61 e 62 PRF 2018 estão anulados e devem ficar fora');
 
   assert.equal(pmmaInicial.questoes.length, 21);

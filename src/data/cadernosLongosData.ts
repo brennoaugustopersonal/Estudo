@@ -504,6 +504,7 @@ import {
   QUESTOES_REAIS_PF_2021_DELEGADO_I61_I80,
   QUESTOES_REAIS_PF_2021_DELEGADO_I81_I100,
   QUESTOES_REAIS_PF_2021_DELEGADO_I101_I120,
+  QUESTOES_REAIS_PRF_2018_I71_I74_VALIDAS,
 } from './questoesReaisOficiais';
 
 type QuestaoCadernoRaw = Omit<
@@ -4384,9 +4385,9 @@ const CADERNOS_COMPLETOS_RAW: CadernoCompletoRaw[] = [
     questoes: QUESTOES_REAIS_PRF_2018_I81_I90.map((q) => ({ ...q, textoBaseId: 'txt-real-prf2018-penalidades', blocoId: 'bloco-real-prf2018-penalidades' })),
   },
   {
-    id: 'caderno-real-prf2018-i73-i80', concursoId: 'transito-nacional', titulo: 'Simulado Real PRF 2018 — itens válidos 73 a 80', subtitulo: 'Recorte oficial Certo/Errado Cebraspe de fiscalização, bicicletas e jornada de motorista. Itens 71, 72 e 74 anulados ficaram fora. Não é a prova completa.', banca: 'CEBRASPE / CESPE', anoReferencia: 2019, formato: 'CERTO_ERRADO', duracaoMinutos: 14, fatorPenalidade: 1, notaCortePercentual: 50,
-    textosBase: [{ id: 'txt-real-prf2018-fiscalizacao-jornada', titulo: 'Fiscalização, bicicletas e jornada — itens válidos 73 a 80', referencia: 'Caderno oficial Cebraspe PRF 2018 — comandos dos itens válidos 73 a 80', categoria: 'LEGISLACAO_ESPECIAL', paragrafos: ['Itens 73 e 75: transmitância luminosa e instalação de fiscalização eletrônica em rodovia federal. Itens 76–78: transporte de bicicletas em compartimento aberto, dispositivo traseiro e dispositivo no teto. Itens 79–80: situação da cegonha, ficha de trabalho, tempo máximo ininterrupto e registrador de velocidade/tempo.'] }],
-    blocos: [{ id: 'bloco-real-prf2018-fiscalizacao-jornada', nome: 'Itens válidos 73–80 — Fiscalização e jornada', descricao: 'Películas, fiscalização eletrônica, bicicletas, cegonha e tacógrafo.', notaMinimaBloco: 3.5, questoesIds: ['real-prf2018-i73','real-prf2018-i75','real-prf2018-i76','real-prf2018-i77','real-prf2018-i78','real-prf2018-i79','real-prf2018-i80'] }],
+    id: 'caderno-real-prf2018-i73-i80', concursoId: 'transito-nacional', titulo: 'Simulado Real PRF 2018 — itens válidos 76 a 80', subtitulo: 'Recorte oficial Certo/Errado Cebraspe de fiscalização, bicicletas e jornada de motorista. Itens 72, 73 e 75 anulados ficaram fora. Não é a prova completa.', banca: 'CEBRASPE / CESPE', anoReferencia: 2019, formato: 'CERTO_ERRADO', duracaoMinutos: 14, fatorPenalidade: 1, notaCortePercentual: 50,
+    textosBase: [{ id: 'txt-real-prf2018-fiscalizacao-jornada', titulo: 'Fiscalização, bicicletas e jornada — itens válidos 76 a 80', referencia: 'Caderno oficial Cebraspe PRF 2018 — comandos dos itens válidos 73 a 80', categoria: 'LEGISLACAO_ESPECIAL', paragrafos: ['Itens 76–78: transporte de bicicletas em compartimento aberto, dispositivo traseiro e dispositivo no teto. Itens 79–80: situação da cegonha, ficha de trabalho, tempo máximo ininterrupto e registrador de velocidade/tempo.'] }],
+    blocos: [{ id: 'bloco-real-prf2018-fiscalizacao-jornada', nome: 'Itens válidos 76–80 — Fiscalização e jornada', descricao: 'Películas, fiscalização eletrônica, bicicletas, cegonha e tacógrafo.', notaMinimaBloco: 2.5, questoesIds: ['real-prf2018-i76','real-prf2018-i77','real-prf2018-i78','real-prf2018-i79','real-prf2018-i80'] }],
     questoes: QUESTOES_REAIS_PRF_2018_I73_I80.map((q) => ({ ...q, textoBaseId: 'txt-real-prf2018-fiscalizacao-jornada', blocoId: 'bloco-real-prf2018-fiscalizacao-jornada' })),
   },
   {
@@ -4418,28 +4419,8 @@ const CADERNOS_COMPLETOS_RAW: CadernoCompletoRaw[] = [
     questoes: QUESTOES_REAIS_PRF_2018_I1_I20.map((q) => ({ ...q, textoBaseId: (q.numeroOriginal || 0) <= 9 ? 'txt-real-prf2018-luz' : (q.numeroOriginal || 0) <= 16 ? 'txt-real-prf2018-trabalho' : 'txt-real-prf2018-homonimo', blocoId: 'bloco-real-prf2018-portugues' })),
   },
   {
-    id: 'caderno-real-prf2018-i92-i100',
-    concursoId: 'transito-nacional',
-    titulo: 'Simulado Real PRF 2018/2019 — itens oficiais 92 a 100',
-    subtitulo: 'Recorte oficial verificado Cebraspe da prova de Policial Rodoviário Federal: administrativo e constitucional. Não é a prova completa; item 91 foi excluído por anulação.',
-    banca: 'CEBRASPE / CESPE',
-    anoReferencia: 2019,
-    formato: 'CERTO_ERRADO',
-    duracaoMinutos: 18,
-    fatorPenalidade: 1,
-    notaCortePercentual: 50,
-    textosBase: [
-      {
-        id: 'txt-real-prf2018-adm-const',
-        titulo: 'Recorte oficial PRF 2018/2019 — administrativo e constitucional',
-        referencia: 'Caderno oficial Cebraspe PRF Edital 2018, aplicação 2019 · itens 92 a 100, após exclusão do item 91 anulado',
-        categoria: 'LEGISLACAO_ESPECIAL',
-        paragrafos: [
-          'Os itens deste recorte foram transcritos do caderno oficial Cebraspe da prova de Policial Rodoviário Federal e conferidos contra o gabarito oficial definitivo publicado pela banca.',
-          'Este não é o caderno completo: compõe um recorte de Direito Administrativo e Constitucional. O item 91 consta como anulado no gabarito definitivo e não entra no recorte.',
-        ],
-      },
-    ],
+    id: 'caderno-real-prf2018-i92-i100', concursoId: 'transito-nacional', titulo: 'Simulado Real PRF 2018 — itens válidos 92 a 100', subtitulo: 'Recorte oficial Certo/Errado Cebraspe de atos administrativos, poderes, responsabilidade civil, competência da PRF, direitos do preso e segurança viária. Item 91 anulado ficou fora. Não é a prova completa.', banca: 'CEBRASPE / CESPE', anoReferencia: 2019, formato: 'CERTO_ERRADO', duracaoMinutos: 18, fatorPenalidade: 1, notaCortePercentual: 50,
+    textosBase: [{ id: 'txt-real-prf2018-adm-const', titulo: 'Administrativo e constitucional — itens 92 a 100', referencia: 'Caderno oficial Cebraspe PRF 2018 — comandos dos itens 92 a 100', categoria: 'LEGISLACAO_ESPECIAL', paragrafos: ['Comandos oficiais dos itens 92 a 100: poderes administrativos e responsabilidade civil do Estado (92–95), Constituição Federal (96–99) e segurança viária (100).'] }],
     blocos: [
       {
         id: 'bloco-real-prf2018-adm-const',
@@ -9181,6 +9162,22 @@ const CADERNOS_COMPLETOS_RAW: CadernoCompletoRaw[] = [
       ...q,
       blocoId: 'bloco-real-pf2021del-i101-i120',
     })),
+  },
+
+  {
+    id: 'caderno-real-prf2018-i71-i74',
+    concursoId: 'transito-nacional',
+    titulo: 'Simulado Real PRF 2018 — itens válidos 71 a 74',
+    subtitulo: 'Recorte oficial verificado Cebraspe da prova PRF 2018: fiscalização de trânsito. Itens 72 e 73 excluídos por anulação oficial.',
+    banca: 'CEBRASPE / CESPE',
+    anoReferencia: 2019,
+    formato: 'CERTO_ERRADO',
+    duracaoMinutos: 6,
+    fatorPenalidade: 1,
+    notaCortePercentual: 50,
+    textosBase: [],
+    blocos: [{ id: 'bloco-real-prf2018-i71-i74', nome: 'Itens válidos 71–74 — Fiscalização CTB', descricao: 'Etilômetro e medidores de velocidade.', notaMinimaBloco: 1, questoesIds: QUESTOES_REAIS_PRF_2018_I71_I74_VALIDAS.map((q) => q.id) }],
+    questoes: QUESTOES_REAIS_PRF_2018_I71_I74_VALIDAS.map((q) => ({ ...q, blocoId: 'bloco-real-prf2018-i71-i74' })),
   },
 
 ];
