@@ -511,6 +511,7 @@ import {
   QUESTOES_REAIS_PCDF_2020_AGENTE_ESP_I77_I96,
   QUESTOES_REAIS_PCDF_2020_AGENTE_ESP_I97_I120,
   QUESTOES_REAIS_PCDF_2019ESC_CB_I33_I50,
+  QUESTOES_REAIS_PCDF_2019ESC_ESP_I51_I70,
 } from './questoesReaisOficiais';
 
 type QuestaoCadernoRaw = Omit<
@@ -9264,6 +9265,22 @@ const CADERNOS_COMPLETOS_RAW: CadernoCompletoRaw[] = [
     textosBase: [],
     blocos: [{ id: 'bloco-real-pcdf2019esc-i33-i50', nome: 'Itens 33–50 — Geografia do DF e legislação institucional', descricao: 'RIDE, regime jurídico PCDF, estrutura organizacional e Lei de Improbidade.', notaMinimaBloco: 8, questoesIds: QUESTOES_REAIS_PCDF_2019ESC_CB_I33_I50.map((q) => q.id) }],
     questoes: QUESTOES_REAIS_PCDF_2019ESC_CB_I33_I50.map((q) => ({ ...q, blocoId: 'bloco-real-pcdf2019esc-i33-i50' })),
+  },
+
+  {
+    id: 'caderno-real-pcdf2019esc-esp-i51-i70',
+    concursoId: 'pcma-investigador',
+    titulo: 'Simulado Real PCDF Escrivão 2019 — específicos itens válidos 51 a 70',
+    subtitulo: 'Recorte oficial verificado Cebraspe da prova PCDF Escrivão 2019/2021: constitucional, processual penal e penal, com justificativas oficiais da banca. Itens 52, 53, 58 e 62 excluídos por anulação oficial; item 70 com gabarito definitivo alterado para ERRADO documentado.',
+    banca: 'CEBRASPE / CESPE',
+    anoReferencia: 2021,
+    formato: 'CERTO_ERRADO',
+    duracaoMinutos: 32,
+    fatorPenalidade: 1,
+    notaCortePercentual: 50,
+    textosBase: [],
+    blocos: [{ id: 'bloco-real-pcdf2019esc-i51-i70', nome: 'Itens válidos 51–70 — Constitucional, processual penal e penal', descricao: 'Situação do cidadão norte-americano, direitos fundamentais e crimes contra a administração e o patrimônio.', notaMinimaBloco: 8, questoesIds: QUESTOES_REAIS_PCDF_2019ESC_ESP_I51_I70.map((q) => q.id) }],
+    questoes: QUESTOES_REAIS_PCDF_2019ESC_ESP_I51_I70.map((q) => ({ ...q, blocoId: 'bloco-real-pcdf2019esc-i51-i70' })),
   },
 
 ];
