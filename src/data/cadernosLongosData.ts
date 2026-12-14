@@ -24,6 +24,7 @@ import {
   QUESTOES_REAIS_FGV_CBMERJ_2022_Q90_Q100,
   QUESTOES_REAIS_FGV_CBMERJ_2022_Q61_Q68,
   QUESTOES_REAIS_FGV_CBMERJ_2022_Q46_Q60,
+  QUESTOES_REAIS_FGV_CBMERJ_2022_Q31_Q44_TEXTO,
   QUESTOES_REAIS_FGV_PCMA_2012_Q1_Q10,
   QUESTOES_REAIS_FGV_PCMA_2012_PERITO_Q1_Q10,
   QUESTOES_REAIS_FGV_PCMA_2012_PERITO_Q11_Q20,
@@ -552,6 +553,15 @@ function paragrafosTextoBasePorNumero(
 }
 
 const CADERNOS_COMPLETOS_RAW: CadernoCompletoRaw[] = [
+  {
+    id: 'caderno-real-fgv-cbmerj2022-fisica-texto', concursoId: 'pcma-investigador',
+    titulo: 'Simulado Real FGV CBMERJ Cadete 2022 — Física, questões sem figura',
+    subtitulo: 'Recorte oficial verificado da prova FGV CBMERJ Cadete BM 2022 Tipo 1 Branca: Física — questões 31, 34, 36, 39, 41, 42 e 44. As demais questões de Física dependem de figuras oficiais e entram na onda seguinte.',
+    banca: 'FGV', anoReferencia: 2022, formato: 'MULTIPLA_ESCOLHA', duracaoMinutos: 25, fatorPenalidade: 0, notaCortePercentual: 50,
+    textosBase: [{ id: 'txt-cbmerj2022-fis1', titulo: 'Recorte oficial Física — parte 1', referencia: 'Caderno oficial FGV CBMERJ Cadete 2022 — Física', categoria: 'PORTUGUES', paragrafos: ['As questões abordam cinemática escalar e vetorial, dinâmica, energia mecânica, termologia e calorimetria.'] }],
+    blocos: [{ id: 'bloco-real-fgv-cbmerj2022-fisica-texto', nome: 'Física — questões sem figura', descricao: 'Cinemática, dinâmica, energia e calorimetria.', notaMinimaBloco: 3, questoesIds: [31, 34, 36, 39, 41, 42, 44].map((n) => `real-fgvcbmerj2022-q${n}`) }],
+    questoes: QUESTOES_REAIS_FGV_CBMERJ_2022_Q31_Q44_TEXTO.map((q) => ({ ...q, blocoId: 'bloco-real-fgv-cbmerj2022-fisica-texto' })),
+  },
   {
     id: 'caderno-real-fgv-cbmerj2022-q46-q60', concursoId: 'pcma-investigador',
     titulo: 'Simulado Real FGV CBMERJ Cadete 2022 — questões oficiais 46 a 60',
