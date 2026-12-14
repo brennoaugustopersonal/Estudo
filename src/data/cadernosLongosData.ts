@@ -73,6 +73,7 @@ import {
   QUESTOES_REAIS_PMSC_2023_SOLDADO_Q21_Q30,
   QUESTOES_REAIS_PMSC_2023_SOLDADO_Q31_Q40,
   QUESTOES_REAIS_PMSC_2023_SOLDADO_Q41_Q58,
+  QUESTOES_REAIS_PMSC_2023_OFICIAL_Q71_Q80,
   QUESTOES_REAIS_PMSC_2023_OFICIAL_Q61_Q70_VALIDAS,
   QUESTOES_REAIS_PMSC_2023_OFICIAL_Q51_Q60,
   QUESTOES_REAIS_PMSC_2023_OFICIAL_Q41_Q50,
@@ -7821,6 +7822,24 @@ const CADERNOS_COMPLETOS_RAW: CadernoCompletoRaw[] = [
     textosBase: [{ id: 'txt-real-pcse2021-escrivao-q91-q100', titulo: 'Itens 91 a 100', referencia: 'Caderno oficial Cebraspe PC/SE 2021 — Escrivão, Conhecimentos Específicos', categoria: 'LEGISLACAO_ESPECIAL', paragrafos: ['Todos os itens 91–100 são válidos no gabarito definitivo.', 'Comandos oficiais de princípios, gestão documental e aspectos diversos foram vinculados aos itens.', 'Gabarito definitivo oficial conferido visualmente no PDF da banca.'] }],
     blocos: [{ id: 'bloco-real-pcse2021-escrivao-q91-q100', nome: 'Itens 91–100 — Arquivologia', descricao: 'Valores documentais, NOBRADE, classificação, protocolo, aquisição, tipologia e SIGAD.', notaMinimaBloco: 5, questoesIds: QUESTOES_REAIS_PCSE_2021_ESCRIVAO_Q91_Q100_VALIDAS.map((q) => q.id) }],
     questoes: QUESTOES_REAIS_PCSE_2021_ESCRIVAO_Q91_Q100_VALIDAS.map((q) => ({ ...q, textoBaseId: 'txt-real-pcse2021-escrivao-q91-q100', blocoId: 'bloco-real-pcse2021-escrivao-q91-q100' })),
+  },
+  {
+    id: 'caderno-real-pmscoficial2023-q71-q80', concursoId: 'pcma-investigador', titulo: 'Simulado Real PM/SC Oficial 2023 — q71 a q80',
+    subtitulo: 'Recorte oficial verificado Cebraspe, com textos e imagem oficiais de inglês.',
+    banca: 'CEBRASPE / CESPE', anoReferencia: 2023, formato: 'MULTIPLA_ESCOLHA', duracaoMinutos: 20, fatorPenalidade: 0, notaCortePercentual: 50,
+    textosBase: [
+      { id: 'txt-real-pmscoficial2023-q71-q72-texto1a11i', titulo: 'Text 1A11-I — quadrinho', referencia: 'Internet: <www.gocomics.com> (adapted), reproduzido no caderno oficial Cebraspe PM/SC 2023.', categoria: 'PORTUGUES', paragrafos: ['Panel 1: “I’m just your average, ordinary cat...”', 'Panel 2: “For instance, I’m crazy about nature’s most perfect food...”', 'Panel 3: “Lasagna!”'] },
+      { id: 'txt-real-pmscoficial2023-q73-q75-texto1a11ii', titulo: 'Text 1A11-II — Seat belts', referencia: 'Internet: <www.agendaweb.com> (adapted), reproduzido no caderno oficial Cebraspe PM/SC 2023.', categoria: 'PORTUGUES', paragrafos: [
+        '“Click!” That’s the sound of safety. That’s the sound of survival. That’s the sound of a seat belt locking in place. Seat belts save lives and that’s a fact. That’s why I don’t drive anywhere until mine is on tight. Choosing to wear your seat belt is as simple as choosing between life and death. Which one do you choose? Think about it. When you’re driving in a car, you may be going 100 km/h or faster. That car is zipping down the road. Then somebody ahead of you locks up his or her brakes. You don’t have time to stop. The car that you are in crashes.',
+        'Some people think that seat belts are uncool. They think that seat belts cramp their style, or that seat belts are uncomfortable. To them, I say, what’s more uncomfortable? Wearing a seat belt or flying through a car windshield? What’s more uncool? Being safely anchored to a car, or skidding across the road in your jean shorts? Wearing a seat belt is both cooler and more comfortable than the alternatives. Let’s just take a closer look at your choices. If you are not wearing your seat belt, you can hop around the car and slide in and out of your seat easily. That sounds like a lot of fun. But, you are also more likely to die or suffer serious injuries. If you are wearing a seat belt, you have to stay in your seat. That’s no fun. But, you are much more likely to walk away unharmed from a car accident. Hmmm... A small pleasure for a serious pain. That’s a tough choice. I think that I’ll avoid the serious pain.'
+      ] },
+      { id: 'txt-real-pmscoficial2023-q76-q80-autoportante', titulo: 'Questões 76–80 — Informática', referencia: 'Caderno oficial Cebraspe PM/SC 2023 — Oficial', categoria: 'LEGISLACAO_ESPECIAL', paragrafos: ['Recorte oficial das questões 76 a 80 da prova objetiva do Curso de Formação de Oficiais da PM/SC.', 'Todas as dez questões do intervalo 71–80 são válidas no gabarito definitivo oficial.'] },
+    ],
+    blocos: [
+      { id: 'bloco-real-pmscoficial2023-q71-q75', nome: 'Questões 71–75 — Inglês', descricao: 'Quadrinho, inferência, propósito textual e referência pronominal.', notaMinimaBloco: 2, questoesIds: QUESTOES_REAIS_PMSC_2023_OFICIAL_Q71_Q80.filter((q) => (q.numeroOriginal ?? 0) <= 75).map((q) => q.id) },
+      { id: 'bloco-real-pmscoficial2023-q76-q80', nome: 'Questões 76–80 — Informática', descricao: 'Internet, LibreOffice, Windows, Outlook e malwares.', notaMinimaBloco: 2, questoesIds: QUESTOES_REAIS_PMSC_2023_OFICIAL_Q71_Q80.filter((q) => (q.numeroOriginal ?? 0) >= 76).map((q) => q.id) },
+    ],
+    questoes: QUESTOES_REAIS_PMSC_2023_OFICIAL_Q71_Q80.map((q) => ({ ...q, textoBaseId: (q.numeroOriginal ?? 0) <= 72 ? 'txt-real-pmscoficial2023-q71-q72-texto1a11i' : (q.numeroOriginal ?? 0) <= 75 ? 'txt-real-pmscoficial2023-q73-q75-texto1a11ii' : 'txt-real-pmscoficial2023-q76-q80-autoportante', blocoId: (q.numeroOriginal ?? 0) <= 75 ? 'bloco-real-pmscoficial2023-q71-q75' : 'bloco-real-pmscoficial2023-q76-q80' })),
   },
   {
     id: 'caderno-real-pmscoficial2023-q61-q70', concursoId: 'pcma-investigador', titulo: 'Simulado Real PM/SC Oficial 2023 — q61 a q70 válidas',
