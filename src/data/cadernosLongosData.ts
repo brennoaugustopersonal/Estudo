@@ -495,6 +495,7 @@ import {
   QUESTOES_REAIS_CDPLF_2026_CG_I76_I90_VALIDAS,
   QUESTOES_REAIS_CDPLF_2026_ESP_I91_I110_VALIDAS,
   QUESTOES_REAIS_CDPLF_2026_ESP_I111_I130_VALIDAS,
+  QUESTOES_REAIS_CDPLF_2026_ESP_I131_I150_VALIDAS,
 } from './questoesReaisOficiais';
 
 type QuestaoCadernoRaw = Omit<
@@ -8965,6 +8966,15 @@ const CADERNOS_COMPLETOS_RAW: CadernoCompletoRaw[] = [
     textosBase: [],
     blocos: [{ id: 'bloco-real-cdplf2026-esp-i111-i130', nome: 'Itens 113 a 130 — Abuso de autoridade, perícias e criminologia', descricao: 'Lei 13.869/2019, exames periciais, modelos de reação ao delito e teorias criminológicas.', notaMinimaBloco: 8, questoesIds: QUESTOES_REAIS_CDPLF_2026_ESP_I111_I130_VALIDAS.map((q) => q.id) }],
     questoes: QUESTOES_REAIS_CDPLF_2026_ESP_I111_I130_VALIDAS.map((q) => ({ ...q, blocoId: 'bloco-real-cdplf2026-esp-i111-i130' })),
+  },
+
+  {
+    id: 'caderno-real-cdplf2026-esp-i131-i150', concursoId: 'pcma-investigador', titulo: 'Simulado Real CD/PLF 2026 — Específicos itens 131 a 150',
+    subtitulo: 'Recorte oficial verificado Cebraspe; itens 137, 139 e 142 excluídos por anulação oficial. Cadeia de custódia, investigação e direitos humanos.',
+    banca: 'CEBRASPE / CESPE', anoReferencia: 2026, formato: 'CERTO_ERRADO', duracaoMinutos: 34, fatorPenalidade: 1, notaCortePercentual: 50,
+    textosBase: [],
+    blocos: [{ id: 'bloco-real-cdplf2026-esp-i131-i150', nome: 'Itens 131 a 150 — Custódia, investigação e direitos humanos', descricao: 'Vestígios, cadeia de custódia, local do crime, direitos humanos e Convenção Americana.', notaMinimaBloco: 8, questoesIds: QUESTOES_REAIS_CDPLF_2026_ESP_I131_I150_VALIDAS.map((q) => q.id) }],
+    questoes: QUESTOES_REAIS_CDPLF_2026_ESP_I131_I150_VALIDAS.map((q) => ({ ...q, blocoId: 'bloco-real-cdplf2026-esp-i131-i150' })),
   },
 
 ];
