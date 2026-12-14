@@ -180,6 +180,7 @@ import {
   QUESTOES_REAIS_PMAL_2017_ESP_I111_I120,
   QUESTOES_REAIS_PMPA_2023_CFO_CB_Q1_Q10,
   QUESTOES_REAIS_PMPA_2023_CFO_CB_Q11_Q20,
+  QUESTOES_REAIS_PMPA_2023_CFO_ESP_Q22_Q35,
   QUESTOES_REAIS_PCGO_2016_ESP_Q51_Q60,
   QUESTOES_REAIS_PCGO_2016_CG_Q41_Q50,
   QUESTOES_REAIS_PCGO_2016_CG_Q31_Q40_VALIDAS,
@@ -7997,6 +7998,22 @@ const CADERNOS_COMPLETOS_RAW: CadernoCompletoRaw[] = [
     textosBase: [{ id: 'txt-real-pmscoficial2023-q1-q10-autoportante', titulo: 'Questões 1–10 — Constitucional e Administrativo', referencia: 'Caderno oficial Cebraspe PM/SC 2023 — Oficial', categoria: 'LEGISLACAO_ESPECIAL', paragrafos: ['Recorte oficial das questões 1 a 10 da prova objetiva do Curso de Formação de Oficiais da PM/SC.', 'Gabarito definitivo oficial conferido por coordenadas no PDF da banca; q16 e q68 são anuladas em blocos posteriores e não entram neste recorte.'] }],
     blocos: [{ id: 'bloco-real-pmscoficial2023-q1-q10', nome: 'Questões 1–10 — Constitucional e Administrativo', descricao: 'Segurança pública, direitos fundamentais, direitos políticos, estado excepcional, competências presidenciais, improbidade e atos administrativos.', notaMinimaBloco: 5, questoesIds: QUESTOES_REAIS_PMSC_2023_OFICIAL_Q1_Q10.map((q) => q.id) }],
     questoes: QUESTOES_REAIS_PMSC_2023_OFICIAL_Q1_Q10.map((q) => ({ ...q, textoBaseId: 'txt-real-pmscoficial2023-q1-q10-autoportante', blocoId: 'bloco-real-pmscoficial2023-q1-q10' })),
+  },
+  {
+    id: 'caderno-real-pmpa2023cfo-esp-q22-q35', concursoId: 'pcma-investigador', titulo: 'Simulado Real PM/PA CFO 2023 — Específicos q22 a q35',
+    subtitulo: 'Recorte oficial verificado Cebraspe; questões 21 e 24 excluídas por anulação oficial.',
+    banca: 'CEBRASPE / CESPE', anoReferencia: 2023, formato: 'MULTIPLA_ESCOLHA', duracaoMinutos: 35, fatorPenalidade: 0, notaCortePercentual: 50,
+    textosBase: [{ id: 'txt-real-pmpa2023cfo-esp-q22-q35-autoportante', titulo: 'Questões 22–35 — comandos autoportantes', referencia: 'Caderno oficial Cebraspe PM/PA CFO 2023 — Conhecimentos Específicos', categoria: 'LEGISLACAO_ESPECIAL', paragrafos: ['Questões autoportantes de Direito Civil, Administrativo, Constitucional, Penal e Processual Penal transcritas integralmente nos respectivos enunciados; questões 21 e 24 anuladas oficialmente.'] }],
+    blocos: [
+      { id: 'bloco-real-pmpa2023cfo-esp-q22-q27', nome: 'Questões 22–27 — Civil e Administrativo', descricao: 'Prescrição, responsabilidade civil, responsabilidade do Estado, improbidade e licença; q24 anulada.', notaMinimaBloco: 3, questoesIds: QUESTOES_REAIS_PMPA_2023_CFO_ESP_Q22_Q35.filter((q) => (q.numeroOriginal ?? 0) <= 27).map((q) => q.id) },
+      { id: 'bloco-real-pmpa2023cfo-esp-q28-q30', nome: 'Questões 28–30 — Constitucional', descricao: 'Direitos políticos, intervenção, estado de sítio, segurança pública e militares.', notaMinimaBloco: 1, questoesIds: QUESTOES_REAIS_PMPA_2023_CFO_ESP_Q22_Q35.filter((q) => (q.numeroOriginal ?? 0) >= 28 && (q.numeroOriginal ?? 0) <= 30).map((q) => q.id) },
+      { id: 'bloco-real-pmpa2023cfo-esp-q31-q35', nome: 'Questões 31–35 — Penal e Processual Penal', descricao: 'Autoria, culpabilidade, crime culposo, cogitação e sistemas processuais.', notaMinimaBloco: 2, questoesIds: QUESTOES_REAIS_PMPA_2023_CFO_ESP_Q22_Q35.filter((q) => (q.numeroOriginal ?? 0) >= 31).map((q) => q.id) },
+    ],
+    questoes: QUESTOES_REAIS_PMPA_2023_CFO_ESP_Q22_Q35.map((q) => ({
+      ...q,
+      textoBaseId: 'txt-real-pmpa2023cfo-esp-q22-q35-autoportante',
+      blocoId: (q.numeroOriginal ?? 0) <= 27 ? 'bloco-real-pmpa2023cfo-esp-q22-q27' : (q.numeroOriginal ?? 0) <= 30 ? 'bloco-real-pmpa2023cfo-esp-q28-q30' : 'bloco-real-pmpa2023cfo-esp-q31-q35',
+    })),
   },
   {
     id: 'caderno-real-pmpa2023cfo-cb-q11-q20', concursoId: 'pcma-investigador', titulo: 'Simulado Real PM/PA CFO 2023 — Básicos q11 a q20',
