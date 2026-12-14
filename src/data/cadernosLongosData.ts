@@ -15,6 +15,7 @@ import {
   QUESTOES_REAIS_FGV_PMESP_2022_Q11_Q20,
   QUESTOES_REAIS_FGV_PMESP_2022_Q21_Q30,
   QUESTOES_REAIS_FGV_PMESP_2022_Q31_Q40,
+  QUESTOES_REAIS_FGV_PMESP_2022_Q41_Q50,
   QUESTOES_REAIS_FGV_PCMA_2012_Q1_Q10,
   QUESTOES_REAIS_FGV_PCMA_2012_PERITO_Q1_Q10,
   QUESTOES_REAIS_FGV_PCMA_2012_PERITO_Q11_Q20,
@@ -543,6 +544,17 @@ function paragrafosTextoBasePorNumero(
 }
 
 const CADERNOS_COMPLETOS_RAW: CadernoCompletoRaw[] = [
+
+  {
+    id: 'caderno-real-fgv-pmesp2022-q41-q50', concursoId: 'pcma-investigador',
+    titulo: 'Simulado Real FGV PM/SP Cabo 2022 — questões oficiais 41 a 50',
+    subtitulo: 'Recorte oficial verificado da prova FGV PM/SP Cabo 2022 Tipo 1 Branca: Direito Militar, Constitucional e Legislação Especial; questão 44 excluída por anulação oficial.',
+    banca: 'FGV', anoReferencia: 2022, formato: 'MULTIPLA_ESCOLHA', duracaoMinutos: 30, fatorPenalidade: 0, notaCortePercentual: 50,
+    textosBase: [{ id: 'txt-pmesp2022-esp', titulo: 'Recorte oficial q41–50', referencia: 'Caderno oficial FGV PM/SP Cabo 2022 — Conhecimentos Específicos', categoria: 'LEGISLACAO_ESPECIAL', paragrafos: ['As questões 41 a 50 abordam crimes militares, direitos fundamentais, processo penal militar, Lei Maria da Penha, Regulamento Disciplinar PM/SP, cerimonial, uniformes, Lei de Drogas e Estatuto do Desarmamento. A questão 44 foi anulada oficialmente e não integra o recorte.'] }],
+    blocos: [{ id: 'bloco-real-fgv-pmesp2022-q41-q50', nome: 'Questões 41–50 — Legislação e normas institucionais', descricao: 'Direito militar, Constituição, Maria da Penha, regulamentos PM/SP, drogas e armas.', notaMinimaBloco: 5, questoesIds: [41, 42, 43, 45, 46, 47, 48, 49, 50].map((n) => `real-fgvpmesp2022-q${n}`) }],
+    questoes: QUESTOES_REAIS_FGV_PMESP_2022_Q41_Q50.map((q) => ({ ...q, blocoId: 'bloco-real-fgv-pmesp2022-q41-q50' })),
+  },
+
 
   {
     id: 'caderno-real-fgv-pmesp2022-q31-q40', concursoId: 'pcma-investigador',
