@@ -33,6 +33,10 @@ const FONTES = {
     url: 'https://www.cebraspe.org.br/concursos/pc_ma_17',
     nome: 'Caderno e gabarito definitivo oficiais Cebraspe — PCMA 2017/2018, cargo Investigador de Polícia (transcrição com normalização de espaçamento e acentuação)',
   },
+  pcma2018esc: {
+    url: 'https://cdn.cebraspe.org.br/concursos/PC_MA_17_APC/arquivos/373_SSPMA_APC_001_01.PDF',
+    nome: 'Caderno oficial Cebraspe SSP/MA APC 2018 — cargo Escrivão de Polícia, Conhecimentos Específicos; gabarito definitivo oficial publicado pela banca',
+  },
   pf2025: {
     url: 'https://cdn.cebraspe.org.br/concursos/PF_25/arquivos/106_PF_CB2_01.pdf',
     nome: 'Caderno oficial Cebraspe PF 2025 — Conhecimentos Básicos, Bloco I, caderno 106_PF_CB2_01; gabarito definitivo oficial publicado pela banca',
@@ -2216,7 +2220,7 @@ function itemPcma2018Escrivao(args: Omit<ItemMcOficialInput, 'id' | 'concursoAlv
     concursoOrigem: 'Polícia Civil do Estado do Maranhão (PCMA)',
     cargoOrigem: 'Escrivão de Polícia — Conhecimentos Específicos, aplicação 2018',
     ano: 2018,
-    fonte: 'pcma2018',
+    fonte: 'pcma2018esc',
   });
 }
 
