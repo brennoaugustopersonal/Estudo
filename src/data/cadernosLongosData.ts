@@ -498,6 +498,7 @@ import {
   QUESTOES_REAIS_CDPLF_2026_ESP_I131_I150_VALIDAS,
   QUESTOES_REAIS_CDPLF_2026_ESP_I151_I180_VALIDAS,
   QUESTOES_REAIS_PF_2021_ESCRIVAO_I115_I120,
+  QUESTOES_REAIS_PF_2021_DELEGADO_I1_I20_VALIDAS,
 } from './questoesReaisOficiais';
 
 type QuestaoCadernoRaw = Omit<
@@ -9012,6 +9013,33 @@ const CADERNOS_COMPLETOS_RAW: CadernoCompletoRaw[] = [
     questoes: QUESTOES_REAIS_PF_2021_ESCRIVAO_I115_I120.map((q) => ({
       ...q,
       blocoId: 'bloco-real-pf2021esc-arquivologia',
+    })),
+  },
+
+  {
+    id: 'caderno-real-pf2021del-i1-i20',
+    concursoId: 'pf-agente',
+    titulo: 'Simulado Real PF 2021 Delegado — itens 1 a 20',
+    subtitulo: 'Recorte oficial verificado Cebraspe da prova de Delegado de Polícia Federal: administrativo e constitucional. Itens 2 e 4 excluídos por anulação oficial.',
+    banca: 'CEBRASPE / CESPE',
+    anoReferencia: 2021,
+    formato: 'CERTO_ERRADO',
+    duracaoMinutos: 36,
+    fatorPenalidade: 1,
+    notaCortePercentual: 50,
+    textosBase: [],
+    blocos: [
+      {
+        id: 'bloco-real-pf2021del-i1-i20',
+        nome: 'Itens 1–20 — Administrativo e Constitucional',
+        descricao: 'Improbidade, responsabilidade civil do Estado, controle, delegação, concurso e concepções de constituição.',
+        notaMinimaBloco: 9,
+        questoesIds: QUESTOES_REAIS_PF_2021_DELEGADO_I1_I20_VALIDAS.map((q) => q.id),
+      },
+    ],
+    questoes: QUESTOES_REAIS_PF_2021_DELEGADO_I1_I20_VALIDAS.map((q) => ({
+      ...q,
+      blocoId: 'bloco-real-pf2021del-i1-i20',
     })),
   },
 
