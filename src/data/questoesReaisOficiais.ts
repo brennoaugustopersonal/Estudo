@@ -62540,6 +62540,41 @@ const QUESTOES_REAIS_CBMTO_2021: Questao[] = [
     armadilha: 'A banca explora distratores plausíveis próximos do conteúdo correto.',
     estrategia: 'Reler o enunciado e confrontar cada alternativa com a fundamentação.',
   }),
+  itemCbmto2021({
+    numero: 31, disciplinaId: 'raciocinio-logico', disciplinaNome: 'Química',
+    topicoId: 'cbmto2021-q31', topicoNome: 'Química — questões oficiais CBM/TO 2021',
+    enunciado: "O gás propano, um dos componentes do gás de cozinha, pode ser preparado pela reação entre carvão — C(s) — e hidrogênio gasoso — H2(g). C3H8(g) + 5 O2(g) → 3 CO2(g) + 4 H2O(l) ΔH° = −2.220 kJ; C(s) + O2(g) → CO2(g) ΔH° = −394 kJ; H2(g) + ½ O2(g) → H2O(l) ΔH° = −286 kJ. Com base nos calores de formação fornecidos, e sabendo-se que M(H) = 1 g/mol, M(C) = 12 g/mol e M(O) = 16 g/mol, é correto concluir que o módulo da variação de entalpia (ΔH1g) obtida na preparação de 1 g de propano pelo processo citado, nas condições padrão, é tal que",
+    alternativas: [
+      '1 kJ ≤ ΔH1g < 100 kJ.',
+      '100 kJ ≤ ΔH1g < 1.000 kJ.',
+      '1.000 kJ ≤ ΔH1g < 2.000 kJ.',
+      'ΔH1g ≥ 2.000 kJ.',
+    ],
+    gabarito: 'A',
+    explicacao: "Gabarito oficial definitivo: A. Pela lei de Hess, invertendo a combustão (+2.220) e somando 3×(−394) + 4×(−286): ΔHformação = 2.220 − 1.182 − 1.144 = −106 kJ/mol. Massa molar do propano = 44 g/mol, logo por grama: 106/44 ≈ 2,4 kJ — valor entre 1 kJ e 100 kJ.",
+    erroComum: 'Esquecer de inverter o sinal da entalpia ao inverter a reação ou de dividir pela massa molar.',
+    conceito: 'Lei de Hess e entalpia de formação',
+    armadilha: 'Calcular a entalpia molar e marcar a faixa errada por não converter para 1 g de propano.',
+    estrategia: 'Montar o ciclo de Hess com sinais corretos e converter o resultado para a massa pedida no enunciado.',
+  }),
+  itemCbmto2021({
+    numero: 42, disciplinaId: 'direito-militar', disciplinaNome: 'Legislação CBM/TO',
+    topicoId: 'cbmto2021-q42', topicoNome: 'Legislação CBM/TO — questões oficiais 2021',
+    enunciado: "Com base na Lei Complementar n.º 45/2006, assinale a opção que contém o número mínimo de bombeiros militares que são necessários para constituir um grupo de bombeiros militares.",
+    alternativas: [
+      '8',
+      '9',
+      '16',
+      '18',
+    ],
+    gabarito: 'A',
+    explicacao: "Gabarito oficial definitivo: A. Conforme a Lei Complementar n.º 45/2006 do Estado do Tocantins, o grupo de bombeiros militares é constituído pelo mínimo de 8 bombeiros militares.",
+    erroComum: 'Confundir o quantitativo mínimo do grupo com o de outras subunidades ou organizações militares.',
+    conceito: 'Organização de grupos de bombeiros militares conforme LC 45/2006-TO',
+    armadilha: 'Os valores 9, 16 e 18 são próximos e exigem memorização exata do dispositivo legal.',
+    estrategia: 'Revisar a estrutura organizacional prevista na lei complementar estadual com os quantitativos de cada subunidade.',
+  }),
+
 ];
 
 
