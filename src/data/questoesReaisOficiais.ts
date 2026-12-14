@@ -60601,7 +60601,7 @@ const QUESTOES_REAIS_PMTO_2020_QPE: Questao[] = [
       `Fabiano levava o gado para pastar perto do rio.`,
     ],
     gabarito: 'D',
-    explicacao: `Infere-se do texto que a vida de Fabiano e sua família é marcada pela dureza e pela luta pela sobrevivência — alternativa D conforme a leitura integral. Gabarito oficial D.`,
+    explicacao: `Do texto depreende-se que o papagaio da família sabia imitar o latido da cachorra Baleia — alternativa D. As demais opções contrariam ou extrapolam o texto: Baleia não matou o papagaio para comê-lo, e o gado não existia mais. Gabarito oficial D.`,
     erroComum: `Confundir conceitos próximos ou aplicar raciocínio parcial sem conferir os dados do enunciado.`,
     conceito: `Língua Portuguesa conforme caderno oficial PM/TO QPE 2020.`,
     armadilha: `Distratores plausíveis construídos com valores intermediários ou conceitos vizinhos.`,
