@@ -495,10 +495,9 @@ import {
 import { CADERNOS_COMPLETOS_DATA } from '../data/cadernosLongosData';
 
 test('questões reais oficiais possuem procedência, gabarito e comentário por alternativa', () => {
-  assert.equal(QUESTOES_REAIS_OFICIAIS.length, 5441
+  assert.equal(QUESTOES_REAIS_OFICIAIS.length, 5441);
   assert.deepEqual(QUESTOES_REAIS_PF_2021_ESCRIVAO_I115_I120.map((q) => q.numeroOriginal), [115,116,117,118,119,120]);
   assert.deepEqual(QUESTOES_REAIS_PF_2021_ESCRIVAO_I115_I120.map((q) => q.gabaritoOficial), ['C','E','C','E','C','E']);
-);
   assert.ok(QUESTOES_REAIS_OFICIAIS.every((q) => q.tipo === 'REAL'));
   assert.ok(QUESTOES_REAIS_OFICIAIS.every((q) => q.fonteOficialUrl.startsWith('https://')));
   assert.ok(QUESTOES_REAIS_OFICIAIS.every((q) => q.explicacao.length > 40));
