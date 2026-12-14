@@ -73,6 +73,7 @@ import {
   QUESTOES_REAIS_PMSC_2023_SOLDADO_Q21_Q30,
   QUESTOES_REAIS_PMSC_2023_SOLDADO_Q31_Q40,
   QUESTOES_REAIS_PMSC_2023_SOLDADO_Q41_Q58,
+  QUESTOES_REAIS_PCES_2022_DELEGADO_ESP_Q61_Q80,
   QUESTOES_REAIS_PCES_2022_DELEGADO_ESP_Q41_Q60_VALIDAS,
   QUESTOES_REAIS_PCES_2022_DELEGADO_ESP_Q21_Q40_VALIDAS,
   QUESTOES_REAIS_PCES_2022_DELEGADO_CG_Q1_Q20,
@@ -7825,6 +7826,20 @@ const CADERNOS_COMPLETOS_RAW: CadernoCompletoRaw[] = [
     textosBase: [{ id: 'txt-real-pcse2021-escrivao-q91-q100', titulo: 'Itens 91 a 100', referencia: 'Caderno oficial Cebraspe PC/SE 2021 — Escrivão, Conhecimentos Específicos', categoria: 'LEGISLACAO_ESPECIAL', paragrafos: ['Todos os itens 91–100 são válidos no gabarito definitivo.', 'Comandos oficiais de princípios, gestão documental e aspectos diversos foram vinculados aos itens.', 'Gabarito definitivo oficial conferido visualmente no PDF da banca.'] }],
     blocos: [{ id: 'bloco-real-pcse2021-escrivao-q91-q100', nome: 'Itens 91–100 — Arquivologia', descricao: 'Valores documentais, NOBRADE, classificação, protocolo, aquisição, tipologia e SIGAD.', notaMinimaBloco: 5, questoesIds: QUESTOES_REAIS_PCSE_2021_ESCRIVAO_Q91_Q100_VALIDAS.map((q) => q.id) }],
     questoes: QUESTOES_REAIS_PCSE_2021_ESCRIVAO_Q91_Q100_VALIDAS.map((q) => ({ ...q, textoBaseId: 'txt-real-pcse2021-escrivao-q91-q100', blocoId: 'bloco-real-pcse2021-escrivao-q91-q100' })),
+  },
+  {
+    id: 'caderno-real-pces2022delegado-esp-q61-q80', concursoId: 'pcma-investigador', titulo: 'Simulado Real PC/ES Delegado 2022 — Específicos q61 a q80',
+    subtitulo: 'Recorte oficial verificado Cebraspe, sem questões anuladas neste intervalo.',
+    banca: 'CEBRASPE / CESPE', anoReferencia: 2022, formato: 'MULTIPLA_ESCOLHA', duracaoMinutos: 45, fatorPenalidade: 0, notaCortePercentual: 50,
+    textosBase: [
+      { id: 'txt-real-pces2022delegado-q61-q80-autoportante', titulo: 'Questões 61–80 — Conhecimentos Específicos', referencia: 'Caderno oficial Cebraspe PC/ES 2022 — Conhecimentos Específicos', categoria: 'LEGISLACAO_ESPECIAL', paragrafos: ['Recorte oficial das questões 61 a 80 da prova de Delegado de Polícia do Espírito Santo.', 'Nenhuma questão deste intervalo consta como anulada no gabarito definitivo oficial.'] },
+    ],
+    blocos: [
+      { id: 'bloco-real-pces2022delegado-q61-q62', nome: 'Questões 61–62 — Direito Civil', descricao: 'Negócio jurídico e alteração de prenome.', notaMinimaBloco: 1, questoesIds: QUESTOES_REAIS_PCES_2022_DELEGADO_ESP_Q61_Q80.filter((q) => (q.numeroOriginal ?? 0) <= 62).map((q) => q.id) },
+      { id: 'bloco-real-pces2022delegado-q63-q68', nome: 'Questões 63–68 — Medicina Legal', descricao: 'Perícia, identificação e balística forense.', notaMinimaBloco: 2, questoesIds: QUESTOES_REAIS_PCES_2022_DELEGADO_ESP_Q61_Q80.filter((q) => (q.numeroOriginal ?? 0) >= 63 && (q.numeroOriginal ?? 0) <= 68).map((q) => q.id) },
+      { id: 'bloco-real-pces2022delegado-q69-q80', nome: 'Questões 69–80 — Criminologia e Legislação', descricao: 'Criminologia, Lei Maria da Penha, drogas, armas, abuso, lavagem e ECA.', notaMinimaBloco: 4, questoesIds: QUESTOES_REAIS_PCES_2022_DELEGADO_ESP_Q61_Q80.filter((q) => (q.numeroOriginal ?? 0) >= 69).map((q) => q.id) },
+    ],
+    questoes: QUESTOES_REAIS_PCES_2022_DELEGADO_ESP_Q61_Q80.map((q) => ({ ...q, textoBaseId: 'txt-real-pces2022delegado-q61-q80-autoportante', blocoId: (q.numeroOriginal ?? 0) <= 62 ? 'bloco-real-pces2022delegado-q61-q62' : (q.numeroOriginal ?? 0) <= 68 ? 'bloco-real-pces2022delegado-q63-q68' : 'bloco-real-pces2022delegado-q69-q80' })),
   },
   {
     id: 'caderno-real-pces2022delegado-esp-q41-q60', concursoId: 'pcma-investigador', titulo: 'Simulado Real PC/ES Delegado 2022 — Específicos q41 a q60',
