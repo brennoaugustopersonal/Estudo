@@ -486,6 +486,7 @@ import {
   QUESTOES_REAIS_PMDF_CFO_2025_CG_Q37_Q40,
   QUESTOES_REAIS_PMDF_CFO_2025_ESP_Q41_Q60_VALIDAS,
   QUESTOES_REAIS_PMDF_CFO_2025_ESP_Q61_Q80_VALIDAS,
+  QUESTOES_REAIS_CDPLF_2026_CG_I2_I13_VALIDAS,
 } from './questoesReaisOficiais';
 
 type QuestaoCadernoRaw = Omit<
@@ -8862,6 +8863,18 @@ const CADERNOS_COMPLETOS_RAW: CadernoCompletoRaw[] = [
     textosBase: [{ id: 'txt-real-pmdfcfo2025-esp-q61-q80-autoportante', titulo: 'Questões 61 a 80 válidas — Itens autoportantes', referencia: 'Caderno oficial Cebraspe PM/DF CFO 2025', categoria: 'LEGISLACAO_ESPECIAL', paragrafos: ['Recorte oficial de processo penal, legislação especial e direito militar.', 'As questões 64, 66 e 76 foram anuladas oficialmente e não compõem este caderno.'] }],
     blocos: [{ id: 'bloco-real-pmdfcfo2025-esp-q61-q80', nome: 'Questões 61 a 80 válidas', descricao: 'Processo penal, legislação especial e direito militar.', notaMinimaBloco: 9, questoesIds: QUESTOES_REAIS_PMDF_CFO_2025_ESP_Q61_Q80_VALIDAS.map((q) => q.id) }],
     questoes: QUESTOES_REAIS_PMDF_CFO_2025_ESP_Q61_Q80_VALIDAS.map((q) => ({ ...q, textoBaseId: 'txt-real-pmdfcfo2025-esp-q61-q80-autoportante', blocoId: 'bloco-real-pmdfcfo2025-esp-q61-q80' })),
+  },
+
+  {
+    id: 'caderno-real-cdplf2026-cg-i2-i13', concursoId: 'pcma-investigador', titulo: 'Simulado Real CD/PLF 2026 — Conhecimentos Gerais itens 2 a 13',
+    subtitulo: 'Recorte oficial verificado Cebraspe; item 1 excluído por anulação oficial. Textos integrais de português.',
+    banca: 'CEBRASPE / CESPE', anoReferencia: 2026, formato: 'CERTO_ERRADO', duracaoMinutos: 24, fatorPenalidade: 1, notaCortePercentual: 50,
+    textosBase: [
+      { id: 'txt-real-cdplf2026-cg-texto1', titulo: 'Texto 1 — Ciência e convergência', referencia: 'Marcos Buckeridge. Internet: <jornal.usp.br> (com adaptações), reproduzido no caderno oficial Cebraspe CD/PLF 2026.', categoria: 'PORTUGUES', paragrafos: ["Costuma-se descrever a ciência como uma sucessão de descobertas, cada uma atribuída a uma mente excepcional. Essa descrição é mais simples e, por isso, mais confortável. Porém, é incompleta. Ideias científicas não emergem no vazio. Elas dependem de um sistema que contém instrumentos, linguagem e dados acumulados, bem como de comunidades capazes de reconhecer e, principalmente, criticar seus significados. Para que haja um desfecho por orientação vetorial que conduza ao que conhecemos como a consagração de uma teoria, é preciso haver, sobretudo, convergência.", "Uma nova ideia pode se aproximar mais da verdade e, ainda assim, permanecer estéril se os vetores do sistema científico não estiverem suficientemente acoplados para absorvê-la. Por outro lado, quando múltiplas linhas de evidência passam a operar de forma coerente, mesmo ideias inicialmente controversas tornam-se inevitáveis.", "A consequência é que a história da ciência é menos uma sucessão de lampejos isolados e mais a de sincronizações oriundas de massas de dados e ideias que vão gradualmente se articulando até que o peso de um novo paradigma se torne insustentável. Marcos Buckeridge. Quando as ideias encontram (ou não) o seu tempo. Internet: <jornal.usp.br> (com adaptações)."] },
+      { id: 'txt-real-cdplf2026-cg-texto2', titulo: 'Texto 2 — Atendimento de engasgo', referencia: 'Internet: <www.camara.leg.br> (com adaptações), reproduzido no caderno oficial Cebraspe CD/PLF 2026.', categoria: 'PORTUGUES', paragrafos: ["A Comissão de Segurança Pública da Câmara dos Deputados aprovou projeto de lei com medidas para tornar mais rápido o atendimento telefônico em casos de emergência por engasgo. A proposta define protocolos específicos para os serviços públicos de urgência, como o SAMU (192) e o Corpo de Bombeiros (193). O texto aprovado foi o substitutivo ao projeto original (PL 2995/2025).", "Pelo novo texto, as centrais de regulação deverão priorizar a chamada na fila de atendimento como emergência com risco de morte iminente; acionar o recurso mais próximo da ocorrência imediatamente; e manter o solicitante na linha para fornecer orientações de manobras de desobstrução em tempo real enquanto a viatura se desloca.", "Além disso, o substitutivo prevê o treinamento periódico dos atendentes, incluindo técnicas de manejo emocional e controle de estresse.", "A proposta também autoriza o poder público a treinar leigos conforme as diretrizes da Lei do Voluntariado e da Lei Lucas, que estabelece a capacitação em primeiros socorros para professores e funcionários de escolas e creches públicas e privadas. Internet: <www.camara.leg.br> (com adaptações)."] },
+    ],
+    blocos: [{ id: 'bloco-real-cdplf2026-cg-i2-i13', nome: 'Itens 2 a 13 — Língua Portuguesa', descricao: 'Interpretação e aspectos gramaticais.', notaMinimaBloco: 6, questoesIds: QUESTOES_REAIS_CDPLF_2026_CG_I2_I13_VALIDAS.map((q) => q.id) }],
+    questoes: QUESTOES_REAIS_CDPLF_2026_CG_I2_I13_VALIDAS.map((q) => ({ ...q, textoBaseId: (q.numeroOriginal ?? 0) <= 8 ? 'txt-real-cdplf2026-cg-texto1' : 'txt-real-cdplf2026-cg-texto2', blocoId: 'bloco-real-cdplf2026-cg-i2-i13' })),
   },
 
 ];
