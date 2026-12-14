@@ -510,6 +510,7 @@ import {
   QUESTOES_REAIS_PCDF_2020_AGENTE_ESP_I51_I76,
   QUESTOES_REAIS_PCDF_2020_AGENTE_ESP_I77_I96,
   QUESTOES_REAIS_PCDF_2020_AGENTE_ESP_I97_I120,
+  QUESTOES_REAIS_PCDF_2019ESC_CB_I33_I50,
 } from './questoesReaisOficiais';
 
 type QuestaoCadernoRaw = Omit<
@@ -9247,6 +9248,22 @@ const CADERNOS_COMPLETOS_RAW: CadernoCompletoRaw[] = [
     textosBase: [],
     blocos: [{ id: 'bloco-real-pcdf2020ag-i97-i120', nome: 'Itens válidos 97–120 — Estatística e contabilidade', descricao: 'Distribuição uniforme, testes de hipóteses, regressão e escrituração contábil.', notaMinimaBloco: 9, questoesIds: QUESTOES_REAIS_PCDF_2020_AGENTE_ESP_I97_I120.map((q) => q.id) }],
     questoes: QUESTOES_REAIS_PCDF_2020_AGENTE_ESP_I97_I120.map((q) => ({ ...q, blocoId: 'bloco-real-pcdf2020ag-i97-i120' })),
+  },
+
+  {
+    id: 'caderno-real-pcdf2019esc-cb-i33-i50',
+    concursoId: 'pcma-investigador',
+    titulo: 'Simulado Real PCDF Escrivão 2019 — básicos itens 33 a 50',
+    subtitulo: 'Recorte oficial verificado Cebraspe da prova PCDF Escrivão 2019/2021: geografia do DF, regime jurídico, estrutura da PCDF e improbidade, com justificativas oficiais da banca.',
+    banca: 'CEBRASPE / CESPE',
+    anoReferencia: 2021,
+    formato: 'CERTO_ERRADO',
+    duracaoMinutos: 32,
+    fatorPenalidade: 1,
+    notaCortePercentual: 50,
+    textosBase: [],
+    blocos: [{ id: 'bloco-real-pcdf2019esc-i33-i50', nome: 'Itens 33–50 — Geografia do DF e legislação institucional', descricao: 'RIDE, regime jurídico PCDF, estrutura organizacional e Lei de Improbidade.', notaMinimaBloco: 8, questoesIds: QUESTOES_REAIS_PCDF_2019ESC_CB_I33_I50.map((q) => q.id) }],
+    questoes: QUESTOES_REAIS_PCDF_2019ESC_CB_I33_I50.map((q) => ({ ...q, blocoId: 'bloco-real-pcdf2019esc-i33-i50' })),
   },
 
 ];
