@@ -13,6 +13,7 @@ import {
   QUESTOES_REAIS_FGV_PCMA_2012,
   QUESTOES_REAIS_FGV_PMESP_2022_Q1_Q10,
   QUESTOES_REAIS_FGV_PMESP_2022_Q11_Q20,
+  QUESTOES_REAIS_FGV_PMESP_2022_Q21_Q30,
   QUESTOES_REAIS_FGV_PCMA_2012_Q1_Q10,
   QUESTOES_REAIS_FGV_PCMA_2012_PERITO_Q1_Q10,
   QUESTOES_REAIS_FGV_PCMA_2012_PERITO_Q11_Q20,
@@ -541,6 +542,17 @@ function paragrafosTextoBasePorNumero(
 }
 
 const CADERNOS_COMPLETOS_RAW: CadernoCompletoRaw[] = [
+
+  {
+    id: 'caderno-real-fgv-pmesp2022-q21-q30', concursoId: 'pcma-investigador',
+    titulo: 'Simulado Real FGV PM/SP Cabo 2022 — questões oficiais 21 a 30',
+    subtitulo: 'Recorte oficial verificado da prova FGV PM/SP Cabo 2022 Tipo 1 Branca: Raciocínio Lógico, com figura oficial da questão 23.',
+    banca: 'FGV', anoReferencia: 2022, formato: 'MULTIPLA_ESCOLHA', duracaoMinutos: 30, fatorPenalidade: 0, notaCortePercentual: 50,
+    textosBase: [{ id: 'txt-pmesp2022-rl', titulo: 'Recorte oficial q21–30', referencia: 'Caderno oficial FGV PM/SP Cabo 2022 — Raciocínio Lógico', categoria: 'PORTUGUES', paragrafos: ['As questões 21 a 30 abordam diagramas lógicos, equivalência e negação de proposições, conjuntos, análise combinatória, ordenação e sequências numéricas; a questão 23 traz figura oficial de polígonos.'] }],
+    blocos: [{ id: 'bloco-real-fgv-pmesp2022-q21-q30', nome: 'Questões 21–30 — Raciocínio Lógico', descricao: 'Equivalências, negações, conjuntos, ordenação e sequências.', notaMinimaBloco: 5, questoesIds: Array.from({ length: 10 }, (_, i) => `real-fgvpmesp2022-q${i + 21}`) }],
+    questoes: QUESTOES_REAIS_FGV_PMESP_2022_Q21_Q30.map((q) => ({ ...q, blocoId: 'bloco-real-fgv-pmesp2022-q21-q30' })),
+  },
+
 
   {
     id: 'caderno-real-fgv-pmesp2022-q11-q20', concursoId: 'pcma-investigador',
