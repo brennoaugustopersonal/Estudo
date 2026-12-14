@@ -503,6 +503,7 @@ import {
   QUESTOES_REAIS_PF_2021_DELEGADO_I41_I60,
   QUESTOES_REAIS_PF_2021_DELEGADO_I61_I80,
   QUESTOES_REAIS_PF_2021_DELEGADO_I81_I100,
+  QUESTOES_REAIS_PF_2021_DELEGADO_I101_I120,
 } from './questoesReaisOficiais';
 
 type QuestaoCadernoRaw = Omit<
@@ -9152,6 +9153,33 @@ const CADERNOS_COMPLETOS_RAW: CadernoCompletoRaw[] = [
     questoes: QUESTOES_REAIS_PF_2021_DELEGADO_I81_I100.map((q) => ({
       ...q,
       blocoId: 'bloco-real-pf2021del-i81-i100',
+    })),
+  },
+
+  {
+    id: 'caderno-real-pf2021del-i101-i120',
+    concursoId: 'pf-agente',
+    titulo: 'Simulado Real PF 2021 Delegado — itens 101 a 120',
+    subtitulo: 'Recorte oficial verificado Cebraspe da prova de Delegado de Polícia Federal: investigação, criminologia, previdenciário e tributário. Item 112 excluído por anulação oficial.',
+    banca: 'CEBRASPE / CESPE',
+    anoReferencia: 2021,
+    formato: 'CERTO_ERRADO',
+    duracaoMinutos: 38,
+    fatorPenalidade: 1,
+    notaCortePercentual: 50,
+    textosBase: [],
+    blocos: [
+      {
+        id: 'bloco-real-pf2021del-i101-i120',
+        nome: 'Itens 101–120 — Criminologia, previdenciário e tributário',
+        descricao: 'Investigação, criminologia, seguridade, direito financeiro e tributário.',
+        notaMinimaBloco: 10,
+        questoesIds: QUESTOES_REAIS_PF_2021_DELEGADO_I101_I120.map((q) => q.id),
+      },
+    ],
+    questoes: QUESTOES_REAIS_PF_2021_DELEGADO_I101_I120.map((q) => ({
+      ...q,
+      blocoId: 'bloco-real-pf2021del-i101-i120',
     })),
   },
 
