@@ -490,6 +490,7 @@ import {
   QUESTOES_REAIS_CDPLF_2026_CG_I14_I26,
   QUESTOES_REAIS_CDPLF_2026_CG_I27_I38,
   QUESTOES_REAIS_CDPLF_2026_CG_I39_I48_VALIDAS,
+  QUESTOES_REAIS_CDPLF_2026_CG_I49_I60_VALIDAS,
 } from './questoesReaisOficiais';
 
 type QuestaoCadernoRaw = Omit<
@@ -8913,6 +8914,15 @@ const CADERNOS_COMPLETOS_RAW: CadernoCompletoRaw[] = [
     ],
     blocos: [{ id: 'bloco-real-cdplf2026-cg-i39-i48', nome: 'Itens 39 a 48 — Raciocínio Lógico e Estatística', descricao: 'Lógica proposicional, combinatória e estatística descritiva.', notaMinimaBloco: 4, questoesIds: QUESTOES_REAIS_CDPLF_2026_CG_I39_I48_VALIDAS.map((q) => q.id) }],
     questoes: QUESTOES_REAIS_CDPLF_2026_CG_I39_I48_VALIDAS.map((q) => ({ ...q, textoBaseId: [44,45].includes(q.numeroOriginal ?? 0) ? 'txt-real-cdplf2026-cg-comissoes' : [46,47,48].includes(q.numeroOriginal ?? 0) ? 'txt-real-cdplf2026-cg-salarios' : undefined, blocoId: 'bloco-real-cdplf2026-cg-i39-i48' })),
+  },
+
+  {
+    id: 'caderno-real-cdplf2026-cg-i49-i60', concursoId: 'pcma-investigador', titulo: 'Simulado Real CD/PLF 2026 — Conhecimentos Gerais itens 49 a 60',
+    subtitulo: 'Recorte oficial verificado Cebraspe; item 59 excluído por anulação oficial. Direito constitucional.',
+    banca: 'CEBRASPE / CESPE', anoReferencia: 2026, formato: 'CERTO_ERRADO', duracaoMinutos: 22, fatorPenalidade: 1, notaCortePercentual: 50,
+    textosBase: [],
+    blocos: [{ id: 'bloco-real-cdplf2026-cg-i49-i60', nome: 'Itens 49 a 60 — Direito Constitucional', descricao: 'Organização do Estado, segurança pública e normas constitucionais.', notaMinimaBloco: 5, questoesIds: QUESTOES_REAIS_CDPLF_2026_CG_I49_I60_VALIDAS.map((q) => q.id) }],
+    questoes: QUESTOES_REAIS_CDPLF_2026_CG_I49_I60_VALIDAS.map((q) => ({ ...q, blocoId: 'bloco-real-cdplf2026-cg-i49-i60' })),
   },
 
 ];
