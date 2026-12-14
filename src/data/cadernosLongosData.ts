@@ -181,6 +181,7 @@ import {
   QUESTOES_REAIS_PMPA_2023_CFO_CB_Q1_Q10,
   QUESTOES_REAIS_PMPA_2023_CFO_CB_Q11_Q20,
   QUESTOES_REAIS_PMPA_2023_CFO_ESP_Q22_Q35,
+  QUESTOES_REAIS_PMPA_2023_CFO_ESP_Q37_Q40,
   QUESTOES_REAIS_PCGO_2016_ESP_Q51_Q60,
   QUESTOES_REAIS_PCGO_2016_CG_Q41_Q50,
   QUESTOES_REAIS_PCGO_2016_CG_Q31_Q40_VALIDAS,
@@ -7998,6 +7999,14 @@ const CADERNOS_COMPLETOS_RAW: CadernoCompletoRaw[] = [
     textosBase: [{ id: 'txt-real-pmscoficial2023-q1-q10-autoportante', titulo: 'Questões 1–10 — Constitucional e Administrativo', referencia: 'Caderno oficial Cebraspe PM/SC 2023 — Oficial', categoria: 'LEGISLACAO_ESPECIAL', paragrafos: ['Recorte oficial das questões 1 a 10 da prova objetiva do Curso de Formação de Oficiais da PM/SC.', 'Gabarito definitivo oficial conferido por coordenadas no PDF da banca; q16 e q68 são anuladas em blocos posteriores e não entram neste recorte.'] }],
     blocos: [{ id: 'bloco-real-pmscoficial2023-q1-q10', nome: 'Questões 1–10 — Constitucional e Administrativo', descricao: 'Segurança pública, direitos fundamentais, direitos políticos, estado excepcional, competências presidenciais, improbidade e atos administrativos.', notaMinimaBloco: 5, questoesIds: QUESTOES_REAIS_PMSC_2023_OFICIAL_Q1_Q10.map((q) => q.id) }],
     questoes: QUESTOES_REAIS_PMSC_2023_OFICIAL_Q1_Q10.map((q) => ({ ...q, textoBaseId: 'txt-real-pmscoficial2023-q1-q10-autoportante', blocoId: 'bloco-real-pmscoficial2023-q1-q10' })),
+  },
+  {
+    id: 'caderno-real-pmpa2023cfo-esp-q37-q40', concursoId: 'pcma-investigador', titulo: 'Simulado Real PM/PA CFO 2023 — Específicos q37 a q40',
+    subtitulo: 'Recorte oficial verificado Cebraspe; questão 36 excluída por anulação oficial.',
+    banca: 'CEBRASPE / CESPE', anoReferencia: 2023, formato: 'MULTIPLA_ESCOLHA', duracaoMinutos: 12, fatorPenalidade: 0, notaCortePercentual: 50,
+    textosBase: [{ id: 'txt-real-pmpa2023cfo-esp-q37-q40-autoportante', titulo: 'Questões 37–40 — comandos autoportantes', referencia: 'Caderno oficial Cebraspe PM/PA CFO 2023 — Conhecimentos Específicos', categoria: 'LEGISLACAO_ESPECIAL', paragrafos: ['Questões autoportantes de processo penal, Lei de Drogas e abuso de autoridade transcritas integralmente nos respectivos enunciados; questão 36 anulada oficialmente.'] }],
+    blocos: [{ id: 'bloco-real-pmpa2023cfo-esp-q37-q40', nome: 'Questões 37–40 — Processual, drogas e abuso de autoridade', descricao: 'Nulidades, ação penal, internação voluntária e crime próprio de juiz.', notaMinimaBloco: 2, questoesIds: QUESTOES_REAIS_PMPA_2023_CFO_ESP_Q37_Q40.map((q) => q.id) }],
+    questoes: QUESTOES_REAIS_PMPA_2023_CFO_ESP_Q37_Q40.map((q) => ({ ...q, textoBaseId: 'txt-real-pmpa2023cfo-esp-q37-q40-autoportante', blocoId: 'bloco-real-pmpa2023cfo-esp-q37-q40' })),
   },
   {
     id: 'caderno-real-pmpa2023cfo-esp-q22-q35', concursoId: 'pcma-investigador', titulo: 'Simulado Real PM/PA CFO 2023 — Específicos q22 a q35',
