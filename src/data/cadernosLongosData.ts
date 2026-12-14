@@ -73,6 +73,7 @@ import {
   QUESTOES_REAIS_PMSC_2023_SOLDADO_Q21_Q30,
   QUESTOES_REAIS_PMSC_2023_SOLDADO_Q31_Q40,
   QUESTOES_REAIS_PMSC_2023_SOLDADO_Q41_Q58,
+  QUESTOES_REAIS_PMSC_2023_OFICIAL_Q11_Q20_VALIDAS,
   QUESTOES_REAIS_PMSC_2023_OFICIAL_Q1_Q10,
   QUESTOES_REAIS_PMPA_2023_CFP_Q1_Q20,
   QUESTOES_REAIS_PMPA_2023_CFP_Q21_Q40,
@@ -7815,6 +7816,14 @@ const CADERNOS_COMPLETOS_RAW: CadernoCompletoRaw[] = [
     textosBase: [{ id: 'txt-real-pcse2021-escrivao-q91-q100', titulo: 'Itens 91 a 100', referencia: 'Caderno oficial Cebraspe PC/SE 2021 — Escrivão, Conhecimentos Específicos', categoria: 'LEGISLACAO_ESPECIAL', paragrafos: ['Todos os itens 91–100 são válidos no gabarito definitivo.', 'Comandos oficiais de princípios, gestão documental e aspectos diversos foram vinculados aos itens.', 'Gabarito definitivo oficial conferido visualmente no PDF da banca.'] }],
     blocos: [{ id: 'bloco-real-pcse2021-escrivao-q91-q100', nome: 'Itens 91–100 — Arquivologia', descricao: 'Valores documentais, NOBRADE, classificação, protocolo, aquisição, tipologia e SIGAD.', notaMinimaBloco: 5, questoesIds: QUESTOES_REAIS_PCSE_2021_ESCRIVAO_Q91_Q100_VALIDAS.map((q) => q.id) }],
     questoes: QUESTOES_REAIS_PCSE_2021_ESCRIVAO_Q91_Q100_VALIDAS.map((q) => ({ ...q, textoBaseId: 'txt-real-pcse2021-escrivao-q91-q100', blocoId: 'bloco-real-pcse2021-escrivao-q91-q100' })),
+  },
+  {
+    id: 'caderno-real-pmscoficial2023-q11-q20', concursoId: 'pcma-investigador', titulo: 'Simulado Real PM/SC Oficial 2023 — q11 a q20 válidas',
+    subtitulo: 'Recorte oficial verificado Cebraspe; q16 excluída por anulação.',
+    banca: 'CEBRASPE / CESPE', anoReferencia: 2023, formato: 'MULTIPLA_ESCOLHA', duracaoMinutos: 20, fatorPenalidade: 0, notaCortePercentual: 50,
+    textosBase: [{ id: 'txt-real-pmscoficial2023-q11-q20-autoportante', titulo: 'Questões válidas 11–20 — Administrativo e Penal', referencia: 'Caderno oficial Cebraspe PM/SC 2023 — Oficial', categoria: 'LEGISLACAO_ESPECIAL', paragrafos: ['Recorte oficial das questões 11 a 20 da prova objetiva do Curso de Formação de Oficiais da PM/SC.', 'A questão 16 consta como anulada no gabarito definitivo oficial e foi excluída do recorte.'] }],
+    blocos: [{ id: 'bloco-real-pmscoficial2023-q11-q20', nome: 'Questões válidas 11–20 — Administrativo e Penal', descricao: 'Poder de polícia, licitações, responsabilidade do Estado, medida de segurança, execução penal e legislação especial.', notaMinimaBloco: 5, questoesIds: QUESTOES_REAIS_PMSC_2023_OFICIAL_Q11_Q20_VALIDAS.map((q) => q.id) }],
+    questoes: QUESTOES_REAIS_PMSC_2023_OFICIAL_Q11_Q20_VALIDAS.map((q) => ({ ...q, textoBaseId: 'txt-real-pmscoficial2023-q11-q20-autoportante', blocoId: 'bloco-real-pmscoficial2023-q11-q20' })),
   },
   {
     id: 'caderno-real-pmscoficial2023-q1-q10', concursoId: 'pcma-investigador', titulo: 'Simulado Real PM/SC Oficial 2023 — q1 a q10',
