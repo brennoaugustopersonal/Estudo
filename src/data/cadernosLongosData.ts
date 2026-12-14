@@ -173,6 +173,7 @@ import {
   QUESTOES_REAIS_PCGO_2016_ESCRIVAO_ESP_Q51_Q70,
   QUESTOES_REAIS_PMAL_2017_CB_I1_I20,
   QUESTOES_REAIS_PMAL_2017_CB_I21_I40,
+  QUESTOES_REAIS_PMAL_2017_CB_I41_I50,
   QUESTOES_REAIS_PCGO_2016_ESP_Q51_Q60,
   QUESTOES_REAIS_PCGO_2016_CG_Q41_Q50,
   QUESTOES_REAIS_PCGO_2016_CG_Q31_Q40_VALIDAS,
@@ -7990,6 +7991,14 @@ const CADERNOS_COMPLETOS_RAW: CadernoCompletoRaw[] = [
     textosBase: [{ id: 'txt-real-pmscoficial2023-q1-q10-autoportante', titulo: 'Questões 1–10 — Constitucional e Administrativo', referencia: 'Caderno oficial Cebraspe PM/SC 2023 — Oficial', categoria: 'LEGISLACAO_ESPECIAL', paragrafos: ['Recorte oficial das questões 1 a 10 da prova objetiva do Curso de Formação de Oficiais da PM/SC.', 'Gabarito definitivo oficial conferido por coordenadas no PDF da banca; q16 e q68 são anuladas em blocos posteriores e não entram neste recorte.'] }],
     blocos: [{ id: 'bloco-real-pmscoficial2023-q1-q10', nome: 'Questões 1–10 — Constitucional e Administrativo', descricao: 'Segurança pública, direitos fundamentais, direitos políticos, estado excepcional, competências presidenciais, improbidade e atos administrativos.', notaMinimaBloco: 5, questoesIds: QUESTOES_REAIS_PMSC_2023_OFICIAL_Q1_Q10.map((q) => q.id) }],
     questoes: QUESTOES_REAIS_PMSC_2023_OFICIAL_Q1_Q10.map((q) => ({ ...q, textoBaseId: 'txt-real-pmscoficial2023-q1-q10-autoportante', blocoId: 'bloco-real-pmscoficial2023-q1-q10' })),
+  },
+  {
+    id: 'caderno-real-pmal2017-cb-i41-i50', concursoId: 'pcma-investigador', titulo: 'Simulado Real PM/AL Soldado 2017 — Básicos itens 41 a 50',
+    subtitulo: 'Recorte oficial verificado Cebraspe, sem itens anulados neste intervalo.',
+    banca: 'CEBRASPE / CESPE', anoReferencia: 2017, formato: 'CERTO_ERRADO', duracaoMinutos: 20, fatorPenalidade: 1, notaCortePercentual: 50,
+    textosBase: [{ id: 'txt-real-pmal2017-cb-i41-i50-autoportante', titulo: 'Itens 41–50 — Informática', referencia: 'Caderno oficial Cebraspe PM/AL 2017 — Conhecimentos Básicos', categoria: 'PORTUGUES', paragrafos: ['Itens autoportantes de Microsoft Excel 2013, Google Chrome, Linux, organização de arquivos e segurança da informação.'] }],
+    blocos: [{ id: 'bloco-real-pmal2017-cb-i41-i50', nome: 'Itens 41–50 — Informática', descricao: 'Excel, nuvem, navegador, Linux, arquivos, busca Google e segurança.', notaMinimaBloco: 5, questoesIds: QUESTOES_REAIS_PMAL_2017_CB_I41_I50.map((q) => q.id) }],
+    questoes: QUESTOES_REAIS_PMAL_2017_CB_I41_I50.map((q) => ({ ...q, textoBaseId: 'txt-real-pmal2017-cb-i41-i50-autoportante', blocoId: 'bloco-real-pmal2017-cb-i41-i50' })),
   },
   {
     id: 'caderno-real-pmal2017-cb-i21-i40', concursoId: 'pcma-investigador', titulo: 'Simulado Real PM/AL Soldado 2017 — Básicos itens 21 a 40',
