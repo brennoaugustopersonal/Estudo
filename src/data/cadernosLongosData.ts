@@ -23,6 +23,7 @@ import {
   QUESTOES_REAIS_FGV_CBMERJ_2022_Q70_Q88_FIGURAS,
   QUESTOES_REAIS_FGV_CBMERJ_2022_Q90_Q100,
   QUESTOES_REAIS_FGV_CBMERJ_2022_Q61_Q68,
+  QUESTOES_REAIS_FGV_CBMERJ_2022_Q46_Q60,
   QUESTOES_REAIS_FGV_PCMA_2012_Q1_Q10,
   QUESTOES_REAIS_FGV_PCMA_2012_PERITO_Q1_Q10,
   QUESTOES_REAIS_FGV_PCMA_2012_PERITO_Q11_Q20,
@@ -551,6 +552,15 @@ function paragrafosTextoBasePorNumero(
 }
 
 const CADERNOS_COMPLETOS_RAW: CadernoCompletoRaw[] = [
+  {
+    id: 'caderno-real-fgv-cbmerj2022-q46-q60', concursoId: 'pcma-investigador',
+    titulo: 'Simulado Real FGV CBMERJ Cadete 2022 — questões oficiais 46 a 60',
+    subtitulo: 'Recorte oficial verificado da prova FGV CBMERJ Cadete BM 2022 Tipo 1 Branca: Química.',
+    banca: 'FGV', anoReferencia: 2022, formato: 'MULTIPLA_ESCOLHA', duracaoMinutos: 45, fatorPenalidade: 0, notaCortePercentual: 50,
+    textosBase: [{ id: 'txt-cbmerj2022-quim', titulo: 'Recorte oficial q46–60', referencia: 'Caderno oficial FGV CBMERJ Cadete 2022 — Química', categoria: 'PORTUGUES', paragrafos: ['As questões 46 a 60 abordam separação de misturas, estados físicos, configuração eletrônica, isótopos, massa molecular, propriedades periódicas, ligações químicas, regra do octeto, óxidos, fórmulas, chuva ácida, balanceamento, tipos de reação e estequiometria.'] }],
+    blocos: [{ id: 'bloco-real-fgv-cbmerj2022-q46-q60', nome: 'Questões 46–60 — Química', descricao: 'Química geral e inorgânica.', notaMinimaBloco: 7, questoesIds: Array.from({ length: 15 }, (_, i) => `real-fgvcbmerj2022-q${i + 46}`) }],
+    questoes: QUESTOES_REAIS_FGV_CBMERJ_2022_Q46_Q60.map((q) => ({ ...q, blocoId: 'bloco-real-fgv-cbmerj2022-q46-q60' })),
+  },
   {
     id: 'caderno-real-fgv-cbmerj2022-q61-q68', concursoId: 'pcma-investigador',
     titulo: 'Simulado Real FGV CBMERJ Cadete 2022 — questões oficiais 61 a 68',
