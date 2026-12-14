@@ -155,6 +155,7 @@ import {
   QUESTOES_REAIS_PCSE_2021_ESCRIVAO_Q71_Q90_VALIDAS,
   QUESTOES_REAIS_PCSE_2021_ESCRIVAO_Q91_Q100_VALIDAS,
   TEXTO_PCMA2017_DELEGADO_1A9AAA,
+  QUESTOES_REAIS_PCMA_2017_DELEGADO_Q61_Q70_VALIDAS,
   QUESTOES_REAIS_PCMA_2017_DELEGADO_Q51_Q60_VALIDAS,
   QUESTOES_REAIS_PCMA_2017_DELEGADO_Q41_Q50_VALIDAS,
   QUESTOES_REAIS_PCMA_2017_DELEGADO_Q31_Q40_VALIDAS,
@@ -7800,6 +7801,14 @@ const CADERNOS_COMPLETOS_RAW: CadernoCompletoRaw[] = [
     textosBase: [{ id: 'txt-real-pcse2021-escrivao-q91-q100', titulo: 'Itens 91 a 100', referencia: 'Caderno oficial Cebraspe PC/SE 2021 — Escrivão, Conhecimentos Específicos', categoria: 'LEGISLACAO_ESPECIAL', paragrafos: ['Todos os itens 91–100 são válidos no gabarito definitivo.', 'Comandos oficiais de princípios, gestão documental e aspectos diversos foram vinculados aos itens.', 'Gabarito definitivo oficial conferido visualmente no PDF da banca.'] }],
     blocos: [{ id: 'bloco-real-pcse2021-escrivao-q91-q100', nome: 'Itens 91–100 — Arquivologia', descricao: 'Valores documentais, NOBRADE, classificação, protocolo, aquisição, tipologia e SIGAD.', notaMinimaBloco: 5, questoesIds: QUESTOES_REAIS_PCSE_2021_ESCRIVAO_Q91_Q100_VALIDAS.map((q) => q.id) }],
     questoes: QUESTOES_REAIS_PCSE_2021_ESCRIVAO_Q91_Q100_VALIDAS.map((q) => ({ ...q, textoBaseId: 'txt-real-pcse2021-escrivao-q91-q100', blocoId: 'bloco-real-pcse2021-escrivao-q91-q100' })),
+  },
+  {
+    id: 'caderno-real-pcma2017-delegado-q61-q70', concursoId: 'pcma-investigador', titulo: 'Simulado Real PC/MA Delegado 2017 — q61 a q70 válidas',
+    subtitulo: 'Recorte oficial verificado Cebraspe; questão 63 anulada oficialmente.',
+    banca: 'CEBRASPE / CESPE', anoReferencia: 2017, formato: 'MULTIPLA_ESCOLHA', duracaoMinutos: 18, fatorPenalidade: 0, notaCortePercentual: 50,
+    textosBase: [{ id: 'txt-real-pcma2017-delegado-q61-q70-autoportante', titulo: 'Questões válidas 61–70 — Itens autoportantes', referencia: 'Caderno oficial Cebraspe PC/MA Delegado 2017', categoria: 'LEGISLACAO_ESPECIAL', paragrafos: ['Recorte oficial das questões válidas 61 a 70.', 'A questão 63 foi anulada no gabarito definitivo oficial e não entra no cálculo.', 'Os gabaritos foram conferidos contra o gabarito definitivo oficial.'] }],
+    blocos: [{ id: 'bloco-real-pcma2017-delegado-q61-q70', nome: 'Questões válidas 61–70 — Penal e Processual Penal', descricao: 'Ação penal, propriedade imaterial, administração pública, prova, inquérito e competência do júri.', notaMinimaBloco: 4, questoesIds: QUESTOES_REAIS_PCMA_2017_DELEGADO_Q61_Q70_VALIDAS.map((q) => q.id) }],
+    questoes: QUESTOES_REAIS_PCMA_2017_DELEGADO_Q61_Q70_VALIDAS.map((q) => ({ ...q, textoBaseId: 'txt-real-pcma2017-delegado-q61-q70-autoportante', blocoId: 'bloco-real-pcma2017-delegado-q61-q70' })),
   },
   {
     id: 'caderno-real-pcma2017-delegado-q51-q60', concursoId: 'pcma-investigador', titulo: 'Simulado Real PC/MA Delegado 2017 — q51 a q60',
