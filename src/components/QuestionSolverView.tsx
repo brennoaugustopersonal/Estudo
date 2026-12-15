@@ -46,7 +46,7 @@ export const QuestionSolverView: React.FC = () => {
   // Questão ativa
   const [indiceQuestao, setIndiceQuestao] = useState(0);
   const [respostaSelecionada, setRespostaSelecionada] = useState<string>('');
-  const [confianca, setConfianca] = useState<GrauConfiancaUsuario>('ALTA');
+  const [confianca, setConfianca] = useState<GrauConfiancaUsuario>('MEDIA');
   const [tipoErro, setTipoErro] = useState<TipoErroClassificacao | undefined>(undefined);
   const [respondida, setRespondida] = useState(false);
   const [tempoInicio, setTempoInicio] = useState(Date.now());
@@ -254,7 +254,7 @@ export const QuestionSolverView: React.FC = () => {
 
   const campoBusca = (
             <div className="relative flex-1 sm:w-64">
-              <Search className="w-3.5 h-3.5 text-slate-400 absolute left-2.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+              <Search className="w-3.5 h-3.5 text-slate-500 absolute left-2.5 top-1/2 -translate-y-1/2 pointer-events-none" />
               <input
                 type="search"
                 aria-label="Buscar questões por palavra-chave, artigo ou tópico"
@@ -264,7 +264,7 @@ export const QuestionSolverView: React.FC = () => {
                   setIndiceQuestao(0);
                 }}
                 placeholder="Buscar artigo, lei, tópico..."
-                className="w-full pl-8 pr-3 py-1.5 text-xs bg-white border border-slate-200 rounded-lg text-slate-800 placeholder:text-slate-400 focus:outline-none focus:border-slate-400"
+                className="w-full pl-8 pr-3 py-1.5 text-xs bg-white border border-slate-200 rounded-lg text-slate-800 placeholder:text-slate-500 focus:outline-none focus:border-slate-400"
               />
             </div>
   );
@@ -293,12 +293,12 @@ export const QuestionSolverView: React.FC = () => {
           {barraFiltros}
         </div>
         <div className="bg-white border border-slate-200 rounded-xl p-8 text-center space-y-3">
-        <HelpCircle className="w-8 h-8 text-slate-400 mx-auto" />
+        <HelpCircle className="w-8 h-8 text-slate-500 mx-auto" />
         <h3 className="font-bold text-slate-900 text-base">Nenhuma questão encontrada com os filtros selecionados</h3>
         <p className="text-xs text-slate-500">Tente alterar os filtros de carreira, banca, disciplina ou busca.</p>
         <button
           onClick={limparFiltros}
-          className="px-4 py-2 text-xs font-semibold text-white bg-slate-900 rounded-md cursor-pointer"
+          className="px-4 py-2 text-xs font-semibold text-white bg-indigo-600 rounded-md cursor-pointer"
         >
           Limpar Filtros
         </button>
@@ -398,7 +398,7 @@ export const QuestionSolverView: React.FC = () => {
             <button
               onClick={() => alternarFavorito(questaoAtual.id)}
               className={`p-1.5 rounded hover:bg-slate-100 transition-colors ${
-                ehFavorita ? 'text-amber-600' : 'text-slate-400'
+                ehFavorita ? 'text-amber-600' : 'text-slate-500'
               }`}
               title={ehFavorita ? 'Remover dos favoritos' : 'Favoritar questão'}
             >
@@ -437,7 +437,7 @@ export const QuestionSolverView: React.FC = () => {
         {/* Texto Base se houver */}
         {questaoAtual.textoBase && (
           <div className="bg-slate-50 p-4 rounded-lg border border-slate-200 text-xs text-slate-700 leading-relaxed font-serif whitespace-pre-line">
-            <span className="text-[10px] font-sans font-semibold text-slate-400 uppercase tracking-wider block mb-1">
+            <span className="text-[10px] font-sans font-semibold text-slate-500 uppercase tracking-wider block mb-1">
               Texto-Base Oficial
             </span>
             {questaoAtual.textoBase}
@@ -477,7 +477,7 @@ export const QuestionSolverView: React.FC = () => {
                 estiloBorda = 'border-rose-500 bg-rose-50/60 text-rose-950';
               }
             } else if (selecionada) {
-              estiloBorda = 'border-slate-900 bg-slate-50 text-slate-900 font-medium ring-1 ring-slate-900';
+              estiloBorda = 'border-indigo-600 bg-slate-50 text-slate-900 font-medium ring-1 ring-indigo-600';
             }
 
             return (
@@ -489,7 +489,7 @@ export const QuestionSolverView: React.FC = () => {
               >
                 <span
                   className={`w-6 h-6 rounded-md flex items-center justify-center font-bold text-xs shrink-0 ${
-                    selecionada ? 'bg-slate-900 text-white' : 'bg-slate-100 text-slate-700'
+                    selecionada ? 'bg-indigo-600 text-white' : 'bg-slate-100 text-slate-700'
                   }`}
                 >
                   {alt.letra}
@@ -513,7 +513,7 @@ export const QuestionSolverView: React.FC = () => {
                     onClick={() => setConfianca(nivel)}
                     className={`px-2.5 py-1 rounded text-[11px] font-semibold transition-colors ${
                       confianca === nivel
-                        ? 'bg-slate-900 text-white'
+                        ? 'bg-indigo-600 text-white'
                         : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
                     }`}
                   >
@@ -526,7 +526,7 @@ export const QuestionSolverView: React.FC = () => {
             <button
               disabled={!respostaSelecionada}
               onClick={handleConfirmarResposta}
-              className="px-5 py-2 text-xs font-bold text-white bg-slate-900 hover:bg-slate-800 disabled:opacity-40 rounded-lg transition-colors shadow-xs"
+              className="px-5 py-2 text-xs font-bold text-white bg-indigo-600 hover:bg-indigo-700 disabled:opacity-40 rounded-lg transition-colors shadow-xs"
             >
               Confirmar Resposta
             </button>
@@ -626,7 +626,7 @@ export const QuestionSolverView: React.FC = () => {
           <button
             disabled={indiceSeguro >= questoesFiltradas.length - 1}
             onClick={() => setIndiceQuestao(Math.min(questoesFiltradas.length - 1, indiceSeguro + 1))}
-            className="px-3 py-1.5 font-semibold text-white bg-slate-900 hover:bg-slate-800 rounded disabled:opacity-40 transition-colors inline-flex items-center gap-1 cursor-pointer"
+            className="px-3 py-1.5 font-semibold text-white bg-indigo-600 hover:bg-indigo-700 rounded disabled:opacity-40 transition-colors inline-flex items-center gap-1 cursor-pointer"
           >
             Próxima <ChevronRight className="w-3.5 h-3.5" />
           </button>

@@ -119,7 +119,7 @@ export const CrimesTransitoModule: React.FC = () => {
           ) : (
             <button
               onClick={() => concluirLicao(licaoId, AULA_CRIMES_TRANSITO.titulo)}
-              className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold shadow-xs transition-colors cursor-pointer"
+              className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold shadow-xs transition-colors cursor-pointer"
             >
               <Award className="w-4 h-4 text-amber-300" />
               <span>Concluir Lição (+75 XP)</span>
@@ -131,7 +131,7 @@ export const CrimesTransitoModule: React.FC = () => {
       {/* Simulador Interativo de Enquadramento */}
       <div className="bg-white border border-slate-200 rounded-xl p-6 shadow-xs space-y-4">
         <div>
-          <span className="text-xs text-slate-400 block mb-0.5">Simulador Operacional de Trânsito</span>
+          <span className="text-xs text-slate-500 block mb-0.5">Simulador Operacional de Trânsito</span>
           <h3 className="text-base font-bold text-slate-900">
             Laboratório de Tipificação: Álcool, Recusa & Resultado Danoso
           </h3>
@@ -159,7 +159,7 @@ export const CrimesTransitoModule: React.FC = () => {
               onChange={(e) => setTeorAlcoolico(Number(e.target.value))}
               className="w-full disabled:opacity-40"
             />
-            <div className="flex justify-between text-[10px] text-slate-400 font-mono">
+            <div className="flex justify-between text-[10px] text-slate-500 font-mono">
               <span>0.00</span>
               <span className="text-amber-600 font-bold">0.05 (tolerância)</span>
               <span className="text-rose-600 font-bold">0.34 (limite crime)</span>
@@ -175,7 +175,7 @@ export const CrimesTransitoModule: React.FC = () => {
                 onClick={() => setRecusouTeste(false)}
                 className={`flex-1 py-2 text-xs rounded-lg font-medium transition-colors ${
                   !recusouTeste
-                    ? 'bg-slate-900 text-white font-bold'
+                    ? 'bg-indigo-600 text-white font-bold'
                     : 'bg-white border border-slate-200 text-slate-700'
                 }`}
               >

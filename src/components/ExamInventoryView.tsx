@@ -26,28 +26,28 @@ export const ExamInventoryView: React.FC = () => {
       {/* Summary KPI Strip */}
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
         <div className="bg-white border border-slate-200 rounded-xl p-4">
-          <span className="text-xs text-slate-400 block">Provas Catalogadas</span>
+          <span className="text-xs text-slate-500 block">Provas Catalogadas</span>
           <span className="text-2xl font-bold text-slate-900 tabular-nums">
             {PROVAS_INVENTARIO.length}
           </span>
           <span className="text-[11px] text-slate-500 block mt-0.5">10 grandes bancas oficiais</span>
         </div>
         <div className="bg-white border border-slate-200 rounded-xl p-4">
-          <span className="text-xs text-slate-400 block">Questões Analisadas</span>
+          <span className="text-xs text-slate-500 block">Questões Analisadas</span>
           <span className="text-2xl font-bold text-emerald-700 tabular-nums">
             {PROVAS_INVENTARIO.reduce((acc, p) => acc + p.quantidadeQuestoesAnalisadas, 0)}
           </span>
           <span className="text-[11px] text-slate-500 block mt-0.5">Com gabarito e fundamento</span>
         </div>
         <div className="bg-white border border-slate-200 rounded-xl p-4">
-          <span className="text-xs text-slate-400 block">Itens Anulados/Alterados</span>
+          <span className="text-xs text-slate-500 block">Itens Anulados/Alterados</span>
           <span className="text-2xl font-bold text-amber-700 tabular-nums">
             {PROVAS_INVENTARIO.reduce((acc, p) => acc + p.anulacoesIdentificadas.length + p.alteracoesGabarito.length, 0)}
           </span>
           <span className="text-[11px] text-slate-500 block mt-0.5">Mapeados nas bancas</span>
         </div>
         <div className="bg-white border border-slate-200 rounded-xl p-4">
-          <span className="text-xs text-slate-400 block">Última Auditoria</span>
+          <span className="text-xs text-slate-500 block">Última Auditoria</span>
           <span className="text-base font-semibold text-slate-900 mt-1 block">
             25/10/2026
           </span>
@@ -75,7 +75,7 @@ export const ExamInventoryView: React.FC = () => {
                   <p className="text-xs text-slate-600">{prova.tipoProva}</p>
 
                   <div className="text-xs text-slate-500 flex flex-wrap gap-x-2 gap-y-1 pt-1">
-                    <span className="text-slate-400 font-medium">Disciplinas:</span>
+                    <span className="text-slate-500 font-medium">Disciplinas:</span>
                     <span className="text-slate-700">{prova.disciplinas.join(' · ')}</span>
                   </div>
 
@@ -125,7 +125,7 @@ export const ExamInventoryView: React.FC = () => {
                         tituloCustom: `${prova.instituicao} · ${prova.cargo} (${prova.ano})`,
                       })
                     }
-                    className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold text-white bg-slate-900 hover:bg-slate-800 rounded-lg transition-colors whitespace-nowrap cursor-pointer"
+                    className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold text-white bg-indigo-600 hover:bg-indigo-700 rounded-lg transition-colors whitespace-nowrap cursor-pointer"
                   >
                     <Play className="w-3.5 h-3.5" />
                     <span>Abrir no Simulado Interativo</span>

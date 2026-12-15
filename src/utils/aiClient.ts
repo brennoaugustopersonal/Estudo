@@ -21,6 +21,28 @@ export function salvarTokenAcessoIA(token: string) {
   }
 }
 
+export const EVENTO_SOLICITAR_TOKEN_IA = 'metaconcursos:solicitar-token-ia';
+
+let promessaPendente: Promise<string | null> | null = null;
+let resolverPendente: ((token: string | null) => void) | null = null;
+
+function solicitarTokenViaModal(): Promise<string | null> {
+  if (typeof window === 'undefined') return Promise.resolve(null);
+  if (!promessaPendente) {
+    promessaPendente = new Promise((resolve) => {
+      resolverPendente = resolve;
+    });
+    window.dispatchEvent(new CustomEvent(EVENTO_SOLICITAR_TOKEN_IA));
+  }
+  return promessaPendente;
+}
+
+export function responderSolicitacaoTokenIA(token: string | null) {
+  resolverPendente?.(token);
+  resolverPendente = null;
+  promessaPendente = null;
+}
+
 function headersComToken(init?: RequestInit, token = obterTokenAcessoIA()): Headers {
   const headers = new Headers(init?.headers || {});
   if (token) headers.set('x-ai-access-token', token);
@@ -40,9 +62,7 @@ export async function fetchIA(input: RequestInfo | URL, init?: RequestInit): Pro
   const payload = await primeiraResposta.clone().json().catch(() => null);
   if (!payload?.authRequired) return primeiraResposta;
 
-  const digitado = window.prompt(
-    'Este servidor protege as rotas de IA. Cole o token de acesso configurado no servidor (AI_ACCESS_TOKEN). Ele ficará salvo apenas neste navegador.'
-  );
+  const digitado = await solicitarTokenViaModal();
   if (!digitado?.trim()) return primeiraResposta;
 
   const token = digitado.trim();

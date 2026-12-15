@@ -208,7 +208,7 @@ export const EditalMatrixView: React.FC = () => {
 
               <div className="w-full bg-slate-100 h-2.5 rounded-full overflow-hidden border border-slate-200">
                 <div
-                  className="bg-slate-900 h-full rounded-full transition-all duration-300"
+                  className="bg-indigo-600 h-full rounded-full transition-all duration-300"
                   style={{ width: `${statsEdital.percentualGeral}%` }}
                 />
               </div>
@@ -254,22 +254,22 @@ export const EditalMatrixView: React.FC = () => {
             {/* Linha 2: Metadados Oficiais em Grid Equilibrado */}
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 pt-4 border-t border-slate-100 text-xs text-slate-600">
               <div className="min-w-0">
-                <span className="text-slate-400 block mb-0.5">Vagas & Escolaridade</span>
+                <span className="text-slate-500 block mb-0.5">Vagas & Escolaridade</span>
                 <span className="font-semibold text-slate-900 block leading-snug">{concursoAtivo.totalVagas}</span>
                 <span className="text-[11px] text-slate-500 mt-0.5 block">{concursoAtivo.escolaridade}</span>
               </div>
               <div className="min-w-0">
-                <span className="text-slate-400 block mb-0.5">Remuneração Base</span>
+                <span className="text-slate-500 block mb-0.5">Remuneração Base</span>
                 <span className="font-semibold text-slate-900 block leading-snug">{concursoAtivo.remuneracao}</span>
               </div>
               <div className="min-w-0">
-                <span className="text-slate-400 block mb-0.5">Prova Objetiva</span>
+                <span className="text-slate-500 block mb-0.5">Prova Objetiva</span>
                 <span className="font-semibold text-slate-900 block leading-snug">
                   {concursoAtivo.regrasPontuacao.totalQuestoes} questões ({concursoAtivo.formatoProva})
                 </span>
               </div>
               <div className="min-w-0">
-                <span className="text-slate-400 block mb-0.5">Banca & Referência</span>
+                <span className="text-slate-500 block mb-0.5">Banca & Referência</span>
                 <a
                   href={concursoAtivo.linkEdital}
                   target="_blank"
@@ -297,21 +297,21 @@ export const EditalMatrixView: React.FC = () => {
           {/* Barra de Busca e Filtros do Edital Verticalizado */}
           <div className="bg-white border border-slate-200 rounded-xl p-4 shadow-xs flex flex-col lg:flex-row lg:items-center justify-between gap-3">
             <div className="relative flex-1 max-w-md">
-              <Search className="w-3.5 h-3.5 absolute left-3 top-2.5 text-slate-400" />
+              <Search className="w-3.5 h-3.5 absolute left-3 top-2.5 text-slate-500" />
               <input
                 type="text"
                 value={termoBusca}
                 onChange={(e) => setTermoBusca(e.target.value)}
                 aria-label="Filtrar itens do edital verticalizado"
                 placeholder="Buscar disciplina, assunto ou subitem do edital..."
-                className="w-full pl-9 pr-8 py-1.5 text-xs rounded-lg border border-slate-300 focus:outline-none focus:ring-1 focus:ring-slate-900"
+                className="w-full pl-9 pr-8 py-1.5 text-xs rounded-lg border border-slate-300 focus:outline-none focus:ring-1 focus:ring-indigo-600"
               />
               {termoBusca && (
                 <button
                   type="button"
                   onClick={() => setTermoBusca('')}
                   aria-label="Limpar filtro"
-                  className="absolute right-2 top-2 text-slate-400 hover:text-slate-700 cursor-pointer"
+                  className="absolute right-2 top-2 text-slate-500 hover:text-slate-700 cursor-pointer"
                 >
                   <X className="w-3.5 h-3.5" />
                 </button>
@@ -333,7 +333,7 @@ export const EditalMatrixView: React.FC = () => {
                   onClick={() => setFiltro(item.id)}
                   className={`px-3 py-1.5 rounded-lg font-medium transition-colors cursor-pointer ${
                     filtro === item.id
-                      ? 'bg-slate-900 text-white'
+                      ? 'bg-indigo-600 text-white'
                       : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
                   }`}
                 >
@@ -371,7 +371,7 @@ export const EditalMatrixView: React.FC = () => {
                   setTermoBusca('');
                   setFiltro('TODOS');
                 }}
-                className="px-3 py-1.5 text-xs font-semibold text-white bg-slate-900 rounded-lg cursor-pointer"
+                className="px-3 py-1.5 text-xs font-semibold text-white bg-indigo-600 rounded-lg cursor-pointer"
               >
                 Limpar Filtros
               </button>
@@ -462,7 +462,7 @@ export const EditalMatrixView: React.FC = () => {
                                       Projeção: <strong className="text-slate-800">{topico.projecaoCobranca}</strong>
                                     </span>
                                     <span aria-hidden="true">·</span>
-                                    <span className="text-slate-400">{topico.grauConfianca}</span>
+                                    <span className="text-slate-500">{topico.grauConfianca}</span>
                                   </div>
                                   <p className="text-xs text-slate-600 leading-relaxed">
                                     {topico.justificativaPrioridade}
@@ -502,7 +502,7 @@ export const EditalMatrixView: React.FC = () => {
                                     <button
                                       type="button"
                                       onClick={() => abrirTeoriaTopico(links.teoriaModuloId, links.teoriaTopicoId)}
-                                      className="px-3 py-1.5 text-xs font-semibold text-white bg-slate-900 rounded-lg hover:bg-slate-800 transition-colors inline-flex items-center gap-1.5 cursor-pointer"
+                                      className="px-3 py-1.5 text-xs font-semibold text-white bg-indigo-600 rounded-lg hover:bg-indigo-700 transition-colors inline-flex items-center gap-1.5 cursor-pointer"
                                     >
                                       <BookOpen className="w-3.5 h-3.5" />
                                       <span>Estudar Teoria</span>
@@ -553,11 +553,14 @@ export const EditalMatrixView: React.FC = () => {
 
                               {/* Tabela Verticalizada de Subitens Oficiais */}
                               <div className="border border-slate-200 rounded-xl overflow-hidden bg-slate-50/40">
+                                <p className="sm:hidden px-3 pt-2 text-[11px] text-slate-500 flex items-center gap-1">
+                                  <span aria-hidden="true">←→</span> Arraste a tabela para o lado para marcar Teoria, Questões, R1, R2 e Nota.
+                                </p>
                                 <div className="overflow-x-auto">
                                   <table className="w-full text-left text-xs border-collapse">
                                     <thead>
                                       <tr className="bg-slate-100/90 border-b border-slate-200 text-slate-600 font-semibold">
-                                        <th className="py-2 px-3 min-w-[260px]">
+                                        <th className="py-2 px-3 min-w-[150px] sm:min-w-[260px] sticky left-0 z-10 bg-slate-100 shadow-[2px_0_4px_-2px_rgba(15,23,42,0.15)]">
                                           Item / Subitem Oficial do Edital
                                         </th>
                                         {COLUNAS_CHECKLIST.map((col) => (
@@ -583,9 +586,9 @@ export const EditalMatrixView: React.FC = () => {
                                         return (
                                           <React.Fragment key={chave}>
                                             <tr className={subConcluido ? 'bg-emerald-50/40' : 'hover:bg-slate-50/70'}>
-                                              <td className="py-2.5 px-3 text-slate-800 leading-relaxed">
+                                              <td className={`py-2.5 px-3 text-slate-800 leading-relaxed sticky left-0 z-10 shadow-[2px_0_4px_-2px_rgba(15,23,42,0.12)] ${subConcluido ? 'bg-emerald-50' : 'bg-white'}`}>
                                                 <div className="flex items-start gap-2">
-                                                  <span className="font-mono text-[11px] text-slate-400 tabular-nums shrink-0 mt-0.5">
+                                                  <span className="font-mono text-[11px] text-slate-500 tabular-nums shrink-0 mt-0.5">
                                                     {String(idx + 1).padStart(2, '0')}.
                                                   </span>
                                                   <span
@@ -610,7 +613,7 @@ export const EditalMatrixView: React.FC = () => {
                                                         checked={marcado}
                                                         onChange={() => alternarCheckEditalSubitem(chave, col.campo)}
                                                         aria-label={`${col.sigla} — ${subitem}`}
-                                                        className="w-5 h-5 rounded border-slate-300 text-slate-900 focus:ring-slate-900 cursor-pointer accent-slate-900"
+                                                        className="w-5 h-5 rounded border-slate-300 text-slate-900 focus:ring-indigo-600 cursor-pointer accent-slate-900"
                                                       />
                                                     </label>
                                                   </td>
@@ -626,7 +629,7 @@ export const EditalMatrixView: React.FC = () => {
                                                   className={`p-1 rounded transition-colors cursor-pointer ${
                                                     temNota || notaAberta
                                                       ? 'text-indigo-700 bg-indigo-50'
-                                                      : 'text-slate-400 hover:text-slate-700'
+                                                      : 'text-slate-500 hover:text-slate-700'
                                                   }`}
                                                 >
                                                   <StickyNote className="w-3.5 h-3.5" />
@@ -652,7 +655,7 @@ export const EditalMatrixView: React.FC = () => {
                                                           salvarNotaEditalSubitem(chave, rascunhoNota);
                                                           setNotaAbertaChave(null);
                                                         }}
-                                                        className="px-3 py-1.5 text-xs font-semibold text-white bg-slate-900 rounded-lg cursor-pointer"
+                                                        className="px-3 py-1.5 text-xs font-semibold text-white bg-indigo-600 rounded-lg cursor-pointer"
                                                       >
                                                         Salvar Nota
                                                       </button>

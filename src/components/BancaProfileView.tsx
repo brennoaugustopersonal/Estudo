@@ -48,7 +48,7 @@ export const BancaProfileView: React.FC = () => {
       {/* Main Profile Info */}
       <div className="bg-white border border-slate-200 rounded-xl p-6 space-y-6 shadow-xs">
         <div>
-          <span className="text-xs text-slate-400 block mb-0.5">{perfil.origem}</span>
+          <span className="text-xs text-slate-500 block mb-0.5">{perfil.origem}</span>
           <h2 className="text-xl font-bold text-slate-900">{perfil.nome} ({perfil.apelido})</h2>
         </div>
 
@@ -91,7 +91,7 @@ export const BancaProfileView: React.FC = () => {
         </div>
 
         {/* Foco Específico em Segurança Pública */}
-        <div className="p-4 bg-slate-900 text-white rounded-xl text-xs space-y-1">
+        <div className="p-4 bg-indigo-600 text-white rounded-xl text-xs space-y-1">
           <div className="flex items-center gap-2 font-semibold text-slate-200">
             <ShieldCheck className="w-4 h-4 text-emerald-400" />
             Padrão de Segurança Pública & Carreiras Policiais:

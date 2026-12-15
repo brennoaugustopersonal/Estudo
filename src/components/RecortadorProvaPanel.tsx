@@ -287,7 +287,7 @@ export const RecortadorProvaPanel: React.FC<RecortadorProvaPanelProps> = ({
 
           {modo === 'COLAR' && (
             <div className="flex flex-wrap items-center gap-2">
-              <label className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-semibold text-white bg-slate-900 hover:bg-slate-800 rounded-lg transition-colors whitespace-nowrap cursor-pointer">
+              <label className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-semibold text-white bg-indigo-600 hover:bg-indigo-700 rounded-lg transition-colors whitespace-nowrap cursor-pointer">
                 <Upload className="w-3.5 h-3.5" />
                 <span>Importar Arquivo (.TXT / .MD)</span>
                 <input
@@ -319,7 +319,7 @@ export const RecortadorProvaPanel: React.FC<RecortadorProvaPanelProps> = ({
               id={`banca-${modo}`}
               value={banca}
               onChange={(e) => setBanca(e.target.value)}
-              className="w-full px-3 py-2 text-xs rounded-lg border border-slate-300 bg-white text-slate-900 focus:outline-none focus:ring-1 focus:ring-slate-900"
+              className="w-full px-3 py-2 text-xs rounded-lg border border-slate-300 bg-white text-slate-900 focus:outline-none focus:ring-1 focus:ring-indigo-600"
             >
               {BANCAS_SUGERIDAS.map((b) => (
                 <option key={b} value={b}>
@@ -341,7 +341,7 @@ export const RecortadorProvaPanel: React.FC<RecortadorProvaPanelProps> = ({
                 value={bancaCustom}
                 onChange={(e) => setBancaCustom(e.target.value)}
                 placeholder="Ex.: QUADRIX, AOCP, FUNDEP..."
-                className="w-full px-3 py-2 text-xs rounded-lg border border-slate-300 bg-white text-slate-900 focus:outline-none focus:ring-1 focus:ring-slate-900"
+                className="w-full px-3 py-2 text-xs rounded-lg border border-slate-300 bg-white text-slate-900 focus:outline-none focus:ring-1 focus:ring-indigo-600"
               />
             </div>
           )}
@@ -356,7 +356,7 @@ export const RecortadorProvaPanel: React.FC<RecortadorProvaPanelProps> = ({
               value={orgao}
               onChange={(e) => setOrgao(e.target.value)}
               placeholder="Ex.: PCMA, Prefeitura de Imperatriz, PRF..."
-              className="w-full px-3 py-2 text-xs rounded-lg border border-slate-300 bg-white text-slate-900 focus:outline-none focus:ring-1 focus:ring-slate-900"
+              className="w-full px-3 py-2 text-xs rounded-lg border border-slate-300 bg-white text-slate-900 focus:outline-none focus:ring-1 focus:ring-indigo-600"
             />
           </div>
 
@@ -370,7 +370,7 @@ export const RecortadorProvaPanel: React.FC<RecortadorProvaPanelProps> = ({
               value={cargo}
               onChange={(e) => setCargo(e.target.value)}
               placeholder="Ex.: Investigador, Guarda Municipal, Agente..."
-              className="w-full px-3 py-2 text-xs rounded-lg border border-slate-300 bg-white text-slate-900 focus:outline-none focus:ring-1 focus:ring-slate-900"
+              className="w-full px-3 py-2 text-xs rounded-lg border border-slate-300 bg-white text-slate-900 focus:outline-none focus:ring-1 focus:ring-indigo-600"
             />
           </div>
 
@@ -384,7 +384,7 @@ export const RecortadorProvaPanel: React.FC<RecortadorProvaPanelProps> = ({
               value={ano}
               onChange={(e) => setAno(e.target.value)}
               placeholder="Ex.: 2018, 2019, 2024"
-              className="w-full px-3 py-2 text-xs rounded-lg border border-slate-300 bg-white text-slate-900 focus:outline-none focus:ring-1 focus:ring-slate-900"
+              className="w-full px-3 py-2 text-xs rounded-lg border border-slate-300 bg-white text-slate-900 focus:outline-none focus:ring-1 focus:ring-indigo-600"
             />
           </div>
 
@@ -398,7 +398,7 @@ export const RecortadorProvaPanel: React.FC<RecortadorProvaPanelProps> = ({
               value={disciplina}
               onChange={(e) => setDisciplina(e.target.value)}
               placeholder="Ex.: Direito Penal, CTB, Língua Portuguesa..."
-              className="w-full px-3 py-2 text-xs rounded-lg border border-slate-300 bg-white text-slate-900 focus:outline-none focus:ring-1 focus:ring-slate-900"
+              className="w-full px-3 py-2 text-xs rounded-lg border border-slate-300 bg-white text-slate-900 focus:outline-none focus:ring-1 focus:ring-indigo-600"
             />
           </div>
 
@@ -414,7 +414,7 @@ export const RecortadorProvaPanel: React.FC<RecortadorProvaPanelProps> = ({
                   onChange={(e) =>
                     setFormatoPesquisa(e.target.value as 'MULTIPLA_ESCOLHA' | 'CERTO_ERRADO')
                   }
-                  className="w-full px-3 py-2 text-xs rounded-lg border border-slate-300 bg-white text-slate-900 focus:outline-none focus:ring-1 focus:ring-slate-900"
+                  className="w-full px-3 py-2 text-xs rounded-lg border border-slate-300 bg-white text-slate-900 focus:outline-none focus:ring-1 focus:ring-indigo-600"
                 >
                   <option value="MULTIPLA_ESCOLHA">Múltipla Escolha (A–E / A–D)</option>
                   <option value="CERTO_ERRADO">Certo / Errado (Estilo CESPE)</option>
@@ -429,7 +429,7 @@ export const RecortadorProvaPanel: React.FC<RecortadorProvaPanelProps> = ({
                   id="qtd-pesquisa"
                   value={quantidadePesquisa}
                   onChange={(e) => setQuantidadePesquisa(Number(e.target.value))}
-                  className="w-full px-3 py-2 text-xs rounded-lg border border-slate-300 bg-white text-slate-900 focus:outline-none focus:ring-1 focus:ring-slate-900"
+                  className="w-full px-3 py-2 text-xs rounded-lg border border-slate-300 bg-white text-slate-900 focus:outline-none focus:ring-1 focus:ring-indigo-600"
                 >
                   <option value={3}>3 questões</option>
                   <option value={5}>5 questões</option>
@@ -454,7 +454,7 @@ export const RecortadorProvaPanel: React.FC<RecortadorProvaPanelProps> = ({
                 value={textoBruto}
                 onChange={(e) => setTextoBruto(e.target.value)}
                 placeholder={'Cole aqui o trecho do caderno original, por exemplo:\n\nTEXTO DE APOIO: ...\n\nQUESTÃO 1\nEnunciado da questão...\nA) Alternativa A\nB) Alternativa B\nC) Alternativa C\nD) Alternativa D'}
-                className="w-full px-3.5 py-3 text-xs font-mono leading-relaxed rounded-lg border border-slate-300 bg-slate-50/50 text-slate-900 focus:bg-white focus:outline-none focus:ring-1 focus:ring-slate-900"
+                className="w-full px-3.5 py-3 text-xs font-mono leading-relaxed rounded-lg border border-slate-300 bg-slate-50/50 text-slate-900 focus:bg-white focus:outline-none focus:ring-1 focus:ring-indigo-600"
               />
             </div>
 
@@ -468,7 +468,7 @@ export const RecortadorProvaPanel: React.FC<RecortadorProvaPanelProps> = ({
                 value={gabaritoTexto}
                 onChange={(e) => setGabaritoTexto(e.target.value)}
                 placeholder="Ex.: 1-B, 2-C, 3-C ou 1: A; 2: E; 3: Certo"
-                className="w-full px-3 py-2 text-xs rounded-lg border border-slate-300 bg-white text-slate-900 focus:outline-none focus:ring-1 focus:ring-slate-900"
+                className="w-full px-3 py-2 text-xs rounded-lg border border-slate-300 bg-white text-slate-900 focus:outline-none focus:ring-1 focus:ring-indigo-600"
               />
             </div>
           </div>
@@ -513,7 +513,7 @@ export const RecortadorProvaPanel: React.FC<RecortadorProvaPanelProps> = ({
           <button
             type="submit"
             disabled={carregando}
-            className="px-5 py-2.5 text-xs font-bold text-white bg-slate-900 hover:bg-slate-800 disabled:opacity-50 rounded-lg transition-colors inline-flex items-center gap-2 whitespace-nowrap cursor-pointer"
+            className="px-5 py-2.5 text-xs font-bold text-white bg-indigo-600 hover:bg-indigo-700 disabled:opacity-50 rounded-lg transition-colors inline-flex items-center gap-2 whitespace-nowrap cursor-pointer"
           >
             {carregando ? (
               <>
@@ -565,7 +565,7 @@ export const RecortadorProvaPanel: React.FC<RecortadorProvaPanelProps> = ({
                 type="button"
                 onClick={handleSalvarEIniciar}
                 disabled={questoesEscolhidas.length === 0}
-                className="px-4 py-2 text-xs font-bold text-white bg-slate-900 hover:bg-slate-800 disabled:opacity-40 rounded-lg inline-flex items-center gap-1.5 whitespace-nowrap cursor-pointer"
+                className="px-4 py-2 text-xs font-bold text-white bg-indigo-600 hover:bg-indigo-700 disabled:opacity-40 rounded-lg inline-flex items-center gap-1.5 whitespace-nowrap cursor-pointer"
               >
                 <Play className="w-3.5 h-3.5" />
                 <span>Salvar e Iniciar Simulado Interativo</span>
@@ -625,14 +625,14 @@ export const RecortadorProvaPanel: React.FC<RecortadorProvaPanelProps> = ({
                         type="checkbox"
                         checked={marcada}
                         onChange={() => alternarSelecaoItem(q.id)}
-                        className="rounded border-slate-300 text-slate-900 focus:ring-slate-900"
+                        className="rounded border-slate-300 text-slate-900 focus:ring-indigo-600"
                       />
                       <span className="font-bold text-slate-900 font-mono">
                         Q#{q.numeroOriginal}
                       </span>
-                      <span className="text-slate-400">·</span>
+                      <span className="text-slate-500">·</span>
                       <span className="text-slate-700 font-medium">{q.banca}</span>
-                      <span className="text-slate-400">·</span>
+                      <span className="text-slate-500">·</span>
                       <span className="text-slate-500">
                         {q.formato === 'CERTO_ERRADO' ? 'Certo / Errado' : 'Múltipla Escolha'}
                       </span>
@@ -710,7 +710,7 @@ export const RecortadorProvaPanel: React.FC<RecortadorProvaPanelProps> = ({
                   `Caderno Pessoal de Recortes (${questoesRecortadas.length} itens)`
                 )
               }
-              className="px-3.5 py-1.5 text-xs font-semibold text-white bg-slate-900 hover:bg-slate-800 rounded-lg inline-flex items-center gap-1.5 cursor-pointer"
+              className="px-3.5 py-1.5 text-xs font-semibold text-white bg-indigo-600 hover:bg-indigo-700 rounded-lg inline-flex items-center gap-1.5 cursor-pointer"
             >
               <Play className="w-3.5 h-3.5" />
               <span>Simulado com Meus Recortes</span>
@@ -731,7 +731,7 @@ export const RecortadorProvaPanel: React.FC<RecortadorProvaPanelProps> = ({
                   type="button"
                   onClick={() => removerQuestaoRecortada(q.id)}
                   aria-label={`Remover recorte questão ${q.numeroOriginal}`}
-                  className="p-1.5 text-slate-400 hover:text-rose-600 rounded hover:bg-rose-50 shrink-0 cursor-pointer"
+                  className="p-1.5 text-slate-500 hover:text-rose-600 rounded hover:bg-rose-50 shrink-0 cursor-pointer"
                 >
                   <Trash2 className="w-3.5 h-3.5" />
                 </button>

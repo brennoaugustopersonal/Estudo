@@ -204,7 +204,7 @@ export const TeoriaCompletaView: React.FC = () => {
           </div>
         </div>
 
-        <div className="flex flex-wrap items-center gap-1.5">
+        <div className="flex items-center gap-1.5 overflow-x-auto flex-nowrap sm:flex-wrap pb-1.5 -mx-1 px-1">
           {TEORIA_COMPLETA_DATA.map((disc) => {
             const ativa = disc.id === disciplinaAtual.id;
             const pertenceAoConcurso = disc.concursosAlvo.includes(concursoAtivo.id);
@@ -217,9 +217,9 @@ export const TeoriaCompletaView: React.FC = () => {
                   setTopicoAtivoId(disc.topicos[0].id);
                   setTermoBusca('');
                 }}
-                className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-colors cursor-pointer inline-flex items-center gap-1.5 ${
+                className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-colors cursor-pointer inline-flex items-center gap-1.5 whitespace-nowrap shrink-0 ${
                   ativa
-                    ? 'bg-slate-900 text-white font-semibold'
+                    ? 'bg-indigo-600 text-white font-semibold'
                     : 'bg-slate-50 border border-slate-200 text-slate-700 hover:bg-slate-100'
                 }`}
               >
@@ -244,21 +244,21 @@ export const TeoriaCompletaView: React.FC = () => {
         <aside className="lg:col-span-4 space-y-4">
           <div className="bg-white border border-slate-200 rounded-xl p-4 shadow-xs space-y-3">
             <div className="relative">
-              <Search className="w-3.5 h-3.5 absolute left-3 top-2.5 text-slate-400" />
+              <Search className="w-3.5 h-3.5 absolute left-3 top-2.5 text-slate-500" />
               <input
                 type="text"
                 value={termoBusca}
                 onChange={(e) => setTermoBusca(e.target.value)}
                 aria-label="Buscar assunto em todas as disciplinas"
                 placeholder={`Buscar nas ${TEORIA_COMPLETA_DATA.length} matérias...`}
-                className="w-full pl-9 pr-8 py-1.5 text-xs rounded-lg border border-slate-300 focus:outline-none focus:ring-1 focus:ring-slate-900"
+                className="w-full pl-9 pr-8 py-1.5 text-xs rounded-lg border border-slate-300 focus:outline-none focus:ring-1 focus:ring-indigo-600"
               />
               {buscandoGlobal && (
                 <button
                   type="button"
                   onClick={() => setTermoBusca('')}
                   aria-label="Limpar busca"
-                  className="absolute right-2 top-2 text-slate-400 hover:text-slate-700 p-0.5 cursor-pointer"
+                  className="absolute right-2 top-2 text-slate-500 hover:text-slate-700 p-0.5 cursor-pointer"
                 >
                   <X className="w-3.5 h-3.5" />
                 </button>
@@ -308,7 +308,7 @@ export const TeoriaCompletaView: React.FC = () => {
                         onClick={() => handleSelecionarTopico(topico.id, disciplinaId)}
                         className={`w-full text-left p-3 rounded-lg border text-xs transition-colors cursor-pointer ${
                           ativo
-                            ? 'border-slate-900 bg-slate-50 ring-1 ring-slate-900 font-semibold text-slate-900'
+                            ? 'border-indigo-600 bg-slate-50 ring-1 ring-indigo-600 font-semibold text-slate-900'
                             : 'border-slate-200 hover:border-slate-300 bg-white text-slate-700'
                         }`}
                       >
@@ -338,12 +338,12 @@ export const TeoriaCompletaView: React.FC = () => {
                       onClick={() => handleSelecionarTopico(topico.id)}
                       className={`w-full text-left p-3 rounded-lg border text-xs transition-colors cursor-pointer ${
                         ativo
-                          ? 'border-slate-900 bg-slate-50 ring-1 ring-slate-900 font-semibold text-slate-900'
+                          ? 'border-indigo-600 bg-slate-50 ring-1 ring-indigo-600 font-semibold text-slate-900'
                           : 'border-slate-200 hover:border-slate-300 bg-white text-slate-700'
                       }`}
                     >
                       <div className="flex items-center justify-between mb-1">
-                        <span className="text-[11px] font-mono text-slate-400 tabular-nums">
+                        <span className="text-[11px] font-mono text-slate-500 tabular-nums">
                           {String(idx + 1).padStart(2, '0')}.
                         </span>
                         {dominado && <span className="text-[10px] text-emerald-700 font-bold">Dominado</span>}
@@ -442,7 +442,7 @@ export const TeoriaCompletaView: React.FC = () => {
                 <h3 className="text-base font-bold text-slate-900 leading-snug">{secao.titulo}</h3>
                 <p className="text-sm text-slate-700 leading-relaxed whitespace-pre-line">{secao.conteudo}</p>
                 {secao.pontosChave && secao.pontosChave.length > 0 && (
-                  <div className="bg-slate-50 border-l-2 border-slate-900 pl-3.5 py-2 space-y-1">
+                  <div className="bg-slate-50 border-l-2 border-indigo-600 pl-3.5 py-2 space-y-1">
                     {secao.pontosChave.map((ponto, j) => (
                       <p key={j} className="text-xs text-slate-800 leading-relaxed">
                         <strong className="text-slate-900">Ponto-chave:</strong> {ponto}
@@ -518,7 +518,7 @@ export const TeoriaCompletaView: React.FC = () => {
               <ul className="space-y-1.5 text-xs text-slate-700 leading-relaxed">
                 {topicoAtual.jurisprudenciaVinculada.map((jur, idx) => (
                   <li key={idx} className="flex items-start gap-2">
-                    <span className="text-slate-400 font-mono">•</span>
+                    <span className="text-slate-500 font-mono">•</span>
                     <span>{jur}</span>
                   </li>
                 ))}
@@ -636,7 +636,7 @@ export const TeoriaCompletaView: React.FC = () => {
                 return (
                   <div key={chave} className="bg-white border border-slate-200 rounded-lg p-4 space-y-3 text-xs">
                     <p className="font-semibold text-slate-900 leading-relaxed">
-                      <span className="font-mono text-slate-400 mr-1.5 tabular-nums">{qIdx + 1}.</span>
+                      <span className="font-mono text-slate-500 mr-1.5 tabular-nums">{qIdx + 1}.</span>
                       {mq.pergunta}
                     </p>
 
@@ -652,7 +652,7 @@ export const TeoriaCompletaView: React.FC = () => {
                           } else if (selecionada) {
                             estiloBtn = 'border-rose-400 bg-rose-50 text-rose-950';
                           } else {
-                            estiloBtn = 'border-slate-100 bg-slate-50 text-slate-400';
+                            estiloBtn = 'border-slate-100 bg-slate-50 text-slate-500';
                           }
                         }
 
@@ -720,7 +720,7 @@ export const TeoriaCompletaView: React.FC = () => {
               <button
                 type="button"
                 onClick={handleIrParaQuestoes}
-                className="px-4 py-2 text-xs font-bold text-white bg-slate-900 hover:bg-slate-800 rounded-lg transition-colors inline-flex items-center gap-2 cursor-pointer shadow-xs"
+                className="px-4 py-2 text-xs font-bold text-white bg-indigo-600 hover:bg-indigo-700 rounded-lg transition-colors inline-flex items-center gap-2 cursor-pointer shadow-xs"
               >
                 <HelpCircle className="w-3.5 h-3.5" />
                 <span>Resolver Questões deste Assunto</span>

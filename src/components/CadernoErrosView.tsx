@@ -166,7 +166,7 @@ export const CadernoErrosView: React.FC = () => {
 
       {/* Visão de Impressão (Exibida somente ao imprimir) */}
       <div className="hidden print:block space-y-4 mb-6">
-        <div className="border-b-2 border-slate-900 pb-2">
+        <div className="border-b-2 border-indigo-600 pb-2">
           <h1 className="text-xl font-bold">Caderno Oficial de Erros para Revisão Pessoal</h1>
           <p className="text-xs text-slate-600">
             Concurso: {concursoAtivo.nome} ({concursoAtivo.cargo}) · Banca: {concursoAtivo.banca}
@@ -177,7 +177,7 @@ export const CadernoErrosView: React.FC = () => {
       {/* Painel de Métricas e Diagnóstico de Causas */}
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 print:hidden">
         <div className="bg-white p-4 rounded-xl border border-slate-200 shadow-xs text-center">
-          <span className="text-xs text-slate-400 block mb-1">Questões no Caderno</span>
+          <span className="text-xs text-slate-500 block mb-1">Questões no Caderno</span>
           <span className="text-2xl font-bold text-rose-700 font-mono tabular-nums">
             {modoExemplo ? 0 : questoesNoCaderno.length}
           </span>
@@ -187,7 +187,7 @@ export const CadernoErrosView: React.FC = () => {
         </div>
 
         <div className="bg-white p-4 rounded-xl border border-slate-200 shadow-xs text-center">
-          <span className="text-xs text-slate-400 block mb-1">Anotações Registradas</span>
+          <span className="text-xs text-slate-500 block mb-1">Anotações Registradas</span>
           <span className="text-2xl font-bold text-indigo-700 font-mono tabular-nums">
             {totalAnotacoesPreenchidas}
           </span>
@@ -195,7 +195,7 @@ export const CadernoErrosView: React.FC = () => {
         </div>
 
         <div className="bg-white p-4 rounded-xl border border-slate-200 shadow-xs text-center">
-          <span className="text-xs text-slate-400 block mb-1">Causa Mais Frequente</span>
+          <span className="text-xs text-slate-500 block mb-1">Causa Mais Frequente</span>
           <span
             className="text-xs font-bold text-slate-900 block truncate mt-1"
             title={causaMaisFrequente?.rotulo || 'Nenhum erro registrado ainda'}
@@ -210,7 +210,7 @@ export const CadernoErrosView: React.FC = () => {
         </div>
 
         <div className="bg-white p-4 rounded-xl border border-slate-200 shadow-xs text-center">
-          <span className="text-xs text-slate-400 block mb-1">Estratégia Recomendada</span>
+          <span className="text-xs text-slate-500 block mb-1">Estratégia Recomendada</span>
           <span className="text-xs font-bold text-emerald-700 block mt-1">
             Refazer Questões
           </span>
@@ -233,13 +233,13 @@ export const CadernoErrosView: React.FC = () => {
         <div className="flex flex-wrap items-center justify-between gap-3 text-xs">
           {/* Campo de Busca */}
           <div className="relative flex-1 min-w-[200px]">
-            <Search className="w-3.5 h-3.5 absolute left-3 top-2.5 text-slate-400" />
+            <Search className="w-3.5 h-3.5 absolute left-3 top-2.5 text-slate-500" />
             <input
               type="text"
               value={termoBusca}
               onChange={(e) => setTermoBusca(e.target.value)}
               placeholder="Buscar por termo, pegadinha ou disciplina..."
-              className="w-full pl-9 pr-3 py-1.5 text-xs rounded-lg border border-slate-300 focus:outline-none focus:ring-1 focus:ring-slate-900"
+              className="w-full pl-9 pr-3 py-1.5 text-xs rounded-lg border border-slate-300 focus:outline-none focus:ring-1 focus:ring-indigo-600"
             />
           </div>
 
@@ -352,7 +352,7 @@ export const CadernoErrosView: React.FC = () => {
                       estiloAlt = 'p-2.5 rounded-lg border border-emerald-300 bg-emerald-50/70 text-emerald-950 font-medium';
                     }
                     if (selecionadaRefazer) {
-                      estiloAlt = 'p-2.5 rounded-lg border border-slate-900 bg-slate-100 ring-1 ring-slate-900 font-medium text-slate-900';
+                      estiloAlt = 'p-2.5 rounded-lg border border-indigo-600 bg-slate-100 ring-1 ring-indigo-600 font-medium text-slate-900';
                     }
 
                     const conteudoAlternativa = (
@@ -362,7 +362,7 @@ export const CadernoErrosView: React.FC = () => {
                             ehCorreta && !estaRefazendo
                               ? 'bg-emerald-600 text-white'
                               : selecionadaRefazer
-                              ? 'bg-slate-900 text-white'
+                              ? 'bg-indigo-600 text-white'
                               : 'bg-slate-200 text-slate-700'
                           }`}
                         >
@@ -421,7 +421,7 @@ export const CadernoErrosView: React.FC = () => {
                         <button
                           disabled={!respostaRefazer}
                           onClick={() => handleConfirmarRefazer(questao)}
-                          className="px-3.5 py-1.5 text-xs font-bold text-white bg-slate-900 hover:bg-slate-800 disabled:opacity-40 rounded-lg transition-colors cursor-pointer"
+                          className="px-3.5 py-1.5 text-xs font-bold text-white bg-indigo-600 hover:bg-indigo-700 disabled:opacity-40 rounded-lg transition-colors cursor-pointer"
                         >
                           Confirmar Resposta
                         </button>
@@ -482,7 +482,7 @@ export const CadernoErrosView: React.FC = () => {
                       <Lightbulb className="w-3.5 h-3.5 text-amber-600" />
                       Minha Nota de Aprendizado Pessoal:
                     </span>
-                    <span className="text-[11px] text-slate-400 print:hidden">
+                    <span className="text-[11px] text-slate-500 print:hidden">
                       Salvo automaticamente no seu dispositivo
                     </span>
                   </div>

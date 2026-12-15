@@ -322,7 +322,7 @@ export const DiscursivaView: React.FC = () => {
             onClick={() => setCasoIndex(idx)}
             className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-colors cursor-pointer ${
               idx === casoIndex
-                ? 'bg-slate-900 text-white shadow-xs'
+                ? 'bg-indigo-600 text-white shadow-xs'
                 : 'bg-white border border-slate-200 text-slate-700 hover:bg-slate-50'
             }`}
           >
@@ -349,7 +349,7 @@ export const DiscursivaView: React.FC = () => {
               {casoAtual.contextoCasoPratico}
             </div>
 
-            <div className="bg-slate-900 text-white p-4 rounded-lg text-xs space-y-1.5">
+            <div className="bg-indigo-600 text-white p-4 rounded-lg text-xs space-y-1.5">
               <strong className="text-amber-400 block font-semibold">Comando da Prova:</strong>
               <p className="whitespace-pre-line leading-relaxed text-slate-200 font-sans">
                 {casoAtual.perguntaComando}
@@ -400,7 +400,7 @@ export const DiscursivaView: React.FC = () => {
                     setTimerAtivo(false);
                     setTempoRestanteSegundos(3600);
                   }}
-                  className="p-1 hover:text-slate-900 text-slate-400 cursor-pointer"
+                  className="p-1 hover:text-slate-900 text-slate-500 cursor-pointer"
                   aria-label="Reiniciar cronômetro"
                 >
                   <RotateCcw className="w-3 h-3" />
@@ -424,7 +424,7 @@ export const DiscursivaView: React.FC = () => {
                   ? '■ Acima do limite de 30 linhas'
                   : '● Extensão ideal para padrão Cebraspe/FSADU (20 a 30 linhas)'}
               </span>
-              <span className="text-slate-400 font-mono">30 linhas</span>
+              <span className="text-slate-500 font-mono">30 linhas</span>
             </div>
 
             <textarea
@@ -432,7 +432,7 @@ export const DiscursivaView: React.FC = () => {
               value={textoRedacao}
               onChange={(e) => setTextoRedacao(e.target.value)}
               placeholder="Redija sua resposta fundamentada aqui... Responda a cada quesito em parágrafo próprio citando artigos, prazos e súmulas do STF/STJ."
-              className="w-full p-4 border border-slate-300 rounded-lg text-xs leading-relaxed focus:outline-none focus:ring-1 focus:ring-slate-900 font-sans bg-white"
+              className="w-full p-4 border border-slate-300 rounded-lg text-xs leading-relaxed focus:outline-none focus:ring-1 focus:ring-indigo-600 font-sans bg-white"
             />
 
             {/* Ações de Correção Ativa (Camada 1 Offline + Camada 2 IA Opcional) */}
@@ -442,7 +442,7 @@ export const DiscursivaView: React.FC = () => {
                   type="button"
                   disabled={contagemPalavras < 10}
                   onClick={handleCorrigirOffline}
-                  className="px-4 py-2 text-xs font-bold text-white bg-slate-900 hover:bg-slate-800 disabled:opacity-40 rounded-lg transition-colors inline-flex items-center gap-1.5 cursor-pointer"
+                  className="px-4 py-2 text-xs font-bold text-white bg-indigo-600 hover:bg-indigo-700 disabled:opacity-40 rounded-lg transition-colors inline-flex items-center gap-1.5 cursor-pointer"
                 >
                   <FileCheck2 className="w-3.5 h-3.5" />
                   <span>Corrigir Agora (Offline)</span>
@@ -651,7 +651,7 @@ export const DiscursivaView: React.FC = () => {
                 </p>
               </div>
               <div className="text-right">
-                <span className="text-[10px] text-slate-400 uppercase font-mono block">Nota Grade</span>
+                <span className="text-[10px] text-slate-500 uppercase font-mono block">Nota Grade</span>
                 <span className="text-lg font-bold font-mono tabular-nums text-slate-900">
                   {notaTotalObtida.toFixed(1)} / {pesoTotalMaximo}.0
                 </span>
@@ -754,7 +754,7 @@ export const DiscursivaView: React.FC = () => {
                   type="button"
                   onClick={handleConcluirCaso}
                   disabled={notaTotalObtida === 0 && !avaliacaoOffline}
-                  className="px-4 py-2 text-xs font-bold text-white bg-slate-900 hover:bg-slate-800 disabled:opacity-40 rounded-lg inline-flex items-center gap-1.5 cursor-pointer"
+                  className="px-4 py-2 text-xs font-bold text-white bg-indigo-600 hover:bg-indigo-700 disabled:opacity-40 rounded-lg inline-flex items-center gap-1.5 cursor-pointer"
                 >
                   <Sparkles className="w-3.5 h-3.5 text-amber-300" />
                   <span>Salvar no Histórico & Concluir (+100 XP)</span>
@@ -820,7 +820,7 @@ export const DiscursivaView: React.FC = () => {
                     type="button"
                     onClick={() => removerDiscursiva(item.id)}
                     aria-label="Excluir redação salva"
-                    className="p-1 text-slate-400 hover:text-rose-600 cursor-pointer"
+                    className="p-1 text-slate-500 hover:text-rose-600 cursor-pointer"
                   >
                     <Trash2 className="w-3.5 h-3.5" />
                   </button>

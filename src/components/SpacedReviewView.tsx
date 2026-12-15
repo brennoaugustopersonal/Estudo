@@ -87,17 +87,17 @@ export const SpacedReviewView: React.FC = () => {
       {/* KPI da Fila de Revisão */}
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs">
         <div className="bg-white border border-slate-200 rounded-xl p-4 shadow-xs">
-          <span className="text-slate-400 block mb-0.5">Revisões Programadas para Hoje</span>
+          <span className="text-slate-500 block mb-0.5">Revisões Programadas para Hoje</span>
           <span className="text-2xl font-bold text-amber-600 tabular-nums">{itensPendentes.length}</span>
           <span className="text-slate-500 text-[11px] block mt-0.5">necessitam reativação imediata</span>
         </div>
         <div className="bg-white border border-slate-200 rounded-xl p-4 shadow-xs">
-          <span className="text-slate-400 block mb-0.5">Total de Itens Monitorados</span>
+          <span className="text-slate-500 block mb-0.5">Total de Itens Monitorados</span>
           <span className="text-2xl font-bold text-slate-900 tabular-nums">{itensRevisao.length}</span>
           <span className="text-slate-500 text-[11px] block mt-0.5">questões com curva de esquecimento</span>
         </div>
         <div className="bg-white border border-slate-200 rounded-xl p-4 shadow-xs">
-          <span className="text-slate-400 block mb-0.5">Próxima Data na Fila</span>
+          <span className="text-slate-500 block mb-0.5">Próxima Data na Fila</span>
           <span className="text-base font-bold text-slate-800 mt-1 block font-mono tabular-nums">
             {proximaDataFormatada}
           </span>
@@ -126,7 +126,7 @@ export const SpacedReviewView: React.FC = () => {
         <div className="bg-white border border-slate-200 rounded-xl p-6 shadow-xs max-w-3xl mx-auto space-y-6">
           <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-100 text-xs text-slate-500">
             <div className="flex items-center gap-2">
-              <span className="font-mono text-[11px] text-slate-400">
+              <span className="font-mono text-[11px] text-slate-500">
                 {indiceSeguro + 1}/{itensExibidos.length}
               </span>
               <span aria-hidden="true">·</span>
@@ -166,7 +166,7 @@ export const SpacedReviewView: React.FC = () => {
               <button
                 type="button"
                 onClick={() => setRevelado(true)}
-                className="px-6 py-2.5 text-xs font-bold text-white bg-slate-900 hover:bg-slate-800 rounded-lg transition-colors inline-flex items-center gap-2 cursor-pointer"
+                className="px-6 py-2.5 text-xs font-bold text-white bg-indigo-600 hover:bg-indigo-700 rounded-lg transition-colors inline-flex items-center gap-2 cursor-pointer"
               >
                 <RotateCw className="w-3.5 h-3.5" /> Revelar Gabarito e Justificativa
               </button>
@@ -229,7 +229,7 @@ export const SpacedReviewView: React.FC = () => {
           <button
             type="button"
             onClick={() => setAbaAtiva('questoes')}
-            className="px-4 py-2 text-xs font-semibold text-white bg-slate-900 rounded-lg hover:bg-slate-800 transition-colors cursor-pointer"
+            className="px-4 py-2 text-xs font-semibold text-white bg-indigo-600 rounded-lg hover:bg-indigo-700 transition-colors cursor-pointer"
           >
             Praticar Novas Questões
           </button>

@@ -2,6 +2,7 @@ import React, { Suspense, lazy, useEffect, useState } from 'react';
 import { AppProvider, useApp } from './context/AppContext';
 import { TopBar } from './components/TopBar';
 import { TutorChatModal } from './components/TutorChatModal';
+import { TokenIAModal } from './components/TokenIAModal';
 import { MedalIcon } from './components/MedalIcon';
 import { X } from 'lucide-react';
 import { limparRecargaLazy, prepararRecargaLazy, recargaLazyJaTentada } from './utils/navegacaoRecarga';
@@ -26,7 +27,7 @@ function lazyComRecarregamento<T extends React.ComponentType<object>>(
         <div role="alert" className="rounded-xl border border-amber-200 bg-amber-50 p-5 text-sm text-amber-900">
           <strong>Não foi possível carregar esta seção.</strong>
           <p className="mt-1">A versão do aplicativo foi atualizada ou a conexão falhou. Recarregue a página para continuar.</p>
-          <button type="button" onClick={() => window.location.reload()} className="mt-3 rounded-lg bg-slate-900 px-3 py-1.5 text-xs font-bold text-white">
+          <button type="button" onClick={() => window.location.reload()} className="mt-3 rounded-lg bg-indigo-600 px-3 py-1.5 text-xs font-bold text-white">
             Recarregar agora
           </button>
         </div>
@@ -64,6 +65,13 @@ const MainContent: React.FC = () => {
   useEffect(() => {
     window.scrollTo(0, 0);
   }, [abaAtiva]);
+
+  // Auto-dispensa a notificação de medalha após 6 segundos para não cobrir conteúdo.
+  useEffect(() => {
+    if (!notificacaoMedalhaRecente) return;
+    const temporizador = window.setTimeout(() => fecharNotificacaoMedalha(), 6000);
+    return () => window.clearTimeout(temporizador);
+  }, [notificacaoMedalhaRecente, fecharNotificacaoMedalha]);
 
   return (
     <div className="min-h-screen flex flex-col bg-[#F8FAFC]">
@@ -115,7 +123,7 @@ const MainContent: React.FC = () => {
                   setAbaAtiva('dashboard');
                   fecharNotificacaoMedalha();
                 }}
-                className="px-2.5 py-1 text-[11px] font-bold text-white bg-slate-900 rounded-md hover:bg-slate-800"
+                className="px-2.5 py-1 text-[11px] font-bold text-white bg-indigo-600 rounded-md hover:bg-indigo-700"
               >
                 Ver no Painel
               </button>
@@ -129,7 +137,7 @@ const MainContent: React.FC = () => {
           </div>
           <button
             onClick={fecharNotificacaoMedalha}
-            className="text-slate-400 hover:text-slate-600 p-0.5"
+            className="text-slate-500 hover:text-slate-600 p-0.5"
             aria-label="Fechar notificação"
           >
             <X className="w-4 h-4" />
@@ -142,6 +150,9 @@ const MainContent: React.FC = () => {
         aberto={tutorAberto}
         aoFechar={() => setTutorAberto(false)}
       />
+
+      {/* Modal de token de acesso às rotas de IA (substitui o prompt() nativo) */}
+      <TokenIAModal />
 
       <footer className="border-t border-slate-200 bg-white py-6">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">

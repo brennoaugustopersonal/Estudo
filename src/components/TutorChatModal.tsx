@@ -175,7 +175,7 @@ export const TutorChatModal: React.FC<TutorChatModalProps> = ({ aberto, aoFechar
     >
       <div ref={modalRef} className="bg-white rounded-2xl border border-slate-200 shadow-2xl w-full max-w-3xl h-[90dvh] max-h-[750px] flex flex-col overflow-hidden animate-in fade-in zoom-in-95 duration-150">
         {/* Header do Tutor */}
-        <div className="px-5 py-4 border-b border-slate-200 bg-slate-900 text-white flex items-center justify-between">
+        <div className="px-5 py-4 border-b border-slate-200 bg-indigo-600 text-white flex items-center justify-between">
           <div className="flex items-center gap-3">
             <div className="w-9 h-9 rounded-xl bg-indigo-600 text-white flex items-center justify-center shadow-xs">
               <Sparkles className="w-5 h-5 text-indigo-200" />
@@ -198,7 +198,7 @@ export const TutorChatModal: React.FC<TutorChatModalProps> = ({ aberto, aoFechar
           <button
             type="button"
             onClick={aoFechar}
-            className="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition-colors cursor-pointer"
+            className="p-1.5 rounded-lg text-slate-500 hover:text-white hover:bg-indigo-700 transition-colors cursor-pointer"
             aria-label="Fechar Tutor"
           >
             <X className="w-5 h-5" />
@@ -216,7 +216,7 @@ export const TutorChatModal: React.FC<TutorChatModalProps> = ({ aberto, aoFechar
                 className={`flex gap-3 ${isUser ? 'justify-end' : 'justify-start'}`}
               >
                 {!isUser && (
-                  <div className="w-7 h-7 rounded-lg bg-slate-900 text-white flex items-center justify-center shrink-0 mt-0.5">
+                  <div className="w-7 h-7 rounded-lg bg-indigo-600 text-white flex items-center justify-center shrink-0 mt-0.5">
                     <Sparkles className="w-3.5 h-3.5 text-indigo-300" />
                   </div>
                 )}
@@ -224,7 +224,7 @@ export const TutorChatModal: React.FC<TutorChatModalProps> = ({ aberto, aoFechar
                 <div
                   className={`max-w-[85%] sm:max-w-[78%] rounded-2xl p-4 space-y-2 shadow-xs ${
                     isUser
-                      ? 'bg-slate-900 text-white rounded-tr-xs'
+                      ? 'bg-indigo-600 text-white rounded-tr-xs'
                       : 'bg-white border border-slate-200 text-slate-800 rounded-tl-xs'
                   }`}
                 >
@@ -261,7 +261,7 @@ export const TutorChatModal: React.FC<TutorChatModalProps> = ({ aberto, aoFechar
 
                   <div
                     className={`text-[10px] text-right pt-1 ${
-                      isUser ? 'text-slate-400' : 'text-slate-400'
+                      isUser ? 'text-slate-500' : 'text-slate-500'
                     }`}
                   >
                     {msg.timestamp}
@@ -291,7 +291,7 @@ export const TutorChatModal: React.FC<TutorChatModalProps> = ({ aberto, aoFechar
         {/* Sugestões de Perguntas Rápidas */}
         <div className="px-4 py-2.5 bg-slate-50 border-t border-slate-200 flex items-center gap-1.5 overflow-x-auto text-[11px]">
           <span className="font-semibold text-slate-500 whitespace-nowrap shrink-0 flex items-center gap-1">
-            <HelpCircle className="w-3 h-3 text-slate-400" /> Dúvidas frequentes:
+            <HelpCircle className="w-3 h-3 text-slate-500" /> Dúvidas frequentes:
           </span>
           {sugestoesPerguntas.map((sug, i) => (
             <button
@@ -313,12 +313,12 @@ export const TutorChatModal: React.FC<TutorChatModalProps> = ({ aberto, aoFechar
             onChange={(e) => setEntradaTexto(e.target.value)}
             onKeyDown={handleKeyDown}
             placeholder="Digite sua dúvida sobre a prova, regra de crase, CTB, CPP ou perfil da banca... (Enter para enviar)"
-            className="flex-1 p-2.5 text-xs border border-slate-300 rounded-xl focus:outline-none focus:ring-1 focus:ring-slate-900 resize-none font-sans"
+            className="flex-1 p-2.5 text-xs border border-slate-300 rounded-xl focus:outline-none focus:ring-1 focus:ring-indigo-600 resize-none font-sans"
           />
           <button
             onClick={() => enviarPergunta(entradaTexto)}
             disabled={!entradaTexto.trim() || carregando}
-            className="h-10 px-4 bg-slate-900 hover:bg-slate-800 disabled:opacity-40 text-white rounded-xl flex items-center justify-center transition-colors shrink-0 font-bold text-xs gap-1.5 cursor-pointer"
+            className="h-10 px-4 bg-indigo-600 hover:bg-indigo-700 disabled:opacity-40 text-white rounded-xl flex items-center justify-center transition-colors shrink-0 font-bold text-xs gap-1.5 cursor-pointer"
           >
             <Send className="w-3.5 h-3.5" />
             <span className="hidden sm:inline">Perguntar</span>

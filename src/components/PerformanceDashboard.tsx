@@ -335,7 +335,7 @@ export const PerformanceDashboard: React.FC = () => {
         <button
           type="button"
           onClick={handleDownloadBackup}
-          className="px-3 py-1.5 bg-slate-900 hover:bg-slate-800 text-white font-semibold rounded-lg inline-flex items-center gap-1.5 shrink-0 cursor-pointer self-start sm:self-auto"
+          className="px-3 py-1.5 bg-indigo-600 hover:bg-indigo-700 text-white font-semibold rounded-lg inline-flex items-center gap-1.5 shrink-0 cursor-pointer self-start sm:self-auto"
         >
           <Download className="w-3.5 h-3.5" />
           <span>Baixar Backup Agora</span>
@@ -350,10 +350,10 @@ export const PerformanceDashboard: React.FC = () => {
           className="text-left bg-white border border-slate-200 hover:border-slate-400 rounded-xl p-4 shadow-xs transition-all group cursor-pointer"
         >
           <div className="flex items-center justify-between mb-2">
-            <span className="p-2 rounded-lg bg-slate-100 text-slate-800 group-hover:bg-slate-900 group-hover:text-white transition-colors">
+            <span className="p-2 rounded-lg bg-slate-100 text-slate-800 group-hover:bg-indigo-600 group-hover:text-white transition-colors">
               <ListChecks className="w-4 h-4" />
             </span>
-            <ArrowRight className="w-3.5 h-3.5 text-slate-400 group-hover:text-slate-900 transition-colors" />
+            <ArrowRight className="w-3.5 h-3.5 text-slate-500 group-hover:text-slate-900 transition-colors" />
           </div>
           <div className="text-xs font-bold text-slate-900">Edital Verticalizado</div>
           <div className="text-[11px] text-slate-500 mt-1 font-mono tabular-nums">
@@ -367,10 +367,10 @@ export const PerformanceDashboard: React.FC = () => {
           className="text-left bg-white border border-slate-200 hover:border-slate-400 rounded-xl p-4 shadow-xs transition-all group cursor-pointer"
         >
           <div className="flex items-center justify-between mb-2">
-            <span className="p-2 rounded-lg bg-slate-100 text-slate-800 group-hover:bg-slate-900 group-hover:text-white transition-colors">
+            <span className="p-2 rounded-lg bg-slate-100 text-slate-800 group-hover:bg-indigo-600 group-hover:text-white transition-colors">
               <Scale className="w-4 h-4" />
             </span>
-            <ArrowRight className="w-3.5 h-3.5 text-slate-400 group-hover:text-slate-900 transition-colors" />
+            <ArrowRight className="w-3.5 h-3.5 text-slate-500 group-hover:text-slate-900 transition-colors" />
           </div>
           <div className="text-xs font-bold text-slate-900">Vade Mecum & Lei Seca</div>
           <div className="text-[11px] text-slate-500 mt-1 font-mono tabular-nums">
@@ -388,10 +388,10 @@ export const PerformanceDashboard: React.FC = () => {
           className="text-left bg-white border border-slate-200 hover:border-slate-400 rounded-xl p-4 shadow-xs transition-all group cursor-pointer"
         >
           <div className="flex items-center justify-between mb-2">
-            <span className="p-2 rounded-lg bg-slate-100 text-slate-800 group-hover:bg-slate-900 group-hover:text-white transition-colors">
+            <span className="p-2 rounded-lg bg-slate-100 text-slate-800 group-hover:bg-indigo-600 group-hover:text-white transition-colors">
               <BookOpenText className="w-4 h-4" />
             </span>
-            <ArrowRight className="w-3.5 h-3.5 text-slate-400 group-hover:text-slate-900 transition-colors" />
+            <ArrowRight className="w-3.5 h-3.5 text-slate-500 group-hover:text-slate-900 transition-colors" />
           </div>
           <div className="text-xs font-bold text-slate-900">Caderno Longo Split-Screen</div>
           <div className="text-[11px] text-slate-500 mt-1 truncate">
@@ -405,10 +405,10 @@ export const PerformanceDashboard: React.FC = () => {
           className="text-left bg-white border border-slate-200 hover:border-slate-400 rounded-xl p-4 shadow-xs transition-all group cursor-pointer"
         >
           <div className="flex items-center justify-between mb-2">
-            <span className="p-2 rounded-lg bg-slate-100 text-slate-800 group-hover:bg-slate-900 group-hover:text-white transition-colors">
+            <span className="p-2 rounded-lg bg-slate-100 text-slate-800 group-hover:bg-indigo-600 group-hover:text-white transition-colors">
               <PenTool className="w-4 h-4" />
             </span>
-            <ArrowRight className="w-3.5 h-3.5 text-slate-400 group-hover:text-slate-900 transition-colors" />
+            <ArrowRight className="w-3.5 h-3.5 text-slate-500 group-hover:text-slate-900 transition-colors" />
           </div>
           <div className="text-xs font-bold text-slate-900">Corretor de Discursiva</div>
           <div className="text-[11px] text-slate-500 mt-1 font-mono tabular-nums">
@@ -425,10 +425,10 @@ export const PerformanceDashboard: React.FC = () => {
           className="text-left bg-white border border-slate-200 hover:border-slate-400 rounded-xl p-4 shadow-xs transition-all group cursor-pointer"
         >
           <div className="flex items-center justify-between mb-2">
-            <span className="p-2 rounded-lg bg-slate-100 text-slate-800 group-hover:bg-slate-900 group-hover:text-white transition-colors">
+            <span className="p-2 rounded-lg bg-slate-100 text-slate-800 group-hover:bg-indigo-600 group-hover:text-white transition-colors">
               <CalendarClock className="w-4 h-4" />
             </span>
-            <ArrowRight className="w-3.5 h-3.5 text-slate-400 group-hover:text-slate-900 transition-colors" />
+            <ArrowRight className="w-3.5 h-3.5 text-slate-500 group-hover:text-slate-900 transition-colors" />
           </div>
           <div className="text-xs font-bold text-slate-900">Cronograma & TAF ({estadoTAF.sexo === 'MASCULINO' ? 'Masc.' : 'Fem.'})</div>
           <div className="text-[11px] text-slate-500 mt-1 font-mono tabular-nums">
@@ -443,7 +443,7 @@ export const PerformanceDashboard: React.FC = () => {
       <div className="bg-white border border-slate-200 rounded-xl p-6 shadow-xs space-y-6">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div>
-            <span className="text-xs font-semibold text-slate-400 uppercase tracking-wider block mb-1">
+            <span className="text-xs font-semibold text-slate-500 uppercase tracking-wider block mb-1">
               Avaliação de Evidências Reais
             </span>
             <div className="flex flex-wrap items-baseline gap-3">
@@ -473,13 +473,13 @@ export const PerformanceDashboard: React.FC = () => {
               <span className="font-bold text-slate-900 text-base tabular-nums">
                 {prontidao.coberturaEditalPercentual}%
               </span>
-              <span className="text-[11px] text-slate-400">
+              <span className="text-[11px] text-slate-500">
                 {topicosPraticados + topicosDominados} de {totalTopicosEdital} tópicos
               </span>
             </div>
             <div className="w-full bg-slate-200 h-1.5 rounded-full overflow-hidden">
               <div
-                className="bg-slate-900 h-full rounded-full"
+                className="bg-indigo-600 h-full rounded-full"
                 style={{ width: `${prontidao.coberturaEditalPercentual}%` }}
               />
             </div>
@@ -493,7 +493,7 @@ export const PerformanceDashboard: React.FC = () => {
                   ? Math.round((estatisticas.totalAcertos / estatisticas.totalResolvidas) * 100)
                   : 0}%
               </span>
-              <span className="text-[11px] text-slate-400">
+              <span className="text-[11px] text-slate-500">
                 {estatisticas.totalAcertos} acertos / {estatisticas.totalResolvidas} questões
               </span>
             </div>
@@ -513,7 +513,7 @@ export const PerformanceDashboard: React.FC = () => {
               <span className="font-bold text-slate-900 text-base tabular-nums">
                 {prontidao.estabilidadeRetencao}%
               </span>
-              <span className="text-[11px] text-slate-400">revisões em dia</span>
+              <span className="text-[11px] text-slate-500">revisões em dia</span>
             </div>
             <div className="w-full bg-slate-200 h-1.5 rounded-full overflow-hidden">
               <div
@@ -529,7 +529,7 @@ export const PerformanceDashboard: React.FC = () => {
               <span className="font-bold text-slate-900 text-base tabular-nums">
                 {estatisticas.tempoMedioSegundos}s
               </span>
-              <span className="text-[11px] text-slate-400">
+              <span className="text-[11px] text-slate-500">
                 meta: &lt;120s
               </span>
             </div>
@@ -608,7 +608,7 @@ export const PerformanceDashboard: React.FC = () => {
                 style={{ width: `${nivelUsuario.progressoNivelPercentual}%` }}
               />
             </div>
-            <div className="flex justify-between text-[11px] text-slate-400">
+            <div className="flex justify-between text-[11px] text-slate-500">
               <span>Nível {nivelUsuario.nivel}</span>
               <span>Nível {nivelUsuario.nivel + 1} ({nivelUsuario.xpProximoNivel} XP)</span>
             </div>
@@ -655,7 +655,7 @@ export const PerformanceDashboard: React.FC = () => {
                       className={`w-10 h-10 rounded-xl flex items-center justify-center shrink-0 ${
                         medalha.desbloqueada
                           ? 'bg-amber-50 text-amber-600 border border-amber-300'
-                          : 'bg-slate-200 text-slate-400 border border-slate-300 opacity-60'
+                          : 'bg-slate-200 text-slate-500 border border-slate-300 opacity-60'
                       }`}
                     >
                       <MedalIcon nomeIcone={medalha.icone} desbloqueada={medalha.desbloqueada} />
@@ -682,7 +682,7 @@ export const PerformanceDashboard: React.FC = () => {
                           ✓ Desbloqueada
                         </span>
                         {medalha.dataDesbloqueio && (
-                          <span className="text-slate-400 font-normal">
+                          <span className="text-slate-500 font-normal">
                             {new Date(medalha.dataDesbloqueio).toLocaleDateString('pt-BR')}
                           </span>
                         )}
@@ -720,7 +720,7 @@ export const PerformanceDashboard: React.FC = () => {
                 >
                   <div className="truncate min-w-0">
                     <span className="font-medium text-slate-800 block truncate">{item.descricao}</span>
-                    <span className="text-[10px] text-slate-400">
+                    <span className="text-[10px] text-slate-500">
                       {new Date(item.data).toLocaleDateString('pt-BR')} · {item.origem}
                     </span>
                   </div>
@@ -737,7 +737,7 @@ export const PerformanceDashboard: React.FC = () => {
       {/* Seção 3: KPIs Gerais de Estudo */}
       <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
         <div className="bg-white border border-slate-200 rounded-xl p-4 shadow-xs">
-          <span className="text-xs text-slate-400 block">Questões Resolvidas</span>
+          <span className="text-xs text-slate-500 block">Questões Resolvidas</span>
           <span className="text-2xl font-bold text-slate-900 tabular-nums">
             {estatisticas.totalResolvidas}
           </span>
@@ -747,7 +747,7 @@ export const PerformanceDashboard: React.FC = () => {
         </div>
 
         <div className="bg-white border border-slate-200 rounded-xl p-4 shadow-xs">
-          <span className="text-xs text-slate-400 block">Pontuação Líquida Estimada</span>
+          <span className="text-xs text-slate-500 block">Pontuação Líquida Estimada</span>
           <span className="text-2xl font-bold text-emerald-700 tabular-nums">
             {estatisticas.pontosLiquidosEstimados} pts
           </span>
@@ -757,7 +757,7 @@ export const PerformanceDashboard: React.FC = () => {
         </div>
 
         <div className="bg-white border border-slate-200 rounded-xl p-4 shadow-xs">
-          <span className="text-xs text-slate-400 block">Horas de Estudo Estimadas</span>
+          <span className="text-xs text-slate-500 block">Horas de Estudo Estimadas</span>
           <span className="text-2xl font-bold text-slate-900 tabular-nums">
             {estatisticas.horasEstudoEstimadas} h
           </span>
@@ -765,7 +765,7 @@ export const PerformanceDashboard: React.FC = () => {
         </div>
 
         <div className="bg-white border border-slate-200 rounded-xl p-4 shadow-xs">
-          <span className="text-xs text-slate-400 block">Tópicos Dominados</span>
+          <span className="text-xs text-slate-500 block">Tópicos Dominados</span>
           <span className="text-2xl font-bold text-indigo-700 tabular-nums">
             {topicosDominados}
           </span>
@@ -782,7 +782,7 @@ export const PerformanceDashboard: React.FC = () => {
               <PieChart className="w-4 h-4 text-slate-700" />
               Taxonomia Real de Erros do Candidato
             </h3>
-            <span className="text-xs text-slate-400">Classificação individual</span>
+            <span className="text-xs text-slate-500">Classificação individual</span>
           </div>
 
           <div className="space-y-2 text-xs">
@@ -804,13 +804,13 @@ export const PerformanceDashboard: React.FC = () => {
               <Target className="w-4 h-4 text-slate-700" />
               Próximos Passos Prioritários
             </h3>
-            <span className="text-xs text-slate-400">Baseado em Evidências</span>
+            <span className="text-xs text-slate-500">Baseado em Evidências</span>
           </div>
 
           <div className="space-y-3 text-xs">
             {prontidao.proximosPassosPrioritarios.map((passo, i) => (
               <div key={i} className="p-3 bg-slate-50 rounded-lg border border-slate-100 flex items-start gap-2.5">
-                <span className="w-5 h-5 rounded-full bg-slate-900 text-white flex items-center justify-center font-bold text-[10px] shrink-0 mt-0.5">
+                <span className="w-5 h-5 rounded-full bg-indigo-600 text-white flex items-center justify-center font-bold text-[10px] shrink-0 mt-0.5">
                   {i + 1}
                 </span>
                 <span className="text-slate-700 leading-relaxed">{passo}</span>
@@ -827,7 +827,7 @@ export const PerformanceDashboard: React.FC = () => {
             </button>
             <button
               onClick={() => setAbaAtiva('aulas')}
-              className="px-3.5 py-1.5 text-xs font-semibold text-white bg-slate-900 rounded-lg hover:bg-slate-800 transition-colors inline-flex items-center gap-1.5 cursor-pointer"
+              className="px-3.5 py-1.5 text-xs font-semibold text-white bg-indigo-600 rounded-lg hover:bg-indigo-700 transition-colors inline-flex items-center gap-1.5 cursor-pointer"
             >
               <BookOpen className="w-3.5 h-3.5" /> Aulas & Leis dos Editais
             </button>
@@ -858,7 +858,7 @@ export const PerformanceDashboard: React.FC = () => {
                 type="button"
                 onClick={() => setModalImportAberto(false)}
                 aria-label="Fechar modal de restauração"
-                className="p-1 text-slate-400 hover:text-slate-700 rounded cursor-pointer"
+                className="p-1 text-slate-500 hover:text-slate-700 rounded cursor-pointer"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -890,7 +890,7 @@ export const PerformanceDashboard: React.FC = () => {
               }}
               placeholder="Cole o código JSON aqui..."
               aria-label="Conteúdo JSON do backup"
-              className="w-full p-3 border border-slate-300 rounded-lg text-xs font-mono focus:outline-none focus:ring-1 focus:ring-slate-900"
+              className="w-full p-3 border border-slate-300 rounded-lg text-xs font-mono focus:outline-none focus:ring-1 focus:ring-indigo-600"
             />
             {erroImportacao && (
               <div
@@ -912,7 +912,7 @@ export const PerformanceDashboard: React.FC = () => {
               <button
                 type="button"
                 onClick={handleImportar}
-                className="px-4 py-2 font-bold text-white bg-slate-900 rounded-lg hover:bg-slate-800 cursor-pointer"
+                className="px-4 py-2 font-bold text-white bg-indigo-600 rounded-lg hover:bg-indigo-700 cursor-pointer"
               >
                 Restaurar Dados
               </button>

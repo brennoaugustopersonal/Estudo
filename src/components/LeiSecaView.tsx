@@ -262,7 +262,7 @@ export const LeiSecaView: React.FC = () => {
           key={chave}
           type="button"
           onClick={() => handleRevelarLacuna(chave)}
-          className="inline-flex items-center gap-1 bg-slate-900 hover:bg-indigo-700 text-white font-sans text-xs font-semibold px-2.5 py-0.5 mx-0.5 rounded transition-colors cursor-pointer align-baseline"
+          className="inline-flex items-center gap-1 bg-indigo-600 hover:bg-indigo-700 text-white font-sans text-xs font-semibold px-2.5 py-0.5 mx-0.5 rounded transition-colors cursor-pointer align-baseline"
           title="Tente lembrar o termo exato da lei e clique para revelar (+5 XP)"
         >
           <span>[ revelar termo ]</span>
@@ -321,13 +321,13 @@ export const LeiSecaView: React.FC = () => {
       {/* Barra de Busca e Filtros Semânticos */}
       <div className="bg-white border border-slate-200 rounded-xl p-4 flex flex-col lg:flex-row lg:items-center justify-between gap-3">
         <div className="relative flex-1 max-w-md">
-          <Search className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
+          <Search className="w-4 h-4 text-slate-500 absolute left-3 top-1/2 -translate-y-1/2" />
           <input
             type="search"
             value={busca}
             onChange={(e) => setBusca(e.target.value)}
             placeholder="Buscar artigo, prazo ou tema em todas as leis (ex.: 24 horas, art. 121-A, RDD)..."
-            className="w-full pl-9 pr-3 py-2 text-xs border border-slate-300 rounded-lg focus:outline-none focus:ring-1 focus:ring-slate-900"
+            className="w-full pl-9 pr-3 py-2 text-xs border border-slate-300 rounded-lg focus:outline-none focus:ring-1 focus:ring-indigo-600"
           />
         </div>
 
@@ -348,7 +348,7 @@ export const LeiSecaView: React.FC = () => {
               onClick={() => setFiltroTipo(f.id)}
               className={`px-2.5 py-1.5 rounded-md font-medium border transition-colors cursor-pointer ${
                 filtroTipo === f.id
-                  ? 'bg-slate-900 text-white border-slate-900'
+                  ? 'bg-indigo-600 text-white border-indigo-600'
                   : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-50'
               }`}
             >
@@ -372,7 +372,7 @@ export const LeiSecaView: React.FC = () => {
             </span>
           </div>
 
-          <div className="max-h-[680px] overflow-y-auto divide-y divide-slate-100">
+          <div className="max-h-56 lg:max-h-[680px] overflow-y-auto divide-y divide-slate-100">
             {diplomasOrdenados.map((dip) => {
               const ativo = dip.id === diplomaAtual.id && !busca.trim();
               const prioritario = dip.concursosAlvo.includes(concursoAtivo.id);
@@ -390,7 +390,7 @@ export const LeiSecaView: React.FC = () => {
                   }}
                   className={`w-full text-left px-4 py-3.5 transition-colors cursor-pointer ${
                     ativo
-                      ? 'bg-slate-900 text-white'
+                      ? 'bg-indigo-600 text-white'
                       : 'bg-white hover:bg-slate-50 text-slate-800'
                   }`}
                 >
@@ -398,7 +398,7 @@ export const LeiSecaView: React.FC = () => {
                     <span className="font-bold text-xs">{dip.sigla}</span>
                     <span
                       className={`text-[10px] font-mono tabular-nums ${
-                        ativo ? 'text-slate-300' : 'text-slate-500'
+                        ativo ? 'text-indigo-200' : 'text-slate-500'
                       }`}
                     >
                       {lidosDip}/{dip.artigos.length} lidos
@@ -406,17 +406,17 @@ export const LeiSecaView: React.FC = () => {
                   </div>
                   <p
                     className={`text-[11px] mt-0.5 line-clamp-2 leading-snug ${
-                      ativo ? 'text-slate-200' : 'text-slate-600'
+                      ativo ? 'text-indigo-100' : 'text-slate-600'
                     }`}
                   >
                     {dip.titulo}
                   </p>
-                  <div className="mt-1.5 flex items-center justify-between text-[10px]">
-                    <span className={ativo ? 'text-amber-300 font-semibold' : prioritario ? 'text-indigo-700 font-semibold' : 'text-slate-400'}>
+                  <div className="mt-1.5 flex items-center justify-between gap-2 text-[10px]">
+                    <span className={`shrink-0 ${ativo ? 'text-amber-300 font-semibold' : prioritario ? 'text-indigo-700 font-semibold' : 'text-slate-500'}`}>
                       {prioritario ? `● Prioritário ${concursoAtivo.sigla}` : 'Complementar'}
                     </span>
-                    <span className={ativo ? 'text-slate-400' : 'text-slate-400'}>
-                      {dip.numeroNorma.slice(0, 26)}
+                    <span className={`truncate ${ativo ? 'text-indigo-200' : 'text-slate-500'}`} title={dip.numeroNorma}>
+                      {dip.numeroNorma}
                     </span>
                   </div>
                 </button>
@@ -451,7 +451,7 @@ export const LeiSecaView: React.FC = () => {
                   setBusca('');
                   setFiltroTipo('TODOS');
                 }}
-                className="px-3.5 py-1.5 text-xs font-semibold text-white bg-slate-900 rounded-lg cursor-pointer"
+                className="px-3.5 py-1.5 text-xs font-semibold text-white bg-indigo-600 rounded-lg cursor-pointer"
               >
                 Limpar filtros da Lei Seca
               </button>
@@ -494,7 +494,7 @@ export const LeiSecaView: React.FC = () => {
                         className={`p-2 rounded-lg border transition-colors cursor-pointer ${
                           favorito
                             ? 'bg-amber-50 border-amber-300 text-amber-700'
-                            : 'bg-white border-slate-200 text-slate-400 hover:text-slate-700'
+                            : 'bg-white border-slate-200 text-slate-500 hover:text-slate-700'
                         }`}
                         title={favorito ? 'Remover dos favoritos' : 'Favoritar artigo crítico'}
                         aria-label="Favoritar artigo"
@@ -515,7 +515,7 @@ export const LeiSecaView: React.FC = () => {
                         className={`p-2 rounded-lg border transition-colors cursor-pointer ${
                           notaSalva
                             ? 'bg-indigo-50 border-indigo-200 text-indigo-700'
-                            : 'bg-white border-slate-200 text-slate-400 hover:text-slate-700'
+                            : 'bg-white border-slate-200 text-slate-500 hover:text-slate-700'
                         }`}
                         title="Anotação pessoal neste artigo"
                         aria-label="Abrir nota do artigo"
@@ -595,7 +595,7 @@ export const LeiSecaView: React.FC = () => {
                             value={rascunhoNota}
                             onChange={(e) => setRascunhoNota(e.target.value)}
                             placeholder="Anote macetes, súmulas ou erros recorrentes sobre este artigo..."
-                            className="w-full p-2.5 border border-slate-300 rounded-md bg-white text-xs focus:outline-none focus:ring-1 focus:ring-slate-900"
+                            className="w-full p-2.5 border border-slate-300 rounded-md bg-white text-xs focus:outline-none focus:ring-1 focus:ring-indigo-600"
                           />
                           <div className="flex items-center justify-end gap-2">
                             <button
@@ -611,7 +611,7 @@ export const LeiSecaView: React.FC = () => {
                                 salvarNotaArtigo(artigo.id, rascunhoNota);
                                 setNotaAbertaId(null);
                               }}
-                              className="px-3 py-1 font-semibold text-white bg-slate-900 rounded-md hover:bg-slate-800 cursor-pointer"
+                              className="px-3 py-1 font-semibold text-white bg-indigo-600 rounded-md hover:bg-indigo-700 cursor-pointer"
                             >
                               Salvar Nota
                             </button>

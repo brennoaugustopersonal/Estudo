@@ -82,7 +82,7 @@ export const EstatutoMAModule: React.FC = () => {
           ) : (
             <button
               onClick={() => concluirLicao(licaoId, AULA_ESTATUTO_MA.titulo)}
-              className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold shadow-xs transition-colors cursor-pointer"
+              className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold shadow-xs transition-colors cursor-pointer"
             >
               <Award className="w-4 h-4 text-amber-300" />
               <span>Concluir Lição (+75 XP)</span>
@@ -94,7 +94,7 @@ export const EstatutoMAModule: React.FC = () => {
       {/* 1. Tabela de Prazos Decisivos de Prova */}
       <div className="bg-white border border-slate-200 rounded-xl p-6 shadow-xs space-y-4">
         <div>
-          <span className="text-xs text-slate-400 block mb-0.5">Memória de Prova</span>
+          <span className="text-xs text-slate-500 block mb-0.5">Memória de Prova</span>
           <h3 className="text-base font-bold text-slate-900">
             Prazos Rígidos Mais Cobrados pela FSADU e Cebraspe
           </h3>
@@ -115,7 +115,7 @@ export const EstatutoMAModule: React.FC = () => {
               <p className="text-slate-600 text-[11px] leading-relaxed">
                 {item.detalheExaminador}
               </p>
-              <span className="text-[10px] font-mono text-slate-400 block pt-1 border-t border-slate-200/60">
+              <span className="text-[10px] font-mono text-slate-500 block pt-1 border-t border-slate-200/60">
                 {item.artigoLegal}
               </span>
             </div>
@@ -126,7 +126,7 @@ export const EstatutoMAModule: React.FC = () => {
       {/* 2. Simulador Interativo de Situações Funcionais */}
       <div className="bg-white border border-slate-200 rounded-xl p-6 shadow-xs space-y-4">
         <div>
-          <span className="text-xs text-slate-400 block mb-0.5">Laboratório de Casos Práticos</span>
+          <span className="text-xs text-slate-500 block mb-0.5">Laboratório de Casos Práticos</span>
           <h3 className="text-base font-bold text-slate-900">
             Simulador de Provimento, Prazos e Carreira
           </h3>
@@ -143,7 +143,7 @@ export const EstatutoMAModule: React.FC = () => {
               onClick={() => setCenarioSelecionado(idx)}
               className={`p-2.5 rounded-lg border text-left transition-colors cursor-pointer ${
                 cenarioSelecionado === idx
-                  ? 'border-slate-900 bg-slate-900 text-white font-semibold'
+                  ? 'border-indigo-600 bg-indigo-600 text-white font-semibold'
                   : 'border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-700'
               }`}
             >
@@ -166,7 +166,7 @@ export const EstatutoMAModule: React.FC = () => {
             {cenarioAtual.descricao}
           </p>
 
-          <div className="bg-slate-900 text-white p-3.5 rounded-lg space-y-1">
+          <div className="bg-indigo-600 text-white p-3.5 rounded-lg space-y-1">
             <strong className="text-amber-400 block text-xs">Questão do Examinador:</strong>
             <p className="text-slate-200">{cenarioAtual.pergunta}</p>
           </div>

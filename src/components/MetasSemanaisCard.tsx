@@ -93,7 +93,7 @@ export const MetasSemanaisCard: React.FC = () => {
           >
             <Flame
               className={`w-4 h-4 ${
-                progresso.streakAtualDias > 0 ? 'text-amber-500 fill-amber-500' : 'text-slate-400'
+                progresso.streakAtualDias > 0 ? 'text-amber-500 fill-amber-500' : 'text-slate-500'
               }`}
             />
             <span>
@@ -330,7 +330,7 @@ export const MetasSemanaisCard: React.FC = () => {
                       {dia.questoesResolvidas}Q
                     </div>
                   ) : (
-                    <div className="w-7 h-7 rounded-full bg-slate-100 text-slate-400 border border-slate-200 flex items-center justify-center text-xs">
+                    <div className="w-7 h-7 rounded-full bg-slate-100 text-slate-500 border border-slate-200 flex items-center justify-center text-xs">
                       ·
                     </div>
                   )}
@@ -366,7 +366,7 @@ export const MetasSemanaisCard: React.FC = () => {
               </div>
               <button
                 onClick={() => setModalEdicaoAberto(false)}
-                className="text-slate-400 hover:text-slate-600 p-1 rounded-lg hover:bg-slate-100 transition-colors"
+                className="text-slate-500 hover:text-slate-600 p-1 rounded-lg hover:bg-slate-100 transition-colors"
                 aria-label="Fechar"
               >
                 <X className="w-5 h-5" />
@@ -414,7 +414,7 @@ export const MetasSemanaisCard: React.FC = () => {
 
                 {/* Presets de Questões */}
                 <div className="flex items-center gap-1.5 pt-1">
-                  <span className="text-[11px] text-slate-400 mr-1">Sugestões:</span>
+                  <span className="text-[11px] text-slate-500 mr-1">Sugestões:</span>
                   {presetsQuestoes.map((qtd) => (
                     <button
                       key={qtd}
@@ -472,7 +472,7 @@ export const MetasSemanaisCard: React.FC = () => {
 
                 {/* Presets de Lições */}
                 <div className="flex items-center gap-1.5 pt-1">
-                  <span className="text-[11px] text-slate-400 mr-1">Sugestões:</span>
+                  <span className="text-[11px] text-slate-500 mr-1">Sugestões:</span>
                   {presetsLicoes.map((qtd) => (
                     <button
                       key={qtd}
@@ -534,7 +534,7 @@ export const MetasSemanaisCard: React.FC = () => {
                 </button>
                 <button
                   type="submit"
-                  className="px-4 py-2 text-xs font-bold text-white bg-slate-900 hover:bg-slate-800 rounded-lg transition-colors shadow-xs inline-flex items-center gap-1.5"
+                  className="px-4 py-2 text-xs font-bold text-white bg-indigo-600 hover:bg-indigo-700 rounded-lg transition-colors shadow-xs inline-flex items-center gap-1.5"
                 >
                   <Check className="w-4 h-4" />
                   Salvar Metas

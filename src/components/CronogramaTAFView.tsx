@@ -157,7 +157,7 @@ export const CronogramaTAFView: React.FC = () => {
             onClick={() => setSubAba('CRONOGRAMA')}
             className={`px-4 py-2 rounded-lg text-xs font-semibold inline-flex items-center gap-1.5 transition-colors cursor-pointer ${
               subAba === 'CRONOGRAMA'
-                ? 'bg-slate-900 text-white shadow-xs'
+                ? 'bg-indigo-600 text-white shadow-xs'
                 : 'text-slate-600 hover:text-slate-900'
             }`}
           >
@@ -171,7 +171,7 @@ export const CronogramaTAFView: React.FC = () => {
             onClick={() => setSubAba('TAF')}
             className={`px-4 py-2 rounded-lg text-xs font-semibold inline-flex items-center gap-1.5 transition-colors cursor-pointer ${
               subAba === 'TAF'
-                ? 'bg-slate-900 text-white shadow-xs'
+                ? 'bg-indigo-600 text-white shadow-xs'
                 : 'text-slate-600 hover:text-slate-900'
             }`}
           >
@@ -210,7 +210,7 @@ export const CronogramaTAFView: React.FC = () => {
                   onChange={(e) => atualizarConfigCronograma({ horasPorDia: Number(e.target.value) })}
                   className="w-full accent-slate-900 cursor-pointer"
                 />
-                <div className="flex justify-between text-[10px] text-slate-400 font-mono">
+                <div className="flex justify-between text-[10px] text-slate-500 font-mono">
                   <span>1h</span>
                   <span>4h</span>
                   <span>8h</span>
@@ -242,7 +242,7 @@ export const CronogramaTAFView: React.FC = () => {
                         onClick={() => alternarDiaSemana(idx)}
                         className={`px-1 py-1.5 rounded text-[11px] font-semibold border text-center transition-colors cursor-pointer ${
                           ativo
-                            ? 'bg-slate-900 text-white border-slate-900'
+                            ? 'bg-indigo-600 text-white border-indigo-600'
                             : 'bg-white text-slate-500 border-slate-200 hover:bg-slate-50'
                         }`}
                       >
@@ -328,7 +328,7 @@ export const CronogramaTAFView: React.FC = () => {
                           }
                           aria-label={concluido ? 'Desmarcar bloco concluído' : 'Marcar bloco como concluído'}
                           className={`mt-0.5 cursor-pointer transition-colors ${
-                            concluido ? 'text-emerald-700' : 'text-slate-400 hover:text-slate-900'
+                            concluido ? 'text-emerald-700' : 'text-slate-500 hover:text-slate-900'
                           }`}
                         >
                           {concluido ? (
@@ -383,7 +383,7 @@ export const CronogramaTAFView: React.FC = () => {
                             setAbaAtiva(bloco.abaDestino);
                           }
                         }}
-                        className="px-3.5 py-2 rounded-lg text-xs font-semibold text-white bg-slate-900 hover:bg-slate-800 inline-flex items-center justify-center gap-1.5 shrink-0 cursor-pointer"
+                        className="px-3.5 py-2 rounded-lg text-xs font-semibold text-white bg-indigo-600 hover:bg-indigo-700 inline-flex items-center justify-center gap-1.5 shrink-0 cursor-pointer"
                       >
                         <span>{bloco.tipo === 'TAF' ? 'Abrir TAF' : 'Iniciar Bloco'}</span>
                         <ArrowRight className="w-3.5 h-3.5" />
@@ -481,7 +481,7 @@ export const CronogramaTAFView: React.FC = () => {
                   onClick={() => definirSexoTAF('MASCULINO')}
                   className={`px-3 py-1.5 rounded-md font-semibold transition-colors cursor-pointer ${
                     estadoTAF.sexo === 'MASCULINO'
-                      ? 'bg-slate-900 text-white'
+                      ? 'bg-indigo-600 text-white'
                       : 'text-slate-600 hover:text-slate-900'
                   }`}
                 >
@@ -492,7 +492,7 @@ export const CronogramaTAFView: React.FC = () => {
                   onClick={() => definirSexoTAF('FEMININO')}
                   className={`px-3 py-1.5 rounded-md font-semibold transition-colors cursor-pointer ${
                     estadoTAF.sexo === 'FEMININO'
-                      ? 'bg-slate-900 text-white'
+                      ? 'bg-indigo-600 text-white'
                       : 'text-slate-600 hover:text-slate-900'
                   }`}
                 >
@@ -542,7 +542,7 @@ export const CronogramaTAFView: React.FC = () => {
                             ? 'text-amber-700'
                             : res.status === 'ABAIXO_MINIMO'
                             ? 'text-rose-700'
-                            : 'text-slate-400'
+                            : 'text-slate-500'
                         }`}
                       >
                         {res.status === 'APTO'
@@ -609,12 +609,12 @@ export const CronogramaTAFView: React.FC = () => {
                       }
                       placeholder={`Registrar marca em ${res.exercicio.unidadeLabel}`}
                       aria-label={`Registrar resultado de ${res.exercicio.nome}`}
-                      className="flex-1 px-3 py-1.5 text-xs font-mono border border-slate-300 rounded-lg focus:outline-none focus:ring-1 focus:ring-slate-900"
+                      className="flex-1 px-3 py-1.5 text-xs font-mono border border-slate-300 rounded-lg focus:outline-none focus:ring-1 focus:ring-indigo-600"
                     />
                     <button
                       type="button"
                       onClick={() => handleSalvarTesteTAF(res.exercicio.id)}
-                      className="px-3 py-1.5 text-xs font-semibold text-white bg-slate-900 hover:bg-slate-800 rounded-lg inline-flex items-center gap-1 cursor-pointer shrink-0"
+                      className="px-3 py-1.5 text-xs font-semibold text-white bg-indigo-600 hover:bg-indigo-700 rounded-lg inline-flex items-center gap-1 cursor-pointer shrink-0"
                     >
                       <Plus className="w-3.5 h-3.5" />
                       <span>Salvar</span>
@@ -681,7 +681,7 @@ export const CronogramaTAFView: React.FC = () => {
                       <div key={reg.id} className="py-2 flex items-center justify-between gap-2">
                         <div>
                           <span className="font-semibold text-slate-800">{ex.nome}</span>
-                          <span className="text-slate-400 ml-2 font-mono text-[11px]">
+                          <span className="text-slate-500 ml-2 font-mono text-[11px]">
                             {new Date(`${reg.dataIso}T12:00:00`).toLocaleDateString('pt-BR')}
                           </span>
                         </div>
@@ -693,7 +693,7 @@ export const CronogramaTAFView: React.FC = () => {
                             type="button"
                             onClick={() => removerTesteTAF(reg.id)}
                             aria-label="Excluir registro TAF"
-                            className="text-slate-400 hover:text-rose-600 p-1 cursor-pointer"
+                            className="text-slate-500 hover:text-rose-600 p-1 cursor-pointer"
                           >
                             <Trash2 className="w-3.5 h-3.5" />
                           </button>

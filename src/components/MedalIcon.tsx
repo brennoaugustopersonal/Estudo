@@ -26,7 +26,7 @@ export const MedalIcon: React.FC<MedalIconProps> = ({
 }) => {
   const iconProps = {
     className: `${className} ${
-      desbloqueada ? 'text-amber-500 fill-amber-100' : 'text-slate-400'
+      desbloqueada ? 'text-amber-500 fill-amber-100' : 'text-slate-500'
     }`,
   };
 

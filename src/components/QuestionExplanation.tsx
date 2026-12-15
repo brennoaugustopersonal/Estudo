@@ -123,7 +123,7 @@ export const QuestionExplanation: React.FC<QuestionExplanationProps> = ({
                 <Lightbulb className="w-3.5 h-3.5 text-amber-600" />
                 Análise alternativa por alternativa
               </span>
-              <span className="text-[10px] text-slate-400">
+              <span className="text-[10px] text-slate-500">
                 {mostrarJustificativas ? 'ocultar' : 'abrir'}
               </span>
             </button>
@@ -156,7 +156,7 @@ export const QuestionExplanation: React.FC<QuestionExplanationProps> = ({
                   busca: questao.topicoNome,
                 })
               }
-              className="px-3 py-1.5 text-[11px] font-semibold text-white bg-slate-900 hover:bg-slate-800 rounded-lg transition-colors cursor-pointer"
+              className="px-3 py-1.5 text-[11px] font-semibold text-white bg-indigo-600 hover:bg-indigo-700 rounded-lg transition-colors cursor-pointer"
             >
               Praticar este tema
             </button>
