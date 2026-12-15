@@ -1,0 +1,9 @@
+node_modules
+dist
+.git
+*.png
+!public/**/*.png
+*.log
+.env
+.env.*
+!.env.example
