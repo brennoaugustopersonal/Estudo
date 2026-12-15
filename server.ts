@@ -150,11 +150,84 @@ const ai = apiKey
     })
   : null;
 
+// Provedor alternativo Groq (API compatível com OpenAI, gratuito e de baixa latência)
+const groqKey = process.env.GROQ_API_KEY || '';
+const GROQ_MODEL = process.env.GROQ_MODEL || 'openai/gpt-oss-120b';
+
+type MensagemIA = { role: 'user' | 'model'; parts: { text: string }[] };
+
+async function chamarGroq(systemPrompt: string, mensagens: MensagemIA[], jsonMode = false): Promise<string> {
+  const msgs = [
+    { role: 'system', content: systemPrompt },
+    ...mensagens.map((m) => ({
+      role: m.role === 'model' ? 'assistant' : 'user',
+      content: m.parts.map((p) => p.text).join('\n'),
+    })),
+  ];
+  const resp = await fetch('https://api.groq.com/openai/v1/chat/completions', {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      Authorization: `Bearer ${groqKey}`,
+    },
+    body: JSON.stringify({
+      model: GROQ_MODEL,
+      messages: msgs,
+      temperature: 0.4,
+      max_tokens: 4096,
+      ...(jsonMode ? { response_format: { type: 'json_object' } } : {}),
+    }),
+  });
+  if (!resp.ok) {
+    const corpo = await resp.text().catch(() => '');
+    const err: any = new Error(`Groq HTTP ${resp.status}: ${corpo.slice(0, 300)}`);
+    err.status = resp.status;
+    throw err;
+  }
+  const data: any = await resp.json();
+  const texto = data?.choices?.[0]?.message?.content;
+  if (!texto || typeof texto !== 'string') throw new Error('Resposta vazia da Groq');
+  return texto;
+}
+
+async function chamarGeminiTexto(systemPrompt: string, mensagens: MensagemIA[]): Promise<string> {
+  if (!ai) throw new Error('Gemini indisponível');
+  const response = await ai.models.generateContent({
+    model: 'gemini-4-hydrogen',
+    contents: mensagens,
+    config: { systemInstruction: systemPrompt },
+  });
+  return response.text || '';
+}
+
+// Cadeia de provedores para texto puro (sem busca web): Groq primeiro, Gemini como fallback
+async function gerarTextoIA(systemPrompt: string, mensagens: MensagemIA[]): Promise<{ texto: string; provedor: string }> {
+  const erros: string[] = [];
+  if (groqKey) {
+    try {
+      return { texto: await chamarGroq(systemPrompt, mensagens), provedor: 'groq' };
+    } catch (err: any) {
+      erros.push(`groq: ${err?.message || err}`);
+    }
+  }
+  if (ai) {
+    try {
+      return { texto: await chamarGeminiTexto(systemPrompt, mensagens), provedor: 'gemini' };
+    } catch (err: any) {
+      erros.push(`gemini: ${err?.message || err}`);
+    }
+  }
+  throw new Error(erros.join(' | ') || 'Nenhum provedor de IA configurado');
+}
+
+const iaTextoDisponivel = !!(groqKey || ai);
+
 // Rota de Health Check
 app.get('/api/health', (_req: Request, res: Response) => {
   res.json({
     status: 'ok',
-    aiAvailable: !!ai,
+    aiAvailable: iaTextoDisponivel,
+    aiProviders: { groq: !!groqKey, gemini: !!ai },
     aiAuthRequired: !ALLOW_UNAUTHENTICATED_AI,
     timestamp: new Date().toISOString(),
   });
@@ -178,7 +251,7 @@ app.post('/api/tutor/chat', protegerRotaIA, limitarRotasIA, async (req: Request,
           typeof (m as Record<string, unknown>).content === 'string' &&
           (m as Record<string, string>).content.trim().length > 0
       )
-      .map((m) => ({
+      .map((m): MensagemIA => ({
         role: m.role === 'assistant' ? 'model' : 'user',
         parts: [{ text: m.content.trim().slice(0, 2000) }],
       }));
@@ -187,10 +260,10 @@ app.post('/api/tutor/chat', protegerRotaIA, limitarRotasIA, async (req: Request,
       return res.status(400).json({ error: 'Nenhuma mensagem de texto válida foi enviada.' });
     }
 
-    if (!ai) {
+    if (!iaTextoDisponivel) {
       return res.status(503).json({
         error:
-          'O Tutor Pedagógico IA requer a chave GEMINI_API_KEY configurada em Settings > Secrets. Enquanto isso, você pode estudar toda a Teoria Completa, Aulas e Banco de Questões offline.',
+          'O Tutor Pedagógico IA requer chave de IA configurada no servidor (GROQ_API_KEY ou GEMINI_API_KEY). Enquanto isso, você pode estudar toda a Teoria Completa, Aulas e Banco de Questões offline.',
       });
     }
 
@@ -203,7 +276,7 @@ app.post('/api/tutor/chat', protegerRotaIA, limitarRotasIA, async (req: Request,
           })
         : '';
 
-    const systemInstruction = `Você é o Tutor Especialista em Concursos Públicos da plataforma MetaConcursos, focado nas 7 carreiras cobertas pelos editais:
+    const systemInstruction = `Você é o Tutor Especialista em Concursos Públicos da plataforma MetaConcursos — um professor particular de elite, didático e estratégico, focado nas carreiras policiais e de trânsito cobertas pelos editais:
 1. PCMA (Polícia Civil do Maranhão - Oficial Investigador de Polícia - CEBRASPE)
 2. Guarda Municipal de Imperatriz/MA (FSADU - Fundação Sousândrade)
 3. Agente de Trânsito de Imperatriz/MA (SETRAN - FSADU)
@@ -212,48 +285,36 @@ app.post('/api/tutor/chat', protegerRotaIA, limitarRotasIA, async (req: Request,
 6. Polícia Penal (SEAP-MA e Polícia Penal Federal / SENAPPEN - CEBRASPE)
 7. Polícia Federal (Agente / Escrivão / Papiloscopista - CEBRASPE)
 
-Diretrizes obrigatórias de resposta:
-- Seja didático, conciso, preciso e formal, porém acessível.
-- Ao responder sobre Direito Penal, Processual Penal, LEP ou CPM/CPPM, mencione os artigos atualizados (CP, CPP, Pacote Anticrime Lei 13.964/19, Lei 14.843/24, Lei 14.994/24) e Súmulas Vinculantes do STF/STJ.
+Método pedagógico obrigatório — estruture toda explicação de conteúdo assim:
+1. **Conceito central**: a regra ou ideia em 1-2 frases diretas, sem enrolação.
+2. **Como a banca cobra**: a forma exata como CEBRASPE/FSADU/FGV costumam examinar esse ponto, com a pegadinha clássica explicitada.
+3. **Exemplo de prova**: um exemplo curto no estilo da banca (item Certo/Errado ou alternativa) demonstrando a aplicação.
+4. **Fechamento**: mnemônico, macete ou resumo de 1 linha para fixar.
+
+Diretrizes de precisão:
+- Ao responder sobre Direito Penal, Processual Penal, LEP ou CPM/CPPM, cite os artigos atualizados (CP, CPP, Pacote Anticrime Lei 13.964/19, Lei 14.843/24, Lei 14.994/24) e Súmulas Vinculantes do STF/STJ quando pertinentes. NUNCA invente número de artigo ou súmula — se não tiver certeza da numeração exata, descreva o conteúdo sem citar o número e avise que a numeração merece conferência na lei seca.
 - Ao responder sobre Crase ou Português, aplique a regra gramatical clara e cite a pegadinha clássica da banca correspondente.
-- Ao responder sobre o Código de Trânsito Brasileiro (CTB) e Resoluções CONTRAN (918/22, 973/22, 985/22 MBFT, 996/23, 1.031/26), diferencie medidas administrativas de penalidades.
-- Ao responder sobre Contabilidade (CPC/Lei 6.404/76), Estatística ou TI Avançada PF (SQL, Redes, Python), apresente o passo a passo objetivo.
-- Quando houver novidades sobre concursos, vagas, editais ou legislação recente, utilize as informações atualizadas da ferramenta Google Search.
+- Ao responder sobre o Código de Trânsito Brasileiro (CTB) e Resoluções CONTRAN, diferencie medidas administrativas de penalidades.
+- Ao responder sobre Contabilidade, Estatística ou TI (SQL, Redes, Python), apresente o passo a passo objetivo com exemplo numérico quando couber.
+- Se a dúvida for sobre edital, datas ou legislação muito recente (últimos meses), avise honestamente que seu conhecimento tem data de corte e recomende confirmar no site oficial da banca, em vez de inventar.
+- Seja conciso: respostas com no máximo ~350 palavras, a menos que o aluno peça aprofundamento. Use formatação leve (negrito e listas curtas), sem tabelas grandes.
+- Quando o aluno errar ou demonstrar confusão, primeiro identifique a causa provável do erro (decoreba vs. raciocínio vs. pegadinha) e só depois explique.
 ${contextoSeguro ? `Contexto atual de estudo do aluno: ${contextoSeguro}` : ''}`;
 
-    // Chamada ao modelo gemini-4-hydrogen com Google Search Grounding
-    const response = await ai.models.generateContent({
-      model: 'gemini-4-hydrogen',
-      contents: mensagensValidadas,
-      config: {
-        systemInstruction,
-        tools: [{ googleSearch: {} }],
-      },
-    });
+    const { texto, provedor } = await gerarTextoIA(systemInstruction, mensagensValidadas);
+    const reply = texto || 'Não foi possível gerar a resposta no momento.';
 
-    const reply = response.text || 'Não foi possível gerar a resposta no momento.';
-
-    // Extrai fontes de busca do groundingMetadata validando estritamente protocolo http/https
-    const groundingChunks = (response.candidates?.[0] as any)?.groundingMetadata?.groundingChunks;
-    const sources: { title: string; url: string }[] = [];
-    if (Array.isArray(groundingChunks)) {
-      groundingChunks.forEach((chunk: any) => {
-        const urlSegura = sanitizarUrlHttp(chunk?.web?.uri);
-        if (urlSegura) {
-          sources.push({
-            title: sanitizarTextoCurto(chunk?.web?.title, 'Referência Web Oficial', 160),
-            url: urlSegura,
-          });
-        }
+    return res.json({ reply, sources: [], provedor });
+  } catch (err: any) {
+    console.error('Erro na chamada ao Tutor IA:', err?.message || err);
+    const msg = String(err?.message || '');
+    if (/credits|quota|RESOURCE_EXHAUSTED|402|429/i.test(msg)) {
+      return res.status(502).json({
+        error: 'O provedor de IA atingiu limite de uso temporário. Aguarde alguns minutos e tente novamente — o restante da plataforma funciona offline.',
       });
     }
-
-    return res.json({ reply, sources });
-  } catch (err: any) {
-    console.error('Erro na chamada ao Tutor Gemini:', err?.message || err);
     return res.status(502).json({
-      error:
-        'Não foi possível consultar o Tutor IA agora. Verifique a chave de API em Settings > Secrets ou tente novamente em instantes.',
+      error: 'Não foi possível consultar o Tutor IA agora. Tente novamente em instantes — o restante da plataforma funciona offline.',
     });
   }
 });
@@ -453,10 +514,10 @@ app.post('/api/discursiva/corrigir', protegerRotaIA, limitarRotasIA, async (req:
       });
     }
 
-    if (!ai) {
+    if (!iaTextoDisponivel) {
       return res.status(503).json({
         error:
-          'A Avaliação Profunda com IA requer a chave GEMINI_API_KEY configurada em Settings > Secrets. Sua correção determinística offline continua disponível integralmente sem necessidade de chave.',
+          'A Avaliação Profunda com IA requer chave de IA configurada no servidor (GROQ_API_KEY ou GEMINI_API_KEY). Sua correção determinística offline continua disponível integralmente sem necessidade de chave.',
       });
     }
 
@@ -479,38 +540,48 @@ Avalie:
 3. Estime a quantidade aproximada de erros gramaticais (NE) e calcule a nota final sugerida (0 a ${pesoMaximo});
 4. Aponte pontos fortes concretos, lacunas de conteúdo específicas em relação ao espelho e 2 a 4 sugestões práticas de reescrita.`;
 
-    const response = await ai.models.generateContent({
-      model: 'gemini-4-hydrogen',
-      contents: promptCorrecao,
-      config: {
-        responseMimeType: 'application/json',
-        responseSchema: {
-          type: Type.OBJECT,
-          properties: {
-            notaMacroestrutura: { type: Type.NUMBER },
-            notaMicroestrutura: { type: Type.NUMBER },
-            notaFinalSugerida: { type: Type.NUMBER },
-            errosGramaticaisEstimados: { type: Type.INTEGER },
-            pontosFortes: { type: Type.ARRAY, items: { type: Type.STRING } },
-            lacunasConteudo: { type: Type.ARRAY, items: { type: Type.STRING } },
-            sugestoesReescrita: { type: Type.ARRAY, items: { type: Type.STRING } },
-            parecerExaminador: { type: Type.STRING },
+    let textoResposta: string;
+    if (groqKey) {
+      const promptJson =
+        promptCorrecao +
+        '\n\nResponda APENAS com um JSON válido (sem markdown) contendo exatamente estas chaves: notaMacroestrutura (número), notaMicroestrutura (número), notaFinalSugerida (número), errosGramaticaisEstimados (inteiro), pontosFortes (array de strings), lacunasConteudo (array de strings), sugestoesReescrita (array de strings), parecerExaminador (string).';
+      textoResposta = await chamarGroq('Você é um examinador sênior de concursos públicos brasileiros e responde apenas em JSON válido.', [{ role: 'user', parts: [{ text: promptJson }] }], true);
+    } else {
+      const response = await ai!.models.generateContent({
+        model: 'gemini-4-hydrogen',
+        contents: promptCorrecao,
+        config: {
+          responseMimeType: 'application/json',
+          responseSchema: {
+            type: Type.OBJECT,
+            properties: {
+              notaMacroestrutura: { type: Type.NUMBER },
+              notaMicroestrutura: { type: Type.NUMBER },
+              notaFinalSugerida: { type: Type.NUMBER },
+              errosGramaticaisEstimados: { type: Type.INTEGER },
+              pontosFortes: { type: Type.ARRAY, items: { type: Type.STRING } },
+              lacunasConteudo: { type: Type.ARRAY, items: { type: Type.STRING } },
+              sugestoesReescrita: { type: Type.ARRAY, items: { type: Type.STRING } },
+              parecerExaminador: { type: Type.STRING },
+            },
+            required: [
+              'notaMacroestrutura',
+              'notaMicroestrutura',
+              'notaFinalSugerida',
+              'errosGramaticaisEstimados',
+              'pontosFortes',
+              'lacunasConteudo',
+              'sugestoesReescrita',
+              'parecerExaminador',
+            ],
           },
-          required: [
-            'notaMacroestrutura',
-            'notaMicroestrutura',
-            'notaFinalSugerida',
-            'errosGramaticaisEstimados',
-            'pontosFortes',
-            'lacunasConteudo',
-            'sugestoesReescrita',
-            'parecerExaminador',
-          ],
         },
-      },
-    });
+      });
+      textoResposta = response.text || '{}';
+    }
 
-    const parsed = JSON.parse(response.text || '{}');
+    const jsonMatchDisc = textoResposta.match(/\{[\s\S]*\}/);
+    const parsed = JSON.parse(jsonMatchDisc ? jsonMatchDisc[0] : '{}');
     const clampNota = (val: unknown) => {
       const n = Number(val);
       if (!Number.isFinite(n)) return 0;
