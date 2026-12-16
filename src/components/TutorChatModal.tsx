@@ -20,6 +20,51 @@ interface MensagemChat {
   timestamp: string;
 }
 
+// Renderizador leve de markdown inline: **negrito**, *itálico* e `código`.
+// Não usa dangerouslySetInnerHTML — apenas elementos React seguros.
+function renderizarMarkdownLeve(texto: string): React.ReactNode {
+  const linhas = texto.split('\n');
+  return linhas.map((linha, idxLinha) => {
+    const partes: React.ReactNode[] = [];
+    // Regex segmentada: **bold** | *italic* | `code`
+    const regex = /(\*\*[^*]+\*\*|\*[^*\n]+\*|`[^`\n]+`)/g;
+    let ultimo = 0;
+    let match: RegExpExecArray | null;
+    let chave = 0;
+    while ((match = regex.exec(linha)) !== null) {
+      if (match.index > ultimo) {
+        partes.push(linha.slice(ultimo, match.index));
+      }
+      const trecho = match[0];
+      if (trecho.startsWith('**')) {
+        partes.push(
+          <strong key={chave++} className="font-bold">
+            {trecho.slice(2, -2)}
+          </strong>
+        );
+      } else if (trecho.startsWith('`')) {
+        partes.push(
+          <code key={chave++} className="px-1 py-0.5 rounded bg-slate-100 text-slate-800 font-mono text-[11px]">
+            {trecho.slice(1, -1)}
+          </code>
+        );
+      } else {
+        partes.push(<em key={chave++}>{trecho.slice(1, -1)}</em>);
+      }
+      ultimo = match.index + trecho.length;
+    }
+    if (ultimo < linha.length) {
+      partes.push(linha.slice(ultimo));
+    }
+    return (
+      <React.Fragment key={idxLinha}>
+        {partes}
+        {idxLinha < linhas.length - 1 ? '\n' : null}
+      </React.Fragment>
+    );
+  });
+}
+
 interface TutorChatModalProps {
   aberto: boolean;
   aoFechar: () => void;
@@ -186,10 +231,10 @@ export const TutorChatModal: React.FC<TutorChatModalProps> = ({ aberto, aoFechar
                   Tutor Pedagógico IA
                 </h3>
                 <span className="text-[11px] font-medium text-emerald-300">
-                  · Grounding com Google Search
+                  · IA rápida via Groq
                 </span>
               </div>
-              <p className="text-[11px] text-slate-300">
+              <p className="text-[11px] text-indigo-200">
                 Foco: {concursoAtivo.sigla} · {concursoAtivo.cargo} ({concursoAtivo.banca})
               </p>
             </div>
@@ -198,7 +243,7 @@ export const TutorChatModal: React.FC<TutorChatModalProps> = ({ aberto, aoFechar
           <button
             type="button"
             onClick={aoFechar}
-            className="p-1.5 rounded-lg text-slate-500 hover:text-white hover:bg-indigo-700 transition-colors cursor-pointer"
+            className="p-1.5 rounded-lg text-indigo-200 hover:text-white hover:bg-indigo-700 transition-colors cursor-pointer"
             aria-label="Fechar Tutor"
           >
             <X className="w-5 h-5" />
@@ -229,7 +274,7 @@ export const TutorChatModal: React.FC<TutorChatModalProps> = ({ aberto, aoFechar
                   }`}
                 >
                   <div className="whitespace-pre-line leading-relaxed font-normal">
-                    {msg.content}
+                    {renderizarMarkdownLeve(msg.content)}
                   </div>
 
                   {/* Fontes de Grounding (Google Search) */}

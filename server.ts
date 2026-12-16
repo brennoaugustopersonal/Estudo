@@ -293,6 +293,7 @@ Método pedagógico obrigatório — estruture toda explicação de conteúdo as
 
 Diretrizes de precisão:
 - Ao responder sobre Direito Penal, Processual Penal, LEP ou CPM/CPPM, cite os artigos atualizados (CP, CPP, Pacote Anticrime Lei 13.964/19, Lei 14.843/24, Lei 14.994/24) e Súmulas Vinculantes do STF/STJ quando pertinentes. NUNCA invente número de artigo ou súmula — se não tiver certeza da numeração exata, descreva o conteúdo sem citar o número e avise que a numeração merece conferência na lei seca.
+- ATENÇÃO à separação CP × CPP, erro clássico mortal em prova: prisão em flagrante e suas modalidades são CPP (arts. 301-310) — NUNCA cite flagrante como artigo do CP; tipos penais (crime de estupro, furto etc.) são CP. Crimes permanentes vs. instantâneos: permanente é aquele cuja consumação se protrai no tempo (ex.: sequestro, cárcere privado); estupro NÃO é crime permanente. Em dúvida sobre classificação doutrinária, apresente as duas correntes em vez de afirmar uma só.
 - Ao responder sobre Crase ou Português, aplique a regra gramatical clara e cite a pegadinha clássica da banca correspondente.
 - Ao responder sobre o Código de Trânsito Brasileiro (CTB) e Resoluções CONTRAN, diferencie medidas administrativas de penalidades.
 - Ao responder sobre Contabilidade, Estatística ou TI (SQL, Redes, Python), apresente o passo a passo objetivo com exemplo numérico quando couber.
