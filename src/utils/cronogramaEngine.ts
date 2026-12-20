@@ -4,6 +4,9 @@ import {
   ConfiguracaoCronograma,
   ProgressoLeiSeca,
 } from '../types/autonomy';
+import { resolverLinksTopicoEdital } from './editalLinks';
+import { calcularDominioDisciplinasEdital } from './bancaEditalIntelligence';
+import { formatarDataIsoLocal, obterDiasDaSemana } from './goals';
 
 export const CONFIG_CRONOGRAMA_PADRAO: ConfiguracaoCronograma = {
   horasPorDia: 3,
@@ -26,6 +29,10 @@ export const NOMES_DIAS_SEMANA = [
 export interface DisciplinaPrioridade {
   disciplinaId: string;
   disciplinaNome: string;
+  teoriaModuloId?: string;
+  teoriaTopicoId?: string;
+  questoesDisciplinaId: string;
+  questoesOutrasCarreiras: boolean;
   pesoEdital: number;
   taxaAcerto: number | null;
   totalTentativas: number;
@@ -39,22 +46,18 @@ export function calcularPrioridadesDisciplinas(params: {
   todasQuestoes: Questao[];
 }): DisciplinaPrioridade[] {
   const { concurso, tentativas, todasQuestoes } = params;
-  const mapaQuestoes = new Map(todasQuestoes.map((q) => [q.id, q]));
-
-  const statsPorDisc = new Map<string, { total: number; acertos: number }>();
-  tentativas.forEach((t) => {
-    const q = mapaQuestoes.get(t.questaoId);
-    if (!q) return;
-    const atual = statsPorDisc.get(q.disciplinaId) || { total: 0, acertos: 0 };
-    atual.total += 1;
-    if (t.acertou) atual.acertos += 1;
-    statsPorDisc.set(q.disciplinaId, atual);
-  });
+  const dominio = calcularDominioDisciplinasEdital(concurso, todasQuestoes, tentativas);
+  const disciplinasCarreira = new Set<string>();
+  for (const q of todasQuestoes) {
+    if (q.concursoAlvo.includes(concurso.id)) disciplinasCarreira.add(q.disciplinaId);
+  }
 
   return concurso.disciplinas
     .map((d) => {
-      const st = statsPorDisc.get(d.id);
-      const taxaAcerto = st && st.total > 0 ? Math.round((st.acertos / st.total) * 100) : null;
+      const links = d.topicos.map(t => resolverLinksTopicoEdital(concurso.id, d.id, t));
+      const ids = [...links.map(link => link.questoesDisciplinaId), d.id];
+      const questoesDisciplinaId = ids.find(id => disciplinasCarreira.has(id)) ?? ids[0];
+      const { taxaAcerto, resolvidas: total } = dominio[d.id];
       const pesoEdital = Math.round((d.peso || 1) * (d.questoesQtd || 10));
 
       // Multiplicador de fraqueza: quanto menor o acerto (ou se nunca praticou), maior a prioridade
@@ -64,7 +67,7 @@ export function calcularPrioridadesDisciplinas(params: {
       if (taxaAcerto !== null) {
         if (taxaAcerto < 55) {
           multFraqueza = 1.85;
-          motivo = `Ponto crítico: aproveitamento de ${taxaAcerto}% em ${st!.total} questões. Requer reforço imediato.`;
+          motivo = `Ponto crítico: aproveitamento de ${taxaAcerto}% em ${total} questões. Requer reforço imediato.`;
         } else if (taxaAcerto < 75) {
           multFraqueza = 1.35;
           motivo = `Em evolução (${taxaAcerto}% de acerto). Consolidar teoria + bateria focada.`;
@@ -77,9 +80,13 @@ export function calcularPrioridadesDisciplinas(params: {
       return {
         disciplinaId: d.id,
         disciplinaNome: d.nome,
+        teoriaModuloId: links[0]?.teoriaModuloId,
+        teoriaTopicoId: links[0]?.teoriaTopicoId,
+        questoesDisciplinaId,
+        questoesOutrasCarreiras: !disciplinasCarreira.has(questoesDisciplinaId),
         pesoEdital,
         taxaAcerto,
-        totalTentativas: st?.total || 0,
+        totalTentativas: total,
         scorePrioridade: Math.round(pesoEdital * multFraqueza * 10) / 10,
         motivo,
       };
@@ -94,9 +101,12 @@ export function gerarCronogramaSemanalAdaptativo(params: {
   todasQuestoes: Questao[];
   itensRevisao: ItemRevisaoEspacada[];
   progressoLeiSeca: ProgressoLeiSeca;
+  hoje?: Date;
 }): {
   prioridades: DisciplinaPrioridade[];
   blocosPorDia: Record<number, BlocoEstudoDia[]>;
+  datasPorDia: Record<number, string>;
+  avisosPorDia: Record<number, string>;
   diasRestantesProva: number | null;
   revisoesVencidasHoje: number;
 } {
@@ -108,18 +118,23 @@ export function gerarCronogramaSemanalAdaptativo(params: {
     todasQuestoes,
   });
 
-  const hojeIso = new Date().toISOString().split('T')[0];
+  const hoje = params.hoje ?? new Date();
+  const hojeIso = formatarDataIsoLocal(hoje);
+  const semana = obterDiasDaSemana(hoje);
+  const datasPorDia = Object.fromEntries(semana.map(d => [d.getDay(), formatarDataIsoLocal(d)]));
+  const avisosPorDia: Record<number, string> = {};
   const revisoesVencidasHoje = itensRevisao.filter(
     (item) => item.proximaRevisaoData <= hojeIso
   ).length;
 
   let diasRestantesProva: number | null = null;
   if (config.dataProvaAlvo) {
-    const diffMs = new Date(`${config.dataProvaAlvo}T00:00:00`).getTime() - new Date(`${hojeIso}T00:00:00`).getTime();
-    diasRestantesProva = Math.max(0, Math.ceil(diffMs / (1000 * 3600 * 24)));
+    const diffMs = Date.parse(config.dataProvaAlvo) - Date.parse(hojeIso);
+    if (Number.isFinite(diffMs)) diasRestantesProva = Math.max(0, diffMs / 86_400_000);
   }
 
-  const diasAtivos = config.diasSemanaAtivos.length > 0 ? config.diasSemanaAtivos : [1, 2, 3, 4, 5, 6];
+  const diasAtivos = semana.map(d => d.getDay()).filter(d => config.diasSemanaAtivos.includes(d));
+  if (!diasAtivos.length) diasAtivos.push(...CONFIG_CRONOGRAMA_PADRAO.diasSemanaAtivos);
   const minutosTotaisDia = Math.max(60, Math.min(480, Math.round(config.horasPorDia * 60)));
   const blocosPorDia: Record<number, BlocoEstudoDia[]> = {
     0: [],
@@ -137,6 +152,10 @@ export function gerarCronogramaSemanalAdaptativo(params: {
       return {
         disciplinaId: 'geral',
         disciplinaNome: 'Disciplinas do Edital',
+        teoriaModuloId: undefined,
+        teoriaTopicoId: undefined,
+        questoesDisciplinaId: undefined,
+        questoesOutrasCarreiras: false,
         motivo: 'Ciclo geral do concurso ativo.',
         taxaAcerto: null,
         scorePrioridade: 10,
@@ -148,6 +167,7 @@ export function gerarCronogramaSemanalAdaptativo(params: {
   };
 
   const ultimoDiaAtivo = diasAtivos[diasAtivos.length - 1];
+  let cursorAtividade = 0;
 
   diasAtivos.forEach((diaSemana, idxDia) => {
     const blocos: BlocoEstudoDia[] = [];
@@ -175,7 +195,11 @@ export function gerarCronogramaSemanalAdaptativo(params: {
 
     // 2. Dia de Simulado + Discursiva (último dia ativo da semana)
     if (diaSemana === ultimoDiaAtivo && diasAtivos.length >= 4) {
-      const minSim = Math.min(Math.max(45, Math.round(minutosRestantes * 0.6)), minutosRestantes);
+      const cabeDiscursiva = config.incluirDiscursiva && minutosRestantes >= 45 + 30;
+      const minSim = cabeDiscursiva ? Math.round(minutosRestantes * 0.6) : minutosRestantes;
+      if (config.incluirDiscursiva && !cabeDiscursiva) {
+        avisosPorDia[diaSemana] = 'Discursiva adiada. Após a revisão, são necessários 45 min de simulado e 30 min de redação.';
+      }
       blocos.push({
         id: `crono-${concurso.id}-d${diaSemana}-simulado`,
         diaSemana,
@@ -190,7 +214,7 @@ export function gerarCronogramaSemanalAdaptativo(params: {
       });
       minutosRestantes -= minSim;
 
-      if (config.incluirDiscursiva && minutosRestantes >= 30) {
+      if (cabeDiscursiva) {
         blocos.push({
           id: `crono-${concurso.id}-d${diaSemana}-discursiva`,
           diaSemana,
@@ -203,69 +227,88 @@ export function gerarCronogramaSemanalAdaptativo(params: {
           motivoAdaptativo: 'Prática semanal de 20–30 linhas com correção objetiva pelo espelho oficial.',
           abaDestino: 'discursiva',
         });
-        minutosRestantes = 0;
       }
     } else {
-      // 3. Bloco de Lei Seca Ativa (Modo Lacuna) — 25 a 35 min
-      const minLei = Math.min(35, Math.max(20, Math.round(minutosRestantes * 0.25)));
-      const artigosLidosCount = progressoLeiSeca.artigosLidos.length;
-      blocos.push({
-        id: `crono-${concurso.id}-d${diaSemana}-leiseca`,
-        diaSemana,
-        diaLabel,
-        tipo: 'LEI_SECA',
-        titulo: 'Lei Seca Grifada + Modo Lacuna',
-        disciplinaNome: `Vade Mecum ${concurso.sigla}`,
-        duracaoMinutos: minLei,
-        prioridade: artigosLidosCount < 10 ? 'CRITICA' : 'ALTA',
-        motivoAdaptativo:
-          artigosLidosCount < 10
-            ? artigosLidosCount === 1
-              ? 'Apenas 1 artigo marcado como lido. Literalidade legal responde por alta parcela da prova.'
-              : `Apenas ${artigosLidosCount} artigos marcados como lidos. Literalidade legal responde por alta parcela da prova.`
-            : 'Mantenha leitura diária de prazos, exceções e pegadinhas no Modo Lacuna.',
-        abaDestino: 'lei-seca',
-      });
-      minutosRestantes -= minLei;
+      // Reserve o treino antes de repartir o saldo entre os blocos de estudo.
+      const minTAF = config.incluirTAF && idxDia % 2 === 0 ? 30 : 0;
+      const saldo = minutosRestantes - minTAF;
+      let minLei = Math.min(35, Math.max(20, Math.round(saldo * 0.25)));
+      let minTeoria = Math.max(25, Math.round((saldo - minLei) * 0.45));
+      let minQuestoes = saldo - minLei - minTeoria;
 
-      // 4. Bloco Principal: Teoria + Questões da Disciplina Prioritária
-      const discA = proximaDisc();
-      const minTeoria = Math.max(25, Math.round(minutosRestantes * 0.45));
-      blocos.push({
-        id: `crono-${concurso.id}-d${diaSemana}-teoria-${discA.disciplinaId}`,
-        diaSemana,
-        diaLabel,
-        tipo: 'TEORIA',
-        titulo: `Teoria Aprofundada: ${discA.disciplinaNome}`,
-        disciplinaNome: discA.disciplinaNome,
-        duracaoMinutos: minTeoria,
-        prioridade: discA.taxaAcerto !== null && discA.taxaAcerto < 60 ? 'CRITICA' : 'ALTA',
-        motivoAdaptativo: discA.motivo,
-        abaDestino: 'teoria',
-      });
-      minutosRestantes -= minTeoria;
+      if (saldo < 20 + 25 + 20) {
+        // Em dias curtos, alterne uma ou duas atividades em vez de criar sobras de poucos minutos.
+        const minutos = [0, 0, 0];
+        const quantidade = saldo >= 40 ? 2 : 1;
+        minutos[cursorAtividade++ % 3] = Math.ceil(saldo / quantidade);
+        if (quantidade === 2) minutos[cursorAtividade++ % 3] = Math.floor(saldo / 2);
+        [minTeoria, minQuestoes, minLei] = minutos;
+        const adiadas = ['Teoria', 'Questões', 'Lei Seca'].filter((_, i) => !minutos[i]);
+        avisosPorDia[diaSemana] = `Rodízio para respeitar a carga diária. Atividades adiadas: ${adiadas.join(' e ')}.`;
+      }
 
-      // 5. Bateria de Questões (Disciplina A ou B se sobrar tempo)
-      const discB = minutosRestantes >= 45 ? proximaDisc() : discA;
-      const minQuestoes = Math.max(20, minutosRestantes - (config.incluirTAF && idxDia % 2 === 0 ? 30 : 0));
-      if (minQuestoes >= 15) {
+      if (minLei) {
+        const artigosLidosCount = progressoLeiSeca.artigosLidos.length;
+        blocos.push({
+          id: `crono-${concurso.id}-d${diaSemana}-leiseca`,
+          diaSemana,
+          diaLabel,
+          tipo: 'LEI_SECA',
+          titulo: 'Lei Seca Grifada + Modo Lacuna',
+          disciplinaNome: `Vade Mecum ${concurso.sigla}`,
+          duracaoMinutos: minLei,
+          prioridade: artigosLidosCount < 10 ? 'CRITICA' : 'ALTA',
+          motivoAdaptativo:
+            artigosLidosCount < 10
+              ? artigosLidosCount === 1
+                ? 'Apenas 1 artigo marcado como lido. Literalidade legal responde por alta parcela da prova.'
+                : `Apenas ${artigosLidosCount} artigos marcados como lidos. Literalidade legal responde por alta parcela da prova.`
+              : 'Mantenha leitura diária de prazos, exceções e pegadinhas no Modo Lacuna.',
+          abaDestino: 'lei-seca',
+        });
+      }
+
+      const discA = minTeoria || minQuestoes ? proximaDisc() : null;
+      if (discA && minTeoria) {
+        blocos.push({
+          id: `crono-${concurso.id}-d${diaSemana}-teoria-${discA.disciplinaId}`,
+          diaSemana,
+          diaLabel,
+          tipo: 'TEORIA',
+          titulo: `Teoria Aprofundada: ${discA.disciplinaNome}`,
+          disciplinaNome: discA.disciplinaNome,
+          disciplinaId: discA.disciplinaId,
+          teoriaModuloId: discA.teoriaModuloId,
+          teoriaTopicoId: discA.teoriaTopicoId,
+          duracaoMinutos: minTeoria,
+          prioridade: discA.taxaAcerto !== null && discA.taxaAcerto < 60 ? 'CRITICA' : 'ALTA',
+          motivoAdaptativo: discA.motivo,
+          abaDestino: 'teoria',
+        });
+      }
+
+      if (discA && minQuestoes) {
+        const discB = minTeoria && minQuestoes >= 45 ? proximaDisc() : discA;
         blocos.push({
           id: `crono-${concurso.id}-d${diaSemana}-questoes-${discB.disciplinaId}`,
           diaSemana,
           diaLabel,
           tipo: 'QUESTOES',
-          titulo: `Bateria de Questões (${concurso.banca.split(' ')[0]}): ${discB.disciplinaNome}`,
+          titulo: `Bateria de Questões: ${discB.disciplinaNome}`,
           disciplinaNome: discB.disciplinaNome,
+          disciplinaId: discB.disciplinaId,
+          questoesDisciplinaId: discB.questoesDisciplinaId,
+          questoesOutrasCarreiras: discB.questoesOutrasCarreiras,
           duracaoMinutos: minQuestoes,
           prioridade: 'ALTA',
-          motivoAdaptativo: `Fixação ativa de ${discB.disciplinaNome} com classificação de erro imediata.`,
+          motivoAdaptativo: discB.questoesOutrasCarreiras
+            ? 'Treino desta disciplina com questões de outras carreiras.'
+            : `Fixação ativa de ${discB.disciplinaNome} com classificação de erro imediata.`,
           abaDestino: 'questoes',
         });
-        minutosRestantes -= minQuestoes;
       }
 
-      // 6. Bloco TAF (3x por semana em dias alternados)
-      if (config.incluirTAF && idxDia % 2 === 0) {
+      if (minTAF) {
         blocos.push({
           id: `crono-${concurso.id}-d${diaSemana}-taf`,
           diaSemana,
@@ -273,9 +316,9 @@ export function gerarCronogramaSemanalAdaptativo(params: {
           tipo: 'TAF',
           titulo: `Treino Físico TAF (${concurso.sigla})`,
           disciplinaNome: 'Condicionamento Físico',
-          duracaoMinutos: Math.max(30, minutosRestantes),
+          duracaoMinutos: minTAF,
           prioridade: 'NORMAL',
-          motivoAdaptativo: '3 sessões semanais consistentes evitam reprovação eliminatória na etapa física.',
+          motivoAdaptativo: 'Acompanhe suas marcas e confira as exigências do edital vigente.',
           abaDestino: 'cronograma',
         });
       }
@@ -287,6 +330,8 @@ export function gerarCronogramaSemanalAdaptativo(params: {
   return {
     prioridades,
     blocosPorDia,
+    datasPorDia,
+    avisosPorDia,
     diasRestantesProva,
     revisoesVencidasHoje,
   };
