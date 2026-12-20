@@ -30,6 +30,10 @@ import {
   obterMetaRitmo,
   type RegistroTempoItem,
 } from '../utils/tempoQuestoes';
+import {
+  filtrarQuestoesPorEstadoEstudo,
+  type FiltroEstadoQuestao,
+} from '../utils/simuladoQuestoesIntelligence';
 
 export const QuestionSolverView: React.FC = () => {
   const {
@@ -42,12 +46,15 @@ export const QuestionSolverView: React.FC = () => {
     questoesPreset,
     setQuestoesPreset,
     todasQuestoes,
+    tentativas,
   } = useApp();
 
   // Filtros
   const [filtroConcurso, setFiltroConcurso] = useState<string>(questoesPreset?.concursoId || concursoAtivoId);
   const [filtroBanca, setFiltroBanca] = useState<string>('TODAS');
   const [filtroTipo, setFiltroTipo] = useState<string>('TODOS');
+  const [filtroEstado, setFiltroEstado] = useState<FiltroEstadoQuestao>('TODOS');
+  const [alternativasRiscadas, setAlternativasRiscadas] = useState<Record<string, boolean>>({});
   const [filtroDisciplina, setFiltroDisciplina] = useState<string>(questoesPreset?.disciplinaId || 'TODAS');
   const [termoBusca, setTermoBusca] = useState<string>(questoesPreset?.busca || '');
   const [sementeEmbaralhar, setSementeEmbaralhar] = useState<number>(0);
@@ -151,9 +158,10 @@ export const QuestionSolverView: React.FC = () => {
       return true;
     });
 
-    if (sementeEmbaralhar === 0) return base;
+    const filtradasPorEstado = filtrarQuestoesPorEstadoEstudo(base, tentativas, filtroEstado);
+    if (sementeEmbaralhar === 0) return filtradasPorEstado;
 
-    const copia = [...base];
+    const copia = [...filtradasPorEstado];
     let state = (sementeEmbaralhar * 2654435761) >>> 0;
     for (let i = copia.length - 1; i > 0; i--) {
       state = (Math.imul(state, 1664525) + 1013904223) >>> 0;
@@ -163,7 +171,17 @@ export const QuestionSolverView: React.FC = () => {
       copia[j] = tmp;
     }
     return copia;
-  }, [todasQuestoes, filtroConcurso, filtroBanca, filtroTipo, filtroDisciplina, termoBusca, sementeEmbaralhar]);
+  }, [
+    todasQuestoes,
+    tentativas,
+    filtroConcurso,
+    filtroBanca,
+    filtroTipo,
+    filtroEstado,
+    filtroDisciplina,
+    termoBusca,
+    sementeEmbaralhar,
+  ]);
 
   const indiceSeguro = Math.min(indiceQuestao, Math.max(0, questoesFiltradas.length - 1));
   const questaoAtual: Questao | undefined = questoesFiltradas[indiceSeguro];
@@ -347,6 +365,32 @@ export const QuestionSolverView: React.FC = () => {
             <h1 className="text-2xl font-bold tracking-tight text-slate-900">
               Resolução com Análise de Distratores
             </h1>
+            <div className="flex flex-wrap items-center gap-1.5 mt-2">
+              {(
+                [
+                  { id: 'TODOS', label: 'Todas' },
+                  { id: 'NAO_RESOLVIDAS', label: 'Não Resolvidas' },
+                  { id: 'ERRADAS_RECENTES', label: 'Erradas Recentes' },
+                  { id: 'SO_PROVA_REAL', label: 'Só Provas Reais' },
+                ] as const
+              ).map((chip) => (
+                <button
+                  key={chip.id}
+                  type="button"
+                  onClick={() => {
+                    setFiltroEstado(chip.id);
+                    setIndiceQuestao(0);
+                  }}
+                  className={`px-2.5 py-1 text-[11px] font-semibold rounded-full border transition-colors cursor-pointer ${
+                    filtroEstado === chip.id
+                      ? 'bg-orange-600 text-white border-orange-600'
+                      : 'bg-white text-slate-600 border-slate-200 hover:border-slate-300'
+                  }`}
+                >
+                  {chip.label}
+                </button>
+              ))}
+            </div>
           </div>
 
           <div className="flex flex-wrap items-center gap-2">
@@ -595,6 +639,7 @@ export const QuestionSolverView: React.FC = () => {
         <div className="space-y-2.5">
           {questaoAtual.alternativas?.map((alt) => {
             const selecionada = respostaSelecionada === alt.letra;
+            const riscada = Boolean(alternativasRiscadas[`${questaoAtual.id}:${alt.letra}`]);
             const ehCorreta = alt.letra.toUpperCase() === questaoAtual.gabaritoOficial.toUpperCase();
 
             let estiloBorda = 'border-slate-200 hover:border-slate-300 bg-white';
@@ -610,23 +655,47 @@ export const QuestionSolverView: React.FC = () => {
             }
 
             return (
-              <button
-                key={alt.letra}
-                disabled={respondida}
-                onClick={() => setRespostaSelecionada(alt.letra)}
-                className={`w-full text-left p-3.5 rounded-lg border transition-all text-xs flex items-start gap-3 cursor-pointer disabled:cursor-default ${estiloBorda}`}
-              >
-                <span
-                  className={`w-6 h-6 rounded-md flex items-center justify-center font-bold text-xs shrink-0 ${
-                    selecionada
-                      ? 'bg-slate-900 text-white dark:bg-orange-500 dark:text-zinc-950'
-                      : 'bg-slate-100 text-slate-700 dark:bg-zinc-800 dark:text-zinc-300'
+              <div key={alt.letra} className="flex items-stretch gap-1.5">
+                <button
+                  type="button"
+                  disabled={respondida}
+                  onClick={() => setRespostaSelecionada(alt.letra)}
+                  className={`flex-1 text-left p-3.5 rounded-lg border transition-all text-xs flex items-start gap-3 cursor-pointer disabled:cursor-default ${estiloBorda} ${
+                    riscada && !respondida ? 'opacity-50 line-through' : ''
                   }`}
                 >
-                  {alt.letra}
-                </span>
-                <span className="pt-0.5 leading-relaxed">{alt.texto}</span>
-              </button>
+                  <span
+                    className={`w-6 h-6 rounded-md flex items-center justify-center font-bold text-xs shrink-0 ${
+                      selecionada
+                        ? 'bg-slate-900 text-white dark:bg-orange-500 dark:text-zinc-950'
+                        : 'bg-slate-100 text-slate-700 dark:bg-zinc-800 dark:text-zinc-300'
+                    }`}
+                  >
+                    {alt.letra}
+                  </span>
+                  <span className="pt-0.5 leading-relaxed">{alt.texto}</span>
+                </button>
+                {!respondida && (
+                  <button
+                    type="button"
+                    title={riscada ? 'Desfazer risco' : 'Riscar alternativa eliminada'}
+                    aria-label={riscada ? `Desfazer risco da alternativa ${alt.letra}` : `Riscar alternativa ${alt.letra}`}
+                    onClick={() =>
+                      setAlternativasRiscadas((prev) => ({
+                        ...prev,
+                        [`${questaoAtual.id}:${alt.letra}`]: !prev[`${questaoAtual.id}:${alt.letra}`],
+                      }))
+                    }
+                    className={`px-2 rounded-lg border text-[11px] font-semibold transition-colors cursor-pointer ${
+                      riscada
+                        ? 'bg-rose-50 border-rose-300 text-rose-700'
+                        : 'bg-white border-slate-200 text-slate-400 hover:text-slate-700 hover:border-slate-300'
+                    }`}
+                  >
+                    ✕
+                  </button>
+                )}
+              </div>
             );
           })}
         </div>
