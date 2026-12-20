@@ -28,6 +28,7 @@ import {
   obterRotuloStatusAssinatura,
   normalizarData,
   ehAssinaturaPermanente,
+  calcularStatusAcesso,
   DATA_ACESSO_PERMANENTE,
   type AssinaturaRegistro,
 } from '../utils/subscription';
@@ -114,17 +115,19 @@ export const AdminSubscribersModal: React.FC<AdminSubscribersModalProps> = ({
   }, [aberto, aoFechar]);
 
   const metricas = useMemo(() => {
+    const agora = new Date();
     let emTeste = 0;
     let permanentes = 0;
     let ativosPagos = 0;
     let bloqueados = 0;
 
     for (const item of lista) {
-      if (ehAssinaturaPermanente(item)) {
+      const acesso = calcularStatusAcesso(item, agora);
+      if (acesso.isPermanente) {
         permanentes++;
-      } else if (item.status === 'trialing') {
+      } else if (acesso.estado === 'trialing') {
         emTeste++;
-      } else if (item.status === 'active') {
+      } else if (acesso.estado === 'active') {
         ativosPagos++;
       } else {
         bloqueados++;
@@ -141,23 +144,20 @@ export const AdminSubscribersModal: React.FC<AdminSubscribersModalProps> = ({
   }, [lista]);
 
   const filtrados = useMemo(() => {
+    const agora = new Date();
     const termo = busca.trim().toLowerCase();
     return lista.filter((item) => {
-      const permanente = ehAssinaturaPermanente(item);
-      if (filtro === 'trial' && item.status !== 'trialing') return false;
-      if (filtro === 'permanente' && !permanente) return false;
-      if (filtro === 'ativo' && (item.status !== 'active' || permanente)) return false;
-      if (
-        filtro === 'bloqueado' &&
-        (item.status === 'active' || item.status === 'trialing')
-      ) {
-        return false;
-      }
+      const acesso = calcularStatusAcesso(item, agora);
+      if (filtro === 'trial' && acesso.estado !== 'trialing') return false;
+      if (filtro === 'permanente' && !acesso.isPermanente) return false;
+      if (filtro === 'ativo' && (acesso.estado !== 'active' || acesso.isPermanente)) return false;
+      if (filtro === 'bloqueado' && acesso.temAcesso) return false;
 
       if (!termo) return true;
       return (
         (item.email || '').toLowerCase().includes(termo) ||
         (item.status || '').toLowerCase().includes(termo) ||
+        (acesso.estado || '').toLowerCase().includes(termo) ||
         (item.planId || '').toLowerCase().includes(termo) ||
         (item.notes || '').toLowerCase().includes(termo)
       );
@@ -451,7 +451,8 @@ export const AdminSubscribersModal: React.FC<AdminSubscribersModalProps> = ({
             <div className="space-y-2.5">
               {filtrados.map((sub) => {
                 const ate = normalizarData(sub.accessUntil);
-                const permanente = ehAssinaturaPermanente(sub);
+                const acesso = calcularStatusAcesso(sub);
+                const permanente = Boolean(acesso.isPermanente) || ehAssinaturaPermanente(sub);
                 const ocupado = processandoUid === sub.uid;
                 return (
                   <div
@@ -468,9 +469,14 @@ export const AdminSubscribersModal: React.FC<AdminSubscribersModalProps> = ({
                             <InfinityIcon className="w-3 h-3" /> Permanente · Sem cobrança
                           </span>
                         )}
-                        {!permanente && sub.status === 'trialing' && (
+                        {!permanente && acesso.estado === 'trialing' && (
                           <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-amber-100 dark:bg-amber-950/60 text-amber-800 dark:text-amber-300 border border-amber-300/70 dark:border-amber-800/60 text-[10px] font-bold">
                             <Clock className="w-3 h-3" /> Teste grátis
+                          </span>
+                        )}
+                        {!permanente && !acesso.temAcesso && (
+                          <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-rose-100 dark:bg-rose-950/60 text-rose-800 dark:text-rose-300 border border-rose-300/70 dark:border-rose-800/60 text-[10px] font-bold">
+                            <Ban className="w-3 h-3" /> Expirado / Bloqueado
                           </span>
                         )}
                       </div>
