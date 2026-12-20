@@ -302,7 +302,9 @@ export interface FirestoreDocFields {
   gatewayProvider?: { stringValue?: string };
   gatewaySubscriptionId?: { stringValue?: string };
   accessUntil?: { timestampValue?: string };
+  trialEndsAt?: { timestampValue?: string };
   lastPaymentAt?: { timestampValue?: string };
+  lastStripeEventAt?: { timestampValue?: string };
 }
 
 export function devePreservarAssinaturaManualPermanente(fields?: FirestoreDocFields): boolean {
@@ -333,17 +335,32 @@ export function avaliarAplicacaoWebhook(
     return { aplicar: false, reason: 'preserved_permanent_manual' };
   }
 
-  const existingActive = existingFields?.status?.stringValue === 'active';
+  const existingStatus = existingFields?.status?.stringValue || '';
+  const existingActive = existingStatus === 'active';
+  const existingTrial = existingStatus === 'trial' || existingStatus === 'trialing';
+  const existingTrialEndsMs = existingFields?.trialEndsAt?.timestampValue
+    ? new Date(existingFields.trialEndsAt.timestampValue).getTime()
+    : NaN;
   const existingAccessUntilMs = existingFields?.accessUntil?.timestampValue
     ? new Date(existingFields.accessUntil.timestampValue).getTime()
     : NaN;
   const existingAccessFuture =
     Number.isFinite(existingAccessUntilMs) && existingAccessUntilMs > agora.getTime();
+  const existingTrialFuture =
+    existingTrial &&
+    ((Number.isFinite(existingTrialEndsMs) && existingTrialEndsMs > agora.getTime()) ||
+      existingAccessFuture);
   const existingSubId = existingFields?.gatewaySubscriptionId?.stringValue || '';
   const existingIsStripe = existingFields?.gatewayProvider?.stringValue === 'stripe';
   const existingLastPayMs = existingFields?.lastPaymentAt?.timestampValue
     ? new Date(existingFields.lastPaymentAt.timestampValue).getTime()
     : NaN;
+
+  if ((atualizacao.status === 'past_due' || atualizacao.status === 'canceled') && existingTrialFuture) {
+    if (!existingSubId || existingSubId !== atualizacao.gatewaySubscriptionId) {
+      return { aplicar: false, reason: 'preserved_active_trial' };
+    }
+  }
 
   if ((atualizacao.status === 'past_due' || atualizacao.status === 'canceled') && existingActive) {
     if (

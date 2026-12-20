@@ -343,3 +343,38 @@ test('renovacao antecipada por Pix soma dias restantes ja pagos ao novo ciclo', 
   assert.equal(decisao.aplicar, true);
   assert.equal(decisao.accessUntilCalculadoIso, '2026-07-13T12:00:00.000Z');
 });
+
+test('checkout de cartao incompleto nao bloqueia teste gratis ativo', () => {
+  const agora = new Date('2026-06-10T12:00:00.000Z');
+  const subIncompleta = extrairAtualizacaoAssinaturaStripe(
+    {
+      id: 'evt_sub_inc',
+      type: 'customer.subscription.created',
+      created: Math.floor(agora.getTime() / 1000),
+      data: {
+        object: {
+          id: 'sub_incompleta',
+          status: 'incomplete',
+          customer: 'cus_trial',
+          metadata: { uid: 'uid_trial', planId: 'mensal' },
+        },
+      },
+    },
+    agora
+  );
+  assert.ok(subIncompleta);
+  assert.equal(subIncompleta.status, 'past_due');
+
+  const decisao = avaliarAplicacaoWebhook(
+    subIncompleta,
+    {
+      status: { stringValue: 'trial' },
+      planId: { stringValue: 'trial' },
+      gatewayProvider: { stringValue: 'none' },
+      trialEndsAt: { timestampValue: '2026-06-13T12:00:00.000Z' },
+    },
+    agora
+  );
+  assert.equal(decisao.aplicar, false);
+  assert.equal(decisao.reason, 'preserved_active_trial');
+});
