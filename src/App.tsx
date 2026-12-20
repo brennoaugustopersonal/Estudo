@@ -98,6 +98,14 @@ const MainContent: React.FC = () => {
   const { statusAcesso, assinatura, perfil, user, isAdmin } = useAuth();
   const { statusSync, ultimaSyncIso } = useCloudProgressSync(true);
 
+  useEffect(() => {
+    const url = new URL(window.location.href);
+    if (!url.searchParams.has('checkout')) return;
+    url.searchParams.delete('checkout');
+    url.searchParams.delete('session_id');
+    window.history.replaceState(window.history.state, '', url);
+  }, []);
+
   const [tutorAberto, setTutorAberto] = useState(false);
   const [buscaGlobalAberta, setBuscaGlobalAberta] = useState(false);
   const [contaAberta, setContaAberta] = useState(false);
