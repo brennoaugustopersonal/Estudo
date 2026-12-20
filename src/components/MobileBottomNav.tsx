@@ -22,7 +22,7 @@ export const MobileBottomNav: React.FC = () => {
   return (
     <nav
       aria-label="Navegação rápida mobile"
-      className="lg:hidden fixed bottom-0 inset-x-0 z-40 bg-white/95 dark:bg-[#08080c]/95 backdrop-blur-md border-t border-slate-200 dark:border-[#1b1b22] pb-[env(safe-area-inset-bottom)]"
+      className="lg:hidden fixed bottom-0 inset-x-0 z-30 bg-white/95 dark:bg-[#08080c]/95 backdrop-blur-md border-t border-slate-200 dark:border-[#1b1b22] pb-[env(safe-area-inset-bottom)]"
     >
       <div className="grid grid-cols-5 max-w-lg mx-auto px-1">
         {MOBILE_TABS.map((item) => {
