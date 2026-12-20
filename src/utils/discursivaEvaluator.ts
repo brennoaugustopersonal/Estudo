@@ -1,7 +1,11 @@
 import { ProvaDiscursivaCaso } from '../data/discursivas';
+import { gerarEsqueletoDiscursivaGuiado } from './didaticaDiscursivaEngine';
+import { hashStr } from './questionEngineHelpers';
 import {
+  AvaliacaoDiscursivaIA,
   AvaliacaoDiscursivaOffline,
   DiagnosticoCriterioOffline,
+  RegistroDiscursivaSalva,
   StatusCriterioDiscursiva,
 } from '../types/autonomy';
 
@@ -74,74 +78,125 @@ function normalizar(texto: string): string {
     .toLowerCase();
 }
 
-function extrairTermosTecnicos(fonte: string): string[] {
-  const norm = normalizar(fonte);
-  const termos = new Set<string>();
-
-  // 1. Dispositivos legais, súmulas, números de leis e artigos (altíssimo valor)
-  const regexNormas =
-    /\b(?:art\.?\s*\d+(?:-[a-z])?|sumula(?:\s+vinculante)?\s*\d+|sv\s*\d+|tema\s*\d+|adpf\s*\d+|adi\s*\d+|adc\s*\d+|\d{1,2}\.\d{3}\/?\d{0,4}|res\.?\s*\d+\/?\d{0,4}|24\s*h(?:oras)?|30\s*dias|40%|1\/3|20\s*a\s*40)\b/g;
-  const normas = norm.match(regexNormas) || [];
-  normas.forEach((n) => {
-    const limpo = n.replace(/\s+/g, ' ').trim();
-    if (limpo.length >= 3) termos.add(limpo);
-  });
-
-  // 2. Palavras conceituais relevantes (>= 5 letras, fora de stopwords)
-  const palavras = norm.match(/[a-z0-9-]{5,}/g) || [];
-  for (const p of palavras) {
-    if (!STOPWORDS_PT.has(p) && !/^\d+$/.test(p)) {
-      termos.add(p);
-    }
-  }
-
-  return Array.from(termos).slice(0, 14);
+export function faixaLinhasDiscursiva(caso: ProvaDiscursivaCaso) {
+  const faixa = caso.perguntaComando.match(/(?:(\d+)\s+a|até)\s+(\d+)\s+linhas/i);
+  const min = faixa ? Number(faixa[1] || 0) : 20;
+  const max = faixa ? Number(faixa[2]) : 30;
+  const descricao = min ? `${min} a ${max} linhas` : `até ${max} linhas`;
+  return { min, max, descricao };
 }
 
-function verificarTermoPresente(textoNorm: string, termo: string): boolean {
-  if (textoNorm.includes(termo)) return true;
-  // Trata variações de "art. 121-a" vs "artigo 121-a" ou "121-a"
-  const numMatch = termo.match(/(\d+(?:-[a-z])?)/);
-  if (termo.startsWith('art') && numMatch) {
-    const num = numMatch[1];
-    const re = new RegExp(`(?:art\\.?|artigo)\\s*${num}\\b`, 'i');
-    return re.test(textoNorm);
+function palavras(texto: string): string[] {
+  return normalizar(texto).match(/[a-z0-9]+/g) ?? [];
+}
+
+// Remove sequências literais mesmo após mudanças de pontuação, caixa ou
+// quebras de linha. Termos técnicos isolados continuam valendo.
+function excluirTrechos(texto: string[], fontes: string[], tamanho: number) {
+  const sequencias = new Set<string>();
+  for (const fonte of fontes) {
+    const tokens = palavras(fonte);
+    for (let i = 0; i <= tokens.length - tamanho; i++) {
+      sequencias.add(tokens.slice(i, i + tamanho).join(' '));
+    }
   }
-  if (termo.startsWith('sumula') && numMatch) {
-    const num = numMatch[1];
-    return new RegExp(`(?:sumula|sv)[^0-9]{0,16}${num}\\b`, 'i').test(textoNorm);
+  const copiados = new Set<number>();
+  for (let i = 0; i <= texto.length - tamanho; i++) {
+    if (sequencias.has(texto.slice(i, i + tamanho).join(' '))) {
+      for (let j = i; j < i + tamanho; j++) copiados.add(j);
+    }
   }
-  // Radical aproximado para plural/conjugação (palavras >= 7 letras)
-  if (termo.length >= 7 && !termo.includes(' ')) {
-    const radical = termo.slice(0, Math.min(termo.length - 2, 7));
-    return textoNorm.includes(radical);
+  return texto.filter((_, i) => !copiados.has(i));
+}
+
+function analisarAutoria(texto: string, caso: ProvaDiscursivaCaso) {
+  const guia = gerarEsqueletoDiscursivaGuiado(caso);
+  const tokens = palavras(texto);
+  const semGuia = excluirTrechos(tokens, [
+    guia.rascunhoBase, caso.contextoCasoPratico, caso.perguntaComando,
+    guia.conectivos.flatMap(grupo => grupo.conectivos).join(' '),
+    ...caso.criteriosAvaliacao.map(c => c.criterio + ' ' + c.descricao),
+    caso.criteriosAvaliacao.map(c => c.criterio).join(' '),
+    caso.criteriosAvaliacao.map(c => c.descricao).join(' '),
+  ], 7);
+  const semEspelho = excluirTrechos(semGuia, [caso.padraoRespostaOficial], 10);
+  const copiaEspelho = semEspelho.length < semGuia.length * 0.5;
+  const autorais = semGuia.filter(p => /^[a-z]{2,}$/.test(p));
+  const insuficiente = autorais.length < 25 || new Set(autorais).size < 15;
+  let impedimento: string | null = null;
+  if (copiaEspelho) {
+    impedimento = 'O texto reproduz o espelho. Use a cobertura apenas para comparação e escreva uma resposta própria para concluir.';
+  } else if (insuficiente) {
+    impedimento = 'Desenvolva ao menos 25 palavras próprias e variadas. Explique a regra, aplique-a aos fatos e indique a consequência.';
   }
-  return false;
+  return { semGuia, impedimento, insuficiente, temTrechosGuiados: semGuia.length < tokens.length };
+}
+
+function extrairTermosTecnicos(fonte: string): string[] {
+  const norm = normalizar(fonte);
+  const normas = norm.match(/\b(?:(?:art(?:igo)?\.?|sumula(?: vinculante)?|sv|tema|adpf|adi|adc)\s*\d+(?:-[a-z])?|\d{1,2}\.\d{3}(?:\/\d{2,4})?|\d+\/\d+|\d+\s*(?:h(?:oras)?|dias|anos))\b/g) ?? [];
+  const conceitos = (norm.match(/[a-z]{5,}/g) ?? []).filter(p => !STOPWORDS_PT.has(p));
+  const siglas = (fonte.match(/\b[A-Z]{2,5}\b/g) ?? []).map(normalizar);
+  return [...new Set([...normas, ...siglas, ...conceitos])].slice(0, 14);
+}
+
+function chaveTermo(termo: string) {
+  return termo.replace(/\bartigo\b/g, 'art').replace(/\bhoras\b/g, 'h')
+    .replace(/(\d \d{3} )(?:19|20)(\d\d)\b/g, '$1$2');
+}
+
+function verificarTermoPresente(texto: string, termo: string): boolean {
+  const chave = chaveTermo(palavras(termo).join(' '));
+  if (texto.includes(' ' + chave + ' ')) return true;
+  if (!/^[a-z]{5,}$/.test(chave)) return false;
+  const singular = chave.replace(/oes$/, 'ao').replace(/s$/, '');
+  const plural = singular.endsWith('ao') ? singular.slice(0, -2) + 'oes' : singular + 's';
+  return texto.includes(' ' + singular + ' ') || texto.includes(' ' + plural + ' ');
+}
+
+export interface DiagnosticoDiscursiva extends AvaliacaoDiscursivaOffline {
+  impedimento: string | null;
+  versao: number;
+  notasManuais?: number[];
+}
+
+function versaoDaResposta(caso: ProvaDiscursivaCaso, texto: string) {
+  return hashStr(JSON.stringify([
+    caso.id, caso.criteriosAvaliacao, caso.perguntaComando, caso.padraoRespostaOficial, texto,
+  ]));
+}
+
+export function correcaoAtual(
+  caso: ProvaDiscursivaCaso,
+  texto: string,
+  offline: DiagnosticoDiscursiva | null,
+  sinal?: AbortSignal
+) {
+  return !!offline && !offline.impedimento && !!texto.trim() && !sinal?.aborted &&
+    offline.versao === versaoDaResposta(caso, texto);
+}
+
+export function recompensaDiscursiva(caso: ProvaDiscursivaCaso, historico: { descricao: string }[]) {
+  const marca = `Discursiva concluída [${caso.id}]`;
+  const legado = `Discursiva Concluída: "${caso.titulo.slice(0, 35)}..."`;
+  const recebeu = historico.some(item => item.descricao.startsWith(marca) || item.descricao.startsWith(legado));
+  return recebeu ? null : `${marca} ${caso.titulo}`;
 }
 
 export function avaliarDiscursivaOffline(
   textoOriginal: string,
   caso: ProvaDiscursivaCaso
-): AvaliacaoDiscursivaOffline {
+): DiagnosticoDiscursiva {
   const textoLimpo = textoOriginal.trim();
-  const textoNorm = normalizar(textoLimpo);
-
-  const palavrasRaw = textoLimpo === '' ? [] : textoLimpo.split(/\s+/).filter(Boolean);
-  const contagemPalavras = palavrasRaw.length;
+  const { semGuia, impedimento: avisoAutoria, insuficiente, temTrechosGuiados } = analisarAutoria(textoLimpo, caso);
+  const textoNorm = chaveTermo(' ' + semGuia.join(' ') + ' ');
+  const contagemPalavras = textoLimpo ? textoLimpo.split(/\s+/).length : 0;
   const contagemLinhasEstimada = contagemPalavras === 0 ? 0 : Math.max(1, Math.round(contagemPalavras / 9));
-  const paragrafos = textoLimpo
-    ? textoLimpo
-        .split(/\n+/)
-        .map((p) => p.trim())
-        .filter((p) => p.length > 0)
-    : [];
-  const contagemParagrafos = paragrafos.length;
-
-  const adequacaoExtensao: 'ABAIXO' | 'IDEAL' | 'ACIMA' =
-    contagemLinhasEstimada < 20 ? 'ABAIXO' : contagemLinhasEstimada > 30 ? 'ACIMA' : 'IDEAL';
-
-  // Conectivos encontrados
-  const conectivosEncontrados = CONECTIVOS_DISCURSIVOS.filter((c) => textoNorm.includes(c));
+  const contagemParagrafos = textoLimpo.split(/\n+/).filter(p => p.trim()).length;
+  const faixa = faixaLinhasDiscursiva(caso);
+  const adequacaoExtensao =
+    contagemLinhasEstimada < faixa.min ? 'ABAIXO' : contagemLinhasEstimada > faixa.max ? 'ACIMA' : 'IDEAL';
+  const conectivosEncontrados = CONECTIVOS_DISCURSIVOS.filter(c => textoNorm.includes(' ' + c + ' '));
 
   // Repetições lexicais excessivas (>= 4 vezes para palavras relevantes >= 5 letras)
   const freqPalavras = new Map<string, number>();
@@ -159,15 +214,11 @@ export function avaliarDiscursivaOffline(
   // Alertas linguísticos e estruturais
   const alertasLinguisticos: string[] = [];
   let desviosEstruturaisEstimados = 0;
-
-  if (contagemPalavras < 80) {
-    alertasLinguisticos.push('Texto muito curto: desenvolva todos os quesitos com fundamentação legal (meta: 180 a 270 palavras / 20 a 30 linhas).');
-    desviosEstruturaisEstimados += 2;
-  } else if (adequacaoExtensao === 'ABAIXO') {
-    alertasLinguisticos.push(`Extensão abaixo da faixa ideal (~${contagemLinhasEstimada} linhas). Busque atingir entre 20 e 30 linhas.`);
-    desviosEstruturaisEstimados += 1;
-  } else if (adequacaoExtensao === 'ACIMA') {
-    alertasLinguisticos.push(`Extensão acima do limite padrão da folha de 30 linhas (~${contagemLinhasEstimada} linhas). Seja mais conciso.`);
+  if (temTrechosGuiados) {
+    alertasLinguisticos.push('Trechos do roteiro, do enunciado ou da grade foram descontados da busca de termos. Substitua-os pela sua análise.');
+  }
+  if (adequacaoExtensao !== 'IDEAL') {
+    alertasLinguisticos.push(`Extensão estimada em ${contagemLinhasEstimada} linhas. Ajuste o texto à referência de ${faixa.descricao}.`);
     desviosEstruturaisEstimados += 1;
   }
 
@@ -212,82 +263,58 @@ export function avaliarDiscursivaOffline(
     desviosEstruturaisEstimados += 1;
   }
 
-  // Avaliação por critério do espelho oficial
   const pesoTotalMaximo = caso.criteriosAvaliacao.reduce((acc, c) => acc + c.pesoMaximo, 0);
-
+  const espelho = chaveTermo(' ' + palavras(caso.padraoRespostaOficial).join(' ') + ' ');
+  const termosTema = extrairTermosTecnicos(caso.padraoRespostaOficial);
+  const temIndicioTematico = termosTema.filter(t => verificarTermoPresente(textoNorm, t)).length >= 2;
+  if (!insuficiente && !temIndicioTematico) {
+    alertasLinguisticos.push('Pouca correspondência com o espelho. Retome um fato do enunciado e justifique a solução proposta.');
+  }
   const diagnosticoCriterios: DiagnosticoCriterioOffline[] = caso.criteriosAvaliacao.map(
     (crit, idx) => {
-      const ehCriterioFormal = /estrutura|coesao|clareza|gramat|norma|linguagem/i.test(
+      const formal = /estrutura|coesao|clareza|gramat|^norma\b|dominio da norma|linguagem|vernacula/.test(
         normalizar(crit.criterio)
       );
-
-      if (ehCriterioFormal) {
-        let ratioFormal = 0;
-        if (contagemPalavras >= 140 && contagemParagrafos >= 3 && conectivosEncontrados.length >= 3 && coloquialismosDetectados.length === 0) {
-          ratioFormal = 1;
-        } else if (contagemPalavras >= 80 && contagemParagrafos >= 2) {
-          ratioFormal = 0.65;
-        } else if (contagemPalavras >= 30) {
-          ratioFormal = 0.35;
-        }
-        const notaSugerida = Math.round(crit.pesoMaximo * ratioFormal * 10) / 10;
-        const status: StatusCriterioDiscursiva =
-          ratioFormal >= 0.8 ? 'COBERTO' : ratioFormal >= 0.4 ? 'PARCIAL' : 'AUSENTE';
-        return {
-          criterioIndex: idx,
-          criterio: crit.criterio,
-          pesoMaximo: crit.pesoMaximo,
-          notaSugerida,
-          status,
-          termosEncontrados: conectivosEncontrados.slice(0, 5),
-          termosFaltantes:
-            status === 'COBERTO' ? [] : ['3+ parágrafos equilibrados', 'conectivos técnicos', '20–30 linhas'],
-          feedback:
-            status === 'COBERTO'
-              ? 'Estrutura paragrafal, coesão e registro formal adequados ao padrão de banca.'
-              : 'Amplie a divisão por parágrafos, diversidade de conectivos e mantenha entre 20 e 30 linhas.',
-        };
-      }
-
-      // Critério de conteúdo: extrai termos do próprio critério + descrição
-      const termosCrit = extrairTermosTecnicos(`${crit.criterio} ${crit.descricao}`);
-      const encontrados = termosCrit.filter((t) => verificarTermoPresente(textoNorm, t));
-      const faltantes = termosCrit.filter((t) => !verificarTermoPresente(textoNorm, t));
-
-      const cobertura = termosCrit.length > 0 ? encontrados.length / termosCrit.length : 0;
-
-      let ratio = 0;
-      let status: StatusCriterioDiscursiva = 'AUSENTE';
-      if (contagemPalavras < 25) {
-        ratio = 0;
-        status = 'AUSENTE';
-      } else if (cobertura >= 0.52) {
-        ratio = 1;
-        status = 'COBERTO';
-      } else if (cobertura >= 0.24) {
-        ratio = 0.55;
-        status = 'PARCIAL';
+      let encontrados: string[];
+      let faltantes: string[];
+      let ratio: number;
+      if (formal) {
+        const sinais = [
+          { nome: 'divisão em parágrafos', presente: contagemParagrafos >= 3 },
+          { nome: 'conectivos variados', presente: conectivosEncontrados.length >= 2 },
+          { nome: faixa.descricao, presente: adequacaoExtensao === 'IDEAL' },
+          { nome: 'registro impessoal', presente: coloquialismosDetectados.length === 0 && semGuia.length >= 50 },
+        ];
+        encontrados = sinais.filter(s => s.presente).map(s => s.nome);
+        faltantes = sinais.filter(s => !s.presente).map(s => s.nome);
+        ratio = temIndicioTematico ? encontrados.length / sinais.length : 0;
       } else {
-        ratio = cobertura > 0 ? 0.2 : 0;
-        status = 'AUSENTE';
+        const termos = extrairTermosTecnicos(crit.criterio + ' ' + crit.descricao);
+        encontrados = termos.filter(t => verificarTermoPresente(textoNorm, t));
+        faltantes = termos.filter(t => !encontrados.includes(t));
+        // Dê mais peso aos conceitos que a própria resposta de referência usa.
+        // Uma ocorrência isolada não basta para considerar um quesito coberto.
+        const peso = (t: string) => verificarTermoPresente(espelho, t) ? 2 : 1;
+        const total = termos.reduce((s, t) => s + peso(t), 0);
+        const acertos = encontrados.reduce((s, t) => s + peso(t), 0);
+        ratio = Math.min(0.9, encontrados.length * 0.35, acertos / Math.max(1, total * 0.75));
       }
-
-      const notaSugerida = Math.round(crit.pesoMaximo * ratio * 10) / 10;
-
+      if (insuficiente) ratio = 0;
+      const status: StatusCriterioDiscursiva =
+        ratio >= 0.7 ? 'COBERTO' : ratio > 0 ? 'PARCIAL' : 'AUSENTE';
       return {
         criterioIndex: idx,
         criterio: crit.criterio,
         pesoMaximo: crit.pesoMaximo,
-        notaSugerida,
+        notaSugerida: Math.round(crit.pesoMaximo * ratio * 10) / 10,
         status,
         termosEncontrados: encontrados.slice(0, 6),
         termosFaltantes: faltantes.slice(0, 5),
-        feedback:
-          status === 'COBERTO'
-            ? 'Quesito abordado com boa aderência conceitual e fundamentação prevista no espelho.'
-            : status === 'PARCIAL'
-            ? 'Quesito respondido parcialmente. Faltou aprofundar dispositivos ou conceitos-chave do espelho.'
-            : 'Quesito não identificado ou muito superficial. Revise o espelho oficial e inclua a base legal.',
+        feedback: formal
+          ? `Revise a organização, a pontuação e a concordância. ${crit.descricao}`
+          : status === 'COBERTO'
+          ? `Confira se os termos aparecem em uma justificativa correta. ${crit.descricao}`
+          : `Responda em suas palavras e relacione a conclusão aos fatos. ${crit.descricao}`,
       };
     }
   );
@@ -295,7 +322,11 @@ export function avaliarDiscursivaOffline(
   const notaConteudoEstimada =
     Math.round(diagnosticoCriterios.reduce((acc, d) => acc + d.notaSugerida, 0) * 10) / 10;
 
-  // Fórmula CEBRASPE: NPD = NC - 2 * (NE / TL)
+  const impedimento = avisoAutoria ?? (notaConteudoEstimada === 0 && !temIndicioTematico
+    ? 'Nenhum termo do tema reconhecido. Relacione um conceito do caso a um fato concreto antes de concluir.'
+    : null);
+
+  // Ajuste de treino inspirado no Cebraspe. Alertas de estrutura não medem erros gramaticais.
   const tlEfetivo = Math.max(15, contagemLinhasEstimada);
   const penalidadeMicro = contagemPalavras === 0 ? 0 : (2 * desviosEstruturaisEstimados) / tlEfetivo;
   const notaLiquidaCebraspeEstimada = Math.max(
@@ -303,18 +334,15 @@ export function avaliarDiscursivaOffline(
     Math.round((notaConteudoEstimada - penalidadeMicro) * 10) / 10
   );
 
-  const notaCorte = pesoTotalMaximo * 0.5;
-  const aprovadoEstimado = notaLiquidaCebraspeEstimada >= notaCorte;
-
-  const cobertos = diagnosticoCriterios.filter((d) => d.status === 'COBERTO').length;
-  const resumoGeral =
-    contagemPalavras === 0
-      ? 'Escreva seu rascunho na folha ao lado para receber o diagnóstico completo.'
-      : aprovadoEstimado
-      ? `Bom desempenho offline: ${cobertos}/${diagnosticoCriterios.length} quesitos plenamente cobertos. Revise os termos faltantes para buscar nota máxima.`
-      : `Abaixo da nota de corte estimada (${notaCorte.toFixed(1)} pts). Reforce os quesitos marcados como Ausentes ou Parciais e cite os artigos/súmulas do espelho.`;
+  // Indicador legado para os consumidores que comparam a cobertura a 50%.
+  const aprovadoEstimado = notaLiquidaCebraspeEstimada >= pesoTotalMaximo * 0.5;
+  const cobertos = diagnosticoCriterios.filter(d => d.status === 'COBERTO').length;
+  const resumoGeral = impedimento ??
+    `Indícios de cobertura em ${cobertos} de ${diagnosticoCriterios.length} quesitos. Compare cada argumento com o espelho e confira fatos, regras e exceções.`;
 
   return {
+    versao: versaoDaResposta(caso, textoOriginal),
+    impedimento,
     contagemPalavras,
     contagemLinhasEstimada,
     contagemParagrafos,
@@ -330,4 +358,36 @@ export function avaliarDiscursivaOffline(
     aprovadoEstimado,
     resumoGeral,
   };
+}
+
+export function parecerValido(ia: AvaliacaoDiscursivaIA | undefined, maximo: number): ia is AvaliacaoDiscursivaIA {
+  return !!ia && Number.isFinite(ia.notaFinalSugerida) && ia.notaFinalSugerida >= 0 &&
+    ia.notaFinalSugerida <= maximo && typeof ia.parecerExaminador === 'string' &&
+    [ia.pontosFortes, ia.lacunasConteudo, ia.sugestoesReescrita].every(
+      lista => Array.isArray(lista) && lista.every(item => typeof item === 'string')
+    );
+}
+
+// O histórico antigo não garante que o parecer pertence à versão salva.
+// Recalcule a cobertura e só recupere ajustes e IA com o vínculo confirmado.
+export function restaurarCorrecao(caso: ProvaDiscursivaCaso, registro: RegistroDiscursivaSalva) {
+  const offline = avaliarDiscursivaOffline(registro.texto, caso);
+  const anterior = registro.avaliacaoOffline as Partial<DiagnosticoDiscursiva>;
+  if (offline.impedimento || caso.id !== registro.casoId || anterior.versao !== offline.versao) {
+    return { offline, ia: undefined };
+  }
+  const notas = anterior.notasManuais;
+  if (Array.isArray(notas) && notas.length === caso.criteriosAvaliacao.length &&
+      notas.every((n, i) => Number.isFinite(n) && n >= 0 && n <= caso.criteriosAvaliacao[i].pesoMaximo)) {
+    offline.notasManuais = notas;
+  }
+  const ia = parecerValido(registro.avaliacaoIA, offline.pesoTotalMaximo) ? registro.avaliacaoIA : undefined;
+  return { offline, ia };
+}
+
+export function notaDaCorrecao(offline: DiagnosticoDiscursiva, ia?: AvaliacaoDiscursivaIA) {
+  if (offline.notasManuais) {
+    return Math.round(offline.notasManuais.reduce((s, n) => s + n, 0) * 10) / 10;
+  }
+  return ia?.notaFinalSugerida ?? offline.notaLiquidaCebraspeEstimada;
 }
