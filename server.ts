@@ -208,7 +208,7 @@ function ehAdminEmailServidor(email?: string | null): boolean {
   return Boolean(email && ADMIN_EMAILS_SET.has(email.trim().toLowerCase()));
 }
 
-type RequestComAuth = Request & { authUser?: { uid: string; email?: string } };
+type RequestComAuth = Request & { authUser?: { uid: string; email?: string; emailVerified?: boolean } };
 
 async function exigirUsuarioAutenticado(
   req: Request,
@@ -233,8 +233,12 @@ const cotaDiariaIA = new GerenciadorCotaDiariaIA({
 
 const cacheTierUsuarioIA = new Map<string, { tier: TierCotaIA; expiraEm: number }>();
 
-async function resolverTierUsuarioIA(uid: string, email?: string): Promise<TierCotaIA> {
-  if (ehAdminEmailServidor(email)) return 'admin';
+async function resolverTierUsuarioIA(
+  uid: string,
+  email?: string,
+  emailVerified?: boolean
+): Promise<TierCotaIA> {
+  if (emailVerified && ehAdminEmailServidor(email)) return 'admin';
   const agora = Date.now();
   const cached = cacheTierUsuarioIA.get(uid);
   if (cached && agora < cached.expiraEm) {
@@ -280,7 +284,7 @@ async function consumirCotaDiariaIA(
 ): Promise<{ uid: string; permitido: boolean }> {
   const authUser = (req as RequestComAuth).authUser;
   const uid = authUser?.uid || req.ip || 'anon';
-  const tier = await resolverTierUsuarioIA(uid, authUser?.email);
+  const tier = await resolverTierUsuarioIA(uid, authUser?.email, authUser?.emailVerified);
   const statusCota = cotaDiariaIA.consumir(uid, tier);
 
   res.setHeader('X-AI-Quota-Limit', String(statusCota.limite));
@@ -774,7 +778,7 @@ function obterConfigFirestoreAdmin(): FirestoreRestConfig | null {
 
 async function verificarFirebaseIdToken(
   req: Request
-): Promise<{ uid: string; email: string } | null> {
+): Promise<{ uid: string; email: string; emailVerified: boolean } | null> {
   const authHeader = String(req.headers.authorization || '');
   if (!authHeader.startsWith('Bearer ')) return null;
   const idToken = authHeader.slice(7).trim();
@@ -792,13 +796,14 @@ async function verificarFirebaseIdToken(
     );
     if (!resp.ok) return null;
     const data = (await resp.json()) as {
-      users?: { localId?: string; email?: string }[];
+      users?: { localId?: string; email?: string; emailVerified?: boolean }[];
     };
     const user = data?.users?.[0];
     if (!user?.localId || !user?.email) return null;
     return {
       uid: user.localId,
       email: user.email.trim().toLowerCase(),
+      emailVerified: Boolean(user.emailVerified),
     };
   } catch {
     return null;
@@ -1083,8 +1088,8 @@ app.post('/api/admin/cancel-stripe-subscription', limitarRotasBilling, async (re
   if (!tokenUser) {
     return res.status(401).json({ error: 'Autenticação obrigatória.' });
   }
-  if (!ehAdminEmailServidor(tokenUser.email)) {
-    return res.status(403).json({ error: 'Acesso restrito a administradores.' });
+  if (!tokenUser.emailVerified || !ehAdminEmailServidor(tokenUser.email)) {
+    return res.status(403).json({ error: 'Acesso restrito a administradores com e-mail verificado.' });
   }
 
   const stripeSecretKey = process.env.STRIPE_SECRET_KEY || '';
