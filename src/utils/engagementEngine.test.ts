@@ -1,6 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { calcularComboAtual, gerarMissoesDiarias } from './engagementEngine';
+import { calcularComboAtual, gerarMissoesDiarias, listarBonusPendentes } from './engagementEngine';
+import { sanitizarHistoricoXPImportado } from './urlSecurity';
+import type { RegistroHistoricoXP } from '../types/gamification';
 import type { TentativaRegistro } from '../types';
 
 function makeTentativa(idx: number, acertou: boolean, dataTentativa: string): TentativaRegistro {
@@ -14,6 +16,28 @@ function makeTentativa(idx: number, acertou: boolean, dataTentativa: string): Te
     dataTentativa,
   };
 }
+
+test('missões não repetem XP entre renderizações sem armazenamento ou após restaurar backup', () => {
+  const agora = new Date('2026-12-21T02:30:00Z');
+  const resumo = gerarMissoesDiarias({
+    agora, revisoesPendentes: 0,
+    tentativas: Array.from({length: 10}, (_, i) => makeTentativa(i, true, agora.toISOString())),
+  });
+  const historico: RegistroHistoricoXP[] = [];
+  for (let i = 0; i < 5; i++) {
+    for (const bonus of listarBonusPendentes(resumo, historico)) {
+      historico.push({ ...bonus, id: `xp-${historico.length}`, origem: 'MEDALHA', data: agora.toISOString() });
+    }
+  }
+  assert.equal(historico.length, 3);
+  assert.equal(historico.reduce((total, h) => total + h.pontosXP, 0), 120);
+  const restaurado = sanitizarHistoricoXPImportado(JSON.parse(JSON.stringify(historico)));
+  assert.deepEqual(listarBonusPendentes(resumo, restaurado), []);
+  restaurado[0].data = '2026-12-20T02:30:00Z';
+  assert.deepEqual(listarBonusPendentes(resumo, restaurado), [
+    { descricao: 'Missão Diária: Bloco Tático de 10 Questões', pontosXP: 40 },
+  ]);
+});
 
 test('calcularComboAtual calcula sequencia ativa e melhor combo corretamente', () => {
   const tentativas = [

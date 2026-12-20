@@ -1,4 +1,5 @@
 import type { TentativaRegistro } from '../types';
+import type { RegistroHistoricoXP } from '../types/gamification';
 
 export interface ComboStatus {
   comboAtual: number;
@@ -30,6 +31,19 @@ export interface ResumoMissoesDiarias {
 export function obterDataChaveLocal(agora: Date = new Date()): string {
   const brasiliaMs = agora.getTime() - 3 * 60 * 60 * 1000;
   return new Date(brasiliaMs).toISOString().slice(0, 10);
+}
+
+export function listarBonusPendentes(
+  resumo: ResumoMissoesDiarias,
+  historico: RegistroHistoricoXP[]
+): Pick<RegistroHistoricoXP, 'descricao' | 'pontosXP'>[] {
+  return resumo.missoes.filter((m) => m.concluida)
+    .map((m) => ({ descricao: `Missão Diária: ${m.titulo}`, pontosXP: m.xpBonus }))
+    .filter(({ descricao }) => !historico.some((registro) =>
+      registro.origem === 'MEDALHA' &&
+      registro.descricao === descricao &&
+      obterDataChaveLocal(new Date(registro.data)) === resumo.dataChave
+    ));
 }
 
 export function calcularComboAtual(tentativas: TentativaRegistro[]): ComboStatus {
