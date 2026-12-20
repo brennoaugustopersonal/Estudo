@@ -1184,12 +1184,14 @@ export const AppProvider: React.FC<{ children: React.ReactNode; uid: string }> =
     blocoId: string,
     tituloBloco?: string
   ) => {
+    const credito = `Bloco do Cronograma concluído: ${dataIso} · ${blocoId} · `;
+    if (!estadoCronograma.blocosConcluidosPorData[dataIso]?.includes(blocoId) &&
+        !historicoXP.some(h => h.descricao.startsWith(credito))) {
+      adicionarXP(25, credito + (tituloBloco || 'Estudo'), 'LICAO');
+    }
     setEstadoCronograma((prev) => {
       const listaAtual = prev.blocosConcluidosPorData[dataIso] || [];
       const jaConcluido = listaAtual.includes(blocoId);
-      if (!jaConcluido) {
-        adicionarXP(25, `Bloco do Cronograma concluído: ${tituloBloco || blocoId}`, 'LICAO');
-      }
       const novaLista = jaConcluido
         ? listaAtual.filter((id) => id !== blocoId)
         : [...listaAtual, blocoId];

@@ -233,7 +233,7 @@ export function sanitizarEstadoCronogramaImportado(
 
   const horasNum = Number(cfgRaw.horasPorDia);
   const horasPorDia =
-    Number.isFinite(horasNum) ? Math.min(8, Math.max(1, Math.round(horasNum))) : padrao.horasPorDia;
+    Number.isFinite(horasNum) ? Math.min(8, Math.max(1, Math.round(horasNum * 2) / 2)) : padrao.horasPorDia;
 
   const diasRaw = Array.isArray(cfgRaw.diasSemanaAtivos)
     ? Array.from(

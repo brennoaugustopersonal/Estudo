@@ -147,7 +147,7 @@ export const PerformanceDashboard: React.FC = () => {
       progressoLeiSeca,
     });
     const hoje = new Date();
-    const hojeIso = hoje.toISOString().split('T')[0];
+    const hojeIso = cronograma.datasPorDia[hoje.getDay()];
     const blocosHoje = cronograma.blocosPorDia[hoje.getDay()] || [];
     const concluidosHojeSet = new Set(estadoCronograma.blocosConcluidosPorData[hojeIso] || []);
     const blocosHojeTotal = blocosHoje.length;
