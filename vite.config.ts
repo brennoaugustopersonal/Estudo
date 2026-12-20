@@ -105,20 +105,19 @@ export default defineConfig(() => {
         output: {
           manualChunks(id: string) {
             if (id.includes('node_modules')) {
+              if (
+                id.includes('/react/') ||
+                id.includes('/react-dom/') ||
+                id.includes('/scheduler/') ||
+                id.includes('\\react\\') ||
+                id.includes('\\react-dom\\') ||
+                id.includes('\\scheduler\\')
+              ) {
+                return 'vendor-react';
+              }
               if (id.includes('firebase')) return 'vendor-firebase';
-              if (id.includes('recharts') || id.includes('d3-')) return 'vendor-charts';
               if (id.includes('lucide-react')) return 'vendor-icons';
               if (id.includes('motion') || id.includes('framer-motion')) return 'vendor-motion';
-            }
-            if (id.includes('/src/data/teoria') || id.includes('/src/utils/teoria')) {
-              return 'data-teoria';
-            }
-            if (
-              id.includes('/src/data/questoes') ||
-              id.includes('/src/utils/engine') ||
-              id.includes('/src/utils/questionBankEngine')
-            ) {
-              return 'data-questoes';
             }
             return undefined;
           },
