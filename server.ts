@@ -5,13 +5,21 @@ import { fileURLToPath } from 'url';
 import dotenv from 'dotenv';
 import crypto from 'crypto';
 import fs from 'fs';
-import { GoogleGenAI, Type } from '@google/genai';
+import { Type } from '@google/genai';
 import {
+  consultarTierAssinaturaFirestoreViaRest,
   extrairAtualizacaoAssinaturaStripe,
   resolverUrlBaseAppSeguro,
   sincronizarAssinaturaFirestoreViaRest,
   type FirestoreRestConfig,
 } from './src/utils/stripeWebhookSync.ts';
+import {
+  GEMINI_MODEL_PADRAO,
+  GerenciadorCotaDiariaIA,
+  gerarRespostaIAComFallback,
+  type MensagemChatIA,
+  type TierCotaIA,
+} from './src/utils/aiProvider.ts';
 
 dotenv.config();
 
@@ -194,6 +202,14 @@ function criarRateLimiter(maxRequisicoes: number, janelaMs: number) {
 
 const limitarRotasIA = criarRateLimiter(40, 5 * 60 * 1000);
 
+const ADMIN_EMAILS_SET = new Set(['brennoaugusto2012@gmail.com']);
+
+function ehAdminEmailServidor(email?: string | null): boolean {
+  return Boolean(email && ADMIN_EMAILS_SET.has(email.trim().toLowerCase()));
+}
+
+type RequestComAuth = Request & { authUser?: { uid: string; email?: string } };
+
 async function exigirUsuarioAutenticado(
   req: Request,
   res: Response,
@@ -205,33 +221,104 @@ async function exigirUsuarioAutenticado(
       error: 'Autenticação obrigatória. Faça login para utilizar este recurso.',
     });
   }
+  (req as RequestComAuth).authUser = tokenUser;
   return next();
 }
 
-// Inicialização segura do cliente Gemini SDK no backend
-const apiKey = process.env.GEMINI_API_KEY || '';
-const ai = apiKey
-  ? new GoogleGenAI({
-      apiKey,
-      httpOptions: {
-        headers: {
-          'User-Agent': 'aistudio-build',
-        },
-      },
-    })
-  : null;
+const cotaDiariaIA = new GerenciadorCotaDiariaIA({
+  trial: Number(process.env.AI_DAILY_QUOTA_TRIAL) || 15,
+  paid: Number(process.env.AI_DAILY_QUOTA_PAID) || 80,
+  admin: 500,
+});
+
+const cacheTierUsuarioIA = new Map<string, { tier: TierCotaIA; expiraEm: number }>();
+
+async function resolverTierUsuarioIA(uid: string, email?: string): Promise<TierCotaIA> {
+  if (ehAdminEmailServidor(email)) return 'admin';
+  const agora = Date.now();
+  const cached = cacheTierUsuarioIA.get(uid);
+  if (cached && agora < cached.expiraEm) {
+    return cached.tier;
+  }
+
+  let tier: TierCotaIA = 'trial';
+  const fsConfig = obterConfigFirestoreAdmin();
+  if (fsConfig) {
+    try {
+      tier = await consultarTierAssinaturaFirestoreViaRest(uid, fsConfig);
+    } catch (err) {
+      console.warn('[IA] Falha ao consultar tier no Firestore, aplicando cota trial:', (err as Error)?.message);
+    }
+  }
+
+  cacheTierUsuarioIA.set(uid, { tier, expiraEm: agora + 5 * 60 * 1000 });
+  if (cacheTierUsuarioIA.size > 1000) {
+    for (const [k, v] of cacheTierUsuarioIA.entries()) {
+      if (agora >= v.expiraEm) cacheTierUsuarioIA.delete(k);
+    }
+  }
+  return tier;
+}
+
+function obterConfigProvedorIA() {
+  const geminiApiKey = (process.env.GEMINI_API_KEY || '').trim();
+  const groqApiKey = (process.env.GROQ_API_KEY || '').trim();
+  const geminiModel = (process.env.GEMINI_MODEL || '').trim() || GEMINI_MODEL_PADRAO;
+  const groqModelEnv = (process.env.GROQ_MODEL || '').trim();
+  return {
+    geminiApiKey,
+    geminiModel,
+    groqApiKey,
+    groqModels: groqModelEnv ? [groqModelEnv] : undefined,
+    disponivel: Boolean(geminiApiKey || groqApiKey),
+  };
+}
+
+async function consumirCotaDiariaIA(
+  req: Request,
+  res: Response
+): Promise<{ uid: string; permitido: boolean }> {
+  const authUser = (req as RequestComAuth).authUser;
+  const uid = authUser?.uid || req.ip || 'anon';
+  const tier = await resolverTierUsuarioIA(uid, authUser?.email);
+  const statusCota = cotaDiariaIA.consumir(uid, tier);
+
+  res.setHeader('X-AI-Quota-Limit', String(statusCota.limite));
+  res.setHeader('X-AI-Quota-Remaining', String(statusCota.restante));
+  res.setHeader('X-AI-Quota-Tier', statusCota.tier);
+
+  if (!statusCota.permitido) {
+    res.status(429).json({
+      error:
+        statusCota.tier === 'trial'
+          ? `Você atingiu sua cota diária de IA (${statusCota.usado}/${statusCota.limite} no teste grátis). Assine um plano para liberar até ${cotaDiariaIA.obterLimite('paid')} consultas/dia ou volte amanhã.`
+          : `Você atingiu sua cota diária de IA (${statusCota.usado}/${statusCota.limite}). Sua cota será renovada automaticamente às 00h (horário de Brasília).`,
+      quota: statusCota,
+    });
+    return { uid, permitido: false };
+  }
+
+  return { uid, permitido: true };
+}
 
 // Rota de Health Check
 app.get('/api/health', (_req: Request, res: Response) => {
+  const iaCfg = obterConfigProvedorIA();
   res.json({
     status: 'ok',
-    aiAvailable: !!ai,
+    aiAvailable: iaCfg.disponivel,
+    aiProviders: {
+      gemini: Boolean(iaCfg.geminiApiKey),
+      groq: Boolean(iaCfg.groqApiKey),
+    },
+    geminiModel: iaCfg.geminiModel,
     timestamp: new Date().toISOString(),
   });
 });
 
-// Endpoint do Tutor Inteligente com Gemini e Google Search Grounding
+// Endpoint do Tutor Inteligente com Gemini estável + fallback automático Groq + cota diária
 app.post('/api/tutor/chat', exigirUsuarioAutenticado, limitarRotasIA, async (req: Request, res: Response) => {
+  let cotaConsumidaUid: string | null = null;
   try {
     const { messages, context } = req.body || {};
 
@@ -239,7 +326,7 @@ app.post('/api/tutor/chat', exigirUsuarioAutenticado, limitarRotasIA, async (req
       return res.status(400).json({ error: 'Histórico de mensagens é obrigatório.' });
     }
 
-    const mensagensValidadas = messages
+    const mensagensValidadas: MensagemChatIA[] = messages
       .slice(-20)
       .filter(
         (m: unknown): m is { role: string; content: string } =>
@@ -249,20 +336,25 @@ app.post('/api/tutor/chat', exigirUsuarioAutenticado, limitarRotasIA, async (req
           (m as Record<string, string>).content.trim().length > 0
       )
       .map((m) => ({
-        role: m.role === 'assistant' ? 'model' : 'user',
-        parts: [{ text: m.content.trim().slice(0, 2000) }],
+        role: m.role === 'assistant' ? 'assistant' : 'user',
+        content: m.content.trim().slice(0, 2000),
       }));
 
     if (mensagensValidadas.length === 0) {
       return res.status(400).json({ error: 'Nenhuma mensagem de texto válida foi enviada.' });
     }
 
-    if (!ai) {
+    const iaCfg = obterConfigProvedorIA();
+    if (!iaCfg.disponivel) {
       return res.status(503).json({
         error:
-          'O Tutor Pedagógico IA requer a chave GEMINI_API_KEY configurada em Settings > Secrets. Enquanto isso, você pode estudar toda a Teoria Completa, Aulas e Banco de Questões offline.',
+          'O Tutor Pedagógico IA requer GEMINI_API_KEY ou GROQ_API_KEY configurada. Enquanto isso, você pode estudar toda a Teoria Completa, Aulas e Banco de Questões offline.',
       });
     }
+
+    const cota = await consumirCotaDiariaIA(req, res);
+    if (!cota.permitido) return;
+    cotaConsumidaUid = cota.uid;
 
     const contextoSeguro =
       context && typeof context === 'object' && !Array.isArray(context)
@@ -291,45 +383,32 @@ Diretrizes obrigatórias de resposta:
 - Quando houver novidades sobre concursos, vagas, editais ou legislação recente, utilize as informações atualizadas da ferramenta Google Search.
 ${contextoSeguro ? `Contexto atual de estudo do aluno: ${contextoSeguro}` : ''}`;
 
-    // Chamada ao modelo gemini-4-hydrogen com Google Search Grounding
-    const response = await ai.models.generateContent({
-      model: 'gemini-4-hydrogen',
-      contents: mensagensValidadas,
-      config: {
-        systemInstruction,
-        tools: [{ googleSearch: {} }],
-      },
+    // Chamada ao Gemini estável com Google Search Grounding e fallback automático para Groq
+    const resultadoIA = await gerarRespostaIAComFallback(iaCfg, {
+      systemInstruction,
+      messages: mensagensValidadas,
+      enableGoogleSearch: true,
     });
 
-    const reply = response.text || 'Não foi possível gerar a resposta no momento.';
-
-    // Extrai fontes de busca do groundingMetadata validando estritamente protocolo http/https
-    const groundingChunks = (response.candidates?.[0] as any)?.groundingMetadata?.groundingChunks;
-    const sources: { title: string; url: string }[] = [];
-    if (Array.isArray(groundingChunks)) {
-      groundingChunks.forEach((chunk: any) => {
-        const urlSegura = sanitizarUrlHttp(chunk?.web?.uri);
-        if (urlSegura) {
-          sources.push({
-            title: sanitizarTextoCurto(chunk?.web?.title, 'Referência Web Oficial', 160),
-            url: urlSegura,
-          });
-        }
-      });
-    }
-
-    return res.json({ reply, sources });
+    const reply = resultadoIA.text || 'Não foi possível gerar a resposta no momento.';
+    return res.json({
+      reply,
+      sources: resultadoIA.sources,
+      provider: resultadoIA.provider,
+    });
   } catch (err: any) {
-    console.error('Erro na chamada ao Tutor Gemini:', err?.message || err);
+    if (cotaConsumidaUid) cotaDiariaIA.estornar(cotaConsumidaUid);
+    console.error('Erro na chamada ao Tutor IA:', err?.message || err);
     return res.status(502).json({
       error:
-        'Não foi possível consultar o Tutor IA agora. Verifique a chave de API em Settings > Secrets ou tente novamente em instantes.',
+        'Não foi possível consultar o Tutor IA agora. Tente novamente em instantes.',
     });
   }
 });
 
-// Endpoint de Pesquisa e Recorte Original de Provas (Google Search Grounding + Extração Estruturada)
+// Endpoint de Pesquisa e Recorte Original de Provas (Gemini Grounding + fallback Groq + cota diária)
 app.post('/api/provas/pesquisar-recortar', exigirUsuarioAutenticado, limitarRotasIA, async (req: Request, res: Response) => {
+  let cotaConsumidaUid: string | null = null;
   try {
     const body = req.body && typeof req.body === 'object' ? req.body : {};
     const banca = sanitizarTextoCurto(body.banca, 'CEBRASPE / CESPE', 100);
@@ -344,12 +423,17 @@ app.post('/api/provas/pesquisar-recortar', exigirUsuarioAutenticado, limitarRota
     const formato = body.formato === 'CERTO_ERRADO' ? 'CERTO_ERRADO' : 'MULTIPLA_ESCOLHA';
     const qtdSegura = Math.min(10, Math.max(1, Math.trunc(Number(body.quantidade)) || 5));
 
-    if (!ai) {
+    const iaCfg = obterConfigProvedorIA();
+    if (!iaCfg.disponivel) {
       return res.status(503).json({
         error:
-          'A pesquisa online via IA requer a chave GEMINI_API_KEY configurada em Settings > Secrets. Você ainda pode montar simulados com o Catálogo Oficial completo ou usar o Recortador Manual de Caderno.',
+          'A pesquisa online via IA requer GEMINI_API_KEY ou GROQ_API_KEY configurada. Você ainda pode montar simulados com o Catálogo Oficial completo ou usar o Recortador Manual de Caderno.',
       });
     }
+
+    const cota = await consumirCotaDiariaIA(req, res);
+    if (!cota.permitido) return;
+    cotaConsumidaUid = cota.uid;
 
     const promptPesquisa = `Pesquise na web questões REAIS e ORIGINAIS (ou, quando indisponível na íntegra, recortes fidedignos ao caderno oficial) da prova:
 - Banca: ${banca}
@@ -389,19 +473,17 @@ REGRAS ESTRITAS:
   ]
 }`;
 
-    const response = await ai.models.generateContent({
-      model: 'gemini-4-hydrogen',
-      contents: promptPesquisa,
-      config: {
-        systemInstruction:
-          'Você é um pesquisador especializado em provas de concursos públicos brasileiros (CEBRASPE, FSADU, FGV, FCC, VUNESP). Sempre retorne JSON estritamente válido contendo questões recortadas fielmente com gabarito verificado.',
-        tools: [{ googleSearch: {} }],
-      },
+    const resultadoIA = await gerarRespostaIAComFallback(iaCfg, {
+      systemInstruction:
+        'Você é um pesquisador especializado em provas de concursos públicos brasileiros (CEBRASPE, FSADU, FGV, FCC, VUNESP). Sempre retorne JSON estritamente válido contendo questões recortadas fielmente com gabarito verificado.',
+      messages: [{ role: 'user', content: promptPesquisa }],
+      enableGoogleSearch: true,
     });
 
-    const rawText = (response.text || '').trim();
+    const rawText = resultadoIA.text.trim();
     const jsonMatch = rawText.match(/\{[\s\S]*\}/);
     if (!jsonMatch) {
+      if (cotaConsumidaUid) cotaDiariaIA.estornar(cotaConsumidaUid);
       return res.status(502).json({
         error: 'A resposta da pesquisa não pôde ser estruturada em questões. Tente refinar o nome da prova ou disciplina.',
       });
@@ -409,20 +491,7 @@ REGRAS ESTRITAS:
 
     const parsed = JSON.parse(jsonMatch[0]);
     const listaBruta = Array.isArray(parsed.questoes) ? parsed.questoes : [];
-
-    const groundingChunks = (response.candidates?.[0] as any)?.groundingMetadata?.groundingChunks;
-    const sources: { title: string; url: string }[] = [];
-    if (Array.isArray(groundingChunks)) {
-      groundingChunks.forEach((chunk: any) => {
-        const urlSegura = sanitizarUrlHttp(chunk?.web?.uri);
-        if (urlSegura) {
-          sources.push({
-            title: sanitizarTextoCurto(chunk?.web?.title, 'Fonte Oficial Web', 160),
-            url: urlSegura,
-          });
-        }
-      });
-    }
+    const sources = resultadoIA.sources;
 
     const slug = (s: string) =>
       String(s || 'geral')
@@ -501,16 +570,18 @@ REGRAS ESTRITAS:
       sources,
     });
   } catch (err: any) {
+    if (cotaConsumidaUid) cotaDiariaIA.estornar(cotaConsumidaUid);
     console.error('Erro ao pesquisar e recortar prova:', err?.message || err);
     return res.status(502).json({
       error:
-        'Falha ao pesquisar a prova online neste momento. Verifique sua chave de API em Settings > Secrets ou utilize o Catálogo Oficial e o Recortador Manual.',
+        'Falha ao pesquisar a prova online neste momento. Tente novamente ou utilize o Catálogo Oficial e o Recortador Manual.',
     });
   }
 });
 
-// Endpoint de Correção Profunda de Discursiva / Redação com Gemini (Structured JSON Output)
+// Endpoint de Correção Profunda de Discursiva / Redação com Gemini estável + fallback Groq + cota diária
 app.post('/api/discursiva/corrigir', exigirUsuarioAutenticado, limitarRotasIA, async (req: Request, res: Response) => {
+  let cotaConsumidaUid: string | null = null;
   try {
     const body = req.body && typeof req.body === 'object' ? req.body : {};
     const textoCandidato = typeof body.texto === 'string' ? body.texto.trim() : '';
@@ -527,12 +598,17 @@ app.post('/api/discursiva/corrigir', exigirUsuarioAutenticado, limitarRotasIA, a
       });
     }
 
-    if (!ai) {
+    const iaCfg = obterConfigProvedorIA();
+    if (!iaCfg.disponivel) {
       return res.status(503).json({
         error:
-          'A Avaliação Profunda com IA requer a chave GEMINI_API_KEY configurada em Settings > Secrets. Sua correção determinística offline continua disponível integralmente sem necessidade de chave.',
+          'A Avaliação Profunda com IA requer GEMINI_API_KEY ou GROQ_API_KEY configurada. Sua correção determinística offline continua disponível integralmente sem necessidade de chave.',
       });
     }
+
+    const cota = await consumirCotaDiariaIA(req, res);
+    if (!cota.permitido) return;
+    cotaConsumidaUid = cota.uid;
 
     const promptCorrecao = `Você é um examinador sênior de provas discursivas da banca ${banca} para o concurso ${concurso}.
 Avalie rigorosamente o texto do candidato frente ao comando e ao espelho oficial abaixo, atribuindo notas realistas (escala total: 0 a ${pesoMaximo} pontos).
@@ -553,38 +629,38 @@ Avalie:
 3. Estime a quantidade aproximada de erros gramaticais (NE) e calcule a nota final sugerida (0 a ${pesoMaximo});
 4. Aponte pontos fortes concretos, lacunas de conteúdo específicas em relação ao espelho e 2 a 4 sugestões práticas de reescrita.`;
 
-    const response = await ai.models.generateContent({
-      model: 'gemini-4-hydrogen',
-      contents: promptCorrecao,
-      config: {
-        responseMimeType: 'application/json',
-        responseSchema: {
-          type: Type.OBJECT,
-          properties: {
-            notaMacroestrutura: { type: Type.NUMBER },
-            notaMicroestrutura: { type: Type.NUMBER },
-            notaFinalSugerida: { type: Type.NUMBER },
-            errosGramaticaisEstimados: { type: Type.INTEGER },
-            pontosFortes: { type: Type.ARRAY, items: { type: Type.STRING } },
-            lacunasConteudo: { type: Type.ARRAY, items: { type: Type.STRING } },
-            sugestoesReescrita: { type: Type.ARRAY, items: { type: Type.STRING } },
-            parecerExaminador: { type: Type.STRING },
-          },
-          required: [
-            'notaMacroestrutura',
-            'notaMicroestrutura',
-            'notaFinalSugerida',
-            'errosGramaticaisEstimados',
-            'pontosFortes',
-            'lacunasConteudo',
-            'sugestoesReescrita',
-            'parecerExaminador',
-          ],
+    const resultadoIA = await gerarRespostaIAComFallback(iaCfg, {
+      systemInstruction:
+        'Você é um examinador sênior de provas discursivas de concursos públicos brasileiros. Responda EXCLUSIVAMENTE com um objeto JSON válido contendo as chaves: notaMacroestrutura (number), notaMicroestrutura (number), notaFinalSugerida (number), errosGramaticaisEstimados (integer), pontosFortes (string[]), lacunasConteudo (string[]), sugestoesReescrita (string[]) e parecerExaminador (string).',
+      messages: [{ role: 'user', content: promptCorrecao }],
+      jsonMode: true,
+      geminiResponseSchema: {
+        type: Type.OBJECT,
+        properties: {
+          notaMacroestrutura: { type: Type.NUMBER },
+          notaMicroestrutura: { type: Type.NUMBER },
+          notaFinalSugerida: { type: Type.NUMBER },
+          errosGramaticaisEstimados: { type: Type.INTEGER },
+          pontosFortes: { type: Type.ARRAY, items: { type: Type.STRING } },
+          lacunasConteudo: { type: Type.ARRAY, items: { type: Type.STRING } },
+          sugestoesReescrita: { type: Type.ARRAY, items: { type: Type.STRING } },
+          parecerExaminador: { type: Type.STRING },
         },
+        required: [
+          'notaMacroestrutura',
+          'notaMicroestrutura',
+          'notaFinalSugerida',
+          'errosGramaticaisEstimados',
+          'pontosFortes',
+          'lacunasConteudo',
+          'sugestoesReescrita',
+          'parecerExaminador',
+        ],
       },
     });
 
-    const parsed = JSON.parse(response.text || '{}');
+    const jsonText = resultadoIA.text.match(/\{[\s\S]*\}/)?.[0] || resultadoIA.text;
+    const parsed = JSON.parse(jsonText || '{}');
     const clampNota = (val: unknown) => {
       const n = Number(val);
       if (!Number.isFinite(n)) return 0;
@@ -611,7 +687,8 @@ Avalie:
       },
     });
   } catch (err: any) {
-    console.error('Erro na correção de discursiva via Gemini:', err?.message || err);
+    if (cotaConsumidaUid) cotaDiariaIA.estornar(cotaConsumidaUid);
+    console.error('Erro na correção de discursiva via IA:', err?.message || err);
     return res.status(502).json({
       error:
         'Não foi possível concluir a avaliação profunda com IA neste momento. Utilize a correção determinística offline normalmente ou tente novamente em instantes.',

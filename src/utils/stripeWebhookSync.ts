@@ -610,3 +610,41 @@ export async function sincronizarAssinaturaFirestoreViaRest(
 
   return { synced: true, uid };
 }
+
+export async function consultarTierAssinaturaFirestoreViaRest(
+  uid: string,
+  config: FirestoreRestConfig,
+  agora: Date = new Date()
+): Promise<'paid' | 'trial'> {
+  const accessToken = await obterAccessTokenGoogle(config);
+  const docUrl = `https://firestore.googleapis.com/v1/projects/${config.projectId}/databases/${config.databaseId}/documents/subscriptions/${encodeURIComponent(uid)}`;
+  const resp = await fetch(docUrl, {
+    headers: { Authorization: `Bearer ${accessToken}` },
+  });
+  if (resp.status === 404 || !resp.ok) {
+    return 'trial';
+  }
+  const doc = (await resp.json()) as { fields?: FirestoreDocFields };
+  const fields = doc.fields;
+  if (!fields) return 'trial';
+
+  if (devePreservarAssinaturaManualPermanente(fields)) {
+    return 'paid';
+  }
+
+  const status = fields.status?.stringValue;
+  const planId = fields.planId?.stringValue;
+  const accessUntilIso = fields.accessUntil?.timestampValue;
+  const accessUntilMs = accessUntilIso ? new Date(accessUntilIso).getTime() : NaN;
+
+  if (
+    status === 'active' &&
+    planId !== 'trial' &&
+    Number.isFinite(accessUntilMs) &&
+    accessUntilMs > agora.getTime()
+  ) {
+    return 'paid';
+  }
+
+  return 'trial';
+}
