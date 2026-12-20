@@ -428,12 +428,20 @@ export async function sincronizarAssinaturaFirestoreViaRest(
     return { synced: false, reason: 'uid_not_found' };
   }
 
+  const docName = `projects/${config.projectId}/databases/${config.databaseId}/documents/subscriptions/${uid}`;
   const docUrl = `${baseDocsUrl}/subscriptions/${encodeURIComponent(uid)}`;
   const existingResp = await fetch(docUrl, {
     headers: { Authorization: `Bearer ${accessToken}` },
   });
 
-  const exists = existingResp.ok;
+  if (!existingResp.ok && existingResp.status !== 404) {
+    const errText = await existingResp.text().catch(() => '');
+    throw new Error(
+      `Erro ao ler assinatura existente no Firestore (HTTP ${existingResp.status}): ${errText.slice(0, 200)}`
+    );
+  }
+
+  const exists = existingResp.status !== 404;
   let existingFields: FirestoreDocFields | undefined;
   if (exists) {
     const existingDoc = (await existingResp.json()) as { fields?: FirestoreDocFields };
@@ -448,7 +456,6 @@ export async function sincronizarAssinaturaFirestoreViaRest(
     status: { stringValue: atualizacao.status },
     gatewayProvider: { stringValue: 'stripe' },
     notes: { stringValue: atualizacao.notes.slice(0, 300) },
-    updatedAt: { timestampValue: agoraIso },
   };
 
   if (atualizacao.planId) {
@@ -467,6 +474,10 @@ export async function sincronizarAssinaturaFirestoreViaRest(
     fields.lastPaymentAt = { timestampValue: atualizacao.lastPaymentAtIso };
   }
 
+  const updateTransforms: { fieldPath: string; setToServerValue: 'REQUEST_TIME' }[] = [
+    { fieldPath: 'updatedAt', setToServerValue: 'REQUEST_TIME' },
+  ];
+
   if (!exists) {
     if (!atualizacao.email) {
       return { synced: false, uid, reason: 'missing_email_for_create' };
@@ -476,25 +487,34 @@ export async function sincronizarAssinaturaFirestoreViaRest(
     if (!fields.planId) fields.planId = { stringValue: 'mensal' };
     if (!fields.accessUntil) fields.accessUntil = { timestampValue: agoraIso };
     fields.trialEndsAt = { timestampValue: agoraIso };
-    fields.createdAt = { timestampValue: agoraIso };
+    updateTransforms.push({ fieldPath: 'createdAt', setToServerValue: 'REQUEST_TIME' });
   }
 
-  const maskParams = Object.keys(fields)
-    .map((k) => `updateMask.fieldPaths=${encodeURIComponent(k)}`)
-    .join('&');
-
-  const patchResp = await fetch(`${docUrl}?${maskParams}`, {
-    method: 'PATCH',
+  const commitResp = await fetch(`${baseDocsUrl}:commit`, {
+    method: 'POST',
     headers: {
       Authorization: `Bearer ${accessToken}`,
       'Content-Type': 'application/json',
     },
-    body: JSON.stringify({ fields }),
+    body: JSON.stringify({
+      writes: [
+        {
+          update: {
+            name: docName,
+            fields,
+          },
+          updateMask: {
+            fieldPaths: Object.keys(fields),
+          },
+          updateTransforms,
+        },
+      ],
+    }),
   });
 
-  if (!patchResp.ok) {
-    const errText = await patchResp.text().catch(() => '');
-    throw new Error(`Erro Firestore PATCH (HTTP ${patchResp.status}): ${errText.slice(0, 200)}`);
+  if (!commitResp.ok) {
+    const errText = await commitResp.text().catch(() => '');
+    throw new Error(`Erro Firestore commit (HTTP ${commitResp.status}): ${errText.slice(0, 200)}`);
   }
 
   return { synced: true, uid };
