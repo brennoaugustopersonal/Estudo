@@ -113,6 +113,14 @@ app.post(
         console.log('Webhook Stripe relevante autenticado:', eventType, eventId);
         const atualizacao = extrairAtualizacaoAssinaturaStripe(event);
         const firestoreConfig = obterConfigFirestoreAdmin();
+        if (atualizacao && !firestoreConfig) {
+          console.error(
+            'Webhook Stripe recebido sem FIREBASE_METACONCURSOS_SERVICE_ACCOUNT_JSON configurada; retornando 503 para reenvio automático.'
+          );
+          return res.status(503).json({
+            error: 'Sincronização com Firestore indisponível no servidor.',
+          });
+        }
         if (atualizacao && firestoreConfig) {
           try {
             const resultado = await sincronizarAssinaturaFirestoreViaRest(atualizacao, firestoreConfig);
