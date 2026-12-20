@@ -20,6 +20,7 @@ import {
   type MensagemChatIA,
   type TierCotaIA,
 } from './src/utils/aiProvider.ts';
+import { obterHeadersSegurancaProducao } from './src/utils/securityHardening.ts';
 
 dotenv.config();
 
@@ -27,8 +28,21 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
 const app = express();
+app.disable('x-powered-by');
 app.set('trust proxy', 1);
 const PORT = process.env.PORT ? parseInt(process.env.PORT, 10) : 3000;
+
+app.use((req: Request, res: Response, next: NextFunction) => {
+  const ehHttps =
+    req.secure ||
+    String(req.headers['x-forwarded-proto'] || '').split(',')[0].trim() === 'https' ||
+    process.env.NODE_ENV === 'production';
+  const headers = obterHeadersSegurancaProducao(ehHttps);
+  for (const [k, v] of Object.entries(headers)) {
+    if (v) res.setHeader(k, v);
+  }
+  next();
+});
 
 const webhooksProcessados = new Set<string>();
 
