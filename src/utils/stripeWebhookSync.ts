@@ -571,12 +571,17 @@ export async function sincronizarAssinaturaFirestoreViaRest(
 
   const exists = existingResp.status !== 404;
   let existingFields: FirestoreDocFields | undefined;
+  let existingUpdateTime: string | undefined;
   let preservarAccessUntilExistente = false;
   let preservarLastPaymentAtExistente = false;
   let accessUntilCalculadoIso: string | undefined;
   if (exists) {
-    const existingDoc = (await existingResp.json()) as { fields?: FirestoreDocFields };
+    const existingDoc = (await existingResp.json()) as {
+      fields?: FirestoreDocFields;
+      updateTime?: string;
+    };
     existingFields = existingDoc.fields;
+    existingUpdateTime = existingDoc.updateTime;
     const decisao = avaliarAplicacaoWebhook(atualizacao, existingFields);
     if (!decisao.aplicar) {
       return { synced: false, uid, reason: decisao.reason };
@@ -636,6 +641,13 @@ export async function sincronizarAssinaturaFirestoreViaRest(
     updateTransforms.push({ fieldPath: 'createdAt', setToServerValue: 'REQUEST_TIME' });
   }
 
+  const currentDocument =
+    exists && existingUpdateTime
+      ? { updateTime: existingUpdateTime }
+      : exists
+        ? { exists: true }
+        : { exists: false };
+
   const commitResp = await fetch(`${baseDocsUrl}:commit`, {
     method: 'POST',
     headers: {
@@ -653,6 +665,7 @@ export async function sincronizarAssinaturaFirestoreViaRest(
             fieldPaths: Object.keys(fields),
           },
           updateTransforms,
+          currentDocument,
         },
       ],
     }),
