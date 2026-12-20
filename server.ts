@@ -20,7 +20,7 @@ import {
   type MensagemChatIA,
   type TierCotaIA,
 } from './src/utils/aiProvider.ts';
-import { obterHeadersSegurancaProducao } from './src/utils/securityHardening.ts';
+import { obterHeadersSegurancaProducao, sanitizarTextoEntradaIA } from './src/utils/securityHardening.ts';
 
 dotenv.config();
 
@@ -159,12 +159,6 @@ app.post(
 );
 
 app.use(express.json({ limit: '64kb' }));
-
-app.use((_req: Request, res: Response, next: NextFunction) => {
-  res.setHeader('X-Content-Type-Options', 'nosniff');
-  res.setHeader('Referrer-Policy', 'no-referrer');
-  next();
-});
 
 function sanitizarUrlHttp(url: unknown): string | null {
   if (typeof url !== 'string') return null;
@@ -361,10 +355,11 @@ app.post('/api/tutor/chat', exigirUsuarioAutenticado, limitarRotasIA, async (req
           typeof (m as Record<string, unknown>).content === 'string' &&
           (m as Record<string, string>).content.trim().length > 0
       )
-      .map((m) => ({
+      .map((m): MensagemChatIA => ({
         role: m.role === 'assistant' ? 'assistant' : 'user',
-        content: m.content.trim().slice(0, 2000),
-      }));
+        content: sanitizarTextoEntradaIA(m.content, 2000),
+      }))
+      .filter((m) => m.content.length > 0);
 
     if (mensagensValidadas.length === 0) {
       return res.status(400).json({ error: 'Nenhuma mensagem de texto válida foi enviada.' });
@@ -611,12 +606,12 @@ app.post('/api/discursiva/corrigir', exigirUsuarioAutenticado, limitarRotasIA, a
   let cotaConsumidaUid: string | null = null;
   try {
     const body = req.body && typeof req.body === 'object' ? req.body : {};
-    const textoCandidato = typeof body.texto === 'string' ? body.texto.trim() : '';
+    const textoCandidato = sanitizarTextoEntradaIA(body.texto, 4000);
     const tituloCaso = sanitizarTextoCurto(body.tituloCaso, 'Estudo de Caso Discursivo', 180);
     const concurso = sanitizarTextoCurto(body.concurso, 'Concurso Policial / Trânsito', 120);
     const banca = sanitizarTextoCurto(body.banca, 'CEBRASPE / FSADU', 80);
-    const comando = typeof body.comando === 'string' ? body.comando.trim().slice(0, 2000) : '';
-    const espelhoOficial = typeof body.espelhoOficial === 'string' ? body.espelhoOficial.trim().slice(0, 3500) : '';
+    const comando = sanitizarTextoEntradaIA(body.comando, 2000);
+    const espelhoOficial = sanitizarTextoEntradaIA(body.espelhoOficial, 3500);
     const pesoMaximo = Math.min(100, Math.max(5, Number(body.pesoMaximo) || 20));
 
     if (textoCandidato.length < 60) {
@@ -788,7 +783,6 @@ function obterConfigFirestoreAdmin(): FirestoreRestConfig | null {
   const cfg = obterConfigFirebaseApplet();
   const serviceAccountJson = (
     process.env.FIREBASE_METACONCURSOS_SERVICE_ACCOUNT_JSON ||
-    process.env.FIREBASE_SERVICE_ACCOUNT_JSON ||
     ''
   ).trim();
   if (!cfg?.projectId || !serviceAccountJson) return null;
@@ -1084,12 +1078,16 @@ app.get('/api/billing/session-status', limitarRotasBilling, async (req: Request,
       return res.status(404).json({ error: 'Sessão de pagamento não encontrada.' });
     }
 
+    const pertencePorEmail =
+      tokenUser.emailVerified &&
+      (data.metadata?.email?.toLowerCase() === tokenUser.email ||
+        data.customer_email?.toLowerCase() === tokenUser.email ||
+        data.customer_details?.email?.toLowerCase() === tokenUser.email);
+
     const pertenceAoUsuario =
       data.metadata?.uid === tokenUser.uid ||
       data.client_reference_id === tokenUser.uid ||
-      data.metadata?.email?.toLowerCase() === tokenUser.email ||
-      data.customer_email?.toLowerCase() === tokenUser.email ||
-      data.customer_details?.email?.toLowerCase() === tokenUser.email;
+      pertencePorEmail;
 
     if (!pertenceAoUsuario) {
       return res.status(403).json({ error: 'Sessão de pagamento não pertence ao usuário autenticado.' });

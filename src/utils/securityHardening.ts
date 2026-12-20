@@ -18,7 +18,7 @@ export function obterHeadersSegurancaProducao(ehHttps: boolean): HeadersSeguranc
     "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
     "font-src 'self' data: https://fonts.gstatic.com",
     "img-src 'self' data: blob: https:",
-    "connect-src 'self' https://*.googleapis.com https://*.firebaseio.com https://*.firebaseapp.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://firestore.googleapis.com https://api.stripe.com https://checkout.stripe.com",
+    `connect-src 'self'${ehHttps ? '' : ' ws: wss:'} https://*.googleapis.com https://*.firebaseio.com https://*.firebaseapp.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://firestore.googleapis.com https://api.stripe.com https://checkout.stripe.com`,
     "frame-src 'self' https://*.firebaseapp.com https://accounts.google.com https://checkout.stripe.com https://billing.stripe.com",
   ].join('; ');
 
