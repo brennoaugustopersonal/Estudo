@@ -273,7 +273,7 @@ function disciplinasPM(estado: EstadoBrasilMeta, prefixo: string): DisciplinaEdi
           nome: `2. Lei Orgânica 14.751/23 e ${estado.estatutoPM}`,
           subitens: [
             'Hierarquia, disciplina, ética militar e postos/graduações',
-            'Vedação à prisão administrativa disciplinar (Lei nº 13.967/2019)',
+            'Prisão disciplinar e inconstitucionalidade da Lei nº 13.967/2019 (ADI 6.595)',
             `Normas estaduais de referência de ${estado.nome} (${estado.siglaPM})`,
           ],
           incidenciaHistorica: 45,

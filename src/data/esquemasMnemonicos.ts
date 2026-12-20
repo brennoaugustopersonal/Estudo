@@ -358,16 +358,16 @@ export const ESQUEMAS_MNEMONICOS_POR_MODULO: Record<string, CentralEsquemasModul
           { badge: 'PI', titulo: 'PMPI', detalhe: 'Estatuto PI: Lei nº 3.808/1981.' },
           { badge: 'CE', titulo: 'PMCE', detalhe: 'Estatuto CE: Lei nº 13.729/06 + Código Disciplinar Lei 13.407/03.', destaque: true },
         ],
-        regraDeOuro: 'Lei nº 13.967/2019: extinguiu a prisão disciplinar administrativa nas PMs e CBMs (Art. 18 DL 667/69)!',
+        regraDeOuro: 'Na ADI 6.595, o STF declarou a Lei nº 13.967/2019 inconstitucional por vícios formais e materiais.',
       },
     ],
     mnemonicosAvancados: [
       {
-        sigla: 'FIM DA PRISÃO ADM',
+        sigla: 'ADI PROCEDENTE',
         titulo: 'Lei nº 13.967/2019',
-        expansao: 'Extinta a pena de prisão/detenção administrativa disciplinar para transgressões disciplinares de PMs e CBMs.',
-        gatilhoProva: 'Atualização obrigatória em MA, TO, PI e CE.',
-        alertaBanca: 'A prisão por CRIME propriamente militar (CPM) continua existindo normalmente!',
+        expansao: 'A impugnação foi acolhida: a Lei nº 13.967/2019 foi declarada inconstitucional pelo STF.',
+        gatilhoProva: 'Se a questão disser que o STF confirmou a proibição federal, inverta o raciocínio.',
+        alertaBanca: 'Não conclua que a decisão autoriza punição sem lei ou sem defesa.',
       },
       {
         sigla: '14.751 = ORGÂNICA MILITAR',

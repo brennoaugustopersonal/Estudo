@@ -124,7 +124,7 @@ export const DIPLOMAS_LEI_SECA_NACIONAIS: DiplomaLegal[] = [
           {
             trecho: 'detenção disciplinar, prisão disciplinar',
             tipo: 'EXCECAO',
-            nota: 'Permitidas nas Forças Armadas (art. 5º, LXI, CF). Proibidas apenas nas PMs/CBMs estaduais (Lei 13.967/2019).',
+            nota: 'Não transponha o RDE para as corporações estaduais. Na ADI 6.595, o STF declarou a Lei nº 13.967/2019 inconstitucional por vícios formais e materiais.',
           },
         ],
         lacunas: ['leve, média e grave', 'impedimento disciplinar', 'exclusão a bem da disciplina'],
@@ -227,7 +227,7 @@ export const DIPLOMAS_LEI_SECA_NACIONAIS: DiplomaLegal[] = [
         numero: 'Roteiro de estudo',
         epigrafe: `Consulta dos estatutos da região ${r.regiao}`,
         texto:
-          'Guia didático. Confirme a norma exigida no edital e consulte o texto consolidado no Diário Oficial do estado. Verifique o alcance da Lei nº 14.751/2023 e da Lei nº 13.967/2019 para a carreira escolhida. Confira o regime disciplinar e a competência para decidir sobre perda do posto ou patente.',
+          'Guia didático. Confirme a norma exigida no edital e consulte o texto consolidado no Diário Oficial do estado. Confira a Lei nº 14.751/2023. Na ADI 6.595, o STF declarou a Lei nº 13.967/2019 inconstitucional por vícios formais e materiais. Confira o regime disciplinar e a competência para decidir sobre perda do posto ou patente.',
         grifos: [
           {
             trecho: 'regime disciplinar',

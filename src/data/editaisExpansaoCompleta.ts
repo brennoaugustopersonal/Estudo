@@ -552,7 +552,7 @@ const DISCIPLINAS_EXTRAS_POR_CONCURSO: Record<string, DisciplinaEdital[]> = {
             'Princípios L-N-P-M-C, mínimo de 2 IMPO e vedação a disparo em fuga desarmada',
             'Padrão Ofício (2018) e fechos oficiais em documentos militares',
             'Princípios constitucionais de direitos humanos e proibição de tortura (Lei 9.455/97)',
-            'Extinção da prisão administrativa disciplinar para PMs/BMs (Lei 13.967/2019)',
+            'Prisão disciplinar e inconstitucionalidade da Lei nº 13.967/2019 (ADI 6.595)',
             'Limites constitucionais do habeas corpus em punições disciplinares (art. 142 §2º CF)',
           ],
           incidenciaHistorica: 55.0,

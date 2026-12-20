@@ -215,14 +215,14 @@ const PERFIS_CADASTRADOS: Record<BancaPerfilKey, PerfilBanca> = {
     recomendaçõesTempo:
       'Ritmo objetivo de 2m10s por questão; faça blocos de 25 questões marcando apenas as que deixarem dúvida real.',
     perfilEspecificoSeguranca:
-      'Na PMCE, cobra exaustivamente o Estatuto CE (Lei 13.729/06), Código Disciplinar CE (Lei 13.407/03 — atento à Lei 13.967/19!), Criminologia e História/Geografia do Ceará.',
+      'Na PMCE, cobra exaustivamente o Estatuto CE (Lei 13.729/06), Código Disciplinar CE (Lei 13.407/03 — atento à ADI 6.595!), Criminologia e História/Geografia do Ceará.',
     estruturaDistratores: [
       {
         mecanismo: 'Inversão de Competência e Sanção Disciplinar',
         incidenciaAmostra: '38% das questões de Legislação Militar',
         descricao: 'Atribui competência disciplinar de oficial superior a autoridade diversa ou troca classificação de transgressão leve/média/grave.',
-        exemploReal: 'Afirmar que prisão administrativa disciplinar continua autorizada para PMs após a Lei Federal nº 13.967/2019.',
-        comoIdentificar: 'Memorize as vedações da Lei 13.967/19 e a tabela comparativa de transgressões e autoridades.',
+        exemploReal: 'Afirmar que o STF confirmou a vedação federal de prisão disciplinar na ADI 6.595.',
+        comoIdentificar: 'A ação foi procedente e a lei federal foi invalidada. Verifique o regime estadual.',
       },
       {
         mecanismo: 'Detalhe de Morfossintaxe Oculto',

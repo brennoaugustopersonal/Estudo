@@ -16,20 +16,20 @@ export const TEORIA_MILITARES_DIREITO_OPER: ModuloDisciplinaTeoria[] = [
     sigla: 'DIR-MIL-EST',
     concursosAlvo: ['pmma-soldado', 'cfo-pmma', 'cbmma-soldado', 'pmto-soldado', 'pmpi-soldado', 'pmce-soldado'],
     descricao:
-      'Lei Orgânica Nacional das PMs e CBMs (Lei nº 14.751/2023), fim da prisão disciplinar (Lei nº 13.967/2019) e estatutos estaduais rigorosamente separados: MA 6.513/95, TO 2.578/12, PI 3.808/81 e CE 13.729/06 & 13.407/03.',
+      'Lei Orgânica Nacional das PMs e CBMs (Lei nº 14.751/2023), controle de constitucionalidade na ADI 6.595 (Lei nº 13.967/2019) e estatutos estaduais rigorosamente separados: MA 6.513/95, TO 2.578/12, PI 3.808/81 e CE 13.729/06 & 13.407/03.',
     topicos: [
       {
         id: 'lei-organica-14751-2023',
         titulo: 'Lei Orgânica Nacional das PMs e CBMs (Lei nº 14.751/2023) & Lei nº 13.967/2019',
-        subtitulo: 'Princípios, Competências Privativas, Garantias, Vedação à Prisão Disciplinar e Código de Ética',
+        subtitulo: 'Princípios, Competências Privativas, Garantias, ADI 6.595 e Código de Ética',
         artigosOuFundamentos: [
           'Lei Federal nº 14.751/2023: institui a Lei Orgânica Nacional das Polícias Militares e dos Corpos de Bombeiros Militares',
-          'Lei Federal nº 13.967/2019: alterou o art. 18 do DL 667/69 para VEDAR prisão administrativa disciplinar para PM/BM',
+          'Na ADI 6.595, o STF declarou a Lei nº 13.967/2019 inconstitucional por vícios formais e materiais.',
           'CF/88, Art. 42 e Art. 142, § 3º, IV: proibição de sindicalização e greve; vedação de filiação partidária na ativa',
           'CF/88, Art. 144, § 5º e § 6º: PMs (polícia ostensiva/ordem pública) e CBMs (defesa civil) subordinados aos Governadores',
         ],
         resumoDoutrinario:
-          'Promulgada em dezembro de 2023, a Lei nº 14.751/2023 substituiu normas antigas do Decreto-Lei 667/69 e passou a ser o principal diploma nacional das PMs e CBMs em concursos a partir de 2024. Ela padroniza quadros, garantias, simetria de direitos, competências de polícia ostensiva/preservação da ordem e defesa civil, além de reafirmar que o Código de Ética e Disciplina NÃO pode prever medida privativa ou restritiva de liberdade (Lei 13.967/2019).',
+          'Promulgada em dezembro de 2023, a Lei nº 14.751/2023 substituiu normas antigas do Decreto-Lei 667/69 e passou a ser o principal diploma nacional das PMs e CBMs em concursos a partir de 2024. Ela padroniza quadros, garantias, simetria de direitos, competências de polícia ostensiva/preservação da ordem e defesa civil. Na ADI 6.595, o STF declarou a Lei nº 13.967/2019 inconstitucional por vícios formais e materiais.',
         secoesDoutrina: [
           {
             titulo: '1. Competências Institucionais na Lei nº 14.751/2023',
@@ -37,7 +37,7 @@ export const TEORIA_MILITARES_DIREITO_OPER: ModuloDisciplinaTeoria[] = [
               'Às PMs cabem o planejamento, coordenação e execução do policiamento ostensivo e a preservação da ordem pública, bem como polícia judiciária militar e apoio aos demais órgãos de segurança. Aos CBMs incumbem atividades de proteção e defesa civil, prevenção e combate a incêndios, busca, salvamento e atendimento pré-hospitalar (APH), além de vistorias técnicas em edificações.',
             pontosChave: [
               'As PMs e CBMs continuam como forças auxiliares e reserva do Exército Brasileiro (art. 144, § 6º, CF).',
-              'O comando-geral cabe privativamente a oficial da ativa do último posto (Coronel) do quadro combatente.',
+              'Art. 2º: o comando cabe a oficial da ativa do último posto, integrante do QOEM da respectiva instituição.',
             ],
           },
           {
@@ -50,11 +50,11 @@ export const TEORIA_MILITARES_DIREITO_OPER: ModuloDisciplinaTeoria[] = [
             ],
           },
           {
-            titulo: '3. O Fim da Prisão Administrativa Disciplinar (Lei nº 13.967/2019)',
+            titulo: '3. Prisão disciplinar: o que decidiu o STF na ADI 6.595?',
             conteudo:
-              'Uma das questões mais cobradas atualmente! A Lei nº 13.967/2019 proibiu expressamente medidas privativas e restritivas de liberdade nos códigos de ética e regulamentos disciplinares das PMs e CBMs estaduais (extinguindo a detenção/prisão administrativa disciplinar). Atenção: isso NÃO impediu a prisão em flagrante ou preventiva por CRIME militar (CPPM)!',
+              'Em 2019, a Lei nº 13.967 tentou vedar medidas disciplinares privativas ou restritivas de liberdade nas PMs e nos CBMs. Em 2022, o STF julgou a ação procedente. A lei federal de iniciativa parlamentar invadiu o regime jurídico estadual e contrariou o tratamento constitucional da hierarquia e da disciplina militares (arts. 5º, LXI, e 142, § 2º).',
             pontosChave: [
-              'Transgressão disciplinar PM/BM → PROIBIDA prisão administrativa disciplinar.',
+              'ADI procedente → lei federal inconstitucional. A sanção concreta não é automática.',
               'Crime militar (CPM/CPPM) → CONTINUA admitindo prisão em flagrante, preventiva e pena privativa.',
             ],
           },
@@ -90,10 +90,10 @@ export const TEORIA_MILITARES_DIREITO_OPER: ModuloDisciplinaTeoria[] = [
             'Um comandante estadual determinou 5 dias de prisão administrativa disciplinar a um Soldado da PM por atraso injustificado no serviço, baseando-se em texto antigo do regulamento disciplinar estadual de 2003.',
           analisePassoAPasso: [
             '1. Atraso injustificado constitui transgressão disciplinar administrativa (não crime militar).',
-            '2. Desde a Lei Federal nº 13.967/2019 (ratificada pela Lei nº 14.751/2023), são VEDADAS penas privativas ou restritivas de liberdade em âmbito disciplinar para PM e BM.',
-            '3. A sanção de prisão disciplinar é ilegal; cabem apenas sanções não restritivas de liberdade (advertência, repreensão, suspensão/permanência nos termos da nova legislação estadual).',
+            '2. Na ADI 6.595, o STF declarou a Lei nº 13.967/2019 inconstitucional por vícios formais e materiais.',
+            '3. Verifique a lei estadual aplicável, a competência da autoridade e o devido processo legal. O atraso isolado não permite concluir que a detenção seja cabível.',
           ],
-          conclusaoBanca: 'A lei federal posterior derrogou os dispositivos estaduais antigos que previam prisão disciplinar.',
+          conclusaoBanca: 'O STF não autorizou punições arbitrárias nem validou todos os regulamentos locais.',
         },
         pegadinhasComparadas: [
           {
@@ -101,8 +101,8 @@ export const TEORIA_MILITARES_DIREITO_OPER: ModuloDisciplinaTeoria[] = [
             pegadinha: 'Inverter os números das leis orgânicas de 2023 para confundir candidatos de PC e PM.',
           },
           {
-            certo: 'A Lei nº 13.967/2019 proibiu prisão administrativa disciplinar para PM/BM, mantendo intacta a prisão penal por crime militar.',
-            pegadinha: 'Afirmar que a Lei 13.967/2019 impediu a prisão em flagrante de policial militar que comete crime.',
+            certo: 'Na ADI 6.595, o STF declarou a Lei nº 13.967/2019 inconstitucional por vícios formais e materiais.',
+            pegadinha: 'Confundir procedência da ADI com confirmação da lei questionada.',
           },
           {
             certo: 'Militares estaduais não podem fazer greve nem sindicalizar-se, sendo proibida filiação partidária na ativa.',
@@ -115,10 +115,10 @@ export const TEORIA_MILITARES_DIREITO_OPER: ModuloDisciplinaTeoria[] = [
         ],
         miniQuizFixacao: [
           {
-            pergunta: 'Qual lei federal proibiu expressamente a aplicação de prisão administrativa disciplinar por transgressão militar nas PMs e CBMs?',
+            pergunta: 'Que lei federal sobre sanções disciplinares nas PMs e nos CBMs foi declarada inconstitucional pelo STF na ADI 6.595?',
             opcoes: ['Lei nº 13.967/2019', 'Lei nº 13.022/2014', 'Lei nº 11.343/2006', 'Lei nº 14.735/2023'],
             corretaIndex: 0,
-            explicacao: 'A Lei nº 13.967/2019 alterou o art. 18 do Decreto-Lei 667/1969 para abolir sanções privativas de liberdade em regulamentos disciplinares de PMs e CBMs.',
+            explicacao: 'Na ADI 6.595, o STF declarou a Lei nº 13.967/2019 inconstitucional por vícios formais e materiais. Procedência da ação significa que a impugnação foi acolhida.',
           },
           {
             pergunta: 'Um policial militar da ativa com 12 anos de serviço deseja candidatar-se a vereador. Qual a regra constitucional (Art. 14, § 8º)?',
@@ -127,7 +127,7 @@ export const TEORIA_MILITARES_DIREITO_OPER: ModuloDisciplinaTeoria[] = [
             explicacao: 'Mais de 10 anos de serviço → agregação na candidatura e passagem automática para inatividade no ato da diplomação se eleito.',
           },
         ],
-        armadilhaBanca: 'Trocar Lei 14.751/23 (PM/BM) por 14.735/23 (PC) ou confundir proibição de prisão disciplinar com prisão criminal.',
+        armadilhaBanca: 'Separe a Lei Orgânica das PMs e CBMs (14.751/2023) do julgamento da Lei nº 13.967/2019 na ADI 6.595.',
         questoesRelacionadasIds: [],
         questoesDisciplinaId: 'direito-militar-estadual',
         leiSecaDiplomaId: 'lei-14751-militares',
@@ -253,8 +253,8 @@ export const TEORIA_MILITARES_DIREITO_OPER: ModuloDisciplinaTeoria[] = [
         subtitulo: 'Deontologia, Transgressões (Leve/Média/Grave), Sanções, Prescrição e Conselho de Disciplina',
         artigosOuFundamentos: [
           'Lei Estadual CE nº 13.407/2003: Código Disciplinar dos Militares Estaduais do Ceará (PMCE e CBMCE)',
-          'Art. 14–16: Transgressões disciplinares classificadas em Leves, Médias e Graves',
-          'Sanções disciplinares originais vs. Lei Federal nº 13.967/2019 (vedação à prisão administrativa!)',
+          'Art. 13: Transgressões disciplinares classificadas em Leves, Médias e Graves',
+          'Sanções disciplinares estaduais e efeitos da ADI 6.595',
           'Comportamento militar: Excelente, Ótimo, Bom, Regular e Mau (praças)',
         ],
         resumoDoutrinario:
@@ -263,9 +263,9 @@ export const TEORIA_MILITARES_DIREITO_OPER: ModuloDisciplinaTeoria[] = [
           {
             titulo: '1. Valores, Deontologia e Transgressões Disciplinares',
             conteudo:
-              'A deontologia militar reúne deveres éticos e funcionais como o civismo, a probidade, a coragem, a lealdade e a preservação da vida e da dignidade humana. Toda violação desses deveres que não constitua crime configura transgressão disciplinar — classificada em Leve, Média ou Grave (arts. 14 a 16).',
+              'A deontologia militar reúne deveres éticos e funcionais como o civismo, a probidade, a coragem, a lealdade e a preservação da vida e da dignidade humana. O art. 13 classifica as transgressões em leves, médias e graves. O art. 14 enumera as sanções.',
             pontosChave: [
-              'Concurso de crime e transgressão: aplica-se a punição mais grave na esfera criminal, podendo subsistir resíduo disciplinar.',
+              'Se a transgressão também constituir crime, confira o art. 74, § 1º, e, sobre o prazo prescricional.',
               'Atentar às causas de justificação (força maior, legítima defesa, estrito cumprimento do dever) que isentam punição!',
             ],
           },
@@ -287,11 +287,11 @@ export const TEORIA_MILITARES_DIREITO_OPER: ModuloDisciplinaTeoria[] = [
             ],
           },
           {
-            titulo: '4. Adequação Obrigatória à Lei Federal nº 13.967/2019',
+            titulo: '4. Código estadual e ADI 6.595',
             conteudo:
-              'Ponto decisivo na prova IDECAN: embora o texto histórico de 2003 mencione "permanência disciplinar" e "custódia disciplinar", a Lei Federal nº 13.967/2019 proibiu sanções privativas/restritivas de liberdade nos códigos disciplinares militares estaduais. Em prova, leia com atenção se o comando pergunta pela "letra literal da Lei 13.407/03" ou pela "vigência compatibilizada com a Lei 13.967/19".',
+              'Na ADI 6.595, o STF declarou a Lei nº 13.967/2019 inconstitucional por vícios formais e materiais. A decisão não resolve, sozinha, se uma sanção do código cearense é aplicável. Verifique a lei estadual aplicável, a competência da autoridade e o devido processo legal.',
             pontosChave: [
-              'Prescrição disciplinar na Lei 13.407/03: 5 anos para apuração/punição das transgressões (art. 45).',
+              'Art. 74, § 1º: 2 anos para advertência ou repreensão; 3 para permanência; 4 para custódia; 5 para reforma administrativa disciplinar, demissão, expulsão e proibição do uso do uniforme e do porte de arma. Se a transgressão também for crime, valem o prazo e as condições da legislação penal.',
             ],
           },
         ],
@@ -334,8 +334,8 @@ export const TEORIA_MILITARES_DIREITO_OPER: ModuloDisciplinaTeoria[] = [
             pegadinha: 'Dizer que o Soldado recém-formado ingressa no comportamento Excelente ou Ótimo.',
           },
           {
-            certo: 'A prescrição da punição disciplinar na Lei CE nº 13.407/2003 ocorre em 5 anos.',
-            pegadinha: 'Reduzir o prazo prescricional geral do CDM-CE para 180 dias ou 1 ano.',
+            certo: 'A prescrição varia conforme a sanção prevista e a natureza do fato (art. 74, § 1º).',
+            pegadinha: 'Afirmar que toda transgressão prescreve em cinco anos.',
           },
         ],
         miniQuizFixacao: [

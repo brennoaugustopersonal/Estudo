@@ -321,7 +321,7 @@ export const TEORIA_EXPANSAO_PROFUNDA_2: Record<string, TopicoTeoriaItem[]> = {
         'Reforma (inatividade definitiva — nunca retorna à ativa) x Reserva Remunerada (inatividade com possibilidade de convocação/designação para serviço ativo em casos legais)',
       ],
       resumoDoutrinario:
-        'No Estatuto dos Policiais Militares do Maranhão (Lei 6.513/95), domine a distinção exata entre Posto (Oficial — Coronel, Tenente-Coronel, Major, Capitão, 1º Tenente, 2º Tenente) e Graduação (Praça — Subtenente, 1º, 2º e 3º Sargento, Cabo, Soldado). Aspirante-a-Oficial e Cadete (Aluno-Oficial) são Praças Especiais! A precedência entre militares de mesmo grau hierárquico define-se pela antiguidade no posto/graduação. No regime disciplinar (Lei 13.967/19 aboliu a prisão administrativa disciplinar para PM/BM estaduais no Brasil, convertendo o regime em sanções sem privação de liberdade).',
+        'No Estatuto dos Policiais Militares do Maranhão (Lei 6.513/95), domine a distinção exata entre Posto (Oficial — Coronel, Tenente-Coronel, Major, Capitão, 1º Tenente, 2º Tenente) e Graduação (Praça — Subtenente, 1º, 2º e 3º Sargento, Cabo, Soldado). Aspirante-a-Oficial e Cadete (Aluno-Oficial) são Praças Especiais! A precedência entre militares de mesmo grau hierárquico define-se pela antiguidade no posto/graduação. Na ADI 6.595, o STF declarou a Lei nº 13.967/2019 inconstitucional por vícios formais e materiais.',
       armadilhaBanca:
         'Afirmar que "Sargento possui posto" (ERRADO: Praça possui GRADUAÇÃO; Oficial possui POSTO!) ou que Aspirante-a-Oficial já é Oficial (é Praça Especial!).',
       questoesRelacionadasIds: [],

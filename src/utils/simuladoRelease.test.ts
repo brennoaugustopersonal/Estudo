@@ -2,6 +2,8 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import { CADERNOS_COMPLETOS_DATA } from '../data/cadernosLongosData';
 import { CONCURSOS_DATA } from '../data/concursos';
+import { CASOS_DISCURSIVOS_MILITARES } from '../data/discursivasMilitares';
+import { DIPLOMAS_LEI_SECA_MILITARES } from '../data/leiSecaMilitares';
 import { QUESTOES_DATA } from '../data/questoes';
 import { criarFiltroPerfilProva, montarSimuladoAdaptativo } from './adaptiveSimulado';
 import { calcularRaioXPosSimulado } from './simuladoQuestoesIntelligence';
@@ -10,11 +12,43 @@ import { avaliarSimulado, calcularCorteProporcional, calcularResultadoSimulado }
 const pcma = CADERNOS_COMPLETOS_DATA.find(c => c.concursoId === 'pcma-investigador')!;
 const pf = CONCURSOS_DATA.find(c => c.id === 'pf-agente')!;
 
+test('ADI 6.595: questão, lei seca e espelhos distinguem a lei histórica do julgamento', () => {
+  const item = QUESTOES_DATA.find(q => q.id === 'mil-dm-02')!;
+  assert.match(item.enunciado, /improcedente/);
+  assert.equal(item.gabaritoOficial, 'E');
+  const artigo = DIPLOMAS_LEI_SECA_MILITARES.flatMap(d => d.artigos).find(a => a.id === 'l13967-art18-dl667')!;
+  for (const texto of [
+    item.explicacao, artigo.texto,
+    ...['cfo-pmma', 'pmce-soldado'].map(id => CASOS_DISCURSIVOS_MILITARES.find(c => c.concursoId === id)!.padraoRespostaOficial),
+  ]) {
+    assert.match(texto, /ADI 6\.595/);
+    assert.match(texto, /inconstitucional/);
+    assert.doesNotMatch(texto, /improcedente|confirmada pelo STF|declarada constitucional/i);
+  }
+  for (const trecho of [...artigo.lacunas, ...artigo.grifos.map(g => g.trecho)]) {
+    assert.ok(artigo.texto.includes(trecho), trecho);
+  }
+});
+
+test('PMCE: o prazo de prescrição do art. 74 varia conforme a sanção', () => {
+  const advertencia = QUESTOES_DATA.find(q => q.id === 'mil-dm-04')!;
+  const permanencia = CADERNOS_COMPLETOS_DATA.flatMap(c => c.questoes).find(q => q.id === 'cad-pmce-q5')!;
+  for (const [item, sancao, prazo] of [
+    [advertencia, /advertência/, /2 anos/],
+    [permanencia, /permanência/, /3 anos/],
+  ] as const) {
+    assert.match(item.enunciado, sancao);
+    assert.match(item.alternativas!.find(a => a.letra === item.gabaritoOficial)!.texto, prazo);
+    assert.match(item.explicacao, /74, § 1º/);
+  }
+});
+
 test('PMTO: a matriz preserva o alcance das leis estaduais e questões regionais', () => {
   const concurso = CONCURSOS_DATA.find(c => c.id === 'pmto-soldado')!;
   const elegiveis = QUESTOES_DATA.filter(q => q.concursoAlvo.includes(concurso.id));
   assert.ok(elegiveis.some(q => q.id === 'mil-dm-05'));
   assert.ok(elegiveis.some(q => q.id === 'mil-dm-01'));
+  assert.ok(!elegiveis.some(q => ['mil-dm-03', 'mil-dm-04', 'mil-dm-06'].includes(q.id)));
   assert.ok(!elegiveis.some(q => /PMMA|PMCE|Estatuto Militar do Maranhão|Estatuto da PMPI/.test(q.topicoNome)));
   assert.ok(!elegiveis.some(q => ['nac-reg-nordeste-01', 'nac-reg-sudeste-01'].includes(q.id)));
   for (const multibancas of [false, true]) {

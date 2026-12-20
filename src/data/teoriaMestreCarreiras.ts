@@ -1130,9 +1130,9 @@ export const TEORIA_MESTRE_CARREIRAS: Record<string, ComplementoMestreTopico> = 
       {
         titulo: '4. Regulamento Disciplinar da PMMA (RDPM) e Súmula Vinculante 11/STF',
         conteudo:
-          'O Regulamento Disciplinar da Polícia Militar (RDPM) classifica as transgressões disciplinares em leves, médias e graves, prevendo punições típicas como advertência, repreensão, detenção disciplinar e prisão disciplinar (além de licenciamento e exclusão a bem da disciplina para praças). Ponto de máxima atenção constitucional: a Lei Federal nº 13.967/2019 (art. 18, §1º do Decreto-Lei 667/69) extinguiu a PENA DE PRISÃO ADMINISTRATIVA DISCIPLINAR para policiais militares e bombeiros militares estaduais e do DF! Desde então, os códigos de ética estaduais vedam privação de liberdade por simples transgressão disciplinar, preservando apenas medidas não privativas (advertência, censura, suspensão, multa/perda de folga, exclusão) — sem afetar, naturalmente, a prisão por crime militar.',
+          'O Regulamento Disciplinar da Polícia Militar (RDPM) classifica as transgressões disciplinares em leves, médias e graves, prevendo punições típicas como advertência, repreensão, detenção disciplinar e prisão disciplinar (além de licenciamento e exclusão a bem da disciplina para praças). Na ADI 6.595, o STF declarou a Lei nº 13.967/2019 inconstitucional por vícios formais e materiais. Verifique a lei estadual aplicável, a competência da autoridade e o devido processo legal.',
         pontosChave: [
-          'Lei 13.967/2019: extinguiu a pena de PRISÃO DISCIPLINAR administrativa para PMs e BMs estaduais!',
+          'ADI 6.595: ação procedente, lei federal inconstitucional.',
           'Direito ao contraditório e ampla defesa (art. 5º, LV): obrigatório mesmo nas sindicâncias/FATD disciplinares.',
           'NÃO impede prisão em flagrante ou preventiva por crime militar (diferença entre ilícito disciplinar e crime).',
         ],
@@ -1150,7 +1150,7 @@ export const TEORIA_MESTRE_CARREIRAS: Record<string, ComplementoMestreTopico> = 
     ],
     pegadinhasExtras: [
       {
-        certo: 'A Lei Federal 13.967/2019 vedou a aplicação de medida privativa e restritiva de liberdade por simples transgressão disciplinar a policiais e bombeiros militares estaduais.',
+        certo: 'Na ADI 6.595, o STF declarou a Lei nº 13.967/2019 inconstitucional por vícios formais e materiais.',
         pegadinha: 'Sustentar que o comandante de batalhão da PMMA pode punir transgressão leve com 15 dias de prisão disciplinar em cela fechada.',
       },
       {

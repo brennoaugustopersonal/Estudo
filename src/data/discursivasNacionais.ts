@@ -166,11 +166,11 @@ export function completarDiscursivasNacionais(
         concursoId: c.id,
         titulo: `Redação / Caso Prático ${c.sigla}: Policiamento Ostensivo, Lei 14.751/23 e Garantias Constitucionais`,
         contextoCasoPratico: `Durante patrulhamento ostensivo da ${c.sigla} (${c.uf || 'BR'}), uma guarnição recebe denúncia anônima sobre possível crime em residência, sem diligências prévias nem mandado judicial.`,
-        perguntaComando: `Considerando a CF/88 (art. 5º, XI e art. 144), a jurisprudência do STF (Tema 280) e a Lei Orgânica Nacional nº 14.751/2023, redija análise fundamentada explicando: (1) limites do ingresso domiciliar sem mandado; (2) distinção entre crime militar e transgressão disciplinar (Lei 13.967/19); e (3) papel da força estadual na preservação da ordem pública.`,
-        padraoRespostaOficial: `Segundo o Tema 280 do STF (RE 603.616), denúncia anônima isolada não autoriza entrada forçada em domicílio; exigem-se fundadas razões prévias documentadas. A Lei 13.967/2019 vedou prisão administrativa disciplinar para PM/BM (mantendo-se apenas prisão por crime militar sob o CPPM). Nos termos do art. 144, §5º, CF e Lei 14.751/2023, a PM executa policiamento ostensivo e preservação da ordem, com respeito estrito às garantias fundamentais.`,
+        perguntaComando: `Considerando a CF/88 (art. 5º, XI e art. 144), a jurisprudência do STF (Tema 280) e a Lei Orgânica Nacional nº 14.751/2023, redija análise fundamentada explicando: (1) limites do ingresso domiciliar sem mandado; (2) distinção entre crime militar e transgressão disciplinar (ADI 6.595); e (3) papel da força estadual na preservação da ordem pública.`,
+        padraoRespostaOficial: `Segundo o Tema 280 do STF (RE 603.616), denúncia anônima isolada não autoriza entrada forçada em domicílio; exigem-se fundadas razões prévias documentadas. Transgressão gera responsabilidade disciplinar, enquanto o crime militar exige previsão penal. Na ADI 6.595, o STF declarou a Lei nº 13.967/2019 inconstitucional por vícios formais e materiais. A sanção administrativa depende do regime aplicável e do devido processo. Nos termos do art. 144, §5º, CF e Lei 14.751/2023, a PM executa policiamento ostensivo e preservação da ordem, com respeito estrito às garantias fundamentais.`,
         criteriosAvaliacao: [
           { criterio: 'Inviolabilidade Domiciliar e Tema 280 STF', pesoMaximo: 4, descricao: 'Exigir fundadas razões prévias além de denúncia anônima.' },
-          { criterio: 'Direito Militar (Lei 14.751/23 e Lei 13.967/19)', pesoMaximo: 3, descricao: 'Diferenciar transgressão disciplinar e crime militar.' },
+          { criterio: 'Direito Militar (Lei 14.751/23 e ADI 6.595)', pesoMaximo: 3, descricao: 'Diferenciar transgressão disciplinar e crime militar.' },
           { criterio: 'Coesão e Norma-Padrão', pesoMaximo: 3, descricao: 'Clareza técnica conforme estilo da banca.' },
         ],
         dicasRedacaoBanca: [

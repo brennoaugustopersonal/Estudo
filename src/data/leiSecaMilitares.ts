@@ -2,7 +2,7 @@ import { DiplomaLegal } from '../types/autonomy';
 
 /**
  * Vade Mecum de Lei Seca Militar — Lei Orgânica Nacional das PMs e CBMs (Lei nº 14.751/2023),
- * Vedação de Prisão Disciplinar Administrativa (Lei nº 13.967/2019) e dispositivos comparados
+ * ADI 6.595 e prisão disciplinar (Lei nº 13.967/2019) e dispositivos comparados
  * estritamente separados por ente federativo:
  *   - MA: Lei Estadual nº 6.513/1995 (PMMA e CBMMA) — NÃO confundir com 8.508/06 (PCMA).
  *   - TO: Lei Estadual nº 2.578/2012 e LC nº 128/2021 (PMTO) — NÃO confundir com 3.461/19 (PCTO).
@@ -18,7 +18,7 @@ export const DIPLOMAS_LEI_SECA_MILITARES: DiplomaLegal[] = [
     esfera: 'FEDERAL',
     ultimaAtualizacao: 'Lei nº 14.751/2023 (DOU 13/12/2023) e Lei nº 13.967/2019',
     resumoEstrategico:
-      'Diploma central das 6 carreiras militares (PMMA, CFO-PMMA, CBMMA, PMTO, PMPI e PMCE). Atenção máxima à distinção entre a Lei nº 14.751/2023 (PMs e CBMs) e a Lei nº 14.735/2023 (Polícias Civis), à proibição de detenção/prisão disciplinar administrativa pela Lei nº 13.967/2019 e às particularidades de cada estatuto estadual.',
+      'Diploma central das 6 carreiras militares (PMMA, CFO-PMMA, CBMMA, PMTO, PMPI e PMCE). Atenção máxima à distinção entre a Lei nº 14.751/2023 (PMs e CBMs) e a Lei nº 14.735/2023 (Polícias Civis), à ADI 6.595 sobre a Lei nº 13.967/2019 e às particularidades de cada estatuto estadual.',
     concursosAlvo: [
       'pmma-soldado',
       'cfo-pmma',
@@ -102,27 +102,27 @@ export const DIPLOMAS_LEI_SECA_MILITARES: DiplomaLegal[] = [
       },
       {
         id: 'l13967-art18-dl667',
-        numero: 'Lei 13.967/2019 · Art. 18 do DL 667/69',
-        epigrafe: 'Extinção da Pena de Prisão Disciplinar Administrativa',
+        numero: 'ADI 6.595 · Lei nº 13.967/2019 declarada inconstitucional',
+        epigrafe: 'Contexto histórico e decisão do STF (síntese didática)',
         texto:
-          'As polícias militares e os corpos de bombeiros militares serão regidos por Código de Ética e Disciplina, aprovado por lei estadual ou federal para o Distrito Federal, específica, que tem por finalidade definir, especificar e classificar as transgressões disciplinares e estabelecer normas relativas a sanções disciplinares, conceitos, recursos e recompensas, observados, entre outros, os princípios da dignidade da pessoa humana, da legalidade, da presunção de inocência, do devido processo legal, do contraditório e da ampla defesa, e da razoabilidade e proporcionalidade, vedada a medida privativa e restritiva de liberdade como sanção disciplinar.',
+          'Texto histórico: a Lei nº 13.967/2019 previa Código de Ética e Disciplina e vedava medidas privativas ou restritivas de liberdade como sanção disciplinar para PMs e CBMs. O STF julgou procedente a ADI 6.595 e declarou a lei inconstitucional por vícios formais e materiais. A punição concreta exige base legal e respeito ao devido processo legal.',
         grifos: [
           {
-            trecho: 'vedada a medida privativa e restritiva de liberdade',
+            trecho: 'Texto histórico',
             tipo: 'PEGADINHA',
-            nota: 'Questão recordista em PMs! Desde a Lei nº 13.967/2019, NÃO cabem mais prisão ou detenção administrativa por transgressão disciplinar. A prisão permanece permitida apenas por flagrante delito ou ordem judicial (crime comum ou militar)!',
+            nota: 'A vedação federal foi invalidada. Confira a legislação vigente do ente e da corporação.',
           },
           {
-            trecho: 'dignidade da pessoa humana, da legalidade, da presunção de inocência',
-            tipo: 'SUMULA',
-            nota: 'O STF julgou improcedente a ADI 6.595, confirmando a constitucionalidade da Lei nº 13.967/2019 e a vedação da prisão disciplinar.',
+            trecho: 'procedente a ADI 6.595',
+            tipo: 'PEGADINHA',
+            nota: 'Na ADI 6.595, o STF declarou a Lei nº 13.967/2019 inconstitucional por vícios formais e materiais.',
           },
         ],
-        lacunas: ['Código de Ética e Disciplina', 'contraditório e da ampla defesa', 'vedada a medida privativa e restritiva de liberdade'],
+        lacunas: ['Código de Ética e Disciplina', 'ADI 6.595', 'inconstitucional'],
         disciplinaId: 'direito-militar-estadual',
-        topicoRelacionado: 'Vedação de Prisão Disciplinar (Lei 13.967/2019)',
+        topicoRelacionado: 'Controle de constitucionalidade da Lei nº 13.967/2019',
         incidencia: 'ALTISSIMA',
-        atualizacao: 'Lei nº 13.967/2019 (ADI 6.595 STF)',
+        atualizacao: 'STF · ADI 6.595/DF, Plenário, 2022',
       },
       {
         id: 'ma-6513-hierarquia-agregacao',
@@ -152,7 +152,7 @@ export const DIPLOMAS_LEI_SECA_MILITARES: DiplomaLegal[] = [
         numero: '[TO] Lei Estadual nº 2.578/2012 · LC nº 128/2021',
         epigrafe: 'Estatuto da Polícia Militar do Tocantins (Exclusivo TO)',
         texto:
-          'No Estado do Tocantins, o regime jurídico dos militares estaduais é regido pela Lei Estadual nº 2.578/2012 (Estatuto dos Policiais Militares e Bombeiros Militares do Tocantins) e pela Lei Complementar nº 128/2021 (Organização Básica da PMTO). O ingresso nas carreiras da PMTO ocorre nos termos da lei estadual específica, assegurando-se estabilidade às praças com 3 anos de efetivo serviço e exigindo-se hierarquia estrita entre postos e graduações, com aplicação da vedação de prisão disciplinar administrativa prevista na Lei Federal nº 13.967/2019.',
+          'No Estado do Tocantins, o regime jurídico dos militares estaduais é regido pela Lei Estadual nº 2.578/2012 (Estatuto dos Policiais Militares e Bombeiros Militares do Tocantins) e pela Lei Complementar nº 128/2021 (Organização Básica da PMTO). O ingresso nas carreiras da PMTO ocorre nos termos da lei estadual específica, assegurando-se estabilidade às praças com 3 anos de efetivo serviço e exigindo-se hierarquia estrita entre postos e graduações. Na ADI 6.595, o STF declarou a Lei nº 13.967/2019 inconstitucional por vícios formais e materiais.',
         grifos: [
           {
             trecho: 'Lei Estadual nº 2.578/2012',
@@ -175,12 +175,12 @@ export const DIPLOMAS_LEI_SECA_MILITARES: DiplomaLegal[] = [
         numero: '[PI] Lei Estadual nº 3.808/1981 · Arts. 1º a 18',
         epigrafe: 'Estatuto dos Policiais Militares do Piauí (Exclusivo PI)',
         texto:
-          'No Estado do Piauí, a Lei Estadual nº 3.808/1981 estabelece o Estatuto dos Policiais Militares do Estado do Piauí (PMPI), definindo os deveres, a ética militar, os postos e graduações, as situações de ativa e inatividade (reserva remunerada e reforma) e a precedência hierárquica pela antiguidade no posto ou graduação em igualdade de grau. Em respeito à Constituição Federal de 1988 e à Lei Federal nº 13.967/2019, normas pré-constitucionais que previam prisão disciplinar ou restrições incompatíveis com o devido processo legal consideram-se não recepcionadas ou superadas.',
+          'No Estado do Piauí, a Lei Estadual nº 3.808/1981 estabelece o Estatuto dos Policiais Militares do Estado do Piauí (PMPI), definindo os deveres, a ética militar, os postos e graduações, as situações de ativa e inatividade (reserva remunerada e reforma) e a precedência hierárquica pela antiguidade no posto ou graduação em igualdade de grau. Na ADI 6.595, o STF declarou a Lei nº 13.967/2019 inconstitucional por vícios formais e materiais. Verifique a lei estadual aplicável, a competência da autoridade e o devido processo legal.',
         grifos: [
           {
             trecho: 'Lei Estadual nº 3.808/1981',
             tipo: 'PEGADINHA',
-            nota: 'Estatuto da PMPI editado em 1981 (pré-CF/88): a banca NUCEPE adora cobrar quais dispositivos foram recepcionados pela CF/88 e quais foram derrogados pela Lei 13.967/2019.',
+            nota: 'Analise a recepção pela CF/88 separadamente do julgamento da ADI 6.595.',
           },
           {
             trecho: 'reserva remunerada e reforma',
@@ -198,7 +198,7 @@ export const DIPLOMAS_LEI_SECA_MILITARES: DiplomaLegal[] = [
         numero: '[CE] Leis nº 13.729/2006 e 13.407/2003 (CDM-CE)',
         epigrafe: 'Estatuto dos Militares e Código Disciplinar do Ceará (Exclusivo CE)',
         texto:
-          'No Estado do Ceará, a Lei nº 13.729/2006 dispõe sobre o Estatuto dos Militares Estaduais (PMCE e CBMCE) e a Lei nº 13.407/2003 institui o Código Disciplinar da Polícia Militar e do Corpo de Bombeiros Militar do Ceará. O Código Disciplinar classifica as transgressões disciplinares em leves, médias e graves, prevê os comportamentos disciplinares das praças (excelente, ótimo, bom, regular e mau), consagra os recursos administrativos e o prazo prescricional da ação disciplinar em 5 anos contados da data do fato, e submete-se à proibição de sanções privativas de liberdade trazida pela Lei Federal nº 13.967/2019.',
+          'No Estado do Ceará, a Lei nº 13.729/2006 dispõe sobre o Estatuto dos Militares Estaduais (PMCE e CBMCE) e a Lei nº 13.407/2003 institui o Código Disciplinar da Polícia Militar e do Corpo de Bombeiros Militar do Ceará. O Código Disciplinar classifica as transgressões disciplinares em leves, médias e graves, prevê os comportamentos disciplinares das praças (excelente, ótimo, bom, regular e mau), prevê recursos e diferencia os prazos prescricionais conforme a sanção e a natureza do fato. Na ADI 6.595, o STF declarou a Lei nº 13.967/2019 inconstitucional por vícios formais e materiais.',
         grifos: [
           {
             trecho: 'leves, médias e graves',
@@ -206,9 +206,9 @@ export const DIPLOMAS_LEI_SECA_MILITARES: DiplomaLegal[] = [
             nota: 'Classificação clássica cobrada pelo IDECAN! Não há categoria "gravíssima" na Lei CE nº 13.407/2003 (diferente do CTB).',
           },
           {
-            trecho: '5 anos contados da data do fato',
+            trecho: 'prazos prescricionais',
             tipo: 'PRAZO',
-            nota: 'Prazo prescricional da ação disciplinar no CDM-CE (Lei 13.407/2003, art. 71): 5 anos a contar da data em que foi praticado o ato.',
+            nota: 'Art. 74, § 1º: 2 anos para advertência ou repreensão; 3 para permanência; 4 para custódia; 5 para reforma administrativa disciplinar, demissão, expulsão e proibição do uso do uniforme e do porte de arma. Se a transgressão também for crime, valem o prazo e as condições da legislação penal.',
           },
           {
             trecho: 'excelente, ótimo, bom, regular e mau',
@@ -216,7 +216,7 @@ export const DIPLOMAS_LEI_SECA_MILITARES: DiplomaLegal[] = [
             nota: 'Atenção à exceção: no CDM-CE, a classificação de comportamento disciplinar aplica-se às PRAÇAS (oficiais não possuem essa graduação de comportamento).',
           },
         ],
-        lacunas: ['13.729/2006', '13.407/2003', 'leves, médias e graves', '5 anos'],
+        lacunas: ['13.729/2006', '13.407/2003', 'leves, médias e graves', 'prazos prescricionais'],
         disciplinaId: 'direito-militar-estadual',
         topicoRelacionado: 'Estatuto e Código Disciplinar da PMCE',
         incidencia: 'ALTISSIMA',
