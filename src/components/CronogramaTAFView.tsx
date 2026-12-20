@@ -1,4 +1,5 @@
 import React, { useState, useMemo } from 'react';
+import { formatarDataIsoLocal } from '../utils/goals';
 import { useApp } from '../context/AppContext';
 import {
   gerarCronogramaSemanalAdaptativo,
@@ -38,12 +39,14 @@ export const CronogramaTAFView: React.FC = () => {
     definirSexoTAF,
     registrarTesteTAF,
     removerTesteTAF,
+    abrirTeoriaTopico,
+    abrirQuestoesComFiltro,
     setAbaAtiva,
   } = useApp();
 
   const [subAba, setSubAba] = useState<'CRONOGRAMA' | 'TAF'>('CRONOGRAMA');
   const hoje = new Date();
-  const hojeIso = hoje.toISOString().split('T')[0];
+  const hojeIso = formatarDataIsoLocal(hoje);
   const [diaSelecionado, setDiaSelecionado] = useState<number>(
     estadoCronograma.config.diasSemanaAtivos.includes(hoje.getDay())
       ? hoje.getDay()
@@ -65,7 +68,7 @@ export const CronogramaTAFView: React.FC = () => {
         itensRevisao,
         progressoLeiSeca,
       }),
-    [concursoAtivo, estadoCronograma.config, tentativas, todasQuestoes, itensRevisao, progressoLeiSeca]
+    [concursoAtivo, estadoCronograma.config, tentativas, todasQuestoes, itensRevisao, progressoLeiSeca, hojeIso]
   );
 
   const avaliacaoTAF = useMemo(
@@ -84,8 +87,9 @@ export const CronogramaTAFView: React.FC = () => {
   );
 
   const blocosDiaAtivo = cronograma.blocosPorDia[diaSelecionado] || [];
-  const concluidosHoje = estadoCronograma.blocosConcluidosPorData[hojeIso] || [];
-  const totalConcluidosDia = blocosDiaAtivo.filter((b) => concluidosHoje.includes(b.id)).length;
+  const dataSelecionada = cronograma.datasPorDia[diaSelecionado];
+  const concluidosDia = estadoCronograma.blocosConcluidosPorData[dataSelecionada] || [];
+  const totalConcluidosDia = blocosDiaAtivo.filter((b) => concluidosDia.includes(b.id)).length;
 
   const alternarDiaSemana = (dia: number) => {
     const atuais = estadoCronograma.config.diasSemanaAtivos;
@@ -270,7 +274,7 @@ export const CronogramaTAFView: React.FC = () => {
                     onChange={(e) => atualizarConfigCronograma({ incluirTAF: e.target.checked })}
                     className="rounded border-slate-300 text-slate-900 dark:border-[#23232c] dark:text-[#e6e6eb]"
                   />
-                  <span>Incluir sessões de TAF (3x/sem)</span>
+                  <span>Incluir sessões de TAF (até 3 por semana)</span>
                 </label>
               </div>
             </div>
@@ -283,10 +287,10 @@ export const CronogramaTAFView: React.FC = () => {
               <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-3 dark:border-[#1b1b22]">
                 <div>
                   <h2 className="text-base font-bold text-slate-900 dark:text-[#e6e6eb]">
-                    Blocos de Estudo — {NOMES_DIAS_SEMANA[diaSelecionado]}
+                    Blocos de Estudo — {NOMES_DIAS_SEMANA[diaSelecionado]}, {dataSelecionada.split('-').reverse().join('/')}
                   </h2>
                   <p className="text-xs text-slate-500 dark:text-[#9898a6]">
-                    Concluídos hoje: <strong className="font-mono tabular-nums text-slate-900 dark:text-[#e6e6eb]">{totalConcluidosDia}/{blocosDiaAtivo.length}</strong> blocos (+25 XP por bloco concluído)
+                    Concluídos no dia: <strong className="font-mono tabular-nums text-slate-900 dark:text-[#e6e6eb]">{totalConcluidosDia}/{blocosDiaAtivo.length}</strong> blocos (+25 XP por bloco concluído)
                   </p>
                 </div>
 
@@ -309,8 +313,11 @@ export const CronogramaTAFView: React.FC = () => {
               </div>
 
               <div className="space-y-3">
+                {cronograma.avisosPorDia[diaSelecionado] && (
+                  <p className="text-xs text-slate-600 dark:text-[#b4b4c2]">{cronograma.avisosPorDia[diaSelecionado]}</p>
+                )}
                 {blocosDiaAtivo.map((bloco) => {
-                  const concluido = concluidosHoje.includes(bloco.id);
+                  const concluido = concluidosDia.includes(bloco.id);
                   return (
                     <div
                       key={bloco.id}
@@ -324,7 +331,7 @@ export const CronogramaTAFView: React.FC = () => {
                         <button
                           type="button"
                           onClick={() =>
-                            alternarBlocoCronogramaConcluido(hojeIso, bloco.id, bloco.titulo)
+                            alternarBlocoCronogramaConcluido(dataSelecionada, bloco.id, bloco.titulo)
                           }
                           aria-label={concluido ? 'Desmarcar bloco concluído' : 'Marcar bloco como concluído'}
                           className={`mt-0.5 cursor-pointer transition-colors ${
@@ -379,6 +386,13 @@ export const CronogramaTAFView: React.FC = () => {
                         onClick={() => {
                           if (bloco.tipo === 'TAF') {
                             setSubAba('TAF');
+                          } else if (bloco.tipo === 'TEORIA' && bloco.teoriaModuloId) {
+                            abrirTeoriaTopico(bloco.teoriaModuloId, bloco.teoriaTopicoId);
+                          } else if (bloco.tipo === 'QUESTOES' && bloco.questoesDisciplinaId) {
+                            abrirQuestoesComFiltro({
+                              concursoId: bloco.questoesOutrasCarreiras ? 'TODOS' : concursoAtivo.id,
+                              disciplinaId: bloco.questoesDisciplinaId,
+                            });
                           } else {
                             setAbaAtiva(bloco.abaDestino);
                           }

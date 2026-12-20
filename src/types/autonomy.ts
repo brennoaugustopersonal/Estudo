@@ -184,6 +184,11 @@ export interface BlocoEstudoDia {
   tipo: TipoBlocoCronograma;
   titulo: string;
   disciplinaNome: string;
+  disciplinaId?: string;
+  teoriaModuloId?: string;
+  teoriaTopicoId?: string;
+  questoesDisciplinaId?: string;
+  questoesOutrasCarreiras?: boolean;
   duracaoMinutos: number;
   prioridade: 'CRITICA' | 'ALTA' | 'NORMAL';
   motivoAdaptativo: string;
@@ -269,4 +274,3 @@ export interface ProgressoSubitemEdital {
 }
 
 export type MapaEditalVerticalizado = Record<string, ProgressoSubitemEdital>;
-
