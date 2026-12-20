@@ -74,8 +74,8 @@ if (!fs.existsSync(robotsPath)) {
   console.error('[GAUNTLET FAIL] dist/robots.txt ausente!');
   process.exit(1);
 }
-if (!indexHtml.includes('property="og:image"') || !indexHtml.includes('content="MetaConcursos"')) {
-  console.error('[GAUNTLET FAIL] index.html sem og:image ou apple-mobile-web-app-title="MetaConcursos"!');
+if (!indexHtml.includes('property="og:image" content="https://') || !indexHtml.includes('content="MetaConcursos"')) {
+  console.error('[GAUNTLET FAIL] index.html sem og:image absoluto https:// ou apple-mobile-web-app-title="MetaConcursos"!');
   process.exit(1);
 }
 console.log('  - dist/robots.txt, og:image e apple-mobile-web-app-title verificados.');
