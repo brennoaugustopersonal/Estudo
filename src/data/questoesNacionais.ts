@@ -775,6 +775,7 @@ export const QUESTOES_NACIONAIS: Questao[] = [
 ];
 
 const TOPICOS_MILITARES_NACIONAIS = new Set([
+  'cpm-crimes-especie',
   'cpm-crime-militar-art9', 'cppm-ipm-prisao-militar', 'mil-crimes-autoridade-disciplina-servico',
   'mil-ipm-prisao-menagem-cppm', 'pmma-lei-organica-14751', 'lei-organica-14751-2023',
   'competencia-jm-13491', 'desercao-insubmissao-cpm', 'ipm-cppm-prazos', 'menagem-prisoes-cppm',

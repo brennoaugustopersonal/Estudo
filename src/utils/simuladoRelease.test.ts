@@ -43,6 +43,14 @@ test('PMCE: o prazo de prescrição do art. 74 varia conforme a sanção', () =>
   }
 });
 
+test('PMGO: compartilha crimes do CPM sem incluir a hierarquia da PMMA', () => {
+  const go = QUESTOES_DATA.filter(q => q.concursoAlvo.includes('pmgo-soldado'));
+  assert.ok(go.some(q => q.id === 'eng-mil-desercao-dia-9'));
+  assert.ok(go.some(q => q.id === 'eng-mil-mc-cor-desercao'));
+  assert.ok(!go.some(q => q.id.endsWith('hierarquia-pmma')));
+  assert.ok(QUESTOES_DATA.some(q => q.id.endsWith('hierarquia-pmma') && q.concursoAlvo.includes('pmma-soldado')));
+});
+
 test('PMTO: a matriz preserva o alcance das leis estaduais e questões regionais', () => {
   const concurso = CONCURSOS_DATA.find(c => c.id === 'pmto-soldado')!;
   const elegiveis = QUESTOES_DATA.filter(q => q.concursoAlvo.includes(concurso.id));
