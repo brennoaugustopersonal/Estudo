@@ -87,6 +87,7 @@ const ViewSkeletonFallback: React.FC = () => (
 const MainContent: React.FC = () => {
   const {
     abaAtiva,
+    geracao,
     setAbaAtiva,
     xpTotal,
     nivelUsuario,
@@ -344,7 +345,7 @@ const MainContent: React.FC = () => {
             {abaAtiva === 'bancas' && <BancaProfileView />}
             {abaAtiva === 'inventario' && <ExamInventoryView />}
             {abaAtiva === 'discursiva' && <DiscursivaView />}
-            {abaAtiva === 'caderno-erros' && <CadernoErrosView />}
+            {abaAtiva === 'caderno-erros' && <CadernoErrosView key={geracao} />}
             {abaAtiva === 'jurisprudencia' && <JurisprudenciaView />}
             {abaAtiva === 'flashcards' && <FlashcardsView />}
           </Suspense>
