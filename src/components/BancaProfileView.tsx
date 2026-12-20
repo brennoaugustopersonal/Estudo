@@ -205,6 +205,7 @@ export const BancaProfileView: React.FC = () => {
                     onClick={() =>
                       abrirQuestoesComFiltro({
                         disciplinaId: d.disciplinaId,
+                        banca: raioX.bancaFiltroCanonica || undefined,
                       })
                     }
                     className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium bg-white dark:bg-[#0b0b0f] border border-slate-200 dark:border-[#23232c] hover:border-orange-400 dark:hover:border-[#f97316] text-slate-800 dark:text-[#e6e6eb] transition-colors cursor-pointer"

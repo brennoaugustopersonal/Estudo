@@ -74,6 +74,7 @@ export interface TeoriaPreset {
 export interface QuestoesPreset {
   concursoId?: string;
   disciplinaId?: string;
+  banca?: string;
   questaoId?: string;
   busca?: string;
 }
@@ -298,6 +299,7 @@ function recuperarQuestoesPreset(valor: unknown): QuestoesPreset | null {
   const preset: QuestoesPreset = {
     concursoId: textoOpcional(bruto.concursoId),
     disciplinaId: textoOpcional(bruto.disciplinaId),
+    banca: textoOpcional(bruto.banca),
     questaoId: textoOpcional(bruto.questaoId),
     busca: textoOpcional(bruto.busca),
   };

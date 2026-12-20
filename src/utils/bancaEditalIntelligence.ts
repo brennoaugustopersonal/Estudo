@@ -5,6 +5,7 @@ import {
   gerarChaveSubitemEdital,
   resolverLinksTopicoEdital,
 } from './editalLinks';
+import { normalizarNomeBanca } from './examClipper';
 
 export interface EstatisticaDisciplinaBanca {
   disciplinaId: string;
@@ -15,6 +16,7 @@ export interface EstatisticaDisciplinaBanca {
 
 export interface RaioXBanca {
   bancaId: string;
+  bancaFiltroCanonica: string | null;
   totalQuestoesBanco: number;
   questoesReaisOficiais: number;
   percentualCertoErrado: number;
@@ -193,6 +195,7 @@ export function calcularRaioXBanca(
 
   return {
     bancaId,
+    bancaFiltroCanonica: questoesBanca.length > 0 ? normalizarNomeBanca(questoesBanca[0].banca) : null,
     totalQuestoesBanco: total,
     questoesReaisOficiais: reais,
     percentualCertoErrado: total > 0 ? Math.round((certoErrado / total) * 100) : 0,

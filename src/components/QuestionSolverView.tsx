@@ -76,7 +76,7 @@ export const QuestionSolverView: React.FC = () => {
   useEffect(() => {
     if (questoesPreset) {
       setFiltroConcurso(questoesPreset.concursoId || 'TODOS');
-      setFiltroBanca('TODAS');
+      setFiltroBanca(questoesPreset.banca || 'TODAS');
       setFiltroTipo('TODOS');
       setFiltroEstado('TODOS');
       setFiltroDisciplina(questoesPreset.disciplinaId || 'TODAS');
