@@ -64,7 +64,9 @@ export const PaywallScreen: React.FC = () => {
           );
           const data = (await resp.json()) as { paymentStatus?: string; status?: string };
           if (cancelado) return;
-          if (data.paymentStatus === 'paid') {
+          if (!resp.ok) {
+            setMensagemRetorno({ tipo: 'info', texto: 'Não foi possível consultar a compra. Confira sua conta e o comprovante antes de tentar outro pagamento.' });
+          } else if (data.paymentStatus === 'paid' || data.paymentStatus === 'no_payment_required') {
             setMensagemRetorno({
               tipo: 'sucesso',
               texto:
@@ -116,8 +118,6 @@ export const PaywallScreen: React.FC = () => {
         body: JSON.stringify({
           planId: planoSelecionado,
           billingType: metodo,
-          email: user?.email,
-          uid: user?.uid,
         }),
       });
       const data = (await resp.json()) as CheckoutResposta;
@@ -296,9 +296,30 @@ export const PaywallScreen: React.FC = () => {
             </button>
           </div>
 
+          {assinatura?.gatewayCustomerId && (
+            <button type="button" disabled={carregando} className="min-h-11 w-full text-sm font-semibold underline"
+              onClick={async () => {
+                setCarregando(true);
+                try {
+                  const token = await obterIdToken();
+                  const resposta = await fetch('/api/billing/portal', {
+                    method: 'POST', headers: { Authorization: `Bearer ${token}` },
+                  });
+                  const dados = await resposta.json();
+                  if (!resposta.ok || !dados.url?.startsWith('https://')) throw new Error();
+                  window.location.assign(dados.url);
+                } catch {
+                  setRespostaCheckout({ error: 'Não foi possível abrir o portal de faturas agora.' });
+                } finally {
+                  setCarregando(false);
+                }
+              }}>
+              Gerenciar assinatura e faturas existentes
+            </button>
+          )}
           <button
             type="button"
-            disabled={carregando}
+            disabled={carregando || mensagemRetorno?.tipo === 'sucesso'}
             onClick={handleGerarPagamento}
             className="w-full py-3.5 px-4 rounded-xl bg-orange-600 hover:bg-orange-500 text-white text-sm font-bold inline-flex items-center justify-center gap-2 transition-colors cursor-pointer disabled:opacity-60"
           >

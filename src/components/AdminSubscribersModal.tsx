@@ -21,7 +21,7 @@ import {
   serverTimestamp,
   Timestamp,
 } from 'firebase/firestore';
-import { db, OperationType, handleFirestoreError, ehErroDePermissaoFirestore } from '../firebase';
+import { ADMIN_EMAIL_PRINCIPAL, db, OperationType, handleFirestoreError, ehErroDePermissaoFirestore } from '../firebase';
 import { useAuth } from '../context/AuthContext';
 import {
   obterRotuloPlano,
@@ -29,6 +29,7 @@ import {
   normalizarData,
   ehAssinaturaPermanente,
   calcularStatusAcesso,
+  statusAposProrrogacao,
   DATA_ACESSO_PERMANENTE,
   type AssinaturaRegistro,
 } from '../utils/subscription';
@@ -51,7 +52,8 @@ export const AdminSubscribersModal: React.FC<AdminSubscribersModalProps> = ({
   aberto,
   aoFechar,
 }) => {
-  const { isAdmin, obterIdToken } = useAuth();
+  const { user, isAdmin, obterIdToken } = useAuth();
+  const podeCancelarStripe = user?.emailVerified && user.email?.toLowerCase() === ADMIN_EMAIL_PRINCIPAL;
   const [lista, setLista] = useState<AssinaturaRegistro[]>([]);
   const [carregando, setCarregando] = useState(false);
   const [busca, setBusca] = useState('');
@@ -214,20 +216,11 @@ export const AdminSubscribersModal: React.FC<AdminSubscribersModalProps> = ({
           canceledIds?: string[];
           error?: string;
         };
-        const stripeNaoConfiguradaSemVinculo = !temVinculoStripe && cancelResp.status === 503;
-        if (!stripeNaoConfiguradaSemVinculo && (!cancelResp.ok || !cancelJson.ok)) {
-          const continuarMesmoAssim = window.confirm(
-            `Não foi possível verificar/cancelar automaticamente na Stripe (${cancelJson.error || `HTTP ${cancelResp.status}`}). Deseja liberar o acesso Permanente (Grátis) no app mesmo assim e conferir depois manualmente na Stripe?`
-          );
-          if (!continuarMesmoAssim) {
-            setErro(
-              cancelJson.error ||
-                'Cancelamento automático na Stripe não concluído; operação abortada.'
-            );
-            setProcessandoUid(null);
-            return;
-          }
-        } else if (cancelResp.ok && cancelJson.ok) {
+        if (!cancelResp.ok || !cancelJson.ok) {
+          setErro('Não foi possível confirmar o fim das cobranças. Verifique a Stripe antes de tentar novamente.');
+          setProcessandoUid(null);
+          return;
+        } else {
           stripeCanceladoAuto = true;
           qtdCanceladasStripe = Array.isArray(cancelJson.canceledIds)
             ? cancelJson.canceledIds.length
@@ -235,14 +228,9 @@ export const AdminSubscribersModal: React.FC<AdminSubscribersModalProps> = ({
         }
       } catch (cancelErr) {
         console.error(cancelErr);
-        const continuarMesmoAssim = window.confirm(
-          'Falha de rede ao verificar/cancelar na Stripe. Deseja liberar o acesso Permanente (Grátis) no app mesmo assim e conferir a Stripe manualmente?'
-        );
-        if (!continuarMesmoAssim) {
-          setErro('Falha ao comunicar com a Stripe; operação abortada.');
-          setProcessandoUid(null);
-          return;
-        }
+        setErro('Falha ao comunicar com a Stripe; operação abortada.');
+        setProcessandoUid(null);
+        return;
       }
     }
 
@@ -335,7 +323,7 @@ export const AdminSubscribersModal: React.FC<AdminSubscribersModalProps> = ({
       const baseMs = atual && atual.getTime() > Date.now() ? atual.getTime() : Date.now();
       const novoAte = Timestamp.fromDate(new Date(baseMs + dias * 24 * 60 * 60 * 1000));
       await updateDoc(doc(db, 'subscriptions', sub.uid), {
-        status: sub.status === 'active' ? 'active' : 'trialing',
+        status: statusAposProrrogacao(sub.planId),
         accessUntil: novoAte,
         trialEndsAt: sub.planId === 'trial' ? novoAte : sub.trialEndsAt,
         notes: `Estendido +${dias} dias pelo admin`.slice(0, 300),
@@ -591,7 +579,7 @@ export const AdminSubscribersModal: React.FC<AdminSubscribersModalProps> = ({
                     </div>
 
                     <div className="flex flex-wrap items-center gap-1.5 shrink-0">
-                      {!permanente && (
+                      {!permanente && podeCancelarStripe && (
                         <button
                           type="button"
                           disabled={ocupado}

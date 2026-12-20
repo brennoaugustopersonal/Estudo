@@ -8,6 +8,7 @@ import fs from 'fs';
 import { Type } from '@google/genai';
 import {
   consultarTierAssinaturaFirestoreViaRest,
+  consultarAssinaturaFirestore,
   extrairAtualizacaoAssinaturaStripe,
   resolverUrlBaseAppSeguro,
   sincronizarAssinaturaFirestoreViaRest,
@@ -139,6 +140,10 @@ app.post(
           try {
             const resultado = await sincronizarAssinaturaFirestoreViaRest(atualizacao, firestoreConfig);
             synced = resultado.synced;
+            if (resultado.uid) cacheTierUsuarioIA.delete(resultado.uid);
+            if (resultado.reason === 'uid_not_found' || resultado.reason === 'missing_email_for_create') {
+              return res.status(503).json({ error: 'Aguardando vínculo do pagamento com a conta.' });
+            }
           } catch (err: any) {
             console.error('Falha ao sincronizar webhook Stripe no Firestore:', err?.message || err);
             return res.status(500).json({ error: 'Falha temporária ao sincronizar assinatura.' });
@@ -893,6 +898,18 @@ app.post('/api/billing/checkout', limitarRotasBilling, async (req: Request, res:
       });
     }
 
+    const config = obterConfigFirestoreAdmin();
+    if (!config || !process.env.STRIPE_WEBHOOK_SECRET) {
+      return res.status(503).json({ error: 'Pagamento indisponível. Tente novamente em alguns minutos.' });
+    }
+    const assinatura = await consultarAssinaturaFirestore(uid, config);
+    if (!assinatura) {
+      return res.status(409).json({ error: 'Cadastro ainda não sincronizado. Atualize a página antes de pagar.' });
+    }
+    if (assinatura.gatewaySubscriptionId?.stringValue && assinatura.status?.stringValue === 'active'
+      && Date.parse(assinatura.accessUntil?.timestampValue ?? '') > Date.now()) {
+      return res.status(409).json({ error: 'Você já tem assinatura recorrente. Gerencie-a em Minha Conta.' });
+    }
     const baseUrl = resolverUrlBaseApp(req);
     const params = new URLSearchParams();
     params.set('customer_email', email);
@@ -921,6 +938,7 @@ app.post('/api/billing/checkout', limitarRotasBilling, async (req: Request, res:
 
     if (billingType === 'PIX') {
       params.set('mode', 'payment');
+      params.set('customer_creation', 'always');
       params.set('allowed_payment_method_types[0]', 'pix');
       params.set('payment_method_options[pix][expires_after_seconds]', '3600');
     } else {
@@ -1002,16 +1020,14 @@ app.post('/api/billing/portal', limitarRotasBilling, async (req: Request, res: R
       });
     }
 
-    const busca = await fetch(
-      `https://api.stripe.com/v1/customers?email=${encodeURIComponent(tokenUser.email)}&limit=1`,
-      { headers: { Authorization: `Bearer ${stripeSecretKey}` } }
-    );
-    const buscaJson = (await busca.json()) as { data?: { id?: string }[] };
-    const customerId = buscaJson?.data?.[0]?.id;
+    const config = obterConfigFirestoreAdmin();
+    if (!config) return res.status(503).json({ error: 'Consulta de assinatura indisponível.' });
+    const assinatura = await consultarAssinaturaFirestore(tokenUser.uid, config);
+    const customerId = assinatura?.gatewayCustomerId?.stringValue;
 
-    if (!customerId) {
+    if (!customerId || !/^cus_[a-zA-Z0-9_]+$/.test(customerId)) {
       return res.status(404).json({
-        error: 'Ainda não encontramos faturas vinculadas a este e-mail na Stripe.',
+        error: 'Ainda não encontramos faturas vinculadas a esta conta.',
       });
     }
 
@@ -1078,16 +1094,7 @@ app.get('/api/billing/session-status', limitarRotasBilling, async (req: Request,
       return res.status(404).json({ error: 'Sessão de pagamento não encontrada.' });
     }
 
-    const pertencePorEmail =
-      tokenUser.emailVerified &&
-      (data.metadata?.email?.toLowerCase() === tokenUser.email ||
-        data.customer_email?.toLowerCase() === tokenUser.email ||
-        data.customer_details?.email?.toLowerCase() === tokenUser.email);
-
-    const pertenceAoUsuario =
-      data.metadata?.uid === tokenUser.uid ||
-      data.client_reference_id === tokenUser.uid ||
-      pertencePorEmail;
+    const pertenceAoUsuario = (data.metadata?.uid || data.client_reference_id) === tokenUser.uid;
 
     if (!pertenceAoUsuario) {
       return res.status(403).json({ error: 'Sessão de pagamento não pertence ao usuário autenticado.' });

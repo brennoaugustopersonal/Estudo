@@ -70,7 +70,7 @@ export const PLANOS_ASSINATURA: PlanoAssinaturaConfig[] = [
     beneficios: [
       'Tudo do plano Mensal com 25% de economia',
       'Gráficos de evolução temporal e ritmo por item',
-      'Sincronização na nuvem entre celular e computador',
+      'Sincronização de resumo, tópicos e favoritas entre aparelhos',
       'Novas atualizações de editais e bancas inclusas',
     ],
   },
@@ -84,7 +84,7 @@ export const PLANOS_ASSINATURA: PlanoAssinaturaConfig[] = [
     duracaoDias: 365,
     descontoPercentual: 50,
     destaque: true,
-    selo: 'Mais escolhido · 50% OFF',
+    selo: '50% OFF',
     parcelamentoTexto: 'Pix ou cartão recorrente anual',
     beneficios: [
       '1 ano completo por menos de R$ 0,67 por dia',

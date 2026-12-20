@@ -11,6 +11,10 @@ export type GatewayAssinatura = 'none' | 'stripe' | 'manual_admin';
 
 export type PlanoRegistroId = PlanoAssinaturaId | 'trial' | 'vitalicio';
 
+export function statusAposProrrogacao(plano: PlanoRegistroId): StatusAssinatura {
+  return plano === 'trial' ? 'trialing' : 'active';
+}
+
 export const DATA_ACESSO_PERMANENTE = new Date('2099-12-31T23:59:59.000Z');
 const LIMIAR_ANO_PERMANENTE = 2090;
 
