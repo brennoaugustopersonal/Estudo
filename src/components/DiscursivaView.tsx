@@ -190,12 +190,14 @@ const LaboratorioDiscursiva: React.FC = () => {
   const handleCorrigirOffline = () => salvar(corrigir());
 
   const handleCorrigirComIA = async () => {
-    const offline = corrigir();
-    if (offline.impedimento) return;
     if (textoRedacao.length > 4000 || textoRedacao.trim().length < 60) {
       setErroIA('A avaliação com IA aceita entre 60 e 4.000 caracteres.');
       return;
     }
+    cancelarIA();
+    const offline = avaliacaoOffline && correcaoAtual(casoAtual, textoRedacao, avaliacaoOffline)
+      ? avaliacaoOffline : corrigir();
+    if (offline.impedimento) return;
 
     const controle = new AbortController();
     requisicao.current = controle;
