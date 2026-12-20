@@ -66,7 +66,7 @@ export const PLANOS_ASSINATURA: PlanoAssinaturaConfig[] = [
     duracaoDias: 90,
     descontoPercentual: 25,
     selo: '25% OFF',
-    parcelamentoTexto: 'ou 3x sem juros no cartão',
+    parcelamentoTexto: 'Pix ou cartão recorrente a cada 3 meses',
     beneficios: [
       'Tudo do plano Mensal com 25% de economia',
       'Gráficos de evolução temporal e ritmo por item',
@@ -85,7 +85,7 @@ export const PLANOS_ASSINATURA: PlanoAssinaturaConfig[] = [
     descontoPercentual: 50,
     destaque: true,
     selo: 'Mais escolhido · 50% OFF',
-    parcelamentoTexto: 'ou 12x de R$ 24,90 no cartão',
+    parcelamentoTexto: 'Pix ou cartão recorrente anual',
     beneficios: [
       '1 ano completo por menos de R$ 0,67 por dia',
       'Catálogo nacional completo: 149 carreiras em 27 UFs',

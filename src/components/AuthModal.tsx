@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { X, Mail, Lock, User, AlertCircle, CheckCircle2, ArrowRight, ShieldCheck } from 'lucide-react';
+import { X, Mail, Lock, User, AlertCircle, CheckCircle2, ArrowRight, ShieldCheck, Eye, EyeOff } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 
 export type ModoAuthModal = 'entrar' | 'cadastro' | 'recuperar';
@@ -28,12 +28,14 @@ export const AuthModal: React.FC<AuthModalProps> = ({
   const [nome, setNome] = useState('');
   const [email, setEmail] = useState('');
   const [senha, setSenha] = useState('');
+  const [mostrarSenha, setMostrarSenha] = useState(false);
   const [enviando, setEnviando] = useState(false);
   const [feedback, setFeedback] = useState<{ tipo: 'erro' | 'sucesso'; texto: string } | null>(null);
 
   useEffect(() => {
     if (aberto) {
       setModo(modoInicial);
+      setMostrarSenha(false);
       setFeedback(null);
       limparErroAuth();
     }
@@ -282,15 +284,23 @@ export const AuthModal: React.FC<AuthModalProps> = ({
                 <div className="relative">
                   <Lock className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
                   <input
-                    type="password"
+                    type={mostrarSenha ? 'text' : 'password'}
                     required
                     minLength={6}
                     value={senha}
                     onChange={(e) => setSenha(e.target.value)}
                     placeholder="Mínimo de 6 caracteres"
                     autoComplete={modo === 'entrar' ? 'current-password' : 'new-password'}
-                    className="w-full pl-9 pr-3 py-2.5 rounded-xl border border-slate-300 dark:border-[#23232c] bg-white dark:bg-[#0b0b0f] text-sm text-slate-900 dark:text-[#e6e6eb] focus:outline-none focus:border-orange-500"
+                    className="w-full pl-9 pr-11 py-2.5 rounded-xl border border-slate-300 dark:border-[#23232c] bg-white dark:bg-[#0b0b0f] text-sm text-slate-900 dark:text-[#e6e6eb] focus:outline-none focus:border-orange-500"
                   />
+                  <button
+                    type="button"
+                    onClick={() => setMostrarSenha((v) => !v)}
+                    aria-label={mostrarSenha ? 'Ocultar senha' : 'Mostrar senha'}
+                    className="absolute right-1 top-1/2 -translate-y-1/2 min-h-[36px] min-w-[36px] flex items-center justify-center rounded-lg text-slate-400 hover:text-slate-700 dark:hover:text-[#e6e6eb] cursor-pointer"
+                  >
+                    {mostrarSenha ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
+                  </button>
                 </div>
               </div>
             )}

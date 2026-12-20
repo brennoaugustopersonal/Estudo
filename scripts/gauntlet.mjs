@@ -56,7 +56,7 @@ if (totalGzipKb > MAX_INITIAL_GZIP_KB) {
   process.exit(1);
 }
 
-console.log('\n[GAUNTLET] 5/5 Verificando integridade de imports do server.ts no Dockerfile...');
+console.log('\n[GAUNTLET] 5/6 Verificando integridade de imports do server.ts no Dockerfile...');
 const serverSrc = fs.readFileSync(path.resolve(process.cwd(), 'server.ts'), 'utf8');
 const dockerfileSrc = fs.readFileSync(path.resolve(process.cwd(), 'Dockerfile'), 'utf8');
 const serverImports = [...serverSrc.matchAll(/from\s+['"]\.\/(src\/[^'"]+)['"]/g)].map((m) => m[1]);
@@ -68,4 +68,16 @@ for (const relImport of serverImports) {
 }
 console.log(`  - ${serverImports.length} import(s) locais de server.ts verificados no Dockerfile.`);
 
-console.log('\n[GAUNTLET PASS] Todas as 5 barreiras (Lint, Testes, Build, Orçamento de Bundle e Dockerfile) passaram com 0 falhas!');
+console.log('\n[GAUNTLET] 6/6 Verificando SEO, PWA e assets estáticos de produção...');
+const robotsPath = path.join(distDir, 'robots.txt');
+if (!fs.existsSync(robotsPath)) {
+  console.error('[GAUNTLET FAIL] dist/robots.txt ausente!');
+  process.exit(1);
+}
+if (!indexHtml.includes('property="og:image"') || !indexHtml.includes('content="MetaConcursos"')) {
+  console.error('[GAUNTLET FAIL] index.html sem og:image ou apple-mobile-web-app-title="MetaConcursos"!');
+  process.exit(1);
+}
+console.log('  - dist/robots.txt, og:image e apple-mobile-web-app-title verificados.');
+
+console.log('\n[GAUNTLET PASS] Todas as 6 barreiras (Lint, Testes, Build, Orçamento de Bundle, Dockerfile e SEO/PWA) passaram com 0 falhas!');
