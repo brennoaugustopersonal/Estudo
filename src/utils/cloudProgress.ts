@@ -49,6 +49,11 @@ export function reconciliarProgresso(remoto: ProgressoCompacto, local: Progresso
   }
   const maior = remoto.totalResolvidas > local.totalResolvidas ? remoto : local;
   const topicos = unirTopicos(remoto.topicosEstudados, local.topicosEstudados);
+  for (const [id, nivel] of Object.entries(anterior.topicosEstudados)) {
+    if (!Object.hasOwn(local.topicosEstudados, id) && remoto.topicosEstudados[id] === nivel) {
+      delete topicos[id];
+    }
+  }
   return {
     ...maior,
     concursoAtivoId: local.concursoAtivoId === anterior.concursoAtivoId && remoto.concursoAtivoId

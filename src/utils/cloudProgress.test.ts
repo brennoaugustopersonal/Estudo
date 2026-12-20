@@ -22,6 +22,13 @@ test('aparelho novo não reduz o XP nem apaga o resumo consolidado', () => {
   assert.deepEqual(reconciliarProgresso(remoto, local, lerProgresso()), remoto);
 });
 
+test('não avaliado remove só o nível carregado, sem apagar avanço de outro aparelho', () => {
+  const anterior = lerProgresso({ topicosEstudados: { sql: 'LIDO', rede: 'LIDO' } });
+  const remoto = lerProgresso({ topicosEstudados: { sql: 'LIDO', rede: 'DOMINADO', dados: 'LIDO' } });
+  assert.deepEqual(reconciliarProgresso(remoto, lerProgresso(), anterior).topicosEstudados,
+    { rede: 'DOMINADO', dados: 'LIDO' });
+});
+
 test('troca de favorita com contagem constante preserva adição concorrente', () => {
   const anterior = lerProgresso({ questoesFavoritas: ['x'] });
   const remoto = lerProgresso({ questoesFavoritas: ['x', 'z'] });
