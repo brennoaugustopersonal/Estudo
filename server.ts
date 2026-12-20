@@ -1116,10 +1116,15 @@ app.post('/api/admin/cancel-stripe-subscription', limitarRotasBilling, async (re
         `https://api.stripe.com/v1/customers?email=${encodeURIComponent(emailRaw)}&limit=1`,
         { headers: { Authorization: `Bearer ${stripeSecretKey}` } }
       );
-      if (buscaResp.ok) {
-        const buscaJson = (await buscaResp.json()) as { data?: { id?: string }[] };
-        customerId = buscaJson.data?.[0]?.id || '';
+      if (!buscaResp.ok) {
+        const errText = await buscaResp.text().catch(() => '');
+        return res.status(502).json({
+          ok: false,
+          error: `Falha ao consultar cliente na Stripe (HTTP ${buscaResp.status}): ${errText.slice(0, 140)}`,
+        });
       }
+      const buscaJson = (await buscaResp.json()) as { data?: { id?: string }[] };
+      customerId = buscaJson.data?.[0]?.id || '';
     }
 
     if (customerId) {
@@ -1127,19 +1132,24 @@ app.post('/api/admin/cancel-stripe-subscription', limitarRotasBilling, async (re
         `https://api.stripe.com/v1/subscriptions?customer=${encodeURIComponent(customerId)}&status=all&limit=20`,
         { headers: { Authorization: `Bearer ${stripeSecretKey}` } }
       );
-      if (subsResp.ok) {
-        const subsJson = (await subsResp.json()) as {
-          data?: { id?: string; status?: string }[];
-        };
-        for (const sub of subsJson.data || []) {
-          if (
-            sub.id &&
-            /^sub_[a-zA-Z0-9_]+$/.test(sub.id) &&
-            sub.status !== 'canceled' &&
-            sub.status !== 'incomplete_expired'
-          ) {
-            idsParaCancelar.add(sub.id);
-          }
+      if (!subsResp.ok) {
+        const errText = await subsResp.text().catch(() => '');
+        return res.status(502).json({
+          ok: false,
+          error: `Falha ao listar assinaturas na Stripe (HTTP ${subsResp.status}): ${errText.slice(0, 140)}`,
+        });
+      }
+      const subsJson = (await subsResp.json()) as {
+        data?: { id?: string; status?: string }[];
+      };
+      for (const sub of subsJson.data || []) {
+        if (
+          sub.id &&
+          /^sub_[a-zA-Z0-9_]+$/.test(sub.id) &&
+          sub.status !== 'canceled' &&
+          sub.status !== 'incomplete_expired'
+        ) {
+          idsParaCancelar.add(sub.id);
         }
       }
     }
