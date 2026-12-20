@@ -10,10 +10,12 @@ import {
   ExternalLink,
   RefreshCw,
   CheckCircle2,
+  Download,
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { PLANOS_ASSINATURA, formatarBRL, type PlanoAssinaturaId } from '../config/planos';
 import { obterRotuloStatusAssinatura } from '../utils/subscription';
+import { baixarDadosLgpdUsuario } from '../utils/lgpdExport';
 
 interface CheckoutResposta {
   mode?: 'configured' | 'unconfigured';
@@ -339,9 +341,27 @@ export const PaywallScreen: React.FC = () => {
             </a>
           )}
 
-          <div className="flex items-center justify-center gap-1.5 text-[11px] text-slate-500 dark:text-[#848494]">
-            <ShieldCheck className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
-            <span>Pagamento processado com criptografia pela Stripe</span>
+          <div className="flex flex-col sm:flex-row items-center justify-between gap-2 pt-2 border-t border-slate-100 dark:border-[#1b1b22] text-[11px] text-slate-500 dark:text-[#848494]">
+            <span className="inline-flex items-center gap-1.5">
+              <ShieldCheck className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
+              <span>Pagamento processado com criptografia pela Stripe</span>
+            </span>
+            {user && (
+              <button
+                type="button"
+                onClick={() =>
+                  baixarDadosLgpdUsuario({
+                    user,
+                    assinatura,
+                    statusAcesso,
+                  })
+                }
+                className="inline-flex items-center gap-1 text-slate-600 dark:text-[#b4b4c2] hover:text-orange-600 dark:hover:text-[#f97316] font-semibold cursor-pointer"
+              >
+                <Download className="w-3.5 h-3.5" />
+                <span>Exportar meus dados (LGPD)</span>
+              </button>
+            )}
           </div>
         </div>
       </main>

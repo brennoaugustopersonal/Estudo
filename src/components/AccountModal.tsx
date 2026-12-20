@@ -17,7 +17,9 @@ import {
 import { sendPasswordResetEmail } from 'firebase/auth';
 import { auth } from '../firebase';
 import { useAuth } from '../context/AuthContext';
+import { useApp } from '../context/AppContext';
 import { obterRotuloPlano, obterRotuloStatusAssinatura } from '../utils/subscription';
+import { baixarDadosLgpdUsuario } from '../utils/lgpdExport';
 
 interface AccountModalProps {
   aberto: boolean;
@@ -35,6 +37,7 @@ export const AccountModal: React.FC<AccountModalProps> = ({
   ultimaSyncIso,
 }) => {
   const { user, perfil, assinatura, statusAcesso, isAdmin, sair, obterIdToken } = useAuth();
+  const { exportarDadosJson } = useApp();
   const [abrindoPortal, setAbrindoPortal] = useState(false);
   const [erroPortal, setErroPortal] = useState<string | null>(null);
   const [enviandoReset, setEnviandoReset] = useState(false);
@@ -60,31 +63,14 @@ export const AccountModal: React.FC<AccountModalProps> = ({
 
   const handleExportarDadosLgpd = () => {
     if (!user) return;
-    const payload = {
-      plataforma: 'MetaConcursos',
-      exportadoEmIso: new Date().toISOString(),
-      conta: {
-        uid: user.uid,
-        email: user.email,
-        nome: perfil?.displayName || user.displayName || null,
-        provedor: provedorPrincipal,
-        emailVerificado: user.emailVerified,
-      },
-      assinatura: {
-        plano: obterRotuloPlano(assinatura?.planId),
-        status: obterRotuloStatusAssinatura(assinatura?.status),
-        acessoLiberado: statusAcesso.temAcesso,
-        expiraEmIso: statusAcesso.expiraEmIso,
-      },
-    };
-    const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = `metaconcursos-meus-dados-${new Date().toISOString().slice(0, 10)}.json`;
-    a.click();
-    URL.revokeObjectURL(url);
-    setAvisoSeguranca('Arquivo JSON com seus dados cadastrais (LGPD) baixado.');
+    baixarDadosLgpdUsuario({
+      user,
+      displayName: perfil?.displayName,
+      assinatura,
+      statusAcesso,
+      historicoEstudosJson: exportarDadosJson(),
+    });
+    setAvisoSeguranca('Arquivo JSON completo (cadastro, assinatura e histórico de estudos — LGPD) baixado.');
   };
 
   const handleAbrirPortal = async () => {
