@@ -2,6 +2,7 @@ import React, { useState, useEffect, useMemo } from 'react';
 import { useApp } from '../context/AppContext';
 import { CASOS_DISCURSIVOS, ProvaDiscursivaCaso } from '../data/discursivas';
 import { avaliarDiscursivaOffline } from '../utils/discursivaEvaluator';
+import { gerarEsqueletoDiscursivaGuiado } from '../utils/didaticaDiscursivaEngine';
 import { fetchIA } from '../utils/aiClient';
 import {
   AvaliacaoDiscursivaIA,
@@ -49,6 +50,9 @@ export const DiscursivaView: React.FC = () => {
 
   const [textoRedacao, setTextoRedacao] = useState('');
   const [espelhoAberto, setEspelhoAberto] = useState(false);
+  const [esqueletoAberto, setEsqueletoAberto] = useState(false);
+
+  const esqueletoGuiado = useMemo(() => gerarEsqueletoDiscursivaGuiado(casoAtual), [casoAtual]);
 
   // Cronômetro da Prova Discursiva (60 min)
   const [tempoRestanteSegundos, setTempoRestanteSegundos] = useState(3600);
@@ -366,6 +370,85 @@ export const DiscursivaView: React.FC = () => {
                 ))}
               </ul>
             </div>
+          </div>
+
+          {/* Treinador Guiado de Estrutura Discursiva (Parágrafo a Parágrafo + Conectivos) */}
+          <div className="bg-white border border-slate-200 rounded-xl p-4 shadow-xs space-y-3 dark:bg-[#0b0b0f] dark:border-[#1b1b22]">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <div className="flex items-center gap-2 text-xs font-bold text-slate-900 dark:text-[#e6e6eb]">
+                <BookOpen className="w-4 h-4 text-orange-600 dark:text-[#f97316]" />
+                Esqueleto Guiado por Parágrafo + Banco de Conectivos
+              </div>
+              <div className="flex items-center gap-2">
+                <button
+                  type="button"
+                  onClick={() => {
+                    if (
+                      textoRedacao.trim().length > 0 &&
+                      !window.confirm('Substituir o rascunho atual pela estrutura guiada de 4 parágrafos?')
+                    ) {
+                      return;
+                    }
+                    setTextoRedacao(esqueletoGuiado.rascunhoBase);
+                  }}
+                  className="px-2.5 py-1 text-[11px] font-semibold rounded-lg bg-orange-600 text-white hover:bg-orange-700 transition-colors cursor-pointer"
+                >
+                  Inserir Estrutura Base
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setEsqueletoAberto((prev) => !prev)}
+                  className="px-2.5 py-1 text-[11px] font-semibold rounded-lg border border-slate-200 dark:border-[#23232c] text-slate-700 dark:text-[#cfcfd8] hover:bg-slate-50 dark:hover:bg-[#14141c] cursor-pointer"
+                >
+                  {esqueletoAberto ? 'Ocultar Guia' : 'Abrir Guia'}
+                </button>
+              </div>
+            </div>
+
+            {esqueletoAberto && (
+              <div className="space-y-3 pt-2 border-t border-slate-100 dark:border-[#1b1b22]">
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-2.5 text-xs">
+                  {esqueletoGuiado.paragrafos.map((p) => (
+                    <div
+                      key={p.ordem}
+                      className="p-3 rounded-lg bg-slate-50 dark:bg-[#101016] border border-slate-200 dark:border-[#1b1b22] space-y-1"
+                    >
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="font-bold text-slate-900 dark:text-[#e6e6eb]">{p.titulo}</span>
+                        <span className="text-[10px] font-mono text-orange-700 dark:text-[#facc15]">
+                          {p.linhasSugeridas}
+                        </span>
+                      </div>
+                      <p className="text-[11px] text-slate-600 dark:text-[#9898a6] leading-relaxed">
+                        {p.objetivo}
+                      </p>
+                    </div>
+                  ))}
+                </div>
+
+                <div className="space-y-2">
+                  <span className="text-[11px] font-semibold text-slate-600 dark:text-[#9898a6] block">
+                    Clique em um conectivo para inserir no seu texto:
+                  </span>
+                  <div className="flex flex-wrap gap-1.5">
+                    {esqueletoGuiado.conectivos.flatMap((g) => g.conectivos).map((con) => (
+                      <button
+                        key={con}
+                        type="button"
+                        onClick={() =>
+                          setTextoRedacao((prev) =>
+                            prev.trim().length === 0 ? `${con} ` : `${prev.trimEnd()}\n\n${con} `
+                          )
+                        }
+                        className="px-2.5 py-1 text-[11px] rounded-md bg-slate-100 dark:bg-[#14141c] border border-slate-200 dark:border-[#23232c] text-slate-700 dark:text-[#cfcfd8] hover:border-orange-400 hover:text-orange-700 dark:hover:text-[#facc15] transition-colors cursor-pointer"
+                      >
+                        + {con}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              </div>
+            )}
           </div>
 
           {/* Folha de Resposta Digital com Cronômetro */}
