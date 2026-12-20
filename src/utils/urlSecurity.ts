@@ -449,6 +449,7 @@ const ORIGENS_XP_VALIDAS = new Set<RegistroHistoricoXP['origem']>([
   'LICAO',
   'SIMULADO',
   'REVISAO',
+  'SM2',
   'MEDALHA',
   'DISCURSIVA',
 ]);
@@ -680,4 +681,3 @@ export function sanitizarMedalhasImportadas(lista: unknown, padrao: Medalha[]): 
     };
   });
 }
-

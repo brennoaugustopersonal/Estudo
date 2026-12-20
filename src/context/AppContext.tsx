@@ -851,7 +851,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode; uid: string }> =
         tentativa.acertou
           ? `Acerto em Questão ${entrada.questao.tipo} (${entrada.questao.banca})`
           : `Resolução de Questão (${entrada.questao.banca})`,
-        pendentes.delete(entrada.questao.id) ? 'REVISAO' : 'QUESTAO'
+        pendentes.delete(entrada.questao.id) ? 'SM2' : 'QUESTAO'
       );
     });
 

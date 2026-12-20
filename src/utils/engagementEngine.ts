@@ -100,7 +100,7 @@ export function gerarMissoesDiarias(params: {
 
   const m1Concluida = questoesHoje >= 10;
   const m2Concluida = questoesHoje >= 5 && taxaHoje >= 70;
-  const feitas = params.historicoXP?.filter(h => h.origem === 'REVISAO' &&
+  const feitas = params.historicoXP?.filter(h => h.origem === 'SM2' &&
     obterDataChaveLocal(new Date(h.data)) === dataChave).length ?? 0;
   const totalFila = feitas + params.revisoesPendentes;
   const m3Concluida = params.revisoesPendentes === 0 && (feitas > 0 || questoesHoje >= 3);
