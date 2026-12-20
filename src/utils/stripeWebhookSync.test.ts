@@ -259,3 +259,39 @@ test('checkout.session.completed de assinatura preserva accessUntil real ja grav
   assert.equal(decisao.aplicar, true);
   assert.equal(decisao.preservarAccessUntilExistente, true);
 });
+
+test('confirmacao antiga nao retrocede lastPaymentAt mais recente', () => {
+  const agora = new Date('2026-06-10T12:10:00.000Z');
+  const confirmacaoAntiga = extrairAtualizacaoAssinaturaStripe(
+    {
+      id: 'evt_old_chk',
+      type: 'checkout.session.completed',
+      created: Math.floor(new Date('2026-06-10T12:00:00.000Z').getTime() / 1000),
+      data: {
+        object: {
+          mode: 'subscription',
+          payment_status: 'paid',
+          customer: 'cus_123',
+          subscription: 'sub_123',
+          metadata: { uid: 'uid_abc', planId: 'mensal' },
+        },
+      },
+    },
+    agora
+  );
+  assert.ok(confirmacaoAntiga);
+
+  const decisao = avaliarAplicacaoWebhook(
+    confirmacaoAntiga,
+    {
+      status: { stringValue: 'active' },
+      gatewayProvider: { stringValue: 'stripe' },
+      gatewaySubscriptionId: { stringValue: 'sub_123' },
+      accessUntil: { timestampValue: '2026-07-11T00:00:00.000Z' },
+      lastPaymentAt: { timestampValue: '2026-06-10T12:05:00.000Z' },
+    },
+    agora
+  );
+  assert.equal(decisao.aplicar, true);
+  assert.equal(decisao.preservarLastPaymentAtExistente, true);
+});

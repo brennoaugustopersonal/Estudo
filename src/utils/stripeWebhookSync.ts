@@ -320,7 +320,12 @@ export function avaliarAplicacaoWebhook(
   atualizacao: AtualizacaoAssinaturaStripe,
   existingFields?: FirestoreDocFields,
   agora: Date = new Date()
-): { aplicar: boolean; reason?: string; preservarAccessUntilExistente?: boolean } {
+): {
+  aplicar: boolean;
+  reason?: string;
+  preservarAccessUntilExistente?: boolean;
+  preservarLastPaymentAtExistente?: boolean;
+} {
   if (devePreservarAssinaturaManualPermanente(existingFields)) {
     return { aplicar: false, reason: 'preserved_permanent_manual' };
   }
@@ -332,6 +337,9 @@ export function avaliarAplicacaoWebhook(
   const existingAccessFuture =
     Number.isFinite(existingAccessUntilMs) && existingAccessUntilMs > agora.getTime();
   const existingSubId = existingFields?.gatewaySubscriptionId?.stringValue || '';
+  const existingLastPayMs = existingFields?.lastPaymentAt?.timestampValue
+    ? new Date(existingFields.lastPaymentAt.timestampValue).getTime()
+    : NaN;
 
   if ((atualizacao.status === 'past_due' || atualizacao.status === 'canceled') && existingActive) {
     if (
@@ -342,10 +350,9 @@ export function avaliarAplicacaoWebhook(
       return { aplicar: false, reason: 'stale_different_subscription' };
     }
 
-    if (atualizacao.status === 'past_due' && existingFields?.lastPaymentAt?.timestampValue) {
-      const lastPayMs = new Date(existingFields.lastPaymentAt.timestampValue).getTime();
+    if (atualizacao.status === 'past_due' && Number.isFinite(existingLastPayMs)) {
       const eventMs = new Date(atualizacao.eventCreatedIso).getTime();
-      if (Number.isFinite(lastPayMs) && Number.isFinite(eventMs) && lastPayMs >= eventMs) {
+      if (Number.isFinite(eventMs) && existingLastPayMs >= eventMs) {
         return { aplicar: false, reason: 'stale_failure_after_payment' };
       }
     }
@@ -359,7 +366,20 @@ export function avaliarAplicacaoWebhook(
       existingSubId === atualizacao.gatewaySubscriptionId
   );
 
-  return { aplicar: true, preservarAccessUntilExistente };
+  const incomingLastPayMs = atualizacao.lastPaymentAtIso
+    ? new Date(atualizacao.lastPaymentAtIso).getTime()
+    : NaN;
+  const preservarLastPaymentAtExistente = Boolean(
+    Number.isFinite(existingLastPayMs) &&
+      Number.isFinite(incomingLastPayMs) &&
+      existingLastPayMs >= incomingLastPayMs
+  );
+
+  return {
+    aplicar: true,
+    preservarAccessUntilExistente,
+    preservarLastPaymentAtExistente,
+  };
 }
 
 let cachedToken: { token: string; expiresAt: number; projectId: string } | null = null;
@@ -506,6 +526,7 @@ export async function sincronizarAssinaturaFirestoreViaRest(
   const exists = existingResp.status !== 404;
   let existingFields: FirestoreDocFields | undefined;
   let preservarAccessUntilExistente = false;
+  let preservarLastPaymentAtExistente = false;
   if (exists) {
     const existingDoc = (await existingResp.json()) as { fields?: FirestoreDocFields };
     existingFields = existingDoc.fields;
@@ -514,6 +535,7 @@ export async function sincronizarAssinaturaFirestoreViaRest(
       return { synced: false, uid, reason: decisao.reason };
     }
     preservarAccessUntilExistente = Boolean(decisao.preservarAccessUntilExistente);
+    preservarLastPaymentAtExistente = Boolean(decisao.preservarLastPaymentAtExistente);
   }
 
   const agoraIso = new Date().toISOString();
@@ -537,7 +559,7 @@ export async function sincronizarAssinaturaFirestoreViaRest(
   if (atualizacao.accessUntilIso && !preservarAccessUntilExistente) {
     fields.accessUntil = { timestampValue: atualizacao.accessUntilIso };
   }
-  if (atualizacao.lastPaymentAtIso) {
+  if (atualizacao.lastPaymentAtIso && !preservarLastPaymentAtExistente) {
     fields.lastPaymentAt = { timestampValue: atualizacao.lastPaymentAtIso };
   }
 
