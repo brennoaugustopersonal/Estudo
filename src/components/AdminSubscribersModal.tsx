@@ -167,6 +167,15 @@ export const AdminSubscribersModal: React.FC<AdminSubscribersModalProps> = ({
   if (!aberto || !isAdmin) return null;
 
   const tornarPermanenteGratis = async (sub: AssinaturaRegistro) => {
+    const temVinculoStripe =
+      sub.gatewayProvider === 'stripe' || Boolean(sub.gatewaySubscriptionId);
+    if (temVinculoStripe) {
+      const confirmado = window.confirm(
+        `O aluno ${sub.email} possui vínculo com a Stripe. Converter aqui libera acesso permanente no app, mas NÃO cancela cobranças recorrentes na Stripe automaticamente. Cancele também a assinatura no painel da Stripe para interromper futuras cobranças. Deseja continuar?`
+      );
+      if (!confirmado) return;
+    }
+
     setProcessandoUid(sub.uid);
     setErro(null);
     setSucesso(null);
@@ -174,18 +183,21 @@ export const AdminSubscribersModal: React.FC<AdminSubscribersModalProps> = ({
       status: 'active' as const,
       gatewayProvider: 'manual_admin' as const,
       accessUntil: Timestamp.fromDate(DATA_ACESSO_PERMANENTE),
-      notes: 'Acesso permanente (cortesia admin — sem cobrança)',
+      notes: temVinculoStripe
+        ? 'Acesso permanente (cortesia admin — conferir cancelamento na Stripe)'
+        : 'Acesso permanente (cortesia admin — sem cobrança)',
       updatedAt: serverTimestamp(),
     };
+    const msgSucesso = temVinculoStripe
+      ? `${sub.email} recebeu acesso permanente no app. Lembrete: cancele a assinatura recorrente no painel da Stripe para interromper futuras cobranças.`
+      : `${sub.email} agora tem acesso permanente gratuito (sem cobrança e sem vencimento).`;
 
     try {
       await updateDoc(doc(db, 'subscriptions', sub.uid), {
         ...basePayload,
         planId: 'vitalicio',
       });
-      setSucesso(
-        `${sub.email} agora tem acesso permanente gratuito (sem cobrança e sem vencimento).`
-      );
+      setSucesso(msgSucesso);
       await carregarAssinantes();
     } catch (err) {
       if (ehErroDePermissaoFirestore(err)) {
@@ -194,9 +206,7 @@ export const AdminSubscribersModal: React.FC<AdminSubscribersModalProps> = ({
             ...basePayload,
             planId: 'anual',
           });
-          setSucesso(
-            `${sub.email} agora tem acesso permanente gratuito (sem cobrança e sem vencimento).`
-          );
+          setSucesso(msgSucesso);
           await carregarAssinantes();
           return;
         } catch (fallbackErr) {
