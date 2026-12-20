@@ -10,6 +10,21 @@ import { avaliarSimulado, calcularCorteProporcional, calcularResultadoSimulado }
 const pcma = CADERNOS_COMPLETOS_DATA.find(c => c.concursoId === 'pcma-investigador')!;
 const pf = CONCURSOS_DATA.find(c => c.id === 'pf-agente')!;
 
+test('PMTO: a matriz preserva o alcance das leis estaduais e questões regionais', () => {
+  const concurso = CONCURSOS_DATA.find(c => c.id === 'pmto-soldado')!;
+  const elegiveis = QUESTOES_DATA.filter(q => q.concursoAlvo.includes(concurso.id));
+  assert.ok(elegiveis.some(q => q.id === 'mil-dm-05'));
+  assert.ok(elegiveis.some(q => q.id === 'mil-dm-01'));
+  assert.ok(!elegiveis.some(q => /PMMA|PMCE|Estatuto Militar do Maranhão|Estatuto da PMPI/.test(q.topicoNome)));
+  assert.ok(!elegiveis.some(q => ['nac-reg-nordeste-01', 'nac-reg-sudeste-01'].includes(q.id)));
+  for (const multibancas of [false, true]) {
+    const treino = montarSimuladoAdaptativo({
+      concurso, questoes: QUESTOES_DATA, tentativas: [], totalDesejado: 30, multibancas,
+    });
+    assert.ok(!treino.questoes.some(q => ['mil-dm-03', 'mil-dm-04', 'mil-dm-06'].includes(q.id)));
+  }
+});
+
 test('PP-RS não usa inquérito militar como matéria do edital nem mistura bancas por padrão', () => {
   const concurso = CONCURSOS_DATA.find(c => c.id === 'pp-rs')!;
   const params = { concurso, questoes: QUESTOES_DATA, tentativas: [], totalDesejado: 30 };

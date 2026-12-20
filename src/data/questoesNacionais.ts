@@ -774,13 +774,19 @@ export const QUESTOES_NACIONAIS: Questao[] = [
   },
 ];
 
-/**
- * Vincula dinamicamente questões existentes às novas carreiras compatíveis por matriz curricular,
- * garantindo que nenhum dos 26 estados + DF, Forças Armadas ou PRF fique com banco vazio —
- * sem duplicar objetos na memória nem aumentar o tamanho do bundle.
- */
+const TOPICOS_MILITARES_NACIONAIS = new Set([
+  'cpm-crime-militar-art9', 'cppm-ipm-prisao-militar', 'mil-crimes-autoridade-disciplina-servico',
+  'mil-ipm-prisao-menagem-cppm', 'pmma-lei-organica-14751', 'lei-organica-14751-2023',
+  'competencia-jm-13491', 'desercao-insubmissao-cpm', 'ipm-cppm-prazos', 'menagem-prisoes-cppm',
+  'garantias-vedacoes-militares-cf', 'penas-cpm-aplicacao',
+]);
+
+// O pacote nacional já define seus próprios recortes por região, carreira e estado.
+export const ALVOS_EXPLICITOS = new Set(QUESTOES_NACIONAIS.map(q => q.id));
+
 export function aplicarVinculoMatrizNacional(questoes: Questao[]): Questao[] {
   return questoes.map((q) => {
+    if (ALVOS_EXPLICITOS.has(q.id)) return q;
     const extras = new Set<ConcursoId>();
     const d = q.disciplinaId;
 
@@ -816,21 +822,13 @@ export function aplicarVinculoMatrizNacional(questoes: Questao[]): Questao[] {
     } else if (d === 'aph-incendio') {
       for (const id of TODOS_CBM) extras.add(id);
       for (const id of TODOS_CFO_CBM) extras.add(id);
-    } else if (d === 'geohistoria-militar') {
+    } else if (d === 'geohistoria-militar' && q.topicoId === 'historia-brasil-militar-republica') {
       extras.add('esa-sargento');
       extras.add('espcex-cadete');
       for (const id of TODOS_CFO_PM) extras.add(id);
       for (const id of TODOS_CFO_CBM) extras.add(id);
-    } else if (d === 'direito-militar') {
-      for (const id of TODOS_PM) extras.add(id);
-      for (const id of TODOS_CBM) extras.add(id);
-      for (const id of TODOS_CFO_PM) extras.add(id);
-      for (const id of TODOS_CFO_CBM) extras.add(id);
-    } else if (d === 'direito-militar-estadual') {
-      for (const id of TODOS_PM) extras.add(id);
-      for (const id of TODOS_CBM) extras.add(id);
-      for (const id of TODOS_CFO_PM) extras.add(id);
-      for (const id of TODOS_CFO_CBM) extras.add(id);
+    } else if ((d === 'direito-militar' || d === 'direito-militar-estadual') && TOPICOS_MILITARES_NACIONAIS.has(q.topicoId)) {
+      for (const id of TODOS_MILITARES_ESTADUAIS) extras.add(id);
     } else if (d === 'execucao-penal') {
       for (const id of TODOS_PP) extras.add(id);
     } else if (d === 'ctb-especifica' || d === 'contran-mbft') {

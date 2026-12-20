@@ -12,7 +12,7 @@ import { QUESTOES_MILITARES } from './questoesMilitares';
 import { QUESTOES_SUTRAN_ENFERMAGEM } from './questoesSutranEnfermagem';
 import { gerarQuestoesCarreiras2026 } from './questoesExpansaoCarreiras2026';
 import { gerarQuestoesPcma2026 } from './questoesExpansaoPcma2026';
-import { QUESTOES_NACIONAIS, aplicarVinculoMatrizNacional } from './questoesNacionais';
+import { ALVOS_EXPLICITOS, QUESTOES_NACIONAIS, aplicarVinculoMatrizNacional } from './questoesNacionais';
 import { gerarBancoQuestoesMassivo } from '../utils/questionBankEngine';
 
 function padronizarBancaExibicao(banca: string): string {
@@ -2162,7 +2162,6 @@ const DISCIPLINAS_COMPARTILHADAS_MILITARES = new Set([
   'dir-processual-penal',
   'direitos-humanos',
   'legislacao-especial',
-  'direito-militar',
 ]);
 
 const NOVAS_MILITARES_IDS = [
@@ -2239,6 +2238,10 @@ function enriquecerQuestao(q: Questao): Questao {
   }
 
   const alvoSet = new Set(q.concursoAlvo);
+  if (disciplinaId === 'direito-militar' && alvoSet.has('pmma-soldado')) {
+    alvoSet.add('cfo-pmma');
+    alvoSet.add('cbmma-soldado');
+  }
   // Núcleo penal transversal previsto na expansão de Trânsito Nacional.
   if (disciplinaId === 'dir-penal' && TOPICOS_PENAIS_TRANSITO.has(q.topicoId)) {
     alvoSet.add('transito-nacional');
@@ -2307,7 +2310,7 @@ function enriquecerQuestao(q: Questao): Questao {
       : q.fonteNome,
     disciplinaId,
     disciplinaNome,
-    concursoAlvo,
+    concursoAlvo: ALVOS_EXPLICITOS.has(q.id) ? q.concursoAlvo : concursoAlvo,
     explicacao,
     justificativaAlternativas,
     estrategiaResolucao,
@@ -2334,6 +2337,4 @@ export const QUESTOES_DATA: Questao[] = aplicarVinculoMatrizNacional(
     ...gerarBancoQuestoesMassivo(IDS_CURADOS, ENUNCIADOS_CURADOS),
   ].map(enriquecerQuestao)
 );
-
-
 
