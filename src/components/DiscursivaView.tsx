@@ -390,6 +390,12 @@ export const DiscursivaView: React.FC = () => {
                       return;
                     }
                     setTextoRedacao(esqueletoGuiado.rascunhoBase);
+                    setAvaliacaoOffline(null);
+                    setAvaliacaoIA(null);
+                    setErroIA(null);
+                    setNotasCriterios({});
+                    setCasoFinalizado(false);
+                    setRegistroSalvoId(null);
                   }}
                   className="px-2.5 py-1 text-[11px] font-semibold rounded-lg bg-orange-600 text-white hover:bg-orange-700 transition-colors cursor-pointer"
                 >
