@@ -865,16 +865,16 @@ app.post('/api/billing/checkout', limitarRotasBilling, async (req: Request, res:
   try {
     const body = req.body && typeof req.body === 'object' ? req.body : {};
     const planIdRaw = String(body.planId || '').toLowerCase();
+    const tokenUser = await verificarFirebaseIdToken(req);
+    if (!tokenUser) {
+      return res.status(401).json({ error: 'Sessão inválida ou expirada. Faça login novamente.' });
+    }
+
     if (planIdRaw !== 'mensal' && planIdRaw !== 'trimestral' && planIdRaw !== 'anual') {
       return res.status(400).json({ error: 'Plano de assinatura inválido.' });
     }
     const plano = PLANOS_STRIPE[planIdRaw];
     const billingType = body.billingType === 'CREDIT_CARD' ? 'CREDIT_CARD' : 'PIX';
-
-    const tokenUser = await verificarFirebaseIdToken(req);
-    if (!tokenUser) {
-      return res.status(401).json({ error: 'Sessão inválida ou expirada. Faça login novamente.' });
-    }
 
     const email = tokenUser.email;
     const uid = tokenUser.uid;
