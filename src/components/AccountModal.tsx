@@ -214,7 +214,9 @@ export const AccountModal: React.FC<AccountModalProps> = ({
               </div>
             )}
 
-            {!isAdmin && assinatura?.gatewayProvider === 'stripe' && (
+            {!isAdmin &&
+              !statusAcesso.isPermanente &&
+              (assinatura?.status === 'active' || assinatura?.gatewayProvider === 'stripe') && (
               <button
                 type="button"
                 disabled={abrindoPortal}
