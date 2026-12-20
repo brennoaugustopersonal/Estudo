@@ -1,4 +1,4 @@
-import type { Concurso, ConcursoId, TopicoEdital } from '../types';
+import type { Concurso, ConcursoId, DisciplinaEdital, Questao, TopicoEdital } from '../types';
 import type { CampoChecklistEdital, MapaEditalVerticalizado, ProgressoSubitemEdital } from '../types/autonomy';
 
 export interface LinksTopicoResolvido {
@@ -18,7 +18,7 @@ export interface EstatisticasEditalVerticalizado {
   subitensComRev1: number;
   subitensComRev2: number;
   subitensCompletos: number; // teoria + questoes marcados
-  percentualGeral: number; // média ponderada dos 5 pilares por subitem
+  percentualGeral: number; // fração dos 5 campos marcados por subitem
   porDisciplina: Record<
     string,
     {
@@ -395,8 +395,7 @@ export function resolverLinksTopicoEdital(
   const teoriaModuloId =
     topico.teoriaModuloId ||
     mapeadoDireto?.moduloId ||
-    MAPA_DISCIPLINA_EDITAL_PARA_MODULO[disciplinaId] ||
-    'lingua-portuguesa-completa';
+    MAPA_DISCIPLINA_EDITAL_PARA_MODULO[disciplinaId] || '';
 
   const teoriaTopicoId = topico.teoriaTopicoId || mapeadoDireto?.topicoId;
   const defaultsModulo = MAPA_MODULO_TEORIA_PARA_ESTUDO[teoriaModuloId];
@@ -404,8 +403,7 @@ export function resolverLinksTopicoEdital(
   const questoesDisciplinaId =
     topico.questoesDisciplinaId ||
     mapeadoDireto?.questoesDisciplinaId ||
-    defaultsModulo?.questoesDisciplinaId ||
-    'portugues';
+    defaultsModulo?.questoesDisciplinaId || disciplinaId;
 
   const leiSecaDiplomaId =
     topico.leiSecaDiplomaId ||
@@ -413,7 +411,9 @@ export function resolverLinksTopicoEdital(
     defaultsModulo?.leiSecaDiplomaId;
 
   const leiSecaBusca =
-    topico.leiSecaBusca || mapeadoDireto?.leiSecaBusca || defaultsModulo?.leiSecaBusca;
+    topico.leiSecaBusca ||
+    (leiSecaDiplomaId === mapeadoDireto?.leiSecaDiplomaId && mapeadoDireto?.leiSecaBusca) ||
+    (leiSecaDiplomaId === defaultsModulo?.leiSecaDiplomaId ? defaultsModulo?.leiSecaBusca : undefined);
 
   const temAulaEspecial =
     topico.id.includes('crase') ||
@@ -429,6 +429,61 @@ export function resolverLinksTopicoEdital(
     leiSecaBusca,
     temAulaEspecial,
   };
+}
+
+export function disciplinasDeTreino(concursoId: ConcursoId, disciplina: DisciplinaEdital): Set<string> {
+  const ids = new Set([disciplina.id]);
+  for (const topico of disciplina.topicos) {
+    ids.add(resolverLinksTopicoEdital(concursoId, disciplina.id, topico).questoesDisciplinaId);
+  }
+  return ids;
+}
+
+export function topicosTeoriaDoEdital(concurso: Concurso): Map<string, Set<string>> {
+  const modulos = new Map<string, Set<string>>();
+  for (const disciplina of concurso.disciplinas) {
+    for (const topico of disciplina.topicos) {
+      const { teoriaModuloId, teoriaTopicoId } = resolverLinksTopicoEdital(concurso.id, disciplina.id, topico);
+      if (!teoriaModuloId) continue;
+      const ids = modulos.get(teoriaModuloId) ?? new Set<string>();
+      if (teoriaTopicoId) ids.add(teoriaTopicoId);
+      modulos.set(teoriaModuloId, ids);
+    }
+  }
+  return modulos;
+}
+
+interface TreinoDisciplina {
+  nome: string;
+  porTopico: Map<string, string>;
+}
+
+// O solver busca texto em topicoNome. Só enviamos termos encontrados no recorte ativo.
+export function indexarTreinoEdital(concursoId: ConcursoId, questoes: Questao[]) {
+  const disciplinas = new Map<string, TreinoDisciplina>();
+  for (const q of questoes) {
+    if (!q.concursoAlvo.includes(concursoId)) continue;
+    let treino = disciplinas.get(q.disciplinaId);
+    if (!treino) {
+      treino = { nome: q.disciplinaNome, porTopico: new Map() };
+      disciplinas.set(q.disciplinaId, treino);
+    }
+    treino.porTopico.set(q.topicoId, q.topicoNome);
+  }
+  return disciplinas;
+}
+
+export function resolverTreinoEdital(
+  indice: Map<string, TreinoDisciplina>,
+  topicoId: string,
+  disciplinaId: string,
+  teoriaTopicoId?: string
+) {
+  const treino = indice.get(disciplinaId);
+  if (!treino) return undefined;
+  const idBanco = topicoId === 'prf-geo-fronteiras' ? 'prf-geopolitica-direitos-rodovias' : topicoId;
+  const busca = treino.porTopico.get(idBanco) || (teoriaTopicoId && treino.porTopico.get(teoriaTopicoId));
+  return { disciplinaId, busca, nome: treino.nome };
 }
 
 export function obterProgressoSubitem(

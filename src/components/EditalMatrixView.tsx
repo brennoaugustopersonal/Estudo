@@ -1,12 +1,16 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { useApp } from '../context/AppContext';
+import { resolverPerfilBanca } from '../data/bancasPerfil';
 import { MATRIZ_COMPARTILHADA, CARREIRAS_COLUNAS_MATRIZ } from '../data/matrizCompartilhada';
 import {
   MAPA_MODULO_TEORIA_PARA_ESTUDO,
   SUBITEM_PADRAO,
   calcularEstatisticasEditalVerticalizado,
   gerarChaveSubitemEdital,
+  indexarTreinoEdital,
+  resolverTreinoEdital,
   resolverLinksTopicoEdital,
+  topicosTeoriaDoEdital,
 } from '../utils/editalLinks';
 import {
   calcularDominioDisciplinasEdital,
@@ -44,6 +48,7 @@ export const EditalMatrixView: React.FC = () => {
   const {
     concursoAtivo,
     todasQuestoes,
+    bancoQuestoesCarregando,
     tentativas,
     topicosEstudados,
     marcarStatusTopico,
@@ -62,6 +67,36 @@ export const EditalMatrixView: React.FC = () => {
   const [disciplinasRecolhidas, setDisciplinasRecolhidas] = useState<Record<string, boolean>>({});
   const [notaAbertaChave, setNotaAbertaChave] = useState<string | null>(null);
   const [rascunhoNota, setRascunhoNota] = useState('');
+
+  const indiceTreino = useMemo(
+    () => indexarTreinoEdital(concursoAtivo.id, todasQuestoes),
+    [concursoAtivo.id, todasQuestoes]
+  );
+
+  const cobertura = useMemo(() => {
+    const aulas = topicosTeoriaDoEdital(concursoAtivo);
+    const totalAulas = Array.from(aulas.values()).reduce((soma, ids) => soma + ids.size, 0);
+    const totalTopicos = concursoAtivo.disciplinas.reduce((soma, disc) => soma + disc.topicos.length, 0);
+    const totalTreino = concursoAtivo.disciplinas.reduce((soma, disc) => soma + disc.questoesQtd, 0);
+    return { totalAulas, totalTopicos, totalTreino };
+  }, [concursoAtivo]);
+
+  const botaoTreino = (topicoId: string, disciplinaId: string, teoriaTopicoId?: string) => {
+    const treino = resolverTreinoEdital(indiceTreino, topicoId, disciplinaId, teoriaTopicoId);
+    if (!treino) {
+      return <span className="text-xs">{bancoQuestoesCarregando ? 'Carregando questões…' : 'Sem questões para esta disciplina na carreira.'}</span>;
+    }
+    return (
+      <button
+        type="button"
+        onClick={() => abrirQuestoesComFiltro({ concursoId: concursoAtivo.id, disciplinaId, busca: treino.busca })}
+        className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg border text-xs font-semibold cursor-pointer max-w-xs text-left"
+      >
+        <HelpCircle className="w-3.5 h-3.5 shrink-0" />
+        {treino.busca ? 'Praticar questões relacionadas' : `Treino geral · ${treino.nome}`}
+      </button>
+    );
+  };
 
   const statsEdital = useMemo(
     () => calcularEstatisticasEditalVerticalizado(concursoAtivo, editalVerticalizado),
@@ -142,6 +177,9 @@ export const EditalMatrixView: React.FC = () => {
       mapa[d.id] = true;
     });
     setDisciplinasRecolhidas(mapa);
+    setTermoBusca('');
+    setFiltro('TODOS');
+    setNotaAbertaChave(null);
   }, [concursoAtivo.id]);
 
   const alternarDisciplina = (discId: string) => {
@@ -227,11 +265,11 @@ export const EditalMatrixView: React.FC = () => {
                     {statsEdital.percentualGeral}%
                   </span>
                   <span className="text-xs sm:text-sm font-semibold text-slate-600 dark:text-[#b4b4c2]">
-                    do ciclo verticalizado concluído ({statsEdital.totalSubitens} subitens oficiais)
+                    dos cinco campos do checklist ({statsEdital.totalSubitens} subitens de estudo)
                   </span>
                 </div>
                 <span className="text-xs text-slate-500 tabular-nums dark:text-[#9898a6]">
-                  Completos (Teoria + Questões):{' '}
+                  Conteúdo praticado (Teoria + Questões):{' '}
                   <strong className="text-slate-900 dark:text-[#e6e6eb]">
                     {statsEdital.subitensCompletos}/{statsEdital.totalSubitens}
                   </strong>
@@ -283,7 +321,6 @@ export const EditalMatrixView: React.FC = () => {
               </div>
             </div>
 
-            {/* Linha 2: Metadados Oficiais em Grid Equilibrado */}
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 pt-4 border-t border-slate-100 text-xs text-slate-600 dark:border-[#1b1b22] dark:text-[#b4b4c2]">
               <div className="min-w-0">
                 <span className="text-slate-500 block mb-0.5 dark:text-[#9898a6]">Vagas & Escolaridade</span>
@@ -295,7 +332,7 @@ export const EditalMatrixView: React.FC = () => {
                 <span className="font-semibold text-slate-900 block leading-snug dark:text-[#e6e6eb]">{concursoAtivo.remuneracao}</span>
               </div>
               <div className="min-w-0">
-                <span className="text-slate-500 block mb-0.5 dark:text-[#9898a6]">Prova Objetiva</span>
+                <span className="text-slate-500 block mb-0.5 dark:text-[#9898a6]">Prova objetiva de referência</span>
                 <span className="font-semibold text-slate-900 block leading-snug dark:text-[#e6e6eb]">
                   {concursoAtivo.regrasPontuacao.totalQuestoes} questões ({concursoAtivo.formatoProva})
                 </span>
@@ -313,6 +350,18 @@ export const EditalMatrixView: React.FC = () => {
               </div>
             </div>
 
+            <div className="space-y-1 text-xs text-slate-600 dark:text-[#b4b4c2]">
+              <p>{cobertura.totalTopicos} tópicos remetem a {cobertura.totalAulas} aulas distintas. Uma aula pode cobrir apenas parte do tópico.</p>
+              <p>Domínio por acerto nas disciplinas vinculadas, incluindo treino de outras carreiras: {trilhaProgressao.taxaAcertoEdital === null ? 'sem tentativas' : `${trilhaProgressao.taxaAcertoEdital}% em ${trilhaProgressao.totalResolvidasEdital} tentativas`}.</p>
+              <p>
+                Referência de {concursoAtivo.anoReferencia} · {concursoAtivo.statusEdital.split(' ')[0]} no cadastro.
+                Confira vigência, pesos e distribuição no edital da seleção.
+              </p>
+              {cobertura.totalTreino !== concursoAtivo.regrasPontuacao.totalQuestoes && (
+                <p className="font-semibold">As matérias da trilha expandida somam {cobertura.totalTreino} questões. A prova de referência prevê {concursoAtivo.regrasPontuacao.totalQuestoes} no total.</p>
+              )}
+            </div>
+
             {concursoAtivo.observacaoEdital && (
               <div className="pt-4 border-t border-amber-100 bg-amber-50/70 -mx-5 sm:-mx-6 px-5 sm:px-6 pb-1 text-xs text-amber-900 leading-relaxed dark:bg-amber-400/10 dark:text-[#facc15]">
                 <strong className="font-semibold">Atenção à procedência do edital: </strong>
@@ -323,6 +372,9 @@ export const EditalMatrixView: React.FC = () => {
             <div className="pt-4 border-t border-slate-100 text-xs text-slate-600 leading-relaxed dark:border-[#1b1b22] dark:text-[#b4b4c2]">
               <strong className="text-slate-900 dark:text-[#e6e6eb]">Estratégia de Banca: </strong>
               {concursoAtivo.resumoBanca}
+              {!resolverPerfilBanca(concursoAtivo.bancaId) && (
+                <p className="mt-1">Sem perfil específico de {concursoAtivo.banca}. Use a estratégia como orientação geral.</p>
+              )}
             </div>
           </div>
 
@@ -337,7 +389,7 @@ export const EditalMatrixView: React.FC = () => {
                   </h2>
                 </div>
                 <span className="text-xs font-bold text-orange-700 dark:text-[#facc15] tabular-nums">
-                  {trilhaProgressao.progressoGeral}% geral
+                  {trilhaProgressao.progressoGeral}% da trilha
                 </span>
               </div>
 
@@ -386,17 +438,17 @@ export const EditalMatrixView: React.FC = () => {
                 <div className="flex items-center gap-2">
                   <Flame className="w-4 h-4 text-orange-600 dark:text-[#f97316]" />
                   <h2 className="text-sm font-bold text-slate-900 dark:text-[#e6e6eb]">
-                    Próximo Passo do Edital (Maior Retorno de Pontos)
+                    Próximo passo do edital
                   </h2>
                 </div>
                 <span className="text-[11px] text-slate-500 dark:text-[#9898a6]">
-                  Peso × Prioridade × Lacuna real
+                  Prioridade estimada
                 </span>
               </div>
 
               {proximosPassos.length === 0 ? (
                 <p className="text-xs text-emerald-700 dark:text-emerald-400">
-                  Parabéns! Todos os tópicos do edital estão concluídos com domínio elevado.
+                  Nenhuma ação sugerida agora. Confira suas revisões e seu desempenho nas questões.
                 </p>
               ) : (
                 <div className="space-y-2">
@@ -414,7 +466,7 @@ export const EditalMatrixView: React.FC = () => {
                             {passo.topicoNome}
                           </span>
                           <span className="text-[10px] font-semibold px-1.5 py-0.5 rounded bg-slate-200/80 text-slate-700 dark:bg-[#1b1b22] dark:text-[#cfcfd8]">
-                            {passo.disciplinaNome} · Peso {passo.pesoDisciplina}
+                            {passo.disciplinaNome} · Peso {passo.pesoDisciplina} · Checklist {passo.percentualChecklist}%
                           </span>
                         </div>
                         <p className="text-[11px] text-slate-600 dark:text-[#9898a6] pl-6">
@@ -422,32 +474,24 @@ export const EditalMatrixView: React.FC = () => {
                         </p>
                       </div>
 
-                      <button
-                        type="button"
-                        onClick={() => {
-                          if (passo.acaoRecomendada === 'teoria' && passo.teoriaModuloId) {
-                            abrirTeoriaTopico(passo.teoriaModuloId, passo.teoriaTopicoId);
-                          } else if (passo.acaoRecomendada === 'leiSeca' && passo.leiSecaDiplomaId) {
-                            abrirLeiSecaComFiltro({
-                              diplomaId: passo.leiSecaDiplomaId,
-                              busca: passo.leiSecaBusca || passo.topicoNome,
-                            });
-                          } else {
-                            abrirQuestoesComFiltro({
-                              concursoId: concursoAtivo.id,
-                              disciplinaId: passo.questoesDisciplinaId || passo.disciplinaId,
-                            });
-                          }
-                        }}
-                        className="inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-lg text-[11px] font-semibold bg-slate-900 text-white hover:bg-orange-600 dark:bg-orange-600 dark:hover:bg-orange-500 transition-colors shrink-0 cursor-pointer"
-                      >
-                        {passo.acaoRecomendada === 'teoria'
-                          ? 'Estudar Teoria'
-                          : passo.acaoRecomendada === 'leiSeca'
-                            ? 'Ler Lei Seca'
-                            : 'Praticar Questões'}
-                        <ArrowRight className="w-3 h-3" />
-                      </button>
+                      {passo.acaoRecomendada === 'questoes' ? (
+                        botaoTreino(passo.topicoId, passo.questoesDisciplinaId || passo.disciplinaId, passo.teoriaTopicoId)
+                      ) : (
+                        <button
+                          type="button"
+                          onClick={() => {
+                            if (passo.acaoRecomendada === 'teoria' && passo.teoriaModuloId) {
+                              abrirTeoriaTopico(passo.teoriaModuloId, passo.teoriaTopicoId);
+                            } else if (passo.leiSecaDiplomaId) {
+                              abrirLeiSecaComFiltro({ diplomaId: passo.leiSecaDiplomaId, busca: passo.leiSecaBusca });
+                            }
+                          }}
+                          className="inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg text-xs font-semibold bg-slate-900 text-white hover:bg-orange-700 dark:bg-orange-700 shrink-0 cursor-pointer"
+                        >
+                          {passo.acaoRecomendada === 'teoria' ? 'Estudar Teoria' : 'Ler Lei Seca'}
+                          <ArrowRight className="w-3 h-3" />
+                        </button>
+                      )}
                     </div>
                   ))}
                 </div>
@@ -483,9 +527,9 @@ export const EditalMatrixView: React.FC = () => {
               {(
                 [
                   { id: 'TODOS', rotulo: 'Todos os Tópicos' },
-                  { id: 'PENDENTES', rotulo: 'Pendentes' },
+                  { id: 'PENDENTES', rotulo: 'Teoria ou questões pendentes' },
                   { id: 'ALTA_PRIORIDADE', rotulo: 'Alta Prioridade' },
-                  { id: 'CONCLUIDOS', rotulo: 'Concluídos' },
+                  { id: 'CONCLUIDOS', rotulo: 'Praticados (Teoria + Questões)' },
                 ] as { id: FiltroEdital; rotulo: string }[]
               ).map((item) => (
                 <button
@@ -579,18 +623,18 @@ export const EditalMatrixView: React.FC = () => {
                           )}
                         </div>
                         <div className="flex flex-wrap items-center gap-2 text-xs text-slate-500 mt-0.5 tabular-nums dark:text-[#9898a6]">
-                          <span>{disc.questoesQtd} questões na prova</span>
+                          <span>{disc.questoesQtd} questões de referência para estudo</span>
                           <span aria-hidden="true">·</span>
                           <span>Peso {disc.peso}</span>
                           <span aria-hidden="true">·</span>
-                          <span>{statsDisc?.totalSubitens || 0} subitens oficiais</span>
+                          <span>{statsDisc?.totalSubitens || 0} subitens de estudo</span>
                         </div>
                       </div>
 
                       <div className="flex items-center gap-3 shrink-0">
                         <div className="w-32 sm:w-40 space-y-1">
                           <div className="flex justify-between text-[11px] font-semibold text-slate-700 tabular-nums dark:text-[#cfcfd8]">
-                            <span>Progresso</span>
+                            <span>Checklist</span>
                             <span>{statsDisc?.percentual || 0}%</span>
                           </div>
                           <div className="w-full bg-slate-200 h-1.5 rounded-full overflow-hidden dark:bg-[#1b1b22]">
@@ -623,7 +667,7 @@ export const EditalMatrixView: React.FC = () => {
                                   <h3 className="font-bold text-slate-900 text-sm dark:text-[#e6e6eb]">{topico.nome}</h3>
                                   <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs text-slate-500 tabular-nums dark:text-[#9898a6]">
                                     <span>
-                                      Incidência:{' '}
+                                      Incidência estimada:{' '}
                                       <strong className="text-slate-800 dark:text-[#dcdce4]">{topico.incidenciaHistorica}%</strong>
                                     </span>
                                     <span aria-hidden="true">·</span>
@@ -643,8 +687,6 @@ export const EditalMatrixView: React.FC = () => {
                                     <span>
                                       Projeção: <strong className="text-slate-800 dark:text-[#dcdce4]">{topico.projecaoCobranca}</strong>
                                     </span>
-                                    <span aria-hidden="true">·</span>
-                                    <span className="text-slate-500 dark:text-[#9898a6]">{topico.grauConfianca}</span>
                                   </div>
                                   <p className="text-xs text-slate-600 leading-relaxed dark:text-[#b4b4c2]">
                                     {topico.justificativaPrioridade}
@@ -683,11 +725,12 @@ export const EditalMatrixView: React.FC = () => {
                                   <div className="flex flex-wrap items-center gap-2">
                                     <button
                                       type="button"
+                                      disabled={!links.teoriaModuloId}
                                       onClick={() => abrirTeoriaTopico(links.teoriaModuloId, links.teoriaTopicoId)}
                                       className="px-3 py-1.5 text-xs font-semibold text-white bg-orange-600 rounded-lg hover:bg-orange-700 transition-colors inline-flex items-center gap-1.5 cursor-pointer"
                                     >
                                       <BookOpen className="w-3.5 h-3.5" />
-                                      <span>Estudar Teoria</span>
+                                      <span>{links.teoriaModuloId ? 'Estudar Teoria' : 'Sem aula vinculada'}</span>
                                     </button>
 
                                     {links.leiSecaDiplomaId && (
@@ -706,19 +749,7 @@ export const EditalMatrixView: React.FC = () => {
                                       </button>
                                     )}
 
-                                    <button
-                                      type="button"
-                                      onClick={() =>
-                                        abrirQuestoesComFiltro({
-                                          concursoId: concursoAtivo.id,
-                                          disciplinaId: links.questoesDisciplinaId,
-                                        })
-                                      }
-                                      className="px-3 py-1.5 text-xs font-medium text-slate-700 bg-white border border-slate-300 rounded-lg hover:bg-slate-50 transition-colors inline-flex items-center gap-1.5 cursor-pointer dark:text-[#cfcfd8] dark:bg-[#0b0b0f] dark:border-[#23232c] dark:hover:bg-[#15151d]"
-                                    >
-                                      <HelpCircle className="w-3.5 h-3.5" />
-                                      <span>Praticar Questões</span>
-                                    </button>
+                                    {botaoTreino(topico.id, links.questoesDisciplinaId, links.teoriaTopicoId)}
 
                                     {links.temAulaEspecial && (
                                       <button
@@ -743,7 +774,7 @@ export const EditalMatrixView: React.FC = () => {
                                     <thead>
                                       <tr className="bg-slate-100/90 border-b border-slate-200 text-slate-600 font-semibold dark:bg-[#14141c] dark:border-[#1b1b22] dark:text-[#b4b4c2]">
                                         <th className="py-2 px-3 min-w-[150px] sm:min-w-[260px] sticky left-0 z-10 bg-slate-100 shadow-[2px_0_4px_-2px_rgba(15,23,42,0.15)] dark:bg-[#14141c]">
-                                          Item / Subitem Oficial do Edital
+                                          Item / Subitem de estudo
                                         </th>
                                         {COLUNAS_CHECKLIST.map((col) => (
                                           <th
@@ -872,13 +903,13 @@ export const EditalMatrixView: React.FC = () => {
           )}
         </div>
       ) : (
-        /* Matriz de Aproveitamento Integrada entre todas as 8 Carreiras */
         <div className="space-y-6">
           <div className="bg-slate-50 border border-slate-200 rounded-xl p-4 text-xs text-slate-700 leading-relaxed dark:bg-[#101016] dark:border-[#1b1b22] dark:text-[#cfcfd8]">
             <strong className="text-slate-900 dark:text-[#e6e6eb]">Estratégia de Sinergia Multi-Edital: </strong>
-            Esta matriz cruza os blocos comuns e específicos das <strong>{CARREIRAS_COLUNAS_MATRIZ.length} carreiras</strong> (PCMA, PC-TO,
-            GMI, SETRAN-ITZ, Trânsito Nacional, Polícia Penal, PF, PMMA, CFO-PMMA, CBMMA, PMTO, PMPI e PMCE)
-            com acesso direto à teoria completa e ao banco de questões de cada disciplina.
+            Esta matriz reúne <strong>{CARREIRAS_COLUNAS_MATRIZ.length} carreiras</strong> com disciplinas compartilhadas.
+            {!CARREIRAS_COLUNAS_MATRIZ.some((col) => col.id === concursoAtivo.id) && (
+              <span> A carreira {concursoAtivo.sigla} ainda não tem coluna nesta matriz.</span>
+            )}
           </div>
 
           <div className="bg-white border border-slate-200 rounded-xl overflow-hidden shadow-xs dark:bg-[#0b0b0f] dark:border-[#1b1b22]">
@@ -971,7 +1002,7 @@ export const EditalMatrixView: React.FC = () => {
                                 }
                                 className="text-[11px] font-semibold text-slate-700 hover:underline cursor-pointer dark:text-[#cfcfd8]"
                               >
-                                Questões →
+                                Treino geral · todas as carreiras →
                               </button>
                             )}
                           </div>

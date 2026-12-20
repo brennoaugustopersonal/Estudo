@@ -13,6 +13,7 @@ type LacunaSpec = {
     opcoes: [string, string, string, string];
     gabarito: 'A' | 'B' | 'C' | 'D';
     explicacao: string;
+    justificativas?: Record<string, string>;
     conceitoChave: string;
     armadilha: string;
     estrategia: string;
@@ -1556,7 +1557,13 @@ const LACUNAS_SPECS: LacunaSpec[] = [
         explicacao: 'O Delegado de Polícia atua na fase de investigação preliminar (inquérito policial), não integrando o rol do art. 61 da LEP.',
         conceitoChave: 'Art. 61 LEP lista órgãos da execução (CNPCP, Juiz, MP, Conselho Penitenciário, Deptos., Patronato, Conselho da Comunidade, DPE).',
         armadilha: 'Incluir autoridade policial investigativa nos órgãos da execução penal.',
-        estrategia: 'Polícia Civil = pré-processual; LEP = pós-sentença condenatória!',
+        estrategia: 'O comando pede a exceção. Elimine as alternativas que constam do art. 61 da LEP.',
+        justificativas: {
+          A: 'É a exceção. O delegado de Polícia Civil não integra o rol do art. 61 da LEP.',
+          B: 'O Conselho Nacional de Política Criminal e Penitenciária consta do inciso I. Não é a exceção.',
+          C: 'O Juízo da Execução e o Ministério Público constam dos incisos II e III. Não são a exceção.',
+          D: 'O Patronato e o Conselho da Comunidade constam dos incisos VI e VII. Não são a exceção.',
+        },
       },
     ],
   },
@@ -2220,6 +2227,7 @@ export const QUESTOES_EXPANSAO_LACUNAS: Questao[] = LACUNAS_SPECS.flatMap((spec,
       { letra: 'D', texto: item.opcoes[3] },
     ],
     gabaritoOficial: item.gabarito,
+    justificativaAlternativas: item.justificativas,
     explicacao: item.explicacao,
     conceitoChave: item.conceitoChave,
     padraoCobranca: `${spec.banca} — Fixação conceitual e aplicação prática de ${spec.topicoNome}`,

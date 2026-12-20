@@ -186,7 +186,7 @@ export const DIPLOMAS_LEI_SECA_NACIONAIS: DiplomaLegal[] = [
       regiao: 'Nordeste' as const,
       titulo: 'Estatutos Militares e Penais — Região Nordeste (AL, BA, CE, MA, PB, PE, PI, RN, SE)',
       normas: 'PMBA 7.990/01 · PMPE 6.783/74 · PMCE 13.729/06 · PMMA 6.513/95 · PMPI 3.808/81 · PMPB 3.909/77 · PMRN 4.630/76 · PMAL 5.346/92 · PMSE 2.066/76',
-      resumo: 'Guia comparado de ingresso, garantias, perda de posto/patente (TJ estadual), conselhos de disciplina e vedação à prisão administrativa nos 9 estados do Nordeste.',
+      resumo: 'Guia comparado de ingresso, garantias, perda de posto/patente (TJ estadual), conselhos de disciplina e regimes disciplinares dos estados do Nordeste.',
     },
     {
       id: 'estatutos-regionais-centro-oeste',
@@ -215,32 +215,27 @@ export const DIPLOMAS_LEI_SECA_NACIONAIS: DiplomaLegal[] = [
   ]).map((r): DiplomaLegal => ({
     id: r.id,
     sigla: r.sigla,
-    titulo: r.titulo,
-    numeroNorma: r.normas,
+    titulo: `Guia de estudo · ${r.titulo}`,
+    numeroNorma: `Referências a conferir · ${r.normas}`,
     esfera: 'ESTADUAL_REGIONAL',
     ultimaAtualizacao: 'Referência comparada com a Lei nº 14.751/2023 e Lei nº 13.967/2019',
-    resumoEstrategico: r.resumo,
+    resumoEstrategico: `Síntese didática sem transcrição das normas estaduais. ${r.resumo}`,
     concursosAlvo: carreirasPorRegiao(r.regiao),
     artigos: [
       {
         id: `${r.id}-art-base`,
-        numero: 'Referência Unificada',
-        epigrafe: `Diretrizes Comuns dos Estatutos — Região ${r.regiao}`,
+        numero: 'Roteiro de estudo',
+        epigrafe: `Consulta dos estatutos da região ${r.regiao}`,
         texto:
-          'Aplicam-se cumulativamente às corporações desta região a Lei Orgânica Nacional das PMs e CBMs (Lei nº 14.751/2023), a proibição de prisão administrativa disciplinar (Lei nº 13.967/2019), a competência do Tribunal competente (TJ ou TJM) para perda do posto/patente de oficial e o estatuto específico do estado de interesse. Confira sempre o texto consolidado no Diário Oficial do Estado antes da prova.',
+          'Guia didático. Confirme a norma exigida no edital e consulte o texto consolidado no Diário Oficial do estado. Verifique o alcance da Lei nº 14.751/2023 e da Lei nº 13.967/2019 para a carreira escolhida. Confira o regime disciplinar e a competência para decidir sobre perda do posto ou patente.',
         grifos: [
           {
-            trecho: 'proibição de prisão administrativa disciplinar',
-            tipo: 'EXCECAO',
-            nota: 'Dispositivos estaduais antigos que previam "prisão ou detenção disciplinar" não podem mais ser aplicados após a Lei nº 13.967/2019.',
-          },
-          {
-            trecho: 'competência do Tribunal competente (TJ ou TJM)',
-            tipo: 'SUMULA',
-            nota: 'Apenas SP, MG e RS possuem TJM próprio em 2º grau; nos demais estados, julga o Tribunal de Justiça.',
+            trecho: 'regime disciplinar',
+            tipo: 'PEGADINHA',
+            nota: 'Confira as regras da corporação, as alterações legislativas e a jurisprudência aplicável à data da prova.',
           },
         ],
-        lacunas: ['Lei nº 14.751/2023', 'Lei nº 13.967/2019', 'perda do posto/patente'],
+        lacunas: ['Lei nº 14.751/2023', 'Lei nº 13.967/2019', 'perda do posto ou patente'],
         disciplinaId: 'direito-militar-estadual',
         topicoRelacionado: `Estatutos Regionais — ${r.regiao}`,
         incidencia: 'ALTISSIMA',
