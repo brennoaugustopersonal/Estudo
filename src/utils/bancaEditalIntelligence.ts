@@ -231,21 +231,9 @@ export function calcularDominioDisciplinasEdital(
 
   const resultado: Record<string, DominioDisciplinaEdital> = {};
   for (const disc of concurso.disciplinas) {
-    const questoesDiscIds = new Set<string>([disc.id]);
-    for (const topico of disc.topicos) {
-      const links = resolverLinksTopicoEdital(concurso.id, disc.id, topico);
-      if (links.questoesDisciplinaId) questoesDiscIds.add(links.questoesDisciplinaId);
-    }
-
-    let resolvidas = 0;
-    let acertos = 0;
-    for (const idAlvo of questoesDiscIds) {
-      const stats = contagemPorDisciplina.get(idAlvo);
-      if (stats) {
-        resolvidas += stats.resolvidas;
-        acertos += stats.acertos;
-      }
-    }
+    const stats = contagemPorDisciplina.get(disc.id);
+    const resolvidas = stats ? stats.resolvidas : 0;
+    const acertos = stats ? stats.acertos : 0;
 
     const taxaAcerto = resolvidas > 0 ? Math.round((acertos / resolvidas) * 100) : null;
     let nivel: NivelDominioDisciplina = 'NAO_INICIADO';
