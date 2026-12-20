@@ -7,6 +7,10 @@ import {
   Ban,
   CalendarPlus,
   AlertCircle,
+  ShieldCheck,
+  Infinity as InfinityIcon,
+  Clock,
+  CreditCard,
   Users,
 } from 'lucide-react';
 import {
@@ -17,15 +21,25 @@ import {
   serverTimestamp,
   Timestamp,
 } from 'firebase/firestore';
-import { db, OperationType, handleFirestoreError } from '../firebase';
+import { db, OperationType, handleFirestoreError, ehErroDePermissaoFirestore } from '../firebase';
 import { useAuth } from '../context/AuthContext';
 import {
   obterRotuloPlano,
   obterRotuloStatusAssinatura,
   normalizarData,
+  ehAssinaturaPermanente,
+  calcularStatusAcesso,
+  DATA_ACESSO_PERMANENTE,
   type AssinaturaRegistro,
 } from '../utils/subscription';
 import { MAPA_PLANOS, type PlanoAssinaturaId } from '../config/planos';
+
+type FiltroAdmin = 'todos' | 'trial' | 'permanente' | 'ativo' | 'bloqueado';
+
+interface BillingStatusAdmin {
+  configured: boolean;
+  webhookConfigured: boolean;
+}
 
 interface AdminSubscribersModalProps {
   aberto: boolean;
@@ -40,9 +54,11 @@ export const AdminSubscribersModal: React.FC<AdminSubscribersModalProps> = ({
   const [lista, setLista] = useState<AssinaturaRegistro[]>([]);
   const [carregando, setCarregando] = useState(false);
   const [busca, setBusca] = useState('');
+  const [filtro, setFiltro] = useState<FiltroAdmin>('todos');
   const [erro, setErro] = useState<string | null>(null);
   const [sucesso, setSucesso] = useState<string | null>(null);
   const [processandoUid, setProcessandoUid] = useState<string | null>(null);
+  const [billingStatus, setBillingStatus] = useState<BillingStatusAdmin | null>(null);
 
   const carregarAssinantes = useCallback(async () => {
     if (!isAdmin) return;
@@ -68,9 +84,25 @@ export const AdminSubscribersModal: React.FC<AdminSubscribersModalProps> = ({
   }, [isAdmin]);
 
   useEffect(() => {
-    if (aberto && isAdmin) {
-      void carregarAssinantes();
-    }
+    if (!aberto || !isAdmin) return;
+    void carregarAssinantes();
+    let ativo = true;
+    fetch('/api/billing/status')
+      .then((r) => (r.ok ? r.json() : null))
+      .then((data) => {
+        if (ativo && data && typeof data.configured === 'boolean') {
+          setBillingStatus({
+            configured: data.configured,
+            webhookConfigured: Boolean(data.webhookConfigured),
+          });
+        }
+      })
+      .catch(() => {
+        // Silencioso em modo offline/estático
+      });
+    return () => {
+      ativo = false;
+    };
   }, [aberto, isAdmin, carregarAssinantes]);
 
   useEffect(() => {
@@ -82,18 +114,112 @@ export const AdminSubscribersModal: React.FC<AdminSubscribersModalProps> = ({
     return () => window.removeEventListener('keydown', onKeyDown);
   }, [aberto, aoFechar]);
 
+  const metricas = useMemo(() => {
+    const agora = new Date();
+    let emTeste = 0;
+    let permanentes = 0;
+    let ativosPagos = 0;
+    let bloqueados = 0;
+
+    for (const item of lista) {
+      const acesso = calcularStatusAcesso(item, agora);
+      if (acesso.isPermanente) {
+        permanentes++;
+      } else if (acesso.estado === 'trialing') {
+        emTeste++;
+      } else if (acesso.estado === 'active') {
+        ativosPagos++;
+      } else {
+        bloqueados++;
+      }
+    }
+
+    return {
+      total: lista.length,
+      emTeste,
+      permanentes,
+      ativosPagos,
+      bloqueados,
+    };
+  }, [lista]);
+
   const filtrados = useMemo(() => {
+    const agora = new Date();
     const termo = busca.trim().toLowerCase();
-    if (!termo) return lista;
-    return lista.filter(
-      (item) =>
+    return lista.filter((item) => {
+      const acesso = calcularStatusAcesso(item, agora);
+      if (filtro === 'trial' && acesso.estado !== 'trialing') return false;
+      if (filtro === 'permanente' && !acesso.isPermanente) return false;
+      if (filtro === 'ativo' && (acesso.estado !== 'active' || acesso.isPermanente)) return false;
+      if (filtro === 'bloqueado' && acesso.temAcesso) return false;
+
+      if (!termo) return true;
+      return (
         (item.email || '').toLowerCase().includes(termo) ||
         (item.status || '').toLowerCase().includes(termo) ||
-        (item.planId || '').toLowerCase().includes(termo)
-    );
-  }, [lista, busca]);
+        (acesso.estado || '').toLowerCase().includes(termo) ||
+        (item.planId || '').toLowerCase().includes(termo) ||
+        (item.notes || '').toLowerCase().includes(termo)
+      );
+    });
+  }, [lista, busca, filtro]);
 
   if (!aberto || !isAdmin) return null;
+
+  const tornarPermanenteGratis = async (sub: AssinaturaRegistro) => {
+    const temVinculoStripe =
+      sub.gatewayProvider === 'stripe' || Boolean(sub.gatewaySubscriptionId);
+    if (temVinculoStripe) {
+      const confirmado = window.confirm(
+        `O aluno ${sub.email} possui vínculo com a Stripe. Converter aqui libera acesso permanente no app, mas NÃO cancela cobranças recorrentes na Stripe automaticamente. Cancele também a assinatura no painel da Stripe para interromper futuras cobranças. Deseja continuar?`
+      );
+      if (!confirmado) return;
+    }
+
+    setProcessandoUid(sub.uid);
+    setErro(null);
+    setSucesso(null);
+    const basePayload = {
+      status: 'active' as const,
+      gatewayProvider: 'manual_admin' as const,
+      accessUntil: Timestamp.fromDate(DATA_ACESSO_PERMANENTE),
+      notes: temVinculoStripe
+        ? 'Acesso permanente (cortesia admin — conferir cancelamento na Stripe)'
+        : 'Acesso permanente (cortesia admin — sem cobrança)',
+      updatedAt: serverTimestamp(),
+    };
+    const msgSucesso = temVinculoStripe
+      ? `${sub.email} recebeu acesso permanente no app. Lembrete: cancele a assinatura recorrente no painel da Stripe para interromper futuras cobranças.`
+      : `${sub.email} agora tem acesso permanente gratuito (sem cobrança e sem vencimento).`;
+
+    try {
+      await updateDoc(doc(db, 'subscriptions', sub.uid), {
+        ...basePayload,
+        planId: 'vitalicio',
+      });
+      setSucesso(msgSucesso);
+      await carregarAssinantes();
+    } catch (err) {
+      if (ehErroDePermissaoFirestore(err)) {
+        try {
+          await updateDoc(doc(db, 'subscriptions', sub.uid), {
+            ...basePayload,
+            planId: 'anual',
+          });
+          setSucesso(msgSucesso);
+          await carregarAssinantes();
+          return;
+        } catch (fallbackErr) {
+          console.error(fallbackErr);
+        }
+      } else {
+        console.error(err);
+      }
+      setErro('Falha ao conceder acesso permanente gratuito.');
+    } finally {
+      setProcessandoUid(null);
+    }
+  };
 
   const ativarPlano = async (sub: AssinaturaRegistro, planId: PlanoAssinaturaId) => {
     setProcessandoUid(sub.uid);
@@ -167,6 +293,14 @@ export const AdminSubscribersModal: React.FC<AdminSubscribersModalProps> = ({
     }
   };
 
+  const filtrosOpcoes: { id: FiltroAdmin; rotulo: string; qtd: number }[] = [
+    { id: 'todos', rotulo: 'Todos', qtd: metricas.total },
+    { id: 'trial', rotulo: 'Teste grátis', qtd: metricas.emTeste },
+    { id: 'permanente', rotulo: 'Permanentes', qtd: metricas.permanentes },
+    { id: 'ativo', rotulo: 'Ativos', qtd: metricas.ativosPagos },
+    { id: 'bloqueado', rotulo: 'Bloqueados / Expirados', qtd: metricas.bloqueados },
+  ];
+
   return (
     <div
       role="dialog"
@@ -177,18 +311,32 @@ export const AdminSubscribersModal: React.FC<AdminSubscribersModalProps> = ({
         if (e.target === e.currentTarget) aoFechar();
       }}
     >
-      <div className="w-full max-w-4xl max-h-[88vh] bg-white dark:bg-[#121218] border border-slate-200 dark:border-[#23232c] rounded-2xl shadow-2xl flex flex-col overflow-hidden animate-modal-enter">
+      <div className="w-full max-w-5xl max-h-[90vh] bg-white dark:bg-[#121218] border border-slate-200 dark:border-[#23232c] rounded-2xl shadow-2xl flex flex-col overflow-hidden animate-modal-enter">
         <div className="px-6 py-4 border-b border-slate-100 dark:border-[#1b1b22] flex items-center justify-between gap-3">
           <div>
-            <h2
-              id="admin-subs-title"
-              className="text-base font-bold text-slate-900 dark:text-[#e6e6eb] flex items-center gap-2"
-            >
-              <Users className="w-4 h-4 text-orange-600 dark:text-[#f97316]" />
-              Gestão de Assinantes
-            </h2>
-            <p className="text-xs text-slate-500 dark:text-[#9898a6]">
-              Libere planos após pagamento Pix, estenda testes ou bloqueie inadimplentes.
+            <div className="flex flex-wrap items-center gap-2">
+              <h2
+                id="admin-subs-title"
+                className="text-base font-bold text-slate-900 dark:text-[#e6e6eb] flex items-center gap-2"
+              >
+                <ShieldCheck className="w-4.5 h-4.5 text-amber-600 dark:text-amber-400" />
+                Área do Admin · Assinantes & Cortesia
+              </h2>
+              {billingStatus && (
+                <span
+                  className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold border ${
+                    billingStatus.configured
+                      ? 'bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300 border-emerald-200 dark:border-emerald-800/60'
+                      : 'bg-amber-50 dark:bg-amber-950/40 text-amber-800 dark:text-amber-300 border-amber-200 dark:border-amber-800/60'
+                  }`}
+                >
+                  <CreditCard className="w-3 h-3" />
+                  {billingStatus.configured ? 'Stripe ativo' : 'Stripe aguardando chaves'}
+                </span>
+              )}
+            </div>
+            <p className="text-xs text-slate-500 dark:text-[#9898a6] mt-0.5">
+              Converta alunos do teste grátis em acesso permanente sem cobrança, libere planos ou gerencie acessos.
             </p>
           </div>
           <button
@@ -202,6 +350,43 @@ export const AdminSubscribersModal: React.FC<AdminSubscribersModalProps> = ({
         </div>
 
         <div className="p-5 space-y-4 flex-1 overflow-y-auto">
+          {/* Resumo */}
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+            <div className="rounded-xl border border-slate-200 dark:border-[#1f1f27] bg-slate-50 dark:bg-[#0b0b0f] p-3">
+              <div className="text-[11px] text-slate-500 dark:text-[#9898a6] flex items-center gap-1.5">
+                <Users className="w-3.5 h-3.5 text-slate-400" /> Total de alunos
+              </div>
+              <div className="text-lg font-bold text-slate-900 dark:text-[#e6e6eb] tabular-nums mt-0.5">
+                {metricas.total}
+              </div>
+            </div>
+            <div className="rounded-xl border border-amber-200/80 dark:border-amber-900/40 bg-amber-50/60 dark:bg-amber-950/20 p-3">
+              <div className="text-[11px] text-amber-800 dark:text-amber-300 flex items-center gap-1.5">
+                <Clock className="w-3.5 h-3.5" /> Em teste grátis
+              </div>
+              <div className="text-lg font-bold text-amber-900 dark:text-amber-200 tabular-nums mt-0.5">
+                {metricas.emTeste}
+              </div>
+            </div>
+            <div className="rounded-xl border border-emerald-200/80 dark:border-emerald-900/40 bg-emerald-50/60 dark:bg-emerald-950/20 p-3">
+              <div className="text-[11px] text-emerald-800 dark:text-emerald-300 flex items-center gap-1.5">
+                <InfinityIcon className="w-3.5 h-3.5" /> Permanentes (Grátis)
+              </div>
+              <div className="text-lg font-bold text-emerald-900 dark:text-emerald-200 tabular-nums mt-0.5">
+                {metricas.permanentes}
+              </div>
+            </div>
+            <div className="rounded-xl border border-slate-200 dark:border-[#1f1f27] bg-slate-50 dark:bg-[#0b0b0f] p-3">
+              <div className="text-[11px] text-slate-500 dark:text-[#9898a6] flex items-center gap-1.5">
+                <CreditCard className="w-3.5 h-3.5 text-orange-500" /> Planos ativos
+              </div>
+              <div className="text-lg font-bold text-slate-900 dark:text-[#e6e6eb] tabular-nums mt-0.5">
+                {metricas.ativosPagos}
+              </div>
+            </div>
+          </div>
+
+          {/* Busca + Atualizar */}
           <div className="flex flex-col sm:flex-row gap-2">
             <div className="relative flex-1">
               <Search className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
@@ -209,7 +394,7 @@ export const AdminSubscribersModal: React.FC<AdminSubscribersModalProps> = ({
                 type="text"
                 value={busca}
                 onChange={(e) => setBusca(e.target.value)}
-                placeholder="Buscar por e-mail, plano ou status..."
+                placeholder="Buscar por e-mail, plano, status ou observação..."
                 className="w-full pl-9 pr-3 py-2 rounded-xl border border-slate-300 dark:border-[#23232c] bg-white dark:bg-[#0b0b0f] text-xs text-slate-900 dark:text-[#e6e6eb]"
               />
             </div>
@@ -222,6 +407,36 @@ export const AdminSubscribersModal: React.FC<AdminSubscribersModalProps> = ({
               <RefreshCw className={`w-3.5 h-3.5 ${carregando ? 'animate-spin' : ''}`} />
               <span>Atualizar</span>
             </button>
+          </div>
+
+          {/* Filtros rápidos */}
+          <div className="flex flex-wrap items-center gap-1.5">
+            {filtrosOpcoes.map((op) => {
+              const ativo = filtro === op.id;
+              return (
+                <button
+                  key={op.id}
+                  type="button"
+                  onClick={() => setFiltro(op.id)}
+                  className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors cursor-pointer inline-flex items-center gap-1.5 ${
+                    ativo
+                      ? 'bg-slate-900 dark:bg-orange-600 text-white'
+                      : 'bg-slate-100 dark:bg-[#101016] text-slate-600 dark:text-[#b4b4c0] hover:bg-slate-200 dark:hover:bg-[#1a1a22]'
+                  }`}
+                >
+                  <span>{op.rotulo}</span>
+                  <span
+                    className={`px-1.5 py-0.2 rounded text-[10px] font-mono tabular-nums ${
+                      ativo
+                        ? 'bg-white/20 text-white'
+                        : 'bg-slate-200/80 dark:bg-[#1f1f27] text-slate-700 dark:text-[#cfcfd8]'
+                    }`}
+                  >
+                    {op.qtd}
+                  </span>
+                </button>
+              );
+            })}
           </div>
 
           {erro && (
@@ -240,29 +455,66 @@ export const AdminSubscribersModal: React.FC<AdminSubscribersModalProps> = ({
 
           {filtrados.length === 0 ? (
             <div className="py-10 text-center text-xs text-slate-500 dark:text-[#9898a6]">
-              {carregando ? 'Carregando assinantes...' : 'Nenhum assinante encontrado.'}
+              {carregando ? 'Carregando assinantes...' : 'Nenhum assinante encontrado neste filtro.'}
             </div>
           ) : (
             <div className="space-y-2.5">
               {filtrados.map((sub) => {
                 const ate = normalizarData(sub.accessUntil);
+                const acesso = calcularStatusAcesso(sub);
+                const permanente = Boolean(acesso.isPermanente) || ehAssinaturaPermanente(sub);
                 const ocupado = processandoUid === sub.uid;
                 return (
                   <div
                     key={sub.uid}
                     className="rounded-xl border border-slate-200 dark:border-[#1f1f27] bg-slate-50 dark:bg-[#0b0b0f] p-4 flex flex-col lg:flex-row lg:items-center justify-between gap-3 text-xs"
                   >
-                    <div className="min-w-0 space-y-0.5">
-                      <div className="font-bold text-slate-900 dark:text-[#e6e6eb] truncate">
-                        {sub.email}
+                    <div className="min-w-0 space-y-1">
+                      <div className="flex flex-wrap items-center gap-2">
+                        <span className="font-bold text-slate-900 dark:text-[#e6e6eb] truncate">
+                          {sub.email}
+                        </span>
+                        {permanente && (
+                          <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-emerald-100 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-300 border border-emerald-300/70 dark:border-emerald-800/60 text-[10px] font-bold">
+                            <InfinityIcon className="w-3 h-3" /> Permanente · Sem cobrança
+                          </span>
+                        )}
+                        {!permanente && acesso.estado === 'trialing' && (
+                          <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-amber-100 dark:bg-amber-950/60 text-amber-800 dark:text-amber-300 border border-amber-300/70 dark:border-amber-800/60 text-[10px] font-bold">
+                            <Clock className="w-3 h-3" /> Teste grátis
+                          </span>
+                        )}
+                        {!permanente && !acesso.temAcesso && (
+                          <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-rose-100 dark:bg-rose-950/60 text-rose-800 dark:text-rose-300 border border-rose-300/70 dark:border-rose-800/60 text-[10px] font-bold">
+                            <Ban className="w-3 h-3" /> Expirado / Bloqueado
+                          </span>
+                        )}
                       </div>
                       <div className="text-slate-500 dark:text-[#9898a6] tabular-nums">
-                        {obterRotuloStatusAssinatura(sub.status)} · {obterRotuloPlano(sub.planId)}
-                        {ate ? ` · até ${ate.toLocaleDateString('pt-BR')}` : ''}
+                        {obterRotuloStatusAssinatura(sub.status, sub)} ·{' '}
+                        {obterRotuloPlano(sub.planId, sub)}
+                        {!permanente && ate ? ` · até ${ate.toLocaleDateString('pt-BR')}` : ''}
                       </div>
+                      {sub.notes && (
+                        <div className="text-[11px] text-slate-400 dark:text-[#7e7e8f] truncate">
+                          {sub.notes}
+                        </div>
+                      )}
                     </div>
 
                     <div className="flex flex-wrap items-center gap-1.5 shrink-0">
+                      {!permanente && (
+                        <button
+                          type="button"
+                          disabled={ocupado}
+                          onClick={() => tornarPermanenteGratis(sub)}
+                          title="Transformar em acesso permanente gratuito, sem cobrança e sem vencimento"
+                          className="px-2.5 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold inline-flex items-center gap-1 cursor-pointer disabled:opacity-50"
+                        >
+                          <InfinityIcon className="w-3.5 h-3.5" />
+                          <span>Permanente (Grátis)</span>
+                        </button>
+                      )}
                       <button
                         type="button"
                         disabled={ocupado}
