@@ -12,8 +12,9 @@ import { PaywallScreen } from './components/PaywallScreen';
 import { AccountModal } from './components/AccountModal';
 import { AdminSubscribersModal } from './components/AdminSubscribersModal';
 import { obterAvisoVencimentoAcesso } from './utils/subscription';
+import { calcularComboAtual, gerarMissoesDiarias } from './utils/engagementEngine';
 import { useTheme } from './hooks/useTheme';
-import { X, Clock, Shield, Award, Target } from 'lucide-react';
+import { X, Clock, Shield, Award, Target, Flame, Trophy, CheckCircle2, ArrowRight } from 'lucide-react';
 
 // Carregamento sob demanda das views para reduzir bundle inicial
 const PerformanceDashboard = lazy(() =>
@@ -89,6 +90,7 @@ const MainContent: React.FC = () => {
     nivelUsuario,
     tentativas,
     itensRevisao,
+    licoesConcluidas,
     notificacaoMedalhaRecente,
     fecharNotificacaoMedalha,
   } = useApp();
@@ -100,6 +102,7 @@ const MainContent: React.FC = () => {
   const [contaAberta, setContaAberta] = useState(false);
   const [adminAberto, setAdminAberto] = useState(false);
   const [renovarAberto, setRenovarAberto] = useState(false);
+  const [missoesAbertas, setMissoesAbertas] = useState(false);
   const [avisoDispensado, setAvisoDispensado] = useState(false);
   const { darkMode, toggleTheme } = useTheme();
 
@@ -119,6 +122,12 @@ const MainContent: React.FC = () => {
   const totalAcertos = tentativas.filter((t) => t.acertou).length;
   const taxaAcertoGeral = totalResolvidas > 0 ? Math.round((totalAcertos / totalResolvidas) * 100) : 0;
   const revisoesPendentes = itensRevisao.filter((item) => new Date(item.proximaRevisaoData).getTime() <= Date.now()).length;
+  const comboStatus = calcularComboAtual(tentativas);
+  const missoesDiarias = gerarMissoesDiarias({
+    tentativas,
+    revisoesPendentes,
+    aulasConcluidasCount: licoesConcluidas.length,
+  });
 
   const rotuloContaCurto =
     perfil?.displayName?.split(' ')[0] ||
@@ -201,24 +210,115 @@ const MainContent: React.FC = () => {
             </div>
           </div>
 
-          <div className="hidden sm:flex items-center gap-3 text-[11px] text-slate-600 dark:text-[#9898a6]">
-            <span className="inline-flex items-center gap-1 tabular-nums">
+          <div className="flex items-center gap-2 text-[11px] text-slate-600 dark:text-[#9898a6]">
+            {comboStatus.rotulo && (
+              <span
+                key={comboStatus.comboAtual}
+                className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-amber-50 dark:bg-amber-950/50 text-amber-800 dark:text-[#facc15] border border-amber-200 dark:border-amber-800/60 font-bold tabular-nums animate-badge-pop"
+              >
+                <Flame className="w-3 h-3 text-orange-500" />
+                {comboStatus.rotulo}
+              </span>
+            )}
+            <span className="hidden md:inline-flex items-center gap-1 tabular-nums">
               <Target className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
               {totalResolvidas > 0
                 ? `${totalResolvidas} resolvidas · ${taxaAcertoGeral}% acerto`
                 : 'Pronto para o 1º bloco de questões'}
             </span>
+            <button
+              type="button"
+              onClick={() => setMissoesAbertas((v) => !v)}
+              aria-expanded={missoesAbertas}
+              className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-full font-semibold border transition-colors btn-tactile cursor-pointer ${
+                missoesDiarias.todasConcluidas
+                  ? 'bg-emerald-50 dark:bg-emerald-950/50 text-emerald-700 dark:text-emerald-300 border-emerald-200 dark:border-emerald-800/60'
+                  : 'bg-slate-100 dark:bg-[#14141d] text-slate-700 dark:text-[#e6e6eb] border-slate-200 dark:border-[#242432] hover:border-orange-400'
+              }`}
+            >
+              <Trophy className="w-3 h-3 text-amber-500" />
+              <span className="tabular-nums">
+                Missões {missoesDiarias.concluidas}/{missoesDiarias.total}
+              </span>
+            </button>
             {revisoesPendentes > 0 && (
               <button
                 type="button"
                 onClick={() => setAbaAtiva('revisao')}
-                className="px-2 py-0.5 rounded-full bg-orange-50 dark:bg-orange-950/50 text-orange-700 dark:text-[#fdba74] border border-orange-200 dark:border-orange-900/50 font-semibold hover:bg-orange-100 dark:hover:bg-orange-950/80 transition-colors cursor-pointer"
+                className="hidden sm:inline-flex px-2 py-0.5 rounded-full bg-orange-50 dark:bg-orange-950/50 text-orange-700 dark:text-[#fdba74] border border-orange-200 dark:border-orange-900/50 font-semibold hover:bg-orange-100 dark:hover:bg-orange-950/80 transition-colors cursor-pointer"
               >
                 {revisoesPendentes} {revisoesPendentes === 1 ? 'revisão SM-2' : 'revisões SM-2'}
               </button>
             )}
           </div>
         </div>
+
+        {missoesAbertas && (
+          <div className="border-t border-slate-200/80 dark:border-[#181820] bg-slate-50/90 dark:bg-[#0c0c12] animate-fade-slide-up">
+            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 space-y-2.5">
+              <div className="flex items-center justify-between gap-2">
+                <div className="flex items-center gap-2 text-xs font-bold text-slate-800 dark:text-[#e6e6eb]">
+                  <Trophy className="w-4 h-4 text-amber-500" />
+                  <span>Missões & Recompensas de Hoje</span>
+                  <span className="text-[11px] font-mono text-emerald-600 dark:text-emerald-400 tabular-nums">
+                    +{missoesDiarias.xpTotalMissoes} XP conquistados
+                  </span>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setMissoesAbertas(false)}
+                  aria-label="Fechar missões diárias"
+                  className="p-1 rounded-md text-slate-400 hover:text-slate-700 dark:hover:text-[#e6e6eb] cursor-pointer"
+                >
+                  <X className="w-3.5 h-3.5" />
+                </button>
+              </div>
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                {missoesDiarias.missoes.map((m) => (
+                  <button
+                    key={m.id}
+                    type="button"
+                    onClick={() => {
+                      setAbaAtiva(m.abaDestino);
+                      setMissoesAbertas(false);
+                    }}
+                    className={`text-left rounded-xl p-3 border transition-colors card-interactive cursor-pointer ${
+                      m.concluida
+                        ? 'bg-emerald-50/70 dark:bg-emerald-950/25 border-emerald-200 dark:border-emerald-900/50'
+                        : 'bg-white dark:bg-[#111118] border-slate-200 dark:border-[#1e1e28] hover:border-orange-400 dark:hover:border-orange-600/70'
+                    }`}
+                  >
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="text-xs font-bold text-slate-900 dark:text-[#e6e6eb] flex items-center gap-1.5">
+                        <CheckCircle2
+                          className={`w-3.5 h-3.5 shrink-0 ${
+                            m.concluida ? 'text-emerald-600 dark:text-emerald-400' : 'text-slate-300 dark:text-[#3a3a4a]'
+                          }`}
+                        />
+                        {m.titulo}
+                      </span>
+                      <span className="text-[10px] font-mono font-bold text-amber-600 dark:text-[#facc15] shrink-0">
+                        +{m.xpBonus} XP
+                      </span>
+                    </div>
+                    <p className="text-[11px] text-slate-500 dark:text-[#9898a6] mt-1 leading-snug">
+                      {m.descricao}
+                    </p>
+                    <div className="mt-2 flex items-center justify-between gap-2 text-[10px] font-semibold">
+                      <span className="font-mono tabular-nums text-slate-600 dark:text-[#b4b4c2]">
+                        {m.progressoAtual}/{m.meta}
+                      </span>
+                      <span className="inline-flex items-center gap-0.5 text-orange-600 dark:text-[#f97316]">
+                        {m.concluida ? 'Concluída' : 'Ir agora'}
+                        {!m.concluida && <ArrowRight className="w-3 h-3" />}
+                      </span>
+                    </div>
+                  </button>
+                ))}
+              </div>
+            </div>
+          </div>
+        )}
       </div>
 
       <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 pb-24 lg:pb-8">

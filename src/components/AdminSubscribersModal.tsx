@@ -39,6 +39,7 @@ type FiltroAdmin = 'todos' | 'trial' | 'permanente' | 'ativo' | 'bloqueado';
 interface BillingStatusAdmin {
   configured: boolean;
   webhookConfigured: boolean;
+  firestoreSyncConfigured?: boolean;
 }
 
 interface AdminSubscribersModalProps {
@@ -58,6 +59,7 @@ export const AdminSubscribersModal: React.FC<AdminSubscribersModalProps> = ({
   const [erro, setErro] = useState<string | null>(null);
   const [sucesso, setSucesso] = useState<string | null>(null);
   const [processandoUid, setProcessandoUid] = useState<string | null>(null);
+  const [confirmandoBloqueioUid, setConfirmandoBloqueioUid] = useState<string | null>(null);
   const [billingStatus, setBillingStatus] = useState<BillingStatusAdmin | null>(null);
 
   const carregarAssinantes = useCallback(async () => {
@@ -94,6 +96,7 @@ export const AdminSubscribersModal: React.FC<AdminSubscribersModalProps> = ({
           setBillingStatus({
             configured: data.configured,
             webhookConfigured: Boolean(data.webhookConfigured),
+            firestoreSyncConfigured: Boolean(data.firestoreSyncConfigured),
           });
         }
       })
@@ -360,6 +363,7 @@ export const AdminSubscribersModal: React.FC<AdminSubscribersModalProps> = ({
         updatedAt: serverTimestamp(),
       });
       setSucesso(`Acesso bloqueado para ${sub.email}.`);
+      setConfirmandoBloqueioUid(null);
       await carregarAssinantes();
     } catch (err) {
       console.error(err);
@@ -399,16 +403,24 @@ export const AdminSubscribersModal: React.FC<AdminSubscribersModalProps> = ({
                 Área do Admin · Assinantes & Cortesia
               </h2>
               {billingStatus && (
-                <span
-                  className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold border ${
-                    billingStatus.configured
-                      ? 'bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300 border-emerald-200 dark:border-emerald-800/60'
-                      : 'bg-amber-50 dark:bg-amber-950/40 text-amber-800 dark:text-amber-300 border-amber-200 dark:border-amber-800/60'
-                  }`}
-                >
-                  <CreditCard className="w-3 h-3" />
-                  {billingStatus.configured ? 'Stripe ativo' : 'Stripe aguardando chaves'}
-                </span>
+                <>
+                  <span
+                    className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold border ${
+                      billingStatus.configured
+                        ? 'bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300 border-emerald-200 dark:border-emerald-800/60'
+                        : 'bg-amber-50 dark:bg-amber-950/40 text-amber-800 dark:text-amber-300 border-amber-200 dark:border-amber-800/60'
+                    }`}
+                  >
+                    <CreditCard className="w-3 h-3" />
+                    {billingStatus.configured ? 'Stripe MetaConcursos ativo' : 'Stripe aguardando chaves'}
+                  </span>
+                  {billingStatus.webhookConfigured && billingStatus.firestoreSyncConfigured && (
+                    <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold border bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300 border-emerald-200 dark:border-emerald-800/60">
+                      <CheckCircle2 className="w-3 h-3" />
+                      Webhook + Firestore Sync OK
+                    </span>
+                  )}
+                </>
               )}
             </div>
             <p className="text-xs text-slate-500 dark:text-[#9898a6] mt-0.5">
@@ -623,14 +635,35 @@ export const AdminSubscribersModal: React.FC<AdminSubscribersModalProps> = ({
                       >
                         <CalendarPlus className="w-3 h-3" /> +7d
                       </button>
-                      <button
-                        type="button"
-                        disabled={ocupado}
-                        onClick={() => bloquearAcesso(sub)}
-                        className="px-2.5 py-1.5 rounded-lg border border-rose-200 dark:border-rose-900/50 text-rose-700 dark:text-rose-300 font-semibold inline-flex items-center gap-1 cursor-pointer disabled:opacity-50"
-                      >
-                        <Ban className="w-3 h-3" /> Bloquear
-                      </button>
+                      {confirmandoBloqueioUid === sub.uid ? (
+                        <div className="inline-flex items-center gap-1">
+                          <button
+                            type="button"
+                            disabled={ocupado}
+                            onClick={() => bloquearAcesso(sub)}
+                            className="px-2.5 py-1.5 rounded-lg bg-rose-600 hover:bg-rose-500 text-white font-bold inline-flex items-center gap-1 cursor-pointer disabled:opacity-50"
+                          >
+                            <Ban className="w-3 h-3" /> Confirmar
+                          </button>
+                          <button
+                            type="button"
+                            disabled={ocupado}
+                            onClick={() => setConfirmandoBloqueioUid(null)}
+                            className="px-2 py-1.5 rounded-lg border border-slate-300 dark:border-[#2a2a35] text-slate-600 dark:text-[#9898a6] font-semibold cursor-pointer"
+                          >
+                            Cancelar
+                          </button>
+                        </div>
+                      ) : (
+                        <button
+                          type="button"
+                          disabled={ocupado}
+                          onClick={() => setConfirmandoBloqueioUid(sub.uid)}
+                          className="px-2.5 py-1.5 rounded-lg border border-rose-200 dark:border-rose-900/50 text-rose-700 dark:text-rose-300 font-semibold inline-flex items-center gap-1 cursor-pointer disabled:opacity-50"
+                        >
+                          <Ban className="w-3 h-3" /> Bloquear
+                        </button>
+                      )}
                     </div>
                   </div>
                 );

@@ -329,7 +329,9 @@
 .dark .text-amber-950:not([class*="dark:text-"]),
 .dark .text-orange-700:not([class*="dark:text-"]),
 .dark .text-orange-800:not([class*="dark:text-"]),
-.dark .text-orange-900:not([class*="dark:text-"]) {
+.dark .text-orange-900:not([class*="dark:text-"]),
+.dark .text-orange-950:not([class*="dark:text-"]),
+.dark .text-orange-950\/90:not([class*="dark:text-"]) {
   color: #fde047;
 }
 
@@ -529,6 +531,25 @@
 
 .animate-toast-enter {
   animation: toastEnter 200ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes badgePop {
+  0% {
+    opacity: 0;
+    transform: scale(0.92);
+  }
+  70% {
+    opacity: 1;
+    transform: scale(1.04);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.animate-badge-pop {
+  animation: badgePop 220ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
 }
 
 .progress-fill {

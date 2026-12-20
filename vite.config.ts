@@ -117,7 +117,6 @@ export default defineConfig(() => {
               }
               if (id.includes('firebase')) return 'vendor-firebase';
               if (id.includes('lucide-react')) return 'vendor-icons';
-              if (id.includes('motion') || id.includes('framer-motion')) return 'vendor-motion';
             }
             return undefined;
           },
