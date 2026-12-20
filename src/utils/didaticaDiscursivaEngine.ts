@@ -211,6 +211,8 @@ function detectarAreaModulo(moduloId: string, titulo: string): string {
   if (texto.includes('constitucional')) return 'constitucional';
   if (texto.includes('administrativo')) return 'administrativo';
   if (texto.includes('penal') || texto.includes('processo') || texto.includes('criminal')) return 'penal';
+  if (texto.includes('geografia') || texto.includes('historia') || texto.includes('geopolitica') || texto.includes('educacao fisica'))
+    return 'geral';
   if (texto.includes('fisica') || texto.includes('cinematica') || texto.includes('dinamica') || texto.includes('mecanica'))
     return 'fisica';
   if (texto.includes('transito') || texto.includes('ctb') || texto.includes('contran') || texto.includes('rodoviaria'))
