@@ -54,6 +54,7 @@ export const QuestionSolverView: React.FC = () => {
   const [filtroBanca, setFiltroBanca] = useState<string>('TODAS');
   const [filtroTipo, setFiltroTipo] = useState<string>('TODOS');
   const [filtroEstado, setFiltroEstado] = useState<FiltroEstadoQuestao>('TODOS');
+  const [idsMantidosNoFiltroEstado, setIdsMantidosNoFiltroEstado] = useState<string[]>([]);
   const [alternativasRiscadas, setAlternativasRiscadas] = useState<Record<string, boolean>>({});
   const [filtroDisciplina, setFiltroDisciplina] = useState<string>(questoesPreset?.disciplinaId || 'TODAS');
   const [termoBusca, setTermoBusca] = useState<string>(questoesPreset?.busca || '');
@@ -159,12 +160,12 @@ export const QuestionSolverView: React.FC = () => {
       return true;
     });
 
-    const idsSessaoAtual = new Set(registrosTempoSessao.map((r) => r.questaoId));
+    const idsMantidos = new Set(idsMantidosNoFiltroEstado);
     const filtradasPorEstado = filtrarQuestoesPorEstadoEstudo(base, tentativas, filtroEstado);
     const idsFiltradasEstado = new Set(filtradasPorEstado.map((f) => f.id));
     const filtradasComSessao =
-      filtroEstado === 'NAO_RESOLVIDAS' || filtroEstado === 'ERRADAS_RECENTES'
-        ? base.filter((q) => idsSessaoAtual.has(q.id) || idsFiltradasEstado.has(q.id))
+      (filtroEstado === 'NAO_RESOLVIDAS' || filtroEstado === 'ERRADAS_RECENTES') && idsMantidos.size > 0
+        ? base.filter((q) => idsMantidos.has(q.id) || idsFiltradasEstado.has(q.id))
         : filtradasPorEstado;
     if (sementeEmbaralhar === 0) return filtradasComSessao;
 
@@ -181,7 +182,7 @@ export const QuestionSolverView: React.FC = () => {
   }, [
     todasQuestoes,
     tentativas,
-    registrosTempoSessao,
+    idsMantidosNoFiltroEstado,
     filtroConcurso,
     filtroBanca,
     filtroTipo,
@@ -287,6 +288,11 @@ export const QuestionSolverView: React.FC = () => {
     const acertouAgora = respostaSelecionada.toUpperCase() === questaoAtual.gabaritoOficial.toUpperCase();
     setRespondida(true);
     setCronometroPausado(true);
+    if (filtroEstado === 'NAO_RESOLVIDAS' || filtroEstado === 'ERRADAS_RECENTES') {
+      setIdsMantidosNoFiltroEstado((prev) =>
+        prev.includes(questaoAtual.id) ? prev : [...prev, questaoAtual.id]
+      );
+    }
     registrarTentativa(questaoAtual, respostaSelecionada, duracaoSegundos, confianca, tipoErro);
     setRegistrosTempoSessao((prev) => {
       const novo: RegistroTempoItem = {
@@ -389,6 +395,7 @@ export const QuestionSolverView: React.FC = () => {
                   type="button"
                   onClick={() => {
                     setFiltroEstado(chip.id);
+                    setIdsMantidosNoFiltroEstado([]);
                     setIndiceQuestao(0);
                   }}
                   className={`px-2.5 py-1 text-[11px] font-semibold rounded-full border transition-colors cursor-pointer ${
