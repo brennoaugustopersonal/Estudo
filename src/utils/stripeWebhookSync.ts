@@ -337,6 +337,7 @@ export function avaliarAplicacaoWebhook(
   const existingAccessFuture =
     Number.isFinite(existingAccessUntilMs) && existingAccessUntilMs > agora.getTime();
   const existingSubId = existingFields?.gatewaySubscriptionId?.stringValue || '';
+  const existingIsStripe = existingFields?.gatewayProvider?.stringValue === 'stripe';
   const existingLastPayMs = existingFields?.lastPaymentAt?.timestampValue
     ? new Date(existingFields.lastPaymentAt.timestampValue).getTime()
     : NaN;
@@ -370,7 +371,8 @@ export function avaliarAplicacaoWebhook(
     ? new Date(atualizacao.lastPaymentAtIso).getTime()
     : NaN;
   const preservarLastPaymentAtExistente = Boolean(
-    Number.isFinite(existingLastPayMs) &&
+    existingIsStripe &&
+      Number.isFinite(existingLastPayMs) &&
       Number.isFinite(incomingLastPayMs) &&
       existingLastPayMs >= incomingLastPayMs
   );

@@ -294,4 +294,17 @@ test('confirmacao antiga nao retrocede lastPaymentAt mais recente', () => {
   );
   assert.equal(decisao.aplicar, true);
   assert.equal(decisao.preservarLastPaymentAtExistente, true);
+
+  const decisaoAposManualTemporaria = avaliarAplicacaoWebhook(
+    confirmacaoAntiga,
+    {
+      status: { stringValue: 'active' },
+      gatewayProvider: { stringValue: 'manual_admin' },
+      accessUntil: { timestampValue: '2026-07-11T00:00:00.000Z' },
+      lastPaymentAt: { timestampValue: '2026-06-10T12:05:00.000Z' },
+    },
+    agora
+  );
+  assert.equal(decisaoAposManualTemporaria.aplicar, true);
+  assert.equal(decisaoAposManualTemporaria.preservarLastPaymentAtExistente, false);
 });
