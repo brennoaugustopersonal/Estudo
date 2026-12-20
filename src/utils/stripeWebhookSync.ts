@@ -304,7 +304,7 @@ export interface FirestoreDocFields {
   accessUntil?: { timestampValue?: string };
   trialEndsAt?: { timestampValue?: string };
   lastPaymentAt?: { timestampValue?: string };
-  lastStripeEventAt?: { timestampValue?: string };
+  updatedAt?: { timestampValue?: string };
 }
 
 export function devePreservarAssinaturaManualPermanente(fields?: FirestoreDocFields): boolean {
@@ -355,8 +355,8 @@ export function avaliarAplicacaoWebhook(
   const existingLastPayMs = existingFields?.lastPaymentAt?.timestampValue
     ? new Date(existingFields.lastPaymentAt.timestampValue).getTime()
     : NaN;
-  const existingLastEventMs = existingFields?.lastStripeEventAt?.timestampValue
-    ? new Date(existingFields.lastStripeEventAt.timestampValue).getTime()
+  const existingUpdatedAtMs = existingFields?.updatedAt?.timestampValue
+    ? new Date(existingFields.updatedAt.timestampValue).getTime()
     : NaN;
   const eventMs = new Date(atualizacao.eventCreatedIso).getTime();
 
@@ -365,9 +365,9 @@ export function avaliarAplicacaoWebhook(
     existingStatus === 'canceled' &&
     atualizacao.gatewaySubscriptionId &&
     existingSubId === atualizacao.gatewaySubscriptionId &&
-    Number.isFinite(existingLastEventMs) &&
+    Number.isFinite(existingUpdatedAtMs) &&
     Number.isFinite(eventMs) &&
-    eventMs <= existingLastEventMs
+    eventMs <= existingUpdatedAtMs
   ) {
     return { aplicar: false, reason: 'stale_activation_after_cancel' };
   }
@@ -615,14 +615,6 @@ export async function sincronizarAssinaturaFirestoreViaRest(
   }
   if (atualizacao.lastPaymentAtIso && !preservarLastPaymentAtExistente) {
     fields.lastPaymentAt = { timestampValue: atualizacao.lastPaymentAtIso };
-  }
-
-  const existingLastEventMs = existingFields?.lastStripeEventAt?.timestampValue
-    ? new Date(existingFields.lastStripeEventAt.timestampValue).getTime()
-    : NaN;
-  const incomingEventMs = new Date(atualizacao.eventCreatedIso).getTime();
-  if (!Number.isFinite(existingLastEventMs) || (Number.isFinite(incomingEventMs) && incomingEventMs > existingLastEventMs)) {
-    fields.lastStripeEventAt = { timestampValue: atualizacao.eventCreatedIso };
   }
 
   const updateTransforms: { fieldPath: string; setToServerValue: 'REQUEST_TIME' }[] = [

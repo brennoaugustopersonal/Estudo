@@ -405,7 +405,7 @@ test('confirmacao atrasada nao reativa assinatura ja cancelada posteriormente', 
       status: { stringValue: 'canceled' },
       gatewayProvider: { stringValue: 'stripe' },
       gatewaySubscriptionId: { stringValue: 'sub_cancelada' },
-      lastStripeEventAt: { timestampValue: '2026-06-10T12:05:00.000Z' },
+      updatedAt: { timestampValue: '2026-06-10T12:05:00.000Z' },
     },
     agora
   );
