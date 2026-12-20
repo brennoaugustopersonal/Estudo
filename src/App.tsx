@@ -3,6 +3,7 @@ import { AppProvider, useApp } from './context/AppContext';
 import { useAuth } from './context/AuthContext';
 import { useCloudProgressSync } from './hooks/useCloudProgressSync';
 import { TopBar } from './components/TopBar';
+import { MobileBottomNav } from './components/MobileBottomNav';
 import { OfflineIndicator } from './components/OfflineIndicator';
 import { MedalIcon } from './components/MedalIcon';
 import { LandingSalesPage } from './components/LandingSalesPage';
@@ -12,7 +13,7 @@ import { AccountModal } from './components/AccountModal';
 import { AdminSubscribersModal } from './components/AdminSubscribersModal';
 import { obterAvisoVencimentoAcesso } from './utils/subscription';
 import { useTheme } from './hooks/useTheme';
-import { X, Clock, Shield } from 'lucide-react';
+import { X, Clock, Shield, Award, Target } from 'lucide-react';
 
 // Carregamento sob demanda das views para reduzir bundle inicial
 const PerformanceDashboard = lazy(() =>
@@ -84,6 +85,10 @@ const MainContent: React.FC = () => {
   const {
     abaAtiva,
     setAbaAtiva,
+    xpTotal,
+    nivelUsuario,
+    tentativas,
+    itensRevisao,
     notificacaoMedalhaRecente,
     fecharNotificacaoMedalha,
   } = useApp();
@@ -110,6 +115,10 @@ const MainContent: React.FC = () => {
   }, []);
 
   const avisoVencimento = obterAvisoVencimentoAcesso(assinatura, statusAcesso, isAdmin);
+  const totalResolvidas = tentativas.length;
+  const totalAcertos = tentativas.filter((t) => t.acertou).length;
+  const taxaAcertoGeral = totalResolvidas > 0 ? Math.round((totalAcertos / totalResolvidas) * 100) : 0;
+  const revisoesPendentes = itensRevisao.filter((item) => new Date(item.proximaRevisaoData).getTime() <= Date.now()).length;
 
   const rotuloContaCurto =
     perfil?.displayName?.split(' ')[0] ||
@@ -160,7 +169,59 @@ const MainContent: React.FC = () => {
         </div>
       )}
 
-      <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8">
+      {/* Barra de Progressão Tática (Desktop + Mobile) */}
+      <div className="bg-white/80 dark:bg-[#09090d]/90 border-b border-slate-200/80 dark:border-[#181820]">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2 flex flex-wrap items-center justify-between gap-2 text-xs">
+          <div className="flex items-center gap-3 min-w-0 flex-1">
+            <button
+              type="button"
+              onClick={() => setAbaAtiva('dashboard')}
+              className="inline-flex items-center gap-1.5 font-bold text-slate-800 dark:text-[#e6e6eb] hover:text-orange-600 dark:hover:text-[#f97316] transition-colors shrink-0 cursor-pointer"
+            >
+              <Award className="w-3.5 h-3.5 text-orange-600 dark:text-[#f97316]" />
+              <span>{nivelUsuario.titulo}</span>
+            </button>
+            <div className="flex items-center gap-2 flex-1 max-w-[200px] sm:max-w-[240px]">
+              <div
+                className="h-1.5 flex-1 rounded-full bg-slate-200 dark:bg-[#1a1a24] overflow-hidden"
+                role="progressbar"
+                aria-valuenow={nivelUsuario.progressoNivelPercentual}
+                aria-valuemin={0}
+                aria-valuemax={100}
+                aria-label="Progresso para a próxima patente"
+              >
+                <div
+                  className="h-full rounded-full bg-gradient-to-r from-orange-600 to-amber-500 progress-fill"
+                  style={{ width: `${Math.max(4, Math.min(100, nivelUsuario.progressoNivelPercentual))}%` }}
+                />
+              </div>
+              <span className="text-[11px] font-mono tabular-nums text-slate-500 dark:text-[#9898a6] shrink-0">
+                {xpTotal} XP
+              </span>
+            </div>
+          </div>
+
+          <div className="hidden sm:flex items-center gap-3 text-[11px] text-slate-600 dark:text-[#9898a6]">
+            <span className="inline-flex items-center gap-1 tabular-nums">
+              <Target className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
+              {totalResolvidas > 0
+                ? `${totalResolvidas} resolvidas · ${taxaAcertoGeral}% acerto`
+                : 'Pronto para o 1º bloco de questões'}
+            </span>
+            {revisoesPendentes > 0 && (
+              <button
+                type="button"
+                onClick={() => setAbaAtiva('revisao')}
+                className="px-2 py-0.5 rounded-full bg-orange-50 dark:bg-orange-950/50 text-orange-700 dark:text-[#fdba74] border border-orange-200 dark:border-orange-900/50 font-semibold hover:bg-orange-100 dark:hover:bg-orange-950/80 transition-colors cursor-pointer"
+              >
+                {revisoesPendentes} {revisoesPendentes === 1 ? 'revisão SM-2' : 'revisões SM-2'}
+              </button>
+            )}
+          </div>
+        </div>
+      </div>
+
+      <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 pb-24 lg:pb-8">
         <div key={abaAtiva} className="animate-fade-slide-up">
           <Suspense fallback={<ViewSkeletonFallback />}>
             {abaAtiva === 'dashboard' && <PerformanceDashboard />}
@@ -184,7 +245,7 @@ const MainContent: React.FC = () => {
 
       {/* Toast Notificação de Medalha Desbloqueada */}
       {notificacaoMedalhaRecente && (
-        <div className="fixed bottom-6 right-6 z-50 max-w-sm w-full bg-white dark:bg-[#121218] border border-emerald-500 rounded-2xl p-4 shadow-2xl flex items-start gap-3 animate-toast-enter">
+        <div className="fixed bottom-20 lg:bottom-6 right-4 lg:right-6 z-50 max-w-sm w-[calc(100%-2rem)] sm:w-full bg-white dark:bg-[#121218] border border-emerald-500 rounded-2xl p-4 shadow-2xl flex items-start gap-3 animate-toast-enter">
           <div className="w-10 h-10 rounded-xl bg-amber-50 dark:bg-amber-950/50 text-amber-600 dark:text-amber-300 border border-amber-300 dark:border-amber-700 flex items-center justify-center shrink-0">
             <MedalIcon nomeIcone={notificacaoMedalhaRecente.icone} desbloqueada={true} />
           </div>
@@ -282,7 +343,7 @@ const MainContent: React.FC = () => {
         />
       )}
 
-      <footer className="border-t border-slate-200 dark:border-[#1b1b22] bg-white dark:bg-[#0b0b0f] py-6">
+      <footer className="border-t border-slate-200 dark:border-[#1b1b22] bg-white dark:bg-[#0b0b0f] py-6 pb-20 lg:pb-6">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500 dark:text-[#9898a6]">
           <div className="flex items-center gap-2">
             <span className="font-semibold text-slate-700 dark:text-[#e6e6eb]">MetaConcursos</span>
@@ -312,6 +373,8 @@ const MainContent: React.FC = () => {
           </div>
         </div>
       </footer>
+
+      <MobileBottomNav />
     </div>
   );
 };

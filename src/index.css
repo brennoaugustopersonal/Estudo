@@ -531,6 +531,26 @@
   animation: toastEnter 200ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
+.progress-fill {
+  transition: width 450ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.btn-tactile {
+  transition: transform 120ms cubic-bezier(0.22, 1, 0.36, 1), background-color 150ms ease, color 150ms ease, border-color 150ms ease;
+}
+.btn-tactile:active {
+  transform: scale(0.975);
+}
+
+.card-interactive {
+  transition: transform 160ms cubic-bezier(0.22, 1, 0.36, 1), border-color 160ms ease, box-shadow 160ms ease;
+}
+@media (hover: hover) {
+  .card-interactive:hover {
+    transform: translate3d(0, -2px, 0);
+  }
+}
+
 .tabular-nums {
   font-variant-numeric: tabular-nums;
 }
@@ -540,6 +560,10 @@
   .animate-modal-enter,
   .animate-toast-enter {
     animation: none !important;
+  }
+  .btn-tactile:active,
+  .card-interactive:hover {
+    transform: none !important;
   }
   *,
   *::before,
