@@ -6,6 +6,12 @@ import dotenv from 'dotenv';
 import crypto from 'crypto';
 import fs from 'fs';
 import { GoogleGenAI, Type } from '@google/genai';
+import {
+  extrairAtualizacaoAssinaturaStripe,
+  resolverUrlBaseAppSeguro,
+  sincronizarAssinaturaFirestoreViaRest,
+  type FirestoreRestConfig,
+} from './src/utils/stripeWebhookSync.ts';
 
 dotenv.config();
 
@@ -13,6 +19,7 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
 const app = express();
+app.set('trust proxy', 1);
 const PORT = process.env.PORT ? parseInt(process.env.PORT, 10) : 3000;
 
 const webhooksProcessados = new Set<string>();
@@ -40,7 +47,7 @@ const EVENTOS_STRIPE_RELEVANTES = new Set([
 app.post(
   '/api/billing/webhook/stripe',
   express.raw({ type: 'application/json', limit: '128kb' }),
-  (req: Request, res: Response) => {
+  async (req: Request, res: Response) => {
     const secret = process.env.STRIPE_WEBHOOK_SECRET || '';
     const sigHeader = String(req.headers['stripe-signature'] || '');
     if (!secret || !sigHeader || !Buffer.isBuffer(req.body)) {
@@ -89,18 +96,30 @@ app.post(
     if (eventId && webhooksProcessados.has(`stripe:${eventId}`)) {
       return res.json({ received: true, duplicate: true });
     }
+
+    const eventType = String(event.type || 'unknown');
+    let synced = false;
+    if (EVENTOS_STRIPE_RELEVANTES.has(eventType)) {
+      console.log('Webhook Stripe relevante autenticado:', eventType, eventId);
+      const atualizacao = extrairAtualizacaoAssinaturaStripe(event);
+      const firestoreConfig = obterConfigFirestoreAdmin();
+      if (atualizacao && firestoreConfig) {
+        try {
+          const resultado = await sincronizarAssinaturaFirestoreViaRest(atualizacao, firestoreConfig);
+          synced = resultado.synced;
+        } catch (err: any) {
+          console.error('Falha ao sincronizar webhook Stripe no Firestore:', err?.message || err);
+          return res.status(500).json({ error: 'Falha temporária ao sincronizar assinatura.' });
+        }
+      }
+    }
+
     if (eventId) {
       webhooksProcessados.add(`stripe:${eventId}`);
       if (webhooksProcessados.size > 2000) webhooksProcessados.clear();
     }
 
-    const eventType = String(event.type || 'unknown');
-    if (EVENTOS_STRIPE_RELEVANTES.has(eventType)) {
-      console.log('Webhook Stripe relevante autenticado:', eventType, eventId);
-    }
-
-    // Nota: gravação automática server-side em /subscriptions/{uid} requer projeto Firebase próprio (Admin SDK) ou Cloud Function.
-    return res.json({ received: true, type: eventType });
+    return res.json({ received: true, type: eventType, synced });
   }
 );
 
@@ -170,6 +189,20 @@ function criarRateLimiter(maxRequisicoes: number, janelaMs: number) {
 
 const limitarRotasIA = criarRateLimiter(40, 5 * 60 * 1000);
 
+async function exigirUsuarioAutenticado(
+  req: Request,
+  res: Response,
+  next: NextFunction
+) {
+  const tokenUser = await verificarFirebaseIdToken(req);
+  if (!tokenUser) {
+    return res.status(401).json({
+      error: 'Autenticação obrigatória. Faça login para utilizar este recurso.',
+    });
+  }
+  return next();
+}
+
 // Inicialização segura do cliente Gemini SDK no backend
 const apiKey = process.env.GEMINI_API_KEY || '';
 const ai = apiKey
@@ -193,7 +226,7 @@ app.get('/api/health', (_req: Request, res: Response) => {
 });
 
 // Endpoint do Tutor Inteligente com Gemini e Google Search Grounding
-app.post('/api/tutor/chat', limitarRotasIA, async (req: Request, res: Response) => {
+app.post('/api/tutor/chat', exigirUsuarioAutenticado, limitarRotasIA, async (req: Request, res: Response) => {
   try {
     const { messages, context } = req.body || {};
 
@@ -291,7 +324,7 @@ ${contextoSeguro ? `Contexto atual de estudo do aluno: ${contextoSeguro}` : ''}`
 });
 
 // Endpoint de Pesquisa e Recorte Original de Provas (Google Search Grounding + Extração Estruturada)
-app.post('/api/provas/pesquisar-recortar', limitarRotasIA, async (req: Request, res: Response) => {
+app.post('/api/provas/pesquisar-recortar', exigirUsuarioAutenticado, limitarRotasIA, async (req: Request, res: Response) => {
   try {
     const body = req.body && typeof req.body === 'object' ? req.body : {};
     const banca = sanitizarTextoCurto(body.banca, 'CEBRASPE / CESPE', 100);
@@ -472,7 +505,7 @@ REGRAS ESTRITAS:
 });
 
 // Endpoint de Correção Profunda de Discursiva / Redação com Gemini (Structured JSON Output)
-app.post('/api/discursiva/corrigir', limitarRotasIA, async (req: Request, res: Response) => {
+app.post('/api/discursiva/corrigir', exigirUsuarioAutenticado, limitarRotasIA, async (req: Request, res: Response) => {
   try {
     const body = req.body && typeof req.body === 'object' ? req.body : {};
     const textoCandidato = typeof body.texto === 'string' ? body.texto.trim() : '';
@@ -621,15 +654,40 @@ const PLANOS_STRIPE: Record<
   },
 };
 
-function obterFirebaseWebApiKey(): string | null {
+interface FirebaseAppletConfig {
+  apiKey?: string;
+  projectId?: string;
+  firestoreDatabaseId?: string;
+}
+
+function obterConfigFirebaseApplet(): FirebaseAppletConfig | null {
   try {
     const cfgPath = path.resolve(__dirname, 'firebase-applet-config.json');
     if (!fs.existsSync(cfgPath)) return null;
-    const raw = JSON.parse(fs.readFileSync(cfgPath, 'utf8')) as { apiKey?: string };
-    return typeof raw.apiKey === 'string' && raw.apiKey.length > 10 ? raw.apiKey : null;
+    return JSON.parse(fs.readFileSync(cfgPath, 'utf8')) as FirebaseAppletConfig;
   } catch {
     return null;
   }
+}
+
+function obterFirebaseWebApiKey(): string | null {
+  const cfg = obterConfigFirebaseApplet();
+  return typeof cfg?.apiKey === 'string' && cfg.apiKey.length > 10 ? cfg.apiKey : null;
+}
+
+function obterConfigFirestoreAdmin(): FirestoreRestConfig | null {
+  const cfg = obterConfigFirebaseApplet();
+  const serviceAccountJson = (
+    process.env.FIREBASE_METACONCURSOS_SERVICE_ACCOUNT_JSON ||
+    process.env.FIREBASE_SERVICE_ACCOUNT_JSON ||
+    ''
+  ).trim();
+  if (!cfg?.projectId || !serviceAccountJson) return null;
+  return {
+    projectId: cfg.projectId,
+    databaseId: cfg.firestoreDatabaseId || '(default)',
+    serviceAccountJson,
+  };
 }
 
 async function verificarFirebaseIdToken(
@@ -668,11 +726,7 @@ async function verificarFirebaseIdToken(
 const limitarRotasBilling = criarRateLimiter(20, 5 * 60 * 1000);
 
 function resolverUrlBaseApp(req: Request): string {
-  const envUrl = sanitizarUrlHttp(process.env.APP_URL);
-  if (envUrl) return envUrl.replace(/\/+$/, '');
-  const origin = sanitizarUrlHttp(req.headers.origin);
-  if (origin) return origin.replace(/\/+$/, '');
-  return 'http://localhost:3000';
+  return resolverUrlBaseAppSeguro(req.headers.origin, req.headers.host, process.env.APP_URL);
 }
 
 function obterPriceIdOpcional(planId: 'mensal' | 'trimestral' | 'anual'): string | null {
@@ -695,6 +749,7 @@ app.get('/api/billing/status', (_req: Request, res: Response) => {
     provider: 'stripe',
     mode: secretOk ? 'configured' : 'unconfigured',
     webhookConfigured: webhookOk,
+    firestoreSyncConfigured: Boolean(obterConfigFirestoreAdmin()),
     publishableKeyConfigured: publishableOk,
     supportsPix: true,
     supportsCardSubscription: true,
@@ -712,15 +767,13 @@ app.post('/api/billing/checkout', limitarRotasBilling, async (req: Request, res:
     const plano = PLANOS_STRIPE[planIdRaw];
     const billingType = body.billingType === 'CREDIT_CARD' ? 'CREDIT_CARD' : 'PIX';
 
-    // Prioriza identidade verificada pelo token Firebase quando enviado
     const tokenUser = await verificarFirebaseIdToken(req);
-    const hasAuthHeader = String(req.headers.authorization || '').startsWith('Bearer ');
-    if (hasAuthHeader && !tokenUser) {
+    if (!tokenUser) {
       return res.status(401).json({ error: 'Sessão inválida ou expirada. Faça login novamente.' });
     }
 
-    const email = tokenUser?.email || sanitizarTextoCurto(body.email, '', 160).toLowerCase();
-    const uid = tokenUser?.uid || sanitizarTextoCurto(body.uid, '', 128);
+    const email = tokenUser.email;
+    const uid = tokenUser.uid;
 
     if (!email || !email.includes('@')) {
       return res.status(400).json({ error: 'E-mail válido do aluno é obrigatório.' });
@@ -889,6 +942,11 @@ app.post('/api/billing/portal', limitarRotasBilling, async (req: Request, res: R
 });
 
 app.get('/api/billing/session-status', limitarRotasBilling, async (req: Request, res: Response) => {
+  const tokenUser = await verificarFirebaseIdToken(req);
+  if (!tokenUser) {
+    return res.status(401).json({ error: 'Autenticação obrigatória para consultar status do pagamento.' });
+  }
+
   const sessionId = String(req.query.session_id || '').trim();
   if (!sessionId || !/^cs_(test|live)_[a-zA-Z0-9_]+$/.test(sessionId)) {
     return res.status(400).json({ error: 'Identificador de sessão inválido.' });
@@ -907,11 +965,26 @@ app.get('/api/billing/session-status', limitarRotasBilling, async (req: Request,
     const data = (await resp.json()) as {
       status?: string;
       payment_status?: string;
-      metadata?: { planId?: string };
+      client_reference_id?: string;
+      customer_email?: string;
+      customer_details?: { email?: string };
+      metadata?: { planId?: string; uid?: string; email?: string };
     };
     if (!resp.ok) {
       return res.status(404).json({ error: 'Sessão de pagamento não encontrada.' });
     }
+
+    const pertenceAoUsuario =
+      data.metadata?.uid === tokenUser.uid ||
+      data.client_reference_id === tokenUser.uid ||
+      data.metadata?.email?.toLowerCase() === tokenUser.email ||
+      data.customer_email?.toLowerCase() === tokenUser.email ||
+      data.customer_details?.email?.toLowerCase() === tokenUser.email;
+
+    if (!pertenceAoUsuario) {
+      return res.status(403).json({ error: 'Sessão de pagamento não pertence ao usuário autenticado.' });
+    }
+
     return res.json({
       status: data.status || 'open',
       paymentStatus: data.payment_status || 'unpaid',

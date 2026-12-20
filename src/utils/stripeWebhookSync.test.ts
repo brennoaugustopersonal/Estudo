@@ -1,0 +1,157 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {
+  extrairAtualizacaoAssinaturaStripe,
+  resolverUrlBaseAppSeguro,
+  devePreservarAssinaturaManualPermanente,
+} from './stripeWebhookSync.ts';
+
+test('checkout.session.completed pago gera ativacao com duracao correta', () => {
+  const agora = new Date('2026-06-01T12:00:00.000Z');
+  const res = extrairAtualizacaoAssinaturaStripe(
+    {
+      id: 'evt_1',
+      type: 'checkout.session.completed',
+      data: {
+        object: {
+          payment_status: 'paid',
+          customer: 'cus_123',
+          subscription: 'sub_123',
+          customer_email: 'aluno@teste.com',
+          metadata: { uid: 'uid_abc', planId: 'anual', duracaoDias: '365' },
+        },
+      },
+    },
+    agora
+  );
+
+  assert.ok(res);
+  assert.equal(res.uid, 'uid_abc');
+  assert.equal(res.email, 'aluno@teste.com');
+  assert.equal(res.status, 'active');
+  assert.equal(res.planId, 'anual');
+  assert.equal(res.gatewayCustomerId, 'cus_123');
+  assert.equal(res.gatewaySubscriptionId, 'sub_123');
+  assert.equal(res.accessUntilIso, '2027-06-01T12:00:00.000Z');
+});
+
+test('checkout.session.completed ainda nao pago (Pix pendente) nao libera acesso', () => {
+  const res = extrairAtualizacaoAssinaturaStripe({
+    id: 'evt_2',
+    type: 'checkout.session.completed',
+    data: {
+      object: {
+        payment_status: 'unpaid',
+        metadata: { uid: 'uid_abc', planId: 'mensal' },
+      },
+    },
+  });
+  assert.equal(res, null);
+});
+
+test('checkout.session.async_payment_succeeded libera Pix pago', () => {
+  const agora = new Date('2026-06-01T12:00:00.000Z');
+  const res = extrairAtualizacaoAssinaturaStripe(
+    {
+      id: 'evt_3',
+      type: 'checkout.session.async_payment_succeeded',
+      data: {
+        object: {
+          payment_status: 'paid',
+          client_reference_id: 'uid_pix',
+          metadata: { planId: 'trimestral' },
+        },
+      },
+    },
+    agora
+  );
+  assert.ok(res);
+  assert.equal(res.uid, 'uid_pix');
+  assert.equal(res.status, 'active');
+  assert.equal(res.planId, 'trimestral');
+});
+
+test('invoice.payment_succeeded usa period.end da fatura para renovar accessUntil', () => {
+  const periodEndSec = Math.floor(new Date('2026-07-01T00:00:00.000Z').getTime() / 1000);
+  const res = extrairAtualizacaoAssinaturaStripe({
+    id: 'evt_4',
+    type: 'invoice.payment_succeeded',
+    data: {
+      object: {
+        customer: 'cus_123',
+        subscription: 'sub_123',
+        customer_email: 'aluno@teste.com',
+        subscription_details: { metadata: { uid: 'uid_abc', planId: 'mensal' } },
+        lines: { data: [{ period: { end: periodEndSec } }] },
+      },
+    },
+  });
+
+  assert.ok(res);
+  assert.equal(res.status, 'active');
+  assert.equal(res.accessUntilIso, '2026-07-01T00:00:00.000Z');
+});
+
+test('customer.subscription.deleted marca assinatura como canceled', () => {
+  const res = extrairAtualizacaoAssinaturaStripe({
+    id: 'evt_5',
+    type: 'customer.subscription.deleted',
+    data: {
+      object: {
+        id: 'sub_123',
+        customer: 'cus_123',
+        metadata: { uid: 'uid_abc' },
+      },
+    },
+  });
+
+  assert.ok(res);
+  assert.equal(res.status, 'canceled');
+  assert.equal(res.gatewaySubscriptionId, 'sub_123');
+});
+
+test('devePreservarAssinaturaManualPermanente protege cortesia vitalicia e manual_admin 2099', () => {
+  assert.equal(
+    devePreservarAssinaturaManualPermanente({
+      status: { stringValue: 'active' },
+      planId: { stringValue: 'vitalicio' },
+    }),
+    true
+  );
+  assert.equal(
+    devePreservarAssinaturaManualPermanente({
+      status: { stringValue: 'active' },
+      planId: { stringValue: 'anual' },
+      gatewayProvider: { stringValue: 'manual_admin' },
+      accessUntil: { timestampValue: '2099-12-31T23:59:59.000Z' },
+    }),
+    true
+  );
+  assert.equal(
+    devePreservarAssinaturaManualPermanente({
+      status: { stringValue: 'active' },
+      planId: { stringValue: 'mensal' },
+      gatewayProvider: { stringValue: 'stripe' },
+    }),
+    false
+  );
+});
+
+test('resolverUrlBaseAppSeguro bloqueia open redirect para origem externa', () => {
+  assert.equal(
+    resolverUrlBaseAppSeguro('https://evil.example', 'app.metaconcursos.com.br', ''),
+    'http://localhost:3000'
+  );
+  assert.equal(
+    resolverUrlBaseAppSeguro('https://app.metaconcursos.com.br', 'app.metaconcursos.com.br', ''),
+    'https://app.metaconcursos.com.br'
+  );
+  assert.equal(
+    resolverUrlBaseAppSeguro('https://evil.example', 'app.metaconcursos.com.br', 'https://metaconcursos.com.br/'),
+    'https://metaconcursos.com.br'
+  );
+  assert.equal(
+    resolverUrlBaseAppSeguro('http://localhost:3002', 'localhost:3002', ''),
+    'http://localhost:3002'
+  );
+});

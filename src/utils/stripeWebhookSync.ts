@@ -1,0 +1,501 @@
+import crypto from 'crypto';
+
+export type PlanoStripeId = 'mensal' | 'trimestral' | 'anual';
+export type StatusAssinaturaWebhook = 'trialing' | 'active' | 'past_due' | 'canceled' | 'expired';
+
+export interface StripeWebhookEvent {
+  id?: string;
+  type?: string;
+  data?: {
+    object?: Record<string, unknown>;
+  };
+}
+
+export interface AtualizacaoAssinaturaStripe {
+  uid?: string;
+  email?: string;
+  status: StatusAssinaturaWebhook;
+  planId?: PlanoStripeId;
+  gatewayCustomerId?: string;
+  gatewaySubscriptionId?: string;
+  accessUntilIso?: string;
+  lastPaymentAtIso?: string;
+  notes: string;
+}
+
+export interface FirestoreRestConfig {
+  projectId: string;
+  databaseId: string;
+  serviceAccountJson: string;
+}
+
+const DURACAO_DIAS_PLANO: Record<PlanoStripeId, number> = {
+  mensal: 30,
+  trimestral: 90,
+  anual: 365,
+};
+
+function limparString(val: unknown, maxLen = 160): string | undefined {
+  if (typeof val !== 'string') return undefined;
+  const s = val.trim();
+  return s ? s.slice(0, maxLen) : undefined;
+}
+
+function extrairPlano(val: unknown): PlanoStripeId | undefined {
+  const s = limparString(val, 32)?.toLowerCase();
+  if (s === 'mensal' || s === 'trimestral' || s === 'anual') return s;
+  return undefined;
+}
+
+function extrairUidValido(val: unknown): string | undefined {
+  const s = limparString(val, 128);
+  if (!s || s.includes('@') || !/^[a-zA-Z0-9_-]{1,128}$/.test(s)) return undefined;
+  return s;
+}
+
+function extrairEmailValido(val: unknown): string | undefined {
+  const s = limparString(val, 160)?.toLowerCase();
+  if (!s || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(s)) return undefined;
+  return s;
+}
+
+function somarDiasIso(base: Date, dias: number): string {
+  return new Date(base.getTime() + dias * 24 * 60 * 60 * 1000).toISOString();
+}
+
+function unixSegundosParaIso(val: unknown): string | undefined {
+  const n = Number(val);
+  if (!Number.isFinite(n) || n <= 0) return undefined;
+  return new Date(n * 1000).toISOString();
+}
+
+function lerObjeto(val: unknown): Record<string, unknown> | undefined {
+  return val && typeof val === 'object' && !Array.isArray(val)
+    ? (val as Record<string, unknown>)
+    : undefined;
+}
+
+function mapearStatusSubStripe(stripeStatus: string | undefined): StatusAssinaturaWebhook | null {
+  switch (stripeStatus) {
+    case 'active':
+      return 'active';
+    case 'trialing':
+      return 'trialing';
+    case 'past_due':
+    case 'unpaid':
+    case 'incomplete':
+      return 'past_due';
+    case 'canceled':
+    case 'incomplete_expired':
+      return 'canceled';
+    default:
+      return null;
+  }
+}
+
+export function extrairAtualizacaoAssinaturaStripe(
+  event: StripeWebhookEvent,
+  agora: Date = new Date()
+): AtualizacaoAssinaturaStripe | null {
+  const eventType = limparString(event.type, 80);
+  const obj = lerObjeto(event.data?.object);
+  if (!eventType || !obj) return null;
+
+  const metadata = lerObjeto(obj.metadata) || {};
+
+  if (
+    eventType === 'checkout.session.completed' ||
+    eventType === 'checkout.session.async_payment_succeeded'
+  ) {
+    const paymentStatus = limparString(obj.payment_status, 40);
+    if (paymentStatus !== 'paid' && paymentStatus !== 'no_payment_required') {
+      return null;
+    }
+
+    const uid = extrairUidValido(metadata.uid) || extrairUidValido(obj.client_reference_id);
+    const customerDetails = lerObjeto(obj.customer_details);
+    const email =
+      extrairEmailValido(metadata.email) ||
+      extrairEmailValido(customerDetails?.email) ||
+      extrairEmailValido(obj.customer_email);
+    const planId = extrairPlano(metadata.planId);
+    const duracaoMeta = Number(metadata.duracaoDias);
+    const duracaoDias =
+      Number.isFinite(duracaoMeta) && duracaoMeta >= 1 && duracaoMeta <= 400
+        ? Math.trunc(duracaoMeta)
+        : planId
+          ? DURACAO_DIAS_PLANO[planId]
+          : 30;
+
+    return {
+      uid,
+      email,
+      status: 'active',
+      planId,
+      gatewayCustomerId: limparString(obj.customer, 128),
+      gatewaySubscriptionId: limparString(obj.subscription, 128),
+      accessUntilIso: somarDiasIso(agora, duracaoDias),
+      lastPaymentAtIso: agora.toISOString(),
+      notes: `Liberado automaticamente via Stripe (${eventType})`,
+    };
+  }
+
+  if (eventType === 'checkout.session.async_payment_failed') {
+    const uid = extrairUidValido(metadata.uid) || extrairUidValido(obj.client_reference_id);
+    const customerDetails = lerObjeto(obj.customer_details);
+    const email =
+      extrairEmailValido(metadata.email) ||
+      extrairEmailValido(customerDetails?.email) ||
+      extrairEmailValido(obj.customer_email);
+
+    return {
+      uid,
+      email,
+      status: 'past_due',
+      planId: extrairPlano(metadata.planId),
+      gatewayCustomerId: limparString(obj.customer, 128),
+      gatewaySubscriptionId: limparString(obj.subscription, 128),
+      notes: 'Falha no pagamento assíncrono Stripe',
+    };
+  }
+
+  if (eventType === 'invoice.payment_succeeded' || eventType === 'invoice.payment_failed') {
+    const subDetails = lerObjeto(obj.subscription_details);
+    const parentSubDetails = lerObjeto(lerObjeto(obj.parent)?.subscription_details);
+    const lines = lerObjeto(obj.lines);
+    const firstLine = Array.isArray(lines?.data) ? lerObjeto(lines.data[0]) : undefined;
+    const lineMeta = lerObjeto(firstLine?.metadata) || {};
+    const subMeta = lerObjeto(subDetails?.metadata) || lerObjeto(parentSubDetails?.metadata) || {};
+
+    const uid =
+      extrairUidValido(subMeta.uid) ||
+      extrairUidValido(lineMeta.uid) ||
+      extrairUidValido(metadata.uid);
+    const email =
+      extrairEmailValido(subMeta.email) ||
+      extrairEmailValido(lineMeta.email) ||
+      extrairEmailValido(obj.customer_email);
+    const planId =
+      extrairPlano(subMeta.planId) ||
+      extrairPlano(lineMeta.planId) ||
+      extrairPlano(metadata.planId);
+    const gatewaySubscriptionId =
+      limparString(obj.subscription, 128) ||
+      limparString(parentSubDetails?.subscription, 128);
+
+    if (eventType === 'invoice.payment_succeeded') {
+      const periodEndIso =
+        unixSegundosParaIso(lerObjeto(firstLine?.period)?.end) ||
+        somarDiasIso(agora, planId ? DURACAO_DIAS_PLANO[planId] : 30);
+
+      return {
+        uid,
+        email,
+        status: 'active',
+        planId,
+        gatewayCustomerId: limparString(obj.customer, 128),
+        gatewaySubscriptionId,
+        accessUntilIso: periodEndIso,
+        lastPaymentAtIso: agora.toISOString(),
+        notes: 'Fatura Stripe paga e renovada automaticamente',
+      };
+    }
+
+    return {
+      uid,
+      email,
+      status: 'past_due',
+      planId,
+      gatewayCustomerId: limparString(obj.customer, 128),
+      gatewaySubscriptionId,
+      notes: 'Falha na cobrança da fatura Stripe',
+    };
+  }
+
+  if (
+    eventType === 'customer.subscription.created' ||
+    eventType === 'customer.subscription.updated' ||
+    eventType === 'customer.subscription.deleted'
+  ) {
+    const status =
+      eventType === 'customer.subscription.deleted'
+        ? 'canceled'
+        : mapearStatusSubStripe(limparString(obj.status, 40));
+    if (!status) return null;
+
+    const items = lerObjeto(obj.items);
+    const firstItem = Array.isArray(items?.data) ? lerObjeto(items.data[0]) : undefined;
+    const periodEndIso =
+      unixSegundosParaIso(obj.current_period_end) ||
+      unixSegundosParaIso(firstItem?.current_period_end);
+
+    return {
+      uid: extrairUidValido(metadata.uid),
+      email: extrairEmailValido(metadata.email),
+      status,
+      planId: extrairPlano(metadata.planId),
+      gatewayCustomerId: limparString(obj.customer, 128),
+      gatewaySubscriptionId: limparString(obj.id, 128),
+      accessUntilIso: periodEndIso,
+      notes: `Assinatura sincronizada via Stripe (${eventType})`,
+    };
+  }
+
+  return null;
+}
+
+export function resolverUrlBaseAppSeguro(
+  reqOrigin: unknown,
+  reqHost: unknown,
+  envAppUrl: unknown
+): string {
+  const sanitizar = (raw: unknown): URL | null => {
+    if (typeof raw !== 'string') return null;
+    const limpa = raw.trim();
+    if (!limpa || limpa.length > 2048) return null;
+    try {
+      const parsed = new URL(limpa);
+      if (parsed.protocol !== 'http:' && parsed.protocol !== 'https:') return null;
+      return parsed;
+    } catch {
+      return null;
+    }
+  };
+
+  const envParsed = sanitizar(envAppUrl);
+  if (envParsed) {
+    return envParsed.origin;
+  }
+
+  const originParsed = sanitizar(reqOrigin);
+  if (originParsed) {
+    const hostHeader = typeof reqHost === 'string' ? reqHost.trim().toLowerCase() : '';
+    const isLocalhost =
+      originParsed.hostname === 'localhost' || originParsed.hostname === '127.0.0.1';
+    if (isLocalhost || (hostHeader && originParsed.host.toLowerCase() === hostHeader)) {
+      return originParsed.origin;
+    }
+  }
+
+  return 'http://localhost:3000';
+}
+
+interface FirestoreDocFields {
+  planId?: { stringValue?: string };
+  status?: { stringValue?: string };
+  gatewayProvider?: { stringValue?: string };
+  accessUntil?: { timestampValue?: string };
+}
+
+export function devePreservarAssinaturaManualPermanente(fields?: FirestoreDocFields): boolean {
+  if (!fields || fields.status?.stringValue !== 'active') return false;
+  if (fields.planId?.stringValue === 'vitalicio') return true;
+  if (fields.gatewayProvider?.stringValue === 'manual_admin') {
+    const ts = fields.accessUntil?.timestampValue;
+    if (ts) {
+      const d = new Date(ts);
+      if (!Number.isNaN(d.getTime()) && d.getUTCFullYear() >= 2090) return true;
+    }
+  }
+  return false;
+}
+
+let cachedToken: { token: string; expiresAt: number; projectId: string } | null = null;
+
+async function obterAccessTokenGoogle(config: FirestoreRestConfig): Promise<string> {
+  const sa = JSON.parse(config.serviceAccountJson) as {
+    project_id?: string;
+    client_email?: string;
+    private_key?: string;
+    token_uri?: string;
+  };
+
+  if (sa.project_id !== config.projectId) {
+    throw new Error(
+      `Projeto Firebase incompatível na credencial (${sa.project_id || 'desconhecido'} !== ${config.projectId}).`
+    );
+  }
+  if (!sa.client_email || !sa.private_key) {
+    throw new Error('Credencial de conta de serviço Firebase incompleta.');
+  }
+
+  const agoraMs = Date.now();
+  if (cachedToken && cachedToken.projectId === config.projectId && agoraMs < cachedToken.expiresAt) {
+    return cachedToken.token;
+  }
+
+  const nowSec = Math.floor(agoraMs / 1000);
+  const tokenUri = sa.token_uri || 'https://oauth2.googleapis.com/token';
+  const header = Buffer.from(JSON.stringify({ alg: 'RS256', typ: 'JWT' })).toString('base64url');
+  const claim = Buffer.from(
+    JSON.stringify({
+      iss: sa.client_email,
+      scope: 'https://www.googleapis.com/auth/datastore',
+      aud: tokenUri,
+      exp: nowSec + 3600,
+      iat: nowSec,
+    })
+  ).toString('base64url');
+  const signature = crypto
+    .createSign('RSA-SHA256')
+    .update(`${header}.${claim}`)
+    .sign(sa.private_key, 'base64url');
+
+  const resp = await fetch(tokenUri, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+    body: new URLSearchParams({
+      grant_type: 'urn:ietf:params:oauth:grant-type:jwt-bearer',
+      assertion: `${header}.${claim}.${signature}`,
+    }),
+  });
+  const data = (await resp.json()) as { access_token?: string; expires_in?: number };
+  if (!resp.ok || !data.access_token) {
+    throw new Error(`Falha ao obter token OAuth Firebase (HTTP ${resp.status}).`);
+  }
+
+  cachedToken = {
+    token: data.access_token,
+    expiresAt: agoraMs + Math.max(300, (data.expires_in || 3600) - 300) * 1000,
+    projectId: config.projectId,
+  };
+  return data.access_token;
+}
+
+async function localizarUidPorCampoFirestore(
+  baseDocsUrl: string,
+  accessToken: string,
+  fieldPath: string,
+  value: string
+): Promise<string | undefined> {
+  const resp = await fetch(`${baseDocsUrl}:runQuery`, {
+    method: 'POST',
+    headers: {
+      Authorization: `Bearer ${accessToken}`,
+      'Content-Type': 'application/json',
+    },
+    body: JSON.stringify({
+      structuredQuery: {
+        from: [{ collectionId: 'subscriptions' }],
+        where: {
+          fieldFilter: {
+            field: { fieldPath },
+            op: 'EQUAL',
+            value: { stringValue: value },
+          },
+        },
+        limit: 1,
+      },
+    }),
+  });
+  if (!resp.ok) return undefined;
+  const rows = (await resp.json()) as { document?: { name?: string } }[];
+  const docName = rows?.[0]?.document?.name;
+  return docName ? docName.split('/').pop() : undefined;
+}
+
+export async function sincronizarAssinaturaFirestoreViaRest(
+  atualizacao: AtualizacaoAssinaturaStripe,
+  config: FirestoreRestConfig
+): Promise<{ synced: boolean; uid?: string; reason?: string }> {
+  const accessToken = await obterAccessTokenGoogle(config);
+  const baseDocsUrl = `https://firestore.googleapis.com/v1/projects/${encodeURIComponent(
+    config.projectId
+  )}/databases/${encodeURIComponent(config.databaseId)}/documents`;
+
+  let uid = atualizacao.uid;
+  if (!uid && atualizacao.gatewaySubscriptionId) {
+    uid = await localizarUidPorCampoFirestore(
+      baseDocsUrl,
+      accessToken,
+      'gatewaySubscriptionId',
+      atualizacao.gatewaySubscriptionId
+    );
+  }
+  if (!uid && atualizacao.gatewayCustomerId) {
+    uid = await localizarUidPorCampoFirestore(
+      baseDocsUrl,
+      accessToken,
+      'gatewayCustomerId',
+      atualizacao.gatewayCustomerId
+    );
+  }
+  if (!uid && atualizacao.email) {
+    uid = await localizarUidPorCampoFirestore(baseDocsUrl, accessToken, 'email', atualizacao.email);
+  }
+
+  if (!uid) {
+    return { synced: false, reason: 'uid_not_found' };
+  }
+
+  const docUrl = `${baseDocsUrl}/subscriptions/${encodeURIComponent(uid)}`;
+  const existingResp = await fetch(docUrl, {
+    headers: { Authorization: `Bearer ${accessToken}` },
+  });
+
+  const exists = existingResp.ok;
+  let existingFields: FirestoreDocFields | undefined;
+  if (exists) {
+    const existingDoc = (await existingResp.json()) as { fields?: FirestoreDocFields };
+    existingFields = existingDoc.fields;
+    if (devePreservarAssinaturaManualPermanente(existingFields)) {
+      return { synced: false, uid, reason: 'preserved_permanent_manual' };
+    }
+  }
+
+  const agoraIso = new Date().toISOString();
+  const fields: Record<string, { stringValue?: string; timestampValue?: string }> = {
+    status: { stringValue: atualizacao.status },
+    gatewayProvider: { stringValue: 'stripe' },
+    notes: { stringValue: atualizacao.notes.slice(0, 300) },
+    updatedAt: { timestampValue: agoraIso },
+  };
+
+  if (atualizacao.planId) {
+    fields.planId = { stringValue: atualizacao.planId };
+  }
+  if (atualizacao.gatewayCustomerId) {
+    fields.gatewayCustomerId = { stringValue: atualizacao.gatewayCustomerId };
+  }
+  if (atualizacao.gatewaySubscriptionId) {
+    fields.gatewaySubscriptionId = { stringValue: atualizacao.gatewaySubscriptionId };
+  }
+  if (atualizacao.accessUntilIso) {
+    fields.accessUntil = { timestampValue: atualizacao.accessUntilIso };
+  }
+  if (atualizacao.lastPaymentAtIso) {
+    fields.lastPaymentAt = { timestampValue: atualizacao.lastPaymentAtIso };
+  }
+
+  if (!exists) {
+    if (!atualizacao.email) {
+      return { synced: false, uid, reason: 'missing_email_for_create' };
+    }
+    fields.uid = { stringValue: uid };
+    fields.email = { stringValue: atualizacao.email };
+    if (!fields.planId) fields.planId = { stringValue: 'mensal' };
+    if (!fields.accessUntil) fields.accessUntil = { timestampValue: agoraIso };
+    fields.trialEndsAt = { timestampValue: agoraIso };
+    fields.createdAt = { timestampValue: agoraIso };
+  }
+
+  const maskParams = Object.keys(fields)
+    .map((k) => `updateMask.fieldPaths=${encodeURIComponent(k)}`)
+    .join('&');
+
+  const patchResp = await fetch(`${docUrl}?${maskParams}`, {
+    method: 'PATCH',
+    headers: {
+      Authorization: `Bearer ${accessToken}`,
+      'Content-Type': 'application/json',
+    },
+    body: JSON.stringify({ fields }),
+  });
+
+  if (!patchResp.ok) {
+    const errText = await patchResp.text().catch(() => '');
+    throw new Error(`Erro Firestore PATCH (HTTP ${patchResp.status}): ${errText.slice(0, 200)}`);
+  }
+
+  return { synced: true, uid };
+}

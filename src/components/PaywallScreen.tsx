@@ -53,8 +53,12 @@ export const PaywallScreen: React.FC = () => {
       let cancelado = false;
       (async () => {
         try {
+          const token = await obterIdToken();
           const resp = await fetch(
-            `/api/billing/session-status?session_id=${encodeURIComponent(sessionId)}`
+            `/api/billing/session-status?session_id=${encodeURIComponent(sessionId)}`,
+            {
+              headers: token ? { Authorization: `Bearer ${token}` } : undefined,
+            }
           );
           const data = (await resp.json()) as { paymentStatus?: string; status?: string };
           if (cancelado) return;
@@ -84,7 +88,7 @@ export const PaywallScreen: React.FC = () => {
         cancelado = true;
       };
     }
-  }, []);
+  }, [obterIdToken]);
 
   const tituloBloqueio =
     statusAcesso.estado === 'trial_expired'
