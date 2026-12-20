@@ -81,7 +81,7 @@ function PacotesOffline() {
     setAviso('Preparando arquivos…');
     try {
       await prepararPacoteOffline(pacote);
-      setAviso(pacote === 'estudo' ? 'Módulos disponíveis offline.' : 'Imagens disponíveis offline.');
+      setAviso(`${pacote === 'estudo' ? 'Módulos baixados' : 'Imagens baixadas'}. Mantenha esta sessão aberta para estudar sem conexão.`);
     } catch {
       setAviso('Não foi possível concluir. Verifique a conexão e o espaço disponível e tente novamente.');
     } finally {
@@ -91,8 +91,8 @@ function PacotesOffline() {
 
   return (
     <details className="rounded-xl border border-slate-200 bg-white p-4 text-xs text-slate-700">
-      <summary className="font-semibold cursor-pointer">Preparar estudo offline</summary>
-      <p className="mt-2">Baixe os módulos desta versão e, para questões com figuras, também as imagens das provas.</p>
+      <summary className="font-semibold cursor-pointer">Preparar esta sessão para estudar sem conexão</summary>
+      <p className="mt-2">Baixe os módulos e, para questões com figuras, as imagens. Ao reabrir ou atualizar o aplicativo, você precisará de internet para validar seu acesso.</p>
       <div className="flex flex-wrap items-center gap-2 mt-2">
         {(['estudo', 'provas'] as const).map((pacote) => (
           <button

@@ -14,6 +14,8 @@ import { AdminSubscribersModal } from './components/AdminSubscribersModal';
 import { obterAvisoVencimentoAcesso } from './utils/subscription';
 import { calcularComboAtual, gerarMissoesDiarias, listarBonusPendentes, obterDataChaveLocal } from './utils/engagementEngine';
 import { useTheme } from './hooks/useTheme';
+import { useOnlineStatus } from './hooks/usePWAInstall';
+import { baixarDadosLgpdUsuario } from './utils/lgpdExport';
 import { X, Clock, Shield, Award, Target, Flame, Trophy, CheckCircle2, ArrowRight } from 'lucide-react';
 
 // Carregamento sob demanda das views para reduzir bundle inicial
@@ -486,10 +488,29 @@ const MainContent: React.FC = () => {
 };
 
 export default function App() {
-  const { user, authLoading, acessoLiberado, isAdmin } = useAuth();
+  const { user, authLoading, acessoLiberado, isAdmin, assinatura, statusAcesso, sair } = useAuth();
+  const online = useOnlineStatus();
   const { darkMode, toggleTheme } = useTheme();
   const [authModalAberto, setAuthModalAberto] = useState(false);
   const [authModalModo, setAuthModalModo] = useState<ModoAuthModal>('cadastro');
+
+  if (user && !online && !assinatura && !acessoLiberado && !isAdmin) {
+    return (
+      <main className="min-h-screen grid place-content-center p-6 text-center gap-3 bg-white text-slate-900 dark:bg-[#050506] dark:text-white">
+        <h1 className="text-xl font-bold">Conecte-se para validar o acesso</h1>
+        <p role="status" className="max-w-sm text-sm">
+          Reabrir o aplicativo exige internet, mesmo com os módulos baixados. Não é necessário pagar novamente para verificar sua conta.
+        </p>
+        <button type="button" className="min-h-11 rounded-xl bg-slate-900 text-white dark:bg-orange-700" onClick={() => window.location.reload()}>
+          Tentar novamente
+        </button>
+        <button type="button" className="min-h-11 underline" onClick={() => baixarDadosLgpdUsuario({ user, assinatura, statusAcesso })}>
+          Exportar meus dados (LGPD)
+        </button>
+        <button type="button" className="min-h-11 underline" onClick={() => void sair()}>Sair</button>
+      </main>
+    );
+  }
 
   if (authLoading) {
     return (
