@@ -24,6 +24,7 @@ export interface ParamsSimuladoAdaptativo {
   totalDesejado: number;
   formatoPreferido?: 'TODOS' | 'MULTIPLA_ESCOLHA' | 'CERTO_ERRADO';
   apenasConcursoAlvo?: boolean;
+  multibancas?: boolean;
 }
 
 export interface ResultadoSimuladoAdaptativo {
@@ -211,7 +212,7 @@ function distribuirCotas(
     .sort((a, b) => b.cotaQuestoes - a.cotaQuestoes || b.prioridadeScore - a.prioridadeScore);
 }
 
-export function criarFiltroPerfilProva(concurso: Concurso, apenasConcursoAlvo = true) {
+export function criarFiltroPerfilProva(concurso: Concurso, apenasConcursoAlvo = true, multibancas = false) {
   const bancas = new Set([concurso.banca, ...concurso.banca.split('/')].map(normalizarNomeBanca));
   const certoErrado = concurso.formatoProva === 'Certo / Errado com Penalidade';
   const formato = certoErrado ? 'CERTO_ERRADO' : 'MULTIPLA_ESCOLHA';
@@ -219,7 +220,7 @@ export function criarFiltroPerfilProva(concurso: Concurso, apenasConcursoAlvo = 
   return (q: Questao) => {
     if (q.formato !== formato || q.foiAnulada) return false;
     if (apenasConcursoAlvo && !q.concursoAlvo.includes(concurso.id)) return false;
-    if (!bancas.has(normalizarNomeBanca(q.banca))) return false;
+    if (!multibancas && !bancas.has(normalizarNomeBanca(q.banca))) return false;
     if (!letras.includes(q.gabaritoOficial.toUpperCase()) || q.gabaritoOficial.length !== 1) return false;
     return !q.alternativas || q.alternativas.map(a => a.letra.toUpperCase()).join('') === letras;
   };
@@ -232,9 +233,10 @@ export function montarSimuladoAdaptativo({
   totalDesejado,
   formatoPreferido = 'TODOS',
   apenasConcursoAlvo = true,
+  multibancas = false,
 }: ParamsSimuladoAdaptativo): ResultadoSimuladoAdaptativo {
   const alvo = Math.max(1, Math.round(totalDesejado));
-  const compativel = criarFiltroPerfilProva(concurso, apenasConcursoAlvo);
+  const compativel = criarFiltroPerfilProva(concurso, apenasConcursoAlvo, multibancas);
   const candidatas = questoes.filter(q =>
     (formatoPreferido === 'TODOS' || q.formato === formatoPreferido) && compativel(q)
   );
@@ -304,7 +306,7 @@ export function montarSimuladoAdaptativo({
       : null,
     questoes: escolhidas,
     distribuicao,
-    titulo: `Simulado Adaptativo · ${concurso.sigla} (${escolhidas.length} itens)`,
+    titulo: `${multibancas ? 'Treino multibancas' : 'Simulado Adaptativo'} · ${concurso.sigla} (${escolhidas.length} itens)`,
     resumo:
       top3.length > 0
         ? `Priorizou ${top3.join(', ')} · ${totalErrosPriorizados} revisão(ões) de erro e ${totalIneditas} inédita(s).`

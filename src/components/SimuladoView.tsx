@@ -84,6 +84,8 @@ export const SimuladoView: React.FC = () => {
   const [abaStudio, setAbaStudio] = useState<AbaStudio>('CADERNOS_LONGOS');
   const [cadernoLongoInicialId, setCadernoLongoInicialId] = useState<string | null>(null);
   const [totalAdaptativo, setTotalAdaptativo] = useState<number>(30);
+  const [concursoMultibancas, setConcursoMultibancas] = useState<string | null>(null);
+  const multibancas = concursoMultibancas === concursoAtivo.id;
 
   // Filtros do Montador (Escolher Prova & Banca)
   const [bancaSelecionada, setBancaSelecionada] = useState<string>('TODAS');
@@ -249,6 +251,7 @@ export const SimuladoView: React.FC = () => {
       tentativas,
       questoes: todasQuestoes,
       totalDesejado: totalAdaptativo,
+      multibancas,
     });
     const { distribuicao } = simulado;
     const totalComErro = distribuicao.filter((d) => d.errosQtd > 0).length;
@@ -257,7 +260,7 @@ export const SimuladoView: React.FC = () => {
       top3: distribuicao.filter((d) => d.cotaQuestoes > 0).slice(0, 3),
       totalComErro,
     };
-  }, [concursoAtivo, tentativas, todasQuestoes, totalAdaptativo]);
+  }, [concursoAtivo, tentativas, todasQuestoes, totalAdaptativo, multibancas]);
 
   const handleIniciarSimuladoAdaptativo = () => {
     if (!previaAdaptativa.questoes.length || bancoQuestoesCarregando) return;
@@ -685,8 +688,17 @@ export const SimuladoView: React.FC = () => {
                   ? ` (${previaAdaptativa.totalComErro} matéria(s) reforçada(s) por erros recentes).`
                   : ' (priorizando questões inéditas do seu edital).'}
               </p>
-              <p className="text-xs text-slate-700">
-                {concursoAtivo.banca} · {concursoAtivo.formatoProva}
+              <label className="flex min-h-11 items-center gap-2 text-sm font-medium cursor-pointer">
+                <input
+                  type="checkbox"
+                  className="size-5 shrink-0 accent-indigo-700 focus-visible:ring-2 focus-visible:ring-indigo-500"
+                  checked={multibancas}
+                  onChange={e => setConcursoMultibancas(e.target.checked ? concursoAtivo.id : null)}
+                />
+                Incluir outras bancas mantendo as matérias e o formato
+              </label>
+              <p aria-live="polite" className="text-xs text-slate-700">
+                {multibancas ? 'Treino multibancas' : concursoAtivo.banca} · {concursoAtivo.formatoProva}
                 {previaAdaptativa.questoes.length > 0 && (
                   <> · {previaAdaptativa.duracaoMinutosSugerida} min · 1 ponto por acerto
                     {' '}· desconto por erro de {previaAdaptativa.fatorPenalidadeSugerido} pt
@@ -721,7 +733,8 @@ export const SimuladoView: React.FC = () => {
                     key={qtd}
                     type="button"
                     onClick={() => setTotalAdaptativo(qtd)}
-                    className={`px-2.5 py-1.5 text-xs font-semibold rounded-md transition-colors cursor-pointer ${
+                    aria-pressed={totalAdaptativo === qtd}
+                    className={`min-w-11 min-h-11 px-2.5 py-1.5 text-xs font-semibold rounded-md transition-colors cursor-pointer ${
                       totalAdaptativo === qtd
                         ? 'bg-slate-900 text-white'
                         : 'text-slate-600 hover:text-slate-900'
@@ -735,12 +748,12 @@ export const SimuladoView: React.FC = () => {
                 type="button"
                 onClick={handleIniciarSimuladoAdaptativo}
                 disabled={bancoQuestoesCarregando || !previaAdaptativa.questoes.length}
-                className="px-4 py-2 text-xs font-bold text-white bg-indigo-700 hover:bg-indigo-800 rounded-lg transition-colors inline-flex items-center gap-1.5 cursor-pointer disabled:cursor-not-allowed disabled:opacity-60"
+                className="min-h-11 px-4 py-2 text-xs font-bold text-white bg-indigo-700 hover:bg-indigo-800 rounded-lg transition-colors inline-flex items-center gap-1.5 cursor-pointer disabled:cursor-not-allowed disabled:opacity-60"
               >
                 <Sparkles className="w-3.5 h-3.5" />
                 <span>{bancoQuestoesCarregando ? 'Carregando banco' : previaAdaptativa.aviso
                   ? previaAdaptativa.questoes.length ? `Iniciar com ${previaAdaptativa.questoes.length} itens` : 'Sem itens compatíveis'
-                  : 'Iniciar Adaptativo'}</span>
+                  : multibancas ? 'Iniciar treino multibancas' : 'Iniciar Adaptativo'}</span>
               </button>
             </div>
           </div>

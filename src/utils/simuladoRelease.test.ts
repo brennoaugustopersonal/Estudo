@@ -10,6 +10,29 @@ import { avaliarSimulado, calcularCorteProporcional, calcularResultadoSimulado }
 const pcma = CADERNOS_COMPLETOS_DATA.find(c => c.concursoId === 'pcma-investigador')!;
 const pf = CONCURSOS_DATA.find(c => c.id === 'pf-agente')!;
 
+test('PP-RS não usa inquérito militar como matéria do edital nem mistura bancas por padrão', () => {
+  const concurso = CONCURSOS_DATA.find(c => c.id === 'pp-rs')!;
+  const params = { concurso, questoes: QUESTOES_DATA, tentativas: [], totalDesejado: 30 };
+  const treino = montarSimuladoAdaptativo({ ...params, multibancas: true });
+  assert.match(treino.titulo, /multibancas/i);
+  assert.ok(treino.questoes.every(q => q.disciplinaId !== 'dir-processual-penal'));
+  const estrito = montarSimuladoAdaptativo(params);
+  assert.ok(estrito.questoes.every(q => criarFiltroPerfilProva(concurso)(q) && q.disciplinaId !== 'dir-processual-penal'));
+});
+
+test('treino multibancas oferece 30 itens distintos por edital sem alterar o formato ou concurso', () => {
+  for (const concurso of CONCURSOS_DATA) {
+    const treino = montarSimuladoAdaptativo({
+      concurso, questoes: QUESTOES_DATA, tentativas: [], totalDesejado: 30, multibancas: true,
+    });
+    assert.equal(new Set(treino.questoes.map(q => q.id)).size, 30, concurso.id);
+    assert.equal(treino.distribuicao.reduce((n, d) => n + d.cotaQuestoes, 0), 30, concurso.id);
+    for (const q of treino.questoes) {
+      assert.ok(criarFiltroPerfilProva({ ...concurso, banca: q.banca })(q), `${concurso.id}: ${q.id}`);
+    }
+  }
+});
+
 test('PM-PI: aceita as disciplinas vinculadas no edital mesmo com nomes diferentes', () => {
   const concurso = CONCURSOS_DATA.find(c => c.id === 'pmpi-soldado')!;
   const questoes = QUESTOES_DATA.filter(criarFiltroPerfilProva(concurso)).filter(q =>
