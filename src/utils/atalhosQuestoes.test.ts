@@ -2,12 +2,15 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
-import { AppProvider } from '../context/AppContext';
+import { AppContext, type useApp } from '../context/AppContext';
 import { QuestionSolverView } from '../components/QuestionSolverView';
 import { ignorarAtalhoQuestao } from './atalhosQuestoes';
 
 test('resolução mantém controles de busca e filtros mesmo com zero resultados', () => {
-  const html = renderToStaticMarkup(createElement(AppProvider, null, createElement(QuestionSolverView)));
+  const value: Partial<ReturnType<typeof useApp>> = {
+    uid: 'aluno-teste', concursoAtivoId: 'pcma-investigador', todasQuestoes: [], tentativas: [], questoesFavoritas: [],
+  };
+  const html = renderToStaticMarkup(createElement(AppContext.Provider, { value: value as ReturnType<typeof useApp> }, createElement(QuestionSolverView)));
   assert.match(html, /type="search"/);
   assert.equal(html.match(/<select /g)?.length, 4);
   assert.match(html, /Limpar Filtros/);

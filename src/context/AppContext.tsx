@@ -264,7 +264,7 @@ interface AppContextType {
   abrirLeiSecaComFiltro: (preset: LeiSecaPreset) => void;
 }
 
-const AppContext = createContext<AppContextType | undefined>(undefined);
+export const AppContext = createContext<AppContextType | undefined>(undefined);
 
 const ABAS_VALIDAS = new Set<AppContextType['abaAtiva']>([
   'dashboard', 'teoria', 'lei-seca', 'cronograma', 'edital', 'questoes', 'aulas', 'simulado',
