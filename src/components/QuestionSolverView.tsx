@@ -80,6 +80,7 @@ export const QuestionSolverView: React.FC = () => {
       setFiltroBanca(questoesPreset.banca || 'TODAS');
       setFiltroTipo('TODOS');
       setFiltroEstado('TODOS');
+      setIdsMantidosNoFiltroEstado([]);
       setFiltroDisciplina(questoesPreset.disciplinaId || 'TODAS');
       setTermoBusca(questoesPreset.busca || '');
       setSementeEmbaralhar(0);
@@ -264,6 +265,7 @@ export const QuestionSolverView: React.FC = () => {
             setFiltroBanca('TODAS');
             setFiltroTipo('TODOS');
             setFiltroEstado('TODOS');
+            setIdsMantidosNoFiltroEstado([]);
             setFiltroDisciplina('TODAS');
             setTermoBusca('');
             setIndiceQuestao(0);
@@ -328,6 +330,7 @@ export const QuestionSolverView: React.FC = () => {
 
   const handleReiniciarSessao = () => {
     setRegistrosTempoSessao([]);
+    setIdsMantidosNoFiltroEstado([]);
     setRespostaSelecionada('');
     setRespondida(false);
     setSegundosDecorridos(0);
