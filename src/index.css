@@ -458,10 +458,65 @@
   border-color: #242429;
 }
 
+html:has(.dialogo-ui[open]) {
+  overflow: hidden;
+}
+
+.dialogo-ui[open] {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  max-width: none;
+  height: 100vh;
+  height: 100dvh;
+  max-height: none;
+  margin: 0;
+  overflow: hidden;
+  background: transparent;
+  color: inherit;
+}
+
+.dialogo-ui::backdrop {
+  background: rgb(0 0 0 / 75%);
+}
+
+.pagina-publica nav a {
+  display: inline-flex;
+  align-items: center;
+}
+
+.pagina-publica section[id] {
+  scroll-margin-top: 5rem;
+}
+
+:is(.dialogo-ui, .barra-estudo, .pagina-publica) :is(button, a, input) {
+  min-height: 44px;
+  min-width: 44px;
+}
+
+/* Contraste AA com texto branco, inclusive na confirmação de respostas. */
+.dark button.dark\:bg-orange-600.text-white,
+button.bg-orange-600.text-white {
+  background-color: #c2410c;
+}
+
+.dark button.dark\:bg-orange-600.text-white:hover,
+button.bg-orange-600.text-white:hover {
+  background-color: #9a3412;
+}
+
 /* Botões / acentos com foco visível acessível */
 :focus-visible {
   outline: 2px solid #f97316;
   outline-offset: 2px;
+}
+
+.dialogo-ui input:focus-visible {
+  outline: 2px solid #c2410c;
+}
+
+.dark .dialogo-ui input:focus-visible {
+  outline-color: #fb923c;
 }
 
 /* Custom scrollbars */

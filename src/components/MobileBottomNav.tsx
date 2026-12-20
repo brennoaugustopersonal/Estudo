@@ -34,10 +34,10 @@ export const MobileBottomNav: React.FC = () => {
               type="button"
               onClick={() => setAbaAtiva(item.id)}
               aria-current={ativo ? 'page' : undefined}
-              className={`relative flex flex-col items-center justify-center gap-0.5 min-h-[54px] px-1 text-[10px] font-semibold transition-colors btn-tactile cursor-pointer ${
+              className={`relative flex flex-col items-center justify-center gap-0.5 min-w-0 min-h-[54px] px-0.5 text-[11px] focus-visible:-outline-offset-4 font-semibold transition-colors btn-tactile cursor-pointer ${
                 ativo
-                  ? 'text-orange-600 dark:text-[#f97316]'
-                  : 'text-slate-500 dark:text-[#8e8e9d] hover:text-slate-900 dark:hover:text-[#e6e6eb]'
+                  ? 'text-orange-800 dark:text-[#fb923c]'
+                  : 'text-slate-600 dark:text-[#a1a1af] hover:text-slate-900 dark:hover:text-[#e6e6eb]'
               }`}
             >
               {ativo && (

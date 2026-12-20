@@ -1,4 +1,5 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
+import { acionadorDialogo, DialogoUI } from './DialogoUI';
 import { useApp } from '../context/AppContext';
 import { CONCURSOS_DATA } from '../data/concursos';
 import { ConcursoId } from '../types';
@@ -43,6 +44,16 @@ export const TopBar: React.FC<TopBarProps> = ({
   const [menuMaisAberto, setMenuMaisAberto] = useState(false);
   const [drawerMobileAberto, setDrawerMobileAberto] = useState(false);
 
+  useEffect(() => {
+    if (!drawerMobileAberto) return;
+    const desktop = window.matchMedia('(min-width: 64rem)');
+    const fecharNoDesktop = () => {
+      if (desktop.matches) setDrawerMobileAberto(false);
+    };
+    desktop.addEventListener('change', fecharNoDesktop);
+    return () => desktop.removeEventListener('change', fecharNoDesktop);
+  }, [drawerMobileAberto]);
+
   const primaryNavItems: { id: typeof abaAtiva; rotulo: string }[] = [
     { id: 'dashboard', rotulo: 'Painel' },
     { id: 'edital', rotulo: 'Editais' },
@@ -57,7 +68,7 @@ export const TopBar: React.FC<TopBarProps> = ({
     { id: 'flashcards', rotulo: 'Flashcards Rápidos' },
     { id: 'discursiva', rotulo: 'Discursiva & Corretor' },
     { id: 'caderno-erros', rotulo: 'Caderno de Erros' },
-    { id: 'inventario', rotulo: 'Provas Oficiais' },
+    { id: 'inventario', rotulo: 'Inventário de provas' },
     { id: 'revisao', rotulo: 'Revisão SM-2' },
     { id: 'jurisprudencia', rotulo: 'Súmulas & STF' },
     { id: 'aulas', rotulo: 'Aulas & Leis' },
@@ -74,18 +85,18 @@ export const TopBar: React.FC<TopBarProps> = ({
 
   return (
     <>
-      <header className="sticky top-0 z-40 bg-white/95 dark:bg-[#050506]/95 backdrop-blur-md border-b border-slate-200 dark:border-zinc-800/90">
-        <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-2 sm:gap-3">
+      <header className="barra-estudo sticky top-0 z-40 bg-white/95 dark:bg-[#050506]/95 backdrop-blur-md border-b border-slate-200 dark:border-zinc-800/90">
+        <div className="max-w-[100rem] mx-auto px-2 sm:px-5 min-h-16 py-2 flex items-center justify-between gap-1 sm:gap-x-3 lg:flex-wrap xl:flex-nowrap">
           {/* Zone 1: Mobile Menu Trigger + Brand Wordmark */}
-          <div className="flex items-center gap-2 shrink-0">
+          <div className="flex items-center gap-0.5 sm:gap-2 shrink-0">
             <button
               type="button"
-              onClick={() => {
+              {...acionadorDialogo(() => {
                 setDrawerMobileAberto(true);
                 setMenuAberto(false);
-              }}
+              })}
               aria-label="Abrir menu de navegação"
-              className="lg:hidden p-2 -ml-1 rounded-lg text-slate-700 dark:text-zinc-200 hover:bg-slate-100 dark:hover:bg-zinc-900 transition-colors cursor-pointer"
+              className="lg:hidden inline-flex items-center justify-center rounded-lg text-slate-700 dark:text-zinc-200 hover:bg-slate-100 dark:hover:bg-zinc-900 transition-colors cursor-pointer"
             >
               <Menu className="w-5 h-5" />
             </button>
@@ -93,16 +104,19 @@ export const TopBar: React.FC<TopBarProps> = ({
             <button
               type="button"
               onClick={() => navegarPara('dashboard')}
-              className="text-sm sm:text-base font-bold tracking-tight text-slate-900 dark:text-white whitespace-nowrap shrink-0 text-left hover:text-orange-600 dark:hover:text-amber-400 transition-colors cursor-pointer"
+              aria-label="MetaConcursos · Painel"
+              className="hidden min-[360px]:block text-sm sm:text-base font-bold tracking-tight text-slate-900 dark:text-white whitespace-nowrap shrink-0 text-left hover:text-orange-600 dark:hover:text-amber-400 transition-colors cursor-pointer"
             >
-              Meta<span className="dark:text-orange-500">Concursos</span>
+              <span className="min-[540px]:hidden">M<span className="text-orange-700 dark:text-orange-400">C</span></span>
+              <span className="hidden min-[540px]:inline">Meta<span className="dark:text-orange-500">Concursos</span></span>
             </button>
           </div>
 
           {/* Zone 2: Desktop Navigation Links */}
           <nav
             data-nav="desktop"
-            className="hidden lg:flex items-center gap-3 xl:gap-4.5 text-sm font-medium text-slate-600 dark:text-zinc-300"
+            aria-label="Módulos de estudo"
+            className="hidden lg:flex lg:order-last lg:w-full xl:order-none xl:w-auto items-center justify-center gap-3 xl:gap-2 min-[1400px]:gap-3 text-sm xl:text-xs min-[1400px]:text-sm font-medium text-slate-600 dark:text-zinc-300"
           >
             {primaryNavItems.map((item) => {
               const isActive = abaAtiva === item.id;
@@ -111,6 +125,7 @@ export const TopBar: React.FC<TopBarProps> = ({
                   key={item.id}
                   type="button"
                   onClick={() => navegarPara(item.id)}
+                  aria-current={isActive ? 'page' : undefined}
                   className={`py-1 transition-colors whitespace-nowrap shrink-0 border-b-2 cursor-pointer ${
                     isActive
                       ? 'border-slate-900 dark:border-orange-500 text-slate-900 dark:text-amber-300 font-semibold'
@@ -137,12 +152,12 @@ export const TopBar: React.FC<TopBarProps> = ({
                     : 'border-transparent hover:text-slate-900 dark:hover:text-white hover:border-slate-300 dark:hover:border-zinc-600'
                 }`}
               >
-                <span>{secondaryActive ? secondaryActive.rotulo : 'Mais'}</span>
+                <span className="max-w-24 truncate">{secondaryActive ? secondaryActive.rotulo : 'Mais'}</span>
                 <ChevronDown className="w-3.5 h-3.5" />
               </button>
 
               {menuMaisAberto && (
-                <div className="absolute left-0 top-full mt-2 w-56 bg-white dark:bg-[#0e0e11] border border-slate-200 dark:border-zinc-800 rounded-xl shadow-lg p-1.5 z-50 animate-modal-enter">
+                <div className="absolute right-0 top-full mt-2 w-56 max-h-[calc(100dvh-8rem)] overflow-y-auto overscroll-contain bg-white dark:bg-[#0e0e11] border border-slate-200 dark:border-zinc-800 rounded-xl shadow-lg p-1.5 z-50 animate-modal-enter">
                   {secondaryNavItems.map((item) => (
                     <button
                       key={item.id}
@@ -163,17 +178,17 @@ export const TopBar: React.FC<TopBarProps> = ({
           </nav>
 
           {/* Zone 3: Quick Search + Theme + PWA + XP + Tutor + Concurso Selector */}
-          <div className="relative shrink-0 flex items-center gap-1.5">
+          <div className="relative min-w-0 flex items-center gap-0.5 sm:gap-1">
             {aoAbrirBuscaGlobal && (
               <button
                 type="button"
                 onClick={aoAbrirBuscaGlobal}
                 title="Busca global rápida (Ctrl+K)"
                 aria-label="Abrir busca global"
-                className="inline-flex items-center gap-1.5 px-2 sm:px-2.5 py-1.5 text-xs font-medium text-slate-600 dark:text-zinc-300 bg-slate-100 dark:bg-zinc-900 hover:bg-slate-200 dark:hover:bg-zinc-800 border border-slate-200 dark:border-zinc-800 rounded-lg transition-colors cursor-pointer"
+                className="inline-flex shrink-0 justify-center items-center gap-1.5 px-2 sm:px-2.5 py-1.5 text-xs font-medium text-slate-600 dark:text-zinc-300 bg-slate-100 dark:bg-zinc-900 hover:bg-slate-200 dark:hover:bg-zinc-800 border border-slate-200 dark:border-zinc-800 rounded-lg transition-colors cursor-pointer"
               >
                 <Search className="w-3.5 h-3.5 dark:text-amber-400" />
-                <span className="hidden xl:inline text-[11px] font-mono text-slate-400 dark:text-zinc-400">Ctrl K</span>
+                <span className="hidden min-[1600px]:inline text-[11px] font-mono text-slate-400 dark:text-zinc-400">Ctrl K</span>
               </button>
             )}
 
@@ -182,7 +197,7 @@ export const TopBar: React.FC<TopBarProps> = ({
               onClick={aoAlternarTema}
               title={darkMode ? 'Ativar modo claro' : 'Ativar modo escuro de leitura'}
               aria-label={darkMode ? 'Ativar modo claro' : 'Ativar modo escuro'}
-              className="p-1.5 text-slate-600 dark:text-amber-400 bg-slate-100 dark:bg-zinc-900 hover:bg-slate-200 dark:hover:bg-zinc-800 border border-slate-200 dark:border-zinc-800 rounded-lg transition-colors cursor-pointer"
+              className="inline-flex shrink-0 items-center justify-center p-1.5 text-slate-600 dark:text-amber-400 bg-slate-100 dark:bg-zinc-900 hover:bg-slate-200 dark:hover:bg-zinc-800 border border-slate-200 dark:border-zinc-800 rounded-lg transition-colors cursor-pointer"
             >
               {darkMode ? <Sun className="w-3.5 h-3.5" /> : <Moon className="w-3.5 h-3.5" />}
             </button>
@@ -221,10 +236,10 @@ export const TopBar: React.FC<TopBarProps> = ({
                 onClick={aoAbrirAdmin}
                 title="Abrir Área do Admin (Gestão de alunos e assinaturas)"
                 aria-label="Abrir Área do Admin"
-                className="inline-flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-bold text-amber-900 dark:text-amber-300 bg-amber-100 dark:bg-amber-950/60 hover:bg-amber-200 dark:hover:bg-amber-900/60 border border-amber-300 dark:border-amber-800/70 rounded-lg transition-colors whitespace-nowrap cursor-pointer"
+                className="inline-flex shrink-0 justify-center items-center gap-1.5 px-2.5 py-1.5 text-xs font-bold text-amber-900 dark:text-amber-300 bg-amber-100 dark:bg-amber-950/60 hover:bg-amber-200 dark:hover:bg-amber-900/60 border border-amber-300 dark:border-amber-800/70 rounded-lg transition-colors whitespace-nowrap cursor-pointer"
               >
                 <ShieldCheck className="w-3.5 h-3.5 shrink-0" />
-                <span className="hidden sm:inline">Admin</span>
+                <span className="hidden min-[1600px]:inline">Admin</span>
               </button>
             )}
 
@@ -234,10 +249,10 @@ export const TopBar: React.FC<TopBarProps> = ({
                 onClick={aoAbrirConta}
                 title={rotuloConta || 'Minha Conta'}
                 aria-label="Abrir Minha Conta"
-                className="inline-flex items-center gap-1.5 px-2 py-1.5 text-xs font-semibold text-slate-700 dark:text-[#e6e6eb] bg-slate-100 dark:bg-[#101016] hover:bg-slate-200 dark:hover:bg-[#1a1a22] border border-slate-200 dark:border-[#23232c] rounded-lg transition-colors whitespace-nowrap cursor-pointer"
+                className="inline-flex shrink-0 justify-center items-center gap-1.5 px-2 py-1.5 text-xs font-semibold text-slate-700 dark:text-[#e6e6eb] bg-slate-100 dark:bg-[#101016] hover:bg-slate-200 dark:hover:bg-[#1a1a22] border border-slate-200 dark:border-[#23232c] rounded-lg transition-colors whitespace-nowrap cursor-pointer"
               >
                 <UserIcon className="w-3.5 h-3.5 text-orange-600 dark:text-[#f97316]" />
-                <span className="hidden xl:inline max-w-[90px] truncate">{rotuloConta || 'Conta'}</span>
+                <span className="hidden min-[1400px]:inline max-w-[75px] truncate">{rotuloConta || 'Conta'}</span>
               </button>
             )}
 
@@ -247,12 +262,12 @@ export const TopBar: React.FC<TopBarProps> = ({
                 setMenuAberto(!menuAberto);
                 setMenuMaisAberto(false);
               }}
-              className="flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-semibold text-slate-800 dark:text-zinc-100 bg-slate-100 dark:bg-zinc-900 hover:bg-slate-200 dark:hover:bg-zinc-800 border border-slate-200 dark:border-zinc-800 rounded-lg transition-colors whitespace-nowrap cursor-pointer"
-              aria-label="Selecionar Concurso Alvo"
+              className="flex items-center justify-center gap-1 sm:gap-1.5 px-1 sm:px-2 py-1.5 text-xs font-semibold text-slate-800 dark:text-zinc-100 bg-slate-100 dark:bg-zinc-900 hover:bg-slate-200 dark:hover:bg-zinc-800 border border-slate-200 dark:border-zinc-800 rounded-lg transition-colors whitespace-nowrap cursor-pointer"
+              aria-label={`Selecionar Concurso Alvo · ${concursoAtual.sigla}`}
               aria-expanded={menuAberto}
             >
-              <BookOpen className="w-3.5 h-3.5 text-slate-600 dark:text-orange-400 shrink-0" />
-              <span className="max-w-[66px] sm:max-w-[116px] truncate">
+              <BookOpen className="hidden sm:block w-3.5 h-3.5 text-slate-600 dark:text-orange-400 shrink-0" />
+              <span className="min-w-0 max-w-[76px] sm:max-w-[116px] xl:max-w-[90px] truncate">
                 {concursoAtual.sigla}
                 <span className="hidden md:inline"> · {concursoAtual.cargo}</span>
               </span>
@@ -271,20 +286,12 @@ export const TopBar: React.FC<TopBarProps> = ({
 
       {/* Gaveta Mobile (Sem cortar nenhuma aba no celular!) */}
       {drawerMobileAberto && (
-        <div
-          className="fixed inset-0 z-50 lg:hidden flex"
-          role="dialog"
-          aria-modal="true"
-          aria-label="Menu de navegação"
-        >
-          <div
-            className="fixed inset-0 bg-black/75 backdrop-blur-xs"
-            onClick={() => setDrawerMobileAberto(false)}
-          />
+        <DialogoUI lateral tituloId="menu-mobile-titulo" aoFechar={() => setDrawerMobileAberto(false)}>
           <aside className="relative z-10 w-[min(20rem,86vw)] max-w-full bg-white dark:bg-[#050506] h-full border-r border-slate-200 dark:border-zinc-800 flex flex-col shadow-2xl">
-            <div className="h-16 px-4 flex items-center justify-between border-b border-slate-200 dark:border-zinc-800">
+            <div className="min-h-16 shrink-0 px-4 flex items-center justify-between border-b border-slate-200 dark:border-zinc-800">
               <div>
-                <div className="text-sm font-bold text-slate-900 dark:text-white">
+                <div id="menu-mobile-titulo" className="text-sm font-bold text-slate-900 dark:text-white">
+                  <span className="sr-only">Menu de navegação · </span>
                   Meta<span className="dark:text-orange-500">Concursos</span>
                 </div>
                 <div className="text-[11px] text-slate-500 dark:text-zinc-400">
@@ -295,13 +302,13 @@ export const TopBar: React.FC<TopBarProps> = ({
                 type="button"
                 onClick={() => setDrawerMobileAberto(false)}
                 aria-label="Fechar menu"
-                className="p-2 rounded-lg text-slate-500 dark:text-zinc-400 hover:bg-slate-100 dark:hover:bg-zinc-900 cursor-pointer"
+                className="inline-flex items-center justify-center shrink-0 rounded-lg text-slate-500 dark:text-zinc-400 hover:bg-slate-100 dark:hover:bg-zinc-900 cursor-pointer"
               >
                 <X className="w-5 h-5" />
               </button>
             </div>
 
-            <div className="flex-1 overflow-y-auto p-3 space-y-5">
+            <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain p-3 space-y-5">
               {aoAbrirBuscaGlobal && (
                 <button
                   type="button"
@@ -327,6 +334,7 @@ export const TopBar: React.FC<TopBarProps> = ({
                       <button
                         key={item.id}
                         type="button"
+                        aria-current={ativo ? 'page' : undefined}
                         onClick={() => navegarPara(item.id)}
                         className={`w-full text-left px-3 py-2.5 rounded-xl text-sm font-medium transition-colors cursor-pointer ${
                           ativo
@@ -352,6 +360,7 @@ export const TopBar: React.FC<TopBarProps> = ({
                       <button
                         key={item.id}
                         type="button"
+                        aria-current={ativo ? 'page' : undefined}
                         onClick={() => navegarPara(item.id)}
                         className={`w-full text-left px-3 py-2.5 rounded-xl text-sm font-medium transition-colors cursor-pointer ${
                           ativo
@@ -411,7 +420,7 @@ export const TopBar: React.FC<TopBarProps> = ({
               <PWAInstallButton />
             </div>
 
-            <div className="p-3 border-t border-slate-200 dark:border-zinc-800 flex items-center justify-between gap-2">
+            <div className="shrink-0 p-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] border-t border-slate-200 dark:border-zinc-800 flex items-center justify-between gap-2">
               <span className="text-xs text-slate-500 dark:text-zinc-400">
                 {darkMode ? 'Modo Escuro' : 'Modo Claro'}
               </span>
@@ -425,7 +434,7 @@ export const TopBar: React.FC<TopBarProps> = ({
               </button>
             </div>
           </aside>
-        </div>
+        </DialogoUI>
       )}
     </>
   );
