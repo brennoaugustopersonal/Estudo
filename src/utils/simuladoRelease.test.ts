@@ -12,6 +12,17 @@ import { avaliarSimulado, calcularCorteProporcional, calcularResultadoSimulado }
 const pcma = CADERNOS_COMPLETOS_DATA.find(c => c.concursoId === 'pcma-investigador')!;
 const pf = CONCURSOS_DATA.find(c => c.id === 'pf-agente')!;
 
+test('CFO-PMMA: a conclusão do Texto I sustenta o gabarito de interpretação', () => {
+  const caderno = CADERNOS_COMPLETOS_DATA.find(c => c.concursoId === 'cfo-pmma')!;
+  const item = caderno.questoes.find(q => q.id === 'cad-cfo-q1')!;
+  const texto = caderno.textosBase.find(t => t.id === item.textoBaseId)!;
+  const resposta = item.alternativas!.find(a => a.letra === item.gabaritoOficial)!;
+  for (const termo of ['exemplo', 'legalidade', 'devido processo legal', 'compreensão']) {
+    assert.ok(resposta.texto.includes(termo));
+    assert.ok(texto.paragrafos.at(-1)!.includes(termo));
+  }
+});
+
 test('ADI 6.595: questão, lei seca e espelhos distinguem a lei histórica do julgamento', () => {
   const item = QUESTOES_DATA.find(q => q.id === 'mil-dm-02')!;
   assert.match(item.enunciado, /improcedente/);

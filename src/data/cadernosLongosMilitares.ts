@@ -27,7 +27,7 @@ export const CADERNOS_COMPLETOS_MILITARES: CadernoCompletoOficial[] = [
         categoria: 'PORTUGUES',
         paragrafos: [
           'A formação contemporânea do oficialato militar exige que o domínio técnico-operacional caminhe lado a lado com o rigor jurídico e a capacidade analítica. Comandar um pelotão em cenários urbanos complexos não se resume à imposição formal de ordens: demanda compreensão precisa das normas constitucionais, equilíbrio emocional e aptidão para mensurar riscos sob pressão.',
-          'Sob a égide da Lei Orgânica Nacional das Polícias Militares e dos Corpos de Bombeiros Militares (Lei nº 14.751/2023), consolidou-se a diretriz de valorização da educação superior e da defesa dos direitos humanos como pilares permanentes das corporações estaduais. A autoridade militar legítima exige respeito à legalidade e ao devido processo. Na ADI 6.595, o STF declarou a Lei nº 13.967/2019 inconstitucional por vícios formais e materiais.',
+          'A Lei Orgânica Nacional das Polícias Militares e dos Corpos de Bombeiros Militares (Lei nº 14.751/2023) inclui entre seus princípios a legalidade e o respeito aos direitos humanos. Ao exigir da tropa o cumprimento da lei, o oficial deve dar o exemplo. A autoridade militar legítima decorre do exemplo, da legalidade e do devido processo legal, orientados pela compreensão das normas constitucionais.',
         ],
       },
       {
