@@ -118,9 +118,10 @@ export function sanitizarQuestoesRecortadasImportadas(lista: unknown): Questao[]
     const letrasValidas = alternativas.map((a) => a.letra);
     const gabRaw =
       typeof q.gabaritoOficial === 'string'
-        ? q.gabaritoOficial.trim().toUpperCase().slice(0, 1)
+        ? q.gabaritoOficial.trim().toUpperCase()
         : '';
-    const gabaritoOficial = letrasValidas.includes(gabRaw) ? gabRaw : letrasValidas[0];
+    if (!letrasValidas.includes(gabRaw) || new Set(letrasValidas).size !== letrasValidas.length) continue;
+    const gabaritoOficial = gabRaw;
 
     const concursoAlvoRaw = Array.isArray(q.concursoAlvo)
       ? q.concursoAlvo.filter(
@@ -145,7 +146,7 @@ export function sanitizarQuestoesRecortadasImportadas(lista: unknown): Questao[]
 
     sanitizadas.push({
       id: q.id.trim().slice(0, 120),
-      tipo: q.tipo === 'REAL' || q.tipo === 'ADAPTADA' || q.tipo === 'INEDITA' ? q.tipo : 'REAL',
+      tipo: q.tipo === 'INEDITA' ? 'INEDITA' : 'ADAPTADA',
       concursoAlvo,
       formato: q.formato === 'CERTO_ERRADO' ? 'CERTO_ERRADO' : 'MULTIPLA_ESCOLHA',
       enunciado: q.enunciado.trim().slice(0, 8000),

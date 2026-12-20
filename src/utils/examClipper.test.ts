@@ -10,6 +10,20 @@ import {
   EXEMPLO_GABARITO_ORIGINAL,
 } from './examClipper';
 import { QUESTOES_DATA } from '../data/questoes';
+import { sanitizarQuestoesRecortadasImportadas } from './urlSecurity';
+
+test('recorte sem gabarito não assume a primeira letra nem certifica procedência', () => {
+  const itens = recortarTextoDeProvaOriginal(EXEMPLO_CADERNO_ORIGINAL, {
+    banca: 'FGV', concursoOrigem: 'Exemplo', cargoOrigem: 'Teste', ano: 2024,
+    disciplinaNome: 'Português', concursoAlvo: 'pcma-investigador',
+  });
+  assert.equal(itens[0].gabaritoOficial, '');
+  assert.equal(itens[0].tipo, 'ADAPTADA');
+  assert.equal(itens[0].fonteOficialUrl, '');
+  assert.equal(sanitizarQuestoesRecortadasImportadas([itens[0]]).length, 0);
+  const [importada] = sanitizarQuestoesRecortadasImportadas([{ ...itens[0], tipo: 'REAL', gabaritoOficial: 'B' }]);
+  assert.equal(importada.tipo, 'ADAPTADA');
+});
 
 test('extrairGabaritoMapa: interpreta múltiplos formatos de chave de gabarito', () => {
   const mapa = extrairGabaritoMapa('1-B, 2: C; 3) Errado, Q4 = D');

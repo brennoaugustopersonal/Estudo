@@ -236,15 +236,12 @@ export function recortarTextoDeProvaOriginal(
 
     if (!enunciado || enunciado.length < 10) return;
 
-    const gabaritoFinal =
-      gabaritoInline ||
-      gabaritoMapa[numeroOriginal] ||
-      gabaritoMapa[idx + 1] ||
-      alternativasFinais[0].letra;
+    const informado = gabaritoInline || gabaritoMapa[numeroOriginal];
+    const gabaritoFinal = alternativasFinais.some(a => a.letra === informado) ? informado : '';
 
     questoes.push({
       id: `recorte-${slugify(meta.banca)}-${meta.ano}-${numeroOriginal}-${timestamp}-${idx}`,
-      tipo: 'REAL',
+      tipo: 'ADAPTADA',
       concursoAlvo: [meta.concursoAlvo],
       formato,
       banca: meta.banca.trim() || 'Banca Original',
@@ -255,21 +252,21 @@ export function recortarTextoDeProvaOriginal(
       disciplinaId,
       disciplinaNome: meta.disciplinaNome.trim() || 'Conhecimentos Gerais',
       topicoId: `recorte-${disciplinaId}`,
-      topicoNome: `Recorte Original · ${meta.concursoOrigem || 'Caderno'}`,
-      textoBase: idx === 0 ? textoBaseCompartilhado : undefined,
+      topicoNome: `Recorte pessoal · ${meta.concursoOrigem || 'Caderno'}`,
+      textoBase: textoBaseCompartilhado,
       enunciado,
       alternativas: alternativasFinais,
       gabaritoOficial: gabaritoFinal,
-      explicacao: `Questão recortada diretamente do caderno original (${meta.concursoOrigem} - ${meta.banca}, ${meta.ano}, item nº ${numeroOriginal}). Gabarito registrado: ${gabaritoFinal}.`,
-      conceitoChave: `Recorte fiel de prova oficial (${meta.banca} · ${meta.ano}).`,
-      padraoCobranca: `Estrutura original do caderno ${meta.banca}.`,
-      padraoErroExplorado: 'Análise direta dos distratores do caderno oficial.',
+      explicacao: 'Recorte pessoal sem comentário verificado. Confira o gabarito no documento de origem.',
+      conceitoChave: meta.disciplinaNome,
+      padraoCobranca: `Referência informada: ${meta.banca}.`,
+      padraoErroExplorado: 'Compare cada alternativa com o texto de apoio.',
       armadilhaIdentificada: 'Verifique a literalidade e os comandos do enunciado original.',
       estrategiaResolucao: 'Use a ferramenta de riscar alternativas para eliminar distratores antes de marcar.',
       nivelDificuldade: 'Médio',
       statusLegislacao: 'VIGENTE',
-      fonteOficialUrl: meta.fonteOficialUrl || 'https://www.cebraspe.org.br',
-      fonteNome: meta.fonteNome || `Recorte Original · ${meta.concursoOrigem} (${meta.ano})`,
+      fonteOficialUrl: meta.fonteOficialUrl || '',
+      fonteNome: meta.fonteNome || `Recorte pessoal · ${meta.concursoOrigem} (${meta.ano})`,
     });
   });
 

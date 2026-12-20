@@ -143,7 +143,7 @@ export const RecortadorProvaPanel: React.FC<RecortadorProvaPanelProps> = ({
         const fontesNormalizadas: FonteWeb[] = fontesBrutas
           .filter((f: any) => f && f.url)
           .map((f: any) => ({
-            titulo: f.titulo || f.title || 'Fonte Oficial Web',
+            titulo: f.titulo || f.title || 'Referência da pesquisa',
             url: f.url,
           }));
 
@@ -164,7 +164,7 @@ export const RecortadorProvaPanel: React.FC<RecortadorProvaPanelProps> = ({
     setErro(null);
     setAvisoSucesso(null);
     setBanca('CEBRASPE / CESPE');
-    setOrgao('Caderno Misto Oficial (PCMA / SETRAN / GMI)');
+    setOrgao('Exemplo misto (PCMA / SETRAN / GMI)');
     setCargo('Investigador / Agente / Guarda');
     setAno('2019');
     setDisciplina('Legislação & Processo Penal');
@@ -200,7 +200,7 @@ export const RecortadorProvaPanel: React.FC<RecortadorProvaPanelProps> = ({
     setAvisoSucesso(null);
 
     if (!textoBruto.trim()) {
-      setErro('Cole o texto do caderno de prova (ou clique em "Carregar Exemplo de Caderno Real") antes de recortar.');
+      setErro('Cole o texto do caderno ou carregue um exemplo antes de recortar.');
       return;
     }
 
@@ -243,9 +243,11 @@ export const RecortadorProvaPanel: React.FC<RecortadorProvaPanelProps> = ({
   };
 
   const questoesEscolhidas = previaQuestoes.filter((q) => idsSelecionados.includes(q.id));
+  const semGabarito = questoesEscolhidas.some(q => !q.alternativas?.some(a => a.letra === q.gabaritoOficial));
+  const podeSalvar = questoesEscolhidas.length > 0 && !semGabarito;
 
   const handleSalvarNoBanco = () => {
-    if (questoesEscolhidas.length === 0) return;
+    if (!podeSalvar) return;
     adicionarQuestoesRecortadas(questoesEscolhidas);
     setAvisoSucesso(
       `${questoesEscolhidas.length} ${questoesEscolhidas.length === 1 ? 'questão salva' : 'questões salvas'} no seu banco pessoal. Elas já estão disponíveis em Simulados e Questões.`
@@ -253,7 +255,7 @@ export const RecortadorProvaPanel: React.FC<RecortadorProvaPanelProps> = ({
   };
 
   const handleSalvarEIniciar = () => {
-    if (questoesEscolhidas.length === 0) return;
+    if (!podeSalvar) return;
     adicionarQuestoesRecortadas(questoesEscolhidas);
     const titulo = `${orgao.trim() || 'Caderno Recortado'} · ${bancaEfetiva} (${ano || 'Original'})`;
     onIniciarSimuladoRecortado(questoesEscolhidas, titulo);
@@ -271,7 +273,7 @@ export const RecortadorProvaPanel: React.FC<RecortadorProvaPanelProps> = ({
             <span className="text-[11px] font-semibold text-slate-500 uppercase tracking-wider block dark:text-[#9898a6]">
               {modo === 'PESQUISAR'
                 ? 'Pesquisa Assistida em Fontes Públicas & Recorte Estruturado'
-                : 'Recorte Fiel de Caderno Original (PDF / Site de Prova)'}
+                : 'Recorte pessoal de questões'}
             </span>
             <h2 className="text-lg font-bold text-slate-900 dark:text-[#e6e6eb]">
               {modo === 'PESQUISAR'
@@ -280,7 +282,7 @@ export const RecortadorProvaPanel: React.FC<RecortadorProvaPanelProps> = ({
             </h2>
             <p className="text-xs text-slate-600 max-w-2xl dark:text-[#b4b4c2]">
               {modo === 'PESQUISAR'
-                ? 'Escolha qualquer banca examinadora, concurso, ano e matéria. O sistema pesquisa referências reais na web, recorta os itens no formato original e gera um simulado interativo.'
+                ? 'A IA pesquisa referências e monta itens adaptados para treino. Confira o enunciado e o gabarito antes de salvar.'
                 : 'Copie questões diretamente de um PDF ou página oficial de prova, cole abaixo com o gabarito e o recortador separa automaticamente texto-base, numeração original, enunciado e alternativas.'}
             </p>
           </div>
@@ -303,7 +305,7 @@ export const RecortadorProvaPanel: React.FC<RecortadorProvaPanelProps> = ({
                 className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-semibold text-slate-800 bg-slate-100 hover:bg-slate-200 border border-slate-200 rounded-lg transition-colors whitespace-nowrap cursor-pointer dark:text-[#dcdce4] dark:bg-[#14141c] dark:hover:bg-[#23232c] dark:border-[#1b1b22]"
               >
                 <ClipboardPaste className="w-3.5 h-3.5" />
-                <span>Carregar Exemplo de Caderno Real</span>
+                <span>Carregar exemplo de treino</span>
               </button>
             </div>
           )}
@@ -507,7 +509,7 @@ export const RecortadorProvaPanel: React.FC<RecortadorProvaPanelProps> = ({
         <div className="pt-2 border-t border-slate-100 flex items-center justify-between gap-3 dark:border-[#1b1b22]">
           <span className="text-[11px] text-slate-500 dark:text-[#9898a6]">
             {modo === 'PESQUISAR'
-              ? 'Usa busca na web para localizar itens oficiais e estrutura o caderno para simulação.'
+              ? 'A busca na web não certifica o conteúdo como oficial.'
               : 'Suporta múltipla escolha (A–E), Certo/Errado, texto-base e gabarito em lote ou inline.'}
           </span>
           <button
@@ -543,11 +545,11 @@ export const RecortadorProvaPanel: React.FC<RecortadorProvaPanelProps> = ({
               <h3 className="text-base font-bold text-slate-900 flex items-center gap-2 dark:text-[#e6e6eb]">
                 <FileText className="w-4 h-4 text-slate-700 dark:text-[#cfcfd8]" />
                 <span>
-                  Prévia do Recorte Original ({idsSelecionados.length} de {previaQuestoes.length} selecionadas)
+                  Prévia de treino ({idsSelecionados.length} de {previaQuestoes.length} selecionadas)
                 </span>
               </h3>
               <p className="text-xs text-slate-500 mt-0.5 dark:text-[#9898a6]">
-                Revise o enunciado, confira ou ajuste o gabarito de cada item e inicie o simulado interativo.
+                {semGabarito ? 'Defina o gabarito de cada item selecionado ou desmarque os itens sem resposta.' : 'Recortes não certificados. Confira cada resposta antes de salvar.'}
               </p>
             </div>
 
@@ -555,7 +557,7 @@ export const RecortadorProvaPanel: React.FC<RecortadorProvaPanelProps> = ({
               <button
                 type="button"
                 onClick={handleSalvarNoBanco}
-                disabled={questoesEscolhidas.length === 0}
+                disabled={!podeSalvar}
                 className="px-3.5 py-2 text-xs font-semibold text-slate-800 bg-slate-100 hover:bg-slate-200 disabled:opacity-40 rounded-lg inline-flex items-center gap-1.5 whitespace-nowrap cursor-pointer dark:text-[#dcdce4] dark:bg-[#14141c] dark:hover:bg-[#23232c]"
               >
                 <Save className="w-3.5 h-3.5" />
@@ -564,7 +566,7 @@ export const RecortadorProvaPanel: React.FC<RecortadorProvaPanelProps> = ({
               <button
                 type="button"
                 onClick={handleSalvarEIniciar}
-                disabled={questoesEscolhidas.length === 0}
+                disabled={!podeSalvar}
                 className="px-4 py-2 text-xs font-bold text-white bg-orange-600 hover:bg-orange-700 disabled:opacity-40 rounded-lg inline-flex items-center gap-1.5 whitespace-nowrap cursor-pointer"
               >
                 <Play className="w-3.5 h-3.5" />
@@ -648,6 +650,7 @@ export const RecortadorProvaPanel: React.FC<RecortadorProvaPanelProps> = ({
                         onChange={(e) => alterarGabaritoPrevia(q.id, e.target.value)}
                         className="px-2 py-1 text-xs font-bold font-mono rounded border border-slate-300 bg-white text-emerald-800 dark:border-[#23232c] dark:bg-[#0b0b0f] dark:text-emerald-300"
                       >
+                        <option value="">Definir</option>
                         {(q.alternativas || []).map((alt) => (
                           <option key={alt.letra} value={alt.letra}>
                             {alt.letra}
