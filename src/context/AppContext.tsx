@@ -423,13 +423,13 @@ export const AppProvider: React.FC<{ children: React.ReactNode; uid: string }> =
   const hidratarProgresso = React.useCallback((remoto: ProgressoCompacto) => {
     if (versao.substituirResumo) return;
     if (remoto.geracao !== versao.geracao) {
-      if (!alunoNovo.current) localStorage.setItem(chaveRecuperacao, backupAtual.current());
+      localStorage.setItem(chaveRecuperacao, backupAtual.current());
       limparHistorico(true);
       setVersao({ geracao: remoto.geracao, substituirResumo: false });
       setXpTotal(remoto.xpTotal);
       setTopicosEstudados(remoto.topicosEstudados);
       setQuestoesFavoritas(remoto.questoesFavoritas);
-      setProgressoLeiSeca({ ...PROGRESSO_LEI_SECA_PADRAO, artigosLidos: remoto.artigosLidos });
+      setProgressoLeiSeca(atual => ({ ...atual, artigosLidos: remoto.artigosLidos }));
       if (remoto.concursoAtivoId) setConcursoAtivoId(remoto.concursoAtivoId);
       return;
     }
