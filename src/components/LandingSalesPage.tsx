@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import {
   Shield,
   Flame,
@@ -65,14 +65,48 @@ export const LandingSalesPage: React.FC<LandingSalesPageProps> = ({
   const [faqAberta, setFaqAberta] = useState<number | null>(0);
   const [regiaoPreview, setRegiaoPreview] = useState<string>('Nacional');
   const [modalLegal, setModalLegal] = useState<'termos' | 'privacidade' | null>(null);
+  const legalModalRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
     if (!modalLegal) return;
+    const prevActive = document.activeElement as HTMLElement | null;
+    const container = legalModalRef.current;
+    const getFocusable = () =>
+      container
+        ? Array.from(
+            container.querySelectorAll<HTMLElement>(
+              'button:not([disabled]), [href], input:not([disabled]), [tabindex]:not([tabindex="-1"])'
+            )
+          )
+        : [];
+
+    const initialFocusables = getFocusable();
+    initialFocusables[0]?.focus();
+
     const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') setModalLegal(null);
+      if (e.key === 'Escape') {
+        setModalLegal(null);
+        return;
+      }
+      if (e.key === 'Tab') {
+        const focusables = getFocusable();
+        if (focusables.length === 0) return;
+        const first = focusables[0];
+        const last = focusables[focusables.length - 1];
+        if (e.shiftKey && document.activeElement === first) {
+          e.preventDefault();
+          last.focus();
+        } else if (!e.shiftKey && document.activeElement === last) {
+          e.preventDefault();
+          first.focus();
+        }
+      }
     };
     window.addEventListener('keydown', onKeyDown);
-    return () => window.removeEventListener('keydown', onKeyDown);
+    return () => {
+      window.removeEventListener('keydown', onKeyDown);
+      prevActive?.focus?.();
+    };
   }, [modalLegal]);
 
   const idsMilitaresSet = new Set<string>(CARREIRAS_MILITARES_IDS);
@@ -526,7 +560,10 @@ export const LandingSalesPage: React.FC<LandingSalesPageProps> = ({
             if (e.target === e.currentTarget) setModalLegal(null);
           }}
         >
-          <div className="w-full max-w-lg max-h-[82vh] overflow-y-auto bg-white dark:bg-[#121218] border border-slate-200 dark:border-[#23232c] rounded-2xl shadow-2xl p-6 space-y-4">
+          <div
+            ref={legalModalRef}
+            className="w-full max-w-lg max-h-[82vh] overflow-y-auto bg-white dark:bg-[#121218] border border-slate-200 dark:border-[#23232c] rounded-2xl shadow-2xl p-6 space-y-4 animate-modal-enter"
+          >
             <div className="flex items-center justify-between gap-3 border-b border-slate-100 dark:border-[#1b1b22] pb-3">
               <h2 id="legal-modal-titulo" className="text-base font-bold text-slate-900 dark:text-[#e6e6eb]">
                 {modalLegal === 'termos' ? 'Termos de Uso — MetaConcursos' : 'Política de Privacidade e LGPD'}
