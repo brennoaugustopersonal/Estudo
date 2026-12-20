@@ -47,79 +47,84 @@ const EVENTOS_STRIPE_RELEVANTES = new Set([
 app.post(
   '/api/billing/webhook/stripe',
   express.raw({ type: 'application/json', limit: '128kb' }),
-  async (req: Request, res: Response) => {
-    const secret = process.env.STRIPE_WEBHOOK_SECRET || '';
-    const sigHeader = String(req.headers['stripe-signature'] || '');
-    if (!secret || !sigHeader || !Buffer.isBuffer(req.body)) {
-      return res.status(401).json({ error: 'Assinatura Stripe ausente ou webhook não configurado.' });
-    }
-
-    const parts: Record<string, string[]> = {};
-    for (const piece of sigHeader.split(',')) {
-      const idx = piece.indexOf('=');
-      if (idx === -1) continue;
-      const k = piece.slice(0, idx).trim();
-      const v = piece.slice(idx + 1).trim();
-      if (!parts[k]) parts[k] = [];
-      parts[k].push(v);
-    }
-
-    const ts = parts.t?.[0] || '';
-    const assinaturas = parts.v1 || [];
-    const tsNum = Number(ts);
-    if (!ts || !Number.isFinite(tsNum) || assinaturas.length === 0) {
-      return res.status(401).json({ error: 'Cabeçalho Stripe-Signature inválido.' });
-    }
-
-    // Proteção contra replay attack: tolerância de 5 minutos
-    const agoraSeg = Math.floor(Date.now() / 1000);
-    if (Math.abs(agoraSeg - tsNum) > 300) {
-      return res.status(401).json({ error: 'Assinatura Stripe expirada.' });
-    }
-
-    const signedPayload = `${ts}.${req.body.toString('utf8')}`;
-    const expected = crypto.createHmac('sha256', secret).update(signedPayload).digest('hex');
-    const valido = assinaturas.some((sig) => comparacaoSegura(expected, sig));
-
-    if (!valido) {
-      return res.status(401).json({ error: 'Assinatura HMAC Stripe inválida.' });
-    }
-
-    let event: { id?: string; type?: string; data?: { object?: Record<string, unknown> } };
+  async (req: Request, res: Response, next: NextFunction) => {
     try {
-      event = JSON.parse(req.body.toString('utf8'));
-    } catch {
-      return res.status(400).json({ error: 'Payload Stripe JSON inválido.' });
-    }
+      const secret = process.env.STRIPE_WEBHOOK_SECRET || '';
+      const sigHeader = String(req.headers['stripe-signature'] || '');
+      if (!secret || !sigHeader || !Buffer.isBuffer(req.body)) {
+        return res.status(401).json({ error: 'Assinatura Stripe ausente ou webhook não configurado.' });
+      }
 
-    const eventId = String(event.id || '');
-    if (eventId && webhooksProcessados.has(`stripe:${eventId}`)) {
-      return res.json({ received: true, duplicate: true });
-    }
+      const parts: Record<string, string[]> = Object.create(null);
+      for (const piece of sigHeader.split(',')) {
+        const idx = piece.indexOf('=');
+        if (idx === -1) continue;
+        const k = piece.slice(0, idx).trim();
+        const v = piece.slice(idx + 1).trim();
+        if (!k) continue;
+        if (!parts[k]) parts[k] = [];
+        parts[k].push(v);
+      }
 
-    const eventType = String(event.type || 'unknown');
-    let synced = false;
-    if (EVENTOS_STRIPE_RELEVANTES.has(eventType)) {
-      console.log('Webhook Stripe relevante autenticado:', eventType, eventId);
-      const atualizacao = extrairAtualizacaoAssinaturaStripe(event);
-      const firestoreConfig = obterConfigFirestoreAdmin();
-      if (atualizacao && firestoreConfig) {
-        try {
-          const resultado = await sincronizarAssinaturaFirestoreViaRest(atualizacao, firestoreConfig);
-          synced = resultado.synced;
-        } catch (err: any) {
-          console.error('Falha ao sincronizar webhook Stripe no Firestore:', err?.message || err);
-          return res.status(500).json({ error: 'Falha temporária ao sincronizar assinatura.' });
+      const ts = parts.t?.[0] || '';
+      const assinaturas = parts.v1 || [];
+      const tsNum = Number(ts);
+      if (!ts || !Number.isFinite(tsNum) || assinaturas.length === 0) {
+        return res.status(401).json({ error: 'Cabeçalho Stripe-Signature inválido.' });
+      }
+
+      // Proteção contra replay attack: tolerância de 5 minutos
+      const agoraSeg = Math.floor(Date.now() / 1000);
+      if (Math.abs(agoraSeg - tsNum) > 300) {
+        return res.status(401).json({ error: 'Assinatura Stripe expirada.' });
+      }
+
+      const signedPayload = `${ts}.${req.body.toString('utf8')}`;
+      const expected = crypto.createHmac('sha256', secret).update(signedPayload).digest('hex');
+      const valido = assinaturas.some((sig) => comparacaoSegura(expected, sig));
+
+      if (!valido) {
+        return res.status(401).json({ error: 'Assinatura HMAC Stripe inválida.' });
+      }
+
+      let event: { id?: string; type?: string; created?: number; data?: { object?: Record<string, unknown> } };
+      try {
+        event = JSON.parse(req.body.toString('utf8'));
+      } catch {
+        return res.status(400).json({ error: 'Payload Stripe JSON inválido.' });
+      }
+
+      const eventId = String(event.id || '');
+      if (eventId && webhooksProcessados.has(`stripe:${eventId}`)) {
+        return res.json({ received: true, duplicate: true });
+      }
+
+      const eventType = String(event.type || 'unknown');
+      let synced = false;
+      if (EVENTOS_STRIPE_RELEVANTES.has(eventType)) {
+        console.log('Webhook Stripe relevante autenticado:', eventType, eventId);
+        const atualizacao = extrairAtualizacaoAssinaturaStripe(event);
+        const firestoreConfig = obterConfigFirestoreAdmin();
+        if (atualizacao && firestoreConfig) {
+          try {
+            const resultado = await sincronizarAssinaturaFirestoreViaRest(atualizacao, firestoreConfig);
+            synced = resultado.synced;
+          } catch (err: any) {
+            console.error('Falha ao sincronizar webhook Stripe no Firestore:', err?.message || err);
+            return res.status(500).json({ error: 'Falha temporária ao sincronizar assinatura.' });
+          }
         }
       }
-    }
 
-    if (eventId) {
-      webhooksProcessados.add(`stripe:${eventId}`);
-      if (webhooksProcessados.size > 2000) webhooksProcessados.clear();
-    }
+      if (eventId) {
+        webhooksProcessados.add(`stripe:${eventId}`);
+        if (webhooksProcessados.size > 2000) webhooksProcessados.clear();
+      }
 
-    return res.json({ received: true, type: eventType, synced });
+      return res.json({ received: true, type: eventType, synced });
+    } catch (err) {
+      return next(err);
+    }
   }
 );
 
