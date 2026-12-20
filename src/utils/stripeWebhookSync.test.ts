@@ -378,3 +378,37 @@ test('checkout de cartao incompleto nao bloqueia teste gratis ativo', () => {
   assert.equal(decisao.aplicar, false);
   assert.equal(decisao.reason, 'preserved_active_trial');
 });
+
+test('confirmacao atrasada nao reativa assinatura ja cancelada posteriormente', () => {
+  const agora = new Date('2026-06-10T12:10:00.000Z');
+  const ativacaoAtrasada = extrairAtualizacaoAssinaturaStripe(
+    {
+      id: 'evt_pay_old',
+      type: 'invoice.payment_succeeded',
+      created: Math.floor(new Date('2026-06-10T12:00:00.000Z').getTime() / 1000),
+      data: {
+        object: {
+          subscription: 'sub_cancelada',
+          customer: 'cus_123',
+          subscription_details: { metadata: { uid: 'uid_abc', planId: 'mensal' } },
+          lines: { data: [{ period: { end: Math.floor(new Date('2026-07-10T12:00:00.000Z').getTime() / 1000) } }] },
+        },
+      },
+    },
+    agora
+  );
+  assert.ok(ativacaoAtrasada);
+
+  const decisao = avaliarAplicacaoWebhook(
+    ativacaoAtrasada,
+    {
+      status: { stringValue: 'canceled' },
+      gatewayProvider: { stringValue: 'stripe' },
+      gatewaySubscriptionId: { stringValue: 'sub_cancelada' },
+      lastStripeEventAt: { timestampValue: '2026-06-10T12:05:00.000Z' },
+    },
+    agora
+  );
+  assert.equal(decisao.aplicar, false);
+  assert.equal(decisao.reason, 'stale_activation_after_cancel');
+});
