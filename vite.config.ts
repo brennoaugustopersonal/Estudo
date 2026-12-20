@@ -1,14 +1,54 @@
 import tailwindcss from '@tailwindcss/vite';
 import react from '@vitejs/plugin-react';
 import path from 'path';
-import {defineConfig} from 'vite';
+import {readdirSync} from 'node:fs';
+import {tsImport} from 'tsx/esm/api';
+import {defineConfig, type Plugin} from 'vite';
 import {VitePWA} from 'vite-plugin-pwa';
+import {CACHE_MODULOS, CACHE_PROVAS} from './src/utils/pacotesOffline.ts';
 
-export default defineConfig(() => {
+export default defineConfig(async () => {
+  const {resumoPainel} = await tsImport('./src/utils/resumoPainel.ts', import.meta.url);
+  const modulosOpcionais = new Set<string>();
   return {
+    define: {
+      __RESUMO_PAINEL__: JSON.stringify(resumoPainel),
+    },
     plugins: [
       react(),
       tailwindcss(),
+      {
+        name: 'pacotes-offline',
+        apply: 'build',
+        generateBundle(_, bundle) {
+          // O painel e todos os seus imports estáticos devem abrir na primeira visita offline.
+          const essenciais = new Set<string>();
+          function incluir(nome: string) {
+            const arquivo = bundle[nome];
+            if (essenciais.has(nome) || arquivo?.type !== 'chunk') return;
+            essenciais.add(nome);
+            arquivo.imports.forEach(incluir);
+          }
+          for (const arquivo of Object.values(bundle)) {
+            if (arquivo.type === 'chunk' && (arquivo.isEntry ||
+                ['PerformanceDashboard', 'PerformanceChartsSection'].includes(arquivo.name))) {
+              incluir(arquivo.fileName);
+            }
+          }
+          modulosOpcionais.clear();
+          for (const nome of Object.keys(bundle)) {
+            if (nome.endsWith('.js') && !essenciais.has(nome)) modulosOpcionais.add(nome);
+          }
+          const provas = readdirSync('public/provas', {recursive: true, encoding: 'utf8'})
+            .filter((nome) => /\.(png|jpe?g|webp|svg)$/i.test(nome))
+            .map((nome) => 'provas/' + nome.split(path.sep).join('/'));
+          this.emitFile({
+            type: 'asset',
+            fileName: 'pacotes-offline.json',
+            source: JSON.stringify({estudo: [...modulosOpcionais], provas}),
+          });
+        },
+      } satisfies Plugin,
       VitePWA({
         registerType: 'autoUpdate',
         includeAssets: ['favicon.ico', 'icon.svg', 'apple-touch-icon.png'],
@@ -47,14 +87,26 @@ export default defineConfig(() => {
         },
         workbox: {
           maximumFileSizeToCacheInBytes: 10 * 1024 * 1024,
-          globPatterns: ['**/*.{js,css,html,ico,png,svg,woff,woff2}'],
+          globPatterns: ['**/*.{js,css,html,ico,png,svg,woff,woff2}', 'pacotes-offline.json'],
           globIgnores: ['provas/**'],
+          manifestTransforms: [async (entradas) => ({
+            manifest: entradas.filter(({url}) => !modulosOpcionais.has(url)),
+          })],
           runtimeCaching: [
             {
-              urlPattern: /\/provas\/.+\.(png|jpg|jpeg|webp|svg)$/i,
+              urlPattern: ({sameOrigin, url}) => sameOrigin && /^\/assets\/.+\.js$/.test(url.pathname),
               handler: 'CacheFirst',
               options: {
-                cacheName: 'provas-images-cache',
+                cacheName: CACHE_MODULOS,
+                expiration: {maxEntries: 100},
+                cacheableResponse: {statuses: [200]},
+              },
+            },
+            {
+              urlPattern: ({sameOrigin, url}) => sameOrigin && /^\/provas\/.+\.(png|jpe?g|webp|svg)$/i.test(url.pathname),
+              handler: 'CacheFirst',
+              options: {
+                cacheName: CACHE_PROVAS,
                 expiration: {
                   maxEntries: 250,
                   maxAgeSeconds: 60 * 60 * 24 * 30,

@@ -3,7 +3,9 @@ import { useApp } from '../context/AppContext';
 import { CONCURSOS_DATA } from '../data/concursos';
 import { normalizarNomeBanca } from '../utils/examClipper';
 import { sanitizarUrlExterna } from '../utils/urlSecurity';
-import { Questao, GrauConfiancaUsuario, TipoErroClassificacao } from '../types';
+import type { ConcursoId, Questao, GrauConfiancaUsuario, TipoErroClassificacao } from '../types';
+import { criarBuscaQuestoes, filtrarEstadoDaSessao } from '../utils/filtrosQuestoes';
+import { ignorarAtalhoQuestao } from '../utils/atalhosQuestoes';
 import {
   ExternalLink,
   CheckCircle2,
@@ -30,10 +32,7 @@ import {
   obterMetaRitmo,
   type RegistroTempoItem,
 } from '../utils/tempoQuestoes';
-import {
-  filtrarQuestoesPorEstadoEstudo,
-  type FiltroEstadoQuestao,
-} from '../utils/simuladoQuestoesIntelligence';
+import type { FiltroEstadoQuestao } from '../utils/simuladoQuestoesIntelligence';
 
 export const QuestionSolverView: React.FC = () => {
   const {
@@ -94,6 +93,8 @@ export const QuestionSolverView: React.FC = () => {
     if (questaoFocadaId) {
       const qAlvo = todasQuestoes.find((q) => q.id === questaoFocadaId);
       if (qAlvo) {
+        setFiltroEstado('TODOS');
+        setIdsMantidosNoFiltroEstado([]);
         setFiltroConcurso('TODOS');
         setFiltroBanca('TODAS');
         setFiltroTipo('TODOS');
@@ -104,8 +105,8 @@ export const QuestionSolverView: React.FC = () => {
           (q) => q.id === questaoFocadaId
         );
         setIndiceQuestao(idx >= 0 ? idx : 0);
+        setQuestaoFocadaId(null);
       }
-      setQuestaoFocadaId(null);
     }
   }, [questaoFocadaId, setQuestaoFocadaId, todasQuestoes]);
 
@@ -130,44 +131,22 @@ export const QuestionSolverView: React.FC = () => {
     [todasQuestoes]
   );
 
-  // Lista filtrada memoizada para suportar 5.000+ questões sem lag
+  const buscar = useMemo(criarBuscaQuestoes, []);
+  const questoesPorEstado = useMemo(
+    () => filtrarEstadoDaSessao(todasQuestoes, tentativas, filtroEstado, idsMantidosNoFiltroEstado),
+    [todasQuestoes, tentativas, filtroEstado, idsMantidosNoFiltroEstado]
+  );
+  const baseBusca = useMemo(
+    () => questoesPorEstado.filter((q) =>
+      (filtroConcurso === 'TODOS' || q.concursoAlvo.includes(filtroConcurso as ConcursoId)) &&
+      (filtroTipo === 'TODOS' || q.tipo === filtroTipo) &&
+      (filtroDisciplina === 'TODAS' || q.disciplinaId === filtroDisciplina) &&
+      (filtroBanca === 'TODAS' || normalizarNomeBanca(q.banca) === filtroBanca)
+    ),
+    [questoesPorEstado, filtroConcurso, filtroTipo, filtroDisciplina, filtroBanca]
+  );
   const questoesFiltradas = useMemo(() => {
-    const termoNorm = termoBusca
-      .normalize('NFD')
-      .replace(/[\u0300-\u036f]/g, '')
-      .trim()
-      .toLowerCase();
-
-    const base = todasQuestoes.filter((q) => {
-      if (filtroConcurso !== 'TODOS' && !q.concursoAlvo.includes(filtroConcurso as any)) {
-        return false;
-      }
-      if (filtroBanca !== 'TODAS' && normalizarNomeBanca(q.banca) !== filtroBanca) {
-        return false;
-      }
-      if (filtroTipo !== 'TODOS' && q.tipo !== filtroTipo) {
-        return false;
-      }
-      if (filtroDisciplina !== 'TODAS' && q.disciplinaId !== filtroDisciplina) {
-        return false;
-      }
-      if (termoNorm) {
-        const alvo = `${q.enunciado} ${q.topicoNome} ${q.conceitoChave} ${q.concursoOrigem}`
-          .normalize('NFD')
-          .replace(/[\u0300-\u036f]/g, '')
-          .toLowerCase();
-        if (!alvo.includes(termoNorm)) return false;
-      }
-      return true;
-    });
-
-    const idsMantidos = new Set(idsMantidosNoFiltroEstado);
-    const filtradasPorEstado = filtrarQuestoesPorEstadoEstudo(base, tentativas, filtroEstado);
-    const idsFiltradasEstado = new Set(filtradasPorEstado.map((f) => f.id));
-    const filtradasComSessao =
-      (filtroEstado === 'NAO_RESOLVIDAS' || filtroEstado === 'ERRADAS_RECENTES') && idsMantidos.size > 0
-        ? base.filter((q) => idsMantidos.has(q.id) || idsFiltradasEstado.has(q.id))
-        : filtradasPorEstado;
+    const filtradasComSessao = buscar(baseBusca, termoBusca);
     if (sementeEmbaralhar === 0) return filtradasComSessao;
 
     const copia = [...filtradasComSessao];
@@ -180,18 +159,7 @@ export const QuestionSolverView: React.FC = () => {
       copia[j] = tmp;
     }
     return copia;
-  }, [
-    todasQuestoes,
-    tentativas,
-    idsMantidosNoFiltroEstado,
-    filtroConcurso,
-    filtroBanca,
-    filtroTipo,
-    filtroEstado,
-    filtroDisciplina,
-    termoBusca,
-    sementeEmbaralhar,
-  ]);
+  }, [buscar, baseBusca, termoBusca, sementeEmbaralhar]);
 
   const indiceSeguro = Math.min(indiceQuestao, Math.max(0, questoesFiltradas.length - 1));
   const questaoAtual: Questao | undefined = questoesFiltradas[indiceSeguro];
@@ -230,32 +198,17 @@ export const QuestionSolverView: React.FC = () => {
   // Atalho global "F" para entrar no Modo Imersivo quando não estiver digitando
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
-      if (modoImersivo) return;
-      const target = e.target as HTMLElement | null;
-      if (
-        target &&
-        (target.tagName === 'INPUT' ||
-          target.tagName === 'TEXTAREA' ||
-          target.tagName === 'SELECT' ||
-          target.isContentEditable)
-      ) {
-        return;
-      }
-      if ((e.key === 'f' || e.key === 'F') && !e.metaKey && !e.ctrlKey && !e.altKey) {
-        if (questaoAtual) {
-          e.preventDefault();
-          setAbrirStatsAoEntrar(false);
-          setModoImersivo(true);
-        }
-      }
+      if (modoImersivo || !questaoAtual || e.key.toLowerCase() !== 'f' || ignorarAtalhoQuestao(e)) return;
+      e.preventDefault();
+      setAbrirStatsAoEntrar(false);
+      setModoImersivo(true);
     };
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
   }, [modoImersivo, questaoAtual]);
 
-  if (!questaoAtual) {
-    return (
-      <div className="bg-white border border-slate-200 rounded-xl p-8 text-center space-y-3">
+  const renderEstadoVazio = () => (
+      <div role="status" className="bg-white border border-slate-200 rounded-xl p-8 text-center space-y-3">
         <HelpCircle className="w-8 h-8 text-slate-400 mx-auto" />
         <h3 className="font-bold text-slate-900 text-base">Nenhuma questão encontrada com os filtros selecionados</h3>
         <p className="text-xs text-slate-500">Tente alterar os filtros de carreira, banca, disciplina ou busca.</p>
@@ -269,23 +222,23 @@ export const QuestionSolverView: React.FC = () => {
             setFiltroDisciplina('TODAS');
             setTermoBusca('');
             setIndiceQuestao(0);
+            setSementeEmbaralhar(0);
           }}
-          className="px-4 py-2 text-xs font-semibold text-white bg-slate-900 rounded-md cursor-pointer"
+          className="px-4 py-2 text-xs font-semibold text-white bg-slate-900 dark:bg-[#9a3412] rounded-md cursor-pointer"
         >
           Limpar Filtros
         </button>
       </div>
-    );
-  }
+  );
 
-  const ehFavorita = questoesFavoritas.includes(questaoAtual.id);
-  const acertou = respondida && respostaSelecionada.toUpperCase() === questaoAtual.gabaritoOficial.toUpperCase();
+  const ehFavorita = !!questaoAtual && questoesFavoritas.includes(questaoAtual.id);
+  const acertou = respondida && respostaSelecionada.toUpperCase() === questaoAtual?.gabaritoOficial.toUpperCase();
   const ritmoAtual = classificarRitmoItem(segundosDecorridos, META_SEGUNDOS_POR_QUESTAO);
   const metaRitmoAtual = obterMetaRitmo(ritmoAtual);
   const statsSessao = calcularEstatisticasTempoSessao(registrosTempoSessao, META_SEGUNDOS_POR_QUESTAO);
 
   const handleConfirmarResposta = () => {
-    if (!respostaSelecionada || respondida) return;
+    if (!questaoAtual || !respostaSelecionada || respondida) return;
     const duracaoSegundos = Math.max(1, segundosDecorridos);
     const acertouAgora = respostaSelecionada.toUpperCase() === questaoAtual.gabaritoOficial.toUpperCase();
     setRespondida(true);
@@ -340,7 +293,7 @@ export const QuestionSolverView: React.FC = () => {
 
   return (
     <div className="space-y-6">
-      {modoImersivo && (
+      {modoImersivo && questaoAtual && (
         <ImmersiveQuestionMode
           questoes={questoesFiltradas}
           indiceAtual={indiceSeguro}
@@ -373,7 +326,7 @@ export const QuestionSolverView: React.FC = () => {
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-3">
           <div>
             <div className="flex items-center gap-2 text-xs text-slate-500 mb-1">
-              <span>Banco Completo de Questões (Oficiais + Calibradas)</span>
+              <span>Banco de Questões</span>
               <span aria-hidden="true">·</span>
               <span className="font-semibold text-slate-800">
                 {questoesFiltradas.length.toLocaleString('pt-BR')} itens disponíveis
@@ -395,6 +348,7 @@ export const QuestionSolverView: React.FC = () => {
               ).map((chip) => (
                 <button
                   key={chip.id}
+                  aria-pressed={filtroEstado === chip.id}
                   type="button"
                   onClick={() => {
                     setFiltroEstado(chip.id);
@@ -403,7 +357,7 @@ export const QuestionSolverView: React.FC = () => {
                   }}
                   className={`px-2.5 py-1 text-[11px] font-semibold rounded-full border transition-colors cursor-pointer ${
                     filtroEstado === chip.id
-                      ? 'bg-orange-600 text-white border-orange-600'
+                      ? 'bg-orange-800 text-white border-orange-800'
                       : 'bg-white text-slate-600 border-slate-200 hover:border-slate-300'
                   }`}
                 >
@@ -436,6 +390,7 @@ export const QuestionSolverView: React.FC = () => {
                 setIndiceQuestao(0);
               }}
               title="Embaralhar ordem das questões filtradas"
+              disabled={!questaoAtual}
               className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 border border-slate-200 rounded-lg transition-colors cursor-pointer shrink-0"
             >
               <Shuffle className="w-3.5 h-3.5" />
@@ -449,7 +404,8 @@ export const QuestionSolverView: React.FC = () => {
                 setModoImersivo(true);
               }}
               title="Abrir resolução em tela cheia sem distrações (tecla F)"
-              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-bold text-white bg-slate-900 hover:bg-slate-800 dark:bg-orange-600 dark:hover:bg-orange-500 border border-slate-900 dark:border-orange-500 rounded-lg transition-colors cursor-pointer shrink-0 shadow-xs"
+              disabled={!questaoAtual}
+              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-bold text-white bg-slate-900 hover:bg-slate-800 dark:bg-[#9a3412] dark:hover:bg-[#7c2d12] border border-slate-900 dark:border-orange-500 rounded-lg transition-colors cursor-pointer shrink-0 shadow-xs"
             >
               <Maximize2 className="w-3.5 h-3.5" />
               Modo Imersivo
@@ -539,6 +495,7 @@ export const QuestionSolverView: React.FC = () => {
       </div>
 
       {/* Cartão Principal da Questão */}
+      {!questaoAtual ? renderEstadoVazio() : (
       <div className="bg-white border border-slate-200 rounded-xl p-6 shadow-xs space-y-6">
         {/* Metadados Verificáveis da Questão */}
         <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-slate-100 text-xs">
@@ -746,7 +703,7 @@ export const QuestionSolverView: React.FC = () => {
             <button
               disabled={!respostaSelecionada}
               onClick={handleConfirmarResposta}
-              className="px-5 py-2 text-xs font-bold text-white bg-slate-900 hover:bg-slate-800 dark:bg-orange-600 dark:hover:bg-orange-500 disabled:opacity-40 rounded-lg transition-colors shadow-xs cursor-pointer disabled:cursor-not-allowed"
+              className="px-5 py-2 text-xs font-bold text-white bg-slate-900 hover:bg-slate-800 dark:bg-[#9a3412] dark:hover:bg-[#7c2d12] disabled:opacity-40 rounded-lg transition-colors shadow-xs cursor-pointer disabled:cursor-not-allowed"
             >
               Confirmar Resposta
             </button>
@@ -871,12 +828,13 @@ export const QuestionSolverView: React.FC = () => {
           <button
             disabled={indiceSeguro >= questoesFiltradas.length - 1}
             onClick={() => setIndiceQuestao(Math.min(questoesFiltradas.length - 1, indiceSeguro + 1))}
-            className="px-3 py-1.5 font-semibold text-white bg-slate-900 hover:bg-slate-800 rounded disabled:opacity-40 transition-colors inline-flex items-center gap-1 cursor-pointer"
+            className="px-3 py-1.5 font-semibold text-white bg-slate-900 hover:bg-slate-800 dark:bg-[#9a3412] dark:hover:bg-[#7c2d12] rounded disabled:opacity-40 transition-colors inline-flex items-center gap-1 cursor-pointer"
           >
             Próxima <ChevronRight className="w-3.5 h-3.5" />
           </button>
         </div>
       </div>
+      )}
     </div>
   );
 };
