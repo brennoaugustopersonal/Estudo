@@ -89,12 +89,12 @@ const LaboratorioDiscursiva: React.FC = () => {
     setAvaliacaoOffline(null);
     setAvaliacaoIA(undefined);
     setCasoFinalizado(false);
-    setRegistroSalvoId(undefined);
   };
 
   const abrirCaso = (caso: ProvaDiscursivaCaso, registro?: RegistroDiscursivaSalva) => {
     if (caso.id === casoAtual.id && !registro) return;
     setCasoId(caso.id);
+    setRegistroSalvoId(registro?.id);
     editarTexto(registro?.texto ?? '');
     setEspelhoAberto(false);
     setEsqueletoAberto(false);
@@ -104,7 +104,6 @@ const LaboratorioDiscursiva: React.FC = () => {
       const { offline, ia } = restaurarCorrecao(caso, registro);
       setAvaliacaoOffline(offline);
       setAvaliacaoIA(ia);
-      setRegistroSalvoId(registro.id);
     }
   };
 
@@ -862,7 +861,10 @@ const LaboratorioDiscursiva: React.FC = () => {
                   <button
                     type="button"
                     onClick={() => {
-                      if (registroSalvoId === item.id) editarTexto(textoRedacao);
+                      if (registroSalvoId === item.id) {
+                        editarTexto(textoRedacao);
+                        setRegistroSalvoId(undefined);
+                      }
                       removerDiscursiva(item.id);
                     }}
                     aria-label="Excluir redação salva"
