@@ -12,7 +12,7 @@ import { PaywallScreen } from './components/PaywallScreen';
 import { AccountModal } from './components/AccountModal';
 import { AdminSubscribersModal } from './components/AdminSubscribersModal';
 import { obterAvisoVencimentoAcesso } from './utils/subscription';
-import { calcularComboAtual, gerarMissoesDiarias, listarBonusPendentes } from './utils/engagementEngine';
+import { calcularComboAtual, gerarMissoesDiarias, listarBonusPendentes, obterDataChaveLocal } from './utils/engagementEngine';
 import { useTheme } from './hooks/useTheme';
 import { X, Clock, Shield, Award, Target, Flame, Trophy, CheckCircle2, ArrowRight } from 'lucide-react';
 
@@ -122,12 +122,12 @@ const MainContent: React.FC = () => {
   const totalResolvidas = tentativas.length;
   const totalAcertos = tentativas.filter((t) => t.acertou).length;
   const taxaAcertoGeral = totalResolvidas > 0 ? Math.round((totalAcertos / totalResolvidas) * 100) : 0;
-  const revisoesPendentes = itensRevisao.filter((item) => new Date(item.proximaRevisaoData).getTime() <= Date.now()).length;
-  const comboStatus = calcularComboAtual(tentativas);
-  const missoesDiarias = gerarMissoesDiarias({
-    tentativas,
-    revisoesPendentes,
-  });
+  const hoje = obterDataChaveLocal();
+  const revisoesPendentes = itensRevisao.filter(item => item.proximaRevisaoData <= hoje).length;
+  const comboStatus = React.useMemo(() => calcularComboAtual(tentativas), [tentativas]);
+  const missoesDiarias = React.useMemo(() => gerarMissoesDiarias({
+    tentativas, historicoXP, revisoesPendentes,
+  }), [tentativas, historicoXP, revisoesPendentes, hoje]);
 
   useEffect(() => {
     for (const bonus of listarBonusPendentes(missoesDiarias, historicoXP)) {

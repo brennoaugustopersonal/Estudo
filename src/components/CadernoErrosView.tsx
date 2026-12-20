@@ -1,6 +1,7 @@
 import React, { useState, useMemo } from 'react';
 import { useApp } from '../context/AppContext';
 import { Questao } from '../types';
+import { buscarQuestaoCaderno } from '../utils/revisaoCadernos';
 import {
   calcularCausaMaisFrequente,
   contarAnotacoesPreenchidas,
@@ -64,7 +65,13 @@ export const CadernoErrosView: React.FC = () => {
 
   // Lista de objetos Questao presentes no caderno de erros (inclui recortes)
   const questoesNoCaderno: Questao[] = useMemo(() => {
-    return todasQuestoes.filter((q) => idsErros.includes(q.id));
+    const ids = new Set(idsErros);
+    const questoes = todasQuestoes.filter(q => ids.delete(q.id));
+    for (const id of ids) {
+      const questao = buscarQuestaoCaderno(id);
+      if (questao) questoes.push(questao);
+    }
+    return questoes;
   }, [idsErros, todasQuestoes]);
 
   const causaMaisFrequente = useMemo(

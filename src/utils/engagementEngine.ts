@@ -81,6 +81,7 @@ export function calcularComboAtual(tentativas: TentativaRegistro[]): ComboStatus
 
 export function gerarMissoesDiarias(params: {
   tentativas: TentativaRegistro[];
+  historicoXP?: RegistroHistoricoXP[];
   revisoesPendentes: number;
   agora?: Date;
 }): ResumoMissoesDiarias {
@@ -99,7 +100,10 @@ export function gerarMissoesDiarias(params: {
 
   const m1Concluida = questoesHoje >= 10;
   const m2Concluida = questoesHoje >= 5 && taxaHoje >= 70;
-  const m3Concluida = params.revisoesPendentes === 0 && questoesHoje >= 3;
+  const feitas = params.historicoXP?.filter(h => h.origem === 'REVISAO' &&
+    obterDataChaveLocal(new Date(h.data)) === dataChave).length ?? 0;
+  const totalFila = feitas + params.revisoesPendentes;
+  const m3Concluida = params.revisoesPendentes === 0 && (feitas > 0 || questoesHoje >= 3);
 
   const missoes: MissaoDiaria[] = [
     {
@@ -128,9 +132,10 @@ export function gerarMissoesDiarias(params: {
       descricao:
         params.revisoesPendentes > 0
           ? `Zere ${params.revisoesPendentes} revisão(ões) espaçada(s) vencida(s).`
-          : 'Sem revisões vencidas: resolva 3 questões hoje para fixar a memória.',
-      progressoAtual: params.revisoesPendentes > 0 ? 0 : Math.min(questoesHoje, 3),
-      meta: params.revisoesPendentes > 0 ? params.revisoesPendentes : 3,
+          : feitas ? 'Você concluiu todas as revisões de hoje.'
+            : 'Sem revisões vencidas: resolva 3 questões hoje para fixar a memória.',
+      progressoAtual: totalFila ? feitas : Math.min(questoesHoje, 3),
+      meta: totalFila || 3,
       concluida: m3Concluida,
       xpBonus: 30,
       abaDestino: params.revisoesPendentes > 0 ? 'revisao' : 'questoes',

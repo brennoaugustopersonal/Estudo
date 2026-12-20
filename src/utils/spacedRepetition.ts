@@ -1,4 +1,5 @@
 import { GrauConfiancaUsuario, ItemRevisaoEspacada, TentativaRegistro, TipoErroClassificacao } from '../types';
+import { obterDataChaveLocal } from './engagementEngine';
 
 export interface ParametrosRevisaoItem {
   intervaloAtualDias: number;
@@ -108,13 +109,13 @@ export function calcularProximaRevisao(
   }
 
   const proximaData = new Date(dataBase.getTime());
-  proximaData.setDate(proximaData.getDate() + novoIntervaloDias);
+  proximaData.setUTCDate(proximaData.getUTCDate() + novoIntervaloDias);
 
   return {
     novoIntervaloDias,
     novoFatorFacilidade: Math.round(novoFatorFacilidade * 100) / 100,
     novasRepeticoes,
-    proximaDataIso: proximaData.toISOString().split('T')[0],
+    proximaDataIso: obterDataChaveLocal(proximaData),
     requerIntervencaoDidatica,
     intervencaoRecomendada,
   };

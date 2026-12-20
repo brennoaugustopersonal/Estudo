@@ -39,6 +39,19 @@ test('missões não repetem XP entre renderizações sem armazenamento ou após 
   ]);
 });
 
+test('fila curta termina ao zerar e não exige treino extra na mesma noite de Brasília', () => {
+  const data = '2026-12-21T01:00:00Z';
+  const entrada = {
+    tentativas: [makeTentativa(1, true, data)],
+    historicoXP: [{ id: 'r', origem: 'REVISAO' as const, data, pontosXP: 5, descricao: 'Revisão' }],
+    agora: new Date('2026-12-21T02:59:00Z'),
+    revisoesPendentes: 0,
+  };
+  assert.equal(gerarMissoesDiarias(entrada).missoes[2].concluida, true);
+  assert.equal(gerarMissoesDiarias({ ...entrada, revisoesPendentes: 1 }).missoes[2].concluida, false);
+  assert.equal(gerarMissoesDiarias({ ...entrada, agora: new Date('2026-12-21T03:01:00Z') }).missoes[2].concluida, false);
+});
+
 test('calcularComboAtual calcula sequencia ativa e melhor combo corretamente', () => {
   const tentativas = [
     makeTentativa(1, true, '2026-12-20T12:00:00.000Z'),

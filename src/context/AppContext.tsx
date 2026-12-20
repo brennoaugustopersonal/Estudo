@@ -30,7 +30,8 @@ import {
   normalizarProgressoMemoriaAco,
   verificarMedalhas,
 } from '../utils/gamification';
-import { METAS_PADRAO, sanitizarMetas } from '../utils/goals';
+import { METAS_PADRAO, sanitizarMetas, ehLicaoConcluida, extrairDataLocalDeString } from '../utils/goals';
+import { obterDataChaveLocal } from '../utils/engagementEngine';
 import { CONFIG_CRONOGRAMA_PADRAO } from '../utils/cronogramaEngine';
 import { mesclarQuestoesComRecortes } from '../utils/examClipper';
 import { calcularProntidaoPreparacao } from '../utils/readiness';
@@ -737,8 +738,8 @@ export const AppProvider: React.FC<{ children: React.ReactNode; uid: string }> =
     adicionarXP(75, `Conclusão da Lição: ${tituloLicao}`, 'LICAO');
 
     // Bônus se atingiu a meta diária de lições hoje
-    const hojeStr = new Date().toISOString().split('T')[0];
-    const licoesHojeAntes = historicoXP.filter(h => h.origem === 'LICAO' && h.data.startsWith(hojeStr)).length;
+    const hojeStr = obterDataChaveLocal();
+    const licoesHojeAntes = historicoXP.filter(h => ehLicaoConcluida(h) && extrairDataLocalDeString(h.data) === hojeStr).length;
     if (licoesHojeAntes + 1 === metasEstudo.metaLicoesDiaria) {
       adicionarXP(50, `Meta Diária Concluída: ${metasEstudo.metaLicoesDiaria} lições estudadas hoje!`, 'LICAO');
     }
@@ -774,7 +775,8 @@ export const AppProvider: React.FC<{ children: React.ReactNode; uid: string }> =
     if (!entradas.length && !simulado) return null;
 
     const agoraIso = new Date().toISOString();
-    const hojeStrQuestoes = agoraIso.split('T')[0];
+    const hojeStrQuestoes = extrairDataLocalDeString(agoraIso);
+    const pendentes = new Set(itensRevisao.filter(i => i.proximaRevisaoData <= hojeStrQuestoes).map(i => i.questaoId));
     const criadas: TentativaRegistro[] = entradas.map((entrada, index) => {
       const acertou =
         entrada.questao.gabaritoOficial.toUpperCase() === entrada.respostaUsuario.toUpperCase();
@@ -823,11 +825,11 @@ export const AppProvider: React.FC<{ children: React.ReactNode; uid: string }> =
         tentativa.acertou
           ? `Acerto em Questão ${entrada.questao.tipo} (${entrada.questao.banca})`
           : `Resolução de Questão (${entrada.questao.banca})`,
-        'QUESTAO'
+        pendentes.delete(entrada.questao.id) ? 'REVISAO' : 'QUESTAO'
       );
     });
 
-    const questoesHojeAntes = tentativas.filter((t) => t.dataTentativa.startsWith(hojeStrQuestoes)).length;
+    const questoesHojeAntes = tentativas.filter((t) => extrairDataLocalDeString(t.dataTentativa) === hojeStrQuestoes).length;
     const questoesHojeDepois = questoesHojeAntes + criadas.length;
     if (
       criadas.length > 0 &&
@@ -883,7 +885,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode; uid: string }> =
         fatorFacilidade: proxima.novoFatorFacilidade,
         repeticoes: proxima.novasRepeticoes,
         proximaRevisaoData: proxima.proximaDataIso,
-        ultimaRevisaoData: agoraIso.split('T')[0],
+        ultimaRevisaoData: hojeStrQuestoes,
         intervaloAnteriorDias: itemExistente?.intervaloDias || 1,
         fatorFacilidadeAnterior: itemExistente?.fatorFacilidade || 2.5,
         repeticoesAnteriores: itemExistente?.repeticoes || 0,
@@ -1001,7 +1003,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode; uid: string }> =
             ...item,
             intervaloDias: 1,
             repeticoes: 0,
-            proximaRevisaoData: amanha.toISOString().split('T')[0],
+            proximaRevisaoData: obterDataChaveLocal(amanha),
           };
         }
         return item;
