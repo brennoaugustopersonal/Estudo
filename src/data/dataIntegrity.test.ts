@@ -164,7 +164,7 @@ test('TEORIA_COMPLETA_DATA tem 37 módulos, 203 tópicos aprofundados (nível ap
 });
 
 test('Módulos complementares atingem metas de expansão (Lei Seca, Jurisprudência, Discursivas, Cadernos, TAF, Provas)', () => {
-  assert.equal(DIPLOMAS_LEI_SECA.length, 24, `Esperado 24 diplomas, encontrado ${DIPLOMAS_LEI_SECA.length}`);
+  assert.equal(DIPLOMAS_LEI_SECA.length, 25, `Esperado 25 diplomas, encontrado ${DIPLOMAS_LEI_SECA.length}`);
   const totalArtigos = DIPLOMAS_LEI_SECA.reduce((acc, d) => acc + d.artigos.length, 0);
   assert.ok(totalArtigos >= 80, `Esperado >= 80 artigos de Lei Seca, encontrado ${totalArtigos}`);
   assert.ok(

@@ -638,6 +638,20 @@ export const TEORIA_APROFUNDAMENTO_JURIDICO: Record<string, ConteudoAprofundadoT
           'As instâncias são independentes; a absolvição por falta de provas não impede sanção por ilícito administrativo residual.',
       },
     ],
+    mnemonicos: [
+      {
+        sigla: '30P-15E',
+        significado: 'Posse: 30 dias | Exercício (Imperatriz): 15 dias',
+        aplicacao:
+          'Sem posse em 30d = nomeação SEM EFEITO. Com posse, mas sem exercício em 15d = EXONERAÇÃO de ofício.',
+      },
+      {
+        sigla: '4 Rs',
+        significado: 'Readaptação · Reversão · Reintegração · Recondução',
+        aplicacao:
+          'Readaptação (saúde), Reversão (aposentado volta), Reintegração (demissão ilegal invalidada), Recondução (retorno ao cargo anterior).',
+      },
+    ],
   },
 
   'guardas-principios-competencias': {

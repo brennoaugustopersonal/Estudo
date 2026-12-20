@@ -1,6 +1,8 @@
 import React, { useState, useRef, useEffect, useMemo } from 'react';
 import { useApp } from '../context/AppContext';
 import { sanitizarUrlExterna } from '../utils/urlSecurity';
+import { fetchIA } from '../utils/aiClient';
+import type { Concurso } from '../types';
 import {
   Sparkles,
   Send,
@@ -25,7 +27,8 @@ interface TutorChatModalProps {
   aoFechar: () => void;
 }
 
-function obterSugestoesPorCarreira(concursoId: string): string[] {
+function obterSugestoesPorCarreira(concurso: Concurso): string[] {
+  const concursoId = concurso.id;
   if (concursoId === 'tec-enfermagem-imperatriz') {
     return [
       'Qual a diferença entre os princípios e as diretrizes do SUS na Lei 8.080/90?',
@@ -34,22 +37,48 @@ function obterSugestoesPorCarreira(concursoId: string): string[] {
       'Quais são os deveres e proibições do Código de Ética (COFEN 564/2017)?',
     ];
   }
+  if (concurso.categoria === 'FORCAS_ARMADAS') {
+    return [
+      'Quais os pontos mais cobrados do Estatuto dos Militares (Lei 6.880/80)?',
+      'Explique a diferença entre hierarquia e disciplina no RDE (Dec. 4.346/02).',
+      'Monte um resumo rápido de funções exponenciais e logaritmos para prova militar.',
+      'Como funciona a estrutura da redação nas provas de ESA e EsPCEx?',
+    ];
+  }
   if (
+    concursoId === 'prf-policial' ||
     concursoId === 'detran-sutran' ||
     concursoId === 'transito-imperatriz' ||
     concursoId === 'transito-nacional'
   ) {
     return [
       'Qual a diferença entre medidas administrativas e penalidades no CTB?',
-      'O que muda entre competência municipal (Art. 24) e estadual DETRAN (Art. 22)?',
+      'Explique a recusa ao etilômetro (Art. 165-A) e o Tema 1.079 do STF.',
       'Quais são os crimes de trânsito do CTB com penas mais cobradas em prova?',
       'Como funciona o preenchimento do AIT segundo o MBFT (Res. CONTRAN 985/22)?',
     ];
   }
+  if (concurso.categoria === 'CBM' || concursoId === 'cbmma-soldado') {
+    return [
+      'Qual a diferença entre classes de incêndio A, B, C, D e K e seus extintores?',
+      'Explique passo a passo o protocolo XABCDE do trauma no APH.',
+      'Como funciona a Política Nacional de Defesa Civil (Lei nº 12.608/2012)?',
+      'Monte um resumo de calorimetria e pressão hidrostática aplicado a incêndios.',
+    ];
+  }
+  if (concurso.categoria === 'POLICIA_PENAL') {
+    return [
+      'Quais os requisitos e o prazo atual do RDD na LEP após o Pacote Anticrime?',
+      'O que mudou na saída temporária com a Lei nº 14.843/2024?',
+      'Diferencie falta leve, média e grave na Lei de Execução Penal.',
+      'Como a EC nº 104/2019 integrou as Polícias Penais ao Art. 144 da CF/88?',
+    ];
+  }
   if (
+    concurso.categoria === 'PM' ||
+    concurso.categoria === 'CFO' ||
     concursoId === 'pmma-soldado' ||
     concursoId === 'cfo-pmma' ||
-    concursoId === 'cbmma-soldado' ||
     concursoId === 'pmto-soldado' ||
     concursoId === 'pmpi-soldado' ||
     concursoId === 'pmce-soldado'
@@ -58,7 +87,7 @@ function obterSugestoesPorCarreira(concursoId: string): string[] {
       'Quais são os principais pontos da Lei Orgânica Nacional 14.751/2023?',
       'Qual a diferença entre crime militar próprio e impróprio (Art. 9º CPM)?',
       'O que mudou com a Lei 13.967/2019 na prisão administrativa disciplinar?',
-      'Qual a sequência correta do protocolo XABCDE e relação da RCP adulto?',
+      'Quais os limites do ingresso domiciliar sem mandado segundo o Tema 280 do STF?',
     ];
   }
   return [
@@ -91,8 +120,8 @@ export const TutorChatModal: React.FC<TutorChatModalProps> = ({ aberto, aoFechar
   const fimMensagensRef = useRef<HTMLDivElement>(null);
 
   const sugestoesPerguntas = useMemo(
-    () => obterSugestoesPorCarreira(concursoAtivo.id),
-    [concursoAtivo.id]
+    () => obterSugestoesPorCarreira(concursoAtivo),
+    [concursoAtivo]
   );
 
   // Mantém a mensagem inicial atualizada ao trocar de carreira quando ainda não houve conversa
@@ -151,7 +180,7 @@ export const TutorChatModal: React.FC<TutorChatModalProps> = ({ aberto, aoFechar
           content: m.content,
         }));
 
-      const res = await fetch('/api/tutor/chat', {
+      const res = await fetchIA('/api/tutor/chat', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({

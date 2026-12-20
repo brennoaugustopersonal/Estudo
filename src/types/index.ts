@@ -116,6 +116,7 @@ export interface Concurso {
   subcategoria?: string;
   destaque?: boolean;
   avisoReferencia?: string;
+  observacaoEdital?: string;
 }
 
 export interface DisciplinaEdital {
@@ -288,6 +289,9 @@ export interface ItemRevisaoEspacada {
   proximaRevisaoData: string;
   ultimaRevisaoData: string;
   historicoAcertos: boolean[];
+  intervaloAnteriorDias?: number;
+  fatorFacilidadeAnterior?: number;
+  repeticoesAnteriores?: number;
 }
 
 export interface EstatisticasUsuario {

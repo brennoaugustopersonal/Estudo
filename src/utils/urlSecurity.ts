@@ -1,4 +1,12 @@
-import { ConcursoId, Questao } from '../types';
+import {
+  ConcursoId,
+  GrauConfiancaUsuario,
+  ItemRevisaoEspacada,
+  Questao,
+  TentativaRegistro,
+  TipoErroClassificacao,
+} from '../types';
+import type { Medalha, RegistroHistoricoXP } from '../types/gamification';
 import { CONCURSOS_DATA } from '../data/concursos';
 import type {
   ConfiguracaoCronograma,
@@ -402,6 +410,257 @@ export function sanitizarEditalVerticalizadoImportado(raw: unknown): MapaEditalV
   }
 
   return resultado;
+}
+
+const TIPOS_ERRO_VALIDOS = new Set<TipoErroClassificacao>([
+  'FALTA_CONHECIMENTO',
+  'ESQUECIMENTO',
+  'INTERPRETACAO',
+  'DESATENCAO',
+  'CONFUSAO_CONCEITUAL',
+  'ERRO_CALCULO',
+  'APLICACAO_INADEQUADA',
+  'FALTA_TEMPO',
+  'CHUTE',
+]);
+
+const CONFIANCAS_VALIDAS = new Set<GrauConfiancaUsuario>(['BAIXA', 'MEDIA', 'ALTA']);
+
+const ORIGENS_XP_VALIDAS = new Set<RegistroHistoricoXP['origem']>([
+  'QUESTAO',
+  'LICAO',
+  'SIMULADO',
+  'REVISAO',
+  'MEDALHA',
+  'DISCURSIVA',
+]);
+
+function ehDataIsoValida(valor: unknown): valor is string {
+  if (typeof valor !== 'string' || !valor.trim()) return false;
+  const ts = Date.parse(valor);
+  return Number.isFinite(ts);
+}
+
+/**
+ * Sanitiza uma lista de IDs simples (strings únicas, sem protótipo perigoso).
+ */
+export function sanitizarListaIdsImportada(lista: unknown, maxItens = 10000): string[] {
+  if (!Array.isArray(lista)) return [];
+  const vistos = new Set<string>();
+  const out: string[] = [];
+  for (const item of lista) {
+    if (typeof item !== 'string') continue;
+    const limpo = item.trim().slice(0, 160);
+    if (!limpo || CHAVES_PROIBIDAS.has(limpo) || vistos.has(limpo)) continue;
+    vistos.add(limpo);
+    out.push(limpo);
+    if (out.length >= maxItens) break;
+  }
+  return out;
+}
+
+/**
+ * Sanitiza tentativas de questões importadas de backups JSON ou sincronização.
+ */
+export function sanitizarTentativasImportadas(lista: unknown): TentativaRegistro[] {
+  if (!Array.isArray(lista)) return [];
+  const validas: TentativaRegistro[] = [];
+
+  for (const item of lista.slice(0, 25000)) {
+    if (!item || typeof item !== 'object' || Array.isArray(item)) continue;
+    const r = item as Record<string, unknown>;
+    if (
+      typeof r.id !== 'string' ||
+      !r.id.trim() ||
+      typeof r.questaoId !== 'string' ||
+      !r.questaoId.trim() ||
+      typeof r.respostaUsuario !== 'string' ||
+      typeof r.acertou !== 'boolean'
+    ) {
+      continue;
+    }
+
+    const tempoNum = Number(r.tempoSegundos);
+    if (!Number.isFinite(tempoNum) || tempoNum < 0 || tempoNum > 86400) continue;
+
+    const confianca =
+      typeof r.confianca === 'string' && CONFIANCAS_VALIDAS.has(r.confianca as GrauConfiancaUsuario)
+        ? (r.confianca as GrauConfiancaUsuario)
+        : 'MEDIA';
+
+    const tipoErro =
+      typeof r.tipoErro === 'string' && TIPOS_ERRO_VALIDOS.has(r.tipoErro as TipoErroClassificacao)
+        ? (r.tipoErro as TipoErroClassificacao)
+        : undefined;
+
+    const dataTentativa = ehDataIsoValida(r.dataTentativa)
+      ? r.dataTentativa.trim()
+      : new Date().toISOString();
+
+    validas.push({
+      id: r.id.trim().slice(0, 120),
+      questaoId: r.questaoId.trim().slice(0, 120),
+      respostaUsuario: r.respostaUsuario.trim().toUpperCase().slice(0, 12),
+      acertou: r.acertou,
+      tempoSegundos: Math.round(tempoNum),
+      confianca,
+      ...(tipoErro ? { tipoErro } : {}),
+      dataTentativa,
+    });
+  }
+
+  return validas;
+}
+
+/**
+ * Sanitiza itens de revisão espaçada (SM-2) impedindo fatores ou datas inválidos.
+ */
+export function sanitizarItensRevisaoImportados(lista: unknown): ItemRevisaoEspacada[] {
+  if (!Array.isArray(lista)) return [];
+  const validos: ItemRevisaoEspacada[] = [];
+
+  for (const item of lista.slice(0, 20000)) {
+    if (!item || typeof item !== 'object' || Array.isArray(item)) continue;
+    const r = item as Record<string, unknown>;
+    if (
+      typeof r.questaoId !== 'string' ||
+      !r.questaoId.trim() ||
+      typeof r.topicoId !== 'string' ||
+      typeof r.disciplinaId !== 'string'
+    ) {
+      continue;
+    }
+
+    const intervalo = Number(r.intervaloDias);
+    const fator = Number(r.fatorFacilidade);
+    const repeticoes = Number(r.repeticoes);
+
+    if (
+      !Number.isFinite(intervalo) ||
+      intervalo < 0 ||
+      intervalo > 3650 ||
+      !Number.isFinite(fator) ||
+      fator < 1.3 ||
+      fator > 5 ||
+      !Number.isFinite(repeticoes) ||
+      repeticoes < 0 ||
+      repeticoes > 1000 ||
+      !ehDataIsoValida(r.proximaRevisaoData) ||
+      !ehDataIsoValida(r.ultimaRevisaoData)
+    ) {
+      continue;
+    }
+
+    const historicoAcertos = Array.isArray(r.historicoAcertos)
+      ? r.historicoAcertos.filter((x): x is boolean => typeof x === 'boolean').slice(-200)
+      : [];
+
+    const intervaloAnterior = Number(r.intervaloAnteriorDias);
+    const fatorAnterior = Number(r.fatorFacilidadeAnterior);
+    const repeticoesAnteriores = Number(r.repeticoesAnteriores);
+
+    validos.push({
+      questaoId: r.questaoId.trim().slice(0, 120),
+      topicoId: r.topicoId.trim().slice(0, 120),
+      disciplinaId: r.disciplinaId.trim().slice(0, 120),
+      intervaloDias: Math.round(intervalo),
+      fatorFacilidade: Math.round(fator * 100) / 100,
+      repeticoes: Math.trunc(repeticoes),
+      proximaRevisaoData: r.proximaRevisaoData.trim(),
+      ultimaRevisaoData: r.ultimaRevisaoData.trim(),
+      historicoAcertos,
+      ...(Number.isFinite(intervaloAnterior) && intervaloAnterior >= 0 && intervaloAnterior <= 3650
+        ? { intervaloAnteriorDias: Math.round(intervaloAnterior) }
+        : {}),
+      ...(Number.isFinite(fatorAnterior) && fatorAnterior >= 1.3 && fatorAnterior <= 5
+        ? { fatorFacilidadeAnterior: Math.round(fatorAnterior * 100) / 100 }
+        : {}),
+      ...(Number.isFinite(repeticoesAnteriores) &&
+      repeticoesAnteriores >= 0 &&
+      repeticoesAnteriores <= 1000
+        ? { repeticoesAnteriores: Math.trunc(repeticoesAnteriores) }
+        : {}),
+    });
+  }
+
+  return validos;
+}
+
+/**
+ * Sanitiza registros de histórico de XP preservando apenas origens válidas e valores finitos.
+ */
+export function sanitizarHistoricoXPImportado(lista: unknown): RegistroHistoricoXP[] {
+  if (!Array.isArray(lista)) return [];
+  const validos: RegistroHistoricoXP[] = [];
+
+  for (const item of lista.slice(0, 5000)) {
+    if (!item || typeof item !== 'object' || Array.isArray(item)) continue;
+    const r = item as Record<string, unknown>;
+    const pontos = Number(r.pontosXP);
+    if (
+      typeof r.id !== 'string' ||
+      !r.id.trim() ||
+      typeof r.descricao !== 'string' ||
+      !r.descricao.trim() ||
+      typeof r.origem !== 'string' ||
+      !ORIGENS_XP_VALIDAS.has(r.origem as RegistroHistoricoXP['origem']) ||
+      !Number.isFinite(pontos) ||
+      pontos < 0 ||
+      pontos > 10000 ||
+      !ehDataIsoValida(r.data)
+    ) {
+      continue;
+    }
+
+    validos.push({
+      id: r.id.trim().slice(0, 120),
+      descricao: r.descricao.trim().slice(0, 220),
+      pontosXP: Math.round(pontos),
+      data: r.data.trim(),
+      origem: r.origem as RegistroHistoricoXP['origem'],
+    });
+  }
+
+  return validos;
+}
+
+/**
+ * Sanitiza medalhas importadas aceitando somente IDs existentes no catálogo padrão
+ * e limitando o progresso à meta máxima da medalha.
+ */
+export function sanitizarMedalhasImportadas(lista: unknown, padrao: Medalha[]): Medalha[] {
+  const mapaImportado = new Map<string, Record<string, unknown>>();
+  if (Array.isArray(lista)) {
+    for (const item of lista) {
+      if (!item || typeof item !== 'object' || Array.isArray(item)) continue;
+      const r = item as Record<string, unknown>;
+      if (typeof r.id === 'string' && r.id.trim()) {
+        mapaImportado.set(r.id.trim(), r);
+      }
+    }
+  }
+
+  return padrao.map((base) => {
+    const imp = mapaImportado.get(base.id);
+    if (!imp) return { ...base };
+
+    const progNum = Number(imp.progressoAtual);
+    const progressoAtual = Number.isFinite(progNum)
+      ? Math.min(base.metaProgresso, Math.max(0, Math.round(progNum)))
+      : base.progressoAtual;
+    const desbloqueada = Boolean(imp.desbloqueada) || progressoAtual >= base.metaProgresso;
+    const dataDesbloqueio =
+      desbloqueada && ehDataIsoValida(imp.dataDesbloqueio)
+        ? imp.dataDesbloqueio.trim()
+        : undefined;
+
+    return {
+      ...base,
+      desbloqueada,
+      progressoAtual,
+      ...(dataDesbloqueio ? { dataDesbloqueio } : {}),
+    };
+  });
 }
 
 

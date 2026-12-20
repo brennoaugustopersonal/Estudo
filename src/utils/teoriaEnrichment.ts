@@ -484,7 +484,13 @@ export function enriquecerTopicoTeoria(
       ? topico.mnemonicos
       : curado?.mnemonicos && curado.mnemonicos.length > 0
       ? curado.mnemonicos
-      : [];
+      : [
+          {
+            sigla: topico.titulo.split(' ')[0].replace(/[^A-Za-zÀ-ÿ0-9]/g, '').slice(0, 6).toUpperCase() || 'CHAVE',
+            significado: topico.artigosOuFundamentos[0] || topico.subtitulo,
+            aplicacao: `Fixe a regra central de ${topico.titulo} e revise os pontos-chave comparando regra geral x exceção antes de resolver questões.`,
+          },
+        ];
 
   const dicasBase =
     topico.dicasProva && topico.dicasProva.length > 0

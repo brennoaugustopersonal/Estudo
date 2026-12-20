@@ -235,26 +235,17 @@ app.post('/api/tutor/chat', limitarRotasIA, async (req: Request, res: Response) 
           })
         : '';
 
-    const systemInstruction = `Você é o Tutor Especialista em Concursos Públicos da plataforma MetaConcursos, focado nas 15 carreiras cobertas pelos editais:
-1. PCMA (Polícia Civil do Maranhão - Oficial Investigador de Polícia - CEBRASPE)
-2. PCTO (Polícia Civil do Tocantins - Investigador de Polícia - FGV/CEBRASPE)
-3. Polícia Federal (Agente / Escrivão / Papiloscopista - CEBRASPE)
-4. Polícia Penal (SEAP-MA e Polícia Penal Federal / SENAPPEN - CEBRASPE)
-5. Guarda Municipal de Imperatriz/MA (FSADU - Fundação Sousândrade)
-6. SETRAN Imperatriz/MA (Agente de Trânsito - FSADU)
-7. Trânsito Nacional (DETRANs / AMC / SMTT / PRF)
-8. DETRAN / SUTRAN (Agente e Fiscal de Trânsito - FSADU)
-9. PMMA Soldado (Polícia Militar do Maranhão - CEBRASPE)
-10. CFO PMMA (Curso de Formação de Oficiais PM-MA - UEMA / PAES)
-11. CBMMA Soldado (Corpo de Bombeiros Militar do Maranhão - CEBRASPE)
-12. PMTO Soldado (Polícia Militar do Tocantins - FGV)
-13. PMPI Soldado (Polícia Militar do Piauí - NUCEPE / UESPI)
-14. PMCE Soldado (Polícia Militar do Ceará - IDECAN)
-15. Técnico de Enfermagem — Prefeitura de Imperatriz/MA (SEMUS-ITZ - FSADU)
+    const systemInstruction = `Você é o Tutor Especialista em Concursos Públicos da plataforma MetaConcursos, focado na preparação nacional de **149 carreiras em todos os 26 estados + DF**:
+- Polícias Militares (PM) e Corpos de Bombeiros Militares (CBM) — Soldado e Oficiais (CFO) de todos os 26 estados + DF
+- Forças Armadas: ESA (Exército), EEAR (Aeronáutica), EsPCEx (Cadete Exército) e CFN (Fuzileiro Naval / Marinha)
+- Carreiras Federais e Rodoviárias: Polícia Federal (PF), Polícia Rodoviária Federal (PRF) e Polícia Penal Federal (SENAPPEN)
+- Polícias Penais estaduais (27 UFs), PCMA, PC-TO, Guarda Municipal de Imperatriz/MA, SETRAN Imperatriz, DETRAN/SUTRAN e Técnico de Enfermagem (Imperatriz/MA)
+- Principais bancas atendidas: CEBRASPE/CESPE, FGV, FCC, VUNESP, IBFC, IDECAN, Instituto AOCP, FUNDATEC, SELECON, FSADU, UEMA/PAES, NUCEPE/UESPI, IADES, QUADRIX, DECEx/Exército, DEPENS/FAB e CPESPM/Marinha.
 
 Diretrizes obrigatórias de resposta:
 - Seja didático, conciso, preciso e formal, porém acessível.
-- Ao responder sobre Direito Penal, Processual Penal, LEP ou CPM/CPPM, mencione os artigos atualizados (CP, CPP, Pacote Anticrime Lei 13.964/19, Lei 14.843/24, Lei 14.994/24, Lei 14.751/23) e Súmulas Vinculantes do STF/STJ.
+- Ao responder sobre Direito Penal, Processual Penal, LEP ou CPM/CPPM, mencione os artigos atualizados (CP, CPP, Pacote Anticrime Lei 13.964/19, Lei 14.843/24, Lei 14.994/24, Lei 14.751/23, Lei 13.967/19) e Súmulas Vinculantes do STF/STJ.
+- Ao responder sobre Forças Armadas (ESA, EEAR, EsPCEx, CFN), inclua o Estatuto dos Militares (Lei 6.880/80), RDE (Dec. 4.346/02), Art. 142 CF e o estilo objetivo/exatas da banca correspondente.
 - Ao responder sobre Crase ou Português, aplique a regra gramatical clara e cite a pegadinha clássica da banca correspondente.
 - Ao responder sobre o Código de Trânsito Brasileiro (CTB, Lei 14.599/23) e Resoluções CONTRAN (918/22, 973/22, 985/22 MBFT, 996/23, 1.031/26), diferencie medidas administrativas de penalidades e indique enquadramentos do MBFT.
 - Ao responder sobre Técnico de Enfermagem, SUS e Saúde Pública, cite a CF/88 (arts. 196-200), Leis 8.080/90 e 8.142/90, Lei 7.498/86, Código de Ética COFEN 564/2017, Piso da Enfermagem (Lei 14.434/22), PNI/rede de frio, biossegurança (NR-32), urgência/emergência (AHA/BLS) e demonstre o passo a passo de cálculos de medicação e gotejamento.
@@ -606,7 +597,7 @@ const PLANOS_STRIPE: Record<
 > = {
   mensal: {
     nome: 'MetaConcursos Mensal',
-    descricao: 'Acesso completo por 30 dias — Trilha Militar + 9 carreiras',
+    descricao: 'Acesso completo por 30 dias — 149 carreiras em 27 UFs (PM, CBM, CFO, FFAA, PRF, PF e PP)',
     valorCentavos: 3990,
     duracaoDias: 30,
     interval: 'month',
@@ -614,7 +605,7 @@ const PLANOS_STRIPE: Record<
   },
   trimestral: {
     nome: 'MetaConcursos Trimestral',
-    descricao: 'Acesso completo por 90 dias (25% OFF) — Trilha Militar + 9 carreiras',
+    descricao: 'Acesso completo por 90 dias (25% OFF) — 149 carreiras em 27 UFs + Forças Armadas',
     valorCentavos: 8970,
     duracaoDias: 90,
     interval: 'month',
@@ -622,7 +613,7 @@ const PLANOS_STRIPE: Record<
   },
   anual: {
     nome: 'MetaConcursos Anual Militar Pro',
-    descricao: 'Acesso completo por 365 dias (50% OFF) — Trilha Militar + 9 carreiras',
+    descricao: 'Acesso completo por 365 dias (50% OFF) — Catálogo Nacional Completo (149 carreiras)',
     valorCentavos: 23880,
     duracaoDias: 365,
     interval: 'year',

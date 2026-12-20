@@ -124,22 +124,22 @@ export const CronogramaTAFView: React.FC = () => {
   return (
     <div className="space-y-6">
       {/* Header */}
-      <div className="border-b border-slate-200 pb-4 flex flex-col md:flex-row md:items-end justify-between gap-4">
+      <div className="border-b border-slate-200 pb-4 flex flex-col md:flex-row md:items-end justify-between gap-4 dark:border-[#1b1b22]">
         <div>
-          <div className="flex flex-wrap items-center gap-2 text-xs text-slate-500 mb-1">
+          <div className="flex flex-wrap items-center gap-2 text-xs text-slate-500 mb-1 dark:text-[#9898a6]">
             <span>Rotina Guiada & Preparação Física</span>
             <span aria-hidden="true">·</span>
-            <span className="font-semibold text-slate-700">{concursoAtivo.sigla} · {concursoAtivo.cargo}</span>
+            <span className="font-semibold text-slate-700 dark:text-[#cfcfd8]">{concursoAtivo.sigla} · {concursoAtivo.cargo}</span>
             {cronograma.diasRestantesProva !== null && (
               <>
                 <span aria-hidden="true">·</span>
-                <span className="font-mono font-bold text-indigo-700 tabular-nums">
+                <span className="font-mono font-bold text-orange-700 tabular-nums dark:text-[#f97316]">
                   {cronograma.diasRestantesProva} dias até a prova
                 </span>
               </>
             )}
           </div>
-          <h1 className="text-2xl font-bold tracking-tight text-slate-900">
+          <h1 className="text-2xl font-bold tracking-tight text-slate-900 dark:text-[#e6e6eb]">
             Cronograma Diário Adaptativo & Módulo TAF
           </h1>
         </div>
@@ -148,7 +148,7 @@ export const CronogramaTAFView: React.FC = () => {
         <div
           role="tablist"
           aria-label="Alternar entre Cronograma e Módulo TAF"
-          className="inline-flex p-1 bg-slate-100 border border-slate-200 rounded-xl"
+          className="inline-flex p-1 bg-slate-100 border border-slate-200 rounded-xl dark:bg-[#14141c] dark:border-[#1b1b22]"
         >
           <button
             type="button"
@@ -157,8 +157,8 @@ export const CronogramaTAFView: React.FC = () => {
             onClick={() => setSubAba('CRONOGRAMA')}
             className={`px-4 py-2 rounded-lg text-xs font-semibold inline-flex items-center gap-1.5 transition-colors cursor-pointer ${
               subAba === 'CRONOGRAMA'
-                ? 'bg-indigo-600 text-white shadow-xs'
-                : 'text-slate-600 hover:text-slate-900'
+                ? 'bg-orange-600 text-white shadow-xs'
+                : 'text-slate-600 hover:text-slate-900 dark:text-[#b4b4c2] dark:hover:text-[#e6e6eb]'
             }`}
           >
             <CalendarDays className="w-3.5 h-3.5" />
@@ -171,8 +171,8 @@ export const CronogramaTAFView: React.FC = () => {
             onClick={() => setSubAba('TAF')}
             className={`px-4 py-2 rounded-lg text-xs font-semibold inline-flex items-center gap-1.5 transition-colors cursor-pointer ${
               subAba === 'TAF'
-                ? 'bg-indigo-600 text-white shadow-xs'
-                : 'text-slate-600 hover:text-slate-900'
+                ? 'bg-orange-600 text-white shadow-xs'
+                : 'text-slate-600 hover:text-slate-900 dark:text-[#b4b4c2] dark:hover:text-[#e6e6eb]'
             }`}
           >
             <Dumbbell className="w-3.5 h-3.5" />
@@ -184,20 +184,20 @@ export const CronogramaTAFView: React.FC = () => {
       {subAba === 'CRONOGRAMA' ? (
         <div className="space-y-6">
           {/* Painel de Configuração do Ciclo */}
-          <div className="bg-white border border-slate-200 rounded-xl p-5 space-y-4">
-            <div className="flex items-center justify-between border-b border-slate-100 pb-3">
-              <h2 className="text-sm font-bold text-slate-900 flex items-center gap-2">
-                <SlidersHorizontal className="w-4 h-4 text-slate-700" />
+          <div className="bg-white border border-slate-200 rounded-xl p-5 space-y-4 dark:bg-[#0b0b0f] dark:border-[#1b1b22]">
+            <div className="flex items-center justify-between border-b border-slate-100 pb-3 dark:border-[#1b1b22]">
+              <h2 className="text-sm font-bold text-slate-900 flex items-center gap-2 dark:text-[#e6e6eb]">
+                <SlidersHorizontal className="w-4 h-4 text-slate-700 dark:text-[#cfcfd8]" />
                 Parâmetros da Sua Rotina
               </h2>
-              <span className="text-xs text-slate-500">
+              <span className="text-xs text-slate-500 dark:text-[#9898a6]">
                 Recalcula automaticamente com base nos seus erros reais e fila SM-2
               </span>
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-4 gap-4 text-xs">
               <div className="space-y-1">
-                <label htmlFor="crono-horas" className="font-semibold text-slate-700 block">
+                <label htmlFor="crono-horas" className="font-semibold text-slate-700 block dark:text-[#cfcfd8]">
                   Carga Horária Diária ({estadoCronograma.config.horasPorDia}h/dia)
                 </label>
                 <input
@@ -210,7 +210,7 @@ export const CronogramaTAFView: React.FC = () => {
                   onChange={(e) => atualizarConfigCronograma({ horasPorDia: Number(e.target.value) })}
                   className="w-full accent-slate-900 cursor-pointer"
                 />
-                <div className="flex justify-between text-[10px] text-slate-500 font-mono">
+                <div className="flex justify-between text-[10px] text-slate-500 font-mono dark:text-[#9898a6]">
                   <span>1h</span>
                   <span>4h</span>
                   <span>8h</span>
@@ -218,7 +218,7 @@ export const CronogramaTAFView: React.FC = () => {
               </div>
 
               <div className="space-y-1">
-                <label htmlFor="crono-data-prova" className="font-semibold text-slate-700 block">
+                <label htmlFor="crono-data-prova" className="font-semibold text-slate-700 block dark:text-[#cfcfd8]">
                   Data-Alvo da Prova (Opcional)
                 </label>
                 <input
@@ -226,12 +226,12 @@ export const CronogramaTAFView: React.FC = () => {
                   type="date"
                   value={estadoCronograma.config.dataProvaAlvo}
                   onChange={(e) => atualizarConfigCronograma({ dataProvaAlvo: e.target.value })}
-                  className="w-full px-3 py-1.5 rounded-lg border border-slate-300 bg-white text-slate-900 font-mono"
+                  className="w-full px-3 py-1.5 rounded-lg border border-slate-300 bg-white text-slate-900 font-mono dark:border-[#23232c] dark:bg-[#0b0b0f] dark:text-[#e6e6eb]"
                 />
               </div>
 
               <div className="space-y-1.5">
-                <span className="font-semibold text-slate-700 block">Dias de Estudo na Semana</span>
+                <span className="font-semibold text-slate-700 block dark:text-[#cfcfd8]">Dias de Estudo na Semana</span>
                 <div className="grid grid-cols-7 gap-1">
                   {NOMES_DIAS_SEMANA.map((nome, idx) => {
                     const ativo = estadoCronograma.config.diasSemanaAtivos.includes(idx);
@@ -242,8 +242,8 @@ export const CronogramaTAFView: React.FC = () => {
                         onClick={() => alternarDiaSemana(idx)}
                         className={`px-1 py-1.5 rounded text-[11px] font-semibold border text-center transition-colors cursor-pointer ${
                           ativo
-                            ? 'bg-indigo-600 text-white border-indigo-600'
-                            : 'bg-white text-slate-500 border-slate-200 hover:bg-slate-50'
+                            ? 'bg-orange-600 text-white border-orange-600 dark:bg-orange-600 dark:border-orange-500'
+                            : 'bg-white text-slate-500 border-slate-200 hover:bg-slate-50 dark:bg-[#0b0b0f] dark:text-[#9898a6] dark:border-[#1b1b22] dark:hover:bg-[#15151d]'
                         }`}
                       >
                         {nome.slice(0, 3)}
@@ -254,21 +254,21 @@ export const CronogramaTAFView: React.FC = () => {
               </div>
 
               <div className="space-y-2 pt-1">
-                <label className="flex items-center gap-2 cursor-pointer text-slate-700 font-medium">
+                <label className="flex items-center gap-2 cursor-pointer text-slate-700 font-medium dark:text-[#cfcfd8]">
                   <input
                     type="checkbox"
                     checked={estadoCronograma.config.incluirDiscursiva}
                     onChange={(e) => atualizarConfigCronograma({ incluirDiscursiva: e.target.checked })}
-                    className="rounded border-slate-300 text-slate-900"
+                    className="rounded border-slate-300 text-slate-900 dark:border-[#23232c] dark:text-[#e6e6eb]"
                   />
                   <span>Incluir Discursiva semanal</span>
                 </label>
-                <label className="flex items-center gap-2 cursor-pointer text-slate-700 font-medium">
+                <label className="flex items-center gap-2 cursor-pointer text-slate-700 font-medium dark:text-[#cfcfd8]">
                   <input
                     type="checkbox"
                     checked={estadoCronograma.config.incluirTAF}
                     onChange={(e) => atualizarConfigCronograma({ incluirTAF: e.target.checked })}
-                    className="rounded border-slate-300 text-slate-900"
+                    className="rounded border-slate-300 text-slate-900 dark:border-[#23232c] dark:text-[#e6e6eb]"
                   />
                   <span>Incluir sessões de TAF (3x/sem)</span>
                 </label>
@@ -279,14 +279,14 @@ export const CronogramaTAFView: React.FC = () => {
           {/* Grid Principal: Missão do Dia (65%) + Radar de Prioridades por Disciplina (35%) */}
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
             {/* Missão do Dia */}
-            <div className="lg:col-span-8 bg-white border border-slate-200 rounded-xl p-5 space-y-5">
-              <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-3">
+            <div className="lg:col-span-8 bg-white border border-slate-200 rounded-xl p-5 space-y-5 dark:bg-[#0b0b0f] dark:border-[#1b1b22]">
+              <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-3 dark:border-[#1b1b22]">
                 <div>
-                  <h2 className="text-base font-bold text-slate-900">
+                  <h2 className="text-base font-bold text-slate-900 dark:text-[#e6e6eb]">
                     Blocos de Estudo — {NOMES_DIAS_SEMANA[diaSelecionado]}
                   </h2>
-                  <p className="text-xs text-slate-500">
-                    Concluídos hoje: <strong className="font-mono tabular-nums text-slate-900">{totalConcluidosDia}/{blocosDiaAtivo.length}</strong> blocos (+25 XP por bloco concluído)
+                  <p className="text-xs text-slate-500 dark:text-[#9898a6]">
+                    Concluídos hoje: <strong className="font-mono tabular-nums text-slate-900 dark:text-[#e6e6eb]">{totalConcluidosDia}/{blocosDiaAtivo.length}</strong> blocos (+25 XP por bloco concluído)
                   </p>
                 </div>
 
@@ -298,8 +298,8 @@ export const CronogramaTAFView: React.FC = () => {
                       onClick={() => setDiaSelecionado(d)}
                       className={`px-2.5 py-1 rounded-md text-xs font-semibold border transition-colors cursor-pointer ${
                         d === diaSelecionado
-                          ? 'bg-indigo-700 text-white border-indigo-700'
-                          : 'bg-white text-slate-600 border-slate-200 hover:bg-slate-50'
+                          ? 'bg-orange-700 text-white border-orange-700'
+                          : 'bg-white text-slate-600 border-slate-200 hover:bg-slate-50 dark:bg-[#0b0b0f] dark:text-[#b4b4c2] dark:border-[#1b1b22] dark:hover:bg-[#15151d]'
                       }`}
                     >
                       {NOMES_DIAS_SEMANA[d].slice(0, 3)}
@@ -316,8 +316,8 @@ export const CronogramaTAFView: React.FC = () => {
                       key={bloco.id}
                       className={`p-4 rounded-xl border transition-all flex flex-col sm:flex-row sm:items-center justify-between gap-4 ${
                         concluido
-                          ? 'bg-emerald-50/60 border-emerald-300'
-                          : 'bg-slate-50/70 border-slate-200 hover:border-slate-300'
+                          ? 'bg-emerald-50/60 border-emerald-300 dark:bg-emerald-500/12 dark:border-emerald-500/35'
+                          : 'bg-slate-50/70 border-slate-200 hover:border-slate-300 dark:bg-[#101016] dark:border-[#1b1b22] dark:hover:border-[#2e2e3a]'
                       }`}
                     >
                       <div className="flex items-start gap-3">
@@ -328,7 +328,7 @@ export const CronogramaTAFView: React.FC = () => {
                           }
                           aria-label={concluido ? 'Desmarcar bloco concluído' : 'Marcar bloco como concluído'}
                           className={`mt-0.5 cursor-pointer transition-colors ${
-                            concluido ? 'text-emerald-700' : 'text-slate-500 hover:text-slate-900'
+                            concluido ? 'text-emerald-700 dark:text-emerald-300' : 'text-slate-500 hover:text-slate-900 dark:text-[#9898a6] dark:hover:text-[#e6e6eb]'
                           }`}
                         >
                           {concluido ? (
@@ -340,17 +340,17 @@ export const CronogramaTAFView: React.FC = () => {
 
                         <div className="space-y-1">
                           <div className="flex flex-wrap items-center gap-2 text-[11px]">
-                            <span className="font-mono font-bold text-slate-700 inline-flex items-center gap-1">
+                            <span className="font-mono font-bold text-slate-700 inline-flex items-center gap-1 dark:text-[#cfcfd8]">
                               <Clock className="w-3 h-3" /> {bloco.duracaoMinutos} min
                             </span>
                             <span className="text-slate-300">·</span>
                             <span
                               className={`font-semibold ${
                                 bloco.prioridade === 'CRITICA'
-                                  ? 'text-rose-700'
+                                  ? 'text-rose-700 dark:text-rose-300'
                                   : bloco.prioridade === 'ALTA'
-                                  ? 'text-indigo-700'
-                                  : 'text-slate-600'
+                                  ? 'text-orange-700 dark:text-[#f97316]'
+                                  : 'text-slate-600 dark:text-[#b4b4c2]'
                               }`}
                             >
                               {bloco.prioridade === 'CRITICA'
@@ -363,12 +363,12 @@ export const CronogramaTAFView: React.FC = () => {
 
                           <h3
                             className={`text-sm font-bold ${
-                              concluido ? 'line-through text-slate-500' : 'text-slate-900'
+                              concluido ? 'line-through text-slate-500' : 'text-slate-900 dark:text-[#e6e6eb]'
                             }`}
                           >
                             {bloco.titulo}
                           </h3>
-                          <p className="text-xs text-slate-600 leading-relaxed">
+                          <p className="text-xs text-slate-600 leading-relaxed dark:text-[#b4b4c2]">
                             {bloco.motivoAdaptativo}
                           </p>
                         </div>
@@ -383,7 +383,7 @@ export const CronogramaTAFView: React.FC = () => {
                             setAbaAtiva(bloco.abaDestino);
                           }
                         }}
-                        className="px-3.5 py-2 rounded-lg text-xs font-semibold text-white bg-indigo-600 hover:bg-indigo-700 inline-flex items-center justify-center gap-1.5 shrink-0 cursor-pointer"
+                        className="px-3.5 py-2 rounded-lg text-xs font-semibold text-white bg-orange-600 hover:bg-orange-700 inline-flex items-center justify-center gap-1.5 shrink-0 cursor-pointer"
                       >
                         <span>{bloco.tipo === 'TAF' ? 'Abrir TAF' : 'Iniciar Bloco'}</span>
                         <ArrowRight className="w-3.5 h-3.5" />
@@ -395,25 +395,25 @@ export const CronogramaTAFView: React.FC = () => {
             </div>
 
             {/* Coluna Direita: Matriz de Prioridade Adaptativa das Disciplinas */}
-            <aside className="lg:col-span-4 bg-white border border-slate-200 rounded-xl p-5 space-y-4">
-              <div className="border-b border-slate-100 pb-3">
-                <h2 className="text-sm font-bold text-slate-900 flex items-center gap-1.5">
-                  <TrendingUp className="w-4 h-4 text-indigo-700" />
+            <aside className="lg:col-span-4 bg-white border border-slate-200 rounded-xl p-5 space-y-4 dark:bg-[#0b0b0f] dark:border-[#1b1b22]">
+              <div className="border-b border-slate-100 pb-3 dark:border-[#1b1b22]">
+                <h2 className="text-sm font-bold text-slate-900 flex items-center gap-1.5 dark:text-[#e6e6eb]">
+                  <TrendingUp className="w-4 h-4 text-orange-700 dark:text-[#f97316]" />
                   Ranking de Prioridade ({concursoAtivo.sigla})
                 </h2>
-                <p className="text-[11px] text-slate-500 mt-0.5">
+                <p className="text-[11px] text-slate-500 mt-0.5 dark:text-[#9898a6]">
                   Combina peso do edital com sua taxa real de acertos.
                 </p>
               </div>
 
-              <div className="divide-y divide-slate-100 text-xs">
+              <div className="divide-y divide-slate-100 text-xs dark:divide-[#1b1b22]">
                 {cronograma.prioridades.slice(0, 8).map((p, idx) => (
                   <div key={p.disciplinaId} className="py-2.5 flex items-center justify-between gap-2">
                     <div className="min-w-0">
-                      <span className="font-semibold text-slate-900 block truncate">
+                      <span className="font-semibold text-slate-900 block truncate dark:text-[#e6e6eb]">
                         {idx + 1}. {p.disciplinaNome}
                       </span>
-                      <span className="text-[11px] text-slate-500 block">
+                      <span className="text-[11px] text-slate-500 block dark:text-[#9898a6]">
                         Peso {p.pesoEdital} ·{' '}
                         {p.taxaAcerto !== null
                           ? `${p.taxaAcerto}% acerto (${p.totalTentativas}q)`
@@ -423,10 +423,10 @@ export const CronogramaTAFView: React.FC = () => {
                     <span
                       className={`font-mono font-bold tabular-nums shrink-0 ${
                         p.taxaAcerto !== null && p.taxaAcerto < 60
-                          ? 'text-rose-700'
+                          ? 'text-rose-700 dark:text-rose-300'
                           : p.taxaAcerto !== null && p.taxaAcerto >= 75
-                          ? 'text-emerald-700'
-                          : 'text-indigo-700'
+                          ? 'text-emerald-700 dark:text-emerald-300'
+                          : 'text-orange-700 dark:text-[#f97316]'
                       }`}
                     >
                       {p.scorePrioridade} pts
@@ -441,32 +441,32 @@ export const CronogramaTAFView: React.FC = () => {
         /* SUB-ABA: MÓDULO TAF COMPLETO */
         <div className="space-y-6">
           {/* Resumo & Seletor de Sexo */}
-          <div className="bg-white border border-slate-200 rounded-xl p-5 flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div className="bg-white border border-slate-200 rounded-xl p-5 flex flex-col md:flex-row md:items-center justify-between gap-4 dark:bg-[#0b0b0f] dark:border-[#1b1b22]">
             <div className="space-y-1">
-              <span className="text-xs font-semibold text-slate-500 block">
+              <span className="text-xs font-semibold text-slate-500 block dark:text-[#9898a6]">
                 {avaliacaoTAF.tabela.resumoBanca}
               </span>
-              <h2 className="text-base font-bold text-slate-900">
+              <h2 className="text-base font-bold text-slate-900 dark:text-[#e6e6eb]">
                 {avaliacaoTAF.tabela.tituloEdital}
               </h2>
               <div className="text-xs pt-1">
                 {avaliacaoTAF.statusGeral === 'APTO_GERAL' && (
-                  <span className="font-bold text-emerald-700 inline-flex items-center gap-1.5">
+                  <span className="font-bold text-emerald-700 inline-flex items-center gap-1.5 dark:text-emerald-300">
                     <Check className="w-4 h-4" /> ● APTO EM TODOS OS ÍNDICES MÍNIMOS ({avaliacaoTAF.totalAptos}/{avaliacaoTAF.totalExercicios})
                   </span>
                 )}
                 {avaliacaoTAF.statusGeral === 'EM_EVOLUCAO' && (
-                  <span className="font-bold text-amber-700 inline-flex items-center gap-1.5">
+                  <span className="font-bold text-amber-700 inline-flex items-center gap-1.5 dark:text-[#facc15]">
                     <AlertTriangle className="w-4 h-4" /> ▲ EM EVOLUÇÃO ({avaliacaoTAF.totalAptos}/{avaliacaoTAF.totalExercicios} aptos — continue progredindo)
                   </span>
                 )}
                 {avaliacaoTAF.statusGeral === 'INAPTO_PARCIAL' && (
-                  <span className="font-bold text-rose-700 inline-flex items-center gap-1.5">
+                  <span className="font-bold text-rose-700 inline-flex items-center gap-1.5 dark:text-rose-300">
                     <AlertTriangle className="w-4 h-4" /> ■ ATENÇÃO: HÁ TESTE(S) ABAIXO DO MÍNIMO ELIMINATÓRIO ({avaliacaoTAF.totalAptos}/{avaliacaoTAF.totalExercicios} aptos)
                   </span>
                 )}
                 {avaliacaoTAF.statusGeral === 'SEM_DADOS' && (
-                  <span className="text-slate-600">
+                  <span className="text-slate-600 dark:text-[#b4b4c2]">
                     Registre seu primeiro simulado físico abaixo para calcular automaticamente sua aptidão no edital.
                   </span>
                 )}
@@ -474,15 +474,15 @@ export const CronogramaTAFView: React.FC = () => {
             </div>
 
             <div className="flex items-center gap-2 shrink-0">
-              <span className="text-xs font-semibold text-slate-600">Tabela:</span>
-              <div className="inline-flex rounded-lg border border-slate-200 p-0.5 bg-slate-50 text-xs">
+              <span className="text-xs font-semibold text-slate-600 dark:text-[#b4b4c2]">Tabela:</span>
+              <div className="inline-flex rounded-lg border border-slate-200 p-0.5 bg-slate-50 text-xs dark:border-[#1b1b22] dark:bg-[#101016]">
                 <button
                   type="button"
                   onClick={() => definirSexoTAF('MASCULINO')}
                   className={`px-3 py-1.5 rounded-md font-semibold transition-colors cursor-pointer ${
                     estadoTAF.sexo === 'MASCULINO'
-                      ? 'bg-indigo-600 text-white'
-                      : 'text-slate-600 hover:text-slate-900'
+                      ? 'bg-orange-600 text-white'
+                      : 'text-slate-600 hover:text-slate-900 dark:text-[#b4b4c2] dark:hover:text-[#e6e6eb]'
                   }`}
                 >
                   Masculino
@@ -492,8 +492,8 @@ export const CronogramaTAFView: React.FC = () => {
                   onClick={() => definirSexoTAF('FEMININO')}
                   className={`px-3 py-1.5 rounded-md font-semibold transition-colors cursor-pointer ${
                     estadoTAF.sexo === 'FEMININO'
-                      ? 'bg-indigo-600 text-white'
-                      : 'text-slate-600 hover:text-slate-900'
+                      ? 'bg-orange-600 text-white'
+                      : 'text-slate-600 hover:text-slate-900 dark:text-[#b4b4c2] dark:hover:text-[#e6e6eb]'
                   }`}
                 >
                   Feminino
@@ -503,7 +503,7 @@ export const CronogramaTAFView: React.FC = () => {
           </div>
 
           {erroInputTAF && (
-            <div role="alert" className="bg-rose-50 border border-rose-200 text-rose-800 px-4 py-2.5 rounded-lg text-xs font-medium">
+            <div role="alert" className="bg-rose-50 border border-rose-200 text-rose-800 px-4 py-2.5 rounded-lg text-xs font-medium dark:bg-rose-500/12 dark:border-rose-500/35 dark:text-rose-300">
               {erroInputTAF}
             </div>
           )}
@@ -524,25 +524,25 @@ export const CronogramaTAFView: React.FC = () => {
               return (
                 <div
                   key={res.exercicio.id}
-                  className="bg-white border border-slate-200 rounded-xl p-5 flex flex-col justify-between gap-4"
+                  className="bg-white border border-slate-200 rounded-xl p-5 flex flex-col justify-between gap-4 dark:bg-[#0b0b0f] dark:border-[#1b1b22]"
                 >
                   <div className="space-y-3">
                     <div className="flex items-start justify-between gap-2">
                       <div>
-                        <h3 className="text-sm font-bold text-slate-900">{res.exercicio.nome}</h3>
-                        <p className="text-[11px] text-slate-500 mt-0.5 leading-relaxed">
+                        <h3 className="text-sm font-bold text-slate-900 dark:text-[#e6e6eb]">{res.exercicio.nome}</h3>
+                        <p className="text-[11px] text-slate-500 mt-0.5 leading-relaxed dark:text-[#9898a6]">
                           {res.exercicio.observacaoEdital}
                         </p>
                       </div>
                       <span
                         className={`text-[11px] font-bold shrink-0 ${
                           res.status === 'APTO'
-                            ? 'text-emerald-700'
+                            ? 'text-emerald-700 dark:text-emerald-300'
                             : res.status === 'QUASE_LA'
-                            ? 'text-amber-700'
+                            ? 'text-amber-700 dark:text-[#facc15]'
                             : res.status === 'ABAIXO_MINIMO'
-                            ? 'text-rose-700'
-                            : 'text-slate-500'
+                            ? 'text-rose-700 dark:text-rose-300'
+                            : 'text-slate-500 dark:text-[#9898a6]'
                         }`}
                       >
                         {res.status === 'APTO'
@@ -555,22 +555,22 @@ export const CronogramaTAFView: React.FC = () => {
                       </span>
                     </div>
 
-                    <div className="grid grid-cols-3 gap-2 bg-slate-50 border border-slate-100 rounded-lg p-3 text-xs">
+                    <div className="grid grid-cols-3 gap-2 bg-slate-50 border border-slate-100 rounded-lg p-3 text-xs dark:bg-[#101016] dark:border-[#1b1b22]">
                       <div>
-                        <span className="text-[10px] text-slate-500 block">Mínimo Edital</span>
-                        <strong className="font-mono tabular-nums text-slate-900">
+                        <span className="text-[10px] text-slate-500 block dark:text-[#9898a6]">Mínimo Edital</span>
+                        <strong className="font-mono tabular-nums text-slate-900 dark:text-[#e6e6eb]">
                           {formatarValorTAF(res.minimoExigido, res.exercicio)}
                         </strong>
                       </div>
                       <div>
-                        <span className="text-[10px] text-slate-500 block">Nota Máxima</span>
-                        <strong className="font-mono tabular-nums text-indigo-700">
+                        <span className="text-[10px] text-slate-500 block dark:text-[#9898a6]">Nota Máxima</span>
+                        <strong className="font-mono tabular-nums text-orange-700 dark:text-[#f97316]">
                           {formatarValorTAF(res.referenciaMaxima, res.exercicio)}
                         </strong>
                       </div>
                       <div>
-                        <span className="text-[10px] text-slate-500 block">Sua Marca</span>
-                        <strong className="font-mono tabular-nums text-slate-900">
+                        <span className="text-[10px] text-slate-500 block dark:text-[#9898a6]">Sua Marca</span>
+                        <strong className="font-mono tabular-nums text-slate-900 dark:text-[#e6e6eb]">
                           {res.ultimoValor !== null
                             ? formatarValorTAF(res.ultimoValor, res.exercicio)
                             : '—'}
@@ -580,12 +580,12 @@ export const CronogramaTAFView: React.FC = () => {
 
                     <div className="space-y-1">
                       <div className="flex items-center justify-between text-[11px]">
-                        <span className="text-slate-600">{res.mensagemDiferenca}</span>
-                        <span className="font-mono tabular-nums font-semibold text-slate-800">
+                        <span className="text-slate-600 dark:text-[#b4b4c2]">{res.mensagemDiferenca}</span>
+                        <span className="font-mono tabular-nums font-semibold text-slate-800 dark:text-[#dcdce4]">
                           {res.percentualMeta}%
                         </span>
                       </div>
-                      <div className="w-full h-2 bg-slate-100 rounded-full overflow-hidden border border-slate-200">
+                      <div className="w-full h-2 bg-slate-100 rounded-full overflow-hidden border border-slate-200 dark:bg-[#14141c] dark:border-[#1b1b22]">
                         <div
                           className={`h-full rounded-full transition-all ${corBarra}`}
                           style={{ width: `${barraWidth}%` }}
@@ -595,7 +595,7 @@ export const CronogramaTAFView: React.FC = () => {
                   </div>
 
                   {/* Form rápido de registro */}
-                  <div className="pt-3 border-t border-slate-100 flex items-center gap-2">
+                  <div className="pt-3 border-t border-slate-100 flex items-center gap-2 dark:border-[#1b1b22]">
                     <input
                       type="number"
                       step="any"
@@ -609,12 +609,12 @@ export const CronogramaTAFView: React.FC = () => {
                       }
                       placeholder={`Registrar marca em ${res.exercicio.unidadeLabel}`}
                       aria-label={`Registrar resultado de ${res.exercicio.nome}`}
-                      className="flex-1 px-3 py-1.5 text-xs font-mono border border-slate-300 rounded-lg focus:outline-none focus:ring-1 focus:ring-indigo-600"
+                      className="flex-1 px-3 py-1.5 text-xs font-mono border border-slate-300 rounded-lg focus:outline-none focus:ring-1 focus:ring-orange-600 dark:border-[#23232c]"
                     />
                     <button
                       type="button"
                       onClick={() => handleSalvarTesteTAF(res.exercicio.id)}
-                      className="px-3 py-1.5 text-xs font-semibold text-white bg-indigo-600 hover:bg-indigo-700 rounded-lg inline-flex items-center gap-1 cursor-pointer shrink-0"
+                      className="px-3 py-1.5 text-xs font-semibold text-white bg-orange-600 hover:bg-orange-700 rounded-lg inline-flex items-center gap-1 cursor-pointer shrink-0"
                     >
                       <Plus className="w-3.5 h-3.5" />
                       <span>Salvar</span>
@@ -626,20 +626,20 @@ export const CronogramaTAFView: React.FC = () => {
           </div>
 
           {/* Plano Progressivo de 8 Semanas + Histórico */}
-          <div className="bg-white border border-slate-200 rounded-xl p-5 space-y-4">
+          <div className="bg-white border border-slate-200 rounded-xl p-5 space-y-4 dark:bg-[#0b0b0f] dark:border-[#1b1b22]">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div>
-                <h3 className="text-sm font-bold text-slate-900">
+                <h3 className="text-sm font-bold text-slate-900 dark:text-[#e6e6eb]">
                   Plano Progressivo de Condicionamento (8 Semanas — {concursoAtivo.sigla})
                 </h3>
-                <p className="text-xs text-slate-500">
+                <p className="text-xs text-slate-500 dark:text-[#9898a6]">
                   Periodização orientada para atingir +15% de margem acima do índice eliminatório.
                 </p>
               </div>
               <button
                 type="button"
                 onClick={() => setMostrarPlano8Semanas((prev) => !prev)}
-                className="px-3.5 py-1.5 text-xs font-semibold text-slate-800 bg-slate-100 hover:bg-slate-200 rounded-lg cursor-pointer"
+                className="px-3.5 py-1.5 text-xs font-semibold text-slate-800 bg-slate-100 hover:bg-slate-200 rounded-lg cursor-pointer dark:text-[#dcdce4] dark:bg-[#14141c] dark:hover:bg-[#23232c]"
               >
                 {mostrarPlano8Semanas ? 'Recolher Plano' : 'Ver Plano Completo de 8 Semanas'}
               </button>
@@ -650,14 +650,14 @@ export const CronogramaTAFView: React.FC = () => {
                 {plano8Semanas.map((sem) => (
                   <div
                     key={sem.semana}
-                    className="p-3.5 rounded-lg bg-slate-50 border border-slate-200 space-y-1.5 text-xs"
+                    className="p-3.5 rounded-lg bg-slate-50 border border-slate-200 space-y-1.5 text-xs dark:bg-[#101016] dark:border-[#1b1b22]"
                   >
                     <div className="flex items-center justify-between">
-                      <strong className="text-slate-900 font-mono">Semana {sem.semana}</strong>
-                      <span className="text-[11px] font-semibold text-indigo-700">{sem.fase}</span>
+                      <strong className="text-slate-900 font-mono dark:text-[#e6e6eb]">Semana {sem.semana}</strong>
+                      <span className="text-[11px] font-semibold text-orange-700 dark:text-[#f97316]">{sem.fase}</span>
                     </div>
-                    <p className="text-[11px] text-slate-600">{sem.foco}</p>
-                    <ul className="list-disc pl-4 space-y-0.5 text-[11px] text-slate-700">
+                    <p className="text-[11px] text-slate-600 dark:text-[#b4b4c2]">{sem.foco}</p>
+                    <ul className="list-disc pl-4 space-y-0.5 text-[11px] text-slate-700 dark:text-[#cfcfd8]">
                       {sem.sessoes.map((s, idx) => (
                         <li key={idx}>{s}</li>
                       ))}
@@ -669,31 +669,31 @@ export const CronogramaTAFView: React.FC = () => {
 
             {/* Histórico de Testes Registrados */}
             {registrosCarreiraTAF.length > 0 && (
-              <div className="pt-4 border-t border-slate-100 space-y-2">
-                <h4 className="text-xs font-bold text-slate-800">
+              <div className="pt-4 border-t border-slate-100 space-y-2 dark:border-[#1b1b22]">
+                <h4 className="text-xs font-bold text-slate-800 dark:text-[#dcdce4]">
                   Histórico de Medições ({registrosCarreiraTAF.length})
                 </h4>
-                <div className="divide-y divide-slate-100 text-xs max-h-56 overflow-y-auto">
+                <div className="divide-y divide-slate-100 text-xs max-h-56 overflow-y-auto dark:divide-[#1b1b22]">
                   {registrosCarreiraTAF.slice(0, 15).map((reg) => {
                     const ex = avaliacaoTAF.tabela.exercicios.find((e) => e.id === reg.exercicioId);
                     if (!ex) return null;
                     return (
                       <div key={reg.id} className="py-2 flex items-center justify-between gap-2">
                         <div>
-                          <span className="font-semibold text-slate-800">{ex.nome}</span>
-                          <span className="text-slate-500 ml-2 font-mono text-[11px]">
+                          <span className="font-semibold text-slate-800 dark:text-[#dcdce4]">{ex.nome}</span>
+                          <span className="text-slate-500 ml-2 font-mono text-[11px] dark:text-[#9898a6]">
                             {new Date(`${reg.dataIso}T12:00:00`).toLocaleDateString('pt-BR')}
                           </span>
                         </div>
                         <div className="flex items-center gap-3">
-                          <span className="font-mono font-bold tabular-nums text-slate-900">
+                          <span className="font-mono font-bold tabular-nums text-slate-900 dark:text-[#e6e6eb]">
                             {formatarValorTAF(reg.valor, ex)}
                           </span>
                           <button
                             type="button"
                             onClick={() => removerTesteTAF(reg.id)}
                             aria-label="Excluir registro TAF"
-                            className="text-slate-500 hover:text-rose-600 p-1 cursor-pointer"
+                            className="text-slate-500 hover:text-rose-600 p-1 cursor-pointer dark:text-[#9898a6]"
                           >
                             <Trash2 className="w-3.5 h-3.5" />
                           </button>

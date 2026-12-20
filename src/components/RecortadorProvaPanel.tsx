@@ -264,21 +264,21 @@ export const RecortadorProvaPanel: React.FC<RecortadorProvaPanelProps> = ({
       {/* Formulário principal */}
       <form
         onSubmit={modo === 'PESQUISAR' ? handlePesquisarWeb : handleRecortarColado}
-        className="bg-white border border-slate-200 rounded-xl p-6 space-y-5 shadow-xs"
+        className="bg-white border border-slate-200 rounded-xl p-6 space-y-5 shadow-xs dark:bg-[#0b0b0f] dark:border-[#1b1b22]"
       >
-        <div className="flex flex-wrap items-start justify-between gap-3 border-b border-slate-100 pb-4">
+        <div className="flex flex-wrap items-start justify-between gap-3 border-b border-slate-100 pb-4 dark:border-[#1b1b22]">
           <div className="space-y-1">
-            <span className="text-[11px] font-semibold text-slate-500 uppercase tracking-wider block">
+            <span className="text-[11px] font-semibold text-slate-500 uppercase tracking-wider block dark:text-[#9898a6]">
               {modo === 'PESQUISAR'
                 ? 'Pesquisa Assistida em Fontes Públicas & Recorte Estruturado'
                 : 'Recorte Fiel de Caderno Original (PDF / Site de Prova)'}
             </span>
-            <h2 className="text-lg font-bold text-slate-900">
+            <h2 className="text-lg font-bold text-slate-900 dark:text-[#e6e6eb]">
               {modo === 'PESQUISAR'
                 ? 'Pesquisar Prova por Banca, Órgão e Disciplina'
                 : 'Colar Texto do Caderno Original e Recortar Questões'}
             </h2>
-            <p className="text-xs text-slate-600 max-w-2xl">
+            <p className="text-xs text-slate-600 max-w-2xl dark:text-[#b4b4c2]">
               {modo === 'PESQUISAR'
                 ? 'Escolha qualquer banca examinadora, concurso, ano e matéria. O sistema pesquisa referências reais na web, recorta os itens no formato original e gera um simulado interativo.'
                 : 'Copie questões diretamente de um PDF ou página oficial de prova, cole abaixo com o gabarito e o recortador separa automaticamente texto-base, numeração original, enunciado e alternativas.'}
@@ -287,7 +287,7 @@ export const RecortadorProvaPanel: React.FC<RecortadorProvaPanelProps> = ({
 
           {modo === 'COLAR' && (
             <div className="flex flex-wrap items-center gap-2">
-              <label className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-semibold text-white bg-indigo-600 hover:bg-indigo-700 rounded-lg transition-colors whitespace-nowrap cursor-pointer">
+              <label className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-semibold text-white bg-orange-600 hover:bg-orange-700 rounded-lg transition-colors whitespace-nowrap cursor-pointer">
                 <Upload className="w-3.5 h-3.5" />
                 <span>Importar Arquivo (.TXT / .MD)</span>
                 <input
@@ -300,7 +300,7 @@ export const RecortadorProvaPanel: React.FC<RecortadorProvaPanelProps> = ({
               <button
                 type="button"
                 onClick={handleCarregarExemplo}
-                className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-semibold text-slate-800 bg-slate-100 hover:bg-slate-200 border border-slate-200 rounded-lg transition-colors whitespace-nowrap cursor-pointer"
+                className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-semibold text-slate-800 bg-slate-100 hover:bg-slate-200 border border-slate-200 rounded-lg transition-colors whitespace-nowrap cursor-pointer dark:text-[#dcdce4] dark:bg-[#14141c] dark:hover:bg-[#23232c] dark:border-[#1b1b22]"
               >
                 <ClipboardPaste className="w-3.5 h-3.5" />
                 <span>Carregar Exemplo de Caderno Real</span>
@@ -312,14 +312,14 @@ export const RecortadorProvaPanel: React.FC<RecortadorProvaPanelProps> = ({
         {/* Metadados da Prova */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
           <div className="space-y-1">
-            <label htmlFor={`banca-${modo}`} className="text-xs font-semibold text-slate-700 block">
+            <label htmlFor={`banca-${modo}`} className="text-xs font-semibold text-slate-700 block dark:text-[#cfcfd8]">
               Banca Examinadora
             </label>
             <select
               id={`banca-${modo}`}
               value={banca}
               onChange={(e) => setBanca(e.target.value)}
-              className="w-full px-3 py-2 text-xs rounded-lg border border-slate-300 bg-white text-slate-900 focus:outline-none focus:ring-1 focus:ring-indigo-600"
+              className="w-full px-3 py-2 text-xs rounded-lg border border-slate-300 bg-white text-slate-900 focus:outline-none focus:ring-1 focus:ring-orange-600 dark:border-[#23232c] dark:bg-[#0b0b0f] dark:text-[#e6e6eb]"
             >
               {BANCAS_SUGERIDAS.map((b) => (
                 <option key={b} value={b}>
@@ -332,7 +332,7 @@ export const RecortadorProvaPanel: React.FC<RecortadorProvaPanelProps> = ({
 
           {banca === 'OUTRA' && (
             <div className="space-y-1">
-              <label htmlFor={`banca-custom-${modo}`} className="text-xs font-semibold text-slate-700 block">
+              <label htmlFor={`banca-custom-${modo}`} className="text-xs font-semibold text-slate-700 block dark:text-[#cfcfd8]">
                 Nome da Banca
               </label>
               <input
@@ -341,13 +341,13 @@ export const RecortadorProvaPanel: React.FC<RecortadorProvaPanelProps> = ({
                 value={bancaCustom}
                 onChange={(e) => setBancaCustom(e.target.value)}
                 placeholder="Ex.: QUADRIX, AOCP, FUNDEP..."
-                className="w-full px-3 py-2 text-xs rounded-lg border border-slate-300 bg-white text-slate-900 focus:outline-none focus:ring-1 focus:ring-indigo-600"
+                className="w-full px-3 py-2 text-xs rounded-lg border border-slate-300 bg-white text-slate-900 focus:outline-none focus:ring-1 focus:ring-orange-600 dark:border-[#23232c] dark:bg-[#0b0b0f] dark:text-[#e6e6eb]"
               />
             </div>
           )}
 
           <div className="space-y-1">
-            <label htmlFor={`orgao-${modo}`} className="text-xs font-semibold text-slate-700 block">
+            <label htmlFor={`orgao-${modo}`} className="text-xs font-semibold text-slate-700 block dark:text-[#cfcfd8]">
               Concurso / Órgão da Prova
             </label>
             <input
@@ -356,12 +356,12 @@ export const RecortadorProvaPanel: React.FC<RecortadorProvaPanelProps> = ({
               value={orgao}
               onChange={(e) => setOrgao(e.target.value)}
               placeholder="Ex.: PCMA, Prefeitura de Imperatriz, PRF..."
-              className="w-full px-3 py-2 text-xs rounded-lg border border-slate-300 bg-white text-slate-900 focus:outline-none focus:ring-1 focus:ring-indigo-600"
+              className="w-full px-3 py-2 text-xs rounded-lg border border-slate-300 bg-white text-slate-900 focus:outline-none focus:ring-1 focus:ring-orange-600 dark:border-[#23232c] dark:bg-[#0b0b0f] dark:text-[#e6e6eb]"
             />
           </div>
 
           <div className="space-y-1">
-            <label htmlFor={`cargo-${modo}`} className="text-xs font-semibold text-slate-700 block">
+            <label htmlFor={`cargo-${modo}`} className="text-xs font-semibold text-slate-700 block dark:text-[#cfcfd8]">
               Cargo
             </label>
             <input
@@ -370,12 +370,12 @@ export const RecortadorProvaPanel: React.FC<RecortadorProvaPanelProps> = ({
               value={cargo}
               onChange={(e) => setCargo(e.target.value)}
               placeholder="Ex.: Investigador, Guarda Municipal, Agente..."
-              className="w-full px-3 py-2 text-xs rounded-lg border border-slate-300 bg-white text-slate-900 focus:outline-none focus:ring-1 focus:ring-indigo-600"
+              className="w-full px-3 py-2 text-xs rounded-lg border border-slate-300 bg-white text-slate-900 focus:outline-none focus:ring-1 focus:ring-orange-600 dark:border-[#23232c] dark:bg-[#0b0b0f] dark:text-[#e6e6eb]"
             />
           </div>
 
           <div className="space-y-1">
-            <label htmlFor={`ano-${modo}`} className="text-xs font-semibold text-slate-700 block">
+            <label htmlFor={`ano-${modo}`} className="text-xs font-semibold text-slate-700 block dark:text-[#cfcfd8]">
               Ano da Prova
             </label>
             <input
@@ -384,12 +384,12 @@ export const RecortadorProvaPanel: React.FC<RecortadorProvaPanelProps> = ({
               value={ano}
               onChange={(e) => setAno(e.target.value)}
               placeholder="Ex.: 2018, 2019, 2024"
-              className="w-full px-3 py-2 text-xs rounded-lg border border-slate-300 bg-white text-slate-900 focus:outline-none focus:ring-1 focus:ring-indigo-600"
+              className="w-full px-3 py-2 text-xs rounded-lg border border-slate-300 bg-white text-slate-900 focus:outline-none focus:ring-1 focus:ring-orange-600 dark:border-[#23232c] dark:bg-[#0b0b0f] dark:text-[#e6e6eb]"
             />
           </div>
 
           <div className="space-y-1">
-            <label htmlFor={`disciplina-${modo}`} className="text-xs font-semibold text-slate-700 block">
+            <label htmlFor={`disciplina-${modo}`} className="text-xs font-semibold text-slate-700 block dark:text-[#cfcfd8]">
               Disciplina / Assunto
             </label>
             <input
@@ -398,14 +398,14 @@ export const RecortadorProvaPanel: React.FC<RecortadorProvaPanelProps> = ({
               value={disciplina}
               onChange={(e) => setDisciplina(e.target.value)}
               placeholder="Ex.: Direito Penal, CTB, Língua Portuguesa..."
-              className="w-full px-3 py-2 text-xs rounded-lg border border-slate-300 bg-white text-slate-900 focus:outline-none focus:ring-1 focus:ring-indigo-600"
+              className="w-full px-3 py-2 text-xs rounded-lg border border-slate-300 bg-white text-slate-900 focus:outline-none focus:ring-1 focus:ring-orange-600 dark:border-[#23232c] dark:bg-[#0b0b0f] dark:text-[#e6e6eb]"
             />
           </div>
 
           {modo === 'PESQUISAR' && (
             <>
               <div className="space-y-1">
-                <label htmlFor="formato-pesquisa" className="text-xs font-semibold text-slate-700 block">
+                <label htmlFor="formato-pesquisa" className="text-xs font-semibold text-slate-700 block dark:text-[#cfcfd8]">
                   Formato do Caderno
                 </label>
                 <select
@@ -414,7 +414,7 @@ export const RecortadorProvaPanel: React.FC<RecortadorProvaPanelProps> = ({
                   onChange={(e) =>
                     setFormatoPesquisa(e.target.value as 'MULTIPLA_ESCOLHA' | 'CERTO_ERRADO')
                   }
-                  className="w-full px-3 py-2 text-xs rounded-lg border border-slate-300 bg-white text-slate-900 focus:outline-none focus:ring-1 focus:ring-indigo-600"
+                  className="w-full px-3 py-2 text-xs rounded-lg border border-slate-300 bg-white text-slate-900 focus:outline-none focus:ring-1 focus:ring-orange-600 dark:border-[#23232c] dark:bg-[#0b0b0f] dark:text-[#e6e6eb]"
                 >
                   <option value="MULTIPLA_ESCOLHA">Múltipla Escolha (A–E / A–D)</option>
                   <option value="CERTO_ERRADO">Certo / Errado (Estilo CESPE)</option>
@@ -422,14 +422,14 @@ export const RecortadorProvaPanel: React.FC<RecortadorProvaPanelProps> = ({
               </div>
 
               <div className="space-y-1">
-                <label htmlFor="qtd-pesquisa" className="text-xs font-semibold text-slate-700 block">
+                <label htmlFor="qtd-pesquisa" className="text-xs font-semibold text-slate-700 block dark:text-[#cfcfd8]">
                   Quantidade de Itens
                 </label>
                 <select
                   id="qtd-pesquisa"
                   value={quantidadePesquisa}
                   onChange={(e) => setQuantidadePesquisa(Number(e.target.value))}
-                  className="w-full px-3 py-2 text-xs rounded-lg border border-slate-300 bg-white text-slate-900 focus:outline-none focus:ring-1 focus:ring-indigo-600"
+                  className="w-full px-3 py-2 text-xs rounded-lg border border-slate-300 bg-white text-slate-900 focus:outline-none focus:ring-1 focus:ring-orange-600 dark:border-[#23232c] dark:bg-[#0b0b0f] dark:text-[#e6e6eb]"
                 >
                   <option value={3}>3 questões</option>
                   <option value={5}>5 questões</option>
@@ -445,7 +445,7 @@ export const RecortadorProvaPanel: React.FC<RecortadorProvaPanelProps> = ({
         {modo === 'COLAR' && (
           <div className="space-y-4">
             <div className="space-y-1.5">
-              <label htmlFor="texto-caderno-original" className="text-xs font-semibold text-slate-700 block">
+              <label htmlFor="texto-caderno-original" className="text-xs font-semibold text-slate-700 block dark:text-[#cfcfd8]">
                 Texto Copiado do Caderno de Prova Original
               </label>
               <textarea
@@ -454,12 +454,12 @@ export const RecortadorProvaPanel: React.FC<RecortadorProvaPanelProps> = ({
                 value={textoBruto}
                 onChange={(e) => setTextoBruto(e.target.value)}
                 placeholder={'Cole aqui o trecho do caderno original, por exemplo:\n\nTEXTO DE APOIO: ...\n\nQUESTÃO 1\nEnunciado da questão...\nA) Alternativa A\nB) Alternativa B\nC) Alternativa C\nD) Alternativa D'}
-                className="w-full px-3.5 py-3 text-xs font-mono leading-relaxed rounded-lg border border-slate-300 bg-slate-50/50 text-slate-900 focus:bg-white focus:outline-none focus:ring-1 focus:ring-indigo-600"
+                className="w-full px-3.5 py-3 text-xs font-mono leading-relaxed rounded-lg border border-slate-300 bg-slate-50/50 text-slate-900 focus:bg-white focus:outline-none focus:ring-1 focus:ring-orange-600 dark:border-[#23232c] dark:bg-[#101016] dark:text-[#e6e6eb]"
               />
             </div>
 
             <div className="space-y-1.5">
-              <label htmlFor="gabarito-oficial-colado" className="text-xs font-semibold text-slate-700 block">
+              <label htmlFor="gabarito-oficial-colado" className="text-xs font-semibold text-slate-700 block dark:text-[#cfcfd8]">
                 Gabarito Oficial (opcional — você também pode ajustar cada item na prévia)
               </label>
               <input
@@ -468,7 +468,7 @@ export const RecortadorProvaPanel: React.FC<RecortadorProvaPanelProps> = ({
                 value={gabaritoTexto}
                 onChange={(e) => setGabaritoTexto(e.target.value)}
                 placeholder="Ex.: 1-B, 2-C, 3-C ou 1: A; 2: E; 3: Certo"
-                className="w-full px-3 py-2 text-xs rounded-lg border border-slate-300 bg-white text-slate-900 focus:outline-none focus:ring-1 focus:ring-indigo-600"
+                className="w-full px-3 py-2 text-xs rounded-lg border border-slate-300 bg-white text-slate-900 focus:outline-none focus:ring-1 focus:ring-orange-600 dark:border-[#23232c] dark:bg-[#0b0b0f] dark:text-[#e6e6eb]"
               />
             </div>
           </div>
@@ -478,17 +478,17 @@ export const RecortadorProvaPanel: React.FC<RecortadorProvaPanelProps> = ({
         {erro && (
           <div
             role="alert"
-            className="bg-rose-50 border border-rose-200 rounded-lg p-3.5 text-xs text-rose-900 flex flex-col sm:flex-row sm:items-center justify-between gap-3"
+            className="bg-rose-50 border border-rose-200 rounded-lg p-3.5 text-xs text-rose-900 flex flex-col sm:flex-row sm:items-center justify-between gap-3 dark:bg-rose-500/12 dark:border-rose-500/35 dark:text-rose-300"
           >
             <div className="flex items-start gap-2">
-              <AlertCircle className="w-4 h-4 text-rose-600 shrink-0 mt-0.5" />
+              <AlertCircle className="w-4 h-4 text-rose-600 shrink-0 mt-0.5 dark:text-rose-300" />
               <span>{erro}</span>
             </div>
             {modo === 'PESQUISAR' && onTrocarParaColar && (
               <button
                 type="button"
                 onClick={onTrocarParaColar}
-                className="px-3 py-1.5 text-xs font-semibold text-rose-900 bg-white border border-rose-300 hover:bg-rose-100 rounded-md whitespace-nowrap cursor-pointer"
+                className="px-3 py-1.5 text-xs font-semibold text-rose-900 bg-white border border-rose-300 hover:bg-rose-100 rounded-md whitespace-nowrap cursor-pointer dark:text-rose-300 dark:bg-[#0b0b0f] dark:border-rose-500/35 dark:hover:bg-rose-500/20"
               >
                 Usar Colar & Recortar
               </button>
@@ -497,15 +497,15 @@ export const RecortadorProvaPanel: React.FC<RecortadorProvaPanelProps> = ({
         )}
 
         {avisoSucesso && (
-          <div className="bg-emerald-50 border border-emerald-200 rounded-lg p-3.5 text-xs text-emerald-900 flex items-center gap-2">
-            <Check className="w-4 h-4 text-emerald-600 shrink-0" />
+          <div className="bg-emerald-50 border border-emerald-200 rounded-lg p-3.5 text-xs text-emerald-900 flex items-center gap-2 dark:bg-emerald-500/12 dark:border-emerald-500/35 dark:text-emerald-300">
+            <Check className="w-4 h-4 text-emerald-600 shrink-0 dark:text-emerald-300" />
             <span>{avisoSucesso}</span>
           </div>
         )}
 
         {/* Botão de Ação */}
-        <div className="pt-2 border-t border-slate-100 flex items-center justify-between gap-3">
-          <span className="text-[11px] text-slate-500">
+        <div className="pt-2 border-t border-slate-100 flex items-center justify-between gap-3 dark:border-[#1b1b22]">
+          <span className="text-[11px] text-slate-500 dark:text-[#9898a6]">
             {modo === 'PESQUISAR'
               ? 'Usa busca na web para localizar itens oficiais e estrutura o caderno para simulação.'
               : 'Suporta múltipla escolha (A–E), Certo/Errado, texto-base e gabarito em lote ou inline.'}
@@ -513,7 +513,7 @@ export const RecortadorProvaPanel: React.FC<RecortadorProvaPanelProps> = ({
           <button
             type="submit"
             disabled={carregando}
-            className="px-5 py-2.5 text-xs font-bold text-white bg-indigo-600 hover:bg-indigo-700 disabled:opacity-50 rounded-lg transition-colors inline-flex items-center gap-2 whitespace-nowrap cursor-pointer"
+            className="px-5 py-2.5 text-xs font-bold text-white bg-orange-600 hover:bg-orange-700 disabled:opacity-50 rounded-lg transition-colors inline-flex items-center gap-2 whitespace-nowrap cursor-pointer"
           >
             {carregando ? (
               <>
@@ -537,16 +537,16 @@ export const RecortadorProvaPanel: React.FC<RecortadorProvaPanelProps> = ({
 
       {/* Prévia das Questões Recortadas */}
       {previaQuestoes.length > 0 && (
-        <div ref={previaRef} className="bg-white border border-slate-200 rounded-xl p-6 space-y-5 shadow-xs scroll-mt-20">
-          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-4">
+        <div ref={previaRef} className="bg-white border border-slate-200 rounded-xl p-6 space-y-5 shadow-xs scroll-mt-20 dark:bg-[#0b0b0f] dark:border-[#1b1b22]">
+          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-4 dark:border-[#1b1b22]">
             <div>
-              <h3 className="text-base font-bold text-slate-900 flex items-center gap-2">
-                <FileText className="w-4 h-4 text-slate-700" />
+              <h3 className="text-base font-bold text-slate-900 flex items-center gap-2 dark:text-[#e6e6eb]">
+                <FileText className="w-4 h-4 text-slate-700 dark:text-[#cfcfd8]" />
                 <span>
                   Prévia do Recorte Original ({idsSelecionados.length} de {previaQuestoes.length} selecionadas)
                 </span>
               </h3>
-              <p className="text-xs text-slate-500 mt-0.5">
+              <p className="text-xs text-slate-500 mt-0.5 dark:text-[#9898a6]">
                 Revise o enunciado, confira ou ajuste o gabarito de cada item e inicie o simulado interativo.
               </p>
             </div>
@@ -556,7 +556,7 @@ export const RecortadorProvaPanel: React.FC<RecortadorProvaPanelProps> = ({
                 type="button"
                 onClick={handleSalvarNoBanco}
                 disabled={questoesEscolhidas.length === 0}
-                className="px-3.5 py-2 text-xs font-semibold text-slate-800 bg-slate-100 hover:bg-slate-200 disabled:opacity-40 rounded-lg inline-flex items-center gap-1.5 whitespace-nowrap cursor-pointer"
+                className="px-3.5 py-2 text-xs font-semibold text-slate-800 bg-slate-100 hover:bg-slate-200 disabled:opacity-40 rounded-lg inline-flex items-center gap-1.5 whitespace-nowrap cursor-pointer dark:text-[#dcdce4] dark:bg-[#14141c] dark:hover:bg-[#23232c]"
               >
                 <Save className="w-3.5 h-3.5" />
                 <span>Salvar no Banco</span>
@@ -565,7 +565,7 @@ export const RecortadorProvaPanel: React.FC<RecortadorProvaPanelProps> = ({
                 type="button"
                 onClick={handleSalvarEIniciar}
                 disabled={questoesEscolhidas.length === 0}
-                className="px-4 py-2 text-xs font-bold text-white bg-indigo-600 hover:bg-indigo-700 disabled:opacity-40 rounded-lg inline-flex items-center gap-1.5 whitespace-nowrap cursor-pointer"
+                className="px-4 py-2 text-xs font-bold text-white bg-orange-600 hover:bg-orange-700 disabled:opacity-40 rounded-lg inline-flex items-center gap-1.5 whitespace-nowrap cursor-pointer"
               >
                 <Play className="w-3.5 h-3.5" />
                 <span>Salvar e Iniciar Simulado Interativo</span>
@@ -575,14 +575,14 @@ export const RecortadorProvaPanel: React.FC<RecortadorProvaPanelProps> = ({
 
           {/* Resumo da Pesquisa e Fontes Web quando vier da Pesquisa */}
           {(resumoPesquisa || fontesWeb.length > 0) && (
-            <div className="bg-slate-50 border border-slate-200 rounded-lg p-3 text-xs space-y-2">
+            <div className="bg-slate-50 border border-slate-200 rounded-lg p-3 text-xs space-y-2 dark:bg-[#101016] dark:border-[#1b1b22]">
               {resumoPesquisa && (
-                <p className="text-slate-700 leading-relaxed">{resumoPesquisa}</p>
+                <p className="text-slate-700 leading-relaxed dark:text-[#cfcfd8]">{resumoPesquisa}</p>
               )}
               {fontesWeb.length > 0 && (
                 <div className="space-y-1.5">
-                  <span className="font-semibold text-slate-700 flex items-center gap-1.5">
-                    <Sparkles className="w-3.5 h-3.5 text-indigo-600" />
+                  <span className="font-semibold text-slate-700 flex items-center gap-1.5 dark:text-[#cfcfd8]">
+                    <Sparkles className="w-3.5 h-3.5 text-orange-600 dark:text-[#f97316]" />
                     Fontes Consultadas na Pesquisa:
                   </span>
                   <div className="flex flex-wrap gap-x-4 gap-y-1">
@@ -595,7 +595,7 @@ export const RecortadorProvaPanel: React.FC<RecortadorProvaPanelProps> = ({
                           href={urlSegura}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="inline-flex items-center gap-1 text-blue-700 hover:underline text-[11px]"
+                          className="inline-flex items-center gap-1 text-blue-700 hover:underline text-[11px] dark:text-[#facc15]"
                         >
                           <span className="truncate max-w-[260px]">{f.titulo}</span>
                           <ExternalLink className="w-3 h-3 shrink-0" />
@@ -616,37 +616,37 @@ export const RecortadorProvaPanel: React.FC<RecortadorProvaPanelProps> = ({
                 <div
                   key={q.id}
                   className={`border rounded-xl p-4 space-y-3 transition-colors ${
-                    marcada ? 'border-slate-300 bg-white' : 'border-slate-200 bg-slate-50/60 opacity-65'
+                    marcada ? 'border-slate-300 bg-white' : 'border-slate-200 bg-slate-50/60 opacity-65 dark:border-[#1b1b22] dark:bg-[#101016]'
                   }`}
                 >
-                  <div className="flex flex-wrap items-center justify-between gap-2 text-xs border-b border-slate-100 pb-2.5">
+                  <div className="flex flex-wrap items-center justify-between gap-2 text-xs border-b border-slate-100 pb-2.5 dark:border-[#1b1b22]">
                     <label className="inline-flex items-center gap-2 cursor-pointer">
                       <input
                         type="checkbox"
                         checked={marcada}
                         onChange={() => alternarSelecaoItem(q.id)}
-                        className="rounded border-slate-300 text-slate-900 focus:ring-indigo-600"
+                        className="rounded border-slate-300 text-slate-900 focus:ring-orange-600 dark:border-[#23232c] dark:text-[#e6e6eb]"
                       />
-                      <span className="font-bold text-slate-900 font-mono">
+                      <span className="font-bold text-slate-900 font-mono dark:text-[#e6e6eb]">
                         Q#{q.numeroOriginal}
                       </span>
-                      <span className="text-slate-500">·</span>
-                      <span className="text-slate-700 font-medium">{q.banca}</span>
-                      <span className="text-slate-500">·</span>
-                      <span className="text-slate-500">
+                      <span className="text-slate-500 dark:text-[#9898a6]">·</span>
+                      <span className="text-slate-700 font-medium dark:text-[#cfcfd8]">{q.banca}</span>
+                      <span className="text-slate-500 dark:text-[#9898a6]">·</span>
+                      <span className="text-slate-500 dark:text-[#9898a6]">
                         {q.formato === 'CERTO_ERRADO' ? 'Certo / Errado' : 'Múltipla Escolha'}
                       </span>
                     </label>
 
                     <div className="flex items-center gap-2">
-                      <label htmlFor={`gab-${q.id}`} className="text-[11px] font-semibold text-slate-600">
+                      <label htmlFor={`gab-${q.id}`} className="text-[11px] font-semibold text-slate-600 dark:text-[#b4b4c2]">
                         Gabarito:
                       </label>
                       <select
                         id={`gab-${q.id}`}
                         value={q.gabaritoOficial}
                         onChange={(e) => alterarGabaritoPrevia(q.id, e.target.value)}
-                        className="px-2 py-1 text-xs font-bold font-mono rounded border border-slate-300 bg-white text-emerald-800"
+                        className="px-2 py-1 text-xs font-bold font-mono rounded border border-slate-300 bg-white text-emerald-800 dark:border-[#23232c] dark:bg-[#0b0b0f] dark:text-emerald-300"
                       >
                         {(q.alternativas || []).map((alt) => (
                           <option key={alt.letra} value={alt.letra}>
@@ -658,24 +658,24 @@ export const RecortadorProvaPanel: React.FC<RecortadorProvaPanelProps> = ({
                   </div>
 
                   {q.textoBase && (
-                    <div className="bg-slate-50 border border-slate-200 rounded-lg p-3 text-[11px] text-slate-600 font-serif whitespace-pre-line">
-                      <strong className="font-sans text-slate-800 block mb-0.5">Texto de Apoio:</strong>
+                    <div className="bg-slate-50 border border-slate-200 rounded-lg p-3 text-[11px] text-slate-600 font-serif whitespace-pre-line dark:bg-[#101016] dark:border-[#1b1b22] dark:text-[#b4b4c2]">
+                      <strong className="font-sans text-slate-800 block mb-0.5 dark:text-[#dcdce4]">Texto de Apoio:</strong>
                       {q.textoBase}
                     </div>
                   )}
 
-                  <p className="text-xs font-medium text-slate-900 leading-relaxed whitespace-pre-line">
+                  <p className="text-xs font-medium text-slate-900 leading-relaxed whitespace-pre-line dark:text-[#e6e6eb]">
                     {q.enunciado}
                   </p>
 
-                  <div className="grid grid-cols-1 gap-1.5 text-[11px] text-slate-700">
+                  <div className="grid grid-cols-1 gap-1.5 text-[11px] text-slate-700 dark:text-[#cfcfd8]">
                     {q.alternativas?.map((alt) => (
                       <div
                         key={alt.letra}
                         className={`px-2.5 py-1.5 rounded border ${
                           alt.letra === q.gabaritoOficial
                             ? 'bg-emerald-50/70 border-emerald-200 text-emerald-950 font-medium'
-                            : 'bg-slate-50/60 border-slate-100'
+                            : 'bg-slate-50/60 border-slate-100 dark:bg-[#101016] dark:border-[#1b1b22]'
                         }`}
                       >
                         <strong className="font-mono mr-1.5">{alt.letra})</strong>
@@ -692,13 +692,13 @@ export const RecortadorProvaPanel: React.FC<RecortadorProvaPanelProps> = ({
 
       {/* Biblioteca de Recortes Salvos pelo Usuário */}
       {questoesRecortadas.length > 0 && (
-        <div className="bg-white border border-slate-200 rounded-xl p-5 space-y-3 shadow-xs">
-          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
+        <div className="bg-white border border-slate-200 rounded-xl p-5 space-y-3 shadow-xs dark:bg-[#0b0b0f] dark:border-[#1b1b22]">
+          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3 dark:border-[#1b1b22]">
             <div>
-              <h3 className="text-sm font-bold text-slate-900">
+              <h3 className="text-sm font-bold text-slate-900 dark:text-[#e6e6eb]">
                 Meus Recortes Salvos ({questoesRecortadas.length})
               </h3>
-              <p className="text-[11px] text-slate-500">
+              <p className="text-[11px] text-slate-500 dark:text-[#9898a6]">
                 Questões recortadas ou pesquisadas por você — salvas neste navegador.
               </p>
             </div>
@@ -710,28 +710,28 @@ export const RecortadorProvaPanel: React.FC<RecortadorProvaPanelProps> = ({
                   `Caderno Pessoal de Recortes (${questoesRecortadas.length} itens)`
                 )
               }
-              className="px-3.5 py-1.5 text-xs font-semibold text-white bg-indigo-600 hover:bg-indigo-700 rounded-lg inline-flex items-center gap-1.5 cursor-pointer"
+              className="px-3.5 py-1.5 text-xs font-semibold text-white bg-orange-600 hover:bg-orange-700 rounded-lg inline-flex items-center gap-1.5 cursor-pointer"
             >
               <Play className="w-3.5 h-3.5" />
               <span>Simulado com Meus Recortes</span>
             </button>
           </div>
 
-          <div className="divide-y divide-slate-100 max-h-52 overflow-y-auto">
+          <div className="divide-y divide-slate-100 max-h-52 overflow-y-auto dark:divide-[#1b1b22]">
             {questoesRecortadas.map((q) => (
               <div key={q.id} className="py-2.5 flex items-start justify-between gap-3 text-xs">
                 <div className="min-w-0">
-                  <div className="text-[11px] text-slate-500 font-medium">
-                    <span className="text-slate-900 font-semibold">{q.banca}</span> · {q.concursoOrigem} ({q.ano}) · Q#{q.numeroOriginal} · Gabarito{' '}
-                    <strong className="text-emerald-700 font-mono">{q.gabaritoOficial}</strong>
+                  <div className="text-[11px] text-slate-500 font-medium dark:text-[#9898a6]">
+                    <span className="text-slate-900 font-semibold dark:text-[#e6e6eb]">{q.banca}</span> · {q.concursoOrigem} ({q.ano}) · Q#{q.numeroOriginal} · Gabarito{' '}
+                    <strong className="text-emerald-700 font-mono dark:text-emerald-300">{q.gabaritoOficial}</strong>
                   </div>
-                  <p className="text-slate-800 truncate mt-0.5">{q.enunciado}</p>
+                  <p className="text-slate-800 truncate mt-0.5 dark:text-[#dcdce4]">{q.enunciado}</p>
                 </div>
                 <button
                   type="button"
                   onClick={() => removerQuestaoRecortada(q.id)}
                   aria-label={`Remover recorte questão ${q.numeroOriginal}`}
-                  className="p-1.5 text-slate-500 hover:text-rose-600 rounded hover:bg-rose-50 shrink-0 cursor-pointer"
+                  className="p-1.5 text-slate-500 hover:text-rose-600 rounded hover:bg-rose-50 shrink-0 cursor-pointer dark:text-[#9898a6]"
                 >
                   <Trash2 className="w-3.5 h-3.5" />
                 </button>

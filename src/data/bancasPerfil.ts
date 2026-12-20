@@ -21,7 +21,24 @@ export interface PerfilBanca {
   recomendaçõesTempo: string;
 }
 
-export const PERFIS_BANCAS: Record<'cebraspe' | 'fsadu' | 'fgv' | 'idecan' | 'uema' | 'nucepe', PerfilBanca> = {
+export type BancaPerfilKey =
+  | 'cebraspe'
+  | 'fgv'
+  | 'vunesp'
+  | 'fcc'
+  | 'ibfc'
+  | 'idecan'
+  | 'aocp'
+  | 'fundatec'
+  | 'selecon'
+  | 'fsadu'
+  | 'uema'
+  | 'nucepe'
+  | 'decex'
+  | 'depens'
+  | 'marinha';
+
+export const PERFIS_BANCAS: Record<BancaPerfilKey, PerfilBanca> = {
   cebraspe: {
     id: 'cebraspe',
     nome: 'Centro Brasileiro de Pesquisa em Avaliação e Seleção e de Promoção de Eventos',
@@ -283,6 +300,311 @@ export const PERFIS_BANCAS: Record<'cebraspe' | 'fsadu' | 'fgv' | 'idecan' | 'ue
         descricao: 'Inverte datas e localidades entre Oeiras (primeira capital) e Teresina (capital planejada em 1852).',
         exemploReal: 'Afirmar que Teresina foi fundada no século XVII ou que a Batalha do Jenipapo ocorreu na capital atual.',
         comoIdentificar: 'Associe: Oeiras (colonial/interior), Batalha do Jenipapo (Campo Maior, 1823), Teresina (1852, Saraiva).',
+      },
+    ],
+  },
+  vunesp: {
+    id: 'vunesp',
+    nome: 'Fundação para o Vestibular da UNESP',
+    apelido: 'VUNESP',
+    origem: 'São Paulo - SP / PM-SP, CFO Barro Branco, PC-SP e EsPCEx (fase apoio)',
+    formatosPredominantes: [
+      'Múltipla Escolha com 5 alternativas (A, B, C, D, E)',
+      'Prova de 60 questões + Redação Dissertativo-Argumentativa (PM-SP)',
+    ],
+    extensaoMediaEnunciados: 'Curta a Média (objetiva, limpa, fortemente apoiada em leitura literal de enunciado)',
+    usoTextosBase: 'Alto em Português (tirinhas, charges, crônicas e artigos de opinião com cobrança direta)',
+    incidenciaSituacoesHipoteticas: 'Média (~30% situações do cotidiano; ~70% norma-padrão e literalidade legal)',
+    exigenciaMemorizacaoLiteral: 'Alta em Constituição Federal, Direitos Humanos e Administração Pública paulista',
+    exigenciaInterpretacaoAplicacao: 'Alta em Matemática prática (razão, regra de três, geometria) e Interpretação',
+    regrasPontuacaoEspecificas:
+      'Sem penalização por erro; na PM-SP exige acerto mínimo na objetiva para correção da redação e nota mínima na redação.',
+    recomendaçõesTempo:
+      '2m15s por questão objetiva, reservando pelo menos 55 minutos para planejamento e redação.',
+    perfilEspecificoSeguranca:
+      'Tradição consolidada em PM-SP (Soldado e Oficial Barro Branco) e PC-SP: valoriza clareza textual, matemática aplicada, Constituição (Arts. 5º e 144) e Estatuto da Criança/Direitos Humanos.',
+    estruturaDistratores: [
+      {
+        mecanismo: 'Sentido Figurado vs Sentido Literal em Português',
+        incidenciaAmostra: '36% das questões de Língua Portuguesa',
+        descricao: 'Insere uma alternativa que descreve o sentido denotativo quando o comando exige sentido conotativo (ou vice-versa).',
+        exemploReal: 'Perguntar qual expressão está em sentido próprio e misturar metáforas comuns do cotidiano.',
+        comoIdentificar: 'Substitua mentalmente a expressão pelo seu equivalente literal e cheque se o contexto preserva o sentido.',
+      },
+      {
+        mecanismo: 'Passos Intermediários de Matemática nas Alternativas',
+        incidenciaAmostra: '32% das questões de Matemática',
+        descricao: 'Uma alternativa sempre corresponde ao resultado parcial antes de aplicar a última porcentagem ou subtração pedida.',
+        exemploReal: 'Pedir o valor restante após retirar 25% e colocar os 25% retirados como alternativa A.',
+        comoIdentificar: 'Releia sempre a última frase do problema antes de marcar o gabarito.',
+      },
+    ],
+  },
+  fcc: {
+    id: 'fcc',
+    nome: 'Fundação Carlos Chagas',
+    apelido: 'FCC',
+    origem: 'São Paulo - SP / Nacional (PM-BA, CBM-BA, PM-AP, Polícias Penais e Tribunais)',
+    formatosPredominantes: [
+      'Múltipla Escolha com 5 alternativas (A, B, C, D, E)',
+      'Questões com assertivas romanas (I, II, III e IV) e combinações',
+    ],
+    extensaoMediaEnunciados: 'Média (enunciados claros, estruturados e rigorosamente fiéis ao texto legal)',
+    usoTextosBase: 'Alto em Língua Portuguesa (textos densos, vozes verbais, tempos/modos verbais e pronomes)',
+    incidenciaSituacoesHipoteticas: 'Alta (~55% em Direito Administrativo, Penal e Legislação Institucional)',
+    exigenciaMemorizacaoLiteral: 'Alta (literalidade refinada somada a entendimento consolidado dos tribunais)',
+    exigenciaInterpretacaoAplicacao: 'Alta (domínio preciso de morfologia verbal, concordância e análise sintática)',
+    regrasPontuacaoEspecificas:
+      'Sem penalização por erro; em alguns certames aplica pesos maiores (peso 2 ou 3) aos conhecimentos específicos.',
+    recomendaçõesTempo:
+      'Use leitura ágil nos itens romanos: elimine primeiro a assertiva claramente falsa para descartar 2 a 3 alternativas de uma vez.',
+    perfilEspecificoSeguranca:
+      'Muito forte em PM/CBM estaduais do Nordeste/Norte e Tribunais; cobra Direito Administrativo (LIMPE, atos, improbidade), Direitos Humanos e Português técnico clássico.',
+    estruturaDistratores: [
+      {
+        mecanismo: 'Troca Sutil de Modo/Tempo Verbal na Reescrita',
+        incidenciaAmostra: '40% das questões de Língua Portuguesa',
+        descricao: 'Substitui pretérito imperfeito por mais-que-perfeito ou subjuntivo por indicativo alterando o grau de certeza da frase.',
+        exemploReal: 'Trocar "caso fosse aprovado" por "quando foi aprovado" mantendo concordância impecável.',
+        comoIdentificar: 'Compare o verbo original e o reescrito destacando tempo, modo e voz (ativa vs passiva).',
+      },
+      {
+        mecanismo: 'Inversão de Regra e Exceção nos Itens I, II, III',
+        incidenciaAmostra: '34% das questões de Direito',
+        descricao: 'Coloca dois itens impecáveis e um terceiro com uma palavra invertida ("dispensável" em vez de "obrigatório").',
+        exemploReal: 'Trocar "improbidade dolosa" (Lei 14.230/21) por "dolosa ou culposa".',
+        comoIdentificar: 'Julgue cada item romano isoladamente antes de olhar as alternativas combinadas.',
+      },
+    ],
+  },
+  ibfc: {
+    id: 'ibfc',
+    nome: 'Instituto Brasileiro de Formação e Capacitação',
+    apelido: 'IBFC',
+    origem: 'São Paulo - SP / Nacional (PM-PB, PM-RN, PM-MG apoio, PM-SC, PP-MG e PP-GO)',
+    formatosPredominantes: [
+      'Múltipla Escolha com 4 ou 5 alternativas (A–D ou A–E)',
+      'Itens de Verdadeiro/Falso (V/F) para escolher a sequência correta',
+    ],
+    extensaoMediaEnunciados: 'Curta a Média (objetiva, direta e acessível ao candidato bem treinado)',
+    usoTextosBase: 'Moderado (textos de tamanho médio em Português e foco conceitual nas demais matérias)',
+    incidenciaSituacoesHipoteticas: 'Baixa a Média (~25% casos práticos; ~75% cobrança direta de conceito e lei seca)',
+    exigenciaMemorizacaoLiteral: 'Muito Alta (cobra definições, incisos, classificações e prazos textuais)',
+    exigenciaInterpretacaoAplicacao: 'Média (excelente previsibilidade para quem revisa Lei Seca e RLM)',
+    regrasPontuacaoEspecificas:
+      'Sem desconto por erro; notas de corte costumam ser elevadas, tornando cada erro bobo decisivo.',
+    recomendaçõesTempo:
+      'Ritmo constante de 2 minutos por questão; cuidado especial para não marcar "correta" quando o enunciado pede "INCORRETA".',
+    perfilEspecificoSeguranca:
+      'Tradicional em PMs estaduais e Polícias Penais (ex.: PM-PB, PM-RN, PM-BA, PP-MG). Valoriza Lei Seca (CP, CPP, LEP, CF/88 art. 5º e 144) e RLM proposicional.',
+    estruturaDistratores: [
+      {
+        mecanismo: 'Sequência V/F com Último Item Trocado',
+        incidenciaAmostra: '35% das questões de Legislação',
+        descricao: 'Oferece duas alternativas quase idênticas divergindo apenas na última letra da sequência (V-F-V-F vs V-F-V-V).',
+        exemploReal: 'Alternar a definição de flagrante impróprio e presumido no último parêntese.',
+        comoIdentificar: 'Resolva do último item para o primeiro para acelerar o descarte e evitar viés de pressa.',
+      },
+      {
+        mecanismo: 'Comando Negativo ("Assinale a Incorreta")',
+        incidenciaAmostra: '25% da prova inteira',
+        descricao: 'Enfatiza "exceto" ou "incorreta" ao final do enunciado, induzindo o aluno apressado a marcar a primeira opção verdadeira.',
+        exemploReal: 'Pedir qual direito NÃO está previsto no Art. 5º da CF/88.',
+        comoIdentificar: 'Sublinhe imediatamente "INCORRETA", "EXCETO" ou "FALSA" e escreva um grande "X" ao lado.',
+      },
+    ],
+  },
+  aocp: {
+    id: 'aocp',
+    nome: 'Instituto AOCP',
+    apelido: 'Instituto AOCP',
+    origem: 'Maringá - PR / Nacional (PM-PR apoio, PM-DF, PM-PE, PC-ES, PP-ES e PP-PE)',
+    formatosPredominantes: [
+      'Múltipla Escolha com 5 alternativas (A, B, C, D, E)',
+      'Questões de lacunas, V/F e análise direta de artigos de lei',
+    ],
+    extensaoMediaEnunciados: 'Média (enunciados didáticos, organizados e sem rebuscamento excessivo)',
+    usoTextosBase: 'Moderado a Alto em Português, com forte cobrança de coesão, conectivos e pontuação',
+    incidenciaSituacoesHipoteticas: 'Média (~40% em Penal/CPP/DH; ~60% conceitual e normativo)',
+    exigenciaMemorizacaoLiteral: 'Alta (prazos, competências, garantias constitucionais e estatutos locais)',
+    exigenciaInterpretacaoAplicacao: 'Média-Alta (exige atenção a sinônimos e valores semânticos de conjunções)',
+    regrasPontuacaoEspecificas:
+      'Sem desconto por erro; concursos como PM-DF e PM-PE exigem mínimo por disciplina/bloco e discursiva.',
+    recomendaçõesTempo:
+      '2m10s por questão. Reserve tempo extra para conferir o valor lógico de conectivos ("posto que", "conquanto", "porquanto").',
+    perfilEspecificoSeguranca:
+      'Forte presença em PM-DF, PM-PE, PM-PA e Polícias Penais: cobra rigorosamente Direitos Humanos, Lei Maria da Penha, Drogas (11.343/06), LEP e Estatuto estadual.',
+    estruturaDistratores: [
+      {
+        mecanismo: 'Troca de Conjunções com Valor Semântico Próximo',
+        incidenciaAmostra: '38% das questões de Língua Portuguesa',
+        descricao: 'Substitui uma conjunção concessiva ("embora") por causal ("porque") ou explicativa ("porquanto").',
+        exemploReal: 'Afirmar que "conquanto" pode ser trocado por "portanto" sem alteração de sentido.',
+        comoIdentificar: 'Monte tabela fixa: concessão (embora/conquanto), causa (visto que/porquanto), conclusão (logo/portanto).',
+      },
+      {
+        mecanismo: 'Alteração de Prazo ou Quorum em Lei Especial',
+        incidenciaAmostra: '30% das questões de Legislação',
+        descricao: 'Troca prazos processuais ou percentuais de progressão de regime (Pacote Anticrime / Lei 14.843/24).',
+        exemploReal: 'Trocar o prazo de prisão temporária comum (5+5 dias) por hedionda (30+30 dias).',
+        comoIdentificar: 'Revise semanalmente os cartões de prazos e percentuais de Direito Penal e LEP.',
+      },
+    ],
+  },
+  fundatec: {
+    id: 'fundatec',
+    nome: 'Fundação Universidade Empresa de Tecnologia e Ciências',
+    apelido: 'FUNDATEC',
+    origem: 'Porto Alegre - RS / Região Sul (Brigada Militar RS, CBM-RS e Susepe/PP-RS)',
+    formatosPredominantes: [
+      'Múltipla Escolha com 5 alternativas (A, B, C, D, E)',
+      'Questões com assertivas numéricas e somatórias de itens corretos',
+    ],
+    extensaoMediaEnunciados: 'Média (direta, técnica e fortemente focada na legislação gaúcha e federal)',
+    usoTextosBase: 'Alto em Português (textos atuais, crase, regência, ortografia e pontuação)',
+    incidenciaSituacoesHipoteticas: 'Média (~35% casos práticos em Direito Militar/Penal)',
+    exigenciaMemorizacaoLiteral: 'Muito Alta (especialmente LC-RS nº 10.990/1997 — Estatuto da Brigada Militar)',
+    exigenciaInterpretacaoAplicacao: 'Média-Alta (exige atenção minuciosa em RLM, Informática e Direito)',
+    regrasPontuacaoEspecificas:
+      'Sem penalidade por erro; cobra pontuação mínima eliminatória por disciplina (zero em qualquer disciplina elimina).',
+    recomendaçõesTempo:
+      '2m por questão. Não deixe matérias secundárias (Informática/Legislação) sem atenção devido ao corte por disciplina.',
+    perfilEspecificoSeguranca:
+      'Banca de referência no Rio Grande do Sul (Brigada Militar, CBM-RS e Polícia Penal RS): cobra literalidade da LC 10.990/97, Constituição Estadual RS, CPM/CPPM e LEP.',
+    estruturaDistratores: [
+      {
+        mecanismo: 'Pegadinha de Somatória ("Quais estão corretas? Apenas I e III")',
+        incidenciaAmostra: '40% das questões de Legislação e Informática',
+        descricao: 'Insere uma assertiva parcialmente correta (início verdadeiro, exceção omitida no final).',
+        exemploReal: 'Citar corretamente um artigo do Estatuto da BM e omitir a ressalva legal obrigatória.',
+        comoIdentificar: 'Leia cada assertiva até o ponto final procurando termos absolutistas ("sempre", "somente").',
+      },
+    ],
+  },
+  selecon: {
+    id: 'selecon',
+    nome: 'Instituto Nacional de Seleções e Concursos',
+    apelido: 'SELECON',
+    origem: 'Rio de Janeiro - RJ / Forte atuação em PM-MT, CBM-MT, PP-MG, PP-MT e Guardas',
+    formatosPredominantes: [
+      'Múltipla Escolha com 4 alternativas (A, B, C, D)',
+      'Provas diretas com situações curtas e forte apelo à Lei Seca',
+    ],
+    extensaoMediaEnunciados: 'Curta (2 a 6 linhas, linguagem objetiva e leitura rápida)',
+    usoTextosBase: 'Moderado em Português; enxuto nas demais disciplinas',
+    incidenciaSituacoesHipoteticas: 'Média (~40% em Direito, Segurança Pública e Ética)',
+    exigenciaMemorizacaoLiteral: 'Alta (literalidade direta dos artigos mais cobrados de CF, CP, CPP e LEP)',
+    exigenciaInterpretacaoAplicacao: 'Média (alta conversão de acertos para quem domina grifos de Lei Seca)',
+    regrasPontuacaoEspecificas:
+      'Sem desconto por erro; em 4 alternativas, o descarte de 2 opções eleva a probabilidade de acerto para 50%.',
+    recomendaçõesTempo:
+      'Ritmo veloz: 1m50s por questão, sobrando tempo para revisão completa do cartão-resposta.',
+    perfilEspecificoSeguranca:
+      'Atua em PM-MT, CBM-MT, Polícias Penais e Guardas Municipais: foca em Direitos Fundamentais, crimes hediondos, abuso de autoridade, violência doméstica e estatutos locais.',
+    estruturaDistratores: [
+      {
+        mecanismo: 'Troca de Órgão, Cargo ou Prazo em Enunciado Curto',
+        incidenciaAmostra: '42% das questões jurídicas',
+        descricao: 'Por ter enunciados curtos, a armadilha quase sempre é uma única palavra trocada (ex.: "União" por "Estado").',
+        exemploReal: 'Trocar competência da Polícia Penal pela Polícia Civil no art. 144 da CF/88.',
+        comoIdentificar: 'Verifique sujeito, verbo modal ("deve"/"pode") e prazo em toda assertiva.',
+      },
+    ],
+  },
+  decex: {
+    id: 'decex',
+    nome: 'Departamento de Educação e Cultura do Exército (ESA / EsPCEx)',
+    apelido: 'DECEx / Exército',
+    origem: 'Rio de Janeiro / Campinas-SP · Nacional (ESA e EsPCEx)',
+    formatosPredominantes: [
+      'Múltipla Escolha com 5 alternativas (A, B, C, D, E)',
+      'Provas técnicas rigorosas (Exatas + Humanas + Redação Eliminatória)',
+    ],
+    extensaoMediaEnunciados: 'Curta a Média (foco em domínio sólido de conteúdo, contas limpas e rigor histórico)',
+    usoTextosBase: 'Moderado em Português/Inglês; direto em Matemática, Física e Química',
+    incidenciaSituacoesHipoteticas: 'Baixa em Direito; Alta em problemas clássicos de Matemática, Física e História Militar',
+    exigenciaMemorizacaoLiteral: 'Alta (fórmulas, propriedades, eventos históricos e relevo/clima do Brasil)',
+    exigenciaInterpretacaoAplicacao: 'Muito Alta (exige álgebra ágil sem calculadora e redação dissertativa formal)',
+    regrasPontuacaoEspecificas:
+      'Sem penalização por erro, mas exige nota mínima em CADA matéria (e na redação) — um desempenho ruim em uma única disciplina elimina.',
+    recomendaçõesTempo:
+      'Resolva primeiro as questões diretas de Humanas/Português para garantir margem, depois ataque Matemática/Física/Química por ordem de facilidade.',
+    perfilEspecificoSeguranca:
+      'Prepara futuros Sargentos (ESA) e Oficiais da AMAN (EsPCEx): exige disciplina de estudo diária, domínio de funções/log/geometria, História do Brasil, Geopolítica e Inglês instrumental.',
+    estruturaDistratores: [
+      {
+        mecanismo: 'Resultado Obtido por Erro de Sinal ou Fatoração em Exatas',
+        incidenciaAmostra: '48% das questões de Matemática e Física',
+        descricao: 'As alternativas incorretas correspondem exatamente aos valores gerados ao esquecer um sinal negativo ou raiz negativa.',
+        exemploReal: 'Incluir a raiz negativa de um logaritmo ou esquecer a condição de existência (x > 0).',
+        comoIdentificar: 'Sempre valide o domínio/condição de existência e confira a unidade da resposta final.',
+      },
+      {
+        mecanismo: 'Detalhes Cronológicos de História do Brasil',
+        incidenciaAmostra: '35% das questões de Humanas',
+        descricao: 'Confunde datas, tratados (Tordesilhas, Madri, Petrópolis) e fases da Era Vargas ou Império.',
+        exemploReal: 'Trocar o Tratado de Madri (1750 — uti possidetis) pelo de Tordesilhas (1494).',
+        comoIdentificar: 'Monte linhas do tempo por período com causa, liderança e consequência territorial.',
+      },
+    ],
+  },
+  depens: {
+    id: 'depens',
+    nome: 'Diretoria de Ensino da Aeronáutica (EEAR — CFS)',
+    apelido: 'DEPENS / FAB',
+    origem: 'Guaratinguetá - SP · Nacional (Força Aérea Brasileira)',
+    formatosPredominantes: [
+      'Múltipla Escolha com 4 alternativas (A, B, C, D) — 96 questões (24 por matéria)',
+      'Sem prova de redação no concurso regular CFS',
+    ],
+    extensaoMediaEnunciados: 'Curta e Objetiva (alto volume: 96 questões em 4h20min)',
+    usoTextosBase: 'Baixo a Moderado (textos enxutos em Inglês e Português, foco gramatical forte)',
+    incidenciaSituacoesHipoteticas: 'Baixa (predomínio de resolução direta de exercícios e regras gramaticais)',
+    exigenciaMemorizacaoLiteral: 'Alta (regras gramaticais, fórmulas de Física e vocabulário/tempos verbais em Inglês)',
+    exigenciaInterpretacaoAplicacao: 'Alta (velocidade de cálculo e domínio de análise sintática)',
+    regrasPontuacaoEspecificas:
+      'Sem desconto por erro; média ponderada rigorosa e mínimo eliminatório em cada uma das 4 matérias (Português, Inglês, Matemática e Física).',
+    recomendaçõesTempo:
+      'Apenas ~2m30s por questão para 96 itens — pule contas longas na primeira passada e retorne no final.',
+    perfilEspecificoSeguranca:
+      'Forma Sargentos Especialistas da Força Aérea (Controle de Tráfego Aéreo, Eletrônica, Mecânica etc.): valoriza velocidade, precisão algébrica, Física clássica e Inglês técnico.',
+    estruturaDistratores: [
+      {
+        mecanismo: 'Classificação Sintática Fina (Português e Inglês)',
+        incidenciaAmostra: '44% das questões de Línguas',
+        descricao: 'Cobra nomenclatura gramatical clássica (agente da passiva, aposto, voz reflexiva, tag questions e conditionals).',
+        exemploReal: 'Alternativas com nomes parecidos de orações subordinadas reduzidas.',
+        comoIdentificar: 'Desenvolva sempre a oração reduzida em oração com conjunção para identificar seu valor exato.',
+      },
+    ],
+  },
+  marinha: {
+    id: 'marinha',
+    nome: 'Comando do Pessoal de Fuzileiros Navais (CFN — Marinha do Brasil)',
+    apelido: 'CPESPM / Marinha',
+    origem: 'Rio de Janeiro - RJ · Nacional (Corpo de Fuzileiros Navais)',
+    formatosPredominantes: [
+      'Múltipla Escolha com 5 alternativas (A, B, C, D, E) — 50 questões (25 Português + 25 Matemática)',
+      'Sem redação; classificação somada a rigoroso TAF com natação 50m e corrida 3.200m',
+    ],
+    extensaoMediaEnunciados: 'Curta e Direta (2 a 5 linhas, sem textos longos)',
+    usoTextosBase: 'Baixo a Moderado (textos objetivos em Português)',
+    incidenciaSituacoesHipoteticas: 'Baixa (foco em domínio fundamental de Língua Portuguesa e Matemática)',
+    exigenciaMemorizacaoLiteral: 'Média-Alta (regras básicas de ortografia, pontuação, frações e geometria plana)',
+    exigenciaInterpretacaoAplicacao: 'Média-Alta (alta concorrência torna cada questão acertada extremamente valiosa)',
+    regrasPontuacaoEspecificas:
+      'Sem desconto por erro; exige nota mínima tanto em Português quanto em Matemática (50% no mínimo de referência).',
+    recomendaçõesTempo:
+      'Ritmo confortável de ~3m por questão para conferir com atenção todas as operações aritméticas e de conversão de medidas.',
+    perfilEspecificoSeguranca:
+      'Foco total em base sólida (Português + Matemática) e preparo físico elevado (barra fixa, flexão, abdominal, corrida 3.200m e natação 50m).',
+    estruturaDistratores: [
+      {
+        mecanismo: 'Conversão de Unidades e Frações em Matemática',
+        incidenciaAmostra: '40% das questões de Matemática',
+        descricao: 'Mistura metros, centímetros, litros e decímetros cúbicos no mesmo problema.',
+        exemploReal: 'Dar o volume de um reservatório em m³ e pedir a capacidade em litros.',
+        comoIdentificar: 'Fixe a conversão base: 1 m³ = 1.000 L e 1 dm³ = 1 L.',
       },
     ],
   },

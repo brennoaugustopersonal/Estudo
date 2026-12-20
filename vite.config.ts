@@ -14,12 +14,12 @@ export default defineConfig(() => {
         includeAssets: ['favicon.ico', 'icon.svg', 'apple-touch-icon.png'],
         manifest: {
           id: '/',
-          name: 'MetaConcursos — Preparação Policial & Trânsito',
-          short_name: 'MetaConcurso',
+          name: 'MetaConcursos — Preparatório Militar, Policial e Carreiras Públicas',
+          short_name: 'MetaConcursos',
           description:
-            'Plataforma offline para PCMA, PC-TO, PF, PRF, PMMA, Polícia Penal, GMI e SETRAN com editais verticalizados, teoria, Lei Seca, flashcards e simulados.',
-          theme_color: '#0f172a',
-          background_color: '#0f172a',
+            'Plataforma nacional com 149 carreiras em 26 estados + DF (PM, CBM, CFO e Polícia Penal), Forças Armadas (ESA, EEAR, EsPCEx, CFN), PRF e PF.',
+          theme_color: '#050506',
+          background_color: '#050506',
           display: 'standalone',
           start_url: '/',
           scope: '/',
@@ -80,11 +80,36 @@ export default defineConfig(() => {
           ],
         },
         devOptions: {
-          enabled: true,
-          type: 'module',
+          enabled: false,
         },
       }),
     ],
+    build: {
+      chunkSizeWarningLimit: 3000,
+      rollupOptions: {
+        output: {
+          manualChunks(id: string) {
+            if (id.includes('node_modules')) {
+              if (id.includes('firebase')) return 'vendor-firebase';
+              if (id.includes('recharts') || id.includes('d3-')) return 'vendor-charts';
+              if (id.includes('lucide-react')) return 'vendor-icons';
+              if (id.includes('motion') || id.includes('framer-motion')) return 'vendor-motion';
+            }
+            if (id.includes('/src/data/teoria') || id.includes('/src/utils/teoria')) {
+              return 'data-teoria';
+            }
+            if (
+              id.includes('/src/data/questoes') ||
+              id.includes('/src/utils/engine') ||
+              id.includes('/src/utils/questionBankEngine')
+            ) {
+              return 'data-questoes';
+            }
+            return undefined;
+          },
+        },
+      },
+    },
     resolve: {
       alias: {
         '@': path.resolve(__dirname, '.'),

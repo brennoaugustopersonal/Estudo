@@ -285,16 +285,16 @@ export const DiscursivaView: React.FC = () => {
   return (
     <div className="space-y-6">
       {/* Header */}
-      <div className="border-b border-slate-200 pb-4 flex flex-col md:flex-row md:items-end justify-between gap-3">
+      <div className="border-b border-slate-200 pb-4 flex flex-col md:flex-row md:items-end justify-between gap-3 dark:border-[#1b1b22]">
         <div>
-          <div className="flex flex-wrap items-center gap-2 text-xs text-slate-500 mb-1">
+          <div className="flex flex-wrap items-center gap-2 text-xs text-slate-500 mb-1 dark:text-[#9898a6]">
             <span>Prova Discursiva & Corretor Ativo</span>
             <span aria-hidden="true">·</span>
             <span>Motor Offline Instantâneo + Avaliação Profunda IA Opcional</span>
             <span aria-hidden="true">·</span>
-            <span className="font-semibold text-slate-700">{concursoAtivo.sigla}</span>
+            <span className="font-semibold text-slate-700 dark:text-[#cfcfd8]">{concursoAtivo.sigla}</span>
           </div>
-          <h1 className="text-2xl font-bold tracking-tight text-slate-900">
+          <h1 className="text-2xl font-bold tracking-tight text-slate-900 dark:text-[#e6e6eb]">
             Laboratório de Redação & Corretor de Discursivas
           </h1>
         </div>
@@ -302,7 +302,7 @@ export const DiscursivaView: React.FC = () => {
         <button
           type="button"
           onClick={() => setMostrarTodasCarreiras((prev) => !prev)}
-          className="px-3 py-1.5 text-xs font-semibold text-slate-700 bg-white border border-slate-300 hover:bg-slate-50 rounded-lg cursor-pointer self-start md:self-auto"
+          className="px-3 py-1.5 text-xs font-semibold text-slate-700 bg-white border border-slate-300 hover:bg-slate-50 rounded-lg cursor-pointer self-start md:self-auto dark:text-[#cfcfd8] dark:bg-[#0b0b0f] dark:border-[#23232c] dark:hover:bg-[#15151d]"
         >
           {mostrarTodasCarreiras
             ? `Filtrar temas de ${concursoAtivo.sigla}`
@@ -312,7 +312,7 @@ export const DiscursivaView: React.FC = () => {
 
       {/* Seletor de Temas de Casos Práticos */}
       <div className="flex flex-wrap items-center gap-2">
-        <span className="text-xs font-semibold text-slate-700 mr-1 flex items-center gap-1.5">
+        <span className="text-xs font-semibold text-slate-700 mr-1 flex items-center gap-1.5 dark:text-[#cfcfd8]">
           <BookOpen className="w-3.5 h-3.5" /> Caso Prático ({casosDisponiveis.length}):
         </span>
         {casosDisponiveis.map((caso, idx) => (
@@ -322,8 +322,8 @@ export const DiscursivaView: React.FC = () => {
             onClick={() => setCasoIndex(idx)}
             className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-colors cursor-pointer ${
               idx === casoIndex
-                ? 'bg-indigo-600 text-white shadow-xs'
-                : 'bg-white border border-slate-200 text-slate-700 hover:bg-slate-50'
+                ? 'bg-orange-600 text-white shadow-xs'
+                : 'bg-white border border-slate-200 text-slate-700 hover:bg-slate-50 dark:bg-[#0b0b0f] dark:border-[#1b1b22] dark:text-[#cfcfd8] dark:hover:bg-[#15151d]'
             }`}
           >
             Tema {idx + 1}: {caso.titulo.length > 36 ? `${caso.titulo.substring(0, 36)}...` : caso.titulo}
@@ -334,30 +334,30 @@ export const DiscursivaView: React.FC = () => {
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 items-start">
         {/* Coluna 1: Proposta, Cronômetro e Folha de Resposta */}
         <div className="space-y-4">
-          <div className="bg-white border border-slate-200 rounded-xl p-5 shadow-xs space-y-4">
+          <div className="bg-white border border-slate-200 rounded-xl p-5 shadow-xs space-y-4 dark:bg-[#0b0b0f] dark:border-[#1b1b22]">
             <div className="flex items-center justify-between text-xs">
-              <span className="font-semibold text-indigo-700">Estudo de Caso Oficial</span>
-              <span className="text-slate-500 font-mono tabular-nums">
+              <span className="font-semibold text-orange-700 dark:text-[#f97316]">Estudo de Caso Oficial</span>
+              <span className="text-slate-500 font-mono tabular-nums dark:text-[#9898a6]">
                 Pontuação Máxima: {pesoTotalMaximo}.0 pts
               </span>
             </div>
 
-            <h3 className="font-bold text-slate-900 text-base">{casoAtual.titulo}</h3>
+            <h3 className="font-bold text-slate-900 text-base dark:text-[#e6e6eb]">{casoAtual.titulo}</h3>
 
-            <div className="bg-slate-50 p-4 rounded-lg border border-slate-200 text-xs text-slate-800 leading-relaxed font-serif">
-              <strong className="font-sans text-slate-900 block mb-1">Situação Hipotética Fática:</strong>
+            <div className="bg-slate-50 p-4 rounded-lg border border-slate-200 text-xs text-slate-800 leading-relaxed font-serif dark:bg-[#101016] dark:border-[#1b1b22] dark:text-[#dcdce4]">
+              <strong className="font-sans text-slate-900 block mb-1 dark:text-[#e6e6eb]">Situação Hipotética Fática:</strong>
               {casoAtual.contextoCasoPratico}
             </div>
 
-            <div className="bg-indigo-600 text-white p-4 rounded-lg text-xs space-y-1.5">
+            <div className="bg-orange-600 text-white p-4 rounded-lg text-xs space-y-1.5">
               <strong className="text-amber-400 block font-semibold">Comando da Prova:</strong>
               <p className="whitespace-pre-line leading-relaxed text-slate-200 font-sans">
                 {casoAtual.perguntaComando}
               </p>
             </div>
 
-            <div className="text-xs text-slate-600 bg-slate-50 p-3 rounded-lg border border-slate-100 space-y-1">
-              <strong className="text-slate-800 block text-[11px]">
+            <div className="text-xs text-slate-600 bg-slate-50 p-3 rounded-lg border border-slate-100 space-y-1 dark:text-[#b4b4c2] dark:bg-[#101016] dark:border-[#1b1b22]">
+              <strong className="text-slate-800 block text-[11px] dark:text-[#dcdce4]">
                 Diretrizes Estratégicas da Banca:
               </strong>
               <ul className="list-disc pl-4 space-y-1 text-[11px]">
@@ -369,27 +369,27 @@ export const DiscursivaView: React.FC = () => {
           </div>
 
           {/* Folha de Resposta Digital com Cronômetro */}
-          <div className="bg-white border border-slate-200 rounded-xl p-5 shadow-xs space-y-3">
-            <div className="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-slate-100 text-xs text-slate-500">
+          <div className="bg-white border border-slate-200 rounded-xl p-5 shadow-xs space-y-3 dark:bg-[#0b0b0f] dark:border-[#1b1b22]">
+            <div className="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-slate-100 text-xs text-slate-500 dark:border-[#1b1b22] dark:text-[#9898a6]">
               <div className="flex flex-wrap items-center gap-2">
-                <span className="font-semibold text-slate-800 flex items-center gap-1.5">
+                <span className="font-semibold text-slate-800 flex items-center gap-1.5 dark:text-[#dcdce4]">
                   <PenTool className="w-3.5 h-3.5" /> Folha Definitiva
                 </span>
                 <span aria-hidden="true">·</span>
-                <span className="tabular-nums font-mono text-slate-700">
+                <span className="tabular-nums font-mono text-slate-700 dark:text-[#cfcfd8]">
                   {contagemPalavras} pal. · ~{contagemLinhasEstimada}/30 linhas · {contagemParagrafos} pár.
                 </span>
               </div>
 
-              <div className="flex items-center gap-2 bg-slate-50 px-2.5 py-1 rounded-lg border border-slate-200">
-                <Clock className="w-3.5 h-3.5 text-slate-500" />
-                <span className="font-mono font-bold text-slate-900 tabular-nums">
+              <div className="flex items-center gap-2 bg-slate-50 px-2.5 py-1 rounded-lg border border-slate-200 dark:bg-[#101016] dark:border-[#1b1b22]">
+                <Clock className="w-3.5 h-3.5 text-slate-500 dark:text-[#9898a6]" />
+                <span className="font-mono font-bold text-slate-900 tabular-nums dark:text-[#e6e6eb]">
                   {String(minutos).padStart(2, '0')}:{String(segundos).padStart(2, '0')}
                 </span>
                 <button
                   type="button"
                   onClick={() => setTimerAtivo(!timerAtivo)}
-                  className="p-1 hover:text-slate-900 text-slate-600 cursor-pointer"
+                  className="p-1 hover:text-slate-900 text-slate-600 cursor-pointer dark:hover:text-[#e6e6eb] dark:text-[#b4b4c2]"
                   aria-label={timerAtivo ? 'Pausar cronômetro' : 'Iniciar cronômetro'}
                 >
                   {timerAtivo ? <Pause className="w-3 h-3" /> : <Play className="w-3 h-3" />}
@@ -400,7 +400,7 @@ export const DiscursivaView: React.FC = () => {
                     setTimerAtivo(false);
                     setTempoRestanteSegundos(3600);
                   }}
-                  className="p-1 hover:text-slate-900 text-slate-500 cursor-pointer"
+                  className="p-1 hover:text-slate-900 text-slate-500 cursor-pointer dark:hover:text-[#e6e6eb] dark:text-[#9898a6]"
                   aria-label="Reiniciar cronômetro"
                 >
                   <RotateCcw className="w-3 h-3" />
@@ -414,8 +414,8 @@ export const DiscursivaView: React.FC = () => {
                   contagemLinhasEstimada < 20
                     ? 'text-amber-700'
                     : contagemLinhasEstimada > 30
-                    ? 'text-rose-700'
-                    : 'text-emerald-700'
+                    ? 'text-rose-700 dark:text-rose-300'
+                    : 'text-emerald-700 dark:text-emerald-300'
                 }`}
               >
                 {contagemLinhasEstimada < 20
@@ -424,7 +424,7 @@ export const DiscursivaView: React.FC = () => {
                   ? '■ Acima do limite de 30 linhas'
                   : '● Extensão ideal para padrão Cebraspe/FSADU (20 a 30 linhas)'}
               </span>
-              <span className="text-slate-500 font-mono">30 linhas</span>
+              <span className="text-slate-500 font-mono dark:text-[#9898a6]">30 linhas</span>
             </div>
 
             <textarea
@@ -432,7 +432,7 @@ export const DiscursivaView: React.FC = () => {
               value={textoRedacao}
               onChange={(e) => setTextoRedacao(e.target.value)}
               placeholder="Redija sua resposta fundamentada aqui... Responda a cada quesito em parágrafo próprio citando artigos, prazos e súmulas do STF/STJ."
-              className="w-full p-4 border border-slate-300 rounded-lg text-xs leading-relaxed focus:outline-none focus:ring-1 focus:ring-indigo-600 font-sans bg-white"
+              className="w-full p-4 border border-slate-300 rounded-lg text-xs leading-relaxed focus:outline-none focus:ring-1 focus:ring-orange-600 font-sans bg-white dark:border-[#23232c] dark:bg-[#0b0b0f]"
             />
 
             {/* Ações de Correção Ativa (Camada 1 Offline + Camada 2 IA Opcional) */}
@@ -442,7 +442,7 @@ export const DiscursivaView: React.FC = () => {
                   type="button"
                   disabled={contagemPalavras < 10}
                   onClick={handleCorrigirOffline}
-                  className="px-4 py-2 text-xs font-bold text-white bg-indigo-600 hover:bg-indigo-700 disabled:opacity-40 rounded-lg transition-colors inline-flex items-center gap-1.5 cursor-pointer"
+                  className="px-4 py-2 text-xs font-bold text-white bg-orange-600 hover:bg-orange-700 disabled:opacity-40 rounded-lg transition-colors inline-flex items-center gap-1.5 cursor-pointer"
                 >
                   <FileCheck2 className="w-3.5 h-3.5" />
                   <span>Corrigir Agora (Offline)</span>
@@ -452,7 +452,7 @@ export const DiscursivaView: React.FC = () => {
                   type="button"
                   disabled={carregandoIA || textoRedacao.trim().length < 60}
                   onClick={handleCorrigirComIA}
-                  className="px-3.5 py-2 text-xs font-semibold text-indigo-800 bg-indigo-50 hover:bg-indigo-100 border border-indigo-200 disabled:opacity-40 rounded-lg transition-colors inline-flex items-center gap-1.5 cursor-pointer"
+                  className="px-3.5 py-2 text-xs font-semibold text-orange-800 bg-orange-50 hover:bg-orange-100 border border-orange-200 disabled:opacity-40 rounded-lg transition-colors inline-flex items-center gap-1.5 cursor-pointer dark:text-[#f97316] dark:bg-orange-500/12 dark:hover:bg-orange-500/20 dark:border-orange-500/35"
                 >
                   {carregandoIA ? (
                     <Loader2 className="w-3.5 h-3.5 animate-spin" />
@@ -466,7 +466,7 @@ export const DiscursivaView: React.FC = () => {
               <button
                 type="button"
                 onClick={() => setEspelhoAberto(!espelhoAberto)}
-                className="px-3 py-2 text-xs font-semibold text-slate-700 bg-white border border-slate-300 hover:bg-slate-50 rounded-lg transition-colors inline-flex items-center gap-1.5 cursor-pointer"
+                className="px-3 py-2 text-xs font-semibold text-slate-700 bg-white border border-slate-300 hover:bg-slate-50 rounded-lg transition-colors inline-flex items-center gap-1.5 cursor-pointer dark:text-[#cfcfd8] dark:bg-[#0b0b0f] dark:border-[#23232c] dark:hover:bg-[#15151d]"
               >
                 <Eye className="w-3.5 h-3.5" />
                 <span>{espelhoAberto ? 'Ocultar Espelho' : 'Ver Espelho Oficial'}</span>
@@ -476,7 +476,7 @@ export const DiscursivaView: React.FC = () => {
             {erroIA && (
               <div
                 role="alert"
-                className="p-3 bg-amber-50 border border-amber-200 rounded-lg text-xs text-amber-900 leading-relaxed"
+                className="p-3 bg-amber-50 border border-amber-200 rounded-lg text-xs text-amber-900 leading-relaxed dark:bg-amber-400/10 dark:border-amber-400/35 dark:text-[#facc15]"
               >
                 <strong>Aviso da Avaliação IA: </strong>
                 {erroIA}
@@ -489,23 +489,23 @@ export const DiscursivaView: React.FC = () => {
         <div className="space-y-4">
           {/* Painel do Diagnóstico Offline (Camada 1) */}
           {avaliacaoOffline && (
-            <div className="bg-white border border-slate-200 rounded-xl p-5 shadow-xs space-y-4">
-              <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-100">
+            <div className="bg-white border border-slate-200 rounded-xl p-5 shadow-xs space-y-4 dark:bg-[#0b0b0f] dark:border-[#1b1b22]">
+              <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-100 dark:border-[#1b1b22]">
                 <div>
-                  <span className="text-[11px] font-semibold text-indigo-700 uppercase tracking-wider block">
+                  <span className="text-[11px] font-semibold text-orange-700 uppercase tracking-wider block dark:text-[#f97316]">
                     Corretor Determinístico 100% Offline
                   </span>
-                  <h3 className="font-bold text-slate-900 text-sm">
+                  <h3 className="font-bold text-slate-900 text-sm dark:text-[#e6e6eb]">
                     Diagnóstico de Conteúdo, Estrutura & Fórmula CEBRASPE
                   </h3>
                 </div>
                 <div className="text-right">
-                  <span className="text-[10px] text-slate-500 uppercase font-mono block">
+                  <span className="text-[10px] text-slate-500 uppercase font-mono block dark:text-[#9898a6]">
                     Nota Líquida Est.
                   </span>
                   <span
                     className={`text-xl font-bold font-mono tabular-nums ${
-                      avaliacaoOffline.aprovadoEstimado ? 'text-emerald-700' : 'text-rose-700'
+                      avaliacaoOffline.aprovadoEstimado ? 'text-emerald-700' : 'text-rose-700 dark:text-rose-300'
                     }`}
                   >
                     {avaliacaoOffline.notaLiquidaCebraspeEstimada.toFixed(1)} / {pesoTotalMaximo}.0
@@ -513,34 +513,34 @@ export const DiscursivaView: React.FC = () => {
                 </div>
               </div>
 
-              <div className="grid grid-cols-3 gap-2 text-xs bg-slate-50 border border-slate-100 rounded-lg p-3">
+              <div className="grid grid-cols-3 gap-2 text-xs bg-slate-50 border border-slate-100 rounded-lg p-3 dark:bg-[#101016] dark:border-[#1b1b22]">
                 <div>
-                  <span className="text-[10px] text-slate-500 block">Conteúdo (NC)</span>
-                  <strong className="font-mono tabular-nums text-slate-900">
+                  <span className="text-[10px] text-slate-500 block dark:text-[#9898a6]">Conteúdo (NC)</span>
+                  <strong className="font-mono tabular-nums text-slate-900 dark:text-[#e6e6eb]">
                     {avaliacaoOffline.notaConteudoEstimada.toFixed(1)} pts
                   </strong>
                 </div>
                 <div>
-                  <span className="text-[10px] text-slate-500 block">Desvios Est. (NE)</span>
-                  <strong className="font-mono tabular-nums text-amber-800">
+                  <span className="text-[10px] text-slate-500 block dark:text-[#9898a6]">Desvios Est. (NE)</span>
+                  <strong className="font-mono tabular-nums text-amber-800 dark:text-[#facc15]">
                     {avaliacaoOffline.desviosEstruturaisEstimados}
                   </strong>
                 </div>
                 <div>
-                  <span className="text-[10px] text-slate-500 block">Conectivos Coesivos</span>
-                  <strong className="font-mono tabular-nums text-indigo-700">
+                  <span className="text-[10px] text-slate-500 block dark:text-[#9898a6]">Conectivos Coesivos</span>
+                  <strong className="font-mono tabular-nums text-orange-700 dark:text-[#f97316]">
                     {avaliacaoOffline.conectivosEncontrados.length}
                   </strong>
                 </div>
               </div>
 
-              <p className="text-xs text-slate-700 leading-relaxed">{avaliacaoOffline.resumoGeral}</p>
+              <p className="text-xs text-slate-700 leading-relaxed dark:text-[#cfcfd8]">{avaliacaoOffline.resumoGeral}</p>
 
               {/* Alertas Linguísticos e Estruturais */}
               {avaliacaoOffline.alertasLinguisticos.length > 0 && (
-                <div className="p-3 bg-amber-50/70 border border-amber-200 rounded-lg text-xs space-y-1">
-                  <strong className="text-amber-950 block">Pontos de Atenção Estrutural:</strong>
-                  <ul className="list-disc pl-4 space-y-0.5 text-amber-900 text-[11px]">
+                <div className="p-3 bg-amber-50/70 border border-amber-200 rounded-lg text-xs space-y-1 dark:bg-amber-400/10 dark:border-amber-400/35">
+                  <strong className="text-amber-950 block dark:text-[#facc15]">Pontos de Atenção Estrutural:</strong>
+                  <ul className="list-disc pl-4 space-y-0.5 text-amber-900 text-[11px] dark:text-[#facc15]">
                     {avaliacaoOffline.alertasLinguisticos.map((alerta, i) => (
                       <li key={i}>{alerta}</li>
                     ))}
@@ -553,19 +553,19 @@ export const DiscursivaView: React.FC = () => {
                 {avaliacaoOffline.diagnosticoCriterios.map((diag) => (
                   <div
                     key={diag.criterioIndex}
-                    className="p-3 rounded-lg border border-slate-200 bg-slate-50/60 text-xs space-y-1.5"
+                    className="p-3 rounded-lg border border-slate-200 bg-slate-50/60 text-xs space-y-1.5 dark:border-[#1b1b22] dark:bg-[#101016]"
                   >
                     <div className="flex items-center justify-between gap-2">
-                      <span className="font-semibold text-slate-900">
+                      <span className="font-semibold text-slate-900 dark:text-[#e6e6eb]">
                         Quesito #{diag.criterioIndex + 1}: {diag.criterio}
                       </span>
                       <span
                         className={`font-mono font-bold text-[11px] shrink-0 ${
                           diag.status === 'COBERTO'
-                            ? 'text-emerald-700'
+                            ? 'text-emerald-700 dark:text-emerald-300'
                             : diag.status === 'PARCIAL'
-                            ? 'text-amber-700'
-                            : 'text-rose-700'
+                            ? 'text-amber-700 dark:text-[#facc15]'
+                            : 'text-rose-700 dark:text-rose-300'
                         }`}
                       >
                         {diag.status === 'COBERTO'
@@ -576,14 +576,14 @@ export const DiscursivaView: React.FC = () => {
                         ({diag.notaSugerida.toFixed(1)}/{diag.pesoMaximo})
                       </span>
                     </div>
-                    <p className="text-[11px] text-slate-600">{diag.feedback}</p>
+                    <p className="text-[11px] text-slate-600 dark:text-[#b4b4c2]">{diag.feedback}</p>
                     {diag.termosEncontrados.length > 0 && (
-                      <p className="text-[11px] text-emerald-800">
+                      <p className="text-[11px] text-emerald-800 dark:text-emerald-300">
                         <strong>Identificados:</strong> {diag.termosEncontrados.join(', ')}
                       </p>
                     )}
                     {diag.termosFaltantes.length > 0 && (
-                      <p className="text-[11px] text-rose-800">
+                      <p className="text-[11px] text-rose-800 dark:text-rose-300">
                         <strong>Sugestão do espelho para incluir:</strong> {diag.termosFaltantes.join(', ')}
                       </p>
                     )}
@@ -595,21 +595,21 @@ export const DiscursivaView: React.FC = () => {
 
           {/* Painel da Avaliação Profunda IA (Camada 2 — quando disponível) */}
           {avaliacaoIA && (
-            <div className="bg-white border border-indigo-300 rounded-xl p-5 shadow-xs space-y-3 text-xs">
-              <div className="flex items-center justify-between border-b border-indigo-100 pb-2">
-                <span className="font-bold text-indigo-900 flex items-center gap-1.5">
-                  <Sparkles className="w-4 h-4 text-indigo-600" />
+            <div className="bg-white border border-orange-300 rounded-xl p-5 shadow-xs space-y-3 text-xs dark:bg-[#0b0b0f] dark:border-orange-500/35">
+              <div className="flex items-center justify-between border-b border-orange-100 pb-2 dark:border-orange-500/35">
+                <span className="font-bold text-orange-900 flex items-center gap-1.5 dark:text-[#f97316]">
+                  <Sparkles className="w-4 h-4 text-orange-600 dark:text-[#f97316]" />
                   Parecer da Banca — Avaliação Profunda IA
                 </span>
-                <span className="font-mono font-bold text-base text-indigo-900 tabular-nums">
+                <span className="font-mono font-bold text-base text-orange-900 tabular-nums dark:text-[#f97316]">
                   {avaliacaoIA.notaFinalSugerida.toFixed(1)} / {pesoTotalMaximo}.0
                 </span>
               </div>
-              <p className="text-slate-700 leading-relaxed">{avaliacaoIA.parecerExaminador}</p>
+              <p className="text-slate-700 leading-relaxed dark:text-[#cfcfd8]">{avaliacaoIA.parecerExaminador}</p>
               {avaliacaoIA.pontosFortes.length > 0 && (
                 <div>
-                  <strong className="text-emerald-800 block mb-0.5">Pontos Fortes:</strong>
-                  <ul className="list-disc pl-4 space-y-0.5 text-slate-700">
+                  <strong className="text-emerald-800 block mb-0.5 dark:text-emerald-300">Pontos Fortes:</strong>
+                  <ul className="list-disc pl-4 space-y-0.5 text-slate-700 dark:text-[#cfcfd8]">
                     {avaliacaoIA.pontosFortes.map((p, i) => (
                       <li key={i}>{p}</li>
                     ))}
@@ -618,8 +618,8 @@ export const DiscursivaView: React.FC = () => {
               )}
               {avaliacaoIA.lacunasConteudo.length > 0 && (
                 <div>
-                  <strong className="text-rose-800 block mb-0.5">Lacunas de Conteúdo:</strong>
-                  <ul className="list-disc pl-4 space-y-0.5 text-slate-700">
+                  <strong className="text-rose-800 block mb-0.5 dark:text-rose-300">Lacunas de Conteúdo:</strong>
+                  <ul className="list-disc pl-4 space-y-0.5 text-slate-700 dark:text-[#cfcfd8]">
                     {avaliacaoIA.lacunasConteudo.map((l, i) => (
                       <li key={i}>{l}</li>
                     ))}
@@ -628,8 +628,8 @@ export const DiscursivaView: React.FC = () => {
               )}
               {avaliacaoIA.sugestoesReescrita.length > 0 && (
                 <div>
-                  <strong className="text-indigo-800 block mb-0.5">Sugestões de Reescrita:</strong>
-                  <ul className="list-disc pl-4 space-y-0.5 text-slate-700">
+                  <strong className="text-orange-800 block mb-0.5 dark:text-[#f97316]">Sugestões de Reescrita:</strong>
+                  <ul className="list-disc pl-4 space-y-0.5 text-slate-700 dark:text-[#cfcfd8]">
                     {avaliacaoIA.sugestoesReescrita.map((s, i) => (
                       <li key={i}>{s}</li>
                     ))}
@@ -640,19 +640,19 @@ export const DiscursivaView: React.FC = () => {
           )}
 
           {/* Grade de Pontuação Ajustável + Espelho */}
-          <div className="bg-white border border-slate-200 rounded-xl p-5 shadow-xs space-y-4">
-            <div className="flex items-center justify-between pb-3 border-b border-slate-100">
+          <div className="bg-white border border-slate-200 rounded-xl p-5 shadow-xs space-y-4 dark:bg-[#0b0b0f] dark:border-[#1b1b22]">
+            <div className="flex items-center justify-between pb-3 border-b border-slate-100 dark:border-[#1b1b22]">
               <div>
-                <h3 className="font-bold text-slate-900 text-sm">
+                <h3 className="font-bold text-slate-900 text-sm dark:text-[#e6e6eb]">
                   Grade Oficial de Pontuação (Ajuste Fino)
                 </h3>
-                <p className="text-[11px] text-slate-500">
+                <p className="text-[11px] text-slate-500 dark:text-[#9898a6]">
                   Preenchida automaticamente ao corrigir ou ajustável manualmente após abrir o espelho.
                 </p>
               </div>
               <div className="text-right">
-                <span className="text-[10px] text-slate-500 uppercase font-mono block">Nota Grade</span>
-                <span className="text-lg font-bold font-mono tabular-nums text-slate-900">
+                <span className="text-[10px] text-slate-500 uppercase font-mono block dark:text-[#9898a6]">Nota Grade</span>
+                <span className="text-lg font-bold font-mono tabular-nums text-slate-900 dark:text-[#e6e6eb]">
                   {notaTotalObtida.toFixed(1)} / {pesoTotalMaximo}.0
                 </span>
               </div>
@@ -665,16 +665,16 @@ export const DiscursivaView: React.FC = () => {
                 return (
                   <div
                     key={idx}
-                    className="p-3 bg-slate-50 rounded-xl border border-slate-200 space-y-2 text-xs"
+                    className="p-3 bg-slate-50 rounded-xl border border-slate-200 space-y-2 text-xs dark:bg-[#101016] dark:border-[#1b1b22]"
                   >
                     <div className="flex items-start justify-between gap-2">
                       <div>
-                        <strong className="text-slate-900 block font-semibold">
+                        <strong className="text-slate-900 block font-semibold dark:text-[#e6e6eb]">
                           Quesito #{idx + 1}: {crit.criterio}
                         </strong>
-                        <span className="text-slate-600 text-[11px] block">{crit.descricao}</span>
+                        <span className="text-slate-600 text-[11px] block dark:text-[#b4b4c2]">{crit.descricao}</span>
                       </div>
-                      <span className="font-bold text-slate-800 font-mono tabular-nums shrink-0">
+                      <span className="font-bold text-slate-800 font-mono tabular-nums shrink-0 dark:text-[#dcdce4]">
                         {notaAtual.toFixed(1)}/{crit.pesoMaximo}.0
                       </span>
                     </div>
@@ -685,7 +685,7 @@ export const DiscursivaView: React.FC = () => {
                         className={`px-2 py-1 rounded text-[11px] font-mono cursor-pointer ${
                           notaAtual === 0
                             ? 'bg-rose-100 text-rose-800 border border-rose-300 font-bold'
-                            : 'bg-white border border-slate-200 text-slate-600'
+                            : 'bg-white border border-slate-200 text-slate-600 dark:bg-[#0b0b0f] dark:border-[#1b1b22] dark:text-[#b4b4c2]'
                         }`}
                       >
                         0.0
@@ -695,8 +695,8 @@ export const DiscursivaView: React.FC = () => {
                         onClick={() => handleAtribuirNota(idx, metade)}
                         className={`px-2 py-1 rounded text-[11px] font-mono cursor-pointer ${
                           notaAtual === metade
-                            ? 'bg-amber-100 text-amber-900 border border-amber-300 font-bold'
-                            : 'bg-white border border-slate-200 text-slate-600'
+                            ? 'bg-amber-100 text-amber-900 border border-amber-300 font-bold dark:bg-amber-400/18 dark:text-[#facc15] dark:border-amber-400/35'
+                            : 'bg-white border border-slate-200 text-slate-600 dark:bg-[#0b0b0f] dark:border-[#1b1b22] dark:text-[#b4b4c2]'
                         }`}
                       >
                         {metade.toFixed(1)}
@@ -706,8 +706,8 @@ export const DiscursivaView: React.FC = () => {
                         onClick={() => handleAtribuirNota(idx, crit.pesoMaximo)}
                         className={`px-2 py-1 rounded text-[11px] font-mono cursor-pointer ${
                           notaAtual === crit.pesoMaximo
-                            ? 'bg-emerald-100 text-emerald-900 border border-emerald-300 font-bold'
-                            : 'bg-white border border-slate-200 text-slate-600'
+                            ? 'bg-emerald-100 text-emerald-900 border border-emerald-300 font-bold dark:bg-emerald-500/20 dark:text-emerald-300 dark:border-emerald-500/35'
+                            : 'bg-white border border-slate-200 text-slate-600 dark:bg-[#0b0b0f] dark:border-[#1b1b22] dark:text-[#b4b4c2]'
                         }`}
                       >
                         {crit.pesoMaximo}.0
@@ -718,17 +718,17 @@ export const DiscursivaView: React.FC = () => {
               })}
             </div>
 
-            <div className="p-3.5 bg-slate-50 rounded-xl border border-slate-200 flex flex-wrap items-center justify-between gap-2 text-xs">
+            <div className="p-3.5 bg-slate-50 rounded-xl border border-slate-200 flex flex-wrap items-center justify-between gap-2 text-xs dark:bg-[#101016] dark:border-[#1b1b22]">
               <div>
-                <span className="text-slate-500 block text-[11px]">Corte Mínimo (50%):</span>
-                <strong className="text-slate-900 font-mono tabular-nums">
+                <span className="text-slate-500 block text-[11px] dark:text-[#9898a6]">Corte Mínimo (50%):</span>
+                <strong className="text-slate-900 font-mono tabular-nums dark:text-[#e6e6eb]">
                   {notaMinimaAprovacao.toFixed(1)} pontos
                 </strong>
               </div>
               {notaTotalObtida > 0 && (
                 <span
                   className={`font-semibold inline-flex items-center gap-1 ${
-                    aprovadoDiscursiva ? 'text-emerald-700' : 'text-rose-700'
+                    aprovadoDiscursiva ? 'text-emerald-700 dark:text-emerald-300' : 'text-rose-700 dark:text-rose-300'
                   }`}
                 >
                   {aprovadoDiscursiva ? (
@@ -746,7 +746,7 @@ export const DiscursivaView: React.FC = () => {
 
             <div className="flex items-center justify-end">
               {casoFinalizado ? (
-                <span className="text-xs text-emerald-700 font-semibold inline-flex items-center gap-1.5">
+                <span className="text-xs text-emerald-700 font-semibold inline-flex items-center gap-1.5 dark:text-emerald-300">
                   <CheckCircle className="w-4 h-4" /> Redação salva no histórico (+100 XP!)
                 </span>
               ) : (
@@ -754,7 +754,7 @@ export const DiscursivaView: React.FC = () => {
                   type="button"
                   onClick={handleConcluirCaso}
                   disabled={notaTotalObtida === 0 && !avaliacaoOffline}
-                  className="px-4 py-2 text-xs font-bold text-white bg-indigo-600 hover:bg-indigo-700 disabled:opacity-40 rounded-lg inline-flex items-center gap-1.5 cursor-pointer"
+                  className="px-4 py-2 text-xs font-bold text-white bg-orange-600 hover:bg-orange-700 disabled:opacity-40 rounded-lg inline-flex items-center gap-1.5 cursor-pointer"
                 >
                   <Sparkles className="w-3.5 h-3.5 text-amber-300" />
                   <span>Salvar no Histórico & Concluir (+100 XP)</span>
@@ -763,12 +763,12 @@ export const DiscursivaView: React.FC = () => {
             </div>
 
             {espelhoAberto && (
-              <div className="pt-4 border-t border-slate-200 text-xs space-y-2">
-                <span className="font-bold text-slate-900 flex items-center gap-1.5 text-sm">
-                  <CheckCircle className="w-4 h-4 text-emerald-600" />
+              <div className="pt-4 border-t border-slate-200 text-xs space-y-2 dark:border-[#1b1b22]">
+                <span className="font-bold text-slate-900 flex items-center gap-1.5 text-sm dark:text-[#e6e6eb]">
+                  <CheckCircle className="w-4 h-4 text-emerald-600 dark:text-emerald-300" />
                   Padrão Oficial de Resposta do Examinador:
                 </span>
-                <div className="p-4 bg-emerald-50/60 border border-emerald-200 rounded-xl text-slate-800 whitespace-pre-line leading-relaxed font-serif text-xs">
+                <div className="p-4 bg-emerald-50/60 border border-emerald-200 rounded-xl text-slate-800 whitespace-pre-line leading-relaxed font-serif text-xs dark:bg-emerald-500/12 dark:border-emerald-500/35 dark:text-[#dcdce4]">
                   {casoAtual.padraoRespostaOficial}
                 </div>
               </div>
@@ -778,41 +778,41 @@ export const DiscursivaView: React.FC = () => {
       </div>
 
       {/* Histórico Persistente de Redações Corrigidas */}
-      <div className="bg-white border border-slate-200 rounded-xl p-5 space-y-4">
-        <div className="flex items-center justify-between border-b border-slate-100 pb-3">
-          <h2 className="text-sm font-bold text-slate-900 flex items-center gap-2">
-            <History className="w-4 h-4 text-slate-700" />
+      <div className="bg-white border border-slate-200 rounded-xl p-5 space-y-4 dark:bg-[#0b0b0f] dark:border-[#1b1b22]">
+        <div className="flex items-center justify-between border-b border-slate-100 pb-3 dark:border-[#1b1b22]">
+          <h2 className="text-sm font-bold text-slate-900 flex items-center gap-2 dark:text-[#e6e6eb]">
+            <History className="w-4 h-4 text-slate-700 dark:text-[#cfcfd8]" />
             Histórico de Redações & Discursivas Salvas ({historicoDiscursivas.length})
           </h2>
-          <span className="text-xs text-slate-500">Salvo offline e incluído no backup JSON</span>
+          <span className="text-xs text-slate-500 dark:text-[#9898a6]">Salvo offline e incluído no backup JSON</span>
         </div>
 
         {historicoDiscursivas.length === 0 ? (
-          <p className="text-xs text-slate-500 py-3">
+          <p className="text-xs text-slate-500 py-3 dark:text-[#9898a6]">
             Nenhuma redação corrigida ainda. Escreva sua primeira discursiva acima e clique em <strong>Corrigir Agora (Offline)</strong> para registrar sua evolução de notas.
           </p>
         ) : (
-          <div className="divide-y divide-slate-100 text-xs">
+          <div className="divide-y divide-slate-100 text-xs dark:divide-[#1b1b22]">
             {historicoDiscursivas.map((item) => (
               <div
                 key={item.id}
                 className="py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3"
               >
                 <div className="min-w-0">
-                  <strong className="text-slate-900 block truncate">{item.casoTitulo}</strong>
-                  <span className="text-[11px] text-slate-500 font-mono">
+                  <strong className="text-slate-900 block truncate dark:text-[#e6e6eb]">{item.casoTitulo}</strong>
+                  <span className="text-[11px] text-slate-500 font-mono dark:text-[#9898a6]">
                     {new Date(item.dataIso).toLocaleDateString('pt-BR')} · ~{item.contagemLinhas} linhas ·{' '}
                     {item.avaliacaoIA ? 'Corrigida Offline + IA' : 'Corrigida Offline'}
                   </span>
                 </div>
                 <div className="flex items-center gap-3 shrink-0">
-                  <span className="font-mono font-bold tabular-nums text-slate-900">
+                  <span className="font-mono font-bold tabular-nums text-slate-900 dark:text-[#e6e6eb]">
                     {item.notaFinal.toFixed(1)}/{item.pesoMaximo}.0
                   </span>
                   <button
                     type="button"
                     onClick={() => handleCarregarDoHistorico(item)}
-                    className="px-2.5 py-1 text-xs font-semibold text-indigo-700 bg-indigo-50 hover:bg-indigo-100 rounded-md cursor-pointer"
+                    className="px-2.5 py-1 text-xs font-semibold text-orange-700 bg-orange-50 hover:bg-orange-100 rounded-md cursor-pointer dark:text-[#f97316] dark:bg-orange-500/12 dark:hover:bg-orange-500/20"
                   >
                     Reabrir
                   </button>
@@ -820,7 +820,7 @@ export const DiscursivaView: React.FC = () => {
                     type="button"
                     onClick={() => removerDiscursiva(item.id)}
                     aria-label="Excluir redação salva"
-                    className="p-1 text-slate-500 hover:text-rose-600 cursor-pointer"
+                    className="p-1 text-slate-500 hover:text-rose-600 cursor-pointer dark:text-[#9898a6]"
                   >
                     <Trash2 className="w-3.5 h-3.5" />
                   </button>

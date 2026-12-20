@@ -3,7 +3,6 @@ import { AppProvider, useApp } from './context/AppContext';
 import { useAuth } from './context/AuthContext';
 import { useCloudProgressSync } from './hooks/useCloudProgressSync';
 import { TopBar } from './components/TopBar';
-import { PerformanceDashboard } from './components/PerformanceDashboard';
 import { OfflineIndicator } from './components/OfflineIndicator';
 import { MedalIcon } from './components/MedalIcon';
 import { LandingSalesPage } from './components/LandingSalesPage';
@@ -14,7 +13,10 @@ import { AdminSubscribersModal } from './components/AdminSubscribersModal';
 import { useTheme } from './hooks/useTheme';
 import { X, Clock, Shield } from 'lucide-react';
 
-// Carregamento sob demanda das views secundárias para reduzir bundle inicial
+// Carregamento sob demanda das views para reduzir bundle inicial
+const PerformanceDashboard = lazy(() =>
+  import('./components/PerformanceDashboard').then((m) => ({ default: m.PerformanceDashboard }))
+);
 const EditalMatrixView = lazy(() =>
   import('./components/EditalMatrixView').then((m) => ({ default: m.EditalMatrixView }))
 );

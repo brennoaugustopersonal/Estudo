@@ -138,16 +138,16 @@ export const CadernoErrosView: React.FC = () => {
   return (
     <div className="space-y-6">
       {/* Cabeçalho */}
-      <div className="border-b border-slate-200 pb-4 flex flex-wrap items-center justify-between gap-4 print:hidden">
+      <div className="border-b border-slate-200 pb-4 flex flex-wrap items-center justify-between gap-4 print:hidden dark:border-[#1b1b22]">
         <div>
-          <div className="flex items-center gap-2 text-xs text-slate-500 mb-1">
+          <div className="flex items-center gap-2 text-xs text-slate-500 mb-1 dark:text-[#9898a6]">
             <span>Revisão Ativa & Superação de Falhas</span>
             <span aria-hidden="true">·</span>
             <span>{concursoAtivo.sigla}</span>
             <span aria-hidden="true">·</span>
             <span>Banca {concursoAtivo.banca}</span>
           </div>
-          <h1 className="text-2xl font-bold tracking-tight text-slate-900">
+          <h1 className="text-2xl font-bold tracking-tight text-slate-900 dark:text-[#e6e6eb]">
             Caderno de Erros Inteligente
           </h1>
         </div>
@@ -155,10 +155,10 @@ export const CadernoErrosView: React.FC = () => {
         <div className="flex items-center gap-2">
           <button
             onClick={handleImprimirCaderno}
-            className="px-3.5 py-2 text-xs font-semibold text-slate-800 bg-white hover:bg-slate-50 border border-slate-300 rounded-lg shadow-xs transition-colors inline-flex items-center gap-1.5 cursor-pointer"
+            className="px-3.5 py-2 text-xs font-semibold text-slate-800 bg-white hover:bg-slate-50 border border-slate-300 rounded-lg shadow-xs transition-colors inline-flex items-center gap-1.5 cursor-pointer dark:text-[#dcdce4] dark:bg-[#0b0b0f] dark:hover:bg-[#15151d] dark:border-[#23232c]"
             title="Exportar versão para impressão e anotações manuais"
           >
-            <Printer className="w-3.5 h-3.5 text-slate-600" />
+            <Printer className="w-3.5 h-3.5 text-slate-600 dark:text-[#b4b4c2]" />
             <span>Imprimir / Exportar PDF</span>
           </button>
         </div>
@@ -166,9 +166,9 @@ export const CadernoErrosView: React.FC = () => {
 
       {/* Visão de Impressão (Exibida somente ao imprimir) */}
       <div className="hidden print:block space-y-4 mb-6">
-        <div className="border-b-2 border-indigo-600 pb-2">
+        <div className="border-b-2 border-orange-600 pb-2">
           <h1 className="text-xl font-bold">Caderno Oficial de Erros para Revisão Pessoal</h1>
-          <p className="text-xs text-slate-600">
+          <p className="text-xs text-slate-600 dark:text-[#b4b4c2]">
             Concurso: {concursoAtivo.nome} ({concursoAtivo.cargo}) · Banca: {concursoAtivo.banca}
           </p>
         </div>
@@ -176,80 +176,80 @@ export const CadernoErrosView: React.FC = () => {
 
       {/* Painel de Métricas e Diagnóstico de Causas */}
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 print:hidden">
-        <div className="bg-white p-4 rounded-xl border border-slate-200 shadow-xs text-center">
-          <span className="text-xs text-slate-500 block mb-1">Questões no Caderno</span>
-          <span className="text-2xl font-bold text-rose-700 font-mono tabular-nums">
+        <div className="bg-white p-4 rounded-xl border border-slate-200 shadow-xs text-center dark:bg-[#0b0b0f] dark:border-[#1b1b22]">
+          <span className="text-xs text-slate-500 block mb-1 dark:text-[#9898a6]">Questões no Caderno</span>
+          <span className="text-2xl font-bold text-rose-700 font-mono tabular-nums dark:text-rose-300">
             {modoExemplo ? 0 : questoesNoCaderno.length}
           </span>
-          <span className="text-slate-500 block text-[11px] mt-0.5">
+          <span className="text-slate-500 block text-[11px] mt-0.5 dark:text-[#9898a6]">
             {modoExemplo ? '2 exemplos para treino' : 'pontos de atenção'}
           </span>
         </div>
 
-        <div className="bg-white p-4 rounded-xl border border-slate-200 shadow-xs text-center">
-          <span className="text-xs text-slate-500 block mb-1">Anotações Registradas</span>
-          <span className="text-2xl font-bold text-indigo-700 font-mono tabular-nums">
+        <div className="bg-white p-4 rounded-xl border border-slate-200 shadow-xs text-center dark:bg-[#0b0b0f] dark:border-[#1b1b22]">
+          <span className="text-xs text-slate-500 block mb-1 dark:text-[#9898a6]">Anotações Registradas</span>
+          <span className="text-2xl font-bold text-orange-700 font-mono tabular-nums dark:text-[#f97316]">
             {totalAnotacoesPreenchidas}
           </span>
-          <span className="text-slate-500 block text-[11px] mt-0.5">lições documentadas</span>
+          <span className="text-slate-500 block text-[11px] mt-0.5 dark:text-[#9898a6]">lições documentadas</span>
         </div>
 
-        <div className="bg-white p-4 rounded-xl border border-slate-200 shadow-xs text-center">
-          <span className="text-xs text-slate-500 block mb-1">Causa Mais Frequente</span>
+        <div className="bg-white p-4 rounded-xl border border-slate-200 shadow-xs text-center dark:bg-[#0b0b0f] dark:border-[#1b1b22]">
+          <span className="text-xs text-slate-500 block mb-1 dark:text-[#9898a6]">Causa Mais Frequente</span>
           <span
-            className="text-xs font-bold text-slate-900 block truncate mt-1"
+            className="text-xs font-bold text-slate-900 block truncate mt-1 dark:text-[#e6e6eb]"
             title={causaMaisFrequente?.rotulo || 'Nenhum erro registrado ainda'}
           >
             {causaMaisFrequente ? causaMaisFrequente.rotulo : 'Sem erros registrados'}
           </span>
-          <span className="text-slate-500 block text-[11px] mt-0.5">
+          <span className="text-slate-500 block text-[11px] mt-0.5 dark:text-[#9898a6]">
             {causaMaisFrequente
               ? `${causaMaisFrequente.quantidade} ${causaMaisFrequente.quantidade === 1 ? 'ocorrência' : 'ocorrências'}`
               : 'diagnóstico cognitivo'}
           </span>
         </div>
 
-        <div className="bg-white p-4 rounded-xl border border-slate-200 shadow-xs text-center">
-          <span className="text-xs text-slate-500 block mb-1">Estratégia Recomendada</span>
-          <span className="text-xs font-bold text-emerald-700 block mt-1">
+        <div className="bg-white p-4 rounded-xl border border-slate-200 shadow-xs text-center dark:bg-[#0b0b0f] dark:border-[#1b1b22]">
+          <span className="text-xs text-slate-500 block mb-1 dark:text-[#9898a6]">Estratégia Recomendada</span>
+          <span className="text-xs font-bold text-emerald-700 block mt-1 dark:text-emerald-300">
             Refazer Questões
           </span>
-          <span className="text-slate-500 block text-[11px] mt-0.5">eliminar reincidência</span>
+          <span className="text-slate-500 block text-[11px] mt-0.5 dark:text-[#9898a6]">eliminar reincidência</span>
         </div>
       </div>
 
       {modoExemplo && (
-        <div className="bg-slate-50 border border-slate-200 rounded-xl p-3.5 text-xs text-slate-700 flex items-start gap-2.5 print:hidden">
-          <Info className="w-4 h-4 text-slate-500 shrink-0 mt-0.5" />
+        <div className="bg-slate-50 border border-slate-200 rounded-xl p-3.5 text-xs text-slate-700 flex items-start gap-2.5 print:hidden dark:bg-[#101016] dark:border-[#1b1b22] dark:text-[#cfcfd8]">
+          <Info className="w-4 h-4 text-slate-500 shrink-0 mt-0.5 dark:text-[#9898a6]" />
           <p>
             Você ainda não possui erros ou chutes registrados nas suas tentativas. Abaixo exibimos{' '}
-            <strong className="text-slate-900">2 questões de alta complexidade como exemplo</strong> para você testar o modo Refazer e as anotações pessoais.
+            <strong className="text-slate-900 dark:text-[#e6e6eb]">2 questões de alta complexidade como exemplo</strong> para você testar o modo Refazer e as anotações pessoais.
           </p>
         </div>
       )}
 
       {/* Barra de Filtros e Busca */}
-      <div className="bg-white border border-slate-200 rounded-xl p-4 shadow-xs space-y-3 print:hidden">
+      <div className="bg-white border border-slate-200 rounded-xl p-4 shadow-xs space-y-3 print:hidden dark:bg-[#0b0b0f] dark:border-[#1b1b22]">
         <div className="flex flex-wrap items-center justify-between gap-3 text-xs">
           {/* Campo de Busca */}
           <div className="relative flex-1 min-w-[200px]">
-            <Search className="w-3.5 h-3.5 absolute left-3 top-2.5 text-slate-500" />
+            <Search className="w-3.5 h-3.5 absolute left-3 top-2.5 text-slate-500 dark:text-[#9898a6]" />
             <input
               type="text"
               value={termoBusca}
               onChange={(e) => setTermoBusca(e.target.value)}
               placeholder="Buscar por termo, pegadinha ou disciplina..."
-              className="w-full pl-9 pr-3 py-1.5 text-xs rounded-lg border border-slate-300 focus:outline-none focus:ring-1 focus:ring-indigo-600"
+              className="w-full pl-9 pr-3 py-1.5 text-xs rounded-lg border border-slate-300 focus:outline-none focus:ring-1 focus:ring-orange-600 dark:border-[#23232c]"
             />
           </div>
 
           {/* Filtro por Disciplina */}
           <div className="flex items-center gap-1.5">
-            <span className="text-slate-500 text-[11px] font-semibold">Matéria:</span>
+            <span className="text-slate-500 text-[11px] font-semibold dark:text-[#9898a6]">Matéria:</span>
             <select
               value={filtroDisciplina}
               onChange={(e) => setFiltroDisciplina(e.target.value)}
-              className="px-2.5 py-1.5 text-xs rounded-lg border border-slate-300 bg-white text-slate-800"
+              className="px-2.5 py-1.5 text-xs rounded-lg border border-slate-300 bg-white text-slate-800 dark:border-[#23232c] dark:bg-[#0b0b0f] dark:text-[#dcdce4]"
             >
               <option value="TODAS">Todas as Matérias</option>
               {disciplinasDisponiveis.map((disc) => (
@@ -262,11 +262,11 @@ export const CadernoErrosView: React.FC = () => {
 
           {/* Filtro por Causa de Erro */}
           <div className="flex items-center gap-1.5">
-            <span className="text-slate-500 text-[11px] font-semibold">Causa:</span>
+            <span className="text-slate-500 text-[11px] font-semibold dark:text-[#9898a6]">Causa:</span>
             <select
               value={filtroCausa}
               onChange={(e) => setFiltroCausa(e.target.value)}
-              className="px-2.5 py-1.5 text-xs rounded-lg border border-slate-300 bg-white text-slate-800"
+              className="px-2.5 py-1.5 text-xs rounded-lg border border-slate-300 bg-white text-slate-800 dark:border-[#23232c] dark:bg-[#0b0b0f] dark:text-[#dcdce4]"
             >
               <option value="TODAS">Todas as Causas</option>
               <option value="FALTA_CONHECIMENTO">Falta de Conhecimento</option>
@@ -282,12 +282,12 @@ export const CadernoErrosView: React.FC = () => {
       {/* Lista de Questões do Caderno de Erros */}
       <div className="space-y-4">
         {questoesFiltradas.length === 0 ? (
-          <div className="bg-white border border-slate-200 rounded-xl p-8 text-center space-y-3">
-            <CheckCircle className="w-10 h-10 text-emerald-600 mx-auto" />
-            <h3 className="text-base font-bold text-slate-900">
+          <div className="bg-white border border-slate-200 rounded-xl p-8 text-center space-y-3 dark:bg-[#0b0b0f] dark:border-[#1b1b22]">
+            <CheckCircle className="w-10 h-10 text-emerald-600 mx-auto dark:text-emerald-300" />
+            <h3 className="text-base font-bold text-slate-900 dark:text-[#e6e6eb]">
               Nenhuma questão pendente neste filtro!
             </h3>
-            <p className="text-xs text-slate-500 max-w-sm mx-auto">
+            <p className="text-xs text-slate-500 max-w-sm mx-auto dark:text-[#9898a6]">
               Parabéns! Você resolveu ou superou os erros cadastrados com os filtros atuais.
             </p>
           </div>
@@ -300,27 +300,27 @@ export const CadernoErrosView: React.FC = () => {
             return (
               <div
                 key={questao.id}
-                className="bg-white border border-slate-200 rounded-xl p-5 shadow-xs space-y-4 print:border-b print:border-slate-300 print:shadow-none print:break-inside-avoid"
+                className="bg-white border border-slate-200 rounded-xl p-5 shadow-xs space-y-4 print:border-b print:border-slate-300 print:shadow-none print:break-inside-avoid dark:bg-[#0b0b0f] dark:border-[#1b1b22]"
               >
                 {/* Linha Superior: Metadados */}
-                <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-100 text-xs">
+                <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-100 text-xs dark:border-[#1b1b22]">
                   <div className="flex items-center gap-2">
-                    <span className="font-bold text-rose-700 font-mono">
+                    <span className="font-bold text-rose-700 font-mono dark:text-rose-300">
                       #{idx + 1}
                     </span>
                     <span aria-hidden="true">·</span>
-                    <span className="font-semibold text-slate-900">{questao.disciplinaNome}</span>
+                    <span className="font-semibold text-slate-900 dark:text-[#e6e6eb]">{questao.disciplinaNome}</span>
                     <span aria-hidden="true">·</span>
-                    <span className="text-slate-500">{questao.topicoNome}</span>
+                    <span className="text-slate-500 dark:text-[#9898a6]">{questao.topicoNome}</span>
                   </div>
 
                   <div className="flex items-center gap-2">
-                    <span className="font-mono text-xs text-slate-600 bg-slate-100 px-2 py-0.5 rounded">
+                    <span className="font-mono text-xs text-slate-600 bg-slate-100 px-2 py-0.5 rounded dark:text-[#b4b4c2] dark:bg-[#14141c]">
                       {questao.banca} · {questao.ano}
                     </span>
 
                     {tentativaRecente && (
-                      <span className="text-[11px] font-medium text-amber-800 bg-amber-50 px-2 py-0.5 rounded border border-amber-200">
+                      <span className="text-[11px] font-medium text-amber-800 bg-amber-50 px-2 py-0.5 rounded border border-amber-200 dark:text-[#facc15] dark:bg-amber-400/10 dark:border-amber-400/35">
                         {tentativaRecente.tipoErro === 'CHUTE'
                           ? 'Acerto por Chute'
                           : `Erro: ${obterRotuloTipoErro(tentativaRecente.tipoErro)}`}
@@ -331,13 +331,13 @@ export const CadernoErrosView: React.FC = () => {
 
                 {/* Texto Base se houver */}
                 {questao.textoBase && (
-                  <div className="bg-slate-50 p-3.5 rounded-lg border border-slate-200 text-xs text-slate-700 leading-relaxed font-serif whitespace-pre-line">
+                  <div className="bg-slate-50 p-3.5 rounded-lg border border-slate-200 text-xs text-slate-700 leading-relaxed font-serif whitespace-pre-line dark:bg-[#101016] dark:border-[#1b1b22] dark:text-[#cfcfd8]">
                     {questao.textoBase}
                   </div>
                 )}
 
                 {/* Enunciado Oficial */}
-                <div className="text-xs text-slate-900 leading-relaxed font-medium whitespace-pre-line">
+                <div className="text-xs text-slate-900 leading-relaxed font-medium whitespace-pre-line dark:text-[#e6e6eb]">
                   {questao.enunciado}
                 </div>
 
@@ -349,10 +349,10 @@ export const CadernoErrosView: React.FC = () => {
 
                     let estiloAlt = 'p-2.5 rounded-lg border border-slate-200 bg-slate-50/50 text-slate-700';
                     if (ehCorreta && !estaRefazendo) {
-                      estiloAlt = 'p-2.5 rounded-lg border border-emerald-300 bg-emerald-50/70 text-emerald-950 font-medium';
+                      estiloAlt = 'p-2.5 rounded-lg border border-emerald-300 bg-emerald-50/70 text-emerald-950 font-medium dark:border-emerald-500/35 dark:bg-emerald-500/12';
                     }
                     if (selecionadaRefazer) {
-                      estiloAlt = 'p-2.5 rounded-lg border border-indigo-600 bg-slate-100 ring-1 ring-indigo-600 font-medium text-slate-900';
+                      estiloAlt = 'p-2.5 rounded-lg border border-orange-600 bg-slate-100 ring-1 ring-orange-600 font-medium text-slate-900 dark:bg-[#14141c] dark:text-[#e6e6eb]';
                     }
 
                     const conteudoAlternativa = (
@@ -362,8 +362,8 @@ export const CadernoErrosView: React.FC = () => {
                             ehCorreta && !estaRefazendo
                               ? 'bg-emerald-600 text-white'
                               : selecionadaRefazer
-                              ? 'bg-indigo-600 text-white'
-                              : 'bg-slate-200 text-slate-700'
+                              ? 'bg-orange-600 text-white'
+                              : 'bg-slate-200 text-slate-700 dark:bg-[#1b1b22] dark:text-[#cfcfd8]'
                           }`}
                         >
                           {alt.letra}
@@ -399,15 +399,15 @@ export const CadernoErrosView: React.FC = () => {
 
                 {/* Painel do Modo Refazer */}
                 {estaRefazendo ? (
-                  <div className="p-4 bg-slate-50 border border-slate-300 rounded-xl space-y-3 print:hidden">
+                  <div className="p-4 bg-slate-50 border border-slate-300 rounded-xl space-y-3 print:hidden dark:bg-[#101016] dark:border-[#23232c]">
                     <div className="flex items-center justify-between text-xs">
-                      <span className="font-bold text-slate-900 flex items-center gap-1.5">
-                        <RotateCcw className="w-3.5 h-3.5 text-slate-700" />
+                      <span className="font-bold text-slate-900 flex items-center gap-1.5 dark:text-[#e6e6eb]">
+                        <RotateCcw className="w-3.5 h-3.5 text-slate-700 dark:text-[#cfcfd8]" />
                         Refazendo Questão
                       </span>
                       <button
                         onClick={() => setQuestaoRefazendoId(null)}
-                        className="text-[11px] text-slate-500 hover:text-slate-800"
+                        className="text-[11px] text-slate-500 hover:text-slate-800 dark:text-[#9898a6] dark:hover:text-[#e6e6eb]"
                       >
                         Cancelar
                       </button>
@@ -415,13 +415,13 @@ export const CadernoErrosView: React.FC = () => {
 
                     {!feedbackRefazer ? (
                       <div className="flex items-center justify-between pt-1">
-                        <span className="text-[11px] text-slate-500">
+                        <span className="text-[11px] text-slate-500 dark:text-[#9898a6]">
                           Selecione sua resposta acima e clique para validar:
                         </span>
                         <button
                           disabled={!respostaRefazer}
                           onClick={() => handleConfirmarRefazer(questao)}
-                          className="px-3.5 py-1.5 text-xs font-bold text-white bg-indigo-600 hover:bg-indigo-700 disabled:opacity-40 rounded-lg transition-colors cursor-pointer"
+                          className="px-3.5 py-1.5 text-xs font-bold text-white bg-orange-600 hover:bg-orange-700 disabled:opacity-40 rounded-lg transition-colors cursor-pointer"
                         >
                           Confirmar Resposta
                         </button>
@@ -431,18 +431,18 @@ export const CadernoErrosView: React.FC = () => {
                         <div
                           className={`p-3 rounded-lg flex items-center gap-2 font-bold ${
                             feedbackRefazer.acertou
-                              ? 'bg-emerald-100 text-emerald-900 border border-emerald-300'
-                              : 'bg-rose-100 text-rose-900 border border-rose-300'
+                              ? 'bg-emerald-100 text-emerald-900 border border-emerald-300 dark:bg-emerald-500/20 dark:text-emerald-300 dark:border-emerald-500/35'
+                              : 'bg-rose-100 text-rose-900 border border-rose-300 dark:bg-rose-500/20 dark:text-rose-300 dark:border-rose-500/35'
                           }`}
                         >
                           {feedbackRefazer.acertou ? (
                             <>
-                              <CheckCircle className="w-4 h-4 text-emerald-700" />
+                              <CheckCircle className="w-4 h-4 text-emerald-700 dark:text-emerald-300" />
                               <span>Resposta Correta! Você superou este erro.</span>
                             </>
                           ) : (
                             <>
-                              <XCircle className="w-4 h-4 text-rose-700" />
+                              <XCircle className="w-4 h-4 text-rose-700 dark:text-rose-300" />
                               <span>Ainda incorreta. O gabarito é opção {questao.gabaritoOficial}.</span>
                             </>
                           )}
@@ -450,7 +450,7 @@ export const CadernoErrosView: React.FC = () => {
 
                         <button
                           onClick={() => setQuestaoRefazendoId(null)}
-                          className="px-3 py-1 text-xs font-semibold text-slate-700 bg-white border border-slate-300 rounded-md hover:bg-slate-100"
+                          className="px-3 py-1 text-xs font-semibold text-slate-700 bg-white border border-slate-300 rounded-md hover:bg-slate-100 dark:text-[#cfcfd8] dark:bg-[#0b0b0f] dark:border-[#23232c] dark:hover:bg-[#15151d]"
                         >
                           Concluir Refazer
                         </button>
@@ -461,7 +461,7 @@ export const CadernoErrosView: React.FC = () => {
                   <div className="flex items-center justify-end print:hidden">
                     <button
                       onClick={() => handleIniciarRefazer(questao)}
-                      className="px-3 py-1.5 text-xs font-semibold text-slate-700 hover:text-slate-900 bg-slate-100 hover:bg-slate-200 rounded-lg transition-colors inline-flex items-center gap-1.5 cursor-pointer"
+                      className="px-3 py-1.5 text-xs font-semibold text-slate-700 hover:text-slate-900 bg-slate-100 hover:bg-slate-200 rounded-lg transition-colors inline-flex items-center gap-1.5 cursor-pointer dark:text-[#cfcfd8] dark:hover:text-[#e6e6eb] dark:bg-[#14141c] dark:hover:bg-[#23232c]"
                     >
                       <RotateCcw className="w-3.5 h-3.5" /> Refazer Esta Questão
                     </button>
@@ -476,13 +476,13 @@ export const CadernoErrosView: React.FC = () => {
                 />
 
                 {/* Minha Anotação de Aprendizado (Salva em localStorage) */}
-                <div className="bg-indigo-50/50 p-4 rounded-xl border border-indigo-200/70 space-y-2 print:border-slate-300 print:bg-white">
-                  <div className="flex items-center justify-between text-xs text-indigo-900">
+                <div className="bg-orange-50/50 p-4 rounded-xl border border-orange-200/70 space-y-2 print:border-slate-300 print:bg-white dark:bg-orange-500/12">
+                  <div className="flex items-center justify-between text-xs text-orange-900 dark:text-[#f97316]">
                     <span className="font-semibold flex items-center gap-1.5">
-                      <Lightbulb className="w-3.5 h-3.5 text-amber-600" />
+                      <Lightbulb className="w-3.5 h-3.5 text-amber-600 dark:text-[#facc15]" />
                       Minha Nota de Aprendizado Pessoal:
                     </span>
-                    <span className="text-[11px] text-slate-500 print:hidden">
+                    <span className="text-[11px] text-slate-500 print:hidden dark:text-[#9898a6]">
                       Salvo automaticamente no seu dispositivo
                     </span>
                   </div>
@@ -496,17 +496,17 @@ export const CadernoErrosView: React.FC = () => {
                     }}
                     onBlur={() => handleSalvarAnotacao(questao.id)}
                     placeholder="Escreva aqui o porquê de ter errado e a regra mnemônica para não esquecer mais..."
-                    className="w-full p-2.5 text-xs rounded-lg border border-indigo-200 focus:outline-none focus:ring-1 focus:ring-indigo-600 bg-white leading-relaxed print:border-b print:border-slate-300"
+                    className="w-full p-2.5 text-xs rounded-lg border border-orange-200 focus:outline-none focus:ring-1 focus:ring-orange-600 bg-white leading-relaxed print:border-b print:border-slate-300 dark:border-orange-500/35 dark:bg-[#0b0b0f]"
                   />
 
                   <div className="flex items-center justify-between gap-2 print:hidden">
-                    <span className="text-[11px] font-medium text-emerald-700" role="status">
+                    <span className="text-[11px] font-medium text-emerald-700 dark:text-emerald-300" role="status">
                       {notaSalvaId === questao.id ? 'Nota salva no dispositivo.' : ''}
                     </span>
                     <button
                       type="button"
                       onClick={() => handleSalvarAnotacao(questao.id)}
-                      className="px-2.5 py-1 text-[11px] font-semibold text-indigo-800 bg-indigo-100 hover:bg-indigo-200 rounded-md transition-colors inline-flex items-center gap-1 cursor-pointer"
+                      className="px-2.5 py-1 text-[11px] font-semibold text-orange-800 bg-orange-100 hover:bg-orange-200 rounded-md transition-colors inline-flex items-center gap-1 cursor-pointer dark:text-[#f97316] dark:bg-orange-500/20"
                     >
                       <Save className="w-3 h-3" /> Salvar Nota
                     </button>
