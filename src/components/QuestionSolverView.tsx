@@ -78,6 +78,7 @@ export const QuestionSolverView: React.FC = () => {
       setFiltroConcurso(questoesPreset.concursoId || 'TODOS');
       setFiltroBanca('TODAS');
       setFiltroTipo('TODOS');
+      setFiltroEstado('TODOS');
       setFiltroDisciplina(questoesPreset.disciplinaId || 'TODAS');
       setTermoBusca(questoesPreset.busca || '');
       setSementeEmbaralhar(0);
@@ -158,10 +159,16 @@ export const QuestionSolverView: React.FC = () => {
       return true;
     });
 
+    const idsSessaoAtual = new Set(registrosTempoSessao.map((r) => r.questaoId));
     const filtradasPorEstado = filtrarQuestoesPorEstadoEstudo(base, tentativas, filtroEstado);
-    if (sementeEmbaralhar === 0) return filtradasPorEstado;
+    const idsFiltradasEstado = new Set(filtradasPorEstado.map((f) => f.id));
+    const filtradasComSessao =
+      filtroEstado === 'NAO_RESOLVIDAS' || filtroEstado === 'ERRADAS_RECENTES'
+        ? base.filter((q) => idsSessaoAtual.has(q.id) || idsFiltradasEstado.has(q.id))
+        : filtradasPorEstado;
+    if (sementeEmbaralhar === 0) return filtradasComSessao;
 
-    const copia = [...filtradasPorEstado];
+    const copia = [...filtradasComSessao];
     let state = (sementeEmbaralhar * 2654435761) >>> 0;
     for (let i = copia.length - 1; i > 0; i--) {
       state = (Math.imul(state, 1664525) + 1013904223) >>> 0;
@@ -174,6 +181,7 @@ export const QuestionSolverView: React.FC = () => {
   }, [
     todasQuestoes,
     tentativas,
+    registrosTempoSessao,
     filtroConcurso,
     filtroBanca,
     filtroTipo,
@@ -204,8 +212,9 @@ export const QuestionSolverView: React.FC = () => {
       setRespondida(false);
       setTipoErro(undefined);
     }
+    setAlternativasRiscadas({});
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [indiceSeguro, filtroConcurso, filtroBanca, filtroTipo, filtroDisciplina, termoBusca, sementeEmbaralhar]);
+  }, [questaoAtual?.id, indiceSeguro, filtroConcurso, filtroBanca, filtroTipo, filtroEstado, filtroDisciplina, termoBusca, sementeEmbaralhar]);
 
   // Cronômetro pausável por item (ticks a cada 1s)
   useEffect(() => {
@@ -253,6 +262,7 @@ export const QuestionSolverView: React.FC = () => {
             setFiltroConcurso('TODOS');
             setFiltroBanca('TODAS');
             setFiltroTipo('TODOS');
+            setFiltroEstado('TODOS');
             setFiltroDisciplina('TODAS');
             setTermoBusca('');
             setIndiceQuestao(0);
