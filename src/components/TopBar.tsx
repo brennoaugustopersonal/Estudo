@@ -15,12 +15,14 @@ import {
   Menu,
   X,
   User as UserIcon,
+  ShieldCheck,
 } from 'lucide-react';
 
 interface TopBarProps {
   aoAbrirTutor?: () => void;
   aoAbrirBuscaGlobal?: () => void;
   aoAbrirConta?: () => void;
+  aoAbrirAdmin?: () => void;
   rotuloConta?: string;
   darkMode: boolean;
   aoAlternarTema: () => void;
@@ -30,6 +32,7 @@ export const TopBar: React.FC<TopBarProps> = ({
   aoAbrirTutor,
   aoAbrirBuscaGlobal,
   aoAbrirConta,
+  aoAbrirAdmin,
   rotuloConta,
   darkMode,
   aoAlternarTema,
@@ -212,6 +215,19 @@ export const TopBar: React.FC<TopBarProps> = ({
               </button>
             )}
 
+            {aoAbrirAdmin && (
+              <button
+                type="button"
+                onClick={aoAbrirAdmin}
+                title="Abrir Área do Admin (Gestão de alunos e assinaturas)"
+                aria-label="Abrir Área do Admin"
+                className="inline-flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-bold text-amber-900 dark:text-amber-300 bg-amber-100 dark:bg-amber-950/60 hover:bg-amber-200 dark:hover:bg-amber-900/60 border border-amber-300 dark:border-amber-800/70 rounded-lg transition-colors whitespace-nowrap cursor-pointer"
+              >
+                <ShieldCheck className="w-3.5 h-3.5 shrink-0" />
+                <span className="hidden sm:inline">Admin</span>
+              </button>
+            )}
+
             {aoAbrirConta && (
               <button
                 type="button"
@@ -361,6 +377,20 @@ export const TopBar: React.FC<TopBarProps> = ({
                 >
                   <Sparkles className="w-4 h-4 text-amber-300 dark:text-amber-200" />
                   <span>Abrir Tutor IA</span>
+                </button>
+              )}
+
+              {aoAbrirAdmin && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    setDrawerMobileAberto(false);
+                    aoAbrirAdmin();
+                  }}
+                  className="w-full inline-flex items-center justify-center gap-2 px-3 py-2.5 rounded-xl text-xs font-bold border border-amber-300 dark:border-amber-800/70 bg-amber-100 dark:bg-amber-950/60 text-amber-900 dark:text-amber-300 cursor-pointer"
+                >
+                  <ShieldCheck className="w-4 h-4" />
+                  <span>Área do Admin</span>
                 </button>
               )}
 

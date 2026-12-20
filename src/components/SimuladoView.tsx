@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useMemo, useCallback } from 'react';
+import React, { useState, useEffect, useMemo, useCallback, useRef } from 'react';
 import { useApp } from '../context/AppContext';
 import { CONCURSOS_DATA } from '../data/concursos';
 import {
@@ -13,6 +13,7 @@ import {
 } from '../utils/examClipper';
 import { sanitizarUrlExterna } from '../utils/urlSecurity';
 import { calcularPesosAdaptativos, montarSimuladoAdaptativo } from '../utils/adaptiveSimulado';
+import { calcularRaioXPosSimulado } from '../utils/simuladoQuestoesIntelligence';
 import { RecortadorProvaPanel } from './RecortadorProvaPanel';
 import { CadernoLongoPlayer } from './CadernoLongoPlayer';
 import { Questao } from '../types';
@@ -49,6 +50,7 @@ interface SimuladoSessionData {
   questoes: Questao[];
   indiceAtual: number;
   respostas: Record<string, string>;
+  temposPorQuestao?: Record<string, number>;
   alternativasRiscadas: Record<string, string[]>;
   marcadasRevisao: string[];
   modoCorrecao: 'AO_FINAL' | 'IMEDIATA';
@@ -69,6 +71,7 @@ export const SimuladoView: React.FC = () => {
     registrarSimuladoConcluido,
     simuladoPreset,
     setSimuladoPreset,
+    abrirQuestoesComFiltro,
   } = useApp();
 
   // Abas do Estúdio de Provas
@@ -105,6 +108,7 @@ export const SimuladoView: React.FC = () => {
   const [emPausa, setEmPausa] = useState(false);
   const [indiceAtual, setIndiceAtual] = useState(0);
   const [respostas, setRespostas] = useState<Record<string, string>>({});
+  const [temposPorQuestao, setTemposPorQuestao] = useState<Record<string, number>>({});
   const [alternativasRiscadas, setAlternativasRiscadas] = useState<Record<string, string[]>>({});
   const [marcadasRevisao, setMarcadasRevisao] = useState<string[]>([]);
   const [modalConfirmacaoAberto, setModalConfirmacaoAberto] = useState(false);
@@ -214,6 +218,7 @@ export const SimuladoView: React.FC = () => {
       setTempoRestanteSegundos(totalSegundos);
       setIndiceAtual(0);
       setRespostas({});
+      setTemposPorQuestao({});
       setAlternativasRiscadas({});
       setMarcadasRevisao([]);
       setFinalizado(false);
@@ -255,6 +260,7 @@ export const SimuladoView: React.FC = () => {
     setTempoRestanteSegundos(totalSegundos);
     setIndiceAtual(0);
     setRespostas({});
+    setTemposPorQuestao({});
     setAlternativasRiscadas({});
     setMarcadasRevisao([]);
     setFinalizado(false);
@@ -320,6 +326,7 @@ export const SimuladoView: React.FC = () => {
           setTempoTotalSegundos(dados.tempoTotalSegundos);
           setIndiceAtual(Math.min(dados.indiceAtual, dados.questoes.length - 1));
           setRespostas(dados.respostas || {});
+          setTemposPorQuestao(dados.temposPorQuestao || {});
           setAlternativasRiscadas(dados.alternativasRiscadas || {});
           setMarcadasRevisao(dados.marcadasRevisao || []);
           setModoCorrecao(dados.modoCorrecao || 'AO_FINAL');
@@ -343,6 +350,7 @@ export const SimuladoView: React.FC = () => {
         questoes: questoesEmExecucao,
         indiceAtual,
         respostas,
+        temposPorQuestao,
         alternativasRiscadas,
         marcadasRevisao,
         modoCorrecao,
@@ -366,6 +374,7 @@ export const SimuladoView: React.FC = () => {
     questoesEmExecucao,
     indiceAtual,
     respostas,
+    temposPorQuestao,
     alternativasRiscadas,
     marcadasRevisao,
     emPausa,
@@ -431,15 +440,25 @@ export const SimuladoView: React.FC = () => {
     concursoAtivo.sigla,
   ]);
 
-  // Temporizador regressivo
+  const finalizarRef = useRef(handleFinalizarSimuladoDirect);
+  finalizarRef.current = handleFinalizarSimuladoDirect;
+
+  const questaoAtivaIdRef = useRef<string | undefined>(undefined);
+  questaoAtivaIdRef.current = questoesEmExecucao[indiceAtual]?.id;
+
+  // Temporizador regressivo estável + cronômetro real por questão para o Raio-X
   useEffect(() => {
     if (!simuladoIniciado || finalizado || emPausa) return;
 
     const interval = setInterval(() => {
+      const qId = questaoAtivaIdRef.current;
+      if (qId) {
+        setTemposPorQuestao((prev) => ({ ...prev, [qId]: (prev[qId] || 0) + 1 }));
+      }
       setTempoRestanteSegundos((prev) => {
         if (prev <= 1) {
           clearInterval(interval);
-          handleFinalizarSimuladoDirect();
+          window.setTimeout(() => finalizarRef.current(), 0);
           return 0;
         }
         return prev - 1;
@@ -447,7 +466,7 @@ export const SimuladoView: React.FC = () => {
     }, 1000);
 
     return () => clearInterval(interval);
-  }, [simuladoIniciado, finalizado, emPausa, handleFinalizarSimuladoDirect]);
+  }, [simuladoIniciado, finalizado, emPausa]);
 
   // Atalhos de teclado na Sala de Prova (← e →)
   useEffect(() => {
@@ -1670,6 +1689,48 @@ export const SimuladoView: React.FC = () => {
                 </span>
               </div>
             </div>
+
+            {/* Raio-X Pós-Simulado & Caderno de Recuperação */}
+            {(() => {
+              const raioX = calcularRaioXPosSimulado(questoesEmExecucao, respostas, temposPorQuestao);
+              return (
+                <div className="p-4 rounded-xl bg-orange-50/70 border border-orange-200 space-y-3 text-xs">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <span className="font-bold text-orange-950 flex items-center gap-1.5">
+                      <Target className="w-4 h-4 text-orange-600" />
+                      Raio-X Pós-Simulado & Recuperação Imediata
+                    </span>
+                    {(raioX.tempoMedioAcertosSeg !== null || raioX.tempoMedioErrosSeg !== null) && (
+                      <span className="text-[11px] font-mono text-orange-900/80">
+                        {raioX.tempoMedioAcertosSeg !== null ? `Acertos: ${raioX.tempoMedioAcertosSeg}s/q` : ''}
+                        {raioX.tempoMedioAcertosSeg !== null && raioX.tempoMedioErrosSeg !== null ? ' · ' : ''}
+                        {raioX.tempoMedioErrosSeg !== null ? `Erros: ${raioX.tempoMedioErrosSeg}s/q` : ''}
+                      </span>
+                    )}
+                  </div>
+                  <p className="text-orange-950/90 leading-relaxed">{raioX.veredito}</p>
+                  {raioX.disciplinasCriticas.length > 0 && (
+                    <div className="flex flex-wrap gap-2 pt-1">
+                      {raioX.disciplinasCriticas.map((disc) => (
+                        <button
+                          key={disc.disciplinaId}
+                          type="button"
+                          onClick={() =>
+                            abrirQuestoesComFiltro({
+                              disciplinaId: disc.disciplinaId,
+                            })
+                          }
+                          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-900 text-white hover:bg-orange-600 font-semibold text-[11px] transition-colors cursor-pointer"
+                        >
+                          Recuperar {disc.disciplinaNome} ({disc.erros} erros · {disc.taxaAcerto}%)
+                          <ArrowRight className="w-3 h-3" />
+                        </button>
+                      ))}
+                    </div>
+                  )}
+                </div>
+              );
+            })()}
 
             {/* Desempenho por Disciplina */}
             {(() => {

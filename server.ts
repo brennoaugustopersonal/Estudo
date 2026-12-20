@@ -5,7 +5,22 @@ import { fileURLToPath } from 'url';
 import dotenv from 'dotenv';
 import crypto from 'crypto';
 import fs from 'fs';
-import { GoogleGenAI, Type } from '@google/genai';
+import { Type } from '@google/genai';
+import {
+  consultarTierAssinaturaFirestoreViaRest,
+  extrairAtualizacaoAssinaturaStripe,
+  resolverUrlBaseAppSeguro,
+  sincronizarAssinaturaFirestoreViaRest,
+  type FirestoreRestConfig,
+} from './src/utils/stripeWebhookSync.ts';
+import {
+  GEMINI_MODEL_PADRAO,
+  GerenciadorCotaDiariaIA,
+  gerarRespostaIAComFallback,
+  type MensagemChatIA,
+  type TierCotaIA,
+} from './src/utils/aiProvider.ts';
+import { obterHeadersSegurancaProducao, sanitizarTextoEntradaIA } from './src/utils/securityHardening.ts';
 
 dotenv.config();
 
@@ -13,7 +28,21 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
 const app = express();
+app.disable('x-powered-by');
+app.set('trust proxy', 1);
 const PORT = process.env.PORT ? parseInt(process.env.PORT, 10) : 3000;
+
+app.use((req: Request, res: Response, next: NextFunction) => {
+  const ehHttps =
+    req.secure ||
+    String(req.headers['x-forwarded-proto'] || '').split(',')[0].trim() === 'https' ||
+    process.env.NODE_ENV === 'production';
+  const headers = obterHeadersSegurancaProducao(ehHttps);
+  for (const [k, v] of Object.entries(headers)) {
+    if (v) res.setHeader(k, v);
+  }
+  next();
+});
 
 const webhooksProcessados = new Set<string>();
 
@@ -40,77 +69,96 @@ const EVENTOS_STRIPE_RELEVANTES = new Set([
 app.post(
   '/api/billing/webhook/stripe',
   express.raw({ type: 'application/json', limit: '128kb' }),
-  (req: Request, res: Response) => {
-    const secret = process.env.STRIPE_WEBHOOK_SECRET || '';
-    const sigHeader = String(req.headers['stripe-signature'] || '');
-    if (!secret || !sigHeader || !Buffer.isBuffer(req.body)) {
-      return res.status(401).json({ error: 'Assinatura Stripe ausente ou webhook não configurado.' });
-    }
-
-    const parts: Record<string, string[]> = {};
-    for (const piece of sigHeader.split(',')) {
-      const idx = piece.indexOf('=');
-      if (idx === -1) continue;
-      const k = piece.slice(0, idx).trim();
-      const v = piece.slice(idx + 1).trim();
-      if (!parts[k]) parts[k] = [];
-      parts[k].push(v);
-    }
-
-    const ts = parts.t?.[0] || '';
-    const assinaturas = parts.v1 || [];
-    const tsNum = Number(ts);
-    if (!ts || !Number.isFinite(tsNum) || assinaturas.length === 0) {
-      return res.status(401).json({ error: 'Cabeçalho Stripe-Signature inválido.' });
-    }
-
-    // Proteção contra replay attack: tolerância de 5 minutos
-    const agoraSeg = Math.floor(Date.now() / 1000);
-    if (Math.abs(agoraSeg - tsNum) > 300) {
-      return res.status(401).json({ error: 'Assinatura Stripe expirada.' });
-    }
-
-    const signedPayload = `${ts}.${req.body.toString('utf8')}`;
-    const expected = crypto.createHmac('sha256', secret).update(signedPayload).digest('hex');
-    const valido = assinaturas.some((sig) => comparacaoSegura(expected, sig));
-
-    if (!valido) {
-      return res.status(401).json({ error: 'Assinatura HMAC Stripe inválida.' });
-    }
-
-    let event: { id?: string; type?: string; data?: { object?: Record<string, unknown> } };
+  async (req: Request, res: Response, next: NextFunction) => {
     try {
-      event = JSON.parse(req.body.toString('utf8'));
-    } catch {
-      return res.status(400).json({ error: 'Payload Stripe JSON inválido.' });
-    }
+      const secret = process.env.STRIPE_WEBHOOK_SECRET || '';
+      const sigHeader = String(req.headers['stripe-signature'] || '');
+      if (!secret || !sigHeader || !Buffer.isBuffer(req.body)) {
+        return res.status(401).json({ error: 'Assinatura Stripe ausente ou webhook não configurado.' });
+      }
 
-    const eventId = String(event.id || '');
-    if (eventId && webhooksProcessados.has(`stripe:${eventId}`)) {
-      return res.json({ received: true, duplicate: true });
-    }
-    if (eventId) {
-      webhooksProcessados.add(`stripe:${eventId}`);
-      if (webhooksProcessados.size > 2000) webhooksProcessados.clear();
-    }
+      const parts: Record<string, string[]> = Object.create(null);
+      for (const piece of sigHeader.split(',')) {
+        const idx = piece.indexOf('=');
+        if (idx === -1) continue;
+        const k = piece.slice(0, idx).trim();
+        const v = piece.slice(idx + 1).trim();
+        if (!k) continue;
+        if (!parts[k]) parts[k] = [];
+        parts[k].push(v);
+      }
 
-    const eventType = String(event.type || 'unknown');
-    if (EVENTOS_STRIPE_RELEVANTES.has(eventType)) {
-      console.log('Webhook Stripe relevante autenticado:', eventType, eventId);
-    }
+      const ts = parts.t?.[0] || '';
+      const assinaturas = parts.v1 || [];
+      const tsNum = Number(ts);
+      if (!ts || !Number.isFinite(tsNum) || assinaturas.length === 0) {
+        return res.status(401).json({ error: 'Cabeçalho Stripe-Signature inválido.' });
+      }
 
-    // Nota: gravação automática server-side em /subscriptions/{uid} requer projeto Firebase próprio (Admin SDK) ou Cloud Function.
-    return res.json({ received: true, type: eventType });
+      // Proteção contra replay attack: tolerância de 5 minutos
+      const agoraSeg = Math.floor(Date.now() / 1000);
+      if (Math.abs(agoraSeg - tsNum) > 300) {
+        return res.status(401).json({ error: 'Assinatura Stripe expirada.' });
+      }
+
+      const signedPayload = `${ts}.${req.body.toString('utf8')}`;
+      const expected = crypto.createHmac('sha256', secret).update(signedPayload).digest('hex');
+      const valido = assinaturas.some((sig) => comparacaoSegura(expected, sig));
+
+      if (!valido) {
+        return res.status(401).json({ error: 'Assinatura HMAC Stripe inválida.' });
+      }
+
+      let event: { id?: string; type?: string; created?: number; data?: { object?: Record<string, unknown> } };
+      try {
+        event = JSON.parse(req.body.toString('utf8'));
+      } catch {
+        return res.status(400).json({ error: 'Payload Stripe JSON inválido.' });
+      }
+
+      const eventId = String(event.id || '');
+      if (eventId && webhooksProcessados.has(`stripe:${eventId}`)) {
+        return res.json({ received: true, duplicate: true });
+      }
+
+      const eventType = String(event.type || 'unknown');
+      let synced = false;
+      if (EVENTOS_STRIPE_RELEVANTES.has(eventType)) {
+        console.log('Webhook Stripe relevante autenticado:', eventType, eventId);
+        const atualizacao = extrairAtualizacaoAssinaturaStripe(event);
+        const firestoreConfig = obterConfigFirestoreAdmin();
+        if (atualizacao && !firestoreConfig) {
+          console.error(
+            'Webhook Stripe recebido sem FIREBASE_METACONCURSOS_SERVICE_ACCOUNT_JSON configurada; retornando 503 para reenvio automático.'
+          );
+          return res.status(503).json({
+            error: 'Sincronização com Firestore indisponível no servidor.',
+          });
+        }
+        if (atualizacao && firestoreConfig) {
+          try {
+            const resultado = await sincronizarAssinaturaFirestoreViaRest(atualizacao, firestoreConfig);
+            synced = resultado.synced;
+          } catch (err: any) {
+            console.error('Falha ao sincronizar webhook Stripe no Firestore:', err?.message || err);
+            return res.status(500).json({ error: 'Falha temporária ao sincronizar assinatura.' });
+          }
+        }
+      }
+
+      if (eventId) {
+        webhooksProcessados.add(`stripe:${eventId}`);
+        if (webhooksProcessados.size > 2000) webhooksProcessados.clear();
+      }
+
+      return res.json({ received: true, type: eventType, synced });
+    } catch (err) {
+      return next(err);
+    }
   }
 );
 
 app.use(express.json({ limit: '64kb' }));
-
-app.use((_req: Request, res: Response, next: NextFunction) => {
-  res.setHeader('X-Content-Type-Options', 'nosniff');
-  res.setHeader('Referrer-Policy', 'no-referrer');
-  next();
-});
 
 function sanitizarUrlHttp(url: unknown): string | null {
   if (typeof url !== 'string') return null;
@@ -170,30 +218,127 @@ function criarRateLimiter(maxRequisicoes: number, janelaMs: number) {
 
 const limitarRotasIA = criarRateLimiter(40, 5 * 60 * 1000);
 
-// Inicialização segura do cliente Gemini SDK no backend
-const apiKey = process.env.GEMINI_API_KEY || '';
-const ai = apiKey
-  ? new GoogleGenAI({
-      apiKey,
-      httpOptions: {
-        headers: {
-          'User-Agent': 'aistudio-build',
-        },
-      },
-    })
-  : null;
+const ADMIN_EMAILS_SET = new Set(['brennoaugusto2012@gmail.com']);
+
+function ehAdminEmailServidor(email?: string | null): boolean {
+  return Boolean(email && ADMIN_EMAILS_SET.has(email.trim().toLowerCase()));
+}
+
+type RequestComAuth = Request & { authUser?: { uid: string; email?: string; emailVerified?: boolean } };
+
+async function exigirUsuarioAutenticado(
+  req: Request,
+  res: Response,
+  next: NextFunction
+) {
+  const tokenUser = await verificarFirebaseIdToken(req);
+  if (!tokenUser) {
+    return res.status(401).json({
+      error: 'Autenticação obrigatória. Faça login para utilizar este recurso.',
+    });
+  }
+  (req as RequestComAuth).authUser = tokenUser;
+  return next();
+}
+
+const cotaDiariaIA = new GerenciadorCotaDiariaIA({
+  trial: Number(process.env.AI_DAILY_QUOTA_TRIAL) || 15,
+  paid: Number(process.env.AI_DAILY_QUOTA_PAID) || 80,
+  admin: 500,
+});
+
+const cacheTierUsuarioIA = new Map<string, { tier: TierCotaIA; expiraEm: number }>();
+
+async function resolverTierUsuarioIA(
+  uid: string,
+  email?: string,
+  emailVerified?: boolean
+): Promise<TierCotaIA> {
+  if (emailVerified && ehAdminEmailServidor(email)) return 'admin';
+  const agora = Date.now();
+  const cached = cacheTierUsuarioIA.get(uid);
+  if (cached && agora < cached.expiraEm) {
+    return cached.tier;
+  }
+
+  let tier: TierCotaIA = 'trial';
+  const fsConfig = obterConfigFirestoreAdmin();
+  if (fsConfig) {
+    try {
+      tier = await consultarTierAssinaturaFirestoreViaRest(uid, fsConfig);
+    } catch (err) {
+      console.warn('[IA] Falha ao consultar tier no Firestore, aplicando cota trial:', (err as Error)?.message);
+    }
+  }
+
+  cacheTierUsuarioIA.set(uid, { tier, expiraEm: agora + 5 * 60 * 1000 });
+  if (cacheTierUsuarioIA.size > 1000) {
+    for (const [k, v] of cacheTierUsuarioIA.entries()) {
+      if (agora >= v.expiraEm) cacheTierUsuarioIA.delete(k);
+    }
+  }
+  return tier;
+}
+
+function obterConfigProvedorIA() {
+  const geminiApiKey = (process.env.GEMINI_API_KEY || '').trim();
+  const groqApiKey = (process.env.GROQ_API_KEY || '').trim();
+  const geminiModel = (process.env.GEMINI_MODEL || '').trim() || GEMINI_MODEL_PADRAO;
+  const groqModelEnv = (process.env.GROQ_MODEL || '').trim();
+  return {
+    geminiApiKey,
+    geminiModel,
+    groqApiKey,
+    groqModels: groqModelEnv ? [groqModelEnv] : undefined,
+    disponivel: Boolean(geminiApiKey || groqApiKey),
+  };
+}
+
+async function consumirCotaDiariaIA(
+  req: Request,
+  res: Response
+): Promise<{ uid: string; permitido: boolean }> {
+  const authUser = (req as RequestComAuth).authUser;
+  const uid = authUser?.uid || req.ip || 'anon';
+  const tier = await resolverTierUsuarioIA(uid, authUser?.email, authUser?.emailVerified);
+  const statusCota = cotaDiariaIA.consumir(uid, tier);
+
+  res.setHeader('X-AI-Quota-Limit', String(statusCota.limite));
+  res.setHeader('X-AI-Quota-Remaining', String(statusCota.restante));
+  res.setHeader('X-AI-Quota-Tier', statusCota.tier);
+
+  if (!statusCota.permitido) {
+    res.status(429).json({
+      error:
+        statusCota.tier === 'trial'
+          ? `Você atingiu sua cota diária de IA (${statusCota.usado}/${statusCota.limite} no teste grátis). Assine um plano para liberar até ${cotaDiariaIA.obterLimite('paid')} consultas/dia ou volte amanhã.`
+          : `Você atingiu sua cota diária de IA (${statusCota.usado}/${statusCota.limite}). Sua cota será renovada automaticamente às 00h (horário de Brasília).`,
+      quota: statusCota,
+    });
+    return { uid, permitido: false };
+  }
+
+  return { uid, permitido: true };
+}
 
 // Rota de Health Check
 app.get('/api/health', (_req: Request, res: Response) => {
+  const iaCfg = obterConfigProvedorIA();
   res.json({
     status: 'ok',
-    aiAvailable: !!ai,
+    aiAvailable: iaCfg.disponivel,
+    aiProviders: {
+      gemini: Boolean(iaCfg.geminiApiKey),
+      groq: Boolean(iaCfg.groqApiKey),
+    },
+    geminiModel: iaCfg.geminiModel,
     timestamp: new Date().toISOString(),
   });
 });
 
-// Endpoint do Tutor Inteligente com Gemini e Google Search Grounding
-app.post('/api/tutor/chat', limitarRotasIA, async (req: Request, res: Response) => {
+// Endpoint do Tutor Inteligente com Gemini estável + fallback automático Groq + cota diária
+app.post('/api/tutor/chat', exigirUsuarioAutenticado, limitarRotasIA, async (req: Request, res: Response) => {
+  let cotaConsumidaUid: string | null = null;
   try {
     const { messages, context } = req.body || {};
 
@@ -201,7 +346,7 @@ app.post('/api/tutor/chat', limitarRotasIA, async (req: Request, res: Response) 
       return res.status(400).json({ error: 'Histórico de mensagens é obrigatório.' });
     }
 
-    const mensagensValidadas = messages
+    const mensagensValidadas: MensagemChatIA[] = messages
       .slice(-20)
       .filter(
         (m: unknown): m is { role: string; content: string } =>
@@ -210,21 +355,27 @@ app.post('/api/tutor/chat', limitarRotasIA, async (req: Request, res: Response) 
           typeof (m as Record<string, unknown>).content === 'string' &&
           (m as Record<string, string>).content.trim().length > 0
       )
-      .map((m) => ({
-        role: m.role === 'assistant' ? 'model' : 'user',
-        parts: [{ text: m.content.trim().slice(0, 2000) }],
-      }));
+      .map((m): MensagemChatIA => ({
+        role: m.role === 'assistant' ? 'assistant' : 'user',
+        content: sanitizarTextoEntradaIA(m.content, 2000),
+      }))
+      .filter((m) => m.content.length > 0);
 
     if (mensagensValidadas.length === 0) {
       return res.status(400).json({ error: 'Nenhuma mensagem de texto válida foi enviada.' });
     }
 
-    if (!ai) {
+    const iaCfg = obterConfigProvedorIA();
+    if (!iaCfg.disponivel) {
       return res.status(503).json({
         error:
-          'O Tutor Pedagógico IA requer a chave GEMINI_API_KEY configurada em Settings > Secrets. Enquanto isso, você pode estudar toda a Teoria Completa, Aulas e Banco de Questões offline.',
+          'O Tutor Pedagógico IA requer GEMINI_API_KEY ou GROQ_API_KEY configurada. Enquanto isso, você pode estudar toda a Teoria Completa, Aulas e Banco de Questões offline.',
       });
     }
+
+    const cota = await consumirCotaDiariaIA(req, res);
+    if (!cota.permitido) return;
+    cotaConsumidaUid = cota.uid;
 
     const contextoSeguro =
       context && typeof context === 'object' && !Array.isArray(context)
@@ -253,45 +404,32 @@ Diretrizes obrigatórias de resposta:
 - Quando houver novidades sobre concursos, vagas, editais ou legislação recente, utilize as informações atualizadas da ferramenta Google Search.
 ${contextoSeguro ? `Contexto atual de estudo do aluno: ${contextoSeguro}` : ''}`;
 
-    // Chamada ao modelo gemini-4-hydrogen com Google Search Grounding
-    const response = await ai.models.generateContent({
-      model: 'gemini-4-hydrogen',
-      contents: mensagensValidadas,
-      config: {
-        systemInstruction,
-        tools: [{ googleSearch: {} }],
-      },
+    // Chamada ao Gemini estável com Google Search Grounding e fallback automático para Groq
+    const resultadoIA = await gerarRespostaIAComFallback(iaCfg, {
+      systemInstruction,
+      messages: mensagensValidadas,
+      enableGoogleSearch: true,
     });
 
-    const reply = response.text || 'Não foi possível gerar a resposta no momento.';
-
-    // Extrai fontes de busca do groundingMetadata validando estritamente protocolo http/https
-    const groundingChunks = (response.candidates?.[0] as any)?.groundingMetadata?.groundingChunks;
-    const sources: { title: string; url: string }[] = [];
-    if (Array.isArray(groundingChunks)) {
-      groundingChunks.forEach((chunk: any) => {
-        const urlSegura = sanitizarUrlHttp(chunk?.web?.uri);
-        if (urlSegura) {
-          sources.push({
-            title: sanitizarTextoCurto(chunk?.web?.title, 'Referência Web Oficial', 160),
-            url: urlSegura,
-          });
-        }
-      });
-    }
-
-    return res.json({ reply, sources });
+    const reply = resultadoIA.text || 'Não foi possível gerar a resposta no momento.';
+    return res.json({
+      reply,
+      sources: resultadoIA.sources,
+      provider: resultadoIA.provider,
+    });
   } catch (err: any) {
-    console.error('Erro na chamada ao Tutor Gemini:', err?.message || err);
+    if (cotaConsumidaUid) cotaDiariaIA.estornar(cotaConsumidaUid);
+    console.error('Erro na chamada ao Tutor IA:', err?.message || err);
     return res.status(502).json({
       error:
-        'Não foi possível consultar o Tutor IA agora. Verifique a chave de API em Settings > Secrets ou tente novamente em instantes.',
+        'Não foi possível consultar o Tutor IA agora. Tente novamente em instantes.',
     });
   }
 });
 
-// Endpoint de Pesquisa e Recorte Original de Provas (Google Search Grounding + Extração Estruturada)
-app.post('/api/provas/pesquisar-recortar', limitarRotasIA, async (req: Request, res: Response) => {
+// Endpoint de Pesquisa e Recorte Original de Provas (Gemini Grounding + fallback Groq + cota diária)
+app.post('/api/provas/pesquisar-recortar', exigirUsuarioAutenticado, limitarRotasIA, async (req: Request, res: Response) => {
+  let cotaConsumidaUid: string | null = null;
   try {
     const body = req.body && typeof req.body === 'object' ? req.body : {};
     const banca = sanitizarTextoCurto(body.banca, 'CEBRASPE / CESPE', 100);
@@ -306,12 +444,17 @@ app.post('/api/provas/pesquisar-recortar', limitarRotasIA, async (req: Request, 
     const formato = body.formato === 'CERTO_ERRADO' ? 'CERTO_ERRADO' : 'MULTIPLA_ESCOLHA';
     const qtdSegura = Math.min(10, Math.max(1, Math.trunc(Number(body.quantidade)) || 5));
 
-    if (!ai) {
+    const iaCfg = obterConfigProvedorIA();
+    if (!iaCfg.geminiApiKey) {
       return res.status(503).json({
         error:
-          'A pesquisa online via IA requer a chave GEMINI_API_KEY configurada em Settings > Secrets. Você ainda pode montar simulados com o Catálogo Oficial completo ou usar o Recortador Manual de Caderno.',
+          'A pesquisa online de provas oficiais exige GEMINI_API_KEY com Google Search Grounding para validar fontes reais. Você ainda pode montar simulados com o Catálogo Oficial completo ou usar o Recortador Manual de Caderno.',
       });
     }
+
+    const cota = await consumirCotaDiariaIA(req, res);
+    if (!cota.permitido) return;
+    cotaConsumidaUid = cota.uid;
 
     const promptPesquisa = `Pesquise na web questões REAIS e ORIGINAIS (ou, quando indisponível na íntegra, recortes fidedignos ao caderno oficial) da prova:
 - Banca: ${banca}
@@ -351,19 +494,18 @@ REGRAS ESTRITAS:
   ]
 }`;
 
-    const response = await ai.models.generateContent({
-      model: 'gemini-4-hydrogen',
-      contents: promptPesquisa,
-      config: {
-        systemInstruction:
-          'Você é um pesquisador especializado em provas de concursos públicos brasileiros (CEBRASPE, FSADU, FGV, FCC, VUNESP). Sempre retorne JSON estritamente válido contendo questões recortadas fielmente com gabarito verificado.',
-        tools: [{ googleSearch: {} }],
-      },
+    const resultadoIA = await gerarRespostaIAComFallback(iaCfg, {
+      systemInstruction:
+        'Você é um pesquisador especializado em provas de concursos públicos brasileiros (CEBRASPE, FSADU, FGV, FCC, VUNESP). Sempre retorne JSON estritamente válido contendo questões recortadas fielmente com gabarito verificado.',
+      messages: [{ role: 'user', content: promptPesquisa }],
+      enableGoogleSearch: true,
+      requireWebGrounding: true,
     });
 
-    const rawText = (response.text || '').trim();
+    const rawText = resultadoIA.text.trim();
     const jsonMatch = rawText.match(/\{[\s\S]*\}/);
     if (!jsonMatch) {
+      if (cotaConsumidaUid) cotaDiariaIA.estornar(cotaConsumidaUid);
       return res.status(502).json({
         error: 'A resposta da pesquisa não pôde ser estruturada em questões. Tente refinar o nome da prova ou disciplina.',
       });
@@ -371,20 +513,7 @@ REGRAS ESTRITAS:
 
     const parsed = JSON.parse(jsonMatch[0]);
     const listaBruta = Array.isArray(parsed.questoes) ? parsed.questoes : [];
-
-    const groundingChunks = (response.candidates?.[0] as any)?.groundingMetadata?.groundingChunks;
-    const sources: { title: string; url: string }[] = [];
-    if (Array.isArray(groundingChunks)) {
-      groundingChunks.forEach((chunk: any) => {
-        const urlSegura = sanitizarUrlHttp(chunk?.web?.uri);
-        if (urlSegura) {
-          sources.push({
-            title: sanitizarTextoCurto(chunk?.web?.title, 'Fonte Oficial Web', 160),
-            url: urlSegura,
-          });
-        }
-      });
-    }
+    const sources = resultadoIA.sources;
 
     const slug = (s: string) =>
       String(s || 'geral')
@@ -463,24 +592,26 @@ REGRAS ESTRITAS:
       sources,
     });
   } catch (err: any) {
+    if (cotaConsumidaUid) cotaDiariaIA.estornar(cotaConsumidaUid);
     console.error('Erro ao pesquisar e recortar prova:', err?.message || err);
     return res.status(502).json({
       error:
-        'Falha ao pesquisar a prova online neste momento. Verifique sua chave de API em Settings > Secrets ou utilize o Catálogo Oficial e o Recortador Manual.',
+        'Falha ao pesquisar a prova online neste momento. Tente novamente ou utilize o Catálogo Oficial e o Recortador Manual.',
     });
   }
 });
 
-// Endpoint de Correção Profunda de Discursiva / Redação com Gemini (Structured JSON Output)
-app.post('/api/discursiva/corrigir', limitarRotasIA, async (req: Request, res: Response) => {
+// Endpoint de Correção Profunda de Discursiva / Redação com Gemini estável + fallback Groq + cota diária
+app.post('/api/discursiva/corrigir', exigirUsuarioAutenticado, limitarRotasIA, async (req: Request, res: Response) => {
+  let cotaConsumidaUid: string | null = null;
   try {
     const body = req.body && typeof req.body === 'object' ? req.body : {};
-    const textoCandidato = typeof body.texto === 'string' ? body.texto.trim() : '';
+    const textoCandidato = sanitizarTextoEntradaIA(body.texto, 4000);
     const tituloCaso = sanitizarTextoCurto(body.tituloCaso, 'Estudo de Caso Discursivo', 180);
     const concurso = sanitizarTextoCurto(body.concurso, 'Concurso Policial / Trânsito', 120);
     const banca = sanitizarTextoCurto(body.banca, 'CEBRASPE / FSADU', 80);
-    const comando = typeof body.comando === 'string' ? body.comando.trim().slice(0, 2000) : '';
-    const espelhoOficial = typeof body.espelhoOficial === 'string' ? body.espelhoOficial.trim().slice(0, 3500) : '';
+    const comando = sanitizarTextoEntradaIA(body.comando, 2000);
+    const espelhoOficial = sanitizarTextoEntradaIA(body.espelhoOficial, 3500);
     const pesoMaximo = Math.min(100, Math.max(5, Number(body.pesoMaximo) || 20));
 
     if (textoCandidato.length < 60) {
@@ -489,12 +620,17 @@ app.post('/api/discursiva/corrigir', limitarRotasIA, async (req: Request, res: R
       });
     }
 
-    if (!ai) {
+    const iaCfg = obterConfigProvedorIA();
+    if (!iaCfg.disponivel) {
       return res.status(503).json({
         error:
-          'A Avaliação Profunda com IA requer a chave GEMINI_API_KEY configurada em Settings > Secrets. Sua correção determinística offline continua disponível integralmente sem necessidade de chave.',
+          'A Avaliação Profunda com IA requer GEMINI_API_KEY ou GROQ_API_KEY configurada. Sua correção determinística offline continua disponível integralmente sem necessidade de chave.',
       });
     }
+
+    const cota = await consumirCotaDiariaIA(req, res);
+    if (!cota.permitido) return;
+    cotaConsumidaUid = cota.uid;
 
     const promptCorrecao = `Você é um examinador sênior de provas discursivas da banca ${banca} para o concurso ${concurso}.
 Avalie rigorosamente o texto do candidato frente ao comando e ao espelho oficial abaixo, atribuindo notas realistas (escala total: 0 a ${pesoMaximo} pontos).
@@ -515,38 +651,38 @@ Avalie:
 3. Estime a quantidade aproximada de erros gramaticais (NE) e calcule a nota final sugerida (0 a ${pesoMaximo});
 4. Aponte pontos fortes concretos, lacunas de conteúdo específicas em relação ao espelho e 2 a 4 sugestões práticas de reescrita.`;
 
-    const response = await ai.models.generateContent({
-      model: 'gemini-4-hydrogen',
-      contents: promptCorrecao,
-      config: {
-        responseMimeType: 'application/json',
-        responseSchema: {
-          type: Type.OBJECT,
-          properties: {
-            notaMacroestrutura: { type: Type.NUMBER },
-            notaMicroestrutura: { type: Type.NUMBER },
-            notaFinalSugerida: { type: Type.NUMBER },
-            errosGramaticaisEstimados: { type: Type.INTEGER },
-            pontosFortes: { type: Type.ARRAY, items: { type: Type.STRING } },
-            lacunasConteudo: { type: Type.ARRAY, items: { type: Type.STRING } },
-            sugestoesReescrita: { type: Type.ARRAY, items: { type: Type.STRING } },
-            parecerExaminador: { type: Type.STRING },
-          },
-          required: [
-            'notaMacroestrutura',
-            'notaMicroestrutura',
-            'notaFinalSugerida',
-            'errosGramaticaisEstimados',
-            'pontosFortes',
-            'lacunasConteudo',
-            'sugestoesReescrita',
-            'parecerExaminador',
-          ],
+    const resultadoIA = await gerarRespostaIAComFallback(iaCfg, {
+      systemInstruction:
+        'Você é um examinador sênior de provas discursivas de concursos públicos brasileiros. Responda EXCLUSIVAMENTE com um objeto JSON válido contendo as chaves: notaMacroestrutura (number), notaMicroestrutura (number), notaFinalSugerida (number), errosGramaticaisEstimados (integer), pontosFortes (string[]), lacunasConteudo (string[]), sugestoesReescrita (string[]) e parecerExaminador (string).',
+      messages: [{ role: 'user', content: promptCorrecao }],
+      jsonMode: true,
+      geminiResponseSchema: {
+        type: Type.OBJECT,
+        properties: {
+          notaMacroestrutura: { type: Type.NUMBER },
+          notaMicroestrutura: { type: Type.NUMBER },
+          notaFinalSugerida: { type: Type.NUMBER },
+          errosGramaticaisEstimados: { type: Type.INTEGER },
+          pontosFortes: { type: Type.ARRAY, items: { type: Type.STRING } },
+          lacunasConteudo: { type: Type.ARRAY, items: { type: Type.STRING } },
+          sugestoesReescrita: { type: Type.ARRAY, items: { type: Type.STRING } },
+          parecerExaminador: { type: Type.STRING },
         },
+        required: [
+          'notaMacroestrutura',
+          'notaMicroestrutura',
+          'notaFinalSugerida',
+          'errosGramaticaisEstimados',
+          'pontosFortes',
+          'lacunasConteudo',
+          'sugestoesReescrita',
+          'parecerExaminador',
+        ],
       },
     });
 
-    const parsed = JSON.parse(response.text || '{}');
+    const jsonText = resultadoIA.text.match(/\{[\s\S]*\}/)?.[0] || resultadoIA.text;
+    const parsed = JSON.parse(jsonText || '{}');
     const clampNota = (val: unknown) => {
       const n = Number(val);
       if (!Number.isFinite(n)) return 0;
@@ -573,7 +709,8 @@ Avalie:
       },
     });
   } catch (err: any) {
-    console.error('Erro na correção de discursiva via Gemini:', err?.message || err);
+    if (cotaConsumidaUid) cotaDiariaIA.estornar(cotaConsumidaUid);
+    console.error('Erro na correção de discursiva via IA:', err?.message || err);
     return res.status(502).json({
       error:
         'Não foi possível concluir a avaliação profunda com IA neste momento. Utilize a correção determinística offline normalmente ou tente novamente em instantes.',
@@ -621,20 +758,44 @@ const PLANOS_STRIPE: Record<
   },
 };
 
-function obterFirebaseWebApiKey(): string | null {
+interface FirebaseAppletConfig {
+  apiKey?: string;
+  projectId?: string;
+  firestoreDatabaseId?: string;
+}
+
+function obterConfigFirebaseApplet(): FirebaseAppletConfig | null {
   try {
     const cfgPath = path.resolve(__dirname, 'firebase-applet-config.json');
     if (!fs.existsSync(cfgPath)) return null;
-    const raw = JSON.parse(fs.readFileSync(cfgPath, 'utf8')) as { apiKey?: string };
-    return typeof raw.apiKey === 'string' && raw.apiKey.length > 10 ? raw.apiKey : null;
+    return JSON.parse(fs.readFileSync(cfgPath, 'utf8')) as FirebaseAppletConfig;
   } catch {
     return null;
   }
 }
 
+function obterFirebaseWebApiKey(): string | null {
+  const cfg = obterConfigFirebaseApplet();
+  return typeof cfg?.apiKey === 'string' && cfg.apiKey.length > 10 ? cfg.apiKey : null;
+}
+
+function obterConfigFirestoreAdmin(): FirestoreRestConfig | null {
+  const cfg = obterConfigFirebaseApplet();
+  const serviceAccountJson = (
+    process.env.FIREBASE_METACONCURSOS_SERVICE_ACCOUNT_JSON ||
+    ''
+  ).trim();
+  if (!cfg?.projectId || !serviceAccountJson) return null;
+  return {
+    projectId: cfg.projectId,
+    databaseId: cfg.firestoreDatabaseId || '(default)',
+    serviceAccountJson,
+  };
+}
+
 async function verificarFirebaseIdToken(
   req: Request
-): Promise<{ uid: string; email: string } | null> {
+): Promise<{ uid: string; email: string; emailVerified: boolean } | null> {
   const authHeader = String(req.headers.authorization || '');
   if (!authHeader.startsWith('Bearer ')) return null;
   const idToken = authHeader.slice(7).trim();
@@ -652,13 +813,14 @@ async function verificarFirebaseIdToken(
     );
     if (!resp.ok) return null;
     const data = (await resp.json()) as {
-      users?: { localId?: string; email?: string }[];
+      users?: { localId?: string; email?: string; emailVerified?: boolean }[];
     };
     const user = data?.users?.[0];
     if (!user?.localId || !user?.email) return null;
     return {
       uid: user.localId,
       email: user.email.trim().toLowerCase(),
+      emailVerified: Boolean(user.emailVerified),
     };
   } catch {
     return null;
@@ -668,11 +830,7 @@ async function verificarFirebaseIdToken(
 const limitarRotasBilling = criarRateLimiter(20, 5 * 60 * 1000);
 
 function resolverUrlBaseApp(req: Request): string {
-  const envUrl = sanitizarUrlHttp(process.env.APP_URL);
-  if (envUrl) return envUrl.replace(/\/+$/, '');
-  const origin = sanitizarUrlHttp(req.headers.origin);
-  if (origin) return origin.replace(/\/+$/, '');
-  return 'http://localhost:3000';
+  return resolverUrlBaseAppSeguro(req.headers.origin, req.headers.host, process.env.APP_URL);
 }
 
 function obterPriceIdOpcional(planId: 'mensal' | 'trimestral' | 'anual'): string | null {
@@ -695,6 +853,7 @@ app.get('/api/billing/status', (_req: Request, res: Response) => {
     provider: 'stripe',
     mode: secretOk ? 'configured' : 'unconfigured',
     webhookConfigured: webhookOk,
+    firestoreSyncConfigured: Boolean(obterConfigFirestoreAdmin()),
     publishableKeyConfigured: publishableOk,
     supportsPix: true,
     supportsCardSubscription: true,
@@ -706,21 +865,19 @@ app.post('/api/billing/checkout', limitarRotasBilling, async (req: Request, res:
   try {
     const body = req.body && typeof req.body === 'object' ? req.body : {};
     const planIdRaw = String(body.planId || '').toLowerCase();
+    const tokenUser = await verificarFirebaseIdToken(req);
+    if (!tokenUser) {
+      return res.status(401).json({ error: 'Sessão inválida ou expirada. Faça login novamente.' });
+    }
+
     if (planIdRaw !== 'mensal' && planIdRaw !== 'trimestral' && planIdRaw !== 'anual') {
       return res.status(400).json({ error: 'Plano de assinatura inválido.' });
     }
     const plano = PLANOS_STRIPE[planIdRaw];
     const billingType = body.billingType === 'CREDIT_CARD' ? 'CREDIT_CARD' : 'PIX';
 
-    // Prioriza identidade verificada pelo token Firebase quando enviado
-    const tokenUser = await verificarFirebaseIdToken(req);
-    const hasAuthHeader = String(req.headers.authorization || '').startsWith('Bearer ');
-    if (hasAuthHeader && !tokenUser) {
-      return res.status(401).json({ error: 'Sessão inválida ou expirada. Faça login novamente.' });
-    }
-
-    const email = tokenUser?.email || sanitizarTextoCurto(body.email, '', 160).toLowerCase();
-    const uid = tokenUser?.uid || sanitizarTextoCurto(body.uid, '', 128);
+    const email = tokenUser.email;
+    const uid = tokenUser.uid;
 
     if (!email || !email.includes('@')) {
       return res.status(400).json({ error: 'E-mail válido do aluno é obrigatório.' });
@@ -889,6 +1046,11 @@ app.post('/api/billing/portal', limitarRotasBilling, async (req: Request, res: R
 });
 
 app.get('/api/billing/session-status', limitarRotasBilling, async (req: Request, res: Response) => {
+  const tokenUser = await verificarFirebaseIdToken(req);
+  if (!tokenUser) {
+    return res.status(401).json({ error: 'Autenticação obrigatória para consultar status do pagamento.' });
+  }
+
   const sessionId = String(req.query.session_id || '').trim();
   if (!sessionId || !/^cs_(test|live)_[a-zA-Z0-9_]+$/.test(sessionId)) {
     return res.status(400).json({ error: 'Identificador de sessão inválido.' });
@@ -907,11 +1069,30 @@ app.get('/api/billing/session-status', limitarRotasBilling, async (req: Request,
     const data = (await resp.json()) as {
       status?: string;
       payment_status?: string;
-      metadata?: { planId?: string };
+      client_reference_id?: string;
+      customer_email?: string;
+      customer_details?: { email?: string };
+      metadata?: { planId?: string; uid?: string; email?: string };
     };
     if (!resp.ok) {
       return res.status(404).json({ error: 'Sessão de pagamento não encontrada.' });
     }
+
+    const pertencePorEmail =
+      tokenUser.emailVerified &&
+      (data.metadata?.email?.toLowerCase() === tokenUser.email ||
+        data.customer_email?.toLowerCase() === tokenUser.email ||
+        data.customer_details?.email?.toLowerCase() === tokenUser.email);
+
+    const pertenceAoUsuario =
+      data.metadata?.uid === tokenUser.uid ||
+      data.client_reference_id === tokenUser.uid ||
+      pertencePorEmail;
+
+    if (!pertenceAoUsuario) {
+      return res.status(403).json({ error: 'Sessão de pagamento não pertence ao usuário autenticado.' });
+    }
+
     return res.json({
       status: data.status || 'open',
       paymentStatus: data.payment_status || 'unpaid',
@@ -919,6 +1100,137 @@ app.get('/api/billing/session-status', limitarRotasBilling, async (req: Request,
     });
   } catch {
     return res.status(502).json({ error: 'Falha ao consultar status da sessão Stripe.' });
+  }
+});
+
+// Endpoint exclusivo do Admin: cancela assinaturas recorrentes na Stripe ao conceder acesso Permanente (Grátis)
+app.post('/api/admin/cancel-stripe-subscription', limitarRotasBilling, async (req: Request, res: Response) => {
+  const tokenUser = await verificarFirebaseIdToken(req);
+  if (!tokenUser) {
+    return res.status(401).json({ error: 'Autenticação obrigatória.' });
+  }
+  if (!tokenUser.emailVerified || !ehAdminEmailServidor(tokenUser.email)) {
+    return res.status(403).json({ error: 'Acesso restrito a administradores com e-mail verificado.' });
+  }
+
+  const stripeSecretKey = process.env.STRIPE_SECRET_KEY || '';
+  if (!stripeSecretKey) {
+    return res.status(503).json({
+      error: 'STRIPE_SECRET_KEY não configurada no servidor.',
+    });
+  }
+
+  const body = req.body && typeof req.body === 'object' ? (req.body as Record<string, unknown>) : {};
+  const uidRaw = typeof body.uid === 'string' ? body.uid.trim() : '';
+  const subscriptionIdRaw = typeof body.subscriptionId === 'string' ? body.subscriptionId.trim() : '';
+  const customerIdRaw = typeof body.customerId === 'string' ? body.customerId.trim() : '';
+  const emailRaw = typeof body.email === 'string' ? body.email.trim().toLowerCase() : '';
+
+  const idsParaCancelar = new Set<string>();
+  if (/^sub_[a-zA-Z0-9_]+$/.test(subscriptionIdRaw)) {
+    idsParaCancelar.add(subscriptionIdRaw);
+  }
+
+  try {
+    let customerIds: string[] = /^cus_[a-zA-Z0-9_]+$/.test(customerIdRaw) ? [customerIdRaw] : [];
+    const buscandoPorEmailSemVinculo =
+      customerIds.length === 0 && idsParaCancelar.size === 0 && Boolean(emailRaw) && Boolean(uidRaw);
+    if (buscandoPorEmailSemVinculo) {
+      const buscaResp = await fetch(
+        `https://api.stripe.com/v1/customers?email=${encodeURIComponent(emailRaw)}&limit=10`,
+        { headers: { Authorization: `Bearer ${stripeSecretKey}` } }
+      );
+      if (!buscaResp.ok) {
+        const errText = await buscaResp.text().catch(() => '');
+        return res.status(502).json({
+          ok: false,
+          error: `Falha ao consultar cliente na Stripe (HTTP ${buscaResp.status}): ${errText.slice(0, 140)}`,
+        });
+      }
+      const buscaJson = (await buscaResp.json()) as {
+        data?: { id?: string; metadata?: Record<string, string> }[];
+      };
+      customerIds = (buscaJson.data || [])
+        .filter((c) => c.id && (!c.metadata?.uid || c.metadata.uid === uidRaw))
+        .map((c) => c.id as string);
+    }
+
+    for (const customerId of customerIds) {
+      const subsResp = await fetch(
+        `https://api.stripe.com/v1/subscriptions?customer=${encodeURIComponent(customerId)}&status=all&limit=20`,
+        { headers: { Authorization: `Bearer ${stripeSecretKey}` } }
+      );
+      if (!subsResp.ok) {
+        const errText = await subsResp.text().catch(() => '');
+        return res.status(502).json({
+          ok: false,
+          error: `Falha ao listar assinaturas na Stripe (HTTP ${subsResp.status}): ${errText.slice(0, 140)}`,
+        });
+      }
+      const subsJson = (await subsResp.json()) as {
+        data?: { id?: string; status?: string; metadata?: Record<string, string> }[];
+      };
+      for (const sub of subsJson.data || []) {
+        const uidStripe = sub.metadata?.uid || '';
+        const pertenceAoAluno = !buscandoPorEmailSemVinculo
+          ? !uidRaw || !uidStripe || uidStripe === uidRaw
+          : Boolean(uidRaw && uidStripe === uidRaw);
+        if (
+          sub.id &&
+          /^sub_[a-zA-Z0-9_]+$/.test(sub.id) &&
+          sub.status !== 'canceled' &&
+          sub.status !== 'incomplete_expired' &&
+          pertenceAoAluno
+        ) {
+          idsParaCancelar.add(sub.id);
+        }
+      }
+    }
+
+    if (idsParaCancelar.size === 0) {
+      return res.json({
+        ok: true,
+        canceledIds: [],
+        message: 'Nenhuma assinatura recorrente ativa encontrada na Stripe (provável pagamento avulso via Pix ou já cancelada).',
+      });
+    }
+
+    const canceledIds: string[] = [];
+    const falhas: string[] = [];
+
+    for (const subId of idsParaCancelar) {
+      const delResp = await fetch(
+        `https://api.stripe.com/v1/subscriptions/${encodeURIComponent(subId)}`,
+        {
+          method: 'DELETE',
+          headers: { Authorization: `Bearer ${stripeSecretKey}` },
+        }
+      );
+      if (delResp.ok || delResp.status === 404) {
+        canceledIds.push(subId);
+      } else {
+        const errText = await delResp.text().catch(() => '');
+        falhas.push(`${subId} (HTTP ${delResp.status}): ${errText.slice(0, 120)}`);
+      }
+    }
+
+    if (falhas.length > 0) {
+      return res.status(502).json({
+        error: `Falha ao cancelar assinatura(s) na Stripe: ${falhas.join('; ')}`,
+        canceledIds,
+      });
+    }
+
+    return res.json({
+      ok: true,
+      canceledIds,
+      message: `${canceledIds.length} assinatura(s) recorrente(s) cancelada(s) na Stripe.`,
+    });
+  } catch (err: any) {
+    console.error('Erro ao cancelar assinatura Stripe pelo Admin:', err?.message || err);
+    return res.status(502).json({
+      error: 'Erro ao comunicar com a Stripe para cancelar a assinatura recorrente.',
+    });
   }
 });
 

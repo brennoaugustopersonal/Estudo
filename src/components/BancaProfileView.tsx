@@ -1,17 +1,23 @@
-import React, { useState } from 'react';
+import React, { useMemo, useState } from 'react';
 import { PERFIS_BANCAS, type BancaPerfilKey } from '../data/bancasPerfil';
-import { ShieldCheck, HelpCircle, Award } from 'lucide-react';
+import { useApp } from '../context/AppContext';
+import { calcularRaioXBanca } from '../utils/bancaEditalIntelligence';
+import { ShieldCheck, HelpCircle, Award, BarChart3, Target, ArrowRight } from 'lucide-react';
 
 type GrupoBanca = 'TODAS' | 'NACIONAIS' | 'FFAA' | 'REGIONAIS';
 
 const OPCOES_BANCA: { id: BancaPerfilKey; label: string; grupo: Exclude<GrupoBanca, 'TODAS'> }[] = [
   { id: 'cebraspe', label: 'CEBRASPE', grupo: 'NACIONAIS' },
   { id: 'fgv', label: 'FGV', grupo: 'NACIONAIS' },
-  { id: 'vunesp', label: 'VUNESP', grupo: 'NACIONAIS' },
+  { id: 'cesgranrio', label: 'CESGRANRIO', grupo: 'NACIONAIS' },
   { id: 'fcc', label: 'FCC', grupo: 'NACIONAIS' },
+  { id: 'vunesp', label: 'VUNESP', grupo: 'NACIONAIS' },
   { id: 'ibfc', label: 'IBFC', grupo: 'NACIONAIS' },
   { id: 'idecan', label: 'IDECAN', grupo: 'NACIONAIS' },
   { id: 'aocp', label: 'AOCP', grupo: 'NACIONAIS' },
+  { id: 'quadrix', label: 'QUADRIX', grupo: 'NACIONAIS' },
+  { id: 'iades', label: 'IADES', grupo: 'NACIONAIS' },
+  { id: 'consulplan', label: 'CONSULPLAN', grupo: 'NACIONAIS' },
   { id: 'fundatec', label: 'FUNDATEC', grupo: 'REGIONAIS' },
   { id: 'selecon', label: 'SELECON', grupo: 'REGIONAIS' },
   { id: 'fsadu', label: 'FSADU', grupo: 'REGIONAIS' },
@@ -23,6 +29,7 @@ const OPCOES_BANCA: { id: BancaPerfilKey; label: string; grupo: Exclude<GrupoBan
 ];
 
 export const BancaProfileView: React.FC = () => {
+  const { todasQuestoes, tentativas, abrirQuestoesComFiltro } = useApp();
   const [bancaSelecionada, setBancaSelecionada] = useState<BancaPerfilKey>('cebraspe');
   const [grupo, setGrupo] = useState<GrupoBanca>('TODAS');
 
@@ -30,6 +37,14 @@ export const BancaProfileView: React.FC = () => {
     grupo === 'TODAS' ? OPCOES_BANCA : OPCOES_BANCA.filter((b) => b.grupo === grupo);
 
   const perfil = PERFIS_BANCAS[bancaSelecionada];
+  const raioX = useMemo(
+    () => calcularRaioXBanca(bancaSelecionada, todasQuestoes, tentativas),
+    [bancaSelecionada, todasQuestoes, tentativas]
+  );
+
+  const qtdNacionais = OPCOES_BANCA.filter((b) => b.grupo === 'NACIONAIS').length;
+  const qtdFfaa = OPCOES_BANCA.filter((b) => b.grupo === 'FFAA').length;
+  const qtdRegionais = OPCOES_BANCA.filter((b) => b.grupo === 'REGIONAIS').length;
 
   const handleTrocarGrupo = (novoGrupo: GrupoBanca) => {
     setGrupo(novoGrupo);
@@ -60,10 +75,10 @@ export const BancaProfileView: React.FC = () => {
           <div className="flex flex-wrap items-center gap-1 p-1 bg-slate-100 dark:bg-[#101016] border border-slate-200 dark:border-[#1b1b22] rounded-lg shrink-0">
             {(
               [
-                { id: 'TODAS', label: 'Todas (15)' },
-                { id: 'NACIONAIS', label: 'Nacionais (7)' },
-                { id: 'FFAA', label: 'Forças Armadas (3)' },
-                { id: 'REGIONAIS', label: 'Regionais (5)' },
+                { id: 'TODAS', label: `Todas (${OPCOES_BANCA.length})` },
+                { id: 'NACIONAIS', label: `Nacionais (${qtdNacionais})` },
+                { id: 'FFAA', label: `Forças Armadas (${qtdFfaa})` },
+                { id: 'REGIONAIS', label: `Regionais (${qtdRegionais})` },
               ] as const
             ).map((g) => (
               <button
@@ -115,6 +130,95 @@ export const BancaProfileView: React.FC = () => {
               <Award className="w-4 h-4" />
               Forças Armadas
             </span>
+          )}
+        </div>
+
+        {/* Raio-X Estatístico Real da Banca */}
+        <div className="p-4 rounded-xl bg-slate-50 dark:bg-[#101016] border border-slate-200 dark:border-[#1b1b22] space-y-4">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div className="flex items-center gap-2 text-sm font-bold text-slate-900 dark:text-[#e6e6eb]">
+              <BarChart3 className="w-4 h-4 text-orange-600 dark:text-[#f97316]" />
+              Raio-X Estatístico Real ({perfil.apelido})
+            </div>
+            <span className="text-[11px] font-medium text-slate-500 dark:text-[#9898a6]">
+              Cruzado ao vivo com o banco de questões e seu histórico
+            </span>
+          </div>
+
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
+            <div className="p-3 rounded-lg bg-white dark:bg-[#0b0b0f] border border-slate-200 dark:border-[#1b1b22]">
+              <span className="text-[11px] text-slate-500 dark:text-[#9898a6] block">Questões no Banco</span>
+              <span className="text-lg font-bold text-slate-900 dark:text-[#e6e6eb]">
+                {raioX.totalQuestoesBanco.toLocaleString('pt-BR')}
+              </span>
+              <span className="text-[11px] text-emerald-700 dark:text-emerald-400 block">
+                {raioX.questoesReaisOficiais} reais oficiais
+              </span>
+            </div>
+
+            <div className="p-3 rounded-lg bg-white dark:bg-[#0b0b0f] border border-slate-200 dark:border-[#1b1b22]">
+              <span className="text-[11px] text-slate-500 dark:text-[#9898a6] block">Formato na Amostra</span>
+              <span className="text-sm font-bold text-slate-900 dark:text-[#e6e6eb] block mt-1">
+                {raioX.percentualCertoErrado}% C/E · {raioX.percentualMultiplaEscolha}% M.E.
+              </span>
+              <span className="text-[11px] text-slate-500 dark:text-[#9898a6] block">
+                F:{raioX.dificuldadeDistribuicao.facil} · M:{raioX.dificuldadeDistribuicao.media} · D:{raioX.dificuldadeDistribuicao.dificil}
+              </span>
+            </div>
+
+            <div className="p-3 rounded-lg bg-white dark:bg-[#0b0b0f] border border-slate-200 dark:border-[#1b1b22]">
+              <span className="text-[11px] text-slate-500 dark:text-[#9898a6] block">Seu Desempenho</span>
+              <span className="text-lg font-bold text-slate-900 dark:text-[#e6e6eb]">
+                {raioX.desempenhoAluno.taxaAcerto !== null
+                  ? `${raioX.desempenhoAluno.taxaAcerto}%`
+                  : 'Sem treino'}
+              </span>
+              <span className="text-[11px] text-slate-500 dark:text-[#9898a6] block">
+                {raioX.desempenhoAluno.resolvidas} resolvidas
+                {raioX.desempenhoAluno.tempoMedioSegundos
+                  ? ` · ~${raioX.desempenhoAluno.tempoMedioSegundos}s/item`
+                  : ''}
+              </span>
+            </div>
+
+            <div className="p-3 rounded-lg bg-white dark:bg-[#0b0b0f] border border-slate-200 dark:border-[#1b1b22] flex flex-col justify-between">
+              <span className="text-[11px] text-slate-500 dark:text-[#9898a6] flex items-center gap-1">
+                <Target className="w-3.5 h-3.5 text-orange-600 dark:text-[#f97316]" />
+                Diagnóstico Tático
+              </span>
+              <p className="text-[11px] text-slate-700 dark:text-[#cfcfd8] leading-snug mt-1">
+                {raioX.vereditoTatico}
+              </p>
+            </div>
+          </div>
+
+          {raioX.topDisciplinas.length > 0 && (
+            <div className="space-y-2">
+              <span className="text-[11px] font-semibold uppercase tracking-wide text-slate-500 dark:text-[#9898a6] block">
+                Disciplinas mais cobradas nesta banca (clique para treinar)
+              </span>
+              <div className="flex flex-wrap gap-2">
+                {raioX.topDisciplinas.map((d) => (
+                  <button
+                    key={d.disciplinaId}
+                    type="button"
+                    onClick={() =>
+                      abrirQuestoesComFiltro({
+                        disciplinaId: d.disciplinaId,
+                        banca: raioX.bancaFiltroCanonica || undefined,
+                      })
+                    }
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium bg-white dark:bg-[#0b0b0f] border border-slate-200 dark:border-[#23232c] hover:border-orange-400 dark:hover:border-[#f97316] text-slate-800 dark:text-[#e6e6eb] transition-colors cursor-pointer"
+                  >
+                    <span>{d.disciplinaNome}</span>
+                    <span className="text-[11px] font-mono text-orange-700 dark:text-[#facc15]">
+                      {d.percentual}% ({d.totalQuestoes})
+                    </span>
+                    <ArrowRight className="w-3 h-3 text-slate-400" />
+                  </button>
+                ))}
+              </div>
+            </div>
           )}
         </div>
 

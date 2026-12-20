@@ -46,9 +46,24 @@ export default defineConfig(() => {
           ],
         },
         workbox: {
-          maximumFileSizeToCacheInBytes: 25 * 1024 * 1024,
+          maximumFileSizeToCacheInBytes: 10 * 1024 * 1024,
           globPatterns: ['**/*.{js,css,html,ico,png,svg,woff,woff2}'],
+          globIgnores: ['provas/**'],
           runtimeCaching: [
+            {
+              urlPattern: /\/provas\/.+\.(png|jpg|jpeg|webp|svg)$/i,
+              handler: 'CacheFirst',
+              options: {
+                cacheName: 'provas-images-cache',
+                expiration: {
+                  maxEntries: 250,
+                  maxAgeSeconds: 60 * 60 * 24 * 30,
+                },
+                cacheableResponse: {
+                  statuses: [0, 200],
+                },
+              },
+            },
             {
               urlPattern: /^https:\/\/fonts\.googleapis\.com\/.*/i,
               handler: 'CacheFirst',
@@ -90,20 +105,19 @@ export default defineConfig(() => {
         output: {
           manualChunks(id: string) {
             if (id.includes('node_modules')) {
+              if (
+                id.includes('/react/') ||
+                id.includes('/react-dom/') ||
+                id.includes('/scheduler/') ||
+                id.includes('\\react\\') ||
+                id.includes('\\react-dom\\') ||
+                id.includes('\\scheduler\\')
+              ) {
+                return 'vendor-react';
+              }
               if (id.includes('firebase')) return 'vendor-firebase';
-              if (id.includes('recharts') || id.includes('d3-')) return 'vendor-charts';
               if (id.includes('lucide-react')) return 'vendor-icons';
               if (id.includes('motion') || id.includes('framer-motion')) return 'vendor-motion';
-            }
-            if (id.includes('/src/data/teoria') || id.includes('/src/utils/teoria')) {
-              return 'data-teoria';
-            }
-            if (
-              id.includes('/src/data/questoes') ||
-              id.includes('/src/utils/engine') ||
-              id.includes('/src/utils/questionBankEngine')
-            ) {
-              return 'data-questoes';
             }
             return undefined;
           },
@@ -112,7 +126,7 @@ export default defineConfig(() => {
     },
     resolve: {
       alias: {
-        '@': path.resolve(__dirname, '.'),
+        '@': path.resolve(import.meta.dirname, '.'),
       },
     },
     server: {

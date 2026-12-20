@@ -10,6 +10,7 @@ import { AuthModal, type ModoAuthModal } from './components/AuthModal';
 import { PaywallScreen } from './components/PaywallScreen';
 import { AccountModal } from './components/AccountModal';
 import { AdminSubscribersModal } from './components/AdminSubscribersModal';
+import { obterAvisoVencimentoAcesso } from './utils/subscription';
 import { useTheme } from './hooks/useTheme';
 import { X, Clock, Shield } from 'lucide-react';
 
@@ -86,13 +87,15 @@ const MainContent: React.FC = () => {
     notificacaoMedalhaRecente,
     fecharNotificacaoMedalha,
   } = useApp();
-  const { statusAcesso, perfil, user, isAdmin } = useAuth();
+  const { statusAcesso, assinatura, perfil, user, isAdmin } = useAuth();
   const { statusSync, ultimaSyncIso } = useCloudProgressSync(true);
 
   const [tutorAberto, setTutorAberto] = useState(false);
   const [buscaGlobalAberta, setBuscaGlobalAberta] = useState(false);
   const [contaAberta, setContaAberta] = useState(false);
   const [adminAberto, setAdminAberto] = useState(false);
+  const [renovarAberto, setRenovarAberto] = useState(false);
+  const [avisoDispensado, setAvisoDispensado] = useState(false);
   const { darkMode, toggleTheme } = useTheme();
 
   useEffect(() => {
@@ -106,8 +109,7 @@ const MainContent: React.FC = () => {
     return () => window.removeEventListener('keydown', onKeyDown);
   }, []);
 
-  const mostrarAvisoTrial =
-    !isAdmin && statusAcesso.estado === 'trialing' && statusAcesso.diasRestantesTrial <= 3;
+  const avisoVencimento = obterAvisoVencimentoAcesso(assinatura, statusAcesso, isAdmin);
 
   const rotuloContaCurto =
     perfil?.displayName?.split(' ')[0] ||
@@ -120,30 +122,40 @@ const MainContent: React.FC = () => {
         aoAbrirTutor={() => setTutorAberto(true)}
         aoAbrirBuscaGlobal={() => setBuscaGlobalAberta(true)}
         aoAbrirConta={() => setContaAberta(true)}
+        aoAbrirAdmin={isAdmin ? () => setAdminAberto(true) : undefined}
         rotuloConta={rotuloContaCurto}
         darkMode={darkMode}
         aoAlternarTema={toggleTheme}
       />
       <OfflineIndicator />
 
-      {mostrarAvisoTrial && (
-        <div className="bg-amber-50 dark:bg-[#141008] border-b border-amber-200 dark:border-amber-900/40 px-4 py-2 text-xs text-amber-900 dark:text-[#fde68a]">
+      {avisoVencimento && !avisoDispensado && (
+        <div
+          role="status"
+          className="bg-amber-50 dark:bg-[#141008] border-b border-amber-200 dark:border-amber-900/40 px-4 py-2 text-xs text-amber-900 dark:text-[#fde68a]"
+        >
           <div className="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
             <span className="inline-flex items-center gap-1.5 font-medium">
-              <Clock className="w-3.5 h-3.5 text-amber-600 dark:text-[#facc15]" />
-              Restam{' '}
-              <strong className="font-mono tabular-nums">
-                {statusAcesso.diasRestantesTrial}
-              </strong>{' '}
-              {statusAcesso.diasRestantesTrial === 1 ? 'dia' : 'dias'} no seu teste grátis de 7 dias.
+              <Clock className="w-3.5 h-3.5 text-amber-600 dark:text-[#facc15] shrink-0" />
+              {avisoVencimento.mensagem}
             </span>
-            <button
-              type="button"
-              onClick={() => setContaAberta(true)}
-              className="font-bold text-orange-700 dark:text-[#f97316] hover:underline cursor-pointer"
-            >
-              Ver status da conta
-            </button>
+            <div className="flex items-center gap-2">
+              <button
+                type="button"
+                onClick={() => setRenovarAberto(true)}
+                className="px-3 py-1 rounded-lg bg-orange-600 hover:bg-orange-500 text-white font-bold transition-colors cursor-pointer"
+              >
+                {avisoVencimento.textoBotao}
+              </button>
+              <button
+                type="button"
+                onClick={() => setAvisoDispensado(true)}
+                aria-label="Dispensar aviso"
+                className="p-1 text-amber-700/70 dark:text-amber-300/70 hover:text-amber-950 dark:hover:text-amber-100 cursor-pointer"
+              >
+                <X className="w-3.5 h-3.5" />
+              </button>
+            </div>
           </div>
         </div>
       )}
@@ -241,6 +253,27 @@ const MainContent: React.FC = () => {
         statusSync={statusSync}
         ultimaSyncIso={ultimaSyncIso}
       />
+
+      {renovarAberto && (
+        <div
+          className="fixed inset-0 z-50 overflow-y-auto bg-black/70 backdrop-blur-sm"
+          role="dialog"
+          aria-modal="true"
+          aria-label="Assinar ou renovar plano"
+        >
+          <div className="sticky top-4 z-10 flex justify-end px-4 sm:px-6 max-w-6xl mx-auto">
+            <button
+              type="button"
+              onClick={() => setRenovarAberto(false)}
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white dark:bg-[#121218] text-slate-800 dark:text-[#e6e6eb] border border-slate-200 dark:border-[#242430] text-xs font-bold shadow-lg hover:bg-slate-50 dark:hover:bg-[#1a1a24] cursor-pointer"
+            >
+              <X className="w-4 h-4" />
+              Voltar aos estudos
+            </button>
+          </div>
+          <PaywallScreen />
+        </div>
+      )}
 
       {isAdmin && (
         <AdminSubscribersModal

@@ -3,6 +3,10 @@ import { TEORIA_COMPLETA_DATA, ModuloDisciplinaTeoria } from '../data/teoriaComp
 import { useApp } from '../context/AppContext';
 import { buscarTopicosTeoriaGlobal } from '../utils/studyAnalytics';
 import { enriquecerTopicoTeoria } from '../utils/teoriaEnrichment';
+import {
+  gerarCamadasDidaticasTopico,
+  type CamadaDidaticaId,
+} from '../utils/didaticaDiscursivaEngine';
 import { obterEsquemasModulo } from '../data/esquemasMnemonicos';
 import { EsquemasMnemonicosPanel } from './EsquemasMnemonicosPanel';
 import {
@@ -55,6 +59,7 @@ export const TeoriaCompletaView: React.FC = () => {
     teoriaPreset?.topicoId || primeiraDisciplinaDoConcurso.topicos[0].id
   );
   const [termoBusca, setTermoBusca] = useState<string>('');
+  const [camadaDidatica, setCamadaDidatica] = useState<CamadaDidaticaId>('COMPLETA');
   const [respostasMiniQuiz, setRespostasMiniQuiz] = useState<Record<string, number>>({});
   const [notaAberta, setNotaAberta] = useState<boolean>(false);
   const articleRef = useRef<HTMLElement>(null);
@@ -412,6 +417,107 @@ export const TeoriaCompletaView: React.FC = () => {
                 </button>
               )}
             </div>
+
+            {/* Didática em 3 Camadas */}
+            {(() => {
+              const camadas = gerarCamadasDidaticasTopico(disciplinaAtual.id, topicoAtual);
+              return (
+                <div className="pt-3 border-t border-slate-100 space-y-3">
+                  <div className="flex flex-wrap items-center gap-1.5">
+                    {(
+                      [
+                        { id: 'COMPLETA', label: 'Aula Completa' },
+                        { id: 'MODO_DIRETO', label: '1. Modo Direto (Do Zero)' },
+                        { id: 'MODO_PROVA', label: '2. Modo Prova & Não Confunda' },
+                        { id: 'APLICACAO_PRATICA', label: '3. Aplicação Prática Passo a Passo' },
+                      ] as const
+                    ).map((tab) => (
+                      <button
+                        key={tab.id}
+                        type="button"
+                        onClick={() => setCamadaDidatica(tab.id)}
+                        className={`px-3 py-1.5 text-xs font-semibold rounded-lg border transition-colors cursor-pointer ${
+                          camadaDidatica === tab.id
+                            ? 'bg-slate-900 text-white border-slate-900'
+                            : 'bg-slate-50 text-slate-700 border-slate-200 hover:border-slate-300'
+                        }`}
+                      >
+                        {tab.label}
+                      </button>
+                    ))}
+                  </div>
+
+                  {camadaDidatica === 'MODO_DIRETO' && (
+                    <div className="p-4 rounded-xl bg-indigo-50/70 border border-indigo-200 space-y-2.5 text-xs text-slate-800">
+                      <p className="font-bold text-indigo-900">Entenda em 1 frase:</p>
+                      <p className="leading-relaxed">{camadas.resumoUmaFrase}</p>
+                      <p className="font-bold text-indigo-900 pt-1">Analogia e Mapa Mental Prático:</p>
+                      <p className="leading-relaxed text-slate-700">{camadas.analogiaCotidiano}</p>
+                    </div>
+                  )}
+
+                  {camadaDidatica === 'MODO_PROVA' && (
+                    <div className="p-4 rounded-xl bg-amber-50/70 border border-amber-200 space-y-3 text-xs text-slate-800">
+                      <div>
+                        <span className="font-bold text-amber-900 block mb-1">
+                          Sinal de Alerta na Prova (Pegadinha Clássica):
+                        </span>
+                        <p className="leading-relaxed">{camadas.sinalAlertaProva}</p>
+                      </div>
+                      <div className="space-y-2">
+                        <span className="font-bold text-amber-900 block">Quadro "Não Confunda X com Y":</span>
+                        <div className="grid grid-cols-1 md:grid-cols-2 gap-2.5">
+                          {camadas.quadroNaoConfunda.map((item, i) => (
+                            <div
+                              key={i}
+                              className="p-3 rounded-lg bg-white border border-amber-200/80 space-y-1"
+                            >
+                              <div className="font-bold text-slate-900">
+                                {item.conceitoA} <span className="text-amber-700">vs.</span> {item.conceitoB}
+                              </div>
+                              <p className="text-[11px] text-slate-600 leading-relaxed">
+                                {item.diferencaChave}
+                              </p>
+                            </div>
+                          ))}
+                        </div>
+                      </div>
+                    </div>
+                  )}
+
+                  {camadaDidatica === 'APLICACAO_PRATICA' && (
+                    <div className="p-4 rounded-xl bg-emerald-50/70 border border-emerald-200 space-y-3 text-xs text-slate-800">
+                      <span className="font-bold text-emerald-900 block">
+                        Roteiro Passo a Passo para Resolver Questões deste Tema:
+                      </span>
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                        {camadas.passoAPassoAplicado.map((p) => (
+                          <div
+                            key={p.passo}
+                            className="p-3 rounded-lg bg-white border border-emerald-200/80 space-y-1"
+                          >
+                            <div className="font-bold text-emerald-900">
+                              Passo {p.passo}: {p.titulo}
+                            </div>
+                            <p className="text-[11px] text-slate-600 leading-relaxed">{p.acao}</p>
+                          </div>
+                        ))}
+                      </div>
+                      <div className="pt-1">
+                        <span className="font-bold text-emerald-900 block mb-1">
+                          Checklist Rápido de Memorização:
+                        </span>
+                        <ul className="list-disc pl-4 space-y-1 text-[11px] text-slate-700">
+                          {camadas.checklistMemorizacao.map((c, idx) => (
+                            <li key={idx}>{c}</li>
+                          ))}
+                        </ul>
+                      </div>
+                    </div>
+                  )}
+                </div>
+              );
+            })()}
 
             <h2 className="text-xl sm:text-2xl font-bold text-slate-900 leading-snug max-w-3xl">
               {topicoAtual.titulo}

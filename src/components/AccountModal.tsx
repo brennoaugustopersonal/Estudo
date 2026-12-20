@@ -137,7 +137,9 @@ export const AccountModal: React.FC<AccountModalProps> = ({
                 <Shield className="w-3.5 h-3.5" /> Plano atual
               </span>
               <span className="font-bold text-slate-900 dark:text-[#e6e6eb]">
-                {isAdmin ? 'Acesso Administrador' : obterRotuloPlano(assinatura?.planId)}
+                {isAdmin
+                  ? 'Acesso Administrador'
+                  : obterRotuloPlano(assinatura?.planId, assinatura)}
               </span>
             </div>
 
@@ -150,11 +152,25 @@ export const AccountModal: React.FC<AccountModalProps> = ({
                     : 'text-rose-700 dark:text-rose-400'
                 }`}
               >
-                {isAdmin ? 'Liberado' : obterRotuloStatusAssinatura(assinatura?.status)}
+                {isAdmin
+                  ? 'Liberado'
+                  : obterRotuloStatusAssinatura(assinatura?.status, assinatura)}
               </span>
             </div>
 
-            {!isAdmin && statusAcesso.expiraEmIso && (
+            {!isAdmin && statusAcesso.isPermanente && (
+              <div className="flex items-center justify-between">
+                <span className="text-slate-500 dark:text-[#9898a6] inline-flex items-center gap-1.5">
+                  <CalendarClock className="w-3.5 h-3.5" />
+                  Validade
+                </span>
+                <span className="font-semibold text-emerald-700 dark:text-emerald-400">
+                  Sem vencimento · Sem cobrança
+                </span>
+              </div>
+            )}
+
+            {!isAdmin && !statusAcesso.isPermanente && statusAcesso.expiraEmIso && (
               <div className="flex items-center justify-between">
                 <span className="text-slate-500 dark:text-[#9898a6] inline-flex items-center gap-1.5">
                   <CalendarClock className="w-3.5 h-3.5" />
@@ -198,7 +214,9 @@ export const AccountModal: React.FC<AccountModalProps> = ({
               </div>
             )}
 
-            {!isAdmin && (assinatura?.status === 'active' || assinatura?.gatewayProvider === 'stripe') && (
+            {!isAdmin &&
+              !statusAcesso.isPermanente &&
+              (assinatura?.status === 'active' || assinatura?.gatewayProvider === 'stripe') && (
               <button
                 type="button"
                 disabled={abrindoPortal}
@@ -220,7 +238,7 @@ export const AccountModal: React.FC<AccountModalProps> = ({
                 className="w-full py-2.5 px-4 rounded-xl bg-slate-900 hover:bg-slate-800 dark:bg-orange-600 dark:hover:bg-orange-500 text-white text-xs font-bold inline-flex items-center justify-center gap-2 cursor-pointer"
               >
                 <Users className="w-4 h-4" />
-                <span>Gerenciar Assinantes</span>
+                <span>Abrir Área do Admin</span>
               </button>
             )}
 

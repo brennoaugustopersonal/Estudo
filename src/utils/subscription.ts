@@ -9,11 +9,16 @@ export type StatusAssinatura =
 
 export type GatewayAssinatura = 'none' | 'stripe' | 'manual_admin';
 
+export type PlanoRegistroId = PlanoAssinaturaId | 'trial' | 'vitalicio';
+
+export const DATA_ACESSO_PERMANENTE = new Date('2099-12-31T23:59:59.000Z');
+const LIMIAR_ANO_PERMANENTE = 2090;
+
 export interface AssinaturaRegistro {
   uid: string;
   email: string;
   status: StatusAssinatura;
-  planId: PlanoAssinaturaId | 'trial';
+  planId: PlanoRegistroId;
   gatewayProvider: GatewayAssinatura;
   gatewayCustomerId?: string;
   gatewaySubscriptionId?: string;
@@ -41,6 +46,7 @@ export interface ResultadoStatusAcesso {
   diasRestantesTrial: number;
   diasRestantesAcesso: number;
   expiraEmIso: string | null;
+  isPermanente?: boolean;
 }
 
 /**
@@ -107,6 +113,17 @@ export function calcularStatusAcesso(
   const trialEnd = normalizarData(assinatura.trialEndsAt);
   const accessUntil = normalizarData(assinatura.accessUntil);
 
+  if (ehAssinaturaPermanente(assinatura)) {
+    return {
+      temAcesso: true,
+      estado: 'active',
+      diasRestantesTrial: 0,
+      diasRestantesAcesso: 9999,
+      expiraEmIso: null,
+      isPermanente: true,
+    };
+  }
+
   if (assinatura.status === 'active') {
     if (accessUntil && accessUntil.getTime() > agora.getTime()) {
       return {
@@ -115,6 +132,7 @@ export function calcularStatusAcesso(
         diasRestantesTrial: 0,
         diasRestantesAcesso: diasAte(accessUntil, agora),
         expiraEmIso: accessUntil.toISOString(),
+        isPermanente: false,
       };
     }
     return {
@@ -123,6 +141,7 @@ export function calcularStatusAcesso(
       diasRestantesTrial: 0,
       diasRestantesAcesso: 0,
       expiraEmIso: accessUntil ? accessUntil.toISOString() : null,
+      isPermanente: false,
     };
   }
 
@@ -176,7 +195,27 @@ export function calcularStatusAcesso(
   };
 }
 
-export function obterRotuloPlano(planId?: string): string {
+export function ehAssinaturaPermanente(
+  assinatura?: Partial<AssinaturaRegistro> | null
+): boolean {
+  if (!assinatura || assinatura.status !== 'active') return false;
+  if (assinatura.planId === 'vitalicio') return true;
+  if (assinatura.gatewayProvider === 'manual_admin') {
+    const ate = normalizarData(assinatura.accessUntil);
+    if (ate && ate.getUTCFullYear() >= LIMIAR_ANO_PERMANENTE) {
+      return true;
+    }
+  }
+  return false;
+}
+
+export function obterRotuloPlano(
+  planId?: string,
+  assinatura?: Partial<AssinaturaRegistro> | null
+): string {
+  if (planId === 'vitalicio' || ehAssinaturaPermanente(assinatura)) {
+    return 'Permanente (Cortesia · Sem cobrança)';
+  }
   switch (planId) {
     case 'mensal':
       return 'Mensal (R$ 39,90)';
@@ -191,7 +230,13 @@ export function obterRotuloPlano(planId?: string): string {
   }
 }
 
-export function obterRotuloStatusAssinatura(status?: StatusAssinatura): string {
+export function obterRotuloStatusAssinatura(
+  status?: StatusAssinatura,
+  assinatura?: Partial<AssinaturaRegistro> | null
+): string {
+  if (ehAssinaturaPermanente(assinatura)) {
+    return 'Permanente (Grátis)';
+  }
   switch (status) {
     case 'active':
       return 'Ativa';
@@ -206,4 +251,63 @@ export function obterRotuloStatusAssinatura(status?: StatusAssinatura): string {
     default:
       return 'Indefinida';
   }
+}
+
+export interface AvisoVencimentoAcesso {
+  tipo: 'trial' | 'pix';
+  diasRestantes: number;
+  mensagem: string;
+  textoBotao: string;
+}
+
+/**
+ * Retorna um aviso discreto nos últimos 3 dias do teste grátis ou de um ciclo
+ * pago avulso (Pix / liberação temporária sem renovação automática no cartão).
+ */
+export function obterAvisoVencimentoAcesso(
+  assinatura: Partial<AssinaturaRegistro> | null | undefined,
+  statusAcesso: ResultadoStatusAcesso,
+  isAdmin = false
+): AvisoVencimentoAcesso | null {
+  if (isAdmin || statusAcesso.isPermanente || !statusAcesso.temAcesso) {
+    return null;
+  }
+
+  if (
+    statusAcesso.estado === 'trialing' &&
+    statusAcesso.diasRestantesTrial > 0 &&
+    statusAcesso.diasRestantesTrial <= 3
+  ) {
+    const d = statusAcesso.diasRestantesTrial;
+    return {
+      tipo: 'trial',
+      diasRestantes: d,
+      mensagem:
+        d === 1
+          ? 'Último dia do seu teste grátis de 7 dias. Garanta sua assinatura para não interromper seus estudos.'
+          : `Restam ${d} dias no seu teste grátis de 7 dias.`,
+      textoBotao: 'Assinar agora',
+    };
+  }
+
+  const temRenovacaoAutomatica = Boolean(assinatura?.gatewaySubscriptionId?.trim());
+  if (
+    statusAcesso.estado === 'active' &&
+    !temRenovacaoAutomatica &&
+    statusAcesso.diasRestantesAcesso > 0 &&
+    statusAcesso.diasRestantesAcesso <= 3
+  ) {
+    const d = statusAcesso.diasRestantesAcesso;
+    return {
+      tipo: 'pix',
+      diasRestantes: d,
+      mensagem:
+        d === 1
+          ? 'Seu acesso atual (Pix / sem renovação automática) vence em 1 dia.'
+          : `Seu acesso atual (Pix / sem renovação automática) vence em ${d} dias.`,
+      textoBotao: 'Renovar agora',
+    };
+  }
+
+  return null;
 }
