@@ -640,12 +640,12 @@ export const CronogramaTAFView: React.FC = () => {
                       }
                       placeholder={`Registrar marca em ${res.exercicio.unidadeLabel}`}
                       aria-label={`Registrar resultado de ${res.exercicio.nome} em ${res.exercicio.unidadeLabel}`}
-                      className="min-w-0 flex-1 px-3 py-1.5 text-xs font-mono border border-slate-300 rounded-lg focus:outline-none focus:ring-1 focus:ring-orange-600 dark:border-[#23232c]"
+                      className="min-w-0 min-h-11 flex-1 px-3 py-1.5 text-base sm:text-sm font-mono border border-slate-300 rounded-lg focus:outline-none focus:ring-1 focus:ring-orange-600 dark:border-[#23232c]"
                     />
                     <button
                       type="button"
                       onClick={() => handleSalvarTesteTAF(res.exercicio)}
-                      className="px-3 py-1.5 text-xs font-semibold text-white bg-orange-600 hover:bg-orange-700 rounded-lg inline-flex items-center gap-1 cursor-pointer shrink-0"
+                      className="min-h-11 px-3 py-1.5 text-xs font-semibold text-white bg-orange-600 hover:bg-orange-700 rounded-lg inline-flex items-center gap-1 cursor-pointer shrink-0"
                     >
                       <Plus className="w-3.5 h-3.5" />
                       <span>Salvar</span>

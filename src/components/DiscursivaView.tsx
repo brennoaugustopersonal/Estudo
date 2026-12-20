@@ -444,10 +444,10 @@ const LaboratorioDiscursiva: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => setTimerAtivo(!timerAtivo)}
-                  className="p-1 hover:text-slate-900 text-slate-600 cursor-pointer dark:hover:text-[#e6e6eb] dark:text-[#b4b4c2]"
+                  className="size-11 grid place-items-center rounded-lg hover:bg-slate-200 dark:hover:bg-zinc-800 text-slate-600 cursor-pointer dark:text-[#b4b4c2]"
                   aria-label={timerAtivo ? 'Pausar cronômetro' : 'Iniciar cronômetro'}
                 >
-                  {timerAtivo ? <Pause className="w-3 h-3" /> : <Play className="w-3 h-3" />}
+                  {timerAtivo ? <Pause className="size-4" /> : <Play className="size-4" />}
                 </button>
                 <button
                   type="button"
@@ -455,10 +455,10 @@ const LaboratorioDiscursiva: React.FC = () => {
                     setTimerAtivo(false);
                     setTempoRestanteSegundos(3600);
                   }}
-                  className="p-1 hover:text-slate-900 text-slate-500 cursor-pointer dark:hover:text-[#e6e6eb] dark:text-[#9898a6]"
+                  className="size-11 grid place-items-center rounded-lg hover:bg-slate-200 dark:hover:bg-zinc-800 text-slate-600 cursor-pointer dark:text-[#b4b4c2]"
                   aria-label="Reiniciar cronômetro"
                 >
-                  <RotateCcw className="w-3 h-3" />
+                  <RotateCcw className="size-4" />
                 </button>
               </div>
             </div>
