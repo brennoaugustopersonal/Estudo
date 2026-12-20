@@ -36,7 +36,11 @@ export type BancaPerfilKey =
   | 'nucepe'
   | 'decex'
   | 'depens'
-  | 'marinha';
+  | 'marinha'
+  | 'cesgranrio'
+  | 'quadrix'
+  | 'iades'
+  | 'consulplan';
 
 export const PERFIS_BANCAS: Record<BancaPerfilKey, PerfilBanca> = {
   cebraspe: {
@@ -605,6 +609,140 @@ export const PERFIS_BANCAS: Record<BancaPerfilKey, PerfilBanca> = {
         descricao: 'Mistura metros, centímetros, litros e decímetros cúbicos no mesmo problema.',
         exemploReal: 'Dar o volume de um reservatório em m³ e pedir a capacidade em litros.',
         comoIdentificar: 'Fixe a conversão base: 1 m³ = 1.000 L e 1 dm³ = 1 L.',
+      },
+    ],
+  },
+  cesgranrio: {
+    id: 'cesgranrio',
+    nome: 'Fundação Cesgranrio',
+    apelido: 'CESGRANRIO',
+    origem: 'Rio de Janeiro - RJ · Nacional (CNU, BB, Petrobras, BNDES)',
+    formatosPredominantes: [
+      'Múltipla Escolha com 5 alternativas (A, B, C, D, E)',
+      'Prova objetiva contextualizada + Discursiva/Estudo de Caso no CNU',
+    ],
+    extensaoMediaEnunciados: 'Média (enunciados claros, bem redigidos e com dados objetivos)',
+    usoTextosBase: 'Alto em Língua Portuguesa, Inglês e Políticas Públicas',
+    incidenciaSituacoesHipoteticas: 'Média-Alta (casos cotidianos de gestão, atendimento e políticas públicas)',
+    exigenciaMemorizacaoLiteral: 'Média (cobra norma culta, matemática financeira e legislação aplicada sem excesso de decoreba obscura)',
+    exigenciaInterpretacaoAplicacao: 'Alta (exige leitura atenta de tabelas, gráficos, reescrita e aplicação prática)',
+    regrasPontuacaoEspecificas:
+      'Sem penalização por erro; provas costumam ter nota de corte alta (acima de 80%), tornando cada detalhe de Português e Conhecimentos Específicos decisivo.',
+    recomendaçõesTempo:
+      'Média de 2m45s a 3m por questão — priorize garantir 100% nas questões médias e evite travar em cálculos extensos.',
+    perfilEspecificoSeguranca:
+      'Referência em concursos federais massivos (CNU, Banco do Brasil, Caixa, Petrobras): cobra interpretação precisa, gestão pública, ética no serviço público e matemática aplicada.',
+    estruturaDistratores: [
+      {
+        mecanismo: 'Paráfrase com Alteração Sutil de Sentido',
+        incidenciaAmostra: '45% das questões de Português e Políticas Públicas',
+        descricao: 'Reescreve o texto-base trocando uma relação lógica (causa por consequência, concessão por condição).',
+        exemploReal: 'Substituir "embora" (concessão) por "portanto" (conclusão) mantendo quase as mesmas palavras do texto.',
+        comoIdentificar: 'Sublinhe o conectivo original e teste se a classe semântica permanece idêntica na alternativa.',
+      },
+      {
+        mecanismo: 'Extrapolação Estatística ou Gráfica',
+        incidenciaAmostra: '30% das questões de Atualidades, Realidade Brasileira e Exatas',
+        descricao: 'Apresenta afirmações verdadeiras no senso comum, mas que não decorrem dos dados fornecidos no enunciado.',
+        exemploReal: 'Concluir relação de causalidade a partir de uma tabela que mostra apenas correlação temporal.',
+        comoIdentificar: 'Trate os dados do enunciado como universo fechado; descarte afirmações que adicionam premissas externas.',
+      },
+    ],
+  },
+  quadrix: {
+    id: 'quadrix',
+    nome: 'Instituto Quadrix',
+    apelido: 'QUADRIX',
+    origem: 'São Paulo - SP / Brasília - DF · Nacional (SEDF, Conselhos Profissionais)',
+    formatosPredominantes: [
+      'Certo / Errado com penalização (estilo Cebraspe — muito usado em Conselhos e SEDF)',
+      'Múltipla Escolha com 5 alternativas (A, B, C, D, E) em editais específicos',
+    ],
+    extensaoMediaEnunciados: 'Curta a Média (assertivas diretas sobre letra da lei, ética e informática)',
+    usoTextosBase: 'Moderado (texto único no início de Português sustentando 8 a 15 itens)',
+    incidenciaSituacoesHipoteticas: 'Baixa a Média (predomina cobrança literal e conceitual)',
+    exigenciaMemorizacaoLiteral: 'Alta (letra da lei, regimentos internos, prazos e competências de conselhos/órgãos)',
+    exigenciaInterpretacaoAplicacao: 'Média (cobra semântica, reescrita e raciocínio lógico proposicional)',
+    regrasPontuacaoEspecificas:
+      'Nas provas Certo/Errado, costuma aplicar fator de penalidade (0,5 ou 1,0 ponto negativo por erro — verifique sempre o edital). Deixar em branco zera o item.',
+    recomendaçõesTempo:
+      'Ritmo rápido (~1m40s por item em provas de 120 itens) — marque com certeza primeiro e deixe dúvidas limítrofes em branco quando houver fator 1:1.',
+    perfilEspecificoSeguranca:
+      'Forte em Brasília/DF e órgãos de fiscalização: cobra Direito Administrativo (Lei 8.112, atos, poderes), Ética no Serviço Público, Informática e RLM.',
+    estruturaDistratores: [
+      {
+        mecanismo: 'Troca de Termo Restritivo / Absoluto na Lei Seca',
+        incidenciaAmostra: '52% dos itens de Legislação e Ética',
+        descricao: 'Insere palavras como "exclusivamente", "sempre", "em nenhuma hipótese" ou suprime exceções previstas em lei.',
+        exemploReal: 'Afirmar que o servidor em estágio probatório nunca pode exercer cargo em comissão.',
+        comoIdentificar: 'Desconfie imediatamente de advérbios absolutistas; lembre das exceções legais expressas.',
+      },
+      {
+        mecanismo: 'Inversão de Competência ou Prazo Legal',
+        incidenciaAmostra: '31% dos itens de Direito Administrativo',
+        descricao: 'Atribui competência de um órgão/autoridade a outro ou altera prazos de 15 para 30 dias.',
+        exemploReal: 'Trocar o prazo de posse (30 dias) pelo prazo para entrar em exercício (15 dias) na Lei 8.112/90.',
+        comoIdentificar: 'Monte tabela mental de prazos e competências clássicas da Lei 8.112 e da CF/88.',
+      },
+    ],
+  },
+  iades: {
+    id: 'iades',
+    nome: 'Instituto Americano de Desenvolvimento',
+    apelido: 'IADES',
+    origem: 'Brasília - DF · Forte no Centro-Oeste e Segurança Pública (PMDF, CBMDF, PCGO)',
+    formatosPredominantes: [
+      'Múltipla Escolha com 5 alternativas (A, B, C, D, E)',
+      'Prova objetiva + Redação dissertativa (com foco em segurança pública ou tema social)',
+    ],
+    extensaoMediaEnunciados: 'Média a Longa (enunciados contextualizados com situações operacionais ou textos técnicos)',
+    usoTextosBase: 'Moderado a Alto (especialmente em Português, RIDE-DF e Atualidades)',
+    incidenciaSituacoesHipoteticas: 'Média-Alta (casos de abordagem, direitos humanos, legislação policial e saúde)',
+    exigenciaMemorizacaoLiteral: 'Alta (legislação local do DF/GO, RIDE, estatutos militares e normas do SUS)',
+    exigenciaInterpretacaoAplicacao: 'Média-Alta (mistura literalidade com aplicação a casos de serviço)',
+    regrasPontuacaoEspecificas:
+      'Sem penalização por erro; costuma exigir mínimo global e mínimo em Conhecimentos Específicos para ter a redação corrigida.',
+    recomendaçõesTempo:
+      'Planeje ~2m45s por questão e reserve no mínimo 55 minutos para a redação oficial.',
+    perfilEspecificoSeguranca:
+      'Banca clássica da PMDF, CBMDF e concursos de saúde do DF/GO: cobra legislação específica com rigor (LODF, RIDE, Estatuto PM/CBM, Direitos Humanos e Direito Penal Militar).',
+    estruturaDistratores: [
+      {
+        mecanismo: 'Mistura de Requisitos de Institutos Próximos',
+        incidenciaAmostra: '46% das questões de Legislação e Direito',
+        descricao: 'Combina metade de um artigo correto com metade de outro instituto jurídico parecido.',
+        exemploReal: 'Misturar requisitos da prisão temporária com os da prisão preventiva na mesma alternativa.',
+        comoIdentificar: 'Leia a alternativa até o ponto final; muitas pegadinhas do IADES estão apenas na cláusula final.',
+      },
+    ],
+  },
+  consulplan: {
+    id: 'consulplan',
+    nome: 'Instituto Consulplan',
+    apelido: 'CONSULPLAN',
+    origem: 'Muriaé - MG · Nacional (Tribunais, Polícias Civis, Prefeituras e Saúde)',
+    formatosPredominantes: [
+      'Múltipla Escolha com 4 ou 5 alternativas (A–D ou A–E)',
+      'Prova objetiva + Discursiva/Estudo de Caso em cargos de nível superior',
+    ],
+    extensaoMediaEnunciados: 'Média (com forte presença de itens "I, II, III — estão corretas apenas...")',
+    usoTextosBase: 'Alto em Português (textos jornalísticos e literários com foco em gramática aplicada)',
+    incidenciaSituacoesHipoteticas: 'Média (casos curtos em Direito Penal, Administrativo e Constitucional)',
+    exigenciaMemorizacaoLiteral: 'Alta (literalidade da CF/88, leis penais especiais e gramática tradicional)',
+    exigenciaInterpretacaoAplicacao: 'Média-Alta (exige eliminação rigorosa em questões de assertivas múltiplas)',
+    regrasPontuacaoEspecificas:
+      'Sem desconto por erro; questões de Conhecimentos Específicos geralmente têm peso 2 em relação às básicas.',
+    recomendaçõesTempo:
+      'Nas questões de assertivas I, II, III e IV, resolva primeiro a assertiva que você tem 100% de certeza para eliminar 2 ou 3 alternativas imediatamente.',
+    perfilEspecificoSeguranca:
+      'Muito presente em Tribunais, Polícias Civis e Guardas Municipais: cobra gramática minuciosa (pontuação, regência, crase, vozes verbais) e letra seca da legislação.',
+    estruturaDistratores: [
+      {
+        mecanismo: 'Assertivas Combinadas (I, II, III, IV) com 1 Detalhe Invertido',
+        incidenciaAmostra: '49% das questões de Direito e Conhecimentos Específicos',
+        descricao: 'Coloca três assertivas literais e altera uma única palavra ("vedado" por "permitido" ou "facultativo" por "obrigatório") em uma delas.',
+        exemploReal: 'Trocar "excepcionalmente" por "obrigatoriamente" na assertiva III para invalidar a combinação.',
+        comoIdentificar: 'Marque V/F item por item à esquerda antes de olhar as opções A–E.',
       },
     ],
   },
