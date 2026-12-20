@@ -593,7 +593,7 @@ export function sanitizarHistoricoXPImportado(lista: unknown): RegistroHistorico
   if (!Array.isArray(lista)) return [];
   const validos: RegistroHistoricoXP[] = [];
 
-  for (const item of lista.slice(0, 5000)) {
+  for (const item of lista) {
     if (!item || typeof item !== 'object' || Array.isArray(item)) continue;
     const r = item as Record<string, unknown>;
     const pontos = Number(r.pontosXP);
@@ -662,5 +662,4 @@ export function sanitizarMedalhasImportadas(lista: unknown, padrao: Medalha[]): 
     };
   });
 }
-
 

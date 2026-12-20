@@ -2,6 +2,14 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { lerProgresso, reconciliarProgresso } from './cloudProgress';
 import { prepararBackup } from './restoreBackup';
+import { sanitizarHistoricoXPImportado } from './urlSecurity';
+
+test('o histórico de XP exportado não perde registros depois do item 5000', () => {
+  const registros = Array.from({ length: 5001 }, (_, i) => ({
+    id: `x${i}`, descricao: 'Teste', pontosXP: 5, data: '2026-12-20T18:00:00Z', origem: 'QUESTAO',
+  }));
+  assert.deepEqual(sanitizarHistoricoXPImportado(registros), registros);
+});
 
 test('aparelho novo não reduz o XP nem apaga o resumo consolidado', () => {
   const remoto = lerProgresso({
