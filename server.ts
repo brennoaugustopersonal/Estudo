@@ -1077,6 +1077,115 @@ app.get('/api/billing/session-status', limitarRotasBilling, async (req: Request,
   }
 });
 
+// Endpoint exclusivo do Admin: cancela assinaturas recorrentes na Stripe ao conceder acesso Permanente (Grátis)
+app.post('/api/admin/cancel-stripe-subscription', limitarRotasBilling, async (req: Request, res: Response) => {
+  const tokenUser = await verificarFirebaseIdToken(req);
+  if (!tokenUser) {
+    return res.status(401).json({ error: 'Autenticação obrigatória.' });
+  }
+  if (!ehAdminEmailServidor(tokenUser.email)) {
+    return res.status(403).json({ error: 'Acesso restrito a administradores.' });
+  }
+
+  const stripeSecretKey = process.env.STRIPE_SECRET_KEY || '';
+  if (!stripeSecretKey) {
+    return res.status(503).json({
+      error: 'STRIPE_SECRET_KEY não configurada no servidor.',
+    });
+  }
+
+  const body = req.body && typeof req.body === 'object' ? (req.body as Record<string, unknown>) : {};
+  const subscriptionIdRaw = typeof body.subscriptionId === 'string' ? body.subscriptionId.trim() : '';
+  const customerIdRaw = typeof body.customerId === 'string' ? body.customerId.trim() : '';
+  const emailRaw = typeof body.email === 'string' ? body.email.trim().toLowerCase() : '';
+
+  const idsParaCancelar = new Set<string>();
+  if (/^sub_[a-zA-Z0-9_]+$/.test(subscriptionIdRaw)) {
+    idsParaCancelar.add(subscriptionIdRaw);
+  }
+
+  try {
+    let customerId = /^cus_[a-zA-Z0-9_]+$/.test(customerIdRaw) ? customerIdRaw : '';
+    if (!customerId && idsParaCancelar.size === 0 && emailRaw) {
+      const buscaResp = await fetch(
+        `https://api.stripe.com/v1/customers?email=${encodeURIComponent(emailRaw)}&limit=1`,
+        { headers: { Authorization: `Bearer ${stripeSecretKey}` } }
+      );
+      if (buscaResp.ok) {
+        const buscaJson = (await buscaResp.json()) as { data?: { id?: string }[] };
+        customerId = buscaJson.data?.[0]?.id || '';
+      }
+    }
+
+    if (customerId) {
+      const subsResp = await fetch(
+        `https://api.stripe.com/v1/subscriptions?customer=${encodeURIComponent(customerId)}&status=all&limit=20`,
+        { headers: { Authorization: `Bearer ${stripeSecretKey}` } }
+      );
+      if (subsResp.ok) {
+        const subsJson = (await subsResp.json()) as {
+          data?: { id?: string; status?: string }[];
+        };
+        for (const sub of subsJson.data || []) {
+          if (
+            sub.id &&
+            /^sub_[a-zA-Z0-9_]+$/.test(sub.id) &&
+            sub.status !== 'canceled' &&
+            sub.status !== 'incomplete_expired'
+          ) {
+            idsParaCancelar.add(sub.id);
+          }
+        }
+      }
+    }
+
+    if (idsParaCancelar.size === 0) {
+      return res.json({
+        ok: true,
+        canceledIds: [],
+        message: 'Nenhuma assinatura recorrente ativa encontrada na Stripe (provável pagamento avulso via Pix ou já cancelada).',
+      });
+    }
+
+    const canceledIds: string[] = [];
+    const falhas: string[] = [];
+
+    for (const subId of idsParaCancelar) {
+      const delResp = await fetch(
+        `https://api.stripe.com/v1/subscriptions/${encodeURIComponent(subId)}`,
+        {
+          method: 'DELETE',
+          headers: { Authorization: `Bearer ${stripeSecretKey}` },
+        }
+      );
+      if (delResp.ok || delResp.status === 404) {
+        canceledIds.push(subId);
+      } else {
+        const errText = await delResp.text().catch(() => '');
+        falhas.push(`${subId} (HTTP ${delResp.status}): ${errText.slice(0, 120)}`);
+      }
+    }
+
+    if (falhas.length > 0) {
+      return res.status(502).json({
+        error: `Falha ao cancelar assinatura(s) na Stripe: ${falhas.join('; ')}`,
+        canceledIds,
+      });
+    }
+
+    return res.json({
+      ok: true,
+      canceledIds,
+      message: `${canceledIds.length} assinatura(s) recorrente(s) cancelada(s) na Stripe.`,
+    });
+  } catch (err: any) {
+    console.error('Erro ao cancelar assinatura Stripe pelo Admin:', err?.message || err);
+    return res.status(502).json({
+      error: 'Erro ao comunicar com a Stripe para cancelar a assinatura recorrente.',
+    });
+  }
+});
+
 // 404 estruturado em JSON para rotas /api/* desconhecidas
 app.use('/api', (_req: Request, res: Response) => {
   res.status(404).json({ error: 'Endpoint da API não encontrado.' });

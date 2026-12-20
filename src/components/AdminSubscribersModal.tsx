@@ -50,7 +50,7 @@ export const AdminSubscribersModal: React.FC<AdminSubscribersModalProps> = ({
   aberto,
   aoFechar,
 }) => {
-  const { isAdmin } = useAuth();
+  const { isAdmin, obterIdToken } = useAuth();
   const [lista, setLista] = useState<AssinaturaRegistro[]>([]);
   const [carregando, setCarregando] = useState(false);
   const [busca, setBusca] = useState('');
@@ -168,10 +168,12 @@ export const AdminSubscribersModal: React.FC<AdminSubscribersModalProps> = ({
 
   const tornarPermanenteGratis = async (sub: AssinaturaRegistro) => {
     const temVinculoStripe =
-      sub.gatewayProvider === 'stripe' || Boolean(sub.gatewaySubscriptionId);
+      sub.gatewayProvider === 'stripe' ||
+      Boolean(sub.gatewaySubscriptionId) ||
+      Boolean(sub.gatewayCustomerId);
     if (temVinculoStripe) {
       const confirmado = window.confirm(
-        `O aluno ${sub.email} possui vínculo com a Stripe. Converter aqui libera acesso permanente no app, mas NÃO cancela cobranças recorrentes na Stripe automaticamente. Cancele também a assinatura no painel da Stripe para interromper futuras cobranças. Deseja continuar?`
+        `O aluno ${sub.email} possui vínculo com a Stripe. Ao continuar, vamos cancelar automaticamente qualquer assinatura recorrente ativa na Stripe e liberar acesso Permanente (Grátis) no app. Deseja continuar?`
       );
       if (!confirmado) return;
     }
@@ -179,18 +181,90 @@ export const AdminSubscribersModal: React.FC<AdminSubscribersModalProps> = ({
     setProcessandoUid(sub.uid);
     setErro(null);
     setSucesso(null);
-    const basePayload = {
+
+    let stripeCanceladoAuto = false;
+    let qtdCanceladasStripe = 0;
+
+    if (temVinculoStripe) {
+      try {
+        const token = await obterIdToken();
+        if (!token) {
+          setErro('Sessão expirada. Faça login novamente para cancelar a assinatura na Stripe.');
+          setProcessandoUid(null);
+          return;
+        }
+        const cancelResp = await fetch('/api/admin/cancel-stripe-subscription', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            Authorization: `Bearer ${token}`,
+          },
+          body: JSON.stringify({
+            subscriptionId: sub.gatewaySubscriptionId || '',
+            customerId: sub.gatewayCustomerId || '',
+            email: sub.email,
+          }),
+        });
+        const cancelJson = (await cancelResp.json().catch(() => ({}))) as {
+          ok?: boolean;
+          canceledIds?: string[];
+          error?: string;
+        };
+        if (!cancelResp.ok || !cancelJson.ok) {
+          const continuarMesmoAssim = window.confirm(
+            `Não foi possível cancelar automaticamente na Stripe (${cancelJson.error || `HTTP ${cancelResp.status}`}). Deseja liberar o acesso Permanente (Grátis) no app mesmo assim e cancelar depois manualmente na Stripe?`
+          );
+          if (!continuarMesmoAssim) {
+            setErro(
+              cancelJson.error ||
+                'Cancelamento automático na Stripe não concluído; operação abortada.'
+            );
+            setProcessandoUid(null);
+            return;
+          }
+        } else {
+          stripeCanceladoAuto = true;
+          qtdCanceladasStripe = Array.isArray(cancelJson.canceledIds)
+            ? cancelJson.canceledIds.length
+            : 0;
+        }
+      } catch (cancelErr) {
+        console.error(cancelErr);
+        const continuarMesmoAssim = window.confirm(
+          'Falha de rede ao cancelar na Stripe. Deseja liberar o acesso Permanente (Grátis) no app mesmo assim e conferir a Stripe manualmente?'
+        );
+        if (!continuarMesmoAssim) {
+          setErro('Falha ao comunicar com a Stripe; operação abortada.');
+          setProcessandoUid(null);
+          return;
+        }
+      }
+    }
+
+    const basePayload: Record<string, unknown> = {
       status: 'active' as const,
       gatewayProvider: 'manual_admin' as const,
       accessUntil: Timestamp.fromDate(DATA_ACESSO_PERMANENTE),
-      notes: temVinculoStripe
-        ? 'Acesso permanente (cortesia admin — conferir cancelamento na Stripe)'
-        : 'Acesso permanente (cortesia admin — sem cobrança)',
+      notes: stripeCanceladoAuto
+        ? qtdCanceladasStripe > 0
+          ? 'Acesso permanente (cortesia admin — recorrência Stripe cancelada automaticamente)'
+          : 'Acesso permanente (cortesia admin — sem recorrência ativa na Stripe)'
+        : temVinculoStripe
+          ? 'Acesso permanente (cortesia admin — conferir cancelamento na Stripe)'
+          : 'Acesso permanente (cortesia admin — sem cobrança)',
       updatedAt: serverTimestamp(),
     };
-    const msgSucesso = temVinculoStripe
-      ? `${sub.email} recebeu acesso permanente no app. Lembrete: cancele a assinatura recorrente no painel da Stripe para interromper futuras cobranças.`
-      : `${sub.email} agora tem acesso permanente gratuito (sem cobrança e sem vencimento).`;
+    if (stripeCanceladoAuto) {
+      basePayload.gatewaySubscriptionId = '';
+    }
+
+    const msgSucesso = stripeCanceladoAuto
+      ? qtdCanceladasStripe > 0
+        ? `${sub.email} agora tem acesso permanente gratuito e ${qtdCanceladasStripe} assinatura(s) recorrente(s) na Stripe foram canceladas automaticamente.`
+        : `${sub.email} agora tem acesso permanente gratuito (nenhuma assinatura recorrente ativa na Stripe).`
+      : temVinculoStripe
+        ? `${sub.email} recebeu acesso permanente no app. Lembrete: confira o cancelamento da assinatura recorrente no painel da Stripe.`
+        : `${sub.email} agora tem acesso permanente gratuito (sem cobrança e sem vencimento).`;
 
     try {
       await updateDoc(doc(db, 'subscriptions', sub.uid), {
