@@ -123,6 +123,8 @@ function agruparPorDisciplina(concurso: Concurso, questoes: Questao[]) {
     idNorm: normalizarTexto(d.id),
   }));
   const porDisciplina = new Map(disciplinas.map(d => [d.id, [] as Questao[]]));
+  // Nos vínculos compartilhados, prefira o bloco específico ao bloco geral.
+  const porEspecificidade = [...disciplinas].sort((a, b) => a.treino.size - b.treino.size);
   const disciplinaPorQuestao = new Map<string, string>();
   const aliases = new Map<string, string | undefined>();
   for (const q of questoes) {
@@ -131,7 +133,7 @@ function agruparPorDisciplina(concurso: Concurso, questoes: Questao[]) {
     if (!porDisciplina.has(id)) {
       const chave = JSON.stringify([q.disciplinaId, q.disciplinaNome]);
       if (!aliases.has(chave)) {
-        const disc = disciplinas.find(d => d.treino.has(q.disciplinaId))
+        const disc = porEspecificidade.find(d => d.treino.has(q.disciplinaId))
           ?? disciplinas.find(d => questaoPertenceDisciplina(q, d.id, d.nomeNorm, d.idNorm));
         aliases.set(chave, disc?.id);
       }

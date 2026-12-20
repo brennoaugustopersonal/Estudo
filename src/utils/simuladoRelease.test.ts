@@ -42,6 +42,17 @@ test('PM-PI: aceita as disciplinas vinculadas no edital mesmo com nomes diferent
   assert.deepEqual(new Set(resultado.questoes.map(q => q.id)), new Set(questoes.map(q => q.id)));
 });
 
+test('PF: vínculos compartilhados alimentam as cotas específicas e não inflam Português', () => {
+  const resultado = montarSimuladoAdaptativo({
+    concurso: pf, tentativas: [], questoes: QUESTOES_DATA, totalDesejado: 30,
+  });
+  for (const id of ['pf-direito-publico-bloco1', 'pf-rlm-bloco1', 'portugues']) {
+    assert.ok(resultado.distribuicao.some(d => d.disciplinaId === id && d.cotaQuestoes > 0), id);
+  }
+  assert.ok(resultado.questoes.some(q => ['constitucional', 'dir-administrativo'].includes(q.disciplinaId)));
+  assert.equal(new Set(resultado.questoes.map(q => q.id)).size, 30);
+});
+
 test('o adaptativo da PF restringe banca, formato, concurso e disciplina, inclusive na reposição', () => {
   const q = {
     ...pcma.questoes[0],
