@@ -184,6 +184,7 @@ interface AppContextType {
   alternarFavorito: (questaoId: string) => void;
   anotacoesQuestoes: Record<string, string>;
   salvarAnotacaoQuestao: (questaoId: string, anotacao: string) => void;
+  salvarPendencias: () => void;
   exportarDadosJson: () => string;
   importarDadosJson: (jsonString: string) => boolean;
   reiniciarProgresso: () => void;
@@ -1418,6 +1419,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode; uid: string }> =
         alternarFavorito,
         anotacoesQuestoes,
         salvarAnotacaoQuestao,
+        salvarPendencias: () => pendente.current?.(),
         exportarDadosJson,
         importarDadosJson,
         reiniciarProgresso,

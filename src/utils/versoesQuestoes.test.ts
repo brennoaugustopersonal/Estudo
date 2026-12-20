@@ -31,6 +31,9 @@ test('backup antigo mantém tentativas e notas separadas, mas recupera favoritos
   assert.equal(dados.tentativas[0].questaoId, antiga);
   assert.deepEqual({ ...dados.anotacoesQuestoes }, notas);
   assert.deepEqual(vinculos.notasAnteriores(dados.anotacoesQuestoes), [antiga]);
+  assert.deepEqual(vinculos.notasAnteriores({}, antiga), [antiga]);
+  assert.deepEqual(vinculos.notasAnteriores({}, null), []);
+  assert.deepEqual(vinculos.notasAnteriores({}, nova), []);
   assert.deepEqual(dados.questoesFavoritas, [...ids.map(id => `${id}-v2`), 'recorte-1']);
   assert.deepEqual(lerProgresso(backup).questoesFavoritas, dados.questoesFavoritas);
   assert.equal(dados.itensRevisao[0].questaoId, nova);

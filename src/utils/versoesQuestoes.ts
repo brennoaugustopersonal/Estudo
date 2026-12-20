@@ -14,8 +14,12 @@ export function vinculosDeEstudo(versoes: Record<string, string>) {
       }
       return [...fila.values()];
     },
-    notasAnteriores: (notas: Record<string, string>) =>
-      Object.keys(notas).filter(id => atual(id) !== id && notas[id].trim()),
+    notasAnteriores(notas: Record<string, string>, emEdicao: string | null = null) {
+      const ids = Object.keys(notas).filter(id => atual(id) !== id && notas[id].trim());
+      // Apagar para reescrever não deve desmontar o campo que ainda está em foco.
+      if (emEdicao && atual(emEdicao) !== emEdicao && !ids.includes(emEdicao)) ids.push(emEdicao);
+      return ids.sort();
+    },
   };
 }
 

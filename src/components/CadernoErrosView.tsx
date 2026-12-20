@@ -28,6 +28,8 @@ export const CadernoErrosView: React.FC = () => {
     registrarTentativa,
     anotacoesQuestoes,
     salvarAnotacaoQuestao,
+    salvarPendencias,
+    erroPersistencia,
     concursoAtivo,
   } = useApp();
 
@@ -37,9 +39,12 @@ export const CadernoErrosView: React.FC = () => {
   const [questaoRefazendoId, setQuestaoRefazendoId] = useState<string | null>(null);
   const [respostaRefazer, setRespostaRefazer] = useState<string>('');
   const [feedbackRefazer, setFeedbackRefazer] = useState<{ acertou: boolean; explicacao: string } | null>(null);
-  const [anotacoesLocais, setAnotacoesLocais] = useState<Record<string, string>>(anotacoesQuestoes || {});
+  const [notaAnteriorEmEdicao, setNotaAnteriorEmEdicao] = useState<string | null>(null);
   const [notaSalvaId, setNotaSalvaId] = useState<string | null>(null);
-  const notasAnteriores = useMemo(() => vinculos.notasAnteriores(anotacoesQuestoes), [anotacoesQuestoes]);
+  const notasAnteriores = useMemo(
+    () => vinculos.notasAnteriores(anotacoesQuestoes, notaAnteriorEmEdicao),
+    [anotacoesQuestoes, notaAnteriorEmEdicao]
+  );
 
   // Identifica questões erradas ou respondidas por chute
   const { idsErros, modoExemplo } = useMemo(() => {
@@ -116,8 +121,7 @@ export const CadernoErrosView: React.FC = () => {
   }, [questoesNoCaderno, filtroDisciplina, filtroCausa, termoBusca, tentativas]);
 
   const handleSalvarAnotacao = (questaoId: string) => {
-    const texto = anotacoesLocais[questaoId] ?? (anotacoesQuestoes[questaoId] || '');
-    salvarAnotacaoQuestao(questaoId, texto);
+    salvarPendencias();
     setNotaSalvaId(questaoId);
     setTimeout(() => {
       setNotaSalvaId((atual) => (atual === questaoId ? null : atual));
@@ -236,14 +240,15 @@ export const CadernoErrosView: React.FC = () => {
               {id}
               <textarea
                 className="mt-1 block w-full rounded-lg border border-slate-300 bg-transparent p-3 text-sm"
-                value={anotacoesLocais[id] ?? anotacoesQuestoes[id]}
-                onChange={e => {
-                  const texto = e.target.value;
-                  setAnotacoesLocais(prev => ({ ...prev, [id]: texto }));
+                value={anotacoesQuestoes[id] ?? ''}
+                onFocus={() => setNotaAnteriorEmEdicao(id)}
+                onChange={e => salvarAnotacaoQuestao(id, e.target.value)}
+                onBlur={() => {
+                  setNotaAnteriorEmEdicao(null);
+                  handleSalvarAnotacao(id);
                 }}
-                onBlur={() => handleSalvarAnotacao(id)}
               />
-              {notaSalvaId === id && <span role="status">Nota salva no dispositivo.</span>}
+              {notaSalvaId === id && <span role="status">{erroPersistencia || 'Nota salva no dispositivo.'}</span>}
             </label>
           ))}
         </section>
@@ -324,7 +329,7 @@ export const CadernoErrosView: React.FC = () => {
           </div>
         ) : (
           questoesFiltradas.map((questao, idx) => {
-            const anotacao = anotacoesLocais[questao.id] ?? (anotacoesQuestoes[questao.id] || '');
+            const anotacao = anotacoesQuestoes[questao.id] ?? '';
             const tentativaRecente = tentativas.find((t) => t.questaoId === questao.id);
             const estaRefazendo = questaoRefazendoId === questao.id;
 
@@ -521,10 +526,7 @@ export const CadernoErrosView: React.FC = () => {
                   <textarea
                     rows={2}
                     value={anotacao}
-                    onChange={(e) => {
-                      const novo = e.target.value;
-                      setAnotacoesLocais((prev) => ({ ...prev, [questao.id]: novo }));
-                    }}
+                    onChange={e => salvarAnotacaoQuestao(questao.id, e.target.value)}
                     onBlur={() => handleSalvarAnotacao(questao.id)}
                     placeholder="Escreva aqui o porquê de ter errado e a regra mnemônica para não esquecer mais..."
                     className="w-full p-2.5 text-xs rounded-lg border border-orange-200 focus:outline-none focus:ring-1 focus:ring-orange-600 bg-white leading-relaxed print:border-b print:border-slate-300 dark:border-orange-500/35 dark:bg-[#0b0b0f]"
@@ -532,7 +534,7 @@ export const CadernoErrosView: React.FC = () => {
 
                   <div className="flex items-center justify-between gap-2 print:hidden">
                     <span className="text-[11px] font-medium text-emerald-700 dark:text-emerald-300" role="status">
-                      {notaSalvaId === questao.id ? 'Nota salva no dispositivo.' : ''}
+                      {notaSalvaId === questao.id ? erroPersistencia || 'Nota salva no dispositivo.' : ''}
                     </span>
                     <button
                       type="button"
