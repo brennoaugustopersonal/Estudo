@@ -434,8 +434,8 @@ export const EditalMatrixView: React.FC = () => {
                             });
                           } else {
                             abrirQuestoesComFiltro({
+                              concursoId: concursoAtivo.id,
                               disciplinaId: passo.questoesDisciplinaId || passo.disciplinaId,
-                              busca: passo.topicoNome,
                             });
                           }
                         }}
