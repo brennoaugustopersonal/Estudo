@@ -137,8 +137,8 @@ test('banco de questões supera 15.000 itens únicos, sem duplicação de ID ou 
   }
   assert.equal(
     mapaDisciplinas.size,
-    30,
-    `Esperado exatamente 30 disciplinas canônicas nas questões, encontrado ${mapaDisciplinas.size}`
+    33,
+    `Esperado exatamente 33 disciplinas canônicas nas questões, encontrado ${mapaDisciplinas.size}`
   );
   const nomesDisciplinas = Array.from(mapaDisciplinas.values());
   assert.equal(

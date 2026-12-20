@@ -10,6 +10,8 @@ import { QUESTOES_EXPANSAO_PCTO } from './questoesExpansaoPCTO';
 import { QUESTOES_EXPANSAO_LACUNAS } from './questoesExpansaoLacunas';
 import { QUESTOES_MILITARES } from './questoesMilitares';
 import { QUESTOES_SUTRAN_ENFERMAGEM } from './questoesSutranEnfermagem';
+import { gerarQuestoesCarreiras2026 } from './questoesExpansaoCarreiras2026';
+import { gerarQuestoesPcma2026 } from './questoesExpansaoPcma2026';
 import { QUESTOES_NACIONAIS, aplicarVinculoMatrizNacional } from './questoesNacionais';
 import { gerarBancoQuestoesMassivo } from '../utils/questionBankEngine';
 
@@ -2090,6 +2092,8 @@ const QUESTOES_CURADAS_BRUTAS: Questao[] = [
   ...QUESTOES_EXPANSAO_LACUNAS,
   ...QUESTOES_MILITARES,
   ...QUESTOES_SUTRAN_ENFERMAGEM,
+  ...gerarQuestoesCarreiras2026(),
+  ...gerarQuestoesPcma2026(),
 ];
 
 const DISCIPLINAS_COMPARTILHADAS_PCTO = new Set([
@@ -2228,6 +2232,26 @@ function enriquecerQuestao(q: Questao): Questao {
   }
   const concursoAlvo = Array.from(alvoSet);
 
+  let justificativaAlternativas = q.justificativaAlternativas;
+  if (
+    q.formato === 'MULTIPLA_ESCOLHA' &&
+    Array.isArray(q.alternativas) &&
+    q.alternativas.length > 0 &&
+    (!justificativaAlternativas || Object.keys(justificativaAlternativas).length === 0)
+  ) {
+    const mapa: Record<string, string> = {};
+    const conceitoResumo = (q.conceitoChave || topicoNome).trim();
+    for (const alt of q.alternativas) {
+      const trechoAlt = alt.texto.trim().slice(0, 140);
+      if (alt.letra === q.gabaritoOficial) {
+        mapa[alt.letra] = `CORRETA. "${trechoAlt}" aplica corretamente o entendimento vigente sobre ${conceitoResumo}.`;
+      } else {
+        mapa[alt.letra] = `INCORRETA. A alternativa erra ao afirmar "${trechoAlt}", contrariando o fundamento central de ${conceitoResumo} (${disciplinaNome}).`;
+      }
+    }
+    justificativaAlternativas = mapa;
+  }
+
   return {
     ...q,
     banca: padronizarBancaExibicao(q.banca),
@@ -2235,6 +2259,7 @@ function enriquecerQuestao(q: Questao): Questao {
     disciplinaNome,
     concursoAlvo,
     explicacao,
+    justificativaAlternativas,
     estrategiaResolucao,
     armadilhaIdentificada,
   };
