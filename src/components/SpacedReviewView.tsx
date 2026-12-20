@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { useApp } from '../context/AppContext';
 import { obterDataChaveLocal } from '../utils/engagementEngine';
-import { buscarQuestaoCaderno } from '../utils/revisaoCadernos';
+import { buscarQuestaoCaderno, revisoesDisponiveis } from '../utils/revisaoCadernos';
 import { obterProximaDataRevisaoFormatada } from '../utils/studyAnalytics';
 import { QuestionExplanation } from './QuestionExplanation';
 import { RotateCw, CheckCircle2, Calendar } from 'lucide-react';
@@ -23,11 +23,13 @@ export const SpacedReviewView: React.FC = () => {
   );
 
   const treino = !itensPendentes.length && antecipada !== null;
-  const itensExibidos = treino ? itensOrdenados : itensPendentes;
+  const banco = React.useMemo(() => new Map(todasQuestoes.map(q => [q.id, q])), [todasQuestoes]);
+  const fila = treino ? itensOrdenados : itensPendentes;
+  const itensExibidos = revisoesDisponiveis(fila, banco);
   const indiceSeguro = treino ? antecipada : 0;
   const itemAtual = itensExibidos[indiceSeguro];
   const questaoAssociada = itemAtual
-    ? todasQuestoes.find((q) => q.id === itemAtual.questaoId) ?? buscarQuestaoCaderno(itemAtual.questaoId)
+    ? banco.get(itemAtual.questaoId) ?? buscarQuestaoCaderno(itemAtual.questaoId)
     : null;
   const tipoErroRecente = questaoAssociada
     ? tentativas.find((t) => t.questaoId === questaoAssociada.id)?.tipoErro
@@ -120,6 +122,9 @@ export const SpacedReviewView: React.FC = () => {
       )}
 
       {/* Cartão de Revisão Ativa */}
+      {!bancoQuestoesCarregando && fila.length > itensExibidos.length && (
+        <p role="status">Itens indisponíveis: {fila.length - itensExibidos.length}. A fila pulou esses itens sem alterar o histórico. Restaure os recortes pelo backup.</p>
+      )}
       {bancoQuestoesCarregando ? <p role="status">Carregando questões…</p> : questaoAssociada && itemAtual ? (
         <div className="bg-white border border-slate-200 rounded-xl p-6 shadow-xs max-w-3xl mx-auto space-y-6 dark:bg-[#0b0b0f] dark:border-[#1b1b22]">
           <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-100 text-xs text-slate-500 dark:border-[#1b1b22] dark:text-[#9898a6]">
@@ -229,8 +234,8 @@ export const SpacedReviewView: React.FC = () => {
             </div>
           )}
         </div>
-      ) : itemAtual ? (
-        <p role="status">Questão indisponível. Seu histórico foi preservado. Recarregue a página ou restaure o recorte pelo backup.</p>
+      ) : fila.length ? (
+        <button type="button" className="min-h-11 underline" onClick={() => setAbaAtiva('questoes')}>Praticar outras questões</button>
       ) : (
         <div className="bg-white border border-slate-200 rounded-xl p-8 text-center space-y-3 max-w-md mx-auto dark:bg-[#0b0b0f] dark:border-[#1b1b22]">
           <CheckCircle2 className="w-10 h-10 text-emerald-600 mx-auto dark:text-emerald-300" />

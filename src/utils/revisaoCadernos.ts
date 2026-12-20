@@ -13,3 +13,7 @@ for (const caderno of CADERNOS_COMPLETOS_DATA) {
 export function buscarQuestaoCaderno(id: string) {
   return porId.get(id);
 }
+
+export function revisoesDisponiveis<T extends { questaoId: string }>(itens: T[], banco: Map<string, Questao>) {
+  return itens.filter(item => banco.has(item.questaoId) || porId.has(item.questaoId));
+}
