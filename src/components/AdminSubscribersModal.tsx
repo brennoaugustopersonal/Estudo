@@ -185,7 +185,7 @@ export const AdminSubscribersModal: React.FC<AdminSubscribersModalProps> = ({
     let stripeCanceladoAuto = false;
     let qtdCanceladasStripe = 0;
 
-    if (temVinculoStripe) {
+    if (temVinculoStripe || Boolean(sub.email)) {
       try {
         const token = await obterIdToken();
         if (!token) {
@@ -210,9 +210,10 @@ export const AdminSubscribersModal: React.FC<AdminSubscribersModalProps> = ({
           canceledIds?: string[];
           error?: string;
         };
-        if (!cancelResp.ok || !cancelJson.ok) {
+        const stripeNaoConfiguradaSemVinculo = !temVinculoStripe && cancelResp.status === 503;
+        if (!stripeNaoConfiguradaSemVinculo && (!cancelResp.ok || !cancelJson.ok)) {
           const continuarMesmoAssim = window.confirm(
-            `Não foi possível cancelar automaticamente na Stripe (${cancelJson.error || `HTTP ${cancelResp.status}`}). Deseja liberar o acesso Permanente (Grátis) no app mesmo assim e cancelar depois manualmente na Stripe?`
+            `Não foi possível verificar/cancelar automaticamente na Stripe (${cancelJson.error || `HTTP ${cancelResp.status}`}). Deseja liberar o acesso Permanente (Grátis) no app mesmo assim e conferir depois manualmente na Stripe?`
           );
           if (!continuarMesmoAssim) {
             setErro(
@@ -222,7 +223,7 @@ export const AdminSubscribersModal: React.FC<AdminSubscribersModalProps> = ({
             setProcessandoUid(null);
             return;
           }
-        } else {
+        } else if (cancelResp.ok && cancelJson.ok) {
           stripeCanceladoAuto = true;
           qtdCanceladasStripe = Array.isArray(cancelJson.canceledIds)
             ? cancelJson.canceledIds.length
@@ -231,7 +232,7 @@ export const AdminSubscribersModal: React.FC<AdminSubscribersModalProps> = ({
       } catch (cancelErr) {
         console.error(cancelErr);
         const continuarMesmoAssim = window.confirm(
-          'Falha de rede ao cancelar na Stripe. Deseja liberar o acesso Permanente (Grátis) no app mesmo assim e conferir a Stripe manualmente?'
+          'Falha de rede ao verificar/cancelar na Stripe. Deseja liberar o acesso Permanente (Grátis) no app mesmo assim e conferir a Stripe manualmente?'
         );
         if (!continuarMesmoAssim) {
           setErro('Falha ao comunicar com a Stripe; operação abortada.');
