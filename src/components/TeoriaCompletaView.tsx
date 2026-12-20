@@ -2,6 +2,7 @@ import React, { useState, useMemo, useEffect, useRef } from 'react';
 import { TEORIA_COMPLETA_DATA, ModuloDisciplinaTeoria } from '../data/teoriaCompleta';
 import { useApp } from '../context/AppContext';
 import { buscarTopicosTeoriaGlobal } from '../utils/studyAnalytics';
+import { topicosTeoriaDoEdital } from '../utils/editalLinks';
 import { enriquecerTopicoTeoria } from '../utils/teoriaEnrichment';
 import {
   gerarCamadasDidaticasTopico,
@@ -41,22 +42,30 @@ export const TeoriaCompletaView: React.FC = () => {
     topicosEstudados,
     adicionarXP,
     setQuestaoFocadaId,
+    todasQuestoes,
+    bancoQuestoesCarregando,
     teoriaPreset,
     setTeoriaPreset,
     abrirQuestoesComFiltro,
     abrirLeiSecaComFiltro,
   } = useApp();
 
-  const primeiraDisciplinaDoConcurso = useMemo(
-    () => TEORIA_COMPLETA_DATA.find((d) => d.concursosAlvo.includes(concursoAtivo.id)) || TEORIA_COMPLETA_DATA[0],
-    [concursoAtivo.id]
-  );
+  const topicosEdital = useMemo(() => topicosTeoriaDoEdital(concursoAtivo), [concursoAtivo]);
+  const disciplinasEdital = useMemo(() => {
+    const porId = new Map(TEORIA_COMPLETA_DATA.map((modulo) => [modulo.id, modulo]));
+    return Array.from(topicosEdital.keys()).flatMap((id) => porId.get(id) ?? []);
+  }, [topicosEdital]);
+  const primeiraDisciplinaDoConcurso = disciplinasEdital[0] ?? TEORIA_COMPLETA_DATA[0];
+  const primeiroTopico = (modulo: ModuloDisciplinaTeoria) =>
+    modulo.topicos.find((topico) => topicosEdital.get(modulo.id)?.has(topico.id)) ?? modulo.topicos[0];
 
+  const [verTodas, setVerTodas] = useState(false);
+  const [avisoAula, setAvisoAula] = useState('');
   const [disciplinaAtivaId, setDisciplinaAtivaId] = useState<string>(
     teoriaPreset?.moduloId || primeiraDisciplinaDoConcurso.id
   );
   const [topicoAtivoId, setTopicoAtivoId] = useState<string>(
-    teoriaPreset?.topicoId || primeiraDisciplinaDoConcurso.topicos[0].id
+    teoriaPreset?.topicoId || primeiroTopico(primeiraDisciplinaDoConcurso).id
   );
   const [termoBusca, setTermoBusca] = useState<string>('');
   const [camadaDidatica, setCamadaDidatica] = useState<CamadaDidaticaId>('COMPLETA');
@@ -76,29 +85,36 @@ export const TeoriaCompletaView: React.FC = () => {
   useEffect(() => {
     if (teoriaPreset) {
       const mod = TEORIA_COMPLETA_DATA.find((d) => d.id === teoriaPreset.moduloId);
-      if (mod) {
-        setDisciplinaAtivaId(mod.id);
-        const top = teoriaPreset.topicoId
-          ? mod.topicos.find((t) => t.id === teoriaPreset.topicoId)
-          : mod.topicos[0];
-        setTopicoAtivoId((top || mod.topicos[0]).id);
-        setTermoBusca('');
-      }
+      const destino = mod ?? primeiraDisciplinaDoConcurso;
+      const top = destino.topicos.find((t) => t.id === teoriaPreset.topicoId);
+      setDisciplinaAtivaId(destino.id);
+      setTopicoAtivoId((top ?? primeiroTopico(destino)).id);
+      setAvisoAula(!mod || (teoriaPreset.topicoId && !top)
+        ? 'A aula solicitada está indisponível. Abrimos uma aula de referência.'
+        : '');
+      setTermoBusca('');
       setTeoriaPreset(null);
     }
   }, [teoriaPreset, setTeoriaPreset]);
 
   // Ao trocar de carreira manualmente, seleciona a primeira matéria prioritária
   useEffect(() => {
+    setVerTodas(false);
     if (!teoriaPreset) {
+      setTermoBusca('');
+      setAvisoAula('');
       setDisciplinaAtivaId(primeiraDisciplinaDoConcurso.id);
-      setTopicoAtivoId(primeiraDisciplinaDoConcurso.topicos[0].id);
+      setTopicoAtivoId(primeiroTopico(primeiraDisciplinaDoConcurso).id);
     }
   }, [concursoAtivo.id]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const disciplinaAtual: ModuloDisciplinaTeoria = useMemo(() => {
     return TEORIA_COMPLETA_DATA.find((d) => d.id === disciplinaAtivaId) || TEORIA_COMPLETA_DATA[0];
   }, [disciplinaAtivaId]);
+
+  const disciplinasVisiveis = verTodas || !disciplinasEdital.length
+    ? TEORIA_COMPLETA_DATA
+    : topicosEdital.has(disciplinaAtual.id) ? disciplinasEdital : [disciplinaAtual, ...disciplinasEdital];
 
   const topicoBruto = useMemo(() => {
     const topico = disciplinaAtual.topicos.find((t) => t.id === topicoAtivoId);
@@ -143,19 +159,40 @@ export const TeoriaCompletaView: React.FC = () => {
     }
   };
 
+  const treino = useMemo(() => {
+    const vinculadas = new Set(topicoAtual.treinoPorDisciplina ? [] : topicoAtual.questoesRelacionadasIds);
+    const relacionadas = todasQuestoes.filter((q) => q.topicoId === topicoAtual.id || vinculadas.has(q.id));
+    const questao = relacionadas.find((q) => q.concursoAlvo.includes(concursoAtivo.id)) ?? relacionadas[0];
+    if (questao) {
+      return {
+        questaoId: questao.id,
+        rotulo: questao.concursoAlvo.includes(concursoAtivo.id) ? 'Questão relacionada' : 'Questão relacionada de outra carreira',
+      };
+    }
+    const disciplina = todasQuestoes.filter((q) => q.disciplinaId === topicoAtual.questoesDisciplinaId);
+    if (!disciplina.length) return undefined;
+    const daCarreira = disciplina.some((q) => q.concursoAlvo.includes(concursoAtivo.id));
+    return {
+      daCarreira,
+      rotulo: `Treino geral · ${disciplina[0].disciplinaNome}${daCarreira ? '' : ' (todas as carreiras)'}`,
+    };
+  }, [topicoAtual, todasQuestoes, concursoAtivo.id]);
+
   const handleIrParaQuestoes = () => {
-    if (topicoAtual.questoesRelacionadasIds && topicoAtual.questoesRelacionadasIds.length > 0) {
-      setQuestaoFocadaId(topicoAtual.questoesRelacionadasIds[0]);
+    if (!treino) return;
+    if (treino.questaoId) {
+      setQuestaoFocadaId(treino.questaoId);
       setAbaAtiva('questoes');
       return;
     }
     abrirQuestoesComFiltro({
-      concursoId: 'TODOS',
+      concursoId: treino.daCarreira ? concursoAtivo.id : 'TODOS',
       disciplinaId: topicoAtual.questoesDisciplinaId,
     });
   };
 
   const handleSelecionarTopico = (topicoId: string, novaDisciplinaId?: string) => {
+    setAvisoAula('');
     if (novaDisciplinaId) {
       setDisciplinaAtivaId(novaDisciplinaId);
     }
@@ -215,24 +252,32 @@ export const TeoriaCompletaView: React.FC = () => {
             <Layers className="w-3.5 h-3.5 text-slate-600" /> Selecione a Matéria para Estudo Completo:
           </span>
           <div className="flex items-center gap-2 text-[11px] text-slate-500">
-            <span className="inline-flex items-center gap-1.5">
-              <span className="w-2 h-2 rounded-full bg-emerald-500 inline-block" aria-hidden="true" />
-              No edital {concursoAtivo.sigla}
-            </span>
+            <span>{disciplinasEdital.length} matérias vinculadas a {concursoAtivo.sigla}</span>
+            {disciplinasEdital.length > 0 && (
+              <button
+                type="button"
+                aria-expanded={verTodas}
+                onClick={() => setVerTodas((atual) => !atual)}
+                className="font-semibold text-indigo-700 underline px-2 py-2 cursor-pointer"
+              >
+                {verTodas ? 'Priorizar edital' : 'Ver todas'}
+              </button>
+            )}
           </div>
         </div>
 
         <div className="flex flex-wrap items-center gap-1.5">
-          {TEORIA_COMPLETA_DATA.map((disc) => {
+          {disciplinasVisiveis.map((disc) => {
             const ativa = disc.id === disciplinaAtual.id;
-            const pertenceAoConcurso = disc.concursosAlvo.includes(concursoAtivo.id);
+            const pertenceAoConcurso = topicosEdital.has(disc.id);
             return (
               <button
                 key={disc.id}
                 type="button"
                 onClick={() => {
                   setDisciplinaAtivaId(disc.id);
-                  setTopicoAtivoId(disc.topicos[0].id);
+                  setTopicoAtivoId(primeiroTopico(disc).id);
+                  setAvisoAula('');
                   setTermoBusca('');
                 }}
                 className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-colors cursor-pointer inline-flex items-center gap-1.5 ${
@@ -255,6 +300,14 @@ export const TeoriaCompletaView: React.FC = () => {
           })}
         </div>
       </div>
+
+      {avisoAula && <p role="status" className="text-xs">{avisoAula}</p>}
+      {!topicosEdital.get(disciplinaAtual.id)?.has(topicoAtual.id) && (
+        <p className="text-xs">Aula complementar, sem vínculo direto com o edital selecionado.</p>
+      )}
+      {!topicosEdital.get(disciplinaAtual.id)?.has(topicoAtual.id) && (
+        <p className="text-xs text-slate-600">Aula complementar sem vínculo direto com o edital de {concursoAtivo.sigla}.</p>
+      )}
 
       {/* Layout Split: Navegação Lateral + Manual Escrito Completo */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
@@ -909,7 +962,7 @@ export const TeoriaCompletaView: React.FC = () => {
                   className="px-3.5 py-2 text-xs font-semibold text-indigo-800 bg-indigo-50 hover:bg-indigo-100 border border-indigo-200 rounded-lg transition-colors inline-flex items-center gap-1.5 cursor-pointer"
                 >
                   <Scale className="w-3.5 h-3.5" />
-                  <span>Ver na Lei Seca Grifada</span>
+                  <span>{topicoAtual.leiSecaBusca ? 'Buscar na Lei Seca' : 'Abrir diploma de referência'}</span>
                 </button>
               )}
             </div>
@@ -927,11 +980,12 @@ export const TeoriaCompletaView: React.FC = () => {
               )}
               <button
                 type="button"
+                disabled={!treino}
                 onClick={handleIrParaQuestoes}
                 className="px-4 py-2 text-xs font-bold text-white bg-slate-900 hover:bg-slate-800 rounded-lg transition-colors inline-flex items-center gap-2 cursor-pointer shadow-xs"
               >
                 <HelpCircle className="w-3.5 h-3.5" />
-                <span>Resolver Questões deste Assunto</span>
+                <span>{treino?.rotulo ?? (bancoQuestoesCarregando ? 'Carregando questões…' : 'Sem questões disponíveis')}</span>
                 <ArrowRight className="w-3.5 h-3.5" />
               </button>
             </div>

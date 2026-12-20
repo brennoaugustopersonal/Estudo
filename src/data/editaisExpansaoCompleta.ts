@@ -121,7 +121,7 @@ const DISCIPLINAS_EXTRAS_POR_CONCURSO: Record<string, DisciplinaEdital[]> = {
           justificativaPrioridade: 'Disciplina oficial do Bloco I da PRF.',
           teoriaModuloId: 'etica-geopolitica-prf',
           teoriaTopicoId: 'geopolitica-brasileira-fronteiras-prf',
-          questoesDisciplinaId: 'geohistoria-imperatriz',
+          questoesDisciplinaId: 'direitos-humanos',
         },
       ],
     },

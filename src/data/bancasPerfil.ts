@@ -42,7 +42,7 @@ export type BancaPerfilKey =
   | 'iades'
   | 'consulplan';
 
-export const PERFIS_BANCAS: Record<BancaPerfilKey, PerfilBanca> = {
+const PERFIS_CADASTRADOS: Record<BancaPerfilKey, PerfilBanca> = {
   cebraspe: {
     id: 'cebraspe',
     nome: 'Centro Brasileiro de Pesquisa em Avaliação e Seleção e de Promoção de Eventos',
@@ -747,3 +747,22 @@ export const PERFIS_BANCAS: Record<BancaPerfilKey, PerfilBanca> = {
     ],
   },
 };
+
+// Mantém as estimativas legadas separadas do que pode ser apresentado como frequência medida.
+export const PERFIS_BANCAS = Object.fromEntries(
+  Object.entries(PERFIS_CADASTRADOS).map(([id, perfil]) => [id, {
+    ...perfil,
+    incidenciaSituacoesHipoteticas: `Referência qualitativa · ${perfil.incidenciaSituacoesHipoteticas.split(' (~')[0]}`,
+    estruturaDistratores: perfil.estruturaDistratores.map((item) => ({
+      ...item,
+      incidenciaAmostra: 'Sem amostra validada',
+    })),
+  }])
+) as Record<BancaPerfilKey, PerfilBanca>;
+
+export function resolverPerfilBanca(id: string): BancaPerfilKey | undefined {
+  const chave = id.toLowerCase().trim();
+  if (chave === 'exercito') return 'decex';
+  if (chave === 'fab') return 'depens';
+  return Object.hasOwn(PERFIS_BANCAS, chave) ? chave as BancaPerfilKey : undefined;
+}

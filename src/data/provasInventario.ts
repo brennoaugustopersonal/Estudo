@@ -1,6 +1,6 @@
 import { ProvaInventario } from '../types';
 
-export const PROVAS_INVENTARIO: ProvaInventario[] = [
+const PROVAS_CATALOGADAS: ProvaInventario[] = [
   {
     id: 'prova-pcma-2017-investigador',
     concursoId: 'pcma-investigador',
@@ -129,7 +129,7 @@ export const PROVAS_INVENTARIO: ProvaInventario[] = [
     id: 'prova-cebraspe-pcdf-2021',
     concursoId: 'pcma-investigador',
     instituicao: 'Polícia Civil do Distrito Federal (PCDF)',
-    cargo: 'Agente de Polícia (Oficial Investigador equivalente)',
+    cargo: 'Agente de Polícia',
     ano: 2021,
     dataAplicacao: '22/08/2021',
     banca: 'CEBRASPE / CESPE',
@@ -157,7 +157,7 @@ export const PROVAS_INVENTARIO: ProvaInventario[] = [
       'Item 12 (Português - crase antes de pronome relativo "que" alterado de Certo para Errado)',
     ],
     observacoes:
-      'Utilizada para enriquecer o banco de estilo CEBRASPE em segurança pública dos últimos 15 anos, refletindo a aplicação do Pacote Anticrime (Lei 13.964/19).',
+      'Os treinos de cadeia de custódia foram desvinculados dos itens 92 e 94. No caderno, esses itens tratam de documentação de biblioteca de funções e compressão de dados.',
   },
   {
     id: 'prova-cebraspe-prf-2021',
@@ -327,7 +327,7 @@ export const PROVAS_INVENTARIO: ProvaInventario[] = [
     anulacoesIdentificadas: [],
     alteracoesGabarito: [],
     observacoes:
-      'Estrutura oficial em 3 blocos (60 + 36 + 24 itens) com redação dissertativa de até 30 linhas sobre segurança pública e tecnologia.',
+      'O cadastro descreve três blocos (60 + 36 + 24 itens). Os 24 itens analisados são uma contagem do inventário, sem certificação de questões no banco de prática.',
   },
   {
     id: 'prova-cebraspe-pf-agente-2018',
@@ -969,3 +969,9 @@ export const PROVAS_INVENTARIO: ProvaInventario[] = [
   },
 ];
 
+export const PROVAS_INVENTARIO: ProvaInventario[] = PROVAS_CATALOGADAS.map((prova) => ({
+  ...prova,
+  observacoes: `Análise declarada no catálogo, independente do banco de treino. Confira versão, gabarito e recursos na banca. ${prova.observacoes}`,
+  anulacoesIdentificadas: prova.anulacoesIdentificadas.map((item) => `A conferir · ${item}`),
+  alteracoesGabarito: prova.alteracoesGabarito.map((item) => `A conferir · ${item}`),
+}));

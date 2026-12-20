@@ -2,9 +2,11 @@ import type { Concurso, Questao, TentativaRegistro } from '../types';
 import type { MapaEditalVerticalizado } from '../types/autonomy';
 import {
   calcularEstatisticasEditalVerticalizado,
+  disciplinasDeTreino,
   gerarChaveSubitemEdital,
   resolverLinksTopicoEdital,
 } from './editalLinks';
+import { resolverPerfilBanca } from '../data/bancasPerfil';
 import { normalizarNomeBanca } from './examClipper';
 
 export interface EstatisticaDisciplinaBanca {
@@ -105,7 +107,7 @@ const ALIASES_BANCA: Record<string, string[]> = {
   aocp: ['aocp', 'instituto aocp'],
   fundatec: ['fundatec'],
   selecon: ['selecon'],
-  fsadu: ['fsadu', 'sousa andrade'],
+  fsadu: ['fsadu', 'sousa andrade', 'sousandrade'],
   uema: ['uema', 'paes'],
   nucepe: ['nucepe'],
   decex: ['decex', 'esa', 'espcex', 'exercito'],
@@ -118,10 +120,12 @@ const ALIASES_BANCA: Record<string, string[]> = {
 };
 
 export function questaoPertenceABanca(questao: Questao, bancaId: string): boolean {
-  const chave = normalizarTexto(bancaId);
-  const aliases = ALIASES_BANCA[chave] || [chave];
-  const bancaQ = normalizarTexto(questao.banca || '');
-  return aliases.some((alias) => bancaQ === alias || bancaQ.includes(alias));
+  const chave = resolverPerfilBanca(bancaId) ?? normalizarTexto(bancaId);
+  if (!chave) return false;
+  const aliases = Object.hasOwn(ALIASES_BANCA, chave) ? ALIASES_BANCA[chave] : [chave];
+  // O solver atribui DECEx / VUNESP ao filtro VUNESP. Use a mesma partição aqui.
+  const banca = normalizarTexto(normalizarNomeBanca(questao.banca || '')).replace(/[^a-z0-9]+/g, ' ');
+  return aliases.some((alias) => ` ${banca} `.includes(` ${alias} `));
 }
 
 export function calcularRaioXBanca(
@@ -144,7 +148,8 @@ export function calcularRaioXBanca(
 
   for (const q of questoesBanca) {
     idsBanca.add(q.id);
-    if (q.tipo === 'REAL' || q.id.startsWith('real-')) reais++;
+    // Recortes importados pelo aluno não passam pela conferência documental.
+    if (q.tipo === 'REAL' && !q.id.startsWith('recorte-')) reais++;
     if (q.formato === 'CERTO_ERRADO') certoErrado++;
     else multipla++;
 
@@ -182,9 +187,9 @@ export function calcularRaioXBanca(
   let vereditoTatico: string;
   if (total === 0) {
     vereditoTatico =
-      'Banca mapeada com engenharia reversa qualitativa; pratique questões transversais das disciplinas do edital.';
+      'Sem questões desta banca no banco ativo. O perfil é qualitativo e as porcentagens não têm amostra.';
   } else if (resolvidas === 0) {
-    vereditoTatico = `Há ${total} questões mapeadas desta banca no banco (${reais} oficiais). Resolva uma bateria inicial de 15 questões para calibrar seu diagnóstico.`;
+    vereditoTatico = `Comece com até ${Math.min(total, 15)} questões para avaliar seu desempenho.`;
   } else if ((taxaAcerto ?? 0) >= 80) {
     vereditoTatico = `Excelente domínio nesta banca (${taxaAcerto}% em ${resolvidas} questões). Mantenha revisões espaçadas e foco em tempo de prova.`;
   } else if ((taxaAcerto ?? 0) >= 60) {
@@ -208,7 +213,9 @@ export function calcularRaioXBanca(
       taxaAcerto,
       tempoMedioSegundos,
     },
-    vereditoTatico,
+    vereditoTatico: total
+      ? `As porcentagens mostram a composição do treino disponível. ${reais ? '' : 'Sem itens oficiais verificados. '}${vereditoTatico}`
+      : vereditoTatico,
   };
 }
 
@@ -234,9 +241,13 @@ export function calcularDominioDisciplinasEdital(
 
   const resultado: Record<string, DominioDisciplinaEdital> = {};
   for (const disc of concurso.disciplinas) {
-    const stats = contagemPorDisciplina.get(disc.id);
-    const resolvidas = stats ? stats.resolvidas : 0;
-    const acertos = stats ? stats.acertos : 0;
+    let resolvidas = 0;
+    let acertos = 0;
+    for (const id of disciplinasDeTreino(concurso.id, disc)) {
+      const stats = contagemPorDisciplina.get(id);
+      resolvidas += stats?.resolvidas ?? 0;
+      acertos += stats?.acertos ?? 0;
+    }
 
     const taxaAcerto = resolvidas > 0 ? Math.round((acertos / resolvidas) * 100) : null;
     let nivel: NivelDominioDisciplina = 'NAO_INICIADO';
@@ -273,25 +284,26 @@ export function calcularProximosPassosEdital(
     const taxa = dominio?.taxaAcerto ?? null;
 
     for (const topico of disc.topicos) {
-      const totalSub = Math.max(1, topico.subitens.length);
-      let somaPontos = 0;
+      const totalSub = topico.subitens.length;
+      if (!totalSub) continue;
+      let marcados = 0;
       let faltaTeoria = false;
       let faltaQuestoes = false;
-
+      let faltaLei = false;
+      let faltaRevisao = false;
       topico.subitens.forEach((_, idx) => {
-        const chave = gerarChaveSubitemEdital(concurso.id, topico.id, idx);
-        const prog = editalVerticalizado[chave];
+        const prog = editalVerticalizado[gerarChaveSubitemEdital(concurso.id, topico.id, idx)];
         if (!prog?.teoria) faltaTeoria = true;
         if (!prog?.questoes) faltaQuestoes = true;
-        if (prog?.teoria) somaPontos += 0.3;
-        if (prog?.leiSeca) somaPontos += 0.15;
-        if (prog?.questoes) somaPontos += 0.3;
-        if (prog?.revisao1) somaPontos += 0.125;
-        if (prog?.revisao2) somaPontos += 0.125;
+        if (!prog?.leiSeca) faltaLei = true;
+        if (!prog?.revisao1 || !prog?.revisao2) faltaRevisao = true;
+        marcados += [prog?.teoria, prog?.questoes, prog?.leiSeca, prog?.revisao1, prog?.revisao2].filter(Boolean).length;
       });
 
-      const percentualChecklist = Math.min(100, Math.round((somaPontos / totalSub) * 100));
-      if (percentualChecklist >= 95 && (taxa === null || taxa >= 80)) {
+      const percentualChecklist = Math.round((marcados / (totalSub * 5)) * 100);
+      const links = resolverLinksTopicoEdital(concurso.id, disc.id, topico);
+      const lerLei = faltaLei && links.leiSecaDiplomaId;
+      if (!faltaTeoria && !faltaQuestoes && !lerLei && !faltaRevisao && (taxa === null || taxa >= 80)) {
         continue;
       }
 
@@ -305,22 +317,24 @@ export function calcularProximosPassosEdital(
         peso * pesoPrioridade * (0.4 + fatorLacunaChecklist) * fatorDominio * 10
       );
 
-      const links = resolverLinksTopicoEdital(concurso.id, disc.id, topico);
-      let acaoRecomendada: 'teoria' | 'questoes' | 'leiSeca' = 'questoes';
-      let motivo = `Alta relevância (peso ${peso} · prioridade ${topico.prioridadeEstudo})`;
-
-      if (taxa !== null && taxa < 55) {
-        acaoRecomendada = faltaTeoria ? 'teoria' : 'questoes';
-        motivo = `Ponto crítico: ${taxa}% de acerto em ${disc.nome} (peso ${peso}).`;
-      } else if (faltaTeoria) {
+      let acaoRecomendada: ProximoPassoEdital['acaoRecomendada'] = 'questoes';
+      let motivo: string;
+      if (faltaTeoria && links.teoriaModuloId) {
         acaoRecomendada = 'teoria';
-        motivo = `Base teórica pendente (${percentualChecklist}% concluído · prioridade ${topico.prioridadeEstudo}).`;
+        motivo = 'Estude a base teórica pendente.';
       } else if (faltaQuestoes) {
-        acaoRecomendada = 'questoes';
-        motivo = `Teoria vista — hora de consolidar com bateria de questões (${percentualChecklist}% do tópico).`;
-      } else if (links.leiSecaDiplomaId) {
+        motivo = 'Pratique com questões para consolidar a teoria.';
+      } else if (lerLei) {
         acaoRecomendada = 'leiSeca';
-        motivo = `Feche os detalhes literais na Lei Seca para travar pontuação máxima.`;
+        motivo = 'Confira o diploma de referência e marque a leitura.';
+      } else if (faltaRevisao && links.teoriaModuloId) {
+        acaoRecomendada = 'teoria';
+        motivo = 'Revise a aula e registre a revisão no checklist.';
+      } else {
+        motivo = 'Reforce a disciplina com outra bateria de questões.';
+      }
+      if (taxa !== null && taxa < 55) {
+        motivo = `Ponto crítico em ${disc.nome} (${taxa}% de acerto). ${motivo}`;
       }
 
       candidatos.push({
@@ -362,11 +376,7 @@ export function calcularTrilhaProgressaoEdital(
   if (questoes && tentativas) {
     const discIdsEdital = new Set<string>();
     for (const disc of concurso.disciplinas) {
-      discIdsEdital.add(disc.id);
-      for (const topico of disc.topicos) {
-        const links = resolverLinksTopicoEdital(concurso.id, disc.id, topico);
-        if (links.questoesDisciplinaId) discIdsEdital.add(links.questoesDisciplinaId);
-      }
+      for (const id of disciplinasDeTreino(concurso.id, disc)) discIdsEdital.add(id);
     }
     const mapaQuestaoDisc = new Map(questoes.map((q) => [q.id, q.disciplinaId]));
     for (const t of tentativas) {
@@ -448,9 +458,9 @@ export function calcularTrilhaProgressaoEdital(
         ? `Eleve sua taxa média de acerto no edital para ≥ 65% (atual: ${taxaAcertoEdital ?? 0}%).`
         : `Complete 70% de Teoria + Questões nos subitens do edital (atual: ${Math.round((pctTeoria + pctQuestoesChecklist) / 2)}%).`;
   } else if (!provaRealConcluida) {
-    proximaMeta = `Atinja ≥ 85% do checklist, ≥ 50% em Revisão 1 e ≥ 75% de acerto para fechar o nível Prova Real.`;
+    proximaMeta = `Atinja ≥ 85% do checklist, ≥ 50% em Revisão 1 e ≥ 75% de acerto para fechar o nível de simulação.`;
   } else {
-    proximaMeta = `Nível Prova Real atingido! Foque em simulados cronometrados e manutenção de revisões espaçadas.`;
+    proximaMeta = `Meta de simulação atingida! Foque em simulados cronometrados e manutenção de revisões espaçadas.`;
   }
 
   const progressoGeral = Math.round((progBase + progConsolidacao + progProvaReal) / 3);
@@ -482,7 +492,7 @@ export function calcularTrilhaProgressaoEdital(
       },
       {
         id: 'PROVA_REAL',
-        titulo: '3. Prova Real',
+        titulo: '3. Simulação',
         subtitulo: 'Revisão espaçada ativa e performance competitiva',
         concluida: provaRealConcluida,
         atual: etapaAtual === 'PROVA_REAL',
