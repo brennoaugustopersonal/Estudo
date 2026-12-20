@@ -33,6 +33,7 @@ export interface OpcoesGeracaoIA {
   systemInstruction: string;
   messages: MensagemChatIA[];
   enableGoogleSearch?: boolean;
+  requireWebGrounding?: boolean;
   jsonMode?: boolean;
   geminiResponseSchema?: Record<string, unknown>;
 }
@@ -305,8 +306,15 @@ export async function gerarRespostaIAComFallback(
     }
   }
 
-  if (groqKey) {
+  if (groqKey && !opcoes.requireWebGrounding) {
     return chamarGroqFallback(groqKey, opcoes, groqModels, config.fetchImpl || fetch);
+  }
+
+  if (opcoes.requireWebGrounding) {
+    throw (
+      erroGemini ||
+      new Error('Pesquisa oficial com fontes web exige GEMINI_API_KEY com Google Search Grounding.')
+    );
   }
 
   throw erroGemini || new Error('Nenhum provedor de IA respondeu.');

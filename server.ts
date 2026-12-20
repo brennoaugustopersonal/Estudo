@@ -436,10 +436,10 @@ app.post('/api/provas/pesquisar-recortar', exigirUsuarioAutenticado, limitarRota
     const qtdSegura = Math.min(10, Math.max(1, Math.trunc(Number(body.quantidade)) || 5));
 
     const iaCfg = obterConfigProvedorIA();
-    if (!iaCfg.disponivel) {
+    if (!iaCfg.geminiApiKey) {
       return res.status(503).json({
         error:
-          'A pesquisa online via IA requer GEMINI_API_KEY ou GROQ_API_KEY configurada. Você ainda pode montar simulados com o Catálogo Oficial completo ou usar o Recortador Manual de Caderno.',
+          'A pesquisa online de provas oficiais exige GEMINI_API_KEY com Google Search Grounding para validar fontes reais. Você ainda pode montar simulados com o Catálogo Oficial completo ou usar o Recortador Manual de Caderno.',
       });
     }
 
@@ -490,6 +490,7 @@ REGRAS ESTRITAS:
         'Você é um pesquisador especializado em provas de concursos públicos brasileiros (CEBRASPE, FSADU, FGV, FCC, VUNESP). Sempre retorne JSON estritamente válido contendo questões recortadas fielmente com gabarito verificado.',
       messages: [{ role: 'user', content: promptPesquisa }],
       enableGoogleSearch: true,
+      requireWebGrounding: true,
     });
 
     const rawText = resultadoIA.text.trim();
