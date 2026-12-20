@@ -252,3 +252,62 @@ export function obterRotuloStatusAssinatura(
       return 'Indefinida';
   }
 }
+
+export interface AvisoVencimentoAcesso {
+  tipo: 'trial' | 'pix';
+  diasRestantes: number;
+  mensagem: string;
+  textoBotao: string;
+}
+
+/**
+ * Retorna um aviso discreto nos últimos 3 dias do teste grátis ou de um ciclo
+ * pago avulso (Pix / liberação temporária sem renovação automática no cartão).
+ */
+export function obterAvisoVencimentoAcesso(
+  assinatura: Partial<AssinaturaRegistro> | null | undefined,
+  statusAcesso: ResultadoStatusAcesso,
+  isAdmin = false
+): AvisoVencimentoAcesso | null {
+  if (isAdmin || statusAcesso.isPermanente || !statusAcesso.temAcesso) {
+    return null;
+  }
+
+  if (
+    statusAcesso.estado === 'trialing' &&
+    statusAcesso.diasRestantesTrial > 0 &&
+    statusAcesso.diasRestantesTrial <= 3
+  ) {
+    const d = statusAcesso.diasRestantesTrial;
+    return {
+      tipo: 'trial',
+      diasRestantes: d,
+      mensagem:
+        d === 1
+          ? 'Último dia do seu teste grátis de 7 dias. Garanta sua assinatura para não interromper seus estudos.'
+          : `Restam ${d} dias no seu teste grátis de 7 dias.`,
+      textoBotao: 'Assinar agora',
+    };
+  }
+
+  const temRenovacaoAutomatica = Boolean(assinatura?.gatewaySubscriptionId?.trim());
+  if (
+    statusAcesso.estado === 'active' &&
+    !temRenovacaoAutomatica &&
+    statusAcesso.diasRestantesAcesso > 0 &&
+    statusAcesso.diasRestantesAcesso <= 3
+  ) {
+    const d = statusAcesso.diasRestantesAcesso;
+    return {
+      tipo: 'pix',
+      diasRestantes: d,
+      mensagem:
+        d === 1
+          ? 'Seu acesso atual (Pix / sem renovação automática) vence em 1 dia.'
+          : `Seu acesso atual (Pix / sem renovação automática) vence em ${d} dias.`,
+      textoBotao: 'Renovar agora',
+    };
+  }
+
+  return null;
+}

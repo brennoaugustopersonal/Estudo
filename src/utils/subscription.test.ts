@@ -6,6 +6,7 @@ import {
   ehAssinaturaPermanente,
   obterRotuloPlano,
   obterRotuloStatusAssinatura,
+  obterAvisoVencimentoAcesso,
   DATA_ACESSO_PERMANENTE,
 } from './subscription';
 
@@ -152,4 +153,59 @@ test('assinatura vitalicio bloqueada (expired) não concede acesso', () => {
   const res = calcularStatusAcesso(sub, AGORA);
   assert.equal(res.temAcesso, false);
   assert.equal(res.estado, 'expired');
+});
+
+test('obterAvisoVencimentoAcesso exibe banner nos últimos 3 dias do trial e do Pix, mas não em cartão recorrente ou permanente', () => {
+  const trial2Dias = {
+    uid: 'u5',
+    email: 'trial@exemplo.com',
+    status: 'trialing' as const,
+    planId: 'trial' as const,
+    gatewayProvider: 'none' as const,
+    trialEndsAt: new Date(AGORA.getTime() + 2 * 24 * 60 * 60 * 1000),
+    accessUntil: new Date(AGORA.getTime() + 2 * 24 * 60 * 60 * 1000),
+  };
+  const avisoTrial = obterAvisoVencimentoAcesso(trial2Dias, calcularStatusAcesso(trial2Dias, AGORA));
+  assert.equal(avisoTrial?.tipo, 'trial');
+  assert.equal(avisoTrial?.diasRestantes, 2);
+
+  const pix2Dias = {
+    uid: 'u6',
+    email: 'pix@exemplo.com',
+    status: 'active' as const,
+    planId: 'mensal' as const,
+    gatewayProvider: 'stripe' as const,
+    gatewaySubscriptionId: '',
+    trialEndsAt: new Date('2026-12-01T12:00:00.000Z'),
+    accessUntil: new Date(AGORA.getTime() + 2 * 24 * 60 * 60 * 1000),
+  };
+  const avisoPix = obterAvisoVencimentoAcesso(pix2Dias, calcularStatusAcesso(pix2Dias, AGORA));
+  assert.equal(avisoPix?.tipo, 'pix');
+  assert.equal(avisoPix?.diasRestantes, 2);
+
+  const cartaoRecorrente2Dias = {
+    ...pix2Dias,
+    gatewaySubscriptionId: 'sub_12345',
+  };
+  assert.equal(
+    obterAvisoVencimentoAcesso(
+      cartaoRecorrente2Dias,
+      calcularStatusAcesso(cartaoRecorrente2Dias, AGORA)
+    ),
+    null
+  );
+
+  const permanente = {
+    uid: 'u7',
+    email: 'vip@exemplo.com',
+    status: 'active' as const,
+    planId: 'vitalicio' as const,
+    gatewayProvider: 'manual_admin' as const,
+    trialEndsAt: new Date('2026-12-01T12:00:00.000Z'),
+    accessUntil: DATA_ACESSO_PERMANENTE,
+  };
+  assert.equal(
+    obterAvisoVencimentoAcesso(permanente, calcularStatusAcesso(permanente, AGORA)),
+    null
+  );
 });
