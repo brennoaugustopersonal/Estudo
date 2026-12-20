@@ -54,8 +54,10 @@ test('desfazer restaura a nota aberta e pagehide grava a edição mesmo sem blur
   });
   mudar('');
   assert.equal(document.activeElement, editor);
-  mudar('Reescrita');
+  mudar('\n  ');
+  assert.equal(editor.value, '\n  ');
+  mudar(`${editor.value}Reescrita`);
   act(() => { window.dispatchEvent(new window.Event('pagehide')); });
   assert.equal(document.activeElement, editor);
-  assert.equal(JSON.parse(localStorage.getItem(chave)!).anotacoesQuestoes[antiga], 'Reescrita');
+  assert.equal(JSON.parse(localStorage.getItem(chave)!).anotacoesQuestoes[antiga], '\n  Reescrita');
 });

@@ -754,8 +754,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode; uid: string }> =
 
   const salvarAnotacaoQuestao = (questaoId: string, anotacao: string) => {
     setAnotacoesQuestoes((prev) => {
-      const limpo = anotacao.trim();
-      if (!limpo) {
+      if (anotacao === '') {
         const copia = { ...prev };
         delete copia[questaoId];
         return copia;
