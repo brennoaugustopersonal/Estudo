@@ -520,7 +520,7 @@ export const QUESTOES_NACIONAIS: Questao[] = [
 
   // ===================== PM & CFO ESTADUAIS — LEI 14.751/23 & REGIONAIS =====================
   {
-    id: 'nac-pm-14751-01',
+    id: 'nac-pm-14751-01-v2',
     tipo: 'INEDITA',
     concursoAlvo: TODOS_MILITARES_ESTADUAIS,
     formato: 'MULTIPLA_ESCOLHA',

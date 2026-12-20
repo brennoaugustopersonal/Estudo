@@ -138,7 +138,7 @@ const QUESTOES_VERIFICADAS_POR_DISCIPLINA: Record<string, string[]> = {
   'fisica-militar': ['mil-fis-01', 'mil-fis-02', 'mil-fis-03'],
   'matematica-militar': ['mil-mat-01', 'mil-mat-02', 'mil-mat-03'],
   'aph-incendio': ['mil-aph-01', 'mil-aph-02', 'mil-aph-03'],
-  'direito-militar-estadual': ['mil-dm-01', 'mil-dm-02', 'mil-dm-03'],
+  'direito-militar-estadual': ['mil-dm-01', 'mil-dm-02-v2', 'mil-dm-03'],
   'geohistoria-militar': ['mil-geo-01', 'mil-geo-03', 'mil-geo-05'],
   'enfermagem-sus': ['enf-sus-01', 'enf-sus-02', 'enf-sus-03'],
   'enfermagem-clinica': ['enf-clin-01', 'enf-clin-02', 'enf-clin-03'],
@@ -590,4 +590,3 @@ export function enriquecerTopicoTeoria(
     ),
   };
 }
-

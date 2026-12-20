@@ -53,7 +53,7 @@ export const CADERNOS_COMPLETOS_MILITARES: CadernoCompletoOficial[] = [
         nome: 'Bloco II — Decisão Integrada: Direito, Física e Combinatória (Texto II)',
         descricao: 'Aplicação prática de Energia Cinética, Arranjo e Lei MA 6.513/95.',
         notaMinimaBloco: 2,
-        questoesIds: ['cad-cfo-q4', 'cad-cfo-q5', 'cad-cfo-q6'],
+        questoesIds: ['cad-cfo-q4-v2', 'cad-cfo-q5', 'cad-cfo-q6'],
       },
     ],
     questoes: [
@@ -163,7 +163,7 @@ export const CADERNOS_COMPLETOS_MILITARES: CadernoCompletoOficial[] = [
         fonteNome: 'Lei Estadual MA nº 6.513/1995',
       },
       {
-        id: 'cad-cfo-q4',
+        id: 'cad-cfo-q4-v2',
         textoBaseId: 'txt-cfo-2',
         blocoId: 'bloco-cfo-2',
         numeroOriginal: 4,
@@ -581,7 +581,7 @@ export const CADERNOS_COMPLETOS_MILITARES: CadernoCompletoOficial[] = [
         nome: 'Bloco II — Tocantins e Legislação PMTO (Texto II)',
         descricao: 'ADCT art. 13, Lei 2.578/12 e LC 128/21.',
         notaMinimaBloco: 2,
-        questoesIds: ['cad-pmto-q4', 'cad-pmto-q5', 'cad-pmto-q6'],
+        questoesIds: ['cad-pmto-q4', 'cad-pmto-q5', 'cad-pmto-q6-v2'],
       },
     ],
     questoes: [
@@ -761,7 +761,7 @@ export const CADERNOS_COMPLETOS_MILITARES: CadernoCompletoOficial[] = [
         fonteNome: 'Lei TO nº 2.578/2012 e LC TO nº 128/2021',
       },
       {
-        id: 'cad-pmto-q6',
+        id: 'cad-pmto-q6-v2',
         textoBaseId: 'txt-pmto-2',
         blocoId: 'bloco-pmto-2',
         numeroOriginal: 6,
@@ -845,7 +845,7 @@ export const CADERNOS_COMPLETOS_MILITARES: CadernoCompletoOficial[] = [
         nome: 'Bloco II — Estatuto PMPI e Matemática (Texto II)',
         descricao: 'Lei 3.808/81, inatividade e probabilidade.',
         notaMinimaBloco: 2,
-        questoesIds: ['cad-pmpi-q4', 'cad-pmpi-q5', 'cad-pmpi-q6'],
+        questoesIds: ['cad-pmpi-q4', 'cad-pmpi-q5-v2', 'cad-pmpi-q6'],
       },
     ],
     questoes: [
@@ -990,7 +990,7 @@ export const CADERNOS_COMPLETOS_MILITARES: CadernoCompletoOficial[] = [
         fonteNome: 'Lei Estadual PI nº 3.808/1981',
       },
       {
-        id: 'cad-pmpi-q5',
+        id: 'cad-pmpi-q5-v2',
         textoBaseId: 'txt-pmpi-2',
         blocoId: 'bloco-pmpi-2',
         numeroOriginal: 5,
@@ -1109,7 +1109,7 @@ export const CADERNOS_COMPLETOS_MILITARES: CadernoCompletoOficial[] = [
         nome: 'Bloco II — CDM-CE e Matemática (Texto II)',
         descricao: 'Lei 13.407/03, prazos de prescrição e geometria.',
         notaMinimaBloco: 2,
-        questoesIds: ['cad-pmce-q4', 'cad-pmce-q5', 'cad-pmce-q6'],
+        questoesIds: ['cad-pmce-q4', 'cad-pmce-q5-v2', 'cad-pmce-q6'],
       },
     ],
     questoes: [
@@ -1254,7 +1254,7 @@ export const CADERNOS_COMPLETOS_MILITARES: CadernoCompletoOficial[] = [
         fonteNome: 'Lei Estadual CE nº 13.407/2003',
       },
       {
-        id: 'cad-pmce-q5',
+        id: 'cad-pmce-q5-v2',
         textoBaseId: 'txt-pmce-2',
         blocoId: 'bloco-pmce-2',
         numeroOriginal: 5,

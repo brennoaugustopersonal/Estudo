@@ -23,8 +23,24 @@ test('CFO-PMMA: a conclusão do Texto I sustenta o gabarito de interpretação',
   }
 });
 
+test('questões reescritas não herdam as tentativas das versões anteriores', () => {
+  const ids = new Set(QUESTOES_DATA.map(q => q.id));
+  for (const caderno of CADERNOS_COMPLETOS_DATA) {
+    for (const q of caderno.questoes) {
+      ids.add(q.id);
+      if (q.id.endsWith('-v2')) assert.ok(caderno.blocos.some(b => b.questoesIds.includes(q.id)));
+    }
+  }
+  for (const anterior of ['mil-dm-02', 'mil-dm-04', 'nac-pm-14751-01', 'cad-cfo-q4', 'cad-pmto-q6', 'cad-pmpi-q5', 'cad-pmce-q5']) {
+    assert.ok(!ids.has(anterior), anterior);
+    assert.ok(ids.has(`${anterior}-v2`), anterior);
+  }
+  const geradas = QUESTOES_DATA.filter(q => q.topicoId === 'menagem-prisoes-cppm');
+  assert.ok(geradas.length > 0 && geradas.every(q => q.id.endsWith('-v2')));
+});
+
 test('ADI 6.595: questão, lei seca e espelhos distinguem a lei histórica do julgamento', () => {
-  const item = QUESTOES_DATA.find(q => q.id === 'mil-dm-02')!;
+  const item = QUESTOES_DATA.find(q => q.id === 'mil-dm-02-v2')!;
   assert.match(item.enunciado, /improcedente/);
   assert.equal(item.gabaritoOficial, 'E');
   const artigo = DIPLOMAS_LEI_SECA_MILITARES.flatMap(d => d.artigos).find(a => a.id === 'l13967-art18-dl667')!;
@@ -42,8 +58,8 @@ test('ADI 6.595: questão, lei seca e espelhos distinguem a lei histórica do ju
 });
 
 test('PMCE: o prazo de prescrição do art. 74 varia conforme a sanção', () => {
-  const advertencia = QUESTOES_DATA.find(q => q.id === 'mil-dm-04')!;
-  const permanencia = CADERNOS_COMPLETOS_DATA.flatMap(c => c.questoes).find(q => q.id === 'cad-pmce-q5')!;
+  const advertencia = QUESTOES_DATA.find(q => q.id === 'mil-dm-04-v2')!;
+  const permanencia = CADERNOS_COMPLETOS_DATA.flatMap(c => c.questoes).find(q => q.id === 'cad-pmce-q5-v2')!;
   for (const [item, sancao, prazo] of [
     [advertencia, /advertência/, /2 anos/],
     [permanencia, /permanência/, /3 anos/],
@@ -77,14 +93,14 @@ test('PMTO: a matriz preserva o alcance das leis estaduais e questões regionais
   const elegiveis = QUESTOES_DATA.filter(q => q.concursoAlvo.includes(concurso.id));
   assert.ok(elegiveis.some(q => q.id === 'mil-dm-05'));
   assert.ok(elegiveis.some(q => q.id === 'mil-dm-01'));
-  assert.ok(!elegiveis.some(q => ['mil-dm-03', 'mil-dm-04', 'mil-dm-06'].includes(q.id)));
+  assert.ok(!elegiveis.some(q => ['mil-dm-03', 'mil-dm-04-v2', 'mil-dm-06'].includes(q.id)));
   assert.ok(!elegiveis.some(q => /PMMA|PMCE|Estatuto Militar do Maranhão|Estatuto da PMPI/.test(q.topicoNome)));
   assert.ok(!elegiveis.some(q => ['nac-reg-nordeste-01', 'nac-reg-sudeste-01'].includes(q.id)));
   for (const multibancas of [false, true]) {
     const treino = montarSimuladoAdaptativo({
       concurso, questoes: QUESTOES_DATA, tentativas: [], totalDesejado: 30, multibancas,
     });
-    assert.ok(!treino.questoes.some(q => ['mil-dm-03', 'mil-dm-04', 'mil-dm-06'].includes(q.id)));
+    assert.ok(!treino.questoes.some(q => ['mil-dm-03', 'mil-dm-04-v2', 'mil-dm-06'].includes(q.id)));
   }
 });
 

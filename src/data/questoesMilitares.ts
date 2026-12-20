@@ -765,7 +765,7 @@ export const QUESTOES_MILITARES: Questao[] = [
     fonteNome: 'Lei Federal nº 14.751/2023',
   }),
   criarCE({
-    id: 'mil-dm-02',
+    id: 'mil-dm-02-v2',
     concursoAlvo: TODAS_MILITARES,
     concursoOrigem: 'PMMA / PMTO / PMPI / PMCE — Treino Calibrado',
     cargoOrigem: 'Soldado / Oficial PM',
@@ -819,7 +819,7 @@ export const QUESTOES_MILITARES: Questao[] = [
     fonteNome: 'Lei Estadual MA nº 6.513/1995 — PMMA/CBMMA',
   }),
   criarMC({
-    id: 'mil-dm-04',
+    id: 'mil-dm-04-v2',
     concursoAlvo: ['pmce-soldado'],
     banca: 'IDECAN',
     concursoOrigem: 'PMCE — Treino Calibrado',

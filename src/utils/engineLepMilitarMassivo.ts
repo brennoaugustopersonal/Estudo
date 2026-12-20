@@ -14,6 +14,7 @@ const URL_CF = 'https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.
 
 interface NucleoLepMil {
   id: string;
+  versao?: number;
   disciplinaId: 'execucao-penal' | 'direito-militar';
   concursos: Questao['concursoAlvo'];
   topicoId: string;
@@ -173,7 +174,7 @@ const NUCLEOS_LEP_MILITAR: NucleoLepMil[] = [
     fundamento: 'Arts. 9º, 15, 20, 24 e 28 do Código de Processo Penal Militar', url: URL_CPPM,
   },
   {
-    id: 'dm04', disciplinaId: 'direito-militar', concursos: ['pmma-soldado'],
+    id: 'dm04', versao: 2, disciplinaId: 'direito-militar', concursos: ['pmma-soldado'],
     topicoId: 'menagem-prisoes-cppm', topicoNome: 'Prisões Militares, Menagem e Lei 13.967/2019',
     tema: 'instituto da menagem (art. 263 do CPPM) e julgamento da Lei nº 13.967/2019 pelo STF',
     correta: 'a menagem (Art. 263 CPPM) é medida cautelar alternativa à prisão em crimes com pena máxima não superior a 4 anos (cumprida em quartel, residência ou local designado); na ADI 6.595, o STF declarou inconstitucional a Lei nº 13.967/2019 sobre sanções disciplinares militares estaduais',
@@ -639,6 +640,7 @@ export function gerarQuestoesLepMilitarMassivo(): Questao[] {
 
   for (let nIdx = 0; nIdx < NUCLEOS_LEP_MILITAR.length; nIdx++) {
     const n = NUCLEOS_LEP_MILITAR[nIdx];
+    const versao = n.versao ? `-v${n.versao}` : '';
     for (let cIdx = 0; cIdx < CONTEXTOS_LEP_MIL.length; cIdx++) {
       const ctx = CONTEXTOS_LEP_MIL[cIdx];
       const bancaMC = BANCAS_PADRAO[(nIdx + cIdx) % BANCAS_PADRAO.length];
@@ -650,7 +652,7 @@ export function gerarQuestoesLepMilitarMassivo(): Questao[] {
 
       lista.push(
         criarMC({
-          id: `lm-nuc-mc-${seq++}`,
+          id: `lm-nuc-mc-${seq++}${versao}`,
           concursoAlvo: n.concursos,
           banca: bancaMC,
           concursoOrigem: `${n.disciplinaId === 'execucao-penal' ? 'Execução Penal' : 'Direito Militar'} (${bancaMC})`,
@@ -690,7 +692,7 @@ export function gerarQuestoesLepMilitarMassivo(): Questao[] {
       const aspectoResposta = modoAssertiva === 1 ? aspectoAlternativo : aspecto;
       lista.push(
         criarCE({
-          id: `lm-nuc-ce-${seq++}`,
+          id: `lm-nuc-ce-${seq++}${versao}`,
           concursoAlvo: n.concursos,
           banca: bancaCE,
           concursoOrigem: `Julgamento ${n.disciplinaId === 'execucao-penal' ? 'LEP' : 'Militar'} (${bancaCE})`,
@@ -723,7 +725,7 @@ export function gerarQuestoesLepMilitarMassivo(): Questao[] {
         const bancaEx = BANCAS_PADRAO[(nIdx + cIdx + 6) % BANCAS_PADRAO.length];
         lista.push(
           criarCE({
-            id: `lm-nuc-ex-${seq++}`,
+            id: `lm-nuc-ex-${seq++}${versao}`,
             concursoAlvo: n.concursos,
             banca: bancaEx,
             concursoOrigem: `Bateria Especializada (${bancaEx})`,
