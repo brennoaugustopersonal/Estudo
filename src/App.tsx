@@ -90,7 +90,7 @@ const MainContent: React.FC = () => {
     nivelUsuario,
     tentativas,
     itensRevisao,
-    licoesConcluidas,
+    adicionarXP,
     notificacaoMedalhaRecente,
     fecharNotificacaoMedalha,
   } = useApp();
@@ -126,8 +126,40 @@ const MainContent: React.FC = () => {
   const missoesDiarias = gerarMissoesDiarias({
     tentativas,
     revisoesPendentes,
-    aulasConcluidasCount: licoesConcluidas.length,
   });
+
+  useEffect(() => {
+    const STORAGE_MISSOES = 'metaconcursos_missoes_resgatadas_v1';
+    let resgatadas: string[] = [];
+    try {
+      const raw = localStorage.getItem(STORAGE_MISSOES);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (Array.isArray(parsed)) resgatadas = parsed.filter((x): x is string => typeof x === 'string');
+      }
+    } catch {
+      resgatadas = [];
+    }
+
+    const novasChaves: string[] = [];
+    for (const m of missoesDiarias.missoes) {
+      if (!m.concluida) continue;
+      const chave = `${missoesDiarias.dataChave}:${m.id}`;
+      if (!resgatadas.includes(chave)) {
+        adicionarXP(m.xpBonus, `Missão Diária: ${m.titulo}`, 'MEDALHA');
+        novasChaves.push(chave);
+      }
+    }
+
+    if (novasChaves.length > 0) {
+      const atualizadas = [...resgatadas, ...novasChaves].slice(-90);
+      try {
+        localStorage.setItem(STORAGE_MISSOES, JSON.stringify(atualizadas));
+      } catch {
+        // Storage indisponível
+      }
+    }
+  }, [missoesDiarias, adicionarXP]);
 
   const rotuloContaCurto =
     perfil?.displayName?.split(' ')[0] ||
