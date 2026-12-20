@@ -25,6 +25,26 @@ export function lerProgresso(dados: Record<string, unknown> = {}) {
 
 export type ProgressoCompacto = ReturnType<typeof lerProgresso>;
 
+export function temProgressoParaRecuperar(dados: {
+  xpTotal: number;
+  tentativas: unknown[];
+  itensRevisao: unknown[];
+  topicosEstudados: object;
+  questoesFavoritas: string[];
+  artigosLidos: string[];
+  licoesConcluidas: string[];
+  historicoXP: { id: string }[];
+  medalhas: { desbloqueada: boolean }[];
+}): boolean {
+  return dados.tentativas.length > 0 || dados.itensRevisao.length > 0 ||
+    dados.questoesFavoritas.length > 0 || dados.artigosLidos.length > 0 ||
+    Object.keys(dados.topicosEstudados).length > 0 || dados.licoesConcluidas.length > 0 ||
+    dados.medalhas.some(m => m.desbloqueada) || dados.historicoXP.some(h => h.id !== 'xp-init') ||
+    (dados.xpTotal > 0 && !(
+      dados.xpTotal === 80 && dados.historicoXP.some(h => h.id === 'xp-init')
+    ));
+}
+
 export function unirTopicos(remoto: Record<string, Nivel>, local: Record<string, Nivel>) {
   const resultado = { ...remoto };
   for (const [id, nivel] of Object.entries(local)) {

@@ -1,8 +1,19 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { lerProgresso, reconciliarProgresso } from './cloudProgress';
+import { lerProgresso, reconciliarProgresso, temProgressoParaRecuperar } from './cloudProgress';
 import { prepararBackup } from './restoreBackup';
 import { sanitizarHistoricoXPImportado } from './urlSecurity';
+
+test('a cópia de recuperação ignora a conta vazia, mas inclui a primeira sessão de estudo', () => {
+  const inicial = {
+    xpTotal: 80, historicoXP: [{ id: 'xp-init' }], tentativas: [], itensRevisao: [],
+    topicosEstudados: {}, questoesFavoritas: [], artigosLidos: [], licoesConcluidas: [], medalhas: [],
+  };
+  assert.equal(temProgressoParaRecuperar(inicial), false);
+  assert.equal(temProgressoParaRecuperar({ ...inicial, xpTotal: 0, historicoXP: [] }), false);
+  assert.ok(temProgressoParaRecuperar({ ...inicial, tentativas: [{ questaoId: 'q' }] }));
+  assert.ok(temProgressoParaRecuperar({ ...inicial, artigosLidos: ['artigo'] }));
+});
 
 test('reset e restauração substituem o resumo e ignoram gravações de aparelhos antigos', () => {
   const antigo = lerProgresso({ xpTotal: 999, totalResolvidas: 10, questoesFavoritas: ['antiga'] });

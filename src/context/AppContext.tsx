@@ -58,7 +58,7 @@ import { consumirEstadoNavegacaoRecarregado, registrarEstadoNavegacao } from '..
 
 import { chaveAluno } from '../utils/studentStorage';
 import { prepararBackup } from '../utils/restoreBackup';
-import { unirTopicos, type ProgressoCompacto } from '../utils/cloudProgress';
+import { temProgressoParaRecuperar, unirTopicos, type ProgressoCompacto } from '../utils/cloudProgress';
 
 export interface SimuladoPreset {
   banca?: string;
@@ -423,11 +423,12 @@ export const AppProvider: React.FC<{ children: React.ReactNode; uid: string }> =
 
   const leituraFalhou = React.useRef(false);
   const alunoNovo = React.useRef(false);
-  const backupAtual = React.useRef<() => string>(() => '');
+  const backupAtual = React.useRef<() => string | null>(() => null);
   const hidratarProgresso = React.useCallback((remoto: ProgressoCompacto) => {
     if (versao.substituirResumo) return;
     if (remoto.geracao !== versao.geracao) {
-      localStorage.setItem(chaveRecuperacao, backupAtual.current());
+      const copia = backupAtual.current();
+      if (copia) localStorage.setItem(chaveRecuperacao, copia);
       limparHistorico(true);
       setVersao({ geracao: remoto.geracao, geracaoBase: remoto.geracao, substituirResumo: false });
       setXpTotal(remoto.xpTotal);
@@ -1308,7 +1309,10 @@ export const AppProvider: React.FC<{ children: React.ReactNode; uid: string }> =
     );
   };
 
-  backupAtual.current = gerarBackup;
+  backupAtual.current = () => temProgressoParaRecuperar({
+    xpTotal, tentativas, itensRevisao, topicosEstudados, questoesFavoritas,
+    artigosLidos: progressoLeiSeca.artigosLidos, licoesConcluidas, historicoXP, medalhas,
+  }) ? gerarBackup() : null;
   const exportarDadosJson = () => {
     registrarBackupRealizado();
     return gerarBackup();
