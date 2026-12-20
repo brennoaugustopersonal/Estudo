@@ -50,6 +50,7 @@ interface SimuladoSessionData {
   questoes: Questao[];
   indiceAtual: number;
   respostas: Record<string, string>;
+  temposPorQuestao?: Record<string, number>;
   alternativasRiscadas: Record<string, string[]>;
   marcadasRevisao: string[];
   modoCorrecao: 'AO_FINAL' | 'IMEDIATA';
@@ -325,6 +326,7 @@ export const SimuladoView: React.FC = () => {
           setTempoTotalSegundos(dados.tempoTotalSegundos);
           setIndiceAtual(Math.min(dados.indiceAtual, dados.questoes.length - 1));
           setRespostas(dados.respostas || {});
+          setTemposPorQuestao(dados.temposPorQuestao || {});
           setAlternativasRiscadas(dados.alternativasRiscadas || {});
           setMarcadasRevisao(dados.marcadasRevisao || []);
           setModoCorrecao(dados.modoCorrecao || 'AO_FINAL');
@@ -348,6 +350,7 @@ export const SimuladoView: React.FC = () => {
         questoes: questoesEmExecucao,
         indiceAtual,
         respostas,
+        temposPorQuestao,
         alternativasRiscadas,
         marcadasRevisao,
         modoCorrecao,
@@ -371,6 +374,7 @@ export const SimuladoView: React.FC = () => {
     questoesEmExecucao,
     indiceAtual,
     respostas,
+    temposPorQuestao,
     alternativasRiscadas,
     marcadasRevisao,
     emPausa,
