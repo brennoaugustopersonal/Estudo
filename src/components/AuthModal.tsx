@@ -1,5 +1,7 @@
-import React, { useState, useEffect } from 'react';
-import { X, Mail, Lock, User, AlertCircle, CheckCircle2, ArrowRight, ShieldCheck, Eye, EyeOff } from 'lucide-react';
+import React, { useState, useEffect, useRef } from 'react';
+import { X, Mail, Lock, User, AlertCircle, CheckCircle2, ArrowRight, Info, Eye, EyeOff } from 'lucide-react';
+import { DialogoUI } from './DialogoUI';
+import { TRIAL_DIAS } from '../config/planos';
 import { useAuth } from '../context/AuthContext';
 
 export type ModoAuthModal = 'entrar' | 'cadastro' | 'recuperar';
@@ -24,6 +26,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
     limparErroAuth,
   } = useAuth();
 
+  const titulo = useRef<HTMLHeadingElement>(null);
   const [modo, setModo] = useState<ModoAuthModal>(modoInicial);
   const [nome, setNome] = useState('');
   const [email, setEmail] = useState('');
@@ -41,19 +44,12 @@ export const AuthModal: React.FC<AuthModalProps> = ({
     }
   }, [aberto, modoInicial, limparErroAuth]);
 
-  useEffect(() => {
-    if (!aberto) return;
-    const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') aoFechar();
-    };
-    window.addEventListener('keydown', onKeyDown);
-    return () => window.removeEventListener('keydown', onKeyDown);
-  }, [aberto, aoFechar]);
-
   if (!aberto) return null;
 
   const trocarModo = (novo: ModoAuthModal) => {
     setModo(novo);
+    setMostrarSenha(false);
+    titulo.current?.focus();
     setFeedback(null);
     limparErroAuth();
   };
@@ -108,35 +104,29 @@ export const AuthModal: React.FC<AuthModalProps> = ({
   const erroExibido = feedback?.tipo === 'erro' ? feedback.texto : erroAuth;
 
   return (
-    <div
-      role="dialog"
-      aria-modal="true"
-      aria-labelledby="auth-modal-titulo"
-      className="fixed inset-0 z-50 bg-black/75 backdrop-blur-xs flex items-center justify-center p-4"
-      onClick={(e) => {
-        if (e.target === e.currentTarget) aoFechar();
-      }}
-    >
-      <div className="w-full max-w-md bg-white dark:bg-[#121218] border border-slate-200 dark:border-[#23232c] rounded-2xl shadow-2xl overflow-hidden animate-modal-enter">
+    <DialogoUI tituloId="auth-modal-titulo" aoFechar={aoFechar}>
+      <div className="w-full max-w-md bg-white dark:bg-[#121218] border border-slate-200 dark:border-[#23232c] rounded-2xl shadow-2xl max-h-full overflow-y-auto overscroll-contain animate-modal-enter">
         {/* Header */}
-        <div className="px-6 pt-5 pb-4 border-b border-slate-100 dark:border-[#1b1b22] flex items-start justify-between gap-3">
+        <div className="px-4 sm:px-6 pt-4 pb-3 border-b border-slate-100 dark:border-[#1b1b22] flex items-start justify-between gap-3">
           <div>
-            <div className="text-[11px] font-bold uppercase tracking-wider text-orange-600 dark:text-[#f97316]">
+            <div className="text-[11px] font-bold uppercase tracking-wider text-orange-800 dark:text-[#fb923c]">
               MetaConcursos
             </div>
             <h2
+              ref={titulo}
+              tabIndex={-1}
               id="auth-modal-titulo"
               className="text-lg font-bold text-slate-900 dark:text-[#e6e6eb] mt-0.5"
             >
               {modo === 'entrar' && 'Entrar na sua conta'}
-              {modo === 'cadastro' && 'Começar 7 dias grátis'}
+              {modo === 'cadastro' && `Começar ${TRIAL_DIAS} dias grátis`}
               {modo === 'recuperar' && 'Recuperar senha'}
             </h2>
             <p className="text-xs text-slate-500 dark:text-[#9898a6] mt-0.5">
               {modo === 'cadastro'
-                ? 'Sem cartão de crédito agora. Acesso liberado na hora.'
+                ? 'Sem cartão e sem cobrança automática ao fim do teste.'
                 : modo === 'entrar'
-                ? 'Continue seus estudos de onde parou no celular ou PC.'
+                ? 'Use o mesmo e-mail do seu cadastro.'
                 : 'Enviaremos um link seguro para redefinir sua senha.'}
             </p>
           </div>
@@ -144,18 +134,19 @@ export const AuthModal: React.FC<AuthModalProps> = ({
             type="button"
             onClick={aoFechar}
             aria-label="Fechar janela de acesso"
-            className="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 dark:hover:text-[#e6e6eb] hover:bg-slate-100 dark:hover:bg-[#1a1a22] cursor-pointer"
+            className="inline-flex shrink-0 items-center justify-center rounded-lg text-slate-600 dark:text-slate-300 hover:text-slate-700 dark:hover:text-[#e6e6eb] hover:bg-slate-100 dark:hover:bg-[#1a1a22] cursor-pointer"
           >
             <X className="w-4 h-4" />
           </button>
         </div>
 
         {/* Body */}
-        <div className="p-6 space-y-4">
+        <div className="p-4 sm:p-6 space-y-3">
           {modo !== 'recuperar' && (
             <div className="grid grid-cols-2 p-1 rounded-xl bg-slate-100 dark:bg-[#0b0b0f] border border-slate-200 dark:border-[#1b1b22]">
               <button
                 type="button"
+                aria-pressed={modo === 'entrar'}
                 onClick={() => trocarModo('entrar')}
                 className={`py-1.5 text-xs font-semibold rounded-lg transition-colors cursor-pointer ${
                   modo === 'entrar'
@@ -167,6 +158,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
               </button>
               <button
                 type="button"
+                aria-pressed={modo === 'cadastro'}
                 onClick={() => trocarModo('cadastro')}
                 className={`py-1.5 text-xs font-semibold rounded-lg transition-colors cursor-pointer ${
                   modo === 'cadastro'
@@ -230,52 +222,57 @@ export const AuthModal: React.FC<AuthModalProps> = ({
           <form onSubmit={handleSubmit} className="space-y-3">
             {modo === 'cadastro' && (
               <div className="space-y-1">
-                <label className="text-xs font-medium text-slate-700 dark:text-[#cfcfd8]">
+                <label htmlFor="auth-nome" className="text-xs font-medium text-slate-700 dark:text-[#cfcfd8]">
                   Nome completo
                 </label>
                 <div className="relative">
                   <User className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
                   <input
+                    id="auth-nome"
+                    name="nome"
                     type="text"
+                    autoComplete="name"
                     required
                     value={nome}
                     onChange={(e) => setNome(e.target.value)}
                     placeholder="Seu nome"
-                    className="w-full pl-9 pr-3 py-2.5 rounded-xl border border-slate-300 dark:border-[#23232c] bg-white dark:bg-[#0b0b0f] text-sm text-slate-900 dark:text-[#e6e6eb] focus:outline-none focus:border-orange-500"
+                    className="w-full pl-9 pr-3 py-2.5 rounded-xl border border-slate-300 dark:border-[#23232c] bg-white dark:bg-[#0b0b0f] text-base text-slate-900 dark:text-[#e6e6eb] focus:border-orange-500"
                   />
                 </div>
               </div>
             )}
 
             <div className="space-y-1">
-              <label className="text-xs font-medium text-slate-700 dark:text-[#cfcfd8]">
+              <label htmlFor="auth-email" className="text-xs font-medium text-slate-700 dark:text-[#cfcfd8]">
                 E-mail
               </label>
               <div className="relative">
                 <Mail className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
                 <input
+                  id="auth-email"
+                  name="email"
                   type="email"
                   required
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="voce@email.com"
                   autoComplete="email"
-                  className="w-full pl-9 pr-3 py-2.5 rounded-xl border border-slate-300 dark:border-[#23232c] bg-white dark:bg-[#0b0b0f] text-sm text-slate-900 dark:text-[#e6e6eb] focus:outline-none focus:border-orange-500"
+                  className="w-full pl-9 pr-3 py-2.5 rounded-xl border border-slate-300 dark:border-[#23232c] bg-white dark:bg-[#0b0b0f] text-base text-slate-900 dark:text-[#e6e6eb] focus:border-orange-500"
                 />
               </div>
             </div>
 
             {modo !== 'recuperar' && (
               <div className="space-y-1">
-                <div className="flex items-center justify-between">
-                  <label className="text-xs font-medium text-slate-700 dark:text-[#cfcfd8]">
+                <div className="flex flex-wrap items-center justify-between">
+                  <label htmlFor="auth-senha" className="text-xs font-medium text-slate-700 dark:text-[#cfcfd8]">
                     Senha
                   </label>
                   {modo === 'entrar' && (
                     <button
                       type="button"
                       onClick={() => trocarModo('recuperar')}
-                      className="text-[11px] font-medium text-orange-600 dark:text-[#f97316] hover:underline cursor-pointer"
+                      className="text-xs font-medium text-orange-800 dark:text-[#fb923c] hover:underline cursor-pointer"
                     >
                       Esqueci minha senha
                     </button>
@@ -284,6 +281,8 @@ export const AuthModal: React.FC<AuthModalProps> = ({
                 <div className="relative">
                   <Lock className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
                   <input
+                    id="auth-senha"
+                    name="senha"
                     type={mostrarSenha ? 'text' : 'password'}
                     required
                     minLength={6}
@@ -291,13 +290,13 @@ export const AuthModal: React.FC<AuthModalProps> = ({
                     onChange={(e) => setSenha(e.target.value)}
                     placeholder="Mínimo de 6 caracteres"
                     autoComplete={modo === 'entrar' ? 'current-password' : 'new-password'}
-                    className="w-full pl-9 pr-11 py-2.5 rounded-xl border border-slate-300 dark:border-[#23232c] bg-white dark:bg-[#0b0b0f] text-sm text-slate-900 dark:text-[#e6e6eb] focus:outline-none focus:border-orange-500"
+                    className="w-full pl-9 pr-12 py-2.5 rounded-xl border border-slate-300 dark:border-[#23232c] bg-white dark:bg-[#0b0b0f] text-base text-slate-900 dark:text-[#e6e6eb] focus:border-orange-500"
                   />
                   <button
                     type="button"
                     onClick={() => setMostrarSenha((v) => !v)}
                     aria-label={mostrarSenha ? 'Ocultar senha' : 'Mostrar senha'}
-                    className="absolute right-1 top-1/2 -translate-y-1/2 min-h-[36px] min-w-[36px] flex items-center justify-center rounded-lg text-slate-400 hover:text-slate-700 dark:hover:text-[#e6e6eb] cursor-pointer"
+                    className="absolute right-1 top-1/2 -translate-y-1/2 flex items-center justify-center rounded-lg text-slate-400 hover:text-slate-700 dark:hover:text-[#e6e6eb] cursor-pointer"
                   >
                     {mostrarSenha ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
                   </button>
@@ -316,7 +315,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
                   : modo === 'entrar'
                   ? 'Entrar na plataforma'
                   : modo === 'cadastro'
-                  ? 'Criar conta e liberar 7 dias grátis'
+                  ? `Criar conta e liberar ${TRIAL_DIAS} dias grátis`
                   : 'Enviar link de recuperação'}
               </span>
               {!enviando && <ArrowRight className="w-4 h-4" />}
@@ -334,11 +333,11 @@ export const AuthModal: React.FC<AuthModalProps> = ({
           )}
 
           <div className="pt-2 flex items-center justify-center gap-1.5 text-[11px] text-slate-500 dark:text-[#848494]">
-            <ShieldCheck className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
-            <span>Dados protegidos e sincronizados com segurança</span>
+            <Info className="w-4 h-4 shrink-0" />
+            <span>A nuvem sincroniza um resumo. O histórico completo fica neste navegador.</span>
           </div>
         </div>
       </div>
-    </div>
+    </DialogoUI>
   );
 };
