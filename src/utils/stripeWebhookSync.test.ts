@@ -308,3 +308,38 @@ test('confirmacao antiga nao retrocede lastPaymentAt mais recente', () => {
   assert.equal(decisaoAposManualTemporaria.aplicar, true);
   assert.equal(decisaoAposManualTemporaria.preservarLastPaymentAtExistente, false);
 });
+
+test('renovacao antecipada por Pix soma dias restantes ja pagos ao novo ciclo', () => {
+  const agora = new Date('2026-06-10T12:00:00.000Z');
+  const renovacaoPix = extrairAtualizacaoAssinaturaStripe(
+    {
+      id: 'evt_pix_early',
+      type: 'checkout.session.completed',
+      created: Math.floor(agora.getTime() / 1000),
+      data: {
+        object: {
+          mode: 'payment',
+          payment_status: 'paid',
+          customer: 'cus_pix',
+          metadata: { uid: 'uid_pix', planId: 'mensal', duracaoDias: '30' },
+        },
+      },
+    },
+    agora
+  );
+  assert.ok(renovacaoPix);
+  assert.equal(renovacaoPix.duracaoDiasAvulso, 30);
+
+  const decisao = avaliarAplicacaoWebhook(
+    renovacaoPix,
+    {
+      status: { stringValue: 'active' },
+      planId: { stringValue: 'mensal' },
+      gatewayProvider: { stringValue: 'stripe' },
+      accessUntil: { timestampValue: '2026-06-13T12:00:00.000Z' },
+    },
+    agora
+  );
+  assert.equal(decisao.aplicar, true);
+  assert.equal(decisao.accessUntilCalculadoIso, '2026-07-13T12:00:00.000Z');
+});

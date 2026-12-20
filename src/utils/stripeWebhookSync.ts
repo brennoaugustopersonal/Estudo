@@ -22,6 +22,7 @@ export interface AtualizacaoAssinaturaStripe {
   limparGatewaySubscriptionId?: boolean;
   accessUntilIso?: string;
   accessUntilEstimado?: boolean;
+  duracaoDiasAvulso?: number;
   lastPaymentAtIso?: string;
   eventCreatedIso: string;
   notes: string;
@@ -144,6 +145,7 @@ export function extrairAtualizacaoAssinaturaStripe(
       limparGatewaySubscriptionId: isPagamentoAvulso,
       accessUntilIso: somarDiasIso(agora, duracaoDias),
       accessUntilEstimado: !isPagamentoAvulso,
+      duracaoDiasAvulso: isPagamentoAvulso ? duracaoDias : undefined,
       lastPaymentAtIso: eventCreatedIso,
       eventCreatedIso,
       notes: `Liberado automaticamente via Stripe (${eventType})`,
@@ -325,6 +327,7 @@ export function avaliarAplicacaoWebhook(
   reason?: string;
   preservarAccessUntilExistente?: boolean;
   preservarLastPaymentAtExistente?: boolean;
+  accessUntilCalculadoIso?: string;
 } {
   if (devePreservarAssinaturaManualPermanente(existingFields)) {
     return { aplicar: false, reason: 'preserved_permanent_manual' };
@@ -377,10 +380,19 @@ export function avaliarAplicacaoWebhook(
       existingLastPayMs >= incomingLastPayMs
   );
 
+  const accessUntilCalculadoIso =
+    atualizacao.duracaoDiasAvulso &&
+    existingActive &&
+    existingAccessFuture &&
+    existingFields?.planId?.stringValue !== 'trial'
+      ? somarDiasIso(new Date(existingAccessUntilMs), atualizacao.duracaoDiasAvulso)
+      : undefined;
+
   return {
     aplicar: true,
     preservarAccessUntilExistente,
     preservarLastPaymentAtExistente,
+    accessUntilCalculadoIso,
   };
 }
 
@@ -529,6 +541,7 @@ export async function sincronizarAssinaturaFirestoreViaRest(
   let existingFields: FirestoreDocFields | undefined;
   let preservarAccessUntilExistente = false;
   let preservarLastPaymentAtExistente = false;
+  let accessUntilCalculadoIso: string | undefined;
   if (exists) {
     const existingDoc = (await existingResp.json()) as { fields?: FirestoreDocFields };
     existingFields = existingDoc.fields;
@@ -538,6 +551,7 @@ export async function sincronizarAssinaturaFirestoreViaRest(
     }
     preservarAccessUntilExistente = Boolean(decisao.preservarAccessUntilExistente);
     preservarLastPaymentAtExistente = Boolean(decisao.preservarLastPaymentAtExistente);
+    accessUntilCalculadoIso = decisao.accessUntilCalculadoIso;
   }
 
   const agoraIso = new Date().toISOString();
@@ -558,8 +572,9 @@ export async function sincronizarAssinaturaFirestoreViaRest(
   } else if (atualizacao.gatewaySubscriptionId) {
     fields.gatewaySubscriptionId = { stringValue: atualizacao.gatewaySubscriptionId };
   }
-  if (atualizacao.accessUntilIso && !preservarAccessUntilExistente) {
-    fields.accessUntil = { timestampValue: atualizacao.accessUntilIso };
+  const accessUntilFinalIso = accessUntilCalculadoIso || atualizacao.accessUntilIso;
+  if (accessUntilFinalIso && !preservarAccessUntilExistente) {
+    fields.accessUntil = { timestampValue: accessUntilFinalIso };
   }
   if (atualizacao.lastPaymentAtIso && !preservarLastPaymentAtExistente) {
     fields.lastPaymentAt = { timestampValue: atualizacao.lastPaymentAtIso };
