@@ -914,7 +914,7 @@ export const QUESTOES_MILITARES: Questao[] = [
   // ==========================================================
   criarMC({
     id: 'mil-geo-01',
-    concursoAlvo: ['pmpi-soldado'],
+    concursoAlvo: ['pmpi-soldado', 'cfo-pmpi', 'cfo-cbmpi'],
     banca: 'NUCEPE / UESPI',
     concursoOrigem: 'PMPI — Treino Calibrado',
     cargoOrigem: 'Soldado PMPI',
@@ -944,7 +944,7 @@ export const QUESTOES_MILITARES: Questao[] = [
   }),
   criarMC({
     id: 'mil-geo-02',
-    concursoAlvo: ['pmpi-soldado'],
+    concursoAlvo: ['pmpi-soldado', 'cfo-pmpi', 'cfo-cbmpi'],
     banca: 'NUCEPE / UESPI',
     concursoOrigem: 'PMPI — Treino Calibrado',
     cargoOrigem: 'Soldado PMPI',
@@ -974,7 +974,7 @@ export const QUESTOES_MILITARES: Questao[] = [
   }),
   criarMC({
     id: 'mil-geo-03',
-    concursoAlvo: ['pmce-soldado'],
+    concursoAlvo: ['pmce-soldado', 'cfo-pmce', 'cfo-cbmce'],
     banca: 'IDECAN',
     concursoOrigem: 'PMCE — Treino Calibrado',
     cargoOrigem: 'Soldado PMCE',
@@ -1004,7 +1004,7 @@ export const QUESTOES_MILITARES: Questao[] = [
   }),
   criarMC({
     id: 'mil-geo-04',
-    concursoAlvo: ['pmce-soldado'],
+    concursoAlvo: ['pmce-soldado', 'cfo-pmce', 'cfo-cbmce'],
     banca: 'IDECAN',
     concursoOrigem: 'PMCE — Treino Calibrado',
     cargoOrigem: 'Soldado PMCE',

@@ -51,6 +51,16 @@ test('PMGO: compartilha crimes do CPM sem incluir a hierarquia da PMMA', () => {
   assert.ok(QUESTOES_DATA.some(q => q.id.endsWith('hierarquia-pmma') && q.concursoAlvo.includes('pmma-soldado')));
 });
 
+test('os oficiais de CE e PI recebem apenas a geohistória do próprio estado', () => {
+  for (const [uf, topico] of [['ce', 'historia-geo-ceara'], ['pi', 'historia-geo-piaui']]) {
+    const locais = QUESTOES_DATA.filter(q => q.topicoId === topico);
+    assert.equal(locais.length, 2);
+    for (const q of locais) {
+      assert.deepEqual(new Set(q.concursoAlvo), new Set([`pm${uf}-soldado`, `cfo-pm${uf}`, `cfo-cbm${uf}`]));
+    }
+  }
+});
+
 test('PMTO: a matriz preserva o alcance das leis estaduais e questões regionais', () => {
   const concurso = CONCURSOS_DATA.find(c => c.id === 'pmto-soldado')!;
   const elegiveis = QUESTOES_DATA.filter(q => q.concursoAlvo.includes(concurso.id));
