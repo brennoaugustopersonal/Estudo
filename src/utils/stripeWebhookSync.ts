@@ -6,6 +6,7 @@ export type StatusAssinaturaWebhook = 'trialing' | 'active' | 'past_due' | 'canc
 export interface StripeWebhookEvent {
   id?: string;
   type?: string;
+  created?: number;
   data?: {
     object?: Record<string, unknown>;
   };
@@ -18,8 +19,11 @@ export interface AtualizacaoAssinaturaStripe {
   planId?: PlanoStripeId;
   gatewayCustomerId?: string;
   gatewaySubscriptionId?: string;
+  limparGatewaySubscriptionId?: boolean;
   accessUntilIso?: string;
+  accessUntilEstimado?: boolean;
   lastPaymentAtIso?: string;
+  eventCreatedIso: string;
   notes: string;
 }
 
@@ -102,6 +106,7 @@ export function extrairAtualizacaoAssinaturaStripe(
   if (!eventType || !obj) return null;
 
   const metadata = lerObjeto(obj.metadata) || {};
+  const eventCreatedIso = unixSegundosParaIso(event.created) || agora.toISOString();
 
   if (
     eventType === 'checkout.session.completed' ||
@@ -126,6 +131,8 @@ export function extrairAtualizacaoAssinaturaStripe(
         : planId
           ? DURACAO_DIAS_PLANO[planId]
           : 30;
+    const subscriptionId = limparString(obj.subscription, 128);
+    const isPagamentoAvulso = obj.mode === 'payment' || !subscriptionId;
 
     return {
       uid,
@@ -133,9 +140,12 @@ export function extrairAtualizacaoAssinaturaStripe(
       status: 'active',
       planId,
       gatewayCustomerId: limparString(obj.customer, 128),
-      gatewaySubscriptionId: limparString(obj.subscription, 128),
+      gatewaySubscriptionId: subscriptionId,
+      limparGatewaySubscriptionId: isPagamentoAvulso,
       accessUntilIso: somarDiasIso(agora, duracaoDias),
-      lastPaymentAtIso: agora.toISOString(),
+      accessUntilEstimado: !isPagamentoAvulso,
+      lastPaymentAtIso: eventCreatedIso,
+      eventCreatedIso,
       notes: `Liberado automaticamente via Stripe (${eventType})`,
     };
   }
@@ -155,6 +165,7 @@ export function extrairAtualizacaoAssinaturaStripe(
       planId: extrairPlano(metadata.planId),
       gatewayCustomerId: limparString(obj.customer, 128),
       gatewaySubscriptionId: limparString(obj.subscription, 128),
+      eventCreatedIso,
       notes: 'Falha no pagamento assíncrono Stripe',
     };
   }
@@ -196,7 +207,8 @@ export function extrairAtualizacaoAssinaturaStripe(
         gatewayCustomerId: limparString(obj.customer, 128),
         gatewaySubscriptionId,
         accessUntilIso: periodEndIso,
-        lastPaymentAtIso: agora.toISOString(),
+        lastPaymentAtIso: eventCreatedIso,
+        eventCreatedIso,
         notes: 'Fatura Stripe paga e renovada automaticamente',
       };
     }
@@ -208,6 +220,7 @@ export function extrairAtualizacaoAssinaturaStripe(
       planId,
       gatewayCustomerId: limparString(obj.customer, 128),
       gatewaySubscriptionId,
+      eventCreatedIso,
       notes: 'Falha na cobrança da fatura Stripe',
     };
   }
@@ -237,6 +250,7 @@ export function extrairAtualizacaoAssinaturaStripe(
       gatewayCustomerId: limparString(obj.customer, 128),
       gatewaySubscriptionId: limparString(obj.id, 128),
       accessUntilIso: periodEndIso,
+      eventCreatedIso,
       notes: `Assinatura sincronizada via Stripe (${eventType})`,
     };
   }
@@ -280,11 +294,13 @@ export function resolverUrlBaseAppSeguro(
   return 'http://localhost:3000';
 }
 
-interface FirestoreDocFields {
+export interface FirestoreDocFields {
   planId?: { stringValue?: string };
   status?: { stringValue?: string };
   gatewayProvider?: { stringValue?: string };
+  gatewaySubscriptionId?: { stringValue?: string };
   accessUntil?: { timestampValue?: string };
+  lastPaymentAt?: { timestampValue?: string };
 }
 
 export function devePreservarAssinaturaManualPermanente(fields?: FirestoreDocFields): boolean {
@@ -298,6 +314,52 @@ export function devePreservarAssinaturaManualPermanente(fields?: FirestoreDocFie
     }
   }
   return false;
+}
+
+export function avaliarAplicacaoWebhook(
+  atualizacao: AtualizacaoAssinaturaStripe,
+  existingFields?: FirestoreDocFields,
+  agora: Date = new Date()
+): { aplicar: boolean; reason?: string; preservarAccessUntilExistente?: boolean } {
+  if (devePreservarAssinaturaManualPermanente(existingFields)) {
+    return { aplicar: false, reason: 'preserved_permanent_manual' };
+  }
+
+  const existingActive = existingFields?.status?.stringValue === 'active';
+  const existingAccessUntilMs = existingFields?.accessUntil?.timestampValue
+    ? new Date(existingFields.accessUntil.timestampValue).getTime()
+    : NaN;
+  const existingAccessFuture =
+    Number.isFinite(existingAccessUntilMs) && existingAccessUntilMs > agora.getTime();
+  const existingSubId = existingFields?.gatewaySubscriptionId?.stringValue || '';
+
+  if ((atualizacao.status === 'past_due' || atualizacao.status === 'canceled') && existingActive) {
+    if (
+      atualizacao.gatewaySubscriptionId &&
+      existingAccessFuture &&
+      (!existingSubId || existingSubId !== atualizacao.gatewaySubscriptionId)
+    ) {
+      return { aplicar: false, reason: 'stale_different_subscription' };
+    }
+
+    if (atualizacao.status === 'past_due' && existingFields?.lastPaymentAt?.timestampValue) {
+      const lastPayMs = new Date(existingFields.lastPaymentAt.timestampValue).getTime();
+      const eventMs = new Date(atualizacao.eventCreatedIso).getTime();
+      if (Number.isFinite(lastPayMs) && Number.isFinite(eventMs) && lastPayMs >= eventMs) {
+        return { aplicar: false, reason: 'stale_failure_after_payment' };
+      }
+    }
+  }
+
+  const preservarAccessUntilExistente = Boolean(
+    atualizacao.accessUntilEstimado &&
+      existingActive &&
+      existingAccessFuture &&
+      atualizacao.gatewaySubscriptionId &&
+      existingSubId === atualizacao.gatewaySubscriptionId
+  );
+
+  return { aplicar: true, preservarAccessUntilExistente };
 }
 
 let cachedToken: { token: string; expiresAt: number; projectId: string } | null = null;
@@ -443,12 +505,15 @@ export async function sincronizarAssinaturaFirestoreViaRest(
 
   const exists = existingResp.status !== 404;
   let existingFields: FirestoreDocFields | undefined;
+  let preservarAccessUntilExistente = false;
   if (exists) {
     const existingDoc = (await existingResp.json()) as { fields?: FirestoreDocFields };
     existingFields = existingDoc.fields;
-    if (devePreservarAssinaturaManualPermanente(existingFields)) {
-      return { synced: false, uid, reason: 'preserved_permanent_manual' };
+    const decisao = avaliarAplicacaoWebhook(atualizacao, existingFields);
+    if (!decisao.aplicar) {
+      return { synced: false, uid, reason: decisao.reason };
     }
+    preservarAccessUntilExistente = Boolean(decisao.preservarAccessUntilExistente);
   }
 
   const agoraIso = new Date().toISOString();
@@ -464,10 +529,12 @@ export async function sincronizarAssinaturaFirestoreViaRest(
   if (atualizacao.gatewayCustomerId) {
     fields.gatewayCustomerId = { stringValue: atualizacao.gatewayCustomerId };
   }
-  if (atualizacao.gatewaySubscriptionId) {
+  if (atualizacao.limparGatewaySubscriptionId) {
+    fields.gatewaySubscriptionId = { stringValue: '' };
+  } else if (atualizacao.gatewaySubscriptionId) {
     fields.gatewaySubscriptionId = { stringValue: atualizacao.gatewaySubscriptionId };
   }
-  if (atualizacao.accessUntilIso) {
+  if (atualizacao.accessUntilIso && !preservarAccessUntilExistente) {
     fields.accessUntil = { timestampValue: atualizacao.accessUntilIso };
   }
   if (atualizacao.lastPaymentAtIso) {

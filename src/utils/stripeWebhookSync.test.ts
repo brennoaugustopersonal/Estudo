@@ -4,6 +4,7 @@ import {
   extrairAtualizacaoAssinaturaStripe,
   resolverUrlBaseAppSeguro,
   devePreservarAssinaturaManualPermanente,
+  avaliarAplicacaoWebhook,
 } from './stripeWebhookSync.ts';
 
 test('checkout.session.completed pago gera ativacao com duracao correta', () => {
@@ -154,4 +155,107 @@ test('resolverUrlBaseAppSeguro bloqueia open redirect para origem externa', () =
     resolverUrlBaseAppSeguro('http://localhost:3002', 'localhost:3002', ''),
     'http://localhost:3002'
   );
+});
+
+test('falha em cartao antigo nao bloqueia acesso ativo pago via Pix', () => {
+  const agora = new Date('2026-06-10T12:00:00.000Z');
+  const falhaCartaoAntigo = extrairAtualizacaoAssinaturaStripe(
+    {
+      id: 'evt_fail_old_card',
+      type: 'invoice.payment_failed',
+      created: Math.floor(agora.getTime() / 1000),
+      data: {
+        object: {
+          subscription: 'sub_old_card',
+          customer: 'cus_123',
+          subscription_details: { metadata: { uid: 'uid_abc' } },
+        },
+      },
+    },
+    agora
+  );
+  assert.ok(falhaCartaoAntigo);
+
+  const decisao = avaliarAplicacaoWebhook(
+    falhaCartaoAntigo,
+    {
+      status: { stringValue: 'active' },
+      gatewayProvider: { stringValue: 'stripe' },
+      gatewaySubscriptionId: { stringValue: '' },
+      accessUntil: { timestampValue: '2026-07-10T12:00:00.000Z' },
+    },
+    agora
+  );
+  assert.equal(decisao.aplicar, false);
+  assert.equal(decisao.reason, 'stale_different_subscription');
+});
+
+test('falha atrasada de fatura nao desfaz renovacao ja paga', () => {
+  const agora = new Date('2026-06-10T12:05:00.000Z');
+  const falhaAnterior = extrairAtualizacaoAssinaturaStripe(
+    {
+      id: 'evt_fail_late',
+      type: 'invoice.payment_failed',
+      created: Math.floor(new Date('2026-06-10T12:00:00.000Z').getTime() / 1000),
+      data: {
+        object: {
+          subscription: 'sub_123',
+          customer: 'cus_123',
+          subscription_details: { metadata: { uid: 'uid_abc' } },
+        },
+      },
+    },
+    agora
+  );
+  assert.ok(falhaAnterior);
+
+  const decisao = avaliarAplicacaoWebhook(
+    falhaAnterior,
+    {
+      status: { stringValue: 'active' },
+      gatewayProvider: { stringValue: 'stripe' },
+      gatewaySubscriptionId: { stringValue: 'sub_123' },
+      accessUntil: { timestampValue: '2026-07-10T12:00:00.000Z' },
+      lastPaymentAt: { timestampValue: '2026-06-10T12:03:00.000Z' },
+    },
+    agora
+  );
+  assert.equal(decisao.aplicar, false);
+  assert.equal(decisao.reason, 'stale_failure_after_payment');
+});
+
+test('checkout.session.completed de assinatura preserva accessUntil real ja gravado pela fatura', () => {
+  const agora = new Date('2026-06-10T12:00:00.000Z');
+  const checkoutSub = extrairAtualizacaoAssinaturaStripe(
+    {
+      id: 'evt_chk_sub',
+      type: 'checkout.session.completed',
+      created: Math.floor(agora.getTime() / 1000),
+      data: {
+        object: {
+          mode: 'subscription',
+          payment_status: 'paid',
+          customer: 'cus_123',
+          subscription: 'sub_123',
+          metadata: { uid: 'uid_abc', planId: 'mensal' },
+        },
+      },
+    },
+    agora
+  );
+  assert.ok(checkoutSub);
+  assert.equal(checkoutSub.accessUntilEstimado, true);
+
+  const decisao = avaliarAplicacaoWebhook(
+    checkoutSub,
+    {
+      status: { stringValue: 'active' },
+      gatewayProvider: { stringValue: 'stripe' },
+      gatewaySubscriptionId: { stringValue: 'sub_123' },
+      accessUntil: { timestampValue: '2026-07-11T00:00:00.000Z' },
+    },
+    agora
+  );
+  assert.equal(decisao.aplicar, true);
+  assert.equal(decisao.preservarAccessUntilExistente, true);
 });
