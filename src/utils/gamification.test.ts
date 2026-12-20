@@ -9,20 +9,24 @@ import {
 } from './gamification';
 import { ItemRevisaoEspacada, TentativaRegistro } from '../types';
 
-test('gamification: cálculo progressivo de níveis por XP', () => {
+test('gamification: cálculo progressivo de 12 patentes militares por XP', () => {
   const n1 = calcularNivelUsuario(0);
   assert.equal(n1.nivel, 1);
-  assert.equal(n1.titulo, 'Recruta do Edital');
+  assert.equal(n1.titulo, 'Soldado');
   assert.equal(n1.progressoNivelPercentual, 0);
 
   const n2 = calcularNivelUsuario(200);
   assert.equal(n2.nivel, 2);
-  assert.equal(n2.titulo, 'Aspirante Operacional');
+  assert.equal(n2.titulo, 'Cabo');
   assert.ok(n2.progressoNivelPercentual > 0);
 
   const n4 = calcularNivelUsuario(1000);
   assert.equal(n4.nivel, 4);
-  assert.equal(n4.titulo, 'Especialista em Bancas');
+  assert.equal(n4.titulo, '2º Sargento');
+
+  const n12 = calcularNivelUsuario(9000);
+  assert.equal(n12.nivel, 12);
+  assert.equal(n12.titulo, 'Coronel');
 });
 
 test('gamification: desbloqueio de medalha Primeiro Tiro na primeira questão', () => {

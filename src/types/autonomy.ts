@@ -30,7 +30,14 @@ export interface DiplomaLegal {
   sigla: string;
   titulo: string;
   numeroNorma: string;
-  esfera: 'FEDERAL' | 'ESTADUAL_MA' | 'MUNICIPAL_ITZ' | 'NORMATIVO';
+  esfera:
+    | 'FEDERAL'
+    | 'MILITAR_FEDERAL'
+    | 'ESTADUAL_MA'
+    | 'ESTADUAL_TO'
+    | 'ESTADUAL_REGIONAL'
+    | 'MUNICIPAL_ITZ'
+    | 'NORMATIVO';
   ultimaAtualizacao: string;
   resumoEstrategico: string;
   concursosAlvo: ConcursoId[];
@@ -52,7 +59,15 @@ export interface TextoBaseLongo {
   id: string;
   titulo: string;
   referencia: string;
-  categoria: 'PORTUGUES' | 'CASO_POLICIAL' | 'OCORRENCIA_TRANSITO' | 'LEGISLACAO_ESPECIAL';
+  categoria:
+    | 'PORTUGUES'
+    | 'CASO_POLICIAL'
+    | 'CASO_MILITAR'
+    | 'CASO_CIENCIAS'
+    | 'OCORRENCIA_TRANSITO'
+    | 'LEGISLACAO_ESPECIAL'
+    | 'CASO_TRANSITO'
+    | 'CASO_SAUDE';
   paragrafos: string[];
 }
 

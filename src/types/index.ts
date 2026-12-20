@@ -1,11 +1,79 @@
+export type UFBrasil =
+  | 'AC' | 'AL' | 'AP' | 'AM' | 'BA' | 'CE' | 'DF' | 'ES' | 'GO'
+  | 'MA' | 'MT' | 'MS' | 'MG' | 'PA' | 'PB' | 'PR' | 'PE' | 'PI'
+  | 'RJ' | 'RN' | 'RS' | 'RO' | 'RR' | 'SC' | 'SP' | 'SE' | 'TO';
+
+export type UFSiglaLower = Lowercase<UFBrasil>;
+
+export type RegiaoBrasil =
+  | 'Nacional'
+  | 'Norte'
+  | 'Nordeste'
+  | 'Centro-Oeste'
+  | 'Sudeste'
+  | 'Sul';
+
+export type CategoriaCarreira =
+  | 'PM'
+  | 'CBM'
+  | 'CFO'
+  | 'FORCAS_ARMADAS'
+  | 'PF_PRF'
+  | 'POLICIA_PENAL'
+  | 'OUTRAS';
+
+export type BancaId =
+  | 'cebraspe'
+  | 'fsadu'
+  | 'fgv'
+  | 'fcc'
+  | 'vunesp'
+  | 'ibfc'
+  | 'idecan'
+  | 'aocp'
+  | 'uema'
+  | 'nucepe'
+  | 'fundatec'
+  | 'cesgranrio'
+  | 'ibade'
+  | 'crs-pmmg'
+  | 'iades'
+  | 'quadrix'
+  | 'selecon'
+  | 'consulplan'
+  | 'fadesp'
+  | 'nc-ufpr'
+  | 'cps-uneb'
+  | 'exercito'
+  | 'fab'
+  | 'marinha';
+
 export type ConcursoId =
   | 'pcma-investigador'
   | 'gmi-imperatriz'
   | 'transito-imperatriz'
   | 'transito-nacional'
   | 'pmma-soldado'
+  | 'cfo-pmma'
+  | 'cbmma-soldado'
+  | 'pmto-soldado'
+  | 'pmpi-soldado'
+  | 'pmce-soldado'
   | 'policia-penal'
-  | 'pf-agente';
+  | 'pf-agente'
+  | 'pcto-investigador'
+  | 'detran-sutran'
+  | 'tec-enfermagem-imperatriz'
+  | 'esa-sargento'
+  | 'eear-sargento'
+  | 'espcex-cadete'
+  | 'cfn-fuzileiro'
+  | 'prf-policial'
+  | `pm${UFSiglaLower}-soldado`
+  | `cbm${UFSiglaLower}-soldado`
+  | `cfo-pm${UFSiglaLower}`
+  | `cfo-cbm${UFSiglaLower}`
+  | `pp-${UFSiglaLower}`;
 
 export interface Concurso {
   id: ConcursoId;
@@ -14,16 +82,22 @@ export interface Concurso {
   orgao: string;
   cargo: string;
   banca: string;
-  bancaId: 'cebraspe' | 'fsadu' | 'fgv' | 'fcc' | 'vunesp' | 'ibfc';
+  bancaId: BancaId;
   anoReferencia: number;
-  statusEdital: 'Vigente / Oficial' | 'Histórico Oficial' | 'Histórico Oficial (Edital nº 001/2019)' | 'Previsto / Termo de Referência';
-  observacaoEdital?: string;
+  statusEdital:
+    | 'Vigente / Oficial'
+    | 'Histórico Oficial'
+    | 'Histórico Oficial (Edital nº 001/2019)'
+    | 'Previsto / Termo de Referência';
   linkEdital: string;
   linkPaginaOficial: string;
   totalVagas: string;
   escolaridade: string;
   remuneracao: string;
-  formatoProva: 'Múltipla Escolha (A, B, C, D, E)' | 'Certo / Errado com Penalidade' | 'Múltipla Escolha (A, B, C, D)';
+  formatoProva:
+    | 'Múltipla Escolha (A, B, C, D, E)'
+    | 'Certo / Errado com Penalidade'
+    | 'Múltipla Escolha (A, B, C, D)';
   regrasPontuacao: {
     totalQuestoes: number;
     pontuacaoMaxima: number;
@@ -36,6 +110,12 @@ export interface Concurso {
   disciplinas: DisciplinaEdital[];
   resumoBanca: string;
   legislacaoPrincipal: string[];
+  uf?: UFBrasil | 'BR';
+  regiao?: RegiaoBrasil;
+  categoria?: CategoriaCarreira;
+  subcategoria?: string;
+  destaque?: boolean;
+  avisoReferencia?: string;
 }
 
 export interface DisciplinaEdital {
@@ -53,7 +133,7 @@ export interface TopicoEdital {
   incidenciaHistorica: number; // Porcentagem de questões na amostra real
   prioridadeEstudo: 'Alta' | 'Média' | 'Baixa';
   projecaoCobranca: 'Muito Alta' | 'Alta' | 'Moderada';
-  grauConfianca: 'Alto (amostra robusta)' | 'Alto (edital oficial 2026)' | 'Médio (amostra parcial)' | 'Baixo (poucas ocorrências)';
+  grauConfianca: 'Alto (amostra robusta)' | 'Médio (amostra parcial)' | 'Baixo (poucas ocorrências)';
   justificativaPrioridade: string;
   teoriaModuloId?: string;
   teoriaTopicoId?: string;
@@ -101,8 +181,6 @@ export interface Questao {
   formato: 'MULTIPLA_ESCOLHA' | 'CERTO_ERRADO';
   enunciado: string;
   textoBase?: string;
-  imagemBaseUrl?: string;
-  imagemBaseAlt?: string;
   alternativas?: QuestaoAlternativa[];
   gabaritoOficial: string;
   gabaritoPreliminar?: string;
@@ -210,10 +288,6 @@ export interface ItemRevisaoEspacada {
   proximaRevisaoData: string;
   ultimaRevisaoData: string;
   historicoAcertos: boolean[];
-  /** Estado anterior à última tentativa; permite reclassificar tipoErro sem perder o cálculo SM-2 original. */
-  intervaloAnteriorDias?: number;
-  fatorFacilidadeAnterior?: number;
-  repeticoesAnteriores?: number;
 }
 
 export interface EstatisticasUsuario {

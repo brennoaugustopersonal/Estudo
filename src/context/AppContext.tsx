@@ -142,7 +142,8 @@ interface AppContextType {
     | 'discursiva'
     | 'tutor'
     | 'caderno-erros'
-    | 'jurisprudencia';
+    | 'jurisprudencia'
+    | 'flashcards';
   setAbaAtiva: (aba: AppContextType['abaAtiva']) => void;
   tentativas: TentativaRegistro[];
   registrarTentativa: (

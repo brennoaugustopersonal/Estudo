@@ -1,0 +1,210 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Safety net global: nega tudo por padrão
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // === Primitivos Reutilizáveis ===
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function isValidConcursoId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 64 && id.matches('^[a-z0-9\\-]+$');
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isAdmin() {
+      return isSignedIn() && (
+        (request.auth.token.email == 'brennoaugusto2012@gmail.com' && request.auth.token.email_verified == true) ||
+        exists(/databases/$(database)/documents/admins/$(request.auth.uid))
+      );
+    }
+
+    function isValidEmail(val) {
+      return val is string && val.size() >= 3 && val.size() <= 160 && val.matches('^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$');
+    }
+
+    function isBoundedStringList(lst, maxSize) {
+      return lst is list && lst.size() <= maxSize && (lst.size() == 0 || lst[0] is string);
+    }
+
+    // === Validation Blueprints ===
+    function isValidUserProfile(data, userId) {
+      return data.keys().hasAll(['uid', 'email', 'displayName', 'concursoAtivoId', 'role', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['uid', 'email', 'displayName', 'concursoAtivoId', 'role', 'photoURL', 'createdAt', 'updatedAt'])
+        && data.uid == userId
+        && isValidId(data.uid)
+        && isValidEmail(data.email)
+        && data.displayName is string && data.displayName.size() >= 1 && data.displayName.size() <= 120
+        && isValidConcursoId(data.concursoAtivoId)
+        && data.role in ['ALUNO', 'ADMIN']
+        && (!('photoURL' in data) || (data.photoURL is string && data.photoURL.size() <= 512))
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidTrialSubscriptionCreate(data, userId) {
+      return data.keys().hasAll(['uid', 'email', 'status', 'planId', 'gatewayProvider', 'trialEndsAt', 'accessUntil', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['uid', 'email', 'status', 'planId', 'gatewayProvider', 'trialEndsAt', 'accessUntil', 'createdAt', 'updatedAt'])
+        && data.uid == userId
+        && isValidId(data.uid)
+        && isValidEmail(data.email)
+        && data.status == 'trialing'
+        && data.planId == 'trial'
+        && data.gatewayProvider == 'none'
+        && data.createdAt == request.time
+        && data.updatedAt == request.time
+        && data.trialEndsAt is timestamp
+        && data.accessUntil is timestamp
+        && data.accessUntil == data.trialEndsAt
+        && data.trialEndsAt >= request.time + duration.value(6, 'd')
+        && data.trialEndsAt <= request.time + duration.value(7, 'd') + duration.value(10, 'm');
+    }
+
+    function isValidSubscriptionAdmin(data, userId) {
+      return data.keys().hasAll(['uid', 'email', 'status', 'planId', 'gatewayProvider', 'trialEndsAt', 'accessUntil', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['uid', 'email', 'status', 'planId', 'gatewayProvider', 'gatewayCustomerId', 'gatewaySubscriptionId', 'trialEndsAt', 'accessUntil', 'lastPaymentAt', 'notes', 'createdAt', 'updatedAt'])
+        && data.uid == userId
+        && isValidId(data.uid)
+        && isValidEmail(data.email)
+        && data.status in ['trialing', 'active', 'past_due', 'canceled', 'expired']
+        && data.planId in ['trial', 'mensal', 'trimestral', 'anual']
+        && data.gatewayProvider in ['none', 'stripe', 'manual_admin']
+        && (!('gatewayCustomerId' in data) || (data.gatewayCustomerId is string && data.gatewayCustomerId.size() <= 128))
+        && (!('gatewaySubscriptionId' in data) || (data.gatewaySubscriptionId is string && data.gatewaySubscriptionId.size() <= 128))
+        && (!('notes' in data) || (data.notes is string && data.notes.size() <= 300))
+        && (!('lastPaymentAt' in data) || data.lastPaymentAt is timestamp)
+        && data.trialEndsAt is timestamp
+        && data.accessUntil is timestamp
+        && data.createdAt is timestamp
+        && data.updatedAt == request.time;
+    }
+
+    function isValidUserProgress(data, userId) {
+      return data.keys().hasAll(['uid', 'concursoAtivoId', 'xpTotal', 'totalResolvidas', 'totalAcertos', 'tempoMedioSegundos', 'updatedAt'])
+        && data.keys().hasOnly(['uid', 'concursoAtivoId', 'xpTotal', 'totalResolvidas', 'totalAcertos', 'tempoMedioSegundos', 'resumoDiario', 'topicosEstudados', 'questoesFavoritas', 'artigosLidos', 'updatedAt'])
+        && data.uid == userId
+        && isValidId(data.uid)
+        && isValidConcursoId(data.concursoAtivoId)
+        && data.xpTotal is number && data.xpTotal >= 0 && data.xpTotal <= 10000000
+        && data.totalResolvidas is number && data.totalResolvidas >= 0 && data.totalResolvidas <= 1000000
+        && data.totalAcertos is number && data.totalAcertos >= 0 && data.totalAcertos <= data.totalResolvidas
+        && data.tempoMedioSegundos is number && data.tempoMedioSegundos >= 0 && data.tempoMedioSegundos <= 36000
+        && (!('resumoDiario' in data) || (data.resumoDiario is map && data.resumoDiario.size() <= 400))
+        && (!('topicosEstudados' in data) || (data.topicosEstudados is map && data.topicosEstudados.size() <= 600))
+        && (!('questoesFavoritas' in data) || isBoundedStringList(data.questoesFavoritas, 300))
+        && (!('artigosLidos' in data) || isBoundedStringList(data.artigosLidos, 500))
+        && data.updatedAt == request.time;
+    }
+
+    // === Coleção: admins (sentinel somente-leitura pelo cliente) ===
+    match /admins/{adminId} {
+      allow get: if isSignedIn() && isValidId(adminId) && request.auth.uid == adminId;
+      allow list, create, update, delete: if false;
+    }
+
+    // === Coleção: users (PII isolada ao dono ou admin) ===
+    match /users/{userId} {
+      allow get: if isSignedIn() && isValidId(userId) && (isOwner(userId) || isAdmin());
+      allow list: if isAdmin();
+      allow create: if isSignedIn()
+        && isValidId(userId)
+        && isOwner(userId)
+        && isValidUserProfile(incoming(), userId)
+        && incoming().role == 'ALUNO'
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isSignedIn()
+        && isValidId(userId)
+        && isValidUserProfile(incoming(), userId)
+        && incoming().uid == existing().uid
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && (
+          isAdmin() ||
+          (
+            isOwner(userId)
+            && incoming().role == existing().role
+            && incoming().email == existing().email
+            && incoming().diff(existing()).affectedKeys().hasOnly(['displayName', 'concursoAtivoId', 'photoURL', 'updatedAt'])
+          )
+        );
+      allow delete: if isAdmin();
+    }
+
+    // === Coleção: subscriptions (alunos SÓ criam trial inicial de 7 dias; NUNCA editam) ===
+    match /subscriptions/{userId} {
+      allow get: if isSignedIn() && isValidId(userId) && (isOwner(userId) || isAdmin());
+      allow list: if isAdmin();
+      allow create: if isSignedIn() && isValidId(userId) && (
+        (isAdmin() && isValidSubscriptionAdmin(incoming(), userId) && incoming().createdAt == request.time) ||
+        (isOwner(userId) && isValidTrialSubscriptionCreate(incoming(), userId))
+      );
+      allow update: if isAdmin()
+        && isValidId(userId)
+        && isValidSubscriptionAdmin(incoming(), userId)
+        && incoming().uid == existing().uid
+        && incoming().createdAt == existing().createdAt
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'status',
+          'planId',
+          'gatewayProvider',
+          'gatewayCustomerId',
+          'gatewaySubscriptionId',
+          'trialEndsAt',
+          'accessUntil',
+          'lastPaymentAt',
+          'notes',
+          'updatedAt'
+        ]);
+      allow delete: if isAdmin();
+    }
+
+    // === Coleção: progress (sincronização compacta por usuário) ===
+    match /progress/{userId} {
+      allow get: if isSignedIn() && isValidId(userId) && (isOwner(userId) || isAdmin());
+      allow list: if isAdmin();
+      allow create: if isSignedIn()
+        && isValidId(userId)
+        && isOwner(userId)
+        && isValidUserProgress(incoming(), userId);
+      allow update: if isSignedIn()
+        && isValidId(userId)
+        && isOwner(userId)
+        && isValidUserProgress(incoming(), userId)
+        && incoming().uid == existing().uid
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'concursoAtivoId',
+          'xpTotal',
+          'totalResolvidas',
+          'totalAcertos',
+          'tempoMedioSegundos',
+          'resumoDiario',
+          'topicosEstudados',
+          'questoesFavoritas',
+          'artigosLidos',
+          'updatedAt'
+        ]);
+      allow delete: if isOwner(userId) || isAdmin();
+    }
+  }
+}

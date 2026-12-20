@@ -1,6 +1,10 @@
 import { DiplomaLegal } from '../types/autonomy';
+import { ARTIGOS_EXPANSAO_POR_DIPLOMA, DIPLOMAS_LEI_SECA_NOVOS } from './leiSecaExpansao';
+import { DIPLOMAS_LEI_SECA_MILITARES } from './leiSecaMilitares';
+import { DIPLOMA_SUS_ENFERMAGEM } from './leiSecaEnfermagem';
+import { vincularDiplomasNacionais } from './leiSecaNacional';
 
-export const DIPLOMAS_LEI_SECA: DiplomaLegal[] = [
+const DIPLOMAS_LEI_SECA_RAW: DiplomaLegal[] = [
   {
     id: 'cf88-seguranca',
     sigla: 'CF/88',
@@ -1150,3 +1154,90 @@ export const DIPLOMAS_LEI_SECA: DiplomaLegal[] = [
     ],
   },
 ];
+
+const DIPLOMAS_COMPARTILHADOS_PCTO = new Set([
+  'cf88-seguranca',
+  'codigo-penal',
+  'codigo-processo-penal',
+  'abuso-autoridade-13869',
+  'drogas-lavagem',
+  'lep-lei-7210',
+]);
+
+const NOVAS_MILITARES_LEI = [
+  'cfo-pmma',
+  'cbmma-soldado',
+  'pmto-soldado',
+  'pmpi-soldado',
+  'pmce-soldado',
+] as const;
+
+const DIPLOMAS_COMPARTILHADOS_MILITARES = new Set([
+  'cf88-seguranca',
+  'codigo-penal',
+  'codigo-processo-penal',
+  'abuso-autoridade-13869',
+  'drogas-lavagem',
+  'cpm-cppm',
+]);
+
+const DIPLOMAS_COMPARTILHADOS_SUTRAN = new Set([
+  'cf88-seguranca',
+  'ctb-lei-9503',
+  'resolucoes-contran',
+  'abuso-autoridade-13869',
+  'legislacao-municipal-itz',
+]);
+
+export const DIPLOMAS_LEI_SECA: DiplomaLegal[] = vincularDiplomasNacionais([
+  ...DIPLOMAS_LEI_SECA_RAW.map((diploma) => {
+    const extras = ARTIGOS_EXPANSAO_POR_DIPLOMA[diploma.id] || [];
+    const idsExistentes = new Set(diploma.artigos.map((a) => a.id));
+    const artigosFiltrados = extras.filter((a) => !idsExistentes.has(a.id));
+    let concursosAlvo =
+      DIPLOMAS_COMPARTILHADOS_PCTO.has(diploma.id) &&
+      !diploma.concursosAlvo.includes('pcto-investigador')
+        ? [...diploma.concursosAlvo, 'pcto-investigador' as const]
+        : diploma.concursosAlvo;
+
+    if (DIPLOMAS_COMPARTILHADOS_MILITARES.has(diploma.id)) {
+      const set = new Set(concursosAlvo);
+      for (const mil of NOVAS_MILITARES_LEI) set.add(mil);
+      concursosAlvo = Array.from(set);
+    } else if (diploma.id === 'legislacao-estadual-ma') {
+      const set = new Set(concursosAlvo);
+      set.add('cfo-pmma');
+      set.add('cbmma-soldado');
+      concursosAlvo = Array.from(set);
+    }
+
+    if (DIPLOMAS_COMPARTILHADOS_SUTRAN.has(diploma.id)) {
+      const set = new Set(concursosAlvo);
+      set.add('detran-sutran');
+      concursosAlvo = Array.from(set);
+    }
+    if (diploma.id === 'legislacao-municipal-itz') {
+      const set = new Set(concursosAlvo);
+      set.add('tec-enfermagem-imperatriz');
+      concursosAlvo = Array.from(set);
+    }
+
+    return {
+      ...diploma,
+      resumoEstrategico: diploma.resumoEstrategico.replace(/(7|13) carreiras/g, '15 carreiras'),
+      concursosAlvo,
+      artigos: [...diploma.artigos, ...artigosFiltrados],
+    };
+  }),
+  ...DIPLOMAS_LEI_SECA_NOVOS.map((diploma) => {
+    const set = new Set(diploma.concursosAlvo);
+    if (DIPLOMAS_COMPARTILHADOS_SUTRAN.has(diploma.id)) set.add('detran-sutran');
+    if (diploma.id === 'legislacao-municipal-itz') set.add('tec-enfermagem-imperatriz');
+    return {
+      ...diploma,
+      concursosAlvo: Array.from(set),
+    };
+  }),
+  ...DIPLOMAS_LEI_SECA_MILITARES,
+  DIPLOMA_SUS_ENFERMAGEM,
+]);

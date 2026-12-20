@@ -2,7 +2,6 @@ import React, { useState, useMemo, useEffect } from 'react';
 import { useApp } from '../context/AppContext';
 import { DIPLOMAS_LEI_SECA } from '../data/leiSecaData';
 import { ArtigoLeiSeca, GrifoArtigo, TipoGrifoLei } from '../types/autonomy';
-import { artigoLeiSecaCorrespondeBusca, resolverPresetQuestoesArtigo } from '../utils/leiSecaSearch';
 import {
   Scale,
   Search,
@@ -27,25 +26,25 @@ const ESTILO_GRIFO: Record<
   PRAZO: {
     rotulo: 'Prazo Fatal',
     badgeClass: 'bg-amber-50 text-amber-900 border-amber-200',
-    markClass: 'bg-amber-100/90 text-amber-950 border-b-2 border-amber-400 px-0.5 rounded-xs',
+    markClass: 'bg-amber-100/90 dark:bg-yellow-500/20 text-amber-950 dark:text-yellow-200 border-b-2 border-amber-400 dark:border-yellow-400 px-0.5 rounded-xs',
     Icone: Clock,
   },
   EXCECAO: {
     rotulo: 'Exceção / Regra',
     badgeClass: 'bg-indigo-50 text-indigo-900 border-indigo-200',
-    markClass: 'bg-indigo-100/80 text-indigo-950 border-b-2 border-indigo-400 px-0.5 rounded-xs',
+    markClass: 'bg-indigo-100/80 dark:bg-orange-500/20 text-indigo-950 dark:text-orange-200 border-b-2 border-indigo-400 dark:border-orange-400 px-0.5 rounded-xs',
     Icone: ShieldAlert,
   },
   PEGADINHA: {
     rotulo: 'Pegadinha de Banca',
     badgeClass: 'bg-rose-50 text-rose-900 border-rose-200',
-    markClass: 'bg-rose-100/90 text-rose-950 border-b-2 border-rose-400 px-0.5 rounded-xs',
+    markClass: 'bg-rose-100/90 dark:bg-rose-500/20 text-rose-950 dark:text-rose-200 border-b-2 border-rose-400 dark:border-rose-400 px-0.5 rounded-xs',
     Icone: AlertTriangle,
   },
   SUMULA: {
     rotulo: 'Jurisprudência STF/STJ',
     badgeClass: 'bg-emerald-50 text-emerald-900 border-emerald-200',
-    markClass: 'bg-emerald-100/80 text-emerald-950 border-b-2 border-emerald-500 px-0.5 rounded-xs',
+    markClass: 'bg-emerald-100/80 dark:bg-emerald-500/20 text-emerald-950 dark:text-emerald-200 border-b-2 border-emerald-500 dark:border-emerald-400 px-0.5 rounded-xs',
     Icone: Gavel,
   },
 };
@@ -105,20 +104,24 @@ function mapearDisciplinaLeiParaQuestoes(diplomaId: string, disciplinaId: string
     case 'execucao-penal':
       return 'execucao-penal';
     case 'legislacao-guarda':
-    case 'especifica-gmi':
       return 'especifica-gmi';
-    case 'direito-militar':
-      return 'direito-militar';
     case 'legislacao-especial':
       return 'legislacao-especial';
     case 'direito-penal-militar':
       return 'direito-militar';
     case 'legislacao-estadual':
+      if (diplomaId.includes('to')) return 'estatuto-pcto';
       return diplomaId.includes('pmma') ? 'direito-militar' : 'estatuto-pcma';
+    case 'estatuto-pcto':
+      return 'estatuto-pcto';
+    case 'geohistoria-tocantins':
+      return 'geohistoria-tocantins';
+    case 'licitacoes-improbidade':
+      return 'dir-administrativo';
     case 'legislacao-municipal':
       return 'legislacao-imperatriz';
     default:
-      return undefined;
+      return diplomaId === 'licitacoes-improbidade' ? 'dir-administrativo' : undefined;
   }
 }
 
@@ -133,7 +136,6 @@ export const LeiSecaView: React.FC = () => {
     abrirQuestoesComFiltro,
     leiSecaPreset,
     setLeiSecaPreset,
-    todasQuestoes,
   } = useApp();
 
   // Ordena diplomas priorizando os vinculados ao concurso ativo
@@ -183,7 +185,7 @@ export const LeiSecaView: React.FC = () => {
   );
 
   const artigosFiltrados = useMemo(() => {
-    const q = busca.trim();
+    const q = busca.trim().toLowerCase();
     const base: { artigo: ArtigoLeiSeca; diplomaSigla: string }[] = q
       ? diplomasOrdenados.flatMap((d) =>
           d.artigos.map((artigo) => ({ artigo, diplomaSigla: d.sigla }))
@@ -205,7 +207,12 @@ export const LeiSecaView: React.FC = () => {
         return false;
       }
       if (!q) return true;
-      return artigoLeiSecaCorrespondeBusca(artigo, q);
+      return (
+        artigo.numero.toLowerCase().includes(q) ||
+        artigo.epigrafe.toLowerCase().includes(q) ||
+        artigo.texto.toLowerCase().includes(q) ||
+        artigo.topicoRelacionado.toLowerCase().includes(q)
+      );
     });
   }, [busca, diplomaAtual, diplomasOrdenados, filtroTipo, progressoLeiSeca.artigosFavoritos]);
 
@@ -262,7 +269,7 @@ export const LeiSecaView: React.FC = () => {
           key={chave}
           type="button"
           onClick={() => handleRevelarLacuna(chave)}
-          className="inline-flex items-center gap-1 bg-indigo-600 hover:bg-indigo-700 text-white font-sans text-xs font-semibold px-2.5 py-0.5 mx-0.5 rounded transition-colors cursor-pointer align-baseline"
+          className="inline-flex items-center gap-1 bg-slate-900 hover:bg-indigo-700 text-white font-sans text-xs font-semibold px-2.5 py-0.5 mx-0.5 rounded transition-colors cursor-pointer align-baseline"
           title="Tente lembrar o termo exato da lei e clique para revelar (+5 XP)"
         >
           <span>[ revelar termo ]</span>
@@ -321,13 +328,13 @@ export const LeiSecaView: React.FC = () => {
       {/* Barra de Busca e Filtros Semânticos */}
       <div className="bg-white border border-slate-200 rounded-xl p-4 flex flex-col lg:flex-row lg:items-center justify-between gap-3">
         <div className="relative flex-1 max-w-md">
-          <Search className="w-4 h-4 text-slate-500 absolute left-3 top-1/2 -translate-y-1/2" />
+          <Search className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
           <input
             type="search"
             value={busca}
             onChange={(e) => setBusca(e.target.value)}
             placeholder="Buscar artigo, prazo ou tema em todas as leis (ex.: 24 horas, art. 121-A, RDD)..."
-            className="w-full pl-9 pr-3 py-2 text-xs border border-slate-300 rounded-lg focus:outline-none focus:ring-1 focus:ring-indigo-600"
+            className="w-full pl-9 pr-3 py-2 text-xs border border-slate-300 rounded-lg focus:outline-none focus:ring-1 focus:ring-slate-900"
           />
         </div>
 
@@ -348,7 +355,7 @@ export const LeiSecaView: React.FC = () => {
               onClick={() => setFiltroTipo(f.id)}
               className={`px-2.5 py-1.5 rounded-md font-medium border transition-colors cursor-pointer ${
                 filtroTipo === f.id
-                  ? 'bg-indigo-600 text-white border-indigo-600'
+                  ? 'bg-slate-900 text-white border-slate-900'
                   : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-50'
               }`}
             >
@@ -372,7 +379,7 @@ export const LeiSecaView: React.FC = () => {
             </span>
           </div>
 
-          <div className="max-h-56 lg:max-h-[680px] overflow-y-auto divide-y divide-slate-100">
+          <div className="max-h-[680px] overflow-y-auto divide-y divide-slate-100">
             {diplomasOrdenados.map((dip) => {
               const ativo = dip.id === diplomaAtual.id && !busca.trim();
               const prioritario = dip.concursosAlvo.includes(concursoAtivo.id);
@@ -390,7 +397,7 @@ export const LeiSecaView: React.FC = () => {
                   }}
                   className={`w-full text-left px-4 py-3.5 transition-colors cursor-pointer ${
                     ativo
-                      ? 'bg-indigo-600 text-white'
+                      ? 'bg-slate-900 text-white'
                       : 'bg-white hover:bg-slate-50 text-slate-800'
                   }`}
                 >
@@ -398,7 +405,7 @@ export const LeiSecaView: React.FC = () => {
                     <span className="font-bold text-xs">{dip.sigla}</span>
                     <span
                       className={`text-[10px] font-mono tabular-nums ${
-                        ativo ? 'text-indigo-200' : 'text-slate-500'
+                        ativo ? 'text-white/90' : 'text-slate-500'
                       }`}
                     >
                       {lidosDip}/{dip.artigos.length} lidos
@@ -406,16 +413,16 @@ export const LeiSecaView: React.FC = () => {
                   </div>
                   <p
                     className={`text-[11px] mt-0.5 line-clamp-2 leading-snug ${
-                      ativo ? 'text-indigo-100' : 'text-slate-600'
+                      ativo ? 'text-white/95' : 'text-slate-600'
                     }`}
                   >
                     {dip.titulo}
                   </p>
                   <div className="mt-1.5 flex items-center justify-between gap-2 text-[10px]">
-                    <span className={`shrink-0 ${ativo ? 'text-amber-300 font-semibold' : prioritario ? 'text-indigo-700 font-semibold' : 'text-slate-500'}`}>
+                    <span className={ativo ? 'text-amber-100 font-semibold' : prioritario ? 'text-indigo-700 font-semibold' : 'text-slate-400'}>
                       {prioritario ? `● Prioritário ${concursoAtivo.sigla}` : 'Complementar'}
                     </span>
-                    <span className={`truncate ${ativo ? 'text-indigo-200' : 'text-slate-500'}`} title={dip.numeroNorma}>
+                    <span className={`truncate max-w-[140px] ${ativo ? 'text-white/80' : 'text-slate-400'}`}>
                       {dip.numeroNorma}
                     </span>
                   </div>
@@ -451,7 +458,7 @@ export const LeiSecaView: React.FC = () => {
                   setBusca('');
                   setFiltroTipo('TODOS');
                 }}
-                className="px-3.5 py-1.5 text-xs font-semibold text-white bg-indigo-600 rounded-lg cursor-pointer"
+                className="px-3.5 py-1.5 text-xs font-semibold text-white bg-slate-900 rounded-lg cursor-pointer"
               >
                 Limpar filtros da Lei Seca
               </button>
@@ -494,7 +501,7 @@ export const LeiSecaView: React.FC = () => {
                         className={`p-2 rounded-lg border transition-colors cursor-pointer ${
                           favorito
                             ? 'bg-amber-50 border-amber-300 text-amber-700'
-                            : 'bg-white border-slate-200 text-slate-500 hover:text-slate-700'
+                            : 'bg-white border-slate-200 text-slate-400 hover:text-slate-700'
                         }`}
                         title={favorito ? 'Remover dos favoritos' : 'Favoritar artigo crítico'}
                         aria-label="Favoritar artigo"
@@ -515,7 +522,7 @@ export const LeiSecaView: React.FC = () => {
                         className={`p-2 rounded-lg border transition-colors cursor-pointer ${
                           notaSalva
                             ? 'bg-indigo-50 border-indigo-200 text-indigo-700'
-                            : 'bg-white border-slate-200 text-slate-500 hover:text-slate-700'
+                            : 'bg-white border-slate-200 text-slate-400 hover:text-slate-700'
                         }`}
                         title="Anotação pessoal neste artigo"
                         aria-label="Abrir nota do artigo"
@@ -595,7 +602,7 @@ export const LeiSecaView: React.FC = () => {
                             value={rascunhoNota}
                             onChange={(e) => setRascunhoNota(e.target.value)}
                             placeholder="Anote macetes, súmulas ou erros recorrentes sobre este artigo..."
-                            className="w-full p-2.5 border border-slate-300 rounded-md bg-white text-xs focus:outline-none focus:ring-1 focus:ring-indigo-600"
+                            className="w-full p-2.5 border border-slate-300 rounded-md bg-white text-xs focus:outline-none focus:ring-1 focus:ring-slate-900"
                           />
                           <div className="flex items-center justify-end gap-2">
                             <button
@@ -611,7 +618,7 @@ export const LeiSecaView: React.FC = () => {
                                 salvarNotaArtigo(artigo.id, rascunhoNota);
                                 setNotaAbertaId(null);
                               }}
-                              className="px-3 py-1 font-semibold text-white bg-indigo-600 rounded-md hover:bg-indigo-700 cursor-pointer"
+                              className="px-3 py-1 font-semibold text-white bg-slate-900 rounded-md hover:bg-slate-800 cursor-pointer"
                             >
                               Salvar Nota
                             </button>
@@ -635,13 +642,9 @@ export const LeiSecaView: React.FC = () => {
                           concursoId: diplomaAtual.concursosAlvo.includes(concursoAtivo.id)
                             ? concursoAtivo.id
                             : 'TODOS',
-                          ...resolverPresetQuestoesArtigo(
-                            artigo,
-                            todasQuestoes,
-                            mapearDisciplinaLeiParaQuestoes(
-                              diplomaAtual.id,
-                              artigo.disciplinaId
-                            )
+                          disciplinaId: mapearDisciplinaLeiParaQuestoes(
+                            diplomaAtual.id,
+                            artigo.disciplinaId
                           ),
                         })
                       }

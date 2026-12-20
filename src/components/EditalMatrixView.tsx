@@ -152,7 +152,7 @@ export const EditalMatrixView: React.FC = () => {
           <h1 className="text-2xl font-bold tracking-tight text-slate-900">
             {visao === 'edital'
               ? `Edital Verticalizado — ${concursoAtivo.cargo}`
-              : 'Matriz de Aproveitamento entre as 7 Carreiras'}
+              : `Matriz de Aproveitamento entre as ${CARREIRAS_COLUNAS_MATRIZ.length} Carreiras`}
           </h1>
         </div>
 
@@ -175,7 +175,7 @@ export const EditalMatrixView: React.FC = () => {
                 : 'text-slate-600 hover:text-slate-900'
             }`}
           >
-            Matriz de Sinergia (7 Carreiras)
+            Matriz de Sinergia ({CARREIRAS_COLUNAS_MATRIZ.length} Carreiras)
           </button>
         </div>
       </div>
@@ -690,13 +690,13 @@ export const EditalMatrixView: React.FC = () => {
           )}
         </div>
       ) : (
-        /* Matriz de Aproveitamento Integrada entre todas as 7 Carreiras */
+        /* Matriz de Aproveitamento Integrada entre todas as 8 Carreiras */
         <div className="space-y-6">
           <div className="bg-slate-50 border border-slate-200 rounded-xl p-4 text-xs text-slate-700 leading-relaxed">
             <strong className="text-slate-900">Estratégia de Sinergia Multi-Edital: </strong>
-            Esta matriz cruza os blocos comuns e específicos das <strong>7 carreiras</strong> (PCMA, Guarda
-            Municipal de Imperatriz, SETRAN Imperatriz, Trânsito Nacional, PMMA, Polícia Penal e Polícia
-            Federal) com acesso direto à teoria completa e ao banco de questões de cada disciplina.
+            Esta matriz cruza os blocos comuns e específicos das <strong>{CARREIRAS_COLUNAS_MATRIZ.length} carreiras</strong> (PCMA, PC-TO,
+            GMI, SETRAN-ITZ, Trânsito Nacional, Polícia Penal, PF, PMMA, CFO-PMMA, CBMMA, PMTO, PMPI e PMCE)
+            com acesso direto à teoria completa e ao banco de questões de cada disciplina.
           </div>
 
           <div className="bg-white border border-slate-200 rounded-xl overflow-hidden shadow-xs">

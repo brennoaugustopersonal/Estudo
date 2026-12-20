@@ -3,6 +3,8 @@ import { TEORIA_COMPLETA_DATA, ModuloDisciplinaTeoria } from '../data/teoriaComp
 import { useApp } from '../context/AppContext';
 import { buscarTopicosTeoriaGlobal } from '../utils/studyAnalytics';
 import { enriquecerTopicoTeoria } from '../utils/teoriaEnrichment';
+import { obterEsquemasModulo } from '../data/esquemasMnemonicos';
+import { EsquemasMnemonicosPanel } from './EsquemasMnemonicosPanel';
 import {
   Search,
   CheckCircle2,
@@ -18,7 +20,14 @@ import {
   Gavel,
   BookOpenCheck,
   HelpCircle,
+  Highlighter,
+  StickyNote,
 } from 'lucide-react';
+import {
+  useTheoryAnnotations,
+  ESTILOS_GRIFO,
+  type CorMarcaTexto,
+} from '../hooks/useTheoryAnnotations';
 
 export const TeoriaCompletaView: React.FC = () => {
   const {
@@ -47,8 +56,16 @@ export const TeoriaCompletaView: React.FC = () => {
   );
   const [termoBusca, setTermoBusca] = useState<string>('');
   const [respostasMiniQuiz, setRespostasMiniQuiz] = useState<Record<string, number>>({});
+  const [notaAberta, setNotaAberta] = useState<boolean>(false);
   const articleRef = useRef<HTMLElement>(null);
-  const rolarAposDeepLinkRef = useRef(false);
+  const {
+    definirGrifoSecao,
+    obterGrifoSecao,
+    salvarNotaTopico,
+    obterNotaTopico,
+    totalGrifos,
+    totalNotas,
+  } = useTheoryAnnotations();
 
   // Consome deep-link vindo do Edital Verticalizado ou da Matriz de Sinergia
   useEffect(() => {
@@ -61,19 +78,10 @@ export const TeoriaCompletaView: React.FC = () => {
           : mod.topicos[0];
         setTopicoAtivoId((top || mod.topicos[0]).id);
         setTermoBusca('');
-        rolarAposDeepLinkRef.current = true;
       }
       setTeoriaPreset(null);
     }
   }, [teoriaPreset, setTeoriaPreset]);
-
-  useEffect(() => {
-    if (!rolarAposDeepLinkRef.current) return;
-    rolarAposDeepLinkRef.current = false;
-    requestAnimationFrame(() => {
-      articleRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    });
-  }, [disciplinaAtivaId, topicoAtivoId]);
 
   // Ao trocar de carreira manualmente, seleciona a primeira matéria prioritária
   useEffect(() => {
@@ -95,6 +103,11 @@ export const TeoriaCompletaView: React.FC = () => {
   const topicoAtual = useMemo(
     () => enriquecerTopicoTeoria(disciplinaAtual, topicoBruto),
     [disciplinaAtual, topicoBruto]
+  );
+
+  const esquemasModulo = useMemo(
+    () => obterEsquemasModulo(disciplinaAtual.id),
+    [disciplinaAtual.id]
   );
 
   // Limpa seleções visuais de mini-check ao mudar de tópico apenas para manter foco limpo
@@ -204,7 +217,7 @@ export const TeoriaCompletaView: React.FC = () => {
           </div>
         </div>
 
-        <div className="flex items-center gap-1.5 overflow-x-auto flex-nowrap sm:flex-wrap pb-1.5 -mx-1 px-1">
+        <div className="flex flex-wrap items-center gap-1.5">
           {TEORIA_COMPLETA_DATA.map((disc) => {
             const ativa = disc.id === disciplinaAtual.id;
             const pertenceAoConcurso = disc.concursosAlvo.includes(concursoAtivo.id);
@@ -217,9 +230,9 @@ export const TeoriaCompletaView: React.FC = () => {
                   setTopicoAtivoId(disc.topicos[0].id);
                   setTermoBusca('');
                 }}
-                className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-colors cursor-pointer inline-flex items-center gap-1.5 whitespace-nowrap shrink-0 ${
+                className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-colors cursor-pointer inline-flex items-center gap-1.5 ${
                   ativa
-                    ? 'bg-indigo-600 text-white font-semibold'
+                    ? 'bg-slate-900 text-white font-semibold'
                     : 'bg-slate-50 border border-slate-200 text-slate-700 hover:bg-slate-100'
                 }`}
               >
@@ -244,21 +257,21 @@ export const TeoriaCompletaView: React.FC = () => {
         <aside className="lg:col-span-4 space-y-4">
           <div className="bg-white border border-slate-200 rounded-xl p-4 shadow-xs space-y-3">
             <div className="relative">
-              <Search className="w-3.5 h-3.5 absolute left-3 top-2.5 text-slate-500" />
+              <Search className="w-3.5 h-3.5 absolute left-3 top-2.5 text-slate-400" />
               <input
                 type="text"
                 value={termoBusca}
                 onChange={(e) => setTermoBusca(e.target.value)}
                 aria-label="Buscar assunto em todas as disciplinas"
                 placeholder={`Buscar nas ${TEORIA_COMPLETA_DATA.length} matérias...`}
-                className="w-full pl-9 pr-8 py-1.5 text-xs rounded-lg border border-slate-300 focus:outline-none focus:ring-1 focus:ring-indigo-600"
+                className="w-full pl-9 pr-8 py-1.5 text-xs rounded-lg border border-slate-300 focus:outline-none focus:ring-1 focus:ring-slate-900"
               />
               {buscandoGlobal && (
                 <button
                   type="button"
                   onClick={() => setTermoBusca('')}
                   aria-label="Limpar busca"
-                  className="absolute right-2 top-2 text-slate-500 hover:text-slate-700 p-0.5 cursor-pointer"
+                  className="absolute right-2 top-2 text-slate-400 hover:text-slate-700 p-0.5 cursor-pointer"
                 >
                   <X className="w-3.5 h-3.5" />
                 </button>
@@ -308,7 +321,7 @@ export const TeoriaCompletaView: React.FC = () => {
                         onClick={() => handleSelecionarTopico(topico.id, disciplinaId)}
                         className={`w-full text-left p-3 rounded-lg border text-xs transition-colors cursor-pointer ${
                           ativo
-                            ? 'border-indigo-600 bg-slate-50 ring-1 ring-indigo-600 font-semibold text-slate-900'
+                            ? 'border-slate-900 bg-slate-50 ring-1 ring-slate-900 font-semibold text-slate-900'
                             : 'border-slate-200 hover:border-slate-300 bg-white text-slate-700'
                         }`}
                       >
@@ -338,15 +351,20 @@ export const TeoriaCompletaView: React.FC = () => {
                       onClick={() => handleSelecionarTopico(topico.id)}
                       className={`w-full text-left p-3 rounded-lg border text-xs transition-colors cursor-pointer ${
                         ativo
-                          ? 'border-indigo-600 bg-slate-50 ring-1 ring-indigo-600 font-semibold text-slate-900'
+                          ? 'border-slate-900 bg-slate-50 ring-1 ring-slate-900 font-semibold text-slate-900'
                           : 'border-slate-200 hover:border-slate-300 bg-white text-slate-700'
                       }`}
                     >
                       <div className="flex items-center justify-between mb-1">
-                        <span className="text-[11px] font-mono text-slate-500 tabular-nums">
+                        <span className="text-[11px] font-mono text-slate-400 tabular-nums">
                           {String(idx + 1).padStart(2, '0')}.
                         </span>
-                        {dominado && <span className="text-[10px] text-emerald-700 font-bold">Dominado</span>}
+                        <div className="flex items-center gap-1.5">
+                          {obterNotaTopico(topico.id) && (
+                            <StickyNote className="w-3 h-3 text-amber-500" aria-label="Tópico com nota pessoal" />
+                          )}
+                          {dominado && <span className="text-[10px] text-emerald-700 font-bold">Dominado</span>}
+                        </div>
                       </div>
                       <div className="font-bold leading-snug">{topico.titulo}</div>
                       <div className="text-[11px] text-slate-500 truncate mt-0.5 font-normal">
@@ -411,6 +429,11 @@ export const TeoriaCompletaView: React.FC = () => {
                   {sec.titulo}
                 </a>
               ))}
+              {esquemasModulo && (
+                <a href="#esquemas-visuais" className="text-orange-700 dark:text-yellow-400 hover:underline font-semibold">
+                  Esquemas & Mnemônicos
+                </a>
+              )}
               <a href="#caso-aplicado" className="text-indigo-700 hover:underline font-medium">
                 Caso Aplicado
               </a>
@@ -420,7 +443,46 @@ export const TeoriaCompletaView: React.FC = () => {
               <a href="#mini-check" className="text-indigo-700 hover:underline font-medium">
                 Mini-Check ({topicoAtual.miniQuizFixacao.length})
               </a>
+              <button
+                type="button"
+                onClick={() => setNotaAberta((prev) => !prev)}
+                className="inline-flex items-center gap-1 text-amber-700 dark:text-amber-400 hover:underline font-semibold cursor-pointer"
+              >
+                <StickyNote className="w-3.5 h-3.5" />
+                <span>
+                  {obterNotaTopico(topicoAtual.id) ? 'Ver Nota Pessoal' : 'Adicionar Nota'}
+                </span>
+              </button>
+              {(totalGrifos > 0 || totalNotas > 0) && (
+                <span className="text-slate-400">
+                  · {totalGrifos} grifos · {totalNotas} notas salvas offline
+                </span>
+              )}
             </nav>
+
+            {notaAberta && (
+              <div className="mt-3 p-3.5 rounded-xl bg-amber-50/80 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800/70 space-y-2 max-w-3xl">
+                <div className="flex items-center justify-between">
+                  <span className="text-xs font-bold text-amber-900 dark:text-amber-200 flex items-center gap-1.5">
+                    <StickyNote className="w-3.5 h-3.5" /> Suas Notas deste Tópico (Salvas Automaticamente)
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() => setNotaAberta(false)}
+                    className="text-xs text-amber-700 dark:text-amber-300 hover:underline cursor-pointer"
+                  >
+                    Fechar
+                  </button>
+                </div>
+                <textarea
+                  value={obterNotaTopico(topicoAtual.id)}
+                  onChange={(e) => salvarNotaTopico(topicoAtual.id, e.target.value)}
+                  rows={3}
+                  placeholder="Anote macetes próprios, artigos que sempre esquece ou dúvidas para revisar antes da prova..."
+                  className="w-full px-3 py-2 text-xs rounded-lg border border-amber-300 dark:border-yellow-500/40 bg-white dark:bg-[#0e0e11] text-slate-800 dark:text-zinc-100 focus:outline-none focus:ring-2 focus:ring-amber-400"
+                />
+              </div>
+            )}
           </header>
 
           {/* 1. Base Normativa & Dispositivos */}
@@ -435,23 +497,63 @@ export const TeoriaCompletaView: React.FC = () => {
             </ul>
           </section>
 
-          {/* 2. Seções Doutrinárias Completas (Legibilidade ideal max-w-3xl) */}
+          {/* 1B. Central Interativa de Esquemas Esquematizados & Mnemônicos Avançados */}
+          {esquemasModulo && <EsquemasMnemonicosPanel dados={esquemasModulo} />}
+
+          {/* 2. Seções Doutrinárias Completas com Marca-Texto Persistente */}
           <section className="space-y-6 max-w-3xl">
-            {topicoAtual.secoesDoutrina.map((secao, idx) => (
-              <div key={idx} id={`secao-aula-${idx}`} className="space-y-2.5 scroll-mt-24">
-                <h3 className="text-base font-bold text-slate-900 leading-snug">{secao.titulo}</h3>
-                <p className="text-sm text-slate-700 leading-relaxed whitespace-pre-line">{secao.conteudo}</p>
-                {secao.pontosChave && secao.pontosChave.length > 0 && (
-                  <div className="bg-slate-50 border-l-2 border-indigo-600 pl-3.5 py-2 space-y-1">
-                    {secao.pontosChave.map((ponto, j) => (
-                      <p key={j} className="text-xs text-slate-800 leading-relaxed">
-                        <strong className="text-slate-900">Ponto-chave:</strong> {ponto}
-                      </p>
-                    ))}
+            {topicoAtual.secoesDoutrina.map((secao, idx) => {
+              const corAtual = obterGrifoSecao(topicoAtual.id, idx);
+              const estiloCor = ESTILOS_GRIFO[corAtual];
+              const cores: CorMarcaTexto[] = ['amarelo', 'verde', 'azul', 'rosa', 'nenhuma'];
+              return (
+                <div
+                  key={idx}
+                  id={`secao-aula-${idx}`}
+                  className={`space-y-2.5 scroll-mt-24 transition-colors ${estiloCor.classeSecao}`}
+                >
+                  <div className="flex flex-wrap items-start justify-between gap-2">
+                    <h3 className="text-base font-bold text-slate-900 leading-snug">{secao.titulo}</h3>
+                    <div
+                      className="inline-flex items-center gap-1 bg-slate-100 dark:bg-zinc-900 px-1.5 py-1 rounded-lg border border-slate-200 dark:border-zinc-700 shrink-0"
+                      aria-label="Marca-texto da seção"
+                    >
+                      <Highlighter className="w-3 h-3 text-slate-400 mr-0.5" />
+                      {cores.map((cor) => (
+                        <button
+                          key={cor}
+                          type="button"
+                          onClick={() =>
+                            definirGrifoSecao(
+                              topicoAtual.id,
+                              idx,
+                              cor === corAtual ? 'nenhuma' : cor
+                            )
+                          }
+                          title={ESTILOS_GRIFO[cor].label}
+                          aria-label={`Grifar seção: ${ESTILOS_GRIFO[cor].label}`}
+                          className={`w-3.5 h-3.5 rounded-full transition-transform cursor-pointer ${ESTILOS_GRIFO[cor].swatch} ${
+                            cor === corAtual
+                              ? 'ring-2 ring-offset-1 ring-slate-900 dark:ring-white scale-110'
+                              : 'opacity-75 hover:opacity-100'
+                          }`}
+                        />
+                      ))}
+                    </div>
                   </div>
-                )}
-              </div>
-            ))}
+                  <p className="text-sm text-slate-700 leading-relaxed whitespace-pre-line">{secao.conteudo}</p>
+                  {secao.pontosChave && secao.pontosChave.length > 0 && (
+                    <div className="bg-slate-50 dark:bg-[#141418] border border-slate-200 dark:border-[#2a2a31] rounded-lg px-3.5 py-2.5 space-y-1">
+                      {secao.pontosChave.map((ponto, j) => (
+                        <p key={j} className="text-xs text-slate-800 dark:text-zinc-200 leading-relaxed">
+                          <strong className="text-orange-700 dark:text-yellow-400">Ponto-chave:</strong> {ponto}
+                        </p>
+                      ))}
+                    </div>
+                  )}
+                </div>
+              );
+            })}
           </section>
 
           {/* 3. Tabela Comparativa (quando existir) */}
@@ -518,7 +620,7 @@ export const TeoriaCompletaView: React.FC = () => {
               <ul className="space-y-1.5 text-xs text-slate-700 leading-relaxed">
                 {topicoAtual.jurisprudenciaVinculada.map((jur, idx) => (
                   <li key={idx} className="flex items-start gap-2">
-                    <span className="text-slate-500 font-mono">•</span>
+                    <span className="text-slate-400 font-mono">•</span>
                     <span>{jur}</span>
                   </li>
                 ))}
@@ -636,7 +738,7 @@ export const TeoriaCompletaView: React.FC = () => {
                 return (
                   <div key={chave} className="bg-white border border-slate-200 rounded-lg p-4 space-y-3 text-xs">
                     <p className="font-semibold text-slate-900 leading-relaxed">
-                      <span className="font-mono text-slate-500 mr-1.5 tabular-nums">{qIdx + 1}.</span>
+                      <span className="font-mono text-slate-400 mr-1.5 tabular-nums">{qIdx + 1}.</span>
                       {mq.pergunta}
                     </p>
 
@@ -652,7 +754,7 @@ export const TeoriaCompletaView: React.FC = () => {
                           } else if (selecionada) {
                             estiloBtn = 'border-rose-400 bg-rose-50 text-rose-950';
                           } else {
-                            estiloBtn = 'border-slate-100 bg-slate-50 text-slate-500';
+                            estiloBtn = 'border-slate-100 bg-slate-50 text-slate-400';
                           }
                         }
 
@@ -720,7 +822,7 @@ export const TeoriaCompletaView: React.FC = () => {
               <button
                 type="button"
                 onClick={handleIrParaQuestoes}
-                className="px-4 py-2 text-xs font-bold text-white bg-indigo-600 hover:bg-indigo-700 rounded-lg transition-colors inline-flex items-center gap-2 cursor-pointer shadow-xs"
+                className="px-4 py-2 text-xs font-bold text-white bg-slate-900 hover:bg-slate-800 rounded-lg transition-colors inline-flex items-center gap-2 cursor-pointer shadow-xs"
               >
                 <HelpCircle className="w-3.5 h-3.5" />
                 <span>Resolver Questões deste Assunto</span>

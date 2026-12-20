@@ -1,3 +1,8 @@
+import { CASOS_DISCURSIVOS_EXPANSAO } from './discursivasExpansao';
+import { CASOS_DISCURSIVOS_MILITARES } from './discursivasMilitares';
+import { CASOS_DISCURSIVOS_SUTRAN_ENFERMAGEM } from './discursivasSutranEnfermagem';
+import { completarDiscursivasNacionais } from './discursivasNacionais';
+
 export interface ProvaDiscursivaCaso {
   id: string;
   concursoId: string;
@@ -13,7 +18,7 @@ export interface ProvaDiscursivaCaso {
   dicasRedacaoBanca: string[];
 }
 
-export const CASOS_DISCURSIVOS: ProvaDiscursivaCaso[] = [
+const CASOS_DISCURSIVOS_BASE: ProvaDiscursivaCaso[] = [
   {
     id: 'discursiva-pcma-01',
     concursoId: 'pcma-investigador',
@@ -393,5 +398,13 @@ export const CASOS_DISCURSIVOS: ProvaDiscursivaCaso[] = [
     ],
   },
 ];
+
+const IDS_DISCURSIVAS_BASE = new Set(CASOS_DISCURSIVOS_BASE.map((c) => c.id));
+export const CASOS_DISCURSIVOS: ProvaDiscursivaCaso[] = completarDiscursivasNacionais([
+  ...CASOS_DISCURSIVOS_BASE,
+  ...CASOS_DISCURSIVOS_EXPANSAO.filter((c) => !IDS_DISCURSIVAS_BASE.has(c.id)),
+  ...CASOS_DISCURSIVOS_MILITARES.filter((c) => !IDS_DISCURSIVAS_BASE.has(c.id)),
+  ...CASOS_DISCURSIVOS_SUTRAN_ENFERMAGEM.filter((c) => !IDS_DISCURSIVAS_BASE.has(c.id)),
+]);
 
 

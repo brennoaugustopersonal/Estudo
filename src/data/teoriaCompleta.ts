@@ -6,8 +6,11 @@ import { TEORIA_EXPANSAO_PROFUNDA_1 } from './teoriaExpansaoProfunda1';
 import { TEORIA_EXPANSAO_PROFUNDA_2 } from './teoriaExpansaoProfunda2';
 import { TEORIA_EXPANSAO_PROFUNDA_3 } from './teoriaExpansaoProfunda3';
 import { TEORIA_EXPANSAO_PF_PRF } from './teoriaExpansaoPFPRF';
-import { TEORIA_EXPANSAO_PCMA_2026, TEORIA_NOVOS_MODULOS_PCMA_2026 } from './teoriaExpansaoPcma2026';
-import { TEORIA_EXPANSAO_CARREIRAS_2026 } from './teoriaExpansaoCarreiras2026';
+import { TEORIA_MODULOS_TOCANTINS } from './teoriaTocantins';
+import { TEORIA_NOVOS_MODULOS_COMPLETOS } from './teoriaNovosModulosCompletos';
+import { TEORIA_MILITARES_CIENCIAS } from './teoriaMilitaresCiencias';
+import { TEORIA_MILITARES_DIREITO_OPER } from './teoriaMilitaresDireitoOper';
+import { TEORIA_ENFERMAGEM_SUTRAN } from './teoriaEnfermagemSutran';
 
 export interface SecaoDoutrinaria {
   titulo: string;
@@ -820,24 +823,37 @@ const TEORIA_BASE_DATA: ModuloDisciplinaTeoria[] = [
 ];
 
 const CONCURSOS_EXTRA_POR_MODULO: Record<string, string[]> = {
-  'historia-geo-imperatriz-ma': ['pmma-soldado', 'policia-penal', 'transito-nacional'],
-  'raciocinio-logico-matematico': ['pf-agente', 'pmma-soldado', 'policia-penal', 'transito-nacional', 'pcma-investigador'],
-  'direito-constitucional-seguranca': ['pf-agente', 'pmma-soldado', 'policia-penal', 'transito-nacional', 'gmi-imperatriz'],
-  'direito-penal-completo': ['pf-agente', 'pmma-soldado', 'policia-penal', 'gmi-imperatriz'],
-  'direito-processual-penal-completo': ['pf-agente', 'pmma-soldado', 'policia-penal'],
-  'lingua-portuguesa-completa': ['pf-agente', 'pmma-soldado', 'policia-penal', 'transito-nacional', 'gmi-imperatriz', 'transito-imperatriz'],
-  'ctb-legislacao-transito': ['transito-nacional', 'pmma-soldado', 'gmi-imperatriz'],
-  'legislacao-penal-extravagante': ['pf-agente', 'pmma-soldado', 'policia-penal'],
-  'informatica-seguranca-cibernetica': ['pf-agente', 'pmma-soldado', 'policia-penal', 'transito-nacional', 'gmi-imperatriz', 'transito-imperatriz'],
-  'direito-administrativo-completo': ['pf-agente', 'pmma-soldado', 'policia-penal', 'transito-nacional', 'gmi-imperatriz'],
-  'direitos-humanos-completo': ['pf-agente', 'pmma-soldado', 'policia-penal', 'gmi-imperatriz', 'transito-nacional'],
+  'historia-geo-imperatriz-ma': ['pmma-soldado', 'policia-penal', 'transito-nacional', 'cfo-pmma', 'cbmma-soldado', 'detran-sutran', 'tec-enfermagem-imperatriz'],
+  'raciocinio-logico-matematico': ['pf-agente', 'pmma-soldado', 'policia-penal', 'transito-nacional', 'pcma-investigador', 'pcto-investigador', 'cbmma-soldado', 'pmto-soldado', 'pmpi-soldado', 'pmce-soldado', 'detran-sutran'],
+  'direito-constitucional-seguranca': ['pf-agente', 'pmma-soldado', 'policia-penal', 'transito-nacional', 'gmi-imperatriz', 'pcto-investigador', 'cfo-pmma', 'cbmma-soldado', 'pmto-soldado', 'pmpi-soldado', 'pmce-soldado', 'detran-sutran'],
+  'direito-penal-completo': ['pf-agente', 'pmma-soldado', 'policia-penal', 'gmi-imperatriz', 'pcto-investigador', 'pmto-soldado', 'pmpi-soldado', 'pmce-soldado'],
+  'direito-processual-penal-completo': ['pf-agente', 'pmma-soldado', 'policia-penal', 'pcto-investigador', 'pmto-soldado', 'pmpi-soldado', 'pmce-soldado'],
+  'lingua-portuguesa-completa': ['pf-agente', 'pmma-soldado', 'policia-penal', 'transito-nacional', 'gmi-imperatriz', 'transito-imperatriz', 'pcto-investigador', 'cfo-pmma', 'cbmma-soldado', 'pmto-soldado', 'pmpi-soldado', 'pmce-soldado', 'detran-sutran', 'tec-enfermagem-imperatriz'],
+  'ctb-legislacao-transito': ['transito-nacional', 'pmma-soldado', 'gmi-imperatriz', 'detran-sutran'],
+  'contran-mbft': ['detran-sutran'],
+  'legislacao-penal-extravagante': ['pf-agente', 'pmma-soldado', 'policia-penal', 'pcto-investigador', 'pmto-soldado', 'pmpi-soldado', 'pmce-soldado'],
+  'informatica-seguranca-cibernetica': ['pf-agente', 'pmma-soldado', 'policia-penal', 'transito-nacional', 'gmi-imperatriz', 'transito-imperatriz', 'pcto-investigador', 'pmto-soldado', 'pmpi-soldado', 'pmce-soldado', 'detran-sutran', 'tec-enfermagem-imperatriz'],
+  'direito-administrativo-completo': ['pf-agente', 'pmma-soldado', 'policia-penal', 'transito-nacional', 'gmi-imperatriz', 'pcto-investigador', 'pmce-soldado', 'detran-sutran'],
+  'legislacao-municipal-imperatriz': ['tec-enfermagem-imperatriz', 'detran-sutran'],
+  'direitos-humanos-completo': ['pf-agente', 'pmma-soldado', 'policia-penal', 'gmi-imperatriz', 'transito-nacional', 'pcto-investigador', 'pmto-soldado', 'pmpi-soldado', 'pmce-soldado'],
+  'direito-militar': ['cfo-pmma', 'cbmma-soldado', 'pmto-soldado', 'pmpi-soldado', 'pmce-soldado'],
   'estatuto-pcma-leis-policiais': ['policia-penal'],
+  'contabilidade-pf': ['pcto-investigador'],
+  'estatistica-pf': ['pcto-investigador'],
+  'ti-avancada-pf': ['pcto-investigador'],
+  'historia-geo-tocantins': ['pmto-soldado'],
+  'seguranca-criminologia-susp': ['pmce-soldado', 'pmto-soldado', 'pmpi-soldado', 'pmma-soldado'],
+  'redacao-oficial-discursiva': ['cfo-pmma', 'cbmma-soldado', 'pmto-soldado', 'pmpi-soldado'],
 };
 
 const TODOS_MODULOS_BRUTOS: ModuloDisciplinaTeoria[] = [
   ...TEORIA_BASE_DATA,
   ...TEORIA_NOVOS_MODULOS_CARREIRAS,
-  ...TEORIA_NOVOS_MODULOS_PCMA_2026,
+  ...TEORIA_MODULOS_TOCANTINS,
+  ...TEORIA_NOVOS_MODULOS_COMPLETOS,
+  ...TEORIA_MILITARES_CIENCIAS,
+  ...TEORIA_MILITARES_DIREITO_OPER,
+  ...TEORIA_ENFERMAGEM_SUTRAN,
 ];
 
 export const TEORIA_COMPLETA_DATA: ModuloDisciplinaTeoria[] = TODOS_MODULOS_BRUTOS.map((modulo) => ({
@@ -854,7 +870,5 @@ export const TEORIA_COMPLETA_DATA: ModuloDisciplinaTeoria[] = TODOS_MODULOS_BRUT
     ...(TEORIA_EXPANSAO_PROFUNDA_2[modulo.id] || []),
     ...(TEORIA_EXPANSAO_PROFUNDA_3[modulo.id] || []),
     ...(TEORIA_EXPANSAO_PF_PRF[modulo.id] || []),
-    ...(TEORIA_EXPANSAO_PCMA_2026[modulo.id] || []),
-    ...(TEORIA_EXPANSAO_CARREIRAS_2026[modulo.id] || []),
   ],
 }));

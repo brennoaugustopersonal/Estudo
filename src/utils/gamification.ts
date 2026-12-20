@@ -2,12 +2,18 @@ import { Medalha, NivelUsuario, RegistroHistoricoXP } from '../types/gamificatio
 import { TentativaRegistro, ItemRevisaoEspacada } from '../types';
 
 export const NIVEIS_DEFINICAO = [
-  { nivel: 1, titulo: 'Recruta do Edital', xpMin: 0, xpMax: 150 },
-  { nivel: 2, titulo: 'Aspirante Operacional', xpMin: 150, xpMax: 400 },
-  { nivel: 3, titulo: 'Agente Tático Investigador', xpMin: 400, xpMax: 800 },
-  { nivel: 4, titulo: 'Especialista em Bancas', xpMin: 800, xpMax: 1500 },
-  { nivel: 5, titulo: 'Perito de Gabarito Definitivo', xpMin: 1500, xpMax: 2500 },
-  { nivel: 6, titulo: 'Futuro Servidor Aprovado', xpMin: 2500, xpMax: 5000 },
+  { nivel: 1, titulo: 'Soldado', xpMin: 0, xpMax: 150 },
+  { nivel: 2, titulo: 'Cabo', xpMin: 150, xpMax: 400 },
+  { nivel: 3, titulo: '3º Sargento', xpMin: 400, xpMax: 750 },
+  { nivel: 4, titulo: '2º Sargento', xpMin: 750, xpMax: 1200 },
+  { nivel: 5, titulo: '1º Sargento', xpMin: 1200, xpMax: 1750 },
+  { nivel: 6, titulo: 'Subtenente', xpMin: 1750, xpMax: 2400 },
+  { nivel: 7, titulo: 'Aspirante-a-Oficial', xpMin: 2400, xpMax: 3200 },
+  { nivel: 8, titulo: '2º Tenente', xpMin: 3200, xpMax: 4200 },
+  { nivel: 9, titulo: '1º Tenente', xpMin: 4200, xpMax: 5400 },
+  { nivel: 10, titulo: 'Capitão', xpMin: 5400, xpMax: 6800 },
+  { nivel: 11, titulo: 'Major', xpMin: 6800, xpMax: 8500 },
+  { nivel: 12, titulo: 'Coronel', xpMin: 8500, xpMax: 12000 },
 ];
 
 export function calcularNivelUsuario(xpTotal: number): NivelUsuario {
@@ -21,7 +27,7 @@ export function calcularNivelUsuario(xpTotal: number): NivelUsuario {
     }
   }
 
-  const intervaloNivel = nivelObj.xpMax - nivelObj.xpMin;
+  const intervaloNivel = Math.max(1, nivelObj.xpMax - nivelObj.xpMin);
   const xpNoNivelAtual = xp - nivelObj.xpMin;
   const progressoNivelPercentual = Math.min(
     100,
@@ -138,6 +144,61 @@ export const MEDALHAS_PADRAO: Medalha[] = [
     metaProgresso: 35,
     xpRecompensa: 150,
   },
+  {
+    id: 'badge-honra-militar',
+    titulo: 'Honra ao Mérito Militar',
+    descricao: 'Acerte 5 questões voltadas às carreiras militares e bombeiros (Lei 14.751/23, estatutos ou temas operacionais).',
+    icone: 'Shield',
+    categoria: 'questoes',
+    desbloqueada: false,
+    progressoAtual: 0,
+    metaProgresso: 5,
+    xpRecompensa: 180,
+  },
+  {
+    id: 'badge-combate-fogo',
+    titulo: 'Domínio do Fogo & APH',
+    descricao: 'Acerte 3 questões de Combate a Incêndio, APH (XABCDE) ou Química Militar.',
+    icone: 'Flame',
+    categoria: 'questoes',
+    desbloqueada: false,
+    progressoAtual: 0,
+    metaProgresso: 3,
+    xpRecompensa: 140,
+  },
+  {
+    id: 'badge-exatas-taticas',
+    titulo: 'Cálculo Tático',
+    descricao: 'Acerte 3 questões de Matemática Militar ou Física Aplicada.',
+    icone: 'Target',
+    categoria: 'questoes',
+    desbloqueada: false,
+    progressoAtual: 0,
+    metaProgresso: 3,
+    xpRecompensa: 140,
+  },
+  {
+    id: 'badge-maratona-questoes',
+    titulo: 'Resistência de Batalhão',
+    descricao: 'Resolva 50 questões no banco oficial demonstrando constância de treino.',
+    icone: 'Award',
+    categoria: 'questoes',
+    desbloqueada: false,
+    progressoAtual: 0,
+    metaProgresso: 50,
+    xpRecompensa: 250,
+  },
+  {
+    id: 'badge-estado-maior',
+    titulo: 'Oficial de Estado-Maior',
+    descricao: 'Atinja 70% ou mais no Índice de Prontidão de Preparação.',
+    icone: 'TrendingUp',
+    categoria: 'geral',
+    desbloqueada: false,
+    progressoAtual: 0,
+    metaProgresso: 70,
+    xpRecompensa: 300,
+  },
 ];
 
 export function contarAvaliacoesRevisaoRealizadas(itens: ItemRevisaoEspacada[]): number {
@@ -188,25 +249,49 @@ export function verificarMedalhas(
     medalhasAtuais,
   } = entrada;
 
-  const medalhasBase = medalhasAtuais.length > 0 ? medalhasAtuais : MEDALHAS_PADRAO;
+  // Preserva medalhas salvas localmente e mescla automaticamente novas medalhas militares
+  const mapaSalvas = new Map(medalhasAtuais.map((m) => [m.id, m]));
+  const medalhasBase: Medalha[] = MEDALHAS_PADRAO.map((padrao) => {
+    const existente = mapaSalvas.get(padrao.id);
+    return existente ? { ...padrao, ...existente, metaProgresso: padrao.metaProgresso } : padrao;
+  });
+
   const novasDesbloqueadas: Medalha[] = [];
   const historicoNovos: RegistroHistoricoXP[] = [];
   let xpGanhoTotal = 0;
 
-  // Cálculos de progresso do candidato
   const totalQuestoesResolvidas = tentativas.length;
   const acertosAltaConfianca = tentativas.filter((t) => t.acertou && t.confianca === 'ALTA').length;
   const questoesSemChute = tentativas.filter(
     (t) => t.tipoErro !== 'CHUTE' && t.confianca !== 'BAIXA'
   ).length;
 
-  // Questões específicas de imperatriz / segurança
   const acertosImperatrizOuGuarda = tentativas.filter(
     (t) => t.acertou && (t.questaoId.includes('fsadu') || t.questaoId.includes('gmi'))
   ).length;
 
   const acertosTransito = tentativas.filter(
     (t) => t.acertou && (t.questaoId.includes('transito') || t.questaoId.includes('ctb'))
+  ).length;
+
+  const acertosMilitares = tentativas.filter(
+    (t) =>
+      t.acertou &&
+      (t.questaoId.startsWith('mil-') ||
+        t.questaoId.includes('pmma') ||
+        t.questaoId.includes('cbmma') ||
+        t.questaoId.includes('pmto') ||
+        t.questaoId.includes('pmpi') ||
+        t.questaoId.includes('pmce') ||
+        t.questaoId.includes('cfo'))
+  ).length;
+
+  const acertosFogoAPH = tentativas.filter(
+    (t) => t.acertou && (t.questaoId.startsWith('mil-aph-') || t.questaoId.startsWith('mil-qui-'))
+  ).length;
+
+  const acertosExatasMil = tentativas.filter(
+    (t) => t.acertou && (t.questaoId.startsWith('mil-mat-') || t.questaoId.startsWith('mil-fis-'))
   ).length;
 
   const medalhasAtualizadas = medalhasBase.map((med) => {
@@ -238,6 +323,21 @@ export function verificarMedalhas(
         progresso = revisoesRealizadas;
         break;
       case 'badge-prontidao-competitiva':
+        progresso = Math.round(prontidaoPercentual);
+        break;
+      case 'badge-honra-militar':
+        progresso = acertosMilitares;
+        break;
+      case 'badge-combate-fogo':
+        progresso = acertosFogoAPH;
+        break;
+      case 'badge-exatas-taticas':
+        progresso = acertosExatasMil;
+        break;
+      case 'badge-maratona-questoes':
+        progresso = totalQuestoesResolvidas;
+        break;
+      case 'badge-estado-maior':
         progresso = Math.round(prontidaoPercentual);
         break;
     }

@@ -3,45 +3,47 @@ import { PERFIS_BANCAS } from '../data/bancasPerfil';
 import { ShieldCheck, HelpCircle } from 'lucide-react';
 
 export const BancaProfileView: React.FC = () => {
-  const [bancaSelecionada, setBancaSelecionada] = useState<'cebraspe' | 'fsadu'>('cebraspe');
+  const [bancaSelecionada, setBancaSelecionada] = useState<'cebraspe' | 'fsadu' | 'fgv' | 'idecan' | 'uema' | 'nucepe'>('cebraspe');
   const perfil = PERFIS_BANCAS[bancaSelecionada];
 
+  const opcoesBanca: { id: 'cebraspe' | 'fsadu' | 'fgv' | 'idecan' | 'uema' | 'nucepe'; label: string }[] = [
+    { id: 'cebraspe', label: 'CEBRASPE' },
+    { id: 'fsadu', label: 'FSADU' },
+    { id: 'fgv', label: 'FGV (PMTO)' },
+    { id: 'idecan', label: 'IDECAN (PMCE)' },
+    { id: 'uema', label: 'UEMA / PAES' },
+    { id: 'nucepe', label: 'NUCEPE (PMPI)' },
+  ];
+
   return (
-    <div className="space-y-6">
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-200 pb-4">
+    <div className="space-y-6 animate-fade-slide-up">
+      <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-slate-200 dark:border-slate-800 pb-4">
         <div>
-          <div className="flex items-center gap-2 text-xs text-slate-500 mb-1">
+          <div className="flex items-center gap-2 text-xs text-slate-500 dark:text-slate-400 mb-1">
             <span>Engenharia Reversa de Estilo</span>
             <span aria-hidden="true">·</span>
-            <span>Análise de Padrões e Distratores</span>
+            <span>6 Bancas Mapeadas</span>
           </div>
-          <h1 className="text-2xl font-bold tracking-tight text-slate-900">
+          <h1 className="text-2xl font-bold tracking-tight text-slate-900 dark:text-slate-100">
             Perfil Técnico das Bancas Organizadoras
           </h1>
         </div>
 
         {/* Banca Selector */}
-        <div className="flex items-center gap-1 p-1 bg-slate-100 rounded-lg shrink-0">
-          <button
-            onClick={() => setBancaSelecionada('cebraspe')}
-            className={`px-3 py-1.5 text-xs font-semibold rounded-md transition-colors whitespace-nowrap ${
-              bancaSelecionada === 'cebraspe'
-                ? 'bg-white text-slate-900 shadow-sm'
-                : 'text-slate-600 hover:text-slate-900'
-            }`}
-          >
-            CEBRASPE (PCMA)
-          </button>
-          <button
-            onClick={() => setBancaSelecionada('fsadu')}
-            className={`px-3 py-1.5 text-xs font-semibold rounded-md transition-colors whitespace-nowrap ${
-              bancaSelecionada === 'fsadu'
-                ? 'bg-white text-slate-900 shadow-sm'
-                : 'text-slate-600 hover:text-slate-900'
-            }`}
-          >
-            FSADU (Guarda & Trânsito ITZ)
-          </button>
+        <div className="flex flex-wrap items-center gap-1 p-1 bg-slate-100 dark:bg-zinc-900 rounded-lg shrink-0">
+          {opcoesBanca.map((b) => (
+            <button
+              key={b.id}
+              onClick={() => setBancaSelecionada(b.id)}
+              className={`px-3 py-1.5 text-xs font-semibold rounded-md transition-all whitespace-nowrap cursor-pointer ${
+                bancaSelecionada === b.id
+                  ? 'bg-white dark:bg-[#0e0e11] text-slate-900 dark:text-orange-300 shadow-sm'
+                  : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'
+              }`}
+            >
+              {b.label}
+            </button>
+          ))}
         </div>
       </div>
 

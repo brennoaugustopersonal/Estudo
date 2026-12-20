@@ -2,13 +2,12 @@ import React, { useState, useEffect, useMemo } from 'react';
 import { useApp } from '../context/AppContext';
 import { CADERNOS_COMPLETOS_DATA } from '../data/cadernosLongosData';
 import { CadernoCompletoOficial } from '../types/autonomy';
-import { QuestionExplanation } from './QuestionExplanation';
-import { comandoCurtoQuestao, comandoRevisaoCurtoQuestao } from '../utils/cadernoTexto';
 import {
   calcularResultadoSimulado,
   calcularDesempenhoPorDisciplina,
   ResultadoSimuladoCalculado,
 } from '../utils/scoring';
+import { sanitizarUrlExterna } from '../utils/urlSecurity';
 import {
   BookOpenText,
   Clock,
@@ -23,22 +22,11 @@ import {
   ChevronUp,
   Award,
   RotateCcw,
+  ExternalLink,
 } from 'lucide-react';
 
 interface CadernoLongoPlayerProps {
   cadernoInicialId?: string | null;
-}
-
-function rotuloQuestaoCaderno(
-  questao: CadernoCompletoOficial['questoes'][number],
-  indice: number,
-  total: number
-) {
-  const substantivo = questao.formato === 'CERTO_ERRADO' ? 'Item' : 'Questão';
-  if (questao.tipo === 'REAL') {
-    return `${substantivo} oficial ${questao.numeroOriginal} · posição ${indice + 1}/${total}`;
-  }
-  return `${substantivo} ${indice + 1} de ${total}`;
 }
 
 export const CadernoLongoPlayer: React.FC<CadernoLongoPlayerProps> = ({ cadernoInicialId }) => {
@@ -52,12 +40,9 @@ export const CadernoLongoPlayer: React.FC<CadernoLongoPlayerProps> = ({ cadernoI
     });
   }, [concursoAtivo.id]);
 
-  const totalCadernosOficiais = useMemo(
-    () => cadernosOrdenados.filter((c) => c.questoes.every((q) => q.tipo === 'REAL')).length,
-    [cadernosOrdenados]
-  );
-
   const [cadernoAtivo, setCadernoAtivo] = useState<CadernoCompletoOficial | null>(null);
+  const [buscaCaderno, setBuscaCaderno] = useState('');
+  const [mostrarTodosCadernos, setMostrarTodosCadernos] = useState(false);
   const [indiceAtual, setIndiceAtual] = useState(0);
   const [respostas, setRespostas] = useState<Record<string, string>>({});
   const [riscadas, setRiscadas] = useState<Record<string, string[]>>({});
@@ -138,7 +123,7 @@ export const CadernoLongoPlayer: React.FC<CadernoLongoPlayerProps> = ({ cadernoI
     });
   };
 
-  // Tela de Catálogo de Cadernos Longos e Recortes Oficiais
+  // Tela de Catálogo dos 7 Cadernos Completos com Textos Longos
   if (!cadernoAtivo) {
     return (
       <div className="space-y-5">
@@ -148,77 +133,129 @@ export const CadernoLongoPlayer: React.FC<CadernoLongoPlayerProps> = ({ cadernoI
               Modo Leitura Split-Screen (Texto Fixo à Esquerda + Questões à Direita)
             </span>
             <h2 className="text-base font-bold text-slate-900 mt-0.5">
-              Cadernos Completos e Recortes Oficiais de Prova
+              Cadernos Completos com Textos Longos de Prova ({cadernosOrdenados.length} Carreiras)
             </h2>
             <p className="text-xs text-slate-600 mt-1">
               Treine resistência de leitura com textos editoriais longos e casos policiais/viários integrados no padrão oficial de cada banca.
             </p>
           </div>
           <span className="text-xs font-mono font-semibold text-slate-600 shrink-0">
-            {totalCadernosOficiais} recortes oficiais + {cadernosOrdenados.length - totalCadernosOficiais} simulados longos
+            {cadernosOrdenados.length} cadernos oficiais prontos
           </span>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-          {cadernosOrdenados.map((cad) => {
-            const ehDaCarreira = cad.concursoId === concursoAtivo.id;
-            return (
-              <div
-                key={cad.id}
-                className={`bg-white border rounded-xl p-5 flex flex-col justify-between gap-4 transition-colors ${
-                  ehDaCarreira ? 'border-indigo-400 ring-1 ring-indigo-100' : 'border-slate-200'
-                }`}
-              >
-                <div className="space-y-2">
-                  <div className="flex flex-wrap items-center justify-between gap-2 text-[11px]">
-                    <span className="font-mono font-bold text-slate-700">
-                      {cad.banca} · {cad.formato === 'CERTO_ERRADO' ? 'C/E' : 'Múltipla Escolha'}
-                    </span>
-                    {ehDaCarreira && (
-                      <span className="font-bold text-indigo-700">● Recomendado ({concursoAtivo.sigla})</span>
-                    )}
-                  </div>
-                  <div className="flex flex-wrap items-center gap-2">
-                    <h3 className="text-sm font-bold text-slate-900 leading-snug flex-1 min-w-[220px]">{cad.titulo}</h3>
-                    <span className={`px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wide border ${cad.questoes.every((q) => q.tipo === 'REAL') ? 'bg-emerald-50 text-emerald-800 border-emerald-200' : 'bg-indigo-50 text-indigo-800 border-indigo-200'}`}>
-                      {cad.questoes.every((q) => q.tipo === 'REAL') ? 'Oficial verificado' : 'Simulado calibrado'}
-                    </span>
-                  </div>
-                  <p className="text-xs text-slate-600 leading-relaxed">{cad.subtitulo}</p>
-
-                  <div className="grid grid-cols-3 gap-2 pt-2 text-[11px] text-slate-600 font-mono tabular-nums">
-                    <div className="bg-slate-50 border border-slate-100 rounded-lg px-2.5 py-1.5">
-                      <span className="text-slate-500 block text-[10px] font-sans">Textos-Base</span>
-                      <strong className="text-slate-900">
-                        {cad.textosBase.length === 1 ? '1 longo' : `${cad.textosBase.length} longos`}
-                      </strong>
-                    </div>
-                    <div className="bg-slate-50 border border-slate-100 rounded-lg px-2.5 py-1.5">
-                      <span className="text-slate-500 block text-[10px] font-sans">Questões</span>
-                      <strong className="text-slate-900">{cad.questoes.length} itens</strong>
-                    </div>
-                    <div className="bg-slate-50 border border-slate-100 rounded-lg px-2.5 py-1.5">
-                      <span className="text-slate-500 block text-[10px] font-sans">Penalidade</span>
-                      <strong className="text-slate-900">
-                        {cad.fatorPenalidade > 0 ? '1:1 CESPE' : 'Sem desconto'}
-                      </strong>
-                    </div>
-                  </div>
-                </div>
-
-                <button
-                  type="button"
-                  onClick={() => iniciarCaderno(cad)}
-                  className="w-full px-4 py-2.5 text-xs font-bold text-white bg-indigo-600 hover:bg-indigo-700 rounded-lg transition-colors inline-flex items-center justify-center gap-2 cursor-pointer"
-                >
-                  <BookOpenText className="w-3.5 h-3.5" />
-                  <span>Abrir Caderno em Tela Dividida</span>
-                  <ArrowRight className="w-3.5 h-3.5" />
-                </button>
-              </div>
-            );
-          })}
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <input
+            type="search"
+            value={buscaCaderno}
+            onChange={(e) => {
+              setBuscaCaderno(e.target.value);
+              setMostrarTodosCadernos(false);
+            }}
+            placeholder="Buscar caderno por sigla, estado ou banca (ex: PMESP, ESA, PRF, Bahia)..."
+            aria-label="Buscar caderno completo"
+            className="w-full sm:max-w-md px-3.5 py-2 text-xs rounded-lg border border-slate-200 bg-white text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-orange-500"
+          />
+          {buscaCaderno && (
+            <button
+              type="button"
+              onClick={() => setBuscaCaderno('')}
+              className="text-xs font-semibold text-orange-600 hover:underline self-start sm:self-auto cursor-pointer"
+            >
+              Limpar busca
+            </button>
+          )}
         </div>
+
+        {(() => {
+          const termo = buscaCaderno
+            .normalize('NFD')
+            .replace(/[\u0300-\u036f]/g, '')
+            .toLowerCase()
+            .trim();
+          const filtradosCad = termo
+            ? cadernosOrdenados.filter((cad) =>
+                `${cad.titulo} ${cad.subtitulo} ${cad.banca} ${cad.concursoId}`
+                  .normalize('NFD')
+                  .replace(/[\u0300-\u036f]/g, '')
+                  .toLowerCase()
+                  .includes(termo)
+              )
+            : cadernosOrdenados;
+          const visiveisCad = mostrarTodosCadernos || termo ? filtradosCad : filtradosCad.slice(0, 12);
+
+          return (
+            <>
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                {visiveisCad.map((cad) => {
+                  const ehDaCarreira = cad.concursoId === concursoAtivo.id;
+                  return (
+                    <div
+                      key={cad.id}
+                      className={`bg-white border rounded-xl p-5 flex flex-col justify-between gap-4 transition-colors ${
+                        ehDaCarreira ? 'border-indigo-400 ring-1 ring-indigo-100' : 'border-slate-200'
+                      }`}
+                    >
+                      <div className="space-y-2">
+                        <div className="flex flex-wrap items-center justify-between gap-2 text-[11px]">
+                          <span className="font-mono font-bold text-slate-700">
+                            {cad.banca} · {cad.formato === 'CERTO_ERRADO' ? 'C/E' : 'Múltipla Escolha'}
+                          </span>
+                          {ehDaCarreira && (
+                            <span className="font-bold text-indigo-700">● Recomendado ({concursoAtivo.sigla})</span>
+                          )}
+                        </div>
+                        <h3 className="text-sm font-bold text-slate-900 leading-snug">{cad.titulo}</h3>
+                        <p className="text-xs text-slate-600 leading-relaxed">{cad.subtitulo}</p>
+
+                        <div className="grid grid-cols-3 gap-2 pt-2 text-[11px] text-slate-600 font-mono tabular-nums">
+                          <div className="bg-slate-50 border border-slate-100 rounded-lg px-2.5 py-1.5">
+                            <span className="text-slate-400 block text-[10px] font-sans">Textos-Base</span>
+                            <strong className="text-slate-900">
+                              {cad.textosBase.length === 1 ? '1 longo' : `${cad.textosBase.length} longos`}
+                            </strong>
+                          </div>
+                          <div className="bg-slate-50 border border-slate-100 rounded-lg px-2.5 py-1.5">
+                            <span className="text-slate-400 block text-[10px] font-sans">Questões</span>
+                            <strong className="text-slate-900">{cad.questoes.length} itens</strong>
+                          </div>
+                          <div className="bg-slate-50 border border-slate-100 rounded-lg px-2.5 py-1.5">
+                            <span className="text-slate-400 block text-[10px] font-sans">Penalidade</span>
+                            <strong className="text-slate-900">
+                              {cad.fatorPenalidade > 0 ? '1:1 CESPE' : 'Sem desconto'}
+                            </strong>
+                          </div>
+                        </div>
+                      </div>
+
+                      <button
+                        type="button"
+                        onClick={() => iniciarCaderno(cad)}
+                        className="w-full px-4 py-2.5 text-xs font-bold text-white bg-slate-900 hover:bg-slate-800 rounded-lg transition-colors inline-flex items-center justify-center gap-2 cursor-pointer"
+                      >
+                        <BookOpenText className="w-3.5 h-3.5" />
+                        <span>Abrir Caderno em Tela Dividida</span>
+                        <ArrowRight className="w-3.5 h-3.5" />
+                      </button>
+                    </div>
+                  );
+                })}
+              </div>
+
+              {!termo && !mostrarTodosCadernos && filtradosCad.length > 12 && (
+                <div className="flex justify-center pt-2">
+                  <button
+                    type="button"
+                    onClick={() => setMostrarTodosCadernos(true)}
+                    className="px-5 py-2.5 rounded-lg border border-slate-300 bg-white text-xs font-semibold text-slate-800 hover:bg-slate-50 cursor-pointer"
+                  >
+                    Mostrar todos os {filtradosCad.length} cadernos disponíveis
+                  </button>
+                </div>
+              )}
+            </>
+          );
+        })()}
       </div>
     );
   }
@@ -244,7 +281,7 @@ export const CadernoLongoPlayer: React.FC<CadernoLongoPlayerProps> = ({ cadernoI
               <button
                 type="button"
                 onClick={() => setCadernoAtivo(null)}
-                className="px-3 py-1.5 text-xs font-semibold text-white bg-indigo-600 hover:bg-indigo-700 rounded-lg cursor-pointer"
+                className="px-3 py-1.5 text-xs font-semibold text-white bg-slate-900 hover:bg-slate-800 rounded-lg cursor-pointer"
               >
                 Escolher Outro Caderno
               </button>
@@ -374,13 +411,12 @@ export const CadernoLongoPlayer: React.FC<CadernoLongoPlayerProps> = ({ cadernoI
           {cadernoAtivo.questoes.map((q, idx) => {
             const resp = respostas[q.id];
             const acertou = resp && resp.toUpperCase() === q.gabaritoOficial.toUpperCase();
-            const textoRevisao = cadernoAtivo.textosBase.find((t) => t.id === q.textoBaseId) || cadernoAtivo.textosBase[0];
-            const comandoRevisao = comandoRevisaoCurtoQuestao(q);
+            const urlSegura = sanitizarUrlExterna(q.fonteOficialUrl);
             return (
               <div key={q.id} className="bg-white border border-slate-200 rounded-xl p-5 space-y-2.5 text-xs">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <span className="font-mono font-bold text-slate-900">
-                    {rotuloQuestaoCaderno(q, idx, cadernoAtivo.questoes.length)} · {q.disciplinaNome} ({q.topicoNome})
+                    Item {idx + 1} · {q.disciplinaNome} ({q.topicoNome})
                   </span>
                   <span
                     className={`font-bold inline-flex items-center gap-1 ${
@@ -400,21 +436,37 @@ export const CadernoLongoPlayer: React.FC<CadernoLongoPlayerProps> = ({ cadernoI
                     )}
                   </span>
                 </div>
-                {comandoRevisao && (
-                  <div className="rounded-lg border border-slate-200 bg-slate-50 p-3 text-slate-700 whitespace-pre-line leading-relaxed [overflow-wrap:anywhere]">
-                    {comandoRevisao}
+                <p className="text-slate-800 whitespace-pre-line leading-relaxed">{q.enunciado}</p>
+                <div className="p-3 bg-slate-50 border border-slate-200 rounded-lg text-slate-700 leading-relaxed whitespace-pre-line">
+                  <strong className="text-slate-900">Comentário Oficial: </strong>
+                  {q.explicacao}
+                </div>
+                {q.armadilhaIdentificada && (
+                  <div className="p-2.5 bg-amber-50/70 border border-amber-200 rounded-lg text-[11px] text-amber-950">
+                    <strong className="text-amber-900">Pegadinha da Banca: </strong>
+                    {q.armadilhaIdentificada}
                   </div>
                 )}
-                {q.imagemBaseUrl && (
-                  <img
-                    src={q.imagemBaseUrl}
-                    alt={q.imagemBaseAlt || 'Figura oficial associada ao item'}
-                    className="max-w-full rounded-lg border border-slate-200 bg-white object-contain p-2"
-                    loading="lazy"
-                  />
+                {q.estrategiaResolucao && (
+                  <div className="p-2.5 bg-indigo-50/60 border border-indigo-200 rounded-lg text-[11px] text-indigo-950">
+                    <strong className="text-indigo-900">Estratégia Rápida: </strong>
+                    {q.estrategiaResolucao}
+                  </div>
                 )}
-                <p className="text-slate-800 whitespace-pre-line leading-relaxed [overflow-wrap:anywhere]">{q.enunciado}</p>
-                <QuestionExplanation questao={q} compact mostrarAcoes={false} />
+                {urlSegura && (
+                  <div className="flex items-center justify-between gap-2 pt-1 text-[11px] text-slate-500">
+                    <span className="truncate">{q.fonteNome}</span>
+                    <a
+                      href={urlSegura}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1 font-semibold text-indigo-700 hover:underline shrink-0"
+                    >
+                      <span>Fonte Oficial</span>
+                      <ExternalLink className="w-3 h-3" />
+                    </a>
+                  </div>
+                )}
               </div>
             );
           })}
@@ -426,16 +478,8 @@ export const CadernoLongoPlayer: React.FC<CadernoLongoPlayerProps> = ({ cadernoI
   // Sala Split-Screen Ativa
   const questao = cadernoAtivo.questoes[indiceAtual];
   const textoVinculado =
-    cadernoAtivo.textosBase.find((t) => t.id === questao.textoBaseId) ||
-    (cadernoAtivo.questoes.every((q) => !q.textoBaseId) ? cadernoAtivo.textosBase[0] : undefined) || {
-      id: 'sem-texto-base-compartilhado',
-      titulo: 'Questões autoportantes',
-      referencia: 'Este caderno não possui texto-base compartilhado',
-      categoria: 'PORTUGUES' as const,
-      paragrafos: ['As questões deste caderno são autoportantes: o enunciado e as alternativas contêm todas as informações necessárias para a resposta.'],
-    };
+    cadernoAtivo.textosBase.find((t) => t.id === questao.textoBaseId) || cadernoAtivo.textosBase[0];
   const blocoVinculado = cadernoAtivo.blocos.find((b) => b.id === questao.blocoId);
-  const comandoQuestao = comandoCurtoQuestao(questao, textoVinculado);
 
   const min = Math.floor(tempoRestanteSeg / 60);
   const seg = tempoRestanteSeg % 60;
@@ -457,8 +501,8 @@ export const CadernoLongoPlayer: React.FC<CadernoLongoPlayerProps> = ({ cadernoI
 
   return (
     <div className="space-y-4">
-      {/* Barra Superior Compacta da Sala Split-Screen — sticky para manter timer e entrega sempre visíveis */}
-      <div className="sticky top-[7.8rem] lg:top-[4.5rem] z-30 bg-white/95 backdrop-blur border border-slate-200 rounded-xl px-4 py-3 flex flex-wrap items-center justify-between gap-3 text-xs shadow-md">
+      {/* Barra Superior Compacta da Sala Split-Screen */}
+      <div className="bg-white border border-slate-200 rounded-xl px-4 py-3 flex flex-wrap items-center justify-between gap-3 text-xs">
         <div className="flex flex-wrap items-center gap-2">
           <button
             type="button"
@@ -493,10 +537,6 @@ export const CadernoLongoPlayer: React.FC<CadernoLongoPlayerProps> = ({ cadernoI
             Entregar Caderno
           </button>
         </div>
-      </div>
-
-      <div className="bg-amber-50 border border-amber-200 rounded-lg px-3 py-2 text-[11px] font-semibold text-amber-900">
-        Modo prova: correção e comentários aparecem somente após você entregar o caderno.
       </div>
 
       {/* Layout Split-Screen 50/50 no Desktop (Colapsável no Mobile) */}
@@ -551,7 +591,7 @@ export const CadernoLongoPlayer: React.FC<CadernoLongoPlayerProps> = ({ cadernoI
                         : 'bg-transparent border-transparent hover:bg-slate-50'
                     }`}
                   >
-                    <span className="font-mono text-[11px] font-bold text-slate-500 mr-2 select-none">
+                    <span className="font-mono text-[11px] font-bold text-slate-400 mr-2 select-none">
                       §{idx + 1}
                     </span>
                     <span>{par}</span>
@@ -568,7 +608,7 @@ export const CadernoLongoPlayer: React.FC<CadernoLongoPlayerProps> = ({ cadernoI
             <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-100 text-xs">
               <div className="flex items-center gap-2">
                 <span className="font-mono font-bold text-slate-900">
-                  {rotuloQuestaoCaderno(questao, indiceAtual, cadernoAtivo.questoes.length)}
+                  Questão {indiceAtual + 1} de {cadernoAtivo.questoes.length}
                 </span>
                 <span className="text-slate-300">·</span>
                 <span className="text-slate-600 font-medium">{questao.disciplinaNome}</span>
@@ -594,27 +634,7 @@ export const CadernoLongoPlayer: React.FC<CadernoLongoPlayerProps> = ({ cadernoI
               </button>
             </div>
 
-            {comandoQuestao && (
-              <div className="rounded-lg border border-slate-200 bg-slate-50 p-3.5 font-serif text-[15px] leading-relaxed text-slate-800 whitespace-pre-line">
-                {comandoQuestao}
-              </div>
-            )}
-
-            {questao.imagemBaseUrl && (
-              <figure className="rounded-lg border border-slate-200 bg-white p-3">
-                <img
-                  src={questao.imagemBaseUrl}
-                  alt={questao.imagemBaseAlt || 'Figura oficial associada ao item'}
-                  className="mx-auto max-w-full object-contain"
-                  loading="lazy"
-                />
-                {questao.imagemBaseAlt && (
-                  <figcaption className="mt-2 text-center text-[11px] text-slate-500">{questao.imagemBaseAlt}</figcaption>
-                )}
-              </figure>
-            )}
-
-            <div className="font-serif text-[15px] leading-relaxed text-slate-900 whitespace-pre-line [overflow-wrap:anywhere]">
+            <div className="font-serif text-[15px] leading-relaxed text-slate-900 whitespace-pre-line">
               {questao.enunciado}
             </div>
 
@@ -638,13 +658,13 @@ export const CadernoLongoPlayer: React.FC<CadernoLongoPlayerProps> = ({ cadernoI
                       }
                       className={`flex-1 text-left p-3.5 rounded-lg border text-xs flex items-start gap-3 transition-colors cursor-pointer ${
                         selecionada
-                          ? 'border-indigo-600 bg-slate-50 ring-1 ring-indigo-600 font-semibold text-slate-900'
+                          ? 'border-slate-900 bg-slate-50 ring-1 ring-slate-900 font-semibold text-slate-900'
                           : 'border-slate-200 hover:border-slate-300 bg-white text-slate-800'
                       }`}
                     >
                       <span
                         className={`w-6 h-6 rounded-md font-mono font-bold flex items-center justify-center shrink-0 ${
-                          selecionada ? 'bg-indigo-600 text-white' : 'bg-slate-100 text-slate-700'
+                          selecionada ? 'bg-slate-900 text-white' : 'bg-slate-100 text-slate-700'
                         }`}
                       >
                         {alt.letra}
@@ -661,7 +681,7 @@ export const CadernoLongoPlayer: React.FC<CadernoLongoPlayerProps> = ({ cadernoI
                       className={`px-2.5 rounded-lg border cursor-pointer ${
                         riscada
                           ? 'bg-rose-50 border-rose-200 text-rose-700'
-                          : 'bg-white border-slate-200 text-slate-500 hover:text-slate-700'
+                          : 'bg-white border-slate-200 text-slate-400 hover:text-slate-700'
                       }`}
                     >
                       <Strikethrough className="w-3.5 h-3.5" />
@@ -695,7 +715,7 @@ export const CadernoLongoPlayer: React.FC<CadernoLongoPlayerProps> = ({ cadernoI
                   onClick={() =>
                     setIndiceAtual((prev) => Math.min(cadernoAtivo.questoes.length - 1, prev + 1))
                   }
-                  className="px-4 py-1.5 text-xs font-semibold text-white bg-indigo-600 hover:bg-indigo-700 rounded-lg inline-flex items-center gap-1 cursor-pointer"
+                  className="px-4 py-1.5 text-xs font-semibold text-white bg-slate-900 hover:bg-slate-800 rounded-lg inline-flex items-center gap-1 cursor-pointer"
                 >
                   Próxima <ArrowRight className="w-3.5 h-3.5" />
                 </button>
@@ -723,7 +743,7 @@ export const CadernoLongoPlayer: React.FC<CadernoLongoPlayerProps> = ({ cadernoI
                     onClick={() => setIndiceAtual(i)}
                     className={`w-8 h-8 rounded-md text-xs font-mono font-bold transition-colors cursor-pointer ${
                       atual
-                        ? 'bg-indigo-600 text-white ring-2 ring-indigo-600'
+                        ? 'bg-slate-900 text-white ring-2 ring-slate-900'
                         : marcada
                         ? 'bg-amber-100 text-amber-900 border border-amber-300'
                         : resp

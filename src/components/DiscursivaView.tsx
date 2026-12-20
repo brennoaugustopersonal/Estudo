@@ -306,7 +306,7 @@ export const DiscursivaView: React.FC = () => {
         >
           {mostrarTodasCarreiras
             ? `Filtrar temas de ${concursoAtivo.sigla}`
-            : `Ver todos os ${CASOS_DISCURSIVOS.length} casos das 7 carreiras`}
+            : `Ver todos os ${CASOS_DISCURSIVOS.length} casos (${new Set(CASOS_DISCURSIVOS.map((c) => c.concursoId)).size} carreiras)`}
         </button>
       </div>
 

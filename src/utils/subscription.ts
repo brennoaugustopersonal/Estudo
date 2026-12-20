@@ -1,0 +1,209 @@
+import type { PlanoAssinaturaId } from '../config/planos';
+
+export type StatusAssinatura =
+  | 'trialing'
+  | 'active'
+  | 'past_due'
+  | 'canceled'
+  | 'expired';
+
+export type GatewayAssinatura = 'none' | 'stripe' | 'manual_admin';
+
+export interface AssinaturaRegistro {
+  uid: string;
+  email: string;
+  status: StatusAssinatura;
+  planId: PlanoAssinaturaId | 'trial';
+  gatewayProvider: GatewayAssinatura;
+  gatewayCustomerId?: string;
+  gatewaySubscriptionId?: string;
+  trialEndsAt: unknown;
+  accessUntil: unknown;
+  lastPaymentAt?: unknown;
+  notes?: string;
+  createdAt?: unknown;
+  updatedAt?: unknown;
+}
+
+export type EstadoAcessoCalculado =
+  | 'admin'
+  | 'active'
+  | 'trialing'
+  | 'trial_expired'
+  | 'past_due'
+  | 'canceled'
+  | 'expired'
+  | 'none';
+
+export interface ResultadoStatusAcesso {
+  temAcesso: boolean;
+  estado: EstadoAcessoCalculado;
+  diasRestantesTrial: number;
+  diasRestantesAcesso: number;
+  expiraEmIso: string | null;
+}
+
+/**
+ * Converte Date, Timestamp do Firestore, ISO string ou milissegundos em Date válida.
+ */
+export function normalizarData(valor: unknown): Date | null {
+  if (!valor) return null;
+  if (valor instanceof Date) {
+    return Number.isNaN(valor.getTime()) ? null : valor;
+  }
+  if (typeof valor === 'string' || typeof valor === 'number') {
+    const d = new Date(valor);
+    return Number.isNaN(d.getTime()) ? null : d;
+  }
+  if (typeof valor === 'object' && valor !== null) {
+    const v = valor as { toDate?: () => Date; seconds?: number };
+    if (typeof v.toDate === 'function') {
+      const d = v.toDate();
+      return d instanceof Date && !Number.isNaN(d.getTime()) ? d : null;
+    }
+    if (typeof v.seconds === 'number') {
+      const d = new Date(v.seconds * 1000);
+      return Number.isNaN(d.getTime()) ? null : d;
+    }
+  }
+  return null;
+}
+
+function diasAte(alvo: Date, agora: Date): number {
+  const diffMs = alvo.getTime() - agora.getTime();
+  if (diffMs <= 0) return 0;
+  return Math.ceil(diffMs / (1000 * 60 * 60 * 24));
+}
+
+/**
+ * Calcula de forma determinística se o usuário pode acessar a plataforma.
+ * Administradores verificados sempre têm acesso liberado.
+ */
+export function calcularStatusAcesso(
+  assinatura: Partial<AssinaturaRegistro> | null | undefined,
+  agora: Date = new Date(),
+  isAdmin = false
+): ResultadoStatusAcesso {
+  if (isAdmin) {
+    return {
+      temAcesso: true,
+      estado: 'admin',
+      diasRestantesTrial: 0,
+      diasRestantesAcesso: 9999,
+      expiraEmIso: null,
+    };
+  }
+
+  if (!assinatura) {
+    return {
+      temAcesso: false,
+      estado: 'none',
+      diasRestantesTrial: 0,
+      diasRestantesAcesso: 0,
+      expiraEmIso: null,
+    };
+  }
+
+  const trialEnd = normalizarData(assinatura.trialEndsAt);
+  const accessUntil = normalizarData(assinatura.accessUntil);
+
+  if (assinatura.status === 'active') {
+    if (accessUntil && accessUntil.getTime() > agora.getTime()) {
+      return {
+        temAcesso: true,
+        estado: 'active',
+        diasRestantesTrial: 0,
+        diasRestantesAcesso: diasAte(accessUntil, agora),
+        expiraEmIso: accessUntil.toISOString(),
+      };
+    }
+    return {
+      temAcesso: false,
+      estado: 'expired',
+      diasRestantesTrial: 0,
+      diasRestantesAcesso: 0,
+      expiraEmIso: accessUntil ? accessUntil.toISOString() : null,
+    };
+  }
+
+  if (assinatura.status === 'trialing') {
+    const limite = accessUntil || trialEnd;
+    if (limite && limite.getTime() > agora.getTime()) {
+      const dias = diasAte(limite, agora);
+      return {
+        temAcesso: true,
+        estado: 'trialing',
+        diasRestantesTrial: dias,
+        diasRestantesAcesso: dias,
+        expiraEmIso: limite.toISOString(),
+      };
+    }
+    return {
+      temAcesso: false,
+      estado: 'trial_expired',
+      diasRestantesTrial: 0,
+      diasRestantesAcesso: 0,
+      expiraEmIso: limite ? limite.toISOString() : null,
+    };
+  }
+
+  if (assinatura.status === 'past_due') {
+    return {
+      temAcesso: false,
+      estado: 'past_due',
+      diasRestantesTrial: 0,
+      diasRestantesAcesso: 0,
+      expiraEmIso: accessUntil ? accessUntil.toISOString() : null,
+    };
+  }
+
+  if (assinatura.status === 'canceled') {
+    return {
+      temAcesso: false,
+      estado: 'canceled',
+      diasRestantesTrial: 0,
+      diasRestantesAcesso: 0,
+      expiraEmIso: accessUntil ? accessUntil.toISOString() : null,
+    };
+  }
+
+  return {
+    temAcesso: false,
+    estado: 'expired',
+    diasRestantesTrial: 0,
+    diasRestantesAcesso: 0,
+    expiraEmIso: accessUntil ? accessUntil.toISOString() : trialEnd ? trialEnd.toISOString() : null,
+  };
+}
+
+export function obterRotuloPlano(planId?: string): string {
+  switch (planId) {
+    case 'mensal':
+      return 'Mensal (R$ 39,90)';
+    case 'trimestral':
+      return 'Trimestral (R$ 89,70)';
+    case 'anual':
+      return 'Anual Militar Pro (R$ 238,80)';
+    case 'trial':
+      return 'Teste Grátis (7 dias)';
+    default:
+      return 'Sem plano ativo';
+  }
+}
+
+export function obterRotuloStatusAssinatura(status?: StatusAssinatura): string {
+  switch (status) {
+    case 'active':
+      return 'Ativa';
+    case 'trialing':
+      return 'Teste grátis';
+    case 'past_due':
+      return 'Pagamento pendente';
+    case 'canceled':
+      return 'Cancelada';
+    case 'expired':
+      return 'Expirada';
+    default:
+      return 'Indefinida';
+  }
+}

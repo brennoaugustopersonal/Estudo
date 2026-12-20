@@ -1,6 +1,9 @@
 import { TabelaTAFCarreira } from '../types/autonomy';
+import { TABELAS_TAF_MILITARES } from './tafMilitares';
+import { TABELAS_TAF_SUTRAN_ENFERMAGEM } from './tafSutranEnfermagem';
+import { completarTabelasTAFNacionais } from './tafNacional';
 
-export const TABELAS_TAF_CARREIRAS: TabelaTAFCarreira[] = [
+export const TABELAS_TAF_CARREIRAS: TabelaTAFCarreira[] = completarTabelasTAFNacionais([
   {
     concursoId: 'pcma-investigador',
     tituloEdital: 'TAF Oficial — Polícia Civil do Maranhão (Oficial Investigador)',
@@ -362,4 +365,61 @@ export const TABELAS_TAF_CARREIRAS: TabelaTAFCarreira[] = [
       },
     ],
   },
-];
+  {
+    concursoId: 'pcto-investigador',
+    tituloEdital: 'TAF Oficial — Polícia Civil do Tocantins (PC-TO · Oficial Investigador)',
+    resumoBanca: 'Padrão CEBRASPE · Eliminatório (Art. 6º Lei Estadual TO nº 3.461/2019): Flexão de braços, Abdominal, Corrida 12 min e Shuttle Run.',
+    exercicios: [
+      {
+        id: 'pcto-flexao',
+        nome: 'Flexão de Braços no Solo (1 minuto)',
+        unidade: 'REPETICOES',
+        unidadeLabel: 'reps/min',
+        menorMelhor: false,
+        minimoMasculino: 25,
+        maximoMasculino: 42,
+        minimoFeminino: 18,
+        maximoFeminino: 32,
+        observacaoEdital: 'Masculino: 4 apoios (mãos e pontas dos pés). Feminino: apoio conforme previsto no edital PC-TO.',
+      },
+      {
+        id: 'pcto-abdominal',
+        nome: 'Abdominal Supra / Remador (1 minuto)',
+        unidade: 'REPETICOES',
+        unidadeLabel: 'reps/min',
+        menorMelhor: false,
+        minimoMasculino: 35,
+        maximoMasculino: 50,
+        minimoFeminino: 28,
+        maximoFeminino: 42,
+        observacaoEdital: 'Execução contínua por 60 segundos, com retorno completo ao solo e flexão correta.',
+      },
+      {
+        id: 'pcto-shuttle',
+        nome: 'Teste de Agilidade (Shuttle Run — Ir e Vir)',
+        unidade: 'SEGUNDOS',
+        unidadeLabel: 'segundos',
+        menorMelhor: true,
+        minimoMasculino: 11.5,
+        maximoMasculino: 9.8,
+        minimoFeminino: 12.8,
+        maximoFeminino: 11.0,
+        observacaoEdital: 'Percurso de 9,14m com transporte de 2 blocos de madeira. Menor tempo = melhor desempenho.',
+      },
+      {
+        id: 'pcto-corrida-12',
+        nome: 'Corrida de 12 Minutos (Teste de Cooper)',
+        unidade: 'METROS',
+        unidadeLabel: 'metros',
+        menorMelhor: false,
+        minimoMasculino: 2200,
+        maximoMasculino: 2800,
+        minimoFeminino: 1800,
+        maximoFeminino: 2400,
+        observacaoEdital: 'Clima quente do Tocantins (Palmas): recomenda-se treinar hidratação e ritmo em horários frescos.',
+      },
+    ],
+  },
+  ...TABELAS_TAF_MILITARES,
+  ...TABELAS_TAF_SUTRAN_ENFERMAGEM,
+]);

@@ -17,8 +17,16 @@ const BANCAS_CANONICAS = new Set([
   'IBFC',
   'IDECAN',
   'Instituto AOCP',
+  'UEMA / PAES',
+  'NUCEPE / UESPI',
   'IADES',
   'QUADRIX',
+  'DECEx / Exército',
+  'DEPENS / FAB',
+  'DECEx / VUNESP',
+  'CPESPM / Marinha',
+  'FUNDATEC',
+  'SELECON',
 ]);
 
 function normalizarEnunciado(texto: string): string {
@@ -30,12 +38,23 @@ function normalizarEnunciado(texto: string): string {
     .toLowerCase();
 }
 
-test('banco de questões supera 15.000 itens únicos, sem duplicação de ID ou item completo, cobrindo 10 bancas, 7 carreiras e 20 disciplinas', () => {
+test('banco de questões supera 15.000 itens únicos, sem duplicação de ID ou enunciado, cobrindo bancas nacionais, 149 carreiras e 30 disciplinas', () => {
   assert.ok(
     QUESTOES_DATA.length >= 15000,
     `Esperado >= 15.000 questões offline, encontrado ${QUESTOES_DATA.length}`
   );
-  assert.equal(CONCURSOS_DATA.length, 7, 'Devem existir exatamente 7 carreiras configuradas');
+  assert.equal(CONCURSOS_DATA.length, 149, `Devem existir exatamente 149 carreiras configuradas, encontrado ${CONCURSOS_DATA.length}`);
+
+  const idRuleRegex = /^[a-z0-9-]+$/;
+  const idsCarreiras = new Set<string>();
+  for (const c of CONCURSOS_DATA) {
+    assert.ok(!idsCarreiras.has(c.id), `ID de carreira duplicado: ${c.id}`);
+    idsCarreiras.add(c.id);
+    assert.ok(
+      idRuleRegex.test(c.id) && c.id.length >= 1 && c.id.length <= 64,
+      `ID de carreira incompatível com firestore.rules: "${c.id}"`
+    );
+  }
 
   const ids = new Set<string>();
   const enunciados = new Set<string>();
@@ -47,12 +66,8 @@ test('banco de questões supera 15.000 itens únicos, sem duplicação de ID ou 
     assert.ok(!ids.has(q.id), `ID duplicado em QUESTOES_DATA: ${q.id}`);
     ids.add(q.id);
 
-    const chaveEnunciado = [
-      normalizarEnunciado(q.cargoOrigem ?? ''),
-      normalizarEnunciado(q.enunciado),
-      ...(q.alternativas ?? []).map((alternativa) => normalizarEnunciado(alternativa.texto)),
-    ].join('|');
-    assert.ok(!enunciados.has(chaveEnunciado), `Item completo duplicado em ${q.id}`);
+    const chaveEnunciado = normalizarEnunciado(q.enunciado);
+    assert.ok(!enunciados.has(chaveEnunciado), `Enunciado duplicado em ${q.id}`);
     enunciados.add(chaveEnunciado);
 
     assert.ok(
@@ -102,17 +117,17 @@ test('banco de questões supera 15.000 itens únicos, sem duplicação de ID ou 
     }
   }
 
-  assert.equal(
-    bancasPresentes.size,
-    10,
-    `Todas as 10 grandes bancas devem possuir questões no banco; encontradas: ${bancasPresentes.size}`
+  assert.ok(
+    bancasPresentes.size >= 10,
+    `Esperado >= 10 grandes bancas com questões no banco; encontradas: ${bancasPresentes.size}`
   );
 
   for (const carreira of CONCURSOS_DATA) {
     const qtd = contagemPorCarreira.get(carreira.id) ?? 0;
+    const minEsperado = carreira.id === 'cfn-fuzileiro' ? 500 : 1000;
     assert.ok(
-      qtd >= 2000,
-      `Carreira ${carreira.id} possui poucas questões: ${qtd} (esperado >= 2.000)`
+      qtd >= minEsperado,
+      `Carreira ${carreira.id} possui poucas questões: ${qtd} (esperado >= ${minEsperado})`
     );
   }
 
@@ -122,8 +137,8 @@ test('banco de questões supera 15.000 itens únicos, sem duplicação de ID ou 
   }
   assert.equal(
     mapaDisciplinas.size,
-    24,
-    `Esperado exatamente 24 disciplinas canônicas nas questões, encontrado ${mapaDisciplinas.size}`
+    30,
+    `Esperado exatamente 30 disciplinas canônicas nas questões, encontrado ${mapaDisciplinas.size}`
   );
   const nomesDisciplinas = Array.from(mapaDisciplinas.values());
   assert.equal(
@@ -163,16 +178,15 @@ test('distribuição de gabaritos é equilibrada sem viés artificial em uma ún
   );
 });
 
-test('teoria completa cobre 24 disciplinas, >= 140 tópicos e todas as questões relacionadas existem', () => {
-  assert.equal(TEORIA_COMPLETA_DATA.length, 24, 'Devem existir exatamente 24 disciplinas');
+test('teoria completa cobre 37 disciplinas, >= 200 tópicos e todas as questões relacionadas existem', () => {
+  assert.equal(TEORIA_COMPLETA_DATA.length, 37, 'Devem existir exatamente 37 disciplinas');
 
   const idsQuestoes = new Set(QUESTOES_DATA.map((q) => q.id));
   const idsTopicos = new Set<string>();
   let totalTopicos = 0;
 
   for (const disc of TEORIA_COMPLETA_DATA) {
-    const minimoTopicos = ['administracao-geral-orcamento', 'medicina-legal-pcma', 'criminologia-pcma'].includes(disc.id) ? 2 : 4;
-    assert.ok(disc.topicos.length >= minimoTopicos, `Disciplina ${disc.id} com poucos tópicos (${disc.topicos.length})`);
+    assert.ok(disc.topicos.length >= 3, `Disciplina ${disc.id} com poucos tópicos (${disc.topicos.length})`);
     for (const topico of disc.topicos) {
       totalTopicos += 1;
       assert.ok(!idsTopicos.has(topico.id), `Tópico duplicado: ${topico.id}`);

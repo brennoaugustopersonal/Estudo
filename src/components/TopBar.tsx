@@ -2,16 +2,43 @@ import React, { useState } from 'react';
 import { useApp } from '../context/AppContext';
 import { CONCURSOS_DATA } from '../data/concursos';
 import { ConcursoId } from '../types';
-import { ChevronDown, BookOpen, Sparkles, Award } from 'lucide-react';
+import { PWAInstallButton } from './PWAInstallButton';
+import { CarreiraSelectorModal } from './CarreiraSelectorModal';
+import {
+  ChevronDown,
+  BookOpen,
+  Sparkles,
+  Award,
+  Search,
+  Moon,
+  Sun,
+  Menu,
+  X,
+  User as UserIcon,
+} from 'lucide-react';
 
 interface TopBarProps {
   aoAbrirTutor?: () => void;
+  aoAbrirBuscaGlobal?: () => void;
+  aoAbrirConta?: () => void;
+  rotuloConta?: string;
+  darkMode: boolean;
+  aoAlternarTema: () => void;
 }
 
-export const TopBar: React.FC<TopBarProps> = ({ aoAbrirTutor }) => {
-  const { concursoAtivoId, setConcursoAtivoId, abaAtiva, setAbaAtiva, xpTotal, nivelUsuario } = useApp();
+export const TopBar: React.FC<TopBarProps> = ({
+  aoAbrirTutor,
+  aoAbrirBuscaGlobal,
+  aoAbrirConta,
+  rotuloConta,
+  darkMode,
+  aoAlternarTema,
+}) => {
+  const { concursoAtivoId, setConcursoAtivoId, abaAtiva, setAbaAtiva, xpTotal, nivelUsuario } =
+    useApp();
   const [menuAberto, setMenuAberto] = useState(false);
   const [menuMaisAberto, setMenuMaisAberto] = useState(false);
+  const [drawerMobileAberto, setDrawerMobileAberto] = useState(false);
 
   const primaryNavItems: { id: typeof abaAtiva; rotulo: string }[] = [
     { id: 'dashboard', rotulo: 'Painel' },
@@ -24,6 +51,7 @@ export const TopBar: React.FC<TopBarProps> = ({ aoAbrirTutor }) => {
   ];
 
   const secondaryNavItems: { id: typeof abaAtiva; rotulo: string }[] = [
+    { id: 'flashcards', rotulo: 'Flashcards Rápidos' },
     { id: 'discursiva', rotulo: 'Discursiva & Corretor' },
     { id: 'caderno-erros', rotulo: 'Caderno de Erros' },
     { id: 'inventario', rotulo: 'Provas Oficiais' },
@@ -32,229 +60,343 @@ export const TopBar: React.FC<TopBarProps> = ({ aoAbrirTutor }) => {
     { id: 'aulas', rotulo: 'Aulas & Leis' },
   ];
 
-  const allNavItems = [...primaryNavItems, ...secondaryNavItems];
-  const mobilePrimaryIds: (typeof abaAtiva)[] = ['dashboard', 'edital', 'teoria', 'questoes', 'simulado'];
-  const mobilePrimaryItems = mobilePrimaryIds.map(
-    (id) => allNavItems.find((item) => item.id === id)!
-  );
-  const mobileOverflowItems = allNavItems.filter((item) => !mobilePrimaryIds.includes(item.id));
   const secondaryActive = secondaryNavItems.find((item) => item.id === abaAtiva);
-
   const concursoAtual = CONCURSOS_DATA.find((c) => c.id === concursoAtivoId) || CONCURSOS_DATA[0];
 
+  const navegarPara = (id: typeof abaAtiva) => {
+    setAbaAtiva(id);
+    setMenuMaisAberto(false);
+    setDrawerMobileAberto(false);
+  };
+
   return (
-    <header className="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200 safe-area-top">
-      <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-2 sm:gap-4">
-        {/* Zone 1: Brand Wordmark */}
-        <button
-          type="button"
-          onClick={() => setAbaAtiva('dashboard')}
-          className="text-sm sm:text-base font-bold tracking-tight text-slate-900 whitespace-nowrap shrink-0 text-left hover:text-slate-800 transition-colors cursor-pointer"
-        >
-          MetaConcursos
-        </button>
-
-        {/* Zone 2: Navigation Links (Zero overflow on 1024px, 1280px & 1440px) */}
-        <nav data-nav="desktop" className="hidden lg:flex items-center gap-3.5 xl:gap-5 text-sm font-medium text-slate-600">
-          {primaryNavItems.map((item) => {
-            const isActive = abaAtiva === item.id;
-            return (
-              <button
-                key={item.id}
-                type="button"
-                onClick={() => {
-                  setAbaAtiva(item.id);
-                  setMenuMaisAberto(false);
-                }}
-                className={`py-1 transition-colors whitespace-nowrap shrink-0 border-b-2 cursor-pointer ${
-                  isActive
-                    ? 'border-indigo-600 text-slate-900 font-semibold'
-                    : 'border-transparent hover:text-slate-900 hover:border-slate-300'
-                }`}
-              >
-                {item.rotulo}
-              </button>
-            );
-          })}
-
-          <div className="relative">
+    <>
+      <header className="sticky top-0 z-40 bg-white/95 dark:bg-[#050506]/95 backdrop-blur-md border-b border-slate-200 dark:border-zinc-800/90">
+        <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-2 sm:gap-3">
+          {/* Zone 1: Mobile Menu Trigger + Brand Wordmark */}
+          <div className="flex items-center gap-2 shrink-0">
             <button
               type="button"
               onClick={() => {
-                setMenuMaisAberto((prev) => !prev);
+                setDrawerMobileAberto(true);
                 setMenuAberto(false);
               }}
-              aria-expanded={menuMaisAberto}
-              aria-label="Mais módulos de estudo"
-              className={`py-1 inline-flex items-center gap-1 transition-colors whitespace-nowrap shrink-0 border-b-2 cursor-pointer ${
-                secondaryActive
-                  ? 'border-indigo-600 text-slate-900 font-semibold'
-                  : 'border-transparent hover:text-slate-900 hover:border-slate-300'
-              }`}
+              aria-label="Abrir menu de navegação"
+              className="lg:hidden p-2 -ml-1 rounded-lg text-slate-700 dark:text-zinc-200 hover:bg-slate-100 dark:hover:bg-zinc-900 transition-colors cursor-pointer"
             >
-              <span>{secondaryActive ? secondaryActive.rotulo : 'Mais'}</span>
-              <ChevronDown className="w-3.5 h-3.5" />
+              <Menu className="w-5 h-5" />
             </button>
 
-            {menuMaisAberto && (
-              <div className="absolute left-0 top-full mt-2 w-52 bg-white border border-slate-200 rounded-xl shadow-lg p-1.5 z-50">
-                {secondaryNavItems.map((item) => (
-                  <button
-                    key={item.id}
-                    type="button"
-                    onClick={() => {
-                      setAbaAtiva(item.id);
-                      setMenuMaisAberto(false);
-                    }}
-                    className={`w-full text-left px-3 py-2 rounded-lg text-xs transition-colors cursor-pointer ${
-                      abaAtiva === item.id
-                        ? 'bg-indigo-600 text-white font-semibold'
-                        : 'text-slate-700 hover:bg-slate-100'
-                    }`}
-                  >
-                    {item.rotulo}
-                  </button>
-                ))}
-              </div>
-            )}
-          </div>
-        </nav>
-
-        {/* Zone 3: Primary Action (XP + Tutor IA + Concurso Selector) */}
-        <div className="relative shrink-0 flex items-center gap-1.5 sm:gap-2">
-          <button
-            type="button"
-            onClick={() => setAbaAtiva('dashboard')}
-            title="Ver progresso de XP e medalhas no Painel"
-            className="inline-flex items-center gap-1.5 px-2 sm:px-2.5 py-1.5 text-xs font-bold text-slate-800 bg-slate-100 hover:bg-slate-200 border border-slate-200 rounded-lg transition-colors whitespace-nowrap cursor-pointer"
-          >
-            <Award className="w-3.5 h-3.5 text-amber-600" />
-            <span className="hidden sm:inline">Nv.&nbsp;</span>{nivelUsuario.nivel}
-            <span className="hidden xl:inline text-slate-300">·</span>
-            <span className="hidden xl:inline text-indigo-700 font-mono tabular-nums">{xpTotal} XP</span>
-          </button>
-
-          {aoAbrirTutor && (
             <button
               type="button"
-              onClick={aoAbrirTutor}
-              className="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 text-xs font-semibold text-white bg-indigo-600 hover:bg-indigo-700 rounded-lg shadow-xs transition-colors whitespace-nowrap cursor-pointer"
-              title="Abrir Tutor Inteligente IA"
+              onClick={() => navegarPara('dashboard')}
+              className="text-sm sm:text-base font-bold tracking-tight text-slate-900 dark:text-white whitespace-nowrap shrink-0 text-left hover:text-orange-600 dark:hover:text-amber-400 transition-colors cursor-pointer"
             >
-              <Sparkles className="w-3.5 h-3.5 text-indigo-300" />
-              <span>Tutor IA</span>
+              Meta<span className="dark:text-orange-500">Concursos</span>
             </button>
-          )}
+          </div>
 
-          <button
-            type="button"
-            onClick={() => {
-              setMenuAberto(!menuAberto);
-              setMenuMaisAberto(false);
-            }}
-            className="flex items-center gap-1.5 sm:gap-2 px-2.5 sm:px-3 py-1.5 text-xs font-semibold text-slate-800 bg-slate-100 hover:bg-slate-200 border border-slate-200 rounded-lg transition-colors whitespace-nowrap cursor-pointer"
-            aria-label="Selecionar Concurso Alvo"
-            aria-expanded={menuAberto}
+          {/* Zone 2: Desktop Navigation Links */}
+          <nav
+            data-nav="desktop"
+            className="hidden lg:flex items-center gap-3 xl:gap-4.5 text-sm font-medium text-slate-600 dark:text-zinc-300"
           >
-            <BookOpen className="w-3.5 h-3.5 text-slate-600 shrink-0" />
-            <span className="max-w-[72px] sm:max-w-[130px] truncate">
-              {concursoAtual.sigla}
-              <span className="hidden sm:inline"> · {concursoAtual.cargo}</span>
-            </span>
-            <ChevronDown className="w-3.5 h-3.5 text-slate-500 shrink-0" />
-          </button>
-
-          {menuAberto && (
-            <div className="absolute right-0 top-full mt-2 w-[min(20rem,calc(100vw-1.5rem))] bg-white border border-slate-200 rounded-xl shadow-lg p-2 z-50">
-              <div className="px-3 py-2 text-xs font-semibold text-slate-500 uppercase tracking-wider">
-                Concursos em Preparação
-              </div>
-              {CONCURSOS_DATA.map((c) => (
+            {primaryNavItems.map((item) => {
+              const isActive = abaAtiva === item.id;
+              return (
                 <button
-                  key={c.id}
+                  key={item.id}
                   type="button"
-                  onClick={() => {
-                    setConcursoAtivoId(c.id as ConcursoId);
-                    setMenuAberto(false);
-                  }}
-                  className={`w-full text-left px-3 py-2.5 rounded-lg text-xs transition-colors flex flex-col gap-0.5 cursor-pointer ${
-                    c.id === concursoAtivoId
-                      ? 'bg-indigo-600 text-white'
-                      : 'hover:bg-slate-100 text-slate-800'
+                  onClick={() => navegarPara(item.id)}
+                  className={`py-1 transition-colors whitespace-nowrap shrink-0 border-b-2 cursor-pointer ${
+                    isActive
+                      ? 'border-slate-900 dark:border-orange-500 text-slate-900 dark:text-amber-300 font-semibold'
+                      : 'border-transparent hover:text-slate-900 dark:hover:text-white hover:border-slate-300 dark:hover:border-zinc-600'
                   }`}
                 >
-                  <div className="flex items-center justify-between">
-                    <span className="font-semibold">{c.sigla}</span>
-                    <span className={`text-[10px] ${c.id === concursoAtivoId ? 'text-indigo-200' : 'text-slate-500'}`}>
-                      {c.banca}
-                    </span>
-                  </div>
-                  <span className={`truncate ${c.id === concursoAtivoId ? 'text-indigo-100' : 'text-slate-600'}`}>
-                    {c.cargo}
-                  </span>
+                  {item.rotulo}
                 </button>
-              ))}
-            </div>
-          )}
-        </div>
-      </div>
+              );
+            })}
 
-      {/* Mobile nav bar: 5 ações principais + menu Mais, evitando overflow horizontal. */}
-      <div className="lg:hidden bg-slate-50 border-t border-slate-200 text-[11px]">
-        <div className="grid grid-cols-6 px-1.5 py-2 gap-0.5">
-          {mobilePrimaryItems.map((item) => (
-            <button
-              key={item.id}
-              type="button"
-              onClick={() => {
-                setAbaAtiva(item.id);
-                setMenuMaisAberto(false);
-              }}
-              className={`px-0.5 py-2 min-h-[44px] rounded-md whitespace-nowrap tracking-tight transition-colors ${
-                abaAtiva === item.id
-                  ? 'bg-indigo-600 text-white font-medium'
-                  : 'text-slate-600 hover:text-slate-900'
-              }`}
-            >
-              {item.rotulo}
-            </button>
-          ))}
-          <button
-            type="button"
-            onClick={() => setMenuMaisAberto((prev) => !prev)}
-            aria-expanded={menuMaisAberto}
-            className={`px-0.5 py-2 min-h-[44px] rounded-md whitespace-nowrap tracking-tight transition-colors inline-flex items-center justify-center gap-0.5 ${
-              mobileOverflowItems.some((item) => item.id === abaAtiva)
-                ? 'bg-indigo-600 text-white font-medium'
-                : 'text-slate-600 hover:text-slate-900'
-            }`}
-          >
-            Mais
-            <ChevronDown className="w-3 h-3" />
-          </button>
-        </div>
-        {menuMaisAberto && (
-          <div className="grid grid-cols-2 gap-1 px-2 pb-2">
-            {mobileOverflowItems.map((item) => (
+            <div className="relative">
               <button
-                key={item.id}
                 type="button"
                 onClick={() => {
-                  setAbaAtiva(item.id);
-                  setMenuMaisAberto(false);
+                  setMenuMaisAberto((prev) => !prev);
+                  setMenuAberto(false);
                 }}
-                className={`px-2 py-2 min-h-[44px] rounded-md text-left transition-colors ${
-                  abaAtiva === item.id
-                    ? 'bg-indigo-600 text-white font-medium'
-                    : 'bg-white text-slate-700 border border-slate-200'
+                aria-expanded={menuMaisAberto}
+                aria-label="Mais módulos de estudo"
+                className={`py-1 inline-flex items-center gap-1 transition-colors whitespace-nowrap shrink-0 border-b-2 cursor-pointer ${
+                  secondaryActive
+                    ? 'border-slate-900 dark:border-orange-500 text-slate-900 dark:text-amber-300 font-semibold'
+                    : 'border-transparent hover:text-slate-900 dark:hover:text-white hover:border-slate-300 dark:hover:border-zinc-600'
                 }`}
               >
-                {item.rotulo}
+                <span>{secondaryActive ? secondaryActive.rotulo : 'Mais'}</span>
+                <ChevronDown className="w-3.5 h-3.5" />
               </button>
-            ))}
+
+              {menuMaisAberto && (
+                <div className="absolute left-0 top-full mt-2 w-56 bg-white dark:bg-[#0e0e11] border border-slate-200 dark:border-zinc-800 rounded-xl shadow-lg p-1.5 z-50 animate-modal-enter">
+                  {secondaryNavItems.map((item) => (
+                    <button
+                      key={item.id}
+                      type="button"
+                      onClick={() => navegarPara(item.id)}
+                      className={`w-full text-left px-3 py-2 rounded-lg text-xs transition-colors cursor-pointer ${
+                        abaAtiva === item.id
+                          ? 'bg-slate-900 dark:bg-orange-600 text-white font-semibold'
+                          : 'text-slate-700 dark:text-zinc-200 hover:bg-slate-100 dark:hover:bg-zinc-900'
+                      }`}
+                    >
+                      {item.rotulo}
+                    </button>
+                  ))}
+                </div>
+              )}
+            </div>
+          </nav>
+
+          {/* Zone 3: Quick Search + Theme + PWA + XP + Tutor + Concurso Selector */}
+          <div className="relative shrink-0 flex items-center gap-1.5">
+            {aoAbrirBuscaGlobal && (
+              <button
+                type="button"
+                onClick={aoAbrirBuscaGlobal}
+                title="Busca global rápida (Ctrl+K)"
+                aria-label="Abrir busca global"
+                className="inline-flex items-center gap-1.5 px-2 sm:px-2.5 py-1.5 text-xs font-medium text-slate-600 dark:text-zinc-300 bg-slate-100 dark:bg-zinc-900 hover:bg-slate-200 dark:hover:bg-zinc-800 border border-slate-200 dark:border-zinc-800 rounded-lg transition-colors cursor-pointer"
+              >
+                <Search className="w-3.5 h-3.5 dark:text-amber-400" />
+                <span className="hidden xl:inline text-[11px] font-mono text-slate-400 dark:text-zinc-400">Ctrl K</span>
+              </button>
+            )}
+
+            <button
+              type="button"
+              onClick={aoAlternarTema}
+              title={darkMode ? 'Ativar modo claro' : 'Ativar modo escuro de leitura'}
+              aria-label={darkMode ? 'Ativar modo claro' : 'Ativar modo escuro'}
+              className="p-1.5 text-slate-600 dark:text-amber-400 bg-slate-100 dark:bg-zinc-900 hover:bg-slate-200 dark:hover:bg-zinc-800 border border-slate-200 dark:border-zinc-800 rounded-lg transition-colors cursor-pointer"
+            >
+              {darkMode ? <Sun className="w-3.5 h-3.5" /> : <Moon className="w-3.5 h-3.5" />}
+            </button>
+
+            <div className="hidden xl:block">
+              <PWAInstallButton compact />
+            </div>
+
+            <button
+              type="button"
+              onClick={() => navegarPara('dashboard')}
+              title="Ver progresso de XP e medalhas no Painel"
+              className="hidden 2xl:inline-flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-bold text-slate-800 dark:text-zinc-100 bg-slate-100 dark:bg-zinc-900 hover:bg-slate-200 dark:hover:bg-zinc-800 border border-slate-200 dark:border-zinc-800 rounded-lg transition-colors whitespace-nowrap cursor-pointer"
+            >
+              <Award className="w-3.5 h-3.5 text-amber-500" />
+              <span>Nv. {nivelUsuario.nivel}</span>
+              <span className="text-slate-300 dark:text-zinc-700">·</span>
+              <span className="text-orange-700 dark:text-amber-400 font-mono tabular-nums">{xpTotal} XP</span>
+            </button>
+
+            {aoAbrirTutor && (
+              <button
+                type="button"
+                onClick={aoAbrirTutor}
+                className="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-semibold text-white bg-slate-900 dark:bg-orange-600 hover:bg-slate-800 dark:hover:bg-orange-500 rounded-lg shadow-xs transition-colors whitespace-nowrap cursor-pointer"
+                title="Abrir Tutor Inteligente IA"
+              >
+                <Sparkles className="w-3.5 h-3.5 text-amber-300 dark:text-amber-200" />
+                <span>Tutor IA</span>
+              </button>
+            )}
+
+            {aoAbrirConta && (
+              <button
+                type="button"
+                onClick={aoAbrirConta}
+                title={rotuloConta || 'Minha Conta'}
+                aria-label="Abrir Minha Conta"
+                className="inline-flex items-center gap-1.5 px-2 py-1.5 text-xs font-semibold text-slate-700 dark:text-[#e6e6eb] bg-slate-100 dark:bg-[#101016] hover:bg-slate-200 dark:hover:bg-[#1a1a22] border border-slate-200 dark:border-[#23232c] rounded-lg transition-colors whitespace-nowrap cursor-pointer"
+              >
+                <UserIcon className="w-3.5 h-3.5 text-orange-600 dark:text-[#f97316]" />
+                <span className="hidden xl:inline max-w-[90px] truncate">{rotuloConta || 'Conta'}</span>
+              </button>
+            )}
+
+            <button
+              type="button"
+              onClick={() => {
+                setMenuAberto(!menuAberto);
+                setMenuMaisAberto(false);
+              }}
+              className="flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-semibold text-slate-800 dark:text-zinc-100 bg-slate-100 dark:bg-zinc-900 hover:bg-slate-200 dark:hover:bg-zinc-800 border border-slate-200 dark:border-zinc-800 rounded-lg transition-colors whitespace-nowrap cursor-pointer"
+              aria-label="Selecionar Concurso Alvo"
+              aria-expanded={menuAberto}
+            >
+              <BookOpen className="w-3.5 h-3.5 text-slate-600 dark:text-orange-400 shrink-0" />
+              <span className="max-w-[66px] sm:max-w-[116px] truncate">
+                {concursoAtual.sigla}
+                <span className="hidden md:inline"> · {concursoAtual.cargo}</span>
+              </span>
+              <ChevronDown className="w-3.5 h-3.5 text-slate-500 dark:text-zinc-400 shrink-0" />
+            </button>
           </div>
-        )}
-      </div>
-    </header>
+        </div>
+      </header>
+
+      <CarreiraSelectorModal
+        aberto={menuAberto}
+        concursoAtivoId={concursoAtivoId}
+        aoFechar={() => setMenuAberto(false)}
+        aoSelecionar={(id) => setConcursoAtivoId(id as ConcursoId)}
+      />
+
+      {/* Gaveta Mobile (Sem cortar nenhuma aba no celular!) */}
+      {drawerMobileAberto && (
+        <div
+          className="fixed inset-0 z-50 lg:hidden flex"
+          role="dialog"
+          aria-modal="true"
+          aria-label="Menu de navegação"
+        >
+          <div
+            className="fixed inset-0 bg-black/75 backdrop-blur-xs"
+            onClick={() => setDrawerMobileAberto(false)}
+          />
+          <aside className="relative z-10 w-[min(20rem,86vw)] max-w-full bg-white dark:bg-[#050506] h-full border-r border-slate-200 dark:border-zinc-800 flex flex-col shadow-2xl">
+            <div className="h-16 px-4 flex items-center justify-between border-b border-slate-200 dark:border-zinc-800">
+              <div>
+                <div className="text-sm font-bold text-slate-900 dark:text-white">
+                  Meta<span className="dark:text-orange-500">Concursos</span>
+                </div>
+                <div className="text-[11px] text-slate-500 dark:text-zinc-400">
+                  Nv. {nivelUsuario.nivel} · <span className="dark:text-amber-400">{xpTotal} XP</span> · {concursoAtual.sigla}
+                </div>
+              </div>
+              <button
+                type="button"
+                onClick={() => setDrawerMobileAberto(false)}
+                aria-label="Fechar menu"
+                className="p-2 rounded-lg text-slate-500 dark:text-zinc-400 hover:bg-slate-100 dark:hover:bg-zinc-900 cursor-pointer"
+              >
+                <X className="w-5 h-5" />
+              </button>
+            </div>
+
+            <div className="flex-1 overflow-y-auto p-3 space-y-5">
+              {aoAbrirBuscaGlobal && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    setDrawerMobileAberto(false);
+                    aoAbrirBuscaGlobal();
+                  }}
+                  className="w-full flex items-center gap-2 px-3 py-2.5 rounded-xl bg-slate-100 dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 text-xs text-slate-600 dark:text-zinc-300 cursor-pointer"
+                >
+                  <Search className="w-4 h-4 shrink-0 dark:text-amber-400" />
+                  <span>Buscar teoria, lei, questão...</span>
+                </button>
+              )}
+
+              <div>
+                <div className="px-2 pb-1.5 text-[10px] font-bold uppercase tracking-wider text-slate-400 dark:text-zinc-500">
+                  Estudo Principal
+                </div>
+                <div className="space-y-0.5">
+                  {primaryNavItems.map((item) => {
+                    const ativo = abaAtiva === item.id;
+                    return (
+                      <button
+                        key={item.id}
+                        type="button"
+                        onClick={() => navegarPara(item.id)}
+                        className={`w-full text-left px-3 py-2.5 rounded-xl text-sm font-medium transition-colors cursor-pointer ${
+                          ativo
+                            ? 'bg-slate-900 dark:bg-orange-600 text-white font-semibold'
+                            : 'text-slate-700 dark:text-zinc-200 hover:bg-slate-100 dark:hover:bg-zinc-900'
+                        }`}
+                      >
+                        {item.rotulo}
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+
+              <div>
+                <div className="px-2 pb-1.5 text-[10px] font-bold uppercase tracking-wider text-slate-400 dark:text-zinc-500">
+                  Prática Ativa & Ferramentas
+                </div>
+                <div className="space-y-0.5">
+                  {secondaryNavItems.map((item) => {
+                    const ativo = abaAtiva === item.id;
+                    return (
+                      <button
+                        key={item.id}
+                        type="button"
+                        onClick={() => navegarPara(item.id)}
+                        className={`w-full text-left px-3 py-2.5 rounded-xl text-sm font-medium transition-colors cursor-pointer ${
+                          ativo
+                            ? 'bg-slate-900 dark:bg-orange-600 text-white font-semibold'
+                            : 'text-slate-700 dark:text-zinc-200 hover:bg-slate-100 dark:hover:bg-zinc-900'
+                        }`}
+                      >
+                        {item.rotulo}
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+
+              {aoAbrirTutor && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    setDrawerMobileAberto(false);
+                    aoAbrirTutor();
+                  }}
+                  className="w-full inline-flex items-center justify-center gap-2 px-3 py-2.5 rounded-xl text-xs font-semibold text-white bg-slate-900 dark:bg-orange-600 hover:bg-slate-800 dark:hover:bg-orange-500 cursor-pointer"
+                >
+                  <Sparkles className="w-4 h-4 text-amber-300 dark:text-amber-200" />
+                  <span>Abrir Tutor IA</span>
+                </button>
+              )}
+
+              {aoAbrirConta && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    setDrawerMobileAberto(false);
+                    aoAbrirConta();
+                  }}
+                  className="w-full inline-flex items-center justify-center gap-2 px-3 py-2.5 rounded-xl text-xs font-semibold border border-slate-200 dark:border-[#23232c] bg-slate-100 dark:bg-[#101016] text-slate-800 dark:text-[#e6e6eb] cursor-pointer"
+                >
+                  <UserIcon className="w-4 h-4 text-orange-600 dark:text-[#f97316]" />
+                  <span>{rotuloConta || 'Minha Conta'}</span>
+                </button>
+              )}
+
+              <PWAInstallButton />
+            </div>
+
+            <div className="p-3 border-t border-slate-200 dark:border-zinc-800 flex items-center justify-between gap-2">
+              <span className="text-xs text-slate-500 dark:text-zinc-400">
+                {darkMode ? 'Modo Escuro' : 'Modo Claro'}
+              </span>
+              <button
+                type="button"
+                onClick={aoAlternarTema}
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 dark:bg-zinc-900 border border-transparent dark:border-zinc-800 text-slate-700 dark:text-amber-300 cursor-pointer"
+              >
+                {darkMode ? <Sun className="w-3.5 h-3.5 text-amber-400" /> : <Moon className="w-3.5 h-3.5" />}
+                <span>Alternar Tema</span>
+              </button>
+            </div>
+          </aside>
+        </div>
+      )}
+    </>
   );
 };

@@ -134,18 +134,65 @@ export const MAPA_MODULO_TEORIA_PARA_ESTUDO: Record<
   'ti-avancada-pf': {
     questoesDisciplinaId: 'ti-avancada-pf',
   },
-  'administracao-geral-orcamento': {
-    questoesDisciplinaId: 'administracao-geral',
+  'historia-geo-tocantins': {
+    questoesDisciplinaId: 'geohistoria-tocantins',
+    leiSecaDiplomaId: 'legislacao-estadual-to',
+  },
+  'estatuto-pcto-leis-estaduais': {
+    questoesDisciplinaId: 'estatuto-pcto',
+    leiSecaDiplomaId: 'legislacao-estadual-to',
+    leiSecaBusca: '3.461',
+  },
+  'fisica-prf': {
+    questoesDisciplinaId: 'ctb-especifica',
+  },
+  'etica-geopolitica-prf': {
+    questoesDisciplinaId: 'dir-administrativo',
     leiSecaDiplomaId: 'cf88-seguranca',
-    leiSecaBusca: '166',
   },
-  'medicina-legal-pcma': {
-    questoesDisciplinaId: 'medicina-legal',
-    leiSecaDiplomaId: 'codigo-processo-penal',
-    leiSecaBusca: '158',
+  'lingua-estrangeira-prf': {
+    questoesDisciplinaId: 'portugues',
   },
-  'criminologia-pcma': {
-    questoesDisciplinaId: 'criminologia',
+  'redacao-oficial-discursiva': {
+    questoesDisciplinaId: 'portugues',
+  },
+  'seguranca-criminologia-susp': {
+    questoesDisciplinaId: 'direitos-humanos',
+    leiSecaDiplomaId: 'cf88-seguranca',
+    leiSecaBusca: '144',
+  },
+  'quimica-militar-bombeiros': {
+    questoesDisciplinaId: 'quimica-militar',
+  },
+  'fisica-bombeiros-cfo': {
+    questoesDisciplinaId: 'fisica-militar',
+  },
+  'matematica-militar-cfo': {
+    questoesDisciplinaId: 'matematica-militar',
+  },
+  'direito-militar-estadual-14751': {
+    questoesDisciplinaId: 'direito-militar-estadual',
+    leiSecaDiplomaId: 'lei-14751-militares',
+  },
+  'historia-geo-pi-ce-brasil-militar': {
+    questoesDisciplinaId: 'geohistoria-militar',
+  },
+  'aph-combate-incendio-cbmma': {
+    questoesDisciplinaId: 'aph-incendio',
+  },
+  'enfermagem-sus-legislacao': {
+    questoesDisciplinaId: 'enfermagem-sus',
+    leiSecaDiplomaId: 'legislacao-sus-enfermagem',
+  },
+  'enfermagem-pratica-calculos-pni': {
+    questoesDisciplinaId: 'enfermagem-clinica',
+  },
+  'enfermagem-medicacao-urgencia': {
+    questoesDisciplinaId: 'enfermagem-clinica',
+  },
+  'sutran-detran-engenharia-fiscalizacao': {
+    questoesDisciplinaId: 'ctb-especifica',
+    leiSecaDiplomaId: 'ctb-lei-9503',
   },
 };
 
@@ -253,6 +300,36 @@ const MAPA_TOPICO_EDITAL_PARA_TEORIA: Record<string, { moduloId: string; topicoI
   'ti-python-bigdata-cripto': { moduloId: 'ti-avancada-pf', topicoId: 'ti-pf-python-dados' },
   'ti-seguranca-owasp-scrum': { moduloId: 'ti-avancada-pf', topicoId: 'ti-redes-osi-seguranca-owasp' },
   'pf-bloco1-integrado': { moduloId: 'legislacao-penal-extravagante', topicoId: 'leg-orcrim-12850-lavagem-9613' },
+
+  // PC-TO (Tocantins)
+  'pcto-info-so-redes': { moduloId: 'informatica-seguranca-cibernetica', topicoId: 'sistemas-operacionais-office-backup' },
+  'pcto-info-seguranca-lgpd': { moduloId: 'informatica-seguranca-cibernetica', topicoId: 'seguranca-informacao-malware' },
+  'pcto-info-office-dados': { moduloId: 'ti-avancada-pf', topicoId: 'ti-pf-bd-sql-acid' },
+  'pcto-info-forense-evidencia': { moduloId: 'ti-avancada-pf', topicoId: 'pf-auditoria-sistemas-governanca-forense' },
+  'pcto-port-interpretacao-reescrita': { moduloId: 'lingua-portuguesa-completa', topicoId: 'interpretacao-reescrita-coesao' },
+  'pcto-port-gramatica-crase': { moduloId: 'lingua-portuguesa-completa', topicoId: 'crase-regras-ouro' },
+  'pcto-rlm-logica': { moduloId: 'raciocinio-logico-matematico', topicoId: 'negacao-equivalencia-de-morgan' },
+  'pcto-rlm-matematica': { moduloId: 'raciocinio-logico-matematico', topicoId: 'matematica-porcentagem-regra-tres-combinatoria' },
+  'pcto-adm-principios-atos-poderes': { moduloId: 'direito-administrativo-completo', topicoId: 'principios-atos-administrativos' },
+  'pcto-adm-lia-licitacoes-estatuto': { moduloId: 'direito-administrativo-completo', topicoId: 'improbidade-administrativa-14230', leiSecaDiplomaId: 'legislacao-estadual-to' },
+  'pcto-const-art5-garantias': { moduloId: 'direito-constitucional-seguranca', topicoId: 'art-5-garantias-fundamentais' },
+  'pcto-const-144-estado': { moduloId: 'direito-constitucional-seguranca', topicoId: 'art-144-seguranca-publica' },
+  'pcto-penal-teoria': { moduloId: 'direito-penal-completo', topicoId: 'teoria-do-crime-tripartite' },
+  'pcto-penal-especial': { moduloId: 'direito-penal-completo', topicoId: 'crimes-contra-vida-feminicidio-2024' },
+  'pcto-cpp-ip-provas': { moduloId: 'direito-processual-penal-completo', topicoId: 'inquerito-policial-caracteristicas' },
+  'pcto-cpp-prisoes': { moduloId: 'direito-processual-penal-completo', topicoId: 'prisoes-flagrante-cautelares' },
+  'pcto-contab-equacao': { moduloId: 'contabilidade-pf', topicoId: 'contab-cpc00-equacao' },
+  'pcto-contab-demonstracoes': { moduloId: 'contabilidade-pf', topicoId: 'contab-bp-dre-lei6404' },
+  'pcto-dh-tratados': { moduloId: 'direitos-humanos-completo', topicoId: 'tratados-dudh-pacto-san-jose' },
+  'pcto-dh-seguranca': { moduloId: 'direitos-humanos-completo', topicoId: 'uso-forca-regras-mandela-vulneraveis' },
+  'pcto-est-descritiva': { moduloId: 'estatistica-pf', topicoId: 'estat-posicao-dispersao' },
+  'pcto-est-prob-inferencia': { moduloId: 'estatistica-pf', topicoId: 'estat-probabilidade-bayes' },
+  'pcto-to-historia-emancipacao': { moduloId: 'historia-geo-tocantins', topicoId: 'to-colonizacao-movimentos-separatistas', leiSecaDiplomaId: 'legislacao-estadual-to' },
+  'pcto-to-geo-economia': { moduloId: 'historia-geo-tocantins', topicoId: 'to-geografia-cerrado-hidrografia', leiSecaDiplomaId: 'legislacao-estadual-to' },
+  'pcto-to-sociedade-cultura': { moduloId: 'historia-geo-tocantins', topicoId: 'to-sociedade-cultura-povos-indigenas', leiSecaDiplomaId: 'legislacao-estadual-to' },
+  'pcto-estatuto-3461-4653': { moduloId: 'estatuto-pcto-leis-estaduais', topicoId: 'pcto-estatuto-3461-carreira-unificada', leiSecaDiplomaId: 'legislacao-estadual-to' },
+  'pcto-estatuto-pad-1818': { moduloId: 'estatuto-pcto-leis-estaduais', topicoId: 'pcto-regime-disciplinar-pad-3461', leiSecaDiplomaId: 'legislacao-estadual-to' },
+  'pcto-leis-extravagantes': { moduloId: 'legislacao-penal-extravagante', topicoId: 'lei-drogas-porte-trafico', leiSecaDiplomaId: 'drogas-lavagem' },
 };
 
 const MAPA_DISCIPLINA_EDITAL_PARA_MODULO: Record<string, string> = {
@@ -266,12 +343,15 @@ const MAPA_DISCIPLINA_EDITAL_PARA_MODULO: Record<string, string> = {
   'legislacao-especial': 'legislacao-penal-extravagante',
   'direitos-humanos': 'direitos-humanos-completo',
   'estatuto-pcma': 'estatuto-pcma-leis-policiais',
+  'estatuto-pcto': 'estatuto-pcto-leis-estaduais',
+  'legislacao-pcto': 'estatuto-pcto-leis-estaduais',
   informatica: 'informatica-seguranca-cibernetica',
   'informatica-gmi': 'informatica-seguranca-cibernetica',
   rlm: 'raciocinio-logico-matematico',
   'especifica-gmi': 'estatuto-guardas-13022',
   'legislacao-imperatriz': 'legislacao-municipal-imperatriz',
   'geohistoria-imperatriz': 'historia-geo-imperatriz-ma',
+  'geohistoria-tocantins': 'historia-geo-tocantins',
   'geohistoria-transito': 'historia-geo-imperatriz-ma',
   'ctb-especifica': 'ctb-legislacao-transito',
   'contran-mbft': 'contran-mbft',
@@ -280,12 +360,30 @@ const MAPA_DISCIPLINA_EDITAL_PARA_MODULO: Record<string, string> = {
   'contabilidade-pf': 'contabilidade-pf',
   'estatistica-pf': 'estatistica-pf',
   'ti-avancada-pf': 'ti-avancada-pf',
-  contabilidade: 'contabilidade-pf',
-  estatistica: 'estatistica-pf',
-  'administracao-geral': 'administracao-geral-orcamento',
-  'geohistoria-maranhao': 'historia-geo-imperatriz-ma',
-  'medicina-legal': 'medicina-legal-pcma',
-  criminologia: 'criminologia-pcma',
+  'matematica-militar': 'matematica-militar-cfo',
+  'fisica-militar': 'fisica-bombeiros-cfo',
+  'quimica-militar': 'quimica-militar-bombeiros',
+  'aph-incendio': 'aph-combate-incendio-cbmma',
+  'direito-militar-estadual': 'direito-militar-estadual-14751',
+  'geohistoria-militar': 'historia-geo-pi-ce-brasil-militar',
+  'legislacao-pmto': 'direito-militar-estadual-14751',
+  'legislacao-pmpi': 'direito-militar-estadual-14751',
+  'legislacao-pmce': 'direito-militar-estadual-14751',
+  'direito-militar-cfo': 'direito-militar-estadual-14751',
+  'legislacao-militar-cbm': 'direito-militar-estadual-14751',
+  'conhecimentos-regionais-pi': 'historia-geo-pi-ce-brasil-militar',
+  'ctb-sutran-detran': 'sutran-detran-engenharia-fiscalizacao',
+  'contran-mbft-engenharia': 'sutran-detran-engenharia-fiscalizacao',
+  'portugues-sutran': 'lingua-portuguesa-completa',
+  'dir-const-adm-sutran': 'direito-constitucional-seguranca',
+  'rlm-info-geohist-sutran': 'raciocinio-logico-matematico',
+  'sus-legislacao-enf': 'enfermagem-sus-legislacao',
+  'conhecimentos-especificos-enf': 'enfermagem-pratica-calculos-pni',
+  'medicacao-urgencia-enf': 'enfermagem-medicacao-urgencia',
+  'portugues-enf': 'lingua-portuguesa-completa',
+  'geohist-info-enf': 'historia-geo-imperatriz-ma',
+  'enfermagem-sus': 'enfermagem-sus-legislacao',
+  'enfermagem-clinica': 'enfermagem-pratica-calculos-pni',
 };
 
 export function resolverLinksTopicoEdital(

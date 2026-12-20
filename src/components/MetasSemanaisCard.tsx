@@ -126,7 +126,7 @@ export const MetasSemanaisCard: React.FC = () => {
       {/* Grid de Barras Circulares Principais */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
         {/* Card 1: Questões de Hoje */}
-        <div className="p-5 rounded-xl border border-slate-200 bg-gradient-to-b from-slate-50/50 to-white flex flex-col items-center text-center space-y-3 relative overflow-hidden">
+        <div className="p-5 rounded-xl border border-slate-200 dark:border-zinc-800 bg-gradient-to-b from-slate-50/50 to-white dark:from-zinc-900/60 dark:to-[#0e0e11] flex flex-col items-center text-center space-y-3 relative overflow-hidden">
           <div className="w-full flex items-center justify-between text-xs font-bold text-slate-600 border-b border-slate-100 pb-2">
             <span className="flex items-center gap-1.5 text-emerald-800">
               <HelpCircle className="w-3.5 h-3.5 text-emerald-600" />
@@ -179,7 +179,7 @@ export const MetasSemanaisCard: React.FC = () => {
         </div>
 
         {/* Card 2: Lições de Hoje */}
-        <div className="p-5 rounded-xl border border-slate-200 bg-gradient-to-b from-slate-50/50 to-white flex flex-col items-center text-center space-y-3 relative overflow-hidden">
+        <div className="p-5 rounded-xl border border-slate-200 dark:border-zinc-800 bg-gradient-to-b from-slate-50/50 to-white dark:from-zinc-900/60 dark:to-[#0e0e11] flex flex-col items-center text-center space-y-3 relative overflow-hidden">
           <div className="w-full flex items-center justify-between text-xs font-bold text-slate-600 border-b border-slate-100 pb-2">
             <span className="flex items-center gap-1.5 text-indigo-800">
               <BookOpen className="w-3.5 h-3.5 text-indigo-600" />
@@ -232,7 +232,7 @@ export const MetasSemanaisCard: React.FC = () => {
         </div>
 
         {/* Card 3: Consistência Semanal */}
-        <div className="p-5 rounded-xl border border-slate-200 bg-gradient-to-b from-slate-50/50 to-white flex flex-col items-center text-center space-y-3 relative overflow-hidden">
+        <div className="p-5 rounded-xl border border-slate-200 dark:border-zinc-800 bg-gradient-to-b from-slate-50/50 to-white dark:from-zinc-900/60 dark:to-[#0e0e11] flex flex-col items-center text-center space-y-3 relative overflow-hidden">
           <div className="w-full flex items-center justify-between text-xs font-bold text-slate-600 border-b border-slate-100 pb-2">
             <span className="flex items-center gap-1.5 text-amber-800">
               <Calendar className="w-3.5 h-3.5 text-amber-600" />

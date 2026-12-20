@@ -62,24 +62,55 @@ export const DISCIPLINAS_CANONICAS_MAP: Record<string, string> = {
   'contabilidade-pf': 'Contabilidade Geral (Polícia Federal / PC — Bloco III)',
   'estatistica-pf': 'Estatística Descritiva, Probabilidade & Inferência (PF)',
   'ti-avancada-pf': 'TI Avançada PF: Banco de Dados, SQL, Redes, Python & Big Data',
-  'administracao-geral': 'Administração Gerencial, Orçamento Público e Finanças',
-  'medicina-legal': 'Medicina Legal e Perícia Médico-Legal',
-  criminologia: 'Criminologia',
-  'direito-digital-civil-agrario-ambiental': 'Direito Digital, Civil, Processual Civil, Agrário e Ambiental',
+  'geohistoria-tocantins': 'História e Geografia do Estado do Tocantins',
+  'estatuto-pcto': 'Estatuto da Polícia Civil do Tocantins & Leis Estaduais TO',
+  'matematica-militar': 'Matemática Militar (CFO / PAES / PMs)',
+  'fisica-militar': 'Física Aplicada a Bombeiros & CFO',
+  'quimica-militar': 'Química Geral, Combustão & Produtos Perigosos',
+  'aph-incendio': 'Combate a Incêndio, APH & Defesa Civil (CBMMA)',
+  'direito-militar-estadual': 'Lei 14.751/23 & Estatutos/RDMs Estaduais (MA/TO/PI/CE)',
+  'geohistoria-militar': 'História & Geografia (PI, CE & Brasil Militar)',
+  'enfermagem-sus': 'SUS, Legislação em Saúde & Ética Profissional (COFEN)',
+  'enfermagem-clinica': 'Enfermagem Clínica, Biossegurança, PNI, Cálculo & Urgência',
 };
 
-const TODAS_POLICIAS: ConcursoId[] = ['pcma-investigador', 'pf-agente', 'pmma-soldado', 'policia-penal', 'gmi-imperatriz'];
+const TODAS_POLICIAS: ConcursoId[] = [
+  'pcma-investigador',
+  'pcto-investigador',
+  'pf-agente',
+  'pmma-soldado',
+  'cfo-pmma',
+  'cbmma-soldado',
+  'pmto-soldado',
+  'pmpi-soldado',
+  'pmce-soldado',
+  'policia-penal',
+  'gmi-imperatriz',
+];
 const TODAS_CARREIRAS: ConcursoId[] = [
   'pcma-investigador',
+  'pcto-investigador',
   'gmi-imperatriz',
   'transito-imperatriz',
   'transito-nacional',
   'pmma-soldado',
+  'cfo-pmma',
+  'cbmma-soldado',
+  'pmto-soldado',
+  'pmpi-soldado',
+  'pmce-soldado',
   'policia-penal',
   'pf-agente',
+  'detran-sutran',
+  'tec-enfermagem-imperatriz',
 ];
-const TRANSITO_TODOS: ConcursoId[] = ['transito-imperatriz', 'transito-nacional'];
-const IMPERATRIZ_TODOS: ConcursoId[] = ['gmi-imperatriz', 'transito-imperatriz'];
+const TRANSITO_TODOS: ConcursoId[] = ['transito-imperatriz', 'transito-nacional', 'detran-sutran'];
+const IMPERATRIZ_TODOS: ConcursoId[] = [
+  'gmi-imperatriz',
+  'transito-imperatriz',
+  'detran-sutran',
+  'tec-enfermagem-imperatriz',
+];
 
 export const FATOS_NORMATIVOS: FatoNormativo[] = [
   // CONSTITUCIONAL (10)

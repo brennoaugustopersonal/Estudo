@@ -1,3 +1,5 @@
+import { JURISPRUDENCIA_EXPANSAO } from './jurisprudenciaExpansao';
+
 export interface TeseJurisprudencial {
   id: string;
   tribunal: 'STF' | 'STJ';
@@ -12,7 +14,7 @@ export interface TeseJurisprudencial {
   artigosCorrelacionados: string[];
 }
 
-export const JURISPRUDENCIA_DATA: TeseJurisprudencial[] = [
+const JURISPRUDENCIA_BASE: TeseJurisprudencial[] = [
   {
     id: 'stf-tema-280',
     tribunal: 'STF',
@@ -653,6 +655,12 @@ export const JURISPRUDENCIA_DATA: TeseJurisprudencial[] = [
     bancasCobradoras: ['CEBRASPE', 'FGV', 'IBFC', 'IDECAN'],
     artigosCorrelacionados: ['Art. 44, I CP', 'Lei nº 11.340/2006'],
   },
+];
+
+const IDS_JURISPRUDENCIA_BASE = new Set(JURISPRUDENCIA_BASE.map((t) => t.id));
+export const JURISPRUDENCIA_DATA: TeseJurisprudencial[] = [
+  ...JURISPRUDENCIA_BASE,
+  ...JURISPRUDENCIA_EXPANSAO.filter((t) => !IDS_JURISPRUDENCIA_BASE.has(t.id)),
 ];
 
 

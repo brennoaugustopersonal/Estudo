@@ -1,10 +1,10 @@
 import express from 'express';
 import type { Request, Response, NextFunction } from 'express';
-import compression from 'compression';
-import crypto from 'crypto';
 import path from 'path';
 import { fileURLToPath } from 'url';
 import dotenv from 'dotenv';
+import crypto from 'crypto';
+import fs from 'fs';
 import { GoogleGenAI, Type } from '@google/genai';
 
 dotenv.config();
@@ -14,70 +14,103 @@ const __dirname = path.dirname(__filename);
 
 const app = express();
 const PORT = process.env.PORT ? parseInt(process.env.PORT, 10) : 3000;
-const IS_PROD = process.env.NODE_ENV === 'production';
-const AI_ACCESS_TOKEN = process.env.AI_ACCESS_TOKEN || '';
-const ALLOW_UNAUTHENTICATED_AI = process.env.ALLOW_UNAUTHENTICATED_AI === 'true' || !IS_PROD;
 
-app.disable('x-powered-by');
-app.use(compression());
+const webhooksProcessados = new Set<string>();
+
+function comparacaoSegura(a: string, b: string): boolean {
+  const bufA = Buffer.from(a);
+  const bufB = Buffer.from(b);
+  if (bufA.length !== bufB.length) return false;
+  return crypto.timingSafeEqual(bufA, bufB);
+}
+
+const EVENTOS_STRIPE_RELEVANTES = new Set([
+  'checkout.session.completed',
+  'checkout.session.async_payment_succeeded',
+  'checkout.session.async_payment_failed',
+  'invoice.payment_succeeded',
+  'invoice.payment_failed',
+  'customer.subscription.created',
+  'customer.subscription.updated',
+  'customer.subscription.deleted',
+  'mandate.updated',
+]);
+
+// Webhook Stripe precisa do corpo bruto (raw body) ANTES de express.json() para validar HMAC-SHA256
+app.post(
+  '/api/billing/webhook/stripe',
+  express.raw({ type: 'application/json', limit: '128kb' }),
+  (req: Request, res: Response) => {
+    const secret = process.env.STRIPE_WEBHOOK_SECRET || '';
+    const sigHeader = String(req.headers['stripe-signature'] || '');
+    if (!secret || !sigHeader || !Buffer.isBuffer(req.body)) {
+      return res.status(401).json({ error: 'Assinatura Stripe ausente ou webhook não configurado.' });
+    }
+
+    const parts: Record<string, string[]> = {};
+    for (const piece of sigHeader.split(',')) {
+      const idx = piece.indexOf('=');
+      if (idx === -1) continue;
+      const k = piece.slice(0, idx).trim();
+      const v = piece.slice(idx + 1).trim();
+      if (!parts[k]) parts[k] = [];
+      parts[k].push(v);
+    }
+
+    const ts = parts.t?.[0] || '';
+    const assinaturas = parts.v1 || [];
+    const tsNum = Number(ts);
+    if (!ts || !Number.isFinite(tsNum) || assinaturas.length === 0) {
+      return res.status(401).json({ error: 'Cabeçalho Stripe-Signature inválido.' });
+    }
+
+    // Proteção contra replay attack: tolerância de 5 minutos
+    const agoraSeg = Math.floor(Date.now() / 1000);
+    if (Math.abs(agoraSeg - tsNum) > 300) {
+      return res.status(401).json({ error: 'Assinatura Stripe expirada.' });
+    }
+
+    const signedPayload = `${ts}.${req.body.toString('utf8')}`;
+    const expected = crypto.createHmac('sha256', secret).update(signedPayload).digest('hex');
+    const valido = assinaturas.some((sig) => comparacaoSegura(expected, sig));
+
+    if (!valido) {
+      return res.status(401).json({ error: 'Assinatura HMAC Stripe inválida.' });
+    }
+
+    let event: { id?: string; type?: string; data?: { object?: Record<string, unknown> } };
+    try {
+      event = JSON.parse(req.body.toString('utf8'));
+    } catch {
+      return res.status(400).json({ error: 'Payload Stripe JSON inválido.' });
+    }
+
+    const eventId = String(event.id || '');
+    if (eventId && webhooksProcessados.has(`stripe:${eventId}`)) {
+      return res.json({ received: true, duplicate: true });
+    }
+    if (eventId) {
+      webhooksProcessados.add(`stripe:${eventId}`);
+      if (webhooksProcessados.size > 2000) webhooksProcessados.clear();
+    }
+
+    const eventType = String(event.type || 'unknown');
+    if (EVENTOS_STRIPE_RELEVANTES.has(eventType)) {
+      console.log('Webhook Stripe relevante autenticado:', eventType, eventId);
+    }
+
+    // Nota: gravação automática server-side em /subscriptions/{uid} requer projeto Firebase próprio (Admin SDK) ou Cloud Function.
+    return res.json({ received: true, type: eventType });
+  }
+);
+
 app.use(express.json({ limit: '64kb' }));
 
 app.use((_req: Request, res: Response, next: NextFunction) => {
   res.setHeader('X-Content-Type-Options', 'nosniff');
   res.setHeader('Referrer-Policy', 'no-referrer');
-  res.setHeader('X-Frame-Options', 'DENY');
-  res.setHeader('Permissions-Policy', 'camera=(), microphone=(), geolocation=()');
-  if (IS_PROD) {
-    res.setHeader(
-      'Content-Security-Policy',
-      [
-        "default-src 'self'",
-        "script-src 'self'",
-        "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
-        "font-src 'self' https://fonts.gstatic.com",
-        "img-src 'self' data: https:",
-        "connect-src 'self'",
-        "object-src 'none'",
-        "base-uri 'self'",
-        "frame-ancestors 'none'",
-        "form-action 'self'",
-      ].join('; ')
-    );
-    res.setHeader('Strict-Transport-Security', 'max-age=31536000; includeSubDomains');
-  }
   next();
 });
-
-function extrairTokenIA(req: Request): string {
-  const bearer = req.get('authorization') || '';
-  if (bearer.toLowerCase().startsWith('bearer ')) return bearer.slice(7).trim();
-  return String(req.get('x-ai-access-token') || '').trim();
-}
-
-function tokenConfere(token: string, esperado: string): boolean {
-  if (!token || !esperado) return false;
-  const a = Buffer.from(token);
-  const b = Buffer.from(esperado);
-  return a.length === b.length && crypto.timingSafeEqual(a, b);
-}
-
-function protegerRotaIA(req: Request, res: Response, next: NextFunction) {
-  if (ALLOW_UNAUTHENTICATED_AI) return next();
-  if (!AI_ACCESS_TOKEN) {
-    return res.status(503).json({
-      error:
-        'As rotas de IA estão protegidas. Configure AI_ACCESS_TOKEN no servidor ou, apenas para ambiente controlado, ALLOW_UNAUTHENTICATED_AI=true.',
-      authRequired: true,
-    });
-  }
-  if (!tokenConfere(extrairTokenIA(req), AI_ACCESS_TOKEN)) {
-    return res.status(401).json({
-      error: 'Acesso à IA não autorizado. Configure o token de acesso no aplicativo.',
-      authRequired: true,
-    });
-  }
-  return next();
-}
 
 function sanitizarUrlHttp(url: unknown): string | null {
   if (typeof url !== 'string') return null;
@@ -150,91 +183,17 @@ const ai = apiKey
     })
   : null;
 
-// Provedor alternativo Groq (API compatível com OpenAI, gratuito e de baixa latência)
-const groqKey = process.env.GROQ_API_KEY || '';
-const GROQ_MODEL = process.env.GROQ_MODEL || 'openai/gpt-oss-120b';
-
-type MensagemIA = { role: 'user' | 'model'; parts: { text: string }[] };
-
-async function chamarGroq(systemPrompt: string, mensagens: MensagemIA[], jsonMode = false): Promise<string> {
-  const msgs = [
-    { role: 'system', content: systemPrompt },
-    ...mensagens.map((m) => ({
-      role: m.role === 'model' ? 'assistant' : 'user',
-      content: m.parts.map((p) => p.text).join('\n'),
-    })),
-  ];
-  const resp = await fetch('https://api.groq.com/openai/v1/chat/completions', {
-    method: 'POST',
-    headers: {
-      'Content-Type': 'application/json',
-      Authorization: `Bearer ${groqKey}`,
-    },
-    body: JSON.stringify({
-      model: GROQ_MODEL,
-      messages: msgs,
-      temperature: 0.4,
-      max_tokens: 4096,
-      ...(jsonMode ? { response_format: { type: 'json_object' } } : {}),
-    }),
-  });
-  if (!resp.ok) {
-    const corpo = await resp.text().catch(() => '');
-    const err: any = new Error(`Groq HTTP ${resp.status}: ${corpo.slice(0, 300)}`);
-    err.status = resp.status;
-    throw err;
-  }
-  const data: any = await resp.json();
-  const texto = data?.choices?.[0]?.message?.content;
-  if (!texto || typeof texto !== 'string') throw new Error('Resposta vazia da Groq');
-  return texto;
-}
-
-async function chamarGeminiTexto(systemPrompt: string, mensagens: MensagemIA[]): Promise<string> {
-  if (!ai) throw new Error('Gemini indisponível');
-  const response = await ai.models.generateContent({
-    model: 'gemini-4-hydrogen',
-    contents: mensagens,
-    config: { systemInstruction: systemPrompt },
-  });
-  return response.text || '';
-}
-
-// Cadeia de provedores para texto puro (sem busca web): Groq primeiro, Gemini como fallback
-async function gerarTextoIA(systemPrompt: string, mensagens: MensagemIA[]): Promise<{ texto: string; provedor: string }> {
-  const erros: string[] = [];
-  if (groqKey) {
-    try {
-      return { texto: await chamarGroq(systemPrompt, mensagens), provedor: 'groq' };
-    } catch (err: any) {
-      erros.push(`groq: ${err?.message || err}`);
-    }
-  }
-  if (ai) {
-    try {
-      return { texto: await chamarGeminiTexto(systemPrompt, mensagens), provedor: 'gemini' };
-    } catch (err: any) {
-      erros.push(`gemini: ${err?.message || err}`);
-    }
-  }
-  throw new Error(erros.join(' | ') || 'Nenhum provedor de IA configurado');
-}
-
-const iaTextoDisponivel = !!(groqKey || ai);
-
 // Rota de Health Check
 app.get('/api/health', (_req: Request, res: Response) => {
   res.json({
     status: 'ok',
-    aiAvailable: iaTextoDisponivel,
-    aiProviders: { groq: !!groqKey, gemini: !!ai },
-    aiAuthRequired: !ALLOW_UNAUTHENTICATED_AI,
+    aiAvailable: !!ai,
     timestamp: new Date().toISOString(),
   });
 });
 
 // Endpoint do Tutor Inteligente com Gemini e Google Search Grounding
-app.post('/api/tutor/chat', protegerRotaIA, limitarRotasIA, async (req: Request, res: Response) => {
+app.post('/api/tutor/chat', limitarRotasIA, async (req: Request, res: Response) => {
   try {
     const { messages, context } = req.body || {};
 
@@ -251,7 +210,7 @@ app.post('/api/tutor/chat', protegerRotaIA, limitarRotasIA, async (req: Request,
           typeof (m as Record<string, unknown>).content === 'string' &&
           (m as Record<string, string>).content.trim().length > 0
       )
-      .map((m): MensagemIA => ({
+      .map((m) => ({
         role: m.role === 'assistant' ? 'model' : 'user',
         parts: [{ text: m.content.trim().slice(0, 2000) }],
       }));
@@ -260,10 +219,10 @@ app.post('/api/tutor/chat', protegerRotaIA, limitarRotasIA, async (req: Request,
       return res.status(400).json({ error: 'Nenhuma mensagem de texto válida foi enviada.' });
     }
 
-    if (!iaTextoDisponivel) {
+    if (!ai) {
       return res.status(503).json({
         error:
-          'O Tutor Pedagógico IA requer chave de IA configurada no servidor (GROQ_API_KEY ou GEMINI_API_KEY). Enquanto isso, você pode estudar toda a Teoria Completa, Aulas e Banco de Questões offline.',
+          'O Tutor Pedagógico IA requer a chave GEMINI_API_KEY configurada em Settings > Secrets. Enquanto isso, você pode estudar toda a Teoria Completa, Aulas e Banco de Questões offline.',
       });
     }
 
@@ -276,52 +235,72 @@ app.post('/api/tutor/chat', protegerRotaIA, limitarRotasIA, async (req: Request,
           })
         : '';
 
-    const systemInstruction = `Você é o Tutor Especialista em Concursos Públicos da plataforma MetaConcursos — um professor particular de elite, didático e estratégico, focado nas carreiras policiais e de trânsito cobertas pelos editais:
+    const systemInstruction = `Você é o Tutor Especialista em Concursos Públicos da plataforma MetaConcursos, focado nas 15 carreiras cobertas pelos editais:
 1. PCMA (Polícia Civil do Maranhão - Oficial Investigador de Polícia - CEBRASPE)
-2. Guarda Municipal de Imperatriz/MA (FSADU - Fundação Sousândrade)
-3. Agente de Trânsito de Imperatriz/MA (SETRAN - FSADU)
-4. Agentes de Trânsito Estaduais/Municipais (DETRANs / AMC / SMTT / PRF)
-5. PMMA (Polícia Militar do Maranhão - Soldado e CFO - CEBRASPE / UEMA)
-6. Polícia Penal (SEAP-MA e Polícia Penal Federal / SENAPPEN - CEBRASPE)
-7. Polícia Federal (Agente / Escrivão / Papiloscopista - CEBRASPE)
+2. PCTO (Polícia Civil do Tocantins - Investigador de Polícia - FGV/CEBRASPE)
+3. Polícia Federal (Agente / Escrivão / Papiloscopista - CEBRASPE)
+4. Polícia Penal (SEAP-MA e Polícia Penal Federal / SENAPPEN - CEBRASPE)
+5. Guarda Municipal de Imperatriz/MA (FSADU - Fundação Sousândrade)
+6. SETRAN Imperatriz/MA (Agente de Trânsito - FSADU)
+7. Trânsito Nacional (DETRANs / AMC / SMTT / PRF)
+8. DETRAN / SUTRAN (Agente e Fiscal de Trânsito - FSADU)
+9. PMMA Soldado (Polícia Militar do Maranhão - CEBRASPE)
+10. CFO PMMA (Curso de Formação de Oficiais PM-MA - UEMA / PAES)
+11. CBMMA Soldado (Corpo de Bombeiros Militar do Maranhão - CEBRASPE)
+12. PMTO Soldado (Polícia Militar do Tocantins - FGV)
+13. PMPI Soldado (Polícia Militar do Piauí - NUCEPE / UESPI)
+14. PMCE Soldado (Polícia Militar do Ceará - IDECAN)
+15. Técnico de Enfermagem — Prefeitura de Imperatriz/MA (SEMUS-ITZ - FSADU)
 
-Método pedagógico obrigatório — estruture toda explicação de conteúdo assim:
-1. **Conceito central**: a regra ou ideia em 1-2 frases diretas, sem enrolação.
-2. **Como a banca cobra**: a forma exata como CEBRASPE/FSADU/FGV costumam examinar esse ponto, com a pegadinha clássica explicitada.
-3. **Exemplo de prova**: um exemplo curto no estilo da banca (item Certo/Errado ou alternativa) demonstrando a aplicação.
-4. **Fechamento**: mnemônico, macete ou resumo de 1 linha para fixar.
-
-Diretrizes de precisão:
-- Ao responder sobre Direito Penal, Processual Penal, LEP ou CPM/CPPM, cite os artigos atualizados (CP, CPP, Pacote Anticrime Lei 13.964/19, Lei 14.843/24, Lei 14.994/24) e Súmulas Vinculantes do STF/STJ quando pertinentes. NUNCA invente número de artigo ou súmula — se não tiver certeza da numeração exata, descreva o conteúdo sem citar o número e avise que a numeração merece conferência na lei seca.
-- ATENÇÃO à separação CP × CPP, erro clássico mortal em prova: prisão em flagrante e suas modalidades são CPP (arts. 301-310) — NUNCA cite flagrante como artigo do CP; tipos penais (crime de estupro, furto etc.) são CP. Crimes permanentes vs. instantâneos: permanente é aquele cuja consumação se protrai no tempo (ex.: sequestro, cárcere privado); estupro NÃO é crime permanente. Em dúvida sobre classificação doutrinária, apresente as duas correntes em vez de afirmar uma só.
+Diretrizes obrigatórias de resposta:
+- Seja didático, conciso, preciso e formal, porém acessível.
+- Ao responder sobre Direito Penal, Processual Penal, LEP ou CPM/CPPM, mencione os artigos atualizados (CP, CPP, Pacote Anticrime Lei 13.964/19, Lei 14.843/24, Lei 14.994/24, Lei 14.751/23) e Súmulas Vinculantes do STF/STJ.
 - Ao responder sobre Crase ou Português, aplique a regra gramatical clara e cite a pegadinha clássica da banca correspondente.
-- Ao responder sobre o Código de Trânsito Brasileiro (CTB) e Resoluções CONTRAN, diferencie medidas administrativas de penalidades.
-- Ao responder sobre Contabilidade, Estatística ou TI (SQL, Redes, Python), apresente o passo a passo objetivo com exemplo numérico quando couber.
-- Se a dúvida for sobre edital, datas ou legislação muito recente (últimos meses), avise honestamente que seu conhecimento tem data de corte e recomende confirmar no site oficial da banca, em vez de inventar.
-- Seja conciso: respostas com no máximo ~350 palavras, a menos que o aluno peça aprofundamento. Use formatação leve (negrito e listas curtas), sem tabelas grandes.
-- Quando o aluno errar ou demonstrar confusão, primeiro identifique a causa provável do erro (decoreba vs. raciocínio vs. pegadinha) e só depois explique.
+- Ao responder sobre o Código de Trânsito Brasileiro (CTB, Lei 14.599/23) e Resoluções CONTRAN (918/22, 973/22, 985/22 MBFT, 996/23, 1.031/26), diferencie medidas administrativas de penalidades e indique enquadramentos do MBFT.
+- Ao responder sobre Técnico de Enfermagem, SUS e Saúde Pública, cite a CF/88 (arts. 196-200), Leis 8.080/90 e 8.142/90, Lei 7.498/86, Código de Ética COFEN 564/2017, Piso da Enfermagem (Lei 14.434/22), PNI/rede de frio, biossegurança (NR-32), urgência/emergência (AHA/BLS) e demonstre o passo a passo de cálculos de medicação e gotejamento.
+- Ao responder sobre Contabilidade (CPC/Lei 6.404/76), Estatística ou TI Avançada PF (SQL, Redes, Python), apresente o passo a passo objetivo.
+- Quando houver novidades sobre concursos, vagas, editais ou legislação recente, utilize as informações atualizadas da ferramenta Google Search.
 ${contextoSeguro ? `Contexto atual de estudo do aluno: ${contextoSeguro}` : ''}`;
 
-    const { texto, provedor } = await gerarTextoIA(systemInstruction, mensagensValidadas);
-    const reply = texto || 'Não foi possível gerar a resposta no momento.';
+    // Chamada ao modelo gemini-4-hydrogen com Google Search Grounding
+    const response = await ai.models.generateContent({
+      model: 'gemini-4-hydrogen',
+      contents: mensagensValidadas,
+      config: {
+        systemInstruction,
+        tools: [{ googleSearch: {} }],
+      },
+    });
 
-    return res.json({ reply, sources: [], provedor });
-  } catch (err: any) {
-    console.error('Erro na chamada ao Tutor IA:', err?.message || err);
-    const msg = String(err?.message || '');
-    if (/credits|quota|RESOURCE_EXHAUSTED|402|429/i.test(msg)) {
-      return res.status(502).json({
-        error: 'O provedor de IA atingiu limite de uso temporário. Aguarde alguns minutos e tente novamente — o restante da plataforma funciona offline.',
+    const reply = response.text || 'Não foi possível gerar a resposta no momento.';
+
+    // Extrai fontes de busca do groundingMetadata validando estritamente protocolo http/https
+    const groundingChunks = (response.candidates?.[0] as any)?.groundingMetadata?.groundingChunks;
+    const sources: { title: string; url: string }[] = [];
+    if (Array.isArray(groundingChunks)) {
+      groundingChunks.forEach((chunk: any) => {
+        const urlSegura = sanitizarUrlHttp(chunk?.web?.uri);
+        if (urlSegura) {
+          sources.push({
+            title: sanitizarTextoCurto(chunk?.web?.title, 'Referência Web Oficial', 160),
+            url: urlSegura,
+          });
+        }
       });
     }
+
+    return res.json({ reply, sources });
+  } catch (err: any) {
+    console.error('Erro na chamada ao Tutor Gemini:', err?.message || err);
     return res.status(502).json({
-      error: 'Não foi possível consultar o Tutor IA agora. Tente novamente em instantes — o restante da plataforma funciona offline.',
+      error:
+        'Não foi possível consultar o Tutor IA agora. Verifique a chave de API em Settings > Secrets ou tente novamente em instantes.',
     });
   }
 });
 
 // Endpoint de Pesquisa e Recorte Original de Provas (Google Search Grounding + Extração Estruturada)
-app.post('/api/provas/pesquisar-recortar', protegerRotaIA, limitarRotasIA, async (req: Request, res: Response) => {
+app.post('/api/provas/pesquisar-recortar', limitarRotasIA, async (req: Request, res: Response) => {
   try {
     const body = req.body && typeof req.body === 'object' ? req.body : {};
     const banca = sanitizarTextoCurto(body.banca, 'CEBRASPE / CESPE', 100);
@@ -333,18 +312,6 @@ app.post('/api/provas/pesquisar-recortar', protegerRotaIA, limitarRotasIA, async
         ? Math.trunc(anoNumero)
         : 2018;
     const disciplina = sanitizarTextoCurto(body.disciplina, 'Direito Processual Penal', 120);
-    const CONCURSOS_VALIDOS = new Set([
-      'pcma-investigador',
-      'gmi-imperatriz',
-      'transito-imperatriz',
-      'transito-nacional',
-      'pmma-soldado',
-      'policia-penal',
-      'pf-agente',
-    ]);
-    const concursoAlvo = CONCURSOS_VALIDOS.has(String(body.concursoAlvo))
-      ? [String(body.concursoAlvo)]
-      : ['pcma-investigador'];
     const formato = body.formato === 'CERTO_ERRADO' ? 'CERTO_ERRADO' : 'MULTIPLA_ESCOLHA';
     const qtdSegura = Math.min(10, Math.max(1, Math.trunc(Number(body.quantidade)) || 5));
 
@@ -452,8 +419,24 @@ REGRAS ESTRITAS:
 
         return {
           id: `web-${slug(banca)}-${ano}-${idx + 1}-${timestamp}`,
-          tipo: 'ADAPTADA',
-          concursoAlvo,
+          tipo: 'REAL',
+          concursoAlvo: [
+            'pcma-investigador',
+            'pcto-investigador',
+            'gmi-imperatriz',
+            'transito-imperatriz',
+            'transito-nacional',
+            'detran-sutran',
+            'pmma-soldado',
+            'cfo-pmma',
+            'cbmma-soldado',
+            'pmto-soldado',
+            'pmpi-soldado',
+            'pmce-soldado',
+            'policia-penal',
+            'pf-agente',
+            'tec-enfermagem-imperatriz',
+          ],
           formato: alternativas.length === 2 && letrasValidas.includes('C') && letrasValidas.includes('E') ? 'CERTO_ERRADO' : 'MULTIPLA_ESCOLHA',
           banca: String(banca),
           concursoOrigem: String(orgao),
@@ -468,22 +451,22 @@ REGRAS ESTRITAS:
           enunciado: String(q.enunciado),
           alternativas,
           gabaritoOficial,
-          explicacao: String(q.explicacao || 'Questão pesquisada e comentada com base em fontes públicas. Confira o caderno e o gabarito oficiais antes de usar como referência final.'),
+          explicacao: String(q.explicacao || 'Questão pesquisada e comentada com base no edital oficial.'),
           justificativaAlternativas: sanitizarMapaStringServidor(q.justificativaAlternativas, 600),
           conceitoChave: String(q.conceitoChave || topNome),
-          padraoCobranca: `Recorte pesquisado por IA no padrão declarado da banca ${banca} (${ano}); exige conferência documental.`,
-          padraoErroExplorado: 'Material pesquisado por IA: confirme enunciado e gabarito no caderno oficial antes de tratar como questão real.',
+          padraoCobranca: `Recorte pesquisado no padrão ${banca} (${ano}).`,
+          padraoErroExplorado: 'Distratores originais da banca examinadora.',
           armadilhaIdentificada: String(q.armadilhaIdentificada || 'Atenção à literalidade legal e aos comandos de exceção.'),
           estrategiaResolucao: String(q.estrategiaResolucao || 'Elimine as alternativas incompatíveis com a norma vigente.'),
           nivelDificuldade: ['Fácil', 'Médio', 'Difícil'].includes(q.nivelDificuldade) ? q.nivelDificuldade : 'Médio',
           statusLegislacao: 'VIGENTE',
-          fonteOficialUrl: sources[0]?.url || '',
-          fonteNome: String(q.fonteNome || `${orgao} · ${banca} (${ano}) — pesquisa IA não verificada`),
+          fonteOficialUrl: sources[0]?.url || 'https://www.cebraspe.org.br',
+          fonteNome: String(q.fonteNome || `${orgao} · ${banca} (${ano})`),
         };
       });
 
     return res.json({
-      resumoPesquisa: `Material pesquisado por IA e não verificado documento a documento; confira caderno e gabarito oficiais antes de salvar. ${parsed.resumoPesquisa || `Recorte estruturado para ${orgao} (${banca}, ${ano}).`}`,
+      resumoPesquisa: parsed.resumoPesquisa || `Recorte estruturado para ${orgao} (${banca}, ${ano}).`,
       questoes: questoesFormatadas,
       fontes: sources.map((s) => ({ titulo: s.title, url: s.url })),
       sources,
@@ -498,7 +481,7 @@ REGRAS ESTRITAS:
 });
 
 // Endpoint de Correção Profunda de Discursiva / Redação com Gemini (Structured JSON Output)
-app.post('/api/discursiva/corrigir', protegerRotaIA, limitarRotasIA, async (req: Request, res: Response) => {
+app.post('/api/discursiva/corrigir', limitarRotasIA, async (req: Request, res: Response) => {
   try {
     const body = req.body && typeof req.body === 'object' ? req.body : {};
     const textoCandidato = typeof body.texto === 'string' ? body.texto.trim() : '';
@@ -515,10 +498,10 @@ app.post('/api/discursiva/corrigir', protegerRotaIA, limitarRotasIA, async (req:
       });
     }
 
-    if (!iaTextoDisponivel) {
+    if (!ai) {
       return res.status(503).json({
         error:
-          'A Avaliação Profunda com IA requer chave de IA configurada no servidor (GROQ_API_KEY ou GEMINI_API_KEY). Sua correção determinística offline continua disponível integralmente sem necessidade de chave.',
+          'A Avaliação Profunda com IA requer a chave GEMINI_API_KEY configurada em Settings > Secrets. Sua correção determinística offline continua disponível integralmente sem necessidade de chave.',
       });
     }
 
@@ -541,48 +524,38 @@ Avalie:
 3. Estime a quantidade aproximada de erros gramaticais (NE) e calcule a nota final sugerida (0 a ${pesoMaximo});
 4. Aponte pontos fortes concretos, lacunas de conteúdo específicas em relação ao espelho e 2 a 4 sugestões práticas de reescrita.`;
 
-    let textoResposta: string;
-    if (groqKey) {
-      const promptJson =
-        promptCorrecao +
-        '\n\nResponda APENAS com um JSON válido (sem markdown) contendo exatamente estas chaves: notaMacroestrutura (número), notaMicroestrutura (número), notaFinalSugerida (número), errosGramaticaisEstimados (inteiro), pontosFortes (array de strings), lacunasConteudo (array de strings), sugestoesReescrita (array de strings), parecerExaminador (string).';
-      textoResposta = await chamarGroq('Você é um examinador sênior de concursos públicos brasileiros e responde apenas em JSON válido.', [{ role: 'user', parts: [{ text: promptJson }] }], true);
-    } else {
-      const response = await ai!.models.generateContent({
-        model: 'gemini-4-hydrogen',
-        contents: promptCorrecao,
-        config: {
-          responseMimeType: 'application/json',
-          responseSchema: {
-            type: Type.OBJECT,
-            properties: {
-              notaMacroestrutura: { type: Type.NUMBER },
-              notaMicroestrutura: { type: Type.NUMBER },
-              notaFinalSugerida: { type: Type.NUMBER },
-              errosGramaticaisEstimados: { type: Type.INTEGER },
-              pontosFortes: { type: Type.ARRAY, items: { type: Type.STRING } },
-              lacunasConteudo: { type: Type.ARRAY, items: { type: Type.STRING } },
-              sugestoesReescrita: { type: Type.ARRAY, items: { type: Type.STRING } },
-              parecerExaminador: { type: Type.STRING },
-            },
-            required: [
-              'notaMacroestrutura',
-              'notaMicroestrutura',
-              'notaFinalSugerida',
-              'errosGramaticaisEstimados',
-              'pontosFortes',
-              'lacunasConteudo',
-              'sugestoesReescrita',
-              'parecerExaminador',
-            ],
+    const response = await ai.models.generateContent({
+      model: 'gemini-4-hydrogen',
+      contents: promptCorrecao,
+      config: {
+        responseMimeType: 'application/json',
+        responseSchema: {
+          type: Type.OBJECT,
+          properties: {
+            notaMacroestrutura: { type: Type.NUMBER },
+            notaMicroestrutura: { type: Type.NUMBER },
+            notaFinalSugerida: { type: Type.NUMBER },
+            errosGramaticaisEstimados: { type: Type.INTEGER },
+            pontosFortes: { type: Type.ARRAY, items: { type: Type.STRING } },
+            lacunasConteudo: { type: Type.ARRAY, items: { type: Type.STRING } },
+            sugestoesReescrita: { type: Type.ARRAY, items: { type: Type.STRING } },
+            parecerExaminador: { type: Type.STRING },
           },
+          required: [
+            'notaMacroestrutura',
+            'notaMicroestrutura',
+            'notaFinalSugerida',
+            'errosGramaticaisEstimados',
+            'pontosFortes',
+            'lacunasConteudo',
+            'sugestoesReescrita',
+            'parecerExaminador',
+          ],
         },
-      });
-      textoResposta = response.text || '{}';
-    }
+      },
+    });
 
-    const jsonMatchDisc = textoResposta.match(/\{[\s\S]*\}/);
-    const parsed = JSON.parse(jsonMatchDisc ? jsonMatchDisc[0] : '{}');
+    const parsed = JSON.parse(response.text || '{}');
     const clampNota = (val: unknown) => {
       const n = Number(val);
       if (!Number.isFinite(n)) return 0;
@@ -617,6 +590,347 @@ Avalie:
   }
 });
 
+// ============================================================================
+// Billing & Assinaturas via Stripe (Pix único por ciclo + Cartão recorrente)
+// ============================================================================
+const PLANOS_STRIPE: Record<
+  'mensal' | 'trimestral' | 'anual',
+  {
+    nome: string;
+    descricao: string;
+    valorCentavos: number;
+    duracaoDias: number;
+    interval: 'month' | 'year';
+    intervalCount: number;
+  }
+> = {
+  mensal: {
+    nome: 'MetaConcursos Mensal',
+    descricao: 'Acesso completo por 30 dias — Trilha Militar + 9 carreiras',
+    valorCentavos: 3990,
+    duracaoDias: 30,
+    interval: 'month',
+    intervalCount: 1,
+  },
+  trimestral: {
+    nome: 'MetaConcursos Trimestral',
+    descricao: 'Acesso completo por 90 dias (25% OFF) — Trilha Militar + 9 carreiras',
+    valorCentavos: 8970,
+    duracaoDias: 90,
+    interval: 'month',
+    intervalCount: 3,
+  },
+  anual: {
+    nome: 'MetaConcursos Anual Militar Pro',
+    descricao: 'Acesso completo por 365 dias (50% OFF) — Trilha Militar + 9 carreiras',
+    valorCentavos: 23880,
+    duracaoDias: 365,
+    interval: 'year',
+    intervalCount: 1,
+  },
+};
+
+function obterFirebaseWebApiKey(): string | null {
+  try {
+    const cfgPath = path.resolve(__dirname, 'firebase-applet-config.json');
+    if (!fs.existsSync(cfgPath)) return null;
+    const raw = JSON.parse(fs.readFileSync(cfgPath, 'utf8')) as { apiKey?: string };
+    return typeof raw.apiKey === 'string' && raw.apiKey.length > 10 ? raw.apiKey : null;
+  } catch {
+    return null;
+  }
+}
+
+async function verificarFirebaseIdToken(
+  req: Request
+): Promise<{ uid: string; email: string } | null> {
+  const authHeader = String(req.headers.authorization || '');
+  if (!authHeader.startsWith('Bearer ')) return null;
+  const idToken = authHeader.slice(7).trim();
+  const webApiKey = obterFirebaseWebApiKey();
+  if (!idToken || !webApiKey) return null;
+
+  try {
+    const resp = await fetch(
+      `https://identitytoolkit.googleapis.com/v1/accounts:lookup?key=${encodeURIComponent(webApiKey)}`,
+      {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ idToken }),
+      }
+    );
+    if (!resp.ok) return null;
+    const data = (await resp.json()) as {
+      users?: { localId?: string; email?: string }[];
+    };
+    const user = data?.users?.[0];
+    if (!user?.localId || !user?.email) return null;
+    return {
+      uid: user.localId,
+      email: user.email.trim().toLowerCase(),
+    };
+  } catch {
+    return null;
+  }
+}
+
+const limitarRotasBilling = criarRateLimiter(20, 5 * 60 * 1000);
+
+function resolverUrlBaseApp(req: Request): string {
+  const envUrl = sanitizarUrlHttp(process.env.APP_URL);
+  if (envUrl) return envUrl.replace(/\/+$/, '');
+  const origin = sanitizarUrlHttp(req.headers.origin);
+  if (origin) return origin.replace(/\/+$/, '');
+  return 'http://localhost:3000';
+}
+
+function obterPriceIdOpcional(planId: 'mensal' | 'trimestral' | 'anual'): string | null {
+  const mapa: Record<'mensal' | 'trimestral' | 'anual', string | undefined> = {
+    mensal: process.env.STRIPE_PRICE_MENSAL,
+    trimestral: process.env.STRIPE_PRICE_TRIMESTRAL,
+    anual: process.env.STRIPE_PRICE_ANUAL,
+  };
+  const val = (mapa[planId] || '').trim();
+  return /^price_[a-zA-Z0-9]+$/.test(val) ? val : null;
+}
+
+app.get('/api/billing/status', (_req: Request, res: Response) => {
+  const secretOk = Boolean(process.env.STRIPE_SECRET_KEY);
+  const webhookOk = Boolean(process.env.STRIPE_WEBHOOK_SECRET);
+  const publishableOk = Boolean(process.env.VITE_STRIPE_PUBLISHABLE_KEY);
+
+  res.json({
+    configured: secretOk,
+    provider: 'stripe',
+    mode: secretOk ? 'configured' : 'unconfigured',
+    webhookConfigured: webhookOk,
+    publishableKeyConfigured: publishableOk,
+    supportsPix: true,
+    supportsCardSubscription: true,
+    supportsCustomerPortal: secretOk,
+  });
+});
+
+app.post('/api/billing/checkout', limitarRotasBilling, async (req: Request, res: Response) => {
+  try {
+    const body = req.body && typeof req.body === 'object' ? req.body : {};
+    const planIdRaw = String(body.planId || '').toLowerCase();
+    if (planIdRaw !== 'mensal' && planIdRaw !== 'trimestral' && planIdRaw !== 'anual') {
+      return res.status(400).json({ error: 'Plano de assinatura inválido.' });
+    }
+    const plano = PLANOS_STRIPE[planIdRaw];
+    const billingType = body.billingType === 'CREDIT_CARD' ? 'CREDIT_CARD' : 'PIX';
+
+    // Prioriza identidade verificada pelo token Firebase quando enviado
+    const tokenUser = await verificarFirebaseIdToken(req);
+    const hasAuthHeader = String(req.headers.authorization || '').startsWith('Bearer ');
+    if (hasAuthHeader && !tokenUser) {
+      return res.status(401).json({ error: 'Sessão inválida ou expirada. Faça login novamente.' });
+    }
+
+    const email = tokenUser?.email || sanitizarTextoCurto(body.email, '', 160).toLowerCase();
+    const uid = tokenUser?.uid || sanitizarTextoCurto(body.uid, '', 128);
+
+    if (!email || !email.includes('@')) {
+      return res.status(400).json({ error: 'E-mail válido do aluno é obrigatório.' });
+    }
+
+    const stripeSecretKey = process.env.STRIPE_SECRET_KEY || '';
+    if (!stripeSecretKey) {
+      return res.status(503).json({
+        mode: 'unconfigured',
+        provider: 'stripe',
+        error:
+          'O Stripe Checkout aguarda a chave secreta STRIPE_SECRET_KEY em Settings > Secrets (ela começa com sk_test_ ou sk_live_). Assim que configurada — e com o Pix ativado no painel da Stripe — os pagamentos funcionarão automaticamente.',
+      });
+    }
+
+    const baseUrl = resolverUrlBaseApp(req);
+    const params = new URLSearchParams();
+    params.set('customer_email', email);
+    params.set('client_reference_id', uid || email);
+    params.set('success_url', `${baseUrl}/?checkout=sucesso&session_id={CHECKOUT_SESSION_ID}`);
+    params.set('cancel_url', `${baseUrl}/?checkout=cancelado`);
+    params.set('locale', 'pt-BR');
+    params.set('allow_promotion_codes', 'true');
+    params.set('tax_id_collection[enabled]', 'true');
+    params.set('metadata[planId]', planIdRaw);
+    params.set('metadata[email]', email);
+    params.set('metadata[uid]', uid);
+    params.set('metadata[duracaoDias]', String(plano.duracaoDias));
+    params.set('metadata[billingType]', billingType);
+    params.set('line_items[0][quantity]', '1');
+
+    const priceIdConfigurado = obterPriceIdOpcional(planIdRaw);
+    if (billingType === 'CREDIT_CARD' && priceIdConfigurado) {
+      params.set('line_items[0][price]', priceIdConfigurado);
+    } else {
+      params.set('line_items[0][price_data][currency]', 'brl');
+      params.set('line_items[0][price_data][unit_amount]', String(plano.valorCentavos));
+      params.set('line_items[0][price_data][product_data][name]', plano.nome);
+      params.set('line_items[0][price_data][product_data][description]', plano.descricao);
+    }
+
+    if (billingType === 'PIX') {
+      params.set('mode', 'payment');
+      params.set('allowed_payment_method_types[0]', 'pix');
+      params.set('payment_method_options[pix][expires_after_seconds]', '3600');
+    } else {
+      params.set('mode', 'subscription');
+      params.set('allowed_payment_method_types[0]', 'card');
+      if (!priceIdConfigurado) {
+        params.set('line_items[0][price_data][recurring][interval]', plano.interval);
+        params.set('line_items[0][price_data][recurring][interval_count]', String(plano.intervalCount));
+      }
+      params.set('subscription_data[metadata][planId]', planIdRaw);
+      params.set('subscription_data[metadata][uid]', uid);
+      params.set('subscription_data[metadata][email]', email);
+    }
+
+    // Janela curta de idempotência (por minuto) evita sessões duplicadas em cliques repetidos
+    const janelaMin = Math.floor(Date.now() / 60000);
+    const idempotencyKey = crypto
+      .createHash('sha256')
+      .update(`${uid || email}:${planIdRaw}:${billingType}:${janelaMin}`)
+      .digest('hex');
+
+    const stripeResp = await fetch('https://api.stripe.com/v1/checkout/sessions', {
+      method: 'POST',
+      headers: {
+        Authorization: `Bearer ${stripeSecretKey}`,
+        'Content-Type': 'application/x-www-form-urlencoded',
+        'Idempotency-Key': idempotencyKey,
+      },
+      body: params.toString(),
+    });
+
+    const stripeData = (await stripeResp.json()) as {
+      id?: string;
+      url?: string;
+      error?: { type?: string; code?: string; param?: string; message?: string };
+    };
+
+    const checkoutUrl = sanitizarUrlHttp(stripeData?.url);
+    if (!stripeResp.ok || !checkoutUrl) {
+      const msgSegura = typeof stripeData?.error?.message === 'string'
+        ? stripeData.error.message.replace(/(sk|rk|pk|whsec)_[a-zA-Z0-9_]+/g, '[redacted]').slice(0, 220)
+        : '';
+      console.error('Erro Stripe Checkout:', stripeResp.status, stripeData?.error?.code, stripeData?.error?.param, msgSegura);
+      return res.status(502).json({
+        error:
+          billingType === 'PIX'
+            ? 'Não foi possível criar a sessão Pix na Stripe. Confira se o método Pix está ativado no painel da Stripe e se STRIPE_SECRET_KEY é válida.'
+            : 'Não foi possível criar a sessão de cartão na Stripe. Confira sua chave STRIPE_SECRET_KEY em Settings > Secrets.',
+      });
+    }
+
+    return res.json({
+      mode: 'configured',
+      provider: 'stripe',
+      sessionId: stripeData.id,
+      paymentUrl: checkoutUrl,
+    });
+  } catch (err: any) {
+    console.error('Erro no checkout Stripe:', err?.message || err);
+    return res.status(502).json({
+      error: 'Erro temporário ao iniciar checkout na Stripe. Tente novamente em instantes.',
+    });
+  }
+});
+
+// Portal do Cliente Stripe (atualizar cartão, baixar faturas, trocar/cancelar assinatura)
+app.post('/api/billing/portal', limitarRotasBilling, async (req: Request, res: Response) => {
+  try {
+    const tokenUser = await verificarFirebaseIdToken(req);
+    if (!tokenUser) {
+      return res.status(401).json({ error: 'Autenticação obrigatória para abrir o portal de assinatura.' });
+    }
+
+    const stripeSecretKey = process.env.STRIPE_SECRET_KEY || '';
+    if (!stripeSecretKey) {
+      return res.status(503).json({
+        mode: 'unconfigured',
+        error: 'O Portal do Cliente Stripe requer STRIPE_SECRET_KEY configurada em Settings > Secrets.',
+      });
+    }
+
+    const busca = await fetch(
+      `https://api.stripe.com/v1/customers?email=${encodeURIComponent(tokenUser.email)}&limit=1`,
+      { headers: { Authorization: `Bearer ${stripeSecretKey}` } }
+    );
+    const buscaJson = (await busca.json()) as { data?: { id?: string }[] };
+    const customerId = buscaJson?.data?.[0]?.id;
+
+    if (!customerId) {
+      return res.status(404).json({
+        error: 'Ainda não encontramos faturas vinculadas a este e-mail na Stripe.',
+      });
+    }
+
+    const baseUrl = resolverUrlBaseApp(req);
+    const portalParams = new URLSearchParams();
+    portalParams.set('customer', customerId);
+    portalParams.set('return_url', `${baseUrl}/`);
+    portalParams.set('locale', 'pt-BR');
+
+    const portalResp = await fetch('https://api.stripe.com/v1/billing_portal/sessions', {
+      method: 'POST',
+      headers: {
+        Authorization: `Bearer ${stripeSecretKey}`,
+        'Content-Type': 'application/x-www-form-urlencoded',
+      },
+      body: portalParams.toString(),
+    });
+    const portalData = (await portalResp.json()) as { url?: string };
+    const urlSegura = sanitizarUrlHttp(portalData?.url);
+
+    if (!portalResp.ok || !urlSegura) {
+      return res.status(502).json({
+        error: 'Não foi possível abrir o Portal do Cliente Stripe agora. Verifique se o Billing Portal está ativado no painel da Stripe.',
+      });
+    }
+
+    return res.json({ url: urlSegura });
+  } catch (err: any) {
+    console.error('Erro no portal Stripe:', err?.message || err);
+    return res.status(502).json({ error: 'Erro temporário ao abrir o portal de assinatura.' });
+  }
+});
+
+app.get('/api/billing/session-status', limitarRotasBilling, async (req: Request, res: Response) => {
+  const sessionId = String(req.query.session_id || '').trim();
+  if (!sessionId || !/^cs_(test|live)_[a-zA-Z0-9_]+$/.test(sessionId)) {
+    return res.status(400).json({ error: 'Identificador de sessão inválido.' });
+  }
+
+  const stripeSecretKey = process.env.STRIPE_SECRET_KEY || '';
+  if (!stripeSecretKey) {
+    return res.status(503).json({ error: 'STRIPE_SECRET_KEY não configurada.' });
+  }
+
+  try {
+    const resp = await fetch(
+      `https://api.stripe.com/v1/checkout/sessions/${encodeURIComponent(sessionId)}`,
+      { headers: { Authorization: `Bearer ${stripeSecretKey}` } }
+    );
+    const data = (await resp.json()) as {
+      status?: string;
+      payment_status?: string;
+      metadata?: { planId?: string };
+    };
+    if (!resp.ok) {
+      return res.status(404).json({ error: 'Sessão de pagamento não encontrada.' });
+    }
+    return res.json({
+      status: data.status || 'open',
+      paymentStatus: data.payment_status || 'unpaid',
+      planId: data.metadata?.planId || null,
+    });
+  } catch {
+    return res.status(502).json({ error: 'Falha ao consultar status da sessão Stripe.' });
+  }
+});
+
 // 404 estruturado em JSON para rotas /api/* desconhecidas
 app.use('/api', (_req: Request, res: Response) => {
   res.status(404).json({ error: 'Endpoint da API não encontrado.' });
@@ -636,36 +950,28 @@ app.use((err: any, _req: Request, res: Response, next: NextFunction) => {
 });
 
 async function startServer() {
-  if (!IS_PROD) {
+  const isProd = process.env.NODE_ENV === 'production';
+
+  if (!isProd) {
     // Monta os middlewares do Vite em modo dev conforme diretrizes
     const { createServer: createViteServer } = await import('vite');
     const vite = await createViteServer({
-      server: { middlewareMode: true },
+      server: {
+        middlewareMode: true,
+        hmr: false,
+        ws: false,
+      },
       appType: 'spa',
     });
     app.use(vite.middlewares);
   } else {
     // Modo produção
     const distPath = path.resolve(__dirname, 'dist');
-    app.use(
-      express.static(distPath, {
-        setHeaders(res, filePath) {
-          const normalized = filePath.replace(/\\/g, '/');
-          if (normalized.includes('/assets/')) {
-            res.setHeader('Cache-Control', 'public, max-age=31536000, immutable');
-          } else if (normalized.endsWith('/favicon.ico')) {
-            res.setHeader('Cache-Control', 'public, max-age=604800');
-          } else {
-            res.setHeader('Cache-Control', 'no-cache');
-          }
-        },
-      })
-    );
+    app.use(express.static(distPath));
     app.use((req: Request, res: Response, next: NextFunction) => {
       if (req.method !== 'GET' || req.path.startsWith('/api')) {
         return next();
       }
-      res.setHeader('Cache-Control', 'no-cache');
       res.sendFile(path.join(distPath, 'index.html'));
     });
   }

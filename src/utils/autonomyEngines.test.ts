@@ -33,9 +33,17 @@ const TODAS_CARREIRAS: ConcursoId[] = [
   'pmma-soldado',
   'policia-penal',
   'pf-agente',
+  'pcto-investigador',
+  'cfo-pmma',
+  'cbmma-soldado',
+  'pmto-soldado',
+  'pmpi-soldado',
+  'pmce-soldado',
+  'detran-sutran',
+  'tec-enfermagem-imperatriz',
 ];
 
-test('Vade Mecum Lei Seca cobre todas as 7 carreiras com integridade exata de grifos e lacunas', () => {
+test('Vade Mecum Lei Seca cobre todas as 15 carreiras com integridade exata de grifos e lacunas', () => {
   assert.ok(DIPLOMAS_LEI_SECA.length >= 10, 'Deve possuir ao menos 10 diplomas legais');
 
   for (const carreira of TODAS_CARREIRAS) {
@@ -65,7 +73,7 @@ test('Vade Mecum Lei Seca cobre todas as 7 carreiras com integridade exata de gr
   }
 });
 
-test('Cadernos Completos com Textos Longos cobrem todas as 7 carreiras sem alternativas duplicadas ou gabaritos inválidos', () => {
+test('Cadernos Completos com Textos Longos cobrem todas as 15 carreiras sem alternativas duplicadas ou gabaritos inválidos', () => {
   for (const carreira of TODAS_CARREIRAS) {
     const caderno = CADERNOS_COMPLETOS_DATA.find((c) => c.concursoId === carreira);
     assert.ok(caderno, `Falta caderno completo para carreira ${carreira}`);
@@ -223,8 +231,8 @@ test('Motor de Cronograma Adaptativo prioriza disciplinas com menor acerto e res
   assert.ok(plano.blocosPorDia[3].length >= 2, 'Quarta ativa deve ter blocos planejados');
 });
 
-test('Motor TAF cobre todas as 7 carreiras (Masculino/Feminino) e avalia exercícios menorMelhor e maiorMelhor', () => {
-  assert.equal(TABELAS_TAF_CARREIRAS.length, 7, 'Deve haver tabela TAF para todas as 7 carreiras');
+test('Motor TAF cobre todas as 149 carreiras (Masculino/Feminino) e avalia exercícios menorMelhor e maiorMelhor', () => {
+  assert.equal(TABELAS_TAF_CARREIRAS.length, 149, 'Deve haver tabela TAF para todas as 149 carreiras');
 
   for (const carreira of TODAS_CARREIRAS) {
     const tabela = obterTabelaTAF(carreira);

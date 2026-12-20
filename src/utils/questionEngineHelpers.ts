@@ -10,28 +10,53 @@ export const BANCAS_PADRAO = [
   'IBFC',
   'IDECAN',
   'Instituto AOCP',
+  'UEMA / PAES',
+  'NUCEPE / UESPI',
   'IADES',
   'QUADRIX',
 ] as const;
 
-export const TRANSITO_TODOS: ConcursoId[] = ['transito-imperatriz', 'transito-nacional'];
+export const TRANSITO_TODOS: ConcursoId[] = ['transito-imperatriz', 'transito-nacional', 'detran-sutran'];
+
+export const TODAS_MILITARES: ConcursoId[] = [
+  'pmma-soldado',
+  'cfo-pmma',
+  'cbmma-soldado',
+  'pmto-soldado',
+  'pmpi-soldado',
+  'pmce-soldado',
+];
 
 export const TODAS_POLICIAS: ConcursoId[] = [
   'pcma-investigador',
+  'pcto-investigador',
   'pf-agente',
   'pmma-soldado',
+  'cfo-pmma',
+  'cbmma-soldado',
+  'pmto-soldado',
+  'pmpi-soldado',
+  'pmce-soldado',
   'policia-penal',
   'gmi-imperatriz',
 ];
 
 export const TODAS_CARREIRAS: ConcursoId[] = [
   'pcma-investigador',
+  'pcto-investigador',
   'gmi-imperatriz',
   'transito-imperatriz',
   'transito-nacional',
   'pmma-soldado',
+  'cfo-pmma',
+  'cbmma-soldado',
+  'pmto-soldado',
+  'pmpi-soldado',
+  'pmce-soldado',
   'policia-penal',
   'pf-agente',
+  'detran-sutran',
+  'tec-enfermagem-imperatriz',
 ];
 
 export function hashStr(s: string): number {

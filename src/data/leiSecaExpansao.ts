@@ -1,0 +1,736 @@
+import { ArtigoLeiSeca, DiplomaLegal } from '../types/autonomy';
+
+/**
+ * Novos diplomas legais adicionados ao Vade Mecum de Lei Seca:
+ * 1) Legislação Estadual do Tocantins (PC-TO — Lei 3.461/19, Lei 4.653/25, Lei 1.818/07, Lei 14.735/23)
+ * 2) Licitações e Improbidade Administrativa (Lei 14.133/2021 e Lei 8.429/92 pós-Lei 14.230/2021)
+ */
+export const DIPLOMAS_LEI_SECA_NOVOS: DiplomaLegal[] = [
+  {
+    id: 'legislacao-estadual-to',
+    sigla: 'Leis TO / PC-TO',
+    titulo: 'Legislação Estadual do Tocantins & Estatuto da PC-TO',
+    numeroNorma: 'Leis TO nº 3.461/2019, 4.653/2025, 1.818/2007 & Lei Orgânica 14.735/2023',
+    esfera: 'ESTADUAL_TO',
+    ultimaAtualizacao: 'Atualizado até a Lei TO nº 4.653/2025 (Unificação Oficial Investigador)',
+    resumoEstrategico:
+      'Diploma exclusivo da PC-TO (SEPARADO da legislação do Maranhão!). Cobre a unificação Agente + Escrivão em Oficial Investigador de Polícia (Lei nº 4.653/2025), o Estatuto vigente da PC-TO (Lei nº 3.461/2019), o Estatuto Civil TO (Lei nº 1.818/2007) e a base constitucional da criação do Estado (ADCT Art. 13).',
+    concursosAlvo: ['pcto-investigador'],
+    artigos: [
+      {
+        id: 'to-lei-4653-unificacao',
+        numero: 'Lei TO nº 4.653/2025 (Arts. 1º e 2º)',
+        epigrafe: 'Unificação dos Cargos de Agente e Escrivão em Oficial Investigador de Polícia',
+        texto:
+          'Ficam unificados, na estrutura da carreira da Polícia Civil do Estado do Tocantins, os cargos de Agente de Polícia e de Escrivão de Polícia sob a denominação única de Oficial Investigador de Polícia, em alinhamento à Lei Orgânica Nacional das Polícias Civis (Lei Federal nº 14.735/2023), exigindo-se diploma de nível superior em qualquer área de formação e Carteira Nacional de Habilitação categoria B ou superior para ingresso.',
+        grifos: [
+          {
+            trecho: 'Oficial Investigador de Polícia',
+            tipo: 'PEGADINHA',
+            nota: 'A Lei TO nº 4.653/2025 extinguiu a separação entre Agente e Escrivão! Não confunda com cargos isolados de editais de 2014.',
+          },
+          {
+            trecho: 'nível superior em qualquer área',
+            tipo: 'EXCECAO',
+            nota: 'Exige superior em qualquer área + CNH B; o bacharelado em Direito é exigido apenas para Delegado de Polícia.',
+          },
+        ],
+        lacunas: ['Oficial Investigador de Polícia', '14.735/2023', 'nível superior em qualquer área', 'categoria B'],
+        disciplinaId: 'estatuto-pcto',
+        topicoRelacionado: 'Unificação da Carreira PC-TO (Lei 4.653/2025)',
+        incidencia: 'ALTISSIMA',
+        atualizacao: 'Lei TO nº 4.653/2025',
+      },
+      {
+        id: 'to-lei-3461-etapas-taf',
+        numero: 'Lei TO nº 3.461/2019 (Art. 6º)',
+        epigrafe: 'Etapas do Concurso Público e TAF da Polícia Civil do Tocantins',
+        texto:
+          'O ingresso na carreira policial civil do Tocantins far-se-á mediante concurso público de provas ou de provas e títulos, compreendendo etapas eliminatórias e/ou classificatórias, incluindo provas objetiva e discursiva, exame médico e toxicológico, avaliação psicológica, teste de aptidão física (flexão de braços, abdominal, corrida de 12 minutos e shuttle run), investigação social e Curso de Formação Profissional.',
+        grifos: [
+          {
+            trecho: 'exame médico e toxicológico, avaliação psicológica',
+            tipo: 'PEGADINHA',
+            nota: 'A Lei TO nº 3.461/2019 REVOGOU a antiga Lei 1.654/2006. Questão que citar a 1.654/2006 como vigente está ERRADA!',
+          },
+          {
+            trecho: 'Curso de Formação Profissional',
+            tipo: 'EXCECAO',
+            nota: 'O curso de formação integra a fase eliminatória final antes da nomeação e posse no cargo efetivo.',
+          },
+        ],
+        lacunas: ['concurso público', 'exame médico', 'teste de aptidão física', 'Curso de Formação Profissional'],
+        disciplinaId: 'estatuto-pcto',
+        topicoRelacionado: 'Estatuto PC-TO (Lei 3.461/2019) — Ingresso e TAF',
+        incidencia: 'ALTISSIMA',
+      },
+      {
+        id: 'to-lei-3461-pad',
+        numero: 'Lei TO nº 3.461/2019 (Regime Disciplinar)',
+        epigrafe: 'Transgressões Disciplinares, Penalidades e Garantias no PAD Policial',
+        texto:
+          'O regime disciplinar da Polícia Civil do Tocantins pauta-se na hierarquia, disciplina, legalidade e respeito à dignidade da pessoa humana. As penalidades disciplinares — advertência, repreensão, suspensão, demissão, cassação de aposentadoria e destituição de cargo em comissão — somente poderão ser aplicadas após regular apuração mediante sindicância ou processo administrativo disciplinar (PAD), assegurados o contraditório e a ampla defesa.',
+        grifos: [
+          {
+            trecho: 'somente poderão ser aplicadas após regular apuração',
+            tipo: 'EXCECAO',
+            nota: 'É vedada qualquer punição disciplinar sumária sem contraditório e ampla defesa (art. 5º, LV da CF/88).',
+          },
+          {
+            trecho: 'advertência, repreensão, suspensão, demissão',
+            tipo: 'PEGADINHA',
+            nota: 'Multa não é penalidade disciplinar autônoma em regra; suspensão pode ser convertida em multa apenas quando prevista legalmente.',
+          },
+        ],
+        lacunas: ['hierarquia, disciplina', 'demissão', 'sindicância', 'contraditório e a ampla defesa'],
+        disciplinaId: 'estatuto-pcto',
+        topicoRelacionado: 'Regime Disciplinar e PAD na PC-TO',
+        incidencia: 'ALTA',
+      },
+      {
+        id: 'to-lei-1818-posse-exercicio',
+        numero: 'Lei TO nº 1.818/2007 (Estatuto Civil TO)',
+        epigrafe: 'Aplicação Subsidiária: Provimento, Posse, Exercício e Estabilidade',
+        texto:
+          'Aos servidores da Polícia Civil do Tocantins aplicam-se subsidiariamente as normas gerais da Lei Estadual nº 1.818/2007. A posse dar-se-á no prazo de até 30 dias contados da publicação do ato de provimento, prorrogável mediante requerimento fundamentado. Entrará o servidor em exercício no prazo legal subsequente à posse, adquirindo estabilidade após 3 anos de efetivo exercício mediante avaliação especial de desempenho.',
+        grifos: [
+          {
+            trecho: 'até 30 dias contados da publicação',
+            tipo: 'PRAZO',
+            nota: 'Atenção: não confundir o Estatuto do Tocantins (Lei 1.818/2007) com o do Maranhão (Lei 6.107/94) nem com o Federal (Lei 8.112/90).',
+          },
+          {
+            trecho: '3 anos de efetivo exercício',
+            tipo: 'PRAZO',
+            nota: 'Prazo constitucional obrigatório (art. 41 CF/88) para aquisição da estabilidade.',
+          },
+        ],
+        lacunas: ['1.818/2007', '30 dias', '3 anos de efetivo exercício', 'avaliação especial de desempenho'],
+        disciplinaId: 'estatuto-pcto',
+        topicoRelacionado: 'Estatuto Civil TO (Lei 1.818/2007)',
+        incidencia: 'ALTA',
+      },
+      {
+        id: 'to-adct-art13-criacao',
+        numero: 'CF/88 — ADCT, Art. 13',
+        epigrafe: 'Criação Constitucional do Estado do Tocantins (05/10/1988)',
+        texto:
+          'É criado o Estado do Tocantins, pelo desmembramento da área descrita neste artigo, dando-se sua instalação no quadragésimo sexto dia após a eleição prevista no § 3º, mas não antes de 1º de janeiro de 1989. A capital provisória foi fixada em Miracema do Tocantins, e Palmas foi fundada em 20 de maio de 1989, tornando-se capital definitiva em 1º de janeiro de 1990.',
+        grifos: [
+          {
+            trecho: '1º de janeiro de 1989',
+            tipo: 'PRAZO',
+            nota: 'Criação jurídica: 05/10/1988 (promulgação CF/88). Instalação efetiva: 01/01/1989. Fundação de Palmas: 20/05/1989.',
+          },
+          {
+            trecho: 'Miracema do Tocantins',
+            tipo: 'PEGADINHA',
+            nota: 'A capital provisória foi Miracema do Tocantins (ex-Miracema do Norte), NUNCA Araguaína ou Gurupi!',
+          },
+        ],
+        lacunas: ['Estado do Tocantins', '1º de janeiro de 1989', 'Miracema do Tocantins', '20 de maio de 1989'],
+        disciplinaId: 'geohistoria-tocantins',
+        topicoRelacionado: 'História e Criação do Tocantins',
+        incidencia: 'ALTISSIMA',
+      },
+      {
+        id: 'to-lei-14735-org-pc',
+        numero: 'Lei Federal nº 14.735/2023',
+        epigrafe: 'Lei Orgânica Nacional das Polícias Civis',
+        texto:
+          'As polícias civis, instituições permanentes, essenciais à função jurisdicional do Estado e integrantes do SUSP, são dirigidas por delegados de polícia de carreira. A Lei Orgânica Nacional uniformiza diretrizes estruturais e reconhece os cargos de Delegado de Polícia, Oficial Investigador de Polícia e Perito Oficial Criminal, servindo de parâmetro para a reforma promovida pelo Tocantins via Lei nº 4.653/2025.',
+        grifos: [
+          {
+            trecho: 'Delegado de Polícia, Oficial Investigador de Polícia e Perito Oficial Criminal',
+            tipo: 'EXCECAO',
+            nota: 'Essa tríade da Lei 14.735/2023 é exatamente a base jurídica da unificação estadual no Tocantins (2025) e em outros Estados.',
+          },
+        ],
+        lacunas: ['SUSP', 'delegados de polícia de carreira', 'Oficial Investigador de Polícia'],
+        disciplinaId: 'estatuto-pcto',
+        topicoRelacionado: 'Lei Orgânica Nacional das Polícias Civis',
+        incidencia: 'ALTISSIMA',
+        atualizacao: 'Lei Federal nº 14.735/2023',
+      },
+    ],
+  },
+  {
+    id: 'licitacoes-improbidade',
+    sigla: 'Licitações & LIA',
+    titulo: 'Nova Lei de Licitações (14.133/21) & Improbidade (14.230/21)',
+    numeroNorma: 'Lei nº 14.133/2021 & Lei nº 8.429/1992 (red. Lei nº 14.230/2021)',
+    esfera: 'FEDERAL',
+    ultimaAtualizacao: 'Atualizado com Tema 1.199 STF e Jurisprudência STJ',
+    resumoEstrategico:
+      'Dois diplomas de incidência altíssima em Direito Administrativo para PCMA, PC-TO, PF, PRF, Polícia Penal e GMI. Memorize: na LIA pós-2021 exige-se DOLO específico em TODAS as espécies e prescrição geral de 8 anos; na 14.133/21 foram extintas Tomada de Preços e Convite e criado o Diálogo Competitivo.',
+    concursosAlvo: ['pcma-investigador', 'pcto-investigador', 'pf-agente', 'policia-penal', 'gmi-imperatriz', 'transito-nacional'],
+    artigos: [
+      {
+        id: 'lia-art1-dolo',
+        numero: 'Lei 8.429/92, Art. 1º, §§ 1º e 2º',
+        epigrafe: 'Exigência Universal de Dolo Específico na Improbidade',
+        texto:
+          'Consideram-se atos de improbidade administrativa as condutas dolosas tipificadas nos arts. 9º, 10 e 11 desta Lei. Considera-se dolo a vontade livre e consciente de alcançar o resultado ilícito tipificado, não bastando a voluntariedade do agente. O mero exercício da função ou desempenho de competências públicas, sem comprovação de ato doloso com fim ilícito, afasta a responsabilidade por improbidade administrativa.',
+        grifos: [
+          {
+            trecho: 'condutas dolosas tipificadas nos arts. 9º, 10 e 11',
+            tipo: 'PEGADINHA',
+            nota: 'A Lei 14.230/2021 EXTINGUIU a improbidade culposa inclusive no art. 10 (dano ao erário)!',
+          },
+          {
+            trecho: 'não bastando a voluntariedade do agente',
+            tipo: 'SUMULA',
+            nota: 'Exige-se dolo ESPECÍFICO (fim ilícito). Tema 1.199 STF: a revogação da culpa retroage aos processos em curso sem trânsito em julgado.',
+          },
+        ],
+        lacunas: ['condutas dolosas', 'vontade livre e consciente', 'não bastando a voluntariedade'],
+        disciplinaId: 'dir-administrativo',
+        topicoRelacionado: 'Improbidade Administrativa (Lei 14.230/21)',
+        incidencia: 'ALTISSIMA',
+        atualizacao: 'Lei nº 14.230/2021',
+      },
+      {
+        id: 'lia-art23-prescricao',
+        numero: 'Lei 8.429/92, Art. 23',
+        epigrafe: 'Prescrição Geral (8 anos) e Intercorrente (4 anos)',
+        texto:
+          'A ação para a aplicação das sanções previstas nesta Lei prescreve em 8 (oito) anos, contados a partir da ocorrência do fato ou, no caso de infrações permanentes, do dia em que cessou a permanência. Interrompido o prazo prescricional pela instauração do inquérito ou ajuizamento da ação, o prazo recomeça a correr do dia da interrupção, pela metade do prazo previsto no caput (4 anos — prescrição intercorrente).',
+        grifos: [
+          {
+            trecho: '8 (oito) anos, contados a partir da ocorrência do fato',
+            tipo: 'PRAZO',
+            nota: 'A regra antiga era 5 anos após o fim do mandato! Agora são 8 anos contados do FATO.',
+          },
+          {
+            trecho: 'pela metade do prazo previsto no caput (4 anos',
+            tipo: 'PRAZO',
+            nota: 'Prescrição intercorrente de 4 anos muito cobrada pelo CEBRASPE e pela FGV.',
+          },
+        ],
+        lacunas: ['8 (oito) anos', 'ocorrência do fato', '4 anos'],
+        disciplinaId: 'dir-administrativo',
+        topicoRelacionado: 'Prescrição na Improbidade',
+        incidencia: 'ALTISSIMA',
+      },
+      {
+        id: 'lia-art11-taxativo',
+        numero: 'Lei 8.429/92, Art. 11',
+        epigrafe: 'Rol Taxativo dos Atos contra os Princípios da Administração',
+        texto:
+          'Constitui ato de improbidade administrativa que atenta contra os princípios da administração pública a ação ou omissão dolosa que viole os deveres de honestidade, de imparcialidade e de legalidade, caracterizada exclusivamente por uma das condutas previstas nos incisos deste artigo.',
+        grifos: [
+          {
+            trecho: 'caracterizada exclusivamente por uma das condutas',
+            tipo: 'PEGADINHA',
+            nota: 'Enquanto os arts. 9º e 10 têm rol exemplificativo ("notadamente"), o art. 11 passou a ter rol TAXATIVO após a Lei 14.230/21!',
+          },
+        ],
+        lacunas: ['dolosa', 'exclusivamente', 'honestidade, de imparcialidade'],
+        disciplinaId: 'dir-administrativo',
+        topicoRelacionado: 'Rol Taxativo do Art. 11 da LIA',
+        incidencia: 'ALTA',
+      },
+      {
+        id: 'lic-art28-modalidades',
+        numero: 'Lei 14.133/2021, Art. 28',
+        epigrafe: 'As 5 Modalidades da Nova Lei de Licitações',
+        texto:
+          'São modalidades de licitação: I - pregão; II - concorrência; III - concurso; IV - leilão; V - diálogo competitivo. É vedada a criação de outras modalidades de licitação ou, ainda, a combinação daquelas referidas neste artigo.',
+        grifos: [
+          {
+            trecho: 'pregão; II - concorrência; III - concurso; IV - leilão; V - diálogo competitivo',
+            tipo: 'PEGADINHA',
+            nota: 'Tomada de Preços e Convite foram EXTINTOS! Registro de preços e credenciamento são procedimentos auxiliares, não modalidades.',
+          },
+        ],
+        lacunas: ['pregão', 'concorrência', 'concurso', 'leilão', 'diálogo competitivo'],
+        disciplinaId: 'dir-administrativo',
+        topicoRelacionado: 'Modalidades de Licitação (Lei 14.133/21)',
+        incidencia: 'ALTISSIMA',
+      },
+      {
+        id: 'lic-art74-75-direta',
+        numero: 'Lei 14.133/2021, Arts. 74 e 75',
+        epigrafe: 'Inexigibilidade (Exemplificativo) vs. Dispensa (Taxativo)',
+        texto:
+          'É inexigível a licitação quando inviável a competição (rol exemplificativo: fornecedor exclusivo, artista consagrado, serviços técnicos especializados de notória especialização, credenciamento e aquisição/locação de imóvel singular). É dispensável a licitação nos casos taxativos do art. 75 (valor, emergência ou calamidade, licitação deserta ou fracassada).',
+        grifos: [
+          {
+            trecho: 'inviável a competição (rol exemplificativo',
+            tipo: 'EXCECAO',
+            nota: 'Regra clássica: Inexigibilidade = inviabilidade de competição (exemplificativo); Dispensa = competição viável (taxativo).',
+          },
+        ],
+        lacunas: ['inviável a competição', 'notória especialização', 'taxativos'],
+        disciplinaId: 'dir-administrativo',
+        topicoRelacionado: 'Contratação Direta (Lei 14.133/21)',
+        incidencia: 'ALTISSIMA',
+      },
+    ],
+  },
+];
+
+/**
+ * Artigos adicionais distribuídos por todos os 12 diplomas já existentes,
+ * elevando o Vade Mecum de 35 para 80+ artigos com foco nas leis de 2023–2025.
+ */
+export const ARTIGOS_EXPANSAO_POR_DIPLOMA: Record<string, ArtigoLeiSeca[]> = {
+  'cf88-seguranca': [
+    {
+      id: 'cf-art5-xlii-xliv',
+      numero: 'Art. 5º, XLII, XLIII e XLIV',
+      epigrafe: 'Mandados de Criminalização: Inafiançáveis e Imprescritíveis',
+      texto:
+        'A prática do racismo constitui crime inafiançável e imprescritível, sujeito à pena de reclusão. A lei considerará crimes inafiançáveis e insuscetíveis de graça ou anistia a prática da tortura, o tráfico ilícito de entorpecentes, o terrorismo e os hediondos. Constitui crime inafiançável e imprescritível a ação de grupos armados contra a ordem constitucional e o Estado Democrático.',
+      grifos: [
+        { trecho: 'racismo constitui crime inafiançável e imprescritível', tipo: 'SUMULA', nota: 'Lei 14.532/2023 e STF equipararam a injúria racial ao racismo (imprescritível e inafiançável).' },
+        { trecho: 'tortura, o tráfico ilícito de entorpecentes, o terrorismo e os hediondos', tipo: 'PEGADINHA', nota: '3T + H são inafiançáveis e insuscetíveis de graça/anistia, MAS SÃO PRESCRITÍVEIS!' },
+      ],
+      lacunas: ['inafiançável e imprescritível', 'graça ou anistia', 'grupos armados'],
+      disciplinaId: 'direito-constitucional',
+      topicoRelacionado: 'Crimes Inafiançáveis e Imprescritíveis',
+      incidencia: 'ALTISSIMA',
+    },
+    {
+      id: 'cf-art37-limpe-estab',
+      numero: 'Art. 37, I–V e § 6º',
+      epigrafe: 'Princípios LIMPE, Concurso Público e Responsabilidade Objetiva',
+      texto:
+        'A administração pública direta e indireta obedecerá aos princípios de legalidade, impessoalidade, moralidade, publicidade e eficiência. O prazo de validade do concurso público será de até dois anos, prorrogável uma vez, por igual período. As pessoas jurídicas de direito público e as de direito privado prestadoras de serviços públicos responderão pelos danos que seus agentes causarem a terceiros, assegurado o direito de regresso nos casos de dolo ou culpa.',
+      grifos: [
+        { trecho: 'até dois anos, prorrogável uma vez, por igual período', tipo: 'PRAZO', nota: 'Não é fixo de 2 anos: é ATÉ 2 anos, prorrogável UMA vez por igual período (ex.: 1+1 = 2).' },
+        { trecho: 'dolo ou culpa', tipo: 'EXCECAO', nota: 'Responsabilidade do Estado é objetiva (risco administrativo); a do agente em regresso exige dolo ou culpa (subjetiva).' },
+      ],
+      lacunas: ['legalidade, impessoalidade, moralidade, publicidade e eficiência', 'até dois anos', 'dolo ou culpa'],
+      disciplinaId: 'direito-constitucional',
+      topicoRelacionado: 'Administração Pública Constitucional',
+      incidencia: 'ALTISSIMA',
+    },
+    {
+      id: 'cf-art109-federal',
+      numero: 'Art. 109, IV e V',
+      epigrafe: 'Competência Criminal da Justiça Federal (PF)',
+      texto:
+        'Aos juízes federais compete processar e julgar os crimes políticos e as infrações penais praticadas em detrimento de bens, serviços ou interesse da União ou de suas entidades autárquicas ou empresas públicas, excluídas as contravenções e ressalvada a competência da Justiça Militar e da Justiça Eleitoral, bem como os crimes previstos em tratado ou convenção internacional quando iniciada a execução no País.',
+      grifos: [
+        { trecho: 'excluídas as contravenções', tipo: 'EXCECAO', nota: 'Contravenções penais contra a União vão para a Justiça ESTADUAL (Súmula 38 STJ)!' },
+        { trecho: 'empresas públicas', tipo: 'PEGADINHA', nota: 'Cobre CEF e Correios, MAS NÃO sociedades de economia mista (Banco do Brasil e Petrobras — Súmula 42 STJ).' },
+      ],
+      lacunas: ['autárquicas ou empresas públicas', 'excluídas as contravenções', 'tratado ou convenção internacional'],
+      disciplinaId: 'direito-constitucional',
+      topicoRelacionado: 'Competência da Justiça Federal e PF',
+      incidencia: 'ALTISSIMA',
+    },
+    {
+      id: 'cf-art5-par3-tratados',
+      numero: 'Art. 5º, § 3º (EC 45/2004)',
+      epigrafe: 'Hierarquia Constitucional dos Tratados de Direitos Humanos',
+      texto:
+        'Os tratados e convenções internacionais sobre direitos humanos que forem aprovados, em cada Casa do Congresso Nacional, em dois turnos, por três quintos dos votos dos respectivos membros, serão equivalentes às emendas constitucionais.',
+      grifos: [
+        { trecho: 'dois turnos, por três quintos dos votos', tipo: 'PRAZO', nota: 'Se não aprovado por esse rito qualificado (como o Pacto de San José), tem status SUPRALEGAL (RE 466.343 e SV 25 STF).' },
+      ],
+      lacunas: ['direitos humanos', 'dois turnos', 'três quintos', 'emendas constitucionais'],
+      disciplinaId: 'direito-constitucional',
+      topicoRelacionado: 'Hierarquia dos Tratados de Direitos Humanos',
+      incidencia: 'ALTISSIMA',
+    },
+  ],
+  'codigo-penal': [
+    {
+      id: 'cp-art121a-feminicidio',
+      numero: 'Art. 121-A (Lei nº 14.994/2024)',
+      epigrafe: 'Feminicídio como Crime Autônomo (Pacote Antifeminicídio)',
+      texto:
+        'Matar mulher por razões da condição do sexo feminino: Pena - reclusão, de 20 (vinte) a 40 (quarenta) anos. Considera-se que há razões de condição do sexo feminino quando o crime envolve violência doméstica e familiar ou menosprezo ou discriminação à condição de mulher.',
+      grifos: [
+        { trecho: 'reclusão, de 20 (vinte) a 40 (quarenta) anos', tipo: 'PEGADINHA', nota: 'A Lei 14.994/2024 REVOGOU a qualificadora do art. 121 (12–30 anos) e criou tipo autônomo no art. 121-A com pena de 20 a 40 anos!' },
+        { trecho: 'violência doméstica e familiar', tipo: 'EXCECAO', nota: 'É crime hediondo, exige 55% de cumprimento para progressão do primário e veda livramento condicional e visita íntima.' },
+      ],
+      lacunas: ['condição do sexo feminino', '20 (vinte) a 40 (quarenta) anos', 'menosprezo ou discriminação'],
+      disciplinaId: 'dir-penal',
+      topicoRelacionado: 'Feminicídio Autônomo (Lei 14.994/2024)',
+      incidencia: 'ALTISSIMA',
+      atualizacao: 'Lei nº 14.994/2024',
+    },
+    {
+      id: 'cp-art4-6-luta',
+      numero: 'Arts. 4º e 6º do CP',
+      epigrafe: 'Tempo e Lugar do Crime (Teorias da Atividade e da Ubiquidade)',
+      texto:
+        'Considera-se praticado o crime no momento da ação ou omissão, ainda que outro seja o momento do resultado. Considera-se praticado o crime no lugar em que ocorreu a ação ou omissão, no todo ou em parte, bem como onde se produziu ou deveria produzir-se o resultado.',
+      grifos: [
+        { trecho: 'momento da ação ou omissão', tipo: 'PEGADINHA', nota: 'Mnemônico LUTA: Lugar = Ubiquidade (art. 6º); Tempo = Atividade (art. 4º). Bancas adoram inverter!' },
+      ],
+      lacunas: ['momento da ação ou omissão', 'no todo ou em parte', 'deveria produzir-se o resultado'],
+      disciplinaId: 'dir-penal',
+      topicoRelacionado: 'Aplicação da Lei Penal',
+      incidencia: 'ALTISSIMA',
+    },
+    {
+      id: 'cp-art15-16-ponte',
+      numero: 'Arts. 15 e 16 do CP',
+      epigrafe: 'Desistência Voluntária, Arrependimento Eficaz e Posterior',
+      texto:
+        'O agente que, voluntariamente, desiste de prosseguir na execução ou impede que o resultado se produza, só responde pelos atos já praticados. Nos crimes cometidos sem violência ou grave ameaça à pessoa, reparado o dano ou restituída a coisa, até o recebimento da denúncia ou da queixa, por ato voluntário do agente, a pena será reduzida de um a dois terços.',
+      grifos: [
+        { trecho: 'até o recebimento da denúncia ou da queixa', tipo: 'PRAZO', nota: 'Arrependimento posterior exige reparação até o RECEBIMENTO (não oferecimento!) e não exige espontaneidade, apenas voluntariedade.' },
+        { trecho: 'reduzida de um a dois terços', tipo: 'EXCECAO', nota: 'Causa de diminuição de pena — NÃO extingue a punibilidade.' },
+      ],
+      lacunas: ['atos já praticados', 'sem violência ou grave ameaça', 'recebimento da denúncia', 'um a dois terços'],
+      disciplinaId: 'dir-penal',
+      topicoRelacionado: 'Iter Criminis e Arrependimento',
+      incidencia: 'ALTA',
+    },
+    {
+      id: 'cp-art312-319-funcionais',
+      numero: 'Arts. 312, 316, 317 e 319',
+      epigrafe: 'Peculato, Concussão, Corrupção Passiva e Prevaricação',
+      texto:
+        'Apropriar-se de dinheiro, valor ou qualquer outro bem público de que tem posse em razão do cargo: Peculato (art. 312). Exigir vantagem indevida: Concussão (art. 316). Solicitar ou receber vantagem indevida, ou aceitar promessa: Corrupção passiva (art. 317). Retardar ou deixar de praticar ato de ofício para satisfazer interesse ou sentimento pessoal: Prevaricação (art. 319).',
+      grifos: [
+        { trecho: 'Exigir vantagem indevida', tipo: 'PEGADINHA', nota: 'EXIGIR = Concussão (crime formal). SOLICITAR/RECEBER = Corrupção Passiva. Ceder a pedido de terceiro = Corrupção Passiva Privilegiada.' },
+        { trecho: 'interesse ou sentimento pessoal', tipo: 'EXCECAO', nota: 'Súmula 599 STJ: insignificância é inaplicável aos crimes contra a Administração Pública.' },
+      ],
+      lacunas: ['Exigir', 'Solicitar ou receber', 'interesse ou sentimento pessoal'],
+      disciplinaId: 'dir-penal',
+      topicoRelacionado: 'Crimes contra a Administração Pública',
+      incidencia: 'ALTISSIMA',
+    },
+  ],
+  'codigo-processo-penal': [
+    {
+      id: 'cpp-art158a-b-custodia',
+      numero: 'Arts. 158-A e 158-B do CPP',
+      epigrafe: 'Cadeia de Custódia dos Vestígios (10 Etapas)',
+      texto:
+        'Considera-se cadeia de custódia o conjunto de todos os procedimentos utilizados para manter e documentar a história cronológica do vestígio coletado em locais ou em vítimas de crimes. Seu início se dá com a preservação do local de crime ou com procedimentos policiais ou periciais nos quais seja detectada a existência de vestígio, compreendendo: reconhecimento, isolamento, fixação, coleta, acondicionamento, transporte, recebimento, processamento, armazenamento e descarte.',
+      grifos: [
+        { trecho: 'início se dá com a preservação do local de crime', tipo: 'PEGADINHA', nota: 'A cadeia de custódia NÃO começa no IML! Começa na preservação do local pelo primeiro agente público.' },
+      ],
+      lacunas: ['história cronológica', 'preservação do local', 'reconhecimento, isolamento, fixação, coleta'],
+      disciplinaId: 'dir-processual-penal',
+      topicoRelacionado: 'Cadeia de Custódia (Pacote Anticrime)',
+      incidencia: 'ALTISSIMA',
+    },
+    {
+      id: 'cpp-art244-busca-pessoal',
+      numero: 'Art. 244 do CPP',
+      epigrafe: 'Busca Pessoal e Fundada Suspeita Objetiva (STJ)',
+      texto:
+        'A busca pessoal independerá de mandado, no caso de prisão ou quando houver fundada suspeita de que a pessoa esteja na posse de arma proibida ou de objetos ou papéis que constituam corpo de delito, ou quando a medida for determinada no curso de busca domiciliar.',
+      grifos: [
+        { trecho: 'fundada suspeita', tipo: 'SUMULA', nota: 'STJ (RHC 158.580): exige elementos concretos e objetivos; "nervosismo", denúncia anônima isolada ou "atitude suspeita" genérica não bastam.' },
+      ],
+      lacunas: ['independerá de mandado', 'fundada suspeita', 'busca domiciliar'],
+      disciplinaId: 'dir-processual-penal',
+      topicoRelacionado: 'Busca Pessoal e Veicular',
+      incidencia: 'ALTISSIMA',
+    },
+    {
+      id: 'cpp-art28a-anpp',
+      numero: 'Art. 28-A do CPP',
+      epigrafe: 'Acordo de Não Persecução Penal (ANPP)',
+      texto:
+        'Não sendo caso de arquivamento e tendo o investigado confessado formal e circunstancialmente a prática de infração penal sem violência ou grave ameaça e com pena mínima inferior a 4 (quatro) anos, o Ministério Público poderá propor acordo de não persecução penal, desde que necessário e suficiente para reprovação e prevenção do crime.',
+      grifos: [
+        { trecho: 'pena mínima inferior a 4 (quatro) anos', tipo: 'PEGADINHA', nota: 'É pena MÍNIMA < 4 anos (não pena máxima!). Vedado na violência doméstica/familiar contra a mulher e em reincidência.' },
+      ],
+      lacunas: ['confessado formal', 'sem violência ou grave ameaça', 'pena mínima inferior a 4 (quatro) anos'],
+      disciplinaId: 'dir-processual-penal',
+      topicoRelacionado: 'ANPP e Justiça Penal Negociada',
+      incidencia: 'ALTISSIMA',
+    },
+    {
+      id: 'cpp-art311-preventiva',
+      numero: 'Arts. 311 e 312 do CPP',
+      epigrafe: 'Prisão Preventiva — Vedação de Ofício',
+      texto:
+        'Em qualquer fase da investigação policial ou do processo penal, caberá a prisão preventiva decretada pelo juiz, a requerimento do Ministério Público, do querelante ou do assistente, ou por representação da autoridade policial, quando houver prova da existência do crime e indício suficiente de autoria e de perigo gerado pelo estado de liberdade do imputado.',
+      grifos: [
+        { trecho: 'a requerimento do Ministério Público', tipo: 'EXCECAO', nota: 'Após o Pacote Anticrime (Lei 13.964/19), o juiz NÃO pode decretar preventiva de ofício nem mesmo no curso da ação penal!' },
+      ],
+      lacunas: ['requerimento do Ministério Público', 'representação da autoridade policial', 'perigo gerado pelo estado de liberdade'],
+      disciplinaId: 'dir-processual-penal',
+      topicoRelacionado: 'Prisões Cautelares no CPP',
+      incidencia: 'ALTISSIMA',
+    },
+  ],
+  'drogas-lavagem': [
+    {
+      id: 'lmp-art24a-14994',
+      numero: 'Lei Maria da Penha, Art. 24-A (Lei 14.994/2024)',
+      epigrafe: 'Descumprimento de Medida Protetiva — Pena Majorada e Sem Fiança Policial',
+      texto:
+        'Descumprir decisão judicial que defere medidas protetivas de urgência previstas nesta Lei: Pena - reclusão, de 2 (dois) a 5 (cinco) anos, e multa. Na hipótese de prisão em flagrante, apenas a autoridade judicial poderá conceder fiança.',
+      grifos: [
+        { trecho: 'reclusão, de 2 (dois) a 5 (cinco) anos', tipo: 'PEGADINHA', nota: 'Lei 14.994/2024 elevou a pena de detenção (3m–2a) para RECLUSÃO (2–5 anos), afastando a fiança pelo Delegado (art. 322 CPP)!' },
+        { trecho: 'apenas a autoridade judicial poderá conceder fiança', tipo: 'EXCECAO', nota: 'Mesmo se a pena fosse menor, o § 2º reserva a fiança exclusivamente ao juiz.' },
+      ],
+      lacunas: ['reclusão', '2 (dois) a 5 (cinco) anos', 'apenas a autoridade judicial'],
+      disciplinaId: 'legislacao-especial',
+      topicoRelacionado: 'Lei Maria da Penha atualizada (2024)',
+      incidencia: 'ALTISSIMA',
+      atualizacao: 'Lei nº 14.994/2024',
+    },
+    {
+      id: 'drogas-art28-tema506',
+      numero: 'Lei 11.343/06, Art. 28 + Tema 506 STF',
+      epigrafe: 'Porte para Consumo Pessoal e Parâmetro de 40g para Cannabis',
+      texto:
+        'O porte de drogas para consumo pessoal não admite pena privativa de liberdade nem prisão em flagrante (art. 48, § 2º). No Tema 506 (2024), o STF definiu que não comete infração penal quem adquire, guarda ou transporta cannabis sativa para consumo pessoal, presumindo-se usuário o portador de até 40 gramas ou 6 plantas fêmeas, subsistindo ilícito administrativo.',
+      grifos: [
+        { trecho: 'até 40 gramas ou 6 plantas fêmeas', tipo: 'SUMULA', nota: 'Presunção relativa (não absoluta!): indícios de tráfico (balança, fracionamento) permitem autuação no art. 33 mesmo abaixo de 40g.' },
+      ],
+      lacunas: ['40 gramas', '6 plantas fêmeas', 'ilícito administrativo'],
+      disciplinaId: 'legislacao-especial',
+      topicoRelacionado: 'Lei de Drogas e Tema 506 STF',
+      incidencia: 'ALTISSIMA',
+      atualizacao: 'STF Tema 506 (2024)',
+    },
+    {
+      id: 'armas-art12-14-16',
+      numero: 'Lei 10.826/03, Arts. 12, 14 e 16',
+      epigrafe: 'Posse Irregular vs. Porte Ilegal vs. Uso Restrito/Raspado',
+      texto:
+        'Posse irregular de arma de uso permitido no interior da residência ou local de trabalho do titular (art. 12 — detenção 1 a 3 anos). Porte ilegal de arma de uso permitido fora desses locais (art. 14 — reclusão 2 a 4 anos). Posse ou porte de arma de uso restrito, proibido ou com numeração suprimida (art. 16 — reclusão 3 a 6 anos).',
+      grifos: [
+        { trecho: 'numeração suprimida', tipo: 'PEGADINHA', nota: 'Arma de uso permitido com numeração raspada/suprimida é enquadrada no Art. 16 (uso restrito equiparado), não no Art. 12 ou 14!' },
+      ],
+      lacunas: ['interior da residência', 'detenção 1 a 3 anos', 'reclusão 2 a 4 anos', 'numeração suprimida'],
+      disciplinaId: 'legislacao-especial',
+      topicoRelacionado: 'Estatuto do Desarmamento',
+      incidencia: 'ALTISSIMA',
+    },
+    {
+      id: 'orcrim-art2-3',
+      numero: 'Lei 12.850/13, Arts. 1º e 8º',
+      epigrafe: 'Organização Criminosa (4+) e Ação Controlada',
+      texto:
+        'Considera-se organização criminosa a associação de 4 (quatro) ou mais pessoas estruturalmente ordenada para obter vantagem de qualquer natureza mediante infrações penais cujas penas máximas sejam superiores a 4 (quatro) anos ou de caráter transnacional. A ação controlada independe de autorização judicial prévia, exigindo apenas prévia comunicação ao juiz competente.',
+      grifos: [
+        { trecho: '4 (quatro) ou mais pessoas', tipo: 'PEGADINHA', nota: 'Compare: Associação para o Tráfico = 2+; Associação Criminosa (CP art. 288) = 3+; ORCRIM (Lei 12.850) = 4+!' },
+        { trecho: 'apenas prévia comunicação ao juiz', tipo: 'EXCECAO', nota: 'Na Lei 12.850/13 basta comunicar ao juiz; na Lei de Drogas (art. 53) exige-se AUTORIZAÇÃO JUDICIAL!' },
+      ],
+      lacunas: ['4 (quatro) ou mais pessoas', 'superiores a 4 (quatro) anos', 'prévia comunicação ao juiz'],
+      disciplinaId: 'legislacao-especial',
+      topicoRelacionado: 'ORCRIM e Ação Controlada',
+      incidencia: 'ALTISSIMA',
+    },
+  ],
+  'abuso-autoridade-13869': [
+    {
+      id: 'abuso-art4-efeitos',
+      numero: 'Lei 13.869/19, Art. 4º, p. único',
+      epigrafe: 'Efeitos Não Automáticos da Condenação por Abuso',
+      texto:
+        'A inabilitação para o exercício de cargo, mandato ou função pública (de 1 a 5 anos) e a perda do cargo, do mandato ou da função pública são efeitos condicionados à ocorrência de reincidência em crime de abuso de autoridade e não são automáticos, devendo ser declarados motivadamente na sentença.',
+      grifos: [
+        { trecho: 'reincidência em crime de abuso de autoridade', tipo: 'PEGADINHA', nota: 'Diferença mortal: Tortura (Lei 9.455/97) gera perda AUTOMÁTICA na 1ª condenação; Abuso de Autoridade exige REINCIDÊNCIA ESPECÍFICA e motivação!' },
+      ],
+      lacunas: ['1 a 5 anos', 'reincidência em crime de abuso', 'não são automáticos'],
+      disciplinaId: 'legislacao-especial',
+      topicoRelacionado: 'Efeitos da Condenação no Abuso',
+      incidencia: 'ALTISSIMA',
+    },
+    {
+      id: 'abuso-art22-noite',
+      numero: 'Lei 13.869/19, Art. 22, § 1º, III',
+      epigrafe: 'Cumprimento de Mandado de Busca entre 21h e 5h',
+      texto:
+        'Incorre na pena de detenção de 1 a 4 anos e multa quem cumpre mandado de busca e apreensão domiciliar após as 21h (vinte e uma horas) ou antes das 5h (cinco horas), ressalvadas as hipóteses de consentimento do morador, flagrante delito, desastre ou socorro.',
+      grifos: [
+        { trecho: 'após as 21h (vinte e uma horas) ou antes das 5h', tipo: 'PRAZO', nota: 'O parâmetro objetivo penal de "noite" para abuso de autoridade passou a ser 21h às 5h!' },
+      ],
+      lacunas: ['21h', '5h', 'detenção de 1 a 4 anos'],
+      disciplinaId: 'legislacao-especial',
+      topicoRelacionado: 'Busca Noturna e Abuso de Autoridade',
+      incidencia: 'ALTISSIMA',
+    },
+  ],
+  'ctb-lei-9503': [
+    {
+      id: 'ctb-art24-14599',
+      numero: 'CTB, Art. 24 (Lei nº 14.599/2023)',
+      epigrafe: 'Competências Municipais de Trânsito Ampliadas',
+      texto:
+        'Compete aos órgãos e entidades executivos de trânsito dos Municípios, no âmbito de sua circunscrição, planejar, projetar, regulamentar e operar o trânsito, fiscalizar autuar e aplicar medidas administrativas e penalidades por infrações de circulação, estacionamento, parada, excesso de peso/dimensões e fiscalização concorrente de alcoolemia e habilitação.',
+      grifos: [
+        { trecho: 'fiscalização concorrente de alcoolemia e habilitação', tipo: 'EXCECAO', nota: 'A Lei nº 14.599/2023 consolidou a atuação municipal concorrente em infrações de alcoolemia (165/165-A) e segurança veicular.' },
+      ],
+      lacunas: ['Municípios', 'circulação, estacionamento, parada', 'alcoolemia'],
+      disciplinaId: 'legislacao-transito',
+      topicoRelacionado: 'SNT e Competências Municipais',
+      incidencia: 'ALTISSIMA',
+      atualizacao: 'Lei nº 14.599/2023',
+    },
+    {
+      id: 'ctb-art89-prevalencia',
+      numero: 'CTB, Art. 89',
+      epigrafe: 'Ordem de Prevalência da Sinalização de Trânsito',
+      texto:
+        'A sinalização terá a seguinte ordem de prevalência: I - as ordens do agente de trânsito sobre as normas de circulação e outros sinais; II - as indicações do semáforo sobre os demais sinais; III - as indicações dos sinais sobre as demais normas de trânsito.',
+      grifos: [
+        { trecho: 'ordens do agente de trânsito', tipo: 'PEGADINHA', nota: 'Ordem absoluta: Agente > Semáforo > Placas/Outros Sinais > Normas Gerais!' },
+      ],
+      lacunas: ['agente de trânsito', 'semáforo', 'demais normas'],
+      disciplinaId: 'legislacao-transito',
+      topicoRelacionado: 'Sinalização e Ordem de Prevalência',
+      incidencia: 'ALTISSIMA',
+    },
+    {
+      id: 'ctb-art261-pontos',
+      numero: 'CTB, Art. 261 (Lei nº 14.071/2020)',
+      epigrafe: 'Suspensão do Direito de Dirigir por Pontos (20/30/40)',
+      texto:
+        'Em 12 meses: 20 pontos se constarem 2 ou mais infrações gravíssimas; 30 pontos se constar 1 infração gravíssima; 40 pontos se não constar nenhuma infração gravíssima. Para condutor que exerce atividade remunerada (EAR), o limite é sempre de 40 pontos, independentemente da natureza das infrações.',
+      grifos: [
+        { trecho: 'EAR), o limite é sempre de 40 pontos', tipo: 'PRAZO', nota: 'Regra 20/30/40 em 12 meses é uma das campeãs de cobrança em DETRANs, SETRAN e PRF!' },
+      ],
+      lacunas: ['20 pontos', '30 pontos', '40 pontos', 'atividade remunerada'],
+      disciplinaId: 'legislacao-transito',
+      topicoRelacionado: 'Habilitação e Pontuação',
+      incidencia: 'ALTISSIMA',
+    },
+  ],
+  'resolucoes-contran': [
+    {
+      id: 'contran-996-autopropelidos',
+      numero: 'Resolução CONTRAN nº 996/2023',
+      epigrafe: 'Bicicletas Elétricas, Autopropelidos e Ciclomotores',
+      texto:
+        'Distingue bicicleta elétrica (potência até 1.000 W, velocidade até 32 km/h, com pedal assistido), equipamento de mobilidade individual autopropelido (até 1.000 W e 32 km/h) e ciclomotor (até 50 cm³ ou 4 kW e 50 km/h — exige registro, licenciamento e ACC/CNH A).',
+      grifos: [
+        { trecho: '32 km/h', tipo: 'PRAZO', nota: 'Autopropelido/bicicleta elétrica até 32 km/h dispensa CNH/registro; ciclomotor exige ACC ou categoria A + emplacamento!' },
+      ],
+      lacunas: ['1.000 W', '32 km/h', 'ciclomotor', 'ACC/CNH A'],
+      disciplinaId: 'legislacao-transito',
+      topicoRelacionado: 'Micromobilidade (Res. 996/2023)',
+      incidencia: 'ALTA',
+    },
+    {
+      id: 'contran-918-prazos',
+      numero: 'Resolução CONTRAN nº 918/2022',
+      epigrafe: 'Expedição da Notificação da Autuação (30 dias) e Defesa Prévia',
+      texto:
+        'A Notificação da Autuação (NA) deve ser expedida no prazo máximo de 30 dias da data do cometimento da infração, sob pena de arquivamento do auto (art. 281, § 1º, II do CTB). Da NA cabe defesa prévia em prazo não inferior a 30 dias, e da Notificação de Penalidade (NP) cabe recurso em 1ª instância à JARI.',
+      grifos: [
+        { trecho: '30 dias da data do cometimento', tipo: 'PRAZO', nota: 'O prazo é de EXPEDIÇÃO (não de recebimento pelos Correios — Súmula 312 STJ exige dupla notificação!).' },
+      ],
+      lacunas: ['30 dias', 'arquivamento do auto', 'defesa prévia', 'JARI'],
+      disciplinaId: 'legislacao-transito',
+      topicoRelacionado: 'Processo Administrativo de Trânsito',
+      incidencia: 'ALTISSIMA',
+    },
+  ],
+  'estatuto-guardas-13022': [
+    {
+      id: 'gm-art13-14-controle',
+      numero: 'Lei 13.022/14, Arts. 13 e 14',
+      epigrafe: 'Corregedoria (Interno) e Ouvidoria (Externo)',
+      texto:
+        'O funcionamento das guardas municipais será acompanhado por órgãos próprios, permanentes, autônomos e com atribuições de fiscalização, investigação e auditoria: controle interno por Corregedoria (naquelas com efetivo superior a 50 servidores e em todas as que utilizam arma de fogo) e controle externo por Ouvidoria independente.',
+      grifos: [
+        { trecho: 'efetivo superior a 50 servidores e em todas as que utilizam arma', tipo: 'PEGADINHA', nota: 'Mesmo com apenas 20 guardas, se usar arma de fogo, é OBRIGATÓRIA a Corregedoria própria!' },
+      ],
+      lacunas: ['Corregedoria', 'superior a 50 servidores', 'arma de fogo', 'Ouvidoria'],
+      disciplinaId: 'legislacao-guarda',
+      topicoRelacionado: 'Controle Interno e Externo das Guardas',
+      incidencia: 'ALTISSIMA',
+    },
+    {
+      id: 'gm-stf-re608588',
+      numero: 'STF Tema 656 (RE 608.588 / 2025)',
+      epigrafe: 'Policiamento Ostensivo Comunitário pelas Guardas Municipais',
+      texto:
+        'É constitucional, no âmbito dos municípios, o exercício de ações de segurança urbana pelas guardas municipais, inclusive policiamento ostensivo e comunitário, respeitadas as atribuições dos demais órgãos de segurança pública do art. 144 da CF e excluída qualquer atividade de polícia judiciária, estando sujeitas ao controle externo do Ministério Público.',
+      grifos: [
+        { trecho: 'excluída qualquer atividade de polícia judiciária', tipo: 'SUMULA', nota: 'Tema 656 consolidou: GM pode fazer policiamento comunitário e flagrante, mas NÃO pode presidir inquérito nem investigar crimes!' },
+      ],
+      lacunas: ['policiamento ostensivo e comunitário', 'polícia judiciária', 'Ministério Público'],
+      disciplinaId: 'legislacao-guarda',
+      topicoRelacionado: 'Jurisprudência STF sobre Guardas Municipais',
+      incidencia: 'ALTISSIMA',
+      atualizacao: 'STF Tema 656 (2025)',
+    },
+  ],
+  'lep-lei-7210': [
+    {
+      id: 'lep-art122-14843',
+      numero: 'LEP, Arts. 112 e 122 (Lei nº 14.843/2024)',
+      epigrafe: 'Saída Temporária Restrita e Exame Criminológico Obrigatório',
+      texto:
+        'A Lei nº 14.843/2024 restringiu a saída temporária para visita à família, mantendo-a apenas para frequência a curso supletivo profissionalizante ou de ensino médio/superior. Ademais, restabeleceu a obrigatoriedade do exame criminológico para progressão de regime, observando-se os percentuais de 16% a 70% do art. 112 (e 55% para feminicídio primário pela Lei 14.994/2024).',
+      grifos: [
+        { trecho: 'exame criminológico para progressão de regime', tipo: 'PEGADINHA', nota: 'A Lei 14.843/2024 acabou com a regra antiga que dispensava o exame criminológico!' },
+      ],
+      lacunas: ['14.843/2024', 'exame criminológico', '55%'],
+      disciplinaId: 'execucao-penal',
+      topicoRelacionado: 'LEP Atualizada (2024)',
+      incidencia: 'ALTISSIMA',
+      atualizacao: 'Leis nº 14.843 e 14.994/2024',
+    },
+    {
+      id: 'lep-art52-rdd',
+      numero: 'LEP, Art. 52 (Pacote Anticrime)',
+      epigrafe: 'Regime Disciplinar Diferenciado (RDD) — Até 2 Anos',
+      texto:
+        'O RDD possui duração máxima de até 2 (dois) anos, sem prejuízo de repetição da sanção por nova falta grave de mesma espécie. Prevê recolhimento em cela individual, visitas quinzenais de 2 pessoas em instalações que impeçam contato físico, banho de sol diário de 2 horas em grupos de até 4 presos e fiscalização de correspondências e entrevistas.',
+      grifos: [
+        { trecho: 'duração máxima de até 2 (dois) anos', tipo: 'PRAZO', nota: 'Antes do Pacote Anticrime era 360 dias! Agora é até 2 anos, prorrogável.' },
+      ],
+      lacunas: ['2 (dois) anos', 'cela individual', 'quinzenais', '2 horas'],
+      disciplinaId: 'execucao-penal',
+      topicoRelacionado: 'RDD na Lei de Execução Penal',
+      incidencia: 'ALTISSIMA',
+    },
+  ],
+  'cpm-cppm': [
+    {
+      id: 'cpm-art149-187',
+      numero: 'CPM, Arts. 149, 150 e 187',
+      epigrafe: 'Motim, Revolta e Deserção',
+      texto:
+        'Reunirem-se militares agindo contra ordem recebida de superior ou praticando violência: Motim (art. 149). Se os agentes estavam armados: Revolta (art. 150). Ausentar-se o militar, sem licença, da unidade em que serve, por mais de 8 (oito) dias: Deserção (art. 187).',
+      grifos: [
+        { trecho: 'agentes estavam armados: Revolta', tipo: 'PEGADINHA', nota: 'Motim = desarmados; Revolta = ARMADOS. Deserção = MAIS de 8 dias (consuma-se no 9º dia).' },
+      ],
+      lacunas: ['Motim', 'armados', 'Revolta', 'mais de 8 (oito) dias'],
+      disciplinaId: 'direito-penal-militar',
+      topicoRelacionado: 'Crimes Militares em Espécie',
+      incidencia: 'ALTISSIMA',
+    },
+  ],
+  'legislacao-estadual-ma': [
+    {
+      id: 'ma-lei-6107-posse-exerc',
+      numero: 'Lei MA nº 6.107/1994 (Estatuto Civil MA)',
+      epigrafe: 'Posse (30 dias) e Exercício (30 dias) no Estado do Maranhão',
+      texto:
+        'Aplica-se subsidiariamente à Polícia Civil do Maranhão (Lei nº 8.508/2006). No Estado do Maranhão, a posse ocorrerá em até 30 dias da publicação do ato de provimento, e o prazo para entrada em exercício é de 30 dias contados da posse — distinto dos 15 dias da Lei Municipal nº 1.593/2015 de Imperatriz.',
+      grifos: [
+        { trecho: '30 dias contados da posse', tipo: 'PRAZO', nota: 'Compare: Estado do MA (Lei 6.107/94) = 30d posse / 30d exercício; Imperatriz (Lei 1.593/15) = 30d posse / 15d exercício!' },
+      ],
+      lacunas: ['8.508/2006', '30 dias', '15 dias'],
+      disciplinaId: 'legislacao-estadual',
+      topicoRelacionado: 'Estatuto Civil MA vs. Imperatriz',
+      incidencia: 'ALTISSIMA',
+    },
+  ],
+  'legislacao-municipal-itz': [
+    {
+      id: 'itz-lei-1593-prazos-pad',
+      numero: 'Lei Municipal nº 1.593/2015 (Prazos Estatutários)',
+      epigrafe: 'Posse (30d), Exercício (15d), Sindicância (30d) e PAD (60d+60d)',
+      texto:
+        'No âmbito dos servidores efetivos de Imperatriz/MA (incluindo GMI e SETRAN), a posse dá-se em 30 dias (+30d), e o exercício em 15 dias da posse. A sindicância deve concluir-se em 30 dias, e o Processo Administrativo Disciplinar (PAD) em 60 dias, prorrogáveis por igual período.',
+      grifos: [
+        { trecho: 'exercício em 15 dias da posse', tipo: 'PRAZO', nota: 'Pegadinha clássica da FSADU: colocar 30 dias para exercício em Imperatriz!' },
+      ],
+      lacunas: ['30 dias', '15 dias', '60 dias'],
+      disciplinaId: 'legislacao-municipal',
+      topicoRelacionado: 'Prazos Críticos da Lei 1.593/2015',
+      incidencia: 'ALTISSIMA',
+    },
+  ],
+};

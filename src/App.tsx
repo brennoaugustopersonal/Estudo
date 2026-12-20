@@ -1,56 +1,81 @@
-import React, { Suspense, lazy, useEffect, useState } from 'react';
+import React, { useState, useEffect, lazy, Suspense } from 'react';
 import { AppProvider, useApp } from './context/AppContext';
+import { useAuth } from './context/AuthContext';
+import { useCloudProgressSync } from './hooks/useCloudProgressSync';
 import { TopBar } from './components/TopBar';
-import { TutorChatModal } from './components/TutorChatModal';
-import { TokenIAModal } from './components/TokenIAModal';
+import { PerformanceDashboard } from './components/PerformanceDashboard';
+import { OfflineIndicator } from './components/OfflineIndicator';
 import { MedalIcon } from './components/MedalIcon';
-import { X } from 'lucide-react';
-import { limparRecargaLazy, prepararRecargaLazy, recargaLazyJaTentada } from './utils/navegacaoRecarga';
+import { LandingSalesPage } from './components/LandingSalesPage';
+import { AuthModal, type ModoAuthModal } from './components/AuthModal';
+import { PaywallScreen } from './components/PaywallScreen';
+import { AccountModal } from './components/AccountModal';
+import { AdminSubscribersModal } from './components/AdminSubscribersModal';
+import { useTheme } from './hooks/useTheme';
+import { X, Clock, Shield } from 'lucide-react';
 
-function lazyComRecarregamento<T extends React.ComponentType<object>>(
-  chave: string,
-  importar: () => Promise<{ default: T }>
-) {
-  return lazy(async (): Promise<{ default: T }> => {
-    try {
-      const modulo = await importar();
-      limparRecargaLazy(chave);
-      return modulo;
-    } catch (erro) {
-      if (!recargaLazyJaTentada(chave) && prepararRecargaLazy(chave)) {
-        window.location.reload();
-        return new Promise<{ default: T }>(() => {});
-      }
-      limparRecargaLazy(chave);
-      console.error(`Falha ao carregar módulo ${chave}:`, erro);
-      const FallbackModulo = () => (
-        <div role="alert" className="rounded-xl border border-amber-200 bg-amber-50 p-5 text-sm text-amber-900">
-          <strong>Não foi possível carregar esta seção.</strong>
-          <p className="mt-1">A versão do aplicativo foi atualizada ou a conexão falhou. Recarregue a página para continuar.</p>
-          <button type="button" onClick={() => window.location.reload()} className="mt-3 rounded-lg bg-indigo-600 px-3 py-1.5 text-xs font-bold text-white">
-            Recarregar agora
-          </button>
-        </div>
-      );
-      return { default: FallbackModulo as unknown as T };
-    }
-  });
-}
+// Carregamento sob demanda das views secundárias para reduzir bundle inicial
+const EditalMatrixView = lazy(() =>
+  import('./components/EditalMatrixView').then((m) => ({ default: m.EditalMatrixView }))
+);
+const LessonView = lazy(() =>
+  import('./components/LessonView').then((m) => ({ default: m.LessonView }))
+);
+const QuestionSolverView = lazy(() =>
+  import('./components/QuestionSolverView').then((m) => ({ default: m.QuestionSolverView }))
+);
+const SimuladoView = lazy(() =>
+  import('./components/SimuladoView').then((m) => ({ default: m.SimuladoView }))
+);
+const SpacedReviewView = lazy(() =>
+  import('./components/SpacedReviewView').then((m) => ({ default: m.SpacedReviewView }))
+);
+const BancaProfileView = lazy(() =>
+  import('./components/BancaProfileView').then((m) => ({ default: m.BancaProfileView }))
+);
+const ExamInventoryView = lazy(() =>
+  import('./components/ExamInventoryView').then((m) => ({ default: m.ExamInventoryView }))
+);
+const DiscursivaView = lazy(() =>
+  import('./components/DiscursivaView').then((m) => ({ default: m.DiscursivaView }))
+);
+const CadernoErrosView = lazy(() =>
+  import('./components/CadernoErrosView').then((m) => ({ default: m.CadernoErrosView }))
+);
+const JurisprudenciaView = lazy(() =>
+  import('./components/JurisprudenciaView').then((m) => ({ default: m.JurisprudenciaView }))
+);
+const TeoriaCompletaView = lazy(() =>
+  import('./components/TeoriaCompletaView').then((m) => ({ default: m.TeoriaCompletaView }))
+);
+const LeiSecaView = lazy(() =>
+  import('./components/LeiSecaView').then((m) => ({ default: m.LeiSecaView }))
+);
+const CronogramaTAFView = lazy(() =>
+  import('./components/CronogramaTAFView').then((m) => ({ default: m.CronogramaTAFView }))
+);
+const FlashcardsView = lazy(() =>
+  import('./components/FlashcardsView').then((m) => ({ default: m.FlashcardsView }))
+);
+const GlobalSearchModal = lazy(() =>
+  import('./components/GlobalSearchModal').then((m) => ({ default: m.GlobalSearchModal }))
+);
+const TutorChatModal = lazy(() =>
+  import('./components/TutorChatModal').then((m) => ({ default: m.TutorChatModal }))
+);
 
-const PerformanceDashboard = lazyComRecarregamento('PerformanceDashboard', () => import('./components/PerformanceDashboard').then((m) => ({ default: m.PerformanceDashboard })));
-const EditalMatrixView = lazyComRecarregamento('EditalMatrixView', () => import('./components/EditalMatrixView').then((m) => ({ default: m.EditalMatrixView })));
-const LessonView = lazyComRecarregamento('LessonView', () => import('./components/LessonView').then((m) => ({ default: m.LessonView })));
-const QuestionSolverView = lazyComRecarregamento('QuestionSolverView', () => import('./components/QuestionSolverView').then((m) => ({ default: m.QuestionSolverView })));
-const SimuladoView = lazyComRecarregamento('SimuladoView', () => import('./components/SimuladoView').then((m) => ({ default: m.SimuladoView })));
-const SpacedReviewView = lazyComRecarregamento('SpacedReviewView', () => import('./components/SpacedReviewView').then((m) => ({ default: m.SpacedReviewView })));
-const BancaProfileView = lazyComRecarregamento('BancaProfileView', () => import('./components/BancaProfileView').then((m) => ({ default: m.BancaProfileView })));
-const ExamInventoryView = lazyComRecarregamento('ExamInventoryView', () => import('./components/ExamInventoryView').then((m) => ({ default: m.ExamInventoryView })));
-const DiscursivaView = lazyComRecarregamento('DiscursivaView', () => import('./components/DiscursivaView').then((m) => ({ default: m.DiscursivaView })));
-const CadernoErrosView = lazyComRecarregamento('CadernoErrosView', () => import('./components/CadernoErrosView').then((m) => ({ default: m.CadernoErrosView })));
-const JurisprudenciaView = lazyComRecarregamento('JurisprudenciaView', () => import('./components/JurisprudenciaView').then((m) => ({ default: m.JurisprudenciaView })));
-const TeoriaCompletaView = lazyComRecarregamento('TeoriaCompletaView', () => import('./components/TeoriaCompletaView').then((m) => ({ default: m.TeoriaCompletaView })));
-const LeiSecaView = lazyComRecarregamento('LeiSecaView', () => import('./components/LeiSecaView').then((m) => ({ default: m.LeiSecaView })));
-const CronogramaTAFView = lazyComRecarregamento('CronogramaTAFView', () => import('./components/CronogramaTAFView').then((m) => ({ default: m.CronogramaTAFView })));
+const ViewSkeletonFallback: React.FC = () => (
+  <div className="space-y-4 animate-pulse" aria-busy="true" aria-label="Carregando módulo">
+    <div className="h-8 w-64 rounded-lg bg-slate-200 dark:bg-[#101016]" />
+    <div className="h-4 w-96 max-w-full rounded bg-slate-200/80 dark:bg-[#101016]" />
+    <div className="grid grid-cols-1 md:grid-cols-3 gap-4 pt-2">
+      <div className="h-28 rounded-xl bg-slate-200/70 dark:bg-[#0b0b0f]" />
+      <div className="h-28 rounded-xl bg-slate-200/70 dark:bg-[#0b0b0f]" />
+      <div className="h-28 rounded-xl bg-slate-200/70 dark:bg-[#0b0b0f]" />
+    </div>
+    <div className="h-64 rounded-xl bg-slate-200/60 dark:bg-[#0b0b0f]" />
+  </div>
+);
 
 const MainContent: React.FC = () => {
   const {
@@ -58,63 +83,105 @@ const MainContent: React.FC = () => {
     setAbaAtiva,
     notificacaoMedalhaRecente,
     fecharNotificacaoMedalha,
-    erroPersistencia,
   } = useApp();
+  const { statusAcesso, perfil, user, isAdmin } = useAuth();
+  const { statusSync, ultimaSyncIso } = useCloudProgressSync(true);
+
   const [tutorAberto, setTutorAberto] = useState(false);
+  const [buscaGlobalAberta, setBuscaGlobalAberta] = useState(false);
+  const [contaAberta, setContaAberta] = useState(false);
+  const [adminAberto, setAdminAberto] = useState(false);
+  const { darkMode, toggleTheme } = useTheme();
 
   useEffect(() => {
-    window.scrollTo(0, 0);
-  }, [abaAtiva]);
+    const onKeyDown = (e: KeyboardEvent) => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        setBuscaGlobalAberta((prev) => !prev);
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, []);
 
-  // Auto-dispensa a notificação de medalha após 6 segundos para não cobrir conteúdo.
-  useEffect(() => {
-    if (!notificacaoMedalhaRecente) return;
-    const temporizador = window.setTimeout(() => fecharNotificacaoMedalha(), 6000);
-    return () => window.clearTimeout(temporizador);
-  }, [notificacaoMedalhaRecente, fecharNotificacaoMedalha]);
+  const mostrarAvisoTrial =
+    !isAdmin && statusAcesso.estado === 'trialing' && statusAcesso.diasRestantesTrial <= 3;
+
+  const rotuloContaCurto =
+    perfil?.displayName?.split(' ')[0] ||
+    user?.displayName?.split(' ')[0] ||
+    'Conta';
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#F8FAFC]">
-      <TopBar aoAbrirTutor={() => setTutorAberto(true)} />
+    <div className="min-h-screen flex flex-col bg-[#F8FAFC] dark:bg-[#050506] transition-colors">
+      <TopBar
+        aoAbrirTutor={() => setTutorAberto(true)}
+        aoAbrirBuscaGlobal={() => setBuscaGlobalAberta(true)}
+        aoAbrirConta={() => setContaAberta(true)}
+        rotuloConta={rotuloContaCurto}
+        darkMode={darkMode}
+        aoAlternarTema={toggleTheme}
+      />
+      <OfflineIndicator />
+
+      {mostrarAvisoTrial && (
+        <div className="bg-amber-50 dark:bg-[#141008] border-b border-amber-200 dark:border-amber-900/40 px-4 py-2 text-xs text-amber-900 dark:text-[#fde68a]">
+          <div className="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
+            <span className="inline-flex items-center gap-1.5 font-medium">
+              <Clock className="w-3.5 h-3.5 text-amber-600 dark:text-[#facc15]" />
+              Restam{' '}
+              <strong className="font-mono tabular-nums">
+                {statusAcesso.diasRestantesTrial}
+              </strong>{' '}
+              {statusAcesso.diasRestantesTrial === 1 ? 'dia' : 'dias'} no seu teste grátis de 7 dias.
+            </span>
+            <button
+              type="button"
+              onClick={() => setContaAberta(true)}
+              className="font-bold text-orange-700 dark:text-[#f97316] hover:underline cursor-pointer"
+            >
+              Ver status da conta
+            </button>
+          </div>
+        </div>
+      )}
 
       <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8">
-        {erroPersistencia && (
-          <div role="alert" className="mb-4 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-800">
-            {erroPersistencia}
-          </div>
-        )}
-        <Suspense fallback={<div className="min-h-[70vh] py-16 text-center text-sm text-slate-500">Carregando módulo de estudo...</div>}>
-        {abaAtiva === 'dashboard' && <PerformanceDashboard />}
-        {abaAtiva === 'teoria' && <TeoriaCompletaView />}
-        {abaAtiva === 'lei-seca' && <LeiSecaView />}
-        {abaAtiva === 'cronograma' && <CronogramaTAFView />}
-        {abaAtiva === 'edital' && <EditalMatrixView />}
-        {abaAtiva === 'aulas' && <LessonView />}
-        {abaAtiva === 'questoes' && <QuestionSolverView />}
-        {abaAtiva === 'simulado' && <SimuladoView />}
-        {abaAtiva === 'revisao' && <SpacedReviewView />}
-        {abaAtiva === 'bancas' && <BancaProfileView />}
-        {abaAtiva === 'inventario' && <ExamInventoryView />}
-        {abaAtiva === 'discursiva' && <DiscursivaView />}
-        {abaAtiva === 'caderno-erros' && <CadernoErrosView />}
-        {abaAtiva === 'jurisprudencia' && <JurisprudenciaView />}
-        </Suspense>
+        <div key={abaAtiva} className="animate-fade-slide-up">
+          <Suspense fallback={<ViewSkeletonFallback />}>
+            {abaAtiva === 'dashboard' && <PerformanceDashboard />}
+            {abaAtiva === 'teoria' && <TeoriaCompletaView />}
+            {abaAtiva === 'lei-seca' && <LeiSecaView />}
+            {abaAtiva === 'cronograma' && <CronogramaTAFView />}
+            {abaAtiva === 'edital' && <EditalMatrixView />}
+            {abaAtiva === 'aulas' && <LessonView />}
+            {abaAtiva === 'questoes' && <QuestionSolverView />}
+            {abaAtiva === 'simulado' && <SimuladoView />}
+            {abaAtiva === 'revisao' && <SpacedReviewView />}
+            {abaAtiva === 'bancas' && <BancaProfileView />}
+            {abaAtiva === 'inventario' && <ExamInventoryView />}
+            {abaAtiva === 'discursiva' && <DiscursivaView />}
+            {abaAtiva === 'caderno-erros' && <CadernoErrosView />}
+            {abaAtiva === 'jurisprudencia' && <JurisprudenciaView />}
+            {abaAtiva === 'flashcards' && <FlashcardsView />}
+          </Suspense>
+        </div>
       </main>
 
       {/* Toast Notificação de Medalha Desbloqueada */}
       {notificacaoMedalhaRecente && (
-        <div className="fixed bottom-6 right-6 z-50 max-w-sm w-full bg-white border border-emerald-500 rounded-2xl p-4 shadow-2xl flex items-start gap-3 safe-area-bottom">
-          <div className="w-10 h-10 rounded-xl bg-amber-50 text-amber-600 border border-amber-300 flex items-center justify-center shrink-0">
+        <div className="fixed bottom-6 right-6 z-50 max-w-sm w-full bg-white dark:bg-[#121218] border border-emerald-500 rounded-2xl p-4 shadow-2xl flex items-start gap-3 animate-toast-enter">
+          <div className="w-10 h-10 rounded-xl bg-amber-50 dark:bg-amber-950/50 text-amber-600 dark:text-amber-300 border border-amber-300 dark:border-amber-700 flex items-center justify-center shrink-0">
             <MedalIcon nomeIcone={notificacaoMedalhaRecente.icone} desbloqueada={true} />
           </div>
           <div className="flex-1 min-w-0">
-            <span className="text-[10px] uppercase font-bold text-emerald-700 tracking-wider block">
+            <span className="text-[10px] uppercase font-bold text-emerald-700 dark:text-emerald-300 tracking-wider block">
               Nova Medalha Desbloqueada!
             </span>
-            <h4 className="font-bold text-slate-900 text-xs truncate">
+            <h4 className="font-bold text-slate-900 dark:text-[#e6e6eb] text-xs truncate">
               {notificacaoMedalhaRecente.titulo}
             </h4>
-            <p className="text-[11px] text-slate-500 mt-0.5">
+            <p className="text-[11px] text-slate-500 dark:text-[#9898a6] mt-0.5 tabular-nums">
               +{notificacaoMedalhaRecente.xpRecompensa} XP creditados à sua preparação.
             </p>
             <div className="mt-2 flex items-center gap-2">
@@ -123,13 +190,13 @@ const MainContent: React.FC = () => {
                   setAbaAtiva('dashboard');
                   fecharNotificacaoMedalha();
                 }}
-                className="px-2.5 py-1 text-[11px] font-bold text-white bg-indigo-600 rounded-md hover:bg-indigo-700"
+                className="px-2.5 py-1 text-[11px] font-bold text-white bg-slate-900 dark:bg-orange-600 rounded-md hover:bg-slate-800 dark:hover:bg-orange-500 cursor-pointer"
               >
                 Ver no Painel
               </button>
               <button
                 onClick={fecharNotificacaoMedalha}
-                className="px-2 py-1 text-[11px] text-slate-500 hover:text-slate-800"
+                className="px-2 py-1 text-[11px] text-slate-500 dark:text-[#9898a6] hover:text-slate-800 dark:hover:text-[#e6e6eb] cursor-pointer"
               >
                 Dispensar
               </button>
@@ -137,7 +204,7 @@ const MainContent: React.FC = () => {
           </div>
           <button
             onClick={fecharNotificacaoMedalha}
-            className="text-slate-500 hover:text-slate-600 p-0.5"
+            className="text-slate-400 hover:text-slate-600 dark:hover:text-[#e6e6eb] p-0.5 cursor-pointer"
             aria-label="Fechar notificação"
           >
             <X className="w-4 h-4" />
@@ -145,19 +212,45 @@ const MainContent: React.FC = () => {
         </div>
       )}
 
-      {/* Modal do Tutor IA */}
-      <TutorChatModal
-        aberto={tutorAberto}
-        aoFechar={() => setTutorAberto(false)}
+      {/* Modal do Tutor IA (lazy) */}
+      {tutorAberto && (
+        <Suspense fallback={null}>
+          <TutorChatModal
+            aberto={tutorAberto}
+            aoFechar={() => setTutorAberto(false)}
+          />
+        </Suspense>
+      )}
+
+      {/* Busca Global Rápida (Ctrl+K) (lazy) */}
+      {buscaGlobalAberta && (
+        <Suspense fallback={null}>
+          <GlobalSearchModal
+            aberto={buscaGlobalAberta}
+            aoFechar={() => setBuscaGlobalAberta(false)}
+          />
+        </Suspense>
+      )}
+
+      <AccountModal
+        aberto={contaAberta}
+        aoFechar={() => setContaAberta(false)}
+        aoAbrirAdmin={isAdmin ? () => setAdminAberto(true) : undefined}
+        statusSync={statusSync}
+        ultimaSyncIso={ultimaSyncIso}
       />
 
-      {/* Modal de token de acesso às rotas de IA (substitui o prompt() nativo) */}
-      <TokenIAModal />
+      {isAdmin && (
+        <AdminSubscribersModal
+          aberto={adminAberto}
+          aoFechar={() => setAdminAberto(false)}
+        />
+      )}
 
-      <footer className="border-t border-slate-200 bg-white py-6">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
+      <footer className="border-t border-slate-200 dark:border-[#1b1b22] bg-white dark:bg-[#0b0b0f] py-6">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500 dark:text-[#9898a6]">
           <div className="flex items-center gap-2">
-            <span className="font-semibold text-slate-700">MetaConcursos</span>
+            <span className="font-semibold text-slate-700 dark:text-[#e6e6eb]">MetaConcursos</span>
             <span aria-hidden="true">·</span>
             <span>Estudo baseado em evidências, editais e provas oficiais</span>
           </div>
@@ -165,19 +258,19 @@ const MainContent: React.FC = () => {
           <div className="flex items-center gap-4">
             <button
               onClick={() => setAbaAtiva('bancas')}
-              className="hover:text-slate-900 transition-colors"
+              className="hover:text-slate-900 dark:hover:text-[#e6e6eb] transition-colors cursor-pointer"
             >
               Perfil das Bancas
             </button>
             <button
               onClick={() => setAbaAtiva('discursiva')}
-              className="hover:text-slate-900 transition-colors"
+              className="hover:text-slate-900 dark:hover:text-[#e6e6eb] transition-colors cursor-pointer"
             >
               Laboratório Discursivo
             </button>
             <button
               onClick={() => setAbaAtiva('inventario')}
-              className="hover:text-slate-900 transition-colors"
+              className="hover:text-slate-900 dark:hover:text-[#e6e6eb] transition-colors cursor-pointer"
             >
               Catálogo de Provas
             </button>
@@ -189,6 +282,48 @@ const MainContent: React.FC = () => {
 };
 
 export default function App() {
+  const { user, authLoading, acessoLiberado, isAdmin } = useAuth();
+  const { darkMode, toggleTheme } = useTheme();
+  const [authModalAberto, setAuthModalAberto] = useState(false);
+  const [authModalModo, setAuthModalModo] = useState<ModoAuthModal>('cadastro');
+
+  if (authLoading) {
+    return (
+      <div className="min-h-screen bg-[#f8fafc] dark:bg-[#050506] flex flex-col items-center justify-center gap-3 text-slate-600 dark:text-[#9898a6]">
+        <span className="w-11 h-11 rounded-2xl bg-slate-900 dark:bg-orange-600 text-white flex items-center justify-center">
+          <Shield className="w-5 h-5 text-amber-300 dark:text-white" />
+        </span>
+        <span className="text-xs font-semibold tracking-wide">
+          Carregando MetaConcursos...
+        </span>
+      </div>
+    );
+  }
+
+  if (!user) {
+    return (
+      <>
+        <LandingSalesPage
+          darkMode={darkMode}
+          aoAlternarTema={toggleTheme}
+          aoAbrirAuth={(modo) => {
+            setAuthModalModo(modo);
+            setAuthModalAberto(true);
+          }}
+        />
+        <AuthModal
+          aberto={authModalAberto}
+          modoInicial={authModalModo}
+          aoFechar={() => setAuthModalAberto(false)}
+        />
+      </>
+    );
+  }
+
+  if (!acessoLiberado && !isAdmin) {
+    return <PaywallScreen />;
+  }
+
   return (
     <AppProvider>
       <MainContent />

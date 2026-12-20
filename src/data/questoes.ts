@@ -6,17 +6,29 @@ import { QUESTOES_EXPANSAO_AVANCADA } from './questoesExpansaoAvancada';
 import { QUESTOES_EXPANSAO_CARREIRAS_1 } from './questoesExpansaoCarreiras1';
 import { QUESTOES_EXPANSAO_CARREIRAS_2 } from './questoesExpansaoCarreiras2';
 import { QUESTOES_EXPANSAO_PF_PRF } from './questoesExpansaoPFPRF';
+import { QUESTOES_EXPANSAO_PCTO } from './questoesExpansaoPCTO';
+import { QUESTOES_EXPANSAO_LACUNAS } from './questoesExpansaoLacunas';
+import { QUESTOES_MILITARES } from './questoesMilitares';
+import { QUESTOES_SUTRAN_ENFERMAGEM } from './questoesSutranEnfermagem';
+import { QUESTOES_NACIONAIS, aplicarVinculoMatrizNacional } from './questoesNacionais';
 import { gerarBancoQuestoesMassivo } from '../utils/questionBankEngine';
-import { gerarQuestoesPcma2026 } from './questoesExpansaoPcma2026';
-import { gerarQuestoesCarreiras2026 } from './questoesExpansaoCarreiras2026';
-import { QUESTOES_REAIS_OFICIAIS } from './questoesReaisOficiais';
 
 function padronizarBancaExibicao(banca: string): string {
   const upper = banca.toUpperCase();
+  if (upper.includes('DECEX') && upper.includes('VUNESP')) return 'DECEx / VUNESP';
+  if (upper.includes('DECEX') || upper.includes('EXÉRCITO') || upper.includes('EXERCITO')) {
+    return 'DECEx / Exército';
+  }
+  if (upper.includes('DEPENS') || upper.includes('FAB')) return 'DEPENS / FAB';
+  if (upper.includes('CPESPM') || upper.includes('MARINHA')) return 'CPESPM / Marinha';
+  if (upper.includes('FUNDATEC')) return 'FUNDATEC';
+  if (upper.includes('SELECON')) return 'SELECON';
   if (upper.includes('CEBRASPE') || upper.includes('CESPE')) return 'CEBRASPE / CESPE';
   if (upper.includes('FSADU') || upper.includes('SOUSÂNDRADE') || upper.includes('SOUSANDRADE')) {
     return 'FSADU - Fundação Sousândrade';
   }
+  if (upper.includes('UEMA') || upper.includes('PAES')) return 'UEMA / PAES';
+  if (upper.includes('NUCEPE') || upper.includes('UESPI')) return 'NUCEPE / UESPI';
   if (upper.includes('FGV') || upper.includes('GETULIO')) return 'FGV';
   if (upper.includes('FCC') || upper.includes('CARLOS CHAGAS')) return 'FCC';
   if (upper.includes('VUNESP')) return 'VUNESP';
@@ -1995,7 +2007,7 @@ const QUESTOES_BASE_DATA: Questao[] = [
     estrategiaResolucao: 'Macete definitivo: PORquanto começa com POR (= PORque -> causa). CONquanto começa com CON (= CONcessão -> embora).',
     nivelDificuldade: 'Médio',
     statusLegislacao: 'VIGENTE',
-    fonteOficialUrl: 'https://conhecimento.fgv.br/sites/default/files/concursos/policia_civil_investigador_de_policia_caderno_01.pdf',
+    fonteOficialUrl: 'https://conhecimento.fgv.br/concursos/pcma12',
     fonteNome: 'Caderno Oficial FGV - Polícia Civil do Estado do Maranhão (2012)',
   },
 
@@ -2060,7 +2072,7 @@ const QUESTOES_BASE_DATA: Questao[] = [
     estrategiaResolucao: 'O bandido precisou da ajuda da vítima (senha/PIX)? É EXTORSÃO (Art. 158). Súmula 96 STJ: consuma-se mesmo sem receber o dinheiro!',
     nivelDificuldade: 'Difícil',
     statusLegislacao: 'VIGENTE',
-    fonteOficialUrl: 'https://conhecimento.fgv.br/sites/default/files/concursos/policia_civil_investigador_de_policia_caderno_01.pdf',
+    fonteOficialUrl: 'https://conhecimento.fgv.br/concursos/pcma12',
     fonteNome: 'Caderno Oficial FGV - Polícia Civil do Maranhão (adaptada ao PIX / Súmula 96 STJ)',
   },
 ];
@@ -2074,10 +2086,159 @@ const QUESTOES_CURADAS_BRUTAS: Questao[] = [
   ...QUESTOES_EXPANSAO_CARREIRAS_1,
   ...QUESTOES_EXPANSAO_CARREIRAS_2,
   ...QUESTOES_EXPANSAO_PF_PRF,
-  ...QUESTOES_REAIS_OFICIAIS,
-  ...gerarQuestoesPcma2026(),
-  ...gerarQuestoesCarreiras2026(),
+  ...QUESTOES_EXPANSAO_PCTO,
+  ...QUESTOES_EXPANSAO_LACUNAS,
+  ...QUESTOES_MILITARES,
+  ...QUESTOES_SUTRAN_ENFERMAGEM,
 ];
+
+const DISCIPLINAS_COMPARTILHADAS_PCTO = new Set([
+  'portugues',
+  'lingua-portuguesa',
+  'informatica',
+  'raciocinio-logico',
+  'constitucional',
+  'administrativo',
+  'dir-administrativo',
+  'penal',
+  'dir-penal',
+  'processo-penal',
+  'dir-processual-penal',
+  'contabilidade',
+  'estatistica',
+  'direitos-humanos',
+  'legislacao-especial',
+  'estatuto-pcto',
+  'geohistoria-tocantins',
+]);
+
+const DISCIPLINAS_COMPARTILHADAS_MILITARES = new Set([
+  'portugues',
+  'informatica',
+  'raciocinio-logico',
+  'constitucional',
+  'dir-administrativo',
+  'dir-penal',
+  'dir-processual-penal',
+  'direitos-humanos',
+  'legislacao-especial',
+  'direito-militar',
+]);
+
+const NOVAS_MILITARES_IDS = [
+  'cfo-pmma',
+  'cbmma-soldado',
+  'pmto-soldado',
+  'pmpi-soldado',
+  'pmce-soldado',
+] as const;
+
+const TEMPLATES_ESTRATEGIA = [
+  (disc: string, top: string) =>
+    `Isole o comando central de ${top} (${disc}), destaque palavras de exceção ("salvo", "exceto", "apenas") e elimine alternativas com extremos absolutos.`,
+  (disc: string, top: string) =>
+    `Confronte cada item com a regra literal e o entendimento sumulado de ${top} em ${disc}, validando sujeito, prazo e requisito cumulativo antes de marcar.`,
+  (disc: string, top: string) =>
+    `Em ${disc}, mapeie primeiro a premissa correta de ${top} no enunciado; descarte opções que misturem institutos afins ou invertam causa e consequência.`,
+  (disc: string, top: string) =>
+    `Aplique a técnica de leitura ativa em ${top} (${disc}): sublinhe o núcleo jurídico/técnico cobrado e compare com as exceções clássicas da banca.`,
+];
+
+const TEMPLATES_ARMADILHA = [
+  (disc: string, top: string) =>
+    `Armadilha frequente em ${disc}: trocar o requisito legal ou técnico de ${top} por termo absoluto ("sempre", "nunca", "independe") ou omitir exceção expressa.`,
+  (disc: string, top: string) =>
+    `Cuidado com a inversão conceitual em ${top} (${disc}): a banca costuma substituir prazos, quóruns ou competências por valores de institutos vizinhos.`,
+  (disc: string, top: string) =>
+    `Pegadinha clássica de ${top}: misturar regra geral revogada com redação vigente ou estender hipótese restrita de ${disc} para situações não autorizadas.`,
+  (disc: string, top: string) =>
+    `Atenção em ${disc}: enunciados sobre ${top} costumam mesclar uma metade verdadeira com um detalhe final falso para induzir marcação apressada.`,
+];
+
+function hashDeterministico(str: string): number {
+  let h = 2166136261;
+  for (let i = 0; i < str.length; i++) {
+    h ^= str.charCodeAt(i);
+    h = Math.imul(h, 16777619);
+  }
+  return Math.abs(h);
+}
+
+function enriquecerQuestao(q: Questao): Questao {
+  const canon = DISCIPLINA_CANONICA[q.disciplinaId];
+  const disciplinaId = canon ? canon.id : q.disciplinaId;
+  const disciplinaNome = canon ? canon.nome : q.disciplinaNome;
+  const topicoNome = q.topicoNome || disciplinaNome;
+  const h = hashDeterministico(q.id);
+
+  let explicacao = (q.explicacao || '').trim();
+  if (explicacao.length < 150) {
+    const conceito = q.conceitoChave ? `Conceito-chave: ${q.conceitoChave}. ` : '';
+    explicacao = `${explicacao} ${conceito}Na prática de prova (${disciplinaNome} — ${topicoNome}), confirme o fundamento vigente e descarte alternativas que contrariem exceções expressas ou jurisprudência consolidada.`.trim();
+  }
+
+  let estrategiaResolucao = (q.estrategiaResolucao || '').trim();
+  if (estrategiaResolucao.length < 55) {
+    const extra = TEMPLATES_ESTRATEGIA[h % TEMPLATES_ESTRATEGIA.length](disciplinaNome, topicoNome);
+    estrategiaResolucao = estrategiaResolucao ? `${estrategiaResolucao} ${extra}` : extra;
+  }
+
+  let armadilhaIdentificada = (q.armadilhaIdentificada || '').trim();
+  if (armadilhaIdentificada.length < 55) {
+    const extra = TEMPLATES_ARMADILHA[(h >>> 3) % TEMPLATES_ARMADILHA.length](disciplinaNome, topicoNome);
+    armadilhaIdentificada = armadilhaIdentificada ? `${armadilhaIdentificada} ${extra}` : extra;
+  }
+
+  const alvoSet = new Set(q.concursoAlvo);
+  if (DISCIPLINAS_COMPARTILHADAS_PCTO.has(disciplinaId)) {
+    alvoSet.add('pcto-investigador');
+  }
+  if (DISCIPLINAS_COMPARTILHADAS_MILITARES.has(disciplinaId)) {
+    for (const mil of NOVAS_MILITARES_IDS) alvoSet.add(mil);
+  }
+  if (disciplinaId === 'geohistoria-imperatriz') {
+    alvoSet.add('cfo-pmma');
+    alvoSet.add('cbmma-soldado');
+  }
+  if (disciplinaId === 'geohistoria-tocantins') {
+    alvoSet.add('pmto-soldado');
+  }
+  const DISCIPLINAS_SUTRAN = new Set([
+    'portugues',
+    'constitucional',
+    'dir-administrativo',
+    'raciocinio-logico',
+    'informatica',
+    'geohistoria-imperatriz',
+    'legislacao-imperatriz',
+    'ctb-especifica',
+    'contran-mbft',
+  ]);
+  if (DISCIPLINAS_SUTRAN.has(disciplinaId)) {
+    alvoSet.add('detran-sutran');
+  }
+  const DISCIPLINAS_TEC_ENF = new Set([
+    'portugues',
+    'informatica',
+    'geohistoria-imperatriz',
+    'legislacao-imperatriz',
+  ]);
+  if (DISCIPLINAS_TEC_ENF.has(disciplinaId)) {
+    alvoSet.add('tec-enfermagem-imperatriz');
+  }
+  const concursoAlvo = Array.from(alvoSet);
+
+  return {
+    ...q,
+    banca: padronizarBancaExibicao(q.banca),
+    disciplinaId,
+    disciplinaNome,
+    concursoAlvo,
+    explicacao,
+    estrategiaResolucao,
+    armadilhaIdentificada,
+  };
+}
 
 const IDS_CURADOS = new Set(QUESTOES_CURADAS_BRUTAS.map((q) => q.id));
 const ENUNCIADOS_CURADOS = new Set(
@@ -2091,35 +2252,13 @@ const ENUNCIADOS_CURADOS = new Set(
   )
 );
 
-const IDS_REAIS_VERIFICADOS = new Set(QUESTOES_REAIS_OFICIAIS.map((q) => q.id));
-
-export const QUESTOES_DATA: Questao[] = [
-  ...QUESTOES_CURADAS_BRUTAS,
-  ...gerarBancoQuestoesMassivo(IDS_CURADOS, ENUNCIADOS_CURADOS),
-].map((q) => {
-  const canon = DISCIPLINA_CANONICA[q.disciplinaId];
-  const canonico = {
-    ...q,
-    banca: padronizarBancaExibicao(q.banca),
-    disciplinaId: canon ? canon.id : q.disciplinaId,
-    disciplinaNome: canon ? canon.nome : q.disciplinaNome,
-  };
-
-  if (canonico.tipo === 'REAL' && !IDS_REAIS_VERIFICADOS.has(canonico.id)) {
-    return {
-      ...canonico,
-      tipo: 'ADAPTADA',
-      notaAdaptacao:
-        canonico.notaAdaptacao ||
-        'Item legado preservado como adaptação/inspiração de prova porque o enunciado e o gabarito não foram revalidados integralmente contra caderno oficial público.',
-      fonteNome: canonico.fonteNome.startsWith('[ADAPTADA]')
-        ? canonico.fonteNome
-        : `[ADAPTADA] ${canonico.fonteNome}`,
-    };
-  }
-
-  return canonico;
-});
+export const QUESTOES_DATA: Questao[] = aplicarVinculoMatrizNacional(
+  [
+    ...QUESTOES_CURADAS_BRUTAS,
+    ...QUESTOES_NACIONAIS,
+    ...gerarBancoQuestoesMassivo(IDS_CURADOS, ENUNCIADOS_CURADOS),
+  ].map(enriquecerQuestao)
+);
 
 
 
