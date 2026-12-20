@@ -1,9 +1,9 @@
-import React, { useState, useEffect, useMemo } from 'react';
+import React, { useState, useEffect, useMemo, useRef } from 'react';
 import { useApp } from '../context/AppContext';
 import { CADERNOS_COMPLETOS_DATA } from '../data/cadernosLongosData';
 import { CadernoCompletoOficial } from '../types/autonomy';
 import {
-  calcularResultadoSimulado,
+  avaliarSimulado,
   calcularDesempenhoPorDisciplina,
   ResultadoSimuladoCalculado,
 } from '../utils/scoring';
@@ -30,7 +30,7 @@ interface CadernoLongoPlayerProps {
 }
 
 export const CadernoLongoPlayer: React.FC<CadernoLongoPlayerProps> = ({ cadernoInicialId }) => {
-  const { concursoAtivo, registrarTentativa, registrarSimuladoConcluido } = useApp();
+  const { concursoAtivo, registrarResultadoSimulado } = useApp();
 
   const cadernosOrdenados = useMemo(() => {
     return [...CADERNOS_COMPLETOS_DATA].sort((a, b) => {
@@ -52,8 +52,17 @@ export const CadernoLongoPlayer: React.FC<CadernoLongoPlayerProps> = ({ cadernoI
   const [finalizado, setFinalizado] = useState(false);
   const [resultado, setResultado] = useState<ResultadoSimuladoCalculado | null>(null);
   const [textoMobileAberto, setTextoMobileAberto] = useState(true);
+  const temposPorQuestao = useRef<Record<string, number>>({});
+  const questaoAtualId = useRef<string | undefined>(undefined);
+  const entregue = useRef(false);
+
+  useEffect(() => {
+    questaoAtualId.current = cadernoAtivo?.questoes[indiceAtual]?.id;
+  }, [cadernoAtivo, indiceAtual]);
 
   const iniciarCaderno = (caderno: CadernoCompletoOficial) => {
+    entregue.current = false;
+    temposPorQuestao.current = {};
     setCadernoAtivo(caderno);
     setIndiceAtual(0);
     setRespostas({});
@@ -77,50 +86,34 @@ export const CadernoLongoPlayer: React.FC<CadernoLongoPlayerProps> = ({ cadernoI
   useEffect(() => {
     if (!cadernoAtivo || finalizado) return;
     const timer = setInterval(() => {
+      const id = questaoAtualId.current;
+      if (id) temposPorQuestao.current[id] = (temposPorQuestao.current[id] ?? 0) + 1;
       setTempoRestanteSeg((prev) => (prev <= 1 ? 0 : prev - 1));
     }, 1000);
     return () => clearInterval(timer);
   }, [cadernoAtivo, finalizado]);
 
   const finalizarCaderno = () => {
-    if (!cadernoAtivo) return;
-    const itens = cadernoAtivo.questoes.map((q) => ({
-      questaoId: q.id,
-      respostaUsuario: respostas[q.id] || '',
-      gabaritoOficial: q.gabaritoOficial,
-      foiAnulada: q.foiAnulada,
-      peso: 1,
-    }));
-
-    const corte = Math.ceil((cadernoAtivo.questoes.length * cadernoAtivo.notaCortePercentual) / 100);
-    const res = calcularResultadoSimulado(itens, {
-      temPenalizacaoErro: cadernoAtivo.fatorPenalidade > 0,
-      fatorPenalizacao: cadernoAtivo.fatorPenalidade,
-      notaMinimaAprovacao: corte,
-      pontuacaoMaxima: cadernoAtivo.questoes.length,
+    if (!cadernoAtivo || entregue.current) return;
+    const { questoes, fatorPenalidade, notaCortePercentual, blocos } = cadernoAtivo;
+    const { resultado, entradas } = avaliarSimulado(questoes, respostas, temposPorQuestao.current, {
+      temPenalizacaoErro: fatorPenalidade > 0,
+      fatorPenalizacao: fatorPenalidade,
+      notaMinimaAprovacao: Math.ceil((questoes.length * notaCortePercentual) / 100),
+      pontuacaoMaxima: questoes.length,
+      blocos,
     });
-
-    setResultado(res);
+    if (entradas.length > 0) {
+      registrarResultadoSimulado({
+        entradas,
+        aprovado: resultado.aprovado,
+        titulo: cadernoAtivo.titulo,
+        pontosLiquidos: resultado.pontosLiquidos,
+      });
+    }
+    entregue.current = true;
+    setResultado(resultado);
     setFinalizado(true);
-
-    const gasto = Math.max(1, cadernoAtivo.duracaoMinutos * 60 - tempoRestanteSeg);
-    cadernoAtivo.questoes.forEach((q) => {
-      const r = respostas[q.id];
-      if (r) {
-        registrarTentativa(
-          q,
-          r,
-          Math.max(5, Math.round(gasto / Math.max(1, cadernoAtivo.questoes.length))),
-          'MEDIA'
-        );
-      }
-    });
-
-    registrarSimuladoConcluido({
-      aprovado: res.aprovado,
-      titulo: cadernoAtivo.titulo,
-      pontosLiquidos: res.pontosLiquidos,
-    });
   };
 
   // Tela de Catálogo dos 7 Cadernos Completos com Textos Longos
@@ -140,7 +133,7 @@ export const CadernoLongoPlayer: React.FC<CadernoLongoPlayerProps> = ({ cadernoI
             </p>
           </div>
           <span className="text-xs font-mono font-semibold text-slate-600 shrink-0">
-            {cadernosOrdenados.length} cadernos oficiais prontos
+            {cadernosOrdenados.length} cadernos de treino
           </span>
         </div>
 
@@ -322,38 +315,27 @@ export const CadernoLongoPlayer: React.FC<CadernoLongoPlayerProps> = ({ cadernoI
 
           {/* Desempenho por Bloco (ex.: PF Blocos I, II e III) */}
           <div className="space-y-2">
+            <p className="text-xs text-slate-700">
+              {resultado.totalEmBranco} em branco. {resultado.mensagemCriterio}
+            </p>
             <h3 className="text-xs font-bold text-slate-800 uppercase tracking-wider">
               Desempenho por Bloco da Prova
             </h3>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
-              {cadernoAtivo.blocos.map((bloco) => {
-                const qsBloco = cadernoAtivo.questoes.filter((q) => bloco.questoesIds.includes(q.id));
-                let acertosB = 0;
-                let errosB = 0;
-                qsBloco.forEach((q) => {
-                  const r = respostas[q.id];
-                  if (!r) return;
-                  if (r.toUpperCase() === q.gabaritoOficial.toUpperCase()) acertosB += 1;
-                  else errosB += 1;
-                });
-                const liqB = Math.max(0, acertosB - errosB * cadernoAtivo.fatorPenalidade);
-                const atingiuMin = bloco.notaMinimaBloco ? liqB >= bloco.notaMinimaBloco : true;
-
-                return (
+              {resultado.blocos.map((bloco) => (
                   <div key={bloco.id} className="p-3.5 rounded-lg border border-slate-200 bg-slate-50 space-y-1">
                     <strong className="text-slate-900 block">{bloco.nome}</strong>
                     <span className="text-[11px] text-slate-500 block">{bloco.descricao}</span>
                     <div className="flex items-center justify-between pt-1.5 font-mono tabular-nums">
                       <span className="font-bold text-slate-900">
-                        {liqB.toFixed(1)}/{qsBloco.length} pts
+                        {bloco.pontosLiquidos.toFixed(1)}/{bloco.totalQuestoes} pts
                       </span>
-                      <span className={atingiuMin ? 'text-emerald-700 font-bold' : 'text-rose-700 font-bold'}>
-                        {atingiuMin ? '● OK' : `■ Mín. ${bloco.notaMinimaBloco}`}
+                      <span className={bloco.atingiuMinimo ? 'text-emerald-700 font-bold' : 'text-rose-700 font-bold'}>
+                        {bloco.atingiuMinimo ? '● OK' : `■ Mín. ${bloco.notaMinimaBloco}`}
                       </span>
                     </div>
                   </div>
-                );
-              })}
+              ))}
             </div>
           </div>
 
@@ -423,7 +405,7 @@ export const CadernoLongoPlayer: React.FC<CadernoLongoPlayerProps> = ({ cadernoI
                       !resp ? 'text-slate-500' : acertou ? 'text-emerald-700' : 'text-rose-700'
                     }`}
                   >
-                    {!resp ? (
+                    {q.foiAnulada ? 'Anulada (+1)' : !resp ? (
                       'Em Branco'
                     ) : acertou ? (
                       <>

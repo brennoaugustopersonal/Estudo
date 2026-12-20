@@ -1,0 +1,155 @@
+import assert from 'node:assert/strict';
+import test from 'node:test';
+import { CADERNOS_COMPLETOS_DATA } from '../data/cadernosLongosData';
+import { CONCURSOS_DATA } from '../data/concursos';
+import { criarFiltroPerfilProva, montarSimuladoAdaptativo } from './adaptiveSimulado';
+import { calcularRaioXPosSimulado } from './simuladoQuestoesIntelligence';
+import { avaliarSimulado, calcularCorteProporcional, calcularResultadoSimulado } from './scoring';
+
+const pcma = CADERNOS_COMPLETOS_DATA.find(c => c.concursoId === 'pcma-investigador')!;
+const pf = CONCURSOS_DATA.find(c => c.id === 'pf-agente')!;
+
+test('o adaptativo da PF restringe banca, formato, concurso e disciplina, inclusive na reposição', () => {
+  const q = {
+    ...pcma.questoes[0],
+    id: 'ce',
+    banca: 'CESPE',
+    concursoAlvo: [pf.id],
+    disciplinaId: pf.disciplinas[0].id,
+    disciplinaNome: pf.disciplinas[0].nome,
+    formato: 'CERTO_ERRADO' as const,
+    alternativas: ['C', 'E'].map(letra => ({ letra, texto: letra })),
+    gabaritoOficial: 'E',
+  };
+  const resultado = montarSimuladoAdaptativo({
+    concurso: pf,
+    tentativas: [],
+    totalDesejado: 3,
+    questoes: [
+      q, q,
+      { ...q, id: 'outro', concursoAlvo: [pcma.concursoId] },
+      { ...q, id: 'formato', formato: 'MULTIPLA_ESCOLHA' },
+      { ...q, id: 'banca', banca: 'FGV' },
+      { ...q, id: 'fora', disciplinaId: 'fora', disciplinaNome: 'Outro edital' },
+      { ...q, id: 'anulada', foiAnulada: true },
+    ],
+  });
+  assert.deepEqual(resultado.questoes, [q]);
+  assert.match(resultado.aviso!, /1 de 3/);
+  assert.equal(resultado.distribuicao.reduce((n, d) => n + d.cotaQuestoes, 0), 1);
+  assert.equal(resultado.fatorPenalidadeSugerido, 1);
+});
+
+test('o adaptativo não volta ao banco geral quando o perfil não tem itens', () => {
+  const resultado = montarSimuladoAdaptativo({
+    concurso: pf,
+    questoes: pcma.questoes,
+    tentativas: [],
+    totalDesejado: 30,
+  });
+  assert.deepEqual(resultado.questoes, []);
+  assert.match(resultado.aviso!, /0 de 30/);
+  assert.ok(resultado.distribuicao.every(d => d.cotaQuestoes === 0));
+});
+
+test('o perfil diferencia A–E de A–D mesmo sob a mesma banca e sem penalidade', () => {
+  const pcto = CONCURSOS_DATA.find(c => c.id === 'pcto-investigador')!;
+  const item = {
+    ...pcma.questoes[0],
+    concursoAlvo: [pcto.id],
+    banca: pcto.banca,
+    formato: 'MULTIPLA_ESCOLHA' as const,
+    alternativas: [...'ABCDE'].map(letra => ({ letra, texto: letra })),
+    gabaritoOficial: 'A',
+  };
+  const quatro = { ...item, alternativas: item.alternativas.slice(0, 4) };
+  const aceitaQuatro = criarFiltroPerfilProva({ ...pcto, formatoProva: 'Múltipla Escolha (A, B, C, D)' });
+  assert.ok(criarFiltroPerfilProva(pcto)(item));
+  assert.ok(!criarFiltroPerfilProva(pcto)(quatro));
+  assert.ok(!aceitaQuatro(item));
+  assert.ok(aceitaQuatro(quatro));
+  assert.ok(!aceitaQuatro({ ...quatro, gabaritoOficial: 'E' }));
+});
+
+test('a escala do simulado usa a pontuação máxima do edital e arredonda para cima', () => {
+  const prf = CONCURSOS_DATA.find(c => c.id === 'prf-policial')!;
+  const transito = CONCURSOS_DATA.find(c => c.id === 'transito-nacional')!;
+  assert.equal(calcularCorteProporcional(30, pf.regrasPontuacao), 12);
+  assert.equal(calcularCorteProporcional(30, prf.regrasPontuacao), 13);
+  assert.equal(calcularCorteProporcional(30, transito.regrasPontuacao), 18);
+});
+
+test('PCMA exige o mínimo do primeiro bloco mesmo com 17 acertos no segundo', () => {
+  const primeiro = pcma.blocos[0];
+  const respostas = Object.fromEntries(pcma.questoes
+    .filter(q => !primeiro.questoesIds.includes(q.id))
+    .map(q => [q.id, q.gabaritoOficial]));
+  const regras = {
+    temPenalizacaoErro: pcma.fatorPenalidade > 0,
+    fatorPenalizacao: pcma.fatorPenalidade,
+    notaMinimaAprovacao: Math.ceil(pcma.notaCortePercentual * pcma.questoes.length / 100),
+    pontuacaoMaxima: pcma.questoes.length,
+    blocos: pcma.blocos,
+  };
+  const { resultado, entradas } = avaliarSimulado(pcma.questoes, respostas, {}, regras);
+  assert.equal(resultado.pontosLiquidos, 17);
+  assert.equal(resultado.totalEmBranco, 5);
+  assert.equal(entradas.length, 17);
+  assert.equal(resultado.blocos[0].atingiuMinimo, false);
+  assert.equal(resultado.aprovado, false);
+  assert.ok(resultado.mensagemCriterio.includes(primeiro.nome));
+
+  for (const q of pcma.questoes.filter(q => primeiro.questoesIds.includes(q.id)).slice(0, 2)) {
+    respostas[q.id] = q.gabaritoOficial;
+  }
+  assert.equal(avaliarSimulado(pcma.questoes, respostas, {}, regras).resultado.aprovado, true);
+});
+
+test('o lote mantém as dez respostas e tempos reais, sem registrar brancos ou anuladas', () => {
+  const questoes = pcma.questoes.slice(0, 12);
+  questoes[10] = { ...questoes[10], foiAnulada: true };
+  const respostas = Object.fromEntries(questoes.slice(0, 11).map(q => [q.id, q.gabaritoOficial]));
+  respostas[questoes[11].id] = '  ';
+  const tempos = Object.fromEntries(questoes.map((q, i) => [q.id, i + 3]));
+  const { entradas } = avaliarSimulado(questoes, respostas, tempos, pf.regrasPontuacao);
+  assert.equal(entradas.length, 10);
+  entradas.forEach((entrada, i) => {
+    assert.equal(entrada.questao, questoes[i]);
+    assert.equal(entrada.respostaUsuario, questoes[i].gabaritoOficial);
+    assert.equal(entrada.tempoSegundos, i + 3);
+    assert.equal(entrada.confianca, 'MEDIA');
+  });
+  assert.deepEqual(avaliarSimulado(questoes, {}, {}, pf.regrasPontuacao).entradas, []);
+});
+
+test('o Raio-X usa somente as respondidas na taxa de acerto e ignora anulações', () => {
+  const q = pcma.questoes[0];
+  const itens = [q, { ...q, id: 'erro' }, { ...q, id: 'branco' }, { ...q, id: 'nula', foiAnulada: true }];
+  const respostas = { [q.id]: q.gabaritoOficial, erro: 'X', nula: 'X' };
+  const raio = calcularRaioXPosSimulado(itens, respostas, {});
+  assert.equal(raio.disciplinasCriticas[0].taxaAcerto, 50);
+  assert.equal(raio.disciplinasCriticas[0].erros, 1);
+  assert.equal(raio.disciplinasCriticas[0].emBranco, 1);
+  const { entradas } = avaliarSimulado(itens, respostas, {}, pf.regrasPontuacao);
+  assert.deepEqual(entradas.map(e => e.respostaUsuario), [q.gabaritoOficial, 'X']);
+});
+
+test('a PF penaliza erros em C/E, preserva brancos e atribui o ponto de anulação', () => {
+  const resultado = calcularResultadoSimulado([
+    { questaoId: '1', respostaUsuario: 'C', gabaritoOficial: 'C' },
+    { questaoId: '2', respostaUsuario: 'C', gabaritoOficial: 'E' },
+    { questaoId: '3', respostaUsuario: '', gabaritoOficial: 'C' },
+    { questaoId: '4', respostaUsuario: 'E', gabaritoOficial: 'C', foiAnulada: true },
+  ], pf.regrasPontuacao);
+  assert.equal(resultado.pontosLiquidos, 1);
+  assert.equal(resultado.totalEmBranco, 1);
+  assert.equal(resultado.totalErros, 1);
+  assert.equal(resultado.totalAnuladas, 1);
+});
+
+test('o Raio-X não sugere recuperação nem elogia uma entrega em branco', () => {
+  const raio = calcularRaioXPosSimulado(pcma.questoes, {}, {});
+  assert.deepEqual(raio.disciplinasCriticas, []);
+  assert.match(raio.veredito, /branco/i);
+  assert.equal(raio.tempoMedioErrosSeg, null);
+});
