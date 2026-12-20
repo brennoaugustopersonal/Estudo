@@ -143,6 +143,62 @@ const QUADROS_POR_AREA: Record<string, QuadroComparativoItem[]> = {
         'Propriamente militar só existe no CPM e só pode ser praticado por militar (ex.: deserção); Impropriamente militar tem previsão também no CP comum.',
     },
   ],
+  fisica: [
+    {
+      conceitoA: 'Velocidade Média (Δs/Δt)',
+      conceitoB: 'Aceleração Média (Δv/Δt)',
+      diferencaChave:
+        'Velocidade mede a variação da posição no tempo (m/s ou km/h); Aceleração mede a variação da velocidade no tempo (m/s²).',
+    },
+    {
+      conceitoA: 'Peso (Força = m·g)',
+      conceitoB: 'Massa (kg)',
+      diferencaChave:
+        'Massa é constante em qualquer lugar; Peso é uma força vetorial que depende da gravidade local e é medida em Newtons (N).',
+    },
+  ],
+  transito: [
+    {
+      conceitoA: 'Medida Administrativa',
+      conceitoB: 'Penalidade de Trânsito',
+      diferencaChave:
+        'Medidas administrativas (retenção, remoção, recolhimento) têm caráter imediato e complementar; Penalidades (multa, suspensão, cassação) dependem de processo administrativo.',
+    },
+    {
+      conceitoA: 'Parada',
+      conceitoB: 'Estacionamento',
+      diferencaChave:
+        'Parada é a imobilização estritamente necessária para embarque/desembarque; Estacionamento é a imobilização por tempo superior a esse fim.',
+    },
+  ],
+  contabilidade: [
+    {
+      conceitoA: 'Regime de Competência',
+      conceitoB: 'Regime de Caixa',
+      diferencaChave:
+        'Na Competência, receitas e despesas são reconhecidas no fato gerador; no Caixa, apenas quando há efetivo recebimento ou pagamento.',
+    },
+    {
+      conceitoA: 'Despesa',
+      conceitoB: 'Custo',
+      diferencaChave:
+        'Custo é o gasto ligado diretamente à produção/prestação do serviço; Despesa refere-se aos gastos administrativos ou comerciais para gerar receita.',
+    },
+  ],
+  geral: [
+    {
+      conceitoA: 'Regra Geral do Tópico',
+      conceitoB: 'Exceção Expressa',
+      diferencaChave:
+        'Bancas de alto nível raramente cobram apenas a definição pura: elas testam se você reconhece os limites e exceções que invertem o gabarito.',
+    },
+    {
+      conceitoA: 'Termo Restritivo ("somente", "sempre")',
+      conceitoB: 'Termo Relativo ("em regra", "salvo")',
+      diferencaChave:
+        'Advérbios absolutistas tendem a invalidar assertivas quando há exceção prevista; expressões de ressalva geralmente preservam a correção.',
+    },
+  ],
 };
 
 function detectarAreaModulo(moduloId: string, titulo: string): string {
@@ -155,12 +211,18 @@ function detectarAreaModulo(moduloId: string, titulo: string): string {
   if (texto.includes('constitucional')) return 'constitucional';
   if (texto.includes('administrativo')) return 'administrativo';
   if (texto.includes('penal') || texto.includes('processo') || texto.includes('criminal')) return 'penal';
+  if (texto.includes('fisica') || texto.includes('cinematica') || texto.includes('dinamica') || texto.includes('mecanica'))
+    return 'fisica';
+  if (texto.includes('transito') || texto.includes('ctb') || texto.includes('contran') || texto.includes('rodoviaria'))
+    return 'transito';
+  if (texto.includes('contabilidade') || texto.includes('balanco') || texto.includes('patrimonio'))
+    return 'contabilidade';
   if (texto.includes('raciocinio') || texto.includes('logico') || texto.includes('matematica')) return 'rlm';
   if (texto.includes('informatica') || texto.includes('ti-') || texto.includes('seguranca-da-informacao'))
     return 'informatica';
   if (texto.includes('militar') || texto.includes('estatuto') || texto.includes('esa') || texto.includes('eear'))
     return 'militar';
-  return 'administrativo';
+  return 'geral';
 }
 
 export function gerarCamadasDidaticasTopico(
