@@ -2,12 +2,22 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import { CADERNOS_COMPLETOS_DATA } from '../data/cadernosLongosData';
 import { CONCURSOS_DATA } from '../data/concursos';
+import { QUESTOES_DATA } from '../data/questoes';
 import { criarFiltroPerfilProva, montarSimuladoAdaptativo } from './adaptiveSimulado';
 import { calcularRaioXPosSimulado } from './simuladoQuestoesIntelligence';
 import { avaliarSimulado, calcularCorteProporcional, calcularResultadoSimulado } from './scoring';
 
 const pcma = CADERNOS_COMPLETOS_DATA.find(c => c.concursoId === 'pcma-investigador')!;
 const pf = CONCURSOS_DATA.find(c => c.id === 'pf-agente')!;
+
+test('PM-PI: aceita as disciplinas vinculadas no edital mesmo com nomes diferentes', () => {
+  const concurso = CONCURSOS_DATA.find(c => c.id === 'pmpi-soldado')!;
+  const questoes = QUESTOES_DATA.filter(criarFiltroPerfilProva(concurso)).filter(q =>
+    ['matematica-militar', 'direito-militar-estadual', 'geohistoria-militar'].includes(q.disciplinaId));
+  assert.ok(questoes.length >= 4);
+  const resultado = montarSimuladoAdaptativo({ concurso, questoes, tentativas: [], totalDesejado: questoes.length });
+  assert.deepEqual(new Set(resultado.questoes.map(q => q.id)), new Set(questoes.map(q => q.id)));
+});
 
 test('o adaptativo da PF restringe banca, formato, concurso e disciplina, inclusive na reposição', () => {
   const q = {

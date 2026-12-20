@@ -1,5 +1,6 @@
 import type { Concurso, Questao, TentativaRegistro } from '../types';
 import { normalizarNomeBanca } from './examClipper';
+import { disciplinasDeTreino } from './editalLinks';
 
 export interface PesoDisciplinaAdaptativo {
   disciplinaId: string;
@@ -116,6 +117,7 @@ function alocarCotasMaiorResto(scores: number[], total: number): number[] {
 function agruparPorDisciplina(concurso: Concurso, questoes: Questao[]) {
   const disciplinas = concurso.disciplinas.map(d => ({
     id: d.id,
+    treino: disciplinasDeTreino(concurso.id, d),
     nomeNorm: normalizarTexto(d.nome),
     idNorm: normalizarTexto(d.id),
   }));
@@ -128,7 +130,8 @@ function agruparPorDisciplina(concurso: Concurso, questoes: Questao[]) {
     if (!porDisciplina.has(id)) {
       const chave = JSON.stringify([q.disciplinaId, q.disciplinaNome]);
       if (!aliases.has(chave)) {
-        const disc = disciplinas.find(d => questaoPertenceDisciplina(q, d.id, d.nomeNorm, d.idNorm));
+        const disc = disciplinas.find(d => d.treino.has(q.disciplinaId))
+          ?? disciplinas.find(d => questaoPertenceDisciplina(q, d.id, d.nomeNorm, d.idNorm));
         aliases.set(chave, disc?.id);
       }
       id = aliases.get(chave);
