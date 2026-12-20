@@ -43,9 +43,9 @@ function reconciliarLista(remota: string[], local: string[], anterior: string[],
   ])].slice(0, limite);
 }
 
-export function reconciliarProgresso(remoto: ProgressoCompacto, local: ProgressoCompacto, anterior: ProgressoCompacto, substituir = false) {
+export function reconciliarProgresso(remoto: ProgressoCompacto, local: ProgressoCompacto, anterior: ProgressoCompacto, geracaoBase?: string) {
   if (remoto.geracao !== local.geracao) {
-    if (!substituir || !local.geracao) return remoto;
+    if (geracaoBase !== remoto.geracao || !local.geracao) return remoto;
     remoto = lerProgresso({ geracao: local.geracao });
     anterior = remoto;
   }

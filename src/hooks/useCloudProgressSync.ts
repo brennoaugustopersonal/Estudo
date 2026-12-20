@@ -12,7 +12,7 @@ export function useCloudProgressSync(habilitado: boolean) {
   const { user, acessoLiberado, atualizarConcursoPerfil } = useAuth();
   const {
     uid, concursoAtivoId, xpTotal, estatisticas, tentativas, topicosEstudados,
-    questoesFavoritas, progressoLeiSeca, hidratarProgresso, geracao, substituirResumo, confirmarResumo,
+    questoesFavoritas, progressoLeiSeca, hidratarProgresso, geracao, geracaoBase, substituirResumo, confirmarResumo,
   } = useApp();
   const ativo = habilitado && acessoLiberado && user?.uid === uid;
   const [statusSync, setStatusSync] = useState<StatusSyncNuvem>('idle');
@@ -83,15 +83,15 @@ export function useCloudProgressSync(habilitado: boolean) {
           const snap = await tx.get(ref);
           if (cancelado) return;
           const remoto = lerProgresso(snap.data());
-          const dados = reconciliarProgresso(remoto, local, anterior.current, substituirResumo);
+          const dados = reconciliarProgresso(remoto, local, anterior.current, substituirResumo ? geracaoBase : undefined);
           if (!snap.exists() || JSON.stringify(dados) !== JSON.stringify(remoto)) {
             tx.set(ref, { uid, ...dados, updatedAt: serverTimestamp() });
           }
           return dados;
         });
         if (!salvo) return;
-        if (salvo.geracao !== geracao) return;
         if (substituirResumo) confirmarResumo(geracao);
+        if (salvo.geracao !== geracao) return;
         const mudouCarreira = anterior.current.concursoAtivoId !== salvo.concursoAtivoId;
         anterior.current = local;
         if (cancelado) return;
@@ -112,6 +112,6 @@ export function useCloudProgressSync(habilitado: boolean) {
     };
   }, [ativo, pronto, uid, concursoAtivoId, xpTotal, totalResolvidas, totalAcertos,
     tempoMedioSegundos, resumoDiario, topicosEstudados, questoesFavoritas, artigosLidos,
-    atualizarConcursoPerfil, geracao, substituirResumo, confirmarResumo]);
+    atualizarConcursoPerfil, geracao, geracaoBase, substituirResumo, confirmarResumo]);
   return { statusSync, ultimaSyncIso };
 }

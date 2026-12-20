@@ -134,6 +134,7 @@ interface AppContextType {
   hidratarProgresso: (remoto: ProgressoCompacto) => void;
   geracao: string;
   substituirResumo: boolean;
+  geracaoBase: string;
   confirmarResumo: (id: string) => void;
   recuperarBackupAnterior: () => boolean;
   concursoAtivoId: ConcursoId;
@@ -381,11 +382,14 @@ export const AppProvider: React.FC<{ children: React.ReactNode; uid: string }> =
   const [bancoQuestoesCarregando, setBancoQuestoesCarregando] = useState(true);
   const [erroPersistencia, setErroPersistencia] = useState<string | null>(null);
   const [hidratado, setHidratado] = useState(false);
-  const [versao, setVersao] = useState({ geracao: '', substituirResumo: false });
+  const [versao, setVersao] = useState({ geracao: '', geracaoBase: '', substituirResumo: false });
   const confirmarResumo = React.useCallback((id: string) => {
     setVersao(v => v.geracao === id && v.substituirResumo ? { ...v, substituirResumo: false } : v);
   }, []);
-  const novaVersao = () => setVersao({ geracao: crypto.randomUUID(), substituirResumo: true });
+  const novaVersao = () => {
+    const geracao = crypto.randomUUID();
+    setVersao(v => ({ geracao, geracaoBase: v.substituirResumo ? v.geracaoBase : v.geracao, substituirResumo: true }));
+  };
 
   useEffect(() => {
     registrarEstadoNavegacao({
@@ -425,7 +429,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode; uid: string }> =
     if (remoto.geracao !== versao.geracao) {
       localStorage.setItem(chaveRecuperacao, backupAtual.current());
       limparHistorico(true);
-      setVersao({ geracao: remoto.geracao, substituirResumo: false });
+      setVersao({ geracao: remoto.geracao, geracaoBase: remoto.geracao, substituirResumo: false });
       setXpTotal(remoto.xpTotal);
       setTopicosEstudados(remoto.topicosEstudados);
       setQuestoesFavoritas(remoto.questoesFavoritas);
@@ -453,7 +457,11 @@ export const AppProvider: React.FC<{ children: React.ReactNode; uid: string }> =
       if (salvo) {
         const dados = JSON.parse(salvo);
         if (typeof dados.geracao === 'string' && dados.geracao.length <= 64) {
-          setVersao({ geracao: dados.geracao, substituirResumo: !!dados.geracao && dados.substituirResumo === true });
+          setVersao({
+            geracao: dados.geracao,
+            geracaoBase: typeof dados.geracaoBase === 'string' ? dados.geracaoBase : '',
+            substituirResumo: !!dados.geracao && dados.substituirResumo === true,
+          });
         }
         const concursoSalvo = sanitizarConcursoId(dados.concursoAtivoId);
         if (concursoSalvo && !concursoRecuperado) setConcursoAtivoId(concursoSalvo);

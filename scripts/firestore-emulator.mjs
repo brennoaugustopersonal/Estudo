@@ -43,7 +43,8 @@ try {
     for (const local of [atual, inicial]) {
       await runTransaction(a, async tx => {
         const remoto = lerProgresso((await tx.get(progresso)).data());
-        const dados = reconciliarProgresso(remoto, local, inicial, local === atual);
+        const base = geracao === 'reset' ? '' : 'reset';
+        const dados = reconciliarProgresso(remoto, local, inicial, local === atual ? base : undefined);
         tx.set(progresso, { uid, ...dados, updatedAt: serverTimestamp() });
       });
     }

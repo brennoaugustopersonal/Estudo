@@ -8,9 +8,10 @@ test('reset e restauração substituem o resumo e ignoram gravações de aparelh
   const antigo = lerProgresso({ xpTotal: 999, totalResolvidas: 10, questoesFavoritas: ['antiga'] });
   const reset = lerProgresso({ geracao: 'reset' });
   const backup = lerProgresso({ geracao: 'backup', xpTotal: 15, questoesFavoritas: ['nova'] });
-  assert.deepEqual(reconciliarProgresso(antigo, reset, antigo, true), reset);
+  assert.deepEqual(reconciliarProgresso(antigo, reset, antigo, antigo.geracao), reset);
   assert.deepEqual(reconciliarProgresso(reset, antigo, antigo), reset);
-  assert.deepEqual(reconciliarProgresso(antigo, backup, antigo, true), backup);
+  assert.deepEqual(reconciliarProgresso(antigo, backup, antigo, antigo.geracao), backup);
+  assert.deepEqual(reconciliarProgresso(backup, reset, backup, antigo.geracao), backup);
   assert.deepEqual(reconciliarProgresso(backup, reset, reset), backup);
 });
 
