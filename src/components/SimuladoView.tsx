@@ -1927,7 +1927,10 @@ export const SimuladoView: React.FC = () => {
                           <span aria-hidden="true">·</span>
                           <span className="text-slate-700 font-medium">{q.banca}</span>
                           <span aria-hidden="true">·</span>
-                          <span className="text-slate-500">{q.disciplinaNome}</span>
+                          <span className="min-w-0 break-words text-slate-500">
+                            {q.disciplinaNome}
+                            {q.topicoNome && q.topicoNome !== q.disciplinaNome && ` · ${q.topicoNome}`}
+                          </span>
                         </div>
 
                         <div>

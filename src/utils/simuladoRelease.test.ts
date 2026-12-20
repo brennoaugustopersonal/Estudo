@@ -93,6 +93,7 @@ test('PMTO: a matriz preserva o alcance das leis estaduais e questões regionais
   const elegiveis = QUESTOES_DATA.filter(q => q.concursoAlvo.includes(concurso.id));
   assert.ok(elegiveis.some(q => q.id === 'mil-dm-05'));
   assert.ok(elegiveis.some(q => q.id === 'mil-dm-01'));
+  assert.ok(!elegiveis.some(q => /PMMA|MA\/TO\/PI\/CE/.test(q.disciplinaNome)));
   assert.ok(!elegiveis.some(q => ['mil-dm-03', 'mil-dm-04-v2', 'mil-dm-06'].includes(q.id)));
   assert.ok(!elegiveis.some(q => /PMMA|PMCE|Estatuto Militar do Maranhão|Estatuto da PMPI/.test(q.topicoNome)));
   assert.ok(!elegiveis.some(q => ['nac-reg-nordeste-01', 'nac-reg-sudeste-01'].includes(q.id)));

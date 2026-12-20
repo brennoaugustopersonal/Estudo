@@ -1,4 +1,5 @@
 import { Questao } from '../types';
+import { DISCIPLINAS_CANONICAS_MAP } from './matrizesConhecimento';
 import { QUESTOES_EXPANSAO_PCMA_1 } from './questoesExpansaoPCMA1';
 import { QUESTOES_EXPANSAO_IMPERATRIZ_1 } from './questoesExpansaoImperatriz1';
 import { QUESTOES_EXPANSAO_TRANSVERSAL } from './questoesExpansaoTransversal';
@@ -43,6 +44,7 @@ function padronizarBancaExibicao(banca: string): string {
 }
 
 const DISCIPLINA_CANONICA: Record<string, { id: string; nome: string }> = {
+  'direito-militar': { id: 'direito-militar', nome: DISCIPLINAS_CANONICAS_MAP['direito-militar'] },
   administrativo: { id: 'dir-administrativo', nome: 'Noções de Direito Administrativo' },
   'dir-administrativo': { id: 'dir-administrativo', nome: 'Noções de Direito Administrativo' },
   penal: { id: 'dir-penal', nome: 'Noções de Direito Penal' },
@@ -2337,4 +2339,3 @@ export const QUESTOES_DATA: Questao[] = aplicarVinculoMatrizNacional(
     ...gerarBancoQuestoesMassivo(IDS_CURADOS, ENUNCIADOS_CURADOS),
   ].map(enriquecerQuestao)
 );
-
