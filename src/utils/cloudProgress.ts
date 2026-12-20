@@ -1,4 +1,5 @@
 import { sanitizarConcursoId, sanitizarListaIdsImportada, sanitizarMapaSeguro } from './urlSecurity';
+import { vinculos } from './versoesQuestoes';
 
 type Nivel = 'LIDO' | 'PRATICADO' | 'REVISADO' | 'DOMINADO';
 const niveis: Nivel[] = ['LIDO', 'PRATICADO', 'REVISADO', 'DOMINADO'];
@@ -18,7 +19,7 @@ export function lerProgresso(dados: Record<string, unknown> = {}) {
     resumoDiario: sanitizarMapaSeguro(dados.resumoDiario, (v): v is Resumo[string] =>
       !!v && typeof v === 'object' && ['q', 'a', 't'].every(k => Number.isFinite((v as Record<string, unknown>)[k]))),
     topicosEstudados: sanitizarMapaSeguro(dados.topicosEstudados, (v): v is Nivel => niveis.includes(v as Nivel)),
-    questoesFavoritas: sanitizarListaIdsImportada(dados.questoesFavoritas),
+    questoesFavoritas: vinculos.favoritas(sanitizarListaIdsImportada(dados.questoesFavoritas)),
     artigosLidos: sanitizarListaIdsImportada(dados.artigosLidos),
   };
 }

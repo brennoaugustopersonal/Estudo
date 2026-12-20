@@ -1,4 +1,5 @@
 import { MEDALHAS_PADRAO } from './gamification';
+import { vinculos } from './versoesQuestoes';
 import { sanitizarMetas, METAS_PADRAO } from './goals';
 import { CONFIG_CRONOGRAMA_PADRAO } from './cronogramaEngine';
 import {
@@ -66,9 +67,9 @@ export function prepararBackup(json: string, uid: string) {
     concursoAtivoId,
     xpTotal: b.xpTotal,
     tentativas: lista(b.tentativas, sanitizarTentativasImportadas),
-    itensRevisao: lista(b.itensRevisao, sanitizarItensRevisaoImportados),
+    itensRevisao: vinculos.revisoes(lista(b.itensRevisao, sanitizarItensRevisaoImportados)),
     topicosEstudados: validarMapa(b.topicosEstudados, status),
-    questoesFavoritas: lista(b.questoesFavoritas, sanitizarListaIdsImportada),
+    questoesFavoritas: vinculos.favoritas(lista(b.questoesFavoritas, sanitizarListaIdsImportada)),
     anotacoesQuestoes: validarMapa(b.anotacoesQuestoes, texto),
     questoesRecortadas: lista(b.questoesRecortadas, sanitizarQuestoesRecortadasImportadas),
     medalhas: sanitizarMedalhasImportadas(b.medalhas, MEDALHAS_PADRAO),

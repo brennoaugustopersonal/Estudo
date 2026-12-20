@@ -58,6 +58,7 @@ import { consumirEstadoNavegacaoRecarregado, registrarEstadoNavegacao } from '..
 
 import { chaveAluno } from '../utils/studentStorage';
 import { prepararBackup } from '../utils/restoreBackup';
+import { vinculos } from '../utils/versoesQuestoes';
 import { temProgressoParaRecuperar, unirTopicos, type ProgressoCompacto } from '../utils/cloudProgress';
 
 export interface SimuladoPreset {
@@ -468,7 +469,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode; uid: string }> =
         if (concursoSalvo && !concursoRecuperado) setConcursoAtivoId(concursoSalvo);
         if (Array.isArray(dados.tentativas)) setTentativas(sanitizarTentativasImportadas(dados.tentativas));
         const itensRevisaoCarregados = Array.isArray(dados.itensRevisao)
-          ? sanitizarItensRevisaoImportados(dados.itensRevisao)
+          ? vinculos.revisoes(sanitizarItensRevisaoImportados(dados.itensRevisao))
           : [];
         if (Array.isArray(dados.itensRevisao)) setItensRevisao(itensRevisaoCarregados);
         if (dados.topicosEstudados) {
@@ -481,7 +482,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode; uid: string }> =
             )
           );
         }
-        if (Array.isArray(dados.questoesFavoritas)) setQuestoesFavoritas(sanitizarListaIdsImportada(dados.questoesFavoritas));
+        if (Array.isArray(dados.questoesFavoritas)) setQuestoesFavoritas(vinculos.favoritas(sanitizarListaIdsImportada(dados.questoesFavoritas)));
         if (dados.anotacoesQuestoes && typeof dados.anotacoesQuestoes === 'object') {
           setAnotacoesQuestoes(sanitizarMapaSeguro(dados.anotacoesQuestoes, (v): v is string => typeof v === 'string'));
         }

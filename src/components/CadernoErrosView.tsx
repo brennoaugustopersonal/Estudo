@@ -2,6 +2,7 @@ import React, { useState, useMemo } from 'react';
 import { useApp } from '../context/AppContext';
 import { Questao } from '../types';
 import { buscarQuestaoCaderno } from '../utils/revisaoCadernos';
+import { vinculos } from '../utils/versoesQuestoes';
 import {
   calcularCausaMaisFrequente,
   contarAnotacoesPreenchidas,
@@ -38,6 +39,7 @@ export const CadernoErrosView: React.FC = () => {
   const [feedbackRefazer, setFeedbackRefazer] = useState<{ acertou: boolean; explicacao: string } | null>(null);
   const [anotacoesLocais, setAnotacoesLocais] = useState<Record<string, string>>(anotacoesQuestoes || {});
   const [notaSalvaId, setNotaSalvaId] = useState<string | null>(null);
+  const notasAnteriores = useMemo(() => vinculos.notasAnteriores(anotacoesQuestoes), [anotacoesQuestoes]);
 
   // Identifica questões erradas ou respondidas por chute
   const { idsErros, modoExemplo } = useMemo(() => {
@@ -224,6 +226,28 @@ export const CadernoErrosView: React.FC = () => {
           <span className="text-slate-500 block text-[11px] mt-0.5 dark:text-[#9898a6]">eliminar reincidência</span>
         </div>
       </div>
+
+      {notasAnteriores.length > 0 && (
+        <section className="space-y-3 rounded-xl border border-amber-300 p-4 text-sm">
+          <h2 className="font-semibold">Anotações de versões anteriores ({notasAnteriores.length})</h2>
+          <p>Estas questões foram reescritas. Confira a regra atual antes de usar suas notas antigas.</p>
+          {notasAnteriores.map(id => (
+            <label key={id} className="block break-words text-xs">
+              {id}
+              <textarea
+                className="mt-1 block w-full rounded-lg border border-slate-300 bg-transparent p-3 text-sm"
+                value={anotacoesLocais[id] ?? anotacoesQuestoes[id]}
+                onChange={e => {
+                  const texto = e.target.value;
+                  setAnotacoesLocais(prev => ({ ...prev, [id]: texto }));
+                }}
+                onBlur={() => handleSalvarAnotacao(id)}
+              />
+              {notaSalvaId === id && <span role="status">Nota salva no dispositivo.</span>}
+            </label>
+          ))}
+        </section>
+      )}
 
       {modoExemplo && (
         <div className="bg-slate-50 border border-slate-200 rounded-xl p-3.5 text-xs text-slate-700 flex items-start gap-2.5 print:hidden dark:bg-[#101016] dark:border-[#1b1b22] dark:text-[#cfcfd8]">

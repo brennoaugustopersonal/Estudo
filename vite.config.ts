@@ -8,11 +8,12 @@ import {VitePWA} from 'vite-plugin-pwa';
 import {CACHE_MODULOS, CACHE_PROVAS} from './src/utils/pacotesOffline.ts';
 
 export default defineConfig(async () => {
-  const {resumoPainel} = await tsImport('./src/utils/resumoPainel.ts', import.meta.url);
+  const {resumoPainel, versoesQuestoes} = await tsImport('./src/utils/resumoPainel.ts', import.meta.url);
   const modulosOpcionais = new Set<string>();
   return {
     define: {
       __RESUMO_PAINEL__: JSON.stringify(resumoPainel),
+      __VERSOES_QUESTOES__: JSON.stringify(versoesQuestoes),
     },
     plugins: [
       react(),
