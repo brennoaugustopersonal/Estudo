@@ -200,6 +200,7 @@ export const AdminSubscribersModal: React.FC<AdminSubscribersModalProps> = ({
             Authorization: `Bearer ${token}`,
           },
           body: JSON.stringify({
+            uid: sub.uid,
             subscriptionId: sub.gatewaySubscriptionId || '',
             customerId: sub.gatewayCustomerId || '',
             email: sub.email,

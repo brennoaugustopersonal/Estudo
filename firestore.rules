@@ -68,6 +68,8 @@ service cloud.firestore {
         && data.uid == userId
         && isValidId(data.uid)
         && isValidEmail(data.email)
+        && request.auth.token.email is string
+        && data.email.lower() == request.auth.token.email.lower()
         && data.status == 'trialing'
         && data.planId == 'trial'
         && data.gatewayProvider == 'none'

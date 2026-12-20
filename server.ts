@@ -1109,6 +1109,7 @@ app.post('/api/admin/cancel-stripe-subscription', limitarRotasBilling, async (re
   }
 
   const body = req.body && typeof req.body === 'object' ? (req.body as Record<string, unknown>) : {};
+  const uidRaw = typeof body.uid === 'string' ? body.uid.trim() : '';
   const subscriptionIdRaw = typeof body.subscriptionId === 'string' ? body.subscriptionId.trim() : '';
   const customerIdRaw = typeof body.customerId === 'string' ? body.customerId.trim() : '';
   const emailRaw = typeof body.email === 'string' ? body.email.trim().toLowerCase() : '';
@@ -1119,10 +1120,12 @@ app.post('/api/admin/cancel-stripe-subscription', limitarRotasBilling, async (re
   }
 
   try {
-    let customerId = /^cus_[a-zA-Z0-9_]+$/.test(customerIdRaw) ? customerIdRaw : '';
-    if (!customerId && idsParaCancelar.size === 0 && emailRaw) {
+    let customerIds: string[] = /^cus_[a-zA-Z0-9_]+$/.test(customerIdRaw) ? [customerIdRaw] : [];
+    const buscandoPorEmailSemVinculo =
+      customerIds.length === 0 && idsParaCancelar.size === 0 && Boolean(emailRaw) && Boolean(uidRaw);
+    if (buscandoPorEmailSemVinculo) {
       const buscaResp = await fetch(
-        `https://api.stripe.com/v1/customers?email=${encodeURIComponent(emailRaw)}&limit=1`,
+        `https://api.stripe.com/v1/customers?email=${encodeURIComponent(emailRaw)}&limit=10`,
         { headers: { Authorization: `Bearer ${stripeSecretKey}` } }
       );
       if (!buscaResp.ok) {
@@ -1132,11 +1135,15 @@ app.post('/api/admin/cancel-stripe-subscription', limitarRotasBilling, async (re
           error: `Falha ao consultar cliente na Stripe (HTTP ${buscaResp.status}): ${errText.slice(0, 140)}`,
         });
       }
-      const buscaJson = (await buscaResp.json()) as { data?: { id?: string }[] };
-      customerId = buscaJson.data?.[0]?.id || '';
+      const buscaJson = (await buscaResp.json()) as {
+        data?: { id?: string; metadata?: Record<string, string> }[];
+      };
+      customerIds = (buscaJson.data || [])
+        .filter((c) => c.id && (!c.metadata?.uid || c.metadata.uid === uidRaw))
+        .map((c) => c.id as string);
     }
 
-    if (customerId) {
+    for (const customerId of customerIds) {
       const subsResp = await fetch(
         `https://api.stripe.com/v1/subscriptions?customer=${encodeURIComponent(customerId)}&status=all&limit=20`,
         { headers: { Authorization: `Bearer ${stripeSecretKey}` } }
@@ -1149,14 +1156,19 @@ app.post('/api/admin/cancel-stripe-subscription', limitarRotasBilling, async (re
         });
       }
       const subsJson = (await subsResp.json()) as {
-        data?: { id?: string; status?: string }[];
+        data?: { id?: string; status?: string; metadata?: Record<string, string> }[];
       };
       for (const sub of subsJson.data || []) {
+        const uidStripe = sub.metadata?.uid || '';
+        const pertenceAoAluno = !buscandoPorEmailSemVinculo
+          ? !uidRaw || !uidStripe || uidStripe === uidRaw
+          : Boolean(uidRaw && uidStripe === uidRaw);
         if (
           sub.id &&
           /^sub_[a-zA-Z0-9_]+$/.test(sub.id) &&
           sub.status !== 'canceled' &&
-          sub.status !== 'incomplete_expired'
+          sub.status !== 'incomplete_expired' &&
+          pertenceAoAluno
         ) {
           idsParaCancelar.add(sub.id);
         }
