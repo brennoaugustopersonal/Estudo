@@ -4,7 +4,7 @@ import { db } from '../firebase';
 import { useAuth } from '../context/AuthContext';
 import { useApp } from '../context/AppContext';
 import { construirSerieDesempenhoTemporal } from '../utils/dashboardCharts';
-import { lerProgresso, reconciliarProgresso, type ProgressoCompacto } from '../utils/cloudProgress';
+import { documentoProgresso, lerProgresso, reconciliarProgresso, type ProgressoCompacto } from '../utils/cloudProgress';
 
 export type StatusSyncNuvem = 'idle' | 'syncing' | 'synced' | 'error';
 
@@ -85,7 +85,7 @@ export function useCloudProgressSync(habilitado: boolean) {
           const remoto = lerProgresso(snap.data());
           const dados = reconciliarProgresso(remoto, local, anterior.current, substituirResumo ? geracaoBase : undefined);
           if (!snap.exists() || JSON.stringify(dados) !== JSON.stringify(remoto)) {
-            tx.set(ref, { uid, ...dados, updatedAt: serverTimestamp() });
+            tx.set(ref, { uid, ...documentoProgresso(dados), updatedAt: serverTimestamp() });
           }
           return dados;
         });

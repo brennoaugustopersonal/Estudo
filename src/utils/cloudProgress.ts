@@ -25,6 +25,11 @@ export function lerProgresso(dados: Record<string, unknown> = {}) {
 
 export type ProgressoCompacto = ReturnType<typeof lerProgresso>;
 
+export function documentoProgresso({ geracao, ...resumo }: ProgressoCompacto) {
+  // Até o primeiro reset ou restauração, mantenha o formato das regras anteriores.
+  return geracao ? { ...resumo, geracao } : resumo;
+}
+
 export function temProgressoParaRecuperar(dados: {
   xpTotal: number;
   tentativas: unknown[];

@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { initializeApp, deleteApp } from 'firebase/app';
 import { connectFirestoreEmulator, doc, getDocFromServer, getFirestore, runTransaction,
   serverTimestamp, setDoc, setLogLevel, terminate } from 'firebase/firestore';
-import { lerProgresso, reconciliarProgresso } from '../src/utils/cloudProgress.ts';
+import { documentoProgresso, lerProgresso, reconciliarProgresso } from '../src/utils/cloudProgress.ts';
 import { extrairAtualizacaoAssinaturaStripe, gravarAssinatura } from '../src/utils/stripeWebhookSync.ts';
 
 const projectId = 'demo-meta';
@@ -27,29 +27,35 @@ const original = globalThis.fetch;
 try {
   const progresso = doc(a, 'progress', uid);
   const inicial = lerProgresso({ concursoAtivoId: 'pcma-investigador', xpTotal: 950, questoesFavoritas: ['x'] });
-  await setDoc(progresso, { uid, ...inicial, updatedAt: serverTimestamp() });
+  const documento = dados => ({ uid, ...documentoProgresso(dados), updatedAt: serverTimestamp() });
+  await setDoc(progresso, documento(inicial));
   await runTransaction(a, async tx => {
     const remoto = lerProgresso((await tx.get(progresso)).data());
     const local = lerProgresso({ concursoAtivoId: 'pcma-investigador', xpTotal: 80, questoesFavoritas: ['x', 'y'] });
-    tx.set(progresso, { uid, ...reconciliarProgresso(remoto, local, inicial), updatedAt: serverTimestamp() });
+    tx.set(progresso, documento(reconciliarProgresso(remoto, local, inicial)));
   });
   const salvo = (await getDocFromServer(progresso)).data();
   assert.equal(salvo.xpTotal, 950);
+  assert.ok(!Object.hasOwn(salvo, 'geracao'));
   assert.deepEqual(salvo.questoesFavoritas, ['x', 'y']);
   const negado = { code: 'permission-denied' };
   await assert.rejects(getDocFromServer(doc(b, 'progress', uid)), negado);
-  for (const [geracao, xpTotal] of [['reset', 0], ['restauracao', 42]]) {
+  if (process.env.DEMO_LEGACY_RULES === '1') {
+    await assert.rejects(setDoc(progresso, documento({ ...inicial, geracao: 'reset', xpTotal: 0 })), negado);
+    assert.equal((await getDocFromServer(progresso)).data().xpTotal, 950);
+  } else for (const [geracao, xpTotal] of [['reset', 0], ['restauracao', 42]]) {
     const atual = lerProgresso({ geracao, xpTotal, concursoAtivoId: inicial.concursoAtivoId });
     for (const local of [atual, inicial]) {
       await runTransaction(a, async tx => {
         const remoto = lerProgresso((await tx.get(progresso)).data());
         const base = geracao === 'reset' ? '' : 'reset';
         const dados = reconciliarProgresso(remoto, local, inicial, local === atual ? base : undefined);
-        tx.set(progresso, { uid, ...dados, updatedAt: serverTimestamp() });
+        tx.set(progresso, documento(dados));
       });
     }
     assert.deepEqual(lerProgresso((await getDocFromServer(progresso)).data()), atual);
-    await assert.rejects(setDoc(progresso, { uid, ...inicial, updatedAt: serverTimestamp() }), negado);
+    await assert.rejects(setDoc(progresso, documento(inicial)), negado);
+    await assert.rejects(setDoc(progresso, { ...documento(inicial), geracao: '' }), negado);
   }
   const assinatura = doc(a, 'subscriptions', uid);
   const fim = new Date(Date.now() + 7 * 86400000);

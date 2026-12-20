@@ -1,8 +1,17 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { lerProgresso, reconciliarProgresso, temProgressoParaRecuperar } from './cloudProgress';
+import { documentoProgresso, lerProgresso, reconciliarProgresso, temProgressoParaRecuperar } from './cloudProgress';
 import { prepararBackup } from './restoreBackup';
 import { sanitizarHistoricoXPImportado } from './urlSecurity';
+
+test('o resumo mantém o formato legado até o primeiro reset e preserva gerações posteriores', () => {
+  const inicial = lerProgresso({ xpTotal: 150 });
+  assert.ok(!Object.hasOwn(documentoProgresso(inicial), 'geracao'));
+  for (const geracao of ['', 'reset', 'restauracao']) {
+    const atual = { ...inicial, geracao };
+    assert.deepEqual(lerProgresso(documentoProgresso(atual)), atual);
+  }
+});
 
 test('a cópia de recuperação ignora a conta vazia, mas inclui a primeira sessão de estudo', () => {
   const inicial = {
