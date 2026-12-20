@@ -912,7 +912,14 @@ app.post('/api/billing/checkout', limitarRotasBilling, async (req: Request, res:
     }
     const baseUrl = resolverUrlBaseApp(req);
     const params = new URLSearchParams();
-    params.set('customer_email', email);
+    const cliente = assinatura.gatewayCustomerId?.stringValue;
+    if (cliente) {
+      params.set('customer', cliente);
+      params.set('customer_update[name]', 'auto');
+      params.set('customer_update[address]', 'auto');
+    } else {
+      params.set('customer_email', email);
+    }
     params.set('client_reference_id', uid || email);
     params.set('success_url', `${baseUrl}/?checkout=sucesso&session_id={CHECKOUT_SESSION_ID}`);
     params.set('cancel_url', `${baseUrl}/?checkout=cancelado`);
@@ -938,7 +945,7 @@ app.post('/api/billing/checkout', limitarRotasBilling, async (req: Request, res:
 
     if (billingType === 'PIX') {
       params.set('mode', 'payment');
-      params.set('customer_creation', 'always');
+      if (!cliente) params.set('customer_creation', 'always');
       params.set('allowed_payment_method_types[0]', 'pix');
       params.set('payment_method_options[pix][expires_after_seconds]', '3600');
     } else {
