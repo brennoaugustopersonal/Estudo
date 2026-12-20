@@ -1,4 +1,5 @@
 export type EstadoNavegacaoRecarregavel = {
+  uid?: string;
   abaAtiva?: string;
   concursoAtivoId?: string;
   simuladoPreset?: unknown;
@@ -68,7 +69,7 @@ export function limparRecargaLazy(chave: string) {
   }
 }
 
-export function consumirEstadoNavegacaoRecarregado(): EstadoNavegacaoRecarregavel | null {
+export function consumirEstadoNavegacaoRecarregado(uid?: string): EstadoNavegacaoRecarregavel | null {
   const storage = storageSessao();
   if (!storage) return null;
   try {
@@ -76,7 +77,7 @@ export function consumirEstadoNavegacaoRecarregado(): EstadoNavegacaoRecarregave
     if (!bruto) return null;
     storage.removeItem(CHAVE_ESTADO_NAVEGACAO);
     const estado = JSON.parse(bruto) as EstadoNavegacaoRecarregavel | null;
-    return estado && typeof estado === 'object' ? estado : null;
+    return estado && typeof estado === 'object' && estado.uid === uid ? estado : null;
   } catch {
     return null;
   }

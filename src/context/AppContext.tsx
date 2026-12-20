@@ -55,6 +55,10 @@ import {
 } from '../utils/urlSecurity';
 import { consumirEstadoNavegacaoRecarregado, registrarEstadoNavegacao } from '../utils/navegacaoRecarga';
 
+import { chaveAluno } from '../utils/studentStorage';
+import { prepararBackup } from '../utils/restoreBackup';
+import { unirTopicos, type ProgressoCompacto } from '../utils/cloudProgress';
+
 export interface SimuladoPreset {
   banca?: string;
   provaOrigem?: string;
@@ -125,6 +129,9 @@ const METADADOS_BACKUP_PADRAO: MetadadosBackup = {
 };
 
 interface AppContextType {
+  uid: string;
+  hidratarProgresso: (remoto: ProgressoCompacto) => void;
+  recuperarBackupAnterior: () => boolean;
   concursoAtivoId: ConcursoId;
   setConcursoAtivoId: (id: ConcursoId) => void;
   concursoAtivo: Concurso;
@@ -253,9 +260,6 @@ interface AppContextType {
   abrirLeiSecaComFiltro: (preset: LeiSecaPreset) => void;
 }
 
-const STORAGE_KEY = 'concursos_plataforma_dados_v2';
-const RECORTES_STORAGE_KEY = 'concursos_recortes_v1';
-
 const AppContext = createContext<AppContextType | undefined>(undefined);
 
 const ABAS_VALIDAS = new Set<AppContextType['abaAtiva']>([
@@ -316,8 +320,11 @@ function recuperarLeiSecaPreset(valor: unknown): LeiSecaPreset | null {
   return Object.values(preset).some(Boolean) ? preset : null;
 }
 
-export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
-  const estadoNavegacaoRecuperado = useMemo(() => consumirEstadoNavegacaoRecarregado(), []);
+export const AppProvider: React.FC<{ children: React.ReactNode; uid: string }> = ({ children, uid }) => {
+  const STORAGE_KEY = chaveAluno(uid, 'dados');
+  const RECORTES_STORAGE_KEY = chaveAluno(uid, 'recortes');
+  const chaveRecuperacao = chaveAluno(uid, 'recuperacao');
+  const estadoNavegacaoRecuperado = useMemo(() => consumirEstadoNavegacaoRecarregado(uid), [uid]);
   const concursoRecuperado = sanitizarConcursoId(estadoNavegacaoRecuperado?.concursoAtivoId);
   const concursoInicial = concursoRecuperado || 'pcma-investigador';
   const abaInicial = estadoNavegacaoRecuperado?.abaAtiva && ABAS_VALIDAS.has(estadoNavegacaoRecuperado.abaAtiva as AppContextType['abaAtiva'])
@@ -333,8 +340,6 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   const [tentativas, setTentativas] = useState<TentativaRegistro[]>([]);
   const [itensRevisao, setItensRevisao] = useState<ItemRevisaoEspacada[]>([]);
   const [topicosEstudados, setTopicosEstudados] = useState<Record<string, 'LIDO' | 'PRATICADO' | 'REVISADO' | 'DOMINADO'>>({
-    'crase': 'LIDO',
-    'inquerito-policial': 'LIDO',
   });
   const [questoesFavoritas, setQuestoesFavoritas] = useState<string[]>([]);
   const [anotacoesQuestoes, setAnotacoesQuestoes] = useState<Record<string, string>>({});
@@ -375,6 +380,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
 
   useEffect(() => {
     registrarEstadoNavegacao({
+      uid,
       abaAtiva,
       concursoAtivoId,
       simuladoPreset,
@@ -402,10 +408,26 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     };
   }, []);
 
+  const leituraFalhou = React.useRef(false);
+  const alunoNovo = React.useRef(false);
+  const hidratarProgresso = React.useCallback((remoto: ProgressoCompacto) => {
+    setXpTotal(atual => Math.max(atual, remoto.xpTotal));
+    setTopicosEstudados(atual => unirTopicos(remoto.topicosEstudados, atual));
+    setQuestoesFavoritas(atual => [...new Set([...atual, ...remoto.questoesFavoritas])]);
+    setProgressoLeiSeca(atual => ({
+      ...atual, artigosLidos: [...new Set([...atual.artigosLidos, ...remoto.artigosLidos])],
+    }));
+    const carreira = remoto.concursoAtivoId;
+    if (alunoNovo.current && carreira && !concursoRecuperado) {
+      setConcursoAtivoId(atual => atual === concursoInicial ? carreira : atual);
+    }
+  }, [concursoInicial, concursoRecuperado]);
+
   // Carregar dados salvos do localStorage
   useEffect(() => {
     try {
       const salvo = localStorage.getItem(STORAGE_KEY);
+      alunoNovo.current = !salvo;
       if (salvo) {
         const dados = JSON.parse(salvo);
         const concursoSalvo = sanitizarConcursoId(dados.concursoAtivoId);
@@ -482,14 +504,15 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         }
       }
     } catch (e) {
-      console.warn('Erro ao restaurar dados do localStorage:', e);
+      leituraFalhou.current = true;
+      setErroPersistencia('Não foi possível ler os dados desta conta. Gravação pausada para preservar o histórico.');
     } finally {
       setHidratado(true);
     }
   }, []);
 
   useEffect(() => {
-    if (!hidratado) return;
+    if (!hidratado || leituraFalhou.current) return;
     try {
       localStorage.setItem(RECORTES_STORAGE_KEY, JSON.stringify(questoesRecortadas));
     } catch (e) {
@@ -497,10 +520,21 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     }
   }, [questoesRecortadas, hidratado]);
 
-  // Salvar alterações com pequeno debounce para não serializar o estado inteiro a cada tecla/timer.
+  const pendente = React.useRef<(() => void) | null>(null);
   useEffect(() => {
-    if (!hidratado) return;
-    const timeout = window.setTimeout(() => {
+    const gravar = () => pendente.current?.();
+    window.addEventListener('pagehide', gravar);
+    return () => {
+      window.removeEventListener('pagehide', gravar);
+      gravar();
+    };
+  }, []);
+
+  useEffect(() => {
+    if (!hidratado || leituraFalhou.current) return;
+    const salvar = () => {
+      if (pendente.current !== salvar) return;
+      pendente.current = null;
       try {
         const dados = {
           concursoAtivoId,
@@ -529,7 +563,9 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
           'Não foi possível salvar o progresso local. Exporte um backup JSON antes de fechar o navegador.'
         );
       }
-    }, 500);
+    };
+    pendente.current = salvar;
+    const timeout = window.setTimeout(salvar, 500);
     return () => window.clearTimeout(timeout);
   }, [
     hidratado,
@@ -1204,12 +1240,12 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     marcarAlteracaoBackup();
   };
 
-  const exportarDadosJson = () => {
+  const gerarBackup = () => {
     const agoraIso = new Date().toISOString();
-    registrarBackupRealizado();
     return JSON.stringify(
       {
         versaoBackup: 3,
+        uid,
         concursoAtivoId,
         tentativas,
         itensRevisao,
@@ -1234,111 +1270,35 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     );
   };
 
+  const exportarDadosJson = () => {
+    registrarBackupRealizado();
+    return gerarBackup();
+  };
+
   const importarDadosJson = (jsonString: string): boolean => {
     try {
-      const parsed = JSON.parse(jsonString);
-      if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) {
-        return false;
-      }
-
-      const chavesValidas = [
-        'concursoAtivoId',
-        'tentativas',
-        'itensRevisao',
-        'topicosEstudados',
-        'questoesFavoritas',
-        'anotacoesQuestoes',
-        'questoesRecortadas',
-        'xpTotal',
-        'medalhas',
-        'licoesConcluidas',
-        'historicoXP',
-        'metasEstudo',
-        'progressoLeiSeca',
-        'historicoDiscursivas',
-        'estadoCronograma',
-        'estadoTAF',
-        'editalVerticalizado',
-      ];
-      const possuiChaveEsperada = chavesValidas.some((k) => k in parsed);
-      if (!possuiChaveEsperada) {
-        return false;
-      }
-
-      const concursoValido = sanitizarConcursoId(parsed.concursoAtivoId);
-      if (concursoValido) setConcursoAtivoId(concursoValido);
-      if (Array.isArray(parsed.tentativas)) setTentativas(sanitizarTentativasImportadas(parsed.tentativas));
-      if (Array.isArray(parsed.itensRevisao)) setItensRevisao(sanitizarItensRevisaoImportados(parsed.itensRevisao));
-      if (parsed.topicosEstudados && typeof parsed.topicosEstudados === 'object') {
-        const statusValidos = new Set(['LIDO', 'PRATICADO', 'REVISADO', 'DOMINADO']);
-        setTopicosEstudados(
-          sanitizarMapaSeguro(
-            parsed.topicosEstudados,
-            (v): v is 'LIDO' | 'PRATICADO' | 'REVISADO' | 'DOMINADO' =>
-              typeof v === 'string' && statusValidos.has(v)
-          )
-        );
-      }
-      if (Array.isArray(parsed.questoesFavoritas)) {
-        setQuestoesFavoritas(sanitizarListaIdsImportada(parsed.questoesFavoritas));
-      }
-      if (parsed.anotacoesQuestoes && typeof parsed.anotacoesQuestoes === 'object') {
-        setAnotacoesQuestoes(
-          sanitizarMapaSeguro(
-            parsed.anotacoesQuestoes,
-            (v): v is string => typeof v === 'string'
-          )
-        );
-      }
-      if (Array.isArray(parsed.questoesRecortadas)) {
-        setQuestoesRecortadas(sanitizarQuestoesRecortadasImportadas(parsed.questoesRecortadas));
-      }
-      if (typeof parsed.xpTotal === 'number' && Number.isFinite(parsed.xpTotal) && parsed.xpTotal >= 0) {
-        setXpTotal(Math.trunc(parsed.xpTotal));
-      }
-      if (Array.isArray(parsed.medalhas)) setMedalhas(sanitizarMedalhasImportadas(parsed.medalhas, MEDALHAS_PADRAO));
-      if (Array.isArray(parsed.licoesConcluidas)) {
-        setLicoesConcluidas(sanitizarListaIdsImportada(parsed.licoesConcluidas));
-      }
-      if (Array.isArray(parsed.historicoXP)) setHistoricoXP(sanitizarHistoricoXPImportado(parsed.historicoXP));
-      if (parsed.metasEstudo) setMetasEstudo(sanitizarMetas(parsed.metasEstudo));
-
-      if (parsed.progressoLeiSeca && typeof parsed.progressoLeiSeca === 'object') {
-        setProgressoLeiSeca({
-          artigosLidos: Array.isArray(parsed.progressoLeiSeca.artigosLidos)
-            ? sanitizarListaIdsImportada(parsed.progressoLeiSeca.artigosLidos, 20000)
-            : [],
-          artigosFavoritos: Array.isArray(parsed.progressoLeiSeca.artigosFavoritos)
-            ? sanitizarListaIdsImportada(parsed.progressoLeiSeca.artigosFavoritos, 20000)
-            : [],
-          notasArtigos:
-            parsed.progressoLeiSeca.notasArtigos && typeof parsed.progressoLeiSeca.notasArtigos === 'object'
-              ? sanitizarMapaSeguro(parsed.progressoLeiSeca.notasArtigos, (v): v is string => typeof v === 'string')
-              : {},
-          acertosLacunasTotal: Math.max(0, Number(parsed.progressoLeiSeca.acertosLacunasTotal) || 0),
-        });
-      }
-
-      if (Array.isArray(parsed.historicoDiscursivas)) {
-        setHistoricoDiscursivas(
-          sanitizarHistoricoDiscursivasImportado(parsed.historicoDiscursivas)
-        );
-      }
-
-      if (parsed.estadoCronograma && typeof parsed.estadoCronograma === 'object') {
-        setEstadoCronograma(
-          sanitizarEstadoCronogramaImportado(parsed.estadoCronograma, CONFIG_CRONOGRAMA_PADRAO)
-        );
-      }
-
-      if (parsed.estadoTAF && typeof parsed.estadoTAF === 'object') {
-        setEstadoTAF(sanitizarEstadoTAFImportado(parsed.estadoTAF));
-      }
-
-      if (parsed.editalVerticalizado && typeof parsed.editalVerticalizado === 'object') {
-        setEditalVerticalizado(sanitizarEditalVerticalizadoImportado(parsed.editalVerticalizado));
-      }
-
+      const dados = prepararBackup(jsonString, uid);
+      const aviso = dados.legado ? 'Arquivo sem identificação de conta. Confirme que o backup é seu. ' : '';
+      if (!window.confirm(`${aviso}Substituir o progresso local por ${dados.tentativas.length} respostas e ${dados.xpTotal} XP? Uma cópia anterior ficará neste navegador.`)) return false;
+      localStorage.setItem(chaveRecuperacao, gerarBackup());
+      leituraFalhou.current = false;
+      setConcursoAtivoId(dados.concursoAtivoId);
+      setTentativas(dados.tentativas);
+      setItensRevisao(dados.itensRevisao);
+      setTopicosEstudados(dados.topicosEstudados);
+      setQuestoesFavoritas(dados.questoesFavoritas);
+      setAnotacoesQuestoes(dados.anotacoesQuestoes);
+      setQuestoesRecortadas(dados.questoesRecortadas);
+      setXpTotal(dados.xpTotal);
+      setMedalhas(dados.medalhas);
+      setLicoesConcluidas(dados.licoesConcluidas);
+      setHistoricoXP(dados.historicoXP);
+      setMetasEstudo(dados.metasEstudo);
+      setProgressoLeiSeca(dados.progressoLeiSeca);
+      setHistoricoDiscursivas(dados.historicoDiscursivas);
+      setEstadoCronograma(dados.estadoCronograma);
+      setEstadoTAF(dados.estadoTAF);
+      setEditalVerticalizado(dados.editalVerticalizado);
       setMetadadosBackup({
         ultimoBackupIso: new Date().toISOString(),
         alteracoesDesdeBackup: 0,
@@ -1350,7 +1310,17 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     }
   };
 
+  const recuperarBackupAnterior = () => {
+    try {
+      const copia = localStorage.getItem(chaveRecuperacao);
+      return !!copia && importarDadosJson(copia);
+    } catch {
+      return false;
+    }
+  };
+
   const reiniciarProgresso = () => {
+    pendente.current = null;
     setTentativas([]);
     setItensRevisao([]);
     setTopicosEstudados({});
@@ -1372,9 +1342,13 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     localStorage.removeItem(RECORTES_STORAGE_KEY);
   };
 
+  if (!hidratado) return null;
   return (
     <AppContext.Provider
       value={{
+        uid,
+        hidratarProgresso,
+        recuperarBackupAnterior,
         concursoAtivoId,
         setConcursoAtivoId,
         concursoAtivo,

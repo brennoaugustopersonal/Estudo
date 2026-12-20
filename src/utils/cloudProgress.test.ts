@@ -1,0 +1,28 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { lerProgresso, reconciliarProgresso } from './cloudProgress';
+import { prepararBackup } from './restoreBackup';
+
+test('aparelho novo não reduz o XP nem apaga o resumo consolidado', () => {
+  const remoto = lerProgresso({
+    xpTotal: 950, totalResolvidas: 25, totalAcertos: 20,
+    resumoDiario: { '2026-12-20': { q: 25, a: 20, t: 30 } },
+    topicosEstudados: { sql: 'DOMINADO' },
+    questoesFavoritas: ['a'], artigosLidos: ['2'],
+  });
+  const local = lerProgresso({ xpTotal: 80, topicosEstudados: { sql: 'LIDO' } });
+  assert.deepEqual(reconciliarProgresso(remoto, local, lerProgresso()), remoto);
+});
+
+test('troca de favorita com contagem constante preserva adição concorrente', () => {
+  const anterior = lerProgresso({ questoesFavoritas: ['x'] });
+  const remoto = lerProgresso({ questoesFavoritas: ['x', 'z'] });
+  const local = lerProgresso({ questoesFavoritas: ['y'] });
+  assert.deepEqual(reconciliarProgresso(remoto, local, anterior).questoesFavoritas, ['z', 'y']);
+});
+
+test('backup parcial, inválido ou de outra conta não pode ser aplicado', () => {
+  for (const item of [{ xpTotal: 0 }, { versaoBackup: 3, tentativas: [null] }, { uid: 'B', versaoBackup: 3 }]) {
+    assert.throws(() => prepararBackup(JSON.stringify(item), 'A'));
+  }
+});

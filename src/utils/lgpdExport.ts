@@ -6,8 +6,7 @@ import {
   type ResultadoStatusAcesso,
 } from './subscription';
 
-const STORAGE_KEY_ESTUDO = 'concursos_plataforma_dados_v2';
-const STORAGE_KEY_RECORTES = 'concursos_recortes_v1';
+import { chaveAluno } from './studentStorage';
 
 function lerJsonLocalSeguro(chave: string): unknown {
   try {
@@ -27,11 +26,13 @@ export function montarPayloadLgpd(params: {
   historicoEstudosJson?: string | null;
 }) {
   const provedorPrincipal = params.user.providerData?.[0]?.providerId ?? 'password';
-  let historicoEstudos: unknown = null;
+  const ler = (area: Parameters<typeof chaveAluno>[1]) => lerJsonLocalSeguro(chaveAluno(params.user.uid, area));
+  let historicoEstudos: Record<string, unknown> | null = null;
 
   if (params.historicoEstudosJson) {
     try {
-      historicoEstudos = JSON.parse(params.historicoEstudosJson);
+      const dados = JSON.parse(params.historicoEstudosJson);
+      if (dados?.uid === params.user.uid) historicoEstudos = dados;
     } catch {
       historicoEstudos = null;
     }
@@ -39,8 +40,8 @@ export function montarPayloadLgpd(params: {
 
   if (!historicoEstudos) {
     historicoEstudos = {
-      dadosPlataforma: lerJsonLocalSeguro(STORAGE_KEY_ESTUDO),
-      questoesRecortadas: lerJsonLocalSeguro(STORAGE_KEY_RECORTES),
+      dadosPlataforma: ler('dados'),
+      questoesRecortadas: ler('recortes'),
     };
   }
 
@@ -61,7 +62,13 @@ export function montarPayloadLgpd(params: {
       acessoLiberado: params.statusAcesso.temAcesso,
       expiraEmIso: params.statusAcesso.expiraEmIso,
     },
-    historicoEstudos,
+    historicoEstudos: {
+      ...historicoEstudos,
+      anotacoesTeoria: ler('notas'),
+      flashcards: ler('flashcards'),
+      carreirasFavoritas: ler('carreiras'),
+      sessaoSimulado: ler('simulado'),
+    },
   };
 }
 

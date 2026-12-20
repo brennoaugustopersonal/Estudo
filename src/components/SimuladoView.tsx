@@ -41,7 +41,7 @@ import {
   Target,
 } from 'lucide-react';
 
-const SESSION_STORAGE_KEY = 'metaconcursos_simulado_session_v3';
+import { chaveAluno } from '../utils/studentStorage';
 
 interface SimuladoSessionData {
   tituloSimulado: string;
@@ -63,6 +63,7 @@ interface SimuladoSessionData {
 type AbaStudio = 'CADERNOS_LONGOS' | 'ESCOLHER' | 'PESQUISAR' | 'COLAR';
 
 export const SimuladoView: React.FC = () => {
+  const SESSION_STORAGE_KEY = chaveAluno(useApp().uid, 'simulado');
   const {
     concursoAtivo,
     todasQuestoes,

@@ -147,8 +147,6 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
             payloadPerfil.photoURL = usuario.photoURL;
           }
           await setDoc(userRef, payloadPerfil);
-        } else {
-          setPerfil(userSnap.data() as PerfilUsuario);
         }
       } catch (err) {
         if (!ehErroDePermissaoFirestore(err)) {
@@ -187,6 +185,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     let unsubPerfil: (() => void) | null = null;
     let unsubSub: (() => void) | null = null;
 
+    let versao = 0;
     const unsubAuth = onAuthStateChanged(auth, async (usuario) => {
       if (unsubPerfil) {
         unsubPerfil();
@@ -197,12 +196,13 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
         unsubSub = null;
       }
 
+      const inicio = ++versao;
+      const atual = () => inicio === versao && auth.currentUser?.uid === usuario?.uid;
       setUser(usuario);
-
+      setPerfil(null);
+      setAssinatura(null);
+      setIsAdminSentinel(false);
       if (!usuario) {
-        setPerfil(null);
-        setAssinatura(null);
-        setIsAdminSentinel(false);
         setAuthLoading(false);
         return;
       }
@@ -212,17 +212,21 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
       // Verifica sentinel opcional em /admins/{uid}
       try {
         const adminSnap = await getDoc(doc(db, 'admins', usuario.uid));
+        if (!atual()) return;
         setIsAdminSentinel(adminSnap.exists());
       } catch {
+        if (!atual()) return;
         setIsAdminSentinel(false);
       }
 
       // Cria perfil + trial de 7 dias caso seja o primeiro acesso
       await garantirCadastroInicialFirestore(usuario);
+      if (!atual()) return;
 
       unsubPerfil = onSnapshot(
         doc(db, 'users', usuario.uid),
         (snap) => {
+          if (!atual()) return;
           if (snap.exists()) {
             setPerfil(snap.data() as PerfilUsuario);
           }
@@ -235,6 +239,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
       unsubSub = onSnapshot(
         doc(db, 'subscriptions', usuario.uid),
         (snap) => {
+          if (!atual()) return;
           if (snap.exists()) {
             setAssinatura(snap.data() as AssinaturaRegistro);
           } else {
@@ -243,6 +248,8 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
           setAuthLoading(false);
         },
         (err) => {
+          if (!atual()) return;
+          setAssinatura(null);
           console.error('Erro no listener de assinatura:', err.message);
           setAuthLoading(false);
         }
@@ -250,15 +257,26 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     });
 
     return () => {
+      versao++;
       unsubAuth();
       if (unsubPerfil) unsubPerfil();
       if (unsubSub) unsubSub();
     };
   }, [garantirCadastroInicialFirestore]);
 
+  const [relogio, atualizarRelogio] = useState(0);
+  useEffect(() => {
+    const atualizar = () => atualizarRelogio(Date.now());
+    const timer = window.setInterval(atualizar, 60000);
+    window.addEventListener('focus', atualizar);
+    return () => {
+      window.clearInterval(timer);
+      window.removeEventListener('focus', atualizar);
+    };
+  }, []);
   const statusAcesso = useMemo(
     () => calcularStatusAcesso(assinatura, new Date(), isAdmin),
-    [assinatura, isAdmin]
+    [assinatura, isAdmin, relogio]
   );
 
   const limparErroAuth = useCallback(() => setErroAuth(null), []);

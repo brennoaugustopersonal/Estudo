@@ -37,7 +37,7 @@ export const AccountModal: React.FC<AccountModalProps> = ({
   ultimaSyncIso,
 }) => {
   const { user, perfil, assinatura, statusAcesso, isAdmin, sair, obterIdToken } = useAuth();
-  const { exportarDadosJson } = useApp();
+  const { exportarDadosJson, recuperarBackupAnterior, erroPersistencia } = useApp();
   const [abrindoPortal, setAbrindoPortal] = useState(false);
   const [erroPortal, setErroPortal] = useState<string | null>(null);
   const [enviandoReset, setEnviandoReset] = useState(false);
@@ -246,10 +246,22 @@ export const AccountModal: React.FC<AccountModalProps> = ({
                       minute: '2-digit',
                     })}`
                   : statusSync === 'error'
-                  ? 'Offline (local ativo)'
-                  : 'Backup local ativo'}
+                  ? 'Pendente'
+                  : 'Neste aparelho'}
               </span>
             </div>
+            <p className="text-xs leading-relaxed text-slate-600 dark:text-slate-300">
+              A nuvem guarda um resumo, até 600 tópicos, 300 favoritas e 500 artigos.
+              Para transferir respostas, redações e revisões, exporte o backup no painel.
+              Dados antigos sem conta não são associados automaticamente.
+            </p>
+            {erroPersistencia && <p role="alert">{erroPersistencia}</p>}
+            <button type="button" className="min-h-11 underline underline-offset-4"
+              onClick={() => setAvisoSeguranca(recuperarBackupAnterior()
+                ? 'Progresso anterior recuperado.'
+                : 'Nenhuma cópia restaurada. É preciso ter importado um backup neste navegador.')}>
+              Desfazer a última restauração
+            </button>
           </div>
 
           {/* Ações */}

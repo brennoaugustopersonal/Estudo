@@ -529,7 +529,7 @@ export default function App() {
   }
 
   return (
-    <AppProvider>
+    <AppProvider key={user.uid} uid={user.uid}>
       <MainContent />
     </AppProvider>
   );

@@ -11,7 +11,8 @@ import {
 import { CONCURSOS_DATA } from '../data/concursos';
 import type { CategoriaCarreira, Concurso, ConcursoId, RegiaoBrasil } from '../types';
 
-const STORAGE_FAVORITOS_KEY = 'metaconcursos_favoritos_v1';
+import { useApp } from '../context/AppContext';
+import { chaveAluno } from '../utils/studentStorage';
 
 interface CarreiraSelectorModalProps {
   aberto: boolean;
@@ -49,9 +50,9 @@ function normalizar(texto: string): string {
     .trim();
 }
 
-function carregarFavoritos(): ConcursoId[] {
+function carregarFavoritos(chave: string): ConcursoId[] {
   try {
-    const raw = localStorage.getItem(STORAGE_FAVORITOS_KEY);
+    const raw = localStorage.getItem(chave);
     if (!raw) return [];
     const parsed = JSON.parse(raw);
     return Array.isArray(parsed) ? parsed.filter((x): x is ConcursoId => typeof x === 'string') : [];
@@ -70,7 +71,8 @@ export const CarreiraSelectorModal: React.FC<CarreiraSelectorModalProps> = ({
   const [regiao, setRegiao] = useState<'TODAS' | RegiaoBrasil>('TODAS');
   const [categoria, setCategoria] = useState<'TODAS' | CategoriaCarreira>('TODAS');
   const [somenteFavoritos, setSomenteFavoritos] = useState(false);
-  const [favoritos, setFavoritos] = useState<ConcursoId[]>(() => carregarFavoritos());
+  const STORAGE_FAVORITOS_KEY = chaveAluno(useApp().uid, 'carreiras');
+  const [favoritos, setFavoritos] = useState<ConcursoId[]>(() => carregarFavoritos(STORAGE_FAVORITOS_KEY));
   const inputRef = useRef<HTMLInputElement>(null);
 
   const favoritosSet = useMemo(() => new Set<string>(favoritos), [favoritos]);
