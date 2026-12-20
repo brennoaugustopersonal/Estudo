@@ -7,13 +7,14 @@ import { lerProgresso, reconciliarProgresso } from '../src/utils/cloudProgress.t
 import { extrairAtualizacaoAssinaturaStripe, gravarAssinatura } from '../src/utils/stripeWebhookSync.ts';
 
 const projectId = 'demo-meta';
+const port = Number(process.env.DEMO_FIRESTORE_PORT || 8811);
 const config = { projectId, databaseId: '(default)' };
 const contas = [];
 setLogLevel('silent');
 function conectar(uid) {
   const app = initializeApp({ projectId }, uid);
   const db = getFirestore(app);
-  connectFirestoreEmulator(db, '127.0.0.1', 8811, {
+  connectFirestoreEmulator(db, '127.0.0.1', port, {
     mockUserToken: { sub: uid, email: `${uid}@example.org`, email_verified: true },
   });
   contas.push({ app, db });
@@ -37,6 +38,18 @@ try {
   assert.deepEqual(salvo.questoesFavoritas, ['x', 'y']);
   const negado = { code: 'permission-denied' };
   await assert.rejects(getDocFromServer(doc(b, 'progress', uid)), negado);
+  for (const [geracao, xpTotal] of [['reset', 0], ['restauracao', 42]]) {
+    const atual = lerProgresso({ geracao, xpTotal, concursoAtivoId: inicial.concursoAtivoId });
+    for (const local of [atual, inicial]) {
+      await runTransaction(a, async tx => {
+        const remoto = lerProgresso((await tx.get(progresso)).data());
+        const dados = reconciliarProgresso(remoto, local, inicial, local === atual);
+        tx.set(progresso, { uid, ...dados, updatedAt: serverTimestamp() });
+      });
+    }
+    assert.deepEqual(lerProgresso((await getDocFromServer(progresso)).data()), atual);
+    await assert.rejects(setDoc(progresso, { uid, ...inicial, updatedAt: serverTimestamp() }), negado);
+  }
   const assinatura = doc(a, 'subscriptions', uid);
   const fim = new Date(Date.now() + 7 * 86400000);
   await setDoc(assinatura, { uid, email: `${uid}@example.org`, status: 'trialing', planId: 'trial',
@@ -45,7 +58,7 @@ try {
   globalThis.fetch = (url, opts) => {
     const destino = new URL(url);
     assert.equal(destino.hostname, 'firestore.googleapis.com');
-    return original(`http://127.0.0.1:8811${destino.pathname}`, opts);
+    return original(`http://127.0.0.1:${port}${destino.pathname}`, opts);
   };
   const evento = extrairAtualizacaoAssinaturaStripe({
     type: 'checkout.session.async_payment_succeeded', id: `evt_${uid}`,

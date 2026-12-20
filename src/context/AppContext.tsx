@@ -132,6 +132,9 @@ const METADADOS_BACKUP_PADRAO: MetadadosBackup = {
 interface AppContextType {
   uid: string;
   hidratarProgresso: (remoto: ProgressoCompacto) => void;
+  geracao: string;
+  substituirResumo: boolean;
+  confirmarResumo: (id: string) => void;
   recuperarBackupAnterior: () => boolean;
   concursoAtivoId: ConcursoId;
   setConcursoAtivoId: (id: ConcursoId) => void;
@@ -378,6 +381,11 @@ export const AppProvider: React.FC<{ children: React.ReactNode; uid: string }> =
   const [bancoQuestoesCarregando, setBancoQuestoesCarregando] = useState(true);
   const [erroPersistencia, setErroPersistencia] = useState<string | null>(null);
   const [hidratado, setHidratado] = useState(false);
+  const [versao, setVersao] = useState({ geracao: '', substituirResumo: false });
+  const confirmarResumo = React.useCallback((id: string) => {
+    setVersao(v => v.geracao === id && v.substituirResumo ? { ...v, substituirResumo: false } : v);
+  }, []);
+  const novaVersao = () => setVersao({ geracao: crypto.randomUUID(), substituirResumo: true });
 
   useEffect(() => {
     registrarEstadoNavegacao({
@@ -411,7 +419,20 @@ export const AppProvider: React.FC<{ children: React.ReactNode; uid: string }> =
 
   const leituraFalhou = React.useRef(false);
   const alunoNovo = React.useRef(false);
+  const backupAtual = React.useRef<() => string>(() => '');
   const hidratarProgresso = React.useCallback((remoto: ProgressoCompacto) => {
+    if (versao.substituirResumo) return;
+    if (remoto.geracao !== versao.geracao) {
+      if (!alunoNovo.current) localStorage.setItem(chaveRecuperacao, backupAtual.current());
+      limparHistorico(true);
+      setVersao({ geracao: remoto.geracao, substituirResumo: false });
+      setXpTotal(remoto.xpTotal);
+      setTopicosEstudados(remoto.topicosEstudados);
+      setQuestoesFavoritas(remoto.questoesFavoritas);
+      setProgressoLeiSeca({ ...PROGRESSO_LEI_SECA_PADRAO, artigosLidos: remoto.artigosLidos });
+      if (remoto.concursoAtivoId) setConcursoAtivoId(remoto.concursoAtivoId);
+      return;
+    }
     setXpTotal(atual => Math.max(atual, remoto.xpTotal));
     setTopicosEstudados(atual => unirTopicos(remoto.topicosEstudados, atual));
     setQuestoesFavoritas(atual => [...new Set([...atual, ...remoto.questoesFavoritas])]);
@@ -422,7 +443,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode; uid: string }> =
     if (alunoNovo.current && carreira && !concursoRecuperado) {
       setConcursoAtivoId(atual => atual === concursoInicial ? carreira : atual);
     }
-  }, [concursoInicial, concursoRecuperado]);
+  }, [concursoInicial, concursoRecuperado, versao]);
 
   // Carregar dados salvos do localStorage
   useEffect(() => {
@@ -431,6 +452,9 @@ export const AppProvider: React.FC<{ children: React.ReactNode; uid: string }> =
       alunoNovo.current = !salvo;
       if (salvo) {
         const dados = JSON.parse(salvo);
+        if (typeof dados.geracao === 'string' && dados.geracao.length <= 64) {
+          setVersao({ geracao: dados.geracao, substituirResumo: !!dados.geracao && dados.substituirResumo === true });
+        }
         const concursoSalvo = sanitizarConcursoId(dados.concursoAtivoId);
         if (concursoSalvo && !concursoRecuperado) setConcursoAtivoId(concursoSalvo);
         if (Array.isArray(dados.tentativas)) setTentativas(sanitizarTentativasImportadas(dados.tentativas));
@@ -538,6 +562,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode; uid: string }> =
       pendente.current = null;
       try {
         const dados = {
+          ...versao,
           concursoAtivoId,
           tentativas,
           itensRevisao,
@@ -566,10 +591,11 @@ export const AppProvider: React.FC<{ children: React.ReactNode; uid: string }> =
       }
     };
     pendente.current = salvar;
-    const timeout = window.setTimeout(salvar, 500);
+    const timeout = window.setTimeout(salvar, versao.substituirResumo ? 0 : 500);
     return () => window.clearTimeout(timeout);
   }, [
     hidratado,
+    versao,
     concursoAtivoId,
     tentativas,
     itensRevisao,
@@ -1272,6 +1298,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode; uid: string }> =
     );
   };
 
+  backupAtual.current = gerarBackup;
   const exportarDadosJson = () => {
     registrarBackupRealizado();
     return gerarBackup();
@@ -1281,8 +1308,9 @@ export const AppProvider: React.FC<{ children: React.ReactNode; uid: string }> =
     try {
       const dados = prepararBackup(jsonString, uid);
       const aviso = dados.legado ? 'Arquivo sem identificação de conta. Confirme que o backup é seu. ' : '';
-      if (!window.confirm(`${aviso}Substituir o progresso local por ${dados.tentativas.length} respostas e ${dados.xpTotal} XP? Uma cópia anterior ficará neste navegador.`)) return false;
+      if (!window.confirm(`${aviso}Substituir o progresso local e o resumo na nuvem por ${dados.tentativas.length} respostas e ${dados.xpTotal} XP? Os outros aparelhos reiniciarão o histórico local ao sincronizar. Uma cópia anterior ficará neste navegador.`)) return false;
       localStorage.setItem(chaveRecuperacao, gerarBackup());
+      novaVersao();
       leituraFalhou.current = false;
       setConcursoAtivoId(dados.concursoAtivoId);
       setTentativas(dados.tentativas);
@@ -1322,17 +1350,23 @@ export const AppProvider: React.FC<{ children: React.ReactNode; uid: string }> =
   };
 
   const reiniciarProgresso = () => {
+    novaVersao();
+    limparHistorico();
+  };
+
+  function limparHistorico(somenteResumo = false) {
     pendente.current = null;
     setTentativas([]);
     setItensRevisao([]);
     setTopicosEstudados({});
     setQuestoesFavoritas([]);
-    setAnotacoesQuestoes({});
-    setQuestoesRecortadas([]);
     setXpTotal(0);
     setMedalhas(MEDALHAS_PADRAO);
     setLicoesConcluidas([]);
     setHistoricoXP([]);
+    if (somenteResumo) return;
+    setAnotacoesQuestoes({});
+    setQuestoesRecortadas([]);
     setMetasEstudo(METAS_PADRAO);
     setProgressoLeiSeca(PROGRESSO_LEI_SECA_PADRAO);
     setHistoricoDiscursivas([]);
@@ -1340,9 +1374,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode; uid: string }> =
     setEstadoTAF(ESTADO_TAF_PADRAO);
     setMetadadosBackup(METADADOS_BACKUP_PADRAO);
     setEditalVerticalizado({});
-    localStorage.removeItem(STORAGE_KEY);
-    localStorage.removeItem(RECORTES_STORAGE_KEY);
-  };
+  }
 
   if (!hidratado) return null;
   return (
@@ -1350,6 +1382,8 @@ export const AppProvider: React.FC<{ children: React.ReactNode; uid: string }> =
       value={{
         uid,
         hidratarProgresso,
+        ...versao,
+        confirmarResumo,
         recuperarBackupAnterior,
         concursoAtivoId,
         setConcursoAtivoId,

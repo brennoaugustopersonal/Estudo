@@ -9,6 +9,7 @@ const inteiro = (n: unknown, max: number) => typeof n === 'number' && Number.isF
 export function lerProgresso(dados: Record<string, unknown> = {}) {
   const totalResolvidas = inteiro(dados.totalResolvidas, 1000000);
   return {
+    geracao: typeof dados.geracao === 'string' && dados.geracao.length <= 64 ? dados.geracao : '',
     concursoAtivoId: sanitizarConcursoId(dados.concursoAtivoId),
     xpTotal: inteiro(dados.xpTotal, 10000000),
     totalResolvidas,
@@ -42,7 +43,12 @@ function reconciliarLista(remota: string[], local: string[], anterior: string[],
   ])].slice(0, limite);
 }
 
-export function reconciliarProgresso(remoto: ProgressoCompacto, local: ProgressoCompacto, anterior: ProgressoCompacto) {
+export function reconciliarProgresso(remoto: ProgressoCompacto, local: ProgressoCompacto, anterior: ProgressoCompacto, substituir = false) {
+  if (remoto.geracao !== local.geracao) {
+    if (!substituir || !local.geracao) return remoto;
+    remoto = lerProgresso({ geracao: local.geracao });
+    anterior = remoto;
+  }
   const resumo = { ...remoto.resumoDiario };
   for (const [dia, dados] of Object.entries(local.resumoDiario)) {
     if (!resumo[dia] || resumo[dia].q <= dados.q) resumo[dia] = dados;

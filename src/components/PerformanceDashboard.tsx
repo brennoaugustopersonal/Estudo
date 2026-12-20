@@ -242,7 +242,7 @@ export const PerformanceDashboard: React.FC = () => {
   const handleConfirmarReset = () => {
     reiniciarProgresso();
     setModalResetAberto(false);
-    setMensagemSucesso('Histórico e progresso local reiniciados com sucesso.');
+    setMensagemSucesso('Progresso local zerado. A nuvem será atualizada na sincronização.');
     setTimeout(() => setMensagemSucesso(''), 4000);
   };
 
@@ -977,10 +977,10 @@ export const PerformanceDashboard: React.FC = () => {
         >
           <div className="bg-white rounded-xl border border-slate-200 max-w-md w-full p-6 space-y-4 shadow-xl">
             <h3 id="modal-reset-title" className="font-bold text-slate-900 text-base">
-              Zerar Progresso Local?
+              Zerar progresso em todos os aparelhos?
             </h3>
             <p className="text-xs text-slate-600 leading-relaxed">
-              Esta ação apaga seu histórico de tentativas, fila SM-2, anotações pessoais, XP, medalhas e recortes salvos neste navegador. Recomendamos exportar um backup antes.
+              A sincronização zerará o resumo na nuvem, tentativas, revisões, XP e medalhas em todos os aparelhos. Neste navegador, apagará também notas de questões, recortes, discursivas, cronograma e TAF. Exporte um backup antes.
             </p>
             <div className="flex items-center justify-end gap-2 text-xs pt-2">
               <button

@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { doc, getDocFromServer, runTransaction, serverTimestamp } from 'firebase/firestore';
+import { doc, onSnapshot, runTransaction, serverTimestamp } from 'firebase/firestore';
 import { db } from '../firebase';
 import { useAuth } from '../context/AuthContext';
 import { useApp } from '../context/AppContext';
@@ -12,7 +12,7 @@ export function useCloudProgressSync(habilitado: boolean) {
   const { user, acessoLiberado, atualizarConcursoPerfil } = useAuth();
   const {
     uid, concursoAtivoId, xpTotal, estatisticas, tentativas, topicosEstudados,
-    questoesFavoritas, progressoLeiSeca, hidratarProgresso,
+    questoesFavoritas, progressoLeiSeca, hidratarProgresso, geracao, substituirResumo, confirmarResumo,
   } = useApp();
   const ativo = habilitado && acessoLiberado && user?.uid === uid;
   const [statusSync, setStatusSync] = useState<StatusSyncNuvem>('idle');
@@ -26,27 +26,38 @@ export function useCloudProgressSync(habilitado: boolean) {
     if (!ativo) return;
     let cancelado = false;
     let timer: number;
-    async function carregar() {
-      try {
-        setStatusSync('syncing');
-        const snap = await getDocFromServer(doc(db, 'progress', uid));
-        if (cancelado) return;
-        const remoto = lerProgresso(snap.data());
-        anterior.current = remoto;
-        hidratarProgresso(remoto);
-        setPronto(true);
-      } catch {
-        if (cancelado) return;
-        setStatusSync('error');
-        timer = window.setTimeout(carregar, 30000);
-      }
+    let parar: (() => void) | undefined;
+    function falhou() {
+      if (cancelado) return;
+      parar?.();
+      setPronto(false);
+      setStatusSync('error');
+      timer = window.setTimeout(carregar, 30000);
     }
-    void carregar();
+    function carregar() {
+      let inicial = true;
+      setStatusSync('syncing');
+      parar = onSnapshot(doc(db, 'progress', uid), { includeMetadataChanges: true }, snap => {
+        if (cancelado || snap.metadata.fromCache || snap.metadata.hasPendingWrites) return;
+        const remoto = lerProgresso(snap.data());
+        if (!inicial && (substituirResumo || remoto.geracao === geracao)) return;
+        inicial = false;
+        try {
+          anterior.current = remoto;
+          if (!substituirResumo) hidratarProgresso(remoto);
+          setPronto(true);
+        } catch {
+          falhou();
+        }
+      }, falhou);
+    }
+    carregar();
     return () => {
       cancelado = true;
+      parar?.();
       window.clearTimeout(timer);
     };
-  }, [ativo, uid, hidratarProgresso]);
+  }, [ativo, uid, hidratarProgresso, geracao, substituirResumo]);
 
   const resumoDiario = useMemo(() => Object.fromEntries(
     construirSerieDesempenhoTemporal(tentativas, 'all').series.slice(-365).map(p => [
@@ -58,7 +69,7 @@ export function useCloudProgressSync(habilitado: boolean) {
   useEffect(() => {
     if (!ativo || !pronto) return;
     const local = lerProgresso({
-      concursoAtivoId, xpTotal, totalResolvidas, totalAcertos,
+      geracao, concursoAtivoId, xpTotal, totalResolvidas, totalAcertos,
       tempoMedioSegundos: Math.round(tempoMedioSegundos),
       resumoDiario, topicosEstudados, questoesFavoritas, artigosLidos,
     });
@@ -72,17 +83,19 @@ export function useCloudProgressSync(habilitado: boolean) {
           const snap = await tx.get(ref);
           if (cancelado) return;
           const remoto = lerProgresso(snap.data());
-          const dados = reconciliarProgresso(remoto, local, anterior.current);
+          const dados = reconciliarProgresso(remoto, local, anterior.current, substituirResumo);
           if (!snap.exists() || JSON.stringify(dados) !== JSON.stringify(remoto)) {
             tx.set(ref, { uid, ...dados, updatedAt: serverTimestamp() });
           }
           return dados;
         });
         if (!salvo) return;
+        if (salvo.geracao !== geracao) return;
+        if (substituirResumo) confirmarResumo(geracao);
         const mudouCarreira = anterior.current.concursoAtivoId !== salvo.concursoAtivoId;
         anterior.current = local;
         if (cancelado) return;
-        if (mudouCarreira) void atualizarConcursoPerfil(concursoAtivoId);
+        if (mudouCarreira && salvo.concursoAtivoId) void atualizarConcursoPerfil(salvo.concursoAtivoId);
         setUltimaSyncIso(new Date().toISOString());
         setStatusSync('synced');
       } catch {
@@ -92,13 +105,13 @@ export function useCloudProgressSync(habilitado: boolean) {
       }
     };
     const enfileirar = () => { fila.current = fila.current.then(gravar); };
-    let timer = window.setTimeout(enfileirar, 3500);
+    let timer = window.setTimeout(enfileirar, substituirResumo ? 0 : 3500);
     return () => {
       cancelado = true;
       window.clearTimeout(timer);
     };
   }, [ativo, pronto, uid, concursoAtivoId, xpTotal, totalResolvidas, totalAcertos,
     tempoMedioSegundos, resumoDiario, topicosEstudados, questoesFavoritas, artigosLidos,
-    atualizarConcursoPerfil]);
+    atualizarConcursoPerfil, geracao, substituirResumo, confirmarResumo]);
   return { statusSync, ultimaSyncIso };
 }

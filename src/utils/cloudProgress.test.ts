@@ -4,6 +4,16 @@ import { lerProgresso, reconciliarProgresso } from './cloudProgress';
 import { prepararBackup } from './restoreBackup';
 import { sanitizarHistoricoXPImportado } from './urlSecurity';
 
+test('reset e restauração substituem o resumo e ignoram gravações de aparelhos antigos', () => {
+  const antigo = lerProgresso({ xpTotal: 999, totalResolvidas: 10, questoesFavoritas: ['antiga'] });
+  const reset = lerProgresso({ geracao: 'reset' });
+  const backup = lerProgresso({ geracao: 'backup', xpTotal: 15, questoesFavoritas: ['nova'] });
+  assert.deepEqual(reconciliarProgresso(antigo, reset, antigo, true), reset);
+  assert.deepEqual(reconciliarProgresso(reset, antigo, antigo), reset);
+  assert.deepEqual(reconciliarProgresso(antigo, backup, antigo, true), backup);
+  assert.deepEqual(reconciliarProgresso(backup, reset, reset), backup);
+});
+
 test('o histórico de XP exportado não perde registros depois do item 5000', () => {
   const registros = Array.from({ length: 5001 }, (_, i) => ({
     id: `x${i}`, descricao: 'Teste', pontosXP: 5, data: '2026-12-20T18:00:00Z', origem: 'QUESTAO',
