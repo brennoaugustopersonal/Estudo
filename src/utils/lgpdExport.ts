@@ -56,11 +56,16 @@ export function montarPayloadLgpd(params: {
       provedor: provedorPrincipal,
       emailVerificado: params.user.emailVerified,
     },
-    assinatura: {
-      plano: obterRotuloPlano(params.assinatura?.planId),
-      status: obterRotuloStatusAssinatura(params.assinatura?.status),
+    assinatura: params.assinatura ? {
+      plano: obterRotuloPlano(params.assinatura.planId, params.assinatura),
+      status: obterRotuloStatusAssinatura(params.assinatura.status, params.assinatura),
       acessoLiberado: params.statusAcesso.temAcesso,
       expiraEmIso: params.statusAcesso.expiraEmIso,
+    } : {
+      plano: null,
+      status: 'Não verificada',
+      acessoLiberado: params.statusAcesso.temAcesso ? true : null,
+      expiraEmIso: null,
     },
     historicoEstudos: {
       ...historicoEstudos,

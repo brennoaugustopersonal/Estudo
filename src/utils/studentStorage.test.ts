@@ -5,6 +5,15 @@ import { montarPayloadLgpd } from './lgpdExport';
 import { calcularStatusAcesso } from './subscription';
 import type { User } from 'firebase/auth';
 
+test('a exportação offline sem consulta da assinatura não declara ausência de plano', () => {
+  const { assinatura } = montarPayloadLgpd({
+    user: { uid: 'offline' } as User, assinatura: null, statusAcesso: calcularStatusAcesso(null),
+  });
+  assert.equal(assinatura.plano, null);
+  assert.equal(assinatura.status, 'Não verificada');
+  assert.equal(assinatura.acessoLiberado, null);
+});
+
 test('exportação com acesso expirado não herda dados de outro aluno nem do legado', () => {
   const dados = new Map([
     ['concursos_plataforma_dados_v2', '{"xpTotal":321}'],
