@@ -87,7 +87,7 @@ service cloud.firestore {
         && isValidId(data.uid)
         && isValidEmail(data.email)
         && data.status in ['trialing', 'active', 'past_due', 'canceled', 'expired']
-        && data.planId in ['trial', 'mensal', 'trimestral', 'anual']
+        && data.planId in ['trial', 'mensal', 'trimestral', 'anual', 'vitalicio']
         && data.gatewayProvider in ['none', 'stripe', 'manual_admin']
         && (!('gatewayCustomerId' in data) || (data.gatewayCustomerId is string && data.gatewayCustomerId.size() <= 128))
         && (!('gatewaySubscriptionId' in data) || (data.gatewaySubscriptionId is string && data.gatewaySubscriptionId.size() <= 128))

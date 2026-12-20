@@ -120,6 +120,7 @@ const MainContent: React.FC = () => {
         aoAbrirTutor={() => setTutorAberto(true)}
         aoAbrirBuscaGlobal={() => setBuscaGlobalAberta(true)}
         aoAbrirConta={() => setContaAberta(true)}
+        aoAbrirAdmin={isAdmin ? () => setAdminAberto(true) : undefined}
         rotuloConta={rotuloContaCurto}
         darkMode={darkMode}
         aoAlternarTema={toggleTheme}
