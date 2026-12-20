@@ -68,7 +68,6 @@ export function calcularComboAtual(tentativas: TentativaRegistro[]): ComboStatus
 export function gerarMissoesDiarias(params: {
   tentativas: TentativaRegistro[];
   revisoesPendentes: number;
-  aulasConcluidasCount: number;
   agora?: Date;
 }): ResumoMissoesDiarias {
   const agora = params.agora ?? new Date();
@@ -86,7 +85,7 @@ export function gerarMissoesDiarias(params: {
 
   const m1Concluida = questoesHoje >= 10;
   const m2Concluida = questoesHoje >= 5 && taxaHoje >= 70;
-  const m3Concluida = params.revisoesPendentes === 0 && (questoesHoje >= 1 || params.aulasConcluidasCount >= 1);
+  const m3Concluida = params.revisoesPendentes === 0 && questoesHoje >= 3;
 
   const missoes: MissaoDiaria[] = [
     {
@@ -115,12 +114,12 @@ export function gerarMissoesDiarias(params: {
       descricao:
         params.revisoesPendentes > 0
           ? `Zere ${params.revisoesPendentes} revisão(ões) espaçada(s) vencida(s).`
-          : 'Mantenha a memória blindada concluindo ao menos 1 estudo hoje.',
-      progressoAtual: m3Concluida ? 1 : 0,
-      meta: 1,
+          : 'Sem revisões vencidas: resolva 3 questões hoje para fixar a memória.',
+      progressoAtual: params.revisoesPendentes > 0 ? 0 : Math.min(questoesHoje, 3),
+      meta: params.revisoesPendentes > 0 ? params.revisoesPendentes : 3,
       concluida: m3Concluida,
       xpBonus: 30,
-      abaDestino: params.revisoesPendentes > 0 ? 'revisao' : 'teoria',
+      abaDestino: params.revisoesPendentes > 0 ? 'revisao' : 'questoes',
     },
   ];
 

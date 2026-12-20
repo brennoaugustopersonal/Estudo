@@ -50,11 +50,35 @@ test('gerarMissoesDiarias contabiliza 3 missoes completas quando metas de hoje s
   const resumo = gerarMissoesDiarias({
     tentativas,
     revisoesPendentes: 0,
-    aulasConcluidasCount: 1,
     agora,
   });
   assert.equal(resumo.concluidas, 3);
   assert.equal(resumo.todasConcluidas, true);
   assert.equal(resumo.progressoGeralPercentual, 100);
   assert.equal(resumo.xpTotalMissoes, 120);
+});
+
+test('gerarMissoesDiarias exige atividade de hoje na missao SM-2 e aponta para a aba correspondente', () => {
+  const agora = new Date('2026-12-20T18:00:00.000Z');
+  const semHoje = gerarMissoesDiarias({
+    tentativas: [makeTentativa(1, true, '2026-12-19T12:00:00.000Z')],
+    revisoesPendentes: 0,
+    agora,
+  });
+  const m3SemHoje = semHoje.missoes.find((m) => m.id === 'revisao-ou-teoria');
+  assert.equal(m3SemHoje?.concluida, false);
+  assert.equal(m3SemHoje?.abaDestino, 'questoes');
+
+  const comRevisao = gerarMissoesDiarias({
+    tentativas: [
+      makeTentativa(1, true, '2026-12-20T15:00:00.000Z'),
+      makeTentativa(2, true, '2026-12-20T15:01:00.000Z'),
+      makeTentativa(3, true, '2026-12-20T15:02:00.000Z'),
+    ],
+    revisoesPendentes: 2,
+    agora,
+  });
+  const m3ComRev = comRevisao.missoes.find((m) => m.id === 'revisao-ou-teoria');
+  assert.equal(m3ComRev?.concluida, false);
+  assert.equal(m3ComRev?.abaDestino, 'revisao');
 });
