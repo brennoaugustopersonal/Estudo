@@ -737,7 +737,7 @@ export const ImmersiveQuestionMode: React.FC<ImmersiveQuestionModeProps> = ({
               {questaoAtual.textoBase && (
                 <div className="bg-slate-50 dark:bg-[#141418] p-4 rounded-xl border border-slate-200 dark:border-zinc-800 text-xs sm:text-sm text-slate-700 dark:text-zinc-300 leading-relaxed font-serif">
                   <span className="text-[10px] font-sans font-bold text-slate-400 dark:text-orange-400 uppercase tracking-wider block mb-1">
-                    Texto-Base Oficial
+                    Texto de apoio
                   </span>
                   {questaoAtual.textoBase}
                 </div>
@@ -886,7 +886,7 @@ export const ImmersiveQuestionMode: React.FC<ImmersiveQuestionModeProps> = ({
                       onClick={() => setMostrarDistratores((v) => !v)}
                       className="w-full flex items-center justify-between px-4 py-3 text-left font-bold text-slate-900 dark:text-zinc-100 hover:bg-slate-100 dark:hover:bg-zinc-800/70 transition-colors cursor-pointer"
                     >
-                      <span>Explicação Oficial & Análise de Distratores</span>
+                      <span>Comentário e análise das alternativas</span>
                       {mostrarDistratores ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />}
                     </button>
                     {mostrarDistratores && (

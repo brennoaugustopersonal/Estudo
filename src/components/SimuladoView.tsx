@@ -320,7 +320,7 @@ export const SimuladoView: React.FC = () => {
         const dados: SimuladoSessionData = JSON.parse(sessaoSalva);
         const ehRecente = Date.now() - dados.timestamp < 6 * 3600 * 1000;
         if (ehRecente && dados.iniciado && Array.isArray(dados.questoes) && dados.questoes.length > 0) {
-          setTituloSimuladoAtivo(dados.tituloSimulado || 'Simulado Oficial');
+          setTituloSimuladoAtivo(dados.tituloSimulado || 'Simulado');
           setQuestoesEmExecucao(dados.questoes);
           setNotaCorte(dados.notaCorte ?? calcularCorteProporcional(dados.questoes.length, concursoAtivo.regrasPontuacao));
           setTempoRestanteSegundos(dados.tempoRestanteSegundos);
@@ -576,7 +576,7 @@ export const SimuladoView: React.FC = () => {
             {simuladoIniciado
               ? 'Sala de Prova Interativa'
               : finalizado
-              ? 'Boletim de Desempenho & Gabarito Oficial'
+              ? 'Boletim e gabarito do simulado'
               : 'Escolher Prova, Banca & Recortar Caderno Original'}
           </h1>
         </div>
@@ -1600,7 +1600,7 @@ export const SimuladoView: React.FC = () => {
                     Confirmar Entrega do Caderno?
                   </h3>
                   <p className="text-xs text-slate-600">
-                    Revise o resumo do seu preenchimento antes de fechar o gabarito oficial:
+                    Revise suas respostas antes de finalizar:
                   </p>
                 </div>
 
@@ -1855,7 +1855,7 @@ export const SimuladoView: React.FC = () => {
             <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 pb-4">
               <div>
                 <h3 className="text-base font-bold text-slate-900">
-                  Gabarito Oficial Comentado
+                  Gabarito comentado
                 </h3>
                 <p className="text-xs text-slate-500">
                   Fundamentação legal, jurisprudência e padrão de pegadinhas explorado em cada item.
@@ -1949,7 +1949,7 @@ export const SimuladoView: React.FC = () => {
                           </strong>
                         </div>
                         <div>
-                          <span className="text-slate-500 mr-1.5">Gabarito Oficial:</span>
+                          <span className="text-slate-500 mr-1.5">Gabarito:</span>
                           <strong className="text-emerald-700">Opção {q.gabaritoOficial}</strong>
                         </div>
                       </div>
@@ -1988,7 +1988,7 @@ export const SimuladoView: React.FC = () => {
                                 rel="noopener noreferrer"
                                 className="inline-flex items-center gap-1 font-semibold text-indigo-700 hover:underline shrink-0"
                               >
-                                <span>Conferir Fonte Oficial</span>
+                                <span>Consultar referência</span>
                                 <ExternalLink className="w-3 h-3" />
                               </a>
                             </div>

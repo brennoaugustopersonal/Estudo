@@ -118,6 +118,7 @@ export const QuestionSolverView: React.FC = () => {
     }
   }, [concursoAtivoId]); // eslint-disable-line react-hooks/exhaustive-deps
 
+  const temCertificadas = useMemo(() => todasQuestoes.some(q => q.tipo === 'REAL'), [todasQuestoes]);
   const disciplinasDisponiveis = useMemo(
     () =>
       Array.from(new Map(todasQuestoes.map((q) => [q.disciplinaId, q.disciplinaNome])).entries())
@@ -343,11 +344,12 @@ export const QuestionSolverView: React.FC = () => {
                   { id: 'TODOS', label: 'Todas' },
                   { id: 'NAO_RESOLVIDAS', label: 'Não Resolvidas' },
                   { id: 'ERRADAS_RECENTES', label: 'Erradas Recentes' },
-                  { id: 'SO_PROVA_REAL', label: 'Só Provas Reais' },
+                  { id: 'SO_PROVA_REAL', label: temCertificadas ? 'Só provas reais' : 'Sem itens certificados' },
                 ] as const
               ).map((chip) => (
                 <button
                   key={chip.id}
+                  disabled={chip.id === 'SO_PROVA_REAL' && !temCertificadas}
                   aria-pressed={filtroEstado === chip.id}
                   type="button"
                   onClick={() => {
@@ -487,7 +489,7 @@ export const QuestionSolverView: React.FC = () => {
             className="bg-slate-100 font-medium text-slate-800 text-xs px-2.5 py-1.5 rounded-lg border border-slate-200 focus:outline-none"
           >
             <option value="TODOS">Todos os Tipos</option>
-            <option value="REAL">Questões Reais (Oficiais)</option>
+            <option value="REAL" disabled={!temCertificadas}>Provas reais{!temCertificadas && ' (indisponíveis)'}</option>
             <option value="ADAPTADA">Questões Adaptadas</option>
             <option value="INEDITA">Questões Inéditas Calibradas</option>
           </select>
@@ -578,7 +580,7 @@ export const QuestionSolverView: React.FC = () => {
                   className="inline-flex items-center gap-1 text-[11px] font-semibold text-blue-600 hover:text-blue-800 dark:text-yellow-300 dark:hover:text-yellow-200 hover:underline"
                   title="Verificar prova original"
                 >
-                  Fonte Oficial <ExternalLink className="w-3 h-3" />
+                  Consultar referência <ExternalLink className="w-3 h-3" />
                 </a>
               );
             })()}
@@ -601,7 +603,7 @@ export const QuestionSolverView: React.FC = () => {
         {questaoAtual.textoBase && (
           <div className="bg-slate-50 p-4 rounded-lg border border-slate-200 text-xs text-slate-700 leading-relaxed font-serif">
             <span className="text-[10px] font-sans font-semibold text-slate-400 uppercase tracking-wider block mb-1">
-              Texto-Base Oficial
+              Texto de apoio
             </span>
             {questaoAtual.textoBase}
           </div>
@@ -756,7 +758,7 @@ export const QuestionSolverView: React.FC = () => {
             {/* Fundamentação Completa */}
             <div className="bg-slate-50 p-4 rounded-xl border border-slate-200 space-y-3">
               <div>
-                <span className="font-bold text-slate-900 block mb-1">Fundamentação e Explicação Oficial:</span>
+                <span className="font-bold text-slate-900 block mb-1">Comentário da questão:</span>
                 <p className="text-slate-700 whitespace-pre-line leading-relaxed">{questaoAtual.explicacao}</p>
               </div>
 

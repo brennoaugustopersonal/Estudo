@@ -129,7 +129,7 @@ export const CadernoLongoPlayer: React.FC<CadernoLongoPlayerProps> = ({ cadernoI
               Cadernos Completos com Textos Longos de Prova ({cadernosOrdenados.length} Carreiras)
             </h2>
             <p className="text-xs text-slate-600 mt-1">
-              Treine resistência de leitura com textos editoriais longos e casos policiais/viários integrados no padrão oficial de cada banca.
+              Treine resistência de leitura com textos longos e casos elaborados para a prática.
             </p>
           </div>
           <span className="text-xs font-mono font-semibold text-slate-600 shrink-0">
@@ -420,7 +420,7 @@ export const CadernoLongoPlayer: React.FC<CadernoLongoPlayerProps> = ({ cadernoI
                 </div>
                 <p className="text-slate-800 whitespace-pre-line leading-relaxed">{q.enunciado}</p>
                 <div className="p-3 bg-slate-50 border border-slate-200 rounded-lg text-slate-700 leading-relaxed whitespace-pre-line">
-                  <strong className="text-slate-900">Comentário Oficial: </strong>
+                  <strong className="text-slate-900">Comentário: </strong>
                   {q.explicacao}
                 </div>
                 {q.armadilhaIdentificada && (
@@ -444,7 +444,7 @@ export const CadernoLongoPlayer: React.FC<CadernoLongoPlayerProps> = ({ cadernoI
                       rel="noopener noreferrer"
                       className="inline-flex items-center gap-1 font-semibold text-indigo-700 hover:underline shrink-0"
                     >
-                      <span>Fonte Oficial</span>
+                      <span>Consultar referência</span>
                       <ExternalLink className="w-3 h-3" />
                     </a>
                   </div>
