@@ -42,8 +42,16 @@ export const PaywallScreen: React.FC = () => {
     const checkout = params.get('checkout');
     const sessionId = params.get('session_id');
     if (!checkout) return;
+    const limparRetorno = () => {
+      const url = new URL(window.location.href);
+      if (url.searchParams.get('session_id') !== sessionId) return;
+      url.searchParams.delete('checkout');
+      url.searchParams.delete('session_id');
+      window.history.replaceState(window.history.state, '', url);
+    };
 
     if (checkout === 'cancelado') {
+      limparRetorno();
       setMensagemRetorno({
         tipo: 'info',
         texto: 'Pagamento cancelado. Você pode escolher seu plano novamente quando quiser.',
@@ -67,11 +75,15 @@ export const PaywallScreen: React.FC = () => {
           if (!resp.ok) {
             setMensagemRetorno({ tipo: 'info', texto: 'Não foi possível consultar a compra. Confira sua conta e o comprovante antes de tentar outro pagamento.' });
           } else if (data.paymentStatus === 'paid' || data.paymentStatus === 'no_payment_required') {
+            limparRetorno();
             setMensagemRetorno({
               tipo: 'sucesso',
               texto:
                 'Pagamento confirmado pela Stripe! Caso o acesso ainda não tenha liberado automaticamente, aguarde alguns segundos ou fale com o administrador.',
             });
+          } else if (data.status === 'expired') {
+            limparRetorno();
+            setMensagemRetorno({ tipo: 'info', texto: 'Sessão expirada. Inicie um novo pagamento.' });
           } else {
             setMensagemRetorno({
               tipo: 'info',
