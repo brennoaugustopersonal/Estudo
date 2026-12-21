@@ -495,3 +495,104 @@ test('confirmacao atrasada nao reativa assinatura ja cancelada posteriormente', 
   assert.equal(decisao.aplicar, false);
   assert.equal(decisao.reason, 'stale_activation_after_cancel');
 });
+
+// ---- Troca de plano pelo Portal Stripe (catálogo com lookup_key) ----
+import { montarCatalogoPlanosStripe, extrairPlanoDePrecoStripe } from './stripeWebhookSync.ts';
+
+const catalogoTeste = montarCatalogoPlanosStripe([
+  { id: 'price_mensal1', active: true, lookup_key: 'metaconcursos_mensal', product: 'prod_m' },
+  { id: 'price_trim1', active: true, lookup_key: 'metaconcursos_trimestral', product: 'prod_t' },
+  { id: 'price_anual1', active: true, lookup_key: 'metaconcursos_anual', product: 'prod_a' },
+  { id: 'price_outro', active: true, lookup_key: 'outro_app', product: 'prod_x' },
+  { id: 'price_inativo', active: false, lookup_key: 'metaconcursos_anual', product: 'prod_a' },
+]);
+
+test('catálogo Stripe mapeia preço e produto para o plano e ignora preços inativos ou de outro app', () => {
+  assert.equal(catalogoTeste.precoPorPlano.anual, 'price_anual1');
+  assert.equal(catalogoTeste.planoPorPreco.price_trim1, 'trimestral');
+  assert.equal(catalogoTeste.planoPorProduto.prod_m, 'mensal');
+  assert.equal(catalogoTeste.planoPorPreco.price_outro, undefined);
+  assert.equal(catalogoTeste.planoPorPreco.price_inativo, undefined);
+  assert.deepEqual(montarCatalogoPlanosStripe(null).precoPorPlano, {});
+});
+
+test('plano do preço vem de lookup_key, catálogo ou recorrência, nessa ordem', () => {
+  assert.equal(extrairPlanoDePrecoStripe({ id: 'price_z', lookup_key: 'metaconcursos_anual' }), 'anual');
+  assert.equal(extrairPlanoDePrecoStripe('price_trim1', undefined, catalogoTeste), 'trimestral');
+  assert.equal(extrairPlanoDePrecoStripe('price_desconhecido', 'prod_a', catalogoTeste), 'anual');
+  assert.equal(extrairPlanoDePrecoStripe({ id: 'price_y', recurring: { interval: 'month', interval_count: 3 } }), 'trimestral');
+  assert.equal(extrairPlanoDePrecoStripe({ id: 'price_y', recurring: { interval: 'week', interval_count: 1 } }), undefined);
+});
+
+test('troca de plano no Portal: subscription.updated usa o preço novo e sinaliza metadata desatualizada', () => {
+  const fim = Math.floor(Date.parse('2027-12-21T00:00:00Z') / 1000);
+  const res = extrairAtualizacaoAssinaturaStripe({
+    id: 'evt_upgrade',
+    type: 'customer.subscription.updated',
+    created: Math.floor(Date.parse('2026-12-21T10:00:00Z') / 1000),
+    data: {
+      object: {
+        id: 'sub_troca',
+        customer: 'cus_troca',
+        status: 'active',
+        metadata: { uid: 'uid_troca', email: 'aluno@teste.com', planId: 'mensal' },
+        items: { data: [{ current_period_end: fim, price: { id: 'price_anual1', lookup_key: 'metaconcursos_anual', recurring: { interval: 'year', interval_count: 1 } } }] },
+      },
+    },
+  }, new Date('2026-12-21T10:00:00Z'), catalogoTeste);
+  assert.ok(res);
+  assert.equal(res.planId, 'anual');
+  assert.equal(res.planoMetadataDesatualizado, true);
+  assert.equal(res.accessUntilIso, '2027-12-21T00:00:00.000Z');
+});
+
+test('subscription.updated sem troca não pede para alinhar metadata', () => {
+  const res = extrairAtualizacaoAssinaturaStripe({
+    id: 'evt_sem_troca',
+    type: 'customer.subscription.updated',
+    data: { object: { id: 'sub_1', status: 'active', metadata: { uid: 'u1', planId: 'mensal' },
+      items: { data: [{ price: { id: 'price_mensal1', lookup_key: 'metaconcursos_mensal' } }] } } },
+  }, new Date(), catalogoTeste);
+  assert.ok(res);
+  assert.equal(res.planId, 'mensal');
+  assert.equal(res.planoMetadataDesatualizado, false);
+});
+
+test('fatura de proração usa a linha positiva do plano novo, não o crédito do plano antigo', () => {
+  const fimNovo = Math.floor(Date.parse('2027-12-21T00:00:00Z') / 1000);
+  const fimAntigo = Math.floor(Date.parse('2027-01-10T00:00:00Z') / 1000);
+  const res = extrairAtualizacaoAssinaturaStripe({
+    id: 'evt_fatura_proracao',
+    type: 'invoice.payment_succeeded',
+    created: Math.floor(Date.parse('2026-12-21T10:00:00Z') / 1000),
+    data: {
+      object: {
+        customer: 'cus_troca',
+        parent: { subscription_details: { subscription: 'sub_troca', metadata: { uid: 'uid_troca', planId: 'mensal' } } },
+        lines: { data: [
+          { amount: -2500, period: { end: fimAntigo }, pricing: { price_details: { price: 'price_mensal1', product: 'prod_m' } } },
+          { amount: 23880, period: { end: fimNovo }, pricing: { price_details: { price: 'price_anual1', product: 'prod_a' } } },
+        ] },
+      },
+    },
+  }, new Date('2026-12-21T10:00:00Z'), catalogoTeste);
+  assert.ok(res);
+  assert.equal(res.planId, 'anual');
+  assert.equal(res.accessUntilIso, '2027-12-21T00:00:00.000Z');
+  assert.equal(res.gatewaySubscriptionId, 'sub_troca');
+});
+
+test('fatura sem catálogo continua usando metadata do plano (compatibilidade)', () => {
+  const res = extrairAtualizacaoAssinaturaStripe({
+    id: 'evt_fatura_meta',
+    type: 'invoice.payment_succeeded',
+    data: { object: { subscription: 'sub_1', subscription_details: { metadata: { uid: 'u1', planId: 'trimestral' } },
+      lines: { data: [{ amount: 8970, pricing: { price_details: { price: 'price_desconhecido' } } }] } } },
+  });
+  assert.ok(res);
+  assert.equal(res.planId, 'trimestral');
+});
+
+test('mandate.updated é aceito sem alterar assinatura', () => {
+  assert.equal(extrairAtualizacaoAssinaturaStripe({ id: 'evt_m', type: 'mandate.updated', data: { object: { id: 'mandate_1', status: 'active' } } }), null);
+});

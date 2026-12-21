@@ -5,6 +5,7 @@ import { useAuth } from '../context/AuthContext';
 import { useApp } from '../context/AppContext';
 import { construirSerieDesempenhoTemporal } from '../utils/dashboardCharts';
 import { documentoProgresso, lerProgresso, reconciliarProgresso, type ProgressoCompacto } from '../utils/cloudProgress';
+import { obterMetaSemanalQuestoes } from '../utils/goals';
 
 export type StatusSyncNuvem = 'idle' | 'syncing' | 'synced' | 'error';
 
@@ -68,7 +69,7 @@ export function useCloudProgressSync(habilitado: boolean) {
   ), [tentativas]);
   const { totalResolvidas, totalAcertos, tempoMedioSegundos } = estatisticas;
   const { artigosLidos } = progressoLeiSeca;
-  const metaSemanalQuestoes = Math.min(2000, Math.max(10, Math.round(metasEstudo.metaQuestoesDiaria * 7)));
+  const metaSemanalQuestoes = obterMetaSemanalQuestoes(metasEstudo);
   useEffect(() => {
     if (!ativo || !pronto) return;
     const local = lerProgresso({

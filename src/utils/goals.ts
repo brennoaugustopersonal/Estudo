@@ -102,11 +102,28 @@ export function calcularSequenciaDiasAtivos(
  * Sanitiza metas para garantir limites válidos e seguros
  */
 export function sanitizarMetas(metas?: Partial<MetasEstudo>): MetasEstudo {
+  const semanal = Number(metas?.metaQuestoesSemanal);
   return {
     metaQuestoesDiaria: Math.max(1, Math.min(200, metas?.metaQuestoesDiaria || METAS_PADRAO.metaQuestoesDiaria)),
     metaLicoesDiaria: Math.max(1, Math.min(20, metas?.metaLicoesDiaria || METAS_PADRAO.metaLicoesDiaria)),
     diasMetaSemanal: Math.max(1, Math.min(7, metas?.diasMetaSemanal || METAS_PADRAO.diasMetaSemanal)),
+    ...(Number.isInteger(semanal) && semanal >= 10 && semanal <= 2000 ? { metaQuestoesSemanal: semanal } : {}),
   };
+}
+
+/** Meta diária equivalente a uma meta semanal (mínimo 2 por dia). */
+export function metaDiariaDaSemanal(metaSemanal: number): number {
+  return Math.min(200, Math.max(2, Math.round(metaSemanal / 7)));
+}
+
+/**
+ * Meta semanal de questões exibida e sincronizada. Usa a escolha exata do aluno enquanto ela
+ * continuar coerente com a meta diária; se a diária mudou depois, volta a derivar dela.
+ */
+export function obterMetaSemanalQuestoes(metas: MetasEstudo): number {
+  const semanal = metas.metaQuestoesSemanal;
+  if (semanal !== undefined && metaDiariaDaSemanal(semanal) === metas.metaQuestoesDiaria) return semanal;
+  return Math.min(2000, Math.max(10, Math.round(metas.metaQuestoesDiaria * 7)));
 }
 
 /**

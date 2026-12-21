@@ -200,3 +200,28 @@ describe('adminAnalytics', () => {
     assert.equal(sanitizarNotaAdmin('a'.repeat(500)).length, 300);
   });
 });
+
+describe('cortesias manuais do admin', () => {
+  it('plano liberado manualmente não entra em MRR, pagantes nem receita mensal', async () => {
+    const { construirSerieMensalAdmin } = await import('./adminAnalytics');
+    const agora = new Date('2026-12-20T12:00:00Z');
+    const ate = new Date('2027-01-19T12:00:00Z');
+    const assinaturas: AssinaturaRegistro[] = [
+      { uid: 'pago', email: 'pago@ex.com', status: 'active', planId: 'mensal', gatewayProvider: 'stripe',
+        trialEndsAt: agora, accessUntil: ate, lastPaymentAt: new Date('2026-12-19T12:00:00Z') },
+      { uid: 'cortesia', email: 'cortesia@ex.com', status: 'active', planId: 'anual', gatewayProvider: 'manual_admin',
+        trialEndsAt: agora, accessUntil: ate, lastPaymentAt: new Date('2026-12-19T12:00:00Z') },
+    ];
+    const perfis: PerfilAdminRegistro[] = assinaturas.map(a => ({ uid: a.uid, email: a.email, displayName: a.uid, concursoAtivoId: 'pf-agente', role: 'ALUNO' as const }));
+    const registros = construirRegistrosAlunosAdmin({ perfis, assinaturas, progressos: [], concursosMeta: [], agora });
+    const metricas = calcularMetricasPainelAdmin(registros, agora);
+    assert.equal(metricas.ativosPagos, 1);
+    assert.equal(metricas.cortesiasAtivas, 1);
+    assert.equal(metricas.bloqueados, 0);
+    assert.equal(metricas.mrrEstimadoReais, 39.9);
+    const dezembro = construirSerieMensalAdmin(registros, [], agora).at(-1)!;
+    assert.equal(dezembro.ativacoesRenovacoes, 2);
+    assert.equal(dezembro.receitaEstimadaReais, 39.9);
+    assert.equal(filtrarRegistrosAdmin(registros, { busca: '', status: 'ativo', carreiraId: 'todas' } as never).length, 2);
+  });
+});

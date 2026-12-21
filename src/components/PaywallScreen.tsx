@@ -106,8 +106,14 @@ export const PaywallScreen: React.FC = () => {
     }
   }, [obterIdToken]);
 
+  // Aberta voluntariamente (trial ou plano ativo): sem tom de bloqueio.
+  const acessoEmDia = statusAcesso.estado === 'trialing' || statusAcesso.estado === 'active';
   const tituloBloqueio =
-    statusAcesso.estado === 'trial_expired'
+    statusAcesso.estado === 'trialing'
+      ? 'Escolha seu plano'
+      : statusAcesso.estado === 'active'
+      ? 'Renove ou troque de plano'
+      : statusAcesso.estado === 'trial_expired'
       ? 'Seu teste grátis de 7 dias terminou'
       : statusAcesso.estado === 'past_due'
       ? 'Pagamento pendente'
@@ -174,13 +180,17 @@ export const PaywallScreen: React.FC = () => {
       <main className="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 py-10 sm:py-14 space-y-8">
         <div className="text-center max-w-2xl mx-auto space-y-3">
           <div className="w-12 h-12 rounded-2xl bg-orange-50 dark:bg-orange-950/40 border border-orange-200 dark:border-orange-900/50 text-orange-600 dark:text-[#f97316] flex items-center justify-center mx-auto">
-            <Lock className="w-5 h-5" />
+            {acessoEmDia ? <CreditCard className="w-5 h-5" /> : <Lock className="w-5 h-5" />}
           </div>
           <h1 className="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-[#e6e6eb]">
             {tituloBloqueio}
           </h1>
           <p className="text-sm text-slate-600 dark:text-[#9898a6] leading-relaxed">
-            Seu progresso, questões resolvidas, XP e anotações estão 100% preservados. Status atual:{' '}
+            {statusAcesso.estado === 'trialing'
+              ? 'Ao pagar, o plano começa na hora e substitui o teste grátis. No cartão, a assinatura renova sozinha e pode ser trocada depois em Minha Conta. Status atual: '
+              : statusAcesso.estado === 'active'
+              ? 'Seu acesso continua liberado. No Pix, os dias do novo plano somam ao prazo atual. Status atual: '
+              : 'Seu progresso, questões resolvidas, XP e anotações estão 100% preservados. Status atual: '}
             <strong className="text-slate-900 dark:text-[#facc15]">
               {obterRotuloStatusAssinatura(assinatura?.status)}
             </strong>

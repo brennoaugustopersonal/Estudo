@@ -11,8 +11,7 @@ ENV NODE_ENV=production
 COPY --from=build /app/node_modules ./node_modules
 COPY --from=build /app/dist ./dist
 COPY package.json server.ts firebase-applet-config.json ./
-COPY src/utils/stripeWebhookSync.ts ./src/utils/stripeWebhookSync.ts
-COPY src/utils/aiProvider.ts ./src/utils/aiProvider.ts
-COPY src/utils/securityHardening.ts ./src/utils/securityHardening.ts
+# Utilitários importados pelo server.ts (a pasta inteira evita quebrar o boot quando surgir um import novo)
+COPY src/utils ./src/utils
 EXPOSE 8080
 CMD ["npx", "tsx", "server.ts"]

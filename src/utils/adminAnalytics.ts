@@ -48,6 +48,8 @@ export interface RegistroAlunoAdmin {
   acesso: ResultadoStatusAcesso;
   isPermanente: boolean;
   isPagoAtivo: boolean;
+  /** Acesso ativo liberado manualmente pelo admin (cortesia): não entra em MRR nem receita. */
+  isCortesiaAtiva: boolean;
   temRenovacaoAutomatica: boolean;
   vencimentoEm: Date | null;
   ultimoPagamentoEm: Date | null;
@@ -104,6 +106,7 @@ export interface MetricasPainelAdmin {
   totalAlunos: number;
   emTeste: number;
   ativosPagos: number;
+  cortesiasAtivas: number;
   emAtraso: number;
   permanentes: number;
   bloqueados: number;
@@ -190,6 +193,7 @@ function calcularMrrItem(
   if (!assinatura || isPermanente || acesso.estado !== 'active' || !acesso.temAcesso) {
     return 0;
   }
+  if (assinatura.gatewayProvider === 'manual_admin') return 0;
   if (assinatura.planId === 'mensal' || assinatura.planId === 'trimestral' || assinatura.planId === 'anual') {
     const cfg = MAPA_PLANOS[assinatura.planId as PlanoAssinaturaId];
     return cfg ? cfg.precoMensalEquivalente : 0;
@@ -243,7 +247,10 @@ export function construirRegistrosAlunosAdmin(params: {
 
     const acesso = calcularStatusAcesso(assinatura, agora, false);
     const isPermanente = Boolean(acesso.isPermanente) || ehAssinaturaPermanente(assinatura);
-    const isPagoAtivo = !isPermanente && acesso.estado === 'active' && acesso.temAcesso;
+    const acessoAtivo = !isPermanente && acesso.estado === 'active' && acesso.temAcesso;
+    const ehLiberacaoManual = assinatura?.gatewayProvider === 'manual_admin';
+    const isPagoAtivo = acessoAtivo && !ehLiberacaoManual;
+    const isCortesiaAtiva = acessoAtivo && ehLiberacaoManual;
     const temRenovacaoAutomatica = Boolean(assinatura?.gatewaySubscriptionId?.trim());
 
     const email = (assinatura?.email || perfil?.email || '').trim();
@@ -282,6 +289,7 @@ export function construirRegistrosAlunosAdmin(params: {
       acesso,
       isPermanente,
       isPagoAtivo,
+      isCortesiaAtiva,
       temRenovacaoAutomatica,
       vencimentoEm,
       ultimoPagamentoEm,
@@ -370,6 +378,7 @@ export function calcularMetricasPainelAdmin(
 ): MetricasPainelAdmin {
   let emTeste = 0;
   let ativosPagos = 0;
+  let cortesiasAtivas = 0;
   let emAtraso = 0;
   let permanentes = 0;
   let bloqueados = 0;
@@ -391,6 +400,8 @@ export function calcularMetricasPainelAdmin(
       bloqueados++;
     } else if (r.isPagoAtivo) {
       ativosPagos++;
+    } else if (r.isCortesiaAtiva) {
+      cortesiasAtivas++;
     } else {
       bloqueados++;
     }
@@ -458,6 +469,7 @@ export function calcularMetricasPainelAdmin(
     totalAlunos: registros.length,
     emTeste,
     ativosPagos,
+    cortesiasAtivas,
     emAtraso,
     permanentes,
     bloqueados,
@@ -487,7 +499,7 @@ export function filtrarRegistrosAdmin(
   return registros.filter((r) => {
     if (filtros.status === 'trial' && r.acesso.estado !== 'trialing') return false;
     if (filtros.status === 'permanente' && !r.isPermanente) return false;
-    if (filtros.status === 'ativo' && !r.isPagoAtivo) return false;
+    if (filtros.status === 'ativo' && !r.isPagoAtivo && !r.isCortesiaAtiva) return false;
     if (filtros.status === 'atrasado' && r.acesso.estado !== 'past_due') return false;
     if (filtros.status === 'bloqueado' && (r.acesso.temAcesso || r.isPermanente)) return false;
 
@@ -523,7 +535,7 @@ export function filtrarRegistrosAdmin(
 }
 
 function prioridadeStatusOrdem(r: RegistroAlunoAdmin): number {
-  if (r.isPagoAtivo) return 1;
+  if (r.isPagoAtivo || r.isCortesiaAtiva) return 1;
   if (r.acesso.estado === 'trialing') return 2;
   if (r.isPermanente) return 3;
   if (r.acesso.estado === 'past_due') return 4;
@@ -640,7 +652,8 @@ export function construirSerieMensalAdmin(
       if (pontoPgto) {
         pontoPgto.ativacoesRenovacoes += 1;
         const planId = r.assinatura?.planId;
-        if (planId === 'mensal' || planId === 'trimestral' || planId === 'anual') {
+        const cobradoNaStripe = r.assinatura?.gatewayProvider !== 'manual_admin';
+        if (cobradoNaStripe && (planId === 'mensal' || planId === 'trimestral' || planId === 'anual')) {
           const cfg = MAPA_PLANOS[planId];
           if (cfg) {
             pontoPgto.receitaEstimadaReais =

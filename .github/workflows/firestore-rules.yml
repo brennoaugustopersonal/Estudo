@@ -1,0 +1,47 @@
+name: Publicar regras do Firestore
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - firestore.rules
+      - firebase.json
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: firestore-rules
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    env:
+      FIREBASE_DEPLOY_SA: ${{ secrets.FIREBASE_RULES_DEPLOY_SERVICE_ACCOUNT_JSON }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Verificar credencial de deploy
+        id: credencial
+        run: |
+          if [ -z "$FIREBASE_DEPLOY_SA" ]; then
+            echo "::warning::Secret FIREBASE_RULES_DEPLOY_SERVICE_ACCOUNT_JSON ausente; regras não publicadas."
+            echo "ok=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "ok=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - uses: actions/setup-node@v4
+        if: steps.credencial.outputs.ok == 'true'
+        with:
+          node-version: 22
+
+      - name: Publicar firestore.rules no banco nomeado
+        if: steps.credencial.outputs.ok == 'true'
+        run: |
+          printf '%s' "$FIREBASE_DEPLOY_SA" > "$RUNNER_TEMP/sa.json"
+          export GOOGLE_APPLICATION_CREDENTIALS="$RUNNER_TEMP/sa.json"
+          npx --yes firebase-tools@13 deploy --only firestore:rules --non-interactive
+          rm -f "$RUNNER_TEMP/sa.json"

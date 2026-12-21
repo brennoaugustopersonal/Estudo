@@ -30,7 +30,7 @@ import {
   normalizarProgressoMemoriaAco,
   verificarMedalhas,
 } from '../utils/gamification';
-import { METAS_PADRAO, sanitizarMetas, ehLicaoConcluida, extrairDataLocalDeString } from '../utils/goals';
+import { METAS_PADRAO, sanitizarMetas, metaDiariaDaSemanal, ehLicaoConcluida, extrairDataLocalDeString } from '../utils/goals';
 import { obterDataChaveLocal } from '../utils/engagementEngine';
 import { CONFIG_CRONOGRAMA_PADRAO } from '../utils/cronogramaEngine';
 import { mesclarQuestoesComRecortes } from '../utils/examClipper';
@@ -115,6 +115,10 @@ type DadosSimuladoContexto = {
 
 type ResultadoSimuladoContexto = DadosSimuladoContexto & {
   entradas: EntradaTentativaLote[];
+  /** Tamanho real da prova (inclui itens em branco e anulados). */
+  totalQuestoes?: number;
+  /** Acertos oficiais da correção (anuladas contam ponto, como na prova). */
+  acertos?: number;
 };
 
 const PROGRESSO_LEI_SECA_PADRAO: ProgressoLeiSeca = {
@@ -475,8 +479,10 @@ export const AppProvider: React.FC<{ children: React.ReactNode; uid: string }> =
       setProgressoLeiSeca(atual => ({ ...atual, artigosLidos: remoto.artigosLidos }));
       if (remoto.onboardingConcluido) setOnboardingConcluido(true);
       if (remoto.metaSemanalQuestoes) {
-        const metaDiaria = Math.max(2, Math.round(remoto.metaSemanalQuestoes / 7));
-        setMetasEstudo(atual => ({ ...atual, metaQuestoesDiaria: metaDiaria }));
+        const metaSemanal = remoto.metaSemanalQuestoes;
+        setMetasEstudo(atual => sanitizarMetas({
+          ...atual, metaQuestoesDiaria: metaDiariaDaSemanal(metaSemanal), metaQuestoesSemanal: metaSemanal,
+        }));
       }
       if (remoto.licoesConcluidas.length > 0) {
         setLicoesConcluidas(remoto.licoesConcluidas.slice(0, LIMITE_LICOES_SYNC));
@@ -513,8 +519,10 @@ export const AppProvider: React.FC<{ children: React.ReactNode; uid: string }> =
       });
     }
     if (remoto.metaSemanalQuestoes && alunoNovo.current) {
-      const metaDiaria = Math.max(2, Math.round(remoto.metaSemanalQuestoes / 7));
-      setMetasEstudo(atual => ({ ...atual, metaQuestoesDiaria: metaDiaria }));
+      const metaSemanal = remoto.metaSemanalQuestoes;
+      setMetasEstudo(atual => sanitizarMetas({
+        ...atual, metaQuestoesDiaria: metaDiariaDaSemanal(metaSemanal), metaQuestoesSemanal: metaSemanal,
+      }));
     }
     const carreira = remoto.concursoAtivoId;
     if (alunoNovo.current && carreira && !concursoRecuperado) {
@@ -667,8 +675,6 @@ export const AppProvider: React.FC<{ children: React.ReactNode; uid: string }> =
           licoesConcluidas,
           historicoXP,
           metasEstudo,
-    onboardingConcluido,
-    simuladosRecentes,
           onboardingConcluido,
           simuladosRecentes,
           progressoLeiSeca,
@@ -1188,16 +1194,19 @@ export const AppProvider: React.FC<{ children: React.ReactNode; uid: string }> =
   };
 
   const registrarResultadoSimulado = (resultado: ResultadoSimuladoContexto) => {
-    aplicarProcessamentoTentativas(resultado.entradas, {
-      aprovado: resultado.aprovado,
-      titulo: resultado.titulo,
-      pontosLiquidos: resultado.pontosLiquidos,
-    });
-    const total = resultado.entradas.length;
+    // Simulado entregue em branco entra no histórico, mas não gera XP nem tentativas.
+    if (resultado.entradas.length > 0) {
+      aplicarProcessamentoTentativas(resultado.entradas, {
+        aprovado: resultado.aprovado,
+        titulo: resultado.titulo,
+        pontosLiquidos: resultado.pontosLiquidos,
+      });
+    }
+    const total = Math.max(resultado.totalQuestoes ?? 0, resultado.entradas.length);
     if (total > 0) {
-      const acertos = resultado.entradas.filter(
+      const acertos = Math.min(total, resultado.acertos ?? resultado.entradas.filter(
         (e) => e.respostaUsuario.trim().toUpperCase() === e.questao.gabaritoOficial.trim().toUpperCase()
-      ).length;
+      ).length);
       const resumo: ResumoSimuladoCompacto = {
         id: `sim-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
         titulo: (resultado.titulo || 'Simulado').trim().slice(0, 120),
@@ -1691,8 +1700,10 @@ export const AppProvider: React.FC<{ children: React.ReactNode; uid: string }> =
             setConcursoAtivoId(opcoes.concursoId);
           }
           if (typeof opcoes?.metaSemanalQuestoes === 'number' && Number.isFinite(opcoes.metaSemanalQuestoes)) {
-            const metaDiaria = Math.min(300, Math.max(2, Math.round(opcoes.metaSemanalQuestoes / 7)));
-            setMetasEstudo((prev) => sanitizarMetas({ ...prev, metaQuestoesDiaria: metaDiaria }));
+            const metaSemanal = Math.round(opcoes.metaSemanalQuestoes);
+            setMetasEstudo((prev) => sanitizarMetas({
+              ...prev, metaQuestoesDiaria: metaDiariaDaSemanal(metaSemanal), metaQuestoesSemanal: metaSemanal,
+            }));
           }
           setOnboardingConcluido(true);
         },

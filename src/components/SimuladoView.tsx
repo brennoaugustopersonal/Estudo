@@ -426,14 +426,14 @@ export const SimuladoView: React.FC = () => {
       notaMinimaAprovacao: notaCorte,
       pontuacaoMaxima: questoesEmExecucao.length,
     });
-    if (entradas.length > 0) {
-      registrarResultadoSimulado({
-        entradas,
-        aprovado: resultado.aprovado,
-        titulo: tituloSimuladoAtivo || concursoAtivo.sigla,
-        pontosLiquidos: resultado.pontosLiquidos,
-      });
-    }
+    registrarResultadoSimulado({
+      entradas,
+      aprovado: resultado.aprovado,
+      titulo: tituloSimuladoAtivo || concursoAtivo.sigla,
+      pontosLiquidos: resultado.pontosLiquidos,
+      totalQuestoes: questoesEmExecucao.length,
+      acertos: resultado.totalAcertos,
+    });
     entregue.current = true;
     setResultado(resultado);
     setTempoGastoSegundos(Math.max(1, tempoTotalSegundos - tempoRestanteSegundos));

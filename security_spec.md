@@ -23,3 +23,10 @@
 10. **ID Poisoning**: Gravar `/progress/{string_de_500_caracteres}` com caracteres inválidos.
 11. **Backdated/Forged Timestamp**: `POST /users/{uid}` enviando `createdAt` falsificado no passado.
 12. **Audit Log Tampering / Fallback Collection**: Tentar criar documento em `/admins/{uid}` ou executar `PATCH`/`DELETE` em `/admin_audit_logs/{logId}`.
+
+## Publicação e verificação das regras
+
+- `firebase.json` aponta as regras para o banco nomeado `ai-studio-plataformaconcur-a67474c1-1696-4f27-9ae6-cac483b1a07c` (não para o `(default)`).
+- Publicar manualmente: `npm run deploy:rules` (conta com papel Firebase Rules Admin).
+- Publicação automática: o workflow `Publicar regras do Firestore` roda em push no `main` que altere `firestore.rules` ou `firebase.json`, desde que o secret `FIREBASE_RULES_DEPLOY_SERVICE_ACCOUNT_JSON` exista no repositório.
+- Verificação: com o emulador do Firestore no ar (`firebase emulators:start --only firestore`), `npm run test:rules` roda 33 casos de isolamento aluno × admin, limites do progresso e imutabilidade da auditoria.

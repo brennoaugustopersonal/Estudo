@@ -27,6 +27,8 @@ export interface AtualizacaoAssinaturaStripe {
   lastPaymentAtIso?: string;
   eventCreatedIso: string;
   notes: string;
+  /** Plano do preço atual diverge de metadata.planId da assinatura (troca pelo Portal). */
+  planoMetadataDesatualizado?: boolean;
 }
 
 export interface FirestoreRestConfig {
@@ -40,6 +42,116 @@ const DURACAO_DIAS_PLANO: Record<PlanoStripeId, number> = {
   trimestral: 90,
   anual: 365,
 };
+
+/** lookup_key dos preços recorrentes do catálogo Stripe (um por plano). */
+export const LOOKUP_KEY_POR_PLANO: Record<PlanoStripeId, string> = {
+  mensal: 'metaconcursos_mensal',
+  trimestral: 'metaconcursos_trimestral',
+  anual: 'metaconcursos_anual',
+};
+
+const PLANO_POR_LOOKUP_KEY: Record<string, PlanoStripeId> = Object.fromEntries(
+  Object.entries(LOOKUP_KEY_POR_PLANO).map(([plano, chave]) => [chave, plano as PlanoStripeId])
+);
+
+/** Mapa de IDs reais do catálogo Stripe (preço e produto) para o plano interno. */
+export interface CatalogoPlanosStripe {
+  precoPorPlano: Partial<Record<PlanoStripeId, string>>;
+  planoPorPreco: Record<string, PlanoStripeId>;
+  planoPorProduto: Record<string, PlanoStripeId>;
+}
+
+/** Monta o catálogo a partir da lista de preços retornada por GET /v1/prices?lookup_keys[]=... */
+export function montarCatalogoPlanosStripe(precos: unknown): CatalogoPlanosStripe {
+  const catalogo: CatalogoPlanosStripe = { precoPorPlano: {}, planoPorPreco: {}, planoPorProduto: {} };
+  if (!Array.isArray(precos)) return catalogo;
+  for (const bruto of precos) {
+    const preco = lerObjeto(bruto);
+    if (!preco || preco.active === false) continue;
+    const plano = PLANO_POR_LOOKUP_KEY[limparString(preco.lookup_key, 80) || ''];
+    const id = limparString(preco.id, 128);
+    if (!plano || !id || !/^price_[a-zA-Z0-9]+$/.test(id)) continue;
+    catalogo.precoPorPlano[plano] = id;
+    catalogo.planoPorPreco[id] = plano;
+    const produto = limparString(preco.product, 128) || limparString(lerObjeto(preco.product)?.id, 128);
+    if (produto) catalogo.planoPorProduto[produto] = plano;
+  }
+  return catalogo;
+}
+
+function planoPorRecorrencia(recurring: unknown): PlanoStripeId | undefined {
+  const rec = lerObjeto(recurring);
+  if (!rec) return undefined;
+  const intervalo = limparString(rec.interval, 16);
+  const qtd = Number(rec.interval_count ?? 1);
+  if (intervalo === 'month' && qtd === 1) return 'mensal';
+  if (intervalo === 'month' && qtd === 3) return 'trimestral';
+  if ((intervalo === 'year' && qtd === 1) || (intervalo === 'month' && qtd === 12)) return 'anual';
+  return undefined;
+}
+
+/**
+ * Descobre o plano a partir de um preço Stripe (objeto ou ID), priorizando sinais do catálogo
+ * sobre metadados antigos: na troca de plano pelo Portal, os metadados da assinatura continuam
+ * com o plano de origem, mas o preço do item já é o novo.
+ */
+export function extrairPlanoDePrecoStripe(
+  preco: unknown,
+  produto?: unknown,
+  catalogo?: CatalogoPlanosStripe | null
+): PlanoStripeId | undefined {
+  const obj = lerObjeto(preco);
+  const precoId = typeof preco === 'string' ? preco : limparString(obj?.id, 128);
+  const produtoBruto = produto ?? obj?.product;
+  const produtoObj = lerObjeto(produtoBruto);
+  const produtoId = typeof produtoBruto === 'string' ? produtoBruto : limparString(produtoObj?.id, 128);
+  return (
+    PLANO_POR_LOOKUP_KEY[limparString(obj?.lookup_key, 80) || ''] ||
+    (precoId ? catalogo?.planoPorPreco[precoId] : undefined) ||
+    (produtoId ? catalogo?.planoPorProduto[produtoId] : undefined) ||
+    extrairPlano(lerObjeto(obj?.metadata)?.planId) ||
+    extrairPlano(lerObjeto(produtoObj?.metadata)?.planId) ||
+    planoPorRecorrencia(obj?.recurring)
+  );
+}
+
+interface LinhaFaturaPrincipal {
+  planId?: PlanoStripeId;
+  periodEndIso?: string;
+  metadata: Record<string, unknown>;
+}
+
+/**
+ * Escolhe a linha de maior valor positivo da fatura. Em faturas de troca de plano (proração),
+ * a primeira linha costuma ser o crédito negativo do plano antigo; a cobrança do plano novo
+ * é a linha positiva.
+ */
+function lerLinhaPrincipalFatura(
+  obj: Record<string, unknown>,
+  catalogo?: CatalogoPlanosStripe | null
+): LinhaFaturaPrincipal {
+  const lines = lerObjeto(obj.lines);
+  const linhas = (Array.isArray(lines?.data) ? lines.data : []).map(lerObjeto).filter(Boolean) as Record<string, unknown>[];
+  let melhor: Record<string, unknown> | undefined;
+  let melhorValor = -Infinity;
+  for (const linha of linhas) {
+    const valor = Number(linha.amount ?? 0);
+    if (Number.isFinite(valor) && valor > melhorValor) {
+      melhorValor = valor;
+      melhor = linha;
+    }
+  }
+  if (!melhor) return { metadata: {} };
+  const detalhesPreco = lerObjeto(lerObjeto(melhor.pricing)?.price_details);
+  const planId =
+    extrairPlanoDePrecoStripe(detalhesPreco?.price ?? melhor.price, detalhesPreco?.product, catalogo) ||
+    extrairPlanoDePrecoStripe(melhor.plan, undefined, catalogo);
+  return {
+    planId,
+    periodEndIso: unixSegundosParaIso(lerObjeto(melhor.period)?.end),
+    metadata: lerObjeto(melhor.metadata) || {},
+  };
+}
 
 function limparString(val: unknown, maxLen = 160): string | undefined {
   if (typeof val !== 'string') return undefined;
@@ -101,9 +213,10 @@ function mapearStatusSubStripe(stripeStatus: string | undefined): StatusAssinatu
 
 export function extrairAtualizacaoAssinaturaStripe(
   event: StripeWebhookEvent,
-  agora: Date = new Date()
+  agora: Date = new Date(),
+  catalogo?: CatalogoPlanosStripe | null
 ): AtualizacaoAssinaturaStripe | null {
-  const dados = interpretarEvento(event, agora);
+  const dados = interpretarEvento(event, agora, catalogo);
   if (!dados) return null;
   // Checkout pode emitir dois eventos distintos para a mesma sessão paga.
   const pagamento = dados.status === 'active' && dados.lastPaymentAtIso;
@@ -116,7 +229,8 @@ export function extrairAtualizacaoAssinaturaStripe(
 
 function interpretarEvento(
   event: StripeWebhookEvent,
-  agora: Date = new Date()
+  agora: Date = new Date(),
+  catalogo?: CatalogoPlanosStripe | null
 ): AtualizacaoAssinaturaStripe | null {
   const eventType = limparString(event.type, 80);
   const obj = lerObjeto(event.data?.object);
@@ -191,9 +305,8 @@ function interpretarEvento(
   if (eventType === 'invoice.payment_succeeded' || eventType === 'invoice.payment_failed') {
     const subDetails = lerObjeto(obj.subscription_details);
     const parentSubDetails = lerObjeto(lerObjeto(obj.parent)?.subscription_details);
-    const lines = lerObjeto(obj.lines);
-    const firstLine = Array.isArray(lines?.data) ? lerObjeto(lines.data[0]) : undefined;
-    const lineMeta = lerObjeto(firstLine?.metadata) || {};
+    const linhaPrincipal = lerLinhaPrincipalFatura(obj, catalogo);
+    const lineMeta = linhaPrincipal.metadata;
     const subMeta = lerObjeto(subDetails?.metadata) || lerObjeto(parentSubDetails?.metadata) || {};
 
     const uid =
@@ -205,6 +318,7 @@ function interpretarEvento(
       extrairEmailValido(lineMeta.email) ||
       extrairEmailValido(obj.customer_email);
     const planId =
+      linhaPrincipal.planId ||
       extrairPlano(subMeta.planId) ||
       extrairPlano(lineMeta.planId) ||
       extrairPlano(metadata.planId);
@@ -214,7 +328,7 @@ function interpretarEvento(
 
     if (eventType === 'invoice.payment_succeeded') {
       const periodEndIso =
-        unixSegundosParaIso(lerObjeto(firstLine?.period)?.end) ||
+        linhaPrincipal.periodEndIso ||
         somarDiasIso(agora, planId ? DURACAO_DIAS_PLANO[planId] : 30);
 
       return {
@@ -259,12 +373,17 @@ function interpretarEvento(
     const periodEndIso =
       unixSegundosParaIso(obj.current_period_end) ||
       unixSegundosParaIso(firstItem?.current_period_end);
+    const planoMetadata = extrairPlano(metadata.planId);
+    const planoPreco = extrairPlanoDePrecoStripe(firstItem?.price ?? firstItem?.plan, undefined, catalogo);
+    const planId = planoPreco || planoMetadata;
 
     return {
       uid: extrairUidValido(metadata.uid),
       email: extrairEmailValido(metadata.email),
       status,
-      planId: extrairPlano(metadata.planId),
+      planId,
+      planoMetadataDesatualizado:
+        eventType !== 'customer.subscription.deleted' && Boolean(planoPreco && planoPreco !== planoMetadata),
       gatewayCustomerId: limparString(obj.customer, 128),
       gatewaySubscriptionId: limparString(obj.id, 128),
       accessUntilIso: periodEndIso,

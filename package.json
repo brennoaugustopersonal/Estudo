@@ -11,7 +11,9 @@
     "clean": "rm -rf dist server.js",
     "lint": "tsc --noEmit",
     "test": "tsx --test src/utils/*.test.ts src/data/*.test.ts",
-    "gauntlet": "node scripts/gauntlet.mjs"
+    "gauntlet": "node scripts/gauntlet.mjs",
+    "deploy:rules": "npx --yes firebase-tools@13 deploy --only firestore:rules",
+    "test:rules": "node --import tsx scripts/firestore-rules-check.mjs"
   },
   "dependencies": {
     "@google/genai": "^2.4.0",

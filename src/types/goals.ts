@@ -2,6 +2,8 @@ export interface MetasEstudo {
   metaQuestoesDiaria: number;
   metaLicoesDiaria: number;
   diasMetaSemanal: number;
+  /** Meta semanal escolhida pelo aluno (onboarding); evita arredondar 100 → 98 ao converter da diária. */
+  metaQuestoesSemanal?: number;
 }
 
 export interface ProgressoDiario {

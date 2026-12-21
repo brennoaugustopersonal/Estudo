@@ -60,13 +60,30 @@ console.log('\n[GAUNTLET] 5/7 Verificando integridade de imports do server.ts no
 const serverSrc = fs.readFileSync(path.resolve(process.cwd(), 'server.ts'), 'utf8');
 const dockerfileSrc = fs.readFileSync(path.resolve(process.cwd(), 'Dockerfile'), 'utf8');
 const serverImports = [...serverSrc.matchAll(/from\s+['"]\.\/(src\/[^'"]+)['"]/g)].map((m) => m[1]);
-for (const relImport of serverImports) {
-  if (!dockerfileSrc.includes(relImport)) {
-    console.error(`[GAUNTLET FAIL] server.ts importa ${relImport}, mas ele não está copiado no Dockerfile!`);
+// Caminhos copiados para a imagem final (arquivos ou pastas inteiras), ex.: COPY src/utils ./src/utils
+const copiasDocker = [...dockerfileSrc.matchAll(/^COPY\s+(?!--from)(.+)$/gm)]
+  .flatMap((m) => m[1].trim().split(/\s+/).slice(0, -1))
+  .map((p) => p.replace(/^\.\//, '').replace(/\/$/, ''));
+const copiadoNaImagem = (rel) => copiasDocker.some((c) => rel === c || rel.startsWith(`${c}/`));
+// Segue também os imports relativos dos utilitários (um util que importe ../data quebraria a imagem)
+const pendentes = [...serverImports];
+const verificados = new Set();
+while (pendentes.length) {
+  const relImport = pendentes.pop();
+  if (verificados.has(relImport)) continue;
+  verificados.add(relImport);
+  if (!copiadoNaImagem(relImport)) {
+    console.error(`[GAUNTLET FAIL] server.ts depende de ${relImport}, mas ele não está copiado no Dockerfile!`);
     process.exit(1);
   }
+  const conteudo = fs.readFileSync(path.resolve(process.cwd(), relImport), 'utf8');
+  for (const m of conteudo.matchAll(/(?:from|import)\s*\(?\s*['"](\.{1,2}\/[^'"]+)['"]/g)) {
+    let alvo = path.posix.normalize(path.posix.join(path.posix.dirname(relImport), m[1]));
+    if (!/\.(ts|tsx|js|mjs|json)$/.test(alvo)) alvo += fs.existsSync(path.resolve(process.cwd(), `${alvo}.ts`)) ? '.ts' : '.tsx';
+    pendentes.push(alvo);
+  }
 }
-console.log(`  - ${serverImports.length} import(s) locais de server.ts verificados no Dockerfile.`);
+console.log(`  - ${verificados.size} arquivo(s) locais usados por server.ts verificados no Dockerfile.`);
 
 console.log('\n[GAUNTLET] 6/7 Verificando SEO, PWA e assets estáticos de produção...');
 const robotsPath = path.join(distDir, 'robots.txt');

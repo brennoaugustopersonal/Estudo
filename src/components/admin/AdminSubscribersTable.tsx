@@ -40,6 +40,7 @@ interface AdminSubscribersTableProps {
 function classeCorStatusTexto(r: RegistroAlunoAdmin): string {
   if (r.isPermanente) return 'text-emerald-700 dark:text-emerald-400';
   if (r.isPagoAtivo) return 'text-emerald-700 dark:text-emerald-400';
+  if (r.isCortesiaAtiva) return 'text-sky-700 dark:text-sky-400';
   if (r.acesso.estado === 'trialing') return 'text-amber-700 dark:text-amber-400';
   if (r.acesso.estado === 'past_due') return 'text-orange-700 dark:text-orange-400';
   return 'text-rose-700 dark:text-rose-400';

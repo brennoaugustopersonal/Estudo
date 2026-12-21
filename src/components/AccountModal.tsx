@@ -13,6 +13,7 @@ import {
   KeyRound,
   Download,
   CheckCircle2,
+  ArrowLeftRight,
 } from 'lucide-react';
 import { sendPasswordResetEmail } from 'firebase/auth';
 import { auth } from '../firebase';
@@ -25,6 +26,8 @@ interface AccountModalProps {
   aberto: boolean;
   aoFechar: () => void;
   aoAbrirAdmin?: () => void;
+  /** Abre a tela de planos (renovação Pix ou primeira assinatura no cartão). */
+  aoAbrirPlanos?: () => void;
   statusSync?: 'idle' | 'syncing' | 'synced' | 'error';
   ultimaSyncIso?: string | null;
 }
@@ -33,12 +36,13 @@ export const AccountModal: React.FC<AccountModalProps> = ({
   aberto,
   aoFechar,
   aoAbrirAdmin,
+  aoAbrirPlanos,
   statusSync = 'idle',
   ultimaSyncIso,
 }) => {
   const { user, perfil, assinatura, statusAcesso, isAdmin, sair, obterIdToken } = useAuth();
   const { exportarDadosJson, recuperarBackupAnterior, erroPersistencia } = useApp();
-  const [abrindoPortal, setAbrindoPortal] = useState(false);
+  const [abrindoPortal, setAbrindoPortal] = useState<false | 'gerenciar' | 'trocar_plano'>(false);
   const [erroPortal, setErroPortal] = useState<string | null>(null);
   const [enviandoReset, setEnviandoReset] = useState(false);
   const [avisoSeguranca, setAvisoSeguranca] = useState<string | null>(null);
@@ -73,8 +77,10 @@ export const AccountModal: React.FC<AccountModalProps> = ({
     setAvisoSeguranca('Arquivo JSON completo (cadastro, assinatura e histórico de estudos — LGPD) baixado.');
   };
 
-  const handleAbrirPortal = async () => {
-    setAbrindoPortal(true);
+  const temAssinaturaCartao = /^sub_[a-zA-Z0-9_]+$/.test(assinatura?.gatewaySubscriptionId || '');
+
+  const handleAbrirPortal = async (fluxo: 'gerenciar' | 'trocar_plano' = 'gerenciar') => {
+    setAbrindoPortal(fluxo);
     setErroPortal(null);
     try {
       const token = await obterIdToken();
@@ -88,6 +94,7 @@ export const AccountModal: React.FC<AccountModalProps> = ({
           'Content-Type': 'application/json',
           Authorization: `Bearer ${token}`,
         },
+        body: JSON.stringify({ fluxo }),
       });
       const data = (await resp.json()) as { url?: string; error?: string };
       if (!resp.ok || !data.url || !data.url.startsWith('https://')) {
@@ -276,17 +283,45 @@ export const AccountModal: React.FC<AccountModalProps> = ({
               </div>
             )}
 
-            {!isAdmin &&
-              !statusAcesso.isPermanente &&
-              (assinatura?.status === 'active' || assinatura?.gatewayProvider === 'stripe') && (
+            {!isAdmin && !statusAcesso.isPermanente && temAssinaturaCartao && (
               <button
                 type="button"
-                disabled={abrindoPortal}
-                onClick={handleAbrirPortal}
-                className="w-full py-2.5 px-4 rounded-xl bg-slate-900 hover:bg-slate-800 dark:bg-orange-600 dark:hover:bg-orange-500 text-white text-xs font-bold inline-flex items-center justify-center gap-2 cursor-pointer disabled:opacity-60"
+                disabled={abrindoPortal !== false}
+                onClick={() => handleAbrirPortal('trocar_plano')}
+                className="w-full min-h-11 py-2.5 px-4 rounded-xl bg-orange-600 hover:bg-orange-500 text-white text-xs font-bold inline-flex items-center justify-center gap-2 cursor-pointer disabled:opacity-60"
+              >
+                <ArrowLeftRight className="w-4 h-4" />
+                <span>{abrindoPortal === 'trocar_plano' ? 'Abrindo troca de plano...' : 'Trocar de plano'}</span>
+              </button>
+            )}
+
+            {!isAdmin && !statusAcesso.isPermanente && !temAssinaturaCartao && aoAbrirPlanos && (
+              <button
+                type="button"
+                onClick={() => {
+                  aoFechar();
+                  aoAbrirPlanos();
+                }}
+                className="w-full min-h-11 py-2.5 px-4 rounded-xl bg-orange-600 hover:bg-orange-500 text-white text-xs font-bold inline-flex items-center justify-center gap-2 cursor-pointer"
+              >
+                <ArrowLeftRight className="w-4 h-4" />
+                <span>
+                  {assinatura?.status === 'active' ? 'Renovar ou trocar de plano' : 'Assinar um plano'}
+                </span>
+              </button>
+            )}
+
+            {!isAdmin &&
+              !statusAcesso.isPermanente &&
+              Boolean(assinatura?.gatewayCustomerId) && (
+              <button
+                type="button"
+                disabled={abrindoPortal !== false}
+                onClick={() => handleAbrirPortal('gerenciar')}
+                className="w-full min-h-11 py-2.5 px-4 rounded-xl bg-slate-900 hover:bg-slate-800 dark:bg-[#1a1a24] dark:hover:bg-[#242430] text-white text-xs font-bold inline-flex items-center justify-center gap-2 cursor-pointer disabled:opacity-60"
               >
                 <CreditCard className="w-4 h-4" />
-                <span>{abrindoPortal ? 'Abrindo portal...' : 'Gerenciar assinatura e faturas'}</span>
+                <span>{abrindoPortal === 'gerenciar' ? 'Abrindo portal...' : 'Gerenciar assinatura e faturas'}</span>
               </button>
             )}
 

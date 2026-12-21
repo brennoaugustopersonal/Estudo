@@ -91,7 +91,7 @@ export const AdminOverviewTab: React.FC<AdminOverviewTabProps> = ({
             {metricas.ativosPagos}
           </div>
           <div className="mt-1.5 text-[11px] text-slate-500 dark:text-[#848494] tabular-nums">
-            {metricas.permanentes} permanentes · {metricas.totalAlunos} total
+            {metricas.permanentes} permanentes · {metricas.cortesiasAtivas} cortesias · {metricas.totalAlunos} total
           </div>
         </button>
 
@@ -100,7 +100,7 @@ export const AdminOverviewTab: React.FC<AdminOverviewTabProps> = ({
             Conversão pós-teste
           </div>
           <div className="mt-1 text-2xl font-bold text-slate-900 dark:text-[#e6e6eb] font-mono tabular-nums">
-            {metricas.taxaConversaoPercent.toFixed(1)}%
+            {metricas.taxaConversaoPercent.toLocaleString('pt-BR', { minimumFractionDigits: 1, maximumFractionDigits: 1 })}%
           </div>
           <div className="mt-1.5 text-[11px] text-slate-500 dark:text-[#848494] tabular-nums">
             {metricas.ativosPagos} pagos / {metricas.ativosPagos + metricas.bloqueados} encerrados

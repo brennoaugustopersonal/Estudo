@@ -156,23 +156,19 @@ export default defineConfig(async () => {
       chunkSizeWarningLimit: 3000,
       rollupOptions: {
         output: {
-          manualChunks(id: string) {
-            if (id.includes('node_modules')) {
-              if (
-                id.includes('/react/') ||
-                id.includes('/react-dom/') ||
-                id.includes('/scheduler/') ||
-                id.includes('\\react\\') ||
-                id.includes('\\react-dom\\') ||
-                id.includes('\\scheduler\\')
-              ) {
-                return 'vendor-react';
-              }
-              if (id.includes('firebase')) return 'vendor-firebase';
-              if (id.includes('lucide-react')) return 'vendor-icons';
-              if (id.includes('recharts') || id.includes('d3-')) return 'vendor-charts';
-            }
-            return undefined;
+          // Grupos com prioridade: o rolldown inclui dependências do grupo recursivamente, então
+          // sem prioridade o grupo de gráficos capturava o React e forçava o recharts no carregamento inicial.
+          codeSplitting: {
+            groups: [
+              { name: 'vendor-react', test: /node_modules[\\/](react|react-dom|scheduler)[\\/]/, priority: 40 },
+              { name: 'vendor-firebase', test: /node_modules[\\/](@firebase|firebase)[\\/]/, priority: 30 },
+              { name: 'vendor-icons', test: /node_modules[\\/]lucide-react[\\/]/, priority: 30 },
+              {
+                name: 'vendor-charts',
+                test: /node_modules[\\/](recharts|d3-[^\\/]+|victory-vendor|react-redux|@reduxjs|redux|redux-thunk|reselect|immer|decimal\.js-light|es-toolkit|eventemitter3|react-is|tiny-invariant)[\\/]/,
+                priority: 20,
+              },
+            ],
           },
         },
       },

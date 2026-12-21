@@ -16,6 +16,7 @@ import { useTheme } from './hooks/useTheme';
 import { useOnlineStatus } from './hooks/usePWAInstall';
 import { baixarDadosLgpdUsuario } from './utils/lgpdExport';
 import { ehRotaAdmin, resolverDestinoAcesso } from './utils/adminPrivileges';
+import { obterMetaSemanalQuestoes } from './utils/goals';
 import { X, Clock, Shield, Award, Target, Flame, Trophy, CheckCircle2, ArrowRight } from 'lucide-react';
 
 // Carregamento sob demanda das views para reduzir bundle inicial
@@ -127,7 +128,20 @@ const MainContent: React.FC<{
   const [missoesAbertas, setMissoesAbertas] = useState(false);
   const [avisoDispensado, setAvisoDispensado] = useState(false);
   const [onboardingPuladoSessao, setOnboardingPuladoSessao] = useState(false);
+  const [planoAtualizado, setPlanoAtualizado] = useState(
+    () => new URLSearchParams(window.location.search).get('plano') === 'atualizado'
+  );
   const { darkMode, toggleTheme } = useTheme();
+
+  // Retorno do Portal Stripe após troca de plano: avisa uma vez e limpa a URL.
+  useEffect(() => {
+    if (!planoAtualizado) return;
+    const url = new URL(window.location.href);
+    if (url.searchParams.get('plano') === 'atualizado') {
+      url.searchParams.delete('plano');
+      window.history.replaceState(window.history.state, '', url);
+    }
+  }, [planoAtualizado]);
 
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
@@ -174,6 +188,27 @@ const MainContent: React.FC<{
         aoAlternarTema={toggleTheme}
       />
       <OfflineIndicator />
+
+      {planoAtualizado && (
+        <div
+          role="status"
+          className="bg-emerald-50 dark:bg-emerald-950/30 border-b border-emerald-200 dark:border-emerald-900/60 px-4 py-2 text-xs text-emerald-800 dark:text-emerald-200"
+        >
+          <div className="max-w-7xl mx-auto flex items-center justify-between gap-2">
+            <span>
+              Plano atualizado. A Stripe confirma a cobrança e o novo prazo aparece em Minha Conta em instantes.
+            </span>
+            <button
+              type="button"
+              onClick={() => setPlanoAtualizado(false)}
+              aria-label="Dispensar aviso de plano atualizado"
+              className="p-1 hover:underline cursor-pointer"
+            >
+              <X className="w-3.5 h-3.5" />
+            </button>
+          </div>
+        </div>
+      )}
 
       {avisoAcessoNegado && !isAdmin && (
         <div
@@ -441,6 +476,7 @@ const MainContent: React.FC<{
         aberto={contaAberta}
         aoFechar={() => setContaAberta(false)}
         aoAbrirAdmin={isAdmin ? aoVoltarAoAdmin : undefined}
+        aoAbrirPlanos={isAdmin ? undefined : () => setRenovarAberto(true)}
         statusSync={statusSync}
         ultimaSyncIso={ultimaSyncIso}
       />
@@ -450,7 +486,7 @@ const MainContent: React.FC<{
           <OnboardingModal
             aberto
             concursoAtualId={concursoAtivoId}
-            metaSemanalAtual={Math.round(metasEstudo.metaQuestoesDiaria * 7)}
+            metaSemanalAtual={obterMetaSemanalQuestoes(metasEstudo)}
             aoConcluir={(dados) => {
               concluirOnboarding(dados);
               setOnboardingPuladoSessao(true);

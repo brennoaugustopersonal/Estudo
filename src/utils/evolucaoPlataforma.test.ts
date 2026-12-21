@@ -174,3 +174,20 @@ describe('Evolução da plataforma — Admin, Sincronização, Resumo Semanal e 
     assert.deepEqual(resumo.itensMarcados.map((i) => i.numero), [2, 3]);
   });
 });
+
+// ---- Meta semanal exata (onboarding) ----
+import test from 'node:test';
+import { obterMetaSemanalQuestoes, sanitizarMetas, metaDiariaDaSemanal } from './goals';
+
+test('meta semanal escolhida no onboarding é preservada sem arredondar (100 continua 100)', () => {
+  const metas = sanitizarMetas({ metaQuestoesDiaria: metaDiariaDaSemanal(100), metaQuestoesSemanal: 100 });
+  assert.equal(metas.metaQuestoesDiaria, 14);
+  assert.equal(obterMetaSemanalQuestoes(metas), 100);
+  assert.equal(obterMetaSemanalQuestoes(sanitizarMetas({ metaQuestoesDiaria: 36, metaQuestoesSemanal: 250 })), 250);
+});
+
+test('meta semanal volta a derivar da diária quando o aluno muda a diária depois', () => {
+  assert.equal(obterMetaSemanalQuestoes(sanitizarMetas({ metaQuestoesDiaria: 20, metaQuestoesSemanal: 100 })), 140);
+  assert.equal(obterMetaSemanalQuestoes(sanitizarMetas({ metaQuestoesDiaria: 14 })), 98);
+  assert.equal(sanitizarMetas({ metaQuestoesSemanal: 5 }).metaQuestoesSemanal, undefined);
+});

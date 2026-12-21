@@ -103,14 +103,14 @@ export const CadernoLongoPlayer: React.FC<CadernoLongoPlayerProps> = ({ cadernoI
       pontuacaoMaxima: questoes.length,
       blocos,
     });
-    if (entradas.length > 0) {
-      registrarResultadoSimulado({
-        entradas,
-        aprovado: resultado.aprovado,
-        titulo: cadernoAtivo.titulo,
-        pontosLiquidos: resultado.pontosLiquidos,
-      });
-    }
+    registrarResultadoSimulado({
+      entradas,
+      aprovado: resultado.aprovado,
+      titulo: cadernoAtivo.titulo,
+      pontosLiquidos: resultado.pontosLiquidos,
+      totalQuestoes: questoes.length,
+      acertos: resultado.totalAcertos,
+    });
     entregue.current = true;
     setResultado(resultado);
     setFinalizado(true);

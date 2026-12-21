@@ -11,6 +11,9 @@ import {
   consultarAssinaturaFirestore,
   executarAcaoAdminFirestoreViaRest,
   extrairAtualizacaoAssinaturaStripe,
+  LOOKUP_KEY_POR_PLANO,
+  montarCatalogoPlanosStripe,
+  type CatalogoPlanosStripe,
   resolverUrlBaseAppSeguro,
   sincronizarAssinaturaFirestoreViaRest,
   type FirestoreRestConfig,
@@ -134,7 +137,8 @@ app.post(
       let synced = false;
       if (EVENTOS_STRIPE_RELEVANTES.has(eventType)) {
         console.log('Webhook Stripe relevante autenticado:', eventType, eventId);
-        const atualizacao = extrairAtualizacaoAssinaturaStripe(event);
+        const catalogo = await obterCatalogoPlanosStripe();
+        const atualizacao = extrairAtualizacaoAssinaturaStripe(event, new Date(), catalogo);
         const firestoreConfig = obterConfigFirestoreAdmin();
         if (atualizacao && !firestoreConfig) {
           console.error(
@@ -148,6 +152,9 @@ app.post(
           try {
             const resultado = await sincronizarAssinaturaFirestoreViaRest(atualizacao, firestoreConfig);
             synced = resultado.synced;
+            if (atualizacao.planoMetadataDesatualizado && atualizacao.planId && atualizacao.gatewaySubscriptionId) {
+              await alinharPlanoMetadataAssinaturaStripe(atualizacao.gatewaySubscriptionId, atualizacao.planId);
+            }
             if (resultado.uid) cacheTierUsuarioIA.delete(resultado.uid);
             if (resultado.reason === 'uid_not_found' || resultado.reason === 'missing_email_for_create') {
               return res.status(503).json({ error: 'Aguardando vínculo do pagamento com a conta.' });
@@ -841,6 +848,59 @@ function resolverUrlBaseApp(req: Request): string {
   return resolverUrlBaseAppSeguro(req.headers.origin, req.headers.host, process.env.APP_URL);
 }
 
+// Catálogo Stripe (preços recorrentes com lookup_key) com cache curto; evita depender de env por preço.
+let cacheCatalogoStripe: { catalogo: CatalogoPlanosStripe; expiraEm: number } | null = null;
+const TTL_CATALOGO_STRIPE_MS = 10 * 60 * 1000;
+
+async function obterCatalogoPlanosStripe(): Promise<CatalogoPlanosStripe | null> {
+  const stripeSecretKey = process.env.STRIPE_SECRET_KEY || '';
+  if (!stripeSecretKey) return null;
+  if (cacheCatalogoStripe && cacheCatalogoStripe.expiraEm > Date.now()) return cacheCatalogoStripe.catalogo;
+  try {
+    const params = new URLSearchParams();
+    params.set('active', 'true');
+    params.set('limit', '10');
+    for (const chave of Object.values(LOOKUP_KEY_POR_PLANO)) params.append('lookup_keys[]', chave);
+    const resp = await fetch(`https://api.stripe.com/v1/prices?${params.toString()}`, {
+      headers: { Authorization: `Bearer ${stripeSecretKey}` },
+      signal: AbortSignal.timeout(8000),
+    });
+    if (!resp.ok) {
+      console.warn('[Stripe] Catálogo de preços indisponível (HTTP', resp.status, ')');
+      return cacheCatalogoStripe?.catalogo ?? null;
+    }
+    const data = (await resp.json()) as { data?: unknown[] };
+    const catalogo = montarCatalogoPlanosStripe(data?.data);
+    cacheCatalogoStripe = { catalogo, expiraEm: Date.now() + TTL_CATALOGO_STRIPE_MS };
+    return catalogo;
+  } catch (err) {
+    console.warn('[Stripe] Falha ao consultar catálogo de preços:', (err as Error)?.message);
+    return cacheCatalogoStripe?.catalogo ?? null;
+  }
+}
+
+// Após troca de plano no Portal, alinha metadata.planId da assinatura para faturas futuras e ações do admin.
+async function alinharPlanoMetadataAssinaturaStripe(subscriptionId: string, planId: string): Promise<void> {
+  const stripeSecretKey = process.env.STRIPE_SECRET_KEY || '';
+  if (!stripeSecretKey || !/^sub_[a-zA-Z0-9_]+$/.test(subscriptionId)) return;
+  try {
+    const body = new URLSearchParams();
+    body.set('metadata[planId]', planId);
+    const resp = await fetch(`https://api.stripe.com/v1/subscriptions/${encodeURIComponent(subscriptionId)}`, {
+      method: 'POST',
+      headers: {
+        Authorization: `Bearer ${stripeSecretKey}`,
+        'Content-Type': 'application/x-www-form-urlencoded',
+      },
+      body: body.toString(),
+      signal: AbortSignal.timeout(8000),
+    });
+    if (!resp.ok) console.warn('[Stripe] Não foi possível alinhar metadata.planId (HTTP', resp.status, ')');
+  } catch (err) {
+    console.warn('[Stripe] Falha ao alinhar metadata.planId:', (err as Error)?.message);
+  }
+}
+
 function obterPriceIdOpcional(planId: 'mensal' | 'trimestral' | 'anual'): string | null {
   const mapa: Record<'mensal' | 'trimestral' | 'anual', string | undefined> = {
     mensal: process.env.STRIPE_PRICE_MENSAL,
@@ -936,7 +996,8 @@ app.post('/api/billing/checkout', limitarRotasBilling, async (req: Request, res:
     params.set('metadata[billingType]', billingType);
     params.set('line_items[0][quantity]', '1');
 
-    const priceIdConfigurado = obterPriceIdOpcional(planIdRaw);
+    const catalogoStripe = billingType === 'CREDIT_CARD' ? await obterCatalogoPlanosStripe() : null;
+    const priceIdConfigurado = catalogoStripe?.precoPorPlano[planIdRaw] || obterPriceIdOpcional(planIdRaw);
     if (billingType === 'CREDIT_CARD' && priceIdConfigurado) {
       params.set('line_items[0][price]', priceIdConfigurado);
     } else {
@@ -1042,11 +1103,26 @@ app.post('/api/billing/portal', limitarRotasBilling, async (req: Request, res: R
       });
     }
 
+    const corpo = req.body && typeof req.body === 'object' ? (req.body as Record<string, unknown>) : {};
+    const trocarPlano = corpo.fluxo === 'trocar_plano';
+    const subscriptionId = assinatura?.gatewaySubscriptionId?.stringValue || '';
+    if (trocarPlano && !/^sub_[a-zA-Z0-9_]+$/.test(subscriptionId)) {
+      return res.status(409).json({
+        error: 'A troca de plano pelo portal vale para assinaturas no cartão. No Pix, escolha o novo plano em "Renovar ou trocar de plano".',
+      });
+    }
+
     const baseUrl = resolverUrlBaseApp(req);
     const portalParams = new URLSearchParams();
     portalParams.set('customer', customerId);
     portalParams.set('return_url', `${baseUrl}/`);
     portalParams.set('locale', 'pt-BR');
+    if (trocarPlano) {
+      portalParams.set('flow_data[type]', 'subscription_update');
+      portalParams.set('flow_data[subscription_update][subscription]', subscriptionId);
+      portalParams.set('flow_data[after_completion][type]', 'redirect');
+      portalParams.set('flow_data[after_completion][redirect][return_url]', `${baseUrl}/?plano=atualizado`);
+    }
 
     const portalResp = await fetch('https://api.stripe.com/v1/billing_portal/sessions', {
       method: 'POST',

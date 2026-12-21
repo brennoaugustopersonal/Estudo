@@ -1,4 +1,4 @@
-import React, { createContext, useContext, useEffect, useState, useMemo, useCallback } from 'react';
+import React, { createContext, useContext, useEffect, useState, useMemo, useCallback, useRef } from 'react';
 import {
   onAuthStateChanged,
   signInWithPopup,
@@ -114,7 +114,29 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     );
   }, [user]);
 
+  // Evita provisionamento duplo: onAuthStateChanged e cadastrarComEmail disparam juntos logo após o signup.
+  const provisionamentoEmAndamento = useRef(new Map<string, Promise<void>>());
+  // Nome digitado no cadastro, guardado antes do createUser (o onAuthStateChanged chega antes do updateProfile).
+  const nomeCadastroPendente = useRef<{ email: string; nome: string } | null>(null);
+
   const garantirCadastroInicialFirestore = useCallback(
+    (usuario: User, nomePreferido?: string): Promise<void> => {
+      const emAndamento = provisionamentoEmAndamento.current.get(usuario.uid);
+      if (emAndamento) return emAndamento;
+      const pendente = nomeCadastroPendente.current;
+      const nomeDoCadastro =
+        nomePreferido ||
+        (pendente && usuario.email && pendente.email === usuario.email.trim().toLowerCase() ? pendente.nome : undefined);
+      const tarefa = provisionarCadastroInicial(usuario, nomeDoCadastro).finally(() => {
+        provisionamentoEmAndamento.current.delete(usuario.uid);
+      });
+      provisionamentoEmAndamento.current.set(usuario.uid, tarefa);
+      return tarefa;
+    },
+    []
+  );
+
+  const provisionarCadastroInicial = useCallback(
     async (usuario: User, nomePreferido?: string) => {
       if (!usuario.email) return;
 
@@ -294,9 +316,10 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
   const cadastrarComEmail = useCallback(
     async (nome: string, email: string, senha: string) => {
       setErroAuth(null);
+      const nomeLimpo = nome.trim().slice(0, 120);
+      nomeCadastroPendente.current = nomeLimpo ? { email: email.trim().toLowerCase(), nome: nomeLimpo } : null;
       try {
         const cred = await createUserWithEmailAndPassword(auth, email.trim(), senha);
-        const nomeLimpo = nome.trim().slice(0, 120);
         if (nomeLimpo) {
           await updateProfile(cred.user, { displayName: nomeLimpo });
         }
@@ -305,6 +328,8 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
       } catch (err) {
         setErroAuth(traduzirErroFirebaseAuth(err));
         return false;
+      } finally {
+        nomeCadastroPendente.current = null;
       }
     },
     [garantirCadastroInicialFirestore]
