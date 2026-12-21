@@ -25,5 +25,5 @@ export interface RegistroHistoricoXP {
   descricao: string;
   pontosXP: number;
   data: string;
-  origem: 'QUESTAO' | 'LICAO' | 'SIMULADO' | 'REVISAO' | 'MEDALHA' | 'DISCURSIVA';
+  origem: 'QUESTAO' | 'LICAO' | 'SIMULADO' | 'REVISAO' | 'SM2' | 'MEDALHA' | 'DISCURSIVA';
 }

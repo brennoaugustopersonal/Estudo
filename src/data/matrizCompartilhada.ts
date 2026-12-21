@@ -384,7 +384,7 @@ export const MATRIZ_COMPARTILHADA: ItemMatrizCompartilhada[] = [
     detalheTransito: 'Inaplicável.',
     potencialAproveitamento: '80% Muito Alto',
     estrategiaConciliacao:
-      'A Lei 14.751/2023 e o fim da prisão disciplinar (Lei 13.967/19) servem para todas as 6 carreiras militares — estude com atenção à separação estadual (MA x TO x PI x CE).',
+      'Diferencie a Lei nº 14.751/2023 da Lei nº 13.967/2019, declarada inconstitucional na ADI 6.595. Confira o regime de cada estado.',
     moduloTeoriaId: 'direito-militar-estadual-14751',
     questoesDisciplinaId: 'direito-militar-estadual',
   },

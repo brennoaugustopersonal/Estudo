@@ -184,6 +184,11 @@ export interface BlocoEstudoDia {
   tipo: TipoBlocoCronograma;
   titulo: string;
   disciplinaNome: string;
+  disciplinaId?: string;
+  teoriaModuloId?: string;
+  teoriaTopicoId?: string;
+  questoesDisciplinaId?: string;
+  questoesOutrasCarreiras?: boolean;
   duracaoMinutos: number;
   prioridade: 'CRITICA' | 'ALTA' | 'NORMAL';
   motivoAdaptativo: string;
@@ -210,6 +215,8 @@ export type SexoTAF = 'MASCULINO' | 'FEMININO';
 
 export type UnidadeTAF = 'REPETICOES' | 'SEGUNDOS' | 'METROS' | 'CENTIMETROS';
 
+export type ModalidadeTAF = 'DINAMICA' | 'ISOMETRIA' | 'TEMPO' | 'DISTANCIA';
+
 export interface ExercicioTAF {
   id: string;
   nome: string;
@@ -234,6 +241,10 @@ export interface RegistroTesteTAF {
   id: string;
   concursoId: ConcursoId;
   exercicioId: string;
+  // Ausentes nos backups antigos. A tabela selecionada hoje não identifica a marca original.
+  sexo?: SexoTAF;
+  modalidade?: ModalidadeTAF;
+  unidade?: UnidadeTAF;
   valor: number;
   dataIso: string;
   observacao?: string;
@@ -269,4 +280,3 @@ export interface ProgressoSubitemEdital {
 }
 
 export type MapaEditalVerticalizado = Record<string, ProgressoSubitemEdital>;
-

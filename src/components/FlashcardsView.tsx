@@ -28,7 +28,7 @@ interface RegistroFlashcard {
   atualizadoEm: string;
 }
 
-const STORAGE_KEY = 'metaconcursos_flashcards_v1';
+import { chaveAluno } from '../utils/studentStorage';
 
 const ROTULO_CATEGORIA: Record<CategoriaFlashcard, string> = {
   MNEMONICO: 'Macete',
@@ -44,9 +44,9 @@ const COR_CATEGORIA: Record<CategoriaFlashcard, string> = {
   FUNDAMENTO: 'bg-emerald-50 text-emerald-800 border-emerald-200',
 };
 
-function carregarAvaliacoes(): Record<string, RegistroFlashcard> {
+function carregarAvaliacoes(chave: string): Record<string, RegistroFlashcard> {
   try {
-    const raw = localStorage.getItem(STORAGE_KEY);
+    const raw = localStorage.getItem(chave);
     if (!raw) return {};
     const parsed = JSON.parse(raw);
     return parsed && typeof parsed === 'object' ? parsed : {};
@@ -63,7 +63,8 @@ export const FlashcardsView: React.FC = () => {
     adicionarXP,
   } = useApp();
 
-  const [avaliacoes, setAvaliacoes] = useState<Record<string, RegistroFlashcard>>(carregarAvaliacoes);
+  const STORAGE_KEY = chaveAluno(useApp().uid, 'flashcards');
+  const [avaliacoes, setAvaliacoes] = useState<Record<string, RegistroFlashcard>>(() => carregarAvaliacoes(STORAGE_KEY));
   const [apenasConcursoAtivo, setApenasConcursoAtivo] = useState<boolean>(true);
   const [disciplinaFiltro, setDisciplinaFiltro] = useState<string>('TODAS');
   const [categoriaFiltro, setCategoriaFiltro] = useState<'TODAS' | CategoriaFlashcard>('TODAS');

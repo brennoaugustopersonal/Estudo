@@ -243,7 +243,7 @@ test('Motor TAF cobre todas as 149 carreiras (Masculino/Feminino) e avalia exerc
   // Testar PF Agente (contém Natação 50m menorMelhor=true e Corrida 12 min menorMelhor=false)
   const tabelaPF = obterTabelaTAF('pf-agente');
   const natacao = tabelaPF.exercicios.find((e) => e.menorMelhor);
-  const corrida = tabelaPF.exercicios.find((e) => !e.menorMelhor);
+  const corrida = tabelaPF.exercicios.find((e) => e.id === 'pf-corrida-12');
   assert.ok(natacao && corrida, 'PF deve conter exercício menorMelhor e exercício maiorMelhor');
 
   const avaliacaoApto = avaliarDesempenhoTAF({
@@ -252,6 +252,7 @@ test('Motor TAF cobre todas as 149 carreiras (Masculino/Feminino) e avalia exerc
     registros: [
       {
         id: 't1',
+        sexo: 'MASCULINO', modalidade: 'TEMPO', unidade: 'SEGUNDOS',
         concursoId: 'pf-agente',
         exercicioId: natacao.id,
         valor: natacao.minimoMasculino - 4, // Mais rápido = melhor
@@ -259,6 +260,7 @@ test('Motor TAF cobre todas as 149 carreiras (Masculino/Feminino) e avalia exerc
       },
       {
         id: 't2',
+        sexo: 'MASCULINO', modalidade: 'DISTANCIA', unidade: 'METROS',
         concursoId: 'pf-agente',
         exercicioId: corrida.id,
         valor: corrida.minimoMasculino + 200, // Mais metros = melhor
@@ -278,6 +280,7 @@ test('Motor TAF cobre todas as 149 carreiras (Masculino/Feminino) e avalia exerc
     registros: [
       {
         id: 't3',
+        sexo: 'FEMININO', modalidade: 'TEMPO', unidade: 'SEGUNDOS',
         concursoId: 'pf-agente',
         exercicioId: natacao.id,
         valor: natacao.minimoFeminino + 15, // Mais lento = reprovado
@@ -337,4 +340,3 @@ test('Sanitizadores de backup v3 bloqueiam poluição de protótipo e descartam 
   assert.equal(tafLimpo.registros.length, 1);
   assert.equal(tafLimpo.registros[0].valor, 2450);
 });
-

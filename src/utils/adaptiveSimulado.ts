@@ -1,4 +1,6 @@
 import type { Concurso, Questao, TentativaRegistro } from '../types';
+import { normalizarNomeBanca } from './examClipper';
+import { disciplinasDeTreino } from './editalLinks';
 
 export interface PesoDisciplinaAdaptativo {
   disciplinaId: string;
@@ -22,9 +24,11 @@ export interface ParamsSimuladoAdaptativo {
   totalDesejado: number;
   formatoPreferido?: 'TODOS' | 'MULTIPLA_ESCOLHA' | 'CERTO_ERRADO';
   apenasConcursoAlvo?: boolean;
+  multibancas?: boolean;
 }
 
 export interface ResultadoSimuladoAdaptativo {
+  aviso: string | null;
   questoes: Questao[];
   distribuicao: PesoDisciplinaAdaptativo[];
   titulo: string;
@@ -68,7 +72,7 @@ function questaoPertenceDisciplina(
   const qNomeNorm = normalizarTexto(q.disciplinaNome);
   if (qIdNorm === disciplinaIdNorm || qNomeNorm === disciplinaNomeNorm) return true;
   if (
-    disciplinaNomeNorm.length >= 6 &&
+    disciplinaNomeNorm.length >= 6 && qNomeNorm.length >= 6 &&
     (qNomeNorm.includes(disciplinaNomeNorm) || disciplinaNomeNorm.includes(qNomeNorm))
   ) {
     return true;
@@ -111,50 +115,66 @@ function alocarCotasMaiorResto(scores: number[], total: number): number[] {
   return inteiros;
 }
 
+function agruparPorDisciplina(concurso: Concurso, questoes: Questao[]) {
+  const disciplinas = concurso.disciplinas.map(d => ({
+    id: d.id,
+    treino: disciplinasDeTreino(concurso.id, d),
+    nomeNorm: normalizarTexto(d.nome),
+    idNorm: normalizarTexto(d.id),
+  }));
+  const porDisciplina = new Map(disciplinas.map(d => [d.id, [] as Questao[]]));
+  // Nos vínculos compartilhados, prefira o bloco específico ao bloco geral.
+  const porEspecificidade = [...disciplinas].sort((a, b) => a.treino.size - b.treino.size);
+  const disciplinaPorQuestao = new Map<string, string>();
+  const aliases = new Map<string, string | undefined>();
+  for (const q of questoes) {
+    if (disciplinaPorQuestao.has(q.id)) continue;
+    let id: string | undefined = q.disciplinaId;
+    if (!porDisciplina.has(id)) {
+      const chave = JSON.stringify([q.disciplinaId, q.disciplinaNome]);
+      if (!aliases.has(chave)) {
+        const disc = porEspecificidade.find(d => d.treino.has(q.disciplinaId))
+          ?? disciplinas.find(d => questaoPertenceDisciplina(q, d.id, d.nomeNorm, d.idNorm));
+        aliases.set(chave, disc?.id);
+      }
+      id = aliases.get(chave);
+    }
+    if (!id) continue;
+    porDisciplina.get(id)!.push(q);
+    disciplinaPorQuestao.set(q.id, id);
+  }
+  return { porDisciplina, disciplinaPorQuestao };
+}
+
 export function calcularPesosAdaptativos(
   concurso: Concurso,
   tentativas: TentativaRegistro[],
   questoes: Questao[],
   totalDesejado = 30
 ): PesoDisciplinaAdaptativo[] {
-  const disciplinas = concurso.disciplinas;
-  if (!disciplinas || disciplinas.length === 0) return [];
+  return distribuirCotas(concurso, tentativas, agruparPorDisciplina(concurso, questoes), totalDesejado);
+}
 
-  const questaoPorId = new Map<string, Questao>();
-  for (const q of questoes) {
-    questaoPorId.set(q.id, q);
-  }
-
-  // Estatísticas de tentativas agrupadas por disciplinaId real da questão e nome normalizado
+function distribuirCotas(
+  concurso: Concurso,
+  tentativas: TentativaRegistro[],
+  { porDisciplina, disciplinaPorQuestao }: ReturnType<typeof agruparPorDisciplina>,
+  totalDesejado: number
+): PesoDisciplinaAdaptativo[] {
   const statsPorDiscId = new Map<string, { total: number; erros: number }>();
   for (const t of tentativas) {
-    const q = questaoPorId.get(t.questaoId);
-    if (!q) continue;
-    const atual = statsPorDiscId.get(q.disciplinaId) || { total: 0, erros: 0 };
+    const id = disciplinaPorQuestao.get(t.questaoId);
+    if (!id) continue;
+    const atual = statsPorDiscId.get(id) || { total: 0, erros: 0 };
     atual.total += 1;
     if (!t.acertou) atual.erros += 1;
-    statsPorDiscId.set(q.disciplinaId, atual);
+    statsPorDiscId.set(id, atual);
   }
 
-  const baseSemCota = disciplinas.map((disc) => {
-    const discNomeNorm = normalizarTexto(disc.nome);
-    const discIdNorm = normalizarTexto(disc.id);
-
-    const questoesDaDisc = questoes.filter((q) =>
-      questaoPertenceDisciplina(q, disc.id, discNomeNorm, discIdNorm)
-    );
-    const idsDisc = new Set(questoesDaDisc.map((q) => q.disciplinaId));
-    idsDisc.add(disc.id);
-
-    let tentativasQtd = 0;
-    let errosQtd = 0;
-    for (const id of idsDisc) {
-      const st = statsPorDiscId.get(id);
-      if (st) {
-        tentativasQtd += st.total;
-        errosQtd += st.erros;
-      }
-    }
+  const baseSemCota = concurso.disciplinas.map((disc) => {
+    const stats = statsPorDiscId.get(disc.id);
+    const tentativasQtd = stats?.total ?? 0;
+    const errosQtd = stats?.erros ?? 0;
 
     const semHistorico = tentativasQtd === 0;
     const taxaErroReal = semHistorico ? 0 : errosQtd / tentativasQtd;
@@ -177,7 +197,7 @@ export function calcularPesosAdaptativos(
       multiplicadorAdaptativo,
       prioridadeScore,
       cotaQuestoes: 0,
-      disponiveisQtd: questoesDaDisc.length,
+      disponiveisQtd: porDisciplina.get(disc.id)!.length,
     };
   });
 
@@ -194,24 +214,38 @@ export function calcularPesosAdaptativos(
     .sort((a, b) => b.cotaQuestoes - a.cotaQuestoes || b.prioridadeScore - a.prioridadeScore);
 }
 
+export function criarFiltroPerfilProva(concurso: Concurso, apenasConcursoAlvo = true, multibancas = false) {
+  const bancas = new Set([concurso.banca, ...concurso.banca.split('/')].map(normalizarNomeBanca));
+  const certoErrado = concurso.formatoProva === 'Certo / Errado com Penalidade';
+  const formato = certoErrado ? 'CERTO_ERRADO' : 'MULTIPLA_ESCOLHA';
+  const letras = certoErrado ? 'CE' : concurso.formatoProva.endsWith('E)') ? 'ABCDE' : 'ABCD';
+  return (q: Questao) => {
+    if (q.formato !== formato || q.foiAnulada) return false;
+    if (apenasConcursoAlvo && !q.concursoAlvo.includes(concurso.id)) return false;
+    if (!multibancas && !bancas.has(normalizarNomeBanca(q.banca))) return false;
+    if (!letras.includes(q.gabaritoOficial.toUpperCase()) || q.gabaritoOficial.length !== 1) return false;
+    return !q.alternativas || q.alternativas.map(a => a.letra.toUpperCase()).join('') === letras;
+  };
+}
+
 export function montarSimuladoAdaptativo({
   concurso,
   tentativas,
   questoes,
   totalDesejado,
   formatoPreferido = 'TODOS',
-  apenasConcursoAlvo = false,
+  apenasConcursoAlvo = true,
+  multibancas = false,
 }: ParamsSimuladoAdaptativo): ResultadoSimuladoAdaptativo {
-  const alvo = Math.max(1, Math.min(Math.round(totalDesejado), questoes.length || 1));
-  const poolBase = questoes.filter((q) => {
-    if (formatoPreferido !== 'TODOS' && q.formato !== formatoPreferido) return false;
-    if (apenasConcursoAlvo && !q.concursoAlvo.includes(concurso.id)) return false;
-    return true;
-  });
-
-  const poolEfetivo = poolBase.length > 0 ? poolBase : questoes;
+  const alvo = Math.max(1, Math.round(totalDesejado));
+  const compativel = criarFiltroPerfilProva(concurso, apenasConcursoAlvo, multibancas);
+  const candidatas = questoes.filter(q =>
+    (formatoPreferido === 'TODOS' || q.formato === formatoPreferido) && compativel(q)
+  );
+  const grupos = agruparPorDisciplina(concurso, candidatas);
   const ultimaTentativaPorQuestao = construirMapaUltimaTentativa(tentativas);
-  const distribuicao = calcularPesosAdaptativos(concurso, tentativas, poolEfetivo, alvo);
+  const disponiveis = grupos.disciplinaPorQuestao.size;
+  const distribuicao = distribuirCotas(concurso, tentativas, grupos, Math.min(alvo, disponiveis));
 
   const ordenarPrioridadeQuestao = (a: Questao, b: Questao): number => {
     const aAlvo = a.concursoAlvo.includes(concurso.id) ? 0 : 1;
@@ -230,40 +264,26 @@ export function montarSimuladoAdaptativo({
   };
 
   const escolhidas: Questao[] = [];
-  const idsUsados = new Set<string>();
+  const restantes: Questao[] = [];
 
   for (const dist of distribuicao) {
-    if (dist.cotaQuestoes <= 0) continue;
-    const discNomeNorm = normalizarTexto(dist.nome);
-    const discIdNorm = normalizarTexto(dist.disciplinaId);
-
-    const candidatas = poolEfetivo
-      .filter(
-        (q) =>
-          !idsUsados.has(q.id) &&
-          questaoPertenceDisciplina(q, dist.disciplinaId, discNomeNorm, discIdNorm)
-      )
-      .sort(ordenarPrioridadeQuestao);
-
-    const selecionadas = candidatas.slice(0, dist.cotaQuestoes);
-    for (const q of selecionadas) {
-      idsUsados.add(q.id);
-      escolhidas.push(q);
-    }
+    const itens = grupos.porDisciplina.get(dist.disciplinaId)!;
+    itens.sort(ordenarPrioridadeQuestao);
+    escolhidas.push(...itens.slice(0, dist.cotaQuestoes));
+    restantes.push(...itens.slice(dist.cotaQuestoes));
   }
 
   // Completa até o total desejado se alguma disciplina do edital não tiver questões suficientes no banco
   if (escolhidas.length < alvo) {
-    const restantes = poolEfetivo
-      .filter((q) => !idsUsados.has(q.id))
-      .sort(ordenarPrioridadeQuestao);
-
-    for (const q of restantes) {
-      if (escolhidas.length >= alvo) break;
-      idsUsados.add(q.id);
-      escolhidas.push(q);
-    }
+    restantes.sort(ordenarPrioridadeQuestao);
+    escolhidas.push(...restantes.slice(0, alvo - escolhidas.length));
   }
+
+  // A prévia deve refletir a redistribuição das vagas quando uma matéria se esgota.
+  for (const dist of distribuicao) {
+    dist.cotaQuestoes = escolhidas.filter(q => grupos.disciplinaPorQuestao.get(q.id) === dist.disciplinaId).length;
+  }
+  distribuicao.sort((a, b) => b.cotaQuestoes - a.cotaQuestoes || b.prioridadeScore - a.prioridadeScore);
 
   const totalErrosPriorizados = escolhidas.filter((q) => {
     const t = ultimaTentativaPorQuestao.get(q.id);
@@ -277,15 +297,18 @@ export function montarSimuladoAdaptativo({
     .map((d) => `${d.nome} (${d.cotaQuestoes})`);
 
   const fatorPenalidadeSugerido = concurso.regrasPontuacao.temPenalizacaoErro
-    ? concurso.regrasPontuacao.fatorPenalizacao || 1
+    ? concurso.regrasPontuacao.fatorPenalizacao
     : 0;
 
   const duracaoMinutosSugerida = Math.max(20, Math.round(escolhidas.length * 3));
 
   return {
+    aviso: escolhidas.length < alvo
+      ? `Banco insuficiente para este perfil. Disponíveis ${escolhidas.length} de ${alvo} itens solicitados.`
+      : null,
     questoes: escolhidas,
     distribuicao,
-    titulo: `Simulado Adaptativo · ${concurso.sigla} (${escolhidas.length} itens)`,
+    titulo: `${multibancas ? 'Treino multibancas' : 'Simulado Adaptativo'} · ${concurso.sigla} (${escolhidas.length} itens)`,
     resumo:
       top3.length > 0
         ? `Priorizou ${top3.join(', ')} · ${totalErrosPriorizados} revisão(ões) de erro e ${totalIneditas} inédita(s).`

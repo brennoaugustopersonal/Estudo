@@ -1615,10 +1615,10 @@ const CONCURSOS_BASE_DATA: Concurso[] = [
           },
           {
             id: 'pmma-lei-14751-13967',
-            nome: '4. Lei Orgânica Nacional das PMs/CBMs (Lei nº 14.751/2023) & Fim da Prisão Disciplinar (Lei 13.967/19)',
+            nome: '4. Lei Orgânica Nacional das PMs/CBMs (Lei nº 14.751/2023) & ADI 6.595 (Lei 13.967/19)',
             subitens: [
               'Princípios, diretrizes, competências privativas e garantias da Lei nº 14.751/2023',
-              'Vedação expressa à prisão administrativa disciplinar para PM/BM (Lei nº 13.967/2019)',
+              'Inconstitucionalidade da Lei nº 13.967/2019 (STF, ADI 6.595)',
               'Código de Ética, vedação à greve/sindicalização e compatibilidade com o Estatuto MA (Lei 6.513/95)',
             ],
             incidenciaHistorica: 22.0,

@@ -10,10 +10,12 @@ import {
   ExternalLink,
   RefreshCw,
   CheckCircle2,
+  Download,
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { PLANOS_ASSINATURA, formatarBRL, type PlanoAssinaturaId } from '../config/planos';
 import { obterRotuloStatusAssinatura } from '../utils/subscription';
+import { baixarDadosLgpdUsuario } from '../utils/lgpdExport';
 
 interface CheckoutResposta {
   mode?: 'configured' | 'unconfigured';
@@ -40,8 +42,16 @@ export const PaywallScreen: React.FC = () => {
     const checkout = params.get('checkout');
     const sessionId = params.get('session_id');
     if (!checkout) return;
+    const limparRetorno = () => {
+      const url = new URL(window.location.href);
+      if (url.searchParams.get('session_id') !== sessionId) return;
+      url.searchParams.delete('checkout');
+      url.searchParams.delete('session_id');
+      window.history.replaceState(window.history.state, '', url);
+    };
 
     if (checkout === 'cancelado') {
+      limparRetorno();
       setMensagemRetorno({
         tipo: 'info',
         texto: 'Pagamento cancelado. Você pode escolher seu plano novamente quando quiser.',
@@ -62,12 +72,18 @@ export const PaywallScreen: React.FC = () => {
           );
           const data = (await resp.json()) as { paymentStatus?: string; status?: string };
           if (cancelado) return;
-          if (data.paymentStatus === 'paid') {
+          if (!resp.ok) {
+            setMensagemRetorno({ tipo: 'info', texto: 'Não foi possível consultar a compra. Confira sua conta e o comprovante antes de tentar outro pagamento.' });
+          } else if (data.paymentStatus === 'paid' || data.paymentStatus === 'no_payment_required') {
+            limparRetorno();
             setMensagemRetorno({
               tipo: 'sucesso',
               texto:
                 'Pagamento confirmado pela Stripe! Caso o acesso ainda não tenha liberado automaticamente, aguarde alguns segundos ou fale com o administrador.',
             });
+          } else if (data.status === 'expired') {
+            limparRetorno();
+            setMensagemRetorno({ tipo: 'info', texto: 'Sessão expirada. Inicie um novo pagamento.' });
           } else {
             setMensagemRetorno({
               tipo: 'info',
@@ -114,8 +130,6 @@ export const PaywallScreen: React.FC = () => {
         body: JSON.stringify({
           planId: planoSelecionado,
           billingType: metodo,
-          email: user?.email,
-          uid: user?.uid,
         }),
       });
       const data = (await resp.json()) as CheckoutResposta;
@@ -294,9 +308,30 @@ export const PaywallScreen: React.FC = () => {
             </button>
           </div>
 
+          {assinatura?.gatewayCustomerId && (
+            <button type="button" disabled={carregando} className="min-h-11 w-full text-sm font-semibold underline"
+              onClick={async () => {
+                setCarregando(true);
+                try {
+                  const token = await obterIdToken();
+                  const resposta = await fetch('/api/billing/portal', {
+                    method: 'POST', headers: { Authorization: `Bearer ${token}` },
+                  });
+                  const dados = await resposta.json();
+                  if (!resposta.ok || !dados.url?.startsWith('https://')) throw new Error();
+                  window.location.assign(dados.url);
+                } catch {
+                  setRespostaCheckout({ error: 'Não foi possível abrir o portal de faturas agora.' });
+                } finally {
+                  setCarregando(false);
+                }
+              }}>
+              Gerenciar assinatura e faturas existentes
+            </button>
+          )}
           <button
             type="button"
-            disabled={carregando}
+            disabled={carregando || mensagemRetorno?.tipo === 'sucesso'}
             onClick={handleGerarPagamento}
             className="w-full py-3.5 px-4 rounded-xl bg-orange-600 hover:bg-orange-500 text-white text-sm font-bold inline-flex items-center justify-center gap-2 transition-colors cursor-pointer disabled:opacity-60"
           >
@@ -339,9 +374,27 @@ export const PaywallScreen: React.FC = () => {
             </a>
           )}
 
-          <div className="flex items-center justify-center gap-1.5 text-[11px] text-slate-500 dark:text-[#848494]">
-            <ShieldCheck className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
-            <span>Pagamento processado com criptografia pela Stripe</span>
+          <div className="flex flex-col sm:flex-row items-center justify-between gap-2 pt-2 border-t border-slate-100 dark:border-[#1b1b22] text-[11px] text-slate-500 dark:text-[#848494]">
+            <span className="inline-flex items-center gap-1.5">
+              <ShieldCheck className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
+              <span>Pagamento processado com criptografia pela Stripe</span>
+            </span>
+            {user && (
+              <button
+                type="button"
+                onClick={() =>
+                  baixarDadosLgpdUsuario({
+                    user,
+                    assinatura,
+                    statusAcesso,
+                  })
+                }
+                className="inline-flex items-center gap-1 text-slate-600 dark:text-[#b4b4c2] hover:text-orange-600 dark:hover:text-[#f97316] font-semibold cursor-pointer"
+              >
+                <Download className="w-3.5 h-3.5" />
+                <span>Exportar meus dados (LGPD)</span>
+              </button>
+            )}
           </div>
         </div>
       </main>

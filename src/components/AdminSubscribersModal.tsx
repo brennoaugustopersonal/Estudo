@@ -21,7 +21,7 @@ import {
   serverTimestamp,
   Timestamp,
 } from 'firebase/firestore';
-import { db, OperationType, handleFirestoreError, ehErroDePermissaoFirestore } from '../firebase';
+import { ADMIN_EMAIL_PRINCIPAL, db, OperationType, handleFirestoreError, ehErroDePermissaoFirestore } from '../firebase';
 import { useAuth } from '../context/AuthContext';
 import {
   obterRotuloPlano,
@@ -29,6 +29,7 @@ import {
   normalizarData,
   ehAssinaturaPermanente,
   calcularStatusAcesso,
+  statusAposProrrogacao,
   DATA_ACESSO_PERMANENTE,
   type AssinaturaRegistro,
 } from '../utils/subscription';
@@ -39,6 +40,7 @@ type FiltroAdmin = 'todos' | 'trial' | 'permanente' | 'ativo' | 'bloqueado';
 interface BillingStatusAdmin {
   configured: boolean;
   webhookConfigured: boolean;
+  firestoreSyncConfigured?: boolean;
 }
 
 interface AdminSubscribersModalProps {
@@ -50,7 +52,8 @@ export const AdminSubscribersModal: React.FC<AdminSubscribersModalProps> = ({
   aberto,
   aoFechar,
 }) => {
-  const { isAdmin, obterIdToken } = useAuth();
+  const { user, isAdmin, obterIdToken } = useAuth();
+  const podeCancelarStripe = user?.emailVerified && user.email?.toLowerCase() === ADMIN_EMAIL_PRINCIPAL;
   const [lista, setLista] = useState<AssinaturaRegistro[]>([]);
   const [carregando, setCarregando] = useState(false);
   const [busca, setBusca] = useState('');
@@ -58,6 +61,7 @@ export const AdminSubscribersModal: React.FC<AdminSubscribersModalProps> = ({
   const [erro, setErro] = useState<string | null>(null);
   const [sucesso, setSucesso] = useState<string | null>(null);
   const [processandoUid, setProcessandoUid] = useState<string | null>(null);
+  const [confirmandoBloqueioUid, setConfirmandoBloqueioUid] = useState<string | null>(null);
   const [billingStatus, setBillingStatus] = useState<BillingStatusAdmin | null>(null);
 
   const carregarAssinantes = useCallback(async () => {
@@ -94,6 +98,7 @@ export const AdminSubscribersModal: React.FC<AdminSubscribersModalProps> = ({
           setBillingStatus({
             configured: data.configured,
             webhookConfigured: Boolean(data.webhookConfigured),
+            firestoreSyncConfigured: Boolean(data.firestoreSyncConfigured),
           });
         }
       })
@@ -211,20 +216,11 @@ export const AdminSubscribersModal: React.FC<AdminSubscribersModalProps> = ({
           canceledIds?: string[];
           error?: string;
         };
-        const stripeNaoConfiguradaSemVinculo = !temVinculoStripe && cancelResp.status === 503;
-        if (!stripeNaoConfiguradaSemVinculo && (!cancelResp.ok || !cancelJson.ok)) {
-          const continuarMesmoAssim = window.confirm(
-            `Não foi possível verificar/cancelar automaticamente na Stripe (${cancelJson.error || `HTTP ${cancelResp.status}`}). Deseja liberar o acesso Permanente (Grátis) no app mesmo assim e conferir depois manualmente na Stripe?`
-          );
-          if (!continuarMesmoAssim) {
-            setErro(
-              cancelJson.error ||
-                'Cancelamento automático na Stripe não concluído; operação abortada.'
-            );
-            setProcessandoUid(null);
-            return;
-          }
-        } else if (cancelResp.ok && cancelJson.ok) {
+        if (!cancelResp.ok || !cancelJson.ok) {
+          setErro('Não foi possível confirmar o fim das cobranças. Verifique a Stripe antes de tentar novamente.');
+          setProcessandoUid(null);
+          return;
+        } else {
           stripeCanceladoAuto = true;
           qtdCanceladasStripe = Array.isArray(cancelJson.canceledIds)
             ? cancelJson.canceledIds.length
@@ -232,14 +228,9 @@ export const AdminSubscribersModal: React.FC<AdminSubscribersModalProps> = ({
         }
       } catch (cancelErr) {
         console.error(cancelErr);
-        const continuarMesmoAssim = window.confirm(
-          'Falha de rede ao verificar/cancelar na Stripe. Deseja liberar o acesso Permanente (Grátis) no app mesmo assim e conferir a Stripe manualmente?'
-        );
-        if (!continuarMesmoAssim) {
-          setErro('Falha ao comunicar com a Stripe; operação abortada.');
-          setProcessandoUid(null);
-          return;
-        }
+        setErro('Falha ao comunicar com a Stripe; operação abortada.');
+        setProcessandoUid(null);
+        return;
       }
     }
 
@@ -332,7 +323,7 @@ export const AdminSubscribersModal: React.FC<AdminSubscribersModalProps> = ({
       const baseMs = atual && atual.getTime() > Date.now() ? atual.getTime() : Date.now();
       const novoAte = Timestamp.fromDate(new Date(baseMs + dias * 24 * 60 * 60 * 1000));
       await updateDoc(doc(db, 'subscriptions', sub.uid), {
-        status: sub.status === 'active' ? 'active' : 'trialing',
+        status: statusAposProrrogacao(sub.planId),
         accessUntil: novoAte,
         trialEndsAt: sub.planId === 'trial' ? novoAte : sub.trialEndsAt,
         notes: `Estendido +${dias} dias pelo admin`.slice(0, 300),
@@ -360,6 +351,7 @@ export const AdminSubscribersModal: React.FC<AdminSubscribersModalProps> = ({
         updatedAt: serverTimestamp(),
       });
       setSucesso(`Acesso bloqueado para ${sub.email}.`);
+      setConfirmandoBloqueioUid(null);
       await carregarAssinantes();
     } catch (err) {
       console.error(err);
@@ -399,16 +391,24 @@ export const AdminSubscribersModal: React.FC<AdminSubscribersModalProps> = ({
                 Área do Admin · Assinantes & Cortesia
               </h2>
               {billingStatus && (
-                <span
-                  className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold border ${
-                    billingStatus.configured
-                      ? 'bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300 border-emerald-200 dark:border-emerald-800/60'
-                      : 'bg-amber-50 dark:bg-amber-950/40 text-amber-800 dark:text-amber-300 border-amber-200 dark:border-amber-800/60'
-                  }`}
-                >
-                  <CreditCard className="w-3 h-3" />
-                  {billingStatus.configured ? 'Stripe ativo' : 'Stripe aguardando chaves'}
-                </span>
+                <>
+                  <span
+                    className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold border ${
+                      billingStatus.configured
+                        ? 'bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300 border-emerald-200 dark:border-emerald-800/60'
+                        : 'bg-amber-50 dark:bg-amber-950/40 text-amber-800 dark:text-amber-300 border-amber-200 dark:border-amber-800/60'
+                    }`}
+                  >
+                    <CreditCard className="w-3 h-3" />
+                    {billingStatus.configured ? 'Stripe MetaConcursos ativo' : 'Stripe aguardando chaves'}
+                  </span>
+                  {billingStatus.webhookConfigured && billingStatus.firestoreSyncConfigured && (
+                    <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold border bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300 border-emerald-200 dark:border-emerald-800/60">
+                      <CheckCircle2 className="w-3 h-3" />
+                      Webhook + Firestore Sync OK
+                    </span>
+                  )}
+                </>
               )}
             </div>
             <p className="text-xs text-slate-500 dark:text-[#9898a6] mt-0.5">
@@ -579,7 +579,7 @@ export const AdminSubscribersModal: React.FC<AdminSubscribersModalProps> = ({
                     </div>
 
                     <div className="flex flex-wrap items-center gap-1.5 shrink-0">
-                      {!permanente && (
+                      {!permanente && podeCancelarStripe && (
                         <button
                           type="button"
                           disabled={ocupado}
@@ -623,14 +623,35 @@ export const AdminSubscribersModal: React.FC<AdminSubscribersModalProps> = ({
                       >
                         <CalendarPlus className="w-3 h-3" /> +7d
                       </button>
-                      <button
-                        type="button"
-                        disabled={ocupado}
-                        onClick={() => bloquearAcesso(sub)}
-                        className="px-2.5 py-1.5 rounded-lg border border-rose-200 dark:border-rose-900/50 text-rose-700 dark:text-rose-300 font-semibold inline-flex items-center gap-1 cursor-pointer disabled:opacity-50"
-                      >
-                        <Ban className="w-3 h-3" /> Bloquear
-                      </button>
+                      {confirmandoBloqueioUid === sub.uid ? (
+                        <div className="inline-flex items-center gap-1">
+                          <button
+                            type="button"
+                            disabled={ocupado}
+                            onClick={() => bloquearAcesso(sub)}
+                            className="px-2.5 py-1.5 rounded-lg bg-rose-600 hover:bg-rose-500 text-white font-bold inline-flex items-center gap-1 cursor-pointer disabled:opacity-50"
+                          >
+                            <Ban className="w-3 h-3" /> Confirmar
+                          </button>
+                          <button
+                            type="button"
+                            disabled={ocupado}
+                            onClick={() => setConfirmandoBloqueioUid(null)}
+                            className="px-2 py-1.5 rounded-lg border border-slate-300 dark:border-[#2a2a35] text-slate-600 dark:text-[#9898a6] font-semibold cursor-pointer"
+                          >
+                            Cancelar
+                          </button>
+                        </div>
+                      ) : (
+                        <button
+                          type="button"
+                          disabled={ocupado}
+                          onClick={() => setConfirmandoBloqueioUid(sub.uid)}
+                          className="px-2.5 py-1.5 rounded-lg border border-rose-200 dark:border-rose-900/50 text-rose-700 dark:text-rose-300 font-semibold inline-flex items-center gap-1 cursor-pointer disabled:opacity-50"
+                        >
+                          <Ban className="w-3 h-3" /> Bloquear
+                        </button>
+                      )}
                     </div>
                   </div>
                 );

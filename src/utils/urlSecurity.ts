@@ -8,6 +8,7 @@ import {
 } from '../types';
 import type { Medalha, RegistroHistoricoXP } from '../types/gamification';
 import { CONCURSOS_DATA } from '../data/concursos';
+import { marcaTAFCompativel, obterTabelaTAF, resolverExercicioTAF } from './tafEngine';
 import type {
   ConfiguracaoCronograma,
   EstadoCronograma,
@@ -117,9 +118,10 @@ export function sanitizarQuestoesRecortadasImportadas(lista: unknown): Questao[]
     const letrasValidas = alternativas.map((a) => a.letra);
     const gabRaw =
       typeof q.gabaritoOficial === 'string'
-        ? q.gabaritoOficial.trim().toUpperCase().slice(0, 1)
+        ? q.gabaritoOficial.trim().toUpperCase()
         : '';
-    const gabaritoOficial = letrasValidas.includes(gabRaw) ? gabRaw : letrasValidas[0];
+    if (!letrasValidas.includes(gabRaw) || new Set(letrasValidas).size !== letrasValidas.length) continue;
+    const gabaritoOficial = gabRaw;
 
     const concursoAlvoRaw = Array.isArray(q.concursoAlvo)
       ? q.concursoAlvo.filter(
@@ -144,7 +146,7 @@ export function sanitizarQuestoesRecortadasImportadas(lista: unknown): Questao[]
 
     sanitizadas.push({
       id: q.id.trim().slice(0, 120),
-      tipo: q.tipo === 'REAL' || q.tipo === 'ADAPTADA' || q.tipo === 'INEDITA' ? q.tipo : 'REAL',
+      tipo: q.tipo === 'INEDITA' ? 'INEDITA' : 'ADAPTADA',
       concursoAlvo,
       formato: q.formato === 'CERTO_ERRADO' ? 'CERTO_ERRADO' : 'MULTIPLA_ESCOLHA',
       enunciado: q.enunciado.trim().slice(0, 8000),
@@ -232,7 +234,7 @@ export function sanitizarEstadoCronogramaImportado(
 
   const horasNum = Number(cfgRaw.horasPorDia);
   const horasPorDia =
-    Number.isFinite(horasNum) ? Math.min(8, Math.max(1, Math.round(horasNum))) : padrao.horasPorDia;
+    Number.isFinite(horasNum) ? Math.min(8, Math.max(1, Math.round(horasNum * 2) / 2)) : padrao.horasPorDia;
 
   const diasRaw = Array.isArray(cfgRaw.diasSemanaAtivos)
     ? Array.from(
@@ -342,31 +344,48 @@ export function sanitizarEstadoTAFImportado(raw: unknown): EstadoTAF {
     if (!item || typeof item !== 'object' || Array.isArray(item)) continue;
     const r = item as Record<string, unknown>;
     const concursoValido = sanitizarConcursoId(r.concursoId);
-    const valorNum = Number(r.valor);
+    const valorNum = r.valor;
     if (
       typeof r.id !== 'string' ||
       !r.id.trim() ||
       !concursoValido ||
       typeof r.exercicioId !== 'string' ||
       !r.exercicioId.trim() ||
+      typeof valorNum !== 'number' ||
       !Number.isFinite(valorNum) ||
       valorNum < 0 ||
-      valorNum > 100000
+      valorNum > 100000 ||
+      typeof r.dataIso !== 'string' ||
+      !DATA_ISO_REGEX.test(r.dataIso.trim())
     ) {
       continue;
     }
 
-    registros.push({
+    const dataIso = r.dataIso.trim();
+    const data = new Date(dataIso);
+    if (!Number.isFinite(data.getTime()) || data.toISOString().slice(0, 10) !== dataIso) continue;
+
+    const registro: RegistroTesteTAF = {
       id: r.id.trim().slice(0, 120),
       concursoId: concursoValido,
       exercicioId: r.exercicioId.trim().slice(0, 80),
-      valor: Math.round(valorNum * 100) / 100,
-      dataIso:
-        typeof r.dataIso === 'string' && DATA_ISO_REGEX.test(r.dataIso.trim())
-          ? r.dataIso.trim()
-          : new Date().toISOString().split('T')[0],
+      valor: valorNum,
+      dataIso,
       observacao: typeof r.observacao === 'string' ? r.observacao.trim().slice(0, 240) : undefined,
-    });
+    };
+
+    // O legado fica no histórico com o valor original, sem inferir o sexo pelo seletor atual.
+    if ('sexo' in r || 'modalidade' in r || 'unidade' in r) {
+      if (r.sexo !== 'MASCULINO' && r.sexo !== 'FEMININO') continue;
+      const original = obterTabelaTAF(concursoValido).exercicios.find(e => e.id === registro.exercicioId);
+      if (!original) continue;
+      const ex = resolverExercicioTAF(original, r.sexo);
+      if (!marcaTAFCompativel({ ...r, valor: valorNum }, ex)) continue;
+      registro.sexo = ex.sexo;
+      registro.modalidade = ex.modalidade;
+      registro.unidade = ex.unidade;
+    }
+    registros.push(registro);
   }
 
   return { sexo, registros };
@@ -431,6 +450,7 @@ const ORIGENS_XP_VALIDAS = new Set<RegistroHistoricoXP['origem']>([
   'LICAO',
   'SIMULADO',
   'REVISAO',
+  'SM2',
   'MEDALHA',
   'DISCURSIVA',
 ]);
@@ -593,7 +613,7 @@ export function sanitizarHistoricoXPImportado(lista: unknown): RegistroHistorico
   if (!Array.isArray(lista)) return [];
   const validos: RegistroHistoricoXP[] = [];
 
-  for (const item of lista.slice(0, 5000)) {
+  for (const item of lista) {
     if (!item || typeof item !== 'object' || Array.isArray(item)) continue;
     const r = item as Record<string, unknown>;
     const pontos = Number(r.pontosXP);
@@ -662,5 +682,3 @@ export function sanitizarMedalhasImportadas(lista: unknown, padrao: Medalha[]): 
     };
   });
 }
-
-

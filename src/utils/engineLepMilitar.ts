@@ -228,6 +228,7 @@ export function gerarQuestoesLepMilitar(): Questao[] {
 
   for (let i = 0; i < regrasMil.length; i++) {
     const cm = regrasMil[i];
+    const topicoId = cm.id === 'hierarquia-pmma' ? 'estatuto-pmma-6513' : 'cpm-crimes-especie';
     const outros = regrasMil.filter((_, idx) => idx !== i);
     const b1 = bancas[i % bancas.length];
     const b2 = bancas[(i + 2) % bancas.length];
@@ -241,9 +242,9 @@ export function gerarQuestoesLepMilitar(): Questao[] {
         ano: 2025,
         numeroOriginal: ++seq,
         disciplinaId: 'direito-militar',
-        topicoId: 'cpm-crimes-especie',
+        topicoId,
         topicoNome: cm.titulo,
-        enunciado: `À luz do Direito Penal Militar e do Estatuto da PMMA (${cm.titulo}), julgue: ${cm.regra}.`,
+        enunciado: `À luz da legislação militar (${cm.titulo}), julgue: ${cm.regra}.`,
         gabarito: 'C',
         explicacao: `CERTO. ${cm.regra}. ${cm.det}`,
         justC: `CORRETA. ${cm.det}`,
@@ -266,7 +267,7 @@ export function gerarQuestoesLepMilitar(): Questao[] {
         ano: 2025,
         numeroOriginal: ++seq,
         disciplinaId: 'direito-militar',
-        topicoId: 'cpm-crimes-especie',
+        topicoId,
         topicoNome: cm.titulo,
         enunciado: `Sobre ${cm.titulo}, julgue o item: Segundo o regime jurídico militar brasileiro, ${cm.erro}.`,
         gabarito: 'E',
@@ -292,7 +293,7 @@ export function gerarQuestoesLepMilitar(): Questao[] {
         ano: 2025,
         numeroOriginal: ++seq,
         disciplinaId: 'direito-militar',
-        topicoId: 'cpm-crimes-especie',
+        topicoId,
         topicoNome: cm.titulo,
         enunciado: `No tocante a ${cm.titulo}, assinale a alternativa CORRETA segundo a legislação militar vigente:`,
         corretaTexto: `${cm.regra}.`,
@@ -322,9 +323,9 @@ export function gerarQuestoesLepMilitar(): Questao[] {
         ano: 2026,
         numeroOriginal: ++seq,
         disciplinaId: 'direito-militar',
-        topicoId: 'cpm-crimes-especie',
+        topicoId,
         topicoNome: cm.titulo,
-        enunciado: `Relativamente às regras militares aplicáveis à PMMA (foco em ${cm.titulo}), assinale a alternativa INCORRETA:`,
+        enunciado: `Relativamente à legislação militar (foco em ${cm.titulo}), assinale a alternativa INCORRETA:`,
         corretaTexto: `Em matéria de ${cm.titulo}, ${cm.erro}.`,
         corretaJust: `Assertiva incorreta buscada. ${cm.det}`,
         distratores: [

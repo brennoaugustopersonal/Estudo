@@ -1,193 +1,117 @@
-import { useEffect, useRef, useState } from 'react';
-import { doc, getDoc, setDoc, serverTimestamp } from 'firebase/firestore';
+import { useEffect, useMemo, useRef, useState } from 'react';
+import { doc, onSnapshot, runTransaction, serverTimestamp } from 'firebase/firestore';
 import { db } from '../firebase';
 import { useAuth } from '../context/AuthContext';
 import { useApp } from '../context/AppContext';
 import { construirSerieDesempenhoTemporal } from '../utils/dashboardCharts';
+import { documentoProgresso, lerProgresso, reconciliarProgresso, type ProgressoCompacto } from '../utils/cloudProgress';
 
 export type StatusSyncNuvem = 'idle' | 'syncing' | 'synced' | 'error';
 
-/**
- * Sincronização compacta e com debounce entre progresso local e Firestore (/progress/{uid}).
- * Respeita estritamente os limites de schema das firestore.rules.
- */
 export function useCloudProgressSync(habilitado: boolean) {
   const { user, acessoLiberado, atualizarConcursoPerfil } = useAuth();
   const {
-    concursoAtivoId,
-    xpTotal,
-    estatisticas,
-    tentativas,
-    topicosEstudados,
-    questoesFavoritas,
-    progressoLeiSeca,
-    marcarStatusTopico,
-    alternarFavorito,
-    alternarArtigoLido,
+    uid, concursoAtivoId, xpTotal, estatisticas, tentativas, topicosEstudados,
+    questoesFavoritas, progressoLeiSeca, hidratarProgresso, geracao, geracaoBase, substituirResumo, confirmarResumo,
   } = useApp();
-
+  const ativo = habilitado && acessoLiberado && user?.uid === uid;
   const [statusSync, setStatusSync] = useState<StatusSyncNuvem>('idle');
   const [ultimaSyncIso, setUltimaSyncIso] = useState<string | null>(null);
-  const ultimoHashRef = useRef<string>('');
-  const hidratadoUidRef = useRef<string | null>(null);
-  const ultimoConcursoPerfilRef = useRef<string>('');
+  const [pronto, setPronto] = useState(false);
+  const anterior = useRef<ProgressoCompacto>(lerProgresso());
+  const fila = useRef(Promise.resolve());
 
-  // Hidratação inicial única por usuário ao entrar em novo dispositivo (mescla favoritos/tópicos/artigos)
   useEffect(() => {
-    if (!habilitado || !user || !acessoLiberado) return;
-    if (hidratadoUidRef.current === user.uid) return;
-    hidratadoUidRef.current = user.uid;
-
+    setPronto(false);
+    if (!ativo) return;
     let cancelado = false;
-    (async () => {
-      try {
-        const snap = await getDoc(doc(db, 'progress', user.uid));
-        if (cancelado || !snap.exists()) return;
-        const data = snap.data() as {
-          topicosEstudados?: Record<string, 'LIDO' | 'PRATICADO' | 'REVISADO' | 'DOMINADO'>;
-          questoesFavoritas?: string[];
-          artigosLidos?: string[];
-        };
-
-        if (data.topicosEstudados && typeof data.topicosEstudados === 'object') {
-          Object.entries(data.topicosEstudados).forEach(([topId, status]) => {
-            if (
-              !topicosEstudados[topId] &&
-              (status === 'LIDO' ||
-                status === 'PRATICADO' ||
-                status === 'REVISADO' ||
-                status === 'DOMINADO')
-            ) {
-              marcarStatusTopico(topId, status);
-            }
-          });
+    let timer: number;
+    let parar: (() => void) | undefined;
+    function falhou() {
+      if (cancelado) return;
+      parar?.();
+      setPronto(false);
+      setStatusSync('error');
+      timer = window.setTimeout(carregar, 30000);
+    }
+    function carregar() {
+      let inicial = true;
+      setStatusSync('syncing');
+      parar = onSnapshot(doc(db, 'progress', uid), { includeMetadataChanges: true }, snap => {
+        if (cancelado || snap.metadata.fromCache || snap.metadata.hasPendingWrites) return;
+        const remoto = lerProgresso(snap.data());
+        if (!inicial && (substituirResumo || remoto.geracao === geracao)) return;
+        inicial = false;
+        try {
+          anterior.current = remoto;
+          if (!substituirResumo) hidratarProgresso(remoto);
+          setPronto(true);
+        } catch {
+          falhou();
         }
-
-        if (Array.isArray(data.questoesFavoritas)) {
-          const favSet = new Set(questoesFavoritas);
-          data.questoesFavoritas.forEach((id) => {
-            if (typeof id === 'string' && !favSet.has(id)) {
-              alternarFavorito(id);
-            }
-          });
-        }
-
-        if (Array.isArray(data.artigosLidos)) {
-          const lidosSet = new Set(progressoLeiSeca.artigosLidos);
-          data.artigosLidos.forEach((id) => {
-            if (typeof id === 'string' && !lidosSet.has(id)) {
-              alternarArtigoLido(id);
-            }
-          });
-        }
-      } catch (err) {
-        console.error('Erro ao hidratar progresso da nuvem:', err);
-      }
-    })();
-
+      }, falhou);
+    }
+    carregar();
     return () => {
       cancelado = true;
+      parar?.();
+      window.clearTimeout(timer);
     };
-  }, [
-    habilitado,
-    user,
-    acessoLiberado,
-    topicosEstudados,
-    questoesFavoritas,
-    progressoLeiSeca.artigosLidos,
-    marcarStatusTopico,
-    alternarFavorito,
-    alternarArtigoLido,
-  ]);
+  }, [ativo, uid, hidratarProgresso, geracao, substituirResumo]);
 
-  // Escrita com debounce (>= 3.5s) apenas quando há alteração real
+  const resumoDiario = useMemo(() => Object.fromEntries(
+    construirSerieDesempenhoTemporal(tentativas, 'all').series.slice(-365).map(p => [
+      p.dataIso, { q: p.questoes, a: p.acertos, t: p.tempoTotalSeg },
+    ])
+  ), [tentativas]);
+  const { totalResolvidas, totalAcertos, tempoMedioSegundos } = estatisticas;
+  const { artigosLidos } = progressoLeiSeca;
   useEffect(() => {
-    if (!habilitado || !user || !acessoLiberado) return;
-
-    const serie = construirSerieDesempenhoTemporal(tentativas, 'all');
-    const resumoDiario: Record<string, { q: number; a: number; t: number }> = {};
-    serie.series.slice(-365).forEach((ponto) => {
-      resumoDiario[ponto.dataIso] = {
-        q: ponto.questoes,
-        a: ponto.acertos,
-        t: ponto.tempoTotalSeg,
-      };
+    if (!ativo || !pronto) return;
+    const local = lerProgresso({
+      geracao, concursoAtivoId, xpTotal, totalResolvidas, totalAcertos,
+      tempoMedioSegundos: Math.round(tempoMedioSegundos),
+      resumoDiario, topicosEstudados, questoesFavoritas, artigosLidos,
     });
-
-    const topicosCompactos: Record<string, string> = {};
-    Object.entries(topicosEstudados)
-      .slice(0, 580)
-      .forEach(([k, v]) => {
-        topicosCompactos[k] = v;
-      });
-
-    const favoritosLimitados = questoesFavoritas.slice(0, 300);
-    const artigosLimitados = progressoLeiSeca.artigosLidos.slice(0, 500);
-    const totalResolvidas = Math.max(0, Math.trunc(estatisticas.totalResolvidas));
-    const totalAcertos = Math.min(totalResolvidas, Math.max(0, Math.trunc(estatisticas.totalAcertos)));
-    const tempoMedioSegundos = Math.min(36000, Math.max(0, Math.round(estatisticas.tempoMedioSegundos)));
-    const xpSeguro = Math.min(10000000, Math.max(0, Math.trunc(xpTotal)));
-
-    const assinaturaHash = JSON.stringify({
-      concursoAtivoId,
-      xpSeguro,
-      totalResolvidas,
-      totalAcertos,
-      tempoMedioSegundos,
-      dias: Object.keys(resumoDiario).length,
-      topicos: Object.keys(topicosCompactos).length,
-      favoritos: favoritosLimitados.length,
-      artigos: artigosLimitados.length,
-    });
-
-    if (assinaturaHash === ultimoHashRef.current) return;
-
-    const timer = window.setTimeout(async () => {
+    let cancelado = false;
+    const ref = doc(db, 'progress', uid);
+    const gravar = async () => {
+      if (cancelado) return;
       setStatusSync('syncing');
       try {
-        await setDoc(doc(db, 'progress', user.uid), {
-          uid: user.uid,
-          concursoAtivoId,
-          xpTotal: xpSeguro,
-          totalResolvidas,
-          totalAcertos,
-          tempoMedioSegundos,
-          resumoDiario,
-          topicosEstudados: topicosCompactos,
-          questoesFavoritas: favoritosLimitados,
-          artigosLidos: artigosLimitados,
-          updatedAt: serverTimestamp(),
+        const salvo = await runTransaction(db, async tx => {
+          const snap = await tx.get(ref);
+          if (cancelado) return;
+          const remoto = lerProgresso(snap.data());
+          const dados = reconciliarProgresso(remoto, local, anterior.current, substituirResumo ? geracaoBase : undefined);
+          if (!snap.exists() || JSON.stringify(dados) !== JSON.stringify(remoto)) {
+            tx.set(ref, { uid, ...documentoProgresso(dados), updatedAt: serverTimestamp() });
+          }
+          return dados;
         });
-        ultimoHashRef.current = assinaturaHash;
+        if (!salvo) return;
+        if (substituirResumo) confirmarResumo(geracao);
+        if (salvo.geracao !== geracao) return;
+        const mudouCarreira = anterior.current.concursoAtivoId !== salvo.concursoAtivoId;
+        anterior.current = local;
+        if (cancelado) return;
+        if (mudouCarreira && salvo.concursoAtivoId) void atualizarConcursoPerfil(salvo.concursoAtivoId);
         setUltimaSyncIso(new Date().toISOString());
         setStatusSync('synced');
-
-        if (ultimoConcursoPerfilRef.current !== concursoAtivoId) {
-          ultimoConcursoPerfilRef.current = concursoAtivoId;
-          void atualizarConcursoPerfil(concursoAtivoId);
-        }
-      } catch (err) {
-        console.error('Erro ao sincronizar progresso com a nuvem:', err);
+      } catch {
+        if (cancelado) return;
         setStatusSync('error');
+        timer = window.setTimeout(enfileirar, 30000);
       }
-    }, 3500);
-
-    return () => window.clearTimeout(timer);
-  }, [
-    habilitado,
-    user,
-    acessoLiberado,
-    concursoAtivoId,
-    xpTotal,
-    estatisticas.totalResolvidas,
-    estatisticas.totalAcertos,
-    estatisticas.tempoMedioSegundos,
-    tentativas,
-    topicosEstudados,
-    questoesFavoritas,
-    progressoLeiSeca.artigosLidos,
-    atualizarConcursoPerfil,
-  ]);
-
+    };
+    const enfileirar = () => { fila.current = fila.current.then(gravar); };
+    let timer = window.setTimeout(enfileirar, substituirResumo ? 0 : 3500);
+    return () => {
+      cancelado = true;
+      window.clearTimeout(timer);
+    };
+  }, [ativo, pronto, uid, concursoAtivoId, xpTotal, totalResolvidas, totalAcertos,
+    tempoMedioSegundos, resumoDiario, topicosEstudados, questoesFavoritas, artigosLidos,
+    atualizarConcursoPerfil, geracao, geracaoBase, substituirResumo, confirmarResumo]);
   return { statusSync, ultimaSyncIso };
 }

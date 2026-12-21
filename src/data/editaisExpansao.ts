@@ -186,7 +186,7 @@ const TOPICOS_EXTRAS_POR_DISCIPLINA: Record<string, Record<string, TopicoEdital[
         justificativaPrioridade: 'Alinha o edital TRÂNSITO-BR ao escopo completo de PRF + DETRANs.',
         teoriaModuloId: 'direito-administrativo-completo',
         teoriaTopicoId: 'prf-etica-servico-publico',
-        questoesDisciplinaId: 'contran-mbft',
+        questoesDisciplinaId: 'dir-administrativo',
       },
     ],
   },

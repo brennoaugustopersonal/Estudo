@@ -5,6 +5,7 @@ import type {
   ExemploAplicadoBanca,
   MiniQuestaoFixacao,
 } from '../data/teoriaCompleta';
+import { DIPLOMAS_LEI_SECA } from '../data/leiSecaData';
 import { MAPA_LACUNA_TOPICO_PARA_QUESTOES } from '../data/questoesExpansaoLacunas';
 import { TEORIA_APROFUNDAMENTO_JURIDICO, type ConteudoAprofundadoTopico } from '../data/teoriaAprofundamentoJuridico';
 import { TEORIA_APROFUNDAMENTO_BASICAS_TRANSITO } from '../data/teoriaAprofundamentoBasicasTransito';
@@ -51,6 +52,7 @@ export interface TopicoTeoriaEnriquecido extends TopicoTeoriaItem {
     pegadinha: string;
   }[];
   questoesDisciplinaId: string;
+  treinoPorDisciplina: boolean;
   leiSecaDiplomaId?: string;
   leiSecaBusca?: string;
   tempoLeituraMin: number;
@@ -113,6 +115,7 @@ function normalizarQuestoesDisciplinaId(rawId: string | undefined, fallback: str
     case 'estatuto-guardas-13022':
       return 'especifica-gmi';
     case 'geopolitica':
+      return 'direitos-humanos';
     case 'geohistoria-ma':
       return 'geohistoria-imperatriz';
     case 'rlm':
@@ -135,7 +138,7 @@ const QUESTOES_VERIFICADAS_POR_DISCIPLINA: Record<string, string[]> = {
   'fisica-militar': ['mil-fis-01', 'mil-fis-02', 'mil-fis-03'],
   'matematica-militar': ['mil-mat-01', 'mil-mat-02', 'mil-mat-03'],
   'aph-incendio': ['mil-aph-01', 'mil-aph-02', 'mil-aph-03'],
-  'direito-militar-estadual': ['mil-dm-01', 'mil-dm-02', 'mil-dm-03'],
+  'direito-militar-estadual': ['mil-dm-01', 'mil-dm-02-v2', 'mil-dm-03'],
   'geohistoria-militar': ['mil-geo-01', 'mil-geo-03', 'mil-geo-05'],
   'enfermagem-sus': ['enf-sus-01', 'enf-sus-02', 'enf-sus-03'],
   'enfermagem-clinica': ['enf-clin-01', 'enf-clin-02', 'enf-clin-03'],
@@ -425,7 +428,7 @@ function inferirDiplomaLeiSeca(moduloId: string, topico: TopicoTeoriaItem): stri
   if (texto.includes('cpm') || texto.includes('cppm') || texto.includes('6.513') || texto.includes('militar')) return 'cpm-cppm';
   if (texto.includes('contran') || texto.includes('mbft') || texto.includes('918') || texto.includes('985') || texto.includes('996') || texto.includes('1.031')) return 'resolucoes-contran';
   if (texto.includes('ctb') || texto.includes('9.503') || texto.includes('transito') || texto.includes('alcoolemia')) return 'ctb-lei-9503';
-  if (texto.includes('inquerito') || texto.includes('flagrante') || texto.includes('custodia') || texto.includes('cpp') || texto.includes('prova')) return 'codigo-processo-penal';
+  if (texto.includes('inquerito') || texto.includes('flagrante') || texto.includes('custodia') || texto.includes('cpp')) return 'codigo-processo-penal';
   if (texto.includes('penal') || texto.includes('crime') || texto.includes('feminicid') || texto.includes('peculato') || texto.includes('furto') || texto.includes('roubo')) return 'codigo-penal';
   return undefined;
 }
@@ -530,7 +533,7 @@ export function enriquecerTopicoTeoria(
 
   const questoesDisciplinaId = normalizarQuestoesDisciplinaId(
     topico.questoesDisciplinaId,
-    defaultsModulo?.questoesDisciplinaId || 'portugues'
+    defaultsModulo?.questoesDisciplinaId || modulo.id
   );
   const leiSecaDiplomaId = normalizarLeiSecaDiplomaId(
     topico.leiSecaDiplomaId ||
@@ -539,7 +542,17 @@ export function enriquecerTopicoTeoria(
       defaultsModulo?.leiSecaDiplomaId,
     modulo.id
   );
-  const leiSecaBusca = topico.leiSecaBusca || curado?.leiSecaBusca || defaultsModulo?.leiSecaBusca;
+  const termoLei = topico.leiSecaBusca ||
+    (leiSecaDiplomaId === curado?.leiSecaDiplomaId && curado?.leiSecaBusca) ||
+    (leiSecaDiplomaId === defaultsModulo?.leiSecaDiplomaId ? defaultsModulo?.leiSecaBusca : undefined);
+
+  // A busca da Lei Seca atravessa todos os diplomas. Sem correspondência local,
+  // abra o diploma sem filtro para evitar artigos homônimos de outra norma.
+  const diploma = DIPLOMAS_LEI_SECA.find((d) => d.id === leiSecaDiplomaId);
+  const leiSecaBusca = termoLei && diploma?.artigos.some((artigo) =>
+    [artigo.numero, artigo.epigrafe, artigo.texto, artigo.topicoRelacionado]
+      .some((texto) => texto.toLowerCase().includes(termoLei.toLowerCase()))
+  ) ? termoLei : undefined;
 
   const totalPalavras =
     secoesDoutrina.reduce((acc, s) => acc + s.conteudo.split(/\s+/).length, 0) +
@@ -552,15 +565,14 @@ export function enriquecerTopicoTeoria(
   const idsCombinados = Array.from(
     new Set([...(topico.questoesRelacionadasIds || []), ...idsLacuna])
   );
-  const questoesRelacionadasIds =
-    idsCombinados.length > 0
-      ? idsCombinados
-      : QUESTOES_VERIFICADAS_POR_DISCIPLINA[questoesDisciplinaId] ||
-        QUESTOES_VERIFICADAS_POR_DISCIPLINA.portugues;
+  const questoesRelacionadasIds = idsCombinados.length
+    ? idsCombinados
+    : QUESTOES_VERIFICADAS_POR_DISCIPLINA[questoesDisciplinaId] ?? [];
 
   return {
     ...topico,
     questoesRelacionadasIds,
+    treinoPorDisciplina: idsCombinados.length === 0,
     secoesDoutrina,
     tabelaComparativa,
     exemploAplicado,
@@ -570,7 +582,7 @@ export function enriquecerTopicoTeoria(
     dicasProva,
     pegadinhasComparadas,
     questoesDisciplinaId,
-    leiSecaDiplomaId,
+    leiSecaDiplomaId: diploma?.id,
     leiSecaBusca,
     tempoLeituraMin,
     isAprofundamentoManual: Boolean(
@@ -578,4 +590,3 @@ export function enriquecerTopicoTeoria(
     ),
   };
 }
-

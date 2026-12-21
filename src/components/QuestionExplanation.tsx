@@ -70,7 +70,7 @@ export const QuestionExplanation: React.FC<QuestionExplanationProps> = ({
 
         {comentario.planoAcao && (
           <div className="bg-white border border-orange-100 rounded-lg p-3 space-y-1.5 dark:bg-[#0b0b0f] dark:border-orange-500/35">
-            <span className="font-bold text-orange-950 flex items-center gap-1.5">
+            <span className="font-bold text-orange-950 dark:text-orange-300 flex items-center gap-1.5">
               <Target className="w-3.5 h-3.5 text-orange-600 dark:text-[#f97316]" />
               Plano de correção: {comentario.planoAcao.titulo}
             </span>

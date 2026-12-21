@@ -13,6 +13,7 @@ export interface StripeWebhookEvent {
 }
 
 export interface AtualizacaoAssinaturaStripe {
+  comprovanteId?: string;
   uid?: string;
   email?: string;
   status: StatusAssinaturaWebhook;
@@ -99,6 +100,21 @@ function mapearStatusSubStripe(stripeStatus: string | undefined): StatusAssinatu
 }
 
 export function extrairAtualizacaoAssinaturaStripe(
+  event: StripeWebhookEvent,
+  agora: Date = new Date()
+): AtualizacaoAssinaturaStripe | null {
+  const dados = interpretarEvento(event, agora);
+  if (!dados) return null;
+  // Checkout pode emitir dois eventos distintos para a mesma sessão paga.
+  const pagamento = dados.status === 'active' && dados.lastPaymentAtIso;
+  const id = pagamento ? event.data?.object?.id ?? event.id : event.id;
+  if (typeof id === 'string' && /^[a-zA-Z0-9_-]{1,255}$/.test(id)) {
+    dados.comprovanteId = crypto.createHash('sha256').update(id).digest('hex');
+  }
+  return dados;
+}
+
+function interpretarEvento(
   event: StripeWebhookEvent,
   agora: Date = new Date()
 ): AtualizacaoAssinaturaStripe | null {
@@ -297,6 +313,7 @@ export function resolverUrlBaseAppSeguro(
 }
 
 export interface FirestoreDocFields {
+  gatewayCustomerId?: { stringValue?: string };
   planId?: { stringValue?: string };
   status?: { stringValue?: string };
   gatewayProvider?: { stringValue?: string };
@@ -392,14 +409,17 @@ export function avaliarAplicacaoWebhook(
         return { aplicar: false, reason: 'stale_failure_after_payment' };
       }
     }
+    if (atualizacao.status === 'past_due' && existingAccessFuture) {
+      return { aplicar: false, reason: 'preserved_paid_period' };
+    }
   }
 
   const preservarAccessUntilExistente = Boolean(
-    atualizacao.accessUntilEstimado &&
-      existingActive &&
-      existingAccessFuture &&
-      atualizacao.gatewaySubscriptionId &&
-      existingSubId === atualizacao.gatewaySubscriptionId
+    existingActive && existingAccessFuture && atualizacao.status === 'active' &&
+    !atualizacao.duracaoDiasAvulso && (
+      (atualizacao.accessUntilEstimado && existingSubId === atualizacao.gatewaySubscriptionId) ||
+      (atualizacao.accessUntilIso && Date.parse(atualizacao.accessUntilIso) < existingAccessUntilMs)
+    )
   );
 
   const incomingLastPayMs = atualizacao.lastPaymentAtIso
@@ -527,6 +547,15 @@ export async function sincronizarAssinaturaFirestoreViaRest(
   config: FirestoreRestConfig
 ): Promise<{ synced: boolean; uid?: string; reason?: string }> {
   const accessToken = await obterAccessTokenGoogle(config);
+  return gravarAssinatura(atualizacao, config, accessToken);
+}
+
+export async function gravarAssinatura(
+  atualizacao: AtualizacaoAssinaturaStripe,
+  config: Pick<FirestoreRestConfig, 'projectId' | 'databaseId'>,
+  accessToken: string
+): Promise<{ synced: boolean; uid?: string; reason?: string }> {
+  if (!atualizacao.comprovanteId) throw new Error('Evento sem identificação.');
   const baseDocsUrl = `https://firestore.googleapis.com/v1/projects/${encodeURIComponent(
     config.projectId
   )}/databases/${encodeURIComponent(config.databaseId)}/documents`;
@@ -548,10 +577,6 @@ export async function sincronizarAssinaturaFirestoreViaRest(
       atualizacao.gatewayCustomerId
     );
   }
-  if (!uid && atualizacao.email) {
-    uid = await localizarUidPorCampoFirestore(baseDocsUrl, accessToken, 'email', atualizacao.email);
-  }
-
   if (!uid) {
     return { synced: false, reason: 'uid_not_found' };
   }
@@ -640,6 +665,7 @@ export async function sincronizarAssinaturaFirestoreViaRest(
         ? { exists: true }
         : { exists: false };
 
+  const recibo = `stripeReceipts/${atualizacao.comprovanteId}`;
   const commitResp = await fetch(`${baseDocsUrl}:commit`, {
     method: 'POST',
     headers: {
@@ -648,6 +674,13 @@ export async function sincronizarAssinaturaFirestoreViaRest(
     },
     body: JSON.stringify({
       writes: [
+        {
+          update: {
+            name: `projects/${config.projectId}/databases/${config.databaseId}/documents/${recibo}`,
+            fields: { receivedAt: { timestampValue: agoraIso } },
+          },
+          currentDocument: { exists: false },
+        },
         {
           update: {
             name: docName,
@@ -664,11 +697,30 @@ export async function sincronizarAssinaturaFirestoreViaRest(
   });
 
   if (!commitResp.ok) {
-    const errText = await commitResp.text().catch(() => '');
-    throw new Error(`Erro Firestore commit (HTTP ${commitResp.status}): ${errText.slice(0, 200)}`);
+    const confirmado = await fetch(`${baseDocsUrl}/${recibo}`, {
+      headers: { Authorization: `Bearer ${accessToken}` },
+    });
+    if (confirmado.ok) return { synced: false, uid, reason: 'duplicate' };
+    throw new Error(`Erro Firestore commit (HTTP ${commitResp.status})`);
   }
 
   return { synced: true, uid };
+}
+
+export async function consultarAssinaturaFirestore(
+  uid: string,
+  config: FirestoreRestConfig
+): Promise<FirestoreDocFields | undefined> {
+  if (!extrairUidValido(uid)) throw new Error('Conta inválida.');
+  const accessToken = await obterAccessTokenGoogle(config);
+  const docUrl = `https://firestore.googleapis.com/v1/projects/${config.projectId}/databases/${config.databaseId}/documents/subscriptions/${encodeURIComponent(uid)}`;
+  const resp = await fetch(docUrl, {
+    headers: { Authorization: `Bearer ${accessToken}` },
+  });
+  if (resp.status === 404) return undefined;
+  if (!resp.ok) throw new Error('Consulta de assinatura indisponível.');
+  const doc = (await resp.json()) as { fields?: FirestoreDocFields };
+  return doc.fields;
 }
 
 export async function consultarTierAssinaturaFirestoreViaRest(
@@ -676,16 +728,7 @@ export async function consultarTierAssinaturaFirestoreViaRest(
   config: FirestoreRestConfig,
   agora: Date = new Date()
 ): Promise<'paid' | 'trial'> {
-  const accessToken = await obterAccessTokenGoogle(config);
-  const docUrl = `https://firestore.googleapis.com/v1/projects/${config.projectId}/databases/${config.databaseId}/documents/subscriptions/${encodeURIComponent(uid)}`;
-  const resp = await fetch(docUrl, {
-    headers: { Authorization: `Bearer ${accessToken}` },
-  });
-  if (resp.status === 404 || !resp.ok) {
-    return 'trial';
-  }
-  const doc = (await resp.json()) as { fields?: FirestoreDocFields };
-  const fields = doc.fields;
+  const fields = await consultarAssinaturaFirestore(uid, config);
   if (!fields) return 'trial';
 
   if (devePreservarAssinaturaManualPermanente(fields)) {

@@ -329,7 +329,9 @@
 .dark .text-amber-950:not([class*="dark:text-"]),
 .dark .text-orange-700:not([class*="dark:text-"]),
 .dark .text-orange-800:not([class*="dark:text-"]),
-.dark .text-orange-900:not([class*="dark:text-"]) {
+.dark .text-orange-900:not([class*="dark:text-"]),
+.dark .text-orange-950:not([class*="dark:text-"]),
+.dark .text-orange-950\/90:not([class*="dark:text-"]) {
   color: #fde047;
 }
 
@@ -456,10 +458,65 @@
   border-color: #242429;
 }
 
+html:has(.dialogo-ui[open]) {
+  overflow: hidden;
+}
+
+.dialogo-ui[open] {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  max-width: none;
+  height: 100vh;
+  height: 100dvh;
+  max-height: none;
+  margin: 0;
+  overflow: hidden;
+  background: transparent;
+  color: inherit;
+}
+
+.dialogo-ui::backdrop {
+  background: rgb(0 0 0 / 75%);
+}
+
+.pagina-publica nav a {
+  display: inline-flex;
+  align-items: center;
+}
+
+.pagina-publica section[id] {
+  scroll-margin-top: 5rem;
+}
+
+:is(.dialogo-ui, .barra-estudo, .pagina-publica) :is(button, a, input) {
+  min-height: 44px;
+  min-width: 44px;
+}
+
+/* Contraste AA com texto branco, inclusive na confirmação de respostas. */
+.dark button.dark\:bg-orange-600.text-white,
+button.bg-orange-600.text-white {
+  background-color: #c2410c;
+}
+
+.dark button.dark\:bg-orange-600.text-white:hover,
+button.bg-orange-600.text-white:hover {
+  background-color: #9a3412;
+}
+
 /* Botões / acentos com foco visível acessível */
 :focus-visible {
   outline: 2px solid #f97316;
   outline-offset: 2px;
+}
+
+.dialogo-ui input:focus-visible {
+  outline: 2px solid #c2410c;
+}
+
+.dark .dialogo-ui input:focus-visible {
+  outline-color: #fb923c;
 }
 
 /* Custom scrollbars */
@@ -520,7 +577,7 @@
 }
 
 .animate-fade-slide-up {
-  animation: fadeSlideUp 180ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: fadeSlideUp 180ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
 }
 
 .animate-modal-enter {
@@ -529,6 +586,45 @@
 
 .animate-toast-enter {
   animation: toastEnter 200ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes badgePop {
+  0% {
+    opacity: 0;
+    transform: scale(0.92);
+  }
+  70% {
+    opacity: 1;
+    transform: scale(1.04);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.animate-badge-pop {
+  animation: badgePop 220ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
+}
+
+.progress-fill {
+  transition: width 450ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.btn-tactile {
+  transition: transform 120ms cubic-bezier(0.22, 1, 0.36, 1), background-color 150ms ease, color 150ms ease, border-color 150ms ease;
+}
+.btn-tactile:active {
+  transform: scale(0.975);
+}
+
+.card-interactive {
+  transition: transform 160ms cubic-bezier(0.22, 1, 0.36, 1), border-color 160ms ease, box-shadow 160ms ease;
+}
+@media (hover: hover) {
+  .card-interactive:hover {
+    transform: translate3d(0, -2px, 0);
+  }
 }
 
 .tabular-nums {
@@ -540,6 +636,10 @@
   .animate-modal-enter,
   .animate-toast-enter {
     animation: none !important;
+  }
+  .btn-tactile:active,
+  .card-interactive:hover {
+    transform: none !important;
   }
   *,
   *::before,

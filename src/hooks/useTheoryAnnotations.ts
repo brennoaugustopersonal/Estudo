@@ -7,7 +7,8 @@ export interface EstadoAnotacoesTeoria {
   notasTopicos: Record<string, string>; // chave: topicoId
 }
 
-const STORAGE_KEY = 'metaconcursos_notas_teoria_v1';
+import { useApp } from '../context/AppContext';
+import { chaveAluno } from '../utils/studentStorage';
 
 const ESTADO_INICIAL: EstadoAnotacoesTeoria = {
   grifosSecoes: {},
@@ -47,6 +48,7 @@ export const ESTILOS_GRIFO: Record<CorMarcaTexto, { label: string; swatch: strin
 };
 
 export function useTheoryAnnotations() {
+  const STORAGE_KEY = chaveAluno(useApp().uid, 'notas');
   const [estado, setEstado] = useState<EstadoAnotacoesTeoria>(() => {
     if (typeof window === 'undefined') return ESTADO_INICIAL;
     try {

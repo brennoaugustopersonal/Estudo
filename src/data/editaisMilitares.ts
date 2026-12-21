@@ -45,7 +45,7 @@ export const EDITAIS_MILITARES_DATA: Concurso[] = [
       'Estatuto dos Policiais Militares do Maranhão (Lei Estadual MA nº 6.513/1995)',
       'Código Penal Militar (Decreto-Lei nº 1.001/1969 — atualizado pela Lei 13.491/17)',
       'Código de Processo Penal Militar (Decreto-Lei nº 1.002/1969)',
-      'Lei nº 13.967/2019 (vedação de prisão administrativa disciplinar para PM/BM)',
+      'STF, ADI 6.595: inconstitucionalidade da Lei nº 13.967/2019',
     ],
     disciplinas: [
       {
@@ -261,7 +261,7 @@ export const EDITAIS_MILITARES_DATA: Concurso[] = [
             subitens: [
               'Princípios, competências privativas, patentes, garantias e vedações da Lei nº 14.751/2023',
               'Hierarquia, disciplina, ingresso, direitos e estabilidade na Lei Estadual MA nº 6.513/1995',
-              'Vedação à prisão disciplinar administrativa (Lei nº 13.967/2019) e Código de Ética',
+              'ADI 6.595 e Código de Ética da corporação',
             ],
             incidenciaHistorica: 38.0,
             prioridadeEstudo: 'Alta',
@@ -864,7 +864,7 @@ export const EDITAIS_MILITARES_DATA: Concurso[] = [
       'Estatuto dos Policiais Militares do Piauí (Lei Estadual PI nº 3.808/1981)',
       'Código Penal Brasileiro e Código de Processo Penal',
       'Lei Maria da Penha (11.340/06), Drogas (11.343/06) e Abuso de Autoridade (13.869/19)',
-      'Lei nº 13.967/2019 (extinção da prisão administrativa disciplinar militar)',
+      'STF, ADI 6.595: inconstitucionalidade da Lei nº 13.967/2019',
     ],
     disciplinas: [
       {
@@ -1013,10 +1013,10 @@ export const EDITAIS_MILITARES_DATA: Concurso[] = [
           },
           {
             id: 'pmpi-lei-14751-13967',
-            nome: '2. Lei Orgânica Nacional das PMs/CBMs (14.751/23) & Extinção da Prisão Disciplinar (13.967/19)',
+            nome: '2. Lei Orgânica Nacional das PMs/CBMs (14.751/23) & ADI 6.595 (13.967/19)',
             subitens: [
               'Princípios institucionais, competências, garantias e direitos previstos na Lei nº 14.751/2023',
-              'Impactos da Lei nº 13.967/2019 (vedação à prisão administrativa disciplinar) nos regulamentos estaduais',
+              'Efeitos da ADI 6.595 nos regimes disciplinares estaduais',
               'Competência da Justiça Militar Estadual (Art. 125 §4º CF/88) vs. Tribunal do Júri em crimes dolosos contra a vida',
               'Dever de continência, sinais de respeito, cadeia de comando e responsabilidade disciplinar e penal militar',
             ],
@@ -1122,13 +1122,13 @@ export const EDITAIS_MILITARES_DATA: Concurso[] = [
       temDiscursiva: false,
     },
     resumoBanca:
-      'A banca IDECAN exige altíssima resistência (100 questões A–E) e domínio literal das leis estaduais cearenses: Estatuto dos Militares Estaduais do Ceará (Lei nº 13.729/2006) e Código Disciplinar da PM/BM-CE (Lei nº 13.407/2003 — atenção aos dispositivos superados pela Lei Federal nº 13.967/2019!), além de Criminologia, Segurança Pública, História/Geografia do Ceará e Administração Pública.',
+      'A banca IDECAN exige altíssima resistência (100 questões A–E) e domínio literal das leis estaduais cearenses: Estatuto dos Militares Estaduais do Ceará (Lei nº 13.729/2006) e Código Disciplinar da PM/BM-CE (Lei nº 13.407/2003 — atenção à decisão do STF na ADI 6.595!), além de Criminologia, Segurança Pública, História/Geografia do Ceará e Administração Pública.',
     legislacaoPrincipal: [
       'Constituição Federal de 1988 (Arts. 5º, 37, 42, 125 §4º e 144 §5º)',
       'Lei Orgânica Nacional das PMs e CBMs (Lei Federal nº 14.751/2023)',
       'Estatuto dos Militares Estaduais do Ceará (Lei Estadual CE nº 13.729/2006)',
       'Código Disciplinar da PMCE e CBMCE (Lei Estadual CE nº 13.407/2003)',
-      'Lei Federal nº 13.967/2019 (extinção da prisão disciplinar militar administrativa)',
+      'STF, ADI 6.595: inconstitucionalidade da Lei nº 13.967/2019',
       'Código Penal Militar (DL 1.001/69), Lei Maria da Penha e Lei de Abuso de Autoridade',
     ],
     disciplinas: [
@@ -1144,7 +1144,7 @@ export const EDITAIS_MILITARES_DATA: Concurso[] = [
             subitens: [
               'Hierarquia, disciplina, círculos, direitos, deveres e reserva/reforma na Lei CE nº 13.729/2006',
               'Transgressões disciplinares (leve, média, grave), sanções e Conselho de Disciplina na Lei CE nº 13.407/2003',
-              'Impacto da Lei Federal nº 13.967/2019 (vedação à prisão administrativa disciplinar) no CDM/CE',
+              'Código Disciplinar do Ceará e alcance da ADI 6.595',
             ],
             incidenciaHistorica: 65.0,
             prioridadeEstudo: 'Alta',

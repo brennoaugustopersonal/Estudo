@@ -14,6 +14,7 @@ const URL_CF = 'https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.
 
 interface NucleoLepMil {
   id: string;
+  versao?: number;
   disciplinaId: 'execucao-penal' | 'direito-militar';
   concursos: Questao['concursoAlvo'];
   topicoId: string;
@@ -173,17 +174,17 @@ const NUCLEOS_LEP_MILITAR: NucleoLepMil[] = [
     fundamento: 'Arts. 9º, 15, 20, 24 e 28 do Código de Processo Penal Militar', url: URL_CPPM,
   },
   {
-    id: 'dm04', disciplinaId: 'direito-militar', concursos: ['pmma-soldado'],
+    id: 'dm04', versao: 2, disciplinaId: 'direito-militar', concursos: ['pmma-soldado'],
     topicoId: 'menagem-prisoes-cppm', topicoNome: 'Prisões Militares, Menagem e Lei 13.967/2019',
-    tema: 'instituto da Menagem (Art. 263 CPPM) e extinção da prisão disciplinar administrativa para PMs/CBMs (Lei 13.967/2019)',
-    correta: 'a menagem (Art. 263 CPPM) é medida cautelar alternativa à prisão em crimes com pena máxima não superior a 4 anos (cumprida em quartel, residência ou local designado); a Lei 13.967/2019 alterou o Decreto-Lei 667/69 vedando a pena de prisão disciplinar administrativa nas Polícias Militares e Corpos de Bombeiros Militares estaduais',
+    tema: 'instituto da menagem (art. 263 do CPPM) e julgamento da Lei nº 13.967/2019 pelo STF',
+    correta: 'a menagem (Art. 263 CPPM) é medida cautelar alternativa à prisão em crimes com pena máxima não superior a 4 anos (cumprida em quartel, residência ou local designado); na ADI 6.595, o STF declarou inconstitucional a Lei nº 13.967/2019 sobre sanções disciplinares militares estaduais',
     falsa: 'a Lei 13.967/2019 autorizou os regulamentos disciplinares estaduais a aplicar prisão disciplinar administrativa de até 30 dias a policiais militares por transgressão leve',
     distratores: [
       'a menagem concedida na residência do militar é sempre computada para fins de detração penal da pena definitiva (contrariando o Art. 268 CPPM)',
       'a menagem aplica-se exclusivamente aos crimes hediondos militares com pena mínima superior a 12 anos',
       'a prisão em flagrante de crime militar próprio só pode ser efetuada mediante prévio mandado judicial do Conselho de Justiça',
     ],
-    fundamento: 'Arts. 263 a 269 do CPPM e Art. 18, VII, do Decreto-Lei 667/69 (Lei 13.967/2019)', url: URL_CPPM,
+    fundamento: 'Arts. 263 a 269 do CPPM e STF, ADI 6.595', url: URL_CPPM,
   },
   {
     id: 'dm05', disciplinaId: 'direito-militar', concursos: ['pmma-soldado'],
@@ -334,7 +335,7 @@ const ASPECTOS_NUCLEOS: Record<string, AspectoNucleo[]> = {
   dm04: [
     { rotulo: 'limite penal da menagem', texto: 'a menagem é medida cautelar alternativa à prisão aplicável em crimes cuja pena máxima não seja superior a 4 anos' },
     { rotulo: 'formas de cumprimento da menagem', texto: 'a menagem pode ser cumprida em quartel, residência ou outro local designado pela autoridade competente' },
-    { rotulo: 'fim da prisão disciplinar administrativa', texto: 'a Lei 13.967/2019 vedou a pena de prisão disciplinar administrativa nas Polícias Militares e Corpos de Bombeiros Militares estaduais' },
+    { rotulo: 'controle de constitucionalidade', texto: 'o STF julgou procedente a ADI 6.595 e declarou inconstitucional a Lei nº 13.967/2019' },
   ],
   dm05: [
     { rotulo: 'hierarquia e disciplina na PMMA', texto: 'no Estatuto da PMMA, a hierarquia e a disciplina são a base institucional da organização policial militar' },
@@ -639,6 +640,7 @@ export function gerarQuestoesLepMilitarMassivo(): Questao[] {
 
   for (let nIdx = 0; nIdx < NUCLEOS_LEP_MILITAR.length; nIdx++) {
     const n = NUCLEOS_LEP_MILITAR[nIdx];
+    const versao = n.versao ? `-v${n.versao}` : '';
     for (let cIdx = 0; cIdx < CONTEXTOS_LEP_MIL.length; cIdx++) {
       const ctx = CONTEXTOS_LEP_MIL[cIdx];
       const bancaMC = BANCAS_PADRAO[(nIdx + cIdx) % BANCAS_PADRAO.length];
@@ -650,7 +652,7 @@ export function gerarQuestoesLepMilitarMassivo(): Questao[] {
 
       lista.push(
         criarMC({
-          id: `lm-nuc-mc-${seq++}`,
+          id: `lm-nuc-mc-${seq++}${versao}`,
           concursoAlvo: n.concursos,
           banca: bancaMC,
           concursoOrigem: `${n.disciplinaId === 'execucao-penal' ? 'Execução Penal' : 'Direito Militar'} (${bancaMC})`,
@@ -669,7 +671,7 @@ export function gerarQuestoesLepMilitarMassivo(): Questao[] {
           })),
           explicacao: `${n.fundamento}: no recorte cobrado (${aspecto.rotulo}), a regra correta é que ${aspecto.texto}. Regra completa do núcleo: ${n.correta}.`,
           conceitoChave: n.fundamento,
-          armadilha: 'Uso de regras revogadas (antes da Lei 13.491/17, Lei 13.967/19, Pacote Anticrime ou Lei 14.843/24).',
+          armadilha: 'Confundir o texto original da lei com o regime vigente após alterações legislativas e decisões do STF.',
           estrategia: 'Valide sempre competência judicial, prazos numéricos e se houve reforma legislativa recente.',
           dificuldade: 'Médio',
           fonteUrl: n.url,
@@ -690,7 +692,7 @@ export function gerarQuestoesLepMilitarMassivo(): Questao[] {
       const aspectoResposta = modoAssertiva === 1 ? aspectoAlternativo : aspecto;
       lista.push(
         criarCE({
-          id: `lm-nuc-ce-${seq++}`,
+          id: `lm-nuc-ce-${seq++}${versao}`,
           concursoAlvo: n.concursos,
           banca: bancaCE,
           concursoOrigem: `Julgamento ${n.disciplinaId === 'execucao-penal' ? 'LEP' : 'Militar'} (${bancaCE})`,
@@ -723,7 +725,7 @@ export function gerarQuestoesLepMilitarMassivo(): Questao[] {
         const bancaEx = BANCAS_PADRAO[(nIdx + cIdx + 6) % BANCAS_PADRAO.length];
         lista.push(
           criarCE({
-            id: `lm-nuc-ex-${seq++}`,
+            id: `lm-nuc-ex-${seq++}${versao}`,
             concursoAlvo: n.concursos,
             banca: bancaEx,
             concursoOrigem: `Bateria Especializada (${bancaEx})`,

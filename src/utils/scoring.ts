@@ -5,6 +5,9 @@
  * - FSADU (Fundação Sousândrade): Múltipla escolha tradicional com pontuação direta por peso.
  */
 
+import type { Concurso, Questao } from '../types';
+import type { BlocoCaderno } from '../types/autonomy';
+
 export interface RespostaSimuladoItem {
   questaoId: string;
   respostaUsuario: string;
@@ -18,9 +21,12 @@ export interface RegrasPontuacaoSimulado {
   fatorPenalizacao: number; // Ex: 1.0 = cada erro anula 1 acerto; 0.5 = 2 erros anulam 1 acerto
   notaMinimaAprovacao: number;
   pontuacaoMaxima: number;
+  blocos?: BlocoCaderno[];
 }
 
 export interface ResultadoSimuladoCalculado {
+  notaMinimaAprovacao: number;
+  blocos: (BlocoCaderno & { pontosLiquidos: number; totalQuestoes: number; atingiuMinimo: boolean })[];
   totalQuestoes: number;
   totalRespondidas: number;
   totalEmBranco: number;
@@ -35,10 +41,39 @@ export interface ResultadoSimuladoCalculado {
   mensagemCriterio: string;
 }
 
-export function calcularResultadoSimulado(
+export function calcularCorteProporcional(total: number, regras: Concurso['regrasPontuacao']): number {
+  return Math.ceil((total * regras.notaMinimaAprovacao) / regras.pontuacaoMaxima);
+}
+
+// O boletim inclui omissões e anulações. Só respostas avaliáveis geram tentativas e SM-2.
+export function avaliarSimulado(
+  questoes: Questao[],
+  respostas: Record<string, string>,
+  temposPorQuestao: Record<string, number>,
+  regras: RegrasPontuacaoSimulado
+) {
+  const itens = questoes.map(q => ({
+    questaoId: q.id,
+    respostaUsuario: respostas[q.id]?.trim() || '',
+    gabaritoOficial: q.gabaritoOficial,
+    foiAnulada: q.foiAnulada,
+  }));
+  const entradas = itens.flatMap((item, i) => {
+    if (item.foiAnulada || !item.respostaUsuario) return [];
+    return [{
+      questao: questoes[i],
+      respostaUsuario: item.respostaUsuario,
+      tempoSegundos: Math.max(1, temposPorQuestao[item.questaoId] || 0),
+      confianca: 'MEDIA' as const,
+    }];
+  });
+  return { resultado: calcularResultadoSimulado(itens, regras), entradas };
+}
+
+function pontuarItens(
   respostas: RespostaSimuladoItem[],
   regras: RegrasPontuacaoSimulado
-): ResultadoSimuladoCalculado {
+) {
   let acertos = 0;
   let erros = 0;
   let emBranco = 0;
@@ -74,19 +109,9 @@ export function calcularResultadoSimulado(
   // Pontuação líquida mínima é 0
   const pontosLiquidos = Math.max(0, Math.round(pontosLiquidosCalculados * 100) / 100);
 
-  const totalQuestoes = respostas.length;
-  const percentualAproveitamento = totalQuestoes > 0
-    ? Math.round((pontosLiquidos / regras.pontuacaoMaxima) * 1000) / 10
-    : 0;
-
-  const aprovado = pontosLiquidos >= regras.notaMinimaAprovacao;
-  const mensagemCriterio = aprovado
-    ? `Atingiu a nota de corte mínima de ${regras.notaMinimaAprovacao} pontos.`
-    : `Abaixo da pontuação mínima exigida (${regras.notaMinimaAprovacao} pontos).`;
-
   return {
-    totalQuestoes,
-    totalRespondidas: acertos + erros,
+    totalQuestoes: respostas.length,
+    totalRespondidas: acertos + erros - anuladas,
     totalEmBranco: emBranco,
     totalAcertos: acertos,
     totalErros: erros,
@@ -94,6 +119,41 @@ export function calcularResultadoSimulado(
     pontosBrutos,
     penalidadeTotal,
     pontosLiquidos,
+  };
+}
+
+export function calcularResultadoSimulado(
+  respostas: RespostaSimuladoItem[],
+  regras: RegrasPontuacaoSimulado
+): ResultadoSimuladoCalculado {
+  const total = pontuarItens(respostas, regras);
+  const percentualAproveitamento = regras.pontuacaoMaxima > 0
+    ? Math.round((total.pontosLiquidos / regras.pontuacaoMaxima) * 1000) / 10
+    : 0;
+  const blocos = (regras.blocos ?? []).map(bloco => {
+    const ids = new Set(bloco.questoesIds);
+    const itens = respostas.filter(item => ids.has(item.questaoId));
+    const { pontosLiquidos } = pontuarItens(itens, regras);
+    return {
+      ...bloco,
+      totalQuestoes: itens.length,
+      pontosLiquidos,
+      atingiuMinimo: pontosLiquidos >= (bloco.notaMinimaBloco ?? 0),
+    };
+  });
+  const insuficientes = blocos.filter(b => !b.atingiuMinimo);
+  const atingiuCorte = total.pontosLiquidos >= regras.notaMinimaAprovacao;
+  const aprovado = atingiuCorte && insuficientes.length === 0;
+  let mensagemCriterio = atingiuCorte
+    ? `Atingiu a nota de corte mínima de ${regras.notaMinimaAprovacao} pontos.`
+    : `Abaixo da pontuação mínima exigida (${regras.notaMinimaAprovacao} pontos).`;
+  if (insuficientes.length) {
+    mensagemCriterio += ` Mínimo não atingido em ${insuficientes.map(b => b.nome).join(', ')}.`;
+  }
+  return {
+    ...total,
+    notaMinimaAprovacao: regras.notaMinimaAprovacao,
+    blocos,
     percentualAproveitamento,
     aprovado,
     mensagemCriterio,
@@ -204,4 +264,3 @@ export function calcularDesempenhoPorDisciplina(
     })
     .sort((a, b) => b.totalQuestoes - a.totalQuestoes || a.disciplinaNome.localeCompare(b.disciplinaNome));
 }
-

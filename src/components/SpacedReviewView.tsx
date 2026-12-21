@@ -1,16 +1,18 @@
 import React, { useState } from 'react';
 import { useApp } from '../context/AppContext';
+import { obterDataChaveLocal } from '../utils/engagementEngine';
+import { buscarQuestaoCaderno, revisoesDisponiveis } from '../utils/revisaoCadernos';
 import { obterProximaDataRevisaoFormatada } from '../utils/studyAnalytics';
 import { QuestionExplanation } from './QuestionExplanation';
 import { RotateCw, CheckCircle2, Calendar } from 'lucide-react';
 
 export const SpacedReviewView: React.FC = () => {
-  const { itensRevisao, todasQuestoes, registrarTentativa, setAbaAtiva, tentativas } = useApp();
-  const [itemAtivoIndex, setItemAtivoIndex] = useState(0);
+  const { itensRevisao, todasQuestoes, registrarTentativa, setAbaAtiva, tentativas, bancoQuestoesCarregando } = useApp();
+  const [antecipada, setAntecipada] = useState<number | null>(null);
   const [revelado, setRevelado] = useState(false);
   const [ultimoFeedback, setUltimoFeedback] = useState<string | null>(null);
 
-  const hojeIso = new Date().toISOString().split('T')[0];
+  const hojeIso = obterDataChaveLocal();
 
   // Filtra itens pendentes de revisão hoje ou no passado, ordenando do mais antigo para o mais recente
   const itensOrdenados = [...itensRevisao].sort((a, b) =>
@@ -20,12 +22,14 @@ export const SpacedReviewView: React.FC = () => {
     (item) => item.proximaRevisaoData <= hojeIso
   );
 
-  const itensExibidos = itensPendentes.length > 0 ? itensPendentes : itensOrdenados;
-  const indiceSeguro =
-    itensExibidos.length > 0 ? Math.min(itemAtivoIndex, itensExibidos.length - 1) : 0;
+  const treino = !itensPendentes.length && antecipada !== null;
+  const banco = React.useMemo(() => new Map(todasQuestoes.map(q => [q.id, q])), [todasQuestoes]);
+  const fila = treino ? itensOrdenados : itensPendentes;
+  const itensExibidos = revisoesDisponiveis(fila, banco);
+  const indiceSeguro = treino ? antecipada : 0;
   const itemAtual = itensExibidos[indiceSeguro];
   const questaoAssociada = itemAtual
-    ? todasQuestoes.find((q) => q.id === itemAtual.questaoId) || null
+    ? banco.get(itemAtual.questaoId) ?? buscarQuestaoCaderno(itemAtual.questaoId)
     : null;
   const tipoErroRecente = questaoAssociada
     ? tentativas.find((t) => t.questaoId === questaoAssociada.id)?.tipoErro
@@ -34,7 +38,7 @@ export const SpacedReviewView: React.FC = () => {
   const proximaDataFormatada = obterProximaDataRevisaoFormatada(itensRevisao, hojeIso);
 
   const handleAvaliacao = (grau: 'DIFICIL' | 'BOM' | 'FACIL' | 'ERRO') => {
-    if (!questaoAssociada) return;
+    if (!questaoAssociada || treino || !revelado) return;
 
     const acertou = grau !== 'ERRO';
     const confianca = grau === 'FACIL' ? 'ALTA' : grau === 'BOM' ? 'MEDIA' : 'BAIXA';
@@ -61,11 +65,7 @@ export const SpacedReviewView: React.FC = () => {
     );
     setRevelado(false);
 
-    if (indiceSeguro < itensExibidos.length - 1) {
-      setItemAtivoIndex(indiceSeguro + 1);
-    } else {
-      setItemAtivoIndex(0);
-    }
+    setAntecipada(null);
   };
 
   return (
@@ -122,12 +122,15 @@ export const SpacedReviewView: React.FC = () => {
       )}
 
       {/* Cartão de Revisão Ativa */}
-      {questaoAssociada && itemAtual ? (
+      {!bancoQuestoesCarregando && fila.length > itensExibidos.length && (
+        <p role="status">Itens indisponíveis: {fila.length - itensExibidos.length}. A fila pulou esses itens sem alterar o histórico. Restaure os recortes pelo backup.</p>
+      )}
+      {bancoQuestoesCarregando ? <p role="status">Carregando questões…</p> : questaoAssociada && itemAtual ? (
         <div className="bg-white border border-slate-200 rounded-xl p-6 shadow-xs max-w-3xl mx-auto space-y-6 dark:bg-[#0b0b0f] dark:border-[#1b1b22]">
           <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-100 text-xs text-slate-500 dark:border-[#1b1b22] dark:text-[#9898a6]">
             <div className="flex items-center gap-2">
               <span className="font-mono text-[11px] text-slate-500 dark:text-[#9898a6]">
-                {indiceSeguro + 1}/{itensExibidos.length}
+                {treino ? `Treino sem XP · ${indiceSeguro + 1}/${itensExibidos.length}` : `Restam ${itensExibidos.length}`}
               </span>
               <span aria-hidden="true">·</span>
               <span className="font-semibold text-slate-800 dark:text-[#dcdce4]">{questaoAssociada.disciplinaNome}</span>
@@ -140,6 +143,11 @@ export const SpacedReviewView: React.FC = () => {
             </div>
           </div>
 
+          {questaoAssociada.textoBase && <details className="text-sm whitespace-pre-line">
+            <summary className="cursor-pointer py-3 font-semibold">Texto de apoio</summary>
+            {questaoAssociada.textoBase}
+          </details>}
+          {questaoAssociada.imagemBaseUrl && <img src={questaoAssociada.imagemBaseUrl} alt={questaoAssociada.imagemBaseAlt || 'Figura da questão'} />}
           <div className="text-sm font-medium text-slate-900 leading-relaxed whitespace-pre-line dark:text-[#e6e6eb]">
             {questaoAssociada.enunciado}
           </div>
@@ -174,14 +182,21 @@ export const SpacedReviewView: React.FC = () => {
           ) : (
             <div className="space-y-4 pt-4 border-t border-slate-200 text-xs dark:border-[#1b1b22]">
               <div className="space-y-2">
-                <span className="font-bold text-sm block text-emerald-950">
-                  Gabarito Oficial: Letra {questaoAssociada.gabaritoOficial}
+                <span className="font-bold text-sm block text-emerald-950 dark:text-emerald-300">
+                  Gabarito: {questaoAssociada.gabaritoOficial}
                 </span>
                 <QuestionExplanation questao={questaoAssociada} tipoErro={tipoErroRecente} compact mostrarAcoes={false} />
               </div>
 
               {/* Avaliação do Aluno para recalcular intervalo SM-2 */}
-              <div className="space-y-2 text-center pt-2">
+              {treino ? (
+                <button type="button" className="min-h-11 font-semibold" onClick={() => {
+                  setRevelado(false);
+                  setAntecipada(indiceSeguro + 1 < itensExibidos.length ? indiceSeguro + 1 : null);
+                }}>
+                  {indiceSeguro + 1 < itensExibidos.length ? 'Próxima questão' : 'Encerrar treino'}
+                </button>
+              ) : <div className="space-y-2 text-center pt-2">
                 <span className="text-xs font-semibold text-slate-700 block dark:text-[#cfcfd8]">
                   Como foi a sua recuperação da memória para esta questão?
                 </span>
@@ -215,10 +230,12 @@ export const SpacedReviewView: React.FC = () => {
                     Fácil / Domínio Total
                   </button>
                 </div>
-              </div>
+              </div>}
             </div>
           )}
         </div>
+      ) : fila.length ? (
+        <button type="button" className="min-h-11 underline" onClick={() => setAbaAtiva('questoes')}>Praticar outras questões</button>
       ) : (
         <div className="bg-white border border-slate-200 rounded-xl p-8 text-center space-y-3 max-w-md mx-auto dark:bg-[#0b0b0f] dark:border-[#1b1b22]">
           <CheckCircle2 className="w-10 h-10 text-emerald-600 mx-auto dark:text-emerald-300" />
@@ -226,6 +243,12 @@ export const SpacedReviewView: React.FC = () => {
           <p className="text-xs text-slate-500 dark:text-[#9898a6]">
             Você não possui questões pendentes de revisão hoje. Continue praticando novas questões para alimentar seu cronograma espaçado.
           </p>
+          {itensOrdenados.length > 0 && (
+            <button type="button" className="block mx-auto min-h-11 text-sm font-semibold underline"
+              onClick={() => { setRevelado(false); setAntecipada(0); }}>
+              Treinar antes do prazo, sem XP nem alteração das datas
+            </button>
+          )}
           <button
             type="button"
             onClick={() => setAbaAtiva('questoes')}

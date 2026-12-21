@@ -1,4 +1,5 @@
 import { TentativaRegistro } from '../types';
+import { obterDataChaveLocal } from './engagementEngine';
 import { RegistroHistoricoXP } from '../types/gamification';
 import { MetasEstudo, ProgressoDiario, ProgressoMetasSemanais } from '../types/goals';
 
@@ -26,7 +27,7 @@ export function extrairDataLocalDeString(dataIso: string): string {
   try {
     const d = new Date(dataIso);
     if (isNaN(d.getTime())) return '';
-    return formatarDataIsoLocal(d);
+    return dataIso.length === 10 ? dataIso : obterDataChaveLocal(d);
   } catch {
     return '';
   }
@@ -111,6 +112,10 @@ export function sanitizarMetas(metas?: Partial<MetasEstudo>): MetasEstudo {
 /**
  * Calcula o progresso diário e semanal com base nas tentativas, lições concluídas e metas configuradas.
  */
+export function ehLicaoConcluida(h: RegistroHistoricoXP) {
+  return h.origem === 'LICAO' && /^(Conclusão da Lição:|Estudo Completo Dominado:|Lição )/.test(h.descricao);
+}
+
 export function calcularProgressoMetasSemanais(params: {
   tentativas: TentativaRegistro[];
   historicoXP?: RegistroHistoricoXP[];
@@ -118,7 +123,7 @@ export function calcularProgressoMetasSemanais(params: {
   metas?: Partial<MetasEstudo>;
   dataReferencia?: Date;
 }): ProgressoMetasSemanais {
-  const dataRef = params.dataReferencia || new Date();
+  const dataRef = params.dataReferencia || new Date(`${obterDataChaveLocal()}T12:00:00`);
   const hojeStr = formatarDataIsoLocal(dataRef);
   const metas = sanitizarMetas(params.metas);
 
@@ -144,7 +149,7 @@ export function calcularProgressoMetasSemanais(params: {
   const licoesPorDia: Record<string, number> = {};
   if (params.historicoXP) {
     params.historicoXP.forEach((h) => {
-      if (h.origem === 'LICAO') {
+      if (ehLicaoConcluida(h)) {
         const dataDia = extrairDataLocalDeString(h.data);
         if (dataDia) {
           licoesPorDia[dataDia] = (licoesPorDia[dataDia] || 0) + 1;

@@ -850,7 +850,7 @@ export const TEORIA_NOVOS_MODULOS_COMPLETOS: ModuloDisciplinaTeoria[] = [
           },
         ],
         armadilhaBanca: 'Confundir matriz energética com elétrica ou incluir Chile/Equador como vizinhos diretos do Brasil.',
-        questoesRelacionadasIds: [],
+        questoesRelacionadasIds: ['pfprf-geo-dh-05', 'pfprf-geo-dh-01'],
         questoesDisciplinaId: 'geopolitica',
       },
     ],

@@ -10,9 +10,16 @@ import {
   Users,
   CreditCard,
   AlertCircle,
+  KeyRound,
+  Download,
+  CheckCircle2,
 } from 'lucide-react';
+import { sendPasswordResetEmail } from 'firebase/auth';
+import { auth } from '../firebase';
 import { useAuth } from '../context/AuthContext';
+import { useApp } from '../context/AppContext';
 import { obterRotuloPlano, obterRotuloStatusAssinatura } from '../utils/subscription';
+import { baixarDadosLgpdUsuario } from '../utils/lgpdExport';
 
 interface AccountModalProps {
   aberto: boolean;
@@ -30,8 +37,41 @@ export const AccountModal: React.FC<AccountModalProps> = ({
   ultimaSyncIso,
 }) => {
   const { user, perfil, assinatura, statusAcesso, isAdmin, sair, obterIdToken } = useAuth();
+  const { exportarDadosJson, recuperarBackupAnterior, erroPersistencia } = useApp();
   const [abrindoPortal, setAbrindoPortal] = useState(false);
   const [erroPortal, setErroPortal] = useState<string | null>(null);
+  const [enviandoReset, setEnviandoReset] = useState(false);
+  const [avisoSeguranca, setAvisoSeguranca] = useState<string | null>(null);
+
+  const provedorPrincipal = user?.providerData?.[0]?.providerId ?? 'password';
+  const ehContaSenha = provedorPrincipal === 'password';
+
+  const handleEnviarResetSenha = async () => {
+    if (!user?.email) return;
+    setEnviandoReset(true);
+    setErroPortal(null);
+    setAvisoSeguranca(null);
+    try {
+      await sendPasswordResetEmail(auth, user.email);
+      setAvisoSeguranca(`Link seguro de redefinição enviado para ${user.email}.`);
+    } catch {
+      setErroPortal('Não foi possível enviar o e-mail de redefinição agora. Tente novamente em instantes.');
+    } finally {
+      setEnviandoReset(false);
+    }
+  };
+
+  const handleExportarDadosLgpd = () => {
+    if (!user) return;
+    baixarDadosLgpdUsuario({
+      user,
+      displayName: perfil?.displayName,
+      assinatura,
+      statusAcesso,
+      historicoEstudosJson: exportarDadosJson(),
+    });
+    setAvisoSeguranca('Arquivo JSON completo (cadastro, assinatura e histórico de estudos — LGPD) baixado.');
+  };
 
   const handleAbrirPortal = async () => {
     setAbrindoPortal(true);
@@ -185,6 +225,16 @@ export const AccountModal: React.FC<AccountModalProps> = ({
 
             <div className="flex items-center justify-between pt-2 border-t border-slate-200 dark:border-[#1b1b22]">
               <span className="text-slate-500 dark:text-[#9898a6] inline-flex items-center gap-1.5">
+                <Shield className="w-3.5 h-3.5" /> Segurança
+              </span>
+              <span className="font-medium text-slate-700 dark:text-[#cfcfd8]">
+                {provedorPrincipal === 'google.com' ? 'Google OAuth' : 'E-mail e senha'} ·{' '}
+                {user.emailVerified ? 'Verificado' : 'Ativo'}
+              </span>
+            </div>
+
+            <div className="flex items-center justify-between pt-2 border-t border-slate-200 dark:border-[#1b1b22]">
+              <span className="text-slate-500 dark:text-[#9898a6] inline-flex items-center gap-1.5">
                 <Cloud className="w-3.5 h-3.5" /> Sincronização
               </span>
               <span className="font-medium text-slate-700 dark:text-[#cfcfd8] tabular-nums">
@@ -196,10 +246,22 @@ export const AccountModal: React.FC<AccountModalProps> = ({
                       minute: '2-digit',
                     })}`
                   : statusSync === 'error'
-                  ? 'Offline (local ativo)'
-                  : 'Backup local ativo'}
+                  ? 'Pendente'
+                  : 'Neste aparelho'}
               </span>
             </div>
+            <p className="text-xs leading-relaxed text-slate-600 dark:text-slate-300">
+              A nuvem guarda um resumo, até 600 tópicos, 300 favoritas e 500 artigos.
+              Para transferir respostas, redações e revisões, exporte o backup no painel.
+              Dados antigos sem conta não são associados automaticamente.
+            </p>
+            {erroPersistencia && <p role="alert">{erroPersistencia}</p>}
+            <button type="button" className="min-h-11 underline underline-offset-4"
+              onClick={() => setAvisoSeguranca(recuperarBackupAnterior()
+                ? 'Progresso anterior recuperado.'
+                : 'Nenhuma cópia restaurada. É preciso ter importado um backup neste navegador.')}>
+              Desfazer a última restauração
+            </button>
           </div>
 
           {/* Ações */}
@@ -241,6 +303,40 @@ export const AccountModal: React.FC<AccountModalProps> = ({
                 <span>Abrir Área do Admin</span>
               </button>
             )}
+
+            {avisoSeguranca && (
+              <div
+                role="status"
+                className="rounded-xl border border-emerald-200 dark:border-emerald-900/60 bg-emerald-50 dark:bg-emerald-950/30 px-3 py-2 text-xs text-emerald-800 dark:text-emerald-300 flex items-start gap-2"
+              >
+                <CheckCircle2 className="w-4 h-4 shrink-0 mt-0.5 text-emerald-600 dark:text-emerald-400" />
+                <span>{avisoSeguranca}</span>
+              </div>
+            )}
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              {ehContaSenha && user.email && (
+                <button
+                  type="button"
+                  disabled={enviandoReset}
+                  onClick={handleEnviarResetSenha}
+                  className="py-2 px-3 rounded-xl border border-slate-200 dark:border-[#23232c] bg-white dark:bg-[#0b0b0f] hover:bg-slate-50 dark:hover:bg-[#171720] text-slate-700 dark:text-[#cfcfd8] text-xs font-semibold inline-flex items-center justify-center gap-1.5 cursor-pointer disabled:opacity-60 btn-tactile"
+                >
+                  <KeyRound className="w-3.5 h-3.5 text-orange-500" />
+                  <span>{enviandoReset ? 'Enviando...' : 'Redefinir senha'}</span>
+                </button>
+              )}
+              <button
+                type="button"
+                onClick={handleExportarDadosLgpd}
+                className={`py-2 px-3 rounded-xl border border-slate-200 dark:border-[#23232c] bg-white dark:bg-[#0b0b0f] hover:bg-slate-50 dark:hover:bg-[#171720] text-slate-700 dark:text-[#cfcfd8] text-xs font-semibold inline-flex items-center justify-center gap-1.5 cursor-pointer btn-tactile ${
+                  !ehContaSenha ? 'sm:col-span-2' : ''
+                }`}
+              >
+                <Download className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
+                <span>Exportar dados (LGPD)</span>
+              </button>
+            </div>
 
             <button
               type="button"

@@ -24,7 +24,7 @@ function clonarQuestaoParaCaderno(
 
   return {
     ...base,
-    id: `${cadernoId}-q${indice + 1}`,
+    id: `${cadernoId}-q${indice + 1}${base.id.match(/-v\d+$/)?.[0] ?? ''}`,
     concursoAlvo: [concursoId],
     formato,
     alternativas: opcoes,
@@ -93,7 +93,7 @@ function selecionarBasesParaCarreira(
       'nac-cbm-fogo-02',
       'nac-ffaa-fis-01',
       'nac-ffaa-qui-01',
-      'nac-pm-14751-01',
+      'nac-pm-14751-01-v2',
       'nac-pm-cpm-02',
     ]);
   }
@@ -109,7 +109,7 @@ function selecionarBasesParaCarreira(
   }
   // PM & CFO
   return pick([
-    'nac-pm-14751-01',
+    'nac-pm-14751-01-v2',
     'nac-pm-cpm-02',
     'nac-reg-norte-01',
     'nac-reg-nordeste-01',

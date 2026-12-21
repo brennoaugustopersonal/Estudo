@@ -138,7 +138,7 @@ export const BancaProfileView: React.FC = () => {
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
             <div className="flex items-center gap-2 text-sm font-bold text-slate-900 dark:text-[#e6e6eb]">
               <BarChart3 className="w-4 h-4 text-orange-600 dark:text-[#f97316]" />
-              Raio-X Estatístico Real ({perfil.apelido})
+              Estatísticas da amostra ({perfil.apelido})
             </div>
             <span className="text-[11px] font-medium text-slate-500 dark:text-[#9898a6]">
               Cruzado ao vivo com o banco de questões e seu histórico
@@ -152,7 +152,7 @@ export const BancaProfileView: React.FC = () => {
                 {raioX.totalQuestoesBanco.toLocaleString('pt-BR')}
               </span>
               <span className="text-[11px] text-emerald-700 dark:text-emerald-400 block">
-                {raioX.questoesReaisOficiais} reais oficiais
+                {raioX.questoesReaisOficiais} com procedência certificada
               </span>
             </div>
 

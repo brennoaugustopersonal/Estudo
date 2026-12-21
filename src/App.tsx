@@ -3,6 +3,7 @@ import { AppProvider, useApp } from './context/AppContext';
 import { useAuth } from './context/AuthContext';
 import { useCloudProgressSync } from './hooks/useCloudProgressSync';
 import { TopBar } from './components/TopBar';
+import { MobileBottomNav } from './components/MobileBottomNav';
 import { OfflineIndicator } from './components/OfflineIndicator';
 import { MedalIcon } from './components/MedalIcon';
 import { LandingSalesPage } from './components/LandingSalesPage';
@@ -11,8 +12,11 @@ import { PaywallScreen } from './components/PaywallScreen';
 import { AccountModal } from './components/AccountModal';
 import { AdminSubscribersModal } from './components/AdminSubscribersModal';
 import { obterAvisoVencimentoAcesso } from './utils/subscription';
+import { calcularComboAtual, gerarMissoesDiarias, listarBonusPendentes, obterDataChaveLocal } from './utils/engagementEngine';
 import { useTheme } from './hooks/useTheme';
-import { X, Clock, Shield } from 'lucide-react';
+import { useOnlineStatus } from './hooks/usePWAInstall';
+import { baixarDadosLgpdUsuario } from './utils/lgpdExport';
+import { X, Clock, Shield, Award, Target, Flame, Trophy, CheckCircle2, ArrowRight } from 'lucide-react';
 
 // Carregamento sob demanda das views para reduzir bundle inicial
 const PerformanceDashboard = lazy(() =>
@@ -83,7 +87,14 @@ const ViewSkeletonFallback: React.FC = () => (
 const MainContent: React.FC = () => {
   const {
     abaAtiva,
+    geracao,
     setAbaAtiva,
+    xpTotal,
+    nivelUsuario,
+    tentativas,
+    itensRevisao,
+    adicionarXP,
+    historicoXP,
     notificacaoMedalhaRecente,
     fecharNotificacaoMedalha,
   } = useApp();
@@ -94,7 +105,8 @@ const MainContent: React.FC = () => {
   const [buscaGlobalAberta, setBuscaGlobalAberta] = useState(false);
   const [contaAberta, setContaAberta] = useState(false);
   const [adminAberto, setAdminAberto] = useState(false);
-  const [renovarAberto, setRenovarAberto] = useState(false);
+  const [renovarAberto, setRenovarAberto] = useState(() => new URLSearchParams(window.location.search).has('checkout'));
+  const [missoesAbertas, setMissoesAbertas] = useState(false);
   const [avisoDispensado, setAvisoDispensado] = useState(false);
   const { darkMode, toggleTheme } = useTheme();
 
@@ -110,6 +122,21 @@ const MainContent: React.FC = () => {
   }, []);
 
   const avisoVencimento = obterAvisoVencimentoAcesso(assinatura, statusAcesso, isAdmin);
+  const totalResolvidas = tentativas.length;
+  const totalAcertos = tentativas.filter((t) => t.acertou).length;
+  const taxaAcertoGeral = totalResolvidas > 0 ? Math.round((totalAcertos / totalResolvidas) * 100) : 0;
+  const hoje = obterDataChaveLocal();
+  const revisoesPendentes = itensRevisao.filter(item => item.proximaRevisaoData <= hoje).length;
+  const comboStatus = React.useMemo(() => calcularComboAtual(tentativas), [tentativas]);
+  const missoesDiarias = React.useMemo(() => gerarMissoesDiarias({
+    tentativas, historicoXP, revisoesPendentes,
+  }), [tentativas, historicoXP, revisoesPendentes, hoje]);
+
+  useEffect(() => {
+    for (const bonus of listarBonusPendentes(missoesDiarias, historicoXP)) {
+      adicionarXP(bonus.pontosXP, bonus.descricao, 'MEDALHA');
+    }
+  }, [missoesDiarias, historicoXP, adicionarXP]);
 
   const rotuloContaCurto =
     perfil?.displayName?.split(' ')[0] ||
@@ -160,7 +187,150 @@ const MainContent: React.FC = () => {
         </div>
       )}
 
-      <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8">
+      {/* Barra de Progressão Tática (Desktop + Mobile) */}
+      <div className="bg-white/80 dark:bg-[#09090d]/90 border-b border-slate-200/80 dark:border-[#181820]">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2 flex flex-wrap items-center justify-between gap-2 text-xs">
+          <div className="flex items-center gap-3 min-w-0 flex-1">
+            <button
+              type="button"
+              onClick={() => setAbaAtiva('dashboard')}
+              className="inline-flex items-center gap-1.5 font-bold text-slate-800 dark:text-[#e6e6eb] hover:text-orange-600 dark:hover:text-[#f97316] transition-colors shrink-0 cursor-pointer"
+            >
+              <Award className="w-3.5 h-3.5 text-orange-600 dark:text-[#f97316]" />
+              <span>{nivelUsuario.titulo}</span>
+            </button>
+            <div className="flex items-center gap-2 flex-1 max-w-[200px] sm:max-w-[240px]">
+              <div
+                className="h-1.5 flex-1 rounded-full bg-slate-200 dark:bg-[#1a1a24] overflow-hidden"
+                role="progressbar"
+                aria-valuenow={nivelUsuario.progressoNivelPercentual}
+                aria-valuemin={0}
+                aria-valuemax={100}
+                aria-label="Progresso para a próxima patente"
+              >
+                <div
+                  className="h-full rounded-full bg-gradient-to-r from-orange-600 to-amber-500 progress-fill"
+                  style={{ width: `${Math.max(4, Math.min(100, nivelUsuario.progressoNivelPercentual))}%` }}
+                />
+              </div>
+              <span className="text-[11px] font-mono tabular-nums text-slate-500 dark:text-[#9898a6] shrink-0">
+                {xpTotal} XP
+              </span>
+            </div>
+          </div>
+
+          <div className="flex items-center gap-2 text-[11px] text-slate-600 dark:text-[#9898a6]">
+            {comboStatus.rotulo && (
+              <span
+                key={comboStatus.comboAtual}
+                className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-amber-50 dark:bg-amber-950/50 text-amber-800 dark:text-[#facc15] border border-amber-200 dark:border-amber-800/60 font-bold tabular-nums animate-badge-pop"
+              >
+                <Flame className="w-3 h-3 text-orange-500" />
+                {comboStatus.rotulo}
+              </span>
+            )}
+            <span className="hidden md:inline-flex items-center gap-1 tabular-nums">
+              <Target className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
+              {totalResolvidas > 0
+                ? `${totalResolvidas} resolvidas · ${taxaAcertoGeral}% acerto`
+                : 'Pronto para o 1º bloco de questões'}
+            </span>
+            <button
+              type="button"
+              onClick={() => setMissoesAbertas((v) => !v)}
+              aria-expanded={missoesAbertas}
+              className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-full font-semibold border transition-colors btn-tactile cursor-pointer ${
+                missoesDiarias.todasConcluidas
+                  ? 'bg-emerald-50 dark:bg-emerald-950/50 text-emerald-700 dark:text-emerald-300 border-emerald-200 dark:border-emerald-800/60'
+                  : 'bg-slate-100 dark:bg-[#14141d] text-slate-700 dark:text-[#e6e6eb] border-slate-200 dark:border-[#242432] hover:border-orange-400'
+              }`}
+            >
+              <Trophy className="w-3 h-3 text-amber-500" />
+              <span className="tabular-nums">
+                Missões {missoesDiarias.concluidas}/{missoesDiarias.total}
+              </span>
+            </button>
+            {revisoesPendentes > 0 && (
+              <button
+                type="button"
+                onClick={() => setAbaAtiva('revisao')}
+                className="hidden sm:inline-flex px-2 py-0.5 rounded-full bg-orange-50 dark:bg-orange-950/50 text-orange-700 dark:text-[#fdba74] border border-orange-200 dark:border-orange-900/50 font-semibold hover:bg-orange-100 dark:hover:bg-orange-950/80 transition-colors cursor-pointer"
+              >
+                {revisoesPendentes} {revisoesPendentes === 1 ? 'revisão SM-2' : 'revisões SM-2'}
+              </button>
+            )}
+          </div>
+        </div>
+
+        {missoesAbertas && (
+          <div className="border-t border-slate-200/80 dark:border-[#181820] bg-slate-50/90 dark:bg-[#0c0c12] animate-fade-slide-up">
+            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 space-y-2.5">
+              <div className="flex items-center justify-between gap-2">
+                <div className="flex items-center gap-2 text-xs font-bold text-slate-800 dark:text-[#e6e6eb]">
+                  <Trophy className="w-4 h-4 text-amber-500" />
+                  <span>Missões & Recompensas de Hoje</span>
+                  <span className="text-[11px] font-mono text-emerald-600 dark:text-emerald-400 tabular-nums">
+                    +{missoesDiarias.xpTotalMissoes} XP conquistados
+                  </span>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setMissoesAbertas(false)}
+                  aria-label="Fechar missões diárias"
+                  className="p-1 rounded-md text-slate-400 hover:text-slate-700 dark:hover:text-[#e6e6eb] cursor-pointer"
+                >
+                  <X className="w-3.5 h-3.5" />
+                </button>
+              </div>
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                {missoesDiarias.missoes.map((m) => (
+                  <button
+                    key={m.id}
+                    type="button"
+                    onClick={() => {
+                      setAbaAtiva(m.abaDestino);
+                      setMissoesAbertas(false);
+                    }}
+                    className={`text-left rounded-xl p-3 border transition-colors card-interactive cursor-pointer ${
+                      m.concluida
+                        ? 'bg-emerald-50/70 dark:bg-emerald-950/25 border-emerald-200 dark:border-emerald-900/50'
+                        : 'bg-white dark:bg-[#111118] border-slate-200 dark:border-[#1e1e28] hover:border-orange-400 dark:hover:border-orange-600/70'
+                    }`}
+                  >
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="text-xs font-bold text-slate-900 dark:text-[#e6e6eb] flex items-center gap-1.5">
+                        <CheckCircle2
+                          className={`w-3.5 h-3.5 shrink-0 ${
+                            m.concluida ? 'text-emerald-600 dark:text-emerald-400' : 'text-slate-300 dark:text-[#3a3a4a]'
+                          }`}
+                        />
+                        {m.titulo}
+                      </span>
+                      <span className="text-[10px] font-mono font-bold text-amber-600 dark:text-[#facc15] shrink-0">
+                        +{m.xpBonus} XP
+                      </span>
+                    </div>
+                    <p className="text-[11px] text-slate-500 dark:text-[#9898a6] mt-1 leading-snug">
+                      {m.descricao}
+                    </p>
+                    <div className="mt-2 flex items-center justify-between gap-2 text-[10px] font-semibold">
+                      <span className="font-mono tabular-nums text-slate-600 dark:text-[#b4b4c2]">
+                        {m.progressoAtual}/{m.meta}
+                      </span>
+                      <span className="inline-flex items-center gap-0.5 text-orange-600 dark:text-[#f97316]">
+                        {m.concluida ? 'Concluída' : 'Ir agora'}
+                        {!m.concluida && <ArrowRight className="w-3 h-3" />}
+                      </span>
+                    </div>
+                  </button>
+                ))}
+              </div>
+            </div>
+          </div>
+        )}
+      </div>
+
+      <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 pb-24 lg:pb-8">
         <div key={abaAtiva} className="animate-fade-slide-up">
           <Suspense fallback={<ViewSkeletonFallback />}>
             {abaAtiva === 'dashboard' && <PerformanceDashboard />}
@@ -175,7 +345,7 @@ const MainContent: React.FC = () => {
             {abaAtiva === 'bancas' && <BancaProfileView />}
             {abaAtiva === 'inventario' && <ExamInventoryView />}
             {abaAtiva === 'discursiva' && <DiscursivaView />}
-            {abaAtiva === 'caderno-erros' && <CadernoErrosView />}
+            {abaAtiva === 'caderno-erros' && <CadernoErrosView key={geracao} />}
             {abaAtiva === 'jurisprudencia' && <JurisprudenciaView />}
             {abaAtiva === 'flashcards' && <FlashcardsView />}
           </Suspense>
@@ -184,7 +354,7 @@ const MainContent: React.FC = () => {
 
       {/* Toast Notificação de Medalha Desbloqueada */}
       {notificacaoMedalhaRecente && (
-        <div className="fixed bottom-6 right-6 z-50 max-w-sm w-full bg-white dark:bg-[#121218] border border-emerald-500 rounded-2xl p-4 shadow-2xl flex items-start gap-3 animate-toast-enter">
+        <div className="fixed bottom-20 lg:bottom-6 right-4 lg:right-6 z-50 max-w-sm w-[calc(100%-2rem)] sm:w-full bg-white dark:bg-[#121218] border border-emerald-500 rounded-2xl p-4 shadow-2xl flex items-start gap-3 animate-toast-enter">
           <div className="w-10 h-10 rounded-xl bg-amber-50 dark:bg-amber-950/50 text-amber-600 dark:text-amber-300 border border-amber-300 dark:border-amber-700 flex items-center justify-center shrink-0">
             <MedalIcon nomeIcone={notificacaoMedalhaRecente.icone} desbloqueada={true} />
           </div>
@@ -282,7 +452,7 @@ const MainContent: React.FC = () => {
         />
       )}
 
-      <footer className="border-t border-slate-200 dark:border-[#1b1b22] bg-white dark:bg-[#0b0b0f] py-6">
+      <footer className="border-t border-slate-200 dark:border-[#1b1b22] bg-white dark:bg-[#0b0b0f] py-6 pb-20 lg:pb-6">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500 dark:text-[#9898a6]">
           <div className="flex items-center gap-2">
             <span className="font-semibold text-slate-700 dark:text-[#e6e6eb]">MetaConcursos</span>
@@ -312,15 +482,36 @@ const MainContent: React.FC = () => {
           </div>
         </div>
       </footer>
+
+      <MobileBottomNav />
     </div>
   );
 };
 
 export default function App() {
-  const { user, authLoading, acessoLiberado, isAdmin } = useAuth();
+  const { user, authLoading, acessoLiberado, isAdmin, assinatura, statusAcesso, sair } = useAuth();
+  const online = useOnlineStatus();
   const { darkMode, toggleTheme } = useTheme();
   const [authModalAberto, setAuthModalAberto] = useState(false);
   const [authModalModo, setAuthModalModo] = useState<ModoAuthModal>('cadastro');
+
+  if (user && !online && !assinatura && !acessoLiberado && !isAdmin) {
+    return (
+      <main className="min-h-screen grid place-content-center p-6 text-center gap-3 bg-white text-slate-900 dark:bg-[#050506] dark:text-white">
+        <h1 className="text-xl font-bold">Conecte-se para validar o acesso</h1>
+        <p role="status" className="max-w-sm text-sm">
+          Reabrir o aplicativo exige internet, mesmo com os módulos baixados. Não é necessário pagar novamente para verificar sua conta.
+        </p>
+        <button type="button" className="min-h-11 rounded-xl bg-slate-900 text-white dark:bg-orange-700" onClick={() => window.location.reload()}>
+          Tentar novamente
+        </button>
+        <button type="button" className="min-h-11 underline" onClick={() => baixarDadosLgpdUsuario({ user, assinatura, statusAcesso })}>
+          Exportar meus dados (LGPD)
+        </button>
+        <button type="button" className="min-h-11 underline" onClick={() => void sair()}>Sair</button>
+      </main>
+    );
+  }
 
   if (authLoading) {
     return (
@@ -360,7 +551,7 @@ export default function App() {
   }
 
   return (
-    <AppProvider>
+    <AppProvider key={user.uid} uid={user.uid}>
       <MainContent />
     </AppProvider>
   );

@@ -1,11 +1,94 @@
 import test from 'node:test';
+import { calcularStatusAcesso, statusAposProrrogacao } from './subscription';
 import assert from 'node:assert/strict';
 import {
   extrairAtualizacaoAssinaturaStripe,
+  gravarAssinatura,
   resolverUrlBaseAppSeguro,
   devePreservarAssinaturaManualPermanente,
   avaliarAplicacaoWebhook,
 } from './stripeWebhookSync.ts';
+
+test('renovação Pix que falhou não interrompe os dias já pagos', () => {
+  const agora = new Date('2026-12-20T12:00:00Z');
+  const vencimento = '2026-12-28T12:00:00Z';
+  const falha = extrairAtualizacaoAssinaturaStripe({
+    type: 'checkout.session.async_payment_failed',
+    data: { object: { mode: 'payment', metadata: { uid: 'aluno' } } },
+  }, agora);
+  assert.ok(falha);
+  const anterior = { status: { stringValue: 'active' }, accessUntil: { timestampValue: vencimento } };
+  assert.equal(avaliarAplicacaoWebhook(falha, anterior, agora).aplicar, false);
+  const registro = { status: 'active' as const, accessUntil: vencimento };
+  assert.equal(calcularStatusAcesso(registro, agora).temAcesso, true);
+  assert.equal(calcularStatusAcesso(registro, new Date(vencimento)).temAcesso, false);
+});
+
+test('uma notificação antiga não encurta uma renovação mais recente', () => {
+  const decisao = avaliarAplicacaoWebhook({
+    status: 'active', notes: 'Fatura', accessUntilIso: '2026-12-21T00:00:00Z',
+    eventCreatedIso: '2026-12-19T00:00:00Z',
+  }, {
+    status: { stringValue: 'active' }, accessUntil: { timestampValue: '2027-01-28T00:00:00Z' },
+  }, new Date('2026-12-20T12:00:00Z'));
+  assert.equal(decisao.preservarAccessUntilExistente, true);
+});
+
+test('prorrogação manual mantém a categoria do plano, inclusive depois de expirar', () => {
+  assert.equal(statusAposProrrogacao('trial'), 'trialing');
+  assert.equal(statusAposProrrogacao('mensal'), 'active');
+  assert.equal(statusAposProrrogacao('anual'), 'active');
+});
+
+test('Pix: dois eventos e reenvio concorrente gravam um único período por sessão', async (t) => {
+  const objeto = {
+    id: 'cs_test_unica', mode: 'payment', payment_status: 'paid',
+    metadata: { uid: 'aluno', planId: 'mensal' },
+  };
+  const checkout = (type: string, id: string) => extrairAtualizacaoAssinaturaStripe({
+    type, id, data: { object: objeto },
+  })!;
+  const pago = checkout('checkout.session.completed', 'evt_1');
+  const repetido = checkout('checkout.session.async_payment_succeeded', 'evt_2');
+  assert.equal(pago.comprovanteId, repetido.comprovanteId);
+  const recibos = new Set<string>();
+  let gravacoes = 0;
+  let fim = '2090-02-01T00:00:00.000Z';
+  const config = { projectId: 'teste', databaseId: 'teste' };
+  t.mock.method(globalThis, 'fetch', async (url: string, init: RequestInit) => {
+    if (url.endsWith('/subscriptions/aluno')) {
+      return Response.json({ updateTime: String(gravacoes), fields: {
+        status: { stringValue: 'active' }, planId: { stringValue: 'mensal' },
+        accessUntil: { timestampValue: fim },
+      } });
+    }
+    if (url.includes('/stripeReceipts/')) {
+      return new Response(null, { status: recibos.has(url.split('/').pop()!) ? 200 : 404 });
+    }
+    assert.ok(url.endsWith(':commit'));
+    const { writes } = JSON.parse(String(init.body));
+    const [recibo, assinatura] = writes;
+    const chave = recibo.update.name.split('/').pop();
+    assert.deepEqual(recibo.currentDocument, { exists: false });
+    assert.deepEqual(Object.keys(recibo.update.fields), ['receivedAt']);
+    if (recibos.has(chave) || assinatura.currentDocument.updateTime !== String(gravacoes)) {
+      return new Response(null, { status: 409 });
+    }
+    recibos.add(chave);
+    gravacoes++;
+    fim = assinatura.update.fields.accessUntil.timestampValue;
+    return Response.json({});
+  });
+  const enviar = (evento: typeof pago) => gravarAssinatura(evento, config, 'simulado');
+  const resultados = await Promise.all([enviar(pago), enviar(repetido), enviar(pago)]);
+  assert.equal(resultados.filter(r => r.synced).length, 1);
+  assert.equal((await enviar(pago)).reason, 'duplicate');
+  assert.equal(fim, '2090-03-03T00:00:00.000Z');
+  objeto.id = 'cs_test_segunda';
+  assert.ok((await enviar(checkout('checkout.session.completed', 'evt_3'))).synced);
+  assert.equal(gravacoes, 2);
+  assert.equal(fim, '2090-04-02T00:00:00.000Z');
+});
 
 test('checkout.session.completed pago gera ativacao com duracao correta', () => {
   const agora = new Date('2026-06-01T12:00:00.000Z');

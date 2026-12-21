@@ -1,4 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react';
+import { ignorarAtalhoQuestao } from '../utils/atalhosQuestoes';
 import { createPortal } from 'react-dom';
 import {
   Bookmark,
@@ -113,11 +114,15 @@ export const ImmersiveQuestionMode: React.FC<ImmersiveQuestionModeProps> = ({
   );
 
   // Travar rolagem de fundo enquanto o modo imersivo estiver ativo
+  const dialogo = React.useRef<HTMLDivElement>(null);
   useEffect(() => {
+    const anterior = document.activeElement;
+    dialogo.current?.focus({ preventScroll: true });
     const prev = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
     return () => {
       document.body.style.overflow = prev;
+      if (anterior instanceof HTMLElement) anterior.focus({ preventScroll: true });
     };
   }, []);
 
@@ -129,16 +134,7 @@ export const ImmersiveQuestionMode: React.FC<ImmersiveQuestionModeProps> = ({
   // Atalhos de teclado dedicados ao modo imersivo
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
-      const target = e.target as HTMLElement | null;
-      if (
-        target &&
-        (target.tagName === 'INPUT' ||
-          target.tagName === 'TEXTAREA' ||
-          target.tagName === 'SELECT' ||
-          target.isContentEditable)
-      ) {
-        return;
-      }
+      if (ignorarAtalhoQuestao(e, dialogo.current)) return;
 
       if (e.key === 'Escape') {
         e.preventDefault();
@@ -152,15 +148,15 @@ export const ImmersiveQuestionMode: React.FC<ImmersiveQuestionModeProps> = ({
         return;
       }
 
+      if (mostrarRelatorioFinal || !questaoAtual) return;
+
       if (e.key === 't' || e.key === 'T') {
         e.preventDefault();
-        if (!mostrarRelatorioFinal) {
-          setMostrarGavetaStats((v) => !v);
-        }
+        setMostrarGavetaStats((visivel) => !visivel);
         return;
       }
 
-      if (mostrarRelatorioFinal || mostrarGavetaStats || !questaoAtual) return;
+      if (mostrarGavetaStats) return;
 
       if (e.code === 'Space' && !respondida) {
         e.preventDefault();
@@ -514,7 +510,7 @@ export const ImmersiveQuestionMode: React.FC<ImmersiveQuestionModeProps> = ({
             <button
               type="button"
               onClick={onSair}
-              className="px-4 py-2 rounded-lg text-xs font-bold text-white bg-slate-900 hover:bg-slate-800 dark:bg-orange-600 dark:hover:bg-orange-500 cursor-pointer"
+              className="px-4 py-2 rounded-lg text-xs font-bold text-white bg-slate-900 hover:bg-slate-800 dark:bg-[#9a3412] dark:hover:bg-[#7c2d12] cursor-pointer"
             >
               Voltar ao Banco
             </button>
@@ -526,6 +522,8 @@ export const ImmersiveQuestionMode: React.FC<ImmersiveQuestionModeProps> = ({
 
   return createPortal(
     <div
+      ref={dialogo}
+      tabIndex={-1}
       role="dialog"
       aria-modal="true"
       aria-label="Modo Imersivo de Resolução de Questões"
@@ -643,7 +641,7 @@ export const ImmersiveQuestionMode: React.FC<ImmersiveQuestionModeProps> = ({
               }}
               className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-semibold border transition-colors cursor-pointer ${
                 mostrarGavetaStats
-                  ? 'bg-orange-600 text-white border-orange-500'
+                  ? 'bg-orange-800 text-white border-orange-500'
                   : 'bg-slate-100 text-slate-800 border-slate-200 hover:bg-slate-200 dark:bg-zinc-900 dark:text-zinc-200 dark:border-zinc-700 dark:hover:bg-zinc-800'
               }`}
               title="Estatísticas de tempo por questão (T)"
@@ -658,7 +656,7 @@ export const ImmersiveQuestionMode: React.FC<ImmersiveQuestionModeProps> = ({
                 setMostrarGavetaStats(false);
                 setMostrarRelatorioFinal((v) => !v);
               }}
-              className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-bold text-white bg-slate-900 hover:bg-slate-800 dark:bg-orange-600 dark:hover:bg-orange-500 cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-bold text-white bg-slate-900 hover:bg-slate-800 dark:bg-[#9a3412] dark:hover:bg-[#7c2d12] cursor-pointer"
               title="Encerrar sessão e ver relatório completo"
             >
               <Flag className="w-3.5 h-3.5" />
@@ -739,7 +737,7 @@ export const ImmersiveQuestionMode: React.FC<ImmersiveQuestionModeProps> = ({
               {questaoAtual.textoBase && (
                 <div className="bg-slate-50 dark:bg-[#141418] p-4 rounded-xl border border-slate-200 dark:border-zinc-800 text-xs sm:text-sm text-slate-700 dark:text-zinc-300 leading-relaxed font-serif">
                   <span className="text-[10px] font-sans font-bold text-slate-400 dark:text-orange-400 uppercase tracking-wider block mb-1">
-                    Texto-Base Oficial
+                    Texto de apoio
                   </span>
                   {questaoAtual.textoBase}
                 </div>
@@ -820,7 +818,7 @@ export const ImmersiveQuestionMode: React.FC<ImmersiveQuestionModeProps> = ({
                     type="button"
                     disabled={!respostaSelecionada}
                     onClick={onConfirmarResposta}
-                    className="px-5 py-2.5 text-xs sm:text-sm font-bold text-white bg-slate-900 hover:bg-slate-800 dark:bg-orange-600 dark:hover:bg-orange-500 disabled:opacity-35 rounded-xl transition-colors cursor-pointer disabled:cursor-not-allowed"
+                    className="px-5 py-2.5 text-xs sm:text-sm font-bold text-white bg-slate-900 hover:bg-slate-800 dark:bg-[#9a3412] dark:hover:bg-[#7c2d12] disabled:opacity-35 rounded-xl transition-colors cursor-pointer disabled:cursor-not-allowed"
                   >
                     Confirmar Resposta (Enter)
                   </button>
@@ -888,7 +886,7 @@ export const ImmersiveQuestionMode: React.FC<ImmersiveQuestionModeProps> = ({
                       onClick={() => setMostrarDistratores((v) => !v)}
                       className="w-full flex items-center justify-between px-4 py-3 text-left font-bold text-slate-900 dark:text-zinc-100 hover:bg-slate-100 dark:hover:bg-zinc-800/70 transition-colors cursor-pointer"
                     >
-                      <span>Explicação Oficial & Análise de Distratores</span>
+                      <span>Comentário e análise das alternativas</span>
                       {mostrarDistratores ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />}
                     </button>
                     {mostrarDistratores && (
@@ -962,7 +960,7 @@ export const ImmersiveQuestionMode: React.FC<ImmersiveQuestionModeProps> = ({
                 type="button"
                 disabled={indiceAtual >= questoes.length - 1}
                 onClick={() => onIrParaIndice(Math.min(questoes.length - 1, indiceAtual + 1))}
-                className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg text-xs font-bold text-white bg-slate-900 hover:bg-slate-800 dark:bg-orange-600 dark:hover:bg-orange-500 disabled:opacity-35 cursor-pointer disabled:cursor-not-allowed"
+                className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg text-xs font-bold text-white bg-slate-900 hover:bg-slate-800 dark:bg-[#9a3412] dark:hover:bg-[#7c2d12] disabled:opacity-35 cursor-pointer disabled:cursor-not-allowed"
               >
                 Próxima <ChevronRight className="w-3.5 h-3.5" />
               </button>

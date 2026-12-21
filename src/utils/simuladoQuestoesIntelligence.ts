@@ -71,6 +71,7 @@ export function calcularRaioXPosSimulado(
   >();
 
   for (const q of questoes) {
+    if (q.foiAnulada) continue;
     const resp = (respostas[q.id] || '').trim().toUpperCase();
     const gab = (q.gabaritoOficial || '').trim().toUpperCase();
     const tempo = temposPorQuestao?.[q.id];
@@ -86,7 +87,7 @@ export function calcularRaioXPosSimulado(
 
     if (!resp) {
       entry.emBranco++;
-    } else if (resp === gab || q.foiAnulada) {
+    } else if (resp === gab) {
       entry.acertos++;
       if (typeof tempo === 'number' && Number.isFinite(tempo) && tempo > 0) {
         somaTempoAcertos += tempo;
@@ -111,9 +112,9 @@ export function calcularRaioXPosSimulado(
       acertos: info.acertos,
       erros: info.erros,
       emBranco: info.emBranco,
-      taxaAcerto: info.total > 0 ? Math.round((info.acertos / info.total) * 100) : 0,
+      taxaAcerto: Math.round((info.acertos / Math.max(1, info.acertos + info.erros)) * 100),
     }))
-    .filter((d) => d.erros > 0 || d.emBranco > 0)
+    .filter((d) => d.erros > 0)
     .sort((a, b) => a.taxaAcerto - b.taxaAcerto || b.erros - a.erros)
     .slice(0, 3);
 
@@ -123,7 +124,12 @@ export function calcularRaioXPosSimulado(
     qtdTempoErros > 0 ? Math.round(somaTempoErros / qtdTempoErros) : null;
 
   let veredito: string;
-  if (disciplinasCriticas.length === 0) {
+  const emBranco = Array.from(porDisc.values()).reduce((soma, d) => soma + d.emBranco, 0);
+  if (!porDisc.size) {
+    veredito = 'Sem itens válidos para avaliar o desempenho.';
+  } else if (!disciplinasCriticas.length && emBranco) {
+    veredito = `${emBranco} em branco. Responda aos itens pendentes em um novo treino para avaliar essas matérias.`;
+  } else if (disciplinasCriticas.length === 0) {
     veredito =
       'Desempenho impecável sem erros computados! Suba o nível com cadernos mais extensos ou tempo reduzido.';
   } else {

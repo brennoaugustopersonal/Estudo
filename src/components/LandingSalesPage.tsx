@@ -1,8 +1,6 @@
 import React, { useState } from 'react';
 import {
   Shield,
-  Flame,
-  Check,
   ArrowRight,
   Timer,
   Scale,
@@ -12,11 +10,12 @@ import {
   Moon,
   Sun,
   ChevronDown,
-  Lock,
+  MoonStar,
   Sparkles,
 } from 'lucide-react';
 import { CONCURSOS_DATA } from '../data/concursos';
-import { CARREIRAS_MILITARES_IDS, PLANOS_ASSINATURA, formatarBRL } from '../config/planos';
+import { CARREIRAS_MILITARES_IDS, PLANOS_ASSINATURA, TRIAL_DIAS, formatarBRL } from '../config/planos';
+import { acionadorDialogo, DialogoUI } from './DialogoUI';
 import type { ModoAuthModal } from './AuthModal';
 
 interface LandingSalesPageProps {
@@ -27,34 +26,34 @@ interface LandingSalesPageProps {
 
 const PERGUNTAS_FAQ = [
   {
-    q: 'Preciso cadastrar cartão para fazer os 7 dias grátis?',
-    a: 'Não. Você cria sua conta com Google ou e-mail e já tem acesso completo por 7 dias sem informar cartão. Ao término do prazo, a conta fica bloqueada até você escolher um plano.',
+    q: 'Preciso cadastrar um cartão para experimentar?',
+    a: `Não. Crie uma conta com Google ou e-mail para estudar por ${TRIAL_DIAS} dias grátis. Ao final do teste, o acesso aos estudos fica suspenso até você contratar um plano. Não há cobrança automática pelo teste.`,
   },
   {
-    q: 'Perco meu progresso se meu teste expirar?',
-    a: 'Nunca. Suas questões resolvidas, XP, patentes, anotações e progresso de edital ficam salvos. Assim que o pagamento é confirmado, você volta exatamente de onde parou.',
+    q: 'O que posso recuperar em outro aparelho?',
+    a: 'Com internet, a nuvem sincroniza um resumo do progresso, com limites para tópicos estudados, questões favoritas e artigos lidos. O histórico completo de tentativas e as anotações ficam no navegador de origem. Guarde uma cópia local antes de limpar os dados ou trocar de aparelho.',
   },
   {
-    q: 'Quais formas de pagamento estão disponíveis?',
-    a: 'Pagamentos processados com segurança pela Stripe: aceitamos Pix (liberação por ciclo escolhido) e cartão de crédito recorrente nos planos Mensal, Trimestral e Anual Militar Pro.',
+    q: 'Como funciona o pagamento?',
+    a: 'O Pix vale por um ciclo. No cartão, a cobrança se repete a cada mês, trimestre ou ano, conforme o plano. Confira o valor total e as opções disponíveis na Stripe antes de confirmar.',
   },
   {
-    q: 'Quais estados e forças militares estão incluídos?',
-    a: 'Todos os 26 estados + DF estão cobertos em Polícia Militar (PM), Corpo de Bombeiros (CBM), CFO/Oficiais e Polícia Penal, além das Forças Armadas (ESA, EEAR, EsPCEx e CFN), PRF, PF e trilhas municipais.',
+    q: 'Como são montados os simulados?',
+    a: 'Os treinos usam principalmente questões inéditas e podem incluir itens adaptados. A seleção e o formato variam. Confira no edital oficial as matérias, os critérios de pontuação e as regras do exame físico.',
   },
   {
-    q: 'Funciona no celular e sem internet?',
-    a: 'Sim. O MetaConcursos é instalável como aplicativo (PWA) e permite estudar teoria, Lei Seca e resolver questões offline, sincronizando seus dados quando a conexão voltar.',
+    q: 'Posso estudar sem internet?',
+    a: 'Você pode instalar o aplicativo em navegadores compatíveis. Parte do conteúdo já carregado pode ficar disponível offline. O acesso à conta, a sincronização e o Tutor IA dependem de conexão.',
   },
 ];
 
 const ABAS_REGIAO_LANDING = [
-  { id: 'Nacional', label: 'FFAA · PF · PRF' },
-  { id: 'Nordeste', label: 'Nordeste (9)' },
-  { id: 'Sudeste', label: 'Sudeste (4)' },
-  { id: 'Sul', label: 'Sul (3)' },
-  { id: 'Norte', label: 'Norte (7)' },
-  { id: 'Centro-Oeste', label: 'Centro-Oeste (4)' },
+  { id: 'Nacional', label: 'Nacional' },
+  { id: 'Nordeste', label: 'Nordeste' },
+  { id: 'Sudeste', label: 'Sudeste' },
+  { id: 'Sul', label: 'Sul' },
+  { id: 'Norte', label: 'Norte' },
+  { id: 'Centro-Oeste', label: 'Centro-Oeste' },
 ] as const;
 
 export const LandingSalesPage: React.FC<LandingSalesPageProps> = ({
@@ -64,6 +63,7 @@ export const LandingSalesPage: React.FC<LandingSalesPageProps> = ({
 }) => {
   const [faqAberta, setFaqAberta] = useState<number | null>(0);
   const [regiaoPreview, setRegiaoPreview] = useState<string>('Nacional');
+  const [modalLegal, setModalLegal] = useState<'termos' | 'privacidade' | null>(null);
 
   const idsMilitaresSet = new Set<string>(CARREIRAS_MILITARES_IDS);
   const carreirasPreview = CONCURSOS_DATA.filter((c) => c.regiao === regiaoPreview)
@@ -77,20 +77,20 @@ export const LandingSalesPage: React.FC<LandingSalesPageProps> = ({
   const totalNaRegiao = CONCURSOS_DATA.filter((c) => c.regiao === regiaoPreview).length;
 
   return (
-    <div className="min-h-screen bg-[#f8fafc] dark:bg-[#050506] text-slate-900 dark:text-[#cfcfd8] transition-colors">
+    <div className="pagina-publica min-h-screen wrap-anywhere bg-[#f8fafc] dark:bg-[#050506] text-slate-900 dark:text-[#cfcfd8] transition-colors">
       {/* Header Público */}
       <header className="sticky top-0 z-40 bg-white/95 dark:bg-[#050506]/95 backdrop-blur-md border-b border-slate-200 dark:border-[#1b1b22]">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
-          <div className="flex items-center gap-2 shrink-0">
-            <span className="w-8 h-8 rounded-lg bg-slate-900 dark:bg-orange-600 text-white flex items-center justify-center">
+        <div className="max-w-6xl mx-auto px-2 sm:px-6 min-h-16 flex items-center justify-between gap-1 sm:gap-3">
+          <div className="flex min-w-0 items-center gap-2">
+            <span className="hidden min-[440px]:flex w-8 h-8 shrink-0 rounded-lg bg-slate-900 dark:bg-orange-600 text-white items-center justify-center">
               <Shield className="w-4 h-4 text-amber-300 dark:text-white" />
             </span>
-            <span className="text-base font-bold tracking-tight text-slate-900 dark:text-[#e6e6eb]">
-              Meta<span className="text-orange-600 dark:text-[#f97316]">Concursos</span>
+            <span className="text-sm sm:text-base font-bold tracking-tight text-slate-900 dark:text-[#e6e6eb]">
+              Meta<wbr /><span className="text-orange-800 dark:text-[#fb923c]">Concursos</span>
             </span>
           </div>
 
-          <nav className="hidden md:flex items-center gap-6 text-sm font-medium text-slate-600 dark:text-[#9898a6]">
+          <nav aria-label="Conheça a plataforma" className="hidden lg:flex items-center gap-6 text-sm font-medium text-slate-600 dark:text-[#9898a6]">
             <a href="#carreiras" className="hover:text-slate-900 dark:hover:text-[#e6e6eb] transition-colors">
               Carreiras
             </a>
@@ -105,390 +105,428 @@ export const LandingSalesPage: React.FC<LandingSalesPageProps> = ({
             </a>
           </nav>
 
-          <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
+          <div className="flex items-center gap-0.5 sm:gap-2">
             <button
               type="button"
               onClick={aoAlternarTema}
               aria-label={darkMode ? 'Ativar modo claro' : 'Ativar modo escuro'}
-              className="p-2 rounded-lg border border-slate-200 dark:border-[#23232c] bg-slate-100 dark:bg-[#0b0b0f] text-slate-700 dark:text-[#facc15] cursor-pointer"
+              className="inline-flex items-center justify-center p-2 rounded-lg text-slate-700 dark:text-[#facc15] hover:bg-slate-100 dark:hover:bg-[#15151d] cursor-pointer"
             >
               {darkMode ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
             </button>
             <button
               type="button"
-              onClick={() => aoAbrirAuth('entrar')}
-              className="px-2.5 sm:px-3 py-2 text-xs sm:text-sm font-semibold text-slate-700 dark:text-[#e6e6eb] hover:bg-slate-100 dark:hover:bg-[#15151d] rounded-lg transition-colors cursor-pointer"
+              {...acionadorDialogo(() => aoAbrirAuth('entrar'))}
+              className="px-2 sm:px-3 py-2 text-xs sm:text-sm font-semibold text-slate-700 dark:text-[#e6e6eb] hover:bg-slate-100 dark:hover:bg-[#15151d] rounded-lg transition-colors cursor-pointer"
             >
               Entrar
             </button>
             <button
               type="button"
-              onClick={() => aoAbrirAuth('cadastro')}
-              className="px-3 sm:px-3.5 py-2 text-xs sm:text-sm font-bold text-white bg-slate-900 hover:bg-slate-800 dark:bg-orange-600 dark:hover:bg-orange-500 rounded-lg transition-colors whitespace-nowrap cursor-pointer"
+              {...acionadorDialogo(() => aoAbrirAuth('cadastro'))}
+              className="px-2 sm:px-3.5 py-2 text-xs sm:text-sm font-bold text-white bg-slate-900 hover:bg-slate-800 dark:bg-orange-600 dark:hover:bg-orange-500 rounded-lg transition-colors cursor-pointer"
             >
               <span className="sm:hidden">Testar grátis</span>
-              <span className="hidden sm:inline">Testar 7 dias grátis</span>
+              <span className="hidden sm:inline">Testar {TRIAL_DIAS} dias grátis</span>
             </button>
           </div>
         </div>
       </header>
 
-      {/* Hero Editorial Tático */}
-      <section className="relative overflow-hidden border-b border-slate-200 dark:border-[#1b1b22]">
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top,_rgba(249,115,22,0.12),_transparent_58%)] dark:bg-[radial-gradient(ellipse_at_top,_rgba(249,115,22,0.16),_transparent_55%)]"
-        />
-        <div className="relative max-w-6xl mx-auto px-4 sm:px-6 pt-16 pb-20 sm:pt-24 sm:pb-28 text-center space-y-7">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-md border border-orange-200 dark:border-orange-900/60 bg-orange-50 dark:bg-orange-950/35 text-xs font-semibold text-orange-800 dark:text-[#fdba74]">
-            <Flame className="w-3.5 h-3.5 text-orange-600 dark:text-[#f97316]" />
-            <span>26 estados + DF · Forças Armadas · PRF & PF</span>
+      <main>
+        <section className="border-b border-slate-200 dark:border-[#1b1b22] bg-white dark:bg-[#0b0b0f]">
+          <div className="max-w-6xl mx-auto px-4 sm:px-6 py-10 sm:py-16 lg:py-20 grid lg:grid-cols-[1.5fr_1fr] gap-8 lg:gap-16 items-center">
+            <div className="space-y-5">
+              <p className="text-xs font-bold uppercase tracking-widest text-orange-800 dark:text-orange-300">
+                Concursos militares e policiais
+              </p>
+              <h1 className="text-balance text-4xl sm:text-5xl lg:text-6xl leading-[1.08] tracking-tight font-extrabold text-slate-900 dark:text-white">
+                Da teoria à revisão, <span className="text-orange-700 dark:text-orange-400">um plano de estudo</span> para sua carreira.
+              </h1>
+              <p className="max-w-xl text-base sm:text-lg text-slate-600 dark:text-[#b4b4bf] leading-relaxed">
+                Escolha sua carreira, organize as matérias e pratique com questões comentadas. Use o caderno de erros para decidir o que revisar.
+              </p>
+              <div className="flex flex-wrap gap-2">
+                <button
+                  type="button"
+                  {...acionadorDialogo(() => aoAbrirAuth('cadastro'))}
+                  className="w-full sm:w-auto px-6 py-3.5 rounded-xl bg-slate-900 hover:bg-slate-800 dark:bg-orange-600 dark:hover:bg-orange-500 text-white text-sm font-bold inline-flex items-center justify-center gap-2 transition-colors cursor-pointer"
+                >
+                  Começar teste grátis de {TRIAL_DIAS} dias
+                  <ArrowRight className="w-4 h-4" />
+                </button>
+                <a
+                  href="#planos"
+                  className="w-full sm:w-auto inline-flex items-center justify-center px-5 py-3 rounded-xl border border-slate-300 dark:border-zinc-700 hover:bg-slate-50 dark:hover:bg-zinc-900 text-sm font-semibold transition-colors"
+                >
+                  Ver planos e preços
+                </a>
+              </div>
+              <p className="text-sm text-slate-600 dark:text-[#b4b4bf]">
+                Sem cartão e sem cobrança automática ao fim do teste.
+              </p>
+            </div>
+
+            <aside aria-label="Prévia do catálogo" className="min-w-0 rounded-2xl bg-slate-950 dark:bg-[#15151d] text-white p-5 sm:p-7">
+              <p className="text-xs font-semibold uppercase tracking-widest text-orange-300">
+                Prévia do catálogo
+              </p>
+              <ul className="mt-3 divide-y divide-white/15">
+                {carreirasPreview.slice(0, 3).map((carreira) => (
+                  <li key={carreira.id} className="flex items-center justify-between gap-3 py-3">
+                    <div>
+                      <strong className="text-lg">{carreira.sigla}</strong>
+                      <p className="text-sm text-slate-300">{carreira.cargo}</p>
+                    </div>
+                    <span className="shrink-0 text-xs tabular-nums text-orange-200">
+                      {carreira.disciplinas.length} matérias
+                    </span>
+                  </li>
+                ))}
+              </ul>
+              <a href="#carreiras" className="mt-2 inline-flex items-center gap-2 text-sm font-bold hover:underline">
+                Catálogo com {CONCURSOS_DATA.length} carreiras <ArrowRight className="w-4 h-4" />
+              </a>
+            </aside>
+          </div>
+        </section>
+
+        {/* Catálogo Nacional Interativo */}
+        <section id="carreiras" className="max-w-6xl mx-auto px-4 sm:px-6 py-10 sm:py-16 space-y-8">
+          <div className="text-center max-w-2xl mx-auto space-y-2">
+            <span className="text-xs font-bold uppercase tracking-wider text-orange-800 dark:text-orange-400">
+              Carreiras por região
+            </span>
+            <h2 className="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-[#e6e6eb]">
+              Encontre sua carreira
+            </h2>
+            <p className="text-sm text-slate-600 dark:text-[#9898a6]">
+              O catálogo reúne {CONCURSOS_DATA.length} carreiras. As disciplinas e bancas são referências de estudo e podem variar a cada novo edital.
+            </p>
           </div>
 
-          <h1 className="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-slate-900 dark:text-[#e6e6eb] max-w-4xl mx-auto leading-[1.08]">
-            Sua aprovação militar começa com{' '}
-            <span className="text-orange-600 dark:text-[#f97316]">método, ritmo</span> e{' '}
-            <span className="text-amber-600 dark:text-[#facc15]">dados reais</span>
-          </h1>
-
-          <p className="text-base sm:text-lg text-slate-600 dark:text-[#9898a6] max-w-2xl mx-auto leading-relaxed">
-            Preparação completa para PM, CBM, CFO/Oficiais e Polícia Penal de todos os estados, além de ESA, EEAR, EsPCEx, CFN, PRF e PF — com simulados cronometrados, Lei Seca grifada, questões comentadas e TAF por estado.
-          </p>
-
-          <div className="flex flex-col sm:flex-row items-center justify-center gap-3 pt-2">
-            <button
-              type="button"
-              onClick={() => aoAbrirAuth('cadastro')}
-              className="w-full sm:w-auto px-7 py-3.5 rounded-xl bg-slate-900 hover:bg-slate-800 dark:bg-orange-600 dark:hover:bg-orange-500 text-white text-sm font-bold inline-flex items-center justify-center gap-2 shadow-lg transition-colors cursor-pointer"
-            >
-              <span>Começar teste grátis de 7 dias</span>
-              <ArrowRight className="w-4 h-4" />
-            </button>
-            <a
-              href="#planos"
-              className="w-full sm:w-auto px-6 py-3.5 rounded-xl border border-slate-300 dark:border-[#2a2a35] bg-white dark:bg-[#0b0b0f] hover:bg-slate-50 dark:hover:bg-[#15151d] text-slate-800 dark:text-[#e6e6eb] text-sm font-semibold transition-colors"
-            >
-              Ver planos a partir de R$ 19,90/mês
-            </a>
+          {/* Abas de Região */}
+          <div role="group" aria-label="Filtrar por região" className="grid grid-cols-2 min-[400px]:grid-cols-3 md:grid-cols-6 gap-2">
+            {ABAS_REGIAO_LANDING.map((aba) => {
+              const ativo = regiaoPreview === aba.id;
+              return (
+                <button
+                  key={aba.id}
+                  type="button"
+                  aria-pressed={ativo}
+                  onClick={() => setRegiaoPreview(aba.id)}
+                  className={`px-1.5 py-2 rounded-lg text-sm font-semibold transition-colors cursor-pointer ${
+                    ativo
+                      ? 'bg-slate-900 dark:bg-orange-600 text-white'
+                      : 'bg-white dark:bg-[#0b0b0f] text-slate-600 dark:text-[#9898a6] border border-slate-200 dark:border-[#1f1f27] hover:text-slate-900 dark:hover:text-[#e6e6eb]'
+                  }`}
+                >
+                  {aba.label}
+                </button>
+              );
+            })}
           </div>
 
-          <div className="pt-8 grid grid-cols-2 md:grid-cols-4 gap-4 max-w-4xl mx-auto">
-            {[
-              { valor: '16.197+', label: 'Questões comentadas' },
-              { valor: '27 UFs', label: '26 estados + DF' },
-              { valor: String(CONCURSOS_DATA.length), label: 'Editais e carreiras' },
-              { valor: '7 dias', label: 'Grátis sem cartão' },
-            ].map((item) => (
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
+            {carreirasPreview.map((c) => (
               <div
-                key={item.label}
-                className="rounded-xl bg-white dark:bg-[#0b0b0f] border border-slate-200 dark:border-[#1b1b22] p-4"
+                key={c.id}
+                className="rounded-xl bg-white dark:bg-[#0b0b0f] border border-slate-200 dark:border-[#1f1f27] min-w-0 p-4"
               >
-                <div className="text-2xl font-extrabold text-slate-900 dark:text-[#facc15] font-mono tabular-nums">
-                  {item.valor}
+                <div className="space-y-1">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <span className="text-sm font-bold text-slate-900 dark:text-[#e6e6eb]">
+                      {c.sigla}
+                    </span>
+                    <span className="text-xs font-mono text-orange-800 dark:text-orange-300">
+                      {c.banca}
+                    </span>
+                  </div>
+                  <div className="text-sm font-medium text-slate-700 dark:text-[#cfcfd8]">
+                    {c.cargo}
+                  </div>
+                  <p className="text-xs text-slate-500 dark:text-[#9898a6]">
+                    {c.uf || 'BR'} · {c.disciplinas.length} disciplinas
+                  </p>
                 </div>
-                <div className="text-xs text-slate-500 dark:text-[#9898a6] mt-0.5">{item.label}</div>
               </div>
             ))}
           </div>
-        </div>
-      </section>
 
-      {/* Catálogo Nacional Interativo */}
-      <section id="carreiras" className="max-w-6xl mx-auto px-4 sm:px-6 py-16 sm:py-20 space-y-8">
-        <div className="text-center max-w-2xl mx-auto space-y-2">
-          <span className="text-xs font-bold uppercase tracking-wider text-orange-600 dark:text-[#f97316]">
-            Cobertura Nacional
-          </span>
-          <h2 className="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-[#e6e6eb]">
-            Encontre seu estado ou força militar
-          </h2>
-          <p className="text-sm text-slate-600 dark:text-[#9898a6]">
-            Explore as {CONCURSOS_DATA.length} carreiras com editais verticalizados, cadernos cronometrados, discursivas e tabelas de TAF de referência.
-          </p>
-        </div>
-
-        {/* Abas de Região */}
-        <div className="flex items-center justify-start sm:justify-center gap-1.5 overflow-x-auto pb-1">
-          {ABAS_REGIAO_LANDING.map((aba) => {
-            const ativo = regiaoPreview === aba.id;
-            return (
-              <button
-                key={aba.id}
-                type="button"
-                onClick={() => setRegiaoPreview(aba.id)}
-                className={`px-3.5 py-2 rounded-lg text-xs font-semibold whitespace-nowrap shrink-0 transition-colors cursor-pointer ${
-                  ativo
-                    ? 'bg-slate-900 dark:bg-orange-600 text-white'
-                    : 'bg-white dark:bg-[#0b0b0f] text-slate-600 dark:text-[#9898a6] border border-slate-200 dark:border-[#1f1f27] hover:text-slate-900 dark:hover:text-[#e6e6eb]'
-                }`}
-              >
-                {aba.label}
-              </button>
-            );
-          })}
-        </div>
-
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
-          {carreirasPreview.map((c) => (
-            <div
-              key={c.id}
-              className="rounded-xl bg-white dark:bg-[#0b0b0f] border border-slate-200 dark:border-[#1f1f27] hover:border-orange-400 dark:hover:border-orange-600/70 p-4.5 transition-colors flex flex-col justify-between gap-2.5"
-            >
-              <div className="space-y-1">
-                <div className="flex items-center justify-between gap-2">
-                  <span className="text-sm font-bold text-slate-900 dark:text-[#e6e6eb] truncate">
-                    {c.sigla}
-                  </span>
-                  <span className="text-[11px] font-mono text-orange-700 dark:text-[#facc15] shrink-0">
-                    {c.banca}
-                  </span>
-                </div>
-                <div className="text-xs font-semibold text-slate-700 dark:text-[#cfcfd8] truncate">
-                  {c.cargo}
-                </div>
-                <p className="text-[11px] text-slate-500 dark:text-[#9898a6]">
-                  {c.uf || 'BR'} · {c.disciplinas.length} disciplinas · {c.formatoProva.startsWith('Certo') ? 'Certo/Errado' : 'Múltipla Escolha'}
-                </p>
-              </div>
-              <div className="text-[11px] font-semibold text-orange-600 dark:text-[#f97316] inline-flex items-center gap-1">
-                <Shield className="w-3.5 h-3.5" />
-                <span>Edital, simulado, Lei Seca e TAF</span>
-              </div>
+          <div className="rounded-2xl bg-slate-100/70 dark:bg-[#0b0b0f] border border-slate-200 dark:border-[#1b1b22] p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div className="space-y-0.5">
+              <h3 className="text-sm font-bold text-slate-900 dark:text-[#e6e6eb]">
+                <span role="status">{regiaoPreview} · {carreirasPreview.length} de {totalNaRegiao} carreiras</span>
+              </h3>
+              <p className="text-xs text-slate-500 dark:text-[#9898a6]">
+                Dentro da plataforma você busca por estado, sigla, banca ou força e fixa suas favoritas no topo.
+              </p>
             </div>
-          ))}
-        </div>
-
-        <div className="rounded-2xl bg-slate-100/70 dark:bg-[#0b0b0f] border border-slate-200 dark:border-[#1b1b22] p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-          <div className="space-y-0.5">
-            <h3 className="text-sm font-bold text-slate-900 dark:text-[#e6e6eb]">
-              Mostrando {carreirasPreview.length} de {totalNaRegiao} carreiras na região {regiaoPreview}
-            </h3>
-            <p className="text-xs text-slate-500 dark:text-[#9898a6]">
-              Dentro da plataforma você busca por estado, sigla, banca ou força e fixa suas favoritas no topo.
-            </p>
+            <button
+              type="button"
+              {...acionadorDialogo(() => aoAbrirAuth('cadastro'))}
+              className="px-4 py-2.5 rounded-lg bg-slate-900 dark:bg-orange-600 hover:bg-slate-800 dark:hover:bg-orange-500 text-white text-xs font-bold inline-flex items-center justify-center gap-1.5 shrink-0 cursor-pointer"
+            >
+              <Sparkles className="w-3.5 h-3.5" />
+              <span>Criar conta e explorar</span>
+            </button>
           </div>
-          <button
-            type="button"
-            onClick={() => aoAbrirAuth('cadastro')}
-            className="px-4 py-2.5 rounded-lg bg-slate-900 dark:bg-orange-600 hover:bg-slate-800 dark:hover:bg-orange-500 text-white text-xs font-bold inline-flex items-center justify-center gap-1.5 shrink-0 cursor-pointer"
-          >
-            <Sparkles className="w-3.5 h-3.5" />
-            <span>Explorar todas as {CONCURSOS_DATA.length}</span>
-          </button>
-        </div>
-      </section>
+        </section>
 
-      {/* Recursos */}
-      <section
-        id="recursos"
-        className="border-y border-slate-200 dark:border-[#1b1b22] bg-white dark:bg-[#070709]"
-      >
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 py-16 sm:py-20 space-y-10">
+        {/* Recursos */}
+        <section
+          id="recursos"
+          className="border-y border-slate-200 dark:border-[#1b1b22] bg-white dark:bg-[#070709]"
+        >
+          <div className="max-w-6xl mx-auto px-4 sm:px-6 py-10 sm:py-16 space-y-10">
+            <div className="text-center max-w-2xl mx-auto space-y-2">
+              <span className="text-xs font-bold uppercase tracking-wider text-orange-800 dark:text-orange-400">
+                Recursos da plataforma
+              </span>
+              <h2 className="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-[#e6e6eb]">
+                Como estudar no MetaConcursos
+              </h2>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+              {[
+                {
+                  icon: Timer,
+                  titulo: 'Questões com cronômetro',
+                  desc: 'Resolva questões em tela cheia com cronômetro por item, atalhos de teclado e tempo médio de resposta.',
+                },
+                {
+                  icon: TrendingUp,
+                  titulo: 'Gráficos de desempenho',
+                  desc: 'Acompanhe quantas questões resolveu, o tempo por item e sua taxa de acertos.',
+                },
+                {
+                  icon: Scale,
+                  titulo: 'Leitura da Lei Seca',
+                  desc: 'Revise artigos, marque o que já leu e tente preencher as lacunas da legislação.',
+                },
+                {
+                  icon: BookOpen,
+                  titulo: 'Teoria por assunto',
+                  desc: 'Alterne entre explicações diretas, quadros comparativos e exemplos de aplicação.',
+                },
+                {
+                  icon: Award,
+                  titulo: 'Simulados e discursivas',
+                  desc: 'Pratique com simulados de treino e roteiros de escrita. As notas são estimativas para orientar a revisão.',
+                },
+                {
+                  icon: MoonStar,
+                  titulo: 'Leitura no celular e no computador',
+                  desc: 'Escolha o tema claro ou escuro. A nuvem sincroniza um resumo do progresso. O histórico completo fica no navegador de origem.',
+                },
+              ].map((item) => {
+                const Icon = item.icon;
+                return (
+                  <div
+                    key={item.titulo}
+                    className="rounded-xl bg-slate-50 dark:bg-[#0b0b0f] border border-slate-200 dark:border-[#1b1b22] p-5 space-y-2.5"
+                  >
+                    <span className="w-9 h-9 rounded-lg bg-orange-50 dark:bg-orange-950/40 border border-orange-200 dark:border-orange-900/50 text-orange-800 dark:text-orange-400 flex items-center justify-center">
+                      <Icon className="w-4 h-4" />
+                    </span>
+                    <h3 className="text-sm font-bold text-slate-900 dark:text-[#e6e6eb]">
+                      {item.titulo}
+                    </h3>
+                    <p className="text-sm text-slate-600 dark:text-[#b4b4bf] leading-relaxed">
+                      {item.desc}
+                    </p>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+        </section>
+
+        {/* Planos */}
+        <section id="planos" className="max-w-6xl mx-auto px-4 sm:px-6 py-10 sm:py-16 space-y-10">
           <div className="text-center max-w-2xl mx-auto space-y-2">
-            <span className="text-xs font-bold uppercase tracking-wider text-orange-600 dark:text-[#f97316]">
-              Arsenal de Estudo
+            <span className="text-xs font-bold uppercase tracking-wider text-orange-800 dark:text-orange-400">
+              Planos e Preços
             </span>
             <h2 className="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-[#e6e6eb]">
-              Tudo o que você precisa para bater o edital
+              Comece com {TRIAL_DIAS} dias grátis. Escolha seu plano depois.
             </h2>
+            <p className="text-sm text-slate-600 dark:text-[#9898a6]">
+              O Pix é avulso por ciclo. No cartão, a renovação é automática pelo valor total do período escolhido.
+            </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-            {[
-              {
-                icon: Timer,
-                titulo: 'Modo Imersivo sem Distrações',
-                desc: 'Resolva questões em tela cheia com cronômetro por item, atalhos de teclado e tempo médio real de prova.',
-              },
-              {
-                icon: TrendingUp,
-                titulo: 'Gráficos de Evolução Temporal',
-                desc: 'Acompanhe sua curva de acertos diária, volume de questões e ritmo contra a meta de 2 minutos por item.',
-              },
-              {
-                icon: Scale,
-                titulo: 'Vade Mecum & Lei Seca Grifada',
-                desc: 'CPM, CPPM, CTB, CF/88 e legislação extravagante com treino ativo de lacunas e destaques de banca.',
-              },
-              {
-                icon: BookOpen,
-                titulo: 'Teoria Completa & Mnemônicos',
-                desc: 'Aulas estruturadas, exemplos resolvidos, casos práticos, tabelas de comparação e pegadinhas clássicas.',
-              },
-              {
-                icon: Award,
-                titulo: 'Simulados, Discursiva & TAF',
-                desc: 'Cadernos longos cronometrados, corretor de redação com espelho oficial e acompanhamento do índice físico.',
-              },
-              {
-                icon: Lock,
-                titulo: 'Modo Escuro Obsidiana & Sync',
-                desc: 'Leitura confortável por horas sem cansaço visual, funcionando offline e sincronizado na nuvem.',
-              },
-            ].map((item) => {
-              const Icon = item.icon;
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-5 items-stretch">
+            {PLANOS_ASSINATURA.map((plano) => (
+              <div
+                key={plano.id}
+                className={`rounded-2xl p-6 flex flex-col justify-between gap-6 border transition-colors ${
+                  plano.destaque
+                    ? 'bg-white dark:bg-[#101016] border-orange-500 dark:border-orange-500/80 shadow-xl ring-1 ring-orange-500/20'
+                    : 'bg-white dark:bg-[#0b0b0f] border-slate-200 dark:border-[#1b1b22]'
+                }`}
+              >
+                <div className="space-y-4">
+                  <h3 className="text-lg font-bold text-slate-900 dark:text-[#e6e6eb]">
+                    {plano.nome}
+                  </h3>
+                  <p className="text-sm text-slate-700 dark:text-[#cfcfd8]">
+                    <strong className="block text-3xl font-extrabold text-slate-900 dark:text-white tabular-nums">
+                      {formatarBRL(plano.precoTotalReais)}
+                    </strong>
+                    por {plano.id === 'mensal' ? 'mês' : plano.id === 'trimestral' ? 'trimestre' : 'ano'}
+                  </p>
+                  {plano.id !== 'mensal' && (
+                    <p className="text-sm text-slate-600 dark:text-[#b4b4bf]">
+                      Equivale a {formatarBRL(plano.precoMensalEquivalente)} por mês
+                    </p>
+                  )}
+                </div>
+
+                <button
+                  type="button"
+                  {...acionadorDialogo(() => aoAbrirAuth('cadastro'))}
+                  className={`w-full py-3 px-4 rounded-xl text-sm font-bold inline-flex items-center justify-center gap-2 transition-colors cursor-pointer ${
+                    plano.destaque
+                      ? 'bg-orange-600 hover:bg-orange-500 text-white'
+                      : 'bg-slate-900 hover:bg-slate-800 dark:bg-[#1a1a22] dark:hover:bg-orange-800 text-white'
+                  }`}
+                >
+                  <span>Testar {TRIAL_DIAS} dias grátis</span>
+                  <ArrowRight className="w-4 h-4" />
+                </button>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        {/* FAQ */}
+        <section id="faq" className="max-w-3xl mx-auto px-4 sm:px-6 pb-20 space-y-6">
+          <h2 className="text-2xl font-bold text-center text-slate-900 dark:text-[#e6e6eb]">
+            Perguntas Frequentes
+          </h2>
+          <div className="space-y-2.5">
+            {PERGUNTAS_FAQ.map((item, idx) => {
+              const aberta = faqAberta === idx;
               return (
                 <div
-                  key={item.titulo}
-                  className="rounded-xl bg-slate-50 dark:bg-[#0b0b0f] border border-slate-200 dark:border-[#1b1b22] p-5 space-y-2.5"
+                  key={item.q}
+                  className="rounded-xl bg-white dark:bg-[#0b0b0f] border border-slate-200 dark:border-[#1b1b22] overflow-hidden"
                 >
-                  <span className="w-9 h-9 rounded-lg bg-orange-50 dark:bg-orange-950/40 border border-orange-200 dark:border-orange-900/50 text-orange-600 dark:text-[#f97316] flex items-center justify-center">
-                    <Icon className="w-4 h-4" />
-                  </span>
-                  <h3 className="text-sm font-bold text-slate-900 dark:text-[#e6e6eb]">
-                    {item.titulo}
-                  </h3>
-                  <p className="text-xs text-slate-600 dark:text-[#9898a6] leading-relaxed">
-                    {item.desc}
-                  </p>
+                  <button
+                    type="button"
+                    onClick={() => setFaqAberta(aberta ? null : idx)}
+                    aria-expanded={aberta}
+                    aria-controls={`resposta-${idx}`}
+                    className="w-full focus-visible:-outline-offset-4 px-5 py-4 flex items-center justify-between gap-3 text-left text-sm font-semibold text-slate-900 dark:text-[#e6e6eb] cursor-pointer"
+                  >
+                    <span>{item.q}</span>
+                    <ChevronDown
+                      className={`w-4 h-4 text-slate-400 shrink-0 transition-transform ${
+                        aberta ? 'rotate-180' : ''
+                      }`}
+                    />
+                  </button>
+                  <div id={`resposta-${idx}`} hidden={!aberta} className="px-5 pb-4 text-sm text-slate-600 dark:text-[#9898a6] leading-relaxed border-t border-slate-100 dark:border-[#1b1b22] pt-3">
+                    {item.a}
+                  </div>
                 </div>
               );
             })}
           </div>
-        </div>
-      </section>
-
-      {/* Planos */}
-      <section id="planos" className="max-w-6xl mx-auto px-4 sm:px-6 py-16 sm:py-20 space-y-10">
-        <div className="text-center max-w-2xl mx-auto space-y-2">
-          <span className="text-xs font-bold uppercase tracking-wider text-orange-600 dark:text-[#f97316]">
-            Planos e Preços
-          </span>
-          <h2 className="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-[#e6e6eb]">
-            Comece com 7 dias grátis. Escolha seu plano depois.
-          </h2>
-          <p className="text-sm text-slate-600 dark:text-[#9898a6]">
-            Investimento acessível para concurseiros militares, com desconto progressivo no trimestral e anual.
-          </p>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-5 items-stretch">
-          {PLANOS_ASSINATURA.map((plano) => (
-            <div
-              key={plano.id}
-              className={`rounded-2xl p-6 flex flex-col justify-between gap-6 border transition-colors ${
-                plano.destaque
-                  ? 'bg-white dark:bg-[#101016] border-orange-500 dark:border-orange-500/80 shadow-xl ring-1 ring-orange-500/20'
-                  : 'bg-white dark:bg-[#0b0b0f] border-slate-200 dark:border-[#1b1b22]'
-              }`}
-            >
-              <div className="space-y-4">
-                <div className="space-y-1.5">
-                  <div className="h-5 flex items-center">
-                    {plano.selo ? (
-                      <span className="text-[10px] font-bold uppercase tracking-wide px-2 py-0.5 rounded-md bg-amber-100 dark:bg-amber-950/50 text-amber-800 dark:text-[#facc15] border border-amber-200 dark:border-amber-800/50">
-                        {plano.selo}
-                      </span>
-                    ) : (
-                      <span className="text-[10px] font-bold uppercase tracking-wide text-slate-400 dark:text-[#7c7c8a]">
-                        Plano padrão
-                      </span>
-                    )}
-                  </div>
-                  <div>
-                    <h3 className="text-lg font-bold text-slate-900 dark:text-[#e6e6eb]">
-                      {plano.nome}
-                    </h3>
-                    <p className="text-xs text-slate-500 dark:text-[#9898a6] mt-0.5">
-                      {plano.subtitulo}
-                    </p>
-                  </div>
-                </div>
-
-                <div className="pt-2 border-t border-slate-100 dark:border-[#1b1b22]">
-                  <div className="flex items-baseline gap-1">
-                    <span className="text-3xl font-extrabold text-slate-900 dark:text-[#e6e6eb] tabular-nums">
-                      {formatarBRL(plano.precoMensalEquivalente)}
-                    </span>
-                    <span className="text-xs text-slate-500 dark:text-[#9898a6]">/mês</span>
-                  </div>
-                  <div className="text-xs text-slate-500 dark:text-[#9898a6] mt-1 tabular-nums">
-                    Cobrança {plano.id}: <strong className="text-slate-700 dark:text-[#cfcfd8]">{formatarBRL(plano.precoTotalReais)}</strong>
-                    {plano.parcelamentoTexto ? ` · ${plano.parcelamentoTexto}` : ''}
-                  </div>
-                </div>
-
-                <ul className="space-y-2.5 text-xs text-slate-700 dark:text-[#cfcfd8]">
-                  {plano.beneficios.map((b) => (
-                    <li key={b} className="flex items-start gap-2">
-                      <Check className="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0 mt-0.5" />
-                      <span>{b}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-
-              <button
-                type="button"
-                onClick={() => aoAbrirAuth('cadastro')}
-                className={`w-full py-3 px-4 rounded-xl text-sm font-bold inline-flex items-center justify-center gap-2 transition-colors cursor-pointer ${
-                  plano.destaque
-                    ? 'bg-orange-600 hover:bg-orange-500 text-white'
-                    : 'bg-slate-900 hover:bg-slate-800 dark:bg-[#1a1a22] dark:hover:bg-orange-600 text-white'
-                }`}
-              >
-                <span>Testar 7 dias grátis</span>
-                <ArrowRight className="w-4 h-4" />
-              </button>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      {/* FAQ */}
-      <section id="faq" className="max-w-3xl mx-auto px-4 sm:px-6 pb-20 space-y-6">
-        <h2 className="text-2xl font-bold text-center text-slate-900 dark:text-[#e6e6eb]">
-          Perguntas Frequentes
-        </h2>
-        <div className="space-y-2.5">
-          {PERGUNTAS_FAQ.map((item, idx) => {
-            const aberta = faqAberta === idx;
-            return (
-              <div
-                key={item.q}
-                className="rounded-xl bg-white dark:bg-[#0b0b0f] border border-slate-200 dark:border-[#1b1b22] overflow-hidden"
-              >
-                <button
-                  type="button"
-                  onClick={() => setFaqAberta(aberta ? null : idx)}
-                  aria-expanded={aberta}
-                  className="w-full px-5 py-4 flex items-center justify-between gap-3 text-left text-sm font-semibold text-slate-900 dark:text-[#e6e6eb] cursor-pointer"
-                >
-                  <span>{item.q}</span>
-                  <ChevronDown
-                    className={`w-4 h-4 text-slate-400 shrink-0 transition-transform ${
-                      aberta ? 'rotate-180' : ''
-                    }`}
-                  />
-                </button>
-                {aberta && (
-                  <div className="px-5 pb-4 text-xs text-slate-600 dark:text-[#9898a6] leading-relaxed border-t border-slate-100 dark:border-[#1b1b22] pt-3">
-                    {item.a}
-                  </div>
-                )}
-              </div>
-            );
-          })}
-        </div>
-      </section>
+        </section>
+      </main>
 
       {/* Footer */}
       <footer className="border-t border-slate-200 dark:border-[#1b1b22] bg-white dark:bg-[#0b0b0f] py-6">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500 dark:text-[#9898a6]">
-          <div className="flex items-center gap-2">
+          <div className="flex flex-wrap items-center justify-center sm:justify-start gap-2">
             <span className="font-bold text-slate-800 dark:text-[#e6e6eb]">MetaConcursos</span>
             <span aria-hidden="true">·</span>
             <span>Preparação militar, policial e carreiras públicas</span>
           </div>
-          <button
-            type="button"
-            onClick={() => aoAbrirAuth('entrar')}
-            className="font-semibold text-orange-600 dark:text-[#f97316] hover:underline cursor-pointer"
-          >
-            Já sou aluno · Entrar
-          </button>
+          <div className="flex flex-wrap items-center justify-center gap-3">
+            <button
+              type="button"
+              {...acionadorDialogo(() => setModalLegal('termos'))}
+              className="px-2 hover:text-slate-900 dark:hover:text-[#e6e6eb] hover:underline cursor-pointer"
+            >
+              Termos de Uso
+            </button>
+            <button
+              type="button"
+              {...acionadorDialogo(() => setModalLegal('privacidade'))}
+              className="px-2 hover:text-slate-900 dark:hover:text-[#e6e6eb] hover:underline cursor-pointer"
+            >
+              Privacidade (LGPD)
+            </button>
+            <button
+              type="button"
+              {...acionadorDialogo(() => aoAbrirAuth('entrar'))}
+              className="px-2 font-semibold text-orange-800 dark:text-orange-400 hover:underline cursor-pointer"
+            >
+              Já sou aluno · Entrar
+            </button>
+          </div>
         </div>
       </footer>
+
+      {modalLegal && (
+        <DialogoUI tituloId="legal-modal-titulo" aoFechar={() => setModalLegal(null)}>
+          <div
+            className="w-full max-w-lg max-h-full overflow-y-auto overscroll-contain bg-white dark:bg-[#121218] border border-slate-200 dark:border-[#23232c] rounded-2xl shadow-2xl p-6 space-y-4 animate-modal-enter"
+          >
+            <div className="flex items-center justify-between gap-3 border-b border-slate-100 dark:border-[#1b1b22] pb-3">
+              <h2 id="legal-modal-titulo" className="text-base font-bold text-slate-900 dark:text-[#e6e6eb]">
+                {modalLegal === 'termos' ? 'Termos de Uso — MetaConcursos' : 'Política de Privacidade e LGPD'}
+              </h2>
+              <button
+                type="button"
+                onClick={() => setModalLegal(null)}
+                aria-label="Fechar documento legal"
+                className="shrink-0 text-xl rounded-lg text-slate-500 hover:bg-slate-100 dark:hover:bg-[#1a1a22] font-bold cursor-pointer"
+              >
+                ×
+              </button>
+            </div>
+            {modalLegal === 'termos' ? (
+              <div className="space-y-3 text-xs text-slate-600 dark:text-[#9898a6] leading-relaxed">
+                <p>
+                  O <strong className="text-slate-900 dark:text-[#e6e6eb]">MetaConcursos</strong> oferece uma plataforma digital de preparação para concursos públicos civis e militares com teste gratuito de {TRIAL_DIAS} dias sem cobrança automática.
+                </p>
+                <p>
+                  A Stripe processa os pagamentos por Pix avulso ou cartão de crédito recorrente. Para consultar as opções da sua assinatura no cartão, acesse “Gerenciar assinatura e faturas” em Minha Conta.
+                </p>
+                <p>
+                  O acesso é pessoal e intransferível. O conteúdo didático, questões comentadas, resumos e correções assistidas por IA têm caráter educacional e não substituem a leitura dos editais oficiais publicados pelas bancas.
+                </p>
+              </div>
+            ) : (
+              <div className="space-y-3 text-xs text-slate-600 dark:text-[#9898a6] leading-relaxed">
+                <p>
+                  O MetaConcursos usa seu nome, e-mail e status de assinatura para identificar sua conta e gerenciar o acesso. A sincronização envia um resumo do progresso para a nuvem, incluindo estatísticas e uma seleção de tópicos, favoritos e artigos lidos. O histórico completo de tentativas fica no navegador de origem.
+                </p>
+                <p>
+                  A Stripe processa os dados de pagamento por cartão ou Pix.
+                </p>
+                <p>
+                  Para obter uma cópia dos dados da sua conta e dos estudos disponíveis neste navegador, acesse “Exportar dados (LGPD)” em Minha Conta.
+                </p>
+              </div>
+            )}
+            <div className="pt-2 flex justify-end">
+              <button
+                type="button"
+                onClick={() => setModalLegal(null)}
+                className="px-4 py-2 rounded-xl bg-slate-900 dark:bg-orange-600 text-white text-xs font-bold cursor-pointer"
+              >
+                Entendi
+              </button>
+            </div>
+          </div>
+        </DialogoUI>
+      )}
     </div>
   );
 };

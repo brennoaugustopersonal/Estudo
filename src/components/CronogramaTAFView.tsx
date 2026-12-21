@@ -1,4 +1,5 @@
 import React, { useState, useMemo } from 'react';
+import { formatarDataIsoLocal } from '../utils/goals';
 import { useApp } from '../context/AppContext';
 import {
   gerarCronogramaSemanalAdaptativo,
@@ -6,8 +7,11 @@ import {
 } from '../utils/cronogramaEngine';
 import {
   avaliarDesempenhoTAF,
+  type ExercicioTAFResolvido,
   formatarValorTAF,
   gerarPlanoCondicionamento8Semanas,
+  resolverExercicioTAF,
+  valorTAFValido,
 } from '../utils/tafEngine';
 import {
   CalendarDays,
@@ -38,12 +42,14 @@ export const CronogramaTAFView: React.FC = () => {
     definirSexoTAF,
     registrarTesteTAF,
     removerTesteTAF,
+    abrirTeoriaTopico,
+    abrirQuestoesComFiltro,
     setAbaAtiva,
   } = useApp();
 
   const [subAba, setSubAba] = useState<'CRONOGRAMA' | 'TAF'>('CRONOGRAMA');
   const hoje = new Date();
-  const hojeIso = hoje.toISOString().split('T')[0];
+  const hojeIso = formatarDataIsoLocal(hoje);
   const [diaSelecionado, setDiaSelecionado] = useState<number>(
     estadoCronograma.config.diasSemanaAtivos.includes(hoje.getDay())
       ? hoje.getDay()
@@ -65,7 +71,7 @@ export const CronogramaTAFView: React.FC = () => {
         itensRevisao,
         progressoLeiSeca,
       }),
-    [concursoAtivo, estadoCronograma.config, tentativas, todasQuestoes, itensRevisao, progressoLeiSeca]
+    [concursoAtivo, estadoCronograma.config, tentativas, todasQuestoes, itensRevisao, progressoLeiSeca, hojeIso]
   );
 
   const avaliacaoTAF = useMemo(
@@ -84,8 +90,9 @@ export const CronogramaTAFView: React.FC = () => {
   );
 
   const blocosDiaAtivo = cronograma.blocosPorDia[diaSelecionado] || [];
-  const concluidosHoje = estadoCronograma.blocosConcluidosPorData[hojeIso] || [];
-  const totalConcluidosDia = blocosDiaAtivo.filter((b) => concluidosHoje.includes(b.id)).length;
+  const dataSelecionada = cronograma.datasPorDia[diaSelecionado];
+  const concluidosDia = estadoCronograma.blocosConcluidosPorData[dataSelecionada] || [];
+  const totalConcluidosDia = blocosDiaAtivo.filter((b) => concluidosDia.includes(b.id)).length;
 
   const alternarDiaSemana = (dia: number) => {
     const atuais = estadoCronograma.config.diasSemanaAtivos;
@@ -100,21 +107,29 @@ export const CronogramaTAFView: React.FC = () => {
     }
   };
 
-  const handleSalvarTesteTAF = (exercicioId: string) => {
-    const raw = (valoresInputTAF[exercicioId] || '').replace(',', '.').trim();
+  const chaveInputTAF = (ex: ExercicioTAFResolvido) => `${concursoAtivo.id}:${ex.sexo}:${ex.id}`;
+
+  const handleSalvarTesteTAF = (ex: ExercicioTAFResolvido) => {
+    const chave = chaveInputTAF(ex);
+    const raw = (valoresInputTAF[chave] || '').replace(',', '.').trim();
     const num = Number(raw);
-    if (!raw || !Number.isFinite(num) || num <= 0) {
-      setErroInputTAF('Informe um valor numérico válido maior que zero para registrar o teste.');
+    if (!/^\d+(?:\.\d{1,2})?$/.test(raw) || !valorTAFValido(num, ex)) {
+      setErroInputTAF(ex.unidade === 'REPETICOES'
+        ? 'Informe um número inteiro de repetições entre 1 e 100.000.'
+        : `Informe uma marca positiva em ${ex.unidadeLabel}, até 100.000, com até duas casas decimais.`);
       return;
     }
     setErroInputTAF(null);
     registrarTesteTAF({
       concursoId: concursoAtivo.id,
-      exercicioId,
+      exercicioId: ex.id,
+      sexo: ex.sexo,
+      modalidade: ex.modalidade,
+      unidade: ex.unidade,
       valor: num,
-      dataIso: hojeIso,
+      dataIso: formatarDataIsoLocal(new Date()),
     });
-    setValoresInputTAF((prev) => ({ ...prev, [exercicioId]: '' }));
+    setValoresInputTAF((prev) => ({ ...prev, [chave]: '' }));
   };
 
   const registrosCarreiraTAF = estadoTAF.registros.filter(
@@ -270,7 +285,7 @@ export const CronogramaTAFView: React.FC = () => {
                     onChange={(e) => atualizarConfigCronograma({ incluirTAF: e.target.checked })}
                     className="rounded border-slate-300 text-slate-900 dark:border-[#23232c] dark:text-[#e6e6eb]"
                   />
-                  <span>Incluir sessões de TAF (3x/sem)</span>
+                  <span>Incluir sessões de TAF (até 3 por semana)</span>
                 </label>
               </div>
             </div>
@@ -283,10 +298,10 @@ export const CronogramaTAFView: React.FC = () => {
               <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-3 dark:border-[#1b1b22]">
                 <div>
                   <h2 className="text-base font-bold text-slate-900 dark:text-[#e6e6eb]">
-                    Blocos de Estudo — {NOMES_DIAS_SEMANA[diaSelecionado]}
+                    Blocos de Estudo — {NOMES_DIAS_SEMANA[diaSelecionado]}, {dataSelecionada.split('-').reverse().join('/')}
                   </h2>
                   <p className="text-xs text-slate-500 dark:text-[#9898a6]">
-                    Concluídos hoje: <strong className="font-mono tabular-nums text-slate-900 dark:text-[#e6e6eb]">{totalConcluidosDia}/{blocosDiaAtivo.length}</strong> blocos (+25 XP por bloco concluído)
+                    Concluídos no dia: <strong className="font-mono tabular-nums text-slate-900 dark:text-[#e6e6eb]">{totalConcluidosDia}/{blocosDiaAtivo.length}</strong> blocos (+25 XP por bloco concluído)
                   </p>
                 </div>
 
@@ -309,8 +324,11 @@ export const CronogramaTAFView: React.FC = () => {
               </div>
 
               <div className="space-y-3">
+                {cronograma.avisosPorDia[diaSelecionado] && (
+                  <p className="text-xs text-slate-600 dark:text-[#b4b4c2]">{cronograma.avisosPorDia[diaSelecionado]}</p>
+                )}
                 {blocosDiaAtivo.map((bloco) => {
-                  const concluido = concluidosHoje.includes(bloco.id);
+                  const concluido = concluidosDia.includes(bloco.id);
                   return (
                     <div
                       key={bloco.id}
@@ -324,7 +342,7 @@ export const CronogramaTAFView: React.FC = () => {
                         <button
                           type="button"
                           onClick={() =>
-                            alternarBlocoCronogramaConcluido(hojeIso, bloco.id, bloco.titulo)
+                            alternarBlocoCronogramaConcluido(dataSelecionada, bloco.id, bloco.titulo)
                           }
                           aria-label={concluido ? 'Desmarcar bloco concluído' : 'Marcar bloco como concluído'}
                           className={`mt-0.5 cursor-pointer transition-colors ${
@@ -379,6 +397,13 @@ export const CronogramaTAFView: React.FC = () => {
                         onClick={() => {
                           if (bloco.tipo === 'TAF') {
                             setSubAba('TAF');
+                          } else if (bloco.tipo === 'TEORIA' && bloco.teoriaModuloId) {
+                            abrirTeoriaTopico(bloco.teoriaModuloId, bloco.teoriaTopicoId);
+                          } else if (bloco.tipo === 'QUESTOES' && bloco.questoesDisciplinaId) {
+                            abrirQuestoesComFiltro({
+                              concursoId: bloco.questoesOutrasCarreiras ? 'TODOS' : concursoAtivo.id,
+                              disciplinaId: bloco.questoesDisciplinaId,
+                            });
                           } else {
                             setAbaAtiva(bloco.abaDestino);
                           }
@@ -447,27 +472,31 @@ export const CronogramaTAFView: React.FC = () => {
                 {avaliacaoTAF.tabela.resumoBanca}
               </span>
               <h2 className="text-base font-bold text-slate-900 dark:text-[#e6e6eb]">
-                {avaliacaoTAF.tabela.tituloEdital}
+                {avaliacaoTAF.tabela.tituloEdital.replace('TAF Oficial', 'TAF de referência')}
               </h2>
+              <p className="text-xs text-slate-600 dark:text-[#b4b4c2]">
+                Referência de treino. Confira no edital vigente os exercícios, a pontuação e a média exigida.
+                Atingir as metas individuais não garante aprovação.
+              </p>
               <div className="text-xs pt-1">
                 {avaliacaoTAF.statusGeral === 'APTO_GERAL' && (
                   <span className="font-bold text-emerald-700 inline-flex items-center gap-1.5 dark:text-emerald-300">
-                    <Check className="w-4 h-4" /> ● APTO EM TODOS OS ÍNDICES MÍNIMOS ({avaliacaoTAF.totalAptos}/{avaliacaoTAF.totalExercicios})
+                    <Check className="w-4 h-4" /> METAS DE TREINO ATINGIDAS ({avaliacaoTAF.totalAptos}/{avaliacaoTAF.totalExercicios})
                   </span>
                 )}
                 {avaliacaoTAF.statusGeral === 'EM_EVOLUCAO' && (
                   <span className="font-bold text-amber-700 inline-flex items-center gap-1.5 dark:text-[#facc15]">
-                    <AlertTriangle className="w-4 h-4" /> ▲ EM EVOLUÇÃO ({avaliacaoTAF.totalAptos}/{avaliacaoTAF.totalExercicios} aptos — continue progredindo)
+                    <AlertTriangle className="w-4 h-4" /> EM EVOLUÇÃO ({avaliacaoTAF.totalAptos}/{avaliacaoTAF.totalExercicios} metas atingidas)
                   </span>
                 )}
                 {avaliacaoTAF.statusGeral === 'INAPTO_PARCIAL' && (
                   <span className="font-bold text-rose-700 inline-flex items-center gap-1.5 dark:text-rose-300">
-                    <AlertTriangle className="w-4 h-4" /> ■ ATENÇÃO: HÁ TESTE(S) ABAIXO DO MÍNIMO ELIMINATÓRIO ({avaliacaoTAF.totalAptos}/{avaliacaoTAF.totalExercicios} aptos)
+                    <AlertTriangle className="w-4 h-4" /> ABAIXO DA REFERÊNCIA ({avaliacaoTAF.totalAptos}/{avaliacaoTAF.totalExercicios} metas atingidas)
                   </span>
                 )}
                 {avaliacaoTAF.statusGeral === 'SEM_DADOS' && (
                   <span className="text-slate-600 dark:text-[#b4b4c2]">
-                    Registre seu primeiro simulado físico abaixo para calcular automaticamente sua aptidão no edital.
+                    Registre suas marcas para acompanhar as metas desta tabela.
                   </span>
                 )}
               </div>
@@ -478,7 +507,8 @@ export const CronogramaTAFView: React.FC = () => {
               <div className="inline-flex rounded-lg border border-slate-200 p-0.5 bg-slate-50 text-xs dark:border-[#1b1b22] dark:bg-[#101016]">
                 <button
                   type="button"
-                  onClick={() => definirSexoTAF('MASCULINO')}
+                  aria-pressed={estadoTAF.sexo === 'MASCULINO'}
+                  onClick={() => { setErroInputTAF(null); definirSexoTAF('MASCULINO'); }}
                   className={`px-3 py-1.5 rounded-md font-semibold transition-colors cursor-pointer ${
                     estadoTAF.sexo === 'MASCULINO'
                       ? 'bg-orange-600 text-white'
@@ -489,7 +519,8 @@ export const CronogramaTAFView: React.FC = () => {
                 </button>
                 <button
                   type="button"
-                  onClick={() => definirSexoTAF('FEMININO')}
+                  aria-pressed={estadoTAF.sexo === 'FEMININO'}
+                  onClick={() => { setErroInputTAF(null); definirSexoTAF('FEMININO'); }}
                   className={`px-3 py-1.5 rounded-md font-semibold transition-colors cursor-pointer ${
                     estadoTAF.sexo === 'FEMININO'
                       ? 'bg-orange-600 text-white'
@@ -508,9 +539,10 @@ export const CronogramaTAFView: React.FC = () => {
             </div>
           )}
 
-          {/* Grid de Exercícios Oficiais da Carreira */}
+          {/* Exercícios de referência */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             {avaliacaoTAF.resultados.map((res) => {
+              const chave = chaveInputTAF(res.exercicio);
               const barraWidth = Math.min(100, Math.max(0, res.percentualMeta));
               const corBarra =
                 res.status === 'APTO'
@@ -523,7 +555,7 @@ export const CronogramaTAFView: React.FC = () => {
 
               return (
                 <div
-                  key={res.exercicio.id}
+                  key={chave}
                   className="bg-white border border-slate-200 rounded-xl p-5 flex flex-col justify-between gap-4 dark:bg-[#0b0b0f] dark:border-[#1b1b22]"
                 >
                   <div className="space-y-3">
@@ -546,7 +578,7 @@ export const CronogramaTAFView: React.FC = () => {
                         }`}
                       >
                         {res.status === 'APTO'
-                          ? '● APTO'
+                          ? 'META ATINGIDA'
                           : res.status === 'QUASE_LA'
                           ? '▲ QUASE LÁ'
                           : res.status === 'ABAIXO_MINIMO'
@@ -557,13 +589,13 @@ export const CronogramaTAFView: React.FC = () => {
 
                     <div className="grid grid-cols-3 gap-2 bg-slate-50 border border-slate-100 rounded-lg p-3 text-xs dark:bg-[#101016] dark:border-[#1b1b22]">
                       <div>
-                        <span className="text-[10px] text-slate-500 block dark:text-[#9898a6]">Mínimo Edital</span>
+                        <span className="text-[10px] text-slate-500 block dark:text-[#9898a6]">{res.exercicio.menorMelhor ? 'Tempo máximo' : 'Meta mínima'}</span>
                         <strong className="font-mono tabular-nums text-slate-900 dark:text-[#e6e6eb]">
                           {formatarValorTAF(res.minimoExigido, res.exercicio)}
                         </strong>
                       </div>
                       <div>
-                        <span className="text-[10px] text-slate-500 block dark:text-[#9898a6]">Nota Máxima</span>
+                        <span className="text-[10px] text-slate-500 block dark:text-[#9898a6]">Meta avançada</span>
                         <strong className="font-mono tabular-nums text-orange-700 dark:text-[#f97316]">
                           {formatarValorTAF(res.referenciaMaxima, res.exercicio)}
                         </strong>
@@ -597,24 +629,23 @@ export const CronogramaTAFView: React.FC = () => {
                   {/* Form rápido de registro */}
                   <div className="pt-3 border-t border-slate-100 flex items-center gap-2 dark:border-[#1b1b22]">
                     <input
-                      type="number"
-                      step="any"
-                      min="0"
-                      value={valoresInputTAF[res.exercicio.id] || ''}
+                      type="text"
+                      inputMode={res.exercicio.unidade === 'REPETICOES' ? 'numeric' : 'decimal'}
+                      value={valoresInputTAF[chave] || ''}
                       onChange={(e) =>
                         setValoresInputTAF((prev) => ({
                           ...prev,
-                          [res.exercicio.id]: e.target.value,
+                          [chave]: e.target.value,
                         }))
                       }
                       placeholder={`Registrar marca em ${res.exercicio.unidadeLabel}`}
-                      aria-label={`Registrar resultado de ${res.exercicio.nome}`}
-                      className="flex-1 px-3 py-1.5 text-xs font-mono border border-slate-300 rounded-lg focus:outline-none focus:ring-1 focus:ring-orange-600 dark:border-[#23232c]"
+                      aria-label={`Registrar resultado de ${res.exercicio.nome} em ${res.exercicio.unidadeLabel}`}
+                      className="min-w-0 min-h-11 flex-1 px-3 py-1.5 text-base sm:text-sm font-mono border border-slate-300 rounded-lg focus:outline-none focus:ring-1 focus:ring-orange-600 dark:border-[#23232c]"
                     />
                     <button
                       type="button"
-                      onClick={() => handleSalvarTesteTAF(res.exercicio.id)}
-                      className="px-3 py-1.5 text-xs font-semibold text-white bg-orange-600 hover:bg-orange-700 rounded-lg inline-flex items-center gap-1 cursor-pointer shrink-0"
+                      onClick={() => handleSalvarTesteTAF(res.exercicio)}
+                      className="min-h-11 px-3 py-1.5 text-xs font-semibold text-white bg-orange-600 hover:bg-orange-700 rounded-lg inline-flex items-center gap-1 cursor-pointer shrink-0"
                     >
                       <Plus className="w-3.5 h-3.5" />
                       <span>Salvar</span>
@@ -633,7 +664,7 @@ export const CronogramaTAFView: React.FC = () => {
                   Plano Progressivo de Condicionamento (8 Semanas — {concursoAtivo.sigla})
                 </h3>
                 <p className="text-xs text-slate-500 dark:text-[#9898a6]">
-                  Periodização orientada para atingir +15% de margem acima do índice eliminatório.
+                  Sugestão de treino para ganhar margem sobre as referências da tabela.
                 </p>
               </div>
               <button
@@ -674,20 +705,25 @@ export const CronogramaTAFView: React.FC = () => {
                   Histórico de Medições ({registrosCarreiraTAF.length})
                 </h4>
                 <div className="divide-y divide-slate-100 text-xs max-h-56 overflow-y-auto dark:divide-[#1b1b22]">
-                  {registrosCarreiraTAF.slice(0, 15).map((reg) => {
-                    const ex = avaliacaoTAF.tabela.exercicios.find((e) => e.id === reg.exercicioId);
-                    if (!ex) return null;
+                  {registrosCarreiraTAF.map((reg) => {
+                    const original = avaliacaoTAF.tabela.exercicios.find((e) => e.id === reg.exercicioId);
+                    const ex = original && reg.sexo ? resolverExercicioTAF(original, reg.sexo) : null;
                     return (
                       <div key={reg.id} className="py-2 flex items-center justify-between gap-2">
                         <div>
-                          <span className="font-semibold text-slate-800 dark:text-[#dcdce4]">{ex.nome}</span>
+                          <span className="font-semibold text-slate-800 dark:text-[#dcdce4]">
+                            {ex?.nome ?? original?.nome ?? reg.exercicioId}
+                          </span>
+                          <span className="block text-slate-600 dark:text-[#b4b4c2]">
+                            {ex ? (ex.sexo === 'FEMININO' ? 'Feminino' : 'Masculino') : 'Registro antigo sem referência • fora da avaliação'}
+                          </span>
                           <span className="text-slate-500 ml-2 font-mono text-[11px] dark:text-[#9898a6]">
                             {new Date(`${reg.dataIso}T12:00:00`).toLocaleDateString('pt-BR')}
                           </span>
                         </div>
                         <div className="flex items-center gap-3">
                           <span className="font-mono font-bold tabular-nums text-slate-900 dark:text-[#e6e6eb]">
-                            {formatarValorTAF(reg.valor, ex)}
+                            {ex ? formatarValorTAF(reg.valor, ex) : String(reg.valor)}
                           </span>
                           <button
                             type="button"

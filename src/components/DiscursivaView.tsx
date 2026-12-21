@@ -1,14 +1,20 @@
-import React, { useState, useEffect, useMemo } from 'react';
+import React, { useState, useEffect, useMemo, useRef, useLayoutEffect } from 'react';
 import { useApp } from '../context/AppContext';
+import { CONCURSOS_DATA } from '../data/concursos';
 import { CASOS_DISCURSIVOS, ProvaDiscursivaCaso } from '../data/discursivas';
-import { avaliarDiscursivaOffline } from '../utils/discursivaEvaluator';
+import {
+  avaliarDiscursivaOffline,
+  correcaoAtual,
+  DiagnosticoDiscursiva,
+  faixaLinhasDiscursiva,
+  notaDaCorrecao,
+  parecerValido,
+  recompensaDiscursiva,
+  restaurarCorrecao,
+} from '../utils/discursivaEvaluator';
 import { gerarEsqueletoDiscursivaGuiado } from '../utils/didaticaDiscursivaEngine';
 import { fetchIA } from '../utils/aiClient';
-import {
-  AvaliacaoDiscursivaIA,
-  AvaliacaoDiscursivaOffline,
-  RegistroDiscursivaSalva,
-} from '../types/autonomy';
+import { AvaliacaoDiscursivaIA, RegistroDiscursivaSalva } from '../types/autonomy';
 import {
   PenTool,
   CheckCircle,
@@ -19,8 +25,6 @@ import {
   Pause,
   Sparkles,
   BookOpen,
-  AlertTriangle,
-  Check,
   FileCheck2,
   History,
   Trash2,
@@ -28,25 +32,30 @@ import {
 } from 'lucide-react';
 
 export const DiscursivaView: React.FC = () => {
+  const { concursoAtivo } = useApp();
+  return <LaboratorioDiscursiva key={concursoAtivo.id} />;
+};
+
+const LaboratorioDiscursiva: React.FC = () => {
   const {
     concursoAtivo,
     adicionarXP,
+    historicoXP,
     historicoDiscursivas,
     salvarDiscursiva,
     removerDiscursiva,
   } = useApp();
 
   const [mostrarTodasCarreiras, setMostrarTodasCarreiras] = useState(false);
-
-  const casosDisponiveis = useMemo(() => {
-    if (mostrarTodasCarreiras) return CASOS_DISCURSIVOS;
-    const daCarreira = CASOS_DISCURSIVOS.filter((c) => c.concursoId === concursoAtivo.id);
-    if (daCarreira.length > 0) return daCarreira;
-    return CASOS_DISCURSIVOS;
-  }, [concursoAtivo.id, mostrarTodasCarreiras]);
-
-  const [casoIndex, setCasoIndex] = useState(0);
-  const casoAtual: ProvaDiscursivaCaso = casosDisponiveis[casoIndex] || CASOS_DISCURSIVOS[0];
+  const daCarreira = useMemo(() => {
+    const casos = CASOS_DISCURSIVOS.filter(c => c.concursoId === concursoAtivo.id);
+    return casos.length ? casos : CASOS_DISCURSIVOS;
+  }, [concursoAtivo.id]);
+  const casosDisponiveis = mostrarTodasCarreiras ? CASOS_DISCURSIVOS : daCarreira;
+  const [casoId, setCasoId] = useState(daCarreira[0].id);
+  const casoAtual = casosDisponiveis.find(c => c.id === casoId) ?? casosDisponiveis[0];
+  const concursoCaso = CONCURSOS_DATA.find(c => c.id === casoAtual.concursoId)!;
+  const faixa = faixaLinhasDiscursiva(casoAtual);
 
   const [textoRedacao, setTextoRedacao] = useState('');
   const [espelhoAberto, setEspelhoAberto] = useState(false);
@@ -58,35 +67,52 @@ export const DiscursivaView: React.FC = () => {
   const [tempoRestanteSegundos, setTempoRestanteSegundos] = useState(3600);
   const [timerAtivo, setTimerAtivo] = useState(false);
 
-  // Notas atribuídas por critério (índice -> nota)
-  const [notasCriterios, setNotasCriterios] = useState<Record<number, number>>({});
   const [casoFinalizado, setCasoFinalizado] = useState(false);
-
-  // Diagnóstico do Corretor Ativo (Camada 1 Offline + Camada 2 IA Opcional)
-  const [avaliacaoOffline, setAvaliacaoOffline] = useState<AvaliacaoDiscursivaOffline | null>(null);
-  const [avaliacaoIA, setAvaliacaoIA] = useState<AvaliacaoDiscursivaIA | null>(null);
+  const [avaliacaoOffline, setAvaliacaoOffline] = useState<DiagnosticoDiscursiva | null>(null);
+  const [avaliacaoIA, setAvaliacaoIA] = useState<AvaliacaoDiscursivaIA>();
   const [carregandoIA, setCarregandoIA] = useState(false);
   const [erroIA, setErroIA] = useState<string | null>(null);
-  const [registroSalvoId, setRegistroSalvoId] = useState<string | null>(null);
+  const [registroSalvoId, setRegistroSalvoId] = useState<string>();
+  const requisicao = useRef<AbortController | null>(null);
+  useLayoutEffect(() => () => requisicao.current?.abort(), []);
 
-  // Reseta índice ao trocar carreira ou filtro
-  useEffect(() => {
-    setCasoIndex(0);
-  }, [concursoAtivo.id, mostrarTodasCarreiras]);
-
-  // Reseta rascunho ao trocar de caso
-  useEffect(() => {
-    setTextoRedacao('');
-    setEspelhoAberto(false);
-    setNotasCriterios({});
-    setCasoFinalizado(false);
-    setAvaliacaoOffline(null);
-    setAvaliacaoIA(null);
+  const cancelarIA = () => {
+    requisicao.current?.abort();
+    requisicao.current = null;
+    setCarregandoIA(false);
     setErroIA(null);
-    setRegistroSalvoId(null);
+  };
+
+  const editarTexto = (texto: string) => {
+    cancelarIA();
+    setTextoRedacao(texto);
+    setAvaliacaoOffline(null);
+    setAvaliacaoIA(undefined);
+    setCasoFinalizado(false);
+  };
+
+  const abrirCaso = (caso: ProvaDiscursivaCaso, registro?: RegistroDiscursivaSalva) => {
+    if (caso.id === casoAtual.id && !registro) return;
+    setCasoId(caso.id);
+    setRegistroSalvoId(registro?.id);
+    editarTexto(registro?.texto ?? '');
+    setEspelhoAberto(false);
+    setEsqueletoAberto(false);
     setTempoRestanteSegundos(3600);
     setTimerAtivo(false);
-  }, [casoAtual.id]);
+    if (registro) {
+      const { offline, ia } = restaurarCorrecao(caso, registro);
+      setAvaliacaoOffline(offline);
+      setAvaliacaoIA(ia);
+    }
+  };
+
+  const alternarFiltro = () => {
+    if (mostrarTodasCarreiras && !daCarreira.some(c => c.id === casoAtual.id)) {
+      abrirCaso(daCarreira[0]);
+    }
+    setMostrarTodasCarreiras(!mostrarTodasCarreiras);
+  };
 
   // Timer loop
   useEffect(() => {
@@ -119,168 +145,113 @@ export const DiscursivaView: React.FC = () => {
     0
   );
 
-  const notaTotalObtida =
-    Math.round(
-      casoAtual.criteriosAvaliacao.reduce((acc, _, idx) => acc + (notasCriterios[idx] || 0), 0) * 10
-    ) / 10;
-
-  const notaMinimaAprovacao = Math.round(pesoTotalMaximo * 0.5 * 10) / 10;
-  const aprovadoDiscursiva = notaTotalObtida >= notaMinimaAprovacao;
+  const notasCriterios = avaliacaoOffline?.notasManuais ??
+    avaliacaoOffline?.diagnosticoCriterios.map(d => d.notaSugerida) ?? [];
+  const notaTotalObtida = Math.round(notasCriterios.reduce((s, n) => s + n, 0) * 10) / 10;
+  const podeConcluir = !carregandoIA && !casoFinalizado &&
+    correcaoAtual(casoAtual, textoRedacao, avaliacaoOffline);
 
   const handleAtribuirNota = (idx: number, valor: number) => {
-    setNotasCriterios((prev) => ({
-      ...prev,
-      [idx]: valor,
-    }));
+    if (!podeConcluir || !avaliacaoOffline) return;
+    const notasManuais = [...notasCriterios];
+    notasManuais[idx] = valor;
+    setAvaliacaoOffline({ ...avaliacaoOffline, notasManuais });
   };
 
-  // Camada 1: Correção Determinística 100% Offline
-  const handleCorrigirOffline = () => {
-    if (!textoRedacao.trim()) return;
-    const resultado = avaliarDiscursivaOffline(textoRedacao, casoAtual);
-    setAvaliacaoOffline(resultado);
-    setErroIA(null);
-
-    // Preenche automaticamente os critérios com a sugestão objetiva do motor (editáveis pelo aluno)
-    const mapaSugerido: Record<number, number> = {};
-    resultado.diagnosticoCriterios.forEach((d) => {
-      mapaSugerido[d.criterioIndex] = d.notaSugerida;
-    });
-    setNotasCriterios(mapaSugerido);
-
-    // Persiste no histórico local automaticamente
-    const idReg = registroSalvoId || `disc-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`;
-    setRegistroSalvoId(idReg);
-    const registro: RegistroDiscursivaSalva = {
-      id: idReg,
+  const salvar = (offline: DiagnosticoDiscursiva, ia?: AvaliacaoDiscursivaIA) => {
+    if (!correcaoAtual(casoAtual, textoRedacao, offline)) return;
+    const id = registroSalvoId ?? `disc-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`;
+    setRegistroSalvoId(id);
+    salvarDiscursiva({
+      id,
       casoId: casoAtual.id,
       casoTitulo: casoAtual.titulo,
-      concursoId: concursoAtivo.id,
+      concursoId: concursoCaso.id,
       dataIso: new Date().toISOString(),
       texto: textoRedacao,
-      notaOffline: resultado.notaLiquidaCebraspeEstimada,
-      notaFinal: resultado.notaLiquidaCebraspeEstimada,
+      notaOffline: offline.notaLiquidaCebraspeEstimada,
+      notaFinal: notaDaCorrecao(offline, ia),
       pesoMaximo: pesoTotalMaximo,
-      contagemLinhas: resultado.contagemLinhasEstimada,
-      avaliacaoOffline: resultado,
-      avaliacaoIA: avaliacaoIA || undefined,
-    };
-    salvarDiscursiva(registro);
+      contagemLinhas: offline.contagemLinhasEstimada,
+      avaliacaoOffline: offline,
+      avaliacaoIA: ia,
+    });
   };
 
-  // Camada 2: Avaliação Profunda Opcional via Servidor (/api/discursiva/corrigir)
+  const corrigir = () => {
+    cancelarIA();
+    const offline = avaliarDiscursivaOffline(textoRedacao, casoAtual);
+    setAvaliacaoOffline(offline);
+    setAvaliacaoIA(undefined);
+    setCasoFinalizado(false);
+    return offline;
+  };
+
+  const handleCorrigirOffline = () => salvar(corrigir());
+
   const handleCorrigirComIA = async () => {
-    if (textoRedacao.trim().length < 60) {
-      setErroIA('Escreva ao menos 60 caracteres antes de acionar a Avaliação Profunda com IA.');
+    if (textoRedacao.length > 4000 || textoRedacao.trim().length < 60) {
+      setErroIA('A avaliação com IA aceita entre 60 e 4.000 caracteres.');
       return;
     }
+    cancelarIA();
+    const offline = avaliacaoOffline && correcaoAtual(casoAtual, textoRedacao, avaliacaoOffline)
+      ? avaliacaoOffline : corrigir();
+    if (offline.impedimento) return;
 
-    // Garante que o diagnóstico offline já esteja atualizado
-    const offlineBase = avaliacaoOffline || avaliarDiscursivaOffline(textoRedacao, casoAtual);
-    if (!avaliacaoOffline) {
-      setAvaliacaoOffline(offlineBase);
-    }
-
+    const controle = new AbortController();
+    requisicao.current = controle;
     setCarregandoIA(true);
-    setErroIA(null);
-
     try {
       const resp = await fetchIA('/api/discursiva/corrigir', {
         method: 'POST',
+        signal: controle.signal,
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           texto: textoRedacao,
           tituloCaso: casoAtual.titulo,
-          concurso: `${concursoAtivo.sigla} - ${concursoAtivo.cargo}`,
-          banca: concursoAtivo.banca,
+          concurso: `${concursoCaso.sigla} - ${concursoCaso.cargo}`,
+          banca: concursoCaso.banca,
           comando: casoAtual.perguntaComando,
           espelhoOficial: casoAtual.padraoRespostaOficial,
           pesoMaximo: pesoTotalMaximo,
         }),
       });
-
       const data = await resp.json();
-      if (!resp.ok) {
-        setErroIA(
-          data.error ||
-            'Avaliação Profunda com IA indisponível no momento. Utilize a correção determinística offline normalmente.'
-        );
+      if (!correcaoAtual(casoAtual, textoRedacao, offline, controle.signal)) return;
+      if (!resp.ok || !parecerValido(data.avaliacao, pesoTotalMaximo)) {
+        setErroIA(typeof data.error === 'string' ? data.error : 'Parecer indisponível. Confira o diagnóstico offline.');
         return;
       }
-
-      if (data.avaliacao) {
-        setAvaliacaoIA(data.avaliacao);
-        const idReg = registroSalvoId || `disc-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`;
-        setRegistroSalvoId(idReg);
-        salvarDiscursiva({
-          id: idReg,
-          casoId: casoAtual.id,
-          casoTitulo: casoAtual.titulo,
-          concursoId: concursoAtivo.id,
-          dataIso: new Date().toISOString(),
-          texto: textoRedacao,
-          notaOffline: offlineBase.notaLiquidaCebraspeEstimada,
-          notaFinal: data.avaliacao.notaFinalSugerida,
-          pesoMaximo: pesoTotalMaximo,
-          contagemLinhas: offlineBase.contagemLinhasEstimada,
-          avaliacaoOffline: offlineBase,
-          avaliacaoIA: data.avaliacao,
-        });
-      }
+      setAvaliacaoIA(data.avaliacao);
+      salvar(offline, data.avaliacao);
     } catch {
-      setErroIA(
-        'Não foi possível contatar o servidor para Avaliação Profunda com IA. Sua correção offline permanece ativa.'
-      );
+      if (!controle.signal.aborted) {
+        setErroIA('Não foi possível obter o parecer da IA. Confira o diagnóstico offline.');
+      }
     } finally {
-      setCarregandoIA(false);
+      if (!controle.signal.aborted) {
+        requisicao.current = null;
+        setCarregandoIA(false);
+      }
     }
   };
 
-  const handleConcluirCaso = () => {
-    setCasoFinalizado(true);
-    const notaEfetiva = avaliacaoIA?.notaFinalSugerida ?? notaTotalObtida;
-    const offlineAtual = avaliacaoOffline || avaliarDiscursivaOffline(textoRedacao, casoAtual);
-    const idReg = registroSalvoId || `disc-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`;
-    setRegistroSalvoId(idReg);
-    salvarDiscursiva({
-      id: idReg,
-      casoId: casoAtual.id,
-      casoTitulo: casoAtual.titulo,
-      concursoId: concursoAtivo.id,
-      dataIso: new Date().toISOString(),
-      texto: textoRedacao,
-      notaOffline: offlineAtual.notaLiquidaCebraspeEstimada,
-      notaFinal: notaEfetiva,
-      pesoMaximo: pesoTotalMaximo,
-      contagemLinhas: offlineAtual.contagemLinhasEstimada,
-      avaliacaoOffline: offlineAtual,
-      avaliacaoIA: avaliacaoIA || undefined,
-    });
+  const recompensa = recompensaDiscursiva(casoAtual, historicoXP);
 
-    adicionarXP(
-      100,
-      `Discursiva Concluída: "${casoAtual.titulo.substring(0, 35)}..." - Nota: ${notaEfetiva.toFixed(1)}/${pesoTotalMaximo}`,
-      'LICAO'
-    );
+  const handleConcluirCaso = () => {
+    if (!podeConcluir || !avaliacaoOffline) return;
+    salvar(avaliacaoOffline, avaliacaoIA);
+    setCasoFinalizado(true);
+    setTimerAtivo(false);
+    if (recompensa) adicionarXP(100, recompensa, 'LICAO');
   };
 
   const handleCarregarDoHistorico = (item: RegistroDiscursivaSalva) => {
-    const idx = CASOS_DISCURSIVOS.findIndex((c) => c.id === item.casoId);
-    if (idx >= 0) {
-      setMostrarTodasCarreiras(true);
-      setCasoIndex(idx);
-      setTimeout(() => {
-        setTextoRedacao(item.texto);
-        setAvaliacaoOffline(item.avaliacaoOffline);
-        setAvaliacaoIA(item.avaliacaoIA || null);
-        setRegistroSalvoId(item.id);
-        const notas: Record<number, number> = {};
-        item.avaliacaoOffline.diagnosticoCriterios.forEach((d) => {
-          notas[d.criterioIndex] = d.notaSugerida;
-        });
-        setNotasCriterios(notas);
-      }, 0);
-    }
+    const caso = CASOS_DISCURSIVOS.find(c => c.id === item.casoId);
+    if (!caso) return;
+    if (!daCarreira.some(c => c.id === caso.id)) setMostrarTodasCarreiras(true);
+    abrirCaso(caso, item);
   };
 
   const minutos = Math.floor(tempoRestanteSegundos / 60);
@@ -296,7 +267,7 @@ export const DiscursivaView: React.FC = () => {
             <span aria-hidden="true">·</span>
             <span>Motor Offline Instantâneo + Avaliação Profunda IA Opcional</span>
             <span aria-hidden="true">·</span>
-            <span className="font-semibold text-slate-700 dark:text-[#cfcfd8]">{concursoAtivo.sigla}</span>
+            <span className="font-semibold text-slate-700 dark:text-[#cfcfd8]">{concursoCaso.sigla}</span>
           </div>
           <h1 className="text-2xl font-bold tracking-tight text-slate-900 dark:text-[#e6e6eb]">
             Laboratório de Redação & Corretor de Discursivas
@@ -305,7 +276,7 @@ export const DiscursivaView: React.FC = () => {
 
         <button
           type="button"
-          onClick={() => setMostrarTodasCarreiras((prev) => !prev)}
+          onClick={alternarFiltro}
           className="px-3 py-1.5 text-xs font-semibold text-slate-700 bg-white border border-slate-300 hover:bg-slate-50 rounded-lg cursor-pointer self-start md:self-auto dark:text-[#cfcfd8] dark:bg-[#0b0b0f] dark:border-[#23232c] dark:hover:bg-[#15151d]"
         >
           {mostrarTodasCarreiras
@@ -323,9 +294,10 @@ export const DiscursivaView: React.FC = () => {
           <button
             key={caso.id}
             type="button"
-            onClick={() => setCasoIndex(idx)}
+            onClick={() => abrirCaso(caso)}
+            aria-pressed={caso.id === casoAtual.id}
             className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-colors cursor-pointer ${
-              idx === casoIndex
+              caso.id === casoAtual.id
                 ? 'bg-orange-600 text-white shadow-xs'
                 : 'bg-white border border-slate-200 text-slate-700 hover:bg-slate-50 dark:bg-[#0b0b0f] dark:border-[#1b1b22] dark:text-[#cfcfd8] dark:hover:bg-[#15151d]'
             }`}
@@ -340,7 +312,7 @@ export const DiscursivaView: React.FC = () => {
         <div className="space-y-4">
           <div className="bg-white border border-slate-200 rounded-xl p-5 shadow-xs space-y-4 dark:bg-[#0b0b0f] dark:border-[#1b1b22]">
             <div className="flex items-center justify-between text-xs">
-              <span className="font-semibold text-orange-700 dark:text-[#f97316]">Estudo de Caso Oficial</span>
+              <span className="font-semibold text-orange-700 dark:text-[#f97316]">Estudo de caso</span>
               <span className="text-slate-500 font-mono tabular-nums dark:text-[#9898a6]">
                 Pontuação Máxima: {pesoTotalMaximo}.0 pts
               </span>
@@ -362,7 +334,7 @@ export const DiscursivaView: React.FC = () => {
 
             <div className="text-xs text-slate-600 bg-slate-50 p-3 rounded-lg border border-slate-100 space-y-1 dark:text-[#b4b4c2] dark:bg-[#101016] dark:border-[#1b1b22]">
               <strong className="text-slate-800 block text-[11px] dark:text-[#dcdce4]">
-                Diretrizes Estratégicas da Banca:
+                Dicas de redação
               </strong>
               <ul className="list-disc pl-4 space-y-1 text-[11px]">
                 {casoAtual.dicasRedacaoBanca.map((d, i) => (
@@ -389,13 +361,7 @@ export const DiscursivaView: React.FC = () => {
                     ) {
                       return;
                     }
-                    setTextoRedacao(esqueletoGuiado.rascunhoBase);
-                    setAvaliacaoOffline(null);
-                    setAvaliacaoIA(null);
-                    setErroIA(null);
-                    setNotasCriterios({});
-                    setCasoFinalizado(false);
-                    setRegistroSalvoId(null);
+                    editarTexto(esqueletoGuiado.rascunhoBase);
                   }}
                   className="px-2.5 py-1 text-[11px] font-semibold rounded-lg bg-orange-600 text-white hover:bg-orange-700 transition-colors cursor-pointer"
                 >
@@ -422,7 +388,7 @@ export const DiscursivaView: React.FC = () => {
                       <div className="flex items-center justify-between gap-2">
                         <span className="font-bold text-slate-900 dark:text-[#e6e6eb]">{p.titulo}</span>
                         <span className="text-[10px] font-mono text-orange-700 dark:text-[#facc15]">
-                          {p.linhasSugeridas}
+                          {faixa.max < 30 ? `Total de ${faixa.descricao}` : p.linhasSugeridas}
                         </span>
                       </div>
                       <p className="text-[11px] text-slate-600 dark:text-[#9898a6] leading-relaxed">
@@ -442,8 +408,8 @@ export const DiscursivaView: React.FC = () => {
                         key={con}
                         type="button"
                         onClick={() =>
-                          setTextoRedacao((prev) =>
-                            prev.trim().length === 0 ? `${con} ` : `${prev.trimEnd()}\n\n${con} `
+                          editarTexto(
+                            textoRedacao.trim() ? `${textoRedacao.trimEnd()}\n\n${con} ` : `${con} `
                           )
                         }
                         className="px-2.5 py-1 text-[11px] rounded-md bg-slate-100 dark:bg-[#14141c] border border-slate-200 dark:border-[#23232c] text-slate-700 dark:text-[#cfcfd8] hover:border-orange-400 hover:text-orange-700 dark:hover:text-[#facc15] transition-colors cursor-pointer"
@@ -466,7 +432,7 @@ export const DiscursivaView: React.FC = () => {
                 </span>
                 <span aria-hidden="true">·</span>
                 <span className="tabular-nums font-mono text-slate-700 dark:text-[#cfcfd8]">
-                  {contagemPalavras} pal. · ~{contagemLinhasEstimada}/30 linhas · {contagemParagrafos} pár.
+                  {contagemPalavras} pal. · ~{contagemLinhasEstimada}/{faixa.max} linhas · {contagemParagrafos} pár.
                 </span>
               </div>
 
@@ -478,10 +444,10 @@ export const DiscursivaView: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => setTimerAtivo(!timerAtivo)}
-                  className="p-1 hover:text-slate-900 text-slate-600 cursor-pointer dark:hover:text-[#e6e6eb] dark:text-[#b4b4c2]"
+                  className="size-11 grid place-items-center rounded-lg hover:bg-slate-200 dark:hover:bg-zinc-800 text-slate-600 cursor-pointer dark:text-[#b4b4c2]"
                   aria-label={timerAtivo ? 'Pausar cronômetro' : 'Iniciar cronômetro'}
                 >
-                  {timerAtivo ? <Pause className="w-3 h-3" /> : <Play className="w-3 h-3" />}
+                  {timerAtivo ? <Pause className="size-4" /> : <Play className="size-4" />}
                 </button>
                 <button
                   type="button"
@@ -489,10 +455,10 @@ export const DiscursivaView: React.FC = () => {
                     setTimerAtivo(false);
                     setTempoRestanteSegundos(3600);
                   }}
-                  className="p-1 hover:text-slate-900 text-slate-500 cursor-pointer dark:hover:text-[#e6e6eb] dark:text-[#9898a6]"
+                  className="size-11 grid place-items-center rounded-lg hover:bg-slate-200 dark:hover:bg-zinc-800 text-slate-600 cursor-pointer dark:text-[#b4b4c2]"
                   aria-label="Reiniciar cronômetro"
                 >
-                  <RotateCcw className="w-3 h-3" />
+                  <RotateCcw className="size-4" />
                 </button>
               </div>
             </div>
@@ -500,27 +466,29 @@ export const DiscursivaView: React.FC = () => {
             <div className="flex items-center justify-between text-[11px] px-1">
               <span
                 className={`font-medium ${
-                  contagemLinhasEstimada < 20
+                  contagemLinhasEstimada < faixa.min
                     ? 'text-amber-700'
-                    : contagemLinhasEstimada > 30
+                    : contagemLinhasEstimada > faixa.max
                     ? 'text-rose-700 dark:text-rose-300'
                     : 'text-emerald-700 dark:text-emerald-300'
                 }`}
               >
-                {contagemLinhasEstimada < 20
-                  ? '▲ Abaixo do mínimo ideal (meta: 20 a 30 linhas)'
-                  : contagemLinhasEstimada > 30
-                  ? '■ Acima do limite de 30 linhas'
-                  : '● Extensão ideal para padrão Cebraspe/FSADU (20 a 30 linhas)'}
+                {contagemLinhasEstimada < faixa.min
+                  ? 'Abaixo da referência'
+                  : contagemLinhasEstimada > faixa.max
+                  ? 'Acima da referência'
+                  : 'Referência de extensão'}
               </span>
-              <span className="text-slate-500 font-mono dark:text-[#9898a6]">30 linhas</span>
+              <span className="text-slate-500 font-mono dark:text-[#9898a6]">{faixa.descricao}</span>
             </div>
 
             <textarea
               rows={13}
               value={textoRedacao}
-              onChange={(e) => setTextoRedacao(e.target.value)}
-              placeholder="Redija sua resposta fundamentada aqui... Responda a cada quesito em parágrafo próprio citando artigos, prazos e súmulas do STF/STJ."
+              onChange={(e) => editarTexto(e.target.value)}
+              aria-label="Resposta discursiva"
+              maxLength={12000}
+              placeholder="Responda a cada quesito com suas palavras e justifique a solução com os fatos do caso."
               className="w-full p-4 border border-slate-300 rounded-lg text-xs leading-relaxed focus:outline-none focus:ring-1 focus:ring-orange-600 font-sans bg-white dark:border-[#23232c] dark:bg-[#0b0b0f]"
             />
 
@@ -558,7 +526,7 @@ export const DiscursivaView: React.FC = () => {
                 className="px-3 py-2 text-xs font-semibold text-slate-700 bg-white border border-slate-300 hover:bg-slate-50 rounded-lg transition-colors inline-flex items-center gap-1.5 cursor-pointer dark:text-[#cfcfd8] dark:bg-[#0b0b0f] dark:border-[#23232c] dark:hover:bg-[#15151d]"
               >
                 <Eye className="w-3.5 h-3.5" />
-                <span>{espelhoAberto ? 'Ocultar Espelho' : 'Ver Espelho Oficial'}</span>
+                <span>{espelhoAberto ? 'Ocultar Espelho' : 'Ver Espelho'}</span>
               </button>
             </div>
 
@@ -585,18 +553,14 @@ export const DiscursivaView: React.FC = () => {
                     Corretor Determinístico 100% Offline
                   </span>
                   <h3 className="font-bold text-slate-900 text-sm dark:text-[#e6e6eb]">
-                    Diagnóstico de Conteúdo, Estrutura & Fórmula CEBRASPE
+                    Cobertura de termos e estrutura do texto
                   </h3>
                 </div>
                 <div className="text-right">
                   <span className="text-[10px] text-slate-500 uppercase font-mono block dark:text-[#9898a6]">
-                    Nota Líquida Est.
+                    Estimativa offline
                   </span>
-                  <span
-                    className={`text-xl font-bold font-mono tabular-nums ${
-                      avaliacaoOffline.aprovadoEstimado ? 'text-emerald-700' : 'text-rose-700 dark:text-rose-300'
-                    }`}
-                  >
+                  <span className="text-xl font-bold font-mono tabular-nums text-slate-900 dark:text-[#e6e6eb]">
                     {avaliacaoOffline.notaLiquidaCebraspeEstimada.toFixed(1)} / {pesoTotalMaximo}.0
                   </span>
                 </div>
@@ -604,13 +568,13 @@ export const DiscursivaView: React.FC = () => {
 
               <div className="grid grid-cols-3 gap-2 text-xs bg-slate-50 border border-slate-100 rounded-lg p-3 dark:bg-[#101016] dark:border-[#1b1b22]">
                 <div>
-                  <span className="text-[10px] text-slate-500 block dark:text-[#9898a6]">Conteúdo (NC)</span>
+                  <span className="text-[10px] text-slate-500 block dark:text-[#9898a6]">Grade estimada</span>
                   <strong className="font-mono tabular-nums text-slate-900 dark:text-[#e6e6eb]">
                     {avaliacaoOffline.notaConteudoEstimada.toFixed(1)} pts
                   </strong>
                 </div>
                 <div>
-                  <span className="text-[10px] text-slate-500 block dark:text-[#9898a6]">Desvios Est. (NE)</span>
+                  <span className="text-[10px] text-slate-500 block dark:text-[#9898a6]">Alertas de estrutura</span>
                   <strong className="font-mono tabular-nums text-amber-800 dark:text-[#facc15]">
                     {avaliacaoOffline.desviosEstruturaisEstimados}
                   </strong>
@@ -673,7 +637,7 @@ export const DiscursivaView: React.FC = () => {
                     )}
                     {diag.termosFaltantes.length > 0 && (
                       <p className="text-[11px] text-rose-800 dark:text-rose-300">
-                        <strong>Sugestão do espelho para incluir:</strong> {diag.termosFaltantes.join(', ')}
+                        <strong>Confira no seu texto:</strong> {diag.termosFaltantes.join(', ')}
                       </p>
                     )}
                   </div>
@@ -688,7 +652,7 @@ export const DiscursivaView: React.FC = () => {
               <div className="flex items-center justify-between border-b border-orange-100 pb-2 dark:border-orange-500/35">
                 <span className="font-bold text-orange-900 flex items-center gap-1.5 dark:text-[#f97316]">
                   <Sparkles className="w-4 h-4 text-orange-600 dark:text-[#f97316]" />
-                  Parecer da Banca — Avaliação Profunda IA
+                  Parecer sugerido pela IA
                 </span>
                 <span className="font-mono font-bold text-base text-orange-900 tabular-nums dark:text-[#f97316]">
                   {avaliacaoIA.notaFinalSugerida.toFixed(1)} / {pesoTotalMaximo}.0
@@ -733,10 +697,10 @@ export const DiscursivaView: React.FC = () => {
             <div className="flex items-center justify-between pb-3 border-b border-slate-100 dark:border-[#1b1b22]">
               <div>
                 <h3 className="font-bold text-slate-900 text-sm dark:text-[#e6e6eb]">
-                  Grade Oficial de Pontuação (Ajuste Fino)
+                  Grade de autoavaliação
                 </h3>
                 <p className="text-[11px] text-slate-500 dark:text-[#9898a6]">
-                  Preenchida automaticamente ao corrigir ou ajustável manualmente após abrir o espelho.
+                  Corrija o texto para ajustar a grade. O ajuste manual passa a valer como nota ao concluir.
                 </p>
               </div>
               <div className="text-right">
@@ -770,6 +734,7 @@ export const DiscursivaView: React.FC = () => {
                     <div className="flex items-center justify-end gap-1.5">
                       <button
                         type="button"
+                        disabled={!podeConcluir}
                         onClick={() => handleAtribuirNota(idx, 0)}
                         className={`px-2 py-1 rounded text-[11px] font-mono cursor-pointer ${
                           notaAtual === 0
@@ -781,6 +746,7 @@ export const DiscursivaView: React.FC = () => {
                       </button>
                       <button
                         type="button"
+                        disabled={!podeConcluir}
                         onClick={() => handleAtribuirNota(idx, metade)}
                         className={`px-2 py-1 rounded text-[11px] font-mono cursor-pointer ${
                           notaAtual === metade
@@ -792,6 +758,7 @@ export const DiscursivaView: React.FC = () => {
                       </button>
                       <button
                         type="button"
+                        disabled={!podeConcluir}
                         onClick={() => handleAtribuirNota(idx, crit.pesoMaximo)}
                         className={`px-2 py-1 rounded text-[11px] font-mono cursor-pointer ${
                           notaAtual === crit.pesoMaximo
@@ -808,45 +775,33 @@ export const DiscursivaView: React.FC = () => {
             </div>
 
             <div className="p-3.5 bg-slate-50 rounded-xl border border-slate-200 flex flex-wrap items-center justify-between gap-2 text-xs dark:bg-[#101016] dark:border-[#1b1b22]">
-              <div>
-                <span className="text-slate-500 block text-[11px] dark:text-[#9898a6]">Corte Mínimo (50%):</span>
-                <strong className="text-slate-900 font-mono tabular-nums dark:text-[#e6e6eb]">
-                  {notaMinimaAprovacao.toFixed(1)} pontos
-                </strong>
-              </div>
-              {notaTotalObtida > 0 && (
-                <span
-                  className={`font-semibold inline-flex items-center gap-1 ${
-                    aprovadoDiscursiva ? 'text-emerald-700 dark:text-emerald-300' : 'text-rose-700 dark:text-rose-300'
-                  }`}
-                >
-                  {aprovadoDiscursiva ? (
+              <p role="status">
+                {carregandoIA ? 'Aguarde o parecer da IA ou use a correção offline.'
+                  : !avaliacaoOffline ? 'Escreva uma resposta própria e corrija a versão atual antes de concluir.'
+                  : avaliacaoOffline.impedimento ?? (
                     <>
-                      <Check className="w-4 h-4" /> Aprovado na Discursiva
-                    </>
-                  ) : (
-                    <>
-                      <AlertTriangle className="w-4 h-4" /> Abaixo da nota de corte
+                      Nota para o histórico ({avaliacaoOffline.notasManuais ? 'manual' : avaliacaoIA ? 'IA' : 'offline'}):
+                      <strong> {notaDaCorrecao(avaliacaoOffline, avaliacaoIA).toFixed(1)} / {pesoTotalMaximo}</strong>
                     </>
                   )}
-                </span>
-              )}
+              </p>
+              <p>A cobertura é uma estimativa de treino. Confira a exatidão do conteúdo com o espelho.</p>
             </div>
 
             <div className="flex items-center justify-end">
               {casoFinalizado ? (
                 <span className="text-xs text-emerald-700 font-semibold inline-flex items-center gap-1.5 dark:text-emerald-300">
-                  <CheckCircle className="w-4 h-4" /> Redação salva no histórico (+100 XP!)
+                  <CheckCircle className="w-4 h-4" /> Redação salva no histórico
                 </span>
               ) : (
                 <button
                   type="button"
                   onClick={handleConcluirCaso}
-                  disabled={notaTotalObtida === 0 && !avaliacaoOffline}
+                  disabled={!podeConcluir}
                   className="px-4 py-2 text-xs font-bold text-white bg-orange-600 hover:bg-orange-700 disabled:opacity-40 rounded-lg inline-flex items-center gap-1.5 cursor-pointer"
                 >
                   <Sparkles className="w-3.5 h-3.5 text-amber-300" />
-                  <span>Salvar no Histórico & Concluir (+100 XP)</span>
+                  <span>Salvar no histórico e concluir{recompensa && ' (+100 XP)'}</span>
                 </button>
               )}
             </div>
@@ -855,7 +810,7 @@ export const DiscursivaView: React.FC = () => {
               <div className="pt-4 border-t border-slate-200 text-xs space-y-2 dark:border-[#1b1b22]">
                 <span className="font-bold text-slate-900 flex items-center gap-1.5 text-sm dark:text-[#e6e6eb]">
                   <CheckCircle className="w-4 h-4 text-emerald-600 dark:text-emerald-300" />
-                  Padrão Oficial de Resposta do Examinador:
+                  Resposta de referência
                 </span>
                 <div className="p-4 bg-emerald-50/60 border border-emerald-200 rounded-xl text-slate-800 whitespace-pre-line leading-relaxed font-serif text-xs dark:bg-emerald-500/12 dark:border-emerald-500/35 dark:text-[#dcdce4]">
                   {casoAtual.padraoRespostaOficial}
@@ -907,7 +862,13 @@ export const DiscursivaView: React.FC = () => {
                   </button>
                   <button
                     type="button"
-                    onClick={() => removerDiscursiva(item.id)}
+                    onClick={() => {
+                      if (registroSalvoId === item.id) {
+                        editarTexto(textoRedacao);
+                        setRegistroSalvoId(undefined);
+                      }
+                      removerDiscursiva(item.id);
+                    }}
                     aria-label="Excluir redação salva"
                     className="p-1 text-slate-500 hover:text-rose-600 cursor-pointer dark:text-[#9898a6]"
                   >

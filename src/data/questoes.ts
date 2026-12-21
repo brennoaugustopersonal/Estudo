@@ -1,4 +1,5 @@
 import { Questao } from '../types';
+import { DISCIPLINAS_CANONICAS_MAP } from './matrizesConhecimento';
 import { QUESTOES_EXPANSAO_PCMA_1 } from './questoesExpansaoPCMA1';
 import { QUESTOES_EXPANSAO_IMPERATRIZ_1 } from './questoesExpansaoImperatriz1';
 import { QUESTOES_EXPANSAO_TRANSVERSAL } from './questoesExpansaoTransversal';
@@ -12,7 +13,7 @@ import { QUESTOES_MILITARES } from './questoesMilitares';
 import { QUESTOES_SUTRAN_ENFERMAGEM } from './questoesSutranEnfermagem';
 import { gerarQuestoesCarreiras2026 } from './questoesExpansaoCarreiras2026';
 import { gerarQuestoesPcma2026 } from './questoesExpansaoPcma2026';
-import { QUESTOES_NACIONAIS, aplicarVinculoMatrizNacional } from './questoesNacionais';
+import { ALVOS_EXPLICITOS, QUESTOES_NACIONAIS, aplicarVinculoMatrizNacional } from './questoesNacionais';
 import { gerarBancoQuestoesMassivo } from '../utils/questionBankEngine';
 
 function padronizarBancaExibicao(banca: string): string {
@@ -43,6 +44,7 @@ function padronizarBancaExibicao(banca: string): string {
 }
 
 const DISCIPLINA_CANONICA: Record<string, { id: string; nome: string }> = {
+  'direito-militar': { id: 'direito-militar', nome: DISCIPLINAS_CANONICAS_MAP['direito-militar'] },
   administrativo: { id: 'dir-administrativo', nome: 'Noções de Direito Administrativo' },
   'dir-administrativo': { id: 'dir-administrativo', nome: 'Noções de Direito Administrativo' },
   penal: { id: 'dir-penal', nome: 'Noções de Direito Penal' },
@@ -55,11 +57,16 @@ const DISCIPLINA_CANONICA: Record<string, { id: string; nome: string }> = {
   'geohistoria-imperatriz': { id: 'geohistoria-imperatriz', nome: 'História e Geografia de Imperatriz e do Maranhão' },
 };
 
+// Preserva os vínculos de estudo até conferir caderno completo, versão, página,
+// número, gabarito definitivo e anulações de cada item com a banca.
+const ORIGEM_PENDENTE = 'Treino adaptado. Correspondência com o caderno e gabarito definitivo pendente de conferência.';
+
 const QUESTOES_BASE_DATA: Questao[] = [
-  // 1. CEBRASPE REAL - PCMA Oficial Investigador - Crase & Regência
+  // 1. CEBRASPE - PCMA Oficial Investigador - Crase & Regência
   {
     id: 'cebraspe-pcma-port-01',
-    tipo: 'REAL',
+    tipo: 'ADAPTADA',
+    notaAdaptacao: ORIGEM_PENDENTE,
     concursoAlvo: ['pcma-investigador'],
     formato: 'MULTIPLA_ESCOLHA',
     banca: 'CEBRASPE / CESPE',
@@ -83,7 +90,7 @@ const QUESTOES_BASE_DATA: Questao[] = [
     gabaritoOficial: 'A',
     gabaritoPreliminar: 'A',
     gabaritoDefinitivo: 'A',
-    historicoAlteracao: 'Gabarito preliminar ratificado no gabarito definitivo da banca sem divergências.',
+    historicoAlteracao: 'Registro legado sem verificação: Gabarito preliminar ratificado no gabarito definitivo da banca sem divergências.',
     foiAnulada: false,
     explicacao:
       'A opção correta é a letra A (à – às – às).\n\n1ª lacuna: "comparecer" é verbo intransitivo ou transitivo indireto que, na acepção de ir a determinado local, rege a preposição "a" (comparecer a algum lugar). O substantivo feminino "diligência" é determinado pelo adjetivo "externa", exigindo o artigo feminino "a". Ocorre a fusão: a (preposição) + a (artigo) = à.\n2ª lacuna: a locução "dar cumprimento" rege a preposição "a" (quem dá cumprimento, dá cumprimento a algo). O substantivo "ordens" está no plural e determinado ("ordens judiciais"), exigindo o artigo feminino plural "as". Fusão: a (preposição) + as (artigo) = às.\n3ª lacuna: o adjetivo "relativas" rege a preposição "a" (relativo a algo). O substantivo "investigações" está no plural e especificado ("investigações preliminares"), admitindo o artigo "as". Fusão: a (preposição) + as (artigo) = às.',
@@ -102,13 +109,14 @@ const QUESTOES_BASE_DATA: Questao[] = [
     nivelDificuldade: 'Médio',
     statusLegislacao: 'VIGENTE',
     fonteOficialUrl: 'https://www.cebraspe.org.br/concursos/pc_ma_17',
-    fonteNome: 'Caderno Oficial CEBRASPE PCMA 2017/2018 - Cargo Oficial Investigador de Polícia',
+    fonteNome: 'Referência de treino · CEBRASPE PCMA 2017/2018 - Cargo Oficial Investigador de Polícia',
   },
 
-  // 2. CEBRASPE REAL - PCMA Investigador - Inquérito Policial
+  // 2. CEBRASPE - PCMA Investigador - Inquérito Policial
   {
     id: 'cebraspe-pcma-procpenal-01',
-    tipo: 'REAL',
+    tipo: 'ADAPTADA',
+    notaAdaptacao: ORIGEM_PENDENTE,
     concursoAlvo: ['pcma-investigador'],
     formato: 'MULTIPLA_ESCOLHA',
     banca: 'CEBRASPE / CESPE',
@@ -152,7 +160,7 @@ const QUESTOES_BASE_DATA: Questao[] = [
     gabaritoOficial: 'D',
     gabaritoPreliminar: 'D',
     gabaritoDefinitivo: 'D',
-    historicoAlteracao: 'Confirmado no gabarito definitivo do Cebraspe.',
+    historicoAlteracao: 'Registro legado sem verificação: Confirmado no gabarito definitivo do Cebraspe.',
     foiAnulada: false,
     explicacao:
       'A opção correta é a D.\n\nFundamentação:\n- Súmula Vinculante nº 14 do STF: "É direito do defensor, no interesse do representado, ter amplo acesso aos elementos de prova que, já documentados em procedimento investigatório realizado por órgão com competência de polícia judiciária, digam respeito ao exercício do direito de defesa." O sigilo pode recair sobre diligências em andamento (ex: interceptação em curso, mandado pendente de cumprimento), mas jamais sobre atos já findos e formalizados.\n- Art. 17 do CPP: "A autoridade policial não poderá mandar arquivar autos de inquérito" (invalida a A).\n- Art. 5º, § 2º do CPP: Do despacho que indeferir a abertura de IP cabe recurso ao Chefe de Polícia / Delegado-Geral (invalida a C).\n- Em crimes de ação condicionada, a representação é condição de procedibilidade inderrogável, mesmo com clamor público (invalida a E).',
@@ -171,13 +179,14 @@ const QUESTOES_BASE_DATA: Questao[] = [
     nivelDificuldade: 'Fácil',
     statusLegislacao: 'VIGENTE',
     fonteOficialUrl: 'https://www.cebraspe.org.br/concursos/pc_ma_17',
-    fonteNome: 'Caderno Oficial CEBRASPE PCMA 2017/2018 - Cargo Oficial Investigador de Polícia',
+    fonteNome: 'Referência de treino · CEBRASPE PCMA 2017/2018 - Cargo Oficial Investigador de Polícia',
   },
 
-  // 3. FSADU REAL - Guarda Municipal de Imperatriz - Estatuto Geral Lei 13.022/2014
+  // 3. FSADU - Guarda Municipal de Imperatriz - Estatuto Geral Lei 13.022/2014
   {
     id: 'fsadu-gmi-especifica-01',
-    tipo: 'REAL',
+    tipo: 'ADAPTADA',
+    notaAdaptacao: ORIGEM_PENDENTE,
     concursoAlvo: ['gmi-imperatriz'],
     formato: 'MULTIPLA_ESCOLHA',
     banca: 'FSADU - Fundação Sousândrade',
@@ -204,7 +213,7 @@ const QUESTOES_BASE_DATA: Questao[] = [
     gabaritoOficial: 'D',
     gabaritoPreliminar: 'D',
     gabaritoDefinitivo: 'D',
-    historicoAlteracao: 'Gabarito mantido no resultado definitivo sem alterações.',
+    historicoAlteracao: 'Registro legado sem verificação: Gabarito mantido no resultado definitivo sem alterações.',
     foiAnulada: false,
     explicacao:
       'A opção que NÃO constitui princípio mínimo é a letra D.\n\nFundamentação legal:\nO Artigo 3º da Lei Federal nº 13.022/2014 estabelece expressamente:\n"Art. 3º São princípios mínimos de atuação das guardas municipais:\nI - proteção dos direitos humanos fundamentais, do exercício da cidadania e das liberdades públicas;\nII - preservação da vida, redução do sofrimento e diminuição das perdas;\nIII - patrulhamento preventivo;\nIV - compromisso com a evolução social da comunidade; e\nV - uso progressivo da força."\n\nAdemais, as guardas municipais são subordinadas ao Chefe do Poder Executivo Municipal (Prefeito), conforme o art. 144, § 8º da CF/88 e art. 6º da Lei 13.022/14, não possuindo vínculo com as Forças Armadas.',
@@ -222,13 +231,14 @@ const QUESTOES_BASE_DATA: Questao[] = [
     nivelDificuldade: 'Fácil',
     statusLegislacao: 'VIGENTE',
     fonteOficialUrl: 'https://www.sousandrade.org.br/concursos/imperatriz2019',
-    fonteNome: 'Caderno de Provas FSADU Imperatriz 2019 - Guarda Municipal',
+    fonteNome: 'Referência de treino · FSADU Imperatriz 2019 - Guarda Municipal',
   },
 
-  // 4. FSADU REAL - Agente de Trânsito Imperatriz - Penalidade vs Medida Administrativa
+  // 4. FSADU - Agente de Trânsito Imperatriz - Penalidade vs Medida Administrativa
   {
     id: 'fsadu-transito-ctb-01',
-    tipo: 'REAL',
+    tipo: 'ADAPTADA',
+    notaAdaptacao: ORIGEM_PENDENTE,
     concursoAlvo: ['transito-imperatriz'],
     formato: 'MULTIPLA_ESCOLHA',
     banca: 'FSADU - Fundação Sousândrade',
@@ -251,7 +261,7 @@ const QUESTOES_BASE_DATA: Questao[] = [
     gabaritoOficial: 'B',
     gabaritoPreliminar: 'B',
     gabaritoDefinitivo: 'B',
-    historicoAlteracao: 'Gabarito oficial ratificado sem retificações.',
+    historicoAlteracao: 'Registro legado sem verificação: Gabarito oficial ratificado sem retificações.',
     foiAnulada: false,
     explicacao:
       'A opção correta é a letra B.\n\nFundamentação legal:\nArt. 167 do CTB: "Deixar o condutor ou passageiro de usar o cinto de segurança, conforme previsto no art. 65:\nInfração - grave;\nPenalidade - multa;\nMedida administrativa - retenção do veículo até colocação do cinto pelo infrator."\n\nDistinção dogmática fundamental:\n- Penalidade de multa: aplicada pela autoridade de trânsito (Diretor da SETRAN), após o devido processo administrativo com notificação da autuação e prazo de defesa, e não no ato da blitz pelo agente de campo (invalida a A).\n- Retenção: o veículo fica parado no local até sanar a irregularidade (colocar o cinto). Sanada, é liberado. Não cabe remoção para depósito (invalida a C).\n- A penalidade de apreensão do veículo foi revogada da legislação de trânsito (Lei 13.281/16).',
@@ -269,7 +279,7 @@ const QUESTOES_BASE_DATA: Questao[] = [
     nivelDificuldade: 'Fácil',
     statusLegislacao: 'VIGENTE',
     fonteOficialUrl: 'https://www.sousandrade.org.br/concursos/imperatriz2019',
-    fonteNome: 'Caderno de Provas FSADU Imperatriz 2019 - Cargo Agente de Trânsito',
+    fonteNome: 'Referência de treino · FSADU Imperatriz 2019 - Cargo Agente de Trânsito',
   },
 
   // 5. FSADU - Guarda Municipal / Agente de Trânsito Imperatriz - Estatuto Municipal Lei 1.593/2015
@@ -298,7 +308,7 @@ const QUESTOES_BASE_DATA: Questao[] = [
     gabaritoOficial: 'B',
     gabaritoPreliminar: 'B',
     gabaritoDefinitivo: 'B',
-    historicoAlteracao: 'Gabarito ratificado em consonância com o Art. 41 da Constituição Federal (redação da EC 19/1998).',
+    historicoAlteracao: 'Registro legado sem verificação: Gabarito ratificado em consonância com o Art. 41 da Constituição Federal (redação da EC 19/1998).',
     foiAnulada: false,
     explicacao:
       'A opção correta é a letra B.\n\nFundamentação:\nConforme o art. 41 da Constituição Federal (reproduzido pelos estatutos municipais atualizados, incluindo a Lei Municipal nº 1.593/2015 de Imperatriz), são estáveis após 3 (três) anos de efetivo exercício os servidores nomeados para cargo de provimento efetivo em virtude de concurso público, sendo obrigatória a avaliação especial de desempenho por comissão instituída para essa finalidade.',
@@ -317,13 +327,14 @@ const QUESTOES_BASE_DATA: Questao[] = [
     statusLegislacao: 'ADAPTADA_LEGISLACAO_VIGENTE',
     notaAdaptacao: 'Referência atualizada para o Estatuto vigente de Imperatriz (Lei Municipal nº 1.593/2015) e Art. 41 da CF/88.',
     fonteOficialUrl: 'https://www.sousandrade.org.br/concursos/imperatriz2019',
-    fonteNome: 'Caderno de Provas FSADU Imperatriz 2019 - Prova Geral',
+    fonteNome: 'Referência de treino · FSADU Imperatriz 2019 - Prova Geral',
   },
 
-  // 6. FSADU REAL - História e Geografia de Imperatriz
+  // 6. FSADU - História e Geografia de Imperatriz
   {
     id: 'fsadu-geohistoria-01',
-    tipo: 'REAL',
+    tipo: 'ADAPTADA',
+    notaAdaptacao: ORIGEM_PENDENTE,
     concursoAlvo: ['gmi-imperatriz', 'transito-imperatriz'],
     formato: 'MULTIPLA_ESCOLHA',
     banca: 'FSADU - Fundação Sousândrade',
@@ -346,7 +357,7 @@ const QUESTOES_BASE_DATA: Questao[] = [
     gabaritoOficial: 'A',
     gabaritoPreliminar: 'A',
     gabaritoDefinitivo: 'A',
-    historicoAlteracao: 'Gabarito oficial mantido.',
+    historicoAlteracao: 'Registro legado sem verificação: Gabarito oficial mantido.',
     foiAnulada: false,
     explicacao:
       'A opção correta é a letra A.\n\nFundamentação histórica:\nO povoamento de Imperatriz teve início oficial em 16 de julho de 1852 com a expedição colonizadora chefiada por Frei Manoel Procópio do Coração de Maria, capelão da expedição enviada pelo presidente da província do Maranhão. O núcleo inicial denominou-se Colônia Militar de Santa Teresa do Tocantins, posteriormente elevada a vila e depois à cidade de Imperatriz, em homenagem à Imperatriz Teresa Cristina Maria de Bourbon, esposa de Dom Pedro II.',
@@ -364,7 +375,7 @@ const QUESTOES_BASE_DATA: Questao[] = [
     nivelDificuldade: 'Fácil',
     statusLegislacao: 'VIGENTE',
     fonteOficialUrl: 'https://www.sousandrade.org.br/concursos/imperatriz2019',
-    fonteNome: 'Caderno de Provas FSADU Imperatriz 2019 - História de Imperatriz',
+    fonteNome: 'Referência de treino · FSADU Imperatriz 2019 - História de Imperatriz',
   },
 
   // 7. QUESTÃO INÉDITA - Padrão CEBRASPE - Crase e Reescrita Frasal (Simulado PCMA)
@@ -395,7 +406,7 @@ const QUESTOES_BASE_DATA: Questao[] = [
       'O item está ERRADO.\n\nJustificativa gramatical:\n1. A expressão "peritos criminais" é formada por substantivo masculino no plural ("peritos").\n2. Na língua portuguesa padrão, a crase é TERMINANTEMENTE PROIBIDA diante de substantivos masculinos (salvo na elipse de "à moda de", o que não ocorre na frase).\n3. Portanto, não é facultativo o uso da crase diante de "peritos criminais"; é ESTRITAMENTE PROIBIDO.\n4. Caso se inserisse acento grave ("à peritos criminais"), haveria erro crasso, tanto pela presença de palavra masculina quanto pelo fato de a preposição "a" estar no singular antes de termo plural.',
     justificativaAlternativas: {
       C: 'INCORRETA. Afirmar que a crase é facultativa antes de palavra masculina no plural viola as regras gramaticais básicas da norma culta.',
-      E: 'CORRETA (Gabarito Oficial). O item erra ao categorizar o acento como facultativo; ele é expressamente vedado antes de substantivo masculino.',
+      E: 'CORRETA (gabarito de treino). O item erra ao categorizar o acento como facultativo; ele é expressamente vedado antes de substantivo masculino.',
     },
     conceitoChave: 'Proibição categórica da crase antes de palavras masculinas e antes de termos plurais com "a" singular.',
     padraoCobranca: 'Modelo CEBRASPE de Certo/Errado: assertiva propõe reescrita e falseia a classificação normativa da regra (chamando de facultativo o que é proibido).',
@@ -467,10 +478,11 @@ const QUESTOES_BASE_DATA: Questao[] = [
     fonteNome: 'Elaboração Didática Inédita baseada no Art. 165-A do CTB e jurisprudência do STF',
   },
 
-  // 10. FSADU REAL - Guarda Municipal de Imperatriz - História de Imperatriz
+  // 10. FSADU - Guarda Municipal de Imperatriz - História de Imperatriz
   {
     id: 'fsadu-gmi-historia-01',
-    tipo: 'REAL',
+    tipo: 'ADAPTADA',
+    notaAdaptacao: ORIGEM_PENDENTE,
     concursoAlvo: ['gmi-imperatriz', 'transito-imperatriz'],
     formato: 'MULTIPLA_ESCOLHA',
     banca: 'FSADU / Sousândrade',
@@ -523,13 +535,14 @@ const QUESTOES_BASE_DATA: Questao[] = [
     nivelDificuldade: 'Fácil',
     statusLegislacao: 'VIGENTE',
     fonteOficialUrl: 'https://www.fsadu.org.br',
-    fonteNome: 'Caderno Oficial de Prova FSADU - Guarda Municipal de Imperatriz (Edital 001/2019)',
+    fonteNome: 'Referência de treino · FSADU - Guarda Municipal de Imperatriz (Edital 001/2019)',
   },
 
-  // 11. FSADU REAL - Guarda Municipal de Imperatriz - Raciocínio Lógico Matemático
+  // 11. FSADU - Guarda Municipal de Imperatriz - Raciocínio Lógico Matemático
   {
     id: 'fsadu-rlm-negacao-01',
-    tipo: 'REAL',
+    tipo: 'ADAPTADA',
+    notaAdaptacao: ORIGEM_PENDENTE,
     concursoAlvo: ['gmi-imperatriz', 'transito-imperatriz'],
     formato: 'MULTIPLA_ESCOLHA',
     banca: 'FSADU / Sousândrade',
@@ -582,7 +595,7 @@ const QUESTOES_BASE_DATA: Questao[] = [
     nivelDificuldade: 'Fácil',
     statusLegislacao: 'VIGENTE',
     fonteOficialUrl: 'https://www.fsadu.org.br',
-    fonteNome: 'Caderno Oficial FSADU - Concurso Público de Imperatriz',
+    fonteNome: 'Referência de treino · FSADU - Concurso Público de Imperatriz',
   },
 
   // 12. FSADU - Legislação Municipal de Imperatriz (Lei Municipal nº 1.593/2015)
@@ -629,10 +642,11 @@ const QUESTOES_BASE_DATA: Questao[] = [
     fonteNome: 'Lei Municipal nº 1.593/2015 da Prefeitura de Imperatriz/MA',
   },
 
-  // 13. CEBRASPE REAL - PCMA - Direito Constitucional (Art. 144)
+  // 13. CEBRASPE - PCMA - Direito Constitucional (Art. 144)
   {
     id: 'cebraspe-pcma-const-01',
-    tipo: 'REAL',
+    tipo: 'ADAPTADA',
+    notaAdaptacao: ORIGEM_PENDENTE,
     concursoAlvo: ['pcma-investigador', 'gmi-imperatriz', 'transito-imperatriz'],
     formato: 'MULTIPLA_ESCOLHA',
     banca: 'CEBRASPE / CESPE',
@@ -691,13 +705,14 @@ const QUESTOES_BASE_DATA: Questao[] = [
     nivelDificuldade: 'Fácil',
     statusLegislacao: 'VIGENTE',
     fonteOficialUrl: 'https://www.cebraspe.org.br',
-    fonteNome: 'Caderno Oficial de Prova CEBRASPE - Polícia Civil do Maranhão',
+    fonteNome: 'Referência de treino · CEBRASPE - Polícia Civil do Maranhão',
   },
 
-  // 14. FSADU REAL - Geografia e Hidrografia de Imperatriz
+  // 14. FSADU - Geografia e Hidrografia de Imperatriz
   {
     id: 'fsadu-gmi-geografia-01',
-    tipo: 'REAL',
+    tipo: 'ADAPTADA',
+    notaAdaptacao: ORIGEM_PENDENTE,
     concursoAlvo: ['gmi-imperatriz', 'transito-imperatriz'],
     formato: 'MULTIPLA_ESCOLHA',
     banca: 'FSADU / Sousândrade',
@@ -750,13 +765,14 @@ const QUESTOES_BASE_DATA: Questao[] = [
     nivelDificuldade: 'Fácil',
     statusLegislacao: 'VIGENTE',
     fonteOficialUrl: 'https://www.fsadu.org.br',
-    fonteNome: 'Caderno de Provas FSADU - Guarda Municipal de Imperatriz',
+    fonteNome: 'Referência de treino · FSADU - Guarda Municipal de Imperatriz',
   },
 
-  // 15. CEBRASPE REAL - PCMA - História do Maranhão (A Balaiada)
+  // 15. CEBRASPE - PCMA - História do Maranhão (A Balaiada)
   {
     id: 'cebraspe-pcma-balaiada-01',
-    tipo: 'REAL',
+    tipo: 'ADAPTADA',
+    notaAdaptacao: ORIGEM_PENDENTE,
     concursoAlvo: ['pcma-investigador'],
     formato: 'MULTIPLA_ESCOLHA',
     banca: 'CEBRASPE / CESPE',
@@ -815,13 +831,14 @@ const QUESTOES_BASE_DATA: Questao[] = [
     nivelDificuldade: 'Médio',
     statusLegislacao: 'VIGENTE',
     fonteOficialUrl: 'https://www.cebraspe.org.br',
-    fonteNome: 'Caderno Oficial de Prova CEBRASPE - Polícia Civil do Estado do Maranhão',
+    fonteNome: 'Referência de treino · CEBRASPE - Polícia Civil do Estado do Maranhão',
   },
 
-  // 16. FSADU REAL - RLM: Conceito de Proposição Lógica
+  // 16. FSADU - RLM: Conceito de Proposição Lógica
   {
     id: 'fsadu-rlm-proposicoes-01',
-    tipo: 'REAL',
+    tipo: 'ADAPTADA',
+    notaAdaptacao: ORIGEM_PENDENTE,
     concursoAlvo: ['gmi-imperatriz', 'transito-imperatriz'],
     formato: 'MULTIPLA_ESCOLHA',
     banca: 'FSADU / Sousândrade',
@@ -870,13 +887,14 @@ const QUESTOES_BASE_DATA: Questao[] = [
     nivelDificuldade: 'Fácil',
     statusLegislacao: 'VIGENTE',
     fonteOficialUrl: 'https://www.fsadu.org.br',
-    fonteNome: 'Caderno de Provas FSADU - Raciocínio Lógico Matemático',
+    fonteNome: 'Referência de treino · FSADU - Raciocínio Lógico Matemático',
   },
 
-  // 17. CEBRASPE REAL - PCMA - Art. 5º da CF/88: Inviolabilidade Domiciliar
+  // 17. CEBRASPE - PCMA - Art. 5º da CF/88: Inviolabilidade Domiciliar
   {
     id: 'cebraspe-pcma-const-02',
-    tipo: 'REAL',
+    tipo: 'ADAPTADA',
+    notaAdaptacao: ORIGEM_PENDENTE,
     concursoAlvo: ['pcma-investigador'],
     formato: 'MULTIPLA_ESCOLHA',
     banca: 'CEBRASPE / CESPE',
@@ -935,13 +953,14 @@ const QUESTOES_BASE_DATA: Questao[] = [
     nivelDificuldade: 'Fácil',
     statusLegislacao: 'VIGENTE',
     fonteOficialUrl: 'https://www.cebraspe.org.br',
-    fonteNome: 'Caderno Oficial de Prova CEBRASPE - Polícia Civil do Maranhão',
+    fonteNome: 'Referência de treino · CEBRASPE - Polícia Civil do Maranhão',
   },
 
-  // 18. CEBRASPE REAL - PCMA - Direito Penal: Excludentes de Ilicitude
+  // 18. CEBRASPE - PCMA - Direito Penal: Excludentes de Ilicitude
   {
     id: 'cebraspe-pcma-penal-01',
-    tipo: 'REAL',
+    tipo: 'ADAPTADA',
+    notaAdaptacao: ORIGEM_PENDENTE,
     concursoAlvo: ['pcma-investigador'],
     formato: 'MULTIPLA_ESCOLHA',
     banca: 'CEBRASPE / CESPE',
@@ -1000,13 +1019,14 @@ const QUESTOES_BASE_DATA: Questao[] = [
     nivelDificuldade: 'Difícil',
     statusLegislacao: 'VIGENTE',
     fonteOficialUrl: 'https://www.cebraspe.org.br',
-    fonteNome: 'Caderno Oficial de Prova CEBRASPE - Polícia Civil do Maranhão',
+    fonteNome: 'Referência de treino · CEBRASPE - Polícia Civil do Maranhão',
   },
 
-  // 19. CEBRASPE REAL - PCMA - Direito Penal: Concussão vs Corrupção Passiva
+  // 19. CEBRASPE - PCMA - Direito Penal: Concussão vs Corrupção Passiva
   {
     id: 'cebraspe-pcma-penal-02',
-    tipo: 'REAL',
+    tipo: 'ADAPTADA',
+    notaAdaptacao: ORIGEM_PENDENTE,
     concursoAlvo: ['pcma-investigador'],
     formato: 'MULTIPLA_ESCOLHA',
     banca: 'CEBRASPE / CESPE',
@@ -1045,13 +1065,14 @@ const QUESTOES_BASE_DATA: Questao[] = [
     nivelDificuldade: 'Fácil',
     statusLegislacao: 'VIGENTE',
     fonteOficialUrl: 'https://www.cebraspe.org.br',
-    fonteNome: 'Caderno Oficial de Prova CEBRASPE - Polícia Civil do Maranhão',
+    fonteNome: 'Referência de treino · CEBRASPE - Polícia Civil do Maranhão',
   },
 
-  // 20. CEBRASPE REAL - PCMA - Processo Penal: Espécies de Flagrante Delito
+  // 20. CEBRASPE - PCMA - Processo Penal: Espécies de Flagrante Delito
   {
     id: 'cebraspe-pcma-procpenal-02',
-    tipo: 'REAL',
+    tipo: 'ADAPTADA',
+    notaAdaptacao: ORIGEM_PENDENTE,
     concursoAlvo: ['pcma-investigador'],
     formato: 'MULTIPLA_ESCOLHA',
     banca: 'CEBRASPE / CESPE',
@@ -1090,13 +1111,14 @@ const QUESTOES_BASE_DATA: Questao[] = [
     nivelDificuldade: 'Difícil',
     statusLegislacao: 'VIGENTE',
     fonteOficialUrl: 'https://www.cebraspe.org.br',
-    fonteNome: 'Caderno Oficial de Prova CEBRASPE - Polícia Civil do Maranhão',
+    fonteNome: 'Referência de treino · CEBRASPE - Polícia Civil do Maranhão',
   },
 
-  // 21. CEBRASPE REAL - PCMA - Língua Portuguesa: Concordância com Verbo Haver e Partícula SE
+  // 21. CEBRASPE - PCMA - Língua Portuguesa: Concordância com Verbo Haver e Partícula SE
   {
     id: 'cebraspe-pcma-concordancia-01',
-    tipo: 'REAL',
+    tipo: 'ADAPTADA',
+    notaAdaptacao: ORIGEM_PENDENTE,
     concursoAlvo: ['pcma-investigador', 'gmi-imperatriz', 'transito-imperatriz'],
     formato: 'MULTIPLA_ESCOLHA',
     banca: 'CEBRASPE / CESPE',
@@ -1155,13 +1177,14 @@ const QUESTOES_BASE_DATA: Questao[] = [
     nivelDificuldade: 'Médio',
     statusLegislacao: 'VIGENTE',
     fonteOficialUrl: 'https://www.cebraspe.org.br',
-    fonteNome: 'Caderno Oficial de Prova CEBRASPE - Polícia Civil do Estado do Maranhão',
+    fonteNome: 'Referência de treino · CEBRASPE - Polícia Civil do Estado do Maranhão',
   },
 
-  // 22. CEBRASPE REAL - PCMA - Legislação Especial: Lei de Drogas (Lei nº 11.343/2006)
+  // 22. CEBRASPE - PCMA - Legislação Especial: Lei de Drogas (Lei nº 11.343/2006)
   {
     id: 'cebraspe-pcma-drogas-01',
-    tipo: 'REAL',
+    tipo: 'ADAPTADA',
+    notaAdaptacao: ORIGEM_PENDENTE,
     concursoAlvo: ['pcma-investigador', 'gmi-imperatriz'],
     formato: 'MULTIPLA_ESCOLHA',
     banca: 'CEBRASPE / CESPE',
@@ -1220,13 +1243,14 @@ const QUESTOES_BASE_DATA: Questao[] = [
     nivelDificuldade: 'Fácil',
     statusLegislacao: 'VIGENTE',
     fonteOficialUrl: 'https://www.cebraspe.org.br',
-    fonteNome: 'Caderno Oficial de Prova CEBRASPE - Polícia Civil do Estado do Maranhão',
+    fonteNome: 'Referência de treino · CEBRASPE - Polícia Civil do Estado do Maranhão',
   },
 
-  // 23. CEBRASPE REAL - PCMA - Legislação Especial: Lei de Abuso de Autoridade (Lei nº 13.869/2019)
+  // 23. CEBRASPE - PCMA - Legislação Especial: Lei de Abuso de Autoridade (Lei nº 13.869/2019)
   {
     id: 'cebraspe-pcma-abuso-01',
-    tipo: 'REAL',
+    tipo: 'ADAPTADA',
+    notaAdaptacao: ORIGEM_PENDENTE,
     concursoAlvo: ['pcma-investigador', 'gmi-imperatriz'],
     formato: 'MULTIPLA_ESCOLHA',
     banca: 'CEBRASPE / CESPE',
@@ -1285,13 +1309,14 @@ const QUESTOES_BASE_DATA: Questao[] = [
     nivelDificuldade: 'Fácil',
     statusLegislacao: 'VIGENTE',
     fonteOficialUrl: 'https://www.cebraspe.org.br',
-    fonteNome: 'Caderno Oficial de Prova CEBRASPE - Carreiras Policiais',
+    fonteNome: 'Referência de treino · CEBRASPE - Carreiras Policiais',
   },
 
-  // 24. CEBRASPE REAL - PCMA - Noções de Informática: Segurança da Informação e Malware
+  // 24. CEBRASPE - PCMA - Noções de Informática: Segurança da Informação e Malware
   {
     id: 'cebraspe-pcma-info-01',
-    tipo: 'REAL',
+    tipo: 'ADAPTADA',
+    notaAdaptacao: ORIGEM_PENDENTE,
     concursoAlvo: ['pcma-investigador', 'gmi-imperatriz'],
     formato: 'MULTIPLA_ESCOLHA',
     banca: 'CEBRASPE / CESPE',
@@ -1330,13 +1355,14 @@ const QUESTOES_BASE_DATA: Questao[] = [
     nivelDificuldade: 'Fácil',
     statusLegislacao: 'VIGENTE',
     fonteOficialUrl: 'https://www.cebraspe.org.br',
-    fonteNome: 'Caderno Oficial de Prova CEBRASPE - Polícia Civil do Maranhão',
+    fonteNome: 'Referência de treino · CEBRASPE - Polícia Civil do Maranhão',
   },
 
-  // 25. CEBRASPE REAL - PCMA - Direito Administrativo: Princípios LIMPE e Atos Administrativos
+  // 25. CEBRASPE - PCMA - Direito Administrativo: Princípios LIMPE e Atos Administrativos
   {
     id: 'cebraspe-pcma-adm-01',
-    tipo: 'REAL',
+    tipo: 'ADAPTADA',
+    notaAdaptacao: ORIGEM_PENDENTE,
     concursoAlvo: ['pcma-investigador', 'gmi-imperatriz'],
     formato: 'MULTIPLA_ESCOLHA',
     banca: 'CEBRASPE / CESPE',
@@ -1395,10 +1421,10 @@ const QUESTOES_BASE_DATA: Questao[] = [
     nivelDificuldade: 'Fácil',
     statusLegislacao: 'VIGENTE',
     fonteOficialUrl: 'https://www.cebraspe.org.br',
-    fonteNome: 'Caderno Oficial de Prova CEBRASPE - Polícia Civil do Estado do Maranhão',
+    fonteNome: 'Referência de treino · CEBRASPE - Polícia Civil do Estado do Maranhão',
   },
 
-  // 26. CEBRASPE REAL - PCMA/Carreiras Policiais - Nova Lei de Improbidade Administrativa (Lei 14.230/21)
+  // 26. CEBRASPE - PCMA/Carreiras Policiais - Nova Lei de Improbidade Administrativa (Lei 14.230/21)
   {
     id: 'cebraspe-pcma-adm-02',
     tipo: 'ADAPTADA',
@@ -1464,10 +1490,11 @@ const QUESTOES_BASE_DATA: Questao[] = [
     fonteNome: 'Lei nº 8.429/1992 (redação da Lei nº 14.230/2021) - Estilo CEBRASPE',
   },
 
-  // 27. CEBRASPE REAL - PCMA - Direitos Humanos: DUDH e Pacto de San José da Costa Rica
+  // 27. CEBRASPE - PCMA - Direitos Humanos: DUDH e Pacto de San José da Costa Rica
   {
     id: 'cebraspe-pcma-dh-01',
-    tipo: 'REAL',
+    tipo: 'ADAPTADA',
+    notaAdaptacao: ORIGEM_PENDENTE,
     concursoAlvo: ['pcma-investigador', 'gmi-imperatriz'],
     formato: 'MULTIPLA_ESCOLHA',
     banca: 'CEBRASPE / CESPE',
@@ -1526,13 +1553,14 @@ const QUESTOES_BASE_DATA: Questao[] = [
     nivelDificuldade: 'Difícil',
     statusLegislacao: 'VIGENTE',
     fonteOficialUrl: 'https://www.cebraspe.org.br',
-    fonteNome: 'Caderno Oficial de Prova CEBRASPE - Polícia Civil do Estado do Maranhão',
+    fonteNome: 'Referência de treino · CEBRASPE - Polícia Civil do Estado do Maranhão',
   },
 
-  // 28. CEBRASPE REAL - PCMA - Estatuto da Polícia Civil do Maranhão (Lei Estadual nº 8.508/2006)
+  // 28. CEBRASPE - PCMA - Estatuto da Polícia Civil do Maranhão (Lei Estadual nº 8.508/2006)
   {
     id: 'cebraspe-pcma-estatuto-01',
-    tipo: 'REAL',
+    tipo: 'ADAPTADA',
+    notaAdaptacao: ORIGEM_PENDENTE,
     concursoAlvo: ['pcma-investigador'],
     formato: 'MULTIPLA_ESCOLHA',
     banca: 'CEBRASPE / CESPE',
@@ -1591,13 +1619,14 @@ const QUESTOES_BASE_DATA: Questao[] = [
     nivelDificuldade: 'Fácil',
     statusLegislacao: 'VIGENTE',
     fonteOficialUrl: 'https://www.cebraspe.org.br',
-    fonteNome: 'Caderno Oficial de Prova CEBRASPE - PCMA (Lei Estadual nº 8.508/2006)',
+    fonteNome: 'Referência de treino · CEBRASPE - PCMA (Lei Estadual nº 8.508/2006)',
   },
 
-  // 29. CEBRASPE REAL - PCMA - Lei Maria da Penha (Lei nº 11.340/2006)
+  // 29. CEBRASPE - PCMA - Lei Maria da Penha (Lei nº 11.340/2006)
   {
     id: 'cebraspe-pcma-maria-penha-01',
-    tipo: 'REAL',
+    tipo: 'ADAPTADA',
+    notaAdaptacao: ORIGEM_PENDENTE,
     concursoAlvo: ['pcma-investigador', 'gmi-imperatriz'],
     formato: 'MULTIPLA_ESCOLHA',
     banca: 'CEBRASPE / CESPE',
@@ -1656,13 +1685,14 @@ const QUESTOES_BASE_DATA: Questao[] = [
     nivelDificuldade: 'Médio',
     statusLegislacao: 'VIGENTE',
     fonteOficialUrl: 'https://www.cebraspe.org.br',
-    fonteNome: 'Caderno Oficial de Prova CEBRASPE - Lei Maria da Penha e Súmulas STJ',
+    fonteNome: 'Referência de treino · CEBRASPE - Lei Maria da Penha e Súmulas STJ',
   },
 
-  // 30. CEBRASPE REAL - PCMA - Estatuto do Desarmamento (Lei nº 10.826/2003)
+  // 30. CEBRASPE - PCMA - Estatuto do Desarmamento (Lei nº 10.826/2003)
   {
     id: 'cebraspe-pcma-desarmamento-01',
-    tipo: 'REAL',
+    tipo: 'ADAPTADA',
+    notaAdaptacao: ORIGEM_PENDENTE,
     concursoAlvo: ['pcma-investigador', 'gmi-imperatriz'],
     formato: 'MULTIPLA_ESCOLHA',
     banca: 'CEBRASPE / CESPE',
@@ -1721,20 +1751,21 @@ const QUESTOES_BASE_DATA: Questao[] = [
     nivelDificuldade: 'Fácil',
     statusLegislacao: 'VIGENTE',
     fonteOficialUrl: 'https://www.cebraspe.org.br',
-    fonteNome: 'Caderno Oficial de Prova CEBRASPE - Estatuto do Desarmamento',
+    fonteNome: 'Referência de treino · CEBRASPE - Estatuto do Desarmamento',
   },
 
-  // 31. CEBRASPE REAL - PCDF 2021 (CERTO/ERRADO) - Processo Penal: Cadeia de Custódia (CPP arts. 158-A a 158-F)
+  // 31. CEBRASPE - PCDF 2021 (CERTO/ERRADO) - Processo Penal: Cadeia de Custódia (CPP arts. 158-A a 158-F)
   {
     id: 'cebraspe-pcdf-custodia-01',
-    tipo: 'REAL',
+    tipo: 'ADAPTADA',
+    notaAdaptacao: 'Numeração interna. A atribuição anterior ao item 92 de Agente da PCDF (2021) diverge do caderno.',
     concursoAlvo: ['pcma-investigador'],
     formato: 'CERTO_ERRADO',
     banca: 'CEBRASPE / CESPE',
-    concursoOrigem: 'Polícia Civil do Distrito Federal (PCDF)',
-    cargoOrigem: 'Agente de Polícia',
+    concursoOrigem: 'Treino de cadeia de custódia · numeração interna',
+    cargoOrigem: 'Treino para carreiras policiais',
     ano: 2021,
-    numeroOriginal: 92,
+    numeroOriginal: 1,
     disciplinaId: 'dir-processual-penal',
     disciplinaNome: 'Noções de Direito Processual Penal',
     topicoId: 'cadeia-custodia-provas',
@@ -1761,21 +1792,22 @@ const QUESTOES_BASE_DATA: Questao[] = [
     estrategiaResolucao: 'Lembre-se das 10 etapas (Art. 158-B): começa no RECONHECIMENTO e ISOLAMENTO feitos pelo primeiro agente público.',
     nivelDificuldade: 'Difícil',
     statusLegislacao: 'VIGENTE',
-    fonteOficialUrl: 'https://www.cebraspe.org.br/concursos/pc_df_20_agente',
-    fonteNome: 'Caderno Oficial CEBRASPE - PCDF Agente de Polícia (2021)',
+    fonteOficialUrl: 'https://www.planalto.gov.br/ccivil_03/decreto-lei/del3689compilado.htm',
+    fonteNome: 'Fundamento de estudo · Código de Processo Penal, arts. 158-A a 158-F',
   },
 
-  // 32. CEBRASPE REAL - PCDF 2021 (CERTO/ERRADO) - Processo Penal: Coleta de Vestígios x Descarte
+  // 32. CEBRASPE - PCDF 2021 (CERTO/ERRADO) - Processo Penal: Coleta de Vestígios x Descarte
   {
     id: 'cebraspe-pcdf-custodia-02',
-    tipo: 'REAL',
+    tipo: 'ADAPTADA',
+    notaAdaptacao: 'Numeração interna. A atribuição anterior ao item 94 de Agente da PCDF (2021) diverge do caderno.',
     concursoAlvo: ['pcma-investigador'],
     formato: 'CERTO_ERRADO',
     banca: 'CEBRASPE / CESPE',
-    concursoOrigem: 'Polícia Civil do Distrito Federal (PCDF)',
-    cargoOrigem: 'Agente de Polícia',
+    concursoOrigem: 'Treino de cadeia de custódia · numeração interna',
+    cargoOrigem: 'Treino para carreiras policiais',
     ano: 2021,
-    numeroOriginal: 94,
+    numeroOriginal: 2,
     disciplinaId: 'dir-processual-penal',
     disciplinaNome: 'Noções de Direito Processual Penal',
     topicoId: 'cadeia-custodia-provas',
@@ -1800,14 +1832,15 @@ const QUESTOES_BASE_DATA: Questao[] = [
     estrategiaResolucao: 'Isolar/Preservar = qualquer agente público. Coletar = preferencialmente PERITO OFICIAL.',
     nivelDificuldade: 'Fácil',
     statusLegislacao: 'VIGENTE',
-    fonteOficialUrl: 'https://www.cebraspe.org.br/concursos/pc_df_20_agente',
-    fonteNome: 'Caderno Oficial CEBRASPE - PCDF Agente de Polícia (2021)',
+    fonteOficialUrl: 'https://www.planalto.gov.br/ccivil_03/decreto-lei/del3689compilado.htm',
+    fonteNome: 'Fundamento de estudo · Código de Processo Penal, arts. 158-A a 158-F',
   },
 
-  // 33. CEBRASPE REAL - PRF 2021 (CERTO/ERRADO) - CTB: Pontuação CNH (Lei 14.071/2020)
+  // 33. CEBRASPE - PRF 2021 (CERTO/ERRADO) - CTB: Pontuação CNH (Lei 14.071/2020)
   {
     id: 'cebraspe-prf-ctb-01',
-    tipo: 'REAL',
+    tipo: 'ADAPTADA',
+    notaAdaptacao: ORIGEM_PENDENTE,
     concursoAlvo: ['transito-imperatriz'],
     formato: 'CERTO_ERRADO',
     banca: 'CEBRASPE / CESPE',
@@ -1840,13 +1873,14 @@ const QUESTOES_BASE_DATA: Questao[] = [
     nivelDificuldade: 'Fácil',
     statusLegislacao: 'VIGENTE',
     fonteOficialUrl: 'https://www.cebraspe.org.br/concursos/prf_21',
-    fonteNome: 'Caderno Oficial CEBRASPE - PRF (2021) · Bloco II CTB',
+    fonteNome: 'Referência de treino · CEBRASPE - PRF (2021) · Bloco II CTB',
   },
 
-  // 34. CEBRASPE REAL - PRF 2021 (CERTO/ERRADO) - CTB: Normas de Circulação e Preferência em Rotatória
+  // 34. CEBRASPE - PRF 2021 (CERTO/ERRADO) - CTB: Normas de Circulação e Preferência em Rotatória
   {
     id: 'cebraspe-prf-ctb-02',
-    tipo: 'REAL',
+    tipo: 'ADAPTADA',
+    notaAdaptacao: ORIGEM_PENDENTE,
     concursoAlvo: ['transito-imperatriz'],
     formato: 'CERTO_ERRADO',
     banca: 'CEBRASPE / CESPE',
@@ -1879,13 +1913,14 @@ const QUESTOES_BASE_DATA: Questao[] = [
     nivelDificuldade: 'Fácil',
     statusLegislacao: 'VIGENTE',
     fonteOficialUrl: 'https://www.cebraspe.org.br/concursos/prf_21',
-    fonteNome: 'Caderno Oficial CEBRASPE - PRF (2021) · Bloco II CTB',
+    fonteNome: 'Referência de treino · CEBRASPE - PRF (2021) · Bloco II CTB',
   },
 
-  // 35. FSADU REAL - SETRAN Imperatriz 2019 - CTB: Velocidades Máximas na Ausência de Sinalização (Art. 61)
+  // 35. FSADU - SETRAN Imperatriz 2019 - CTB: Velocidades Máximas na Ausência de Sinalização (Art. 61)
   {
     id: 'fsadu-transito-velocidade-01',
-    tipo: 'REAL',
+    tipo: 'ADAPTADA',
+    notaAdaptacao: ORIGEM_PENDENTE,
     concursoAlvo: ['transito-imperatriz'],
     formato: 'MULTIPLA_ESCOLHA',
     banca: 'FSADU / Sousândrade',
@@ -1922,13 +1957,14 @@ const QUESTOES_BASE_DATA: Questao[] = [
     nivelDificuldade: 'Fácil',
     statusLegislacao: 'VIGENTE',
     fonteOficialUrl: 'https://www.sousandrade.org.br/concursos/imperatriz2019',
-    fonteNome: 'Caderno Oficial FSADU - Agente de Trânsito Imperatriz (2019)',
+    fonteNome: 'Referência de treino · FSADU - Agente de Trânsito Imperatriz (2019)',
   },
 
-  // 36. FSADU REAL - GMI Imperatriz 2019 - Informática: Planilhas (Excel / Calc) e Atalhos
+  // 36. FSADU - GMI Imperatriz 2019 - Informática: Planilhas (Excel / Calc) e Atalhos
   {
     id: 'fsadu-gmi-info-01',
-    tipo: 'REAL',
+    tipo: 'ADAPTADA',
+    notaAdaptacao: ORIGEM_PENDENTE,
     concursoAlvo: ['gmi-imperatriz', 'transito-imperatriz', 'pcma-investigador'],
     formato: 'MULTIPLA_ESCOLHA',
     banca: 'FSADU / Sousândrade',
@@ -1965,13 +2001,14 @@ const QUESTOES_BASE_DATA: Questao[] = [
     nivelDificuldade: 'Fácil',
     statusLegislacao: 'VIGENTE',
     fonteOficialUrl: 'https://www.sousandrade.org.br/concursos/imperatriz2019',
-    fonteNome: 'Caderno Oficial FSADU - Guarda Municipal de Imperatriz (2019)',
+    fonteNome: 'Referência de treino · FSADU - Guarda Municipal de Imperatriz (2019)',
   },
 
-  // 37. FGV REAL - PCMA 2012 - Língua Portuguesa: Reescrita, Semântica e Valores de Conectivos
+  // 37. FGV - PCMA 2012 - Língua Portuguesa: Reescrita, Semântica e Valores de Conectivos
   {
     id: 'fgv-pcma-port-01',
-    tipo: 'REAL',
+    tipo: 'ADAPTADA',
+    notaAdaptacao: ORIGEM_PENDENTE,
     concursoAlvo: ['pcma-investigador', 'gmi-imperatriz', 'transito-imperatriz'],
     formato: 'MULTIPLA_ESCOLHA',
     banca: 'FGV',
@@ -2010,13 +2047,14 @@ const QUESTOES_BASE_DATA: Questao[] = [
     nivelDificuldade: 'Médio',
     statusLegislacao: 'VIGENTE',
     fonteOficialUrl: 'https://conhecimento.fgv.br/concursos/pcma12',
-    fonteNome: 'Caderno Oficial FGV - Polícia Civil do Estado do Maranhão (2012)',
+    fonteNome: 'Referência de treino · FGV - Polícia Civil do Estado do Maranhão (2012)',
   },
 
-  // 38. FGV REAL - PCMA 2012 - Direito Penal: Crimes contra o Patrimônio (Furto x Roubo x Extorsão)
+  // 38. FGV - PCMA 2012 - Direito Penal: Crimes contra o Patrimônio (Furto x Roubo x Extorsão)
   {
     id: 'fgv-pcma-penal-01',
-    tipo: 'REAL',
+    tipo: 'ADAPTADA',
+    notaAdaptacao: 'Cenário atualizado com Pix. ' + ORIGEM_PENDENTE,
     concursoAlvo: ['pcma-investigador', 'gmi-imperatriz'],
     formato: 'MULTIPLA_ESCOLHA',
     banca: 'FGV',
@@ -2075,7 +2113,7 @@ const QUESTOES_BASE_DATA: Questao[] = [
     nivelDificuldade: 'Difícil',
     statusLegislacao: 'VIGENTE',
     fonteOficialUrl: 'https://conhecimento.fgv.br/concursos/pcma12',
-    fonteNome: 'Caderno Oficial FGV - Polícia Civil do Maranhão (adaptada ao PIX / Súmula 96 STJ)',
+    fonteNome: 'Referência de treino · FGV - Polícia Civil do Maranhão (adaptada ao PIX / Súmula 96 STJ)',
   },
 ];
 
@@ -2126,7 +2164,6 @@ const DISCIPLINAS_COMPARTILHADAS_MILITARES = new Set([
   'dir-processual-penal',
   'direitos-humanos',
   'legislacao-especial',
-  'direito-militar',
 ]);
 
 const NOVAS_MILITARES_IDS = [
@@ -2168,6 +2205,15 @@ function hashDeterministico(str: string): number {
   return Math.abs(h);
 }
 
+const TOPICOS_PENAIS_TRANSITO = new Set([
+  'teoria-do-crime-tripartite',
+  'teoria-crime-elementos',
+  'teoria-crime-excludentes',
+  'crimes-contra-administracao-publica',
+  'crimes-administracao-publica',
+  'crimes-adm-publica',
+]);
+
 function enriquecerQuestao(q: Questao): Questao {
   const canon = DISCIPLINA_CANONICA[q.disciplinaId];
   const disciplinaId = canon ? canon.id : q.disciplinaId;
@@ -2194,6 +2240,14 @@ function enriquecerQuestao(q: Questao): Questao {
   }
 
   const alvoSet = new Set(q.concursoAlvo);
+  if (disciplinaId === 'direito-militar' && alvoSet.has('pmma-soldado')) {
+    alvoSet.add('cfo-pmma');
+    alvoSet.add('cbmma-soldado');
+  }
+  // Núcleo penal transversal previsto na expansão de Trânsito Nacional.
+  if (disciplinaId === 'dir-penal' && TOPICOS_PENAIS_TRANSITO.has(q.topicoId)) {
+    alvoSet.add('transito-nacional');
+  }
   if (DISCIPLINAS_COMPARTILHADAS_PCTO.has(disciplinaId)) {
     alvoSet.add('pcto-investigador');
   }
@@ -2240,14 +2294,12 @@ function enriquecerQuestao(q: Questao): Questao {
     (!justificativaAlternativas || Object.keys(justificativaAlternativas).length === 0)
   ) {
     const mapa: Record<string, string> = {};
-    const conceitoResumo = (q.conceitoChave || topicoNome).trim();
+    // Em comandos negativos a resposta pedida pode ser uma afirmação falsa.
     for (const alt of q.alternativas) {
-      const trechoAlt = alt.texto.trim().slice(0, 140);
-      if (alt.letra === q.gabaritoOficial) {
-        mapa[alt.letra] = `CORRETA. "${trechoAlt}" aplica corretamente o entendimento vigente sobre ${conceitoResumo}.`;
-      } else {
-        mapa[alt.letra] = `INCORRETA. A alternativa erra ao afirmar "${trechoAlt}", contrariando o fundamento central de ${conceitoResumo} (${disciplinaNome}).`;
-      }
+      const trecho = alt.texto.trim().slice(0, 140);
+      mapa[alt.letra] = alt.letra === q.gabaritoOficial
+        ? `Resposta ao comando: “${trecho}”. Confira a fundamentação sobre ${topicoNome}.`
+        : `“${trecho}” não atende ao comando. Compare com a opção ${q.gabaritoOficial} usando este fundamento: ${q.conceitoChave || topicoNome}.`;
     }
     justificativaAlternativas = mapa;
   }
@@ -2255,9 +2307,12 @@ function enriquecerQuestao(q: Questao): Questao {
   return {
     ...q,
     banca: padronizarBancaExibicao(q.banca),
+    fonteNome: q.fonteOficialUrl.includes('academia.org.br/nossa-lingua/busca-no-vocabulario')
+      ? 'Consulta ortográfica complementar · Vocabulário da Academia Brasileira de Letras'
+      : q.fonteNome,
     disciplinaId,
     disciplinaNome,
-    concursoAlvo,
+    concursoAlvo: ALVOS_EXPLICITOS.has(q.id) ? q.concursoAlvo : concursoAlvo,
     explicacao,
     justificativaAlternativas,
     estrategiaResolucao,
@@ -2284,6 +2339,3 @@ export const QUESTOES_DATA: Questao[] = aplicarVinculoMatrizNacional(
     ...gerarBancoQuestoesMassivo(IDS_CURADOS, ENUNCIADOS_CURADOS),
   ].map(enriquecerQuestao)
 );
-
-
-

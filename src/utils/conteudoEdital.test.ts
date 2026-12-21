@@ -1,0 +1,149 @@
+import assert from 'node:assert/strict';
+import test from 'node:test';
+import { PERFIS_BANCAS, resolverPerfilBanca } from '../data/bancasPerfil';
+import { CONCURSOS_DATA } from '../data/concursos';
+import { DIPLOMAS_LEI_SECA } from '../data/leiSecaData';
+import { PROVAS_INVENTARIO } from '../data/provasInventario';
+import { QUESTOES_DATA } from '../data/questoes';
+import { TEORIA_COMPLETA_DATA } from '../data/teoriaCompleta';
+import type { TentativaRegistro } from '../types';
+import type { MapaEditalVerticalizado } from '../types/autonomy';
+import {
+  calcularDominioDisciplinasEdital,
+  calcularProximosPassosEdital,
+  calcularRaioXBanca,
+  questaoPertenceABanca,
+} from './bancaEditalIntelligence';
+import { gerarCamadasDidaticasTopico } from './didaticaDiscursivaEngine';
+import {
+  calcularEstatisticasEditalVerticalizado,
+  gerarChaveSubitemEdital,
+  indexarTreinoEdital,
+  resolverLinksTopicoEdital,
+  resolverTreinoEdital,
+  topicosTeoriaDoEdital,
+} from './editalLinks';
+import { enriquecerTopicoTeoria } from './teoriaEnrichment';
+
+function conferirBuscaLei({ leiSecaDiplomaId, leiSecaBusca }: {
+  leiSecaDiplomaId?: string;
+  leiSecaBusca?: string;
+}) {
+  if (!leiSecaBusca) return;
+  const diploma = DIPLOMAS_LEI_SECA.find((d) => d.id === leiSecaDiplomaId);
+  assert.ok(diploma?.artigos.some((artigo) =>
+    [artigo.numero, artigo.epigrafe, artigo.texto, artigo.topicoRelacionado]
+      .some((texto) => texto.toLowerCase().includes(leiSecaBusca.toLowerCase()))
+  ), `${leiSecaDiplomaId} / ${leiSecaBusca}`);
+}
+
+test('cada filtro do edital encontra treino na carreira e o primeiro erro entra no domínio e na prioridade', () => {
+  for (const concurso of CONCURSOS_DATA) {
+    const indice = indexarTreinoEdital(concurso.id, QUESTOES_DATA);
+    const aulas = topicosTeoriaDoEdital(concurso);
+    assert.ok(aulas.size > 0, concurso.id);
+    for (const disciplina of concurso.disciplinas) {
+      for (const topico of disciplina.topicos) {
+        const links = resolverLinksTopicoEdital(concurso.id, disciplina.id, topico);
+        assert.ok(aulas.get(links.teoriaModuloId)?.has(links.teoriaTopicoId!), topico.id);
+        conferirBuscaLei(links);
+        const treino = resolverTreinoEdital(indice, topico.id, links.questoesDisciplinaId, links.teoriaTopicoId);
+        assert.ok(treino, `${concurso.id}/${topico.id}`);
+        const questao = QUESTOES_DATA.find((q) => q.disciplinaId === treino.disciplinaId
+          && q.concursoAlvo.includes(concurso.id) && (!treino.busca || q.topicoNome === treino.busca));
+        assert.ok(questao, topico.id);
+        if (topico.id === 'prf-geo-fronteiras') {
+          assert.equal(questao.topicoId, 'prf-geopolitica-direitos-rodovias');
+        }
+        if (topico !== disciplina.topicos[0]) continue;
+        const tentativa = { questaoId: questao.id, acertou: false } as TentativaRegistro;
+        const dominio = calcularDominioDisciplinasEdital(concurso, [questao], [tentativa]);
+        assert.equal(dominio[disciplina.id].resolvidas, 1, disciplina.id);
+        assert.equal(dominio[disciplina.id].taxaAcerto, 0, disciplina.id);
+        const passos = calcularProximosPassosEdital(concurso, {}, dominio, Infinity);
+        assert.equal(passos.find((p) => p.topicoId === topico.id)?.taxaAcertoDisciplina, 0, topico.id);
+      }
+    }
+  }
+  assert.equal(resolverTreinoEdital(new Map(), 'sem-topico', 'sem-disciplina'), undefined);
+});
+
+test('PCMA com teoria e questões praticadas mostra 40% no checklist e nos próximos passos', () => {
+  const pcma = CONCURSOS_DATA.find((c) => c.id === 'pcma-investigador')!;
+  const mapa: MapaEditalVerticalizado = {};
+  for (const disciplina of pcma.disciplinas) {
+    for (const topico of disciplina.topicos) {
+      topico.subitens.forEach((_, i) => {
+        mapa[gerarChaveSubitemEdital(pcma.id, topico.id, i)] = {
+          teoria: true, questoes: true, leiSeca: false, revisao1: false, revisao2: false,
+        };
+      });
+    }
+  }
+  const stats = calcularEstatisticasEditalVerticalizado(pcma, mapa);
+  assert.equal(stats.subitensCompletos, stats.totalSubitens);
+  assert.equal(stats.percentualGeral, 40);
+  const passos = calcularProximosPassosEdital(pcma, mapa, {}, Infinity);
+  assert.ok(passos.length);
+  for (const passo of passos) {
+    assert.equal(passo.percentualChecklist, 40);
+    assert.equal(passo.acaoRecomendada, passo.leiSecaDiplomaId ? 'leiSeca' : 'teoria');
+  }
+});
+
+test('teoria abre destinos válidos e a aula de banco relacional compara SQL', () => {
+  const modulo = TEORIA_COMPLETA_DATA.find((m) => m.id === 'ti-avancada-pf')!;
+  const sql = modulo.topicos.find((t) => t.id === 'ti-pf-bd-sql-acid')!;
+  const camadas = gerarCamadasDidaticasTopico(modulo.id, enriquecerTopicoTeoria(modulo, sql));
+  assert.deepEqual(camadas.quadroNaoConfunda.map((q) => [q.conceitoA, q.conceitoB]),
+    [['WHERE', 'HAVING'], ['INNER JOIN', 'LEFT JOIN']]);
+  for (const materia of TEORIA_COMPLETA_DATA) {
+    for (const topico of materia.topicos) conferirBuscaLei(enriquecerTopicoTeoria(materia, topico));
+  }
+  const semTreino = enriquecerTopicoTeoria({ ...modulo, id: 'sem-modulo' }, {
+    ...sql, id: 'sem-aula', questoesDisciplinaId: undefined, questoesRelacionadasIds: [],
+  });
+  assert.deepEqual(semTreino.questoesRelacionadasIds, []);
+  assert.notEqual(semTreino.questoesDisciplinaId, 'portugues');
+});
+
+test('banco ativo preserva o treino e separa atribuições contestadas do inventário', () => {
+  assert.equal(QUESTOES_DATA.length, 16287);
+  assert.equal(QUESTOES_DATA.filter((q) => q.tipo === 'REAL').length, 0);
+  for (const [id, numero] of [['01', '92'], ['02', '94']]) {
+    const q = QUESTOES_DATA.find((item) => item.id === 'cebraspe-pcdf-custodia-' + id)!;
+    assert.equal(q.tipo, 'ADAPTADA');
+    assert.ok(q.notaAdaptacao?.includes(numero));
+    assert.doesNotMatch(q.concursoOrigem, /PCDF/);
+    assert.notEqual(q.numeroOriginal, Number(numero));
+  }
+  const pix = QUESTOES_DATA.find((q) => q.id === 'fgv-pcma-penal-01')!;
+  assert.equal(pix.tipo, 'ADAPTADA');
+  assert.match(pix.notaAdaptacao!, /Pix/);
+  const lep = QUESTOES_DATA.find((q) => q.id === 'lac-lep-org-02')!;
+  assert.match(lep.justificativaAlternativas!.C, /Não são a exceção/);
+  assert.ok(!QUESTOES_DATA.some((q) => /MRPR/.test(q.fonteNome) && /academia.org/.test(q.fonteOficialUrl)));
+  for (const prova of PROVAS_INVENTARIO) {
+    assert.equal(prova.quantidadeQuestoesAnalisadas + prova.quantidadePendentes, prova.quantidadeQuestoes);
+    assert.match(prova.observacoes, /catálogo/);
+  }
+});
+
+test('bancas têm filtros sem sobreposição e distinguem treino, recortes e ausência de amostra', () => {
+  assert.equal(resolverPerfilBanca('fab'), 'depens');
+  assert.equal(resolverPerfilBanca('exercito'), 'decex');
+  assert.equal(resolverPerfilBanca('ibade'), undefined);
+  const bancas = Object.keys(PERFIS_BANCAS);
+  for (const nome of new Set(QUESTOES_DATA.map((q) => q.banca))) {
+    const q = QUESTOES_DATA.find((item) => item.banca === nome)!;
+    assert.equal(bancas.filter((id) => questaoPertenceABanca(q, id)).length, 1, nome);
+  }
+  const base = { ...QUESTOES_DATA[0], banca: 'CEBRASPE' };
+  const raio = calcularRaioXBanca('cebraspe', [
+    { ...base, id: 'real-adaptada', tipo: 'ADAPTADA' },
+    { ...base, id: 'recorte-importado', tipo: 'REAL' },
+  ], []);
+  assert.equal(raio.questoesReaisOficiais, 0);
+  assert.match(raio.vereditoTatico, /composição do treino/);
+  assert.match(calcularRaioXBanca('marinha', [], []).vereditoTatico, /Sem questões/);
+});

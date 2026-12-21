@@ -42,7 +42,7 @@ export type BancaPerfilKey =
   | 'iades'
   | 'consulplan';
 
-export const PERFIS_BANCAS: Record<BancaPerfilKey, PerfilBanca> = {
+const PERFIS_CADASTRADOS: Record<BancaPerfilKey, PerfilBanca> = {
   cebraspe: {
     id: 'cebraspe',
     nome: 'Centro Brasileiro de Pesquisa em Avaliação e Seleção e de Promoção de Eventos',
@@ -215,14 +215,14 @@ export const PERFIS_BANCAS: Record<BancaPerfilKey, PerfilBanca> = {
     recomendaçõesTempo:
       'Ritmo objetivo de 2m10s por questão; faça blocos de 25 questões marcando apenas as que deixarem dúvida real.',
     perfilEspecificoSeguranca:
-      'Na PMCE, cobra exaustivamente o Estatuto CE (Lei 13.729/06), Código Disciplinar CE (Lei 13.407/03 — atento à Lei 13.967/19!), Criminologia e História/Geografia do Ceará.',
+      'Na PMCE, cobra exaustivamente o Estatuto CE (Lei 13.729/06), Código Disciplinar CE (Lei 13.407/03 — atento à ADI 6.595!), Criminologia e História/Geografia do Ceará.',
     estruturaDistratores: [
       {
         mecanismo: 'Inversão de Competência e Sanção Disciplinar',
         incidenciaAmostra: '38% das questões de Legislação Militar',
         descricao: 'Atribui competência disciplinar de oficial superior a autoridade diversa ou troca classificação de transgressão leve/média/grave.',
-        exemploReal: 'Afirmar que prisão administrativa disciplinar continua autorizada para PMs após a Lei Federal nº 13.967/2019.',
-        comoIdentificar: 'Memorize as vedações da Lei 13.967/19 e a tabela comparativa de transgressões e autoridades.',
+        exemploReal: 'Afirmar que o STF confirmou a vedação federal de prisão disciplinar na ADI 6.595.',
+        comoIdentificar: 'A ação foi procedente e a lei federal foi invalidada. Verifique o regime estadual.',
       },
       {
         mecanismo: 'Detalhe de Morfossintaxe Oculto',
@@ -747,3 +747,22 @@ export const PERFIS_BANCAS: Record<BancaPerfilKey, PerfilBanca> = {
     ],
   },
 };
+
+// Mantém as estimativas legadas separadas do que pode ser apresentado como frequência medida.
+export const PERFIS_BANCAS = Object.fromEntries(
+  Object.entries(PERFIS_CADASTRADOS).map(([id, perfil]) => [id, {
+    ...perfil,
+    incidenciaSituacoesHipoteticas: `Referência qualitativa · ${perfil.incidenciaSituacoesHipoteticas.split(' (~')[0]}`,
+    estruturaDistratores: perfil.estruturaDistratores.map((item) => ({
+      ...item,
+      incidenciaAmostra: 'Sem amostra validada',
+    })),
+  }])
+) as Record<BancaPerfilKey, PerfilBanca>;
+
+export function resolverPerfilBanca(id: string): BancaPerfilKey | undefined {
+  const chave = id.toLowerCase().trim();
+  if (chave === 'exercito') return 'decex';
+  if (chave === 'fab') return 'depens';
+  return Object.hasOwn(PERFIS_BANCAS, chave) ? chave as BancaPerfilKey : undefined;
+}

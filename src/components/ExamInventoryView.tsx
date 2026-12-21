@@ -11,15 +11,15 @@ export const ExamInventoryView: React.FC = () => {
     <div className="space-y-6">
       <div className="border-b border-slate-200 pb-4 dark:border-[#1b1b22]">
         <div className="flex items-center gap-2 text-xs text-slate-500 mb-1 dark:text-[#9898a6]">
-          <span>Pesquisa Documental Histórica (15 Anos)</span>
+          <span>Pesquisa documental</span>
           <span aria-hidden="true">·</span>
-          <span>Fontes Oficiais Verificadas</span>
+          <span>Referências para consulta</span>
         </div>
         <h1 className="text-2xl font-bold tracking-tight text-slate-900 dark:text-[#e6e6eb]">
-          Inventário Verificável de Provas e Gabaritos
+          Catálogo de provas e gabaritos
         </h1>
         <p className="text-xs text-slate-600 mt-1 max-w-3xl dark:text-[#b4b4c2]">
-          Registro de cadernos oficiais de provas, editais e gabaritos definitivos para PF, PRF, PCMA, PMMA, Polícia Penal (SEAP-MA / DEPEN), Guarda Municipal de Imperatriz, SETRAN-ITZ e DETRANs nacionais. Clique em qualquer caderno para abri-lo diretamente no Simulado Interativo.
+          Confira o caderno e o gabarito definitivo no portal da banca. O treino usa o banco da plataforma e não reproduz a prova original.
         </p>
       </div>
 
@@ -30,14 +30,14 @@ export const ExamInventoryView: React.FC = () => {
           <span className="text-2xl font-bold text-slate-900 tabular-nums dark:text-[#e6e6eb]">
             {PROVAS_INVENTARIO.length}
           </span>
-          <span className="text-[11px] text-slate-500 block mt-0.5 dark:text-[#9898a6]">10 grandes bancas oficiais</span>
+          <span className="text-[11px] text-slate-500 block mt-0.5 dark:text-[#9898a6]">{new Set(PROVAS_INVENTARIO.map(p => normalizarNomeBanca(p.banca))).size} bancas no catálogo</span>
         </div>
         <div className="bg-white border border-slate-200 rounded-xl p-4 dark:bg-[#0b0b0f] dark:border-[#1b1b22]">
           <span className="text-xs text-slate-500 block dark:text-[#9898a6]">Questões Analisadas</span>
           <span className="text-2xl font-bold text-emerald-700 tabular-nums dark:text-emerald-300">
             {PROVAS_INVENTARIO.reduce((acc, p) => acc + p.quantidadeQuestoesAnalisadas, 0)}
           </span>
-          <span className="text-[11px] text-slate-500 block mt-0.5 dark:text-[#9898a6]">Com gabarito e fundamento</span>
+          <span className="text-[11px] text-slate-500 block mt-0.5 dark:text-[#9898a6]">Conforme registros do catálogo</span>
         </div>
         <div className="bg-white border border-slate-200 rounded-xl p-4 dark:bg-[#0b0b0f] dark:border-[#1b1b22]">
           <span className="text-xs text-slate-500 block dark:text-[#9898a6]">Itens Anulados/Alterados</span>
@@ -47,11 +47,11 @@ export const ExamInventoryView: React.FC = () => {
           <span className="text-[11px] text-slate-500 block mt-0.5 dark:text-[#9898a6]">Mapeados nas bancas</span>
         </div>
         <div className="bg-white border border-slate-200 rounded-xl p-4 dark:bg-[#0b0b0f] dark:border-[#1b1b22]">
-          <span className="text-xs text-slate-500 block dark:text-[#9898a6]">Última Auditoria</span>
+          <span className="text-xs text-slate-500 block dark:text-[#9898a6]">Questões nos cadernos</span>
           <span className="text-base font-semibold text-slate-900 mt-1 block dark:text-[#e6e6eb]">
-            25/10/2026
+            {PROVAS_INVENTARIO.reduce((total, p) => total + p.quantidadeQuestoes, 0).toLocaleString('pt-BR')}
           </span>
-          <span className="text-[11px] text-slate-500 block mt-0.5 dark:text-[#9898a6]">Fontes primárias ativas</span>
+          <span className="text-[11px] text-slate-500 block mt-0.5 dark:text-[#9898a6]">Não equivale a itens disponíveis para treino</span>
         </div>
       </div>
 
@@ -84,7 +84,7 @@ export const ExamInventoryView: React.FC = () => {
                     <div className="mt-3 bg-amber-50/70 border border-amber-200/80 rounded-lg p-3 text-xs text-amber-900 space-y-1 dark:bg-amber-400/10 dark:border-amber-400/35 dark:text-[#facc15]">
                       <div className="font-semibold flex items-center gap-1.5 text-amber-800 dark:text-[#facc15]">
                         <AlertTriangle className="w-3.5 h-3.5" />
-                        Histórico Oficial de Recursos e Retificações:
+                        Recursos e retificações cadastrados:
                       </div>
                       {prova.anulacoesIdentificadas.map((anul, i) => (
                         <p key={i} className="text-amber-800 dark:text-[#facc15]">· Anulação: {anul}</p>
@@ -122,13 +122,13 @@ export const ExamInventoryView: React.FC = () => {
                     onClick={() =>
                       abrirSimuladoComPreset({
                         banca: bancaNormalizada,
-                        tituloCustom: `${prova.instituicao} · ${prova.cargo} (${prova.ano})`,
+                        tituloCustom: `Treino por banca · ${prova.banca}`,
                       })
                     }
                     className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold text-white bg-orange-600 hover:bg-orange-700 rounded-lg transition-colors whitespace-nowrap cursor-pointer"
                   >
                     <Play className="w-3.5 h-3.5" />
-                    <span>Abrir no Simulado Interativo</span>
+                    <span>Configurar treino por banca</span>
                   </button>
 
                   {/* Links para Caderno e Gabaritos */}
@@ -139,7 +139,7 @@ export const ExamInventoryView: React.FC = () => {
                       rel="noopener noreferrer"
                       className="inline-flex items-center gap-1 text-blue-600 hover:text-blue-800 hover:underline dark:text-[#facc15]"
                     >
-                      Caderno de Provas Original <ExternalLink className="w-3 h-3" />
+                      Consultar prova <ExternalLink className="w-3 h-3" />
                     </a>
                     <a
                       href={prova.linkGabaritoDefinitivo}
@@ -147,7 +147,7 @@ export const ExamInventoryView: React.FC = () => {
                       rel="noopener noreferrer"
                       className="inline-flex items-center gap-1 text-blue-600 hover:text-blue-800 hover:underline dark:text-[#facc15]"
                     >
-                      Gabarito Definitivo Oficial <ExternalLink className="w-3 h-3" />
+                      Consultar gabarito <ExternalLink className="w-3 h-3" />
                     </a>
                   </div>
                 </div>

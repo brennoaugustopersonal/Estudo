@@ -185,53 +185,73 @@ const QUADROS_POR_AREA: Record<string, QuadroComparativoItem[]> = {
         'Custo é o gasto ligado diretamente à produção/prestação do serviço; Despesa refere-se aos gastos administrativos ou comerciais para gerar receita.',
     },
   ],
-  geral: [
+  sql: [
     {
-      conceitoA: 'Regra Geral do Tópico',
-      conceitoB: 'Exceção Expressa',
-      diferencaChave:
-        'Bancas de alto nível raramente cobram apenas a definição pura: elas testam se você reconhece os limites e exceções que invertem o gabarito.',
+      conceitoA: 'WHERE',
+      conceitoB: 'HAVING',
+      diferencaChave: 'WHERE filtra linhas antes do agrupamento. HAVING filtra grupos e permite condições como COUNT(*) > 1.',
     },
     {
-      conceitoA: 'Termo Restritivo ("somente", "sempre")',
-      conceitoB: 'Termo Relativo ("em regra", "salvo")',
-      diferencaChave:
-        'Advérbios absolutistas tendem a invalidar assertivas quando há exceção prevista; expressões de ressalva geralmente preservam a correção.',
+      conceitoA: 'INNER JOIN',
+      conceitoB: 'LEFT JOIN',
+      diferencaChave: 'INNER JOIN exige correspondência. LEFT JOIN preserva também as linhas da esquerda sem par, com NULL nas colunas da direita.',
     },
   ],
 };
 
-function detectarAreaModulo(moduloId: string, titulo: string): string {
-  const texto = `${moduloId} ${titulo}`
-    .normalize('NFD')
-    .replace(/[\u0300-\u036f]/g, '')
-    .toLowerCase();
+// Um módulo reúne assuntos diferentes. Só use comparações cujo tema aparece na aula.
+function montarQuadro(topico: TopicoTeoriaItem, ponto: string, alerta: string): QuadroComparativoItem[] {
+  const titulo = topico.titulo.toLowerCase();
+  if (/\bsql\b/.test(titulo)) return QUADROS_POR_AREA.sql;
 
-  if (texto.includes('portugues') || texto.includes('gramatica') || texto.includes('crase')) return 'portugues';
-  if (texto.includes('constitucional')) return 'constitucional';
-  if (texto.includes('administrativo')) return 'administrativo';
-  if (texto.includes('penal') || texto.includes('processo') || texto.includes('criminal')) return 'penal';
-  if (texto.includes('geografia') || texto.includes('historia') || texto.includes('geopolitica') || texto.includes('educacao fisica'))
-    return 'geral';
-  if (texto.includes('fisica') || texto.includes('cinematica') || texto.includes('dinamica') || texto.includes('mecanica'))
-    return 'fisica';
-  if (texto.includes('transito') || texto.includes('ctb') || texto.includes('contran') || texto.includes('rodoviaria'))
-    return 'transito';
-  if (texto.includes('contabilidade') || texto.includes('balanco') || texto.includes('patrimonio'))
-    return 'contabilidade';
-  if (texto.includes('raciocinio') || texto.includes('logico') || texto.includes('matematica')) return 'rlm';
-  if (texto.includes('informatica') || texto.includes('ti-') || texto.includes('seguranca-da-informacao'))
-    return 'informatica';
-  if (texto.includes('militar') || texto.includes('estatuto') || texto.includes('esa') || texto.includes('eear'))
-    return 'militar';
-  return 'geral';
+  const temas: [RegExp, QuadroComparativoItem][] = [
+    [/complemento nominal|adjunto adnominal/, QUADROS_POR_AREA.portugues[0]],
+    [/crase/, QUADROS_POR_AREA.portugues[1]],
+    [/direitos fundamentais|direitos sociais/, QUADROS_POR_AREA.constitucional[0]],
+    [/competências legislativas/, QUADROS_POR_AREA.constitucional[1]],
+    [/atos administrativos/, QUADROS_POR_AREA.administrativo[0]],
+    [/organização administrativa|descentralização/, QUADROS_POR_AREA.administrativo[1]],
+    [/teoria do crime|dolo eventual/, QUADROS_POR_AREA.penal[0]],
+    [/flagrante/, QUADROS_POR_AREA.penal[1]],
+    [/\bcondicional\b|de morgan/, QUADROS_POR_AREA.rlm[0]],
+    [/\bcondicional\b|de morgan/, QUADROS_POR_AREA.rlm[1]],
+    [/phishing|malware|ransomware/, QUADROS_POR_AREA.informatica[0]],
+    [/assinatura digital|integridade/, QUADROS_POR_AREA.informatica[1]],
+    [/hierarquia militar/, QUADROS_POR_AREA.militar[0]],
+    [/crimes militares/, QUADROS_POR_AREA.militar[1]],
+    [/cinemática/, QUADROS_POR_AREA.fisica[0]],
+    [/\bdinâmica\b|leis de newton/, QUADROS_POR_AREA.fisica[1]],
+    [/penalidades de trânsito|medidas administrativas/, QUADROS_POR_AREA.transito[0]],
+    [/estacionamento/, QUADROS_POR_AREA.transito[1]],
+    [/regime de competência/, QUADROS_POR_AREA.contabilidade[0]],
+    [/custos/, QUADROS_POR_AREA.contabilidade[1]],
+  ];
+  const quadro = temas.filter(([padrao]) => padrao.test(titulo)).map(([, item]) => item);
+  for (const par of topico.pegadinhasComparadas ?? []) {
+    if (quadro.length >= 2) break;
+    quadro.push({
+      conceitoA: 'Referência',
+      conceitoB: 'Armadilha',
+      diferencaChave: `${par.certo} Atenção ao erro: ${par.pegadinha}`,
+    });
+  }
+  if (!quadro.length) {
+    quadro.push({ conceitoA: 'Ponto de estudo', conceitoB: 'Erro a evitar', diferencaChave: `${ponto} Atenção: ${alerta}` });
+  }
+  if (quadro.length === 1) {
+    quadro.push({
+      conceitoA: 'Comando',
+      conceitoB: 'Resposta',
+      diferencaChave: `Ao revisar “${topico.titulo}”, confira se a questão pede a afirmação correta ou a exceção. ${topico.dicasProva?.[1] || topico.subtitulo}`,
+    });
+  }
+  return quadro;
 }
 
 export function gerarCamadasDidaticasTopico(
-  moduloId: string,
+  _moduloId: string,
   topico: TopicoTeoriaItem
 ): CamadasDidaticasTopico {
-  const area = detectarAreaModulo(moduloId, topico.titulo);
   const resumoBase = (topico.resumoDoutrinario || topico.subtitulo || topico.titulo).trim();
   const primeiroPonto =
     topico.dicasProva?.[0] ||
@@ -248,7 +268,7 @@ export function gerarCamadasDidaticasTopico(
     (resumoBase.length > 220 ? `${resumoBase.slice(0, 217).trim()}...` : resumoBase)
   ).trim();
 
-  const analogiaCotidiano = `Pense em "${topico.titulo}" como um protocolo operacional com regra-base e exceções claras: primeiro fixe o núcleo (${primeiroPonto.slice(0, 130)}${primeiroPonto.length > 130 ? '...' : ''}), e depois teste cada alternativa perguntando se ela respeita os limites previstos na norma.`;
+  const analogiaCotidiano = `Pense em "${topico.titulo}" como um protocolo operacional com regra-base e exceções claras: primeiro fixe o núcleo (${primeiroPonto.slice(0, 130)}${primeiroPonto.length > 130 ? '...' : ''}), e depois teste cada alternativa perguntando se ela respeita os limites previstos no assunto estudado.`;
 
   const passoAPassoAplicado: PassoAplicacaoPratica[] = [
     {
@@ -269,7 +289,7 @@ export function gerarCamadasDidaticasTopico(
     {
       passo: 4,
       titulo: 'Elimine distratores e valide o gabarito',
-      acao: 'Descarte alternativas com premissa certa + conclusão errada; confirme a opção coerente com a letra vigente e jurisprudência.',
+      acao: 'Descarte alternativas com premissa certa + conclusão errada; confirme a opção coerente com os fundamentos deste tópico.',
     },
   ];
 
@@ -283,7 +303,7 @@ export function gerarCamadasDidaticasTopico(
     resumoUmaFrase,
     analogiaCotidiano,
     sinalAlertaProva: primeiraPegadinha,
-    quadroNaoConfunda: QUADROS_POR_AREA[area] || QUADROS_POR_AREA.administrativo,
+    quadroNaoConfunda: montarQuadro(topico, primeiroPonto, primeiraPegadinha),
     passoAPassoAplicado,
     checklistMemorizacao,
   };

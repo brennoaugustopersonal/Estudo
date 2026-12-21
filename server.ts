@@ -8,6 +8,7 @@ import fs from 'fs';
 import { Type } from '@google/genai';
 import {
   consultarTierAssinaturaFirestoreViaRest,
+  consultarAssinaturaFirestore,
   extrairAtualizacaoAssinaturaStripe,
   resolverUrlBaseAppSeguro,
   sincronizarAssinaturaFirestoreViaRest,
@@ -139,6 +140,10 @@ app.post(
           try {
             const resultado = await sincronizarAssinaturaFirestoreViaRest(atualizacao, firestoreConfig);
             synced = resultado.synced;
+            if (resultado.uid) cacheTierUsuarioIA.delete(resultado.uid);
+            if (resultado.reason === 'uid_not_found' || resultado.reason === 'missing_email_for_create') {
+              return res.status(503).json({ error: 'Aguardando vínculo do pagamento com a conta.' });
+            }
           } catch (err: any) {
             console.error('Falha ao sincronizar webhook Stripe no Firestore:', err?.message || err);
             return res.status(500).json({ error: 'Falha temporária ao sincronizar assinatura.' });
@@ -448,7 +453,7 @@ app.post('/api/provas/pesquisar-recortar', exigirUsuarioAutenticado, limitarRota
     if (!iaCfg.geminiApiKey) {
       return res.status(503).json({
         error:
-          'A pesquisa online de provas oficiais exige GEMINI_API_KEY com Google Search Grounding para validar fontes reais. Você ainda pode montar simulados com o Catálogo Oficial completo ou usar o Recortador Manual de Caderno.',
+          'A pesquisa online está indisponível. Use o banco local ou cole as questões no recortador manual.',
       });
     }
 
@@ -529,34 +534,20 @@ REGRAS ESTRITAS:
       .map((q: any, idx: number) => {
         const discNome = String(q.disciplinaNome || disciplina);
         const topNome = String(q.topicoNome || discNome);
-        const alternativas = q.alternativas.map((a: any) => ({
-          letra: String(a.letra || '').toUpperCase().slice(0, 1),
+        const alternativas = q.alternativas.filter(Boolean).map((a: any) => ({
+          letra: String(a.letra || '').trim().toUpperCase(),
           texto: String(a.texto || '').trim(),
         }));
         const letrasValidas = alternativas.map((a: any) => a.letra);
-        const gabRaw = String(q.gabaritoOficial || '').toUpperCase().slice(0, 1);
-        const gabaritoOficial = letrasValidas.includes(gabRaw) ? gabRaw : letrasValidas[0];
+        if (alternativas.length < 2 || new Set(letrasValidas).size !== letrasValidas.length ||
+            alternativas.some((a: any) => !/^[A-E]$/.test(a.letra) || !a.texto)) return null;
+        const gabRaw = String(q.gabaritoOficial || '').trim().toUpperCase();
+        const gabaritoOficial = letrasValidas.includes(gabRaw) ? gabRaw : '';
 
         return {
           id: `web-${slug(banca)}-${ano}-${idx + 1}-${timestamp}`,
-          tipo: 'REAL',
-          concursoAlvo: [
-            'pcma-investigador',
-            'pcto-investigador',
-            'gmi-imperatriz',
-            'transito-imperatriz',
-            'transito-nacional',
-            'detran-sutran',
-            'pmma-soldado',
-            'cfo-pmma',
-            'cbmma-soldado',
-            'pmto-soldado',
-            'pmpi-soldado',
-            'pmce-soldado',
-            'policia-penal',
-            'pf-agente',
-            'tec-enfermagem-imperatriz',
-          ],
+          tipo: 'ADAPTADA',
+          concursoAlvo: [slug(sanitizarTextoCurto(body.concursoAlvo, 'pcma-investigador', 120))],
           formato: alternativas.length === 2 && letrasValidas.includes('C') && letrasValidas.includes('E') ? 'CERTO_ERRADO' : 'MULTIPLA_ESCOLHA',
           banca: String(banca),
           concursoOrigem: String(orgao),
@@ -571,19 +562,19 @@ REGRAS ESTRITAS:
           enunciado: String(q.enunciado),
           alternativas,
           gabaritoOficial,
-          explicacao: String(q.explicacao || 'Questão pesquisada e comentada com base no edital oficial.'),
+          explicacao: `Pesquisa por IA sem conferência documental. ${String(q.explicacao || 'Confira a resposta na fonte de origem.')}`,
           justificativaAlternativas: sanitizarMapaStringServidor(q.justificativaAlternativas, 600),
           conceitoChave: String(q.conceitoChave || topNome),
           padraoCobranca: `Recorte pesquisado no padrão ${banca} (${ano}).`,
-          padraoErroExplorado: 'Distratores originais da banca examinadora.',
+          padraoErroExplorado: 'Compare as alternativas com o enunciado.',
           armadilhaIdentificada: String(q.armadilhaIdentificada || 'Atenção à literalidade legal e aos comandos de exceção.'),
           estrategiaResolucao: String(q.estrategiaResolucao || 'Elimine as alternativas incompatíveis com a norma vigente.'),
           nivelDificuldade: ['Fácil', 'Médio', 'Difícil'].includes(q.nivelDificuldade) ? q.nivelDificuldade : 'Médio',
           statusLegislacao: 'VIGENTE',
-          fonteOficialUrl: sources[0]?.url || 'https://www.cebraspe.org.br',
-          fonteNome: String(q.fonteNome || `${orgao} · ${banca} (${ano})`),
+          fonteOficialUrl: '',
+          fonteNome: `Treino por IA · ${orgao} · ${banca} (${ano})`,
         };
-      });
+      }).filter(Boolean).slice(0, qtdSegura);
 
     return res.json({
       resumoPesquisa: parsed.resumoPesquisa || `Recorte estruturado para ${orgao} (${banca}, ${ano}).`,
@@ -893,9 +884,28 @@ app.post('/api/billing/checkout', limitarRotasBilling, async (req: Request, res:
       });
     }
 
+    const config = obterConfigFirestoreAdmin();
+    if (!config || !process.env.STRIPE_WEBHOOK_SECRET) {
+      return res.status(503).json({ error: 'Pagamento indisponível. Tente novamente em alguns minutos.' });
+    }
+    const assinatura = await consultarAssinaturaFirestore(uid, config);
+    if (!assinatura) {
+      return res.status(409).json({ error: 'Cadastro ainda não sincronizado. Atualize a página antes de pagar.' });
+    }
+    if (assinatura.gatewaySubscriptionId?.stringValue && assinatura.status?.stringValue === 'active'
+      && Date.parse(assinatura.accessUntil?.timestampValue ?? '') > Date.now()) {
+      return res.status(409).json({ error: 'Você já tem assinatura recorrente. Gerencie-a em Minha Conta.' });
+    }
     const baseUrl = resolverUrlBaseApp(req);
     const params = new URLSearchParams();
-    params.set('customer_email', email);
+    const cliente = assinatura.gatewayCustomerId?.stringValue;
+    if (cliente) {
+      params.set('customer', cliente);
+      params.set('customer_update[name]', 'auto');
+      params.set('customer_update[address]', 'auto');
+    } else {
+      params.set('customer_email', email);
+    }
     params.set('client_reference_id', uid || email);
     params.set('success_url', `${baseUrl}/?checkout=sucesso&session_id={CHECKOUT_SESSION_ID}`);
     params.set('cancel_url', `${baseUrl}/?checkout=cancelado`);
@@ -921,6 +931,7 @@ app.post('/api/billing/checkout', limitarRotasBilling, async (req: Request, res:
 
     if (billingType === 'PIX') {
       params.set('mode', 'payment');
+      if (!cliente) params.set('customer_creation', 'always');
       params.set('allowed_payment_method_types[0]', 'pix');
       params.set('payment_method_options[pix][expires_after_seconds]', '3600');
     } else {
@@ -1002,16 +1013,14 @@ app.post('/api/billing/portal', limitarRotasBilling, async (req: Request, res: R
       });
     }
 
-    const busca = await fetch(
-      `https://api.stripe.com/v1/customers?email=${encodeURIComponent(tokenUser.email)}&limit=1`,
-      { headers: { Authorization: `Bearer ${stripeSecretKey}` } }
-    );
-    const buscaJson = (await busca.json()) as { data?: { id?: string }[] };
-    const customerId = buscaJson?.data?.[0]?.id;
+    const config = obterConfigFirestoreAdmin();
+    if (!config) return res.status(503).json({ error: 'Consulta de assinatura indisponível.' });
+    const assinatura = await consultarAssinaturaFirestore(tokenUser.uid, config);
+    const customerId = assinatura?.gatewayCustomerId?.stringValue;
 
-    if (!customerId) {
+    if (!customerId || !/^cus_[a-zA-Z0-9_]+$/.test(customerId)) {
       return res.status(404).json({
-        error: 'Ainda não encontramos faturas vinculadas a este e-mail na Stripe.',
+        error: 'Ainda não encontramos faturas vinculadas a esta conta.',
       });
     }
 
@@ -1078,16 +1087,7 @@ app.get('/api/billing/session-status', limitarRotasBilling, async (req: Request,
       return res.status(404).json({ error: 'Sessão de pagamento não encontrada.' });
     }
 
-    const pertencePorEmail =
-      tokenUser.emailVerified &&
-      (data.metadata?.email?.toLowerCase() === tokenUser.email ||
-        data.customer_email?.toLowerCase() === tokenUser.email ||
-        data.customer_details?.email?.toLowerCase() === tokenUser.email);
-
-    const pertenceAoUsuario =
-      data.metadata?.uid === tokenUser.uid ||
-      data.client_reference_id === tokenUser.uid ||
-      pertencePorEmail;
+    const pertenceAoUsuario = (data.metadata?.uid || data.client_reference_id) === tokenUser.uid;
 
     if (!pertenceAoUsuario) {
       return res.status(403).json({ error: 'Sessão de pagamento não pertence ao usuário autenticado.' });

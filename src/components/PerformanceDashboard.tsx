@@ -26,13 +26,90 @@ import {
 } from 'lucide-react';
 import { MedalIcon } from './MedalIcon';
 import { MetasSemanaisCard } from './MetasSemanaisCard';
-import { DIPLOMAS_LEI_SECA } from '../data/leiSecaData';
-import { CADERNOS_COMPLETOS_DATA } from '../data/cadernosLongosData';
+import type { resumoPainel } from '../utils/resumoPainel';
+import { prepararPacoteOffline, type PacoteOffline } from '../utils/pacotesOffline';
 import { gerarCronogramaSemanalAdaptativo } from '../utils/cronogramaEngine';
 import { avaliarDesempenhoTAF } from '../utils/tafEngine';
 import { calcularEstatisticasEditalVerticalizado } from '../utils/editalLinks';
 import { NIVEIS_DEFINICAO } from '../utils/gamification';
-import { PerformanceChartsSection } from './PerformanceChartsSection';
+
+declare const __RESUMO_PAINEL__: typeof resumoPainel;
+
+const PerformanceChartsSection = React.lazy(() =>
+  import('./PerformanceChartsSection').then(({ PerformanceChartsSection }) => ({ default: PerformanceChartsSection }))
+);
+
+function GraficosAoRolar(props: React.ComponentProps<typeof PerformanceChartsSection>) {
+  const secao = React.useRef<HTMLDivElement>(null);
+  const [visivel, setVisivel] = useState(false);
+  useEffect(() => {
+    if (!secao.current || typeof IntersectionObserver === 'undefined') {
+      setVisivel(true);
+      return;
+    }
+    const observador = new IntersectionObserver(([entrada]) => {
+      if (entrada.isIntersecting) {
+        setVisivel(true);
+        observador.disconnect();
+      }
+    }, { rootMargin: '200px' });
+    observador.observe(secao.current);
+    return () => observador.disconnect();
+  }, []);
+
+  return (
+    <div ref={secao} className="min-h-52">
+      {visivel && (
+        <React.Suspense fallback={<p role="status">Carregando gráficos…</p>}>
+          <PerformanceChartsSection {...props} />
+        </React.Suspense>
+      )}
+    </div>
+  );
+}
+
+function PacotesOffline() {
+  const [ativo, setAtivo] = useState<PacoteOffline | null>(null);
+  const [aviso, setAviso] = useState('');
+
+  async function preparar(pacote: PacoteOffline) {
+    if (!navigator.serviceWorker.controller) {
+      setAviso('A instalação ainda está em andamento. Recarregue a página e tente novamente.');
+      return;
+    }
+    setAtivo(pacote);
+    setAviso('Preparando arquivos…');
+    try {
+      await prepararPacoteOffline(pacote);
+      setAviso(`${pacote === 'estudo' ? 'Módulos baixados' : 'Imagens baixadas'}. Mantenha esta sessão aberta para estudar sem conexão.`);
+    } catch {
+      setAviso('Não foi possível concluir. Verifique a conexão e o espaço disponível e tente novamente.');
+    } finally {
+      setAtivo(null);
+    }
+  }
+
+  return (
+    <details className="rounded-xl border border-slate-200 bg-white p-4 text-xs text-slate-700">
+      <summary className="font-semibold cursor-pointer">Preparar esta sessão para estudar sem conexão</summary>
+      <p className="mt-2">Baixe os módulos e, para questões com figuras, as imagens. Ao reabrir ou atualizar o aplicativo, você precisará de internet para validar seu acesso.</p>
+      <div className="flex flex-wrap items-center gap-2 mt-2">
+        {(['estudo', 'provas'] as const).map((pacote) => (
+          <button
+            key={pacote}
+            type="button"
+            disabled={ativo !== null}
+            onClick={() => preparar(pacote)}
+            className="rounded-lg border border-slate-300 px-3 py-2 font-semibold cursor-pointer disabled:opacity-60"
+          >
+            {pacote === 'estudo' ? 'Baixar módulos de estudo' : 'Baixar imagens das provas'}
+          </button>
+        ))}
+        <span role="status">{aviso}</span>
+      </div>
+    </details>
+  );
+}
 
 export const PerformanceDashboard: React.FC = () => {
   const {
@@ -119,19 +196,19 @@ export const PerformanceDashboard: React.FC = () => {
   });
 
   const resumoAutonomia = useMemo(() => {
-    const diplomasCarreira = DIPLOMAS_LEI_SECA.filter((d) =>
+    const { diplomas, cadernos } = __RESUMO_PAINEL__;
+    const diplomasCarreira = diplomas.filter((d) =>
       d.concursosAlvo.includes(concursoAtivo.id)
     );
     const totalArtigosCarreira = diplomasCarreira.reduce((acc, d) => acc + d.artigos.length, 0);
     const lidosSet = new Set(progressoLeiSeca.artigosLidos);
     const artigosLidosCarreira = diplomasCarreira.reduce(
-      (acc, d) => acc + d.artigos.filter((a) => lidosSet.has(a.id)).length,
+      (acc, d) => acc + d.artigos.filter((id) => lidosSet.has(id)).length,
       0
     );
 
     const cadernoCarreira =
-      CADERNOS_COMPLETOS_DATA.find((c) => c.concursoId === concursoAtivo.id) ||
-      CADERNOS_COMPLETOS_DATA[0];
+      cadernos.find((c) => c.concursoId === concursoAtivo.id) || cadernos[0];
 
     const discursivasCarreira = historicoDiscursivas.filter(
       (h) => h.concursoId === concursoAtivo.id
@@ -147,7 +224,7 @@ export const PerformanceDashboard: React.FC = () => {
       progressoLeiSeca,
     });
     const hoje = new Date();
-    const hojeIso = hoje.toISOString().split('T')[0];
+    const hojeIso = cronograma.datasPorDia[hoje.getDay()];
     const blocosHoje = cronograma.blocosPorDia[hoje.getDay()] || [];
     const concluidosHojeSet = new Set(estadoCronograma.blocosConcluidosPorData[hojeIso] || []);
     const blocosHojeTotal = blocosHoje.length;
@@ -242,7 +319,7 @@ export const PerformanceDashboard: React.FC = () => {
   const handleConfirmarReset = () => {
     reiniciarProgresso();
     setModalResetAberto(false);
-    setMensagemSucesso('Histórico e progresso local reiniciados com sucesso.');
+    setMensagemSucesso('Progresso local zerado. A nuvem será atualizada na sincronização.');
     setTimeout(() => setMensagemSucesso(''), 4000);
   };
 
@@ -344,6 +421,8 @@ export const PerformanceDashboard: React.FC = () => {
         </button>
       </div>
 
+      {import.meta.env.PROD && 'serviceWorker' in navigator && <PacotesOffline />}
+
       {/* Central de Preparação Autônoma (5 Pilares) */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
         <button
@@ -397,7 +476,7 @@ export const PerformanceDashboard: React.FC = () => {
           </div>
           <div className="text-xs font-bold text-slate-900">Caderno Longo Split-Screen</div>
           <div className="text-[11px] text-slate-500 mt-1 truncate">
-            {resumoAutonomia.cadernoCarreira.banca} · {resumoAutonomia.cadernoCarreira.questoes.length} itens
+            {resumoAutonomia.cadernoCarreira.banca} · {resumoAutonomia.cadernoCarreira.totalItens} itens
           </div>
         </button>
 
@@ -556,7 +635,7 @@ export const PerformanceDashboard: React.FC = () => {
       </div>
 
       {/* Seção 1.5: Gráficos de Evolução Temporal (Recharts) */}
-      <PerformanceChartsSection
+      <GraficosAoRolar
         tentativas={tentativas}
         onIrParaQuestoes={() => setAbaAtiva('questoes')}
       />
@@ -977,10 +1056,10 @@ export const PerformanceDashboard: React.FC = () => {
         >
           <div className="bg-white rounded-xl border border-slate-200 max-w-md w-full p-6 space-y-4 shadow-xl">
             <h3 id="modal-reset-title" className="font-bold text-slate-900 text-base">
-              Zerar Progresso Local?
+              Zerar progresso em todos os aparelhos?
             </h3>
             <p className="text-xs text-slate-600 leading-relaxed">
-              Esta ação apaga seu histórico de tentativas, fila SM-2, anotações pessoais, XP, medalhas e recortes salvos neste navegador. Recomendamos exportar um backup antes.
+              A sincronização zerará o resumo na nuvem, tentativas, revisões, XP e medalhas em todos os aparelhos. Neste navegador, apagará também notas de questões, recortes, discursivas, cronograma e TAF. Exporte um backup antes.
             </p>
             <div className="flex items-center justify-end gap-2 text-xs pt-2">
               <button

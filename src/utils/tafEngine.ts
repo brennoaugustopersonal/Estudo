@@ -1,6 +1,7 @@
 import { ConcursoId } from '../types';
 import {
   ExercicioTAF,
+  ModalidadeTAF,
   RegistroTesteTAF,
   SexoTAF,
   TabelaTAFCarreira,
@@ -9,8 +10,13 @@ import { TABELAS_TAF_CARREIRAS } from '../data/tafData';
 
 export type StatusExercicioTAF = 'APTO' | 'QUASE_LA' | 'ABAIXO_MINIMO' | 'SEM_REGISTRO';
 
+export interface ExercicioTAFResolvido extends ExercicioTAF {
+  sexo: SexoTAF;
+  modalidade: ModalidadeTAF;
+}
+
 export interface ResultadoExercicioTAF {
-  exercicio: ExercicioTAF;
+  exercicio: ExercicioTAFResolvido;
   minimoExigido: number;
   referenciaMaxima: number;
   ultimoValor: number | null;
@@ -29,27 +35,65 @@ export interface PlanoSemanaTAF {
 }
 
 export function obterTabelaTAF(concursoId: ConcursoId): TabelaTAFCarreira {
+  const tabela = TABELAS_TAF_CARREIRAS.find(t => t.concursoId === concursoId);
+  if (!tabela) throw new Error('Carreira sem tabela de treino TAF.');
+  return tabela;
+}
+
+export function resolverExercicioTAF(ex: ExercicioTAF, sexo: SexoTAF): ExercicioTAFResolvido {
+  // O catálogo distingue barras mistas das barras dinâmicas para ambos os sexos (ESA e EsPCEx).
+  const barraMista = ex.id.endsWith('-barra') && ex.unidade === 'REPETICOES' && ex.unidadeLabel.includes('seg');
+  if (barraMista) {
+    const estatica = sexo === 'FEMININO';
+    return {
+      ...ex,
+      sexo,
+      nome: estatica ? 'Barra fixa — suspensão isométrica' : 'Barra fixa — flexão dinâmica',
+      modalidade: estatica ? 'ISOMETRIA' : 'DINAMICA',
+      unidade: estatica ? 'SEGUNDOS' : 'REPETICOES',
+      unidadeLabel: estatica ? 'segundos' : 'repetições',
+    };
+  }
+  if (ex.unidade === 'SEGUNDOS') {
+    return { ...ex, sexo, modalidade: ex.menorMelhor ? 'TEMPO' : 'ISOMETRIA' };
+  }
+  return { ...ex, sexo, modalidade: ex.unidade === 'REPETICOES' ? 'DINAMICA' : 'DISTANCIA' };
+}
+
+export function valorTAFValido(valor: number, ex: ExercicioTAF): boolean {
+  if (!Number.isFinite(valor) || valor <= 0 || valor > 100000) return false;
+  return ex.unidade === 'REPETICOES' ? Number.isInteger(valor) : Number(valor.toFixed(2)) === valor;
+}
+
+export function marcaTAFCompativel(
+  marca: { sexo?: unknown; unidade?: unknown; modalidade?: unknown; valor: number },
+  ex: ExercicioTAFResolvido
+): boolean {
   return (
-    TABELAS_TAF_CARREIRAS.find((t) => t.concursoId === concursoId) || TABELAS_TAF_CARREIRAS[0]
+    (marca.sexo === 'MASCULINO' || marca.sexo === 'FEMININO') &&
+    marca.sexo === ex.sexo &&
+    marca.unidade === ex.unidade &&
+    marca.modalidade === ex.modalidade &&
+    valorTAFValido(marca.valor, ex)
   );
 }
 
 export function formatarValorTAF(valor: number, exercicio: ExercicioTAF): string {
   if (exercicio.unidade === 'SEGUNDOS' && valor >= 120) {
     const mins = Math.floor(valor / 60);
-    const secs = Math.round(valor % 60);
-    return `${mins}m${String(secs).padStart(2, '0')}s (${valor}s)`;
+    const secs = (valor % 60).toLocaleString('pt-BR', { minimumIntegerDigits: 2, maximumFractionDigits: 2 });
+    return `${mins}m${secs}s (${valor.toLocaleString('pt-BR')}s)`;
   }
   if (exercicio.unidade === 'SEGUNDOS') {
-    return `${Number(valor.toFixed(1))}s`;
+    return `${valor.toLocaleString('pt-BR')}s`;
   }
   if (exercicio.unidade === 'METROS') {
-    return `${Math.round(valor).toLocaleString('pt-BR')} m`;
+    return `${valor.toLocaleString('pt-BR')} m`;
   }
   if (exercicio.unidade === 'CENTIMETROS') {
-    return `${Math.round(valor)} cm`;
+    return `${valor.toLocaleString('pt-BR')} cm`;
   }
-  return `${Math.round(valor)} reps/s`;
+  return `${valor} rep.`;
 }
 
 export function avaliarDesempenhoTAF(params: {
@@ -66,15 +110,17 @@ export function avaliarDesempenhoTAF(params: {
   const { concursoId, sexo, registros } = params;
   const tabela = obterTabelaTAF(concursoId);
 
-  const resultados: ResultadoExercicioTAF[] = tabela.exercicios.map((ex) => {
+  const resultados: ResultadoExercicioTAF[] = tabela.exercicios.map((original) => {
+    const ex = resolverExercicioTAF(original, sexo);
     const minimoExigido = sexo === 'MASCULINO' ? ex.minimoMasculino : ex.minimoFeminino;
     const referenciaMaxima = sexo === 'MASCULINO' ? ex.maximoMasculino : ex.maximoFeminino;
 
-    const historicoEx = registros
-      .filter((r) => r.concursoId === concursoId && r.exercicioId === ex.id)
-      .sort((a, b) => b.dataIso.localeCompare(a.dataIso));
-
-    const ultimo = historicoEx[0];
+    // O contexto insere a marca mais nova no início. Preserve a primeira em caso de empate.
+    let ultimo: RegistroTesteTAF | undefined;
+    for (const r of registros) {
+      if (r.concursoId !== concursoId || r.exercicioId !== ex.id || !marcaTAFCompativel(r, ex)) continue;
+      if (!ultimo || r.dataIso > ultimo.dataIso) ultimo = r;
+    }
     if (!ultimo) {
       return {
         exercicio: ex,
@@ -85,7 +131,7 @@ export function avaliarDesempenhoTAF(params: {
         status: 'SEM_REGISTRO',
         percentualMeta: 0,
         diferencaParaMinimo: null,
-        mensagemDiferenca: `Meta mínima: ${formatarValorTAF(minimoExigido, ex)}`,
+        mensagemDiferenca: `${ex.menorMelhor ? 'Tempo máximo' : 'Meta mínima'}: ${formatarValorTAF(minimoExigido, ex)}`,
       };
     }
 
@@ -97,8 +143,8 @@ export function avaliarDesempenhoTAF(params: {
 
     if (ex.menorMelhor) {
       // Menor tempo é melhor (ex: Natação 50m <= 41s ou Corrida 2400m <= 720s)
-      diferencaParaMinimo = Math.round((minimoExigido - val) * 10) / 10;
-      percentualMeta = val > 0 ? Math.min(120, Math.round((minimoExigido / val) * 100)) : 0;
+      diferencaParaMinimo = Number((minimoExigido - val).toFixed(2));
+      percentualMeta = Math.min(120, Math.round((minimoExigido / val) * 100));
 
       if (val <= minimoExigido) {
         status = 'APTO';
@@ -111,11 +157,11 @@ export function avaliarDesempenhoTAF(params: {
         mensagemDiferenca = `Falta reduzir ${Math.abs(diferencaParaMinimo)}s para atingir o mínimo`;
       } else {
         status = 'ABAIXO_MINIMO';
-        mensagemDiferenca = `Déficit de ${Math.abs(diferencaParaMinimo)}s acima do limite eliminatório`;
+        mensagemDiferenca = `Déficit de ${Math.abs(diferencaParaMinimo)}s acima da referência`;
       }
     } else {
       // Maior valor é melhor (ex: Barra >= 3, Corrida 12m >= 2200m)
-      diferencaParaMinimo = Math.round((val - minimoExigido) * 10) / 10;
+      diferencaParaMinimo = Number((val - minimoExigido).toFixed(2));
       percentualMeta =
         minimoExigido > 0 ? Math.min(120, Math.round((val / minimoExigido) * 100)) : 0;
 
@@ -141,7 +187,7 @@ export function avaliarDesempenhoTAF(params: {
       ultimoValor: val,
       ultimaDataIso: ultimo.dataIso,
       status,
-      percentualMeta,
+      percentualMeta: status === 'APTO' ? percentualMeta : Math.min(99, percentualMeta),
       diferencaParaMinimo,
       mensagemDiferenca,
     };
@@ -237,7 +283,7 @@ export function gerarPlanoCondicionamento8Semanas(tabela: TabelaTAFCarreira): Pl
     },
     {
       semana: 7,
-      fase: 'Simulado Geral Oficial',
+      fase: 'Simulado Geral de Treino',
       foco: 'Reproduzir horário, vestimenta, ordem dos testes e critérios eliminatórios.',
       sessoes: [
         'Simulado TAF integral cronometrado (gravar vídeo para checar técnica válida)',

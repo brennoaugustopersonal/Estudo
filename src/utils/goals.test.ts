@@ -58,6 +58,14 @@ test('calcularSequenciaDiasAtivos calculates streak accurately', () => {
   assert.strictEqual(calcularSequenciaDiasAtivos(new Set(), hoje), 0);
 });
 
+test('boas-vindas, TAF e bônus não contam como aulas', () => {
+  const data = '2026-12-20T14:00:00Z';
+  const historicoXP = ['Boas-vindas ao MetaConcursos', 'Teste Físico TAF registrado', 'Meta Diária Concluída: 2', 'Conclusão da Lição: Direito'].map(
+    descricao => ({ id: descricao, descricao, origem: 'LICAO' as const, pontosXP: 50, data })
+  );
+  assert.equal(calcularProgressoMetasSemanais({ historicoXP, tentativas: [], dataReferencia: new Date(data) }).licoesHoje, 1);
+});
+
 test('calcularProgressoMetasSemanais aggregates questions and lessons correctly', () => {
   const refDate = new Date(2026, 9, 25); // 2026-10-25
   const hojeStr = '2026-10-25';
