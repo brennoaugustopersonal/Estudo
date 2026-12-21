@@ -59,6 +59,9 @@ import { consumirEstadoNavegacaoRecarregado, registrarEstadoNavegacao } from '..
 import { chaveAluno } from '../utils/studentStorage';
 import { prepararBackup } from '../utils/restoreBackup';
 import { vinculos } from '../utils/versoesQuestoes';
+import { carregarProvasReais } from '../utils/carregarProvasReais';
+import { ordenarPorRelevancia } from '../utils/ordemQuestoes';
+import type { BancoProvasReais } from '../utils/provasReais';
 import {
   LIMITE_LICOES_SYNC,
   LIMITE_SIMULADOS_RECENTES_SYNC,
@@ -79,6 +82,9 @@ export interface SimuladoPreset {
   tituloCustom?: string;
   iniciarAutomaticamente?: boolean;
   cadernoCompletoId?: string;
+  /** Tempo, desconto por erro e questões de uma prova oficial. */
+  minutos?: number;
+  penalidade?: number;
 }
 
 export interface TeoriaPreset {
@@ -92,6 +98,12 @@ export interface QuestoesPreset {
   banca?: string;
   questaoId?: string;
   busca?: string;
+  tipo?: 'REAL' | 'ADAPTADA' | 'INEDITA';
+  /** Caderno oficial: mostra só as questões daquela prova. */
+  provaId?: string;
+  /** Tópicos do banco que compõem o treino e o nome exibido no filtro. */
+  topicosIds?: string[];
+  topicoNome?: string;
 }
 
 export interface LeiSecaPreset {
@@ -243,6 +255,10 @@ interface AppContextType {
   questoesRecortadas: Questao[];
   todasQuestoes: Questao[];
   bancoQuestoesCarregando: boolean;
+  provasReais: BancoProvasReais | null;
+  erroProvasReais: boolean;
+  recarregarProvasReais: () => void;
+  mapaQuestoes: Map<string, Questao>;
   adicionarQuestoesRecortadas: (novas: Questao[]) => void;
   removerQuestaoRecortada: (id: string) => void;
   simuladoPreset: SimuladoPreset | null;
@@ -320,6 +336,8 @@ function recuperarSimuladoPreset(valor: unknown): SimuladoPreset | null {
   };
   if (bruto.formato === 'TODOS' || bruto.formato === 'MULTIPLA_ESCOLHA' || bruto.formato === 'CERTO_ERRADO') preset.formato = bruto.formato;
   if (typeof bruto.iniciarAutomaticamente === 'boolean') preset.iniciarAutomaticamente = bruto.iniciarAutomaticamente;
+  if (typeof bruto.minutos === 'number') preset.minutos = bruto.minutos;
+  if (typeof bruto.penalidade === 'number') preset.penalidade = bruto.penalidade;
   if (Array.isArray(bruto.questoesCustom)) preset.questoesCustom = bruto.questoesCustom as Questao[];
   return Object.values(preset).some((v) => v !== undefined) ? preset : null;
 }
@@ -339,7 +357,11 @@ function recuperarQuestoesPreset(valor: unknown): QuestoesPreset | null {
     banca: textoOpcional(bruto.banca),
     questaoId: textoOpcional(bruto.questaoId),
     busca: textoOpcional(bruto.busca),
+    topicoNome: textoOpcional(bruto.topicoNome),
+    provaId: textoOpcional(bruto.provaId),
   };
+  if (bruto.tipo === 'REAL' || bruto.tipo === 'ADAPTADA' || bruto.tipo === 'INEDITA') preset.tipo = bruto.tipo;
+  if (Array.isArray(bruto.topicosIds)) preset.topicosIds = bruto.topicosIds.filter((id): id is string => typeof id === 'string');
   return Object.values(preset).some(Boolean) ? preset : null;
 }
 
@@ -352,6 +374,8 @@ function recuperarLeiSecaPreset(valor: unknown): LeiSecaPreset | null {
   };
   return Object.values(preset).some(Boolean) ? preset : null;
 }
+
+const ESPERA_PROVAS_MS = 6000;
 
 export const AppProvider: React.FC<{ children: React.ReactNode; uid: string }> = ({ children, uid }) => {
   const STORAGE_KEY = chaveAluno(uid, 'dados');
@@ -415,6 +439,8 @@ export const AppProvider: React.FC<{ children: React.ReactNode; uid: string }> =
   const [leiSecaPreset, setLeiSecaPreset] = useState<LeiSecaPreset | null>(leiSecaPresetInicial);
   const [questoesBase, setQuestoesBase] = useState<Questao[]>([]);
   const [bancoQuestoesCarregando, setBancoQuestoesCarregando] = useState(true);
+  const [provasReais, setProvasReais] = useState<BancoProvasReais | null>(null);
+  const [erroProvasReais, setErroProvasReais] = useState(false);
   const [erroPersistencia, setErroPersistencia] = useState<string | null>(null);
   const [hidratado, setHidratado] = useState(false);
   const [versao, setVersao] = useState({ geracao: '', geracaoBase: '', substituirResumo: false });
@@ -439,22 +465,49 @@ export const AppProvider: React.FC<{ children: React.ReactNode; uid: string }> =
     });
   }, [abaAtiva, concursoAtivoId, simuladoPreset, teoriaPreset, questoesPreset, leiSecaPreset, questaoFocadaId]);
 
+  const carregarOficiais = React.useCallback(async () => {
+    setErroProvasReais(false);
+    try {
+      return await carregarProvasReais();
+    } catch (erro) {
+      console.error('Erro ao carregar as provas oficiais:', erro);
+      setErroProvasReais(true);
+      return null;
+    }
+  }, []);
+  const recarregarProvasReais = React.useCallback(() => {
+    void carregarOficiais().then((provas) => provas && setProvasReais(provas));
+  }, [carregarOficiais]);
+
   useEffect(() => {
     let ativo = true;
-    import('../data/questoes')
-      .then((modulo) => {
-        if (ativo) setQuestoesBase(modulo.QUESTOES_DATA);
-      })
-      .catch((erro) => {
+    const oficiais = carregarOficiais();
+    void (async () => {
+      let treino: Questao[] = [];
+      try {
+        treino = (await import('../data/questoes')).QUESTOES_DATA;
+      } catch (erro) {
         console.error('Erro ao carregar banco local de questões:', erro);
-      })
-      .finally(() => {
-        if (ativo) setBancoQuestoesCarregando(false);
-      });
+      }
+      // As duas fontes entram juntas para a lista não mudar durante o estudo.
+      // Em conexão lenta, o treino abre antes e as provas entram quando chegarem.
+      const provas = await Promise.race([
+        oficiais,
+        new Promise<null>((resolve) => window.setTimeout(() => resolve(null), ESPERA_PROVAS_MS)),
+      ]);
+      if (!ativo) return;
+      setQuestoesBase(treino);
+      if (provas) setProvasReais(provas);
+      setBancoQuestoesCarregando(false);
+      if (!provas) {
+        const atrasadas = await oficiais;
+        if (ativo && atrasadas) setProvasReais(atrasadas);
+      }
+    })();
     return () => {
       ativo = false;
     };
-  }, []);
+  }, [carregarOficiais]);
 
   const leituraFalhou = React.useRef(false);
   const alunoNovo = React.useRef(false);
@@ -720,13 +773,22 @@ export const AppProvider: React.FC<{ children: React.ReactNode; uid: string }> =
 
   const concursoAtivo = CONCURSOS_DATA.find((c) => c.id === concursoAtivoId) || CONCURSOS_DATA[0];
   const todasQuestoes = useMemo(
-    () => mesclarQuestoesComRecortes(questoesBase, questoesRecortadas),
-    [questoesBase, questoesRecortadas]
+    () =>
+      mesclarQuestoesComRecortes(
+        ordenarPorRelevancia([...(provasReais?.questoes ?? []), ...questoesBase], concursoAtivo),
+        questoesRecortadas
+      ),
+    [questoesBase, provasReais, questoesRecortadas, concursoAtivo]
   );
-  const mapaQuestoes = useMemo(
-    () => new Map(todasQuestoes.map((q) => [q.id, q])),
-    [todasQuestoes]
-  );
+  const mapaQuestoes = useMemo(() => {
+    const mapa = new Map(todasQuestoes.map((q) => [q.id, q]));
+    // Respostas antigas podem apontar para a cópia da questão em outra prova.
+    provasReais?.apelidos.forEach((atual, antigo) => {
+      const q = mapa.get(atual);
+      if (q && !mapa.has(antigo)) mapa.set(antigo, q);
+    });
+    return mapa;
+  }, [todasQuestoes, provasReais]);
 
   const adicionarQuestoesRecortadas = (novas: Questao[]) => {
     if (!novas.length) return;
@@ -1715,6 +1777,10 @@ export const AppProvider: React.FC<{ children: React.ReactNode; uid: string }> =
         questoesRecortadas,
         todasQuestoes,
         bancoQuestoesCarregando,
+        provasReais,
+        erroProvasReais,
+        recarregarProvasReais,
+        mapaQuestoes,
         adicionarQuestoesRecortadas,
         removerQuestaoRecortada,
         simuladoPreset,

@@ -11,9 +11,10 @@ export function filtrarEstadoDaSessao(
   questoes: Questao[],
   tentativas: TentativaRegistro[],
   estado: FiltroEstadoQuestao,
-  mantidos: string[]
+  mantidos: string[],
+  favoritas: string[] = []
 ) {
-  const filtradas = filtrarQuestoesPorEstadoEstudo(questoes, tentativas, estado);
+  const filtradas = filtrarQuestoesPorEstadoEstudo(questoes, tentativas, estado, favoritas);
   if (!mantidos.length || (estado !== 'NAO_RESOLVIDAS' && estado !== 'ERRADAS_RECENTES')) {
     return filtradas;
   }
@@ -33,7 +34,7 @@ export function criarBuscaQuestoes() {
     return questoes.filter((q) => {
       let texto = indice.get(q);
       if (texto === undefined) {
-        texto = normalizar(`${q.enunciado} ${q.topicoNome} ${q.conceitoChave} ${q.concursoOrigem}`);
+        texto = normalizar(`${q.enunciado} ${q.topicoNome} ${q.assunto ?? ''} ${q.conceitoChave} ${q.concursoOrigem} ${q.cargoOrigem} ${q.ano}`);
         indice.set(q, texto);
       }
       return texto.includes(chave);

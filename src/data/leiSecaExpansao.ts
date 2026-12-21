@@ -192,9 +192,9 @@ export const DIPLOMAS_LEI_SECA_NOVOS: DiplomaLegal[] = [
       {
         id: 'lia-art23-prescricao',
         numero: 'Lei 8.429/92, Art. 23',
-        epigrafe: 'Prescrição Geral (8 anos) e Intercorrente (4 anos)',
+        epigrafe: 'Prescrição Geral (8 anos) e Intercorrente',
         texto:
-          'A ação para a aplicação das sanções previstas nesta Lei prescreve em 8 (oito) anos, contados a partir da ocorrência do fato ou, no caso de infrações permanentes, do dia em que cessou a permanência. Interrompido o prazo prescricional pela instauração do inquérito ou ajuizamento da ação, o prazo recomeça a correr do dia da interrupção, pela metade do prazo previsto no caput (4 anos — prescrição intercorrente).',
+          'A ação para a aplicação das sanções previstas nesta Lei prescreve em 8 (oito) anos, contados a partir da ocorrência do fato ou, no caso de infrações permanentes, do dia em que cessou a permanência. § 5º Interrompida a prescrição, o prazo recomeça a correr do dia da interrupção, pela metade do prazo previsto no caput deste artigo.',
         grifos: [
           {
             trecho: '8 (oito) anos, contados a partir da ocorrência do fato',
@@ -202,12 +202,12 @@ export const DIPLOMAS_LEI_SECA_NOVOS: DiplomaLegal[] = [
             nota: 'A regra antiga era 5 anos após o fim do mandato! Agora são 8 anos contados do FATO.',
           },
           {
-            trecho: 'pela metade do prazo previsto no caput (4 anos',
-            tipo: 'PRAZO',
-            nota: 'Prescrição intercorrente de 4 anos muito cobrada pelo CEBRASPE e pela FGV.',
+            trecho: 'pela metade do prazo previsto no caput deste artigo',
+            tipo: 'PEGADINHA',
+            nota: 'O STF declarou inconstitucional essa redução (ADIs 7.156 e 7.236, julgamento concluído em 1º/7/2026): depois de cada interrupção correm 8 anos, com limite total de 20 anos. Prova anterior a isso cobra 4 anos.',
           },
         ],
-        lacunas: ['8 (oito) anos', 'ocorrência do fato', '4 anos'],
+        lacunas: ['8 (oito) anos', 'ocorrência do fato', 'interrupção'],
         disciplinaId: 'dir-administrativo',
         topicoRelacionado: 'Prescrição na Improbidade',
         incidencia: 'ALTISSIMA',
@@ -345,7 +345,7 @@ export const ARTIGOS_EXPANSAO_POR_DIPLOMA: Record<string, ArtigoLeiSeca[]> = {
         'Matar mulher por razões da condição do sexo feminino: Pena - reclusão, de 20 (vinte) a 40 (quarenta) anos. Considera-se que há razões de condição do sexo feminino quando o crime envolve violência doméstica e familiar ou menosprezo ou discriminação à condição de mulher.',
       grifos: [
         { trecho: 'reclusão, de 20 (vinte) a 40 (quarenta) anos', tipo: 'PEGADINHA', nota: 'A Lei 14.994/2024 REVOGOU a qualificadora do art. 121 (12–30 anos) e criou tipo autônomo no art. 121-A com pena de 20 a 40 anos!' },
-        { trecho: 'violência doméstica e familiar', tipo: 'EXCECAO', nota: 'É crime hediondo, exige 55% de cumprimento para progressão do primário e veda livramento condicional e visita íntima.' },
+        { trecho: 'violência doméstica e familiar', tipo: 'EXCECAO', nota: 'É crime hediondo; o primário só progride com 75% da pena (Lei 15.358/2026; eram 55%), sem livramento condicional nem visita íntima.' },
       ],
       lacunas: ['condição do sexo feminino', '20 (vinte) a 40 (quarenta) anos', 'menosprezo ou discriminação'],
       disciplinaId: 'dir-penal',
@@ -657,14 +657,14 @@ export const ARTIGOS_EXPANSAO_POR_DIPLOMA: Record<string, ArtigoLeiSeca[]> = {
   'lep-lei-7210': [
     {
       id: 'lep-art122-14843',
-      numero: 'LEP, Arts. 112 e 122 (Lei nº 14.843/2024)',
+      numero: 'LEP, Arts. 112 e 122 (redação de 2026)',
       epigrafe: 'Saída Temporária Restrita e Exame Criminológico Obrigatório',
       texto:
-        'A Lei nº 14.843/2024 restringiu a saída temporária para visita à família, mantendo-a apenas para frequência a curso supletivo profissionalizante ou de ensino médio/superior. Ademais, restabeleceu a obrigatoriedade do exame criminológico para progressão de regime, observando-se os percentuais de 16% a 70% do art. 112 (e 55% para feminicídio primário pela Lei 14.994/2024).',
+        'A Lei nº 14.843/2024 restringiu a saída temporária para visita à família, mantendo-a apenas para frequência a curso supletivo profissionalizante ou de ensino médio/superior. Ademais, restabeleceu a obrigatoriedade do exame criminológico para progressão de regime, observando-se as frações do art. 112 na redação das Leis nº 15.358/2026 e nº 15.402/2026: de 1/6 (regra geral) a 85% (reincidente em hediondo com morte), com 75% para o primário condenado por feminicídio.',
       grifos: [
         { trecho: 'exame criminológico para progressão de regime', tipo: 'PEGADINHA', nota: 'A Lei 14.843/2024 acabou com a regra antiga que dispensava o exame criminológico!' },
       ],
-      lacunas: ['14.843/2024', 'exame criminológico', '55%'],
+      lacunas: ['14.843/2024', 'exame criminológico', '75%'],
       disciplinaId: 'execucao-penal',
       topicoRelacionado: 'LEP Atualizada (2024)',
       incidencia: 'ALTISSIMA',

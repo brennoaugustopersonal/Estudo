@@ -9,16 +9,14 @@ export interface PlanoAcaoPedagogico {
 export interface ComentarioPedagogicoEstruturado {
   fundamentacao: string;
   justificativas: { letra: string; texto: string }[];
-  conceitoChave: string;
-  padraoCobranca: string;
-  padraoErroExplorado: string;
-  armadilhaIdentificada: string;
-  estrategiaResolucao: string;
+  /** Só os campos que acrescentam algo ao comentário. */
+  destaques: { rotulo: string; texto: string }[];
+  /** Mudança de lei ou de jurisprudência posterior à prova. */
+  avisoAtualizacao?: string;
   planoAcao?: PlanoAcaoPedagogico;
   fonteNome: string;
   fonteOficialUrl: string;
   tipoProcedencia: Questao['tipo'];
-  completo: boolean;
 }
 
 const PLANOS_POR_TIPO_ERRO: Record<TipoErroClassificacao, PlanoAcaoPedagogico> = {
@@ -75,42 +73,56 @@ export function obterPlanoAcaoTipoErro(
   return tipoErro ? PLANOS_POR_TIPO_ERRO[tipoErro] : undefined;
 }
 
-/**
- * Monta uma explicação completa a partir dos metadados pedagógicos já existentes.
- * Isso evita depender apenas do campo `explicacao`, que em parte do banco é uma síntese curta.
- */
+const chaveTexto = (texto: string) =>
+  texto.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+
+function fundamentacaoOuGabarito(questao: Questao): string {
+  if (questao.explicacao.trim()) return questao.explicacao;
+  const correta = questao.alternativas?.find((a) => a.letra === questao.gabaritoOficial);
+  if (questao.formato === 'CERTO_ERRADO') {
+    return `O gabarito definitivo da banca considera o item ${questao.gabaritoOficial === 'C' ? 'certo' : 'errado'}.`;
+  }
+  return `O gabarito definitivo da banca é a letra ${questao.gabaritoOficial}${correta ? `: “${correta.texto.replace(/[.;]$/, '')}”` : ''}.`;
+}
+
+/** Reúne o comentário da questão sem repetir campos vazios ou iguais. */
 export function montarComentarioPedagogico(
   questao: Questao,
   tipoErro?: TentativaRegistro['tipoErro']
 ): ComentarioPedagogicoEstruturado {
   const justificativas = Object.entries(questao.justificativaAlternativas || {})
+    .filter(([letra, texto]) => letra !== questao.gabaritoOficial && texto.trim())
     .sort(([a], [b]) => a.localeCompare(b))
     .map(([letra, texto]) => ({ letra, texto }));
 
+  const vistos = new Set([chaveTexto(questao.explicacao)]);
+  const destaques = (
+    [
+      ['Guarde isto', questao.conceitoChave],
+      ['Erro que a banca explora', questao.padraoErroExplorado],
+      ['Cuidado com a armadilha', questao.armadilhaIdentificada],
+      ['Como resolver', questao.estrategiaResolucao],
+    ] as const
+  ).flatMap(([rotulo, texto]) => {
+    const chave = chaveTexto(texto || '');
+    if (!chave || vistos.has(chave)) return [];
+    vistos.add(chave);
+    return [{ rotulo, texto }];
+  });
+
   return {
-    fundamentacao: questao.explicacao,
+    fundamentacao: fundamentacaoOuGabarito(questao),
     justificativas,
-    conceitoChave: questao.conceitoChave,
-    padraoCobranca: questao.padraoCobranca,
-    padraoErroExplorado: questao.padraoErroExplorado,
-    armadilhaIdentificada: questao.armadilhaIdentificada,
-    estrategiaResolucao: questao.estrategiaResolucao,
+    destaques,
+    avisoAtualizacao: questao.tipo === 'REAL' ? questao.notaAdaptacao : undefined,
     planoAcao: obterPlanoAcaoTipoErro(tipoErro),
     fonteNome: questao.fonteNome,
     fonteOficialUrl: questao.fonteOficialUrl,
     tipoProcedencia: questao.tipo,
-    completo: Boolean(
-      questao.explicacao &&
-        questao.conceitoChave &&
-        questao.padraoCobranca &&
-        questao.padraoErroExplorado &&
-        questao.armadilhaIdentificada &&
-        questao.estrategiaResolucao
-    ),
   };
 }
 
-/** Métrica simples para impedir regressão silenciosa da qualidade pedagógica mínima. */
+/** Impede regressão silenciosa da qualidade mínima do banco de treino. */
 export function avaliarCoberturaPedagogica(questao: Questao): {
   completa: boolean;
   camposAusentes: string[];

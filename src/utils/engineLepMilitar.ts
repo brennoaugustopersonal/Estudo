@@ -6,35 +6,41 @@ export function gerarQuestoesLepMilitar(): Questao[] {
   let seq = 2500;
   const bancas = ['CEBRASPE / CESPE', 'FGV', 'IBFC', 'FCC', 'FSADU - Fundação Sousândrade', 'VUNESP'];
 
-  // 3A. Art. 112 LEP Progressão (9 perfis × 10 penas × 2 formatos = 180)
-  const perfisLep: { pct: number; inciso: string; perfil: string; vedadoLC: boolean }[] = [
-    { pct: 16, inciso: 'Art. 112, I', perfil: 'apenado PRIMÁRIO por crime cometido SEM violência à pessoa ou grave ameaça', vedadoLC: false },
-    { pct: 20, inciso: 'Art. 112, II', perfil: 'apenado REINCIDENTE em crime cometido SEM violência à pessoa ou grave ameaça', vedadoLC: false },
-    { pct: 25, inciso: 'Art. 112, III', perfil: 'apenado PRIMÁRIO por crime cometido COM violência à pessoa ou grave ameaça (não hediondo)', vedadoLC: false },
-    { pct: 30, inciso: 'Art. 112, IV', perfil: 'apenado REINCIDENTE em crime cometido COM violência à pessoa ou grave ameaça (não hediondo)', vedadoLC: false },
-    { pct: 40, inciso: 'Art. 112, V', perfil: 'apenado PRIMÁRIO por crime hediondo ou equiparado sem resultado morte', vedadoLC: false },
-    { pct: 50, inciso: 'Art. 112, VI', perfil: 'apenado PRIMÁRIO por crime hediondo ou equiparado COM resultado morte (ou comando de ORCRIM p/ hediondo)', vedadoLC: true },
-    { pct: 55, inciso: 'Art. 112, VI-A (Lei 14.994/24)', perfil: 'apenado PRIMÁRIO condenado pelo crime de FEMINICÍDIO (Art. 121-A CP)', vedadoLC: true },
-    { pct: 60, inciso: 'Art. 112, VII', perfil: 'apenado REINCIDENTE específico em crime hediondo ou equiparado sem resultado morte', vedadoLC: false },
-    { pct: 70, inciso: 'Art. 112, VIII', perfil: 'apenado REINCIDENTE específico em crime hediondo ou equiparado COM resultado morte', vedadoLC: true },
+  // 3A. Art. 112 LEP na redação das Leis 15.358/2026 e 15.402/2026 (8 perfis × 10 penas × 2 formatos = 160)
+  const perfisLep: { fator: number; rotulo: string; chave: string; inciso: string; perfil: string; vedadoLC: boolean }[] = [
+    { fator: 1 / 6, rotulo: '1/6', chave: '1-6', inciso: 'Art. 112, caput', perfil: 'apenado PRIMÁRIO por crime cometido SEM violência ou grave ameaça', vedadoLC: false },
+    { fator: 0.2, rotulo: '20%', chave: '20', inciso: 'Art. 112, III', perfil: 'apenado REINCIDENTE em crime cometido SEM violência ou grave ameaça', vedadoLC: false },
+    { fator: 0.25, rotulo: '25%', chave: '25', inciso: 'Art. 112, I', perfil: 'apenado PRIMÁRIO por crime contra o patrimônio cometido COM violência ou grave ameaça (não hediondo)', vedadoLC: false },
+    { fator: 0.3, rotulo: '30%', chave: '30', inciso: 'Art. 112, II', perfil: 'apenado REINCIDENTE em crime contra o patrimônio cometido COM violência ou grave ameaça (não hediondo)', vedadoLC: false },
+    { fator: 0.7, rotulo: '70%', chave: '70', inciso: 'Art. 112, V', perfil: 'apenado PRIMÁRIO por crime hediondo ou equiparado sem resultado morte', vedadoLC: false },
+    { fator: 0.75, rotulo: '75%', chave: '75', inciso: 'Art. 112, VI, "d"', perfil: 'apenado PRIMÁRIO condenado pelo crime de FEMINICÍDIO (Art. 121-A CP)', vedadoLC: true },
+    { fator: 0.8, rotulo: '80%', chave: '80', inciso: 'Art. 112, VII', perfil: 'apenado REINCIDENTE em crime hediondo ou equiparado sem resultado morte', vedadoLC: false },
+    { fator: 0.85, rotulo: '85%', chave: '85', inciso: 'Art. 112, VIII', perfil: 'apenado REINCIDENTE em crime hediondo ou equiparado COM resultado morte', vedadoLC: true },
   ];
   const penasAnos = [4, 5, 6, 8, 10, 12, 15, 20, 25, 30];
 
   const fmtTempo = (totalMeses: number): string => {
-    const anos = Math.floor(totalMeses / 12);
-    const meses = Math.round((totalMeses % 12) * 10) / 10;
-    if (anos === 0) return `${formatarNum(meses, 1)} meses`;
-    if (meses === 0) return `${anos} ano(s)`;
-    return `${anos} ano(s) e ${formatarNum(meses, 1)} mês(es)`;
+    // Mês de 30 dias, como nos cálculos de pena das provas.
+    const totalDias = Math.round(totalMeses * 30);
+    const anos = Math.floor(totalDias / 360);
+    const meses = Math.floor((totalDias % 360) / 30);
+    const dias = totalDias % 30;
+    const partes = [
+      anos ? `${anos} ${anos === 1 ? 'ano' : 'anos'}` : '',
+      meses ? `${meses} ${meses === 1 ? 'mês' : 'meses'}` : '',
+      dias ? `${dias} ${dias === 1 ? 'dia' : 'dias'}` : '',
+    ].filter(Boolean);
+    return partes.length > 1 ? `${partes.slice(0, -1).join(', ')} e ${partes[partes.length - 1]}` : partes[0] || '0 dia';
   };
 
   for (let pi = 0; pi < perfisLep.length; pi++) {
     const perf = perfisLep[pi];
     for (let ai = 0; ai < penasAnos.length; ai++) {
       const pena = penasAnos[ai];
-      const mesesExigidos = Number(((pena * 12 * perf.pct) / 100).toFixed(1));
+      const mesesDe = (x: { fator: number }) => Number((pena * 12 * x.fator).toFixed(1));
+      const mesesExigidos = mesesDe(perf);
       const textoTempo = fmtTempo(mesesExigidos);
-      const outros = perfisLep.filter((x) => x.pct !== perf.pct);
+      const outros = perfisLep.filter((x) => x.chave !== perf.chave);
       const d1 = outros[(pi + ai) % outros.length];
       const d2 = outros[(pi + ai + 2) % outros.length];
       const d3 = outros[(pi + ai + 4) % outros.length];
@@ -42,7 +48,7 @@ export function gerarQuestoesLepMilitar(): Questao[] {
 
       out.push(
         criarMC({
-          id: `eng-lep-prog-mc-${perf.pct}-${pena}`,
+          id: `eng-lep26-prog-mc-${perf.chave}-${pena}`,
           concursoAlvo: ['policia-penal', 'pcma-investigador', 'pf-agente'],
           banca,
           concursoOrigem: `LEP Art. 112 (Progressão) — ${banca}`,
@@ -51,28 +57,28 @@ export function gerarQuestoesLepMilitar(): Questao[] {
           numeroOriginal: ++seq,
           disciplinaId: 'execucao-penal',
           topicoId: 'lep-progressao-remicao',
-          topicoNome: 'Progressão de Regime — Art. 112 da LEP (Pacote Anticrime + Lei 14.994/24)',
-          enunciado: `Um ${perf.perfil} foi condenado à pena definitiva de ${pena} anos de reclusão. Considerando apenas o requisito objetivo do Art. 112 da LEP (sem remição ou falta grave), qual o percentual mínimo e o tempo exato de cumprimento para progressão de regime?`,
-          corretaTexto: `${perf.pct}% da pena (${textoTempo}) — ${perf.inciso}${perf.vedadoLC ? ', vedado o livramento condicional' : ''}.`,
-          corretaJust: `${perf.pct}% de ${pena} anos (${pena * 12} meses) = ${mesesExigidos} meses (${textoTempo}) — ${perf.inciso}.`,
+          topicoNome: 'Progressão de Regime — Art. 112 da LEP (redação de 2026)',
+          enunciado: `Um ${perf.perfil} foi condenado à pena definitiva de ${pena} anos de reclusão por fato praticado em junho de 2026. Considerando apenas o requisito objetivo do Art. 112 da LEP (sem remição ou falta grave), qual a fração mínima e o tempo de cumprimento exigidos para a primeira progressão de regime?`,
+          corretaTexto: `${perf.rotulo} da pena (${textoTempo}) — ${perf.inciso}${perf.vedadoLC ? ', vedado o livramento condicional' : ''}.`,
+          corretaJust: `${perf.rotulo} de ${pena} anos (${pena * 12} meses) = ${mesesExigidos} meses (${textoTempo}) — ${perf.inciso}.`,
           distratores: [d1, d2, d3].map((d) => ({
-            texto: `${d.pct}% da pena (${fmtTempo(Number(((pena * 12 * d.pct) / 100).toFixed(1)))}) — ${d.inciso}.`,
-            just: `${d.pct}% aplica-se a: ${d.perfil}.`,
+            texto: `${d.rotulo} da pena (${fmtTempo(mesesDe(d))}) — ${d.inciso}.`,
+            just: `${d.rotulo} aplica-se a: ${d.perfil}.`,
           })),
-          explicacao: `Escada do Art. 112 LEP: 16%, 20%, 25%, 30%, 40%, 50%, 55% (feminicídio — Lei 14.994/24), 60% e 70%. Cálculo: ${perf.pct}% × ${pena} anos = ${textoTempo}.`,
-          conceitoChave: `Art. 112 LEP (${perf.inciso}): ${perf.pct}%.`,
-          armadilha: 'Usar frações revogadas (1/6, 2/5, 3/5) ou esquecer os 55% do feminicídio.',
-          estrategia: `Converta ${pena} anos em ${pena * 12} meses e multiplique por ${perf.pct / 100}.`,
-          dificuldade: perf.pct === 55 ? 'Difícil' : 'Médio',
+          explicacao: `Escada do Art. 112 da LEP (Leis 15.358/26 e 15.402/26): 1/6, 20%, 25%, 30%, 70%, 75%, 80% e 85%. Cálculo: ${perf.rotulo} de ${pena} anos = ${textoTempo}. Para crimes hediondos anteriores a 25/3/2026 valem os percentuais antigos (40, 50, 55, 60 e 70%), porque a lei mais grave não retroage.`,
+          conceitoChave: `Art. 112 LEP (${perf.inciso}): ${perf.rotulo}.`,
+          armadilha: 'Usar os percentuais do Pacote Anticrime (16, 40, 50, 55 e 60%) em fato posterior às leis de 2026.',
+          estrategia: `Converta ${pena} anos em ${pena * 12} meses e aplique ${perf.rotulo}.`,
+          dificuldade: perf.vedadoLC ? 'Difícil' : 'Médio',
           fonteUrl: 'https://www.planalto.gov.br/ccivil_03/leis/l7210.htm',
-          fonteNome: 'LEP — Art. 112 (com Lei nº 13.964/19 e Lei nº 14.994/24)',
+          fonteNome: 'LEP — Art. 112 (com as Leis nº 15.358/26 e nº 15.402/26)',
         })
       );
 
       const ehCerto = (pi + ai) % 2 === 0;
       out.push(
         criarCE({
-          id: `eng-lep-prog-ce-${perf.pct}-${pena}`,
+          id: `eng-lep26-prog-ce-${perf.chave}-${pena}`,
           concursoAlvo: ['policia-penal', 'pcma-investigador', 'pf-agente'],
           concursoOrigem: 'LEP Art. 112 — Padrão CEBRASPE',
           cargoOrigem: 'Policial Penal',
@@ -82,15 +88,15 @@ export function gerarQuestoesLepMilitar(): Questao[] {
           topicoId: 'lep-progressao-remicao',
           topicoNome: 'Progressão de Regime (Art. 112 LEP)',
           enunciado: ehCerto
-            ? `Na execução penal de ${perf.perfil} condenado a ${pena} anos, o lapso objetivo para progressão de regime é de ${perf.pct}% (${textoTempo}), conforme o ${perf.inciso} da LEP.`
-            : `Na execução penal de ${perf.perfil} condenado a ${pena} anos, o lapso objetivo para progressão de regime é de ${d1.pct}% (${fmtTempo(Number(((pena * 12 * d1.pct) / 100).toFixed(1)))}).`,
+            ? `Na execução penal de ${perf.perfil}, por fato de junho de 2026, com pena de ${pena} anos, o lapso objetivo para progressão de regime é de ${perf.rotulo} da pena (${textoTempo}), conforme o ${perf.inciso} da LEP.`
+            : `Na execução penal de ${perf.perfil}, por fato de junho de 2026, com pena de ${pena} anos, o lapso objetivo para progressão de regime é de ${d1.rotulo} da pena (${fmtTempo(mesesDe(d1))}).`,
           gabarito: ehCerto ? 'C' : 'E',
-          explicacao: `${ehCerto ? 'CERTO' : 'ERRADO'}. Pela tabela escalonada do Art. 112 da LEP (Pacote Anticrime c/c Lei nº 14.994/2024), para ${perf.perfil}, o ${perf.inciso} fixa exatamente ${perf.pct}% da pena (${textoTempo} sobre ${pena} anos). Atenção para não utilizar frações antigas revogadas (1/6, 2/5, 3/5).`,
-          justC: ehCerto ? `CORRETA. ${perf.pct}% de ${pena} anos = ${textoTempo}.` : `INCORRETA. O percentual correto é ${perf.pct}% (${textoTempo}).`,
-          justE: ehCerto ? 'INCORRETA. Percentual e cálculo estão exatos.' : `CORRETA. A assertiva trocou ${perf.pct}% por ${d1.pct}%.`,
-          conceitoChave: `${perf.inciso} = ${perf.pct}%.`,
+          explicacao: `${ehCerto ? 'CERTO' : 'ERRADO'}. Pela tabela do Art. 112 da LEP na redação das Leis nº 15.358/2026 e nº 15.402/2026, para ${perf.perfil}, o ${perf.inciso} fixa ${perf.rotulo} da pena (${textoTempo} sobre ${pena} anos). Não use os percentuais do Pacote Anticrime em fato posterior às leis de 2026.`,
+          justC: ehCerto ? `CORRETA. ${perf.rotulo} de ${pena} anos = ${textoTempo}.` : `INCORRETA. O correto é ${perf.rotulo} (${textoTempo}).`,
+          justE: ehCerto ? 'INCORRETA. Percentual e cálculo estão exatos.' : `CORRETA. A assertiva trocou ${perf.rotulo} por ${d1.rotulo}.`,
+          conceitoChave: `${perf.inciso} = ${perf.rotulo} da pena.`,
           armadilha: 'Trocar primário por reincidente ou hediondo com/sem morte.',
-          estrategia: 'Fixe a escada 16-20-25-30-40-50-55-60-70% do Art. 112.',
+          estrategia: 'Fixe a escada atual do Art. 112: 1/6 · 20 · 25 · 30 · 70 · 75 · 80 · 85%.',
           dificuldade: 'Médio',
           fonteUrl: 'https://www.planalto.gov.br/ccivil_03/leis/l7210.htm',
           fonteNome: 'LEP — Art. 112',

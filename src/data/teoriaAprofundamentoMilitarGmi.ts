@@ -11,7 +11,7 @@ export const TEORIA_APROFUNDAMENTO_MILITAR_GMI: Record<string, ConteudoAprofunda
       {
         titulo: '1. Crimes Militares em Espécie (Arts. 149 a 354 CPM): Deserção, Desrespeito, Insubordinação e Abandono',
         conteudo:
-          'Os crimes propriamente militares (só podem ser praticados por militar) estruturam a hierarquia e a disciplina: (1) MOTIM (Art. 149 CPM): reunirem-se militares ou assemelhados agindo contra ordem de superior, recusando obediência ou praticando violência (se ESTIVEREM ARMADOS = REVOLTA, Art. 149 § único!); (2) DESERÇÃO (Art. 187 CPM): ausentar-se o militar, sem licença, da unidade onde serve ou do lugar em que deve permanecer, por MAIS DE 8 DIAS (conta-se da 0h do dia seguinte à verificação da ausência — a consumação ocorre no 9º dia! Súmula 8 STM exigia condição de procedibilidade militar em serviço ativo na época da denúncia/processo); (3) ABANDONO DE POSTO (Art. 195 CPM): abandonar, sem ordem superior, o posto ou lugar de serviço que lhe tenha sido designado (crime instantâneo — basta sair temporariamente!).',
+          'Os crimes propriamente militares (só podem ser praticados por militar) estruturam a hierarquia e a disciplina: (1) MOTIM (Art. 149 CPM): reunirem-se militares ou assemelhados agindo contra ordem de superior, recusando obediência ou praticando violência (se ESTIVEREM ARMADOS = REVOLTA, Art. 149 § único!); (2) DESERÇÃO (Art. 187 CPM): ausentar-se o militar, sem licença, da unidade onde serve ou do lugar em que deve permanecer, por MAIS DE 8 DIAS (conta-se da 0h do dia seguinte à verificação da ausência — a consumação ocorre no 9º dia! A praça sem estabilidade só pode ser denunciada depois de reincluída no serviço ativo — Súmula 12 do STM); (3) ABANDONO DE POSTO (Art. 195 CPM): abandonar, sem ordem superior, o posto ou lugar de serviço que lhe tenha sido designado (crime instantâneo — basta sair temporariamente!).',
         pontosChave: [
           'Recusa de Obediência (Art. 163) vs Desobediência (Art. 301): na Recusa de Obediência há desrespeito direto a ordem de superior sobre assunto ou matéria de serviço militar (crime propriamente militar!); na Desobediência (Art. 301) trata-se de ordem legal de autoridade militar em geral (crime impropriamente militar, praticável até por civil contra Forças Armadas!).',
           'Embriaguez em serviço (Art. 202 CPM) vs Dormir em serviço (Art. 203 CPM): Dormir em serviço é punido mesmo sem resultado danoso, desde que em serviço de quarto/vigia/sentinela!',
@@ -97,7 +97,7 @@ export const TEORIA_APROFUNDAMENTO_MILITAR_GMI: Record<string, ConteudoAprofunda
         conteudo:
           'No CPPM, quem lavra o Auto de Prisão em Flagrante Delito (APFD) é a autoridade militar comandante/oficial de dia ou oficial encarregado — se o preso for oficial de posto superior, passa-se a condução a oficial mais antigo! Prazo da Nota de Culpa no CPPM: 24 horas (Art. 247 § 2º). Atenção à PRISÃO CAUTELAR DE OFICIAL: o oficial militar preso em flagrante ou preventivamente fica recolhido em quartel da corporação ou prisão especial adequada ao posto, sob comando de oficial de posto igual ou superior!',
         pontosChave: [
-          'Detenção de Indiciado pelo Encarregado do IPM (Art. 18 CPPM): O texto literal do Art. 18 previa detenção administrativa por até 30 dias (+20) pelo encarregado para averiguações — o STF (ADPF 289 / CF Art. 5º LXI) declarou NÃO RECEPCIONADA a prisão cautelar sem ordem judicial fora do flagrante delito (ou transgressão militar própria)!',
+          'Detenção de Indiciado pelo Encarregado do IPM (Art. 18 CPPM): O texto literal do Art. 18 previa detenção administrativa por até 30 dias (+20) pelo encarregado para averiguações — depois da CF/88 (art. 5º, LXI), prisão sem flagrante e sem ordem judicial só é admitida na transgressão militar e no crime PROPRIAMENTE militar. Fora disso, o encarregado precisa pedir a prisão ao juiz.',
           'Deserção e Insubmissão na CPPM: são crimes em que NÃO cabe liberdade provisória? O STF superou vedações automáticas e exige fundamentação concreta dos requisitos cautelares.',
         ],
       },
@@ -196,7 +196,7 @@ export const TEORIA_APROFUNDAMENTO_MILITAR_GMI: Record<string, ConteudoAprofunda
     },
     jurisprudenciaVinculada: [
       'CPM Art. 160 vs Art. 298: Desrespeito a superior exige presença de outro militar; Desacato a superior independe de outro militar se ofende a dignidade/decoro.',
-      'STM Súmula 3 e Súmula 12: Preso por deserção só pode ser processado enquanto na ativa (ou reincluído após captura/apresentação voluntária).',
+      'STM Súmula 12: a praça sem estabilidade não pode ser denunciada por deserção sem ter readquirido o status de militar (reinclusão). STM Súmula 3: alegações de ordem particular ou familiar, sem prova, não excluem a culpabilidade na deserção.',
     ],
     mnemonicos: [
       {

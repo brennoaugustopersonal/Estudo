@@ -117,7 +117,7 @@ export const TEORIA_APROFUNDAMENTO_CONST: Record<string, ConteudoAprofundadoTopi
     },
     jurisprudenciaVinculada: [
       'STF ARE 654.432 (Tema 541): É vedado o exercício do direito de greve aos policiais civis e servidores da segurança pública.',
-      'STF RE 837.311: Aprovado dentro do número de vagas do edital tem direito subjetivo à nomeação.',
+      'STF Tema 161 (RE 598.099): aprovado dentro do número de vagas do edital tem direito subjetivo à nomeação. Tema 784 (RE 837.311): o excedente só tem esse direito se for preterido de forma arbitrária e imotivada.',
     ],
     mnemonicos: [
       {

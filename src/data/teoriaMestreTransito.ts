@@ -77,7 +77,7 @@ export const TEORIA_MESTRE_TRANSITO: Record<string, ComplementoMestreTopico> = {
     ],
     jurisprudenciaExtra: [
       'STF, RE 1.224.374 (Tema 1.079): constitucional a imposição de penalidades administrativas pela recusa ao bafômetro (art. 165-A).',
-      'STJ, Tema 1.075 / Súmula 575: o crime do art. 306 do CTB é de perigo abstrato e pode ser provado por vídeo, testemunhos ou sinais notórios.',
+      'CTB, art. 306, §§ 1º e 2º: a embriaguez ao volante é crime de perigo abstrato e pode ser provada por teste, exame clínico, perícia, vídeo ou prova testemunhal, garantida a contraprova.',
     ],
   },
 

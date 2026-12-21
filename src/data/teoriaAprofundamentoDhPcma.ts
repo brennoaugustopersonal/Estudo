@@ -23,7 +23,7 @@ export const TEORIA_APROFUNDAMENTO_DH_PCMA: Record<string, ConteudoAprofundadoTo
           'As Regras Mínimas das Nações Unidas para o Tratamento de Presos (Regras de Mandela — revisadas em 2015) estabelecem padrões humanitários universais: proibição absoluta de tortura/tratamento cruel; separação por categorias (provisórios separados de condenados; homens de mulheres; jovens de adultos); assistência médica gratuita equivalente à da comunidade; proibição de isolamento solitário prolongado (> 15 dias consecutivos é considerado tortura/tratamento cruel!) e proibição de punição com redução de alimentos/água ou cela escura! Já as Regras de Bangkok tratam especificamente das mulheres presas: vedação de algemas durante o trabalho de parto, durante o parto e imediatamente após o parto (Art. 292 parágrafo único CPP)!',
         pontosChave: [
           'Art. 292, parágrafo único do CPP (Lei 13.434/17): É PROIBIDO o uso de algemas em mulheres grávidas durante os atos médico-hospitalares preparatórios para o parto, durante a realização do parto e no período de puerpério imediato.',
-          'Revista íntima vexatória (Regras de Bangkok + Lei 13.271/16 + STF RE 1.073.854 / Tema 998): revista corporal invasiva/desnudamento é ilícita e deve ser substituída por scanners corporais e revista eletrônica.',
+          'Revista íntima vexatória (Regras de Bangkok + Lei 13.271/16 + STF Tema 998, ARE 959.620, julgado em 2/4/2025): a revista vexatória é proibida e a prova obtida com ela é ilícita. Só em caso excepcional, sem scanner disponível e com indícios concretos, admite-se a inspeção íntima; os Estados têm 24 meses para instalar scanners.',
         ],
       },
     ],

@@ -18,8 +18,10 @@ export const TEORIA_APROFUNDAMENTO_COMPLEMENTAR: Record<string, ConteudoAprofund
       {
         titulo: '2. Audiência de Custódia (Art. 310 CPP) e Prisão Preventiva Pós-Pacote Anticrime',
         conteudo:
-          'O Art. 310 do CPP exige que, após receber o Auto de Prisão em Flagrante, no prazo máximo de até 24 horas após a realização da prisão, o juiz promova audiência de custódia com presença do acusado, advogado/defensor e Ministério Público. Nela, o magistrado fundamentadamente decide por: (I) relaxar a prisão ilegal; (II) converter a prisão em flagrante em preventiva, quando presentes os requisitos do Art. 312 e se revelarem inadequadas/insuficientes as cautelares diversas da prisão; ou (III) conceder liberdade provisória, com ou sem fiança. Pós-Lei 13.964/19, o juiz NÃO pode decretar prisão preventiva de ofício em nenhuma fase (nem no IP nem na ação penal) — exige requerimento do MP, querelante, assistente ou representação da autoridade policial.',
+          'O Art. 310 do CPP exige que, após receber o Auto de Prisão em Flagrante, no prazo máximo de até 24 horas após a realização da prisão, o juiz promova audiência de custódia, desde a Lei nº 15.358/2026 por videoconferência em tempo real (a presencial ficou para casos excepcionais de força maior), com presença do acusado, advogado/defensor e Ministério Público. Nela, o magistrado fundamentadamente decide por: (I) relaxar a prisão ilegal; (II) converter a prisão em flagrante em preventiva, quando presentes os requisitos do Art. 312 e se revelarem inadequadas/insuficientes as cautelares diversas da prisão; ou (III) conceder liberdade provisória, com ou sem fiança. Pós-Lei 13.964/19, o juiz NÃO pode decretar prisão preventiva de ofício em nenhuma fase (nem no IP nem na ação penal) — exige requerimento do MP, querelante, assistente ou representação da autoridade policial.',
         pontosChave: [
+          'Lei nº 15.272/2025: recomendam a conversão em preventiva, entre outras circunstâncias, a prática reiterada de crimes, a violência ou grave ameaça, já ter sido solto em custódia anterior, crime cometido na pendência de inquérito ou ação, fuga e risco à prova (art. 310, § 5º).',
+          'Periculosidade (art. 312, § 3º): modo de execução, participação em organização criminosa, natureza e quantidade de drogas ou armas e receio de reiteração. Gravidade ABSTRATA do crime não sustenta a preventiva (§ 4º).',
           'Revisão obrigatória da preventiva (Art. 316, parágrafo único CPP): o órgão emissor deve revisar a necessidade da manutenção a cada 90 dias (o STF decidiu que o excesso do prazo de 90 dias não gera soltura automática, exigindo reavaliação imediata).',
           'Prisão Temporária (Lei 7.960/89): cabível APENAS durante o inquérito policial e para crimes do rol taxativo! Prazo: 5 dias + 5 dias (regra) ou 30 dias + 30 dias (crimes hediondos e equiparados). Jamais pode ser decretada de ofício pelo juiz.',
         ],
@@ -40,7 +42,7 @@ export const TEORIA_APROFUNDAMENTO_COMPLEMENTAR: Record<string, ConteudoAprofund
     jurisprudenciaVinculada: [
       'STF Súmula 145: Não há crime quando a preparação do flagrante pela polícia torna impossível a sua consumação.',
       'STF ADI 6298/6305: Vedada a conversão ex officio da prisão em flagrante em prisão preventiva sem requerimento do MP ou representação do Delegado.',
-      'STJ Súmula 610: O juiz não está vinculado ao prazo fixo de 24h da perseguição no flagrante impróprio desde que mantida sem solução de continuidade.',
+      'CPP, arts. 290 e 302, III: não há prazo fixo (nem 24 horas) para a perseguição no flagrante impróprio; o que se exige é que ela seja ininterrupta.',
     ],
     miniQuizFixacao: [
       {
@@ -155,7 +157,7 @@ export const TEORIA_APROFUNDAMENTO_COMPLEMENTAR: Record<string, ConteudoAprofund
           'O Art. 33 traz um tipo misto alternativo com 18 núcleos ("importar, exportar, remeter, preparar, produzir, fabricar, adquirir, vender, expor à venda, oferecer, ter em depósito, transportar, trazer consigo, guardar..."). Praticar vários verbos no mesmo contexto fático constitui crime único! O Art. 33, § 4º prevê o Tráfico Privilegiado: redução de pena de 1/6 a 2/3 se o agente for (1) primário, (2) de bons antecedentes, (3) não se dedicar a atividades criminosas e (4) não integrar organização criminosa. ATENÇÃO MÁXIMA: pela Súmula Vinculante 59 e Lei 13.964/19 (Art. 112 § 5º LEP), o tráfico privilegiado NÃO tem natureza hedionda nem equiparada!',
         pontosChave: [
           'Associação para o Tráfico (Art. 35): exige duas ou mais pessoas + vínculo estável e permanente (diferente de simples coautoria eventual) — pena de 3 a 10 anos; NÃO é crime hediondo (STJ)!',
-          'Súmula 522 STJ e Súmula 607 STJ: Majorante de tráfico entre Estados da Federação ou com o exterior (Art. 40, I e V) exige apenas a demonstração da finalidade/destinação, dispensando a efetiva transposição da divisa/fronteira.',
+          'Súmulas 587 e 607 do STJ: a majorante do tráfico entre Estados da Federação ou com o exterior (Art. 40, I e V) exige apenas a demonstração da finalidade/destinação, dispensando a efetiva transposição da divisa/fronteira.',
         ],
       },
     ],
@@ -239,7 +241,7 @@ export const TEORIA_APROFUNDAMENTO_COMPLEMENTAR: Record<string, ConteudoAprofund
         'Nenhuma das duas condutas configura crime de abuso de autoridade da Lei 13.869/2019.',
     },
     jurisprudenciaVinculada: [
-      'STF ADI 6234/6236: Mantida a constitucionalidade das regras gerais da Lei 13.869/19 e reforçada a exigência de dolo específico.',
+      'Lei 13.869/2019, art. 1º, §§ 1º e 2º: só há crime com finalidade específica (prejudicar outrem, beneficiar a si ou a terceiro, mero capricho ou satisfação pessoal), e a divergência na interpretação da lei ou na avaliação de fatos e provas não configura abuso.',
     ],
     miniQuizFixacao: [
       {
@@ -285,7 +287,7 @@ export const TEORIA_APROFUNDAMENTO_COMPLEMENTAR: Record<string, ConteudoAprofund
       {
         titulo: '2. Legitimidade, Prescrição Intercorrente e Sanções',
         conteudo:
-          'O STF julgou a ADI 7042/7043 e restabeleceu a legitimidade concorrente e disjuntiva da Pessoa Jurídica Interessada (além do Ministério Público) para propor ação de improbidade e celebrar Acordo de Não Persecução Civil (ANPC). O prazo prescricional único passou a ser de 8 anos contados da ocorrência do fato (ou do dia em que cessar a permanência), com suspensão de até 180 dias por instauração de inquérito civil e prescrição intercorrente de 4 anos entre marcos interruptivos (como ajuizamento, sentença condenatória e acórdão)!',
+          'O STF julgou a ADI 7042/7043 e restabeleceu a legitimidade concorrente e disjuntiva da Pessoa Jurídica Interessada (além do Ministério Público) para propor ação de improbidade e celebrar Acordo de Não Persecução Civil (ANPC). O prazo prescricional único passou a ser de 8 anos contados da ocorrência do fato (ou do dia em que cessar a permanência), com suspensão de até 180 dias por instauração de inquérito civil e interrupção nos marcos do § 4º (ajuizamento, sentença condenatória e acórdãos). A lei mandava recomeçar a contagem pela metade (4 anos), mas o STF derrubou essa redução nas ADIs 7.156 e 7.236 (1º/7/2026): o prazo volta a correr por 8 anos, com teto de 20 anos no total.',
         pontosChave: [
           'Enriquecimento Ilícito (Art. 9º): perda dos valores, suspensão direitos políticos até 14 anos, multa equivalente ao acréscimo patrimonial e proibição de contratar até 14 anos.',
           'Lesão ao Erário (Art. 10): suspensão direitos políticos até 12 anos, multa equivalente ao dano e proibição de contratar até 12 anos.',
@@ -332,7 +334,7 @@ export const TEORIA_APROFUNDAMENTO_COMPLEMENTAR: Record<string, ConteudoAprofund
         ],
         corretaIndex: 1,
         explicacao:
-          'Art. 23: prazo único de 8 anos contados da ocorrência do fato (com prescrição intercorrente pela metade = 4 anos).',
+          'Art. 23: prazo único de 8 anos contados da ocorrência do fato ou da cessação da permanência. A redução pela metade depois da interrupção foi declarada inconstitucional pelo STF em 2026.',
       },
     ],
   },
@@ -602,11 +604,11 @@ export const TEORIA_APROFUNDAMENTO_COMPLEMENTAR: Record<string, ConteudoAprofund
     leiSecaBusca: 'Art. 112',
     secoesDoutrina: [
       {
-        titulo: '1. Progressão de Regime Pós-Pacote Anticrime (Art. 112 LEP — Percentuais de 16% a 70%)',
+        titulo: '1. Progressão de Regime (Art. 112 da LEP na redação de 2026 — de 1/6 a 85%)',
         conteudo:
-          'O Art. 112 da Lei nº 7.210/84 abandonou as antigas frações (1/6, 2/5, 3/5) e adotou percentuais específicos combinando primariedade/reincidência e violência/hediondez: 16% (primário sem violência/grave ameaça); 20% (reincidente sem violência); 25% (primário com violência/grave ameaça); 30% (reincidente com violência); 40% (primário em crime hediondo/equiparado); 50% (primário em hediondo com resultado morte — VEDADO livramento condicional; ou líder de organização criminosa; ou milícia privada); 60% (reincidente em crime hediondo); 70% (reincidente em hediondo com resultado morte — VEDADO livramento condicional). Além do requisito objetivo, exige-se bom comportamento carcerário atestado pelo diretor do estabelecimento.',
+          'O art. 112 da Lei nº 7.210/84 mudou duas vezes em 2026. A Lei nº 15.358 (publicada em 25/3/2026) aumentou os percentuais dos crimes hediondos e a Lei nº 15.402 (8/5/2026) refez a regra geral. Hoje: 1/6 da pena (regra geral, como o primário em crime sem violência); 20% (reincidente em crime sem violência); 25% (primário, com violência ou grave ameaça); 30% (reincidente, com violência ou grave ameaça); 70% (primário em crime hediondo ou equiparado); 75% (hediondo com morte, comando de organização criminosa ultraviolenta ou feminicídio, todos sem livramento condicional, e também milícia privada); 80% (reincidente em hediondo); 85% (reincidente em hediondo com morte, sem livramento condicional). Além do tempo, exigem-se boa conduta carcerária e exame criminológico (§ 1º). Direito intertemporal: os percentuais mais altos só valem para fatos a partir de 25/3/2026; para os anteriores aplicam-se 40%, 50%, 55%, 60% e 70%.',
         pontosChave: [
-          'Súmula 471 STJ / Art. 112 § 5º: Tráfico privilegiado NÃO é hediondo -> progride em 16% (ou 20% se reincidente genérico)!',
+          'Súmula 471 STJ / Art. 112 § 5º: Tráfico privilegiado NÃO é hediondo -> progride com 1/6 da pena (ou 20% se reincidente)!',
           'Súmula 534 STJ: A prática de falta grave interrompe a contagem do prazo para progressão de regime, reiniciando a contagem sobre o restante da pena (mas NÃO interrompe o prazo para livramento condicional — Súmula 441 STJ, nem para comutação/indulto — Súmula 535 STJ!).',
         ],
       },
@@ -814,7 +816,7 @@ export const TEORIA_APROFUNDAMENTO_COMPLEMENTAR: Record<string, ConteudoAprofund
           'Domine a tripartição espacial dos crimes com arma de fogo de uso permitido: (1) Posse Irregular de arma de fogo de uso permitido (Art. 12 — detenção 1 a 3 anos): manter sob sua guarda arma/munição de uso permitido NO INTERIOR da residência (ou dependência desta) ou no local de trabalho (desde que seja o titular ou responsável legal do estabelecimento); (2) Porte Ilegal de arma de fogo de uso permitido (Art. 14 — reclusão 2 a 4 anos): portar, deter, adquirir, fornecer, transportar, manter sob guarda FORA das dependências residenciais ou de trabalho; (3) Posse ou Porte de arma de uso RESTRITO ou PROIBIDO (Art. 16 — reclusão 3 a 6 anos), equiparando-se quem suprime ou altera marca/numeração de arma de uso permitido (Art. 16 § 1º IV — CRIME HEDIONDO se arma de uso proibido no § 2º, além de hediondo no Art. 16 pela Lei 13.497/17 e Pacote Anticrime -> atenção: Pacote Anticrime limitou a hediondez no Estatuto do Desarmamento especificamente ao Art. 16 caput/§ 2º apenas quando for arma de uso PROIBIDO!).',
         pontosChave: [
           'STF ADI 3112: declarou inconstitucional a vedação absoluta à fiança no Art. 14 e Art. 15 e a vedação à liberdade provisória do Art. 21.',
-          'STJ Tema 974 / jurisprudência: arma desmuniciada NÃO afasta a tipicidade dos crimes de porte/posse (crimes de perigo abstrato); porém, arma absolutamente inapta comprovada por laudo pericial torna o fato atípico!',
+          'Jurisprudência do STF e do STJ: arma desmuniciada NÃO afasta a tipicidade dos crimes de porte/posse (crimes de perigo abstrato); porém, arma absolutamente inapta comprovada por laudo pericial torna o fato atípico!',
         ],
       },
     ],

@@ -345,7 +345,7 @@ export const TEORIA_MESTRE_DIREITO_A: Record<string, ComplementoMestreTopico> = 
       {
         titulo: '4. Pacote Antifeminicídio (Lei nº 14.994/2024) — Todas as Mudanças Críticas',
         conteudo:
-          'A Lei nº 14.994/2024 retirou o feminicídio do rol de qualificadoras do homicídio (art. 121) e criou o TIPO PENAL AUTÔNOMO no art. 121-A do Código Penal, com pena de RECLUSÃO DE 20 A 40 ANOS (maior pena do Código Penal!), além de: (a) manter natureza hedionda; (b) elevar a progressão de regime para 55% para primário (art. 112, VI-A LEP); (c) VEDAR livramento condicional; (d) VEDAR visita íntima/conjugal; (e) agravar penas de lesão corporal, ameaça, calúnia/injúria/difamação contra mulher por razões da condição do sexo feminino; e (f) prever perda automática do poder familiar e vedação de candidatura/cargo público!',
+          'A Lei nº 14.994/2024 retirou o feminicídio do rol de qualificadoras do homicídio (art. 121) e criou o TIPO PENAL AUTÔNOMO no art. 121-A do Código Penal, com pena de RECLUSÃO DE 20 A 40 ANOS (maior pena do Código Penal!), além de: (a) manter natureza hedionda; (b) endurecer a progressão de regime do primário (55% em 2024; hoje 75%, art. 112, VI, "d", da LEP, com a Lei 15.358/2026); (c) VEDAR livramento condicional; (d) VEDAR visita íntima/conjugal; (e) agravar penas de lesão corporal, ameaça, calúnia/injúria/difamação contra mulher por razões da condição do sexo feminino; e (f) prever perda automática do poder familiar e vedação de candidatura/cargo público!',
       },
       {
         titulo: '5. Homicídio Qualificado-Privilegiado e Competência do Tribunal do Júri',
@@ -375,7 +375,7 @@ export const TEORIA_MESTRE_DIREITO_A: Record<string, ComplementoMestreTopico> = 
       {
         titulo: '5. Fraude Eletrônica (Lei nº 14.155/21) e Ação Penal no Estelionato',
         conteudo:
-          'No estelionato (art. 171), o Pacote Anticrime (Lei 13.964/19) tornou a ação penal PÚBLICA CONDICIONADA à representação como regra — salvo se a vítima for Administração Pública, criança/adolescente, pessoa com deficiência mental, maior de 70 anos ou incapaz (ação pública incondicionada!). Já o art. 171, §2º-A (fraude eletrônica via PIX/redes/WhatsApp — Lei 14.155/21) tem pena de 4 a 8 anos de reclusão (e aumenta 1/3 a 2/3 se praticado com servidor fora do Brasil!).',
+          'A ação penal no estelionato (art. 171) mudou duas vezes: o Pacote Anticrime (Lei 13.964/19) passou a exigir representação como regra, e a Lei nº 15.397/2026 revogou essa exigência (§ 5º). Hoje a ação é pública INCONDICIONADA; a representação só interessa a fatos anteriores à revogação. A mesma lei criou a cessão de conta laranja (art. 171, § 2º, VII). Já o art. 171, §2º-A (fraude eletrônica via PIX/redes/WhatsApp — Lei 14.155/21) tem pena de 4 a 8 anos de reclusão (e aumenta 1/3 a 2/3 se praticado com servidor fora do Brasil!).',
       },
     ],
     pegadinhasExtras: [
@@ -547,7 +547,7 @@ export const TEORIA_MESTRE_DIREITO_A: Record<string, ComplementoMestreTopico> = 
       {
         titulo: '4. Audiência de Custódia (24h), Vedação de Prisão de Ofício e Preventiva',
         conteudo:
-          'Após o Pacote Anticrime (Lei 13.964/19), o juiz NÃO pode mais decretar prisão preventiva ou temporária de OFÍCIO em nenhuma fase — nem mesmo durante a instrução processual! Exige-se requerimento do MP, querelante, assistente ou representação da autoridade policial. A audiência de custódia (art. 310 CPP) ocorre em até 24 horas após a realização da prisão, para aferir legalidade e integridade física do preso (e eventual tortura). A revisão da necessidade da prisão preventiva deve ocorrer a cada 90 dias (art. 316, p. único — STF definiu que a ultrapassagem não gera soltura automática, exigindo reavaliação!).',
+          'Após o Pacote Anticrime (Lei 13.964/19), o juiz NÃO pode mais decretar prisão preventiva ou temporária de OFÍCIO em nenhuma fase — nem mesmo durante a instrução processual! Exige-se requerimento do MP, querelante, assistente ou representação da autoridade policial. A audiência de custódia (art. 310 CPP) ocorre em até 24 horas após a realização da prisão, por videoconferência como regra desde a Lei 15.358/2026, para aferir legalidade e integridade física do preso (e eventual tortura). A revisão da necessidade da prisão preventiva deve ocorrer a cada 90 dias (art. 316, p. único — STF definiu que a ultrapassagem não gera soltura automática, exigindo reavaliação!).',
       },
       {
         titulo: '5. Prisão Temporária (Lei nº 7.960/89) e Espécies de Flagrante',

@@ -256,7 +256,7 @@ const TOPICOS_EXTRAS_POR_DISCIPLINA: Record<string, Record<string, TopicoEdital[
         subitens: [
           'Vedação a visita íntima/conjugal para condenados por feminicídio ou violência doméstica',
           'Transferência de preso para estabelecimento distante da residência da vítima',
-          'Progressão de regime diferenciada (55% primário) e vedação ao livramento condicional no feminicídio',
+          'Progressão de regime diferenciada (75% para o primário, Lei 15.358/2026) e vedação ao livramento condicional no feminicídio',
         ],
         incidenciaHistorica: 22.0,
         prioridadeEstudo: 'Alta',

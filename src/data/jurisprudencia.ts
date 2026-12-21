@@ -445,7 +445,7 @@ const JURISPRUDENCIA_BASE: TeseJurisprudencial[] = [
     pegadinhaBanca:
       'Dizer que o STF proibiu Guardas Municipais de realizar patrulhamento ostensivo ou que autorizou a GM a instaurar inquérito policial.',
     bancasCobradoras: ['FSADU', 'CEBRASPE', 'FGV', 'VUNESP', 'QUADRIX'],
-    artigosCorrelacionados: ['Art. 144, § 8º CF', 'Lei nº 13.022/2014'],
+    artigosCorrelacionados: ['Art. 144, §§ 8º, 8º-A e 8º-B CF', 'Lei nº 13.022/2014'],
   },
   {
     id: 'stj-sumula-593-estupro-vulneravel',
@@ -611,15 +611,15 @@ const JURISPRUDENCIA_BASE: TeseJurisprudencial[] = [
     id: 'stj-sumula-528-trafico-correios',
     tribunal: 'STJ',
     tipo: 'SÚMULA',
-    identificador: 'Súmula 528 STJ',
+    identificador: 'Súmula 528 STJ (CANCELADA em 2022)',
     ramoDireito: 'Processo Penal',
-    enunciadoResumido: 'Compete ao juiz federal do local da apreensão da droga remetida do exterior pela via postal processar e julgar o crime de tráfico internacional.',
+    enunciadoResumido: 'Cancelada: na droga remetida do exterior pelos Correios, com destinatário conhecido, julga o juiz federal do local de DESTINO, e não o do local da apreensão.',
     textoIntegral:
-      'Compete ao juiz federal do local da apreensão da droga remetida do exterior pela via postal processar e julgar o crime de tráfico internacional.',
+      'Texto cancelado: "Compete ao juiz federal do local da apreensão da droga remetida do exterior pela via postal processar e julgar o crime de tráfico internacional." A Terceira Seção do STJ cancelou o enunciado em 23/2/2022, depois de decidir no CC 177.882 que, conhecido o endereço de destino, a competência é do juízo do local de destino da droga.',
     aplicacaoPraticaPolicial:
-      'Súmula de ouro para a Polícia Federal: se droga vinda da Europa for interceptada pela Receita/PF em centro postal de Curitiba com destino a Imperatriz, a competência é da Justiça Federal do local da APREENSÃO.',
+      'Se droga vinda da Europa é interceptada pela Receita ou pela PF no centro postal de Curitiba, com destinatário em Imperatriz, a competência é da Justiça Federal do local de DESTINO (Imperatriz), onde a investigação consegue chegar ao destinatário.',
     pegadinhaBanca:
-      'Fixar a competência no domicílio do destinatário da encomenda postal em vez do local da apreensão da droga.',
+      'Cobrar o texto antigo da Súmula 528, como se a competência ainda fosse do local da apreensão. Material anterior a 2022 costuma trazer a regra cancelada.',
     bancasCobradoras: ['CEBRASPE', 'FGV'],
     artigosCorrelacionados: ['Art. 70 CPP', 'Art. 109, V CF', 'Lei nº 11.343/2006'],
   },

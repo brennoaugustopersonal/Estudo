@@ -109,30 +109,33 @@ export const TEORIA_APROFUNDAMENTO_JURIDICO: Record<string, ConteudoAprofundadoT
     leiSecaBusca: 'Art. 144',
     secoesDoutrina: [
       {
-        titulo: '1. Arquitetura Constitucional da Segurança Pública (Art. 144, Caput e Incisos I a VI)',
+        titulo: '1. Arquitetura Constitucional da Segurança Pública (Art. 144, caput e incisos)',
         conteudo:
-          'A segurança pública é dever do Estado, direito e responsabilidade de todos, exercida para a preservação da ordem pública e da incolumidade das pessoas e do patrimônio. O rol constitucional dos órgãos policiais do Art. 144 foi considerado TAXATIVO pelo STF no julgamento de medidas que tentavam criar polícias estaduais paralelas. Desde a Emenda Constitucional nº 104/2019, integram expressamente o rol: I – Polícia Federal; II – Polícia Rodoviária Federal; III – Polícia Ferroviária Federal; IV – Polícias Civis; V – Polícias Militares e Corpos de Bombeiros Militares; VI – Polícias Penais federal, estaduais e distrital.',
+          'A segurança pública é dever do Estado, direito e responsabilidade de todos, exercida em regime de cooperação federativa para a preservação da ordem pública e da incolumidade das pessoas e do patrimônio. O rol constitucional dos órgãos policiais do Art. 144 foi considerado TAXATIVO pelo STF no julgamento de medidas que tentavam criar polícias estaduais paralelas. Depois das Emendas nº 104/2019 e nº 142/2026, integram o rol: I – Polícia Federal; II – Polícia Rodoviária Federal; III – revogado (era a Polícia Ferroviária Federal); IV – Polícias Civis; V – Polícias Militares e Corpos de Bombeiros Militares; VI – Polícias Penais federal, estaduais e distrital; VII – Polícias Municipais. Provas regidas por editais publicados antes de dezembro de 2026 cobram o rol anterior, com a Ferroviária Federal e sem as polícias municipais.',
         pontosChave: [
-          'União mantém e organiza: PF, PRF, PFF, Polícia Penal Federal e, ainda, a PM/PC/CBM do Distrito Federal (Súmula Vinculante 39 / Art. 21 XIV CF).',
+          'União mantém e organiza: PF, PRF, Polícia Penal Federal e, ainda, a PM/PC/CBM do Distrito Federal (Súmula Vinculante 39 / Art. 21 XIV CF).',
           'Estados e DF organizam: Polícias Civis, Polícias Militares, Corpos de Bombeiros Militares e Polícias Penais estaduais.',
+          'Municípios podem constituir guarda municipal (§ 8º) ou polícia municipal (§ 8º-A): é faculdade, e não podem conviver dois órgãos municipais com atribuições sobrepostas.',
         ],
       },
       {
         titulo: '2. Repartição de Competências: Polícia Judiciária vs Polícia Ostensiva vs Polícia Penal',
         conteudo:
-          'É fundamental distinguir as funções de polícia administrativa/ostensiva (preventiva, atua antes ou durante o delito para evitar ou conter a quebra da ordem) das funções de polícia judiciária (repressiva/investigativa, atua após o crime apurando materialidade e autoria para subsidiar o Ministério Público). À Polícia Federal cabe apurar infrações penais contra a ordem política e social ou em detrimento de bens, serviços e interesses da União, além de exercer com EXCLUSIVIDADE as funções de polícia judiciária da União (e polícia marítima, aeroportuária e de fronteiras). Às Polícias Civis, dirigidas por delegados de carreira, incumbem as funções de polícia judiciária e a apuração de infrações penais, exceto as militares (Art. 144, §4º). Às Polícias Militares cabem a polícia ostensiva e a preservação da ordem pública (§5º). Às Polícias Penais cabe a segurança dos estabelecimentos penais (§5º-A).',
+          'É fundamental distinguir as funções de polícia administrativa/ostensiva (preventiva, atua antes ou durante o delito para evitar ou conter a quebra da ordem) das funções de polícia judiciária (repressiva/investigativa, atua após o crime apurando materialidade e autoria para subsidiar o Ministério Público). À Polícia Federal cabe apurar infrações penais contra a ordem política e social ou em detrimento de bens, serviços e interesses da União, além de exercer com EXCLUSIVIDADE as funções de polícia judiciária da União (e polícia marítima, aeroportuária e de fronteiras). A EC nº 142/2026 deixou expresso que essa apuração alcança o meio ambiente e as infrações de repercussão interestadual ou internacional, como as de organizações criminosas e milícias privadas, sem prejuízo das polícias estaduais e do Ministério Público. Às Polícias Civis, dirigidas por delegados de carreira, incumbem as funções de polícia judiciária e a apuração de infrações penais, exceto as militares (Art. 144, §4º). Às Polícias Militares cabem a polícia ostensiva e a preservação da ordem pública (§5º). Às Polícias Penais, órgãos de natureza civil, cabem a custódia, a ordem e disciplina e a segurança dos estabelecimentos penais (§5º-A).',
         pontosChave: [
-          'PRF (§2º): patrulhamento ostensivo das rodovias federais — NÃO exerce função de polícia judiciária!',
+          'PRF (§2º, redação da EC 142/2026): policiamento ostensivo das rodovias, ferrovias e hidrovias federais — NÃO exerce função de polícia judiciária!',
+          'PM, CBM, polícias civis, polícias penais e órgãos do socioeducativo subordinam-se aos Governadores (§6º).',
           'Crimes militares estaduais são investigados pela própria polícia judiciária militar (IPM), nunca pela Polícia Civil.',
         ],
       },
       {
-        titulo: '3. Guardas Municipais no Art. 144 § 8º e Evolução no STF (ADPF 995 e RE 608.588)',
+        titulo: '3. Guardas e Polícias Municipais: § 8º, § 8º-A e a Evolução no STF (ADPF 995 e RE 608.588)',
         conteudo:
-          'Embora não constem nos incisos I a VI do Art. 144, as Guardas Municipais estão previstas no § 8º como órgãos que os municípios podem constituir para a proteção de seus bens, serviços e instalações. Em evoluções recentes de enorme cobrança em provas: (1) No Tema 472 (RE 658.570), o STF declarou constitucional a atribuição às Guardas Municipais de fiscalizar o trânsito e aplicar multas; (2) Na ADPF 995 (2023), o STF reconheceu que as Guardas Municipais são órgãos de segurança pública integrantes do SUSP (Lei nº 13.675/2018); (3) No RE 608.588 (2025 — Tema 656), o STF assentou a constitucionalidade de leis municipais que atribuem às Guardas Municipais ações de policiamento ostensivo e comunitário, cooperando com os demais órgãos de segurança pública, sem invadir atribuições investigativas de polícia judiciária.',
+          'Embora não constem nos incisos do Art. 144, as Guardas Municipais estão previstas no § 8º como órgãos que os municípios podem constituir para a proteção de seus bens, serviços e instalações. Em evoluções recentes de enorme cobrança em provas: (1) No Tema 472 (RE 658.570), o STF declarou constitucional a atribuição às Guardas Municipais de fiscalizar o trânsito e aplicar multas; (2) Na ADPF 995 (2023), o STF reconheceu que as Guardas Municipais são órgãos de segurança pública integrantes do SUSP (Lei nº 13.675/2018); (3) No RE 608.588 (2025 — Tema 656), o STF assentou a constitucionalidade de leis municipais que atribuem às Guardas Municipais ações de policiamento ostensivo e comunitário, cooperando com os demais órgãos de segurança pública, sem invadir atribuições investigativas de polícia judiciária. A EC nº 142/2026 foi além e criou a figura da polícia municipal (inciso VII e § 8º-A): órgão de natureza civil, organizado em carreira, para policiamento ostensivo e comunitário. Para criá-la, o Município precisa de receita própria compatível, formação nos parâmetros nacionais, cumprimento integral da lei das guardas (se já tiver guarda) e acreditação periódica pelo conselho estadual de segurança pública e defesa social. Guardas e polícias municipais respondem ao controle externo do Ministério Público (§ 8º-B).',
         pontosChave: [
           'Guarda Municipal pode efetuar prisão em flagrante (qualquer do povo — Art. 301 CPP) e realizar abordagem preventiva em espaços públicos municipais com fundada suspeita.',
-          'Guarda Municipal NÃO possui função de polícia judiciária (não instaura inquérito policial nem preside investigação criminal).',
+          'Guarda Municipal e polícia municipal NÃO possuem função de polícia judiciária (não instauram inquérito policial nem presidem investigação criminal).',
+          'A EC 142/2026 não transformou as guardas existentes em polícias: a mudança depende de o Município cumprir os requisitos do § 8º-A.',
         ],
       },
     ],
@@ -141,7 +144,7 @@ export const TEORIA_APROFUNDAMENTO_JURIDICO: Record<string, ConteudoAprofundadoT
       cenario:
         'Durante fiscalização em rodovia federal (BR-010 em Imperatriz/MA), agentes da PRF interceptam veículo transportando 50 kg de maconha vinda do Paraguai e moeda nacional falsa.',
       analisePassoAPasso: [
-        '1º — A PRF possui atribuição constitucional para o patrulhamento ostensivo das rodovias federais (§2º), realizando a abordagem e prisão em flagrante.',
+        '1º — A PRF possui atribuição constitucional para o policiamento ostensivo das rodovias federais (§2º), realizando a abordagem e prisão em flagrante.',
         '2º — Tráfico transnacional de drogas e crime de moeda falsa atraem a competência da Justiça Federal (Art. 109 CF) e atribuição investigativa exclusiva da Polícia Federal (§1º, IV).',
         '3º — A ocorrência e o preso devem ser apresentados à Delegacia da Polícia Federal (e não à Polícia Civil estadual, salvo ausência de unidade federal próxima em casos excepcionais previstos em lei).',
       ],
@@ -152,7 +155,7 @@ export const TEORIA_APROFUNDAMENTO_JURIDICO: Record<string, ConteudoAprofundadoT
       'STF ADPF 995 (2023): Guardas Municipais integram o Sistema Único de Segurança Pública (SUSP) como órgãos de segurança pública.',
       'STF Tema 656 / RE 608.588 (2025): É constitucional a atuação das Guardas Municipais em ações de segurança urbana e policiamento comunitário, vedada atividade de polícia judiciária.',
       'STF Tema 472 (RE 658.570): É constitucional a atribuição às guardas municipais do exercício de poder de polícia de trânsito, inclusive imposição de sanções administrativas.',
-      'STF ADI 2.827: O rol dos órgãos policiais do Art. 144 da CF é taxativo para os Estados (vedada criação de "polícia científica" autônoma se o texto constitucional estadual violar a simetria, salvo perícia oficial vinculada/prevista nos moldes constitucionais admitidos pelo STF após evolução interpretativa recente na ADI 6621/DF sobre autonomia técnico-científica).',
+      'STF ADI 2.827: O rol dos órgãos policiais do Art. 144 da CF é taxativo para os Estados: não podem criar nova polícia por conta própria. Na ADI 6621, o STF admitiu que o órgão de perícia oficial tenha estrutura própria, fora da Polícia Civil, sem com isso virar uma nova polícia do art. 144.',
     ],
     miniQuizFixacao: [
       {
@@ -178,6 +181,19 @@ export const TEORIA_APROFUNDAMENTO_JURIDICO: Record<string, ConteudoAprofundadoT
         corretaIndex: 0,
         explicacao:
           'A EC 104/2019 inseriu o inciso VI no Art. 144 criando as Polícias Penais. Guardas Municipais não exercem polícia judiciária, e crimes militares são excluídos da atribuição da Polícia Civil.',
+      },
+      {
+        pergunta:
+          'Sobre as polícias municipais, previstas no art. 144 depois da Emenda Constitucional nº 142/2026, assinale a correta.',
+        opcoes: [
+          'Todo Município com guarda municipal passou automaticamente a ter polícia municipal.',
+          'São de criação facultativa, têm natureza civil e dependem de acreditação periódica pelo conselho estadual de segurança pública e defesa social.',
+          'Podem instaurar inquérito policial nos crimes contra bens do Município.',
+          'Podem coexistir com a guarda municipal nas mesmas atribuições, desde que haja lei local.',
+        ],
+        corretaIndex: 1,
+        explicacao:
+          'O § 8º-A diz que os Municípios "poderão constituir" polícias municipais, de natureza civil, para policiamento ostensivo e comunitário, com acreditação periódica pelo conselho estadual. O inciso III do parágrafo veda a coexistência de órgãos municipais com atribuições sobrepostas, e a polícia judiciária continua com a PF e as polícias civis.',
       },
     ],
   },
@@ -458,7 +474,7 @@ export const TEORIA_APROFUNDAMENTO_JURIDICO: Record<string, ConteudoAprofundadoT
     },
     jurisprudenciaVinculada: [
       'STJ Súmula 599: Inaplicável o princípio da insignificância aos crimes contra a Administração Pública.',
-      'STJ (REsp 1.640.084 / 3ª Seção): O crime de desacato (Art. 331 CP) continua plenamente típico e compatível com o Pacto de San José da Costa Rica.',
+      'STJ (HC 379.269, 3ª Seção, 2017) e STF (ADPF 496): O crime de desacato (Art. 331 CP) continua plenamente típico e compatível com o Pacto de San José da Costa Rica.',
       'STF / STJ: Se a lei administrativa prevê sanção específica sem ressalvar cumulação penal (ex.: infração do CTB), não se configura crime de desobediência (Art. 330 CP).',
     ],
     miniQuizFixacao: [

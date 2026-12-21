@@ -19,10 +19,10 @@ export function gerarQuestoesDireitoCasos(): Questao[] {
   // =========================================================================
   const crimesPresc = [
     { nome: 'lesão corporal leve (Art. 129)', penaMax: 1, faixa: '1 ano (de 1 a 2 anos)', prazoBase: 4 },
-    { nome: 'ameaça / desacato (Art. 147 / 331)', penaMax: 2, faixa: '2 anos (de 1 a 2 anos)', prazoBase: 4 },
+    { nome: 'desacato (Art. 331)', penaMax: 2, faixa: '2 anos (de 1 a 2 anos)', prazoBase: 4 },
     { nome: 'desobediência / exercício arbitrário (< 1 ano)', penaMax: 0.5, faixa: 'inferior a 1 ano', prazoBase: 3 },
-    { nome: 'furto simples / porte ilegal de uso permitido (Art. 155 / 14 Est. Desarm.)', penaMax: 4, faixa: '4 anos (superior a 2 e não excede 4)', prazoBase: 8 },
-    { nome: 'receptação simples (Art. 180, caput)', penaMax: 4, faixa: '4 anos (superior a 2 e não excede 4)', prazoBase: 8 },
+    { nome: 'porte ilegal de arma de fogo de uso permitido (Art. 14 do Estatuto do Desarmamento)', penaMax: 4, faixa: '4 anos (superior a 2 e não excede 4)', prazoBase: 8 },
+    { nome: 'receptação simples (Art. 180, caput, redação da Lei 15.397/2026)', penaMax: 6, faixa: '6 anos (superior a 4 e não excede 8)', prazoBase: 12 },
     { nome: 'estelionato simples (Art. 171, caput)', penaMax: 5, faixa: '5 anos (superior a 4 e não excede 8)', prazoBase: 12 },
     { nome: 'falsidade ideológica em documento público (Art. 299)', penaMax: 5, faixa: '5 anos (superior a 4 e não excede 8)', prazoBase: 12 },
     { nome: 'posse/porte de arma de uso restrito (Art. 16 Est. Desarm.)', penaMax: 6, faixa: '6 anos (superior a 4 e não excede 8)', prazoBase: 12 },
@@ -32,6 +32,7 @@ export function gerarQuestoesDireitoCasos(): Questao[] {
     { nome: 'tráfico ilícito de drogas (Art. 33 Lei 11.343/06)', penaMax: 15, faixa: '15 anos (superior a 12 anos)', prazoBase: 20 },
     { nome: 'homicídio simples (Art. 121, caput)', penaMax: 20, faixa: '20 anos (superior a 12 anos)', prazoBase: 20 },
     { nome: 'homicídio qualificado (Art. 121, § 2º)', penaMax: 30, faixa: '30 anos (superior a 12 anos)', prazoBase: 20 },
+    { nome: 'furto simples (Art. 155, caput, redação da Lei 15.397/2026)', penaMax: 6, faixa: '6 anos (superior a 4 e não excede 8)', prazoBase: 12 },
   ];
   const perfisIdade = [
     { desc: 'réu com 28 anos na data do fato e 32 anos na sentença (sem redução do Art. 115)', metade: false },
@@ -282,7 +283,7 @@ export function gerarQuestoesDireitoCasos(): Questao[] {
     { caso: 'contravenção penal praticada dentro de repartição pública federal em detrimento da União', juizo: 'Justiça Estadual (Art. 109, IV, CF/88 — ressalva expressa)', motivo: 'A CF/88 exclui expressamente as contravenções penais da competência da Justiça Federal.' },
     { caso: 'crime de moeda falsa com notas de excelente qualidade capazes de iludir o homem médio', juizo: 'Justiça Federal (Art. 109, IV, CF/88)', motivo: 'Moeda falsa idônea atinge interesse direto da União/Banco Central -> Justiça Federal.' },
     { caso: 'utilização de papel-moeda grosseiramente falsificado para enganar comerciante local (estelionato)', juizo: 'Justiça Estadual (Súmula 73 do STJ)', motivo: 'Súmula 73 STJ: falsificação grosseira configura estelionato (não moeda falsa), sendo de competência da Justiça Estadual.' },
-    { caso: 'roubo de malote de agência franqueada privada dos Correios (ECT)', juizo: 'Justiça Estadual (Súmula 546/Jurisprudência STJ — franqueada privada)', motivo: 'Agência franqueada privada suporta o prejuízo patrimonial sozinha -> Justiça Estadual (diferente de agência própria da ECT, que é Federal).' },
+    { caso: 'roubo de malote de agência franqueada privada dos Correios (ECT)', juizo: 'Justiça Estadual (jurisprudência do STJ — franqueada privada)', motivo: 'Agência franqueada privada suporta o prejuízo patrimonial sozinha -> Justiça Estadual (diferente de agência própria da ECT, que é Federal).' },
     { caso: 'roubo contra agência própria da Empresa Brasileira de Correios e Telégrafos (ECT)', juizo: 'Justiça Federal (Art. 109, IV, CF/88)', motivo: 'ECT é empresa pública federal; prejuízo direto à agência própria atrai Justiça Federal.' },
     { caso: 'tráfico internacional (transnacional) de drogas apreendidas em aeroporto internacional', juizo: 'Justiça Federal (Art. 109, V, CF/88 + Art. 70 Lei 11.343/06)', motivo: 'Transnacionalidade do tráfico de entorpecentes (tratado internacional) atrai competência federal e atribuição da PF.' },
     { caso: 'tráfico interno de entorpecentes entre municípios do mesmo Estado sem conexão interestadual/internacional', juizo: 'Justiça Estadual (Art. 144, § 4º, CF/88)', motivo: 'Tráfico puramente interno compete à Justiça Estadual e apuração à Polícia Civil.' },
@@ -294,7 +295,7 @@ export function gerarQuestoesDireitoCasos(): Questao[] {
     { caso: 'crime de disputa sobre direitos indígenas (interesses coletivos da comunidade indígena)', juizo: 'Justiça Federal (Art. 109, XI, CF/88)', motivo: 'Disputa sobre direitos indígenas compete à Justiça Federal (mas crime comum isolado envolvendo indígena individualmente é da Justiça Estadual — Súmula 140 STJ).' },
     { caso: 'lesão corporal comum praticada contra pessoa indígena por motivo pessoal alheio a direitos indígenas', juizo: 'Justiça Estadual (Súmula 140 do STJ)', motivo: 'Súmula 140 STJ: compete à Justiça Comum Estadual processar e julgar crime em que o indígena figure como autor ou vítima, salvo disputa de direitos indígenas.' },
     { caso: 'estelionato previdenciário mediante fraude contra o INSS (autarquia federal)', juizo: 'Justiça Federal (Art. 109, IV, CF/88)', motivo: 'O INSS é autarquia federal; fraude previdenciária em seu detrimento é de competência da Justiça Federal.' },
-    { caso: 'falsificação de passaporte emitido pela Polícia Federal', juizo: 'Justiça Federal (Súmula 546 / Art. 109, IV, CF/88)', motivo: 'O uso/falsificação de documento público federal (passaporte) lesa serviço da União -> Justiça Federal.' },
+    { caso: 'falsificação de passaporte emitido pela Polícia Federal', juizo: 'Justiça Federal (Art. 109, IV, CF/88)', motivo: 'Na FALSIFICAÇÃO, olha-se o órgão expedidor: o passaporte é emitido pela Polícia Federal, e o crime lesa serviço da União. No USO de documento falso, vale o órgão a que o documento foi apresentado (Súmula 546 do STJ).' },
     { caso: 'crime contra o Sistema Financeiro Nacional (Lei nº 7.492/1986 — colarinho branco)', juizo: 'Justiça Federal (Art. 109, VI, CF/88 + Art. 26 Lei 7.492/86)', motivo: 'Previsão legal expressa atribuindo à Justiça Federal os crimes contra o SFN.' },
     { caso: 'crime cometido por prefeito municipal envolvendo verba federal sujeita a prestação de contas perante órgão federal', juizo: 'Justiça Federal (TRF — Súmula 208 do STJ)', motivo: 'Súmula 208 STJ: verba federal sujeita a prestação de contas perante órgão federal atrai a Justiça Federal (se já incorporada ao patrimônio municipal, Súmula 209 -> Estadual).' },
   ];
@@ -386,7 +387,7 @@ export function gerarQuestoesDireitoCasos(): Questao[] {
     { cen: 'agente subtrai bolsa de vítima distraída sem violência, mediante destreza, sendo seguido imediatamente por populares', crime: 'Furto qualificado pela destreza (Art. 155, § 4º, II, CP)', obs: 'Sem violência ou grave ameaça à pessoa -> Furto qualificado.' },
     { cen: 'agente induz idoso em erro por telefone, convencendo-o a transferir voluntariamente valores para conta fraudulenta', crime: 'Estelionato contra idoso / fraude eletrônica (Art. 171, §§ 2º-A e 4º, CP)', obs: 'Obtenção de vantagem ilícita mediante ardil/fraude mantendo a vítima em erro (sem violência/ameaça).' },
     { cen: 'sujeito adquire celular sabendo ser produto de roubo para revendê-lo em sua loja comercial', crime: 'Receptação Qualificada (Art. 180, § 1º, CP)', obs: 'No exercício de atividade comercial ou industrial (reclusão de 3 a 8 anos).' },
-    { cen: 'homem mata a ex-companheira por razões da condição do sexo feminino em contexto de violência doméstica', crime: 'Feminicídio autônomo (Art. 121-A, CP — Lei nº 14.994/2024)', obs: 'Reclusão de 20 a 40 anos, crime hediondo autônomo com progressão de 55%.' },
+    { cen: 'homem mata a ex-companheira por razões da condição do sexo feminino em contexto de violência doméstica', crime: 'Feminicídio autônomo (Art. 121-A, CP — Lei nº 14.994/2024)', obs: 'Reclusão de 20 a 40 anos, crime hediondo autônomo, sem livramento condicional.' },
     { cen: 'agente mata terceiro sob domínio de violenta emoção logo em seguida a injusta provocação da vítima', crime: 'Homicídio Privilegiado (Art. 121, § 1º, CP)', obs: 'Causa de diminuição de pena de 1/6 a 1/3 (não é hediondo se não houver qualificadora objetiva).' },
     { cen: 'motorista embriagado causa morte culposa de pedestre na direção de veículo automotor', crime: 'Homicídio culposo na direção de veículo automotor qualificado pela embriaguez (Art. 302, § 3º, CTB)', obs: 'Reclusão de 5 a 8 anos + suspensão/proibição da habilitação (vedada substituição por restritiva de direitos — Art. 44 §1º / Lei 14.071/20).' },
     { cen: 'particular opõe-se à execução de prisão legal mediante violência ou ameaça contra os policiais', crime: 'Resistência (Art. 329, CP)', obs: 'Oposição mediante VIOLÊNCIA ou AMEAÇA contra funcionário competente = Resistência (sem violência seria Desobediência).' },

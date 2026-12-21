@@ -12,10 +12,11 @@ import {
   normalizarNomeBanca,
   obterGrupoProvaOrigem,
 } from '../utils/examClipper';
-import { sanitizarUrlExterna } from '../utils/urlSecurity';
 import { criarFiltroPerfilProva, montarSimuladoAdaptativo } from '../utils/adaptiveSimulado';
 import { calcularRaioXPosSimulado } from '../utils/simuladoQuestoesIntelligence';
 import { resumirCartaoResposta } from '../utils/simuladoCartao';
+import { AlternativasCorrigidas, EnunciadoQuestao, ProcedenciaQuestao } from './QuestaoConteudo';
+import { QuestionExplanation } from './QuestionExplanation';
 import { RecortadorProvaPanel } from './RecortadorProvaPanel';
 import { CadernoLongoPlayer } from './CadernoLongoPlayer';
 import { Questao } from '../types';
@@ -109,7 +110,6 @@ export const SimuladoView: React.FC = () => {
   );
   const [fatorPenalidadeCustom, setFatorPenalidadeCustom] = useState(penalidadeMontador);
   const [modoCorrecao, setModoCorrecao] = useState<'AO_FINAL' | 'IMEDIATA'>('AO_FINAL');
-  const [modoCadernoOficial, setModoCadernoOficial] = useState<boolean>(true);
 
   // Estados da Sala de Prova em andamento
   const [simuladoIniciado, setSimuladoIniciado] = useState(false);
@@ -273,7 +273,7 @@ export const SimuladoView: React.FC = () => {
     });
   };
 
-  // Consome preset vindo de ExamInventoryView ou outras telas
+  // Consome preset vindo das provas oficiais ou de outras telas
   useEffect(() => {
     if (!simuladoPreset) return;
 
@@ -294,7 +294,8 @@ export const SimuladoView: React.FC = () => {
     if (simuladoPreset.questoesCustom && simuladoPreset.questoesCustom.length > 0) {
       iniciarSessaoComQuestoes(
         simuladoPreset.questoesCustom,
-        simuladoPreset.tituloCustom || 'Simulado Personalizado'
+        simuladoPreset.tituloCustom || 'Simulado personalizado',
+        { minutos: simuladoPreset.minutos, penalidade: simuladoPreset.penalidade }
       );
       setSimuladoPreset(null);
       return;
@@ -1309,21 +1310,7 @@ export const SimuladoView: React.FC = () => {
         <div className="grid grid-cols-1 lg:grid-cols-4 gap-6">
           {/* Coluna da Questão Principal (75%) */}
           <div className="lg:col-span-3 bg-white border border-slate-200 rounded-xl p-6 shadow-xs space-y-6">
-            {/* Cabeçalho Modo Caderno Oficial (quando ativado) */}
-            {modoCadernoOficial && (
-              <div className="bg-slate-50 border border-slate-200 rounded-lg px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-700 font-mono">
-                <div className="flex flex-wrap items-center gap-2">
-                  <span className="font-bold text-slate-900 uppercase">CADERNO DE TREINO</span>
-                  <span>·</span>
-                  <span>{questaoAtiva.banca}</span>
-                  <span>·</span>
-                  <span>{questaoAtiva.concursoOrigem} ({questaoAtiva.ano})</span>
-                  <span>·</span>
-                  <span>Q#{questaoAtiva.numeroOriginal}</span>
-                </div>
-                <span className="text-slate-500">{questaoAtiva.cargoOrigem}</span>
-              </div>
-            )}
+            <ProcedenciaQuestao questao={questaoAtiva} />
 
             {/* Barra de Status do Item */}
             <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-slate-100 text-xs">
@@ -1338,19 +1325,6 @@ export const SimuladoView: React.FC = () => {
               </div>
 
               <div className="flex flex-wrap items-center gap-2">
-                <button
-                  type="button"
-                  onClick={() => setModoCadernoOficial((prev) => !prev)}
-                  className={`px-2.5 py-1 rounded text-xs font-medium inline-flex items-center gap-1.5 border transition-colors cursor-pointer ${
-                    modoCadernoOficial
-                      ? 'bg-slate-900 text-white border-slate-900'
-                      : 'bg-white text-slate-600 border-slate-200 hover:bg-slate-50'
-                  }`}
-                >
-                  <FileText className="w-3.5 h-3.5" />
-                  <span>{modoCadernoOficial ? 'Modo Caderno' : 'Modo Limpo'}</span>
-                </button>
-
                 <button
                   type="button"
                   onClick={() => alternarMarcacaoRevisao(questaoAtiva.id)}
@@ -1380,22 +1354,7 @@ export const SimuladoView: React.FC = () => {
               </div>
             </div>
 
-            {/* Texto-Base Contextual (se existir) */}
-            {questaoAtiva.textoBase && (
-              <div className="bg-slate-50 p-4 rounded-lg border border-slate-200 text-xs text-slate-700 leading-relaxed font-serif">
-                <strong className="font-sans text-slate-900 block mb-1">Texto de Apoio:</strong>
-                {questaoAtiva.textoBase}
-              </div>
-            )}
-
-            {/* Enunciado Oficial */}
-            <div
-              className={`text-sm font-medium text-slate-900 leading-relaxed whitespace-pre-line ${
-                modoCadernoOficial ? 'font-serif text-[15px]' : ''
-              }`}
-            >
-              {questaoAtiva.enunciado}
-            </div>
+            <EnunciadoQuestao key={questaoAtiva.id} questao={questaoAtiva} />
 
             {/* Alternativas com ferramenta de Riscar / Tachar Distratores */}
             <div className="space-y-2.5">
@@ -1420,7 +1379,8 @@ export const SimuladoView: React.FC = () => {
                     <button
                       type="button"
                       onClick={() => handleSelecionarResposta(alt.letra)}
-                      className={`flex-1 text-left p-3.5 rounded-lg border transition-all text-xs flex items-start gap-3 cursor-pointer ${estilo}`}
+                      aria-pressed={selecionada}
+                      className={`flex-1 min-h-12 text-left p-3.5 rounded-lg border transition-colors text-sm sm:text-[15px] flex items-start gap-3 cursor-pointer ${estilo}`}
                     >
                       <span
                         className={`w-6 h-6 rounded-md flex items-center justify-center font-bold text-xs shrink-0 font-mono ${
@@ -1462,13 +1422,9 @@ export const SimuladoView: React.FC = () => {
 
             {/* Feedback imediato no Modo Estudo */}
             {modoCorrecao === 'IMEDIATA' && respostas[questaoAtiva.id] && (
-              <div className="bg-slate-50 p-4 rounded-lg border border-slate-200 text-xs text-slate-700 space-y-1">
-                <span className="font-semibold text-slate-900 block">
-                  Gabarito: {questaoAtiva.gabaritoOficial} · Comentário Preliminar:
-                </span>
-                <p className="text-[11px] leading-relaxed text-slate-600 whitespace-pre-line">
-                  {questaoAtiva.explicacao}
-                </p>
+              <div className="space-y-2">
+                <p className="text-sm font-semibold text-slate-900 dark:text-[#e6e6eb]">Gabarito: {questaoAtiva.gabaritoOficial}</p>
+                <QuestionExplanation key={questaoAtiva.id} questao={questaoAtiva} compact mostrarAcoes={false} />
               </div>
             )}
 
@@ -2036,7 +1992,8 @@ export const SimuladoView: React.FC = () => {
                   if (filtroGabarito === 'BRANCO') return !resp && !q.foiAnulada;
                   return true;
                 })
-                .map((q, idx) => {
+                .map((q) => {
+                  const idx = questoesEmExecucao.indexOf(q);
                   const resp = respostas[q.id];
                   const acertou = resp && resp.toUpperCase() === q.gabaritoOficial.toUpperCase();
                   const emBranco = !resp;
@@ -2048,12 +2005,8 @@ export const SimuladoView: React.FC = () => {
                     >
                       <div className="flex flex-wrap items-center justify-between gap-2 text-xs pb-3 border-b border-slate-100">
                         <div className="flex flex-wrap items-center gap-2">
-                          <span className="font-bold text-slate-900">Item #{idx + 1}</span>
-                          <span aria-hidden="true">·</span>
-                          <span className="font-mono text-slate-600">Q#{q.numeroOriginal}</span>
-                          <span aria-hidden="true">·</span>
-                          <span className="text-slate-700 font-medium">{q.banca}</span>
-                          <span aria-hidden="true">·</span>
+                          <span className="font-bold text-slate-900 dark:text-[#e6e6eb]">Questão {idx + 1}</span>
+                          <ProcedenciaQuestao questao={q} />
                           <span className="min-w-0 break-words text-slate-500">
                             {q.disciplinaNome}
                             {q.topicoNome && q.topicoNome !== q.disciplinaNome && ` · ${q.topicoNome}`}
@@ -2080,64 +2033,12 @@ export const SimuladoView: React.FC = () => {
                         </div>
                       </div>
 
-                      <div className="text-xs text-slate-900 leading-relaxed font-medium whitespace-pre-line">
-                        {q.enunciado}
-                      </div>
-
-                      <div className="bg-slate-50 p-3 rounded-lg border border-slate-200 text-xs flex flex-wrap items-center gap-4">
-                        <div>
-                          <span className="text-slate-500 mr-1.5">Sua Resposta:</span>
-                          <strong className={resp ? (acertou ? 'text-emerald-700' : 'text-rose-700') : 'text-slate-600'}>
-                            {resp ? `Opção ${resp}` : 'Em Branco'}
-                          </strong>
-                        </div>
-                        <div>
-                          <span className="text-slate-500 mr-1.5">Gabarito:</span>
-                          <strong className="text-emerald-700">Opção {q.gabaritoOficial}</strong>
-                        </div>
-                      </div>
-
-                      <div className="text-xs text-slate-700 space-y-2">
-                        <div>
-                          <strong className="text-slate-900 block mb-0.5">Fundamentação:</strong>
-                          <p className="leading-relaxed whitespace-pre-line text-slate-600">
-                            {q.explicacao}
-                          </p>
-                        </div>
-
-                        {q.armadilhaIdentificada && (
-                          <div className="bg-amber-50/70 p-3 rounded border border-amber-200/80 text-[11px] text-amber-900">
-                            <strong className="block mb-0.5">Pegadinha da Banca:</strong>
-                            {q.armadilhaIdentificada}
-                          </div>
-                        )}
-
-                        {q.estrategiaResolucao && (
-                          <div className="bg-indigo-50/60 p-3 rounded border border-indigo-200/80 text-[11px] text-indigo-950">
-                            <strong className="block mb-0.5">Estratégia &amp; Macete Rápido:</strong>
-                            {q.estrategiaResolucao}
-                          </div>
-                        )}
-
-                        {(() => {
-                          const urlSegura = sanitizarUrlExterna(q.fonteOficialUrl);
-                          if (!urlSegura) return null;
-                          return (
-                            <div className="pt-1 flex items-center justify-between gap-2 text-[11px]">
-                              <span className="text-slate-500 truncate">{q.fonteNome}</span>
-                              <a
-                                href={urlSegura}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className="inline-flex items-center gap-1 font-semibold text-indigo-700 hover:underline shrink-0"
-                              >
-                                <span>Consultar referência</span>
-                                <ExternalLink className="w-3 h-3" />
-                              </a>
-                            </div>
-                          );
-                        })()}
-                      </div>
+                      <EnunciadoQuestao questao={q} tamanho="sm" recolherTexto />
+                      <AlternativasCorrigidas questao={q} resposta={resp} />
+                      {emBranco && !q.foiAnulada && (
+                        <p className="text-xs text-slate-600 dark:text-[#b4b4c2]">Você deixou esta questão em branco.</p>
+                      )}
+                      <QuestionExplanation questao={q} compact />
                     </div>
                   );
                 })}

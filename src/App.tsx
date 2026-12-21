@@ -44,8 +44,8 @@ const SpacedReviewView = lazy(() =>
 const BancaProfileView = lazy(() =>
   import('./components/BancaProfileView').then((m) => ({ default: m.BancaProfileView }))
 );
-const ExamInventoryView = lazy(() =>
-  import('./components/ExamInventoryView').then((m) => ({ default: m.ExamInventoryView }))
+const ProvasReaisView = lazy(() =>
+  import('./components/ProvasReaisView').then((m) => ({ default: m.ProvasReaisView }))
 );
 const DiscursivaView = lazy(() =>
   import('./components/DiscursivaView').then((m) => ({ default: m.DiscursivaView }))
@@ -421,7 +421,7 @@ const MainContent: React.FC<{
             {abaAtiva === 'simulado' && <SimuladoView />}
             {abaAtiva === 'revisao' && <SpacedReviewView />}
             {abaAtiva === 'bancas' && <BancaProfileView />}
-            {abaAtiva === 'inventario' && <ExamInventoryView />}
+            {abaAtiva === 'inventario' && <ProvasReaisView />}
             {abaAtiva === 'discursiva' && <DiscursivaView />}
             {abaAtiva === 'caderno-erros' && <CadernoErrosView key={geracao} />}
             {abaAtiva === 'jurisprudencia' && <JurisprudenciaView />}
@@ -545,7 +545,7 @@ const MainContent: React.FC<{
               onClick={() => setAbaAtiva('inventario')}
               className="hover:text-slate-900 dark:hover:text-[#e6e6eb] transition-colors cursor-pointer"
             >
-              Catálogo de Provas
+              Provas oficiais
             </button>
           </div>
         </div>

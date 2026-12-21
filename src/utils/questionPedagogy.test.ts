@@ -43,13 +43,21 @@ const questaoBase: Questao = {
 test('questionPedagogy: monta comentário estruturado preservando metadados pedagógicos', () => {
   const comentario = montarComentarioPedagogico(questaoBase, 'DESATENCAO');
   assert.equal(comentario.fundamentacao, questaoBase.explicacao);
-  assert.equal(comentario.justificativas.length, 2);
-  assert.equal(comentario.conceitoChave, questaoBase.conceitoChave);
-  assert.equal(comentario.padraoCobranca, questaoBase.padraoCobranca);
-  assert.equal(comentario.armadilhaIdentificada, questaoBase.armadilhaIdentificada);
-  assert.equal(comentario.estrategiaResolucao, questaoBase.estrategiaResolucao);
+  // O gabarito já está na fundamentação: só as alternativas erradas ganham justificativa própria.
+  assert.deepEqual(
+    comentario.justificativas.map((j) => j.letra),
+    Object.keys(questaoBase.justificativaAlternativas!).filter((l) => l !== questaoBase.gabaritoOficial)
+  );
+  assert.deepEqual(
+    comentario.destaques.map((d) => d.texto),
+    [
+      questaoBase.conceitoChave,
+      questaoBase.padraoErroExplorado,
+      questaoBase.armadilhaIdentificada,
+      questaoBase.estrategiaResolucao,
+    ]
+  );
   assert.equal(comentario.planoAcao?.titulo, 'Reduzir perda por distratores e pressa');
-  assert.equal(comentario.completo, true);
 });
 
 test('questionPedagogy: chute recebe plano explícito de não consolidar acerto por sorte', () => {

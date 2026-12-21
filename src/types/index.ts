@@ -200,6 +200,12 @@ export interface Questao {
   disciplinaNome: string;
   topicoId: string;
   topicoNome: string;
+  /** Tema específico cobrado, quando mais detalhado que o tópico. */
+  assunto?: string;
+  /** Provas oficiais em que a questão caiu (ids de `provasReais/indice.json`). */
+  provas?: string[];
+  /** Carreiras do app cujo próprio concurso cobrou esta questão. */
+  provaDoCargo?: ConcursoId[];
   explicacao: string;
   justificativaAlternativas?: Record<string, string>;
   conceitoChave: string;

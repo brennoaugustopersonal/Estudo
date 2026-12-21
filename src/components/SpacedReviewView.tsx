@@ -4,6 +4,7 @@ import { obterDataChaveLocal } from '../utils/engagementEngine';
 import { buscarQuestaoCaderno, revisoesDisponiveis } from '../utils/revisaoCadernos';
 import { obterProximaDataRevisaoFormatada } from '../utils/studyAnalytics';
 import { QuestionExplanation } from './QuestionExplanation';
+import { EnunciadoQuestao } from './QuestaoConteudo';
 import { RotateCw, CheckCircle2, Calendar } from 'lucide-react';
 
 export const SpacedReviewView: React.FC = () => {
@@ -143,21 +144,14 @@ export const SpacedReviewView: React.FC = () => {
             </div>
           </div>
 
-          {questaoAssociada.textoBase && <details className="text-sm whitespace-pre-line">
-            <summary className="cursor-pointer py-3 font-semibold">Texto de apoio</summary>
-            {questaoAssociada.textoBase}
-          </details>}
-          {questaoAssociada.imagemBaseUrl && <img src={questaoAssociada.imagemBaseUrl} alt={questaoAssociada.imagemBaseAlt || 'Figura da questão'} />}
-          <div className="text-sm font-medium text-slate-900 leading-relaxed whitespace-pre-line dark:text-[#e6e6eb]">
-            {questaoAssociada.enunciado}
-          </div>
+          <EnunciadoQuestao questao={questaoAssociada} recolherTexto />
 
           {/* Alternativas */}
           <div className="space-y-2">
             {questaoAssociada.alternativas?.map((alt) => (
               <div
                 key={alt.letra}
-                className={`p-3 rounded-lg border text-xs flex items-start gap-2.5 ${
+                className={`p-3 rounded-lg border text-sm leading-relaxed flex items-start gap-2.5 ${
                   revelado && alt.letra.toUpperCase() === questaoAssociada.gabaritoOficial.toUpperCase()
                     ? 'border-emerald-500 bg-emerald-50 text-emerald-950 font-medium'
                     : 'border-slate-200 bg-slate-50/50 text-slate-800 dark:border-[#1b1b22] dark:bg-[#101016] dark:text-[#dcdce4]'

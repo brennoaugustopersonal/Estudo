@@ -49,7 +49,7 @@ export const AULA_GUARDA_MUNICIPAL: AulaGuardaMunicipal = {
     {
       tipo: 'ESPECÍFICA',
       descricao: 'Exercer as competências de trânsito que lhes forem conferidas, nas vias e logradouros municipais, nos termos da Lei nº 9.503/97 (CTB).',
-      artigo: 'Art. 5º, VI (Confirmado pelo STF no Tema 532)',
+      artigo: 'Art. 5º, VI (Confirmado pelo STF no Tema 472)',
     },
     {
       tipo: 'ESPECÍFICA',
@@ -75,6 +75,6 @@ export const AULA_GUARDA_MUNICIPAL: AulaGuardaMunicipal = {
     'A banca afirma que as Guardas Municipais possuem estrutura militar e podem adotar patentes como Capitão ou Sargento. PROIBIDO pelo art. 19 da Lei 13.022/14.',
     'Dizer que a Guarda Municipal não pode prender ninguém. QUALQUER pessoa do povo e forças policiais/guardas podem prender quem esteja em flagrante delito (art. 301 CPP).',
     'Afirmar que a Guarda Municipal só tem porte de arma em horário de serviço. O STF julgou inconstitucional essa limitação territorial/populacional.',
-    'Confundir competência de trânsito: a Guarda Municipal PODE fiscalizar e multar no trânsito conforme convênio municipal e Tema 532 STF.',
+    'Confundir competência de trânsito: a Guarda Municipal PODE fiscalizar e multar no trânsito conforme convênio municipal e Tema 472 STF.',
   ],
 };

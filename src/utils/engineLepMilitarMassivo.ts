@@ -31,16 +31,16 @@ const NUCLEOS_LEP_MILITAR: NucleoLepMil[] = [
   // EXECUÇÃO PENAL (12 núcleos)
   {
     id: 'lp01', disciplinaId: 'execucao-penal', concursos: ['policia-penal', 'pcma-investigador', 'pf-agente'],
-    topicoId: 'progressao-regime-112', topicoNome: 'Progressão de Regime (Art. 112 LEP e Lei 14.994/24)',
-    tema: 'percentuais objetivos de progressão de regime (16% a 70% e 55% no feminicídio) e exame criminológico (Lei 14.843/24)',
-    correta: 'pelo Art. 112 da LEP atualizado (Leis 13.964/19, 14.843/24 e 14.994/24), os percentuais vão de 16% (primário sem violência) a 70% (reincidente hediondo com morte), fixando-se 55% para primário condenado por feminicídio (vedado livramento), e exigindo-se exame criminológico e boa conduta carcerária para progressão',
-    falsa: 'a Lei 14.843/2024 dispensou o exame criminológico para progressão de regime e a Lei 14.994/2024 manteve o percentual de 40% para o primário condenado por feminicídio',
+    topicoId: 'progressao-regime-112', topicoNome: 'Progressão de Regime (Art. 112 LEP, redação de 2026)',
+    tema: 'requisitos objetivos de progressão de regime (de 1/6 a 85% da pena) e exame criminológico (Lei 14.843/24)',
+    correta: 'pelo Art. 112 da LEP na redação das Leis 15.358/26 e 15.402/26, a progressão exige de 1/6 da pena (regra geral) a 85% (reincidente em hediondo com morte), fixando-se 75% para o primário condenado por feminicídio (vedado o livramento), além de exame criminológico e boa conduta carcerária',
+    falsa: 'a Lei 14.843/2024 dispensou o exame criminológico para progressão de regime e a Lei 15.358/2026 manteve em 40% a fração do primário condenado por crime hediondo',
     distratores: [
       'a progressão de regime por salto (do fechado diretamente para o aberto) é admitida pelo STJ quando o apenado cumpre mais da metade da pena (contrariando a Súmula 491 STJ)',
       'o cometimento de falta grave interrompe o prazo para progressão, mas não altera a data-base para a nova contagem',
-      'o tráfico privilegiado (Art. 33, § 4º, Lei 11.343/06) submete-se à fração de 40% por conservar natureza hedionda',
+      'o tráfico privilegiado (Art. 33, § 4º, Lei 11.343/06) submete-se à fração de 70% por conservar natureza hedionda',
     ],
-    fundamento: 'Art. 112 da LEP (Leis 13.964/19, 14.843/24 e 14.994/24); Súmula 491 STJ', url: URL_LEP,
+    fundamento: 'Art. 112 da LEP (Leis 14.843/24, 15.358/26 e 15.402/26); Súmula 491 STJ', url: URL_LEP,
   },
   {
     id: 'lp02', disciplinaId: 'execucao-penal', concursos: ['policia-penal', 'pcma-investigador'],
@@ -277,8 +277,8 @@ interface AspectoNucleo {
  */
 const ASPECTOS_NUCLEOS: Record<string, AspectoNucleo[]> = {
   lp01: [
-    { rotulo: 'percentuais objetivos de progressão', texto: 'os percentuais de progressão de regime variam de 16% para primário sem violência até 70% para reincidente em crime hediondo com resultado morte' },
-    { rotulo: 'feminicídio e vedação de livramento', texto: 'o primário condenado por feminicídio cumpre 55% da pena para progressão e não faz jus a livramento condicional' },
+    { rotulo: 'frações objetivas de progressão', texto: 'para fatos praticados após a Lei nº 15.358/2026, a progressão de regime exige 70% da pena do primário em crime hediondo e 85% do reincidente em crime hediondo com resultado morte' },
+    { rotulo: 'feminicídio e vedação de livramento', texto: 'para fatos praticados após a Lei nº 15.358/2026, o primário condenado por feminicídio cumpre 75% da pena para progressão e não faz jus a livramento condicional' },
     { rotulo: 'requisitos subjetivos da progressão', texto: 'a progressão de regime exige exame criminológico e boa conduta carcerária, além do percentual objetivo de cumprimento da pena' },
   ],
   lp02: [

@@ -349,7 +349,7 @@ const CONCURSOS_BASE_DATA: Concurso[] = [
             id: 'seguranca-publica',
             nome: '2. Organização do Estado e Segurança Pública (Art. 144 CF/88)',
             subitens: [
-              'Rol dos órgãos do Art. 144 (PF, PRF, PFF, PC, PM/CBM, Polícias Penais - EC 104/19)',
+              'Rol dos órgãos do Art. 144 (PF, PRF, PC, PM/CBM, Polícias Penais — EC 104/2019 — e Polícias Municipais — EC 142/2026)',
               'Funções de polícia judiciária da Polícia Civil vs polícia ostensiva da PM',
               'Polícia Federal (competências do Art. 144 §1º) e Guardas Municipais (Art. 144 §8º)',
               'Nacionalidade (Art. 12 — EC 131/2023) e Direitos Políticos (Arts. 14–16)',

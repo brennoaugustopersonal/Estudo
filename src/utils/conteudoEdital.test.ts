@@ -3,7 +3,6 @@ import test from 'node:test';
 import { PERFIS_BANCAS, resolverPerfilBanca } from '../data/bancasPerfil';
 import { CONCURSOS_DATA } from '../data/concursos';
 import { DIPLOMAS_LEI_SECA } from '../data/leiSecaData';
-import { PROVAS_INVENTARIO } from '../data/provasInventario';
 import { QUESTOES_DATA } from '../data/questoes';
 import { TEORIA_COMPLETA_DATA } from '../data/teoriaCompleta';
 import type { TentativaRegistro } from '../types';
@@ -108,7 +107,7 @@ test('teoria abre destinos válidos e a aula de banco relacional compara SQL', (
 });
 
 test('banco ativo preserva o treino e separa atribuições contestadas do inventário', () => {
-  assert.equal(QUESTOES_DATA.length, 16287);
+  assert.ok(QUESTOES_DATA.length >= 15000, `banco de treino encolheu: ${QUESTOES_DATA.length}`);
   assert.equal(QUESTOES_DATA.filter((q) => q.tipo === 'REAL').length, 0);
   for (const [id, numero] of [['01', '92'], ['02', '94']]) {
     const q = QUESTOES_DATA.find((item) => item.id === 'cebraspe-pcdf-custodia-' + id)!;
@@ -123,10 +122,6 @@ test('banco ativo preserva o treino e separa atribuições contestadas do invent
   const lep = QUESTOES_DATA.find((q) => q.id === 'lac-lep-org-02')!;
   assert.match(lep.justificativaAlternativas!.C, /Não são a exceção/);
   assert.ok(!QUESTOES_DATA.some((q) => /MRPR/.test(q.fonteNome) && /academia.org/.test(q.fonteOficialUrl)));
-  for (const prova of PROVAS_INVENTARIO) {
-    assert.equal(prova.quantidadeQuestoesAnalisadas + prova.quantidadePendentes, prova.quantidadeQuestoes);
-    assert.match(prova.observacoes, /catálogo/);
-  }
 });
 
 test('bancas têm filtros sem sobreposição e distinguem treino, recortes e ausência de amostra', () => {

@@ -86,7 +86,7 @@ test('filtrarQuestoesPorEstadoEstudo filtra nao resolvidas, erradas recentes e s
     ['q2']
   );
   assert.deepEqual(
-    filtrarQuestoesPorEstadoEstudo(qs, tentativas, 'SO_PROVA_REAL').map((q) => q.id),
+    filtrarQuestoesPorEstadoEstudo(qs, tentativas, 'FAVORITAS', ['q1', 'q3']).map((q) => q.id),
     ['q1', 'q3']
   );
 });

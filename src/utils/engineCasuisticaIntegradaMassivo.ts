@@ -139,14 +139,14 @@ const CASOS_INTEGRADOS: CasoIntegradoPolicial[] = [
     id: 'ci05', disciplinaId: 'legislacao-especial', concursos: TODAS_POLICIAS,
     topicoId: 'pacote-anticrime-cadeia-juiz', topicoNome: 'Pacote Anticrime (Lei 13.964/19), Crimes Cibernéticos e LGPD Policial',
     caso: 'equipe policial investiga fraude bancária eletrônica interestadual praticada por associação criminosa mediante invasão de dispositivo informático e estelionato eletrônico',
-    solucaoCorreta: 'aplica-se a qualificadora da fraude eletrônica no estelionato (Art. 171, § 2º-A, CP — pena de 4 a 8 anos, ação pública condicionada em regra, salvo exceções como idoso/vulnerável/Administração); a LGPD não se aplica integralmente a fins exclusivos de segurança pública e investigação penal (Art. 4º, III, Lei 13.709/18)',
+    solucaoCorreta: 'aplica-se a qualificadora da fraude eletrônica no estelionato (Art. 171, § 2º-A, CP — pena de 4 a 8 anos, ação pública incondicionada desde a Lei 15.397/2026); a LGPD não se aplica integralmente a fins exclusivos de segurança pública e investigação penal (Art. 4º, III, Lei 13.709/18)',
     solucaoErrada: 'a Lei Geral de Proteção de Dados (LGPD) proíbe o tratamento de dados pessoais em investigações criminais sem consentimento prévio e expresso do investigado',
     distratores: [
-      'a ação penal no estelionato permanece 100% pública incondicionada mesmo contra vítima maior e capaz após o Pacote Anticrime',
+      'o estelionato eletrônico cometido depois da Lei 15.397/2026 só pode ser processado se a vítima oferecer representação em seis meses',
       'a competência territorial no estelionato por transferência bancária/PIX pertence sempre ao local da agência onde o golpista abriu a conta (contrariando o Art. 70, § 4º, CPP)',
       'o crime de invasão de dispositivo informático (Art. 154-A CP) exige necessariamente prejuízo financeiro consumado',
     ],
-    fundamento: 'Art. 171 §§ 2º-A e 5º CP; Art. 70 § 4º CPP; Art. 4º, III, da Lei 13.709/2018 (LGPD)', url: URL_CP,
+    fundamento: 'Art. 171, § 2º-A, CP (Lei 15.397/2026 revogou o § 5º); Art. 70 § 4º CPP; Art. 4º, III, da Lei 13.709/2018 (LGPD)', url: URL_CP,
   },
   {
     id: 'ci06', disciplinaId: 'dir-penal', concursos: TODAS_POLICIAS,

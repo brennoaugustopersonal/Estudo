@@ -13,7 +13,7 @@ const DIPLOMAS_LEI_SECA_RAW: DiplomaLegal[] = [
     esfera: 'FEDERAL',
     ultimaAtualizacao: 'EC nº 104/2019 (Polícias Penais) e Jurisprudência STF até 2025',
     resumoEstrategico:
-      'Espinha dorsal de todas as 7 carreiras. Domine as exceções da inviolabilidade domiciliar, sigilo de comunicações, requisitos de prisão, princípios do LIMPE e competências exatas do art. 144 (PF, PRF, PC, PM, Polícias Penais e Guardas Municipais).',
+      'Espinha dorsal de todas as 7 carreiras. Domine as exceções da inviolabilidade domiciliar, sigilo de comunicações, requisitos de prisão, princípios do LIMPE e competências exatas do art. 144 (PF, PRF, PC, PM, Polícias Penais, Polícias Municipais e Guardas Municipais).',
     concursosAlvo: [
       'pcma-investigador',
       'gmi-imperatriz',
@@ -128,15 +128,25 @@ const DIPLOMAS_LEI_SECA_RAW: DiplomaLegal[] = [
       },
       {
         id: 'cf-art144-seguranca',
-        numero: 'Art. 144, §§ 1º, 4º, 5º-A, 8º e 10',
-        epigrafe: 'Órgãos da Segurança Pública e Segurança Viária',
+        numero: 'Art. 144, §§ 2º, 4º, 5º-A, 8º, 8º-A e 10',
+        epigrafe: 'Órgãos da Segurança Pública e Segurança Viária (redação da EC nº 142/2026)',
         texto:
-          'A segurança pública, dever do Estado, direito e responsabilidade de todos, é exercida através dos seguintes órgãos: polícia federal; polícia rodoviária federal; polícia ferroviária federal; polícias civis; polícias militares e corpos de bombeiros militares; polícias penais federal, estaduais e distrital. § 5º-A Às polícias penais, vinculadas ao órgão administrador do sistema penal da unidade federativa a que pertencem, cabe a segurança dos estabelecimentos penais. § 8º Os Municípios poderão constituir guardas municipais destinadas à proteção de seus bens, serviços e instalações, conforme dispuser a lei. § 10 A segurança viária compete, no âmbito dos Estados, do Distrito Federal e dos Municípios, aos respectivos órgãos ou entidades executivos e seus agentes de trânsito.',
+          'A segurança pública, dever do Estado, direito e responsabilidade de todos, é exercida em regime de cooperação federativa, para a preservação da ordem pública, da incolumidade das pessoas e do patrimônio, por meio da atuação integrada e descentralizada dos seguintes órgãos: I - polícia federal; II - polícia rodoviária federal; III - (revogado); IV - polícias civis; V - polícias militares e corpos de bombeiros militares; VI - polícias penais federal, estaduais e distrital; VII - polícias municipais. § 2º A polícia rodoviária federal, órgão permanente, organizado e mantido pela União e estruturado em carreira, destina-se, na forma da lei, a exercer o policiamento ostensivo das rodovias, ferrovias e hidrovias federais, ressalvadas as competências das Forças Armadas. § 4º Às polícias civis, dirigidas por delegados de polícia de carreira, incumbem, ressalvada a competência da União, as funções de polícia judiciária e a apuração de infrações penais, exceto as militares. § 5º-A Às polícias penais federal, estaduais e distrital, órgãos de natureza civil, estruturados em carreiras, vinculados ao órgão administrador do sistema penal da unidade federativa a que pertencem, cabem a custódia, a ordem e disciplina e a segurança dos estabelecimentos penais, na forma da lei. § 8º Os Municípios poderão constituir guardas municipais destinadas à proteção de seus bens, serviços e instalações, conforme dispuser a lei. § 8º-A Os Municípios poderão constituir polícias municipais, de natureza civil, organizadas em carreira, para a realização de ações de policiamento ostensivo e comunitário (...). § 10 A segurança viária compete, no âmbito dos Estados, do Distrito Federal e dos Municípios, aos respectivos órgãos ou entidades executivos e seus agentes de trânsito.',
         grifos: [
           {
             trecho: 'polícias penais federal, estaduais e distrital',
             tipo: 'PEGADINHA',
-            nota: 'Incluídas pela EC nº 104/2019! Atenção: NÃO existe Polícia Penal Municipal.',
+            nota: 'Incluídas pela EC nº 104/2019. A EC nº 142/2026 ampliou o § 5º-A: além da segurança, cabem a elas a custódia, a ordem e a disciplina. NÃO existe Polícia Penal Municipal.',
+          },
+          {
+            trecho: 'polícias municipais',
+            tipo: 'PEGADINHA',
+            nota: 'Inciso VII e § 8º-A, incluídos pela EC nº 142/2026. O Município PODE criar (faculdade), exige acreditação pelo conselho estadual de segurança pública e capacidade financeira própria, e não pode manter dois órgãos municipais com atribuições sobrepostas.',
+          },
+          {
+            trecho: 'rodovias, ferrovias e hidrovias federais',
+            tipo: 'PEGADINHA',
+            nota: 'Até a EC nº 142/2026 a PRF cuidava só das rodovias federais e existia, no papel, a Polícia Ferroviária Federal (inciso III e § 3º, hoje revogados). Edital publicado antes de dezembro de 2026 cobra a redação anterior.',
           },
           {
             trecho: 'guardas municipais destinadas à proteção de seus bens, serviços e instalações',
@@ -149,11 +159,11 @@ const DIPLOMAS_LEI_SECA_RAW: DiplomaLegal[] = [
             nota: 'EC nº 82/2014 constitucionalizou a segurança viária (§ 10) e a carreira dos agentes de trânsito estruturada em lei.',
           },
         ],
-        lacunas: ['polícias penais', 'estabelecimentos penais', 'guardas municipais', 'segurança viária', 'agentes de trânsito'],
+        lacunas: ['polícias penais', 'polícias municipais', 'rodovias, ferrovias e hidrovias federais', 'estabelecimentos penais', 'guardas municipais', 'segurança viária', 'agentes de trânsito'],
         disciplinaId: 'direito-constitucional',
         topicoRelacionado: 'Segurança Pública (Art. 144 CF)',
         incidencia: 'ALTISSIMA',
-        atualizacao: 'EC nº 104/2019 e ADPF 995 STF',
+        atualizacao: 'EC nº 104/2019, EC nº 142/2026 e ADPF 995 STF',
       },
     ],
   },
@@ -351,7 +361,7 @@ const DIPLOMAS_LEI_SECA_RAW: DiplomaLegal[] = [
         numero: 'Arts. 306 e 310',
         epigrafe: 'Formalização do Flagrante e Audiência de Custódia',
         texto:
-          'Art. 306, § 1º Em até 24 (vinte e quatro) horas após a realização da prisão, será encaminhado ao juiz competente o auto de prisão em flagrante e, caso o autuado não informe o nome de seu advogado, cópia integral para a Defensoria Pública. § 2º No mesmo prazo, será entregue ao preso, mediante recibo, a nota de culpa, assinada pela autoridade, com o motivo da prisão, o nome do condutor e os das testemunhas. Art. 310. Após receber o auto de prisão em flagrante, no prazo máximo de até 24 (vinte e quatro) horas após a realização da prisão, o juiz deverá promover audiência de custódia com a presença do acusado, seu advogado ou Defensor Público e o membro do Ministério Público.',
+          'Art. 306, § 1º Em até 24 (vinte e quatro) horas após a realização da prisão, será encaminhado ao juiz competente o auto de prisão em flagrante e, caso o autuado não informe o nome de seu advogado, cópia integral para a Defensoria Pública. § 2º No mesmo prazo, será entregue ao preso, mediante recibo, a nota de culpa, assinada pela autoridade, com o motivo da prisão, o nome do condutor e os das testemunhas. Art. 310. Após receber o auto de prisão em flagrante, no prazo máximo de até 24 (vinte e quatro) horas após a realização da prisão, o juiz deverá promover, por meio de videoconferência em tempo real, audiência de custódia com a presença do acusado, seu advogado constituído ou membro da Defensoria Pública e o membro do Ministério Público, e, nessa audiência, o juiz deverá, fundamentadamente: I - relaxar a prisão ilegal; ou II - converter a prisão em flagrante em preventiva, quando presentes os requisitos constantes do art. 312 deste Código, e se revelarem inadequadas ou insuficientes as medidas cautelares diversas da prisão; ou III - conceder liberdade provisória, com ou sem fiança.',
         grifos: [
           {
             trecho: 'Em até 24 (vinte e quatro) horas',
@@ -359,16 +369,21 @@ const DIPLOMAS_LEI_SECA_RAW: DiplomaLegal[] = [
             nota: 'Triplo prazo de 24h: (1) envio do APF ao juiz/DPE; (2) entrega da nota de culpa ao preso; (3) realização da audiência de custódia.',
           },
           {
+            trecho: 'por meio de videoconferência em tempo real',
+            tipo: 'PEGADINHA',
+            nota: 'Mudança da Lei nº 15.358/2026: a videoconferência virou a regra, e a audiência presencial fica para situações excepcionais (§ 13). O preso tem direito a entrevista prévia e reservada com o defensor (§ 9º).',
+          },
+          {
             trecho: 'nota de culpa',
             tipo: 'PEGADINHA',
             nota: 'Deve conter: motivo da prisão, nome do condutor e nome das testemunhas, assinada pela autoridade policial.',
           },
         ],
-        lacunas: ['24 (vinte e quatro) horas', 'Defensoria Pública', 'nota de culpa', 'audiência de custódia'],
+        lacunas: ['24 (vinte e quatro) horas', 'Defensoria Pública', 'nota de culpa', 'videoconferência em tempo real', 'audiência de custódia'],
         disciplinaId: 'direito-processual-penal',
         topicoRelacionado: 'Prisão em Flagrante e Custódia',
         incidencia: 'ALTISSIMA',
-        atualizacao: 'Lei nº 13.964/2019',
+        atualizacao: 'Leis nº 13.964/2019, 15.272/2025 e 15.358/2026',
       },
     ],
   },
@@ -580,9 +595,9 @@ const DIPLOMAS_LEI_SECA_RAW: DiplomaLegal[] = [
     titulo: 'Lei de Execução Penal — Falta Grave, RDD, Progressão e Remição',
     numeroNorma: 'Lei nº 7.210/1984',
     esfera: 'FEDERAL',
-    ultimaAtualizacao: 'Atualizada pela Lei nº 14.843/2024 (Saída Temporária e Exame Criminológico)',
+    ultimaAtualizacao: 'Atualizada até a Lei nº 15.410/2026 (progressão das Leis 15.358 e 15.402/2026)',
     resumoEstrategico:
-      'Matéria central da Polícia Penal (SEAP-MA / SENAPPEN) e frequente em PCMA/PF. Memorize os prazos do RDD (até 2 anos), isolamento preventivo (até 10 dias), percentuais do art. 112 (16% a 70%), remição 3:1 trabalho / 12h estudo e mudanças da Lei 14.843/2024.',
+      'Matéria central da Polícia Penal (SEAP-MA / SENAPPEN) e frequente em PCMA/PF. Memorize os prazos do RDD (até 2 anos), isolamento preventivo (até 10 dias), percentuais do art. 112 (de 1/6 a 85%, redação de 2026), remição 3:1 trabalho / 12h estudo e as mudanças da Lei 14.843/2024.',
     concursosAlvo: ['policia-penal', 'pcma-investigador', 'pf-agente'],
     artigos: [
       {
@@ -616,11 +631,21 @@ const DIPLOMAS_LEI_SECA_RAW: DiplomaLegal[] = [
       },
       {
         id: 'lep-art112-122-lei14843',
-        numero: 'Arts. 112 e 122 (Lei 14.843/2024)',
+        numero: 'Arts. 112 e 122 (redação de 2026)',
         epigrafe: 'Progressão de Regime, Exame Criminológico e Saída Temporária',
         texto:
-          'Art. 112, § 1º Em todos os casos, o apenado somente terá direito à progressão de regime se ostentar boa conduta carcerária, comprovada pelo diretor do estabelecimento, e pelos resultados do exame criminológico. Percentuais-chave: 16% (primário, sem violência/grave ameaça); 40% (primário, crime hediondo sem morte); 50% (primário, hediondo com morte — vedado livramento condicional); 70% (reincidente em hediondo com morte — vedado livramento condicional). Art. 122, § 2º Não terá direito à saída temporária o condenado que cumpre pena por praticar crime hediondo ou com violência ou grave ameaça contra pessoa.',
+          'Art. 112. A pena privativa de liberdade será executada de forma progressiva com a transferência para regime menos rigoroso, a ser determinada pelo juiz, quando o preso tiver cumprido ao menos 1/6 (um sexto) da pena no regime anterior e seu mérito indicar a progressão, observadas as seguintes exceções: 25% (primário, com violência ou grave ameaça); 30% (reincidente, com violência ou grave ameaça); 20% (reincidente em crime diverso); 70% (primário em crime hediondo ou equiparado); 75% (hediondo com resultado morte, comando de organização criminosa ultraviolenta, milícia privada ou feminicídio, se primário); 80% (reincidente em hediondo); 85% (reincidente em hediondo com resultado morte, vedado o livramento condicional). § 1º Em todos os casos, o apenado somente terá direito à progressão de regime se ostentar boa conduta carcerária, comprovada pelo diretor do estabelecimento, e pelos resultados do exame criminológico. Art. 122, § 2º Não terá direito à saída temporária o condenado que cumpre pena por praticar crime hediondo ou com violência ou grave ameaça contra pessoa.',
         grifos: [
+          {
+            trecho: '70% (primário em crime hediondo ou equiparado)',
+            tipo: 'PEGADINHA',
+            nota: 'Lei 15.358/2026: os antigos 40, 50, 55, 60 e 70% dos hediondos viraram 70, 75, 80 e 85%. Por ser mais grave, a regra nova só vale para fatos a partir de 25/3/2026.',
+          },
+          {
+            trecho: '1/6 (um sexto)',
+            tipo: 'PEGADINHA',
+            nota: 'Lei 15.402/2026: a regra geral deixou de ser 16% e voltou a ser 1/6 da pena.',
+          },
           {
             trecho: 'resultados do exame criminológico',
             tipo: 'PEGADINHA',
@@ -632,11 +657,11 @@ const DIPLOMAS_LEI_SECA_RAW: DiplomaLegal[] = [
             nota: 'A Lei 14.843/2024 restringiu drasticamente a "saidinha" (mantendo basicamente para frequência a curso supletivo/profissionalizante ou ensino médio/superior no semiaberto).',
           },
         ],
-        lacunas: ['exame criminológico', '16%', '40%', '50%', '70%', 'crime hediondo ou com violência ou grave ameaça'],
+        lacunas: ['exame criminológico', '1/6 (um sexto)', '70%', '75%', '80%', '85%', 'crime hediondo ou com violência ou grave ameaça'],
         disciplinaId: 'execucao-penal',
         topicoRelacionado: 'Progressão e Saída Temporária (Lei 14.843/24)',
         incidencia: 'ALTISSIMA',
-        atualizacao: 'Lei nº 14.843/2024',
+        atualizacao: 'Leis nº 15.358/2026 e nº 15.402/2026',
       },
       {
         id: 'lep-art126-127-remicao',

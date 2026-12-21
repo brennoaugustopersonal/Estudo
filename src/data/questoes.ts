@@ -1,5 +1,5 @@
 import { Questao } from '../types';
-import { DISCIPLINAS_CANONICAS_MAP } from './matrizesConhecimento';
+import { DISCIPLINAS_CANONICAS_MAP } from './disciplinasCanonicas';
 import { QUESTOES_EXPANSAO_PCMA_1 } from './questoesExpansaoPCMA1';
 import { QUESTOES_EXPANSAO_IMPERATRIZ_1 } from './questoesExpansaoImperatriz1';
 import { QUESTOES_EXPANSAO_TRANSVERSAL } from './questoesExpansaoTransversal';
@@ -43,18 +43,14 @@ function padronizarBancaExibicao(banca: string): string {
   return banca.trim();
 }
 
-const DISCIPLINA_CANONICA: Record<string, { id: string; nome: string }> = {
-  'direito-militar': { id: 'direito-militar', nome: DISCIPLINAS_CANONICAS_MAP['direito-militar'] },
-  administrativo: { id: 'dir-administrativo', nome: 'Noções de Direito Administrativo' },
-  'dir-administrativo': { id: 'dir-administrativo', nome: 'Noções de Direito Administrativo' },
-  penal: { id: 'dir-penal', nome: 'Noções de Direito Penal' },
-  'dir-penal': { id: 'dir-penal', nome: 'Noções de Direito Penal' },
-  'processo-penal': { id: 'dir-processual-penal', nome: 'Noções de Direito Processual Penal' },
-  'dir-processual-penal': { id: 'dir-processual-penal', nome: 'Noções de Direito Processual Penal' },
-  geohistoria: { id: 'geohistoria-imperatriz', nome: 'História e Geografia de Imperatriz e do Maranhão' },
-  'historia-imperatriz': { id: 'geohistoria-imperatriz', nome: 'História e Geografia de Imperatriz e do Maranhão' },
-  'historia-maranhao': { id: 'geohistoria-imperatriz', nome: 'História e Geografia de Imperatriz e do Maranhão' },
-  'geohistoria-imperatriz': { id: 'geohistoria-imperatriz', nome: 'História e Geografia de Imperatriz e do Maranhão' },
+// Grafias antigas que ainda aparecem nos pacotes de treino.
+const APELIDOS_DISCIPLINA: Record<string, string> = {
+  administrativo: 'dir-administrativo',
+  penal: 'dir-penal',
+  'processo-penal': 'dir-processual-penal',
+  geohistoria: 'geohistoria-imperatriz',
+  'historia-imperatriz': 'geohistoria-imperatriz',
+  'historia-maranhao': 'geohistoria-imperatriz',
 };
 
 // Preserva os vínculos de estudo até conferir caderno completo, versão, página,
@@ -2215,9 +2211,8 @@ const TOPICOS_PENAIS_TRANSITO = new Set([
 ]);
 
 function enriquecerQuestao(q: Questao): Questao {
-  const canon = DISCIPLINA_CANONICA[q.disciplinaId];
-  const disciplinaId = canon ? canon.id : q.disciplinaId;
-  const disciplinaNome = canon ? canon.nome : q.disciplinaNome;
+  const disciplinaId = APELIDOS_DISCIPLINA[q.disciplinaId] ?? q.disciplinaId;
+  const disciplinaNome = DISCIPLINAS_CANONICAS_MAP[disciplinaId] ?? q.disciplinaNome;
   const topicoNome = q.topicoNome || disciplinaNome;
   const h = hashDeterministico(q.id);
 

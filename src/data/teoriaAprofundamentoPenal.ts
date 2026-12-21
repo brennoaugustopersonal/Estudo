@@ -13,7 +13,7 @@ export const TEORIA_APROFUNDAMENTO_PENAL: Record<string, ConteudoAprofundadoTopi
         conteudo:
           'REFORMA HISTÓRICA DA LEI Nº 14.994/2024 (Pacote Antifeminicídio): O feminicídio deixou de ser mera qualificadora do homicídio (antigo Art. 121, § 2º, VI) e tornou-se CRIME AUTÔNOMO no novo Art. 121-A do Código Penal ("Matar mulher por razões da condição do sexo feminino"), com pena elevadíssima de RECLUSÃO DE 20 A 40 ANOS! Consideram-se razões da condição do sexo feminino quando o crime envolve violência doméstica e familiar OU menosprezo/discriminação à condição de mulher.',
         pontosChave: [
-          'Pacote Antifeminicídio (2024): progressão de regime mais rigorosa no feminicídio (55% se primário, vedado livramento condicional!) e transferência para presídio federal de segurança máxima quando ameaçar a vítima/familiares.',
+          'Pacote Antifeminicídio (2024): progressão de regime mais rigorosa no feminicídio (55% em 2024 e 75% desde a Lei 15.358/2026, se primário, vedado livramento condicional!) e transferência para presídio federal de segurança máxima quando ameaçar a vítima/familiares.',
           'Homicídio Privilegiado-Qualificado (híbrido): É POSSÍVEL coexistirem desde que a qualificadora seja de natureza OBJETIVA (ex: motivo de relevante valor moral + meio cruel/asfixia) — continua sendo crime NÃO HEDIONDO (STJ).',
         ],
       },
@@ -33,7 +33,7 @@ export const TEORIA_APROFUNDAMENTO_PENAL: Record<string, ConteudoAprofundadoTopi
         'Agressor mata sua ex-companheira por ciúmes após o término do relacionamento e a denúncia o enquadra no crime do Art. 121-A do Código Penal, aplicando pena base entre 20 e 40 anos.',
       analisePassoAPasso: [
         '1º — Pela Lei nº 14.994/2024, o feminicídio passou para o Art. 121-A do CP como tipo penal autônomo (20 a 40 anos de reclusão).',
-        '2º — Continua sendo crime doloso contra a vida de competência do Tribunal do Júri e crime hediondo, mas agora com regras próprias de progressão (55%) e perda automática de cargo/função/mandato eletivo e poder familiar.',
+        '2º — Continua sendo crime doloso contra a vida de competência do Tribunal do Júri e crime hediondo, com progressão em 75% para o primário (Lei 15.358/2026) e perda automática de cargo/função/mandato eletivo e poder familiar.',
       ],
       conclusaoBanca: 'Enquadramento correto no Art. 121-A do CP; atenção máxima a questões desatualizadas que ainda citam 12 a 30 anos.',
     },
@@ -101,13 +101,24 @@ export const TEORIA_APROFUNDAMENTO_PENAL: Record<string, ConteudoAprofundadoTopi
         ],
       },
       {
+        titulo: 'Tabela de penas depois da Lei nº 15.397/2026',
+        conteudo:
+          'A Lei nº 15.397, de 30/4/2026, refez as penas dos crimes patrimoniais, e questão antiga pode trazer número velho. Furto simples: 1 a 6 anos (era 1 a 4). Repouso noturno: aumento de metade (era 1/3). Furto qualificado do § 4º: 2 a 8 anos. Furto com pena de 4 a 10 anos: fraude eletrônica (§ 4º-B), explosivo (§ 4º-A), veículo levado a outro Estado ou ao exterior (§ 5º), animal de produção ou doméstico, celular, computador ou tablet (§ 6º), arma de fogo ou explosivos (§ 7º). Roubo simples: 6 a 10 anos (era 4 a 10). Latrocínio: 24 a 30 anos (era 20 a 30). Receptação simples: 2 a 6 anos (era 1 a 4); a qualificada continua 3 a 8.',
+        pontosChave: [
+          'O roubo de celular ou de arma de fogo passou a ter causa de aumento de 1/3 até metade (art. 157, § 2º, IX e X).',
+          'Com pena máxima de 6 anos, o furto simples deixou de admitir fiança pelo delegado (art. 322 do CPP: até 4 anos) e segue fora do JECRIM.',
+          'São normas mais graves: não alcançam fatos anteriores (art. 5º, XL, da CF).',
+        ],
+      },
+      {
         titulo: '2. Extorsão (Art. 158), Estelionato Digital, Receptação e Latrocínio',
         conteudo:
           'Extorsão (Art. 158) difere do Roubo pela exigência de COLABORAÇÃO DA VÍTIMA (fazer, tolerar ou deixar de fazer algo, ex: digitar senha no caixa eletrônico ou transferir via PIX sob coação). Pela Súmula 96 STJ, a extorsão consuma-se independentemente da obtenção da vantagem indevida (crime formal!). Latrocínio (Art. 157, § 3º, II): se houver morte + morte/subtração consumada ou tentada? Pela Súmula 610 STF, há latrocínio CONSUMADO quando o homicídio se consuma, AINDA QUE o agente não realize a subtração dos bens da vítima!',
         pontosChave: [
           'Súmula 567 STJ: Sistema de vigilância eletrônica (câmeras/segurança de mercado) NÃO torna o crime de furto impossível.',
-          'Estelionato (Art. 171 § 5º CP): regra geral agora é AÇÃO PENAL PÚBLICA CONDICIONADA À REPRESENTAÇÃO, salvo contra Administração Pública, criança/adolescente, doente mental ou maior de 70 anos/incapaz.',
-          'Fraude eletrônica (§ 2º-A Art. 171 e § 4º-B Art. 155): reclusão de 4 a 8 anos (inafiançável na delegacia!).',
+          'Estelionato: a Lei nº 15.397/2026 revogou o § 5º do art. 171, e a ação voltou a ser PÚBLICA INCONDICIONADA. A representação só continua exigida, como regra, para fatos anteriores (norma mais favorável ao réu).',
+          'Fraude eletrônica: estelionato do art. 171, § 2º-A = 4 a 8 anos; furto do art. 155, § 4º-B = 4 a 10 anos (Lei 15.397/2026). Nos dois o delegado não pode arbitrar fiança, porque a pena máxima passa de 4 anos.',
+          'Conta laranja: quem cede conta bancária para circular dinheiro de crime responde por estelionato (art. 171, § 2º, VII, incluído em 2026).',
         ],
       },
     ],
@@ -164,14 +175,14 @@ export const TEORIA_APROFUNDAMENTO_PENAL: Record<string, ConteudoAprofundadoTopi
         explicacao: 'Basta a inversão da posse por curto instante (amotio) para consumar furto ou roubo, dispensada posse mansa e pacífica.',
       },
       {
-        pergunta: 'Qual a regra atual de ação penal no estelionato simples praticado contra vítima adulta de 35 anos (Art. 171, § 5º CP)?',
+        pergunta: 'Qual a ação penal do estelionato praticado em agosto de 2026 contra vítima adulta de 35 anos?',
         opcoes: [
           'Ação penal pública condicionada à representação da vítima.',
-          'Ação penal pública incondicionada em todas as hipóteses.',
+          'Ação penal pública incondicionada.',
           'Ação penal privada exclusiva mediante queixa-crime.',
         ],
-        corretaIndex: 0,
-        explicacao: 'Desde o Pacote Anticrime, o estelionato tornou-se de ação penal pública condicionada à representação, salvo exceções legais.',
+        corretaIndex: 1,
+        explicacao: 'A Lei nº 15.397/2026 revogou o § 5º do art. 171, que exigia representação como regra. Depois dela, a ação é pública incondicionada.',
       },
     ],
   },

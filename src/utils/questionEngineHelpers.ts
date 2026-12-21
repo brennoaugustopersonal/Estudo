@@ -1,5 +1,5 @@
 import { ConcursoId, NivelDificuldade, Questao } from '../types';
-import { DISCIPLINAS_CANONICAS_MAP } from '../data/matrizesConhecimento';
+import { DISCIPLINAS_CANONICAS_MAP } from '../data/disciplinasCanonicas';
 
 export const BANCAS_PADRAO = [
   'CEBRASPE / CESPE',

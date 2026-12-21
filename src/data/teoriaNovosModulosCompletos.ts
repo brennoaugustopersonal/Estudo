@@ -1591,7 +1591,7 @@ export const TEORIA_NOVOS_MODULOS_COMPLETOS: ModuloDisciplinaTeoria[] = [
         subtitulo: 'Integrantes Operacionais vs. Estratégicos, Órgãos de Trânsito, Guardas Municipais e PNSP',
         artigosOuFundamentos: [
           'Art. 9º: cria o SUSP, coordenado pelo Ministério da Justiça e Segurança Pública (MJSP)',
-          'Integrantes OPERACIONAIS (§2º): PF, PRF, Polícia Ferroviária, PC, PM, CBM, Polícias Penais, Guardas Municipais, órgãos de trânsito, perícia oficial, agentes penitenciários e de trânsito',
+          'Integrantes OPERACIONAIS (§2º): PF, PRF, PC, PM, CBM, guardas municipais, órgãos do sistema penitenciário, institutos oficiais de perícia, Senasp, secretarias estaduais de segurança, defesa civil, agentes de trânsito, guarda portuária e polícia legislativa',
           'Integrantes ESTRATÉGICOS (§1º): União, Estados, DF e Municípios (por meio de seus órgãos de segurança) + Conselhos de Segurança Pública',
           'Política Nacional de Segurança Pública e Defesa Social (PNSPDS) — duração do plano: 10 anos (art. 22)',
         ],
@@ -1601,7 +1601,7 @@ export const TEORIA_NOVOS_MODULOS_COMPLETOS: ModuloDisciplinaTeoria[] = [
           {
             titulo: '1. Estrutura do SUSP: Estratégicos vs. Operacionais (Art. 9º)',
             conteudo:
-              'Inspirado no SUS (saúde), o SUSP busca integração, compartilhamento de dados (SINESP), inteligência policial e planejamento decenal. O art. 9º divide os integrantes em dois grupos: (a) ESTRATÉGICOS (§1º): a União, os Estados, o DF e os Municípios (por intermédio dos respectivos poderes executivos), bem como os Conselhos de Segurança Pública e Defesa Social; e (b) OPERACIONAIS (§2º): Polícia Federal, PRF, Polícia Ferroviária Federal, Polícias Civis, Polícias Militares, Corpos de Bombeiros Militares, Polícias Penais (incluídas com a EC 104/19), Guardas Municipais, órgãos do sistema penitenciário, institutos oficiais de criminalística/medicina legal/identificação, agentes de trânsito e a Secretaria Nacional de Segurança Pública (Senasp). Atenção: a inclusão das Guardas Municipais e dos órgãos de trânsito no §2º é pegadinha clássica!',
+              'Inspirado no SUS (saúde), o SUSP busca integração, compartilhamento de dados (SINESP), inteligência policial e planejamento decenal. O art. 9º divide os integrantes em dois grupos: (a) ESTRATÉGICOS (§1º): a União, os Estados, o DF e os Municípios (por intermédio dos respectivos poderes executivos), bem como os Conselhos de Segurança Pública e Defesa Social; e (b) OPERACIONAIS (§2º): Polícia Federal, PRF, Polícias Civis, Polícias Militares, Corpos de Bombeiros Militares, Guardas Municipais, órgãos do sistema penitenciário (onde hoje estão as polícias penais), institutos oficiais de criminalística/medicina legal/identificação, Senasp, secretarias estaduais de segurança pública, Sedec, Senad, agentes de trânsito, guarda portuária e, desde 2023, a polícia legislativa. A Polícia Ferroviária Federal constava do inciso III do projeto, mas o inciso foi VETADO. A EC nº 142/2026 levou o SUSP para dentro da Constituição (art. 144-A), com diretrizes de força-tarefa, interoperabilidade e compartilhamento de informações. Atenção: a inclusão das Guardas Municipais e dos órgãos de trânsito no §2º é pegadinha clássica!',
             pontosChave: [
               'Forças Armadas NÃO são integrantes operacionais permanentes do SUSP (atuam apenas em hipóteses constitucionais excepcionais, como GLO).',
               'Guardas Municipais e órgãos de trânsito SÃO integrantes operacionais do SUSP.',
@@ -1638,7 +1638,7 @@ export const TEORIA_NOVOS_MODULOS_COMPLETOS: ModuloDisciplinaTeoria[] = [
           colunas: ['Categoria', 'Quem compõe', 'Atenção de Prova'],
           linhas: [
             ['Estratégicos (§1º)', 'União, Estados, DF, Municípios e Conselhos', 'Planejamento, diretrizes e controle social'],
-            ['Operacionais (§2º)', 'PF, PRF, PFF, PC, PM, CBM, PP, GM, Trânsito, Perícia', 'Guarda Municipal e Órgãos de Trânsito INCLUÍDOS'],
+            ['Operacionais (§2º)', 'PF, PRF, PC, PM, CBM, GM, sistema penitenciário, perícia, agentes de trânsito, guarda portuária', 'Guarda Municipal e Órgãos de Trânsito INCLUÍDOS'],
             ['NÃO integram', 'Forças Armadas (Exército, Marinha, Aeronáutica)', 'Atuam apenas excepcionalmente (ex.: GLO)'],
           ],
         },
@@ -1670,7 +1670,7 @@ export const TEORIA_NOVOS_MODULOS_COMPLETOS: ModuloDisciplinaTeoria[] = [
         pegadinhasComparadas: [
           {
             certo: 'Guardas Municipais e agentes/órgãos de trânsito são integrantes operacionais do SUSP (art. 9º, §2º).',
-            pegadinha: 'Apenas as polícias listadas nos incisos I a V do art. 144 integram operacionalmente o SUSP.',
+            pegadinha: 'Apenas as polícias listadas nos incisos do art. 144 integram operacionalmente o SUSP.',
           },
           {
             certo: 'As Forças Armadas não integram o rol ordinário de órgãos operacionais do SUSP.',

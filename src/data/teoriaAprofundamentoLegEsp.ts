@@ -18,9 +18,9 @@ export const TEORIA_APROFUNDAMENTO_LEG_ESP: Record<string, ConteudoAprofundadoTo
         ],
       },
       {
-        titulo: '2. Progressão de Regime pós-Pacote Anticrime e Exceções de Hediondez',
+        titulo: '2. Progressão de Regime (Lei 15.358/2026) e Exceções de Hediondez',
         conteudo:
-          'Após o Pacote Anticrime (Lei 13.964/19), o Art. 112 da LEP estabelece percentuais específicos: Crime Hediondo/Equiparado SEM resultado morte = 40% (primário) e 60% (reincidente específico em hediondo); COM resultado morte = 50% (primário — VEDADO livramento condicional!) e 70% (reincidente específico em hediondo — VEDADO livramento condicional!); Feminicídio (Lei 14.994/24) = 55% (primário, VEDADO livramento condicional!).',
+          'O art. 112 da LEP foi endurecido pela Lei nº 15.358/2026. Para crime hediondo ou equiparado: SEM resultado morte = 70% (primário) e 80% (reincidente em hediondo); COM resultado morte = 75% (primário) e 85% (reincidente em hediondo), sempre vedado o livramento condicional. O feminicídio cometido por primário também exige 75%, sem livramento. Como a lei é mais grave, ela só alcança fatos a partir de 25/3/2026: para os anteriores continuam valendo 40%, 50%, 55% (feminicídio), 60% e 70%, do Pacote Anticrime e da Lei 14.994/2024.',
         pontosChave: [
           'Tráfico Privilegiado (Art. 33, § 4º da Lei 11.343/06) NÃO É HEDIONDO (Art. 112, § 5º da LEP + STF)!',
           'Roubo majorado APENAS pelo concurso de agentes (sem arma de fogo e sem restrição de liberdade) NÃO É HEDIONDO!',
@@ -31,12 +31,12 @@ export const TEORIA_APROFUNDAMENTO_LEG_ESP: Record<string, ConteudoAprofundadoTo
     exemploAplicado: {
       titulo: 'Casos Policiais — Rol Taxativo de Hediondez & Liberdade Provisória',
       cenario:
-        'Preso em flagrante por tráfico privilegiado (Art. 33 § 4º) tem sua liberdade provisória negada pelo delegado e depois recebe negativa de progressão com cálculo de 40%.',
+        'Preso em flagrante por tráfico privilegiado (Art. 33 § 4º) tem sua liberdade provisória negada pelo delegado e depois recebe negativa de progressão com o percentual de crime hediondo.',
       analisePassoAPasso: [
         '1º — Delegado nunca pode arbitrar fiança em crime equiparado a hediondo, mas o juiz PODE conceder liberdade provisória SEM fiança se ausentes os requisitos da preventiva.',
-        '2º — Tráfico privilegiado (§ 4º) não é crime hediondo: progride como crime comum sem violência (16% se primário)!',
+        '2º — Tráfico privilegiado (§ 4º) não é crime hediondo: progride como crime comum sem violência (1/6 da pena, se primário)!',
       ],
-      conclusaoBanca: 'Tráfico privilegiado progride em 16% e associação para o tráfico não é hedionda.',
+      conclusaoBanca: 'Tráfico privilegiado progride com 1/6 da pena (regra geral) e associação para o tráfico não é hedionda.',
     },
     jurisprudenciaVinculada: [
       'STF HC 111.840: É inconstitucional a imposição automática do regime inicial fechado nos crimes hediondos e equiparados.',
@@ -44,9 +44,9 @@ export const TEORIA_APROFUNDAMENTO_LEG_ESP: Record<string, ConteudoAprofundadoTo
     ],
     mnemonicos: [
       {
-        sigla: 'HEDIONDO: 40% / 60% (sem morte) · 50% / 70% (com morte — sem LC) · 55% (Feminicídio)',
-        significado: 'Percentuais de progressão de regime no Art. 112 da LEP',
-        aplicacao: 'No feminicídio (2024) e nos hediondos com resultado morte é VEDADO o livramento condicional.',
+        sigla: 'HEDIONDO: 70% / 80% (sem morte) · 75% / 85% (com morte — sem LC) · 75% (feminicídio)',
+        significado: 'Primário / reincidente no Art. 112 da LEP (Lei 15.358/2026)',
+        aplicacao: 'Some 5 pontos quando há morte. No feminicídio e nos hediondos com resultado morte é VEDADO o livramento condicional.',
       },
     ],
     dicasProva: [
@@ -277,7 +277,7 @@ export const TEORIA_APROFUNDAMENTO_LEG_ESP: Record<string, ConteudoAprofundadoTo
       {
         titulo: '2. Tráfico (Art. 33), Associação (Art. 35), Financiamento (Art. 36) e Majorantes',
         conteudo:
-          'Tráfico (Art. 33): crime multinuclear com 18 verbos (importar, exportar, remeter, preparar, produzir, fabricar, adquirir, vender, expor à venda, oferecer, ter em depósito, transportar, trazer consigo, guardar...). Tráfico Privilegiado (Art. 33, § 4º): reduz a pena de 1/6 a 2/3 se o réu for primário, de bons antecedentes, não se dedicar a atividades criminosas nem integrar organização criminosa (Súmula 501/STJ veda combinar penas; Súmula 630 STJ admite que a apreensão de quantidade expressiva de drogas ou a função de "mula" isoladamente não provam dedicação a ORCRIM!).',
+          'Tráfico (Art. 33): crime multinuclear com 18 verbos (importar, exportar, remeter, preparar, produzir, fabricar, adquirir, vender, expor à venda, oferecer, ter em depósito, transportar, trazer consigo, guardar...). Tráfico Privilegiado (Art. 33, § 4º): reduz a pena de 1/6 a 2/3 se o réu for primário, de bons antecedentes, não se dedicar a atividades criminosas nem integrar organização criminosa (Súmula 501/STJ veda combinar penas; a função de "mula", sozinha, não prova que o réu integra organização criminosa, e inquéritos ou ações penais em curso não afastam a redução — STJ, Tema 1.139).',
         pontosChave: [
           'Súmula 607 STJ: A majorante do tráfico transnacional de drogas (Art. 40, I) configura-se com a prova da destinação internacional das drogas, ainda que não consumada a transposição de fronteiras.',
           'Súmula 587 STJ: Para a incidência da majorante do tráfico interestadual (Art. 40, V), é DESNECESSÁRIA a efetiva transposição de fronteiras entre estados, bastando a inequívoca intenção de levar a droga para outro Estado.',

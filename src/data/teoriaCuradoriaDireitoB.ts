@@ -99,7 +99,8 @@ export const CURADORIA_DIREITO_B: Record<string, CuradoriaTopicoTeoria> = {
       },
     ],
     dicasProva: [
-      'Percentuais do art. 112: 16% primário sem violência · 20% reincidente sem violência · 25% primário com violência · 30% reincidente com violência · 40% hediondo primário · 50% hediondo com morte (primário), comando de organização criminosa ou milícia · 60% reincidente em hediondo · 70% reincidente em hediondo com morte.',
+      'Art. 112 na redação de 2026: 1/6 regra geral · 20% reincidente sem violência · 25% primário com violência · 30% reincidente com violência · 70% hediondo primário · 75% hediondo com morte, feminicídio, comando de organização ultraviolenta ou milícia (primário) · 80% reincidente em hediondo · 85% reincidente em hediondo com morte.',
+      'Fato anterior a 25/3/2026? Use a tabela antiga dos hediondos (40, 50, 55, 60 e 70%): lei penal mais grave não retroage.',
       'Desde a Lei 14.843/2024, a saída temporária só é permitida para estudo (curso supletivo profissionalizante, ensino médio ou superior); a saída para visitar a família foi extinta, e o exame criminológico passou a ser exigido para a progressão.',
       'Remição por estudo: 1 dia a cada 12 horas de frequência escolar, divididas em no mínimo 3 dias; acréscimo de 1/3 ao concluir o ensino fundamental, médio ou superior.',
     ],

@@ -40,7 +40,7 @@ export const TEORIA_APROFUNDAMENTO_LEP: Record<string, ConteudoAprofundadoTopico
     jurisprudenciaVinculada: [
       'STF Súmula Vinculante 56: Falta de estabelecimento adequado não permite manutenção em regime mais gravoso.',
       'Lei nº 14.843/2024 (Art. 112 § 1º LEP): Exige exame criminológico como condição para aferição do requisito subjetivo na progressão de regime.',
-      'STF RE 973.837: Constitucionalidade da coleta compulsória de DNA de condenados por crimes graves previstos no Art. 9º-A da LEP.',
+      'LEP, art. 9º-A (redação da Lei 15.295/2025): a coleta de DNA alcança todo condenado à pena de reclusão em regime inicial fechado, no ingresso no presídio. A constitucionalidade é discutida no STF (Tema 905, RE 973.837): confira o andamento antes da prova.',
     ],
     mnemonicos: [
       {
@@ -201,7 +201,7 @@ export const TEORIA_APROFUNDAMENTO_LEP: Record<string, ConteudoAprofundadoTopico
     },
     jurisprudenciaVinculada: [
       'STJ Súmula 341: A frequência a curso de ensino formal é causa de remição de parte do tempo de execução de pena sob regime fechado ou semiaberto (hoje também aberto e livramento condicional pela Lei 12.433/11!).',
-      'LEP Art. 127 e STJ Tema 1004: Revogação de até 1/3 dos dias remidos por falta grave; remição computada como pena cumprida para TODOS os efeitos (inclusive progressão e livramento!).',
+      'LEP, arts. 127 e 128: Revogação de até 1/3 dos dias remidos por falta grave; remição computada como pena cumprida para TODOS os efeitos (inclusive progressão e livramento!).',
     ],
     mnemonicos: [
       {

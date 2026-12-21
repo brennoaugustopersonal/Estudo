@@ -36,7 +36,7 @@ export const TEORIA_MESTRE_DIREITO_B: Record<string, ComplementoMestreTopico> = 
       {
         titulo: '4. Reforma da Lei nº 14.230/2021 — Fim da Culpa, Rol Taxativo no Art. 11 e Prescrição',
         conteudo:
-          'Pontos de prova que o CEBRASPE ama: (a) não existe mais improbidade CULPOSA (exige-se DOLO específico em todas as espécies — arts. 9º, 10 e 11!); (b) o rol do art. 11 (violação a princípios) passou a ser TAXATIVO (antes era exemplificativo!); (c) legitimidade ativa: na redação da Lei 14.230/21 só o MP, mas nas ADIs 7.042 e 7.043 o STF restabeleceu a legitimidade CONCORRENTE da pessoa jurídica interessada (Advocacia Pública)! (d) prescrição única: 8 anos contados da ocorrência do fato (ou cessação nas infrações permanentes), com prescrição intercorrente de 4 anos! (e) STF Tema 1.199: revogação da culpa NÃO retroage para decisões já transitadas em julgado.',
+          'Pontos de prova que o CEBRASPE ama: (a) não existe mais improbidade CULPOSA (exige-se DOLO específico em todas as espécies — arts. 9º, 10 e 11!); (b) o rol do art. 11 (violação a princípios) passou a ser TAXATIVO (antes era exemplificativo!); (c) legitimidade ativa: na redação da Lei 14.230/21 só o MP, mas nas ADIs 7.042 e 7.043 o STF restabeleceu a legitimidade CONCORRENTE da pessoa jurídica interessada (Advocacia Pública)! (d) prescrição única: 8 anos contados da ocorrência do fato (ou cessação nas infrações permanentes); o prazo intercorrente de 4 anos foi derrubado pelo STF nas ADIs 7.156 e 7.236 (1º/7/2026) e a contagem recomeça por 8 anos, com teto de 20! (e) STF Tema 1.199: revogação da culpa NÃO retroage para decisões já transitadas em julgado.',
       },
       {
         titulo: '5. Sanções e Acordo de Não Persecução Cível (ANPC)',
@@ -318,7 +318,7 @@ export const TEORIA_MESTRE_DIREITO_B: Record<string, ComplementoMestreTopico> = 
       {
         titulo: '5. Regime Inicial, Liberdade Provisória e Progressão',
         conteudo:
-          'O STF (HC 111.840) declarou inconstitucional o regime inicial obrigatoriamente fechado para crimes hediondos! Igualmente, a proibição abstrata de fiança não impede a concessão de liberdade provisória SEM fiança pelo juiz se ausentes os requisitos da preventiva. A progressão segue o art. 112 da LEP (40% primário, 50% resultado morte/comando ORCRIM, 55% feminicídio Lei 14.994/24, 60% reincidente, 70% reincidente com morte).',
+          'O STF (HC 111.840) declarou inconstitucional o regime inicial obrigatoriamente fechado para crimes hediondos! Igualmente, a proibição abstrata de fiança não impede a concessão de liberdade provisória SEM fiança pelo juiz se ausentes os requisitos da preventiva. A progressão segue o art. 112 da LEP: desde a Lei 15.358/2026, 70% (primário), 75% (morte, feminicídio, comando de organização ultraviolenta ou milícia), 80% (reincidente) e 85% (reincidente com morte). Fatos anteriores a 25/3/2026 seguem 40%, 50%, 55%, 60% e 70%.',
       },
     ],
     pegadinhasExtras: [

@@ -25,12 +25,12 @@ export const TEORIA_EXPANSAO_PROFUNDA_2: Record<string, TopicoTeoriaItem[]> = {
     },
     {
       id: 'leg-hediondos-8072-atualizada',
-      titulo: 'Crimes Hediondos (Lei nº 8.072/1990 — Atualizada 2024/2025)',
+      titulo: 'Crimes Hediondos (Lei nº 8.072/1990 — atualizada até 2026)',
       subtitulo: 'Sistema Legal Taxativo, Novas Inclusões (Feminicídio Art. 121-A, ECA 14.811/24) e Vedações',
       artigosOuFundamentos: [
         'Sistema Legal (Taxativo): Só é hediondo o crime expressamente listado no Art. 1º da Lei 8.072/90 (juiz não pode criar hediondez por gravidade concreta)',
         'Vedações (Art. 2º): Insuscetíveis de Anistia, Graça, Indulto e Fiança (NÃO impede liberdade provisória sem fiança!)',
-        'Atualizações recentes: Roubo circunstanciado pela restrição de liberdade da vítima, emprego de arma de fogo ou com lesão grave/morte (latrocínio); Furto qualificado por explosivo; Porte/posse de arma de USO PROIBIDO (uso restrito saiu com Pacote Anticrime, salvo exceções); Crimes contra crianças/adolescentes (Lei 14.811/24); Feminicídio autônomo (Lei 14.994/24)',
+        'Atualizações recentes: Roubo circunstanciado pela restrição de liberdade da vítima, emprego de arma de fogo ou com lesão grave/morte (latrocínio); Furto qualificado por explosivo; Porte/posse de arma de USO PROIBIDO (uso restrito saiu com Pacote Anticrime, salvo exceções); Crimes contra crianças/adolescentes (Lei 14.811/24); Feminicídio autônomo (Lei 14.994/24); Vicaricídio (art. 121-B do CP, Lei 15.384/26); Domínio social estruturado e seu favorecimento (Lei 15.358/26)',
         'Regime Inicial: STF declarou inconstitucional o regime inicialmente fechado obrigatório (HC 111.840) — aplica-se o Art. 33 do CP',
       ],
       resumoDoutrinario:

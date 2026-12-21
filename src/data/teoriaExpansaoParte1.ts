@@ -224,7 +224,7 @@ export const TEORIA_EXPANSAO_PARTE_1: Record<string, TopicoTeoriaItem[]> = {
       subtitulo: 'Art. 121 (Privilegiado x Qualificado) e o Novo Art. 121-A do Código Penal (Pena 20 a 40 Anos)',
       artigosOuFundamentos: [
         'Lei nº 14.994/2024 (Pacote Antifeminicídio): Feminicídio DEIXOU de ser qualificadora do art. 121 e tornou-se CRIME AUTÔNOMO no Art. 121-A do CP',
-        'Pena do Feminicídio (Art. 121-A): reclusão de 20 a 40 anos (maior pena-base de tipo simples no Código Penal); progressão de regime exige 55% da pena (réu primário) e veda livramento condicional e visita íntima',
+        'Pena do Feminicídio (Art. 121-A): reclusão de 20 a 40 anos (maior pena-base de tipo simples no Código Penal); progressão de regime exige 75% da pena para o réu primário (Lei 15.358/2026; eram 55%), vedados o livramento condicional e a visita íntima',
         'Homicídio Privilegiado-Qualificado (híbrido): possível quando o privilégio (subjetivo) convive com qualificadora OBJETIVA (meio/modo de execução), e NÃO é crime hediondo',
         'Homicídio Culposo (Art. 121, § 3º): admite perdão judicial (§ 5º) quando as consequências da infração atingirem o próprio agente de forma tão grave que a sanção se torne desnecessária',
       ],
@@ -236,7 +236,7 @@ export const TEORIA_EXPANSAO_PARTE_1: Record<string, TopicoTeoriaItem[]> = {
         linhas: [
           ['Tipificação', 'Qualificadora (Art. 121, § 2º, VI)', 'Crime autônomo (Art. 121-A CP)'],
           ['Pena', 'Reclusão de 12 a 30 anos', 'Reclusão de 20 a 40 anos'],
-          ['Progressão (primário)', '50% da pena (hediondo com morte)', '55% da pena (vedado livramento condicional)'],
+          ['Progressão (primário)', '50% da pena (hediondo com morte)', '55% da pena; 75% desde a Lei 15.358/2026 (vedado livramento condicional)'],
           ['Descumprimento de MPU', 'Detenção de 3 meses a 2 anos', 'Reclusão de 2 a 5 anos e multa'],
         ],
       },
@@ -252,10 +252,11 @@ export const TEORIA_EXPANSAO_PARTE_1: Record<string, TopicoTeoriaItem[]> = {
         'Súmula 582 STJ: Consuma-se o crime de roubo (e furto) com a inversão da posse do bem, ainda que por breve tempo e seguida de perseguição imediata (dispensa posse mansa e pacífica)',
         'Roubo Próprio (Art. 157, caput: violência/ameaça ANTES ou DURANTE a subtração) vs Roubo Impróprio (§ 1º: violência/grave ameaça APÓS a subtração para assegurar a posse ou impunidade — não admite redução à impossibilidade de resistência)',
         'Súmula 567 STJ: Sistema de vigilância eletrônica ou segurança de loja NÃO torna o furto crime impossível',
-        'Estelionato (Art. 171, § 5º — Pacote Anticrime): em regra, ação penal PÚBLICA CONDICIONADA À REPRESENTAÇÃO (salvo contra Administração Pública, criança/adolescente, deficiente mental, maior de 70 anos ou incapaz)',
+        'Estelionato (Art. 171): ação penal PÚBLICA INCONDICIONADA desde a Lei 15.397/2026, que revogou o § 5º do Pacote Anticrime (para fatos anteriores ainda vale a representação como regra)',
+        'Penas de 2026 (Lei 15.397): furto simples 1 a 6 anos; furto de celular, de veículo levado a outro Estado, de arma ou por fraude eletrônica 4 a 10; roubo 6 a 10; latrocínio 24 a 30; receptação 2 a 6',
       ],
       resumoDoutrinario:
-        'Os crimes patrimoniais dominam casos práticos de Oficial Investigador. Atenção às qualificadoras recentes: furto mediante fraude cometida por meio de dispositivo eletrônico/informático (Art. 155, § 4º-B — reclusão de 4 a 8 anos) vs estelionato por fraude eletrônica (Art. 171, § 2º-A — reclusão de 4 a 8 anos). No roubo, o emprego de arma de fogo de uso permitido aumenta a pena em 2/3, e de uso restrito/proibido aplica a pena em DOBRO (§ 2º-B).',
+        'Os crimes patrimoniais dominam casos práticos de Oficial Investigador. Atenção às qualificadoras recentes: furto mediante fraude cometida por meio de dispositivo eletrônico/informático (Art. 155, § 4º-B — reclusão de 4 a 10 anos desde a Lei 15.397/2026) vs estelionato por fraude eletrônica (Art. 171, § 2º-A — reclusão de 4 a 8 anos). No roubo, o emprego de arma de fogo de uso permitido aumenta a pena em 2/3, e de uso restrito/proibido aplica a pena em DOBRO (§ 2º-B).',
       armadilhaBanca:
         'Afirmar que o furto em supermercado com câmeras é crime impossível (Súmula 567 STJ nega) ou que o roubo só se consuma se o ladrão fugir da perseguição policial (Súmula 582 STJ nega).',
       questoesRelacionadasIds: ['exp-pcma-penal-02', 'fgv-pcma-penal-01'],
@@ -300,9 +301,9 @@ export const TEORIA_EXPANSAO_PARTE_1: Record<string, TopicoTeoriaItem[]> = {
       titulo: 'Ação Penal, ANPP (Art. 28-A CPP) e Audiência de Custódia',
       subtitulo: 'Espécies de Ação Penal, Requisitos do Acordo de Não Persecução Penal e Prazo de 24h',
       artigosOuFundamentos: [
-        'Ação Penal Pública Incondicionada (regra, titularidade do MP) vs Condicionada à Representação (prazo decadencial de 6 meses do conhecimento da autoria) vs Privada (Queixa-Crime, 6 meses)',
+        'Ação Penal Pública Incondicionada (regra, titularidade do MP) vs Condicionada à Representação (prazo decadencial de 6 meses do conhecimento da autoria) vs Privada (Queixa-Crime, 6 meses). Na violência doméstica contra a mulher, o prazo é de 12 MESES (art. 38, § 2º, CPP — Lei 15.438/2026)',
         'ANPP (Art. 28-A CPP — Pacote Anticrime): crime SEM violência ou grave ameaça, pena mínima INFERIOR a 4 anos, confissão formal e circunstanciada, não cabimento de arquivamento; VEDADO em violência doméstica contra a mulher',
-        'Audiência de Custódia (Art. 310 CPP): preso em flagrante deve ser apresentado ao juiz em ATÉ 24 HORAS; juiz pode relaxar prisão ilegal, converter em preventiva ou conceder liberdade provisória',
+        'Audiência de Custódia (Art. 310 CPP): preso em flagrante deve ser apresentado ao juiz em ATÉ 24 HORAS, por videoconferência como regra (Lei 15.358/2026); juiz pode relaxar prisão ilegal, converter em preventiva ou conceder liberdade provisória',
         'Súmula Vinculante 14: É direito do defensor, no interesse do representado, ter acesso amplo aos elementos de prova JÁ DOCUMENTADOS em inquérito policial (não abrange diligências em andamento)',
       ],
       resumoDoutrinario:

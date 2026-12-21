@@ -23,7 +23,7 @@ export const GuardaMunicipalModule: React.FC = () => {
       titulo: 'Caso 1: Fiscalização e Autuação de Trânsito em Via Municipal',
       situacao: 'Guarda Municipal flagra condutor avançando sinal vermelho em cruzamento da Av. Bernardo Sayão e lavra Auto de Infração de Trânsito (AIT).',
       constitucional: true,
-      fundamento: 'CONSTITUCIONAL E LEGÍTIMO. O STF fixou no Tema 532 (RE 658.570) e no art. 5º, VI da Lei 13.022/14 que a Guarda Municipal possui competência de trânsito para fiscalizar e autuar condutores nas vias municipais.',
+      fundamento: 'CONSTITUCIONAL E LEGÍTIMO. O STF fixou no Tema 472 (RE 658.570) e no art. 5º, VI da Lei 13.022/14 que a Guarda Municipal possui competência de trânsito para fiscalizar e autuar condutores nas vias municipais.',
     },
     {
       titulo: 'Caso 2: Prisão em Flagrante por Roubo a Transeunte',

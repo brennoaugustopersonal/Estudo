@@ -4,12 +4,9 @@ import { createPortal } from 'react-dom';
 import {
   Bookmark,
   CheckCircle2,
-  ChevronDown,
   ChevronLeft,
   ChevronRight,
-  ChevronUp,
   Clock,
-  ExternalLink,
   Flag,
   Minimize2,
   Pause,
@@ -23,7 +20,8 @@ import {
   Zap,
 } from 'lucide-react';
 import type { GrauConfiancaUsuario, Questao, TipoErroClassificacao } from '../types';
-import { sanitizarUrlExterna } from '../utils/urlSecurity';
+import { EnunciadoQuestao, ProcedenciaQuestao } from './QuestaoConteudo';
+import { QuestionExplanation } from './QuestionExplanation';
 import {
   META_SEGUNDOS_POR_QUESTAO,
   calcularEstatisticasTempoSessao,
@@ -95,7 +93,6 @@ export const ImmersiveQuestionMode: React.FC<ImmersiveQuestionModeProps> = ({
   const [tamanhoFonte, setTamanhoFonte] = useState<number>(0);
   const [mostrarGavetaStats, setMostrarGavetaStats] = useState<boolean>(abrirEstatisticasInicial);
   const [mostrarRelatorioFinal, setMostrarRelatorioFinal] = useState<boolean>(false);
-  const [mostrarDistratores, setMostrarDistratores] = useState<boolean>(true);
   const [filtroRevisao, setFiltroRevisao] = useState<'TODAS' | 'ERRADAS' | 'LENTAS'>('TODAS');
 
   const questaoAtual = questoes[indiceAtual];
@@ -125,11 +122,6 @@ export const ImmersiveQuestionMode: React.FC<ImmersiveQuestionModeProps> = ({
       if (anterior instanceof HTMLElement) anterior.focus({ preventScroll: true });
     };
   }, []);
-
-  // Ao mudar de questão, reabre explicação de distratores para revisão rápida
-  useEffect(() => {
-    setMostrarDistratores(true);
-  }, [indiceAtual]);
 
   // Atalhos de teclado dedicados ao modo imersivo
   useEffect(() => {
@@ -226,7 +218,6 @@ export const ImmersiveQuestionMode: React.FC<ImmersiveQuestionModeProps> = ({
   const metaRitmo = obterMetaRitmo(ritmoAtual);
   const progressoBarraPct = Math.min(100, Math.round((segundosExibidos / (META_SEGUNDOS_POR_QUESTAO * 1.5)) * 100));
   const acertou = respondida && respostaSelecionada.toUpperCase() === questaoAtual.gabaritoOficial.toUpperCase();
-  const urlFonteSegura = sanitizarUrlExterna(questaoAtual.fonteOficialUrl);
 
   // Janela de bolinhas clicáveis ao redor do item atual
   const tamanhoJanela = 11;
@@ -691,20 +682,8 @@ export const ImmersiveQuestionMode: React.FC<ImmersiveQuestionModeProps> = ({
             {/* Metadados discretos */}
             <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
               <div className="flex flex-wrap items-center gap-2">
-                <span
-                  className={`font-semibold px-2 py-0.5 rounded text-[11px] border ${
-                    questaoAtual.tipo === 'REAL'
-                      ? 'bg-emerald-50 text-emerald-800 border-emerald-200 dark:bg-emerald-950/50 dark:text-emerald-300 dark:border-emerald-700/50'
-                      : questaoAtual.tipo === 'ADAPTADA'
-                      ? 'bg-amber-50 text-amber-800 border-amber-200 dark:bg-yellow-950/50 dark:text-yellow-300 dark:border-yellow-700/50'
-                      : 'bg-indigo-50 text-indigo-800 border-indigo-200 dark:bg-orange-950/50 dark:text-orange-300 dark:border-orange-700/50'
-                  }`}
-                >
-                  {questaoAtual.tipo}
-                </span>
-                <span className="font-semibold text-slate-800 dark:text-zinc-200">{questaoAtual.topicoNome}</span>
-                <span className="text-slate-300 dark:text-zinc-600">·</span>
-                <span className="text-slate-500 dark:text-zinc-400">Nível {questaoAtual.nivelDificuldade}</span>
+                <ProcedenciaQuestao questao={questaoAtual} />
+                <span className="text-slate-600 dark:text-zinc-400">{questaoAtual.disciplinaNome} / {questaoAtual.topicoNome}</span>
               </div>
 
               <div className="flex items-center gap-2">
@@ -719,33 +698,12 @@ export const ImmersiveQuestionMode: React.FC<ImmersiveQuestionModeProps> = ({
                 >
                   <Bookmark className="w-4 h-4 fill-current" />
                 </button>
-                {urlFonteSegura && (
-                  <a
-                    href={urlFonteSegura}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1 text-[11px] font-semibold text-blue-600 hover:text-blue-800 dark:text-yellow-300 dark:hover:text-yellow-200 hover:underline"
-                  >
-                    Fonte <ExternalLink className="w-3 h-3" />
-                  </a>
-                )}
               </div>
             </div>
 
             {/* Cartão Editorial Central */}
             <article className="bg-white dark:bg-[#0e0e11] border border-slate-200 dark:border-zinc-800 rounded-2xl p-5 sm:p-7 shadow-xs space-y-6">
-              {questaoAtual.textoBase && (
-                <div className="bg-slate-50 dark:bg-[#141418] p-4 rounded-xl border border-slate-200 dark:border-zinc-800 text-xs sm:text-sm text-slate-700 dark:text-zinc-300 leading-relaxed font-serif">
-                  <span className="text-[10px] font-sans font-bold text-slate-400 dark:text-orange-400 uppercase tracking-wider block mb-1">
-                    Texto de apoio
-                  </span>
-                  {questaoAtual.textoBase}
-                </div>
-              )}
-
-              <div className={`${CLASSES_FONTE_ENUNCIADO[tamanhoFonte]} font-medium text-slate-900 dark:text-zinc-100 whitespace-pre-line`}>
-                {questaoAtual.enunciado}
-              </div>
+              <EnunciadoQuestao questao={questaoAtual} classeEnunciado={CLASSES_FONTE_ENUNCIADO[tamanhoFonte]} />
 
               {/* Alternativas */}
               <div className="space-y-2.5">
@@ -879,37 +837,7 @@ export const ImmersiveQuestionMode: React.FC<ImmersiveQuestionModeProps> = ({
                     </div>
                   )}
 
-                  {/* Explicação expansível */}
-                  <div className="rounded-xl border border-slate-200 dark:border-zinc-800 bg-slate-50 dark:bg-[#131317] overflow-hidden">
-                    <button
-                      type="button"
-                      onClick={() => setMostrarDistratores((v) => !v)}
-                      className="w-full flex items-center justify-between px-4 py-3 text-left font-bold text-slate-900 dark:text-zinc-100 hover:bg-slate-100 dark:hover:bg-zinc-800/70 transition-colors cursor-pointer"
-                    >
-                      <span>Comentário e análise das alternativas</span>
-                      {mostrarDistratores ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />}
-                    </button>
-                    {mostrarDistratores && (
-                      <div className="px-4 pb-4 space-y-3 border-t border-slate-200 dark:border-zinc-800 pt-3">
-                        <p className="text-slate-700 dark:text-zinc-300 whitespace-pre-line leading-relaxed">
-                          {questaoAtual.explicacao}
-                        </p>
-                        {questaoAtual.justificativaAlternativas && (
-                          <div className="space-y-1.5 pt-2 border-t border-slate-200 dark:border-zinc-800">
-                            {Object.entries(questaoAtual.justificativaAlternativas).map(([letra, just]) => (
-                              <div
-                                key={letra}
-                                className="text-[11px] text-slate-700 dark:text-zinc-300 bg-white dark:bg-[#0e0e11] p-2.5 rounded-lg border border-slate-100 dark:border-zinc-800"
-                              >
-                                <strong className="text-slate-900 dark:text-yellow-300">Opção {letra}: </strong>
-                                {just}
-                              </div>
-                            ))}
-                          </div>
-                        )}
-                      </div>
-                    )}
-                  </div>
+                  <QuestionExplanation key={questaoAtual.id} questao={questaoAtual} />
                 </div>
               )}
             </article>

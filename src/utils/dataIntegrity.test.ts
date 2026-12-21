@@ -5,7 +5,6 @@ import { CONCURSOS_DATA } from '../data/concursos';
 import { TEORIA_COMPLETA_DATA } from '../data/teoriaCompleta';
 import { JURISPRUDENCIA_DATA } from '../data/jurisprudencia';
 import { CASOS_DISCURSIVOS } from '../data/discursivas';
-import { PROVAS_INVENTARIO } from '../data/provasInventario';
 import { sanitizarUrlExterna } from './urlSecurity';
 
 const BANCAS_CANONICAS = new Set([
@@ -227,11 +226,4 @@ test('jurisprudência (>= 40), discursivas (>= 18) e provas oficiais (>= 20) pos
   );
   const discIds = new Set(CASOS_DISCURSIVOS.map((c) => c.id));
   assert.equal(discIds.size, CASOS_DISCURSIVOS.length, 'IDs duplicados em CASOS_DISCURSIVOS');
-
-  assert.ok(
-    PROVAS_INVENTARIO.length >= 20,
-    `Esperado >= 20 provas oficiais no inventário, encontrado ${PROVAS_INVENTARIO.length}`
-  );
-  const provasIds = new Set(PROVAS_INVENTARIO.map((p) => p.id));
-  assert.equal(provasIds.size, PROVAS_INVENTARIO.length, 'IDs duplicados em PROVAS_INVENTARIO');
 });

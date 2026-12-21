@@ -194,8 +194,8 @@ export const TEORIA_APROFUNDAMENTO_CPP: Record<string, ConteudoAprofundadoTopico
           'Prerrogativa de função: STF julga crimes comuns de Presidente, Vice, Ministros de Estado, Parlamentares Federais, Ministros de Tribunais Superiores, PGR; STJ julga Governadores, Desembargadores, Conselheiros de TCE; TJ julga Prefeitos (Súmula 702 STF: nos crimes comuns! Nos crimes federais/eleitorais, Prefeito é julgado pelo TRF / TRE!).',
         pontosChave: [
           'Súmula Vinculante 45 STF: A competência constitucional do Tribunal do Júri PREVALECE sobre o foro por prerrogativa de função estabelecido EXCLUSIVAMENTE pela Constituição Estadual (ex: vereador ou secretário estadual com foro apenas na CE que comete homicídio vai ao JÚRI; governador ou deputado federal vai ao STJ/STF porque seu foro está na CF!).',
-          'Súmula 147 STJ: Compete à Justiça Federal processar e julgar os crimes praticados CONTRA funcionário público federal, quando relacionados com o exercício da função (e também cometidos POR ele no exercício — Súmula 42/STJ e Art. 109 IV CF).',
-          'Súmula 122 STJ: Compete à Justiça Federal o processo e julgamento unificado dos crimes conexos de competência federal e estadual, não se aplicando a regra da Súmula 52/STJ.',
+          'Súmula 147 STJ: Compete à Justiça Federal processar e julgar os crimes praticados CONTRA funcionário público federal, quando relacionados com o exercício da função (os cometidos POR ele em razão da função também são federais, pelo art. 109, IV, da CF).',
+          'Súmula 122 STJ: Compete à Justiça Federal o processo e julgamento unificado dos crimes conexos de competência federal e estadual, não se aplicando a regra do art. 78, II, "a", do CPP.',
         ],
       },
     ],
@@ -212,7 +212,7 @@ export const TEORIA_APROFUNDAMENTO_CPP: Record<string, ConteudoAprofundadoTopico
     jurisprudenciaVinculada: [
       'STF Súmula Vinculante 45: Júri prevalece sobre foro previsto exclusivamente em Constituição Estadual.',
       'STJ Súmula 122 e Súmula 147: Conexão federal+estadual vai à Justiça Federal; crime contra funcionário público federal em serviço vai à Justiça Federal.',
-      'STF Tema 937 (QO na AP 937): Foro por prerrogativa de função no STF para parlamentares exige crime cometido NO EXERCÍCIO DO CARGO e EM RAZÃO DAS FUNÇÕES (mas em 2025 o STF ampliou para manter o foro após o fim do mandato apenas para atos praticados durante e em razão do cargo).',
+      'STF, QO na AP 937 (2018): Foro por prerrogativa de função no STF para parlamentares exige crime cometido NO EXERCÍCIO DO CARGO e EM RAZÃO DAS FUNÇÕES (mas em 2025 o STF ampliou para manter o foro após o fim do mandato apenas para atos praticados durante e em razão do cargo).',
     ],
     mnemonicos: [
       {

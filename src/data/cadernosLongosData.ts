@@ -1656,7 +1656,7 @@ const CADERNOS_COMPLETOS_RAW: CadernoCompletoRaw[] = [
         disciplinaNome: 'Lei de Execução Penal (LEP)',
         topicoId: 'progressao-lei-14843',
         topicoNome: 'Progressão e Lei nº 14.843/2024',
-        enunciado: 'Considerando que Carlos é primário e cumpre pena por crime hediondo sem resultado morte (Texto Base), julgue o item:\nConforme o art. 112 da LEP (atualizado pela Lei nº 14.843/2024), ele deverá cumprir ao menos 40% da pena para progressão de regime, exigindo-se ainda boa conduta carcerária e resultados do exame criminológico.',
+        enunciado: 'Considerando que Carlos é primário e cumpre pena por crime hediondo sem resultado morte (Texto Base), julgue o item:\nSe o fato foi praticado em maio de 2026, conforme o art. 112 da LEP (redação da Lei nº 15.358/2026), ele deverá cumprir ao menos 70% da pena para progressão de regime, exigindo-se ainda boa conduta carcerária e resultados do exame criminológico.',
         alternativas: [
           { letra: 'C', texto: 'CERTO' },
           { letra: 'E', texto: 'ERRADO' },

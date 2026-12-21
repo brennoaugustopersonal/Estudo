@@ -5,22 +5,25 @@ export const CURADORIA_DIREITO_A: Record<string, CuradoriaTopicoTeoria> = {
   // ---------------- DIREITO CONSTITUCIONAL ----------------
   'art-144-seguranca-publica': {
     tabelaComparativa: {
-      titulo: 'Órgãos do Art. 144 da CF/88 — Vinculação e Atribuição',
+      titulo: 'Órgãos do Art. 144 da CF/88 — Vinculação e Atribuição (redação da EC nº 142/2026)',
       colunas: ['Órgão', 'Vinculação', 'Atribuição central'],
       linhas: [
-        ['Polícia Federal (§ 1º)', 'União — órgão permanente', 'Polícia judiciária da União; infrações contra bens, serviços e interesses da União; tráfico internacional de drogas; polícia marítima, aeroportuária e de fronteiras'],
-        ['Polícia Rodoviária Federal (§ 2º)', 'União', 'Patrulhamento ostensivo das rodovias federais'],
-        ['Polícia Ferroviária Federal (§ 3º)', 'União', 'Patrulhamento ostensivo das ferrovias federais'],
+        ['Polícia Federal (§ 1º)', 'União — órgão permanente', 'Polícia judiciária da União; infrações contra bens, serviços e interesses da União, inclusive o meio ambiente; crimes de repercussão interestadual ou internacional, como os de organizações criminosas e milícias privadas; tráfico de drogas, contrabando e descaminho; polícia marítima, aeroportuária e de fronteiras'],
+        ['Polícia Rodoviária Federal (§§ 2º e 2º-A)', 'União — órgão permanente', 'Policiamento ostensivo das rodovias, ferrovias e hidrovias federais; por ordem da União, proteção de bens federais e auxílio aos Estados a pedido do Governador'],
         ['Polícias Civis (§ 4º)', 'Estados e DF — dirigidas por delegado de carreira', 'Polícia judiciária e apuração de infrações penais, exceto as militares e as de competência da União'],
         ['Polícias Militares e Corpos de Bombeiros (§§ 5º e 6º)', 'Estados e DF — forças auxiliares e reserva do Exército, subordinadas aos Governadores', 'PM: polícia ostensiva e preservação da ordem pública · CBM: atividades de defesa civil'],
-        ['Polícias Penais (§ 5º-A — EC 104/2019)', 'União, Estados e DF — vinculadas ao órgão administrador do sistema penal', 'Segurança dos estabelecimentos penais'],
+        ['Polícias Penais (§ 5º-A — EC 104/2019)', 'União, Estados e DF — vinculadas ao órgão administrador do sistema penal', 'Custódia, ordem e disciplina e segurança dos estabelecimentos penais; órgãos de natureza civil'],
+        ['Polícias Municipais (inciso VII e § 8º-A — EC 142/2026)', 'Municípios — natureza civil, criação facultativa', 'Policiamento ostensivo e comunitário, com acreditação periódica pelo conselho estadual de segurança pública'],
         ['Guardas Municipais (§ 8º)', 'Municípios', 'Proteção de bens, serviços e instalações municipais; integram o SUSP (STF, ADPF 995)'],
+        ['Órgãos do socioeducativo (§ 5º-B — EC 142/2026)', 'Estados e DF', 'Segurança e gestão das unidades socioeducativas'],
       ],
     },
     dicasProva: [
+      'A EC nº 142/2026 mudou o rol: saiu a Polícia Ferroviária Federal (inciso III revogado) e entraram as polícias municipais (inciso VII). Se o seu edital foi publicado antes de dezembro de 2026, responda pelo rol anterior.',
       'O STF trata o rol de órgãos do art. 144 como taxativo: o Estado não pode criar nova "polícia" fora dele por lei ou constituição estadual.',
       'Polícia Civil não apura crime militar nem infração de competência da União — a ressalva do § 4º é cobrada literalmente.',
-      'PMs e CBMs são forças auxiliares e reserva do Exército (§ 6º), mas se subordinam aos Governadores; a Polícia Penal só entrou no texto com a EC 104/2019.',
+      'PMs e CBMs são forças auxiliares e reserva do Exército (§ 6º), mas se subordinam aos Governadores, junto com as polícias civis, as polícias penais e os órgãos do socioeducativo; a Polícia Penal só entrou no texto com a EC 104/2019.',
+      'Guarda não vira polícia por decreto: a polícia municipal depende de lei, receita própria, formação no padrão nacional e acreditação; onde ela existir, não pode haver outro órgão municipal com a mesma atribuição.',
     ],
   },
   'art-5-garantias-fundamentais': {
@@ -177,10 +180,10 @@ export const CURADORIA_DIREITO_A: Record<string, CuradoriaTopicoTeoria> = {
       titulo: 'Furto, Roubo, Extorsão e Estelionato',
       colunas: ['Crime', 'Elemento diferenciador', 'Ponto de prova'],
       linhas: [
-        ['Furto (art. 155)', 'Subtração sem violência ou grave ameaça', 'Consuma-se com a inversão da posse, ainda que breve e sem posse mansa e pacífica (STJ, Tema 934)'],
-        ['Roubo (art. 157)', 'Violência ou grave ameaça à pessoa; impróprio quando empregada logo depois da subtração para garantir a posse ou a impunidade (§ 1º)', 'Súmula 582 STJ · Arma branca: +1/3 a 1/2 (§ 2º, VII) · Arma de fogo: +2/3 (§ 2º-A) · Uso restrito ou proibido: pena em dobro (§ 2º-B)'],
+        ['Furto (art. 155)', 'Subtração sem violência ou grave ameaça', 'Simples: 1 a 6 anos; à noite, +1/2; qualificado: 2 a 8; celular, veículo levado a outro Estado, arma e fraude eletrônica: 4 a 10 (Lei 15.397/2026) · Consuma-se com a inversão da posse, ainda que breve (STJ, Tema 934)'],
+        ['Roubo (art. 157)', 'Violência ou grave ameaça à pessoa; impróprio quando empregada logo depois da subtração para garantir a posse ou a impunidade (§ 1º)', 'Pena de 6 a 10 anos (Lei 15.397/2026) · Súmula 582 STJ · Arma branca ou celular: +1/3 a 1/2 (§ 2º) · Arma de fogo: +2/3 (§ 2º-A) · Uso restrito ou proibido: pena em dobro (§ 2º-B) · Latrocínio: 24 a 30 anos'],
         ['Extorsão (art. 158)', 'Constrange a vítima a FAZER, TOLERAR ou DEIXAR DE FAZER algo; a colaboração da vítima é indispensável', 'Crime formal: consuma-se sem a obtenção da vantagem (Súmula 96 STJ)'],
-        ['Estelionato (art. 171)', 'Fraude que induz ou mantém a vítima em erro para obter vantagem ilícita', 'Ação condicionada à representação, salvo vítima Administração, criança, adolescente, pessoa com deficiência mental, maior de 70 anos ou incapaz (§ 5º) · Fraude eletrônica: 4 a 8 anos (§ 2º-A)'],
+        ['Estelionato (art. 171)', 'Fraude que induz ou mantém a vítima em erro para obter vantagem ilícita', 'Ação pública incondicionada desde a Lei 15.397/2026, que revogou o § 5º · Ceder conta bancária para o crime também é estelionato (§ 2º, VII) · Fraude eletrônica: 4 a 8 anos (§ 2º-A)'],
       ],
     },
   },
@@ -277,8 +280,8 @@ export const CURADORIA_DIREITO_A: Record<string, CuradoriaTopicoTeoria> = {
       titulo: 'Espécies de Prisão Cautelar',
       colunas: ['Espécie', 'Cabimento', 'Prazo e regra'],
       linhas: [
-        ['Flagrante (arts. 301 a 310)', 'Próprio, impróprio ou presumido (art. 302)', 'Nota de culpa em 24 h; audiência de custódia em até 24 h (art. 310)'],
-        ['Preventiva (arts. 311 a 316)', 'Garantia da ordem pública ou econômica, conveniência da instrução ou aplicação da lei penal, com prova do crime, indício de autoria e perigo da liberdade', 'Não pode ser decretada de ofício (Lei 13.964/2019); necessidade revista a cada 90 dias (art. 316, parágrafo único)'],
+        ['Flagrante (arts. 301 a 310)', 'Próprio, impróprio ou presumido (art. 302)', 'Nota de culpa em 24 h; audiência de custódia em até 24 h, por videoconferência como regra (art. 310, Lei 15.358/2026)'],
+        ['Preventiva (arts. 311 a 316)', 'Garantia da ordem pública ou econômica, conveniência da instrução ou aplicação da lei penal, com prova do crime, indício de autoria e perigo da liberdade; gravidade abstrata do delito não basta (art. 312, § 4º, Lei 15.272/2025)', 'Não pode ser decretada de ofício (Lei 13.964/2019); necessidade revista a cada 90 dias (art. 316, parágrafo único)'],
         ['Temporária (Lei 7.960/89)', 'Imprescindível às investigações do inquérito; só na fase investigativa', '5 + 5 dias · Hediondos e equiparados: 30 + 30 dias'],
         ['Domiciliar (arts. 317 e 318)', 'Substitui a preventiva nas hipóteses legais (maior de 80 anos, gestante, mãe de criança de até 12 anos, entre outras)', 'Regras especiais nos arts. 318-A e 318-B'],
       ],
@@ -327,7 +330,7 @@ export const CURADORIA_DIREITO_A: Record<string, CuradoriaTopicoTeoria> = {
       colunas: ['Espécie', 'Titular e condição', 'Exemplo'],
       linhas: [
         ['Pública incondicionada', 'Ministério Público, sem condição', 'Regra geral: homicídio, roubo, tráfico'],
-        ['Pública condicionada à representação', 'MP, mediante representação da vítima em até 6 meses', 'Ameaça (art. 147), estelionato (regra do art. 171, § 5º), lesão corporal leve ou culposa'],
+        ['Pública condicionada à representação', 'MP, mediante representação da vítima em até 6 meses', 'Ameaça (art. 147), lesão corporal leve ou culposa e, para fatos anteriores à Lei 15.397/2026, estelionato (regra)'],
         ['Pública condicionada à requisição', 'MP, mediante requisição do Ministro da Justiça (sem prazo decadencial)', 'Crime contra a honra do Presidente da República'],
         ['Privada exclusiva', 'Ofendido, por queixa em até 6 meses', 'Calúnia, difamação e injúria (regra)'],
         ['Privada subsidiária da pública', 'Ofendido, se o MP ficar inerte no prazo legal', 'Art. 29 do CPP e art. 5º, LIX, da CF'],
@@ -439,7 +442,7 @@ export const CURADORIA_DIREITO_A: Record<string, CuradoriaTopicoTeoria> = {
         ['Vedações (art. 2º)', 'Insuscetíveis de anistia, graça, indulto e fiança', 'Liberdade provisória sem fiança é possível'],
         ['Regime inicial', 'A obrigatoriedade do regime fechado foi declarada inconstitucional (STF, HC 111.840)', 'O regime segue o art. 33 do CP'],
         ['Prisão temporária', '30 dias, prorrogáveis por mais 30 em caso de extrema e comprovada necessidade', 'Art. 2º, § 4º'],
-        ['Progressão (art. 112 LEP)', '40% (primário) · 50% (primário com resultado morte) · 60% (reincidente) · 70% (reincidente com resultado morte)', 'Percentuais da Lei 13.964/2019'],
+        ['Progressão (art. 112 LEP)', '70% (primário) · 75% (primário com resultado morte ou feminicídio) · 80% (reincidente) · 85% (reincidente com resultado morte)', 'Lei 15.358/2026; para fatos até 24/3/2026: 40, 50, 55, 60 e 70%'],
       ],
     },
   },
@@ -491,6 +494,8 @@ export const CURADORIA_DIREITO_A: Record<string, CuradoriaTopicoTeoria> = {
         ['Extorsão qualificada pela restrição de liberdade com lesão grave ou morte; extorsão mediante sequestro', 'Hediondo', 'Art. 1º, III e IV'],
         ['Estupro, estupro de vulnerável e favorecimento da prostituição de vulnerável', 'Hediondo', 'Art. 1º, V, VI e VIII'],
         ['Crimes contra crianças e adolescentes incluídos em 2024 (ex.: sequestro de menor de 18 anos e tráfico de pessoas contra criança ou adolescente)', 'Hediondos', 'Lei 14.811/2024'],
+        ['Vicaricídio (art. 121-B do CP): matar filho, familiar ou pessoa próxima da mulher para fazê-la sofrer', 'Hediondo; pena de 20 a 40 anos', 'Lei 15.384/2026'],
+        ['Domínio social estruturado por facção, milícia ou grupo paramilitar, e o favorecimento desse domínio', 'Hediondos; penas de 20 a 40 anos e de 12 a 20 anos', 'Lei 15.358/2026'],
       ],
     },
   },
@@ -549,7 +554,8 @@ export const CURADORIA_DIREITO_A: Record<string, CuradoriaTopicoTeoria> = {
     dicasProva: [
       'Depois da Lei 14.230/2021 não existe improbidade culposa: todos os tipos exigem dolo.',
       'O rol do art. 11 passou a ser taxativo: violação genérica de princípios não basta para condenar.',
-      'A prescrição é de 8 anos contados do fato (art. 23), com prazo intercorrente de 4 anos.',
+      'A prescrição é de 8 anos contados do fato (art. 23). O prazo intercorrente de 4 anos caiu no STF em 2026 (ADIs 7.156 e 7.236): a contagem recomeça por 8 anos, com teto de 20.',
+      'Perda da função: segundo o STF (2026), alcança todos os cargos ocupados pelo condenado, salvo decisão excepcional e fundamentada do juiz.',
     ],
   },
   'responsabilidade-civil-estado': {

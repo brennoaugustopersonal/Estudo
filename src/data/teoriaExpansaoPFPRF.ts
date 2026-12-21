@@ -29,7 +29,7 @@ export const TEORIA_EXPANSAO_PF_PRF: Record<string, TopicoTeoriaItem[]> = {
           ['Caixa Econômica Federal / INSS / Correios (Empresa Pública / Autarquia)', 'Justiça Federal (PF investiga)', 'Art. 109, IV CF/88'],
           ['Banco do Brasil / Petrobras (Sociedade de Economia Mista)', 'Justiça Estadual (PC investiga)', 'Súmula 42 STJ'],
           ['Contravenção Penal contra bem da União', 'Justiça Estadual (sempre!)', 'Art. 109, IV CF + Súmula 38 STJ'],
-          ['Tráfico Internacional de Drogas (Art. 40, I Lei 11.343/06)', 'Justiça Federal (PF investiga)', 'Art. 109, V CF + Súmula 522 STJ'],
+          ['Tráfico Internacional de Drogas (Art. 40, I Lei 11.343/06)', 'Justiça Federal (PF investiga)', 'Art. 109, V, CF · Súmula 522 STF · Súmula 607 STJ'],
           ['Tráfico Interestadual (sem transnacionalidade)', 'Justiça Estadual (salvo interesse União)', 'Art. 70 CPP (regra geral)'],
         ],
       },
@@ -75,7 +75,7 @@ export const TEORIA_EXPANSAO_PF_PRF: Record<string, TopicoTeoriaItem[]> = {
           conteudo:
             'Pelo Art. 109, IV, compete aos juízes federais processar e julgar crimes políticos e infrações praticadas em detrimento de bens, serviços ou interesses da União/autarquias/EP, RESSALVADAS as contravenções penais (Súmula 38 STJ). No Incidente de Deslocamento de Competência (IDC — Art. 109, V-A e § 5º), em caso de grave violação a direitos humanos para assegurar o cumprimento de obrigações decorrentes de tratados internacionais, SOMENTE o Procurador-Geral da República (PGR) pode suscitar o deslocamento perante o Superior Tribunal de Justiça (STJ), em qualquer fase do inquérito ou processo.',
           pontosChave: [
-            'Tráfico internacional de drogas (Art. 40, I Lei 11.343/06): Justiça Federal (Súmula 522 STJ mesmo sem efetiva transposição se comprovada transnacionalidade).',
+            'Tráfico internacional de drogas (Art. 40, I Lei 11.343/06): Justiça Federal (Súmula 522 STF; a Súmula 607 STJ dispensa a efetiva transposição da fronteira).',
             'Crime cometido a bordo de navio de grande porte ou aeronave (Art. 109, IX): Justiça Federal (Súmula 147 STJ aplica-se também a crime contra servidor federal em razão da função).',
           ],
         },
@@ -264,7 +264,7 @@ export const TEORIA_EXPANSAO_PF_PRF: Record<string, TopicoTeoriaItem[]> = {
       artigosOuFundamentos: [
         'Art. 144, § 2º CF/88: PRF destina-se ao patrulhamento ostensivo das rodovias federais (NÃO é polícia judiciária)',
         'Geopolítica das Fronteiras PRF: 16.886 km de fronteiras terrestres (10 países sul-americanos), rotas do Arco Central/Norte e Tríplice Fronteira (PR)',
-        'Trabalho Análogo ao de Escravo (Art. 149 CP): 4 núcleos alternativos (trabalhos forçados, jornada exaustiva, condições degradantes, restrição por dívida — Súmula 576/STF: competência da Justiça Federal)',
+        'Trabalho Análogo ao de Escravo (Art. 149 CP): 4 núcleos alternativos (trabalhos forçados, jornada exaustiva, condições degradantes, restrição por dívida); competência da Justiça Federal (STF, RE 398.041 e RE 459.510)',
         'Tráfico de Pessoas (Lei nº 13.344/2016 e Art. 149-A CP): repressão em terminais e rodovias federais para fins de remoção de órgãos, trabalho escravo, servidão, adoção ilegal ou exploração sexual',
       ],
       resumoDoutrinario:
@@ -318,7 +318,7 @@ export const TEORIA_EXPANSAO_PF_PRF: Record<string, TopicoTeoriaItem[]> = {
             'Na atuação ostensiva rodoviária, a PRF atua na linha de frente contra o trabalho análogo ao de escravo (Art. 149 CP) e o tráfico de pessoas (Art. 149-A CP, inserido pela Lei 13.344/2016). No Art. 149 CP, o Supremo Tribunal Federal consolidou que NÃO é indispensável o cerceamento armado da locomoção (cárcere): basta a submissão a condições degradantes ou jornada exaustiva, sendo a competência penal da Justiça Federal. No Art. 149-A CP (tráfico de pessoas), agenciar, aliciar, recrutar, transportar, transferir, comprar, alojar ou acolher pessoa mediante grave ameaça, violência, coação, fraude ou abuso, com finalidade de remoção de órgãos, trabalho escravo, servidão, adoção ilegal ou exploração sexual é crime grave cuja ação independe de concordância viciada da vítima.',
           pontosChave: [
             'Projeto Mapear (PRF): mapeia pontos vulneráveis à exploração sexual de crianças e adolescentes às margens das rodovias federais.',
-            'Súmula 576/STF e jurisprudência: crime de redução a condição análoga à de escravo (Art. 149 CP) é julgado pela Justiça Federal (Art. 109, VI CF).',
+            'STF, RE 459.510: crime de redução a condição análoga à de escravo (Art. 149 CP) é julgado pela Justiça Federal (Art. 109, VI CF).',
           ],
         },
       ],
@@ -581,7 +581,7 @@ export const TEORIA_EXPANSAO_PF_PRF: Record<string, TopicoTeoriaItem[]> = {
           'Procedimento forense integralmente válido e alinhado à ISO 27037 e à cadeia de custódia do CPP.',
       },
       jurisprudenciaVinculada: [
-        'STJ AgRg no RHC 143.169 / RHC 160.662: A quebra da cadeia de custódia digital sem registro de hash/auditoria compromete a confiabilidade e pode gerar inadmissibilidade das provas eletrônicas.',
+        'STJ AgRg no RHC 143.169 e HC 160.662: A quebra da cadeia de custódia digital sem registro de hash/auditoria compromete a confiabilidade e pode gerar inadmissibilidade das provas eletrônicas.',
         'ISO/IEC 27037 & CPP Arts. 158-A a 158-F: Aplicam-se integralmente às evidências digitais apreendidas em investigação criminal.',
       ],
       miniQuizFixacao: [

@@ -136,7 +136,7 @@ export const QUESTOES_EXPANSAO_PF_PRF: Questao[] = [
     concursoAlvo: ['pf-agente'],
     formato: 'CERTO_ERRADO',
     banca: 'CEBRASPE / CESPE',
-    concursoOrigem: 'Polícia Federal — Tráfico Transnacional de Drogas (Súmula 522 STJ)',
+    concursoOrigem: 'Polícia Federal — Tráfico Transnacional de Drogas (Súmula 607 STJ)',
     cargoOrigem: 'Agente / Escrivão de Polícia Federal',
     ano: 2025,
     numeroOriginal: 904,
@@ -152,20 +152,20 @@ export const QUESTOES_EXPANSAO_PF_PRF: Questao[] = [
     ],
     gabaritoOficial: 'C',
     explicacao:
-      'CERTO. Esse é o teor consolidado da Súmula 522 do STJ e da jurisprudência do STF: configurada a transnacionalidade do tráfico ilícito de entorpecentes (por exemplo, apreensão em aeroporto antes do embarque internacional ou remessa postal destinada ao exterior), firma-se a competência da Justiça Federal (Art. 109, V CF + Art. 70 da Lei nº 11.343/2006), independentemente da efetiva saída da droga do território brasileiro.',
+      'CERTO. A Súmula 522 do STF atribui à Justiça Federal o tráfico para o exterior, e a Súmula 607 do STJ dispensa a transposição da fronteira: configurada a transnacionalidade do tráfico ilícito de entorpecentes (por exemplo, apreensão em aeroporto antes do embarque internacional ou remessa postal destinada ao exterior), firma-se a competência da Justiça Federal (Art. 109, V CF + Art. 70 da Lei nº 11.343/2006), independentemente da efetiva saída da droga do território brasileiro.',
     justificativaAlternativas: {
-      C: 'CORRETA. Aplicação direta da Súmula 522 do STJ e do Art. 144, § 1º, II c/c Art. 109, V da CF/88.',
-      E: 'INCORRETA. Exigir a efetiva travessia física da fronteira contraria a Súmula 522 do STJ.',
+      C: 'CORRETA. Aplicação direta da Súmula 607 do STJ e do Art. 144, § 1º, II c/c Art. 109, V da CF/88.',
+      E: 'INCORRETA. Exigir a efetiva travessia física da fronteira contraria a Súmula 607 do STJ.',
     },
-    conceitoChave: 'Súmula 522 STJ: Tráfico internacional -> Justiça Federal mesmo antes da transposição física da fronteira.',
+    conceitoChave: 'Súmula 607 STJ: Tráfico internacional -> Justiça Federal mesmo antes da transposição física da fronteira.',
     padraoCobranca: 'CEBRASPE questiona se a prisão no aeroporto antes da decolagem permanece na Justiça Estadual.',
     padraoErroExplorado: 'Achar que sem atravessar a aduana o crime é meramente interestadual/local.',
     armadilhaIdentificada: 'Confundir tentativa de exportação com ausência de transnacionalidade.',
-    estrategiaResolucao: 'Tráfico + destino/origem no exterior comprovada = Súmula 522 STJ -> Justiça Federal e Polícia Federal.',
+    estrategiaResolucao: 'Tráfico + destino/origem no exterior comprovada = Súmula 607 STJ -> Justiça Federal e Polícia Federal.',
     nivelDificuldade: 'Médio',
     statusLegislacao: 'VIGENTE',
     fonteOficialUrl: 'https://www.stj.jus.br/docs_internet/SumulasSTJ.pdf',
-    fonteNome: 'STJ Súmula 522 & CF/88 Art. 109, V',
+    fonteNome: 'STJ Súmula 607 & CF/88 Art. 109, V',
   },
   {
     id: 'pfprf-const-109-05',
@@ -192,7 +192,7 @@ export const QUESTOES_EXPANSAO_PF_PRF: Questao[] = [
     ],
     gabaritoOficial: 'D',
     explicacao:
-      'A opção correta é a letra D.\n\nCaixa Econômica Federal e Empresa Brasileira de Correios e Telégrafos (ECT) são Empresas Públicas Federais abrangidas expressamente pelo Art. 109, IV e Art. 144, § 1º, I da CF/88 -> competência da Justiça Federal e investigação pela PF. Quanto às incorretas: (A) exclusividade da PF é como *polícia judiciária* da União, não obstando investigação pelo MP (Tema 184 STF) nem CPI (Art. 58, § 3º CF); (B) "navios" do Art. 109, IX exige embarcação de grande porte com autonomia oceânica/internacional (STJ/STF); (C) Súmula 147 STJ exige que o crime contra funcionário público federal seja *em razão da função*; (E) patrulhamento ostensivo das rodovias federais pertence à PRF (Art. 144, § 2º).',
+      'A opção correta é a letra D.\n\nCaixa Econômica Federal e Empresa Brasileira de Correios e Telégrafos (ECT) são Empresas Públicas Federais abrangidas expressamente pelo Art. 109, IV e Art. 144, § 1º, I da CF/88 -> competência da Justiça Federal e investigação pela PF. Quanto às incorretas: (A) exclusividade da PF é como *polícia judiciária* da União, não obstando investigação pelo MP (Tema 184 STF) nem CPI (Art. 58, § 3º CF); (B) "navios" do Art. 109, IX exige embarcação de grande porte com autonomia oceânica/internacional (STJ/STF); (C) Súmula 147 STJ exige que o crime contra funcionário público federal seja *em razão da função*; (E) policiamento ostensivo das rodovias federais pertence à PRF (Art. 144, § 2º).',
     justificativaAlternativas: {
       A: 'INCORRETA. O STF (Tema 184) pacificou que o MP pode instaurar PIC e a CPI possui poderes investigativos próprios.',
       B: 'INCORRETA. O conceito constitucional de "navio" no Art. 109, IX restringe-se a embarcações de grande porte aptas a viagens marítimas.',
@@ -517,7 +517,7 @@ export const QUESTOES_EXPANSAO_PF_PRF: Questao[] = [
     ],
     gabaritoOficial: 'C',
     explicacao:
-      'CERTO. O STF (RE 398.041 / RE 459.510 e Súmula 576/STF aplicável ao contexto institucional) firmou o entendimento de que o delito tipificado no Art. 149 do Código Penal ofende a organização do trabalho como sistema de proteção institucional da dignidade do trabalhador, atraindo a competência penal da Justiça Federal prevista no Art. 109, VI da CF/88 (e não da Justiça do Trabalho, que não possui competência criminal).',
+      'CERTO. O STF (RE 398.041 e RE 459.510) firmou o entendimento de que o delito tipificado no Art. 149 do Código Penal ofende a organização do trabalho como sistema de proteção institucional da dignidade do trabalhador, atraindo a competência penal da Justiça Federal prevista no Art. 109, VI da CF/88 (e não da Justiça do Trabalho, que não possui competência criminal).',
     justificativaAlternativas: {
       C: 'CORRETA. Justiça Federal julga o Art. 149 do Código Penal (crime contra a organização do trabalho e direitos humanos).',
       E: 'INCORRETA. Justiça do Trabalho não possui competência criminal (ADI 3.684), nem permanece automaticamente na Justiça Estadual.',
@@ -590,23 +590,23 @@ export const QUESTOES_EXPANSAO_PF_PRF: Questao[] = [
     topicoId: 'prf-geopolitica-direitos-rodovias',
     topicoNome: 'Direitos Humanos & Geopolítica Aplicada à PRF (Fronteiras, Trabalho Escravo e Rodovias)',
     enunciado:
-      'Embora atue estrategicamente na interceptação de cargas ilícitas e crimes transfronteiriços ao longo dos arcos rodoviários próximos aos cerca de 16.886 km de fronteiras terrestres brasileiras, a Polícia Rodoviária Federal destina-se constitucionalmente ao patrulhamento ostensivo das rodovias federais (Art. 144, § 2º CF), não exercendo atribuição de polícia judiciária da União nem presidindo inquéritos policiais.',
+      'Embora atue estrategicamente na interceptação de cargas ilícitas e crimes transfronteiriços ao longo dos arcos rodoviários próximos aos cerca de 16.886 km de fronteiras terrestres brasileiras, a Polícia Rodoviária Federal destina-se constitucionalmente ao policiamento ostensivo das vias federais (Art. 144, § 2º CF), não exercendo atribuição de polícia judiciária da União nem presidindo inquéritos policiais.',
     alternativas: [
       { letra: 'C', texto: 'Certo' },
       { letra: 'E', texto: 'Errado' },
     ],
     gabaritoOficial: 'C',
     explicacao:
-      'CERTO. O Art. 144, § 2º da Constituição Federal estabelece que a Polícia Rodoviária Federal, órgão permanente, organizado e mantido pela União e estruturado em carreira, destina-se, na forma da lei, ao PATRULHAMENTO OSTENSIVO das rodovias federais. Embora realize prisões em flagrante e lavre termos circunstanciados de ocorrência (TCO) nos termos legais admitidos pelo STF (ADI 5.637 / ADI 6.245 — sem natureza investigativa de polícia judiciária), a função de polícia judiciária da União (presidir inquéritos policiais federais) pertence com exclusividade à Polícia Federal (Art. 144, § 1º, IV).',
+      'CERTO. O Art. 144, § 2º da Constituição Federal estabelece que a Polícia Rodoviária Federal, órgão permanente, organizado e mantido pela União e estruturado em carreira, destina-se, na forma da lei, ao POLICIAMENTO OSTENSIVO das rodovias, ferrovias e hidrovias federais (redação da EC nº 142/2026; antes, só das rodovias). Embora realize prisões em flagrante e lavre termos circunstanciados de ocorrência (TCO) nos termos legais admitidos pelo STF (ADI 5.637 / ADI 6.245 — sem natureza investigativa de polícia judiciária), a função de polícia judiciária da União (presidir inquéritos policiais federais) pertence com exclusividade à Polícia Federal (Art. 144, § 1º, IV).',
     justificativaAlternativas: {
-      C: 'CORRETA. Distingue com precisão o patrulhamento ostensivo rodoviário da PRF (Art. 144, § 2º) da polícia judiciária da União exclusiva da PF (§ 1º, IV).',
+      C: 'CORRETA. Distingue com precisão o policiamento ostensivo da PRF (Art. 144, § 2º) da polícia judiciária da União exclusiva da PF (§ 1º, IV).',
       E: 'INCORRETA. A PRF não instaura inquérito policial federal nem possui atribuição de polícia judiciária.',
     },
-    conceitoChave: 'PRF = patrulhamento ostensivo das rodovias federais (Art. 144, § 2º CF); PF = polícia judiciária da União com exclusividade (§ 1º, IV).',
+    conceitoChave: 'PRF = policiamento ostensivo das rodovias, ferrovias e hidrovias federais (Art. 144, § 2º CF, EC 142/2026); PF = polícia judiciária da União com exclusividade (§ 1º, IV).',
     padraoCobranca: 'CEBRASPE testa frequentemente o limite constitucional entre PRF (ostensiva) e PF (judiciária).',
     padraoErroExplorado: 'Confundir lavratura de TCO pela PRF com função de polícia judiciária ou presidência de inquérito.',
     armadilhaIdentificada: 'A relevância da PRF na faixa de fronteira leva muitos candidatos a atribuir-lhe funções investigativas da PF.',
-    estrategiaResolucao: 'Art. 144, § 2º: PRF = PATRULHAMENTO OSTENSIVO das rodovias federais. Jamais preside Inquérito Policial!',
+    estrategiaResolucao: 'Art. 144, § 2º: PRF = POLICIAMENTO OSTENSIVO das vias federais. Jamais preside Inquérito Policial!',
     nivelDificuldade: 'Fácil',
     statusLegislacao: 'VIGENTE',
     fonteOficialUrl: 'https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm',

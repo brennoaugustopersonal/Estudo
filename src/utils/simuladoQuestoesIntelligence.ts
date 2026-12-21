@@ -4,7 +4,7 @@ export type FiltroEstadoQuestao =
   | 'TODOS'
   | 'NAO_RESOLVIDAS'
   | 'ERRADAS_RECENTES'
-  | 'SO_PROVA_REAL';
+  | 'FAVORITAS';
 
 export interface DisciplinaCriticaPosSimulado {
   disciplinaId: string;
@@ -26,11 +26,13 @@ export interface RaioXPosSimulado {
 export function filtrarQuestoesPorEstadoEstudo(
   questoes: Questao[],
   tentativas: TentativaRegistro[],
-  filtroEstado: FiltroEstadoQuestao
+  filtroEstado: FiltroEstadoQuestao,
+  favoritas: string[] = []
 ): Questao[] {
   if (filtroEstado === 'TODOS') return questoes;
-  if (filtroEstado === 'SO_PROVA_REAL') {
-    return questoes.filter((q) => q.tipo === 'REAL');
+  if (filtroEstado === 'FAVORITAS') {
+    const ids = new Set(favoritas);
+    return questoes.filter((q) => ids.has(q.id));
   }
 
   const ultimaTentativaPorQuestao = new Map<string, TentativaRegistro>();

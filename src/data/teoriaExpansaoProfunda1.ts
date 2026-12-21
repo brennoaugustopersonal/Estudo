@@ -310,8 +310,8 @@ export const TEORIA_EXPANSAO_PROFUNDA_1: Record<string, TopicoTeoriaItem[]> = {
       subtitulo: 'Tabela de Prescrição do Art. 109, Redução por Idade (Art. 115), Estupro de Vulnerável e Falsidade Documental',
       artigosOuFundamentos: [
         'Art. 109 CP (Prescrição pela pena máxima): >12a = 20 anos | >8 até 12a = 16 anos | >4 até 8a = 12 anos | >2 até 4a = 8 anos | 1 até 2a = 4 anos | <1a = 3 anos',
-        'Art. 115 CP: Prazos prescricionais reduzem-se pela METADE se o agente era menor de 21 anos na data do FATO ou maior de 70 anos na data da SENTENÇA',
-        'Súmula 593 STJ (Estupro de Vulnerável — Art. 217-A): Consentimento da vítima menor de 14 anos, experiência sexual anterior ou relacionamento amoroso são IRRELEVANTES',
+        'Art. 115 CP: Prazos prescricionais reduzem-se pela METADE se o agente era menor de 21 anos na data do FATO ou maior de 70 anos na data da SENTENÇA (a redução não vale para violência sexual contra a mulher — Lei 15.160/2025)',
+        'Súmula 593 STJ (Estupro de Vulnerável — Art. 217-A): Consentimento da vítima menor de 14 anos, experiência sexual anterior ou relacionamento amoroso são IRRELEVANTES. A pena passou a 10 a 18 anos (Lei 15.280/2025) e a lei declara ABSOLUTA a presunção de vulnerabilidade (§ 4º-A, Lei 15.353/2026)',
         'Falsidade Material (Art. 297/298 — altera a forma/suporte físico do documento) x Falsidade Ideológica (Art. 299 — documento formalmente verdadeiro, mas conteúdo/declaração falsa)',
       ],
       resumoDoutrinario:
@@ -350,7 +350,7 @@ export const TEORIA_EXPANSAO_PROFUNDA_1: Record<string, TopicoTeoriaItem[]> = {
         'Súmula 122 STJ: Compete à Justiça Federal o processo e julgamento unificado dos crimes conexos de competência federal e estadual (prevalece a Federal; salvo Júri x Eleitoral)',
       ],
       resumoDoutrinario:
-        'A Lei 14.155/2021 inseriu o §4º no Art. 70 do CPP, assunto quentíssimo em PCMA e PF: no estelionato praticado mediante depósito, cheque sem fundos ou transferência bancária/PIX, a competência territorial é do DOMICÍLIO DA VÍTIMA (se pluralidade de vítimas, fixa-se pela prevenção). Lembre-se também das Súmulas campeãs de prova: Súmula 147 STJ (crime praticado por/contra funcionário público federal em razão das funções = Justiça Federal), Súmula 528 STJ (tráfico internacional via correios = Justiça Federal do local da apreensão) e Súmula 38 STJ (contravenção penal nunca vai à Justiça Federal, salvo foro por prerrogativa).',
+        'A Lei 14.155/2021 inseriu o §4º no Art. 70 do CPP, assunto quentíssimo em PCMA e PF: no estelionato praticado mediante depósito, cheque sem fundos ou transferência bancária/PIX, a competência territorial é do DOMICÍLIO DA VÍTIMA (se pluralidade de vítimas, fixa-se pela prevenção). Lembre-se também das Súmulas campeãs de prova: Súmula 147 STJ (crime praticado por/contra funcionário público federal em razão das funções = Justiça Federal), tráfico internacional pelos Correios com destinatário conhecido = Justiça Federal do local de DESTINO (a Súmula 528 do STJ, que mandava para o local da apreensão, foi cancelada em 2022) e Súmula 38 STJ (contravenção penal nunca vai à Justiça Federal, salvo foro por prerrogativa).',
       armadilhaBanca:
         'Confundir a Teoria da Ubiquidade (Art. 6º CP — lei brasileira no espaço) com a Teoria do Resultado (Art. 70 CPP — competência territorial interna), ou mandar contravenção penal contra autarquia federal para a Justiça Federal.',
       questoesRelacionadasIds: [],

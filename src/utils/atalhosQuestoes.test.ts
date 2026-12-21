@@ -13,7 +13,7 @@ test('resolução mantém controles de busca e filtros mesmo com zero resultados
   const html = renderToStaticMarkup(createElement(AppContext.Provider, { value: value as ReturnType<typeof useApp> }, createElement(QuestionSolverView)));
   assert.match(html, /type="search"/);
   assert.equal(html.match(/<select /g)?.length, 4);
-  assert.match(html, /Limpar Filtros/);
+  assert.match(html, /limpar filtros/i);
   assert.doesNotMatch(html, /Confirmar Resposta/);
 });
 

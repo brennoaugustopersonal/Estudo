@@ -281,7 +281,7 @@ export const TEORIA_MESTRE_CARREIRAS: Record<string, ComplementoMestreTopico> = 
       {
         titulo: '5. Acumulação Ilegal, Abandono, Inassiduidade e Afastamento Preventivo',
         conteudo:
-          'Configura abandono de cargo a ausência intencional do servidor ao serviço por mais de 30 dias consecutivos (exige animus abandonandi — Súmula 650 STJ admite avaliação da justificativa/elemento subjetivo). Já a inassiduidade habitual configura-se pela falta injustificada por 60 dias, interpoladamente, no período de 12 meses. Como medida cautelar para evitar influência na apuração, a autoridade instauradora pode determinar o afastamento preventivo do servidor (por até 60 dias, prorrogável por igual período), SEM prejuízo da remuneração. Sobre a revisão do PAD (fato novo ou circunstância suscetível de justificar inocência), nunca pode resultar em agravamento da penalidade (vedação à reformatio in pejus).',
+          'Configura abandono de cargo a ausência intencional do servidor ao serviço por mais de 30 dias consecutivos (art. 138 da Lei 8.112/90 — exige o animus abandonandi, por isso a justificativa do servidor precisa ser examinada). Já a inassiduidade habitual configura-se pela falta injustificada por 60 dias, interpoladamente, no período de 12 meses. Como medida cautelar para evitar influência na apuração, a autoridade instauradora pode determinar o afastamento preventivo do servidor (por até 60 dias, prorrogável por igual período), SEM prejuízo da remuneração. Sobre a revisão do PAD (fato novo ou circunstância suscetível de justificar inocência), nunca pode resultar em agravamento da penalidade (vedação à reformatio in pejus).',
         pontosChave: [
           'Abandono de cargo: >30 dias consecutivos (+ intenção). Inassiduidade: 60 dias interpolados em 12 meses.',
           'Afastamento preventivo: cautelar, SEM corte salarial (não é sanção).',
@@ -301,7 +301,7 @@ export const TEORIA_MESTRE_CARREIRAS: Record<string, ComplementoMestreTopico> = 
     ],
     jurisprudenciaExtra: [
       'STJ, Súmula 641: a portaria de instauração do PAD prescinde da exposição detalhada dos fatos a serem apurados.',
-      'STJ, Súmula 650: a autoridade administrativa não dispõe de discricionariedade para aplicar pena diversa de demissão nos casos de improbidade/corrupção comprovada.',
+      'STJ, Súmula 650: a autoridade administrativa não dispõe de discricionariedade para aplicar ao servidor pena diversa de demissão quando caracterizadas as hipóteses do art. 132 da Lei 8.112/1990.',
     ],
   },
 
@@ -740,9 +740,9 @@ export const TEORIA_MESTRE_CARREIRAS: Record<string, ComplementoMestreTopico> = 
       {
         titulo: '4. Percentuais de Progressão (Art. 112 LEP) e Lei 14.843/2024',
         conteudo:
-          'Com o Pacote Anticrime (Lei 13.964/2019), o antigo critério de 1/6, 2/5 e 3/5 foi substituído por 8 percentuais progressivos no art. 112 da LEP: 16% (primário, sem violência/grave ameaça); 20% (reincidente, sem violência); 25% (primário, com violência/grave ameaça); 30% (reincidente, com violência); 40% (primário, hediondo/equiparado); 50% (primário hediondo com morte — VEDADO livramento condicional; ou comando de ORCRIM estruturada para hediondo; ou constituição de milícia privada); 60% (reincidente em hediondo); 70% (reincidente em hediondo com morte — VEDADO livramento condicional). Além disso, a Lei 14.843/2024 (derrubada de veto presidencial) passou a exigir EXAME CRIMINOLÓGICO para a progressão de regime, além de extinguir a saída temporária para visitar família / convívio social, mantendo-a apenas para estudo (ensino médio, profissionalizante ou superior).',
+          'Compare as duas tabelas do art. 112 da LEP, porque a banca vai explorar a troca. Pacote Anticrime (fatos até 24/3/2026): 16% e 20% sem violência; 25% e 30% com violência; 40% hediondo primário; 50% hediondo com morte, comando de organização criminosa ou milícia; 55% feminicídio; 60% reincidente em hediondo; 70% reincidente em hediondo com morte. Redação atual (Leis 15.358 e 15.402/2026): 1/6 como regra geral e 20% para o reincidente, sem violência; 25% e 30% com violência; 70% hediondo primário; 75% hediondo com morte, feminicídio, comando de organização ultraviolenta ou milícia; 80% e 85% para o reincidente, sem e com morte. Além disso, a Lei 14.843/2024 (derrubada de veto presidencial) passou a exigir EXAME CRIMINOLÓGICO para a progressão de regime, além de extinguir a saída temporária para visitar família / convívio social, mantendo-a apenas para estudo (ensino médio, profissionalizante ou superior).',
         pontosChave: [
-          'Progressão após Lei 14.994/2024 (Pacote Antifeminicídio): feminicídio passou a exigir 55% para progressão (primário)!',
+          'Feminicídio (primário): 55% pela Lei 14.994/2024 e, desde a Lei 15.358/2026, 75%, sempre sem livramento condicional.',
           'Saída temporária (Lei 14.843/2024): MANTIDA apenas para frequência a curso supletivo profissionalizante/médio/superior (vedada para visita familiar!).',
           'SV 56 STF: falta de vaga em estabelecimento adequado não autoriza manutenção do preso em regime mais gravoso.',
         ],
@@ -934,7 +934,7 @@ export const TEORIA_MESTRE_CARREIRAS: Record<string, ComplementoMestreTopico> = 
         pontosChave: [
           'No Maranhão NÃO há Tribunal de Justiça Militar (exige efetivo >20 mil policiais/bombeiros militares): 2ª instância militar é o TJMA.',
           'Reserva remunerada ≠ reforma (reserva ainda é passível de reversão/convocação; reforma é definitiva).',
-          'SV 36 / art. 125, §4º CF/88: perda da graduação de praça decidida pelo Tribunal competente (não automaticamente pelo juiz de 1º grau).',
+          'Art. 125, § 4º, CF/88: perda da graduação de praça decidida pelo Tribunal competente (não automaticamente pelo juiz de 1º grau).',
         ],
       },
     ],

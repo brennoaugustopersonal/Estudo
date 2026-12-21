@@ -268,17 +268,19 @@ const TEORIA_BASE_DATA: ModuloDisciplinaTeoria[] = [
         subtitulo: 'Órgãos Policiais Federais e Estaduais e o Papel das Guardas Municipais',
         artigosOuFundamentos: [
           'Art. 144, caput: A segurança pública é dever do Estado, direito e responsabilidade de todos',
-          'Rol dos órgãos: Polícia Federal, PRF, PFF, Polícias Civis, Polícias Militares e Corpos de Bombeiros, Polícias Penais (EC 104/19)',
+          'Rol dos órgãos: Polícia Federal, PRF, Polícias Civis, Polícias Militares e Corpos de Bombeiros, Polícias Penais (EC 104/2019) e Polícias Municipais (EC 142/2026)',
+          'Art. 144, § 2º: a PRF faz o policiamento ostensivo das rodovias, ferrovias e hidrovias federais (EC 142/2026)',
           'Art. 144, § 4º: Às polícias civis incumbem as funções de polícia judiciária e a apuração de infrações penais (exceto as militares)',
           'Art. 144, § 8º: Os municípios poderão constituir guardas municipais destinadas à proteção de seus bens, serviços e instalações',
+          'Art. 144, § 8º-A: Os municípios poderão constituir polícias municipais, de natureza civil, para policiamento ostensivo e comunitário (EC 142/2026)',
         ],
         resumoDoutrinario:
           'O art. 144 da Constituição Federal organiza os órgãos executores da segurança pública. A Polícia Civil exerce a função repressiva de polícia judiciária (investigação criminal pós-delito) sob a chefia de delegados de carreira. Já a Guarda Municipal foi autorizada pelo § 8º como instituição de segurança pública municipal, tendo o STF reconhecido na ADPF 995 que as guardas integram o Sistema Único de Segurança Pública (SUSP - Lei 13.675/18) e, no Tema 472 (RE 658.570), a constitucionalidade do exercício do poder de polícia de trânsito.',
         mnemonicos: [
           {
-            sigla: 'PF - PRF - PFF - PC - PM/CBM - PP',
-            significado: 'Rol dos órgãos do Art. 144, incisos I a VI',
-            aplicacao: 'Guarda Municipal está no § 8º do art. 144 (não nos incisos do caput, mas integra o SUSP).',
+            sigla: 'PF - PRF - PC - PM/CBM - PP - PMun',
+            significado: 'Rol dos órgãos do art. 144 depois da EC 142/2026: incisos I, II, IV, V, VI e VII (o III, da Polícia Ferroviária Federal, foi revogado)',
+            aplicacao: 'Guarda Municipal continua no § 8º (fora dos incisos, mas integra o SUSP). Quem está no inciso VII é a polícia municipal.',
           },
         ],
         armadilhaBanca:

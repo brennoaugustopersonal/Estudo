@@ -71,15 +71,15 @@ export const TEORIA_NOVOS_MODULOS_CARREIRAS: ModuloDisciplinaTeoria[] = [
       {
         id: 'lep-progressao-remicao-saida',
         titulo: 'Progressão de Regime (Art. 112), Remição (Art. 126) e Lei nº 14.843/2024',
-        subtitulo: 'Percentuais de 16% a 70%, Cálculo de Remição (3:1 / 12h:1 / +1/3) e Restrições à Saída Temporária',
+        subtitulo: 'Frações de 1/6 a 85% (Leis 15.358 e 15.402/2026), Cálculo de Remição (3:1 / 12h:1 / +1/3) e Restrições à Saída Temporária',
         artigosOuFundamentos: [
-          'Art. 112 LEP (Pacote Anticrime): 16% (primário s/ violência), 20% (reincidente s/ violência), 25% (primário c/ violência), 30% (reincidente c/ violência), 40% (hediondo primário), 50% (hediondo c/ morte primário, vedado LC; ou comando ORCRIM/milícia), 60% (hediondo reincidente), 70% (hediondo c/ morte reincidente, vedado LC)',
+          'Art. 112 LEP (Leis 15.358 e 15.402/2026): 1/6 (regra geral), 20% (reincidente s/ violência), 25% (primário c/ violência), 30% (reincidente c/ violência), 70% (hediondo primário), 75% (hediondo c/ morte, feminicídio, comando de organização ultraviolenta ou milícia, se primário), 80% (hediondo reincidente), 85% (hediondo c/ morte reincidente, vedado LC)',
           'Art. 112, § 1º (Lei 14.843/2024): Exame criminológico tornou-se requisito para aferir mérito na progressão de regime (além de boa conduta)',
           'Art. 126 LEP: Remição = 1 dia de pena a cada 3 dias de trabalho OU a cada 12 horas de estudo (divididas em no mínimo 3 dias); conclusão de ensino aumenta 1/3 do tempo remido',
           'Art. 122 LEP (Lei 14.843/2024): Extinguiu saídas temporárias para visita à família/convívio social, mantendo apenas para cursos profissionalizantes/ensino médio/superior (vedada a hediondos e crimes com violência/grave ameaça)',
         ],
         resumoDoutrinario:
-          'A tabela de progressão do Art. 112 da LEP substituiu integralmente as antigas frações de 1/6, 2/5 e 3/5! Memorize os 8 percentuais exatos (16, 20, 25, 30, 40, 50, 60, 70) e a regra especial da gestante/mãe (Art. 112, § 3º: 1/8 da pena para crime sem violência/grave ameaça e não praticado contra filho). Na remição, o preso em regime FECHADO ou SEMIABERTO pode remir por trabalho ou estudo (no ABERTO e no livramento condicional, APENAS por estudo!). Em caso de falta grave, o juiz pode revogar até 1/3 (um terço) do tempo remido (Art. 127), recomeçando a contagem a partir da data da infração. O preso impossibilitado de trabalhar/estudar por acidente continua gozando da remição (Art. 126, § 4º).',
+          'A tabela do Art. 112 da LEP foi refeita em 2026. Memorize a regra geral de 1/6 e as exceções (20, 25, 30, 70, 75, 80 e 85%), sabendo que os percentuais dos hediondos anteriores a 25/3/2026 eram 40, 50, 55, 60 e 70% e ainda regem os fatos daquela época. Guarde também a regra especial da gestante/mãe (Art. 112, § 3º: 1/8 da pena para crime sem violência/grave ameaça e não praticado contra filho). Na remição, o preso em regime FECHADO ou SEMIABERTO pode remir por trabalho ou estudo (no ABERTO e no livramento condicional, APENAS por estudo!). Em caso de falta grave, o juiz pode revogar até 1/3 (um terço) do tempo remido (Art. 127), recomeçando a contagem a partir da data da infração. O preso impossibilitado de trabalhar/estudar por acidente continua gozando da remição (Art. 126, § 4º).',
         tabelaComparativa: {
           titulo: 'Tabela de Progressão de Regime (Art. 112 LEP)',
           colunas: ['Situação do Condenado', 'Percentual', 'Livramento Condicional?'],
@@ -187,7 +187,7 @@ export const TEORIA_NOVOS_MODULOS_CARREIRAS: ModuloDisciplinaTeoria[] = [
         artigosOuFundamentos: [
           'Art. 7º e 8º CPPM: Polícia Judiciária Militar exercida pelas autoridades militares (delegável a Oficial da ativa de posto superior ou mais antigo que o indiciado)',
           'Art. 20 CPPM: Prazo de conclusão do IPM — 20 DIAS se o indiciado estiver PRESO (improrrogável!); 40 DIAS se estiver SOLTO (prorrogável por mais 20 dias pela autoridade militar superior)',
-          'Art. 18 CPPM: Encarregado do IPM pode determinar detenção do indiciado por até 30 dias? CUIDADO: STF (ADPF 395 / jurisprudência) exige ordem judicial fora de flagrante/transgressão disciplinar — Art. 5º, LXI CF!',
+          'Art. 18 CPPM: Encarregado do IPM pode determinar detenção do indiciado por até 30 dias? CUIDADO: o art. 5º, LXI, da CF exige ordem judicial fora do flagrante, com ressalva só para a transgressão militar e o crime propriamente militar.',
           'Art. 263 CPPM: Menagem (medida cautelar militar de recolhimento em lugar designado, sem rigor carcerário, para crimes com pena máxima <= 4 anos)',
         ],
         resumoDoutrinario:

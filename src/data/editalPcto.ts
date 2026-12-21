@@ -301,7 +301,7 @@ export const EDITAL_PCTO_CONCURSO: Concurso = {
           nome: '2. Crimes contra a Pessoa (incl. Feminicídio 14.994/24), Patrimônio & Adm. Pública',
           subitens: [
             'Homicídio, feminicídio autônomo (art. 121-A CP, reclusão 20–40 anos), lesão corporal e ameaça',
-            'Furto, roubo, extorsão, estelionato (ação condicionada), peculato, concussão e corrupção (Súmula 599 STJ)',
+            'Furto, roubo, extorsão, estelionato (ação incondicionada desde a Lei 15.397/2026), peculato, concussão e corrupção (Súmula 599 STJ)',
           ],
           incidenciaHistorica: 55.0,
           prioridadeEstudo: 'Alta',

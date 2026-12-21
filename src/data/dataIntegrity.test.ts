@@ -8,7 +8,6 @@ import { JURISPRUDENCIA_DATA } from './jurisprudencia';
 import { CASOS_DISCURSIVOS } from './discursivas';
 import { CADERNOS_COMPLETOS_DATA } from './cadernosLongosData';
 import { TABELAS_TAF_CARREIRAS } from './tafData';
-import { PROVAS_INVENTARIO } from './provasInventario';
 import { normalizarNomeBanca } from '../utils/examClipper';
 import { enriquecerTopicoTeoria } from '../utils/teoriaEnrichment';
 import { sanitizarUrlExterna } from '../utils/urlSecurity';
@@ -216,10 +215,5 @@ test('Módulos complementares atingem metas de expansão (Lei Seca, Jurisprudên
   assert.ok(
     TABELAS_TAF_CARREIRAS.some((t) => t.concursoId === 'pcto-investigador'),
     'Tabela TAF PC-TO ausente'
-  );
-  assert.equal(
-    PROVAS_INVENTARIO.length,
-    39,
-    `Esperado 39 referências no inventário de provas, encontrado ${PROVAS_INVENTARIO.length}`
   );
 });

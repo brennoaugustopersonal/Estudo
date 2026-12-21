@@ -101,7 +101,7 @@ export const TEORIA_ENFERMAGEM_SUTRAN: ModuloDisciplinaTeoria[] = [
             'A medida do gestor é integralmente ilegal por violar o caráter permanente, deliberativo e paritário (50% usuários) previsto na Lei nº 8.142/1990.',
         },
         jurisprudenciaVinculada: [
-          'STF ADI 5508 / RE 855.178 (Tema 793): responsabilidade solidária dos entes federados no dever de prestar assistência à saúde.',
+          'STF RE 855.178 (Tema 793): responsabilidade solidária dos entes federados no dever de prestar assistência à saúde.',
           'Lei nº 14.307/2022 e atualizações sobre incorporação de tecnologias e medicamentos no SUS.',
         ],
         miniQuizFixacao: [

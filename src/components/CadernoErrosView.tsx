@@ -9,6 +9,7 @@ import {
   obterRotuloTipoErro,
 } from '../utils/studyAnalytics';
 import { QuestionExplanation } from './QuestionExplanation';
+import { EnunciadoQuestao, ProcedenciaQuestao } from './QuestaoConteudo';
 import {
   Printer,
   CheckCircle,
@@ -353,9 +354,7 @@ export const CadernoErrosView: React.FC = () => {
                   </div>
 
                   <div className="flex items-center gap-2">
-                    <span className="font-mono text-xs text-slate-600 bg-slate-100 px-2 py-0.5 rounded dark:text-[#b4b4c2] dark:bg-[#14141c]">
-                      {questao.banca} · {questao.ano}
-                    </span>
+                    <ProcedenciaQuestao questao={questao} />
 
                     {tentativaRecente && (
                       <span className="text-[11px] font-medium text-amber-800 bg-amber-50 px-2 py-0.5 rounded border border-amber-200 dark:text-[#facc15] dark:bg-amber-400/10 dark:border-amber-400/35">
@@ -367,20 +366,10 @@ export const CadernoErrosView: React.FC = () => {
                   </div>
                 </div>
 
-                {/* Texto Base se houver */}
-                {questao.textoBase && (
-                  <div className="bg-slate-50 p-3.5 rounded-lg border border-slate-200 text-xs text-slate-700 leading-relaxed font-serif whitespace-pre-line dark:bg-[#101016] dark:border-[#1b1b22] dark:text-[#cfcfd8]">
-                    {questao.textoBase}
-                  </div>
-                )}
-
-                {/* Enunciado Oficial */}
-                <div className="text-xs text-slate-900 leading-relaxed font-medium whitespace-pre-line dark:text-[#e6e6eb]">
-                  {questao.enunciado}
-                </div>
+                <EnunciadoQuestao questao={questao} tamanho="sm" recolherTexto />
 
                 {/* Alternativas de Resposta */}
-                <div className="space-y-1.5 text-xs">
+                <div className="space-y-1.5 text-sm">
                   {questao.alternativas?.map((alt) => {
                     const ehCorreta = alt.letra.toUpperCase() === questao.gabaritoOficial.toUpperCase();
                     const selecionadaRefazer = estaRefazendo && respostaRefazer === alt.letra;
