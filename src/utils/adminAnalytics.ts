@@ -70,6 +70,7 @@ export type FiltroStatusAdmin =
   | 'todos'
   | 'trial'
   | 'ativo'
+  | 'atrasado'
   | 'permanente'
   | 'bloqueado';
 
@@ -103,6 +104,7 @@ export interface MetricasPainelAdmin {
   totalAlunos: number;
   emTeste: number;
   ativosPagos: number;
+  emAtraso: number;
   permanentes: number;
   bloqueados: number;
   mrrEstimadoReais: number;
@@ -118,6 +120,14 @@ export interface MetricasPainelAdmin {
   distribuicaoPlanos: { plano: string; chave: string; quantidade: number; mrrReais: number }[];
   distribuicaoRegioes: { regiao: string; quantidade: number }[];
   distribuicaoCarreiras: { id: string; sigla: string; cargo: string; quantidade: number }[];
+}
+
+export interface SerieMensalAdminPonto {
+  chaveMes: string;
+  rotulo: string;
+  receitaEstimadaReais: number;
+  ativacoesRenovacoes: number;
+  cancelamentosAtrasos: number;
 }
 
 export interface FiltrosTabelaAdmin {
@@ -360,6 +370,7 @@ export function calcularMetricasPainelAdmin(
 ): MetricasPainelAdmin {
   let emTeste = 0;
   let ativosPagos = 0;
+  let emAtraso = 0;
   let permanentes = 0;
   let bloqueados = 0;
   let mrrEstimadoReais = 0;
@@ -375,6 +386,9 @@ export function calcularMetricasPainelAdmin(
       permanentes++;
     } else if (r.acesso.estado === 'trialing') {
       emTeste++;
+    } else if (r.acesso.estado === 'past_due') {
+      emAtraso++;
+      bloqueados++;
     } else if (r.isPagoAtivo) {
       ativosPagos++;
     } else {
@@ -444,6 +458,7 @@ export function calcularMetricasPainelAdmin(
     totalAlunos: registros.length,
     emTeste,
     ativosPagos,
+    emAtraso,
     permanentes,
     bloqueados,
     mrrEstimadoReais,
@@ -473,6 +488,7 @@ export function filtrarRegistrosAdmin(
     if (filtros.status === 'trial' && r.acesso.estado !== 'trialing') return false;
     if (filtros.status === 'permanente' && !r.isPermanente) return false;
     if (filtros.status === 'ativo' && !r.isPagoAtivo) return false;
+    if (filtros.status === 'atrasado' && r.acesso.estado !== 'past_due') return false;
     if (filtros.status === 'bloqueado' && (r.acesso.temAcesso || r.isPermanente)) return false;
 
     if (filtros.carreiraId && filtros.carreiraId !== 'todas' && r.concursoAtivoId !== filtros.carreiraId) {
@@ -585,6 +601,92 @@ export function construirSerieAtividade14Dias(
   }
 
   return serie;
+}
+
+const NOMES_MES_CURTO = ['Jan', 'Fev', 'Mar', 'Abr', 'Mai', 'Jun', 'Jul', 'Ago', 'Set', 'Out', 'Nov', 'Dez'];
+
+function formatarChaveMes(data: Date): string {
+  return `${data.getFullYear()}-${String(data.getMonth() + 1).padStart(2, '0')}`;
+}
+
+export function construirSerieMensalAdmin(
+  registros: RegistroAlunoAdmin[],
+  auditLogs: { acao: string; createdAt?: unknown }[] = [],
+  agora: Date = new Date(),
+  quantidadeMeses = 6
+): SerieMensalAdminPonto[] {
+  const meses: SerieMensalAdminPonto[] = [];
+  const indiceMes = new Map<string, SerieMensalAdminPonto>();
+
+  for (let i = quantidadeMeses - 1; i >= 0; i--) {
+    const ref = new Date(agora.getFullYear(), agora.getMonth() - i, 1);
+    const chaveMes = formatarChaveMes(ref);
+    const ponto: SerieMensalAdminPonto = {
+      chaveMes,
+      rotulo: `${NOMES_MES_CURTO[ref.getMonth()]}/${String(ref.getFullYear()).slice(-2)}`,
+      receitaEstimadaReais: 0,
+      ativacoesRenovacoes: 0,
+      cancelamentosAtrasos: 0,
+    };
+    meses.push(ponto);
+    indiceMes.set(chaveMes, ponto);
+  }
+
+  for (const r of registros) {
+    // Ativações e renovações baseadas na data real de pagamento (ou criação de assinatura paga)
+    const dataPgto = r.ultimoPagamentoEm;
+    if (dataPgto && !r.isPermanente) {
+      const pontoPgto = indiceMes.get(formatarChaveMes(dataPgto));
+      if (pontoPgto) {
+        pontoPgto.ativacoesRenovacoes += 1;
+        const planId = r.assinatura?.planId;
+        if (planId === 'mensal' || planId === 'trimestral' || planId === 'anual') {
+          const cfg = MAPA_PLANOS[planId];
+          if (cfg) {
+            pontoPgto.receitaEstimadaReais =
+              Math.round((pontoPgto.receitaEstimadaReais + cfg.precoTotalReais) * 100) / 100;
+          }
+        }
+      }
+    }
+
+    // Cancelamentos, atrasos e expirações registrados no mês correspondente
+    const isCanceladoOuAtrasado =
+      !r.isPermanente &&
+      (r.acesso.estado === 'past_due' ||
+        r.acesso.estado === 'canceled' ||
+        r.acesso.estado === 'expired');
+    if (isCanceladoOuAtrasado) {
+      const refData =
+        normalizarData(r.assinatura?.updatedAt) || r.vencimentoEm || r.cadastroEm;
+      if (refData) {
+        const pontoSaida = indiceMes.get(formatarChaveMes(refData));
+        if (pontoSaida) {
+          pontoSaida.cancelamentosAtrasos += 1;
+        }
+      }
+    }
+  }
+
+  // Soma ações explícitas da auditoria que não estejam refletidas apenas no último pagamento
+  const contarAtivacoesAudit = new Set(['GRANT_PLAN', 'GRANT_CUSTOM_DATE']);
+  const contarSaidasAudit = new Set(['BLOCK_ACCESS', 'CANCEL_STRIPE']);
+  for (const log of auditLogs) {
+    const d = normalizarData(log.createdAt);
+    if (!d) continue;
+    const ponto = indiceMes.get(formatarChaveMes(d));
+    if (!ponto) continue;
+    if (contarAtivacoesAudit.has(log.acao)) {
+      // Já contado via lastPaymentAt se coincidir; apenas incrementa se não houver pagamentos no mês
+      if (ponto.ativacoesRenovacoes === 0) {
+        ponto.ativacoesRenovacoes += 1;
+      }
+    } else if (contarSaidasAudit.has(log.acao)) {
+      ponto.cancelamentosAtrasos += 1;
+    }
+  }
+
+  return meses;
 }
 
 /**

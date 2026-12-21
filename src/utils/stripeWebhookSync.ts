@@ -751,3 +751,192 @@ export async function consultarTierAssinaturaFirestoreViaRest(
 
   return 'trial';
 }
+
+export interface EntradaExecucaoAcaoAdminRest {
+  auditLogId: string;
+  adminEmail: string;
+  acao:
+    | 'EXTEND_DAYS'
+    | 'GRANT_PLAN'
+    | 'GRANT_CUSTOM_DATE'
+    | 'GRANT_PERMANENT'
+    | 'BLOCK_ACCESS'
+    | 'CANCEL_STRIPE'
+    | 'UPDATE_NOTE';
+  targetUid: string;
+  targetEmail: string;
+  dias?: number;
+  planId?: PlanoStripeId;
+  dataFimIso?: string;
+  nota?: string;
+  qtdCanceladasStripe?: number;
+  resumo: string;
+  detalhes: Record<string, string | number>;
+}
+
+const DATA_PERMANENTE_ISO = '2099-12-31T23:59:59.000Z';
+
+function paraValorFirestoreRest(valor: string | number): {
+  stringValue?: string;
+  integerValue?: string;
+} {
+  if (typeof valor === 'number' && Number.isFinite(valor)) {
+    return { integerValue: String(Math.trunc(valor)) };
+  }
+  return { stringValue: String(valor).slice(0, 240) };
+}
+
+export async function executarAcaoAdminFirestoreViaRest(
+  entrada: EntradaExecucaoAcaoAdminRest,
+  config: FirestoreRestConfig,
+  agora: Date = new Date()
+): Promise<{ applied: boolean; reason?: string }> {
+  if (!extrairUidValido(entrada.targetUid) || !extrairUidValido(entrada.auditLogId)) {
+    return { applied: false, reason: 'invalid_id' };
+  }
+  const accessToken = await obterAccessTokenGoogle(config);
+  const baseDocsUrl = `https://firestore.googleapis.com/v1/projects/${encodeURIComponent(
+    config.projectId
+  )}/databases/${encodeURIComponent(config.databaseId)}/documents`;
+
+  const subDocName = `projects/${config.projectId}/databases/${config.databaseId}/documents/subscriptions/${entrada.targetUid}`;
+  const subDocUrl = `${baseDocsUrl}/subscriptions/${encodeURIComponent(entrada.targetUid)}`;
+  const existingResp = await fetch(subDocUrl, {
+    headers: { Authorization: `Bearer ${accessToken}` },
+  });
+
+  if (existingResp.status === 404) {
+    return { applied: false, reason: 'subscription_not_found' };
+  }
+  if (!existingResp.ok) {
+    throw new Error(`Erro ao ler assinatura no Firestore (HTTP ${existingResp.status})`);
+  }
+
+  const existingDoc = (await existingResp.json()) as {
+    fields?: FirestoreDocFields;
+    updateTime?: string;
+  };
+  const existingFields = existingDoc.fields || {};
+  const planoAtual = existingFields.planId?.stringValue || 'trial';
+  const accessUntilAtualIso = existingFields.accessUntil?.timestampValue;
+  const accessUntilAtualMs = accessUntilAtualIso ? new Date(accessUntilAtualIso).getTime() : NaN;
+
+  const subFields: Record<string, { stringValue?: string; timestampValue?: string }> = {};
+
+  if (entrada.acao === 'EXTEND_DAYS') {
+    const dias = Math.max(1, Math.min(3650, Math.trunc(entrada.dias || 1)));
+    const baseMs =
+      Number.isFinite(accessUntilAtualMs) && accessUntilAtualMs > agora.getTime()
+        ? accessUntilAtualMs
+        : agora.getTime();
+    const novoAteIso = new Date(baseMs + dias * 24 * 60 * 60 * 1000).toISOString();
+    subFields.status = { stringValue: planoAtual === 'trial' ? 'trialing' : 'active' };
+    subFields.accessUntil = { timestampValue: novoAteIso };
+    if (planoAtual === 'trial') {
+      subFields.trialEndsAt = { timestampValue: novoAteIso };
+    }
+    subFields.notes = { stringValue: `Estendido +${dias} dias pelo admin`.slice(0, 300) };
+  } else if (entrada.acao === 'GRANT_PLAN') {
+    const planId = entrada.planId || 'mensal';
+    const duracao = DURACAO_DIAS_PLANO[planId];
+    const novoAteIso = new Date(agora.getTime() + duracao * 24 * 60 * 60 * 1000).toISOString();
+    subFields.status = { stringValue: 'active' };
+    subFields.planId = { stringValue: planId };
+    subFields.gatewayProvider = { stringValue: 'manual_admin' };
+    subFields.accessUntil = { timestampValue: novoAteIso };
+    subFields.lastPaymentAt = { timestampValue: agora.toISOString() };
+    subFields.notes = { stringValue: `Liberado manualmente (${planId})`.slice(0, 300) };
+  } else if (entrada.acao === 'GRANT_CUSTOM_DATE') {
+    const planId = entrada.planId || 'mensal';
+    const dataFimIso = entrada.dataFimIso || agora.toISOString();
+    subFields.status = { stringValue: 'active' };
+    subFields.planId = { stringValue: planId };
+    subFields.gatewayProvider = { stringValue: 'manual_admin' };
+    subFields.accessUntil = { timestampValue: dataFimIso };
+    subFields.lastPaymentAt = { timestampValue: agora.toISOString() };
+    subFields.notes = {
+      stringValue: (entrada.nota || `Cortesia ${planId}`).slice(0, 300),
+    };
+  } else if (entrada.acao === 'GRANT_PERMANENT') {
+    const qtd = entrada.qtdCanceladasStripe || 0;
+    subFields.status = { stringValue: 'active' };
+    subFields.planId = { stringValue: 'vitalicio' };
+    subFields.gatewayProvider = { stringValue: 'manual_admin' };
+    subFields.gatewaySubscriptionId = { stringValue: '' };
+    subFields.accessUntil = { timestampValue: DATA_PERMANENTE_ISO };
+    subFields.notes = {
+      stringValue: (qtd > 0
+        ? 'Acesso permanente (cortesia admin — recorrência Stripe cancelada)'
+        : 'Acesso permanente (cortesia admin — sem recorrência ativa)'
+      ).slice(0, 300),
+    };
+  } else if (entrada.acao === 'BLOCK_ACCESS') {
+    subFields.status = { stringValue: 'expired' };
+    subFields.accessUntil = { timestampValue: new Date(agora.getTime() - 1000).toISOString() };
+    subFields.notes = { stringValue: 'Acesso bloqueado manualmente pelo admin' };
+  } else if (entrada.acao === 'CANCEL_STRIPE') {
+    const qtd = entrada.qtdCanceladasStripe || 0;
+    subFields.gatewaySubscriptionId = { stringValue: '' };
+    subFields.notes = {
+      stringValue: (qtd > 0
+        ? `Recorrência Stripe cancelada (${qtd}) mantendo prazo atual`
+        : 'Verificação Stripe sem recorrência ativa'
+      ).slice(0, 300),
+    };
+  } else {
+    subFields.notes = { stringValue: (entrada.nota || '').slice(0, 300) };
+  }
+
+  const detalhesFields: Record<string, { stringValue?: string; integerValue?: string }> = {};
+  for (const [chave, val] of Object.entries(entrada.detalhes).slice(0, 10)) {
+    detalhesFields[chave] = paraValorFirestoreRest(val);
+  }
+
+  const auditDocName = `projects/${config.projectId}/databases/${config.databaseId}/documents/admin_audit_logs/${entrada.auditLogId}`;
+  const commitResp = await fetch(`${baseDocsUrl}:commit`, {
+    method: 'POST',
+    headers: {
+      Authorization: `Bearer ${accessToken}`,
+      'Content-Type': 'application/json',
+    },
+    body: JSON.stringify({
+      writes: [
+        {
+          update: {
+            name: subDocName,
+            fields: subFields,
+          },
+          updateMask: {
+            fieldPaths: Object.keys(subFields),
+          },
+          updateTransforms: [{ fieldPath: 'updatedAt', setToServerValue: 'REQUEST_TIME' }],
+          currentDocument: existingDoc.updateTime
+            ? { updateTime: existingDoc.updateTime }
+            : { exists: true },
+        },
+        {
+          update: {
+            name: auditDocName,
+            fields: {
+              acao: { stringValue: entrada.acao },
+              adminEmail: { stringValue: entrada.adminEmail.toLowerCase() },
+              targetUid: { stringValue: entrada.targetUid },
+              targetEmail: { stringValue: entrada.targetEmail.toLowerCase() },
+              resumo: { stringValue: entrada.resumo.slice(0, 240) },
+              origem: { stringValue: 'server_firestore' },
+              detalhes: { mapValue: { fields: detalhesFields } },
+            },
+          },
+          updateTransforms: [{ fieldPath: 'createdAt', setToServerValue: 'REQUEST_TIME' }],
+          currentDocument: { exists: false },
+        },
+      ],
+    }),
+  });
+
+  if (!commitResp.ok) {
+    throw new Error(`Erro Firestore commit admin (HTTP ${commitResp.status})`);
+  }
+
+  return { applied: true };
+}

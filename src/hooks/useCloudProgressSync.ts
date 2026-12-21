@@ -12,7 +12,9 @@ export function useCloudProgressSync(habilitado: boolean) {
   const { user, acessoLiberado, atualizarConcursoPerfil } = useAuth();
   const {
     uid, concursoAtivoId, xpTotal, estatisticas, tentativas, topicosEstudados,
-    questoesFavoritas, progressoLeiSeca, hidratarProgresso, geracao, geracaoBase, substituirResumo, confirmarResumo,
+    questoesFavoritas, progressoLeiSeca, metasEstudo, onboardingConcluido,
+    licoesConcluidas, simuladosRecentes, hidratarProgresso, geracao, geracaoBase,
+    substituirResumo, confirmarResumo,
   } = useApp();
   const ativo = habilitado && acessoLiberado && user?.uid === uid;
   const [statusSync, setStatusSync] = useState<StatusSyncNuvem>('idle');
@@ -66,12 +68,14 @@ export function useCloudProgressSync(habilitado: boolean) {
   ), [tentativas]);
   const { totalResolvidas, totalAcertos, tempoMedioSegundos } = estatisticas;
   const { artigosLidos } = progressoLeiSeca;
+  const metaSemanalQuestoes = Math.min(2000, Math.max(10, Math.round(metasEstudo.metaQuestoesDiaria * 7)));
   useEffect(() => {
     if (!ativo || !pronto) return;
     const local = lerProgresso({
       geracao, concursoAtivoId, xpTotal, totalResolvidas, totalAcertos,
       tempoMedioSegundos: Math.round(tempoMedioSegundos),
       resumoDiario, topicosEstudados, questoesFavoritas, artigosLidos,
+      metaSemanalQuestoes, onboardingConcluido, licoesConcluidas, simuladosRecentes,
     });
     let cancelado = false;
     const ref = doc(db, 'progress', uid);
@@ -112,6 +116,7 @@ export function useCloudProgressSync(habilitado: boolean) {
     };
   }, [ativo, pronto, uid, concursoAtivoId, xpTotal, totalResolvidas, totalAcertos,
     tempoMedioSegundos, resumoDiario, topicosEstudados, questoesFavoritas, artigosLidos,
+    metaSemanalQuestoes, onboardingConcluido, licoesConcluidas, simuladosRecentes,
     atualizarConcursoPerfil, geracao, geracaoBase, substituirResumo, confirmarResumo]);
   return { statusSync, ultimaSyncIso };
 }

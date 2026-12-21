@@ -1,4 +1,4 @@
-import React, { useState, useEffect, lazy, Suspense } from 'react';
+import React, { useState, useEffect, useCallback, lazy, Suspense } from 'react';
 import { AppProvider, useApp } from './context/AppContext';
 import { useAuth } from './context/AuthContext';
 import { useCloudProgressSync } from './hooks/useCloudProgressSync';
@@ -15,6 +15,7 @@ import { calcularComboAtual, gerarMissoesDiarias, listarBonusPendentes, obterDat
 import { useTheme } from './hooks/useTheme';
 import { useOnlineStatus } from './hooks/usePWAInstall';
 import { baixarDadosLgpdUsuario } from './utils/lgpdExport';
+import { ehRotaAdmin, resolverDestinoAcesso } from './utils/adminPrivileges';
 import { X, Clock, Shield, Award, Target, Flame, Trophy, CheckCircle2, ArrowRight } from 'lucide-react';
 
 // Carregamento sob demanda das views para reduzir bundle inicial
@@ -72,6 +73,9 @@ const GlobalSearchModal = lazy(() =>
 const TutorChatModal = lazy(() =>
   import('./components/TutorChatModal').then((m) => ({ default: m.TutorChatModal }))
 );
+const OnboardingModal = lazy(() =>
+  import('./components/OnboardingModal').then((m) => ({ default: m.OnboardingModal }))
+);
 
 const ViewSkeletonFallback: React.FC = () => (
   <div className="space-y-4 animate-pulse" aria-busy="true" aria-label="Carregando módulo">
@@ -86,7 +90,11 @@ const ViewSkeletonFallback: React.FC = () => (
   </div>
 );
 
-const MainContent: React.FC = () => {
+const MainContent: React.FC<{
+  aoVoltarAoAdmin?: () => void;
+  avisoAcessoNegado?: boolean;
+  aoDispensarAvisoAcesso?: () => void;
+}> = ({ aoVoltarAoAdmin, avisoAcessoNegado, aoDispensarAvisoAcesso }) => {
   const {
     abaAtiva,
     geracao,
@@ -104,6 +112,10 @@ const MainContent: React.FC = () => {
     dispensarEventoXP,
     eventoPromocaoNivel,
     fecharPromocaoNivel,
+    concursoAtivoId,
+    metasEstudo,
+    onboardingConcluido,
+    concluirOnboarding,
   } = useApp();
   const { statusAcesso, assinatura, perfil, user, isAdmin } = useAuth();
   const { statusSync, ultimaSyncIso } = useCloudProgressSync(true);
@@ -111,10 +123,10 @@ const MainContent: React.FC = () => {
   const [tutorAberto, setTutorAberto] = useState(false);
   const [buscaGlobalAberta, setBuscaGlobalAberta] = useState(false);
   const [contaAberta, setContaAberta] = useState(false);
-  const [adminAberto, setAdminAberto] = useState(false);
   const [renovarAberto, setRenovarAberto] = useState(() => new URLSearchParams(window.location.search).has('checkout'));
   const [missoesAbertas, setMissoesAbertas] = useState(false);
   const [avisoDispensado, setAvisoDispensado] = useState(false);
+  const [onboardingPuladoSessao, setOnboardingPuladoSessao] = useState(false);
   const { darkMode, toggleTheme } = useTheme();
 
   useEffect(() => {
@@ -156,12 +168,33 @@ const MainContent: React.FC = () => {
         aoAbrirTutor={() => setTutorAberto(true)}
         aoAbrirBuscaGlobal={() => setBuscaGlobalAberta(true)}
         aoAbrirConta={() => setContaAberta(true)}
-        aoAbrirAdmin={isAdmin ? () => setAdminAberto(true) : undefined}
+        aoAbrirAdmin={isAdmin ? aoVoltarAoAdmin : undefined}
         rotuloConta={rotuloContaCurto}
         darkMode={darkMode}
         aoAlternarTema={toggleTheme}
       />
       <OfflineIndicator />
+
+      {avisoAcessoNegado && !isAdmin && (
+        <div
+          role="alert"
+          className="bg-rose-50 dark:bg-rose-950/40 border-b border-rose-200 dark:border-rose-900/60 px-4 py-2 text-xs text-rose-800 dark:text-rose-200"
+        >
+          <div className="max-w-7xl mx-auto flex items-center justify-between gap-2">
+            <span>Acesso restrito: o endereço /admin é exclusivo da administração.</span>
+            {aoDispensarAvisoAcesso && (
+              <button
+                type="button"
+                onClick={aoDispensarAvisoAcesso}
+                aria-label="Dispensar aviso de acesso restrito"
+                className="p-1 hover:underline cursor-pointer"
+              >
+                <X className="w-3.5 h-3.5" />
+              </button>
+            )}
+          </div>
+        </div>
+      )}
 
       {avisoVencimento && !avisoDispensado && (
         <div
@@ -407,10 +440,28 @@ const MainContent: React.FC = () => {
       <AccountModal
         aberto={contaAberta}
         aoFechar={() => setContaAberta(false)}
-        aoAbrirAdmin={isAdmin ? () => setAdminAberto(true) : undefined}
+        aoAbrirAdmin={isAdmin ? aoVoltarAoAdmin : undefined}
         statusSync={statusSync}
         ultimaSyncIso={ultimaSyncIso}
       />
+
+      {!isAdmin && !onboardingConcluido && !onboardingPuladoSessao && !renovarAberto && (
+        <Suspense fallback={null}>
+          <OnboardingModal
+            aberto
+            concursoAtualId={concursoAtivoId}
+            metaSemanalAtual={Math.round(metasEstudo.metaQuestoesDiaria * 7)}
+            aoConcluir={(dados) => {
+              concluirOnboarding(dados);
+              setOnboardingPuladoSessao(true);
+            }}
+            aoPular={() => {
+              concluirOnboarding();
+              setOnboardingPuladoSessao(true);
+            }}
+          />
+        </Suspense>
+      )}
 
       {renovarAberto && (
         <div
@@ -431,15 +482,6 @@ const MainContent: React.FC = () => {
           </div>
           <PaywallScreen />
         </div>
-      )}
-
-      {isAdmin && adminAberto && (
-        <Suspense fallback={null}>
-          <AdminPanel
-            aberto={adminAberto}
-            aoFechar={() => setAdminAberto(false)}
-          />
-        </Suspense>
       )}
 
       <footer className="border-t border-slate-200 dark:border-[#1b1b22] bg-white dark:bg-[#0b0b0f] py-6 pb-20 lg:pb-6">
@@ -482,8 +524,62 @@ export default function App() {
   const { user, authLoading, acessoLiberado, isAdmin, assinatura, statusAcesso, sair } = useAuth();
   const online = useOnlineStatus();
   const { darkMode, toggleTheme } = useTheme();
-  const [authModalAberto, setAuthModalAberto] = useState(false);
-  const [authModalModo, setAuthModalModo] = useState<ModoAuthModal>('cadastro');
+  const [pathname, setPathname] = useState(() => window.location.pathname || '/');
+  const [modoEstudoAdmin, setModoEstudoAdmin] = useState(false);
+  const [avisoAcessoNegado, setAvisoAcessoNegado] = useState(false);
+  const [authModalAberto, setAuthModalAberto] = useState(() => ehRotaAdmin(window.location.pathname));
+  const [authModalModo, setAuthModalModo] = useState<ModoAuthModal>(() =>
+    ehRotaAdmin(window.location.pathname) ? 'entrar' : 'cadastro'
+  );
+
+  const navegarPara = useCallback((destino: '/' | '/admin', replace = false) => {
+    const atual = window.location.pathname || '/';
+    if (atual !== destino) {
+      if (replace) {
+        window.history.replaceState(window.history.state, '', destino + window.location.search);
+      } else {
+        window.history.pushState(window.history.state, '', destino + window.location.search);
+      }
+    }
+    setPathname(destino);
+  }, []);
+
+  useEffect(() => {
+    const onPopState = () => {
+      const novo = window.location.pathname || '/';
+      setPathname(novo);
+      if (ehRotaAdmin(novo)) {
+        setModoEstudoAdmin(false);
+      }
+    };
+    window.addEventListener('popstate', onPopState);
+    return () => window.removeEventListener('popstate', onPopState);
+  }, []);
+
+  useEffect(() => {
+    if (!user) {
+      setModoEstudoAdmin(false);
+      setAvisoAcessoNegado(false);
+    }
+  }, [user]);
+
+  const decisao = resolverDestinoAcesso({
+    pathname,
+    autenticado: Boolean(user),
+    isAdmin,
+    acessoLiberado,
+    modoEstudoAdmin,
+  });
+
+  useEffect(() => {
+    if (authLoading || !user) return;
+    if (decisao.redirecionarPara) {
+      navegarPara(decisao.redirecionarPara, true);
+    }
+    if (decisao.avisoAcessoNegado) {
+      setAvisoAcessoNegado(true);
+    }
+  }, [authLoading, user, decisao.redirecionarPara, decisao.avisoAcessoNegado, navegarPara]);
 
   if (user && !online && !assinatura && !acessoLiberado && !isAdmin) {
     return (
@@ -536,13 +632,58 @@ export default function App() {
     );
   }
 
-  if (!acessoLiberado && !isAdmin) {
-    return <PaywallScreen />;
+  if (isAdmin && decisao.vista === 'admin') {
+    return (
+      <Suspense
+        fallback={
+          <div className="min-h-screen bg-[#f8fafc] dark:bg-[#050506] flex flex-col items-center justify-center gap-3 text-slate-600 dark:text-[#9898a6]">
+            <span className="text-xs font-semibold tracking-wide">
+              Carregando Painel Admin...
+            </span>
+          </div>
+        }
+      >
+        <AdminPanel
+          aberto
+          aoFechar={() => {
+            setModoEstudoAdmin(true);
+            navegarPara('/');
+          }}
+        />
+      </Suspense>
+    );
+  }
+
+  if (decisao.vista === 'paywall') {
+    return (
+      <>
+        {avisoAcessoNegado && !isAdmin && (
+          <div
+            role="alert"
+            className="bg-rose-50 dark:bg-rose-950/40 border-b border-rose-200 dark:border-rose-900/60 px-4 py-2 text-xs text-rose-800 dark:text-rose-200 text-center"
+          >
+            Acesso restrito: o endereço /admin é exclusivo da administração.
+          </div>
+        )}
+        <PaywallScreen />
+      </>
+    );
   }
 
   return (
     <AppProvider key={user.uid} uid={user.uid}>
-      <MainContent />
+      <MainContent
+        aoVoltarAoAdmin={
+          isAdmin
+            ? () => {
+                setModoEstudoAdmin(false);
+                navegarPara('/admin');
+              }
+            : undefined
+        }
+        avisoAcessoNegado={avisoAcessoNegado}
+        aoDispensarAvisoAcesso={() => setAvisoAcessoNegado(false)}
+      />
     </AppProvider>
   );
 }

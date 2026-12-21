@@ -30,6 +30,9 @@ interface AdminSubscribersTableProps {
   carreirasDisponiveis: OpcaoCarreira[];
   regioesDisponiveis: string[];
   carregando: boolean;
+  carregandoMais?: boolean;
+  temMais?: boolean;
+  onCarregarMais?: () => void;
   selecionadoUid: string | null;
   onSelecionarAluno: (aluno: RegistroAlunoAdmin) => void;
 }
@@ -53,12 +56,16 @@ export const AdminSubscribersTable: React.FC<AdminSubscribersTableProps> = ({
   carreirasDisponiveis,
   regioesDisponiveis,
   carregando,
+  carregandoMais = false,
+  temMais = false,
+  onCarregarMais,
   selecionadoUid,
   onSelecionarAluno,
 }) => {
   const abasStatus: { id: FiltroStatusAdmin; rotulo: string; qtd: number }[] = [
     { id: 'todos', rotulo: 'Todos', qtd: metricas.totalAlunos },
     { id: 'ativo', rotulo: 'Ativos', qtd: metricas.ativosPagos },
+    { id: 'atrasado', rotulo: 'Em atraso', qtd: metricas.emAtraso },
     { id: 'trial', rotulo: 'Teste grátis', qtd: metricas.emTeste },
     { id: 'permanente', rotulo: 'Permanentes', qtd: metricas.permanentes },
     { id: 'bloqueado', rotulo: 'Expirados', qtd: metricas.bloqueados },
@@ -355,6 +362,24 @@ export const AdminSubscribersTable: React.FC<AdminSubscribersTableProps> = ({
             </tbody>
           </table>
         </div>
+        {(temMais || metricas.totalAlunos > 0) && (
+          <div className="px-4 py-3 border-t border-slate-100 dark:border-[#1b1b22] flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-500 dark:text-[#848494]">
+            <span className="tabular-nums">
+              {metricas.totalAlunos} registro(s) carregado(s) do Firestore
+              {temMais ? ' · há mais registros disponíveis' : ''}
+            </span>
+            {temMais && onCarregarMais && (
+              <button
+                type="button"
+                onClick={onCarregarMais}
+                disabled={carregandoMais}
+                className="px-3 py-1.5 rounded-lg border border-slate-300 dark:border-[#23232c] bg-white dark:bg-[#101016] hover:bg-slate-50 dark:hover:bg-[#1a1a22] text-xs font-medium text-slate-700 dark:text-[#cfcfd8] cursor-pointer disabled:opacity-50"
+              >
+                {carregandoMais ? 'Carregando...' : 'Carregar próximo lote (+500)'}
+              </button>
+            )}
+          </div>
+        )}
       </div>
     </div>
   );

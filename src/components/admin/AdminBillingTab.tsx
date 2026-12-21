@@ -1,5 +1,5 @@
 import React from 'react';
-import { CheckCircle2, AlertTriangle } from 'lucide-react';
+import { CheckCircle2, AlertTriangle, RefreshCw } from 'lucide-react';
 import { PLANOS_ASSINATURA, formatarBRL } from '../../config/planos';
 import type { MetricasPainelAdmin } from '../../utils/adminAnalytics';
 
@@ -13,12 +13,14 @@ interface AdminBillingTabProps {
   billingStatus: BillingStatusAdmin | null;
   metricas: MetricasPainelAdmin;
   carregandoBilling: boolean;
+  onReverificar?: () => void;
 }
 
 export const AdminBillingTab: React.FC<AdminBillingTabProps> = ({
   billingStatus,
   metricas,
   carregandoBilling,
+  onReverificar,
 }) => {
   const itensCheck = [
     {
@@ -57,8 +59,16 @@ export const AdminBillingTab: React.FC<AdminBillingTabProps> = ({
               Apenas indicadores de configuração são exibidos aqui — nenhuma chave privada é enviada ao navegador.
             </p>
           </div>
-          {carregandoBilling && (
-            <span className="text-[11px] text-slate-400">Verificando...</span>
+          {onReverificar && (
+            <button
+              type="button"
+              onClick={onReverificar}
+              disabled={carregandoBilling}
+              className="px-2.5 py-1.5 rounded-lg border border-slate-300 dark:border-[#23232c] bg-white dark:bg-[#101016] hover:bg-slate-50 dark:hover:bg-[#1a1a22] text-[11px] font-medium text-slate-700 dark:text-[#cfcfd8] inline-flex items-center gap-1.5 whitespace-nowrap shrink-0 cursor-pointer disabled:opacity-50"
+            >
+              <RefreshCw className={`w-3 h-3 ${carregandoBilling ? 'animate-spin' : ''}`} />
+              <span>{carregandoBilling ? 'Verificando...' : 'Reverificar status'}</span>
+            </button>
           )}
         </div>
 

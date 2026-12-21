@@ -59,7 +59,15 @@ import { consumirEstadoNavegacaoRecarregado, registrarEstadoNavegacao } from '..
 import { chaveAluno } from '../utils/studentStorage';
 import { prepararBackup } from '../utils/restoreBackup';
 import { vinculos } from '../utils/versoesQuestoes';
-import { temProgressoParaRecuperar, unirTopicos, type ProgressoCompacto } from '../utils/cloudProgress';
+import {
+  LIMITE_LICOES_SYNC,
+  LIMITE_SIMULADOS_RECENTES_SYNC,
+  sanitizarSimuladosRecentes,
+  temProgressoParaRecuperar,
+  unirTopicos,
+  type ProgressoCompacto,
+  type ResumoSimuladoCompacto,
+} from '../utils/cloudProgress';
 import type { EventoPromocaoNivel, EventoXPToast } from '../components/GamificationEffects';
 
 export interface SimuladoPreset {
@@ -217,6 +225,11 @@ interface AppContextType {
   // Metas Semanais & Diárias
   metasEstudo: MetasEstudo;
   atualizarMetasEstudo: (novasMetas: Partial<MetasEstudo>) => void;
+
+  // Onboarding e Simulados compactos sincronizados
+  onboardingConcluido: boolean;
+  concluirOnboarding: (opcoes?: { concursoId?: ConcursoId; metaSemanalQuestoes?: number }) => void;
+  simuladosRecentes: ResumoSimuladoCompacto[];
 
   // Navegação contextual de questão
   questaoFocadaId: string | null;
@@ -380,6 +393,8 @@ export const AppProvider: React.FC<{ children: React.ReactNode; uid: string }> =
   const xpAtualRef = useRef<number>(80);
   const timersXPRef = useRef<Map<string, number>>(new Map());
   const [metasEstudo, setMetasEstudo] = useState<MetasEstudo>(METAS_PADRAO);
+  const [onboardingConcluido, setOnboardingConcluido] = useState<boolean>(false);
+  const [simuladosRecentes, setSimuladosRecentes] = useState<ResumoSimuladoCompacto[]>([]);
   const [questaoFocadaId, setQuestaoFocadaId] = useState<string | null>(questaoFocadaInicial);
   const [questoesRecortadas, setQuestoesRecortadas] = useState<Questao[]>([]);
   const [simuladoPreset, setSimuladoPreset] = useState<SimuladoPreset | null>(simuladoPresetInicial);
@@ -458,6 +473,17 @@ export const AppProvider: React.FC<{ children: React.ReactNode; uid: string }> =
       setTopicosEstudados(remoto.topicosEstudados);
       setQuestoesFavoritas(remoto.questoesFavoritas);
       setProgressoLeiSeca(atual => ({ ...atual, artigosLidos: remoto.artigosLidos }));
+      if (remoto.onboardingConcluido) setOnboardingConcluido(true);
+      if (remoto.metaSemanalQuestoes) {
+        const metaDiaria = Math.max(2, Math.round(remoto.metaSemanalQuestoes / 7));
+        setMetasEstudo(atual => ({ ...atual, metaQuestoesDiaria: metaDiaria }));
+      }
+      if (remoto.licoesConcluidas.length > 0) {
+        setLicoesConcluidas(remoto.licoesConcluidas.slice(0, LIMITE_LICOES_SYNC));
+      }
+      if (remoto.simuladosRecentes.length > 0) {
+        setSimuladosRecentes(remoto.simuladosRecentes);
+      }
       if (remoto.concursoAtivoId) setConcursoAtivoId(remoto.concursoAtivoId);
       return;
     }
@@ -471,6 +497,25 @@ export const AppProvider: React.FC<{ children: React.ReactNode; uid: string }> =
     setProgressoLeiSeca(atual => ({
       ...atual, artigosLidos: [...new Set([...atual.artigosLidos, ...remoto.artigosLidos])],
     }));
+    if (remoto.onboardingConcluido) setOnboardingConcluido(true);
+    if (remoto.licoesConcluidas.length > 0) {
+      setLicoesConcluidas(atual => [...new Set([...atual, ...remoto.licoesConcluidas])].slice(0, LIMITE_LICOES_SYNC));
+    }
+    if (remoto.simuladosRecentes.length > 0) {
+      setSimuladosRecentes(atual => {
+        const mapa = new Map<string, ResumoSimuladoCompacto>();
+        for (const s of [...remoto.simuladosRecentes, ...atual]) {
+          if (!mapa.has(s.id)) mapa.set(s.id, s);
+        }
+        return Array.from(mapa.values())
+          .sort((a, b) => b.dataIso.localeCompare(a.dataIso))
+          .slice(0, LIMITE_SIMULADOS_RECENTES_SYNC);
+      });
+    }
+    if (remoto.metaSemanalQuestoes && alunoNovo.current) {
+      const metaDiaria = Math.max(2, Math.round(remoto.metaSemanalQuestoes / 7));
+      setMetasEstudo(atual => ({ ...atual, metaQuestoesDiaria: metaDiaria }));
+    }
     const carreira = remoto.concursoAtivoId;
     if (alunoNovo.current && carreira && !concursoRecuperado) {
       setConcursoAtivoId(atual => atual === concursoInicial ? carreira : atual);
@@ -524,6 +569,10 @@ export const AppProvider: React.FC<{ children: React.ReactNode; uid: string }> =
         if (Array.isArray(dados.licoesConcluidas)) setLicoesConcluidas(sanitizarListaIdsImportada(dados.licoesConcluidas));
         if (Array.isArray(dados.historicoXP)) setHistoricoXP(sanitizarHistoricoXPImportado(dados.historicoXP));
         if (dados.metasEstudo) setMetasEstudo(sanitizarMetas(dados.metasEstudo));
+        if (dados.onboardingConcluido === true) setOnboardingConcluido(true);
+        if (Array.isArray(dados.simuladosRecentes)) {
+          setSimuladosRecentes(sanitizarSimuladosRecentes(dados.simuladosRecentes));
+        }
         if (dados.progressoLeiSeca && typeof dados.progressoLeiSeca === 'object') {
           const acertosLacunasRaw = Number(dados.progressoLeiSeca.acertosLacunasTotal);
           setProgressoLeiSeca({
@@ -618,6 +667,10 @@ export const AppProvider: React.FC<{ children: React.ReactNode; uid: string }> =
           licoesConcluidas,
           historicoXP,
           metasEstudo,
+    onboardingConcluido,
+    simuladosRecentes,
+          onboardingConcluido,
+          simuladosRecentes,
           progressoLeiSeca,
           historicoDiscursivas,
           estadoCronograma,
@@ -1140,6 +1193,22 @@ export const AppProvider: React.FC<{ children: React.ReactNode; uid: string }> =
       titulo: resultado.titulo,
       pontosLiquidos: resultado.pontosLiquidos,
     });
+    const total = resultado.entradas.length;
+    if (total > 0) {
+      const acertos = resultado.entradas.filter(
+        (e) => e.respostaUsuario.trim().toUpperCase() === e.questao.gabaritoOficial.trim().toUpperCase()
+      ).length;
+      const resumo: ResumoSimuladoCompacto = {
+        id: `sim-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+        titulo: (resultado.titulo || 'Simulado').trim().slice(0, 120),
+        acertos,
+        total,
+        dataIso: new Date().toISOString(),
+      };
+      setSimuladosRecentes((prev) =>
+        [resumo, ...prev].slice(0, LIMITE_SIMULADOS_RECENTES_SYNC)
+      );
+    }
   };
 
   const registrarTentativasLote = (entradas: EntradaTentativaLote[]) => {
@@ -1616,6 +1685,18 @@ export const AppProvider: React.FC<{ children: React.ReactNode; uid: string }> =
 
         metasEstudo,
         atualizarMetasEstudo,
+        onboardingConcluido,
+        concluirOnboarding: (opcoes) => {
+          if (opcoes?.concursoId) {
+            setConcursoAtivoId(opcoes.concursoId);
+          }
+          if (typeof opcoes?.metaSemanalQuestoes === 'number' && Number.isFinite(opcoes.metaSemanalQuestoes)) {
+            const metaDiaria = Math.min(300, Math.max(2, Math.round(opcoes.metaSemanalQuestoes / 7)));
+            setMetasEstudo((prev) => sanitizarMetas({ ...prev, metaQuestoesDiaria: metaDiaria }));
+          }
+          setOnboardingConcluido(true);
+        },
+        simuladosRecentes,
 
         questaoFocadaId,
         setQuestaoFocadaId,

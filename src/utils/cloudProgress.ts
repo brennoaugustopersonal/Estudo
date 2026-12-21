@@ -7,8 +7,51 @@ type Resumo = Record<string, { q: number; a: number; t: number }>;
 const inteiro = (n: unknown, max: number) => typeof n === 'number' && Number.isFinite(n)
   ? Math.min(max, Math.max(0, Math.trunc(n))) : 0;
 
+export interface ResumoSimuladoCompacto {
+  id: string;
+  titulo: string;
+  acertos: number;
+  total: number;
+  dataIso: string;
+}
+
+export const LIMITE_LICOES_SYNC = 100;
+export const LIMITE_SIMULADOS_RECENTES_SYNC = 20;
+export const MIN_META_SEMANAL_QUESTOES = 10;
+export const MAX_META_SEMANAL_QUESTOES = 2000;
+
+export function sanitizarMetaSemanal(val: unknown): number | undefined {
+  if (typeof val !== 'number' || !Number.isFinite(val)) return undefined;
+  return Math.min(MAX_META_SEMANAL_QUESTOES, Math.max(MIN_META_SEMANAL_QUESTOES, Math.round(val)));
+}
+
+export function sanitizarSimuladosRecentes(lista: unknown): ResumoSimuladoCompacto[] {
+  if (!Array.isArray(lista)) return [];
+  const limpos: ResumoSimuladoCompacto[] = [];
+  const vistos = new Set<string>();
+  for (const item of lista) {
+    if (!item || typeof item !== 'object') continue;
+    const raw = item as Record<string, unknown>;
+    const id = typeof raw.id === 'string' ? raw.id.trim().slice(0, 80) : '';
+    const titulo = typeof raw.titulo === 'string' ? raw.titulo.trim().slice(0, 120) : 'Simulado';
+    const dataIso = typeof raw.dataIso === 'string' ? raw.dataIso.trim().slice(0, 40) : '';
+    const total = inteiro(raw.total, 1000);
+    const acertos = inteiro(raw.acertos, total);
+    if (!id || !dataIso || total <= 0 || vistos.has(id)) continue;
+    vistos.add(id);
+    limpos.push({ id, titulo: titulo || 'Simulado', acertos, total, dataIso });
+  }
+  return limpos
+    .sort((a, b) => b.dataIso.localeCompare(a.dataIso))
+    .slice(0, LIMITE_SIMULADOS_RECENTES_SYNC);
+}
+
 export function lerProgresso(dados: Record<string, unknown> = {}) {
   const totalResolvidas = inteiro(dados.totalResolvidas, 1000000);
+  const metaSemanalQuestoes = sanitizarMetaSemanal(dados.metaSemanalQuestoes);
+  const onboardingConcluido = dados.onboardingConcluido === true;
+  const licoesConcluidas = sanitizarListaIdsImportada(dados.licoesConcluidas).slice(0, LIMITE_LICOES_SYNC);
+  const simuladosRecentes = sanitizarSimuladosRecentes(dados.simuladosRecentes);
   return {
     geracao: typeof dados.geracao === 'string' && dados.geracao.length <= 64 ? dados.geracao : '',
     concursoAtivoId: sanitizarConcursoId(dados.concursoAtivoId),
@@ -21,6 +64,10 @@ export function lerProgresso(dados: Record<string, unknown> = {}) {
     topicosEstudados: sanitizarMapaSeguro(dados.topicosEstudados, (v): v is Nivel => niveis.includes(v as Nivel)),
     questoesFavoritas: vinculos.favoritas(sanitizarListaIdsImportada(dados.questoesFavoritas)),
     artigosLidos: sanitizarListaIdsImportada(dados.artigosLidos),
+    ...(metaSemanalQuestoes !== undefined ? { metaSemanalQuestoes } : {}),
+    ...(onboardingConcluido ? { onboardingConcluido: true } : {}),
+    licoesConcluidas,
+    simuladosRecentes,
   };
 }
 
@@ -69,6 +116,19 @@ function reconciliarLista(remota: string[], local: string[], anterior: string[],
   ])].slice(0, limite);
 }
 
+function unirSimuladosRecentes(
+  remoto: ResumoSimuladoCompacto[],
+  local: ResumoSimuladoCompacto[]
+): ResumoSimuladoCompacto[] {
+  const mapa = new Map<string, ResumoSimuladoCompacto>();
+  for (const s of [...remoto, ...local]) {
+    if (!mapa.has(s.id)) mapa.set(s.id, s);
+  }
+  return Array.from(mapa.values())
+    .sort((a, b) => b.dataIso.localeCompare(a.dataIso))
+    .slice(0, LIMITE_SIMULADOS_RECENTES_SYNC);
+}
+
 export function reconciliarProgresso(remoto: ProgressoCompacto, local: ProgressoCompacto, anterior: ProgressoCompacto, geracaoBase?: string) {
   if (remoto.geracao !== local.geracao) {
     if (geracaoBase !== remoto.geracao || !local.geracao) return remoto;
@@ -86,6 +146,12 @@ export function reconciliarProgresso(remoto: ProgressoCompacto, local: Progresso
       delete topicos[id];
     }
   }
+  const metaSemanalQuestoes =
+    local.metaSemanalQuestoes !== undefined && local.metaSemanalQuestoes !== anterior.metaSemanalQuestoes
+      ? local.metaSemanalQuestoes
+      : (remoto.metaSemanalQuestoes ?? local.metaSemanalQuestoes);
+  const onboardingConcluido = Boolean(remoto.onboardingConcluido || local.onboardingConcluido);
+
   return {
     ...maior,
     concursoAtivoId: local.concursoAtivoId === anterior.concursoAtivoId && remoto.concursoAtivoId
@@ -95,5 +161,9 @@ export function reconciliarProgresso(remoto: ProgressoCompacto, local: Progresso
     topicosEstudados: Object.fromEntries(Object.entries(topicos).slice(0, 600)),
     questoesFavoritas: reconciliarLista(remoto.questoesFavoritas, local.questoesFavoritas, anterior.questoesFavoritas, 300),
     artigosLidos: reconciliarLista(remoto.artigosLidos, local.artigosLidos, anterior.artigosLidos, 500),
+    ...(metaSemanalQuestoes !== undefined ? { metaSemanalQuestoes } : {}),
+    ...(onboardingConcluido ? { onboardingConcluido: true } : {}),
+    licoesConcluidas: reconciliarLista(remoto.licoesConcluidas, local.licoesConcluidas, anterior.licoesConcluidas, LIMITE_LICOES_SYNC),
+    simuladosRecentes: unirSimuladosRecentes(remoto.simuladosRecentes, local.simuladosRecentes),
   };
 }

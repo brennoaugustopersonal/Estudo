@@ -161,3 +161,105 @@ export function gerarMissoesDiarias(params: {
     xpTotalMissoes,
   };
 }
+
+export interface ResumoSemanalAutomatico {
+  questoesSemana: number;
+  questoesSemanaAnterior: number;
+  deltaQuestoes: number;
+  taxaAcertoSemana: number;
+  taxaAcertoAnterior: number;
+  deltaTaxaAcerto: number | null;
+  tempoMedioSegundos: number;
+  revisoesFeitasSemana: number;
+  revisoesPendentes: number;
+  focoSugerido: string;
+  acaoSugerida: 'revisao' | 'questoes' | 'simulado';
+}
+
+const MS_DIA = 24 * 60 * 60 * 1000;
+
+export function calcularResumoSemanal(params: {
+  tentativas: TentativaRegistro[];
+  historicoXP?: RegistroHistoricoXP[];
+  revisoesPendentes: number;
+  agora?: Date;
+}): ResumoSemanalAutomatico {
+  const agora = params.agora ?? new Date();
+  const hojeChave = obterDataChaveLocal(agora);
+  const inicioAtual = new Date(`${hojeChave}T12:00:00Z`).getTime() - 6 * MS_DIA;
+  const inicioAnterior = inicioAtual - 7 * MS_DIA;
+
+  let qAtual = 0;
+  let aAtual = 0;
+  let tAtual = 0;
+  let qAnt = 0;
+  let aAnt = 0;
+
+  for (const t of params.tentativas) {
+    const dt = new Date(t.dataTentativa);
+    if (Number.isNaN(dt.getTime())) continue;
+    const chave = obterDataChaveLocal(dt);
+    const ms = new Date(`${chave}T12:00:00Z`).getTime();
+    if (ms >= inicioAtual && ms <= new Date(`${hojeChave}T12:00:00Z`).getTime()) {
+      qAtual += 1;
+      if (t.acertou) aAtual += 1;
+      if (Number.isFinite(t.tempoSegundos) && t.tempoSegundos > 0) {
+        tAtual += t.tempoSegundos;
+      }
+    } else if (ms >= inicioAnterior && ms < inicioAtual) {
+      qAnt += 1;
+      if (t.acertou) aAnt += 1;
+    }
+  }
+
+  let revisoesFeitasSemana = 0;
+  if (Array.isArray(params.historicoXP)) {
+    for (const h of params.historicoXP) {
+      if (h.origem !== 'SM2') continue;
+      const dt = new Date(h.data);
+      if (Number.isNaN(dt.getTime())) continue;
+      const chave = obterDataChaveLocal(dt);
+      const ms = new Date(`${chave}T12:00:00Z`).getTime();
+      if (ms >= inicioAtual && ms <= new Date(`${hojeChave}T12:00:00Z`).getTime()) {
+        revisoesFeitasSemana += 1;
+      }
+    }
+  }
+
+  const taxaAcertoSemana = qAtual > 0 ? Math.round((aAtual / qAtual) * 100) : 0;
+  const taxaAcertoAnterior = qAnt > 0 ? Math.round((aAnt / qAnt) * 100) : 0;
+  const deltaTaxaAcerto = qAtual > 0 && qAnt > 0 ? taxaAcertoSemana - taxaAcertoAnterior : null;
+  const tempoMedioSegundos = qAtual > 0 ? Math.round(tAtual / qAtual) : 0;
+
+  let focoSugerido = 'Resolva seu primeiro bloco de questões para calibrar sua semana.';
+  let acaoSugerida: ResumoSemanalAutomatico['acaoSugerida'] = 'questoes';
+
+  if (params.revisoesPendentes >= 5) {
+    focoSugerido = `Você tem ${params.revisoesPendentes} revisões vencidas — priorize zerar a fila SM-2 antes de avançar.`;
+    acaoSugerida = 'revisao';
+  } else if (qAtual >= 20 && taxaAcertoSemana >= 75) {
+    focoSugerido = 'Excelente consistência semanal. Faça um simulado completo para testar tempo e resistência de prova.';
+    acaoSugerida = 'simulado';
+  } else if (qAtual > 0 && taxaAcertoSemana < 65) {
+    focoSugerido = 'Reforce os erros recentes e revise a teoria dos temas com menor acerto antes de acelerar o volume.';
+    acaoSugerida = 'revisao';
+  } else if (qAtual > 0) {
+    focoSugerido = 'Mantenha o ritmo diário de questões comentadas e revise os itens agendados no vencimento.';
+    acaoSugerida = 'questoes';
+  }
+
+  return {
+    questoesSemana: qAtual,
+    questoesSemanaAnterior: qAnt,
+    deltaQuestoes: qAtual - qAnt,
+    taxaAcertoSemana,
+    taxaAcertoAnterior,
+    deltaTaxaAcerto,
+    tempoMedioSegundos,
+    revisoesFeitasSemana,
+    revisoesPendentes: params.revisoesPendentes,
+    focoSugerido,
+    acaoSugerida,
+  };
+}
+

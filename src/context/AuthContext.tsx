@@ -103,17 +103,16 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
   const [user, setUser] = useState<User | null>(null);
   const [perfil, setPerfil] = useState<PerfilUsuario | null>(null);
   const [assinatura, setAssinatura] = useState<AssinaturaRegistro | null>(null);
-  const [isAdminSentinel, setIsAdminSentinel] = useState(false);
   const [authLoading, setAuthLoading] = useState(true);
   const [erroAuth, setErroAuth] = useState<string | null>(null);
 
   const isAdmin = useMemo(() => {
     if (!user) return false;
-    const emailVerificadoAdmin =
+    return (
       user.email?.toLowerCase() === ADMIN_EMAIL_PRINCIPAL.toLowerCase() &&
-      user.emailVerified === true;
-    return emailVerificadoAdmin || isAdminSentinel;
-  }, [user, isAdminSentinel]);
+      user.emailVerified === true
+    );
+  }, [user]);
 
   const garantirCadastroInicialFirestore = useCallback(
     async (usuario: User, nomePreferido?: string) => {
@@ -201,23 +200,12 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
       setUser(usuario);
       setPerfil(null);
       setAssinatura(null);
-      setIsAdminSentinel(false);
       if (!usuario) {
         setAuthLoading(false);
         return;
       }
 
       setAuthLoading(true);
-
-      // Verifica sentinel opcional em /admins/{uid}
-      try {
-        const adminSnap = await getDoc(doc(db, 'admins', usuario.uid));
-        if (!atual()) return;
-        setIsAdminSentinel(adminSnap.exists());
-      } catch {
-        if (!atual()) return;
-        setIsAdminSentinel(false);
-      }
 
       // Cria perfil + trial de 7 dias caso seja o primeiro acesso
       await garantirCadastroInicialFirestore(usuario);

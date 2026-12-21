@@ -26,6 +26,8 @@ import {
 } from 'lucide-react';
 import { MedalIcon } from './MedalIcon';
 import { MetasSemanaisCard } from './MetasSemanaisCard';
+import { ResumoSemanalCard } from './ResumoSemanalCard';
+import { obterDataChaveLocal } from '../utils/engagementEngine';
 import type { resumoPainel } from '../utils/resumoPainel';
 import { prepararPacoteOffline, type PacoteOffline } from '../utils/pacotesOffline';
 import { gerarCronogramaSemanalAdaptativo } from '../utils/cronogramaEngine';
@@ -668,6 +670,14 @@ export const PerformanceDashboard: React.FC = () => {
           {prontidao.limitesEstimativaAviso.replace(/^Aviso metodológico:\s*/i, '')}
         </div>
       </div>
+
+      {/* Seção 1.4: Resumo Semanal Automático (7d vs 7d anteriores) */}
+      <ResumoSemanalCard
+        tentativas={tentativas}
+        historicoXP={historicoXP}
+        revisoesPendentes={itensRevisao.filter((i) => i.proximaRevisaoData <= obterDataChaveLocal()).length}
+        onIrParaAba={(aba) => setAbaAtiva(aba)}
+      />
 
       {/* Seção 1.5: Gráficos e Análises Detalhadas do Histórico de Questões */}
       <GraficosAoRolar

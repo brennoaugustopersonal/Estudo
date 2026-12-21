@@ -2,22 +2,27 @@ import React from 'react';
 import {
   BarChart,
   Bar,
+  ComposedChart,
+  Line,
   XAxis,
   YAxis,
   Tooltip,
   ResponsiveContainer,
   Cell,
+  Legend,
 } from 'recharts';
 import { ArrowRight } from 'lucide-react';
 import { formatarBRL } from '../../config/planos';
 import type {
   MetricasPainelAdmin,
+  SerieMensalAdminPonto,
   TipoFilaAlertaAdmin,
   FiltroStatusAdmin,
 } from '../../utils/adminAnalytics';
 
 interface AdminOverviewTabProps {
   metricas: MetricasPainelAdmin;
+  serieMensal: SerieMensalAdminPonto[];
   carregando: boolean;
   onIrParaAssinantes: (status: FiltroStatusAdmin, regiao?: string, carreiraId?: string) => void;
   onIrParaAlertas: (fila: TipoFilaAlertaAdmin) => void;
@@ -34,10 +39,14 @@ const CORES_PLANOS: Record<string, string> = {
 
 export const AdminOverviewTab: React.FC<AdminOverviewTabProps> = ({
   metricas,
+  serieMensal,
   carregando,
   onIrParaAssinantes,
   onIrParaAlertas,
 }) => {
+  const temMovimentoMensal = serieMensal.some(
+    (p) => p.receitaEstimadaReais > 0 || p.ativacoesRenovacoes > 0 || p.cancelamentosAtrasos > 0
+  );
   if (carregando && metricas.totalAlunos === 0) {
     return (
       <div className="space-y-6 animate-pulse">
@@ -125,7 +134,22 @@ export const AdminOverviewTab: React.FC<AdminOverviewTabProps> = ({
             {metricas.totalQuestoesResolvidas.toLocaleString('pt-BR')} questões na base · média {metricas.mediaQuestoesPorAluno}/aluno
           </span>
         </div>
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-slate-100 dark:divide-[#1b1b22]">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 divide-y sm:divide-y-0 sm:divide-x divide-slate-100 dark:divide-[#1b1b22]">
+          <button
+            type="button"
+            onClick={() => onIrParaAssinantes('atrasado')}
+            className="p-4 text-left hover:bg-slate-50 dark:hover:bg-[#101016] transition-colors flex items-center justify-between gap-2 cursor-pointer"
+          >
+            <div>
+              <div className="text-xs text-slate-500 dark:text-[#9898a6]">Pagamentos em atraso</div>
+              <div className="text-lg font-bold text-rose-700 dark:text-rose-400 font-mono tabular-nums mt-0.5">
+                {metricas.emAtraso}
+              </div>
+              <div className="text-[11px] text-slate-400 dark:text-[#848494]">Ação imediata</div>
+            </div>
+            <ArrowRight className="w-4 h-4 text-slate-400 shrink-0" />
+          </button>
+
           <button
             type="button"
             onClick={() => onIrParaAlertas('trial_vencendo')}
@@ -186,6 +210,102 @@ export const AdminOverviewTab: React.FC<AdminOverviewTabProps> = ({
             <ArrowRight className="w-4 h-4 text-slate-400 shrink-0" />
           </button>
         </div>
+      </section>
+
+      {/* Evolução mensal real (últimos 6 meses) */}
+      <section className="rounded-xl border border-slate-200 dark:border-[#1b1b22] bg-white dark:bg-[#0b0b0f] p-4">
+        <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <div>
+            <h3 className="text-sm font-semibold text-slate-900 dark:text-[#e6e6eb]">
+              Evolução mensal (últimos 6 meses)
+            </h3>
+            <p className="text-[11px] text-slate-500 dark:text-[#848494]">
+              Receita estimada de pagamentos confirmados, ativações/renovações e cancelamentos/atrasos reais.
+            </p>
+          </div>
+          <span className="text-[11px] font-mono tabular-nums text-slate-500 dark:text-[#848494]">
+            Base carregada · {metricas.totalAlunos} contas
+          </span>
+        </div>
+        {!temMovimentoMensal ? (
+          <div className="h-52 flex items-center justify-center text-xs text-slate-500 dark:text-[#848494]">
+            Ainda não há movimentações financeiras ou cancelamentos registrados nos últimos 6 meses.
+          </div>
+        ) : (
+          <div className="h-60 w-full">
+            <ResponsiveContainer width="100%" height="100%">
+              <ComposedChart data={serieMensal} margin={{ top: 8, right: 16, left: 0, bottom: 4 }}>
+                <XAxis dataKey="rotulo" tick={{ fontSize: 11, fill: '#9898a6' }} axisLine={false} tickLine={false} />
+                <YAxis
+                  yAxisId="qtd"
+                  allowDecimals={false}
+                  tick={{ fontSize: 11, fill: '#9898a6' }}
+                  axisLine={false}
+                  tickLine={false}
+                  width={32}
+                />
+                <YAxis
+                  yAxisId="brl"
+                  orientation="right"
+                  tick={{ fontSize: 11, fill: '#9898a6' }}
+                  axisLine={false}
+                  tickLine={false}
+                  width={56}
+                  tickFormatter={(v) => `R$${Number(v)}`}
+                />
+                <Tooltip
+                  cursor={{ fill: 'rgba(249,115,22,0.08)' }}
+                  contentStyle={{
+                    backgroundColor: '#101016',
+                    borderColor: '#23232c',
+                    borderRadius: '8px',
+                    fontSize: '12px',
+                    color: '#e6e6eb',
+                  }}
+                  formatter={(value: unknown, name: unknown) => {
+                    const n = String(name ?? '');
+                    if (n === 'receitaEstimadaReais') return [formatarBRL(Number(value ?? 0)), 'Receita est.'];
+                    if (n === 'ativacoesRenovacoes') return [String(Number(value ?? 0)), 'Ativações / renov.'];
+                    return [String(Number(value ?? 0)), 'Cancel. / atrasos'];
+                  }}
+                />
+                <Legend
+                  wrapperStyle={{ fontSize: '11px' }}
+                  formatter={(value: string) =>
+                    value === 'receitaEstimadaReais'
+                      ? 'Receita estimada (R$)'
+                      : value === 'ativacoesRenovacoes'
+                        ? 'Ativações / renovações'
+                        : 'Cancelamentos / atrasos'
+                  }
+                />
+                <Bar
+                  yAxisId="qtd"
+                  dataKey="ativacoesRenovacoes"
+                  fill="#10b981"
+                  radius={[4, 4, 0, 0]}
+                  maxBarSize={24}
+                />
+                <Bar
+                  yAxisId="qtd"
+                  dataKey="cancelamentosAtrasos"
+                  fill="#f43f5e"
+                  radius={[4, 4, 0, 0]}
+                  maxBarSize={24}
+                />
+                <Line
+                  yAxisId="brl"
+                  type="monotone"
+                  dataKey="receitaEstimadaReais"
+                  stroke="#f97316"
+                  strokeWidth={2}
+                  dot={{ r: 3, fill: '#f97316' }}
+                  activeDot={{ r: 5 }}
+                />
+              </ComposedChart>
+            </ResponsiveContainer>
+          </div>
+        )}
       </section>
 
       {/* Gráficos compactos */}

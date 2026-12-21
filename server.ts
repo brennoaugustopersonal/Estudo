@@ -9,6 +9,7 @@ import { Type } from '@google/genai';
 import {
   consultarTierAssinaturaFirestoreViaRest,
   consultarAssinaturaFirestore,
+  executarAcaoAdminFirestoreViaRest,
   extrairAtualizacaoAssinaturaStripe,
   resolverUrlBaseAppSeguro,
   sincronizarAssinaturaFirestoreViaRest,
@@ -22,6 +23,7 @@ import {
   type TierCotaIA,
 } from './src/utils/aiProvider.ts';
 import { obterHeadersSegurancaProducao, sanitizarTextoEntradaIA } from './src/utils/securityHardening.ts';
+import { validarRequisicaoAcaoAdmin } from './src/utils/adminPrivileges.ts';
 
 dotenv.config();
 
@@ -1118,6 +1120,80 @@ app.get('/api/billing/session-status', limitarRotasBilling, async (req: Request,
   } catch {
     return res.status(502).json({ error: 'Falha ao consultar status da sessão Stripe.' });
   }
+});
+
+// Endpoint exclusivo do Admin: valida ações sensíveis de assinatura e registra auditoria imutável
+app.post('/api/admin/subscriptions/action', limitarRotasBilling, async (req: Request, res: Response) => {
+  const tokenUser = await verificarFirebaseIdToken(req);
+  if (!tokenUser) {
+    return res.status(401).json({ ok: false, error: 'Autenticação obrigatória.' });
+  }
+  if (!tokenUser.emailVerified || !ehAdminEmailServidor(tokenUser.email)) {
+    return res.status(403).json({
+      ok: false,
+      error: 'Acesso restrito ao administrador principal com e-mail verificado.',
+    });
+  }
+
+  const validacao = validarRequisicaoAcaoAdmin(req.body, new Date());
+  if (!validacao.ok) {
+    return res.status(400).json({ ok: false, error: validacao.erro });
+  }
+
+  const dados = validacao.dados;
+  const auditLogId = `aud_${crypto.randomBytes(12).toString('hex')}`;
+  const fsConfig = obterConfigFirestoreAdmin();
+
+  if (fsConfig) {
+    try {
+      const resultado = await executarAcaoAdminFirestoreViaRest(
+        {
+          auditLogId,
+          adminEmail: tokenUser.email,
+          ...dados,
+        },
+        fsConfig,
+        new Date()
+      );
+      if (!resultado.applied) {
+        return res.status(404).json({
+          ok: false,
+          error:
+            resultado.reason === 'subscription_not_found'
+              ? 'Registro de assinatura não encontrado para este aluno.'
+              : 'Não foi possível aplicar a ação administrativa.',
+        });
+      }
+      return res.json({
+        ok: true,
+        appliedOnServer: true,
+        requiresClientCommit: false,
+        auditLogId,
+        origem: 'server_firestore',
+        resumo: dados.resumo,
+        detalhes: dados.detalhes,
+      });
+    } catch (err: unknown) {
+      console.error(
+        'Erro ao aplicar ação admin via REST:',
+        err instanceof Error ? err.message : 'erro desconhecido'
+      );
+      return res.status(502).json({
+        ok: false,
+        error: 'Falha ao persistir a ação administrativa no servidor.',
+      });
+    }
+  }
+
+  return res.json({
+    ok: true,
+    appliedOnServer: false,
+    requiresClientCommit: true,
+    auditLogId,
+    origem: 'server_verified',
+    resumo: dados.resumo,
+    detalhes: dados.detalhes,
+  });
 });
 
 // Endpoint exclusivo do Admin: cancela assinaturas recorrentes na Stripe ao conceder acesso Permanente (Grátis)

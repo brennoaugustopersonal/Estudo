@@ -1,21 +1,24 @@
-import React, { useCallback, useEffect, useMemo, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   ShieldCheck,
   RefreshCw,
   Download,
-  ArrowLeft,
+  BookOpen,
   CheckCircle2,
   AlertCircle,
 } from 'lucide-react';
 import {
   collection,
   doc,
+  documentId,
   getDocs,
   limit,
+  orderBy,
   query,
   serverTimestamp,
+  startAfter,
   Timestamp,
-  updateDoc,
+  writeBatch,
 } from 'firebase/firestore';
 import {
   ADMIN_EMAIL_PRINCIPAL,
@@ -38,6 +41,7 @@ import {
   calcularMetricasPainelAdmin,
   classificarAlertasAdmin,
   construirRegistrosAlunosAdmin,
+  construirSerieMensalAdmin,
   filtrarRegistrosAdmin,
   gerarCsvAssinantes,
   ordenarRegistrosAdmin,
@@ -55,12 +59,19 @@ import { AdminOverviewTab } from './AdminOverviewTab';
 import { AdminSubscribersTable } from './AdminSubscribersTable';
 import { AdminAlertsTab } from './AdminAlertsTab';
 import { AdminBillingTab, type BillingStatusAdmin } from './AdminBillingTab';
+import { AdminAuditTab } from './AdminAuditTab';
 import { AdminStudentDrawer } from './AdminStudentDrawer';
 import { AdminConfirmDialog, type ConfigConfirmacaoAdmin } from './AdminConfirmDialog';
+import type {
+  AcaoAuditoriaAdmin,
+  OrigemAuditoriaAdmin,
+  RegistroAuditoriaAdmin,
+} from '../../utils/adminPrivileges';
 
-type AbaPainelAdmin = 'visao' | 'assinantes' | 'alertas' | 'cobranca';
+type AbaPainelAdmin = 'visao' | 'assinantes' | 'alertas' | 'cobranca' | 'auditoria';
 
 const LIMITE_CONSULTA_ADMIN = 500;
+const LIMITE_AUDITORIA_ADMIN = 200;
 
 interface AdminPanelProps {
   aberto: boolean;
@@ -97,9 +108,30 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({ aberto, aoFechar }) => {
   const [filaAlerta, setFilaAlerta] = useState<TipoFilaAlertaAdmin>('trial_vencendo');
   const [registros, setRegistros] = useState<RegistroAlunoAdmin[]>([]);
   const [carregando, setCarregando] = useState(false);
+  const [carregandoMais, setCarregandoMais] = useState(false);
+  const [temMaisRegistros, setTemMaisRegistros] = useState(false);
   const [carregandoBilling, setCarregandoBilling] = useState(false);
   const [ultimaAtualizacao, setUltimaAtualizacao] = useState<Date | null>(null);
   const [billingStatus, setBillingStatus] = useState<BillingStatusAdmin | null>(null);
+
+  const cacheSubsRef = useRef<Map<string, AssinaturaRegistro>>(new Map());
+  const cacheUsersRef = useRef<Map<string, PerfilAdminRegistro>>(new Map());
+  const cacheProgRef = useRef<Map<string, { uid: string; data: ReturnType<typeof lerProgresso>; updatedAt?: unknown }>>(new Map());
+  const cursoresRef = useRef<{
+    subs: string | null;
+    users: string | null;
+    prog: string | null;
+    temMaisSubs: boolean;
+    temMaisUsers: boolean;
+    temMaisProg: boolean;
+  }>({
+    subs: null,
+    users: null,
+    prog: null,
+    temMaisSubs: false,
+    temMaisUsers: false,
+    temMaisProg: false,
+  });
 
   const [filtros, setFiltros] = useState<FiltrosTabelaAdmin>(FILTROS_INICIAIS);
   const [ordenacao, setOrdenacao] = useState<{
@@ -113,6 +145,9 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({ aberto, aoFechar }) => {
   const [erro, setErro] = useState<string | null>(null);
   const [sucesso, setSucesso] = useState<string | null>(null);
   const [avisoParcial, setAvisoParcial] = useState<string | null>(null);
+  const [auditLogs, setAuditLogs] = useState<RegistroAuditoriaAdmin[]>([]);
+  const [carregandoAuditoria, setCarregandoAuditoria] = useState(false);
+  const [erroAuditoria, setErroAuditoria] = useState<string | null>(null);
 
   const concursosMeta = useMemo<ConcursoResumoMeta[]>(
     () =>
@@ -128,75 +163,143 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({ aberto, aoFechar }) => {
     []
   );
 
-  const carregarDados = useCallback(async () => {
-    if (!isAdmin) return;
-    setCarregando(true);
-    setErro(null);
-    setAvisoParcial(null);
-
-    const [resSubs, resUsers, resProg] = await Promise.allSettled([
-      getDocs(query(collection(db, 'subscriptions'), limit(LIMITE_CONSULTA_ADMIN))),
-      getDocs(query(collection(db, 'users'), limit(LIMITE_CONSULTA_ADMIN))),
-      getDocs(query(collection(db, 'progress'), limit(LIMITE_CONSULTA_ADMIN))),
-    ]);
-
-    if (resSubs.status === 'rejected' && resUsers.status === 'rejected') {
-      try {
-        handleFirestoreError(resSubs.reason, OperationType.LIST, 'subscriptions');
-      } catch {
-        setErro('Não foi possível carregar os dados administrativos. Verifique suas permissões.');
+  const buscarLoteAdmin = useCallback(
+    async (apenasProximoLote: boolean) => {
+      if (!isAdmin) return;
+      if (apenasProximoLote) {
+        setCarregandoMais(true);
+      } else {
+        setCarregando(true);
+        cacheSubsRef.current.clear();
+        cacheUsersRef.current.clear();
+        cacheProgRef.current.clear();
+        cursoresRef.current = {
+          subs: null,
+          users: null,
+          prog: null,
+          temMaisSubs: true,
+          temMaisUsers: true,
+          temMaisProg: true,
+        };
       }
-      setCarregando(false);
-      return;
-    }
+      setErro(null);
+      setAvisoParcial(null);
 
-    const assinaturas: AssinaturaRegistro[] = [];
-    if (resSubs.status === 'fulfilled') {
-      resSubs.value.forEach((d) => assinaturas.push(d.data() as AssinaturaRegistro));
-    }
+      const cur = cursoresRef.current;
+      const montarQuery = (nome: 'subscriptions' | 'users' | 'progress', cursorId: string | null) =>
+        cursorId
+          ? query(
+              collection(db, nome),
+              orderBy(documentId()),
+              startAfter(cursorId),
+              limit(LIMITE_CONSULTA_ADMIN)
+            )
+          : query(collection(db, nome), orderBy(documentId()), limit(LIMITE_CONSULTA_ADMIN));
 
-    const perfis: PerfilAdminRegistro[] = [];
-    if (resUsers.status === 'fulfilled') {
-      resUsers.value.forEach((d) => perfis.push(d.data() as PerfilAdminRegistro));
-    }
+      const promessaSubs =
+        !apenasProximoLote || cur.temMaisSubs
+          ? getDocs(montarQuery('subscriptions', apenasProximoLote ? cur.subs : null))
+          : Promise.resolve(null);
+      const promessaUsers =
+        !apenasProximoLote || cur.temMaisUsers
+          ? getDocs(montarQuery('users', apenasProximoLote ? cur.users : null))
+          : Promise.resolve(null);
+      const promessaProg =
+        !apenasProximoLote || cur.temMaisProg
+          ? getDocs(montarQuery('progress', apenasProximoLote ? cur.prog : null))
+          : Promise.resolve(null);
 
-    const progressos: { uid: string; data: ReturnType<typeof lerProgresso>; updatedAt?: unknown }[] = [];
-    if (resProg.status === 'fulfilled') {
-      resProg.value.forEach((d) => {
-        const raw = d.data() as Record<string, unknown>;
-        progressos.push({
-          uid: typeof raw.uid === 'string' && raw.uid ? raw.uid : d.id,
-          data: lerProgresso(raw),
-          updatedAt: raw.updatedAt,
+      const [resSubs, resUsers, resProg] = await Promise.allSettled([
+        promessaSubs,
+        promessaUsers,
+        promessaProg,
+      ]);
+
+      if (
+        !apenasProximoLote &&
+        resSubs.status === 'rejected' &&
+        resUsers.status === 'rejected'
+      ) {
+        try {
+          handleFirestoreError(resSubs.reason, OperationType.LIST, 'subscriptions');
+        } catch {
+          setErro('Não foi possível carregar os dados administrativos. Verifique suas permissões.');
+        }
+        setCarregando(false);
+        setCarregandoMais(false);
+        return;
+      }
+
+      if (resSubs.status === 'fulfilled' && resSubs.value) {
+        resSubs.value.forEach((d) => {
+          cacheSubsRef.current.set(d.id, d.data() as AssinaturaRegistro);
         });
+        const docs = resSubs.value.docs;
+        if (docs.length > 0) cur.subs = docs[docs.length - 1].id;
+        cur.temMaisSubs = docs.length >= LIMITE_CONSULTA_ADMIN;
+      }
+
+      if (resUsers.status === 'fulfilled' && resUsers.value) {
+        resUsers.value.forEach((d) => {
+          cacheUsersRef.current.set(d.id, d.data() as PerfilAdminRegistro);
+        });
+        const docs = resUsers.value.docs;
+        if (docs.length > 0) cur.users = docs[docs.length - 1].id;
+        cur.temMaisUsers = docs.length >= LIMITE_CONSULTA_ADMIN;
+      }
+
+      if (resProg.status === 'fulfilled' && resProg.value) {
+        resProg.value.forEach((d) => {
+          const raw = d.data() as Record<string, unknown>;
+          const uid = typeof raw.uid === 'string' && raw.uid ? raw.uid : d.id;
+          cacheProgRef.current.set(uid, {
+            uid,
+            data: lerProgresso(raw),
+            updatedAt: raw.updatedAt,
+          });
+        });
+        const docs = resProg.value.docs;
+        if (docs.length > 0) cur.prog = docs[docs.length - 1].id;
+        cur.temMaisProg = docs.length >= LIMITE_CONSULTA_ADMIN;
+      }
+
+      const avisos: string[] = [];
+      if (resSubs.status === 'rejected') avisos.push('assinaturas');
+      if (resUsers.status === 'rejected') avisos.push('perfis');
+      if (resProg.status === 'rejected') avisos.push('progresso');
+
+      const aindaTemMais = cur.temMaisSubs || cur.temMaisUsers || cur.temMaisProg;
+      setTemMaisRegistros(aindaTemMais);
+
+      if (avisos.length > 0) {
+        setAvisoParcial(`Leitura parcial: não foi possível carregar ${avisos.join(', ')} nesta tentativa.`);
+      } else if (aindaTemMais) {
+        setAvisoParcial('Há mais de 500 registros na base. Use "Carregar próximo lote (+500)" na aba Assinantes.');
+      }
+
+      const unificados = construirRegistrosAlunosAdmin({
+        perfis: Array.from(cacheUsersRef.current.values()),
+        assinaturas: Array.from(cacheSubsRef.current.values()),
+        progressos: Array.from(cacheProgRef.current.values()),
+        concursosMeta,
+        agora: new Date(),
       });
-    }
+      setRegistros(unificados);
+      setUltimaAtualizacao(new Date());
+      setCarregando(false);
+      setCarregandoMais(false);
+    },
+    [isAdmin, concursosMeta]
+  );
 
-    const avisos: string[] = [];
-    if (resSubs.status === 'rejected') avisos.push('assinaturas');
-    if (resUsers.status === 'rejected') avisos.push('perfis');
-    if (resProg.status === 'rejected') avisos.push('progresso');
-    const atingiuLimite =
-      (resSubs.status === 'fulfilled' && resSubs.value.size >= LIMITE_CONSULTA_ADMIN) ||
-      (resUsers.status === 'fulfilled' && resUsers.value.size >= LIMITE_CONSULTA_ADMIN) ||
-      (resProg.status === 'fulfilled' && resProg.value.size >= LIMITE_CONSULTA_ADMIN);
-    if (avisos.length > 0) {
-      setAvisoParcial(`Leitura parcial: não foi possível carregar ${avisos.join(', ')} nesta tentativa.`);
-    } else if (atingiuLimite) {
-      setAvisoParcial(`Exibindo os primeiros ${LIMITE_CONSULTA_ADMIN} registros por coleção.`);
-    }
+  const carregarDados = useCallback(async () => {
+    await buscarLoteAdmin(false);
+  }, [buscarLoteAdmin]);
 
-    const unificados = construirRegistrosAlunosAdmin({
-      perfis,
-      assinaturas,
-      progressos,
-      concursosMeta,
-      agora: new Date(),
-    });
-    setRegistros(unificados);
-    setUltimaAtualizacao(new Date());
-    setCarregando(false);
-  }, [isAdmin, concursosMeta]);
+  const carregarProximoLote = useCallback(async () => {
+    if (carregandoMais || !temMaisRegistros) return;
+    await buscarLoteAdmin(true);
+  }, [buscarLoteAdmin, carregandoMais, temMaisRegistros]);
 
   const consultarBillingStatus = useCallback(async () => {
     setCarregandoBilling(true);
@@ -219,25 +322,58 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({ aberto, aoFechar }) => {
     }
   }, []);
 
+  const carregarAuditoria = useCallback(async () => {
+    if (!isAdmin) return;
+    setCarregandoAuditoria(true);
+    setErroAuditoria(null);
+    try {
+      const snap = await getDocs(
+        query(
+          collection(db, 'admin_audit_logs'),
+          orderBy('createdAt', 'desc'),
+          limit(LIMITE_AUDITORIA_ADMIN)
+        )
+      );
+      const lista: RegistroAuditoriaAdmin[] = [];
+      snap.forEach((d) => {
+        const raw = d.data() as Record<string, unknown>;
+        lista.push({
+          id: d.id,
+          acao: (typeof raw.acao === 'string' ? raw.acao : 'UPDATE_NOTE') as AcaoAuditoriaAdmin,
+          adminEmail: typeof raw.adminEmail === 'string' ? raw.adminEmail : '',
+          targetUid: typeof raw.targetUid === 'string' ? raw.targetUid : '',
+          targetEmail: typeof raw.targetEmail === 'string' ? raw.targetEmail : '',
+          resumo: typeof raw.resumo === 'string' ? raw.resumo : '',
+          origem:
+            raw.origem === 'server_firestore' ? 'server_firestore' : 'server_verified',
+          detalhes:
+            raw.detalhes && typeof raw.detalhes === 'object'
+              ? (raw.detalhes as Record<string, string | number>)
+              : undefined,
+          createdAt: raw.createdAt,
+        });
+      });
+      setAuditLogs(lista);
+    } catch {
+      setErroAuditoria('Não foi possível carregar os registros de auditoria.');
+    } finally {
+      setCarregandoAuditoria(false);
+    }
+  }, [isAdmin]);
+
   useEffect(() => {
     if (!aberto || !isAdmin) return;
     void carregarDados();
     void consultarBillingStatus();
-  }, [aberto, isAdmin, carregarDados, consultarBillingStatus]);
-
-  useEffect(() => {
-    if (!aberto) return;
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape' && !selecionadoUid && !confirmacao) {
-        aoFechar();
-      }
-    };
-    window.addEventListener('keydown', onKey);
-    return () => window.removeEventListener('keydown', onKey);
-  }, [aberto, selecionadoUid, confirmacao, aoFechar]);
+    void carregarAuditoria();
+  }, [aberto, isAdmin, carregarDados, consultarBillingStatus, carregarAuditoria]);
 
   const metricas = useMemo(() => calcularMetricasPainelAdmin(registros), [registros]);
   const alertas = useMemo(() => classificarAlertasAdmin(registros), [registros]);
+  const serieMensal = useMemo(
+    () => construirSerieMensalAdmin(registros, auditLogs),
+    [registros, auditLogs]
+  );
 
   const carreirasDisponiveis = useMemo(() => {
     const mapa = new Map<string, { id: string; sigla: string; cargo: string }>();
@@ -348,6 +484,87 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({ aberto, aoFechar }) => {
     };
   };
 
+  type RespostaValidacaoAcaoServidor =
+    | {
+        ok: true;
+        appliedOnServer: boolean;
+        auditLogId: string;
+        origem: OrigemAuditoriaAdmin;
+        resumo: string;
+        detalhes: Record<string, string | number>;
+      }
+    | { ok: false; erro: string };
+
+  const executarAcaoValidada = async (
+    aluno: RegistroAlunoAdmin,
+    payload: {
+      acao: AcaoAuditoriaAdmin;
+      dias?: number;
+      planId?: PlanoAssinaturaId;
+      dataFimIso?: string;
+      motivo?: string;
+      nota?: string;
+      qtdCanceladasStripe?: number;
+    },
+    camposAssinatura: Record<string, unknown>,
+    mensagemSucesso: string
+  ): Promise<boolean> => {
+    if (!user?.email) {
+      setErro('Sessão inválida. Entre novamente como administrador.');
+      return false;
+    }
+    const token = await obterIdToken();
+    if (!token) {
+      setErro('Sessão expirada. Faça login novamente.');
+      return false;
+    }
+
+    const resp = await fetch('/api/admin/subscriptions/action', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        Authorization: `Bearer ${token}`,
+      },
+      body: JSON.stringify({
+        ...payload,
+        targetUid: aluno.uid,
+        targetEmail: aluno.email,
+      }),
+    });
+
+    const json = (await resp.json().catch(() => ({}))) as Partial<RespostaValidacaoAcaoServidor> & {
+      error?: string;
+    };
+
+    if (!resp.ok || !json.ok || !json.auditLogId || !json.resumo) {
+      setErro(json.error || 'Ação administrativa recusada pelo servidor.');
+      return false;
+    }
+
+    if (!json.appliedOnServer) {
+      const batch = writeBatch(db);
+      batch.update(doc(db, 'subscriptions', aluno.uid), {
+        ...camposAssinatura,
+        updatedAt: serverTimestamp(),
+      });
+      batch.set(doc(db, 'admin_audit_logs', json.auditLogId), {
+        acao: payload.acao,
+        adminEmail: user.email.toLowerCase(),
+        targetUid: aluno.uid,
+        targetEmail: aluno.email.toLowerCase(),
+        resumo: json.resumo,
+        origem: json.origem || 'server_verified',
+        detalhes: json.detalhes || {},
+        createdAt: serverTimestamp(),
+      });
+      await batch.commit();
+    }
+
+    mostrarSucesso(mensagemSucesso);
+    await Promise.all([carregarDados(), carregarAuditoria()]);
+    return true;
+  };
+
   const salvarNota = async (aluno: RegistroAlunoAdmin, notaBruta: string) => {
     if (!aluno.assinatura) return;
     const nota = sanitizarNotaAdmin(notaBruta);
@@ -355,12 +572,12 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({ aberto, aoFechar }) => {
     setErro(null);
     setSucesso(null);
     try {
-      await updateDoc(doc(db, 'subscriptions', aluno.uid), {
-        notes: nota,
-        updatedAt: serverTimestamp(),
-      });
-      mostrarSucesso(`Nota interna salva para ${aluno.email}.`);
-      await carregarDados();
+      await executarAcaoValidada(
+        aluno,
+        { acao: 'UPDATE_NOTE', nota },
+        { notes: nota },
+        `Nota interna salva para ${aluno.email}.`
+      );
     } catch {
       setErro('Falha ao salvar nota interna no Firestore.');
     } finally {
@@ -377,15 +594,17 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({ aberto, aoFechar }) => {
       const atual = normalizarData(aluno.assinatura.accessUntil);
       const baseMs = atual && atual.getTime() > Date.now() ? atual.getTime() : Date.now();
       const novoAte = Timestamp.fromDate(new Date(baseMs + dias * 24 * 60 * 60 * 1000));
-      await updateDoc(doc(db, 'subscriptions', aluno.uid), {
-        status: statusAposProrrogacao(aluno.assinatura.planId),
-        accessUntil: novoAte,
-        trialEndsAt: aluno.assinatura.planId === 'trial' ? novoAte : aluno.assinatura.trialEndsAt,
-        notes: sanitizarNotaAdmin(`Estendido +${dias} dias pelo admin`),
-        updatedAt: serverTimestamp(),
-      });
-      mostrarSucesso(`Prazo estendido em +${dias} dias para ${aluno.email}.`);
-      await carregarDados();
+      await executarAcaoValidada(
+        aluno,
+        { acao: 'EXTEND_DAYS', dias },
+        {
+          status: statusAposProrrogacao(aluno.assinatura.planId),
+          accessUntil: novoAte,
+          trialEndsAt: aluno.assinatura.planId === 'trial' ? novoAte : aluno.assinatura.trialEndsAt,
+          notes: sanitizarNotaAdmin(`Estendido +${dias} dias pelo admin`),
+        },
+        `Prazo estendido em +${dias} dias para ${aluno.email}.`
+      );
     } catch {
       setErro('Falha ao estender prazo do aluno.');
     } finally {
@@ -397,7 +616,28 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({ aberto, aoFechar }) => {
     if (!aluno.assinatura) return;
     const cfg = MAPA_PLANOS[planId];
     const ate = new Date(Date.now() + cfg.duracaoDias * 24 * 60 * 60 * 1000);
-    await concederDataCustomizada(aluno, planId, ate, `Liberado manualmente (${cfg.nome})`);
+    setProcessandoUid(aluno.uid);
+    setErro(null);
+    setSucesso(null);
+    try {
+      await executarAcaoValidada(
+        aluno,
+        { acao: 'GRANT_PLAN', planId },
+        {
+          status: 'active',
+          planId,
+          gatewayProvider: 'manual_admin',
+          accessUntil: Timestamp.fromDate(ate),
+          lastPaymentAt: serverTimestamp(),
+          notes: sanitizarNotaAdmin(`Liberado manualmente (${cfg.nome})`),
+        },
+        `Plano ${cfg.nome} liberado para ${aluno.email} até ${ate.toLocaleDateString('pt-BR')}.`
+      );
+    } catch {
+      setErro('Falha ao atualizar assinatura do aluno.');
+    } finally {
+      setProcessandoUid(null);
+    }
   };
 
   const concederDataCustomizada = async (
@@ -412,21 +652,26 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({ aberto, aoFechar }) => {
     setErro(null);
     setSucesso(null);
     try {
-      await updateDoc(doc(db, 'subscriptions', aluno.uid), {
-        status: 'active',
-        planId,
-        gatewayProvider: 'manual_admin',
-        accessUntil: Timestamp.fromDate(dataFim),
-        lastPaymentAt: serverTimestamp(),
-        notes: sanitizarNotaAdmin(
-          motivo || `Cortesia ${cfg.nome} até ${dataFim.toLocaleDateString('pt-BR')}`
-        ),
-        updatedAt: serverTimestamp(),
-      });
-      mostrarSucesso(
+      await executarAcaoValidada(
+        aluno,
+        {
+          acao: 'GRANT_CUSTOM_DATE',
+          planId,
+          dataFimIso: dataFim.toISOString(),
+          motivo,
+        },
+        {
+          status: 'active',
+          planId,
+          gatewayProvider: 'manual_admin',
+          accessUntil: Timestamp.fromDate(dataFim),
+          lastPaymentAt: serverTimestamp(),
+          notes: sanitizarNotaAdmin(
+            motivo || `Cortesia ${cfg.nome} até ${dataFim.toLocaleDateString('pt-BR')}`
+          ),
+        },
         `Plano ${cfg.nome} liberado para ${aluno.email} até ${dataFim.toLocaleDateString('pt-BR')}.`
       );
-      await carregarDados();
     } catch {
       setErro('Falha ao atualizar assinatura do aluno.');
     } finally {
@@ -461,29 +706,29 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({ aberto, aoFechar }) => {
           ? 'Acesso permanente (cortesia admin — recorrência Stripe cancelada)'
           : 'Acesso permanente (cortesia admin — sem recorrência ativa)'
       ),
-      updatedAt: serverTimestamp(),
     };
 
+    const msg =
+      resStripe.qtdCanceladas > 0
+        ? `${aluno.email} agora tem acesso permanente e ${resStripe.qtdCanceladas} recorrência(s) Stripe foram canceladas.`
+        : `${aluno.email} agora tem acesso permanente gratuito.`;
+
     try {
-      await updateDoc(doc(db, 'subscriptions', aluno.uid), {
-        ...basePayload,
-        planId: 'vitalicio',
-      });
-      mostrarSucesso(
-        resStripe.qtdCanceladas > 0
-          ? `${aluno.email} agora tem acesso permanente e ${resStripe.qtdCanceladas} recorrência(s) Stripe foram canceladas.`
-          : `${aluno.email} agora tem acesso permanente gratuito.`
+      await executarAcaoValidada(
+        aluno,
+        { acao: 'GRANT_PERMANENT', qtdCanceladasStripe: resStripe.qtdCanceladas },
+        { ...basePayload, planId: 'vitalicio' },
+        msg
       );
-      await carregarDados();
     } catch (err) {
       if (ehErroDePermissaoFirestore(err)) {
         try {
-          await updateDoc(doc(db, 'subscriptions', aluno.uid), {
-            ...basePayload,
-            planId: 'anual',
-          });
-          mostrarSucesso(`${aluno.email} agora tem acesso permanente gratuito.`);
-          await carregarDados();
+          await executarAcaoValidada(
+            aluno,
+            { acao: 'GRANT_PERMANENT', qtdCanceladasStripe: resStripe.qtdCanceladas },
+            { ...basePayload, planId: 'anual' },
+            `${aluno.email} agora tem acesso permanente gratuito.`
+          );
           return;
         } catch {
           setErro('Falha ao conceder acesso permanente gratuito.');
@@ -508,21 +753,21 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({ aberto, aoFechar }) => {
         setErro(resStripe.erro);
         return;
       }
-      await updateDoc(doc(db, 'subscriptions', aluno.uid), {
-        gatewaySubscriptionId: '',
-        notes: sanitizarNotaAdmin(
-          resStripe.qtdCanceladas > 0
-            ? `Recorrência Stripe cancelada (${resStripe.qtdCanceladas}) mantendo prazo atual`
-            : 'Verificação Stripe sem recorrência ativa'
-        ),
-        updatedAt: serverTimestamp(),
-      });
-      mostrarSucesso(
+      await executarAcaoValidada(
+        aluno,
+        { acao: 'CANCEL_STRIPE', qtdCanceladasStripe: resStripe.qtdCanceladas },
+        {
+          gatewaySubscriptionId: '',
+          notes: sanitizarNotaAdmin(
+            resStripe.qtdCanceladas > 0
+              ? `Recorrência Stripe cancelada (${resStripe.qtdCanceladas}) mantendo prazo atual`
+              : 'Verificação Stripe sem recorrência ativa'
+          ),
+        },
         resStripe.qtdCanceladas > 0
           ? `${resStripe.qtdCanceladas} assinatura(s) recorrente(s) cancelada(s) na Stripe para ${aluno.email}.`
           : `Nenhuma recorrência ativa encontrada na Stripe para ${aluno.email}.`
       );
-      await carregarDados();
     } catch {
       setErro('Falha ao cancelar recorrência na Stripe.');
     } finally {
@@ -537,14 +782,16 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({ aberto, aoFechar }) => {
     setErro(null);
     setSucesso(null);
     try {
-      await updateDoc(doc(db, 'subscriptions', aluno.uid), {
-        status: 'expired',
-        accessUntil: Timestamp.fromDate(new Date(Date.now() - 1000)),
-        notes: sanitizarNotaAdmin('Acesso bloqueado manualmente pelo admin'),
-        updatedAt: serverTimestamp(),
-      });
-      mostrarSucesso(`Acesso bloqueado para ${aluno.email}.`);
-      await carregarDados();
+      await executarAcaoValidada(
+        aluno,
+        { acao: 'BLOCK_ACCESS' },
+        {
+          status: 'expired',
+          accessUntil: Timestamp.fromDate(new Date(Date.now() - 1000)),
+          notes: sanitizarNotaAdmin('Acesso bloqueado manualmente pelo admin'),
+        },
+        `Acesso bloqueado para ${aluno.email}.`
+      );
     } catch {
       setErro('Falha ao bloquear acesso do aluno.');
     } finally {
@@ -591,6 +838,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({ aberto, aoFechar }) => {
     { id: 'assinantes', rotulo: 'Assinantes', contador: metricas.totalAlunos },
     { id: 'alertas', rotulo: 'Alertas e retenção', contador: totalAlertas },
     { id: 'cobranca', rotulo: 'Cobrança' },
+    { id: 'auditoria', rotulo: 'Auditoria', contador: auditLogs.length },
   ];
 
   return (
@@ -624,11 +872,12 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({ aberto, aoFechar }) => {
             onClick={() => {
               void carregarDados();
               void consultarBillingStatus();
+              void carregarAuditoria();
             }}
-            disabled={carregando}
+            disabled={carregando || carregandoAuditoria}
             className="px-3 py-1.5 rounded-lg border border-slate-300 dark:border-[#23232c] bg-white dark:bg-[#101016] hover:bg-slate-50 dark:hover:bg-[#1a1a22] text-xs font-medium text-slate-700 dark:text-[#cfcfd8] inline-flex items-center gap-1.5 whitespace-nowrap shrink-0 cursor-pointer disabled:opacity-50"
           >
-            <RefreshCw className={`w-3.5 h-3.5 ${carregando ? 'animate-spin' : ''}`} />
+            <RefreshCw className={`w-3.5 h-3.5 ${carregando || carregandoAuditoria ? 'animate-spin' : ''}`} />
             <span className="hidden sm:inline">Atualizar</span>
           </button>
           <button
@@ -645,8 +894,8 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({ aberto, aoFechar }) => {
             onClick={aoFechar}
             className="px-3 py-1.5 rounded-lg bg-slate-900 dark:bg-orange-600 hover:bg-slate-800 dark:hover:bg-orange-500 text-white text-xs font-semibold inline-flex items-center gap-1.5 whitespace-nowrap shrink-0 cursor-pointer"
           >
-            <ArrowLeft className="w-3.5 h-3.5" />
-            <span>Voltar</span>
+            <BookOpen className="w-3.5 h-3.5" />
+            <span>Área de estudo</span>
           </button>
         </div>
       </header>
@@ -716,6 +965,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({ aberto, aoFechar }) => {
           {aba === 'visao' && (
             <AdminOverviewTab
               metricas={metricas}
+              serieMensal={serieMensal}
               carregando={carregando}
               onIrParaAssinantes={irParaAssinantes}
               onIrParaAlertas={irParaAlertas}
@@ -734,6 +984,11 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({ aberto, aoFechar }) => {
               carreirasDisponiveis={carreirasDisponiveis}
               regioesDisponiveis={regioesDisponiveis}
               carregando={carregando}
+              carregandoMais={carregandoMais}
+              temMais={temMaisRegistros}
+              onCarregarMais={() => {
+                void carregarProximoLote();
+              }}
               selecionadoUid={selecionadoUid}
               onSelecionarAluno={(a) => setSelecionadoUid(a.uid)}
             />
@@ -758,6 +1013,17 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({ aberto, aoFechar }) => {
               billingStatus={billingStatus}
               metricas={metricas}
               carregandoBilling={carregandoBilling}
+              onReverificar={() => {
+                void consultarBillingStatus();
+              }}
+            />
+          )}
+
+          {aba === 'auditoria' && (
+            <AdminAuditTab
+              logs={auditLogs}
+              carregando={carregandoAuditoria}
+              erro={erroAuditoria}
             />
           )}
         </div>

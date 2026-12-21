@@ -33,10 +33,9 @@ service cloud.firestore {
     }
 
     function isAdmin() {
-      return isSignedIn() && (
-        (request.auth.token.email == 'brennoaugusto2012@gmail.com' && request.auth.token.email_verified == true) ||
-        exists(/databases/$(database)/documents/admins/$(request.auth.uid))
-      );
+      return isSignedIn()
+        && request.auth.token.email == 'brennoaugusto2012@gmail.com'
+        && request.auth.token.email_verified == true;
     }
 
     function isValidEmail(val) {
@@ -103,7 +102,7 @@ service cloud.firestore {
 
     function isValidUserProgress(data, userId) {
       return data.keys().hasAll(['uid', 'concursoAtivoId', 'xpTotal', 'totalResolvidas', 'totalAcertos', 'tempoMedioSegundos', 'updatedAt'])
-        && data.keys().hasOnly(['uid', 'concursoAtivoId', 'xpTotal', 'totalResolvidas', 'totalAcertos', 'tempoMedioSegundos', 'resumoDiario', 'topicosEstudados', 'questoesFavoritas', 'artigosLidos', 'updatedAt', 'geracao'])
+        && data.keys().hasOnly(['uid', 'concursoAtivoId', 'xpTotal', 'totalResolvidas', 'totalAcertos', 'tempoMedioSegundos', 'resumoDiario', 'topicosEstudados', 'questoesFavoritas', 'artigosLidos', 'metaSemanalQuestoes', 'onboardingConcluido', 'licoesConcluidas', 'simuladosRecentes', 'updatedAt', 'geracao'])
         && (!('geracao' in data) || (data.geracao is string && data.geracao.size() <= 64))
         && data.uid == userId
         && isValidId(data.uid)
@@ -116,13 +115,32 @@ service cloud.firestore {
         && (!('topicosEstudados' in data) || (data.topicosEstudados is map && data.topicosEstudados.size() <= 600))
         && (!('questoesFavoritas' in data) || isBoundedStringList(data.questoesFavoritas, 300))
         && (!('artigosLidos' in data) || isBoundedStringList(data.artigosLidos, 500))
+        && (!('metaSemanalQuestoes' in data) || (data.metaSemanalQuestoes is number && data.metaSemanalQuestoes >= 10 && data.metaSemanalQuestoes <= 2000))
+        && (!('onboardingConcluido' in data) || data.onboardingConcluido is bool)
+        && (!('licoesConcluidas' in data) || isBoundedStringList(data.licoesConcluidas, 100))
+        && (!('simuladosRecentes' in data) || (data.simuladosRecentes is list && data.simuladosRecentes.size() <= 20))
         && data.updatedAt == request.time;
     }
 
-    // === Coleção: admins (sentinel somente-leitura pelo cliente) ===
-    match /admins/{adminId} {
-      allow get: if isSignedIn() && isValidId(adminId) && request.auth.uid == adminId;
-      allow list, create, update, delete: if false;
+    function isValidAdminAuditLog(data) {
+      return data.keys().hasAll(['acao', 'adminEmail', 'targetUid', 'targetEmail', 'resumo', 'origem', 'createdAt'])
+        && data.keys().hasOnly(['acao', 'adminEmail', 'targetUid', 'targetEmail', 'resumo', 'origem', 'detalhes', 'createdAt'])
+        && data.acao in ['EXTEND_DAYS', 'GRANT_PLAN', 'GRANT_CUSTOM_DATE', 'GRANT_PERMANENT', 'BLOCK_ACCESS', 'CANCEL_STRIPE', 'UPDATE_NOTE']
+        && isValidEmail(data.adminEmail)
+        && data.adminEmail.lower() == request.auth.token.email.lower()
+        && isValidId(data.targetUid)
+        && isValidEmail(data.targetEmail)
+        && data.resumo is string && data.resumo.size() >= 1 && data.resumo.size() <= 240
+        && data.origem in ['server_verified', 'server_firestore']
+        && (!('detalhes' in data) || (data.detalhes is map && data.detalhes.size() <= 10))
+        && data.createdAt == request.time;
+    }
+
+    // === Coleção: admin_audit_logs (imutável; leitura e criação exclusivas do admin verificado) ===
+    match /admin_audit_logs/{logId} {
+      allow get, list: if isAdmin();
+      allow create: if isAdmin() && isValidId(logId) && isValidAdminAuditLog(incoming());
+      allow update, delete: if false;
     }
 
     // === Coleção: users (PII isolada ao dono ou admin) ===
@@ -207,6 +225,10 @@ service cloud.firestore {
           'topicosEstudados',
           'questoesFavoritas',
           'artigosLidos',
+          'metaSemanalQuestoes',
+          'onboardingConcluido',
+          'licoesConcluidas',
+          'simuladosRecentes',
           'updatedAt'
         ]);
       allow delete: if isOwner(userId) || isAdmin();

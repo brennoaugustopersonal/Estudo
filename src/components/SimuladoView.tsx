@@ -15,6 +15,7 @@ import {
 import { sanitizarUrlExterna } from '../utils/urlSecurity';
 import { criarFiltroPerfilProva, montarSimuladoAdaptativo } from '../utils/adaptiveSimulado';
 import { calcularRaioXPosSimulado } from '../utils/simuladoQuestoesIntelligence';
+import { resumirCartaoResposta } from '../utils/simuladoCartao';
 import { RecortadorProvaPanel } from './RecortadorProvaPanel';
 import { CadernoLongoPlayer } from './CadernoLongoPlayer';
 import { Questao } from '../types';
@@ -125,6 +126,8 @@ export const SimuladoView: React.FC = () => {
   const [alternativasRiscadas, setAlternativasRiscadas] = useState<Record<string, string[]>>({});
   const [marcadasRevisao, setMarcadasRevisao] = useState<string[]>([]);
   const [modalConfirmacaoAberto, setModalConfirmacaoAberto] = useState(false);
+  const [filtroCartao, setFiltroCartao] = useState<'TODAS' | 'BRANCO' | 'REVISAR'>('TODAS');
+  const [confirmoPendencias, setConfirmoPendencias] = useState(false);
 
   // Estados de resultado
   const [finalizado, setFinalizado] = useState(false);
@@ -1535,58 +1538,103 @@ export const SimuladoView: React.FC = () => {
               )}
             </div>
 
-            <div className="bg-white border border-slate-200 rounded-xl p-4 shadow-xs space-y-3">
-              <div className="flex items-center justify-between text-xs">
-                <span className="font-semibold text-slate-900">Cartão de Respostas</span>
-                <span className="text-slate-500 font-mono tabular-nums text-[11px]">
-                  {totalRespondidas}/{totalQuestoes}
-                </span>
-              </div>
+            {(() => {
+              const resumoCartao = resumirCartaoResposta(
+                questoesEmExecucao,
+                respostas,
+                marcadasRevisao
+              );
+              const itensVisiveis =
+                filtroCartao === 'BRANCO'
+                  ? resumoCartao.itensEmBranco
+                  : filtroCartao === 'REVISAR'
+                    ? resumoCartao.itensMarcados
+                    : resumoCartao.itens;
 
-              <div className="grid grid-cols-5 gap-1.5 text-xs max-h-72 overflow-y-auto p-1">
-                {questoesEmExecucao.map((q, idx) => {
-                  const respondida = !!respostas[q.id];
-                  const marcada = marcadasRevisao.includes(q.id);
-                  const atual = idx === indiceAtual;
+              return (
+                <div className="bg-white dark:bg-[#0b0b0f] border border-slate-200 dark:border-[#1b1b22] rounded-xl p-4 shadow-xs space-y-3">
+                  <div className="flex items-center justify-between text-xs">
+                    <span className="font-semibold text-slate-900 dark:text-[#e6e6eb]">Cartão de Respostas</span>
+                    <span className="text-slate-500 dark:text-[#9898a6] font-mono tabular-nums text-[11px]">
+                      {resumoCartao.respondidas}/{resumoCartao.total}
+                    </span>
+                  </div>
 
-                  let estiloBotao = 'bg-slate-100 text-slate-600 hover:bg-slate-200';
-                  if (atual) {
-                    estiloBotao = 'ring-2 ring-slate-900 bg-slate-900 text-white font-bold';
-                  } else if (marcada) {
-                    estiloBotao = 'bg-amber-100 text-amber-900 border border-amber-300 font-bold';
-                  } else if (respondida) {
-                    estiloBotao = 'bg-emerald-100 text-emerald-800 border border-emerald-300 font-medium';
-                  }
+                  {/* Filtro rápido do cartão */}
+                  <div className="grid grid-cols-3 gap-1 p-0.5 rounded-lg bg-slate-100 dark:bg-[#14141c] text-[11px]">
+                    {([
+                      { id: 'TODAS', rotulo: 'Todas' },
+                      { id: 'BRANCO', rotulo: `Branco (${resumoCartao.emBranco})` },
+                      { id: 'REVISAR', rotulo: `Revisar (${resumoCartao.marcadas})` },
+                    ] as const).map((f) => (
+                      <button
+                        key={f.id}
+                        type="button"
+                        onClick={() => setFiltroCartao(f.id)}
+                        className={`py-1.5 rounded-md font-medium cursor-pointer transition-colors ${
+                          filtroCartao === f.id
+                            ? 'bg-white dark:bg-[#22222d] text-slate-900 dark:text-[#e6e6eb] shadow-xs'
+                            : 'text-slate-500 dark:text-[#9898a6] hover:text-slate-800 dark:hover:text-[#e6e6eb]'
+                        }`}
+                      >
+                        {f.rotulo}
+                      </button>
+                    ))}
+                  </div>
 
-                  return (
-                    <button
-                      key={q.id}
-                      type="button"
-                      onClick={() => setIndiceAtual(idx)}
-                      className={`h-8 rounded text-xs font-mono transition-all flex items-center justify-center relative cursor-pointer ${estiloBotao}`}
-                      title={`Item ${idx + 1}${respondida ? ` (${respostas[q.id]})` : ' (Em branco)'}`}
-                    >
-                      <span>{idx + 1}</span>
-                    </button>
-                  );
-                })}
-              </div>
+                  {itensVisiveis.length === 0 ? (
+                    <div className="py-5 text-center text-[11px] text-slate-500 dark:text-[#848494]">
+                      {filtroCartao === 'BRANCO'
+                        ? 'Todas as questões foram respondidas.'
+                        : 'Nenhuma questão marcada para revisão.'}
+                    </div>
+                  ) : (
+                    <div className="grid grid-cols-5 gap-1.5 text-xs max-h-72 overflow-y-auto p-1">
+                      {itensVisiveis.map((item) => {
+                        const atual = item.indice === indiceAtual;
 
-              <div className="pt-2 border-t border-slate-100 text-[11px] text-slate-500 space-y-1">
-                <div className="flex items-center justify-between">
-                  <span>Respondidas</span>
-                  <strong className="text-slate-900 font-mono tabular-nums">{totalRespondidas}</strong>
+                        let estiloBotao =
+                          'bg-slate-100 dark:bg-[#16161f] text-slate-600 dark:text-[#a8a8b5] hover:bg-slate-200 dark:hover:bg-[#22222e]';
+                        if (atual) {
+                          estiloBotao = 'ring-2 ring-slate-900 dark:ring-orange-500 bg-slate-900 dark:bg-orange-600 text-white font-bold';
+                        } else if (item.marcada) {
+                          estiloBotao = 'bg-amber-100 dark:bg-amber-950/50 text-amber-900 dark:text-amber-300 border border-amber-300 dark:border-amber-700 font-bold';
+                        } else if (item.respondida) {
+                          estiloBotao = 'bg-emerald-100 dark:bg-emerald-950/50 text-emerald-800 dark:text-emerald-300 border border-emerald-300 dark:border-emerald-800 font-medium';
+                        }
+
+                        return (
+                          <button
+                            key={item.id}
+                            type="button"
+                            onClick={() => setIndiceAtual(item.indice)}
+                            className={`h-9 min-w-[36px] rounded text-xs font-mono tabular-nums transition-all flex items-center justify-center relative cursor-pointer ${estiloBotao}`}
+                            title={`Item ${item.numero}${item.respondida ? ` (${respostas[item.id]})` : ' (Em branco)'}${item.marcada ? ' · Revisar' : ''}`}
+                          >
+                            <span>{item.numero}</span>
+                          </button>
+                        );
+                      })}
+                    </div>
+                  )}
+
+                  <div className="pt-2 border-t border-slate-100 dark:border-[#1b1b22] text-[11px] text-slate-500 dark:text-[#9898a6] space-y-1">
+                    <div className="flex items-center justify-between">
+                      <span>Respondidas</span>
+                      <strong className="text-slate-900 dark:text-[#e6e6eb] font-mono tabular-nums">{resumoCartao.respondidas}</strong>
+                    </div>
+                    <div className="flex items-center justify-between">
+                      <span>Para Revisar</span>
+                      <strong className="text-amber-800 dark:text-amber-400 font-mono tabular-nums">{resumoCartao.marcadas}</strong>
+                    </div>
+                    <div className="flex items-center justify-between">
+                      <span>Em Branco</span>
+                      <strong className="text-slate-600 dark:text-[#b4b4c0] font-mono tabular-nums">{resumoCartao.emBranco}</strong>
+                    </div>
+                  </div>
                 </div>
-                <div className="flex items-center justify-between">
-                  <span>Para Revisar</span>
-                  <strong className="text-amber-800 font-mono tabular-nums">{totalMarcadas}</strong>
-                </div>
-                <div className="flex items-center justify-between">
-                  <span>Em Branco</span>
-                  <strong className="text-slate-600 font-mono tabular-nums">{totalEmBranco}</strong>
-                </div>
-              </div>
-            </div>
+              );
+            })()}
 
             {fatorPenalidadeCustom > 0 && (
               <div className="bg-amber-50 border border-amber-200 rounded-xl p-3 text-[11px] text-amber-800 space-y-1">
@@ -1599,60 +1647,139 @@ export const SimuladoView: React.FC = () => {
             )}
           </div>
 
-          {/* Modal de Confirmação de Entrega */}
-          {modalConfirmacaoAberto && (
-            <div className="fixed inset-0 z-50 bg-slate-900/40 backdrop-blur-xs flex items-center justify-center p-4">
-              <div
-                role="dialog"
-                aria-modal="true"
-                aria-labelledby="titulo-confirmar-entrega"
-                className="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-slate-200 space-y-5"
-              >
-                <div className="space-y-1.5">
-                  <h3 id="titulo-confirmar-entrega" className="text-base font-bold text-slate-900">
-                    Confirmar Entrega do Caderno?
-                  </h3>
-                  <p className="text-xs text-slate-600">
-                    Revise suas respostas antes de finalizar:
-                  </p>
-                </div>
+          {/* Modal de Conferência e Confirmação de Entrega */}
+          {modalConfirmacaoAberto && (() => {
+            const resumoModal = resumirCartaoResposta(
+              questoesEmExecucao,
+              respostas,
+              marcadasRevisao
+            );
+            const temPendencias = resumoModal.emBranco > 0 || resumoModal.marcadas > 0;
+            const irParaItem = (indice: number) => {
+              setIndiceAtual(indice);
+              setModalConfirmacaoAberto(false);
+              setConfirmoPendencias(false);
+            };
+            return (
+              <div className="fixed inset-0 z-50 bg-slate-900/50 dark:bg-black/75 backdrop-blur-xs flex items-center justify-center p-4">
+                <div
+                  role="dialog"
+                  aria-modal="true"
+                  aria-labelledby="titulo-confirmar-entrega"
+                  className="bg-white dark:bg-[#0e0e14] text-slate-900 dark:text-[#e6e6eb] rounded-2xl max-w-lg w-full p-6 shadow-2xl border border-slate-200 dark:border-[#242430] space-y-4 max-h-[90vh] overflow-y-auto"
+                >
+                  <div className="space-y-1">
+                    <h3 id="titulo-confirmar-entrega" className="text-base font-bold">
+                      Conferência final antes de entregar
+                    </h3>
+                    <p className="text-xs text-slate-600 dark:text-[#9898a6]">
+                      Verifique o cartão-resposta abaixo ou clique em qualquer item pendente para revisá-lo antes da correção.
+                    </p>
+                  </div>
 
-                <div className="bg-slate-50 p-4 rounded-xl border border-slate-200 text-xs space-y-2 font-mono">
-                  <div className="flex justify-between">
-                    <span className="text-slate-600 font-sans">Itens Respondidos:</span>
-                    <strong className="text-emerald-700">{totalRespondidas} de {totalQuestoes}</strong>
+                  <div className="grid grid-cols-3 gap-2 text-center">
+                    <div className="rounded-xl border border-emerald-200 dark:border-emerald-900/60 bg-emerald-50/70 dark:bg-emerald-950/30 p-3">
+                      <div className="text-xl font-bold font-mono tabular-nums text-emerald-700 dark:text-emerald-400">
+                        {resumoModal.respondidas}
+                      </div>
+                      <div className="text-[11px] text-emerald-800/80 dark:text-emerald-300/80">Respondidas</div>
+                    </div>
+                    <div className="rounded-xl border border-slate-200 dark:border-[#23232e] bg-slate-50 dark:bg-[#14141c] p-3">
+                      <div className="text-xl font-bold font-mono tabular-nums text-slate-800 dark:text-[#e6e6eb]">
+                        {resumoModal.emBranco}
+                      </div>
+                      <div className="text-[11px] text-slate-600 dark:text-[#9898a6]">Em branco</div>
+                    </div>
+                    <div className="rounded-xl border border-amber-200 dark:border-amber-900/60 bg-amber-50/70 dark:bg-amber-950/30 p-3">
+                      <div className="text-xl font-bold font-mono tabular-nums text-amber-700 dark:text-amber-400">
+                        {resumoModal.marcadas}
+                      </div>
+                      <div className="text-[11px] text-amber-800/80 dark:text-amber-300/80">Para revisar</div>
+                    </div>
                   </div>
-                  <div className="flex justify-between">
-                    <span className="text-slate-600 font-sans">Itens em Branco:</span>
-                    <strong className="text-slate-700">{totalEmBranco}</strong>
-                  </div>
-                  {totalMarcadas > 0 && (
-                    <div className="flex justify-between">
-                      <span className="text-slate-600 font-sans">Marcados para Revisão:</span>
-                      <strong className="text-amber-700">{totalMarcadas} pendentes</strong>
+
+                  {resumoModal.itensMarcados.length > 0 && (
+                    <div className="space-y-1.5">
+                      <div className="text-[11px] font-semibold text-amber-800 dark:text-amber-400">
+                        Ir para itens marcados para revisão:
+                      </div>
+                      <div className="flex flex-wrap gap-1.5">
+                        {resumoModal.itensMarcados.map((item) => (
+                          <button
+                            key={item.id}
+                            type="button"
+                            onClick={() => irParaItem(item.indice)}
+                            className="h-8 min-w-[36px] px-2 rounded-lg border border-amber-300 dark:border-amber-700 bg-amber-50 dark:bg-amber-950/40 text-amber-900 dark:text-amber-300 text-xs font-mono tabular-nums font-bold cursor-pointer hover:bg-amber-100"
+                          >
+                            #{item.numero}
+                          </button>
+                        ))}
+                      </div>
                     </div>
                   )}
-                </div>
 
-                <div className="flex items-center justify-end gap-2 pt-2">
-                  <button
-                    type="button"
-                    onClick={() => setModalConfirmacaoAberto(false)}
-                    className="px-3.5 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-100 rounded-lg transition-colors cursor-pointer"
-                  >
-                    Voltar à Prova
-                  </button>
-                  <button
-                    type="button"
-                    onClick={handleFinalizarSimuladoDirect}
-                    className="px-4 py-2 text-xs font-bold text-white bg-slate-900 hover:bg-slate-800 rounded-lg transition-colors cursor-pointer"
-                  >
-                    Confirmar e Submeter
-                  </button>
+                  {resumoModal.itensEmBranco.length > 0 && (
+                    <div className="space-y-1.5">
+                      <div className="text-[11px] font-semibold text-slate-700 dark:text-[#b4b4c0]">
+                        Ir para itens em branco:
+                      </div>
+                      <div className="flex flex-wrap gap-1.5 max-h-28 overflow-y-auto">
+                        {resumoModal.itensEmBranco.map((item) => (
+                          <button
+                            key={item.id}
+                            type="button"
+                            onClick={() => irParaItem(item.indice)}
+                            className="h-8 min-w-[36px] px-2 rounded-lg border border-slate-300 dark:border-[#2a2a38] bg-slate-50 dark:bg-[#14141c] text-slate-800 dark:text-[#e6e6eb] text-xs font-mono tabular-nums cursor-pointer hover:bg-slate-200 dark:hover:bg-[#1f1f2c]"
+                          >
+                            #{item.numero}
+                          </button>
+                        ))}
+                      </div>
+                    </div>
+                  )}
+
+                  {temPendencias && (
+                    <label className="flex items-start gap-2.5 p-3 rounded-xl border border-slate-200 dark:border-[#23232e] bg-slate-50/70 dark:bg-[#12121a] text-xs text-slate-700 dark:text-[#cfcfd8] cursor-pointer">
+                      <input
+                        type="checkbox"
+                        checked={confirmoPendencias}
+                        onChange={(e) => setConfirmoPendencias(e.target.checked)}
+                        className="mt-0.5 accent-orange-600"
+                      />
+                      <span>
+                        Confirmo que desejo entregar o simulado mesmo com{' '}
+                        {resumoModal.emBranco} item(ns) em branco e {resumoModal.marcadas} marcado(s) para revisão.
+                      </span>
+                    </label>
+                  )}
+
+                  <div className="flex items-center justify-end gap-2 pt-2">
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setModalConfirmacaoAberto(false);
+                        setConfirmoPendencias(false);
+                      }}
+                      className="px-3.5 py-2.5 text-xs font-semibold text-slate-700 dark:text-[#cfcfd8] hover:bg-slate-100 dark:hover:bg-[#1a1a24] rounded-lg transition-colors cursor-pointer min-h-[42px]"
+                    >
+                      Voltar à prova
+                    </button>
+                    <button
+                      type="button"
+                      disabled={temPendencias && !confirmoPendencias}
+                      onClick={() => {
+                        setConfirmoPendencias(false);
+                        handleFinalizarSimuladoDirect();
+                      }}
+                      className="px-4 py-2.5 text-xs font-bold text-white bg-slate-900 dark:bg-orange-600 hover:bg-slate-800 dark:hover:bg-orange-500 rounded-lg transition-colors cursor-pointer min-h-[42px] disabled:opacity-45 disabled:cursor-not-allowed"
+                    >
+                      Confirmar e entregar
+                    </button>
+                  </div>
                 </div>
               </div>
-            </div>
-          )}
+            );
+          })()}
         </div>
       ) : (
         /* BOLETIM DE DESEMPENHO OFICIAL (PÓS-PROVA) */

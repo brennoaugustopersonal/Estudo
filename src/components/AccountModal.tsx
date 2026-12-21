@@ -300,7 +300,7 @@ export const AccountModal: React.FC<AccountModalProps> = ({
                 className="w-full py-2.5 px-4 rounded-xl bg-slate-900 hover:bg-slate-800 dark:bg-orange-600 dark:hover:bg-orange-500 text-white text-xs font-bold inline-flex items-center justify-center gap-2 cursor-pointer"
               >
                 <Users className="w-4 h-4" />
-                <span>Abrir Área do Admin</span>
+                <span>Voltar ao Painel Admin</span>
               </button>
             )}
 

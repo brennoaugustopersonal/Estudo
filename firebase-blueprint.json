@@ -156,18 +156,87 @@
         "artigosLidos": {
           "type": "array"
         },
+        "metaSemanalQuestoes": {
+          "type": "number",
+          "description": "Meta semanal de questões definida no onboarding ou painel (10 a 2000)."
+        },
+        "onboardingConcluido": {
+          "type": "boolean",
+          "description": "Indica se o aluno já concluiu ou pulou a configuração inicial."
+        },
+        "licoesConcluidas": {
+          "type": "array",
+          "description": "IDs das lições/aulas concluídas (máx. 100)."
+        },
+        "simuladosRecentes": {
+          "type": "array",
+          "description": "Resumo compacto dos últimos 20 simulados concluídos (id, titulo, acertos, total, dataIso)."
+        },
         "updatedAt": {
           "type": "string",
           "format": "date-time"
         }
       },
       "required": ["uid", "concursoAtivoId", "xpTotal", "totalResolvidas", "totalAcertos", "tempoMedioSegundos", "updatedAt"]
+    },
+    "AdminAuditLog": {
+      "title": "AdminAuditLog",
+      "description": "Registro imutável de auditoria das ações administrativas executadas pelo administrador verificado.",
+      "type": "object",
+      "properties": {
+        "acao": {
+          "type": "string",
+          "enum": [
+            "EXTEND_DAYS",
+            "GRANT_PLAN",
+            "GRANT_CUSTOM_DATE",
+            "GRANT_PERMANENT",
+            "BLOCK_ACCESS",
+            "CANCEL_STRIPE",
+            "UPDATE_NOTE"
+          ]
+        },
+        "adminEmail": {
+          "type": "string",
+          "format": "email",
+          "maxLength": 160
+        },
+        "targetUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "targetEmail": {
+          "type": "string",
+          "format": "email",
+          "maxLength": 160
+        },
+        "resumo": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 240
+        },
+        "origem": {
+          "type": "string",
+          "enum": ["server_verified", "server_firestore"]
+        },
+        "detalhes": {
+          "type": "object",
+          "description": "Metadados enxutos da ação sem segredos (ex.: dias, planId, accessUntilIso)."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["acao", "adminEmail", "targetUid", "targetEmail", "resumo", "origem", "createdAt"]
     }
   },
   "firestore": {
     "/users/{userId}": {
       "schema": { "$ref": "UserProfile" },
-      "description": "Perfis privados dos usuários (acessível apenas ao dono ou admin)."
+      "description": "Perfis privados dos usuários (acessível apenas ao dono ou admin verificado)."
     },
     "/subscriptions/{userId}": {
       "schema": { "$ref": "Subscription" },
@@ -176,6 +245,10 @@
     "/progress/{userId}": {
       "schema": { "$ref": "UserProgress" },
       "description": "Progresso sincronizado de estudos (XP, métricas diárias, favoritos e artigos lidos)."
+    },
+    "/admin_audit_logs/{logId}": {
+      "schema": { "$ref": "AdminAuditLog" },
+      "description": "Trilha imutável de auditoria das ações administrativas (somente leitura/criação pelo admin verificado; edição e exclusão bloqueadas)."
     }
   }
 }

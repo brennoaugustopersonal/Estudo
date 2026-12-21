@@ -239,12 +239,12 @@ export const TopBar: React.FC<TopBarProps> = ({
               <button
                 type="button"
                 onClick={aoAbrirAdmin}
-                title="Abrir Área do Admin (Gestão de alunos e assinaturas)"
-                aria-label="Abrir Área do Admin"
+                title="Voltar para o Painel Admin (/admin)"
+                aria-label="Voltar ao Painel Admin"
                 className="inline-flex shrink-0 justify-center items-center gap-1.5 px-2.5 py-1.5 text-xs font-bold text-amber-900 dark:text-amber-300 bg-amber-100 dark:bg-amber-950/60 hover:bg-amber-200 dark:hover:bg-amber-900/60 border border-amber-300 dark:border-amber-800/70 rounded-lg transition-colors whitespace-nowrap cursor-pointer"
               >
                 <ShieldCheck className="w-3.5 h-3.5 shrink-0" />
-                <span className="hidden min-[1600px]:inline">Admin</span>
+                <span className="hidden min-[1500px]:inline">Voltar ao Admin</span>
               </button>
             )}
 
@@ -404,7 +404,7 @@ export const TopBar: React.FC<TopBarProps> = ({
                   className="w-full inline-flex items-center justify-center gap-2 px-3 py-2.5 rounded-xl text-xs font-bold border border-amber-300 dark:border-amber-800/70 bg-amber-100 dark:bg-amber-950/60 text-amber-900 dark:text-amber-300 cursor-pointer"
                 >
                   <ShieldCheck className="w-4 h-4" />
-                  <span>Área do Admin</span>
+                  <span>Voltar ao Admin</span>
                 </button>
               )}
 

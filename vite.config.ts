@@ -170,6 +170,7 @@ export default defineConfig(async () => {
               }
               if (id.includes('firebase')) return 'vendor-firebase';
               if (id.includes('lucide-react')) return 'vendor-icons';
+              if (id.includes('recharts') || id.includes('d3-')) return 'vendor-charts';
             }
             return undefined;
           },
