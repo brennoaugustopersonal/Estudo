@@ -345,7 +345,7 @@ export const TeoriaCompletaView: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => setTermoBusca('')}
-                  className="text-indigo-700 hover:underline font-medium cursor-pointer"
+                  className="inline-block py-1 text-indigo-700 hover:underline font-medium cursor-pointer"
                 >
                   Limpar
                 </button>
@@ -583,7 +583,7 @@ export const TeoriaCompletaView: React.FC = () => {
                 <a
                   key={i}
                   href={`#secao-aula-${i}`}
-                  className="text-indigo-700 hover:underline font-medium"
+                  className="inline-block py-1 text-indigo-700 hover:underline font-medium"
                 >
                   {sec.titulo}
                 </a>
@@ -593,13 +593,13 @@ export const TeoriaCompletaView: React.FC = () => {
                   Esquemas & Mnemônicos
                 </a>
               )}
-              <a href="#caso-aplicado" className="text-indigo-700 hover:underline font-medium">
+              <a href="#caso-aplicado" className="inline-block py-1 text-indigo-700 hover:underline font-medium">
                 Caso Aplicado
               </a>
-              <a href="#dicas-taticas" className="text-indigo-700 hover:underline font-medium">
+              <a href="#dicas-taticas" className="inline-block py-1 text-indigo-700 hover:underline font-medium">
                 Dicas & Pegadinhas
               </a>
-              <a href="#mini-check" className="text-indigo-700 hover:underline font-medium">
+              <a href="#mini-check" className="inline-block py-1 text-indigo-700 hover:underline font-medium">
                 Mini-Check ({topicoAtual.miniQuizFixacao.length})
               </a>
               <button
@@ -691,12 +691,17 @@ export const TeoriaCompletaView: React.FC = () => {
                           }
                           title={ESTILOS_GRIFO[cor].label}
                           aria-label={`Grifar seção: ${ESTILOS_GRIFO[cor].label}`}
-                          className={`w-3.5 h-3.5 rounded-full transition-transform cursor-pointer ${ESTILOS_GRIFO[cor].swatch} ${
-                            cor === corAtual
-                              ? 'ring-2 ring-offset-1 ring-slate-900 dark:ring-white scale-110'
-                              : 'opacity-75 hover:opacity-100'
-                          }`}
-                        />
+                          className="w-6 h-6 inline-flex items-center justify-center rounded-full cursor-pointer"
+                        >
+                          <span
+                            aria-hidden="true"
+                            className={`w-3.5 h-3.5 rounded-full transition-transform ${ESTILOS_GRIFO[cor].swatch} ${
+                              cor === corAtual
+                                ? 'ring-2 ring-offset-1 ring-slate-900 dark:ring-white scale-110'
+                                : 'opacity-75 hover:opacity-100'
+                            }`}
+                          />
+                        </button>
                       ))}
                     </div>
                   </div>

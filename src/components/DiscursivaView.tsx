@@ -326,9 +326,9 @@ const LaboratorioDiscursiva: React.FC = () => {
               {casoAtual.contextoCasoPratico}
             </div>
 
-            <div className="bg-orange-600 text-white p-4 rounded-lg text-xs space-y-1.5">
-              <strong className="text-amber-400 block font-semibold">Comando da Prova:</strong>
-              <p className="whitespace-pre-line leading-relaxed text-slate-200 font-sans">
+            <div className="bg-orange-700 text-white p-4 rounded-lg text-xs space-y-1.5">
+              <strong className="text-amber-100 block font-semibold">Comando da Prova:</strong>
+              <p className="whitespace-pre-line leading-relaxed text-white font-sans">
                 {casoAtual.perguntaComando}
               </p>
             </div>

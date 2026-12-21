@@ -107,7 +107,7 @@ export const AdminSubscribersTable: React.FC<AdminSubscribersTableProps> = ({
                 }`}
               >
                 <span>{op.rotulo}</span>
-                <span className="font-mono tabular-nums text-[11px] opacity-75">{op.qtd}</span>
+                <span className="font-mono tabular-nums text-[11px] text-slate-500 dark:text-[#9898a6]">{op.qtd}</span>
               </button>
             );
           })}

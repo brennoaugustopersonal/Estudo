@@ -11,11 +11,11 @@ function runStep(title, cmd) {
   execSync(cmd, { stdio: 'inherit' });
 }
 
-runStep('1/7 Typecheck (tsc --noEmit)', 'npm run lint');
-runStep('2/7 Suíte Completa de Testes (Unidade + Conteúdo + Segurança)', 'npm test');
-runStep('3/7 Build de Produção + PWA', 'npm run build');
+runStep('1/8 Typecheck (tsc --noEmit)', 'npm run lint');
+runStep('2/8 Suíte Completa de Testes (Unidade + Conteúdo + Segurança)', 'npm test');
+runStep('3/8 Build de Produção + PWA', 'npm run build');
 
-console.log('\n[GAUNTLET] 4/7 Verificando Orçamento de Bundle Inicial...');
+console.log('\n[GAUNTLET] 4/8 Verificando Orçamento de Bundle Inicial...');
 const distDir = path.resolve(process.cwd(), 'dist');
 const indexHtml = fs.readFileSync(path.join(distDir, 'index.html'), 'utf8');
 
@@ -56,7 +56,7 @@ if (totalGzipKb > MAX_INITIAL_GZIP_KB) {
   process.exit(1);
 }
 
-console.log('\n[GAUNTLET] 5/7 Verificando integridade de imports do server.ts no Dockerfile...');
+console.log('\n[GAUNTLET] 5/8 Verificando integridade de imports do server.ts no Dockerfile...');
 const serverSrc = fs.readFileSync(path.resolve(process.cwd(), 'server.ts'), 'utf8');
 const dockerfileSrc = fs.readFileSync(path.resolve(process.cwd(), 'Dockerfile'), 'utf8');
 const serverImports = [...serverSrc.matchAll(/from\s+['"]\.\/(src\/[^'"]+)['"]/g)].map((m) => m[1]);
@@ -85,7 +85,7 @@ while (pendentes.length) {
 }
 console.log(`  - ${verificados.size} arquivo(s) locais usados por server.ts verificados no Dockerfile.`);
 
-console.log('\n[GAUNTLET] 6/7 Verificando SEO, PWA e assets estáticos de produção...');
+console.log('\n[GAUNTLET] 6/8 Verificando SEO, PWA e assets estáticos de produção...');
 const robotsPath = path.join(distDir, 'robots.txt');
 if (!fs.existsSync(robotsPath)) {
   console.error('[GAUNTLET FAIL] dist/robots.txt ausente!');
@@ -97,7 +97,7 @@ if (!indexHtml.includes('property="og:image" content="https://') || !indexHtml.i
 }
 console.log('  - dist/robots.txt, og:image e apple-mobile-web-app-title verificados.');
 
-console.log('\n[GAUNTLET] 7/7 Verificando isolamento MetaConcursos e higiene do package.json...');
+console.log('\n[GAUNTLET] 7/8 Verificando isolamento MetaConcursos e higiene do package.json...');
 const pkgJson = JSON.parse(fs.readFileSync(path.join(process.cwd(), 'package.json'), 'utf8'));
 if (pkgJson.dependencies?.motion) {
   console.error('[GAUNTLET FAIL] Dependência não utilizada "motion" encontrada em package.json!');
@@ -109,4 +109,9 @@ if (/brennofit/i.test(indexHtml)) {
 }
 console.log('  - Isolamento MetaConcursos e higiene de dependências verificados.');
 
-console.log('\n[GAUNTLET PASS] Todas as 7 barreiras (Lint, Testes, Build, Orçamento de Bundle, Dockerfile, SEO/PWA e Isolamento/Higiene) passaram com 0 falhas!');
+runStep(
+  '8/8 Auditoria de Conteúdo (gabaritos, texto de modelo na teoria, legislação desatualizada)',
+  'npx tsx scripts/auditoria-conteudo.ts --estrito'
+);
+
+console.log('\n[GAUNTLET PASS] Todas as 8 barreiras (Lint, Testes, Build, Orçamento de Bundle, Dockerfile, SEO/PWA, Isolamento/Higiene e Auditoria de Conteúdo) passaram com 0 falhas!');

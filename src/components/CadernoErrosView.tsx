@@ -284,6 +284,7 @@ export const CadernoErrosView: React.FC = () => {
             <span className="text-slate-500 text-[11px] font-semibold dark:text-[#9898a6]">Matéria:</span>
             <select
               value={filtroDisciplina}
+              aria-label="Filtrar por matéria"
               onChange={(e) => setFiltroDisciplina(e.target.value)}
               className="px-2.5 py-1.5 text-xs rounded-lg border border-slate-300 bg-white text-slate-800 dark:border-[#23232c] dark:bg-[#0b0b0f] dark:text-[#dcdce4]"
             >
@@ -301,6 +302,7 @@ export const CadernoErrosView: React.FC = () => {
             <span className="text-slate-500 text-[11px] font-semibold dark:text-[#9898a6]">Causa:</span>
             <select
               value={filtroCausa}
+              aria-label="Filtrar por causa do erro"
               onChange={(e) => setFiltroCausa(e.target.value)}
               className="px-2.5 py-1.5 text-xs rounded-lg border border-slate-300 bg-white text-slate-800 dark:border-[#23232c] dark:bg-[#0b0b0f] dark:text-[#dcdce4]"
             >

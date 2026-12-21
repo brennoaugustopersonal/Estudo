@@ -780,7 +780,7 @@ export const PerformanceDashboard: React.FC = () => {
                           : 'bg-slate-50 dark:bg-[#101016] text-slate-500 dark:text-[#848494] border-slate-200 dark:border-[#1e1e28]'
                       }`}
                     >
-                      <div className="font-mono tabular-nums opacity-75">#{patente.nivel}</div>
+                      <div className="font-mono tabular-nums">#{patente.nivel}</div>
                       <div className="truncate">{patente.titulo}</div>
                     </div>
                   );

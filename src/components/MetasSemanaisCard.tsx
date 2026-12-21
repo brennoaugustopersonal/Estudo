@@ -304,7 +304,7 @@ export const MetasSemanaisCard: React.FC = () => {
                     ? 'bg-emerald-50/50 border-emerald-300 dark:bg-emerald-500/12 dark:border-emerald-500/35'
                     : teveAtividade
                     ? 'bg-slate-50 border-slate-200 dark:bg-[#101016] dark:border-[#1b1b22]'
-                    : 'bg-white border-slate-100 opacity-70 dark:bg-[#0b0b0f] dark:border-[#1b1b22]'
+                    : 'bg-white border-dashed border-slate-200 dark:bg-[#0b0b0f] dark:border-[#23232c]'
                 }`}
               >
                 <div className="flex items-center gap-1">

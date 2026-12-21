@@ -215,7 +215,7 @@
 .dark .bg-indigo-700:not([class*="dark:bg-"]),
 .dark .bg-purple-600:not([class*="dark:bg-"]),
 .dark .bg-purple-700:not([class*="dark:bg-"]) {
-  background-color: #ea580c;
+  background-color: #c2410c;
   color: #ffffff;
 }
 
@@ -819,5 +819,34 @@ button.bg-orange-600.text-white:hover {
   *::after {
     transition-duration: 0.01ms !important;
     animation-duration: 0.01ms !important;
+  }
+}
+
+/* ------------------------------------------------------------------
+   Contraste WCAG 2.1 AA (auditoria axe-core, dez/2026)
+   - Tema claro: cinzas de apoio (slate-400/500) e laranja como texto
+     ficavam abaixo de 4,5:1 sobre branco e cinza-claro.
+   - Botões laranja com texto branco: o laranja-600 dava 3,5:1; o 700
+     (laranja queimado da identidade) dá 5,2:1, e o hover escurece.
+   ------------------------------------------------------------------ */
+@layer utilities {
+  html:not(.dark) .text-slate-400 {
+    color: #5f6f86;
+  }
+  html:not(.dark) .text-slate-500 {
+    color: #526077;
+  }
+  html:not(.dark) .text-orange-600 {
+    color: var(--color-orange-700);
+  }
+  html:not(.dark) .bg-orange-600,
+  .dark .bg-orange-600:not([class*="dark:bg-"]),
+  .dark .dark\:bg-orange-600 {
+    background-color: var(--color-orange-700);
+  }
+  html:not(.dark) .hover\:bg-orange-500:hover,
+  .dark .hover\:bg-orange-500:not([class*="dark:hover:bg-"]):hover,
+  .dark .dark\:hover\:bg-orange-500:hover {
+    background-color: var(--color-orange-800);
   }
 }

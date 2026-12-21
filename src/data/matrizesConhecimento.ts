@@ -740,7 +740,7 @@ export const FATOS_NORMATIVOS: FatoNormativo[] = [
     leiRef: 'Lei nº 8.069/1990, Arts. 2º, 112 e 121 + Lei nº 10.741/2003, Art. 1º',
     fonteUrl: 'https://www.planalto.gov.br/ccivil_03/leis/l8069.htm',
     contexto: 'De acordo com o Estatuto da Criança e do Adolescente (ECA) e o Estatuto da Pessoa Idosa',
-    afirmacaoCorreta: 'no ECA, criança é a pessoa até 12 anos incompletos e adolescente entre 12 e 18 anos, sendo o prazo máximo de internação de 3 anos com liberação compulsória aos 21 anos; no Estatuto do Idoso, idosa é a pessoa com idade igual ou superior a 60 anos',
+    afirmacaoCorreta: 'no ECA, criança é a pessoa até 12 anos incompletos e adolescente entre 12 e 18 anos, sendo o prazo máximo de internação de 3 anos com liberação compulsória aos 21 anos; no Estatuto da Pessoa Idosa, idosa é a pessoa com idade igual ou superior a 60 anos',
     afirmacaoErrada: 'a criança que pratica ato infracional análogo a crime hediondo submete-se à medida socioeducativa de internação pelo prazo máximo de cinco anos',
     motivoErro: 'Criança (menor de 12 anos) NÃO sofre medida socioeducativa — apenas medidas de PROTEÇÃO (art. 105 ECA). E a internação para adolescente tem máximo de 3 anos.',
     distratores: [

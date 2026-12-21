@@ -920,7 +920,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({ aberto, aoFechar }) => {
             >
               <span>{item.rotulo}</span>
               {typeof item.contador === 'number' && (
-                <span className="font-mono tabular-nums text-[11px] opacity-75">
+                <span className="font-mono tabular-nums text-[11px] text-slate-500 dark:text-[#9898a6]">
                   {item.contador}
                 </span>
               )}

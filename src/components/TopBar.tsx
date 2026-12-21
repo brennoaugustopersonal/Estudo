@@ -104,7 +104,7 @@ export const TopBar: React.FC<TopBarProps> = ({
             <button
               type="button"
               onClick={() => navegarPara('dashboard')}
-              aria-label="MetaConcursos · Painel"
+              aria-label="MC MetaConcursos — ir para o Painel"
               className="hidden min-[360px]:block text-sm sm:text-base font-bold tracking-tight text-slate-900 dark:text-white whitespace-nowrap shrink-0 text-left hover:text-orange-600 dark:hover:text-amber-400 transition-colors cursor-pointer"
             >
               <span className="min-[540px]:hidden">M<span className="text-orange-700 dark:text-orange-400">C</span></span>
@@ -145,7 +145,7 @@ export const TopBar: React.FC<TopBarProps> = ({
                   setMenuAberto(false);
                 }}
                 aria-expanded={menuMaisAberto}
-                aria-label="Mais módulos de estudo"
+                aria-label={`${secondaryActive ? secondaryActive.rotulo : 'Mais'} — mais módulos de estudo`}
                 className={`py-1 inline-flex items-center gap-1 transition-colors whitespace-nowrap shrink-0 border-b-2 cursor-pointer ${
                   secondaryActive
                     ? 'border-slate-900 dark:border-orange-500 text-slate-900 dark:text-amber-300 font-semibold'
@@ -268,7 +268,7 @@ export const TopBar: React.FC<TopBarProps> = ({
                 setMenuMaisAberto(false);
               }}
               className="flex items-center justify-center gap-1 sm:gap-1.5 px-1 sm:px-2 py-1.5 text-xs font-semibold text-slate-800 dark:text-zinc-100 bg-slate-100 dark:bg-zinc-900 hover:bg-slate-200 dark:hover:bg-zinc-800 border border-slate-200 dark:border-zinc-800 rounded-lg transition-colors whitespace-nowrap cursor-pointer"
-              aria-label={`Selecionar Concurso Alvo · ${concursoAtual.sigla}`}
+              aria-label={`${concursoAtual.sigla} · ${concursoAtual.cargo} — trocar concurso-alvo`}
               aria-expanded={menuAberto}
             >
               <BookOpen className="hidden sm:block w-3.5 h-3.5 text-slate-600 dark:text-orange-400 shrink-0" />

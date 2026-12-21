@@ -71,7 +71,7 @@ export const TEORIA_APROFUNDAMENTO_CONTRAN: Record<string, ConteudoAprofundadoTo
           '2% para idosos e 2% para pessoas com deficiência.',
         ],
         corretaIndex: 0,
-        explicacao: 'Estatuto do Idoso (5%) + LBI/PCD (2%) padronizados nacionalmente pela Resolução CONTRAN nº 965/2022.',
+        explicacao: 'Estatuto da Pessoa Idosa (5%) + LBI/PCD (2%) padronizados nacionalmente pela Resolução CONTRAN nº 965/2022.',
       },
       {
         pergunta: 'Em abordagem de fiscalização pelo MBFT (Res. CONTRAN 985/22), se o condutor trafegar com o veículo sem a placa dianteira E sem a placa traseira:',

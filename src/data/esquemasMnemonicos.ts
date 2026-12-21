@@ -291,9 +291,9 @@ export const ESQUEMAS_MNEMONICOS_POR_MODULO: Record<string, CentralEsquemasModul
     ],
     mnemonicosAvancados: [
       {
-        sigla: 'R-T (Art. 269)',
+        sigla: 'R ou T (Art. 269)',
         titulo: 'Medidas Administrativas',
-        expansao: 'Retenção, Remoção, Recolhimento, Transbordo, Teste de alcoolemia.',
+        expansao: 'Retenção, Remoção, Recolhimento (CNH, PPD, CRLV e animais), Transbordo do excesso de carga, Realização de teste de alcoolemia e de exames.',
         gatilhoProva: 'Qualquer alternativa que comece com "R" ou "T" = Medida Administrativa.',
         alertaBanca: 'A "apreensão do veículo" foi REVOGADA pela Lei 13.281/2016 — cuidado com pegadinhas antigas!',
       },

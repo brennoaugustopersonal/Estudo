@@ -405,7 +405,7 @@ export const LeiSecaView: React.FC = () => {
                     <span className="font-bold text-xs">{dip.sigla}</span>
                     <span
                       className={`text-[10px] font-mono tabular-nums ${
-                        ativo ? 'text-white/90' : 'text-slate-500'
+                        ativo ? 'text-white' : 'text-slate-500'
                       }`}
                     >
                       {lidosDip}/{dip.artigos.length} lidos
@@ -413,7 +413,7 @@ export const LeiSecaView: React.FC = () => {
                   </div>
                   <p
                     className={`text-[11px] mt-0.5 line-clamp-2 leading-snug ${
-                      ativo ? 'text-white/95' : 'text-slate-600'
+                      ativo ? 'text-white' : 'text-slate-600'
                     }`}
                   >
                     {dip.titulo}
@@ -422,7 +422,7 @@ export const LeiSecaView: React.FC = () => {
                     <span className={ativo ? 'text-amber-100 font-semibold' : prioritario ? 'text-indigo-700 font-semibold' : 'text-slate-400'}>
                       {prioritario ? `● Prioritário ${concursoAtivo.sigla}` : 'Complementar'}
                     </span>
-                    <span className={`truncate max-w-[140px] ${ativo ? 'text-white/80' : 'text-slate-400'}`}>
+                    <span className={`truncate max-w-[140px] ${ativo ? 'text-orange-50' : 'text-slate-400'}`}>
                       {dip.numeroNorma}
                     </span>
                   </div>
@@ -589,7 +589,7 @@ export const LeiSecaView: React.FC = () => {
                               setNotaAbertaId(artigo.id);
                               setRascunhoNota(notaSalva);
                             }}
-                            className="text-indigo-700 hover:underline font-medium cursor-pointer"
+                            className="inline-block py-1 text-indigo-700 hover:underline font-medium cursor-pointer"
                           >
                             Editar nota
                           </button>

@@ -629,12 +629,12 @@ export const TEORIA_EXPANSAO_PCMA_2026: Record<string, TopicoTeoriaItem[]> = {
         'O edital PCMA 2026 amplia a legislação especial para além de drogas, abuso de autoridade, Maria da Penha e desarmamento. Este núcleo organiza proteção de vulneráveis, investigação criminal, responsabilidade ambiental e limites dos Juizados Especiais Criminais, evitando memorização solta de leis sem função prática.',
       secoesDoutrina: [
         {
-          titulo: 'Proteção de vulneráveis: não misture ECA com Estatuto do Idoso',
+          titulo: 'Proteção de vulneráveis: não misture ECA com Estatuto da Pessoa Idosa',
           conteudo:
             'O ECA adota a doutrina da proteção integral e estabelece prioridade absoluta para crianças e adolescentes. Isso não significa apenas responder penalmente adolescente infrator: envolve direitos fundamentais, políticas públicas, proteção familiar, comunitária, social e estatal. O Estatuto da Pessoa Idosa protege pessoa com 60 anos ou mais e prevê atendimento preferencial, medidas de proteção contra violência, negligência, discriminação e abuso. A pegadinha consiste em fundir destinatários e regimes: adolescente não é idoso; prioridade absoluta da infância não se converte automaticamente na mesma regra para idoso; cada diploma tem finalidade e mecanismos próprios. Em investigação, a relevância prática aparece em oitivas especializadas, preservação da vítima, comunicação obrigatória e atenção a vulnerabilidade.',
           pontosChave: [
             'ECA = proteção integral e prioridade absoluta de criança/adolescente',
-            'Estatuto do Idoso = pessoa com 60 anos ou mais',
+            'Estatuto da Pessoa Idosa = pessoa com 60 anos ou mais',
             'Vulnerabilidade altera cuidados operacionais e de proteção, não elimina regras legais',
           ],
         },

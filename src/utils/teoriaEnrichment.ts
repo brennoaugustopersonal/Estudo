@@ -35,6 +35,21 @@ import { TEORIA_MESTRE_TRANSITO } from '../data/teoriaMestreTransito';
 import { TEORIA_MESTRE_BASICAS } from '../data/teoriaMestreBasicas';
 import { TEORIA_MESTRE_EXATAS_PF } from '../data/teoriaMestreExatasPf';
 import { MAPA_MODULO_TEORIA_PARA_ESTUDO } from './editalLinks';
+import type { CuradoriaTopicoTeoria } from '../data/teoriaCuradoriaTypes';
+import { CURADORIA_DIREITO_A } from '../data/teoriaCuradoriaDireitoA';
+import { CURADORIA_DIREITO_B } from '../data/teoriaCuradoriaDireitoB';
+import { CURADORIA_TRANSITO } from '../data/teoriaCuradoriaTransito';
+import { CURADORIA_EXATAS } from '../data/teoriaCuradoriaExatas';
+import { CURADORIA_GERAIS } from '../data/teoriaCuradoriaGerais';
+
+// Conteúdo escrito manualmente para completar os tópicos (tabelas, dicas, mnemônicos, quizzes e seções).
+const CURADORIA_FINAL: Record<string, CuradoriaTopicoTeoria> = {
+  ...CURADORIA_DIREITO_A,
+  ...CURADORIA_DIREITO_B,
+  ...CURADORIA_TRANSITO,
+  ...CURADORIA_EXATAS,
+  ...CURADORIA_GERAIS,
+};
 
 export interface TopicoTeoriaEnriquecido extends TopicoTeoriaItem {
   secoesDoutrina: SecaoDoutrinaria[];
@@ -197,40 +212,6 @@ function dividirSentencasParaSecoes(resumo: string, fundamentos: string[]): Seca
   ];
 }
 
-function construirMiniQuizEstruturado(
-  modulo: ModuloDisciplinaTeoria,
-  topico: TopicoTeoriaItem
-): MiniQuestaoFixacao[] {
-  const fundamentoPrincipal =
-    topico.artigosOuFundamentos[0] || `Fundamento central de ${topico.titulo}`;
-  const fundamentoSecundario =
-    topico.artigosOuFundamentos[1] || topico.subtitulo;
-
-  return [
-    {
-      pergunta: `Em relação ao tema "${topico.titulo}" (${modulo.sigla}), qual enunciado reproduz corretamente o núcleo cobrado em prova?`,
-      opcoes: [
-        fundamentoPrincipal,
-        `Em nenhuma hipótese aplica-se ${topico.titulo} no âmbito de ${modulo.nome}.`,
-        topico.armadilhaBanca.replace(/^(Atenção|Cuidado|ERRADO|FALSO)[:!]?\s*/i, '').slice(0, 140) ||
-          'A banca dispensa os requisitos legais exigidos pela doutrina majoritária.',
-      ],
-      corretaIndex: 0,
-      explicacao: `Correto! A base objetiva deste assunto sustenta-se em: ${fundamentoPrincipal}. Fique atento à armadilha clássica: ${topico.armadilhaBanca}`,
-    },
-    {
-      pergunta: `Sobre o desdobramento prático de "${topico.titulo}", assinale o item tecnicamente alinhado ao edital:`,
-      opcoes: [
-        'As regras de exceção prevalecem sem necessidade de fundamentação legal.',
-        fundamentoSecundario,
-        'O entendimento é meramente facultativo e não produz efeitos na prova.',
-      ],
-      corretaIndex: 1,
-      explicacao: `Exato! ${fundamentoSecundario}. Memorizar esse ponto neutraliza as inversões de regra e exceção frequentes nas provas.`,
-    },
-  ];
-}
-
 function construirExemploPadrao(modulo: ModuloDisciplinaTeoria, topico: TopicoTeoriaItem): ExemploAplicadoBanca {
   const base1 = topico.artigosOuFundamentos[0] || topico.subtitulo;
   const base2 = topico.artigosOuFundamentos[1] || 'Aplicação direta da legislação vigente e entendimento dominante.';
@@ -245,26 +226,6 @@ function construirExemploPadrao(modulo: ModuloDisciplinaTeoria, topico: TopicoTe
     ],
     conclusaoBanca: `A alternativa correta respeita integralmente os requisitos de "${topico.titulo}" sem cair na generalização apontada na armadilha da banca.`,
   };
-}
-
-function sintetizarDicasProva(
-  topico: TopicoTeoriaItem,
-  exemplo: ExemploAplicadoBanca,
-  jurisprudencia: string[]
-): string[] {
-  const dicas: string[] = [];
-  if (topico.artigosOuFundamentos[0]) {
-    dicas.push(`Priorize na leitura final a literalidade de: ${topico.artigosOuFundamentos[0]}.`);
-  }
-  if (exemplo.conclusaoBanca) {
-    dicas.push(`Chave de gabarito recorrente: ${exemplo.conclusaoBanca}`);
-  }
-  if (jurisprudencia[0]) {
-    dicas.push(`Foco em tribunais e padrão de banca: ${jurisprudencia[0]}`);
-  } else if (topico.armadilhaBanca) {
-    dicas.push(`Alerta anti-erro em itens de Certo/Errado: ${topico.armadilhaBanca}`);
-  }
-  return dicas.slice(0, 3);
 }
 
 function sintetizarPegadinhasComparadas(
@@ -316,98 +277,6 @@ function normalizarLeiSecaDiplomaId(
   }
 }
 
-function garantirMinimoSecoesEProfundidade(
-  modulo: ModuloDisciplinaTeoria,
-  topico: TopicoTeoriaItem,
-  secoesBase: SecaoDoutrinaria[],
-  exemplo: ExemploAplicadoBanca,
-  jurisprudencia: string[],
-  dicas: string[],
-  pegadinhas: { certo: string; pegadinha: string }[]
-): SecaoDoutrinaria[] {
-  const resultado = [...secoesBase];
-
-  if (resultado.length < 2) {
-    resultado.push(...dividirSentencasParaSecoes(topico.resumoDoutrinario, topico.artigosOuFundamentos).slice(resultado.length));
-  }
-
-  if (resultado.length < 3) {
-    const jurisStr = jurisprudencia.length > 0 ? jurisprudencia.join(' · ') : topico.artigosOuFundamentos.join(' · ');
-    const pegadinhaStr = pegadinhas[0]
-      ? `Regra correta: ${pegadinhas[0].certo} Contrastando com a pegadinha recorrente: ${pegadinhas[0].pegadinha}`
-      : topico.armadilhaBanca;
-    resultado.push({
-      titulo: `${resultado.length + 1}. Aplicação Prática, Jurisprudência & Revisão Ativa para ${modulo.sigla}`,
-      conteudo: `Na resolução de questões objetivas (CEBRASPE, FGV, FCC, FSADU e IBFC) e discursivas envolvendo "${topico.titulo}", o candidato deve articular o núcleo normativo/conceitual com os desdobramentos jurisprudenciais e exceções expressas. ${pegadinhaStr} Roteiro de análise imediata: ${exemplo.analisePassoAPasso.join(' ')} Fundamentação de referência: ${jurisStr}.`,
-      pontosChave: [
-        ...dicas.slice(0, 2),
-        `Conclusão segura de prova: ${exemplo.conclusaoBanca}`,
-      ].filter(Boolean),
-    });
-  }
-
-  // Garante densidade doutrinária real (>= 1.800 chars acumulados com resumo) usando exclusivamente dados do próprio tópico
-  let totalChars =
-    resultado.reduce((acc, s) => acc + s.conteudo.length, 0) + topico.resumoDoutrinario.length;
-
-  if (totalChars < 1850) {
-    const fundamentosLista = topico.artigosOuFundamentos.length > 0
-      ? topico.artigosOuFundamentos.map((f, i) => `(${i + 1}) ${f}`).join('; ')
-      : topico.subtitulo;
-    const pegadinhasLista = pegadinhas
-      .map((p, i) => `Contraste ${i + 1} — Correto: ${p.certo} | Armadilha: ${p.pegadinha}`)
-      .join(' ');
-    const dicasLista = dicas.length > 0 ? dicas.join(' ') : topico.armadilhaBanca;
-
-    resultado.push({
-      titulo: `${resultado.length + 1}. Síntese Verticalizada e Checklist de Véspera (${topico.subtitulo.slice(0, 48)})`,
-      conteudo: `Quadro de conferência rápida para o tópico "${topico.titulo}" dentro de ${modulo.nome}. Dispositivos e fundamentos indispensáveis: ${fundamentosLista}. ${pegadinhasLista} Dicas táticas de memorização e leitura de enunciado: ${dicasLista} Cenário de validação: ${exemplo.cenario} Conclusão esperada pela banca: ${exemplo.conclusaoBanca}`,
-      pontosChave: topico.artigosOuFundamentos.slice(0, 4),
-    });
-    totalChars =
-      resultado.reduce((acc, s) => acc + s.conteudo.length, 0) + topico.resumoDoutrinario.length;
-  }
-
-  if (totalChars < 1850) {
-    resultado.push({
-      titulo: `${resultado.length + 1}. Guia de Prova Discursiva e Conexão Interdisciplinar`,
-      conteudo: `Em provas discursivas e cadernos integrados com textos longos sobre "${topico.titulo}", recomende-se iniciar pela definição objetiva do instituto (${topico.subtitulo}), apresentar o amparo expresso (${topico.artigosOuFundamentos[0] || modulo.nome}), diferenciar a regra geral das exceções e encerrar rebatendo a inversão mais comum explorada pelas bancas: ${topico.armadilhaBanca} Revise sempre os termos absolutos ("sempre", "nunca", "exclusivamente", "dispensa") antes de assinalar o gabarito definitivo em ${modulo.sigla}.`,
-      pontosChave: [
-        'Defina o conceito com precisão terminológica logo no primeiro período.',
-        'Indique a regra geral e a exceção expressa antes de concluir o caso concreto.',
-      ],
-    });
-  }
-
-  return resultado;
-}
-
-function construirTabelaComparativaEstruturada(
-  modulo: ModuloDisciplinaTeoria,
-  topico: TopicoTeoriaItem,
-  exemplo: ExemploAplicadoBanca,
-  pegadinhas: { certo: string; pegadinha: string }[]
-): NonNullable<TopicoTeoriaItem['tabelaComparativa']> {
-  const f1 = topico.artigosOuFundamentos[0] || topico.subtitulo;
-  const f2 = topico.artigosOuFundamentos[1] || exemplo.conclusaoBanca;
-  const f3 = topico.artigosOuFundamentos[2] || `Diretriz aplicada em ${modulo.nome}`;
-  const p1 = pegadinhas[0]?.pegadinha || topico.armadilhaBanca;
-  const p2 =
-    pegadinhas[1]?.pegadinha ||
-    'Trocar o requisito cumulativo por alternativo ou ignorar exceções previstas em lei.';
-
-  return {
-    titulo: `Quadro Comparativo de Prova — ${topico.titulo}`,
-    colunas: ['Dimensão de Análise', 'Regra Correta (Gabarito)', 'Armadilha Recorrente de Banca'],
-    linhas: [
-      ['Fundamento Central', f1, p1],
-      ['Requisito / Desdobramento', f2, p2],
-      ['Aplicação Prática', f3, 'Generalizar com termos absolutos ("sempre", "nunca", "dispensa") sem observar a exceção.'],
-      ['Validação no Caso', exemplo.conclusaoBanca, 'Ler o comando superficialmente sem cruzar com o fundamento legal/conceitual.'],
-    ],
-  };
-}
-
 function inferirDiplomaLeiSeca(moduloId: string, topico: TopicoTeoriaItem): string | undefined {
   if (topico.leiSecaDiplomaId) return topico.leiSecaDiplomaId;
   const texto = `${topico.id} ${topico.titulo} ${topico.subtitulo}`.toLowerCase();
@@ -439,6 +308,7 @@ export function enriquecerTopicoTeoria(
 ): TopicoTeoriaEnriquecido {
   const curado = REGISTRO_APROFUNDAMENTO_GERAL[topico.id];
   const mestre = COMPLEMENTOS_MESTRES[topico.id];
+  const final = CURADORIA_FINAL[topico.id];
   const defaultsModulo = MAPA_MODULO_TEORIA_PARA_ESTUDO[modulo.id];
 
   const secoesBaseIniciais =
@@ -448,9 +318,11 @@ export function enriquecerTopicoTeoria(
       ? curado.secoesDoutrina
       : dividirSentencasParaSecoes(topico.resumoDoutrinario, topico.artigosOuFundamentos);
 
-  const secoesBase = mestre?.secoesExtras?.length
-    ? [...secoesBaseIniciais, ...mestre.secoesExtras]
-    : secoesBaseIniciais;
+  const secoesBase = [
+    ...secoesBaseIniciais,
+    ...(mestre?.secoesExtras ?? []),
+    ...(final?.secoesExtras ?? []),
+  ];
 
   const exemploAplicado =
     topico.exemploAplicado ||
@@ -462,9 +334,7 @@ export function enriquecerTopicoTeoria(
       ? topico.jurisprudenciaVinculada
       : curado?.jurisprudenciaVinculada && curado.jurisprudenciaVinculada.length > 0
       ? curado.jurisprudenciaVinculada
-      : topico.artigosOuFundamentos.length > 0
-      ? topico.artigosOuFundamentos.slice(0, 2)
-      : [];
+      : final?.jurisprudenciaVinculada ?? [];
 
   const jurisprudenciaVinculada = mestre?.jurisprudenciaExtra?.length
     ? dedupeStrings([...jurisprudenciaBase, ...mestre.jurisprudenciaExtra])
@@ -475,32 +345,29 @@ export function enriquecerTopicoTeoria(
       ? topico.miniQuizFixacao
       : curado?.miniQuizFixacao && curado.miniQuizFixacao.length > 0
       ? curado.miniQuizFixacao
-      : construirMiniQuizEstruturado(modulo, topico);
+      : [];
 
+  // Com menos de duas perguntas próprias, completa só com perguntas escritas para o tópico.
   const miniQuizFixacao =
     miniQuizBase.length >= 2
       ? miniQuizBase
-      : [...miniQuizBase, construirMiniQuizEstruturado(modulo, topico)[1]];
+      : [...miniQuizBase, ...(final?.miniQuizFixacao ?? [])].filter(
+          (q, i, lista) => lista.findIndex((o) => o.pergunta === q.pergunta) === i
+        );
 
   const mnemonicos =
     topico.mnemonicos && topico.mnemonicos.length > 0
       ? topico.mnemonicos
       : curado?.mnemonicos && curado.mnemonicos.length > 0
       ? curado.mnemonicos
-      : [
-          {
-            sigla: topico.titulo.split(' ')[0].replace(/[^A-Za-zÀ-ÿ0-9]/g, '').slice(0, 6).toUpperCase() || 'CHAVE',
-            significado: topico.artigosOuFundamentos[0] || topico.subtitulo,
-            aplicacao: `Fixe a regra central de ${topico.titulo} e revise os pontos-chave comparando regra geral x exceção antes de resolver questões.`,
-          },
-        ];
+      : final?.mnemonicos ?? [];
 
   const dicasBase =
     topico.dicasProva && topico.dicasProva.length > 0
       ? topico.dicasProva
       : curado?.dicasProva && curado.dicasProva.length > 0
       ? curado.dicasProva
-      : sintetizarDicasProva(topico, exemploAplicado, jurisprudenciaVinculada);
+      : final?.dicasProva ?? [];
 
   const dicasProva = mestre?.dicasExtras?.length
     ? dedupeStrings([...dicasBase, ...mestre.dicasExtras])
@@ -517,19 +384,12 @@ export function enriquecerTopicoTeoria(
     ? dedupePegadinhas([...pegadinhasBase, ...mestre.pegadinhasExtras])
     : dedupePegadinhas(pegadinhasBase);
 
-  const secoesDoutrina = garantirMinimoSecoesEProfundidade(
-    modulo,
-    topico,
-    secoesBase,
-    exemploAplicado,
-    jurisprudenciaVinculada,
-    dicasProva,
-    pegadinhasComparadas
-  );
+  const secoesDoutrina =
+    secoesBase.length >= 2
+      ? secoesBase
+      : [...secoesBase, ...dividirSentencasParaSecoes(topico.resumoDoutrinario, topico.artigosOuFundamentos).slice(secoesBase.length)];
 
-  const tabelaComparativa =
-    topico.tabelaComparativa ||
-    construirTabelaComparativaEstruturada(modulo, topico, exemploAplicado, pegadinhasComparadas);
+  const tabelaComparativa = topico.tabelaComparativa || final?.tabelaComparativa;
 
   const questoesDisciplinaId = normalizarQuestoesDisciplinaId(
     topico.questoesDisciplinaId,

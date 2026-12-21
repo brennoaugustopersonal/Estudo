@@ -427,7 +427,7 @@ export const PerformanceChartsSection: React.FC<PerformanceChartsSectionProps> =
                 >
                   <span>{item.label}</span>
                   {typeof item.qtd === 'number' && (
-                    <span className="font-mono tabular-nums text-[11px] opacity-75">
+                    <span className="font-mono tabular-nums text-[11px] text-slate-500 dark:text-[#9898a6]">
                       {item.qtd}
                     </span>
                   )}

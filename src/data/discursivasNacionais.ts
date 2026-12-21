@@ -85,7 +85,7 @@ export function completarDiscursivasNacionais(
       perguntaComando:
         'Escreva um texto dissertativo curto (20 a 30 linhas) sobre a importância da padronização técnica e da disciplina operacional na segurança de voo e nas missões da Força Aérea Brasileira.',
       padraoRespostaOficial:
-        'Enfoque a relação entre checklists rigorosos, formação continuada dos sargentos especialistas, hierarquia funcional e prevenção de acidentes aeronáuticos.',
+        'Padrão de resposta esperado:\n\n1. Introdução: apresente a tese de que a segurança de voo depende de padronização técnica e de disciplina operacional, pois a aviação militar trabalha com margem mínima de erro.\n\n2. Desenvolvimento 1 — padronização: explique que checklists, manuais técnicos e procedimentos operacionais padronizados reduzem a variação humana e permitem que qualquer especialista execute a tarefa da mesma forma, inclusive sob pressão. Cite a inspeção pré-voo e a manutenção registrada como exemplos.\n\n3. Desenvolvimento 2 — disciplina e hierarquia: relacione a hierarquia e a disciplina, bases das Forças Armadas (art. 142 da CF), ao cumprimento rigoroso das normas, à comunicação clara entre as equipes e à formação continuada dos sargentos especialistas. Mostre que o reporte voluntário de falhas faz parte da cultura de prevenção.\n\n4. Conclusão: retome a tese e proponha a manutenção do treinamento contínuo e da cultura de segurança como condição para cumprir as missões da Força Aérea sem acidentes.',
       criteriosAvaliacao: [
         { criterio: 'Estrutura e Clareza', pesoMaximo: 4, descricao: 'Parágrafos objetivos e coesos.' },
         { criterio: 'Domínio Temático', pesoMaximo: 4, descricao: 'Conexão entre disciplina e segurança de voo.' },
@@ -104,7 +104,7 @@ export function completarDiscursivasNacionais(
       perguntaComando:
         'Redija texto curto (15 a 25 linhas) destacando o valor do treinamento físico, da disciplina e do espírito de corpo na atuação do Corpo de Fuzileiros Navais.',
       padraoRespostaOficial:
-        'Aborde preparação física/natação, coesão da tropa, cumprimento de missões anfíbias e respeito à hierarquia naval (Lei 6.880/80).',
+        'Padrão de resposta esperado:\n\n1. Introdução: apresente a tese de que o pronto emprego do Corpo de Fuzileiros Navais depende da combinação entre preparo físico, disciplina e espírito de corpo.\n\n2. Desenvolvimento 1 — preparo físico: explique que as operações anfíbias exigem resistência, natação e capacidade de atuar em terreno hostil logo após o desembarque, o que torna o treinamento físico contínuo uma condição de sobrevivência e de êxito da missão.\n\n3. Desenvolvimento 2 — disciplina e espírito de corpo: relacione a hierarquia e a disciplina, previstas no Estatuto dos Militares (Lei 6.880/80), à coesão da tropa, à confiança entre os combatentes e à execução precisa das ordens em situações de risco.\n\n4. Conclusão: retome a tese e destaque que o valor do fuzileiro está em manter-se pronto para ser empregado a qualquer momento, em qualquer lugar.',
       criteriosAvaliacao: [
         { criterio: 'Clareza e Objetividade', pesoMaximo: 5, descricao: 'Texto organizado e direto.' },
         { criterio: 'Norma-Padrão', pesoMaximo: 5, descricao: 'Ortografia e concordância adequadas.' },

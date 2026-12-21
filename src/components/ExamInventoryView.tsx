@@ -137,7 +137,7 @@ export const ExamInventoryView: React.FC = () => {
                       href={prova.linkCadernoOriginal}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1 text-blue-600 hover:text-blue-800 hover:underline dark:text-[#facc15]"
+                      className="inline-flex items-center gap-1 py-1 text-blue-600 hover:text-blue-800 hover:underline dark:text-[#facc15]"
                     >
                       Consultar prova <ExternalLink className="w-3 h-3" />
                     </a>
@@ -145,7 +145,7 @@ export const ExamInventoryView: React.FC = () => {
                       href={prova.linkGabaritoDefinitivo}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1 text-blue-600 hover:text-blue-800 hover:underline dark:text-[#facc15]"
+                      className="inline-flex items-center gap-1 py-1 text-blue-600 hover:text-blue-800 hover:underline dark:text-[#facc15]"
                     >
                       Consultar gabarito <ExternalLink className="w-3 h-3" />
                     </a>

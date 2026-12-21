@@ -20,7 +20,7 @@ export const TEORIA_MILITARES_DIREITO_OPER: ModuloDisciplinaTeoria[] = [
     topicos: [
       {
         id: 'lei-organica-14751-2023',
-        titulo: 'Lei Orgânica Nacional das PMs e CBMs (Lei nº 14.751/2023) & Lei nº 13.967/2019',
+        titulo: 'Lei Orgânica Nacional das PMs e CBMs (Lei nº 14.751/2023) e a Lei nº 13.967/2019 Invalidada pelo STF (ADI 6.595)',
         subtitulo: 'Princípios, Competências Privativas, Garantias, ADI 6.595 e Código de Ética',
         artigosOuFundamentos: [
           'Lei Federal nº 14.751/2023: institui a Lei Orgânica Nacional das Polícias Militares e dos Corpos de Bombeiros Militares',

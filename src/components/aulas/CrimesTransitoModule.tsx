@@ -199,6 +199,7 @@ export const CrimesTransitoModule: React.FC = () => {
           <div className="bg-slate-50 p-4 rounded-xl border border-slate-200 space-y-2">
             <label className="font-semibold text-slate-800 block">Resultado Fático:</label>
             <select
+                  aria-label="Resultado fático"
               value={houveVitima}
               onChange={(e) => setHouveVitima(e.target.value as any)}
               className="w-full p-2 text-xs rounded-lg border border-slate-300 bg-white"

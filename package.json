@@ -13,7 +13,8 @@
     "test": "tsx --test src/utils/*.test.ts src/data/*.test.ts",
     "gauntlet": "node scripts/gauntlet.mjs",
     "deploy:rules": "npx --yes firebase-tools@13 deploy --only firestore:rules",
-    "test:rules": "node --import tsx scripts/firestore-rules-check.mjs"
+    "test:rules": "node --import tsx scripts/firestore-rules-check.mjs",
+    "audit:conteudo": "npx tsx scripts/auditoria-conteudo.ts"
   },
   "dependencies": {
     "@google/genai": "^2.4.0",

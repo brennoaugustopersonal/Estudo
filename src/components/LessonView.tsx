@@ -442,6 +442,7 @@ export const LessonView: React.FC = () => {
               <div>
                 <label className="font-semibold text-slate-700 block mb-1">Exige a preposição "a"?</label>
                 <select
+                  aria-label="Exige a preposição &quot;a&quot;?"
                   value={simuladorCtx.exigePreposicaoA ? 'sim' : 'nao'}
                   onChange={(e) => setSimuladorCtx({ ...simuladorCtx, exigePreposicaoA: e.target.value === 'sim' })}
                   className="w-full px-3 py-2 border border-slate-300 rounded-md focus:outline-none focus:ring-1 focus:ring-slate-900"
@@ -454,6 +455,7 @@ export const LessonView: React.FC = () => {
               <div>
                 <label className="font-semibold text-slate-700 block mb-1">Categoria do Termo Regido</label>
                 <select
+                  aria-label="Categoria do termo regido"
                   value={simuladorCtx.categoriaTermoRegido}
                   onChange={(e) =>
                     setSimuladorCtx({

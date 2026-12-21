@@ -32,7 +32,7 @@ export const EsquemasMnemonicosPanel: React.FC<Props> = ({ dados }) => {
             onClick={() => setAba('esquemas')}
             className={`px-2.5 py-1 rounded-md transition-colors cursor-pointer inline-flex items-center gap-1 ${
               aba === 'esquemas'
-                ? 'bg-orange-600 text-white dark:bg-orange-500 dark:text-zinc-950 font-bold'
+                ? 'bg-orange-700 text-white font-bold'
                 : 'text-slate-600 dark:text-zinc-400 hover:text-slate-900 dark:hover:text-zinc-100'
             }`}
           >

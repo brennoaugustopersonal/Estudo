@@ -351,10 +351,10 @@ export const FlashcardsView: React.FC = () => {
           <div
             role="button"
             tabIndex={0}
-            aria-label={virado ? 'Mostrar pergunta do flashcard' : 'Virar flashcard para ver resposta'}
+            aria-pressed={virado}
             onClick={() => setVirado((v) => !v)}
             onKeyDown={(e) => {
-              if (e.key === 'Enter') {
+              if (e.key === 'Enter' || e.key === ' ') {
                 e.preventDefault();
                 setVirado((v) => !v);
               }
@@ -365,6 +365,9 @@ export const FlashcardsView: React.FC = () => {
                 : 'bg-white text-slate-900 border-slate-200 hover:border-indigo-300'
             }`}
           >
+            <span className="sr-only">
+              {virado ? 'Mostrando a resposta. Ative para voltar à pergunta.' : 'Ative para ver a resposta.'}
+            </span>
             {/* Topo da Carta */}
             <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
               <div className="flex flex-wrap items-center gap-2">
