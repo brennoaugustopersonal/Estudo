@@ -5,12 +5,11 @@ import { useCloudProgressSync } from './hooks/useCloudProgressSync';
 import { TopBar } from './components/TopBar';
 import { MobileBottomNav } from './components/MobileBottomNav';
 import { OfflineIndicator } from './components/OfflineIndicator';
-import { MedalIcon } from './components/MedalIcon';
+import { MedalUnlockToast, XPRewardStack, LevelUpBanner } from './components/GamificationEffects';
 import { LandingSalesPage } from './components/LandingSalesPage';
 import { AuthModal, type ModoAuthModal } from './components/AuthModal';
 import { PaywallScreen } from './components/PaywallScreen';
 import { AccountModal } from './components/AccountModal';
-import { AdminSubscribersModal } from './components/AdminSubscribersModal';
 import { obterAvisoVencimentoAcesso } from './utils/subscription';
 import { calcularComboAtual, gerarMissoesDiarias, listarBonusPendentes, obterDataChaveLocal } from './utils/engagementEngine';
 import { useTheme } from './hooks/useTheme';
@@ -19,6 +18,9 @@ import { baixarDadosLgpdUsuario } from './utils/lgpdExport';
 import { X, Clock, Shield, Award, Target, Flame, Trophy, CheckCircle2, ArrowRight } from 'lucide-react';
 
 // Carregamento sob demanda das views para reduzir bundle inicial
+const AdminPanel = lazy(() =>
+  import('./components/admin/AdminPanel').then((m) => ({ default: m.AdminPanel }))
+);
 const PerformanceDashboard = lazy(() =>
   import('./components/PerformanceDashboard').then((m) => ({ default: m.PerformanceDashboard }))
 );
@@ -96,7 +98,12 @@ const MainContent: React.FC = () => {
     adicionarXP,
     historicoXP,
     notificacaoMedalhaRecente,
+    totalNotificacoesMedalhaNaFila,
     fecharNotificacaoMedalha,
+    eventosXPRecentes,
+    dispensarEventoXP,
+    eventoPromocaoNivel,
+    fecharPromocaoNivel,
   } = useApp();
   const { statusAcesso, assinatura, perfil, user, isAdmin } = useAuth();
   const { statusSync, ultimaSyncIso } = useCloudProgressSync(true);
@@ -213,7 +220,10 @@ const MainContent: React.FC = () => {
                   style={{ width: `${Math.max(4, Math.min(100, nivelUsuario.progressoNivelPercentual))}%` }}
                 />
               </div>
-              <span className="text-[11px] font-mono tabular-nums text-slate-500 dark:text-[#9898a6] shrink-0">
+              <span
+                key={xpTotal}
+                className="text-[11px] font-mono tabular-nums text-slate-500 dark:text-[#9898a6] shrink-0 inline-block animate-xp-bump"
+              >
                 {xpTotal} XP
               </span>
             </div>
@@ -352,48 +362,26 @@ const MainContent: React.FC = () => {
         </div>
       </main>
 
-      {/* Toast Notificação de Medalha Desbloqueada */}
+      <XPRewardStack eventos={eventosXPRecentes} aoDispensar={dispensarEventoXP} />
+
       {notificacaoMedalhaRecente && (
-        <div className="fixed bottom-20 lg:bottom-6 right-4 lg:right-6 z-50 max-w-sm w-[calc(100%-2rem)] sm:w-full bg-white dark:bg-[#121218] border border-emerald-500 rounded-2xl p-4 shadow-2xl flex items-start gap-3 animate-toast-enter">
-          <div className="w-10 h-10 rounded-xl bg-amber-50 dark:bg-amber-950/50 text-amber-600 dark:text-amber-300 border border-amber-300 dark:border-amber-700 flex items-center justify-center shrink-0">
-            <MedalIcon nomeIcone={notificacaoMedalhaRecente.icone} desbloqueada={true} />
-          </div>
-          <div className="flex-1 min-w-0">
-            <span className="text-[10px] uppercase font-bold text-emerald-700 dark:text-emerald-300 tracking-wider block">
-              Nova Medalha Desbloqueada!
-            </span>
-            <h4 className="font-bold text-slate-900 dark:text-[#e6e6eb] text-xs truncate">
-              {notificacaoMedalhaRecente.titulo}
-            </h4>
-            <p className="text-[11px] text-slate-500 dark:text-[#9898a6] mt-0.5 tabular-nums">
-              +{notificacaoMedalhaRecente.xpRecompensa} XP creditados à sua preparação.
-            </p>
-            <div className="mt-2 flex items-center gap-2">
-              <button
-                onClick={() => {
-                  setAbaAtiva('dashboard');
-                  fecharNotificacaoMedalha();
-                }}
-                className="px-2.5 py-1 text-[11px] font-bold text-white bg-slate-900 dark:bg-orange-600 rounded-md hover:bg-slate-800 dark:hover:bg-orange-500 cursor-pointer"
-              >
-                Ver no Painel
-              </button>
-              <button
-                onClick={fecharNotificacaoMedalha}
-                className="px-2 py-1 text-[11px] text-slate-500 dark:text-[#9898a6] hover:text-slate-800 dark:hover:text-[#e6e6eb] cursor-pointer"
-              >
-                Dispensar
-              </button>
-            </div>
-          </div>
-          <button
-            onClick={fecharNotificacaoMedalha}
-            className="text-slate-400 hover:text-slate-600 dark:hover:text-[#e6e6eb] p-0.5 cursor-pointer"
-            aria-label="Fechar notificação"
-          >
-            <X className="w-4 h-4" />
-          </button>
-        </div>
+        <MedalUnlockToast
+          medalha={notificacaoMedalhaRecente}
+          totalNaFila={totalNotificacoesMedalhaNaFila}
+          aoVerPainel={() => {
+            setAbaAtiva('dashboard');
+            fecharNotificacaoMedalha();
+          }}
+          aoDispensar={fecharNotificacaoMedalha}
+        />
+      )}
+
+      {eventoPromocaoNivel && (
+        <LevelUpBanner
+          evento={eventoPromocaoNivel}
+          aoVerPainel={() => setAbaAtiva('dashboard')}
+          aoFechar={fecharPromocaoNivel}
+        />
       )}
 
       {/* Modal do Tutor IA (lazy) */}
@@ -445,11 +433,13 @@ const MainContent: React.FC = () => {
         </div>
       )}
 
-      {isAdmin && (
-        <AdminSubscribersModal
-          aberto={adminAberto}
-          aoFechar={() => setAdminAberto(false)}
-        />
+      {isAdmin && adminAberto && (
+        <Suspense fallback={null}>
+          <AdminPanel
+            aberto={adminAberto}
+            aoFechar={() => setAdminAberto(false)}
+          />
+        </Suspense>
       )}
 
       <footer className="border-t border-slate-200 dark:border-[#1b1b22] bg-white dark:bg-[#0b0b0f] py-6 pb-20 lg:pb-6">

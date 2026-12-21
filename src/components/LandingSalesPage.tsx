@@ -80,51 +80,51 @@ export const LandingSalesPage: React.FC<LandingSalesPageProps> = ({
     <div className="pagina-publica min-h-screen wrap-anywhere bg-[#f8fafc] dark:bg-[#050506] text-slate-900 dark:text-[#cfcfd8] transition-colors">
       {/* Header Público */}
       <header className="sticky top-0 z-40 bg-white/95 dark:bg-[#050506]/95 backdrop-blur-md border-b border-slate-200 dark:border-[#1b1b22]">
-        <div className="max-w-6xl mx-auto px-2 sm:px-6 min-h-16 flex items-center justify-between gap-1 sm:gap-3">
+        <div className="max-w-6xl mx-auto px-3.5 sm:px-6 min-h-16 flex items-center justify-between gap-2 sm:gap-3">
           <div className="flex min-w-0 items-center gap-2">
             <span className="hidden min-[440px]:flex w-8 h-8 shrink-0 rounded-lg bg-slate-900 dark:bg-orange-600 text-white items-center justify-center">
               <Shield className="w-4 h-4 text-amber-300 dark:text-white" />
             </span>
-            <span className="text-sm sm:text-base font-bold tracking-tight text-slate-900 dark:text-[#e6e6eb]">
+            <span className="text-sm sm:text-base font-bold tracking-tight text-slate-900 dark:text-[#e6e6eb] whitespace-nowrap">
               Meta<wbr /><span className="text-orange-800 dark:text-[#fb923c]">Concursos</span>
             </span>
           </div>
 
           <nav aria-label="Conheça a plataforma" className="hidden lg:flex items-center gap-6 text-sm font-medium text-slate-600 dark:text-[#9898a6]">
-            <a href="#carreiras" className="hover:text-slate-900 dark:hover:text-[#e6e6eb] transition-colors">
+            <a href="#carreiras" className="hover:text-slate-900 dark:hover:text-[#e6e6eb] transition-colors whitespace-nowrap">
               Carreiras
             </a>
-            <a href="#recursos" className="hover:text-slate-900 dark:hover:text-[#e6e6eb] transition-colors">
+            <a href="#recursos" className="hover:text-slate-900 dark:hover:text-[#e6e6eb] transition-colors whitespace-nowrap">
               Recursos
             </a>
-            <a href="#planos" className="hover:text-slate-900 dark:hover:text-[#e6e6eb] transition-colors">
+            <a href="#planos" className="hover:text-slate-900 dark:hover:text-[#e6e6eb] transition-colors whitespace-nowrap">
               Planos
             </a>
-            <a href="#faq" className="hover:text-slate-900 dark:hover:text-[#e6e6eb] transition-colors">
+            <a href="#faq" className="hover:text-slate-900 dark:hover:text-[#e6e6eb] transition-colors whitespace-nowrap">
               Dúvidas
             </a>
           </nav>
 
-          <div className="flex items-center gap-0.5 sm:gap-2">
+          <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
             <button
               type="button"
               onClick={aoAlternarTema}
               aria-label={darkMode ? 'Ativar modo claro' : 'Ativar modo escuro'}
-              className="inline-flex items-center justify-center p-2 rounded-lg text-slate-700 dark:text-[#facc15] hover:bg-slate-100 dark:hover:bg-[#15151d] cursor-pointer"
+              className="inline-flex items-center justify-center p-2 rounded-lg text-slate-700 dark:text-[#facc15] hover:bg-slate-100 dark:hover:bg-[#15151d] cursor-pointer shrink-0"
             >
               {darkMode ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
             </button>
             <button
               type="button"
               {...acionadorDialogo(() => aoAbrirAuth('entrar'))}
-              className="px-2 sm:px-3 py-2 text-xs sm:text-sm font-semibold text-slate-700 dark:text-[#e6e6eb] hover:bg-slate-100 dark:hover:bg-[#15151d] rounded-lg transition-colors cursor-pointer"
+              className="px-2.5 sm:px-3 py-2 text-xs sm:text-sm font-semibold text-slate-700 dark:text-[#e6e6eb] hover:bg-slate-100 dark:hover:bg-[#15151d] rounded-lg transition-colors cursor-pointer whitespace-nowrap shrink-0"
             >
               Entrar
             </button>
             <button
               type="button"
               {...acionadorDialogo(() => aoAbrirAuth('cadastro'))}
-              className="px-2 sm:px-3.5 py-2 text-xs sm:text-sm font-bold text-white bg-slate-900 hover:bg-slate-800 dark:bg-orange-600 dark:hover:bg-orange-500 rounded-lg transition-colors cursor-pointer"
+              className="px-2.5 sm:px-3.5 py-2 text-xs sm:text-sm font-bold text-white bg-slate-900 hover:bg-slate-800 dark:bg-orange-600 dark:hover:bg-orange-500 rounded-lg transition-colors cursor-pointer whitespace-nowrap shrink-0"
             >
               <span className="sm:hidden">Testar grátis</span>
               <span className="hidden sm:inline">Testar {TRIAL_DIAS} dias grátis</span>

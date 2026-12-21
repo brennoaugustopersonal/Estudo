@@ -158,3 +158,47 @@ test('regressão: Memória Blindada não desbloqueia com apenas 4 avaliações d
   assert.equal(memoria?.desbloqueada, false);
   assert.equal(resultado.novasMedalhasDesbloqueadas.some((m) => m.id === 'badge-memoria-aco'), false);
 });
+
+test('regressão: datas inválidas não quebram obterDataChaveLocal nem listarBonusPendentes', async () => {
+  const { obterDataChaveLocal, gerarMissoesDiarias, listarBonusPendentes } = await import('./engagementEngine');
+  assert.equal(obterDataChaveLocal(new Date('data-invalida')), '');
+  const resumo = gerarMissoesDiarias({
+    tentativas: [
+      {
+        id: 't-hoje-1',
+        questaoId: 'q-1',
+        respostaUsuario: 'A',
+        acertou: true,
+        tempoSegundos: 20,
+        confianca: 'ALTA',
+        dataTentativa: new Date().toISOString(),
+      },
+      {
+        id: 't-hoje-2',
+        questaoId: 'q-2',
+        respostaUsuario: 'A',
+        acertou: true,
+        tempoSegundos: 20,
+        confianca: 'ALTA',
+        dataTentativa: new Date().toISOString(),
+      },
+      {
+        id: 't-hoje-3',
+        questaoId: 'q-3',
+        respostaUsuario: 'A',
+        acertou: true,
+        tempoSegundos: 20,
+        confianca: 'ALTA',
+        dataTentativa: new Date().toISOString(),
+      },
+    ],
+    historicoXP: [
+      { id: 'bad-1', descricao: 'Registro corrompido', pontosXP: 5, data: 'invalida', origem: 'SM2' },
+    ],
+    revisoesPendentes: 0,
+  });
+  const bonus = listarBonusPendentes(resumo, [
+    { id: 'bad-2', descricao: 'Missão Diária: Fila SM-2 em Dia', pontosXP: 30, data: 'invalida', origem: 'MEDALHA' },
+  ]);
+  assert.equal(bonus.length, 1);
+});

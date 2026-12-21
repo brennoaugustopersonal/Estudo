@@ -477,7 +477,12 @@ html:has(.dialogo-ui[open]) {
 }
 
 .dialogo-ui::backdrop {
-  background: rgb(0 0 0 / 75%);
+  background: rgb(0 0 0 / 82%);
+  backdrop-filter: blur(5px);
+}
+
+.dialogo-ui :is(h1, h2, h3)[tabindex="-1"]:focus-visible {
+  outline: none;
 }
 
 .pagina-publica nav a {
@@ -607,6 +612,163 @@ button.bg-orange-600.text-white:hover {
   animation: badgePop 220ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
 }
 
+@keyframes medalUnlockPop {
+  0% {
+    opacity: 0;
+    transform: scale(0.84) translate3d(0, 10px, 0);
+  }
+  58% {
+    opacity: 1;
+    transform: scale(1.045) translate3d(0, -2px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+}
+
+@keyframes shimmerSweep {
+  0% {
+    opacity: 0;
+    transform: translate3d(-130%, 0, 0) skewX(-18deg);
+  }
+  18% {
+    opacity: 0.75;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(160%, 0, 0) skewX(-18deg);
+  }
+}
+
+@keyframes xpFloatRise {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 10px, 0) scale(0.92);
+  }
+  14% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1.02);
+  }
+  26% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  80% {
+    opacity: 1;
+    transform: translate3d(0, -4px, 0) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(0, -14px, 0) scale(0.97);
+  }
+}
+
+@keyframes xpCounterBump {
+  0% {
+    transform: scale(1);
+  }
+  38% {
+    transform: scale(1.1);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes burstParticle {
+  0% {
+    opacity: 0;
+    transform: translate3d(-50%, -50%, 0) scale(0.3) rotate(var(--rot, 0deg));
+  }
+  20% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(calc(-50% + var(--tx, 0px)), calc(-50% + var(--ty, -24px)), 0) scale(1.05) rotate(calc(var(--rot, 0deg) + 95deg));
+  }
+}
+
+@keyframes toastProgressDrain {
+  from {
+    transform: scaleX(1);
+  }
+  to {
+    transform: scaleX(0);
+  }
+}
+
+@keyframes levelUpEnter {
+  0% {
+    opacity: 0;
+    transform: scale(0.9) translate3d(0, 16px, 0);
+  }
+  65% {
+    opacity: 1;
+    transform: scale(1.02) translate3d(0, -2px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+}
+
+.animate-medal-unlock {
+  animation: medalUnlockPop 420ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-shimmer-sweep {
+  animation: shimmerSweep 950ms cubic-bezier(0.22, 1, 0.36, 1) 120ms 1 both;
+}
+
+.animate-xp-float {
+  animation: xpFloatRise 2800ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-xp-bump {
+  animation: xpCounterBump 280ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.animate-burst-particle {
+  animation: burstParticle 680ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-toast-drain {
+  transform-origin: left center;
+  animation: toastProgressDrain 6500ms linear forwards;
+}
+
+.animate-level-up {
+  animation: levelUpEnter 460ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.medal-sheen-layer {
+  position: relative;
+  overflow: hidden;
+}
+
+.medal-sheen-layer::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  width: 48%;
+  pointer-events: none;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(251, 191, 36, 0.16) 45%,
+    rgba(255, 255, 255, 0.28) 52%,
+    rgba(249, 115, 22, 0.12) 60%,
+    transparent 100%
+  );
+  animation: shimmerSweep 980ms cubic-bezier(0.22, 1, 0.36, 1) 140ms 1 both;
+}
+
+.group\/toast:hover .animate-toast-drain {
+  animation-play-state: paused;
+}
+
 .progress-fill {
   transition: width 450ms cubic-bezier(0.22, 1, 0.36, 1);
 }
@@ -634,8 +796,19 @@ button.bg-orange-600.text-white:hover {
 @media (prefers-reduced-motion: reduce) {
   .animate-fade-slide-up,
   .animate-modal-enter,
-  .animate-toast-enter {
+  .animate-toast-enter,
+  .animate-badge-pop,
+  .animate-medal-unlock,
+  .animate-shimmer-sweep,
+  .animate-xp-float,
+  .animate-xp-bump,
+  .animate-burst-particle,
+  .animate-toast-drain,
+  .animate-level-up {
     animation: none !important;
+  }
+  .medal-sheen-layer::after {
+    display: none !important;
   }
   .btn-tactile:active,
   .card-interactive:hover {

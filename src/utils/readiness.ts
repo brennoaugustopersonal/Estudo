@@ -57,9 +57,10 @@ export function calcularProntidaoPreparacao(dados: DadosProntidaoEntrada): Resul
     : 0;
   const taxaAproveitamentoQuestoesDificeis = Math.round(taxaAproveitamentoDificeisBruta * fatorMaturidadeAmostra * 10) / 10;
 
-  // 4. Estabilidade de retenção (baseada em tópicos revisados e dominados)
+  // 4. Estabilidade de retenção (contagens cumulativas: DOMINADO já integra REVISADO)
+  const revisadosOuDominados = Math.max(dados.topicosRevisados, dados.topicosDominados);
   const estabilidadeRetencao = totalTopicos > 0
-    ? Math.min(100, Math.round(((dados.topicosRevisados + dados.topicosDominados) / totalTopicos) * 100))
+    ? Math.min(100, Math.round((revisadosOuDominados / totalTopicos) * 100))
     : 0;
 
   // 5. Cálculo do Índice Geral Ponderado
@@ -125,3 +126,62 @@ export function calcularProntidaoPreparacao(dados: DadosProntidaoEntrada): Resul
     limitesEstimativaAviso,
   };
 }
+
+export interface ContagemTopicosEdital {
+  totalTopicosEdital: number;
+  topicosLidos: number;
+  topicosPraticados: number;
+  topicosRevisados: number;
+  topicosDominados: number;
+  topicosAvancadosUnicos: number;
+}
+
+/**
+ * Converte o mapa de status único por tópico (LIDO | PRATICADO | REVISADO | DOMINADO)
+ * em contagens cumulativas restritas aos tópicos do edital ativo, alinhadas com a fórmula
+ * de calcularProntidaoPreparacao (onde DOMINADO também conta como LIDO, PRATICADO e REVISADO).
+ */
+export function contarTopicosCumulativosEdital(
+  idsTopicosEdital: string[],
+  topicosEstudados: Record<string, string | undefined>
+): ContagemTopicosEdital {
+  const unicos = Array.from(new Set(idsTopicosEdital));
+  let topicosLidos = 0;
+  let topicosPraticados = 0;
+  let topicosRevisados = 0;
+  let topicosDominados = 0;
+  let topicosAvancadosUnicos = 0;
+
+  for (const id of unicos) {
+    const status = topicosEstudados[id];
+    if (!status) continue;
+    if (status === 'DOMINADO') {
+      topicosLidos++;
+      topicosPraticados++;
+      topicosRevisados++;
+      topicosDominados++;
+      topicosAvancadosUnicos++;
+    } else if (status === 'REVISADO') {
+      topicosLidos++;
+      topicosPraticados++;
+      topicosRevisados++;
+      topicosAvancadosUnicos++;
+    } else if (status === 'PRATICADO') {
+      topicosLidos++;
+      topicosPraticados++;
+      topicosAvancadosUnicos++;
+    } else if (status === 'LIDO') {
+      topicosLidos++;
+    }
+  }
+
+  return {
+    totalTopicosEdital: unicos.length,
+    topicosLidos,
+    topicosPraticados,
+    topicosRevisados,
+    topicosDominados,
+    topicosAvancadosUnicos,
+  };
+}
+

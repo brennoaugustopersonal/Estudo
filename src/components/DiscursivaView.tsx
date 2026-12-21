@@ -60,6 +60,7 @@ const LaboratorioDiscursiva: React.FC = () => {
   const [textoRedacao, setTextoRedacao] = useState('');
   const [espelhoAberto, setEspelhoAberto] = useState(false);
   const [esqueletoAberto, setEsqueletoAberto] = useState(false);
+  const [confirmandoEsqueleto, setConfirmandoEsqueleto] = useState(false);
 
   const esqueletoGuiado = useMemo(() => gerarEsqueletoDiscursivaGuiado(casoAtual), [casoAtual]);
 
@@ -352,21 +353,44 @@ const LaboratorioDiscursiva: React.FC = () => {
                 Esqueleto Guiado por Parágrafo + Banco de Conectivos
               </div>
               <div className="flex items-center gap-2">
-                <button
-                  type="button"
-                  onClick={() => {
-                    if (
-                      textoRedacao.trim().length > 0 &&
-                      !window.confirm('Substituir o rascunho atual pela estrutura guiada de 4 parágrafos?')
-                    ) {
-                      return;
-                    }
-                    editarTexto(esqueletoGuiado.rascunhoBase);
-                  }}
-                  className="px-2.5 py-1 text-[11px] font-semibold rounded-lg bg-orange-600 text-white hover:bg-orange-700 transition-colors cursor-pointer"
-                >
-                  Inserir Estrutura Base
-                </button>
+                {confirmandoEsqueleto ? (
+                  <>
+                    <span className="text-[11px] text-amber-700 dark:text-amber-300 font-medium">
+                      Substituir rascunho atual?
+                    </span>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        editarTexto(esqueletoGuiado.rascunhoBase);
+                        setConfirmandoEsqueleto(false);
+                      }}
+                      className="px-2.5 py-1 text-[11px] font-semibold rounded-lg bg-orange-600 text-white hover:bg-orange-700 transition-colors cursor-pointer"
+                    >
+                      Confirmar
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setConfirmandoEsqueleto(false)}
+                      className="px-2.5 py-1 text-[11px] font-semibold rounded-lg border border-slate-200 dark:border-[#23232c] text-slate-700 dark:text-[#cfcfd8] hover:bg-slate-50 dark:hover:bg-[#14141c] cursor-pointer"
+                    >
+                      Cancelar
+                    </button>
+                  </>
+                ) : (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      if (textoRedacao.trim().length > 0) {
+                        setConfirmandoEsqueleto(true);
+                        return;
+                      }
+                      editarTexto(esqueletoGuiado.rascunhoBase);
+                    }}
+                    className="px-2.5 py-1 text-[11px] font-semibold rounded-lg bg-orange-600 text-white hover:bg-orange-700 transition-colors cursor-pointer"
+                  >
+                    Inserir Estrutura Base
+                  </button>
+                )}
                 <button
                   type="button"
                   onClick={() => setEsqueletoAberto((prev) => !prev)}

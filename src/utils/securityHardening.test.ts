@@ -15,6 +15,15 @@ test('obterHeadersSegurancaProducao aplica CSP, anti-clickjacking e HSTS em HTTP
 
   const httpHeaders = obterHeadersSegurancaProducao(false);
   assert.equal(httpHeaders['Strict-Transport-Security'], undefined);
+
+  const previewHeaders = obterHeadersSegurancaProducao(true, { permitirIframePreview: true });
+  assert.equal(previewHeaders['X-Frame-Options'], undefined);
+  assert.ok(
+    previewHeaders['Content-Security-Policy'].includes(
+      "frame-ancestors 'self' https://aistudio.google.com https://*.google.com"
+    )
+  );
+  assert.ok(!previewHeaders['Content-Security-Policy'].includes("frame-ancestors 'none'"));
 });
 
 test('sanitizarTextoEntradaIA remove caracteres de controle e respeita teto de tamanho', () => {

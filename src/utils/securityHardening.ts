@@ -1,6 +1,6 @@
 export interface HeadersSeguranca {
   'X-Content-Type-Options': string;
-  'X-Frame-Options': string;
+  'X-Frame-Options'?: string;
   'Referrer-Policy': string;
   'Permissions-Policy': string;
   'Cross-Origin-Opener-Policy': string;
@@ -8,12 +8,23 @@ export interface HeadersSeguranca {
   'Strict-Transport-Security'?: string;
 }
 
-export function obterHeadersSegurancaProducao(ehHttps: boolean): HeadersSeguranca {
+export interface OpcoesHeadersSeguranca {
+  permitirIframePreview?: boolean;
+}
+
+export function obterHeadersSegurancaProducao(
+  ehHttps: boolean,
+  opcoes: OpcoesHeadersSeguranca = {}
+): HeadersSeguranca {
+  const frameAncestors = opcoes.permitirIframePreview
+    ? "frame-ancestors 'self' https://aistudio.google.com https://*.google.com"
+    : "frame-ancestors 'none'";
+
   const csp = [
     "default-src 'self'",
     "base-uri 'self'",
     "object-src 'none'",
-    "frame-ancestors 'none'",
+    frameAncestors,
     "script-src 'self' 'unsafe-inline' https://apis.google.com https://accounts.google.com https://*.firebaseapp.com",
     "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
     "font-src 'self' data: https://fonts.gstatic.com",
@@ -24,12 +35,15 @@ export function obterHeadersSegurancaProducao(ehHttps: boolean): HeadersSeguranc
 
   const headers: HeadersSeguranca = {
     'X-Content-Type-Options': 'nosniff',
-    'X-Frame-Options': 'DENY',
     'Referrer-Policy': 'strict-origin-when-cross-origin',
     'Permissions-Policy': 'camera=(), microphone=(), geolocation=(), payment=(self)',
     'Cross-Origin-Opener-Policy': 'same-origin-allow-popups',
     'Content-Security-Policy': csp,
   };
+
+  if (!opcoes.permitirIframePreview) {
+    headers['X-Frame-Options'] = 'DENY';
+  }
 
   if (ehHttps) {
     headers['Strict-Transport-Security'] = 'max-age=31536000; includeSubDomains';

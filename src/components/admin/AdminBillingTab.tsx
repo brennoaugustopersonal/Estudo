@@ -1,0 +1,152 @@
+import React from 'react';
+import { CheckCircle2, AlertTriangle } from 'lucide-react';
+import { PLANOS_ASSINATURA, formatarBRL } from '../../config/planos';
+import type { MetricasPainelAdmin } from '../../utils/adminAnalytics';
+
+export interface BillingStatusAdmin {
+  configured: boolean;
+  webhookConfigured: boolean;
+  firestoreSyncConfigured?: boolean;
+}
+
+interface AdminBillingTabProps {
+  billingStatus: BillingStatusAdmin | null;
+  metricas: MetricasPainelAdmin;
+  carregandoBilling: boolean;
+}
+
+export const AdminBillingTab: React.FC<AdminBillingTabProps> = ({
+  billingStatus,
+  metricas,
+  carregandoBilling,
+}) => {
+  const itensCheck = [
+    {
+      titulo: 'Chave secreta Stripe no servidor',
+      ok: Boolean(billingStatus?.configured),
+      detalhe: billingStatus?.configured
+        ? 'Checkout de cartão recorrente e Pix prontos para uso.'
+        : 'Defina STRIPE_SECRET_KEY nas variáveis do servidor.',
+    },
+    {
+      titulo: 'Webhook de eventos Stripe',
+      ok: Boolean(billingStatus?.webhookConfigured),
+      detalhe: billingStatus?.webhookConfigured
+        ? 'Assinatura de webhook configurada para validar confirmações.'
+        : 'Defina STRIPE_WEBHOOK_SECRET para confirmar pagamentos automaticamente.',
+    },
+    {
+      titulo: 'Sincronização automática com Firestore',
+      ok: Boolean(billingStatus?.firestoreSyncConfigured),
+      detalhe: billingStatus?.firestoreSyncConfigured
+        ? 'Liberação de planos sincronizada após confirmação da Stripe.'
+        : 'Verifique as credenciais de sincronização no servidor.',
+    },
+  ];
+
+  return (
+    <div className="space-y-6">
+      {/* Estado da integração */}
+      <section className="rounded-xl border border-slate-200 dark:border-[#1b1b22] bg-white dark:bg-[#0b0b0f] overflow-hidden">
+        <div className="px-4 py-3 border-b border-slate-100 dark:border-[#1b1b22] flex items-center justify-between gap-3">
+          <div>
+            <h3 className="text-sm font-semibold text-slate-900 dark:text-[#e6e6eb]">
+              Integração Stripe
+            </h3>
+            <p className="text-[11px] text-slate-500 dark:text-[#848494]">
+              Apenas indicadores de configuração são exibidos aqui — nenhuma chave privada é enviada ao navegador.
+            </p>
+          </div>
+          {carregandoBilling && (
+            <span className="text-[11px] text-slate-400">Verificando...</span>
+          )}
+        </div>
+
+        <div className="divide-y divide-slate-100 dark:divide-[#1b1b22]">
+          {itensCheck.map((item) => (
+            <div key={item.titulo} className="px-4 py-3.5 flex items-start justify-between gap-4">
+              <div className="flex items-start gap-2.5">
+                {item.ok ? (
+                  <CheckCircle2 className="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0 mt-0.5" />
+                ) : (
+                  <AlertTriangle className="w-4 h-4 text-amber-600 dark:text-amber-400 shrink-0 mt-0.5" />
+                )}
+                <div>
+                  <div className="text-xs font-semibold text-slate-900 dark:text-[#e6e6eb]">
+                    {item.titulo}
+                  </div>
+                  <div className="text-[11px] text-slate-500 dark:text-[#9898a6] mt-0.5">
+                    {item.detalhe}
+                  </div>
+                </div>
+              </div>
+              <span
+                className={`text-[11px] font-medium whitespace-nowrap shrink-0 ${
+                  item.ok
+                    ? 'text-emerald-700 dark:text-emerald-400'
+                    : 'text-amber-700 dark:text-amber-400'
+                }`}
+              >
+                {billingStatus ? (item.ok ? 'Configurado' : 'Pendente') : 'Indisponível'}
+              </span>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* Catálogo de planos e contribuição */}
+      <section className="rounded-xl border border-slate-200 dark:border-[#1b1b22] bg-white dark:bg-[#0b0b0f] overflow-hidden">
+        <div className="px-4 py-3 border-b border-slate-100 dark:border-[#1b1b22] flex items-center justify-between">
+          <h3 className="text-sm font-semibold text-slate-900 dark:text-[#e6e6eb]">
+            Catálogo de planos e receita estimada
+          </h3>
+          <span className="font-mono tabular-nums text-xs font-semibold text-slate-900 dark:text-[#e6e6eb]">
+            MRR {formatarBRL(metricas.mrrEstimadoReais)}
+          </span>
+        </div>
+
+        <div className="overflow-x-auto">
+          <table className="w-full text-left border-collapse text-xs">
+            <thead>
+              <tr className="border-b border-slate-100 dark:border-[#1b1b22] text-[11px] font-medium text-slate-500 dark:text-[#848494]">
+                <th className="py-2.5 px-4">Plano</th>
+                <th className="py-2.5 px-3 text-right">Duração</th>
+                <th className="py-2.5 px-3 text-right">Preço ciclo</th>
+                <th className="py-2.5 px-3 text-right">Equiv. mensal</th>
+                <th className="py-2.5 px-3 text-right">Assinantes</th>
+                <th className="py-2.5 px-4 text-right">MRR est.</th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-slate-100 dark:divide-[#1b1b22]">
+              {PLANOS_ASSINATURA.map((plano) => {
+                const stat = metricas.distribuicaoPlanos.find((p) => p.chave === plano.id);
+                return (
+                  <tr key={plano.id}>
+                    <td className="py-2.5 px-4 font-semibold text-slate-900 dark:text-[#e6e6eb]">
+                      {plano.nome}
+                    </td>
+                    <td className="py-2.5 px-3 text-right font-mono tabular-nums text-slate-600 dark:text-[#b4b4c0]">
+                      {plano.duracaoDias}d
+                    </td>
+                    <td className="py-2.5 px-3 text-right font-mono tabular-nums text-slate-700 dark:text-[#cfcfd8]">
+                      {formatarBRL(plano.precoTotalReais)}
+                    </td>
+                    <td className="py-2.5 px-3 text-right font-mono tabular-nums text-slate-700 dark:text-[#cfcfd8]">
+                      {formatarBRL(plano.precoMensalEquivalente)}
+                    </td>
+                    <td className="py-2.5 px-3 text-right font-mono tabular-nums text-slate-900 dark:text-[#e6e6eb]">
+                      {stat?.quantidade ?? 0}
+                    </td>
+                    <td className="py-2.5 px-4 text-right font-mono tabular-nums font-semibold text-emerald-700 dark:text-emerald-400">
+                      {formatarBRL(stat?.mrrReais ?? 0)}
+                    </td>
+                  </tr>
+                );
+              })}
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+  );
+};

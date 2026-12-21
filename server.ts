@@ -33,12 +33,18 @@ app.disable('x-powered-by');
 app.set('trust proxy', 1);
 const PORT = process.env.PORT ? parseInt(process.env.PORT, 10) : 3000;
 
+const PERMITIR_IFRAME_PREVIEW =
+  process.env.NODE_ENV !== 'production' ||
+  /^https:\/\/ais-(dev|pre)-/i.test(process.env.APP_URL || '');
+
 app.use((req: Request, res: Response, next: NextFunction) => {
   const ehHttps =
     req.secure ||
     String(req.headers['x-forwarded-proto'] || '').split(',')[0].trim() === 'https' ||
     process.env.NODE_ENV === 'production';
-  const headers = obterHeadersSegurancaProducao(ehHttps);
+  const headers = obterHeadersSegurancaProducao(ehHttps, {
+    permitirIframePreview: PERMITIR_IFRAME_PREVIEW,
+  });
   for (const [k, v] of Object.entries(headers)) {
     if (v) res.setHeader(k, v);
   }
@@ -180,9 +186,17 @@ function sanitizarUrlHttp(url: unknown): string | null {
   }
 }
 
+function redigirSegredosStripe(texto: string, maxLen = 140): string {
+  return texto
+    .replace(/(sk|rk|pk|whsec)_[a-zA-Z0-9_]+/g, '[redacted]')
+    .replace(/[\r\n\t]+/g, ' ')
+    .trim()
+    .slice(0, maxLen);
+}
+
 function sanitizarTextoCurto(valor: unknown, padrao: string, maxLen = 120): string {
   if (typeof valor !== 'string') return padrao;
-  const limpo = valor.replace(/[\r\n\t]+/g, ' ').trim();
+  const limpo = sanitizarTextoEntradaIA(valor, maxLen * 2).replace(/[\r\n\t]+/g, ' ').trim();
   return limpo ? limpo.slice(0, maxLen) : padrao;
 }
 
@@ -800,6 +814,7 @@ async function verificarFirebaseIdToken(
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ idToken }),
+        signal: AbortSignal.timeout(10000),
       }
     );
     if (!resp.ok) return null;
@@ -961,6 +976,7 @@ app.post('/api/billing/checkout', limitarRotasBilling, async (req: Request, res:
         'Idempotency-Key': idempotencyKey,
       },
       body: params.toString(),
+      signal: AbortSignal.timeout(15000),
     });
 
     const stripeData = (await stripeResp.json()) as {
@@ -972,7 +988,7 @@ app.post('/api/billing/checkout', limitarRotasBilling, async (req: Request, res:
     const checkoutUrl = sanitizarUrlHttp(stripeData?.url);
     if (!stripeResp.ok || !checkoutUrl) {
       const msgSegura = typeof stripeData?.error?.message === 'string'
-        ? stripeData.error.message.replace(/(sk|rk|pk|whsec)_[a-zA-Z0-9_]+/g, '[redacted]').slice(0, 220)
+        ? redigirSegredosStripe(stripeData.error.message, 220)
         : '';
       console.error('Erro Stripe Checkout:', stripeResp.status, stripeData?.error?.code, stripeData?.error?.param, msgSegura);
       return res.status(502).json({
@@ -1037,6 +1053,7 @@ app.post('/api/billing/portal', limitarRotasBilling, async (req: Request, res: R
         'Content-Type': 'application/x-www-form-urlencoded',
       },
       body: portalParams.toString(),
+      signal: AbortSignal.timeout(15000),
     });
     const portalData = (await portalResp.json()) as { url?: string };
     const urlSegura = sanitizarUrlHttp(portalData?.url);
@@ -1073,7 +1090,7 @@ app.get('/api/billing/session-status', limitarRotasBilling, async (req: Request,
   try {
     const resp = await fetch(
       `https://api.stripe.com/v1/checkout/sessions/${encodeURIComponent(sessionId)}`,
-      { headers: { Authorization: `Bearer ${stripeSecretKey}` } }
+      { headers: { Authorization: `Bearer ${stripeSecretKey}` }, signal: AbortSignal.timeout(15000) }
     );
     const data = (await resp.json()) as {
       status?: string;
@@ -1121,7 +1138,8 @@ app.post('/api/admin/cancel-stripe-subscription', limitarRotasBilling, async (re
   }
 
   const body = req.body && typeof req.body === 'object' ? (req.body as Record<string, unknown>) : {};
-  const uidRaw = typeof body.uid === 'string' ? body.uid.trim() : '';
+  const uidBruto = typeof body.uid === 'string' ? body.uid.trim() : '';
+  const uidRaw = /^[a-zA-Z0-9_-]{1,128}$/.test(uidBruto) ? uidBruto : '';
   const subscriptionIdRaw = typeof body.subscriptionId === 'string' ? body.subscriptionId.trim() : '';
   const customerIdRaw = typeof body.customerId === 'string' ? body.customerId.trim() : '';
   const emailRaw = typeof body.email === 'string' ? body.email.trim().toLowerCase() : '';
@@ -1138,13 +1156,13 @@ app.post('/api/admin/cancel-stripe-subscription', limitarRotasBilling, async (re
     if (buscandoPorEmailSemVinculo) {
       const buscaResp = await fetch(
         `https://api.stripe.com/v1/customers?email=${encodeURIComponent(emailRaw)}&limit=10`,
-        { headers: { Authorization: `Bearer ${stripeSecretKey}` } }
+        { headers: { Authorization: `Bearer ${stripeSecretKey}` }, signal: AbortSignal.timeout(15000) }
       );
       if (!buscaResp.ok) {
         const errText = await buscaResp.text().catch(() => '');
         return res.status(502).json({
           ok: false,
-          error: `Falha ao consultar cliente na Stripe (HTTP ${buscaResp.status}): ${errText.slice(0, 140)}`,
+          error: `Falha ao consultar cliente na Stripe (HTTP ${buscaResp.status}): ${redigirSegredosStripe(errText)}`,
         });
       }
       const buscaJson = (await buscaResp.json()) as {
@@ -1158,13 +1176,13 @@ app.post('/api/admin/cancel-stripe-subscription', limitarRotasBilling, async (re
     for (const customerId of customerIds) {
       const subsResp = await fetch(
         `https://api.stripe.com/v1/subscriptions?customer=${encodeURIComponent(customerId)}&status=all&limit=20`,
-        { headers: { Authorization: `Bearer ${stripeSecretKey}` } }
+        { headers: { Authorization: `Bearer ${stripeSecretKey}` }, signal: AbortSignal.timeout(15000) }
       );
       if (!subsResp.ok) {
         const errText = await subsResp.text().catch(() => '');
         return res.status(502).json({
           ok: false,
-          error: `Falha ao listar assinaturas na Stripe (HTTP ${subsResp.status}): ${errText.slice(0, 140)}`,
+          error: `Falha ao listar assinaturas na Stripe (HTTP ${subsResp.status}): ${redigirSegredosStripe(errText)}`,
         });
       }
       const subsJson = (await subsResp.json()) as {
@@ -1204,13 +1222,14 @@ app.post('/api/admin/cancel-stripe-subscription', limitarRotasBilling, async (re
         {
           method: 'DELETE',
           headers: { Authorization: `Bearer ${stripeSecretKey}` },
+          signal: AbortSignal.timeout(15000),
         }
       );
       if (delResp.ok || delResp.status === 404) {
         canceledIds.push(subId);
       } else {
         const errText = await delResp.text().catch(() => '');
-        falhas.push(`${subId} (HTTP ${delResp.status}): ${errText.slice(0, 120)}`);
+        falhas.push(`${subId} (HTTP ${delResp.status}): ${redigirSegredosStripe(errText, 120)}`);
       }
     }
 

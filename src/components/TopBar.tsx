@@ -215,7 +215,12 @@ export const TopBar: React.FC<TopBarProps> = ({
               <Award className="w-3.5 h-3.5 text-amber-500" />
               <span>Nv. {nivelUsuario.nivel}</span>
               <span className="text-slate-300 dark:text-zinc-700">·</span>
-              <span className="text-orange-700 dark:text-amber-400 font-mono tabular-nums">{xpTotal} XP</span>
+              <span
+                key={xpTotal}
+                className="text-orange-700 dark:text-amber-400 font-mono tabular-nums inline-block animate-xp-bump"
+              >
+                {xpTotal} XP
+              </span>
             </button>
 
             {aoAbrirTutor && (

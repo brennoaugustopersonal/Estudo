@@ -29,6 +29,7 @@ export interface ResumoMissoesDiarias {
 }
 
 export function obterDataChaveLocal(agora: Date = new Date()): string {
+  if (!(agora instanceof Date) || Number.isNaN(agora.getTime())) return '';
   const brasiliaMs = agora.getTime() - 3 * 60 * 60 * 1000;
   return new Date(brasiliaMs).toISOString().slice(0, 10);
 }
@@ -100,8 +101,11 @@ export function gerarMissoesDiarias(params: {
 
   const m1Concluida = questoesHoje >= 10;
   const m2Concluida = questoesHoje >= 5 && taxaHoje >= 70;
-  const feitas = params.historicoXP?.filter(h => h.origem === 'SM2' &&
-    obterDataChaveLocal(new Date(h.data)) === dataChave).length ?? 0;
+  const feitas = params.historicoXP?.filter((h) => {
+    if (h.origem !== 'SM2') return false;
+    const dt = new Date(h.data);
+    return !Number.isNaN(dt.getTime()) && obterDataChaveLocal(dt) === dataChave;
+  }).length ?? 0;
   const totalFila = feitas + params.revisoesPendentes;
   const m3Concluida = params.revisoesPendentes === 0 && (feitas > 0 || questoesHoje >= 3);
 

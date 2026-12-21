@@ -1,4 +1,4 @@
-import React, { createContext, useContext, useState, useEffect, useMemo } from 'react';
+import React, { createContext, useContext, useState, useEffect, useMemo, useCallback, useRef } from 'react';
 import {
   ConcursoId,
   Concurso,
@@ -34,7 +34,7 @@ import { METAS_PADRAO, sanitizarMetas, ehLicaoConcluida, extrairDataLocalDeStrin
 import { obterDataChaveLocal } from '../utils/engagementEngine';
 import { CONFIG_CRONOGRAMA_PADRAO } from '../utils/cronogramaEngine';
 import { mesclarQuestoesComRecortes } from '../utils/examClipper';
-import { calcularProntidaoPreparacao } from '../utils/readiness';
+import { calcularProntidaoPreparacao, contarTopicosCumulativosEdital } from '../utils/readiness';
 import { calcularMetricasReaisProntidao } from '../utils/studyAnalytics';
 import {
   alternarCampoSubitem,
@@ -60,6 +60,7 @@ import { chaveAluno } from '../utils/studentStorage';
 import { prepararBackup } from '../utils/restoreBackup';
 import { vinculos } from '../utils/versoesQuestoes';
 import { temProgressoParaRecuperar, unirTopicos, type ProgressoCompacto } from '../utils/cloudProgress';
+import type { EventoPromocaoNivel, EventoXPToast } from '../components/GamificationEffects';
 
 export interface SimuladoPreset {
   banca?: string;
@@ -186,6 +187,7 @@ interface AppContextType {
   salvarAnotacaoQuestao: (questaoId: string, anotacao: string) => void;
   salvarPendencias: () => void;
   exportarDadosJson: () => string;
+  inspecionarBackupJson: (jsonString: string) => { valido: true; legado: boolean; tentativas: number; xpTotal: number } | { valido: false };
   importarDadosJson: (jsonString: string) => boolean;
   reiniciarProgresso: () => void;
 
@@ -203,7 +205,14 @@ interface AppContextType {
     pontosLiquidos: number;
   }) => void;
   notificacaoMedalhaRecente: Medalha | null;
+  totalNotificacoesMedalhaNaFila: number;
+  idsMedalhasRecemDesbloqueadas: string[];
+  marcarMedalhasVistas: () => void;
   fecharNotificacaoMedalha: () => void;
+  eventosXPRecentes: EventoXPToast[];
+  dispensarEventoXP: (id: string) => void;
+  eventoPromocaoNivel: EventoPromocaoNivel | null;
+  fecharPromocaoNivel: () => void;
 
   // Metas Semanais & Diárias
   metasEstudo: MetasEstudo;
@@ -364,7 +373,12 @@ export const AppProvider: React.FC<{ children: React.ReactNode; uid: string }> =
       origem: 'LICAO',
     },
   ]);
-  const [notificacaoMedalhaRecente, setNotificacaoMedalhaRecente] = useState<Medalha | null>(null);
+  const [filaNotificacoesMedalha, setFilaNotificacoesMedalha] = useState<Medalha[]>([]);
+  const [idsMedalhasRecemDesbloqueadas, setIdsMedalhasRecemDesbloqueadas] = useState<string[]>([]);
+  const [eventosXPRecentes, setEventosXPRecentes] = useState<EventoXPToast[]>([]);
+  const [eventoPromocaoNivel, setEventoPromocaoNivel] = useState<EventoPromocaoNivel | null>(null);
+  const xpAtualRef = useRef<number>(80);
+  const timersXPRef = useRef<Map<string, number>>(new Map());
   const [metasEstudo, setMetasEstudo] = useState<MetasEstudo>(METAS_PADRAO);
   const [questaoFocadaId, setQuestaoFocadaId] = useState<string | null>(questaoFocadaInicial);
   const [questoesRecortadas, setQuestoesRecortadas] = useState<Questao[]>([]);
@@ -430,9 +444,16 @@ export const AppProvider: React.FC<{ children: React.ReactNode; uid: string }> =
     if (versao.substituirResumo) return;
     if (remoto.geracao !== versao.geracao) {
       const copia = backupAtual.current();
-      if (copia) localStorage.setItem(chaveRecuperacao, copia);
+      if (copia) {
+        try {
+          localStorage.setItem(chaveRecuperacao, copia);
+        } catch {
+          // Ignora falha de cota no backup automático antes de sincronizar
+        }
+      }
       limparHistorico(true);
       setVersao({ geracao: remoto.geracao, geracaoBase: remoto.geracao, substituirResumo: false });
+      xpAtualRef.current = remoto.xpTotal;
       setXpTotal(remoto.xpTotal);
       setTopicosEstudados(remoto.topicosEstudados);
       setQuestoesFavoritas(remoto.questoesFavoritas);
@@ -440,7 +461,11 @@ export const AppProvider: React.FC<{ children: React.ReactNode; uid: string }> =
       if (remoto.concursoAtivoId) setConcursoAtivoId(remoto.concursoAtivoId);
       return;
     }
-    setXpTotal(atual => Math.max(atual, remoto.xpTotal));
+    setXpTotal((atual) => {
+      const proximo = Math.max(atual, remoto.xpTotal);
+      xpAtualRef.current = proximo;
+      return proximo;
+    });
     setTopicosEstudados(atual => unirTopicos(remoto.topicosEstudados, atual));
     setQuestoesFavoritas(atual => [...new Set([...atual, ...remoto.questoesFavoritas])]);
     setProgressoLeiSeca(atual => ({
@@ -487,7 +512,11 @@ export const AppProvider: React.FC<{ children: React.ReactNode; uid: string }> =
         if (dados.anotacoesQuestoes && typeof dados.anotacoesQuestoes === 'object') {
           setAnotacoesQuestoes(sanitizarMapaSeguro(dados.anotacoesQuestoes, (v): v is string => typeof v === 'string'));
         }
-        if (typeof dados.xpTotal === 'number') setXpTotal(dados.xpTotal);
+        if (typeof dados.xpTotal === 'number' && Number.isFinite(dados.xpTotal) && dados.xpTotal >= 0) {
+          const xpValido = Math.round(dados.xpTotal);
+          xpAtualRef.current = xpValido;
+          setXpTotal(xpValido);
+        }
         if (Array.isArray(dados.medalhas)) {
           const medalhasCarregadas = sanitizarMedalhasImportadas(dados.medalhas, MEDALHAS_PADRAO);
           setMedalhas(normalizarProgressoMemoriaAco(medalhasCarregadas, itensRevisaoCarregados));
@@ -496,18 +525,22 @@ export const AppProvider: React.FC<{ children: React.ReactNode; uid: string }> =
         if (Array.isArray(dados.historicoXP)) setHistoricoXP(sanitizarHistoricoXPImportado(dados.historicoXP));
         if (dados.metasEstudo) setMetasEstudo(sanitizarMetas(dados.metasEstudo));
         if (dados.progressoLeiSeca && typeof dados.progressoLeiSeca === 'object') {
+          const acertosLacunasRaw = Number(dados.progressoLeiSeca.acertosLacunasTotal);
           setProgressoLeiSeca({
             artigosLidos: Array.isArray(dados.progressoLeiSeca.artigosLidos)
-              ? dados.progressoLeiSeca.artigosLidos
+              ? sanitizarListaIdsImportada(dados.progressoLeiSeca.artigosLidos)
               : [],
             artigosFavoritos: Array.isArray(dados.progressoLeiSeca.artigosFavoritos)
-              ? dados.progressoLeiSeca.artigosFavoritos
+              ? sanitizarListaIdsImportada(dados.progressoLeiSeca.artigosFavoritos)
               : [],
-            notasArtigos:
-              dados.progressoLeiSeca.notasArtigos && typeof dados.progressoLeiSeca.notasArtigos === 'object'
-                ? dados.progressoLeiSeca.notasArtigos
-                : {},
-            acertosLacunasTotal: Number(dados.progressoLeiSeca.acertosLacunasTotal) || 0,
+            notasArtigos: sanitizarMapaSeguro(
+              dados.progressoLeiSeca.notasArtigos,
+              (v): v is string => typeof v === 'string'
+            ),
+            acertosLacunasTotal:
+              Number.isFinite(acertosLacunasRaw) && acertosLacunasRaw > 0
+                ? Math.floor(acertosLacunasRaw)
+                : 0,
           });
         }
         if (Array.isArray(dados.historicoDiscursivas)) {
@@ -665,23 +698,94 @@ export const AppProvider: React.FC<{ children: React.ReactNode; uid: string }> =
     setAbaAtiva('lei-seca');
   };
 
+  useEffect(() => {
+    xpAtualRef.current = xpTotal;
+  }, [xpTotal]);
+
+  useEffect(() => {
+    const timers = timersXPRef.current;
+    return () => {
+      timers.forEach((timerId) => window.clearTimeout(timerId));
+      timers.clear();
+    };
+  }, []);
+
+  const dispensarEventoXP = useCallback((id: string) => {
+    const timer = timersXPRef.current.get(id);
+    if (timer !== undefined) {
+      window.clearTimeout(timer);
+      timersXPRef.current.delete(id);
+    }
+    setEventosXPRecentes((prev) => prev.filter((ev) => ev.id !== id));
+  }, []);
+
+  const emitirEventoXP = useCallback(
+    (pontosXP: number, descricao: string, origem: RegistroHistoricoXP['origem'], xpAntes: number, xpDepois: number) => {
+      if (pontosXP > 0) {
+        const id = `evt-${Date.now()}-${Math.random().toString(36).substring(2, 7)}`;
+        setEventosXPRecentes((prev) => [...prev.slice(-3), { id, pontosXP, descricao, origem }]);
+        const timer = window.setTimeout(() => {
+          timersXPRef.current.delete(id);
+          setEventosXPRecentes((prev) => prev.filter((ev) => ev.id !== id));
+        }, 2900);
+        timersXPRef.current.set(id, timer);
+      }
+      const nivelAntes = calcularNivelUsuario(xpAntes);
+      const nivelDepois = calcularNivelUsuario(xpDepois);
+      if (nivelDepois.nivel > nivelAntes.nivel) {
+        setEventoPromocaoNivel({ nivelAnterior: nivelAntes, nivelNovo: nivelDepois });
+      }
+    },
+    []
+  );
+
+  const enfileirarMedalhasDesbloqueadas = useCallback((novas: Medalha[]) => {
+    if (!novas.length) return;
+    setFilaNotificacoesMedalha((prev) => {
+      const existentes = new Set(prev.map((m) => m.id));
+      const inéditas = novas.filter((m) => !existentes.has(m.id));
+      return inéditas.length ? [...prev, ...inéditas] : prev;
+    });
+    setIdsMedalhasRecemDesbloqueadas((prev) => [...new Set([...prev, ...novas.map((m) => m.id)])]);
+  }, []);
+
   const nivelUsuario = calcularNivelUsuario(xpTotal);
 
-  const adicionarXP = (pontos: number, descricao: string, origem: RegistroHistoricoXP['origem']) => {
-    setXpTotal((prev) => prev + pontos);
-    const novoRegistro: RegistroHistoricoXP = {
-      id: `xp-${Date.now()}-${Math.random().toString(36).substring(2, 6)}`,
-      descricao,
-      pontosXP: pontos,
-      data: new Date().toISOString(),
-      origem,
-    };
-    setHistoricoXP((prev) => [novoRegistro, ...prev]);
-  };
+  const adicionarXP = useCallback(
+    (pontos: number, descricao: string, origem: RegistroHistoricoXP['origem']) => {
+      if (!Number.isFinite(pontos) || pontos <= 0) return;
+      const pts = Math.round(pontos);
+      const xpAntes = xpAtualRef.current;
+      const xpDepois = xpAntes + pts;
+      xpAtualRef.current = xpDepois;
+      setXpTotal((prev) => prev + pts);
+      const novoRegistro: RegistroHistoricoXP = {
+        id: `xp-${Date.now()}-${Math.random().toString(36).substring(2, 6)}`,
+        descricao,
+        pontosXP: pts,
+        data: new Date().toISOString(),
+        origem,
+      };
+      setHistoricoXP((prev) => [novoRegistro, ...prev]);
+      emitirEventoXP(pts, descricao, origem, xpAntes, xpDepois);
+    },
+    [emitirEventoXP]
+  );
 
-  const fecharNotificacaoMedalha = () => {
-    setNotificacaoMedalhaRecente(null);
-  };
+  const notificacaoMedalhaRecente = filaNotificacoesMedalha[0] ?? null;
+  const totalNotificacoesMedalhaNaFila = filaNotificacoesMedalha.length;
+
+  const fecharNotificacaoMedalha = useCallback(() => {
+    setFilaNotificacoesMedalha((prev) => prev.slice(1));
+  }, []);
+
+  const marcarMedalhasVistas = useCallback(() => {
+    setIdsMedalhasRecemDesbloqueadas([]);
+  }, []);
+
+  const fecharPromocaoNivel = useCallback(() => {
+    setEventoPromocaoNivel(null);
+  }, []);
 
   const marcarStatusTopico = (
     topicoId: string,
@@ -705,21 +809,16 @@ export const AppProvider: React.FC<{ children: React.ReactNode; uid: string }> =
     historicoBase: RegistroHistoricoXP[],
     topicosBase: Record<string, 'LIDO' | 'PRATICADO' | 'REVISADO' | 'DOMINADO'>
   ) => {
-    const totalTopicosEdital = concursoAtivo.disciplinas.reduce(
-      (acc, d) => acc + d.topicos.length,
-      0
+    const idsTopicosEdital = concursoAtivo.disciplinas.flatMap((d) =>
+      d.topicos.map((t) => t.id)
     );
-    let topicosLidos = 0;
-    let topicosPraticados = 0;
-    let topicosRevisados = 0;
-    let topicosDominados = 0;
-
-    Object.values(topicosBase).forEach((s) => {
-      if (s === 'LIDO') topicosLidos++;
-      if (s === 'PRATICADO') topicosPraticados++;
-      if (s === 'REVISADO') topicosRevisados++;
-      if (s === 'DOMINADO') topicosDominados++;
-    });
+    const {
+      totalTopicosEdital,
+      topicosLidos,
+      topicosPraticados,
+      topicosRevisados,
+      topicosDominados,
+    } = contarTopicosCumulativosEdital(idsTopicosEdital, topicosBase);
 
     const metricasReais = calcularMetricasReaisProntidao({
       tentativas: tentativasBase,
@@ -771,18 +870,38 @@ export const AppProvider: React.FC<{ children: React.ReactNode; uid: string }> =
 
     const novasLicoes = [...licoesConcluidas, licaoId];
     setLicoesConcluidas(novasLicoes);
-    adicionarXP(75, `Conclusão da Lição: ${tituloLicao}`, 'LICAO');
+    const novosRegistrosLicao: RegistroHistoricoXP[] = [];
+    const agoraIsoLicao = new Date().toISOString();
+    const xpAntesLicao = xpAtualRef.current;
+
+    const licaoReg: RegistroHistoricoXP = {
+      id: `xp-${Date.now()}-${Math.random().toString(36).substring(2, 6)}`,
+      descricao: `Conclusão da Lição: ${tituloLicao}`,
+      pontosXP: 75,
+      data: agoraIsoLicao,
+      origem: 'LICAO',
+    };
+    novosRegistrosLicao.push(licaoReg);
 
     // Bônus se atingiu a meta diária de lições hoje
     const hojeStr = obterDataChaveLocal();
     const licoesHojeAntes = historicoXP.filter(h => ehLicaoConcluida(h) && extrairDataLocalDeString(h.data) === hojeStr).length;
     if (licoesHojeAntes + 1 === metasEstudo.metaLicoesDiaria) {
-      adicionarXP(50, `Meta Diária Concluída: ${metasEstudo.metaLicoesDiaria} lições estudadas hoje!`, 'LICAO');
+      novosRegistrosLicao.push({
+        id: `xp-${Date.now()}-meta-${Math.random().toString(36).substring(2, 6)}`,
+        descricao: `Meta Diária Concluída: ${metasEstudo.metaLicoesDiaria} lições estudadas hoje!`,
+        pontosXP: 50,
+        data: agoraIsoLicao,
+        origem: 'LICAO',
+      });
     }
+
+    const xpLicaoGanho = novosRegistrosLicao.reduce((acc, r) => acc + r.pontosXP, 0);
+    const historicoComLicao = [...novosRegistrosLicao].reverse().concat(historicoXP);
 
     const { prontidaoPercentual, simuladosAprovados } = calcularIndiceProntidaoReal(
       tentativas,
-      historicoXP,
+      historicoComLicao,
       topicosEstudados
     );
 
@@ -796,11 +915,20 @@ export const AppProvider: React.FC<{ children: React.ReactNode; uid: string }> =
       medalhasAtuais: medalhas,
     });
 
+    const xpTotalGanho = xpLicaoGanho + check.xpGanhoTotal;
+    const xpDepoisLicao = xpAntesLicao + xpTotalGanho;
+    xpAtualRef.current = xpDepoisLicao;
+    setXpTotal((prev) => prev + xpTotalGanho);
+    setHistoricoXP(
+      check.novasMedalhasDesbloqueadas.length
+        ? [...check.historicoNovos, ...historicoComLicao]
+        : historicoComLicao
+    );
+    emitirEventoXP(xpLicaoGanho, `Conclusão da Lição: ${tituloLicao}`, 'LICAO', xpAntesLicao, xpDepoisLicao);
+
     if (check.novasMedalhasDesbloqueadas.length > 0) {
       setMedalhas(check.medalhasAtualizadas);
-      setXpTotal((prev) => prev + check.xpGanhoTotal);
-      setHistoricoXP((prev) => [...check.historicoNovos, ...prev]);
-      setNotificacaoMedalhaRecente(check.novasMedalhasDesbloqueadas[0]);
+      enfileirarMedalhasDesbloqueadas(check.novasMedalhasDesbloqueadas);
     }
   };
 
@@ -968,17 +1096,37 @@ export const AppProvider: React.FC<{ children: React.ReactNode; uid: string }> =
     const processado = processarTentativasLote(entradas, simulado);
     if (!processado) return;
 
+    const xpAntes = xpAtualRef.current;
+    const xpTotalDelta = processado.xpBaseTotal + processado.check.xpGanhoTotal;
+    const xpDepois = xpAntes + xpTotalDelta;
+    xpAtualRef.current = xpDepois;
+
     setTentativas(processado.tentativasConsolidadas);
     setTopicosEstudados(processado.topicosAtualizados);
     setItensRevisao(processado.itensRevisaoAtualizados);
-    setXpTotal((prev) => prev + processado.xpBaseTotal + processado.check.xpGanhoTotal);
+    setXpTotal((prev) => prev + xpTotalDelta);
     setHistoricoXP(processado.historicoXPAtualizado);
 
+    if (processado.xpBaseTotal > 0) {
+      const origemPrincipal: RegistroHistoricoXP['origem'] = simulado
+        ? 'SIMULADO'
+        : processado.historicoXPAtualizado[0]?.origem === 'SM2'
+        ? 'SM2'
+        : 'QUESTAO';
+      emitirEventoXP(
+        processado.xpBaseTotal,
+        simulado ? `Simulado: ${simulado.titulo}` : `${entradas.length} ${entradas.length === 1 ? 'questão registrada' : 'questões registradas'}`,
+        origemPrincipal,
+        xpAntes,
+        xpDepois
+      );
+    } else if (processado.check.xpGanhoTotal > 0) {
+      emitirEventoXP(0, '', 'MEDALHA', xpAntes, xpDepois);
+    }
+
+    setMedalhas(processado.check.medalhasAtualizadas);
     if (processado.check.novasMedalhasDesbloqueadas.length > 0) {
-      setMedalhas(processado.check.medalhasAtualizadas);
-      setNotificacaoMedalhaRecente(processado.check.novasMedalhasDesbloqueadas[0]);
-    } else {
-      setMedalhas(processado.check.medalhasAtualizadas);
+      enfileirarMedalhasDesbloqueadas(processado.check.novasMedalhasDesbloqueadas);
     }
   };
 
@@ -1319,11 +1467,23 @@ export const AppProvider: React.FC<{ children: React.ReactNode; uid: string }> =
     return gerarBackup();
   };
 
+  const inspecionarBackupJson = (jsonString: string) => {
+    try {
+      const dados = prepararBackup(jsonString, uid);
+      return {
+        valido: true as const,
+        legado: dados.legado,
+        tentativas: dados.tentativas.length,
+        xpTotal: dados.xpTotal,
+      };
+    } catch {
+      return { valido: false as const };
+    }
+  };
+
   const importarDadosJson = (jsonString: string): boolean => {
     try {
       const dados = prepararBackup(jsonString, uid);
-      const aviso = dados.legado ? 'Arquivo sem identificação de conta. Confirme que o backup é seu. ' : '';
-      if (!window.confirm(`${aviso}Substituir o progresso local e o resumo na nuvem por ${dados.tentativas.length} respostas e ${dados.xpTotal} XP? Os outros aparelhos reiniciarão o histórico local ao sincronizar. Uma cópia anterior ficará neste navegador.`)) return false;
       localStorage.setItem(chaveRecuperacao, gerarBackup());
       novaVersao();
       leituraFalhou.current = false;
@@ -1334,10 +1494,15 @@ export const AppProvider: React.FC<{ children: React.ReactNode; uid: string }> =
       setQuestoesFavoritas(dados.questoesFavoritas);
       setAnotacoesQuestoes(dados.anotacoesQuestoes);
       setQuestoesRecortadas(dados.questoesRecortadas);
+      xpAtualRef.current = dados.xpTotal;
       setXpTotal(dados.xpTotal);
       setMedalhas(dados.medalhas);
       setLicoesConcluidas(dados.licoesConcluidas);
       setHistoricoXP(dados.historicoXP);
+      setIdsMedalhasRecemDesbloqueadas([]);
+      setFilaNotificacoesMedalha([]);
+      setEventosXPRecentes([]);
+      setEventoPromocaoNivel(null);
       setMetasEstudo(dados.metasEstudo);
       setProgressoLeiSeca(dados.progressoLeiSeca);
       setHistoricoDiscursivas(dados.historicoDiscursivas);
@@ -1371,6 +1536,9 @@ export const AppProvider: React.FC<{ children: React.ReactNode; uid: string }> =
 
   function limparHistorico(somenteResumo = false) {
     pendente.current = null;
+    timersXPRef.current.forEach((timerId) => window.clearTimeout(timerId));
+    timersXPRef.current.clear();
+    xpAtualRef.current = 0;
     setTentativas([]);
     setItensRevisao([]);
     setTopicosEstudados({});
@@ -1379,6 +1547,10 @@ export const AppProvider: React.FC<{ children: React.ReactNode; uid: string }> =
     setMedalhas(MEDALHAS_PADRAO);
     setLicoesConcluidas([]);
     setHistoricoXP([]);
+    setFilaNotificacoesMedalha([]);
+    setIdsMedalhasRecemDesbloqueadas([]);
+    setEventosXPRecentes([]);
+    setEventoPromocaoNivel(null);
     if (somenteResumo) return;
     setAnotacoesQuestoes({});
     setQuestoesRecortadas([]);
@@ -1420,6 +1592,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode; uid: string }> =
         salvarAnotacaoQuestao,
         salvarPendencias: () => pendente.current?.(),
         exportarDadosJson,
+        inspecionarBackupJson,
         importarDadosJson,
         reiniciarProgresso,
 
@@ -1432,7 +1605,14 @@ export const AppProvider: React.FC<{ children: React.ReactNode; uid: string }> =
         concluirLicao,
         registrarSimuladoConcluido,
         notificacaoMedalhaRecente,
+        totalNotificacoesMedalhaNaFila,
+        idsMedalhasRecemDesbloqueadas,
+        marcarMedalhasVistas,
         fecharNotificacaoMedalha,
+        eventosXPRecentes,
+        dispensarEventoXP,
+        eventoPromocaoNivel,
+        fecharPromocaoNivel,
 
         metasEstudo,
         atualizarMetasEstudo,

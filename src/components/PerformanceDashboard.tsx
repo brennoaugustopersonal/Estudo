@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useMemo } from 'react';
 import { useApp } from '../context/AppContext';
-import { calcularProntidaoPreparacao } from '../utils/readiness';
+import { calcularProntidaoPreparacao, contarTopicosCumulativosEdital } from '../utils/readiness';
 import {
   ROTULOS_TIPO_ERRO,
   calcularMetricasReaisProntidao,
@@ -90,7 +90,7 @@ function PacotesOffline() {
   }
 
   return (
-    <details className="rounded-xl border border-slate-200 bg-white p-4 text-xs text-slate-700">
+    <details className="rounded-xl border border-slate-200 dark:border-[#1b1b22] bg-white dark:bg-[#0b0b0f] p-4 text-xs text-slate-700 dark:text-[#cfcfd8]">
       <summary className="font-semibold cursor-pointer">Preparar esta sessão para estudar sem conexão</summary>
       <p className="mt-2">Baixe os módulos e, para questões com figuras, as imagens. Ao reabrir ou atualizar o aplicativo, você precisará de internet para validar seu acesso.</p>
       <div className="flex flex-wrap items-center gap-2 mt-2">
@@ -100,7 +100,7 @@ function PacotesOffline() {
             type="button"
             disabled={ativo !== null}
             onClick={() => preparar(pacote)}
-            className="rounded-lg border border-slate-300 px-3 py-2 font-semibold cursor-pointer disabled:opacity-60"
+            className="rounded-lg border border-slate-300 dark:border-[#2a2a35] px-3 py-2 font-semibold cursor-pointer disabled:opacity-60 hover:bg-slate-50 dark:hover:bg-[#15151d]"
           >
             {pacote === 'estudo' ? 'Baixar módulos de estudo' : 'Baixar imagens das provas'}
           </button>
@@ -120,11 +120,14 @@ export const PerformanceDashboard: React.FC = () => {
     topicosEstudados,
     setAbaAtiva,
     exportarDadosJson,
+    inspecionarBackupJson,
     importarDadosJson,
     reiniciarProgresso,
     xpTotal,
     nivelUsuario,
     medalhas,
+    idsMedalhasRecemDesbloqueadas,
+    marcarMedalhasVistas,
     historicoXP,
     progressoLeiSeca,
     historicoDiscursivas,
@@ -139,6 +142,11 @@ export const PerformanceDashboard: React.FC = () => {
   const [importJsonTexto, setImportJsonTexto] = useState('');
   const [modalImportAberto, setModalImportAberto] = useState(false);
   const [modalResetAberto, setModalResetAberto] = useState(false);
+  const [confirmacaoImport, setConfirmacaoImport] = useState<{
+    legado: boolean;
+    tentativas: number;
+    xpTotal: number;
+  } | null>(null);
   const [erroImportacao, setErroImportacao] = useState<string | null>(null);
   const [mensagemSucesso, setMensagemSucesso] = useState('');
 
@@ -147,6 +155,7 @@ export const PerformanceDashboard: React.FC = () => {
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
         setModalImportAberto(false);
+        setConfirmacaoImport(null);
         setModalResetAberto(false);
       }
     };
@@ -154,23 +163,26 @@ export const PerformanceDashboard: React.FC = () => {
     return () => window.removeEventListener('keydown', onKeyDown);
   }, [modalImportAberto, modalResetAberto]);
 
-  // Total de tópicos no edital ativo
-  const totalTopicosEdital = concursoAtivo.disciplinas.reduce(
-    (acc, d) => acc + d.topicos.length,
-    0
-  );
+  useEffect(() => {
+    if (!idsMedalhasRecemDesbloqueadas.length) return;
+    const timer = window.setTimeout(marcarMedalhasVistas, 8500);
+    return () => window.clearTimeout(timer);
+  }, [idsMedalhasRecemDesbloqueadas, marcarMedalhasVistas]);
 
-  let topicosLidos = 0;
-  let topicosPraticados = 0;
-  let topicosRevisados = 0;
-  let topicosDominados = 0;
-
-  Object.values(topicosEstudados).forEach((status) => {
-    if (status === 'LIDO') topicosLidos++;
-    if (status === 'PRATICADO') topicosPraticados++;
-    if (status === 'REVISADO') topicosRevisados++;
-    if (status === 'DOMINADO') topicosDominados++;
-  });
+  // Contagem cumulativa restrita aos tópicos do edital ativo (corrige teto de 30% e vazamento entre carreiras)
+  const {
+    totalTopicosEdital,
+    topicosLidos,
+    topicosPraticados,
+    topicosRevisados,
+    topicosDominados,
+    topicosAvancadosUnicos,
+  } = useMemo(() => {
+    const idsTopicosEdital = concursoAtivo.disciplinas.flatMap((d) =>
+      d.topicos.map((t) => t.id)
+    );
+    return contarTopicosCumulativosEdital(idsTopicosEdital, topicosEstudados);
+  }, [concursoAtivo, topicosEstudados]);
 
   const metricasReais = useMemo(
     () =>
@@ -280,8 +292,10 @@ export const PerformanceDashboard: React.FC = () => {
     const a = document.createElement('a');
     a.href = url;
     a.download = `backup_estudos_concurso_${new Date().toISOString().split('T')[0]}.json`;
+    document.body.appendChild(a);
     a.click();
-    URL.revokeObjectURL(url);
+    document.body.removeChild(a);
+    window.setTimeout(() => URL.revokeObjectURL(url), 1000);
     setMensagemSucesso('Backup offline v3 baixado com sucesso (questões, Lei Seca, discursivas, cronograma e TAF).');
     setTimeout(() => setMensagemSucesso(''), 4000);
   };
@@ -292,6 +306,7 @@ export const PerformanceDashboard: React.FC = () => {
     const reader = new FileReader();
     reader.onload = () => {
       setImportJsonTexto(String(reader.result || ''));
+      setConfirmacaoImport(null);
       setErroImportacao(null);
     };
     reader.readAsText(arquivo);
@@ -303,15 +318,35 @@ export const PerformanceDashboard: React.FC = () => {
       return;
     }
 
+    const preview = inspecionarBackupJson(importJsonTexto);
+    if (!preview.valido) {
+      setConfirmacaoImport(null);
+      setErroImportacao(
+        'Arquivo JSON inválido ou incompatível com o backup do MetaConcursos. Verifique o arquivo selecionado.'
+      );
+      return;
+    }
+
+    setErroImportacao(null);
+    setConfirmacaoImport({
+      legado: preview.legado,
+      tentativas: preview.tentativas,
+      xpTotal: preview.xpTotal,
+    });
+  };
+
+  const handleConfirmarImportacao = () => {
     if (importarDadosJson(importJsonTexto)) {
       setMensagemSucesso('Dados restaurados com sucesso!');
       setErroImportacao(null);
+      setConfirmacaoImport(null);
       setModalImportAberto(false);
       setImportJsonTexto('');
       setTimeout(() => setMensagemSucesso(''), 4000);
     } else {
+      setConfirmacaoImport(null);
       setErroImportacao(
-        'Arquivo JSON inválido ou incompatível com o backup do MetaConcursos. Verifique o arquivo selecionado.'
+        'Não foi possível aplicar este backup. Verifique o arquivo selecionado e tente novamente.'
       );
     }
   };
@@ -531,31 +566,31 @@ export const PerformanceDashboard: React.FC = () => {
               <span className="text-4xl font-extrabold text-slate-900 tabular-nums">
                 {prontidao.indiceGeralProntidao}%
               </span>
-              <span className="text-sm font-semibold text-indigo-700">
+              <span className="text-sm font-semibold text-orange-700 dark:text-[#facc15]">
                 · Nível: {prontidao.nivelClassificacao}
               </span>
             </div>
-            <p className="text-xs text-slate-600 mt-2 max-w-2xl leading-relaxed">
+            <p className="text-xs text-slate-600 dark:text-[#9898a6] mt-2 max-w-2xl leading-relaxed">
               {prontidao.diagnosticoPedagogico}
             </p>
           </div>
 
-          <div className="text-right text-xs text-slate-500 shrink-0">
-            <span className="block font-medium text-slate-700">Confiabilidade Estatística:</span>
-            <span className="text-indigo-800 font-semibold">{prontidao.grauConfiancaEstatistica}</span>
+          <div className="text-right text-xs text-slate-500 dark:text-[#9898a6] shrink-0">
+            <span className="block font-medium text-slate-700 dark:text-[#cfcfd8]">Confiabilidade Estatística:</span>
+            <span className="text-orange-700 dark:text-[#facc15] font-semibold">{prontidao.grauConfiancaEstatistica}</span>
           </div>
         </div>
 
         {/* 4 Barras de Composição */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 text-xs pt-2">
-          <div className="bg-slate-50 p-3.5 rounded-lg border border-slate-100">
-            <span className="text-slate-500 block mb-1">Cobertura do Edital</span>
+          <div className="bg-slate-50 dark:bg-[#101016] p-3.5 rounded-lg border border-slate-100 dark:border-[#1f1f27]">
+            <span className="text-slate-500 dark:text-[#9898a6] block mb-1">Cobertura do Edital</span>
             <div className="flex items-baseline justify-between mb-1.5">
-              <span className="font-bold text-slate-900 text-base tabular-nums">
+              <span className="font-bold text-slate-900 dark:text-[#e6e6eb] text-base tabular-nums">
                 {prontidao.coberturaEditalPercentual}%
               </span>
-              <span className="text-[11px] text-slate-400">
-                {topicosPraticados + topicosDominados} de {totalTopicosEdital} tópicos
+              <span className="text-[11px] text-slate-400 dark:text-[#848494]">
+                {topicosAvancadosUnicos} de {totalTopicosEdital} tópicos
               </span>
             </div>
             <div className="w-full bg-slate-200 h-1.5 rounded-full overflow-hidden">
@@ -598,7 +633,7 @@ export const PerformanceDashboard: React.FC = () => {
             </div>
             <div className="w-full bg-slate-200 h-1.5 rounded-full overflow-hidden">
               <div
-                className="bg-indigo-600 h-full rounded-full"
+                className="bg-orange-600 dark:bg-orange-500 h-full rounded-full"
                 style={{ width: `${prontidao.estabilidadeRetencao}%` }}
               />
             </div>
@@ -634,10 +669,12 @@ export const PerformanceDashboard: React.FC = () => {
         </div>
       </div>
 
-      {/* Seção 1.5: Gráficos de Evolução Temporal (Recharts) */}
+      {/* Seção 1.5: Gráficos e Análises Detalhadas do Histórico de Questões */}
       <GraficosAoRolar
         tentativas={tentativas}
+        todasQuestoes={todasQuestoes}
         onIrParaQuestoes={() => setAbaAtiva('questoes')}
+        onIrParaCadernoErros={() => setAbaAtiva('caderno-erros')}
       />
 
       {/* Seção 2: Metas Semanais & Diárias (com barras de progresso circulares) */}
@@ -647,35 +684,38 @@ export const PerformanceDashboard: React.FC = () => {
       <div className="bg-white border border-slate-200 rounded-xl p-6 shadow-xs space-y-6">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-slate-100 pb-5">
           <div className="flex items-start gap-4">
-            <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-slate-900 to-indigo-950 dark:from-orange-600 dark:to-amber-500 text-white dark:text-zinc-950 flex flex-col items-center justify-center font-extrabold shadow-sm shrink-0">
-              <span className="text-[10px] uppercase font-semibold text-indigo-200 dark:text-zinc-900 tracking-wider">Nível</span>
+            <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-slate-900 to-orange-950 dark:from-orange-600 dark:to-amber-500 text-white dark:text-zinc-950 flex flex-col items-center justify-center font-extrabold shadow-sm shrink-0">
+              <span className="text-[10px] uppercase font-semibold text-orange-200 dark:text-zinc-900 tracking-wider">Nível</span>
               <span className="text-xl tabular-nums leading-none">{nivelUsuario.nivel}</span>
             </div>
             <div>
               <div className="flex flex-wrap items-baseline gap-2">
                 <h2 className="text-lg font-bold text-slate-900">{nivelUsuario.titulo}</h2>
-                <span className="text-xs font-semibold font-mono text-emerald-700 tabular-nums">
+                <span
+                  key={xpTotal}
+                  className="text-xs font-semibold font-mono text-emerald-700 dark:text-emerald-400 tabular-nums inline-block animate-xp-bump"
+                >
                   · {xpTotal.toLocaleString('pt-BR')} XP Total
                 </span>
               </div>
-              <p className="text-xs text-slate-600 mt-1">
+              <p className="text-xs text-slate-600 dark:text-[#a7a7b5] mt-1">
                 Evolução contínua baseada em acertos de questões, revisões ativas e conclusão de lições.
               </p>
             </div>
           </div>
 
-          <div className="flex flex-col sm:items-end justify-center text-xs text-slate-500">
-            {nivelUsuario.xpProximoNivel ? (
+          <div className="flex flex-col sm:items-end justify-center text-xs text-slate-500 dark:text-[#9898a6]">
+            {nivelUsuario.nivel < NIVEIS_DEFINICAO.length ? (
               <>
-                <span className="text-slate-700 font-semibold">
-                  Próximo Nível: <span className="text-slate-900 font-bold">{nivelUsuario.nivel + 1}</span>
+                <span className="text-slate-700 dark:text-[#e6e6eb] font-semibold">
+                  Próximo Nível: <span className="text-slate-900 dark:text-white font-bold tabular-nums">{nivelUsuario.nivel + 1}</span>
                 </span>
-                <span className="text-[11px] text-slate-500">
-                  Faltam {Math.max(0, nivelUsuario.xpProximoNivel - nivelUsuario.xpAtual)} XP ({nivelUsuario.progressoNivelPercentual}% concluído)
+                <span className="text-[11px] text-slate-500 dark:text-[#9898a6] tabular-nums">
+                  Faltam {Math.max(0, nivelUsuario.xpProximoNivel - nivelUsuario.xpAtual).toLocaleString('pt-BR')} XP ({nivelUsuario.progressoNivelPercentual}% concluído)
                 </span>
               </>
             ) : (
-              <span className="text-amber-800 font-bold bg-amber-50 px-2.5 py-1 rounded-md border border-amber-200">
+              <span className="text-amber-800 dark:text-[#facc15] font-bold bg-amber-50 dark:bg-amber-950/50 px-2.5 py-1 rounded-md border border-amber-200 dark:border-amber-700/60">
                 ★ Nível Máximo de Maestria Atingido
               </span>
             )}
@@ -695,17 +735,17 @@ export const PerformanceDashboard: React.FC = () => {
                       ? `Promoção para ${proxNivel.titulo} (Patente ${proxNivel.nivel}/12)`
                       : 'Patente Máxima: Coronel'}
                   </span>
-                  <span className="tabular-nums font-mono text-indigo-700">
+                  <span className="tabular-nums font-mono text-orange-700 dark:text-[#facc15]">
                     {nivelUsuario.progressoNivelPercentual}%
                   </span>
                 </div>
-                <div className="w-full bg-slate-100 h-2.5 rounded-full overflow-hidden border border-slate-200">
+                <div className="w-full bg-slate-100 dark:bg-[#1b1b22] h-2.5 rounded-full overflow-hidden border border-slate-200 dark:border-[#23232c]">
                   <div
-                    className="bg-gradient-to-r from-emerald-600 via-indigo-600 to-slate-900 dark:from-orange-600 dark:via-orange-500 dark:to-yellow-400 h-full rounded-full transition-all duration-500"
-                    style={{ width: `${nivelUsuario.progressoNivelPercentual}%` }}
+                    className="bg-gradient-to-r from-orange-600 via-amber-500 to-yellow-400 h-full rounded-full progress-fill"
+                    style={{ width: `${Math.min(100, Math.max(0, nivelUsuario.progressoNivelPercentual))}%` }}
                   />
                 </div>
-                <div className="flex justify-between text-[11px] text-slate-500 tabular-nums">
+                <div className="flex justify-between text-[11px] text-slate-500 dark:text-[#9898a6] tabular-nums">
                   <span>{nivelUsuario.titulo} ({nivelUsuario.xpMinimoNivelAtual.toLocaleString('pt-BR')} XP)</span>
                   <span>
                     {proxNivel
@@ -724,10 +764,10 @@ export const PerformanceDashboard: React.FC = () => {
                       key={patente.nivel}
                       className={`px-2 py-1.5 rounded-lg border text-[10px] leading-tight transition-colors ${
                         atual
-                          ? 'bg-slate-900 text-white border-slate-900 font-bold'
+                          ? 'bg-slate-900 dark:bg-orange-600 text-white border-slate-900 dark:border-orange-500 font-bold shadow-xs animate-badge-pop'
                           : alcancada
-                          ? 'bg-emerald-50 text-emerald-900 border-emerald-200 font-semibold'
-                          : 'bg-slate-50 text-slate-500 border-slate-200'
+                          ? 'bg-emerald-50 dark:bg-emerald-950/35 text-emerald-900 dark:text-emerald-300 border-emerald-200 dark:border-emerald-800/50 font-semibold'
+                          : 'bg-slate-50 dark:bg-[#101016] text-slate-500 dark:text-[#848494] border-slate-200 dark:border-[#1e1e28]'
                       }`}
                     >
                       <div className="font-mono tabular-nums opacity-75">#{patente.nivel}</div>
@@ -763,64 +803,80 @@ export const PerformanceDashboard: React.FC = () => {
 
           {/* Grid de Medalhas */}
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
-            {medalhas.map((medalha) => {
-              const progresso = Math.min(100, Math.round((medalha.progressoAtual / medalha.metaProgresso) * 100));
+            {medalhas.map((medalha, idx) => {
+              const progresso = Math.min(
+                100,
+                Math.round((medalha.progressoAtual / Math.max(1, medalha.metaProgresso)) * 100)
+              );
+              const recemDesbloqueada = idsMedalhasRecemDesbloqueadas.includes(medalha.id);
 
               return (
                 <div
                   key={medalha.id}
-                  className={`p-4 rounded-xl border transition-all text-xs flex flex-col justify-between ${
+                  style={
+                    recemDesbloqueada
+                      ? { animationDelay: `${Math.min(idx * 45, 220)}ms` }
+                      : undefined
+                  }
+                  className={`p-4 rounded-xl border transition-all text-xs flex flex-col justify-between card-interactive ${
                     medalha.desbloqueada
-                      ? 'bg-gradient-to-br from-emerald-50/70 to-white dark:from-orange-950/35 dark:to-[#111115] border-emerald-300 dark:border-amber-500/50 shadow-xs ring-1 ring-emerald-200/50 dark:ring-orange-500/30'
-                      : 'bg-slate-50/70 border-slate-200 hover:border-slate-300'
+                      ? `bg-gradient-to-br from-emerald-50/70 to-white dark:from-orange-950/35 dark:to-[#111115] border-emerald-300 dark:border-amber-500/50 shadow-xs ring-1 ring-emerald-200/50 dark:ring-orange-500/30 ${
+                          recemDesbloqueada ? 'medal-sheen-layer animate-medal-unlock ring-2 ring-amber-400/70 dark:ring-amber-400/60' : ''
+                        }`
+                      : 'bg-slate-50/70 dark:bg-[#0e0e14] border-slate-200 dark:border-[#1e1e28] hover:border-slate-300 dark:hover:border-[#2e2e3d]'
                   }`}
                 >
                   <div className="flex items-start gap-3">
                     <div
-                      className={`w-10 h-10 rounded-xl flex items-center justify-center shrink-0 ${
+                      className={`w-10 h-10 rounded-xl flex items-center justify-center shrink-0 transition-transform duration-200 ${
                         medalha.desbloqueada
-                          ? 'bg-amber-50 text-amber-600 border border-amber-300'
-                          : 'bg-slate-200 text-slate-400 border border-slate-300 opacity-60'
+                          ? `bg-amber-50 dark:bg-amber-950/60 text-amber-600 dark:text-[#facc15] border border-amber-300 dark:border-amber-500/60 ${
+                              recemDesbloqueada ? 'animate-badge-pop' : ''
+                            }`
+                          : 'bg-slate-200 dark:bg-[#191922] text-slate-400 dark:text-[#5c5c6c] border border-slate-300 dark:border-[#252532] opacity-70'
                       }`}
                     >
                       <MedalIcon nomeIcone={medalha.icone} desbloqueada={medalha.desbloqueada} />
                     </div>
                     <div className="space-y-0.5 flex-1 min-w-0">
                       <div className="flex items-center justify-between gap-2">
-                        <span className={`font-bold truncate ${medalha.desbloqueada ? 'text-slate-900' : 'text-slate-600'}`}>
+                        <span className={`font-bold truncate ${medalha.desbloqueada ? 'text-slate-900 dark:text-[#f4f4f6]' : 'text-slate-600 dark:text-[#a7a7b5]'}`}>
                           {medalha.titulo}
                         </span>
-                        <span className="text-[10px] font-bold text-indigo-700 bg-indigo-50 border border-indigo-200 px-1.5 py-0.5 rounded shrink-0">
+                        <span className="text-[10px] font-bold font-mono tabular-nums text-orange-700 dark:text-[#facc15] shrink-0">
                           +{medalha.xpRecompensa} XP
                         </span>
                       </div>
-                      <p className="text-[11px] text-slate-500 leading-snug line-clamp-2">
+                      <p className="text-[11px] text-slate-500 dark:text-[#9898a6] leading-snug line-clamp-2">
                         {medalha.descricao}
                       </p>
                     </div>
                   </div>
 
-                  <div className="mt-3 pt-2.5 border-t border-slate-100 flex flex-col gap-1.5">
+                  <div className="mt-3 pt-2.5 border-t border-slate-100 dark:border-[#1e1e28] flex flex-col gap-1.5">
                     {medalha.desbloqueada ? (
-                      <div className="flex items-center justify-between text-[11px] text-emerald-800 font-semibold">
-                        <span className="inline-flex items-center gap-1">
-                          ✓ Desbloqueada
+                      <div className="flex items-center justify-between text-[11px] text-emerald-800 dark:text-emerald-400 font-semibold">
+                        <span className="inline-flex items-center gap-1.5">
+                          <span>✓ Desbloqueada</span>
+                          {recemDesbloqueada && (
+                            <span className="text-amber-700 dark:text-[#facc15] font-bold">· Nova</span>
+                          )}
                         </span>
                         {medalha.dataDesbloqueio && (
-                          <span className="text-slate-400 font-normal">
+                          <span className="text-slate-400 dark:text-[#848494] font-normal tabular-nums">
                             {new Date(medalha.dataDesbloqueio).toLocaleDateString('pt-BR')}
                           </span>
                         )}
                       </div>
                     ) : (
                       <>
-                        <div className="flex items-center justify-between text-[11px] text-slate-500">
-                          <span>Progresso: {medalha.progressoAtual}/{medalha.metaProgresso}</span>
-                          <span className="font-mono text-slate-700 font-semibold">{progresso}%</span>
+                        <div className="flex items-center justify-between text-[11px] text-slate-500 dark:text-[#9898a6]">
+                          <span className="tabular-nums">Progresso: {medalha.progressoAtual}/{medalha.metaProgresso}</span>
+                          <span className="font-mono tabular-nums text-slate-700 dark:text-[#dcdce4] font-semibold">{progresso}%</span>
                         </div>
-                        <div className="w-full bg-slate-200 h-1.5 rounded-full overflow-hidden">
+                        <div className="w-full bg-slate-200 dark:bg-[#1a1a24] h-1.5 rounded-full overflow-hidden">
                           <div
-                            className="bg-indigo-600 h-full rounded-full transition-all"
+                            className="bg-orange-600 dark:bg-orange-500 h-full rounded-full progress-fill"
                             style={{ width: `${progresso}%` }}
                           />
                         </div>
@@ -835,21 +891,22 @@ export const PerformanceDashboard: React.FC = () => {
 
         {/* Histórico Recente de XP */}
         {historicoXP.length > 0 && (
-          <div className="pt-3 border-t border-slate-100 space-y-2">
-            <span className="font-bold text-slate-900 text-xs block">Histórico de Conquistas & XP Recente:</span>
+          <div className="pt-3 border-t border-slate-100 dark:border-[#1e1e28] space-y-2">
+            <span className="font-bold text-slate-900 dark:text-[#e6e6eb] text-xs block">Histórico de Conquistas & XP Recente:</span>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2">
-              {historicoXP.slice(0, 6).map((item) => (
+              {historicoXP.slice(0, 6).map((item, idx) => (
                 <div
                   key={item.id}
-                  className="p-2.5 bg-slate-50 rounded-lg border border-slate-100 text-xs flex items-center justify-between gap-2"
+                  style={{ animationDelay: `${Math.min(idx * 35, 175)}ms` }}
+                  className="p-2.5 bg-slate-50 dark:bg-[#101016] rounded-lg border border-slate-100 dark:border-[#1e1e28] text-xs flex items-center justify-between gap-2 animate-fade-slide-up transition-colors hover:border-amber-300/70 dark:hover:border-amber-500/40"
                 >
                   <div className="truncate min-w-0">
-                    <span className="font-medium text-slate-800 block truncate">{item.descricao}</span>
-                    <span className="text-[10px] text-slate-400">
+                    <span className="font-medium text-slate-800 dark:text-[#e6e6eb] block truncate">{item.descricao}</span>
+                    <span className="text-[10px] text-slate-400 dark:text-[#848494] tabular-nums">
                       {new Date(item.data).toLocaleDateString('pt-BR')} · {item.origem}
                     </span>
                   </div>
-                  <span className="font-bold text-emerald-700 font-mono text-xs shrink-0">
+                  <span className="font-bold text-emerald-700 dark:text-[#facc15] font-mono tabular-nums text-xs shrink-0">
                     +{item.pontosXP} XP
                   </span>
                 </div>
@@ -891,7 +948,7 @@ export const PerformanceDashboard: React.FC = () => {
 
         <div className="bg-white border border-slate-200 rounded-xl p-4 shadow-xs">
           <span className="text-xs text-slate-400 block">Tópicos Dominados</span>
-          <span className="text-2xl font-bold text-indigo-700 tabular-nums">
+          <span className="text-2xl font-bold text-orange-700 dark:text-[#facc15] tabular-nums">
             {topicosDominados}
           </span>
           <span className="text-[11px] text-slate-500 block mt-0.5">de {totalTopicosEdital} tópicos do edital</span>
@@ -910,15 +967,38 @@ export const PerformanceDashboard: React.FC = () => {
             <span className="text-xs text-slate-400">Classificação individual</span>
           </div>
 
-          <div className="space-y-2 text-xs">
-            {Object.entries(estatisticas.distribuicaoErros).map(([tipo, qtd]) => (
-              <div key={tipo} className="flex items-center justify-between py-1 border-b border-slate-50">
-                <span className="text-slate-700">
-                  {ROTULOS_TIPO_ERRO[tipo as keyof typeof ROTULOS_TIPO_ERRO] || tipo}
-                </span>
-                <span className="font-bold font-mono text-slate-900 tabular-nums">{qtd} ocorrências</span>
-              </div>
-            ))}
+          <div className="space-y-2.5 text-xs">
+            {(() => {
+              const entradas = Object.entries(estatisticas.distribuicaoErros).sort(
+                (a, b) => b[1] - a[1]
+              );
+              const maxOcorrencia = Math.max(1, ...entradas.map(([, q]) => q));
+              const totalOcorrencias = entradas.reduce((acc, [, q]) => acc + q, 0);
+              return entradas.map(([tipo, qtd]) => {
+                const pct = totalOcorrencias > 0 ? Math.round((qtd / totalOcorrencias) * 100) : 0;
+                const largura = qtd > 0 ? Math.max(6, Math.round((qtd / maxOcorrencia) * 100)) : 0;
+                return (
+                  <div key={tipo} className="space-y-1">
+                    <div className="flex items-center justify-between gap-2">
+                      <span className={qtd > 0 ? 'text-slate-800 dark:text-[#e6e6eb] font-medium' : 'text-slate-400 dark:text-[#848494]'}>
+                        {ROTULOS_TIPO_ERRO[tipo as keyof typeof ROTULOS_TIPO_ERRO] || tipo}
+                      </span>
+                      <span className="font-bold font-mono text-slate-900 dark:text-[#e6e6eb] tabular-nums whitespace-nowrap">
+                        {qtd} {totalOcorrencias > 0 && qtd > 0 ? `(${pct}%)` : ''}
+                      </span>
+                    </div>
+                    <div className="w-full h-1.5 rounded-full bg-slate-100 dark:bg-[#1a1a22] overflow-hidden">
+                      {largura > 0 && (
+                        <div
+                          className="h-full rounded-full bg-orange-500"
+                          style={{ width: `${largura}%` }}
+                        />
+                      )}
+                    </div>
+                  </div>
+                );
+              });
+            })()}
           </div>
         </div>
 
@@ -972,29 +1052,38 @@ export const PerformanceDashboard: React.FC = () => {
           role="dialog"
           aria-modal="true"
           aria-labelledby="modal-import-title"
-          className="fixed inset-0 bg-black/40 backdrop-blur-xs flex items-center justify-center p-4 z-50"
+          className="fixed inset-0 bg-black/60 backdrop-blur-xs flex items-center justify-center p-4 z-50"
+          onClick={(e) => {
+            if (e.target === e.currentTarget) {
+              setModalImportAberto(false);
+              setConfirmacaoImport(null);
+            }
+          }}
         >
-          <div className="bg-white rounded-xl border border-slate-200 max-w-lg w-full p-6 space-y-4 shadow-xl">
+          <div className="bg-white dark:bg-[#101016] rounded-xl border border-slate-200 dark:border-[#23232c] max-w-lg w-full p-6 space-y-4 shadow-xl">
             <div className="flex items-center justify-between">
-              <h3 id="modal-import-title" className="font-bold text-slate-900 text-base">
+              <h3 id="modal-import-title" className="font-bold text-slate-900 dark:text-[#e6e6eb] text-base">
                 Restaurar Dados de Estudo (JSON)
               </h3>
               <button
                 type="button"
-                onClick={() => setModalImportAberto(false)}
+                onClick={() => {
+                  setModalImportAberto(false);
+                  setConfirmacaoImport(null);
+                }}
                 aria-label="Fechar modal de restauração"
-                className="p-1 text-slate-400 hover:text-slate-700 rounded cursor-pointer"
+                className="p-1 text-slate-400 hover:text-slate-700 dark:hover:text-[#e6e6eb] rounded cursor-pointer"
               >
                 <X className="w-4 h-4" />
               </button>
             </div>
-            <p className="text-xs text-slate-600">
+            <p className="text-xs text-slate-600 dark:text-[#9898a6]">
               Selecione o arquivo <code className="font-mono">.json</code> exportado anteriormente ou cole o conteúdo abaixo para recuperar suas tentativas, anotações, recortes e cronograma.
             </p>
             <div>
               <label
                 htmlFor="upload-backup-json"
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 border border-slate-300 rounded-lg cursor-pointer transition-colors"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-slate-700 dark:text-[#cfcfd8] bg-slate-100 dark:bg-[#1a1a22] hover:bg-slate-200 dark:hover:bg-[#23232c] border border-slate-300 dark:border-[#2a2a35] rounded-lg cursor-pointer transition-colors"
               >
                 <Upload className="w-3.5 h-3.5" /> Carregar arquivo .json
               </label>
@@ -1011,36 +1100,67 @@ export const PerformanceDashboard: React.FC = () => {
               value={importJsonTexto}
               onChange={(e) => {
                 setImportJsonTexto(e.target.value);
+                if (confirmacaoImport) setConfirmacaoImport(null);
                 if (erroImportacao) setErroImportacao(null);
               }}
               placeholder="Cole o código JSON aqui..."
               aria-label="Conteúdo JSON do backup"
-              className="w-full p-3 border border-slate-300 rounded-lg text-xs font-mono focus:outline-none focus:ring-1 focus:ring-slate-900"
+              className="w-full p-3 border border-slate-300 dark:border-[#23232c] bg-white dark:bg-[#0b0b0f] text-slate-900 dark:text-[#e6e6eb] placeholder:text-slate-400 dark:placeholder:text-[#6c6c7a] rounded-lg text-xs font-mono focus:outline-none focus:ring-1 focus:ring-orange-500"
             />
             {erroImportacao && (
               <div
                 role="alert"
-                className="bg-rose-50 border border-rose-200 text-rose-800 px-3 py-2 rounded-lg text-xs flex items-start gap-2"
+                className="bg-rose-50 dark:bg-rose-950/30 border border-rose-200 dark:border-rose-900/60 text-rose-800 dark:text-rose-200 px-3 py-2 rounded-lg text-xs flex items-start gap-2"
               >
-                <AlertCircle className="w-4 h-4 text-rose-600 shrink-0 mt-0.5" />
+                <AlertCircle className="w-4 h-4 text-rose-600 dark:text-rose-400 shrink-0 mt-0.5" />
                 <span>{erroImportacao}</span>
+              </div>
+            )}
+            {confirmacaoImport && (
+              <div
+                role="alert"
+                className="bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-900/60 text-amber-900 dark:text-amber-200 px-3 py-2.5 rounded-lg text-xs leading-relaxed space-y-1"
+              >
+                <div className="font-semibold">Confirmar substituição do progresso</div>
+                <p>
+                  {confirmacaoImport.legado ? 'Arquivo sem identificação de conta — confirme que o backup é seu. ' : ''}
+                  Substituir o progresso local e o resumo na nuvem por{' '}
+                  <strong className="font-mono tabular-nums">{confirmacaoImport.tentativas}</strong> respostas e{' '}
+                  <strong className="font-mono tabular-nums">{confirmacaoImport.xpTotal}</strong> XP? Uma cópia anterior ficará salva neste navegador.
+                </p>
               </div>
             )}
             <div className="flex items-center justify-end gap-2 text-xs">
               <button
                 type="button"
-                onClick={() => setModalImportAberto(false)}
-                className="px-3 py-1.5 text-slate-600 hover:text-slate-800 cursor-pointer"
+                onClick={() => {
+                  if (confirmacaoImport) {
+                    setConfirmacaoImport(null);
+                    return;
+                  }
+                  setModalImportAberto(false);
+                }}
+                className="px-3 py-1.5 text-slate-600 dark:text-[#9898a6] hover:text-slate-800 dark:hover:text-[#e6e6eb] cursor-pointer"
               >
-                Cancelar
+                {confirmacaoImport ? 'Voltar' : 'Cancelar'}
               </button>
-              <button
-                type="button"
-                onClick={handleImportar}
-                className="px-4 py-2 font-bold text-white bg-slate-900 rounded-lg hover:bg-slate-800 cursor-pointer"
-              >
-                Restaurar Dados
-              </button>
+              {confirmacaoImport ? (
+                <button
+                  type="button"
+                  onClick={handleConfirmarImportacao}
+                  className="px-4 py-2 font-bold text-white bg-orange-600 hover:bg-orange-500 rounded-lg cursor-pointer"
+                >
+                  Confirmar e Restaurar
+                </button>
+              ) : (
+                <button
+                  type="button"
+                  onClick={handleImportar}
+                  className="px-4 py-2 font-bold text-white bg-slate-900 dark:bg-orange-600 hover:bg-slate-800 dark:hover:bg-orange-500 rounded-lg cursor-pointer"
+                >
+                  Restaurar Dados
+                </button>
+              )}
             </div>
           </div>
         </div>
@@ -1052,20 +1172,23 @@ export const PerformanceDashboard: React.FC = () => {
           role="dialog"
           aria-modal="true"
           aria-labelledby="modal-reset-title"
-          className="fixed inset-0 bg-black/40 backdrop-blur-xs flex items-center justify-center p-4 z-50"
+          className="fixed inset-0 bg-black/60 backdrop-blur-xs flex items-center justify-center p-4 z-50"
+          onClick={(e) => {
+            if (e.target === e.currentTarget) setModalResetAberto(false);
+          }}
         >
-          <div className="bg-white rounded-xl border border-slate-200 max-w-md w-full p-6 space-y-4 shadow-xl">
-            <h3 id="modal-reset-title" className="font-bold text-slate-900 text-base">
+          <div className="bg-white dark:bg-[#101016] rounded-xl border border-slate-200 dark:border-[#23232c] max-w-md w-full p-6 space-y-4 shadow-xl">
+            <h3 id="modal-reset-title" className="font-bold text-slate-900 dark:text-[#e6e6eb] text-base">
               Zerar progresso em todos os aparelhos?
             </h3>
-            <p className="text-xs text-slate-600 leading-relaxed">
+            <p className="text-xs text-slate-600 dark:text-[#9898a6] leading-relaxed">
               A sincronização zerará o resumo na nuvem, tentativas, revisões, XP e medalhas em todos os aparelhos. Neste navegador, apagará também notas de questões, recortes, discursivas, cronograma e TAF. Exporte um backup antes.
             </p>
             <div className="flex items-center justify-end gap-2 text-xs pt-2">
               <button
                 type="button"
                 onClick={() => setModalResetAberto(false)}
-                className="px-3 py-1.5 font-medium text-slate-700 hover:text-slate-900 cursor-pointer"
+                className="px-3 py-1.5 font-medium text-slate-700 dark:text-[#cfcfd8] hover:text-slate-900 dark:hover:text-[#e6e6eb] cursor-pointer"
               >
                 Cancelar
               </button>
