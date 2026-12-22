@@ -414,7 +414,7 @@ app.post('/api/tutor/chat', exigirUsuarioAutenticado, limitarRotasIA, async (req
           })
         : '';
 
-    const systemInstruction = `Você é o Tutor Especialista em Concursos Públicos da plataforma MetaConcursos, focado na preparação nacional de **149 carreiras em todos os 26 estados + DF**:
+    const systemInstruction = `Você é o Tutor Especialista em Concursos Públicos da plataforma MetaConcursos, focado na preparação nacional de **151 carreiras em todos os 26 estados + DF**:
 - Polícias Militares (PM) e Corpos de Bombeiros Militares (CBM) — Soldado e Oficiais (CFO) de todos os 26 estados + DF
 - Forças Armadas: ESA (Exército), EEAR (Aeronáutica), EsPCEx (Cadete Exército) e CFN (Fuzileiro Naval / Marinha)
 - Carreiras Federais e Rodoviárias: Polícia Federal (PF), Polícia Rodoviária Federal (PRF) e Polícia Penal Federal (SENAPPEN)
@@ -748,7 +748,7 @@ const PLANOS_STRIPE: Record<
 > = {
   mensal: {
     nome: 'MetaConcursos Mensal',
-    descricao: 'Acesso completo por 30 dias — 149 carreiras em 27 UFs (PM, CBM, CFO, FFAA, PRF, PF e PP)',
+    descricao: 'Acesso completo por 30 dias — 151 carreiras em 27 UFs (PM, CBM, CFO, FFAA, PRF, PF e PP)',
     valorCentavos: 3990,
     duracaoDias: 30,
     interval: 'month',
@@ -756,7 +756,7 @@ const PLANOS_STRIPE: Record<
   },
   trimestral: {
     nome: 'MetaConcursos Trimestral',
-    descricao: 'Acesso completo por 90 dias (25% OFF) — 149 carreiras em 27 UFs + Forças Armadas',
+    descricao: 'Acesso completo por 90 dias (25% OFF) — 151 carreiras em 27 UFs + Forças Armadas',
     valorCentavos: 8970,
     duracaoDias: 90,
     interval: 'month',
@@ -764,7 +764,7 @@ const PLANOS_STRIPE: Record<
   },
   anual: {
     nome: 'MetaConcursos Anual Militar Pro',
-    descricao: 'Acesso completo por 365 dias (50% OFF) — Catálogo Nacional Completo (149 carreiras)',
+    descricao: 'Acesso completo por 365 dias (50% OFF) — Catálogo Nacional Completo (151 carreiras)',
     valorCentavos: 23880,
     duracaoDias: 365,
     interval: 'year',

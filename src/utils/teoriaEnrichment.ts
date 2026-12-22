@@ -1,3 +1,4 @@
+import { PEGADINHAS_PRINCIPAIS } from '../data/teoriaPegadinhasPrincipais';
 import type {
   ModuloDisciplinaTeoria,
   TopicoTeoriaItem,
@@ -230,26 +231,6 @@ function construirExemploPadrao(modulo: ModuloDisciplinaTeoria, topico: TopicoTe
   };
 }
 
-function sintetizarPegadinhasComparadas(
-  topico: TopicoTeoriaItem,
-  exemplo: ExemploAplicadoBanca
-): { certo: string; pegadinha: string }[] {
-  const certoPrincipal =
-    topico.artigosOuFundamentos[0] || exemplo.conclusaoBanca || topico.subtitulo;
-  const pegadinhaPrincipal = topico.armadilhaBanca
-    ? topico.armadilhaBanca
-    : `Generalizar ou inverter os prazos/requisitos legais aplicáveis a ${topico.titulo}.`;
-
-  const lista: { certo: string; pegadinha: string }[] = [
-    {
-      certo: certoPrincipal,
-      pegadinha: pegadinhaPrincipal,
-    },
-  ];
-
-  return lista;
-}
-
 export function enriquecerTopicoTeoria(
   modulo: ModuloDisciplinaTeoria,
   topico: TopicoTeoriaItem
@@ -326,16 +307,20 @@ export function enriquecerTopicoTeoria(
       ? topico.pegadinhasComparadas
       : curado?.pegadinhasComparadas && curado.pegadinhasComparadas.length > 0
       ? curado.pegadinhasComparadas
-      : sintetizarPegadinhasComparadas(topico, exemploAplicado);
+      : PEGADINHAS_PRINCIPAIS[topico.id]
+      ? [{ certo: PEGADINHAS_PRINCIPAIS[topico.id][0], pegadinha: PEGADINHAS_PRINCIPAIS[topico.id][1] }]
+      : [];
 
   const pegadinhasComparadas = mestre?.pegadinhasExtras?.length
     ? dedupePegadinhas([...pegadinhasBase, ...mestre.pegadinhasExtras])
     : dedupePegadinhas(pegadinhasBase);
 
-  const secoesDoutrina =
+  // A aula junta seções de fontes diferentes: a numeração sai do título e é refeita na tela.
+  const secoesDoutrina = (
     secoesBase.length >= 2
       ? secoesBase
-      : [...secoesBase, ...dividirSentencasParaSecoes(topico.resumoDoutrinario, topico.artigosOuFundamentos).slice(secoesBase.length)];
+      : [...secoesBase, ...dividirSentencasParaSecoes(topico.resumoDoutrinario, topico.artigosOuFundamentos).slice(secoesBase.length)]
+  ).map((secao) => ({ ...secao, titulo: secao.titulo.replace(/^\d+[.)]\s+/, '') }));
 
   const tabelaComparativa = topico.tabelaComparativa || final?.tabelaComparativa;
 

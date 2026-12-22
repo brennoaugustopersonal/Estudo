@@ -18,8 +18,11 @@ const resposta = [
   'Portanto, a autoridade deve documentar o ocorrido, comunicar o flagrante ao juiz e garantir a defesa do preso.',
 ].join('\n');
 
-test('182 casos: roteiro, comando e rubrica copiados não rendem pontos nem conclusão', () => {
-  assert.equal(new Set(CASOS_DISCURSIVOS.map(c => c.id)).size, 182);
+test('todos os casos: roteiro, comando e rubrica copiados não rendem pontos nem conclusão', () => {
+  assert.equal(new Set(CASOS_DISCURSIVOS.map(c => c.id)).size, CASOS_DISCURSIVOS.length);
+  // Nenhum caso pode repetir o texto de outro com a sigla trocada.
+  const semSiglas = (t: string) => t.replace(/\b[A-Z]{2,}(?:[-/][A-Z]{2})?\b/g, '').replace(/\s+/g, ' ').slice(0, 200);
+  assert.equal(new Set(CASOS_DISCURSIVOS.map(c => semSiglas(c.padraoRespostaOficial))).size, CASOS_DISCURSIVOS.length);
   for (const caso of CASOS_DISCURSIVOS) {
     assert.ok(CONCURSOS_DATA.some(c => c.id === caso.concursoId), caso.id);
     const guia = gerarEsqueletoDiscursivaGuiado(caso);
@@ -65,7 +68,7 @@ test('edição, exclusão, troca de caso ou de rubrica e IA cancelada invalidam 
 });
 
 test('histórico preserva nota manual e IA apenas na versão corrigida e recalcula registros antigos', () => {
-  const caso = CASOS_DISCURSIVOS[0];
+  const caso = CASOS_DISCURSIVOS.find(c => c.id === 'discursiva-pcma-01')!;
   const avaliacaoOffline = avaliarDiscursivaOffline(resposta, caso);
   const avaliacaoIA = {
     parecerExaminador: 'Parecer de teste', notaFinalSugerida: 12, notaMacroestrutura: 10,
@@ -116,7 +119,7 @@ test('extensão respeita o comando de 15 linhas e catálogo não conta como o co
   assert.equal(avaliarDiscursivaOffline(resposta.repeat(3), caso).adequacaoExtensao, 'ACIMA');
 });
 
-test('182 espelhos: indicar cobertura sem prometer aprovação nem liberar XP por cópia', () => {
+test('espelhos: indicar cobertura sem prometer aprovação nem liberar XP por cópia', () => {
   let comCobertura = 0;
   for (const caso of CASOS_DISCURSIVOS) {
     const resultado = avaliarDiscursivaOffline(caso.padraoRespostaOficial, caso);
@@ -128,7 +131,7 @@ test('182 espelhos: indicar cobertura sem prometer aprovação nem liberar XP po
       assert.ok(d.feedback.length > 0);
     }
   }
-  assert.ok(comCobertura >= 178, `Espelhos com pelo menos 50% de cobertura: ${comCobertura}`);
+  assert.ok(comCobertura >= CASOS_DISCURSIVOS.length - 4, `Espelhos com pelo menos 50% de cobertura: ${comCobertura}`);
 });
 
 test('Polícia Penal 05: reconhecer frações, CLT e LEP em resposta própria', () => {

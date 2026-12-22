@@ -18,7 +18,7 @@ export const DIPLOMAS_LEI_SECA_MILITARES: DiplomaLegal[] = [
     esfera: 'FEDERAL',
     ultimaAtualizacao: 'Lei nº 14.751/2023 (DOU 13/12/2023) e Lei nº 13.967/2019',
     resumoEstrategico:
-      'Diploma central das 6 carreiras militares (PMMA, CFO-PMMA, CBMMA, PMTO, PMPI e PMCE). Atenção máxima à distinção entre a Lei nº 14.751/2023 (PMs e CBMs) e a Lei nº 14.735/2023 (Polícias Civis), à ADI 6.595 sobre a Lei nº 13.967/2019 e às particularidades de cada estatuto estadual.',
+      'Diploma central das carreiras militares estaduais. Atenção máxima à distinção entre a Lei nº 14.751/2023 (PMs e CBMs) e a Lei nº 14.735/2023 (Polícias Civis), à ADI 6.595 sobre a Lei nº 13.967/2019 e às particularidades de cada estatuto estadual.',
     concursosAlvo: [
       'pmma-soldado',
       'cfo-pmma',

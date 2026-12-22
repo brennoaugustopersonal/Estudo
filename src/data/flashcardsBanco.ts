@@ -3,116 +3,138 @@ import { refDoComentado } from '../utils/leiSecaAcervo';
 import type { RefLei } from './leis/leisPorAula';
 import { DIPLOMAS_LEI_SECA } from './leiSecaData';
 import { enriquecerTopicoTeoria } from '../utils/teoriaEnrichment';
-import type { ConcursoId } from '../types';
 
-export type CategoriaFlashcard = 'MNEMONICO' | 'PEGADINHA' | 'LEI_SECA' | 'FUNDAMENTO';
+export type CategoriaFlashcard = 'QUESTAO' | 'PEGADINHA' | 'MNEMONICO' | 'LEI_SECA';
 
 export interface FlashcardEstudo {
   id: string;
   disciplinaId: string;
   disciplinaNome: string;
-  concursosAlvo: ConcursoId[];
+  /** Aula ou artigo de onde saiu o cartão. */
+  assunto: string;
   categoria: CategoriaFlashcard;
+  /** O que o aluno deve fazer com a frente. */
+  comando: string;
   frente: string;
   verso: string;
   detalhe?: string;
-  fonte: string;
   moduloId?: string;
   topicoId?: string;
   lei?: RefLei;
 }
 
+// Perguntas que só fazem sentido com as alternativas à vista.
+const PRECISA_DAS_OPCOES = /assinale|alternativa|seguintes|abaixo|\bitens?\b|incorret|é correto|está correta|exceto/i;
+const NOTA_DE_ERRO = /\s*\((?:ERRAD|INCORRET|FALS)[^)]*\)\.?\s*$/i;
+const AFIRMACAO = /^(?:Dizer|Afirmar|Achar|Pensar|Acreditar|Supor|Considerar|Concluir|Sustentar) que /;
+const DESCREVE_O_ERRO = /^(?:A banca|O Cebraspe|A FSADU|A FGV|A questão|A prova|Se )|^\p{Lu}[\p{L}-]*(?:ar|er|ir|or|[áêí]-l[oa]s?) /u;
+
+const maiuscula = (t: string) => t.charAt(0).toLocaleUpperCase('pt-BR') + t.slice(1);
+const semAspas = (t: string) => t.trim().replace(/^["“]([^"“”]+)["”]\.?$/, '$1');
+
+type Conteudo = Pick<FlashcardEstudo, 'comando' | 'frente' | 'verso' | 'detalhe'>;
+
+const SEM_CONTEUDO = new Set(['dizer', 'para', 'como', 'pela', 'pelo', 'essa', 'esse', 'isso', 'apenas', 'sempre', 'pode', 'deve', 'quando', 'sobre']);
+const radicais = (t: string) =>
+  new Set(
+    (t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().match(/[a-z0-9]{4,}/g) ?? [])
+      .filter((p) => !SEM_CONTEUDO.has(p)).map((p) => p.slice(0, 5))
+  );
+
+export function cartaoDePegadinha(certo: string, pegadinha: string): Conteudo {
+  const erro = pegadinha.replace(NOTA_DE_ERRO, '').trim();
+  const temIntroducao = AFIRMACAO.test(erro);
+  const afirmacao = semAspas(temIntroducao ? maiuscula(erro.replace(AFIRMACAO, '')) : erro);
+  const regra = radicais(certo);
+  const emComum = [...radicais(afirmacao)].filter((r) => regra.has(r)).length;
+  const descreveErro = !temIntroducao && DESCREVE_O_ERRO.test(erro);
+  if (descreveErro && emComum >= 2 && erro.length >= 45) {
+    return { comando: 'Por que isto está errado?', frente: erro, verso: certo };
+  }
+  // Frases como "Chamá-la de taxativa" só se entendem ao lado da regra: mostra a regra.
+  return descreveErro || emComum < 2
+    ? { comando: 'Certo ou errado?', frente: certo, verso: 'Certo.', detalhe: `Erro comum: ${afirmacao}` }
+    : { comando: 'Certo ou errado?', frente: afirmacao, verso: `Errado. ${certo}` };
+}
+
+export function cartaoDeMacete(m: { sigla: string; significado: string; aplicacao: string }): Conteudo {
+  const detalhe = m.aplicacao || undefined;
+  // Sigla curta: o aluno lembra o conteúdo. Frase-resumo já traz a resposta, então fica no verso.
+  return m.sigla.length <= 18 && !/[=:|·→]/.test(m.sigla)
+    ? { comando: 'O que este macete resume?', frente: m.sigla, verso: m.significado, detalhe }
+    : { comando: 'Qual macete ajuda a lembrar?', frente: m.significado, verso: m.sigla, detalhe };
+}
+
+/** Esconde o trecho grifado dentro da frase do artigo em que ele aparece. */
+export function cartaoDeLei(texto: string, trecho: string, nota: string): Conteudo | null {
+  const inicio = texto.indexOf(trecho);
+  if (inicio < 0) return null;
+  const fim = inicio + trecho.length;
+  const antes = texto.slice(Math.max(0, inicio - 260), inicio);
+  const depois = texto.slice(fim, fim + 180);
+  // Corta no começo da frase quando couber; senão, no espaço mais próximo.
+  const limites = [...antes.matchAll(/(?<!\b(?:arts?|incs?|n|\d+))[.;:]\s|\n/gi)].map((m) => m.index + m[0].length);
+  const quebra = limites.filter((n) => n <= antes.length - 25).at(-1);
+  const comeco = quebra !== undefined ? antes.slice(quebra)
+    : inicio > 260 ? `…${antes.slice(antes.indexOf(' ') + 1)}` : antes;
+  const fimFrase = depois.search(/(?<!\b(?:arts?|incs?|n|\d+))[.;](\s|$)/i);
+  const resto = fimFrase >= 0 ? depois.slice(0, fimFrase + 1)
+    : fim + 180 < texto.length ? `${depois.slice(0, depois.lastIndexOf(' '))}…` : depois;
+  if (!(comeco + resto).trim().match(/\p{L}{3}/u)) return null;
+  const frente = `${comeco}_____${resto}`.replaceAll(trecho, '_____');
+  return { comando: 'Complete o texto da lei', frente, verso: trecho, detalhe: nota };
+}
+
 function construirBancoFlashcards(): FlashcardEstudo[] {
   const cards: FlashcardEstudo[] = [];
-  const idsVistos = new Set<string>();
-
-  const adicionar = (card: FlashcardEstudo) => {
-    if (!card.frente.trim() || !card.verso.trim()) return;
-    if (idsVistos.has(card.id)) return;
-    idsVistos.add(card.id);
+  const vistos = new Set<string>();
+  const adicionar = (card: Omit<FlashcardEstudo, keyof Conteudo> & Conteudo) => {
+    const frente = card.frente.trim();
+    if (!frente || !card.verso.trim() || vistos.has(card.id) || vistos.has(frente)) return;
+    vistos.add(card.id).add(frente);
     cards.push(card);
   };
 
   for (const modulo of TEORIA_COMPLETA_DATA) {
     for (const topico of modulo.topicos) {
       const enr = enriquecerTopicoTeoria(modulo, topico);
-
-      // 1. Mnemônicos curados / gerados
-      enr.mnemonicos.slice(0, 2).forEach((m, idx) => {
-        if (!m.sigla || !m.significado) return;
+      const base = {
+        disciplinaId: modulo.id,
+        disciplinaNome: modulo.nome,
+        assunto: topico.titulo,
+        moduloId: modulo.id,
+        topicoId: topico.id,
+      };
+      enr.miniQuizFixacao.forEach((q, i) => {
+        if (PRECISA_DAS_OPCOES.test(q.pergunta)) return;
         adicionar({
-          id: `fc-mn-${topico.id}-${idx}`,
-          disciplinaId: modulo.id,
-          disciplinaNome: modulo.nome,
-          concursosAlvo: modulo.concursosAlvo as ConcursoId[],
-          categoria: 'MNEMONICO',
-          frente: `O que significa o macete "${m.sigla}" em ${topico.titulo}?`,
-          verso: m.significado,
-          detalhe: m.aplicacao || undefined,
-          fonte: `${modulo.sigla} · ${topico.titulo}`,
-          moduloId: modulo.id,
-          topicoId: topico.id,
+          ...base, id: `fc-qz-${topico.id}-${i}`, categoria: 'QUESTAO', comando: 'Responda',
+          frente: q.pergunta, verso: q.opcoes[q.corretaIndex], detalhe: q.explicacao || undefined,
         });
       });
-
-      // 2. Pegadinhas comparadas (Certo x Armadilha)
-      enr.pegadinhasComparadas.slice(0, 2).forEach((p, idx) => {
+      enr.pegadinhasComparadas.slice(0, 2).forEach((p, i) => {
         if (!p.certo || !p.pegadinha) return;
-        adicionar({
-          id: `fc-pg-${topico.id}-${idx}`,
-          disciplinaId: modulo.id,
-          disciplinaNome: modulo.nome,
-          concursosAlvo: modulo.concursosAlvo as ConcursoId[],
-          categoria: 'PEGADINHA',
-          frente: `Julgue a armadilha de banca (${topico.titulo}): "${p.pegadinha}"`,
-          verso: `INCORRETO / PEGADINHA. Regra correta: ${p.certo}`,
-          fonte: `${modulo.sigla} · Pegadinha Comparada`,
-          moduloId: modulo.id,
-          topicoId: topico.id,
-        });
+        adicionar({ ...base, id: `fc-pg-${topico.id}-${i}`, categoria: 'PEGADINHA', ...cartaoDePegadinha(p.certo, p.pegadinha) });
       });
-
-      // 3. Fundamento / Dica de prova principal
-      if (enr.dicasProva.length > 0) {
-        adicionar({
-          id: `fc-fd-${topico.id}-0`,
-          disciplinaId: modulo.id,
-          disciplinaNome: modulo.nome,
-          concursosAlvo: modulo.concursosAlvo as ConcursoId[],
-          categoria: 'FUNDAMENTO',
-          frente: `Qual é o ponto-chave mais cobrado sobre "${topico.titulo}"?`,
-          verso: enr.dicasProva[0],
-          detalhe: topico.artigosOuFundamentos.slice(0, 2).join(' · ') || undefined,
-          fonte: `${modulo.sigla} · ${topico.titulo}`,
-          moduloId: modulo.id,
-          topicoId: topico.id,
-        });
-      }
+      enr.mnemonicos.slice(0, 2).forEach((m, i) => {
+        if (!m.sigla || !m.significado) return;
+        adicionar({ ...base, id: `fc-mn-${topico.id}-${i}`, categoria: 'MNEMONICO', ...cartaoDeMacete(m) });
+      });
     }
   }
 
-  // 4. Grifos críticos do Vade Mecum de Lei Seca (PRAZO, EXCECAO, PEGADINHA, SUMULA)
   for (const diploma of DIPLOMAS_LEI_SECA) {
     for (const art of diploma.artigos) {
-      art.grifos.slice(0, 2).forEach((grifo, idx) => {
-        const rotuloTipo =
-          grifo.tipo === 'PRAZO'
-            ? 'Prazo Legal'
-            : grifo.tipo === 'EXCECAO'
-            ? 'Exceção Legal'
-            : grifo.tipo === 'SUMULA'
-            ? 'Entendimento / Súmula'
-            : 'Pegadinha de Literalidade';
+      art.grifos.slice(0, 2).forEach((grifo, i) => {
+        const conteudo = cartaoDeLei(art.texto, grifo.trecho, grifo.nota);
+        if (!conteudo) return;
         adicionar({
-          id: `fc-ls-${art.id}-${idx}`,
+          ...conteudo,
+          id: `fc-ls-${art.id}-${i}`,
           disciplinaId: `leiseca-${diploma.id}`,
-          disciplinaNome: `${diploma.sigla} · Lei Seca`,
-          concursosAlvo: diploma.concursosAlvo,
+          disciplinaNome: `Lei seca: ${diploma.sigla}`,
+          assunto: `${art.numero} · ${art.epigrafe}`,
           categoria: 'LEI_SECA',
-          frente: `[${rotuloTipo}] ${diploma.sigla} — ${art.numero} (${art.epigrafe}): qual a regra sobre "${grifo.trecho}"?`,
-          verso: grifo.nota,
-          detalhe: art.texto.slice(0, 240) + (art.texto.length > 240 ? '…' : ''),
-          fonte: `${diploma.sigla} · ${art.numero}`,
           lei: refDoComentado(diploma.id, art),
         });
       });
@@ -123,29 +145,3 @@ function construirBancoFlashcards(): FlashcardEstudo[] {
 }
 
 export const FLASHCARDS_BANCO: FlashcardEstudo[] = construirBancoFlashcards();
-
-export const DISCIPLINAS_FLASHCARDS: { id: string; nome: string; total: number }[] = (() => {
-  const mapa = new Map<string, { nome: string; total: number }>();
-  for (const c of FLASHCARDS_BANCO) {
-    const atual = mapa.get(c.disciplinaId);
-    if (atual) {
-      atual.total += 1;
-    } else {
-      mapa.set(c.disciplinaId, { nome: c.disciplinaNome, total: 1 });
-    }
-  }
-  return Array.from(mapa.entries())
-    .map(([id, v]) => ({ id, nome: v.nome, total: v.total }))
-    .sort((a, b) => a.nome.localeCompare(b.nome, 'pt-BR'));
-})();
-
-export function embaralharFlashcards<T>(itens: T[]): T[] {
-  const copia = [...itens];
-  for (let i = copia.length - 1; i > 0; i -= 1) {
-    const j = Math.floor(Math.random() * (i + 1));
-    const tmp = copia[i];
-    copia[i] = copia[j];
-    copia[j] = tmp;
-  }
-  return copia;
-}

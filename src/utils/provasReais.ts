@@ -64,7 +64,10 @@ export function concursosDaProva(prova: Pick<ProvaReal, 'orgao' | 'cargo' | 'uf'
   const { orgao, uf, categoria } = prova;
   const cargo = semAcento(prova.cargo);
   let ids: string[] = [];
-  if (orgao === 'PC-MA' && /investigador|escrivao/.test(cargo)) ids = ['pcma-investigador'];
+  if (orgao.startsWith('PC-')) {
+    ids = /delegado/.test(cargo) ? ['pc-delegado'] : /agente|escrivao|investiga|inspetor/.test(cargo) ? ['pc-agente'] : [];
+    if (orgao === 'PC-MA' && /investigador|escrivao/.test(cargo)) ids.push('pcma-investigador');
+  }
   else if (orgao === 'Polícia Federal' && !/delegado/.test(cargo)) ids = ['pf-agente'];
   else if (orgao === 'Polícia Rodoviária Federal') ids = ['prf-policial', 'transito-nacional'];
   else if (categoria === 'POLICIA_PENAL') ids = ['policia-penal', uf === 'BR' ? '' : `pp-${uf.toLowerCase()}`];

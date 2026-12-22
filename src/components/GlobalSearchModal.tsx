@@ -72,6 +72,7 @@ export const GlobalSearchModal: React.FC<GlobalSearchModalProps> = ({ aberto, ao
   const {
     todasQuestoes,
     setAbaAtiva,
+    abrirDiscursiva,
     setConcursoAtivoId,
     abrirTeoriaTopico,
     abrirLeiSecaComFiltro,
@@ -147,7 +148,7 @@ export const GlobalSearchModal: React.FC<GlobalSearchModalProps> = ({ aberto, ao
           id: `edital-${c.id}`,
           categoria: 'EDITAL',
           titulo: `${c.sigla} — ${c.cargo}`,
-          subtitulo: `${c.banca} · ${c.totalVagas}`,
+          subtitulo: `${c.cargo} · ${c.banca}`,
           acao: () => {
             setConcursoAtivoId(c.id);
             setAbaAtiva('edital');
@@ -239,8 +240,8 @@ export const GlobalSearchModal: React.FC<GlobalSearchModalProps> = ({ aberto, ao
           id: `disc-${d.id}`,
           categoria: 'DISCURSIVA',
           titulo: d.titulo,
-          subtitulo: `${d.concursoId.toUpperCase()} · Discursiva / Redação`,
-          acao: () => setAbaAtiva('discursiva'),
+          subtitulo: 'Discursiva',
+          acao: () => abrirDiscursiva(d.id),
         });
         countDisc += 1;
         if (countDisc >= 4) break;

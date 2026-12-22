@@ -1822,7 +1822,7 @@ export const TEORIA_NOVOS_MODULOS_COMPLETOS: ModuloDisciplinaTeoria[] = [
           'Cuidado médico imediato + comunicação à família após uso de força que cause lesão ou morte',
         ],
         resumoDoutrinario:
-          'O uso seletivo/diferenciado da força é tema transversal em TODAS as 8 carreiras (PMMA, GMI, PCMA, PC-TO, Polícia Penal, PF e PRF). As bancas cobram a literalidade da Lei nº 13.060/2014 — sobretudo as duas proibições expressas de uso de arma de fogo — e o dever de socorro imediato após o emprego da força.',
+          'O uso seletivo/diferenciado da força é tema transversal nas carreiras policiais (PMMA, GMI, PCMA, PC-TO, Polícia Penal, PF e PRF). As bancas cobram a literalidade da Lei nº 13.060/2014 — sobretudo as duas proibições expressas de uso de arma de fogo — e o dever de socorro imediato após o emprego da força.',
         secoesDoutrina: [
           {
             titulo: '1. Os Princípios do Uso Diferenciado da Força',

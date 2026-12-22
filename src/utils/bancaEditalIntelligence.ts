@@ -62,7 +62,8 @@ export interface ProximoPassoEdital {
   pesoDisciplina: number;
   topicoId: string;
   topicoNome: string;
-  prioridade: 'Alta' | 'Média' | 'Baixa';
+  /** Questões deste assunto em provas oficiais do acervo. */
+  questoesOficiais: number;
   percentualChecklist: number;
   taxaAcertoDisciplina: number | null;
   scoreImpacto: number;
@@ -282,7 +283,8 @@ export function calcularProximosPassosEdital(
   concurso: Concurso,
   editalVerticalizado: MapaEditalVerticalizado,
   dominioPorDisciplina: Record<string, DominioDisciplinaEdital>,
-  limite = 5
+  limite = 5,
+  incidencia: Record<string, number> = {}
 ): ProximoPassoEdital[] {
   const candidatos: ProximoPassoEdital[] = [];
 
@@ -290,6 +292,9 @@ export function calcularProximosPassosEdital(
     const peso = Math.max(1, Number(disc.peso) || 1);
     const dominio = dominioPorDisciplina[disc.id];
     const taxa = dominio?.taxaAcerto ?? null;
+    // Questões que a prova reserva a cada tópico, puxadas para os assuntos que mais caíram.
+    const questoesPorTopico = (Math.max(1, disc.questoesQtd) * peso) / disc.topicos.length;
+    const maiorIncidencia = Math.max(0, ...disc.topicos.map((t) => incidencia[t.id] ?? 0));
 
     for (const topico of disc.topicos) {
       const totalSub = topico.subitens.length;
@@ -315,34 +320,34 @@ export function calcularProximosPassosEdital(
         continue;
       }
 
-      const pesoPrioridade =
-        topico.prioridadeEstudo === 'Alta' ? 3 : topico.prioridadeEstudo === 'Média' ? 2 : 1;
+      const questoesOficiais = incidencia[topico.id] ?? 0;
+      const fatorIncidencia = maiorIncidencia > 0 ? 0.5 + questoesOficiais / maiorIncidencia : 1;
       const fatorLacunaChecklist = (100 - percentualChecklist) / 100;
       const fatorDominio =
         taxa === null ? 1.15 : taxa < 55 ? 1.45 : taxa < 75 ? 1.15 : 0.75;
 
       const scoreImpacto = Math.round(
-        peso * pesoPrioridade * (0.4 + fatorLacunaChecklist) * fatorDominio * 10
+        questoesPorTopico * fatorIncidencia * (0.4 + fatorLacunaChecklist) * fatorDominio * 10
       );
 
       let acaoRecomendada: ProximoPassoEdital['acaoRecomendada'] = 'questoes';
       let motivo: string;
       if (faltaTeoria && links.teoriaModuloId) {
         acaoRecomendada = 'teoria';
-        motivo = 'Estude a base teórica pendente.';
+        motivo = 'Comece pela aula.';
       } else if (faltaQuestoes) {
-        motivo = 'Pratique com questões para consolidar a teoria.';
+        motivo = 'Aula concluída. Agora resolva questões.';
       } else if (lerLei) {
         acaoRecomendada = 'leiSeca';
-        motivo = 'Leia os artigos na lei e marque a leitura.';
+        motivo = 'Leia os artigos que a prova cobra.';
       } else if (faltaRevisao && links.teoriaModuloId) {
         acaoRecomendada = 'teoria';
-        motivo = 'Revise a aula e registre a revisão no checklist.';
+        motivo = 'Hora de revisar a aula.';
       } else {
-        motivo = 'Reforce a disciplina com outra bateria de questões.';
+        motivo = 'Resolva mais questões desta disciplina.';
       }
       if (taxa !== null && taxa < 55) {
-        motivo = `Ponto crítico em ${disc.nome} (${taxa}% de acerto). ${motivo}`;
+        motivo = `Você acerta ${taxa}% nesta disciplina. ${motivo}`;
       }
 
       candidatos.push({
@@ -351,7 +356,7 @@ export function calcularProximosPassosEdital(
         pesoDisciplina: peso,
         topicoId: topico.id,
         topicoNome: topico.nome,
-        prioridade: topico.prioridadeEstudo,
+        questoesOficiais,
         percentualChecklist,
         taxaAcertoDisciplina: taxa,
         scoreImpacto,
@@ -365,7 +370,18 @@ export function calcularProximosPassosEdital(
     }
   }
 
-  return candidatos.sort((a, b) => b.scoreImpacto - a.scoreImpacto).slice(0, limite);
+  // Um assunto por disciplina em cada rodada: a lista curta não vira uma matéria só.
+  const rodadas = new Map<string, number>();
+  return candidatos
+    .sort((a, b) => b.scoreImpacto - a.scoreImpacto)
+    .map((passo) => {
+      const rodada = rodadas.get(passo.disciplinaId) ?? 0;
+      rodadas.set(passo.disciplinaId, rodada + 1);
+      return { passo, rodada };
+    })
+    .sort((a, b) => a.rodada - b.rodada)
+    .slice(0, limite)
+    .map(({ passo }) => passo);
 }
 
 export function calcularTrilhaProgressaoEdital(
@@ -481,21 +497,21 @@ export function calcularTrilhaProgressaoEdital(
     etapas: [
       {
         id: 'BASE',
-        titulo: '1. Base Sólida',
+        titulo: '1. Base',
         subtitulo: 'Construção de repertório teórico e primeiras baterias',
         concluida: baseConcluida,
         atual: etapaAtual === 'BASE',
         progressoPercentual: progBase,
-        criterioTexto: '≥ 40% Teoria do edital + ≥ 50 questões resolvidas',
+        criterioTexto: '40% da teoria estudada e 50 questões resolvidas',
       },
       {
         id: 'CONSOLIDACAO',
-        titulo: '2. Consolidação Tática',
+        titulo: '2. Consolidação',
         subtitulo: 'Fechamento de lacunas e acerto consistente',
         concluida: consolidacaoConcluida,
         atual: etapaAtual === 'CONSOLIDACAO',
         progressoPercentual: progConsolidacao,
-        criterioTexto: '≥ 70% Teoria/Questões + ≥ 65% de acerto médio',
+        criterioTexto: '70% de teoria e questões, com 65% de acerto',
       },
       {
         id: 'PROVA_REAL',
@@ -504,7 +520,7 @@ export function calcularTrilhaProgressaoEdital(
         concluida: provaRealConcluida,
         atual: etapaAtual === 'PROVA_REAL',
         progressoPercentual: progProvaReal,
-        criterioTexto: '≥ 85% Edital + ≥ 50% Revisão R1 + ≥ 75% acerto',
+        criterioTexto: '85% do edital, metade revisado, com 75% de acerto',
       },
     ],
   };

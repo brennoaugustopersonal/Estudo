@@ -1,554 +1,342 @@
-import React, { useState, useEffect, useMemo, useCallback, useRef } from 'react';
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { BookOpen, ChevronLeft, ChevronRight, Scale } from 'lucide-react';
 import { useApp } from '../context/AppContext';
+import { FLASHCARDS_BANCO, type CategoriaFlashcard, type FlashcardEstudo } from '../data/flashcardsBanco';
 import {
-  FLASHCARDS_BANCO,
-  DISCIPLINAS_FLASHCARDS,
-  embaralharFlashcards,
-  type CategoriaFlashcard,
-} from '../data/flashcardsBanco';
-import {
-  Layers,
-  Shuffle,
-  RotateCcw,
-  ChevronLeft,
-  ChevronRight,
-  BookOpen,
-  Scale,
-  CheckCircle2,
-  AlertTriangle,
-  Sparkles,
-  Brain,
-  Filter,
-} from 'lucide-react';
-
-type AvaliacaoCard = 'ERREI' | 'DIFICIL' | 'BOM' | 'FACIL';
-
-interface RegistroFlashcard {
-  avaliacao: AvaliacaoCard;
-  atualizadoEm: string;
-}
-
+  avaliarCartao,
+  cartoesDoEdital,
+  montarFila,
+  novosRestantesHoje,
+  NOVOS_POR_DIA,
+  proximoIntervalo,
+  resumirBaralho,
+  type AvaliacaoCard,
+  type RegistrosFlashcards,
+} from '../utils/flashcards';
+import { obterDataChaveLocal } from '../utils/engagementEngine';
 import { rotuloRefLei } from '../utils/leiSecaAcervo';
 import { chaveAluno } from '../utils/studentStorage';
 
-const ROTULO_CATEGORIA: Record<CategoriaFlashcard, string> = {
-  MNEMONICO: 'Macete',
-  PEGADINHA: 'Pegadinha',
-  LEI_SECA: 'Lei Seca',
-  FUNDAMENTO: 'Fundamento',
+const CATEGORIAS: Record<CategoriaFlashcard, string> = {
+  QUESTAO: 'Perguntas',
+  PEGADINHA: 'Pegadinhas',
+  MNEMONICO: 'Macetes',
+  LEI_SECA: 'Lei seca',
 };
 
-const COR_CATEGORIA: Record<CategoriaFlashcard, string> = {
-  MNEMONICO: 'bg-amber-50 text-amber-800 border-amber-200',
-  PEGADINHA: 'bg-rose-50 text-rose-800 border-rose-200',
-  LEI_SECA: 'bg-indigo-50 text-indigo-800 border-indigo-200',
-  FUNDAMENTO: 'bg-emerald-50 text-emerald-800 border-emerald-200',
-};
+const NOTAS: { nota: AvaliacaoCard; rotulo: string; classe: string }[] = [
+  { nota: 'ERREI', rotulo: 'Errei', classe: 'bg-rose-50 hover:bg-rose-100 border-rose-200 text-rose-800' },
+  { nota: 'DIFICIL', rotulo: 'Difícil', classe: 'bg-amber-50 hover:bg-amber-100 border-amber-200 text-amber-800' },
+  { nota: 'BOM', rotulo: 'Bom', classe: 'bg-emerald-50 hover:bg-emerald-100 border-emerald-200 text-emerald-800' },
+  { nota: 'FACIL', rotulo: 'Fácil', classe: 'bg-indigo-50 hover:bg-indigo-100 border-indigo-200 text-indigo-800' },
+];
 
-function carregarAvaliacoes(chave: string): Record<string, RegistroFlashcard> {
+type Modo = 'HOJE' | 'DIFICEIS' | 'TODOS';
+
+const seletor = 'w-full min-h-11 px-3 rounded-lg border border-slate-300 bg-white text-sm text-slate-900';
+const botaoLeve =
+  'min-h-11 px-3 text-sm font-semibold text-slate-700 bg-white border border-slate-300 rounded-lg hover:bg-slate-50 inline-flex items-center gap-1.5 cursor-pointer';
+
+const dias = (n: number) => (n === 0 ? 'ainda hoje' : n === 1 ? 'em 1 dia' : `em ${n} dias`);
+const cartoes = (n: number) => `${n.toLocaleString('pt-BR')} ${n === 1 ? 'cartão' : 'cartões'}`;
+
+function carregarRegistros(chave: string): RegistrosFlashcards {
   try {
-    const raw = localStorage.getItem(chave);
-    if (!raw) return {};
-    const parsed = JSON.parse(raw);
-    return parsed && typeof parsed === 'object' ? parsed : {};
+    const salvo = JSON.parse(localStorage.getItem(chave) ?? 'null');
+    if (!salvo || typeof salvo !== 'object' || Array.isArray(salvo)) return {};
+    return Object.fromEntries(
+      Object.entries(salvo as RegistrosFlashcards).filter(([, r]) => NOTAS.some(({ nota }) => nota === r?.avaliacao))
+    );
   } catch {
     return {};
   }
 }
 
 export const FlashcardsView: React.FC = () => {
-  const {
-    concursoAtivo,
-    abrirTeoriaTopico,
-    abrirLeiSecaComFiltro,
-    adicionarXP,
-  } = useApp();
+  const { uid, concursoAtivo } = useApp();
+  const chave = chaveAluno(uid, 'flashcards');
+  const [registros, setRegistros] = useState(() => carregarRegistros(chave));
+  const registrosRef = useRef(registros);
+  const [escopo, setEscopo] = useState<'EDITAL' | 'TODOS'>('EDITAL');
+  const [disciplina, setDisciplina] = useState('');
+  const [categoria, setCategoria] = useState<CategoriaFlashcard | ''>('');
+  const [modo, setModo] = useState<Modo>('HOJE');
+  const [extras, setExtras] = useState(0);
+  const [rodada, setRodada] = useState(0);
+  const hoje = obterDataChaveLocal();
 
-  const STORAGE_KEY = chaveAluno(useApp().uid, 'flashcards');
-  const [avaliacoes, setAvaliacoes] = useState<Record<string, RegistroFlashcard>>(() => carregarAvaliacoes(STORAGE_KEY));
-  const [apenasConcursoAtivo, setApenasConcursoAtivo] = useState<boolean>(true);
-  const [disciplinaFiltro, setDisciplinaFiltro] = useState<string>('TODAS');
-  const [categoriaFiltro, setCategoriaFiltro] = useState<'TODAS' | CategoriaFlashcard>('TODAS');
-  const [apenasRevisar, setApenasRevisar] = useState<boolean>(false);
-  const [sementeShuffle, setSementeShuffle] = useState<number>(0);
-
-  const [indiceAtual, setIndiceAtual] = useState<number>(0);
-  const [virado, setVirado] = useState<boolean>(false);
-  const cardsXpSessaoRef = useRef<Set<string>>(new Set());
-
-  useEffect(() => {
-    try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(avaliacoes));
-    } catch {
-      // ignora erro de quota
+  const doEdital = useMemo(() => cartoesDoEdital(concursoAtivo, FLASHCARDS_BANCO), [concursoAtivo]);
+  const base = escopo === 'EDITAL' ? doEdital : FLASHCARDS_BANCO;
+  const disciplinas = useMemo(() => {
+    const mapa = new Map<string, { nome: string; total: number }>();
+    for (const c of base) {
+      const atual = mapa.get(c.disciplinaId);
+      if (atual) atual.total++;
+      else mapa.set(c.disciplinaId, { nome: c.disciplinaNome, total: 1 });
     }
-  }, [avaliacoes]);
-
-  const deckFiltrado = useMemo(() => {
-    const base = FLASHCARDS_BANCO.filter((c) => {
-      if (apenasConcursoAtivo && !c.concursosAlvo.includes(concursoAtivo.id)) return false;
-      if (disciplinaFiltro !== 'TODAS' && c.disciplinaId !== disciplinaFiltro) return false;
-      if (categoriaFiltro !== 'TODAS' && c.categoria !== categoriaFiltro) return false;
-      if (apenasRevisar) {
-        const reg = avaliacoes[c.id];
-        if (!reg || (reg.avaliacao !== 'ERREI' && reg.avaliacao !== 'DIFICIL')) return false;
-      }
-      return true;
-    });
-    return sementeShuffle > 0 ? embaralharFlashcards(base) : base;
-  }, [
-    apenasConcursoAtivo,
-    concursoAtivo.id,
-    disciplinaFiltro,
-    categoriaFiltro,
-    apenasRevisar,
-    avaliacoes,
-    sementeShuffle,
-  ]);
-
-  useEffect(() => {
-    setIndiceAtual(0);
-    setVirado(false);
-  }, [apenasConcursoAtivo, concursoAtivo.id, disciplinaFiltro, categoriaFiltro, apenasRevisar, sementeShuffle]);
-
-  const cardAtual = deckFiltrado[indiceAtual] || null;
-
-  // Estatísticas do escopo selecionado (antes do toggle "Só revisar")
-  const resumoEscopo = useMemo(() => {
-    const escopo = FLASHCARDS_BANCO.filter((c) => {
-      if (apenasConcursoAtivo && !c.concursosAlvo.includes(concursoAtivo.id)) return false;
-      if (disciplinaFiltro !== 'TODAS' && c.disciplinaId !== disciplinaFiltro) return false;
-      if (categoriaFiltro !== 'TODAS' && c.categoria !== categoriaFiltro) return false;
-      return true;
-    });
-    let errei = 0;
-    let dificil = 0;
-    let bom = 0;
-    let facil = 0;
-    for (const c of escopo) {
-      const reg = avaliacoes[c.id];
-      if (!reg) continue;
-      if (reg.avaliacao === 'ERREI') errei += 1;
-      else if (reg.avaliacao === 'DIFICIL') dificil += 1;
-      else if (reg.avaliacao === 'BOM') bom += 1;
-      else if (reg.avaliacao === 'FACIL') facil += 1;
-    }
-    return {
-      total: escopo.length,
-      errei,
-      dificil,
-      bom,
-      facil,
-      pendentes: Math.max(0, escopo.length - (errei + dificil + bom + facil)),
-      paraRevisar: errei + dificil,
-    };
-  }, [apenasConcursoAtivo, concursoAtivo.id, disciplinaFiltro, categoriaFiltro, avaliacoes]);
-
-  const irProximo = useCallback(() => {
-    if (deckFiltrado.length === 0) return;
-    setVirado(false);
-    setIndiceAtual((prev) => (prev + 1) % deckFiltrado.length);
-  }, [deckFiltrado.length]);
-
-  const irAnterior = useCallback(() => {
-    if (deckFiltrado.length === 0) return;
-    setVirado(false);
-    setIndiceAtual((prev) => (prev - 1 + deckFiltrado.length) % deckFiltrado.length);
-  }, [deckFiltrado.length]);
-
-  const registrarAvaliacao = useCallback(
-    (nota: AvaliacaoCard) => {
-      if (!cardAtual) return;
-      setAvaliacoes((prev) => ({
-        ...prev,
-        [cardAtual.id]: {
-          avaliacao: nota,
-          atualizadoEm: new Date().toISOString(),
-        },
-      }));
-      // XP gentil e limitado a 50 XP por sessão
-      if (!cardsXpSessaoRef.current.has(cardAtual.id) && cardsXpSessaoRef.current.size < 10) {
-        cardsXpSessaoRef.current.add(cardAtual.id);
-        adicionarXP(5, 'Revisão de flashcard', 'REVISAO');
-      }
-      setVirado(false);
-      setIndiceAtual((prev) => {
-        if (deckFiltrado.length <= 1) return 0;
-        return (prev + 1) % deckFiltrado.length;
-      });
-    },
-    [cardAtual, adicionarXP, deckFiltrado.length]
+    return [...mapa].sort((a, b) => a[1].nome.localeCompare(b[1].nome, 'pt-BR'));
+  }, [base]);
+  const disciplinaAtiva = disciplinas.some(([id]) => id === disciplina) ? disciplina : '';
+  const baralho = useMemo(
+    () => base.filter((c) => (!disciplinaAtiva || c.disciplinaId === disciplinaAtiva) && (!categoria || c.categoria === categoria)),
+    [base, disciplinaAtiva, categoria]
   );
+  const resumo = useMemo(() => resumirBaralho(baralho, registros, hoje), [baralho, registros, hoje]);
+  const novosHoje = Math.min(resumo.novos, novosRestantesHoje(registros, hoje) + extras);
 
-  // Atalhos de teclado: Espaço vira, setas navegam, 1-4 avaliam quando virado
-  useEffect(() => {
-    const onKeyDown = (e: KeyboardEvent) => {
-      const target = e.target as HTMLElement | null;
-      if (target && (target.tagName === 'INPUT' || target.tagName === 'TEXTAREA' || target.tagName === 'SELECT')) {
-        return;
-      }
-      if (e.code === 'Space') {
-        e.preventDefault();
-        setVirado((v) => !v);
-      } else if (e.key === 'ArrowRight') {
-        irProximo();
-      } else if (e.key === 'ArrowLeft') {
-        irAnterior();
-      } else if (virado && e.key === '1') {
-        registrarAvaliacao('ERREI');
-      } else if (virado && e.key === '2') {
-        registrarAvaliacao('DIFICIL');
-      } else if (virado && e.key === '3') {
-        registrarAvaliacao('BOM');
-      } else if (virado && e.key === '4') {
-        registrarAvaliacao('FACIL');
-      }
-    };
-    window.addEventListener('keydown', onKeyDown);
-    return () => window.removeEventListener('keydown', onKeyDown);
-  }, [irProximo, irAnterior, virado, registrarAvaliacao]);
+  // A fila é montada no começo da rodada; as respostas não mudam a ordem no meio dela.
+  const fila = useMemo(() => {
+    const atuais = registrosRef.current;
+    if (modo === 'TODOS') return baralho;
+    if (modo === 'DIFICEIS') return baralho.filter((c) => ['ERREI', 'DIFICIL'].includes(atuais[c.id]?.avaliacao));
+    return montarFila(baralho, atuais, hoje, novosRestantesHoje(atuais, hoje) + extras);
+  }, [baralho, modo, hoje, extras, rodada]);
 
-  const avaliacaoAtual = cardAtual ? avaliacoes[cardAtual.id]?.avaliacao : undefined;
+  const avaliar = useCallback((id: string, nota: AvaliacaoCard) => {
+    const novos = { ...registrosRef.current, [id]: avaliarCartao(registrosRef.current[id], nota, obterDataChaveLocal()) };
+    registrosRef.current = novos;
+    setRegistros(novos);
+    try {
+      localStorage.setItem(chave, JSON.stringify(novos));
+    } catch {
+      // Sem espaço no aparelho: a rodada segue, só não fica salva.
+    }
+  }, [chave]);
+
+  const abas: { id: Modo; rotulo: string; total: number }[] = [
+    { id: 'HOJE', rotulo: 'Para hoje', total: resumo.vencidos + novosHoje },
+    { id: 'DIFICEIS', rotulo: 'Difíceis', total: resumo.dificeis },
+    { id: 'TODOS', rotulo: 'Todos', total: resumo.total },
+  ];
 
   return (
-    <div className="space-y-6 max-w-4xl mx-auto">
-      {/* Cabeçalho */}
-      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-slate-200 pb-5">
-        <div className="space-y-1">
-          <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-indigo-700">
-            <Layers className="w-4 h-4" />
-            <span>Estudo Ativo · Memorização Rápida</span>
-          </div>
-          <h1 className="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight">
-            Baralho de Flashcards
-          </h1>
-          <p className="text-sm text-slate-600">
-            {FLASHCARDS_BANCO.length.toLocaleString('pt-BR')} flashcards ativos de macetes, pegadinhas comparadas, fundamentos e Lei Seca cobrindo todas as carreiras.
-          </p>
-        </div>
-
-        <div className="flex items-center gap-2 shrink-0">
-          <button
-            type="button"
-            onClick={() => setSementeShuffle((s) => s + 1)}
-            className="px-3 py-2 text-xs font-semibold text-slate-700 bg-white border border-slate-300 rounded-lg hover:bg-slate-50 inline-flex items-center gap-1.5 cursor-pointer"
-          >
-            <Shuffle className="w-3.5 h-3.5" />
-            <span>Embaralhar</span>
-          </button>
-          <button
-            type="button"
-            onClick={() => {
-              setDisciplinaFiltro('TODAS');
-              setCategoriaFiltro('TODAS');
-              setApenasRevisar(false);
-              setSementeShuffle(0);
-            }}
-            className="px-3 py-2 text-xs font-semibold text-slate-600 bg-white border border-slate-200 rounded-lg hover:bg-slate-50 inline-flex items-center gap-1.5 cursor-pointer"
-          >
-            <RotateCcw className="w-3.5 h-3.5" />
-            <span>Resetar</span>
-          </button>
-        </div>
+    <div className="space-y-5 max-w-3xl mx-auto">
+      <div className="space-y-1">
+        <h1 className="text-2xl font-bold text-slate-900 tracking-tight">Flashcards</h1>
+        <p className="text-sm text-slate-600">
+          Tente responder antes de virar. O que você errar volta logo; o que souber volta mais tarde.
+        </p>
       </div>
 
-      {/* Controles e Filtros */}
-      <div className="bg-white border border-slate-200 rounded-xl p-4 shadow-xs space-y-3">
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-          <div className="flex rounded-lg border border-slate-200 bg-slate-50 p-0.5">
-            <button
-              type="button"
-              onClick={() => setApenasConcursoAtivo(true)}
-              className={`flex-1 px-2.5 py-1.5 text-xs font-semibold rounded-md transition-colors cursor-pointer ${
-                apenasConcursoAtivo ? 'bg-slate-900 text-white' : 'text-slate-600 hover:text-slate-900'
-              }`}
-            >
-              {concursoAtivo.sigla}
-            </button>
-            <button
-              type="button"
-              onClick={() => setApenasConcursoAtivo(false)}
-              className={`flex-1 px-2.5 py-1.5 text-xs font-semibold rounded-md transition-colors cursor-pointer ${
-                !apenasConcursoAtivo ? 'bg-slate-900 text-white' : 'text-slate-600 hover:text-slate-900'
-              }`}
-            >
-              Todas ({new Set(FLASHCARDS_BANCO.flatMap((c) => c.concursosAlvo)).size})
-            </button>
-          </div>
-
-          <select
-            aria-label="Filtrar flashcards por disciplina"
-            value={disciplinaFiltro}
-            onChange={(e) => setDisciplinaFiltro(e.target.value)}
-            className="px-3 py-1.5 text-xs rounded-lg border border-slate-300 bg-white text-slate-900"
-          >
-            <option value="TODAS">Todas as Disciplinas ({DISCIPLINAS_FLASHCARDS.length})</option>
-            {DISCIPLINAS_FLASHCARDS.map((d) => (
-              <option key={d.id} value={d.id}>
-                {d.nome} ({d.total})
-              </option>
-            ))}
+      <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+        <label className="space-y-1">
+          <span className="text-xs font-semibold text-slate-700">Baralho</span>
+          <select value={escopo} onChange={(e) => setEscopo(e.target.value as 'EDITAL' | 'TODOS')} className={seletor}>
+            <option value="EDITAL">{concursoAtivo.sigla}: {cartoes(doEdital.length)}</option>
+            <option value="TODOS">Todas as carreiras: {cartoes(FLASHCARDS_BANCO.length)}</option>
           </select>
+        </label>
+        <label className="space-y-1">
+          <span className="text-xs font-semibold text-slate-700">Disciplina</span>
+          <select value={disciplinaAtiva} onChange={(e) => setDisciplina(e.target.value)} className={seletor}>
+            <option value="">Todas</option>
+            {disciplinas.map(([id, d]) => <option key={id} value={id}>{d.nome} ({d.total})</option>)}
+          </select>
+        </label>
+        <label className="space-y-1">
+          <span className="text-xs font-semibold text-slate-700">Tipo</span>
+          <select value={categoria} onChange={(e) => setCategoria(e.target.value as CategoriaFlashcard | '')} className={seletor}>
+            <option value="">Todos</option>
+            {Object.entries(CATEGORIAS).map(([id, nome]) => <option key={id} value={id}>{nome}</option>)}
+          </select>
+        </label>
+      </div>
 
+      <div className="flex border-b border-slate-200" role="group" aria-label="Cartões exibidos">
+        {abas.map((aba) => (
           <button
+            key={aba.id}
             type="button"
-            onClick={() => setApenasRevisar((v) => !v)}
-            className={`px-3 py-1.5 text-xs font-semibold rounded-lg border inline-flex items-center justify-center gap-1.5 transition-colors cursor-pointer ${
-              apenasRevisar
-                ? 'bg-rose-700 text-white border-rose-700'
-                : 'bg-white text-slate-700 border-slate-300 hover:bg-slate-50'
+            aria-pressed={modo === aba.id}
+            onClick={() => {
+              setModo(aba.id);
+              setRodada((r) => r + 1);
+            }}
+            className={`min-h-11 px-3 sm:px-4 -mb-px border-b-2 text-sm font-semibold cursor-pointer ${
+              modo === aba.id ? 'border-orange-600 text-slate-900' : 'border-transparent text-slate-600 hover:text-slate-900'
             }`}
           >
-            <Filter className="w-3.5 h-3.5" />
-            <span>Só Difíceis / Errei ({resumoEscopo.paraRevisar})</span>
+            {aba.rotulo} <span className="tabular-nums font-normal">{aba.total.toLocaleString('pt-BR')}</span>
           </button>
-        </div>
+        ))}
+      </div>
 
-        <div className="flex flex-wrap items-center gap-1.5">
-          {(['TODAS', 'MNEMONICO', 'PEGADINHA', 'LEI_SECA', 'FUNDAMENTO'] as const).map((cat) => (
+      <Rodada
+        key={`${concursoAtivo.id}|${escopo}|${disciplinaAtiva}|${categoria}|${modo}|${extras}|${rodada}`}
+        cartoesDaRodada={fila}
+        registros={registros}
+        modo={modo}
+        resumo={resumo}
+        onAvaliar={avaliar}
+        onMaisNovos={() => setExtras((n) => n + NOVOS_POR_DIA)}
+        onVerTodos={() => setModo('TODOS')}
+      />
+    </div>
+  );
+};
+
+interface RodadaProps {
+  cartoesDaRodada: FlashcardEstudo[];
+  registros: RegistrosFlashcards;
+  modo: Modo;
+  resumo: ReturnType<typeof resumirBaralho>;
+  onAvaliar: (id: string, nota: AvaliacaoCard) => void;
+  onMaisNovos: () => void;
+  onVerTodos: () => void;
+}
+
+const Rodada: React.FC<RodadaProps> = ({ cartoesDaRodada, registros, modo, resumo, onAvaliar, onMaisNovos, onVerTodos }) => {
+  const { abrirTeoriaTopico, abrirLeiSecaComFiltro, adicionarXP } = useApp();
+  const [fila, setFila] = useState(cartoesDaRodada);
+  const [posicao, setPosicao] = useState(0);
+  const [virado, setVirado] = useState(false);
+  const [vistos, setVistos] = useState<ReadonlySet<string>>(new Set());
+  const cartao = fila[posicao];
+
+  const mover = useCallback((passo: number) => {
+    setVirado(false);
+    setPosicao((p) => Math.min(fila.length, Math.max(0, p + passo)));
+  }, [fila.length]);
+
+  const responder = useCallback((nota: AvaliacaoCard) => {
+    if (!cartao) return;
+    onAvaliar(cartao.id, nota);
+    // O cartão errado volta no fim da rodada, uma vez por erro.
+    if (nota === 'ERREI') setFila((f) => [...f, cartao]);
+    if (!vistos.has(cartao.id)) {
+      if (vistos.size < 10) adicionarXP(5, 'Revisão de flashcard', 'REVISAO');
+      setVistos(new Set(vistos).add(cartao.id));
+    }
+    setVirado(false);
+    setPosicao((p) => p + 1);
+  }, [cartao, vistos, onAvaliar, adicionarXP]);
+
+  useEffect(() => {
+    const aoTeclar = (e: KeyboardEvent) => {
+      const alvo = e.target as HTMLElement | null;
+      if (!cartao || e.ctrlKey || e.metaKey || e.altKey || alvo?.closest('input, textarea, select, [role="dialog"]')) return;
+      if (e.code === 'Space' && !alvo?.closest('button, a')) {
+        e.preventDefault();
+        setVirado((v) => !v);
+      } else if (e.key === 'ArrowRight') mover(1);
+      else if (e.key === 'ArrowLeft') mover(-1);
+      else if (virado && /^[1-4]$/.test(e.key)) responder(NOTAS[Number(e.key) - 1].nota);
+    };
+    window.addEventListener('keydown', aoTeclar);
+    return () => window.removeEventListener('keydown', aoTeclar);
+  }, [cartao, virado, mover, responder]);
+
+  if (!cartao) {
+    const vazio = vistos.size === 0;
+    return (
+      <div className="bg-white border border-slate-200 rounded-xl p-8 text-center space-y-4">
+        <div className="space-y-1">
+          <h2 className="text-lg font-bold text-slate-900">
+            {!vazio ? `Pronto: ${cartoes(vistos.size)} nesta rodada`
+              : modo === 'HOJE' ? 'Nada para revisar hoje'
+              : modo === 'DIFICEIS' ? 'Nenhum cartão difícil' : 'Fim do baralho'}
+          </h2>
+          <p className="text-sm text-slate-600">
+            {resumo.amanha > 0 ? `Amanhã ${resumo.amanha === 1 ? 'volta' : 'voltam'} ${cartoes(resumo.amanha)}.`
+              : modo === 'DIFICEIS' && vazio ? 'Aqui ficam os que você marcar como "Errei" ou "Difícil".'
+              : 'Os cartões voltam no dia certo para você não esquecer.'}
+          </p>
+        </div>
+        <div className="flex flex-wrap justify-center gap-2">
+          {modo === 'HOJE' && resumo.novos > 0 && (
+            <button type="button" onClick={onMaisNovos} className="min-h-11 px-4 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-sm font-semibold cursor-pointer">
+              Estudar mais {Math.min(NOVOS_POR_DIA, resumo.novos)} novos
+            </button>
+          )}
+          {modo === 'TODOS'
+            ? fila.length > 0 && <button type="button" onClick={() => setPosicao(0)} className={botaoLeve}>Voltar ao começo</button>
+            : resumo.total > 0 && <button type="button" onClick={onVerTodos} className={botaoLeve}>Ver todos os cartões</button>}
+        </div>
+      </div>
+    );
+  }
+
+  const registro = registros[cartao.id];
+
+  return (
+    <div className="space-y-3">
+      <div className="flex items-center justify-between text-xs text-slate-600">
+        <span className="tabular-nums">{posicao + 1} de {fila.length}</span>
+        <span>{registro ? 'Revisão' : 'Novo'}</span>
+      </div>
+
+      <article
+        onClick={() => {
+          if (!window.getSelection()?.toString()) setVirado((v) => !v);
+        }}
+        className="min-h-72 bg-white border border-slate-200 rounded-xl p-5 sm:p-8 cursor-pointer flex flex-col"
+      >
+        <p className="text-xs text-slate-600">{cartao.disciplinaNome} · {cartao.assunto}</p>
+        <div className="flex-1 flex flex-col justify-center py-5 space-y-3">
+          <p className="text-sm font-semibold text-orange-700">{cartao.comando}</p>
+          <p className={`leading-relaxed whitespace-pre-line text-slate-900 ${virado ? 'text-base' : 'text-lg sm:text-xl font-semibold'}`}>
+            {cartao.frente}
+          </p>
+          <div aria-live="polite">
+            {virado && (
+              <div className="border-t border-slate-200 pt-4 space-y-2">
+                <p className="text-lg sm:text-xl font-semibold leading-relaxed text-slate-900">{cartao.verso}</p>
+                {cartao.detalhe && <p className="text-sm text-slate-600 leading-relaxed">{cartao.detalhe}</p>}
+              </div>
+            )}
+          </div>
+        </div>
+      </article>
+
+      {virado ? (
+        <div className="grid grid-cols-4 gap-2">
+          {NOTAS.map(({ nota, rotulo, classe }, i) => (
             <button
-              key={cat}
+              key={nota}
               type="button"
-              onClick={() => setCategoriaFiltro(cat)}
-              className={`px-2.5 py-1 text-[11px] font-semibold rounded-md border transition-colors cursor-pointer ${
-                categoriaFiltro === cat
-                  ? 'bg-slate-900 text-white border-slate-900'
-                  : 'bg-slate-50 text-slate-600 border-slate-200 hover:border-slate-400'
-              }`}
+              title={`Tecla ${i + 1}`}
+              onClick={() => responder(nota)}
+              className={`min-h-14 px-1 rounded-lg border cursor-pointer ${classe}`}
             >
-              {cat === 'TODAS' ? 'Todas as categorias' : ROTULO_CATEGORIA[cat]}
+              <span className="block text-sm font-bold">{rotulo}</span>
+              <span className="block text-xs">{dias(proximoIntervalo(registro?.intervalo ?? 0, nota))}</span>
             </button>
           ))}
         </div>
-      </div>
-
-      {/* Barra de Domínio */}
-      <div className="grid grid-cols-2 sm:grid-cols-5 gap-2 text-center text-xs">
-        <div className="bg-white border border-slate-200 rounded-lg py-2 px-3">
-          <span className="text-[10px] uppercase tracking-wider text-slate-400 block">No Baralho</span>
-          <strong className="text-slate-900 font-mono tabular-nums">{resumoEscopo.total}</strong>
-        </div>
-        <div className="bg-rose-50 border border-rose-200 rounded-lg py-2 px-3">
-          <span className="text-[10px] uppercase tracking-wider text-rose-700 block">Errei</span>
-          <strong className="text-rose-800 font-mono tabular-nums">{resumoEscopo.errei}</strong>
-        </div>
-        <div className="bg-amber-50 border border-amber-200 rounded-lg py-2 px-3">
-          <span className="text-[10px] uppercase tracking-wider text-amber-700 block">Difícil</span>
-          <strong className="text-amber-800 font-mono tabular-nums">{resumoEscopo.dificil}</strong>
-        </div>
-        <div className="bg-emerald-50 border border-emerald-200 rounded-lg py-2 px-3">
-          <span className="text-[10px] uppercase tracking-wider text-emerald-700 block">Bom / Fácil</span>
-          <strong className="text-emerald-800 font-mono tabular-nums">{resumoEscopo.bom + resumoEscopo.facil}</strong>
-        </div>
-        <div className="col-span-2 sm:col-span-1 bg-slate-50 border border-slate-200 rounded-lg py-2 px-3">
-          <span className="text-[10px] uppercase tracking-wider text-slate-500 block">Pendentes</span>
-          <strong className="text-slate-700 font-mono tabular-nums">{resumoEscopo.pendentes}</strong>
-        </div>
-      </div>
-
-      {/* Carta Interativa */}
-      {cardAtual ? (
-        <div className="space-y-4">
-          <div
-            role="button"
-            tabIndex={0}
-            aria-pressed={virado}
-            onClick={() => setVirado((v) => !v)}
-            onKeyDown={(e) => {
-              if (e.key === 'Enter' || e.key === ' ') {
-                e.preventDefault();
-                setVirado((v) => !v);
-              }
-            }}
-            className={`min-h-[290px] sm:min-h-[320px] rounded-2xl border p-6 sm:p-8 shadow-sm transition-all cursor-pointer flex flex-col justify-between select-none ${
-              virado
-                ? 'bg-slate-900 dark:bg-[#141418] text-white border-slate-800 dark:border-orange-500/70'
-                : 'bg-white text-slate-900 border-slate-200 hover:border-indigo-300'
-            }`}
-          >
-            <span className="sr-only">
-              {virado ? 'Mostrando a resposta. Ative para voltar à pergunta.' : 'Ative para ver a resposta.'}
-            </span>
-            {/* Topo da Carta */}
-            <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
-              <div className="flex flex-wrap items-center gap-2">
-                <span
-                  className={`px-2 py-0.5 rounded border text-[11px] font-semibold ${
-                    virado
-                      ? 'bg-white/10 text-white border-white/20'
-                      : COR_CATEGORIA[cardAtual.categoria]
-                  }`}
-                >
-                  {ROTULO_CATEGORIA[cardAtual.categoria]}
-                </span>
-                <span className={virado ? 'text-slate-300 font-medium' : 'text-slate-600 font-medium'}>
-                  {cardAtual.disciplinaNome}
-                </span>
-              </div>
-              <div className="flex items-center gap-2">
-                {avaliacaoAtual && (
-                  <span
-                    className={`text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded ${
-                      virado ? 'bg-white/15 text-slate-200' : 'bg-slate-100 text-slate-600'
-                    }`}
-                  >
-                    Última: {avaliacaoAtual}
-                  </span>
-                )}
-                <span className={`font-mono tabular-nums font-bold ${virado ? 'text-slate-300' : 'text-slate-500'}`}>
-                  {indiceAtual + 1} / {deckFiltrado.length}
-                </span>
-              </div>
-            </div>
-
-            {/* Corpo da Carta */}
-            <div className="py-6 sm:py-8 space-y-4">
-              <span
-                className={`text-[11px] font-semibold uppercase tracking-widest block ${
-                  virado ? 'text-emerald-300' : 'text-indigo-600'
-                }`}
-              >
-                {virado ? 'Resposta / Regra' : 'Pergunta / Estímulo'}
-              </span>
-              <p className="text-lg sm:text-xl font-semibold leading-relaxed">
-                {virado ? cardAtual.verso : cardAtual.frente}
-              </p>
-              {virado && cardAtual.detalhe && (
-                <p className="text-xs sm:text-sm text-slate-300 leading-relaxed border-t border-white/10 pt-3">
-                  {cardAtual.detalhe}
-                </p>
-              )}
-            </div>
-
-            {/* Rodapé da Carta */}
-            <div className="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-slate-100/20 text-[11px]">
-              <span className={virado ? 'text-slate-400' : 'text-slate-500'}>
-                Fonte: {cardAtual.fonte}
-              </span>
-              <span className={`font-semibold ${virado ? 'text-slate-300' : 'text-indigo-700'}`}>
-                {virado ? 'Clique ou Espaço para voltar' : 'Clique ou pressione Espaço para virar'}
-              </span>
-            </div>
-          </div>
-
-          {/* Botões de Avaliação (visíveis ao virar) */}
-          {virado ? (
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
-              <button
-                type="button"
-                onClick={() => registrarAvaliacao('ERREI')}
-                className="px-4 py-3 rounded-xl bg-rose-50 hover:bg-rose-100 border border-rose-200 text-rose-800 text-xs font-bold flex items-center justify-center gap-1.5 cursor-pointer"
-              >
-                <AlertTriangle className="w-4 h-4" />
-                <span>1 · Errei</span>
-              </button>
-              <button
-                type="button"
-                onClick={() => registrarAvaliacao('DIFICIL')}
-                className="px-4 py-3 rounded-xl bg-amber-50 hover:bg-amber-100 border border-amber-200 text-amber-800 text-xs font-bold flex items-center justify-center gap-1.5 cursor-pointer"
-              >
-                <Brain className="w-4 h-4" />
-                <span>2 · Difícil</span>
-              </button>
-              <button
-                type="button"
-                onClick={() => registrarAvaliacao('BOM')}
-                className="px-4 py-3 rounded-xl bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 text-emerald-800 text-xs font-bold flex items-center justify-center gap-1.5 cursor-pointer"
-              >
-                <CheckCircle2 className="w-4 h-4" />
-                <span>3 · Bom</span>
-              </button>
-              <button
-                type="button"
-                onClick={() => registrarAvaliacao('FACIL')}
-                className="px-4 py-3 rounded-xl bg-indigo-50 hover:bg-indigo-100 border border-indigo-200 text-indigo-800 text-xs font-bold flex items-center justify-center gap-1.5 cursor-pointer"
-              >
-                <Sparkles className="w-4 h-4" />
-                <span>4 · Fácil</span>
-              </button>
-            </div>
-          ) : (
-            <div className="flex items-center justify-center">
-              <button
-                type="button"
-                onClick={() => setVirado(true)}
-                className="px-6 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold cursor-pointer"
-              >
-                Mostrar Resposta
-              </button>
-            </div>
-          )}
-
-          {/* Navegação e Links Contextuais */}
-          <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
-            <div className="flex items-center gap-2">
-              <button
-                type="button"
-                onClick={irAnterior}
-                className="px-3 py-2 text-xs font-semibold text-slate-700 bg-white border border-slate-300 rounded-lg hover:bg-slate-50 inline-flex items-center gap-1 cursor-pointer"
-              >
-                <ChevronLeft className="w-4 h-4" />
-                <span>Anterior</span>
-              </button>
-              <button
-                type="button"
-                onClick={irProximo}
-                className="px-3 py-2 text-xs font-semibold text-slate-700 bg-white border border-slate-300 rounded-lg hover:bg-slate-50 inline-flex items-center gap-1 cursor-pointer"
-              >
-                <span>Próximo</span>
-                <ChevronRight className="w-4 h-4" />
-              </button>
-            </div>
-
-            <div className="flex items-center gap-2">
-              {cardAtual.moduloId && (
-                <button
-                  type="button"
-                  onClick={() => abrirTeoriaTopico(cardAtual.moduloId!, cardAtual.topicoId)}
-                  className="px-3 py-2 text-xs font-semibold text-indigo-700 bg-indigo-50 border border-indigo-200 rounded-lg hover:bg-indigo-100 inline-flex items-center gap-1.5 cursor-pointer"
-                >
-                  <BookOpen className="w-3.5 h-3.5" />
-                  <span>Abrir na Teoria</span>
-                </button>
-              )}
-              {cardAtual.lei && (
-                <button
-                  type="button"
-                  onClick={() =>
-                    abrirLeiSecaComFiltro({ leiId: cardAtual.lei!.id, artigo: cardAtual.lei!.artigo })
-                  }
-                  className="px-3 py-2 text-xs font-semibold text-slate-700 bg-white border border-slate-300 rounded-lg hover:bg-slate-50 inline-flex items-center gap-1.5 cursor-pointer"
-                >
-                  <Scale className="w-3.5 h-3.5" />
-                  <span>Ler {rotuloRefLei(cardAtual.lei)}</span>
-                </button>
-              )}
-            </div>
-          </div>
-        </div>
       ) : (
-        <div className="bg-white border border-slate-200 rounded-2xl p-10 text-center space-y-3">
-          <Layers className="w-8 h-8 text-slate-400 mx-auto" />
-          <h2 className="text-base font-bold text-slate-900">Nenhum flashcard neste filtro</h2>
-          <p className="text-xs text-slate-500 max-w-md mx-auto">
-            {apenasRevisar
-              ? 'Você ainda não marcou nenhum card como "Errei" ou "Difícil" neste recorte.'
-              : 'Tente ampliar para todas as carreiras ou selecionar outra disciplina.'}
-          </p>
-          <button
-            type="button"
-            onClick={() => {
-              setApenasRevisar(false);
-              setDisciplinaFiltro('TODAS');
-              setCategoriaFiltro('TODAS');
-              setApenasConcursoAtivo(false);
-            }}
-            className="px-4 py-2 text-xs font-bold text-white bg-slate-900 rounded-lg hover:bg-slate-800 cursor-pointer"
-          >
-            Mostrar baralho completo
+        <button
+          type="button"
+          onClick={() => setVirado(true)}
+          className="w-full min-h-14 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-sm font-bold cursor-pointer"
+        >
+          Mostrar resposta
+        </button>
+      )}
+
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <div className="flex gap-2">
+          <button type="button" onClick={() => mover(-1)} disabled={posicao === 0} className={`${botaoLeve} disabled:opacity-50`}>
+            <ChevronLeft className="w-4 h-4" /> Anterior
+          </button>
+          <button type="button" onClick={() => mover(1)} className={botaoLeve}>
+            Pular <ChevronRight className="w-4 h-4" />
           </button>
         </div>
-      )}
+        {cartao.lei ? (
+          <button
+            type="button"
+            onClick={() => abrirLeiSecaComFiltro({ leiId: cartao.lei!.id, artigo: cartao.lei!.artigo })}
+            className={botaoLeve}
+          >
+            <Scale className="w-4 h-4" /> Ler {rotuloRefLei(cartao.lei)}
+          </button>
+        ) : cartao.moduloId && (
+          <button type="button" onClick={() => abrirTeoriaTopico(cartao.moduloId!, cartao.topicoId)} className={botaoLeve}>
+            <BookOpen className="w-4 h-4" /> Abrir a aula
+          </button>
+        )}
+      </div>
+      <p className="hidden sm:block text-xs text-slate-500">Teclado: espaço vira, 1 a 4 avaliam, setas mudam de cartão.</p>
     </div>
   );
 };

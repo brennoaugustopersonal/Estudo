@@ -1,5 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import type { ItemRevisaoEspacada } from '../types';
 import { CONCURSOS_DATA } from '../data/concursos';
 import { CONFIG_CRONOGRAMA_PADRAO, gerarCronogramaSemanalAdaptativo } from './cronogramaEngine';
 
@@ -7,7 +8,7 @@ const base = {
   concurso: CONCURSOS_DATA.find(c => c.id === 'pcma-investigador')!,
   tentativas: [],
   todasQuestoes: [],
-  itensRevisao: [],
+  itensRevisao: [{ proximaRevisaoData: '2020-01-01' } as ItemRevisaoEspacada],
   progressoLeiSeca: { artigosLidos: [], artigosFavoritos: [], notasArtigos: {}, acertosLacunasTotal: 0 },
 };
 

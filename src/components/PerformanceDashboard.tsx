@@ -6,31 +6,23 @@ import {
   calcularMetricasReaisProntidao,
 } from '../utils/studyAnalytics';
 import {
-  Download,
-  Upload,
-  RotateCcw,
-  BookOpen,
-  PieChart,
-  Target,
   Award,
-  Trash2,
-  AlertCircle,
-  X,
-  Scale,
-  BookOpenText,
-  PenTool,
-  CalendarClock,
-  ShieldCheck,
   ArrowRight,
+  BookOpenText,
+  CalendarClock,
+  ChevronDown,
   ListChecks,
+  PenTool,
+  Scale,
 } from 'lucide-react';
+import { useProgressoEdital } from '../hooks/useProgressoEdital';
+import { PlanoDeHoje } from './painel/PlanoDeHoje';
+import { SeusDados } from './painel/SeusDados';
 import { MedalIcon } from './MedalIcon';
 import { MetasSemanaisCard } from './MetasSemanaisCard';
 import { ResumoSemanalCard } from './ResumoSemanalCard';
 import { obterDataChaveLocal } from '../utils/engagementEngine';
 import type { resumoPainel } from '../utils/resumoPainel';
-import { prepararPacoteOffline, type PacoteOffline } from '../utils/pacotesOffline';
-import { gerarCronogramaSemanalAdaptativo } from '../utils/cronogramaEngine';
 import { avaliarDesempenhoTAF } from '../utils/tafEngine';
 import { calcularEstatisticasEditalVerticalizado } from '../utils/editalLinks';
 import { NIVEIS_DEFINICAO } from '../utils/gamification';
@@ -70,61 +62,13 @@ function GraficosAoRolar(props: React.ComponentProps<typeof PerformanceChartsSec
   );
 }
 
-function PacotesOffline() {
-  const [ativo, setAtivo] = useState<PacoteOffline | null>(null);
-  const [aviso, setAviso] = useState('');
-
-  async function preparar(pacote: PacoteOffline) {
-    if (!navigator.serviceWorker.controller) {
-      setAviso('A instalação ainda está em andamento. Recarregue a página e tente novamente.');
-      return;
-    }
-    setAtivo(pacote);
-    setAviso('Preparando arquivos…');
-    try {
-      await prepararPacoteOffline(pacote);
-      setAviso(`${pacote === 'estudo' ? 'Módulos baixados' : 'Imagens baixadas'}. Mantenha esta sessão aberta para estudar sem conexão.`);
-    } catch {
-      setAviso('Não foi possível concluir. Verifique a conexão e o espaço disponível e tente novamente.');
-    } finally {
-      setAtivo(null);
-    }
-  }
-
-  return (
-    <details className="rounded-xl border border-slate-200 dark:border-[#1b1b22] bg-white dark:bg-[#0b0b0f] p-4 text-xs text-slate-700 dark:text-[#cfcfd8]">
-      <summary className="font-semibold cursor-pointer">Preparar esta sessão para estudar sem conexão</summary>
-      <p className="mt-2">Baixe os módulos e, para questões com figuras, as imagens. Ao reabrir ou atualizar o aplicativo, você precisará de internet para validar seu acesso.</p>
-      <div className="flex flex-wrap items-center gap-2 mt-2">
-        {(['estudo', 'provas'] as const).map((pacote) => (
-          <button
-            key={pacote}
-            type="button"
-            disabled={ativo !== null}
-            onClick={() => preparar(pacote)}
-            className="rounded-lg border border-slate-300 dark:border-[#2a2a35] px-3 py-2 font-semibold cursor-pointer disabled:opacity-60 hover:bg-slate-50 dark:hover:bg-[#15151d]"
-          >
-            {pacote === 'estudo' ? 'Baixar módulos de estudo' : 'Baixar imagens das provas'}
-          </button>
-        ))}
-        <span role="status">{aviso}</span>
-      </div>
-    </details>
-  );
-}
-
 export const PerformanceDashboard: React.FC = () => {
   const {
     concursoAtivo,
     tentativas,
     todasQuestoes,
     estatisticas,
-    topicosEstudados,
     setAbaAtiva,
-    exportarDadosJson,
-    inspecionarBackupJson,
-    importarDadosJson,
-    reiniciarProgresso,
     xpTotal,
     nivelUsuario,
     medalhas,
@@ -133,43 +77,18 @@ export const PerformanceDashboard: React.FC = () => {
     historicoXP,
     progressoLeiSeca,
     historicoDiscursivas,
-    estadoCronograma,
     estadoTAF,
-    metadadosBackup,
     itensRevisao,
     setSimuladoPreset,
-    editalVerticalizado,
   } = useApp();
-
-  const [importJsonTexto, setImportJsonTexto] = useState('');
-  const [modalImportAberto, setModalImportAberto] = useState(false);
-  const [modalResetAberto, setModalResetAberto] = useState(false);
-  const [confirmacaoImport, setConfirmacaoImport] = useState<{
-    legado: boolean;
-    tentativas: number;
-    xpTotal: number;
-  } | null>(null);
-  const [erroImportacao, setErroImportacao] = useState<string | null>(null);
-  const [mensagemSucesso, setMensagemSucesso] = useState('');
-
-  useEffect(() => {
-    if (!modalImportAberto && !modalResetAberto) return;
-    const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') {
-        setModalImportAberto(false);
-        setConfirmacaoImport(null);
-        setModalResetAberto(false);
-      }
-    };
-    window.addEventListener('keydown', onKeyDown);
-    return () => window.removeEventListener('keydown', onKeyDown);
-  }, [modalImportAberto, modalResetAberto]);
 
   useEffect(() => {
     if (!idsMedalhasRecemDesbloqueadas.length) return;
     const timer = window.setTimeout(marcarMedalhasVistas, 8500);
     return () => window.clearTimeout(timer);
   }, [idsMedalhasRecemDesbloqueadas, marcarMedalhasVistas]);
+
+  const progresso = useProgressoEdital();
 
   // Contagem cumulativa restrita aos tópicos do edital ativo (corrige teto de 30% e vazamento entre carreiras)
   const {
@@ -178,13 +97,12 @@ export const PerformanceDashboard: React.FC = () => {
     topicosPraticados,
     topicosRevisados,
     topicosDominados,
-    topicosAvancadosUnicos,
   } = useMemo(() => {
     const idsTopicosEdital = concursoAtivo.disciplinas.flatMap((d) =>
       d.topicos.map((t) => t.id)
     );
-    return contarTopicosCumulativosEdital(idsTopicosEdital, topicosEstudados);
-  }, [concursoAtivo, topicosEstudados]);
+    return contarTopicosCumulativosEdital(idsTopicosEdital, progresso.niveis);
+  }, [concursoAtivo, progresso]);
 
   const metricasReais = useMemo(
     () =>
@@ -218,21 +136,6 @@ export const PerformanceDashboard: React.FC = () => {
     );
     const ultimaDiscursiva = discursivasCarreira[0] || historicoDiscursivas[0] || null;
 
-    const cronograma = gerarCronogramaSemanalAdaptativo({
-      concurso: concursoAtivo,
-      config: estadoCronograma.config,
-      tentativas,
-      todasQuestoes,
-      itensRevisao,
-      progressoLeiSeca,
-    });
-    const hoje = new Date();
-    const hojeIso = cronograma.datasPorDia[hoje.getDay()];
-    const blocosHoje = cronograma.blocosPorDia[hoje.getDay()] || [];
-    const concluidosHojeSet = new Set(estadoCronograma.blocosConcluidosPorData[hojeIso] || []);
-    const blocosHojeTotal = blocosHoje.length;
-    const blocosHojeConcluidos = blocosHoje.filter((b) => concluidosHojeSet.has(b.id)).length;
-
     const resumoTAF = avaliarDesempenhoTAF({
       concursoId: concursoAtivo.id,
       sexo: estadoTAF.sexo,
@@ -242,447 +145,224 @@ export const PerformanceDashboard: React.FC = () => {
       (resumoTAF.totalAptos / Math.max(1, resumoTAF.totalExercicios)) * 100
     );
 
-    const diasDesdeBackup = metadadosBackup.ultimoBackupIso
-      ? Math.floor(
-          (Date.now() - new Date(metadadosBackup.ultimoBackupIso).getTime()) / (1000 * 3600 * 24)
-        )
-      : null;
-
-    const statsEdital = calcularEstatisticasEditalVerticalizado(concursoAtivo, editalVerticalizado);
+    const statsEdital = calcularEstatisticasEditalVerticalizado(concursoAtivo, progresso.mapa);
 
     return {
       cadernoCarreira,
       totalDiscursivas: historicoDiscursivas.length,
       ultimaDiscursiva,
-      blocosHojeTotal,
-      blocosHojeConcluidos,
-      resumoTAF,
       percentualTAF,
-      diasDesdeBackup,
       statsEdital,
     };
-  }, [
-    concursoAtivo,
-    progressoLeiSeca,
-    historicoDiscursivas,
-    tentativas,
-    todasQuestoes,
-    itensRevisao,
-    estadoCronograma,
-    estadoTAF,
-    metadadosBackup,
-    editalVerticalizado,
-  ]);
+  }, [concursoAtivo, historicoDiscursivas, estadoTAF, progresso]);
 
-  const handleDownloadBackup = () => {
-    const jsonStr = exportarDadosJson();
-    const blob = new Blob([jsonStr], { type: 'application/json' });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = `backup_estudos_concurso_${new Date().toISOString().split('T')[0]}.json`;
-    document.body.appendChild(a);
-    a.click();
-    document.body.removeChild(a);
-    window.setTimeout(() => URL.revokeObjectURL(url), 1000);
-    setMensagemSucesso('Backup offline v3 baixado com sucesso (questões, Lei Seca, discursivas, cronograma e TAF).');
-    setTimeout(() => setMensagemSucesso(''), 4000);
-  };
-
-  const handleCarregarArquivoBackup = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const arquivo = e.target.files?.[0];
-    if (!arquivo) return;
-    const reader = new FileReader();
-    reader.onload = () => {
-      setImportJsonTexto(String(reader.result || ''));
-      setConfirmacaoImport(null);
-      setErroImportacao(null);
-    };
-    reader.readAsText(arquivo);
-  };
-
-  const handleImportar = () => {
-    if (!importJsonTexto.trim()) {
-      setErroImportacao('Cole o conteúdo JSON ou selecione um arquivo de backup antes de restaurar.');
-      return;
-    }
-
-    const preview = inspecionarBackupJson(importJsonTexto);
-    if (!preview.valido) {
-      setConfirmacaoImport(null);
-      setErroImportacao(
-        'Arquivo JSON inválido ou incompatível com o backup do MetaConcursos. Verifique o arquivo selecionado.'
-      );
-      return;
-    }
-
-    setErroImportacao(null);
-    setConfirmacaoImport({
-      legado: preview.legado,
-      tentativas: preview.tentativas,
-      xpTotal: preview.xpTotal,
-    });
-  };
-
-  const handleConfirmarImportacao = () => {
-    if (importarDadosJson(importJsonTexto)) {
-      setMensagemSucesso('Dados restaurados com sucesso!');
-      setErroImportacao(null);
-      setConfirmacaoImport(null);
-      setModalImportAberto(false);
-      setImportJsonTexto('');
-      setTimeout(() => setMensagemSucesso(''), 4000);
-    } else {
-      setConfirmacaoImport(null);
-      setErroImportacao(
-        'Não foi possível aplicar este backup. Verifique o arquivo selecionado e tente novamente.'
-      );
-    }
-  };
-
-  const handleConfirmarReset = () => {
-    reiniciarProgresso();
-    setModalResetAberto(false);
-    setMensagemSucesso('Progresso local zerado. A nuvem será atualizada na sincronização.');
-    setTimeout(() => setMensagemSucesso(''), 4000);
-  };
+  const { cadernoCarreira, statsEdital, percentualTAF, totalDiscursivas, ultimaDiscursiva } = resumoAutonomia;
+  const artigosLidos = progressoLeiSeca.artigosLidos.length;
+  const acerto = estatisticas.totalResolvidas > 0
+    ? Math.round((estatisticas.totalAcertos / estatisticas.totalResolvidas) * 100)
+    : 0;
+  const indicadores = [
+    {
+      rotulo: 'Edital estudado',
+      valor: `${prontidao.coberturaEditalPercentual}%`,
+      detalhe: `${topicosLidos} de ${totalTopicosEdital} tópicos lidos`,
+      percentual: prontidao.coberturaEditalPercentual,
+      cor: 'bg-slate-900',
+    },
+    {
+      rotulo: 'Acerto',
+      valor: `${acerto}%`,
+      detalhe: `${estatisticas.totalAcertos} de ${estatisticas.totalResolvidas} questões`,
+      percentual: acerto,
+      cor: 'bg-emerald-600',
+    },
+    {
+      rotulo: 'Revisão',
+      valor: `${prontidao.estabilidadeRetencao}%`,
+      detalhe: 'dos tópicos revisados',
+      percentual: prontidao.estabilidadeRetencao,
+      cor: 'bg-orange-600',
+    },
+    {
+      rotulo: 'Tempo por questão',
+      valor: `${estatisticas.tempoMedioSegundos}s`,
+      detalhe: 'mire em até 120s',
+      percentual: (estatisticas.tempoMedioSegundos / 180) * 100,
+      cor: estatisticas.tempoMedioSegundos <= 120 ? 'bg-emerald-600' : 'bg-amber-600',
+    },
+  ];
+  const atalhos = [
+    {
+      rotulo: 'Edital verticalizado',
+      detalhe: `${statsEdital.percentualGeral}% de ${statsEdital.totalSubitens} itens`,
+      Icone: ListChecks,
+      abrir: () => setAbaAtiva('edital'),
+    },
+    {
+      rotulo: 'Lei Seca',
+      detalhe: artigosLidos === 1 ? '1 artigo lido' : `${artigosLidos} artigos lidos`,
+      Icone: Scale,
+      abrir: () => setAbaAtiva('lei-seca'),
+    },
+    {
+      rotulo: cadernoCarreira ? 'Caso com texto longo' : 'Simulado do edital',
+      detalhe: cadernoCarreira
+        ? `${cadernoCarreira.totalItens} questões do mesmo caso`
+        : `${concursoAtivo.regrasPontuacao.totalQuestoes} questões, ${concursoAtivo.banca}`,
+      Icone: BookOpenText,
+      abrir: () => {
+        if (cadernoCarreira) setSimuladoPreset({ cadernoCompletoId: cadernoCarreira.id });
+        setAbaAtiva('simulado');
+      },
+    },
+    {
+      rotulo: 'Discursivas',
+      detalhe: ultimaDiscursiva
+        ? `Última nota: ${ultimaDiscursiva.notaFinal}/${ultimaDiscursiva.pesoMaximo}`
+        : `${totalDiscursivas} salvas`,
+      Icone: PenTool,
+      abrir: () => setAbaAtiva('discursiva'),
+    },
+    {
+      rotulo: 'TAF',
+      detalhe: `${percentualTAF}% das marcas mínimas`,
+      Icone: CalendarClock,
+      abrir: () => setAbaAtiva('cronograma'),
+    },
+  ];
 
   return (
-    <div className="space-y-8">
-      {/* Header do Dashboard */}
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-slate-200 pb-4">
+    <div className="space-y-6">
+      <div>
+        <p className="text-xs text-slate-600">
+          {concursoAtivo.nome} · {concursoAtivo.cargo}
+        </p>
+        <h1 className="text-2xl font-bold tracking-tight text-slate-900 mt-0.5">Painel</h1>
+      </div>
+
+      <PlanoDeHoje />
+
+      <nav aria-label="Acesso rápido" className="grid grid-cols-2 lg:grid-cols-5 gap-3">
+        {atalhos.map(({ rotulo, detalhe, Icone, abrir }) => (
+          <button
+            key={rotulo}
+            type="button"
+            onClick={abrir}
+            className="text-left bg-white border border-slate-200 hover:border-slate-400 rounded-xl p-4 transition-colors cursor-pointer"
+          >
+            <Icone className="w-4 h-4 text-slate-700" />
+            <span className="block text-sm font-semibold text-slate-900 mt-2">{rotulo}</span>
+            <span className="block text-xs text-slate-600 mt-0.5 tabular-nums">{detalhe}</span>
+          </button>
+        ))}
+      </nav>
+
+      <section className="bg-white border border-slate-200 rounded-xl p-5 sm:p-6 space-y-5">
         <div>
-          <div className="flex items-center gap-2 text-xs text-slate-500 mb-1">
-            <span>{concursoAtivo.nome}</span>
-            <span aria-hidden="true">·</span>
-            <span>{concursoAtivo.cargo}</span>
-          </div>
-          <h1 className="text-2xl font-bold tracking-tight text-slate-900">
-            Painel de Desempenho & Prontidão
-          </h1>
+          <h2 className="text-lg font-bold text-slate-900">Prontidão para a prova</h2>
+          <p className="mt-1 flex flex-wrap items-baseline gap-x-3">
+            <span className="text-4xl font-extrabold text-slate-900 tabular-nums">{prontidao.indiceGeralProntidao}%</span>
+            <span className="text-sm font-semibold text-orange-700 dark:text-[#facc15]">{prontidao.nivelClassificacao}</span>
+          </p>
+          <p className="text-sm text-slate-600 mt-2 max-w-[72ch]">
+            {estatisticas.totalResolvidas < 20
+              ? 'O índice começa a dizer algo depois das primeiras 20 questões. Até lá, siga o plano de hoje.'
+              : prontidao.diagnosticoPedagogico}
+          </p>
         </div>
 
-        {/* Ações de Backup & Exportação */}
-        <div className="flex flex-wrap items-center gap-2 text-xs">
-          <button
-            type="button"
-            onClick={handleDownloadBackup}
-            className="px-3 py-1.5 font-semibold text-slate-700 bg-white border border-slate-300 hover:bg-slate-50 rounded-lg transition-colors inline-flex items-center gap-1.5 shadow-xs cursor-pointer"
-          >
-            <Download className="w-3.5 h-3.5" /> Exportar Backup
-          </button>
-          <button
-            type="button"
-            onClick={() => {
-              setErroImportacao(null);
-              setModalImportAberto(true);
-            }}
-            className="px-3 py-1.5 font-semibold text-slate-700 bg-white border border-slate-300 hover:bg-slate-50 rounded-lg transition-colors inline-flex items-center gap-1.5 shadow-xs cursor-pointer"
-          >
-            <Upload className="w-3.5 h-3.5" /> Restaurar
-          </button>
-          <button
-            type="button"
-            onClick={() => setModalResetAberto(true)}
-            className="px-3 py-1.5 font-semibold text-rose-700 bg-white border border-rose-200 hover:bg-rose-50 rounded-lg transition-colors inline-flex items-center gap-1.5 shadow-xs cursor-pointer"
-          >
-            <Trash2 className="w-3.5 h-3.5" /> Zerar Dados
-          </button>
-        </div>
-      </div>
-
-      {mensagemSucesso && (
-        <div role="status" className="bg-emerald-50 border border-emerald-300 text-emerald-950 p-3 rounded-lg text-xs font-semibold">
-          {mensagemSucesso}
-        </div>
-      )}
-
-      {/* Faixa de Saúde do Backup Offline Local */}
-      <div
-        className={`rounded-xl border px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs ${
-          metadadosBackup.alteracoesDesdeBackup >= 15 ||
-          (resumoAutonomia.diasDesdeBackup !== null && resumoAutonomia.diasDesdeBackup >= 7)
-            ? 'bg-amber-50 border-amber-200 text-amber-950'
-            : 'bg-slate-50 border-slate-200 text-slate-700'
-        }`}
-      >
-        <div className="flex items-start sm:items-center gap-2.5">
-          <ShieldCheck
-            className={`w-4 h-4 shrink-0 mt-0.5 sm:mt-0 ${
-              metadadosBackup.alteracoesDesdeBackup >= 15 ? 'text-amber-700' : 'text-emerald-700'
-            }`}
-          />
-          <div>
-            <span className="font-semibold text-slate-900">
-              Cofre 100% Offline Local:
-            </span>{' '}
-            {metadadosBackup.ultimoBackupIso ? (
-              <span>
-                Último backup em{' '}
-                <strong className="font-mono tabular-nums">
-                  {new Date(metadadosBackup.ultimoBackupIso).toLocaleDateString('pt-BR')}
-                </strong>
-                .
-              </span>
-            ) : (
-              <span>Nenhum arquivo de backup exportado ainda.</span>
-            )}{' '}
-            <span className="font-mono tabular-nums font-semibold">
-              {metadadosBackup.alteracoesDesdeBackup}
-            </span>{' '}
-            {metadadosBackup.alteracoesDesdeBackup === 1
-              ? 'alteração nova desde o último backup.'
-              : 'alterações novas desde o último backup.'}
-          </div>
-        </div>
-        <button
-          type="button"
-          onClick={handleDownloadBackup}
-          className="px-3 py-1.5 bg-slate-900 hover:bg-slate-800 text-white font-semibold rounded-lg inline-flex items-center gap-1.5 shrink-0 cursor-pointer self-start sm:self-auto"
-        >
-          <Download className="w-3.5 h-3.5" />
-          <span>Baixar Backup Agora</span>
-        </button>
-      </div>
-
-      {import.meta.env.PROD && 'serviceWorker' in navigator && <PacotesOffline />}
-
-      {/* Central de Preparação Autônoma (5 Pilares) */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
-        <button
-          type="button"
-          onClick={() => setAbaAtiva('edital')}
-          className="text-left bg-white border border-slate-200 hover:border-slate-400 rounded-xl p-4 shadow-xs transition-all group cursor-pointer"
-        >
-          <div className="flex items-center justify-between mb-2">
-            <span className="p-2 rounded-lg bg-slate-100 text-slate-800 group-hover:bg-slate-900 group-hover:text-white transition-colors">
-              <ListChecks className="w-4 h-4" />
-            </span>
-            <ArrowRight className="w-3.5 h-3.5 text-slate-400 group-hover:text-slate-900 transition-colors" />
-          </div>
-          <div className="text-xs font-bold text-slate-900">Edital Verticalizado</div>
-          <div className="text-[11px] text-slate-500 mt-1 font-mono tabular-nums">
-            {resumoAutonomia.statsEdital.percentualGeral}% · {resumoAutonomia.statsEdital.totalSubitens} subitens
-          </div>
-        </button>
-
-        <button
-          type="button"
-          onClick={() => setAbaAtiva('lei-seca')}
-          className="text-left bg-white border border-slate-200 hover:border-slate-400 rounded-xl p-4 shadow-xs transition-all group cursor-pointer"
-        >
-          <div className="flex items-center justify-between mb-2">
-            <span className="p-2 rounded-lg bg-slate-100 text-slate-800 group-hover:bg-slate-900 group-hover:text-white transition-colors">
-              <Scale className="w-4 h-4" />
-            </span>
-            <ArrowRight className="w-3.5 h-3.5 text-slate-400 group-hover:text-slate-900 transition-colors" />
-          </div>
-          <div className="text-xs font-bold text-slate-900">Lei Seca</div>
-          <div className="text-[11px] text-slate-500 mt-1 font-mono tabular-nums">
-            {progressoLeiSeca.artigosLidos.length} artigos lidos
-          </div>
-        </button>
-
-        <button
-          type="button"
-          onClick={() => {
-            const { cadernoCarreira } = resumoAutonomia;
-            if (cadernoCarreira) setSimuladoPreset({ cadernoCompletoId: cadernoCarreira.id });
-            setAbaAtiva('simulado');
-          }}
-          className="text-left bg-white border border-slate-200 hover:border-slate-400 rounded-xl p-4 shadow-xs transition-all group cursor-pointer"
-        >
-          <div className="flex items-center justify-between mb-2">
-            <span className="p-2 rounded-lg bg-slate-100 text-slate-800 group-hover:bg-slate-900 group-hover:text-white transition-colors">
-              <BookOpenText className="w-4 h-4" />
-            </span>
-            <ArrowRight className="w-3.5 h-3.5 text-slate-400 group-hover:text-slate-900 transition-colors" />
-          </div>
-          <div className="text-xs font-bold text-slate-900">
-            {resumoAutonomia.cadernoCarreira ? 'Caso com texto longo' : 'Simulado do meu edital'}
-          </div>
-          <div className="text-[11px] text-slate-500 mt-1 truncate">
-            {resumoAutonomia.cadernoCarreira
-              ? `${resumoAutonomia.cadernoCarreira.totalItens} questões sobre o mesmo caso`
-              : `Prova de ${concursoAtivo.regrasPontuacao.totalQuestoes} questões, ${concursoAtivo.banca}`}
-          </div>
-        </button>
-
-        <button
-          type="button"
-          onClick={() => setAbaAtiva('discursiva')}
-          className="text-left bg-white border border-slate-200 hover:border-slate-400 rounded-xl p-4 shadow-xs transition-all group cursor-pointer"
-        >
-          <div className="flex items-center justify-between mb-2">
-            <span className="p-2 rounded-lg bg-slate-100 text-slate-800 group-hover:bg-slate-900 group-hover:text-white transition-colors">
-              <PenTool className="w-4 h-4" />
-            </span>
-            <ArrowRight className="w-3.5 h-3.5 text-slate-400 group-hover:text-slate-900 transition-colors" />
-          </div>
-          <div className="text-xs font-bold text-slate-900">Corretor de Discursiva</div>
-          <div className="text-[11px] text-slate-500 mt-1 font-mono tabular-nums">
-            {resumoAutonomia.totalDiscursivas} redações salvas
-            {resumoAutonomia.ultimaDiscursiva
-              ? ` · Última: ${resumoAutonomia.ultimaDiscursiva.notaFinal}/${resumoAutonomia.ultimaDiscursiva.pesoMaximo}`
-              : ''}
-          </div>
-        </button>
-
-        <button
-          type="button"
-          onClick={() => setAbaAtiva('cronograma')}
-          className="text-left bg-white border border-slate-200 hover:border-slate-400 rounded-xl p-4 shadow-xs transition-all group cursor-pointer"
-        >
-          <div className="flex items-center justify-between mb-2">
-            <span className="p-2 rounded-lg bg-slate-100 text-slate-800 group-hover:bg-slate-900 group-hover:text-white transition-colors">
-              <CalendarClock className="w-4 h-4" />
-            </span>
-            <ArrowRight className="w-3.5 h-3.5 text-slate-400 group-hover:text-slate-900 transition-colors" />
-          </div>
-          <div className="text-xs font-bold text-slate-900">Cronograma & TAF ({estadoTAF.sexo === 'MASCULINO' ? 'Masc.' : 'Fem.'})</div>
-          <div className="text-[11px] text-slate-500 mt-1 font-mono tabular-nums">
-            {resumoAutonomia.blocosHojeTotal > 0
-              ? `Hoje: ${resumoAutonomia.blocosHojeConcluidos}/${resumoAutonomia.blocosHojeTotal} blocos`
-              : 'Hoje: Descanso'} · TAF {resumoAutonomia.percentualTAF}%
-          </div>
-        </button>
-      </div>
-
-      {/* Seção 1: Índice de Prontidão (Readiness Score) */}
-      <div className="bg-white border border-slate-200 rounded-xl p-6 shadow-xs space-y-6">
-        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
-          <div>
-            <span className="text-xs font-semibold text-slate-400 uppercase tracking-wider block mb-1">
-              Avaliação de Evidências Reais
-            </span>
-            <div className="flex flex-wrap items-baseline gap-3">
-              <span className="text-4xl font-extrabold text-slate-900 tabular-nums">
-                {prontidao.indiceGeralProntidao}%
-              </span>
-              <span className="text-sm font-semibold text-orange-700 dark:text-[#facc15]">
-                · Nível: {prontidao.nivelClassificacao}
-              </span>
+        <dl className="grid grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
+          {indicadores.map(({ rotulo, valor, detalhe, percentual, cor }) => (
+            <div key={rotulo} className="bg-slate-50 p-3.5 rounded-lg border border-slate-200">
+              <dt className="text-slate-600">{rotulo}</dt>
+              <dd>
+                <span className="block text-lg font-bold text-slate-900 tabular-nums">{valor}</span>
+                <span className="block w-full bg-slate-200 h-1.5 rounded-full overflow-hidden my-1.5">
+                  <span className={`block h-full rounded-full ${cor}`} style={{ width: `${Math.min(100, percentual)}%` }} />
+                </span>
+                <span className="text-slate-600 tabular-nums">{detalhe}</span>
+              </dd>
             </div>
-            <p className="text-xs text-slate-600 dark:text-[#9898a6] mt-2 max-w-2xl leading-relaxed">
-              {prontidao.diagnosticoPedagogico}
-            </p>
-          </div>
+          ))}
+        </dl>
 
-          <div className="text-right text-xs text-slate-500 dark:text-[#9898a6] shrink-0">
-            <span className="block font-medium text-slate-700 dark:text-[#cfcfd8]">Confiabilidade Estatística:</span>
-            <span className="text-orange-700 dark:text-[#facc15] font-semibold">{prontidao.grauConfiancaEstatistica}</span>
-          </div>
-        </div>
+        <p className="text-xs text-slate-600 tabular-nums">
+          {estatisticas.horasEstudoEstimadas} h de estudo · {topicosDominados} de {totalTopicosEdital} tópicos dominados ·{' '}
+          {estatisticas.pontosLiquidosEstimados} pontos líquidos
+          {concursoAtivo.regrasPontuacao.temPenalizacaoErro && ' (cada erro anula um acerto)'}. O índice mede seu estudo no app
+          e não garante aprovação.
+        </p>
+      </section>
 
-        {/* 4 Barras de Composição */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 text-xs pt-2">
-          <div className="bg-slate-50 dark:bg-[#101016] p-3.5 rounded-lg border border-slate-100 dark:border-[#1f1f27]">
-            <span className="text-slate-500 dark:text-[#9898a6] block mb-1">Cobertura do Edital</span>
-            <div className="flex items-baseline justify-between mb-1.5">
-              <span className="font-bold text-slate-900 dark:text-[#e6e6eb] text-base tabular-nums">
-                {prontidao.coberturaEditalPercentual}%
-              </span>
-              <span className="text-[11px] text-slate-400 dark:text-[#848494]">
-                {topicosAvancadosUnicos} de {totalTopicosEdital} tópicos
-              </span>
-            </div>
-            <div className="w-full bg-slate-200 h-1.5 rounded-full overflow-hidden">
-              <div
-                className="bg-slate-900 h-full rounded-full"
-                style={{ width: `${prontidao.coberturaEditalPercentual}%` }}
-              />
-            </div>
-          </div>
-
-          <div className="bg-slate-50 p-3.5 rounded-lg border border-slate-100">
-            <span className="text-slate-500 block mb-1">Aproveitamento Global</span>
-            <div className="flex items-baseline justify-between mb-1.5">
-              <span className="font-bold text-slate-900 text-base tabular-nums">
-                {estatisticas.totalResolvidas > 0
-                  ? Math.round((estatisticas.totalAcertos / estatisticas.totalResolvidas) * 100)
-                  : 0}%
-              </span>
-              <span className="text-[11px] text-slate-400">
-                {estatisticas.totalAcertos} acertos / {estatisticas.totalResolvidas} questões
-              </span>
-            </div>
-            <div className="w-full bg-slate-200 h-1.5 rounded-full overflow-hidden">
-              <div
-                className="bg-emerald-600 h-full rounded-full"
-                style={{
-                  width: `${estatisticas.totalResolvidas > 0 ? (estatisticas.totalAcertos / estatisticas.totalResolvidas) * 100 : 0}%`,
-                }}
-              />
-            </div>
-          </div>
-
-          <div className="bg-slate-50 p-3.5 rounded-lg border border-slate-100">
-            <span className="text-slate-500 block mb-1">Estabilidade de Retenção</span>
-            <div className="flex items-baseline justify-between mb-1.5">
-              <span className="font-bold text-slate-900 text-base tabular-nums">
-                {prontidao.estabilidadeRetencao}%
-              </span>
-              <span className="text-[11px] text-slate-400">revisões em dia</span>
-            </div>
-            <div className="w-full bg-slate-200 h-1.5 rounded-full overflow-hidden">
-              <div
-                className="bg-orange-600 dark:bg-orange-500 h-full rounded-full"
-                style={{ width: `${prontidao.estabilidadeRetencao}%` }}
-              />
-            </div>
-          </div>
-
-          <div className="bg-slate-50 p-3.5 rounded-lg border border-slate-100">
-            <span className="text-slate-500 block mb-1">Tempo Médio / Questão</span>
-            <div className="flex items-baseline justify-between mb-1.5">
-              <span className="font-bold text-slate-900 text-base tabular-nums">
-                {estatisticas.tempoMedioSegundos}s
-              </span>
-              <span className="text-[11px] text-slate-400">
-                meta: &lt;120s
-              </span>
-            </div>
-            <div className="w-full bg-slate-200 h-1.5 rounded-full overflow-hidden">
-              <div
-                className={`h-full rounded-full ${
-                  estatisticas.tempoMedioSegundos <= 120 ? 'bg-emerald-600' : 'bg-amber-600'
-                }`}
-                style={{
-                  width: `${Math.min(100, (estatisticas.tempoMedioSegundos / 180) * 100)}%`,
-                }}
-              />
-            </div>
-          </div>
-        </div>
-
-        {/* Aviso de Limites Metodológicos (Obrigatório pela Seção 11 do prompt) */}
-        <div className="p-3 bg-amber-50/70 border border-amber-200 rounded-lg text-[11px] text-amber-900 leading-relaxed">
-          <strong>Aviso Metodológico: </strong>
-          {prontidao.limitesEstimativaAviso.replace(/^Aviso metodológico:\s*/i, '')}
-        </div>
-      </div>
-
-      {/* Seção 1.4: Resumo Semanal Automático (7d vs 7d anteriores) */}
-      <ResumoSemanalCard
-        tentativas={tentativas}
-        historicoXP={historicoXP}
-        revisoesPendentes={itensRevisao.filter((i) => i.proximaRevisaoData <= obterDataChaveLocal()).length}
-        onIrParaAba={(aba) => setAbaAtiva(aba)}
-      />
-
-      {/* Seção 1.5: Gráficos e Análises Detalhadas do Histórico de Questões */}
-      <GraficosAoRolar
-        tentativas={tentativas}
-        todasQuestoes={todasQuestoes}
-        onIrParaQuestoes={() => setAbaAtiva('questoes')}
-        onIrParaCadernoErros={() => setAbaAtiva('caderno-erros')}
-      />
-
-      {/* Seção 2: Metas Semanais & Diárias (com barras de progresso circulares) */}
       <MetasSemanaisCard />
 
-      {/* Seção 3: Sistema de Nível, XP & Gamificação Pedagógica */}
-      <div className="bg-white border border-slate-200 rounded-xl p-6 shadow-xs space-y-6">
+      {tentativas.length > 0 && (
+        <ResumoSemanalCard
+          tentativas={tentativas}
+          historicoXP={historicoXP}
+          revisoesPendentes={itensRevisao.filter((i) => i.proximaRevisaoData <= obterDataChaveLocal()).length}
+          onIrParaAba={(aba) => setAbaAtiva(aba)}
+        />
+      )}
+
+      {estatisticas.totalErros > 0 && (
+        <section className="bg-white border border-slate-200 rounded-xl p-5 sm:p-6 space-y-4">
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <h2 className="text-lg font-bold text-slate-900">Por que você erra</h2>
+            <button
+              type="button"
+              onClick={() => setAbaAtiva('caderno-erros')}
+              className="px-3 py-2 text-xs font-semibold text-slate-800 border border-slate-300 rounded-lg hover:bg-slate-50 inline-flex items-center gap-1.5 cursor-pointer"
+            >
+              Abrir caderno de erros <ArrowRight className="w-3.5 h-3.5" />
+            </button>
+          </div>
+          <div className="space-y-2.5 text-xs">
+            {(() => {
+              const entradas = Object.entries(estatisticas.distribuicaoErros).sort(
+                (a, b) => b[1] - a[1]
+              );
+              const maxOcorrencia = Math.max(1, ...entradas.map(([, q]) => q));
+              const totalOcorrencias = entradas.reduce((acc, [, q]) => acc + q, 0);
+              return entradas.map(([tipo, qtd]) => {
+                const pct = totalOcorrencias > 0 ? Math.round((qtd / totalOcorrencias) * 100) : 0;
+                const largura = qtd > 0 ? Math.max(6, Math.round((qtd / maxOcorrencia) * 100)) : 0;
+                return (
+                  <div key={tipo} className="space-y-1">
+                    <div className="flex items-center justify-between gap-2">
+                      <span className={qtd > 0 ? 'text-slate-800 dark:text-[#e6e6eb] font-medium' : 'text-slate-400 dark:text-[#848494]'}>
+                        {ROTULOS_TIPO_ERRO[tipo as keyof typeof ROTULOS_TIPO_ERRO] || tipo}
+                      </span>
+                      <span className="font-bold font-mono text-slate-900 dark:text-[#e6e6eb] tabular-nums whitespace-nowrap">
+                        {qtd} {totalOcorrencias > 0 && qtd > 0 ? `(${pct}%)` : ''}
+                      </span>
+                    </div>
+                    <div className="w-full h-1.5 rounded-full bg-slate-100 dark:bg-[#1a1a22] overflow-hidden">
+                      {largura > 0 && (
+                        <div
+                          className="h-full rounded-full bg-orange-500"
+                          style={{ width: `${largura}%` }}
+                        />
+                      )}
+                    </div>
+                  </div>
+                );
+              });
+            })()}
+          </div>
+        </section>
+      )}
+
+      {tentativas.length > 0 && (
+        <GraficosAoRolar
+          tentativas={tentativas}
+          todasQuestoes={todasQuestoes}
+          onIrParaQuestoes={() => setAbaAtiva('questoes')}
+          onIrParaCadernoErros={() => setAbaAtiva('caderno-erros')}
+        />
+      )}
+
+      <div className="bg-white border border-slate-200 rounded-xl p-5 sm:p-6 space-y-5">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-slate-100 pb-5">
           <div className="flex items-start gap-4">
             <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-slate-900 to-orange-950 dark:from-orange-600 dark:to-amber-500 text-white dark:text-zinc-950 flex flex-col items-center justify-center font-extrabold shadow-sm shrink-0">
@@ -696,31 +376,12 @@ export const PerformanceDashboard: React.FC = () => {
                   key={xpTotal}
                   className="text-xs font-semibold font-mono text-emerald-700 dark:text-emerald-400 tabular-nums inline-block animate-xp-bump"
                 >
-                  · {xpTotal.toLocaleString('pt-BR')} XP Total
+                  · {xpTotal.toLocaleString('pt-BR')} XP
                 </span>
               </div>
-              <p className="text-xs text-slate-600 dark:text-[#a7a7b5] mt-1">
-                Evolução contínua baseada em acertos de questões, revisões ativas e conclusão de lições.
-              </p>
             </div>
           </div>
 
-          <div className="flex flex-col sm:items-end justify-center text-xs text-slate-500 dark:text-[#9898a6]">
-            {nivelUsuario.nivel < NIVEIS_DEFINICAO.length ? (
-              <>
-                <span className="text-slate-700 dark:text-[#e6e6eb] font-semibold">
-                  Próximo Nível: <span className="text-slate-900 dark:text-white font-bold tabular-nums">{nivelUsuario.nivel + 1}</span>
-                </span>
-                <span className="text-[11px] text-slate-500 dark:text-[#9898a6] tabular-nums">
-                  Faltam {Math.max(0, nivelUsuario.xpProximoNivel - nivelUsuario.xpAtual).toLocaleString('pt-BR')} XP ({nivelUsuario.progressoNivelPercentual}% concluído)
-                </span>
-              </>
-            ) : (
-              <span className="text-amber-800 dark:text-[#facc15] font-bold bg-amber-50 dark:bg-amber-950/50 px-2.5 py-1 rounded-md border border-amber-200 dark:border-amber-700/60">
-                ★ Nível Máximo de Maestria Atingido
-              </span>
-            )}
-          </div>
         </div>
 
         {/* Trilha de Patentes Militares & Progresso */}
@@ -755,54 +416,40 @@ export const PerformanceDashboard: React.FC = () => {
                   </span>
                 </div>
               </div>
-
-              <div className="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-6 gap-1.5">
-                {NIVEIS_DEFINICAO.map((patente) => {
-                  const alcancada = nivelUsuario.nivel > patente.nivel;
-                  const atual = nivelUsuario.nivel === patente.nivel;
-                  return (
-                    <div
-                      key={patente.nivel}
-                      className={`px-2 py-1.5 rounded-lg border text-[10px] leading-tight transition-colors ${
-                        atual
-                          ? 'bg-slate-900 dark:bg-orange-600 text-white border-slate-900 dark:border-orange-500 font-bold shadow-xs animate-badge-pop'
-                          : alcancada
-                          ? 'bg-emerald-50 dark:bg-emerald-950/35 text-emerald-900 dark:text-emerald-300 border-emerald-200 dark:border-emerald-800/50 font-semibold'
-                          : 'bg-slate-50 dark:bg-[#101016] text-slate-500 dark:text-[#848494] border-slate-200 dark:border-[#1e1e28]'
-                      }`}
-                    >
-                      <div className="font-mono tabular-nums">#{patente.nivel}</div>
-                      <div className="truncate">{patente.titulo}</div>
-                    </div>
-                  );
-                })}
-              </div>
             </div>
           );
         })()}
 
-        {/* Quadro de Medalhas & Conquistas */}
-        <div className="pt-2 space-y-4">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-            <div>
-              <h3 className="font-bold text-slate-900 text-sm flex items-center gap-2">
-                <Award className="w-4 h-4 text-amber-600" />
-                Medalhas & Distintivos de Mérito
-              </h3>
-              <p className="text-xs text-slate-500">
-                Desbloqueie distintivos resolvendo questões, completando lições e mantendo revisões ativas.
-              </p>
-            </div>
-
-            <div className="flex items-center gap-2 text-xs font-semibold text-slate-600">
-              <span className="text-slate-900 font-bold">
-                {medalhas.filter((m) => m.desbloqueada).length} de {medalhas.length}
-              </span>
-              <span>desbloqueadas</span>
-            </div>
+        <details className="group" open={idsMedalhasRecemDesbloqueadas.length > 0 || undefined}>
+          <summary className="list-none [&::-webkit-details-marker]:hidden flex items-center justify-between gap-3 py-1 cursor-pointer">
+            <span className="text-sm font-semibold text-slate-900 flex items-center gap-2">
+              <Award className="w-4 h-4 text-amber-600" />
+              Patentes e medalhas ({medalhas.filter((m) => m.desbloqueada).length} de {medalhas.length})
+            </span>
+            <ChevronDown className="w-4 h-4 text-slate-600 group-open:rotate-180 transition-transform" />
+          </summary>
+          <div className="pt-3 space-y-4">
+          <div className="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-6 gap-1.5">
+            {NIVEIS_DEFINICAO.map((patente) => {
+              const alcancada = nivelUsuario.nivel > patente.nivel;
+              const atual = nivelUsuario.nivel === patente.nivel;
+              return (
+                <div
+                  key={patente.nivel}
+                  className={`px-2 py-1.5 rounded-lg border text-[10px] leading-tight transition-colors ${
+                    atual
+                      ? 'bg-slate-900 dark:bg-orange-600 text-white border-slate-900 dark:border-orange-500 font-bold shadow-xs animate-badge-pop'
+                      : alcancada
+                      ? 'bg-emerald-50 dark:bg-emerald-950/35 text-emerald-900 dark:text-emerald-300 border-emerald-200 dark:border-emerald-800/50 font-semibold'
+                      : 'bg-slate-50 dark:bg-[#101016] text-slate-500 dark:text-[#848494] border-slate-200 dark:border-[#1e1e28]'
+                  }`}
+                >
+                  <div className="font-mono tabular-nums">#{patente.nivel}</div>
+                  <div className="truncate">{patente.titulo}</div>
+                </div>
+              );
+            })}
           </div>
-
-          {/* Grid de Medalhas */}
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
             {medalhas.map((medalha, idx) => {
               const progresso = Math.min(
@@ -888,12 +535,13 @@ export const PerformanceDashboard: React.FC = () => {
               );
             })}
           </div>
-        </div>
+          </div>
+        </details>
 
         {/* Histórico Recente de XP */}
         {historicoXP.length > 0 && (
           <div className="pt-3 border-t border-slate-100 dark:border-[#1e1e28] space-y-2">
-            <span className="font-bold text-slate-900 dark:text-[#e6e6eb] text-xs block">Histórico de Conquistas & XP Recente:</span>
+            <span className="font-bold text-slate-900 dark:text-[#e6e6eb] text-xs block">XP recente</span>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2">
               {historicoXP.slice(0, 6).map((item, idx) => (
                 <div
@@ -904,7 +552,7 @@ export const PerformanceDashboard: React.FC = () => {
                   <div className="truncate min-w-0">
                     <span className="font-medium text-slate-800 dark:text-[#e6e6eb] block truncate">{item.descricao}</span>
                     <span className="text-[10px] text-slate-400 dark:text-[#848494] tabular-nums">
-                      {new Date(item.data).toLocaleDateString('pt-BR')} · {item.origem}
+                      {new Date(item.data).toLocaleDateString('pt-BR')}
                     </span>
                   </div>
                   <span className="font-bold text-emerald-700 dark:text-[#facc15] font-mono tabular-nums text-xs shrink-0">
@@ -917,293 +565,7 @@ export const PerformanceDashboard: React.FC = () => {
         )}
       </div>
 
-      {/* Seção 3: KPIs Gerais de Estudo */}
-      <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-        <div className="bg-white border border-slate-200 rounded-xl p-4 shadow-xs">
-          <span className="text-xs text-slate-400 block">Questões Resolvidas</span>
-          <span className="text-2xl font-bold text-slate-900 tabular-nums">
-            {estatisticas.totalResolvidas}
-          </span>
-          <span className="text-[11px] text-slate-500 block mt-0.5">
-            {estatisticas.totalAcertos} acertos · {estatisticas.totalErros} erros
-          </span>
-        </div>
-
-        <div className="bg-white border border-slate-200 rounded-xl p-4 shadow-xs">
-          <span className="text-xs text-slate-400 block">Pontuação Líquida Estimada</span>
-          <span className="text-2xl font-bold text-emerald-700 tabular-nums">
-            {estatisticas.pontosLiquidosEstimados} pts
-          </span>
-          <span className="text-[11px] text-slate-500 block mt-0.5">
-            {concursoAtivo.regrasPontuacao.temPenalizacaoErro ? 'Penalidade Cespe ativa' : 'Pontuação Direta'}
-          </span>
-        </div>
-
-        <div className="bg-white border border-slate-200 rounded-xl p-4 shadow-xs">
-          <span className="text-xs text-slate-400 block">Horas de Estudo Estimadas</span>
-          <span className="text-2xl font-bold text-slate-900 tabular-nums">
-            {estatisticas.horasEstudoEstimadas} h
-          </span>
-          <span className="text-[11px] text-slate-500 block mt-0.5">questões + aulas</span>
-        </div>
-
-        <div className="bg-white border border-slate-200 rounded-xl p-4 shadow-xs">
-          <span className="text-xs text-slate-400 block">Tópicos Dominados</span>
-          <span className="text-2xl font-bold text-orange-700 dark:text-[#facc15] tabular-nums">
-            {topicosDominados}
-          </span>
-          <span className="text-[11px] text-slate-500 block mt-0.5">de {totalTopicosEdital} tópicos do edital</span>
-        </div>
-      </div>
-
-      {/* Seção 3: Diagnóstico de Erros (Taxonomia de Desvios) */}
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        {/* Distribuição dos Tipos de Erro */}
-        <div className="bg-white border border-slate-200 rounded-xl p-5 shadow-xs space-y-4">
-          <div className="flex items-center justify-between pb-3 border-b border-slate-100">
-            <h3 className="font-bold text-slate-900 text-sm flex items-center gap-2">
-              <PieChart className="w-4 h-4 text-slate-700" />
-              Taxonomia Real de Erros do Candidato
-            </h3>
-            <span className="text-xs text-slate-400">Classificação individual</span>
-          </div>
-
-          <div className="space-y-2.5 text-xs">
-            {(() => {
-              const entradas = Object.entries(estatisticas.distribuicaoErros).sort(
-                (a, b) => b[1] - a[1]
-              );
-              const maxOcorrencia = Math.max(1, ...entradas.map(([, q]) => q));
-              const totalOcorrencias = entradas.reduce((acc, [, q]) => acc + q, 0);
-              return entradas.map(([tipo, qtd]) => {
-                const pct = totalOcorrencias > 0 ? Math.round((qtd / totalOcorrencias) * 100) : 0;
-                const largura = qtd > 0 ? Math.max(6, Math.round((qtd / maxOcorrencia) * 100)) : 0;
-                return (
-                  <div key={tipo} className="space-y-1">
-                    <div className="flex items-center justify-between gap-2">
-                      <span className={qtd > 0 ? 'text-slate-800 dark:text-[#e6e6eb] font-medium' : 'text-slate-400 dark:text-[#848494]'}>
-                        {ROTULOS_TIPO_ERRO[tipo as keyof typeof ROTULOS_TIPO_ERRO] || tipo}
-                      </span>
-                      <span className="font-bold font-mono text-slate-900 dark:text-[#e6e6eb] tabular-nums whitespace-nowrap">
-                        {qtd} {totalOcorrencias > 0 && qtd > 0 ? `(${pct}%)` : ''}
-                      </span>
-                    </div>
-                    <div className="w-full h-1.5 rounded-full bg-slate-100 dark:bg-[#1a1a22] overflow-hidden">
-                      {largura > 0 && (
-                        <div
-                          className="h-full rounded-full bg-orange-500"
-                          style={{ width: `${largura}%` }}
-                        />
-                      )}
-                    </div>
-                  </div>
-                );
-              });
-            })()}
-          </div>
-        </div>
-
-        {/* Próximas Ações Recomendadas */}
-        <div className="bg-white border border-slate-200 rounded-xl p-5 shadow-xs space-y-4">
-          <div className="flex items-center justify-between pb-3 border-b border-slate-100">
-            <h3 className="font-bold text-slate-900 text-sm flex items-center gap-2">
-              <Target className="w-4 h-4 text-slate-700" />
-              Próximos Passos Prioritários
-            </h3>
-            <span className="text-xs text-slate-400">Baseado em Evidências</span>
-          </div>
-
-          <div className="space-y-3 text-xs">
-            {prontidao.proximosPassosPrioritarios.map((passo, i) => (
-              <div key={i} className="p-3 bg-slate-50 rounded-lg border border-slate-100 flex items-start gap-2.5">
-                <span className="w-5 h-5 rounded-full bg-slate-900 text-white flex items-center justify-center font-bold text-[10px] shrink-0 mt-0.5">
-                  {i + 1}
-                </span>
-                <span className="text-slate-700 leading-relaxed">{passo}</span>
-              </div>
-            ))}
-          </div>
-
-          <div className="pt-2 flex flex-wrap gap-2">
-            <button
-              onClick={() => setAbaAtiva('caderno-erros')}
-              className="px-3.5 py-1.5 text-xs font-semibold text-rose-700 bg-rose-50 hover:bg-rose-100 border border-rose-200 rounded-lg transition-colors inline-flex items-center gap-1.5 cursor-pointer"
-            >
-              <RotateCcw className="w-3.5 h-3.5" /> Abrir Caderno de Erros
-            </button>
-            <button
-              onClick={() => setAbaAtiva('aulas')}
-              className="px-3.5 py-1.5 text-xs font-semibold text-white bg-slate-900 rounded-lg hover:bg-slate-800 transition-colors inline-flex items-center gap-1.5 cursor-pointer"
-            >
-              <BookOpen className="w-3.5 h-3.5" /> Aulas & Leis dos Editais
-            </button>
-            <button
-              onClick={() => setAbaAtiva('simulado')}
-              className="px-3.5 py-1.5 text-xs font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 rounded-lg transition-colors inline-flex items-center gap-1.5 cursor-pointer"
-            >
-              <Award className="w-3.5 h-3.5" /> Simulado Cronometrado
-            </button>
-          </div>
-        </div>
-      </div>
-
-      {/* Modal de Importação */}
-      {modalImportAberto && (
-        <div
-          role="dialog"
-          aria-modal="true"
-          aria-labelledby="modal-import-title"
-          className="fixed inset-0 bg-black/60 backdrop-blur-xs flex items-center justify-center p-4 z-50"
-          onClick={(e) => {
-            if (e.target === e.currentTarget) {
-              setModalImportAberto(false);
-              setConfirmacaoImport(null);
-            }
-          }}
-        >
-          <div className="bg-white dark:bg-[#101016] rounded-xl border border-slate-200 dark:border-[#23232c] max-w-lg w-full p-6 space-y-4 shadow-xl">
-            <div className="flex items-center justify-between">
-              <h3 id="modal-import-title" className="font-bold text-slate-900 dark:text-[#e6e6eb] text-base">
-                Restaurar Dados de Estudo (JSON)
-              </h3>
-              <button
-                type="button"
-                onClick={() => {
-                  setModalImportAberto(false);
-                  setConfirmacaoImport(null);
-                }}
-                aria-label="Fechar modal de restauração"
-                className="p-1 text-slate-400 hover:text-slate-700 dark:hover:text-[#e6e6eb] rounded cursor-pointer"
-              >
-                <X className="w-4 h-4" />
-              </button>
-            </div>
-            <p className="text-xs text-slate-600 dark:text-[#9898a6]">
-              Selecione o arquivo <code className="font-mono">.json</code> exportado anteriormente ou cole o conteúdo abaixo para recuperar suas tentativas, anotações, recortes e cronograma.
-            </p>
-            <div>
-              <label
-                htmlFor="upload-backup-json"
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-slate-700 dark:text-[#cfcfd8] bg-slate-100 dark:bg-[#1a1a22] hover:bg-slate-200 dark:hover:bg-[#23232c] border border-slate-300 dark:border-[#2a2a35] rounded-lg cursor-pointer transition-colors"
-              >
-                <Upload className="w-3.5 h-3.5" /> Carregar arquivo .json
-              </label>
-              <input
-                id="upload-backup-json"
-                type="file"
-                accept=".json,application/json"
-                onChange={handleCarregarArquivoBackup}
-                className="sr-only"
-              />
-            </div>
-            <textarea
-              rows={7}
-              value={importJsonTexto}
-              onChange={(e) => {
-                setImportJsonTexto(e.target.value);
-                if (confirmacaoImport) setConfirmacaoImport(null);
-                if (erroImportacao) setErroImportacao(null);
-              }}
-              placeholder="Cole o código JSON aqui..."
-              aria-label="Conteúdo JSON do backup"
-              className="w-full p-3 border border-slate-300 dark:border-[#23232c] bg-white dark:bg-[#0b0b0f] text-slate-900 dark:text-[#e6e6eb] placeholder:text-slate-400 dark:placeholder:text-[#6c6c7a] rounded-lg text-xs font-mono focus:outline-none focus:ring-1 focus:ring-orange-500"
-            />
-            {erroImportacao && (
-              <div
-                role="alert"
-                className="bg-rose-50 dark:bg-rose-950/30 border border-rose-200 dark:border-rose-900/60 text-rose-800 dark:text-rose-200 px-3 py-2 rounded-lg text-xs flex items-start gap-2"
-              >
-                <AlertCircle className="w-4 h-4 text-rose-600 dark:text-rose-400 shrink-0 mt-0.5" />
-                <span>{erroImportacao}</span>
-              </div>
-            )}
-            {confirmacaoImport && (
-              <div
-                role="alert"
-                className="bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-900/60 text-amber-900 dark:text-amber-200 px-3 py-2.5 rounded-lg text-xs leading-relaxed space-y-1"
-              >
-                <div className="font-semibold">Confirmar substituição do progresso</div>
-                <p>
-                  {confirmacaoImport.legado ? 'Arquivo sem identificação de conta — confirme que o backup é seu. ' : ''}
-                  Substituir o progresso local e o resumo na nuvem por{' '}
-                  <strong className="font-mono tabular-nums">{confirmacaoImport.tentativas}</strong> respostas e{' '}
-                  <strong className="font-mono tabular-nums">{confirmacaoImport.xpTotal}</strong> XP? Uma cópia anterior ficará salva neste navegador.
-                </p>
-              </div>
-            )}
-            <div className="flex items-center justify-end gap-2 text-xs">
-              <button
-                type="button"
-                onClick={() => {
-                  if (confirmacaoImport) {
-                    setConfirmacaoImport(null);
-                    return;
-                  }
-                  setModalImportAberto(false);
-                }}
-                className="px-3 py-1.5 text-slate-600 dark:text-[#9898a6] hover:text-slate-800 dark:hover:text-[#e6e6eb] cursor-pointer"
-              >
-                {confirmacaoImport ? 'Voltar' : 'Cancelar'}
-              </button>
-              {confirmacaoImport ? (
-                <button
-                  type="button"
-                  onClick={handleConfirmarImportacao}
-                  className="px-4 py-2 font-bold text-white bg-orange-600 hover:bg-orange-500 rounded-lg cursor-pointer"
-                >
-                  Confirmar e Restaurar
-                </button>
-              ) : (
-                <button
-                  type="button"
-                  onClick={handleImportar}
-                  className="px-4 py-2 font-bold text-white bg-slate-900 dark:bg-orange-600 hover:bg-slate-800 dark:hover:bg-orange-500 rounded-lg cursor-pointer"
-                >
-                  Restaurar Dados
-                </button>
-              )}
-            </div>
-          </div>
-        </div>
-      )}
-
-      {/* Modal de Confirmação de Reset */}
-      {modalResetAberto && (
-        <div
-          role="dialog"
-          aria-modal="true"
-          aria-labelledby="modal-reset-title"
-          className="fixed inset-0 bg-black/60 backdrop-blur-xs flex items-center justify-center p-4 z-50"
-          onClick={(e) => {
-            if (e.target === e.currentTarget) setModalResetAberto(false);
-          }}
-        >
-          <div className="bg-white dark:bg-[#101016] rounded-xl border border-slate-200 dark:border-[#23232c] max-w-md w-full p-6 space-y-4 shadow-xl">
-            <h3 id="modal-reset-title" className="font-bold text-slate-900 dark:text-[#e6e6eb] text-base">
-              Zerar progresso em todos os aparelhos?
-            </h3>
-            <p className="text-xs text-slate-600 dark:text-[#9898a6] leading-relaxed">
-              A sincronização zerará o resumo na nuvem, tentativas, revisões, XP e medalhas em todos os aparelhos. Neste navegador, apagará também notas de questões, recortes, discursivas, cronograma e TAF. Exporte um backup antes.
-            </p>
-            <div className="flex items-center justify-end gap-2 text-xs pt-2">
-              <button
-                type="button"
-                onClick={() => setModalResetAberto(false)}
-                className="px-3 py-1.5 font-medium text-slate-700 dark:text-[#cfcfd8] hover:text-slate-900 dark:hover:text-[#e6e6eb] cursor-pointer"
-              >
-                Cancelar
-              </button>
-              <button
-                type="button"
-                onClick={handleConfirmarReset}
-                className="px-4 py-2 font-bold text-white bg-rose-700 hover:bg-rose-800 rounded-lg cursor-pointer"
-              >
-                Confirmar e Zerar
-              </button>
-            </div>
-          </div>
-        </div>
-      )}
+      <SeusDados />
     </div>
   );
 };

@@ -2,6 +2,7 @@ import { CASOS_DISCURSIVOS_EXPANSAO } from './discursivasExpansao';
 import { CASOS_DISCURSIVOS_MILITARES } from './discursivasMilitares';
 import { CASOS_DISCURSIVOS_SUTRAN_ENFERMAGEM } from './discursivasSutranEnfermagem';
 import { completarDiscursivasNacionais } from './discursivasNacionais';
+import { CASOS_DISCURSIVOS_DELEGADO } from './discursivasDelegado';
 
 export interface ProvaDiscursivaCaso {
   id: string;
@@ -401,6 +402,7 @@ const CASOS_DISCURSIVOS_BASE: ProvaDiscursivaCaso[] = [
 
 const IDS_DISCURSIVAS_BASE = new Set(CASOS_DISCURSIVOS_BASE.map((c) => c.id));
 export const CASOS_DISCURSIVOS: ProvaDiscursivaCaso[] = completarDiscursivasNacionais([
+  ...CASOS_DISCURSIVOS_DELEGADO,
   ...CASOS_DISCURSIVOS_BASE,
   ...CASOS_DISCURSIVOS_EXPANSAO.filter((c) => !IDS_DISCURSIVAS_BASE.has(c.id)),
   ...CASOS_DISCURSIVOS_MILITARES.filter((c) => !IDS_DISCURSIVAS_BASE.has(c.id)),

@@ -525,7 +525,7 @@ const MainContent: React.FC<{
           <div className="flex items-center gap-2">
             <span className="font-semibold text-slate-700 dark:text-[#e6e6eb]">MetaConcursos</span>
             <span aria-hidden="true">·</span>
-            <span>Estudo baseado em evidências, editais e provas oficiais</span>
+            <span>Editais, aulas e questões de provas oficiais</span>
           </div>
 
           <div className="flex items-center gap-4">
@@ -533,13 +533,13 @@ const MainContent: React.FC<{
               onClick={() => setAbaAtiva('bancas')}
               className="hover:text-slate-900 dark:hover:text-[#e6e6eb] transition-colors cursor-pointer"
             >
-              Perfil das Bancas
+              Como cada banca cobra
             </button>
             <button
               onClick={() => setAbaAtiva('discursiva')}
               className="hover:text-slate-900 dark:hover:text-[#e6e6eb] transition-colors cursor-pointer"
             >
-              Laboratório Discursivo
+              Discursivas
             </button>
             <button
               onClick={() => setAbaAtiva('inventario')}

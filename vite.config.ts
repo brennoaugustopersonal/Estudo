@@ -58,7 +58,7 @@ export default defineConfig(async () => {
           name: 'MetaConcursos — Preparatório Militar, Policial e Carreiras Públicas',
           short_name: 'MetaConcursos',
           description:
-            'Plataforma nacional com 149 carreiras em 26 estados + DF (PM, CBM, CFO e Polícia Penal), Forças Armadas (ESA, EEAR, EsPCEx, CFN), PRF e PF.',
+            'Plataforma nacional com 151 carreiras em 26 estados + DF (PM, CBM, CFO e Polícia Penal), Forças Armadas (ESA, EEAR, EsPCEx, CFN), PRF e PF.',
           theme_color: '#050506',
           background_color: '#050506',
           display: 'standalone',

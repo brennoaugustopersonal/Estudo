@@ -4,9 +4,14 @@ import {
   ConfiguracaoCronograma,
   ProgressoLeiSeca,
 } from '../types/autonomy';
-import { resolverLinksTopicoEdital } from './editalLinks';
 import { calcularDominioDisciplinasEdital } from './bancaEditalIntelligence';
-import { formatarDataIsoLocal, obterDiasDaSemana } from './goals';
+import { formatarDataIsoLocal, hojeEmBrasilia, obterDiasDaSemana } from './goals';
+import { aulaDoTopico } from './indiceTeoria';
+import { idArtigo } from './artigosLidos';
+import { idAulaLida, type ProgressoDoEdital } from './progressoEdital';
+import { gerarChaveSubitemEdital, resolverLinksTopicoEdital } from './editalLinks';
+import { CATALOGO_LEIS } from '../data/leis/catalogo';
+import type { RefLei } from '../data/leis/leisPorAula';
 
 export const CONFIG_CRONOGRAMA_PADRAO: ConfiguracaoCronograma = {
   horasPorDia: 3,
@@ -62,18 +67,18 @@ export function calcularPrioridadesDisciplinas(params: {
 
       // Multiplicador de fraqueza: quanto menor o acerto (ou se nunca praticou), maior a prioridade
       let multFraqueza = 1.25;
-      let motivo = `Peso alto no edital (${d.questoesQtd} questões previstas) — ainda sem bateria registrada.`;
+      let motivo = `${d.questoesQtd} questões previstas na prova. Você ainda não treinou esta disciplina.`;
 
       if (taxaAcerto !== null) {
         if (taxaAcerto < 55) {
           multFraqueza = 1.85;
-          motivo = `Ponto crítico: aproveitamento de ${taxaAcerto}% em ${total} questões. Requer reforço imediato.`;
+          motivo = `Ponto crítico: ${taxaAcerto}% de acerto em ${total} questões.`;
         } else if (taxaAcerto < 75) {
           multFraqueza = 1.35;
-          motivo = `Em evolução (${taxaAcerto}% de acerto). Consolidar teoria + bateria focada.`;
+          motivo = `${taxaAcerto}% de acerto em ${total} questões. Dá para subir.`;
         } else {
           multFraqueza = 0.85;
-          motivo = `Bom domínio (${taxaAcerto}%). Manter revisão ativa de Lei Seca e questões difíceis.`;
+          motivo = `${taxaAcerto}% de acerto em ${total} questões. Mantenha o ritmo.`;
         }
       }
 
@@ -94,6 +99,45 @@ export function calcularPrioridadesDisciplinas(params: {
     .sort((a, b) => b.scorePrioridade - a.scorePrioridade);
 }
 
+interface TemaDoEdital {
+  moduloId?: string;
+  aulaId?: string;
+  titulo: string;
+  leis: RefLei[];
+  teoria: boolean;
+  questoes: boolean;
+}
+
+/** Temas do edital por disciplina, sem repetir aula, com o que já foi concluído antes de hoje. */
+function listarTemas(
+  concurso: Concurso,
+  progresso: ProgressoDoEdital | undefined,
+  estudadosHoje: string[]
+): Map<string, TemaDoEdital[]> {
+  return new Map(concurso.disciplinas.map((d) => {
+    const vistas = new Set<string>();
+    const temas = d.topicos.flatMap((t): TemaDoEdital[] => {
+      const links = resolverLinksTopicoEdital(concurso.id, d.id, t);
+      const aulaId = links.teoriaTopicoId;
+      if (vistas.has(aulaId ?? t.id)) return [];
+      vistas.add(aulaId ?? t.id);
+      const marcado = (campo: 'teoria' | 'questoes') => t.subitens.length > 0 && t.subitens.every((_, i) =>
+        progresso?.mapa[gerarChaveSubitemEdital(concurso.id, t.id, i)]?.[campo]);
+      return [{
+        moduloId: links.teoriaModuloId || undefined,
+        aulaId,
+        titulo: (aulaId && aulaDoTopico(aulaId)?.titulo) || t.nome.replace(/^\d+\.\s*/, ''),
+        leis: links.leis,
+        teoria: marcado('teoria') && !(aulaId && estudadosHoje.includes(idAulaLida(aulaId))),
+        questoes: marcado('questoes'),
+      }];
+    });
+    return [d.id, temas] as const;
+  }));
+}
+
+const nomeDaLei = (id: string) => CATALOGO_LEIS.find((l) => l.id === id)?.nome ?? 'Legislação da carreira';
+
 export function gerarCronogramaSemanalAdaptativo(params: {
   concurso: Concurso;
   config: ConfiguracaoCronograma;
@@ -101,6 +145,8 @@ export function gerarCronogramaSemanalAdaptativo(params: {
   todasQuestoes: Questao[];
   itensRevisao: ItemRevisaoEspacada[];
   progressoLeiSeca: ProgressoLeiSeca;
+  progresso?: ProgressoDoEdital;
+  estudadosHoje?: string[];
   hoje?: Date;
 }): {
   prioridades: DisciplinaPrioridade[];
@@ -110,7 +156,8 @@ export function gerarCronogramaSemanalAdaptativo(params: {
   diasRestantesProva: number | null;
   revisoesVencidasHoje: number;
 } {
-  const { concurso, config, tentativas, todasQuestoes, itensRevisao, progressoLeiSeca } = params;
+  const { concurso, config, tentativas, todasQuestoes, itensRevisao, progressoLeiSeca, progresso } = params;
+  const estudadosHoje = params.estudadosHoje ?? [];
 
   const prioridades = calcularPrioridadesDisciplinas({
     concurso,
@@ -118,7 +165,7 @@ export function gerarCronogramaSemanalAdaptativo(params: {
     todasQuestoes,
   });
 
-  const hoje = params.hoje ?? new Date();
+  const hoje = params.hoje ?? hojeEmBrasilia();
   const hojeIso = formatarDataIsoLocal(hoje);
   const semana = obterDiasDaSemana(hoje);
   const datasPorDia = Object.fromEntries(semana.map(d => [d.getDay(), formatarDataIsoLocal(d)]));
@@ -146,6 +193,10 @@ export function gerarCronogramaSemanalAdaptativo(params: {
     6: [],
   };
 
+  const temas = listarTemas(concurso, progresso, estudadosHoje);
+  const comTeoria = prioridades.filter((p) => temas.get(p.disciplinaId)?.some((t) => !t.teoria));
+  const rodizio = comTeoria.length ? comTeoria : prioridades;
+
   let cursorDisc = 0;
   const proximaDisc = () => {
     if (prioridades.length === 0) {
@@ -161,7 +212,7 @@ export function gerarCronogramaSemanalAdaptativo(params: {
         scorePrioridade: 10,
       };
     }
-    const item = prioridades[cursorDisc % prioridades.length];
+    const item = rodizio[cursorDisc % rodizio.length];
     cursorDisc += 1;
     return item;
   };
@@ -174,24 +225,24 @@ export function gerarCronogramaSemanalAdaptativo(params: {
     let minutosRestantes = minutosTotaisDia;
     const diaLabel = NOMES_DIAS_SEMANA[diaSemana] || `Dia ${diaSemana}`;
 
-    // 1. Bloco de Revisão SM-2 (sempre no início do dia para blindar memória)
-    const minRevisao = Math.min(30, Math.round(minutosTotaisDia * 0.2));
-    blocos.push({
-      id: `crono-${concurso.id}-d${diaSemana}-sm2`,
-      diaSemana,
-      diaLabel,
-      tipo: 'REVISAO_SM2',
-      titulo: revisoesVencidasHoje > 0 ? `Revisão Espaçada SM-2 (${revisoesVencidasHoje} pendentes)` : 'Revisão Espaçada & Caderno de Erros',
-      disciplinaNome: 'Memória de Longo Prazo',
-      duracaoMinutos: minRevisao,
-      prioridade: revisoesVencidasHoje > 5 ? 'CRITICA' : 'ALTA',
-      motivoAdaptativo:
-        revisoesVencidasHoje > 0
-          ? `Você possui ${revisoesVencidasHoje} revisões SM-2 vencidas ou para hoje.`
-          : 'Revisar erros recentes impede a curva de esquecimento.',
-      abaDestino: 'revisao',
-    });
-    minutosRestantes -= minRevisao;
+    // 1. Revisão primeiro; hoje, só quando há questão vencida.
+    if (revisoesVencidasHoje > 0 || datasPorDia[diaSemana] !== hojeIso) {
+      const minRevisao = Math.min(30, Math.round(minutosTotaisDia * 0.2));
+      const pendentes = `${revisoesVencidasHoje} ${revisoesVencidasHoje === 1 ? 'questão' : 'questões'}`;
+      blocos.push({
+        id: `crono-${concurso.id}-d${diaSemana}-sm2`,
+        diaSemana,
+        diaLabel,
+        tipo: 'REVISAO_SM2',
+        titulo: revisoesVencidasHoje > 0 ? `Revisar ${pendentes}` : 'Revisar o que venceu e os erros recentes',
+        disciplinaNome: 'Revisão espaçada',
+        duracaoMinutos: minRevisao,
+        prioridade: revisoesVencidasHoje > 5 ? 'CRITICA' : 'ALTA',
+        motivoAdaptativo: 'Rever no dia certo evita esquecer o que você já acertou.',
+        abaDestino: 'revisao',
+      });
+      minutosRestantes -= minRevisao;
+    }
 
     // 2. Dia de Simulado + Discursiva (último dia ativo da semana)
     if (diaSemana === ultimoDiaAtivo && diasAtivos.length >= 4) {
@@ -205,11 +256,11 @@ export function gerarCronogramaSemanalAdaptativo(params: {
         diaSemana,
         diaLabel,
         tipo: 'SIMULADO',
-        titulo: `Caderno Completo Cronometrado (${concurso.sigla})`,
-        disciplinaNome: 'Simulado Geral / Textos Longos',
+        titulo: `Simulado do edital (${concurso.sigla})`,
+        disciplinaNome: 'Prova completa',
         duracaoMinutos: minSim,
         prioridade: 'CRITICA',
-        motivoAdaptativo: 'Treina resistência de leitura longa e controle de tempo real da banca.',
+        motivoAdaptativo: 'Treina o tempo e a resistência que a prova exige.',
         abaDestino: 'simulado',
       });
       minutosRestantes -= minSim;
@@ -220,11 +271,11 @@ export function gerarCronogramaSemanalAdaptativo(params: {
           diaSemana,
           diaLabel,
           tipo: 'DISCURSIVA',
-          titulo: 'Treino de Redação / Estudo de Caso + Corretor',
-          disciplinaNome: 'Prova Discursiva',
+          titulo: 'Escrever uma discursiva e corrigir pelo espelho',
+          disciplinaNome: 'Discursiva',
           duracaoMinutos: minutosRestantes,
           prioridade: 'ALTA',
-          motivoAdaptativo: 'Prática semanal de 20–30 linhas com correção objetiva pelo espelho oficial.',
+          motivoAdaptativo: 'Uma por semana, de 20 a 30 linhas.',
           abaDestino: 'discursiva',
         });
       }
@@ -248,22 +299,16 @@ export function gerarCronogramaSemanalAdaptativo(params: {
       }
 
       if (minLei) {
-        const artigosLidosCount = progressoLeiSeca.artigosLidos.length;
         blocos.push({
           id: `crono-${concurso.id}-d${diaSemana}-leiseca`,
           diaSemana,
           diaLabel,
           tipo: 'LEI_SECA',
-          titulo: 'Lei Seca Grifada + Modo Lacuna',
-          disciplinaNome: `Vade Mecum ${concurso.sigla}`,
+          titulo: 'Ler a lei do seu edital',
+          disciplinaNome: 'Lei Seca',
           duracaoMinutos: minLei,
-          prioridade: artigosLidosCount < 10 ? 'CRITICA' : 'ALTA',
-          motivoAdaptativo:
-            artigosLidosCount < 10
-              ? artigosLidosCount === 1
-                ? 'Apenas 1 artigo marcado como lido. Literalidade legal responde por alta parcela da prova.'
-                : `Apenas ${artigosLidosCount} artigos marcados como lidos. Literalidade legal responde por alta parcela da prova.`
-              : 'Mantenha leitura diária de prazos, exceções e pegadinhas no Modo Lacuna.',
+          prioridade: 'ALTA',
+          motivoAdaptativo: 'Leia o artigo, treine a memória e marque como lido.',
           abaDestino: 'lei-seca',
         });
       }
@@ -275,7 +320,7 @@ export function gerarCronogramaSemanalAdaptativo(params: {
           diaSemana,
           diaLabel,
           tipo: 'TEORIA',
-          titulo: `Teoria Aprofundada: ${discA.disciplinaNome}`,
+          titulo: discA.disciplinaNome,
           disciplinaNome: discA.disciplinaNome,
           disciplinaId: discA.disciplinaId,
           teoriaModuloId: discA.teoriaModuloId,
@@ -294,7 +339,7 @@ export function gerarCronogramaSemanalAdaptativo(params: {
           diaSemana,
           diaLabel,
           tipo: 'QUESTOES',
-          titulo: `Bateria de Questões: ${discB.disciplinaNome}`,
+          titulo: `Questões de ${discB.disciplinaNome}`,
           disciplinaNome: discB.disciplinaNome,
           disciplinaId: discB.disciplinaId,
           questoesDisciplinaId: discB.questoesDisciplinaId,
@@ -303,7 +348,7 @@ export function gerarCronogramaSemanalAdaptativo(params: {
           prioridade: 'ALTA',
           motivoAdaptativo: discB.questoesOutrasCarreiras
             ? 'Treino desta disciplina com questões de outras carreiras.'
-            : `Fixação ativa de ${discB.disciplinaNome} com classificação de erro imediata.`,
+            : 'Responda, leia o comentário e classifique cada erro.',
           abaDestino: 'questoes',
         });
       }
@@ -314,8 +359,8 @@ export function gerarCronogramaSemanalAdaptativo(params: {
           diaSemana,
           diaLabel,
           tipo: 'TAF',
-          titulo: `Treino Físico TAF (${concurso.sigla})`,
-          disciplinaNome: 'Condicionamento Físico',
+          titulo: 'Treino para o TAF',
+          disciplinaNome: 'Preparo físico',
           duracaoMinutos: minTAF,
           prioridade: 'NORMAL',
           motivoAdaptativo: 'Acompanhe suas marcas e confira as exigências do edital vigente.',
@@ -326,6 +371,55 @@ export function gerarCronogramaSemanalAdaptativo(params: {
 
     blocosPorDia[diaSemana] = blocos;
   });
+
+  // Os temas são distribuídos de hoje em diante: o que ficou para trás não consome o próximo assunto.
+  const ordem = [
+    ...diasAtivos.filter((d) => datasPorDia[d] >= hojeIso),
+    ...diasAtivos.filter((d) => datasPorDia[d] < hojeIso),
+  ];
+  const filas = new Map([...temas].map(([id, lista]) => {
+    const pendentes = lista.filter((t) => !t.teoria);
+    return [id, pendentes.length ? pendentes : [...lista]] as const;
+  }));
+  const lidos = new Set(progressoLeiSeca.artigosLidos.filter((id) => !estudadosHoje.includes(id)));
+  const chaveLei = (ref: RefLei) => idArtigo(ref.id, ref.artigo ?? '');
+  const leis = [...new Map(
+    prioridades
+      .flatMap((p) => temas.get(p.disciplinaId) ?? [])
+      .flatMap((t) => t.leis)
+      .filter((ref) => ref.artigo && !lidos.has(chaveLei(ref)))
+      .map((ref) => [chaveLei(ref), ref] as const)
+  ).values()];
+
+  for (const dia of ordem) {
+    let doDia: TemaDoEdital | undefined;
+    for (const bloco of blocosPorDia[dia]) {
+      const fila = filas.get(bloco.disciplinaId ?? '');
+      if (bloco.tipo === 'TEORIA' && fila?.length) {
+        doDia = fila.shift()!;
+        fila.push(doDia);
+        bloco.titulo = `${doDia.teoria ? 'Rever' : 'Aula'}: ${doDia.titulo}`;
+        bloco.teoriaModuloId = doDia.moduloId;
+        bloco.teoriaTopicoId = doDia.aulaId;
+      }
+      if (bloco.tipo === 'QUESTOES') {
+        const daAula = blocosPorDia[dia].find((b) => b.tipo === 'TEORIA' && b.disciplinaId === bloco.disciplinaId);
+        const estudado = temas.get(bloco.disciplinaId ?? '')?.find((t) => t.teoria && !t.questoes);
+        const tema = daAula ? doDia : estudado;
+        if (tema?.aulaId) {
+          bloco.titulo = `Questões: ${tema.titulo}`;
+          bloco.teoriaTopicoId = tema.aulaId;
+        }
+      }
+    }
+    const leitura = blocosPorDia[dia].find((b) => b.tipo === 'LEI_SECA');
+    if (leitura && leis.length) {
+      const daAula = leis.findIndex((ref) => doDia?.leis.some((l) => chaveLei(l) === chaveLei(ref)));
+      const [ref] = leis.splice(Math.max(0, daAula), 1);
+      leitura.lei = ref;
+      leitura.titulo = `${nomeDaLei(ref.id)}: a partir do art. ${ref.artigo}`;
+    }
+  }
 
   return {
     prioridades,

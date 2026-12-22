@@ -257,6 +257,12 @@ export function sanitizarEstadoCronogramaImportado(
     (v): v is string[] => Array.isArray(v) && v.every((item) => typeof item === 'string')
   );
 
+  const hojeRaw = obj.estudadosHoje as { data?: unknown; ids?: unknown } | undefined;
+  const estudadosHoje =
+    typeof hojeRaw?.data === 'string' && DATA_ISO_REGEX.test(hojeRaw.data)
+      ? { data: hojeRaw.data, ids: sanitizarListaIdsImportada(hojeRaw.ids) }
+      : undefined;
+
   return {
     config: {
       horasPorDia,
@@ -269,6 +275,7 @@ export function sanitizarEstadoCronogramaImportado(
           : padrao.incluirDiscursiva,
     },
     blocosConcluidosPorData,
+    ...(estudadosHoje ? { estudadosHoje } : {}),
   };
 }
 

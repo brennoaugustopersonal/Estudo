@@ -282,7 +282,7 @@ export const BancaProfileView: React.FC = () => {
 
           <div className="bg-slate-50 dark:bg-[#101016] p-4 rounded-lg border border-slate-100 dark:border-[#1b1b22] space-y-1.5">
             <span className="font-semibold text-slate-800 dark:text-[#e6e6eb] block">Casos práticos</span>
-            <p className="text-slate-600 dark:text-[#cfcfd8] leading-relaxed">{perfil.incidenciaSituacoesHipoteticas}</p>
+            <p className="text-slate-600 dark:text-[#cfcfd8] leading-relaxed">{perfil.casosPraticos}</p>
           </div>
 
           <div className="bg-slate-50 dark:bg-[#101016] p-4 rounded-lg border border-slate-100 dark:border-[#1b1b22] space-y-1.5">

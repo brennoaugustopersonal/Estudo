@@ -88,7 +88,7 @@ export const PLANOS_ASSINATURA: PlanoAssinaturaConfig[] = [
     parcelamentoTexto: 'Pix ou cartão recorrente anual',
     beneficios: [
       '1 ano completo por menos de R$ 0,67 por dia',
-      'Catálogo nacional completo: 149 carreiras em 27 UFs',
+      'Catálogo nacional completo: 151 carreiras em 27 UFs',
       'Cronograma adaptativo, Caderno de Erros e Patentes',
       'Prioridade em novos simulados, discursivas e bancas',
     ],

@@ -34,6 +34,8 @@ import { METAS_PADRAO, sanitizarMetas, metaDiariaDaSemanal, ehLicaoConcluida, ex
 import { obterDataChaveLocal } from '../utils/engagementEngine';
 import { CONFIG_CRONOGRAMA_PADRAO } from '../utils/cronogramaEngine';
 import { mesclarQuestoesComRecortes } from '../utils/examClipper';
+import { idAulaLida, nivelPorDesempenho, progressoDoEdital } from '../utils/progressoEdital';
+import { aulaDoTopico, topicosDaAula } from '../utils/indiceTeoria';
 import { calcularProntidaoPreparacao, contarTopicosCumulativosEdital } from '../utils/readiness';
 import { calcularMetricasReaisProntidao } from '../utils/studyAnalytics';
 import {
@@ -56,7 +58,7 @@ import {
 } from '../utils/urlSecurity';
 import { consumirEstadoNavegacaoRecarregado, registrarEstadoNavegacao } from '../utils/navegacaoRecarga';
 
-import { chaveAluno } from '../utils/studentStorage';
+import { chaveAluno, gravarAreasLocais, lerAreasLocais } from '../utils/studentStorage';
 import { prepararBackup } from '../utils/restoreBackup';
 import { historicoSemRepetidas, vinculos } from '../utils/versoesQuestoes';
 import { carregarProvasReais } from '../utils/carregarProvasReais';
@@ -201,10 +203,7 @@ interface AppContextType {
   itensRevisao: ItemRevisaoEspacada[];
   estatisticas: EstatisticasUsuario;
   topicosEstudados: Record<string, 'LIDO' | 'PRATICADO' | 'REVISADO' | 'DOMINADO'>;
-  marcarStatusTopico: (
-    topicoId: string,
-    status: 'LIDO' | 'PRATICADO' | 'REVISADO' | 'DOMINADO' | 'NAO_AVALIADO'
-  ) => void;
+  alternarAulaLida: (aulaId: string, titulo: string) => void;
   questoesFavoritas: string[];
   alternarFavorito: (questaoId: string) => void;
   anotacoesQuestoes: Record<string, string>;
@@ -304,6 +303,8 @@ interface AppContextType {
   questoesPreset: QuestoesPreset | null;
   setQuestoesPreset: (preset: QuestoesPreset | null) => void;
   abrirQuestoesComFiltro: (preset: QuestoesPreset) => void;
+  casoDiscursivoId: string | null;
+  abrirDiscursiva: (casoId?: string) => void;
   leiSecaPreset: LeiSecaPreset | null;
   setLeiSecaPreset: (preset: LeiSecaPreset | null) => void;
   abrirLeiSecaComFiltro: (preset: LeiSecaPreset) => void;
@@ -436,6 +437,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode; uid: string }> =
   const [editalVerticalizado, setEditalVerticalizado] = useState<MapaEditalVerticalizado>({});
   const [teoriaPreset, setTeoriaPreset] = useState<TeoriaPreset | null>(teoriaPresetInicial);
   const [questoesPreset, setQuestoesPreset] = useState<QuestoesPreset | null>(questoesPresetInicial);
+  const [casoDiscursivoId, setCasoDiscursivoId] = useState<string | null>(null);
   const [leiSecaPreset, setLeiSecaPreset] = useState<LeiSecaPreset | null>(leiSecaPresetInicial);
   const [questoesBase, setQuestoesBase] = useState<Questao[]>([]);
   const [bancoQuestoesCarregando, setBancoQuestoesCarregando] = useState(true);
@@ -833,6 +835,11 @@ export const AppProvider: React.FC<{ children: React.ReactNode; uid: string }> =
     setAbaAtiva('questoes');
   };
 
+  const abrirDiscursiva = (casoId?: string) => {
+    setCasoDiscursivoId(casoId ?? null);
+    setAbaAtiva('discursiva');
+  };
+
   const abrirLeiSecaComFiltro = (preset: LeiSecaPreset) => {
     setLeiSecaPreset(preset);
     setAbaAtiva('lei-seca');
@@ -927,21 +934,31 @@ export const AppProvider: React.FC<{ children: React.ReactNode; uid: string }> =
     setEventoPromocaoNivel(null);
   }, []);
 
-  const marcarStatusTopico = (
-    topicoId: string,
-    status: 'LIDO' | 'PRATICADO' | 'REVISADO' | 'DOMINADO' | 'NAO_AVALIADO'
-  ) => {
-    setTopicosEstudados((prev) => {
-      if (status === 'NAO_AVALIADO') {
-        const copia = { ...prev };
-        delete copia[topicoId];
-        return copia;
-      }
-      return {
-        ...prev,
-        [topicoId]: status,
-      };
-    });
+  // Desmarcar e marcar de novo não rende XP outra vez.
+  const creditarUmaVez = (pontos: number, descricao: string) => {
+    if (!historicoXP.some((h) => h.descricao === descricao)) adicionarXP(pontos, descricao, 'LICAO');
+  };
+
+  const registrarEstudoDeHoje = (id: string) => {
+    const data = obterDataChaveLocal();
+    setEstadoCronograma((prev) => ({
+      ...prev,
+      estudadosHoje: {
+        data,
+        ids: [...new Set([...(prev.estudadosHoje?.data === data ? prev.estudadosHoje?.ids ?? [] : []), id])],
+      },
+    }));
+  };
+
+  const alternarAulaLida = (aulaId: string, titulo: string) => {
+    const lidas = topicosDaAula(aulaId).map(idAulaLida).filter((id) => Object.hasOwn(topicosEstudados, id));
+    if (lidas.length) {
+      setTopicosEstudados((prev) => Object.fromEntries(Object.entries(prev).filter(([id]) => !lidas.includes(id))));
+      return;
+    }
+    setTopicosEstudados((prev) => ({ ...prev, [idAulaLida(aulaId)]: 'LIDO' }));
+    registrarEstudoDeHoje(idAulaLida(aulaId));
+    creditarUmaVez(40, `Aula concluída: ${titulo}`);
   };
 
   const calcularIndiceProntidaoReal = (
@@ -958,7 +975,10 @@ export const AppProvider: React.FC<{ children: React.ReactNode; uid: string }> =
       topicosPraticados,
       topicosRevisados,
       topicosDominados,
-    } = contarTopicosCumulativosEdital(idsTopicosEdital, topicosBase);
+    } = contarTopicosCumulativosEdital(
+      idsTopicosEdital,
+      progressoDoEdital(concursoAtivo, editalVerticalizado, topicosBase, progressoLeiSeca.artigosLidos).niveis
+    );
 
     const metricasReais = calcularMetricasReaisProntidao({
       tentativas: tentativasBase,
@@ -1157,15 +1177,21 @@ export const AppProvider: React.FC<{ children: React.ReactNode; uid: string }> =
 
     const historicoAntesMedalhas = [...registrosXPCriados].reverse().concat(historicoXP);
 
+    // O nível do tema sai do conjunto de respostas dadas nas questões da mesma aula.
+    const temaDe = (topicoId: string) => aulaDoTopico(topicoId)?.topicoId ?? topicoId;
+    const topicoDaQuestao = new Map(todasQuestoes.map((q) => [q.id, q.topicoId]));
+    entradas.forEach(({ questao }) => topicoDaQuestao.set(questao.id, questao.topicoId));
+    const temas = new Set(entradas.map(({ questao }) => temaDe(questao.topicoId)));
+    const respostas = new Map<string, boolean[]>();
+    for (const { questaoId, acertou } of tentativasConsolidadas) {
+      const topico = topicoDaQuestao.get(questaoId);
+      const tema = topico && temaDe(topico);
+      if (tema && temas.has(tema)) respostas.set(tema, [acertou, ...(respostas.get(tema) ?? [])]);
+    }
     const topicosAtualizados = { ...topicosEstudados };
-    entradas.forEach((entrada, index) => {
-      const tentativa = criadas[index];
-      const statusAtual = topicosAtualizados[entrada.questao.topicoId];
-      if (tentativa.acertou && entrada.confianca === 'ALTA') {
-        topicosAtualizados[entrada.questao.topicoId] = 'DOMINADO';
-      } else if (statusAtual !== 'DOMINADO') {
-        topicosAtualizados[entrada.questao.topicoId] = 'PRATICADO';
-      }
+    entradas.forEach(({ questao }) => {
+      const nivel = nivelPorDesempenho(respostas.get(temaDe(questao.topicoId)) ?? []);
+      if (nivel && topicosAtualizados[questao.topicoId] !== 'DOMINADO') topicosAtualizados[questao.topicoId] = nivel;
     });
 
     const mapaRevisao = new Map(itensRevisao.map((item) => [item.questaoId, item]));
@@ -1400,7 +1426,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode; uid: string }> =
     distribuicaoErros,
     disciplinaDesempenho,
     topicosEstudados,
-    horasEstudoEstimadas: Math.round((tentativas.reduce((acc, t) => acc + t.tempoSegundos, 0) / 3600 + Object.keys(topicosEstudados).length * 0.5) * 10) / 10,
+    horasEstudoEstimadas: Math.round((tentativas.reduce((acc, t) => acc + t.tempoSegundos, 0) / 3600 + Object.keys(topicosEstudados).filter((id) => id.startsWith('aula:')).length * 0.5) * 10) / 10,
   };
 
   const marcarAlteracaoBackup = () => {
@@ -1419,19 +1445,18 @@ export const AppProvider: React.FC<{ children: React.ReactNode; uid: string }> =
 
   // Vade Mecum de Lei Seca handlers
   const alternarArtigoLido = (artigoId: string, epigrafe?: string) => {
-    setProgressoLeiSeca((prev) => {
-      const jaLido = prev.artigosLidos.includes(artigoId);
-      if (!jaLido) {
-        adicionarXP(20, `Lei Seca concluída: ${epigrafe || artigoId}`, 'LICAO');
-        marcarAlteracaoBackup();
-      }
-      return {
-        ...prev,
-        artigosLidos: jaLido
-          ? prev.artigosLidos.filter((id) => id !== artigoId)
-          : [...prev.artigosLidos, artigoId],
-      };
-    });
+    const jaLido = progressoLeiSeca.artigosLidos.includes(artigoId);
+    if (!jaLido) {
+      creditarUmaVez(5, `Artigo lido: ${epigrafe || artigoId}`);
+      registrarEstudoDeHoje(artigoId);
+    }
+    setProgressoLeiSeca((prev) => ({
+      ...prev,
+      artigosLidos: jaLido
+        ? prev.artigosLidos.filter((id) => id !== artigoId)
+        : [...new Set([...prev.artigosLidos, artigoId])],
+    }));
+    marcarAlteracaoBackup();
   };
 
   const alternarArtigoFavorito = (artigoId: string) => {
@@ -1610,6 +1635,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode; uid: string }> =
         estadoCronograma,
         estadoTAF,
         editalVerticalizado,
+        areasLocais: lerAreasLocais(uid),
         exportadoEm: agoraIso,
       },
       null,
@@ -1668,6 +1694,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode; uid: string }> =
       setEstadoCronograma(dados.estadoCronograma);
       setEstadoTAF(dados.estadoTAF);
       setEditalVerticalizado(dados.editalVerticalizado);
+      gravarAreasLocais(uid, dados.areasLocais);
       setMetadadosBackup({
         ultimoBackupIso: new Date().toISOString(),
         alteracoesDesdeBackup: 0,
@@ -1744,7 +1771,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode; uid: string }> =
         itensRevisao,
         estatisticas,
         topicosEstudados,
-        marcarStatusTopico,
+        alternarAulaLida,
         questoesFavoritas,
         alternarFavorito,
         anotacoesQuestoes,
@@ -1837,6 +1864,8 @@ export const AppProvider: React.FC<{ children: React.ReactNode; uid: string }> =
         abrirTeoriaTopico,
         questoesPreset,
         setQuestoesPreset,
+        casoDiscursivoId,
+        abrirDiscursiva,
         abrirQuestoesComFiltro,
         leiSecaPreset,
         setLeiSecaPreset,

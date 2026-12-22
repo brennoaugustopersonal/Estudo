@@ -212,12 +212,11 @@ for (const d of CASOS_DISCURSIVOS) {
 const modulosTeoria = new Map(TEORIA_COMPLETA_DATA.map(m => [m.id, new Set(m.topicos.map(t => t.id))]));
 const disciplinasQuestoes = new Set(QUESTOES_DATA.map(q => q.disciplinaId));
 for (const c of CONCURSOS_DATA) {
-  const disc = (c as { disciplinas?: { id: string; nome: string; peso: number; questoesQtd: number; topicos: { id: string; nome: string; incidenciaHistorica: number; teoriaModuloId?: string; teoriaTopicoId?: string; questoesDisciplinaId?: string }[] }[] }).disciplinas || [];
+  const disc = (c as { disciplinas?: { id: string; nome: string; peso: number; questoesQtd: number; topicos: { id: string; nome: string; teoriaModuloId?: string; teoriaTopicoId?: string; questoesDisciplinaId?: string }[] }[] }).disciplinas || [];
   if (disc.length === 0) add('editais', 'sem-disciplinas', 'erro', c.id, c.nome);
   for (const d of disc) {
     if (d.topicos.length === 0) add('editais', 'disciplina-sem-topicos', 'erro', `${c.id}/${d.id}`, d.nome);
     for (const t of d.topicos) {
-      if (t.incidenciaHistorica < 0 || t.incidenciaHistorica > 100) add('editais', 'incidencia-fora-0-100', 'erro', `${c.id}/${t.id}`, String(t.incidenciaHistorica));
       if (t.teoriaModuloId && !modulosTeoria.has(t.teoriaModuloId)) add('editais', 'modulo-teoria-inexistente', 'erro', `${c.id}/${t.id}`, t.teoriaModuloId);
       if (t.teoriaModuloId && t.teoriaTopicoId && !modulosTeoria.get(t.teoriaModuloId)?.has(t.teoriaTopicoId)) add('editais', 'topico-teoria-inexistente', 'erro', `${c.id}/${t.id}`, `${t.teoriaModuloId}/${t.teoriaTopicoId}`);
       if (t.questoesDisciplinaId && !disciplinasQuestoes.has(t.questoesDisciplinaId)) add('editais', 'disciplina-questoes-inexistente', 'alerta', `${c.id}/${t.id}`, t.questoesDisciplinaId);

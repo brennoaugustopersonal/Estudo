@@ -1,3 +1,4 @@
+import { obterDataChaveLocal } from './engagementEngine';
 import {
   ItemRevisaoEspacada,
   Questao,
@@ -110,7 +111,7 @@ export function formatarDataIsoPtBr(dataIso: string): string {
 
 export function obterProximaDataRevisaoFormatada(
   itensRevisao: ItemRevisaoEspacada[],
-  hojeIso: string = new Date().toISOString().split('T')[0]
+  hojeIso: string = obterDataChaveLocal()
 ): string {
   if (!itensRevisao || itensRevisao.length === 0) {
     return 'Nenhuma agendada';

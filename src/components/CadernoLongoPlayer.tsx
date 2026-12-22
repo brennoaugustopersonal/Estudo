@@ -196,7 +196,7 @@ export const CadernoLongoPlayer: React.FC<CadernoLongoPlayerProps> = ({ cadernoI
             <div className="p-3.5 rounded-lg bg-slate-50 border border-slate-200">
               <span className="text-slate-500 block">Nota líquida</span>
               <strong className="text-2xl font-mono font-bold tabular-nums text-slate-900">
-                {resultado.pontosLiquidos.toFixed(1)} / {cadernoAtivo.questoes.length}
+                {resultado.pontosLiquidos.toLocaleString('pt-BR', { maximumFractionDigits: 1 })} / {cadernoAtivo.questoes.length}
               </strong>
             </div>
             <div className="p-3.5 rounded-lg bg-emerald-50 border border-emerald-200">
@@ -239,7 +239,7 @@ export const CadernoLongoPlayer: React.FC<CadernoLongoPlayerProps> = ({ cadernoI
                     <span className="text-[11px] text-slate-500 block">{bloco.descricao}</span>
                     <div className="flex items-center justify-between pt-1.5 font-mono tabular-nums">
                       <span className="font-bold text-slate-900">
-                        {bloco.pontosLiquidos.toFixed(1)}/{bloco.totalQuestoes} pts
+                        {bloco.pontosLiquidos.toLocaleString('pt-BR', { maximumFractionDigits: 1 })}/{bloco.totalQuestoes} pts
                       </span>
                       <span className={bloco.atingiuMinimo ? 'text-emerald-700 font-bold' : 'text-rose-700 font-bold'}>
                         {bloco.atingiuMinimo ? 'Mínimo atingido' : `Mínimo: ${bloco.notaMinimaBloco}`}

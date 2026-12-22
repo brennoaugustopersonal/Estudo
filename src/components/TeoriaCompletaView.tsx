@@ -3,6 +3,7 @@ import { TEORIA_COMPLETA_DATA, ModuloDisciplinaTeoria } from '../data/teoriaComp
 import { useApp } from '../context/AppContext';
 import { buscarTopicosTeoriaGlobal } from '../utils/studyAnalytics';
 import { topicosTeoriaDoEdital } from '../utils/editalLinks';
+import { aulaFoiLida } from '../utils/progressoEdital';
 import { rotuloRefLei } from '../utils/leiSecaAcervo';
 import { resolverTreinoDaAula, rotuloTreino } from '../utils/treinoAula';
 import { enriquecerTopicoTeoria } from '../utils/teoriaEnrichment';
@@ -40,7 +41,7 @@ export const TeoriaCompletaView: React.FC = () => {
   const {
     concursoAtivo,
     setAbaAtiva,
-    marcarStatusTopico,
+    alternarAulaLida,
     topicosEstudados,
     adicionarXP,
     todasQuestoes,
@@ -144,12 +145,7 @@ export const TeoriaCompletaView: React.FC = () => {
     return buscarTopicosTeoriaGlobal(TEORIA_COMPLETA_DATA, termoBusca);
   }, [buscandoGlobal, termoBusca]);
 
-  const statusTopico = topicosEstudados[topicoAtual.id] || 'NAO_INICIADO';
-
-  const handleMarcarComoEstudado = () => {
-    marcarStatusTopico(topicoAtual.id, 'DOMINADO');
-    adicionarXP(40, `Estudo Completo Dominado: ${topicoAtual.titulo}`, 'LICAO');
-  };
+  const concluida = aulaFoiLida(topicoAtual.id, topicosEstudados);
 
   const handleResponderMiniQuiz = (idxQuestao: number, idxOpcao: number, corretaIndex: number) => {
     const chave = `${topicoAtual.id}-${idxQuestao}`;
@@ -360,7 +356,7 @@ export const TeoriaCompletaView: React.FC = () => {
                 ) : (
                   resultadosBuscaGlobal.map(({ disciplinaId, disciplinaSigla, topico }, idx) => {
                     const ativo = topico.id === topicoAtual.id && disciplinaId === disciplinaAtual.id;
-                    const dominado = topicosEstudados[topico.id] === 'DOMINADO';
+                    const concluido = aulaFoiLida(topico.id, topicosEstudados);
 
                     return (
                       <button
@@ -377,7 +373,7 @@ export const TeoriaCompletaView: React.FC = () => {
                           <span className="text-[10px] font-mono text-indigo-700 font-semibold tabular-nums">
                             {disciplinaSigla} · {String(idx + 1).padStart(2, '0')}
                           </span>
-                          {dominado && <span className="text-[10px] text-emerald-700 font-bold">Dominado</span>}
+                          {concluido && <span className="text-[10px] text-emerald-700 font-bold">Concluída</span>}
                         </div>
                         <div className="font-bold leading-snug">{topico.titulo}</div>
                         <div className="text-[11px] text-slate-500 truncate mt-0.5 font-normal">
@@ -390,7 +386,7 @@ export const TeoriaCompletaView: React.FC = () => {
               ) : (
                 disciplinaAtual.topicos.map((topico, idx) => {
                   const ativo = topico.id === topicoAtual.id;
-                  const dominado = topicosEstudados[topico.id] === 'DOMINADO';
+                  const concluido = aulaFoiLida(topico.id, topicosEstudados);
 
                   return (
                     <button
@@ -411,7 +407,7 @@ export const TeoriaCompletaView: React.FC = () => {
                           {obterNotaTopico(topico.id) && (
                             <StickyNote className="w-3 h-3 text-amber-500" aria-label="Tópico com nota pessoal" />
                           )}
-                          {dominado && <span className="text-[10px] text-emerald-700 font-bold">Dominado</span>}
+                          {concluido && <span className="text-[10px] text-emerald-700 font-bold">Concluída</span>}
                         </div>
                       </div>
                       <div className="font-bold leading-snug">{topico.titulo}</div>
@@ -445,20 +441,19 @@ export const TeoriaCompletaView: React.FC = () => {
                 <span>{topicoAtual.secoesDoutrina.length} seções de aula</span>
               </div>
 
-              {statusTopico === 'DOMINADO' ? (
-                <span className="inline-flex items-center gap-1.5 text-xs text-emerald-700 font-semibold">
-                  <CheckCircle2 className="w-4 h-4" /> Tópico Dominado (+40 XP)
-                </span>
-              ) : (
-                <button
-                  type="button"
-                  onClick={handleMarcarComoEstudado}
-                  className="px-3 py-1.5 text-xs font-semibold text-slate-800 bg-slate-100 hover:bg-slate-200 border border-slate-300 rounded-lg transition-colors inline-flex items-center gap-1.5 cursor-pointer"
-                >
-                  <BookmarkCheck className="w-3.5 h-3.5 text-emerald-600" />
-                  <span>Marcar como Dominado (+40 XP)</span>
-                </button>
-              )}
+              <button
+                type="button"
+                aria-pressed={concluida}
+                onClick={() => alternarAulaLida(topicoAtual.id, topicoAtual.titulo)}
+                className={`px-3 py-1.5 text-xs font-semibold border rounded-lg transition-colors inline-flex items-center gap-1.5 cursor-pointer ${
+                  concluida
+                    ? 'text-emerald-800 bg-emerald-50 border-emerald-200'
+                    : 'text-slate-800 bg-slate-100 hover:bg-slate-200 border-slate-300'
+                }`}
+              >
+                {concluida ? <CheckCircle2 className="w-3.5 h-3.5" /> : <BookmarkCheck className="w-3.5 h-3.5 text-emerald-600" />}
+                <span>{concluida ? 'Aula concluída' : 'Concluir aula (+40 XP)'}</span>
+              </button>
             </div>
 
             {/* Didática em 3 Camadas */}
@@ -575,7 +570,7 @@ export const TeoriaCompletaView: React.FC = () => {
                   href={`#secao-aula-${i}`}
                   className="inline-block py-1 text-indigo-700 hover:underline font-medium"
                 >
-                  {sec.titulo}
+                  {i + 1}. {sec.titulo}
                 </a>
               ))}
               {esquemasModulo && (
@@ -662,7 +657,7 @@ export const TeoriaCompletaView: React.FC = () => {
                   className={`space-y-2.5 scroll-mt-24 transition-colors ${estiloCor.classeSecao}`}
                 >
                   <div className="flex flex-wrap items-start justify-between gap-2">
-                    <h3 className="text-base font-bold text-slate-900 leading-snug">{secao.titulo}</h3>
+                    <h3 className="text-base font-bold text-slate-900 leading-snug">{idx + 1}. {secao.titulo}</h3>
                     <div
                       className="inline-flex items-center gap-1 bg-slate-100 dark:bg-zinc-900 px-1.5 py-1 rounded-lg border border-slate-200 dark:border-zinc-700 shrink-0"
                       aria-label="Marca-texto da seção"

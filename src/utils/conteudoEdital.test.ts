@@ -26,13 +26,16 @@ import {
 import { leiDoAcervo } from './leiSecaAcervo';
 import { enriquecerTopicoTeoria } from './teoriaEnrichment';
 
+// Medicina legal, direito civil e outras do delegado só têm questões oficiais.
+const TREINO = [...QUESTOES_DATA, ...BANCO_PROVAS.questoes];
+
 const conferirLeis = ({ leis }: { leis: RefLei[] }) => {
   for (const ref of leis) assert.ok(leiDoAcervo(ref.id), ref.id);
 };
 
 test('cada filtro do edital encontra treino na carreira e o primeiro erro entra no domínio e na prioridade', () => {
   for (const concurso of CONCURSOS_DATA) {
-    const indice = indexarTreinoEdital(concurso.id, QUESTOES_DATA);
+    const indice = indexarTreinoEdital(concurso.id, TREINO);
     const aulas = topicosTeoriaDoEdital(concurso);
     assert.ok(aulas.size > 0, concurso.id);
     for (const disciplina of concurso.disciplinas) {
@@ -42,7 +45,7 @@ test('cada filtro do edital encontra treino na carreira e o primeiro erro entra 
         conferirLeis(links);
         const treino = resolverTreinoEdital(indice, topico.id, links.questoesDisciplinaId, links.teoriaTopicoId);
         assert.ok(treino, `${concurso.id}/${topico.id}`);
-        const questao = QUESTOES_DATA.find((q) => q.concursoAlvo.includes(concurso.id)
+        const questao = TREINO.find((q) => q.concursoAlvo.includes(concurso.id)
           && (treino.topicosIds ? treino.topicosIds.includes(q.topicoId) : q.disciplinaId === treino.disciplinaId));
         assert.ok(questao, topico.id);
         if (topico.id === 'prf-geo-fronteiras') {

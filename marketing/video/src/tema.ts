@@ -43,7 +43,7 @@ export const CLAMP = { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' } as 
 // Números verificados na base do app (scripts/auditoria-conteudo.ts)
 export const NUMEROS = {
   questoes: 16287,
-  carreiras: 149,
+  carreiras: 151,
   topicosTeoria: 203,
   discursivas: 182,
   flashcards: 1047,

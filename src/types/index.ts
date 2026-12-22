@@ -62,6 +62,8 @@ export type ConcursoId =
   | 'policia-penal'
   | 'pf-agente'
   | 'pcto-investigador'
+  | 'pc-agente'
+  | 'pc-delegado'
   | 'detran-sutran'
   | 'tec-enfermagem-imperatriz'
   | 'esa-sargento'
@@ -83,17 +85,14 @@ export interface Concurso {
   cargo: string;
   banca: string;
   bancaId: BancaId;
-  anoReferencia: number;
-  statusEdital:
-    | 'Vigente / Oficial'
-    | 'Histórico Oficial'
-    | 'Histórico Oficial (Edital nº 001/2019)'
-    | 'Previsto / Termo de Referência';
+  /** Ano do edital em que o perfil se apoia, quando há um edital identificado. */
+  anoReferencia?: number;
   linkEdital: string;
   linkPaginaOficial: string;
-  totalVagas: string;
+  /** Só o que consta do edital de referência; sem fonte conferida, fica ausente. */
+  totalVagas?: string;
   escolaridade: string;
-  remuneracao: string;
+  remuneracao?: string;
   formatoProva:
     | 'Múltipla Escolha (A, B, C, D, E)'
     | 'Certo / Errado com Penalidade'
@@ -115,7 +114,6 @@ export interface Concurso {
   categoria?: CategoriaCarreira;
   subcategoria?: string;
   destaque?: boolean;
-  avisoReferencia?: string;
   observacaoEdital?: string;
 }
 
@@ -131,11 +129,6 @@ export interface TopicoEdital {
   id: string;
   nome: string;
   subitens: string[];
-  incidenciaHistorica: number; // Porcentagem de questões na amostra real
-  prioridadeEstudo: 'Alta' | 'Média' | 'Baixa';
-  projecaoCobranca: 'Muito Alta' | 'Alta' | 'Moderada';
-  grauConfianca: 'Alto (amostra robusta)' | 'Médio (amostra parcial)' | 'Baixo (poucas ocorrências)';
-  justificativaPrioridade: string;
   teoriaModuloId?: string;
   teoriaTopicoId?: string;
   questoesDisciplinaId?: string;

@@ -2,6 +2,8 @@ import React, { useState, useEffect, useMemo, useRef, useLayoutEffect } from 're
 import { useApp } from '../context/AppContext';
 import { CONCURSOS_DATA } from '../data/concursos';
 import { CASOS_DISCURSIVOS, ProvaDiscursivaCaso } from '../data/discursivas';
+import { casoPorId, casosDaCarreira } from '../utils/casosDiscursivos';
+import { chaveAluno } from '../utils/studentStorage';
 import {
   avaliarDiscursivaOffline,
   correcaoAtual,
@@ -32,13 +34,35 @@ import {
 } from 'lucide-react';
 
 export const DiscursivaView: React.FC = () => {
-  const { concursoAtivo } = useApp();
-  return <LaboratorioDiscursiva key={concursoAtivo.id} />;
+  const { concursoAtivo, casoDiscursivoId } = useApp();
+  return <LaboratorioDiscursiva key={`${concursoAtivo.id}:${casoDiscursivoId ?? ''}`} />;
 };
+
+const pontos = (n: number) => n.toLocaleString('pt-BR', { maximumFractionDigits: 1 });
+
+interface Rascunhos {
+  ultimo?: string;
+  textos: Record<string, string>;
+}
+
+function lerRascunhos(chave: string): Rascunhos {
+  try {
+    const salvo = JSON.parse(localStorage.getItem(chave) ?? 'null');
+    if (!salvo || typeof salvo.textos !== 'object' || !salvo.textos) return { textos: {} };
+    const textos = Object.fromEntries(
+      Object.entries(salvo.textos).filter((par): par is [string, string] => typeof par[1] === 'string')
+    );
+    return { ultimo: typeof salvo.ultimo === 'string' ? salvo.ultimo : undefined, textos };
+  } catch {
+    return { textos: {} };
+  }
+}
 
 const LaboratorioDiscursiva: React.FC = () => {
   const {
+    uid,
     concursoAtivo,
+    casoDiscursivoId,
     adicionarXP,
     historicoXP,
     historicoDiscursivas,
@@ -47,17 +71,27 @@ const LaboratorioDiscursiva: React.FC = () => {
   } = useApp();
 
   const [mostrarTodasCarreiras, setMostrarTodasCarreiras] = useState(false);
+  const { proprios, proximos } = useMemo(() => casosDaCarreira(concursoAtivo), [concursoAtivo]);
   const daCarreira = useMemo(() => {
-    const casos = CASOS_DISCURSIVOS.filter(c => c.concursoId === concursoAtivo.id);
+    const casos = [...proprios, ...proximos];
     return casos.length ? casos : CASOS_DISCURSIVOS;
-  }, [concursoAtivo.id]);
-  const casosDisponiveis = mostrarTodasCarreiras ? CASOS_DISCURSIVOS : daCarreira;
-  const [casoId, setCasoId] = useState(daCarreira[0].id);
-  const casoAtual = casosDisponiveis.find(c => c.id === casoId) ?? casosDisponiveis[0];
+  }, [proprios, proximos]);
+  const chaveRascunhos = chaveAluno(uid, 'rascunhos');
+  const rascunhos = useRef<Rascunhos | null>(null);
+  rascunhos.current ??= lerRascunhos(chaveRascunhos);
+  const [casoId, setCasoId] = useState(() => {
+    const pedido = casoDiscursivoId && casoPorId(casoDiscursivoId)?.id;
+    const ultimo = daCarreira.find((c) => c.id === rascunhos.current?.ultimo)?.id;
+    return pedido || ultimo || daCarreira[0].id;
+  });
+  const casoAtual = casoPorId(casoId) ?? daCarreira[0];
+  const outros = mostrarTodasCarreiras || !daCarreira.some((c) => c.id === casoAtual.id)
+    ? CASOS_DISCURSIVOS.filter((c) => !daCarreira.some((d) => d.id === c.id))
+    : [];
   const concursoCaso = CONCURSOS_DATA.find(c => c.id === casoAtual.concursoId)!;
   const faixa = faixaLinhasDiscursiva(casoAtual);
 
-  const [textoRedacao, setTextoRedacao] = useState('');
+  const [textoRedacao, setTextoRedacao] = useState(() => rascunhos.current?.textos[casoId] ?? '');
   const [espelhoAberto, setEspelhoAberto] = useState(false);
   const [esqueletoAberto, setEsqueletoAberto] = useState(false);
   const [confirmandoEsqueleto, setConfirmandoEsqueleto] = useState(false);
@@ -84,9 +118,22 @@ const LaboratorioDiscursiva: React.FC = () => {
     setErroIA(null);
   };
 
-  const editarTexto = (texto: string) => {
+  const guardarRascunho = (id: string, texto: string) => {
+    const { textos } = rascunhos.current!;
+    if (texto.trim()) textos[id] = texto;
+    else delete textos[id];
+    rascunhos.current = { ultimo: id, textos };
+    try {
+      localStorage.setItem(chaveRascunhos, JSON.stringify(rascunhos.current));
+    } catch {
+      // Sem espaço no aparelho: o texto continua na tela.
+    }
+  };
+
+  const editarTexto = (texto: string, id = casoAtual.id) => {
     cancelarIA();
     setTextoRedacao(texto);
+    guardarRascunho(id, texto);
     setAvaliacaoOffline(null);
     setAvaliacaoIA(undefined);
     setCasoFinalizado(false);
@@ -96,7 +143,7 @@ const LaboratorioDiscursiva: React.FC = () => {
     if (caso.id === casoAtual.id && !registro) return;
     setCasoId(caso.id);
     setRegistroSalvoId(registro?.id);
-    editarTexto(registro?.texto ?? '');
+    editarTexto(registro?.texto ?? rascunhos.current?.textos[caso.id] ?? '', caso.id);
     setEspelhoAberto(false);
     setEsqueletoAberto(false);
     setTempoRestanteSegundos(3600);
@@ -106,13 +153,6 @@ const LaboratorioDiscursiva: React.FC = () => {
       setAvaliacaoOffline(offline);
       setAvaliacaoIA(ia);
     }
-  };
-
-  const alternarFiltro = () => {
-    if (mostrarTodasCarreiras && !daCarreira.some(c => c.id === casoAtual.id)) {
-      abrirCaso(daCarreira[0]);
-    }
-    setMostrarTodasCarreiras(!mostrarTodasCarreiras);
   };
 
   // Timer loop
@@ -221,14 +261,14 @@ const LaboratorioDiscursiva: React.FC = () => {
       const data = await resp.json();
       if (!correcaoAtual(casoAtual, textoRedacao, offline, controle.signal)) return;
       if (!resp.ok || !parecerValido(data.avaliacao, pesoTotalMaximo)) {
-        setErroIA(typeof data.error === 'string' ? data.error : 'Parecer indisponível. Confira o diagnóstico offline.');
+        setErroIA(typeof data.error === 'string' ? data.error : 'Parecer indisponível. Confira a correção automática.');
         return;
       }
       setAvaliacaoIA(data.avaliacao);
       salvar(offline, data.avaliacao);
     } catch {
       if (!controle.signal.aborted) {
-        setErroIA('Não foi possível obter o parecer da IA. Confira o diagnóstico offline.');
+        setErroIA('Não foi possível obter o parecer da IA. Confira a correção automática.');
       }
     } finally {
       if (!controle.signal.aborted) {
@@ -249,10 +289,10 @@ const LaboratorioDiscursiva: React.FC = () => {
   };
 
   const handleCarregarDoHistorico = (item: RegistroDiscursivaSalva) => {
-    const caso = CASOS_DISCURSIVOS.find(c => c.id === item.casoId);
+    const caso = casoPorId(item.casoId);
     if (!caso) return;
-    if (!daCarreira.some(c => c.id === caso.id)) setMostrarTodasCarreiras(true);
     abrirCaso(caso, item);
+    window.scrollTo({ top: 0 });
   };
 
   const minutos = Math.floor(tempoRestanteSegundos / 60);
@@ -260,52 +300,52 @@ const LaboratorioDiscursiva: React.FC = () => {
 
   return (
     <div className="space-y-6">
-      {/* Header */}
-      <div className="border-b border-slate-200 pb-4 flex flex-col md:flex-row md:items-end justify-between gap-3 dark:border-[#1b1b22]">
-        <div>
-          <div className="flex flex-wrap items-center gap-2 text-xs text-slate-500 mb-1 dark:text-[#9898a6]">
-            <span>Prova Discursiva & Corretor Ativo</span>
-            <span aria-hidden="true">·</span>
-            <span>Motor Offline Instantâneo + Avaliação Profunda IA Opcional</span>
-            <span aria-hidden="true">·</span>
-            <span className="font-semibold text-slate-700 dark:text-[#cfcfd8]">{concursoCaso.sigla}</span>
-          </div>
-          <h1 className="text-2xl font-bold tracking-tight text-slate-900 dark:text-[#e6e6eb]">
-            Laboratório de Redação & Corretor de Discursivas
-          </h1>
-        </div>
-
-        <button
-          type="button"
-          onClick={alternarFiltro}
-          className="px-3 py-1.5 text-xs font-semibold text-slate-700 bg-white border border-slate-300 hover:bg-slate-50 rounded-lg cursor-pointer self-start md:self-auto dark:text-[#cfcfd8] dark:bg-[#0b0b0f] dark:border-[#23232c] dark:hover:bg-[#15151d]"
-        >
-          {mostrarTodasCarreiras
-            ? `Filtrar temas de ${concursoAtivo.sigla}`
-            : `Ver todos os ${CASOS_DISCURSIVOS.length} casos (${new Set(CASOS_DISCURSIVOS.map((c) => c.concursoId)).size} carreiras)`}
-        </button>
+      <div className="border-b border-slate-200 pb-4 space-y-1">
+        <h1 className="text-2xl font-bold tracking-tight text-slate-900">Discursivas</h1>
+        <p className="text-sm text-slate-600">
+          Escreva a resposta, corrija na hora e compare com o padrão esperado. O rascunho fica salvo neste aparelho.
+        </p>
       </div>
 
-      {/* Seletor de Temas de Casos Práticos */}
-      <div className="flex flex-wrap items-center gap-2">
-        <span className="text-xs font-semibold text-slate-700 mr-1 flex items-center gap-1.5 dark:text-[#cfcfd8]">
-          <BookOpen className="w-3.5 h-3.5" /> Caso Prático ({casosDisponiveis.length}):
-        </span>
-        {casosDisponiveis.map((caso, idx) => (
-          <button
-            key={caso.id}
-            type="button"
-            onClick={() => abrirCaso(caso)}
-            aria-pressed={caso.id === casoAtual.id}
-            className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-colors cursor-pointer ${
-              caso.id === casoAtual.id
-                ? 'bg-orange-600 text-white shadow-xs'
-                : 'bg-white border border-slate-200 text-slate-700 hover:bg-slate-50 dark:bg-[#0b0b0f] dark:border-[#1b1b22] dark:text-[#cfcfd8] dark:hover:bg-[#15151d]'
-            }`}
+      <div className="flex flex-col sm:flex-row sm:items-end gap-3">
+        <label className="flex-1 min-w-0 space-y-1.5">
+          <span className="block text-xs font-semibold text-slate-700">Caso</span>
+          <select
+            value={casoAtual.id}
+            onChange={(e) => {
+              const caso = casoPorId(e.target.value);
+              if (caso) abrirCaso(caso);
+            }}
+            className="w-full min-h-11 px-3 rounded-lg border border-slate-300 bg-white text-sm text-slate-900"
           >
-            Tema {idx + 1}: {caso.titulo.length > 36 ? `${caso.titulo.substring(0, 36)}...` : caso.titulo}
-          </button>
-        ))}
+            {proprios.length > 0 && (
+              <optgroup label={`Do seu concurso (${proprios.length})`}>
+                {proprios.map((caso) => <option key={caso.id} value={caso.id}>{caso.titulo}</option>)}
+              </optgroup>
+            )}
+            {proximos.length > 0 && (
+              <optgroup label={`De carreiras próximas (${proximos.length})`}>
+                {proximos.map((caso) => <option key={caso.id} value={caso.id}>{caso.titulo}</option>)}
+              </optgroup>
+            )}
+            {outros.length > 0 && (
+              <optgroup label={`Outras carreiras (${outros.length})`}>
+                {outros.map((caso) => <option key={caso.id} value={caso.id}>{caso.titulo}</option>)}
+              </optgroup>
+            )}
+          </select>
+        </label>
+        {daCarreira.length < CASOS_DISCURSIVOS.length && (
+          <label className="inline-flex items-center gap-2 min-h-11 text-sm text-slate-700 cursor-pointer">
+            <input
+              type="checkbox"
+              checked={mostrarTodasCarreiras}
+              onChange={(e) => setMostrarTodasCarreiras(e.target.checked)}
+              className="size-4 accent-orange-600"
+            />
+            Incluir outras carreiras
+          </label>
+        )}
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 items-start">
@@ -315,19 +355,19 @@ const LaboratorioDiscursiva: React.FC = () => {
             <div className="flex items-center justify-between text-xs">
               <span className="font-semibold text-orange-700 dark:text-[#f97316]">Estudo de caso</span>
               <span className="text-slate-500 font-mono tabular-nums dark:text-[#9898a6]">
-                Pontuação Máxima: {pesoTotalMaximo}.0 pts
+                Vale {pesoTotalMaximo} pontos
               </span>
             </div>
 
             <h3 className="font-bold text-slate-900 text-base dark:text-[#e6e6eb]">{casoAtual.titulo}</h3>
 
             <div className="bg-slate-50 p-4 rounded-lg border border-slate-200 text-xs text-slate-800 leading-relaxed font-serif dark:bg-[#101016] dark:border-[#1b1b22] dark:text-[#dcdce4]">
-              <strong className="font-sans text-slate-900 block mb-1 dark:text-[#e6e6eb]">Situação Hipotética Fática:</strong>
+              <strong className="font-sans text-slate-900 block mb-1 dark:text-[#e6e6eb]">Situação</strong>
               {casoAtual.contextoCasoPratico}
             </div>
 
             <div className="bg-orange-700 text-white p-4 rounded-lg text-xs space-y-1.5">
-              <strong className="text-amber-100 block font-semibold">Comando da Prova:</strong>
+              <strong className="text-amber-100 block font-semibold">Comando</strong>
               <p className="whitespace-pre-line leading-relaxed text-white font-sans">
                 {casoAtual.perguntaComando}
               </p>
@@ -350,13 +390,13 @@ const LaboratorioDiscursiva: React.FC = () => {
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div className="flex items-center gap-2 text-xs font-bold text-slate-900 dark:text-[#e6e6eb]">
                 <BookOpen className="w-4 h-4 text-orange-600 dark:text-[#f97316]" />
-                Esqueleto Guiado por Parágrafo + Banco de Conectivos
+                Roteiro da resposta
               </div>
               <div className="flex items-center gap-2">
                 {confirmandoEsqueleto ? (
                   <>
                     <span className="text-[11px] text-amber-700 dark:text-amber-300 font-medium">
-                      Substituir rascunho atual?
+                      Trocar o rascunho atual?
                     </span>
                     <button
                       type="button"
@@ -388,7 +428,7 @@ const LaboratorioDiscursiva: React.FC = () => {
                     }}
                     className="px-2.5 py-1 text-[11px] font-semibold rounded-lg bg-orange-600 text-white hover:bg-orange-700 transition-colors cursor-pointer"
                   >
-                    Inserir Estrutura Base
+                    Usar roteiro
                   </button>
                 )}
                 <button
@@ -396,7 +436,7 @@ const LaboratorioDiscursiva: React.FC = () => {
                   onClick={() => setEsqueletoAberto((prev) => !prev)}
                   className="px-2.5 py-1 text-[11px] font-semibold rounded-lg border border-slate-200 dark:border-[#23232c] text-slate-700 dark:text-[#cfcfd8] hover:bg-slate-50 dark:hover:bg-[#14141c] cursor-pointer"
                 >
-                  {esqueletoAberto ? 'Ocultar Guia' : 'Abrir Guia'}
+                  {esqueletoAberto ? 'Fechar' : 'Ver roteiro'}
                 </button>
               </div>
             </div>
@@ -412,7 +452,7 @@ const LaboratorioDiscursiva: React.FC = () => {
                       <div className="flex items-center justify-between gap-2">
                         <span className="font-bold text-slate-900 dark:text-[#e6e6eb]">{p.titulo}</span>
                         <span className="text-[10px] font-mono text-orange-700 dark:text-[#facc15]">
-                          {faixa.max < 30 ? `Total de ${faixa.descricao}` : p.linhasSugeridas}
+                          {p.linhasSugeridas}
                         </span>
                       </div>
                       <p className="text-[11px] text-slate-600 dark:text-[#9898a6] leading-relaxed">
@@ -424,7 +464,7 @@ const LaboratorioDiscursiva: React.FC = () => {
 
                 <div className="space-y-2">
                   <span className="text-[11px] font-semibold text-slate-600 dark:text-[#9898a6] block">
-                    Clique em um conectivo para inserir no seu texto:
+                    Toque em um conectivo para inserir no texto:
                   </span>
                   <div className="flex flex-wrap gap-1.5">
                     {esqueletoGuiado.conectivos.flatMap((g) => g.conectivos).map((con) => (
@@ -452,7 +492,7 @@ const LaboratorioDiscursiva: React.FC = () => {
             <div className="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-slate-100 text-xs text-slate-500 dark:border-[#1b1b22] dark:text-[#9898a6]">
               <div className="flex flex-wrap items-center gap-2">
                 <span className="font-semibold text-slate-800 flex items-center gap-1.5 dark:text-[#dcdce4]">
-                  <PenTool className="w-3.5 h-3.5" /> Folha Definitiva
+                  <PenTool className="w-3.5 h-3.5" /> Sua resposta
                 </span>
                 <span aria-hidden="true">·</span>
                 <span className="tabular-nums font-mono text-slate-700 dark:text-[#cfcfd8]">
@@ -526,7 +566,7 @@ const LaboratorioDiscursiva: React.FC = () => {
                   className="px-4 py-2 text-xs font-bold text-white bg-orange-600 hover:bg-orange-700 disabled:opacity-40 rounded-lg transition-colors inline-flex items-center gap-1.5 cursor-pointer"
                 >
                   <FileCheck2 className="w-3.5 h-3.5" />
-                  <span>Corrigir Agora (Offline)</span>
+                  <span>Corrigir</span>
                 </button>
 
                 <button
@@ -540,7 +580,7 @@ const LaboratorioDiscursiva: React.FC = () => {
                   ) : (
                     <Sparkles className="w-3.5 h-3.5" />
                   )}
-                  <span>{carregandoIA ? 'Avaliando com IA...' : 'Avaliação Profunda IA'}</span>
+                  <span>{carregandoIA ? 'Avaliando com IA...' : 'Corrigir com IA'}</span>
                 </button>
               </div>
 
@@ -550,7 +590,7 @@ const LaboratorioDiscursiva: React.FC = () => {
                 className="px-3 py-2 text-xs font-semibold text-slate-700 bg-white border border-slate-300 hover:bg-slate-50 rounded-lg transition-colors inline-flex items-center gap-1.5 cursor-pointer dark:text-[#cfcfd8] dark:bg-[#0b0b0f] dark:border-[#23232c] dark:hover:bg-[#15151d]"
               >
                 <Eye className="w-3.5 h-3.5" />
-                <span>{espelhoAberto ? 'Ocultar Espelho' : 'Ver Espelho'}</span>
+                <span>{espelhoAberto ? 'Fechar padrão' : 'Ver padrão de resposta'}</span>
               </button>
             </div>
 
@@ -559,7 +599,7 @@ const LaboratorioDiscursiva: React.FC = () => {
                 role="alert"
                 className="p-3 bg-amber-50 border border-amber-200 rounded-lg text-xs text-amber-900 leading-relaxed dark:bg-amber-400/10 dark:border-amber-400/35 dark:text-[#facc15]"
               >
-                <strong>Aviso da Avaliação IA: </strong>
+                <strong>Correção com IA: </strong>
                 {erroIA}
               </div>
             )}
@@ -574,7 +614,7 @@ const LaboratorioDiscursiva: React.FC = () => {
               <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-100 dark:border-[#1b1b22]">
                 <div>
                   <span className="text-[11px] font-semibold text-orange-700 uppercase tracking-wider block dark:text-[#f97316]">
-                    Corretor Determinístico 100% Offline
+                    Correção automática
                   </span>
                   <h3 className="font-bold text-slate-900 text-sm dark:text-[#e6e6eb]">
                     Cobertura de termos e estrutura do texto
@@ -582,10 +622,10 @@ const LaboratorioDiscursiva: React.FC = () => {
                 </div>
                 <div className="text-right">
                   <span className="text-[10px] text-slate-500 uppercase font-mono block dark:text-[#9898a6]">
-                    Estimativa offline
+                    Estimativa
                   </span>
                   <span className="text-xl font-bold font-mono tabular-nums text-slate-900 dark:text-[#e6e6eb]">
-                    {avaliacaoOffline.notaLiquidaCebraspeEstimada.toFixed(1)} / {pesoTotalMaximo}.0
+                    {pontos(avaliacaoOffline.notaLiquidaCebraspeEstimada)} / {pesoTotalMaximo}
                   </span>
                 </div>
               </div>
@@ -594,7 +634,7 @@ const LaboratorioDiscursiva: React.FC = () => {
                 <div>
                   <span className="text-[10px] text-slate-500 block dark:text-[#9898a6]">Grade estimada</span>
                   <strong className="font-mono tabular-nums text-slate-900 dark:text-[#e6e6eb]">
-                    {avaliacaoOffline.notaConteudoEstimada.toFixed(1)} pts
+                    {pontos(avaliacaoOffline.notaConteudoEstimada)} pts
                   </strong>
                 </div>
                 <div>
@@ -604,7 +644,7 @@ const LaboratorioDiscursiva: React.FC = () => {
                   </strong>
                 </div>
                 <div>
-                  <span className="text-[10px] text-slate-500 block dark:text-[#9898a6]">Conectivos Coesivos</span>
+                  <span className="text-[10px] text-slate-500 block dark:text-[#9898a6]">Conectivos</span>
                   <strong className="font-mono tabular-nums text-orange-700 dark:text-[#f97316]">
                     {avaliacaoOffline.conectivosEncontrados.length}
                   </strong>
@@ -616,7 +656,7 @@ const LaboratorioDiscursiva: React.FC = () => {
               {/* Alertas Linguísticos e Estruturais */}
               {avaliacaoOffline.alertasLinguisticos.length > 0 && (
                 <div className="p-3 bg-amber-50/70 border border-amber-200 rounded-lg text-xs space-y-1 dark:bg-amber-400/10 dark:border-amber-400/35">
-                  <strong className="text-amber-950 block dark:text-[#facc15]">Pontos de Atenção Estrutural:</strong>
+                  <strong className="text-amber-950 block dark:text-[#facc15]">Pontos de atenção</strong>
                   <ul className="list-disc pl-4 space-y-0.5 text-amber-900 text-[11px] dark:text-[#facc15]">
                     {avaliacaoOffline.alertasLinguisticos.map((alerta, i) => (
                       <li key={i}>{alerta}</li>
@@ -634,7 +674,7 @@ const LaboratorioDiscursiva: React.FC = () => {
                   >
                     <div className="flex items-center justify-between gap-2">
                       <span className="font-semibold text-slate-900 dark:text-[#e6e6eb]">
-                        Quesito #{diag.criterioIndex + 1}: {diag.criterio}
+                        {diag.criterioIndex + 1}. {diag.criterio}
                       </span>
                       <span
                         className={`font-mono font-bold text-[11px] shrink-0 ${
@@ -646,11 +686,11 @@ const LaboratorioDiscursiva: React.FC = () => {
                         }`}
                       >
                         {diag.status === 'COBERTO'
-                          ? '● COBERTO'
+                          ? 'Coberto'
                           : diag.status === 'PARCIAL'
-                          ? '▲ PARCIAL'
-                          : '■ AUSENTE'}{' '}
-                        ({diag.notaSugerida.toFixed(1)}/{diag.pesoMaximo})
+                          ? 'Parcial'
+                          : 'Ausente'}{' '}
+                        ({pontos(diag.notaSugerida)}/{diag.pesoMaximo})
                       </span>
                     </div>
                     <p className="text-[11px] text-slate-600 dark:text-[#b4b4c2]">{diag.feedback}</p>
@@ -679,13 +719,13 @@ const LaboratorioDiscursiva: React.FC = () => {
                   Parecer sugerido pela IA
                 </span>
                 <span className="font-mono font-bold text-base text-orange-900 tabular-nums dark:text-[#f97316]">
-                  {avaliacaoIA.notaFinalSugerida.toFixed(1)} / {pesoTotalMaximo}.0
+                  {pontos(avaliacaoIA.notaFinalSugerida)} / {pesoTotalMaximo}
                 </span>
               </div>
               <p className="text-slate-700 leading-relaxed dark:text-[#cfcfd8]">{avaliacaoIA.parecerExaminador}</p>
               {avaliacaoIA.pontosFortes.length > 0 && (
                 <div>
-                  <strong className="text-emerald-800 block mb-0.5 dark:text-emerald-300">Pontos Fortes:</strong>
+                  <strong className="text-emerald-800 block mb-0.5 dark:text-emerald-300">Pontos fortes</strong>
                   <ul className="list-disc pl-4 space-y-0.5 text-slate-700 dark:text-[#cfcfd8]">
                     {avaliacaoIA.pontosFortes.map((p, i) => (
                       <li key={i}>{p}</li>
@@ -695,7 +735,7 @@ const LaboratorioDiscursiva: React.FC = () => {
               )}
               {avaliacaoIA.lacunasConteudo.length > 0 && (
                 <div>
-                  <strong className="text-rose-800 block mb-0.5 dark:text-rose-300">Lacunas de Conteúdo:</strong>
+                  <strong className="text-rose-800 block mb-0.5 dark:text-rose-300">O que faltou</strong>
                   <ul className="list-disc pl-4 space-y-0.5 text-slate-700 dark:text-[#cfcfd8]">
                     {avaliacaoIA.lacunasConteudo.map((l, i) => (
                       <li key={i}>{l}</li>
@@ -705,7 +745,7 @@ const LaboratorioDiscursiva: React.FC = () => {
               )}
               {avaliacaoIA.sugestoesReescrita.length > 0 && (
                 <div>
-                  <strong className="text-orange-800 block mb-0.5 dark:text-[#f97316]">Sugestões de Reescrita:</strong>
+                  <strong className="text-orange-800 block mb-0.5 dark:text-[#f97316]">Como reescrever</strong>
                   <ul className="list-disc pl-4 space-y-0.5 text-slate-700 dark:text-[#cfcfd8]">
                     {avaliacaoIA.sugestoesReescrita.map((s, i) => (
                       <li key={i}>{s}</li>
@@ -728,9 +768,9 @@ const LaboratorioDiscursiva: React.FC = () => {
                 </p>
               </div>
               <div className="text-right">
-                <span className="text-[10px] text-slate-500 uppercase font-mono block dark:text-[#9898a6]">Nota Grade</span>
+                <span className="text-[10px] text-slate-500 uppercase font-mono block dark:text-[#9898a6]">Nota</span>
                 <span className="text-lg font-bold font-mono tabular-nums text-slate-900 dark:text-[#e6e6eb]">
-                  {notaTotalObtida.toFixed(1)} / {pesoTotalMaximo}.0
+                  {pontos(notaTotalObtida)} / {pesoTotalMaximo}
                 </span>
               </div>
             </div>
@@ -747,12 +787,12 @@ const LaboratorioDiscursiva: React.FC = () => {
                     <div className="flex items-start justify-between gap-2">
                       <div>
                         <strong className="text-slate-900 block font-semibold dark:text-[#e6e6eb]">
-                          Quesito #{idx + 1}: {crit.criterio}
+                          {idx + 1}. {crit.criterio}
                         </strong>
                         <span className="text-slate-600 text-[11px] block dark:text-[#b4b4c2]">{crit.descricao}</span>
                       </div>
                       <span className="font-bold text-slate-800 font-mono tabular-nums shrink-0 dark:text-[#dcdce4]">
-                        {notaAtual.toFixed(1)}/{crit.pesoMaximo}.0
+                        {pontos(notaAtual)}/{crit.pesoMaximo}
                       </span>
                     </div>
                     <div className="flex items-center justify-end gap-1.5">
@@ -778,7 +818,7 @@ const LaboratorioDiscursiva: React.FC = () => {
                             : 'bg-white border border-slate-200 text-slate-600 dark:bg-[#0b0b0f] dark:border-[#1b1b22] dark:text-[#b4b4c2]'
                         }`}
                       >
-                        {metade.toFixed(1)}
+                        {pontos(metade)}
                       </button>
                       <button
                         type="button"
@@ -790,7 +830,7 @@ const LaboratorioDiscursiva: React.FC = () => {
                             : 'bg-white border border-slate-200 text-slate-600 dark:bg-[#0b0b0f] dark:border-[#1b1b22] dark:text-[#b4b4c2]'
                         }`}
                       >
-                        {crit.pesoMaximo}.0
+                        {crit.pesoMaximo}
                       </button>
                     </div>
                   </div>
@@ -800,12 +840,12 @@ const LaboratorioDiscursiva: React.FC = () => {
 
             <div className="p-3.5 bg-slate-50 rounded-xl border border-slate-200 flex flex-wrap items-center justify-between gap-2 text-xs dark:bg-[#101016] dark:border-[#1b1b22]">
               <p role="status">
-                {carregandoIA ? 'Aguarde o parecer da IA ou use a correção offline.'
+                {carregandoIA ? 'Aguarde o parecer da IA.'
                   : !avaliacaoOffline ? 'Escreva uma resposta própria e corrija a versão atual antes de concluir.'
                   : avaliacaoOffline.impedimento ?? (
                     <>
-                      Nota para o histórico ({avaliacaoOffline.notasManuais ? 'manual' : avaliacaoIA ? 'IA' : 'offline'}):
-                      <strong> {notaDaCorrecao(avaliacaoOffline, avaliacaoIA).toFixed(1)} / {pesoTotalMaximo}</strong>
+                      Nota para o histórico ({avaliacaoOffline.notasManuais ? 'sua nota' : avaliacaoIA ? 'IA' : 'automática'}):
+                      <strong> {pontos(notaDaCorrecao(avaliacaoOffline, avaliacaoIA))} / {pesoTotalMaximo}</strong>
                     </>
                   )}
               </p>
@@ -850,14 +890,13 @@ const LaboratorioDiscursiva: React.FC = () => {
         <div className="flex items-center justify-between border-b border-slate-100 pb-3 dark:border-[#1b1b22]">
           <h2 className="text-sm font-bold text-slate-900 flex items-center gap-2 dark:text-[#e6e6eb]">
             <History className="w-4 h-4 text-slate-700 dark:text-[#cfcfd8]" />
-            Histórico de Redações & Discursivas Salvas ({historicoDiscursivas.length})
+            Respostas salvas ({historicoDiscursivas.length})
           </h2>
-          <span className="text-xs text-slate-500 dark:text-[#9898a6]">Salvo offline e incluído no backup JSON</span>
         </div>
 
         {historicoDiscursivas.length === 0 ? (
           <p className="text-xs text-slate-500 py-3 dark:text-[#9898a6]">
-            Nenhuma redação corrigida ainda. Escreva sua primeira discursiva acima e clique em <strong>Corrigir Agora (Offline)</strong> para registrar sua evolução de notas.
+            Nenhuma resposta corrigida ainda. Escreva a primeira acima e toque em <strong>Corrigir</strong>.
           </p>
         ) : (
           <div className="divide-y divide-slate-100 text-xs dark:divide-[#1b1b22]">
@@ -870,12 +909,12 @@ const LaboratorioDiscursiva: React.FC = () => {
                   <strong className="text-slate-900 block truncate dark:text-[#e6e6eb]">{item.casoTitulo}</strong>
                   <span className="text-[11px] text-slate-500 font-mono dark:text-[#9898a6]">
                     {new Date(item.dataIso).toLocaleDateString('pt-BR')} · ~{item.contagemLinhas} linhas ·{' '}
-                    {item.avaliacaoIA ? 'Corrigida Offline + IA' : 'Corrigida Offline'}
+                    {item.avaliacaoIA ? 'correção automática e IA' : 'correção automática'}
                   </span>
                 </div>
                 <div className="flex items-center gap-3 shrink-0">
                   <span className="font-mono font-bold tabular-nums text-slate-900 dark:text-[#e6e6eb]">
-                    {item.notaFinal.toFixed(1)}/{item.pesoMaximo}.0
+                    {pontos(item.notaFinal)}/{item.pesoMaximo}
                   </span>
                   <button
                     type="button"

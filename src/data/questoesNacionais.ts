@@ -785,6 +785,13 @@ const TOPICOS_MILITARES_NACIONAIS = new Set([
 // O pacote nacional já define seus próprios recortes por região, carreira e estado.
 export const ALVOS_EXPLICITOS = new Set(QUESTOES_NACIONAIS.map(q => q.id));
 
+const TREINO_PC_COMUM = [
+  'portugues', 'constitucional', 'dir-administrativo', 'dir-penal', 'dir-processual-penal',
+  'legislacao-especial', 'direitos-humanos',
+];
+const TREINO_PC_AGENTE = new Set([...TREINO_PC_COMUM, 'raciocinio-logico', 'informatica']);
+const TREINO_PC_DELEGADO = new Set([...TREINO_PC_COMUM, 'medicina-legal', 'criminologia', 'dir-eleitoral']);
+
 export function aplicarVinculoMatrizNacional(questoes: Questao[]): Questao[] {
   return questoes.map((q) => {
     if (ALVOS_EXPLICITOS.has(q.id)) return q;
@@ -850,6 +857,9 @@ export function aplicarVinculoMatrizNacional(questoes: Questao[]): Questao[] {
       extras.add('prf-policial');
       for (const id of TODOS_PP) extras.add(id);
     }
+
+    if (TREINO_PC_AGENTE.has(d)) extras.add('pc-agente');
+    if (TREINO_PC_DELEGADO.has(d)) extras.add('pc-delegado');
 
     if (extras.size === 0) return q;
 

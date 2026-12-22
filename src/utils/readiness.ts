@@ -29,7 +29,6 @@ export interface ResultadoProntidao {
   estabilidadeRetencao: number;
   grauConfiancaEstatistica: 'Baixo (dados preliminares)' | 'Médio (amostra regular)' | 'Alto (amostra representativa)';
   diagnosticoPedagogico: string;
-  proximosPassosPrioritarios: string[];
   limitesEstimativaAviso: string;
 }
 
@@ -94,21 +93,7 @@ export function calcularProntidaoPreparacao(dados: DadosProntidaoEntrada): Resul
     grauConfiancaEstatistica = 'Médio (amostra regular)';
   }
 
-  const proximosPassosPrioritarios: string[] = [];
-  if (dados.topicosLidos > dados.topicosPraticados) {
-    proximosPassosPrioritarios.push('Resolver questões dos tópicos lidos para fixação prática imediata.');
-  }
-  if (taxaAproveitamentoQuestoesDificeis < 50 && dados.questoesDificeisResolvidas > 0) {
-    proximosPassosPrioritarios.push('Analisar o padrão de distratores da banca nas questões de nível difícil.');
-  }
-  if (dados.simuladosCompletados < 2) {
-    proximosPassosPrioritarios.push('Realizar simulação completa com controle de tempo oficial de prova.');
-  }
-  if (proximosPassosPrioritarios.length === 0) {
-    proximosPassosPrioritarios.push('Manter fila de revisão espaçada ativa para evitar esquecimento dos tópicos dominados.');
-  }
-
-  const diagnosticoPedagogico = `O aluno apresenta ${coberturaEditalPercentual}% de cobertura ponderada do edital, com aproveitamento global de ${taxaAproveitamentoGeral}%. Classificação atual: ${nivelClassificacao}.`;
+  const diagnosticoPedagogico = `Você cobriu ${coberturaEditalPercentual}% do edital e acerta ${Math.round(taxaAproveitamentoBruta)}% das questões.`;
 
   const limitesEstimativaAviso =
     'Aviso metodológico: Este índice mede a prontidão técnica e a cobertura dos tópicos estudados na plataforma. Não constitui garantia de aprovação futura, pois o resultado em prova depende de fatores subjetivos, concorrência e variantes do caderno oficial.';
@@ -122,7 +107,6 @@ export function calcularProntidaoPreparacao(dados: DadosProntidaoEntrada): Resul
     estabilidadeRetencao,
     grauConfiancaEstatistica,
     diagnosticoPedagogico,
-    proximosPassosPrioritarios,
     limitesEstimativaAviso,
   };
 }

@@ -11,7 +11,6 @@ const CADERNO_PCTO_BASE: CadernoCompletoOficial = {
   subtitulo:
     '24 itens completos cobrindo todas as 12 disciplinas do edital PC-TO (323 vagas): textos longos, Estatuto PC-TO (Lei 3.461/2019), unificação (Lei 4.653/2025), Informática, Contabilidade, Estatística, DH e História/Geo TO.',
   banca: 'CEBRASPE / CESPE',
-  anoReferencia: 2027,
   formato: 'MULTIPLA_ESCOLHA',
   duracaoMinutos: 90,
   fatorPenalidade: 0,

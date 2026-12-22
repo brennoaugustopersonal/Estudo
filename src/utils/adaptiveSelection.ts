@@ -1,3 +1,4 @@
+import { obterDataChaveLocal } from './engagementEngine';
 import { ConcursoId, ItemRevisaoEspacada, Questao, TentativaRegistro } from '../types';
 
 export interface PerfilAdaptativoInput {
@@ -50,7 +51,7 @@ function hashEstavel(texto: string): number {
 }
 
 function dataIso(dataReferencia?: string): string {
-  return dataReferencia || new Date().toISOString().split('T')[0];
+  return dataReferencia || obterDataChaveLocal();
 }
 
 function prepararContextoAdaptativo(

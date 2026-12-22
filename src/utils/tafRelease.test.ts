@@ -76,7 +76,7 @@ test('PF: a natação preserva centésimos, compara pelo tempo máximo e respeit
   assert.equal(avaliarPF('MASCULINO', [{ ...natacao, valor: 0 }], natacao.exercicioId).status, 'SEM_REGISTRO');
 });
 
-test('149 tabelas: 3.858 fronteiras de treino, isolamento por sexo e unidades das 142 barras mistas', () => {
+test('151 tabelas: 3.906 fronteiras de treino, isolamento por sexo e unidades das 144 barras mistas', () => {
   let fronteiras = 0;
   let barrasMistas = 0;
   for (const { concursoId, exercicios } of TABELAS_TAF_CARREIRAS) {
@@ -109,6 +109,6 @@ test('149 tabelas: 3.858 fronteiras de treino, isolamento por sexo e unidades da
       }
     }
   }
-  assert.equal(barrasMistas, 142);
-  assert.equal(fronteiras, 3858);
+  assert.equal(barrasMistas, 144);
+  assert.equal(fronteiras, 3906);
 });

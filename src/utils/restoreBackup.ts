@@ -1,4 +1,5 @@
 import { MEDALHAS_PADRAO } from './gamification';
+import { filtrarAreasLocais } from './studentStorage';
 import { vinculos } from './versoesQuestoes';
 import { sanitizarMetas, METAS_PADRAO } from './goals';
 import { CONFIG_CRONOGRAMA_PADRAO } from './cronogramaEngine';
@@ -86,5 +87,6 @@ export function prepararBackup(json: string, uid: string) {
     estadoCronograma: sanitizarEstadoCronogramaImportado(b.estadoCronograma, CONFIG_CRONOGRAMA_PADRAO),
     estadoTAF,
     editalVerticalizado: sanitizarEditalVerticalizadoImportado(b.editalVerticalizado),
+    areasLocais: filtrarAreasLocais(b.areasLocais),
   };
 }

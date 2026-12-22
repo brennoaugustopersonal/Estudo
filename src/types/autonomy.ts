@@ -85,7 +85,6 @@ export interface CadernoCompletoOficial {
   titulo: string;
   subtitulo: string;
   banca: string;
-  anoReferencia: number;
   formato: 'MULTIPLA_ESCOLHA' | 'CERTO_ERRADO';
   duracaoMinutos: number;
   fatorPenalidade: number;
@@ -189,6 +188,7 @@ export interface BlocoEstudoDia {
   teoriaTopicoId?: string;
   questoesDisciplinaId?: string;
   questoesOutrasCarreiras?: boolean;
+  lei?: { id: string; artigo?: string };
   duracaoMinutos: number;
   prioridade: 'CRITICA' | 'ALTA' | 'NORMAL';
   motivoAdaptativo: string;
@@ -205,6 +205,8 @@ export interface BlocoEstudoDia {
 export interface EstadoCronograma {
   config: ConfiguracaoCronograma;
   blocosConcluidosPorData: Record<string, string[]>; // YYYY-MM-DD -> [blocoId]
+  /** Aulas e artigos concluídos no dia: seguram o plano de hoje, que senão pularia para o próximo tema. */
+  estudadosHoje?: { data: string; ids: string[] };
 }
 
 // ==========================================

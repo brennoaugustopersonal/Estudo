@@ -11,9 +11,9 @@ const DIPLOMAS_LEI_SECA_RAW: DiplomaLegal[] = [
     titulo: 'Constituição Federal — Direitos Fundamentais, Adm. Pública e Segurança Pública',
     numeroNorma: 'CRFB/1988 (Arts. 5º, 37, 42 e 144)',
     esfera: 'FEDERAL',
-    ultimaAtualizacao: 'EC nº 104/2019 (Polícias Penais) e Jurisprudência STF até 2025',
+    ultimaAtualizacao: 'EC nº 142/2026 (segurança pública)',
     resumoEstrategico:
-      'Espinha dorsal de todas as 7 carreiras. Domine as exceções da inviolabilidade domiciliar, sigilo de comunicações, requisitos de prisão, princípios do LIMPE e competências exatas do art. 144 (PF, PRF, PC, PM, Polícias Penais, Polícias Municipais e Guardas Municipais).',
+      'Base de todas as carreiras policiais. Domine as exceções da inviolabilidade domiciliar, sigilo de comunicações, requisitos de prisão, princípios do LIMPE e competências exatas do art. 144 (PF, PRF, PC, PM, Polícias Penais, Polícias Municipais e Guardas Municipais).',
     concursosAlvo: [
       'pcma-investigador',
       'gmi-imperatriz',
@@ -761,7 +761,7 @@ const DIPLOMAS_LEI_SECA_RAW: DiplomaLegal[] = [
     esfera: 'FEDERAL',
     ultimaAtualizacao: 'Vigente 2025',
     resumoEstrategico:
-      'Cobrada em praticamente TODAS as 7 carreiras! O ponto nº 1 de prova é o elemento subjetivo específico do art. 1º, § 1º (não existe abuso culposo nem crime de hermenêutica), seguido pelos crimes de horário de busca domiciliar (21h–5h), algemas indevidas e omissão na comunicação de prisão.',
+      'Cobrada em quase todas as carreiras policiais. O ponto nº 1 de prova é o elemento subjetivo específico do art. 1º, § 1º (não existe abuso culposo nem crime de hermenêutica), seguido pelos crimes de horário de busca domiciliar (21h–5h), algemas indevidas e omissão na comunicação de prisão.',
     concursosAlvo: [
       'pcma-investigador',
       'pf-agente',
@@ -1249,7 +1249,6 @@ export const DIPLOMAS_LEI_SECA: DiplomaLegal[] = vincularDiplomasNacionais([
 
     return {
       ...diploma,
-      resumoEstrategico: diploma.resumoEstrategico.replace(/(7|13) carreiras/g, '15 carreiras'),
       concursosAlvo,
       artigos: [...diploma.artigos, ...artigosFiltrados],
     };

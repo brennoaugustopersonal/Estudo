@@ -24,14 +24,15 @@ test('gerarCamadasDidaticasTopico gera 3 camadas completas para todos os topicos
   assert.ok(totalTopicos >= 200, `Esperado >= 200 topicos, encontrado ${totalTopicos}`);
 });
 
-test('gerarEsqueletoDiscursivaGuiado gera 4 paragrafos e conectivos para todos os casos discursivos', () => {
+test('gerarEsqueletoDiscursivaGuiado gera um parágrafo por item cobrado em todos os casos', () => {
   assert.ok(CASOS_DISCURSIVOS.length >= 18, 'Esperado >= 18 casos discursivos');
   assert.ok(BANCO_CONECTIVOS_DISCURSIVA.length >= 4, 'Esperado >= 4 grupos de conectivos');
 
   for (const caso of CASOS_DISCURSIVOS) {
     const esqueleto = gerarEsqueletoDiscursivaGuiado(caso);
     assert.equal(esqueleto.casoId, caso.id);
-    assert.equal(esqueleto.paragrafos.length, 4);
+    assert.ok(esqueleto.paragrafos.length >= 2 && esqueleto.paragrafos.length <= caso.criteriosAvaliacao.length, caso.id);
+    assert.ok(esqueleto.paragrafos.every((p) => caso.criteriosAvaliacao.some((c) => p.titulo.endsWith(c.criterio))), caso.id);
     assert.ok(esqueleto.rascunhoBase.includes('\n\n'));
   }
 });

@@ -12,7 +12,6 @@ const criarConcursoBase = (): Concurso => ({
   banca: 'CEBRASPE',
   bancaId: 'cebraspe',
   anoReferencia: 2027,
-  statusEdital: 'Vigente / Oficial',
   linkEdital: 'https://example.com/edital',
   linkPaginaOficial: 'https://example.com',
   totalVagas: '100',

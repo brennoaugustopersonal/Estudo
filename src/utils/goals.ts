@@ -19,6 +19,9 @@ export function formatarDataIsoLocal(data: Date): string {
   return `${ano}-${mes}-${dia}`;
 }
 
+/** Meio-dia do dia corrente em Brasília: metas, cronograma e revisões viram o dia juntos. */
+export const hojeEmBrasilia = () => new Date(`${obterDataChaveLocal()}T12:00:00`);
+
 /**
  * Extrai YYYY-MM-DD de uma string ISO ou timestamp
  */
@@ -130,7 +133,7 @@ export function obterMetaSemanalQuestoes(metas: MetasEstudo): number {
  * Calcula o progresso diário e semanal com base nas tentativas, lições concluídas e metas configuradas.
  */
 export function ehLicaoConcluida(h: RegistroHistoricoXP) {
-  return h.origem === 'LICAO' && /^(Conclusão da Lição:|Estudo Completo Dominado:|Lição )/.test(h.descricao);
+  return h.origem === 'LICAO' && /^(Conclusão da Lição:|Estudo Completo Dominado:|Aula concluída:|Lição )/.test(h.descricao);
 }
 
 export function calcularProgressoMetasSemanais(params: {
@@ -140,7 +143,7 @@ export function calcularProgressoMetasSemanais(params: {
   metas?: Partial<MetasEstudo>;
   dataReferencia?: Date;
 }): ProgressoMetasSemanais {
-  const dataRef = params.dataReferencia || new Date(`${obterDataChaveLocal()}T12:00:00`);
+  const dataRef = params.dataReferencia || hojeEmBrasilia();
   const hojeStr = formatarDataIsoLocal(dataRef);
   const metas = sanitizarMetas(params.metas);
 

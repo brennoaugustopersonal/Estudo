@@ -310,80 +310,28 @@ export function gerarCamadasDidaticasTopico(
 }
 
 export const BANCO_CONECTIVOS_DISCURSIVA: GrupoConectivos[] = [
-  {
-    categoria: 'Abertura / Contextualização',
-    conectivos: [
-      'No cenário contemporâneo da Administração Pública,',
-      'À luz da Constituição Federal de 1988,',
-      'Sob a ótica da segurança pública e da legalidade,',
-      'Em análise ao caso concreto apresentado,',
-    ],
-  },
-  {
-    categoria: 'Desenvolvimento / Fundamentação',
-    conectivos: [
-      'Em primeiro plano, cumpre destacar que',
-      'Outrossim, observa-se que',
-      'Nesse sentido, conforme preconiza o ordenamento jurídico,',
-      'Ademais, é imprescindível salientar que',
-    ],
-  },
-  {
-    categoria: 'Contraposição / Ressalva Técnica',
-    conectivos: [
-      'Entretanto, importa ressalvar que',
-      'Não obstante a regra geral,',
-      'Por outro lado, sob pena de nulidade,',
-    ],
-  },
-  {
-    categoria: 'Conclusão / Fechamento',
-    conectivos: [
-      'Portanto, conclui-se que',
-      'Diante do exposto, impõe-se a adoção de medidas que',
-      'Em síntese, a observância rigorosa desses parâmetros assegura',
-    ],
-  },
+  { categoria: 'Fundamentar', conectivos: ['Nos termos do art.', 'Conforme o Tema', 'Segundo a jurisprudência do STF,'] },
+  { categoria: 'Aplicar aos fatos', conectivos: ['No caso,', 'Os fatos mostram que', 'Diante disso,'] },
+  { categoria: 'Ressalvar', conectivos: ['Entretanto,', 'A exceção está em', 'Por outro lado,'] },
+  { categoria: 'Concluir', conectivos: ['Portanto,', 'Por conseguinte,', 'Em suma,'] },
 ];
 
+const CRITERIO_DE_FORMA = /norma|linguag|reda[çc][ãa]o|coes[ãa]o|clareza|escrita|gram[áa]tic|estrutura|s[íi]ntese|precis[ãa]o/i;
+
+/** Um parágrafo por item cobrado: regra, aplicação aos fatos e consequência. */
 export function gerarEsqueletoDiscursivaGuiado(
   caso: ProvaDiscursivaCaso
 ): EsqueletoDiscursivaGuiado {
-  const criterios = caso.criteriosAvaliacao || [];
-  const c1 = criterios[0]?.criterio || 'primeiro eixo jurídico/técnico exigido pelo comando';
-  const c2 = criterios[1]?.criterio || 'segundo eixo de aprofundamento e aplicação prática';
-  const c3 = criterios[2]?.criterio || 'consequências operacionais e fechamento técnico';
-
-  const paragrafos: ParagrafoEsqueletoDiscursiva[] = [
-    {
-      ordem: 1,
-      titulo: '1. Introdução (Tese + Roteiro)',
-      linhasSugeridas: '5 a 6 linhas',
-      objetivo: `Apresente o tema "${caso.titulo}" e antecipe os pontos centrais que serão respondidos.`,
-      modeloInicio: `À luz da Constituição Federal e das diretrizes aplicáveis ao tema "${caso.titulo}", a questão exige análise técnica quanto aos fundamentos normativos e às providências cabíveis.`,
-    },
-    {
-      ordem: 2,
-      titulo: '2. Desenvolvimento 1 (Eixo Principal)',
-      linhasSugeridas: '7 a 8 linhas',
-      objetivo: `Responda objetivamente ao 1º critério do espelho: ${c1}.`,
-      modeloInicio: `Em primeiro plano, cumpre destacar, no tocante a ${c1.toLowerCase()}, que a atuação estatal deve observar rigorosamente os limites legais e os princípios aplicáveis.`,
-    },
-    {
-      ordem: 3,
-      titulo: '3. Desenvolvimento 2 (Aprofundamento & Aplicação)',
-      linhasSugeridas: '7 a 8 linhas',
-      objetivo: `Aprofunde o 2º critério (${c2}) conectando regra, exceção e efeito prático.`,
-      modeloInicio: `Outrossim, no que concerne a ${c2.toLowerCase()}, verifica-se que a aplicação adequada ao caso concreto demanda fundamentação expressa e respeito às garantias vigentes.`,
-    },
-    {
-      ordem: 4,
-      titulo: '4. Conclusão (Síntese / Proposta)',
-      linhasSugeridas: '5 a 6 linhas',
-      objetivo: `Feche retomando a tese e contemplando ${c3}.`,
-      modeloInicio: `Portanto, diante do exposto, conclui-se que a observância dos critérios normativos e operacionais analisados é indispensável para assegurar legalidade, eficiência e segurança jurídica.`,
-    },
-  ];
+  const conteudo = caso.criteriosAvaliacao.filter((c) => !CRITERIO_DE_FORMA.test(c.criterio));
+  const itens = conteudo.length >= 2 ? conteudo : caso.criteriosAvaliacao;
+  const total = itens.reduce((soma, c) => soma + c.pesoMaximo, 0) || 1;
+  const paragrafos: ParagrafoEsqueletoDiscursiva[] = itens.map((c, i) => ({
+    ordem: i + 1,
+    titulo: `${i + 1}. ${c.criterio}`,
+    linhasSugeridas: `${Math.round((c.pesoMaximo / total) * 100)}% do texto`,
+    objetivo: c.descricao,
+    modeloInicio: `[${c.criterio}]\nResponda de forma direta: \nFundamento legal ou jurisprudência: \nComo isso se aplica aos fatos do caso: `,
+  }));
 
   const rascunhoBase = paragrafos.map((p) => p.modeloInicio).join('\n\n');
 

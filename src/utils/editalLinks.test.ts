@@ -4,7 +4,6 @@ import { CONCURSOS_DATA } from '../data/concursos';
 import { TEORIA_COMPLETA_DATA } from '../data/teoriaCompleta';
 import { QUESTOES_DATA } from '../data/questoes';
 import { leiDoAcervo } from './leiSecaAcervo';
-import { MATRIZ_COMPARTILHADA, CARREIRAS_COLUNAS_MATRIZ } from '../data/matrizCompartilhada';
 import {
   alternarCampoSubitem,
   calcularEstatisticasEditalVerticalizado,
@@ -16,9 +15,8 @@ import { enriquecerTopicoTeoria } from './teoriaEnrichment';
 import { sanitizarEditalVerticalizadoImportado } from './urlSecurity';
 
 describe('Integridade do Edital Verticalizado, Links Profundos e Manual Teórico', () => {
-  it('mantém 149 carreiras nacionais e subitens verticalizados detalhados em cada uma', () => {
-    assert.equal(CONCURSOS_DATA.length, 149);
-    assert.equal(CARREIRAS_COLUNAS_MATRIZ.length, 15);
+  it('mantém 151 carreiras nacionais e subitens verticalizados detalhados em cada uma', () => {
+    assert.equal(CONCURSOS_DATA.length, 151);
 
     for (const concurso of CONCURSOS_DATA) {
       const minDisc = concurso.id === 'cfn-fuzileiro' ? 2 : 4;
@@ -41,12 +39,12 @@ describe('Integridade do Edital Verticalizado, Links Profundos e Manual Teórico
     }
   });
 
-  it('resolve links válidos para Teoria, Questões e Lei Seca em todos os tópicos dos 149 editais', () => {
+  it('resolve links válidos para Teoria, Questões e Lei Seca em todos os tópicos dos 151 editais', () => {
     const modulosIds = new Set(TEORIA_COMPLETA_DATA.map((m) => m.id));
     const topicosPorModulo = new Map(
       TEORIA_COMPLETA_DATA.map((m) => [m.id, new Set(m.topicos.map((t) => t.id))])
     );
-    const disciplinasQuestoesIds = new Set(QUESTOES_DATA.map((q) => q.disciplinaId));
+    const disciplinasQuestoesIds = new Set([...BANCO_PROVAS.questoes, ...QUESTOES_DATA].map((q) => q.disciplinaId));
 
     for (const concurso of CONCURSOS_DATA) {
       for (const disc of concurso.disciplinas) {
@@ -99,23 +97,6 @@ describe('Integridade do Edital Verticalizado, Links Profundos e Manual Teórico
 
     assert.ok(totalTopicos >= 140);
     assert.ok(totalAprofundadosManual >= 25);
-  });
-
-  it('cobre todas as 15 carreiras na Matriz Compartilhada de Sinergia com links válidos', () => {
-    const modulosIds = new Set(TEORIA_COMPLETA_DATA.map((m) => m.id));
-    const carreirasCobertas = new Set<string>();
-
-    for (const item of MATRIZ_COMPARTILHADA) {
-      assert.ok(item.carreirasPresentes.length >= 1);
-      item.carreirasPresentes.forEach((c) => carreirasCobertas.add(c));
-      if (item.moduloTeoriaId) {
-        assert.ok(modulosIds.has(item.moduloTeoriaId));
-      }
-    }
-
-    for (const col of CARREIRAS_COLUNAS_MATRIZ) {
-      assert.ok(carreirasCobertas.has(col.id), `Carreira ${col.id} ausente na matriz de sinergia`);
-    }
   });
 
   it('alterna checklist verticalizado, calcula estatísticas e sanitiza backup contra prototype pollution', () => {

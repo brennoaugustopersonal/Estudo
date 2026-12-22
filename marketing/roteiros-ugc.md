@@ -11,7 +11,7 @@ Tudo aqui foi conferido na base do app em 21/12/2026. Se algum número mudar, at
 
 | Fato | Como falar |
 |---|---|
-| 149 carreiras no catálogo | "149 carreiras no catálogo" |
+| 151 carreiras no catálogo | "151 carreiras no catálogo" |
 | 16.287 questões, todas com comentário | "16.287 questões comentadas" |
 | Origem das questões: 16.140 inéditas e 147 adaptadas, no estilo de 17 bancas | "questões no estilo da sua banca, com comentário de cada alternativa" |
 | 203 tópicos de teoria curados (quadro comparativo, mnemônicos, pegadinhas, quiz) | "teoria tópico a tópico, com quadro comparativo e mnemônico" |
@@ -123,7 +123,7 @@ Imagens em `marketing/video/out/imagens/`: carrossel de 5 telas (1080×1350), po
 
 > Seu estudo para concurso, do edital à revisão. 📚
 >
-> No MetaConcursos você escolhe a sua carreira (são 149 no catálogo) e estuda tudo no mesmo lugar:
+> No MetaConcursos você escolhe a sua carreira (são 151 no catálogo) e estuda tudo no mesmo lugar:
 > ✅ 16.287 questões comentadas, com o comentário de cada alternativa
 > ✅ Teoria curada tópico a tópico, com quadro comparativo, mnemônico e pegadinha
 > ✅ Simulado com cronômetro, cartão-resposta e conferência antes de entregar

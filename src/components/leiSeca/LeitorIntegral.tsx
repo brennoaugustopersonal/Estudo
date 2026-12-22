@@ -284,9 +284,10 @@ export const LeitorIntegral: React.FC<{ lei: LeiDoAcervo; artigoInicial?: string
 
   return (
     <div className="bg-white border border-slate-200 rounded-xl">
-      <div className="sticky top-16 z-10 bg-white border-b border-slate-200 rounded-t-xl p-3 sm:px-6 space-y-2.5">
-        <div className="flex flex-col sm:flex-row gap-2">
-          <form onSubmit={enviarBusca} className="relative flex-1" role="search">
+      {/* No celular só a busca fica presa no topo; os filtros rolam com o texto. */}
+      <div className="contents sm:block sm:sticky sm:top-16 sm:z-10 sm:bg-white sm:border-b sm:border-slate-200 sm:rounded-t-xl sm:px-6 sm:py-3 sm:space-y-2.5">
+        <div className="sticky top-16 z-10 sm:static flex gap-2 bg-white p-3 sm:p-0 border-b border-slate-200 sm:border-0 rounded-t-xl">
+          <form onSubmit={enviarBusca} className="relative flex-1 min-w-0" role="search">
             <Search className="w-4 h-4 text-slate-500 absolute left-3 top-1/2 -translate-y-1/2" />
             <input
               type="search"
@@ -310,7 +311,7 @@ export const LeitorIntegral: React.FC<{ lei: LeiDoAcervo; artigoInicial?: string
               aria-label="Ir para um título da lei"
               value=""
               onChange={(e) => irPara(Number(e.target.value), false)}
-              className="sm:w-56 px-3 py-2 text-sm border border-slate-300 rounded-lg bg-white text-slate-800"
+              className="w-28 sm:w-56 px-3 py-2 text-sm border border-slate-300 rounded-lg bg-white text-slate-800"
             >
               <option value="" disabled>
                 Ir para…
@@ -323,11 +324,11 @@ export const LeitorIntegral: React.FC<{ lei: LeiDoAcervo; artigoInicial?: string
             </select>
           )}
         </div>
-        <div className="flex flex-wrap items-center gap-1.5 text-xs">
+        <div className="flex flex-wrap items-center gap-1.5 text-xs p-3 sm:p-0 border-b border-slate-200 sm:border-0">
           {(
             [
               ['TUDO', 'Lei inteira', 1],
-              ['COBRADOS', `Mais cobrados (${dicas?.size})`, dicas?.size],
+              ['COBRADOS', `Com dica de prova (${dicas?.size})`, dicas?.size],
               ['MUDOU', `Mudou desde 2025 (${recentes.length})`, recentes.length],
               ['FAVORITOS', `Favoritos (${favoritos.length})`, favoritos.length],
             ] as const

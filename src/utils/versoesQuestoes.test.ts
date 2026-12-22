@@ -29,6 +29,9 @@ test('backup antigo mantém tentativas e notas separadas, mas recupera favoritos
   };
   const dados = prepararBackup(JSON.stringify(backup), 'A');
   assert.equal(dados.tentativas[0].questaoId, antiga);
+  assert.deepEqual(dados.areasLocais, {});
+  const comAreas = { ...backup, areasLocais: { notas: { notasTopicos: { a: 'x' } }, flashcards: [], outra: {} } };
+  assert.deepEqual(prepararBackup(JSON.stringify(comAreas), 'A').areasLocais, { notas: { notasTopicos: { a: 'x' } } });
   assert.deepEqual({ ...dados.anotacoesQuestoes }, notas);
   assert.deepEqual(vinculos.notasAnteriores(dados.anotacoesQuestoes), [antiga]);
   assert.deepEqual(vinculos.notasAnteriores({}, antiga), [antiga]);

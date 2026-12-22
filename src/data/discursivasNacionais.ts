@@ -1,11 +1,95 @@
 import type { ProvaDiscursivaCaso } from './discursivas';
-import { CONCURSOS_DATA } from './concursos';
 
-/**
- * Gera estudos de caso / temas de redação curados para ESA, EsPCEx, PRF e
- * todas as novas carreiras estaduais (PM, CBM, CFO-PM, CFO-CBM e Polícia Penal).
- * Para concursos sem etapa discursiva (EEAR e CFN), inclui aviso explícito de treino opcional.
- */
+/** Um caso para cada família de carreira. Serve a qualquer estado. */
+const CASOS_POR_FAMILIA: ProvaDiscursivaCaso[] = [
+  {
+    id: 'discursiva-geral-cbm',
+    concursoId: 'cbmma-soldado',
+    titulo: 'Bombeiro: incêndio em quadro elétrico e vítima com hemorragia',
+    contextoCasoPratico:
+      'Uma loja tem princípio de incêndio no quadro elétrico, ainda energizado. Uma pessoa que tentou apagar o fogo cortou o braço e perde muito sangue. Funcionários querem jogar água no quadro.',
+    perguntaComando:
+      'Na condição de bombeiro militar, redija relatório em 20 a 30 linhas que indique: (1) a classe do incêndio e o agente extintor adequado; (2) a prioridade no atendimento da vítima pelo protocolo XABCDE; e (3) a ação da Defesa Civil depois da ocorrência, conforme a Lei 12.608/2012.',
+    padraoRespostaOficial:
+      '1. Fogo em equipamento energizado é classe C. O agente deve ser não condutor, como dióxido de carbono ou pó químico. Água e espuma ficam proibidas enquanto houver energia, pelo risco de choque. Desligada a energia, o fogo passa a ser tratado conforme o material que queima, em geral classe A.\n\n2. No XABCDE, a letra X vem primeiro: controle da hemorragia exsanguinante por pressão direta e, se não bastar, torniquete. Só depois se avaliam via aérea, ventilação, circulação, estado neurológico e exposição. Antes de tudo, a guarnição garante a segurança da cena.\n\n3. A Política Nacional de Proteção e Defesa Civil abrange prevenção, mitigação, preparação, resposta e recuperação. Após a ocorrência, cabem a vistoria da edificação, a interdição se houver risco e a orientação sobre a instalação elétrica.',
+    criteriosAvaliacao: [
+      { criterio: 'Classe do incêndio e extintor', pesoMaximo: 4, descricao: 'Classe C, dióxido de carbono ou pó químico, sem água nem espuma.' },
+      { criterio: 'Atendimento XABCDE', pesoMaximo: 4, descricao: 'Controle da hemorragia por pressão direta ou torniquete antes da via aérea.' },
+      { criterio: 'Defesa Civil', pesoMaximo: 2, descricao: 'Prevenção, mitigação, preparação, resposta e recuperação.' },
+    ],
+    dicasRedacaoBanca: ['Use um parágrafo para cada item do comando.', 'Explique o motivo da proibição da água. Só citar a classe não basta.'],
+  },
+  {
+    id: 'discursiva-geral-cbm-02',
+    concursoId: 'cbmma-soldado',
+    titulo: 'Bombeiro: incêndio em casa noturna e triagem de vítimas',
+    contextoCasoPratico:
+      'Uma casa noturna com 300 pessoas pega fogo. O forro libera fumaça escura, a temperatura sobe depressa e há uma porta fechada de onde sai fumaça em pulsos. A única saída está parcialmente bloqueada. Do lado de fora, a guarnição encontra 25 vítimas e só uma ambulância.',
+    perguntaComando:
+      'Em 20 a 30 linhas, responda: (1) a diferença entre flashover e backdraft e qual deles a porta fechada indica; (2) como classificar as vítimas pelo método START; e (3) qual é o papel do Corpo de Bombeiros na prevenção desse tipo de tragédia, conforme a Lei 13.425/2017.',
+    padraoRespostaOficial:
+      '1. Flashover é a generalização do incêndio: o calor acumulado inflama quase ao mesmo tempo os materiais do ambiente, que tem oxigênio. Backdraft é a explosão da fumaça em ambiente fechado e pobre em oxigênio, quando a entrada de ar encontra gases aquecidos. Fumaça saindo em pulsos por frestas de porta fechada indica risco de backdraft. A porta não deve ser aberta sem ventilação controlada, de preferência no ponto alto, e linha de mangueira pronta.\n\n2. No START, quem anda recebe a cor verde. Quem não respira mesmo após a abertura da via aérea recebe a cor preta; se voltar a respirar, vermelha. Respiração acima de 30 por minuto, perfusão ruim, com enchimento capilar acima de 2 segundos ou sem pulso radial, ou incapacidade de cumprir ordens simples levam à cor vermelha. Os demais ficam na amarela. As vítimas vermelhas são transportadas primeiro.\n\n3. A Lei 13.425/2017, editada após o incêndio da boate Kiss, traz diretrizes gerais de prevenção e combate a incêndio em locais de reunião de público. Cabe ao Corpo de Bombeiros Militar planejar, analisar, avaliar, vistoriar, aprovar e fiscalizar as medidas de prevenção, sem prejuízo das atribuições do município no licenciamento.',
+    criteriosAvaliacao: [
+      { criterio: 'Flashover e backdraft', pesoMaximo: 4, descricao: 'Generalização com oxigênio de um lado; explosão da fumaça com entrada de ar de outro.' },
+      { criterio: 'Triagem START', pesoMaximo: 4, descricao: 'Verde, amarela, vermelha e preta conforme marcha, respiração, perfusão e consciência.' },
+      { criterio: 'Prevenção na Lei 13.425/2017', pesoMaximo: 2, descricao: 'Análise, vistoria, aprovação e fiscalização das medidas de prevenção.' },
+    ],
+    dicasRedacaoBanca: ['Diga qual sinal do enunciado levou você ao backdraft.', 'Na triagem, siga a ordem: anda, respira, perfusão, ordens simples.'],
+  },
+  {
+    id: 'discursiva-geral-cbm-03',
+    concursoId: 'cbmma-soldado',
+    titulo: 'Bombeiro: afogamento em represa',
+    contextoCasoPratico:
+      'Em uma represa sem guarda-vidas, um jovem se afoga a 15 metros da margem. Um amigo quer pular para buscá-lo. A guarnição retira a vítima da água cinco minutos depois. Ela não responde e não respira.',
+    perguntaComando:
+      'Em 20 a 30 linhas, responda: (1) como deve ser a abordagem da vítima na água, da opção mais segura para a mais arriscada; (2) como iniciar a reanimação e por que o afogado recebe ventilação desde o começo; e (3) que medidas preventivas recomendar para o local.',
+    padraoRespostaOficial:
+      '1. A segurança do socorrista vem primeiro. O amigo deve ser impedido de entrar. A ordem é orientar a vítima pela voz, alcançá-la com vara ou galho, lançar corda ou flutuador, usar embarcação e só por último entrar na água, com equipamento e técnica. A vítima em pânico pode afogar quem se aproxima.\n\n2. No afogamento, a parada decorre da falta de oxigênio. Por isso, o profissional treinado abre a via aérea e faz as ventilações iniciais antes das compressões, seguindo com ciclos de 30 compressões para 2 ventilações. As compressões têm de 5 a 6 centímetros no adulto e ritmo de 100 a 120 por minuto. O desfibrilador é usado assim que disponível, com o tórax seco. Não se tenta retirar água dos pulmões com compressão do abdome, porque isso atrasa o socorro e favorece vômito e aspiração. A vítima deve ser aquecida e levada ao hospital mesmo se recuperar a respiração.\n\n3. Cabem sinalização de profundidade e de proibição, boias e cordas em pontos visíveis, guarda-vidas em dias de maior movimento, supervisão de crianças e campanhas com a Defesa Civil e o município.',
+    criteriosAvaliacao: [
+      { criterio: 'Abordagem segura na água', pesoMaximo: 3, descricao: 'Voz, alcance, lançamento, embarcação e entrada na água por último.' },
+      { criterio: 'Reanimação do afogado', pesoMaximo: 5, descricao: 'Ventilações iniciais pela falta de oxigênio, ciclos de 30 por 2 e desfibrilador.' },
+      { criterio: 'Prevenção no local', pesoMaximo: 2, descricao: 'Sinalização, boias, guarda-vidas e campanhas educativas.' },
+    ],
+    dicasRedacaoBanca: ['Explique a causa da parada: é ela que justifica começar pela ventilação.', 'Não sugira manobras para tirar água do pulmão.'],
+  },
+  {
+    id: 'discursiva-geral-pp',
+    concursoId: 'policia-penal',
+    titulo: 'Polícia Penal: celular na cela, falta grave e RDD',
+    contextoCasoPratico:
+      'Em revista, um policial penal encontra um celular com um preso provisório. Mensagens mostram que ele dava ordens a uma facção fora do presídio. A direção quer transferi-lo de imediato, por decisão própria, para o regime disciplinar diferenciado.',
+    perguntaComando:
+      'Em 20 a 30 linhas, responda: (1) qual é a consequência disciplinar da posse do celular e quem comete o crime do art. 349-A do Código Penal; (2) se a direção pode impor sozinha o regime disciplinar diferenciado, a quem ele se aplica e por quanto tempo; e (3) quais garantias do preso devem ser respeitadas.',
+    padraoRespostaOficial:
+      '1. A posse, o uso ou o fornecimento de aparelho telefônico é falta grave (art. 50, VII, da LEP). O crime do art. 349-A do CP alcança quem ingressa, promove, intermedeia, auxilia ou facilita a entrada do aparelho sem autorização legal. A apuração da falta exige procedimento com defesa.\n\n2. A direção não pode impor o regime sozinha. A inclusão depende de decisão fundamentada do juiz, após requerimento da autoridade administrativa e manifestação do Ministério Público e da defesa (art. 54 da LEP). O regime alcança presos provisórios e condenados, nacionais ou estrangeiros, e a suspeita fundada de envolvimento com organização criminosa autoriza a medida (art. 52, § 1º). A duração máxima é de até dois anos, sem prejuízo de repetição por nova falta grave. O isolamento preventivo decretado pela autoridade administrativa limita-se a dez dias (art. 60).\n\n3. Devem ser respeitados o contraditório e a ampla defesa, a integridade física e moral do preso (art. 5º, XLIX, da Constituição), a proibição de sanção coletiva e as Regras de Mandela, que vedam tratamento cruel e isolamento prolongado sem controle.',
+    criteriosAvaliacao: [
+      { criterio: 'Falta grave e art. 349-A', pesoMaximo: 3, descricao: 'Art. 50, VII, da LEP para o preso; crime para quem facilita a entrada do aparelho.' },
+      { criterio: 'Regime disciplinar diferenciado', pesoMaximo: 4, descricao: 'Decisão judicial, preso provisório ou condenado e duração de até dois anos.' },
+      { criterio: 'Garantias do preso', pesoMaximo: 3, descricao: 'Defesa, integridade física e moral e Regras de Mandela.' },
+    ],
+    dicasRedacaoBanca: ['O prazo atual é de até dois anos. O limite de 360 dias é da redação antiga.', 'Separe o que a direção pode fazer do que depende do juiz.'],
+  },
+  {
+    id: 'discursiva-geral-pm',
+    concursoId: 'pmma-soldado',
+    titulo: 'Polícia Militar: denúncia anônima e entrada em domicílio',
+    contextoCasoPratico:
+      'Durante o patrulhamento, uma guarnição recebe denúncia anônima de que há drogas em uma casa. Sem outra diligência e sem mandado, os policiais entram no imóvel. Um dos militares havia se recusado a participar e agora responde a procedimento disciplinar.',
+    perguntaComando:
+      'Em 20 a 30 linhas, responda: (1) se a entrada no domicílio foi lícita, à luz do art. 5º, XI, da Constituição e do Tema 280 do STF; (2) qual é a diferença entre transgressão disciplinar e crime militar; e (3) qual é a função constitucional da Polícia Militar.',
+    padraoRespostaOficial:
+      '1. A entrada foi ilícita. O Tema 280 do STF (RE 603.616) admite a entrada forçada sem mandado, mesmo à noite, apenas quando há fundadas razões, justificadas depois, de que ocorre flagrante dentro da casa. Denúncia anônima isolada, sem verificação prévia, não basta. O ato pode gerar nulidade da prova e responsabilidade disciplinar, civil e penal do agente.\n\n2. A transgressão é a violação do dever funcional prevista no regulamento disciplinar, apurada pela administração com contraditório e ampla defesa. O crime militar é o fato definido em lei penal, nas hipóteses do art. 9º do CPM, julgado pela Justiça Militar, ressalvada a competência do júri nos crimes dolosos contra a vida de civil. O militar não deve cumprir ordem manifestamente criminosa. A ADI 6.595 declarou inconstitucional a Lei 13.967/2019, que vedava a prisão disciplinar.\n\n3. Cabem à Polícia Militar a polícia ostensiva e a preservação da ordem pública (art. 144, § 5º, da Constituição). A Lei 14.751/2023 traz normas gerais de organização. A apuração de infrações penais comuns é da polícia civil.',
+    criteriosAvaliacao: [
+      { criterio: 'Domicílio e Tema 280', pesoMaximo: 4, descricao: 'Fundadas razões anteriores à entrada; denúncia anônima isolada não basta.' },
+      { criterio: 'Transgressão e crime militar', pesoMaximo: 3, descricao: 'Regulamento disciplinar de um lado, art. 9º do CPM de outro.' },
+      { criterio: 'Função constitucional', pesoMaximo: 3, descricao: 'Polícia ostensiva e preservação da ordem pública, art. 144, § 5º.' },
+    ],
+    dicasRedacaoBanca: ['Comece pela resposta e depois fundamente.', 'Cite o tema do STF e explique o que ele exige.'],
+  },
+];
+
+/** Acrescenta os casos das Forças Armadas, da PRF e os que servem a uma família de carreiras. */
 export function completarDiscursivasNacionais(
   existentes: ProvaDiscursivaCaso[]
 ): ProvaDiscursivaCaso[] {
@@ -122,65 +206,5 @@ export function completarDiscursivasNacionais(
     }
   }
 
-  for (const c of CONCURSOS_DATA) {
-    if (idsExistentes.has(c.id)) continue;
-
-    if (c.categoria === 'CBM' || c.subcategoria?.includes('Bombeiro')) {
-      novas.push({
-        id: `discursiva-${c.id}`,
-        concursoId: c.id,
-        titulo: `Caso Técnico ${c.sigla}: Prevenção de Incêndio, APH (XABCDE) e Defesa Civil`,
-        contextoCasoPratico: `Em ocorrência urbana atendida pelo ${c.sigla} (${c.uf || 'BR'}), uma edificação comercial sofre princípio de incêndio em quadro elétrico com vítima apresentando sangramento arterial severo em membro superior.`,
-        perguntaComando: `Na condição de integrante do ${c.sigla}, redija relatório técnico-operacional indicando: (1) classe de incêndio e agente extintor adequado (vedando agentes perigosos); (2) prioridade inicial de APH pelo protocolo XABCDE; e (3) papel preventivo da Defesa Civil (Lei nº 12.608/2012).`,
-        padraoRespostaOficial: `Incêndio em equipamento energizado = Classe C (combate com CO₂ ou Pó Químico Seco; jamais água/espuma pelo risco de choque). No APH (XABCDE), prioriza-se o "X" — contenção imediata da hemorragia exsanguinante (pressão direta/torniquete) antes da via aérea. Na Defesa Civil (Lei 12.608/12), articulam-se prevenção, mitigação, preparação, resposta e recuperação, observando o princípio da precaução.`,
-        criteriosAvaliacao: [
-          { criterio: 'Classificação de Incêndio e Extintores', pesoMaximo: 4, descricao: 'Identificar Classe C e proibir água/espuma.' },
-          { criterio: 'Protocolo XABCDE (APH)', pesoMaximo: 4, descricao: 'Priorizar controle de hemorragia grave (X).' },
-          { criterio: 'Defesa Civil e Norma Culta', pesoMaximo: 2, descricao: 'Citar PNPDEC e redação técnica clara.' },
-        ],
-        dicasRedacaoBanca: [
-          `Confira os critérios específicos de redação da banca ${c.banca}.`,
-          'Estruture o texto em tópicos claros correspondentes aos 3 quesitos.',
-        ],
-      });
-    } else if (c.categoria === 'POLICIA_PENAL') {
-      novas.push({
-        id: `discursiva-${c.id}`,
-        concursoId: c.id,
-        titulo: `Caso Prático ${c.sigla}: Disciplina Prisional, RDD e Regras de Mandela`,
-        contextoCasoPratico: `Em unidade administrada pela ${c.sigla} (${c.uf || 'BR'}), servidor flagra detento provisório articulando ordens para facção criminosa externa por meio de aparelho celular clandestino.`,
-        perguntaComando: `Fundamentando na LEP (Lei nº 7.210/84 atualizada pelo Pacote Anticrime), na EC nº 104/2019 e nos Direitos Humanos, discorra sobre: (1) caracterização da falta grave e do crime do art. 349-A do CP; (2) requisitos e duração máxima do RDD; e (3) preservação da dignidade da pessoa presa (Regras de Mandela).`,
-        padraoRespostaOficial: `A posse/utilização de aparelho telefônico configura falta grave (art. 50, VII, LEP) e, para quem ingressa/facilita a entrada, o crime do art. 349-A do CP. O RDD (art. 52 LEP pós-Lei 13.964/19) exige decisão judicial, aplica-se inclusive a preso provisório, tem duração de até 2 anos (prorrogável conforme art. 52), cela individual e 2h/dia de banho de sol. Todo procedimento deve observar contraditório, ampla defesa e integridade física (art. 5º, XLIX, CF e Regras de Mandela).`,
-        criteriosAvaliacao: [
-          { criterio: 'Falta Grave e Art. 349-A CP', pesoMaximo: 3, descricao: 'Enquadramento disciplinar e penal correto.' },
-          { criterio: 'Regime do RDD pós-Pacote Anticrime', pesoMaximo: 4, descricao: 'Prazo de até 2 anos, decisão judicial e preso provisório.' },
-          { criterio: 'Garantias e Redação Formal', pesoMaximo: 3, descricao: 'Regras de Mandela, EC 104/19 e clareza.' },
-        ],
-        dicasRedacaoBanca: [
-          'Destaque o prazo ATUAL do RDD (até 2 anos), nunca o antigo prazo de 360 dias.',
-        ],
-      });
-    } else {
-      novas.push({
-        id: `discursiva-${c.id}`,
-        concursoId: c.id,
-        titulo: `Redação / Caso Prático ${c.sigla}: Policiamento Ostensivo, Lei 14.751/23 e Garantias Constitucionais`,
-        contextoCasoPratico: `Durante patrulhamento ostensivo da ${c.sigla} (${c.uf || 'BR'}), uma guarnição recebe denúncia anônima sobre possível crime em residência, sem diligências prévias nem mandado judicial.`,
-        perguntaComando: `Considerando a CF/88 (art. 5º, XI e art. 144), a jurisprudência do STF (Tema 280) e a Lei Orgânica Nacional nº 14.751/2023, redija análise fundamentada explicando: (1) limites do ingresso domiciliar sem mandado; (2) distinção entre crime militar e transgressão disciplinar (ADI 6.595); e (3) papel da força estadual na preservação da ordem pública.`,
-        padraoRespostaOficial: `Segundo o Tema 280 do STF (RE 603.616), denúncia anônima isolada não autoriza entrada forçada em domicílio; exigem-se fundadas razões prévias documentadas. Transgressão gera responsabilidade disciplinar, enquanto o crime militar exige previsão penal. Na ADI 6.595, o STF declarou a Lei nº 13.967/2019 inconstitucional por vícios formais e materiais. A sanção administrativa depende do regime aplicável e do devido processo. Nos termos do art. 144, §5º, CF e Lei 14.751/2023, a PM executa policiamento ostensivo e preservação da ordem, com respeito estrito às garantias fundamentais.`,
-        criteriosAvaliacao: [
-          { criterio: 'Inviolabilidade Domiciliar e Tema 280 STF', pesoMaximo: 4, descricao: 'Exigir fundadas razões prévias além de denúncia anônima.' },
-          { criterio: 'Direito Militar (Lei 14.751/23 e ADI 6.595)', pesoMaximo: 3, descricao: 'Diferenciar transgressão disciplinar e crime militar.' },
-          { criterio: 'Coesão e Norma-Padrão', pesoMaximo: 3, descricao: 'Clareza técnica conforme estilo da banca.' },
-        ],
-        dicasRedacaoBanca: [
-          `Adapte o estilo de argumentação para a banca de referência (${c.banca}).`,
-          'Cite expressamente o art. 5º, XI da CF, Tema 280 STF e Lei 14.751/2023.',
-        ],
-      });
-    }
-    idsExistentes.add(c.id);
-  }
-
-  return [...existentes, ...novas];
+  return [...existentes, ...novas, ...CASOS_POR_FAMILIA];
 }
