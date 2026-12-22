@@ -25,6 +25,8 @@ import { AULAS_ECONOMIA } from './economia';
 import { AULAS_ENGENHARIA } from './engenhariaObras';
 import { AULAS_ESTATISTICA } from './estatistica';
 import { AULAS_GEOCIENCIAS } from './geociencias';
+import { AULAS_GEOLOGIA } from './geologia';
+import { AULAS_GEOPROCESSAMENTO_APLICADO } from './geoprocessamentoAplicado';
 import { MODULO_HISTORIA_GEOGRAFIA } from './historiaGeografia';
 import { AULAS_LEGISLACAO_ESPECIAL } from './legislacaoEspecial';
 import {
@@ -58,6 +60,7 @@ import { AULAS_GESTAO_PUBLICA, AULAS_POLITICAS } from './politicasGestao';
 import { AULAS_INGLES_TECNICO, AULAS_TI_CONTROLE } from './tiControle';
 import { MODULO_TRIBUTARIO_FINANCEIRO } from './tributarioFinanceiro';
 import { AULAS_PESQUISA, AULAS_TURISMO } from './turismoPesquisa';
+import { MODULOS_TECNICOS } from './modulosTecnicos';
 
 const AULAS_AVULSAS = [...AULAS_FINANCAS_PUBLICAS, ...AULAS_DETRAN, ...AULAS_BIOLOGIA_DOCENCIA];
 const aulas = (...ids: string[]): TopicoTeoriaItem[] =>
@@ -105,7 +108,7 @@ const MODULOS_MARANHAO: ModuloDisciplinaTeoria[] = [
     sigla: 'GEO-TEC',
     concursosAlvo: [],
     descricao: 'Sensoriamento remoto, geodésia, SIG, hidrologia, solos, geomorfologia, biomas e ciclos biogeoquímicos.',
-    topicos: AULAS_GEOCIENCIAS,
+    topicos: [...AULAS_GEOCIENCIAS, ...AULAS_GEOLOGIA, ...AULAS_GEOPROCESSAMENTO_APLICADO],
   },
   {
     id: 'turismo',
@@ -165,6 +168,7 @@ const MODULOS_MARANHAO: ModuloDisciplinaTeoria[] = [
     topicos: AULAS_SERVICO_SOCIAL,
   },
   ...MODULOS_DOCENCIA,
+  ...MODULOS_TECNICOS,
 ];
 
 /** Módulos criados a partir dos temas que as provas oficiais cobram e o acervo não cobria. */

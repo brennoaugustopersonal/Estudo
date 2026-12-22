@@ -13,6 +13,7 @@ import { BATERIAS_ENGENHARIA } from './estado/engenhariaObras';
 import { BATERIAS_ESTATISTICA_IMESC } from './estado/estatistica';
 import { BATERIAS_GEOCIENCIAS } from './estado/geociencias';
 import { BATERIAS_POLITICAS_GESTAO } from './estado/politicasGestao';
+import { BATERIAS_TECNICOS } from './estado/tecnicos';
 import { BATERIAS_CRIPTOGRAFIA, BATERIAS_INGLES_TECNICO, BATERIAS_TI_CONTROLE } from './estado/tiControle';
 import { BATERIAS_REALIDADE_MA, BATERIAS_PESQUISA, BATERIAS_TURISMO } from './estado/turismoPesquisa';
 import { BATERIAS_MA_FINANCAS } from './financas';
@@ -64,6 +65,7 @@ const BATERIAS: BateriaDeAula[] = [
   ...BATERIAS_TI_CONTROLE,
   ...BATERIAS_INGLES_TECNICO,
   ...BATERIAS_ENGENHARIA,
+  ...BATERIAS_TECNICOS,
 ];
 
 const carreiras = carreirasPorAula(CONCURSOS_DATA);

@@ -1,0 +1,103 @@
+import { aula } from './construtor';
+
+const D = 'geociencias';
+
+/** Geoprocessamento avançado para SEMA-MA e agrimensura. Decreto nº 4.449/2002 conferido com a redação do Decreto nº 12.689/2025. */
+export const AULAS_GEOPROCESSAMENTO_APLICADO = [
+  aula({
+    id: 'gis-processamento-imagens-classificacao-acuracia',
+    titulo: 'Processamento Digital de Imagens, Classificação e Acurácia',
+    subtitulo: 'Correções, realce, índices, classificação supervisionada, matriz de confusão e índice kappa',
+    disciplina: D,
+    base: ['JENSEN, J. R. Sensoriamento remoto do ambiente', 'NOVO, E. M. L. M. Sensoriamento remoto: princípios e aplicações', 'Programa de Geoprocessamento da SEMA, Edital 02/2026 (FCC)'],
+    resumo:
+      'Primeiro se corrige a imagem, depois se realça e se classifica. Classificação sem conferência de campo é só um desenho colorido. A matriz de confusão mostra onde o mapa erra: omissão é deixar de fora, comissão é incluir o que não é.',
+    secoes: [
+      ['Correções', 'Radiométrica: transforma número digital em radiância ou refletância e corrige falhas do sensor. Atmosférica: reduz o efeito de vapor e aerossol, indispensável para comparar datas. Geométrica: usa pontos de controle para ajustar a posição. Ortorretificação também corrige o efeito do relevo, com modelo de elevação. O erro médio quadrático (RMS) informa a qualidade do ajuste.', ['Comparar datas: correção atmosférica', 'Relevo: ortorretificação']],
+      ['Reamostragem e realce', 'Vizinho mais próximo mantém o valor original e é o indicado antes de classificar. Bilinear e cúbica suavizam. Contraste redistribui os tons. Filtro passa-baixa suaviza ruído; passa-alta destaca bordas. Análise de componentes principais reduz bandas repetidas. Fusão combina banda pancromática, de maior detalhe, com bandas coloridas.', ['Classificar: vizinho mais próximo']],
+      ['Índices', 'NDVI = (IVP - V) ÷ (IVP + V), de -1 a 1; vegetação densa fica perto de 0,8. Água tende a valor negativo; solo exposto, perto de zero. NDWI realça água. NBR = (IVP - SWIR) ÷ (IVP + SWIR) destaca área queimada; a diferença entre antes e depois mede a severidade.', ['NDVI: vegetação', 'NBR: queimada']],
+      ['Classificação', 'Não supervisionada: o programa agrupa pixels parecidos, como no k-médias, e o analista dá nome às classes. Supervisionada: o analista fornece amostras de treinamento, e o algoritmo classifica: máxima verossimilhança, árvore de decisão, random forest, máquina de vetores de suporte. Orientada a objeto: segmenta a imagem em regiões e usa forma, textura e contexto; funciona melhor em alta resolução.'],
+      ['Avaliar o mapa', 'Usam-se amostras independentes das de treinamento. Matriz de confusão cruza mapa e referência. Exatidão global = acertos ÷ total. Exatidão do produtor = acertos ÷ total da referência na classe; o complemento é o erro de omissão. Exatidão do usuário = acertos ÷ total do mapa na classe; o complemento é o erro de comissão. Kappa desconta o acerto casual.', ['Omissão: faltou no mapa', 'Comissão: sobrou no mapa']],
+      ['Mudança no tempo', 'Use a mesma estação do ano, sensores compatíveis e imagens corrigidas. Comparação pós-classificação mostra de qual classe para qual classe mudou, mas soma os erros dos dois mapas. Série temporal separa ciclo natural de desmate. PRODES dá a taxa anual de desmatamento por corte raso na Amazônia; DETER emite alertas para fiscalização. MapBiomas produz mapas anuais de cobertura e uso.', ['PRODES: taxa anual', 'DETER: alerta']],
+    ],
+    tabela: { titulo: 'Erros da classificação', colunas: ['Erro', 'O que houve', 'Quem se prejudica'], linhas: [['Omissão', 'A área existe e não entrou na classe', 'Quem quer achar tudo, como a fiscalização'], ['Comissão', 'A área entrou na classe sem ser', 'Quem vai a campo e não encontra']] },
+    mnemonicos: [['Omissão = omiti', 'Deixei de mapear', 'Liga-se à exatidão do produtor.'], ['IV menos V sobre IV mais V', 'NDVI', 'Infravermelho próximo e vermelho.']],
+    dicas: ['Classe rara pode ter erro alto escondido por uma exatidão global ótima.', 'Queimada confunde-se com água e sombra: use banda do infravermelho de ondas curtas.'],
+    pegadinhas: [['Amostra de validação não pode ser a de treinamento.', 'Testar com os mesmos pontos usados para ensinar.'], ['DETER é alerta, não taxa oficial anual.', 'Somar alertas e chamar de PRODES.'], ['Vizinho mais próximo preserva o valor do pixel.', 'Usar interpolação cúbica antes de classificar.']],
+    armadilha: 'Queda de NDVI na seca do Cerrado pode ser só a estação. Sem comparar com o mesmo mês de outros anos, aponta-se desmatamento que não existe.',
+    exemplo: { titulo: 'Lendo a matriz', cenario: 'Classe floresta: 90 pontos no mapa, 80 corretos. Na referência, há 100 pontos de floresta. Total do mapa: 200 pontos, 170 corretos.', passos: ['Exatidão global: 170 ÷ 200 = 85%.', 'Usuário: 80 ÷ 90 = 88,9%. Comissão: 11,1%.', 'Produtor: 80 ÷ 100 = 80%. Omissão: 20%.', 'O mapa deixa de fora mais floresta do que inclui por engano.'], conclusao: 'Para medir a área total de floresta, o mapa subestima. A classe precisa de mais amostras.' },
+    quiz: [['Área queimada é realçada pelo índice:', ['NBR', 'IQA', 'IET', 'RQD'], 0, 'Usa infravermelho próximo e de ondas curtas.'], ['Pixels de floresta classificados como pasto são, para a classe floresta, erro de:', ['comissão', 'omissão', 'escala', 'projeção'], 1, 'A floresta ficou de fora da própria classe.']],
+  }),
+  aula({
+    id: 'gis-bancos-espaciais-metadados-ogc',
+    titulo: 'Bancos de Dados Espaciais, Metadados, Padrões OGC e Automação',
+    subtitulo: 'Formatos, topologia, junção, INDE, WMS e WFS, qualidade de dados e QGIS',
+    disciplina: D,
+    base: ['Decreto nº 6.666/2008: Infraestrutura Nacional de Dados Espaciais (INDE)', 'Perfil de Metadados Geoespaciais do Brasil', 'Padrões do Open Geospatial Consortium (OGC)'],
+    resumo:
+      'Dado sem metadado não tem origem, data nem precisão conhecidas. WMS entrega figura do mapa; WFS entrega as feições, que podem ser editadas e medidas. Banco espacial guarda geometria e atributo juntos e responde a perguntas de lugar.',
+    secoes: [
+      ['Formatos', 'Vetor: ponto, linha e polígono. Shapefile é conjunto de arquivos: .shp (geometria), .shx (índice), .dbf (atributos) e .prj (sistema de referência). GeoPackage reúne tudo em um só arquivo. KML e GeoJSON servem para troca e web. Matricial: GeoTIFF guarda a imagem com a posição. Tabela com coordenada vira camada de pontos.', ['Sem .prj: referência desconhecida', 'GeoPackage: arquivo único']],
+      ['Banco de dados espacial', 'PostgreSQL com PostGIS guarda geometrias e aceita consulta SQL espacial. Funções comuns: ST_Intersects (se tocam ou cruzam), ST_Within (está dentro), ST_Buffer (faixa), ST_Area e ST_Intersection (gera a parte comum). Índice espacial GiST acelera a busca. Chave primária identifica cada registro.', ['Intersects: teste', 'Intersection: nova geometria']],
+      ['Topologia e junções', 'Topologia trata relações: vizinhança, conexão e continência. Erros: sobreposição, vazio entre polígonos, linha que não chega ou que passa do ponto. Junção por atributo usa campo comum, como o código do município. Junção espacial usa a posição. Ao unir, confira o tipo do campo: código como texto e como número não casam.'],
+      ['Metadados e INDE', 'Metadado informa o quê, quem, quando, onde, como e com que qualidade. A INDE, instituída pelo Decreto nº 6.666/2008, organiza o compartilhamento de dados geoespaciais entre os órgãos. Qualidade se avalia por completude, consistência lógica, exatidão posicional, temporal e temática. Linhagem é o histórico de origem e tratamento.', ['Linhagem: de onde veio e o que se fez']],
+      ['Serviços na web', 'WMS: imagem do mapa. WMTS: imagem em blocos prontos, mais rápido. WFS: feições vetoriais. WCS: dados matriciais com os valores. Interoperabilidade é a capacidade de sistemas diferentes trocarem e usarem o dado. Padrão aberto evita depender de um fornecedor.', ['WMS: figura', 'WFS: feição', 'WCS: matriz de valores']],
+      ['QGIS e automação', 'QGIS é livre e tem modelador gráfico, processamento em lote e Python (PyQGIS). Automatizar reduz erro repetido e documenta o método. Projeto organizado separa dado bruto, tratado e resultado, nomeia versões e registra parâmetros. Reprodutibilidade é outra pessoa conseguir chegar ao mesmo mapa. Para isso, guarde o dado original sem alteração, anote cada ferramenta e valor usado e publique o metadado junto com o resultado. Cópia de segurança em outro local evita perder meses de trabalho de campo.'],
+    ],
+    tabela: { titulo: 'Serviços OGC', colunas: ['Serviço', 'O que entrega', 'Uso'], linhas: [['WMS', 'Imagem do mapa', 'Fundo de visualização'], ['WMTS', 'Blocos de imagem prontos', 'Visualização rápida'], ['WFS', 'Feições com atributos', 'Análise e edição'], ['WCS', 'Matriz com valores', 'Modelo de elevação, imagem']] },
+    mnemonicos: [['M de Mapa, F de Feição, C de Cobertura', 'WMS, WFS e WCS', 'O que cada serviço entrega.'], ['SHP sem PRJ é endereço sem cidade', 'Falta o sistema de referência', 'Conferir antes de sobrepor.']],
+    dicas: ['Não calcule área em coordenadas geográficas: use projeção adequada.', 'Atribuir sistema de referência não é o mesmo que reprojetar.'],
+    pegadinhas: [['WMS não permite medir atributo da feição.', 'Baixar polígono por WMS.'], ['Reprojetar muda as coordenadas; definir a projeção só rotula.', 'Trocar as duas operações.'], ['Dado oficial também precisa de metadado.', 'Dispensar a conferência porque a fonte é pública.']],
+    armadilha: 'Camadas que aparecem alinhadas na tela podem ter sistemas diferentes, porque o programa ajusta a exibição. Para calcular, deixe todas no mesmo sistema.',
+    exemplo: { titulo: 'Sobreposição de imóvel com APP', cenario: 'É preciso saber quanto de um imóvel cai em APP de rio, com base de hidrografia e limite do imóvel.', passos: ['Conferir metadados, data e escala das bases.', 'Colocar as camadas no mesmo sistema projetado.', 'Gerar a faixa com buffer a partir da borda do leito.', 'Fazer a interseção com o imóvel.', 'Calcular a área e conferir com imagem e campo.'], conclusao: 'O resultado vale dentro da precisão da base. Hidrografia em 1:250.000 não serve para faixa de 30 metros.' },
+    quiz: [['Para receber feições vetoriais editáveis de um servidor, usa-se:', ['WMS', 'WMTS', 'WFS', 'JPEG'], 2, 'WFS entrega geometria e atributos.'], ['O arquivo do shapefile que guarda os atributos é o:', ['.shp', '.dbf', '.shx', '.prj'], 1, 'O .dbf é a tabela.']],
+  }),
+  aula({
+    id: 'gis-mde-analise-territorial-aplicacoes',
+    titulo: 'Modelos de Elevação, Análise Territorial e Mapas de Risco',
+    subtitulo: 'Declividade, bacias, interpolação, álgebra de mapas, sobreposição ponderada e drones',
+    disciplina: D,
+    base: ['Lei nº 12.651/2012, arts. 4º e 29', 'BURROUGH, P. A.; McDONNELL, R. A. Principles of geographical information systems', 'Programa de Geoprocessamento da SEMA, Edital 02/2026 (FCC)'],
+    resumo:
+      'Do modelo de elevação saem declividade, rede de drenagem, bacias e áreas inundáveis. Modelo de superfície vê a copa da árvore; modelo de terreno vê o chão. Mapa de risco cruza fatores com pesos e precisa explicar de onde vieram os pesos.',
+    secoes: [
+      ['Modelos', 'Modelo digital de terreno (MDT) representa o solo. Modelo digital de superfície (MDS) inclui copas e telhados. MDS menos MDT dá a altura dos objetos. Fontes: curvas de nível, radar, laser aerotransportado (LiDAR) e fotografia de drone. LiDAR atravessa parte da vegetação e registra o chão. Resolução de 30 m não mostra canal estreito.', ['MDT: chão', 'MDS: topo dos objetos']],
+      ['Derivados do relevo', 'Declividade é a variação da altitude pela distância: 45º equivalem a 100%. Orientação de vertente mostra para onde a encosta está voltada. Curvatura indica se concentra ou dispersa água. Curvas próximas mostram encosta íngreme. Convergência em V no sentido da nascente indica vale.', ['45º = 100%', 'Curvas juntas: íngreme']],
+      ['Bacia hidrográfica', 'Etapas: preencher depressões falsas, calcular direção do fluxo, calcular fluxo acumulado, definir limiar para a drenagem, marcar o exutório e delimitar a bacia. Limiar baixo gera rede densa demais. Exutório fora do canal extrai bacia errada.', ['Preencher, direção, acumulado, exutório']],
+      ['Interpolação e padrões', 'Interpolar estima valor onde não se mediu. Inverso da distância (IDW): ponto próximo pesa mais. Krigagem usa a dependência espacial descrita pelo semivariograma e informa o erro. Thiessen dá a cada área o valor do ponto mais próximo. Mapa de calor (kernel) mostra concentração. Índice de Moran indica se valores parecidos ficam juntos.', ['Krigagem: dá o erro da estimativa']],
+      ['Álgebra de mapas', 'Operações entre camadas matriciais, pixel a pixel. Na sobreposição ponderada, cada fator recebe nota por classe e peso; a soma dos pesos é 1. O processo analítico hierárquico (AHP) compara fatores dois a dois e testa a consistência. Restrição absoluta, como unidade de proteção integral, entra como máscara, e não como peso.'],
+      ['Aplicações', 'APP e Reserva Legal: faixa e cálculo. CAR: checar sobreposição entre imóveis, terra indígena e unidade de conservação. Queimada: focos de calor e área queimada são coisas diferentes. Fragmentação: área, forma e distância das manchas. Fiscalização: cruzar alerta, licença e autorização de supressão. Drone: detalhe de centímetros, com plano de voo, sobreposição de fotos e pontos de controle. O produto é um ortomosaico e um modelo de superfície, úteis para medir talude, pilha de material e supressão recente. O voo segue as regras de registro e de uso do espaço aéreo.', ['Foco de calor não é área queimada']],
+    ],
+    tabela: { titulo: 'Interpolação', colunas: ['Método', 'Ideia', 'Quando usar'], linhas: [['IDW', 'Peso cai com a distância', 'Pontos bem distribuídos'], ['Krigagem', 'Modela a dependência espacial', 'Muitos pontos e necessidade de erro'], ['Thiessen', 'Valor do ponto mais próximo', 'Chuva com poucos postos']] },
+    mnemonicos: [['Terreno é terra; superfície é o que se vê de cima', 'MDT e MDS', 'Diferença entre os modelos.'], ['PreDiAcEx', 'Preencher, Direção, Acumulado, Exutório', 'Passos para delimitar a bacia.']],
+    dicas: ['Declividade de 100% não é parede vertical: é 45º.', 'Some os pesos antes de aceitar um mapa ponderado.'],
+    pegadinhas: [['MDS sobre floresta mostra a copa.', 'Usá-lo para achar encosta sob mata sem correção.'], ['Foco de calor é detecção de alta temperatura.', 'Converter número de focos em hectares queimados.'], ['Área proibida é restrição.', 'Dar apenas peso alto a uma área onde nada pode ser feito.']],
+    armadilha: 'Mapa em 1:10.000 feito com base de 1:100.000 não ganha precisão. Ampliar a escala de impressão só aumenta o erro visível.',
+    exemplo: { titulo: 'Suscetibilidade à erosão', cenario: 'Pesos: declividade 0,5; solo 0,3; cobertura 0,2. Em um pixel, as notas são 4, 5 e 2, de 1 a 5.', passos: ['Declividade: 0,5 x 4 = 2,0.', 'Solo: 0,3 x 5 = 1,5.', 'Cobertura: 0,2 x 2 = 0,4.', 'Total: 3,9.'], conclusao: 'Na escala de 1 a 5, o pixel tem suscetibilidade alta. A classe final depende dos cortes definidos e da conferência em campo.' },
+    quiz: [['A diferença entre MDS e MDT em uma floresta corresponde aproximadamente a:', ['altura das árvores', 'declividade', 'largura do rio', 'escala do mapa'], 0, 'Topo menos chão.'], ['A primeira operação ao extrair drenagem de um modelo de elevação é:', ['colorir o mapa', 'preencher depressões falsas', 'calcular NDVI', 'fazer junção de tabela'], 1, 'Sem isso, o fluxo fica preso em falhas do modelo.']],
+  }),
+  aula({
+    id: 'gis-gnss-georreferenciamento-imoveis',
+    titulo: 'GNSS e Georreferenciamento de Imóveis Rurais',
+    subtitulo: 'Métodos de posicionamento, SIRGAS2000, certificação do INCRA, CAR e prazo atual',
+    disciplina: D,
+    base: ['Lei nº 10.267/2001', 'Decreto nº 4.449/2002, arts. 9º e 10, com o Decreto nº 12.689/2025', 'Lei nº 6.015/1973, arts. 176 e 225'],
+    resumo:
+      'O receptor calcula a posição com sinal de ao menos quatro satélites. Para limite de imóvel, posição de celular não basta: é preciso método relativo e referência ao SIRGAS2000. O INCRA certifica que não há sobreposição; ele não diz quem é o dono.',
+    secoes: [
+      ['Como funciona', 'GNSS reúne GPS (Estados Unidos), GLONASS (Rússia), Galileo (União Europeia) e BeiDou (China). Quatro satélites dão as três coordenadas e corrigem o relógio do receptor. Erros: ionosfera, troposfera, relógio, órbita e multicaminho, quando o sinal reflete em parede ou água. PDOP baixo indica boa geometria dos satélites.', ['Quatro satélites no mínimo', 'PDOP baixo é melhor']],
+      ['Métodos', 'Absoluto ou por ponto simples: um receptor, erro de metros. Relativo: usa base em ponto conhecido e corrige o receptor móvel, chegando a centímetros. Estático: ocupação longa, alta precisão. RTK: correção em tempo real por rádio ou internet. Pós-processado: correção no escritório. Posicionamento por ponto preciso (PPP): um receptor, com órbitas e relógios precisos; o IBGE oferece o serviço. A Rede Brasileira de Monitoramento Contínuo (RBMC) fornece dados de base.', ['RTK: tempo real', 'RBMC: base do IBGE']],
+      ['Referência e altitude', 'SIRGAS2000 é o sistema geodésico oficial do Brasil. Altitude do GNSS é elipsoidal (h). A altitude ligada ao nível médio do mar é obtida com a ondulação do geoide (N): H = h - N, em valor aproximado. Coordenadas UTM precisam do fuso; o Maranhão está nos fusos 22 e 23, com meridianos centrais 51º e 45º oeste.', ['H = h - N']],
+      ['Exigência legal', 'A Lei nº 10.267/2001 alterou a Lei de Registros Públicos e exigiu memorial descritivo com coordenadas georreferenciadas ao Sistema Geodésico Brasileiro. O documento é assinado por profissional habilitado, com responsabilidade técnica registrada (Decreto nº 4.449/2002, art. 9º). A exigência se liga a desmembramento, parcelamento, remembramento, transferência e ações judiciais sobre o imóvel.'],
+      ['Certificação', 'O INCRA certifica que a poligonal não se sobrepõe a outra do seu cadastro e que o memorial atende às exigências técnicas (art. 9º, § 1º). A certificação não reconhece o domínio nem a exatidão dos limites indicados pelo proprietário (§ 2º). A análise é feita no Sistema de Gestão Fundiária (SIGEF).', ['Certificar não é dar título']],
+      ['Prazo e CAR', 'O Decreto nº 12.689/2025 unificou o prazo: a identificação georreferenciada passa a ser exigida, nos casos de registro previstos, a partir de 21 de outubro de 2029. O CAR é outra obrigação, de natureza ambiental e declaratória. Um imóvel pode ter CAR e não ter certificação do INCRA, e o contrário.', ['21/10/2029', 'CAR: ambiental', 'SIGEF: fundiário']],
+    ],
+    tabela: { titulo: 'CAR e certificação do INCRA', colunas: ['Aspecto', 'CAR', 'Certificação'], linhas: [['Finalidade', 'Regularidade ambiental', 'Limites sem sobreposição'], ['Base', 'Lei nº 12.651/2012', 'Lei nº 10.267/2001'], ['Prova propriedade?', 'Não', 'Não'], ['Precisão', 'Declaratória', 'Norma técnica do INCRA']] },
+    mnemonicos: [['H = h - N', 'Altitude do mapa é a do satélite menos o geoide', 'Conversão de altitudes.'], ['Quatro para três', 'Quatro satélites para três coordenadas', 'O quarto corrige o relógio.']],
+    dicas: ['Celular serve para localizar, não para definir divisa.', 'Livro ou questão antiga traz prazo por tamanho de imóvel. A regra vigente é a do decreto de 2025.'],
+    pegadinhas: [['A certificação do INCRA não reconhece domínio.', 'Tratá-la como título de propriedade.'], ['O prazo atual é 21/10/2029.', 'Repetir o escalonamento antigo por hectares.'], ['SAD69 não é o sistema oficial atual.', 'Usar base antiga sem transformar para SIRGAS2000.']],
+    armadilha: 'Duas medições podem diferir dezenas de metros só por troca de datum. Antes de acusar invasão, confira o sistema de referência.',
+    exemplo: { titulo: 'Altitude para obra', cenario: 'O GNSS informou h = 32,4 m. O modelo geoidal indica N = -24,1 m no local.', passos: ['H = h - N.', 'H = 32,4 - (-24,1).', 'H = 56,5 m.', 'Confira o sinal de N: ele muda o resultado.'], conclusao: 'Usar 32,4 m como cota de projeto daria erro superior a 24 metros.' },
+    quiz: [['O sistema geodésico de referência oficial no Brasil é o:', ['SAD69', 'Córrego Alegre', 'SIRGAS2000', 'WGS72'], 2, 'É o único oficial desde 2015.'], ['A certificação do INCRA confirma que:', ['o declarante é o dono', 'a poligonal não se sobrepõe a outra do cadastro', 'o imóvel é produtivo', 'há licença ambiental'], 1, 'Art. 9º, § 1º, do Decreto nº 4.449/2002.']],
+  }),
+];

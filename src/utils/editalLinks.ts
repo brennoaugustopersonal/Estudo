@@ -216,6 +216,27 @@ export const MAPA_MODULO_TEORIA_PARA_ESTUDO: Record<
   'pesquisa-indicadores': {
     questoesDisciplinaId: 'pesquisa',
   },
+  'atendimento-socioeducativo': {
+    questoesDisciplinaId: 'socioeducativo',
+  },
+  'gestao-ambiental-licenciamento': {
+    questoesDisciplinaId: 'gestao-ambiental',
+  },
+  'biodiversidade-fauna-flora': {
+    questoesDisciplinaId: 'biodiversidade',
+  },
+  'agua-saneamento-poluicao': {
+    questoesDisciplinaId: 'saneamento-ambiental',
+  },
+  'quimica-laboratorio-ambiental': {
+    questoesDisciplinaId: 'quimica-ambiental',
+  },
+  'mar-costa-pesca': {
+    questoesDisciplinaId: 'mar-pesca',
+  },
+  'meteorologia-clima': {
+    questoesDisciplinaId: 'meteorologia',
+  },
   'direito-previdenciario': {
     questoesDisciplinaId: 'dir-previdenciario',
   },

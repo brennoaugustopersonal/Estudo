@@ -92,11 +92,11 @@ test('QUESTOES_DATA tem >= 4.500 questões distintas e comentadas, IDs únicos, 
   assert.ok(pctoCount >= 65, `Esperado >= 65 questões vinculadas a PC-TO, encontrado ${pctoCount}`);
 });
 
-test('TEORIA_COMPLETA_DATA tem 64 módulos, 513 tópicos aprofundados (nível apostila) e >= 3 pegadinhas por tópico', () => {
+test('TEORIA_COMPLETA_DATA tem 71 módulos, 560 tópicos aprofundados (nível apostila) e >= 3 pegadinhas por tópico', () => {
   assert.equal(
     TEORIA_COMPLETA_DATA.length,
-    64,
-    `Esperado exatamente 64 módulos, encontrado ${TEORIA_COMPLETA_DATA.length}`
+    71,
+    `Esperado exatamente 71 módulos, encontrado ${TEORIA_COMPLETA_DATA.length}`
   );
 
   const idsValidos = new Set(QUESTOES_DATA.map((q) => q.id));
@@ -157,7 +157,7 @@ test('TEORIA_COMPLETA_DATA tem 64 módulos, 513 tópicos aprofundados (nível ap
     }
   }
 
-  assert.equal(totalTopicos, 513, `Esperado 513 tópicos teóricos, encontrado ${totalTopicos}`);
+  assert.equal(totalTopicos, 560, `Esperado 560 tópicos teóricos, encontrado ${totalTopicos}`);
 });
 
 test('Módulos complementares atingem metas de expansão (Lei Seca, Jurisprudência, Discursivas, Cadernos, TAF, Provas)', () => {

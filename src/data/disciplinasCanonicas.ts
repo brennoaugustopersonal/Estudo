@@ -58,4 +58,11 @@ export const DISCIPLINAS_CANONICAS_MAP: Record<string, string> = {
   turismo: 'Turismo',
   engenharia: 'Engenharia e Obras Públicas',
   pesquisa: 'Pesquisa e Indicadores Sociais',
+  biodiversidade: 'Biodiversidade, Fauna e Flora',
+  socioeducativo: 'Atendimento Socioeducativo',
+  'gestao-ambiental': 'Gestão Ambiental e Licenciamento',
+  'saneamento-ambiental': 'Água, Saneamento e Controle da Poluição',
+  'quimica-ambiental': 'Química Ambiental e Laboratório',
+  'mar-pesca': 'Oceanografia, Zona Costeira e Pesca',
+  meteorologia: 'Meteorologia e Clima',
 };
