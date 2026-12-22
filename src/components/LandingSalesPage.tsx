@@ -13,7 +13,7 @@ import {
   MoonStar,
   Sparkles,
 } from 'lucide-react';
-import { CONCURSOS_DATA } from '../data/concursos';
+import VITRINE from '../data/vitrineCarreiras.json';
 import { ACERVO, numero } from '../config/numeros';
 import { PLANOS_ASSINATURA, TRIAL_DIAS, formatarBRL } from '../config/planos';
 import { acionadorDialogo, DialogoUI } from './DialogoUI';
@@ -63,17 +63,10 @@ export const LandingSalesPage: React.FC<LandingSalesPageProps> = ({
   aoAbrirAuth,
 }) => {
   const [faqAberta, setFaqAberta] = useState<number | null>(0);
-  const [regiaoPreview, setRegiaoPreview] = useState<string>('Nacional');
+  const [regiaoPreview, setRegiaoPreview] = useState<keyof typeof VITRINE>('Nacional');
   const [modalLegal, setModalLegal] = useState<'termos' | 'privacidade' | null>(null);
 
-  const carreirasPreview = CONCURSOS_DATA.filter((c) => c.regiao === regiaoPreview)
-    .sort((a, b) => {
-      const prioridade = Number(Boolean(b.destaque)) - Number(Boolean(a.destaque));
-      if (prioridade) return prioridade;
-      return a.sigla.localeCompare(b.sigla, 'pt-BR');
-    })
-    .slice(0, 9);
-  const totalNaRegiao = CONCURSOS_DATA.filter((c) => c.regiao === regiaoPreview).length;
+  const { total: totalNaRegiao, carreiras: carreirasPreview } = VITRINE[regiaoPreview];
 
   return (
     <div className="pagina-publica min-h-screen wrap-anywhere bg-[#f8fafc] dark:bg-[#050506] text-slate-900 dark:text-[#cfcfd8] transition-colors">
@@ -178,13 +171,13 @@ export const LandingSalesPage: React.FC<LandingSalesPageProps> = ({
                       <p className="text-sm text-slate-300">{carreira.cargo}</p>
                     </div>
                     <span className="shrink-0 text-xs tabular-nums text-orange-200">
-                      {carreira.disciplinas.length} matérias
+                      {carreira.materias} matérias
                     </span>
                   </li>
                 ))}
               </ul>
               <a href="#carreiras" className="mt-2 inline-flex items-center gap-2 text-sm font-bold hover:underline">
-                Catálogo com {CONCURSOS_DATA.length} carreiras <ArrowRight className="w-4 h-4" />
+                Catálogo com {ACERVO.carreiras} carreiras <ArrowRight className="w-4 h-4" />
               </a>
             </aside>
           </div>
@@ -200,7 +193,7 @@ export const LandingSalesPage: React.FC<LandingSalesPageProps> = ({
               Encontre sua carreira
             </h2>
             <p className="text-sm text-slate-600 dark:text-[#9898a6]">
-              O catálogo reúne {CONCURSOS_DATA.length} carreiras. As disciplinas e bancas são referências de estudo e podem variar a cada novo edital.
+              O catálogo reúne {ACERVO.carreiras} carreiras. As disciplinas e bancas são referências de estudo e podem variar a cada novo edital.
             </p>
           </div>
 
@@ -245,7 +238,7 @@ export const LandingSalesPage: React.FC<LandingSalesPageProps> = ({
                     {c.cargo}
                   </div>
                   <p className="text-xs text-slate-500 dark:text-[#9898a6]">
-                    {c.uf || 'BR'} · {c.disciplinas.length} disciplinas
+                    {c.uf || 'BR'} · {c.materias} disciplinas
                   </p>
                 </div>
               </div>

@@ -33,7 +33,7 @@ import {
 } from '../utils/gamification';
 import { METAS_PADRAO, sanitizarMetas, metaDiariaDaSemanal, ehLicaoConcluida, extrairDataLocalDeString } from '../utils/goals';
 import { obterDataChaveLocal } from '../utils/engagementEngine';
-import { CONFIG_CRONOGRAMA_PADRAO } from '../utils/cronogramaEngine';
+import { CONFIG_CRONOGRAMA_PADRAO } from '../config/cronograma';
 import { mesclarQuestoesComRecortes } from '../utils/examClipper';
 import { idAulaLida, nivelPorDesempenho, progressoDoEdital } from '../utils/progressoEdital';
 import { aulaDoTopico, topicosDaAula } from '../utils/indiceTeoria';

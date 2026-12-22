@@ -6,7 +6,8 @@ import { calcularEstatisticasEditalVerticalizado, resolverLinksTopicoEdital } fr
 import { topicosDaAula } from './indiceTeoria';
 import { idAulaLida, nivelPorDesempenho, progressoDoEdital, type NivelTopico } from './progressoEdital';
 import { contarTopicosCumulativosEdital } from './readiness';
-import { CONFIG_CRONOGRAMA_PADRAO, gerarCronogramaSemanalAdaptativo } from './cronogramaEngine';
+import { CONFIG_CRONOGRAMA_PADRAO } from '../config/cronograma';
+import { gerarCronogramaSemanalAdaptativo } from './cronogramaEngine';
 
 const pcma = CONCURSOS_DATA.find((c) => c.id === 'pcma-investigador')!;
 

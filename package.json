@@ -16,6 +16,7 @@
     "test:rules": "node --import tsx scripts/firestore-rules-check.mjs",
     "gerar:leis": "tsx scripts/gerar-leis.ts",
     "gerar:indice-teoria": "tsx scripts/gerar-indice-teoria.ts",
+    "gerar:vitrine": "tsx scripts/gerar-vitrine.ts",
     "audit:conteudo": "npx tsx scripts/auditoria-conteudo.ts"
   },
   "dependencies": {

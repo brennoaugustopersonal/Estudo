@@ -2,7 +2,8 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import type { ItemRevisaoEspacada } from '../types';
 import { CONCURSOS_DATA } from '../data/concursos';
-import { CONFIG_CRONOGRAMA_PADRAO, gerarCronogramaSemanalAdaptativo } from './cronogramaEngine';
+import { gerarCronogramaSemanalAdaptativo } from './cronogramaEngine';
+import { CONFIG_CRONOGRAMA_PADRAO } from '../config/cronograma';
 
 const base = {
   concurso: CONCURSOS_DATA.find(c => c.id === 'pcma-investigador')!,

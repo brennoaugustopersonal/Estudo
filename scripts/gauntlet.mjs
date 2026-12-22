@@ -3,7 +3,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 import zlib from 'node:zlib';
 
-const MAX_INITIAL_GZIP_KB = 450;
+const MAX_INITIAL_GZIP_KB = 300;
+const MAX_AREA_ALUNO_GZIP_KB = 260;
 const FORBIDDEN_PRELOADS = ['questoes-', 'teoriaCompleta-', 'teoriaEnrichment-'];
 
 function runStep(title, cmd) {
@@ -53,6 +54,29 @@ if (totalGzipKb > MAX_INITIAL_GZIP_KB) {
   console.error(
     `[GAUNTLET FAIL] Orçamento de bundle inicial excedido: ${totalGzipKb.toFixed(2)} kB > ${MAX_INITIAL_GZIP_KB} kB`
   );
+  process.exit(1);
+}
+
+// A área do aluno chega depois do login: soma tudo o que ela importa de forma estática.
+const manifesto = new Map(
+  fs.readdirSync(path.join(distDir, 'assets')).filter((f) => f.endsWith('.js')).map((f) => [f, fs.readFileSync(path.join(distDir, 'assets', f))])
+);
+const daArea = new Set();
+const fila = [...manifesto.keys()].filter((f) => f.startsWith('AreaDoAluno-'));
+if (!fila.length) {
+  console.error('[GAUNTLET FAIL] A área do aluno voltou para o pacote inicial.');
+  process.exit(1);
+}
+while (fila.length) {
+  const f = fila.pop();
+  if (daArea.has(f) || initialJsFiles.has(`/assets/${f}`)) continue;
+  daArea.add(f);
+  for (const m of manifesto.get(f).toString('utf8').matchAll(/(?:from|import)"\.\/([^"]+\.js)"/g)) fila.push(m[1]);
+}
+const areaKb = [...daArea].reduce((n, f) => n + zlib.gzipSync(manifesto.get(f)).length, 0) / 1024;
+console.log(`[GAUNTLET] Área do aluno (depois do login): ${areaKb.toFixed(2)} kB gzip em ${daArea.size} arquivo(s) (teto: ${MAX_AREA_ALUNO_GZIP_KB} kB)`);
+if (areaKb > MAX_AREA_ALUNO_GZIP_KB) {
+  console.error('[GAUNTLET FAIL] Área do aluno acima do teto.');
   process.exit(1);
 }
 

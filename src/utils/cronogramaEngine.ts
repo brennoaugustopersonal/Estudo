@@ -7,19 +7,12 @@ import {
 import { calcularDominioDisciplinasEdital } from './bancaEditalIntelligence';
 import { formatarDataIsoLocal, hojeEmBrasilia, obterDiasDaSemana } from './goals';
 import { aulaDoTopico } from './indiceTeoria';
+import { CONFIG_CRONOGRAMA_PADRAO } from '../config/cronograma';
 import { idArtigo } from './artigosLidos';
 import { idAulaLida, type ProgressoDoEdital } from './progressoEdital';
 import { gerarChaveSubitemEdital, resolverLinksTopicoEdital } from './editalLinks';
 import { CATALOGO_LEIS } from '../data/leis/catalogo';
 import type { RefLei } from '../data/leis/leisPorAula';
-
-export const CONFIG_CRONOGRAMA_PADRAO: ConfiguracaoCronograma = {
-  horasPorDia: 3,
-  diasSemanaAtivos: [1, 2, 3, 4, 5, 6], // Seg a Sáb
-  dataProvaAlvo: '',
-  incluirTAF: true,
-  incluirDiscursiva: true,
-};
 
 export const NOMES_DIAS_SEMANA = [
   'Domingo',

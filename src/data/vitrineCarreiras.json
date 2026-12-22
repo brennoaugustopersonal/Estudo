@@ -1,0 +1,464 @@
+{
+ "Nordeste": {
+  "total": 50,
+  "carreiras": [
+   {
+    "id": "cbmba-soldado",
+    "sigla": "CBMBA",
+    "cargo": "Soldado BM",
+    "banca": "FCC",
+    "uf": "BA",
+    "materias": 10
+   },
+   {
+    "id": "cbmma-soldado",
+    "sigla": "CBMMA",
+    "cargo": "Soldado BM",
+    "banca": "Cebraspe",
+    "uf": "MA",
+    "materias": 8
+   },
+   {
+    "id": "cbmpe-soldado",
+    "sigla": "CBMPE",
+    "cargo": "Soldado BM",
+    "banca": "Instituto AOCP",
+    "uf": "PE",
+    "materias": 8
+   },
+   {
+    "id": "cfo-pmba",
+    "sigla": "CFO-PMBA",
+    "cargo": "Cadete / Oficial PM",
+    "banca": "Comissão própria (SAEB/PMBA)",
+    "uf": "BA",
+    "materias": 6
+   },
+   {
+    "id": "cfo-pmma",
+    "sigla": "CFO-PMMA",
+    "cargo": "Cadete / Oficial PM",
+    "banca": "UEMA (PAES)",
+    "uf": "MA",
+    "materias": 7
+   },
+   {
+    "id": "cfo-pmpe",
+    "sigla": "CFO-PMPE",
+    "cargo": "Cadete / Oficial PM",
+    "banca": "Instituto AOCP",
+    "uf": "PE",
+    "materias": 12
+   },
+   {
+    "id": "pmba-soldado",
+    "sigla": "PMBA",
+    "cargo": "Soldado PM",
+    "banca": "FCC",
+    "uf": "BA",
+    "materias": 10
+   },
+   {
+    "id": "pmma-soldado",
+    "sigla": "PMMA",
+    "cargo": "Soldado PM",
+    "banca": "Cebraspe",
+    "uf": "MA",
+    "materias": 6
+   },
+   {
+    "id": "pmpe-soldado",
+    "sigla": "PMPE",
+    "cargo": "Soldado PM",
+    "banca": "Instituto AOCP",
+    "uf": "PE",
+    "materias": 6
+   }
+  ]
+ },
+ "Nacional": {
+  "total": 10,
+  "carreiras": [
+   {
+    "id": "cfn-fuzileiro",
+    "sigla": "CFN",
+    "cargo": "Soldado Fuzileiro Naval",
+    "banca": "Marinha do Brasil (CPesFN)",
+    "uf": "BR",
+    "materias": 2
+   },
+   {
+    "id": "eear-sargento",
+    "sigla": "EEAR",
+    "cargo": "Sargento Especialista (CFS)",
+    "banca": "Força Aérea Brasileira (EEAR)",
+    "uf": "BR",
+    "materias": 4
+   },
+   {
+    "id": "esa-sargento",
+    "sigla": "ESA",
+    "cargo": "Sargento de Carreira (Área Geral / Combatente)",
+    "banca": "Exército Brasileiro (ESA)",
+    "uf": "BR",
+    "materias": 4
+   },
+   {
+    "id": "espcex-cadete",
+    "sigla": "EsPCEx",
+    "cargo": "Cadete do Exército",
+    "banca": "Exército Brasileiro (EsPCEx)",
+    "uf": "BR",
+    "materias": 7
+   },
+   {
+    "id": "pf-agente",
+    "sigla": "PF",
+    "cargo": "Agente de Polícia Federal",
+    "banca": "CEBRASPE / CESPE",
+    "uf": "BR",
+    "materias": 7
+   },
+   {
+    "id": "policia-penal",
+    "sigla": "POL-PENAL",
+    "cargo": "Inspetor de Polícia Penal (MA) / Agente Federal de Execução Penal",
+    "banca": "CEBRASPE / CESPE",
+    "uf": "BR",
+    "materias": 7
+   },
+   {
+    "id": "prf-policial",
+    "sigla": "PRF",
+    "cargo": "Policial Rodoviário Federal",
+    "banca": "CEBRASPE / CESPE",
+    "uf": "BR",
+    "materias": 4
+   },
+   {
+    "id": "pc-agente",
+    "sigla": "PC Agente",
+    "cargo": "Agente, Escrivão ou Investigador de Polícia",
+    "banca": "CEBRASPE / CESPE",
+    "uf": "BR",
+    "materias": 9
+   },
+   {
+    "id": "pc-delegado",
+    "sigla": "PC Delegado",
+    "cargo": "Delegado de Polícia Civil",
+    "banca": "CEBRASPE / CESPE",
+    "uf": "BR",
+    "materias": 13
+   }
+  ]
+ },
+ "Norte": {
+  "total": 36,
+  "carreiras": [
+   {
+    "id": "cbmpa-soldado",
+    "sigla": "CBMPA",
+    "cargo": "Soldado BM",
+    "banca": "Cebraspe",
+    "uf": "PA",
+    "materias": 6
+   },
+   {
+    "id": "cfo-pmpa",
+    "sigla": "CFO-PMPA",
+    "cargo": "Cadete / Oficial PM",
+    "banca": "Cebraspe",
+    "uf": "PA",
+    "materias": 11
+   },
+   {
+    "id": "pmpa-soldado",
+    "sigla": "PMPA",
+    "cargo": "Soldado PM",
+    "banca": "Cebraspe",
+    "uf": "PA",
+    "materias": 11
+   },
+   {
+    "id": "pp-pa",
+    "sigla": "PP-PA",
+    "cargo": "Policial Penal Estadual (PA)",
+    "banca": "CEBRASPE / CESPE",
+    "uf": "PA",
+    "materias": 6
+   },
+   {
+    "id": "cbmac-soldado",
+    "sigla": "CBMAC",
+    "cargo": "Soldado BM",
+    "banca": "IBADE",
+    "uf": "AC",
+    "materias": 8
+   },
+   {
+    "id": "cbmam-soldado",
+    "sigla": "CBMAM",
+    "cargo": "Soldado BM",
+    "banca": "FGV",
+    "uf": "AM",
+    "materias": 5
+   },
+   {
+    "id": "cbmap-soldado",
+    "sigla": "CBMAP",
+    "cargo": "Soldado BM",
+    "banca": "FCC",
+    "uf": "AP",
+    "materias": 9
+   },
+   {
+    "id": "cbmro-soldado",
+    "sigla": "CBMRO",
+    "cargo": "Soldado BM",
+    "banca": "Cebraspe",
+    "uf": "RO",
+    "materias": 8
+   },
+   {
+    "id": "cbmrr-soldado",
+    "sigla": "CBMRR",
+    "cargo": "Soldado BM",
+    "banca": "IDECAN",
+    "uf": "RR",
+    "materias": 10
+   }
+  ]
+ },
+ "Centro-Oeste": {
+  "total": 20,
+  "carreiras": [
+   {
+    "id": "cbmdf-soldado",
+    "sigla": "CBMDF",
+    "cargo": "Soldado BM",
+    "banca": "IDECAN",
+    "uf": "DF",
+    "materias": 9
+   },
+   {
+    "id": "cfo-pmdf",
+    "sigla": "CFO-PMDF",
+    "cargo": "Cadete / Oficial PM",
+    "banca": "Cebraspe",
+    "uf": "DF",
+    "materias": 14
+   },
+   {
+    "id": "pmdf-soldado",
+    "sigla": "PMDF",
+    "cargo": "Soldado PM",
+    "banca": "Instituto AOCP",
+    "uf": "DF",
+    "materias": 9
+   },
+   {
+    "id": "pp-df",
+    "sigla": "PP-DF",
+    "cargo": "Policial Penal Estadual (DF)",
+    "banca": "Instituto AOCP",
+    "uf": "DF",
+    "materias": 6
+   },
+   {
+    "id": "cbmgo-soldado",
+    "sigla": "CBMGO",
+    "cargo": "Soldado BM",
+    "banca": "Instituto AOCP",
+    "uf": "GO",
+    "materias": 7
+   },
+   {
+    "id": "cbmms-soldado",
+    "sigla": "CBMMS",
+    "cargo": "Soldado BM",
+    "banca": "IDECAN",
+    "uf": "MS",
+    "materias": 8
+   },
+   {
+    "id": "cbmmt-soldado",
+    "sigla": "CBMMT",
+    "cargo": "Soldado BM",
+    "banca": "UFMT",
+    "uf": "MT",
+    "materias": 11
+   },
+   {
+    "id": "cfo-cbmdf",
+    "sigla": "CFO-CBMDF",
+    "cargo": "Cadete / Oficial BM",
+    "banca": "IDECAN",
+    "uf": "DF",
+    "materias": 9
+   },
+   {
+    "id": "cfo-cbmgo",
+    "sigla": "CFO-CBMGO",
+    "cargo": "Cadete / Oficial BM",
+    "banca": "Instituto AOCP",
+    "uf": "GO",
+    "materias": 9
+   }
+  ]
+ },
+ "Sudeste": {
+  "total": 20,
+  "carreiras": [
+   {
+    "id": "cbmmg-soldado",
+    "sigla": "CBMMG",
+    "cargo": "Soldado BM",
+    "banca": "IDECAN",
+    "uf": "MG",
+    "materias": 6
+   },
+   {
+    "id": "cbmrj-soldado",
+    "sigla": "CBMRJ",
+    "cargo": "Soldado BM",
+    "banca": "IDECAN",
+    "uf": "RJ",
+    "materias": 2
+   },
+   {
+    "id": "cbmsp-soldado",
+    "sigla": "CBMSP",
+    "cargo": "Soldado BM",
+    "banca": "VUNESP",
+    "uf": "SP",
+    "materias": 8
+   },
+   {
+    "id": "cfo-pmrj",
+    "sigla": "CFO-PMERJ",
+    "cargo": "Cadete / Oficial PM",
+    "banca": "Cesgranrio",
+    "uf": "RJ",
+    "materias": 6
+   },
+   {
+    "id": "cfo-pmsp",
+    "sigla": "CFO-PMESP",
+    "cargo": "Cadete / Oficial PM",
+    "banca": "VUNESP",
+    "uf": "SP",
+    "materias": 10
+   },
+   {
+    "id": "cfo-pmmg",
+    "sigla": "CFO-PMMG",
+    "cargo": "Cadete / Oficial PM",
+    "banca": "CRS/PMMG",
+    "uf": "MG",
+    "materias": 9
+   },
+   {
+    "id": "pmrj-soldado",
+    "sigla": "PMERJ",
+    "cargo": "Soldado PM",
+    "banca": "FGV",
+    "uf": "RJ",
+    "materias": 5
+   },
+   {
+    "id": "pmsp-soldado",
+    "sigla": "PMESP",
+    "cargo": "Soldado PM",
+    "banca": "VUNESP",
+    "uf": "SP",
+    "materias": 5
+   },
+   {
+    "id": "pmmg-soldado",
+    "sigla": "PMMG",
+    "cargo": "Soldado PM",
+    "banca": "CRS/PMMG",
+    "uf": "MG",
+    "materias": 5
+   }
+  ]
+ },
+ "Sul": {
+  "total": 15,
+  "carreiras": [
+   {
+    "id": "pmrs-soldado",
+    "sigla": "BMRS",
+    "cargo": "Soldado PM",
+    "banca": "Fundatec",
+    "uf": "RS",
+    "materias": 6
+   },
+   {
+    "id": "cbmpr-soldado",
+    "sigla": "CBMPR",
+    "cargo": "Soldado BM",
+    "banca": "IBFC",
+    "uf": "PR",
+    "materias": 10
+   },
+   {
+    "id": "cbmrs-soldado",
+    "sigla": "CBMRS",
+    "cargo": "Soldado BM",
+    "banca": "Fundatec",
+    "uf": "RS",
+    "materias": 8
+   },
+   {
+    "id": "cfo-pmrs",
+    "sigla": "CFO-BMRS",
+    "cargo": "Cadete / Oficial PM",
+    "banca": "Fundatec",
+    "uf": "RS",
+    "materias": 10
+   },
+   {
+    "id": "cfo-pmpr",
+    "sigla": "CFO-PMPR",
+    "cargo": "Cadete / Oficial PM",
+    "banca": "IBFC",
+    "uf": "PR",
+    "materias": 10
+   },
+   {
+    "id": "pmpr-soldado",
+    "sigla": "PMPR",
+    "cargo": "Soldado PM",
+    "banca": "IBFC",
+    "uf": "PR",
+    "materias": 8
+   },
+   {
+    "id": "pp-pr",
+    "sigla": "PP-PR",
+    "cargo": "Policial Penal Estadual (PR)",
+    "banca": "Instituto AOCP",
+    "uf": "PR",
+    "materias": 6
+   },
+   {
+    "id": "pp-rs",
+    "sigla": "PP-RS",
+    "cargo": "Policial Penal Estadual (RS)",
+    "banca": "FUNDATEC",
+    "uf": "RS",
+    "materias": 6
+   },
+   {
+    "id": "cbmsc-soldado",
+    "sigla": "CBMSC",
+    "cargo": "Soldado BM",
+    "banca": "IDIB",
+    "uf": "SC",
+    "materias": 10
+   }
+  ]
+ }
+}

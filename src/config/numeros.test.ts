@@ -7,6 +7,8 @@ import { QUESTOES_DATA } from '../data/questoes';
 import { TEORIA_COMPLETA_DATA } from '../data/teoriaCompleta';
 import { BANCO_PROVAS } from '../utils/bancoProvasTeste';
 import { ACERVO_LEIS } from '../utils/leiSecaAcervo';
+import { montarVitrine } from '../utils/vitrine';
+import VITRINE from '../data/vitrineCarreiras.json';
 import { ACERVO } from './numeros';
 
 test('os números da página de vendas batem com o acervo', () => {
@@ -23,4 +25,8 @@ test('os números da página de vendas batem com o acervo', () => {
       carreiras: CONCURSOS_DATA.length,
     }
   );
+});
+
+test('a vitrine da página de vendas está em dia com o catálogo (npm run gerar:vitrine)', () => {
+  assert.deepEqual(VITRINE, montarVitrine(CONCURSOS_DATA));
 });

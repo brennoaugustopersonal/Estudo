@@ -7,8 +7,8 @@ import { DIPLOMAS_LEI_SECA } from '../data/leiSecaData';
 import { CADERNOS_COMPLETOS_DATA } from '../data/cadernosLongosData';
 import { TABELAS_TAF_CARREIRAS } from '../data/tafData';
 import { avaliarDiscursivaOffline } from './discursivaEvaluator';
+import { CONFIG_CRONOGRAMA_PADRAO } from '../config/cronograma';
 import {
-  CONFIG_CRONOGRAMA_PADRAO,
   calcularPrioridadesDisciplinas,
   gerarCronogramaSemanalAdaptativo,
 } from './cronogramaEngine';
