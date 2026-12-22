@@ -1,3 +1,4 @@
+import { AULA_EF_SOCIOEDUCACAO } from './humanasSocioeducativo';
 import type { ModuloDisciplinaTeoria } from '../teoriaCompleta';
 import { AULAS_ARTE, AULAS_EDUCACAO_FISICA } from './arteEducacaoFisica';
 import { AULAS_FILOSOFIA, AULAS_SOCIOLOGIA } from './filosofiaSociologia';
@@ -20,7 +21,7 @@ export const MODULOS_DOCENCIA: ModuloDisciplinaTeoria[] = [
     sigla: 'ED-FÍSICA',
     concursosAlvo: [],
     descricao: 'Cultura corporal, esportes, jogos, danças, lutas, saúde, biomecânica, aprendizagem motora e inclusão.',
-    topicos: AULAS_EDUCACAO_FISICA,
+    topicos: [...AULAS_EDUCACAO_FISICA, AULA_EF_SOCIOEDUCACAO],
   },
   {
     id: 'filosofia-ensino',

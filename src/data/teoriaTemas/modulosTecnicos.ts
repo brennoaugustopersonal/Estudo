@@ -1,3 +1,11 @@
+import { AULAS_PROCESSO_CIVIL } from './humanasSocioeducativo';
+import { AULAS_TERAPIA_OCUPACIONAL } from './saudeSocioeducativo';
+import { AULAS_NUTRICAO } from './saudeSocioeducativo';
+import { AULAS_FARMACIA } from './saudeSocioeducativo';
+import { AULAS_ENFERMAGEM_SOCIOEDUCATIVO } from './saudeSocioeducativo';
+import { AULAS_DEFESA_VEGETAL } from './defesaVegetal';
+import { AULAS_DEFESA_ANIMAL } from './defesaAnimal';
+import { AULAS_AGRONOMIA } from './agronomia';
 import type { ModuloDisciplinaTeoria } from '../teoriaCompleta';
 import { AULAS_AGUA_POLUICAO } from './aguaPoluicao';
 import { AULAS_BIODIVERSIDADE } from './biodiversidade';
@@ -63,5 +71,61 @@ export const MODULOS_TECNICOS: ModuloDisciplinaTeoria[] = [
     concursosAlvo: [],
     descricao: 'Atmosfera, estabilidade, nuvens, circulação, clima do Maranhão, previsão, radar, eventos extremos e alerta.',
     topicos: AULAS_METEOROLOGIA,
+  },
+  {
+    id: 'agronomia-producao',
+    nome: 'Agronomia, Produção Animal e Extensão Rural',
+    sigla: 'AGRO',
+    concursosAlvo: [],
+    descricao: 'Fertilidade do solo, produção vegetal, irrigação, manejo de pragas, agroecologia, extensão rural, agricultura familiar e produção animal.',
+    topicos: AULAS_AGRONOMIA,
+  },
+  {
+    id: 'defesa-inspecao-agropecuaria',
+    nome: 'Defesa e Inspeção Agropecuária',
+    sigla: 'DEFESA-AGRO',
+    concursosAlvo: [],
+    descricao: 'Defesa vegetal, agrotóxicos, sementes, programas de sanidade animal, trânsito, inspeção de produtos de origem animal e autocontrole.',
+    topicos: [...AULAS_DEFESA_VEGETAL, ...AULAS_DEFESA_ANIMAL],
+  },
+  {
+    id: 'enfermagem-seguranca-crise',
+    nome: 'Enfermagem: Segurança do Paciente e Saúde Mental do Adolescente',
+    sigla: 'ENF-ADOL',
+    concursosAlvo: [],
+    descricao: 'Processo de enfermagem, segurança do paciente, registros, saúde mental, prevenção do suicídio e manejo de crise.',
+    topicos: AULAS_ENFERMAGEM_SOCIOEDUCATIVO,
+  },
+  {
+    id: 'farmacia-assistencia',
+    nome: 'Farmácia e Assistência Farmacêutica',
+    sigla: 'FARMÁCIA',
+    concursosAlvo: [],
+    descricao: 'Ciclo da assistência, estoque, farmacologia, psicofármacos, legislação, controlados, farmácia clínica e resíduos.',
+    topicos: AULAS_FARMACIA,
+  },
+  {
+    id: 'nutricao-alimentacao',
+    nome: 'Nutrição e Alimentação Coletiva',
+    sigla: 'NUTRIÇÃO',
+    concursosAlvo: [],
+    descricao: 'Nutrientes, avaliação nutricional, dietas, cardápio, boas práticas, segurança alimentar e educação alimentar.',
+    topicos: AULAS_NUTRICAO,
+  },
+  {
+    id: 'terapia-ocupacional',
+    nome: 'Terapia Ocupacional',
+    sigla: 'TO',
+    concursosAlvo: [],
+    descricao: 'Ocupação, desempenho, análise da atividade, terapia ocupacional social, oficinas, PIA, saúde mental, inclusão e rede.',
+    topicos: AULAS_TERAPIA_OCUPACIONAL,
+  },
+  {
+    id: 'processo-civil',
+    nome: 'Direito Processual Civil',
+    sigla: 'DPC',
+    concursosAlvo: [],
+    descricao: 'Processo de conhecimento, recursos, execução, procedimentos especiais, Fazenda Pública em juízo e juizados.',
+    topicos: AULAS_PROCESSO_CIVIL,
   },
 ];

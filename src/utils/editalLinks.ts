@@ -234,6 +234,27 @@ export const MAPA_MODULO_TEORIA_PARA_ESTUDO: Record<
   'mar-costa-pesca': {
     questoesDisciplinaId: 'mar-pesca',
   },
+  'agronomia-producao': {
+    questoesDisciplinaId: 'agronomia',
+  },
+  'defesa-inspecao-agropecuaria': {
+    questoesDisciplinaId: 'defesa-agropecuaria',
+  },
+  'enfermagem-seguranca-crise': {
+    questoesDisciplinaId: 'enfermagem-clinica',
+  },
+  'farmacia-assistencia': {
+    questoesDisciplinaId: 'farmacia',
+  },
+  'nutricao-alimentacao': {
+    questoesDisciplinaId: 'nutricao',
+  },
+  'terapia-ocupacional': {
+    questoesDisciplinaId: 'terapia-ocupacional',
+  },
+  'processo-civil': {
+    questoesDisciplinaId: 'processo-civil',
+  },
   'meteorologia-clima': {
     questoesDisciplinaId: 'meteorologia',
   },

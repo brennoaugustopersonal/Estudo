@@ -25,6 +25,7 @@ import { AULAS_ECONOMIA } from './economia';
 import { AULAS_ENGENHARIA } from './engenhariaObras';
 import { AULAS_ESTATISTICA } from './estatistica';
 import { AULAS_GEOCIENCIAS } from './geociencias';
+import { AULAS_ENGENHARIA_CIVIL } from './engenhariaCivil';
 import { AULAS_GEOLOGIA } from './geologia';
 import { AULAS_GEOPROCESSAMENTO_APLICADO } from './geoprocessamentoAplicado';
 import { MODULO_HISTORIA_GEOGRAFIA } from './historiaGeografia';
@@ -52,6 +53,7 @@ import { MODULOS_DOCENCIA } from './modulosDocencia';
 import { AULAS_DIREITO_PENAL, AULAS_PROCESSO_PENAL } from './penalProcessoPenal';
 import { AULAS_INFORMATICA, AULAS_PORTUGUES } from './portuguesInformatica';
 import { AULAS_PREVIDENCIARIO } from './previdenciario';
+import { AULAS_PSICOLOGIA_SOCIOEDUCATIVA, AULAS_SERVICO_SOCIAL_SOCIOJURIDICO, AULAS_EDUCACAO_SOCIOEDUCATIVA, AULA_ECO_JUVENTUDE } from './humanasSocioeducativo';
 import { AULAS_PSICOLOGIA_ETICA } from './psicologiaEtica';
 import { AULAS_PSICOLOGIA_ESCOLAR, AULAS_SERVICO_SOCIAL } from './psicologiaServicoSocial';
 import { AULA_TEORIAS_APRENDIZAGEM } from './teoriasAprendizagem';
@@ -100,7 +102,7 @@ const MODULOS_MARANHAO: ModuloDisciplinaTeoria[] = [
     sigla: 'ECONOMIA',
     concursosAlvo: [],
     descricao: 'Demanda, oferta, custos, mercados, contas nacionais, renda, moeda, regressão, avaliação de projetos e economia ambiental.',
-    topicos: AULAS_ECONOMIA,
+    topicos: [...AULAS_ECONOMIA, AULA_ECO_JUVENTUDE],
   },
   {
     id: 'geociencias-geoprocessamento',
@@ -124,7 +126,7 @@ const MODULOS_MARANHAO: ModuloDisciplinaTeoria[] = [
     sigla: 'OBRAS',
     concursosAlvo: [],
     descricao: 'Projetos, orçamento, BDI, regimes de execução, sobrepreço, medição, recebimento e inspeção de obras.',
-    topicos: AULAS_ENGENHARIA,
+    topicos: [...AULAS_ENGENHARIA, ...AULAS_ENGENHARIA_CIVIL],
   },
   {
     id: 'pesquisa-indicadores',
@@ -149,7 +151,7 @@ const MODULOS_MARANHAO: ModuloDisciplinaTeoria[] = [
     concursosAlvo: [],
     descricao:
       'LDB, novo ensino médio, BNCC, didática, supervisão escolar, relações étnico-raciais, educação especial, ensino de Ciências, violência escolar e rede de proteção.',
-    topicos: [...AULAS_EDUCACAO_BASICA, ...AULAS_EDUCACAO_DOCENCIA, ...aulas('cie-ensino-ciencias-cts-investigacao')],
+    topicos: [...AULAS_EDUCACAO_BASICA, ...AULAS_EDUCACAO_DOCENCIA, ...aulas('cie-ensino-ciencias-cts-investigacao'), ...AULAS_EDUCACAO_SOCIOEDUCATIVA],
   },
   {
     id: 'psicologia-escolar',
@@ -157,7 +159,7 @@ const MODULOS_MARANHAO: ModuloDisciplinaTeoria[] = [
     sigla: 'PSI-ESC',
     concursosAlvo: [],
     descricao: 'Atuação institucional da psicologia na escola pública e limites com o atendimento clínico.',
-    topicos: [...AULAS_PSICOLOGIA_ESCOLAR, ...AULAS_PSICOLOGIA_ETICA, AULA_TEORIAS_APRENDIZAGEM],
+    topicos: [...AULAS_PSICOLOGIA_ESCOLAR, ...AULAS_PSICOLOGIA_ETICA, AULA_TEORIAS_APRENDIZAGEM, ...AULAS_PSICOLOGIA_SOCIOEDUCATIVA],
   },
   {
     id: 'servico-social',
@@ -165,7 +167,7 @@ const MODULOS_MARANHAO: ModuloDisciplinaTeoria[] = [
     sigla: 'SERV-SOC',
     concursosAlvo: [],
     descricao: 'Regulamentação da profissão, projeto ético-político e atuação de assistentes sociais na educação.',
-    topicos: AULAS_SERVICO_SOCIAL,
+    topicos: [...AULAS_SERVICO_SOCIAL, ...AULAS_SERVICO_SOCIAL_SOCIOJURIDICO],
   },
   ...MODULOS_DOCENCIA,
   ...MODULOS_TECNICOS,
