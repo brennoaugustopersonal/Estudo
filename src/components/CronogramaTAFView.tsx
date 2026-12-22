@@ -348,7 +348,7 @@ export const CronogramaTAFView: React.FC = () => {
                           : 'text-orange-700 dark:text-[#f97316]'
                       }`}
                     >
-                      {p.scorePrioridade} pts
+                      {p.scorePrioridade.toLocaleString('pt-BR')} pts
                     </span>
                   </div>
                 ))}

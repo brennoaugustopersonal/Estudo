@@ -169,7 +169,7 @@ export const TEORIA_APROFUNDAMENTO_TI_PF: Record<string, ConteudoAprofundadoTopi
         ],
       },
       {
-        titulo: '2. Normalização Relacional (1FN, 2FN, 3FN e BCNF) — Questão Certa da PF!',
+        titulo: '2. Normalização Relacional (1FN, 2FN, 3FN e BCNF)',
         conteudo:
           'Objetivo da Normalização: eliminar redundâncias e anomalias de inserção, atualização e exclusão! (1) 1ª FORMA NORMAL (1FN): TODOS os atributos devem ser ATÔMICOS (indivisíveis — SEM atributos multivalorados, repetitivos ou compostos aninhados na mesma célula!); (2) 2ª FORMA NORMAL (2FN): estar na 1FN + eliminar DEPENDÊNCIA PARCIAL — TODO atributo não-chave deve depender da chave primária INTEIRA, e não de apenas parte de uma chave composta! (Dica de ouro: se a tabela tem chave primária SIMPLES de 1 única coluna e está na 1FN, ela JÁ ESTÁ AUTOMATICAMENTE na 2FN!); (3) 3ª FORMA NORMAL (3FN): estar na 2FN + eliminar DEPENDÊNCIA TRANSITIVA — nenhum atributo não-chave pode depender funcionalmente de OUTRO atributo não-chave (ex: tabela tem `id_aluno -> cep -> cidade/estado` = viola a 3FN porque `cidade` depende de `cep`, não diretamente da PK!); (4) BCNF (Boyce-Codd): todo determinante deve ser uma superchave (candidata).',
         pontosChave: [

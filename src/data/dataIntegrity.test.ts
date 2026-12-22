@@ -170,9 +170,11 @@ test('Módulos complementares atingem metas de expansão (Lei Seca, Jurisprudên
   );
 
   assert.ok(
-    JURISPRUDENCIA_DATA.length >= 70,
-    `Esperado >= 70 teses de jurisprudência, encontrado ${JURISPRUDENCIA_DATA.length}`
+    JURISPRUDENCIA_DATA.length >= 60,
+    `Esperado >= 60 teses de jurisprudência, encontrado ${JURISPRUDENCIA_DATA.length}`
   );
+  const enunciados = JURISPRUDENCIA_DATA.map((j) => `${j.tribunal} ${j.identificador.match(/(Súmula|Tema|HC|ADPF|ADC)\D*([\d.]+)/)?.slice(1).join(' ') ?? j.id}`);
+  assert.deepEqual(enunciados.filter((e, i) => enunciados.indexOf(e) !== i), [], 'súmula ou tema repetido');
   assert.ok(
     CASOS_DISCURSIVOS.length >= 40,
     `Esperado >= 40 temas discursivos, encontrado ${CASOS_DISCURSIVOS.length}`

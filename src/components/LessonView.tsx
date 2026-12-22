@@ -1,6 +1,9 @@
 import React, { useState } from 'react';
 import { AULA_CRASE_COMPLETA } from '../data/aulas/crase';
 import { AULAS_GUIADAS_EXPANSAO } from '../data/aulas/aulasGuiadasExpansao';
+import { AULA_CRIMES_TRANSITO } from '../data/aulas/crimesTransito';
+import { AULA_ESTATUTO_MA } from '../data/aulas/estatutoMA';
+import { AULA_GUARDA_MUNICIPAL } from '../data/aulas/guardaMunicipal';
 import { EstatutoMAModule } from './aulas/EstatutoMAModule';
 import { CrimesTransitoModule } from './aulas/CrimesTransitoModule';
 import { GuardaMunicipalModule } from './aulas/GuardaMunicipalModule';
@@ -19,6 +22,14 @@ import {
   Car,
   Shield,
 } from 'lucide-react';
+
+const MODULOS = [
+  { id: 'crase', aulaId: 'aula-crase-23-subtopicos', rotulo: 'Crase' },
+  { id: 'crimes-transito', aulaId: AULA_CRIMES_TRANSITO.id, rotulo: 'Crimes de trânsito (CTB, arts. 302 a 312)' },
+  { id: 'guarda-municipal', aulaId: AULA_GUARDA_MUNICIPAL.id, rotulo: 'Estatuto das Guardas Municipais (Lei 13.022/2014)' },
+  { id: 'estatuto-ma', aulaId: AULA_ESTATUTO_MA.id, rotulo: 'Estatuto do Servidor do Maranhão (Lei 6.107/1994)' },
+  ...AULAS_GUIADAS_EXPANSAO.map((aula) => ({ id: aula.chaveAba as string, aulaId: aula.id, rotulo: aula.rotuloAba })),
+];
 
 export const LessonView: React.FC = () => {
   const { setAbaAtiva, concluirLicao, licoesConcluidas } = useApp();
@@ -104,65 +115,26 @@ export const LessonView: React.FC = () => {
 
   return (
     <div className="space-y-6">
-      {/* Seletor Superior de Módulos Didáticos dos Editais */}
-      <div className="bg-white border border-slate-200 rounded-xl p-3.5 shadow-xs flex flex-wrap items-center gap-2">
-        <span className="text-xs font-semibold text-slate-700 mr-1 flex items-center gap-1.5">
-          <BookOpen className="w-3.5 h-3.5 text-slate-600" /> Módulos do Edital:
-        </span>
-        <button
-          onClick={() => setModuloAtivo('crase')}
-          className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-colors cursor-pointer ${
-            moduloAtivo === 'crase'
-              ? 'bg-slate-900 text-white shadow-xs'
-              : 'bg-slate-50 border border-slate-200 text-slate-700 hover:bg-slate-100'
-          }`}
-        >
-          1. Crase na Prática (23 Subregras)
-        </button>
-        <button
-          onClick={() => setModuloAtivo('estatuto-ma')}
-          className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-colors cursor-pointer ${
-            moduloAtivo === 'estatuto-ma'
-              ? 'bg-slate-900 text-white shadow-xs'
-              : 'bg-slate-50 border border-slate-200 text-slate-700 hover:bg-slate-100'
-          }`}
-        >
-          2. Estatuto do Servidor MA (Lei 6.107/94)
-        </button>
-        <button
-          onClick={() => setModuloAtivo('crimes-transito')}
-          className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-colors cursor-pointer ${
-            moduloAtivo === 'crimes-transito'
-              ? 'bg-slate-900 text-white shadow-xs'
-              : 'bg-slate-50 border border-slate-200 text-slate-700 hover:bg-slate-100'
-          }`}
-        >
-          3. Crimes de Trânsito (CTB Arts. 302-312)
-        </button>
-        <button
-          onClick={() => setModuloAtivo('guarda-municipal')}
-          className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-colors cursor-pointer ${
-            moduloAtivo === 'guarda-municipal'
-              ? 'bg-slate-900 text-white shadow-xs'
-              : 'bg-slate-50 border border-slate-200 text-slate-700 hover:bg-slate-100'
-          }`}
-        >
-          4. Estatuto Guardas Municipais (Lei 13.022/14)
-        </button>
-        {AULAS_GUIADAS_EXPANSAO.map((aula) => (
-          <button
-            key={aula.id}
-            onClick={() => setModuloAtivo(aula.chaveAba)}
-            className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-colors cursor-pointer ${
-              moduloAtivo === aula.chaveAba
-                ? 'bg-slate-900 text-white shadow-xs'
-                : 'bg-slate-50 border border-slate-200 text-slate-700 hover:bg-slate-100'
-            }`}
+      <header>
+        <h1 className="text-2xl font-bold tracking-tight text-slate-900">Aulas guiadas</h1>
+        <p className="text-sm text-slate-600 mt-1 max-w-2xl">
+          Aulas com simuladores e casos práticos para os assuntos em que só ler não basta.
+        </p>
+        <label className="block space-y-1.5 mt-4 max-w-xl">
+          <span className="text-sm font-semibold text-slate-700">Aula</span>
+          <select
+            value={moduloAtivo}
+            onChange={(e) => setModuloAtivo(e.target.value)}
+            className="w-full min-h-11 px-3 text-sm text-slate-900 bg-white border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-orange-600"
           >
-            {aula.rotuloAba}
-          </button>
-        ))}
-      </div>
+            {MODULOS.map(({ id, aulaId, rotulo }) => (
+              <option key={id} value={id}>
+                {licoesConcluidas.includes(aulaId) ? '✓ ' : ''}{rotulo}
+              </option>
+            ))}
+          </select>
+        </label>
+      </header>
 
       {moduloAtivo === 'estatuto-ma' && <EstatutoMAModule />}
       {moduloAtivo === 'crimes-transito' && <CrimesTransitoModule />}
@@ -176,48 +148,44 @@ export const LessonView: React.FC = () => {
           {/* Lesson Header */}
           <div className="border-b border-slate-200 pb-4 flex flex-col md:flex-row md:items-center justify-between gap-4">
             <div>
-              <div className="flex items-center gap-2 text-xs text-slate-500 mb-1">
-                <span>Unidade Pedagógica Completa</span>
-                <span aria-hidden="true">·</span>
+              <div className="flex items-center gap-2 text-sm text-slate-500 mb-1">
                 <span>Língua Portuguesa</span>
-                <span aria-hidden="true">·</span>
-                <span className="font-semibold text-slate-700">Padrão Cebraspe & FSADU</span>
               </div>
-              <h1 className="text-2xl font-bold tracking-tight text-slate-900">
+              <h2 className="text-xl font-bold tracking-tight text-slate-900">
             {AULA_CRASE_COMPLETA.titulo}
-          </h1>
-          <p className="text-xs text-slate-600 mt-1 max-w-3xl">
+          </h2>
+          <p className="text-sm text-slate-600 mt-1 max-w-3xl">
             {AULA_CRASE_COMPLETA.subtitulo}
           </p>
         </div>
 
         <div className="shrink-0">
           {estaConcluida ? (
-            <div className="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg bg-emerald-50 border border-emerald-300 text-emerald-900 text-xs font-semibold">
+            <div className="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg bg-emerald-50 border border-emerald-300 text-emerald-900 text-sm font-semibold">
               <CheckCircle2 className="w-4 h-4 text-emerald-600" />
-              <span>Lição Concluída (+75 XP)</span>
+              <span>Aula concluída</span>
             </div>
           ) : (
             <button
               onClick={() => concluirLicao(licaoId, AULA_CRASE_COMPLETA.titulo)}
-              className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-slate-900 hover:bg-slate-800 dark:bg-orange-600 dark:hover:bg-orange-500 text-white text-xs font-bold shadow-xs transition-colors cursor-pointer"
+              className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-slate-900 hover:bg-slate-800 dark:bg-orange-600 dark:hover:bg-orange-500 text-white text-sm font-bold shadow-xs transition-colors cursor-pointer"
             >
               <CheckCircle2 className="w-4 h-4 text-emerald-300 dark:text-amber-100" />
-              <span>Concluir Lição (+75 XP)</span>
+              <span>Concluir aula (+75 XP)</span>
             </button>
           )}
         </div>
       </div>
 
       {/* Sub-tabs Navigation */}
-      <div className="flex flex-wrap items-center gap-1 p-1 bg-slate-100 rounded-lg text-xs font-medium">
+      <div className="flex flex-wrap items-center gap-1 p-1 bg-slate-100 rounded-lg text-sm font-medium">
         <button
           onClick={() => setSubAba('fundamentos')}
           className={`px-3 py-1.5 rounded-md transition-colors whitespace-nowrap ${
             subAba === 'fundamentos' ? 'bg-white text-slate-900 shadow-sm font-semibold' : 'text-slate-600 hover:text-slate-900'
           }`}
         >
-          1. Fundamentos & Elementos
+          O que é
         </button>
         <button
           onClick={() => setSubAba('regras')}
@@ -225,7 +193,7 @@ export const LessonView: React.FC = () => {
             subAba === 'regras' ? 'bg-white text-slate-900 shadow-sm font-semibold' : 'text-slate-600 hover:text-slate-900'
           }`}
         >
-          2. Regras Essenciais (23 Subtemas)
+          Regras
         </button>
         <button
           onClick={() => setSubAba('simulador')}
@@ -233,7 +201,7 @@ export const LessonView: React.FC = () => {
             subAba === 'simulador' ? 'bg-white text-slate-900 shadow-sm font-semibold' : 'text-slate-600 hover:text-slate-900'
           }`}
         >
-          3. Simulador de Decisão (6 Etapas)
+          Tem crase?
         </button>
         <button
           onClick={() => setSubAba('banca')}
@@ -241,7 +209,7 @@ export const LessonView: React.FC = () => {
             subAba === 'banca' ? 'bg-white text-slate-900 shadow-sm font-semibold' : 'text-slate-600 hover:text-slate-900'
           }`}
         >
-          4. Aplicação à Banca & Pegadinhas
+          Na prova
         </button>
         <button
           onClick={() => setSubAba('flashcards')}
@@ -249,7 +217,7 @@ export const LessonView: React.FC = () => {
             subAba === 'flashcards' ? 'bg-white text-slate-900 shadow-sm font-semibold' : 'text-slate-600 hover:text-slate-900'
           }`}
         >
-          5. Flashcards de Memorização
+          Flashcards
         </button>
         <button
           onClick={() => setSubAba('recuperacao')}
@@ -257,7 +225,7 @@ export const LessonView: React.FC = () => {
             subAba === 'recuperacao' ? 'bg-white text-slate-900 shadow-sm font-semibold' : 'text-slate-600 hover:text-slate-900'
           }`}
         >
-          6. Recuperação Ativa
+          Teste-se
         </button>
       </div>
 
@@ -267,40 +235,40 @@ export const LessonView: React.FC = () => {
           <div className="bg-white border border-slate-200 rounded-xl p-6 space-y-5 shadow-xs">
             <h2 className="text-lg font-bold text-slate-900 flex items-center gap-2">
               <BookOpen className="w-5 h-5 text-slate-700" />
-              O Que É o Conceito e Por Que Ele Existe
+              O que é crase
             </h2>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
               <div className="bg-slate-50 p-4 rounded-lg border border-slate-100">
-                <span className="font-bold text-slate-800 block mb-1">Definição Exata</span>
+                <span className="font-bold text-slate-800 block mb-1">Definição</span>
                 <p className="text-slate-600 leading-relaxed">{AULA_CRASE_COMPLETA.fundamentos.oQueE}</p>
               </div>
               <div className="bg-slate-50 p-4 rounded-lg border border-slate-100">
-                <span className="font-bold text-slate-800 block mb-1">Finalidade Sintática</span>
+                <span className="font-bold text-slate-800 block mb-1">Para que serve</span>
                 <p className="text-slate-600 leading-relaxed">{AULA_CRASE_COMPLETA.fundamentos.paraQueServe}</p>
               </div>
               <div className="bg-slate-50 p-4 rounded-lg border border-slate-100">
-                <span className="font-bold text-slate-800 block mb-1">Mecanismo de Funcionamento</span>
+                <span className="font-bold text-slate-800 block mb-1">Como funciona</span>
                 <p className="text-slate-600 leading-relaxed">{AULA_CRASE_COMPLETA.fundamentos.comoFunciona}</p>
               </div>
               <div className="bg-slate-50 p-4 rounded-lg border border-slate-100">
-                <span className="font-bold text-slate-800 block mb-1">Relação com Outros Conceitos</span>
+                <span className="font-bold text-slate-800 block mb-1">Com o que se relaciona</span>
                 <p className="text-slate-600 leading-relaxed">{AULA_CRASE_COMPLETA.fundamentos.relacaoComOutrosConceitos}</p>
               </div>
             </div>
 
             {/* Elementos e Limites */}
-            <div className="pt-2 grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
+            <div className="pt-2 grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
               <div>
-                <span className="font-bold text-slate-900 block mb-2">Elementos Essenciais:</span>
-                <ul className="space-y-1.5 pl-4 list-disc marker:text-slate-400 text-slate-600">
+                <span className="font-bold text-slate-900 block mb-2">O que precisa haver</span>
+                <ul className="space-y-1.5 pl-4 list-disc marker:text-slate-500 text-slate-600">
                   {AULA_CRASE_COMPLETA.fundamentos.elementosChave.map((elem, i) => (
                     <li key={i}>{elem}</li>
                   ))}
                 </ul>
               </div>
               <div>
-                <span className="font-bold text-slate-900 block mb-2">Limites & Exceções Críticas:</span>
+                <span className="font-bold text-slate-900 block mb-2">Exceções</span>
                 <ul className="space-y-1.5 pl-4 list-disc marker:text-amber-500 text-slate-600">
                   {AULA_CRASE_COMPLETA.fundamentos.limitesEExcecoes.map((lim, i) => (
                     <li key={i}>{lim}</li>
@@ -311,10 +279,10 @@ export const LessonView: React.FC = () => {
 
             {/* Glossário */}
             <div className="pt-4 border-t border-slate-200">
-              <span className="font-bold text-slate-900 block mb-3 text-sm">Glossário de Termos Técnicos:</span>
+              <span className="font-bold text-slate-900 block mb-3 text-sm">Glossário</span>
               <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3">
                 {AULA_CRASE_COMPLETA.fundamentos.glossarioTermos.map((item, idx) => (
-                  <div key={idx} className="bg-slate-50 p-3 rounded border border-slate-100 text-xs">
+                  <div key={idx} className="bg-slate-50 p-3 rounded border border-slate-100 text-sm">
                     <span className="font-semibold text-slate-800 block">{item.termo}</span>
                     <span className="text-slate-600 mt-0.5 block">{item.definicao}</span>
                   </div>
@@ -332,9 +300,9 @@ export const LessonView: React.FC = () => {
             {AULA_CRASE_COMPLETA.desenvolvimento.regrasEssenciais.map((regra, idx) => (
               <div key={idx} className="bg-white border border-slate-200 rounded-xl p-5 shadow-xs hover:border-slate-300 transition-colors">
                 <h3 className="font-bold text-slate-900 text-sm mb-1">{regra.titulo}</h3>
-                <p className="text-xs text-slate-600 mb-3">{regra.descricao}</p>
+                <p className="text-sm text-slate-600 mb-3">{regra.descricao}</p>
 
-                <div className="space-y-2 text-xs">
+                <div className="space-y-2 text-sm">
                   {regra.exemplos.map((ex, i) => (
                     <div key={i} className="bg-slate-50 p-3 rounded-lg border border-slate-100 space-y-1">
                       <div className="flex items-start gap-2 text-emerald-800 font-medium">
@@ -345,7 +313,7 @@ export const LessonView: React.FC = () => {
                         <XCircle className="w-3.5 h-3.5 shrink-0 mt-0.5 text-rose-600" />
                         <span>Incorreto: {ex.incorreto}</span>
                       </div>
-                      <p className="text-slate-600 pt-0.5 pl-5 italic text-[11px]">{ex.explicacao}</p>
+                      <p className="text-slate-600 pt-0.5 pl-5 italic text-xs">{ex.explicacao}</p>
                     </div>
                   ))}
                 </div>
@@ -357,11 +325,11 @@ export const LessonView: React.FC = () => {
           <div className="bg-white border border-slate-200 rounded-xl overflow-hidden shadow-xs">
             <div className="px-5 py-3 bg-slate-50 border-b border-slate-200">
               <h3 className="font-bold text-slate-900 text-sm">
-                Matriz Comparativa das Regras de Crase em Concursos
+                Resumo das regras
               </h3>
             </div>
             <div className="overflow-x-auto">
-              <table className="w-full text-left text-xs">
+              <table className="w-full text-left text-sm">
                 <thead>
                   <tr className="bg-slate-100/70 border-b border-slate-200 text-slate-700 font-semibold">
                     {AULA_CRASE_COMPLETA.desenvolvimento.tabelasComparativas[0].colunas.map((col, i) => (
@@ -387,7 +355,7 @@ export const LessonView: React.FC = () => {
                         </span>
                       </td>
                       <td className="py-2.5 px-4 text-slate-600">{linha[2]}</td>
-                      <td className="py-2.5 px-4 font-mono text-[11px] text-slate-700">{linha[3]}</td>
+                      <td className="py-2.5 px-4 font-mono text-xs text-slate-700">{linha[3]}</td>
                     </tr>
                   ))}
                 </tbody>
@@ -402,24 +370,23 @@ export const LessonView: React.FC = () => {
         <div className="space-y-6">
           <div className="bg-white border border-slate-200 rounded-xl p-6 shadow-xs space-y-6">
             <div>
-              <span className="text-xs text-slate-400 block mb-0.5">Ferramenta Interativa de Diagnóstico Gramatical</span>
               <h2 className="text-lg font-bold text-slate-900">
                 {AULA_CRASE_COMPLETA.metodoPassoAPasso.nomeMetodo}
               </h2>
-              <p className="text-xs text-slate-600 mt-1">
-                Selecione um caso hipotético ou configure os parâmetros sintáticos para verificar se ocorre crase segundo as 6 etapas normativas.
+              <p className="text-sm text-slate-600 mt-1">
+                Escolha um exemplo ou monte a frase e veja se há crase e por quê.
               </p>
             </div>
 
             {/* Presets Rápidos */}
             <div className="space-y-2">
-              <span className="text-xs font-semibold text-slate-700 block">Exemplos Rápidos de Prova:</span>
+              <span className="text-sm font-semibold text-slate-700 block">Comece por um exemplo</span>
               <div className="flex flex-wrap gap-2">
                 {exemplosPredefinidos.map((ex, i) => (
                   <button
                     key={i}
                     onClick={() => setSimuladorCtx(ex.ctx)}
-                    className="px-3 py-1 text-xs rounded bg-slate-100 hover:bg-slate-200 text-slate-800 transition-colors border border-slate-200"
+                    className="px-3 py-1 text-sm rounded bg-slate-100 hover:bg-slate-200 text-slate-800 transition-colors border border-slate-200"
                   >
                     {ex.rotulo}
                   </button>
@@ -428,7 +395,7 @@ export const LessonView: React.FC = () => {
             </div>
 
             {/* Inputs Interativos */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4 text-xs pt-2">
+            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4 text-sm pt-2">
               <div>
                 <label className="font-semibold text-slate-700 block mb-1">Termo Regente</label>
                 <input
@@ -483,7 +450,7 @@ export const LessonView: React.FC = () => {
 
             {/* Resultado do Diagnóstico */}
             <div
-              className={`p-5 rounded-xl border text-xs space-y-3 ${
+              className={`p-5 rounded-xl border text-sm space-y-3 ${
                 resultadoSimulador.classificacao === 'OBRIGATORIA'
                   ? 'bg-emerald-50/80 border-emerald-300 text-emerald-950'
                   : resultadoSimulador.classificacao === 'PROIBIDA'
@@ -495,12 +462,12 @@ export const LessonView: React.FC = () => {
                 <span className="font-bold text-sm tracking-wide">
                   DIAGNÓSTICO: CRASE {resultadoSimulador.classificacao}
                 </span>
-                <span className="text-[11px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded bg-white/70">
+                <span className="text-xs font-semibold uppercase tracking-wider px-2 py-0.5 rounded bg-white/70">
                   Método 6 Passos
                 </span>
               </div>
 
-              <p className="font-medium text-xs leading-relaxed">{resultadoSimulador.justificativaGramatical}</p>
+              <p className="font-medium text-sm leading-relaxed">{resultadoSimulador.justificativaGramatical}</p>
 
               <div className="bg-white/80 p-3 rounded-lg border border-black/5 space-y-1">
                 <p>
@@ -517,15 +484,15 @@ export const LessonView: React.FC = () => {
 
             {/* Descrição dos 6 Passos */}
             <div className="space-y-3 pt-2">
-              <h3 className="font-bold text-slate-900 text-sm">Passo a Passo Estruturado:</h3>
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3 text-xs">
+              <h3 className="font-bold text-slate-900 text-sm">Passo a passo</h3>
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3 text-sm">
                 {AULA_CRASE_COMPLETA.metodoPassoAPasso.passos.map((p) => (
                   <div key={p.ordem} className="bg-slate-50 p-3.5 rounded-lg border border-slate-100 flex flex-col justify-between">
                     <div>
                       <span className="font-bold text-slate-800 block mb-1">Passo {p.ordem}: {p.perguntaChave}</span>
-                      <p className="text-slate-600 text-[11px]">{p.acao}</p>
+                      <p className="text-slate-600 text-xs">{p.acao}</p>
                     </div>
-                    <p className="text-indigo-800 text-[11px] mt-2 font-medium bg-indigo-50 p-1.5 rounded">
+                    <p className="text-indigo-800 text-xs mt-2 font-medium bg-indigo-50 p-1.5 rounded">
                       Dica: {p.dicaPratica}
                     </p>
                   </div>
@@ -541,22 +508,21 @@ export const LessonView: React.FC = () => {
         <div className="space-y-6">
           <div className="bg-white border border-slate-200 rounded-xl p-6 shadow-xs space-y-6">
             <div>
-              <span className="text-xs text-slate-400 block mb-0.5">Engenharia Reversa Aplicada à Crase</span>
-              <h2 className="text-lg font-bold text-slate-900">Como as Bancas Cobram Crase em Provas Reais</h2>
-              <p className="text-xs text-slate-600 mt-1">{AULA_CRASE_COMPLETA.aplicacaoBanca.perfilCobranca}</p>
+              <h2 className="text-lg font-bold text-slate-900">Como a crase é cobrada</h2>
+              <p className="text-sm text-slate-600 mt-1">{AULA_CRASE_COMPLETA.aplicacaoBanca.perfilCobranca}</p>
             </div>
 
             {/* Armadilhas Frequentes */}
             <div className="space-y-3">
-              <h3 className="font-bold text-slate-900 text-sm">Top 3 Pegadinhas Catalogadas nos Últimos 15 Anos:</h3>
+              <h3 className="font-bold text-slate-900 text-sm">Pegadinhas mais comuns</h3>
               {AULA_CRASE_COMPLETA.aplicacaoBanca.armadilhasFrequentes.map((arm, i) => (
-                <div key={i} className="bg-amber-50/60 border border-amber-200 rounded-lg p-4 text-xs space-y-1.5">
+                <div key={i} className="bg-amber-50/60 border border-amber-200 rounded-lg p-4 text-sm space-y-1.5">
                   <span className="font-bold text-amber-950 text-sm block">#{i + 1} {arm.armadilha}</span>
                   <p className="text-amber-900">
-                    <strong className="text-amber-950">Como Neutralizar: </strong> {arm.comoEvitar}
+                    <strong className="text-amber-950">Como evitar: </strong> {arm.comoEvitar}
                   </p>
                   <p className="text-slate-700 bg-white/70 p-2 rounded border border-amber-200/50">
-                    <strong className="text-slate-900">Exemplo Real de Concurso: </strong> {arm.exemploBanca}
+                    <strong className="text-slate-900">Exemplo: </strong> {arm.exemploBanca}
                   </p>
                 </div>
               ))}
@@ -564,8 +530,8 @@ export const LessonView: React.FC = () => {
 
             {/* Estratégias de Eliminação */}
             <div className="pt-2">
-              <h3 className="font-bold text-slate-900 text-sm mb-2">Estratégias de Eliminação Rápida:</h3>
-              <ul className="space-y-2 text-xs text-slate-700 list-disc pl-5">
+              <h3 className="font-bold text-slate-900 text-sm mb-2">Como eliminar alternativas</h3>
+              <ul className="space-y-2 text-sm text-slate-700 list-disc pl-5">
                 {AULA_CRASE_COMPLETA.aplicacaoBanca.estrategiasEliminacao.map((est, i) => (
                   <li key={i}>{est}</li>
                 ))}
@@ -574,10 +540,10 @@ export const LessonView: React.FC = () => {
 
             {/* Botão para Praticar */}
             <div className="pt-4 border-t border-slate-200 flex items-center justify-between">
-              <span className="text-xs text-slate-500">Pronto para testar seus conhecimentos em questões reais?</span>
+              <span className="text-sm text-slate-500">Agora treine com questões.</span>
               <button
                 onClick={() => setAbaAtiva('questoes')}
-                className="px-4 py-2 text-xs font-semibold text-white bg-slate-900 rounded-lg hover:bg-slate-800 transition-colors"
+                className="px-4 py-2 text-sm font-semibold text-white bg-slate-900 rounded-lg hover:bg-slate-800 transition-colors"
               >
                 Resolver Questões Reais de Crase
               </button>
@@ -590,7 +556,7 @@ export const LessonView: React.FC = () => {
       {subAba === 'flashcards' && (
         <div className="space-y-6">
           <div className="bg-white border border-slate-200 rounded-xl p-6 shadow-xs max-w-2xl mx-auto space-y-6">
-            <div className="flex items-center justify-between text-xs text-slate-500">
+            <div className="flex items-center justify-between text-sm text-slate-500">
               <span>Card {cardAtivo + 1} de {AULA_CRASE_COMPLETA.flashcards.length}</span>
               <span className="font-semibold text-indigo-700">Recuperação Ativa</span>
             </div>
@@ -601,7 +567,7 @@ export const LessonView: React.FC = () => {
               className="min-h-[220px] p-6 bg-slate-50 border-2 border-dashed border-slate-300 rounded-xl flex flex-col justify-between cursor-pointer hover:bg-slate-100/60 transition-colors"
             >
               <div>
-                <span className="text-xs font-semibold text-slate-400 block mb-2">
+                <span className="text-sm font-semibold text-slate-500 block mb-2">
                   {cardVirado ? 'Resposta & Fundamento:' : 'Pergunta (Clique para revelar resposta):'}
                 </span>
                 <p className="text-base font-semibold text-slate-900">
@@ -610,14 +576,14 @@ export const LessonView: React.FC = () => {
                     : AULA_CRASE_COMPLETA.flashcards[cardAtivo].pergunta}
                 </p>
                 {cardVirado && (
-                  <p className="text-xs text-slate-600 mt-3 pt-3 border-t border-slate-200 italic">
+                  <p className="text-sm text-slate-600 mt-3 pt-3 border-t border-slate-200 italic">
                     {AULA_CRASE_COMPLETA.flashcards[cardAtivo].detalhe}
                   </p>
                 )}
               </div>
 
               {cardVirado && (
-                <div className="mt-4 pt-2 border-t border-slate-200 flex items-center justify-between text-xs text-indigo-900 font-semibold">
+                <div className="mt-4 pt-2 border-t border-slate-200 flex items-center justify-between text-sm text-indigo-900 font-semibold">
                   <span>Regra: {AULA_CRASE_COMPLETA.flashcards[cardAtivo].regraDecisao}</span>
                 </div>
               )}
@@ -631,14 +597,14 @@ export const LessonView: React.FC = () => {
                   setCardAtivo(cardAtivo - 1);
                   setCardVirado(false);
                 }}
-                className="px-3.5 py-1.5 text-xs font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 rounded-md disabled:opacity-40 transition-colors"
+                className="px-3.5 py-1.5 text-sm font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 rounded-md disabled:opacity-40 transition-colors"
               >
                 Anterior
               </button>
 
               <button
                 onClick={() => setCardVirado(!cardVirado)}
-                className="px-3.5 py-1.5 text-xs font-semibold text-slate-900 bg-white border border-slate-300 hover:bg-slate-50 rounded-md transition-colors inline-flex items-center gap-1.5"
+                className="px-3.5 py-1.5 text-sm font-semibold text-slate-900 bg-white border border-slate-300 hover:bg-slate-50 rounded-md transition-colors inline-flex items-center gap-1.5"
               >
                 <RotateCcw className="w-3.5 h-3.5" /> {cardVirado ? 'Ver Pergunta' : 'Virar Card'}
               </button>
@@ -649,7 +615,7 @@ export const LessonView: React.FC = () => {
                   setCardAtivo(cardAtivo + 1);
                   setCardVirado(false);
                 }}
-                className="px-3.5 py-1.5 text-xs font-semibold text-white bg-slate-900 hover:bg-slate-800 rounded-md disabled:opacity-40 transition-colors"
+                className="px-3.5 py-1.5 text-sm font-semibold text-white bg-slate-900 hover:bg-slate-800 rounded-md disabled:opacity-40 transition-colors"
               >
                 Próximo
               </button>
@@ -663,9 +629,8 @@ export const LessonView: React.FC = () => {
         <div className="space-y-6">
           <div className="bg-white border border-slate-200 rounded-xl p-6 shadow-xs space-y-4">
             <div>
-              <span className="text-xs text-slate-400 block mb-0.5">Teste Sem Consulta (Active Recall)</span>
-              <h2 className="text-lg font-bold text-slate-900">Perguntas de Recuperação Ativa & Critérios de Domínio</h2>
-              <p className="text-xs text-slate-600 mt-1">
+              <h2 className="text-lg font-bold text-slate-900">Responda sem consultar</h2>
+              <p className="text-sm text-slate-600 mt-1">
                 Tente formular mentalmente a justificativa completa antes de expandir o critério de correção esperado.
               </p>
             </div>
@@ -678,9 +643,9 @@ export const LessonView: React.FC = () => {
                     <span className="font-bold text-slate-900 text-sm">{item.pergunta}</span>
                   </div>
 
-                  <div className="bg-white p-4 rounded-lg border border-slate-200 text-xs space-y-2">
+                  <div className="bg-white p-4 rounded-lg border border-slate-200 text-sm space-y-2">
                     <div>
-                      <span className="font-semibold text-slate-800 block mb-0.5">Resposta Esperada na Norma Culta:</span>
+                      <span className="font-semibold text-slate-800 block mb-0.5">Resposta</span>
                       <p className="text-slate-600">{item.respostaEsperada}</p>
                     </div>
                     <div className="pt-2 border-t border-slate-100 text-indigo-900 font-medium">

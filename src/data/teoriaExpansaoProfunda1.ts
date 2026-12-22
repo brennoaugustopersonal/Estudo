@@ -33,7 +33,7 @@ export const TEORIA_EXPANSAO_PROFUNDA_1: Record<string, TopicoTeoriaItem[]> = {
         {
           sigla: 'VTD+SE = PA (Plural Aceito) | VTI+SE = IIS (Invariável no Singular)',
           significado: 'Regra de ouro de concordância com a partícula SE',
-          aplicacao: 'Elimina 95% das pegadinhas de CEBRASPE, FGV, FCC e VUNESP em concordância e vozes verbais.',
+          aplicacao: 'Antes de concordar, veja se o verbo pede preposição.',
         },
       ],
       armadilhaBanca:
@@ -50,7 +50,7 @@ export const TEORIA_EXPANSAO_PROFUNDA_1: Record<string, TopicoTeoriaItem[]> = {
         'Subordinadas Adjetivas: Restritivas (SEM vírgula — delimitam o grupo) x Explicativas (COM vírgula — generalizam para todo o conjunto)',
       ],
       resumoDoutrinario:
-        'Em CEBRASPE, FGV e FCC, mais de 30% das questões de Português envolvem substituição de conectivos e impacto semântico de vírgulas em orações adjetivas. Lembre-se: "conquanto" e "posto que" são CONCESSIVAS (equivalem a "embora"), jamais conclusivas ou causais; "porquanto" é CAUSAL/EXPLICATIVA (equivale a "porque"). Retirar ou inserir vírgulas em uma oração adjetiva ("Os policiais, que concluíram o curso, foram promovidos" vs "Os policiais que concluíram o curso foram promovidos") mantém a correção gramatical, mas ALTERA O SENTIDO (de totalidade para restrição).',
+        'Em CEBRASPE, FGV e FCC, são comuns as questões sobre troca de conectivos e sobre vírgulas em orações adjetivas. Lembre-se: "conquanto" e "posto que" são CONCESSIVAS (equivalem a "embora"), jamais conclusivas ou causais; "porquanto" é CAUSAL/EXPLICATIVA (equivale a "porque"). Retirar ou inserir vírgulas em uma oração adjetiva ("Os policiais, que concluíram o curso, foram promovidos" vs "Os policiais que concluíram o curso foram promovidos") mantém a correção gramatical, mas ALTERA O SENTIDO (de totalidade para restrição).',
       tabelaComparativa: {
         titulo: 'Conectivos Campeões de Pegadinha em Bancas Policiais',
         colunas: ['Conectivo', 'Valor Semântico', 'Equivalente Seguro', 'Pegadinha Clássica'],

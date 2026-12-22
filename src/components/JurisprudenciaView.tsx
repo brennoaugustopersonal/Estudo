@@ -1,207 +1,118 @@
-import React, { useState, useMemo } from 'react';
+import React, { useMemo, useState } from 'react';
+import { ExternalLink, Search } from 'lucide-react';
 import { JURISPRUDENCIA_DATA } from '../data/jurisprudencia';
-import { useApp } from '../context/AppContext';
-import { sanitizarUrlExterna } from '../utils/urlSecurity';
-import {
-  Search,
-  AlertTriangle,
-  ExternalLink,
-  Shield,
-} from 'lucide-react';
+
+const RAMOS = [...new Set(JURISPRUDENCIA_DATA.map((t) => t.ramoDireito))].sort((a, b) => a.localeCompare(b));
+const PORTAL = { STF: 'https://portal.stf.jus.br/jurisprudencia/', STJ: 'https://scon.stj.jus.br/SCON/' };
+const CAMPO =
+  'w-full min-h-11 px-3 text-sm text-slate-900 bg-white border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-orange-600';
+const semAcento = (texto: string) => texto.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
 
 export const JurisprudenciaView: React.FC = () => {
-  const { concursoAtivo } = useApp();
-  const [termoBusca, setTermoBusca] = useState('');
-  const [filtroRamo, setFiltroRamo] = useState<string>('TODOS');
-  const [filtroTribunal, setFiltroTribunal] = useState<string>('TODOS');
+  const [busca, setBusca] = useState('');
+  const [ramo, setRamo] = useState('TODOS');
+  const [tribunal, setTribunal] = useState('TODOS');
 
-  const ramosDisponiveis = ['TODOS', 'Penal', 'Processo Penal', 'Constitucional', 'Trânsito & Municipal'];
-
-  const tesesFiltradas = useMemo(() => {
-    return JURISPRUDENCIA_DATA.filter((tese) => {
-      if (filtroRamo !== 'TODOS' && tese.ramoDireito !== filtroRamo) {
-        return false;
-      }
-      if (filtroTribunal !== 'TODOS' && tese.tribunal !== filtroTribunal) {
-        return false;
-      }
-      if (termoBusca.trim() !== '') {
-        const termo = termoBusca.toLowerCase();
-        const texto = `${tese.identificador} ${tese.enunciadoResumido} ${tese.textoIntegral} ${tese.pegadinhaBanca} ${tese.artigosCorrelacionados.join(' ')}`.toLowerCase();
-        if (!texto.includes(termo)) return false;
-      }
-      return true;
+  const teses = useMemo(() => {
+    const termos = semAcento(busca).split(/\s+/).filter(Boolean);
+    return JURISPRUDENCIA_DATA.filter((t) => {
+      if (ramo !== 'TODOS' && t.ramoDireito !== ramo) return false;
+      if (tribunal !== 'TODOS' && t.tribunal !== tribunal) return false;
+      const texto = semAcento(
+        [t.identificador, t.enunciadoResumido, t.textoIntegral, t.aplicacaoPraticaPolicial, t.pegadinhaBanca, ...t.artigosCorrelacionados].join(' ')
+      );
+      return termos.every((termo) => texto.includes(termo));
     });
-  }, [termoBusca, filtroRamo, filtroTribunal]);
+  }, [busca, ramo, tribunal]);
 
   return (
     <div className="space-y-6">
-      {/* Header */}
-      <div className="border-b border-slate-200 pb-4 dark:border-[#1b1b22]">
-        <div className="flex items-center gap-2 text-xs text-slate-500 mb-1 dark:text-[#9898a6]">
-          <span>Jurisprudência dos Tribunais Superiores</span>
-          <span aria-hidden="true">·</span>
-          <span>Súmulas Vinculantes STF & Súmulas STJ</span>
-          <span aria-hidden="true">·</span>
-          <span className="font-semibold text-slate-700 dark:text-[#cfcfd8]">{concursoAtivo.sigla}</span>
-        </div>
-        <h1 className="text-2xl font-bold tracking-tight text-slate-900 dark:text-[#e6e6eb]">
-          Guia de Súmulas & Jurisprudência do Edital
-        </h1>
-      </div>
+      <header>
+        <h1 className="text-2xl font-bold tracking-tight text-slate-900">Súmulas e julgados</h1>
+        <p className="text-sm text-slate-600 mt-1 max-w-2xl">
+          O que STF e STJ já decidiram sobre os temas mais comuns em carreiras policiais, com a aplicação e a pegadinha de cada um.
+        </p>
+      </header>
 
-      {/* Barra de Busca e Filtros */}
-      <div className="bg-white border border-slate-200 rounded-xl p-4 shadow-xs space-y-3 dark:bg-[#0b0b0f] dark:border-[#1b1b22]">
-        <div className="flex flex-wrap items-center justify-between gap-3 text-xs">
-          {/* Busca */}
-          <div className="relative flex-1 min-w-[220px]">
-            <Search className="w-3.5 h-3.5 absolute left-3 top-2.5 text-slate-500 dark:text-[#9898a6]" />
+      <section aria-label="Filtros" className="grid gap-3 sm:grid-cols-[2fr_1fr_1fr]">
+        <label className="space-y-1.5">
+          <span className="text-xs font-semibold text-slate-700">Buscar</span>
+          <span className="relative block">
+            <Search className="w-4 h-4 absolute left-3 top-3.5 text-slate-500" aria-hidden="true" />
             <input
-              type="text"
-              value={termoBusca}
-              onChange={(e) => setTermoBusca(e.target.value)}
-              placeholder="Buscar por súmula, número de artigo (ex.: art. 306, Tema 280, algemas)..."
-              className="w-full pl-9 pr-3 py-1.5 text-xs rounded-lg border border-slate-300 focus:outline-none focus:ring-1 focus:ring-orange-600 dark:border-[#23232c]"
+              type="search"
+              value={busca}
+              onChange={(e) => setBusca(e.target.value)}
+              placeholder="Ex.: algemas, art. 306, Tema 280"
+              className={`${CAMPO} pl-9`}
             />
-          </div>
+          </span>
+        </label>
+        <label className="space-y-1.5">
+          <span className="text-xs font-semibold text-slate-700">Ramo</span>
+          <select value={ramo} onChange={(e) => setRamo(e.target.value)} className={CAMPO}>
+            <option value="TODOS">Todos</option>
+            {RAMOS.map((r) => <option key={r} value={r}>{r}</option>)}
+          </select>
+        </label>
+        <label className="space-y-1.5">
+          <span className="text-xs font-semibold text-slate-700">Tribunal</span>
+          <select value={tribunal} onChange={(e) => setTribunal(e.target.value)} className={CAMPO}>
+            <option value="TODOS">STF e STJ</option>
+            <option value="STF">STF</option>
+            <option value="STJ">STJ</option>
+          </select>
+        </label>
+      </section>
 
-          {/* Filtro Ramo do Direito */}
-          <div className="flex items-center gap-1.5">
-            <span className="text-slate-500 text-[11px] font-semibold dark:text-[#9898a6]">Ramo:</span>
-            <select
-              value={filtroRamo}
-              aria-label="Filtrar por ramo do direito"
-              onChange={(e) => setFiltroRamo(e.target.value)}
-              className="px-2.5 py-1.5 text-xs rounded-lg border border-slate-300 bg-white text-slate-800 dark:border-[#23232c] dark:bg-[#0b0b0f] dark:text-[#dcdce4]"
-            >
-              {ramosDisponiveis.map((ramo) => (
-                <option key={ramo} value={ramo}>
-                  {ramo === 'TODOS' ? 'Todos os Ramos' : ramo}
-                </option>
-              ))}
-            </select>
-          </div>
+      <p role="status" className="text-sm text-slate-600">
+        {teses.length === 0 ? 'Nada encontrado. Tente outra palavra ou limpe os filtros.' : `${teses.length} de ${JURISPRUDENCIA_DATA.length}`}
+      </p>
 
-          {/* Filtro Tribunal */}
-          <div className="flex items-center gap-1.5">
-            <span className="text-slate-500 text-[11px] font-semibold dark:text-[#9898a6]">Tribunal:</span>
-            <select
-              value={filtroTribunal}
-              aria-label="Filtrar por tribunal"
-              onChange={(e) => setFiltroTribunal(e.target.value)}
-              className="px-2.5 py-1.5 text-xs rounded-lg border border-slate-300 bg-white text-slate-800 dark:border-[#23232c] dark:bg-[#0b0b0f] dark:text-[#dcdce4]"
-            >
-              <option value="TODOS">STF e STJ</option>
-              <option value="STF">Apenas STF</option>
-              <option value="STJ">Apenas STJ</option>
-            </select>
-          </div>
-        </div>
-      </div>
-
-      {/* Lista de Precedentes */}
-      <div className="space-y-4">
-        {tesesFiltradas.length === 0 ? (
-          <div className="bg-white border border-slate-200 rounded-xl p-8 text-center text-xs text-slate-500 dark:bg-[#0b0b0f] dark:border-[#1b1b22] dark:text-[#9898a6]">
-            Nenhuma tese encontrada para a busca especificada.
-          </div>
-        ) : (
-          tesesFiltradas.map((tese) => (
-            <div
-              key={tese.id}
-              className="bg-white border border-slate-200 rounded-xl p-5 shadow-xs space-y-4 hover:border-slate-300 transition-colors dark:bg-[#0b0b0f] dark:border-[#1b1b22] dark:hover:border-[#2e2e3a]"
-            >
-              <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-100 text-xs dark:border-[#1b1b22]">
-                <div className="flex items-center gap-2">
-                  <span className="font-bold text-slate-900 text-sm font-sans dark:text-[#e6e6eb]">
-                    {tese.identificador}
-                  </span>
-                  <span aria-hidden="true">·</span>
-                  <span className="text-slate-500 dark:text-[#9898a6]">{tese.ramoDireito}</span>
-                </div>
-
-                <div className="flex items-center gap-2">
-                  <span className="text-[11px] font-semibold font-mono px-2 py-0.5 rounded bg-slate-100 text-slate-800 dark:bg-[#14141c] dark:text-[#dcdce4]">
-                    {tese.tribunal} · {tese.tipo}
-                  </span>
-                </div>
-              </div>
-
-              {/* Enunciado Síntese */}
-              <div className="text-xs font-bold text-slate-900 leading-snug dark:text-[#e6e6eb]">
-                {tese.enunciadoResumido}
-              </div>
-
-              {/* Texto Oficial da Decisão */}
-              <div className="p-3.5 bg-slate-50 rounded-lg border border-slate-200 text-xs text-slate-700 leading-relaxed font-serif dark:bg-[#101016] dark:border-[#1b1b22] dark:text-[#cfcfd8]">
-                <strong className="font-sans text-slate-900 block mb-1 dark:text-[#e6e6eb]">Texto Oficial do Tribunal:</strong>
-                "{tese.textoIntegral}"
-              </div>
-
-              {/* Aplicação Prática e Pegadinha */}
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
-                <div className="bg-slate-50 p-3 rounded-lg border border-slate-200 space-y-1 dark:bg-[#101016] dark:border-[#1b1b22]">
-                  <strong className="text-slate-900 block font-semibold flex items-center gap-1.5 dark:text-[#e6e6eb]">
-                    <Shield className="w-3.5 h-3.5 text-orange-700 dark:text-[#f97316]" />
-                    Aplicação Operacional / Concurso:
-                  </strong>
-                  <p className="text-[11px] text-slate-600 leading-relaxed dark:text-[#b4b4c2]">
-                    {tese.aplicacaoPraticaPolicial}
+      <ul className="space-y-4">
+        {teses.map((tese) => {
+          const repete = tese.enunciadoResumido === tese.textoIntegral;
+          return (
+            <li key={tese.id} className="bg-white border border-slate-200 rounded-xl p-4 sm:p-5">
+              <article className="max-w-[75ch] space-y-3">
+                <header>
+                  <p className="text-sm text-slate-600">
+                    <strong className="font-semibold text-orange-700">{tese.identificador}</strong> · {tese.ramoDireito}
                   </p>
-                </div>
-
-                <div className="bg-amber-50 p-3 rounded-lg border border-amber-200 space-y-1 text-amber-950 dark:bg-amber-400/10 dark:border-amber-400/35 dark:text-[#facc15]">
-                  <strong className="block font-semibold flex items-center gap-1.5 text-amber-900 dark:text-[#facc15]">
-                    <AlertTriangle className="w-3.5 h-3.5 text-amber-600 dark:text-[#facc15]" />
-                    Pegadinha Clássica Cebraspe / FSADU:
-                  </strong>
-                  <p className="text-[11px] leading-relaxed">
-                    {tese.pegadinhaBanca}
-                  </p>
-                </div>
-              </div>
-
-              {/* Artigos Correlacionados */}
-              <div className="pt-2 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-500 dark:border-[#1b1b22] dark:text-[#9898a6]">
-                <div className="flex flex-wrap items-center gap-2">
-                  <span className="font-medium text-slate-700 dark:text-[#cfcfd8]">Dispositivos legais:</span>
-                  {tese.artigosCorrelacionados.map((art, i) => (
-                    <span key={i} className="bg-slate-100 text-slate-700 px-2 py-0.5 rounded font-mono dark:bg-[#14141c] dark:text-[#cfcfd8]">
-                      {art}
-                    </span>
-                  ))}
-                </div>
-
-                <div className="flex flex-wrap items-center gap-3">
-                  <div className="flex items-center gap-1">
-                    <span>Bancas que cobram:</span>
-                    <span className="font-semibold text-slate-800 dark:text-[#dcdce4]">{tese.bancasCobradoras.join(', ')}</span>
+                  <h2 className="text-base font-bold text-slate-900 leading-snug mt-1">{tese.enunciadoResumido}</h2>
+                </header>
+                {!repete && (
+                  <div>
+                    <p className="text-xs font-semibold text-slate-600">
+                      {tese.resumo ? 'Resumo da decisão' : tese.tipo.startsWith('SÚMULA') ? 'Texto da súmula' : 'Tese do tribunal'}
+                    </p>
+                    <p className="text-sm sm:text-[15px] text-slate-800 leading-relaxed mt-0.5">{tese.textoIntegral}</p>
                   </div>
-                  {(() => {
-                    const portalUrl = sanitizarUrlExterna(
-                      tese.tribunal === 'STF'
-                        ? 'https://portal.stf.jus.br/jurisprudencia/'
-                        : 'https://scon.stj.jus.br/SCON/'
-                    );
-                    if (!portalUrl) return null;
-                    return (
-                      <a
-                        href={portalUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1 font-semibold text-orange-700 hover:underline dark:text-[#f97316]"
-                      >
-                        <span>Pesquisar no {tese.tribunal}</span>
-                        <ExternalLink className="w-3 h-3" />
-                      </a>
-                    );
-                  })()}
+                )}
+                <div>
+                  <p className="text-xs font-semibold text-slate-600">Na prática</p>
+                  <p className="text-sm sm:text-[15px] text-slate-800 leading-relaxed mt-0.5">{tese.aplicacaoPraticaPolicial}</p>
                 </div>
-              </div>
-            </div>
-          ))
-        )}
-      </div>
+                <div className="border-l-2 border-amber-500 pl-3">
+                  <p className="text-xs font-semibold text-slate-600">Pegadinha</p>
+                  <p className="text-sm sm:text-[15px] text-slate-800 leading-relaxed mt-0.5">{tese.pegadinhaBanca}</p>
+                </div>
+                <footer className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 text-xs text-slate-600">
+                  <span>{tese.artigosCorrelacionados.join(' · ')}</span>
+                  <a
+                    href={PORTAL[tese.tribunal]}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="min-h-9 inline-flex items-center gap-1 font-semibold text-orange-700 hover:underline"
+                  >
+                    Pesquisar no {tese.tribunal} <ExternalLink className="w-3 h-3" aria-hidden="true" />
+                  </a>
+                </footer>
+              </article>
+            </li>
+          );
+        })}
+      </ul>
     </div>
   );
 };

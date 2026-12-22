@@ -286,7 +286,7 @@ export const TEORIA_NOVOS_MODULOS_CARREIRAS: ModuloDisciplinaTeoria[] = [
           'Primeiros Socorros: Sinalizar o local (regra da velocidade da via em passos longos; em chuva/noite/curva dobrar distância), acionar SAMU 192 / Bombeiros 193, NUNCA retirar capacete de motociclista nem dar líquidos à vítima',
         ],
         resumoDoutrinario:
-          'Disciplina garantida em provas de Agentes de Trânsito de todo o Brasil (DETRAN-DF, DETRAN-SP, AMC, SMTT, SETRAN). Os sinistros decorrem principalmente de falha humana (imprudência = agir sem cautela; negligência = deixar de fazer manutenção/cuidado; imperícia = falta de técnica/habilidade). Na sinalização de sinistros de trânsito: em pista seca de dia, conte 1 passo longo por km/h da velocidade máxima da via (ex.: via de 60 km/h = 60 passos; 80 km/h = 80 passos); à noite, sob chuva ou neblina, DOBRE a distância (ex.: 60 km/h -> 120 passos). Em primeiros socorros, jamais movimente a vítima (salvo risco iminente de incêndio/explosão), jamais remova objetos encravados nem retire o capacete do motociclista.',
+          'Disciplina comum nos editais de trânsito. Os sinistros decorrem principalmente de falha humana (imprudência = agir sem cautela; negligência = deixar de fazer manutenção/cuidado; imperícia = falta de técnica/habilidade). Na sinalização de sinistros de trânsito: em pista seca de dia, conte 1 passo longo por km/h da velocidade máxima da via (ex.: via de 60 km/h = 60 passos; 80 km/h = 80 passos); à noite, sob chuva ou neblina, DOBRE a distância (ex.: 60 km/h -> 120 passos). Em primeiros socorros, jamais movimente a vítima (salvo risco iminente de incêndio/explosão), jamais remova objetos encravados nem retire o capacete do motociclista.',
         mnemonicos: [
           {
             sigla: 'C-A-P-D-H',
@@ -326,7 +326,7 @@ export const TEORIA_NOVOS_MODULOS_CARREIRAS: ModuloDisciplinaTeoria[] = [
           {
             sigla: 'RE-RE (Fundamentais) vs. CO-VE-TE-CO (Melhoria)',
             significado: 'Relevância e Representação Fidedigna | Comparabilidade, Verificabilidade, Tempestividade, Compreensibilidade',
-            aplicacao: 'CEBRASPE mistura características fundamentais com de melhoria em quase toda prova da PF!',
+            aplicacao: 'CEBRASPE mistura características fundamentais com de melhoria para testar se você sabe quais são só duas.',
           },
         ],
         armadilhaBanca:
@@ -386,7 +386,7 @@ export const TEORIA_NOVOS_MODULOS_CARREIRAS: ModuloDisciplinaTeoria[] = [
           'CPC 25: Provisão (obrigação presente + saída PROVÁVEL + estimativa confiável -> CONTABILIZA no Passivo); Passivo Contingente (saída POSSÍVEL -> apenas NOTA EXPLICATIVA; REMOTA -> nada)',
         ],
         resumoDoutrinario:
-          'Questões numéricas de CMV e Depreciação garantem pontos rápidos no Bloco III da PF! Lembre-se que em economia inflacionária (preços crescentes): PEPS gera MENOR CMV, MAIOR Estoque Final e MAIOR Lucro Bruto; UEPS (proibido no Brasil) geraria o inverso; Média Ponderada fica sempre no meio. Na depreciação linear, JAMAIS esqueça de subtrair o Valor Residual antes de dividir pela vida útil, e lembre que terrenos (em regra) não depreciam. No CPC 25 (Provisões): somente obrigações com probabilidade PROVÁVEL (>50%) são reconhecidas no Balanço; passivos contingentes possíveis vão apenas em notas explicativas.',
+          'As questões de CMV e depreciação são de conta curta: vale automatizar as fórmulas. Lembre-se que em economia inflacionária (preços crescentes): PEPS gera MENOR CMV, MAIOR Estoque Final e MAIOR Lucro Bruto; UEPS (proibido no Brasil) geraria o inverso; Média Ponderada fica sempre no meio. Na depreciação linear, JAMAIS esqueça de subtrair o Valor Residual antes de dividir pela vida útil, e lembre que terrenos (em regra) não depreciam. No CPC 25 (Provisões): somente obrigações com probabilidade PROVÁVEL (>50%) são reconhecidas no Balanço; passivos contingentes possíveis vão apenas em notas explicativas.',
         armadilhaBanca:
           'Calcular depreciação sem abater o valor residual ou afirmar que o método UEPS é aceito pelo CPC 16 e pela legislação tributária brasileira (ERRADO — UEPS é expressamente proibido no Brasil!).',
         questoesRelacionadasIds: ['carreira-pf-contab-04'],
@@ -529,7 +529,7 @@ export const TEORIA_NOVOS_MODULOS_CARREIRAS: ModuloDisciplinaTeoria[] = [
           'Assinatura Digital: gera-se o HASH do documento e cifra-se com a CHAVE PRIVADA do remetente -> garante Autenticidade, Integridade e Não Repúdio (NÃO garante confidencialidade por si só!)',
         ],
         resumoDoutrinario:
-          'Questão certa na PF e na PCMA: para garantir CONFIDENCIALIDADE com chave assimétrica, o remetente cifra a mensagem com a CHAVE PÚBLICA do destinatário (pois só o destinatário possui sua própria chave privada para ler). Já na ASSINATURA DIGITAL, o remetente cifra o resumo criptográfico (hash) com a SUA PRÓPRIA CHAVE PRIVADA — qualquer pessoa valida com a chave pública do remetente, provando Autenticidade, Integridade e Irretratabilidade (Não Repúdio), mas NÃO sigilo! Na perícia digital policial, calcula-se o hash SHA-256 da imagem forense do disco/celular para comprovar que a evidência digital não foi alterada na cadeia de custódia.',
+          'Para garantir CONFIDENCIALIDADE com chave assimétrica, o remetente cifra a mensagem com a CHAVE PÚBLICA do destinatário (pois só o destinatário possui sua própria chave privada para ler). Já na ASSINATURA DIGITAL, o remetente cifra o resumo criptográfico (hash) com a SUA PRÓPRIA CHAVE PRIVADA — qualquer pessoa valida com a chave pública do remetente, provando Autenticidade, Integridade e Irretratabilidade (Não Repúdio), mas NÃO sigilo! Na perícia digital policial, calcula-se o hash SHA-256 da imagem forense do disco/celular para comprovar que a evidência digital não foi alterada na cadeia de custódia.',
         tabelaComparativa: {
           titulo: 'Qual Chave Usar? (Tabela Definitiva CEBRASPE)',
           colunas: ['Objetivo', 'Chave usada pelo Remetente', 'Chave usada pelo Destinatário'],

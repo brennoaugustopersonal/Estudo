@@ -419,7 +419,7 @@ export const TEORIA_APROFUNDAMENTO_BASICAS_LOTE: Record<string, ConteudoAprofund
       conclusaoBanca: 'Mantém a correção gramatical, mas NÃO preserva o sentido original — assertiva da banca ERRADA.',
     },
     jurisprudenciaVinculada: [
-      'CEBRASPE & FGV: Alteração de sentido entre adjetiva restritiva e explicativa aparece em mais de 30% das provas policiais.',
+      'CEBRASPE & FGV: Tirar ou pôr a vírgula na oração adjetiva muda o sentido (restritiva x explicativa), mesmo quando a gramática continua correta.',
     ],
     mnemonicos: [
       {
@@ -579,7 +579,7 @@ export const TEORIA_APROFUNDAMENTO_BASICAS_LOTE: Record<string, ConteudoAprofund
       conclusaoBanca: 'Item I certo (Partícula Apassivadora); Item II errado (IIS impõe singular invariável).',
     },
     jurisprudenciaVinculada: [
-      'CEBRASPE / FSADU / FGV: Concordância da partícula "se" e conversão de voz ativa em passiva analítica mantêm peso máximo em todas as provas.',
+      'CEBRASPE / FSADU / FGV: Concordância da partícula "se" e conversão de voz ativa em passiva analítica são cobranças recorrentes: identifique antes a transitividade do verbo.',
     ],
     mnemonicos: [
       {
@@ -631,7 +631,7 @@ export const TEORIA_APROFUNDAMENTO_BASICAS_LOTE: Record<string, ConteudoAprofund
       {
         titulo: '1. Conjunções Coordenativas e Subordinativas: Valores Semânticos Decisivos',
         conteudo:
-          'Mais de 35% das questões de Língua Portuguesa do CEBRASPE, FGV e FSADU pedem substituição de conectivos preservando sentido e correção! Domine os blocos: (a) ADVERSIDADE / OPOSIÇÃO: mas, porém, contudo, todavia, entretanto, no entanto (coordenativas; sempre após a 1ª oração — "mas" nunca vai entre vírgulas após o verbo!). (b) CONCESSÃO (subordinada que admite obstáculo vencido): embora, ainda que, mesmo que, conquanto, apesar de, malgrado, posto que (atenção: no padrão culto e CEBRASPE, "posto que" = embora [concessiva], NUNCA causa!; exigem verbo no SUBJUNTIVO!). (c) CAUSA (motivo anterior): porque, pois (antes do verbo), visto que, já que, uma vez que, porquanto, como (anteposto). (d) CONSEQUÊNCIA (resultado): tão/tanto/tamanho... que, de modo que, de sorte que. (e) CONCLUSÃO: logo, portanto, por isso, assim, pois (depois do verbo, entre vírgulas!). (f) FINALIDADE: a fim de que, para que. (g) PROPORÇÃO: à medida que, à proporção que (ambas COM crase!), quanto mais... mais.',
+          'CEBRASPE, FGV e FSADU costumam pedir a troca de conectivos preservando sentido e correção. Domine os blocos: (a) ADVERSIDADE / OPOSIÇÃO: mas, porém, contudo, todavia, entretanto, no entanto (coordenativas; sempre após a 1ª oração — "mas" nunca vai entre vírgulas após o verbo!). (b) CONCESSÃO (subordinada que admite obstáculo vencido): embora, ainda que, mesmo que, conquanto, apesar de, malgrado, posto que (atenção: no padrão culto e CEBRASPE, "posto que" = embora [concessiva], NUNCA causa!; exigem verbo no SUBJUNTIVO!). (c) CAUSA (motivo anterior): porque, pois (antes do verbo), visto que, já que, uma vez que, porquanto, como (anteposto). (d) CONSEQUÊNCIA (resultado): tão/tanto/tamanho... que, de modo que, de sorte que. (e) CONCLUSÃO: logo, portanto, por isso, assim, pois (depois do verbo, entre vírgulas!). (f) FINALIDADE: a fim de que, para que. (g) PROPORÇÃO: à medida que, à proporção que (ambas COM crase!), quanto mais... mais.',
         pontosChave: [
           'NUNCA misture Concessão ("embora/conquanto") com Causa ("já que/visto que"): elas têm sentidos opostos!',
           '"À medida que" = proporção (COM crase); "na medida em que" = causa (= já que, SEM crase!).',
@@ -659,7 +659,7 @@ export const TEORIA_APROFUNDAMENTO_BASICAS_LOTE: Record<string, ConteudoAprofund
       conclusaoBanca: '"Conquanto" substitui "Embora" perfeitamente; "Visto que" inverte a relação lógica para causa.',
     },
     jurisprudenciaVinculada: [
-      'CEBRASPE / FGV: Substituição entre conjunções concessivas (embora/conquanto/ainda que/não obstante) e adversativas (contudo/todavia/entretanto) é questão certa.',
+      'CEBRASPE / FGV: Substituição entre conjunções concessivas (embora/conquanto/ainda que/não obstante) e adversativas (contudo/todavia/entretanto) é troca recorrente: as duas opõem ideias, mas a concessiva pede subjuntivo e a adversativa, indicativo.',
     ],
     mnemonicos: [
       {
@@ -1416,7 +1416,7 @@ export const TEORIA_APROFUNDAMENTO_BASICAS_LOTE: Record<string, ConteudoAprofund
       {
         sigla: '5-2-180 (Prescrição) · 30+30 (Sind) · 60+60 (PAD)',
         significado: 'Prescrição: 5 anos (Demissão), 2 anos (Suspensão), 180 dias (Advertência). Prazos: Sindicância 30+30, PAD 60+60.',
-        aplicacao: 'Cobre praticamente todas as questões numéricas da FSADU no Estatuto Municipal.',
+        aplicacao: 'Reúne os prazos e números do Estatuto Municipal em um só lugar.',
       },
     ],
     dicasProva: [

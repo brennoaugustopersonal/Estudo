@@ -1913,7 +1913,7 @@ export const SimuladoView: React.FC = () => {
             <div className="pt-4 border-t border-slate-200 flex flex-wrap items-center justify-between gap-3">
               <div className="flex items-center gap-2 text-xs text-slate-500">
                 <Sparkles className="w-4 h-4 text-amber-500" />
-                <span>Desempenho registrado no Painel, Revisão SM-2 e Caderno de Erros.</span>
+                <span>Resultado salvo no Painel, na Revisão espaçada e no Caderno de erros.</span>
               </div>
 
               <div className="flex items-center gap-2">

@@ -229,7 +229,7 @@ export const TopBar: React.FC<TopBarProps> = ({
                 type="button"
                 onClick={aoAbrirTutor}
                 className="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-semibold text-white bg-slate-900 dark:bg-orange-600 hover:bg-slate-800 dark:hover:bg-orange-500 rounded-lg shadow-xs transition-colors whitespace-nowrap cursor-pointer"
-                title="Abrir Tutor Inteligente IA"
+                title="Abrir Tutor IA"
               >
                 <Sparkles className="w-3.5 h-3.5 text-amber-300 dark:text-amber-200" />
                 <span>Tutor IA</span>

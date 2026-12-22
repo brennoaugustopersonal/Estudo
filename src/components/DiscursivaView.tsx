@@ -809,7 +809,7 @@ const LaboratorioDiscursiva: React.FC = () => {
                             : 'bg-white border border-slate-200 text-slate-600 dark:bg-[#0b0b0f] dark:border-[#1b1b22] dark:text-[#b4b4c2]'
                         }`}
                       >
-                        0.0
+                        0
                       </button>
                       <button
                         type="button"

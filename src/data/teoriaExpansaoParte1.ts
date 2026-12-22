@@ -83,7 +83,7 @@ export const TEORIA_EXPANSAO_PARTE_1: Record<string, TopicoTeoriaItem[]> = {
         'Proibição absoluta: não se inicia frase com pronome oblíquo átono ("Me dê" está errado; correto: "Dê-me") nem se usa ênclise em verbo no futuro do presente/pretérito',
       ],
       resumoDoutrinario:
-        'Na FSADU, acentuação gráfica (especialmente a distinção entre paroxítonas terminadas em ditongo crescente, proparoxítonas e acentos diferenciais como "pôde/pode" e "têm/tem") e colocação pronominal garantem pontos rápidos. Lembre-se de que nos verbos "ter" e "vir" (e derivados como "manter", "deter", "intervir"), o acento circunflexo marca o plural na 3ª pessoa ("ele detém" vs "eles detêm").',
+        'Na FSADU, acentuação gráfica (especialmente a distinção entre paroxítonas terminadas em ditongo crescente, proparoxítonas e acentos diferenciais como "pôde/pode" e "têm/tem") e colocação pronominal são cobradas de forma direta. Lembre-se de que nos verbos "ter" e "vir" (e derivados como "manter", "deter", "intervir"), o acento circunflexo marca o plural na 3ª pessoa ("ele detém" vs "eles detêm").',
       armadilhaBanca:
         'Colocar vírgula após um advérbio anula a atração proclítica: "Hoje se realiza" (sem vírgula -> próclise), mas "Hoje, realiza-se" (com vírgula -> ênclise obrigatória).',
       questoesRelacionadasIds: ['exp-gmi-port-02'],

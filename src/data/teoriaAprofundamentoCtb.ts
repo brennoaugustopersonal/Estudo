@@ -89,7 +89,7 @@ export const TEORIA_APROFUNDAMENTO_CTB: Record<string, ConteudoAprofundadoTopico
       {
         titulo: '1. Regras Gerais de Circulação, Cruzamentos (Preferência) & Faixas (Arts. 26 a 40 CTB)',
         conteudo:
-          'Art. 29 CTB (RECORRENTE EM TODAS AS PROVAS!): A circulação far-se-á pelo LADO DIREITO da via, admitidas as exceções devidamente sinalizadas. Regras de PREFERÊNCIA em cruzamentos NÃO SINALIZADOS (Art. 29, III — ORDEM RIGOROSA!): (1º) Veículo que circular por RODOVIA tem preferência sobre os demais; (2º) ROTATÓRIA: tem preferência o veículo que JÁ ESTIVER CIRCULANDO POR ELA; (3º) Nos DEMAIS CASOS: tem preferência o veículo que VIER PELA DIREITA DO CONDUTOR!',
+          'Art. 29 CTB: A circulação far-se-á pelo LADO DIREITO da via, admitidas as exceções devidamente sinalizadas. Regras de PREFERÊNCIA em cruzamentos NÃO SINALIZADOS (Art. 29, III — ORDEM RIGOROSA!): (1º) Veículo que circular por RODOVIA tem preferência sobre os demais; (2º) ROTATÓRIA: tem preferência o veículo que JÁ ESTIVER CIRCULANDO POR ELA; (3º) Nos DEMAIS CASOS: tem preferência o veículo que VIER PELA DIREITA DO CONDUTOR!',
         pontosChave: [
           'CUIDADO COM O CARRO DE TRILHO (BONDE/VLT — Art. 29 § 2º): Os veículos que se deslocam sobre trilhos terão preferência de passagem sobre os demais, respeitadas as normas de circulação!',
           'Veículos de Emergência (Art. 29, VII): ambulâncias, bombeiros, polícia e fiscalização têm LIVRE CIRCULAÇÃO, ESTACIONAMENTO E PARADA quando em serviço de urgência com DISPOSITIVOS SONOROS E LUMINOSOS ligados! (Se NÃO estiver em urgência real, mesmo com giroflex ligado, não goza de livre parada/avanço de sinal sem justificativa!).',

@@ -187,7 +187,7 @@ const CASOS_DISCURSIVOS_BASE: ProvaDiscursivaCaso[] = [
     ],
     dicasRedacaoBanca: [
       'Atenção à pegadinha do Pacote Anticrime: roubo circunstanciado pelo emprego de arma de fogo passou a ser CRIME HEDIONDO (art. 1º, II, "b", da Lei 8.072/90), logo o prazo da temporária é de 30+30 dias!',
-      'Na Lei de Abuso de Autoridade, sempre mencione o elemento subjetivo específico (art. 1º, § 1º) — a banca cobra esse detalhe em quase 100% das provas.',
+      'Na Lei de Abuso de Autoridade, sempre mencione o elemento subjetivo específico (art. 1º, § 1º) — detalhe que costuma aparecer no padrão de resposta.',
     ],
   },
   {

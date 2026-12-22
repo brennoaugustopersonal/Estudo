@@ -494,7 +494,7 @@ export const TEORIA_APROFUNDAMENTO_CONST: Record<string, ConteudoAprofundadoTopi
       {
         sigla: 'CPI QUEBRA (B-F-D) · SÓ JUIZ PRENDE, GRAPA, BUSCA',
         significado: 'Bancário/Fiscal/Dados = CPI pode; Prisão (salvo flagrante)/Grampo/Busca domiciliar = só Juiz.',
-        aplicacao: 'Resolve 100% das questões de poderes investigatórios de CPI.',
+        aplicacao: 'Use para separar o que a CPI determina sozinha do que depende de juiz.',
       },
     ],
     dicasProva: [

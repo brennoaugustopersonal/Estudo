@@ -354,7 +354,7 @@ const TEORIA_BASE_DATA: ModuloDisciplinaTeoria[] = [
           {
             sigla: 'EXIGE = CONCUSSÃO / PEDE = CORRUPÇÃO PASSIVA / DEIXA DE FAZER P/ SI = PREVARICAÇÃO',
             significado: 'Verbos nucleares dos crimes contra a administração pública',
-            aplicacao: 'Cai em todas as provas de carreiras policiais do Brasil.',
+            aplicacao: 'Procure o verbo do enunciado: ele define o crime.',
           },
         ],
         armadilhaBanca:
@@ -432,7 +432,7 @@ const TEORIA_BASE_DATA: ModuloDisciplinaTeoria[] = [
           'Locuções Femininas: Sempre recebem crase (à noite, às pressas, à medida que, à proporção que)',
         ],
         resumoDoutrinario:
-          'A crase nunca é um acento tonal; é um fenômeno fonético de craseamento indicado pelo acento grave (`). Para haver crase, é indispensável a existência concomitante da preposição "a" (regência de verbo ou nome) e do artigo feminino "a" determinado. Nos três editais (PCMA pelo Cebraspe e GMI/SETRAN pela FSADU), crase responde por pelo menos 1 a 2 questões por prova, frequentemente associada ao vocabulário policial (à disposição da justiça, às ordens judiciais, à viatura).',
+          'A crase nunca é um acento tonal; é um fenômeno fonético de craseamento indicado pelo acento grave (`). Para haver crase, é indispensável a existência concomitante da preposição "a" (regência de verbo ou nome) e do artigo feminino "a" determinado. Treine com o vocabulário policial: à disposição da justiça, às ordens judiciais, à viatura.',
         tabelaComparativa: {
           titulo: 'Tríade Regulatória da Crase',
           colunas: ['Classificação', 'Regra Gramatical', 'Exemplo de Prova'],
@@ -464,7 +464,7 @@ const TEORIA_BASE_DATA: ModuloDisciplinaTeoria[] = [
           'VTI / VI + Partícula "SE": A partícula é ÍNDICE DE INDETERMINAÇÃO DO SUJEITO; o verbo fica fixo na 3ª pessoa do singular (ex: Precisa-se de testemunhas)',
         ],
         resumoDoutrinario:
-          'A concordância verbal com o verbo haver no sentido existencial e com a partícula "se" apassivadora constitui o ponto de maior índice de erro nas provas policiais. Se o verbo for transitivo direto, a presença do "se" transforma o complemento em sujeito paciente: logo, se o sujeito estiver no plural, o verbo DEVE ir para o plural ("Identificaram-se os suspeitos"). Por outro lado, o verbo haver JAMAIS vai para o plural no sentido de existir ("Haviam suspeitos" é erro crasso; o correto é "Havia suspeitos").',
+          'A concordância verbal com o verbo haver no sentido existencial e com a partícula "se" apassivadora é onde mais se erra por confiar no ouvido. Se o verbo for transitivo direto, a presença do "se" transforma o complemento em sujeito paciente: logo, se o sujeito estiver no plural, o verbo DEVE ir para o plural ("Identificaram-se os suspeitos"). Por outro lado, o verbo haver JAMAIS vai para o plural no sentido de existir ("Haviam suspeitos" é erro crasso; o correto é "Havia suspeitos").',
         mnemonicos: [
           {
             sigla: 'HAVER = EXISTIR -> CONGELA NO SINGULAR',

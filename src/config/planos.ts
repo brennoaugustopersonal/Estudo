@@ -1,3 +1,5 @@
+import { ACERVO, numero } from './numeros';
+
 export type PlanoAssinaturaId = 'mensal' | 'trimestral' | 'anual';
 
 export interface PlanoAssinaturaConfig {
@@ -43,23 +45,22 @@ export const PLANOS_ASSINATURA: PlanoAssinaturaConfig[] = [
   {
     id: 'mensal',
     nome: 'Mensal',
-    subtitulo: 'Flexibilidade total para a reta final',
+    subtitulo: 'Para começar ou para a reta final',
     precoTotalCentavos: 3990,
     precoTotalReais: 39.9,
     precoMensalEquivalente: 39.9,
     duracaoDias: 30,
     descontoPercentual: 0,
     beneficios: [
-      'Acesso total a todos os 26 estados + DF (PM, CBM, CFO e PP)',
-      'Forças Armadas (ESA, EEAR, EsPCEx, CFN), PRF e PF',
-      '16 mil+ questões comentadas e Modo Imersivo',
-      'Lei Seca grifada, Simulados cronometrados e TAF por UF',
+      `Acesso completo às ${ACERVO.carreiras} carreiras`,
+      `${numero(ACERVO.questoesOficiais)} questões de provas oficiais e ${numero(ACERVO.questoesTreino)} de treino`,
+      'Teoria, lei seca, simulados, discursivas e revisão',
     ],
   },
   {
     id: 'trimestral',
     nome: 'Trimestral',
-    subtitulo: 'Ideal para o ciclo de um edital publicado',
+    subtitulo: 'Para o ciclo de um edital publicado',
     precoTotalCentavos: 8970,
     precoTotalReais: 89.7,
     precoMensalEquivalente: 29.9,
@@ -68,16 +69,15 @@ export const PLANOS_ASSINATURA: PlanoAssinaturaConfig[] = [
     selo: '25% OFF',
     parcelamentoTexto: 'Pix ou cartão recorrente a cada 3 meses',
     beneficios: [
-      'Tudo do plano Mensal com 25% de economia',
-      'Gráficos de evolução temporal e ritmo por item',
-      'Sincronização de resumo, tópicos e favoritas entre aparelhos',
-      'Novas atualizações de editais e bancas inclusas',
+      'O mesmo acesso completo do Mensal',
+      'Três meses com 25% de desconto',
+      'Uma cobrança por trimestre',
     ],
   },
   {
     id: 'anual',
     nome: 'Anual Militar Pro',
-    subtitulo: 'Melhor custo-benefício até a aprovação',
+    subtitulo: 'O menor valor por mês',
     precoTotalCentavos: 23880,
     precoTotalReais: 238.8,
     precoMensalEquivalente: 19.9,
@@ -87,10 +87,9 @@ export const PLANOS_ASSINATURA: PlanoAssinaturaConfig[] = [
     selo: '50% OFF',
     parcelamentoTexto: 'Pix ou cartão recorrente anual',
     beneficios: [
-      '1 ano completo por menos de R$ 0,67 por dia',
-      'Catálogo nacional completo: 151 carreiras em 27 UFs',
-      'Cronograma adaptativo, Caderno de Erros e Patentes',
-      'Prioridade em novos simulados, discursivas e bancas',
+      'O mesmo acesso completo do Mensal',
+      'Um ano com 50% de desconto, menos de R$ 0,67 por dia',
+      'Uma cobrança por ano',
     ],
   },
 ];

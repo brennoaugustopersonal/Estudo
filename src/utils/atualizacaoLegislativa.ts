@@ -228,6 +228,12 @@ const MUDANCAS: MudancaLegislativa[] = [
     aviso: 'As Leis nº 13.654/2018 e 13.964/2019 mudaram as majorantes do roubo com emprego de arma branca, de arma de fogo e de arma de uso restrito ou proibido.',
   },
   {
+    ate: 2025,
+    disciplinas: PENAIS,
+    termo: /(atenua\w+.{0,80}confissao|confissao.{0,80}atenua|sumulas? n?.{0,4}(545|630))/,
+    aviso: 'Em setembro de 2025 o STJ reviu as Súmulas 545 e 630 (Tema 1.194): a confissão atenua a pena mesmo sem ter sido usada para formar o convencimento do juiz.',
+  },
+  {
     ate: 2019,
     disciplinas: PENAIS,
     termo: /progressao de regime|prisao preventiva|livramento condicional|cadeia de custodia|crimes? hediondo|organizac(ao|oes) criminosa|colaboracao premiada|delacao premiada|estelionato|trinta anos|30 anos|arquivamento do inquerito|interceptacao|regime disciplinar diferenciado/,

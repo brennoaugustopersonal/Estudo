@@ -4,8 +4,8 @@ export const AULA_CRASE_COMPLETA: UnidadeDidatica = {
   id: 'aula-crase-23-subtopicos',
   disciplinaId: 'portugues',
   topicoId: 'crase',
-  titulo: 'Dominio Pleno do Sinal Indicativo de Crase (23 Subtemas Normativos)',
-  subtitulo: 'Do fundamento da fusão à reescrita oracional segundo os padrões CEBRASPE e FSADU',
+  titulo: 'Crase: quando usar o acento grave',
+  subtitulo: 'Da fusão de a + a às trocas que resolvem a dúvida na hora da prova.',
   fundamentos: {
     oQueE:
       'Crase não é um acento, mas sim um fenômeno fonético-morfossintático: a fusão (contração) de duas vogais idênticas em uma só. Na língua escrita padrão, a fusão entre a preposição "a" e o artigo definido feminino "a(s)" (ou com o "a" inicial dos pronomes aquele/aquela/aquilo) é assinalada graficamente pelo ACENTO GRAVE (`).',

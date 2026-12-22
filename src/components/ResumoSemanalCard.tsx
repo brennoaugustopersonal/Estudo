@@ -104,7 +104,7 @@ export const ResumoSemanalCard: React.FC<ResumoSemanalCardProps> = ({
         </div>
 
         <div className="p-4">
-          <div className="text-[11px] font-medium text-slate-500 dark:text-[#9898a6]">Revisões SM-2</div>
+          <div className="text-[11px] font-medium text-slate-500 dark:text-[#9898a6]">Revisões</div>
           <div className="mt-1 text-2xl font-bold font-mono tabular-nums text-slate-900 dark:text-[#e6e6eb]">
             {resumo.revisoesFeitasSemana}
           </div>

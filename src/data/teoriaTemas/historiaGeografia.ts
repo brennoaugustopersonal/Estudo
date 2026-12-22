@@ -22,7 +22,7 @@ export const MODULO_HISTORIA_GEOGRAFIA: ModuloDisciplinaTeoria = {
         'Leis Eusébio de Queirós (1850), do Ventre Livre (1871), dos Sexagenários (1885) e Áurea (1888)',
       ],
       resumo:
-        'As questões pedem causa e consequência, mais que datas soltas. Organize por ciclo econômico (açúcar, ouro, café) e por conflito (quem lutava, onde e por quê). As revoltas regenciais e a sequência das leis abolicionistas são presença certa em provas militares e estaduais.',
+        'As questões pedem causa e consequência, mais que datas soltas. Organize por ciclo econômico (açúcar, ouro, café) e por conflito (quem lutava, onde e por quê). As revoltas regenciais e a sequência das leis abolicionistas aparecem com frequência em provas militares e estaduais.',
       secoes: [
         [
           'Colônia: economia e sociedade',

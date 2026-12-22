@@ -50,7 +50,7 @@ export const TEORIA_EXPANSAO_PROFUNDA_2: Record<string, TopicoTeoriaItem[]> = {
         'Lavagem de Dinheiro (Lei 9.613/98 — 3ª Geração): Qualquer infração penal antecedente (inclusive contravenção penal como jogo do bicho!); 3 fases = Colocação (Placement), Ocultação/Dissimulação (Layering) e Integração (Integration)',
       ],
       resumoDoutrinario:
-        'Na PF e PCMA, a comparação entre Ação Controlada na Lei 12.850/13 (prévia comunicação ao juiz) e na Lei de Drogas 11.343/06 (prévia autorização judicial) cai praticamente em todas as provas. Já na Lavagem de Capitais (Lei 9.613/98 com redação da Lei 12.683/12), aboliu-se o rol taxativo de crimes antecedentes (3ª geração): qualquer crime OU contravenção penal pode gerar ativos laváveis, e o processo de lavagem independe do julgamento ou condenação prévia pela infração antecedente (autonomia processual), exigindo-se apenas indícios suficientes da materialidade do delito prévio.',
+        'Na PF e PCMA, a comparação entre Ação Controlada na Lei 12.850/13 (prévia comunicação ao juiz) e na Lei de Drogas 11.343/06 (prévia autorização judicial) é muito cobrada. Já na Lavagem de Capitais (Lei 9.613/98 com redação da Lei 12.683/12), aboliu-se o rol taxativo de crimes antecedentes (3ª geração): qualquer crime OU contravenção penal pode gerar ativos laváveis, e o processo de lavagem independe do julgamento ou condenação prévia pela infração antecedente (autonomia processual), exigindo-se apenas indícios suficientes da materialidade do delito prévio.',
       armadilhaBanca:
         'Afirmar que a ORCRIM exige 3 pessoas (são 4 ou mais! 3 pessoas é Associação Criminosa do Art. 288 CP) ou que contravenção penal não pode ser infração antecedente da lavagem de dinheiro.',
       questoesRelacionadasIds: [],
@@ -305,7 +305,7 @@ export const TEORIA_EXPANSAO_PROFUNDA_2: Record<string, TopicoTeoriaItem[]> = {
         'Menagem (Art. 263 CPPM): Medida cautelar restritiva (cumprida em casa, quartel ou cidade) para crimes cuja pena máxima não exceda 4 anos; tempo cumprido em quartel/prisão é computado na pena (detração), mas em residência não se computa (Art. 268)',
       ],
       resumoDoutrinario:
-        'Os prazos do IPM no CPPM são pergunta garantida em provas da PMMA e oficiais: 20 dias (preso — improrrogável) e 40 dias + 20 de prorrogação (solto). O IPM tem natureza inquisitorial e dispensável (Art. 28 CPPM) quando o MP Militar já dispõe de elementos suficientes. Diferente do CPP comum, o CPPM prevê a figura do Escrivão do IPM (designado pelo encarregado: 2º ou 1º Tenente se indiciado for oficial; sargento/subtenente nos demais casos).',
+        'Os prazos do IPM no CPPM são cobrados de forma direta: 20 dias (preso — improrrogável) e 40 dias + 20 de prorrogação (solto). O IPM tem natureza inquisitorial e dispensável (Art. 28 CPPM) quando o MP Militar já dispõe de elementos suficientes. Diferente do CPP comum, o CPPM prevê a figura do Escrivão do IPM (designado pelo encarregado: 2º ou 1º Tenente se indiciado for oficial; sargento/subtenente nos demais casos).',
       armadilhaBanca:
         'Trocar o prazo do IPM (20d preso / 40+20d solto) pelo prazo do IP comum do CPP (10d preso / 30d solto) ou afirmar que o prazo de 20 dias com indiciado preso pode ser prorrogado por mais 20 dias.',
       questoesRelacionadasIds: [],

@@ -99,30 +99,30 @@ export const CrimesTransitoModule: React.FC = () => {
       {/* Banner da Lição */}
       <div className="bg-white border border-slate-200 rounded-xl p-6 shadow-xs flex flex-wrap items-center justify-between gap-4">
         <div>
-          <div className="flex items-center gap-2 text-xs text-slate-500 mb-1">
+          <div className="flex items-center gap-2 text-sm text-slate-500 mb-1">
             <span>Legislação Especial de Trânsito</span>
             <span aria-hidden="true">·</span>
             <span>CTB Arts. 302 a 312</span>
           </div>
           <h2 className="text-xl font-bold text-slate-900">{AULA_CRIMES_TRANSITO.titulo}</h2>
-          <p className="text-xs text-slate-600 mt-1 max-w-2xl">
+          <p className="text-sm text-slate-600 mt-1 max-w-2xl">
             {AULA_CRIMES_TRANSITO.subtitulo}
           </p>
         </div>
 
         <div className="shrink-0">
           {estaConcluida ? (
-            <div className="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg bg-emerald-50 border border-emerald-300 text-emerald-900 text-xs font-semibold">
+            <div className="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg bg-emerald-50 border border-emerald-300 text-emerald-900 text-sm font-semibold">
               <CheckCircle2 className="w-4 h-4 text-emerald-600" />
-              <span>Módulo Concluído (+75 XP)</span>
+              <span>Aula concluída (+75 XP)</span>
             </div>
           ) : (
             <button
               onClick={() => concluirLicao(licaoId, AULA_CRIMES_TRANSITO.titulo)}
-              className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold shadow-xs transition-colors cursor-pointer"
+              className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-orange-600 hover:bg-orange-700 text-white text-sm font-bold shadow-xs transition-colors cursor-pointer"
             >
               <Award className="w-4 h-4 text-amber-300" />
-              <span>Concluir Lição (+75 XP)</span>
+              <span>Concluir aula (+75 XP)</span>
             </button>
           )}
         </div>
@@ -131,16 +131,16 @@ export const CrimesTransitoModule: React.FC = () => {
       {/* Simulador Interativo de Enquadramento */}
       <div className="bg-white border border-slate-200 rounded-xl p-6 shadow-xs space-y-4">
         <div>
-          <span className="text-xs text-slate-500 block mb-0.5">Simulador Operacional de Trânsito</span>
+          <span className="text-sm text-slate-500 block mb-0.5">Simulador Operacional de Trânsito</span>
           <h3 className="text-base font-bold text-slate-900">
             Laboratório de Tipificação: Álcool, Recusa & Resultado Danoso
           </h3>
-          <p className="text-xs text-slate-600">
+          <p className="text-sm text-slate-600">
             Ajuste os parâmetros da abordagem viária para verificar a subsunção penal e administrativa:
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-sm">
           {/* Slider Bafômetro */}
           <div className="bg-slate-50 p-4 rounded-xl border border-slate-200 space-y-2">
             <div className="flex justify-between">
@@ -159,7 +159,7 @@ export const CrimesTransitoModule: React.FC = () => {
               onChange={(e) => setTeorAlcoolico(Number(e.target.value))}
               className="w-full disabled:opacity-40"
             />
-            <div className="flex justify-between text-[11px] text-slate-500 font-mono">
+            <div className="flex justify-between text-xs text-slate-500 font-mono">
               <span>0.00</span>
               <span className="text-amber-600 font-bold">0.05 (tolerância)</span>
               <span className="text-rose-600 font-bold">0.34 (limite crime)</span>
@@ -173,9 +173,9 @@ export const CrimesTransitoModule: React.FC = () => {
               <button
                 type="button"
                 onClick={() => setRecusouTeste(false)}
-                className={`flex-1 py-2 text-xs rounded-lg font-medium transition-colors ${
+                className={`flex-1 py-2 text-sm rounded-lg font-medium transition-colors ${
                   !recusouTeste
-                    ? 'bg-indigo-600 text-white font-bold'
+                    ? 'bg-slate-900 text-white font-bold'
                     : 'bg-white border border-slate-200 text-slate-700'
                 }`}
               >
@@ -184,7 +184,7 @@ export const CrimesTransitoModule: React.FC = () => {
               <button
                 type="button"
                 onClick={() => setRecusouTeste(true)}
-                className={`flex-1 py-2 text-xs rounded-lg font-medium transition-colors ${
+                className={`flex-1 py-2 text-sm rounded-lg font-medium transition-colors ${
                   recusouTeste
                     ? 'bg-amber-600 text-white font-bold'
                     : 'bg-white border border-slate-200 text-slate-700'
@@ -202,7 +202,7 @@ export const CrimesTransitoModule: React.FC = () => {
                   aria-label="Resultado fático"
               value={houveVitima}
               onChange={(e) => setHouveVitima(e.target.value as any)}
-              className="w-full p-2 text-xs rounded-lg border border-slate-300 bg-white"
+              className="w-full p-2 text-sm rounded-lg border border-slate-300 bg-white"
             >
               <option value="NENHUMA">Sem vítimas (Mera circulação)</option>
               <option value="LESAO">Houve Lesão Corporal (Art. 303)</option>
@@ -212,10 +212,10 @@ export const CrimesTransitoModule: React.FC = () => {
         </div>
 
         {/* Resposta do Enquadramento */}
-        <div className="p-5 rounded-xl border border-slate-200 bg-slate-50 space-y-2 text-xs">
+        <div className="p-5 rounded-xl border border-slate-200 bg-slate-50 space-y-2 text-sm">
           <div className="flex items-center justify-between pb-2 border-b border-slate-200">
             <span className="font-bold text-slate-900 text-sm">{enquadramento.crime}</span>
-            <span className="font-mono text-[11px] font-bold text-slate-800 bg-white px-2.5 py-0.5 rounded border border-slate-200">
+            <span className="font-mono text-xs font-bold text-slate-800 bg-white px-2.5 py-0.5 rounded border border-slate-200">
               {enquadramento.esfera}
             </span>
           </div>
@@ -224,7 +224,7 @@ export const CrimesTransitoModule: React.FC = () => {
             <strong>Penalidade Oficial:</strong> {enquadramento.pena}
           </p>
 
-          <p className="text-slate-600 text-[11px] leading-relaxed">
+          <p className="text-slate-600 text-xs leading-relaxed">
             <strong>Aspecto Processual Decisivo:</strong> {enquadramento.detalhe}
           </p>
         </div>
@@ -236,14 +236,14 @@ export const CrimesTransitoModule: React.FC = () => {
           Catálogo dos Principais Crimes de Trânsito em Espécie
         </h3>
 
-        <div className="space-y-3 text-xs">
+        <div className="space-y-3 text-sm">
           {AULA_CRIMES_TRANSITO.crimesPrincipais.map((crime, idx) => (
             <div key={idx} className="p-4 bg-slate-50 rounded-xl border border-slate-200 space-y-2">
               <div className="flex items-center justify-between">
                 <strong className="text-slate-900 text-sm">
                   {crime.artigo} - {crime.nome}
                 </strong>
-                <span className={`text-[11px] font-bold px-2 py-0.5 rounded font-mono ${
+                <span className={`text-xs font-bold px-2 py-0.5 rounded font-mono ${
                   crime.modalidade === 'Doloso' ? 'bg-amber-100 text-amber-900' : 'bg-indigo-100 text-indigo-900'
                 }`}>
                   {crime.modalidade}
@@ -254,12 +254,12 @@ export const CrimesTransitoModule: React.FC = () => {
                 Pena: {crime.pena}
               </p>
 
-              <p className="text-slate-600 text-[11px] leading-relaxed">
+              <p className="text-slate-600 text-xs leading-relaxed">
                 {crime.diferencaChave}
               </p>
 
               {crime.causasAumento.length > 0 && (
-                <div className="pt-2 border-t border-slate-200/60 text-[11px] text-slate-500">
+                <div className="pt-2 border-t border-slate-200/60 text-xs text-slate-500">
                   <strong className="text-slate-700 block mb-0.5">Causas de Aumento de Pena:</strong>
                   <ul className="list-disc pl-4 space-y-0.5">
                     {crime.causasAumento.map((causa, i) => (
@@ -274,11 +274,11 @@ export const CrimesTransitoModule: React.FC = () => {
       </div>
 
       {/* Pegadinhas */}
-      <div className="bg-amber-50/70 border border-amber-200 rounded-xl p-5 space-y-2 text-xs text-amber-950">
+      <div className="bg-amber-50/70 border border-amber-200 rounded-xl p-5 space-y-2 text-sm text-amber-950">
         <strong className="text-amber-900 block font-bold text-sm flex items-center gap-1.5">
           <AlertTriangle className="w-4 h-4 text-amber-700" /> Armadilhas de Prova em Crimes de Trânsito:
         </strong>
-        <ul className="list-disc pl-4 space-y-1 text-[11px]">
+        <ul className="list-disc pl-4 space-y-1 text-xs">
           {AULA_CRIMES_TRANSITO.armadilhasBanca.map((peg, i) => (
             <li key={i}>{peg}</li>
           ))}

@@ -58,7 +58,7 @@ export const TEORIA_MESTRE_BASICAS: Record<string, ComplementoMestreTopico> = {
       {
         titulo: '5. Concordância Nominal Crítica: "Anexo", "Bastante", "Meio", "É Proibido"',
         conteudo:
-          'Substituições rápidas que garantem pontos em qualquer prova: (a) "Bastante": se equivaler a "muitos", é pronome indefinido e flexiona ("bastantes provas"); se equivaler a "muito" (advérbio), é invariável ("estavam bastante cansados"). (b) "Meio": se equivaler a "metade", varia ("meia hora"); se equivaler a "um pouco" (advérbio), NÃO varia ("ela ficou meio confusa"). (c) "Anexo/incluso/obrigado/mesmo/próprio": concordam com o substantivo ("seguem anexas as planilhas"); mas a expressão "em anexo" é invariável! (d) "É proibido / é bom / é necessário": sem determinante, invariável ("é proibido entrada"); com artigo/determinante, concorda ("é proibida a entrada").',
+          'Substituições rápidas: (a) "Bastante": se equivaler a "muitos", é pronome indefinido e flexiona ("bastantes provas"); se equivaler a "muito" (advérbio), é invariável ("estavam bastante cansados"). (b) "Meio": se equivaler a "metade", varia ("meia hora"); se equivaler a "um pouco" (advérbio), NÃO varia ("ela ficou meio confusa"). (c) "Anexo/incluso/obrigado/mesmo/próprio": concordam com o substantivo ("seguem anexas as planilhas"); mas a expressão "em anexo" é invariável! (d) "É proibido / é bom / é necessário": sem determinante, invariável ("é proibido entrada"); com artigo/determinante, concorda ("é proibida a entrada").',
         pontosChave: [
           'Troque "bastante" por "muito/muitos": variou na troca → varia na frase!',
           '"Haja vista" é invariável (ou flexiona "hajam vista", forma mais rara); nunca "haja visto".',
@@ -399,7 +399,7 @@ export const TEORIA_MESTRE_BASICAS: Record<string, ComplementoMestreTopico> = {
       {
         titulo: '4. As Duas Equivalências Obrigatórias da Condicional (p → q)',
         conteudo:
-          'A condicional (p → q) possui duas equivalências lógicas cobradas em quase 100% das provas de RLM: (1) Contrapositiva: p → q ≡ ~q → ~p ("mantém a seta, inverte as duas e nega as duas!"). Exemplo: "Se chove, a pista molha" ≡ "Se a pista não molha, então não chove". (2) Transformação em "OU" (NE-Y-MA): p → q ≡ ~p ∨ q ("NEga a primeira, troca por OU, MAntém a segunda!"). Exemplo: "Se chove, a pista molha" ≡ "Não chove ou a pista molha". CUIDADO MORTAL: ~p → ~q (inversa) e q → p (recíproca) NÃO são equivalentes a p → q! E a NEGAÇÃO da condicional (p → q) é p ∧ ~q (mnemônico MANÉ: MAntém a primeira, troca por E, NEga a segunda!).',
+          'A condicional (p → q) possui duas equivalências lógicas: (1) Contrapositiva: p → q ≡ ~q → ~p ("mantém a seta, inverte as duas e nega as duas!"). Exemplo: "Se chove, a pista molha" ≡ "Se a pista não molha, então não chove". (2) Transformação em "OU" (NE-Y-MA): p → q ≡ ~p ∨ q ("NEga a primeira, troca por OU, MAntém a segunda!"). Exemplo: "Se chove, a pista molha" ≡ "Não chove ou a pista molha". CUIDADO MORTAL: ~p → ~q (inversa) e q → p (recíproca) NÃO são equivalentes a p → q! E a NEGAÇÃO da condicional (p → q) é p ∧ ~q (mnemônico MANÉ: MAntém a primeira, troca por E, NEga a segunda!).',
         pontosChave: [
           'Negação de p → q = p ∧ ~q (MANÉ! Nunca contém "se... então" na negação!).',
           'Equivalência 1 (Contrapositiva): ~q → ~p. Equivalência 2 (NEYMA): ~p ∨ q.',
@@ -479,7 +479,7 @@ export const TEORIA_MESTRE_BASICAS: Record<string, ComplementoMestreTopico> = {
       {
         titulo: '5. Análise Combinatória: Arranjo vs. Combinação vs. Permutação',
         conteudo:
-          'A pergunta que resolve 95% das questões: "A ordem dos elementos altera o resultado?" (1) SIM (senhas, placas, pódio ouro/prata/bronze, filas, cargos diferentes presidente/vice): é ARRANJO A(n,p) = n! / (n−p)! (ou PFC — princípio fundamental da contagem!). (2) NÃO (comissões, duplas, escolhas de 3 frutos sem cargo específico, jogos de cartas na mão): é COMBINAÇÃO C(n,p) = n! / [p! · (n−p)!]. (3) Todos os n elementos trocam de posição (anagramas): PERMUTAÇÃO P(n) = n!; com letras repetidas (ex.: "ARARA"): P(5; 3,2) = 5! / (3!·2!) = 10 anagramas! Lembre ainda da combinação com "pelo menos um": Total − Nenhum!',
+          'Comece sempre por esta pergunta: "A ordem dos elementos altera o resultado?" (1) SIM (senhas, placas, pódio ouro/prata/bronze, filas, cargos diferentes presidente/vice): é ARRANJO A(n,p) = n! / (n−p)! (ou PFC — princípio fundamental da contagem!). (2) NÃO (comissões, duplas, escolhas de 3 frutos sem cargo específico, jogos de cartas na mão): é COMBINAÇÃO C(n,p) = n! / [p! · (n−p)!]. (3) Todos os n elementos trocam de posição (anagramas): PERMUTAÇÃO P(n) = n!; com letras repetidas (ex.: "ARARA"): P(5; 3,2) = 5! / (3!·2!) = 10 anagramas! Lembre ainda da combinação com "pelo menos um": Total − Nenhum!',
         pontosChave: [
           'A ordem importa (pódio, senha, cargo distinto) → ARRANJO / PFC.',
           'A ordem NÃO importa (comissão, dupla, subconjunto) → COMBINAÇÃO (divide por p!).',

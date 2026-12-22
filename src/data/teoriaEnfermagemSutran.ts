@@ -121,7 +121,7 @@ export const TEORIA_ENFERMAGEM_SUTRAN: ModuloDisciplinaTeoria[] = [
         dicasProva: [
           'Desconfie quando a alternativa atribuir "exclusividade" ao setor público ou vedar totalmente a iniciativa privada na saúde.',
           'Memorize: o texto literal da Lei 8.080/90 diz "igualdade da assistência", enquanto a doutrina sintetiza como "equidade".',
-          'Decore a tabela dos 4 anos (Conferência) vs permanente/deliberativo (Conselho) — cai em quase toda prova municipal.',
+          'Decore a tabela dos 4 anos (Conferência) vs permanente/deliberativo (Conselho) — a banca troca um pelo outro.',
         ],
         pegadinhasComparadas: [
           {
@@ -604,7 +604,7 @@ export const TEORIA_ENFERMAGEM_SUTRAN: ModuloDisciplinaTeoria[] = [
           {
             sigla: 'T-S-V = N95',
             significado: 'Tuberculose, Sarampo e Varicela -> Aerossóis (máscara N95/PFF2)',
-            aplicacao: 'Resolve 90% das questões de precaução respiratória em provas da área de saúde.',
+            aplicacao: 'Se a doença é uma das três, a máscara é N95/PFF2; se não, confira se é gotícula.',
           },
           {
             sigla: 'A-B-C-D-E (RSS)',
@@ -819,7 +819,7 @@ export const TEORIA_ENFERMAGEM_SUTRAN: ModuloDisciplinaTeoria[] = [
           'Ângulos parenterais: ID = 15° | SC = 45° (ou 90° caneta) | EV/IV = 25°–30° | IM = 90°',
         ],
         resumoDoutrinario:
-          'Questões de cálculo de medicação garantem pontos fáceis para quem memoriza conversões básicas e duas fórmulas de gotejamento. Em macrogotas por minuto (horas inteiras): G = V ÷ (T × 3). Em microgotas por minuto: M = V ÷ T (ou simplesmente macrogotas × 3). Quando o tempo for dado em MINUTOS: G = (V × 20) ÷ minutos; M = (V × 60) ÷ minutos. Para dosagem de comprimidos, frascos ou insulina, aplica-se regra de três simples preservando sempre a mesma unidade de medida (converta gramas para miligramas antes!). Na segurança do paciente, aplicam-se os 9 (ou 13) Certos: paciente, medicamento, via, hora, dose, registro, orientação, forma farmacêutica e resposta.',
+          'Cálculo de medicação se resolve com conversões básicas e duas fórmulas de gotejamento. Em macrogotas por minuto (horas inteiras): G = V ÷ (T × 3). Em microgotas por minuto: M = V ÷ T (ou simplesmente macrogotas × 3). Quando o tempo for dado em MINUTOS: G = (V × 20) ÷ minutos; M = (V × 60) ÷ minutos. Para dosagem de comprimidos, frascos ou insulina, aplica-se regra de três simples preservando sempre a mesma unidade de medida (converta gramas para miligramas antes!). Na segurança do paciente, aplicam-se os 9 (ou 13) Certos: paciente, medicamento, via, hora, dose, registro, orientação, forma farmacêutica e resposta.',
         secoesDoutrina: [
           {
             titulo: '1. Os Certos da Administração Segura e Ângulos das Vias Parenterais',
@@ -874,7 +874,7 @@ export const TEORIA_ENFERMAGEM_SUTRAN: ModuloDisciplinaTeoria[] = [
           {
             sigla: 'V / 3T',
             significado: 'Gotas/min = Volume ÷ (3 × Tempo em horas)',
-            aplicacao: 'A fórmula mais cobrada em todas as provas de Técnico de Enfermagem.',
+            aplicacao: 'Vale para gotas por minuto com o tempo em horas; para microgotas, use V ÷ T.',
           },
           {
             sigla: 'MICRO = 3× MACRO',

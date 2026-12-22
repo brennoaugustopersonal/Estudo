@@ -145,7 +145,7 @@ export const TEORIA_EXPANSAO_PARTE_2: Record<string, TopicoTeoriaItem[]> = {
         {
           sigla: 'Os 4 REs do Provimento',
           significado: 'REintegração (demissão anulada) | REversão (aposentado volta) | REadaptação (saúde) | REcondução (volta ao cargo anterior)',
-          aplicacao: 'Resolve 90% das questões de estatuto de servidores da FSADU sem confusão.',
+          aplicacao: 'Associe cada nome ao motivo da volta ou da mudança do servidor.',
         },
       ],
       armadilhaBanca:
@@ -202,7 +202,7 @@ export const TEORIA_EXPANSAO_PARTE_2: Record<string, TopicoTeoriaItem[]> = {
         'Equivalência de Diagramas: "Todo A é B" significa que o círculo A está CONTIDO dentro do círculo B (mas NÃO significa que "Todo B é A"!)',
       ],
       resumoDoutrinario:
-        'Questões de diagramas lógicos e negação de quantificadores aparecem em praticamente todas as provas de RLM da CEBRASPE e da FSADU. Use o mnemônico PEA (Pelo menos um, Existe, Algum): para negar um quantificador UNIVERSAL (Todo/Nenhum), troque por um EXISTENCIAL (PEA) e inverta o verbo (se era afirmativo, nega; se era "Nenhum", afirma).',
+        'Questões de diagramas lógicos e negação de quantificadores são frequentes em RLM na CEBRASPE e na FSADU. Use o mnemônico PEA (Pelo menos um, Existe, Algum): para negar um quantificador UNIVERSAL (Todo/Nenhum), troque por um EXISTENCIAL (PEA) e inverta o verbo (se era afirmativo, nega; se era "Nenhum", afirma).',
       mnemonicos: [
         {
           sigla: 'PEA + Inverte',

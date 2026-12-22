@@ -152,7 +152,7 @@ export const TEORIA_EXPANSAO_PROFUNDA_3: Record<string, TopicoTeoriaItem[]> = {
         '2FN (em 1FN + sem dependência funcional PARCIAL de parte da chave composta) | 3FN (em 2FN + sem dependência funcional TRANSITIVA entre atributos não-chave)',
       ],
       resumoDoutrinario:
-        'No Bloco II da Polícia Federal (36 itens de TI), a trilogia das Formas Normais cai quase toda prova: (1) 1FN elimina atributos multivalorados/compostos; (2) 2FN só precisa ser verificada quando a chave primária é COMPOSTA (toda tabela em 1FN com PK simples já está automaticamente em 2FN!); (3) 3FN elimina dependências transitivas (quando um atributo não-chave A determina outro atributo não-chave B, ex.: CEP → Cidade). A Forma Normal de Boyce-Codd (BCNF) reforça a 3FN exigindo que todo determinante funcional seja uma superchave.',
+        'No Bloco II da Polícia Federal (36 itens de TI), as três primeiras Formas Normais são cobradas assim: (1) 1FN elimina atributos multivalorados/compostos; (2) 2FN só precisa ser verificada quando a chave primária é COMPOSTA (toda tabela em 1FN com PK simples já está automaticamente em 2FN!); (3) 3FN elimina dependências transitivas (quando um atributo não-chave A determina outro atributo não-chave B, ex.: CEP → Cidade). A Forma Normal de Boyce-Codd (BCNF) reforça a 3FN exigindo que todo determinante funcional seja uma superchave.',
       armadilhaBanca:
         'Dizer que toda chave estrangeira é obrigatoriamente NOT NULL ou que uma tabela com chave primária simples pode violar a 2ª Forma Normal (impossível se estiver em 1FN!).',
       questoesRelacionadasIds: [],
@@ -219,7 +219,7 @@ export const TEORIA_EXPANSAO_PROFUNDA_3: Record<string, TopicoTeoriaItem[]> = {
         'Windows 10/11: Shift+Del (exclui permanentemente sem Lixeira), Win+L (bloqueia tela), Ctrl+Shift+Esc (Gerenciador de Tarefas direto), Win+E (Explorador de Arquivos)',
       ],
       resumoDoutrinario:
-        'Em Informática básica e intermediária (FSADU, IBFC, VUNESP, CEBRASPE, FGV), o sistema de permissões octais do Linux e os diretórios padrão são presença garantida: lembre que o Linux é CASE-SENSITIVE (Arquivo.txt ≠ arquivo.txt), usa barra normal "/" e a pasta pessoal do administrador é "/root" (e NÃO "/home/root"). No Windows, o sistema de arquivos padrão é NTFS (suporta criptografia EFS, permissões granulares e arquivos >4GB, ao contrário do FAT32).',
+        'Em Informática básica e intermediária (FSADU, IBFC, VUNESP, CEBRASPE, FGV), o sistema de permissões octais do Linux e os diretórios padrão são cobrados com frequência: lembre que o Linux é CASE-SENSITIVE (Arquivo.txt ≠ arquivo.txt), usa barra normal "/" e a pasta pessoal do administrador é "/root" (e NÃO "/home/root"). No Windows, o sistema de arquivos padrão é NTFS (suporta criptografia EFS, permissões granulares e arquivos >4GB, ao contrário do FAT32).',
       armadilhaBanca:
         'Afirmar que Ctrl+Shift+Esc abre o menu Iniciar ou que no Linux arquivos "Relatorio.pdf" e "relatorio.pdf" não podem coexistir na mesma pasta (no Linux podem, pois é case-sensitive!).',
       questoesRelacionadasIds: [],
@@ -235,7 +235,7 @@ export const TEORIA_EXPANSAO_PROFUNDA_3: Record<string, TopicoTeoriaItem[]> = {
         'LGPD (Lei 13.709/18): NÃO se aplica a dados tratados exclusivamente para fins de SEGURANÇA PÚBLICA, defesa nacional, segurança do Estado ou investigação e repressão de infrações penais (Art. 4º, III — regidos por legislação específica!)',
       ],
       resumoDoutrinario:
-        'O Art. 4º, III da LGPD é o item favorito das carreiras policiais: a LGPD excetua de sua incidência direta o tratamento de dados realizado para fins exclusivos de segurança pública e investigação criminal, embora exija observância dos princípios gerais de proteção de dados e futura lei específica. Nas planilhas, lembre que no LibreOffice Calc as funções equivalentes ao Excel aceitam nomes em português (SOMA, MÉDIA, SE, CONT.SE, PROCV) e que o preenchimento de arraste ajusta referências relativas, mas preserva intactas as referências travadas com cifrão "$".',
+        'O Art. 4º, III da LGPD merece atenção nas carreiras policiais: a LGPD excetua de sua incidência direta o tratamento de dados realizado para fins exclusivos de segurança pública e investigação criminal, embora exija observância dos princípios gerais de proteção de dados e futura lei específica. Nas planilhas, lembre que no LibreOffice Calc as funções equivalentes ao Excel aceitam nomes em português (SOMA, MÉDIA, SE, CONT.SE, PROCV) e que o preenchimento de arraste ajusta referências relativas, mas preserva intactas as referências travadas com cifrão "$".',
       armadilhaBanca:
         'Afirmar que o modo anônimo do navegador torna o usuário invisível na internet ou impede rastreamento pelo provedor/empresa, ou dizer que POP3 envia e-mails (quem envia é SMTP!).',
       questoesRelacionadasIds: [],
@@ -286,7 +286,7 @@ export const TEORIA_EXPANSAO_PROFUNDA_3: Record<string, TopicoTeoriaItem[]> = {
         'Aumentos e Descontos Sucessivos: Fator total = (1 ± i₁)·(1 ± i₂)... — ex.: aumento de 20% seguido de desconto de 20% = 1,2 × 0,8 = 0,96 (queda líquida de 4%, e não volta ao valor original!)',
       ],
       resumoDoutrinario:
-        'Em Matemática Financeira, a pegadinha dos aumentos e descontos sucessivos cai em absolutamente todas as bancas (FSADU, VUNESP, FCC, FGV, IBFC): nunca some ou subtraia porcentagens sucessivas diretamente — multiplique os fatores! Para taxas equivalentes em juros compostos: (1 + i_anual) = (1 + i_mensal)^12; já nos juros simples, taxas proporcionais são obtidas multiplicando/dividindo diretamente (ex.: 2% a.m. = 24% a.a. no regime simples, mas >24% a.a. no composto).',
+        'Em Matemática Financeira, a pegadinha dos aumentos e descontos sucessivos é comum a todas as bancas: nunca some ou subtraia porcentagens sucessivas diretamente — multiplique os fatores! Para taxas equivalentes em juros compostos: (1 + i_anual) = (1 + i_mensal)^12; já nos juros simples, taxas proporcionais são obtidas multiplicando/dividindo diretamente (ex.: 2% a.m. = 24% a.a. no regime simples, mas >24% a.a. no composto).',
       armadilhaBanca:
         'Afirmar que subir um valor em 25% e depois reduzir em 25% retorna ao preço inicial (1,25 × 0,75 = 0,9375 → perda real de 6,25%!) ou multiplicar matrizes comutativamente.',
       questoesRelacionadasIds: [],

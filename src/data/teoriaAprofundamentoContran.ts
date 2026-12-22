@@ -128,7 +128,7 @@ export const TEORIA_APROFUNDAMENTO_CONTRAN: Record<string, ConteudoAprofundadoTo
       {
         sigla: 'BIKE ELÉTRICA (Res. 996) = Até 1000W + Até 32 km/h + SÓ PEDAL ASSISTIDO (Sem acelerador!)',
         significado: 'Se tiver acelerador de punho = Ciclomotor (exige ACC/CNH A + Placa)',
-        aplicacao: 'Cai em quase todas as provas recentes de trânsito e GM!',
+        aplicacao: 'Procure no enunciado se há acelerador de punho.',
       },
     ],
     dicasProva: [

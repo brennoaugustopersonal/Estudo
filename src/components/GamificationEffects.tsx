@@ -28,10 +28,10 @@ const PARTICULAS_MEDALHA: Array<{ tx: string; ty: string; rot: string; cor: stri
 
 const ROTULO_ORIGEM_XP: Record<RegistroHistoricoXP['origem'], string> = {
   QUESTAO: 'Questão',
-  LICAO: 'Lição',
+  LICAO: 'Aula',
   SIMULADO: 'Simulado',
   REVISAO: 'Revisão',
-  SM2: 'SM-2',
+  SM2: 'Revisão',
   MEDALHA: 'Conquista',
   DISCURSIVA: 'Discursiva',
 };

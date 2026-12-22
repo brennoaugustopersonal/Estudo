@@ -13,7 +13,7 @@ export const AULAS_PORTUGUES: TopicoTeoriaItem[] = [
       'Coesão (ligação entre partes) e coerência (sentido do conjunto)',
     ],
     resumo:
-      'É a parte que mais cai em toda banca. O erro mais comum é aceitar uma frase verdadeira no mundo, mas que o texto não diz. Leia primeiro o comando, descubra se ele pede o que está escrito ou o que se pode concluir e procure no texto a frase que sustenta cada alternativa.',
+      'O erro mais comum é aceitar uma frase verdadeira no mundo, mas que o texto não diz. Leia primeiro o comando, descubra se ele pede o que está escrito ou o que se pode concluir e procure no texto a frase que sustenta cada alternativa.',
     secoes: [
       [
         'Leia o comando antes do texto',

@@ -70,6 +70,7 @@ const ICONE_CATEGORIA: Record<CategoriaResultado, React.FC<{ className?: string 
 
 export const GlobalSearchModal: React.FC<GlobalSearchModalProps> = ({ aberto, aoFechar }) => {
   const {
+    concursoAtivo,
     todasQuestoes,
     setAbaAtiva,
     abrirDiscursiva,
@@ -96,22 +97,22 @@ export const GlobalSearchModal: React.FC<GlobalSearchModalProps> = ({ aberto, ao
       {
         id: 'mod-flashcards',
         categoria: 'MODULO',
-        titulo: 'Baralho Rápido de Flashcards',
-        subtitulo: 'Revisão ativa por matéria com mnemônicos, pegadinhas e artigos-chave',
+        titulo: 'Flashcards',
+        subtitulo: 'Cartões por matéria com mnemônicos, pegadinhas e artigos',
         acao: () => setAbaAtiva('flashcards'),
       },
       {
         id: 'mod-simulado',
         categoria: 'MODULO',
-        titulo: 'Simulado Adaptativo & Cadernos Longos',
-        subtitulo: `Cadernos oficiais completos das ${CONCURSOS_DATA.length} carreiras e gerador calibrado pelos seus erros e pesos`,
+        titulo: 'Simulado',
+        subtitulo: 'Monte pelo edital, pelas matérias ou pelos seus erros',
         acao: () => setAbaAtiva('simulado'),
       },
       {
         id: 'mod-teoria',
         categoria: 'MODULO',
-        titulo: `Manual Teórico (${TEORIA_COMPLETA_DATA.length} módulos · ${TEORIA_COMPLETA_DATA.reduce((a, m) => a + m.topicos.length, 0)} tópicos)`,
-        subtitulo: 'Doutrina aprofundada com marca-texto, pegadinhas e notas salvas offline',
+        titulo: 'Teoria',
+        subtitulo: `${TEORIA_COMPLETA_DATA.reduce((a, m) => a + m.topicos.length, 0)} aulas em ${TEORIA_COMPLETA_DATA.length} módulos`,
         acao: () => setAbaAtiva('teoria'),
       },
       {
@@ -122,17 +123,14 @@ export const GlobalSearchModal: React.FC<GlobalSearchModalProps> = ({ aberto, ao
         acao: () => setAbaAtiva('lei-seca'),
       },
       {
-        id: 'mod-edital-pcto',
+        id: 'mod-edital',
         categoria: 'EDITAL',
-        titulo: 'Edital Verticalizado PC-TO (323 vagas · 80q A–E)',
-        subtitulo: 'Oficial Investigador de Polícia · CEBRASPE sem penalização · Prova 25/04/2027',
-        acao: () => {
-          setConcursoAtivoId('pcto-investigador');
-          setAbaAtiva('edital');
-        },
+        titulo: `Edital de ${concursoAtivo.sigla}`,
+        subtitulo: concursoAtivo.cargo,
+        acao: () => setAbaAtiva('edital'),
       },
     ],
-    [setAbaAtiva, setConcursoAtivoId]
+    [setAbaAtiva, concursoAtivo]
   );
 
   const resultados = useMemo<ResultadoBusca[]>(() => {

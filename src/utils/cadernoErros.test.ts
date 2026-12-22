@@ -32,7 +32,7 @@ test('desfazer restaura a nota aberta e pagehide grava a edição mesmo sem blur
   await act(async () => {
     root.render(createElement(AppProvider, { uid, children: createElement(Caderno) }));
   });
-  const campo = () => document.querySelector('section label textarea') as HTMLTextAreaElement;
+  const campo = () => document.querySelector('details label textarea') as HTMLTextAreaElement;
   let json!: string;
   act(() => { json = app.exportarDadosJson(); });
   const backup = JSON.parse(json);

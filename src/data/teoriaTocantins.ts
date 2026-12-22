@@ -89,7 +89,7 @@ export const TEORIA_MODULOS_TOCANTINS: ModuloDisciplinaTeoria[] = [
           {
             sigla: '1809 · 1956 · 1988',
             significado: 'Comarca do Norte · CONORTE · Art. 13 ADCT',
-            aplicacao: 'Três datas que cobrem 80% das questões de história política do Tocantins.',
+            aplicacao: 'As três datas que organizam a história política do Tocantins.',
           },
         ],
         dicasProva: [
@@ -711,7 +711,7 @@ export const TEORIA_MODULOS_TOCANTINS: ModuloDisciplinaTeoria[] = [
           {
             sigla: 'IN-NE VINCULA · FA-PRO NÃO',
             significado: 'Inexistência do fato e Negativa de autoria vinculam; Falta de provas não',
-            aplicacao: 'Resolve 90% das questões de responsabilidade disciplinar em concursos policiais.',
+            aplicacao: 'Use quando o enunciado misturar absolvição penal e punição administrativa.',
           },
         ],
         dicasProva: [
@@ -968,7 +968,7 @@ export const TEORIA_MODULOS_TOCANTINS: ModuloDisciplinaTeoria[] = [
           'Lei nº 11.340/2006 (Maria da Penha) + Lei nº 14.994/2024: ação pública incondicionada na lesão corporal leve e ameaça contra mulher no âmbito doméstico',
         ],
         resumoDoutrinario:
-          'Além das normas estaduais do Tocantins, o Oficial Investigador enfrenta no cotidiano e no edital a incidência direta das quatro grandes leis penais extravagantes policiais. Dominar o elemento subjetivo especial do Abuso de Autoridade, as teses do STF/STJ sobre porte de drogas e tráfico privilegiado, as distinções da Lei de Armas e o endurecimento do Pacote Antifeminicídio (Lei nº 14.994/2024) garante gabarito seguro nessas questões.',
+          'Além das normas estaduais do Tocantins, o Oficial Investigador enfrenta no cotidiano e no edital a incidência direta das quatro grandes leis penais extravagantes policiais. Dominar o elemento subjetivo especial do Abuso de Autoridade, as teses do STF/STJ sobre porte de drogas e tráfico privilegiado, as distinções da Lei de Armas e o endurecimento do Pacote Antifeminicídio (Lei nº 14.994/2024) é o que separa as alternativas parecidas nessas questões.',
         secoesDoutrina: [
           {
             titulo: '1. Lei de Abuso de Autoridade (Lei nº 13.869/2019) & Dolo Específico',

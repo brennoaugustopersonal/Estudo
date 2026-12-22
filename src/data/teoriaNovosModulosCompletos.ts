@@ -349,7 +349,7 @@ export const TEORIA_NOVOS_MODULOS_COMPLETOS: ModuloDisciplinaTeoria[] = [
           {
             sigla: 'Q-SEMPRE / EC-SO-ELÁSTICA',
             significado: 'Quantidade de movimento conserva em toda colisão isolada; Energia cinética só na elástica',
-            aplicacao: 'Resolve 90% dos itens teóricos CEBRASPE de colisões.',
+            aplicacao: 'Leia primeiro o tipo de colisão e só depois decida se a energia se conserva.',
           },
         ],
         dicasProva: [
@@ -645,7 +645,7 @@ export const TEORIA_NOVOS_MODULOS_COMPLETOS: ModuloDisciplinaTeoria[] = [
           'Código de Conduta dos Funcionários Responsáveis pela Aplicação da Lei (ONU, 1979)',
         ],
         resumoDoutrinario:
-          'A integridade policial integra Decreto 1.171/94, Lei 8.027/90, Conflito de Interesses (12.813/13) e Lei de Acesso à Informação (12.527/11). Em provas federais, memorizar os prazos exatos de sigilo da LAI (25/15/5 anos) e o conceito objetivo de conflito de interesses (independe de lesão efetiva ao patrimônio) garante pontos fáceis.',
+          'A integridade policial integra Decreto 1.171/94, Lei 8.027/90, Conflito de Interesses (12.813/13) e Lei de Acesso à Informação (12.527/11). Em provas federais, memorizar os prazos exatos de sigilo da LAI (25/15/5 anos) e o conceito objetivo de conflito de interesses (independe de lesão efetiva ao patrimônio) evita os erros mais comuns.',
         secoesDoutrina: [
           {
             titulo: '1. Lei nº 8.027/1990 — Condutas Puníveis e Dever de Urbanidade',

@@ -14,6 +14,7 @@ import {
   Sparkles,
 } from 'lucide-react';
 import { CONCURSOS_DATA } from '../data/concursos';
+import { ACERVO, numero } from '../config/numeros';
 import { CARREIRAS_MILITARES_IDS, PLANOS_ASSINATURA, TRIAL_DIAS, formatarBRL } from '../config/planos';
 import { acionadorDialogo, DialogoUI } from './DialogoUI';
 import type { ModoAuthModal } from './AuthModal';
@@ -39,7 +40,7 @@ const PERGUNTAS_FAQ = [
   },
   {
     q: 'Como são montados os simulados?',
-    a: 'Os treinos usam principalmente questões inéditas e podem incluir itens adaptados. A seleção e o formato variam. Confira no edital oficial as matérias, os critérios de pontuação e as regras do exame físico.',
+    a: `Você escolhe a carreira, as matérias e a quantidade. O app usa ${numero(ACERVO.questoesOficiais)} questões de provas oficiais da Cebraspe e da FGV e ${numero(ACERVO.questoesTreino)} questões de treino, sempre identificadas. Também dá para refazer uma prova oficial inteira. Confira no edital as matérias e os critérios de pontuação.`,
   },
   {
     q: 'Posso estudar sem internet?',
@@ -144,7 +145,7 @@ export const LandingSalesPage: React.FC<LandingSalesPageProps> = ({
                 Da teoria à revisão, <span className="text-orange-700 dark:text-orange-400">um plano de estudo</span> para sua carreira.
               </h1>
               <p className="max-w-xl text-base sm:text-lg text-slate-600 dark:text-[#b4b4bf] leading-relaxed">
-                Escolha sua carreira, organize as matérias e pratique com questões comentadas. Use o caderno de erros para decidir o que revisar.
+                Escolha sua carreira, estude a teoria pelo edital e pratique com {numero(ACERVO.questoesOficiais)} questões de provas oficiais da Cebraspe e da FGV. O que você erra volta na revisão, na data certa.
               </p>
               <div className="flex flex-wrap gap-2">
                 <button
@@ -292,28 +293,28 @@ export const LandingSalesPage: React.FC<LandingSalesPageProps> = ({
               {[
                 {
                   icon: Timer,
-                  titulo: 'Questões com cronômetro',
-                  desc: 'Resolva questões em tela cheia com cronômetro por item, atalhos de teclado e tempo médio de resposta.',
+                  titulo: 'Provas oficiais',
+                  desc: `${numero(ACERVO.questoesOficiais)} questões de ${ACERVO.provasOficiais} provas da Cebraspe e da FGV, com gabarito definitivo. Refaça a prova inteira ou filtre por assunto.`,
                 },
                 {
                   icon: TrendingUp,
-                  titulo: 'Gráficos de desempenho',
-                  desc: 'Acompanhe quantas questões resolveu, o tempo por item e sua taxa de acertos.',
+                  titulo: 'Revisão e desempenho',
+                  desc: `Caderno de erros, revisão espaçada e ${numero(ACERVO.flashcards)} flashcards. Os gráficos mostram acerto e tempo por matéria.`,
                 },
                 {
                   icon: Scale,
                   titulo: 'Leitura da Lei Seca',
-                  desc: 'Revise artigos, marque o que já leu e tente preencher as lacunas da legislação.',
+                  desc: `${ACERVO.leisIntegrais} leis com texto integral e as mudanças de 2025 e 2026. Marque o que já leu e treine com lacunas.`,
                 },
                 {
                   icon: BookOpen,
                   titulo: 'Teoria por assunto',
-                  desc: 'Alterne entre explicações diretas, quadros comparativos e exemplos de aplicação.',
+                  desc: `${ACERVO.aulas} aulas com macetes, pegadinhas, quadros comparativos e um exercício no fim de cada uma.`,
                 },
                 {
                   icon: Award,
                   titulo: 'Simulados e discursivas',
-                  desc: 'Pratique com simulados de treino e roteiros de escrita. As notas são estimativas para orientar a revisão.',
+                  desc: `Simulado cronometrado com folha de respostas e ${ACERVO.discursivas} propostas de discursiva com padrão de resposta. A nota da discursiva é uma estimativa.`,
                 },
                 {
                   icon: MoonStar,

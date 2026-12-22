@@ -19,7 +19,7 @@ export const PWAInstallButton: React.FC<PWAInstallButtonProps> = ({ compact = fa
         type="button"
         onClick={install}
         title="Instalar MetaConcursos"
-        className={`inline-flex items-center justify-center gap-1.5 rounded-lg font-semibold text-white bg-indigo-600 hover:bg-indigo-700 transition-colors cursor-pointer whitespace-nowrap ${
+        className={`inline-flex items-center justify-center gap-1.5 rounded-lg font-semibold text-white bg-orange-600 hover:bg-orange-700 transition-colors cursor-pointer whitespace-nowrap ${
           compact ? 'px-2.5 py-1.5 text-xs' : 'w-full px-3 py-2 text-xs'
         }`}
       >

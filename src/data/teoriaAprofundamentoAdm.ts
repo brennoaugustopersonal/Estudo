@@ -43,7 +43,7 @@ export const TEORIA_APROFUNDAMENTO_ADM: Record<string, ConteudoAprofundadoTopico
       {
         sigla: 'DesCOncentração = Órgãos · DesCEntralização = Entidades',
         significado: 'O = Órgãos internos (hierarquia); E = Entidades com CNPJ próprio (controle finalístico)',
-        aplicacao: 'Resolve 90% das questões sobre delegação interna vs criação da Administração Indireta.',
+        aplicacao: 'Use para separar a delegação interna da criação de entidade da Administração Indireta.',
       },
       {
         sigla: 'FASE (Indireta) · EP = 100% + Qualquer + Federal · SEM = Misto + S.A. + Estadual',

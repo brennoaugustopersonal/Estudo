@@ -33,7 +33,7 @@ export const AULAS_GUIADAS_EXPANSAO: AulaGuiadaExpansao[] = [
   {
     id: 'aula-cadeia-custodia-158a-f',
     chaveAba: 'cadeia-custodia',
-    rotuloAba: '5. Cadeia de Custódia (CPP 158-A–F)',
+    rotuloAba: 'Cadeia de Custódia (CPP 158-A–F)',
     disciplina: 'Direito Processual Penal & Forense',
     focoCarreiras: 'PC-TO · PCMA · PF · Polícia Penal',
     titulo: 'Cadeia de Custódia na Prática Policial: 10 Etapas, Hash Digital & Quebra da Prova',
@@ -112,11 +112,11 @@ export const AULAS_GUIADAS_EXPANSAO: AulaGuiadaExpansao[] = [
   {
     id: 'aula-sql-seguranca-cibernetica',
     chaveAba: 'sql-seguranca',
-    rotuloAba: '6. SQL, Redes & Segurança (PF / PC-TO)',
+    rotuloAba: 'SQL, Redes & Segurança (PF / PC-TO)',
     disciplina: 'Informática & Tecnologia da Informação',
     focoCarreiras: 'PC-TO (17q!) · PF (Bloco II) · PCMA',
     titulo: 'SQL, Transações ACID, TCP/IP, Criptografia & OWASP para Provas CEBRASPE',
-    subtitulo: 'Roteiro direto nos tópicos de maior peso em Informática/TI na PC-TO (21% da prova!) e na Polícia Federal.',
+    subtitulo: 'Roteiro direto dos tópicos de informática e TI cobrados na PC-TO e na Polícia Federal.',
     xp: 85,
     secoes: [
       {
@@ -193,7 +193,7 @@ export const AULAS_GUIADAS_EXPANSAO: AulaGuiadaExpansao[] = [
   {
     id: 'aula-fisica-transito-prf',
     chaveAba: 'fisica-transito',
-    rotuloAba: '7. Física Viária & Sinistros (PRF / Trânsito)',
+    rotuloAba: 'Física Viária & Sinistros (PRF / Trânsito)',
     disciplina: 'Física Aplicada ao Trânsito',
     focoCarreiras: 'PRF (Trânsito Nacional) · SETRAN-ITZ',
     titulo: 'Cinemática de Colisões, Frenagem, Reação e Conservação de Momento',

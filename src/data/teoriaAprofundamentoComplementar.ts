@@ -343,7 +343,7 @@ export const TEORIA_APROFUNDAMENTO_COMPLEMENTAR: Record<string, ConteudoAprofund
       {
         titulo: '2. As Duas Equivalências Fundamentais da Condicional (P → Q)',
         conteudo:
-          'A proposição condicional "Se P, então Q" possui duas equivalências clássicas que resolvem 80% das questões de equivalência: (1) Contrapositiva: ~Q → ~P ("Se não Q, então não P" — inverte as proposições e nega ambas!); (2) Regra do NEYMAR (~P ∨ Q): "NEga a primeira, troca por OU e MAntém a segunda"! Memorize também equivalências disfarçadas em português: "P somente se Q" = P → Q; "Q é condição necessária para P" = P → Q; "P é condição suficiente para Q" = P → Q.',
+          'A proposição condicional "Se P, então Q" possui duas equivalências clássicas: (1) Contrapositiva: ~Q → ~P ("Se não Q, então não P" — inverte as proposições e nega ambas!); (2) Regra do NEYMAR (~P ∨ Q): "NEga a primeira, troca por OU e MAntém a segunda"! Memorize também equivalências disfarçadas em português: "P somente se Q" = P → Q; "Q é condição necessária para P" = P → Q; "P é condição suficiente para Q" = P → Q.',
         pontosChave: [
           'Cuidado letal: P → Q NÃO equivale a ~P → ~Q (inversão simples) nem a Q → P (recíproca)!',
           'Disjunção Exclusiva (P ⊻ Q = "Ou P, ou Q"): é verdadeira apenas quando os valores lógicos são DIFERENTES.',

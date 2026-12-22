@@ -41,7 +41,7 @@ export const TEORIA_APROFUNDAMENTO_INFO: Record<string, ConteudoAprofundadoTopic
     mnemonicos: [
       {
         sigla: 'SMTP = Sua Mensagem Tá Partindo (Envio) · IMAP = Mantém no Servidor · POP3 = Puxa p/ PC',
-        significado: 'Protocolos de correio eletrônico cobrados em 100% das bancas',
+        significado: 'Protocolos de correio eletrônico',
         aplicacao: 'SMTP apenas envia (ou trafega entre servidores); quem entrega na caixa do usuário para leitura é POP3 ou IMAP.',
       },
       {

@@ -431,7 +431,7 @@ export const TEORIA_APROFUNDAMENTO_CONTAB: Record<string, ConteudoAprofundadoTop
       {
         sigla: 'PESQUISA = Sempre Despesa · GOODWILL INTERNO = Nunca Ativa · IMPAIRMENT GOODWILL = Nunca Reverte',
         significado: 'Três proibições absolutas do CPC 04 e CPC 01',
-        aplicacao: 'Derruba 90% das pegadinhas sobre ativos intangíveis na PF.',
+        aplicacao: 'Três proibições sem exceção: se o item afirmar o contrário, está errado.',
       },
     ],
     dicasProva: [

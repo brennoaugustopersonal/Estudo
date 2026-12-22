@@ -6,6 +6,7 @@ import { createElement, type KeyboardEvent, type MouseEvent } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { acionadorDialogo, navegarNoDialogo } from '../components/DialogoUI';
 import { LandingSalesPage } from '../components/LandingSalesPage';
+import { ACERVO, numero } from '../config/numeros';
 import { PLANOS_ASSINATURA, TRIAL_DIAS, formatarBRL } from '../config/planos';
 import { CONCURSOS_DATA } from '../data/concursos';
 
@@ -84,7 +85,7 @@ test('Tab e Shift+Tab circulam nos extremos visíveis e preservam a digitação'
   assert.deepEqual(foco, ['fechar', 'enviar']);
 });
 
-test('oferta pública mostra totais e limites de sincronização sem prometer aprovação ou provas', () => {
+test('oferta pública mostra totais e limites de sincronização sem prometer aprovação', () => {
   const html = renderToStaticMarkup(createElement(LandingSalesPage, {
     darkMode: false, aoAlternarTema() {}, aoAbrirAuth() {},
   }));
@@ -97,7 +98,9 @@ test('oferta pública mostra totais e limites de sincronização sem prometer ap
   assert.match(html, /Pix é avulso/);
   assert.match(html, /renovação é automática/);
   assert.match(html, /histórico completo fica no navegador de origem/);
-  assert.doesNotMatch(html, /aprovação|provas oficiais|Mais escolhido|100% offline|16\.200\+/i);
+  assert.doesNotMatch(html, /aprovação|Mais escolhido|100% offline|16\.200\+|16 mil/i);
+  // O total citado é o de `ACERVO`, que numeros.test.ts confere com o banco de provas.
+  assert.deepEqual([...new Set(html.match(/[\d.]+(?= questões de provas oficiais)/g))], [numero(ACERVO.questoesOficiais)]);
   assert.match(html, /aria-pressed="true"[^>]*>Nacional/);
   assert.doesNotMatch(html.split('</header>')[0], /whitespace-nowrap|shrink-0[^>]*>Testar/);
 });
