@@ -221,8 +221,7 @@ export const PerformanceDashboard: React.FC = () => {
       0
     );
 
-    const cadernoCarreira =
-      cadernos.find((c) => c.concursoId === concursoAtivo.id) || cadernos[0];
+    const cadernoCarreira = cadernos.find((c) => c.concursoId === concursoAtivo.id);
 
     const discursivasCarreira = historicoDiscursivas.filter(
       (h) => h.concursoId === concursoAtivo.id
@@ -500,7 +499,8 @@ export const PerformanceDashboard: React.FC = () => {
         <button
           type="button"
           onClick={() => {
-            setSimuladoPreset({ cadernoCompletoId: resumoAutonomia.cadernoCarreira.id });
+            const { cadernoCarreira } = resumoAutonomia;
+            if (cadernoCarreira) setSimuladoPreset({ cadernoCompletoId: cadernoCarreira.id });
             setAbaAtiva('simulado');
           }}
           className="text-left bg-white border border-slate-200 hover:border-slate-400 rounded-xl p-4 shadow-xs transition-all group cursor-pointer"
@@ -511,9 +511,13 @@ export const PerformanceDashboard: React.FC = () => {
             </span>
             <ArrowRight className="w-3.5 h-3.5 text-slate-400 group-hover:text-slate-900 transition-colors" />
           </div>
-          <div className="text-xs font-bold text-slate-900">Caderno Longo Split-Screen</div>
+          <div className="text-xs font-bold text-slate-900">
+            {resumoAutonomia.cadernoCarreira ? 'Caso com texto longo' : 'Simulado do meu edital'}
+          </div>
           <div className="text-[11px] text-slate-500 mt-1 truncate">
-            {resumoAutonomia.cadernoCarreira.banca} · {resumoAutonomia.cadernoCarreira.totalItens} itens
+            {resumoAutonomia.cadernoCarreira
+              ? `${resumoAutonomia.cadernoCarreira.totalItens} questões sobre o mesmo caso`
+              : `Prova de ${concursoAtivo.regrasPontuacao.totalQuestoes} questões, ${concursoAtivo.banca}`}
           </div>
         </button>
 

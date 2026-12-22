@@ -752,7 +752,7 @@ const PERFIS_CADASTRADOS: Record<BancaPerfilKey, PerfilBanca> = {
 export const PERFIS_BANCAS = Object.fromEntries(
   Object.entries(PERFIS_CADASTRADOS).map(([id, perfil]) => [id, {
     ...perfil,
-    incidenciaSituacoesHipoteticas: `Referência qualitativa · ${perfil.incidenciaSituacoesHipoteticas.split(' (~')[0]}`,
+    incidenciaSituacoesHipoteticas: perfil.incidenciaSituacoesHipoteticas.split(' (~')[0],
     estruturaDistratores: perfil.estruturaDistratores.map((item) => ({
       ...item,
       incidenciaAmostra: 'Sem amostra validada',

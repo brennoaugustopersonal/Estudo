@@ -7,7 +7,7 @@ import {
   resolverLinksTopicoEdital,
   topicosDeTreino,
 } from './editalLinks';
-import { resolverPerfilBanca } from '../data/bancasPerfil';
+import { PERFIS_BANCAS, resolverPerfilBanca, type BancaPerfilKey } from '../data/bancasPerfil';
 import { normalizarNomeBanca } from './examClipper';
 
 export interface EstatisticaDisciplinaBanca {
@@ -17,19 +17,24 @@ export interface EstatisticaDisciplinaBanca {
   percentual: number;
 }
 
+/** Com menos que isso, as porcentagens dizem mais sobre o acaso do que sobre a banca. */
+const MINIMO_OFICIAIS_RAIO_X = 60;
+
 export interface RaioXBanca {
   bancaId: string;
   bancaFiltroCanonica: string | null;
   totalQuestoesBanco: number;
   questoesReaisOficiais: number;
+  /** De onde saem as porcentagens abaixo: só das provas oficiais ou de todo o treino. */
+  amostra: 'OFICIAL' | 'TREINO';
+  /** Primeiro e último ano das provas da amostra oficial. */
+  anosOficiais: [number, number] | null;
   percentualCertoErrado: number;
   percentualMultiplaEscolha: number;
+  /** Parcela de itens "certo" entre as questões de certo ou errado da amostra oficial. */
+  percentualGabaritoCerto: number | null;
   topDisciplinas: EstatisticaDisciplinaBanca[];
-  dificuldadeDistribuicao: {
-    facil: number;
-    media: number;
-    dificil: number;
-  };
+  topTopicos: { topicoId: string; topicoNome: string; disciplinaId: string; totalQuestoes: number }[];
   desempenhoAluno: {
     resolvidas: number;
     acertos: number;
@@ -120,13 +125,18 @@ const ALIASES_BANCA: Record<string, string[]> = {
   consulplan: ['consulplan'],
 };
 
-export function questaoPertenceABanca(questao: Questao, bancaId: string): boolean {
+export function questaoPertenceABanca(questao: Pick<Questao, 'banca'>, bancaId: string): boolean {
   const chave = resolverPerfilBanca(bancaId) ?? normalizarTexto(bancaId);
   if (!chave) return false;
   const aliases = Object.hasOwn(ALIASES_BANCA, chave) ? ALIASES_BANCA[chave] : [chave];
   // O solver atribui DECEx / VUNESP ao filtro VUNESP. Use a mesma partição aqui.
   const banca = normalizarTexto(normalizarNomeBanca(questao.banca || '')).replace(/[^a-z0-9]+/g, ' ');
   return aliases.some((alias) => ` ${banca} `.includes(` ${alias} `));
+}
+
+/** Perfil correspondente ao nome de banca que está no edital. */
+export function perfilDaBanca(banca: string): BancaPerfilKey | undefined {
+  return (Object.keys(PERFIS_BANCAS) as BancaPerfilKey[]).find((id) => questaoPertenceABanca({ banca }, id));
 }
 
 export function calcularRaioXBanca(
@@ -137,31 +147,31 @@ export function calcularRaioXBanca(
   const questoesBanca = questoes.filter((q) => questaoPertenceABanca(q, bancaId));
   const total = questoesBanca.length;
 
-  let reais = 0;
-  let certoErrado = 0;
-  let multipla = 0;
-  let facil = 0;
-  let media = 0;
-  let dificil = 0;
+  const idsBanca = new Set(questoesBanca.map((q) => q.id));
+  // Recortes importados pelo aluno não passam pela conferência documental.
+  const oficiais = questoesBanca.filter((q) => q.tipo === 'REAL' && !q.id.startsWith('recorte-'));
+  const reais = oficiais.length;
+  const usaOficiais = reais >= MINIMO_OFICIAIS_RAIO_X;
+  const amostra = usaOficiais ? oficiais : questoesBanca;
+  const percentual = (n: number, de = amostra.length) => (de > 0 ? Math.round((n / de) * 100) : 0);
 
   const porDisciplina = new Map<string, { nome: string; count: number }>();
-  const idsBanca = new Set<string>();
+  const porTopico = new Map<string, RaioXBanca['topTopicos'][number]>();
+  const certoErrado = amostra.filter((q) => q.formato === 'CERTO_ERRADO');
 
-  for (const q of questoesBanca) {
-    idsBanca.add(q.id);
-    // Recortes importados pelo aluno não passam pela conferência documental.
-    if (q.tipo === 'REAL' && !q.id.startsWith('recorte-')) reais++;
-    if (q.formato === 'CERTO_ERRADO') certoErrado++;
-    else multipla++;
-
-    const dif = normalizarTexto(q.nivelDificuldade || 'medio');
-    if (dif.includes('facil')) facil++;
-    else if (dif.includes('dificil')) dificil++;
-    else media++;
-
+  for (const q of amostra) {
     const atual = porDisciplina.get(q.disciplinaId);
     if (atual) atual.count++;
     else porDisciplina.set(q.disciplinaId, { nome: q.disciplinaNome, count: 1 });
+
+    if (q.topicoId.endsWith('-outros')) continue; // reúne assuntos diversos, não é um assunto
+    const topico = porTopico.get(q.topicoId);
+    if (topico) topico.totalQuestoes++;
+    else {
+      porTopico.set(q.topicoId, {
+        topicoId: q.topicoId, topicoNome: q.topicoNome, disciplinaId: q.disciplinaId, totalQuestoes: 1,
+      });
+    }
   }
 
   const topDisciplinas: EstatisticaDisciplinaBanca[] = Array.from(porDisciplina.entries())
@@ -169,7 +179,7 @@ export function calcularRaioXBanca(
       disciplinaId,
       disciplinaNome: info.nome,
       totalQuestoes: info.count,
-      percentual: total > 0 ? Math.round((info.count / total) * 100) : 0,
+      percentual: percentual(info.count),
     }))
     .sort((a, b) => b.totalQuestoes - a.totalQuestoes)
     .slice(0, 5);
@@ -188,15 +198,15 @@ export function calcularRaioXBanca(
   let vereditoTatico: string;
   if (total === 0) {
     vereditoTatico =
-      'Sem questões desta banca no banco ativo. O perfil é qualitativo e as porcentagens não têm amostra.';
+      'Sem questões desta banca. Use as pegadinhas abaixo como guia de estudo.';
   } else if (resolvidas === 0) {
     vereditoTatico = `Comece com até ${Math.min(total, 15)} questões para avaliar seu desempenho.`;
   } else if ((taxaAcerto ?? 0) >= 80) {
-    vereditoTatico = `Excelente domínio nesta banca (${taxaAcerto}% em ${resolvidas} questões). Mantenha revisões espaçadas e foco em tempo de prova.`;
+    vereditoTatico = `Você acerta ${taxaAcerto}% nesta banca, em ${resolvidas} questões. Mantenha as revisões e treine o tempo de prova.`;
   } else if ((taxaAcerto ?? 0) >= 60) {
-    vereditoTatico = `Bom ritmo nesta banca (${taxaAcerto}% em ${resolvidas} questões). Ataque os distratores típicos para romper a barreira dos 80%.`;
+    vereditoTatico = `Você acerta ${taxaAcerto}% nesta banca, em ${resolvidas} questões. Estude as pegadinhas abaixo para passar de 80%.`;
   } else {
-    vereditoTatico = `Atenção prioritária: ${taxaAcerto}% de acerto em ${resolvidas} questões desta banca. Revise as pegadinhas abaixo antes do próximo simulado.`;
+    vereditoTatico = `Você acerta ${taxaAcerto}% nesta banca, em ${resolvidas} questões. Revise as pegadinhas abaixo antes do próximo simulado.`;
   }
 
   return {
@@ -204,19 +214,26 @@ export function calcularRaioXBanca(
     bancaFiltroCanonica: questoesBanca.length > 0 ? normalizarNomeBanca(questoesBanca[0].banca) : null,
     totalQuestoesBanco: total,
     questoesReaisOficiais: reais,
-    percentualCertoErrado: total > 0 ? Math.round((certoErrado / total) * 100) : 0,
-    percentualMultiplaEscolha: total > 0 ? Math.round((multipla / total) * 100) : 0,
+    amostra: usaOficiais ? 'OFICIAL' : 'TREINO',
+    anosOficiais: usaOficiais
+      ? [Math.min(...oficiais.map((q) => q.ano)), Math.max(...oficiais.map((q) => q.ano))]
+      : null,
+    percentualCertoErrado: percentual(certoErrado.length),
+    percentualMultiplaEscolha: percentual(amostra.length - certoErrado.length),
+    percentualGabaritoCerto: usaOficiais && certoErrado.length
+      ? percentual(certoErrado.filter((q) => q.gabaritoOficial === 'C').length, certoErrado.length)
+      : null,
     topDisciplinas,
-    dificuldadeDistribuicao: { facil, media, dificil },
+    topTopicos: usaOficiais
+      ? [...porTopico.values()].sort((a, b) => b.totalQuestoes - a.totalQuestoes).slice(0, 8)
+      : [],
     desempenhoAluno: {
       resolvidas,
       acertos,
       taxaAcerto,
       tempoMedioSegundos,
     },
-    vereditoTatico: total
-      ? `As porcentagens mostram a composição do treino disponível. ${reais ? '' : 'Sem itens oficiais verificados. '}${vereditoTatico}`
-      : vereditoTatico,
+    vereditoTatico,
   };
 }
 

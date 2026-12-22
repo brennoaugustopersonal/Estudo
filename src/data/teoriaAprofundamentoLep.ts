@@ -90,7 +90,7 @@ export const TEORIA_APROFUNDAMENTO_LEP: Record<string, ConteudoAprofundadoTopico
       {
         titulo: '1. Constitucionalização da Polícia Penal (EC nº 104/2019) e Carreira no Maranhão / União',
         conteudo:
-          'A Emenda Constitucional nº 104/2019 inseriu o inciso VI no Art. 144 da CF/88 e o § 5º-A: às polícias penais (federal, estaduais e distrital), vinculadas ao órgão administrador do sistema penal da unidade federativa a que pertencem, cabe a SEGURANÇA DOS ESTABELECIMENTOS PENAIS! Transformou os antigos agentes penitenciários em policiais penais integrados aos órgãos constitucionais de segurança pública, com preenchimento EXCLUSIVAMENTE por concurso público e transformação dos cargos isolados/carreira equivalentes.',
+          'A Emenda Constitucional nº 104/2019 inseriu o inciso VI no Art. 144 da CF/88 e o § 5º-A: às polícias penais (federal, estaduais e distrital), vinculadas ao órgão administrador do sistema penal da unidade federativa a que pertencem, cabem, na redação da EC nº 142/2026, a CUSTÓDIA, a ORDEM E DISCIPLINA e a SEGURANÇA DOS ESTABELECIMENTOS PENAIS! A EC nº 104 transformou os antigos agentes penitenciários em policiais penais integrados aos órgãos constitucionais de segurança pública, com preenchimento EXCLUSIVAMENTE por concurso público e transformação dos cargos isolados/carreira equivalentes.',
         pontosChave: [
           'Polícia Penal integra o Art. 144, VI da CF e possui poder de polícia administrativo penitenciário, escolta armada, inteligência penitenciária, prevenção de motins/fugas e porte de arma funcional (Art. 6º Lei 10.826/03)!',
           'Regra de pessoal da LEP (Art. 77): A escolha do pessoal administrativo, técnico e especializado da execução penal atenderá à vocação, preparação profissional e antecedentes; o diretor de estabelecimento penal deve possuir diploma de nível superior em Direito, Psicologia, Ciências Sociais, Pedagogia ou Serviços Sociais, experiência administrativa, idoneidade moral e aptidão para o desempenho da função!',
@@ -117,7 +117,7 @@ export const TEORIA_APROFUNDAMENTO_LEP: Record<string, ConteudoAprofundadoTopico
       conclusaoBanca: 'Apenas incisos V, X e XV do Art. 41 podem ser suspensos pelo diretor; acesso ao advogado é intangível.',
     },
     jurisprudenciaVinculada: [
-      'CF/88 Art. 144 § 5º-A (EC 104/19): Polícia Penal é responsável pela segurança dos estabelecimentos penais e vinculada ao órgão administrador do sistema penal.',
+      'CF/88 Art. 144 § 5º-A (EC 104/19): Polícia Penal cuida da custódia, da ordem e disciplina e da segurança dos estabelecimentos penais (redação da EC 142/2026) e é vinculada ao órgão administrador do sistema penal.',
       'LEP Art. 41, parágrafo único: Somente os direitos dos incisos V, X e XV admitem suspensão motivada pelo diretor do estabelecimento.',
     ],
     mnemonicos: [

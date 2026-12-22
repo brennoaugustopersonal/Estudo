@@ -142,10 +142,10 @@ export const TEORIA_MESTRE_TOCANTINS: Record<string, ComplementoMestreTopico> = 
       {
         titulo: '4. Simetria Constitucional (Art. 144 CF/88) e Limites da Constituição do Tocantins',
         conteudo:
-          'Pelo princípio da simetria federativa, a Constituição do Estado do Tocantins NÃO pode criar órgãos policiais estaduais fora do rol taxativo do art. 144 da CF/88 nem retirar do Delegado de Polícia de carreira a direção da Polícia Civil. A Emenda Constitucional nº 104/2019 incluiu a Polícia Penal no art. 144, V-A (para segurança dos estabelecimentos penais estaduais), reproduzida no plano estadual. Também por simetria, a Constituição estadual não pode estender foro privilegiado ou prerrogativas judiciais em desacordo com o STF nem atribuir função investigativa criminal à Polícia Militar ou às Guardas Municipais.',
+          'Pelo princípio da simetria federativa, a Constituição do Estado do Tocantins NÃO pode criar órgãos policiais estaduais fora do rol taxativo do art. 144 da CF/88 nem retirar do Delegado de Polícia de carreira a direção da Polícia Civil. A Emenda Constitucional nº 104/2019 incluiu a Polícia Penal no art. 144, VI e § 5º-A (custódia, ordem, disciplina e segurança dos estabelecimentos penais, na redação da EC nº 142/2026), reproduzida no plano estadual. Também por simetria, a Constituição estadual não pode estender foro privilegiado ou prerrogativas judiciais em desacordo com o STF nem atribuir função investigativa criminal à Polícia Militar ou às Guardas Municipais.',
         pontosChave: [
           'Polícia Civil do TO = polícia judiciária e apuração de infrações penais estaduais (ressalvadas as militares e federais).',
-          'Polícia Penal = segurança dos estabelecimentos penais (EC nº 104/2019).',
+          'Polícia Penal = custódia, ordem, disciplina e segurança dos estabelecimentos penais (EC nº 104/2019 e EC nº 142/2026).',
         ],
       },
       {

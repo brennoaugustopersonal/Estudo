@@ -110,7 +110,7 @@ export const CURADORIA_DIREITO_B: Record<string, CuradoriaTopicoTeoria> = {
       titulo: 'Polícia Penal, Presídios Federais e Normas da ONU',
       colunas: ['Tema', 'Regra', 'Fonte'],
       linhas: [
-        ['Polícia Penal', 'Segurança dos estabelecimentos penais; vinculada ao órgão administrador do sistema penal da União, dos Estados e do DF', 'Art. 144, § 5º-A, da CF (EC 104/2019)'],
+        ['Polícia Penal', 'Custódia, ordem, disciplina e segurança dos estabelecimentos penais; vinculada ao órgão administrador do sistema penal da União, dos Estados e do DF', 'Art. 144, § 5º-A, da CF (EC 104/2019 e EC 142/2026)'],
         ['Preenchimento dos cargos', 'Concurso público e transformação dos cargos de agentes penitenciários e equivalentes', 'Art. 4º da EC 104/2019'],
         ['Presídios federais', 'Recebem presos de alta periculosidade no interesse da segurança pública ou do próprio preso', 'Lei 11.671/2008: permanência de até 3 anos, renovável (Lei 13.964/2019)'],
         ['Regras de Mandela', 'Padrões mínimos da ONU para o tratamento de presos', 'Proibição de isolamento prolongado (mais de 15 dias consecutivos)'],

@@ -704,7 +704,7 @@ export const TEORIA_ENFERMAGEM_SUTRAN: ModuloDisciplinaTeoria[] = [
           {
             titulo: '3. Calendário Infantil e da Gestante (Destaques de Prova)',
             conteudo:
-              'Ao nascer: BCG + Hepatite B. 2 meses: Penta + VIP + Pneumo 10 + Rotavírus. 3 meses: Meningo C. 4 meses: 2ª dose de Penta/VIP/Pneumo/Rotavírus. 5 meses: Meningo C. 6 meses: 3ª dose de Penta + VIP. 9 meses: Febre Amarela. 12 meses: Tríplice Viral + reforço Pneumo 10 + reforço Meningo C. 15 meses: reforço DTP + Tetra Viral + Hepatite A. Gestantes recebem: dTpa (a partir da 20ª semana em TODA gestação — protege o RN contra coqueluche!), Hepatite B (se esquema incompleto), dT (se necessário) e Influenza (qualquer fase gestacional).',
+              'Ao nascer: BCG + Hepatite B. 2 meses: Penta + VIP + Pneumo 10 + Rotavírus. 3 meses: Meningo C. 4 meses: 2ª dose de Penta/VIP/Pneumo/Rotavírus. 5 meses: Meningo C. 6 meses: 3ª dose de Penta + VIP. 9 meses: Febre Amarela. 12 meses: Tríplice Viral + reforço Pneumo 10 + reforço com Meningo ACWY (era Meningo C até junho de 2025). 15 meses: reforço DTP + reforço VIP + Tetra Viral + Hepatite A. Gestantes recebem: dTpa (a partir da 20ª semana em TODA gestação — protege o RN contra coqueluche!), Hepatite B (se esquema incompleto), dT (se necessário) e Influenza (qualquer fase gestacional).',
             pontosChave: [
               'Ao nascer: BCG + Hepatite B (até 24h idealmente).',
               'dTpa na gestante: a partir da 20ª semana em TODA gestação (mesmo já vacinada antes!).',
@@ -854,7 +854,7 @@ export const TEORIA_ENFERMAGEM_SUTRAN: ModuloDisciplinaTeoria[] = [
             ],
           },
           {
-            titulo: '4. Armadilhas Frecuentes em Provas da FSADU',
+            titulo: '4. Armadilhas frequentes em Provas da FSADU',
             conteudo:
               'As bancas frequentemente fornecem "1 Litro" esperando que você esqueça de multiplicar por 1.000 mL; trocam "gotas" por "microgotas" no enunciado (fator de erro 3×!); pedem tempo em minutos (ex.: 40 min) usando a fórmula de horas; ou dão a concentração em "%" (ex.: SF 0,9% = 0,9 g em 100 mL = 4,5 g em 500 mL). Confira o volume final, a unidade do comando ("gotas/min" ou "microgotas/min") e o arredondamento antes de marcar o gabarito.',
             pontosChave: [
@@ -963,7 +963,7 @@ export const TEORIA_ENFERMAGEM_SUTRAN: ModuloDisciplinaTeoria[] = [
           {
             titulo: '2. XABCDE, Engasgo (OVACE), Convulsão e Queimaduras',
             conteudo:
-              'No trauma, X = controle de hemorragia grave externa (compressão direta/torniquete). Em engasgo grave (OVACE) em adulto consciente: manobra de Heimlich (compressões abdominais para dentro e para cima); em gestantes/obesos: compressões torácicas; em lactentes (< 1 ano): 5 tapas interescapulares alternados com 5 compressões torácicas com dois dedos. Na convulsão: proteger a cabeça, afastar objetos, lateralizar após o término (posição de recuperação), marcar a duração e JAMAIS introduzir dedos/objetos na boca nem conter os movimentos à força! Nas queimaduras: resfriar com água corrente em temperatura ambiente (nunca gelo, pasta de dente ou manteiga!).',
+              'No trauma, X = controle de hemorragia grave externa (compressão direta/torniquete). Em engasgo grave (OVACE) em adulto consciente: ciclos de 5 golpes nas costas e 5 compressões abdominais (diretriz AHA 2025; antes, só a manobra de Heimlich); em gestantes/obesos: compressões torácicas; em lactentes (< 1 ano): 5 tapas interescapulares alternados com 5 compressões torácicas com dois dedos. Na convulsão: proteger a cabeça, afastar objetos, lateralizar após o término (posição de recuperação), marcar a duração e JAMAIS introduzir dedos/objetos na boca nem conter os movimentos à força! Nas queimaduras: resfriar com água corrente em temperatura ambiente (nunca gelo, pasta de dente ou manteiga!).',
             pontosChave: [
               'Lactente engasgado = 5 tapas nas costas + 5 compressões torácicas (NUNCA Heimlich abdominal!).',
               'Convulsão = NÃO colocar objeto na boca e NÃO conter à força.',
@@ -1073,16 +1073,16 @@ export const TEORIA_ENFERMAGEM_SUTRAN: ModuloDisciplinaTeoria[] = [
           'Dengue: sinais de alarme (dor abdominal intensa, vômitos persistentes, sangramento de mucosas, letargia, queda de plaquetas)',
         ],
         resumoDoutrinario:
-          'Na Atenção Básica municipal (ESF/SEMUS Imperatriz), o Técnico de Enfermagem atua diretamente nas linhas de cuidado prioritárias. Na Saúde da Mulher, destaca-se o mínimo de 6 consultas no pré-natal de baixo risco, preventivo do colo uterino (Papanicolau: 25 a 64 anos após início da vida sexual — dois exames anuais seguidos normais, depois a cada 3 anos) e suplementação de ácido fólico/sulfato ferroso. Na Saúde da Criança, o aleitamento materno exclusivo (AME) vai até os 6 meses de vida (complementado até 2 anos ou mais) e o teste do pezinho deve ser colhido entre o 3º e o 5º dia. Nas condições crônicas e epidemiológicas do Maranhão, dominam-se os sinais de hipoglicemia/hiperglicemia, controle da HAS, tratamento da tuberculose/hanseníase e os grupos A–D da Dengue.',
+          'Na Atenção Básica municipal (ESF/SEMUS Imperatriz), o Técnico de Enfermagem atua diretamente nas linhas de cuidado prioritárias. Na Saúde da Mulher, destaca-se o mínimo de 6 consultas no pré-natal de baixo risco, rastreamento do câncer do colo do útero (25 a 64 anos, após o início da vida sexual: teste de DNA-HPV, em implantação no SUS desde agosto de 2025, com repetição a cada 5 anos quando negativo; onde ainda não chegou, segue o Papanicolau, com dois exames anuais normais e depois a cada 3 anos) e suplementação de ácido fólico/sulfato ferroso. Na Saúde da Criança, o aleitamento materno exclusivo (AME) vai até os 6 meses de vida (complementado até 2 anos ou mais) e o teste do pezinho deve ser colhido entre o 3º e o 5º dia. Nas condições crônicas e epidemiológicas do Maranhão, dominam-se os sinais de hipoglicemia/hiperglicemia, controle da HAS, tratamento da tuberculose/hanseníase e os grupos A–D da Dengue.',
         secoesDoutrina: [
           {
             titulo: '1. Saúde da Mulher: Pré-Natal e Rastreamento do Câncer',
             conteudo:
-              'Segundo o Ministério da Saúde, o pré-natal de baixo risco exige no mínimo 6 consultas (preferencialmente 1 no 1º trimestre, 2 no 2º e 3 no 3º), intercaladas entre médico e enfermeiro, com captação precoce até a 12ª semana e solicitação de testes rápidos (HIV, sífilis, hepatites B e C). O exame citopatológico do colo do útero (Papanicolau) é indicado prioritariamente para mulheres de 25 a 64 anos que já tiveram atividade sexual: após 2 exames consecutivos normais (intervalo de 1 ano), realiza-se a cada 3 anos. Já a mamografia de rastreamento pelo SUS é indicada bienalmente para mulheres de 50 a 69 anos.',
+              'Segundo o Ministério da Saúde, o pré-natal de baixo risco exige no mínimo 6 consultas (preferencialmente 1 no 1º trimestre, 2 no 2º e 3 no 3º), intercaladas entre médico e enfermeiro, com captação precoce até a 12ª semana e solicitação de testes rápidos (HIV, sífilis, hepatites B e C). O rastreamento do câncer do colo do útero alcança mulheres de 25 a 64 anos que já tiveram atividade sexual. Desde agosto de 2025, o SUS vem trocando o Papanicolau pelo teste molecular de DNA-HPV como primeiro exame, que, se negativo, só se repete em até 5 anos. Onde o teste novo ainda não foi implantado, vale a regra clássica do citopatológico: após 2 exames anuais consecutivos normais, um a cada 3 anos. A mamografia de rastreamento também mudou: desde setembro de 2025 é bienal dos 50 aos 74 anos (antes, até 69), e mulheres de 40 a 49 anos têm acesso ao exame mesmo sem sintomas.',
             pontosChave: [
               'Pré-natal mínimo = 6 consultas (1 + 2 + 3).',
-              'Papanicolau = 25–64 anos (anual 2x -> depois 3/3 anos).',
-              'Mamografia rastreamento MS = 50–69 anos a cada 2 anos.',
+              'Colo do útero = 25–64 anos: DNA-HPV a cada 5 anos se negativo; Papanicolau (anual 2x -> depois 3/3 anos) onde o teste novo não chegou.',
+              'Mamografia de rastreamento = 50–74 anos a cada 2 anos (até setembro de 2025, 50–69). Prova antiga usa 69.',
             ],
           },
           {
@@ -1167,7 +1167,7 @@ export const TEORIA_ENFERMAGEM_SUTRAN: ModuloDisciplinaTeoria[] = [
           },
         ],
         dicasProva: [
-          'Não confunda a idade do Papanicolau (25–64) com a da mamografia de rastreamento MS (50–69).',
+          'Não confunda a faixa do rastreamento do colo do útero (25–64) com a da mamografia (50–74 desde setembro de 2025; 50–69 nas provas anteriores).',
           'Sinais de alarme da dengue pioram na fase crítica, justamente quando a febre começa a baixar!',
           'Na hipoglicemia com paciente inconsciente, NÃO dê nada por via oral (risco de broncoaspiração).',
         ],

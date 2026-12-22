@@ -7,6 +7,7 @@ import { QUESTOES_DATA } from '../data/questoes';
 import { TEORIA_COMPLETA_DATA } from '../data/teoriaCompleta';
 import type { TentativaRegistro } from '../types';
 import type { MapaEditalVerticalizado } from '../types/autonomy';
+import { BANCO_PROVAS } from './bancoProvasTeste';
 import {
   calcularDominioDisciplinasEdital,
   calcularProximosPassosEdital,
@@ -139,6 +140,12 @@ test('bancas têm filtros sem sobreposição e distinguem treino, recortes e aus
     { ...base, id: 'recorte-importado', tipo: 'REAL' },
   ], []);
   assert.equal(raio.questoesReaisOficiais, 0);
-  assert.match(raio.vereditoTatico, /composição do treino/);
+  assert.equal(raio.amostra, 'TREINO');
+  assert.equal(raio.percentualGabaritoCerto, null);
+  const provas = calcularRaioXBanca('cebraspe', [...BANCO_PROVAS.questoes, ...QUESTOES_DATA], []);
+  assert.equal(provas.amostra, 'OFICIAL');
+  assert.equal(provas.percentualCertoErrado + provas.percentualMultiplaEscolha, 100);
+  assert.equal(provas.topTopicos.length, 8);
+  assert.ok(provas.totalQuestoesBanco > provas.questoesReaisOficiais);
   assert.match(calcularRaioXBanca('marinha', [], []).vereditoTatico, /Sem questões/);
 });

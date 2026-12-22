@@ -819,7 +819,7 @@ export const TEORIA_MILITARES_DIREITO_OPER: ModuloDisciplinaTeoria[] = [
       {
         id: 'cbm-aph-xabcde-rcp-queimaduras',
         titulo: 'Atendimento Pré-Hospitalar (APH): XABCDE, RCP/DEA & Queimaduras',
-        subtitulo: 'Controle de Hemorragia, BLS (30:2 · 100–120/min), OVENG e Regra dos Nove',
+        subtitulo: 'Controle de Hemorragia, BLS (30:2 · 100–120/min), OVACE e Regra dos Nove',
         artigosOuFundamentos: [
           'Protocolo PHTLS (XABCDE): X = Hemorragia exsanguinante · A = Via aérea/cervical · B = Boa respiração · C = Circulação · D = Neurológico · E = Exposição/hipotermia',
           'RCP adulto (AHA/BLS): 100 a 120 compressões/min, profundidade 5 a 6 cm, relação 30:2 (1 ou 2 socorristas!)',
@@ -857,9 +857,9 @@ export const TEORIA_MILITARES_DIREITO_OPER: ModuloDisciplinaTeoria[] = [
             ],
           },
           {
-            titulo: '4. Engasgo (OVENG) e Estado de Choque',
+            titulo: '4. Engasgo (OVACE: obstrução das vias aéreas por corpo estranho) e Estado de Choque',
             conteudo:
-              'Engasgo grave em adulto/criança consciente: manobra de Heimlich (compressões abdominais para dentro e para cima). Em gestantes e obesos: compressões TORÁCICAS. Em lactentes (< 1 ano): 5 pancadas interescapulares + 5 compressões torácicas (nunca Heimlich abdominal!). Se a vítima ficar inconsciente, deite-a e inicie RCP imediatamente. Quanto ao choque (hipoperfusão tecidual), os principais tipos cobrados em Bombeiro são: hipovolêmico (hemorragia/queimadura), cardiogênico, obstrutivo (pneumotórax hipertensivo/tamponamento) e distributivo (anafilático, séptico e neurogênico).',
+              'Engasgo grave em adulto ou criança consciente: a diretriz da AHA de 2025 manda alternar ciclos de 5 golpes nas costas e 5 compressões abdominais (Heimlich) até o objeto sair. Até então, a regra era só a manobra de Heimlich, e é ela que aparece nas provas mais antigas. No fim da gestação, ou quando não dá para envolver o abdome: compressões TORÁCICAS no lugar das abdominais. Em lactentes (< 1 ano): 5 pancadas interescapulares + 5 compressões torácicas (nunca Heimlich abdominal!). Se a vítima ficar inconsciente, deite-a e inicie RCP imediatamente. Quanto ao choque (hipoperfusão tecidual), os principais tipos cobrados em Bombeiro são: hipovolêmico (hemorragia/queimadura), cardiogênico, obstrutivo (pneumotórax hipertensivo/tamponamento) e distributivo (anafilático, séptico e neurogênico).',
             pontosChave: [
               'No engasgo leve (vítima tosse e fala), apenas incentive a tosse — não dê tapas nas costas!',
               'No choque neurogênico há hipotensão com bradicardia (pele quente/seca), diferente do hipovolêmico (taquicardia e pele fria/pegajosa).',

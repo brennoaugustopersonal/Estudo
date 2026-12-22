@@ -907,7 +907,7 @@ export const TEORIA_MODULOS_TOCANTINS: ModuloDisciplinaTeoria[] = [
           linhas: [
             ['Polícia Civil (PC-TO)', 'Polícia judiciária e apuração de crimes comuns', 'Governador do Estado (dirigida por Delegado)'],
             ['Polícia Militar (PM-TO)', 'Policiamento ostensivo e preservação da ordem', 'Governador do Estado'],
-            ['Polícia Penal (TO)', 'Segurança dos estabelecimentos penais estaduais', 'Órgão administrador do sistema penal (EC 104/19)'],
+            ['Polícia Penal (TO)', 'Custódia, ordem, disciplina e segurança dos estabelecimentos penais estaduais', 'Órgão administrador do sistema penal (EC 104/19)'],
             ['Bombeiros (CBM-TO)', 'Defesa civil, salvamento e combate a incêndios', 'Governador do Estado'],
           ],
         },

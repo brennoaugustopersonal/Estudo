@@ -14,6 +14,8 @@ import { QUESTOES_SUTRAN_ENFERMAGEM } from './questoesSutranEnfermagem';
 import { gerarQuestoesCarreiras2026 } from './questoesExpansaoCarreiras2026';
 import { gerarQuestoesPcma2026 } from './questoesExpansaoPcma2026';
 import { QUESTOES_POR_AULA } from './questoesPorAula';
+import { apelidosDosCadernosAntigos } from './cadernosNacionaisAntigos';
+import { CONCURSOS_DATA } from './concursos';
 import { ALVOS_EXPLICITOS, QUESTOES_NACIONAIS, aplicarVinculoMatrizNacional } from './questoesNacionais';
 import { gerarBancoTreino } from '../utils/questionBankEngine';
 
@@ -2247,7 +2249,7 @@ function enriquecerQuestao(q: Questao): Questao {
 const { questoes: QUESTOES_GERADAS, repetidas } = gerarBancoTreino(QUESTOES_CURADAS_BRUTAS);
 
 /** Questões repetidas que saíram do banco → a equivalente que ficou. Preserva o histórico de quem já as resolveu. */
-export const QUESTOES_REPETIDAS = repetidas;
+export const QUESTOES_REPETIDAS = new Map([...repetidas, ...apelidosDosCadernosAntigos(CONCURSOS_DATA)]);
 
 export const QUESTOES_DATA: Questao[] = aplicarVinculoMatrizNacional(
   [...QUESTOES_CURADAS_BRUTAS, ...QUESTOES_NACIONAIS, ...QUESTOES_GERADAS].map(enriquecerQuestao)

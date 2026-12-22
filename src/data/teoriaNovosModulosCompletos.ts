@@ -1015,7 +1015,7 @@ export const TEORIA_NOVOS_MODULOS_COMPLETOS: ModuloDisciplinaTeoria[] = [
             conteudo:
               'O artigo neutro LO jamais acompanha substantivos: ele acompanha adjetivos, advérbios ou particípios para criar expressões abstratas ("lo importante es prevenir" = o importante é prevenir; "lo mejor" = o melhor). Já "EL" acompanha substantivos masculinos ("el delito", "el puente"). Os heterogenéricos têm gênero oposto ao português: el puente (a ponte), el color (a cor), el viaje (a viagem), la sangre (o sangue), la leche (o leite), la costumbre (o costume), la nariz (o nariz).',
             pontosChave: [
-              'Nomes masculinos terminados em -aje: el viaje, el mensaje, el paisage → são MASCULINOS em espanhol.',
+              'Nomes masculinos terminados em -aje: el viaje, el mensaje, el paisaje → são MASCULINOS em espanhol.',
             ],
           },
           {

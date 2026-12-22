@@ -380,7 +380,7 @@ export const EDITAIS_MILITARES_DATA: Concurso[] = [
             subitens: [
               'Protocolo XABCDE no trauma (hemorragia exsanguinante em primeiro lugar!)',
               'Suporte Básico de Vida (BLS/AHA): compressões 100–120/min, 30:2 adulto e uso do DEA',
-              'Queimaduras (1º, 2º e 3º graus, Regra dos Nove), OVENG (Heimlich) e imobilização cervical',
+              'Queimaduras (1º, 2º e 3º graus, Regra dos Nove), OVACE (Heimlich) e imobilização cervical',
             ],
             incidenciaHistorica: 38.0,
             prioridadeEstudo: 'Alta',

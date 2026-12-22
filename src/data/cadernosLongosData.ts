@@ -2,7 +2,6 @@ import { CadernoCompletoOficial } from '../types/autonomy';
 import { construirCadernosCompletosExpandidos } from './cadernosLongosExpansao';
 import { CADERNOS_COMPLETOS_MILITARES } from './cadernosLongosMilitares';
 import { CADERNOS_COMPLETOS_SUTRAN_ENFERMAGEM } from './cadernosLongosSutranEnfermagem';
-import { completarCadernosNacionais } from './cadernosLongosNacionais';
 
 type QuestaoCadernoRaw = Omit<
   CadernoCompletoOficial['questoes'][number],
@@ -1662,12 +1661,12 @@ const CADERNOS_COMPLETOS_RAW: CadernoCompletoRaw[] = [
           { letra: 'E', texto: 'ERRADO' },
         ],
         gabaritoOficial: 'C',
-        explicacao: 'CERTO. Art. 112, V (40% para primário em crime hediondo sem morte) combinado com o § 1º alterado pela Lei nº 14.843/2024, que passou a exigir boa conduta carcerária e resultados do exame criminológico.',
-        conceitoChave: 'Art. 112, V e § 1º da LEP após Lei 14.843/2024',
+        explicacao: 'CERTO. Para fato praticado depois de 24 de março de 2026, o art. 112, V, da LEP exige 70% da pena do primário condenado por crime hediondo sem resultado morte (Lei nº 15.358/2026). Antes dessa data, eram 40%. O § 1º, com a redação da Lei nº 14.843/2024, exige ainda boa conduta carcerária e os resultados do exame criminológico.',
+        conceitoChave: 'Art. 112, V e § 1º, da LEP depois das Leis 14.843/2024 e 15.358/2026',
         padraoCobranca: 'Novidade legislativa de 2024 em Execução Penal',
         padraoErroExplorado: 'Achar que o exame criminológico continua facultativo (regra antiga).',
         armadilhaIdentificada: 'A Lei 14.843/24 alterou o § 1º do art. 112 para prever o exame criminológico.',
-        estrategiaResolucao: 'Primário hediondo sem morte = 40% + boa conduta + exame criminológico.',
+        estrategiaResolucao: 'Olhe a data do fato: hediondo sem morte, primário, é 70% para fatos depois de 24/3/2026 e 40% para os anteriores. Some boa conduta e exame criminológico.',
         nivelDificuldade: 'Médio',
         statusLegislacao: 'VIGENTE',
       },
@@ -1717,9 +1716,9 @@ const CADERNOS_BASE_NORMALIZADOS: CadernoCompletoOficial[] = CADERNOS_COMPLETOS_
   })
 );
 
-export const CADERNOS_COMPLETOS_DATA: CadernoCompletoOficial[] = completarCadernosNacionais([
+export const CADERNOS_COMPLETOS_DATA: CadernoCompletoOficial[] = [
   ...construirCadernosCompletosExpandidos(CADERNOS_BASE_NORMALIZADOS),
   ...CADERNOS_COMPLETOS_MILITARES,
   ...CADERNOS_COMPLETOS_SUTRAN_ENFERMAGEM,
-]);
+];
 

@@ -180,7 +180,7 @@ test('Módulos complementares atingem metas de expansão (Lei Seca, Jurisprudên
   const discursivasPcto = CASOS_DISCURSIVOS.filter((d) => d.concursoId === 'pcto-investigador');
   assert.ok(discursivasPcto.length >= 4, `Esperado >= 4 discursivas PC-TO, encontrado ${discursivasPcto.length}`);
 
-  assert.equal(CADERNOS_COMPLETOS_DATA.length, 149, `Esperado 149 cadernos completos, encontrado ${CADERNOS_COMPLETOS_DATA.length}`);
+  assert.equal(CADERNOS_COMPLETOS_DATA.length, 15, `Esperado 15 cadernos autorais, encontrado ${CADERNOS_COMPLETOS_DATA.length}`);
   for (const caderno of CADERNOS_COMPLETOS_DATA) {
     assert.ok(
       caderno.questoes.length >= 6,

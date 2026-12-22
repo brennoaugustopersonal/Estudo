@@ -262,7 +262,7 @@ export const TEORIA_EXPANSAO_PF_PRF: Record<string, TopicoTeoriaItem[]> = {
       titulo: 'Direitos Humanos & Geopolítica Aplicada à PRF (Fronteiras, Trabalho Escravo e Rodovias)',
       subtitulo: 'Arco Norte/Sul, Corredores Rodoviários (BR-010, BR-163, BR-116, BR-101), Art. 149 CP e Lei 13.344/16',
       artigosOuFundamentos: [
-        'Art. 144, § 2º CF/88: PRF destina-se ao patrulhamento ostensivo das rodovias federais (NÃO é polícia judiciária)',
+        'Art. 144, § 2º CF/88: PRF faz o policiamento ostensivo das rodovias, ferrovias e hidrovias federais, na redação da EC 142/2026 (NÃO é polícia judiciária)',
         'Geopolítica das Fronteiras PRF: 16.886 km de fronteiras terrestres (10 países sul-americanos), rotas do Arco Central/Norte e Tríplice Fronteira (PR)',
         'Trabalho Análogo ao de Escravo (Art. 149 CP): 4 núcleos alternativos (trabalhos forçados, jornada exaustiva, condições degradantes, restrição por dívida); competência da Justiça Federal (STF, RE 398.041 e RE 459.510)',
         'Tráfico de Pessoas (Lei nº 13.344/2016 e Art. 149-A CP): repressão em terminais e rodovias federais para fins de remoção de órgãos, trabalho escravo, servidão, adoção ilegal ou exploração sexual',
@@ -309,7 +309,7 @@ export const TEORIA_EXPANSAO_PF_PRF: Record<string, TopicoTeoriaItem[]> = {
             'Com 16.886 km de fronteiras terrestres limítrofes a 10 países sul-americanos (Arco Norte, Arco Central e Arco Sul), as rodovias federais brasileiras são artérias críticas tanto da logística econômica quanto da repressão ao crime organizado transnacional (contrabando, descaminho, tráfico de drogas e armas). Na classificação oficial do DNIT, o primeiro dígito da sigla BR define sua geometria: 0 = Radiais (partem de Brasília, ex.: BR-010 Belém-Brasília via Imperatriz/MA); 1 = Longitudinais (Norte-Sul, ex.: BR-101 litorânea, BR-116 e BR-163); 2 = Transversais (Leste-Oeste, ex.: BR-222 e BR-230 Transamazônica); 3 = Diagonais (ímpares NO-SE, pares NE-SO); e 4 = Ligação.',
           pontosChave: [
             'BR-010 (Radial) e BR-222 (Transversal) constituem os principais corredores federais monitorados na Região Tocantina/MA.',
-            'A PRF exerce patrulhamento ostensivo das rodovias federais (Art. 144, § 2º CF), não exercendo função de polícia judiciária.',
+            'A PRF exerce o policiamento ostensivo das rodovias, ferrovias e hidrovias federais (art. 144, § 2º, da CF), não exercendo função de polícia judiciária.',
           ],
         },
         {

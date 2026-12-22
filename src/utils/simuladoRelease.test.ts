@@ -4,8 +4,9 @@ import { CADERNOS_COMPLETOS_DATA } from '../data/cadernosLongosData';
 import { CONCURSOS_DATA } from '../data/concursos';
 import { CASOS_DISCURSIVOS_MILITARES } from '../data/discursivasMilitares';
 import { DIPLOMAS_LEI_SECA_MILITARES } from '../data/leiSecaMilitares';
-import { QUESTOES_DATA } from '../data/questoes';
+import { QUESTOES_DATA, QUESTOES_REPETIDAS } from '../data/questoes';
 import { criarFiltroPerfilProva, montarSimuladoAdaptativo } from './adaptiveSimulado';
+import { BANCO_PROVAS } from './bancoProvasTeste';
 import { calcularRaioXPosSimulado } from './simuladoQuestoesIntelligence';
 import { avaliarSimulado, calcularCorteProporcional, calcularResultadoSimulado } from './scoring';
 
@@ -108,7 +109,6 @@ test('PP-RS não usa inquérito militar como matéria do edital nem mistura banc
   const concurso = CONCURSOS_DATA.find(c => c.id === 'pp-rs')!;
   const params = { concurso, questoes: QUESTOES_DATA, tentativas: [], totalDesejado: 30 };
   const treino = montarSimuladoAdaptativo({ ...params, multibancas: true });
-  assert.match(treino.titulo, /multibancas/i);
   assert.ok(treino.questoes.every(q => q.disciplinaId !== 'dir-processual-penal'));
   const estrito = montarSimuladoAdaptativo(params);
   assert.ok(estrito.questoes.every(q => criarFiltroPerfilProva(concurso)(q) && q.disciplinaId !== 'dir-processual-penal'));
@@ -290,4 +290,37 @@ test('o Raio-X não sugere recuperação nem elogia uma entrega em branco', () =
   assert.deepEqual(raio.disciplinasCriticas, []);
   assert.match(raio.veredito, /branco/i);
   assert.equal(raio.tempoMedioErrosSeg, null);
+});
+
+test('simulado do edital traz provas oficiais antes do treino e varia os tópicos em todas as carreiras', () => {
+  const questoes = [...BANCO_PROVAS.questoes, ...QUESTOES_DATA];
+  let oficiais = 0;
+  for (const concurso of CONCURSOS_DATA) {
+    const simulado = montarSimuladoAdaptativo({ concurso, questoes, tentativas: [], totalDesejado: 40, multibancas: true });
+    assert.equal(simulado.aviso, null, concurso.id);
+    oficiais += simulado.questoes.filter(q => q.tipo === 'REAL').length;
+    assert.ok(new Set(simulado.questoes.map(q => q.topicoId)).size >= 15, `${concurso.id}: tópicos repetidos`);
+    const gabaritos = Object.values(Object.groupBy(simulado.questoes, q => q.gabaritoOficial)).map(g => g!.length);
+    assert.ok(Math.max(...gabaritos) <= 40 * (gabaritos.length === 2 ? 0.75 : 0.5), `${concurso.id}: gabarito viciado`);
+  }
+  assert.ok(oficiais / (40 * CONCURSOS_DATA.length) >= 0.8, `${oficiais} oficiais`);
+});
+
+test('simulado do edital segue a ordem das disciplinas e mantém juntas as questões do mesmo texto', () => {
+  const questoes = [...BANCO_PROVAS.questoes, ...QUESTOES_DATA];
+  const simulado = montarSimuladoAdaptativo({ concurso: pf, questoes, tentativas: [], totalDesejado: 120, multibancas: true });
+  const textos = simulado.questoes.map(q => q.textoBase).filter((t, i, lista) => t && t !== lista[i - 1]);
+  const portugues = simulado.questoes.map(q => q.disciplinaId === 'portugues');
+  assert.equal(portugues.lastIndexOf(true) - portugues.indexOf(true) + 1, portugues.filter(Boolean).length);
+  // Só um texto usado por disciplinas diferentes pode reaparecer.
+  assert.ok(textos.length - new Set(textos).size <= 1);
+});
+
+test('itens dos cadernos fixos antigos apontam para a questão nacional que os originou', () => {
+  const ids = new Set(QUESTOES_DATA.map(q => q.id));
+  const antigos = [...QUESTOES_REPETIDAS].filter(([id]) => id.startsWith('caderno-completo-'));
+  assert.ok(antigos.length > 882);
+  for (const [antigo, atual] of antigos) assert.ok(ids.has(atual), `${antigo} → ${atual}`);
+  assert.equal(QUESTOES_REPETIDAS.get('caderno-completo-prf-policial-q1'), 'nac-prf-ctb-01');
+  assert.equal(QUESTOES_REPETIDAS.get('caderno-completo-pmac-soldado-q1-v2'), 'nac-pm-14751-01-v2');
 });

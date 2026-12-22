@@ -60,18 +60,19 @@ export const TopBar: React.FC<TopBarProps> = ({
     { id: 'teoria', rotulo: 'Teoria' },
     { id: 'lei-seca', rotulo: 'Lei Seca' },
     { id: 'questoes', rotulo: 'Questões' },
+    { id: 'inventario', rotulo: 'Provas' },
     { id: 'simulado', rotulo: 'Simulados' },
     { id: 'cronograma', rotulo: 'Cronograma' },
   ];
 
   const secondaryNavItems: { id: typeof abaAtiva; rotulo: string }[] = [
-    { id: 'flashcards', rotulo: 'Flashcards Rápidos' },
-    { id: 'discursiva', rotulo: 'Discursiva & Corretor' },
-    { id: 'caderno-erros', rotulo: 'Caderno de Erros' },
-    { id: 'inventario', rotulo: 'Inventário de provas' },
-    { id: 'revisao', rotulo: 'Revisão SM-2' },
-    { id: 'jurisprudencia', rotulo: 'Súmulas & STF' },
-    { id: 'aulas', rotulo: 'Aulas & Leis' },
+    { id: 'flashcards', rotulo: 'Flashcards' },
+    { id: 'revisao', rotulo: 'Revisão espaçada' },
+    { id: 'caderno-erros', rotulo: 'Caderno de erros' },
+    { id: 'discursiva', rotulo: 'Discursivas' },
+    { id: 'jurisprudencia', rotulo: 'Súmulas e julgados' },
+    { id: 'bancas', rotulo: 'Como cada banca cobra' },
+    { id: 'aulas', rotulo: 'Aulas guiadas' },
   ];
 
   const secondaryActive = secondaryNavItems.find((item) => item.id === abaAtiva);

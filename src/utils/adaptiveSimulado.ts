@@ -228,6 +228,23 @@ export function criarFiltroPerfilProva(concurso: Concurso, apenasConcursoAlvo = 
   };
 }
 
+/** Disciplinas na sequência do edital e questões do mesmo texto juntas, como no caderno da banca. */
+function emOrdemDeProva(concurso: Concurso, questoes: Questao[], disciplinaPorQuestao: Map<string, string>): Questao[] {
+  const posicao = new Map(concurso.disciplinas.map((d, i) => [d.id, i]));
+  const primeiraDoTexto = new Map<string, number>();
+  questoes.forEach((q, i) => {
+    if (q.textoBase && !primeiraDoTexto.has(q.textoBase)) primeiraDoTexto.set(q.textoBase, i);
+  });
+  return questoes
+    .map((q, i) => ({
+      q,
+      disciplina: posicao.get(disciplinaPorQuestao.get(q.id)!)!,
+      grupo: q.textoBase ? primeiraDoTexto.get(q.textoBase)! : i,
+    }))
+    .sort((a, b) => a.disciplina - b.disciplina || a.grupo - b.grupo)
+    .map(({ q }) => q);
+}
+
 export function montarSimuladoAdaptativo({
   concurso,
   tentativas,
@@ -247,37 +264,49 @@ export function montarSimuladoAdaptativo({
   const disponiveis = grupos.disciplinaPorQuestao.size;
   const distribuicao = distribuirCotas(concurso, tentativas, grupos, Math.min(alvo, disponiveis));
 
-  const ordenarPrioridadeQuestao = (a: Questao, b: Questao): number => {
-    const aAlvo = a.concursoAlvo.includes(concurso.id) ? 0 : 1;
-    const bAlvo = b.concursoAlvo.includes(concurso.id) ? 0 : 1;
-    if (aAlvo !== bAlvo) return aAlvo - bAlvo;
-
-    const ta = ultimaTentativaPorQuestao.get(a.id);
-    const tb = ultimaTentativaPorQuestao.get(b.id);
-    const prioA = ta ? (ta.acertou ? 2 : 0) : 1; // 0 = errou por último, 1 = inédita, 2 = acertou
-    const prioB = tb ? (tb.acertou ? 2 : 0) : 1;
-    if (prioA !== prioB) return prioA - prioB;
-
-    // Dentro da mesma faixa, prioriza mais recente e depois id estável
-    if (b.ano !== a.ano) return b.ano - a.ano;
-    return a.id.localeCompare(b.id);
+  const bancasDoEdital = new Set([concurso.banca, ...concurso.banca.split('/')].map(normalizarNomeBanca));
+  const prioridade = (q: Questao): number => {
+    const alvo = q.concursoAlvo.includes(concurso.id) ? 0 : 1;
+    const ultima = ultimaTentativaPorQuestao.get(q.id);
+    const historico = ultima ? (ultima.acertou ? 2 : 0) : 1; // 0 = errou por último, 1 = inédita, 2 = acertou
+    // Prova do próprio cargo, prova da mesma banca, outra prova oficial, treino e, por fim, gabarito de lei já alterada.
+    const origem = q.tipo !== 'REAL' ? 3
+      : q.notaAdaptacao ? 4
+      : q.provaDoCargo?.includes(concurso.id) ? 0
+      : bancasDoEdital.has(normalizarNomeBanca(q.banca)) ? 1 : 2;
+    return alvo * 100 + historico * 10 + origem;
+  };
+  /** Dentro da mesma prioridade, alterna os tópicos, das questões mais recentes para as mais antigas. */
+  const ordenar = (itens: Questao[]): Questao[] => {
+    const vezes = new Map<string, number>();
+    return itens
+      .map((q) => ({ q, faixa: prioridade(q) }))
+      .sort((a, b) => a.faixa - b.faixa || b.q.ano - a.q.ano || a.q.id.localeCompare(b.q.id))
+      .map(({ q, faixa }) => {
+        const chave = `${faixa}|${q.topicoId}`;
+        const rodada = vezes.get(chave) ?? 0;
+        vezes.set(chave, rodada + 1);
+        return { q, faixa, rodada };
+      })
+      .sort((a, b) => a.faixa - b.faixa || a.rodada - b.rodada)
+      .map(({ q }) => q);
   };
 
   const escolhidas: Questao[] = [];
   const restantes: Questao[] = [];
 
   for (const dist of distribuicao) {
-    const itens = grupos.porDisciplina.get(dist.disciplinaId)!;
-    itens.sort(ordenarPrioridadeQuestao);
+    const itens = ordenar(grupos.porDisciplina.get(dist.disciplinaId)!);
     escolhidas.push(...itens.slice(0, dist.cotaQuestoes));
     restantes.push(...itens.slice(dist.cotaQuestoes));
   }
 
   // Completa até o total desejado se alguma disciplina do edital não tiver questões suficientes no banco
   if (escolhidas.length < alvo) {
-    restantes.sort(ordenarPrioridadeQuestao);
-    escolhidas.push(...restantes.slice(0, alvo - escolhidas.length));
+    escolhidas.push(...ordenar(restantes).slice(0, alvo - escolhidas.length));
   }
+
+  const questoesDaProva = emOrdemDeProva(concurso, escolhidas, grupos.disciplinaPorQuestao);
 
   // A prévia deve refletir a redistribuição das vagas quando uma matéria se esgota.
   for (const dist of distribuicao) {
@@ -300,15 +329,17 @@ export function montarSimuladoAdaptativo({
     ? concurso.regrasPontuacao.fatorPenalizacao
     : 0;
 
-  const duracaoMinutosSugerida = Math.max(20, Math.round(escolhidas.length * 3));
+  // Itens de certo ou errado pedem menos tempo que questões com quatro ou cinco alternativas.
+  const minutosPorItem = concurso.formatoProva.startsWith('Certo') ? 2 : 3;
+  const duracaoMinutosSugerida = Math.max(20, Math.round(escolhidas.length * minutosPorItem));
 
   return {
     aviso: escolhidas.length < alvo
-      ? `Banco insuficiente para este perfil. Disponíveis ${escolhidas.length} de ${alvo} itens solicitados.`
+      ? `Há ${escolhidas.length} de ${alvo} questões com essas condições.`
       : null,
-    questoes: escolhidas,
+    questoes: questoesDaProva,
     distribuicao,
-    titulo: `${multibancas ? 'Treino multibancas' : 'Simulado Adaptativo'} · ${concurso.sigla} (${escolhidas.length} itens)`,
+    titulo: `Simulado ${concurso.sigla} (${escolhidas.length} questões)`,
     resumo:
       top3.length > 0
         ? `Priorizou ${top3.join(', ')} · ${totalErrosPriorizados} revisão(ões) de erro e ${totalIneditas} inédita(s).`

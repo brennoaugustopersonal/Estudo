@@ -1,6 +1,5 @@
 import React, { useState, useEffect, useEffectEvent, useMemo, useCallback, useRef } from 'react';
 import { useApp } from '../context/AppContext';
-import { CONCURSOS_DATA } from '../data/concursos';
 import {
   avaliarSimulado,
   calcularCorteProporcional,
@@ -12,14 +11,14 @@ import {
   normalizarNomeBanca,
   obterGrupoProvaOrigem,
 } from '../utils/examClipper';
-import { criarFiltroPerfilProva, montarSimuladoAdaptativo } from '../utils/adaptiveSimulado';
+import { montarSimuladoAdaptativo } from '../utils/adaptiveSimulado';
 import { calcularRaioXPosSimulado } from '../utils/simuladoQuestoesIntelligence';
 import { resumirCartaoResposta } from '../utils/simuladoCartao';
 import { AlternativasCorrigidas, EnunciadoQuestao, ProcedenciaQuestao } from './QuestaoConteudo';
 import { QuestionExplanation } from './QuestionExplanation';
 import { RecortadorProvaPanel } from './RecortadorProvaPanel';
 import { CadernoLongoPlayer } from './CadernoLongoPlayer';
-import { Questao } from '../types';
+import type { Concurso, Questao } from '../types';
 import {
   Clock,
   CheckCircle2,
@@ -46,8 +45,10 @@ import {
 
 import { chaveAluno } from '../utils/studentStorage';
 
-const concursoPcto = CONCURSOS_DATA.find(c => c.id === 'pcto-investigador')!;
-const compativelPcto = criarFiltroPerfilProva(concursoPcto);
+const formatoDoEdital = (concurso: Concurso) =>
+  concurso.formatoProva.startsWith('Certo') ? 'CERTO_ERRADO' as const : 'MULTIPLA_ESCOLHA' as const;
+const penalidadeDoEdital = ({ regrasPontuacao }: Concurso) =>
+  regrasPontuacao.temPenalizacaoErro ? regrasPontuacao.fatorPenalizacao : 0;
 
 interface SimuladoSessionData {
   notaCorte?: number;
@@ -83,31 +84,46 @@ export const SimuladoView: React.FC = () => {
   } = useApp();
 
   // Abas do Estúdio de Provas
-  const [abaStudio, setAbaStudio] = useState<AbaStudio>('CADERNOS_LONGOS');
+  const [abaStudio, setAbaStudio] = useState<AbaStudio>('ESCOLHER');
   const [cadernoLongoInicialId, setCadernoLongoInicialId] = useState<string | null>(null);
-  const [totalAdaptativo, setTotalAdaptativo] = useState<number>(30);
-  const [concursoMultibancas, setConcursoMultibancas] = useState<string | null>(null);
-  const multibancas = concursoMultibancas === concursoAtivo.id;
+  const totalDoEdital = concursoAtivo.regrasPontuacao.totalQuestoes;
+  const opcoesTotal = [...[20, 30, 45, 60].filter((n) => n < totalDoEdital), totalDoEdital];
+  const [totalEscolhido, setTotalAdaptativo] = useState<number>(30);
+  const totalAdaptativo = opcoesTotal.includes(totalEscolhido) ? totalEscolhido : totalDoEdital;
+  const [concursoSoDaBanca, setConcursoSoDaBanca] = useState<string | null>(null);
+  const soDaBanca = concursoSoDaBanca === concursoAtivo.id;
 
   // Filtros do Montador (Escolher Prova & Banca)
   const [bancaSelecionada, setBancaSelecionada] = useState<string>('TODAS');
   const [provaSelecionada, setProvaSelecionada] = useState<string>('TODAS');
   const [anoSelecionado, setAnoSelecionado] = useState<string>('TODOS');
-  const [formatoSelecionado, setFormatoSelecionado] = useState<'TODOS' | 'MULTIPLA_ESCOLHA' | 'CERTO_ERRADO'>('TODOS');
+  const [formatoSelecionado, setFormatoSelecionado] =
+    useState<'TODOS' | 'MULTIPLA_ESCOLHA' | 'CERTO_ERRADO'>(() => formatoDoEdital(concursoAtivo));
+  const [soDoEdital, setSoDoEdital] = useState(true);
   const [disciplinasSelecionadas, setDisciplinasSelecionadas] = useState<string[]>([]);
   const [ordemQuestoes, setOrdemQuestoes] = useState<'ORIGINAL' | 'ALEATORIA'>('ORIGINAL');
   const [quantidadeMaxima, setQuantidadeMaxima] = useState<number>(15);
   const [idsExcluidosManualmente, setIdsExcluidosManualmente] = useState<string[]>([]);
   const [limitePreview, setLimitePreview] = useState<number>(40);
   const [bannerPreset, setBannerPreset] = useState<string | null>(null);
-  const [presetPcto, setPresetPcto] = useState(false);
-  const concursoMontador = presetPcto ? concursoPcto : concursoAtivo;
+
+  const [penalidadeMontador, setPenalidadeMontador] = useState<number>(() => penalidadeDoEdital(concursoAtivo));
+
+  // Trocar de concurso no meio da tela refaz os filtros para o novo edital.
+  const [concursoDosFiltros, setConcursoDosFiltros] = useState(concursoAtivo.id);
+  if (concursoDosFiltros !== concursoAtivo.id) {
+    setConcursoDosFiltros(concursoAtivo.id);
+    setBancaSelecionada('TODAS');
+    setProvaSelecionada('TODAS');
+    setAnoSelecionado('TODOS');
+    setFormatoSelecionado(formatoDoEdital(concursoAtivo));
+    setPenalidadeMontador(penalidadeDoEdital(concursoAtivo));
+    setDisciplinasSelecionadas([]);
+    setIdsExcluidosManualmente([]);
+  }
 
   // Configurações de execução
   const [duracaoMinutos, setDuracaoMinutos] = useState<number>(45);
-  const [penalidadeMontador, setPenalidadeMontador] = useState<number>(
-    concursoAtivo.regrasPontuacao.temPenalizacaoErro ? concursoAtivo.regrasPontuacao.fatorPenalizacao : 0
-  );
   const [fatorPenalidadeCustom, setFatorPenalidadeCustom] = useState(penalidadeMontador);
   const [modoCorrecao, setModoCorrecao] = useState<'AO_FINAL' | 'IMEDIATA'>('AO_FINAL');
 
@@ -135,27 +151,31 @@ export const SimuladoView: React.FC = () => {
   const [tempoGastoSegundos, setTempoGastoSegundos] = useState(0);
   const [filtroGabarito, setFiltroGabarito] = useState<'TODAS' | 'ERRADAS' | 'ACERTOS' | 'BRANCO'>('TODAS');
 
-  // Opções dinâmicas extraídas do banco completo (oficiais + recortes salvos)
+  const bancoMontador = useMemo(
+    () => (soDoEdital ? todasQuestoes.filter((q) => q.concursoAlvo.includes(concursoAtivo.id)) : todasQuestoes),
+    [todasQuestoes, soDoEdital, concursoAtivo.id]
+  );
+
   const opcoesBancas = useMemo(
-    () => Array.from(new Set(todasQuestoes.map((q) => normalizarNomeBanca(q.banca)))).sort(),
-    [todasQuestoes]
+    () => Array.from(new Set(bancoMontador.map((q) => normalizarNomeBanca(q.banca)))).sort(),
+    [bancoMontador]
   );
 
   const opcoesProvas = useMemo(() => {
     const base =
       bancaSelecionada === 'TODAS'
-        ? todasQuestoes
-        : todasQuestoes.filter((q) => normalizarNomeBanca(q.banca) === bancaSelecionada);
+        ? bancoMontador
+        : bancoMontador.filter((q) => normalizarNomeBanca(q.banca) === bancaSelecionada);
     return Array.from(new Set(base.map((q) => obterGrupoProvaOrigem(q)))).sort((a, b) => {
       const aCalib = a.startsWith('Caderno Calibrado');
       const bCalib = b.startsWith('Caderno Calibrado');
       if (aCalib !== bCalib) return aCalib ? 1 : -1;
       return a.localeCompare(b);
     });
-  }, [todasQuestoes, bancaSelecionada]);
+  }, [bancoMontador, bancaSelecionada]);
 
   const opcoesAnos = useMemo(() => {
-    const base = todasQuestoes.filter((q) => {
+    const base = bancoMontador.filter((q) => {
       if (bancaSelecionada !== 'TODAS' && normalizarNomeBanca(q.banca) !== bancaSelecionada) return false;
       if (
         provaSelecionada !== 'TODAS' &&
@@ -167,11 +187,11 @@ export const SimuladoView: React.FC = () => {
       return true;
     });
     return Array.from(new Set(base.map((q) => String(q.ano)))).sort((a, b) => Number(b) - Number(a));
-  }, [todasQuestoes, bancaSelecionada, provaSelecionada]);
+  }, [bancoMontador, bancaSelecionada, provaSelecionada]);
 
   const opcoesDisciplinas = useMemo(() => {
     const mapa = new Map<string, string>();
-    todasQuestoes.forEach((q) => {
+    bancoMontador.forEach((q) => {
       if (!mapa.has(q.disciplinaId)) {
         mapa.set(q.disciplinaId, q.disciplinaNome);
       }
@@ -179,12 +199,11 @@ export const SimuladoView: React.FC = () => {
     return Array.from(mapa.entries())
       .map(([id, nome]) => ({ id, nome }))
       .sort((a, b) => a.nome.localeCompare(b.nome));
-  }, [todasQuestoes]);
+  }, [bancoMontador]);
 
   // Lista base de questões que atendem aos filtros (antes do recorte manual por checkbox)
   const questoesDisponiveisNoFiltro = useMemo(() => {
-    const banco = presetPcto ? todasQuestoes.filter(compativelPcto) : todasQuestoes;
-    return filtrarQuestoesParaSimulado(banco, {
+    return filtrarQuestoesParaSimulado(bancoMontador, {
       banca: bancaSelecionada,
       provaOrigem: provaSelecionada,
       ano: anoSelecionado,
@@ -195,8 +214,7 @@ export const SimuladoView: React.FC = () => {
       ordem: 'ORIGINAL',
     });
   }, [
-    todasQuestoes,
-    presetPcto,
+    bancoMontador,
     bancaSelecionada,
     provaSelecionada,
     anoSelecionado,
@@ -254,7 +272,7 @@ export const SimuladoView: React.FC = () => {
       tentativas,
       questoes: todasQuestoes,
       totalDesejado: totalAdaptativo,
-      multibancas,
+      multibancas: !soDaBanca,
     });
     const { distribuicao } = simulado;
     const totalComErro = distribuicao.filter((d) => d.errosQtd > 0).length;
@@ -263,7 +281,10 @@ export const SimuladoView: React.FC = () => {
       top3: distribuicao.filter((d) => d.cotaQuestoes > 0).slice(0, 3),
       totalComErro,
     };
-  }, [concursoAtivo, tentativas, todasQuestoes, totalAdaptativo, multibancas]);
+  }, [concursoAtivo, tentativas, todasQuestoes, totalAdaptativo, soDaBanca]);
+  const oficiaisNoSimulado = previaAdaptativa.questoes.filter(
+    (q) => q.tipo === 'REAL' && !q.id.startsWith('recorte-')
+  ).length;
 
   const handleIniciarSimuladoAdaptativo = () => {
     if (!previaAdaptativa.questoes.length || bancoQuestoesCarregando) return;
@@ -277,7 +298,6 @@ export const SimuladoView: React.FC = () => {
   useEffect(() => {
     if (!simuladoPreset) return;
 
-    setPresetPcto(false);
     setSimuladoIniciado(false);
     setFinalizado(false);
     setIdsExcluidosManualmente([]);
@@ -308,6 +328,7 @@ export const SimuladoView: React.FC = () => {
     } else {
       setBancaSelecionada('TODAS');
     }
+    setSoDoEdital(false);
     setProvaSelecionada(simuladoPreset.provaOrigem || 'TODAS');
     setAnoSelecionado(simuladoPreset.ano || 'TODOS');
     setFormatoSelecionado(simuladoPreset.formato || 'TODOS');
@@ -488,11 +509,11 @@ export const SimuladoView: React.FC = () => {
     if (questoesProntasParaIniciar.length === 0) return;
     const titulo =
       bannerPreset ||
-      `${bancaSelecionada === 'TODAS' ? 'Multibancas' : bancaSelecionada} · ${
-        provaSelecionada === 'TODAS' ? 'Caderno Personalizado' : provaSelecionada
+      `${bancaSelecionada === 'TODAS' ? 'Todas as bancas' : bancaSelecionada} · ${
+        provaSelecionada === 'TODAS' ? 'Simulado personalizado' : provaSelecionada
       }`;
     iniciarSessaoComQuestoes(questoesProntasParaIniciar, titulo, {
-      corte: calcularCorteProporcional(questoesProntasParaIniciar.length, concursoMontador.regrasPontuacao),
+      corte: calcularCorteProporcional(questoesProntasParaIniciar.length, concursoAtivo.regrasPontuacao),
     });
   };
 
@@ -569,8 +590,6 @@ export const SimuladoView: React.FC = () => {
       <div className="border-b border-slate-200 pb-4 flex flex-wrap items-end justify-between gap-3">
         <div>
           <div className="flex items-center gap-2 text-xs text-slate-500 mb-1">
-            <span>Estúdio de Simulados Interativos</span>
-            <span aria-hidden="true">·</span>
             <span>{todasQuestoes.length.toLocaleString('pt-BR')} questões disponíveis no banco</span>
             {simuladoIniciado && tituloSimuladoAtivo && (
               <>
@@ -581,10 +600,10 @@ export const SimuladoView: React.FC = () => {
           </div>
           <h1 className="text-2xl font-bold tracking-tight text-slate-900">
             {simuladoIniciado
-              ? 'Sala de Prova Interativa'
+              ? 'Sala de prova'
               : finalizado
               ? 'Boletim e gabarito do simulado'
-              : 'Escolher Prova, Banca & Recortar Caderno Original'}
+              : 'Simulados'}
           </h1>
         </div>
 
@@ -594,85 +613,14 @@ export const SimuladoView: React.FC = () => {
             onClick={handleVoltarAoEstudio}
             className="px-3.5 py-2 text-xs font-semibold text-slate-700 bg-white hover:bg-slate-100 border border-slate-200 rounded-lg transition-colors cursor-pointer"
           >
-            Voltar ao Estúdio de Provas
+            Voltar aos simulados
           </button>
         )}
       </div>
 
       {!simuladoIniciado && !finalizado ? (
-        /* ESTÚDIO PRÉ-SIMULADO (4 ABAS) */
+        /* Antes da prova */
         <div className="space-y-6">
-          {/* Barra de Abas */}
-          <div
-            role="tablist"
-            aria-label="Modos de criação de simulado"
-            className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2 p-1.5 bg-slate-100 border border-slate-200 rounded-xl"
-          >
-            <button
-              type="button"
-              role="tab"
-              aria-selected={abaStudio === 'CADERNOS_LONGOS'}
-              onClick={() => {
-                setCadernoLongoInicialId(null);
-                setAbaStudio('CADERNOS_LONGOS');
-              }}
-              className={`px-3.5 py-2.5 rounded-lg text-xs font-semibold transition-all flex items-center justify-center gap-2 cursor-pointer ${
-                abaStudio === 'CADERNOS_LONGOS'
-                  ? 'bg-slate-900 text-white shadow-xs'
-                  : 'text-slate-600 hover:text-slate-900 hover:bg-white/60'
-              }`}
-            >
-              <BookOpenText className="w-3.5 h-3.5 shrink-0" />
-              <span>1. Cadernos Longos ({CONCURSOS_DATA.length} Carreiras)</span>
-            </button>
-
-            <button
-              type="button"
-              role="tab"
-              aria-selected={abaStudio === 'ESCOLHER'}
-              onClick={() => setAbaStudio('ESCOLHER')}
-              className={`px-3.5 py-2.5 rounded-lg text-xs font-semibold transition-all flex items-center justify-center gap-2 cursor-pointer ${
-                abaStudio === 'ESCOLHER'
-                  ? 'bg-slate-900 text-white shadow-xs'
-                  : 'text-slate-600 hover:text-slate-900 hover:bg-white/60'
-              }`}
-            >
-              <SlidersHorizontal className="w-3.5 h-3.5 shrink-0" />
-              <span>2. Escolher Prova & Banca</span>
-            </button>
-
-            <button
-              type="button"
-              role="tab"
-              aria-selected={abaStudio === 'PESQUISAR'}
-              onClick={() => setAbaStudio('PESQUISAR')}
-              className={`px-3.5 py-2.5 rounded-lg text-xs font-semibold transition-all flex items-center justify-center gap-2 cursor-pointer ${
-                abaStudio === 'PESQUISAR'
-                  ? 'bg-slate-900 text-white shadow-xs'
-                  : 'text-slate-600 hover:text-slate-900 hover:bg-white/60'
-              }`}
-            >
-              <Search className="w-3.5 h-3.5 shrink-0" />
-              <span>3. Pesquisar na Web & Recortar</span>
-            </button>
-
-            <button
-              type="button"
-              role="tab"
-              aria-selected={abaStudio === 'COLAR'}
-              onClick={() => setAbaStudio('COLAR')}
-              className={`px-3.5 py-2.5 rounded-lg text-xs font-semibold transition-all flex items-center justify-center gap-2 cursor-pointer ${
-                abaStudio === 'COLAR'
-                  ? 'bg-slate-900 text-white shadow-xs'
-                  : 'text-slate-600 hover:text-slate-900 hover:bg-white/60'
-              }`}
-            >
-              <Scissors className="w-3.5 h-3.5 shrink-0" />
-              <span>4. Colar & Recortar Caderno</span>
-            </button>
-          </div>
-
-          {/* Card Compacto de Simulado Adaptativo (1 clique) */}
           <div className="bg-white border border-slate-200 rounded-xl p-4 sm:p-5 shadow-xs flex flex-col lg:flex-row lg:items-center justify-between gap-4">
             <div className="space-y-1.5 min-w-0">
               <div className="flex items-center gap-2">
@@ -680,33 +628,36 @@ export const SimuladoView: React.FC = () => {
                   <Target className="w-4 h-4" />
                 </span>
                 <h2 className="text-sm font-bold text-slate-900">
-                  Simulado Adaptativo · {concursoAtivo.sigla}
+                  Simulado {concursoAtivo.sigla}: {concursoAtivo.cargo}
                 </h2>
-                <span className="text-[11px] font-medium text-indigo-700 bg-indigo-50 border border-indigo-200 px-2 py-0.5 rounded">
-                  Pesos + Erros
-                </span>
               </div>
               <p className="text-xs text-slate-600">
-                Treino por peso das disciplinas e histórico de erros
+                Na proporção das disciplinas do edital, com as provas oficiais primeiro.
                 {previaAdaptativa.totalComErro > 0
-                  ? ` (${previaAdaptativa.totalComErro} matéria(s) reforçada(s) por erros recentes).`
-                  : ' (priorizando questões inéditas do seu edital).'}
+                  ? ` ${previaAdaptativa.totalComErro === 1 ? 'Uma matéria ganhou' : `${previaAdaptativa.totalComErro} matérias ganharam`} mais itens por causa dos seus erros.`
+                  : ' Conforme você responde, as matérias em que mais erra ganham espaço.'}
               </p>
               <label className="flex min-h-11 items-center gap-2 text-sm font-medium cursor-pointer">
                 <input
                   type="checkbox"
                   className="size-5 shrink-0 accent-indigo-700 focus-visible:ring-2 focus-visible:ring-indigo-500"
-                  checked={multibancas}
-                  onChange={e => setConcursoMultibancas(e.target.checked ? concursoAtivo.id : null)}
+                  checked={soDaBanca}
+                  onChange={e => setConcursoSoDaBanca(e.target.checked ? concursoAtivo.id : null)}
                 />
-                Incluir outras bancas mantendo as matérias e o formato
+                Usar só questões da banca {concursoAtivo.banca}
               </label>
               <p aria-live="polite" className="text-xs text-slate-700">
-                {multibancas ? 'Treino multibancas' : concursoAtivo.banca} · {concursoAtivo.formatoProva}
-                {previaAdaptativa.questoes.length > 0 && (
-                  <> · {previaAdaptativa.duracaoMinutosSugerida} min · 1 ponto por acerto
-                    {' '}· desconto por erro de {previaAdaptativa.fatorPenalidadeSugerido} pt
-                    {' '}· corte {calcularCorteProporcional(previaAdaptativa.questoes.length, concursoAtivo.regrasPontuacao)} pts</>
+                {previaAdaptativa.questoes.length > 0 && !bancoQuestoesCarregando && (
+                  <>
+                    <strong className="font-semibold">
+                      {oficiaisNoSimulado} de {previaAdaptativa.questoes.length} questões são de provas oficiais
+                    </strong>
+                    {' '}· {previaAdaptativa.duracaoMinutosSugerida} min ·{' '}
+                    {previaAdaptativa.fatorPenalidadeSugerido > 0
+                      ? `cada erro desconta ${previaAdaptativa.fatorPenalidadeSugerido.toLocaleString('pt-BR')} ponto`
+                      : 'erro não desconta ponto'}
+                    {' '}· corte de {calcularCorteProporcional(previaAdaptativa.questoes.length, concursoAtivo.regrasPontuacao)} pontos
+                  </>
                 )}
               </p>
               {previaAdaptativa.aviso && !bancoQuestoesCarregando && (
@@ -716,14 +667,14 @@ export const SimuladoView: React.FC = () => {
               )}
               {previaAdaptativa.top3.length > 0 && (
                 <div className="flex flex-wrap items-center gap-2 pt-0.5 text-[11px] text-slate-700">
-                  <span className="text-slate-400 font-medium">Top prioridades:</span>
+                  <span className="text-slate-600 font-medium">Mais itens em:</span>
                   {previaAdaptativa.top3.map((d) => (
                     <span
                       key={d.disciplinaId}
                       className="px-2 py-0.5 rounded bg-slate-100 border border-slate-200 font-medium"
                     >
-                      {d.nome}: {d.cotaQuestoes} itens
-                      {d.errosQtd > 0 ? ` · ${Math.round(d.taxaErro * 100)}% erro` : ''}
+                      {d.nome}: {d.cotaQuestoes}
+                      {d.errosQtd > 0 ? ` (você erra ${Math.round(d.taxaErro * 100)}%)` : ''}
                     </span>
                   ))}
                 </div>
@@ -731,8 +682,8 @@ export const SimuladoView: React.FC = () => {
             </div>
 
             <div className="flex flex-wrap items-center gap-2 shrink-0">
-              <div className="inline-flex rounded-lg border border-slate-200 bg-slate-50 p-0.5" role="group" aria-label="Quantidade de itens no simulado adaptativo">
-                {[20, 30, 45, 60].map((qtd) => (
+              <div className="inline-flex rounded-lg border border-slate-200 bg-slate-50 p-0.5" role="group" aria-label="Quantidade de questões do simulado">
+                {opcoesTotal.map((qtd) => (
                   <button
                     key={qtd}
                     type="button"
@@ -744,7 +695,7 @@ export const SimuladoView: React.FC = () => {
                         : 'text-slate-600 hover:text-slate-900'
                     }`}
                   >
-                    {qtd}
+                    {qtd === totalDoEdital ? `Completo (${qtd})` : qtd}
                   </button>
                 ))}
               </div>
@@ -757,9 +708,75 @@ export const SimuladoView: React.FC = () => {
                 <Sparkles className="w-3.5 h-3.5" />
                 <span>{bancoQuestoesCarregando ? 'Carregando banco' : previaAdaptativa.aviso
                   ? previaAdaptativa.questoes.length ? `Iniciar com ${previaAdaptativa.questoes.length} itens` : 'Sem itens compatíveis'
-                  : multibancas ? 'Iniciar treino multibancas' : 'Iniciar Adaptativo'}</span>
+                  : 'Começar simulado'}</span>
               </button>
             </div>
+          </div>
+
+          <div
+            role="tablist"
+            aria-label="Outras formas de montar um simulado"
+            className="grid grid-cols-2 lg:grid-cols-4 gap-2 p-1.5 bg-slate-100 border border-slate-200 rounded-xl"
+          >
+            <button
+              type="button"
+              role="tab"
+              aria-selected={abaStudio === 'ESCOLHER'}
+              onClick={() => setAbaStudio('ESCOLHER')}
+              className={`min-h-11 px-3.5 py-2.5 rounded-lg text-xs font-semibold transition-colors flex items-center justify-center gap-2 cursor-pointer ${
+                abaStudio === 'ESCOLHER'
+                  ? 'bg-slate-900 text-white shadow-xs'
+                  : 'text-slate-600 hover:text-slate-900 hover:bg-white/60'
+              }`}
+            >
+              <SlidersHorizontal className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+              <span>Montar com filtros</span>
+            </button>
+            <button
+              type="button"
+              role="tab"
+              aria-selected={abaStudio === 'CADERNOS_LONGOS'}
+              onClick={() => {
+                setCadernoLongoInicialId(null);
+                setAbaStudio('CADERNOS_LONGOS');
+              }}
+              className={`min-h-11 px-3.5 py-2.5 rounded-lg text-xs font-semibold transition-colors flex items-center justify-center gap-2 cursor-pointer ${
+                abaStudio === 'CADERNOS_LONGOS'
+                  ? 'bg-slate-900 text-white shadow-xs'
+                  : 'text-slate-600 hover:text-slate-900 hover:bg-white/60'
+              }`}
+            >
+              <BookOpenText className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+              <span>Casos com texto longo</span>
+            </button>
+            <button
+              type="button"
+              role="tab"
+              aria-selected={abaStudio === 'PESQUISAR'}
+              onClick={() => setAbaStudio('PESQUISAR')}
+              className={`min-h-11 px-3.5 py-2.5 rounded-lg text-xs font-semibold transition-colors flex items-center justify-center gap-2 cursor-pointer ${
+                abaStudio === 'PESQUISAR'
+                  ? 'bg-slate-900 text-white shadow-xs'
+                  : 'text-slate-600 hover:text-slate-900 hover:bg-white/60'
+              }`}
+            >
+              <Search className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+              <span>Buscar prova na web</span>
+            </button>
+            <button
+              type="button"
+              role="tab"
+              aria-selected={abaStudio === 'COLAR'}
+              onClick={() => setAbaStudio('COLAR')}
+              className={`min-h-11 px-3.5 py-2.5 rounded-lg text-xs font-semibold transition-colors flex items-center justify-center gap-2 cursor-pointer ${
+                abaStudio === 'COLAR'
+                  ? 'bg-slate-900 text-white shadow-xs'
+                  : 'text-slate-600 hover:text-slate-900 hover:bg-white/60'
+              }`}
+            >
+              <Scissors className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+              <span>Colar um caderno</span>
+            </button>
           </div>
 
           {abaStudio === 'CADERNOS_LONGOS' && (
@@ -782,11 +799,10 @@ export const SimuladoView: React.FC = () => {
                       type="button"
                       onClick={() => {
                         setBannerPreset(null);
-                        setPresetPcto(false);
                         setBancaSelecionada('TODAS');
                         setProvaSelecionada('TODAS');
                         setAnoSelecionado('TODOS');
-                        setFormatoSelecionado('TODOS');
+                        setFormatoSelecionado(formatoDoEdital(concursoAtivo));
                       }}
                       aria-label="Limpar prova pré-selecionada"
                       className="p-1 text-slate-300 hover:text-white rounded cursor-pointer"
@@ -804,7 +820,7 @@ export const SimuladoView: React.FC = () => {
                         Filtros do caderno
                       </h2>
                       <p className="text-xs text-slate-500">
-                        Monte um simulado exato por banca examinadora, prova aplicada, ano, formato e disciplinas.
+                        Escolha banca, prova, ano, formato e disciplinas.
                       </p>
                     </div>
                     <button
@@ -813,11 +829,10 @@ export const SimuladoView: React.FC = () => {
                         setBancaSelecionada('TODAS');
                         setProvaSelecionada('TODAS');
                         setAnoSelecionado('TODOS');
-                        setFormatoSelecionado('TODOS');
+                        setFormatoSelecionado(formatoDoEdital(concursoAtivo));
                         setDisciplinasSelecionadas([]);
                         setIdsExcluidosManualmente([]);
                         setBannerPreset(null);
-                        setPresetPcto(false);
                       }}
                       className="text-xs font-medium text-slate-500 hover:text-slate-900 hover:underline cursor-pointer"
                     >
@@ -835,8 +850,7 @@ export const SimuladoView: React.FC = () => {
                         value={bancaSelecionada}
                         onChange={(e) => {
                           setBancaSelecionada(e.target.value);
-                          setPresetPcto(false);
-                          setBannerPreset(null);
+                            setBannerPreset(null);
                           setProvaSelecionada('TODAS');
                           setAnoSelecionado('TODOS');
                           setIdsExcluidosManualmente([]);
@@ -912,8 +926,7 @@ export const SimuladoView: React.FC = () => {
                         onChange={(e) => {
                           const formato = e.target.value as typeof formatoSelecionado;
                           setFormatoSelecionado(formato);
-                          setPresetPcto(false);
-                          setBannerPreset(null);
+                            setBannerPreset(null);
                           if (formato === 'MULTIPLA_ESCOLHA') setPenalidadeMontador(0);
                           if (formato === 'CERTO_ERRADO') setPenalidadeMontador(1);
                         }}
@@ -925,6 +938,23 @@ export const SimuladoView: React.FC = () => {
                       </select>
                     </div>
                   </div>
+
+                  <label className="flex min-h-11 items-center gap-2 text-sm font-medium text-slate-800 cursor-pointer">
+                    <input
+                      type="checkbox"
+                      className="size-5 shrink-0 accent-indigo-700 focus-visible:ring-2 focus-visible:ring-indigo-500"
+                      checked={soDoEdital}
+                      onChange={(e) => {
+                        setSoDoEdital(e.target.checked);
+                        setBancaSelecionada('TODAS');
+                        setProvaSelecionada('TODAS');
+                        setAnoSelecionado('TODOS');
+                        setDisciplinasSelecionadas([]);
+                        setIdsExcluidosManualmente([]);
+                      }}
+                    />
+                    Só matérias do meu edital ({concursoAtivo.sigla})
+                  </label>
 
                   {/* Filtro Interativo por Disciplinas */}
                   <div className="space-y-2 pt-1">
@@ -1070,7 +1100,7 @@ export const SimuladoView: React.FC = () => {
                         {questoesProntasParaIniciar.length}
                       </span>
                       <span className="text-xs text-slate-500">
-                        questões · corte {calcularCorteProporcional(questoesProntasParaIniciar.length, concursoMontador.regrasPontuacao)} pts ({concursoMontador.sigla})
+                        questões · corte {calcularCorteProporcional(questoesProntasParaIniciar.length, concursoAtivo.regrasPontuacao)} pontos
                       </span>
                     </div>
                   </div>
@@ -1078,9 +1108,9 @@ export const SimuladoView: React.FC = () => {
                   <div className="space-y-3.5 text-xs">
                     <div className="space-y-1.5">
                       <span className="font-semibold text-slate-700 block">
-                        Presets Rápidos de Prova
+                        Atalhos
                       </span>
-                      <div className="grid grid-cols-2 gap-1.5">
+                      <div className="grid grid-cols-3 gap-1.5">
                         <button
                           type="button"
                           onClick={() => {
@@ -1088,7 +1118,6 @@ export const SimuladoView: React.FC = () => {
                             setDuracaoMinutos(90);
                             setOrdemQuestoes('ALEATORIA');
                             setIdsExcluidosManualmente([]);
-                            setBannerPreset('Preset aplicado: 30 questões · 1h30 de prova.');
                           }}
                           className={`px-2 py-1.5 rounded-lg border text-[11px] font-medium transition-colors cursor-pointer ${
                             quantidadeMaxima === 30 && duracaoMinutos === 90
@@ -1105,7 +1134,6 @@ export const SimuladoView: React.FC = () => {
                             setDuracaoMinutos(135);
                             setOrdemQuestoes('ALEATORIA');
                             setIdsExcluidosManualmente([]);
-                            setBannerPreset('Preset aplicado: 45 questões · 2h15 de prova.');
                           }}
                           className={`px-2 py-1.5 rounded-lg border text-[11px] font-medium transition-colors cursor-pointer ${
                             quantidadeMaxima === 45 && duracaoMinutos === 135
@@ -1122,7 +1150,6 @@ export const SimuladoView: React.FC = () => {
                             setDuracaoMinutos(180);
                             setOrdemQuestoes('ALEATORIA');
                             setIdsExcluidosManualmente([]);
-                            setBannerPreset('Preset aplicado: 60 questões · 3h00 de prova.');
                           }}
                           className={`px-2 py-1.5 rounded-lg border text-[11px] font-medium transition-colors cursor-pointer ${
                             quantidadeMaxima === 60 && duracaoMinutos === 180
@@ -1132,39 +1159,7 @@ export const SimuladoView: React.FC = () => {
                         >
                           60 itens (3h00)
                         </button>
-                        <button
-                          type="button"
-                          onClick={() => {
-                            setBancaSelecionada('CEBRASPE / CESPE');
-                            setPresetPcto(true);
-                            setProvaSelecionada('TODAS');
-                            setAnoSelecionado('TODOS');
-                            setFormatoSelecionado('MULTIPLA_ESCOLHA');
-                            setDisciplinasSelecionadas([]);
-                            setQuantidadeMaxima(80);
-                            setDuracaoMinutos(270);
-                            setPenalidadeMontador(0);
-                            setOrdemQuestoes('ALEATORIA');
-                            setIdsExcluidosManualmente([]);
-                            setBannerPreset(
-                              'Treino PC-TO 2027 · A–E CEBRASPE'
-                            );
-                          }}
-                          className={`px-2 py-1.5 rounded-lg border text-[11px] font-semibold transition-colors cursor-pointer ${
-                            presetPcto && quantidadeMaxima === 80 &&
-                            duracaoMinutos === 270 &&
-                            penalidadeMontador === 0 &&
-                            formatoSelecionado === 'MULTIPLA_ESCOLHA'
-                              ? 'border-blue-700 bg-blue-700 text-white'
-                              : 'border-blue-200 text-blue-800 hover:border-blue-400 bg-blue-50'
-                          }`}
-                        >
-                          80 itens PC-TO
-                        </button>
                       </div>
-                      <p className="text-[10px] text-slate-500 leading-snug">
-                        PC-TO: 80 itens A–E CEBRASPE · 4h30 · sem desconto por erro · corte 40 pts.
-                      </p>
                     </div>
 
                     <div className="space-y-1">
@@ -1177,16 +1172,16 @@ export const SimuladoView: React.FC = () => {
                         onChange={(e) => setQuantidadeMaxima(Number(e.target.value))}
                         className="w-full px-3 py-2 rounded-lg border border-slate-300 bg-white text-slate-900"
                       >
-                        <option value={5}>Até 5 questões (Sprint)</option>
+                        <option value={5}>Até 5 questões</option>
                         <option value={10}>Até 10 questões</option>
                         <option value={15}>Até 15 questões</option>
                         <option value={25}>Até 25 questões</option>
-                        <option value={30}>Até 30 questões (Bloco Rápido)</option>
-                        <option value={45}>Até 45 questões (Simulado Médio)</option>
-                        <option value={50}>Até 50 questões (Caderno Padrão)</option>
-                        <option value={60}>Até 60 questões (Simulado Estendido)</option>
-                        <option value={80}>Até 80 questões (PC-TO / PC / PM / PP)</option>
-                        <option value={120}>Até 120 questões (Maratona PF / CESPE)</option>
+                        <option value={30}>Até 30 questões</option>
+                        <option value={45}>Até 45 questões</option>
+                        <option value={50}>Até 50 questões</option>
+                        <option value={60}>Até 60 questões</option>
+                        <option value={80}>Até 80 questões</option>
+                        <option value={120}>Até 120 questões</option>
                       </select>
                     </div>
 
@@ -1200,8 +1195,8 @@ export const SimuladoView: React.FC = () => {
                         onChange={(e) => setOrdemQuestoes(e.target.value as 'ORIGINAL' | 'ALEATORIA')}
                         className="w-full px-3 py-2 rounded-lg border border-slate-300 bg-white text-slate-900"
                       >
-                        <option value="ORIGINAL">Ordem Original do Caderno (Q#)</option>
-                        <option value="ALEATORIA">Ordem Embaralhada</option>
+                        <option value="ORIGINAL">Provas do meu cargo primeiro</option>
+                        <option value="ALEATORIA">Embaralhada</option>
                       </select>
                     </div>
 
@@ -1215,15 +1210,15 @@ export const SimuladoView: React.FC = () => {
                         onChange={(e) => setDuracaoMinutos(Number(e.target.value))}
                         className="w-full px-3 py-2 rounded-lg border border-slate-300 bg-white text-slate-900"
                       >
-                        <option value={15}>15 minutos (Treino Relâmpago)</option>
-                        <option value={30}>30 minutos (Simulado Rápido)</option>
-                        <option value={45}>45 minutos (Recomendado)</option>
-                        <option value={60}>60 minutos (Ritmo de Prova)</option>
-                        <option value={90}>90 minutos (30 itens)</option>
-                        <option value={120}>120 minutos (Maratona)</option>
-                        <option value={135}>135 minutos (2h15 · 45 itens)</option>
-                        <option value={180}>180 minutos (3h00 · 60 itens)</option>
-                        <option value={270}>270 minutos (4h30 · Prova PC-TO)</option>
+                        <option value={15}>15 minutos</option>
+                        <option value={30}>30 minutos</option>
+                        <option value={45}>45 minutos</option>
+                        <option value={60}>1 hora</option>
+                        <option value={90}>1h30</option>
+                        <option value={120}>2 horas</option>
+                        <option value={135}>2h15</option>
+                        <option value={180}>3 horas</option>
+                        <option value={270}>4h30</option>
                       </select>
                     </div>
 
@@ -1237,9 +1232,9 @@ export const SimuladoView: React.FC = () => {
                         onChange={(e) => setPenalidadeMontador(Number(e.target.value))}
                         className="w-full px-3 py-2 rounded-lg border border-slate-300 bg-white text-slate-900"
                       >
-                        <option value={1}>CEBRASPE Certo/Errado (1 Erro anula 1 Acerto)</option>
-                        <option value={0.5}>Moderada (2 Erros anulam 1 Acerto)</option>
-                        <option value={0}>Sem Penalidade (PC-TO / FSADU / FGV)</option>
+                        <option value={1}>Um erro anula um acerto (Cebraspe)</option>
+                        <option value={0.5}>Dois erros anulam um acerto</option>
+                        <option value={0}>Sem desconto por erro</option>
                       </select>
                     </div>
 

@@ -548,7 +548,7 @@ export const QUESTOES_EXPANSAO_CARREIRAS_1: Questao[] = [
     topicoId: 'lep-progressao-remicao-saida',
     topicoNome: 'Progressão (Art. 112) e Remição (Art. 126 LEP)',
     enunciado:
-      'Um condenado primário por crime hediondo sem resultado morte cumpre pena de 10 anos em regime fechado e trabalhou regularmente durante 120 dias na unidade prisional, vindo posteriormente a cometer falta grave regularmente apurada em PAD. À luz dos arts. 112, 126 e 127 da LEP, o percentual mínimo para progressão de regime, os dias remidos pelo trabalho e o limite máximo que o juiz poderá revogar da remição são, respectivamente:',
+      'Um condenado primário por crime hediondo sem resultado morte, praticado em junho de 2025, cumpre pena de 10 anos em regime fechado e trabalhou regularmente durante 120 dias na unidade prisional, vindo posteriormente a cometer falta grave regularmente apurada em PAD. À luz dos arts. 112, 126 e 127 da LEP, o percentual mínimo para progressão de regime, os dias remidos pelo trabalho e o limite máximo que o juiz poderá revogar da remição são, respectivamente:',
     alternativas: [
       { letra: 'A', texto: '40% da pena; 40 dias remidos; revogação de até 1/3 do tempo remido.' },
       { letra: 'B', texto: '50% da pena; 30 dias remidos; perda integral (100%) dos dias remidos.' },
@@ -558,7 +558,7 @@ export const QUESTOES_EXPANSAO_CARREIRAS_1: Questao[] = [
     ],
     gabaritoOficial: 'A',
     explicacao:
-      'Art. 112, V da LEP: hediondo primário sem resultado morte = 40% da pena. Art. 126, § 1º, II: 1 dia de pena a cada 3 dias de trabalho -> 120 ÷ 3 = 40 dias remidos. Art. 127: em caso de falta grave, o juiz poderá revogar ATÉ 1/3 do tempo remido.',
+      'O fato é de 2025, anterior à Lei nº 15.358/2026: vale o percentual da época, de 40% para o primário em crime hediondo sem resultado morte (para fatos posteriores a 24/3/2026, são 70%). Art. 126, § 1º, II: 1 dia de pena a cada 3 dias de trabalho -> 120 ÷ 3 = 40 dias remidos. Art. 127: em caso de falta grave, o juiz poderá revogar ATÉ 1/3 do tempo remido.',
     justificativaAlternativas: {
       A: 'CORRETA. 40% (hediondo primário s/ morte), 120/3 = 40 dias remidos e limite de perda de até 1/3.',
       B: 'INCORRETA. 50% exige resultado morte (ou comando de ORCRIM), e o art. 127 limita perda a 1/3.',
@@ -566,11 +566,11 @@ export const QUESTOES_EXPANSAO_CARREIRAS_1: Questao[] = [
       D: 'INCORRETA. A proporção do trabalho é 3:1 (120/3 = 40), e não 2:1.',
       E: 'INCORRETA. 60% é hediondo reincidente sem morte, e a Súmula Vinculante 9 / Art. 127 permitem revogação de até 1/3.',
     },
-    conceitoChave: 'Hediondo primário s/ morte = 40%; Remição trabalho = 3:1; Falta grave revoga até 1/3.',
+    conceitoChave: 'Hediondo primário s/ morte = 40% (fato até 24/3/2026) ou 70% (depois); Remição trabalho = 3:1; Falta grave revoga até 1/3.',
     padraoCobranca: 'Aplicação numérica conjunta dos arts. 112, 126 e 127 da LEP.',
     padraoErroExplorado: 'Confundir 40% com 50% ou achar que falta grave zera 100% da remição.',
     armadilhaIdentificada: 'Misturar percentuais de crime comum, hediondo com morte e reincidência.',
-    estrategiaResolucao: 'Hediondo s/ morte: 40% (primário) / 60% (reincidente). Trabalho: divide por 3. Perda: máx. 1/3.',
+    estrategiaResolucao: 'Confira a data do fato. Hediondo s/ morte até 24/3/2026: 40% (primário) / 60% (reincidente); depois: 70% / 80%. Trabalho: divide por 3. Perda: máx. 1/3.',
     nivelDificuldade: 'Médio',
     statusLegislacao: 'VIGENTE',
     fonteOficialUrl: 'https://www.planalto.gov.br/ccivil_03/leis/l7210.htm',

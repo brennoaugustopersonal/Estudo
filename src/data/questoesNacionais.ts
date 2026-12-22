@@ -351,15 +351,15 @@ export const QUESTOES_NACIONAIS: Questao[] = [
     topicoId: 'prf-competencia-art144',
     topicoNome: 'Competência Constitucional da PRF (Art. 144, §2º)',
     enunciado:
-      'A Polícia Rodoviária Federal, órgão permanente organizado e mantido pela União e estruturado em carreira, destina-se, na forma da lei, ao patrulhamento ostensivo das rodovias federais, podendo exercer funções exclusivas de polícia judiciária da União na apuração de infrações penais contra a ordem política.',
+      'A Polícia Rodoviária Federal, órgão permanente organizado e mantido pela União e estruturado em carreira, destina-se, na forma da lei, ao policiamento ostensivo das rodovias, ferrovias e hidrovias federais, podendo exercer funções exclusivas de polícia judiciária da União na apuração de infrações penais contra a ordem política.',
     alternativas: [
       { letra: 'C', texto: 'CERTO' },
       { letra: 'E', texto: 'ERRADO' },
     ],
     gabaritoOficial: 'E',
     explicacao:
-      'Item ERRADO! A primeira parte está correta (art. 144, § 2º, da CF/88: a PRF é órgão permanente, organizado e mantido pela União, destinado ao patrulhamento ostensivo das rodovias federais). Contudo, a parte final mistura atribuição privativa da Polícia Federal! Nos termos do art. 144, § 1º, IV, da CF/88, cabe exclusivamente à Polícia Federal (PF) exercer as funções de polícia judiciária da União e apurar infrações penais contra a ordem política e social ou em detrimento de bens, serviços e interesses da União. A PRF atua em policiamento ostensivo rodoviário e, em caso de crime, realiza prisão em flagrante e encaminha à polícia judiciária competente.',
-    conceitoChave: 'Art. 144, § 2º (PRF = patrulhamento ostensivo das rodovias federais) vs § 1º (PF = polícia judiciária da União).',
+      'Item ERRADO! A primeira parte está correta (art. 144, § 2º, da CF/88: a PRF é órgão permanente, organizado e mantido pela União, destinado ao policiamento ostensivo das rodovias, ferrovias e hidrovias federais, na redação da EC nº 142/2026). Contudo, a parte final mistura atribuição privativa da Polícia Federal! Nos termos do art. 144, § 1º, IV, da CF/88, cabe exclusivamente à Polícia Federal (PF) exercer as funções de polícia judiciária da União e apurar infrações penais contra a ordem política e social ou em detrimento de bens, serviços e interesses da União. A PRF atua em policiamento ostensivo rodoviário e, em caso de crime, realiza prisão em flagrante e encaminha à polícia judiciária competente.',
+    conceitoChave: 'Art. 144, § 2º (PRF = policiamento ostensivo das rodovias, ferrovias e hidrovias federais) vs § 1º (PF = polícia judiciária da União).',
     padraoCobranca: 'Mistura de premissa verdadeira com atribuição de outro órgão do art. 144 CF.',
     padraoErroExplorado: 'Ignorar a cláusula de exclusividade da Polícia Federal na função de polícia judiciária da União.',
     armadilhaIdentificada: 'A assertiva copia literalmente o § 2º no início para induzir o candidato a marcar Certo sem ler o final.',
@@ -506,8 +506,8 @@ export const QUESTOES_NACIONAIS: Questao[] = [
     ],
     gabaritoOficial: 'C',
     explicacao:
-      'A EC nº 104/2019 criou as Polícias Penais federal, estaduais e distrital, incluindo o inciso VI e o § 5º-A ao art. 144 da Constituição Federal. Sua atribuição constitucional específica é a segurança dos estabelecimentos penais, ficando vinculadas ao órgão administrador do sistema penal da respectiva unidade federativa (no âmbito federal, estadual ou distrital). O preenchimento do quadro ocorre exclusivamente por meio de concurso público e pela transformação dos cargos isolados/carreiras dos antigos agentes penitenciários equivalentes. As demais alternativas correspondem à PM (A), Polícia Civil (B), PRF (D) e CBM (E).',
-    conceitoChave: 'Art. 144, § 5º-A CF (EC 104/2019): segurança dos estabelecimentos penais.',
+      'A EC nº 104/2019 criou as Polícias Penais federal, estaduais e distrital, incluindo o inciso VI e o § 5º-A ao art. 144 da Constituição Federal. Sua atribuição específica é a segurança dos estabelecimentos penais, à qual a EC nº 142/2026 somou a custódia, a ordem e a disciplina, ficando vinculadas ao órgão administrador do sistema penal da respectiva unidade federativa (no âmbito federal, estadual ou distrital). O preenchimento do quadro ocorre exclusivamente por meio de concurso público e pela transformação dos cargos isolados/carreiras dos antigos agentes penitenciários equivalentes. As demais alternativas correspondem à PM (A), Polícia Civil (B), PRF (D) e CBM (E).',
+    conceitoChave: 'Art. 144, § 5º-A, da CF: custódia, ordem, disciplina e segurança dos estabelecimentos penais (EC 104/2019 e EC 142/2026).',
     padraoCobranca: 'Diferenciação literal das atribuições de cada órgão do art. 144 da CF/88.',
     padraoErroExplorado: 'Trocar o órgão de subordinação (órgão administrador do sistema penal, não necessariamente Polícia Civil).',
     armadilhaIdentificada: 'A alternativa B e A descrevem atribuições típicas das polícias civis e militares.',

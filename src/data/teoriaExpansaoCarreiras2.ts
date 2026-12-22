@@ -82,12 +82,12 @@ export const TEORIA_NOVOS_MODULOS_CARREIRAS: ModuloDisciplinaTeoria[] = [
           'A tabela do Art. 112 da LEP foi refeita em 2026. Memorize a regra geral de 1/6 e as exceções (20, 25, 30, 70, 75, 80 e 85%), sabendo que os percentuais dos hediondos anteriores a 25/3/2026 eram 40, 50, 55, 60 e 70% e ainda regem os fatos daquela época. Guarde também a regra especial da gestante/mãe (Art. 112, § 3º: 1/8 da pena para crime sem violência/grave ameaça e não praticado contra filho). Na remição, o preso em regime FECHADO ou SEMIABERTO pode remir por trabalho ou estudo (no ABERTO e no livramento condicional, APENAS por estudo!). Em caso de falta grave, o juiz pode revogar até 1/3 (um terço) do tempo remido (Art. 127), recomeçando a contagem a partir da data da infração. O preso impossibilitado de trabalhar/estudar por acidente continua gozando da remição (Art. 126, § 4º).',
         tabelaComparativa: {
           titulo: 'Tabela de Progressão de Regime (Art. 112 LEP)',
-          colunas: ['Situação do Condenado', 'Percentual', 'Livramento Condicional?'],
+          colunas: ['Situação do condenado', 'Fração mínima hoje', 'Livramento condicional?'],
           linhas: [
-            ['Comum s/ violência — Primário / Reincidente', '16% / 20%', 'Admitido (regras art. 83 CP)'],
+            ['Comum s/ violência — Primário / Reincidente', '1/6 / 20%', 'Admitido (regras art. 83 CP)'],
             ['Comum c/ violência — Primário / Reincidente', '25% / 30%', 'Admitido (regras art. 83 CP)'],
-            ['Hediondo s/ morte — Primário / Reincidente', '40% / 60%', 'Primário sim (2/3); Reincidente específico vedado'],
-            ['Hediondo c/ morte — Primário / Reincidente', '50% / 70%', 'VEDADO expressamente'],
+            ['Hediondo s/ morte — Primário / Reincidente', '70% / 80% (fatos até 24/3/2026: 40% / 60%)', 'Primário sim (2/3); Reincidente específico vedado'],
+            ['Hediondo c/ morte — Primário / Reincidente', '75% / 85% (fatos até 24/3/2026: 50% / 70%)', 'VEDADO expressamente'],
           ],
         },
         armadilhaBanca:
@@ -99,7 +99,7 @@ export const TEORIA_NOVOS_MODULOS_CARREIRAS: ModuloDisciplinaTeoria[] = [
         titulo: 'Polícia Penal (EC 104/2019), SEAP-MA (Lei 11.342/20), Sistema Federal e Regras de Mandela',
         subtitulo: 'Art. 144 § 5º-A CF, Lei 11.671/2008 (Presídios Federais) e Regras Mínimas da ONU (Mandela & Bangkok)',
         artigosOuFundamentos: [
-          'EC nº 104/2019 (Art. 144, § 5º-A CF): Instituiu as Polícias Penais federal, estaduais e distrital, incumbidas da segurança dos estabelecimentos penais',
+          'EC nº 104/2019 (Art. 144, § 5º-A CF): Instituiu as Polícias Penais federal, estaduais e distrital, incumbidas da custódia, da ordem e disciplina e da segurança dos estabelecimentos penais (redação da EC nº 142/2026)',
           'Lei Estadual nº 11.342/2020 (MA): Regulamenta a Polícia Penal do Estado do Maranhão no âmbito da SEAP-MA',
           'Lei nº 11.671/2008 (Sistema Penitenciário Federal): Prazo de permanência de até 3 anos (renovável por iguais períodos — Pacote Anticrime)',
           'Regras de Mandela (ONU): Proíbe isolamento solitário indefinido e solitário prolongado (> 15 dias consecutivos); Regras de Bangkok protegem mulheres presas e gestantes',

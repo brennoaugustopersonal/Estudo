@@ -29,6 +29,27 @@ const MUDANCAS: MudancaLegislativa[] = [
   },
   {
     ate: 2026,
+    disciplinas: ['constitucional', 'dir-eleitoral'],
+    termo: /direitos politicos.{0,200}(suspens|suspend|perda|perder|cassa|preso|presa)|(suspens|suspend|perda|cassa|preso|presa).{0,200}direitos politicos/,
+    salvo: /emenda constitucional n?.{0,4}142/,
+    aviso: 'A EC nº 142/2026 incluiu a prisão provisória entre as causas de suspensão dos direitos políticos, enquanto durar o recolhimento (art. 15, III-A). Antes, só a condenação definitiva suspendia.',
+  },
+  {
+    ate: 2026,
+    disciplinas: ['legislacao-especial', 'dir-ambiental', 'dir-penal'],
+    termo: /fauna silvestre|animais silvestres|especimes? .{0,30}silvestre/,
+    salvo: /15\.?587/,
+    aviso: 'A Lei nº 15.587, de 15/12/2026, aumentou as penas dos crimes contra a fauna: caçar ou apanhar animal silvestre (art. 29) e maltratá-lo (art. 32) passaram a ter reclusão de 2 a 5 anos.',
+  },
+  {
+    ate: 2026,
+    disciplinas: ['legislacao-especial', 'dir-penal'],
+    termo: /pornografia infant|pornografi\w* .{0,60}(crianca|adolescente)|cena de sexo explicito|cenas de sexo explicito/,
+    salvo: /15\.?487/,
+    aviso: 'A Lei nº 15.487/2026 reescreveu os arts. 240 a 241-D do ECA: a lei agora fala em conteúdo de violência sexual, e não em pornografia, e as penas subiram (na posse, art. 241-B, são 3 a 6 anos).',
+  },
+  {
+    ate: 2026,
     disciplinas: PENAIS,
     termo: /progress(ao|oes) (de|do|para o|ao) regime|progredir (de|para)|requisito objetivo.{0,60}progressao/,
     salvo: /15\.?358|15\.?402/,
