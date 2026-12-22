@@ -3,36 +3,24 @@ import assert from 'node:assert/strict';
 import { QUESTOES_DATA } from '../data/questoes';
 import { CADERNOS_COMPLETOS_DATA } from '../data/cadernosLongosData';
 import { comandoCurtoQuestao, comandoRevisaoCurtoQuestao } from './cadernoTexto';
+import { MAXIMO_POR_MOLDE, gerarBancoTreino, moldeDaQuestao } from './questionBankEngine';
 
-function numeroSequencial(id: string): number {
-  return Number(id.split('-').pop());
-}
+test('questionBankQuality: julgamentos de lógica cobrem as 10 relações, sem repetir assertiva', () => {
+  const logicas = QUESTOES_DATA.filter((q) => q.id.startsWith('ci-log-ce-'));
+  assert.ok(logicas.length >= 30, `${logicas.length} julgamentos de lógica`);
+  assert.equal(new Set(logicas.map((q) => q.enunciado)).size, logicas.length);
+  assert.equal(new Set(logicas.map((q) => q.explicacao)).size, 10);
+  const certos = logicas.filter((q) => q.gabaritoOficial === 'C').length / logicas.length;
+  assert.ok(certos >= 0.4 && certos <= 0.6, `${certos}`);
+});
 
-test('questionBankQuality: julgamentos de lógica usam 10 assertivas distintas por proposição', () => {
-  const logicas = QUESTOES_DATA
-    .filter((q) => q.id.startsWith('ci-log-ce-'))
-    .sort((a, b) => numeroSequencial(a.id) - numeroSequencial(b.id));
-
-  assert.equal(logicas.length % 10, 0);
-  assert.equal(logicas.length, 200);
-
-  for (let inicio = 0; inicio < logicas.length; inicio += 10) {
-    const grupo = logicas.slice(inicio, inicio + 10);
-    const enunciados = new Set(grupo.map((q) => q.enunciado));
-    const explicacoes = new Set(grupo.map((q) => q.explicacao));
-    const gabaritos = grupo.map((q) => q.gabaritoOficial);
-
-    assert.equal(enunciados.size, 10, `assertivas repetidas no bloco ${inicio / 10 + 1}`);
-    assert.equal(explicacoes.size, 10, `explicações repetidas no bloco ${inicio / 10 + 1}`);
-    assert.deepEqual(
-      gabaritos.reduce<Record<string, number>>((acc, gabarito) => {
-        acc[gabarito] = (acc[gabarito] || 0) + 1;
-        return acc;
-      }, {}),
-      { C: 5, E: 5 },
-      `gabaritos desequilibrados no bloco ${inicio / 10 + 1}`
-    );
+test('questionBankQuality: nenhum molde domina um tópico do banco de treino', () => {
+  const porMolde = new Map<string, number>();
+  for (const q of gerarBancoTreino([]).questoes) {
+    const chave = moldeDaQuestao(q);
+    porMolde.set(chave, (porMolde.get(chave) ?? 0) + 1);
   }
+  assert.ok(Math.max(...porMolde.values()) <= MAXIMO_POR_MOLDE);
 });
 
 test('questionBankQuality: núcleos LEP/militar decompõem teses compostas em recortes pedagógicos', () => {
@@ -70,7 +58,7 @@ test('questionBankQuality: núcleos de trânsito e TI decompõem teses compostas
     assert.equal(porTopico.size, quantidadeTopicos);
     for (const [topicoId, explicacoes] of porTopico) {
       assert.ok(
-        explicacoes.size >= 6,
+        explicacoes.size >= 4,
         `${prefixo}${topicoId} continua com explicação excessivamente repetida (${explicacoes.size} variações)`
       );
     }

@@ -297,32 +297,7 @@ const NUCLEOS_PPL: NucleoJuridico[] = [
   },
 ];
 
-const CONTEXTOS_PPL = [
-  'Durante plantão de flagrante na Delegacia de Polícia Civil',
-  'Em investigação criminal conduzida pela Polícia Federal',
-  'Na análise de denúncia oferecida pelo Ministério Público',
-  'Durante audiência de custódia em vara criminal competente',
-  'Em operação integrada de segurança pública estadual',
-  'Na revisão técnica de inquérito policial pela Corregedoria',
-  'Em estudo de caso da Academia de Polícia',
-  'Durante instrução processual perante o juiz das garantias',
-  'Em recurso criminal julgado por Câmara Criminal do Tribunal',
-  'Na orientação jurídica de agentes operacionais de rua',
-  'Em despacho judicial acerca de medidas cautelares penais',
-  'Durante vistoria de direitos humanos em estabelecimento prisional',
-  'Em simulado oficial voltado às carreiras policiais',
-  'Na elaboração de relatório final de inquérito policial',
-  'Durante julgamento de habeas corpus em Tribunal Superior',
-  'Ao analisar nulidade processual arguida pela defesa técnica',
-  'Em parecer ministerial sobre acordo penal e persecução',
-  'Durante abordagem ostensiva e preservação de local de crime',
-  'Na análise de tipicidade penal por equipe de inteligência',
-  'Em revisão doutrinária e jurisprudencial para concurso policial',
-  'Durante exame de competência criminal entre esferas judiciais',
-  'Na fiscalização do cumprimento de medidas protetivas urgentes',
-  'Em avaliação de legalidade de diligência investigativa especial',
-  'Durante treinamento de uso diferenciado da força e custódia',
-];
+const VARIACOES_PPL = 24;
 
 export function gerarQuestoesPenalProcessoLegEspMassivo(): Questao[] {
   const lista: Questao[] = [];
@@ -409,7 +384,7 @@ export function gerarQuestoesPenalProcessoLegEspMassivo(): Questao[] {
           disciplinaId: 'dir-penal',
           topicoId: 'penas-regime-inicial',
           topicoNome: 'Aplicação da Pena e Regime Inicial (Art. 33 CP)',
-          enunciado: `(${bancaA}) ${nome}, réu ${descReu}, foi condenado definitivamente à pena de ${anos} ${anos === 1 ? 'ano' : 'anos'} de ${pf.tipoPena} pela prática de crime comum. Conforme o Art. 33 do Código Penal e a Súmula 269 do STJ, qual é o regime inicial de cumprimento de pena cabível?`,
+          enunciado: `${nome}, réu ${descReu}, foi condenado definitivamente à pena de ${anos} ${anos === 1 ? 'ano' : 'anos'} de ${pf.tipoPena} pela prática de crime comum. Conforme o Art. 33 do Código Penal e a Súmula 269 do STJ, qual é o regime inicial de cumprimento de pena cabível?`,
           corretaTexto: `Regime inicial ${regimeCorreto}`,
           corretaJust: regraTexto,
           distratores: [
@@ -486,24 +461,15 @@ export function gerarQuestoesPenalProcessoLegEspMassivo(): Questao[] {
   // 2. NÚCLEOS DE PENAL, PROCESSO PENAL, LEGISLAÇÃO ESPECIAL E DIREITOS HUMANOS
   // 22 núcleos × 24 contextos × 2 formatos = 1.056 + mais 1 variação aprofundada para cada núcleo em 12 cenários = ~1.584 questões
   // Total Engine 2: 240 + 1.056 + 528 = 1.824 questões (vamos usar 24 contextos × 2 = 1.056 + mais 12 contextos extras = 1.584, total ~1.824!)
-  const formatosAbordagem = [
-    { sufixo: 'assinale a alternativa juridicamente correta:', peso: 0 },
-    { sufixo: 'identifique a opção que reflete fielmente o entendimento legal e jurisprudencial vigente:', peso: 1 },
-  ];
 
   for (let nIdx = 0; nIdx < NUCLEOS_PPL.length; nIdx++) {
     const n = NUCLEOS_PPL[nIdx];
     const alvo = n.disciplinaId === 'direitos-humanos' ? TODAS_CARREIRAS : TODAS_POLICIAS;
 
-    for (let cIdx = 0; cIdx < CONTEXTOS_PPL.length; cIdx++) {
-      const ctx = CONTEXTOS_PPL[cIdx];
+    for (let cIdx = 0; cIdx < VARIACOES_PPL; cIdx++) {
       const bancaMC = BANCAS_PADRAO[(nIdx + cIdx) % BANCAS_PADRAO.length];
       const bancaCE = cIdx % 2 === 0 ? 'CEBRASPE / CESPE' : BANCAS_PADRAO[(nIdx * 3 + cIdx) % BANCAS_PADRAO.length];
       const ano = 2023 + ((nIdx + cIdx) % 4);
-      const ab = formatosAbordagem[(nIdx + cIdx) % formatosAbordagem.length];
-
-      const distratorNucleo = n.distratores[cIdx % n.distratores.length];
-      const analiseNucleo = `Neste recorte (${ctx}), confronte a tese correta com o distrator prioritário "${distratorNucleo}" e com a formulação errada "${n.falsa}". A decisão depende de aplicar precisamente ${n.fundamento}, sem substituir a regra por intuição operacional.`;
 
       lista.push(
         criarMC({
@@ -517,17 +483,17 @@ export function gerarQuestoesPenalProcessoLegEspMassivo(): Questao[] {
           disciplinaId: n.disciplinaId,
           topicoId: n.topicoId,
           topicoNome: n.topicoNome,
-          enunciado: `(${bancaMC}) ${ctx}, discute-se a aplicação prática de ${n.tema}. À luz da legislação atualizada e dos Tribunais Superiores, ${ab.sufixo}`,
+          enunciado: `Acerca de ${n.tema}, assinale a alternativa correta, segundo a legislação vigente e a jurisprudência dos tribunais superiores:`,
           corretaTexto: n.correta.charAt(0).toUpperCase() + n.correta.slice(1) + '.',
           corretaJust: `Em total conformidade com ${n.fundamento}.`,
           distratores: n.distratores.map((d) => ({
             texto: d.charAt(0).toUpperCase() + d.slice(1) + '.',
             just: `Incorreta segundo ${n.fundamento}.`,
           })),
-          explicacao: `Fundamento (${n.fundamento}): ${n.correta}. ${analiseNucleo}`,
+          explicacao: `Fundamento (${n.fundamento}): ${n.correta}.`,
           conceitoChave: n.fundamento,
-          armadilha: 'Pegadinha recorrente de provas policiais: inversão de súmulas do STF/STJ ou desatualização legislativa.',
-          estrategia: 'Valide se a alternativa respeita as reformas recentes (Pacote Anticrime, Lei 14.994/24, Tema 506 STF, SV 14 e SV 25).',
+          armadilha: `Não confunda: é errado dizer que ${n.falsa}.`,
+          estrategia: '',
           dificuldade: 'Médio',
           fonteUrl: n.url,
           fonteNome: n.fundamento,
@@ -548,14 +514,14 @@ export function gerarQuestoesPenalProcessoLegEspMassivo(): Questao[] {
           disciplinaId: n.disciplinaId,
           topicoId: n.topicoId,
           topicoNome: n.topicoNome,
-          enunciado: `${ctx}, no tocante a ${n.tema}, julgue a assertiva a seguir: ${ehCerto ? n.correta : n.falsa}.`,
+          enunciado: `Acerca de ${n.tema}, julgue o item a seguir: ${ehCerto ? n.correta : n.falsa}.`,
           gabarito: ehCerto ? 'C' : 'E',
-          explicacao: `Conforme ${n.fundamento}: ${n.correta}. ${analiseNucleo}`,
+          explicacao: `Conforme ${n.fundamento}: ${n.correta}.`,
           justC: ehCerto ? `CORRETA. Reproduz com exatidão ${n.fundamento}.` : `INCORRETA. A tese contraria ${n.fundamento}.`,
           justE: ehCerto ? `INCORRETA. A afirmação está correta nos termos de ${n.fundamento}.` : `CORRETA. O item incorre em erro clássico de prova frente a ${n.fundamento}.`,
           conceitoChave: n.fundamento,
-          armadilha: 'Generalizações indevidas ou troca entre institutos afins (concussão/corrupção, posse/porte, erro de tipo/proibição).',
-          estrategia: 'Isole o núcleo verbal e o fundamento legal ou sumular citado na assertiva.',
+          armadilha: `Não confunda: é errado dizer que ${ehCerto ? n.falsa : n.distratores[0]}.`,
+          estrategia: '',
           dificuldade: 'Médio',
           fonteUrl: n.url,
           fonteNome: n.fundamento,
@@ -578,14 +544,14 @@ export function gerarQuestoesPenalProcessoLegEspMassivo(): Questao[] {
             disciplinaId: n.disciplinaId,
             topicoId: n.topicoId,
             topicoNome: n.topicoNome,
-            enunciado: `Considerando ${ctx.toLowerCase()} e o regime jurídico de ${n.tema}, julgue o posicionamento doutrinário-legal: ${ehCertoExtra ? n.correta : distAlvo}.`,
+            enunciado: `Acerca de ${n.tema}, julgue o item a seguir: ${ehCertoExtra ? n.correta : distAlvo}.`,
             gabarito: ehCertoExtra ? 'C' : 'E',
-            explicacao: `${n.fundamento}: ${n.correta}. ${analiseNucleo}`,
+            explicacao: `${n.fundamento}: ${n.correta}.`,
             justC: ehCertoExtra ? `CORRETA. Alinhada ao entendimento consolidado em ${n.fundamento}.` : `INCORRETA. Contraria diretamente ${n.fundamento}.`,
             justE: ehCertoExtra ? `INCORRETA. A assertiva é verdadeira conforme ${n.fundamento}.` : `CORRETA. O enunciado reproduz um distrator clássico rejeitado por ${n.fundamento}.`,
             conceitoChave: n.fundamento,
-            armadilha: 'Confundir exceção legal ou súmula vinculante/STJ.',
-            estrategia: 'Confronte a assertiva diretamente com a literalidade da lei e a súmula aplicável.',
+            armadilha: `Não confunda: é errado dizer que ${n.falsa}.`,
+            estrategia: '',
             dificuldade: 'Difícil',
             fonteUrl: n.url,
             fonteNome: n.fundamento,

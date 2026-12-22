@@ -13,8 +13,9 @@ import { QUESTOES_MILITARES } from './questoesMilitares';
 import { QUESTOES_SUTRAN_ENFERMAGEM } from './questoesSutranEnfermagem';
 import { gerarQuestoesCarreiras2026 } from './questoesExpansaoCarreiras2026';
 import { gerarQuestoesPcma2026 } from './questoesExpansaoPcma2026';
+import { QUESTOES_POR_AULA } from './questoesPorAula';
 import { ALVOS_EXPLICITOS, QUESTOES_NACIONAIS, aplicarVinculoMatrizNacional } from './questoesNacionais';
-import { gerarBancoQuestoesMassivo } from '../utils/questionBankEngine';
+import { gerarBancoTreino } from '../utils/questionBankEngine';
 
 function padronizarBancaExibicao(banca: string): string {
   const upper = banca.toUpperCase();
@@ -2128,6 +2129,7 @@ const QUESTOES_CURADAS_BRUTAS: Questao[] = [
   ...QUESTOES_SUTRAN_ENFERMAGEM,
   ...gerarQuestoesCarreiras2026(),
   ...gerarQuestoesPcma2026(),
+  ...QUESTOES_POR_AULA,
 ];
 
 const DISCIPLINAS_COMPARTILHADAS_PCTO = new Set([
@@ -2170,37 +2172,6 @@ const NOVAS_MILITARES_IDS = [
   'pmce-soldado',
 ] as const;
 
-const TEMPLATES_ESTRATEGIA = [
-  (disc: string, top: string) =>
-    `Isole o comando central de ${top} (${disc}), destaque palavras de exceção ("salvo", "exceto", "apenas") e elimine alternativas com extremos absolutos.`,
-  (disc: string, top: string) =>
-    `Confronte cada item com a regra literal e o entendimento sumulado de ${top} em ${disc}, validando sujeito, prazo e requisito cumulativo antes de marcar.`,
-  (disc: string, top: string) =>
-    `Em ${disc}, mapeie primeiro a premissa correta de ${top} no enunciado; descarte opções que misturem institutos afins ou invertam causa e consequência.`,
-  (disc: string, top: string) =>
-    `Aplique a técnica de leitura ativa em ${top} (${disc}): sublinhe o núcleo jurídico/técnico cobrado e compare com as exceções clássicas da banca.`,
-];
-
-const TEMPLATES_ARMADILHA = [
-  (disc: string, top: string) =>
-    `Armadilha frequente em ${disc}: trocar o requisito legal ou técnico de ${top} por termo absoluto ("sempre", "nunca", "independe") ou omitir exceção expressa.`,
-  (disc: string, top: string) =>
-    `Cuidado com a inversão conceitual em ${top} (${disc}): a banca costuma substituir prazos, quóruns ou competências por valores de institutos vizinhos.`,
-  (disc: string, top: string) =>
-    `Pegadinha clássica de ${top}: misturar regra geral revogada com redação vigente ou estender hipótese restrita de ${disc} para situações não autorizadas.`,
-  (disc: string, top: string) =>
-    `Atenção em ${disc}: enunciados sobre ${top} costumam mesclar uma metade verdadeira com um detalhe final falso para induzir marcação apressada.`,
-];
-
-function hashDeterministico(str: string): number {
-  let h = 2166136261;
-  for (let i = 0; i < str.length; i++) {
-    h ^= str.charCodeAt(i);
-    h = Math.imul(h, 16777619);
-  }
-  return Math.abs(h);
-}
-
 const TOPICOS_PENAIS_TRANSITO = new Set([
   'teoria-do-crime-tripartite',
   'teoria-crime-elementos',
@@ -2213,26 +2184,6 @@ const TOPICOS_PENAIS_TRANSITO = new Set([
 function enriquecerQuestao(q: Questao): Questao {
   const disciplinaId = APELIDOS_DISCIPLINA[q.disciplinaId] ?? q.disciplinaId;
   const disciplinaNome = DISCIPLINAS_CANONICAS_MAP[disciplinaId] ?? q.disciplinaNome;
-  const topicoNome = q.topicoNome || disciplinaNome;
-  const h = hashDeterministico(q.id);
-
-  let explicacao = (q.explicacao || '').trim();
-  if (explicacao.length < 150) {
-    const conceito = q.conceitoChave ? `Conceito-chave: ${q.conceitoChave}. ` : '';
-    explicacao = `${explicacao} ${conceito}Na prática de prova (${disciplinaNome} — ${topicoNome}), confirme o fundamento vigente e descarte alternativas que contrariem exceções expressas ou jurisprudência consolidada.`.trim();
-  }
-
-  let estrategiaResolucao = (q.estrategiaResolucao || '').trim();
-  if (estrategiaResolucao.length < 55) {
-    const extra = TEMPLATES_ESTRATEGIA[h % TEMPLATES_ESTRATEGIA.length](disciplinaNome, topicoNome);
-    estrategiaResolucao = estrategiaResolucao ? `${estrategiaResolucao} ${extra}` : extra;
-  }
-
-  let armadilhaIdentificada = (q.armadilhaIdentificada || '').trim();
-  if (armadilhaIdentificada.length < 55) {
-    const extra = TEMPLATES_ARMADILHA[(h >>> 3) % TEMPLATES_ARMADILHA.length](disciplinaNome, topicoNome);
-    armadilhaIdentificada = armadilhaIdentificada ? `${armadilhaIdentificada} ${extra}` : extra;
-  }
 
   const alvoSet = new Set(q.concursoAlvo);
   if (disciplinaId === 'direito-militar' && alvoSet.has('pmma-soldado')) {
@@ -2281,24 +2232,6 @@ function enriquecerQuestao(q: Questao): Questao {
   }
   const concursoAlvo = Array.from(alvoSet);
 
-  let justificativaAlternativas = q.justificativaAlternativas;
-  if (
-    q.formato === 'MULTIPLA_ESCOLHA' &&
-    Array.isArray(q.alternativas) &&
-    q.alternativas.length > 0 &&
-    (!justificativaAlternativas || Object.keys(justificativaAlternativas).length === 0)
-  ) {
-    const mapa: Record<string, string> = {};
-    // Em comandos negativos a resposta pedida pode ser uma afirmação falsa.
-    for (const alt of q.alternativas) {
-      const trecho = alt.texto.trim().slice(0, 140);
-      mapa[alt.letra] = alt.letra === q.gabaritoOficial
-        ? `Resposta ao comando: “${trecho}”. Confira a fundamentação sobre ${topicoNome}.`
-        : `“${trecho}” não atende ao comando. Compare com a opção ${q.gabaritoOficial} usando este fundamento: ${q.conceitoChave || topicoNome}.`;
-    }
-    justificativaAlternativas = mapa;
-  }
-
   return {
     ...q,
     banca: padronizarBancaExibicao(q.banca),
@@ -2308,29 +2241,14 @@ function enriquecerQuestao(q: Questao): Questao {
     disciplinaId,
     disciplinaNome,
     concursoAlvo: ALVOS_EXPLICITOS.has(q.id) ? q.concursoAlvo : concursoAlvo,
-    explicacao,
-    justificativaAlternativas,
-    estrategiaResolucao,
-    armadilhaIdentificada,
   };
 }
 
-const IDS_CURADOS = new Set(QUESTOES_CURADAS_BRUTAS.map((q) => q.id));
-const ENUNCIADOS_CURADOS = new Set(
-  QUESTOES_CURADAS_BRUTAS.map((q) =>
-    q.enunciado
-      .normalize('NFD')
-      .replace(/[\u0300-\u036f]/g, '')
-      .replace(/\s+/g, ' ')
-      .trim()
-      .toLowerCase()
-  )
-);
+const { questoes: QUESTOES_GERADAS, repetidas } = gerarBancoTreino(QUESTOES_CURADAS_BRUTAS);
+
+/** Questões repetidas que saíram do banco → a equivalente que ficou. Preserva o histórico de quem já as resolveu. */
+export const QUESTOES_REPETIDAS = repetidas;
 
 export const QUESTOES_DATA: Questao[] = aplicarVinculoMatrizNacional(
-  [
-    ...QUESTOES_CURADAS_BRUTAS,
-    ...QUESTOES_NACIONAIS,
-    ...gerarBancoQuestoesMassivo(IDS_CURADOS, ENUNCIADOS_CURADOS),
-  ].map(enriquecerQuestao)
+  [...QUESTOES_CURADAS_BRUTAS, ...QUESTOES_NACIONAIS, ...QUESTOES_GERADAS].map(enriquecerQuestao)
 );

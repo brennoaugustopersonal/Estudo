@@ -240,30 +240,7 @@ const NUCLEOS_LEP_MILITAR: NucleoLepMil[] = [
   },
 ];
 
-const CONTEXTOS_LEP_MIL = [
-  'Durante inspeção correcional no sistema penitenciário',
-  'Em julgamento de incidente na Vara de Execuções Penais',
-  'Na rotina operacional de unidade prisional de segurança máxima',
-  'Em curso de formação profissional de Policiais Penais e Militares',
-  'Na análise jurídica de recurso de agravo em execução',
-  'Durante instrução de procedimento administrativo disciplinar',
-  'Em estudo de caso aplicado às carreiras de segurança pública',
-  'No plantão judicial criminal e de execução de penas',
-  'Em parecer do Ministério Público junto à vara especializada',
-  'Durante auditoria técnica do Conselho Penitenciário estadual',
-  'Na elaboração de relatório de inteligência penitenciária/militar',
-  'Em julgamento de habeas corpus por Tribunal de Justiça',
-  'Na orientação normativa a comandantes e diretores de unidade',
-  'Em simulado oficial de nível avançado para carreiras estaduais',
-  'Durante revisão jurisprudencial de súmulas do STJ e STF',
-  'Na apuração de ocorrência em serviço ostensivo ou de custódia',
-  'Em despacho fundamentado de autoridade judiciária competente',
-  'Durante atualização legislativa pós-Pacote Anticrime e 2024',
-  'Na análise de requerimento formulado pela Defensoria Pública',
-  'Em bateria de questões calibradas para provas objetivas recentes',
-  'No controle externo da atividade policial e penitenciária',
-  'Durante avaliação técnica de legalidade de medida disciplinar',
-];
+const VARIACOES_LEP_MIL = 22;
 
 
 interface AspectoNucleo {
@@ -424,7 +401,7 @@ export function gerarQuestoesLepMilitarMassivo(): Questao[] {
           disciplinaId: 'execucao-penal',
           topicoId: 'livramento-condicional-art83',
           topicoNome: 'Livramento Condicional (Art. 83 CP e Pacote Anticrime)',
-          enunciado: `(${bancaA}) Apenado ${pf.desc} cumpre pena definitiva de ${anos} anos (${mesesTotal} meses) de reclusão. Quanto ao requisito objetivo temporal para obtenção do livramento condicional, assinale a alternativa correta:`,
+          enunciado: `Apenado ${pf.desc} cumpre pena definitiva de ${anos} anos (${mesesTotal} meses) de reclusão. Quanto ao requisito objetivo temporal para obtenção do livramento condicional, assinale a alternativa correta:`,
           corretaTexto: corretaMC,
           corretaJust: `Nos termos do ${pf.artigo}, aplica-se: ${pf.fracaoTexto}.`,
           distratores: distratoresLC,
@@ -540,7 +517,7 @@ export function gerarQuestoesLepMilitarMassivo(): Questao[] {
           disciplinaId: 'execucao-penal',
           topicoId: 'remicao-trabalho-estudo-126',
           topicoNome: 'Remição por Trabalho, Estudo e Perda por Falta Grave (Arts. 126–127 LEP)',
-          enunciado: `(${bancaA}) Durante a execução penal em regime fechado, apenado contabilizou ${diasTrab} dias regulares de trabalho e ${horasEst} horas de frequência escolar regular (divididas em pelo menos 3 dias), ${textoCiclo}. Quantos dias de pena serão remidos nos termos do Art. 126 da LEP?`,
+          enunciado: `Durante a execução penal em regime fechado, apenado contabilizou ${diasTrab} dias regulares de trabalho e ${horasEst} horas de frequência escolar regular (divididas em pelo menos 3 dias), ${textoCiclo}. Quantos dias de pena serão remidos nos termos do Art. 126 da LEP?`,
           corretaTexto: `${totalRemidos} dias remidos`,
           corretaJust: `Trabalho: ${diasTrab} / 3 = ${remTrab} dias. Estudo: ${horasEst} / 12 = ${remEstBase} dias.${concluiuCiclo ? ` Bônus de 1/3 pela conclusão do ciclo (Art. 126, § 5º): +${bonusEst} dias (incide apenas sobre estudo!).` : ''} Total: ${totalRemidos} dias.`,
           distratores: [
@@ -617,32 +594,12 @@ export function gerarQuestoesLepMilitarMassivo(): Questao[] {
   // 3. NÚCLEOS DE EXECUÇÃO PENAL (8) E DIREITO MILITAR / PMMA (8) = 16 núcleos × 22 contextos × 3 variações = 1.056 questões!
   // Mais 1 variação extra aprofundada para cada núcleo nos 16 primeiros contextos = +256 -> Total Engine 5 = 180 + 144 + 1.056 + 256 = 1.636 questões!
   // Vamos incluir 22 contextos × 3 + 18 focos extras = 16 × (66 + 18) = 1.344 + 324 = 1.668 questões (bem equilibradas e 100% únicas).
-  const enfoquesExtra = [
-    'sob a ótica da jurisprudência consolidada do STJ e do STF',
-    'considerando as alterações legislativas recentes (Pacote Anticrime e Leis de 2024)',
-    'em questão objetiva voltada para Policial Penal e Soldado PM',
-    'na fiscalização de legalidade conduzida pelo Ministério Público',
-    'segundo a literalidade da norma vigente e os manuais de serviço',
-    'em análise de recurso defensivo contra decisão disciplinar ou judicial',
-    'na rotina correcional de estabelecimentos penais e unidades militares',
-    'diante de conflito de atribuições entre esferas administrativas e judiciais',
-    'em revisão doutrinária direcionada às provas de carreiras de segurança',
-    'na aplicação prática das garantias constitucionais e deveres funcionais',
-    'em exame comparativo dos institutos penais especiais vigentes',
-    'durante verificação de prazos, competências e limites sancionatórios',
-    'em treinamento preparatório de alto desempenho para bancas nacionais',
-    'na interpretação sistemática entre a CF/88 e a legislação especial',
-    'em parecer técnico sobre validade de ato administrativo disciplinar',
-    'diante de arguição de nulidade formal em procedimento investigativo',
-    'no estudo integrado de execução penal e direito castrense',
-    'em bateria final de revisão de pegadinhas de prova',
-  ];
+  const variacoesExtra = 18;
 
   for (let nIdx = 0; nIdx < NUCLEOS_LEP_MILITAR.length; nIdx++) {
     const n = NUCLEOS_LEP_MILITAR[nIdx];
     const versao = n.versao ? `-v${n.versao}` : '';
-    for (let cIdx = 0; cIdx < CONTEXTOS_LEP_MIL.length; cIdx++) {
-      const ctx = CONTEXTOS_LEP_MIL[cIdx];
+    for (let cIdx = 0; cIdx < VARIACOES_LEP_MIL; cIdx++) {
       const bancaMC = BANCAS_PADRAO[(nIdx + cIdx) % BANCAS_PADRAO.length];
       const bancaCE = cIdx % 2 === 0 ? 'CEBRASPE / CESPE' : BANCAS_PADRAO[(nIdx * 3 + cIdx) % BANCAS_PADRAO.length];
       const ano = 2023 + ((nIdx + cIdx) % 4);
@@ -662,17 +619,17 @@ export function gerarQuestoesLepMilitarMassivo(): Questao[] {
           disciplinaId: n.disciplinaId,
           topicoId: n.topicoId,
           topicoNome: n.topicoNome,
-          enunciado: `(${bancaMC}) ${ctx}, analisa-se questão relativa a ${n.tema}, com foco em ${aspecto.rotulo}. À luz da legislação vigente e dos Tribunais Superiores, assinale a alternativa correta:`,
+          enunciado: `Acerca de ${n.tema}, assinale a alternativa correta, segundo a legislação vigente e a jurisprudência dos tribunais superiores:`,
           corretaTexto: regraFoco,
           corretaJust: `Alinhada rigorosamente a ${n.fundamento}.`,
           distratores: n.distratores.map((d) => ({
             texto: d.charAt(0).toUpperCase() + d.slice(1) + '.',
             just: `Contraria diretamente ${n.fundamento}.`,
           })),
-          explicacao: `${n.fundamento}: no recorte cobrado (${aspecto.rotulo}), a regra correta é que ${aspecto.texto}. Regra completa do núcleo: ${n.correta}.`,
+          explicacao: `${n.fundamento}: ${n.correta}.`,
           conceitoChave: n.fundamento,
-          armadilha: 'Confundir o texto original da lei com o regime vigente após alterações legislativas e decisões do STF.',
-          estrategia: 'Valide sempre competência judicial, prazos numéricos e se houve reforma legislativa recente.',
+          armadilha: `Não confunda: é errado dizer que ${n.falsa}.`,
+          estrategia: '',
           dificuldade: 'Médio',
           fonteUrl: n.url,
           fonteNome: n.fundamento,
@@ -702,24 +659,23 @@ export function gerarQuestoesLepMilitarMassivo(): Questao[] {
           disciplinaId: n.disciplinaId,
           topicoId: n.topicoId,
           topicoNome: n.topicoNome,
-          enunciado: `${ctx}, no tocante a ${n.tema}, julgue o item seguinte: ${assertivaJulgada}.`,
+          enunciado: `Acerca de ${n.tema}, julgue o item seguinte: ${assertivaJulgada}.`,
           gabarito: ehCerto ? 'C' : 'E',
           explicacao: ehCerto
-            ? `CERTO. ${n.fundamento}: no recorte de ${aspectoResposta.rotulo}, a assertiva reproduz a regra vigente (${aspectoResposta.texto}). Regra completa do núcleo: ${n.correta}.`
-            : `ERRADO. A proposição analisada contraria ${n.fundamento}. A regra correta do núcleo é: ${n.correta}.`,
-          justC: ehCerto ? `CORRETA. Reproduz com fidelidade o recorte de ${aspectoResposta.rotulo}.` : `INCORRETA. O item contraria ${n.fundamento}.`,
+            ? `CERTO. ${n.fundamento}: ${aspectoResposta.texto}. A regra completa: ${n.correta}.`
+            : `ERRADO. Segundo ${n.fundamento}, ${n.correta}.`,
+          justC: ehCerto ? `CORRETA. É o que prevê ${n.fundamento}.` : `INCORRETA. O item contraria ${n.fundamento}.`,
           justE: ehCerto ? `INCORRETA. A assertiva está plenamente correta.` : `CORRETA. O enunciado contém erro normativo frente a ${n.fundamento}.`,
           conceitoChave: n.fundamento,
-          armadilha: 'Inversão de prazos, competência ou vedações legais.',
-          estrategia: 'Confronte cada detalhe numérico e competencial com o texto atualizado da lei.',
+          armadilha: `Não confunda: é errado dizer que ${assertivaJulgada === n.falsa ? n.distratores[0] : n.falsa}.`,
+          estrategia: '',
           dificuldade: 'Médio',
           fonteUrl: n.url,
           fonteNome: n.fundamento,
         })
       );
 
-      if (cIdx < enfoquesExtra.length) {
-        const enf = enfoquesExtra[cIdx];
+      if (cIdx < variacoesExtra) {
         const distAlvo = n.distratores[cIdx % n.distratores.length];
         const ehCertoEx = (nIdx + cIdx) % 2 === 1;
         const bancaEx = BANCAS_PADRAO[(nIdx + cIdx + 6) % BANCAS_PADRAO.length];
@@ -735,14 +691,14 @@ export function gerarQuestoesLepMilitarMassivo(): Questao[] {
             disciplinaId: n.disciplinaId,
             topicoId: n.topicoId,
             topicoNome: n.topicoNome,
-            enunciado: `Analisando ${n.tema} ${enf}, julgue a proposição a seguir: ${ehCertoEx ? n.correta : distAlvo}.`,
+            enunciado: `Acerca de ${n.tema}, julgue o item seguinte: ${ehCertoEx ? n.correta : distAlvo}.`,
             gabarito: ehCertoEx ? 'C' : 'E',
-            explicacao: `${n.fundamento}: ${n.correta}. Aplicação ao recorte "${enf}": a proposição julgada é ${ehCertoEx ? 'a própria regra correta do núcleo' : `o distrator prioritário "${distAlvo}"`}, por isso a decisão exige confrontar a formulação literal com a exceção sumulada ou prazo atualizado.`,
+            explicacao: `${n.fundamento}: ${n.correta}.`,
             justC: ehCertoEx ? `CORRETA. Em consonância com ${n.fundamento}.` : `INCORRETA. Contraria ${n.fundamento}.`,
             justE: ehCertoEx ? `INCORRETA. A tese está correta.` : `CORRETA. O item reproduz distrator rejeitado por ${n.fundamento}.`,
             conceitoChave: n.fundamento,
-            armadilha: 'Pegadinha recorrente de súmulas do STJ ou exceções legais.',
-            estrategia: 'Cheque sempre se a afirmação respeita as Súmulas 441/491/533/535 STJ, SV 56 e Art. 125 § 4º CF.',
+            armadilha: `Não confunda: é errado dizer que ${n.falsa}.`,
+            estrategia: '',
             dificuldade: 'Difícil',
             fonteUrl: n.url,
             fonteNome: n.fundamento,

@@ -72,7 +72,7 @@ export function gerarQuestoesDireitoCasos(): Questao[] {
             { texto: `${outrosPrazos[0]} anos.`, just: `Não corresponde à faixa do Art. 109 CP para pena máxima de ${cr.faixa}.` },
             { texto: `${outrosPrazos[1]} anos.`, just: `Erro na tabela escalonada do Art. 109 do Código Penal.` },
           ],
-          explicacao: `Tabela do Art. 109 CP (pena máxima):\n- < 1 ano -> 3 anos\n- 1 a 2 anos -> 4 anos\n- > 2 até 4 anos -> 8 anos\n- > 4 até 8 anos -> 12 anos\n- > 8 até 12 anos -> 16 anos\n- > 12 anos -> 20 anos.\nArt. 115 CP: reduz-se de METADE se o agente era menor de 21 na data do fato ou maior de 70 na data da sentença.\nLogo: ${cr.prazoBase} anos${idd.metade ? ` ÷ 2 = ${formatarNum(prazoFinal, 1)} anos` : ''}.`,
+          explicacao: `Crime: ${cr.nome}. Pena máxima: ${cr.faixa}.\nTabela do Art. 109 CP (pena máxima):\n- < 1 ano -> 3 anos\n- 1 a 2 anos -> 4 anos\n- > 2 até 4 anos -> 8 anos\n- > 4 até 8 anos -> 12 anos\n- > 8 até 12 anos -> 16 anos\n- > 12 anos -> 20 anos.\nArt. 115 CP: reduz-se de METADE se o agente era menor de 21 na data do fato ou maior de 70 na data da sentença.\nLogo: ${cr.prazoBase} anos${idd.metade ? ` ÷ 2 = ${formatarNum(prazoFinal, 1)} anos` : ''}.`,
           conceitoChave: 'Art. 109 CP: 3, 4, 8, 12, 16, 20 anos; Art. 115 CP: <21 no fato ou >70 na sentença = METADE.',
           armadilha: 'Esquecer a redução pela metade do Art. 115 ou usar a tabela antiga (2 anos para <1 ano — alterada pela Lei 12.234/10 para 3 anos!).',
           estrategia: 'Decore o ritmo da tabela: 3, 4, 8, 12, 16, 20 (salta de 4 em 4 a partir do 4!).',

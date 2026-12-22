@@ -11,6 +11,7 @@ import {
   gerarChaveSubitemEdital,
   resolverLinksTopicoEdital,
 } from './editalLinks';
+import { BANCO_PROVAS } from './bancoProvasTeste';
 import { enriquecerTopicoTeoria } from './teoriaEnrichment';
 import { sanitizarEditalVerticalizadoImportado } from './urlSecurity';
 
@@ -82,9 +83,9 @@ describe('Integridade do Edital Verticalizado, Links Profundos e Manual Teórico
     }
   });
 
-  it('enriquece 100% dos tópicos nos 37 módulos com seções doutrinárias, caso aplicado e mini-quiz', () => {
-    assert.equal(TEORIA_COMPLETA_DATA.length, 37);
-    const disciplinasQuestoesIds = new Set(QUESTOES_DATA.map((q) => q.disciplinaId));
+  it('enriquece 100% dos tópicos nos 46 módulos com seções doutrinárias, caso aplicado e mini-quiz', () => {
+    assert.equal(TEORIA_COMPLETA_DATA.length, 46);
+    const disciplinasQuestoesIds = new Set([...BANCO_PROVAS.questoes, ...QUESTOES_DATA].map((q) => q.disciplinaId));
     const diplomasLeiSecaIds = new Set(DIPLOMAS_LEI_SECA.map((d) => d.id));
 
     let totalTopicos = 0;

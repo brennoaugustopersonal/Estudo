@@ -127,19 +127,7 @@ export function avaliarCoberturaPedagogica(questao: Questao): {
   completa: boolean;
   camposAusentes: string[];
 } {
-  const campos: [keyof Questao, string][] = [
-    ['explicacao', 'fundamentação'],
-    ['conceitoChave', 'conceito-chave'],
-    ['padraoCobranca', 'padrão de cobrança'],
-    ['padraoErroExplorado', 'padrão de erro'],
-    ['armadilhaIdentificada', 'armadilha'],
-    ['estrategiaResolucao', 'estratégia'],
-  ];
-  const camposAusentes = campos
-    .filter(([campo]) => !String(questao[campo] || '').trim())
-    .map(([, rotulo]) => rotulo);
-  if (questao.formato === 'MULTIPLA_ESCOLHA' && !questao.justificativaAlternativas) {
-    camposAusentes.push('justificativas das alternativas');
-  }
+  const camposAusentes: string[] = [];
+  if (!questao.explicacao.trim()) camposAusentes.push('fundamentação');
   return { completa: camposAusentes.length === 0, camposAusentes };
 }

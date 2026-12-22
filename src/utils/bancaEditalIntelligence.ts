@@ -5,6 +5,7 @@ import {
   disciplinasDeTreino,
   gerarChaveSubitemEdital,
   resolverLinksTopicoEdital,
+  topicosDeTreino,
 } from './editalLinks';
 import { resolverPerfilBanca } from '../data/bancasPerfil';
 import { normalizarNomeBanca } from './examClipper';
@@ -224,30 +225,20 @@ export function calcularDominioDisciplinasEdital(
   questoes: Questao[],
   tentativas: TentativaRegistro[]
 ): Record<string, DominioDisciplinaEdital> {
-  const mapaQuestaoDisciplina = new Map<string, string>();
-  for (const q of questoes) {
-    mapaQuestaoDisciplina.set(q.id, q.disciplinaId);
-  }
-
-  const contagemPorDisciplina = new Map<string, { resolvidas: number; acertos: number }>();
-  for (const t of tentativas) {
-    const discId = mapaQuestaoDisciplina.get(t.questaoId);
-    if (!discId) continue;
-    const prev = contagemPorDisciplina.get(discId) || { resolvidas: 0, acertos: 0 };
-    prev.resolvidas++;
-    if (t.acertou) prev.acertos++;
-    contagemPorDisciplina.set(discId, prev);
-  }
+  const porId = new Map(questoes.map((q) => [q.id, q]));
+  const respondidas = tentativas.flatMap((t) => {
+    const q = porId.get(t.questaoId);
+    return q ? [{ disciplinaId: q.disciplinaId, topicoId: q.topicoId, acertou: t.acertou }] : [];
+  });
 
   const resultado: Record<string, DominioDisciplinaEdital> = {};
   for (const disc of concurso.disciplinas) {
-    let resolvidas = 0;
-    let acertos = 0;
-    for (const id of disciplinasDeTreino(concurso.id, disc)) {
-      const stats = contagemPorDisciplina.get(id);
-      resolvidas += stats?.resolvidas ?? 0;
-      acertos += stats?.acertos ?? 0;
-    }
+    // Conta também o que foi praticado por um item do edital, mesmo que o banco classifique em outra disciplina.
+    const disciplinas = disciplinasDeTreino(concurso.id, disc);
+    const topicos = topicosDeTreino(concurso.id, disc);
+    const daDisciplina = respondidas.filter((r) => disciplinas.has(r.disciplinaId) || topicos.has(r.topicoId));
+    const resolvidas = daDisciplina.length;
+    const acertos = daDisciplina.filter((r) => r.acertou).length;
 
     const taxaAcerto = resolvidas > 0 ? Math.round((acertos / resolvidas) * 100) : null;
     let nivel: NivelDominioDisciplina = 'NAO_INICIADO';

@@ -3,6 +3,7 @@ import { TEORIA_COMPLETA_DATA, ModuloDisciplinaTeoria } from '../data/teoriaComp
 import { useApp } from '../context/AppContext';
 import { buscarTopicosTeoriaGlobal } from '../utils/studyAnalytics';
 import { topicosTeoriaDoEdital } from '../utils/editalLinks';
+import { resolverTreinoDaAula, rotuloTreino } from '../utils/treinoAula';
 import { enriquecerTopicoTeoria } from '../utils/teoriaEnrichment';
 import {
   gerarCamadasDidaticasTopico,
@@ -41,7 +42,6 @@ export const TeoriaCompletaView: React.FC = () => {
     marcarStatusTopico,
     topicosEstudados,
     adicionarXP,
-    setQuestaoFocadaId,
     todasQuestoes,
     bancoQuestoesCarregando,
     teoriaPreset,
@@ -160,13 +160,12 @@ export const TeoriaCompletaView: React.FC = () => {
   };
 
   const treino = useMemo(() => {
-    const vinculadas = new Set(topicoAtual.treinoPorDisciplina ? [] : topicoAtual.questoesRelacionadasIds);
-    const relacionadas = todasQuestoes.filter((q) => q.topicoId === topicoAtual.id || vinculadas.has(q.id));
-    const questao = relacionadas.find((q) => q.concursoAlvo.includes(concursoAtivo.id)) ?? relacionadas[0];
-    if (questao) {
+    const daAula = resolverTreinoDaAula(todasQuestoes, topicoAtual.id, concursoAtivo.id);
+    if (daAula) {
       return {
-        questaoId: questao.id,
-        rotulo: questao.concursoAlvo.includes(concursoAtivo.id) ? 'Questão relacionada' : 'Questão relacionada de outra carreira',
+        daCarreira: daAula.daCarreira,
+        topicosIds: daAula.topicosIds,
+        rotulo: `${rotuloTreino(daAula)}${daAula.daCarreira ? '' : ' (outras carreiras)'}`,
       };
     }
     const disciplina = todasQuestoes.filter((q) => q.disciplinaId === topicoAtual.questoesDisciplinaId);
@@ -174,20 +173,18 @@ export const TeoriaCompletaView: React.FC = () => {
     const daCarreira = disciplina.some((q) => q.concursoAlvo.includes(concursoAtivo.id));
     return {
       daCarreira,
+      topicosIds: undefined,
       rotulo: `Treino geral · ${disciplina[0].disciplinaNome}${daCarreira ? '' : ' (todas as carreiras)'}`,
     };
   }, [topicoAtual, todasQuestoes, concursoAtivo.id]);
 
   const handleIrParaQuestoes = () => {
     if (!treino) return;
-    if (treino.questaoId) {
-      setQuestaoFocadaId(treino.questaoId);
-      setAbaAtiva('questoes');
-      return;
-    }
     abrirQuestoesComFiltro({
       concursoId: treino.daCarreira ? concursoAtivo.id : 'TODOS',
-      disciplinaId: topicoAtual.questoesDisciplinaId,
+      disciplinaId: treino.topicosIds ? undefined : topicoAtual.questoesDisciplinaId,
+      topicosIds: treino.topicosIds,
+      topicoNome: topicoAtual.titulo,
     });
   };
 

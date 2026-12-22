@@ -426,28 +426,7 @@ const CONECTIVOS: ConectivoItem[] = [
 
 const VALORES_CONECTIVO = ['Concessão', 'Conclusão', 'Adversidade', 'Causa', 'Condição', 'Proporção', 'Finalidade'] as const;
 
-const CONTEXTOS_PORT = [
-  'Na revisão gramatical de um relatório de inquérito policial',
-  'Em questão de reescrita e correção gramatical de prova oficial',
-  'Na redação de ofício institucional endereçado ao Poder Judiciário',
-  'Durante a análise sintática de parecer jurídico administrativo',
-  'Na edição de portaria normativa da Secretaria de Segurança Pública',
-  'Em exercício de domínio da norma-padrão da Língua Portuguesa',
-  'Na correção de minuta de edital de concurso público policial',
-  'Durante a elaboração de boletim de ocorrência circunstanciado',
-  'Em avaliação de redação oficial conforme o padrão culto brasileiro',
-  'Na análise linguística de acórdão de Tribunal Superior',
-  'Durante revisão textual de nota técnica do órgão de trânsito',
-  'Em prova objetiva de Língua Portuguesa para carreiras de Estado',
-  'Na checagem normativa de despacho da Corregedoria-Geral',
-  'Em treino intensivo de morfossintaxe e coesão textual',
-  'Na adequação de comunicado oficial publicado no Diário Oficial',
-  'Durante simulado de gramática aplicada a textos jurídico-policiais',
-  'Na revisão final de texto discursivo para certame de alto nível',
-  'Em análise comparativa de estruturas sintáticas da língua culta',
-  'Durante avaliação de coesão, coerência e padrão normativo',
-  'Na leitura crítica de peça informativa oficial do Executivo',
-];
+const VARIACOES_PORT = 20;
 
 export function gerarQuestoesPortuguesRedacaoMassivo(): Questao[] {
   const lista: Questao[] = [];
@@ -458,14 +437,10 @@ export function gerarQuestoesPortuguesRedacaoMassivo(): Questao[] {
 
   for (let rIdx = 0; rIdx < todasRegras.length; rIdx++) {
     const r = todasRegras[rIdx];
-    for (let cIdx = 0; cIdx < CONTEXTOS_PORT.length; cIdx++) {
-      const ctx = CONTEXTOS_PORT[cIdx];
+    for (let cIdx = 0; cIdx < VARIACOES_PORT; cIdx++) {
       const bancaMC = BANCAS_PADRAO[(rIdx + cIdx) % BANCAS_PADRAO.length];
       const bancaCE = cIdx % 2 === 0 ? 'CEBRASPE / CESPE' : BANCAS_PADRAO[(rIdx * 2 + cIdx + 1) % BANCAS_PADRAO.length];
       const ano = 2023 + ((rIdx + cIdx) % 4);
-
-      const erroFoco = r.distratores[cIdx % r.distratores.length];
-      const aplicacaoCaso = `${ctx}: a decisão depende de reconhecer a regra específica sobre ${r.categoria} e não da fluidez da leitura coloquial. Nesta variação, rejeita-se especialmente a distorção "${erroFoco}" porque ${r.armadilha.charAt(0).toLowerCase() + r.armadilha.slice(1)}`;
 
       lista.push(
         criarMC({
@@ -479,14 +454,14 @@ export function gerarQuestoesPortuguesRedacaoMassivo(): Questao[] {
           disciplinaId: 'portugues',
           topicoId: r.topicoId,
           topicoNome: r.topicoNome,
-          enunciado: `(${bancaMC}) ${ctx}, avalia-se o emprego normativo relativo a ${r.categoria}. Assinale a alternativa integralmente correta segundo a norma-padrão da Língua Portuguesa:`,
+          enunciado: `Quanto a ${r.categoria}, assinale a alternativa correta segundo a norma-padrão da língua portuguesa:`,
           corretaTexto: r.fraseCorreta,
           corretaJust: `${r.regraResumo} ${r.explicacao}`,
           distratores: r.distratores.map((d) => ({
             texto: d,
             just: `Incorreta segundo a norma culta. ${r.explicacao}`,
           })),
-          explicacao: `${r.regraResumo} ${r.explicacao} Aplicação contextual: ${aplicacaoCaso}`,
+          explicacao: `${r.regraResumo} ${r.explicacao}`,
           conceitoChave: r.regraResumo,
           armadilha: r.armadilha,
           estrategia: 'Identifique o termo regente/sujeito ou fator atrativo e aplique a regra gramatical estrita sem se guiar pela fala coloquial.',
@@ -509,9 +484,9 @@ export function gerarQuestoesPortuguesRedacaoMassivo(): Questao[] {
           disciplinaId: 'portugues',
           topicoId: r.topicoId,
           topicoNome: r.topicoNome,
-          enunciado: `${ctx}, considerando as regras sobre ${r.categoria}, julgue a correção gramatical da seguinte formulação à luz da norma-padrão: "${ehCerto ? r.fraseCorreta : r.fraseErrada}"`,
+          enunciado: `Quanto a ${r.categoria}, julgue se a frase a seguir está de acordo com a norma-padrão: "${ehCerto ? r.fraseCorreta : r.fraseErrada}"`,
           gabarito: ehCerto ? 'C' : 'E',
-          explicacao: `${r.regraResumo} ${r.explicacao} Aplicação contextual: ${aplicacaoCaso}`,
+          explicacao: `${r.regraResumo} ${r.explicacao}`,
           justC: ehCerto ? `CORRETA. ${r.explicacao}` : `INCORRETA. Há desvio normativo: ${r.explicacao}`,
           justE: ehCerto ? `INCORRETA. A construção respeita plenamente a norma culta: ${r.explicacao}` : `CORRETA. O período viola a norma-padrão (${r.armadilha}).`,
           conceitoChave: r.regraResumo,
@@ -530,14 +505,10 @@ export function gerarQuestoesPortuguesRedacaoMassivo(): Questao[] {
     const c = CONECTIVOS[i];
     const outrosValores = VALORES_CONECTIVO.filter((v) => v !== c.valor);
 
-    for (let k = 0; k < CONTEXTOS_PORT.length; k++) {
-      const ctx = CONTEXTOS_PORT[k];
+    for (let k = 0; k < VARIACOES_PORT; k++) {
       const bancaMC = BANCAS_PADRAO[(i + k) % BANCAS_PADRAO.length];
       const bancaCE = k % 2 === 0 ? 'CEBRASPE / CESPE' : BANCAS_PADRAO[(i * 3 + k) % BANCAS_PADRAO.length];
       const ano = 2023 + ((i + k) % 4);
-
-      const valorDistrator = outrosValores[(i + k) % outrosValores.length];
-      const analiseConectivo = `Neste recorte (${ctx}), a verificação decisiva é substituir mentalmente "${c.conectivo}" por "${c.substitutoValido}" e observar se a relação entre as orações se preserva. O distrator prioritário "${valorDistrator}" deve ser rejeitado porque altera a lógica do período para um valor que não combina com a construção apresentada.`;
 
       lista.push(
         criarMC({
@@ -551,14 +522,14 @@ export function gerarQuestoesPortuguesRedacaoMassivo(): Questao[] {
           disciplinaId: 'portugues',
           topicoId: 'periodo-composto-conectivos',
           topicoNome: 'Período Composto, Orações e Valores dos Conectivos',
-          enunciado: `(${bancaMC}) ${ctx}, lê-se o período: "${c.exemplo}". O elemento coesivo "${c.conectivo}" estabelece relação lógico-semântica de:`,
+          enunciado: `Leia o período: "${c.exemplo}". O elemento coesivo "${c.conectivo}" estabelece relação lógico-semântica de:`,
           corretaTexto: `${c.valor} (equivalente a "${c.substitutoValido}")`,
           corretaJust: `"${c.conectivo}" expressa valor semântico de ${c.valor.toLowerCase()}, podendo ser substituído por "${c.substitutoValido}" com manutenção do sentido lógico.`,
           distratores: outrosValores.slice(0, 3).map((v) => ({
             texto: `${v}`,
             just: `Incorreta: "${c.conectivo}" não tem valor de ${v.toLowerCase()}, mas sim de ${c.valor.toLowerCase()}.`,
           })),
-          explicacao: `No período analisado ("${c.exemplo}"), o conectivo "${c.conectivo}" estabelece relação lógico-semântica de ${c.valor.toLowerCase()}, podendo ser substituído sem prejuízo de sentido por "${c.substitutoValido}". Cuidado para não confundir conectivos eruditos como conquanto (concessão) e porquanto (causa). ${analiseConectivo}`,
+          explicacao: `No período analisado ("${c.exemplo}"), o conectivo "${c.conectivo}" estabelece relação lógico-semântica de ${c.valor.toLowerCase()}, podendo ser substituído sem prejuízo de sentido por "${c.substitutoValido}". Cuidado para não confundir conectivos eruditos como conquanto (concessão) e porquanto (causa).`,
           conceitoChave: `Conectivo "${c.conectivo}" = ${c.valor}`,
           armadilha: 'Confundir "conquanto" (concessão) com "porquanto" (causa) ou "posto que" (concessão, não causa) e "pois" posposto (conclusão).',
           estrategia: 'Teste a substituição pelo conectivo padrão da classe ("embora" p/ concessão, "portanto" p/ conclusão, "porque" p/ causa, "mas" p/ adversidade).',
@@ -582,9 +553,9 @@ export function gerarQuestoesPortuguesRedacaoMassivo(): Questao[] {
           disciplinaId: 'portugues',
           topicoId: 'periodo-composto-conectivos',
           topicoNome: 'Período Composto, Orações e Valores dos Conectivos',
-          enunciado: `${ctx}, analise o período "${c.exemplo}". Nesse contexto, o conectivo "${c.conectivo}" introduz valor lógico-semântico de ${ehCerto ? `${c.valor.toLowerCase()} (admitindo substituição semântica por "${c.substitutoValido}")` : `${valorFalso.toLowerCase()}`}.`,
+          enunciado: `Analise o período "${c.exemplo}". Nesse contexto, o conectivo "${c.conectivo}" introduz valor lógico-semântico de ${ehCerto ? `${c.valor.toLowerCase()} (admitindo substituição semântica por "${c.substitutoValido}")` : `${valorFalso.toLowerCase()}`}.`,
           gabarito: ehCerto ? 'C' : 'E',
-          explicacao: `No período "${c.exemplo}", o conectivo "${c.conectivo}" exprime valor lógico-semântico de ${c.valor.toLowerCase()} (equivalente funcional a "${c.substitutoValido}"), razão pela qual o gabarito é ${ehCerto ? 'CERTO' : `ERRADO (a assertiva trocou por ${valorFalso.toLowerCase()})`}. ${analiseConectivo}`,
+          explicacao: `No período "${c.exemplo}", o conectivo "${c.conectivo}" exprime valor lógico-semântico de ${c.valor.toLowerCase()} (equivalente funcional a "${c.substitutoValido}"), razão pela qual o gabarito é ${ehCerto ? 'CERTO' : `ERRADO (a assertiva trocou por ${valorFalso.toLowerCase()})`}.`,
           justC: ehCerto ? `CORRETA. "${c.conectivo}" tem valor de ${c.valor.toLowerCase()}.` : `INCORRETA. O valor real de "${c.conectivo}" é ${c.valor.toLowerCase()}, e não ${valorFalso.toLowerCase()}.`,
           justE: ehCerto ? `INCORRETA. A classificação semântica está exata.` : `CORRETA. O item atribuiu valor semântico trocado ao conectivo "${c.conectivo}".`,
           conceitoChave: `Semântica de "${c.conectivo}" (${c.valor})`,

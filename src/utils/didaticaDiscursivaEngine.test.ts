@@ -8,7 +8,7 @@ import {
 import { TEORIA_COMPLETA_DATA } from '../data/teoriaCompleta';
 import { CASOS_DISCURSIVOS } from '../data/discursivas';
 
-test('gerarCamadasDidaticasTopico gera 3 camadas completas para todos os 203+ topicos da teoria', () => {
+test('gerarCamadasDidaticasTopico gera 3 camadas completas para todos os topicos da teoria', () => {
   let totalTopicos = 0;
   for (const modulo of TEORIA_COMPLETA_DATA) {
     for (const topico of modulo.topicos) {

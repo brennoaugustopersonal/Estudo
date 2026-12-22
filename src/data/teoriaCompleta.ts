@@ -11,6 +11,7 @@ import { TEORIA_NOVOS_MODULOS_COMPLETOS } from './teoriaNovosModulosCompletos';
 import { TEORIA_MILITARES_CIENCIAS } from './teoriaMilitaresCiencias';
 import { TEORIA_MILITARES_DIREITO_OPER } from './teoriaMilitaresDireitoOper';
 import { TEORIA_ENFERMAGEM_SUTRAN } from './teoriaEnfermagemSutran';
+import { TEORIA_AULAS_TEMAS, TEORIA_MODULOS_TEMAS } from './teoriaTemas';
 
 export interface SecaoDoutrinaria {
   titulo: string;
@@ -856,6 +857,7 @@ const TODOS_MODULOS_BRUTOS: ModuloDisciplinaTeoria[] = [
   ...TEORIA_MILITARES_CIENCIAS,
   ...TEORIA_MILITARES_DIREITO_OPER,
   ...TEORIA_ENFERMAGEM_SUTRAN,
+  ...TEORIA_MODULOS_TEMAS,
 ];
 
 export const TEORIA_COMPLETA_DATA: ModuloDisciplinaTeoria[] = TODOS_MODULOS_BRUTOS.map((modulo) => ({
@@ -872,5 +874,6 @@ export const TEORIA_COMPLETA_DATA: ModuloDisciplinaTeoria[] = TODOS_MODULOS_BRUT
     ...(TEORIA_EXPANSAO_PROFUNDA_2[modulo.id] || []),
     ...(TEORIA_EXPANSAO_PROFUNDA_3[modulo.id] || []),
     ...(TEORIA_EXPANSAO_PF_PRF[modulo.id] || []),
+    ...(TEORIA_AULAS_TEMAS[modulo.id] || []),
   ],
 }));

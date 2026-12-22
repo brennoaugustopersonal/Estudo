@@ -58,7 +58,7 @@ import { consumirEstadoNavegacaoRecarregado, registrarEstadoNavegacao } from '..
 
 import { chaveAluno } from '../utils/studentStorage';
 import { prepararBackup } from '../utils/restoreBackup';
-import { vinculos } from '../utils/versoesQuestoes';
+import { historicoSemRepetidas, vinculos } from '../utils/versoesQuestoes';
 import { carregarProvasReais } from '../utils/carregarProvasReais';
 import { ordenarPorRelevancia } from '../utils/ordemQuestoes';
 import type { BancoProvasReais } from '../utils/provasReais';
@@ -440,6 +440,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode; uid: string }> =
   const [questoesBase, setQuestoesBase] = useState<Questao[]>([]);
   const [bancoQuestoesCarregando, setBancoQuestoesCarregando] = useState(true);
   const [provasReais, setProvasReais] = useState<BancoProvasReais | null>(null);
+  const [questoesRepetidas, setQuestoesRepetidas] = useState<Map<string, string>>(() => new Map());
   const [erroProvasReais, setErroProvasReais] = useState(false);
   const [erroPersistencia, setErroPersistencia] = useState<string | null>(null);
   const [hidratado, setHidratado] = useState(false);
@@ -484,8 +485,11 @@ export const AppProvider: React.FC<{ children: React.ReactNode; uid: string }> =
     const oficiais = carregarOficiais();
     void (async () => {
       let treino: Questao[] = [];
+      let repetidas = new Map<string, string>();
       try {
-        treino = (await import('../data/questoes')).QUESTOES_DATA;
+        const banco = await import('../data/questoes');
+        treino = banco.QUESTOES_DATA;
+        repetidas = banco.QUESTOES_REPETIDAS;
       } catch (erro) {
         console.error('Erro ao carregar banco local de questões:', erro);
       }
@@ -497,6 +501,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode; uid: string }> =
       ]);
       if (!ativo) return;
       setQuestoesBase(treino);
+      setQuestoesRepetidas(repetidas);
       if (provas) setProvasReais(provas);
       setBancoQuestoesCarregando(false);
       if (!provas) {
@@ -780,15 +785,29 @@ export const AppProvider: React.FC<{ children: React.ReactNode; uid: string }> =
       ),
     [questoesBase, provasReais, questoesRecortadas, concursoAtivo]
   );
-  const mapaQuestoes = useMemo(() => {
-    const mapa = new Map(todasQuestoes.map((q) => [q.id, q]));
-    // Respostas antigas podem apontar para a cópia da questão em outra prova.
-    provasReais?.apelidos.forEach((atual, antigo) => {
-      const q = mapa.get(atual);
-      if (q && !mapa.has(antigo)) mapa.set(antigo, q);
-    });
-    return mapa;
-  }, [todasQuestoes, provasReais]);
+  // Respostas antigas podem apontar para uma cópia: a mesma questão em outra prova
+  // ou uma variação de treino que saiu do banco por ser repetida.
+  const { mapaQuestoes, semRepetidas } = useMemo(() => {
+    const mapaQuestoes = new Map(todasQuestoes.map((q) => [q.id, q]));
+    const apelidos = new Map<string, string>();
+    for (const origem of [provasReais?.apelidos, questoesRepetidas]) {
+      origem?.forEach((atual, antigo) => {
+        const q = mapaQuestoes.get(atual);
+        if (!q || mapaQuestoes.has(antigo)) return;
+        mapaQuestoes.set(antigo, q);
+        apelidos.set(antigo, atual);
+      });
+    }
+    return { mapaQuestoes, semRepetidas: historicoSemRepetidas(apelidos, mapaQuestoes) };
+  }, [todasQuestoes, provasReais, questoesRepetidas]);
+
+  useEffect(() => {
+    if (!hidratado) return;
+    setTentativas(semRepetidas.tentativas);
+    setItensRevisao(semRepetidas.revisoes);
+    setQuestoesFavoritas(semRepetidas.favoritas);
+    setAnotacoesQuestoes(semRepetidas.anotacoes);
+  }, [hidratado, semRepetidas, tentativas, itensRevisao, questoesFavoritas, anotacoesQuestoes]);
 
   const adicionarQuestoesRecortadas = (novas: Questao[]) => {
     if (!novas.length) return;

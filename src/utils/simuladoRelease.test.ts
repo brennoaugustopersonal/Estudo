@@ -72,8 +72,7 @@ test('PMCE: o prazo de prescrição do art. 74 varia conforme a sanção', () =>
 
 test('PMGO: compartilha crimes do CPM sem incluir a hierarquia da PMMA', () => {
   const go = QUESTOES_DATA.filter(q => q.concursoAlvo.includes('pmgo-soldado'));
-  assert.ok(go.some(q => q.id === 'eng-mil-desercao-dia-9'));
-  assert.ok(go.some(q => q.id === 'eng-mil-mc-cor-desercao'));
+  assert.ok(go.some(q => q.id.startsWith('eng-mil-') && q.id.includes('desercao')));
   assert.ok(!go.some(q => q.id.endsWith('hierarquia-pmma')));
   assert.ok(QUESTOES_DATA.some(q => q.id.endsWith('hierarquia-pmma') && q.concursoAlvo.includes('pmma-soldado')));
 });
@@ -81,7 +80,7 @@ test('PMGO: compartilha crimes do CPM sem incluir a hierarquia da PMMA', () => {
 test('os oficiais de CE e PI recebem apenas a geohistória do próprio estado', () => {
   for (const [uf, topico] of [['ce', 'historia-geo-ceara'], ['pi', 'historia-geo-piaui']]) {
     const locais = QUESTOES_DATA.filter(q => q.topicoId === topico);
-    assert.equal(locais.length, 2);
+    assert.ok(locais.length >= 6, `${topico}: ${locais.length}`);
     for (const q of locais) {
       assert.deepEqual(new Set(q.concursoAlvo), new Set([`pm${uf}-soldado`, `cfo-pm${uf}`, `cfo-cbm${uf}`]));
     }

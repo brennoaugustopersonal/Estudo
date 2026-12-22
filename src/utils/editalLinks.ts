@@ -1,4 +1,5 @@
 import type { Concurso, ConcursoId, DisciplinaEdital, Questao, TopicoEdital } from '../types';
+import { topicosDaAula } from './indiceTeoria';
 import type { CampoChecklistEdital, MapaEditalVerticalizado, ProgressoSubitemEdital } from '../types/autonomy';
 
 export interface LinksTopicoResolvido {
@@ -193,6 +194,33 @@ export const MAPA_MODULO_TEORIA_PARA_ESTUDO: Record<
   'sutran-detran-engenharia-fiscalizacao': {
     questoesDisciplinaId: 'ctb-especifica',
     leiSecaDiplomaId: 'ctb-lei-9503',
+  },  'atualizacao-legislativa-2025-2026': {
+    questoesDisciplinaId: 'dir-penal',
+    leiSecaDiplomaId: 'codigo-penal',
+  },
+  'medicina-legal-pericia': {
+    questoesDisciplinaId: 'medicina-legal',
+  },
+  'direito-civil-empresarial': {
+    questoesDisciplinaId: 'dir-civil',
+  },
+  'tributario-financeiro': {
+    questoesDisciplinaId: 'dir-tributario',
+  },
+  'direito-ambiental': {
+    questoesDisciplinaId: 'dir-ambiental',
+  },
+  'direito-eleitoral': {
+    questoesDisciplinaId: 'dir-eleitoral',
+  },
+  'administracao-arquivologia': {
+    questoesDisciplinaId: 'administracao-geral',
+  },
+  'historia-geografia-brasil': {
+    questoesDisciplinaId: 'geohistoria-militar',
+  },
+  'biologia-bombeiros-pericia': {
+    questoesDisciplinaId: 'biologia',
   },
 };
 
@@ -439,6 +467,16 @@ export function disciplinasDeTreino(concursoId: ConcursoId, disciplina: Discipli
   return ids;
 }
 
+/** Tópicos do banco que o botão "Praticar" abre a partir de cada item da disciplina. */
+export function topicosDeTreino(concursoId: ConcursoId, disciplina: DisciplinaEdital): Set<string> {
+  return new Set(
+    disciplina.topicos.flatMap((topico) => {
+      const { teoriaTopicoId } = resolverLinksTopicoEdital(concursoId, disciplina.id, topico);
+      return [topico.id, ...(teoriaTopicoId ? topicosDaAula(teoriaTopicoId) : [])];
+    })
+  );
+}
+
 export function topicosTeoriaDoEdital(concurso: Concurso): Map<string, Set<string>> {
   const modulos = new Map<string, Set<string>>();
   for (const disciplina of concurso.disciplinas) {
@@ -455,20 +493,20 @@ export function topicosTeoriaDoEdital(concurso: Concurso): Map<string, Set<strin
 
 interface TreinoDisciplina {
   nome: string;
-  porTopico: Map<string, string>;
+  porTopico: Map<string, { total: number; oficiais: number }>;
 }
 
-// O solver busca texto em topicoNome. Só enviamos termos encontrados no recorte ativo.
 export function indexarTreinoEdital(concursoId: ConcursoId, questoes: Questao[]) {
   const disciplinas = new Map<string, TreinoDisciplina>();
+  const porTopico: TreinoDisciplina['porTopico'] = new Map();
   for (const q of questoes) {
     if (!q.concursoAlvo.includes(concursoId)) continue;
-    let treino = disciplinas.get(q.disciplinaId);
-    if (!treino) {
-      treino = { nome: q.disciplinaNome, porTopico: new Map() };
-      disciplinas.set(q.disciplinaId, treino);
-    }
-    treino.porTopico.set(q.topicoId, q.topicoNome);
+    // Os totais por tópico valem para todas as disciplinas: a mesma aula pode ser cobrada em mais de uma.
+    if (!disciplinas.has(q.disciplinaId)) disciplinas.set(q.disciplinaId, { nome: q.disciplinaNome, porTopico });
+    const contagem = porTopico.get(q.topicoId) ?? { total: 0, oficiais: 0 };
+    contagem.total++;
+    if (q.tipo === 'REAL') contagem.oficiais++;
+    porTopico.set(q.topicoId, contagem);
   }
   return disciplinas;
 }
@@ -482,8 +520,14 @@ export function resolverTreinoEdital(
   const treino = indice.get(disciplinaId);
   if (!treino) return undefined;
   const idBanco = topicoId === 'prf-geo-fronteiras' ? 'prf-geopolitica-direitos-rodovias' : topicoId;
-  const busca = treino.porTopico.get(idBanco) || (teoriaTopicoId && treino.porTopico.get(teoriaTopicoId));
-  return { disciplinaId, busca, nome: treino.nome };
+  const candidatos = new Set([idBanco, ...(teoriaTopicoId ? topicosDaAula(teoriaTopicoId) : [])]);
+  const topicosIds = [...candidatos].filter((id) => treino.porTopico.has(id));
+  const soma = { total: 0, oficiais: 0 };
+  for (const id of topicosIds) {
+    soma.total += treino.porTopico.get(id)!.total;
+    soma.oficiais += treino.porTopico.get(id)!.oficiais;
+  }
+  return { disciplinaId, topicosIds: topicosIds.length ? topicosIds : undefined, nome: treino.nome, ...soma };
 }
 
 export function obterProgressoSubitem(

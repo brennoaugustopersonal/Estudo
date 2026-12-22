@@ -278,28 +278,7 @@ const NUCLEOS_TRANSITO_LOCAL: NucleoTransito[] = [
   },
 ];
 
-const CONTEXTOS_TRANSITO = [
-  'Durante blitz de fiscalização viária integrada',
-  'Na análise de recurso administrativo protocolado na JARI',
-  'Em operação da SETRAN no perímetro urbano de Imperatriz',
-  'Durante fiscalização em rodovia federal pela PRF',
-  'Na capacitação técnica de Agentes de Trânsito municipais',
-  'Em julgamento colegiado de segunda instância no CETRAN',
-  'Durante abordagem de segurança viária com etilômetro e consulta RENACH',
-  'Na lavratura eletrônica de Auto de Infração de Trânsito (AIT)',
-  'Em auditoria de consistência documental de autos de infração',
-  'Durante vistoria preventiva de transporte escolar e coletivo',
-  'Em operação conjunta de segurança pública e mobilidade urbana',
-  'Na revisão normativa da legislação de trânsito vigente',
-  'Durante treinamento prático baseado no MBFT e Resoluções do CONTRAN',
-  'Em questão objetiva de legislação específica para concursos de trânsito e segurança',
-  'Na apuração de sinistro de trânsito com lesão corporal e embriaguez',
-  'Durante atendimento de ocorrência viária de alta complexidade',
-  'Na orientação operacional de equipe de patrulhamento comunitário',
-  'Em parecer técnico-jurídico da Diretoria de Operações de Trânsito',
-  'Durante análise de caso prático sobre mobilidade e estatutos funcionais',
-  'Em bateria simulada com foco em bancas municipais, estaduais e nacionais',
-];
+const VARIACOES_TRANSITO = 20;
 
 
 interface AspectoTransito {
@@ -481,7 +460,7 @@ export function gerarQuestoesTransitoSegurancaMassivo(): Questao[] {
           disciplinaId: 'ctb-especifica',
           topicoId: 'velocidades-art61-218',
           topicoNome: 'Limites de Velocidade (Art. 61) e Excesso (Art. 218 CTB)',
-          enunciado: `(${bancaA}) Em ${v.via}, radar homologado registra ${v.veiculo} com velocidade considerada (após margem de erro metrológica) de ${velConsiderada} km/h. Considerando o limite legal do Art. 61 e as faixas do Art. 218 do CTB, qual é o enquadramento correto?`,
+          enunciado: `Em ${v.via}, radar homologado registra ${v.veiculo} com velocidade considerada (após margem de erro metrológica) de ${velConsiderada} km/h. Considerando o limite legal do Art. 61 e as faixas do Art. 218 do CTB, qual é o enquadramento correto?`,
           corretaTexto: enquadramento,
           corretaJust: `Limite da via (${v.artigo}): ${v.maxKmH} km/h. Velocidade considerada: ${velConsiderada} km/h -> excesso de ${excessoFmt}% -> ${artigo218} (${gravidade}).`,
           distratores: opcoesTodas.map((d) => ({
@@ -557,29 +536,11 @@ export function gerarQuestoesTransitoSegurancaMassivo(): Questao[] {
   // 2. NÚCLEOS DE TRÂNSITO, CONTRAN/MBFT, IMPERATRIZ, GMI, PCMA E GEO-HISTÓRIA MA
   // 19 núcleos × 20 contextos × 2 formatos = 760 + 19 × 16 contextos extras (3ª variação) = 1.064 questões -> Total Engine 4 = 1.424 questões
   // Vamos fazer 20 contextos × 2 formatos = 760 + 20 contextos × 1 extra (alternando MC/CE) = 1.140 -> Total Engine 4 = 1.500 questões + 240 extras para CONTRAN/CTB = 1.740!
-  const focosExtras = [
-    'sob o enfoque da fiscalização prática em campo',
-    'à luz das atualizações normativas de 2020 a 2025',
-    'segundo a jurisprudência vinculante e a literalidade legal',
-    'em revisão final para provas objetivas de alta concorrência',
-    'na perspectiva do controle de legalidade dos atos administrativos',
-    'conforme os manuais oficiais e estatutos aplicáveis à carreira',
-    'na resolução de conflitos normativos em ocorrências reais',
-    'segundo os critérios de cobrança recorrentes em concursos públicos',
-    'em auditoria interna de procedimentos operacionais padrão',
-    'na preparação integrada para provas objetivas e discursivas',
-    'diante de questionamento formal apresentado por administrado',
-    'em avaliação técnica de comissão examinadora especializada',
-    'no contexto de cooperação federativa entre órgãos públicos',
-    'conforme as diretrizes nacionais de segurança pública e trânsito',
-    'em simulado temático focado em pegadinhas clássicas de prova',
-    'na interpretação sistemática da legislação especial vigente',
-  ];
+  const variacoesExtra = 16;
 
   for (let nIdx = 0; nIdx < NUCLEOS_TRANSITO_LOCAL.length; nIdx++) {
     const n = NUCLEOS_TRANSITO_LOCAL[nIdx];
-    for (let cIdx = 0; cIdx < CONTEXTOS_TRANSITO.length; cIdx++) {
-      const ctx = CONTEXTOS_TRANSITO[cIdx];
+    for (let cIdx = 0; cIdx < VARIACOES_TRANSITO; cIdx++) {
       const bancaMC = BANCAS_PADRAO[(nIdx + cIdx) % BANCAS_PADRAO.length];
       const bancaCE = cIdx % 2 === 0 ? 'CEBRASPE / CESPE' : BANCAS_PADRAO[(nIdx * 3 + cIdx) % BANCAS_PADRAO.length];
       const ano = 2023 + ((nIdx + cIdx) % 4);
@@ -599,17 +560,17 @@ export function gerarQuestoesTransitoSegurancaMassivo(): Questao[] {
           disciplinaId: n.disciplinaId,
           topicoId: n.topicoId,
           topicoNome: n.topicoNome,
-          enunciado: `(${bancaMC}) ${ctx}, analisa-se regra essencial sobre ${n.tema}, com foco em ${aspecto.rotulo}. Com base na legislação vigente e na jurisprudência atualizada, assinale a alternativa correta:`,
+          enunciado: `Acerca de ${n.tema}, assinale a alternativa correta, segundo a legislação vigente e a jurisprudência atualizada:`,
           corretaTexto: regraFoco,
           corretaJust: `Em exata conformidade com ${n.fundamento}.`,
           distratores: n.distratores.map((d) => ({
             texto: d.charAt(0).toUpperCase() + d.slice(1) + '.',
             just: `Contraria diretamente ${n.fundamento}.`,
           })),
-          explicacao: `${n.fundamento}: no recorte cobrado (${aspecto.rotulo}), a regra correta é que ${aspecto.texto}. Regra completa do núcleo: ${n.correta}.`,
+          explicacao: `${n.fundamento}: ${n.correta}.`,
           conceitoChave: n.fundamento,
-          armadilha: 'Cobrança de normas desatualizadas (antes das Leis 14.071/20, 14.229/21, 14.599/23 ou RE 608.588/25).',
-          estrategia: 'Verifique datas de vigência das alterações recentes do CTB, Resoluções do CONTRAN e decisões recentes do STF.',
+          armadilha: `Não confunda: é errado dizer que ${n.falsa}.`,
+          estrategia: '',
           dificuldade: 'Médio',
           fonteUrl: n.url,
           fonteNome: n.fundamento,
@@ -639,24 +600,23 @@ export function gerarQuestoesTransitoSegurancaMassivo(): Questao[] {
           disciplinaId: n.disciplinaId,
           topicoId: n.topicoId,
           topicoNome: n.topicoNome,
-          enunciado: `${ctx}, no tocante a ${n.tema}, julgue o item a seguir: ${assertivaJulgada}.`,
+          enunciado: `Acerca de ${n.tema}, julgue o item a seguir: ${assertivaJulgada}.`,
           gabarito: ehCerto ? 'C' : 'E',
           explicacao: ehCerto
-            ? `CERTO. ${n.fundamento}: no recorte de ${aspectoResposta.rotulo}, a assertiva reproduz a regra vigente (${aspectoResposta.texto}). Regra completa do núcleo: ${n.correta}.`
-            : `ERRADO. A proposição analisada contraria ${n.fundamento}. A regra correta do núcleo é: ${n.correta}.`,
-          justC: ehCerto ? `CORRETA. Corresponde fielmente ao recorte de ${aspectoResposta.rotulo}.` : `INCORRETA. O item viola ${n.fundamento}.`,
+            ? `CERTO. ${n.fundamento}: ${aspectoResposta.texto}. A regra completa: ${n.correta}.`
+            : `ERRADO. Segundo ${n.fundamento}, ${n.correta}.`,
+          justC: ehCerto ? `CORRETA. É o que prevê ${n.fundamento}.` : `INCORRETA. O item viola ${n.fundamento}.`,
           justE: ehCerto ? `INCORRETA. A afirmação está correta nos termos de ${n.fundamento}.` : `CORRETA. O item apresenta tese superada ou contrária a ${n.fundamento}.`,
           conceitoChave: n.fundamento,
-          armadilha: 'Troca de prazos, competências de órgãos do SNT ou limites legais municipais/estaduais.',
-          estrategia: 'Cheque sempre qual órgão tem a atribuição legal e se houve atualização recente pelo Congresso ou STF.',
+          armadilha: `Não confunda: é errado dizer que ${assertivaJulgada === n.falsa ? n.distratores[0] : n.falsa}.`,
+          estrategia: '',
           dificuldade: 'Médio',
           fonteUrl: n.url,
           fonteNome: n.fundamento,
         })
       );
 
-      if (cIdx < focosExtras.length) {
-        const foco = focosExtras[cIdx];
+      if (cIdx < variacoesExtra) {
         const ehCertoExtra = (nIdx + cIdx) % 2 === 1;
         const aspectoExtra = aspectos[(cIdx + 2) % aspectos.length];
         const tesesIncorretasExtra = [n.falsa, ...n.distratores];
@@ -676,16 +636,16 @@ export function gerarQuestoesTransitoSegurancaMassivo(): Questao[] {
             disciplinaId: n.disciplinaId,
             topicoId: n.topicoId,
             topicoNome: n.topicoNome,
-            enunciado: `Analisando ${n.tema} ${foco}, julgue a proposição seguinte: ${assertivaExtra}.`,
+            enunciado: `Acerca de ${n.tema}, julgue o item a seguir: ${assertivaExtra}.`,
             gabarito: ehCertoExtra ? 'C' : 'E',
             explicacao: ehCertoExtra
-              ? `CERTO. ${n.fundamento}: a proposição reproduz o recorte de ${aspectoExtra.rotulo} (${aspectoExtra.texto}). Regra completa do núcleo: ${n.correta}.`
-              : `ERRADO. A proposição reproduz um distrator clássico e contraria ${n.fundamento}. A regra correta do núcleo é: ${n.correta}.`,
-            justC: ehCertoExtra ? `CORRETA. Reproduz fielmente o recorte de ${aspectoExtra.rotulo}.` : `INCORRETA. Contraria diretamente ${n.fundamento}.`,
+              ? `CERTO. ${n.fundamento}: ${aspectoExtra.texto}. A regra completa: ${n.correta}.`
+              : `ERRADO. Segundo ${n.fundamento}, ${n.correta}.`,
+            justC: ehCertoExtra ? `CORRETA. É o que prevê ${n.fundamento}.` : `INCORRETA. Contraria diretamente ${n.fundamento}.`,
             justE: ehCertoExtra ? `INCORRETA. A proposição está plenamente correta.` : `CORRETA. Trata-se de erro clássico rejeitado por ${n.fundamento}.`,
             conceitoChave: n.fundamento,
-            armadilha: 'Pegadinha de exceções normativas ou confusão de competência.',
-            estrategia: 'Compare a redação com a literalidade da norma vigente citada no fundamento.',
+            armadilha: `Não confunda: é errado dizer que ${assertivaExtra === n.falsa ? n.distratores[0] : n.falsa}.`,
+            estrategia: '',
             dificuldade: 'Difícil',
             fonteUrl: n.url,
             fonteNome: n.fundamento,

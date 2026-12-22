@@ -133,6 +133,9 @@ function normalizarQuestoesDisciplinaId(rawId: string | undefined, fallback: str
       return 'direitos-humanos';
     case 'geohistoria-ma':
       return 'geohistoria-imperatriz';
+    case 'geohistoria-geral':
+    case 'geohistoria-estados':
+      return 'geohistoria-militar';
     case 'rlm':
       return 'raciocinio-logico';
     default:

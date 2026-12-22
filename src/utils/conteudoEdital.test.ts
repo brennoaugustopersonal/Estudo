@@ -48,8 +48,8 @@ test('cada filtro do edital encontra treino na carreira e o primeiro erro entra 
         conferirBuscaLei(links);
         const treino = resolverTreinoEdital(indice, topico.id, links.questoesDisciplinaId, links.teoriaTopicoId);
         assert.ok(treino, `${concurso.id}/${topico.id}`);
-        const questao = QUESTOES_DATA.find((q) => q.disciplinaId === treino.disciplinaId
-          && q.concursoAlvo.includes(concurso.id) && (!treino.busca || q.topicoNome === treino.busca));
+        const questao = QUESTOES_DATA.find((q) => q.concursoAlvo.includes(concurso.id)
+          && (treino.topicosIds ? treino.topicosIds.includes(q.topicoId) : q.disciplinaId === treino.disciplinaId));
         assert.ok(questao, topico.id);
         if (topico.id === 'prf-geo-fronteiras') {
           assert.equal(questao.topicoId, 'prf-geopolitica-direitos-rodovias');
@@ -107,7 +107,7 @@ test('teoria abre destinos válidos e a aula de banco relacional compara SQL', (
 });
 
 test('banco ativo preserva o treino e separa atribuições contestadas do inventário', () => {
-  assert.ok(QUESTOES_DATA.length >= 15000, `banco de treino encolheu: ${QUESTOES_DATA.length}`);
+  assert.ok(QUESTOES_DATA.length >= 4500, `banco de treino encolheu: ${QUESTOES_DATA.length}`);
   assert.equal(QUESTOES_DATA.filter((q) => q.tipo === 'REAL').length, 0);
   for (const [id, numero] of [['01', '92'], ['02', '94']]) {
     const q = QUESTOES_DATA.find((item) => item.id === 'cebraspe-pcdf-custodia-' + id)!;

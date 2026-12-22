@@ -1,7 +1,7 @@
 /** Nome exibido de cada disciplina do banco. Fonte única para treino, provas reais e filtros. */
 export const DISCIPLINAS_CANONICAS_MAP: Record<string, string> = {
   portugues: 'Língua Portuguesa',
-  'lingua-estrangeira': 'Língua Inglesa',
+  'lingua-estrangeira': 'Língua Estrangeira',
   'raciocinio-logico': 'Raciocínio Lógico e Matemática',
   'matematica-militar': 'Matemática',
   'estatistica-pf': 'Estatística e Probabilidade',

@@ -181,26 +181,7 @@ const NUCLEOS_TI_INFO: NucleoTiInfo[] = [
   },
 ];
 
-const CONTEXTOS_TI = [
-  'Em auditoria forense de sistemas conduzida pela Polícia Federal',
-  'Durante manutenção crítica no ambiente de produção governamental',
-  'Na análise de banco de dados de investigação criminal',
-  'Em prova objetiva de Tecnologia da Informação para Carreiras Policiais',
-  'Durante resposta a incidente de segurança cibernética',
-  'Na configuração de servidores Linux e políticas de firewall',
-  'Em relatório técnico de perícia em informática forense',
-  'Durante migração de sistemas legados para nuvem corporativa',
-  'Na elaboração de consulta analítica sobre base de ocorrências',
-  'Em simulado intensivo voltado ao edital da Polícia Federal',
-  'Durante validação de planilhas e automação administrativa',
-  'Na revisão de arquitetura de redes e protocolos corporativos',
-  'Em capacitação técnica sobre criptografia e certificação digital',
-  'Durante diagnóstico de vulnerabilidades em aplicação web',
-  'Na checagem de integridade e recuperação de backups institucionais',
-  'Em bateria de revisão normativa sobre sistemas operacionais e dados',
-  'Durante avaliação técnica de ciência de dados e aprendizado de máquina',
-  'No treinamento de agentes sobre boas práticas de segurança digital',
-];
+const VARIACOES_TI = 18;
 
 
 interface AspectoTiInfo {
@@ -263,18 +244,7 @@ export function gerarQuestoesExatasTiContabMassivo(): Questao[] {
   let seq = 1;
 
   // 1. CONTABILIDADE PF — NATUREZA DAS CONTAS E PARTIDAS DOBRADAS (20 contas × 10 contextos × 2 formatos = 400 questões)
-  const contextosCont = [
-    'No encerramento do balanço patrimonial de sociedade anônima (Lei 6.404/76)',
-    'Em auditoria contábil forense conduzida por perito da Polícia Federal',
-    'Na escrituração mensal pelo método das partidas dobradas (CPC 00)',
-    'Durante conferência de balancete de verificação de empresa investigada',
-    'Na classificação das contas patrimoniais e de resultado',
-    'Em questão objetiva calibrada para o edital da Polícia Federal',
-    'Durante conciliação contábil de exercício financeiro anual',
-    'Na análise das demonstrações contábeis obrigatórias (BP e DRE)',
-    'Em perícia econômico-financeira de contrato investigado',
-    'Na revisão técnica de plano de contas empresarial brasileiro',
-  ];
+  const variacoesConta = 10;
 
   for (let i = 0; i < CONTAS_CONTABEIS.length; i++) {
     const c = CONTAS_CONTABEIS[i];
@@ -283,8 +253,7 @@ export function gerarQuestoesExatasTiContabMassivo(): Questao[] {
     const aumentaCom = c.natureza === 'DEVEDORA' ? 'DÉBITO' : 'CRÉDITO';
     const diminuiCom = c.natureza === 'DEVEDORA' ? 'CRÉDITO' : 'DÉBITO';
 
-    for (let k = 0; k < contextosCont.length; k++) {
-      const ctx = contextosCont[k];
+    for (let k = 0; k < variacoesConta; k++) {
       const bancaMC = BANCAS_PADRAO[(i + k) % BANCAS_PADRAO.length];
       const bancaCE = k % 2 === 0 ? 'CEBRASPE / CESPE' : BANCAS_PADRAO[(i * 2 + k + 1) % BANCAS_PADRAO.length];
       const ano = 2023 + ((i + k) % 4);
@@ -301,7 +270,7 @@ export function gerarQuestoesExatasTiContabMassivo(): Questao[] {
           disciplinaId: 'contabilidade-pf',
           topicoId: 'escrituracao-partidas-dobradas',
           topicoNome: 'Escrituração Contábil, Natureza das Contas e Partidas Dobradas',
-          enunciado: `(${bancaMC}) ${ctx}, analisa-se a conta "${c.nome}". Qual é a classificação contábil correta quanto ao grupo e à natureza do saldo?`,
+          enunciado: `Quanto ao grupo e à natureza do saldo, como se classifica a conta "${c.nome}"?`,
           corretaTexto: `${c.grupo} — natureza ${c.natureza} (aumenta a ${aumentaCom} e diminui a ${diminuiCom})`,
           corretaJust: `${c.dica}`,
           distratores: [
@@ -332,7 +301,7 @@ export function gerarQuestoesExatasTiContabMassivo(): Questao[] {
           disciplinaId: 'contabilidade-pf',
           topicoId: 'escrituracao-partidas-dobradas',
           topicoNome: 'Escrituração Contábil, Natureza das Contas e Partidas Dobradas',
-          enunciado: `${ctx}, a conta "${c.nome}" classifica-se como ${c.grupo}, possuindo natureza ${ehCerto ? `${c.natureza.toLowerCase()} (seu saldo aumenta por meio de lançamento a ${aumentaCom.toLowerCase()})` : `${c.natureza === 'DEVEDORA' ? 'credora' : 'devedora'} (seu saldo aumenta por meio de lançamento a ${diminuiCom.toLowerCase()})`}.`,
+          enunciado: `A conta "${c.nome}" classifica-se como ${c.grupo}, possuindo natureza ${ehCerto ? `${c.natureza.toLowerCase()} (seu saldo aumenta por meio de lançamento a ${aumentaCom.toLowerCase()})` : `${c.natureza === 'DEVEDORA' ? 'credora' : 'devedora'} (seu saldo aumenta por meio de lançamento a ${diminuiCom.toLowerCase()})`}.`,
           gabarito: ehCerto ? 'C' : 'E',
           explicacao: `Contas patrimoniais e de resultado seguem o mecanismo das partidas dobradas (CPC 00): "${c.nome}" pertence ao grupo ${c.grupo}, possui natureza ${c.natureza} (aumenta a ${aumentaCom} e diminui a ${diminuiCom}). ${c.dica}`,
           justC: ehCerto ? `CORRETA. ${c.dica}` : `INCORRETA. A conta tem natureza ${c.natureza} (aumenta a ${aumentaCom}).`,
@@ -384,7 +353,7 @@ export function gerarQuestoesExatasTiContabMassivo(): Questao[] {
         disciplinaId: 'contabilidade-pf',
         topicoId: 'indices-liquidez-ccl',
         topicoNome: 'Análise das Demonstrações Contábeis: Liquidez e CCL',
-        enunciado: `(${bancaA}) Uma empresa apresentou Ativo Circulante de R$ ${formatarReais(ac)} (incluindo Estoques de R$ ${formatarReais(estoques)} e Disponibilidades de R$ ${formatarReais(disp)}) e Passivo Circulante de R$ ${formatarReais(pc)}. Quais são, respectivamente, a Liquidez Corrente (LC), a Liquidez Seca (LS) e o Capital Circulante Líquido (CCL)?`,
+        enunciado: `Uma empresa apresentou Ativo Circulante de R$ ${formatarReais(ac)} (incluindo Estoques de R$ ${formatarReais(estoques)} e Disponibilidades de R$ ${formatarReais(disp)}) e Passivo Circulante de R$ ${formatarReais(pc)}. Quais são, respectivamente, a Liquidez Corrente (LC), a Liquidez Seca (LS) e o Capital Circulante Líquido (CCL)?`,
         corretaTexto: `LC = ${formatarNum(lc, 2)}; LS = ${formatarNum(ls, 2)}; CCL = R$ ${formatarReais(ccl)}`,
         corretaJust: `LC = AC/PC = ${formatarNum(lc, 2)}; LS = (AC - Estoques)/PC = ${formatarNum(ls, 2)}; CCL = AC - PC = R$ ${formatarReais(ccl)}.`,
         distratores: [
@@ -415,7 +384,7 @@ export function gerarQuestoesExatasTiContabMassivo(): Questao[] {
         disciplinaId: 'contabilidade-pf',
         topicoId: 'cpc01-impairment-estoques',
         topicoNome: 'Redução ao Valor Recuperável (CPC 01 — Impairment)',
-        enunciado: `(${bancaB}) No teste de recuperabilidade (CPC 01), um equipamento possui Valor Contábil Líquido de R$ ${formatarReais(vc)}, Valor Justo Líquido de Despesas de Venda de R$ ${formatarReais(vjl)} e Valor em Uso de R$ ${formatarReais(vu)}. Qual é o Valor Recuperável e a perda por impairment a reconhecer?`,
+        enunciado: `No teste de recuperabilidade (CPC 01), um equipamento possui Valor Contábil Líquido de R$ ${formatarReais(vc)}, Valor Justo Líquido de Despesas de Venda de R$ ${formatarReais(vjl)} e Valor em Uso de R$ ${formatarReais(vu)}. Qual é o Valor Recuperável e a perda por impairment a reconhecer?`,
         corretaTexto: `Valor Recuperável = R$ ${formatarReais(vr)}; Perda por Impairment = R$ ${formatarReais(perdaImp)}`,
         corretaJust: `Valor Recuperável = MAIOR entre Valor Justo Líquido (R$ ${formatarReais(vjl)}) e Valor em Uso (R$ ${formatarReais(vu)}) = R$ ${formatarReais(vr)}. Perda = VC - VR = R$ ${formatarReais(perdaImp)}.`,
         distratores: [
@@ -497,7 +466,7 @@ export function gerarQuestoesExatasTiContabMassivo(): Questao[] {
         disciplinaId: 'estatistica-pf',
         topicoId: 'intervalo-confianca-inferencia',
         topicoNome: 'Inferência Estatística: Intervalo de Confiança e Erro Padrão',
-        enunciado: `(${bancaA}) De uma população normal com desvio padrão conhecido σ = ${sigma}, extraiu-se amostra aleatória de tamanho n = ${n}, obtendo média amostral X̄ = ${xBar}. Adotando Z = ${formatarNum(zObj.z, 2)} para confiança de ${zObj.conf}, qual é o erro padrão da média e o intervalo de confiança bilateral para μ?`,
+        enunciado: `De uma população normal com desvio padrão conhecido σ = ${sigma}, extraiu-se amostra aleatória de tamanho n = ${n}, obtendo média amostral X̄ = ${xBar}. Adotando Z = ${formatarNum(zObj.z, 2)} para confiança de ${zObj.conf}, qual é o erro padrão da média e o intervalo de confiança bilateral para μ?`,
         corretaTexto: `Erro padrão = ${ep}; IC(${zObj.conf}) = [${formatarNum(limInf, 2)}; ${formatarNum(limSup, 2)}]`,
         corretaJust: `EP = σ/√n = ${sigma}/${raizN} = ${ep}. Margem de erro E = Z·EP = ${formatarNum(zObj.z, 2)} × ${ep} = ${formatarNum(margem, 2)}. IC = ${xBar} ± ${formatarNum(margem, 2)} = [${formatarNum(limInf, 2)}; ${formatarNum(limSup, 2)}].`,
         distratores: [
@@ -563,7 +532,7 @@ export function gerarQuestoesExatasTiContabMassivo(): Questao[] {
         disciplinaId: 'estatistica-pf',
         topicoId: 'regressao-linear-correlacao',
         topicoNome: 'Regressão Linear Simples, Correlação (r) e Determinação (R²)',
-        enunciado: `(${bancaB}) Um modelo de regressão linear simples ajustado por Mínimos Quadrados Ordinários gerou a equação Ŷ = ${b0} + ${b1}X, com coeficiente de correlação linear de Pearson r = ${formatarNum(rVal, 1)}. Qual é o valor predito Ŷ para X = ${xVal} e o percentual da variabilidade de Y explicado pelo modelo (R²)?`,
+        enunciado: `Um modelo de regressão linear simples ajustado por Mínimos Quadrados Ordinários gerou a equação Ŷ = ${b0} + ${b1}X, com coeficiente de correlação linear de Pearson r = ${formatarNum(rVal, 1)}. Qual é o valor predito Ŷ para X = ${xVal} e o percentual da variabilidade de Y explicado pelo modelo (R²)?`,
         corretaTexto: `Ŷ = ${yChap} e R² = ${r2Pct}%`,
         corretaJust: `Ŷ = ${b0} + ${b1}×${xVal} = ${yChap}. Na regressão linear simples, R² = r² = (${formatarNum(rVal, 1)})² = ${formatarNum(rVal * rVal, 2)} = ${r2Pct}% (sempre positivo!).`,
         distratores: [
@@ -626,7 +595,7 @@ export function gerarQuestoesExatasTiContabMassivo(): Questao[] {
         disciplinaId: 'estatistica-pf',
         topicoId: 'medidas-dispersao-cv',
         topicoNome: 'Medidas de Dispersão: Variância, Desvio Padrão e Coeficiente de Variação',
-        enunciado: `(${bancaA}) Um conjunto de dados operacionais apresentou média aritmética igual a ${mediaCV} e desvio padrão igual a ${dpCV}. Qual é o Coeficiente de Variação (CV) de Pearson desse conjunto?`,
+        enunciado: `Um conjunto de dados operacionais apresentou média aritmética igual a ${mediaCV} e desvio padrão igual a ${dpCV}. Qual é o Coeficiente de Variação (CV) de Pearson desse conjunto?`,
         corretaTexto: `${cvPct}% (medida adimensional de dispersão relativa)`,
         corretaJust: `CV = (s / X̄) × 100% = (${dpCV} / ${mediaCV}) × 100% = ${cvPct}% (${cvClass}).`,
         distratores: [
@@ -673,23 +642,13 @@ export function gerarQuestoesExatasTiContabMassivo(): Questao[] {
   }
 
   // 4. PERMISSÕES LINUX CHMOD (15 permissões × 8 contextos × 2 = 240 questões — ti-avancada-pf e informatica)
-  const contextosLinux = [
-    'Em servidor Linux de banco de dados da Polícia Federal',
-    'Na configuração de permissões de arquivo de log no Ubuntu Server',
-    'Durante hardening de estação de trabalho pericial Linux',
-    'Em script de automação administrativa executado via terminal Bash',
-    'Na auditoria de segurança de diretórios críticos do sistema (/etc e /var)',
-    'Durante configuração de chaves criptográficas e diretórios de usuário',
-    'Em questão técnica de sistemas operacionais Linux para concursos',
-    'Na verificação de controle de acesso discricionário (DAC) no Linux',
-  ];
+  const variacoesLinux = 8;
 
   for (let i = 0; i < PERMISSOES_LINUX.length; i++) {
     const p = PERMISSOES_LINUX[i];
     const outras = PERMISSOES_LINUX.filter((x) => x.octal !== p.octal);
 
-    for (let k = 0; k < contextosLinux.length; k++) {
-      const ctx = contextosLinux[k];
+    for (let k = 0; k < variacoesLinux; k++) {
       const bancaMC = BANCAS_PADRAO[(i + k) % BANCAS_PADRAO.length];
       const bancaCE = k % 2 === 0 ? 'CEBRASPE / CESPE' : BANCAS_PADRAO[(i * 2 + k + 3) % BANCAS_PADRAO.length];
       const ano = 2023 + ((i + k) % 4);
@@ -708,7 +667,7 @@ export function gerarQuestoesExatasTiContabMassivo(): Questao[] {
           disciplinaId: discId,
           topicoId: 'linux-permissoes-chmod',
           topicoNome: 'Linux: Permissões de Arquivos e Comando chmod (Octal/Simbólico)',
-          enunciado: `(${bancaMC}) ${ctx}, um administrador executa o comando "chmod ${p.octal} arquivo.dat" (padrão típico de ${p.usoComum}). Qual representação simbólica (dono/grupo/outros) corresponde exatamente a essa permissão?`,
+          enunciado: `Em um servidor Linux, um administrador executa o comando "chmod ${p.octal} arquivo.dat" (padrão típico de ${p.usoComum}). Qual representação simbólica (dono/grupo/outros) corresponde exatamente a essa permissão?`,
           corretaTexto: `${p.simbolico} — dono: ${p.dono}; grupo: ${p.grupo}; outros: ${p.outros}`,
           corretaJust: `Na tabela octal (r=4, w=2, x=1), ${p.octal} converte-se dígito a dígito em ${p.simbolico}.`,
           distratores: [
@@ -740,7 +699,7 @@ export function gerarQuestoesExatasTiContabMassivo(): Questao[] {
           disciplinaId: discId,
           topicoId: 'linux-permissoes-chmod',
           topicoNome: 'Linux: Permissões de Arquivos e Comando chmod',
-          enunciado: `${ctx}, o comando "chmod ${p.octal} recurso" aplica a máscara simbólica "${ehCerto ? p.simbolico : simbErrado}" (onde r=4, w=2, x=1).`,
+          enunciado: `No Linux, o comando "chmod ${p.octal} recurso" aplica a máscara simbólica "${ehCerto ? p.simbolico : simbErrado}" (onde r=4, w=2, x=1).`,
           gabarito: ehCerto ? 'C' : 'E',
           explicacao: `Octal ${p.octal} equivale exatamente a ${p.simbolico} (dono: ${p.dono}; grupo: ${p.grupo}; outros: ${p.outros}).`,
           justC: ehCerto ? `CORRETA. ${p.octal} = ${p.simbolico}.` : `INCORRETA. ${p.octal} equivale a ${p.simbolico}, e não ${simbErrado}.`,
@@ -759,8 +718,7 @@ export function gerarQuestoesExatasTiContabMassivo(): Questao[] {
   // 5. NÚCLEOS DE TI AVANÇADA PF (4) E INFORMÁTICA (4) = 8 núcleos × 18 contextos × 3 = 432 questões!
   for (let nIdx = 0; nIdx < NUCLEOS_TI_INFO.length; nIdx++) {
     const n = NUCLEOS_TI_INFO[nIdx];
-    for (let cIdx = 0; cIdx < CONTEXTOS_TI.length; cIdx++) {
-      const ctx = CONTEXTOS_TI[cIdx];
+    for (let cIdx = 0; cIdx < VARIACOES_TI; cIdx++) {
       const bancaMC = BANCAS_PADRAO[(nIdx + cIdx) % BANCAS_PADRAO.length];
       const bancaCE = cIdx % 2 === 0 ? 'CEBRASPE / CESPE' : BANCAS_PADRAO[(nIdx * 3 + cIdx) % BANCAS_PADRAO.length];
       const ano = 2023 + ((nIdx + cIdx) % 4);
@@ -780,7 +738,7 @@ export function gerarQuestoesExatasTiContabMassivo(): Questao[] {
           disciplinaId: n.disciplinaId,
           topicoId: n.topicoId,
           topicoNome: n.topicoNome,
-          enunciado: `(${bancaMC}) ${ctx}, avalia-se conhecimento técnico sobre ${n.tema}, com foco em ${aspecto.rotulo}. Assinale a alternativa tecnicamente correta:`,
+          enunciado: `Acerca de ${n.tema}, assinale a alternativa correta:`,
           corretaTexto: regraFoco,
           corretaJust: `Em conformidade técnica com ${n.fundamento}.`,
           distratores: n.distratores.map((d) => ({
@@ -820,7 +778,7 @@ export function gerarQuestoesExatasTiContabMassivo(): Questao[] {
           disciplinaId: n.disciplinaId,
           topicoId: n.topicoId,
           topicoNome: n.topicoNome,
-          enunciado: `${ctx}, acerca de ${n.tema}, julgue o item seguinte: ${assertivaJulgada}.`,
+          enunciado: `Acerca de ${n.tema}, julgue o item seguinte: ${assertivaJulgada}.`,
           gabarito: ehCerto ? 'C' : 'E',
           explicacao: ehCerto
             ? `CERTO. ${n.fundamento}: no recorte de ${aspectoResposta.rotulo}, a assertiva reproduz a regra técnica vigente (${aspectoResposta.texto}). Regra completa do núcleo: ${n.correta}.`
@@ -856,7 +814,7 @@ export function gerarQuestoesExatasTiContabMassivo(): Questao[] {
             disciplinaId: n.disciplinaId,
             topicoId: n.topicoId,
             topicoNome: n.topicoNome,
-            enunciado: `Em verificação técnica (${ctx.toLowerCase()}) sobre ${n.tema}, julgue a afirmação: ${assertivaExtra}.`,
+            enunciado: `Acerca de ${n.tema}, julgue o item seguinte: ${assertivaExtra}.`,
             gabarito: ehCertoEx ? 'C' : 'E',
             explicacao: ehCertoEx
               ? `CERTO. ${n.fundamento}: a proposição reproduz o recorte de ${aspectoExtra.rotulo} (${aspectoExtra.texto}). Regra completa do núcleo: ${n.correta}.`
@@ -901,7 +859,7 @@ export function gerarQuestoesExatasTiContabMassivo(): Questao[] {
         disciplinaId: 'raciocinio-logico',
         topicoId: 'juros-compostos-porcentagem',
         topicoNome: 'Juros Compostos, Porcentagem e Variações Sucessivas',
-        enunciado: `(${bancaA}) Um capital de R$ ${formatarReais(cap)} é aplicado em regime de juros compostos à taxa de ${taxa}% ao período durante ${t} períodos consecutivos. Qual é o montante acumulado e o total de juros produzidos ao final do prazo?`,
+        enunciado: `Um capital de R$ ${formatarReais(cap)} é aplicado em regime de juros compostos à taxa de ${taxa}% ao período durante ${t} períodos consecutivos. Qual é o montante acumulado e o total de juros produzidos ao final do prazo?`,
         corretaTexto: `Montante = R$ ${formatarReais(montante)} (Juros = R$ ${formatarReais(juros)})`,
         corretaJust: `M = C·(1 + i)^t = ${cap} × (1,${taxa < 10 ? '0' + taxa : taxa})^${t} = R$ ${formatarReais(montante)}. J = M - C = R$ ${formatarReais(juros)}.`,
         distratores: [
@@ -977,7 +935,7 @@ export function gerarQuestoesExatasTiContabMassivo(): Questao[] {
         disciplinaId: 'raciocinio-logico',
         topicoId: 'conjuntos-inclusao-exclusao',
         topicoNome: 'Teoria dos Conjuntos e Princípio da Inclusão-Exclusão',
-        enunciado: `(${bancaA}) Em um treinamento com ${totalEntrev} policiais, ${nA} concluíram o módulo de Tiro Tático, ${nB} concluíram o módulo de Direção Defensiva e ${nenhum} não concluíram nenhum dos dois módulos. Quantos concluíram AMBOS os módulos e quantos concluíram APENAS Tiro Tático?`,
+        enunciado: `Em um treinamento com ${totalEntrev} policiais, ${nA} concluíram o módulo de Tiro Tático, ${nB} concluíram o módulo de Direção Defensiva e ${nenhum} não concluíram nenhum dos dois módulos. Quantos concluíram AMBOS os módulos e quantos concluíram APENAS Tiro Tático?`,
         corretaTexto: `${inter} concluíram ambos os módulos e ${soA} concluíram apenas Tiro Tático`,
         corretaJust: `União = ${totalEntrev} - ${nenhum} = ${totalEntrev - nenhum}. Interseção = ${nA} + ${nB} - ${totalEntrev - nenhum} = ${inter}. Apenas Tiro = ${nA} - ${inter} = ${soA}.`,
         distratores: [
@@ -1052,7 +1010,7 @@ export function gerarQuestoesExatasTiContabMassivo(): Questao[] {
         disciplinaId: 'raciocinio-logico',
         topicoId: 'analise-combinatoria',
         topicoNome: 'Análise Combinatória: Arranjo vs Combinação',
-        enunciado: `(${bancaB}) Em uma delegacia com ${nCand} agentes disponíveis, deseja-se formar ${ehComb ? `uma equipe operacional indistinta (sem distinção de função) composta por ${pEscolhidos} agentes` : `uma diretoria com ${pEscolhidos} cargos distintos e hierárquicos (1º, 2º${pEscolhidos >= 3 ? ', 3º' : ''}${pEscolhidos === 4 ? ', 4º' : ''}) ocupados por agentes diferentes`}. De quantas maneiras distintas essa escolha pode ser feita?`,
+        enunciado: `Em uma delegacia com ${nCand} agentes disponíveis, deseja-se formar ${ehComb ? `uma equipe operacional indistinta (sem distinção de função) composta por ${pEscolhidos} agentes` : `uma diretoria com ${pEscolhidos} cargos distintos e hierárquicos (1º, 2º${pEscolhidos >= 3 ? ', 3º' : ''}${pEscolhidos === 4 ? ', 4º' : ''}) ocupados por agentes diferentes`}. De quantas maneiras distintas essa escolha pode ser feita?`,
         corretaTexto: `${resposta} maneiras`,
         corretaJust: ehComb
           ? `Como a ordem NÃO importa (equipe sem cargos distintos), usa-se Combinação: C(${nCand},${pEscolhidos}) = ${nCand}! / (${pEscolhidos}!·${nCand - pEscolhidos}!) = ${resComb}.`

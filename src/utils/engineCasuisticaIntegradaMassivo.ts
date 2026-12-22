@@ -163,24 +163,7 @@ const CASOS_INTEGRADOS: CasoIntegradoPolicial[] = [
   },
 ];
 
-const CONTEXTOS_EXTRA = [
-  'Em prova objetiva de alto nível para carreiras policiais e de trânsito',
-  'Durante resolução de simulado nacional comentado',
-  'Na análise técnica de questão inédita calibrada ao padrão da banca',
-  'Em revisão estratégica dos temas de maior incidência estatística',
-  'Durante estudo de caso operacional integrado',
-  'Na validação final de requisitos legais e lógicos de prova',
-  'Em bateria intensiva de fixação de jurisprudência e lei seca',
-  'Durante plantão simulado com aplicação direta da norma vigente',
-  'Na conferência de gabarito oficial de concurso de segurança pública',
-  'Em treinamento avançado contra pegadinhas recorrentes de prova',
-  'Durante exame de conformidade técnica e jurídica do procedimento',
-  'Na consolidação interdisciplinar de conteúdos do edital',
-  'Em exercício prático de raciocínio lógico-jurídico aplicado',
-  'Durante auditoria operacional de rotinas policiais e viárias',
-  'Na preparação reta final para concursos estaduais, municipais e federais',
-  'Em avaliação diagnóstica de domínio normativo e lógico',
-];
+const VARIACOES_EXTRA = 16;
 
 
 interface VarianteJulgamentoLogico {
@@ -289,7 +272,6 @@ export function gerarQuestoesCasuisticaIntegradaMassivo(): Questao[] {
   for (let i = 0; i < PROPS_LOGICA.length; i++) {
     const pr = PROPS_LOGICA[i];
     for (let k = 0; k < 10; k++) {
-      const ctx = CONTEXTOS_EXTRA[(i + k) % CONTEXTOS_EXTRA.length];
       const bancaMC = BANCAS_PADRAO[(i + k) % BANCAS_PADRAO.length];
       const bancaCE = k % 2 === 0 ? 'CEBRASPE / CESPE' : BANCAS_PADRAO[(i * 2 + k + 3) % BANCAS_PADRAO.length];
       const ano = 2023 + ((i + k) % 4);
@@ -312,7 +294,7 @@ export function gerarQuestoesCasuisticaIntegradaMassivo(): Questao[] {
             disciplinaId: 'raciocinio-logico',
             topicoId: 'negacao-equivalencia-logica',
             topicoNome: 'Lógica Proposicional: Negações e Equivalências do Condicional',
-            enunciado: `(${bancaMC}) ${ctx} (${pr.tema}, cenário #${k + 1}), considere a proposição condicional: "${enunciadoBase}". Qual alternativa apresenta uma NEGAÇÃO logicamente equivalente a essa proposição?`,
+            enunciado: `Considere a proposição condicional: "${enunciadoBase}". Assinale a alternativa que apresenta a negação dessa proposição.`,
             corretaTexto: correta,
             corretaJust: 'A negação de (P → Q) é a conjunção (P ∧ ~Q): mantém a antecedente e nega a consequente (regra MANÉ).',
             distratores: [
@@ -344,7 +326,7 @@ export function gerarQuestoesCasuisticaIntegradaMassivo(): Questao[] {
             disciplinaId: 'raciocinio-logico',
             topicoId: 'negacao-equivalencia-logica',
             topicoNome: 'Lógica Proposicional: Negações e Equivalências do Condicional',
-            enunciado: `(${bancaMC}) ${ctx} (${pr.tema}, cenário #${k + 1}), dada a proposição verdadeira "${enunciadoBase}", assinale a alternativa que apresenta uma proposição LOGICAMENTE EQUIVALENTE (contrapositiva):`,
+            enunciado: `Dada a proposição verdadeira "${enunciadoBase}", assinale a alternativa que apresenta uma proposição LOGICAMENTE EQUIVALENTE (contrapositiva):`,
             corretaTexto: correta,
             corretaJust: 'Equivalência contrapositiva: (P → Q) ⇔ (~Q → ~P) — inverte a ordem e nega ambas.',
             distratores: [
@@ -376,7 +358,7 @@ export function gerarQuestoesCasuisticaIntegradaMassivo(): Questao[] {
             disciplinaId: 'raciocinio-logico',
             topicoId: 'negacao-equivalencia-logica',
             topicoNome: 'Lógica Proposicional: Negações e Equivalências do Condicional',
-            enunciado: `(${bancaMC}) ${ctx} (${pr.tema}, cenário #${k + 1}), qual disjunção inclusiva é LOGICAMENTE EQUIVALENTE à condicional "${enunciadoBase}"?`,
+            enunciado: `Qual disjunção inclusiva é LOGICAMENTE EQUIVALENTE à condicional "${enunciadoBase}"?`,
             corretaTexto: correta,
             corretaJust: 'Equivalência disjuntiva (regra NEyMAr): (P → Q) ⇔ (~P ∨ Q) — nega a 1ª OU mantém a 2ª.',
             distratores: [
@@ -411,9 +393,9 @@ export function gerarQuestoesCasuisticaIntegradaMassivo(): Questao[] {
           disciplinaId: 'raciocinio-logico',
           topicoId: 'negacao-equivalencia-logica',
           topicoNome: 'Lógica Proposicional: Negações e Equivalências',
-          enunciado: `(${pr.tema} — ${varianteLog.rotulo}) Julgue a proposição metalógica a seguir: ${varianteLog.texto}.`,
+          enunciado: `Julgue o item a seguir: ${varianteLog.texto}.`,
           gabarito: varianteLog.gabarito,
-          explicacao: `${varianteLog.gabarito === 'C' ? 'CERTO' : 'ERRADO'}. ${varianteLog.fundamento} Aplicação ao caso concreto: P = "${pr.p}"; Q = "${pr.q}"; proposição original: "${enunciadoBase}". Estratégia de resolução: ${varianteLog.estrategia}`,
+          explicacao: `${varianteLog.gabarito === 'C' ? 'CERTO' : 'ERRADO'}. ${varianteLog.fundamento}`,
           justC: varianteLog.gabarito === 'C' ? `CORRETA. ${varianteLog.fundamento}` : 'INCORRETA. A relação lógica apresentada não preserva o valor-verdade da proposição original.',
           justE: varianteLog.gabarito === 'E' ? `CORRETA. ${varianteLog.fundamento}` : 'INCORRETA. A proposição apresentada está logicamente correta.',
           conceitoChave: 'Regras de equivalência, negação e tabela-verdade do condicional',
@@ -432,18 +414,10 @@ export function gerarQuestoesCasuisticaIntegradaMassivo(): Questao[] {
     const inf = INFRACOES_CTB[i];
     const outrasInf = INFRACOES_CTB.filter((x) => x.artigo !== inf.artigo);
 
-    for (let k = 0; k < CONTEXTOS_EXTRA.length; k++) {
-      const ctx = CONTEXTOS_EXTRA[k];
+    for (let k = 0; k < VARIACOES_EXTRA; k++) {
       const bancaMC = BANCAS_PADRAO[(i + k) % BANCAS_PADRAO.length];
       const bancaCE = k % 2 === 0 ? 'CEBRASPE / CESPE' : BANCAS_PADRAO[(i * 3 + k) % BANCAS_PADRAO.length];
       const ano = 2023 + ((i + k) % 4);
-
-      const distratorCtb = [
-        `Infração Leve (3 pontos); multa simples (R$ 88,38); medida administrativa: advertência verbal`,
-        `Infração Média (4 pontos); multa simples (R$ 130,16); medida administrativa: cassação imediata da CNH no local`,
-        'uso da revogada apreensão definitiva do veículo',
-      ][(i + k) % 3];
-      const analiseCtb = `No recorte "${ctx}", o enquadramento do ${inf.artigo} deve ser separado da distorção prioritária "${distratorCtb}". O ponto didático é distinguir natureza da infração, fator multiplicador da multa e medida administrativa sem ressuscitar a apreensão veicular revogada.`;
 
       lista.push(
         criarMC({
@@ -457,7 +431,7 @@ export function gerarQuestoesCasuisticaIntegradaMassivo(): Questao[] {
           disciplinaId: 'ctb-especifica',
           topicoId: 'infracoes-medidas-adm-ctb',
           topicoNome: 'Infrações de Trânsito, Multiplicadores e Medidas Administrativas',
-          enunciado: `(${bancaMC}) ${ctx}, um condutor é autuado por "${inf.conduta}" (${inf.artigo}). Qual alternativa descreve corretamente a natureza da infração, a penalidade pecuniária/suspensiva e a medida administrativa previstas no CTB?`,
+          enunciado: `Um condutor é autuado por "${inf.conduta}" (${inf.artigo}). Qual alternativa descreve corretamente a natureza da infração, a penalidade pecuniária/suspensiva e a medida administrativa previstas no CTB?`,
           corretaTexto: `${inf.natureza}; ${inf.fator}; medida administrativa: ${inf.medida}.`,
           corretaJust: `Literalidade exata do ${inf.artigo}.`,
           distratores: [
@@ -465,7 +439,7 @@ export function gerarQuestoesCasuisticaIntegradaMassivo(): Questao[] {
             { texto: `Infração Média (4 pontos); multa simples (R$ 130,16); medida administrativa: cassação imediata da CNH no local.`, just: `Cassação é penalidade (não medida administrativa) e o enquadramento viola o ${inf.artigo}.` },
             { texto: `${outrasInf[(i + k) % outrasInf.length].natureza}; ${outrasInf[(i + k + 2) % outrasInf.length].fator}; medida administrativa: apreensão definitiva do veículo.`, just: `A penalidade de apreensão de veículo foi revogada pela Lei 13.281/2016; confira o ${inf.artigo}.` },
           ],
-          explicacao: `Nos termos do ${inf.artigo}: ${inf.natureza}, ${inf.fator}, medida administrativa: ${inf.medida}. ${analiseCtb}`,
+          explicacao: `Nos termos do ${inf.artigo}: ${inf.natureza}, ${inf.fator}, medida administrativa: ${inf.medida}.`,
           conceitoChave: `${inf.artigo} — Penalidade vs Medida Administrativa`,
           armadilha: 'Confundir penalidade (Art. 256: multa, suspensão, cassação) com medida administrativa (Art. 269: retenção, remoção, recolhimento — mnemônico 4R + T + R) ou citar a revogada "apreensão".',
           estrategia: 'Elimine qualquer alternativa que mencione "apreensão do veículo" (revogada em 2016) e confira o fator multiplicador da multa.',
@@ -488,9 +462,9 @@ export function gerarQuestoesCasuisticaIntegradaMassivo(): Questao[] {
           disciplinaId: 'ctb-especifica',
           topicoId: 'infracoes-medidas-adm-ctb',
           topicoNome: 'Infrações de Trânsito e Medidas Administrativas (CTB)',
-          enunciado: `${ctx}, diante da conduta de "${inf.conduta}" (${inf.artigo}), ${ehCerto ? `o CTB comina natureza ${inf.natureza}, ${inf.fator} e medida administrativa de ${inf.medida}` : `o CTB estabelece penalidade de apreensão do veículo pelo prazo de 30 dias cumulada com infração de natureza leve`}.`,
+          enunciado: `Diante da conduta de "${inf.conduta}" (${inf.artigo}), ${ehCerto ? `o CTB comina natureza ${inf.natureza}, ${inf.fator} e medida administrativa de ${inf.medida}` : `o CTB estabelece penalidade de apreensão do veículo pelo prazo de 30 dias cumulada com infração de natureza leve`}.`,
           gabarito: ehCerto ? 'C' : 'E',
-          explicacao: `O ${inf.artigo} prevê ${inf.natureza}, ${inf.fator} e ${inf.medida}. Além disso, a penalidade de apreensão do veículo foi revogada pela Lei 13.281/2016. ${analiseCtb}`,
+          explicacao: `O ${inf.artigo} prevê ${inf.natureza}, ${inf.fator} e ${inf.medida}. Além disso, a penalidade de apreensão do veículo foi revogada pela Lei 13.281/2016.`,
           justC: ehCerto ? `CORRETA. Reproduz fielmente o ${inf.artigo}.` : `INCORRETA. Apreensão de veículo foi revogada e a gravidade real é ${inf.natureza}.`,
           justE: ehCerto ? `INCORRETA. O enquadramento está exato conforme ${inf.artigo}.` : `CORRETA. O item mistura gravidade incorreta com penalidade revogada.`,
           conceitoChave: `${inf.artigo} e revogação da apreensão (Lei 13.281/16)`,
@@ -507,14 +481,10 @@ export function gerarQuestoesCasuisticaIntegradaMassivo(): Questao[] {
   // 3. CASUÍSTICA POLICIAL INTEGRADA (6 casos × 16 contextos × 2 = 192 questões!)
   for (let i = 0; i < CASOS_INTEGRADOS.length; i++) {
     const c = CASOS_INTEGRADOS[i];
-    for (let k = 0; k < CONTEXTOS_EXTRA.length; k++) {
-      const ctx = CONTEXTOS_EXTRA[k];
+    for (let k = 0; k < VARIACOES_EXTRA; k++) {
       const bancaMC = BANCAS_PADRAO[(i + k) % BANCAS_PADRAO.length];
       const bancaCE = k % 2 === 0 ? 'CEBRASPE / CESPE' : BANCAS_PADRAO[(i * 2 + k + 4) % BANCAS_PADRAO.length];
       const ano = 2023 + ((i + k) % 4);
-
-      const distratorFoco = c.distratores[k % c.distratores.length];
-      const analiseCaso = `No recorte "${ctx}", a solução correta é confrontada com a tese incorreta "${c.solucaoErrada}" e com o distrator prioritário "${distratorFoco}". O ponto de decisão é aplicar ${c.fundamento} sem trocar a consequência jurídica adequada por resposta institucionalmente intuitiva.`;
 
       lista.push(
         criarMC({
@@ -528,14 +498,14 @@ export function gerarQuestoesCasuisticaIntegradaMassivo(): Questao[] {
           disciplinaId: c.disciplinaId,
           topicoId: c.topicoId,
           topicoNome: c.topicoNome,
-          enunciado: `(${bancaMC}) ${ctx}, analisa-se situação prática em que ${c.caso}. Assinale a solução jurídica correta segundo a legislação vigente e o STF/STJ:`,
+          enunciado: `Considere a seguinte situação: ${c.caso}. Assinale a solução correta segundo a legislação e a jurisprudência do STF e do STJ:`,
           corretaTexto: c.solucaoCorreta.charAt(0).toUpperCase() + c.solucaoCorreta.slice(1) + '.',
           corretaJust: `Em estrita conformidade com ${c.fundamento}.`,
           distratores: c.distratores.map((d) => ({
             texto: d.charAt(0).toUpperCase() + d.slice(1) + '.',
             just: `Contraria ${c.fundamento}.`,
           })),
-          explicacao: `${c.fundamento}: ${c.solucaoCorreta}. ${analiseCaso}`,
+          explicacao: `${c.fundamento}: ${c.solucaoCorreta}.`,
           conceitoChave: c.fundamento,
           armadilha: 'Confundir relaxamento (prisão ilegal) com revogação/liberdade provisória (prisão legal), ou desrespeitar súmulas vinculantes/STJ.',
           estrategia: 'Identifique primeiro a legalidade do ato inicial e a súmula vinculante/STJ diretamente incidente.',
@@ -558,9 +528,9 @@ export function gerarQuestoesCasuisticaIntegradaMassivo(): Questao[] {
           disciplinaId: c.disciplinaId,
           topicoId: c.topicoId,
           topicoNome: c.topicoNome,
-          enunciado: `${ctx}, diante do cenário em que ${c.caso}, julgue o desfecho proposto: ${ehCerto ? c.solucaoCorreta : c.solucaoErrada}.`,
+          enunciado: `Considere a seguinte situação: ${c.caso}. Julgue a conclusão: ${ehCerto ? c.solucaoCorreta : c.solucaoErrada}.`,
           gabarito: ehCerto ? 'C' : 'E',
-          explicacao: `${c.fundamento}: ${c.solucaoCorreta}. ${analiseCaso}`,
+          explicacao: `${c.fundamento}: ${c.solucaoCorreta}.`,
           justC: ehCerto ? `CORRETA. Alinhada a ${c.fundamento}.` : `INCORRETA. Contraria ${c.fundamento}.`,
           justE: ehCerto ? `INCORRETA. A solução jurídica está correta.` : `CORRETA. A proposição viola ${c.fundamento}.`,
           conceitoChave: c.fundamento,

@@ -43,3 +43,36 @@ test('backup antigo mantém tentativas e notas separadas, mas recupera favoritos
     assert.deepEqual(vinculos.revisoes(fila), [atual]);
   }
 });
+
+test('histórico de questão repetida passa para a que ficou no banco, sem perder nota nem revisão', async () => {
+  const { QUESTOES_DATA, QUESTOES_REPETIDAS } = await import('../data/questoes');
+  const { historicoSemRepetidas } = await import('./versoesQuestoes');
+  const banco = new Map(QUESTOES_DATA.map((q) => [q.id, q]));
+  for (const [antiga, atual] of QUESTOES_REPETIDAS) {
+    assert.ok(banco.has(atual), `${antiga} -> ${atual}`);
+    assert.ok(!banco.has(antiga), antiga);
+  }
+
+  const [antiga, atual] = [...QUESTOES_REPETIDAS].find(([, id]) => banco.get(id)!.formato === 'MULTIPLA_ESCOLHA')!;
+  const gabarito = banco.get(atual)!.gabaritoOficial;
+  const outra = ['A', 'B', 'C', 'D'].find((l) => l !== gabarito)!;
+  const historico = historicoSemRepetidas(QUESTOES_REPETIDAS, banco);
+  const tentativa = { id: 't', questaoId: antiga, tempoSegundos: 9, confianca: 'ALTA', dataTentativa: '2026-12-01' } as const;
+  const [certa, errada, ambigua, alheia] = historico.tentativas([
+    { ...tentativa, acertou: true, respostaUsuario: outra },
+    { ...tentativa, acertou: false, respostaUsuario: outra },
+    { ...tentativa, acertou: false, respostaUsuario: gabarito },
+    { ...tentativa, questaoId: 'recorte-1', acertou: true, respostaUsuario: 'A' },
+  ]);
+  assert.deepEqual([certa.questaoId, certa.respostaUsuario], [atual, gabarito]);
+  assert.deepEqual([errada.questaoId, errada.respostaUsuario], [atual, outra]);
+  assert.equal(ambigua.respostaUsuario, '');
+  assert.equal(alheia.questaoId, 'recorte-1');
+
+  assert.deepEqual(historico.favoritas([atual, antiga, 'recorte-1']), [atual, 'recorte-1']);
+  assert.deepEqual(historico.anotacoes({ [antiga]: 'uma', [atual]: 'outra' }), { [atual]: 'outra\n\numa' });
+  const emDia = { tentativas: [alheia], favoritas: [atual], anotacoes: { [atual]: 'nota' } };
+  assert.equal(historico.tentativas(emDia.tentativas), emDia.tentativas);
+  assert.equal(historico.favoritas(emDia.favoritas), emDia.favoritas);
+  assert.equal(historico.anotacoes(emDia.anotacoes), emDia.anotacoes);
+});

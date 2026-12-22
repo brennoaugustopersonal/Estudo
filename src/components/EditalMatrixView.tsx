@@ -17,6 +17,7 @@ import {
   calcularProximosPassosEdital,
   calcularTrilhaProgressaoEdital,
 } from '../utils/bancaEditalIntelligence';
+import { rotuloTreino } from '../utils/treinoAula';
 import type { CampoChecklistEdital } from '../types/autonomy';
 import {
   ExternalLink,
@@ -81,7 +82,7 @@ export const EditalMatrixView: React.FC = () => {
     return { totalAulas, totalTopicos, totalTreino };
   }, [concursoAtivo]);
 
-  const botaoTreino = (topicoId: string, disciplinaId: string, teoriaTopicoId?: string) => {
+  const botaoTreino = (topicoId: string, topicoTitulo: string, disciplinaId: string, teoriaTopicoId?: string) => {
     const treino = resolverTreinoEdital(indiceTreino, topicoId, disciplinaId, teoriaTopicoId);
     if (!treino) {
       return <span className="text-xs">{bancoQuestoesCarregando ? 'Carregando questões…' : 'Sem questões para esta disciplina na carreira.'}</span>;
@@ -89,11 +90,18 @@ export const EditalMatrixView: React.FC = () => {
     return (
       <button
         type="button"
-        onClick={() => abrirQuestoesComFiltro({ concursoId: concursoAtivo.id, disciplinaId, busca: treino.busca })}
+        onClick={() =>
+          abrirQuestoesComFiltro({
+            concursoId: concursoAtivo.id,
+            disciplinaId: treino.topicosIds ? undefined : disciplinaId,
+            topicosIds: treino.topicosIds,
+            topicoNome: topicoTitulo,
+          })
+        }
         className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg border text-xs font-semibold cursor-pointer max-w-xs text-left"
       >
         <HelpCircle className="w-3.5 h-3.5 shrink-0" />
-        {treino.busca ? 'Praticar questões relacionadas' : `Treino geral · ${treino.nome}`}
+        {treino.topicosIds ? `Praticar · ${rotuloTreino(treino)}` : `Treino geral · ${treino.nome}`}
       </button>
     );
   };
@@ -475,7 +483,7 @@ export const EditalMatrixView: React.FC = () => {
                       </div>
 
                       {passo.acaoRecomendada === 'questoes' ? (
-                        botaoTreino(passo.topicoId, passo.questoesDisciplinaId || passo.disciplinaId, passo.teoriaTopicoId)
+                        botaoTreino(passo.topicoId, passo.topicoNome, passo.questoesDisciplinaId || passo.disciplinaId, passo.teoriaTopicoId)
                       ) : (
                         <button
                           type="button"
@@ -749,7 +757,7 @@ export const EditalMatrixView: React.FC = () => {
                                       </button>
                                     )}
 
-                                    {botaoTreino(topico.id, links.questoesDisciplinaId, links.teoriaTopicoId)}
+                                    {botaoTreino(topico.id, topico.nome, links.questoesDisciplinaId, links.teoriaTopicoId)}
 
                                     {links.temAulaEspecial && (
                                       <button

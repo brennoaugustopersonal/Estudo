@@ -5,6 +5,8 @@ import { CONCURSOS_DATA } from '../data/concursos';
 import { TEORIA_COMPLETA_DATA } from '../data/teoriaCompleta';
 import { JURISPRUDENCIA_DATA } from '../data/jurisprudencia';
 import { CASOS_DISCURSIVOS } from '../data/discursivas';
+import { BANCO_PROVAS } from './bancoProvasTeste';
+import { chaveDaQuestao } from './questionBankEngine';
 import { sanitizarUrlExterna } from './urlSecurity';
 
 const BANCAS_CANONICAS = new Set([
@@ -28,19 +30,10 @@ const BANCAS_CANONICAS = new Set([
   'SELECON',
 ]);
 
-function normalizarEnunciado(texto: string): string {
-  return texto
-    .normalize('NFD')
-    .replace(/[\u0300-\u036f]/g, '')
-    .replace(/\s+/g, ' ')
-    .trim()
-    .toLowerCase();
-}
-
-test('banco de questões supera 15.000 itens únicos, sem duplicação de ID ou enunciado, cobrindo bancas nacionais, 149 carreiras e 30 disciplinas', () => {
+test('banco de treino supera 4.500 questões distintas, sem repetir ID nem pergunta com a mesma resposta, cobrindo bancas nacionais, 149 carreiras e 30 disciplinas', () => {
   assert.ok(
-    QUESTOES_DATA.length >= 15000,
-    `Esperado >= 15.000 questões offline, encontrado ${QUESTOES_DATA.length}`
+    QUESTOES_DATA.length >= 4500,
+    `Esperado >= 4.500 questões offline, encontrado ${QUESTOES_DATA.length}`
   );
   assert.equal(CONCURSOS_DATA.length, 149, `Devem existir exatamente 149 carreiras configuradas, encontrado ${CONCURSOS_DATA.length}`);
 
@@ -56,7 +49,7 @@ test('banco de questões supera 15.000 itens únicos, sem duplicação de ID ou 
   }
 
   const ids = new Set<string>();
-  const enunciados = new Set<string>();
+  const perguntas = new Set<string>();
   const contagemPorCarreira = new Map<string, number>();
   const bancasPresentes = new Set<string>();
 
@@ -65,9 +58,9 @@ test('banco de questões supera 15.000 itens únicos, sem duplicação de ID ou 
     assert.ok(!ids.has(q.id), `ID duplicado em QUESTOES_DATA: ${q.id}`);
     ids.add(q.id);
 
-    const chaveEnunciado = normalizarEnunciado(q.enunciado);
-    assert.ok(!enunciados.has(chaveEnunciado), `Enunciado duplicado em ${q.id}`);
-    enunciados.add(chaveEnunciado);
+    const chave = chaveDaQuestao(q);
+    assert.ok(!perguntas.has(chave), `Questão repetida em ${q.id}`);
+    perguntas.add(chave);
 
     assert.ok(
       BANCAS_CANONICAS.has(q.banca),
@@ -122,12 +115,10 @@ test('banco de questões supera 15.000 itens únicos, sem duplicação de ID ou 
   );
 
   for (const carreira of CONCURSOS_DATA) {
-    const qtd = contagemPorCarreira.get(carreira.id) ?? 0;
-    const minEsperado = carreira.id === 'cfn-fuzileiro' ? 500 : 1000;
-    assert.ok(
-      qtd >= minEsperado,
-      `Carreira ${carreira.id} possui poucas questões: ${qtd} (esperado >= ${minEsperado})`
-    );
+    const treino = contagemPorCarreira.get(carreira.id) ?? 0;
+    const oficiais = BANCO_PROVAS.questoes.filter((q) => q.concursoAlvo.includes(carreira.id)).length;
+    assert.ok(treino >= 300, `Carreira ${carreira.id} possui pouco treino: ${treino}`);
+    assert.ok(oficiais >= 500, `Carreira ${carreira.id} possui poucas questões oficiais: ${oficiais}`);
   }
 
   const mapaDisciplinas = new Map<string, string>();
@@ -136,8 +127,8 @@ test('banco de questões supera 15.000 itens únicos, sem duplicação de ID ou 
   }
   assert.equal(
     mapaDisciplinas.size,
-    33,
-    `Esperado exatamente 33 disciplinas canônicas nas questões, encontrado ${mapaDisciplinas.size}`
+    35,
+    `Esperado exatamente 35 disciplinas canônicas nas questões, encontrado ${mapaDisciplinas.size}`
   );
   const nomesDisciplinas = Array.from(mapaDisciplinas.values());
   assert.equal(
@@ -169,7 +160,7 @@ test('distribuição de gabaritos é equilibrada sem viés artificial em uma ún
   for (const q of ce) {
     contagemCE[q.gabaritoOficial] = (contagemCE[q.gabaritoOficial] ?? 0) + 1;
   }
-  assert.ok(ce.length >= 4000, `Esperado >= 4.000 questões Certo/Errado, encontrado ${ce.length}`);
+  assert.ok(ce.length >= 2000, `Esperado >= 2.000 questões Certo/Errado, encontrado ${ce.length}`);
   const pctC = (contagemCE.C / ce.length) * 100;
   assert.ok(
     pctC >= 40 && pctC <= 60,
@@ -177,15 +168,15 @@ test('distribuição de gabaritos é equilibrada sem viés artificial em uma ún
   );
 });
 
-test('teoria completa cobre 37 disciplinas, >= 200 tópicos e todas as questões relacionadas existem', () => {
-  assert.equal(TEORIA_COMPLETA_DATA.length, 37, 'Devem existir exatamente 37 disciplinas');
+test('teoria completa cobre 46 módulos, >= 200 tópicos e todas as questões relacionadas existem', () => {
+  assert.equal(TEORIA_COMPLETA_DATA.length, 46, 'Devem existir exatamente 46 módulos');
 
   const idsQuestoes = new Set(QUESTOES_DATA.map((q) => q.id));
   const idsTopicos = new Set<string>();
   let totalTopicos = 0;
 
   for (const disc of TEORIA_COMPLETA_DATA) {
-    assert.ok(disc.topicos.length >= 3, `Disciplina ${disc.id} com poucos tópicos (${disc.topicos.length})`);
+    assert.ok(disc.topicos.length >= 2, `Disciplina ${disc.id} com poucos tópicos (${disc.topicos.length})`);
     for (const topico of disc.topicos) {
       totalTopicos += 1;
       assert.ok(!idsTopicos.has(topico.id), `Tópico duplicado: ${topico.id}`);

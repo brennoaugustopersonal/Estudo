@@ -51,18 +51,7 @@ const MATERIAS_COMPETENCIA: MateriaCompetencia[] = [
   { id: 'c28', materia: 'constituir guardas municipais destinadas à proteção de bens, serviços e instalações e policiamento ostensivo comunitário (STF RE 608.588)', tipo: 'MUNICIPAL', artigo: 'Art. 144, § 8º, CF/88', regraDelegacao: 'Municípios possuem competência constitucional para instituir guardas municipais (Tema 656 STF/2025).' },
 ];
 
-const CENARIOS_COMPETENCIA = [
-  'Assembleia Legislativa do Maranhão edita projeto de lei estadual',
-  'Câmara Municipal de Imperatriz aprova norma local',
-  'Senado Federal e Câmara dos Deputados discutem anteprojeto de lei',
-  'Procuradoria-Geral de Estado elabora parecer sobre repartição federativa',
-  'Governador de Estado suscita conflito de competência federativa no STF',
-  'Município de médio porte pretende regulamentar diretamente o tema',
-  'Comissão de Constituição e Justiça analisa constitucionalidade formal de projeto',
-  'Órgão de controle interno avalia validade de decreto regulamentar estadual',
-  'Defensoria Pública questiona invasão de competência federativa em ADI',
-  'Ministério Público analisa a validade de norma local que trata do assunto',
-];
+const VARIACOES_COMPETENCIA = 10;
 
 const LABEL_TIPO: Record<MateriaCompetencia['tipo'], string> = {
   PRIVATIVA_UNIAO: 'Competência legislativa privativa da União (delegável em questão específica via lei complementar)',
@@ -455,28 +444,7 @@ const REGRAS_ADM: RegraAdministrativo[] = [
   },
 ];
 
-const CONTEXTOS_ADM = [
-  'Em auditoria realizada na Secretaria de Segurança Pública',
-  'Durante correição extraordinária da Corregedoria-Geral',
-  'No julgamento de recurso hierárquico por comissão administrativa',
-  'Em parecer normativo da Advocacia Pública estadual',
-  'Na análise de edital de licitação e contrato de compras policiais',
-  'Em treinamento de formação para Delegados e Investigadores',
-  'Durante inspeção técnica do Tribunal de Contas competente',
-  'Ao analisar impugnação apresentada por servidor público estável',
-  'Em ação judicial de controle de legalidade de ato estatal',
-  'Na rotina operacional da Diretoria de Administração e Finanças',
-  'Em sindicância administrativa instaurada por portaria ministerial',
-  'Ao revisar minuta de decreto regulamentar da Chefia do Executivo',
-  'Em avaliação de risco jurídico sobre contratação direta emergencial',
-  'Durante mesa técnica sobre governança e integridade pública',
-  'Na apuração de responsabilidade civil por operação policial',
-  'Ao examinar requerimento administrativo de particular interessado',
-  'Em prova objetiva para carreiras policiais e de fiscalização',
-  'Durante revisão de procedimentos internos de controle administrativo',
-  'No exame de legalidade conduzido por Procuradoria Municipal',
-  'Em estudo de caso sobre regime jurídico administrativo brasileiro',
-];
+const VARIACOES_ADM = 20;
 
 export function gerarQuestoesConstAdmMassivo(): Questao[] {
   const lista: Questao[] = [];
@@ -489,8 +457,7 @@ export function gerarQuestoesConstAdmMassivo(): Questao[] {
       (t) => t !== m.tipo
     );
 
-    for (let cIdx = 0; cIdx < CENARIOS_COMPETENCIA.length; cIdx++) {
-      const cenario = CENARIOS_COMPETENCIA[cIdx];
+    for (let cIdx = 0; cIdx < VARIACOES_COMPETENCIA; cIdx++) {
       const bancaMC = BANCAS_PADRAO[(mIdx + cIdx) % BANCAS_PADRAO.length];
       const ano = 2023 + ((mIdx + cIdx) % 4);
 
@@ -506,7 +473,7 @@ export function gerarQuestoesConstAdmMassivo(): Questao[] {
           disciplinaId: 'constitucional',
           topicoId: 'organizacao-estado-competencias',
           topicoNome: 'Repartição Constitucional de Competências',
-          enunciado: `(${bancaMC}) Cenário federativo: ${cenario} envolvendo "${m.materia}". À luz da Constituição Federal de 1988, qual é o enquadramento constitucional correto dessa competência?`,
+          enunciado: `Segundo a Constituição Federal de 1988, a competência relativa a "${m.materia}" é classificada como:`,
           corretaTexto: LABEL_TIPO[m.tipo],
           corretaJust: `Nos termos do ${m.artigo}, trata-se de ${LABEL_TIPO[m.tipo].toLowerCase()}. ${m.regraDelegacao}`,
           distratores: outrosTipos.map((t) => ({
@@ -539,7 +506,7 @@ export function gerarQuestoesConstAdmMassivo(): Questao[] {
           disciplinaId: 'constitucional',
           topicoId: 'organizacao-estado-competencias',
           topicoNome: 'Repartição Constitucional de Competências',
-          enunciado: `Julgue o item no contexto em que ${cenario.toLowerCase()}: conforme a CF/88, a atribuição relativa a "${m.materia}" enquadra-se como ${LABEL_TIPO[ehCerto ? m.tipo : tipoErrado].toLowerCase()}.`,
+          enunciado: `Segundo a Constituição Federal de 1988, a competência relativa a "${m.materia}" é classificada como ${LABEL_TIPO[ehCerto ? m.tipo : tipoErrado].toLowerCase()}.`,
           gabarito: ehCerto ? 'C' : 'E',
           explicacao: `O ${m.artigo} classifica "${m.materia}" como ${LABEL_TIPO[m.tipo].toLowerCase()}. ${m.regraDelegacao}`,
           justC: ehCerto ? `CORRETA. Corresponde exatamente ao ${m.artigo}.` : `INCORRETA. Na CF/88 (${m.artigo}), trata-se de ${LABEL_TIPO[m.tipo].toLowerCase()}.`,
@@ -556,26 +523,13 @@ export function gerarQuestoesConstAdmMassivo(): Questao[] {
   }
 
   // 2. REMÉDIOS CONSTITUCIONAIS, ART. 5º E ART. 144 (12 casos × 10 bancas × 2 = 240 questões)
-  const contextosRemedio = [
-    'Em plantão judiciário criminal e constitucional',
-    'Na análise de caso prático pela Defensoria Pública',
-    'Em consulta jurídica submetida ao Ministério Público',
-    'Durante exame de legalidade na Corregedoria de Polícia',
-    'Em recurso constitucional apreciado por Tribunal de Justiça',
-    'Na capacitação operacional de agentes de segurança pública',
-    'Ao avaliar medida judicial urgente impetrada por advogado',
-    'Em simulado intensivo de Direito Constitucional Policial',
-    'Durante despacho saneador de juízo federal competente',
-    'Na revisão jurisprudencial de garantias fundamentais do STF',
-  ];
+  const variacoesRemedio = 10;
 
   for (let rIdx = 0; rIdx < CASOS_REMEDIOS.length; rIdx++) {
     const r = CASOS_REMEDIOS[rIdx];
-    for (let k = 0; k < contextosRemedio.length; k++) {
+    for (let k = 0; k < variacoesRemedio; k++) {
       const banca = BANCAS_PADRAO[(rIdx + k) % BANCAS_PADRAO.length];
       const ano = 2023 + ((rIdx + k) % 4);
-      const erradaFoco = r.distratores[k % r.distratores.length];
-      const analiseRemedio = `No recorte "${contextosRemedio[k]}", a solução correta deve ser distinguida da tese inadequada "${erradaFoco}". O ponto decisivo é reconhecer o bem jurídico efetivamente vulnerado e aplicar ${r.fundamento} com o detalhe operacional: ${r.detalheChave}`;
 
       lista.push(
         criarMC({
@@ -589,14 +543,14 @@ export function gerarQuestoesConstAdmMassivo(): Questao[] {
           disciplinaId: 'constitucional',
           topicoId: 'direitos-garantias-art5',
           topicoNome: 'Direitos Fundamentais, Remédios e Segurança Pública',
-          enunciado: `(${banca}) ${contextosRemedio[k]}, verifica-se situação em que ${r.situacao}. Conforme a Constituição Federal e a jurisprudência do STF/STJ, qual é a solução jurídica adequada?`,
+          enunciado: `Considere a seguinte situação: ${r.situacao}. Segundo a Constituição Federal e a jurisprudência do STF e do STJ, qual é a solução adequada?`,
           corretaTexto: r.remedioCorreto,
           corretaJust: `Conforme ${r.fundamento}: ${r.detalheChave}`,
           distratores: r.distratores.map((d) => ({
             texto: d,
             just: `Não se aplica ao caso narrado. O fundamento correto é ${r.fundamento}.`,
           })),
-          explicacao: `${r.fundamento}. ${r.detalheChave} ${analiseRemedio}`,
+          explicacao: `${r.fundamento}. ${r.detalheChave}`,
           conceitoChave: r.fundamento,
           armadilha: 'Confundir cabimento de HC, HD, MS, MI e Ação Popular ou flexibilizar a reserva de jurisdição domiciliar.',
           estrategia: 'Identifique o bem jurídico violado: locomoção (HC), dado pessoal/recusa (HD), direito líquido e certo residual (MS), omissão normativa (MI), patrimônio público por cidadão (AP).',
@@ -620,9 +574,9 @@ export function gerarQuestoesConstAdmMassivo(): Questao[] {
           disciplinaId: 'constitucional',
           topicoId: 'direitos-garantias-art5',
           topicoNome: 'Direitos Fundamentais, Remédios e Segurança Pública',
-          enunciado: `${contextosRemedio[k]}, considerando hipótese em que ${r.situacao}, julgue a conclusão: "${ehCerto ? r.remedioCorreto : errada}".`,
+          enunciado: `Considere a seguinte situação: ${r.situacao}. Julgue a conclusão: "${ehCerto ? r.remedioCorreto : errada}".`,
           gabarito: ehCerto ? 'C' : 'E',
-          explicacao: `${r.fundamento}. ${r.detalheChave} ${analiseRemedio}`,
+          explicacao: `${r.fundamento}. ${r.detalheChave}`,
           justC: ehCerto ? `CORRETA. Alinhada ao ${r.fundamento}.` : `INCORRETA. A conclusão correta é: ${r.remedioCorreto}.`,
           justE: ehCerto ? `INCORRETA. A assertiva está correta segundo o ${r.fundamento}.` : `CORRETA. O item apresenta remédio ou tese inadequada ao caso.`,
           conceitoChave: r.fundamento,
@@ -695,7 +649,7 @@ export function gerarQuestoesConstAdmMassivo(): Questao[] {
             disciplinaId: 'constitucional',
             topicoId: 'nacionalidade-direitos-politicos',
             topicoNome: 'Nacionalidade (Art. 12) e Direitos Políticos (Art. 14)',
-            enunciado: `(${banca}) ${pf.nome}, brasileiro(a) ${pf.status} com ${pf.idade} anos completos e em pleno gozo dos direitos políticos, pretende investir-se no cargo de ${cg.cargo}. Segundo a CF/88, assinale a alternativa correta:`,
+            enunciado: `${pf.nome} tem ${pf.idade} anos completos, nacionalidade brasileira (${pf.status}) e pleno gozo dos direitos políticos e pretende investir-se no cargo de ${cg.cargo}. Segundo a CF/88, assinale a alternativa correta:`,
             corretaTexto: motivoCorreto,
             corretaJust: `${cg.obs}. Perfil avaliado: ${pf.status}, ${pf.idade} anos (mínimo ${cg.idadeMin}).`,
             distratores: todasOpcoes.slice(0, 3).map((d) => ({
@@ -727,7 +681,7 @@ export function gerarQuestoesConstAdmMassivo(): Questao[] {
             disciplinaId: 'constitucional',
             topicoId: 'nacionalidade-direitos-politicos',
             topicoNome: 'Nacionalidade (Art. 12) e Direitos Políticos (Art. 14)',
-            enunciado: `Considere que ${pf.nome}, brasileiro(a) ${pf.status} de ${pf.idade} anos completos e em pleno exercício dos direitos políticos, almeja o cargo de ${cg.cargo}. Nessa situação, à luz dos requisitos de nacionalidade e idade mínima da CF/88, ${pf.nome} ${afirmaQuePode ? 'atende plenamente às exigências constitucionais para ocupar o referido cargo' : 'encontra impedimento constitucional expresso para ocupar o referido cargo'}.`,
+            enunciado: `Considere que ${pf.nome}, com ${pf.idade} anos completos, nacionalidade brasileira (${pf.status}) e pleno exercício dos direitos políticos, pretende o cargo de ${cg.cargo}. Nessa situação, à luz dos requisitos de nacionalidade e idade mínima da CF/88, ${pf.nome} ${afirmaQuePode ? 'atende plenamente às exigências constitucionais para ocupar o referido cargo' : 'encontra impedimento constitucional expresso para ocupar o referido cargo'}.`,
             gabarito,
             explicacao: `${cg.obs}. Resultado real: ${motivoCorreto}.`,
             justC: gabarito === 'C' ? `CORRETA. ${motivoCorreto}.` : `INCORRETA. ${motivoCorreto}.`,
@@ -747,14 +701,10 @@ export function gerarQuestoesConstAdmMassivo(): Questao[] {
   // 4. DIREITO ADMINISTRATIVO MASSIVO (16 regras × 20 contextos × 2 formatos = 640 questões)
   for (let aIdx = 0; aIdx < REGRAS_ADM.length; aIdx++) {
     const r = REGRAS_ADM[aIdx];
-    for (let cIdx = 0; cIdx < CONTEXTOS_ADM.length; cIdx++) {
-      const ctx = CONTEXTOS_ADM[cIdx];
+    for (let cIdx = 0; cIdx < VARIACOES_ADM; cIdx++) {
       const banca = BANCAS_PADRAO[(aIdx + cIdx) % BANCAS_PADRAO.length];
       const ano = 2023 + ((aIdx + cIdx) % 4);
       const alvo = aIdx % 3 === 0 ? TODAS_CARREIRAS : TODAS_POLICIAS;
-
-      const distratorAdm = r.distratores[cIdx % r.distratores.length];
-      const analiseAdm = `No recorte "${ctx}", contraste a regra correta com a formulação errada "${r.afirmacaoFalsa}" e com o distrator prioritário "${distratorAdm}". A solução depende de aplicar literalmente ${r.fundamento}, observando reformas e exceções.`;
 
       lista.push(
         criarMC({
@@ -768,14 +718,14 @@ export function gerarQuestoesConstAdmMassivo(): Questao[] {
           disciplinaId: 'dir-administrativo',
           topicoId: r.topicoId,
           topicoNome: r.topicoNome,
-          enunciado: `(${banca}) ${ctx}, surge controvérsia jurídica acerca de ${r.nucleo}. Considerando a legislação vigente e a jurisprudência dos Tribunais Superiores, assinale a alternativa correta:`,
+          enunciado: `Acerca de ${r.nucleo}, assinale a alternativa correta, segundo a legislação vigente e a jurisprudência dos tribunais superiores:`,
           corretaTexto: r.afirmacaoVerdadeira.charAt(0).toUpperCase() + r.afirmacaoVerdadeira.slice(1) + '.',
           corretaJust: `Correta nos termos de ${r.fundamento}.`,
           distratores: r.distratores.map((d) => ({
             texto: d.charAt(0).toUpperCase() + d.slice(1) + '.',
             just: `Contraria diretamente ${r.fundamento}.`,
           })),
-          explicacao: `Regra vigente (${r.fundamento}): ${r.afirmacaoVerdadeira}. ${analiseAdm}`,
+          explicacao: `Regra vigente (${r.fundamento}): ${r.afirmacaoVerdadeira}.`,
           conceitoChave: r.fundamento,
           armadilha: 'Pegadinha clássica de inversão de requisitos legais ou uso de redação anterior a 2021 (Lei 14.133/21 e Lei 14.230/21).',
           estrategia: 'Elimine imediatamente assertivas que falem em improbidade culposa, tomada de preços/convite ou revogação judicial de mérito.',
@@ -798,9 +748,9 @@ export function gerarQuestoesConstAdmMassivo(): Questao[] {
           disciplinaId: 'dir-administrativo',
           topicoId: r.topicoId,
           topicoNome: r.topicoNome,
-          enunciado: `${ctx}, acerca de ${r.nucleo}, julgue o item a seguir: ${ehCerto ? r.afirmacaoVerdadeira : r.afirmacaoFalsa}.`,
+          enunciado: `Acerca de ${r.nucleo}, julgue o item a seguir: ${ehCerto ? r.afirmacaoVerdadeira : r.afirmacaoFalsa}.`,
           gabarito: ehCerto ? 'C' : 'E',
-          explicacao: `Conforme ${r.fundamento}, ${r.afirmacaoVerdadeira}. ${analiseAdm}`,
+          explicacao: `Conforme ${r.fundamento}, ${r.afirmacaoVerdadeira}.`,
           justC: ehCerto ? `CORRETA. Reproduz fielmente ${r.fundamento}.` : `INCORRETA. O enunciado inverte a regra vigente em ${r.fundamento}.`,
           justE: ehCerto ? `INCORRETA. A assertiva está em perfeita consonância com ${r.fundamento}.` : `CORRETA. O item apresenta erro técnico grave frente a ${r.fundamento}.`,
           conceitoChave: r.fundamento,

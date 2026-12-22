@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { AlertTriangle, BookOpenCheck, ChevronDown, ExternalLink, Lightbulb, Scale, Target } from 'lucide-react';
 import type { Questao, TentativaRegistro } from '../types';
 import { useApp } from '../context/AppContext';
-import { aulaDoTopico } from '../utils/indiceTeoria';
+import { aulaDoTopico, topicosDaAula } from '../utils/indiceTeoria';
 import { montarComentarioPedagogico } from '../utils/questionPedagogy';
 import { sanitizarUrlExterna } from '../utils/urlSecurity';
 
@@ -134,9 +134,9 @@ export const QuestionExplanation: React.FC<QuestionExplanationProps> = ({
               type="button"
               onClick={() =>
                 abrirQuestoesComFiltro({
-                  disciplinaId: questao.disciplinaId,
-                  topicosIds: [questao.topicoId],
-                  topicoNome: questao.topicoNome,
+                  disciplinaId: aula ? undefined : questao.disciplinaId,
+                  topicosIds: aula ? topicosDaAula(aula.topicoId) : [questao.topicoId],
+                  topicoNome: aula?.titulo ?? questao.topicoNome,
                 })
               }
               className="min-h-10 px-3 text-xs font-semibold text-white bg-orange-600 hover:bg-orange-700 rounded-lg transition-colors cursor-pointer"
