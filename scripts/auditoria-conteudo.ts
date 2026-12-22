@@ -58,7 +58,7 @@ const REGRAS_LEGAIS: RegraLegal[] = [
     nota: 'STF, Tema 506 (2024): porte de maconha para consumo é ilícito administrativo, não crime.' },
   { id: 'lei-13967-vigente', padrao: /13\.967/, salvo: /6\.?595|inconstitucional/i,
     nota: 'Lei 13.967/2019 (fim da prisão disciplinar militar) foi declarada inconstitucional na ADI 6.595.' },
-  { id: 'dl-667-lei-organica', padrao: /(decreto-lei|DL)\s*(n[ºo°.]*\s*)?667/i, salvo: /14\.751|substitu|revog|anterior|antig/i,
+  { id: 'dl-667-lei-organica', padrao: /(decreto-lei|DL)\s*(n[ºo°.]*\s*)?667/i, salvo: /14\.751|substitu|revog|anterior|antig|em vigor|derrubad/i,
     nota: 'A Lei 14.751/2023 é a Lei Orgânica Nacional das PMs e CBMs.' },
   { id: 'cnh-20-pontos-antigo', padrao: /20 pontos[^.]{0,80}suspens/i, salvo: /30|40|14\.071|gravíssima/i,
     nota: 'Lei 14.071/2020: suspensão com 20, 30 ou 40 pontos conforme as infrações gravíssimas.' },

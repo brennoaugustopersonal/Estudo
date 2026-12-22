@@ -1,6 +1,6 @@
 import type { Concurso, Questao, TentativaRegistro } from '../types';
 import { normalizarNomeBanca } from './examClipper';
-import { disciplinasDeTreino } from './editalLinks';
+import { disciplinasDeTreino, topicosDeTreino } from './editalLinks';
 
 export interface PesoDisciplinaAdaptativo {
   disciplinaId: string;
@@ -119,17 +119,25 @@ function agruparPorDisciplina(concurso: Concurso, questoes: Questao[]) {
   const disciplinas = concurso.disciplinas.map(d => ({
     id: d.id,
     treino: disciplinasDeTreino(concurso.id, d),
+    topicos: topicosDeTreino(concurso.id, d),
     nomeNorm: normalizarTexto(d.nome),
     idNorm: normalizarTexto(d.id),
   }));
   const porDisciplina = new Map(disciplinas.map(d => [d.id, [] as Questao[]]));
   // Nos vínculos compartilhados, prefira o bloco específico ao bloco geral.
   const porEspecificidade = [...disciplinas].sort((a, b) => a.treino.size - b.treino.size);
+  // O tópico do edital decide primeiro: cada banca reparte as mesmas matérias em disciplinas diferentes.
+  const donosDoTopico = new Map<string, string[]>();
+  for (const d of [...disciplinas].sort((a, b) => a.topicos.size - b.topicos.size)) {
+    for (const t of d.topicos) donosDoTopico.set(t, [...(donosDoTopico.get(t) ?? []), d.id]);
+  }
   const disciplinaPorQuestao = new Map<string, string>();
   const aliases = new Map<string, string | undefined>();
   for (const q of questoes) {
     if (disciplinaPorQuestao.has(q.id)) continue;
-    let id: string | undefined = q.disciplinaId;
+    const donos = donosDoTopico.get(q.topicoId);
+    let id: string | undefined = donos && (donos.includes(q.disciplinaId) ? q.disciplinaId : donos[0]);
+    id ??= q.disciplinaId;
     if (!porDisciplina.has(id)) {
       const chave = JSON.stringify([q.disciplinaId, q.disciplinaNome]);
       if (!aliases.has(chave)) {
@@ -224,24 +232,37 @@ export function criarFiltroPerfilProva(concurso: Concurso, apenasConcursoAlvo = 
     if (apenasConcursoAlvo && !q.concursoAlvo.includes(concurso.id)) return false;
     if (!multibancas && !bancas.has(normalizarNomeBanca(q.banca))) return false;
     if (!letras.includes(q.gabaritoOficial.toUpperCase()) || q.gabaritoOficial.length !== 1) return false;
-    return !q.alternativas || q.alternativas.map(a => a.letra.toUpperCase()).join('') === letras;
+    const daQuestao = q.alternativas?.map(a => a.letra.toUpperCase()).join('') ?? letras;
+    return daQuestao === letras || (letras === 'ABCD' && daQuestao === 'ABCDE' && q.tipo !== 'REAL');
   };
+}
+
+/** Em prova de A a D, a questão autoral entra sem a quinta alternativa. */
+function ajustarAlternativas(concurso: Concurso, q: Questao): Questao {
+  if (q.tipo === 'REAL' || q.alternativas?.length !== 5 || !concurso.formatoProva.endsWith('D)')) return q;
+  return { ...q, alternativas: q.alternativas.slice(0, 4) };
 }
 
 /** Disciplinas na sequência do edital e questões do mesmo texto juntas, como no caderno da banca. */
 function emOrdemDeProva(concurso: Concurso, questoes: Questao[], disciplinaPorQuestao: Map<string, string>): Questao[] {
   const posicao = new Map(concurso.disciplinas.map((d, i) => [d.id, i]));
+  // Um bloco do edital pode reunir várias matérias: cada uma sai inteira antes da próxima.
+  const materias = new Map(concurso.disciplinas.map((d) => [d.id, [...new Set([d.id, ...d.topicos.map((t) => t.questoesDisciplinaId)])]]));
   const primeiraDoTexto = new Map<string, number>();
   questoes.forEach((q, i) => {
     if (q.textoBase && !primeiraDoTexto.has(q.textoBase)) primeiraDoTexto.set(q.textoBase, i);
   });
   return questoes
-    .map((q, i) => ({
-      q,
-      disciplina: posicao.get(disciplinaPorQuestao.get(q.id)!)!,
-      grupo: q.textoBase ? primeiraDoTexto.get(q.textoBase)! : i,
-    }))
-    .sort((a, b) => a.disciplina - b.disciplina || a.grupo - b.grupo)
+    .map((q, i) => {
+      const disciplinaId = disciplinaPorQuestao.get(q.id)!;
+      return {
+        q,
+        disciplina: posicao.get(disciplinaId)!,
+        materia: materias.get(disciplinaId)!.indexOf(q.disciplinaId),
+        grupo: q.textoBase ? primeiraDoTexto.get(q.textoBase)! : i,
+      };
+    })
+    .sort((a, b) => a.disciplina - b.disciplina || a.materia - b.materia || a.grupo - b.grupo)
     .map(({ q }) => q);
 }
 
@@ -306,7 +327,7 @@ export function montarSimuladoAdaptativo({
     escolhidas.push(...ordenar(restantes).slice(0, alvo - escolhidas.length));
   }
 
-  const questoesDaProva = emOrdemDeProva(concurso, escolhidas, grupos.disciplinaPorQuestao);
+  const questoesDaProva = emOrdemDeProva(concurso, escolhidas, grupos.disciplinaPorQuestao).map(q => ajustarAlternativas(concurso, q));
 
   // A prévia deve refletir a redistribuição das vagas quando uma matéria se esgota.
   for (const dist of distribuicao) {

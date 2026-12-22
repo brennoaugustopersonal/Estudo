@@ -207,7 +207,7 @@ const DISCIPLINAS_EXTRAS_POR_CONCURSO: Record<string, DisciplinaEdital[]> = {
       id: 'pf-direito-publico-bloco1',
       nome: 'Bloco I · Direito Constitucional, Administrativo & Ética',
       peso: 1,
-      questoesQtd: 12,
+      questoesQtd: 15,
       topicos: [
         {
           id: 'pf-dir-const-144-109',
@@ -234,15 +234,28 @@ const DISCIPLINAS_EXTRAS_POR_CONCURSO: Record<string, DisciplinaEdital[]> = {
           questoesDisciplinaId: 'dir-administrativo',
         },
         {
-          id: 'pf-dir-redacao-oficial',
-          nome: '3. Redação Oficial (Manual 2018) & Discursiva Federal (30 linhas)',
+          id: 'const-organizacao-poderes',
+          nome: '3. Direito Constitucional (Arts. 5º, 109 e 144 §1º PF), Administrativo (8.112/90) & Penal/CPP',
           subitens: [
-            'Padrão Ofício único, fechos, pronomes de tratamento e Decreto nº 9.758/2019',
-            'Estudo de caso e dissertação policial (fórmula CEBRASPE NC − 2×NE/TL)',
+            'Competência constitucional da Polícia Federal (Art. 144 §1º) e da Justiça Federal (Art. 109 CF)',
+            'Direito Administrativo: Atos, Poderes, Responsabilidade Civil, Licitações (14.133/21) e Lei nº 8.112/90',
+            'Direito Penal (crimes contra Adm. e fé pública) e CPP (inquérito, prisões, cadeia de custódia)',
           ],
-          teoriaModuloId: 'redacao-oficial-discursiva',
-          teoriaTopicoId: 'red-dissertacao-policial-cebraspe',
-          questoesDisciplinaId: 'portugues',
+          teoriaModuloId: 'direito-administrativo-completo',
+          teoriaTopicoId: 'adm-agentes-publicos-8112',
+          questoesDisciplinaId: 'dir-administrativo',
+        },
+        {
+          id: 'pf-lingua-estrangeira-const109',
+          nome: '4. Língua Estrangeira Funcional (Leitura Técnica), Competência Federal (Art. 109) & Direitos Humanos',
+          subitens: [
+            'Estratégias de compreensão textual (skimming/scanning) em relatórios técnicos internacionais',
+            'Competência penal da Justiça Federal (Art. 109 CF — Súmulas 42, 73, 122, 140 STJ)',
+            'Cooperação jurídica internacional, extradição, expulsão e Lei de Migração (Lei 13.445/17)',
+          ],
+          teoriaModuloId: 'direito-constitucional-seguranca',
+          teoriaTopicoId: 'pf-competencias-federais-109',
+          questoesDisciplinaId: 'constitucional',
         },
       ],
     },
@@ -250,7 +263,7 @@ const DISCIPLINAS_EXTRAS_POR_CONCURSO: Record<string, DisciplinaEdital[]> = {
       id: 'pf-penal-cpp-especial',
       nome: 'Bloco I · Direito Penal, Processo Penal & Legislação Especial PF',
       peso: 1,
-      questoesQtd: 12,
+      questoesQtd: 19,
       topicos: [
         {
           id: 'pf-penal-lavagem-orcrim',
@@ -287,13 +300,26 @@ const DISCIPLINAS_EXTRAS_POR_CONCURSO: Record<string, DisciplinaEdital[]> = {
           teoriaTopicoId: 'criminologia-escolas-cifra-negra',
           questoesDisciplinaId: 'direitos-humanos',
         },
+        {
+          id: 'pf-bloco1-integrado',
+          nome: '4. Legislação Especial PF (Lavagem 9.613, ORCRIM 12.850, Interceptação 9.296, Drogas)',
+          subitens: [
+            'Lavagem de Capitais (3 fases: colocação, ocultação e integração; autonomia do delito antecedente)',
+            'Organizações Criminosas (4+ pessoas, pena >4 anos, colaboração premiada e ação controlada)',
+            'Interceptação telefônica (Lei 9.296/96 — só crime punido com reclusão, 15+15d) e captação ambiental',
+            'Lei de Drogas (tráfico internacional Art. 40 I, competência da Justiça Federal)',
+          ],
+          teoriaModuloId: 'legislacao-penal-extravagante',
+          teoriaTopicoId: 'leg-orcrim-12850-lavagem-9613',
+          questoesDisciplinaId: 'legislacao-especial',
+        },
       ],
     },
     {
       id: 'pf-rlm-bloco1',
       nome: 'Bloco I · Raciocínio Lógico (PF)',
       peso: 1,
-      questoesQtd: 5,
+      questoesQtd: 9,
       topicos: [
         {
           id: 'pf-rlm-proposicional',
@@ -318,114 +344,21 @@ const DISCIPLINAS_EXTRAS_POR_CONCURSO: Record<string, DisciplinaEdital[]> = {
           teoriaTopicoId: 'rlm-conjuntos-combinatoria',
           questoesDisciplinaId: 'raciocinio-logico',
         },
+        {
+          id: 'proposicoes-tabelas',
+          nome: '3. Raciocínio Lógico-Matemático PF',
+          subitens: [
+            'Lógica proposicional, negação de proposições, equivalências e quantificadores',
+            'Teoria dos conjuntos, matrizes/sistemas e análise combinatória',
+          ],
+          teoriaModuloId: 'raciocinio-logico-matematico',
+          teoriaTopicoId: 'negacao-equivalencia-de-morgan',
+          questoesDisciplinaId: 'raciocinio-logico',
+        },
       ],
     },
   ],
 
-  'pmma-soldado': [
-    {
-      id: 'pmma-rlm-matematica',
-      nome: 'Raciocínio Lógico & Matemática Básica (PMMA)',
-      peso: 1,
-      questoesQtd: 10,
-      topicos: [
-        {
-          id: 'pmma-rlm-logica',
-          nome: '1. Conectivos, Tabela-Verdade, Negação e Equivalências',
-          subitens: [
-            'Conectivos lógicos e falsidade da condicional (V → F = F)',
-            'Leis de De Morgan, contrapositiva e regra do NE-MA',
-            'Diagramas lógicos (Todo, Algum, Nenhum) e silogismos válidos',
-          ],
-          teoriaModuloId: 'raciocinio-logico-matematico',
-          teoriaTopicoId: 'conectivos-tabelas-verdade',
-          questoesDisciplinaId: 'raciocinio-logico',
-        },
-        {
-          id: 'pmma-mat-razao-porcentagem',
-          nome: '2. Porcentagem, Regra de Três, Juros e Combinatória',
-          subitens: [
-            'Aumentos/descontos sucessivos e regra de três simples/composta',
-            'Juros simples e compostos e resolução de sistemas lineares',
-            'Razão, proporção, média aritmética/ponderada e interpretação de tabelas',
-            'Análise combinatória (arranjo vs. combinação) e probabilidade básica',
-          ],
-          teoriaModuloId: 'raciocinio-logico-matematico',
-          teoriaTopicoId: 'matematica-porcentagem-regra-tres-combinatoria',
-          questoesDisciplinaId: 'raciocinio-logico',
-        },
-      ],
-    },
-    {
-      id: 'pmma-geohistoria-ma',
-      nome: 'História & Geografia do Maranhão',
-      peso: 1,
-      questoesQtd: 8,
-      topicos: [
-        {
-          id: 'pmma-hist-balaiada-ma',
-          nome: '1. Formação Histórica do Maranhão, Balaiada e Revoltas',
-          subitens: [
-            'França Equinocial, domínio português e Companhia Geral do Grão-Pará e Maranhão',
-            'Balaiada (1838–1841), atuação de Duque de Caxias e lideranças populares',
-            'Formação do sul do Maranhão, Imperatriz e emancipação de regiões tocantinas',
-          ],
-          teoriaModuloId: 'historia-geo-imperatriz-ma',
-          teoriaTopicoId: 'balaiada-maranhao',
-          questoesDisciplinaId: 'geohistoria-imperatriz',
-        },
-        {
-          id: 'pmma-geo-biomas-logistica',
-          nome: '2. Biomas, Bacias Hidrográficas, Porto do Itaqui & MATOPIBA',
-          subitens: [
-            'Transição Amazônia / Cerrado / Caatinga, Lençóis Maranhenses e bacia do Tocantins/Itapecuru',
-            'Ferrovia Carajás, Porto do Itaqui, BR-010/BR-135 e corredor agroexportador',
-            'Regiões Geográficas Intermediárias e Imediatas (IBGE 2017) e dinâmica demográfica do MA',
-            'Desafios socioambientais: queimadas sazonais, desmatamento e Mata dos Cocais',
-          ],
-          teoriaModuloId: 'historia-geo-imperatriz-ma',
-          teoriaTopicoId: 'geo-logistica-maranhao-tocantina',
-          questoesDisciplinaId: 'geohistoria-imperatriz',
-        },
-      ],
-    },
-    {
-      id: 'pmma-info-dh-susp',
-      nome: 'Noções de Informática, Direitos Humanos & SUSP',
-      peso: 1,
-      questoesQtd: 10,
-      topicos: [
-        {
-          id: 'pmma-info-seguranca',
-          nome: '1. Segurança da Informação, Windows/Linux, Redes e Backup',
-          subitens: [
-            'Vírus, trojan, ransomware, phishing, firewall, SSL/TLS e tipos de backup',
-            'Pacote Office / LibreOffice Calc e navegação segura',
-            'Noções de Windows/Linux, gerenciamento de arquivos e atalhos essenciais',
-            'LGPD (Lei 13.709/18): dados sensíveis e exceção para segurança pública',
-          ],
-          teoriaModuloId: 'informatica-seguranca-cibernetica',
-          teoriaTopicoId: 'seguranca-informacao-malware',
-          questoesDisciplinaId: 'informatica',
-        },
-        {
-          id: 'pmma-susp-forca',
-          nome: '2. SUSP (13.675/18), Uso da Força (13.060/14) e Redação Oficial',
-          subitens: [
-            'Polícia Militar como integrante operacional do SUSP e cooperação integrada',
-            'Princípios L-N-P-M-C, mínimo de 2 IMPO e vedação a disparo em fuga desarmada',
-            'Padrão Ofício (2018) e fechos oficiais em documentos militares',
-            'Princípios constitucionais de direitos humanos e proibição de tortura (Lei 9.455/97)',
-            'Prisão disciplinar e inconstitucionalidade da Lei nº 13.967/2019 (ADI 6.595)',
-            'Limites constitucionais do habeas corpus em punições disciplinares (art. 142 §2º CF)',
-          ],
-          teoriaModuloId: 'seguranca-criminologia-susp',
-          teoriaTopicoId: 'uso-diferenciado-forca-portaria-4226',
-          questoesDisciplinaId: 'direitos-humanos',
-        },
-      ],
-    },
-  ],
 
   'policia-penal': [
     {

@@ -4,6 +4,7 @@ import { DISCIPLINAS_CANONICAS_MAP } from '../data/disciplinasCanonicas';
 import { avisarMudancaLegislativa } from './atualizacaoLegislativa';
 import { disciplinasDeTreino } from './editalLinks';
 import { aulaDoTopico } from './indiceTeoria';
+import { ehCarreiraMilitar, militaresQueCobram } from './vinculoMilitar';
 
 export interface ProvaReal {
   id: string;
@@ -86,8 +87,6 @@ export function concursosDaProva(prova: Pick<ProvaReal, 'orgao' | 'cargo' | 'uf'
 
 // Conteúdos que só fazem sentido no estado em que a lei ou o território são cobrados.
 const DO_ESTADO: Record<string, (treino: Set<string>, concurso: Concurso) => boolean> = {
-  'geohistoria-estados': (treino) => treino.has('geohistoria-militar'),
-  'direito-militar-estadual': (treino) => treino.has('direito-militar-estadual'),
   'legislacao-estadual': (_, concurso) => concurso.id.startsWith('pc'),
 };
 // Disciplinas que os editais do app citam dentro de outras matérias.
@@ -110,7 +109,7 @@ interface PerfilConcurso {
 
 let perfis: PerfilConcurso[] | undefined;
 function perfisDosConcursos(): PerfilConcurso[] {
-  perfis ??= CONCURSOS_DATA.map((concurso) => ({
+  perfis ??= CONCURSOS_DATA.filter((c) => !ehCarreiraMilitar(c.id)).map((concurso) => ({
     concurso,
     treino: new Set(concurso.disciplinas.flatMap((d) => [...disciplinasDeTreino(concurso.id, d)])),
     edital: semAcento(
@@ -164,14 +163,15 @@ export function montarBancoProvasReais(indice: ProvaReal[], pacotes: PacoteProva
 
   // Milhares de questões compartilham os mesmos alvos: um único array por combinação.
   const alvos = new Map<string, { todos: ConcursoId[]; doCargo: ConcursoId[] }>();
-  const alvosDe = (disciplina: string, ids: string[]) => {
-    const chave = `${disciplina}|${ids.join(',')}`;
+  const alvosDe = (disciplina: string, topicoId: string, ids: string[]) => {
+    const chave = `${disciplina}|${topicoId}|${ids.join(',')}`;
     let alvo = alvos.get(chave);
     if (!alvo) {
       const origem = ids.flatMap((id) => porId.get(id) ?? []);
       // O curso de formação vem depois da aprovação: vale como treino da banca, não como prova do cargo.
       const doCargo = [...new Set(origem.filter((p) => !ehCursoDeFormacao(p)).flatMap(concursosDaProva))];
-      const cobram = concursosQueCobram(disciplina, new Set(origem.map((p) => p.uf)));
+      const ufs = new Set<string>(origem.map((p) => p.uf));
+      const cobram = [...concursosQueCobram(disciplina, ufs), ...militaresQueCobram(disciplina, topicoId, ufs)];
       alvo = { todos: [...new Set([...doCargo, ...cobram])], doCargo };
       alvos.set(chave, alvo);
     }
@@ -185,8 +185,9 @@ export function montarBancoProvasReais(indice: ProvaReal[], pacotes: PacoteProva
       if (!prova) throw new Error(`Prova ${q.p} fora do índice`);
       const disciplinaId = DISCIPLINA_NO_BANCO[q.d] ?? q.d;
       const disciplinaNome = DISCIPLINAS_CANONICAS_MAP[disciplinaId] ?? disciplinaId;
-      const alvo = alvosDe(q.d, ids);
       const aula = q.t ? aulaDoTopico(q.t) : undefined;
+      const topicoId = aula?.topicoId ?? `${disciplinaId}-outros`;
+      const alvo = alvosDe(q.d, topicoId, ids);
       const questao: Questao = {
         id: q.id,
         tipo: 'REAL',
@@ -207,7 +208,7 @@ export function montarBancoProvasReais(indice: ProvaReal[], pacotes: PacoteProva
         numeroOriginal: q.n,
         disciplinaId,
         disciplinaNome,
-        topicoId: aula?.topicoId ?? `${disciplinaId}-outros`,
+        topicoId,
         topicoNome: aula?.titulo ?? `${disciplinaNome}: outros temas`,
         assunto: q.a,
         provas: ids,

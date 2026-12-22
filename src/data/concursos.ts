@@ -1,7 +1,7 @@
 import { Concurso } from '../types';
 import { EDITAL_PCTO_CONCURSO } from './editalPcto';
 import { EDITAIS_POLICIA_CIVIL_DATA } from './editaisPoliciaCivil';
-import { EDITAIS_MILITARES_DATA } from './editaisMilitares';
+import { CARREIRAS_MILITARES_DATA } from './carreirasMilitares';
 import { EDITAIS_SUTRAN_ENFERMAGEM_DATA } from './editaisSutranEnfermagem';
 import { aplicarExpansaoEditais } from './editaisExpansao';
 import { EDITAIS_NACIONAIS_DATA, enriquecerConcursoMetadados } from './editaisNacionais';
@@ -1153,205 +1153,6 @@ const CONCURSOS_BASE_DATA: Concurso[] = [
     ],
   },
 
-  // ==========================================================
-  // 5. PMMA — POLÍCIA MILITAR DO MARANHÃO (SOLDADO / CFO)
-  // ==========================================================
-  {
-    id: 'pmma-soldado',
-    nome: 'Polícia Militar do Estado do Maranhão',
-    sigla: 'PMMA',
-    orgao: 'Secretaria de Estado da Segurança Pública do Maranhão (PMMA / CFO-UEMA)',
-    cargo: 'Soldado QPPM / Oficial QOPM (CFO PMMA)',
-    banca: 'CEBRASPE / CESPE',
-    bancaId: 'cebraspe',
-    anoReferencia: 2017,
-    linkEdital: 'https://www.cebraspe.org.br/concursos/pm_ma_17',
-    linkPaginaOficial: 'https://pm.ssp.ma.gov.br',
-    escolaridade: 'Nível Médio (Soldado) / Nível Médio-Superior (CFO-UEMA) + CNH A ou B',
-    formatoProva: 'Múltipla Escolha (A, B, C, D, E)',
-    regrasPontuacao: {
-      totalQuestoes: 60,
-      pontuacaoMaxima: 60,
-      temPenalizacaoErro: false,
-      fatorPenalizacao: 0,
-      notaMinimaAprovacao: 30,
-      temDiscursiva: false,
-    },
-    resumoBanca:
-      'Os editais da PMMA (Soldado via CEBRASPE e CFO via UEMA/bancas estaduais) cobram intensamente o Estatuto dos Policiais Militares do MA (Lei Estadual nº 6.513/1995), Direito Penal Militar (CPM), Direito Processual Penal Militar (CPPM), Direito Constitucional (Arts. 5º, 42, 125 §4º e 144), Direitos Humanos, História e Geografia do Maranhão, Português, RLM e Noções de Direito Penal/CPP.',
-    legislacaoPrincipal: [
-      'Estatuto dos Policiais Militares do Estado do Maranhão (Lei Estadual nº 6.513/1995)',
-      'Código Penal Militar (Decreto-Lei nº 1.001/1969 e Lei nº 13.491/2017)',
-      'Código de Processo Penal Militar (Decreto-Lei nº 1.002/1969)',
-      'Constituição Federal de 1988 (Arts. 5º, 42, 125 § 4º e 144)',
-      'Lei de Abuso de Autoridade (Lei nº 13.869/2019) e Lei de Drogas (Lei nº 11.343/2006)',
-    ],
-    disciplinas: [
-      {
-        id: 'direito-militar',
-        nome: 'Direito Penal Militar (CPM), CPPM & Estatuto PMMA (Lei nº 6.513/95)',
-        peso: 3.0,
-        questoesQtd: 18,
-        topicos: [
-          {
-            id: 'estatuto-pmma-6513',
-            nome: '1. Estatuto dos Policiais Militares do Maranhão (Lei Estadual nº 6.513/1995)',
-            subitens: [
-              'Hierarquia e disciplina, círculos hierárquicos (oficiais e praças), postos e graduações',
-              'Agregação, reversão, excedente, ausente (>24h) e desertor (>8 dias)',
-              'Licenciamento, exclusão a bem da disciplina, demissão e reforma militar',
-              'Direitos, prerrogativas, uso de uniformes e Regulamento Disciplinar (RDPM)',
-            ],
-            teoriaModuloId: 'direito-militar',
-            teoriaTopicoId: 'estatuto-pmma-6513',
-            questoesDisciplinaId: 'direito-militar',
-          },
-          {
-            id: 'cpm-cppm-essencial',
-            nome: '2. Crime Militar em Tempo de Paz (Art. 9º CPM) & Crimes Militares em Espécie',
-            subitens: [
-              'Crimes militares próprios vs impróprios (ampliação pela Lei 13.491/2017)',
-              'Competência do Tribunal do Júri em crimes dolosos contra a vida de civil (Art. 9º, § 1º CPM)',
-              'Motim, revolta (armados), insubordinação, recusa de obediência e violência contra superior/militar de serviço',
-              'Deserção (prazo de graça de 8 dias) vs Deserção especial vs Abandono de posto',
-            ],
-            teoriaModuloId: 'direito-militar',
-            teoriaTopicoId: 'cpm-crime-militar-art9',
-            questoesDisciplinaId: 'direito-militar',
-          },
-          {
-            id: 'cpm-crimes-ipm-prisao',
-            nome: '3. Direito Processual Penal Militar (CPPM): IPM, Prisão Militar e Menagem',
-            subitens: [
-              'Polícia Judiciária Militar e características do Inquérito Policial Militar (IPM)',
-              'Prazos do IPM: 20 dias (indiciado preso) e 40 dias (+20 prorrogáveis — indiciado solto)',
-              'Prisão em flagrante por crime militar (lavratura do APFM e recolhimento a quartel)',
-              'Menagem (Art. 263 CPPM) e liberdade provisória na Justiça Militar',
-            ],
-            teoriaModuloId: 'direito-militar',
-            teoriaTopicoId: 'cppm-ipm-prisao-militar',
-            questoesDisciplinaId: 'direito-militar',
-          },
-          {
-            id: 'pmma-lei-14751-13967',
-            nome: '4. Lei Orgânica Nacional das PMs/CBMs (Lei nº 14.751/2023) & ADI 6.595 (Lei 13.967/19)',
-            subitens: [
-              'Princípios, diretrizes, competências privativas e garantias da Lei nº 14.751/2023',
-              'Inconstitucionalidade da Lei nº 13.967/2019 (STF, ADI 6.595)',
-              'Código de Ética, vedação à greve/sindicalização e compatibilidade com o Estatuto MA (Lei 6.513/95)',
-            ],
-            teoriaModuloId: 'direito-militar-estadual-14751',
-            teoriaTopicoId: 'lei-organica-14751-2023',
-            questoesDisciplinaId: 'direito-militar-estadual',
-          },
-        ],
-      },
-      {
-        id: 'dir-constitucional',
-        nome: 'Direito Constitucional & Direitos Humanos',
-        peso: 2.0,
-        questoesQtd: 10,
-        topicos: [
-          {
-            id: 'const-militares-144',
-            nome: '1. Militares dos Estados (Art. 42), Segurança Pública (Art. 144) e Justiça Militar',
-            subitens: [
-              'Art. 42 CF: proibição de sindicalização e greve militar; proibição de filiação partidária na ativa',
-              'Art. 144 §5º: Polícia ostensiva e preservação da ordem pública pela Polícia Militar',
-              'Art. 125 §4º: Competência da Justiça Militar Estadual (julgar policiais e bombeiros militares)',
-            ],
-            teoriaModuloId: 'direito-constitucional-seguranca',
-            teoriaTopicoId: 'art-144-seguranca-publica',
-            questoesDisciplinaId: 'constitucional',
-          },
-          {
-            id: 'direitos-individuais',
-            nome: '2. Direitos Fundamentais (Art. 5º CF) & Direitos Humanos / Uso da Força',
-            subitens: [
-              'Exceção constitucional da prisão militar (Art. 5º LXI — transgressão/crime propriamente militar)',
-              'Inviolabilidade domiciliar (Tema 280 STF) e busca pessoal em abordagem ostensiva',
-              'DUDH (1948), Pacto de San José e Lei nº 13.060/2014 (Uso Progressivo da Força)',
-            ],
-            teoriaModuloId: 'direitos-humanos-completo',
-            teoriaTopicoId: 'uso-forca-regras-mandela-vulneraveis',
-            questoesDisciplinaId: 'direitos-humanos',
-          },
-        ],
-      },
-      {
-        id: 'dir-penal',
-        nome: 'Noções de Direito Penal, Processual Penal & Legislação Especial',
-        peso: 1.5,
-        questoesQtd: 10,
-        topicos: [
-          {
-            id: 'teoria-crime',
-            nome: '1. Teoria do Crime, Excludentes (Art. 23 CP) & Crimes em Espécie',
-            subitens: [
-              'Legítima defesa (inclusive do agente policial - Art. 25 parágrafo único), estrito cumprimento do dever legal e estado de necessidade',
-              'Homicídio, feminicídio, lesão corporal, furto, roubo e resistência/desacato',
-            ],
-            teoriaModuloId: 'direito-penal-completo',
-            teoriaTopicoId: 'teoria-do-crime-tripartite',
-            questoesDisciplinaId: 'dir-penal',
-          },
-          {
-            id: 'prisao-flagrante-cautelares',
-            nome: '2. Prisão em Flagrante (CPP), Lei de Drogas, Desarmamento e Abuso de Autoridade',
-            subitens: [
-              'Espécies de flagrante e apresentação imediata à autoridade de polícia judiciária',
-              'Lei 11.343/06 (tráfico vs porte para consumo — Tema 506 STF) e Lei 10.826/03',
-              'Lei de Abuso de Autoridade (13.869/19) e Lei Maria da Penha (11.340/06)',
-            ],
-            teoriaModuloId: 'legislacao-penal-extravagante',
-            teoriaTopicoId: 'abuso-autoridade-13869',
-            questoesDisciplinaId: 'legislacao-especial',
-          },
-        ],
-      },
-      {
-        id: 'portugues',
-        nome: 'Língua Portuguesa, RLM, História/Geografia MA & Informática',
-        peso: 1.5,
-        questoesQtd: 22,
-        topicos: [
-          {
-            id: 'interpretacao-coesao',
-            nome: '1. Língua Portuguesa: Interpretação, Crase, Concordância, Regência e Pontuação',
-            subitens: [
-              'Compreensão de textos e reescrita frasal',
-              'Crase, regência, concordância com "haver" e "se", e uso da vírgula',
-            ],
-            teoriaModuloId: 'lingua-portuguesa-completa',
-            teoriaTopicoId: 'interpretacao-reescrita-coesao',
-            questoesDisciplinaId: 'portugues',
-          },
-          {
-            id: 'ma-historia-geografia',
-            nome: '2. História e Geografia do Maranhão (Beckman, Balaiada, Economia e Regiões)',
-            subitens: [
-              'França Equinocial (1612), Revolta de Beckman (1684), Adesão à Independência (1823) e Balaiada (1838–1841)',
-              'Biomas de transição, bacias hidrográficas e polos econômicos (São Luís, Imperatriz e Balsas)',
-            ],
-            teoriaModuloId: 'historia-geo-imperatriz-ma',
-            teoriaTopicoId: 'geo-logistica-maranhao-tocantina',
-            questoesDisciplinaId: 'geohistoria-imperatriz',
-          },
-          {
-            id: 'proposicoes-tabelas',
-            nome: '3. Raciocínio Lógico-Matemático & Noções de Informática',
-            subitens: [
-              'Lógica proposicional, porcentagem, regra de três e conjuntos',
-              'Sistemas Windows/Linux, editores, segurança da informação e redes',
-            ],
-            teoriaModuloId: 'raciocinio-logico-matematico',
-            teoriaTopicoId: 'conectivos-tabelas-verdade',
-            questoesDisciplinaId: 'raciocinio-logico',
-          },
-        ],
-      },
-    ],
-  },
 
   // ==========================================================
   // 6. POLÍCIA PENAL — SEAP-MA & SENAPPEN FEDERAL (CEBRASPE)
@@ -1582,7 +1383,7 @@ const CONCURSOS_BASE_DATA: Concurso[] = [
       {
         id: 'ti-avancada-pf',
         nome: 'Bloco II · Informática Avançada PF (36 itens — 30% da Prova)',
-        peso: 3.5,
+        peso: 1.0,
         questoesQtd: 36,
         topicos: [
           {
@@ -1642,7 +1443,7 @@ const CONCURSOS_BASE_DATA: Concurso[] = [
       {
         id: 'contabilidade-pf',
         nome: 'Bloco III · Contabilidade Geral PF (24 itens — 20% da Prova)',
-        peso: 3.0,
+        peso: 1.0,
         questoesQtd: 24,
         topicos: [
           {
@@ -1688,9 +1489,9 @@ const CONCURSOS_BASE_DATA: Concurso[] = [
       },
       {
         id: 'estatistica-pf',
-        nome: 'Bloco I · Estatística Descritiva, Probabilidade & Inferência (12 itens)',
-        peso: 2.0,
-        questoesQtd: 12,
+        nome: 'Bloco I · Estatística Descritiva, Probabilidade & Inferência',
+        peso: 1.0,
+        questoesQtd: 7,
         topicos: [
           {
             id: 'estat-descritiva-prob',
@@ -1732,13 +1533,13 @@ const CONCURSOS_BASE_DATA: Concurso[] = [
       },
       {
         id: 'portugues',
-        nome: 'Bloco I · Português, RLM & Direitos Federais (48 itens)',
-        peso: 2.0,
-        questoesQtd: 48,
+        nome: 'Bloco I · Língua Portuguesa',
+        peso: 1.0,
+        questoesQtd: 10,
         topicos: [
           {
             id: 'interpretacao-coesao',
-            nome: '1. Língua Portuguesa & Redação Oficial (Manual da Presidência 3ª ed.)',
+            nome: '1. Interpretação, Gramática e Redação Oficial (Manual da Presidência, 3ª ed.)',
             subitens: [
               'Interpretação textual, reescrita CEBRASPE, coesão e coerência',
               'Crase, pontuação, concordância, regência e emprego do pronome "se"',
@@ -1747,42 +1548,6 @@ const CONCURSOS_BASE_DATA: Concurso[] = [
             teoriaModuloId: 'lingua-portuguesa-completa',
             teoriaTopicoId: 'interpretacao-reescrita-coesao',
             questoesDisciplinaId: 'portugues',
-          },
-          {
-            id: 'pf-bloco1-integrado',
-            nome: '2. Legislação Especial PF (Lavagem 9.613, ORCRIM 12.850, Interceptação 9.296, Drogas)',
-            subitens: [
-              'Lavagem de Capitais (3 fases: colocação, ocultação e integração; autonomia do delito antecedente)',
-              'Organizações Criminosas (4+ pessoas, pena >4 anos, colaboração premiada e ação controlada)',
-              'Interceptação telefônica (Lei 9.296/96 — só crime punido com reclusão, 15+15d) e captação ambiental',
-              'Lei de Drogas (tráfico internacional Art. 40 I, competência da Justiça Federal)',
-            ],
-            teoriaModuloId: 'legislacao-penal-extravagante',
-            teoriaTopicoId: 'leg-orcrim-12850-lavagem-9613',
-            questoesDisciplinaId: 'legislacao-especial',
-          },
-          {
-            id: 'const-organizacao-poderes',
-            nome: '3. Direito Constitucional (Arts. 5º, 109 e 144 §1º PF), Administrativo (8.112/90) & Penal/CPP',
-            subitens: [
-              'Competência constitucional da Polícia Federal (Art. 144 §1º) e da Justiça Federal (Art. 109 CF)',
-              'Direito Administrativo: Atos, Poderes, Responsabilidade Civil, Licitações (14.133/21) e Lei nº 8.112/90',
-              'Direito Penal (crimes contra Adm. e fé pública) e CPP (inquérito, prisões, cadeia de custódia)',
-            ],
-            teoriaModuloId: 'direito-administrativo-completo',
-            teoriaTopicoId: 'adm-agentes-publicos-8112',
-            questoesDisciplinaId: 'dir-administrativo',
-          },
-          {
-            id: 'proposicoes-tabelas',
-            nome: '4. Raciocínio Lógico-Matemático PF',
-            subitens: [
-              'Lógica proposicional, negação de proposições, equivalências e quantificadores',
-              'Teoria dos conjuntos, matrizes/sistemas e análise combinatória',
-            ],
-            teoriaModuloId: 'raciocinio-logico-matematico',
-            teoriaTopicoId: 'negacao-equivalencia-de-morgan',
-            questoesDisciplinaId: 'raciocinio-logico',
           },
         ],
       },
@@ -1794,9 +1559,9 @@ export const CONCURSOS_DATA: Concurso[] = [
   ...aplicarExpansaoEditais([
     ...CONCURSOS_BASE_DATA,
     EDITAL_PCTO_CONCURSO,
-    ...EDITAIS_MILITARES_DATA,
     ...EDITAIS_SUTRAN_ENFERMAGEM_DATA,
   ]),
   ...EDITAIS_POLICIA_CIVIL_DATA,
+  ...CARREIRAS_MILITARES_DATA,
   ...EDITAIS_NACIONAIS_DATA,
 ].map(enriquecerConcursoMetadados);

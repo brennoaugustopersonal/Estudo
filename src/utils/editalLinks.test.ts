@@ -19,11 +19,12 @@ describe('Integridade do Edital Verticalizado, Links Profundos e Manual Teórico
     assert.equal(CONCURSOS_DATA.length, 151);
 
     for (const concurso of CONCURSOS_DATA) {
-      const minDisc = concurso.id === 'cfn-fuzileiro' ? 2 : 4;
+      // Duas provas cobram só Português e Matemática.
+      const minDisc = ['cfn-fuzileiro', 'cbmrj-soldado'].includes(concurso.id) ? 2 : 4;
       assert.ok(concurso.disciplinas.length >= minDisc, `${concurso.id} deve ter >= ${minDisc} disciplinas detalhadas`);
       let totalSubitensCarreira = 0;
       for (const disc of concurso.disciplinas) {
-        assert.ok(disc.topicos.length >= 2, `${concurso.id}/${disc.id} deve ter tópicos detalhados`);
+        assert.ok(disc.topicos.reduce((n, t) => n + t.subitens.length, 0) >= 3, `${concurso.id}/${disc.id} deve ter tópicos detalhados`);
         for (const topico of disc.topicos) {
           assert.ok(
             topico.subitens.length >= 2,

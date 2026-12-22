@@ -9,13 +9,8 @@ export interface EstadoBrasilMeta {
   siglaPM: string;
   siglaCBM: string;
   siglaPP: string;
-  bancaPM: { id: BancaId; nome: string };
-  bancaCBM: { id: BancaId; nome: string };
-  bancaCFO: { id: BancaId; nome: string };
   bancaPP: { id: BancaId; nome: string };
-  formatoPM: 'Múltipla Escolha (A, B, C, D, E)' | 'Certo / Errado com Penalidade' | 'Múltipla Escolha (A, B, C, D)';
   formatoPP: 'Múltipla Escolha (A, B, C, D, E)' | 'Certo / Errado com Penalidade' | 'Múltipla Escolha (A, B, C, D)';
-  escolaridadePM: string;
   estatutoPM: string;
   estatutoCBM: string;
   estatutoPP: string;
@@ -23,10 +18,6 @@ export interface EstadoBrasilMeta {
   linkPM: string;
   linkCBM: string;
   destaque?: boolean;
-  /** Alguns estados unificam PM+CBM ou têm IDs legados já cadastrados */
-  pmExistenteId?: string;
-  cbmExistenteId?: string;
-  cfoPmExistenteId?: string;
 }
 
 export const REGIOES_ORDEM: RegiaoBrasil[] = [
@@ -43,10 +34,8 @@ export const ESTADOS_BRASIL_META: EstadoBrasilMeta[] = [
   {
     uf: 'AC', ufLower: 'ac', nome: 'Acre', capital: 'Rio Branco', regiao: 'Norte',
     siglaPM: 'PMAC', siglaCBM: 'CBMAC', siglaPP: 'IAPEN-AC',
-    bancaPM: { id: 'ibfc', nome: 'IBFC' }, bancaCBM: { id: 'ibfc', nome: 'IBFC' },
-    bancaCFO: { id: 'ibfc', nome: 'IBFC' }, bancaPP: { id: 'ibfc', nome: 'IBFC' },
-    formatoPM: 'Múltipla Escolha (A, B, C, D, E)', formatoPP: 'Múltipla Escolha (A, B, C, D, E)',
-    escolaridadePM: 'Ensino Médio Completo + CNH',
+    bancaPP: { id: 'ibfc', nome: 'IBFC' },
+    formatoPP: 'Múltipla Escolha (A, B, C, D, E)',
     estatutoPM: 'LC AC nº 164/2006 (Estatuto dos Militares do Acre)',
     estatutoCBM: 'LC AC nº 164/2006 e normas técnicas CBMAC',
     estatutoPP: 'Lei Estadual AC (Carreira Penitenciária IAPEN-AC)',
@@ -56,10 +45,8 @@ export const ESTADOS_BRASIL_META: EstadoBrasilMeta[] = [
   {
     uf: 'AM', ufLower: 'am', nome: 'Amazonas', capital: 'Manaus', regiao: 'Norte',
     siglaPM: 'PMAM', siglaCBM: 'CBMAM', siglaPP: 'SEAP-AM',
-    bancaPM: { id: 'fgv', nome: 'FGV' }, bancaCBM: { id: 'fgv', nome: 'FGV' },
-    bancaCFO: { id: 'fgv', nome: 'FGV' }, bancaPP: { id: 'fgv', nome: 'FGV' },
-    formatoPM: 'Múltipla Escolha (A, B, C, D, E)', formatoPP: 'Múltipla Escolha (A, B, C, D, E)',
-    escolaridadePM: 'Ensino Médio Completo + CNH B',
+    bancaPP: { id: 'fgv', nome: 'FGV' },
+    formatoPP: 'Múltipla Escolha (A, B, C, D, E)',
     estatutoPM: 'Lei AM nº 1.154/1975 (Estatuto dos Policiais Militares do AM)',
     estatutoCBM: 'Lei AM nº 1.154/1975 e Lei de Organização CBMAM',
     estatutoPP: 'Lei Estadual AM (Polícia Penal / SEAP-AM)',
@@ -69,10 +56,8 @@ export const ESTADOS_BRASIL_META: EstadoBrasilMeta[] = [
   {
     uf: 'AP', ufLower: 'ap', nome: 'Amapá', capital: 'Macapá', regiao: 'Norte',
     siglaPM: 'PMAP', siglaCBM: 'CBMAP', siglaPP: 'IAPEN-AP',
-    bancaPM: { id: 'fgv', nome: 'FGV' }, bancaCBM: { id: 'fgv', nome: 'FGV' },
-    bancaCFO: { id: 'fgv', nome: 'FGV' }, bancaPP: { id: 'fgv', nome: 'FGV' },
-    formatoPM: 'Múltipla Escolha (A, B, C, D, E)', formatoPP: 'Múltipla Escolha (A, B, C, D, E)',
-    escolaridadePM: 'Nível Superior (conforme lei estadual) + CNH',
+    bancaPP: { id: 'fgv', nome: 'FGV' },
+    formatoPP: 'Múltipla Escolha (A, B, C, D, E)',
     estatutoPM: 'LC AP nº 0084/2014 (Estatuto dos Militares do Amapá)',
     estatutoCBM: 'LC AP nº 0084/2014 e normas CBMAP',
     estatutoPP: 'Lei Estadual AP (Carreira Polícia Penal IAPEN-AP)',
@@ -82,10 +67,8 @@ export const ESTADOS_BRASIL_META: EstadoBrasilMeta[] = [
   {
     uf: 'PA', ufLower: 'pa', nome: 'Pará', capital: 'Belém', regiao: 'Norte',
     siglaPM: 'PMPA', siglaCBM: 'CBMPA', siglaPP: 'SEAP-PA',
-    bancaPM: { id: 'cebraspe', nome: 'CEBRASPE / CESPE' }, bancaCBM: { id: 'cebraspe', nome: 'CEBRASPE / CESPE' },
-    bancaCFO: { id: 'cebraspe', nome: 'CEBRASPE / CESPE' }, bancaPP: { id: 'cebraspe', nome: 'CEBRASPE / CESPE' },
-    formatoPM: 'Múltipla Escolha (A, B, C, D, E)', formatoPP: 'Múltipla Escolha (A, B, C, D, E)',
-    escolaridadePM: 'Ensino Médio Completo + CNH B',
+    bancaPP: { id: 'cebraspe', nome: 'CEBRASPE / CESPE' },
+    formatoPP: 'Múltipla Escolha (A, B, C, D, E)',
     estatutoPM: 'Lei PA nº 5.251/1985 (Estatuto da PMPA)',
     estatutoCBM: 'Lei PA nº 5.251/1985 e Código de Ética CBMPA',
     estatutoPP: 'Lei PA nº 5.810/1994 e Lei da Polícia Penal PA',
@@ -96,10 +79,8 @@ export const ESTADOS_BRASIL_META: EstadoBrasilMeta[] = [
   {
     uf: 'RO', ufLower: 'ro', nome: 'Rondônia', capital: 'Porto Velho', regiao: 'Norte',
     siglaPM: 'PMRO', siglaCBM: 'CBMRO', siglaPP: 'SEJUS-RO',
-    bancaPM: { id: 'cebraspe', nome: 'CEBRASPE / CESPE' }, bancaCBM: { id: 'ibade', nome: 'IBADE' },
-    bancaCFO: { id: 'cebraspe', nome: 'CEBRASPE / CESPE' }, bancaPP: { id: 'ibade', nome: 'IBADE' },
-    formatoPM: 'Múltipla Escolha (A, B, C, D, E)', formatoPP: 'Múltipla Escolha (A, B, C, D, E)',
-    escolaridadePM: 'Nível Superior (ref. edital estadual)',
+    bancaPP: { id: 'ibade', nome: 'IBADE' },
+    formatoPP: 'Múltipla Escolha (A, B, C, D, E)',
     estatutoPM: 'Decreto-Lei RO nº 09-A/1982 (Estatuto da PMRO)',
     estatutoCBM: 'Decreto-Lei RO nº 09-A/1982 e normas CBMRO',
     estatutoPP: 'LC RO nº 308/2004 (Carreira Penal SEJUS-RO)',
@@ -109,10 +90,8 @@ export const ESTADOS_BRASIL_META: EstadoBrasilMeta[] = [
   {
     uf: 'RR', ufLower: 'rr', nome: 'Roraima', capital: 'Boa Vista', regiao: 'Norte',
     siglaPM: 'PMRR', siglaCBM: 'CBMRR', siglaPP: 'SEJUC-RR',
-    bancaPM: { id: 'ibfc', nome: 'IBFC' }, bancaCBM: { id: 'idecan', nome: 'IDECAN' },
-    bancaCFO: { id: 'ibfc', nome: 'IBFC' }, bancaPP: { id: 'idecan', nome: 'IDECAN' },
-    formatoPM: 'Múltipla Escolha (A, B, C, D, E)', formatoPP: 'Múltipla Escolha (A, B, C, D, E)',
-    escolaridadePM: 'Ensino Médio Completo + CNH',
+    bancaPP: { id: 'idecan', nome: 'IDECAN' },
+    formatoPP: 'Múltipla Escolha (A, B, C, D, E)',
     estatutoPM: 'LC RR nº 194/2012 (Estatuto dos Militares de Roraima)',
     estatutoCBM: 'LC RR nº 194/2012 e normas CBMRR',
     estatutoPP: 'Lei Estadual RR (Carreira Polícia Penal SEJUC-RR)',
@@ -122,26 +101,21 @@ export const ESTADOS_BRASIL_META: EstadoBrasilMeta[] = [
   {
     uf: 'TO', ufLower: 'to', nome: 'Tocantins', capital: 'Palmas', regiao: 'Norte',
     siglaPM: 'PMTO', siglaCBM: 'CBMTO', siglaPP: 'SECIJU-TO',
-    bancaPM: { id: 'fgv', nome: 'FGV' }, bancaCBM: { id: 'cebraspe', nome: 'CEBRASPE / CESPE' },
-    bancaCFO: { id: 'fgv', nome: 'FGV' }, bancaPP: { id: 'cebraspe', nome: 'CEBRASPE / CESPE' },
-    formatoPM: 'Múltipla Escolha (A, B, C, D, E)', formatoPP: 'Múltipla Escolha (A, B, C, D, E)',
-    escolaridadePM: 'Ensino Médio Completo + CNH',
+    bancaPP: { id: 'cebraspe', nome: 'CEBRASPE / CESPE' },
+    formatoPP: 'Múltipla Escolha (A, B, C, D, E)',
     estatutoPM: 'Lei TO nº 2.578/2012 e LC TO nº 128/2021',
     estatutoCBM: 'Lei TO nº 2.578/2012 e Lei Orgânica CBMTO',
     estatutoPP: 'Lei TO nº 1.818/2007 e Estatuto da Polícia Penal TO',
     orgaoPP: 'Secretaria de Cidadania e Justiça do Tocantins (SECIJU-TO)',
     linkPM: 'https://www.pm.to.gov.br', linkCBM: 'https://www.bombeiros.to.gov.br',
-    pmExistenteId: 'pmto-soldado',
   },
 
   // ===================== NORDESTE (9) =====================
   {
     uf: 'AL', ufLower: 'al', nome: 'Alagoas', capital: 'Maceió', regiao: 'Nordeste',
     siglaPM: 'PMAL', siglaCBM: 'CBMAL', siglaPP: 'SERIS-AL',
-    bancaPM: { id: 'cebraspe', nome: 'CEBRASPE / CESPE' }, bancaCBM: { id: 'cebraspe', nome: 'CEBRASPE / CESPE' },
-    bancaCFO: { id: 'cebraspe', nome: 'CEBRASPE / CESPE' }, bancaPP: { id: 'cebraspe', nome: 'CEBRASPE / CESPE' },
-    formatoPM: 'Certo / Errado com Penalidade', formatoPP: 'Certo / Errado com Penalidade',
-    escolaridadePM: 'Ensino Médio Completo + CNH B',
+    bancaPP: { id: 'cebraspe', nome: 'CEBRASPE / CESPE' },
+    formatoPP: 'Certo / Errado com Penalidade',
     estatutoPM: 'Lei AL nº 5.346/1992 (Estatuto da PMAL)',
     estatutoCBM: 'Lei AL nº 5.346/1992 e normas CBMAL',
     estatutoPP: 'Lei Estadual AL (Polícia Penal / SERIS-AL)',
@@ -151,10 +125,8 @@ export const ESTADOS_BRASIL_META: EstadoBrasilMeta[] = [
   {
     uf: 'BA', ufLower: 'ba', nome: 'Bahia', capital: 'Salvador', regiao: 'Nordeste',
     siglaPM: 'PMBA', siglaCBM: 'CBMBA', siglaPP: 'SEAP-BA',
-    bancaPM: { id: 'fcc', nome: 'FCC' }, bancaCBM: { id: 'fcc', nome: 'FCC' },
-    bancaCFO: { id: 'cps-uneb', nome: 'CPS / UNEB' }, bancaPP: { id: 'fgv', nome: 'FGV' },
-    formatoPM: 'Múltipla Escolha (A, B, C, D, E)', formatoPP: 'Múltipla Escolha (A, B, C, D, E)',
-    escolaridadePM: 'Ensino Médio Completo + CNH B',
+    bancaPP: { id: 'fgv', nome: 'FGV' },
+    formatoPP: 'Múltipla Escolha (A, B, C, D, E)',
     estatutoPM: 'Lei BA nº 7.990/2001 (Estatuto dos Policiais Militares da Bahia)',
     estatutoCBM: 'Lei BA nº 7.990/2001 e Lei CBMBA nº 13.202/2014',
     estatutoPP: 'Lei BA nº 6.677/1994 e Carreira Polícia Penal BA',
@@ -165,41 +137,33 @@ export const ESTADOS_BRASIL_META: EstadoBrasilMeta[] = [
   {
     uf: 'CE', ufLower: 'ce', nome: 'Ceará', capital: 'Fortaleza', regiao: 'Nordeste',
     siglaPM: 'PMCE', siglaCBM: 'CBMCE', siglaPP: 'SAP-CE',
-    bancaPM: { id: 'idecan', nome: 'IDECAN' }, bancaCBM: { id: 'idecan', nome: 'IDECAN' },
-    bancaCFO: { id: 'idecan', nome: 'IDECAN' }, bancaPP: { id: 'idecan', nome: 'IDECAN' },
-    formatoPM: 'Múltipla Escolha (A, B, C, D, E)', formatoPP: 'Múltipla Escolha (A, B, C, D, E)',
-    escolaridadePM: 'Ensino Médio Completo + CNH B',
+    bancaPP: { id: 'idecan', nome: 'IDECAN' },
+    formatoPP: 'Múltipla Escolha (A, B, C, D, E)',
     estatutoPM: 'Lei CE nº 13.729/2006 e Código Disciplinar CE nº 13.407/2003',
     estatutoCBM: 'Lei CE nº 13.729/2006 e normas CBMCE',
     estatutoPP: 'Lei CE nº 14.582/2009 e alterações SAP-CE',
     orgaoPP: 'Secretaria da Administração Penitenciária do Ceará (SAP-CE)',
     linkPM: 'https://www.pm.ce.gov.br', linkCBM: 'https://www.bombeiros.ce.gov.br',
-    pmExistenteId: 'pmce-soldado',
   },
   {
     uf: 'MA', ufLower: 'ma', nome: 'Maranhão', capital: 'São Luís', regiao: 'Nordeste',
     siglaPM: 'PMMA', siglaCBM: 'CBMMA', siglaPP: 'SEAP-MA',
-    bancaPM: { id: 'cebraspe', nome: 'CEBRASPE / CESPE' }, bancaCBM: { id: 'uema', nome: 'UEMA / PAES' },
-    bancaCFO: { id: 'uema', nome: 'UEMA / PAES' }, bancaPP: { id: 'cebraspe', nome: 'CEBRASPE / CESPE' },
-    formatoPM: 'Certo / Errado com Penalidade', formatoPP: 'Múltipla Escolha (A, B, C, D, E)',
-    escolaridadePM: 'Ensino Médio Completo + CNH',
+    bancaPP: { id: 'cebraspe', nome: 'CEBRASPE / CESPE' },
+    formatoPP: 'Múltipla Escolha (A, B, C, D, E)',
     estatutoPM: 'Lei MA nº 6.513/1995 (Estatuto da PMMA)',
     estatutoCBM: 'Lei MA nº 6.513/1995 e normas CBMMA',
     estatutoPP: 'Lei MA nº 6.107/1994 e Lei da Polícia Penal MA',
     orgaoPP: 'Secretaria de Estado de Administração Penitenciária do MA (SEAP-MA)',
     linkPM: 'https://www.pm.ma.gov.br', linkCBM: 'https://www.cbm.ma.gov.br',
     destaque: true,
-    pmExistenteId: 'pmma-soldado',
-    cbmExistenteId: 'cbmma-soldado',
-    cfoPmExistenteId: 'cfo-pmma',
+
+
   },
   {
     uf: 'PB', ufLower: 'pb', nome: 'Paraíba', capital: 'João Pessoa', regiao: 'Nordeste',
     siglaPM: 'PMPB', siglaCBM: 'CBMPB', siglaPP: 'SEAP-PB',
-    bancaPM: { id: 'ibfc', nome: 'IBFC' }, bancaCBM: { id: 'ibfc', nome: 'IBFC' },
-    bancaCFO: { id: 'ibfc', nome: 'IBFC' }, bancaPP: { id: 'ibfc', nome: 'IBFC' },
-    formatoPM: 'Múltipla Escolha (A, B, C, D, E)', formatoPP: 'Múltipla Escolha (A, B, C, D, E)',
-    escolaridadePM: 'Ensino Médio Completo + CNH B',
+    bancaPP: { id: 'ibfc', nome: 'IBFC' },
+    formatoPP: 'Múltipla Escolha (A, B, C, D, E)',
     estatutoPM: 'Lei PB nº 3.909/1977 (Estatuto da PMPB)',
     estatutoCBM: 'Lei PB nº 3.909/1977 e normas CBMPB',
     estatutoPP: 'Lei Complementar PB (Polícia Penal / SEAP-PB)',
@@ -209,10 +173,8 @@ export const ESTADOS_BRASIL_META: EstadoBrasilMeta[] = [
   {
     uf: 'PE', ufLower: 'pe', nome: 'Pernambuco', capital: 'Recife', regiao: 'Nordeste',
     siglaPM: 'PMPE', siglaCBM: 'CBMPE', siglaPP: 'SERES-PE',
-    bancaPM: { id: 'aocp', nome: 'Instituto AOCP' }, bancaCBM: { id: 'aocp', nome: 'Instituto AOCP' },
-    bancaCFO: { id: 'aocp', nome: 'Instituto AOCP' }, bancaPP: { id: 'cebraspe', nome: 'CEBRASPE / CESPE' },
-    formatoPM: 'Múltipla Escolha (A, B, C, D, E)', formatoPP: 'Múltipla Escolha (A, B, C, D, E)',
-    escolaridadePM: 'Ensino Médio Completo + CNH B',
+    bancaPP: { id: 'cebraspe', nome: 'CEBRASPE / CESPE' },
+    formatoPP: 'Múltipla Escolha (A, B, C, D, E)',
     estatutoPM: 'Lei PE nº 6.783/1974 (Estatuto dos Militares PE)',
     estatutoCBM: 'Lei PE nº 6.783/1974 e Código Disciplinar PE nº 11.817/00',
     estatutoPP: 'LC PE nº 150/2009 e alterações Polícia Penal PE',
@@ -223,24 +185,19 @@ export const ESTADOS_BRASIL_META: EstadoBrasilMeta[] = [
   {
     uf: 'PI', ufLower: 'pi', nome: 'Piauí', capital: 'Teresina', regiao: 'Nordeste',
     siglaPM: 'PMPI', siglaCBM: 'CBMPI', siglaPP: 'SEJUS-PI',
-    bancaPM: { id: 'nucepe', nome: 'NUCEPE / UESPI' }, bancaCBM: { id: 'nucepe', nome: 'NUCEPE / UESPI' },
-    bancaCFO: { id: 'nucepe', nome: 'NUCEPE / UESPI' }, bancaPP: { id: 'nucepe', nome: 'NUCEPE / UESPI' },
-    formatoPM: 'Múltipla Escolha (A, B, C, D, E)', formatoPP: 'Múltipla Escolha (A, B, C, D, E)',
-    escolaridadePM: 'Ensino Médio Completo + CNH B',
+    bancaPP: { id: 'nucepe', nome: 'NUCEPE / UESPI' },
+    formatoPP: 'Múltipla Escolha (A, B, C, D, E)',
     estatutoPM: 'Lei PI nº 3.808/1981 (Estatuto da PMPI)',
     estatutoCBM: 'Lei PI nº 3.808/1981 e normas CBMPI',
     estatutoPP: 'Lei Estadual PI (Carreira Polícia Penal SEJUS-PI)',
     orgaoPP: 'Secretaria de Estado da Justiça do Piauí (SEJUS-PI)',
     linkPM: 'https://www.pm.pi.gov.br', linkCBM: 'https://www.cbm.pi.gov.br',
-    pmExistenteId: 'pmpi-soldado',
   },
   {
     uf: 'RN', ufLower: 'rn', nome: 'Rio Grande do Norte', capital: 'Natal', regiao: 'Nordeste',
     siglaPM: 'PMRN', siglaCBM: 'CBMRN', siglaPP: 'SEAP-RN',
-    bancaPM: { id: 'ibfc', nome: 'IBFC' }, bancaCBM: { id: 'idecan', nome: 'IDECAN' },
-    bancaCFO: { id: 'ibfc', nome: 'IBFC' }, bancaPP: { id: 'idecan', nome: 'IDECAN' },
-    formatoPM: 'Múltipla Escolha (A, B, C, D, E)', formatoPP: 'Múltipla Escolha (A, B, C, D, E)',
-    escolaridadePM: 'Nível Superior + CNH B (ref. RN)',
+    bancaPP: { id: 'idecan', nome: 'IDECAN' },
+    formatoPP: 'Múltipla Escolha (A, B, C, D, E)',
     estatutoPM: 'Lei RN nº 4.630/1976 (Estatuto dos Militares RN)',
     estatutoCBM: 'Lei RN nº 4.630/1976 e normas CBMRN',
     estatutoPP: 'LC RN nº 566/2016 (Polícia Penal RN)',
@@ -250,10 +207,8 @@ export const ESTADOS_BRASIL_META: EstadoBrasilMeta[] = [
   {
     uf: 'SE', ufLower: 'se', nome: 'Sergipe', capital: 'Aracaju', regiao: 'Nordeste',
     siglaPM: 'PMSE', siglaCBM: 'CBMSE', siglaPP: 'SEJUC-SE',
-    bancaPM: { id: 'selecon', nome: 'SELECON' }, bancaCBM: { id: 'ibfc', nome: 'IBFC' },
-    bancaCFO: { id: 'selecon', nome: 'SELECON' }, bancaPP: { id: 'idecan', nome: 'IDECAN' },
-    formatoPM: 'Múltipla Escolha (A, B, C, D, E)', formatoPP: 'Múltipla Escolha (A, B, C, D, E)',
-    escolaridadePM: 'Nível Superior (conforme lei SE) + CNH B',
+    bancaPP: { id: 'idecan', nome: 'IDECAN' },
+    formatoPP: 'Múltipla Escolha (A, B, C, D, E)',
     estatutoPM: 'Lei SE nº 2.066/1976 (Estatuto da PMSE)',
     estatutoCBM: 'Lei SE nº 2.066/1976 e normas CBMSE',
     estatutoPP: 'LC SE nº 272/2016 (Carreira Guarda Prisional / PP-SE)',
@@ -265,10 +220,8 @@ export const ESTADOS_BRASIL_META: EstadoBrasilMeta[] = [
   {
     uf: 'DF', ufLower: 'df', nome: 'Distrito Federal', capital: 'Brasília', regiao: 'Centro-Oeste',
     siglaPM: 'PMDF', siglaCBM: 'CBMDF', siglaPP: 'SEAPE-DF',
-    bancaPM: { id: 'aocp', nome: 'Instituto AOCP' }, bancaCBM: { id: 'idecan', nome: 'IDECAN' },
-    bancaCFO: { id: 'cebraspe', nome: 'CEBRASPE / CESPE' }, bancaPP: { id: 'aocp', nome: 'Instituto AOCP' },
-    formatoPM: 'Múltipla Escolha (A, B, C, D, E)', formatoPP: 'Múltipla Escolha (A, B, C, D, E)',
-    escolaridadePM: 'Nível Superior em qualquer área + CNH B',
+    bancaPP: { id: 'aocp', nome: 'Instituto AOCP' },
+    formatoPP: 'Múltipla Escolha (A, B, C, D, E)',
     estatutoPM: 'Lei Federal nº 7.289/1984 (Estatuto da PMDF)',
     estatutoCBM: 'Lei Federal nº 7.479/1986 (Estatuto do CBMDF)',
     estatutoPP: 'LC DF nº 840/2011 e Carreira Execução Penal DF',
@@ -279,10 +232,8 @@ export const ESTADOS_BRASIL_META: EstadoBrasilMeta[] = [
   {
     uf: 'GO', ufLower: 'go', nome: 'Goiás', capital: 'Goiânia', regiao: 'Centro-Oeste',
     siglaPM: 'PMGO', siglaCBM: 'CBMGO', siglaPP: 'DGAP-GO',
-    bancaPM: { id: 'aocp', nome: 'Instituto AOCP' }, bancaCBM: { id: 'aocp', nome: 'Instituto AOCP' },
-    bancaCFO: { id: 'aocp', nome: 'Instituto AOCP' }, bancaPP: { id: 'iades', nome: 'IADES' },
-    formatoPM: 'Múltipla Escolha (A, B, C, D, E)', formatoPP: 'Múltipla Escolha (A, B, C, D, E)',
-    escolaridadePM: 'Nível Superior em qualquer área + CNH B',
+    bancaPP: { id: 'iades', nome: 'IADES' },
+    formatoPP: 'Múltipla Escolha (A, B, C, D, E)',
     estatutoPM: 'Lei GO nº 8.033/1975 (Estatuto da PMGO)',
     estatutoCBM: 'Lei GO nº 11.416/1991 (Estatuto do CBMGO)',
     estatutoPP: 'Lei GO nº 20.756/2020 (Estatuto dos Servidores GO)',
@@ -292,10 +243,8 @@ export const ESTADOS_BRASIL_META: EstadoBrasilMeta[] = [
   {
     uf: 'MS', ufLower: 'ms', nome: 'Mato Grosso do Sul', capital: 'Campo Grande', regiao: 'Centro-Oeste',
     siglaPM: 'PMMS', siglaCBM: 'CBMMS', siglaPP: 'AGEPEN-MS',
-    bancaPM: { id: 'idecan', nome: 'IDECAN' }, bancaCBM: { id: 'idecan', nome: 'IDECAN' },
-    bancaCFO: { id: 'idecan', nome: 'IDECAN' }, bancaPP: { id: 'ibfc', nome: 'IBFC' },
-    formatoPM: 'Múltipla Escolha (A, B, C, D, E)', formatoPP: 'Múltipla Escolha (A, B, C, D, E)',
-    escolaridadePM: 'Nível Superior (ref. MS) + CNH B',
+    bancaPP: { id: 'ibfc', nome: 'IBFC' },
+    formatoPP: 'Múltipla Escolha (A, B, C, D, E)',
     estatutoPM: 'LC MS nº 053/1990 (Estatuto dos Militares MS)',
     estatutoCBM: 'LC MS nº 053/1990 e normas CBMMS',
     estatutoPP: 'Lei MS nº 4.490/2014 (Carreira AGEPEN-MS)',
@@ -305,10 +254,8 @@ export const ESTADOS_BRASIL_META: EstadoBrasilMeta[] = [
   {
     uf: 'MT', ufLower: 'mt', nome: 'Mato Grosso', capital: 'Cuiabá', regiao: 'Centro-Oeste',
     siglaPM: 'PMMT', siglaCBM: 'CBMMT', siglaPP: 'SESP-MT',
-    bancaPM: { id: 'selecon', nome: 'SELECON' }, bancaCBM: { id: 'selecon', nome: 'SELECON' },
-    bancaCFO: { id: 'selecon', nome: 'SELECON' }, bancaPP: { id: 'selecon', nome: 'SELECON' },
-    formatoPM: 'Múltipla Escolha (A, B, C, D, E)', formatoPP: 'Múltipla Escolha (A, B, C, D, E)',
-    escolaridadePM: 'Nível Superior + CNH B (ref. MT)',
+    bancaPP: { id: 'selecon', nome: 'SELECON' },
+    formatoPP: 'Múltipla Escolha (A, B, C, D, E)',
     estatutoPM: 'LC MT nº 555/2014 (Estatuto dos Militares MT)',
     estatutoCBM: 'LC MT nº 555/2014 e normas CBMMT',
     estatutoPP: 'LC MT nº 389/2010 (Polícia Penal MT)',
@@ -320,10 +267,8 @@ export const ESTADOS_BRASIL_META: EstadoBrasilMeta[] = [
   {
     uf: 'ES', ufLower: 'es', nome: 'Espírito Santo', capital: 'Vitória', regiao: 'Sudeste',
     siglaPM: 'PMES', siglaCBM: 'CBMES', siglaPP: 'SEJUS-ES',
-    bancaPM: { id: 'idecan', nome: 'IDECAN' }, bancaCBM: { id: 'idecan', nome: 'IDECAN' },
-    bancaCFO: { id: 'idecan', nome: 'IDECAN' }, bancaPP: { id: 'ibade', nome: 'IBADE' },
-    formatoPM: 'Múltipla Escolha (A, B, C, D, E)', formatoPP: 'Múltipla Escolha (A, B, C, D, E)',
-    escolaridadePM: 'Ensino Médio Completo + CNH B',
+    bancaPP: { id: 'ibade', nome: 'IBADE' },
+    formatoPP: 'Múltipla Escolha (A, B, C, D, E)',
     estatutoPM: 'Lei ES nº 3.196/1978 (Estatuto da PMES)',
     estatutoCBM: 'Lei ES nº 3.196/1978 e normas CBMES',
     estatutoPP: 'LC ES nº 46/1994 e Lei Polícia Penal ES',
@@ -333,10 +278,8 @@ export const ESTADOS_BRASIL_META: EstadoBrasilMeta[] = [
   {
     uf: 'MG', ufLower: 'mg', nome: 'Minas Gerais', capital: 'Belo Horizonte', regiao: 'Sudeste',
     siglaPM: 'PMMG', siglaCBM: 'CBMMG', siglaPP: 'SEJUSP-MG',
-    bancaPM: { id: 'crs-pmmg', nome: 'CRS / PMMG' }, bancaCBM: { id: 'idecan', nome: 'IDECAN' },
-    bancaCFO: { id: 'crs-pmmg', nome: 'CRS / PMMG' }, bancaPP: { id: 'selecon', nome: 'SELECON' },
-    formatoPM: 'Múltipla Escolha (A, B, C, D)', formatoPP: 'Múltipla Escolha (A, B, C, D, E)',
-    escolaridadePM: 'Nível Superior (Tecnólogo/Bacharelado/Licenciatura)',
+    bancaPP: { id: 'selecon', nome: 'SELECON' },
+    formatoPP: 'Múltipla Escolha (A, B, C, D, E)',
     estatutoPM: 'Lei MG nº 5.301/1969 (EMEMG) e CEDM Lei MG nº 14.310/02',
     estatutoCBM: 'Lei MG nº 5.301/1969 e normas CBMMG',
     estatutoPP: 'Lei MG nº 14.695/2003 (Carreira Polícia Penal MG)',
@@ -347,10 +290,8 @@ export const ESTADOS_BRASIL_META: EstadoBrasilMeta[] = [
   {
     uf: 'RJ', ufLower: 'rj', nome: 'Rio de Janeiro', capital: 'Rio de Janeiro', regiao: 'Sudeste',
     siglaPM: 'PMERJ', siglaCBM: 'CBMRJ', siglaPP: 'SEAP-RJ',
-    bancaPM: { id: 'fgv', nome: 'FGV' }, bancaCBM: { id: 'fgv', nome: 'FGV' },
-    bancaCFO: { id: 'cesgranrio', nome: 'CESGRANRIO' }, bancaPP: { id: 'iades', nome: 'IADES' },
-    formatoPM: 'Múltipla Escolha (A, B, C, D)', formatoPP: 'Múltipla Escolha (A, B, C, D, E)',
-    escolaridadePM: 'Ensino Médio Completo + CNH B',
+    bancaPP: { id: 'iades', nome: 'IADES' },
+    formatoPP: 'Múltipla Escolha (A, B, C, D, E)',
     estatutoPM: 'Lei RJ nº 443/1981 (Estatuto da PMERJ)',
     estatutoCBM: 'Lei RJ nº 880/1985 (Estatuto do CBMRJ)',
     estatutoPP: 'Lei RJ nº 4.583/2005 e Decreto-Lei 220/75',
@@ -361,10 +302,8 @@ export const ESTADOS_BRASIL_META: EstadoBrasilMeta[] = [
   {
     uf: 'SP', ufLower: 'sp', nome: 'São Paulo', capital: 'São Paulo', regiao: 'Sudeste',
     siglaPM: 'PMESP', siglaCBM: 'CBMSP', siglaPP: 'SAP-SP',
-    bancaPM: { id: 'vunesp', nome: 'VUNESP' }, bancaCBM: { id: 'vunesp', nome: 'VUNESP' },
-    bancaCFO: { id: 'fgv', nome: 'FGV' }, bancaPP: { id: 'vunesp', nome: 'VUNESP' },
-    formatoPM: 'Múltipla Escolha (A, B, C, D, E)', formatoPP: 'Múltipla Escolha (A, B, C, D, E)',
-    escolaridadePM: 'Ensino Médio Completo + CNH B a E',
+    bancaPP: { id: 'vunesp', nome: 'VUNESP' },
+    formatoPP: 'Múltipla Escolha (A, B, C, D, E)',
     estatutoPM: 'LC SP nº 893/2001 (RDPM-SP) e Estatuto Militar SP',
     estatutoCBM: 'LC SP nº 893/2001 e normas técnicas CBMSP',
     estatutoPP: 'LC SP nº 959/2004 e EC SP nº 51/2022 (Polícia Penal)',
@@ -377,10 +316,8 @@ export const ESTADOS_BRASIL_META: EstadoBrasilMeta[] = [
   {
     uf: 'PR', ufLower: 'pr', nome: 'Paraná', capital: 'Curitiba', regiao: 'Sul',
     siglaPM: 'PMPR', siglaCBM: 'CBMPR', siglaPP: 'DEPPEN-PR',
-    bancaPM: { id: 'ibfc', nome: 'IBFC' }, bancaCBM: { id: 'ibfc', nome: 'IBFC' },
-    bancaCFO: { id: 'nc-ufpr', nome: 'NC / UFPR' }, bancaPP: { id: 'aocp', nome: 'Instituto AOCP' },
-    formatoPM: 'Múltipla Escolha (A, B, C, D, E)', formatoPP: 'Múltipla Escolha (A, B, C, D, E)',
-    escolaridadePM: 'Ensino Médio Completo + CNH B',
+    bancaPP: { id: 'aocp', nome: 'Instituto AOCP' },
+    formatoPP: 'Múltipla Escolha (A, B, C, D, E)',
     estatutoPM: 'Lei PR nº 1.943/1954 (Código da PMPR)',
     estatutoCBM: 'Lei PR nº 1.943/1954 e EC PR nº 52/2022 (CBMPR)',
     estatutoPP: 'LC PR nº 245/2022 (Quadro Próprio Polícia Penal PR)',
@@ -391,10 +328,8 @@ export const ESTADOS_BRASIL_META: EstadoBrasilMeta[] = [
   {
     uf: 'RS', ufLower: 'rs', nome: 'Rio Grande do Sul', capital: 'Porto Alegre', regiao: 'Sul',
     siglaPM: 'BMRS', siglaCBM: 'CBMRS', siglaPP: 'SUSEPE-RS',
-    bancaPM: { id: 'fundatec', nome: 'FUNDATEC' }, bancaCBM: { id: 'fundatec', nome: 'FUNDATEC' },
-    bancaCFO: { id: 'ibade', nome: 'IBADE' }, bancaPP: { id: 'fundatec', nome: 'FUNDATEC' },
-    formatoPM: 'Múltipla Escolha (A, B, C, D, E)', formatoPP: 'Múltipla Escolha (A, B, C, D, E)',
-    escolaridadePM: 'Ensino Médio Completo + CNH B',
+    bancaPP: { id: 'fundatec', nome: 'FUNDATEC' },
+    formatoPP: 'Múltipla Escolha (A, B, C, D, E)',
     estatutoPM: 'LC RS nº 10.990/1997 (Estatuto Brigada Militar RS)',
     estatutoCBM: 'LC RS nº 10.990/1997 e LC RS nº 14.376/2013 (Lei Kiss)',
     estatutoPP: 'Lei RS nº 13.259/2009 (Polícia Penal / SUSEPE-RS)',
@@ -405,10 +340,8 @@ export const ESTADOS_BRASIL_META: EstadoBrasilMeta[] = [
   {
     uf: 'SC', ufLower: 'sc', nome: 'Santa Catarina', capital: 'Florianópolis', regiao: 'Sul',
     siglaPM: 'PMSC', siglaCBM: 'CBMSC', siglaPP: 'SAP-SC',
-    bancaPM: { id: 'cebraspe', nome: 'CEBRASPE / CESPE' }, bancaCBM: { id: 'consulplan', nome: 'CONSULPLAN' },
-    bancaCFO: { id: 'cebraspe', nome: 'CEBRASPE / CESPE' }, bancaPP: { id: 'fadesp', nome: 'FADESP' },
-    formatoPM: 'Múltipla Escolha (A, B, C, D, E)', formatoPP: 'Múltipla Escolha (A, B, C, D, E)',
-    escolaridadePM: 'Nível Superior + CNH B (ref. SC)',
+    bancaPP: { id: 'fadesp', nome: 'FADESP' },
+    formatoPP: 'Múltipla Escolha (A, B, C, D, E)',
     estatutoPM: 'Lei SC nº 6.218/1983 (Estatuto dos Militares SC)',
     estatutoCBM: 'Lei SC nº 6.218/1983 e normas CBMSC',
     estatutoPP: 'LC SC nº 774/2021 (Polícia Penal SC)',

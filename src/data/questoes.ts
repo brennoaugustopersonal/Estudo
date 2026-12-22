@@ -13,6 +13,7 @@ import { QUESTOES_MILITARES } from './questoesMilitares';
 import { QUESTOES_SUTRAN_ENFERMAGEM } from './questoesSutranEnfermagem';
 import { gerarQuestoesCarreiras2026 } from './questoesExpansaoCarreiras2026';
 import { gerarQuestoesPcma2026 } from './questoesExpansaoPcma2026';
+import { QUESTOES_MILITARES_POR_AULA } from './questoesMilitares/index';
 import { QUESTOES_POR_AULA } from './questoesPorAula';
 import { apelidosDosCadernosAntigos } from './cadernosNacionaisAntigos';
 import { CONCURSOS_DATA } from './concursos';
@@ -2132,6 +2133,7 @@ const QUESTOES_CURADAS_BRUTAS: Questao[] = [
   ...gerarQuestoesCarreiras2026(),
   ...gerarQuestoesPcma2026(),
   ...QUESTOES_POR_AULA,
+  ...QUESTOES_MILITARES_POR_AULA,
 ];
 
 const DISCIPLINAS_COMPARTILHADAS_PCTO = new Set([
@@ -2154,26 +2156,6 @@ const DISCIPLINAS_COMPARTILHADAS_PCTO = new Set([
   'geohistoria-tocantins',
 ]);
 
-const DISCIPLINAS_COMPARTILHADAS_MILITARES = new Set([
-  'portugues',
-  'informatica',
-  'raciocinio-logico',
-  'constitucional',
-  'dir-administrativo',
-  'dir-penal',
-  'dir-processual-penal',
-  'direitos-humanos',
-  'legislacao-especial',
-]);
-
-const NOVAS_MILITARES_IDS = [
-  'cfo-pmma',
-  'cbmma-soldado',
-  'pmto-soldado',
-  'pmpi-soldado',
-  'pmce-soldado',
-] as const;
-
 const TOPICOS_PENAIS_TRANSITO = new Set([
   'teoria-do-crime-tripartite',
   'teoria-crime-elementos',
@@ -2188,26 +2170,12 @@ function enriquecerQuestao(q: Questao): Questao {
   const disciplinaNome = DISCIPLINAS_CANONICAS_MAP[disciplinaId] ?? q.disciplinaNome;
 
   const alvoSet = new Set(q.concursoAlvo);
-  if (disciplinaId === 'direito-militar' && alvoSet.has('pmma-soldado')) {
-    alvoSet.add('cfo-pmma');
-    alvoSet.add('cbmma-soldado');
-  }
   // Núcleo penal transversal previsto na expansão de Trânsito Nacional.
   if (disciplinaId === 'dir-penal' && TOPICOS_PENAIS_TRANSITO.has(q.topicoId)) {
     alvoSet.add('transito-nacional');
   }
   if (DISCIPLINAS_COMPARTILHADAS_PCTO.has(disciplinaId)) {
     alvoSet.add('pcto-investigador');
-  }
-  if (DISCIPLINAS_COMPARTILHADAS_MILITARES.has(disciplinaId)) {
-    for (const mil of NOVAS_MILITARES_IDS) alvoSet.add(mil);
-  }
-  if (disciplinaId === 'geohistoria-imperatriz') {
-    alvoSet.add('cfo-pmma');
-    alvoSet.add('cbmma-soldado');
-  }
-  if (disciplinaId === 'geohistoria-tocantins') {
-    alvoSet.add('pmto-soldado');
   }
   const DISCIPLINAS_SUTRAN = new Set([
     'portugues',

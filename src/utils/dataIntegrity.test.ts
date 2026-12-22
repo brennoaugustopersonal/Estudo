@@ -127,8 +127,8 @@ test('banco de treino supera 4.500 questões distintas, sem repetir ID nem pergu
   }
   assert.equal(
     mapaDisciplinas.size,
-    35,
-    `Esperado exatamente 35 disciplinas canônicas nas questões, encontrado ${mapaDisciplinas.size}`
+    37,
+    `Esperado exatamente 37 disciplinas canônicas nas questões, encontrado ${mapaDisciplinas.size}`
   );
   const nomesDisciplinas = Array.from(mapaDisciplinas.values());
   assert.equal(

@@ -46,7 +46,14 @@ export type BancaId =
   | 'cps-uneb'
   | 'exercito'
   | 'fab'
-  | 'marinha';
+  | 'marinha'
+  | 'funcab'
+  | 'uneb'
+  | 'uece'
+  | 'comperve'
+  | 'ufmt'
+  | 'cbmerj'
+  | 'idib';
 
 export type ConcursoId =
   | 'pcma-investigador'
@@ -115,6 +122,17 @@ export interface Concurso {
   subcategoria?: string;
   destaque?: boolean;
   observacaoEdital?: string;
+  /** Aviso mostrado quando a carreira não tem edital localizado e usa matérias de carreiras iguais. */
+  modeloReferencia?: string;
+  /** Regras do edital de referência que não cabem nos números de `regrasPontuacao`. */
+  edital?: {
+    documento: string;
+    regraMinima?: string;
+    discursiva?: string;
+    duracao?: string;
+    /** O edital não divide as questões por matéria; a divisão mostrada é do app. */
+    divisaoEstimada?: string;
+  };
 }
 
 export interface DisciplinaEdital {

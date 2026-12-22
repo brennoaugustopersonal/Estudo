@@ -344,17 +344,6 @@ export const CURADORIA_DIREITO_B: Record<string, CuradoriaTopicoTeoria> = {
       'A Lei 13.967/2019, que extinguia a prisão disciplinar, foi declarada inconstitucional pelo STF na ADI 6.595.',
     ],
   },
-  'estatutos-comparados-to-pi-ce-ma': {
-    jurisprudenciaVinculada: [
-      'STF, ADI 6.595: manteve com os Estados a disciplina das sanções disciplinares militares, ao invalidar a Lei 13.967/2019.',
-      'Art. 42, § 1º, da CF: aplicam-se aos militares estaduais as regras do art. 142, §§ 2º e 3º, cabendo à lei estadual dispor sobre as matérias do art. 142, § 3º, X.',
-    ],
-    dicasProva: [
-      'Não misture estatutos: MA = Lei 6.513/1995 · TO = Lei 2.578/2012 · PI = Lei 3.808/1981 · CE = Lei 13.729/2006 (estatuto) e Lei 13.407/2003 (código disciplinar).',
-      'As bancas estaduais cobram o número da lei de cada Estado; memorize sigla e número juntos (PMMA 6.513, PMTO 2.578, PMPI 3.808, PMCE 13.729).',
-      'Sobre todos os estatutos incide a Lei Orgânica Nacional (Lei 14.751/2023), que traz as normas gerais de competência da União.',
-    ],
-  },
   'codigo-disciplinar-ceara-13407': {
     jurisprudenciaVinculada: [
       'STF, ADI 6.595: a lei federal que extinguia a prisão disciplinar foi invalidada; a disciplina das sanções segue a legislação estadual.',

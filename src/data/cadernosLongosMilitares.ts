@@ -736,7 +736,7 @@ export const CADERNOS_COMPLETOS_MILITARES: CadernoCompletoOficial[] = [
         ano: 2025,
         disciplinaId: 'direito-militar-estadual',
         disciplinaNome: 'Direito Militar Estadual',
-        topicoId: 'estatutos-comparados-to-pi-ce-ma',
+        topicoId: 'estatuto-militares-to',
         topicoNome: 'Lei TO 2.578/2012',
         enunciado: 'Qual par normativo disciplina especificamente o Estatuto e a Organização Básica da PMTO?',
         alternativas: [
@@ -964,7 +964,7 @@ export const CADERNOS_COMPLETOS_MILITARES: CadernoCompletoOficial[] = [
         ano: 2025,
         disciplinaId: 'direito-militar-estadual',
         disciplinaNome: 'Direito Militar Estadual',
-        topicoId: 'estatutos-comparados-to-pi-ce-ma',
+        topicoId: 'estatuto-militares-pi',
         topicoNome: 'Lei PI 3.808/1981',
         enunciado: 'Pelo Estatuto da PMPI (Lei Estadual nº 3.808/1981), na igualdade de posto ou graduação, a precedência hierárquica entre militares da ativa é regulada principalmente pela:',
         alternativas: [

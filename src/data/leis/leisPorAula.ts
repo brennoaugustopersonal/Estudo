@@ -118,7 +118,6 @@ export const LEIS_POR_AULA: Record<string, string[]> = {
   'mil-ipm-prisao-menagem-cppm': ['cppm:9', 'cppm:243', 'cppm:263'],
   'mil-estatuto-pmma-rdpm': ['legislacao-estadual-ma', 'policias-militares:1'],
   'lei-organica-14751-2023': ['policias-militares:1', 'cf:42'],
-  'estatutos-comparados-to-pi-ce-ma': ['lei-14751-militares', 'policias-militares:1'],
   'codigo-disciplinar-ceara-13407': ['lei-14751-militares'],
   // Segurança pública e criminologia
   'susp-lei-13675-2018': ['susp:1', 'cf:144'],

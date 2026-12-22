@@ -140,34 +140,6 @@ const TOPICOS_EXTRAS_POR_DISCIPLINA: Record<string, Record<string, TopicoEdital[
       },
     ],
   },
-  'pmma-soldado': {
-    'direito-militar': [
-      {
-        id: 'pmma-crimes-militares-especie',
-        nome: '4. Crimes Militares em Espécie (Motim, Revolta, Deserção, Abandono de Posto)',
-        subitens: [
-          'Insubordinação, recusa de obediência, motim vs. revolta (uso de armas)',
-          'Deserção (mais de 8 dias de ausência injustificada) e abandono de posto',
-          'Competência da Justiça Militar Estadual (Art. 125 §4º CF) e Tribunal do Júri em doloso contra a vida de civil',
-        ],
-        teoriaModuloId: 'direito-militar',
-        teoriaTopicoId: 'cpm-crime-militar-art9',
-        questoesDisciplinaId: 'direito-militar',
-      },
-      {
-        id: 'pmma-dh-abuso-abordagem',
-        nome: '5. Abuso de Autoridade (13.869/19), Uso da Força & Busca Pessoal (Art. 244 CPP)',
-        subitens: [
-          'Fundada suspeita objetiva na busca pessoal/veicular (jurisprudência STJ RHC 158.580)',
-          'Uso de algemas (Súmula Vinculante 11 STF) e crimes de abuso em abordagem ostensiva',
-          'Integração entre Polícia Ostensiva (PM) e Polícia Judiciária (PC) na preservação do local de crime',
-        ],
-        teoriaModuloId: 'legislacao-penal-extravagante',
-        teoriaTopicoId: 'abuso-autoridade-13869',
-        questoesDisciplinaId: 'legislacao-especial',
-      },
-    ],
-  },
   'policia-penal': {
     'execucao-penal': [
       {
@@ -213,16 +185,15 @@ const TOPICOS_EXTRAS_POR_DISCIPLINA: Record<string, Record<string, TopicoEdital[
     ],
     portugues: [
       {
-        id: 'pf-lingua-estrangeira-const109',
-        nome: '5. Língua Estrangeira Funcional (Leitura Técnica), Competência Federal (Art. 109) & Direitos Humanos',
+        id: 'pf-dir-redacao-oficial',
+        nome: '2. Redação Oficial (Manual 2018) & Discursiva Federal (30 linhas)',
         subitens: [
-          'Estratégias de compreensão textual (skimming/scanning) em relatórios técnicos internacionais',
-          'Competência penal da Justiça Federal (Art. 109 CF — Súmulas 42, 73, 122, 140 STJ)',
-          'Cooperação jurídica internacional, extradição, expulsão e Lei de Migração (Lei 13.445/17)',
+          'Padrão Ofício único, fechos, pronomes de tratamento e Decreto nº 9.758/2019',
+          'Estudo de caso e dissertação policial (fórmula CEBRASPE NC − 2×NE/TL)',
         ],
-        teoriaModuloId: 'direito-constitucional-seguranca',
-        teoriaTopicoId: 'pf-competencias-federais-109',
-        questoesDisciplinaId: 'constitucional',
+        teoriaModuloId: 'redacao-oficial-discursiva',
+        teoriaTopicoId: 'red-dissertacao-policial-cebraspe',
+        questoesDisciplinaId: 'portugues',
       },
     ],
   },
