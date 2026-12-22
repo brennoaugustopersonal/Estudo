@@ -45,19 +45,35 @@ const SIGLA: Record<string, string> = { 'Lei Complementar': 'LC', Lei: 'Lei', 'E
 
 function resumirNota(notas: string[]): string | undefined {
   const texto = notas.join(' ');
-  const normas = [...texto.matchAll(NORMA)]
+  const citadas = [...texto.matchAll(NORMA)]
     .map((m) => ({ nome: `${SIGLA[m[1]] ?? m[1]} ${m[2]}`, ano: Number(m[3] ?? m[4] ?? 0), fim: m.index! }))
-    .filter((n) => n.ano > 1900 && n.ano < 2100 && !n.nome.startsWith('MP'));
+    .filter((n) => n.ano > 1900 && n.ano < 2100);
+  // A medida provisória só é citada quando ela mesma mudou o texto, sem lei de conversão.
+  const convertidas = citadas.filter((n) => !n.nome.startsWith('MP'));
+  const normas = convertidas.length ? convertidas : citadas;
   if (!normas.length) {
     const vide = /Vide ((?:ADIs?|ADC|ADPF|ADO|Súmula)[^()]*)/.exec(texto);
     return vide ? `Ver ${vide[1].trim().replace(/\s+/g, ' ')}` : undefined;
   }
   // As normas vêm em ordem cronológica: a última é a que deu o texto atual.
   const ultima = normas.reduce((a, b) => (b.ano >= a.ano ? b : a));
-  const antes = texto.slice(0, ultima.fim);
+  // "revogado pela Medida Provisória X, convertida na Lei Y": o verbo está antes da medida provisória.
+  const ateNorma = texto.slice(0, ultima.fim);
+  const medida = /convertida[^,;()]*$/i.test(ateNorma) ? ateNorma.lastIndexOf('pela Medida Provisória') : -1;
+  const antes = medida > 0 ? ateNorma.slice(0, medida).replace(/a partir de [\d/]+ $/, '') : ateNorma;
   const acao = /revogad[^,;]*$/i.test(antes) ? 'Revogado pela' : /acrescid[^,;]*$/i.test(antes) ? 'Incluído pela' : /redação[^,;]*$/i.test(antes) ? 'Redação da' : /vetad/i.test(antes) ? 'Vetado na' : 'Alterado pela';
   const masculino = /^(DL|Decreto)/.test(ultima.nome);
   return `${masculino ? acao.replace(/pela$/, 'pelo').replace(/da$/, 'do').replace(/na$/, 'no') : acao} ${ultima.nome}/${ultima.ano}`;
+}
+
+/** Dispositivo que ficou sem texto na consolidação: diz ao aluno o motivo. */
+function situacaoSemTexto(notas: string[]): string {
+  const texto = notas.join(' ');
+  if (/não recepcionad/i.test(texto)) return '(Não recepcionado pela Constituição, segundo o STF)';
+  if (/inconstitucional/i.test(texto)) return '(Declarado inconstitucional pelo STF)';
+  if (/não mantid/i.test(texto)) return '(Não mantido na conversão da medida provisória em lei)';
+  if (/^\(Vide (?:Lei|Emenda)/i.test(texto) && !/revogad|acrescid|redação/i.test(texto)) return '(Acréscimo com vigência própria: confira na norma indicada)';
+  return '(Revogado)';
 }
 
 const ARTIGO = /^Arts?\s?\.?\s*(\d[\d.]*(?:[ºo°]? [ae] \d+)?)\s*([ºo°])?\s*((?:-\s?[A-Z]{1,2}(?![a-zà-ú]))+)?\s*[.\-–]?\s*/;
@@ -131,7 +147,7 @@ export function converterLei(id: string, html: string): { lei: LeiIntegral; sobr
     if (art) {
       principal = art[1].includes(' ') ? Number(art[1].split(' ')[2]) : inicial;
       const numero = `${art[1].replace(/\.$|[ºo°]/g, '')}${Number(art[1].replace(/[^\d ]/g, '')) < 10 ? 'º' : ''}${art[3]?.replace(/\s/g, '') ?? ''}`;
-      const conteudo = texto.slice(art[0].length).trim() || (nota?.startsWith('Revogado') ? '(Revogado)' : '');
+      const conteudo = texto.slice(art[0].length).replace(/^\.$/, '').trim() || (notas.length ? situacaoSemTexto(notas) : '');
       artigo = { n: numero, p: [nota ? [conteudo, nota] : conteudo] };
       if (rubrica) artigo.r = typeof rubrica === 'string' ? rubrica : rubrica[0];
       rubrica = undefined;
@@ -139,7 +155,7 @@ export function converterLei(id: string, html: string): { lei: LeiIntegral; sobr
       blocos.push(artigo);
       continue;
     }
-    if (!texto && nota) texto = nota.startsWith('Revogado') ? '(Revogado)' : '';
+    if (!texto && nota) texto = nota.startsWith('Revogad') ? '(Revogado)' : '';
     if (!texto) continue;
     const ultimo = blocos.at(-1);
     if (tituloAberto && ultimo && 't' in ultimo && !DISPOSITIVO.test(texto)) {
@@ -164,7 +180,8 @@ export function converterLei(id: string, html: string): { lei: LeiIntegral; sobr
       if (!anterior) continue;
       artigo = anterior;
     }
-    if (nota?.startsWith('Revogad') && /^.{1,24}[-–).º]$/.test(texto)) texto += ' (Revogado)';
+    if (notas.length && /^(?:§ ?\d+º?(?:-[A-Z])?|Parágrafo único|[IVXLC]+(?:-[A-Z])? ?[-–]?|[a-z]\))\.?$/.test(texto)) texto += ` ${situacaoSemTexto(notas)}`;
+    else if (nota?.startsWith('Revogad') && /^.{1,24}[-–).º]$/.test(texto)) texto += ' (Revogado)';
     if (rubrica) {
       artigo.p.push([typeof rubrica === 'string' ? rubrica : rubrica[0], 'rubrica']);
       rubrica = undefined;

@@ -43,6 +43,15 @@ test('todas as leis têm texto, sem anotação da consolidação perdida no meio
   }
 });
 
+test('nenhum dispositivo aparece vazio: o aluno lê o texto ou o motivo de ele não existir', () => {
+  const soMarcador = /^\s*(?:(?:§ ?\d+º?(?:-[A-Z])?|Parágrafo único|[IVXLC]+(?:-[A-Z])? ?[-–]?|[a-z]\))\.?|\.)?\s*$/;
+  for (const [id, lei] of textos) {
+    for (const a of lei.blocos.filter(ehArtigo)) for (const p of a.p) assert.doesNotMatch(textoDe(p), soMarcador, `${id} ${a.n}`);
+  }
+  assert.match(corpo('ctb', '147'), /§ 6º \(Revogado\)/);
+  assert.match(corpo('cpm', '236'), /III - \(Não recepcionado pela Constituição, segundo o STF\)/);
+});
+
 test('o texto traz as mudanças de 2025 e 2026', () => {
   assert.match(corpo('cf', '144'), /VII - polícias municipais/);
   assert.match(corpo('cf', '144'), /policiamento ostensivo das rodovias, ferrovias e hidrovias federais/);
