@@ -6,7 +6,7 @@ import {
   SexoTAF,
   TabelaTAFCarreira,
 } from '../types/autonomy';
-import { TABELAS_TAF_CARREIRAS } from '../data/tafData';
+import { TABELAS_TAF_CARREIRAS, TABELAS_TAF_REFERENCIA } from '../data/tafData';
 
 export type StatusExercicioTAF = 'APTO' | 'QUASE_LA' | 'ABAIXO_MINIMO' | 'SEM_REGISTRO';
 
@@ -38,6 +38,12 @@ export function obterTabelaTAF(concursoId: ConcursoId): TabelaTAFCarreira {
   const tabela = TABELAS_TAF_CARREIRAS.find(t => t.concursoId === concursoId);
   if (!tabela) throw new Error('Carreira sem tabela de treino TAF.');
   return tabela;
+}
+
+/** Exercícios com esse ID na tabela atual e na antiga: o histórico não perde marcas quando o edital muda. */
+export function exerciciosDoHistorico(concursoId: ConcursoId, exercicioId: string): ExercicioTAF[] {
+  const antiga = TABELAS_TAF_REFERENCIA.find(t => t.concursoId === concursoId);
+  return [...obterTabelaTAF(concursoId).exercicios, ...(antiga?.exercicios ?? [])].filter(e => e.id === exercicioId);
 }
 
 export function resolverExercicioTAF(ex: ExercicioTAF, sexo: SexoTAF): ExercicioTAFResolvido {
@@ -110,7 +116,7 @@ export function avaliarDesempenhoTAF(params: {
   const { concursoId, sexo, registros } = params;
   const tabela = obterTabelaTAF(concursoId);
 
-  const resultados: ResultadoExercicioTAF[] = tabela.exercicios.map((original) => {
+  const resultados: ResultadoExercicioTAF[] = tabela.exercicios.filter((ex) => !ex.apenas || ex.apenas === sexo).map((original) => {
     const ex = resolverExercicioTAF(original, sexo);
     const minimoExigido = sexo === 'MASCULINO' ? ex.minimoMasculino : ex.minimoFeminino;
     const referenciaMaxima = sexo === 'MASCULINO' ? ex.maximoMasculino : ex.maximoFeminino;

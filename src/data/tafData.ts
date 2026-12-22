@@ -2,11 +2,13 @@ import { TabelaTAFCarreira } from '../types/autonomy';
 import { TABELAS_TAF_MILITARES } from './tafMilitares';
 import { TABELAS_TAF_SUTRAN_ENFERMAGEM } from './tafSutranEnfermagem';
 import { completarTabelasTAFNacionais } from './tafNacional';
+import { aplicarEditais } from './tafEditais';
 
-export const TABELAS_TAF_CARREIRAS: TabelaTAFCarreira[] = completarTabelasTAFNacionais([
+/** Tabelas de treino do app, usadas quando não há edital. Seguem valendo para ler marcas antigas do histórico. */
+export const TABELAS_TAF_REFERENCIA: TabelaTAFCarreira[] = completarTabelasTAFNacionais([
   {
     concursoId: 'pcma-investigador',
-    tituloEdital: 'TAF Oficial — Polícia Civil do Maranhão (Oficial Investigador)',
+    tituloEdital: 'TAF de referência — Polícia Civil do Maranhão (Oficial Investigador)',
     resumoBanca: 'Padrão CEBRASPE · Caráter eliminatório com exigência mínima em todos os testes.',
     exercicios: [
       {
@@ -61,7 +63,7 @@ export const TABELAS_TAF_CARREIRAS: TabelaTAFCarreira[] = completarTabelasTAFNac
   },
   {
     concursoId: 'pf-agente',
-    tituloEdital: 'TAF Oficial — Polícia Federal (Agente / Escrivão / Papiloscopista)',
+    tituloEdital: 'TAF de referência — Polícia Federal (Agente / Escrivão / Papiloscopista)',
     resumoBanca: 'Padrão CEBRASPE · Eliminatório (mínimo 2,0 pts por teste e média mínima 3,0 pts nos 4 testes, incluindo Natação 50m).',
     exercicios: [
       {
@@ -116,7 +118,7 @@ export const TABELAS_TAF_CARREIRAS: TabelaTAFCarreira[] = completarTabelasTAFNac
   },
   {
     concursoId: 'gmi-imperatriz',
-    tituloEdital: 'TAF Oficial — Guarda Municipal de Imperatriz (GMI · FSADU)',
+    tituloEdital: 'TAF de referência — Guarda Municipal de Imperatriz (GMI · FSADU)',
     resumoBanca: 'Padrão FSADU · Caráter eliminatório para ingresso no curso de formação da GMI.',
     exercicios: [
       {
@@ -171,7 +173,7 @@ export const TABELAS_TAF_CARREIRAS: TabelaTAFCarreira[] = completarTabelasTAFNac
   },
   {
     concursoId: 'transito-imperatriz',
-    tituloEdital: 'TAF Referência — Agente de Trânsito de Imperatriz (SETRAN · FSADU)',
+    tituloEdital: 'TAF de referência — Agente de Trânsito de Imperatriz (SETRAN · FSADU)',
     resumoBanca: 'Índices de aptidão física de referência para agentes de fiscalização viária municipal.',
     exercicios: [
       {
@@ -214,7 +216,7 @@ export const TABELAS_TAF_CARREIRAS: TabelaTAFCarreira[] = completarTabelasTAFNac
   },
   {
     concursoId: 'transito-nacional',
-    tituloEdital: 'TAF Oficial — PRF & Agentes de Trânsito Estaduais/Municipais',
+    tituloEdital: 'TAF de referência — PRF & Agentes de Trânsito Estaduais/Municipais',
     resumoBanca: 'Padrão PRF / CEBRASPE (Barra Fixa, Shuttle Run, Impulsão, Abdominal e Corrida 12 min).',
     exercicios: [
       {
@@ -269,7 +271,7 @@ export const TABELAS_TAF_CARREIRAS: TabelaTAFCarreira[] = completarTabelasTAFNac
   },
   {
     concursoId: 'pmma-soldado',
-    tituloEdital: 'TAF Oficial — Polícia Militar do Maranhão (PMMA · Soldado / CFO)',
+    tituloEdital: 'TAF de referência — Polícia Militar do Maranhão (PMMA · Soldado / CFO)',
     resumoBanca: 'Padrão PMMA · Eliminatório (Barra Fixa, Abdominal Remador, Flexão de Braços e Corrida 2.400m).',
     exercicios: [
       {
@@ -312,7 +314,7 @@ export const TABELAS_TAF_CARREIRAS: TabelaTAFCarreira[] = completarTabelasTAFNac
   },
   {
     concursoId: 'policia-penal',
-    tituloEdital: 'TAF Oficial — Polícia Penal (SEAP-MA & SENAPPEN Federal)',
+    tituloEdital: 'TAF de referência — Polícia Penal (SEAP-MA & SENAPPEN Federal)',
     resumoBanca: 'Padrão CEBRASPE / Polícia Penal · Eliminatório em todos os 4 exercícios.',
     exercicios: [
       {
@@ -367,7 +369,7 @@ export const TABELAS_TAF_CARREIRAS: TabelaTAFCarreira[] = completarTabelasTAFNac
   },
   {
     concursoId: 'pcto-investigador',
-    tituloEdital: 'TAF Oficial — Polícia Civil do Tocantins (PC-TO · Oficial Investigador)',
+    tituloEdital: 'TAF de referência — Polícia Civil do Tocantins (PC-TO · Oficial Investigador)',
     resumoBanca: 'Padrão CEBRASPE · Eliminatório (Art. 6º Lei Estadual TO nº 3.461/2019): Flexão de braços, Abdominal, Corrida 12 min e Shuttle Run.',
     exercicios: [
       {
@@ -423,3 +425,5 @@ export const TABELAS_TAF_CARREIRAS: TabelaTAFCarreira[] = completarTabelasTAFNac
   ...TABELAS_TAF_MILITARES,
   ...TABELAS_TAF_SUTRAN_ENFERMAGEM,
 ]);
+
+export const TABELAS_TAF_CARREIRAS: TabelaTAFCarreira[] = aplicarEditais(TABELAS_TAF_REFERENCIA);

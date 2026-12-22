@@ -4,7 +4,7 @@ import type { ProvaDiscursivaCaso } from './discursivas';
 const CASOS_POR_FAMILIA: ProvaDiscursivaCaso[] = [
   {
     id: 'discursiva-geral-cbm',
-    concursoId: 'cbmma-soldado',
+    concursoId: 'cbmma-soldado', para: ['CBM'],
     titulo: 'Bombeiro: incêndio em quadro elétrico e vítima com hemorragia',
     contextoCasoPratico:
       'Uma loja tem princípio de incêndio no quadro elétrico, ainda energizado. Uma pessoa que tentou apagar o fogo cortou o braço e perde muito sangue. Funcionários querem jogar água no quadro.',
@@ -21,7 +21,7 @@ const CASOS_POR_FAMILIA: ProvaDiscursivaCaso[] = [
   },
   {
     id: 'discursiva-geral-cbm-02',
-    concursoId: 'cbmma-soldado',
+    concursoId: 'cbmma-soldado', para: ['CBM'],
     titulo: 'Bombeiro: incêndio em casa noturna e triagem de vítimas',
     contextoCasoPratico:
       'Uma casa noturna com 300 pessoas pega fogo. O forro libera fumaça escura, a temperatura sobe depressa e há uma porta fechada de onde sai fumaça em pulsos. A única saída está parcialmente bloqueada. Do lado de fora, a guarnição encontra 25 vítimas e só uma ambulância.',
@@ -38,7 +38,7 @@ const CASOS_POR_FAMILIA: ProvaDiscursivaCaso[] = [
   },
   {
     id: 'discursiva-geral-cbm-03',
-    concursoId: 'cbmma-soldado',
+    concursoId: 'cbmma-soldado', para: ['CBM'],
     titulo: 'Bombeiro: afogamento em represa',
     contextoCasoPratico:
       'Em uma represa sem guarda-vidas, um jovem se afoga a 15 metros da margem. Um amigo quer pular para buscá-lo. A guarnição retira a vítima da água cinco minutos depois. Ela não responde e não respira.',
@@ -55,7 +55,7 @@ const CASOS_POR_FAMILIA: ProvaDiscursivaCaso[] = [
   },
   {
     id: 'discursiva-geral-pp',
-    concursoId: 'policia-penal',
+    concursoId: 'policia-penal', para: ['POLICIA_PENAL'],
     titulo: 'Polícia Penal: celular na cela, falta grave e RDD',
     contextoCasoPratico:
       'Em revista, um policial penal encontra um celular com um preso provisório. Mensagens mostram que ele dava ordens a uma facção fora do presídio. A direção quer transferi-lo de imediato, por decisão própria, para o regime disciplinar diferenciado.',
@@ -72,7 +72,7 @@ const CASOS_POR_FAMILIA: ProvaDiscursivaCaso[] = [
   },
   {
     id: 'discursiva-geral-pm',
-    concursoId: 'pmma-soldado',
+    concursoId: 'pmma-soldado', para: ['PM'],
     titulo: 'Polícia Militar: denúncia anônima e entrada em domicílio',
     contextoCasoPratico:
       'Durante o patrulhamento, uma guarnição recebe denúncia anônima de que há drogas em uma casa. Sem outra diligência e sem mandado, os policiais entram no imóvel. Um dos militares havia se recusado a participar e agora responde a procedimento disciplinar.',

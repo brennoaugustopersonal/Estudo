@@ -1,6 +1,8 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { TABELAS_TAF_CARREIRAS } from '../data/tafData';
+import { TABELAS_TAF_CARREIRAS, TABELAS_TAF_REFERENCIA } from '../data/tafData';
+import { TAF_DOS_EDITAIS } from '../data/tafEditais';
+import { IDS_CARREIRAS_MILITARES } from '../data/carreirasMilitares';
 import type { RegistroTesteTAF, SexoTAF } from '../types/autonomy';
 import { avaliarDesempenhoTAF, formatarValorTAF, resolverExercicioTAF } from './tafEngine';
 import { sanitizarEstadoTAFImportado } from './urlSecurity';
@@ -76,30 +78,30 @@ test('PF: a natação preserva centésimos, compara pelo tempo máximo e respeit
   assert.equal(avaliarPF('MASCULINO', [{ ...natacao, valor: 0 }], natacao.exercicioId).status, 'SEM_REGISTRO');
 });
 
-test('151 tabelas: 3.906 fronteiras de treino, isolamento por sexo e unidades das 144 barras mistas', () => {
-  let fronteiras = 0;
-  let barrasMistas = 0;
+test('todas as tabelas: fronteira do mínimo, isolamento por sexo e unidade das barras mistas', () => {
+  assert.equal(TABELAS_TAF_CARREIRAS.length, 151);
   for (const { concursoId, exercicios } of TABELAS_TAF_CARREIRAS) {
+    assert.equal(new Set(exercicios.map((e) => e.id)).size, exercicios.length, `ID repetido em ${concursoId}`);
     for (const original of exercicios) {
-      const masculino = resolverExercicioTAF(original, 'MASCULINO');
-      const feminino = resolverExercicioTAF(original, 'FEMININO');
-      if (masculino.unidade !== feminino.unidade) {
-        barrasMistas++;
+      const resolvidos = (['MASCULINO', 'FEMININO'] as const)
+        .filter((sexo) => !original.apenas || original.apenas === sexo)
+        .map((sexo) => resolverExercicioTAF(original, sexo));
+      if (resolvidos.length === 2 && resolvidos[0].unidade !== resolvidos[1].unidade) {
         assert.match(original.id, /barra/);
-        assert.equal(masculino.unidade, 'REPETICOES');
-        assert.equal(feminino.unidade, 'SEGUNDOS');
-        assert.equal(feminino.menorMelhor, false);
+        assert.equal(resolvidos[0].unidade, 'REPETICOES');
+        assert.equal(resolvidos[1].unidade, 'SEGUNDOS');
+        assert.equal(resolvidos[1].menorMelhor, false);
       }
-      for (const ex of [masculino, feminino]) {
+      for (const ex of resolvidos) {
         const { id: exercicioId, sexo, unidade, modalidade } = ex;
-        const minimo = sexo === 'MASCULINO' ? ex.minimoMasculino : ex.minimoFeminino;
+        const [minimo, maximo] = sexo === 'MASCULINO' ? [ex.minimoMasculino, ex.maximoMasculino] : [ex.minimoFeminino, ex.maximoFeminino];
+        assert.ok(ex.menorMelhor ? maximo < minimo : maximo > minimo, `${exercicioId} (${sexo}): meta ${maximo} não supera o mínimo ${minimo}`);
         for (const delta of [-1, 0, 1]) {
-          const valor = minimo + delta;
+          const valor = Number((minimo + delta).toFixed(2));
+          if (valor <= 0) continue;
           const marca = { ...barra, concursoId, exercicioId, sexo, unidade, modalidade, valor };
-          const registros = [marca];
-          const resultado = avaliarDesempenhoTAF({ concursoId, sexo, registros }).resultados.find(r => r.exercicio.id === exercicioId)!;
+          const resultado = avaliarDesempenhoTAF({ concursoId, sexo, registros: [marca] }).resultados.find(r => r.exercicio.id === exercicioId)!;
           assert.equal(resultado.status === 'APTO', ex.menorMelhor ? delta <= 0 : delta >= 0, exercicioId);
-          fronteiras++;
         }
         const marca = { ...barra, concursoId, exercicioId, sexo, unidade, modalidade, valor: minimo };
         const outroSexo = sexo === 'MASCULINO' ? 'FEMININO' : 'MASCULINO';
@@ -109,6 +111,28 @@ test('151 tabelas: 3.906 fronteiras de treino, isolamento por sexo e unidades da
       }
     }
   }
-  assert.equal(barrasMistas, 144);
-  assert.equal(fronteiras, 3906);
+});
+
+test('índice de edital sempre traz o link do edital; o resto aparece como tabela de treino', () => {
+  const porId = new Map<string, (typeof TABELAS_TAF_CARREIRAS)[number]>(TABELAS_TAF_CARREIRAS.map((t) => [t.concursoId, t]));
+  for (const id of Object.keys(TAF_DOS_EDITAIS)) {
+    assert.ok(IDS_CARREIRAS_MILITARES.has(id), `${id} não é carreira militar`);
+    assert.match(porId.get(id)?.fonte?.url ?? '', /^https:\/\//, `${id} sem link do edital`);
+  }
+  for (const id of IDS_CARREIRAS_MILITARES) {
+    const tabela = porId.get(id)!;
+    if (!tabela.fonte) assert.doesNotMatch(tabela.resumoBanca + tabela.tituloEdital, /(TAF|índice) oficial|editais anteriores/i, `${id} promete índice oficial sem edital`);
+  }
+});
+
+test('marca antiga continua no histórico quando o edital troca o teste', () => {
+  for (const { concursoId, exercicios } of TABELAS_TAF_REFERENCIA) {
+    for (const original of exercicios) {
+      for (const sexo of ['MASCULINO', 'FEMININO'] as const) {
+        const { id: exercicioId, unidade, modalidade, minimoMasculino, minimoFeminino } = resolverExercicioTAF(original, sexo);
+        const marca = { ...barra, concursoId, exercicioId, sexo, unidade, modalidade, valor: sexo === 'MASCULINO' ? minimoMasculino : minimoFeminino };
+        assert.equal(sanitizarEstadoTAFImportado({ sexo, registros: [marca] }).registros.length, 1, `${exercicioId} (${sexo})`);
+      }
+    }
+  }
 });

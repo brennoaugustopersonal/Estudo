@@ -229,13 +229,19 @@ export interface ExercicioTAF {
   maximoMasculino: number;
   minimoFeminino: number;
   maximoFeminino: number;
+  /** O máximo é a nota máxima do edital; sem isso, é uma meta de treino do app. */
+  maximoDoEdital?: boolean;
   observacaoEdital: string;
+  /** Teste aplicado só a um dos sexos. */
+  apenas?: SexoTAF;
 }
 
 export interface TabelaTAFCarreira {
   concursoId: ConcursoId;
   tituloEdital: string;
   resumoBanca: string;
+  /** Edital de onde vieram os índices. Ausente = tabela de referência do app. */
+  fonte?: { nome: string; url: string };
   exercicios: ExercicioTAF[];
 }
 

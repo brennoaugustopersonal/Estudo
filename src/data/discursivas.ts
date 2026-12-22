@@ -1,12 +1,15 @@
 import { CASOS_DISCURSIVOS_EXPANSAO } from './discursivasExpansao';
 import { CASOS_DISCURSIVOS_MILITARES } from './discursivasMilitares';
 import { CASOS_DISCURSIVOS_SUTRAN_ENFERMAGEM } from './discursivasSutranEnfermagem';
+import { TEMAS_MILITARES } from './discursivasTemasMilitares';
 import { completarDiscursivasNacionais } from './discursivasNacionais';
 import { CASOS_DISCURSIVOS_DELEGADO } from './discursivasDelegado';
 
 export interface ProvaDiscursivaCaso {
   id: string;
   concursoId: string;
+  /** Grupos de carreira para os quais o caso foi escrito, além da própria. */
+  para?: string[];
   titulo: string;
   contextoCasoPratico: string;
   perguntaComando: string;
@@ -407,6 +410,7 @@ export const CASOS_DISCURSIVOS: ProvaDiscursivaCaso[] = completarDiscursivasNaci
   ...CASOS_DISCURSIVOS_EXPANSAO.filter((c) => !IDS_DISCURSIVAS_BASE.has(c.id)),
   ...CASOS_DISCURSIVOS_MILITARES.filter((c) => !IDS_DISCURSIVAS_BASE.has(c.id)),
   ...CASOS_DISCURSIVOS_SUTRAN_ENFERMAGEM.filter((c) => !IDS_DISCURSIVAS_BASE.has(c.id)),
+  ...TEMAS_MILITARES,
 ]);
 
 

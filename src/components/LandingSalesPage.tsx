@@ -15,7 +15,7 @@ import {
 } from 'lucide-react';
 import { CONCURSOS_DATA } from '../data/concursos';
 import { ACERVO, numero } from '../config/numeros';
-import { CARREIRAS_MILITARES_IDS, PLANOS_ASSINATURA, TRIAL_DIAS, formatarBRL } from '../config/planos';
+import { PLANOS_ASSINATURA, TRIAL_DIAS, formatarBRL } from '../config/planos';
 import { acionadorDialogo, DialogoUI } from './DialogoUI';
 import type { ModoAuthModal } from './AuthModal';
 
@@ -66,12 +66,10 @@ export const LandingSalesPage: React.FC<LandingSalesPageProps> = ({
   const [regiaoPreview, setRegiaoPreview] = useState<string>('Nacional');
   const [modalLegal, setModalLegal] = useState<'termos' | 'privacidade' | null>(null);
 
-  const idsMilitaresSet = new Set<string>(CARREIRAS_MILITARES_IDS);
   const carreirasPreview = CONCURSOS_DATA.filter((c) => c.regiao === regiaoPreview)
     .sort((a, b) => {
-      const aPri = idsMilitaresSet.has(a.id) ? 0 : 1;
-      const bPri = idsMilitaresSet.has(b.id) ? 0 : 1;
-      if (aPri !== bPri) return aPri - bPri;
+      const prioridade = Number(Boolean(b.destaque)) - Number(Boolean(a.destaque));
+      if (prioridade) return prioridade;
       return a.sigla.localeCompare(b.sigla, 'pt-BR');
     })
     .slice(0, 9);

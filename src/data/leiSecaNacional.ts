@@ -185,7 +185,7 @@ export const DIPLOMAS_LEI_SECA_NACIONAIS: DiplomaLegal[] = [
       sigla: 'EST-NE',
       regiao: 'Nordeste' as const,
       titulo: 'Estatutos Militares e Penais — Região Nordeste (AL, BA, CE, MA, PB, PE, PI, RN, SE)',
-      normas: 'PMBA 7.990/01 · PMPE 6.783/74 · PMCE 13.729/06 · PMMA 6.513/95 · PMPI 3.808/81 · PMPB 3.909/77 · PMRN 4.630/76 · PMAL 5.346/92 · PMSE 2.066/76',
+      normas: 'PMBA 7.990/01 · PMPE 6.783/74 · PMCE 13.729/06 · PMMA 6.513/95 · PMPI 3.808/81 · PMPB 3.909/77 · PMRN 4.630/76 · PMAL 5.346/92 · PMSE LC 277/16',
       resumo: 'Guia comparado de ingresso, garantias, perda de posto/patente (TJ estadual), conselhos de disciplina e regimes disciplinares dos estados do Nordeste.',
     },
     {

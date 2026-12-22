@@ -19,28 +19,6 @@ export interface PlanoAssinaturaConfig {
 
 export const TRIAL_DIAS = 7;
 
-export const CARREIRAS_MILITARES_IDS = [
-  'esa-sargento',
-  'eear-sargento',
-  'espcex-cadete',
-  'cfn-fuzileiro',
-  'prf-policial',
-  'pf-agente',
-  'pmma-soldado',
-  'cfo-pmma',
-  'cbmma-soldado',
-  'pmsp-soldado',
-  'pmmg-soldado',
-  'pmerj-soldado',
-  'pmba-soldado',
-  'pmpr-soldado',
-  'pmrs-soldado',
-  'pmdf-soldado',
-  'pmto-soldado',
-  'pmpi-soldado',
-  'pmce-soldado',
-] as const;
-
 export const PLANOS_ASSINATURA: PlanoAssinaturaConfig[] = [
   {
     id: 'mensal',

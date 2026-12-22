@@ -29,12 +29,12 @@ export const TEORIA_MILITARES_DIREITO_OPER: ModuloDisciplinaTeoria[] = [
           'CF/88, Art. 144, § 5º e § 6º: PMs (polícia ostensiva/ordem pública) e CBMs (defesa civil) subordinados aos Governadores',
         ],
         resumoDoutrinario:
-          'Promulgada em dezembro de 2023, a Lei nº 14.751/2023 substituiu normas antigas do Decreto-Lei 667/69 e passou a ser o principal diploma nacional das PMs e CBMs em concursos a partir de 2024. Ela padroniza quadros, garantias, simetria de direitos, competências de polícia ostensiva/preservação da ordem e defesa civil. Na ADI 6.595, o STF declarou a Lei nº 13.967/2019 inconstitucional por vícios formais e materiais.',
+          'Promulgada em dezembro de 2023, a Lei nº 14.751/2023 revogou boa parte do Decreto-Lei nº 667/1969 e passou a ser o principal diploma nacional das PMs e CBMs em concursos a partir de 2024. Ela traz normas gerais sobre quadros, ingresso, garantias e competências das duas corporações. Na ADI 6.595, o STF declarou a Lei nº 13.967/2019 inconstitucional por vícios formais e materiais.',
         secoesDoutrina: [
           {
             titulo: '1. Competências Institucionais na Lei nº 14.751/2023',
             conteudo:
-              'Às PMs cabem o planejamento, coordenação e execução do policiamento ostensivo e a preservação da ordem pública, bem como polícia judiciária militar e apoio aos demais órgãos de segurança. Aos CBMs incumbem atividades de proteção e defesa civil, prevenção e combate a incêndios, busca, salvamento e atendimento pré-hospitalar (APH), além de vistorias técnicas em edificações.',
+              'Às PMs cabem a polícia ostensiva, a preservação da ordem pública e, de forma privativa, a polícia judiciária militar (art. 5º). Aos CBMs cabem, de forma privativa, a prevenção, o combate e a perícia administrativa de incêndios e a sua própria polícia judiciária militar. Busca, salvamento e resgate são ações prioritárias dos bombeiros, sem exclusividade (art. 6º, II). Eles também editam normas de segurança contra incêndio e pânico e fazem vistorias e licenciamento de edificações e eventos.',
             pontosChave: [
               'As PMs e CBMs continuam como forças auxiliares e reserva do Exército Brasileiro (art. 144, § 6º, CF).',
               'Art. 2º: o comando cabe a oficial da ativa do último posto, integrante do QOEM da respectiva instituição.',
@@ -43,9 +43,9 @@ export const TEORIA_MILITARES_DIREITO_OPER: ModuloDisciplinaTeoria[] = [
           {
             titulo: '2. Quadros, Ingresso e Garantias',
             conteudo:
-              'A Lei 14.751/2023 estrutura os quadros de Oficiais (QOPM/QOBM, saúde, complementares) e Praças (QPPM/QPBM). Como regra de transição e uniformização nacional, prevê exigência de nível superior para o ingresso no quadro de Oficiais e regras claras de promoção, prerrogativas, porte de arma em serviço e fora dele, além de assistência jurídica em atos praticados no estrito cumprimento do dever.',
+              'O art. 15 prevê o Quadro de Oficiais de Estado-Maior (QOEM), de comando e direção; o de Oficiais Especialistas (QOE), formado por quem veio das praças; o de Oficiais de Saúde (QOS); o Quadro de Praças (QP); e os da reserva e reformados. O ingresso passa a exigir escolaridade superior para oficiais e praças (art. 13, IX). No QOEM, a regra é o bacharelado em Direito; para oficial bombeiro, a lei estadual pode aceitar outra graduação. A adaptação tem prazo de até 6 anos, contado da publicação da lei (art. 39), por isso muitos editais ainda seguem a regra estadual. Entre as garantias do art. 18 estão a identidade militar com livre porte de arma, a estabilidade após 3 anos de efetivo serviço e a assistência jurídica por atos ligados à função. A estrutura básica das corporações reúne órgãos de direção, assessoramento, apoio, execução e correição (art. 10).',
             pontosChave: [
-              'É garantido o livre porte de arma de fogo ao militar estadual na ativa e na reserva (conforme regulamentação legal).',
+              'Livre porte de arma na ativa, na reserva remunerada e na reforma, conforme regulamentação do comandante-geral (art. 18, IV).',
               'A perda do posto e da patente de oficial exige decisão judicial do Tribunal competente (TJ/TJM).',
             ],
           },

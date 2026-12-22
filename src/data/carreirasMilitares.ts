@@ -43,7 +43,7 @@ function blocoEstadual(chave: string, estado?: EstadoBrasilMeta, familia?: Famil
         'Hierarquia, disciplina e ingresso|Valores, deveres e transgressões|Direitos, agregação, reserva, reforma e exclusão',
       ];
     case 'cbm-org-mt':
-      return ['História e Organização do CBMMT', aulaEstatuto, 'Origem e emancipação da corporação|Organização básica|Quadros e carreiras'];
+      return ['História e Organização do CBMMT', 'lei-organica-14751-2023', 'Origem e emancipação da corporação|Organização básica|Quadros e carreiras'];
     case 'geo-uf':
       return [
         `História e Geografia ${DE_UF[estado.uf]}`,
@@ -120,7 +120,7 @@ function resumoDoQuadro(disciplinas: DisciplinaEdital[], formato: EditalReferenc
   const unidade = formato === 'CE' ? 'itens Certo/Errado, com desconto por erro' : `questões de A a ${formato === 'ME4' ? 'D' : 'E'}, sem desconto por erro`;
   const partes = [`São ${unidade}.`];
   if (disciplinas.length > 3) partes.push(`${lista(maiores.map((d) => d.nome))} somam ${fatia}% dos pontos da objetiva.`);
-  partes.push(discursiva ? `Também há prova escrita: ${discursiva.toLowerCase()}.` : '');
+  partes.push(discursiva ? `Também há prova escrita: ${discursiva.charAt(0).toLowerCase()}${discursiva.slice(1)}.` : '');
   return partes.filter(Boolean).join(' ');
 }
 

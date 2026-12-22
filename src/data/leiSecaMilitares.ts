@@ -30,23 +30,23 @@ export const DIPLOMAS_LEI_SECA_MILITARES: DiplomaLegal[] = [
     artigos: [
       {
         id: 'l14751-art2-3-natureza',
-        numero: 'Lei 14.751/2023 · Arts. 2º e 3º',
-        epigrafe: 'Natureza Jurídica, Forças Auxiliares e Princípios Institucionais',
+        numero: 'Lei 14.751/2023 · Arts. 2º e 7º',
+        epigrafe: 'Natureza Jurídica, Forças Auxiliares e Subordinação',
         texto:
-          'As polícias militares e os corpos de bombeiros militares dos Estados, do Distrito Federal e dos Territórios são instituições militares permanentes, força auxiliar e reserva do Exército, organizadas com base na hierarquia e disciplina, essenciais à segurança pública e à defesa civil, subordinadas aos respectivos Governadores dos Estados e do Distrito Federal. São princípios institucionais das polícias militares e corpos de bombeiros militares, entre outros, a hierarquia, a disciplina, a legalidade, a preservação da ordem pública e da incolumidade das pessoas e do patrimônio, e a defesa dos direitos humanos.',
+          'Art. 2º As polícias militares e os corpos de bombeiros militares dos Estados, do Distrito Federal e dos Territórios são instituições militares permanentes, exclusivas e típicas de Estado, essenciais à Justiça Militar, na condição de forças auxiliares e reserva do Exército, nos termos do § 6º do art. 144 da Constituição Federal, indispensáveis à preservação da ordem pública, à segurança pública, à incolumidade das pessoas e do patrimônio e ao regime democrático, organizadas com base na hierarquia e na disciplina militares e comandadas por oficial da ativa do último posto, integrante do Quadro de Oficiais de Estado-Maior (QOEM) da respectiva instituição. Art. 7º As polícias militares e os corpos de bombeiros militares dos Estados, do Distrito Federal e dos Territórios, instituições militares permanentes, subordinam-se aos governadores dos Estados, do Distrito Federal e dos Territórios.',
         grifos: [
           {
-            trecho: 'força auxiliar e reserva do Exército',
+            trecho: 'forças auxiliares e reserva do Exército',
             tipo: 'PEGADINHA',
-            nota: 'CF art. 144 §6º e Lei 14.751/23: são força auxiliar e reserva do EXÉRCITO (não da Marinha, não da Aeronáutica e não da Polícia Federal).',
+            nota: 'São reserva do EXÉRCITO, e não da Marinha, da Aeronáutica ou da Polícia Federal.',
           },
           {
-            trecho: 'subordinadas aos respectivos Governadores',
+            trecho: 'subordinam-se aos governadores',
             tipo: 'EXCECAO',
-            nota: 'Embora sejam reserva do Exército, subordinam-se administrativamente e operacionalmente aos Governadores dos Estados e do DF (e não ao Comandante do Exército em tempos de paz).',
+            nota: 'Ser reserva do Exército não muda a subordinação: em tempo de paz, quem manda é o governador.',
           },
         ],
-        lacunas: ['hierarquia e disciplina', 'força auxiliar e reserva do Exército', 'Governadores', 'direitos humanos'],
+        lacunas: ['hierarquia e na disciplina', 'forças auxiliares e reserva do Exército', 'governadores', 'último posto'],
         disciplinaId: 'direito-militar-estadual',
         topicoRelacionado: 'Lei Orgânica Nacional das PMs e CBMs (Lei 14.751/2023)',
         incidencia: 'ALTISSIMA',
@@ -54,23 +54,23 @@ export const DIPLOMAS_LEI_SECA_MILITARES: DiplomaLegal[] = [
       },
       {
         id: 'l14751-art5-6-competencias',
-        numero: 'Lei 14.751/2023 · Arts. 5º e 6º',
+        numero: 'Lei 14.751/2023 · Arts. 5º, II, e 6º, II e III',
         epigrafe: 'Competências das Polícias Militares e dos Corpos de Bombeiros Militares',
         texto:
-          'Compete às polícias militares o exercício exclusivo da polícia ostensiva e a preservação da ordem pública, bem como a polícia judiciária militar nos termos do Código de Processo Penal Militar, a guarda externa de presídios nos termos de lei estadual e o atendimento de ocorrências de trânsito quando atribuído em convênio. Compete aos corpos de bombeiros militares a execução das atividades de defesa civil, a prevenção e o combate a incêndios, a busca, o salvamento e o resgate de pessoas e bens, o atendimento pré-hospitalar e a perícia de incêndio e explosão para fins de prevenção e investigação técnica.',
+          'Art. 5º Compete às polícias militares: II - executar, ressalvada a competência da União, a polícia de preservação da ordem pública, a polícia ostensiva e, privativamente, a polícia judiciária militar dos Estados, do Distrito Federal e dos Territórios. Art. 6º Compete aos corpos de bombeiros militares: II - executar, prioritariamente, ressalvada as competências da União e dos Municípios, as ações de busca, salvamento e resgate e, privativamente, as ações de prevenção, combate e perícia administrativa de incêndios e de polícia judiciária militar; III - editar atos normativos de segurança contra incêndio, pânico e emergência.',
         grifos: [
           {
-            trecho: 'polícia ostensiva e a preservação da ordem pública',
+            trecho: 'a polícia de preservação da ordem pública, a polícia ostensiva',
             tipo: 'PEGADINHA',
-            nota: 'Não confundir com a Lei 14.735/2023 (Lei Orgânica das Polícias Civis), cuja função é polícia judiciária e apuração de infrações penais comuns.',
+            nota: 'Não confundir com a Lei 14.735/2023, a lei orgânica das Polícias Civis, que apuram crimes comuns.',
           },
           {
-            trecho: 'polícia judiciária militar',
+            trecho: 'executar, prioritariamente',
             tipo: 'EXCECAO',
-            nota: 'PM e CBM exercem polícia judiciária MILITAR (IPM) exclusivamente para apurar crimes militares (art. 9º CPM), nunca crimes comuns.',
+            nota: 'Busca, salvamento e resgate são prioridade dos bombeiros, sem exclusividade. Privativas são a prevenção, o combate e a perícia administrativa de incêndios.',
           },
         ],
-        lacunas: ['polícia ostensiva', 'polícia judiciária militar', 'defesa civil', 'combate a incêndios', 'perícia de incêndio'],
+        lacunas: ['polícia ostensiva', 'privativamente', 'busca, salvamento e resgate', 'perícia administrativa de incêndios'],
         disciplinaId: 'direito-militar-estadual',
         topicoRelacionado: 'Competências PM x CBM na Lei 14.751/2023',
         incidencia: 'ALTISSIMA',
@@ -78,23 +78,23 @@ export const DIPLOMAS_LEI_SECA_MILITARES: DiplomaLegal[] = [
       },
       {
         id: 'l14751-art12-14-quadros',
-        numero: 'Lei 14.751/2023 · Arts. 12 e 14',
-        epigrafe: 'Carreiras, Quadros e Requisitos de Ingresso de Oficiais e Praças',
+        numero: 'Lei 14.751/2023 · Arts. 13, IX, 15 e 39',
+        epigrafe: 'Quadros e Escolaridade para Ingresso de Oficiais e Praças',
         texto:
-          'Os militares dos Estados, do Distrito Federal e dos Territórios organizam-se em quadros de oficiais e quadros de praças. O ingresso no Quadro de Oficiais de Estado-Maior ou Combatentes (QOEM/QOPM) dar-se-á mediante concurso público de provas ou de provas e títulos, exigido diploma de bacharelado em Direito para os oficiais policiais militares conforme regra geral nacional, observados os prazos de transição definidos em lei. O ingresso no quadro de praças exige conclusão de nível superior de escolaridade, respeitadas as regras estaduais de transição previstas na norma federal.',
+          'Art. 13. São condições básicas para ingresso: IX - comprovar, na data de admissão, de incorporação ou de formatura, o grau de escolaridade superior, nos termos do art. 15 desta Lei e da legislação do ente federado. Art. 15, I - Quadro de Oficiais de Estado-Maior (QOEM), destinado ao exercício, entre outras, das funções de comando, chefia, direção e administração superior dos diversos órgãos da instituição e integrado por oficiais aprovados em concurso público, exigido bacharelado em direito, observado o disposto no inciso IX do caput do art. 13 desta Lei, facultada, para os oficiais dos corpos de bombeiros militares, outra graduação prevista na legislação do ente federado. Art. 39. A adoção do requisito de escolaridade para ingresso na instituição militar será processada no prazo de até 6 (seis) anos a contar da publicação desta Lei.',
         grifos: [
           {
-            trecho: 'bacharelado em Direito',
+            trecho: 'exigido bacharelado em direito',
             tipo: 'PEGADINHA',
-            nota: 'Atenção à regra de transição! A Lei 14.751/2023 fixou diretriz de nível superior/bacharelado em Direito para oficiais PM, prevendo prazo de adaptação para leis estaduais; confira sempre o edital específico (ex.: CFO-PMMA/UEMA).',
+            nota: 'A regra é do quadro de comando da PM. Para oficial bombeiro, a lei do estado pode prever outra graduação.',
           },
           {
-            trecho: 'quadros de oficiais e quadros de praças',
-            tipo: 'SUMULA',
-            nota: 'Oficiais exercem comando, direção e chefia (postos: 2º Tenente a Coronel). Praças atuam na execução operacional e chefia intermediária (graduações: Soldado a Subtenente).',
+            trecho: 'no prazo de até 6 (seis) anos',
+            tipo: 'EXCECAO',
+            nota: 'A lei é de 12/12/2023. Até o fim do prazo, um edital ainda pode seguir a escolaridade da lei estadual. Confira sempre o seu edital.',
           },
         ],
-        lacunas: ['quadros de oficiais', 'quadros de praças', 'bacharelado em Direito', 'concurso público'],
+        lacunas: ['escolaridade superior', 'bacharelado em direito', '6 (seis) anos', 'concurso público'],
         disciplinaId: 'direito-militar-estadual',
         topicoRelacionado: 'Ingresso e Quadros na Lei 14.751/2023',
         incidencia: 'ALTA',

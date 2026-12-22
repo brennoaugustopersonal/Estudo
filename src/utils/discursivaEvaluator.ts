@@ -69,6 +69,7 @@ const STOPWORDS_PT = new Set([
   'crime', 'crimes', 'texto', 'resposta', 'esperado', 'padrao', 'quesito',
   'demonstrar', 'identificar', 'explicar', 'citar', 'apontar', 'definir',
   'diferenciar', 'aplicar', 'indicar', 'estruturada', 'redacao', 'clareza',
+  'depois', 'durante', 'desde', 'sempre', 'pontos', 'argumentos',
 ]);
 
 function normalizar(texto: string): string {

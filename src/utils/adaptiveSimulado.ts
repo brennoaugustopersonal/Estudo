@@ -37,6 +37,11 @@ export interface ResultadoSimuladoAdaptativo {
   totalIneditas: number;
   fatorPenalidadeSugerido: number;
   duracaoMinutosSugerida: number;
+  /** A duração sugerida é a do edital, e não a estimada por questão. */
+  tempoDoEdital: boolean;
+  /** Pontos por questão, quando o edital dá pesos diferentes às matérias. */
+  pesos?: Record<string, number>;
+  pontosMaximos: number;
 }
 
 function normalizarTexto(valor: string): string {
@@ -209,10 +214,12 @@ function distribuirCotas(
     };
   });
 
-  const cotas = alocarCotasMaiorResto(
-    baseSemCota.map((d) => d.prioridadeScore),
-    Math.max(0, Math.round(totalDesejado))
-  );
+  // Na prova completa valem as quantidades do edital; nos simulados menores, os erros do aluno pesam.
+  const total = Math.max(0, Math.round(totalDesejado));
+  const provaCompleta = total === baseSemCota.reduce((s, d) => s + d.questoesEdital, 0);
+  const cotas = provaCompleta
+    ? baseSemCota.map((d) => d.questoesEdital)
+    : alocarCotasMaiorResto(baseSemCota.map((d) => d.prioridadeScore), total);
 
   return baseSemCota
     .map((item, idx) => ({
@@ -240,7 +247,21 @@ export function criarFiltroPerfilProva(concurso: Concurso, apenasConcursoAlvo = 
 /** Em prova de A a D, a questão autoral entra sem a quinta alternativa. */
 function ajustarAlternativas(concurso: Concurso, q: Questao): Questao {
   if (q.tipo === 'REAL' || q.alternativas?.length !== 5 || !concurso.formatoProva.endsWith('D)')) return q;
-  return { ...q, alternativas: q.alternativas.slice(0, 4) };
+  const { E: _quinta, ...justificativaAlternativas } = q.justificativaAlternativas ?? {};
+  return { ...q, alternativas: q.alternativas.slice(0, 4), justificativaAlternativas };
+}
+
+/** "4h30" vira 270. Prova em mais de um dia não tem tempo único. */
+export function minutosDaProva(duracao?: string): number | null {
+  const m = duracao?.match(/^(\d+)h(\d{2})?$/);
+  return m ? Number(m[1]) * 60 + Number(m[2] ?? 0) : null;
+}
+
+/** Pontos de cada questão quando o edital dá pesos diferentes às matérias. */
+function pesosDoEdital(concurso: Concurso, questoes: Questao[], disciplinaPorQuestao: Map<string, string>) {
+  if (!concurso.edital || concurso.disciplinas.every((d) => d.peso === 1)) return undefined;
+  const peso = new Map(concurso.disciplinas.map((d) => [d.id, d.peso]));
+  return Object.fromEntries(questoes.map((q) => [q.id, peso.get(disciplinaPorQuestao.get(q.id)!)!]));
 }
 
 /** Disciplinas na sequência do edital e questões do mesmo texto juntas, como no caderno da banca. */
@@ -352,13 +373,20 @@ export function montarSimuladoAdaptativo({
 
   // Itens de certo ou errado pedem menos tempo que questões com quatro ou cinco alternativas.
   const minutosPorItem = concurso.formatoProva.startsWith('Certo') ? 2 : 3;
-  const duracaoMinutosSugerida = Math.max(20, Math.round(escolhidas.length * minutosPorItem));
+  const provaInteira = escolhidas.length === concurso.regrasPontuacao.totalQuestoes;
+  const tempoDoEdital = provaInteira ? minutosDaProva(concurso.edital?.duracao) : null;
+  const duracaoMinutosSugerida = tempoDoEdital ?? Math.max(20, Math.round(escolhidas.length * minutosPorItem));
+  const pesos = pesosDoEdital(concurso, escolhidas, grupos.disciplinaPorQuestao);
+  const pontosMaximos = pesos ? Object.values(pesos).reduce((s, p) => s + p, 0) : escolhidas.length;
 
   return {
     aviso: escolhidas.length < alvo
       ? `Há ${escolhidas.length} de ${alvo} questões com essas condições.`
       : null,
     questoes: questoesDaProva,
+    pesos,
+    pontosMaximos,
+    tempoDoEdital: tempoDoEdital !== null,
     distribuicao,
     titulo: `Simulado ${concurso.sigla} (${escolhidas.length} questões)`,
     resumo:

@@ -51,11 +51,15 @@ import { chaveAluno } from '../utils/studentStorage';
 
 const formatoDoEdital = (concurso: Concurso) =>
   concurso.formatoProva.startsWith('Certo') ? 'CERTO_ERRADO' as const : 'MULTIPLA_ESCOLHA' as const;
+const rotuloDuracao = (min: number) =>
+  min < 60 ? `${min} min` : `${Math.floor(min / 60)}h${min % 60 ? String(min % 60).padStart(2, '0') : ''}`;
+
 const penalidadeDoEdital = ({ regrasPontuacao }: Concurso) =>
   regrasPontuacao.temPenalizacaoErro ? regrasPontuacao.fatorPenalizacao : 0;
 
 interface SimuladoSessionData {
   notaCorte?: number;
+  pesos?: Record<string, number>;
   tituloSimulado: string;
   tempoRestanteSegundos: number;
   tempoTotalSegundos: number;
@@ -134,6 +138,7 @@ export const SimuladoView: React.FC = () => {
   // Estados da Sala de Prova em andamento
   const [simuladoIniciado, setSimuladoIniciado] = useState(false);
   const [notaCorte, setNotaCorte] = useState(0);
+  const [pesos, setPesos] = useState<Record<string, number> | undefined>();
   const entregue = useRef(false);
   const [questoesEmExecucao, setQuestoesEmExecucao] = useState<Questao[]>([]);
   const [tituloSimuladoAtivo, setTituloSimuladoAtivo] = useState<string>('');
@@ -246,11 +251,12 @@ export const SimuladoView: React.FC = () => {
   }, [questoesDisponiveisNoFiltro, idsExcluidosSet, ordemQuestoes, quantidadeMaxima]);
 
   const iniciarSessaoComQuestoes = useCallback(
-    (lista: Questao[], titulo: string, opcoes: { penalidade?: number; minutos?: number; corte?: number } = {}) => {
+    (lista: Questao[], titulo: string, opcoes: { penalidade?: number; minutos?: number; corte?: number; pesos?: Record<string, number> } = {}) => {
       if (lista.length === 0) return;
       entregue.current = false;
       const totalSegundos = (opcoes.minutos ?? duracaoMinutos) * 60;
       setNotaCorte(opcoes.corte ?? calcularCorteProporcional(lista.length, concursoAtivo.regrasPontuacao));
+      setPesos(opcoes.pesos);
       setFiltroGabarito('TODAS');
       setQuestoesEmExecucao(lista);
       setTituloSimuladoAtivo(titulo);
@@ -286,6 +292,7 @@ export const SimuladoView: React.FC = () => {
       totalComErro,
     };
   }, [concursoAtivo, tentativas, todasQuestoes, totalAdaptativo, soDaBanca]);
+  const corteAdaptativo = calcularCorteProporcional(previaAdaptativa.pontosMaximos, concursoAtivo.regrasPontuacao);
   const oficiaisNoSimulado = previaAdaptativa.questoes.filter(
     (q) => q.tipo === 'REAL' && !q.id.startsWith('recorte-')
   ).length;
@@ -295,6 +302,8 @@ export const SimuladoView: React.FC = () => {
     iniciarSessaoComQuestoes(previaAdaptativa.questoes, previaAdaptativa.titulo, {
       minutos: previaAdaptativa.duracaoMinutosSugerida,
       penalidade: previaAdaptativa.fatorPenalidadeSugerido,
+      corte: corteAdaptativo,
+      pesos: previaAdaptativa.pesos,
     });
   };
 
@@ -354,6 +363,7 @@ export const SimuladoView: React.FC = () => {
         if (ehRecente && dados.iniciado && Array.isArray(dados.questoes) && dados.questoes.length > 0) {
           setTituloSimuladoAtivo(dados.tituloSimulado || 'Simulado');
           setQuestoesEmExecucao(dados.questoes);
+          setPesos(dados.pesos);
           setNotaCorte(dados.notaCorte ?? calcularCorteProporcional(dados.questoes.length, concursoAtivo.regrasPontuacao));
           setTempoRestanteSegundos(dados.tempoRestanteSegundos);
           setTempoTotalSegundos(dados.tempoTotalSegundos);
@@ -378,6 +388,7 @@ export const SimuladoView: React.FC = () => {
     if (simuladoIniciado && !finalizado && !entregue.current && questoesEmExecucao.length > 0) {
       const sessao: SimuladoSessionData = {
         notaCorte,
+        pesos,
         tituloSimulado: tituloSimuladoAtivo,
         tempoRestanteSegundos,
         tempoTotalSegundos,
@@ -450,8 +461,8 @@ export const SimuladoView: React.FC = () => {
       temPenalizacaoErro: fatorPenalidadeCustom > 0,
       fatorPenalizacao: fatorPenalidadeCustom,
       notaMinimaAprovacao: notaCorte,
-      pontuacaoMaxima: questoesEmExecucao.length,
-    });
+      pontuacaoMaxima: questoesEmExecucao.reduce((s, q) => s + (pesos?.[q.id] ?? 1), 0),
+    }, pesos);
     registrarResultadoSimulado({
       entradas,
       aprovado: resultado.aprovado,
@@ -584,6 +595,7 @@ export const SimuladoView: React.FC = () => {
   const segundos = tempoRestanteSegundos % 60;
   const questaoAtiva = questoesEmExecucao[indiceAtual];
   const totalQuestoes = questoesEmExecucao.length;
+  const pontos = (q: Questao) => (pesos?.[q.id] ?? 1).toLocaleString('pt-BR');
   const cartaoQuestaoRef = useTopoDaQuestao<HTMLDivElement>(questaoAtiva?.id);
   const cartaoRespostasRef = useRef<HTMLDivElement>(null);
 
@@ -642,8 +654,8 @@ export const SimuladoView: React.FC = () => {
                 </h2>
               </div>
               <p className="text-xs text-slate-600">
-                Na proporção das disciplinas do edital, com as provas oficiais primeiro.
-                {previaAdaptativa.totalComErro > 0
+                {totalAdaptativo === totalDoEdital ? 'Com o número de questões de cada matéria' : 'Na proporção das disciplinas'} do edital e as provas oficiais primeiro.
+                {totalAdaptativo === totalDoEdital ? '' : previaAdaptativa.totalComErro > 0
                   ? ` ${previaAdaptativa.totalComErro === 1 ? 'Uma matéria ganhou' : `${previaAdaptativa.totalComErro} matérias ganharam`} mais itens por causa dos seus erros.`
                   : ' Conforme você responde, as matérias em que mais erra ganham espaço.'}
               </p>
@@ -662,14 +674,34 @@ export const SimuladoView: React.FC = () => {
                     <strong className="font-semibold">
                       {oficiaisNoSimulado} de {previaAdaptativa.questoes.length} questões são de provas oficiais
                     </strong>
-                    {' '}· {previaAdaptativa.duracaoMinutosSugerida} min ·{' '}
+                    {' '}· {rotuloDuracao(previaAdaptativa.duracaoMinutosSugerida)}{previaAdaptativa.tempoDoEdital && ', como no edital'} ·{' '}
                     {previaAdaptativa.fatorPenalidadeSugerido > 0
                       ? `cada erro desconta ${previaAdaptativa.fatorPenalidadeSugerido.toLocaleString('pt-BR')} ponto`
                       : 'erro não desconta ponto'}
-                    {' '}· corte de {calcularCorteProporcional(previaAdaptativa.questoes.length, concursoAtivo.regrasPontuacao)} pontos
+                    {' '}· corte de {corteAdaptativo}{previaAdaptativa.pesos && ` de ${previaAdaptativa.pontosMaximos.toLocaleString('pt-BR')}`} pontos
                   </>
                 )}
               </p>
+              {previaAdaptativa.pesos && !bancoQuestoesCarregando && (
+                <p className="text-xs text-slate-600">
+                  Cada questão vale o peso da matéria no edital.
+                </p>
+              )}
+              {concursoAtivo.edital?.regraMinima && (
+                <p className="text-xs text-slate-600">
+                  Regra do edital: {concursoAtivo.edital.regraMinima.replace(/^./, (l) => l.toLowerCase())}.
+                </p>
+              )}
+              {previaAdaptativa.tempoDoEdital && concursoAtivo.edital?.discursiva && (
+                <p className="text-xs text-slate-600">
+                  O tempo do edital inclui a prova escrita. Reserve uma parte para ela.
+                </p>
+              )}
+              {concursoAtivo.modeloReferencia && (
+                <p className="text-xs text-slate-600">
+                  Sem edital localizado: o número de questões por matéria é um modelo do app.
+                </p>
+              )}
               {previaAdaptativa.aviso && !bancoQuestoesCarregando && (
                 <p role="status" className="text-xs font-semibold text-amber-900">
                   {previaAdaptativa.aviso}
@@ -1866,6 +1898,7 @@ export const SimuladoView: React.FC = () => {
                   respostaUsuario: respostas[q.id] || '',
                   gabaritoOficial: q.gabaritoOficial,
                   foiAnulada: q.foiAnulada,
+                  peso: pesos?.[q.id],
                 })),
                 fatorPenalidadeCustom
               );
@@ -1943,6 +1976,7 @@ export const SimuladoView: React.FC = () => {
                     minutos: tempoTotalSegundos / 60,
                     corte: notaCorte,
                     penalidade: fatorPenalidadeCustom,
+                    pesos,
                   })}
                   className="px-4 py-2 text-xs font-semibold text-slate-900 bg-slate-100 hover:bg-slate-200 rounded-lg transition-colors inline-flex items-center gap-1.5 cursor-pointer"
                 >
@@ -2027,9 +2061,9 @@ export const SimuladoView: React.FC = () => {
                         </div>
 
                         <div>
-                          {q.foiAnulada ? 'Anulada (+1)' : acertou ? (
+                          {q.foiAnulada ? `Anulada (+${pontos(q)})` : acertou ? (
                             <span className="text-emerald-700 font-semibold inline-flex items-center gap-1">
-                              <Check className="w-3.5 h-3.5" /> +1 ponto
+                              <Check className="w-3.5 h-3.5" /> +{pontos(q)} {pontos(q) === '1' ? 'ponto' : 'pontos'}
                             </span>
                           ) : emBranco ? (
                             <span className="text-slate-500 font-medium">

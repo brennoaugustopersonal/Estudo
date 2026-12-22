@@ -393,8 +393,9 @@ function gerarEditaisPoliciaPenal(): Concurso[] {
         cargo: `Policial Penal Estadual (${estado.uf})`,
         banca: estado.bancaPP.nome,
         bancaId: estado.bancaPP.id,
-        linkEdital: estado.linkPM,
-        linkPaginaOficial: estado.linkPM,
+        linkEdital: `https://www.${estado.ufLower}.gov.br`,
+        linkPaginaOficial: `https://www.${estado.ufLower}.gov.br`,
+        modeloReferencia: `Não localizamos edital desta carreira. As matérias, os números e a banca (${estado.bancaPP.nome}) são um modelo do app, montado com o que a Polícia Penal costuma cobrar em outros estados.`,
         escolaridade: 'Nível Médio ou Superior conforme lei estadual',
         formatoProva: estado.formatoPP,
         regrasPontuacao: {
@@ -406,7 +407,7 @@ function gerarEditaisPoliciaPenal(): Concurso[] {
           temDiscursiva: true,
           pesoDiscursiva: 10,
         },
-        resumoBanca: `Referência ${estado.bancaPP.nome} para Polícia Penal de ${estado.nome} (${estado.siglaPP}). Foco em Lei de Execução Penal (LEP), Regras de Mandela/Bangkok, EC nº 104/2019, Direitos Humanos e Direito Penal.`,
+        resumoBanca: `O peso maior costuma ficar em Lei de Execução Penal (LEP), Regras de Mandela/Bangkok, EC nº 104/2019, Direitos Humanos e Direito Penal.`,
         legislacaoPrincipal: [
           'Emenda Constitucional nº 104/2019 (Polícias Penais — Art. 144 §5º-A)',
           'Lei de Execução Penal (Lei nº 7.210/1984 e Pacote Anticrime)',

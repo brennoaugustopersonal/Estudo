@@ -71,11 +71,11 @@ export const CASOS_DISCURSIVOS_MILITARES: ProvaDiscursivaCaso[] = [
   {
     id: 'discursiva-pmpi-01',
     concursoId: 'pmpi-soldado',
-    titulo: 'Redação Dissertativa PMPI (NUCEPE): Desafios do Policiamento Ostensivo, Violência Urbana e Prevenção Social',
+    titulo: 'Redação PMPI: Desafios do Policiamento Ostensivo, Violência Urbana e Prevenção Social',
     contextoCasoPratico:
       'Nas cidades médias e na região metropolitana de Teresina/PI, o crescimento urbano acelerado impõe desafios complexos às forças policiais: criminalidade patrimonial, tráfico de entorpecentes, violência contra a mulher e necessidade de maior integração entre policiamento comunitário, inteligência policial e políticas públicas sociais.',
     perguntaComando:
-      'Redija texto dissertativo-argumentativo (20 a 30 linhas, padrão NUCEPE/UESPI) sobre o tema: "O papel da Polícia Militar na construção de uma segurança pública cidadã no Brasil contemporâneo", contemplando a distinção constitucional entre polícia ostensiva e polícia judiciária e a importância da integração prevista no SUSP (Lei nº 13.675/2018).',
+      'Redija texto dissertativo-argumentativo (20 a 30 linhas) sobre o tema: "O papel da Polícia Militar na construção de uma segurança pública cidadã no Brasil contemporâneo", contemplando a distinção constitucional entre polícia ostensiva e polícia judiciária e a importância da integração prevista no SUSP (Lei nº 13.675/2018).',
     padraoRespostaOficial:
       'Espelho de Resposta PMPI:\n\nA segurança pública, nos termos do art. 144 da CF/88, é dever do Estado e responsabilidade de todos. No modelo brasileiro, cabe às Polícias Militares o policiamento ostensivo e a preservação da ordem pública (prevenção visível e pronta resposta), enquanto às Polícias Civis compete a polícia judiciária e a apuração de infrações penais comuns (investigação). A criação do Sistema Único de Segurança Pública (SUSP — Lei nº 13.675/2018) consolidou a diretriz de integração operacional, compartilhamento de dados de inteligência e padronização estatística entre União, Estados e Municípios.\n\nNo âmbito do Piauí, o estatuto militar (Lei Estadual nº 3.808/1981) dialoga com os princípios constitucionais contemporâneos e deve ser interpretado à luz da ADI 6.595, que invalidou a proibição federal de prisão disciplinar. Para além da repressão qualificada, a segurança cidadã requer policiamento comunitário de proximidade, prevenção primária em parceria com escolas e conselhos locais, qualificação permanente da tropa em direitos humanos e resposta firme e acolhedora a crimes de violência doméstica.',
     criteriosAvaliacao: [
@@ -85,7 +85,7 @@ export const CASOS_DISCURSIVOS_MILITARES: ProvaDiscursivaCaso[] = [
       { criterio: 'Coesão, Gramática e Estrutura Dissertativa', pesoMaximo: 4, descricao: 'Introdução, desenvolvimento e conclusão bem articulados.' },
     ],
     dicasRedacaoBanca: [
-      'A banca NUCEPE exige progressão clara entre parágrafos e boa articulação de conectivos.',
+      'O corretor espera progressão clara entre parágrafos e boa articulação de conectivos.',
       'Evite soluções simplistas baseadas apenas em punição; destaque integração e prevenção.',
     ],
   },

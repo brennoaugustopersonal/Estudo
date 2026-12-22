@@ -41,6 +41,7 @@ export interface ResultadoSimuladoCalculado {
   mensagemCriterio: string;
 }
 
+/** `total` é a soma dos pontos do simulado; sem pesos, é o número de questões. */
 export function calcularCorteProporcional(total: number, regras: Concurso['regrasPontuacao']): number {
   return Math.ceil((total * regras.notaMinimaAprovacao) / regras.pontuacaoMaxima);
 }
@@ -50,10 +51,12 @@ export function avaliarSimulado(
   questoes: Questao[],
   respostas: Record<string, string>,
   temposPorQuestao: Record<string, number>,
-  regras: RegrasPontuacaoSimulado
+  regras: RegrasPontuacaoSimulado,
+  pesos: Record<string, number> = {}
 ) {
   const itens = questoes.map(q => ({
     questaoId: q.id,
+    peso: pesos[q.id],
     respostaUsuario: respostas[q.id]?.trim() || '',
     gabaritoOficial: q.gabaritoOficial,
     foiAnulada: q.foiAnulada,

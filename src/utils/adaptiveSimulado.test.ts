@@ -111,13 +111,17 @@ test('disciplina com 100% de erros recebe estritamente mais questões que discip
     criarTentativa('pen-1', true, '2026-12-10T10:30:00Z'),
   ];
 
-  const pesos = calcularPesosAdaptativos(concurso, tentativas, questoes, 30);
+  const pesos = calcularPesosAdaptativos(concurso, tentativas, questoes, 24);
   const info = pesos.find((p) => p.disciplinaId === 'informatica')!;
   const port = pesos.find((p) => p.disciplinaId === 'lingua-portuguesa')!;
 
   assert.equal(info.taxaErro, 1);
   assert.equal(port.taxaErro, 0);
   assert.ok(info.cotaQuestoes > port.cotaQuestoes, `Esperado info (${info.cotaQuestoes}) > port (${port.cotaQuestoes})`);
+
+  // A prova inteira segue a divisão do edital, mesmo com erros concentrados em uma matéria.
+  const provaInteira = calcularPesosAdaptativos(concurso, tentativas, questoes, 30);
+  assert.deepEqual(provaInteira.map((p) => p.cotaQuestoes), [10, 10, 10]);
 });
 
 test('montarSimuladoAdaptativo prioriza questões erradas, evita duplicatas e respeita o limite', () => {

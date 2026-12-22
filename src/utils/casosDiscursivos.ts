@@ -21,14 +21,13 @@ export interface CasosDaCarreira {
 }
 
 export function casosDaCarreira(concurso: Concurso): CasosDaCarreira {
-  const proprios = CASOS_DISCURSIVOS.filter((c) => c.concursoId === concurso.id);
   const grupos = familias(concurso);
+  const ehProprio = (c: ProvaDiscursivaCaso) => c.concursoId === concurso.id || Boolean(c.para?.some((f) => grupos.includes(f)));
+  const proprios = CASOS_DISCURSIVOS.filter(ehProprio);
   const proximos = CASOS_DISCURSIVOS.filter((c) => {
     const dono = porId.get(c.concursoId);
-    return dono && dono.id !== concurso.id && familias(dono).some((f) => grupos.includes(f));
+    return dono && !ehProprio(c) && familias(dono).some((f) => grupos.includes(f));
   });
-  // Os casos gerais da família vêm antes dos que citam a lei de outro estado.
-  proximos.sort((a, b) => Number(b.id.startsWith('discursiva-geral-')) - Number(a.id.startsWith('discursiva-geral-')));
   return { proprios, proximos };
 }
 

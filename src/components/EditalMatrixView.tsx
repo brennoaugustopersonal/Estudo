@@ -52,6 +52,9 @@ const ROTULO_NIVEL: Record<NivelTopico, string> = {
   DOMINADO: 'Dominado: 80% ou mais de acerto',
 };
 
+/** Sites que guardam o PDF do edital, mas não são do órgão nem da banca. */
+const COPIAS_DE_EDITAL = /qconcursos|cloudfront|direcaoconcursos|jcconcursos|vestibulandoweb|agrobase/;
+
 export const EditalMatrixView: React.FC = () => {
   const {
     concursoAtivo,
@@ -320,6 +323,13 @@ export const EditalMatrixView: React.FC = () => {
               </p>
             </div>
 
+            {concursoAtivo.modeloReferencia && (
+              <div role="note" className="pt-4 border-t border-amber-100 bg-amber-50/70 -mx-5 sm:-mx-6 px-5 sm:px-6 pb-4 text-xs text-amber-900 leading-relaxed dark:bg-amber-400/10 dark:text-[#facc15]">
+                <strong className="font-semibold">Modelo de referência. </strong>
+                {concursoAtivo.modeloReferencia}
+              </div>
+            )}
+
             {concursoAtivo.observacaoEdital && (
               <div className="pt-4 border-t border-amber-100 bg-amber-50/70 -mx-5 sm:-mx-6 px-5 sm:px-6 pb-1 text-xs text-amber-900 leading-relaxed dark:bg-amber-400/10 dark:text-[#facc15]">
                 <strong className="font-semibold">Sobre este edital: </strong>
@@ -405,23 +415,54 @@ export const EditalMatrixView: React.FC = () => {
                     <span className="font-semibold text-slate-900 block leading-snug dark:text-[#e6e6eb]">
                       {concursoAtivo.regrasPontuacao.totalQuestoes} questões ({concursoAtivo.formatoProva})
                     </span>
+                    {concursoAtivo.edital && (
+                      <span className="mt-0.5 block">
+                        {concursoAtivo.regrasPontuacao.pontuacaoMaxima.toLocaleString('pt-BR')} pontos
+                        {concursoAtivo.edital.duracao && ` · ${concursoAtivo.edital.duracao}`}
+                      </span>
+                    )}
                   </div>
+                  {concursoAtivo.edital?.regraMinima && (
+                    <div className="min-w-0">
+                      <span className="text-slate-500 block mb-0.5">Mínimo para passar</span>
+                      <span className="font-semibold text-slate-900 block leading-snug">{concursoAtivo.edital.regraMinima}</span>
+                    </div>
+                  )}
+                  {concursoAtivo.edital?.discursiva && (
+                    <div className="min-w-0">
+                      <span className="text-slate-500 block mb-0.5">Prova escrita</span>
+                      <span className="font-semibold text-slate-900 block leading-snug">{concursoAtivo.edital.discursiva}</span>
+                    </div>
+                  )}
                   <div className="min-w-0">
-                    <span className="text-slate-500 block mb-0.5 dark:text-[#9898a6]">Edital de referência</span>
+                    <span className="text-slate-500 block mb-0.5 dark:text-[#9898a6]">{concursoAtivo.modeloReferencia ? 'Página oficial' : 'Edital de referência'}</span>
                     <a
                       href={concursoAtivo.linkEdital}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="inline-flex items-center gap-1 font-semibold text-orange-700 hover:underline dark:text-[#f97316]"
                     >
-                      {concursoAtivo.anoReferencia ? `${concursoAtivo.banca} (${concursoAtivo.anoReferencia})` : 'Site oficial'} <ExternalLink className="w-3 h-3 shrink-0" />
+                      {concursoAtivo.edital?.documento ?? (concursoAtivo.anoReferencia ? `${concursoAtivo.banca} (${concursoAtivo.anoReferencia})` : 'Site oficial')} <ExternalLink className="w-3 h-3 shrink-0" />
                     </a>
+                    {COPIAS_DE_EDITAL.test(concursoAtivo.linkEdital) && (
+                      <span className="mt-0.5 block">Cópia do edital oficial em outro site.</span>
+                    )}
                   </div>
                 </div>
                 <div className="space-y-1 text-xs text-slate-600">
                   <p>
-                    {concursoAtivo.anoReferencia ? `A referência é o edital de ${concursoAtivo.anoReferencia}.` : 'Banca e conteúdo seguem editais anteriores desta carreira.'} Vagas, salário, pesos e conteúdo mudam a cada concurso: confira o edital do seu no site do órgão.
+                    {concursoAtivo.anoReferencia
+                      ? `A referência é o edital de ${concursoAtivo.anoReferencia}.`
+                      : concursoAtivo.modeloReferencia
+                      ? ''
+                      : 'Banca e conteúdo seguem editais anteriores desta carreira.'}{' '}
+                    Vagas, salário, pesos e conteúdo mudam a cada concurso: confira o edital do seu no site do órgão.
                   </p>
+                  {concursoAtivo.edital?.divisaoEstimada && (
+                    <p>
+                      Divisão por matéria feita pelo app: {concursoAtivo.edital.divisaoEstimada}.
+                    </p>
+                  )}
                   {totalTreino !== concursoAtivo.regrasPontuacao.totalQuestoes && (
                     <p>
                       As disciplinas abaixo somam {totalTreino} questões porque incluem matérias de editais próximos. A prova de referência tem {concursoAtivo.regrasPontuacao.totalQuestoes}.

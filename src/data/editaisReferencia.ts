@@ -56,6 +56,17 @@ const BIO = 'bio-cel bio-gen bio-eco';
 const HIST = 'hist-br geo-brasil';
 const BM = 'cbm-fogo cbm-aph cbm-defciv';
 
+/** CFO da Paraíba: seleção pela nota do ENEM, que tem quatro provas de 45 questões e redação. */
+const QUADRO_ENEM = [
+  'portugues|Linguagens e Códigos|40|1|port-interp port-tipos port-morf port-sint port-pont port-conc port-sem port-lit geo-red',
+  'lingua-estrangeira|Inglês ou Espanhol|5|1|ing-read ing-gram esp',
+  'geohistoria-militar|Ciências Humanas|45|1|hist-br hist-geral hist-cont geo-brasil geo-br geo-mundo soc',
+  `fisica-militar|Física|15|1|${FIS_CHEIA}`,
+  `quimica-militar|Química|15|1|${QUI_CHEIA}`,
+  `biologia|Biologia|15|1|${BIO}`,
+  'matematica-militar|Matemática|45|1|mat-basica rlm-mat rlm-conj rlm-comb mat-fin mat-func mat-geo estat',
+];
+
 const CESPE_120 =
   '+1 por acerto e −1 por erro; mínimo de 10 pontos em Gerais, 21 em Específicos e 36 no total';
 
@@ -615,6 +626,22 @@ export const EDITAIS_REFERENCIA: Record<string, EditalReferencia> = {
       `constitucional|Noções de Direito e Sociologia|25|2|const-5 const-adm const-144 adm-lic penal-lei penal-geral penal-ilic penal-conc penal-vida penal-patr penal-adm ${CPP} ${EXTRAV} mil-cpm cbm-cpm soc etica`,
     ],
   },
+  'cfo-pmpb': {
+    banca: 'INEP (nota do ENEM)', bancaId: 'inep', ano: '2026', edital: 'Edital do CFO PM 2027 (PMPB)',
+    fonteUrl: 'https://arquivos.qconcursos.com/f/concurso-pm-pb-2026-edital-cfo.pdf',
+    formato: 'ME5', pontos: 180, discursiva: 'Redação do ENEM', duracao: 'dois dias de prova', escolaridade: 'Ensino superior completo',
+    divisaoEstimada: 'dentro de cada área do ENEM, que tem 45 questões',
+    quadro: QUADRO_ENEM,
+    observacao: 'Não há prova própria: a classificação sai da média das notas do ENEM 2026, com a redação. A simulação usa a estrutura do ENEM, com 45 questões por área.',
+  },
+  'cfo-cbmpb': {
+    banca: 'INEP (nota do ENEM)', bancaId: 'inep', ano: '2026', edital: 'Edital do CFO BM 2027 (CBMPB), DOE de 18/11/2026',
+    fonteUrl: 'https://jcconcursos.com.br/media/uploads/anexos/concurso-bombeiros-pb-edital-1-2026-cfo-2027.pdf',
+    formato: 'ME5', pontos: 180, discursiva: 'Redação do ENEM', duracao: 'dois dias de prova', escolaridade: 'Ensino superior completo',
+    divisaoEstimada: 'dentro de cada área do ENEM, que tem 45 questões',
+    quadro: QUADRO_ENEM,
+    observacao: 'Não há prova própria: a classificação sai da média simples das cinco notas do ENEM 2026 (Linguagens, Humanas, Natureza, Matemática e Redação). A simulação usa a estrutura do ENEM, com 45 questões por área.',
+  },
   'pmpe-soldado': {
     banca: 'Instituto AOCP', bancaId: 'aocp', ano: '2026', edital: 'Edital PMPE 2026 (Praça)',
     fonteUrl: 'https://www.agrobase.com.br/concursos/wp-content/uploads/sites/4/2026/12/PMPE-Edital.pdf',
@@ -791,6 +818,23 @@ export const EDITAIS_REFERENCIA: Record<string, EditalReferencia> = {
       'aph-incendio|Emergência Pré-Hospitalar|20|2|cbm-aph',
     ],
   },
+  'cfo-cbmdf': {
+    banca: 'IDECAN', bancaId: 'idecan', ano: '2025', edital: 'Edital nº 01/2025, de 15/08/2025 (CFO CBMDF, Combatente)',
+    fonteUrl: 'https://dhg1h5j42swfq.cloudfront.net/2025/08/15182036/edital-bombeiro-df-2025.pdf',
+    formato: 'ME5', pontos: 90, minimo: 45, regraMinima: 'Mínimo de 50% e ao menos 1 ponto por disciplina', discursiva: 'Redação de 50 pontos', duracao: '5h', escolaridade: 'Nível superior em qualquer área', vagas: '23',
+    quadro: [
+      'portugues|Língua Portuguesa|10|1|port-interp port-tipos port-ortog port-morf port-sint port-pont port-gram port-conc port-redof geo-red',
+      'matematica-militar|Matemática|10|1|mat-func mat-geo mat-matriz mat-poli rlm-comb estat',
+      `quimica-militar|Química|10|1|${QUI_CHEIA}`,
+      `fisica-militar|Física|10|1|${FIS_CHEIA}`,
+      'lingua-estrangeira|Língua Inglesa|5|1|ing-read ing-gram',
+      `informatica|Noções de Informática|10|1|${INF}`,
+      'dir-ambiental|Agenda Ambiental|10|1|ambiental',
+      'administracao-geral|Noções de Administração Pública|5|1|admg admg-pes etica',
+      'direito-militar-estadual|Legislação|10|2|mil-estatuto mil-14751 mil-r200 adm-proc adm-lai geo-uf',
+    ],
+    observacao: 'O programa de Matemática inclui cálculo diferencial e integral, equações diferenciais e álgebra linear, que o app ainda não cobre por completo. Use também um livro de cálculo.',
+  },
   'pmgo-soldado': {
     banca: 'Instituto AOCP', bancaId: 'aocp', ano: '2022', edital: 'Edital nº 002/2022 – SEAD/PMGO',
     fonteUrl: 'https://goias.gov.br/administracao/wp-content/uploads/sites/27/2022/04/171122-EdPM002Retificado-61c.pdf',
@@ -898,21 +942,21 @@ export const EDITAIS_REFERENCIA: Record<string, EditalReferencia> = {
     ],
   },
   'cbmmt-soldado': {
-    banca: 'UFMT', bancaId: 'ufmt', ano: '2022', edital: 'Edital nº 006/2022-SEPLAG/SESP/MT',
-    fonteUrl: 'https://cdn.direcaoconcursos.com.br/uploads/2022/01/edital-bombeiros-mt-223-243.pdf',
-    formato: 'ME5', pontos: 82.5,
+    banca: 'UFMT', bancaId: 'ufmt', ano: '2022', edital: 'Prova oficial de Aluno-a-Soldado CBMMT (Edital nº 006/2022)',
+    fonteUrl: 'https://arquivos.qconcursos.com/prova/arquivo_prova/86616/ufmt-2022-cbm-mt-soldado-do-corpo-de-bombeiros-militar-edital-n-006-prova.pdf',
+    formato: 'ME5', pontos: 60, duracao: '4h', divisaoEstimada: 'pela contagem das questões da prova de 2022',
     quadro: [
-      'geohistoria-militar|História e Geografia de Mato Grosso|8|1.25|geo-uf',
-      'portugues|Língua Portuguesa|8|1.25|port-interp port-morf port-sint port-pont port-conc port-reg port-sem',
-      'fisica-militar|Física|6|1.25|fis-mec fis-termo',
-      'matematica-militar|Matemática|8|1.25|rlm-mat rlm-comb mat-func mat-geo mat-matriz estat',
-      `quimica-militar|Química|6|1.25|${QUI_CHEIA}`,
-      'sociologia|Ética e Filosofia|2|1.25|etica soc',
-      'direito-militar-estadual|Legislação de Interesse Bombeiro Militar|4|1.75|cbm-cpm cbm-leg-14751',
-      'constitucional|Legislação Básica|4|1.75|const-5 const-nac const-adm const-144 adm-atos adm-pod adm-improb adm-resp penal-lei penal-ilic penal-adm leg-abuso leg-jecrim mil-cpm mil-cppm',
-      'administracao-geral|Relações Interpessoais e Gestão Pública|10|1.5|relint admg',
-      'informatica|Informática|2|1.5|inf-so inf-off inf-net inf-seg inf-hw',
-      'direito-militar-estadual-2|História e Organização do CBMMT|2|1.5|cbm-org-mt',
+      'geohistoria-militar|História e Geografia de Mato Grosso|10|1|geo-uf',
+      'portugues|Língua Portuguesa|10|1|port-interp port-morf port-sint port-pont port-conc port-reg port-sem',
+      'fisica-militar|Física|7|1|fis-mec fis-termo',
+      'matematica-militar|Matemática|10|1|rlm-mat rlm-comb mat-func mat-geo mat-matriz estat',
+      `quimica-militar|Química|7|1|${QUI_CHEIA}`,
+      'sociologia|Ética e Filosofia|3|1|etica soc',
+      'direito-militar-estadual|Legislação de Interesse Bombeiro Militar|2|1|cbm-cpm cbm-leg-14751',
+      'constitucional|Legislação Básica|2|1|const-5 const-nac const-adm const-144 adm-atos adm-pod adm-improb adm-resp penal-lei penal-ilic penal-adm leg-abuso leg-jecrim mil-cpm mil-cppm',
+      'administracao-geral|Relações Interpessoais e Gestão Pública|5|1|relint admg',
+      'informatica|Informática|2|1|inf-so inf-off inf-net inf-seg inf-hw',
+      'direito-militar-estadual-2|História e Organização do CBMMT|2|1|cbm-org-mt',
     ],
   },
   'cfo-pmmt': {
@@ -933,19 +977,21 @@ export const EDITAIS_REFERENCIA: Record<string, EditalReferencia> = {
     ],
   },
   'cfo-cbmmt': {
-    banca: 'UFMT', bancaId: 'ufmt', ano: '2022', edital: 'Prova oficial de Aluno-a-Oficial CBMMT (Edital nº 007/2022)',
-    fonteUrl: 'https://arquivos.qconcursos.com/prova/arquivo_prova/86617/ufmt-2022-cbm-mt-aspirante-do-corpo-de-bombeiros-militar-edital-n-007-prova.pdf',
-    formato: 'ME5', pontos: 60, minimo: 30, regraMinima: 'Mínimo de 50%', discursiva: 'Redação',
+    banca: 'UFMT', bancaId: 'ufmt', ano: '2022', edital: 'Edital nº 007/2022-SEPLAG/SESP/MT (Aluno-a-Oficial)',
+    fonteUrl: 'https://cdn.direcaoconcursos.com.br/uploads/2022/01/edital-bombeiros-mt-223-243.pdf',
+    formato: 'ME5', pontos: 82.5, minimo: 41.25, regraMinima: 'Mínimo de 50% na objetiva', discursiva: 'Redação', duracao: '4h30', escolaridade: 'Bacharelado em Direito',
     quadro: [
-      'geohistoria-militar|História e Geografia de Mato Grosso|8|1|geo-uf',
-      'portugues|Língua Portuguesa|8|1|port-interp port-morf port-sint port-pont port-conc port-reg port-sem geo-red',
-      `fisica-militar|Física|7|1|${FIS}`,
-      'matematica-militar|Matemática|7|1|rlm-mat rlm-comb mat-func mat-geo mat-matriz estat',
-      `quimica-militar|Química|6|1|${QUI_CHEIA}`,
-      'sociologia|Ética e Filosofia|2|1|etica soc',
-      'direito-militar-estadual|Legislação de Interesse Bombeiro Militar|6|1|mil-estatuto mil-14751',
-      'constitucional|Legislação Básica|4|1|const-5 const-nac const-adm const-144 adm-atos adm-pod adm-improb adm-resp penal-lei penal-ilic mil-cpm mil-cppm',
-      'administracao-geral|Relações Interpessoais e Gestão Pública|12|1|relint admg admg-pes',
+      'geohistoria-militar|História e Geografia de Mato Grosso|8|1.25|geo-uf',
+      'portugues|Língua Portuguesa|8|1.25|port-interp port-tipos port-ortog port-morf port-sint port-pont port-conc port-reg port-sem geo-red',
+      `fisica-militar|Física|6|1.25|${FIS_CHEIA}`,
+      'matematica-militar|Matemática|8|1.25|rlm-mat rlm-comb mat-func mat-geo mat-matriz estat',
+      `quimica-militar|Química|6|1.25|${QUI_CHEIA}`,
+      'sociologia|Ética e Filosofia|2|1.25|etica soc',
+      'direito-militar-estadual|Legislação de Interesse Bombeiro Militar|4|1.75|mil-estatuto mil-14751',
+      'constitucional|Legislação Básica|4|1.75|const-5 const-nac const-adm const-144 adm-atos adm-pod adm-improb adm-resp penal-lei penal-ilic penal-adm leg-abuso leg-jecrim mil-cpm mil-cppm',
+      'administracao-geral|Relações Interpessoais e Gestão Pública|10|1.5|relint admg admg-pes',
+      'informatica|Informática|2|1.5|inf-so inf-off inf-net inf-seg inf-hw',
+      'direito-militar-estadual-2|História e Organização do CBMMT|2|1.5|cbm-org-mt',
     ],
   },
 

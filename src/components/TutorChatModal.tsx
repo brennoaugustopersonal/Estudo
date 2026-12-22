@@ -58,7 +58,7 @@ function obterSugestoesPorCarreira(concurso: Concurso): string[] {
       'Como funciona o preenchimento do AIT segundo o MBFT (Res. CONTRAN 985/22)?',
     ];
   }
-  if (concurso.categoria === 'CBM' || concursoId === 'cbmma-soldado') {
+  if (concurso.categoria === 'CBM' || concurso.subcategoria?.includes('Bombeiro')) {
     return [
       'Qual a diferença entre classes de incêndio A, B, C, D e K e seus extintores?',
       'Explique passo a passo o protocolo XABCDE do trauma no APH.',
@@ -74,15 +74,7 @@ function obterSugestoesPorCarreira(concurso: Concurso): string[] {
       'Como a EC nº 104/2019 integrou as Polícias Penais ao Art. 144 da CF/88?',
     ];
   }
-  if (
-    concurso.categoria === 'PM' ||
-    concurso.categoria === 'CFO' ||
-    concursoId === 'pmma-soldado' ||
-    concursoId === 'cfo-pmma' ||
-    concursoId === 'pmto-soldado' ||
-    concursoId === 'pmpi-soldado' ||
-    concursoId === 'pmce-soldado'
-  ) {
+  if (concurso.categoria === 'PM' || concurso.categoria === 'CFO') {
     return [
       'Quais são os principais pontos da Lei Orgânica Nacional 14.751/2023?',
       'Qual a diferença entre crime militar próprio e impróprio (Art. 9º CPM)?',

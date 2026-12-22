@@ -53,7 +53,8 @@ export type BancaId =
   | 'comperve'
   | 'ufmt'
   | 'cbmerj'
-  | 'idib';
+  | 'idib'
+  | 'inep';
 
 export type ConcursoId =
   | 'pcma-investigador'

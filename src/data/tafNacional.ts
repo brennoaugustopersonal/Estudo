@@ -13,7 +13,7 @@ function exerciciosBasePolicial(prefixo: string, comNatacao: boolean): Exercicio
       maximoMasculino: 10,
       minimoFeminino: 12,
       maximoFeminino: 30,
-      observacaoEdital: 'Referência de edital anterior: pegada pronada sem impulso das pernas; confira o edital vigente.',
+      observacaoEdital: 'Pegada pronada, sem impulso das pernas.',
     },
     {
       id: `${prefixo}-abdominal`,
@@ -64,7 +64,7 @@ function exerciciosBasePolicial(prefixo: string, comNatacao: boolean): Exercicio
       maximoMasculino: 35,
       minimoFeminino: 60,
       maximoFeminino: 42,
-      observacaoEdital: 'Exigida frequentemente em CBMs, CFO-CBMs, CFN e PF. Proibido apoiar-se nas raias ou fundo.',
+      observacaoEdital: 'Comum em concursos de bombeiro. Proibido apoiar-se nas raias ou fundo.',
     });
   }
 
@@ -75,7 +75,7 @@ function tabelaEspecificaFFAA(concursoId: string): TabelaTAFCarreira | null {
   if (concursoId === 'esa-sargento') {
     return {
       concursoId: 'esa-sargento',
-      tituloEdital: 'EAF / TAF Referência — ESA (Exército Brasileiro)',
+      tituloEdital: 'EAF / TAF de referência — ESA (Exército Brasileiro)',
       resumoBanca: 'Exército Brasileiro (DECEx) · Índices referenciais eliminatórios; confira sempre o Manual do Candidato vigente.',
       exercicios: [
         { id: 'esa-corrida', nome: 'Corrida de 12 Minutos', unidade: 'METROS', unidadeLabel: 'metros', menorMelhor: false, minimoMasculino: 2450, maximoMasculino: 2900, minimoFeminino: 2100, maximoFeminino: 2500, observacaoEdital: 'Referência histórica para aprovação no EAF da ESA.' },
@@ -88,7 +88,7 @@ function tabelaEspecificaFFAA(concursoId: string): TabelaTAFCarreira | null {
   if (concursoId === 'espcex-cadete') {
     return {
       concursoId: 'espcex-cadete',
-      tituloEdital: 'EAF / TAF Referência — EsPCEx (Cadete / AMAN)',
+      tituloEdital: 'EAF / TAF de referência — EsPCEx (Cadete / AMAN)',
       resumoBanca: 'Exército Brasileiro · Exigência física elevada em dois dias de avaliação.',
       exercicios: [
         { id: 'espcex-corrida', nome: 'Corrida de 12 Minutos', unidade: 'METROS', unidadeLabel: 'metros', menorMelhor: false, minimoMasculino: 2450, maximoMasculino: 3000, minimoFeminino: 2100, maximoFeminino: 2600, observacaoEdital: 'Referência de edital anterior EsPCEx.' },
@@ -113,7 +113,7 @@ function tabelaEspecificaFFAA(concursoId: string): TabelaTAFCarreira | null {
   if (concursoId === 'cfn-fuzileiro') {
     return {
       concursoId: 'cfn-fuzileiro',
-      tituloEdital: 'TAF Referência — CFN (Soldado Fuzileiro Naval / Marinha)',
+      tituloEdital: 'TAF de referência — CFN (Soldado Fuzileiro Naval / Marinha)',
       resumoBanca: 'Marinha do Brasil (CPESPM) · Inclui Natação 50m e Corrida 3.200m (referência).',
       exercicios: [
         { id: 'cfn-natacao', nome: 'Natação 50 Metros (qualquer estilo)', unidade: 'SEGUNDOS', unidadeLabel: 'segundos (menor é melhor)', menorMelhor: true, minimoMasculino: 90, maximoMasculino: 50, minimoFeminino: 105, maximoFeminino: 60, observacaoEdital: 'Referência histórica: 50m em até 1m30s (M) sem apoio.' },
@@ -126,7 +126,7 @@ function tabelaEspecificaFFAA(concursoId: string): TabelaTAFCarreira | null {
   if (concursoId === 'prf-policial') {
     return {
       concursoId: 'prf-policial',
-      tituloEdital: 'TAF Referência — Polícia Rodoviária Federal (PRF)',
+      tituloEdital: 'TAF de referência — Polícia Rodoviária Federal (PRF)',
       resumoBanca: 'CEBRASPE · Barra fixa, Shuttle Run, Impulsão horizontal, Flexão abdominal e Corrida 12 min.',
       exercicios: [
         { id: 'prf-barra', nome: 'Barra Fixa (M: reps / F: isometria seg)', unidade: 'REPETICOES', unidadeLabel: 'reps / seg', menorMelhor: false, minimoMasculino: 3, maximoMasculino: 12, minimoFeminino: 12, maximoFeminino: 32, observacaoEdital: 'Mínimo para aprovação na PRF (ref. edital 2021).' },
@@ -159,8 +159,8 @@ export function completarTabelasTAFNacionais(existentes: TabelaTAFCarreira[]): T
     const ehBombeiro = c.categoria === 'CBM' || c.subcategoria?.includes('Bombeiro');
     novas.push({
       concursoId: c.id,
-      tituloEdital: `TAF Referência — ${c.sigla} (${c.cargo})`,
-      resumoBanca: `${c.banca} · Valores de referência baseados em editais anteriores de ${c.uf || 'âmbito nacional'}. Confira sempre o edital vigente.${ehBombeiro ? ' Inclui Natação 50m (padrão CBM).' : ''}`,
+      tituloEdital: `TAF de referência — ${c.sigla} (${c.cargo})`,
+      resumoBanca: ehBombeiro ? 'Inclui natação de 50 m, comum nos concursos de bombeiro.' : '',
       exercicios: exerciciosBasePolicial(c.id, Boolean(ehBombeiro)),
     });
   }

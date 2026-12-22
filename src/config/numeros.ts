@@ -5,11 +5,11 @@
  */
 export const ACERVO = {
   questoesOficiais: 6424,
-  questoesTreino: 5285,
+  questoesTreino: 5559,
   provasOficiais: 85,
   aulas: 311,
   leisIntegrais: 49,
-  discursivas: 61,
+  discursivas: 70,
   flashcards: 1881,
   carreiras: 151,
 } as const;

@@ -1,5 +1,7 @@
 import type { ConcursoId, Questao } from '../types';
 import { TODAS_POLICIAS } from '../utils/questionEngineHelpers';
+import { carreirasPorAula } from '../utils/vinculoMilitar';
+import { CONCURSOS_DATA } from './concursos';
 import { PLANALTO, questoesDaBateria, type BateriaDeAula } from './baterias';
 
 interface Bateria extends BateriaDeAula {
@@ -851,4 +853,6 @@ const BATERIAS: Bateria[] = [
   },
 ];
 
-export const QUESTOES_POR_AULA: Questao[] = BATERIAS.flatMap((b) => questoesDaBateria(b, b.titulo, b.carreiras));
+const civis = carreirasPorAula(CONCURSOS_DATA);
+
+export const QUESTOES_POR_AULA: Questao[] = BATERIAS.flatMap((b) => questoesDaBateria(b, b.titulo, [...new Set([...b.carreiras, ...civis(b.aula)])]));
