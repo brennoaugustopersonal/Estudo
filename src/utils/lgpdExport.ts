@@ -71,6 +71,7 @@ export function montarPayloadLgpd(params: {
       ...historicoEstudos,
       anotacoesTeoria: ler('notas'),
       flashcards: ler('flashcards'),
+      rascunhosDiscursivas: ler('rascunhos'),
       carreirasFavoritas: ler('carreiras'),
       sessaoSimulado: ler('simulado'),
     },

@@ -982,7 +982,7 @@ export const TEORIA_MODULOS_TOCANTINS: ModuloDisciplinaTeoria[] = [
           {
             titulo: '2. Lei de Drogas (Lei nº 11.343/2006) & Entendimentos STF/STJ',
             conteudo:
-              'O art. 28 (porte para consumo pessoal) não prevê pena privativa de liberdade — apenas advertência, prestação de serviços e medida educativa (prazo prescricional de 2 anos!). Atenção à decisão do STF (RE 635.659, 2024) quanto à descriminalização administrativa do porte de maconha para uso pessoal (critério presuntivo de até 40g ou 6 plantas-fêmea, mantendo natureza de ilícito extrapenal!). Já o tráfico privilegiado (art. 33, §4º — réu primário, bons antecedentes, não dedicado a atividades criminosas nem integrante de ORCRIM) reduz a pena de 1/6 a 2/3 e NÃO é equiparado a hediondo (Súmula Vinculante / Pacote Anticrime).',
+              'O art. 28 (porte para consumo pessoal) não prevê pena privativa de liberdade — apenas advertência, prestação de serviços e medida educativa (prazo prescricional de 2 anos!). Atenção à decisão do STF (RE 635.659, 2024) sobre o porte de maconha para uso pessoal (critério presuntivo de até 40g ou 6 plantas-fêmea, mantendo natureza de ilícito extrapenal!). Já o tráfico privilegiado (art. 33, §4º — réu primário, bons antecedentes, não dedicado a atividades criminosas nem integrante de ORCRIM) reduz a pena de 1/6 a 2/3 e NÃO é equiparado a hediondo (art. 112, § 5º, da LEP, incluído pelo Pacote Anticrime; antes, o STF já decidia assim no HC 118.533).',
             pontosChave: [
               'Tráfico privilegiado (art. 33 §4º) NÃO é crime hediondo nem equiparado!',
               'Art. 28 da Lei de Drogas prescreve em 2 anos (regra especial do art. 30).',

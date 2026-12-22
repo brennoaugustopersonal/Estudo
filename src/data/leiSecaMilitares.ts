@@ -108,14 +108,9 @@ export const DIPLOMAS_LEI_SECA_MILITARES: DiplomaLegal[] = [
           'Texto histórico: a Lei nº 13.967/2019 previa Código de Ética e Disciplina e vedava medidas privativas ou restritivas de liberdade como sanção disciplinar para PMs e CBMs. O STF julgou procedente a ADI 6.595 e declarou a lei inconstitucional por vícios formais e materiais. A punição concreta exige base legal e respeito ao devido processo legal.',
         grifos: [
           {
-            trecho: 'Texto histórico',
-            tipo: 'PEGADINHA',
-            nota: 'A vedação federal foi invalidada. Confira a legislação vigente do ente e da corporação.',
-          },
-          {
             trecho: 'procedente a ADI 6.595',
             tipo: 'PEGADINHA',
-            nota: 'Na ADI 6.595, o STF declarou a Lei nº 13.967/2019 inconstitucional por vícios formais e materiais.',
+            nota: 'Na ADI 6.595, o STF declarou a Lei nº 13.967/2019 inconstitucional por vícios formais e materiais. Confira a legislação vigente do ente e da corporação.',
           },
         ],
         lacunas: ['Código de Ética e Disciplina', 'ADI 6.595', 'inconstitucional'],

@@ -696,7 +696,17 @@ export const EditalMatrixView: React.FC = () => {
                                       </button>
                                     ))}
 
-                                    {botaoTreino(topico.id, topico.nome, links.questoesDisciplinaId, links.teoriaTopicoId)}
+                                    {links.teoriaModuloId === 'redacao-oficial-discursiva' && /discursiva|estudo de caso|dissertati/i.test(topico.nome) ? (
+                                      <button
+                                        type="button"
+                                        onClick={() => setAbaAtiva('discursiva')}
+                                        className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg border text-xs font-semibold cursor-pointer"
+                                      >
+                                        Treinar discursivas
+                                      </button>
+                                    ) : (
+                                      botaoTreino(topico.id, topico.nome, links.questoesDisciplinaId, links.teoriaTopicoId)
+                                    )}
 
                                     {links.temAulaEspecial && (
                                       <button

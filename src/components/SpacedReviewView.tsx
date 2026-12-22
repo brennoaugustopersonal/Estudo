@@ -20,6 +20,8 @@ export const SpacedReviewView: React.FC = () => {
   const { itensRevisao, todasQuestoes, registrarTentativa, setAbaAtiva, tentativas, bancoQuestoesCarregando } = useApp();
   const [treino, setTreino] = useState<number | null>(null);
   const [feitas, setFeitas] = useState(0);
+  // O erro é gravado na hora e tira a questão da fila; ela fica na tela até o aluno continuar.
+  const [errada, setErrada] = useState<(typeof itensRevisao)[number] | null>(null);
 
   const hoje = obterDataChaveLocal();
   const ordenados = useMemo(
@@ -32,12 +34,15 @@ export const SpacedReviewView: React.FC = () => {
   const treinando = !pendentes.length && treino !== null;
   const fila = treinando ? ordenados : pendentes;
   const disponiveis = revisoesDisponiveis(fila, banco);
-  const item = disponiveis[treinando ? treino : 0];
+  const item = errada ?? disponiveis[treinando ? treino : 0];
   const questao = item && (banco.get(item.questaoId) ?? buscarQuestaoCaderno(item.questaoId));
   const foraDoBanco = fila.length - disponiveis.length;
 
   const registrar = (alvo: Questao, dada: RespostaDada, confianca: 'BAIXA' | 'MEDIA' | 'ALTA') => {
     registrarTentativa(alvo, dada.letra, dada.segundos, confianca, dada.acertou ? undefined : 'ESQUECIMENTO');
+  };
+  const continuar = () => {
+    setErrada(null);
     setFeitas((n) => n + 1);
     window.scrollTo({ top: 0 });
   };
@@ -73,7 +78,7 @@ export const SpacedReviewView: React.FC = () => {
         <section className="bg-white border border-slate-200 rounded-xl p-4 sm:p-6 max-w-3xl space-y-4">
           <div className="space-y-2">
             <p className="text-sm text-slate-600">
-              {treinando ? `Treino ${treino! + 1} de ${disponiveis.length}` : `${disponiveis.length} para hoje`} · {questao.disciplinaNome} ·{' '}
+              {treinando ? `Treino ${treino! + 1} de ${disponiveis.length}` : errada ? `Mais ${disponiveis.length} para hoje` : `${disponiveis.length} para hoje`} · {questao.disciplinaNome} ·{' '}
               {questao.topicoNome}
             </p>
             <ProcedenciaQuestao questao={questao} />
@@ -82,6 +87,11 @@ export const SpacedReviewView: React.FC = () => {
             key={`${item.questaoId}-${feitas}-${treino}`}
             questao={questao}
             tipoErro={tentativas.find((t) => t.questaoId === questao.id)?.tipoErro}
+            onResponder={(dada) => {
+              if (treinando || dada.acertou) return;
+              setErrada(item);
+              registrar(questao, dada, 'BAIXA');
+            }}
           >
             {(dada) => (
               <div className="border-t border-slate-200 pt-4 space-y-3">
@@ -94,20 +104,24 @@ export const SpacedReviewView: React.FC = () => {
                     <p className="text-sm font-semibold text-slate-900">Como foi lembrar?</p>
                     <div className="flex flex-wrap gap-2">
                       {GRAUS.map((g) => (
-                        <button key={g.confianca} type="button" onClick={() => registrar(questao, dada, g.confianca)} className={SECUNDARIO}>
+                        <button key={g.confianca} type="button" onClick={() => {
+                            registrar(questao, dada, g.confianca);
+                            continuar();
+                          }}
+                          className={SECUNDARIO}
+                        >
                           {g.rotulo}
                         </button>
                       ))}
                     </div>
                   </>
                 ) : (
-                  <button
-                    type="button"
-                    onClick={() => registrar(questao, dada, 'BAIXA')}
-                    className={`${BOTAO} text-white bg-orange-600 hover:bg-orange-700`}
-                  >
-                    Rever amanhã e continuar
-                  </button>
+                  <>
+                    <p className="text-sm text-slate-700">Anotado: ela volta amanhã e já está no caderno de erros.</p>
+                    <button type="button" onClick={continuar} className={`${BOTAO} text-white bg-orange-600 hover:bg-orange-700`}>
+                      Continuar
+                    </button>
+                  </>
                 )}
               </div>
             )}
