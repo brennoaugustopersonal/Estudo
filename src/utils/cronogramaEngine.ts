@@ -274,7 +274,7 @@ export function gerarCronogramaSemanalAdaptativo(params: {
       }
     } else {
       // Reserve o treino antes de repartir o saldo entre os blocos de estudo.
-      const minTAF = config.incluirTAF && idxDia % 2 === 0 ? 30 : 0;
+      const minTAF = config.incluirTAF && !concurso.semTaf && idxDia % 2 === 0 ? 30 : 0;
       const saldo = minutosRestantes - minTAF;
       let minLei = Math.min(35, Math.max(20, Math.round(saldo * 0.25)));
       let minTeoria = Math.max(25, Math.round((saldo - minLei) * 0.45));

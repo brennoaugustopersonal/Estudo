@@ -1,4 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react';
+import { AvisoSituacao } from './AvisoSituacao';
 import { useApp } from '../context/AppContext';
 import { resolverPerfilBanca } from '../data/bancasPerfil';
 import {
@@ -322,6 +323,8 @@ export const EditalMatrixView: React.FC = () => {
                 Aula concluída, 5 questões do assunto e artigos lidos marcam os itens sozinhos. O que você estudou fora do app, marque à mão.
               </p>
             </div>
+
+            <AvisoSituacao situacao={concursoAtivo.situacao} className="-mx-5 sm:-mx-6 px-5 sm:px-6 py-4 border-t" />
 
             {concursoAtivo.modeloReferencia && (
               <div role="note" className="pt-4 border-t border-amber-100 bg-amber-50/70 -mx-5 sm:-mx-6 px-5 sm:px-6 pb-4 text-xs text-amber-900 leading-relaxed dark:bg-amber-400/10 dark:text-[#facc15]">

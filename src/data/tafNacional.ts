@@ -148,7 +148,7 @@ export function completarTabelasTAFNacionais(existentes: TabelaTAFCarreira[]): T
   const novas: TabelaTAFCarreira[] = [];
 
   for (const c of CONCURSOS_DATA) {
-    if (idsExistentes.has(c.id)) continue;
+    if (c.semTaf || idsExistentes.has(c.id)) continue;
 
     const esp = tabelaEspecificaFFAA(c.id);
     if (esp) {

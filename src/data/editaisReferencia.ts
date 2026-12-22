@@ -22,6 +22,8 @@ export interface EditalReferencia {
   escolaridade?: string;
   vagas?: string;
   quadro: string[];
+  /** Cada prova vale de 0 a 10 e a nota é a média pelos pesos; provas são as linhas de mesmo peso. */
+  mediaPonderada?: boolean;
   /** O documento não divide as questões por disciplina: a divisão é estimativa do app. */
   divisaoEstimada?: string;
   observacao?: string;

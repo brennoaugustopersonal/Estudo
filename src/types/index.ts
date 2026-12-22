@@ -20,6 +20,8 @@ export type CategoriaCarreira =
   | 'FORCAS_ARMADAS'
   | 'PF_PRF'
   | 'POLICIA_PENAL'
+  | 'GOVERNO_MA'
+  | 'IMPERATRIZ'
   | 'OUTRAS';
 
 export type BancaId =
@@ -83,7 +85,9 @@ export type ConcursoId =
   | `cbm${UFSiglaLower}-soldado`
   | `cfo-pm${UFSiglaLower}`
   | `cfo-cbm${UFSiglaLower}`
-  | `pp-${UFSiglaLower}`;
+  | `pp-${UFSiglaLower}`
+  | `ma-${string}`
+  | `itz-${string}`;
 
 export interface Concurso {
   id: ConcursoId;
@@ -123,6 +127,15 @@ export interface Concurso {
   subcategoria?: string;
   destaque?: boolean;
   observacaoEdital?: string;
+  /** Situação do concurso que muda a decisão do candidato: suspenso, já realizado ou sem edital. */
+  situacao?: {
+    rotulo: string;
+    texto: string;
+    fonteNome?: string;
+    fonteUrl?: string;
+  };
+  /** O concurso não tem teste físico: o app não mostra TAF. */
+  semTaf?: boolean;
   /** Aviso mostrado quando a carreira não tem edital localizado e usa matérias de carreiras iguais. */
   modeloReferencia?: string;
   /** Regras do edital de referência que não cabem nos números de `regrasPontuacao`. */
@@ -140,6 +153,8 @@ export interface DisciplinaEdital {
   id: string;
   nome: string;
   peso: number;
+  /** Pontos de uma questão quando a nota é a média das provas, e não a soma de peso por questão. */
+  valorQuestao?: number;
   questoesQtd: number;
   topicos: TopicoEdital[];
 }

@@ -223,12 +223,9 @@ export const PerformanceDashboard: React.FC = () => {
       Icone: PenTool,
       abrir: () => setAbaAtiva('discursiva'),
     },
-    {
-      rotulo: 'TAF',
-      detalhe: `${percentualTAF}% das marcas mínimas`,
-      Icone: CalendarClock,
-      abrir: () => setAbaAtiva('cronograma'),
-    },
+    concursoAtivo.semTaf
+      ? { rotulo: 'Cronograma', detalhe: 'O que estudar em cada dia', Icone: CalendarClock, abrir: () => setAbaAtiva('cronograma') }
+      : { rotulo: 'TAF', detalhe: `${percentualTAF}% das marcas mínimas`, Icone: CalendarClock, abrir: () => setAbaAtiva('cronograma') },
   ];
 
   return (

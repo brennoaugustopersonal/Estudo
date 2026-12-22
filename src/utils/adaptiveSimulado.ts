@@ -260,7 +260,7 @@ export function minutosDaProva(duracao?: string): number | null {
 /** Pontos de cada questão quando o edital dá pesos diferentes às matérias. */
 function pesosDoEdital(concurso: Concurso, questoes: Questao[], disciplinaPorQuestao: Map<string, string>) {
   if (!concurso.edital || concurso.disciplinas.every((d) => d.peso === 1)) return undefined;
-  const peso = new Map(concurso.disciplinas.map((d) => [d.id, d.peso]));
+  const peso = new Map(concurso.disciplinas.map((d) => [d.id, d.valorQuestao ?? d.peso]));
   return Object.fromEntries(questoes.map((q) => [q.id, peso.get(disciplinaPorQuestao.get(q.id)!)!]));
 }
 

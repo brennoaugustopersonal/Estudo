@@ -35,9 +35,11 @@ export interface PlanoSemanaTAF {
 }
 
 export function obterTabelaTAF(concursoId: ConcursoId): TabelaTAFCarreira {
-  const tabela = TABELAS_TAF_CARREIRAS.find(t => t.concursoId === concursoId);
-  if (!tabela) throw new Error('Carreira sem tabela de treino TAF.');
-  return tabela;
+  return (
+    TABELAS_TAF_CARREIRAS.find(t => t.concursoId === concursoId) ??
+    // Cargo administrativo não tem teste físico (Concurso.semTaf).
+    { concursoId, tituloEdital: '', resumoBanca: '', exercicios: [] }
+  );
 }
 
 /** Exercícios com esse ID na tabela atual e na antiga: o histórico não perde marcas quando o edital muda. */

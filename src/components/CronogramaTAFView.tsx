@@ -36,7 +36,8 @@ export const CronogramaTAFView: React.FC = () => {
     removerTesteTAF,
   } = useApp();
 
-  const [subAba, setSubAba] = useState<'CRONOGRAMA' | 'TAF'>('CRONOGRAMA');
+  const [abaEscolhida, setSubAba] = useState<'CRONOGRAMA' | 'TAF'>('CRONOGRAMA');
+  const subAba = concursoAtivo.semTaf ? 'CRONOGRAMA' : abaEscolhida;
   const hoje = hojeEmBrasilia();
   const hojeIso = formatarDataIsoLocal(hoje);
   const [diaSelecionado, setDiaSelecionado] = useState<number>(
@@ -130,7 +131,7 @@ export const CronogramaTAFView: React.FC = () => {
             )}
           </div>
           <h1 className="text-2xl font-bold tracking-tight text-slate-900 dark:text-[#e6e6eb]">
-            Cronograma e TAF
+            {concursoAtivo.semTaf ? 'Cronograma' : 'Cronograma e TAF'}
           </h1>
         </div>
 
@@ -154,7 +155,7 @@ export const CronogramaTAFView: React.FC = () => {
             <CalendarDays className="w-3.5 h-3.5" />
             <span>Cronograma</span>
           </button>
-          <button
+          {!concursoAtivo.semTaf && <button
             type="button"
             role="tab"
             aria-selected={subAba === 'TAF'}
@@ -167,7 +168,7 @@ export const CronogramaTAFView: React.FC = () => {
           >
             <Dumbbell className="w-3.5 h-3.5" />
             <span>TAF ({avaliacaoTAF.totalAptos}/{avaliacaoTAF.totalExercicios} aptos)</span>
-          </button>
+          </button>}
         </div>
       </div>
 
@@ -253,7 +254,7 @@ export const CronogramaTAFView: React.FC = () => {
                   />
                   <span>Incluir Discursiva semanal</span>
                 </label>
-                <label className="flex items-center gap-2 cursor-pointer text-slate-700 font-medium dark:text-[#cfcfd8]">
+                {!concursoAtivo.semTaf && <label className="flex items-center gap-2 cursor-pointer text-slate-700 font-medium dark:text-[#cfcfd8]">
                   <input
                     type="checkbox"
                     checked={estadoCronograma.config.incluirTAF}
@@ -261,7 +262,7 @@ export const CronogramaTAFView: React.FC = () => {
                     className="rounded border-slate-300 text-slate-900 dark:border-[#23232c] dark:text-[#e6e6eb]"
                   />
                   <span>Incluir sessões de TAF (até 3 por semana)</span>
-                </label>
+                </label>}
               </div>
             </div>
           </div>

@@ -113,7 +113,7 @@ const lista = (itens: string[]) => (itens.length < 2 ? itens.join('') : `${itens
 
 /** Resumo tirado dos próprios números do quadro: quais matérias decidem a nota. */
 function resumoDoQuadro(disciplinas: DisciplinaEdital[], formato: EditalReferencia['formato'], discursiva?: string): string {
-  const pontos = (d: DisciplinaEdital) => d.questoesQtd * d.peso;
+  const pontos = (d: DisciplinaEdital) => d.questoesQtd * (d.valorQuestao ?? d.peso);
   const total = disciplinas.reduce((s, d) => s + pontos(d), 0);
   const maiores = [...disciplinas].sort((a, b) => pontos(b) - pontos(a)).slice(0, 3);
   const fatia = Math.round((maiores.reduce((s, d) => s + pontos(d), 0) / total) * 100);
@@ -124,15 +124,24 @@ function resumoDoQuadro(disciplinas: DisciplinaEdital[], formato: EditalReferenc
   return partes.filter(Boolean).join(' ');
 }
 
-type Identidade = Pick<
+export type Identidade = Pick<
   Concurso,
-  'nome' | 'sigla' | 'orgao' | 'cargo' | 'linkPaginaOficial' | 'uf' | 'regiao' | 'categoria' | 'subcategoria' | 'destaque'
+  'nome' | 'sigla' | 'orgao' | 'cargo' | 'linkPaginaOficial' | 'uf' | 'regiao' | 'categoria' | 'subcategoria' | 'destaque' | 'remuneracao' | 'situacao' | 'semTaf'
 >;
 
-function montarConcurso(
+/** Valor de cada questão na escala de 0 a 10 quando a nota é a média ponderada das provas. */
+function aplicarMediaPonderada(disciplinas: DisciplinaEdital[]): DisciplinaEdital[] {
+  const pesos = [...new Set(disciplinas.map((d) => d.peso))];
+  const somaPesos = pesos.reduce((s, p) => s + p, 0);
+  const questoes = (peso: number) => disciplinas.filter((d) => d.peso === peso).reduce((s, d) => s + d.questoesQtd, 0);
+  return disciplinas.map((d) => ({ ...d, valorQuestao: (10 * d.peso) / somaPesos / questoes(d.peso) }));
+}
+
+export function montarConcurso(
   id: string, identidade: Identidade, ref: EditalReferencia, prefixo: string, estado?: EstadoBrasilMeta, familia?: Familia
 ): Concurso {
-  const disciplinas = montarDisciplinas(ref.quadro, prefixo, estado, familia);
+  const quadro = montarDisciplinas(ref.quadro, prefixo, estado, familia);
+  const disciplinas = ref.mediaPonderada ? aplicarMediaPonderada(quadro) : quadro;
   const totalQuestoes = disciplinas.reduce((s, d) => s + d.questoesQtd, 0);
   const estatuto = familia === 'CBM' || familia === 'CFO_CBM' ? estado?.estatutoCBM : estado?.estatutoPM;
   return {
