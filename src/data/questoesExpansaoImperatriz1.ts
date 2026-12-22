@@ -722,11 +722,11 @@ export const QUESTOES_EXPANSAO_IMPERATRIZ_1: Questao[] = [
     ],
     gabaritoOficial: 'C',
     explicacao:
-      'A opção correta é a letra C.\n\n1. Art. 281, parágrafo único, II do CTB: o auto de infração será arquivado se, no prazo máximo de 30 DIAS, não for EXPEDIDA a notificação da autuação.\n2. Art. 148, § 3º: a CNH definitiva será conferida ao término de 1 ano da PPD desde que o condutor NÃO tenha cometido nenhuma infração de natureza GRAVE ou GRAVÍSSIMA nem seja REINCIDENTE em infração MÉDIA.',
+      'A opção correta é a letra C.\n\n1. Art. 281, § 1º, II do CTB: o auto de infração será arquivado se, no prazo máximo de 30 DIAS, não for EXPEDIDA a notificação da autuação.\n2. Art. 148, § 3º: a CNH definitiva será conferida ao término de 1 ano da PPD desde que o condutor NÃO tenha cometido nenhuma infração de natureza GRAVE ou GRAVÍSSIMA nem seja REINCIDENTE em infração MÉDIA.',
     justificativaAlternativas: {
       A: 'INCORRETA. Uma única infração leve ou uma única média NÃO impedem a obtenção da CNH definitiva.',
       B: 'INCORRETA. O prazo para expedição da notificação de autuação é de 30 DIAS (não 60).',
-      C: 'CORRETA. Reproduz com precisão os Arts. 148, § 3º e 281, parágrafo único, II do CTB.',
+      C: 'CORRETA. Reproduz com precisão os Arts. 148, § 3º e 281, § 1º, II do CTB.',
       D: 'INCORRETA. 1ª instância = JARI do órgão autuador; 2ª instância = CETRAN.',
     },
     conceitoChave: 'Art. 281 CTB: Notificação de Autuação deve ser EXPEDIDA em até 30 dias; PPD impede 1 Grave, 1 Gravíssima ou 2+ Médias.',

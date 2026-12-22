@@ -672,11 +672,11 @@ export const TEORIA_ENFERMAGEM_SUTRAN: ModuloDisciplinaTeoria[] = [
         artigosOuFundamentos: [
           'Sala de vacina local: faixa obrigatória de +2 °C a +8 °C (ideal +5 °C)',
           'BCG = Intradérmica (ID), braço direito, ao nascer (prevenção de formas graves de TB)',
-          'Vivas atenuadas: BCG, VOP (polio oral), Rotavírus, Tríplice Viral, Varicela, Febre Amarela (contraindicadas em gestantes/imunossuprimidos em regra)',
+          'Vivas atenuadas: BCG, Rotavírus, Tríplice Viral, Varicela, Febre Amarela (contraindicadas em gestantes/imunossuprimidos em regra)',
           'Regra de ouro: NÃO se perde oportunidade de vacinação; vacinas atrasadas não reiniciam esquema (apenas completam)',
         ],
         resumoDoutrinario:
-          'O Programa Nacional de Imunizações (PNI) do SUS exige domínio absoluto de três pilares: (1) Rede de Frio na sala local (+2 °C a +8 °C, com termômetro digital de máxima, mínima e momento registrado diariamente); (2) Vias e locais corretos de aplicação (Intradérmica: BCG; Subcutânea: Tríplice Viral, Febre Amarela, Varicela; Intramuscular: Hepatite B, Pentavalente, VIP, Pneumo 10, Meningo C, DTP, dTpa, Influenza; Oral: Rotavírus, VOP); e (3) Diferença entre vacinas vivas atenuadas (maior imunogenicidade, contraindicadas para gestantes e imunossuprimidos graves) e vacinas inativadas (seguras para gestantes e imunossuprimidos).',
+          'O Programa Nacional de Imunizações (PNI) do SUS exige domínio absoluto de três pilares: (1) Rede de Frio na sala local (+2 °C a +8 °C, com termômetro digital de máxima, mínima e momento registrado diariamente); (2) Vias e locais corretos de aplicação (Intradérmica: BCG; Subcutânea: Tríplice Viral, Febre Amarela, Varicela; Intramuscular: Hepatite B, Pentavalente, VIP, Pneumo 10, Meningo C, DTP, dTpa, Influenza; Oral: Rotavírus); e (3) Diferença entre vacinas vivas atenuadas (maior imunogenicidade, contraindicadas para gestantes e imunossuprimidos graves) e vacinas inativadas (seguras para gestantes e imunossuprimidos).',
         secoesDoutrina: [
           {
             titulo: '1. Rede de Frio (+2 °C a +8 °C) e Organização da Câmara Fria',
@@ -691,7 +691,7 @@ export const TEORIA_ENFERMAGEM_SUTRAN: ModuloDisciplinaTeoria[] = [
           {
             titulo: '2. Vias de Administração, Doses e Ângulos de Agulha',
             conteudo:
-              'Dominar a via de cada vacina resolve múltiplas questões da FSADU: (a) Intradérmica (ID — 15°, bisel para cima, músculo deltoide direito): BCG ao nascer (dose única, protege contra tuberculose miliar e meníngea). (b) Subcutânea (SC — 45° ou 90° conforme tamanho da agulha): Tríplice Viral (sarampo, caxumba, rubéola), Tetra Viral, Varicela e Febre Amarela. (c) Intramuscular (IM — 90°, vasto lateral da coxa em < 2 anos e deltoide em maiores/adultos): Hepatite B, Pentavalente (DTP+Hib+HepB), VIP (pólio inativada), Pneumo 10, Meningo C, DTP, dT/dTpa, HPV e Influenza. (d) Oral (VO): Rotavírus humano (atenção aos limites rígidos de idade!) e VOP (substituída gradualmente pelo esquema VIP nas atualizações do PNI).',
+              'Dominar a via de cada vacina resolve múltiplas questões da FSADU: (a) Intradérmica (ID — 15°, bisel para cima, músculo deltoide direito): BCG ao nascer (dose única, protege contra tuberculose miliar e meníngea). (b) Subcutânea (SC — 45° ou 90° conforme tamanho da agulha): Tríplice Viral (sarampo, caxumba, rubéola), Tetra Viral, Varicela e Febre Amarela. (c) Intramuscular (IM — 90°, vasto lateral da coxa em < 2 anos e deltoide em maiores/adultos): Hepatite B, Pentavalente (DTP+Hib+HepB), VIP (pólio inativada), Pneumo 10, Meningo C, DTP, dT/dTpa, HPV e Influenza. (d) Oral (VO): Rotavírus humano (atenção aos limites rígidos de idade!) é a única vacina oral do calendário da criança. A gotinha contra a pólio (VOP) saiu em novembro de 2024: hoje as doses e o reforço são só com VIP, injetável.',
             pontosChave: [
               'BCG = ID no deltoide DIREITO (não fazer massagem nem colocar álcool antes se já higienizado).',
               'Menores de 2 anos: IM preferencialmente no VASTO LATERAL da coxa (não no glúteo!).',
@@ -772,7 +772,7 @@ export const TEORIA_ENFERMAGEM_SUTRAN: ModuloDisciplinaTeoria[] = [
           },
         ],
         dicasProva: [
-          'A maioria das vacinas é IM; decore as exceções: BCG (ID), Tríplice/FA/Varicela (SC) e Rotavírus/VOP (VO).',
+          'A maioria das vacinas é IM; decore as exceções: BCG (ID), Tríplice/FA/Varicela (SC) e Rotavírus (VO). A VOP, da gotinha, foi trocada pela VIP em 2024.',
           'Jamais congele vacinas com adjuvante de alumínio (HepB, DTP, Pentavalente, dTpa).',
           'Criança atrasada NÃO recomeça esquema — aproveite sempre a visita para colocar em dia.',
         ],

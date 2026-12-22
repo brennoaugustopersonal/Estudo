@@ -112,7 +112,7 @@ const MUDANCAS: MudancaLegislativa[] = [
     ate: 2026,
     disciplinas: ['constitucional'],
     termo: /(quarenta e quatro|44) (\(quarenta e quatro\) )?horas/,
-    aviso: 'A EC nº 141/2026 reduziu a jornada semanal máxima do art. 7º, XIII, de 44 para 40 horas, com dois dias de repouso.',
+    aviso: 'A EC nº 141/2026 reduziu a jornada semanal máxima do art. 7º, XIII, de 44 para 40 horas, com dois dias de repouso. A mudança é gradual: 42 horas desde dezembro de 2026 e 40 horas a partir de dezembro de 2027.',
   },
   {
     ate: 2021,

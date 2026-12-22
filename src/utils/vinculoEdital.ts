@@ -1,9 +1,12 @@
 import type { Concurso, ConcursoId } from '../types';
-import { CARREIRAS_MILITARES_DATA, IDS_CARREIRAS_MILITARES } from '../data/carreirasMilitares';
+import { CARREIRAS_MILITARES_DATA } from '../data/carreirasMilitares';
+import { CARREIRAS_GOVERNO_MA_DATA } from '../data/editaisGovernoMA';
+import { CARREIRAS_IMPERATRIZ_DATA } from '../data/editaisImperatriz';
 import { disciplinasDeTreino, topicosDeTreino } from './editalLinks';
 import { aulaDoTopico } from './indiceTeoria';
 
-const PERFIS = CARREIRAS_MILITARES_DATA.map((c) => ({
+/** Carreiras em que cada questão chega pelo tópico do edital, e não por uma lista fixa de matérias. */
+const PERFIS = [...CARREIRAS_MILITARES_DATA, ...CARREIRAS_GOVERNO_MA_DATA, ...CARREIRAS_IMPERATRIZ_DATA].map((c) => ({
   id: c.id,
   uf: c.uf ?? 'BR',
   topicos: new Set(c.disciplinas.flatMap((d) => [...topicosDeTreino(c.id, d)])),
@@ -13,13 +16,14 @@ const PERFIS = CARREIRAS_MILITARES_DATA.map((c) => ({
 /** Conteúdo que só vale no estado de origem: sem aula ligada, não dá para saber se outra carreira o cobra. */
 const DO_ESTADO = /^(direito-militar-estadual|geohistoria-(estados|imperatriz|tocantins)|legislacao-(?!especial)|estatuto-)/;
 
+const IDS = new Set<string>(PERFIS.map((p) => p.id));
 const cache = new Map<string, ConcursoId[]>();
 
 /**
- * Carreiras militares cujo edital cobra o assunto da questão.
+ * Carreiras ligadas pelo edital que cobram o assunto da questão.
  * Com aula ligada, vale o tópico do edital. Sem aula, vale a disciplina, menos nas matérias próprias de um estado.
  */
-export function militaresQueCobram(disciplinaId: string, topicoId: string, ufs?: ReadonlySet<string>): ConcursoId[] {
+export function carreirasQueCobram(disciplinaId: string, topicoId: string, ufs?: ReadonlySet<string>): ConcursoId[] {
   const temAula = Boolean(aulaDoTopico(topicoId));
   const doEstado = !temAula && DO_ESTADO.test(disciplinaId);
   const chave = temAula ? topicoId : `${disciplinaId}|${topicoId}|${doEstado && ufs ? [...ufs].sort().join() : ''}`;
@@ -35,13 +39,13 @@ export function militaresQueCobram(disciplinaId: string, topicoId: string, ufs?:
   return ids;
 }
 
-export const ehCarreiraMilitar = (id: string): boolean => IDS_CARREIRAS_MILITARES.has(id);
+export const ligadaPeloEdital = (id: string): boolean => IDS.has(id);
 
-/** Carreiras não militares cujo edital traz a aula. As militares entram por `militaresQueCobram`. */
+/** Demais carreiras cujo edital traz a aula. As ligadas pelo edital entram por `carreirasQueCobram`. */
 export function carreirasPorAula(concursos: Concurso[]): (aula: string) => ConcursoId[] {
   const porAula = new Map<string, ConcursoId[]>();
   for (const c of concursos) {
-    if (ehCarreiraMilitar(c.id)) continue;
+    if (ligadaPeloEdital(c.id)) continue;
     for (const topico of new Set(c.disciplinas.flatMap((d) => [...topicosDeTreino(c.id, d)]))) {
       porAula.set(topico, [...(porAula.get(topico) ?? []), c.id]);
     }

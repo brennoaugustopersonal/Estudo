@@ -1,6 +1,6 @@
 {
  "Nordeste": {
-  "total": 50,
+  "total": 59,
   "carreiras": [
    {
     "id": "cbmba-soldado",
@@ -51,28 +51,28 @@
     "materias": 12
    },
    {
-    "id": "pmba-soldado",
-    "sigla": "PMBA",
-    "cargo": "Soldado PM",
-    "banca": "FCC",
-    "uf": "BA",
-    "materias": 10
-   },
-   {
-    "id": "pmma-soldado",
-    "sigla": "PMMA",
-    "cargo": "Soldado PM",
-    "banca": "Cebraspe",
+    "id": "itz-concurso-geral",
+    "sigla": "Concurso ITZ",
+    "cargo": "Matérias comuns (nível médio e superior)",
+    "banca": "FSADU (banca de 2019)",
     "uf": "MA",
     "materias": 6
    },
    {
-    "id": "pmpe-soldado",
-    "sigla": "PMPE",
-    "cargo": "Soldado PM",
-    "banca": "Instituto AOCP",
-    "uf": "PE",
-    "materias": 6
+    "id": "ma-detran-analista",
+    "sigla": "Detran-MA Analista",
+    "cargo": "Analista de Trânsito",
+    "banca": "FCC",
+    "uf": "MA",
+    "materias": 8
+   },
+   {
+    "id": "ma-detran-assistente",
+    "sigla": "Detran-MA Assistente",
+    "cargo": "Assistente de Trânsito",
+    "banca": "FCC",
+    "uf": "MA",
+    "materias": 8
    }
   ]
  },

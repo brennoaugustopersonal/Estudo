@@ -109,7 +109,7 @@ export const QUESTOES_EXPANSAO_CARREIRAS_2: Questao[] = [
     ],
     gabaritoOficial: 'C',
     explicacao:
-      'Art. 281, parágrafo único, II do CTB e Res. CONTRAN nº 918/2022: prazo de 30 dias para EXPEDIÇÃO da Notificação da Autuação (NA), sob pena de arquivamento, observando-se a dupla notificação (Súmula 312 STJ).',
+      'Art. 281, § 1º, II do CTB e Res. CONTRAN nº 918/2022: prazo de 30 dias para EXPEDIÇÃO da Notificação da Autuação (NA), sob pena de arquivamento, observando-se a dupla notificação (Súmula 312 STJ).',
     justificativaAlternativas: {
       A: 'INCORRETA. Viola diretamente a Súmula 312 do STJ (exige dupla notificação).',
       B: 'INCORRETA. O prazo máximo para expedição da NA é de 30 dias, não 60.',

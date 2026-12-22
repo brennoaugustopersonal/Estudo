@@ -167,7 +167,8 @@ export const MAPA_MODULO_TEORIA_PARA_ESTUDO: Record<
   },
   'sutran-detran-engenharia-fiscalizacao': {
     questoesDisciplinaId: 'ctb-especifica',
-  },  'atualizacao-legislativa-2025-2026': {
+  },
+  'atualizacao-legislativa-2025-2026': {
     questoesDisciplinaId: 'dir-penal',
   },
   'medicina-legal-pericia': {
@@ -193,6 +194,24 @@ export const MAPA_MODULO_TEORIA_PARA_ESTUDO: Record<
   },
   'biologia-bombeiros-pericia': {
     questoesDisciplinaId: 'biologia',
+  },
+  'gestao-estrategia-pessoas': {
+    questoesDisciplinaId: 'administracao-geral',
+  },
+  'auditoria-controle-politicas': {
+    questoesDisciplinaId: 'administracao-geral',
+  },
+  'direito-previdenciario': {
+    questoesDisciplinaId: 'dir-previdenciario',
+  },
+  'educacao-pedagogia': {
+    questoesDisciplinaId: 'educacao',
+  },
+  'psicologia-escolar': {
+    questoesDisciplinaId: 'psicologia',
+  },
+  'servico-social': {
+    questoesDisciplinaId: 'servico-social',
   },
 };
 

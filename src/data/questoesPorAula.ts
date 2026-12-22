@@ -1,6 +1,6 @@
 import type { ConcursoId, Questao } from '../types';
 import { TODAS_POLICIAS } from '../utils/questionEngineHelpers';
-import { carreirasPorAula } from '../utils/vinculoMilitar';
+import { carreirasPorAula } from '../utils/vinculoEdital';
 import { CONCURSOS_DATA } from './concursos';
 import { PLANALTO, questoesDaBateria, type BateriaDeAula } from './baterias';
 

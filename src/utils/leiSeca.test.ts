@@ -32,7 +32,7 @@ const corpo = (lei: string, numero: string) => artigo(lei, numero).p.map(textoDe
 test('todas as leis têm texto, sem anotação da consolidação perdida no meio do artigo', () => {
   for (const [id, lei] of textos) {
     assert.equal(lei.id, id);
-    assert.ok(lei.blocos.filter(ehArtigo).length >= 4, id);
+    assert.ok(lei.blocos.filter(ehArtigo).length >= 3, id);
     const numeros = lei.blocos.filter(ehArtigo).filter((a) => a.n !== 'Anexo I').map((a) => a.n);
     // Número repetido é erro de leitura da página.
     assert.deepEqual(numeros.filter((n, i) => numeros.indexOf(n) !== i), [], id);

@@ -1,6 +1,7 @@
 /**
  * Baixa a legislação consolidada da Câmara dos Deputados e grava o texto integral
  * em src/data/leis/<id>.json, mais o índice com data da última alteração.
+ * Fonte com endereço completo é do Planalto, usado quando a lei não está na coleção da Câmara.
  *
  *   npm run gerar:leis            todas as leis do catálogo
  *   npm run gerar:leis -- cp lep  só as informadas
@@ -9,7 +10,7 @@
 import { execFileSync } from 'node:child_process';
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { CATALOGO_LEIS, FONTE_LEIS } from '../src/data/leis/catalogo';
+import { CATALOGO_LEIS, enderecoDaLei } from '../src/data/leis/catalogo';
 import type { ArtigoIntegral, IndiceLei, LeiIntegral, ParagrafoLei } from '../src/data/leis/tipos';
 
 const DESTINO = join(import.meta.dirname, '../src/data/leis');
@@ -101,9 +102,74 @@ function lerPublicacaoOriginal(corpo: string) {
     });
 }
 
+/** Tira o texto riscado, que é a redação sem vigência, por tag própria ou por estilo. */
+function semRiscado(html: string) {
+  const abertas = new Map<string, boolean[]>();
+  let saida = '';
+  for (const parte of html.split(/(<[^>]+>)/)) {
+    const tag = /^<(\/?)([a-z]\w*)([^>]*)>$/i.exec(parte);
+    if (!tag) {
+      if (![...abertas.values()].some((pilha) => pilha.includes(true))) saida += parte;
+      continue;
+    }
+    saida += parte;
+    const nome = tag[2].toLowerCase();
+    if (/^(br|hr|img|meta|link|input)$/.test(nome)) continue;
+    const pilha = abertas.get(nome) ?? [];
+    if (tag[1]) pilha.pop();
+    else {
+      // Parágrafo aberto fecha o anterior, mesmo sem a tag de fim.
+      if (nome === 'p') pilha.length = 0;
+      pilha.push(/^(strike|s|del)$/.test(nome) || /line-through/i.test(tag[3]));
+    }
+    abertas.set(nome, pilha);
+  }
+  return saida;
+}
+
+/**
+ * No Planalto a redação antiga vem riscada e a quebra de linha cai no meio da frase.
+ * As anotações são levadas para a forma da Câmara, que o resto do gerador entende.
+ */
+function lerPlanalto(corpo: string) {
+  const linhas: { centro: boolean; texto: string }[] = [];
+  let citando = false;
+  for (const trecho of semRiscado(corpo).split(/<\/?(?:p|h\d|div|td|tr|table|blockquote|li|ul|ol)\b[^>]*>|<br\s*\/?>/i)) {
+    const texto = limpar(trecho)
+      // Travessão da codificação antiga que a página publica como caractere de controle.
+      .replace(/\u0096|\u0097/g, '–')
+      .replace(/ ?\bVig[êe]ncia(?: encerrada)?$|\(?Sem eficácia\)?/g, '')
+      .replace(/\(\s*(?:Vide\b|Vig[êe]ncia|Vig[êe]ncia encerrada|Regulament|Produ[çc][ãa]o de efeitos?|NR|Promulga[çc][ãa]o|Convers[ãa]o|Vig[êe]ncia pr)[^()]*(?:\([^()]*\)[^()]*)*\)/gi, '')
+      .replace(/\(\s*Inclu[íi]d[oa]\b/gi, '(Dispositivo acrescido')
+      .replace(/\(\s*(?:Reda[çc][ãa]o dada|Renumerad[oa])\b/gi, (m) => `(Dispositivo com ${/renum/i.test(m) ? 'número renumerado' : 'redação dada'}`)
+      .replace(/\(\s*Revogad[oa]\b(?: pel[oa])?(?= \S)/gi, '(Dispositivo revogado pela')
+      .replace(/((?:§§?|[Aa]rts?\.) ?\d+) ?o\b/g, '$1º')
+      .replace(/^(§ ?\d+)(?= [A-ZÀ-Ú])/, '$1º')
+      .replace(/^Artigo (?=\d)/, 'Art. ')
+      // "Art. 11 - A receita": o traço separa o texto, não é o artigo 11-A.
+      .replace(/^(Art\. ?\d+[º°]?) - (?=[A-ZÀ-Ú])/, '$1. ')
+      .replace(/\s+/g, ' ')
+      .trim();
+    // Só a anotação: o dispositivo revogado já saiu com o texto riscado.
+    if (!texto || /^[§º]$/.test(texto) || /^\((?:Dispositivo revogado|Revogado)[^()]*\)\.?$/i.test(texto)) continue;
+    // Redação nova de outra lei: já está no texto atualizado dela.
+    const pular = citando || /^[“"]/.test(texto);
+    if (pular) {
+      citando = !/[”"](\s*\(NR\))?[.;]?$/.test(texto) || /^[“"][^”"]*$/.test(texto);
+      continue;
+    }
+    const anterior = linhas.at(-1);
+    const continua = anterior && !DISPOSITIVO.test(texto) && !ARTIGO.test(texto) && !TITULO.test(texto) && !/[.;:)]$/.test(anterior.texto) && !TITULO.test(anterior.texto);
+    if (continua) anterior.texto += ` ${texto}`;
+    else linhas.push({ centro: false, texto });
+  }
+  return linhas;
+}
+
 export function converterLei(id: string, html: string): { lei: LeiIntegral; sobras: string[] } {
   const corpo = html.replace(/<(script|style|head)[\s\S]*?<\/\1>/gi, '');
-  const paragrafos = /class="textoNorma"/.test(corpo) ? lerPublicacaoOriginal(corpo) : lerConsolidada(corpo);
+  const doPlanalto = !!CATALOGO_LEIS.find((l) => l.id === id)?.fonte.startsWith('https://');
+  const paragrafos = doPlanalto ? lerPlanalto(corpo) : /class="textoNorma"/.test(corpo) ? lerPublicacaoOriginal(corpo) : lerConsolidada(corpo);
 
   const blocos: LeiIntegral['blocos'] = [];
   const sobras: string[] = [];
@@ -118,12 +184,12 @@ export function converterLei(id: string, html: string): { lei: LeiIntegral; sobr
     const bruto = lido
       .replace(/^(Art\. )l(?=\d)/, '$11')
       // Nota sem o parêntese final na página de origem.
-      .replace(/ \((?:Parágrafo|Inciso|Artigo|Alínea)[^()]*(?:acrescid|redação dada)[^()]*$/, '$&)');
+      .replace(/ \((?:Parágrafo|Inciso|Artigo|Alínea|Dispositivo)[^()]*(?:acrescid|redação dada)[^()]*$/, '$&)');
     if (!bruto || /^[*_\-–\s.]+$/.test(bruto)) continue;
     const comeco = TITULO.test(bruto) || ARTIGO.test(bruto);
     if (!iniciou && !comeco) continue;
     if (!iniciou && /^PRE[ÂA]MBULO/i.test(bruto)) continue;
-    if (/^(Bras[íi]lia|Rio de Janeiro)[,;]/.test(bruto) && artigo) break;
+    if (/^(Bras[íi]lia|Rio de Janeiro|Congresso Nacional)[,;]/.test(bruto) && artigo) break;
     iniciou = true;
 
     const notas = bruto.match(NOTA) ?? [];
@@ -205,6 +271,19 @@ export function converterLei(id: string, html: string): { lei: LeiIntegral; sobr
       }
     }
   }
+  if (doPlanalto) {
+    // O número do artigo revogado também vem riscado: a sequência não pode saltar sem explicação.
+    const numero = (b: LeiIntegral['blocos'][number]) => ('n' in b ? Number(b.n.replace(/\D/g, '')) : 0);
+    for (let i = blocos.length - 1; i > 0; i--) {
+      const atual = numero(blocos[i]);
+      const anterior = Math.max(...blocos.slice(0, i).map(numero));
+      if (!atual || atual <= anterior + 1) continue;
+      for (let n = atual - 1; n > anterior; n--) {
+        if (!new RegExp(`Art\\.\\s*${n}(?!\\d)`).test(limpar(corpo))) throw new Error(`${id}: o art. ${n} sumiu na leitura`);
+        blocos.splice(i, 0, { n: `${n}${n < 10 ? 'º' : ''}`, p: ['(Revogado)'] });
+      }
+    }
+  }
   return { lei: { id, blocos }, sobras };
 }
 
@@ -239,16 +318,18 @@ function principal() {
     if (cache && existsSync(cache)) html = readFileSync(cache, 'utf8');
     else {
       // O site recusa o cliente HTTP do Node, mas atende o curl.
-      html = execFileSync('curl', ['-fsS', '--retry', '2', '-m', '90', FONTE_LEIS + item.fonte], { encoding: 'utf8', maxBuffer: 32 * 1024 * 1024 });
+      const pagina = execFileSync('curl', ['-fsS', '--http1.1', '--retry', '2', '-m', '90', '-A', 'Mozilla/5.0', enderecoDaLei(item.fonte)], { maxBuffer: 32 * 1024 * 1024 });
+      // O Planalto usa a codificação antiga do Windows em boa parte das páginas.
+      html = new TextDecoder(pagina.toString('utf8').includes('\ufffd') ? 'windows-1252' : 'utf-8').decode(pagina);
       if (cache) writeFileSync(cache, html);
     }
     const { lei, sobras } = converterLei(item.id, html);
     const resumo = indexar(lei);
-    if (resumo.artigos < 4) throw new Error(`${item.id}: só ${resumo.artigos} artigos lidos, confira a página`);
+    if (resumo.artigos < 3) throw new Error(`${item.id}: só ${resumo.artigos} artigos lidos, confira a página`);
     writeFileSync(join(DESTINO, `${item.id}.json`), `${JSON.stringify(lei)}\n`);
     indice[item.id] = resumo;
     console.log(`${item.id}: ${resumo.artigos} artigos, ${resumo.mudancas} mudaram desde 2025, última ${resumo.ultima ?? 'original'}${sobras.length ? `, ${sobras.length} trechos a conferir` : ''}`);
-    if (process.env.LEIS_SOBRAS) sobras.slice(0, 12).forEach((s) => console.log('   ', s.slice(0, 200)));
+    if (process.env.LEIS_SOBRAS) sobras.slice(0, 40).forEach((s) => console.log('   ', s.slice(0, 200)));
   }
   const ordenado = Object.fromEntries(CATALOGO_LEIS.filter((l) => indice[l.id]).map((l) => [l.id, indice[l.id]]));
   writeFileSync(arquivoIndice, `${JSON.stringify(ordenado, null, 1)}\n`);

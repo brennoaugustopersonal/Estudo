@@ -1289,7 +1289,7 @@ const CADERNOS_COMPLETOS_RAW: CadernoCompletoRaw[] = [
           { letra: 'E', texto: 'ERRADO' },
         ],
         gabaritoOficial: 'C',
-        explicacao: 'CERTO. Art. 281, parágrafo único, II, do CTB e Res. CONTRAN nº 918/2022: o prazo máximo para expedição da Notificação da Autuação é de 30 dias, sob pena de arquivamento e insubsistência do AIT.',
+        explicacao: 'CERTO. Art. 281, § 1º, II, do CTB e Res. CONTRAN nº 918/2022: o prazo máximo para expedição da Notificação da Autuação é de 30 dias, sob pena de arquivamento e insubsistência do AIT.',
         conceitoChave: 'Decadência de 30 dias para expedição da Notificação da Autuação',
         padraoCobranca: 'Processo administrativo de trânsito CTB',
         padraoErroExplorado: 'Confundir prazo de expedição (30 dias) com prazo de imposição de penalidade (180/360 dias).',

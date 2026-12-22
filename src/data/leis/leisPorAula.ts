@@ -178,6 +178,30 @@ export const LEIS_POR_AULA: Record<string, string[]> = {
   // Eleitoral
   'eleit-alistamento-justica-registro': ['codigo-eleitoral:42', 'inelegibilidade:1'],
   'eleit-propaganda-crimes-atuacao-policial': ['codigo-eleitoral:289', 'codigo-eleitoral:236'],
+  // Finanças, controle e previdência
+  'fin-lei-4320-receita-despesa': ['direito-financeiro:9', 'direito-financeiro:58'],
+  'fin-lrf-artigos-1-59': ['responsabilidade-fiscal:1', 'responsabilidade-fiscal:19'],
+  'fin-sistemas-10180-mto-conta-unica': ['sistemas-financeiros:1', 'direito-financeiro:56'],
+  'cont-publica-mcasp-pcasp-dcasp': ['direito-financeiro:83', 'direito-financeiro:101'],
+  'aud-controle-interno-coso-iso31000': ['cf:70', 'cf:74', 'sistemas-financeiros:19'],
+  'adm-anticorrupcao-12846-estatais-lindb': ['anticorrupcao:1', 'estatais:1'],
+  'prev-seguridade-rgps': ['cf:194', 'cf:201'],
+  'prev-rpps-art-40-lei-9717': ['cf:40', 'regimes-proprios:1'],
+  'prev-reformas-transicao-ec20-ec103': ['cf:40', 'calculo-aposentadorias:1'],
+  'prev-beneficios-calculo-complementar': ['cf:202', 'calculo-aposentadorias:1', 'cf:40'],
+  // Atendimento e trabalho
+  'adm-atendimento-publico-usuario-13460': ['usuario-servico-publico:1', 'usuario-servico-publico:5'],
+  'ctb-registro-licenciamento-remocao-leilao': ['ctb:120', 'ctb:130', 'ctb:271'],
+  'ctb-habilitacao-educacao-transito': ['ctb:140', 'ctb:74'],
+  // Educação, psicologia e serviço social
+  'edu-ldb-direito-organizacao': ['ldb:1', 'cf:205'],
+  'edu-ppp-gestao-equipe-multiprofissional': ['ldb:12', 'psicologia-escola:1'],
+  'edu-inclusiva-especial-aee': ['ldb:58', 'cf:208'],
+  'edu-violencia-escolar-bullying-14811': ['violencia-escolar:1', 'cp:146-A'],
+  'edu-rede-protecao-cras-creas-caps-tutelar': ['eca:131', 'eca:13'],
+  'psi-escolar-atuacao-institucional': ['psicologia-escola:1', 'ldb:12'],
+  'ss-lei-8662-regulamentacao': ['servico-social:1', 'servico-social:4'],
+  'ss-politica-educacao-atuacao': ['psicologia-escola:1', 'servico-social:4'],
 };
 
 export interface RefLei {

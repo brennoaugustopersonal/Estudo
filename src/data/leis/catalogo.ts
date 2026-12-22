@@ -1,15 +1,17 @@
 /**
- * Leis com texto integral. O texto vem da legislação consolidada da Câmara dos
- * Deputados e é gerado por `npm run gerar:leis`; aqui ficam só os nomes e o endereço.
+ * Leis com texto integral, tirado da legislação consolidada da Câmara dos Deputados ou
+ * do Planalto por `npm run gerar:leis`; aqui ficam só os nomes e o endereço.
  */
 export interface LeiCatalogo {
   id: string;
   sigla: string;
   nome: string;
   norma: string;
-  /** Caminho em https://www2.camara.leg.br/legin/fed/ */
+  /** Caminho em https://www2.camara.leg.br/legin/fed/ ou endereço completo no Planalto. */
   fonte: string;
 }
+
+const PLANALTO = 'https://www.planalto.gov.br/ccivil_03/';
 
 export const CATALOGO_LEIS: LeiCatalogo[] = [
   { id: 'cf', sigla: 'CF', nome: 'Constituição Federal', norma: 'CF/1988', fonte: 'consti/1988/constituicao-1988-5-outubro-1988-322142-normaatualizada-pl.html' },
@@ -61,6 +63,17 @@ export const CATALOGO_LEIS: LeiCatalogo[] = [
   { id: 'snuc', sigla: 'SNUC', nome: 'Lei das Unidades de Conservação', norma: 'Lei nº 9.985/2000', fonte: 'lei/2000/lei-9985-18-julho-2000-359708-normaatualizada-pl.html' },
   { id: 'codigo-eleitoral', sigla: 'Eleitoral', nome: 'Código Eleitoral', norma: 'Lei nº 4.737/1965', fonte: 'lei/1960-1969/lei-4737-15-julho-1965-356297-normaatualizada-pl.html' },
   { id: 'inelegibilidade', sigla: 'LC 64', nome: 'Lei das Inelegibilidades', norma: 'Lei Complementar nº 64/1990', fonte: 'leicom/1990/leicomplementar-64-18-maio-1990-363991-normaatualizada-pl.html' },
+  { id: 'ldb', sigla: 'LDB', nome: 'Lei de Diretrizes e Bases da Educação', norma: 'Lei nº 9.394/1996', fonte: `${PLANALTO}leis/l9394compilado.htm` },
+  { id: 'psicologia-escola', sigla: '13.935', nome: 'Psicologia e Serviço Social na Educação Básica', norma: 'Lei nº 13.935/2019', fonte: `${PLANALTO}_ato2019-2022/2019/lei/l13935.htm` },
+  { id: 'violencia-escolar', sigla: '14.811', nome: 'Proteção contra a Violência Escolar', norma: 'Lei nº 14.811/2024', fonte: `${PLANALTO}_ato2023-2026/2024/lei/l14811.htm` },
+  { id: 'servico-social', sigla: '8.662', nome: 'Lei da Profissão de Assistente Social', norma: 'Lei nº 8.662/1993', fonte: `${PLANALTO}leis/l8662.htm` },
+  { id: 'direito-financeiro', sigla: '4.320', nome: 'Normas Gerais de Direito Financeiro', norma: 'Lei nº 4.320/1964', fonte: `${PLANALTO}leis/l4320.htm` },
+  { id: 'regimes-proprios', sigla: '9.717', nome: 'Normas Gerais dos Regimes Próprios de Previdência', norma: 'Lei nº 9.717/1998', fonte: `${PLANALTO}leis/l9717.htm` },
+  { id: 'calculo-aposentadorias', sigla: '10.887', nome: 'Cálculo de Proventos do Servidor', norma: 'Lei nº 10.887/2004', fonte: `${PLANALTO}_ato2004-2006/2004/lei/l10.887.htm` },
+  { id: 'usuario-servico-publico', sigla: '13.460', nome: 'Código de Defesa do Usuário do Serviço Público', norma: 'Lei nº 13.460/2017', fonte: `${PLANALTO}_ato2015-2018/2017/lei/l13460.htm` },
+  { id: 'anticorrupcao', sigla: '12.846', nome: 'Lei Anticorrupção', norma: 'Lei nº 12.846/2013', fonte: `${PLANALTO}_ato2011-2014/2013/lei/l12846.htm` },
+  { id: 'estatais', sigla: '13.303', nome: 'Lei das Estatais', norma: 'Lei nº 13.303/2016', fonte: `${PLANALTO}_ato2015-2018/2016/lei/l13303.htm` },
+  { id: 'sistemas-financeiros', sigla: '10.180', nome: 'Sistemas de Planejamento, Finanças e Controle', norma: 'Lei nº 10.180/2001', fonte: `${PLANALTO}leis/leis_2001/l10180.htm` },
 ];
 
-export const FONTE_LEIS = 'https://www2.camara.leg.br/legin/fed/';
+export const enderecoDaLei = (fonte: string) => (fonte.startsWith('https://') ? fonte : `https://www2.camara.leg.br/legin/fed/${fonte}`);

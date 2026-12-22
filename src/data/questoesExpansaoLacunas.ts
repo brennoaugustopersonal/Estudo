@@ -891,7 +891,7 @@ const LACUNAS_SPECS: LacunaSpec[] = [
     itens: [
       {
         id: 'lac-ctb-pa-01',
-        enunciado: 'Pelo art. 281, parágrafo único, II, do CTB, o Auto de Infração será arquivado e julgado insubsistente se a Notificação da Autuação não for expedida no prazo máximo de:',
+        enunciado: 'Pelo art. 281, § 1º, II, do CTB, o Auto de Infração será arquivado e julgado insubsistente se a Notificação da Autuação não for expedida no prazo máximo de:',
         opcoes: ['30 dias.', '15 dias.', '60 dias.', '90 dias.'],
         gabarito: 'A',
         explicacao: 'O prazo é de 30 dias para EXPEDIÇÃO (não recebimento!) da Notificação da Autuação — prazo decadencial.',

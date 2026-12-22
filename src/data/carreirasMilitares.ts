@@ -100,6 +100,18 @@ const LEIS_POR_BLOCO: [RegExp, string][] = [
   [/-penal-/, 'Código Penal (Decreto-Lei nº 2.848/1940)'],
   [/-cpp-/, 'Código de Processo Penal (Decreto-Lei nº 3.689/1941)'],
   [/defciv|defesa-civil/, 'Política Nacional de Proteção e Defesa Civil (Lei nº 12.608/2012)'],
+  [/-ctb-/, 'Código de Trânsito Brasileiro (Lei nº 9.503/1997)'],
+  [/-adm-lic/, 'Lei de Licitações e Contratos (Lei nº 14.133/2021)'],
+  [/-fin-4320/, 'Normas de Direito Financeiro (Lei nº 4.320/1964)'],
+  [/-fin-lrf/, 'Lei de Responsabilidade Fiscal (LC nº 101/2000)'],
+  [/-prev-rpps/, 'Normas gerais dos regimes próprios (Lei nº 9.717/1998)'],
+  [/-atend/, 'Defesa do usuário do serviço público (Lei nº 13.460/2017)'],
+  [/-rh-clt/, 'Consolidação das Leis do Trabalho'],
+  [/-edu-ldb/, 'Diretrizes e Bases da Educação Nacional (Lei nº 9.394/1996)'],
+  [/-edu-ppp/, 'Psicologia e Serviço Social na educação básica (Lei nº 13.935/2019)'],
+  [/-edu-viol/, 'Proteção contra a violência escolar (Lei nº 14.811/2024)'],
+  [/-ss-8662/, 'Regulamentação da profissão de assistente social (Lei nº 8.662/1993)'],
+  [/-itz-(estat|prov|disc)/, 'Estatuto do Servidor de Imperatriz (Lei Municipal nº 1.593/2015)'],
 ];
 
 const leisCobradas = (disciplinas: DisciplinaEdital[], estatuto?: string): string[] => {

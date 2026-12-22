@@ -15,12 +15,12 @@ import { enriquecerTopicoTeoria } from './teoriaEnrichment';
 import { sanitizarEditalVerticalizadoImportado } from './urlSecurity';
 
 describe('Integridade do Edital Verticalizado, Links Profundos e Manual Teórico', () => {
-  it('mantém 151 carreiras nacionais e subitens verticalizados detalhados em cada uma', () => {
-    assert.equal(CONCURSOS_DATA.length, 151);
+  it('mantém 160 carreiras nacionais e subitens verticalizados detalhados em cada uma', () => {
+    assert.equal(CONCURSOS_DATA.length, 160);
 
     for (const concurso of CONCURSOS_DATA) {
-      // Duas provas cobram só Português e Matemática.
-      const minDisc = ['cfn-fuzileiro', 'cbmrj-soldado'].includes(concurso.id) ? 2 : 4;
+      // Estas provas cobram só duas matérias.
+      const minDisc = ['cfn-fuzileiro', 'cbmrj-soldado', 'itz-semed-psicologo', 'itz-semed-assistente-social'].includes(concurso.id) ? 2 : 4;
       assert.ok(concurso.disciplinas.length >= minDisc, `${concurso.id} deve ter >= ${minDisc} disciplinas detalhadas`);
       let totalSubitensCarreira = 0;
       for (const disc of concurso.disciplinas) {
@@ -40,7 +40,7 @@ describe('Integridade do Edital Verticalizado, Links Profundos e Manual Teórico
     }
   });
 
-  it('resolve links válidos para Teoria, Questões e Lei Seca em todos os tópicos dos 151 editais', () => {
+  it('resolve links válidos para Teoria, Questões e Lei Seca em todos os tópicos dos 160 editais', () => {
     const modulosIds = new Set(TEORIA_COMPLETA_DATA.map((m) => m.id));
     const topicosPorModulo = new Map(
       TEORIA_COMPLETA_DATA.map((m) => [m.id, new Set(m.topicos.map((t) => t.id))])
@@ -76,8 +76,8 @@ describe('Integridade do Edital Verticalizado, Links Profundos e Manual Teórico
     }
   });
 
-  it('enriquece 100% dos tópicos nos 46 módulos com seções doutrinárias, caso aplicado e mini-quiz', () => {
-    assert.equal(TEORIA_COMPLETA_DATA.length, 46);
+  it('enriquece 100% dos tópicos nos 52 módulos com seções doutrinárias, caso aplicado e mini-quiz', () => {
+    assert.equal(TEORIA_COMPLETA_DATA.length, 52);
     const disciplinasQuestoesIds = new Set([...BANCO_PROVAS.questoes, ...QUESTOES_DATA].map((q) => q.disciplinaId));
 
     let totalTopicos = 0;

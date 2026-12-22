@@ -1,6 +1,6 @@
 import type { Questao } from '../../types';
 import { aulaDoTopico } from '../../utils/indiceTeoria';
-import { carreirasPorAula } from '../../utils/vinculoMilitar';
+import { carreirasPorAula } from '../../utils/vinculoEdital';
 import { CONCURSOS_DATA } from '../concursos';
 import { questoesDaBateria, type BateriaDeAula } from '../baterias';
 import { BATERIAS_ESTADOS } from './estados';

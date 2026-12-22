@@ -231,8 +231,9 @@ test('Motor de Cronograma Adaptativo prioriza disciplinas com menor acerto e res
   assert.ok(plano.blocosPorDia[3].length >= 2, 'Quarta ativa deve ter blocos planejados');
 });
 
-test('Motor TAF cobre todas as 151 carreiras (Masculino/Feminino) e avalia exercícios menorMelhor e maiorMelhor', () => {
-  assert.equal(TABELAS_TAF_CARREIRAS.length, 151, 'Deve haver tabela TAF para todas as 151 carreiras');
+test('Motor TAF cobre todas as carreiras com teste físico (Masculino/Feminino) e avalia exercícios menorMelhor e maiorMelhor', () => {
+  const comTabela = new Set(TABELAS_TAF_CARREIRAS.map((t) => t.concursoId));
+  for (const c of CONCURSOS_DATA) if (!c.semTaf) assert.ok(comTabela.has(c.id), `Falta tabela TAF de ${c.id}`);
 
   for (const carreira of TODAS_CARREIRAS) {
     const tabela = obterTabelaTAF(carreira);

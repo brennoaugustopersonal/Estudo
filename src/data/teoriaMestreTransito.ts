@@ -57,10 +57,10 @@ export const TEORIA_MESTRE_TRANSITO: Record<string, ComplementoMestreTopico> = {
       {
         titulo: '5. Reincidência Específica e Exame Toxicológico (Lei 14.599/2023)',
         conteudo:
-          'A recusa ao etilômetro (art. 165-A) NÃO gera, por si só, prova do crime do art. 306 — para lavrar flagrante pelo crime do art. 306 em caso de recusa, o policial deve preencher termo circunstanciado de sinais de alteração psicomotora (vídeo, testemunhas, odor, fala pastosa, equilíbrio — Res. CONTRAN 432/13, atualizada pela 1.031/25 se aplicável). Quanto ao exame toxicológico periódico (categorias C, D e E, a cada 2 anos e 6 meses para menores de 70 anos), a Lei 14.599/2023 restabeleceu o art. 165-D: multa gravíssima × 5 (sem suspensão na primeira vez!) para quem deixar de fazer o exame em até 30 dias após o vencimento — independente de estar dirigindo veículo pesado no momento da abordagem.',
+          'A recusa ao etilômetro (art. 165-A) NÃO gera, por si só, prova do crime do art. 306 — para lavrar flagrante pelo crime do art. 306 em caso de recusa, o policial deve preencher termo circunstanciado de sinais de alteração psicomotora (vídeo, testemunhas, odor, fala pastosa, equilíbrio — Res. CONTRAN 432/13, atualizada pela 1.031/25 se aplicável). Quanto ao exame toxicológico periódico (categorias C, D e E, a cada 2 anos e 6 meses para menores de 70 anos), a Lei 14.599/2023 incluiu o art. 165-D: multa gravíssima × 5 para quem deixar de fazer o exame em até 30 dias após o vencimento — independente de estar dirigindo veículo pesado no momento da abordagem.',
         pontosChave: [
           'Recusa ao bafômetro: gera infração adm. (art. 165-A), mas NÃO gera crime automaticamente sem prova de sinais.',
-          'Art. 165-C (dirigir veículo C/D/E com toxicológico positivo): gravíssima × 5 + suspensão de 3 meses.',
+          'Art. 165-C (dirigir com resultado positivo no toxicológico): gravíssima × 5; na reincidência em 12 meses, × 10 e suspensão. A suspensão de 3 meses vem do art. 148-A, § 5º, para o exame periódico positivo.',
           'Art. 165-D (deixar de realizar exame toxicológico periódico em >30 dias do vencimento): gravíssima × 5 (mesmo dirigindo carro de passeio ou sem abordagem!).',
         ],
       },

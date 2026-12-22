@@ -1,12 +1,23 @@
 import type { ModuloDisciplinaTeoria, TopicoTeoriaItem } from '../teoriaCompleta';
 import { MODULO_ADMINISTRACAO_ARQUIVOLOGIA } from './administracaoArquivologia';
 import { MODULO_AMBIENTAL } from './ambiental';
+import { AULAS_DETRAN } from './atendimentoTransito';
 import { MODULO_ATUALIZACAO_LEGISLATIVA } from './atualizacaoLegislativa';
 import { MODULO_BIOLOGIA } from './biologia';
+import {
+  AULA_ASSOCIACAO_SEQUENCIAS, AULA_CLT_ROTINAS, AULA_FORMACAO_PALAVRAS, AULA_SISTEMAS_ORCAMENTO,
+} from './complementosMaranhao';
 import { AULAS_CRIMINOLOGIA_INTELIGENCIA, MODULO_ELEITORAL } from './criminologiaInteligenciaEleitoral';
 import { MODULO_DIREITO_CIVIL } from './direitoCivil';
+import { AULAS_EDUCACAO_BASICA } from './educacaoBasica';
+import { AULAS_FINANCAS_PUBLICAS } from './financasControle';
+import { AULAS_GESTAO_ESTRATEGIA } from './gestaoEstrategia';
+import { AULAS_GESTAO_PESSOAS } from './gestaoPessoasOrganizacao';
 import { MODULO_HISTORIA_GEOGRAFIA } from './historiaGeografia';
 import { AULAS_LEGISLACAO_ESPECIAL } from './legislacaoEspecial';
+import {
+  AULA_GOVERNO_DIGITAL, AULA_INF_COLABORACAO, AULA_MA_CULTURA, AULA_MA_PROVINCIA, AULA_REDACAO_FCC,
+} from './maranhaoGerais';
 import { MODULO_MEDICINA_LEGAL } from './medicinaLegal';
 import { AULAS_GEOHISTORIA_ESTADOS } from './militaresEstados';
 import { AULAS_ESTATUTOS_ESTADUAIS } from './militaresEstatutos';
@@ -23,8 +34,75 @@ import {
 } from './militaresMaranhao';
 import { AULAS_DIREITO_PENAL, AULAS_PROCESSO_PENAL } from './penalProcessoPenal';
 import { AULAS_INFORMATICA, AULAS_PORTUGUES } from './portuguesInformatica';
+import { AULAS_PREVIDENCIARIO } from './previdenciario';
+import { AULAS_PSICOLOGIA_ESCOLAR, AULAS_SERVICO_SOCIAL } from './psicologiaServicoSocial';
+import { AULA_TEORIAS_APRENDIZAGEM } from './teoriasAprendizagem';
 import { AULAS_ADMINISTRATIVO, AULAS_CONSTITUCIONAL } from './publico';
 import { MODULO_TRIBUTARIO_FINANCEIRO } from './tributarioFinanceiro';
+
+const AULAS_AVULSAS = [...AULAS_FINANCAS_PUBLICAS, ...AULAS_DETRAN];
+const aulas = (...ids: string[]): TopicoTeoriaItem[] =>
+  ids.map((id) => {
+    const achada = AULAS_AVULSAS.find((a) => a.id === id);
+    if (!achada) throw new Error(`Aula fora da lista: ${id}`);
+    return achada;
+  });
+
+const MODULOS_MARANHAO: ModuloDisciplinaTeoria[] = [
+  {
+    id: 'gestao-estrategia-pessoas',
+    nome: 'Gestão, Estratégia, Pessoas e Atendimento ao Público',
+    sigla: 'GESTÃO',
+    concursosAlvo: [],
+    descricao:
+      'Teorias da administração, estratégia, projetos, ESG, finanças, materiais, logística, gestão de pessoas, comportamento organizacional e atendimento ao usuário do serviço público.',
+    topicos: [
+      ...AULAS_GESTAO_ESTRATEGIA, ...AULAS_GESTAO_PESSOAS, AULA_CLT_ROTINAS, ...aulas('adm-atendimento-publico-usuario-13460'),
+    ],
+  },
+  {
+    id: 'auditoria-controle-politicas',
+    nome: 'Auditoria, Controle Interno e Políticas Públicas',
+    sigla: 'AUDITORIA',
+    concursosAlvo: [],
+    descricao: 'Auditoria governamental, testes e achados, controle interno, COSO, ISO 31000 e ciclo das políticas públicas.',
+    topicos: aulas(
+      'aud-governamental-normas-testes', 'aud-controle-interno-coso-iso31000', 'adm-politicas-publicas-ciclo-avaliacao'
+    ),
+  },
+  {
+    id: 'direito-previdenciario',
+    nome: 'Direito Previdenciário e Regimes Próprios',
+    sigla: 'PREV',
+    concursosAlvo: [],
+    descricao: 'Seguridade social, RGPS, regimes próprios, reformas da previdência, regras de transição, cálculo e previdência complementar.',
+    topicos: AULAS_PREVIDENCIARIO,
+  },
+  {
+    id: 'educacao-pedagogia',
+    nome: 'Educação: Legislação, Inclusão e Rede de Proteção',
+    sigla: 'EDUCAÇÃO',
+    concursosAlvo: [],
+    descricao: 'LDB, projeto político-pedagógico, educação especial inclusiva, violência escolar e rede de proteção à criança.',
+    topicos: AULAS_EDUCACAO_BASICA,
+  },
+  {
+    id: 'psicologia-escolar',
+    nome: 'Psicologia Escolar e Educacional',
+    sigla: 'PSI-ESC',
+    concursosAlvo: [],
+    descricao: 'Atuação institucional da psicologia na escola pública e limites com o atendimento clínico.',
+    topicos: [...AULAS_PSICOLOGIA_ESCOLAR, AULA_TEORIAS_APRENDIZAGEM],
+  },
+  {
+    id: 'servico-social',
+    nome: 'Serviço Social e Política de Educação',
+    sigla: 'SERV-SOC',
+    concursosAlvo: [],
+    descricao: 'Regulamentação da profissão, projeto ético-político e atuação de assistentes sociais na educação.',
+    topicos: AULAS_SERVICO_SOCIAL,
+  },
+];
 
 /** Módulos criados a partir dos temas que as provas oficiais cobram e o acervo não cobria. */
 export const TEORIA_MODULOS_TEMAS: ModuloDisciplinaTeoria[] = [
@@ -37,19 +115,28 @@ export const TEORIA_MODULOS_TEMAS: ModuloDisciplinaTeoria[] = [
   MODULO_ADMINISTRACAO_ARQUIVOLOGIA,
   MODULO_HISTORIA_GEOGRAFIA,
   MODULO_BIOLOGIA,
+  ...MODULOS_MARANHAO,
 ];
 
 /** Aulas novas de módulos que já existiam. */
 export const TEORIA_AULAS_TEMAS: Record<string, TopicoTeoriaItem[]> = {
   'direito-constitucional-seguranca': AULAS_CONSTITUCIONAL,
-  'direito-administrativo-completo': [...AULAS_ADMINISTRATIVO, AULA_LAI_LGPD],
+  'direito-administrativo-completo': [
+    ...AULAS_ADMINISTRATIVO, AULA_LAI_LGPD, ...aulas('adm-anticorrupcao-12846-estatais-lindb'),
+  ],
   'direito-penal-completo': AULAS_DIREITO_PENAL,
   'direito-processual-penal-completo': AULAS_PROCESSO_PENAL,
   'legislacao-penal-extravagante': [
     ...AULAS_LEGISLACAO_ESPECIAL, AULA_CONTRAVENCOES, AULA_HENRY_BOREL, AULA_IGUALDADE_RACIAL_GENERO,
   ],
-  'lingua-portuguesa-completa': [...AULAS_PORTUGUES, AULA_LITERATURA],
-  'informatica-seguranca-cibernetica': AULAS_INFORMATICA,
+  'lingua-portuguesa-completa': [...AULAS_PORTUGUES, AULA_FORMACAO_PALAVRAS, AULA_LITERATURA, AULA_REDACAO_FCC],
+  'raciocinio-logico-matematico': [AULA_ASSOCIACAO_SEQUENCIAS],
+  'informatica-seguranca-cibernetica': [...AULAS_INFORMATICA, AULA_INF_COLABORACAO, AULA_GOVERNO_DIGITAL],
+  'tributario-financeiro': [
+    ...aulas('fin-lei-4320-receita-despesa', 'fin-lrf-artigos-1-59', 'fin-economia-setor-publico'), AULA_SISTEMAS_ORCAMENTO,
+  ],
+  'contabilidade-pf': aulas('cont-publica-mcasp-pcasp-dcasp'),
+  'ctb-legislacao-transito': aulas('ctb-registro-licenciamento-remocao-leilao', 'ctb-habilitacao-educacao-transito'),
   'seguranca-criminologia-susp': AULAS_CRIMINOLOGIA_INTELIGENCIA,
   'administracao-arquivologia': [AULA_RELACOES_INTERPESSOAIS],
   'direito-civil-empresarial': [AULA_PROCESSO_CIVIL],
@@ -61,6 +148,8 @@ export const TEORIA_AULAS_TEMAS: Record<string, TopicoTeoriaItem[]> = {
   'fisica-bombeiros-cfo': [AULA_FIS_OPTICA, AULA_FIS_ELETROMAGNETISMO],
   'quimica-militar-bombeiros': [AULA_QUI_ATOMISTICA, AULA_QUI_TERMOQUIMICA],
   'historia-geografia-brasil': [AULA_HIST_ANTIGA, AULA_HIST_CONTEMPORANEA, AULA_SOCIOLOGIA],
-  'historia-geo-imperatriz-ma': [AULA_MA_COLONIA, AULA_MA_REPUBLICA, AULA_MA_GEO_FISICA, AULA_MA_GEO_ECONOMIA],
+  'historia-geo-imperatriz-ma': [
+    AULA_MA_COLONIA, AULA_MA_PROVINCIA, AULA_MA_REPUBLICA, AULA_MA_CULTURA, AULA_MA_GEO_FISICA, AULA_MA_GEO_ECONOMIA,
+  ],
   'historia-geo-pi-ce-brasil-militar': AULAS_GEOHISTORIA_ESTADOS,
 };

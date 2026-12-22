@@ -56,7 +56,8 @@ export type BancaId =
   | 'ufmt'
   | 'cbmerj'
   | 'idib'
-  | 'inep';
+  | 'inep'
+  | 'semed-itz';
 
 export type ConcursoId =
   | 'pcma-investigador'

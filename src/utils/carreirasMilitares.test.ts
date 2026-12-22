@@ -2,6 +2,8 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import { CARREIRAS_MILITARES_DATA } from '../data/carreirasMilitares';
 import { CONCURSOS_DATA } from '../data/concursos';
+import { CARREIRAS_GOVERNO_MA_DATA } from '../data/editaisGovernoMA';
+import { CARREIRAS_IMPERATRIZ_DATA } from '../data/editaisImperatriz';
 import { QUESTOES_DATA } from '../data/questoes';
 import { minutosDaProva, montarSimuladoAdaptativo } from './adaptiveSimulado';
 import { BANCO_PROVAS, INDICE_PROVAS } from './bancoProvasTeste';
@@ -11,11 +13,13 @@ import { concursosDaProva } from './provasReais';
 import { avaliarSimulado } from './scoring';
 
 const QUESTOES = [...QUESTOES_DATA, ...BANCO_PROVAS.questoes];
+/** Carreiras montadas pelo quadro do edital: militares, Governo do Maranhão e Imperatriz. */
+const CARREIRAS = [...CARREIRAS_MILITARES_DATA, ...CARREIRAS_GOVERNO_MA_DATA, ...CARREIRAS_IMPERATRIZ_DATA];
 const soma = (valores: number[]) => Math.round(valores.reduce((s, v) => s + v, 0) * 100) / 100;
 
-test('todo tópico militar tem aula e pelo menos dez questões', () => {
+test('todo tópico de edital tem aula e pelo menos dez questões', () => {
   const fracos: string[] = [];
-  for (const concurso of CARREIRAS_MILITARES_DATA) {
+  for (const concurso of CARREIRAS) {
     const indice = indexarTreinoEdital(concurso.id, QUESTOES);
     for (const disciplina of concurso.disciplinas) {
       for (const topico of disciplina.topicos) {
@@ -29,7 +33,7 @@ test('todo tópico militar tem aula e pelo menos dez questões', () => {
 });
 
 test('número de edital só aparece com o link do edital; sem ele, a tela avisa que é modelo', () => {
-  for (const c of CARREIRAS_MILITARES_DATA) {
+  for (const c of CARREIRAS) {
     assert.match(c.linkEdital, /^https:\/\//, c.id);
     if (!c.edital) {
       assert.ok(c.modeloReferencia, `${c.id} não avisa que é modelo de referência`);
@@ -70,7 +74,7 @@ test('nenhum texto de carreira mostra código interno', () => {
 });
 
 test('simulado inteiro sai com o total, os pesos, o tempo e a divisão do edital', () => {
-  for (const concurso of CARREIRAS_MILITARES_DATA) {
+  for (const concurso of CARREIRAS) {
     const { id } = concurso;
     const { totalQuestoes, pontuacaoMaxima } = concurso.regrasPontuacao;
     const s = montarSimuladoAdaptativo({ concurso, tentativas: [], questoes: QUESTOES, totalDesejado: totalQuestoes, multibancas: true });
@@ -78,7 +82,7 @@ test('simulado inteiro sai com o total, os pesos, o tempo e a divisão do edital
     for (const d of concurso.disciplinas) {
       assert.equal(s.distribuicao.find((x) => x.disciplinaId === d.id)?.cotaQuestoes, d.questoesQtd, `${id}/${d.id}`);
     }
-    assert.equal(soma([s.pontosMaximos]), soma(concurso.disciplinas.map((d) => d.questoesQtd * d.peso)), `${id}: pontos`);
+    assert.equal(soma([s.pontosMaximos]), soma(concurso.disciplinas.map((d) => d.questoesQtd * (d.valorQuestao ?? d.peso))), `${id}: pontos`);
     assert.ok(s.pontosMaximos <= pontuacaoMaxima + 0.01, `${id}: ${s.pontosMaximos} pontos na objetiva, ${pontuacaoMaxima} no edital`);
     const minutos = minutosDaProva(concurso.edital?.duracao);
     if (minutos) assert.equal(s.duracaoMinutosSugerida, minutos, id);

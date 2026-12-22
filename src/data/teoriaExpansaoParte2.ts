@@ -81,7 +81,7 @@ export const TEORIA_EXPANSAO_PARTE_2: Record<string, TopicoTeoriaItem[]> = {
         'Art. 261 (Suspensão por Pontos em 12 meses — Lei 14.071/20): 20 pontos (com 2 ou mais gravíssimas); 30 pontos (com 1 gravíssima); 40 pontos (SEM gravíssima, OU para condutor com EAR — Exerce Atividade Remunerada — independentemente da natureza das infrações)',
         'Validade do Exame de Aptidão Física e Mental (Art. 147 — Lei 14.071/20): 10 anos (< 50 anos); 5 anos (50 a 69 anos); 3 anos (>= 70 anos)',
         'Permissão para Dirigir (PPD — 1 ano): NÃO pode cometer nenhuma infração GRAVÍSSIMA ou GRAVE, nem ser REINCIDENTE em infração MÉDIA (infrações leves não impedem a CNH definitiva)',
-        'Art. 281, parágrafo único, II: O auto de infração será ARQUIVADO se a Notificação de Autuação (NA) não for expedida no prazo máximo de 30 DIAS (contados da infração)',
+        'Art. 281, § 1º, II: O auto de infração será ARQUIVADO se a Notificação de Autuação (NA) não for expedida no prazo máximo de 30 DIAS (contados da infração)',
         'Art. 282, § 6º-A (Lei 14.229/21): Prazo de 180 dias (sem defesa prévia) ou 360 dias (com defesa prévia) para expedir a Notificação de Penalidade, sob pena de decadência do direito de aplicar a penalidade',
       ],
       resumoDoutrinario:

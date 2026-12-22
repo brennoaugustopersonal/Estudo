@@ -1,5 +1,5 @@
 import type { Questao, ConcursoId } from '../types';
-import { ehCarreiraMilitar, militaresQueCobram } from '../utils/vinculoMilitar';
+import { ligadaPeloEdital, carreirasQueCobram } from '../utils/vinculoEdital';
 import { ESTADOS_BRASIL_META } from './brasilEstados';
 
 const TODOS_PM: ConcursoId[] = ESTADOS_BRASIL_META.map(
@@ -798,8 +798,8 @@ const TREINO_POLICIA_PENAL = new Set([
 export function aplicarVinculoMatrizNacional(questoes: Questao[]): Questao[] {
   return questoes.map((q) => {
     const d = q.disciplinaId;
-    const alvos = new Set<ConcursoId>(q.concursoAlvo.filter((id) => !ehCarreiraMilitar(id)));
-    const militares = militaresQueCobram(d, q.topicoId);
+    const alvos = new Set<ConcursoId>(q.concursoAlvo.filter((id) => !ligadaPeloEdital(id)));
+    const militares = carreirasQueCobram(d, q.topicoId);
     if (ALVOS_EXPLICITOS.has(q.id)) {
       const explicitos = militares.filter((id) => q.concursoAlvo.includes(id));
       for (const id of explicitos.length ? explicitos : militares) alvos.add(id);

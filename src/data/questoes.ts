@@ -14,6 +14,7 @@ import { QUESTOES_SUTRAN_ENFERMAGEM } from './questoesSutranEnfermagem';
 import { gerarQuestoesCarreiras2026 } from './questoesExpansaoCarreiras2026';
 import { gerarQuestoesPcma2026 } from './questoesExpansaoPcma2026';
 import { QUESTOES_MILITARES_POR_AULA } from './questoesMilitares/index';
+import { QUESTOES_MARANHAO } from './questoesMaranhao/index';
 import { QUESTOES_POR_AULA } from './questoesPorAula';
 import { apelidosDosCadernosAntigos } from './cadernosNacionaisAntigos';
 import { CONCURSOS_DATA } from './concursos';
@@ -2134,6 +2135,7 @@ const QUESTOES_CURADAS_BRUTAS: Questao[] = [
   ...gerarQuestoesPcma2026(),
   ...QUESTOES_POR_AULA,
   ...QUESTOES_MILITARES_POR_AULA,
+  ...QUESTOES_MARANHAO,
 ];
 
 const DISCIPLINAS_COMPARTILHADAS_PCTO = new Set([

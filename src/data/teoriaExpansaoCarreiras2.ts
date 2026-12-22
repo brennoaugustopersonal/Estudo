@@ -224,7 +224,7 @@ export const TEORIA_NOVOS_MODULOS_CARREIRAS: ModuloDisciplinaTeoria[] = [
         subtitulo: 'Prazo de 30 dias da Notificação da Autuação (NA), Indicação de Condutor, Defesa Prévia, JARI e CETRAN',
         artigosOuFundamentos: [
           'Resolução CONTRAN nº 918/2022 (substituiu a antiga Res. 619/2016)',
-          'CTB Art. 281, parágrafo único, II: Prazo máximo de 30 DIAS para expedição da Notificação da Autuação (NA), sob pena de arquivamento do AIT',
+          'CTB Art. 281, § 1º, II: Prazo máximo de 30 DIAS para expedição da Notificação da Autuação (NA), sob pena de arquivamento do AIT',
           'CTB Art. 282, § 6º (Lei 14.229/21): Prazo de 180 dias (sem defesa prévia) ou 360 dias (com defesa prévia) para expedição da Notificação da Penalidade (NP), sob pena de decadência',
           'Súmula 312 STJ: É obrigatória a dupla notificação (Autuação + Penalidade) no processo administrativo de trânsito',
         ],

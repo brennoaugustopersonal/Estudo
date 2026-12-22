@@ -212,6 +212,9 @@ export const EDITAIS_SUTRAN_ENFERMAGEM_DATA: Concurso[] = [
   // ==========================================================
   {
     id: 'tec-enfermagem-imperatriz',
+    semTaf: true,
+    modeloReferencia:
+      'Não localizamos edital aberto para este cargo. As matérias, os números e a banca são um modelo do app, montado com o que os concursos municipais de enfermagem costumam cobrar.',
     nome: 'Técnico de Enfermagem — Prefeitura de Imperatriz',
     sigla: 'TÉC-ENF ITZ',
     orgao: 'Prefeitura Municipal de Imperatriz — Secretaria Municipal de Saúde (SEMUS-ITZ)',

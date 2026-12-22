@@ -10,6 +10,11 @@ function familias(concurso: Concurso): string[] {
   if (categoria === 'CFO') return ['CFO', subcategoria.includes('CBM') || concurso.id.startsWith('cfo-cbm') ? 'CBM' : 'PM'];
   if (concurso.id === 'prf-policial') return ['PRF', 'Trânsito'];
   if (concurso.id === 'pf-agente') return ['PF', 'Polícia Civil'];
+  if (categoria === 'GOVERNO_MA') {
+    if (/detran/i.test(subcategoria)) return [categoria, 'ADMINISTRATIVO', 'Trânsito'];
+    return subcategoria === 'IPREV' ? [categoria, 'PREVIDENCIA', 'ADMINISTRATIVO'] : [categoria, 'ADMINISTRATIVO'];
+  }
+  if (categoria === 'IMPERATRIZ') return subcategoria === 'Semed' ? ['SEMED', categoria] : [categoria, 'ADMINISTRATIVO'];
   if (/tr[âa]nsito|detran/i.test(subcategoria)) return ['Trânsito'];
   if (categoria === 'OUTRAS') return [subcategoria];
   return categoria ? [categoria] : [];

@@ -2,6 +2,8 @@ import { Concurso } from '../types';
 import { EDITAL_PCTO_CONCURSO } from './editalPcto';
 import { EDITAIS_POLICIA_CIVIL_DATA } from './editaisPoliciaCivil';
 import { CARREIRAS_MILITARES_DATA } from './carreirasMilitares';
+import { CARREIRAS_GOVERNO_MA_DATA } from './editaisGovernoMA';
+import { CARREIRAS_IMPERATRIZ_DATA } from './editaisImperatriz';
 import { EDITAIS_SUTRAN_ENFERMAGEM_DATA } from './editaisSutranEnfermagem';
 import { aplicarExpansaoEditais } from './editaisExpansao';
 import { EDITAIS_NACIONAIS_DATA, enriquecerConcursoMetadados } from './editaisNacionais';
@@ -1564,4 +1566,6 @@ export const CONCURSOS_DATA: Concurso[] = [
   ...EDITAIS_POLICIA_CIVIL_DATA,
   ...CARREIRAS_MILITARES_DATA,
   ...EDITAIS_NACIONAIS_DATA,
+  ...CARREIRAS_GOVERNO_MA_DATA,
+  ...CARREIRAS_IMPERATRIZ_DATA,
 ].map(enriquecerConcursoMetadados);

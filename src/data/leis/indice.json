@@ -238,5 +238,57 @@
   "artigos": 33,
   "mudancas": 2,
   "ultima": "LC 219/2025"
+ },
+ "ldb": {
+  "artigos": 120,
+  "mudancas": 7,
+  "ultima": "Lei 15.468/2026"
+ },
+ "psicologia-escola": {
+  "artigos": 3,
+  "mudancas": 0
+ },
+ "violencia-escolar": {
+  "artigos": 10,
+  "mudancas": 0
+ },
+ "servico-social": {
+  "artigos": 25,
+  "mudancas": 0,
+  "ultima": "Lei 12.317/2010"
+ },
+ "direito-financeiro": {
+  "artigos": 116,
+  "mudancas": 0,
+  "ultima": "LC 208/2024"
+ },
+ "regimes-proprios": {
+  "artigos": 14,
+  "mudancas": 0,
+  "ultima": "Lei 13.846/2019"
+ },
+ "calculo-aposentadorias": {
+  "artigos": 20,
+  "mudancas": 1,
+  "ultima": "Lei 15.367/2026"
+ },
+ "usuario-servico-publico": {
+  "artigos": 26,
+  "mudancas": 0,
+  "ultima": "Lei 14.534/2023"
+ },
+ "anticorrupcao": {
+  "artigos": 31,
+  "mudancas": 0
+ },
+ "estatais": {
+  "artigos": 98,
+  "mudancas": 2,
+  "ultima": "Lei 15.177/2025"
+ },
+ "sistemas-financeiros": {
+  "artigos": 41,
+  "mudancas": 0,
+  "ultima": "Lei 13.464/2017"
  }
 }

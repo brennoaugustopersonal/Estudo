@@ -4,7 +4,7 @@ import { DISCIPLINAS_CANONICAS_MAP } from '../data/disciplinasCanonicas';
 import { avisarMudancaLegislativa } from './atualizacaoLegislativa';
 import { disciplinasDeTreino } from './editalLinks';
 import { aulaDoTopico } from './indiceTeoria';
-import { ehCarreiraMilitar, militaresQueCobram } from './vinculoMilitar';
+import { ligadaPeloEdital, carreirasQueCobram } from './vinculoEdital';
 
 export interface ProvaReal {
   id: string;
@@ -109,7 +109,7 @@ interface PerfilConcurso {
 
 let perfis: PerfilConcurso[] | undefined;
 function perfisDosConcursos(): PerfilConcurso[] {
-  perfis ??= CONCURSOS_DATA.filter((c) => !ehCarreiraMilitar(c.id)).map((concurso) => ({
+  perfis ??= CONCURSOS_DATA.filter((c) => !ligadaPeloEdital(c.id)).map((concurso) => ({
     concurso,
     treino: new Set(concurso.disciplinas.flatMap((d) => [...disciplinasDeTreino(concurso.id, d)])),
     edital: semAcento(
@@ -171,7 +171,7 @@ export function montarBancoProvasReais(indice: ProvaReal[], pacotes: PacoteProva
       // O curso de formação vem depois da aprovação: vale como treino da banca, não como prova do cargo.
       const doCargo = [...new Set(origem.filter((p) => !ehCursoDeFormacao(p)).flatMap(concursosDaProva))];
       const ufs = new Set<string>(origem.map((p) => p.uf));
-      const cobram = [...concursosQueCobram(disciplina, ufs), ...militaresQueCobram(disciplina, topicoId, ufs)];
+      const cobram = [...concursosQueCobram(disciplina, ufs), ...carreirasQueCobram(disciplina, topicoId, ufs)];
       alvo = { todos: [...new Set([...doCargo, ...cobram])], doCargo };
       alvos.set(chave, alvo);
     }

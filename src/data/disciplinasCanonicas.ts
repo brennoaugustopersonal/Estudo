@@ -42,4 +42,8 @@ export const DISCIPLINAS_CANONICAS_MAP: Record<string, string> = {
   'enfermagem-sus': 'SUS, Legislação em Saúde e Ética (COFEN)',
   'enfermagem-clinica': 'Enfermagem Clínica, Biossegurança e Urgência',
   'teoria-musical': 'Teoria Musical',
+  'dir-previdenciario': 'Direito Previdenciário',
+  educacao: 'Educação e Legislação Educacional',
+  psicologia: 'Psicologia Escolar e Educacional',
+  'servico-social': 'Serviço Social',
 };
