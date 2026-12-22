@@ -5,8 +5,6 @@ import type { ConteudoAprofundadoTopico } from './teoriaAprofundamentoJuridico';
  */
 export const TEORIA_APROFUNDAMENTO_ADM: Record<string, ConteudoAprofundadoTopico> = {
   'organizacao-administrativa-indireta': {
-    leiSecaDiplomaId: 'cf88-seguranca',
-    leiSecaBusca: 'Art. 37',
     secoesDoutrina: [
       {
         titulo: '1. Desconcentração vs Descentralização e Autarquias / Fundações',
@@ -88,8 +86,6 @@ export const TEORIA_APROFUNDAMENTO_ADM: Record<string, ConteudoAprofundadoTopico
   },
 
   'responsabilidade-civil-estado': {
-    leiSecaDiplomaId: 'cf88-seguranca',
-    leiSecaBusca: 'Art. 37',
     secoesDoutrina: [
       {
         titulo: '1. Teoria do Risco Administrativo (Art. 37, § 6º CF/88) e Dupla Garantia',
@@ -171,8 +167,6 @@ export const TEORIA_APROFUNDAMENTO_ADM: Record<string, ConteudoAprofundadoTopico
   },
 
   'agentes-publicos-processo-administrativo': {
-    leiSecaDiplomaId: 'cf88-seguranca',
-    leiSecaBusca: 'Art. 37',
     secoesDoutrina: [
       {
         titulo: '1. Classificação dos Agentes Públicos e Provimento Originário/Derivado',
@@ -252,8 +246,6 @@ export const TEORIA_APROFUNDAMENTO_ADM: Record<string, ConteudoAprofundadoTopico
   },
 
   'adm-organizacao-administrativa': {
-    leiSecaDiplomaId: 'cf88-seguranca',
-    leiSecaBusca: 'Art. 37',
     secoesDoutrina: [
       {
         titulo: '1. Órgãos Públicos: Classificação Doutrinária e Teoria do Órgão',
@@ -330,8 +322,6 @@ export const TEORIA_APROFUNDAMENTO_ADM: Record<string, ConteudoAprofundadoTopico
   },
 
   'adm-agentes-publicos-8112': {
-    leiSecaDiplomaId: 'cf88-seguranca',
-    leiSecaBusca: 'Art. 37',
     secoesDoutrina: [
       {
         titulo: '1. Lei nº 8.112/1990 (Servidores Federais — PF / PRF / DEPEN): Posse, Exercício e Estágio',
@@ -415,8 +405,6 @@ export const TEORIA_APROFUNDAMENTO_ADM: Record<string, ConteudoAprofundadoTopico
   },
 
   'adm-bens-publicos-intervencao': {
-    leiSecaDiplomaId: 'cf88-seguranca',
-    leiSecaBusca: 'Art. 5',
     secoesDoutrina: [
       {
         titulo: '1. Classificação e Regime Jurídico dos Bens Públicos (Arts. 98 a 103 CC)',
@@ -497,8 +485,6 @@ export const TEORIA_APROFUNDAMENTO_ADM: Record<string, ConteudoAprofundadoTopico
   },
 
   'adm-processo-9784-controle-improbidade': {
-    leiSecaDiplomaId: 'cf88-seguranca',
-    leiSecaBusca: 'Art. 37',
     secoesDoutrina: [
       {
         titulo: '1. Processo Administrativo Federal (Lei nº 9.784/1999): Prazos, Competência e Decadência',

@@ -139,8 +139,8 @@ export interface TopicoEdital {
   teoriaModuloId?: string;
   teoriaTopicoId?: string;
   questoesDisciplinaId?: string;
-  leiSecaDiplomaId?: string;
-  leiSecaBusca?: string;
+  /** Estatuto ou regulamento próprio da carreira, além das leis da aula. */
+  leiDaCarreira?: string;
 }
 
 export interface ProvaInventario {

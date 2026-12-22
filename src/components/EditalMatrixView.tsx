@@ -17,6 +17,7 @@ import {
   calcularProximosPassosEdital,
   calcularTrilhaProgressaoEdital,
 } from '../utils/bancaEditalIntelligence';
+import { rotuloRefLei } from '../utils/leiSecaAcervo';
 import { rotuloTreino } from '../utils/treinoAula';
 import type { CampoChecklistEdital } from '../types/autonomy';
 import {
@@ -490,13 +491,13 @@ export const EditalMatrixView: React.FC = () => {
                           onClick={() => {
                             if (passo.acaoRecomendada === 'teoria' && passo.teoriaModuloId) {
                               abrirTeoriaTopico(passo.teoriaModuloId, passo.teoriaTopicoId);
-                            } else if (passo.leiSecaDiplomaId) {
-                              abrirLeiSecaComFiltro({ diplomaId: passo.leiSecaDiplomaId, busca: passo.leiSecaBusca });
+                            } else if (passo.leis[0]) {
+                              abrirLeiSecaComFiltro({ leiId: passo.leis[0].id, artigo: passo.leis[0].artigo });
                             }
                           }}
                           className="inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg text-xs font-semibold bg-slate-900 text-white hover:bg-orange-700 dark:bg-orange-700 shrink-0 cursor-pointer"
                         >
-                          {passo.acaoRecomendada === 'teoria' ? 'Estudar Teoria' : 'Ler Lei Seca'}
+                          {passo.acaoRecomendada === 'teoria' ? 'Estudar Teoria' : `Ler ${rotuloRefLei(passo.leis[0])}`}
                           <ArrowRight className="w-3 h-3" />
                         </button>
                       )}
@@ -741,21 +742,17 @@ export const EditalMatrixView: React.FC = () => {
                                       <span>{links.teoriaModuloId ? 'Estudar Teoria' : 'Sem aula vinculada'}</span>
                                     </button>
 
-                                    {links.leiSecaDiplomaId && (
+                                    {links.leis.map((ref) => (
                                       <button
+                                        key={`${ref.id}:${ref.artigo}`}
                                         type="button"
-                                        onClick={() =>
-                                          abrirLeiSecaComFiltro({
-                                            diplomaId: links.leiSecaDiplomaId,
-                                            busca: links.leiSecaBusca,
-                                          })
-                                        }
+                                        onClick={() => abrirLeiSecaComFiltro({ leiId: ref.id, artigo: ref.artigo })}
                                         className="px-3 py-1.5 text-xs font-semibold text-orange-800 bg-orange-50 border border-orange-200 rounded-lg hover:bg-orange-100 transition-colors inline-flex items-center gap-1.5 cursor-pointer dark:text-[#f97316] dark:bg-orange-500/12 dark:border-orange-500/35 dark:hover:bg-orange-500/20"
                                       >
                                         <Scale className="w-3.5 h-3.5" />
-                                        <span>Lei Seca</span>
+                                        <span>{rotuloRefLei(ref)}</span>
                                       </button>
-                                    )}
+                                    ))}
 
                                     {botaoTreino(topico.id, topico.nome, links.questoesDisciplinaId, links.teoriaTopicoId)}
 

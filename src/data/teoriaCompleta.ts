@@ -61,8 +61,6 @@ export interface TopicoTeoriaItem {
   jurisprudenciaVinculada?: string[];
   miniQuizFixacao?: MiniQuestaoFixacao[];
   questoesDisciplinaId?: string;
-  leiSecaDiplomaId?: string;
-  leiSecaBusca?: string;
 }
 
 export interface ModuloDisciplinaTeoria {

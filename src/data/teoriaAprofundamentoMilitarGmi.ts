@@ -5,8 +5,6 @@ import type { ConteudoAprofundadoTopico } from './teoriaAprofundamentoJuridico';
  */
 export const TEORIA_APROFUNDAMENTO_MILITAR_GMI: Record<string, ConteudoAprofundadoTopico> = {
   'cpm-crimes-especie': {
-    leiSecaDiplomaId: 'direito-militar',
-    leiSecaBusca: 'Art. 9',
     secoesDoutrina: [
       {
         titulo: '1. Crimes Militares em Espécie (Arts. 149 a 354 CPM): Deserção, Desrespeito, Insubordinação e Abandono',
@@ -79,8 +77,6 @@ export const TEORIA_APROFUNDAMENTO_MILITAR_GMI: Record<string, ConteudoAprofunda
   },
 
   'cppm-ipm-prisao-militar': {
-    leiSecaDiplomaId: 'direito-militar',
-    leiSecaBusca: 'Art. 12',
     secoesDoutrina: [
       {
         titulo: '1. Inquérito Policial Militar — IPM (Arts. 9º a 28 CPPM): Prazos e Encarregado',
@@ -162,8 +158,6 @@ export const TEORIA_APROFUNDAMENTO_MILITAR_GMI: Record<string, ConteudoAprofunda
   },
 
   'mil-crimes-autoridade-disciplina-servico': {
-    leiSecaDiplomaId: 'direito-militar',
-    leiSecaBusca: 'Art. 149',
     secoesDoutrina: [
       {
         titulo: '1. Violência contra Superior e Inferior (Arts. 157 a 176 CPM) & Rigor Excessivo',
@@ -244,8 +238,6 @@ export const TEORIA_APROFUNDAMENTO_MILITAR_GMI: Record<string, ConteudoAprofunda
   },
 
   'mil-ipm-prisao-menagem-cppm': {
-    leiSecaDiplomaId: 'direito-militar',
-    leiSecaBusca: 'Art. 243',
     secoesDoutrina: [
       {
         titulo: '1. Menagem (Arts. 263 a 269 CPPM) — Instituto Cautelar Típico da Justiça Militar',
@@ -331,8 +323,6 @@ export const TEORIA_APROFUNDAMENTO_MILITAR_GMI: Record<string, ConteudoAprofunda
   },
 
   'mil-estatuto-pmma-rdpm': {
-    leiSecaDiplomaId: 'direito-militar',
-    leiSecaBusca: 'Art. 144',
     secoesDoutrina: [
       {
         titulo: '1. Estatuto dos Policiais Militares do Maranhão (Lei Estadual nº 6.513/1995): Hierarquia, Disciplina e Carreira',
@@ -414,8 +404,6 @@ export const TEORIA_APROFUNDAMENTO_MILITAR_GMI: Record<string, ConteudoAprofunda
   },
 
   'criacao-investidura-controle-13022': {
-    leiSecaDiplomaId: 'estatuto-guardas',
-    leiSecaBusca: 'Art. 10',
     secoesDoutrina: [
       {
         titulo: '1. Criação, Capacitação e Requisitos de Investidura (Arts. 6º a 12 Lei nº 13.022/2014)',
@@ -497,8 +485,6 @@ export const TEORIA_APROFUNDAMENTO_MILITAR_GMI: Record<string, ConteudoAprofunda
   },
 
   'porte-arma-susp-jurisprudencia-gmi': {
-    leiSecaDiplomaId: 'estatuto-guardas',
-    leiSecaBusca: 'Art. 16',
     secoesDoutrina: [
       {
         titulo: '1. Porte de Arma das Guardas Municipais (STF ADC 38 / ADI 5538 & Lei 10.826/03)',
@@ -580,8 +566,6 @@ export const TEORIA_APROFUNDAMENTO_MILITAR_GMI: Record<string, ConteudoAprofunda
   },
 
   'gmi-stf-re608588-poder-policia-2025': {
-    leiSecaDiplomaId: 'estatuto-guardas',
-    leiSecaBusca: 'Art. 144',
     secoesDoutrina: [
       {
         titulo: '1. STF RE 608.588 / Tema 656 (Fevereiro/2025): Policiamento Ostensivo & Comunitário das Guardas!',

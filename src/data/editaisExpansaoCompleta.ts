@@ -189,7 +189,6 @@ const DISCIPLINAS_EXTRAS_POR_CONCURSO: Record<string, DisciplinaEdital[]> = {
           teoriaModuloId: 'direito-penal-completo',
           teoriaTopicoId: 'teoria-do-crime-tripartite',
           questoesDisciplinaId: 'dir-penal',
-          leiSecaDiplomaId: 'codigo-penal',
         },
         {
           id: 'prf-dh-uso-forca-susp',
@@ -207,7 +206,6 @@ const DISCIPLINAS_EXTRAS_POR_CONCURSO: Record<string, DisciplinaEdital[]> = {
           teoriaModuloId: 'seguranca-criminologia-susp',
           teoriaTopicoId: 'uso-diferenciado-forca-portaria-4226',
           questoesDisciplinaId: 'direitos-humanos',
-          leiSecaDiplomaId: 'abuso-autoridade-13869',
         },
         {
           id: 'prf-redacao-oficial',
@@ -292,7 +290,6 @@ const DISCIPLINAS_EXTRAS_POR_CONCURSO: Record<string, DisciplinaEdital[]> = {
           teoriaModuloId: 'direito-constitucional-seguranca',
           teoriaTopicoId: 'pf-competencias-federais-109',
           questoesDisciplinaId: 'constitucional',
-          leiSecaDiplomaId: 'cf88-seguranca',
         },
         {
           id: 'pf-dir-adm-8112-14230',
@@ -310,7 +307,6 @@ const DISCIPLINAS_EXTRAS_POR_CONCURSO: Record<string, DisciplinaEdital[]> = {
           teoriaModuloId: 'direito-administrativo-completo',
           teoriaTopicoId: 'improbidade-administrativa-14230',
           questoesDisciplinaId: 'dir-administrativo',
-          leiSecaDiplomaId: 'licitacoes-improbidade',
         },
         {
           id: 'pf-dir-redacao-oficial',
@@ -352,7 +348,6 @@ const DISCIPLINAS_EXTRAS_POR_CONCURSO: Record<string, DisciplinaEdital[]> = {
           teoriaModuloId: 'legislacao-penal-extravagante',
           teoriaTopicoId: 'leg-orcrim-12850-lavagem-9613',
           questoesDisciplinaId: 'legislacao-especial',
-          leiSecaDiplomaId: 'drogas-lavagem',
         },
         {
           id: 'pf-cpp-ip-provas-abuso',
@@ -370,7 +365,6 @@ const DISCIPLINAS_EXTRAS_POR_CONCURSO: Record<string, DisciplinaEdital[]> = {
           teoriaModuloId: 'direito-processual-penal-completo',
           teoriaTopicoId: 'inquerito-policial-caracteristicas',
           questoesDisciplinaId: 'dir-processual-penal',
-          leiSecaDiplomaId: 'codigo-processo-penal',
         },
         {
           id: 'pf-criminologia-le',
@@ -609,7 +603,6 @@ const DISCIPLINAS_EXTRAS_POR_CONCURSO: Record<string, DisciplinaEdital[]> = {
           teoriaModuloId: 'seguranca-criminologia-susp',
           teoriaTopicoId: 'susp-lei-13675-2018',
           questoesDisciplinaId: 'execucao-penal',
-          leiSecaDiplomaId: 'lep-lei-7210',
         },
       ],
     },
@@ -636,7 +629,6 @@ const DISCIPLINAS_EXTRAS_POR_CONCURSO: Record<string, DisciplinaEdital[]> = {
           teoriaModuloId: 'direito-administrativo-completo',
           teoriaTopicoId: 'responsabilidade-civil-estado',
           questoesDisciplinaId: 'dir-administrativo',
-          leiSecaDiplomaId: 'abuso-autoridade-13869',
         },
         {
           id: 'pp-redacao-discursiva',
@@ -727,7 +719,6 @@ const DISCIPLINAS_EXTRAS_POR_CONCURSO: Record<string, DisciplinaEdital[]> = {
           teoriaModuloId: 'seguranca-criminologia-susp',
           teoriaTopicoId: 'susp-lei-13675-2018',
           questoesDisciplinaId: 'especifica-gmi',
-          leiSecaDiplomaId: 'estatuto-guardas-13022',
         },
         {
           id: 'gmi-red-oficio',
@@ -814,7 +805,6 @@ const DISCIPLINAS_EXTRAS_POR_CONCURSO: Record<string, DisciplinaEdital[]> = {
           teoriaModuloId: 'direito-administrativo-completo',
           teoriaTopicoId: 'principios-atos-administrativos',
           questoesDisciplinaId: 'dir-administrativo',
-          leiSecaDiplomaId: 'cf88-seguranca',
         },
         {
           id: 'setran-itz-1593',
@@ -833,7 +823,6 @@ const DISCIPLINAS_EXTRAS_POR_CONCURSO: Record<string, DisciplinaEdital[]> = {
           teoriaModuloId: 'legislacao-municipal-imperatriz',
           teoriaTopicoId: 'estatuto-imperatriz-prazos',
           questoesDisciplinaId: 'legislacao-imperatriz',
-          leiSecaDiplomaId: 'legislacao-municipal-itz',
         },
       ],
     },

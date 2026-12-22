@@ -5,8 +5,6 @@ import type { ConteudoAprofundadoTopico } from './teoriaAprofundamentoJuridico';
  */
 export const TEORIA_APROFUNDAMENTO_PENAL: Record<string, ConteudoAprofundadoTopico> = {
   'crimes-contra-vida-feminicidio-2024': {
-    leiSecaDiplomaId: 'codigo-penal',
-    leiSecaBusca: 'Art. 121',
     secoesDoutrina: [
       {
         titulo: '1. Homicídio Privilegiado, Qualificado e Feminicídio Autônomo (Lei nº 14.994/2024)',
@@ -87,8 +85,6 @@ export const TEORIA_APROFUNDAMENTO_PENAL: Record<string, ConteudoAprofundadoTopi
   },
 
   'crimes-contra-patrimonio': {
-    leiSecaDiplomaId: 'codigo-penal',
-    leiSecaBusca: 'Art. 155',
     secoesDoutrina: [
       {
         titulo: '1. Furto (Art. 155), Roubo (Art. 157), Extorsão (Art. 158) e Teoria da Amotio',
@@ -188,8 +184,6 @@ export const TEORIA_APROFUNDAMENTO_PENAL: Record<string, ConteudoAprofundadoTopi
   },
 
   'excludentes-ilicitude-concurso-pessoas': {
-    leiSecaDiplomaId: 'codigo-penal',
-    leiSecaBusca: 'Art. 23',
     secoesDoutrina: [
       {
         titulo: '1. Excludentes de Ilicitude e Excessos Puníveis (Arts. 23 a 25 CP)',
@@ -277,8 +271,6 @@ export const TEORIA_APROFUNDAMENTO_PENAL: Record<string, ConteudoAprofundadoTopi
   },
 
   'penal-aplicacao-lei-tempo-espaco': {
-    leiSecaDiplomaId: 'codigo-penal',
-    leiSecaBusca: 'Art. 1',
     secoesDoutrina: [
       {
         titulo: '1. Princípio da Legalidade, Lei Penal no Tempo (LUTA) e Crimes Permanentes',
@@ -365,8 +357,6 @@ export const TEORIA_APROFUNDAMENTO_PENAL: Record<string, ConteudoAprofundadoTopi
   },
 
   'penal-teoria-crime-erro': {
-    leiSecaDiplomaId: 'codigo-penal',
-    leiSecaBusca: 'Art. 14',
     secoesDoutrina: [
       {
         titulo: '1. Iter Criminis, Tentativa, Desistência Voluntária, Arrependimento e Crime Impossível',
@@ -452,8 +442,6 @@ export const TEORIA_APROFUNDAMENTO_PENAL: Record<string, ConteudoAprofundadoTopi
   },
 
   'penal-concurso-pessoas-crimes': {
-    leiSecaDiplomaId: 'codigo-penal',
-    leiSecaBusca: 'Art. 29',
     secoesDoutrina: [
       {
         titulo: '1. Teoria do Domínio do Fato, Autoria Mediata e Conivência ("Participação Negativa")',
@@ -534,8 +522,6 @@ export const TEORIA_APROFUNDAMENTO_PENAL: Record<string, ConteudoAprofundadoTopi
   },
 
   'penal-extincao-punibilidade-crimes-especie': {
-    leiSecaDiplomaId: 'codigo-penal',
-    leiSecaBusca: 'Art. 107',
     secoesDoutrina: [
       {
         titulo: '1. Extinção da Punibilidade (Art. 107 CP) e Prescrição Penal',

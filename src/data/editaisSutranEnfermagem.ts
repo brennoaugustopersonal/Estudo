@@ -63,7 +63,6 @@ export const EDITAIS_SUTRAN_ENFERMAGEM_DATA: Concurso[] = [
             teoriaModuloId: 'sutran-detran-engenharia-fiscalizacao',
             teoriaTopicoId: 'sutran-competencias-art22-art24',
             questoesDisciplinaId: 'ctb-especifica',
-            leiSecaDiplomaId: 'ctb-lei-9503',
           },
           {
             id: 'infracoes-penalidades-medidas',
@@ -82,7 +81,6 @@ export const EDITAIS_SUTRAN_ENFERMAGEM_DATA: Concurso[] = [
             teoriaModuloId: 'ctb-legislacao-transito',
             teoriaTopicoId: 'ctb-penalidades-medidas-adm',
             questoesDisciplinaId: 'ctb-especifica',
-            leiSecaDiplomaId: 'ctb-lei-9503',
           },
           {
             id: 'crimes-transito-ctb',
@@ -100,7 +98,6 @@ export const EDITAIS_SUTRAN_ENFERMAGEM_DATA: Concurso[] = [
             teoriaModuloId: 'sutran-detran-engenharia-fiscalizacao',
             teoriaTopicoId: 'sutran-direcao-crimes-transito',
             questoesDisciplinaId: 'ctb-especifica',
-            leiSecaDiplomaId: 'ctb-lei-9503',
           },
         ],
       },
@@ -126,7 +123,6 @@ export const EDITAIS_SUTRAN_ENFERMAGEM_DATA: Concurso[] = [
             teoriaModuloId: 'sutran-detran-engenharia-fiscalizacao',
             teoriaTopicoId: 'sutran-sinalizacao-mbft-985',
             questoesDisciplinaId: 'contran-mbft',
-            leiSecaDiplomaId: 'resolucoes-contran',
           },
           {
             id: 'direcao-defensiva-socorros',
@@ -144,7 +140,6 @@ export const EDITAIS_SUTRAN_ENFERMAGEM_DATA: Concurso[] = [
             teoriaModuloId: 'sutran-detran-engenharia-fiscalizacao',
             teoriaTopicoId: 'sutran-direcao-crimes-transito',
             questoesDisciplinaId: 'contran-mbft',
-            leiSecaDiplomaId: 'resolucoes-contran',
           },
         ],
       },
@@ -209,7 +204,6 @@ export const EDITAIS_SUTRAN_ENFERMAGEM_DATA: Concurso[] = [
             teoriaModuloId: 'direito-constitucional-seguranca',
             teoriaTopicoId: 'art-144-seguranca-publica',
             questoesDisciplinaId: 'constitucional',
-            leiSecaDiplomaId: 'cf88-seguranca',
           },
           {
             id: 'poder-policia-atos-sutran',
@@ -226,7 +220,6 @@ export const EDITAIS_SUTRAN_ENFERMAGEM_DATA: Concurso[] = [
             teoriaModuloId: 'direito-administrativo-completo',
             teoriaTopicoId: 'principios-atos-administrativos',
             questoesDisciplinaId: 'dir-administrativo',
-            leiSecaDiplomaId: 'abuso-autoridade-13869',
           },
         ],
       },
@@ -267,7 +260,6 @@ export const EDITAIS_SUTRAN_ENFERMAGEM_DATA: Concurso[] = [
             teoriaModuloId: 'historia-geo-imperatriz-ma',
             teoriaTopicoId: 'fundacao-imperatriz',
             questoesDisciplinaId: 'geohistoria-imperatriz',
-            leiSecaDiplomaId: 'legislacao-municipal-itz',
           },
         ],
       },
@@ -336,7 +328,6 @@ export const EDITAIS_SUTRAN_ENFERMAGEM_DATA: Concurso[] = [
             teoriaModuloId: 'enfermagem-sus-legislacao',
             teoriaTopicoId: 'enf-sus-8080-8142-cf',
             questoesDisciplinaId: 'enfermagem-sus',
-            leiSecaDiplomaId: 'legislacao-sus-enfermagem',
           },
           {
             id: 'pnab-esf-vigilancia',
@@ -354,7 +345,6 @@ export const EDITAIS_SUTRAN_ENFERMAGEM_DATA: Concurso[] = [
             teoriaModuloId: 'enfermagem-sus-legislacao',
             teoriaTopicoId: 'enf-pnab-esf-vigilancia',
             questoesDisciplinaId: 'enfermagem-sus',
-            leiSecaDiplomaId: 'legislacao-sus-enfermagem',
           },
           {
             id: 'etica-cofen-7498',
@@ -372,7 +362,6 @@ export const EDITAIS_SUTRAN_ENFERMAGEM_DATA: Concurso[] = [
             teoriaModuloId: 'enfermagem-sus-legislacao',
             teoriaTopicoId: 'enf-etica-cofen-7498',
             questoesDisciplinaId: 'enfermagem-sus',
-            leiSecaDiplomaId: 'legislacao-sus-enfermagem',
           },
         ],
       },
@@ -555,7 +544,6 @@ export const EDITAIS_SUTRAN_ENFERMAGEM_DATA: Concurso[] = [
             teoriaModuloId: 'historia-geo-imperatriz-ma',
             teoriaTopicoId: 'fundacao-imperatriz',
             questoesDisciplinaId: 'geohistoria-imperatriz',
-            leiSecaDiplomaId: 'legislacao-municipal-itz',
           },
           {
             id: 'informatica-saude-enf',

@@ -211,8 +211,6 @@ export const TEORIA_APROFUNDAMENTO_BASICAS_TRANSITO: Record<string, ConteudoApro
   },
 
   'ctb-penalidades-medidas-adm': {
-    leiSecaDiplomaId: 'ctb-lei-9503',
-    leiSecaBusca: 'Art. 269',
     secoesDoutrina: [
       {
         titulo: '1. A Fronteira Dogmática do CTB: Penalidades (Art. 256) vs Medidas Administrativas (Art. 269)',
@@ -283,8 +281,6 @@ export const TEORIA_APROFUNDAMENTO_BASICAS_TRANSITO: Record<string, ConteudoApro
   },
 
   'ctb-alcool-recusa-crimes': {
-    leiSecaDiplomaId: 'ctb-lei-9503',
-    leiSecaBusca: 'Art. 165',
     secoesDoutrina: [
       {
         titulo: '1. Dupla Órbita da Alcoolemia: Infração Administrativa (165 / 165-A) vs Crime (Art. 306)',

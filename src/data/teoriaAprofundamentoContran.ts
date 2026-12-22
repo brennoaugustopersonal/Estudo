@@ -5,8 +5,6 @@ import type { ConteudoAprofundadoTopico } from './teoriaAprofundamentoJuridico';
  */
 export const TEORIA_APROFUNDAMENTO_CONTRAN: Record<string, ConteudoAprofundadoTopico> = {
   'contran-985-mbft-973-sinalizacao': {
-    leiSecaDiplomaId: 'contran-resolucoes',
-    leiSecaBusca: '985',
     secoesDoutrina: [
       {
         titulo: '1. Manual Brasileiro de Fiscalização de Trânsito — MBFT (Resolução CONTRAN nº 985/2022)',
@@ -87,8 +85,6 @@ export const TEORIA_APROFUNDAMENTO_CONTRAN: Record<string, ConteudoAprofundadoTo
   },
 
   'contran-996-1031-mobilidade-alcoolemia': {
-    leiSecaDiplomaId: 'contran-resolucoes',
-    leiSecaBusca: '996',
     secoesDoutrina: [
       {
         titulo: '1. Resolução CONTRAN nº 996/2023 (Ciclomotores, Bicicletas Elétricas e Autopropelidos)',
@@ -174,8 +170,6 @@ export const TEORIA_APROFUNDAMENTO_CONTRAN: Record<string, ConteudoAprofundadoTo
   },
 
   'direcao-defensiva-primeiros-socorros': {
-    leiSecaDiplomaId: 'ctb-transito',
-    leiSecaBusca: 'Art. 176',
     secoesDoutrina: [
       {
         titulo: '1. Os 5 Elementos da Direção Defensiva, Tipos de Colisão & Condições Adversas',
@@ -262,8 +256,6 @@ export const TEORIA_APROFUNDAMENTO_CONTRAN: Record<string, ConteudoAprofundadoTo
   },
 
   'contran-sinalizacao-viaria-973': {
-    leiSecaDiplomaId: 'contran-resolucoes',
-    leiSecaBusca: '973',
     secoesDoutrina: [
       {
         titulo: '1. Sinalização Vertical (Regulamentação, Advertência e Indicação) na Res. CONTRAN 973/22',
@@ -349,8 +341,6 @@ export const TEORIA_APROFUNDAMENTO_CONTRAN: Record<string, ConteudoAprofundadoTo
   },
 
   'contran-equipamentos-peso-dimensoes': {
-    leiSecaDiplomaId: 'contran-resolucoes',
-    leiSecaBusca: '882',
     secoesDoutrina: [
       {
         titulo: '1. Pesos e Dimensões de Veículos (Resolução CONTRAN nº 882/2021) — Campeã na PRF!',
@@ -430,8 +420,6 @@ export const TEORIA_APROFUNDAMENTO_CONTRAN: Record<string, ConteudoAprofundadoTo
   },
 
   'contran-primeiros-socorros-mecanica': {
-    leiSecaDiplomaId: 'ctb-transito',
-    leiSecaBusca: 'Art. 105',
     secoesDoutrina: [
       {
         titulo: '1. Primeiros Socorros Avançados no Trânsito: Hemorragias, Fraturas, Parada Cardiorrespiratória e Choques',

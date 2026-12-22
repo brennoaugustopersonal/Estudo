@@ -264,8 +264,6 @@ export const AULAS_LEGISLACAO_ESPECIAL: TopicoTeoriaItem[] = [
     titulo: 'Estatuto do Desarmamento (Lei 10.826/2003) Completo',
     subtitulo: 'Registro x porte, posse x porte ilegal, uso restrito, numeração raspada, disparo, comércio e tráfico internacional',
     disciplina,
-    lei: 'maria-penha-desarmamento',
-    leiBusca: '10.826',
     base: [
       'Art. 5º: o certificado de registro autoriza manter a arma em casa ou no trabalho, se for o titular ou responsável legal',
       'Art. 10: o porte é de competência da Polícia Federal, após autorização do Sinarm',
@@ -438,8 +436,6 @@ export const AULAS_LEGISLACAO_ESPECIAL: TopicoTeoriaItem[] = [
     titulo: 'Crimes Cibernéticos, Marco Civil e Prova Digital',
     subtitulo: 'Invasão de dispositivo, fraude eletrônica, competência, guarda de registros, sigilo e Convenção de Budapeste',
     disciplina,
-    lei: 'codigo-penal',
-    leiBusca: '154-A',
     base: [
       'Art. 154-A do CP: invasão de dispositivo informático',
       'Arts. 155, § 4º-B (4 a 10 anos), e 171, § 2º-A (4 a 8 anos), do CP: furto e estelionato por meio eletrônico, na redação da Lei 15.397/2026',

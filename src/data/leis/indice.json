@@ -1,0 +1,242 @@
+{
+ "cf": {
+  "artigos": 283,
+  "mudancas": 33,
+  "ultima": "EC 143/2026"
+ },
+ "cp": {
+  "artigos": 434,
+  "mudancas": 34,
+  "ultima": "Lei 15.517/2026"
+ },
+ "cpp": {
+  "artigos": 832,
+  "mudancas": 11,
+  "ultima": "Lei 15.487/2026"
+ },
+ "lep": {
+  "artigos": 219,
+  "mudancas": 11,
+  "ultima": "Lei 15.410/2026"
+ },
+ "ctb": {
+  "artigos": 515,
+  "mudancas": 9,
+  "ultima": "Lei 15.503/2026"
+ },
+ "drogas": {
+  "artigos": 100,
+  "mudancas": 2,
+  "ultima": "Lei 15.358/2026"
+ },
+ "desarmamento": {
+  "artigos": 42,
+  "mudancas": 2,
+  "ultima": "Lei 15.358/2026"
+ },
+ "maria-da-penha": {
+  "artigos": 57,
+  "mudancas": 10,
+  "ultima": "Lei 15.455/2026"
+ },
+ "hediondos": {
+  "artigos": 13,
+  "mudancas": 1,
+  "ultima": "Lei 15.487/2026"
+ },
+ "abuso-autoridade": {
+  "artigos": 46,
+  "mudancas": 0,
+  "ultima": "Lei 14.321/2022"
+ },
+ "tortura": {
+  "artigos": 4,
+  "mudancas": 1,
+  "ultima": "Lei 15.410/2026"
+ },
+ "organizacao-criminosa": {
+  "artigos": 36,
+  "mudancas": 3,
+  "ultima": "Lei 15.487/2026"
+ },
+ "crime-organizado-2026": {
+  "artigos": 35,
+  "mudancas": 0
+ },
+ "lavagem": {
+  "artigos": 28,
+  "mudancas": 2,
+  "ultima": "Lei 15.358/2026"
+ },
+ "interceptacao": {
+  "artigos": 14,
+  "mudancas": 0,
+  "ultima": "Lei 13.964/2019"
+ },
+ "racismo": {
+  "artigos": 27,
+  "mudancas": 0,
+  "ultima": "Lei 14.532/2023"
+ },
+ "eca": {
+  "artigos": 330,
+  "mudancas": 33,
+  "ultima": "Lei 15.556/2026"
+ },
+ "juizados": {
+  "artigos": 99,
+  "mudancas": 0,
+  "ultima": "Lei 14.245/2021"
+ },
+ "prisao-temporaria": {
+  "artigos": 7,
+  "mudancas": 0,
+  "ultima": "Lei 13.869/2019"
+ },
+ "identificacao-criminal": {
+  "artigos": 13,
+  "mudancas": 2,
+  "ultima": "Lei 15.295/2025"
+ },
+ "investigacao-delegado": {
+  "artigos": 4,
+  "mudancas": 0
+ },
+ "pessoa-idosa": {
+  "artigos": 118,
+  "mudancas": 3,
+  "ultima": "Lei 15.582/2026"
+ },
+ "pessoa-deficiencia": {
+  "artigos": 130,
+  "mudancas": 7,
+  "ultima": "Lei 15.280/2025"
+ },
+ "henry-borel": {
+  "artigos": 34,
+  "mudancas": 0,
+  "ultima": "Lei 14.826/2024"
+ },
+ "crimes-tributarios": {
+  "artigos": 24,
+  "mudancas": 1,
+  "ultima": "LC 224/2025"
+ },
+ "crimes-ambientais": {
+  "artigos": 88,
+  "mudancas": 8,
+  "ultima": "Lei 15.587/2026"
+ },
+ "susp": {
+  "artigos": 56,
+  "mudancas": 0,
+  "ultima": "Lei 14.899/2024"
+ },
+ "policias-civis": {
+  "artigos": 50,
+  "mudancas": 0
+ },
+ "policias-militares": {
+  "artigos": 44,
+  "mudancas": 0
+ },
+ "guardas-municipais": {
+  "artigos": 23,
+  "mudancas": 0
+ },
+ "cpm": {
+  "artigos": 412,
+  "mudancas": 0,
+  "ultima": "Lei 14.688/2023"
+ },
+ "cppm": {
+  "artigos": 716,
+  "mudancas": 0,
+  "ultima": "Lei 14.752/2023"
+ },
+ "estatuto-militares": {
+  "artigos": 166,
+  "mudancas": 0,
+  "ultima": "Lei 13.954/2019"
+ },
+ "processo-administrativo": {
+  "artigos": 80,
+  "mudancas": 0,
+  "ultima": "Lei 14.210/2021"
+ },
+ "improbidade": {
+  "artigos": 33,
+  "mudancas": 0,
+  "ultima": "Lei 14.230/2021"
+ },
+ "licitacoes": {
+  "artigos": 196,
+  "mudancas": 11,
+  "ultima": "Lei 15.471/2026"
+ },
+ "servidores-federais": {
+  "artigos": 263,
+  "mudancas": 0,
+  "ultima": "Lei 14.509/2022"
+ },
+ "acesso-informacao": {
+  "artigos": 49,
+  "mudancas": 2,
+  "ultima": "Lei 15.141/2025"
+ },
+ "lgpd": {
+  "artigos": 81,
+  "mudancas": 3,
+  "ultima": "Lei 15.352/2026"
+ },
+ "marco-civil": {
+  "artigos": 32,
+  "mudancas": 0,
+  "ultima": "Lei 13.853/2019"
+ },
+ "sus": {
+  "artigos": 93,
+  "mudancas": 11,
+  "ultima": "Lei 15.573/2026"
+ },
+ "enfermagem": {
+  "artigos": 32,
+  "mudancas": 0,
+  "ultima": "Lei 14.602/2023"
+ },
+ "codigo-civil": {
+  "artigos": 2036,
+  "mudancas": 1,
+  "ultima": "Lei 15.579/2026"
+ },
+ "codigo-tributario": {
+  "artigos": 229,
+  "mudancas": 40,
+  "ultima": "LC 236/2026"
+ },
+ "responsabilidade-fiscal": {
+  "artigos": 83,
+  "mudancas": 8,
+  "ultima": "LC 224/2025"
+ },
+ "codigo-florestal": {
+  "artigos": 91,
+  "mudancas": 0,
+  "ultima": "Lei 15.042/2024"
+ },
+ "snuc": {
+  "artigos": 62,
+  "mudancas": 1,
+  "ultima": "Lei 15.190/2025"
+ },
+ "codigo-eleitoral": {
+  "artigos": 384,
+  "mudancas": 2,
+  "ultima": "Lei 15.358/2026"
+ },
+ "inelegibilidade": {
+  "artigos": 33,
+  "mudancas": 2,
+  "ultima": "LC 219/2025"
+ }
+}

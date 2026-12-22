@@ -3,6 +3,7 @@ import { TEORIA_COMPLETA_DATA, ModuloDisciplinaTeoria } from '../data/teoriaComp
 import { useApp } from '../context/AppContext';
 import { buscarTopicosTeoriaGlobal } from '../utils/studyAnalytics';
 import { topicosTeoriaDoEdital } from '../utils/editalLinks';
+import { rotuloRefLei } from '../utils/leiSecaAcervo';
 import { resolverTreinoDaAula, rotuloTreino } from '../utils/treinoAula';
 import { enriquecerTopicoTeoria } from '../utils/teoriaEnrichment';
 import {
@@ -207,14 +208,6 @@ export const TeoriaCompletaView: React.FC = () => {
     indiceTopicoAtual >= 0 && indiceTopicoAtual < disciplinaAtual.topicos.length - 1
       ? disciplinaAtual.topicos[indiceTopicoAtual + 1]
       : null;
-
-  const handleIrParaLeiSeca = () => {
-    if (!topicoAtual.leiSecaDiplomaId) return;
-    abrirLeiSecaComFiltro({
-      diplomaId: topicoAtual.leiSecaDiplomaId,
-      busca: topicoAtual.leiSecaBusca,
-    });
-  };
 
   return (
     <div className="space-y-6">
@@ -957,16 +950,17 @@ export const TeoriaCompletaView: React.FC = () => {
           {/* Rodapé: Conexão Direta com Lei Seca & Questões do Assunto */}
           <footer className="pt-4 border-t border-slate-200 flex flex-wrap items-center justify-between gap-3">
             <div className="flex flex-wrap items-center gap-2">
-              {topicoAtual.leiSecaDiplomaId && (
+              {topicoAtual.leis.map((ref) => (
                 <button
+                  key={`${ref.id}:${ref.artigo}`}
                   type="button"
-                  onClick={handleIrParaLeiSeca}
+                  onClick={() => abrirLeiSecaComFiltro({ leiId: ref.id, artigo: ref.artigo })}
                   className="px-3.5 py-2 text-xs font-semibold text-indigo-800 bg-indigo-50 hover:bg-indigo-100 border border-indigo-200 rounded-lg transition-colors inline-flex items-center gap-1.5 cursor-pointer"
                 >
                   <Scale className="w-3.5 h-3.5" />
-                  <span>{topicoAtual.leiSecaBusca ? 'Buscar na Lei Seca' : 'Abrir diploma de referência'}</span>
+                  <span>Ler {rotuloRefLei(ref)}</span>
                 </button>
-              )}
+              ))}
             </div>
 
             <div className="flex flex-wrap items-center gap-2">

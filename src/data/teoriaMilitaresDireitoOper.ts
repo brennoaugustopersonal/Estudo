@@ -130,7 +130,6 @@ export const TEORIA_MILITARES_DIREITO_OPER: ModuloDisciplinaTeoria[] = [
         armadilhaBanca: 'Separe a Lei Orgânica das PMs e CBMs (14.751/2023) do julgamento da Lei nº 13.967/2019 na ADI 6.595.',
         questoesRelacionadasIds: [],
         questoesDisciplinaId: 'direito-militar-estadual',
-        leiSecaDiplomaId: 'lei-14751-militares',
       },
       {
         id: 'estatutos-comparados-to-pi-ce-ma',
@@ -245,7 +244,6 @@ export const TEORIA_MILITARES_DIREITO_OPER: ModuloDisciplinaTeoria[] = [
         armadilhaBanca: 'Trocar o estatuto estadual de um estado pelo de outro (especialmente TO 2.578 x PC-TO 3.461).',
         questoesRelacionadasIds: [],
         questoesDisciplinaId: 'direito-militar-estadual',
-        leiSecaDiplomaId: 'lei-14751-militares',
       },
       {
         id: 'codigo-disciplinar-ceara-13407',
@@ -355,7 +353,6 @@ export const TEORIA_MILITARES_DIREITO_OPER: ModuloDisciplinaTeoria[] = [
         armadilhaBanca: 'Dizer que Oficiais têm comportamento classificado ou que praça ingressa no "Excelente".',
         questoesRelacionadasIds: [],
         questoesDisciplinaId: 'direito-militar-estadual',
-        leiSecaDiplomaId: 'lei-14751-militares',
       },
     ],
   },

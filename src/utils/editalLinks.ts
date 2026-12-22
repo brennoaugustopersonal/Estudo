@@ -1,4 +1,5 @@
 import type { Concurso, ConcursoId, DisciplinaEdital, Questao, TopicoEdital } from '../types';
+import { leisDaAula, type RefLei } from '../data/leis/leisPorAula';
 import { topicosDaAula } from './indiceTeoria';
 import type { CampoChecklistEdital, MapaEditalVerticalizado, ProgressoSubitemEdital } from '../types/autonomy';
 
@@ -6,8 +7,7 @@ export interface LinksTopicoResolvido {
   teoriaModuloId: string;
   teoriaTopicoId?: string;
   questoesDisciplinaId: string;
-  leiSecaDiplomaId?: string;
-  leiSecaBusca?: string;
+  leis: RefLei[];
   temAulaEspecial: boolean;
 }
 
@@ -51,80 +51,62 @@ export function gerarChaveSubitemEdital(
 
 /**
  * Mapeamento canônico de módulos de teoria (TEORIA_COMPLETA_DATA) para a disciplina correspondente
- * no banco de questões e o diploma prioritário no Vade Mecum de Lei Seca.
+ * no banco de questões. As leis de cada aula ficam em leisPorAula.
  */
 export const MAPA_MODULO_TEORIA_PARA_ESTUDO: Record<
   string,
-  { questoesDisciplinaId: string; leiSecaDiplomaId?: string; leiSecaBusca?: string }
+  { questoesDisciplinaId: string }
 > = {
   'historia-geo-imperatriz-ma': {
     questoesDisciplinaId: 'geohistoria-imperatriz',
-    leiSecaDiplomaId: 'legislacao-municipal-itz',
   },
   'raciocinio-logico-matematico': {
     questoesDisciplinaId: 'raciocinio-logico',
   },
   'legislacao-municipal-imperatriz': {
     questoesDisciplinaId: 'legislacao-imperatriz',
-    leiSecaDiplomaId: 'legislacao-municipal-itz',
-    leiSecaBusca: '1.593',
   },
   'direito-constitucional-seguranca': {
     questoesDisciplinaId: 'constitucional',
-    leiSecaDiplomaId: 'cf88-seguranca',
   },
   'direito-penal-completo': {
     questoesDisciplinaId: 'dir-penal',
-    leiSecaDiplomaId: 'codigo-penal',
   },
   'direito-processual-penal-completo': {
     questoesDisciplinaId: 'dir-processual-penal',
-    leiSecaDiplomaId: 'codigo-processo-penal',
   },
   'lingua-portuguesa-completa': {
     questoesDisciplinaId: 'portugues',
   },
   'ctb-legislacao-transito': {
     questoesDisciplinaId: 'ctb-especifica',
-    leiSecaDiplomaId: 'ctb-lei-9503',
   },
   'estatuto-guardas-13022': {
     questoesDisciplinaId: 'especifica-gmi',
-    leiSecaDiplomaId: 'estatuto-guardas-13022',
   },
   'legislacao-penal-extravagante': {
     questoesDisciplinaId: 'legislacao-especial',
-    leiSecaDiplomaId: 'drogas-lavagem',
   },
   'informatica-seguranca-cibernetica': {
     questoesDisciplinaId: 'informatica',
   },
   'direito-administrativo-completo': {
     questoesDisciplinaId: 'dir-administrativo',
-    leiSecaDiplomaId: 'cf88-seguranca',
-    leiSecaBusca: '37',
   },
   'direitos-humanos-completo': {
     questoesDisciplinaId: 'direitos-humanos',
-    leiSecaDiplomaId: 'cf88-seguranca',
-    leiSecaBusca: '5º',
   },
   'estatuto-pcma-leis-policiais': {
     questoesDisciplinaId: 'estatuto-pcma',
-    leiSecaDiplomaId: 'legislacao-estadual-ma',
-    leiSecaBusca: '8.508',
   },
   'execucao-penal': {
     questoesDisciplinaId: 'execucao-penal',
-    leiSecaDiplomaId: 'lep-lei-7210',
   },
   'direito-militar': {
     questoesDisciplinaId: 'direito-militar',
-    leiSecaDiplomaId: 'cpm-cppm',
   },
   'contran-mbft': {
     questoesDisciplinaId: 'contran-mbft',
-    leiSecaDiplomaId: 'resolucoes-contran',
   },
   'contabilidade-pf': {
     questoesDisciplinaId: 'contabilidade-pf',
@@ -137,19 +119,15 @@ export const MAPA_MODULO_TEORIA_PARA_ESTUDO: Record<
   },
   'historia-geo-tocantins': {
     questoesDisciplinaId: 'geohistoria-tocantins',
-    leiSecaDiplomaId: 'legislacao-estadual-to',
   },
   'estatuto-pcto-leis-estaduais': {
     questoesDisciplinaId: 'estatuto-pcto',
-    leiSecaDiplomaId: 'legislacao-estadual-to',
-    leiSecaBusca: '3.461',
   },
   'fisica-prf': {
     questoesDisciplinaId: 'ctb-especifica',
   },
   'etica-geopolitica-prf': {
     questoesDisciplinaId: 'dir-administrativo',
-    leiSecaDiplomaId: 'cf88-seguranca',
   },
   'lingua-estrangeira-prf': {
     questoesDisciplinaId: 'portugues',
@@ -159,8 +137,6 @@ export const MAPA_MODULO_TEORIA_PARA_ESTUDO: Record<
   },
   'seguranca-criminologia-susp': {
     questoesDisciplinaId: 'direitos-humanos',
-    leiSecaDiplomaId: 'cf88-seguranca',
-    leiSecaBusca: '144',
   },
   'quimica-militar-bombeiros': {
     questoesDisciplinaId: 'quimica-militar',
@@ -173,7 +149,6 @@ export const MAPA_MODULO_TEORIA_PARA_ESTUDO: Record<
   },
   'direito-militar-estadual-14751': {
     questoesDisciplinaId: 'direito-militar-estadual',
-    leiSecaDiplomaId: 'lei-14751-militares',
   },
   'historia-geo-pi-ce-brasil-militar': {
     questoesDisciplinaId: 'geohistoria-militar',
@@ -183,7 +158,6 @@ export const MAPA_MODULO_TEORIA_PARA_ESTUDO: Record<
   },
   'enfermagem-sus-legislacao': {
     questoesDisciplinaId: 'enfermagem-sus',
-    leiSecaDiplomaId: 'legislacao-sus-enfermagem',
   },
   'enfermagem-pratica-calculos-pni': {
     questoesDisciplinaId: 'enfermagem-clinica',
@@ -193,10 +167,8 @@ export const MAPA_MODULO_TEORIA_PARA_ESTUDO: Record<
   },
   'sutran-detran-engenharia-fiscalizacao': {
     questoesDisciplinaId: 'ctb-especifica',
-    leiSecaDiplomaId: 'ctb-lei-9503',
   },  'atualizacao-legislativa-2025-2026': {
     questoesDisciplinaId: 'dir-penal',
-    leiSecaDiplomaId: 'codigo-penal',
   },
   'medicina-legal-pericia': {
     questoesDisciplinaId: 'medicina-legal',
@@ -224,7 +196,7 @@ export const MAPA_MODULO_TEORIA_PARA_ESTUDO: Record<
   },
 };
 
-const MAPA_TOPICO_EDITAL_PARA_TEORIA: Record<string, { moduloId: string; topicoId: string; questoesDisciplinaId?: string; leiSecaDiplomaId?: string; leiSecaBusca?: string }> = {
+const MAPA_TOPICO_EDITAL_PARA_TEORIA: Record<string, { moduloId: string; topicoId: string; questoesDisciplinaId?: string }> = {
   // Português
   crase: { moduloId: 'lingua-portuguesa-completa', topicoId: 'crase-regras-ouro' },
   'crase-fsadu': { moduloId: 'lingua-portuguesa-completa', topicoId: 'crase-regras-ouro' },
@@ -244,7 +216,7 @@ const MAPA_TOPICO_EDITAL_PARA_TEORIA: Record<string, { moduloId: string; topicoI
   'crimes-patrimonio-vida': { moduloId: 'direito-penal-completo', topicoId: 'crimes-contra-vida-feminicidio-2024' },
   'crimes-adm-publica': { moduloId: 'direito-penal-completo', topicoId: 'crimes-contra-administracao-publica' },
   'penal-aplicacao-concurso': { moduloId: 'direito-penal-completo', topicoId: 'penal-aplicacao-lei-tempo-espaco' },
-  'crimes-execucao-tortura': { moduloId: 'legislacao-penal-extravagante', topicoId: 'leg-interceptacao-9296-tortura-9455', leiSecaDiplomaId: 'codigo-penal' },
+  'crimes-execucao-tortura': { moduloId: 'legislacao-penal-extravagante', topicoId: 'leg-interceptacao-9296-tortura-9455' },
 
   // Processo Penal
   'inquerito-policial': { moduloId: 'direito-processual-penal-completo', topicoId: 'inquerito-policial-caracteristicas' },
@@ -267,10 +239,10 @@ const MAPA_TOPICO_EDITAL_PARA_TEORIA: Record<string, { moduloId: string; topicoI
 
   // Legislação Especial & Estatutos
   'drogas-armas-abuso': { moduloId: 'legislacao-penal-extravagante', topicoId: 'lei-drogas-porte-trafico' },
-  'abuso-autoridade-edital': { moduloId: 'legislacao-penal-extravagante', topicoId: 'abuso-autoridade-13869', leiSecaDiplomaId: 'abuso-autoridade-13869' },
+  'abuso-autoridade-edital': { moduloId: 'legislacao-penal-extravagante', topicoId: 'abuso-autoridade-13869' },
   'maria-penha-desarmamento-edital': { moduloId: 'estatuto-pcma-leis-policiais', topicoId: 'lei-maria-da-penha-desarmamento', questoesDisciplinaId: 'legislacao-especial' },
   'orcrim-lavagem-interceptacao-edital': { moduloId: 'legislacao-penal-extravagante', topicoId: 'leg-orcrim-12850-lavagem-9613' },
-  'estatuto-pcma-ma-edital': { moduloId: 'estatuto-pcma-leis-policiais', topicoId: 'estatuto-pcma-8508', leiSecaDiplomaId: 'legislacao-estadual-ma' },
+  'estatuto-pcma-ma-edital': { moduloId: 'estatuto-pcma-leis-policiais', topicoId: 'estatuto-pcma-8508' },
   'lei-13022': { moduloId: 'estatuto-guardas-13022', topicoId: 'guardas-principios-competencias' },
   'gmi-porte-susp-stf': { moduloId: 'estatuto-guardas-13022', topicoId: 'gmi-stf-re608588-poder-policia-2025' },
   'lei-municipal-844': { moduloId: 'legislacao-municipal-imperatriz', topicoId: 'estatuto-imperatriz-prazos' },
@@ -339,7 +311,7 @@ const MAPA_TOPICO_EDITAL_PARA_TEORIA: Record<string, { moduloId: string; topicoI
   'pcto-rlm-logica': { moduloId: 'raciocinio-logico-matematico', topicoId: 'negacao-equivalencia-de-morgan' },
   'pcto-rlm-matematica': { moduloId: 'raciocinio-logico-matematico', topicoId: 'matematica-porcentagem-regra-tres-combinatoria' },
   'pcto-adm-principios-atos-poderes': { moduloId: 'direito-administrativo-completo', topicoId: 'principios-atos-administrativos' },
-  'pcto-adm-lia-licitacoes-estatuto': { moduloId: 'direito-administrativo-completo', topicoId: 'improbidade-administrativa-14230', leiSecaDiplomaId: 'legislacao-estadual-to' },
+  'pcto-adm-lia-licitacoes-estatuto': { moduloId: 'direito-administrativo-completo', topicoId: 'improbidade-administrativa-14230' },
   'pcto-const-art5-garantias': { moduloId: 'direito-constitucional-seguranca', topicoId: 'art-5-garantias-fundamentais' },
   'pcto-const-144-estado': { moduloId: 'direito-constitucional-seguranca', topicoId: 'art-144-seguranca-publica' },
   'pcto-penal-teoria': { moduloId: 'direito-penal-completo', topicoId: 'teoria-do-crime-tripartite' },
@@ -352,12 +324,12 @@ const MAPA_TOPICO_EDITAL_PARA_TEORIA: Record<string, { moduloId: string; topicoI
   'pcto-dh-seguranca': { moduloId: 'direitos-humanos-completo', topicoId: 'uso-forca-regras-mandela-vulneraveis' },
   'pcto-est-descritiva': { moduloId: 'estatistica-pf', topicoId: 'estat-posicao-dispersao' },
   'pcto-est-prob-inferencia': { moduloId: 'estatistica-pf', topicoId: 'estat-probabilidade-bayes' },
-  'pcto-to-historia-emancipacao': { moduloId: 'historia-geo-tocantins', topicoId: 'to-colonizacao-movimentos-separatistas', leiSecaDiplomaId: 'legislacao-estadual-to' },
-  'pcto-to-geo-economia': { moduloId: 'historia-geo-tocantins', topicoId: 'to-geografia-cerrado-hidrografia', leiSecaDiplomaId: 'legislacao-estadual-to' },
-  'pcto-to-sociedade-cultura': { moduloId: 'historia-geo-tocantins', topicoId: 'to-sociedade-cultura-povos-indigenas', leiSecaDiplomaId: 'legislacao-estadual-to' },
-  'pcto-estatuto-3461-4653': { moduloId: 'estatuto-pcto-leis-estaduais', topicoId: 'pcto-estatuto-3461-carreira-unificada', leiSecaDiplomaId: 'legislacao-estadual-to' },
-  'pcto-estatuto-pad-1818': { moduloId: 'estatuto-pcto-leis-estaduais', topicoId: 'pcto-regime-disciplinar-pad-3461', leiSecaDiplomaId: 'legislacao-estadual-to' },
-  'pcto-leis-extravagantes': { moduloId: 'legislacao-penal-extravagante', topicoId: 'lei-drogas-porte-trafico', leiSecaDiplomaId: 'drogas-lavagem' },
+  'pcto-to-historia-emancipacao': { moduloId: 'historia-geo-tocantins', topicoId: 'to-colonizacao-movimentos-separatistas' },
+  'pcto-to-geo-economia': { moduloId: 'historia-geo-tocantins', topicoId: 'to-geografia-cerrado-hidrografia' },
+  'pcto-to-sociedade-cultura': { moduloId: 'historia-geo-tocantins', topicoId: 'to-sociedade-cultura-povos-indigenas' },
+  'pcto-estatuto-3461-4653': { moduloId: 'estatuto-pcto-leis-estaduais', topicoId: 'pcto-estatuto-3461-carreira-unificada' },
+  'pcto-estatuto-pad-1818': { moduloId: 'estatuto-pcto-leis-estaduais', topicoId: 'pcto-regime-disciplinar-pad-3461' },
+  'pcto-leis-extravagantes': { moduloId: 'legislacao-penal-extravagante', topicoId: 'lei-drogas-porte-trafico' },
 };
 
 const MAPA_DISCIPLINA_EDITAL_PARA_MODULO: Record<string, string> = {
@@ -433,15 +405,8 @@ export function resolverLinksTopicoEdital(
     mapeadoDireto?.questoesDisciplinaId ||
     defaultsModulo?.questoesDisciplinaId || disciplinaId;
 
-  const leiSecaDiplomaId =
-    topico.leiSecaDiplomaId ||
-    mapeadoDireto?.leiSecaDiplomaId ||
-    defaultsModulo?.leiSecaDiplomaId;
-
-  const leiSecaBusca =
-    topico.leiSecaBusca ||
-    (leiSecaDiplomaId === mapeadoDireto?.leiSecaDiplomaId && mapeadoDireto?.leiSecaBusca) ||
-    (leiSecaDiplomaId === defaultsModulo?.leiSecaDiplomaId ? defaultsModulo?.leiSecaBusca : undefined);
+  const leis = leisDaAula(teoriaTopicoId);
+  if (topico.leiDaCarreira) leis.push({ id: topico.leiDaCarreira });
 
   const temAulaEspecial =
     topico.id.includes('crase') ||
@@ -453,8 +418,7 @@ export function resolverLinksTopicoEdital(
     teoriaModuloId,
     teoriaTopicoId,
     questoesDisciplinaId,
-    leiSecaDiplomaId,
-    leiSecaBusca,
+    leis,
     temAulaEspecial,
   };
 }

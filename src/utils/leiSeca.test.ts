@@ -1,0 +1,103 @@
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import test from 'node:test';
+import { CONCURSOS_DATA } from '../data/concursos';
+import { CATALOGO_LEIS } from '../data/leis/catalogo';
+import INDICE_AULAS from '../data/indiceTeoria.json';
+import { LEIS_POR_AULA, leisDaAula } from '../data/leis/leisPorAula';
+import type { LeiIntegral } from '../data/leis/tipos';
+import { ACERVO_LEIS, leiDoAcervo, separarLeisDoEdital } from './leiSecaAcervo';
+import {
+  artigosCitados,
+  buscarNaLei,
+  dicasPorArtigo,
+  ehArtigo,
+  esconderTermos,
+  indiceDoArtigo,
+  lerNumeroArtigo,
+  notaDe,
+  textoDe,
+} from './leiSecaTexto';
+
+const textos = new Map(CATALOGO_LEIS.map(({ id }) => [
+  id, JSON.parse(readFileSync(new URL(`../data/leis/${id}.json`, import.meta.url), 'utf8')) as LeiIntegral,
+]));
+function artigo(lei: string, numero: string) {
+  const bloco = textos.get(lei)!.blocos[indiceDoArtigo(textos.get(lei)!, numero)];
+  assert.ok(bloco && ehArtigo(bloco), `${lei} ${numero}`);
+  return bloco;
+}
+const corpo = (lei: string, numero: string) => artigo(lei, numero).p.map(textoDe).join('\n');
+
+test('todas as leis têm texto, sem anotação da consolidação perdida no meio do artigo', () => {
+  for (const [id, lei] of textos) {
+    assert.equal(lei.id, id);
+    assert.ok(lei.blocos.filter(ehArtigo).length >= 4, id);
+    const numeros = lei.blocos.filter(ehArtigo).filter((a) => a.n !== 'Anexo I').map((a) => a.n);
+    // Número repetido é erro de leitura da página.
+    assert.deepEqual(numeros.filter((n, i) => numeros.indexOf(n) !== i), [], id);
+    for (const a of lei.blocos.filter(ehArtigo)) {
+      assert.ok(a.p.length, `${id} ${a.n}`);
+      for (const p of a.p) assert.doesNotMatch(textoDe(p), /\((?:Artigo|Parágrafo|Inciso|Alínea)[^)]*(?:acrescid|redação dada)|&[a-z]+;/i, `${id} ${a.n}`);
+    }
+  }
+});
+
+test('o texto traz as mudanças de 2025 e 2026', () => {
+  assert.match(corpo('cf', '144'), /VII - polícias municipais/);
+  assert.match(corpo('cf', '144'), /policiamento ostensivo das rodovias, ferrovias e hidrovias federais/);
+  assert.match(corpo('lep', '112'), /V - 70% \(setenta por cento\)/);
+  assert.match(corpo('cp', '121-A'), /20 \(vinte\) a 40 \(quarenta\) anos/);
+  assert.match(corpo('cp', '155'), /reclusão, de 1 \(um\) a 6 \(seis\) anos/);
+  assert.equal(notaDe(artigo('cp', '155').p[1]), 'Redação da Lei 15.397/2026');
+  assert.match(corpo('crime-organizado-2026', '2'), /domínio|controle/);
+  assert.ok(textos.get('ctb')!.blocos.some((b) => ehArtigo(b) && b.r === 'PISCA-ALERTA'));
+});
+
+test('cada aula aponta para uma lei e um artigo que existem', () => {
+  for (const aula of Object.keys(LEIS_POR_AULA)) {
+    assert.ok(Object.hasOwn(INDICE_AULAS, aula), aula);
+    for (const ref of leisDaAula(aula)) {
+      assert.ok(leiDoAcervo(ref.id), `${aula} → ${ref.id}`);
+      if (ref.artigo) artigo(ref.id, ref.artigo);
+    }
+  }
+  assert.deepEqual(leisDaAula('improbidade-administrativa-14230'), [{ id: 'improbidade', artigo: '1' }]);
+  assert.deepEqual(leisDaAula('crase-regras-ouro'), []);
+});
+
+test('todo edital tem leis próprias e nenhuma lei some da lista', () => {
+  for (const concurso of CONCURSOS_DATA) {
+    const { doEdital, outras } = separarLeisDoEdital(concurso);
+    assert.ok(doEdital.length >= 2, concurso.id);
+    assert.equal(doEdital.length + outras.length, ACERVO_LEIS.length);
+  }
+});
+
+test('comentários de prova ficam no artigo que comentam', () => {
+  assert.deepEqual(artigosCitados('Arts. 33, § 4º e 51 (Lei 11.343/06)'), ['33', '51']);
+  assert.deepEqual(artigosCitados('Art. 144, §§ 2º, 4º, 5º-A, 8º, 8º-A e 10'), ['144']);
+  assert.deepEqual(artigosCitados('Lei 8.429/92, Art. 1º, §§ 1º e 2º'), ['1']);
+  for (const lei of ACERVO_LEIS) {
+    if (!lei.integral || lei.comentados.every((c) => !artigosCitados(c.numero).length)) continue;
+    assert.ok(dicasPorArtigo(textos.get(lei.id)!, lei.comentados).size, lei.id);
+  }
+});
+
+test('busca aceita número de artigo e palavra sem acento', () => {
+  assert.equal(lerNumeroArtigo('art. 121-a'), '121-A');
+  assert.equal(lerNumeroArtigo('1.228'), '1228');
+  assert.equal(lerNumeroArtigo('prazo de 5 dias'), null);
+  assert.ok(indiceDoArtigo(textos.get('codigo-civil')!, '1228') > 0);
+  const cp = textos.get('cp')!;
+  assert.ok(buscarNaLei(cp, 'feminicidio').includes(indiceDoArtigo(cp, '121-A')));
+});
+
+test('treino de memória esconde prazos e penas e preserva referências', () => {
+  const ocultos = (t: string) => esconderTermos(t).filter((x) => x.oculto).map((x) => x.texto);
+  assert.deepEqual(ocultos('Pena - reclusão, de 6 (seis) a 20 (vinte) anos.'), ['reclusão', '6 (seis)', '20 (vinte) anos']);
+  assert.deepEqual(ocultos('§ 4º nos termos do art. 28 da Lei nº 11.343, de 23 de agosto de 2006'), []);
+  assert.deepEqual(ocultos('deverão ser cumpridos ao menos 25% (vinte e cinco por cento) da pena'), ['25% (vinte e cinco por cento)']);
+  const frase = 'O prazo é de 10 dias, salvo motivo justo.';
+  assert.equal(esconderTermos(frase).map((x) => x.texto).join(''), frase);
+});

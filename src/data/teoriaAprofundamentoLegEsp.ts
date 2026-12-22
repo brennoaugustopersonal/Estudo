@@ -5,8 +5,6 @@ import type { ConteudoAprofundadoTopico } from './teoriaAprofundamentoJuridico';
  */
 export const TEORIA_APROFUNDAMENTO_LEG_ESP: Record<string, ConteudoAprofundadoTopico> = {
   'crimes-hediondos-8072': {
-    leiSecaDiplomaId: 'leis-penais-especiais',
-    leiSecaBusca: '8.072',
     secoesDoutrina: [
       {
         titulo: '1. Sistema Legal de Hediondez (Lei nº 8.072/1990) e Rol Taxativo',
@@ -84,8 +82,6 @@ export const TEORIA_APROFUNDAMENTO_LEG_ESP: Record<string, ConteudoAprofundadoTo
   },
 
   'tortura-racismo-injuria-racial': {
-    leiSecaDiplomaId: 'leis-penais-especiais',
-    leiSecaBusca: '9.455',
     secoesDoutrina: [
       {
         titulo: '1. Lei de Tortura (Lei nº 9.455/1997) — Crime Comum, Omissão Penal e Extraterritorialidade',
@@ -174,8 +170,6 @@ export const TEORIA_APROFUNDAMENTO_LEG_ESP: Record<string, ConteudoAprofundadoTo
   },
 
   'organizacoes-criminosas-12850': {
-    leiSecaDiplomaId: 'leis-penais-especiais',
-    leiSecaBusca: '12.850',
     secoesDoutrina: [
       {
         titulo: '1. Conceito Legal de Organização Criminosa (Lei nº 12.850/2013) vs Associação Criminosa',
@@ -262,8 +256,6 @@ export const TEORIA_APROFUNDAMENTO_LEG_ESP: Record<string, ConteudoAprofundadoTo
   },
 
   'leg-drogas-11343-tema506': {
-    leiSecaDiplomaId: 'leis-penais-especiais',
-    leiSecaBusca: '11.343',
     secoesDoutrina: [
       {
         titulo: '1. Tema 506 STF (2024): Descriminalização Parcial da Maconha para Uso Pessoal até 40g',
@@ -351,8 +343,6 @@ export const TEORIA_APROFUNDAMENTO_LEG_ESP: Record<string, ConteudoAprofundadoTo
   },
 
   'leg-hediondos-8072-atualizada': {
-    leiSecaDiplomaId: 'leis-penais-especiais',
-    leiSecaBusca: '8.072',
     secoesDoutrina: [
       {
         titulo: '1. Novas Hipóteses Hediondas (2020–2025): ECA, Armas Proibidas e Pacote Antifeminicídio',
@@ -433,8 +423,6 @@ export const TEORIA_APROFUNDAMENTO_LEG_ESP: Record<string, ConteudoAprofundadoTo
   },
 
   'leg-orcrim-12850-lavagem-9613': {
-    leiSecaDiplomaId: 'leis-penais-especiais',
-    leiSecaBusca: '9.613',
     secoesDoutrina: [
       {
         titulo: '1. Lavagem de Capitais (Lei nº 9.613/1998): Gerações, Fases e Crime Autônomo',
@@ -521,8 +509,6 @@ export const TEORIA_APROFUNDAMENTO_LEG_ESP: Record<string, ConteudoAprofundadoTo
   },
 
   'leg-interceptacao-9296-tortura-9455': {
-    leiSecaDiplomaId: 'leis-penais-especiais',
-    leiSecaBusca: '9.296',
     secoesDoutrina: [
       {
         titulo: '1. Lei de Interceptação Telefônica & Captação Ambiental (Lei nº 9.296/1996)',

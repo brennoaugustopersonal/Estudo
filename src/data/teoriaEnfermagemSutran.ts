@@ -140,7 +140,6 @@ export const TEORIA_ENFERMAGEM_SUTRAN: ModuloDisciplinaTeoria[] = [
         armadilhaBanca: 'Trocar o caráter deliberativo do Conselho por "consultivo" e misturar a periodicidade quadrienal da Conferência.',
         questoesRelacionadasIds: [],
         questoesDisciplinaId: 'enfermagem-sus',
-        leiSecaDiplomaId: 'legislacao-sus-enfermagem',
       },
       {
         id: 'enf-pnab-esf-vigilancia',
@@ -270,7 +269,6 @@ export const TEORIA_ENFERMAGEM_SUTRAN: ModuloDisciplinaTeoria[] = [
         armadilhaBanca: 'Confundir os prazos de notificação ou atribuir à Atenção Primária exclusividade como porta de entrada do SUS.',
         questoesRelacionadasIds: [],
         questoesDisciplinaId: 'enfermagem-sus',
-        leiSecaDiplomaId: 'legislacao-sus-enfermagem',
       },
       {
         id: 'enf-etica-cofen-7498',
@@ -398,7 +396,6 @@ export const TEORIA_ENFERMAGEM_SUTRAN: ModuloDisciplinaTeoria[] = [
         armadilhaBanca: 'Atribuir ao COREN a pena de cassação ou dar autonomia plena ao Técnico sem supervisão do Enfermeiro.',
         questoesRelacionadasIds: [],
         questoesDisciplinaId: 'enfermagem-sus',
-        leiSecaDiplomaId: 'legislacao-sus-enfermagem',
       },
     ],
   },
@@ -1328,7 +1325,6 @@ export const TEORIA_ENFERMAGEM_SUTRAN: ModuloDisciplinaTeoria[] = [
         armadilhaBanca: 'Trocar funções normativas (CONTRAN) por executivas (SENATRAN/DETRAN) ou ignorar a Lei 14.599/23.',
         questoesRelacionadasIds: [],
         questoesDisciplinaId: 'ctb-especifica',
-        leiSecaDiplomaId: 'ctb-lei-9503',
       },
       {
         id: 'sutran-sinalizacao-mbft-985',
@@ -1460,7 +1456,6 @@ export const TEORIA_ENFERMAGEM_SUTRAN: ModuloDisciplinaTeoria[] = [
         armadilhaBanca: 'Trocar "expedição em 30 dias" por "recebimento" ou inverter a hierarquia do Art. 89.',
         questoesRelacionadasIds: [],
         questoesDisciplinaId: 'contran-mbft',
-        leiSecaDiplomaId: 'resolucoes-contran',
       },
       {
         id: 'sutran-direcao-crimes-transito',
@@ -1586,7 +1581,6 @@ export const TEORIA_ENFERMAGEM_SUTRAN: ModuloDisciplinaTeoria[] = [
         armadilhaBanca: 'Exigir bafômetro obrigatório para crime do Art. 306 ou confundir bicicleta elétrica com ciclomotor.',
         questoesRelacionadasIds: [],
         questoesDisciplinaId: 'ctb-especifica',
-        leiSecaDiplomaId: 'ctb-lei-9503',
       },
     ],
   },

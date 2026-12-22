@@ -7,6 +7,7 @@ import {
   resolverLinksTopicoEdital,
   topicosDeTreino,
 } from './editalLinks';
+import type { RefLei } from '../data/leis/leisPorAula';
 import { PERFIS_BANCAS, resolverPerfilBanca, type BancaPerfilKey } from '../data/bancasPerfil';
 import { normalizarNomeBanca } from './examClipper';
 
@@ -70,8 +71,7 @@ export interface ProximoPassoEdital {
   teoriaModuloId?: string;
   teoriaTopicoId?: string;
   questoesDisciplinaId?: string;
-  leiSecaDiplomaId?: string;
-  leiSecaBusca?: string;
+  leis: RefLei[];
 }
 
 export type EtapaTrilhaId = 'BASE' | 'CONSOLIDACAO' | 'PROVA_REAL';
@@ -310,7 +310,7 @@ export function calcularProximosPassosEdital(
 
       const percentualChecklist = Math.round((marcados / (totalSub * 5)) * 100);
       const links = resolverLinksTopicoEdital(concurso.id, disc.id, topico);
-      const lerLei = faltaLei && links.leiSecaDiplomaId;
+      const lerLei = faltaLei && links.leis.length > 0;
       if (!faltaTeoria && !faltaQuestoes && !lerLei && !faltaRevisao && (taxa === null || taxa >= 80)) {
         continue;
       }
@@ -334,7 +334,7 @@ export function calcularProximosPassosEdital(
         motivo = 'Pratique com questões para consolidar a teoria.';
       } else if (lerLei) {
         acaoRecomendada = 'leiSeca';
-        motivo = 'Confira o diploma de referência e marque a leitura.';
+        motivo = 'Leia os artigos na lei e marque a leitura.';
       } else if (faltaRevisao && links.teoriaModuloId) {
         acaoRecomendada = 'teoria';
         motivo = 'Revise a aula e registre a revisão no checklist.';
@@ -360,8 +360,7 @@ export function calcularProximosPassosEdital(
         teoriaModuloId: links.teoriaModuloId,
         teoriaTopicoId: links.teoriaTopicoId,
         questoesDisciplinaId: links.questoesDisciplinaId,
-        leiSecaDiplomaId: links.leiSecaDiplomaId,
-        leiSecaBusca: links.leiSecaBusca,
+        leis: links.leis,
       });
     }
   }

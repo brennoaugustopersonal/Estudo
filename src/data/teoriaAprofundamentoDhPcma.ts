@@ -5,8 +5,6 @@ import type { ConteudoAprofundadoTopico } from './teoriaAprofundamentoJuridico';
  */
 export const TEORIA_APROFUNDAMENTO_DH_PCMA: Record<string, ConteudoAprofundadoTopico> = {
   'uso-forca-regras-mandela-vulneraveis': {
-    leiSecaDiplomaId: 'direitos-humanos',
-    leiSecaBusca: 'Regras de Mandela',
     secoesDoutrina: [
       {
         titulo: '1. Uso Diferenciado da Força (Lei nº 13.060/2014 & Portaria Interministerial 4.226/2010)',
@@ -87,8 +85,6 @@ export const TEORIA_APROFUNDAMENTO_DH_PCMA: Record<string, ConteudoAprofundadoTo
   },
 
   'dh-teoria-geracoes-cadh': {
-    leiSecaDiplomaId: 'direitos-humanos',
-    leiSecaBusca: 'Pacto de San José',
     secoesDoutrina: [
       {
         titulo: '1. Gerações (Dimensões) dos Direitos Humanos e Características Universais',
@@ -174,8 +170,6 @@ export const TEORIA_APROFUNDAMENTO_DH_PCMA: Record<string, ConteudoAprofundadoTo
   },
 
   'dh-regras-mandela-bangkok-uso-forca': {
-    leiSecaDiplomaId: 'direitos-humanos',
-    leiSecaBusca: 'Regras de Mandela',
     secoesDoutrina: [
       {
         titulo: '1. Princípios Básicos da ONU (1990) & Código de Conduta para Encarregados da Lei (1979)',
@@ -256,8 +250,6 @@ export const TEORIA_APROFUNDAMENTO_DH_PCMA: Record<string, ConteudoAprofundadoTo
   },
 
   'estatuto-pcma-8508': {
-    leiSecaDiplomaId: 'leis-penais-especiais',
-    leiSecaBusca: '8.508',
     secoesDoutrina: [
       {
         titulo: '1. Organização e Cargos da Polícia Civil do Maranhão (Lei Estadual nº 8.508/2006)',
@@ -339,8 +331,6 @@ export const TEORIA_APROFUNDAMENTO_DH_PCMA: Record<string, ConteudoAprofundadoTo
   },
 
   'cadeia-custodia-provas': {
-    leiSecaDiplomaId: 'cpp-investigacao',
-    leiSecaBusca: '158-A',
     secoesDoutrina: [
       {
         titulo: '1. As 10 Etapas Cronológicas da Cadeia de Custódia (Art. 158-B CPP — Lei 13.964/19)',
@@ -417,8 +407,6 @@ export const TEORIA_APROFUNDAMENTO_DH_PCMA: Record<string, ConteudoAprofundadoTo
   },
 
   'estatuto-servidores-maranhao-6107': {
-    leiSecaDiplomaId: 'cf88-seguranca',
-    leiSecaBusca: 'Art. 37',
     secoesDoutrina: [
       {
         titulo: '1. Lei Estadual nº 6.107/1994 (Estatuto do Maranhão) — Posse, Exercício e Estágio',
@@ -491,8 +479,6 @@ export const TEORIA_APROFUNDAMENTO_DH_PCMA: Record<string, ConteudoAprofundadoTo
   },
 
   'pcma-regime-disciplinar-pad-8508': {
-    leiSecaDiplomaId: 'leis-penais-especiais',
-    leiSecaBusca: '8.508',
     secoesDoutrina: [
       {
         titulo: '1. Transgressões Disciplinares da PCMA, Afastamento Preventivo e Sindicância',

@@ -107,8 +107,8 @@ export interface QuestoesPreset {
 }
 
 export interface LeiSecaPreset {
-  diplomaId?: string;
-  busca?: string;
+  leiId?: string;
+  artigo?: string;
 }
 
 type EntradaTentativaLote = {
@@ -369,10 +369,10 @@ function recuperarLeiSecaPreset(valor: unknown): LeiSecaPreset | null {
   const bruto = objetoRecuperado(valor);
   if (!bruto) return null;
   const preset: LeiSecaPreset = {
-    diplomaId: textoOpcional(bruto.diplomaId),
-    busca: textoOpcional(bruto.busca),
+    leiId: textoOpcional(bruto.leiId),
+    artigo: textoOpcional(bruto.artigo),
   };
-  return Object.values(preset).some(Boolean) ? preset : null;
+  return preset.leiId ? preset : null;
 }
 
 const ESPERA_PROVAS_MS = 6000;

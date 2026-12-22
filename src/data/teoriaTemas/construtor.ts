@@ -24,8 +24,6 @@ export interface RoteiroAula {
   /** [pergunta, opções, índice da correta, explicação] */
   quiz: [string, string[], number, string][];
   disciplina: string;
-  lei?: string;
-  leiBusca?: string;
 }
 
 export function aula(r: RoteiroAula): TopicoTeoriaItem {
@@ -60,7 +58,5 @@ export function aula(r: RoteiroAula): TopicoTeoriaItem {
     })),
     questoesRelacionadasIds: [],
     questoesDisciplinaId: r.disciplina,
-    leiSecaDiplomaId: r.lei,
-    leiSecaBusca: r.leiBusca,
   };
 }

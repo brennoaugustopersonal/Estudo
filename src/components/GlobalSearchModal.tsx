@@ -15,6 +15,8 @@ import { useApp } from '../context/AppContext';
 import { CONCURSOS_DATA } from '../data/concursos';
 import { TEORIA_COMPLETA_DATA } from '../data/teoriaCompleta';
 import { DIPLOMAS_LEI_SECA } from '../data/leiSecaData';
+import { CATALOGO_LEIS } from '../data/leis/catalogo';
+import { ACERVO_LEIS, refDoComentado } from '../utils/leiSecaAcervo';
 import { JURISPRUDENCIA_DATA } from '../data/jurisprudencia';
 import { CASOS_DISCURSIVOS } from '../data/discursivas';
 
@@ -114,8 +116,8 @@ export const GlobalSearchModal: React.FC<GlobalSearchModalProps> = ({ aberto, ao
       {
         id: 'mod-lei',
         categoria: 'MODULO',
-        titulo: `Vade Mecum de Lei Seca (${DIPLOMAS_LEI_SECA.length} diplomas · ${DIPLOMAS_LEI_SECA.reduce((a, d) => a + d.artigos.length, 0)} artigos)`,
-        subtitulo: 'CF/88, CP, CPP, Lei 14.751/23, Estatutos MA/TO/PI/CE, CTB e Modo Lacuna',
+        titulo: 'Lei Seca',
+        subtitulo: `Texto integral de ${CATALOGO_LEIS.length} leis e códigos, com o que mudou em 2025 e 2026`,
         acao: () => setAbaAtiva('lei-seca'),
       },
       {
@@ -177,24 +179,39 @@ export const GlobalSearchModal: React.FC<GlobalSearchModalProps> = ({ aberto, ao
       if (countTeoria >= 8) break;
     }
 
-    // 3. Vade Mecum / Lei Seca
+    // 3. Lei Seca: "art. 121 CP" abre o artigo; o nome ou o número da norma abre a lei.
+    const pedido = /^(?:art\S*\s*)?(\d[\d.]*(?:\s?-\s?[a-z])?)[ºo]?\s+(?:d[aeo]s?\s+)?(.{2,})$/.exec(q);
+    const nomeLei = pedido?.[2] ?? q;
+    ACERVO_LEIS
+      .map((lei) => ({ lei, sigla: normalizar(lei.sigla), alvo: normalizar(`${lei.sigla} ${lei.nome} ${lei.norma} ${lei.norma.replace(/\./g, '')}`) }))
+      .filter(({ alvo }) => alvo.includes(nomeLei))
+      .sort((x, y) => Number(y.sigla === nomeLei) - Number(x.sigla === nomeLei))
+      .slice(0, 5)
+      .forEach(({ lei }) => {
+        const artigo = lei.integral && pedido?.[1].replace(/\s/g, '').toUpperCase();
+        achados.push({
+          id: `lei-${lei.id}`,
+          categoria: 'LEI_SECA',
+          titulo: artigo ? `${lei.nome}, art. ${artigo}` : lei.nome,
+          subtitulo: lei.integral ? `${lei.norma} · texto integral` : lei.norma,
+          acao: () => abrirLeiSecaComFiltro({ leiId: lei.id, artigo }),
+        });
+      });
     let countLei = 0;
     for (const dip of DIPLOMAS_LEI_SECA) {
       for (const art of dip.artigos) {
         const alvo = normalizar(`${dip.sigla} ${dip.titulo} ${art.numero} ${art.epigrafe} ${art.texto}`);
-        if (alvo.includes(q)) {
-          achados.push({
-            id: `lei-${art.id}`,
-            categoria: 'LEI_SECA',
-            titulo: `${art.numero} — ${art.epigrafe}`,
-            subtitulo: `${dip.sigla} · ${art.topicoRelacionado}`,
-            acao: () => abrirLeiSecaComFiltro({ diplomaId: dip.id, busca: art.numero }),
-          });
-          countLei += 1;
-          if (countLei >= 7) break;
-        }
+        if (!alvo.includes(q) || countLei >= 5) continue;
+        const ref = refDoComentado(dip.id, art);
+        achados.push({
+          id: `lei-${art.id}`,
+          categoria: 'LEI_SECA',
+          titulo: `${art.numero} — ${art.epigrafe}`,
+          subtitulo: `${dip.sigla} · ${art.topicoRelacionado}`,
+          acao: () => abrirLeiSecaComFiltro({ leiId: ref.id, artigo: ref.artigo }),
+        });
+        countLei += 1;
       }
-      if (countLei >= 7) break;
     }
 
     // 4. Jurisprudência & Súmulas

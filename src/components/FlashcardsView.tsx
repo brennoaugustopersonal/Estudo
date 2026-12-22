@@ -28,6 +28,7 @@ interface RegistroFlashcard {
   atualizadoEm: string;
 }
 
+import { rotuloRefLei } from '../utils/leiSecaAcervo';
 import { chaveAluno } from '../utils/studentStorage';
 
 const ROTULO_CATEGORIA: Record<CategoriaFlashcard, string> = {
@@ -510,19 +511,16 @@ export const FlashcardsView: React.FC = () => {
                   <span>Abrir na Teoria</span>
                 </button>
               )}
-              {cardAtual.leiSecaDiplomaId && (
+              {cardAtual.lei && (
                 <button
                   type="button"
                   onClick={() =>
-                    abrirLeiSecaComFiltro({
-                      diplomaId: cardAtual.leiSecaDiplomaId,
-                      busca: cardAtual.leiSecaBusca,
-                    })
+                    abrirLeiSecaComFiltro({ leiId: cardAtual.lei!.id, artigo: cardAtual.lei!.artigo })
                   }
                   className="px-3 py-2 text-xs font-semibold text-slate-700 bg-white border border-slate-300 rounded-lg hover:bg-slate-50 inline-flex items-center gap-1.5 cursor-pointer"
                 >
                   <Scale className="w-3.5 h-3.5" />
-                  <span>Ver Lei Seca</span>
+                  <span>Ler {rotuloRefLei(cardAtual.lei)}</span>
                 </button>
               )}
             </div>

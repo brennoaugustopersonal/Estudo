@@ -5,8 +5,6 @@ import type { ConteudoAprofundadoTopico } from './teoriaAprofundamentoJuridico';
  */
 export const TEORIA_APROFUNDAMENTO_LEP: Record<string, ConteudoAprofundadoTopico> = {
   'lep-orgaos-classificacao-assistencias': {
-    leiSecaDiplomaId: 'lep-execucao',
-    leiSecaBusca: 'Art. 5',
     secoesDoutrina: [
       {
         titulo: '1. Objeto da LEP (Lei nº 7.210/1984), Classificação dos Condenados e Exame Criminológico',
@@ -84,8 +82,6 @@ export const TEORIA_APROFUNDAMENTO_LEP: Record<string, ConteudoAprofundadoTopico
   },
 
   'policia-penal-ma-federal-mandela': {
-    leiSecaDiplomaId: 'lep-execucao',
-    leiSecaBusca: 'Art. 77',
     secoesDoutrina: [
       {
         titulo: '1. Constitucionalização da Polícia Penal (EC nº 104/2019) e Carreira no Maranhão / União',
@@ -166,8 +162,6 @@ export const TEORIA_APROFUNDAMENTO_LEP: Record<string, ConteudoAprofundadoTopico
   },
 
   'lep-assistencias-trabalho-remicao': {
-    leiSecaDiplomaId: 'lep-execucao',
-    leiSecaBusca: 'Art. 126',
     secoesDoutrina: [
       {
         titulo: '1. As 7 Assistências da LEP, Trabalho Interno/Externo e Remuneração',
@@ -254,8 +248,6 @@ export const TEORIA_APROFUNDAMENTO_LEP: Record<string, ConteudoAprofundadoTopico
   },
 
   'lep-faltas-graves-rdd-sancoes': {
-    leiSecaDiplomaId: 'lep-execucao',
-    leiSecaBusca: 'Art. 50',
     secoesDoutrina: [
       {
         titulo: '1. Faltas Graves (Art. 50 e 52 LEP) — Rol Taxativo e Reserva Legal',
@@ -339,8 +331,6 @@ export const TEORIA_APROFUNDAMENTO_LEP: Record<string, ConteudoAprofundadoTopico
   },
 
   'lep-orgaos-execucao-incidentes': {
-    leiSecaDiplomaId: 'lep-execucao',
-    leiSecaBusca: 'Art. 61',
     secoesDoutrina: [
       {
         titulo: '1. Os 8 Órgãos da Execução Penal (Art. 61 LEP) & Competência do Juiz da Execução',

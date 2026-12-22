@@ -210,17 +210,7 @@ export const PerformanceDashboard: React.FC = () => {
   });
 
   const resumoAutonomia = useMemo(() => {
-    const { diplomas, cadernos } = __RESUMO_PAINEL__;
-    const diplomasCarreira = diplomas.filter((d) =>
-      d.concursosAlvo.includes(concursoAtivo.id)
-    );
-    const totalArtigosCarreira = diplomasCarreira.reduce((acc, d) => acc + d.artigos.length, 0);
-    const lidosSet = new Set(progressoLeiSeca.artigosLidos);
-    const artigosLidosCarreira = diplomasCarreira.reduce(
-      (acc, d) => acc + d.artigos.filter((id) => lidosSet.has(id)).length,
-      0
-    );
-
+    const { cadernos } = __RESUMO_PAINEL__;
     const cadernoCarreira = cadernos.find((c) => c.concursoId === concursoAtivo.id);
 
     const discursivasCarreira = historicoDiscursivas.filter(
@@ -261,8 +251,6 @@ export const PerformanceDashboard: React.FC = () => {
     const statsEdital = calcularEstatisticasEditalVerticalizado(concursoAtivo, editalVerticalizado);
 
     return {
-      totalArtigosCarreira,
-      artigosLidosCarreira,
       cadernoCarreira,
       totalDiscursivas: historicoDiscursivas.length,
       ultimaDiscursiva,
@@ -489,10 +477,9 @@ export const PerformanceDashboard: React.FC = () => {
             </span>
             <ArrowRight className="w-3.5 h-3.5 text-slate-400 group-hover:text-slate-900 transition-colors" />
           </div>
-          <div className="text-xs font-bold text-slate-900">Vade Mecum & Lei Seca</div>
+          <div className="text-xs font-bold text-slate-900">Lei Seca</div>
           <div className="text-[11px] text-slate-500 mt-1 font-mono tabular-nums">
-            {resumoAutonomia.artigosLidosCarreira}/{resumoAutonomia.totalArtigosCarreira} artigos lidos ·{' '}
-            {progressoLeiSeca.acertosLacunasTotal} lacunas
+            {progressoLeiSeca.artigosLidos.length} artigos lidos
           </div>
         </button>
 

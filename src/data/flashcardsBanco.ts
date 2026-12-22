@@ -1,4 +1,6 @@
 import { TEORIA_COMPLETA_DATA } from './teoriaCompleta';
+import { refDoComentado } from '../utils/leiSecaAcervo';
+import type { RefLei } from './leis/leisPorAula';
 import { DIPLOMAS_LEI_SECA } from './leiSecaData';
 import { enriquecerTopicoTeoria } from '../utils/teoriaEnrichment';
 import type { ConcursoId } from '../types';
@@ -17,8 +19,7 @@ export interface FlashcardEstudo {
   fonte: string;
   moduloId?: string;
   topicoId?: string;
-  leiSecaDiplomaId?: string;
-  leiSecaBusca?: string;
+  lei?: RefLei;
 }
 
 function construirBancoFlashcards(): FlashcardEstudo[] {
@@ -112,8 +113,7 @@ function construirBancoFlashcards(): FlashcardEstudo[] {
           verso: grifo.nota,
           detalhe: art.texto.slice(0, 240) + (art.texto.length > 240 ? '…' : ''),
           fonte: `${diploma.sigla} · ${art.numero}`,
-          leiSecaDiplomaId: diploma.id,
-          leiSecaBusca: art.numero,
+          lei: refDoComentado(diploma.id, art),
         });
       });
     }

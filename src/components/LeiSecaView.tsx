@@ -1,664 +1,295 @@
-import React, { useState, useMemo, useEffect } from 'react';
+import React, { useDeferredValue, useEffect, useMemo, useState } from 'react';
+import { ArrowRight, BookOpen, ChevronDown, ExternalLink, Search } from 'lucide-react';
 import { useApp } from '../context/AppContext';
-import { DIPLOMAS_LEI_SECA } from '../data/leiSecaData';
-import { ArtigoLeiSeca, GrifoArtigo, TipoGrifoLei } from '../types/autonomy';
+import { FONTE_LEIS } from '../data/leis/catalogo';
+import type { LeiIntegral } from '../data/leis/tipos';
 import {
-  Scale,
-  Search,
-  Star,
-  CheckCircle2,
-  Eye,
-  EyeOff,
-  Bookmark,
-  Clock,
-  AlertTriangle,
-  ShieldAlert,
-  Gavel,
-  ArrowRight,
-  RotateCcw,
-  StickyNote,
-} from 'lucide-react';
+  carregarLei,
+  estudoDaLei,
+  leiDoAcervo,
+  separarLeisDoEdital,
+  type LeiDoAcervo,
+} from '../utils/leiSecaAcervo';
+import { buscarNaLei, semAcento } from '../utils/leiSecaTexto';
+import { ArtigosComentados } from './leiSeca/ArtigosComentados';
+import { LeitorIntegral } from './leiSeca/LeitorIntegral';
 
-const ESTILO_GRIFO: Record<
-  TipoGrifoLei,
-  { rotulo: string; badgeClass: string; markClass: string; Icone: React.ComponentType<{ className?: string }> }
-> = {
-  PRAZO: {
-    rotulo: 'Prazo Fatal',
-    badgeClass: 'bg-amber-50 text-amber-900 border-amber-200',
-    markClass: 'bg-amber-100/90 dark:bg-yellow-500/20 text-amber-950 dark:text-yellow-200 border-b-2 border-amber-400 dark:border-yellow-400 px-0.5 rounded-xs',
-    Icone: Clock,
-  },
-  EXCECAO: {
-    rotulo: 'Exceção / Regra',
-    badgeClass: 'bg-indigo-50 text-indigo-900 border-indigo-200',
-    markClass: 'bg-indigo-100/80 dark:bg-orange-500/20 text-indigo-950 dark:text-orange-200 border-b-2 border-indigo-400 dark:border-orange-400 px-0.5 rounded-xs',
-    Icone: ShieldAlert,
-  },
-  PEGADINHA: {
-    rotulo: 'Pegadinha de Banca',
-    badgeClass: 'bg-rose-50 text-rose-900 border-rose-200',
-    markClass: 'bg-rose-100/90 dark:bg-rose-500/20 text-rose-950 dark:text-rose-200 border-b-2 border-rose-400 dark:border-rose-400 px-0.5 rounded-xs',
-    Icone: AlertTriangle,
-  },
-  SUMULA: {
-    rotulo: 'Jurisprudência STF/STJ',
-    badgeClass: 'bg-emerald-50 text-emerald-900 border-emerald-200',
-    markClass: 'bg-emerald-100/80 dark:bg-emerald-500/20 text-emerald-950 dark:text-emerald-200 border-b-2 border-emerald-500 dark:border-emerald-400 px-0.5 rounded-xs',
-    Icone: Gavel,
-  },
-};
-
-function renderizarTextoComGrifos(texto: string, grifos: GrifoArtigo[]): React.ReactNode {
-  if (!grifos.length) return texto;
-
-  type Segmento = { texto: string; grifo?: GrifoArtigo };
-  let segmentos: Segmento[] = [{ texto }];
-
-  grifos.forEach((grifo) => {
-    const novos: Segmento[] = [];
-    segmentos.forEach((seg) => {
-      if (seg.grifo || !grifo.trecho) {
-        novos.push(seg);
-        return;
-      }
-      const idx = seg.texto.toLowerCase().indexOf(grifo.trecho.toLowerCase());
-      if (idx === -1) {
-        novos.push(seg);
-        return;
-      }
-      const antes = seg.texto.slice(0, idx);
-      const exato = seg.texto.slice(idx, idx + grifo.trecho.length);
-      const depois = seg.texto.slice(idx + grifo.trecho.length);
-      if (antes) novos.push({ texto: antes });
-      novos.push({ texto: exato, grifo });
-      if (depois) novos.push({ texto: depois });
-    });
-    segmentos = novos;
-  });
-
-  return segmentos.map((seg, i) => {
-    if (!seg.grifo) return <React.Fragment key={i}>{seg.texto}</React.Fragment>;
-    const cfg = ESTILO_GRIFO[seg.grifo.tipo];
-    return (
-      <mark key={i} className={cfg.markClass} title={`${cfg.rotulo}: ${seg.grifo.nota}`}>
-        {seg.texto}
-      </mark>
-    );
-  });
-}
-
-function mapearDisciplinaLeiParaQuestoes(diplomaId: string, disciplinaId: string): string | undefined {
-  if (diplomaId.includes('contran') || diplomaId.includes('mbft')) return 'contran-mbft';
-  switch (disciplinaId) {
-    case 'direito-constitucional':
-      return 'constitucional';
-    case 'direito-administrativo':
-      return 'dir-administrativo';
-    case 'direito-penal':
-      return 'dir-penal';
-    case 'direito-processual-penal':
-      return 'dir-processual-penal';
-    case 'legislacao-transito':
-      return 'ctb-especifica';
-    case 'execucao-penal':
-      return 'execucao-penal';
-    case 'legislacao-guarda':
-      return 'especifica-gmi';
-    case 'legislacao-especial':
-      return 'legislacao-especial';
-    case 'direito-penal-militar':
-      return 'direito-militar';
-    case 'legislacao-estadual':
-      if (diplomaId.includes('to')) return 'estatuto-pcto';
-      return diplomaId.includes('pmma') ? 'direito-militar' : 'estatuto-pcma';
-    case 'estatuto-pcto':
-      return 'estatuto-pcto';
-    case 'geohistoria-tocantins':
-      return 'geohistoria-tocantins';
-    case 'licitacoes-improbidade':
-      return 'dir-administrativo';
-    case 'legislacao-municipal':
-      return 'legislacao-imperatriz';
-    default:
-      return diplomaId === 'licitacoes-improbidade' ? 'dir-administrativo' : undefined;
-  }
-}
-
-export const LeiSecaView: React.FC = () => {
-  const {
-    concursoAtivo,
-    progressoLeiSeca,
-    alternarArtigoLido,
-    alternarArtigoFavorito,
-    salvarNotaArtigo,
-    registrarAcertoLacuna,
-    abrirQuestoesComFiltro,
-    leiSecaPreset,
-    setLeiSecaPreset,
-  } = useApp();
-
-  // Ordena diplomas priorizando os vinculados ao concurso ativo
-  const diplomasOrdenados = useMemo(() => {
-    return [...DIPLOMAS_LEI_SECA].sort((a, b) => {
-      const aPrior = a.concursosAlvo.includes(concursoAtivo.id) ? 0 : 1;
-      const bPrior = b.concursosAlvo.includes(concursoAtivo.id) ? 0 : 1;
-      return aPrior - bPrior;
-    });
-  }, [concursoAtivo.id]);
-
-  const [diplomaAtivoId, setDiplomaAtivoId] = useState<string>(
-    leiSecaPreset?.diplomaId || diplomasOrdenados[0]?.id || 'cf88-seguranca'
-  );
-  const [busca, setBusca] = useState(leiSecaPreset?.busca || '');
-  const [filtroTipo, setFiltroTipo] = useState<'TODOS' | 'FAVORITOS' | TipoGrifoLei>('TODOS');
-  const [modoLacuna, setModoLacuna] = useState(false);
-  const [lacunasReveladas, setLacunasReveladas] = useState<Record<string, boolean>>({});
-  const [notaAbertaId, setNotaAbertaId] = useState<string | null>(null);
-  const [rascunhoNota, setRascunhoNota] = useState('');
-
-  // Ao receber preset vindo do Edital ou da Teoria, posiciona diretamente no diploma e termo
-  useEffect(() => {
-    if (leiSecaPreset) {
-      if (leiSecaPreset.diplomaId) {
-        setDiplomaAtivoId(leiSecaPreset.diplomaId);
-      }
-      setBusca(leiSecaPreset.busca || '');
-      setFiltroTipo('TODOS');
-      setLeiSecaPreset(null);
-    }
-  }, [leiSecaPreset, setLeiSecaPreset]);
-
-  // Ao trocar de carreira, seleciona o primeiro diploma prioritário dessa carreira
-  useEffect(() => {
-    if (!leiSecaPreset && diplomasOrdenados[0]) {
-      setDiplomaAtivoId(diplomasOrdenados[0].id);
-    }
-  }, [concursoAtivo.id]); // eslint-disable-line react-hooks/exhaustive-deps
-
-  const diplomaAtual =
-    diplomasOrdenados.find((d) => d.id === diplomaAtivoId) || diplomasOrdenados[0];
-
-  const totalArtigosAcervo = useMemo(
-    () => DIPLOMAS_LEI_SECA.reduce((acc, d) => acc + d.artigos.length, 0),
-    []
-  );
-
-  const artigosFiltrados = useMemo(() => {
-    const q = busca.trim().toLowerCase();
-    const base: { artigo: ArtigoLeiSeca; diplomaSigla: string }[] = q
-      ? diplomasOrdenados.flatMap((d) =>
-          d.artigos.map((artigo) => ({ artigo, diplomaSigla: d.sigla }))
-        )
-      : diplomaAtual.artigos.map((artigo) => ({
-          artigo,
-          diplomaSigla: diplomaAtual.sigla,
-        }));
-
-    return base.filter(({ artigo }) => {
-      if (filtroTipo === 'FAVORITOS' && !progressoLeiSeca.artigosFavoritos.includes(artigo.id)) {
-        return false;
-      }
-      if (
-        filtroTipo !== 'TODOS' &&
-        filtroTipo !== 'FAVORITOS' &&
-        !artigo.grifos.some((g) => g.tipo === filtroTipo)
-      ) {
-        return false;
-      }
-      if (!q) return true;
-      return (
-        artigo.numero.toLowerCase().includes(q) ||
-        artigo.epigrafe.toLowerCase().includes(q) ||
-        artigo.texto.toLowerCase().includes(q) ||
-        artigo.topicoRelacionado.toLowerCase().includes(q)
-      );
-    });
-  }, [busca, diplomaAtual, diplomasOrdenados, filtroTipo, progressoLeiSeca.artigosFavoritos]);
-
-  const handleRevelarLacuna = (chave: string) => {
-    if (lacunasReveladas[chave]) return;
-    setLacunasReveladas((prev) => ({ ...prev, [chave]: true }));
-    registrarAcertoLacuna(1);
-  };
-
-  const renderizarTextoModoLacuna = (artigo: ArtigoLeiSeca): React.ReactNode => {
-    if (!artigo.lacunas.length) return artigo.texto;
-
-    type Part = { texto: string; lacunaIdx?: number };
-    let parts: Part[] = [{ texto: artigo.texto }];
-
-    artigo.lacunas.forEach((termo, idx) => {
-      const next: Part[] = [];
-      parts.forEach((p) => {
-        if (p.lacunaIdx !== undefined) {
-          next.push(p);
-          return;
-        }
-        const pos = p.texto.toLowerCase().indexOf(termo.toLowerCase());
-        if (pos === -1) {
-          next.push(p);
-          return;
-        }
-        const before = p.texto.slice(0, pos);
-        const exact = p.texto.slice(pos, pos + termo.length);
-        const after = p.texto.slice(pos + termo.length);
-        if (before) next.push({ texto: before });
-        next.push({ texto: exact, lacunaIdx: idx });
-        if (after) next.push({ texto: after });
-      });
-      parts = next;
-    });
-
-    return parts.map((p, i) => {
-      if (p.lacunaIdx === undefined) return <React.Fragment key={i}>{p.texto}</React.Fragment>;
-      const chave = `${artigo.id}-lac-${p.lacunaIdx}`;
-      const revelada = !!lacunasReveladas[chave];
-      if (revelada) {
-        return (
-          <span
-            key={chave}
-            className="inline-block bg-emerald-100 text-emerald-950 font-semibold px-1.5 py-0.5 mx-0.5 rounded border border-emerald-300 font-sans text-[13px]"
-          >
-            {p.texto}
-          </span>
-        );
-      }
-      return (
-        <button
-          key={chave}
-          type="button"
-          onClick={() => handleRevelarLacuna(chave)}
-          className="inline-flex items-center gap-1 bg-slate-900 hover:bg-indigo-700 text-white font-sans text-xs font-semibold px-2.5 py-0.5 mx-0.5 rounded transition-colors cursor-pointer align-baseline"
-          title="Tente lembrar o termo exato da lei e clique para revelar (+5 XP)"
-        >
-          <span>[ revelar termo ]</span>
-        </button>
-      );
-    });
-  };
-
+const CabecalhoLei: React.FC<{ lei: LeiDoAcervo }> = ({ lei }) => {
+  const { abrirQuestoesComFiltro, abrirTeoriaTopico } = useApp();
+  const estudo = useMemo(() => estudoDaLei(lei.id), [lei.id]);
   return (
-    <div className="space-y-6">
-      {/* Header */}
-      <div className="border-b border-slate-200 pb-4 flex flex-col md:flex-row md:items-end justify-between gap-4">
-        <div>
-          <div className="flex flex-wrap items-center gap-2 text-xs text-slate-500 mb-1">
-            <span>Vade Mecum Curado de Alta Incidência</span>
-            <span aria-hidden="true">·</span>
-            <span>Priorizado para {concursoAtivo.sigla}</span>
-            <span aria-hidden="true">·</span>
-            <span className="font-mono tabular-nums text-slate-700">
-              {progressoLeiSeca.artigosLidos.length}/{totalArtigosAcervo} artigos lidos
-            </span>
-          </div>
-          <h1 className="text-2xl font-bold tracking-tight text-slate-900">
-            Lei Seca Grifada & Modo Lacuna Ativo
-          </h1>
-        </div>
-
-        {/* Controles do Modo Lacuna */}
-        <div className="flex flex-wrap items-center gap-2">
-          <button
-            type="button"
-            onClick={() => setModoLacuna((prev) => !prev)}
-            className={`px-3.5 py-2 rounded-lg text-xs font-semibold inline-flex items-center gap-2 border transition-colors cursor-pointer ${
-              modoLacuna
-                ? 'bg-indigo-700 text-white border-indigo-700 shadow-xs'
-                : 'bg-white text-slate-800 border-slate-300 hover:bg-slate-50'
-            }`}
-          >
-            {modoLacuna ? <EyeOff className="w-3.5 h-3.5" /> : <Eye className="w-3.5 h-3.5" />}
-            <span>{modoLacuna ? 'Modo Lacuna Ativo (Recordação)' : 'Ativar Modo Lacuna'}</span>
-          </button>
-
-          {modoLacuna && Object.keys(lacunasReveladas).length > 0 && (
-            <button
-              type="button"
-              onClick={() => setLacunasReveladas({})}
-              className="px-3 py-2 rounded-lg text-xs font-semibold text-slate-700 bg-white border border-slate-300 hover:bg-slate-50 inline-flex items-center gap-1.5 cursor-pointer"
-            >
-              <RotateCcw className="w-3.5 h-3.5" />
-              <span>Ocultar Lacunas</span>
-            </button>
-          )}
-        </div>
-      </div>
-
-      {/* Barra de Busca e Filtros Semânticos */}
-      <div className="bg-white border border-slate-200 rounded-xl p-4 flex flex-col lg:flex-row lg:items-center justify-between gap-3">
-        <div className="relative flex-1 max-w-md">
-          <Search className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
-          <input
-            type="search"
-            value={busca}
-            onChange={(e) => setBusca(e.target.value)}
-            placeholder="Buscar artigo, prazo ou tema em todas as leis (ex.: 24 horas, art. 121-A, RDD)..."
-            className="w-full pl-9 pr-3 py-2 text-xs border border-slate-300 rounded-lg focus:outline-none focus:ring-1 focus:ring-slate-900"
-          />
-        </div>
-
-        <div className="flex flex-wrap items-center gap-1.5 text-xs">
-          {(
-            [
-              { id: 'TODOS', label: 'Todos' },
-              { id: 'FAVORITOS', label: `Favoritos (${progressoLeiSeca.artigosFavoritos.length})` },
-              { id: 'PRAZO', label: 'Prazos Fatais' },
-              { id: 'PEGADINHA', label: 'Pegadinhas' },
-              { id: 'EXCECAO', label: 'Exceções' },
-              { id: 'SUMULA', label: 'STF / STJ' },
-            ] as const
-          ).map((f) => (
-            <button
-              key={f.id}
-              type="button"
-              onClick={() => setFiltroTipo(f.id)}
-              className={`px-2.5 py-1.5 rounded-md font-medium border transition-colors cursor-pointer ${
-                filtroTipo === f.id
-                  ? 'bg-slate-900 text-white border-slate-900'
-                  : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-50'
-              }`}
-            >
-              {f.label}
-            </button>
-          ))}
-        </div>
-      </div>
-
-      {/* Layout Split-Pane: Índice de Diplomas (30%) + Leitor Jurídico Editorial (70%) */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-        {/* Coluna Esquerda: Índice de Diplomas Legais */}
-        <aside className="lg:col-span-4 bg-white border border-slate-200 rounded-xl divide-y divide-slate-100 overflow-hidden">
-          <div className="px-4 py-3 bg-slate-50 flex items-center justify-between">
-            <span className="text-xs font-bold text-slate-900 flex items-center gap-1.5">
-              <Scale className="w-3.5 h-3.5 text-slate-700" />
-              Diplomas do Edital ({diplomasOrdenados.length})
-            </span>
-            <span className="text-[11px] font-mono tabular-nums text-slate-500">
-              {progressoLeiSeca.acertosLacunasTotal} lacunas
-            </span>
-          </div>
-
-          <div className="max-h-[680px] overflow-y-auto divide-y divide-slate-100">
-            {diplomasOrdenados.map((dip) => {
-              const ativo = dip.id === diplomaAtual.id && !busca.trim();
-              const prioritario = dip.concursosAlvo.includes(concursoAtivo.id);
-              const lidosDip = dip.artigos.filter((a) =>
-                progressoLeiSeca.artigosLidos.includes(a.id)
-              ).length;
-
-              return (
-                <button
-                  key={dip.id}
-                  type="button"
-                  onClick={() => {
-                    setDiplomaAtivoId(dip.id);
-                    setBusca('');
-                  }}
-                  className={`w-full text-left px-4 py-3.5 transition-colors cursor-pointer ${
-                    ativo
-                      ? 'bg-slate-900 text-white'
-                      : 'bg-white hover:bg-slate-50 text-slate-800'
-                  }`}
-                >
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="font-bold text-xs">{dip.sigla}</span>
-                    <span
-                      className={`text-[10px] font-mono tabular-nums ${
-                        ativo ? 'text-white' : 'text-slate-500'
-                      }`}
-                    >
-                      {lidosDip}/{dip.artigos.length} lidos
-                    </span>
-                  </div>
-                  <p
-                    className={`text-[11px] mt-0.5 line-clamp-2 leading-snug ${
-                      ativo ? 'text-white' : 'text-slate-600'
-                    }`}
-                  >
-                    {dip.titulo}
-                  </p>
-                  <div className="mt-1.5 flex items-center justify-between gap-2 text-[10px]">
-                    <span className={ativo ? 'text-amber-100 font-semibold' : prioritario ? 'text-indigo-700 font-semibold' : 'text-slate-400'}>
-                      {prioritario ? `● Prioritário ${concursoAtivo.sigla}` : 'Complementar'}
-                    </span>
-                    <span className={`truncate max-w-[140px] ${ativo ? 'text-orange-50' : 'text-slate-400'}`}>
-                      {dip.numeroNorma}
-                    </span>
-                  </div>
-                </button>
-              );
-            })}
-          </div>
-        </aside>
-
-        {/* Coluna Direita: Leitor Editorial dos Artigos */}
-        <section className="lg:col-span-8 space-y-5">
-          {/* Cabeçalho do Diploma Selecionado */}
-          {!busca.trim() && (
-            <div className="bg-white border border-slate-200 rounded-xl p-5 space-y-2">
-              <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500">
-                <span className="font-mono font-semibold text-slate-700">{diplomaAtual.numeroNorma}</span>
-                <span className="text-emerald-800 font-medium">Atualização: {diplomaAtual.ultimaAtualizacao}</span>
-              </div>
-              <h2 className="text-lg font-bold text-slate-900">{diplomaAtual.titulo}</h2>
-              <p className="text-xs text-slate-600 leading-relaxed">{diplomaAtual.resumoEstrategico}</p>
-            </div>
-          )}
-
-          {/* Lista de Artigos */}
-          {artigosFiltrados.length === 0 ? (
-            <div className="bg-white border border-dashed border-slate-300 rounded-xl p-10 text-center space-y-2">
-              <p className="text-sm font-semibold text-slate-800">
-                Nenhum artigo encontrado para os filtros aplicados.
-              </p>
-              <button
-                type="button"
-                onClick={() => {
-                  setBusca('');
-                  setFiltroTipo('TODOS');
-                }}
-                className="px-3.5 py-1.5 text-xs font-semibold text-white bg-slate-900 rounded-lg cursor-pointer"
+    <header className="bg-white border border-slate-200 rounded-xl p-4 sm:px-6 sm:py-5 space-y-3">
+      <div>
+        <h2 className="text-lg font-bold text-slate-900">{lei.nome}</h2>
+        <p className="text-xs text-slate-600 mt-0.5">
+          {lei.norma}
+          {lei.integral?.ultima && ` · última mudança: ${lei.integral.ultima}`}
+          {!lei.integral && lei.atualizacao && ` · ${lei.atualizacao}`}
+          {lei.integral && (
+            <>
+              {' · '}
+              <a
+                href={FONTE_LEIS + lei.integral.fonte}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1 text-indigo-700 hover:underline"
               >
-                Limpar filtros da Lei Seca
-              </button>
-            </div>
-          ) : (
-            artigosFiltrados.map(({ artigo, diplomaSigla }) => {
-              const lido = progressoLeiSeca.artigosLidos.includes(artigo.id);
-              const favorito = progressoLeiSeca.artigosFavoritos.includes(artigo.id);
-              const notaSalva = progressoLeiSeca.notasArtigos[artigo.id] || '';
-              const editandoNota = notaAbertaId === artigo.id;
-
-              return (
-                <article
-                  key={artigo.id}
-                  className={`bg-white border rounded-xl p-6 space-y-4 transition-colors ${
-                    lido ? 'border-emerald-300' : 'border-slate-200'
-                  }`}
-                >
-                  {/* Meta Header do Artigo */}
-                  <div className="flex flex-wrap items-start justify-between gap-3 pb-3 border-b border-slate-100">
-                    <div className="space-y-0.5">
-                      <div className="flex flex-wrap items-center gap-2 text-xs text-slate-500">
-                        <span className="font-mono font-bold text-slate-900">{diplomaSigla}</span>
-                        <span aria-hidden="true">·</span>
-                        <span className="font-mono font-bold text-indigo-700">{artigo.numero}</span>
-                        {artigo.atualizacao && (
-                          <>
-                            <span aria-hidden="true">·</span>
-                            <span className="text-emerald-700 font-semibold">{artigo.atualizacao}</span>
-                          </>
-                        )}
-                      </div>
-                      <h3 className="text-base font-bold text-slate-900">{artigo.epigrafe}</h3>
-                    </div>
-
-                    <div className="flex items-center gap-1.5">
-                      <button
-                        type="button"
-                        onClick={() => alternarArtigoFavorito(artigo.id)}
-                        className={`p-2 rounded-lg border transition-colors cursor-pointer ${
-                          favorito
-                            ? 'bg-amber-50 border-amber-300 text-amber-700'
-                            : 'bg-white border-slate-200 text-slate-400 hover:text-slate-700'
-                        }`}
-                        title={favorito ? 'Remover dos favoritos' : 'Favoritar artigo crítico'}
-                        aria-label="Favoritar artigo"
-                      >
-                        <Star className={`w-3.5 h-3.5 ${favorito ? 'fill-amber-500' : ''}`} />
-                      </button>
-
-                      <button
-                        type="button"
-                        onClick={() => {
-                          if (editandoNota) {
-                            setNotaAbertaId(null);
-                          } else {
-                            setNotaAbertaId(artigo.id);
-                            setRascunhoNota(notaSalva);
-                          }
-                        }}
-                        className={`p-2 rounded-lg border transition-colors cursor-pointer ${
-                          notaSalva
-                            ? 'bg-indigo-50 border-indigo-200 text-indigo-700'
-                            : 'bg-white border-slate-200 text-slate-400 hover:text-slate-700'
-                        }`}
-                        title="Anotação pessoal neste artigo"
-                        aria-label="Abrir nota do artigo"
-                      >
-                        <StickyNote className="w-3.5 h-3.5" />
-                      </button>
-
-                      <button
-                        type="button"
-                        onClick={() => alternarArtigoLido(artigo.id, `${diplomaSigla} ${artigo.numero}`)}
-                        className={`px-3 py-1.5 rounded-lg text-xs font-semibold border inline-flex items-center gap-1.5 transition-colors cursor-pointer ${
-                          lido
-                            ? 'bg-emerald-50 border-emerald-300 text-emerald-800'
-                            : 'bg-white border-slate-300 text-slate-700 hover:bg-slate-50'
-                        }`}
-                      >
-                        <CheckCircle2 className="w-3.5 h-3.5" />
-                        <span>{lido ? 'Artigo Lido' : 'Marcar Lido (+20 XP)'}</span>
-                      </button>
-                    </div>
-                  </div>
-
-                  {/* Texto Legal Editorial (Serifado com alta legibilidade) */}
-                  <div className="font-serif text-[15px] leading-[1.85] text-slate-900 max-w-[70ch]">
-                    {modoLacuna
-                      ? renderizarTextoModoLacuna(artigo)
-                      : renderizarTextoComGrifos(artigo.texto, artigo.grifos)}
-                  </div>
-
-                  {/* Notas Explicativas dos Grifos Semânticos */}
-                  {artigo.grifos.length > 0 && (
-                    <div className="space-y-2 pt-2">
-                      {artigo.grifos.map((g, idx) => {
-                        const cfg = ESTILO_GRIFO[g.tipo];
-                        const Icone = cfg.Icone;
-                        return (
-                          <div
-                            key={idx}
-                            className={`p-3 rounded-lg border text-xs flex items-start gap-2.5 ${cfg.badgeClass}`}
-                          >
-                            <Icone className="w-4 h-4 shrink-0 mt-0.5" />
-                            <div className="leading-relaxed">
-                              <strong className="font-semibold">{cfg.rotulo}: </strong>
-                              <span>{g.nota}</span>
-                            </div>
-                          </div>
-                        );
-                      })}
-                    </div>
-                  )}
-
-                  {/* Nota Pessoal do Candidato */}
-                  {(editandoNota || notaSalva) && (
-                    <div className="bg-slate-50 border border-slate-200 rounded-lg p-3.5 space-y-2 text-xs">
-                      <div className="flex items-center justify-between">
-                        <span className="font-semibold text-slate-800 flex items-center gap-1.5">
-                          <Bookmark className="w-3.5 h-3.5 text-indigo-600" />
-                          Sua Anotação Pessoal
-                        </span>
-                        {!editandoNota && (
-                          <button
-                            type="button"
-                            onClick={() => {
-                              setNotaAbertaId(artigo.id);
-                              setRascunhoNota(notaSalva);
-                            }}
-                            className="inline-block py-1 text-indigo-700 hover:underline font-medium cursor-pointer"
-                          >
-                            Editar nota
-                          </button>
-                        )}
-                      </div>
-                      {editandoNota ? (
-                        <div className="space-y-2">
-                          <textarea
-                            rows={2}
-                            value={rascunhoNota}
-                            onChange={(e) => setRascunhoNota(e.target.value)}
-                            placeholder="Anote macetes, súmulas ou erros recorrentes sobre este artigo..."
-                            className="w-full p-2.5 border border-slate-300 rounded-md bg-white text-xs focus:outline-none focus:ring-1 focus:ring-slate-900"
-                          />
-                          <div className="flex items-center justify-end gap-2">
-                            <button
-                              type="button"
-                              onClick={() => setNotaAbertaId(null)}
-                              className="px-2.5 py-1 text-slate-600 hover:text-slate-900 cursor-pointer"
-                            >
-                              Cancelar
-                            </button>
-                            <button
-                              type="button"
-                              onClick={() => {
-                                salvarNotaArtigo(artigo.id, rascunhoNota);
-                                setNotaAbertaId(null);
-                              }}
-                              className="px-3 py-1 font-semibold text-white bg-slate-900 rounded-md hover:bg-slate-800 cursor-pointer"
-                            >
-                              Salvar Nota
-                            </button>
-                          </div>
-                        </div>
-                      ) : (
-                        <p className="text-slate-700 whitespace-pre-line">{notaSalva}</p>
-                      )}
-                    </div>
-                  )}
-
-                  {/* Rodapé de Ação Direta para Questões */}
-                  <div className="pt-2 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2 text-xs">
-                    <span className="text-slate-500">
-                      Assunto vinculado: <strong className="text-slate-700">{artigo.topicoRelacionado}</strong>
-                    </span>
+                conferir na Câmara <ExternalLink className="w-3 h-3" />
+              </a>
+            </>
+          )}
+        </p>
+        {lei.resumo && <p className="text-sm text-slate-700 leading-relaxed mt-2">{lei.resumo}</p>}
+      </div>
+      {(estudo.topicosIds.length > 0 || estudo.aulas.length > 0) && (
+        <div className="flex flex-wrap items-center gap-2">
+          {estudo.topicosIds.length > 0 && (
+            <button
+              type="button"
+              onClick={() =>
+                abrirQuestoesComFiltro({ concursoId: 'TODOS', topicosIds: estudo.topicosIds, topicoNome: lei.nome })
+              }
+              className="px-4 py-2 text-xs font-semibold text-white bg-slate-900 rounded-lg hover:bg-slate-800 inline-flex items-center gap-1.5 cursor-pointer"
+            >
+              Treinar questões <ArrowRight className="w-3.5 h-3.5" />
+            </button>
+          )}
+          {estudo.aulas.length > 0 && (
+            <details className="relative group">
+              <summary className="list-none [&::-webkit-details-marker]:hidden px-4 py-2 text-xs font-semibold text-slate-800 bg-white border border-slate-300 rounded-lg hover:bg-slate-50 inline-flex items-center gap-1.5 cursor-pointer">
+                <BookOpen className="w-3.5 h-3.5" />
+                {estudo.aulas.length === 1 ? 'Aula desta lei' : `${estudo.aulas.length} aulas desta lei`}
+                <ChevronDown className="w-3.5 h-3.5 group-open:rotate-180 transition-transform" />
+              </summary>
+              <ul className="absolute z-20 mt-1 w-[min(22rem,80vw)] max-h-72 overflow-y-auto bg-white border border-slate-200 rounded-lg shadow-lg py-1">
+                {estudo.aulas.map((aula) => (
+                  <li key={aula.topicoId}>
                     <button
                       type="button"
-                      onClick={() =>
-                        abrirQuestoesComFiltro({
-                          concursoId: diplomaAtual.concursosAlvo.includes(concursoAtivo.id)
-                            ? concursoAtivo.id
-                            : 'TODOS',
-                          disciplinaId: mapearDisciplinaLeiParaQuestoes(
-                            diplomaAtual.id,
-                            artigo.disciplinaId
-                          ),
-                        })
-                      }
-                      className="text-indigo-700 hover:text-indigo-900 font-semibold inline-flex items-center gap-1 cursor-pointer"
+                      onClick={() => abrirTeoriaTopico(aula.moduloId, aula.topicoId)}
+                      className="w-full text-left px-4 py-2.5 text-xs text-slate-800 hover:bg-slate-50 cursor-pointer"
                     >
-                      <span>Praticar questões desta lei</span>
-                      <ArrowRight className="w-3.5 h-3.5" />
+                      {aula.titulo}
                     </button>
-                  </div>
-                </article>
-              );
-            })
+                  </li>
+                ))}
+              </ul>
+            </details>
           )}
-        </section>
+        </div>
+      )}
+    </header>
+  );
+};
+
+/** Procura uma expressão em todas as leis do edital, que são baixadas só quando o aluno pede. */
+const BuscaNoEdital: React.FC<{ leis: LeiDoAcervo[]; onAbrir: (leiId: string, artigo: string) => void }> = ({
+  leis,
+  onAbrir,
+}) => {
+  const [termo, setTermo] = useState('');
+  const [textos, setTextos] = useState<LeiIntegral[] | null>(null);
+  const [falhou, setFalhou] = useState(false);
+  const buscado = useDeferredValue(termo.trim());
+  const integrais = useMemo(() => leis.filter((l) => l.integral), [leis]);
+
+  useEffect(() => {
+    if (buscado.length < 3) return;
+    let ativo = true;
+    setFalhou(false);
+    Promise.all(integrais.map((l) => carregarLei(l.id))).then(
+      (t) => ativo && setTextos(t),
+      () => ativo && setFalhou(true)
+    );
+    return () => {
+      ativo = false;
+    };
+  }, [buscado.length < 3, integrais]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  const achados = useMemo(() => {
+    if (!textos || buscado.length < 3) return [];
+    return textos
+      .map((t) => ({ lei: leiDoAcervo(t.id)!, texto: t, indices: buscarNaLei(t, buscado) }))
+      .filter((a) => a.indices.length)
+      .sort((a, b) => b.indices.length - a.indices.length);
+  }, [textos, buscado]);
+
+  return (
+    <div className="space-y-3">
+      <div className="relative">
+        <Search className="w-4 h-4 text-slate-500 absolute left-3 top-1/2 -translate-y-1/2" />
+        <input
+          type="search"
+          value={termo}
+          onChange={(e) => setTermo(e.target.value)}
+          aria-label="Buscar em todas as leis do edital"
+          placeholder="Buscar em todas as leis do edital"
+          className="w-full pl-9 pr-3 py-2.5 text-sm border border-slate-300 rounded-lg bg-white focus:outline-none focus:ring-1 focus:ring-slate-900"
+        />
+      </div>
+      {buscado.length >= 3 && (
+        <div role="status" className="bg-white border border-slate-200 rounded-xl p-4 space-y-3 text-sm">
+          {falhou ? (
+            <p className="text-slate-700">Não deu para baixar as leis. Confira sua internet e busque de novo.</p>
+          ) : !textos ? (
+            <p className="text-slate-600">Procurando em {integrais.length} leis…</p>
+          ) : achados.length === 0 ? (
+            <p className="text-slate-700">Nenhuma lei do seu edital traz “{buscado}”.</p>
+          ) : (
+            achados.map(({ lei, texto, indices }) => (
+              <div key={lei.id} className="flex flex-wrap items-center gap-1.5">
+                <span className="font-semibold text-slate-900 mr-1">{lei.nome}:</span>
+                {indices.slice(0, 8).map((i) => {
+                  const { n } = texto.blocos[i] as { n: string };
+                  return (
+                    <button
+                      key={i}
+                      type="button"
+                      onClick={() => {
+                        setTermo('');
+                        onAbrir(lei.id, n);
+                      }}
+                      className="px-2.5 py-1.5 text-xs font-medium text-indigo-700 bg-indigo-50 border border-indigo-200 rounded-md hover:bg-indigo-100 cursor-pointer"
+                    >
+                      {n === 'Anexo I' ? n : `art. ${n}`}
+                    </button>
+                  );
+                })}
+                {indices.length > 8 && <span className="text-xs text-slate-600">e mais {indices.length - 8}</span>}
+              </div>
+            ))
+          )}
+        </div>
+      )}
+    </div>
+  );
+};
+
+export const LeiSecaView: React.FC = () => {
+  const { concursoAtivo, progressoLeiSeca, leiSecaPreset, setLeiSecaPreset } = useApp();
+  const { doEdital, outras } = useMemo(() => separarLeisDoEdital(concursoAtivo), [concursoAtivo]);
+  const [aberta, setAberta] = useState<{ leiId?: string; artigo?: string }>(leiSecaPreset ?? {});
+  const [listaAberta, setListaAberta] = useState(false);
+  const [filtroLista, setFiltroLista] = useState('');
+
+  useEffect(() => {
+    if (!leiSecaPreset) return;
+    setAberta(leiSecaPreset);
+    setLeiSecaPreset(null);
+  }, [leiSecaPreset, setLeiSecaPreset]);
+
+  const lei = leiDoAcervo(aberta.leiId) ?? doEdital[0] ?? outras[0];
+  const abrir = (leiId: string, artigo?: string) => {
+    setAberta({ leiId, artigo });
+    setListaAberta(false);
+  };
+
+  const lidosPorLei = useMemo(() => {
+    const lidos = new Map<string, number>();
+    for (const id of progressoLeiSeca.artigosLidos) {
+      const fim = id.indexOf(':');
+      if (fim > 0) lidos.set(id.slice(0, fim), (lidos.get(id.slice(0, fim)) ?? 0) + 1);
+    }
+    return lidos;
+  }, [progressoLeiSeca.artigosLidos]);
+
+  const alvo = semAcento(filtroLista.trim());
+  const grupos = [
+    { titulo: `No edital de ${concursoAtivo.sigla}`, leis: doEdital },
+    { titulo: 'Outras leis', leis: outras },
+  ].map((g) => ({
+    ...g,
+    leis: g.leis.filter((l) => semAcento(`${l.sigla} ${l.nome} ${l.norma} ${l.norma.replace(/\./g, '')}`).includes(alvo)),
+  }));
+
+  return (
+    <div className="space-y-5">
+      <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-3">
+        <div>
+          <h1 className="text-2xl font-bold tracking-tight text-slate-900">Lei Seca</h1>
+          <p className="text-sm text-slate-600 mt-1">
+            Texto integral da legislação da Câmara, com o que mudou em 2025 e 2026 marcado no próprio artigo.
+          </p>
+        </div>
+        <div className="lg:w-96">
+          <BuscaNoEdital leis={doEdital} onAbrir={abrir} />
+        </div>
+      </div>
+
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+        <nav
+          aria-label="Leis"
+          className="lg:col-span-4 xl:col-span-3 bg-white border border-slate-200 rounded-xl overflow-hidden lg:sticky lg:top-20"
+        >
+          <button
+            type="button"
+            aria-expanded={listaAberta}
+            onClick={() => setListaAberta((v) => !v)}
+            className="lg:hidden w-full px-4 py-3 flex items-center justify-between gap-2 text-left cursor-pointer"
+          >
+            <span className="text-sm font-semibold text-slate-900">Trocar de lei</span>
+            <ChevronDown className={`w-4 h-4 text-slate-600 transition-transform ${listaAberta ? 'rotate-180' : ''}`} />
+          </button>
+          <div className={`${listaAberta ? '' : 'hidden'} lg:block`}>
+            <div className="p-3 border-b border-slate-100">
+              <input
+                type="search"
+                value={filtroLista}
+                onChange={(e) => setFiltroLista(e.target.value)}
+                aria-label="Filtrar leis pelo nome ou número"
+                placeholder="Nome ou número da lei"
+                className="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg focus:outline-none focus:ring-1 focus:ring-slate-900"
+              />
+            </div>
+            <div className="max-h-[60vh] lg:max-h-[calc(100vh-13rem)] overflow-y-auto">
+              {grupos.map(
+                (g) =>
+                  g.leis.length > 0 && (
+                    <section key={g.titulo}>
+                      <h2 className="px-4 pt-3 pb-1 text-xs font-bold text-slate-600">{g.titulo}</h2>
+                      <ul>
+                        {g.leis.map((l) => {
+                          const ativa = l.id === lei.id;
+                          const lidos = lidosPorLei.get(l.id);
+                          return (
+                            <li key={l.id}>
+                              <button
+                                type="button"
+                                aria-current={ativa || undefined}
+                                onClick={() => abrir(l.id)}
+                                className={`w-full text-left px-4 py-2.5 cursor-pointer ${
+                                  ativa ? 'bg-slate-900 text-white' : 'text-slate-800 hover:bg-slate-50'
+                                }`}
+                              >
+                                <span className="block text-sm font-medium leading-snug">{l.nome}</span>
+                                <span className={`block text-xs mt-0.5 ${ativa ? 'text-slate-200' : 'text-slate-600'}`}>
+                                  {l.norma}
+                                  {lidos ? ` · ${lidos} lidos` : ''}
+                                  {l.integral?.mudancas ? ` · ${l.integral.mudancas} mudaram` : ''}
+                                </span>
+                              </button>
+                            </li>
+                          );
+                        })}
+                      </ul>
+                    </section>
+                  )
+              )}
+              {grupos.every((g) => g.leis.length === 0) && (
+                <p className="px-4 py-6 text-sm text-slate-600">Nenhuma lei com esse nome ou número.</p>
+              )}
+            </div>
+          </div>
+        </nav>
+
+        <div className="lg:col-span-8 xl:col-span-9 space-y-4 min-w-0">
+          <CabecalhoLei lei={lei} />
+          {lei.integral ? (
+            <LeitorIntegral key={lei.id} lei={lei} artigoInicial={aberta.artigo} />
+          ) : (
+            <ArtigosComentados key={lei.id} lei={lei} />
+          )}
+        </div>
       </div>
     </div>
   );

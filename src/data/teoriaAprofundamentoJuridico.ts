@@ -19,14 +19,10 @@ export interface ConteudoAprofundadoTopico {
     certo: string;
     pegadinha: string;
   }[];
-  leiSecaDiplomaId?: string;
-  leiSecaBusca?: string;
 }
 
 export const TEORIA_APROFUNDAMENTO_JURIDICO: Record<string, ConteudoAprofundadoTopico> = {
   'art-5-garantias-fundamentais': {
-    leiSecaDiplomaId: 'cf88-seguranca',
-    leiSecaBusca: 'Art. 5º',
     secoesDoutrina: [
       {
         titulo: '1. Inviolabilidade Domiciliar (Art. 5º, XI CF/88) e o Conceito Constitucional de "Casa"',
@@ -105,8 +101,6 @@ export const TEORIA_APROFUNDAMENTO_JURIDICO: Record<string, ConteudoAprofundadoT
   },
 
   'art-144-seguranca-publica': {
-    leiSecaDiplomaId: 'cf88-seguranca',
-    leiSecaBusca: 'Art. 144',
     secoesDoutrina: [
       {
         titulo: '1. Arquitetura Constitucional da Segurança Pública (Art. 144, caput e incisos)',
@@ -199,8 +193,6 @@ export const TEORIA_APROFUNDAMENTO_JURIDICO: Record<string, ConteudoAprofundadoT
   },
 
   'principios-atos-administrativos': {
-    leiSecaDiplomaId: 'cf88-seguranca',
-    leiSecaBusca: 'Art. 37',
     secoesDoutrina: [
       {
         titulo: '1. Regime Jurídico Administrativo e Princípios do Art. 37 (LIMPE) + Implícitos',
@@ -277,8 +269,6 @@ export const TEORIA_APROFUNDAMENTO_JURIDICO: Record<string, ConteudoAprofundadoT
   },
 
   'teoria-do-crime-tripartite': {
-    leiSecaDiplomaId: 'codigo-penal',
-    leiSecaBusca: 'Art. 23',
     secoesDoutrina: [
       {
         titulo: '1. Conceito Analítico Tripartite e Substratos do Crime',
@@ -354,8 +344,6 @@ export const TEORIA_APROFUNDAMENTO_JURIDICO: Record<string, ConteudoAprofundadoT
   },
 
   'inquerito-policial-caracteristicas': {
-    leiSecaDiplomaId: 'codigo-processo-penal',
-    leiSecaBusca: 'Art. 10',
     secoesDoutrina: [
       {
         titulo: '1. Natureza Jurídica, Características (SEIDO) e Valor Probatório do Inquérito Policial',
@@ -431,8 +419,6 @@ export const TEORIA_APROFUNDAMENTO_JURIDICO: Record<string, ConteudoAprofundadoT
   },
 
   'crimes-contra-administracao-publica': {
-    leiSecaDiplomaId: 'codigo-penal',
-    leiSecaBusca: 'Art. 312',
     secoesDoutrina: [
       {
         titulo: '1. Conceito Penal de Funcionário Público (Art. 327 CP) e Espécies de Peculato (Art. 312)',
@@ -506,8 +492,6 @@ export const TEORIA_APROFUNDAMENTO_JURIDICO: Record<string, ConteudoAprofundadoT
   },
 
   'lep-faltas-sancoes-rdd': {
-    leiSecaDiplomaId: 'lep-lei-7210',
-    leiSecaBusca: 'Art. 52',
     secoesDoutrina: [
       {
         titulo: '1. Classificação das Faltas Disciplinares (Arts. 49 a 52 LEP) e Efeitos Jurídicos',
@@ -584,8 +568,6 @@ export const TEORIA_APROFUNDAMENTO_JURIDICO: Record<string, ConteudoAprofundadoT
   },
 
   'estatuto-imperatriz-prazos': {
-    leiSecaDiplomaId: 'legislacao-municipal-itz',
-    leiSecaBusca: '1.593',
     secoesDoutrina: [
       {
         titulo: '1. Estrutura da Lei Municipal nº 1.593/2015 vs Lei Estadual MA nº 6.107/1994',
@@ -671,8 +653,6 @@ export const TEORIA_APROFUNDAMENTO_JURIDICO: Record<string, ConteudoAprofundadoT
   },
 
   'guardas-principios-competencias': {
-    leiSecaDiplomaId: 'estatuto-guardas-13022',
-    leiSecaBusca: 'Art. 3º',
     secoesDoutrina: [
       {
         titulo: '1. Natureza Civil, Subordinação e os 5 Princípios Mínimos (Arts. 2º e 3º da Lei 13.022/14)',

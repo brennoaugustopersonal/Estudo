@@ -181,7 +181,6 @@ export const MODULO_ATUALIZACAO_LEGISLATIVA: ModuloDisciplinaTeoria = {
       titulo: 'Constituição e Administrativo: EC 142 e as Outras Emendas de 2025 e 2026',
       subtitulo: 'Nova segurança pública, polícias municipais, direitos políticos do preso, jornada de 40 horas e licitações',
       disciplina: 'constitucional',
-      lei: 'cf88-seguranca',
       base: [
         'EC 142/2026: segurança pública (arts. 5º, 15, 22 a 24, 49 e 144 a 144-B)',
         'EC 138/2025 (acumulação do professor), EC 139 (tribunais de contas), EC 140 (agentes de saúde) e EC 141/2026 (jornada)',

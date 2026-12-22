@@ -1,7 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { CADERNOS_COMPLETOS_DATA } from '../data/cadernosLongosData';
-import { DIPLOMAS_LEI_SECA } from '../data/leiSecaData';
 import { resumoPainel } from './resumoPainel';
 import { CACHE_MODULOS, CACHE_PROVAS, prepararPacoteOffline } from './pacotesOffline';
 
@@ -13,13 +12,6 @@ test('resumo do painel preserva os atalhos e as contagens sem enviar os textos',
       concursoId: caderno.concursoId,
       banca: caderno.banca,
       totalItens: caderno.questoes.length,
-    });
-  }
-  assert.equal(resumoPainel.diplomas.length, DIPLOMAS_LEI_SECA.length);
-  for (const [i, diploma] of DIPLOMAS_LEI_SECA.entries()) {
-    assert.deepEqual(resumoPainel.diplomas[i], {
-      concursosAlvo: diploma.concursosAlvo,
-      artigos: diploma.artigos.map(({ id }) => id),
     });
   }
 });

@@ -128,7 +128,6 @@ export const TEORIA_MODULOS_TOCANTINS: ModuloDisciplinaTeoria[] = [
         ],
         questoesRelacionadasIds: ['pcto-to-01', 'pcto-to-02'],
         questoesDisciplinaId: 'geohistoria-tocantins',
-        leiSecaDiplomaId: 'legislacao-estadual-to',
       },
       {
         id: 'to-criacao-palmas-organizacao-politica',
@@ -230,7 +229,6 @@ export const TEORIA_MODULOS_TOCANTINS: ModuloDisciplinaTeoria[] = [
         ],
         questoesRelacionadasIds: ['pcto-to-03', 'pcto-to-04'],
         questoesDisciplinaId: 'geohistoria-tocantins',
-        leiSecaDiplomaId: 'legislacao-estadual-to',
       },
       {
         id: 'to-geografia-cerrado-hidrografia',
@@ -331,7 +329,6 @@ export const TEORIA_MODULOS_TOCANTINS: ModuloDisciplinaTeoria[] = [
         ],
         questoesRelacionadasIds: ['pcto-to-05', 'pcto-to-06'],
         questoesDisciplinaId: 'geohistoria-tocantins',
-        leiSecaDiplomaId: 'legislacao-estadual-to',
       },
       {
         id: 'to-economia-matopiba-infraestrutura',
@@ -644,7 +641,6 @@ export const TEORIA_MODULOS_TOCANTINS: ModuloDisciplinaTeoria[] = [
         ],
         questoesRelacionadasIds: ['pcto-leg-01', 'pcto-leg-02'],
         questoesDisciplinaId: 'estatuto-pcto',
-        leiSecaDiplomaId: 'legislacao-estadual-to',
       },
       {
         id: 'pcto-regime-disciplinar-pad-3461',
@@ -753,7 +749,6 @@ export const TEORIA_MODULOS_TOCANTINS: ModuloDisciplinaTeoria[] = [
         ],
         questoesRelacionadasIds: ['pcto-leg-03', 'pcto-leg-04'],
         questoesDisciplinaId: 'estatuto-pcto',
-        leiSecaDiplomaId: 'legislacao-estadual-to',
       },
       {
         id: 'to-lei-1818-provimento-vacancia',
@@ -858,7 +853,6 @@ export const TEORIA_MODULOS_TOCANTINS: ModuloDisciplinaTeoria[] = [
         ],
         questoesRelacionadasIds: ['pcto-leg-05', 'pcto-leg-06'],
         questoesDisciplinaId: 'estatuto-pcto',
-        leiSecaDiplomaId: 'legislacao-estadual-to',
       },
       {
         id: 'to-constituicao-seguranca-publica',
@@ -962,7 +956,6 @@ export const TEORIA_MODULOS_TOCANTINS: ModuloDisciplinaTeoria[] = [
         ],
         questoesRelacionadasIds: ['pcto-leg-07'],
         questoesDisciplinaId: 'estatuto-pcto',
-        leiSecaDiplomaId: 'cf88-seguranca',
       },
       {
         id: 'to-leis-especiais-policia-judiciaria',
@@ -1063,7 +1056,6 @@ export const TEORIA_MODULOS_TOCANTINS: ModuloDisciplinaTeoria[] = [
         ],
         questoesRelacionadasIds: ['pcto-leg-08'],
         questoesDisciplinaId: 'legislacao-especial',
-        leiSecaDiplomaId: 'abuso-autoridade-13869',
       },
     ],
   },

@@ -99,7 +99,7 @@ export default defineConfig(async () => {
               handler: 'CacheFirst',
               options: {
                 cacheName: CACHE_MODULOS,
-                expiration: {maxEntries: 100},
+                expiration: {maxEntries: 250},
                 cacheableResponse: {statuses: [200]},
               },
             },

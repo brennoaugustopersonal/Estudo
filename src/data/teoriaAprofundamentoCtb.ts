@@ -5,8 +5,6 @@ import type { ConteudoAprofundadoTopico } from './teoriaAprofundamentoJuridico';
  */
 export const TEORIA_APROFUNDAMENTO_CTB: Record<string, ConteudoAprofundadoTopico> = {
   'snt-competencias-municipais-art24': {
-    leiSecaDiplomaId: 'ctb-transito',
-    leiSecaBusca: 'Art. 24',
     secoesDoutrina: [
       {
         titulo: '1. Competência dos Órgãos Executivos de Trânsito dos Municípios (Art. 24 CTB — SETRAN / SMTT)',
@@ -87,8 +85,6 @@ export const TEORIA_APROFUNDAMENTO_CTB: Record<string, ConteudoAprofundadoTopico
   },
 
   'normas-circulacao-conduta-ctb': {
-    leiSecaDiplomaId: 'ctb-transito',
-    leiSecaBusca: 'Art. 29',
     secoesDoutrina: [
       {
         titulo: '1. Regras Gerais de Circulação, Cruzamentos (Preferência) & Faixas (Arts. 26 a 40 CTB)',
@@ -171,8 +167,6 @@ export const TEORIA_APROFUNDAMENTO_CTB: Record<string, ConteudoAprofundadoTopico
   },
 
   'sinalizacao-transito-ordem-prevalencia': {
-    leiSecaDiplomaId: 'ctb-transito',
-    leiSecaBusca: 'Art. 89',
     secoesDoutrina: [
       {
         titulo: '1. Ordem de Prevalência da Sinalização de Trânsito (Art. 89 CTB)',
@@ -254,8 +248,6 @@ export const TEORIA_APROFUNDAMENTO_CTB: Record<string, ConteudoAprofundadoTopico
   },
 
   'habilitacao-pontuacao-processo-administrativo': {
-    leiSecaDiplomaId: 'ctb-transito',
-    leiSecaBusca: 'Art. 143',
     secoesDoutrina: [
       {
         titulo: '1. Categorias de Habilitação (Arts. 143 a 148) & Renovação da CNH (Lei 14.071/20)',
@@ -339,8 +331,6 @@ export const TEORIA_APROFUNDAMENTO_CTB: Record<string, ConteudoAprofundadoTopico
   },
 
   'ctb-snt-competencias-detalhadas': {
-    leiSecaDiplomaId: 'ctb-transito',
-    leiSecaBusca: 'Art. 7',
     secoesDoutrina: [
       {
         titulo: '1. Estrutura Completa do Sistema Nacional de Trânsito — SNT (Arts. 5º a 25 CTB)',
@@ -417,8 +407,6 @@ export const TEORIA_APROFUNDAMENTO_CTB: Record<string, ConteudoAprofundadoTopico
   },
 
   'ctb-normas-circulacao-preferencia': {
-    leiSecaDiplomaId: 'ctb-transito',
-    leiSecaBusca: 'Art. 41',
     secoesDoutrina: [
       {
         titulo: '1. Velocidades Máximas Sem Sinalização (Art. 61 CTB) & Classificação das Vias',
@@ -491,8 +479,6 @@ export const TEORIA_APROFUNDAMENTO_CTB: Record<string, ConteudoAprofundadoTopico
   },
 
   'ctb-processo-administrativo-918': {
-    leiSecaDiplomaId: 'ctb-transito',
-    leiSecaBusca: 'Art. 280',
     secoesDoutrina: [
       {
         titulo: '1. Auto de Infração, Notificações & Prazos da Resolução CONTRAN nº 918/2022',
@@ -571,8 +557,6 @@ export const TEORIA_APROFUNDAMENTO_CTB: Record<string, ConteudoAprofundadoTopico
   },
 
   'ctb-crimes-transito-302-312b': {
-    leiSecaDiplomaId: 'ctb-transito',
-    leiSecaBusca: 'Art. 302',
     secoesDoutrina: [
       {
         titulo: '1. Crimes de Trânsito em Espécie (Arts. 302 a 312-B CTB) — Atualização Lei 14.071/20',

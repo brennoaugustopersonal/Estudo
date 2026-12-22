@@ -1306,8 +1306,6 @@ export const TEORIA_APROFUNDAMENTO_BASICAS_LOTE: Record<string, ConteudoAprofund
 
   // === 4. LEGISLAÇÃO MUNICIPAL DE IMPERATRIZ ===
   'provimento-vacancia-estabilidade-1593': {
-    leiSecaDiplomaId: 'legislacao-municipal-itz',
-    leiSecaBusca: '1.593',
     secoesDoutrina: [
       {
         titulo: '1. Formas de Provimento, Nomeação, Posse (30d) e Exercício (15d) na Lei 1.593/2015',
@@ -1380,8 +1378,6 @@ export const TEORIA_APROFUNDAMENTO_BASICAS_LOTE: Record<string, ConteudoAprofund
   },
 
   'regime-disciplinar-pad-imperatriz': {
-    leiSecaDiplomaId: 'legislacao-municipal-itz',
-    leiSecaBusca: 'disciplinar',
     secoesDoutrina: [
       {
         titulo: '1. Penalidades Disciplinares, Prescrição e Acumulação de Cargos (Lei 1.593/2015)',
@@ -1454,8 +1450,6 @@ export const TEORIA_APROFUNDAMENTO_BASICAS_LOTE: Record<string, ConteudoAprofund
   },
 
   'itz-codigo-posturas-poder-policia-municipal': {
-    leiSecaDiplomaId: 'legislacao-municipal-itz',
-    leiSecaBusca: 'Orgânica',
     secoesDoutrina: [
       {
         titulo: '1. Lei Orgânica de Imperatriz: Competências Municipais, Poderes e Controle',

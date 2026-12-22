@@ -1,3 +1,4 @@
+import { compactarArtigos, expandirArtigos } from './artigosLidos';
 import { sanitizarConcursoId, sanitizarListaIdsImportada, sanitizarMapaSeguro } from './urlSecurity';
 import { vinculos } from './versoesQuestoes';
 
@@ -63,7 +64,7 @@ export function lerProgresso(dados: Record<string, unknown> = {}) {
       !!v && typeof v === 'object' && ['q', 'a', 't'].every(k => Number.isFinite((v as Record<string, unknown>)[k]))),
     topicosEstudados: sanitizarMapaSeguro(dados.topicosEstudados, (v): v is Nivel => niveis.includes(v as Nivel)),
     questoesFavoritas: vinculos.favoritas(sanitizarListaIdsImportada(dados.questoesFavoritas)),
-    artigosLidos: sanitizarListaIdsImportada(dados.artigosLidos),
+    artigosLidos: expandirArtigos(sanitizarListaIdsImportada(dados.artigosLidos)),
     ...(metaSemanalQuestoes !== undefined ? { metaSemanalQuestoes } : {}),
     ...(onboardingConcluido ? { onboardingConcluido: true } : {}),
     licoesConcluidas,
@@ -73,7 +74,8 @@ export function lerProgresso(dados: Record<string, unknown> = {}) {
 
 export type ProgressoCompacto = ReturnType<typeof lerProgresso>;
 
-export function documentoProgresso({ geracao, ...resumo }: ProgressoCompacto) {
+export function documentoProgresso({ geracao, ...progresso }: ProgressoCompacto) {
+  const resumo = { ...progresso, artigosLidos: compactarArtigos(progresso.artigosLidos).slice(0, 500) };
   // Até o primeiro reset ou restauração, mantenha o formato das regras anteriores.
   return geracao ? { ...resumo, geracao } : resumo;
 }
@@ -160,7 +162,7 @@ export function reconciliarProgresso(remoto: ProgressoCompacto, local: Progresso
     resumoDiario: Object.fromEntries(Object.keys(resumo).sort().slice(-365).map(d => [d, resumo[d]])),
     topicosEstudados: Object.fromEntries(Object.entries(topicos).slice(0, 600)),
     questoesFavoritas: reconciliarLista(remoto.questoesFavoritas, local.questoesFavoritas, anterior.questoesFavoritas, 300),
-    artigosLidos: reconciliarLista(remoto.artigosLidos, local.artigosLidos, anterior.artigosLidos, 500),
+    artigosLidos: reconciliarLista(remoto.artigosLidos, local.artigosLidos, anterior.artigosLidos, 10000),
     ...(metaSemanalQuestoes !== undefined ? { metaSemanalQuestoes } : {}),
     ...(onboardingConcluido ? { onboardingConcluido: true } : {}),
     licoesConcluidas: reconciliarLista(remoto.licoesConcluidas, local.licoesConcluidas, anterior.licoesConcluidas, LIMITE_LICOES_SYNC),

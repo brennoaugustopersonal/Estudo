@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { CONCURSOS_DATA } from '../data/concursos';
 import { TEORIA_COMPLETA_DATA } from '../data/teoriaCompleta';
 import { QUESTOES_DATA } from '../data/questoes';
-import { DIPLOMAS_LEI_SECA } from '../data/leiSecaData';
+import { leiDoAcervo } from './leiSecaAcervo';
 import { MATRIZ_COMPARTILHADA, CARREIRAS_COLUNAS_MATRIZ } from '../data/matrizCompartilhada';
 import {
   alternarCampoSubitem,
@@ -47,7 +47,6 @@ describe('Integridade do Edital Verticalizado, Links Profundos e Manual Teórico
       TEORIA_COMPLETA_DATA.map((m) => [m.id, new Set(m.topicos.map((t) => t.id))])
     );
     const disciplinasQuestoesIds = new Set(QUESTOES_DATA.map((q) => q.disciplinaId));
-    const diplomasLeiSecaIds = new Set(DIPLOMAS_LEI_SECA.map((d) => d.id));
 
     for (const concurso of CONCURSOS_DATA) {
       for (const disc of concurso.disciplinas) {
@@ -72,12 +71,7 @@ describe('Integridade do Edital Verticalizado, Links Profundos e Manual Teórico
             `disciplinaId de questões inexistente (${links.questoesDisciplinaId}) para ${concurso.id}/${topico.id}`
           );
 
-          if (links.leiSecaDiplomaId) {
-            assert.ok(
-              diplomasLeiSecaIds.has(links.leiSecaDiplomaId),
-              `Diploma Lei Seca inválido (${links.leiSecaDiplomaId}) para ${concurso.id}/${topico.id}`
-            );
-          }
+          for (const ref of links.leis) assert.ok(leiDoAcervo(ref.id), `${ref.id} em ${concurso.id}/${topico.id}`);
         }
       }
     }
@@ -86,7 +80,6 @@ describe('Integridade do Edital Verticalizado, Links Profundos e Manual Teórico
   it('enriquece 100% dos tópicos nos 46 módulos com seções doutrinárias, caso aplicado e mini-quiz', () => {
     assert.equal(TEORIA_COMPLETA_DATA.length, 46);
     const disciplinasQuestoesIds = new Set([...BANCO_PROVAS.questoes, ...QUESTOES_DATA].map((q) => q.disciplinaId));
-    const diplomasLeiSecaIds = new Set(DIPLOMAS_LEI_SECA.map((d) => d.id));
 
     let totalTopicos = 0;
     let totalAprofundadosManual = 0;
@@ -101,9 +94,6 @@ describe('Integridade do Edital Verticalizado, Links Profundos e Manual Teórico
         assert.ok(rico.exemploAplicado.analisePassoAPasso.length >= 2);
         assert.ok(rico.miniQuizFixacao.length >= 2);
         assert.ok(disciplinasQuestoesIds.has(rico.questoesDisciplinaId));
-        if (rico.leiSecaDiplomaId) {
-          assert.ok(diplomasLeiSecaIds.has(rico.leiSecaDiplomaId));
-        }
       }
     }
 

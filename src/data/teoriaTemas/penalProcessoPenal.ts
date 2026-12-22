@@ -7,8 +7,6 @@ export const AULAS_DIREITO_PENAL: TopicoTeoriaItem[] = [
     titulo: 'Crimes contra a Dignidade Sexual (penas da Lei 15.280/2025)',
     subtitulo: 'Estupro, estupro de vulnerável, importunação, assédio, registro e divulgação de cena, ação penal e aumentos',
     disciplina: 'dir-penal',
-    lei: 'codigo-penal',
-    leiBusca: '217-A',
     base: [
       'Art. 213 do CP: constranger alguém, mediante violência ou grave ameaça, a ter conjunção carnal ou a praticar ou permitir outro ato libidinoso (6 a 10 anos)',
       'Art. 217-A do CP: ter conjunção carnal ou outro ato libidinoso com menor de 14 anos (10 a 18 anos, pena da Lei 15.280/2025)',
@@ -96,8 +94,6 @@ export const AULAS_DIREITO_PENAL: TopicoTeoriaItem[] = [
     titulo: 'Crimes contra a Honra e a Liberdade Individual',
     subtitulo: 'Calúnia, difamação, injúria, ameaça, perseguição, violência psicológica, cárcere privado e invasão de dispositivo',
     disciplina: 'dir-penal',
-    lei: 'codigo-penal',
-    leiBusca: '147-A',
     base: [
       'Arts. 138, 139 e 140 do CP: calúnia (imputar crime falso), difamação (imputar fato ofensivo) e injúria (ofender com qualidade negativa)',
       'Art. 147 do CP: ameaça de mal injusto e grave; art. 147-A: perseguição (stalking); art. 147-B: violência psicológica contra a mulher',
@@ -184,8 +180,6 @@ export const AULAS_DIREITO_PENAL: TopicoTeoriaItem[] = [
     titulo: 'Crimes contra a Fé Pública e contra a Administração da Justiça',
     subtitulo: 'Moeda falsa, falsidade material e ideológica, uso, falsa identidade, adulteração de veículo, denunciação caluniosa e favorecimento',
     disciplina: 'dir-penal',
-    lei: 'codigo-penal',
-    leiBusca: '297',
     base: [
       'Arts. 289 a 311-A do CP: crimes contra a fé pública',
       'Falsidade material (297 e 298) mexe na forma; falsidade ideológica (299) mente no conteúdo',
@@ -272,8 +266,6 @@ export const AULAS_DIREITO_PENAL: TopicoTeoriaItem[] = [
     titulo: 'Penas: Espécies, Dosimetria, Regimes, Substituição e Sursis',
     subtitulo: 'Sistema trifásico, reincidência, agravantes, regime inicial, restritivas de direitos e livramento condicional',
     disciplina: 'dir-penal',
-    lei: 'codigo-penal',
-    leiBusca: '59',
     base: [
       'Art. 68 do CP: sistema trifásico (pena-base, agravantes e atenuantes, causas de aumento e de diminuição)',
       'Art. 33 do CP: regimes fechado, semiaberto e aberto',
@@ -362,8 +354,6 @@ export const AULAS_PROCESSO_PENAL: TopicoTeoriaItem[] = [
     titulo: 'Citações, Procedimentos e Tribunal do Júri',
     subtitulo: 'Citação pessoal, por hora certa e por edital, ritos ordinário e sumário, absolvição sumária e as duas fases do júri',
     disciplina: 'dir-processual-penal',
-    lei: 'codigo-processo-penal',
-    leiBusca: '366',
     base: [
       'Arts. 351 a 369 do CPP: citação por mandado, precatória, hora certa e edital',
       'Art. 366 do CPP: réu citado por edital que não comparece nem constitui advogado, com suspensão do processo e da prescrição',
@@ -450,8 +440,6 @@ export const AULAS_PROCESSO_PENAL: TopicoTeoriaItem[] = [
     titulo: 'Investigação Conduzida por Delegado (Lei 12.830) e Identificação Criminal (Lei 12.037)',
     subtitulo: 'Atribuições do delegado, indiciamento, avocação, investigação pelo MP, civilmente identificado e perfil genético',
     disciplina: 'dir-processual-penal',
-    lei: 'codigo-processo-penal',
-    leiBusca: '6º',
     base: [
       'Lei 12.830/2013, art. 2º: funções de polícia judiciária e apuração de infrações penais são de natureza jurídica, essenciais e exclusivas de Estado',
       'Art. 2º, § 6º: o indiciamento, privativo do delegado, dá-se por ato fundamentado, com autoria, materialidade e circunstâncias',

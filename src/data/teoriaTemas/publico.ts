@@ -7,7 +7,6 @@ export const AULAS_CONSTITUCIONAL: TopicoTeoriaItem[] = [
     titulo: 'Princípios Fundamentais, Direitos Sociais e Poder Constituinte',
     subtitulo: 'Arts. 1º a 11 da CF, fundamentos, objetivos, relações internacionais, reforma e cláusulas pétreas',
     disciplina: 'constitucional',
-    lei: 'cf88-seguranca',
     base: [
       'Art. 1º da CF: fundamentos; art. 3º: objetivos fundamentais; art. 4º: princípios nas relações internacionais',
       'Arts. 6º a 11: direitos sociais, com a jornada de 40 horas da EC 141/2026',
@@ -87,7 +86,6 @@ export const AULAS_CONSTITUCIONAL: TopicoTeoriaItem[] = [
     titulo: 'Ordem Social: Seguridade, Saúde, Educação, Família e Povos Indígenas',
     subtitulo: 'Arts. 193 a 232 da CF, objetivos da seguridade, SUS, assistência, ensino e proteção especial',
     disciplina: 'constitucional',
-    lei: 'cf88-seguranca',
     base: [
       'Arts. 194 e 195 da CF: seguridade social e seu financiamento',
       'Arts. 196 a 204: saúde, previdência e assistência social',
@@ -169,7 +167,6 @@ export const AULAS_ADMINISTRATIVO: TopicoTeoriaItem[] = [
     titulo: 'Poderes Administrativos, Poder de Polícia e Serviços Públicos',
     subtitulo: 'Hierárquico, disciplinar, regulamentar, polícia administrativa, abuso de poder, concessão, permissão e PPP',
     disciplina: 'dir-administrativo',
-    lei: 'licitacoes-improbidade',
     base: [
       'Art. 78 do CTN: conceito legal de poder de polícia',
       'Art. 175 da CF e Lei 8.987/1995: concessão e permissão de serviços públicos',
@@ -250,7 +247,6 @@ export const AULAS_ADMINISTRATIVO: TopicoTeoriaItem[] = [
     titulo: 'Licitações e Contratos (Lei 14.133/2021)',
     subtitulo: 'Modalidades, fases, julgamento, contratação direta, valores de 2026, contratos e sanções',
     disciplina: 'dir-administrativo',
-    lei: 'licitacoes-improbidade',
     base: [
       'Art. 28: pregão, concorrência, concurso, leilão e diálogo competitivo',
       'Art. 17: preparatória, edital, propostas e lances, julgamento, habilitação, recursal e homologação',

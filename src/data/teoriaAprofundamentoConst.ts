@@ -5,8 +5,6 @@ import type { ConteudoAprofundadoTopico } from './teoriaAprofundamentoJuridico';
  */
 export const TEORIA_APROFUNDAMENTO_CONST: Record<string, ConteudoAprofundadoTopico> = {
   'nacionalidade-direitos-politicos': {
-    leiSecaDiplomaId: 'cf88-seguranca',
-    leiSecaBusca: 'Art. 12',
     secoesDoutrina: [
       {
         titulo: '1. Brasileiros Natos (Art. 12, I), Naturalizados e Cargos Privativos (Art. 12, § 3º)',
@@ -83,8 +81,6 @@ export const TEORIA_APROFUNDAMENTO_CONST: Record<string, ConteudoAprofundadoTopi
   },
 
   'administracao-publica-cf-37-41': {
-    leiSecaDiplomaId: 'cf88-seguranca',
-    leiSecaBusca: 'Art. 37',
     secoesDoutrina: [
       {
         titulo: '1. Princípios (Art. 37), Concurso, Acumulação Remunerada e Teto',
@@ -161,7 +157,6 @@ export const TEORIA_APROFUNDAMENTO_CONST: Record<string, ConteudoAprofundadoTopi
   },
 
   'controle-constitucionalidade-funcoes-essenciais': {
-    leiSecaDiplomaId: 'cf88-seguranca',
     secoesDoutrina: [
       {
         titulo: '1. Controle Difuso vs Concentrado (ADI, ADC, ADO, ADPF) e SV 10',
@@ -234,7 +229,6 @@ export const TEORIA_APROFUNDAMENTO_CONST: Record<string, ConteudoAprofundadoTopi
   },
 
   'const-teoria-aplicabilidade-normas': {
-    leiSecaDiplomaId: 'cf88-seguranca',
     secoesDoutrina: [
       {
         titulo: '1. Classificação da CF/88 & Aplicabilidade das Normas (José Afonso da Silva)',
@@ -306,8 +300,6 @@ export const TEORIA_APROFUNDAMENTO_CONST: Record<string, ConteudoAprofundadoTopi
   },
 
   'const-nacionalidade-direitos-politicos': {
-    leiSecaDiplomaId: 'cf88-seguranca',
-    leiSecaBusca: 'Art. 12',
     secoesDoutrina: [
       {
         titulo: '1. Regime Atualizado da Nacionalidade (EC 131/2023) & Naturalização',
@@ -388,8 +380,6 @@ export const TEORIA_APROFUNDAMENTO_CONST: Record<string, ConteudoAprofundadoTopi
   },
 
   'const-organizacao-estado-competencias': {
-    leiSecaDiplomaId: 'cf88-seguranca',
-    leiSecaBusca: 'Art. 22',
     secoesDoutrina: [
       {
         titulo: '1. Federação Brasileira e Repartição de Competências (Arts. 18 a 33 CF)',
@@ -466,8 +456,6 @@ export const TEORIA_APROFUNDAMENTO_CONST: Record<string, ConteudoAprofundadoTopi
   },
 
   'const-poderes-funcoes-essenciais-defesa': {
-    leiSecaDiplomaId: 'cf88-seguranca',
-    leiSecaBusca: 'Art. 136',
     secoesDoutrina: [
       {
         titulo: '1. CPIs (Art. 58 § 3º) & Defesa do Estado (Estado de Defesa vs Estado de Sítio)',

@@ -5,8 +5,6 @@ import type { ConteudoAprofundadoTopico } from './teoriaAprofundamentoJuridico';
  */
 export const TEORIA_APROFUNDAMENTO_CPP: Record<string, ConteudoAprofundadoTopico> = {
   'acao-penal-competencia-anpp': {
-    leiSecaDiplomaId: 'cpp-investigacao',
-    leiSecaBusca: 'Art. 28',
     secoesDoutrina: [
       {
         titulo: '1. Espécies de Ação Penal, Princípios e Decadência (Arts. 24 a 62 CPP)',
@@ -93,8 +91,6 @@ export const TEORIA_APROFUNDAMENTO_CPP: Record<string, ConteudoAprofundadoTopico
   },
 
   'cpp-acao-penal-anpp': {
-    leiSecaDiplomaId: 'cpp-investigacao',
-    leiSecaBusca: 'Art. 28',
     secoesDoutrina: [
       {
         titulo: '1. Juiz das Garantias, Novo Arquivamento (Art. 28 CPP / ADIs STF) e Cadeia Decisória',
@@ -175,8 +171,6 @@ export const TEORIA_APROFUNDAMENTO_CPP: Record<string, ConteudoAprofundadoTopico
   },
 
   'cpp-competencia-criminal': {
-    leiSecaDiplomaId: 'cf88-seguranca',
-    leiSecaBusca: 'Art. 109',
     secoesDoutrina: [
       {
         titulo: '1. Critérios de Fixação de Competência (Arts. 69 a 91 CPP) e Júri',
@@ -260,8 +254,6 @@ export const TEORIA_APROFUNDAMENTO_CPP: Record<string, ConteudoAprofundadoTopico
   },
 
   'cpp-provas-reconhecimento-226': {
-    leiSecaDiplomaId: 'cpp-investigacao',
-    leiSecaBusca: 'Art. 155',
     secoesDoutrina: [
       {
         titulo: '1. Provas Ilícitas (Art. 157 CPP), Frutos da Árvore Envenenada e Busca Pessoal/Domiciliar',
@@ -349,8 +341,6 @@ export const TEORIA_APROFUNDAMENTO_CPP: Record<string, ConteudoAprofundadoTopico
   },
 
   'cpp-recursos-habeas-corpus-nulidades': {
-    leiSecaDiplomaId: 'cpp-investigacao',
-    leiSecaBusca: 'Art. 302',
     secoesDoutrina: [
       {
         titulo: '1. Nulidades Processuais (Arts. 563 a 573 CPP) — Princípio do Prejuízo',

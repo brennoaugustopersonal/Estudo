@@ -172,7 +172,6 @@ const CONCURSOS_BASE_DATA: Concurso[] = [
             teoriaModuloId: 'direito-penal-completo',
             teoriaTopicoId: 'penal-aplicacao-lei-tempo-espaco',
             questoesDisciplinaId: 'dir-penal',
-            leiSecaDiplomaId: 'codigo-penal',
           },
           {
             id: 'teoria-crime',
@@ -192,7 +191,6 @@ const CONCURSOS_BASE_DATA: Concurso[] = [
             teoriaModuloId: 'direito-penal-completo',
             teoriaTopicoId: 'teoria-do-crime-tripartite',
             questoesDisciplinaId: 'dir-penal',
-            leiSecaDiplomaId: 'codigo-penal',
           },
           {
             id: 'crimes-patrimonio-vida',
@@ -212,7 +210,6 @@ const CONCURSOS_BASE_DATA: Concurso[] = [
             teoriaModuloId: 'direito-penal-completo',
             teoriaTopicoId: 'crimes-contra-vida-feminicidio-2024',
             questoesDisciplinaId: 'dir-penal',
-            leiSecaDiplomaId: 'codigo-penal',
           },
           {
             id: 'crimes-adm-publica',
@@ -231,7 +228,6 @@ const CONCURSOS_BASE_DATA: Concurso[] = [
             teoriaModuloId: 'direito-penal-completo',
             teoriaTopicoId: 'crimes-contra-administracao-publica',
             questoesDisciplinaId: 'dir-penal',
-            leiSecaDiplomaId: 'codigo-penal',
           },
         ],
       },
@@ -259,7 +255,6 @@ const CONCURSOS_BASE_DATA: Concurso[] = [
             teoriaModuloId: 'direito-processual-penal-completo',
             teoriaTopicoId: 'inquerito-policial-caracteristicas',
             questoesDisciplinaId: 'dir-processual-penal',
-            leiSecaDiplomaId: 'codigo-processo-penal',
           },
           {
             id: 'prisao-flagrante-cautelares',
@@ -278,7 +273,6 @@ const CONCURSOS_BASE_DATA: Concurso[] = [
             teoriaModuloId: 'direito-processual-penal-completo',
             teoriaTopicoId: 'prisoes-flagrante-cautelares',
             questoesDisciplinaId: 'dir-processual-penal',
-            leiSecaDiplomaId: 'codigo-processo-penal',
           },
           {
             id: 'provas-cadeia-custodia',
@@ -297,7 +291,6 @@ const CONCURSOS_BASE_DATA: Concurso[] = [
             teoriaModuloId: 'direito-processual-penal-completo',
             teoriaTopicoId: 'provas-busca-domiciliar-interceptacao',
             questoesDisciplinaId: 'dir-processual-penal',
-            leiSecaDiplomaId: 'codigo-processo-penal',
           },
           {
             id: 'acao-penal-competencia',
@@ -316,7 +309,6 @@ const CONCURSOS_BASE_DATA: Concurso[] = [
             teoriaModuloId: 'direito-processual-penal-completo',
             teoriaTopicoId: 'acao-penal-competencia-anpp',
             questoesDisciplinaId: 'dir-processual-penal',
-            leiSecaDiplomaId: 'codigo-processo-penal',
           },
         ],
       },
@@ -343,7 +335,6 @@ const CONCURSOS_BASE_DATA: Concurso[] = [
             teoriaModuloId: 'direito-constitucional-seguranca',
             teoriaTopicoId: 'art-5-garantias-fundamentais',
             questoesDisciplinaId: 'constitucional',
-            leiSecaDiplomaId: 'cf88-seguranca',
           },
           {
             id: 'seguranca-publica',
@@ -362,7 +353,6 @@ const CONCURSOS_BASE_DATA: Concurso[] = [
             teoriaModuloId: 'direito-constitucional-seguranca',
             teoriaTopicoId: 'art-144-seguranca-publica',
             questoesDisciplinaId: 'constitucional',
-            leiSecaDiplomaId: 'cf88-seguranca',
           },
           {
             id: 'const-nacionalidade-adm',
@@ -381,7 +371,6 @@ const CONCURSOS_BASE_DATA: Concurso[] = [
             teoriaModuloId: 'direito-constitucional-seguranca',
             teoriaTopicoId: 'administracao-publica-cf-37-41',
             questoesDisciplinaId: 'constitucional',
-            leiSecaDiplomaId: 'cf88-seguranca',
           },
         ],
       },
@@ -408,7 +397,6 @@ const CONCURSOS_BASE_DATA: Concurso[] = [
             teoriaModuloId: 'direito-administrativo-completo',
             teoriaTopicoId: 'principios-atos-administrativos',
             questoesDisciplinaId: 'dir-administrativo',
-            leiSecaDiplomaId: 'cf88-seguranca',
           },
           {
             id: 'adm-organizacao-resp',
@@ -470,7 +458,6 @@ const CONCURSOS_BASE_DATA: Concurso[] = [
             teoriaModuloId: 'legislacao-penal-extravagante',
             teoriaTopicoId: 'lei-drogas-porte-trafico',
             questoesDisciplinaId: 'legislacao-especial',
-            leiSecaDiplomaId: 'drogas-lavagem',
           },
           {
             id: 'abuso-autoridade-edital',
@@ -488,7 +475,6 @@ const CONCURSOS_BASE_DATA: Concurso[] = [
             teoriaModuloId: 'legislacao-penal-extravagante',
             teoriaTopicoId: 'abuso-autoridade-13869',
             questoesDisciplinaId: 'legislacao-especial',
-            leiSecaDiplomaId: 'abuso-autoridade-13869',
           },
           {
             id: 'maria-penha-desarmamento-edital',
@@ -523,7 +509,6 @@ const CONCURSOS_BASE_DATA: Concurso[] = [
             teoriaModuloId: 'estatuto-pcma-leis-policiais',
             teoriaTopicoId: 'estatuto-pcma-8508',
             questoesDisciplinaId: 'estatuto-pcma',
-            leiSecaDiplomaId: 'legislacao-estadual-ma',
           },
         ],
       },
@@ -796,7 +781,6 @@ const CONCURSOS_BASE_DATA: Concurso[] = [
             teoriaModuloId: 'estatuto-guardas-13022',
             teoriaTopicoId: 'guardas-principios-competencias',
             questoesDisciplinaId: 'especifica-gmi',
-            leiSecaDiplomaId: 'estatuto-guardas-13022',
           },
           {
             id: 'gmi-porte-susp-stf',
@@ -815,7 +799,6 @@ const CONCURSOS_BASE_DATA: Concurso[] = [
             teoriaModuloId: 'estatuto-guardas-13022',
             teoriaTopicoId: 'gmi-stf-re608588-poder-policia-2025',
             questoesDisciplinaId: 'especifica-gmi',
-            leiSecaDiplomaId: 'estatuto-guardas-13022',
           },
         ],
       },
@@ -841,7 +824,6 @@ const CONCURSOS_BASE_DATA: Concurso[] = [
             teoriaModuloId: 'legislacao-municipal-imperatriz',
             teoriaTopicoId: 'estatuto-imperatriz-prazos',
             questoesDisciplinaId: 'legislacao-imperatriz',
-            leiSecaDiplomaId: 'legislacao-municipal-itz',
           },
           {
             id: 'itz-lei-organica-pad',
@@ -860,7 +842,6 @@ const CONCURSOS_BASE_DATA: Concurso[] = [
             teoriaModuloId: 'legislacao-municipal-imperatriz',
             teoriaTopicoId: 'regime-disciplinar-pad-imperatriz',
             questoesDisciplinaId: 'legislacao-imperatriz',
-            leiSecaDiplomaId: 'legislacao-municipal-itz',
           },
         ],
       },
@@ -929,7 +910,6 @@ const CONCURSOS_BASE_DATA: Concurso[] = [
             teoriaModuloId: 'direito-constitucional-seguranca',
             teoriaTopicoId: 'art-144-seguranca-publica',
             questoesDisciplinaId: 'constitucional',
-            leiSecaDiplomaId: 'cf88-seguranca',
           },
           {
             id: 'adm-principios-atos',
@@ -947,7 +927,6 @@ const CONCURSOS_BASE_DATA: Concurso[] = [
             teoriaModuloId: 'direito-administrativo-completo',
             teoriaTopicoId: 'principios-atos-administrativos',
             questoesDisciplinaId: 'dir-administrativo',
-            leiSecaDiplomaId: 'abuso-autoridade-13869',
           },
         ],
       },
@@ -1054,7 +1033,6 @@ const CONCURSOS_BASE_DATA: Concurso[] = [
             teoriaModuloId: 'ctb-legislacao-transito',
             teoriaTopicoId: 'snt-competencias-municipais-art24',
             questoesDisciplinaId: 'ctb-especifica',
-            leiSecaDiplomaId: 'ctb-lei-9503',
           },
           {
             id: 'normas-circulacao-conduta',
@@ -1073,7 +1051,6 @@ const CONCURSOS_BASE_DATA: Concurso[] = [
             teoriaModuloId: 'ctb-legislacao-transito',
             teoriaTopicoId: 'normas-circulacao-conduta-ctb',
             questoesDisciplinaId: 'ctb-especifica',
-            leiSecaDiplomaId: 'ctb-lei-9503',
           },
           {
             id: 'ctb-sinalizacao-processo',
@@ -1092,7 +1069,6 @@ const CONCURSOS_BASE_DATA: Concurso[] = [
             teoriaModuloId: 'ctb-legislacao-transito',
             teoriaTopicoId: 'habilitacao-pontuacao-processo-administrativo',
             questoesDisciplinaId: 'ctb-especifica',
-            leiSecaDiplomaId: 'ctb-lei-9503',
           },
           {
             id: 'penalidades-medidas',
@@ -1111,7 +1087,6 @@ const CONCURSOS_BASE_DATA: Concurso[] = [
             teoriaModuloId: 'ctb-legislacao-transito',
             teoriaTopicoId: 'ctb-penalidades-medidas-adm',
             questoesDisciplinaId: 'ctb-especifica',
-            leiSecaDiplomaId: 'ctb-lei-9503',
           },
           {
             id: 'infracoes-crime-transito',
@@ -1130,7 +1105,6 @@ const CONCURSOS_BASE_DATA: Concurso[] = [
             teoriaModuloId: 'ctb-legislacao-transito',
             teoriaTopicoId: 'ctb-alcool-recusa-crimes',
             questoesDisciplinaId: 'ctb-especifica',
-            leiSecaDiplomaId: 'ctb-lei-9503',
           },
         ],
       },
@@ -1156,7 +1130,6 @@ const CONCURSOS_BASE_DATA: Concurso[] = [
             teoriaModuloId: 'contran-mbft',
             teoriaTopicoId: 'contran-918-processo-adm',
             questoesDisciplinaId: 'contran-mbft',
-            leiSecaDiplomaId: 'resolucoes-contran',
           },
           {
             id: 'direcao-defensiva-socorros',
@@ -1258,7 +1231,6 @@ const CONCURSOS_BASE_DATA: Concurso[] = [
             teoriaModuloId: 'legislacao-municipal-imperatriz',
             teoriaTopicoId: 'estatuto-imperatriz-prazos',
             questoesDisciplinaId: 'legislacao-imperatriz',
-            leiSecaDiplomaId: 'legislacao-municipal-itz',
           },
         ],
       },
@@ -1326,7 +1298,6 @@ const CONCURSOS_BASE_DATA: Concurso[] = [
             teoriaModuloId: 'ctb-legislacao-transito',
             teoriaTopicoId: 'ctb-snt-competencias-detalhadas',
             questoesDisciplinaId: 'ctb-especifica',
-            leiSecaDiplomaId: 'ctb-lei-9503',
           },
           {
             id: 'normas-circulacao-conduta',
@@ -1344,7 +1315,6 @@ const CONCURSOS_BASE_DATA: Concurso[] = [
             teoriaModuloId: 'ctb-legislacao-transito',
             teoriaTopicoId: 'ctb-normas-circulacao-preferencia',
             questoesDisciplinaId: 'ctb-especifica',
-            leiSecaDiplomaId: 'ctb-lei-9503',
           },
           {
             id: 'ctb-habilitacao-infracoes',
@@ -1363,7 +1333,6 @@ const CONCURSOS_BASE_DATA: Concurso[] = [
             teoriaModuloId: 'ctb-legislacao-transito',
             teoriaTopicoId: 'ctb-crimes-transito-302-312b',
             questoesDisciplinaId: 'ctb-especifica',
-            leiSecaDiplomaId: 'ctb-lei-9503',
           },
         ],
       },
@@ -1389,7 +1358,6 @@ const CONCURSOS_BASE_DATA: Concurso[] = [
             teoriaModuloId: 'contran-mbft',
             teoriaTopicoId: 'contran-985-mbft-973-sinalizacao',
             questoesDisciplinaId: 'contran-mbft',
-            leiSecaDiplomaId: 'resolucoes-contran',
           },
           {
             id: 'contran-996-1031-sinalizacao',
@@ -1407,7 +1375,6 @@ const CONCURSOS_BASE_DATA: Concurso[] = [
             teoriaModuloId: 'contran-mbft',
             teoriaTopicoId: 'contran-996-1031-mobilidade-alcoolemia',
             questoesDisciplinaId: 'contran-mbft',
-            leiSecaDiplomaId: 'resolucoes-contran',
           },
           {
             id: 'direcao-defensiva-socorros',
@@ -1490,7 +1457,6 @@ const CONCURSOS_BASE_DATA: Concurso[] = [
             teoriaModuloId: 'direito-administrativo-completo',
             teoriaTopicoId: 'principios-atos-administrativos',
             questoesDisciplinaId: 'dir-administrativo',
-            leiSecaDiplomaId: 'cf88-seguranca',
           },
           {
             id: 'seguranca-redes',
@@ -1573,7 +1539,6 @@ const CONCURSOS_BASE_DATA: Concurso[] = [
             teoriaModuloId: 'direito-militar',
             teoriaTopicoId: 'estatuto-pmma-6513',
             questoesDisciplinaId: 'direito-militar',
-            leiSecaDiplomaId: 'legislacao-estadual-ma',
           },
           {
             id: 'cpm-cppm-essencial',
@@ -1592,7 +1557,6 @@ const CONCURSOS_BASE_DATA: Concurso[] = [
             teoriaModuloId: 'direito-militar',
             teoriaTopicoId: 'cpm-crime-militar-art9',
             questoesDisciplinaId: 'direito-militar',
-            leiSecaDiplomaId: 'cpm-cppm',
           },
           {
             id: 'cpm-crimes-ipm-prisao',
@@ -1611,7 +1575,6 @@ const CONCURSOS_BASE_DATA: Concurso[] = [
             teoriaModuloId: 'direito-militar',
             teoriaTopicoId: 'cppm-ipm-prisao-militar',
             questoesDisciplinaId: 'direito-militar',
-            leiSecaDiplomaId: 'cpm-cppm',
           },
           {
             id: 'pmma-lei-14751-13967',
@@ -1629,7 +1592,6 @@ const CONCURSOS_BASE_DATA: Concurso[] = [
             teoriaModuloId: 'direito-militar-estadual-14751',
             teoriaTopicoId: 'lei-organica-14751-2023',
             questoesDisciplinaId: 'direito-militar-estadual',
-            leiSecaDiplomaId: 'lei-14751-militares',
           },
         ],
       },
@@ -1655,7 +1617,6 @@ const CONCURSOS_BASE_DATA: Concurso[] = [
             teoriaModuloId: 'direito-constitucional-seguranca',
             teoriaTopicoId: 'art-144-seguranca-publica',
             questoesDisciplinaId: 'constitucional',
-            leiSecaDiplomaId: 'cf88-seguranca',
           },
           {
             id: 'direitos-individuais',
@@ -1673,7 +1634,6 @@ const CONCURSOS_BASE_DATA: Concurso[] = [
             teoriaModuloId: 'direitos-humanos-completo',
             teoriaTopicoId: 'uso-forca-regras-mandela-vulneraveis',
             questoesDisciplinaId: 'direitos-humanos',
-            leiSecaDiplomaId: 'cf88-seguranca',
           },
         ],
       },
@@ -1698,7 +1658,6 @@ const CONCURSOS_BASE_DATA: Concurso[] = [
             teoriaModuloId: 'direito-penal-completo',
             teoriaTopicoId: 'teoria-do-crime-tripartite',
             questoesDisciplinaId: 'dir-penal',
-            leiSecaDiplomaId: 'codigo-penal',
           },
           {
             id: 'prisao-flagrante-cautelares',
@@ -1716,7 +1675,6 @@ const CONCURSOS_BASE_DATA: Concurso[] = [
             teoriaModuloId: 'legislacao-penal-extravagante',
             teoriaTopicoId: 'abuso-autoridade-13869',
             questoesDisciplinaId: 'legislacao-especial',
-            leiSecaDiplomaId: 'abuso-autoridade-13869',
           },
         ],
       },
@@ -1840,7 +1798,6 @@ const CONCURSOS_BASE_DATA: Concurso[] = [
             teoriaModuloId: 'execucao-penal',
             teoriaTopicoId: 'lep-orgaos-classificacao-assistencias',
             questoesDisciplinaId: 'execucao-penal',
-            leiSecaDiplomaId: 'lep-lei-7210',
           },
           {
             id: 'lep-disciplina-rdd',
@@ -1859,7 +1816,6 @@ const CONCURSOS_BASE_DATA: Concurso[] = [
             teoriaModuloId: 'execucao-penal',
             teoriaTopicoId: 'lep-faltas-sancoes-rdd',
             questoesDisciplinaId: 'execucao-penal',
-            leiSecaDiplomaId: 'lep-lei-7210',
           },
           {
             id: 'lep-progressao-remicao',
@@ -1878,7 +1834,6 @@ const CONCURSOS_BASE_DATA: Concurso[] = [
             teoriaModuloId: 'execucao-penal',
             teoriaTopicoId: 'lep-progressao-remicao-saida',
             questoesDisciplinaId: 'execucao-penal',
-            leiSecaDiplomaId: 'lep-lei-7210',
           },
           {
             id: 'pp-sistema-federal-ma',
@@ -1896,7 +1851,6 @@ const CONCURSOS_BASE_DATA: Concurso[] = [
             teoriaModuloId: 'execucao-penal',
             teoriaTopicoId: 'policia-penal-ma-federal-mandela',
             questoesDisciplinaId: 'execucao-penal',
-            leiSecaDiplomaId: 'legislacao-estadual-ma',
           },
         ],
       },
@@ -1964,7 +1918,6 @@ const CONCURSOS_BASE_DATA: Concurso[] = [
             teoriaModuloId: 'legislacao-penal-extravagante',
             teoriaTopicoId: 'leg-interceptacao-9296-tortura-9455',
             questoesDisciplinaId: 'legislacao-especial',
-            leiSecaDiplomaId: 'abuso-autoridade-13869',
           },
           {
             id: 'dir-constitucional-pp',
@@ -1982,7 +1935,6 @@ const CONCURSOS_BASE_DATA: Concurso[] = [
             teoriaModuloId: 'direito-administrativo-completo',
             teoriaTopicoId: 'responsabilidade-civil-estado',
             questoesDisciplinaId: 'dir-administrativo',
-            leiSecaDiplomaId: 'cf88-seguranca',
           },
         ],
       },
@@ -2308,7 +2260,6 @@ const CONCURSOS_BASE_DATA: Concurso[] = [
             teoriaModuloId: 'legislacao-penal-extravagante',
             teoriaTopicoId: 'leg-orcrim-12850-lavagem-9613',
             questoesDisciplinaId: 'legislacao-especial',
-            leiSecaDiplomaId: 'drogas-lavagem',
           },
           {
             id: 'const-organizacao-poderes',
@@ -2326,7 +2277,6 @@ const CONCURSOS_BASE_DATA: Concurso[] = [
             teoriaModuloId: 'direito-administrativo-completo',
             teoriaTopicoId: 'adm-agentes-publicos-8112',
             questoesDisciplinaId: 'dir-administrativo',
-            leiSecaDiplomaId: 'cf88-seguranca',
           },
           {
             id: 'proposicoes-tabelas',

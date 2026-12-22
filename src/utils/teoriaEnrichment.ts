@@ -5,7 +5,7 @@ import type {
   ExemploAplicadoBanca,
   MiniQuestaoFixacao,
 } from '../data/teoriaCompleta';
-import { DIPLOMAS_LEI_SECA } from '../data/leiSecaData';
+import { leisDaAula, type RefLei } from '../data/leis/leisPorAula';
 import { MAPA_LACUNA_TOPICO_PARA_QUESTOES } from '../data/questoesExpansaoLacunas';
 import { TEORIA_APROFUNDAMENTO_JURIDICO, type ConteudoAprofundadoTopico } from '../data/teoriaAprofundamentoJuridico';
 import { TEORIA_APROFUNDAMENTO_BASICAS_TRANSITO } from '../data/teoriaAprofundamentoBasicasTransito';
@@ -68,8 +68,7 @@ export interface TopicoTeoriaEnriquecido extends TopicoTeoriaItem {
   }[];
   questoesDisciplinaId: string;
   treinoPorDisciplina: boolean;
-  leiSecaDiplomaId?: string;
-  leiSecaBusca?: string;
+  leis: RefLei[];
   tempoLeituraMin: number;
   isAprofundamentoManual: boolean;
 }
@@ -251,60 +250,6 @@ function sintetizarPegadinhasComparadas(
   return lista;
 }
 
-function normalizarLeiSecaDiplomaId(
-  rawId: string | undefined,
-  moduloId: string
-): string | undefined {
-  if (!rawId) return undefined;
-  switch (rawId) {
-    case 'cpp-investigacao':
-      return 'codigo-processo-penal';
-    case 'ctb-transito':
-      return 'ctb-lei-9503';
-    case 'estatuto-guardas':
-      return 'estatuto-guardas-13022';
-    case 'leis-penais-especiais':
-      return moduloId === 'estatuto-pcma-leis-policiais'
-        ? 'legislacao-estadual-ma'
-        : 'drogas-lavagem';
-    case 'direitos-humanos':
-      return 'cf88-seguranca';
-    case 'lep-execucao':
-      return 'lep-lei-7210';
-    case 'direito-militar':
-      return 'cpm-cppm';
-    case 'contran-resolucoes':
-      return 'resolucoes-contran';
-    default:
-      return rawId;
-  }
-}
-
-function inferirDiplomaLeiSeca(moduloId: string, topico: TopicoTeoriaItem): string | undefined {
-  if (topico.leiSecaDiplomaId) return topico.leiSecaDiplomaId;
-  const texto = `${topico.id} ${topico.titulo} ${topico.subtitulo}`.toLowerCase();
-  if (texto.includes('14.133') || texto.includes('licitac') || texto.includes('14.230') || texto.includes('improbidade')) {
-    return 'licitacoes-improbidade';
-  }
-  if (texto.includes('3.461') || texto.includes('4.653') || texto.includes('1.818') || texto.includes('tocantins') || moduloId.includes('tocantins') || moduloId.includes('pcto')) {
-    return 'legislacao-estadual-to';
-  }
-  if (texto.includes('8.508') || texto.includes('6.107') || moduloId === 'estatuto-pcma-leis-policiais') {
-    return 'legislacao-estadual-ma';
-  }
-  if (texto.includes('13.869') || texto.includes('abuso')) return 'abuso-autoridade-13869';
-  if (texto.includes('11.343') || texto.includes('9.613') || texto.includes('12.850') || texto.includes('drogas') || texto.includes('lavagem')) return 'drogas-lavagem';
-  if (texto.includes('1.593') || texto.includes('imperatriz') || texto.includes('postura')) return 'legislacao-municipal-itz';
-  if (texto.includes('13.022') || texto.includes('guarda') || texto.includes('608.588')) return 'estatuto-guardas-13022';
-  if (texto.includes('lep') || texto.includes('7.210') || texto.includes('rdd') || texto.includes('execucao') || texto.includes('14.843')) return 'lep-lei-7210';
-  if (texto.includes('cpm') || texto.includes('cppm') || texto.includes('6.513') || texto.includes('militar')) return 'cpm-cppm';
-  if (texto.includes('contran') || texto.includes('mbft') || texto.includes('918') || texto.includes('985') || texto.includes('996') || texto.includes('1.031')) return 'resolucoes-contran';
-  if (texto.includes('ctb') || texto.includes('9.503') || texto.includes('transito') || texto.includes('alcoolemia')) return 'ctb-lei-9503';
-  if (texto.includes('inquerito') || texto.includes('flagrante') || texto.includes('custodia') || texto.includes('cpp')) return 'codigo-processo-penal';
-  if (texto.includes('penal') || texto.includes('crime') || texto.includes('feminicid') || texto.includes('peculato') || texto.includes('furto') || texto.includes('roubo')) return 'codigo-penal';
-  return undefined;
-}
-
 export function enriquecerTopicoTeoria(
   modulo: ModuloDisciplinaTeoria,
   topico: TopicoTeoriaItem
@@ -398,25 +343,6 @@ export function enriquecerTopicoTeoria(
     topico.questoesDisciplinaId,
     defaultsModulo?.questoesDisciplinaId || modulo.id
   );
-  const leiSecaDiplomaId = normalizarLeiSecaDiplomaId(
-    topico.leiSecaDiplomaId ||
-      curado?.leiSecaDiplomaId ||
-      inferirDiplomaLeiSeca(modulo.id, topico) ||
-      defaultsModulo?.leiSecaDiplomaId,
-    modulo.id
-  );
-  const termoLei = topico.leiSecaBusca ||
-    (leiSecaDiplomaId === curado?.leiSecaDiplomaId && curado?.leiSecaBusca) ||
-    (leiSecaDiplomaId === defaultsModulo?.leiSecaDiplomaId ? defaultsModulo?.leiSecaBusca : undefined);
-
-  // A busca da Lei Seca atravessa todos os diplomas. Sem correspondência local,
-  // abra o diploma sem filtro para evitar artigos homônimos de outra norma.
-  const diploma = DIPLOMAS_LEI_SECA.find((d) => d.id === leiSecaDiplomaId);
-  const leiSecaBusca = termoLei && diploma?.artigos.some((artigo) =>
-    [artigo.numero, artigo.epigrafe, artigo.texto, artigo.topicoRelacionado]
-      .some((texto) => texto.toLowerCase().includes(termoLei.toLowerCase()))
-  ) ? termoLei : undefined;
-
   const totalPalavras =
     secoesDoutrina.reduce((acc, s) => acc + s.conteudo.split(/\s+/).length, 0) +
     topico.artigosOuFundamentos.join(' ').split(/\s+/).length +
@@ -445,8 +371,7 @@ export function enriquecerTopicoTeoria(
     dicasProva,
     pegadinhasComparadas,
     questoesDisciplinaId,
-    leiSecaDiplomaId: diploma?.id,
-    leiSecaBusca,
+    leis: leisDaAula(topico.id),
     tempoLeituraMin,
     isAprofundamentoManual: Boolean(
       curado || (topico.secoesDoutrina && topico.secoesDoutrina.length > 0)

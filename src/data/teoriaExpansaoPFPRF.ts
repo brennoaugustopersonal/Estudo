@@ -132,8 +132,6 @@ export const TEORIA_EXPANSAO_PF_PRF: Record<string, TopicoTeoriaItem[]> = {
         'pfprf-const-109-05',
       ],
       questoesDisciplinaId: 'constitucional',
-      leiSecaDiplomaId: 'cf88-seguranca',
-      leiSecaBusca: 'Art. 109',
     },
   ],
   'direito-administrativo-completo': [
@@ -252,8 +250,6 @@ export const TEORIA_EXPANSAO_PF_PRF: Record<string, TopicoTeoriaItem[]> = {
         'pfprf-etica-05',
       ],
       questoesDisciplinaId: 'dir-administrativo',
-      leiSecaDiplomaId: 'cf88-seguranca',
-      leiSecaBusca: 'Art. 37',
     },
   ],
   'direitos-humanos-completo': [
@@ -374,8 +370,6 @@ export const TEORIA_EXPANSAO_PF_PRF: Record<string, TopicoTeoriaItem[]> = {
         'pfprf-geo-dh-05',
       ],
       questoesDisciplinaId: 'direitos-humanos',
-      leiSecaDiplomaId: 'cf88-seguranca',
-      leiSecaBusca: 'Art. 144',
     },
   ],
   'contran-mbft': [

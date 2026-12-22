@@ -2,8 +2,6 @@ import type { ConteudoAprofundadoTopico } from './teoriaAprofundamentoJuridico';
 
 export const TEORIA_APROFUNDAMENTO_COMPLEMENTAR: Record<string, ConteudoAprofundadoTopico> = {
   'prisoes-flagrante-cautelares': {
-    leiSecaDiplomaId: 'codigo-processo-penal',
-    leiSecaBusca: 'Art. 302',
     secoesDoutrina: [
       {
         titulo: '1. Modalidades de Flagrante Delito (Art. 302 CPP) e Flagrante Esperado vs. Preparado',
@@ -73,8 +71,6 @@ export const TEORIA_APROFUNDAMENTO_COMPLEMENTAR: Record<string, ConteudoAprofund
   },
 
   'provas-busca-domiciliar-interceptacao': {
-    leiSecaDiplomaId: 'codigo-processo-penal',
-    leiSecaBusca: 'Art. 158',
     secoesDoutrina: [
       {
         titulo: '1. Provas Ilícitas por Derivação (Art. 157 CPP) e Cadeia de Custódia (Arts. 158-A a 158-F)',
@@ -139,8 +135,6 @@ export const TEORIA_APROFUNDAMENTO_COMPLEMENTAR: Record<string, ConteudoAprofund
   },
 
   'lei-drogas-porte-trafico': {
-    leiSecaDiplomaId: 'drogas-lavagem',
-    leiSecaBusca: 'Art. 28',
     secoesDoutrina: [
       {
         titulo: '1. Art. 28 (Porte para Consumo Pessoal) e a Decisão Histórica do STF no Tema 506 (RE 635.659)',
@@ -207,8 +201,6 @@ export const TEORIA_APROFUNDAMENTO_COMPLEMENTAR: Record<string, ConteudoAprofund
   },
 
   'abuso-autoridade-13869': {
-    leiSecaDiplomaId: 'abuso-autoridade-13869',
-    leiSecaBusca: '13.869',
     secoesDoutrina: [
       {
         titulo: '1. Dolo Específico (Art. 1º, §§ 1º e 2º) e Vedação ao Crime de Hermenêutica',
@@ -272,8 +264,6 @@ export const TEORIA_APROFUNDAMENTO_COMPLEMENTAR: Record<string, ConteudoAprofund
   },
 
   'improbidade-administrativa-14230': {
-    leiSecaDiplomaId: 'cf88-seguranca',
-    leiSecaBusca: '37',
     secoesDoutrina: [
       {
         titulo: '1. Fim da Improbidade Culposa e Exigência de Dolo Específico (Lei 14.230/2021)',
@@ -468,8 +458,6 @@ export const TEORIA_APROFUNDAMENTO_COMPLEMENTAR: Record<string, ConteudoAprofund
   },
 
   'estatuto-pmma-6513': {
-    leiSecaDiplomaId: 'legislacao-estadual-ma',
-    leiSecaBusca: '6.513',
     secoesDoutrina: [
       {
         titulo: '1. Estatuto dos Policiais Militares do Maranhão (Lei Estadual nº 6.513/1995)',
@@ -534,8 +522,6 @@ export const TEORIA_APROFUNDAMENTO_COMPLEMENTAR: Record<string, ConteudoAprofund
   },
 
   'cpm-crime-militar-art9': {
-    leiSecaDiplomaId: 'cpm-cppm',
-    leiSecaBusca: 'Art. 9º',
     secoesDoutrina: [
       {
         titulo: '1. O Novo Art. 9º do Código Penal Militar Pós-Lei 13.491/2017 e Lei 14.688/2023',
@@ -600,8 +586,6 @@ export const TEORIA_APROFUNDAMENTO_COMPLEMENTAR: Record<string, ConteudoAprofund
   },
 
   'lep-progressao-remicao-saida': {
-    leiSecaDiplomaId: 'lep-lei-7210',
-    leiSecaBusca: 'Art. 112',
     secoesDoutrina: [
       {
         titulo: '1. Progressão de Regime (Art. 112 da LEP na redação de 2026 — de 1/6 a 85%)',
@@ -668,8 +652,6 @@ export const TEORIA_APROFUNDAMENTO_COMPLEMENTAR: Record<string, ConteudoAprofund
   },
 
   'contran-918-processo-adm': {
-    leiSecaDiplomaId: 'resolucoes-contran',
-    leiSecaBusca: '918',
     secoesDoutrina: [
       {
         titulo: '1. Resolução CONTRAN nº 918/2022 e Notificações de Autuação e Penalidade',
@@ -734,8 +716,6 @@ export const TEORIA_APROFUNDAMENTO_COMPLEMENTAR: Record<string, ConteudoAprofund
   },
 
   'tratados-dudh-pacto-san-jose': {
-    leiSecaDiplomaId: 'cf88-seguranca',
-    leiSecaBusca: '5º',
     secoesDoutrina: [
       {
         titulo: '1. Hierarquia dos Tratados Internacionais de Direitos Humanos e DUDH/1948',
@@ -799,7 +779,6 @@ export const TEORIA_APROFUNDAMENTO_COMPLEMENTAR: Record<string, ConteudoAprofund
   },
 
   'lei-maria-da-penha-desarmamento': {
-    leiSecaDiplomaId: 'legislacao-estadual-ma',
     secoesDoutrina: [
       {
         titulo: '1. Lei Maria da Penha (Lei nº 11.340/2006) e as Súmulas Inegociáveis do STJ',

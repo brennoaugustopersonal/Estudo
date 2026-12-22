@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import { PERFIS_BANCAS, resolverPerfilBanca } from '../data/bancasPerfil';
 import { CONCURSOS_DATA } from '../data/concursos';
-import { DIPLOMAS_LEI_SECA } from '../data/leiSecaData';
+import type { RefLei } from '../data/leis/leisPorAula';
 import { QUESTOES_DATA } from '../data/questoes';
 import { TEORIA_COMPLETA_DATA } from '../data/teoriaCompleta';
 import type { TentativaRegistro } from '../types';
@@ -23,19 +23,12 @@ import {
   resolverTreinoEdital,
   topicosTeoriaDoEdital,
 } from './editalLinks';
+import { leiDoAcervo } from './leiSecaAcervo';
 import { enriquecerTopicoTeoria } from './teoriaEnrichment';
 
-function conferirBuscaLei({ leiSecaDiplomaId, leiSecaBusca }: {
-  leiSecaDiplomaId?: string;
-  leiSecaBusca?: string;
-}) {
-  if (!leiSecaBusca) return;
-  const diploma = DIPLOMAS_LEI_SECA.find((d) => d.id === leiSecaDiplomaId);
-  assert.ok(diploma?.artigos.some((artigo) =>
-    [artigo.numero, artigo.epigrafe, artigo.texto, artigo.topicoRelacionado]
-      .some((texto) => texto.toLowerCase().includes(leiSecaBusca.toLowerCase()))
-  ), `${leiSecaDiplomaId} / ${leiSecaBusca}`);
-}
+const conferirLeis = ({ leis }: { leis: RefLei[] }) => {
+  for (const ref of leis) assert.ok(leiDoAcervo(ref.id), ref.id);
+};
 
 test('cada filtro do edital encontra treino na carreira e o primeiro erro entra no domínio e na prioridade', () => {
   for (const concurso of CONCURSOS_DATA) {
@@ -46,7 +39,7 @@ test('cada filtro do edital encontra treino na carreira e o primeiro erro entra 
       for (const topico of disciplina.topicos) {
         const links = resolverLinksTopicoEdital(concurso.id, disciplina.id, topico);
         assert.ok(aulas.get(links.teoriaModuloId)?.has(links.teoriaTopicoId!), topico.id);
-        conferirBuscaLei(links);
+        conferirLeis(links);
         const treino = resolverTreinoEdital(indice, topico.id, links.questoesDisciplinaId, links.teoriaTopicoId);
         assert.ok(treino, `${concurso.id}/${topico.id}`);
         const questao = QUESTOES_DATA.find((q) => q.concursoAlvo.includes(concurso.id)
@@ -87,7 +80,7 @@ test('PCMA com teoria e questões praticadas mostra 40% no checklist e nos próx
   assert.ok(passos.length);
   for (const passo of passos) {
     assert.equal(passo.percentualChecklist, 40);
-    assert.equal(passo.acaoRecomendada, passo.leiSecaDiplomaId ? 'leiSeca' : 'teoria');
+    assert.equal(passo.acaoRecomendada, passo.leis.length ? 'leiSeca' : 'teoria');
   }
 });
 
@@ -98,7 +91,7 @@ test('teoria abre destinos válidos e a aula de banco relacional compara SQL', (
   assert.deepEqual(camadas.quadroNaoConfunda.map((q) => [q.conceitoA, q.conceitoB]),
     [['WHERE', 'HAVING'], ['INNER JOIN', 'LEFT JOIN']]);
   for (const materia of TEORIA_COMPLETA_DATA) {
-    for (const topico of materia.topicos) conferirBuscaLei(enriquecerTopicoTeoria(materia, topico));
+    for (const topico of materia.topicos) conferirLeis(enriquecerTopicoTeoria(materia, topico));
   }
   const semTreino = enriquecerTopicoTeoria({ ...modulo, id: 'sem-modulo' }, {
     ...sql, id: 'sem-aula', questoesDisciplinaId: undefined, questoesRelacionadasIds: [],
