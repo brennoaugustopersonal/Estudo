@@ -261,7 +261,7 @@ export const PerformanceDashboard: React.FC = () => {
         <div>
           <h2 className="text-lg font-bold text-slate-900">Prontidão para a prova</h2>
           <p className="mt-1 flex flex-wrap items-baseline gap-x-3">
-            <span className="text-4xl font-extrabold text-slate-900 tabular-nums">{prontidao.indiceGeralProntidao}%</span>
+            <span className="text-4xl font-extrabold text-slate-900 tabular-nums">{prontidao.indiceGeralProntidao.toLocaleString('pt-BR')}%</span>
             <span className="text-sm font-semibold text-orange-700 dark:text-[#facc15]">{prontidao.nivelClassificacao}</span>
           </p>
           <p className="text-sm text-slate-600 mt-2 max-w-[72ch]">
@@ -287,7 +287,7 @@ export const PerformanceDashboard: React.FC = () => {
         </dl>
 
         <p className="text-xs text-slate-600 tabular-nums">
-          {estatisticas.horasEstudoEstimadas} h de estudo · {topicosDominados} de {totalTopicosEdital} tópicos dominados ·{' '}
+          {estatisticas.horasEstudoEstimadas.toLocaleString('pt-BR')} h de estudo · {topicosDominados} de {totalTopicosEdital} tópicos dominados ·{' '}
           {estatisticas.pontosLiquidosEstimados} pontos líquidos
           {concursoAtivo.regrasPontuacao.temPenalizacaoErro && ' (cada erro anula um acerto)'}. O índice mede seu estudo no app
           e não garante aprovação.

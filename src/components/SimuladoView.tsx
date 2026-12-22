@@ -12,6 +12,7 @@ import {
   normalizarNomeBanca,
   obterGrupoProvaOrigem,
 } from '../utils/examClipper';
+import { ordenarPorRelevancia } from '../utils/ordemQuestoes';
 import { montarSimuladoAdaptativo } from '../utils/adaptiveSimulado';
 import { calcularRaioXPosSimulado } from '../utils/simuladoQuestoesIntelligence';
 import { resumirCartaoResposta } from '../utils/simuladoCartao';
@@ -168,10 +169,8 @@ export const SimuladoView: React.FC = () => {
         ? bancoMontador
         : bancoMontador.filter((q) => normalizarNomeBanca(q.banca) === bancaSelecionada);
     return Array.from(new Set(base.map((q) => obterGrupoProvaOrigem(q)))).sort((a, b) => {
-      const aCalib = a.startsWith('Caderno Calibrado');
-      const bCalib = b.startsWith('Caderno Calibrado');
-      if (aCalib !== bCalib) return aCalib ? 1 : -1;
-      return a.localeCompare(b);
+      const aTreino = a.startsWith('Treino ·');
+      return aTreino === b.startsWith('Treino ·') ? a.localeCompare(b) : aTreino ? 1 : -1;
     });
   }, [bancoMontador, bancaSelecionada]);
 
@@ -204,7 +203,7 @@ export const SimuladoView: React.FC = () => {
 
   // Lista base de questões que atendem aos filtros (antes do recorte manual por checkbox)
   const questoesDisponiveisNoFiltro = useMemo(() => {
-    return filtrarQuestoesParaSimulado(bancoMontador, {
+    const lista = filtrarQuestoesParaSimulado(bancoMontador, {
       banca: bancaSelecionada,
       provaOrigem: provaSelecionada,
       ano: anoSelecionado,
@@ -214,8 +213,10 @@ export const SimuladoView: React.FC = () => {
       quantidadeMaxima: 0,
       ordem: 'ORIGINAL',
     });
+    return ordenarPorRelevancia(lista, concursoAtivo);
   }, [
     bancoMontador,
+    concursoAtivo,
     bancaSelecionada,
     provaSelecionada,
     anoSelecionado,
@@ -590,15 +591,11 @@ export const SimuladoView: React.FC = () => {
       {/* Top Header */}
       <div className="border-b border-slate-200 pb-4 flex flex-wrap items-end justify-between gap-3">
         <div>
-          <div className="flex items-center gap-2 text-xs text-slate-500 mb-1">
-            <span>{todasQuestoes.length.toLocaleString('pt-BR')} questões disponíveis no banco</span>
-            {simuladoIniciado && tituloSimuladoAtivo && (
-              <>
-                <span aria-hidden="true">·</span>
-                <span className="font-semibold text-slate-700">{tituloSimuladoAtivo}</span>
-              </>
-            )}
-          </div>
+          <p className="mb-1 text-xs text-slate-600">
+            {simuladoIniciado && tituloSimuladoAtivo
+              ? tituloSimuladoAtivo
+              : `${todasQuestoes.length.toLocaleString('pt-BR')} questões no banco`}
+          </p>
           <h1 className="text-2xl font-bold tracking-tight text-slate-900">
             {simuladoIniciado
               ? 'Sala de prova'
@@ -625,7 +622,7 @@ export const SimuladoView: React.FC = () => {
           <div className="bg-white border border-slate-200 rounded-xl p-4 sm:p-5 shadow-xs flex flex-col lg:flex-row lg:items-center justify-between gap-4">
             <div className="space-y-1.5 min-w-0">
               <div className="flex items-center gap-2">
-                <span className="w-7 h-7 rounded-lg bg-indigo-50 text-indigo-700 border border-indigo-200 flex items-center justify-center shrink-0">
+                <span className="w-7 h-7 rounded-lg bg-orange-50 text-orange-700 border border-orange-200 flex items-center justify-center shrink-0">
                   <Target className="w-4 h-4" />
                 </span>
                 <h2 className="text-sm font-bold text-slate-900">
@@ -641,7 +638,7 @@ export const SimuladoView: React.FC = () => {
               <label className="flex min-h-11 items-center gap-2 text-sm font-medium cursor-pointer">
                 <input
                   type="checkbox"
-                  className="size-5 shrink-0 accent-indigo-700 focus-visible:ring-2 focus-visible:ring-indigo-500"
+                  className="size-5 shrink-0 accent-orange-700 focus-visible:ring-2 focus-visible:ring-orange-500"
                   checked={soDaBanca}
                   onChange={e => setConcursoSoDaBanca(e.target.checked ? concursoAtivo.id : null)}
                 />
@@ -844,7 +841,7 @@ export const SimuladoView: React.FC = () => {
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div className="space-y-1">
                       <label htmlFor="filtro-banca-sim" className="text-xs font-semibold text-slate-700 block">
-                        Banca Examinadora
+                        Banca
                       </label>
                       <select
                         id="filtro-banca-sim"
@@ -863,7 +860,7 @@ export const SimuladoView: React.FC = () => {
                         }}
                         className="w-full px-3 py-2 text-xs rounded-lg border border-slate-300 bg-white text-slate-900 focus:outline-none focus:ring-1 focus:ring-slate-900"
                       >
-                        <option value="TODAS">Todas as Bancas ({opcoesBancas.length})</option>
+                        <option value="TODAS">Todas as bancas ({opcoesBancas.length})</option>
                         {opcoesBancas.map((b) => (
                           <option key={b} value={b}>
                             {b}
@@ -874,7 +871,7 @@ export const SimuladoView: React.FC = () => {
 
                     <div className="space-y-1">
                       <label htmlFor="filtro-prova-sim" className="text-xs font-semibold text-slate-700 block">
-                        Prova / Órgão de Origem
+                        Prova
                       </label>
                       <select
                         id="filtro-prova-sim"
@@ -886,18 +883,21 @@ export const SimuladoView: React.FC = () => {
                         }}
                         className="w-full px-3 py-2 text-xs rounded-lg border border-slate-300 bg-white text-slate-900 focus:outline-none focus:ring-1 focus:ring-slate-900"
                       >
-                        <option value="TODAS">Todas as Provas ({opcoesProvas.length})</option>
-                        {opcoesProvas.map((p) => (
-                          <option key={p} value={p}>
-                            {p}
-                          </option>
+                        <option value="TODAS">Todas</option>
+                        {[
+                          { grupo: 'Provas oficiais', lista: opcoesProvas.filter((o) => !o.startsWith('Treino ·')) },
+                          { grupo: 'Treino por matéria', lista: opcoesProvas.filter((o) => o.startsWith('Treino ·')) },
+                        ].map(({ grupo, lista }) => lista.length > 0 && (
+                          <optgroup key={grupo} label={`${grupo} (${lista.length})`}>
+                            {lista.map((o) => <option key={o} value={o}>{o}</option>)}
+                          </optgroup>
                         ))}
                       </select>
                     </div>
 
                     <div className="space-y-1">
                       <label htmlFor="filtro-ano-sim" className="text-xs font-semibold text-slate-700 block">
-                        Ano da Aplicação
+                        Ano
                       </label>
                       <select
                         id="filtro-ano-sim"
@@ -908,7 +908,7 @@ export const SimuladoView: React.FC = () => {
                         }}
                         className="w-full px-3 py-2 text-xs rounded-lg border border-slate-300 bg-white text-slate-900 focus:outline-none focus:ring-1 focus:ring-slate-900"
                       >
-                        <option value="TODOS">Todos os Anos</option>
+                        <option value="TODOS">Todos os anos</option>
                         {opcoesAnos.map((a) => (
                           <option key={a} value={a}>
                             {a}
@@ -919,7 +919,7 @@ export const SimuladoView: React.FC = () => {
 
                     <div className="space-y-1">
                       <label htmlFor="filtro-formato-sim" className="text-xs font-semibold text-slate-700 block">
-                        Formato das Questões
+                        Formato
                       </label>
                       <select
                         id="filtro-formato-sim"
@@ -943,7 +943,7 @@ export const SimuladoView: React.FC = () => {
                   <label className="flex min-h-11 items-center gap-2 text-sm font-medium text-slate-800 cursor-pointer">
                     <input
                       type="checkbox"
-                      className="size-5 shrink-0 accent-indigo-700 focus-visible:ring-2 focus-visible:ring-indigo-500"
+                      className="size-5 shrink-0 accent-orange-700 focus-visible:ring-2 focus-visible:ring-orange-500"
                       checked={soDoEdital}
                       onChange={(e) => {
                         setSoDoEdital(e.target.checked);
@@ -1000,10 +1000,10 @@ export const SimuladoView: React.FC = () => {
                   <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
                     <div>
                       <h3 className="text-sm font-bold text-slate-900">
-                        Recorte de Itens do Caderno ({questoesProntasParaIniciar.length.toLocaleString('pt-BR')} selecionadas de {questoesDisponiveisNoFiltro.length.toLocaleString('pt-BR')})
+                        Questões do simulado
                       </h3>
                       <p className="text-[11px] text-slate-500">
-                        Desmarque itens específicos para montar um caderno sob medida mantendo a numeração original.
+                        {questoesProntasParaIniciar.length.toLocaleString('pt-BR')} de {questoesDisponiveisNoFiltro.length.toLocaleString('pt-BR')} que passam nos filtros. Desmarque as que não quiser.
                       </p>
                     </div>
                     <div className="flex items-center gap-2 text-xs">
@@ -1029,13 +1029,13 @@ export const SimuladoView: React.FC = () => {
 
                   {questoesDisponiveisNoFiltro.length === 0 ? (
                     <div className="text-center py-8 text-xs text-slate-500 space-y-2">
-                      <p>Nenhuma questão no banco local corresponde a essa combinação de filtros.</p>
+                      <p>Nenhuma questão com essa combinação de filtros.</p>
                       <button
                         type="button"
                         onClick={() => setAbaStudio('PESQUISAR')}
                         className="px-3.5 py-2 text-xs font-semibold text-white bg-slate-900 rounded-lg cursor-pointer"
                       >
-                        Pesquisar essa prova na Web
+                        Pesquisar essa prova na web
                       </button>
                     </div>
                   ) : (
@@ -1054,17 +1054,8 @@ export const SimuladoView: React.FC = () => {
                               className="mt-0.5 rounded border-slate-300 text-slate-900 focus:ring-slate-900"
                             />
                             <div className="min-w-0 flex-1">
-                              <div className="flex flex-wrap items-center gap-1.5 text-[11px] text-slate-500">
-                                <span className="font-mono font-bold text-slate-900">Q#{q.numeroOriginal}</span>
-                                <span>·</span>
-                                <span className="font-semibold text-slate-700">{normalizarNomeBanca(q.banca)}</span>
-                                <span>·</span>
-                                <span>{q.concursoOrigem} ({q.ano})</span>
-                                <span>·</span>
-                                <span className="text-slate-600">{q.disciplinaNome}</span>
-                                <span>·</span>
-                                <span>{q.formato === 'CERTO_ERRADO' ? 'C/E' : 'Múltipla Escolha'}</span>
-                              </div>
+                              <ProcedenciaQuestao questao={q} />
+                              <span className="block text-xs text-slate-600 mt-0.5">{q.disciplinaNome}</span>
                               <p className="text-slate-800 line-clamp-2 mt-0.5 leading-relaxed">
                                 {q.enunciado}
                               </p>
@@ -1094,7 +1085,7 @@ export const SimuladoView: React.FC = () => {
                 <div className="bg-white border border-slate-200 rounded-xl p-6 space-y-5 shadow-xs sticky top-20">
                   <div className="border-b border-slate-100 pb-3">
                     <span className="text-[11px] font-semibold text-slate-400 uppercase tracking-wider block">
-                      Resumo do Caderno
+                      Resumo
                     </span>
                     <div className="mt-1 flex items-baseline justify-between">
                       <span className="text-2xl font-bold text-slate-900 font-mono tabular-nums">
@@ -1165,7 +1156,7 @@ export const SimuladoView: React.FC = () => {
 
                     <div className="space-y-1">
                       <label htmlFor="sim-qtd-max" className="font-semibold text-slate-700 block">
-                        Limite de Questões no Caderno
+                        Quantidade
                       </label>
                       <select
                         id="sim-qtd-max"
@@ -1188,7 +1179,7 @@ export const SimuladoView: React.FC = () => {
 
                     <div className="space-y-1">
                       <label htmlFor="sim-ordem" className="font-semibold text-slate-700 block">
-                        Ordem das Questões
+                        Ordem
                       </label>
                       <select
                         id="sim-ordem"
@@ -1196,14 +1187,14 @@ export const SimuladoView: React.FC = () => {
                         onChange={(e) => setOrdemQuestoes(e.target.value as 'ORIGINAL' | 'ALEATORIA')}
                         className="w-full px-3 py-2 rounded-lg border border-slate-300 bg-white text-slate-900"
                       >
-                        <option value="ORIGINAL">Provas do meu cargo primeiro</option>
+                        <option value="ORIGINAL">Provas oficiais do meu cargo primeiro</option>
                         <option value="ALEATORIA">Embaralhada</option>
                       </select>
                     </div>
 
                     <div className="space-y-1">
                       <label htmlFor="sim-duracao" className="font-semibold text-slate-700 block">
-                        Tempo Limite de Prova
+                        Tempo
                       </label>
                       <select
                         id="sim-duracao"
@@ -1225,7 +1216,7 @@ export const SimuladoView: React.FC = () => {
 
                     <div className="space-y-1">
                       <label htmlFor="sim-penalidade" className="font-semibold text-slate-700 block">
-                        Regra de Penalização
+                        Desconto por erro
                       </label>
                       <select
                         id="sim-penalidade"
@@ -1240,7 +1231,7 @@ export const SimuladoView: React.FC = () => {
                     </div>
 
                     <div className="space-y-1.5">
-                      <span className="font-semibold text-slate-700 block">Momento do Gabarito</span>
+                      <span className="font-semibold text-slate-700 block">Gabarito</span>
                       <div className="grid grid-cols-2 gap-2">
                         <button
                           type="button"
@@ -1251,7 +1242,7 @@ export const SimuladoView: React.FC = () => {
                               : 'border-slate-200 text-slate-600 hover:border-slate-300'
                           }`}
                         >
-                          Ao Final
+                          No fim
                         </button>
                         <button
                           type="button"
@@ -1262,7 +1253,7 @@ export const SimuladoView: React.FC = () => {
                               : 'border-slate-200 text-slate-600 hover:border-slate-300'
                           }`}
                         >
-                          Imediato
+                          A cada questão
                         </button>
                       </div>
                     </div>
@@ -1272,9 +1263,9 @@ export const SimuladoView: React.FC = () => {
                     type="button"
                     disabled={questoesProntasParaIniciar.length === 0}
                     onClick={handleIniciarDoMontador}
-                    className="w-full px-5 py-3 text-xs font-bold text-white bg-slate-900 hover:bg-slate-800 disabled:opacity-40 rounded-lg transition-colors inline-flex items-center justify-center gap-2 cursor-pointer"
+                    className="w-full px-5 py-3 text-sm font-bold text-white bg-orange-600 hover:bg-orange-700 disabled:opacity-40 rounded-lg transition-colors inline-flex items-center justify-center gap-2 cursor-pointer"
                   >
-                    <span>Iniciar Simulado Interativo</span>
+                    <span>Começar simulado</span>
                     <ArrowRight className="w-4 h-4" />
                   </button>
                 </div>
@@ -1305,35 +1296,36 @@ export const SimuladoView: React.FC = () => {
         /* SALA DE PROVA / SIMULADO INTERATIVO EM ANDAMENTO */
         <div className="grid grid-cols-1 lg:grid-cols-4 gap-6">
           {/* Coluna da Questão Principal (75%) */}
-          <div className="lg:col-span-3 bg-white border border-slate-200 rounded-xl p-6 shadow-xs space-y-6">
+          <div className="lg:col-span-3 bg-white border border-slate-200 rounded-xl p-4 sm:p-6 shadow-xs space-y-6">
             <ProcedenciaQuestao questao={questaoAtiva} />
 
             {/* Barra de Status do Item */}
             <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-slate-100 text-xs">
-              <div className="flex items-center gap-2 text-slate-600">
-                <span className="font-bold text-slate-900 text-sm font-mono tabular-nums">
-                  Item {indiceAtual + 1} de {totalQuestoes}
-                </span>
-                <span aria-hidden="true">·</span>
-                <span className="font-medium text-slate-800">{questaoAtiva.disciplinaNome}</span>
-                <span aria-hidden="true">·</span>
-                <span className="text-slate-500">{questaoAtiva.topicoNome}</span>
+              <div className="min-w-0 text-slate-600">
+                <p className="font-bold text-slate-900 text-base tabular-nums">
+                  Questão {indiceAtual + 1} de {totalQuestoes}
+                </p>
+                <p className="mt-0.5">
+                  <span className="font-medium text-slate-800">{questaoAtiva.disciplinaNome}</span>
+                  {questaoAtiva.topicoNome && questaoAtiva.topicoNome !== questaoAtiva.disciplinaNome && ` · ${questaoAtiva.topicoNome}`}
+                </p>
               </div>
 
               <div className="flex flex-wrap items-center gap-2">
                 <button
                   type="button"
                   onClick={() => alternarMarcacaoRevisao(questaoAtiva.id)}
-                  className={`px-2.5 py-1 rounded text-xs font-medium inline-flex items-center gap-1.5 transition-colors cursor-pointer ${
+                  aria-pressed={marcadasRevisao.includes(questaoAtiva.id)}
+                  className={`min-h-9 px-3 rounded-lg text-xs font-medium inline-flex items-center gap-1.5 transition-colors cursor-pointer ${
                     marcadasRevisao.includes(questaoAtiva.id)
                       ? 'bg-amber-100 text-amber-900 border border-amber-300'
                       : 'bg-slate-100 hover:bg-slate-200 text-slate-600'
                   }`}
-                  title="Marcar questão para revisar antes de submeter"
+                  title="Marcar para rever antes de entregar"
                 >
                   <Flag className="w-3.5 h-3.5" />
                   <span>
-                    {marcadasRevisao.includes(questaoAtiva.id) ? 'Marcada p/ Revisão' : 'Revisar'}
+                    {marcadasRevisao.includes(questaoAtiva.id) ? 'Marcada para rever' : 'Marcar para rever'}
                   </span>
                 </button>
 
@@ -1341,10 +1333,10 @@ export const SimuladoView: React.FC = () => {
                   <button
                     type="button"
                     onClick={handleLimparResposta}
-                    className="px-2 py-1 text-xs text-slate-500 hover:text-slate-800 hover:underline cursor-pointer"
-                    title="Deixar em branco para evitar penalidade"
+                    className="min-h-9 px-2 text-xs text-slate-600 hover:text-slate-900 hover:underline cursor-pointer"
+                    title="Apagar a resposta desta questão"
                   >
-                    Deixar em Branco
+                    Deixar em branco
                   </button>
                 )}
               </div>
@@ -1425,12 +1417,12 @@ export const SimuladoView: React.FC = () => {
             )}
 
             {/* Barra de Navegação Inferior */}
-            <div className="pt-4 border-t border-slate-100 flex items-center justify-between">
+            <div className="pt-4 border-t border-slate-100 flex items-center justify-between gap-2">
               <button
                 type="button"
                 disabled={indiceAtual === 0}
                 onClick={() => setIndiceAtual((prev) => Math.max(0, prev - 1))}
-                className="px-3.5 py-1.5 text-xs font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 rounded disabled:opacity-30 inline-flex items-center gap-1 cursor-pointer"
+                className="min-h-11 px-3.5 text-sm font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 rounded-lg disabled:opacity-30 inline-flex items-center gap-1 cursor-pointer"
               >
                 <ArrowLeft className="w-3.5 h-3.5" /> Anterior
               </button>
@@ -1438,16 +1430,16 @@ export const SimuladoView: React.FC = () => {
               <button
                 type="button"
                 onClick={() => setModalConfirmacaoAberto(true)}
-                className="px-4 py-2 text-xs font-bold text-rose-700 bg-rose-50 hover:bg-rose-100 border border-rose-200 rounded-lg transition-colors cursor-pointer"
+                className="min-h-11 px-3 sm:px-4 text-sm font-semibold text-slate-700 bg-white hover:bg-slate-50 border border-slate-300 rounded-lg transition-colors cursor-pointer"
               >
-                Entregar Simulado
+                Entregar
               </button>
 
               <button
                 type="button"
                 disabled={indiceAtual === totalQuestoes - 1}
                 onClick={() => setIndiceAtual((prev) => Math.min(totalQuestoes - 1, prev + 1))}
-                className="px-4 py-1.5 text-xs font-semibold text-white bg-slate-900 hover:bg-slate-800 rounded disabled:opacity-30 inline-flex items-center gap-1 cursor-pointer"
+                className="min-h-11 px-4 text-sm font-semibold text-white bg-slate-900 hover:bg-slate-800 rounded-lg disabled:opacity-30 inline-flex items-center gap-1 cursor-pointer"
               >
                 Próxima <ArrowRight className="w-3.5 h-3.5" />
               </button>
@@ -1459,7 +1451,7 @@ export const SimuladoView: React.FC = () => {
             <div className="bg-white border border-slate-200 rounded-xl p-4 shadow-xs text-center space-y-2">
               <div className="flex items-center justify-between text-xs text-slate-500">
                 <span className="flex items-center gap-1">
-                  <Clock className="w-3.5 h-3.5" /> Tempo Restante
+                  <Clock className="w-3.5 h-3.5" /> Tempo restante
                 </span>
                 <button
                   type="button"
@@ -1485,7 +1477,7 @@ export const SimuladoView: React.FC = () => {
 
               {emPausa && (
                 <span className="text-[11px] font-semibold text-amber-700 bg-amber-50 px-2 py-0.5 rounded block">
-                  Prova Pausada
+                  Prova pausada
                 </span>
               )}
             </div>
@@ -1506,7 +1498,7 @@ export const SimuladoView: React.FC = () => {
               return (
                 <div className="bg-white dark:bg-[#0b0b0f] border border-slate-200 dark:border-[#1b1b22] rounded-xl p-4 shadow-xs space-y-3">
                   <div className="flex items-center justify-between text-xs">
-                    <span className="font-semibold text-slate-900 dark:text-[#e6e6eb]">Cartão de Respostas</span>
+                    <span className="font-semibold text-slate-900 dark:text-[#e6e6eb]">Cartão de respostas</span>
                     <span className="text-slate-500 dark:text-[#9898a6] font-mono tabular-nums text-[11px]">
                       {resumoCartao.respondidas}/{resumoCartao.total}
                     </span>
@@ -1517,7 +1509,7 @@ export const SimuladoView: React.FC = () => {
                     {([
                       { id: 'TODAS', rotulo: 'Todas' },
                       { id: 'BRANCO', rotulo: `Branco (${resumoCartao.emBranco})` },
-                      { id: 'REVISAR', rotulo: `Revisar (${resumoCartao.marcadas})` },
+                      { id: 'REVISAR', rotulo: `Rever (${resumoCartao.marcadas})` },
                     ] as const).map((f) => (
                       <button
                         key={f.id}
@@ -1538,7 +1530,7 @@ export const SimuladoView: React.FC = () => {
                     <div className="py-5 text-center text-[11px] text-slate-500 dark:text-[#848494]">
                       {filtroCartao === 'BRANCO'
                         ? 'Todas as questões foram respondidas.'
-                        : 'Nenhuma questão marcada para revisão.'}
+                        : 'Nenhuma questão marcada para rever.'}
                     </div>
                   ) : (
                     <div className="grid grid-cols-5 gap-1.5 text-xs max-h-72 overflow-y-auto p-1">
@@ -1576,11 +1568,11 @@ export const SimuladoView: React.FC = () => {
                       <strong className="text-slate-900 dark:text-[#e6e6eb] font-mono tabular-nums">{resumoCartao.respondidas}</strong>
                     </div>
                     <div className="flex items-center justify-between">
-                      <span>Para Revisar</span>
+                      <span>Para rever</span>
                       <strong className="text-amber-800 dark:text-amber-400 font-mono tabular-nums">{resumoCartao.marcadas}</strong>
                     </div>
                     <div className="flex items-center justify-between">
-                      <span>Em Branco</span>
+                      <span>Em branco</span>
                       <strong className="text-slate-600 dark:text-[#b4b4c0] font-mono tabular-nums">{resumoCartao.emBranco}</strong>
                     </div>
                   </div>
@@ -1589,13 +1581,9 @@ export const SimuladoView: React.FC = () => {
             })()}
 
             {fatorPenalidadeCustom > 0 && (
-              <div className="bg-amber-50 border border-amber-200 rounded-xl p-3 text-[11px] text-amber-800 space-y-1">
-                <strong className="block font-semibold">Penalidade Ativa ({fatorPenalidadeCustom}x):</strong>
-                <p>
-                  Cada resposta incorreta desconta {fatorPenalidadeCustom} ponto. Use o botão de riscar
-                  alternativas ou deixe em branco em caso de dúvida total.
-                </p>
-              </div>
+              <p className="px-1 text-xs leading-relaxed text-slate-600">
+                Cada erro desconta {fatorPenalidadeCustom.toLocaleString('pt-BR')} ponto. Na dúvida total, deixe em branco.
+              </p>
             )}
           </div>
 
@@ -1619,10 +1607,10 @@ export const SimuladoView: React.FC = () => {
                 >
                   <div className="space-y-1">
                     <h3 id="titulo-confirmar-entrega" className="text-base font-bold">
-                      Conferência final antes de entregar
+                      Conferir antes de entregar
                     </h3>
                     <p className="text-xs text-slate-600 dark:text-[#9898a6]">
-                      Verifique o cartão-resposta abaixo ou clique em qualquer item pendente para revisá-lo antes da correção.
+                      Toque em uma questão para voltar a ela. Depois de entregar, não dá para mudar a resposta.
                     </p>
                   </div>
 
@@ -1643,14 +1631,14 @@ export const SimuladoView: React.FC = () => {
                       <div className="text-xl font-bold font-mono tabular-nums text-amber-700 dark:text-amber-400">
                         {resumoModal.marcadas}
                       </div>
-                      <div className="text-[11px] text-amber-800/80 dark:text-amber-300/80">Para revisar</div>
+                      <div className="text-[11px] text-amber-800/80 dark:text-amber-300/80">Para rever</div>
                     </div>
                   </div>
 
                   {resumoModal.itensMarcados.length > 0 && (
                     <div className="space-y-1.5">
                       <div className="text-[11px] font-semibold text-amber-800 dark:text-amber-400">
-                        Ir para itens marcados para revisão:
+                        Marcadas para rever
                       </div>
                       <div className="flex flex-wrap gap-1.5">
                         {resumoModal.itensMarcados.map((item) => (
@@ -1670,7 +1658,7 @@ export const SimuladoView: React.FC = () => {
                   {resumoModal.itensEmBranco.length > 0 && (
                     <div className="space-y-1.5">
                       <div className="text-[11px] font-semibold text-slate-700 dark:text-[#b4b4c0]">
-                        Ir para itens em branco:
+                        Em branco
                       </div>
                       <div className="flex flex-wrap gap-1.5 max-h-28 overflow-y-auto">
                         {resumoModal.itensEmBranco.map((item) => (
@@ -1688,16 +1676,19 @@ export const SimuladoView: React.FC = () => {
                   )}
 
                   {temPendencias && (
-                    <label className="flex items-start gap-2.5 p-3 rounded-xl border border-slate-200 dark:border-[#23232e] bg-slate-50/70 dark:bg-[#12121a] text-xs text-slate-700 dark:text-[#cfcfd8] cursor-pointer">
+                    <label className="flex items-center gap-3 p-3 min-h-11 rounded-xl border border-slate-200 dark:border-[#23232e] bg-slate-50/70 dark:bg-[#12121a] text-xs text-slate-700 dark:text-[#cfcfd8] cursor-pointer">
                       <input
                         type="checkbox"
                         checked={confirmoPendencias}
                         onChange={(e) => setConfirmoPendencias(e.target.checked)}
-                        className="mt-0.5 accent-orange-600"
+                        className="mt-0.5 size-5 shrink-0 accent-orange-600"
                       />
                       <span>
-                        Confirmo que desejo entregar o simulado mesmo com{' '}
-                        {resumoModal.emBranco} item(ns) em branco e {resumoModal.marcadas} marcado(s) para revisão.
+                        Quero entregar assim mesmo, com{' '}
+                        {[
+                          resumoModal.emBranco > 0 && `${resumoModal.emBranco} em branco`,
+                          resumoModal.marcadas > 0 && `${resumoModal.marcadas} para rever`,
+                        ].filter(Boolean).join(' e ')}.
                       </span>
                     </label>
                   )}
@@ -1722,7 +1713,7 @@ export const SimuladoView: React.FC = () => {
                       }}
                       className="px-4 py-2.5 text-xs font-bold text-white bg-slate-900 dark:bg-orange-600 hover:bg-slate-800 dark:hover:bg-orange-500 rounded-lg transition-colors cursor-pointer min-h-[42px] disabled:opacity-45 disabled:cursor-not-allowed"
                     >
-                      Confirmar e entregar
+                      Entregar simulado
                     </button>
                   </div>
                 </div>
@@ -1733,7 +1724,7 @@ export const SimuladoView: React.FC = () => {
       ) : (
         /* BOLETIM DE DESEMPENHO OFICIAL (PÓS-PROVA) */
         <div className="max-w-4xl mx-auto space-y-6">
-          <div className="bg-white border border-slate-200 rounded-xl p-8 shadow-xs space-y-6">
+          <div className="bg-white border border-slate-200 rounded-xl p-4 sm:p-8 shadow-xs space-y-6">
             <div className="text-center space-y-2">
               <div
                 className={`w-14 h-14 rounded-2xl mx-auto flex items-center justify-center ${
@@ -1747,7 +1738,7 @@ export const SimuladoView: React.FC = () => {
                 )}
               </div>
               <h2 className="text-2xl font-bold text-slate-900">
-                {resultado?.aprovado ? 'Atingiu o corte do simulado' : 'Simulado Finalizado'}
+                {resultado?.aprovado ? 'Você passou do corte' : 'Simulado entregue'}
               </h2>
               <p className="text-xs text-slate-600 max-w-md mx-auto">
                 {resultado?.mensagemCriterio}
@@ -1756,19 +1747,19 @@ export const SimuladoView: React.FC = () => {
 
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 text-xs">
               <div className="bg-slate-50 p-4 rounded-xl border border-slate-200 text-center">
-                <span className="text-slate-400 block mb-1">Acertos Brutos</span>
+                <span className="text-slate-600 block mb-1">Acertos</span>
                 <span className="text-2xl font-bold text-emerald-700 font-mono tabular-nums">
-                  +{resultado?.totalAcertos}
+                  {resultado?.totalAcertos}
                 </span>
                 <span className="text-slate-500 block text-[11px] mt-0.5">
-                  de {resultado?.totalQuestoes} itens
+                  de {resultado?.totalQuestoes} questões
                 </span>
               </div>
 
               <div className="bg-slate-50 p-4 rounded-xl border border-slate-200 text-center">
-                <span className="text-slate-400 block mb-1">Penalidade</span>
+                <span className="text-slate-600 block mb-1">Desconto por erro</span>
                 <span className="text-2xl font-bold text-rose-700 font-mono tabular-nums">
-                  -{resultado?.penalidadeTotal}
+                  {resultado?.penalidadeTotal ? `−${resultado.penalidadeTotal.toLocaleString('pt-BR')}` : '0'}
                 </span>
                 <span className="text-slate-500 block text-[11px] mt-0.5">
                   {resultado?.totalErros} erros · {resultado?.totalEmBranco} em branco
@@ -1776,9 +1767,9 @@ export const SimuladoView: React.FC = () => {
               </div>
 
               <div className="bg-slate-900 text-white p-4 rounded-xl text-center">
-                <span className="text-slate-300 block mb-1">Nota Líquida Final</span>
+                <span className="text-slate-300 block mb-1">Nota final</span>
                 <span className="text-2xl font-bold text-amber-300 font-mono tabular-nums">
-                  {resultado?.pontosLiquidos}
+                  {resultado?.pontosLiquidos.toLocaleString('pt-BR')}
                 </span>
                 <span className="text-slate-300 block text-[11px] mt-0.5">
                   Corte: {resultado?.notaMinimaAprovacao} pts
@@ -1786,9 +1777,9 @@ export const SimuladoView: React.FC = () => {
               </div>
 
               <div className="bg-slate-50 p-4 rounded-xl border border-slate-200 text-center">
-                <span className="text-slate-400 block mb-1">Aproveitamento</span>
-                <span className="text-2xl font-bold text-indigo-700 font-mono tabular-nums">
-                  {resultado?.percentualAproveitamento}%
+                <span className="text-slate-600 block mb-1">Aproveitamento</span>
+                <span className="text-2xl font-bold text-orange-700 font-mono tabular-nums">
+                  {resultado?.percentualAproveitamento.toLocaleString('pt-BR')}%
                 </span>
                 <span className="text-slate-500 block text-[11px] mt-0.5">
                   Tempo: {Math.max(1, Math.round(tempoGastoSegundos / 60))} min
@@ -1804,13 +1795,13 @@ export const SimuladoView: React.FC = () => {
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <span className="font-bold text-orange-950 flex items-center gap-1.5">
                       <Target className="w-4 h-4 text-orange-600" />
-                      Raio-X Pós-Simulado & Recuperação Imediata
+                      O que estudar agora
                     </span>
                     {(raioX.tempoMedioAcertosSeg !== null || raioX.tempoMedioErrosSeg !== null) && (
-                      <span className="text-[11px] font-mono text-orange-900/80">
-                        {raioX.tempoMedioAcertosSeg !== null ? `Acertos: ${raioX.tempoMedioAcertosSeg}s/q` : ''}
+                      <span className="text-xs text-slate-600">
+                        {raioX.tempoMedioAcertosSeg !== null ? `${raioX.tempoMedioAcertosSeg} s por acerto` : ''}
                         {raioX.tempoMedioAcertosSeg !== null && raioX.tempoMedioErrosSeg !== null ? ' · ' : ''}
-                        {raioX.tempoMedioErrosSeg !== null ? `Erros: ${raioX.tempoMedioErrosSeg}s/q` : ''}
+                        {raioX.tempoMedioErrosSeg !== null ? `${raioX.tempoMedioErrosSeg} s por erro` : ''}
                       </span>
                     )}
                   </div>
@@ -1826,9 +1817,9 @@ export const SimuladoView: React.FC = () => {
                               disciplinaId: disc.disciplinaId,
                             })
                           }
-                          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-900 text-white hover:bg-orange-600 font-semibold text-[11px] transition-colors cursor-pointer"
+                          className="inline-flex min-h-9 items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-900 text-white hover:bg-slate-800 font-semibold text-xs text-left transition-colors cursor-pointer"
                         >
-                          Recuperar {disc.disciplinaNome} ({disc.erros} erros · {disc.taxaAcerto}%)
+                          Treinar {disc.disciplinaNome} ({disc.erros} {disc.erros === 1 ? 'erro' : 'erros'})
                           <ArrowRight className="w-3 h-3" />
                         </button>
                       ))}
@@ -1854,8 +1845,8 @@ export const SimuladoView: React.FC = () => {
               return (
                 <div className="pt-4 border-t border-slate-200 space-y-2.5">
                   <div className="flex items-center justify-between text-xs">
-                    <h3 className="font-bold text-slate-900 uppercase tracking-wider text-[11px]">
-                      Desempenho por Disciplina
+                    <h3 className="font-bold text-slate-900 text-sm">
+                      Desempenho por matéria
                     </h3>
                     <span className="text-[11px] text-slate-500">
                       {porDisciplina.length} {porDisciplina.length === 1 ? 'matéria avaliada' : 'matérias avaliadas'}
@@ -1880,7 +1871,7 @@ export const SimuladoView: React.FC = () => {
                                 : 'text-rose-700'
                             }`}
                           >
-                            {disc.percentual}%
+                            {disc.percentual.toLocaleString('pt-BR')}%
                           </span>
                         </div>
                         <div className="w-full h-1.5 bg-slate-200 rounded-full overflow-hidden">
@@ -1895,12 +1886,13 @@ export const SimuladoView: React.FC = () => {
                             style={{ width: `${Math.min(100, Math.max(0, disc.percentual))}%` }}
                           />
                         </div>
-                        <div className="flex items-center justify-between text-[11px] text-slate-500 font-mono tabular-nums">
+                        <div className="flex items-center justify-between text-xs text-slate-600 tabular-nums">
                           <span>
-                            {disc.acertos}✓ · {disc.erros}✗ · {disc.emBranco} br. ({disc.totalQuestoes} q.)
+                            {disc.acertos} de {disc.totalQuestoes} certas
+                            {disc.emBranco > 0 && ` · ${disc.emBranco} em branco`}
                           </span>
                           <span className="font-semibold text-slate-700">
-                            {disc.pontosLiquidos} pts líq.
+                            {disc.pontosLiquidos.toLocaleString('pt-BR')} pts
                           </span>
                         </div>
                       </div>
@@ -1926,32 +1918,32 @@ export const SimuladoView: React.FC = () => {
                   })}
                   className="px-4 py-2 text-xs font-semibold text-slate-900 bg-slate-100 hover:bg-slate-200 rounded-lg transition-colors inline-flex items-center gap-1.5 cursor-pointer"
                 >
-                  <RotateCcw className="w-3.5 h-3.5" /> Refazer Este Caderno
+                  <RotateCcw className="w-3.5 h-3.5" /> Refazer simulado
                 </button>
                 <button
                   type="button"
                   onClick={handleVoltarAoEstudio}
                   className="px-4 py-2 text-xs font-bold text-white bg-slate-900 hover:bg-slate-800 rounded-lg transition-colors cursor-pointer"
                 >
-                  Escolher Outra Prova
+                  Montar outro
                 </button>
               </div>
             </div>
           </div>
 
           {/* Gabarito Comentado */}
-          <div className="bg-white border border-slate-200 rounded-xl p-6 shadow-xs space-y-6">
+          <div className="bg-white border border-slate-200 rounded-xl p-4 sm:p-6 shadow-xs space-y-6">
             <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 pb-4">
               <div>
                 <h3 className="text-base font-bold text-slate-900">
                   Gabarito comentado
                 </h3>
                 <p className="text-xs text-slate-500">
-                  Fundamentação legal, jurisprudência e padrão de pegadinhas explorado em cada item.
+                  Sua resposta, o gabarito e o comentário de cada questão.
                 </p>
               </div>
 
-              <div className="flex items-center gap-1 p-1 bg-slate-100 rounded-lg text-xs">
+              <div className="flex flex-wrap items-center gap-1 p-1 bg-slate-100 rounded-lg text-xs">
                 {(['TODAS', 'ERRADAS', 'ACERTOS', 'BRANCO'] as const).map((f) => (
                   <button
                     key={f}
@@ -1969,7 +1961,7 @@ export const SimuladoView: React.FC = () => {
                       ? `Erradas (${resultado?.totalErros ?? 0})`
                       : f === 'ACERTOS'
                       ? `Acertos (${resultado?.totalAcertos ?? 0})`
-                      : `Em Branco (${resultado?.totalEmBranco ?? 0})`}
+                      : `Em branco (${resultado?.totalEmBranco ?? 0})`}
                   </button>
                 ))}
               </div>
@@ -1994,7 +1986,7 @@ export const SimuladoView: React.FC = () => {
                   return (
                     <div
                       key={q.id}
-                      className="border border-slate-200 rounded-xl p-5 space-y-4 hover:border-slate-300 transition-colors"
+                      className="border border-slate-200 rounded-xl p-4 sm:p-5 space-y-4"
                     >
                       <div className="flex flex-wrap items-center justify-between gap-2 text-xs pb-3 border-b border-slate-100">
                         <div className="flex flex-wrap items-center gap-2">
@@ -2009,7 +2001,7 @@ export const SimuladoView: React.FC = () => {
                         <div>
                           {q.foiAnulada ? 'Anulada (+1)' : acertou ? (
                             <span className="text-emerald-700 font-semibold inline-flex items-center gap-1">
-                              <Check className="w-3.5 h-3.5" /> +1 ponto líquido
+                              <Check className="w-3.5 h-3.5" /> +1 ponto
                             </span>
                           ) : emBranco ? (
                             <span className="text-slate-500 font-medium">
@@ -2019,7 +2011,7 @@ export const SimuladoView: React.FC = () => {
                             <span className="text-rose-700 font-semibold inline-flex items-center gap-1">
                               <XCircle className="w-3.5 h-3.5" />
                               {fatorPenalidadeCustom > 0
-                                ? `-${fatorPenalidadeCustom} ponto`
+                                ? `−${fatorPenalidadeCustom.toLocaleString('pt-BR')} ponto`
                                 : '0 pontos'}
                             </span>
                           )}

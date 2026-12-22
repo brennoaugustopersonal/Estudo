@@ -244,7 +244,7 @@ export const CrimesTransitoModule: React.FC = () => {
                   {crime.artigo} - {crime.nome}
                 </strong>
                 <span className={`text-xs font-bold px-2 py-0.5 rounded font-mono ${
-                  crime.modalidade === 'Doloso' ? 'bg-amber-100 text-amber-900' : 'bg-indigo-100 text-indigo-900'
+                  crime.modalidade === 'Doloso' ? 'bg-amber-100 text-amber-900' : 'bg-orange-100 text-orange-900'
                 }`}>
                   {crime.modalidade}
                 </span>

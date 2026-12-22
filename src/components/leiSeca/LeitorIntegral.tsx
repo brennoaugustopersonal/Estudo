@@ -136,7 +136,7 @@ const Artigo: React.FC<{
         ))}
       </div>
       {dicas.length > 0 && !memoria && (
-        <ul className="rounded-lg bg-indigo-50 border border-indigo-200 px-4 py-3 space-y-1.5 text-sm text-indigo-950 max-w-[72ch]">
+        <ul className="rounded-lg bg-orange-50 border border-orange-200 px-4 py-3 space-y-1.5 text-sm text-orange-950 max-w-[72ch]">
           {dicas.map((g, i) => (
             <li key={i}>
               <strong>Como cai:</strong> {g.nota}
@@ -359,7 +359,7 @@ export const LeitorIntegral: React.FC<{ lei: LeiDoAcervo; artigoInicial?: string
             title="Esconde prazos, penas e palavras que as bancas trocam. Toque para conferir."
             className={`px-3 py-1.5 rounded-md font-medium border inline-flex items-center gap-1.5 transition-colors cursor-pointer ${
               memoria
-                ? 'bg-indigo-700 text-white border-indigo-700'
+                ? 'bg-slate-900 text-white border-slate-900'
                 : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-50'
             }`}
           >
@@ -370,7 +370,7 @@ export const LeitorIntegral: React.FC<{ lei: LeiDoAcervo; artigoInicial?: string
             <button
               type="button"
               onClick={() => irPara(continuar)}
-              className="px-3 py-1.5 rounded-md font-semibold text-indigo-700 hover:underline cursor-pointer"
+              className="px-3 py-1.5 rounded-md font-semibold text-orange-700 hover:underline cursor-pointer"
             >
               Continuar no art. {(texto.blocos[continuar] as ArtigoIntegral).n}
             </button>

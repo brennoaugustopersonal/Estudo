@@ -108,7 +108,7 @@ export const EstatutoMAModule: React.FC = () => {
             <div key={i} className="p-4 bg-slate-50 rounded-xl border border-slate-200 space-y-2">
               <div className="flex items-center justify-between">
                 <strong className="text-slate-900 font-semibold">{item.assunto}</strong>
-                <span className="font-mono text-xs text-indigo-700 bg-indigo-50 px-2 py-0.5 rounded font-bold">
+                <span className="font-mono text-xs text-orange-700 bg-orange-50 px-2 py-0.5 rounded font-bold">
                   {item.prazoRegra}
                 </span>
               </div>

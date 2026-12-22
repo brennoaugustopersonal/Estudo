@@ -59,6 +59,8 @@ export interface BancoProvasReais {
 const semAcento = (texto: string) =>
   texto.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
 
+const ehCursoDeFormacao = (prova: Pick<ProvaReal, 'cargo'>) => prova.cargo.startsWith('Curso de Formação');
+
 /** Carreiras do app que correspondem ao cargo da prova. */
 export function concursosDaProva(prova: Pick<ProvaReal, 'orgao' | 'cargo' | 'uf' | 'categoria'>): ConcursoId[] {
   const { orgao, uf, categoria } = prova;
@@ -167,7 +169,8 @@ export function montarBancoProvasReais(indice: ProvaReal[], pacotes: PacoteProva
     let alvo = alvos.get(chave);
     if (!alvo) {
       const origem = ids.flatMap((id) => porId.get(id) ?? []);
-      const doCargo = [...new Set(origem.flatMap(concursosDaProva))];
+      // O curso de formação vem depois da aprovação: vale como treino da banca, não como prova do cargo.
+      const doCargo = [...new Set(origem.filter((p) => !ehCursoDeFormacao(p)).flatMap(concursosDaProva))];
       const cobram = concursosQueCobram(disciplina, new Set(origem.map((p) => p.uf)));
       alvo = { todos: [...new Set([...doCargo, ...cobram])], doCargo };
       alvos.set(chave, alvo);
@@ -187,7 +190,8 @@ export function montarBancoProvasReais(indice: ProvaReal[], pacotes: PacoteProva
       const questao: Questao = {
         id: q.id,
         tipo: 'REAL',
-        concursoAlvo: alvo.todos,
+        // Sem aula ligada, a questão do curso de formação cobra norma interna que não está no edital.
+        concursoAlvo: !aula && ehCursoDeFormacao(prova) ? [] : alvo.todos,
         provaDoCargo: alvo.doCargo,
         formato: q.o ? 'MULTIPLA_ESCOLHA' : 'CERTO_ERRADO',
         enunciado: q.e,

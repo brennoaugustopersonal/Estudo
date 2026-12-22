@@ -219,7 +219,7 @@ export const TEORIA_EXPANSAO_PROFUNDA_3: Record<string, TopicoTeoriaItem[]> = {
         'Windows 10/11: Shift+Del (exclui permanentemente sem Lixeira), Win+L (bloqueia tela), Ctrl+Shift+Esc (Gerenciador de Tarefas direto), Win+E (Explorador de Arquivos)',
       ],
       resumoDoutrinario:
-        'Em Informática básica e intermediária (FSADU, IBFC, VUNESP, CEBRASPE, FGV), o sistema de permissões octais do Linux e os diretórios padrão são cobrados com frequência: lembre que o Linux é CASE-SENSITIVE (Arquivo.txt ≠ arquivo.txt), usa barra normal "/" e a pasta pessoal do administrador é "/root" (e NÃO "/home/root"). No Windows, o sistema de arquivos padrão é NTFS (suporta criptografia EFS, permissões granulares e arquivos >4GB, ao contrário do FAT32).',
+        'Em Informática, o sistema de permissões octais do Linux e os diretórios padrão são cobrados com frequência: lembre que o Linux é CASE-SENSITIVE (Arquivo.txt ≠ arquivo.txt), usa barra normal "/" e a pasta pessoal do administrador é "/root" (e NÃO "/home/root"). No Windows, o sistema de arquivos padrão é NTFS (suporta criptografia EFS, permissões granulares e arquivos >4GB, ao contrário do FAT32).',
       armadilhaBanca:
         'Afirmar que Ctrl+Shift+Esc abre o menu Iniciar ou que no Linux arquivos "Relatorio.pdf" e "relatorio.pdf" não podem coexistir na mesma pasta (no Linux podem, pois é case-sensitive!).',
       questoesRelacionadasIds: [],
@@ -254,7 +254,7 @@ export const TEORIA_EXPANSAO_PROFUNDA_3: Record<string, TopicoTeoriaItem[]> = {
         'Diagramas Lógicos: "Todo A é B" → conjunto A dentro de B (NÃO implica "Todo B é A"!); "Algum A é B" → interseção não vazia (pode até ser todos!)',
       ],
       resumoDoutrinario:
-        'Para testar rapidamente qualquer questão de Argumentação Lógica (CEBRASPE, FGV, FCC, FSADU): assuma TODAS as premissas como VERDADEIRAS (comece sempre pela proposição simples ou conjunção "E", que forçam valores únicos) e propague os valores lógicos até a conclusão. Se a conclusão resultar obrigatoriamente VERDADEIRA em todos os casos, o argumento é VÁLIDO. Atenção máxima: a negação de "Todos os agentes foram promovidos" NUNCA é "Nenhum agente foi promovido" — basta existir PELO MENOS UM (algum) agente que NÃO foi promovido!',
+        'Para testar rapidamente qualquer questão de Argumentação Lógica: assuma TODAS as premissas como VERDADEIRAS (comece sempre pela proposição simples ou conjunção "E", que forçam valores únicos) e propague os valores lógicos até a conclusão. Se a conclusão resultar obrigatoriamente VERDADEIRA em todos os casos, o argumento é VÁLIDO. Atenção máxima: a negação de "Todos os agentes foram promovidos" NUNCA é "Nenhum agente foi promovido" — basta existir PELO MENOS UM (algum) agente que NÃO foi promovido!',
       armadilhaBanca:
         'Negar "Todo A é B" com "Nenhum A é B" (erro fatal!) ou deduzir "Todo B é A" a partir de "Todo A é B".',
       questoesRelacionadasIds: [],

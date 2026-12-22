@@ -17,8 +17,8 @@ const ESTILO_GRIFO: Record<
   },
   EXCECAO: {
     rotulo: 'Exceção',
-    badgeClass: 'bg-indigo-50 text-indigo-900 border-indigo-200',
-    markClass: 'bg-indigo-100/80 dark:bg-orange-500/20 text-indigo-950 dark:text-orange-200 border-b-2 border-indigo-400 dark:border-orange-400 px-0.5 rounded-xs',
+    badgeClass: 'bg-orange-50 text-orange-900 border-orange-200',
+    markClass: 'bg-orange-100/80 dark:bg-orange-500/20 text-orange-950 dark:text-orange-200 border-b-2 border-orange-400 dark:border-orange-400 px-0.5 rounded-xs',
     Icone: ShieldAlert,
   },
   PEGADINHA: {
@@ -171,7 +171,7 @@ export const ArtigosComentados: React.FC<{ lei: LeiDoAcervo }> = ({ lei }) => {
             onClick={() => setMemoria((v) => !v)}
             className={`px-3 py-1.5 rounded-md font-medium border inline-flex items-center gap-1.5 cursor-pointer ${
               memoria
-                ? 'bg-indigo-700 text-white border-indigo-700'
+                ? 'bg-slate-900 text-white border-slate-900'
                 : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-50'
             }`}
           >

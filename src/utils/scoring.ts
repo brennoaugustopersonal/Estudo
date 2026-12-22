@@ -145,8 +145,8 @@ export function calcularResultadoSimulado(
   const atingiuCorte = total.pontosLiquidos >= regras.notaMinimaAprovacao;
   const aprovado = atingiuCorte && insuficientes.length === 0;
   let mensagemCriterio = atingiuCorte
-    ? `Atingiu a nota de corte mínima de ${regras.notaMinimaAprovacao} pontos.`
-    : `Abaixo da pontuação mínima exigida (${regras.notaMinimaAprovacao} pontos).`;
+    ? `Você passou do corte que definiu: ${regras.notaMinimaAprovacao.toLocaleString('pt-BR')} pontos.`
+    : `Abaixo do corte que você definiu: ${regras.notaMinimaAprovacao.toLocaleString('pt-BR')} pontos.`;
   if (insuficientes.length) {
     mensagemCriterio += ` Mínimo não atingido em ${insuficientes.map(b => b.nome).join(', ')}.`;
   }

@@ -120,7 +120,7 @@ export const TEORIA_EXPANSAO_PROFUNDA_2: Record<string, TopicoTeoriaItem[]> = {
         'PRF (Art. 20 — Rodovias e Estradas Federais) x PM (Art. 23, III — policiamento ostensivo de trânsito mediante CONVÊNIO como agente do órgão competente)',
       ],
       resumoDoutrinario:
-        'A Lei 14.599/2023 promoveu a maior reforma de competências do CTB nos últimos anos, ampliando o rol de infrações concorrentes entre Estados (DETRAN/PM) e Municípios (SETRAN/SMTT/Agentes Municipais) — hoje o Município pode fiscalizar, além de circulação/estacionamento/parada, também infrações ligadas a documentos, habilitação, equipamentos obrigatórios e alcoolemia, conforme partilha atualizada dos Arts. 22 e 24 do CTB. Lembre-se sempre: JARI (Junta Administrativa de Recursos de Infrações) é órgão colegiado de 1ª instância recursal, e CETRAN/CONTRANDIFE é 2ª instância.',
+        'A Lei 14.599/2023 promoveu a maior reforma de competências do CTB nos últimos anos, ampliando o rol de infrações concorrentes entre Estados (DETRAN/PM) e Municípios — hoje o Município pode fiscalizar, além de circulação/estacionamento/parada, também infrações ligadas a documentos, habilitação, equipamentos obrigatórios e alcoolemia, conforme partilha atualizada dos Arts. 22 e 24 do CTB. Lembre-se sempre: JARI (Junta Administrativa de Recursos de Infrações) é órgão colegiado de 1ª instância recursal, e CETRAN/CONTRANDIFE é 2ª instância.',
       armadilhaBanca:
         'Afirmar que a Polícia Militar detém competência originária e independente para aplicar penalidades de multa sem convênio, ou que a JARI é órgão normativo (JARI é órgão julgador de recursos!).',
       questoesRelacionadasIds: [],

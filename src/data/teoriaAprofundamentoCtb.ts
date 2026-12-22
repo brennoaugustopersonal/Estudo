@@ -7,9 +7,9 @@ export const TEORIA_APROFUNDAMENTO_CTB: Record<string, ConteudoAprofundadoTopico
   'snt-competencias-municipais-art24': {
     secoesDoutrina: [
       {
-        titulo: '1. Competência dos Órgãos Executivos de Trânsito dos Municípios (Art. 24 CTB — SETRAN / SMTT)',
+        titulo: '1. Competência dos Órgãos Executivos de Trânsito dos Municípios (Art. 24 CTB)',
         conteudo:
-          'O Art. 24 do CTB é a coluna vertebral das provas para Agente de Trânsito Municipal (SETRAN Imperatriz/MA e concursos municipais de trânsito)! Compete aos órgãos executivos de trânsito dos Municípios, no âmbito de sua circunscrição: (1) Planejar, projetar, regulamentar e operar o trânsito de veículos, pedestres e animais e promover o desenvolvimento de ciclovias; (2) Implantar, manter e operar o sistema de sinalização, dispositivos e equipamentos de controle viário; (3) Executar a FISCALIZAÇÃO DE TRÂNSITO em vias terrestres, edificações de uso público e EDIFICAÇÕES PRIVADAS DE USO COLETIVO (ex: estacionamentos de shoppings e supermercados — apenas quanto a vagas reservadas para idosos e PCDs, Art. 24, VI c/c Lei 13.281/16!); (4) Autuar e aplicar penalidades por infrações de CIRCULAÇÃO, ESTACIONAMENTO e PARADA, além de EXCESSO DE PESO, DIMENSÕES E LOTAÇÃO nas vias urbanas!',
+          'O Art. 24 do CTB é a coluna vertebral das provas para agente municipal de trânsito. Compete aos órgãos executivos de trânsito dos Municípios, no âmbito de sua circunscrição: (1) Planejar, projetar, regulamentar e operar o trânsito de veículos, pedestres e animais e promover o desenvolvimento de ciclovias; (2) Implantar, manter e operar o sistema de sinalização, dispositivos e equipamentos de controle viário; (3) Executar a FISCALIZAÇÃO DE TRÂNSITO em vias terrestres, edificações de uso público e EDIFICAÇÕES PRIVADAS DE USO COLETIVO (ex: estacionamentos de shoppings e supermercados — apenas quanto a vagas reservadas para idosos e PCDs, Art. 24, VI c/c Lei 13.281/16!); (4) Autuar e aplicar penalidades por infrações de CIRCULAÇÃO, ESTACIONAMENTO e PARADA, além de EXCESSO DE PESO, DIMENSÕES E LOTAÇÃO nas vias urbanas!',
         pontosChave: [
           'CUIDADO COM A DIVISÃO MUNICÍPIO vs DETRAN (Art. 24 vs Art. 22 — CAI TODO ANO!): Em regra, o MUNICÍPIO autua infrações de CIRCULAÇÃO, ESTACIONAMENTO, PARADA e PESO/DIMENSÃO/LOTAÇÃO (nas vias urbanas); já o DETRAN (Estado) responde pela habilitação (CNH), registro, licenciamento de veículos e infrações relativas a VEÍCULO/DOCUMENTAÇÃO/HABILITAÇÃO (ressalvada a fiscalização compartilhada via convênio ou Lei nº 14.229/21/Resolução CONTRAN 985 — confira sempre o MBFT!).',
           'NOVIDADE DO CTB (Lei 14.599/2023): Alterou profundamente os Arts. 22, 23 e 24 para tornar concorrente ou redistribuir competências fiscalizatórias! Hoje, Municípios integrados ao SNT possuem competência originária ampliada inclusive sobre circulação/estacionamento/parada e, mediante convênio com DETRAN/PM/PRF, fiscalizam habilitação/registro — mas para prova literal do Art. 24, memorize o foco municipal em circulação, estacionamento, parada, edificações privadas de uso coletivo (vagas especiais) e zona azul!',
@@ -26,9 +26,9 @@ export const TEORIA_APROFUNDAMENTO_CTB: Record<string, ConteudoAprofundadoTopico
       },
     ],
     exemploAplicado: {
-      titulo: 'Casos SETRAN Imperatriz — Estacionamento de Shopping & Divisão com DETRAN',
+      titulo: 'Caso prático: estacionamento de shopping e divisão com o DETRAN',
       cenario:
-        'Agente da SETRAN de Imperatriz ingressa no estacionamento privado aberto ao público de um shopping center e autua motorista que estacionou sem credencial na vaga reservada a idoso; em seguida, o motorista alega nulidade por ser área privada.',
+        'Agente municipal de trânsito entra no estacionamento privado aberto ao público de um shopping center e autua motorista que estacionou sem credencial na vaga reservada a idoso; em seguida, o motorista alega nulidade por ser área privada.',
       analisePassoAPasso: [
         '1º — Art. 24, VI do CTB: compete expressamente ao órgão municipal fiscalizar e autuar infrações de uso das vagas reservadas (idoso/PCD) mesmo em EDIFICAÇÕES PRIVADAS DE USO COLETIVO!',
         '2º — A autuação é inteiramente legal e válida (infração gravíssima — Art. 181, XX CTB).',
@@ -57,7 +57,7 @@ export const TEORIA_APROFUNDAMENTO_CTB: Record<string, ConteudoAprofundadoTopico
       },
       {
         certo: 'Compete aos Estados e ao DF (DETRAN) vistoriar, registrar e emplacar veículos e emitir CNH.',
-        pegadinha: 'Atribuir à SETRAN municipal a competência de emitir Carteira Nacional de Habilitação (CNH) ou registrar transferência de propriedade.',
+        pegadinha: 'Atribuir ao órgão municipal a competência de emitir Carteira Nacional de Habilitação (CNH) ou registrar transferência de propriedade.',
       },
     ],
     miniQuizFixacao: [
@@ -75,7 +75,7 @@ export const TEORIA_APROFUNDAMENTO_CTB: Record<string, ConteudoAprofundadoTopico
         pergunta: 'Qual entidade do SNT possui competência privativa para emitir a CNH e registrar/emplacar veículos automotores (Art. 22 CTB)?',
         opcoes: [
           'Os órgãos executivos de trânsito dos Estados e do Distrito Federal (DETRANs).',
-          'Os órgãos executivos de trânsito dos Municípios (SETRAN/SMTT).',
+          'Os órgãos executivos de trânsito dos Municípios.',
           'A Polícia Rodoviária Federal.',
         ],
         corretaIndex: 0,
@@ -190,7 +190,7 @@ export const TEORIA_APROFUNDAMENTO_CTB: Record<string, ConteudoAprofundadoTopico
     exemploAplicado: {
       titulo: 'Casos de Prova — Prevalência Art. 89, Silvos de Apito e R-1/R-2',
       cenario:
-        'Em cruzamento movimentado, o semáforo exibe luz VERMELHA, a placa vertical indica velocidade de 60 km/h, mas o Agente da SETRAN emite DOIS silvos breves de apito com braço estendido e palma voltada à pista.',
+        'Em cruzamento movimentado, o semáforo exibe luz VERMELHA, a placa vertical indica velocidade de 60 km/h, mas o agente de trânsito emite DOIS silvos breves de apito com braço estendido e palma voltada à pista.',
       analisePassoAPasso: [
         '1º — Pela ordem do Art. 89, as ordens do agente prevalecem sobre o semáforo, placas e normas gerais.',
         '2º — Dois silvos BREVES do agente significam PARE! (Um breve = Siga; Um longo = Diminua a marcha).',
@@ -335,7 +335,7 @@ export const TEORIA_APROFUNDAMENTO_CTB: Record<string, ConteudoAprofundadoTopico
       {
         titulo: '1. Estrutura Completa do Sistema Nacional de Trânsito — SNT (Arts. 5º a 25 CTB)',
         conteudo:
-          'Órgãos componentes do SNT (Art. 7º): (1) NORMATIVOS / CONSULTIVOS: CONTRAN (Conselho Nacional de Trânsito — órgão MÁXIMO normativo e consultivo da União, coordenador do Sistema!); CETRAN (Conselhos Estaduais) e CONTRANDIFE (DF); (2) EXECUTIVO MÁXIMO DA UNIÃO: SENATRAN (antigo DENATRAN — cuida do RENACH, RENAVAM, RENAEST, RENAINF e coordena execução nacional!); (3) EXECUTIVOS RODOVIÁRIOS: DNIT (União), DERs (Estados/DF) e órgãos rodoviários municipais; (4) EXECUTIVOS DE TRÂNSITO: DETRANs (Estados/DF) e SETRAN/SMTT (Municípios); (5) FISCALIZAÇÃO OSTENSIVA: PRF (rodovias e estradas FEDERAIS!) e PMs (mediante convênio com órgãos executivos como agente da autoridade!); (6) RECURSAIS DE 1ª INSTÂNCIA: JARIs (Juntas Administrativas de Recursos de Infrações)!',
+          'Órgãos componentes do SNT (Art. 7º): (1) NORMATIVOS / CONSULTIVOS: CONTRAN (Conselho Nacional de Trânsito — órgão MÁXIMO normativo e consultivo da União, coordenador do Sistema!); CETRAN (Conselhos Estaduais) e CONTRANDIFE (DF); (2) EXECUTIVO MÁXIMO DA UNIÃO: SENATRAN (antigo DENATRAN — cuida do RENACH, RENAVAM, RENAEST, RENAINF e coordena execução nacional!); (3) EXECUTIVOS RODOVIÁRIOS: DNIT (União), DERs (Estados/DF) e órgãos rodoviários municipais; (4) EXECUTIVOS DE TRÂNSITO: DETRANs (Estados/DF) e órgãos municipais de trânsito; (5) FISCALIZAÇÃO OSTENSIVA: PRF (rodovias e estradas FEDERAIS!) e PMs (mediante convênio com órgãos executivos como agente da autoridade!); (6) RECURSAIS DE 1ª INSTÂNCIA: JARIs (Juntas Administrativas de Recursos de Infrações)!',
         pontosChave: [
           'ATENÇÃO À NOMENCLATURA ATUALIZADA: O antigo DENATRAN agora se chama SENATRAN (Secretaria Nacional de Trânsito)! A Secretaria Executiva do CONTRAN integra a SENATRAN.',
           'JARI NÃO julga recurso de 2ª instância! A JARI funciona junto a cada órgão executivo para julgar em 1ª INSTÂNCIA os recursos contra penalidades impostas pelo respectivo órgão; da decisão da JARI cabe recurso em 2ª INSTÂNCIA para o CETRAN/CONTRANDIFE (ou Colegiado Especial/CONTRAN em casos específicos da União)!',
@@ -357,7 +357,7 @@ export const TEORIA_APROFUNDAMENTO_CTB: Record<string, ConteudoAprofundadoTopico
         'Multado pela PRF por excesso de velocidade na BR-010 em Imperatriz, condutor tem seu recurso indeferido pela JARI da PRF e recorre ao CETRAN do Maranhão.',
       analisePassoAPasso: [
         '1º — Recurso contra penalidade aplicada por órgão FEDERAL (PRF ou DNIT) julgado pela JARI NÃO vai para o CETRAN Estadual! Em infrações de órgãos da UNIÃO (PRF/DNIT), a 2ª instância administrativa é o CONTRAN (ou Colegiado Especial dentro do próprio órgão conforme o caso — Art. 289 CTB)!',
-        '2º — CETRAN julga apenas recursos em 2ª instância de infrações aplicadas por órgãos ESTADUAIS (DETRAN/DER) ou MUNICIPAIS (SETRAN)!',
+        '2º — CETRAN julga apenas recursos em 2ª instância de infrações aplicadas por órgãos ESTADUAIS (DETRAN/DER) ou MUNICIPAIS!',
       ],
       conclusaoBanca: 'Órgão federal (PRF/DNIT) -> JARI -> 2ª instância federal (Art. 289 I/II); Órgão estadual/municipal -> JARI -> CETRAN.',
     },
@@ -428,7 +428,7 @@ export const TEORIA_APROFUNDAMENTO_CTB: Record<string, ConteudoAprofundadoTopico
       },
     ],
     exemploAplicado: {
-      titulo: 'Casos PRF / SETRAN — Velocidades do Art. 61 & Embarque vs Carga/Descarga',
+      titulo: 'Casos práticos: velocidades do Art. 61 & Embarque vs Carga/Descarga',
       cenario:
         'Caminhonete cabine dupla trafega a 105 km/h em rodovia federal não sinalizada de pista simples; na cidade, furgão imobiliza-se por 2 minutos sob placa de "Proibido Estacionar" apenas para descarregar duas caixas comerciais.',
       analisePassoAPasso: [

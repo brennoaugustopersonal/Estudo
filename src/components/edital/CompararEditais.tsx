@@ -66,7 +66,7 @@ export const CompararEditais: React.FC = () => {
                           <button
                             type="button"
                             onClick={() => abrirTeoriaTopico(aula.moduloId, aula.aulaId)}
-                            className="text-left text-indigo-700 hover:underline py-0.5 cursor-pointer"
+                            className="text-left text-orange-700 hover:underline py-0.5 cursor-pointer"
                           >
                             {aula.titulo}
                           </button>

@@ -19,7 +19,7 @@ const aulas = TEORIA_COMPLETA_DATA.flatMap((m) => m.topicos.map((t) => ({ modulo
 
 test('cadernos oficiais: índice e pacotes contam a mesma história', () => {
   assert.ok(INDICE_PROVAS.length >= 85, `${INDICE_PROVAS.length} provas`);
-  assert.ok(questoes.length >= 6300, `${questoes.length} questões`);
+  assert.ok(questoes.length >= 6424, `${questoes.length} questões`);
   assert.equal(porId.size, questoes.length, 'IDs repetidos');
   const pacotes = new Set(PACOTES_PROVAS.map((p) => p.nome));
   for (const prova of INDICE_PROVAS) {
@@ -120,6 +120,8 @@ test('ordenarPorRelevancia: prova do cargo, mesma banca, outras provas e só ent
   const ultimaReal = lista.findLastIndex((q) => q.tipo === 'REAL');
   const primeiroTreino = lista.findIndex((q) => q.tipo !== 'REAL');
   assert.ok(ultimaReal < primeiroTreino);
+  const prf = CONCURSOS_DATA.find((c) => c.id === 'prf-policial')!;
+  assert.equal(ordenarPorRelevancia(questoes, prf)[0].disciplinaId, 'ctb-especifica', 'maior peso do edital primeiro');
 });
 
 test('avisos de mudança legislativa só aparecem quando a questão trata do ponto alterado', () => {
@@ -127,4 +129,45 @@ test('avisos de mudança legislativa só aparecem quando a questão trata do pon
   assert.ok(comAviso.length > 0 && comAviso.length < questoes.length * 0.1, `${comAviso.length} avisos`);
   const semRelacao = questoes.filter((q) => ['raciocinio-logico', 'biologia'].includes(q.disciplinaId));
   assert.ok(semRelacao.every((q) => !avisarMudancaLegislativa(q)));
+});
+
+test('questão de Direito Tributário fala de tributo, orçamento ou finanças (e não de "atributo" do ato administrativo)', () => {
+  const vocabulario = /(?<!a)tribut|impost|\btaxa|fisc|contribui|orçament|\bLRF\b|responsabilidade fiscal|receita|despesa|isenç|imunidade|ICMS|IPVA|\bLOA\b|\bLDO\b|\bPPA\b|\bCND\b|dívida ativa/i;
+  const fora = questoes.filter(
+    (q) =>
+      q.disciplinaId === 'dir-tributario' &&
+      !vocabulario.test([q.enunciado, ...(q.alternativas ?? []).map((a) => a.texto)].join(' ')),
+  );
+  assert.deepEqual(fora.map((q) => q.id), []);
+});
+
+test('curso de formação não conta como prova do cargo', () => {
+  const curso = questoes.filter((q) => q.id.startsWith('real-prf2021cfp2-'));
+  assert.ok(curso.length > 0);
+  assert.ok(curso.every((q) => !q.provaDoCargo?.length));
+  const prf = CONCURSOS_DATA.find((c) => c.id === 'prf-policial')!;
+  const primeiras = ordenarPorRelevancia(questoes.filter((q) => q.concursoAlvo.includes(prf.id)), prf).slice(0, 100);
+  assert.ok(primeiras.length === 100 && primeiras.every((q) => q.provaDoCargo?.includes(prf.id) && !q.id.includes('cfp')));
+});
+
+test('questões oficiais trazem o texto que citam, sem sobras de conversão nem comentário de molde', () => {
+  const codigo = /\b(?:texto|text) ((?:CG|CB|CE|LP-)?\d*[A-Z]+\d+[A-Z-]*\w*(?:-[IVX]+)?)\b/;
+  const sobra = /painel de leitura|painel do caderno|Espaço livre|\|\||[\uE000-\uF8FF\uFFFD]/;
+  const molde = /implementado\.|sustentado pela alternativa correta/;
+  for (const { pacote } of PACOTES_PROVAS) {
+    for (const texto of pacote.textos) {
+      assert.doesNotMatch(texto, sobra, texto.slice(0, 80));
+      assert.doesNotMatch(texto, /^Caderno oficial/, texto.slice(0, 80));
+    }
+    for (const q of pacote.questoes) {
+      const conteudo = [q.e, ...(q.o ?? [])].join(' ');
+      assert.doesNotMatch(conteudo, sobra, q.id);
+      if (q.x) assert.doesNotMatch(q.x, molde, q.id);
+      const citado = conteudo.match(codigo)?.[1];
+      if (citado) {
+        assert.ok(q.b !== undefined, `${q.id} cita o texto ${citado} e não tem texto de apoio`);
+        assert.ok(pacote.textos[q.b!].includes(citado), `${q.id} cita ${citado}, mas o texto ligado é outro`);
+      }
+    }
+  }
 });

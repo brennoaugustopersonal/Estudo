@@ -49,7 +49,7 @@ const normalizar = (s: string) =>
     .toLowerCase();
 
 const LABELS_CATEGORIA: Record<CategoriaResultado, { label: string; cor: string }> = {
-  TEORIA: { label: 'Teoria', cor: 'bg-indigo-100 text-indigo-800 dark:bg-orange-950/60 dark:text-orange-300' },
+  TEORIA: { label: 'Teoria', cor: 'bg-orange-100 text-orange-800 dark:bg-orange-950/60 dark:text-orange-300' },
   LEI_SECA: { label: 'Lei Seca', cor: 'bg-amber-100 text-amber-800 dark:bg-amber-900/50 dark:text-amber-200' },
   JURISPRUDENCIA: { label: 'STF/STJ', cor: 'bg-emerald-100 text-emerald-800 dark:bg-emerald-900/50 dark:text-emerald-200' },
   QUESTAO: { label: 'Questão', cor: 'bg-sky-100 text-sky-800 dark:bg-sky-900/50 dark:text-sky-200' },
@@ -363,7 +363,7 @@ export const GlobalSearchModal: React.FC<GlobalSearchModalProps> = ({ aberto, ao
                   onClick={() => executarItem(item)}
                   className={`w-full text-left flex items-start gap-3 px-3 py-2.5 rounded-xl transition-colors cursor-pointer ${
                     ativo
-                      ? 'bg-indigo-50 dark:bg-orange-950/40 ring-1 ring-indigo-300 dark:ring-orange-500/70'
+                      ? 'bg-orange-50 dark:bg-orange-950/40 ring-1 ring-orange-300 dark:ring-orange-500/70'
                       : 'hover:bg-slate-50 dark:hover:bg-slate-800/70'
                   }`}
                 >
@@ -384,7 +384,7 @@ export const GlobalSearchModal: React.FC<GlobalSearchModalProps> = ({ aberto, ao
                     </p>
                   </div>
                   {ativo && (
-                    <CornerDownLeft className="w-3.5 h-3.5 text-indigo-500 shrink-0 mt-1" />
+                    <CornerDownLeft className="w-3.5 h-3.5 text-orange-500 shrink-0 mt-1" />
                   )}
                 </button>
               );

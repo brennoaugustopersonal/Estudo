@@ -502,7 +502,7 @@ html:has(.dialogo-ui[open]) {
   scroll-margin-top: 5rem;
 }
 
-:is(.dialogo-ui, .barra-estudo, .pagina-publica) :is(button, a, input) {
+:is(.dialogo-ui, .barra-estudo, .pagina-publica) :is(button, a, input:not([type='checkbox'], [type='radio'])) {
   min-height: 44px;
   min-width: 44px;
 }

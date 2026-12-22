@@ -156,7 +156,7 @@ const TEORIA_BASE_DATA: ModuloDisciplinaTeoria[] = [
     nome: 'Raciocínio Lógico Matemático (RLM)',
     sigla: 'RLM',
     concursosAlvo: ['gmi-imperatriz', 'transito-imperatriz'],
-    descricao: 'Proposições lógicas, conectivos, tabelas-verdade, negações das compostas (Leis de De Morgan) e equivalências lógicas da FSADU.',
+    descricao: 'Proposições lógicas, conectivos, tabelas-verdade, negações das compostas (Leis de De Morgan) e equivalências lógicas.',
     topicos: [
       {
         id: 'conectivos-tabelas-verdade',
@@ -167,7 +167,7 @@ const TEORIA_BASE_DATA: ModuloDisciplinaTeoria[] = [
           'Frases interrogativas, exclamativas e imperativas NÃO são proposições lógicas',
         ],
         resumoDoutrinario:
-          'O estudo de RLM para a banca FSADU baseia-se na identificação precisa das condições de verdade de cada conectivo lógico fundamental.',
+          'O estudo de lógica proposicional começa pela identificação precisa das condições de verdade de cada conectivo lógico fundamental.',
         tabelaComparativa: {
           titulo: 'Regra de Ouro dos Conectivos Lógicos',
           colunas: ['Conectivo', 'Símbolo', 'Nome', 'Regra de Ouro (Macete de Prova)'],
@@ -183,7 +183,7 @@ const TEORIA_BASE_DATA: ModuloDisciplinaTeoria[] = [
           {
             sigla: 'VERA FISCHER (V -> F = F)',
             significado: 'Condicional Se... Então só dá Falso na ordem V com F',
-            aplicacao: 'A FSADU coloca dezenas de questões explorando a condicional.',
+            aplicacao: 'A condicional é o conectivo mais explorado: só é falsa quando a primeira é verdadeira e a segunda é falsa.',
           },
         ],
         armadilhaBanca:
@@ -473,7 +473,7 @@ const TEORIA_BASE_DATA: ModuloDisciplinaTeoria[] = [
           },
         ],
         armadilhaBanca:
-          'A FSADU e o Cebraspe flexionam "haviam muitas irregularidades" para induzir o candidato que concorda pelo ouvido. Verbo haver no sentido de existir é sempre singular!',
+          'A banca flexiona "haviam muitas irregularidades" para induzir o candidato que concorda pelo ouvido. Verbo haver no sentido de existir é sempre singular!',
         questoesRelacionadasIds: ['cebraspe-pcma-concordancia-01'],
       },
     ],
@@ -494,11 +494,11 @@ const TEORIA_BASE_DATA: ModuloDisciplinaTeoria[] = [
         artigosOuFundamentos: [
           'Art. 256 do CTB: Rol taxativo das Penalidades (advertência, multa, suspensão do direito de dirigir, cassação da CNH/PPD e frequência obrigatória em reciclagem)',
           'Art. 269 do CTB: Rol das Medidas Administrativas (retenção, remoção, recolhimento de documentos, teste de alcoolemia)',
-          'Penalidade: Aplicada exclusivamente pela AUTORIDADE DE TRÂNSITO (Diretor da SETRAN), com contraditório e ampla defesa',
+          'Penalidade: Aplicada exclusivamente pela AUTORIDADE DE TRÂNSITO (dirigente do órgão de trânsito), com contraditório e ampla defesa',
           'Medida Administrativa: Adotada no local da abordagem pelo AGENTE DE TRÂNSITO para cessar a irregularidade',
         ],
         resumoDoutrinario:
-          'Para a prova da FSADU de Agente de Trânsito e Guarda Municipal, a distinção dogmática entre penalidade e medida administrativa é tema compulsório. O agente de trânsito em campo NUNCA aplica multa no ato da blitz; ele lavra o Auto de Infração de Trânsito (AIT) e aplica as Medidas Administrativas necessárias (como reter o veículo até que o condutor coloque o cinto de segurança). Quem aplica a penalidade pecuniária de multa é o dirigente do órgão executivo de trânsito após o devido processo administrativo.',
+          'A diferença entre penalidade e medida administrativa cai em toda prova de trânsito: PRF, DETRAN, agente municipal e guarda. O agente de trânsito em campo NUNCA aplica multa no ato da blitz; ele lavra o Auto de Infração de Trânsito (AIT) e aplica as Medidas Administrativas necessárias (como reter o veículo até que o condutor coloque o cinto de segurança). Quem aplica a penalidade pecuniária de multa é o dirigente do órgão executivo de trânsito após o devido processo administrativo.',
         tabelaComparativa: {
           titulo: 'Diferenciação Dogmática: Penalidade vs Medida Administrativa',
           colunas: ['Critério', 'Penalidade (Art. 256 CTB)', 'Medida Administrativa (Art. 269 CTB)'],
@@ -517,7 +517,7 @@ const TEORIA_BASE_DATA: ModuloDisciplinaTeoria[] = [
           },
         ],
         armadilhaBanca:
-          'A FSADU afirma que o agente de trânsito, ao flagrar o motorista sem cinto, "aplica penalidade de multa no local". ERRADO! O agente aplica a MEDIDA ADMINISTRATIVA de retenção até a colocação do cinto e autua.',
+          'A banca afirma que o agente de trânsito, ao flagrar o motorista sem cinto, "aplica penalidade de multa no local". ERRADO! O agente aplica a MEDIDA ADMINISTRATIVA de retenção até a colocação do cinto e autua.',
         questoesRelacionadasIds: ['fsadu-transito-ctb-01'],
       },
       {
@@ -642,7 +642,7 @@ const TEORIA_BASE_DATA: ModuloDisciplinaTeoria[] = [
           'Spyware (Keylogger e Screenlogger): Software espião que monitora e captura digitação e cliques secretamente',
         ],
         resumoDoutrinario:
-          'O Cebraspe e a FSADU cobram informática com foco prático no ambiente operacional e na repressão a fraudes cibernéticas. O candidato precisa distinguir precisamente o comportamento de cada vetor de ataque: enquanto o ransomware bloqueia o equipamento ou criptografa os dados para extorsão, o spyware permanece oculto apenas coletando informações confidenciais sem danificar os arquivos.',
+          'A prova policial cobra informática com foco prático: ambiente de trabalho e repressão a fraudes. O candidato precisa distinguir precisamente o comportamento de cada vetor de ataque: enquanto o ransomware bloqueia o equipamento ou criptografa os dados para extorsão, o spyware permanece oculto apenas coletando informações confidenciais sem danificar os arquivos.',
         tabelaComparativa: {
           titulo: 'Taxonomia dos Principais Códigos Maliciosos em Provas',
           colunas: ['Tipo de Malware', 'Comportamento Característico', 'Objetivo Principal'],

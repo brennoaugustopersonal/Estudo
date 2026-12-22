@@ -154,7 +154,7 @@ export const GuardaMunicipalModule: React.FC = () => {
         <div className="grid grid-cols-1 md:grid-cols-2 gap-3 text-sm">
           {AULA_GUARDA_MUNICIPAL.principiosMinimos.map((principio, i) => (
             <div key={i} className="p-3 bg-slate-50 rounded-lg border border-slate-200 flex items-start gap-2.5">
-              <Shield className="w-4 h-4 text-indigo-700 shrink-0 mt-0.5" />
+              <Shield className="w-4 h-4 text-orange-700 shrink-0 mt-0.5" />
               <span className="text-slate-800 leading-relaxed">{principio}</span>
             </div>
           ))}

@@ -43,7 +43,7 @@ export const TEORIA_EXPANSAO_PARTE_1: Record<string, TopicoTeoriaItem[]> = {
       resumoDoutrinario:
         'A regência comanda diretamente a crase e o uso correto da preposição antes dos pronomes relativos ("o cargo A QUE aspiro", "a lei DE QUE trata o edital"). O pronome "cujo" concorda em gênero e número com o termo POSPOSTO (o possuído) e jamais admite artigo após si ("cujo o" é erro grave). Já "onde" exige antecedente espacial; para situações abstratas ou tempo, deve-se empregar "em que" ou "no qual".',
       tabelaComparativa: {
-        titulo: 'Verbos Campeões de Regência (CEBRASPE / FSADU)',
+        titulo: 'Verbos campeões de regência',
         colunas: ['Verbo', 'Sentido', 'Regência Correta'],
         linhas: [
           ['Aspirar', 'Desejar / Almejar', 'VTI com "a" (aspira ao cargo) — não admite "lhe"'],
@@ -53,7 +53,7 @@ export const TEORIA_EXPANSAO_PARTE_1: Record<string, TopicoTeoriaItem[]> = {
         ],
       },
       armadilhaBanca:
-        'Usar "onde" retomando "situação", "momento" ou "lei", ou empregar "implica em" (coloquialismo rejeitado pela norma culta em provas da FSADU e CEBRASPE).',
+        'Usar "onde" retomando "situação", "momento" ou "lei", ou empregar "implica em" (coloquialismo rejeitado pela norma culta).',
       questoesRelacionadasIds: ['exp-gmi-port-01'],
     },
     {
@@ -83,7 +83,7 @@ export const TEORIA_EXPANSAO_PARTE_1: Record<string, TopicoTeoriaItem[]> = {
         'Proibição absoluta: não se inicia frase com pronome oblíquo átono ("Me dê" está errado; correto: "Dê-me") nem se usa ênclise em verbo no futuro do presente/pretérito',
       ],
       resumoDoutrinario:
-        'Na FSADU, acentuação gráfica (especialmente a distinção entre paroxítonas terminadas em ditongo crescente, proparoxítonas e acentos diferenciais como "pôde/pode" e "têm/tem") e colocação pronominal são cobradas de forma direta. Lembre-se de que nos verbos "ter" e "vir" (e derivados como "manter", "deter", "intervir"), o acento circunflexo marca o plural na 3ª pessoa ("ele detém" vs "eles detêm").',
+        'Acentuação gráfica (especialmente a distinção entre paroxítonas terminadas em ditongo crescente, proparoxítonas e acentos diferenciais como "pôde/pode" e "têm/tem") e colocação pronominal são cobradas de forma direta. Lembre-se de que nos verbos "ter" e "vir" (e derivados como "manter", "deter", "intervir"), o acento circunflexo marca o plural na 3ª pessoa ("ele detém" vs "eles detêm").',
       armadilhaBanca:
         'Colocar vírgula após um advérbio anula a atração proclítica: "Hoje se realiza" (sem vírgula -> próclise), mas "Hoje, realiza-se" (com vírgula -> ênclise obrigatória).',
       questoesRelacionadasIds: ['exp-gmi-port-02'],

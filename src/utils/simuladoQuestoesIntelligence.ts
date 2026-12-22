@@ -130,17 +130,17 @@ export function calcularRaioXPosSimulado(
   if (!porDisc.size) {
     veredito = 'Sem itens válidos para avaliar o desempenho.';
   } else if (!disciplinasCriticas.length && emBranco) {
-    veredito = `${emBranco} em branco. Responda aos itens pendentes em um novo treino para avaliar essas matérias.`;
+    veredito = `${emBranco} em branco. Responda essas questões em um novo treino para saber como você está nessas matérias.`;
   } else if (disciplinasCriticas.length === 0) {
     veredito =
-      'Desempenho impecável sem erros computados! Suba o nível com cadernos mais extensos ou tempo reduzido.';
+      'Nenhum erro. No próximo, aumente o número de questões ou reduza o tempo.';
   } else {
     const pior = disciplinasCriticas[0];
     const alertaTempo =
       tempoMedioErrosSeg && tempoMedioAcertosSeg && tempoMedioErrosSeg > tempoMedioAcertosSeg * 1.3
-        ? ` Você gastou em média ${tempoMedioErrosSeg}s nos erros vs ${tempoMedioAcertosSeg}s nos acertos — pratique pular itens travados.`
+        ? ` Você demorou mais nas questões que errou (${tempoMedioErrosSeg} s) do que nas que acertou (${tempoMedioAcertosSeg} s): quando travar, pule e volte no fim.`
         : '';
-    veredito = `Prioridade imediata de recuperação: ${pior.disciplinaNome} (${pior.taxaAcerto}% · ${pior.erros} erros).${alertaTempo}`;
+    veredito = `Comece por ${pior.disciplinaNome}: ${pior.taxaAcerto}% de acerto nas que você respondeu.${alertaTempo}`;
   }
 
   return {

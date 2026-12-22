@@ -150,7 +150,7 @@ export const AulaGuiadaGenerica: React.FC<Props> = ({ aula }) => {
         <div className="bg-white border border-slate-200 rounded-xl p-6 shadow-xs max-w-2xl mx-auto space-y-5">
           <div className="flex items-center justify-between text-sm text-slate-500">
             <span>Card {cardIdx + 1} de {aula.flashcards.length}</span>
-            <span className="font-semibold text-indigo-700">Recuperação Ativa</span>
+            <span className="font-semibold text-orange-700">Recuperação Ativa</span>
           </div>
 
           <button
@@ -167,7 +167,7 @@ export const AulaGuiadaGenerica: React.FC<Props> = ({ aula }) => {
               </p>
             </div>
             {virado && (
-              <div className="mt-4 pt-2 border-t border-slate-200 text-sm font-semibold text-indigo-900">
+              <div className="mt-4 pt-2 border-t border-slate-200 text-sm font-semibold text-orange-900">
                 Macete: {card.regra}
               </div>
             )}

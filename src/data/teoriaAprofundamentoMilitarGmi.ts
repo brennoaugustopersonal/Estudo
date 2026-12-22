@@ -498,7 +498,7 @@ export const TEORIA_APROFUNDAMENTO_MILITAR_GMI: Record<string, ConteudoAprofunda
       {
         titulo: '2. Integração ao SUSP (Lei 13.675/18 — ADPF 995) e Poder de Polícia de Trânsito (Tema 472)',
         conteudo:
-          'Duas teses vinculantes fundamentais do STF solidificam a natureza policial-municipal da Guarda: (1) ADPF 995 (2023): O STF reconheceu expressamente que as Guardas Municipais integram o SISTEMA ÚNICO DE SEGURANÇA PÚBLICA (SUSP — Lei 13.675/18) e são ÓRGÃOS DE SEGURANÇA PÚBLICA (não são meros vigilantes patrimoniais!), devendo receber recursos do FNSP; (2) Tema 472 (RE 658.570): É constitucional a atribuição às Guardas Municipais do exercício de PODER DE POLÍCIA DE TRÂNSITO, inclusive para imposição de sanções administrativas (multas de trânsito), porque a fiscalização de trânsito não é exclusiva das polícias estaduais nem dos agentes da SETRAN!',
+          'Duas teses vinculantes fundamentais do STF solidificam a natureza policial-municipal da Guarda: (1) ADPF 995 (2023): O STF reconheceu expressamente que as Guardas Municipais integram o SISTEMA ÚNICO DE SEGURANÇA PÚBLICA (SUSP — Lei 13.675/18) e são ÓRGÃOS DE SEGURANÇA PÚBLICA (não são meros vigilantes patrimoniais!), devendo receber recursos do FNSP; (2) Tema 472 (RE 658.570): É constitucional a atribuição às Guardas Municipais do exercício de PODER DE POLÍCIA DE TRÂNSITO, inclusive para imposição de sanções administrativas (multas de trânsito), porque a fiscalização de trânsito não é exclusiva das polícias estaduais nem dos agentes de trânsito!',
         pontosChave: [
           'Competência específica da GM (Art. 5º Lei 13.022/14): encarregada de proteger patrimônio/logradouros municipais, atuar preventivamente em grandes eventos, encaminhar à delegacia de polícia o autor de infração penal preso em flagrante (Art. 5º, XIV — flagrante facultativo ou em apoio às forças estaduais!) e integrar conselhos de segurança.',
           'Atuação em violência doméstica (Patrulha Maria da Penha): expressamente legitimada pelo Art. 5º, XVIII c/c ações preventivas comunitárias e execução de medidas protetivas em cooperação com o Judiciário!',
@@ -524,7 +524,7 @@ export const TEORIA_APROFUNDAMENTO_MILITAR_GMI: Record<string, ConteudoAprofunda
       {
         sigla: 'ADC 38 (Porte sem limite de população) · ADPF 995 (GM é Segurança Pública) · TEMA 472 (Trânsito)',
         significado: 'Tríade obrigatória de precedentes do STF para provas de Guarda Municipal',
-        aplicacao: 'Qualquer alternativa citando esses 3 julgados está entre as mais cobradas pela FSADU/VUNESP/IBAM.',
+        aplicacao: 'Qualquer alternativa citando esses 3 julgados merece atenção: são os julgados centrais do tema.',
       },
     ],
     dicasProva: [

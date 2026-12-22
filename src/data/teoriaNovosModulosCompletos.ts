@@ -1233,7 +1233,7 @@ export const TEORIA_NOVOS_MODULOS_COMPLETOS: ModuloDisciplinaTeoria[] = [
           'Decreto nº 9.758/2019: "Senhor" como tratamento geral no Executivo Federal (ressalvados agentes/cargos previstos em lei)',
         ],
         resumoDoutrinario:
-          'A 3ª edição do Manual de Redação da Presidência da República (2018) promoveu mudanças históricas cobradas com insistência em TODAS as bancas (CEBRASPE, FGV, FSADU): aboliu a separação entre ofício, aviso e memorando (unificando tudo no Padrão Ofício), eliminou o uso de "Ilustríssimo Senhor" e "Digníssimo", manteve apenas dois fechos e consolidou o uso da vírgula após o fecho.',
+          'A 3ª edição do Manual de Redação da Presidência da República (2018) promoveu mudanças históricas cobradas com insistência nas provas: aboliu a separação entre ofício, aviso e memorando (unificando tudo no Padrão Ofício), eliminou o uso de "Ilustríssimo Senhor" e "Digníssimo", manteve apenas dois fechos e consolidou o uso da vírgula após o fecho.',
         secoesDoutrina: [
           {
             titulo: '1. Os Atributos da Redação Oficial (Sem Confundir com Redação Literária)',
@@ -1359,7 +1359,7 @@ export const TEORIA_NOVOS_MODULOS_COMPLETOS: ModuloDisciplinaTeoria[] = [
           'A prova discursiva costuma decidir a classificação final em PF, PRF, PCMA, PC-TO e Polícia Penal. No CEBRASPE, a nota de CONTEÚDO vale muito mais que a perfeição gramatical isolada — um texto com excelente estrutura e 100% dos tópicos atendidos supera facilmente um texto lindo que tangenciou um subitem!',
         secoesDoutrina: [
           {
-            titulo: '1. Como Funciona a Correção do CEBRASPE e de Bancas como FGV/FSADU',
+            titulo: '1. Como Funciona a Correção do CEBRASPE e de bancas como a FGV',
             conteudo:
               'Na fórmula do CEBRASPE, NPD = NC − 2 × (NE ÷ TL), onde NC é a Nota de Conteúdo (soma de apresentação + estrutura + desenvolvimento de cada tópico), NE é o número de erros gramaticais/microestruturais e TL é o total de linhas efetivamente escritas. Repare na matemática: se você escreve 30 linhas (TL = 30) e comete 6 erros, perde apenas 2×6/30 = 0,40 ponto! Mas se escreve apenas 15 linhas e comete os mesmos 6 erros, perde 0,80 ponto — o dobro! Além disso, deixar de responder um subitem de conteúdo que vale 4 ou 5 pontos custa 10× mais do que 6 erros de vírgula.',
             pontosChave: [
@@ -1416,7 +1416,7 @@ export const TEORIA_NOVOS_MODULOS_COMPLETOS: ModuloDisciplinaTeoria[] = [
             'Atender integralmente TODOS os tópicos do comando é mais decisivo do que zerar erros de vírgula.',
         },
         jurisprudenciaVinculada: [
-          'Critérios oficiais de correção discursiva — CEBRASPE (PF, PRF, PCMA, PC-TO) e FSADU',
+          'Critérios oficiais de correção discursiva — CEBRASPE (PF, PRF, PCMA, PC-TO)',
         ],
         mnemonicos: [
           {
@@ -1869,7 +1869,7 @@ export const TEORIA_NOVOS_MODULOS_COMPLETOS: ModuloDisciplinaTeoria[] = [
           ],
         },
         exemploAplicado: {
-          titulo: 'Blitz PRF/SETRAN — Veículo Que Desrespeita Ordem de Parada',
+          titulo: 'Blitz: Veículo Que Desrespeita Ordem de Parada',
           cenario:
             'Condutor acelera e fura bloqueio policial em estrada vazia, sem tentar atropelar nenhum agente ou pedestre. Um policial efetua disparos contra os pneus para imobilizar o carro.',
           analisePassoAPasso: [

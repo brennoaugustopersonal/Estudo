@@ -125,7 +125,7 @@ export const MetasSemanaisCard: React.FC = () => {
               <button
                 type="button"
                 onClick={meta.abrir}
-                className="mt-2 text-xs font-semibold text-indigo-700 hover:underline cursor-pointer"
+                className="mt-2 text-xs font-semibold text-orange-700 hover:underline cursor-pointer"
               >
                 {meta.percentual >= 100 ? 'Meta cumprida. Fazer mais' : meta.acao}
               </button>

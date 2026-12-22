@@ -79,11 +79,9 @@ export function normalizarNomeBanca(banca: string): string {
  * - Questões INÉDITAS calibradas por motor são consolidadas em cadernos temáticos por disciplina,
  *   evitando centenas de variações repetitivas no seletor.
  */
-export function obterGrupoProvaOrigem(q: Pick<Questao, 'tipo' | 'concursoOrigem' | 'disciplinaNome'>): string {
-  if (q.tipo !== 'INEDITA') {
-    return q.concursoOrigem;
-  }
-  return `Caderno Calibrado · ${q.disciplinaNome}`;
+/** Só questão oficial tem prova de origem; as de treino se agrupam por matéria. */
+export function obterGrupoProvaOrigem(q: Pick<Questao, 'tipo' | 'concursoOrigem' | 'cargoOrigem' | 'ano' | 'disciplinaNome'>): string {
+  return q.tipo === 'REAL' ? `${q.concursoOrigem} ${q.ano} · ${q.cargoOrigem}` : `Treino · ${q.disciplinaNome}`;
 }
 
 export function extrairGabaritoMapa(gabaritoTexto?: string): Record<number, string> {

@@ -135,11 +135,11 @@ export const CadernoLongoPlayer: React.FC<CadernoLongoPlayerProps> = ({ cadernoI
               <div
                 key={cad.id}
                 className={`bg-white border rounded-xl p-5 flex flex-col justify-between gap-4 ${
-                  ehDaCarreira ? 'border-indigo-400 ring-1 ring-indigo-100' : 'border-slate-200'
+                  ehDaCarreira ? 'border-orange-400 ring-1 ring-orange-100' : 'border-slate-200'
                 }`}
               >
                 <div className="space-y-2">
-                  {ehDaCarreira && <p className="text-xs font-semibold text-indigo-700">Do seu concurso</p>}
+                  {ehDaCarreira && <p className="text-xs font-semibold text-orange-700">Do seu concurso</p>}
                   <h3 className="text-sm font-bold text-slate-900 leading-snug">{cad.titulo}</h3>
                   <p className="text-xs text-slate-600 leading-relaxed">{cad.subtitulo}</p>
                   <p className="text-xs text-slate-700 tabular-nums">
@@ -380,7 +380,7 @@ export const CadernoLongoPlayer: React.FC<CadernoLongoPlayerProps> = ({ cadernoI
           {blocoVinculado && (
             <>
               <span className="text-slate-300">·</span>
-              <span className="text-indigo-700 font-semibold">{blocoVinculado.nome}</span>
+              <span className="text-orange-700 font-semibold">{blocoVinculado.nome}</span>
             </>
           )}
         </div>

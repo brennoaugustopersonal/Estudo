@@ -492,7 +492,7 @@ export const LessonView: React.FC = () => {
                       <span className="font-bold text-slate-800 block mb-1">Passo {p.ordem}: {p.perguntaChave}</span>
                       <p className="text-slate-600 text-xs">{p.acao}</p>
                     </div>
-                    <p className="text-indigo-800 text-xs mt-2 font-medium bg-indigo-50 p-1.5 rounded">
+                    <p className="text-orange-800 text-xs mt-2 font-medium bg-orange-50 p-1.5 rounded">
                       Dica: {p.dicaPratica}
                     </p>
                   </div>
@@ -558,7 +558,7 @@ export const LessonView: React.FC = () => {
           <div className="bg-white border border-slate-200 rounded-xl p-6 shadow-xs max-w-2xl mx-auto space-y-6">
             <div className="flex items-center justify-between text-sm text-slate-500">
               <span>Card {cardAtivo + 1} de {AULA_CRASE_COMPLETA.flashcards.length}</span>
-              <span className="font-semibold text-indigo-700">Recuperação Ativa</span>
+              <span className="font-semibold text-orange-700">Recuperação Ativa</span>
             </div>
 
             {/* Card Content */}
@@ -583,7 +583,7 @@ export const LessonView: React.FC = () => {
               </div>
 
               {cardVirado && (
-                <div className="mt-4 pt-2 border-t border-slate-200 flex items-center justify-between text-sm text-indigo-900 font-semibold">
+                <div className="mt-4 pt-2 border-t border-slate-200 flex items-center justify-between text-sm text-orange-900 font-semibold">
                   <span>Regra: {AULA_CRASE_COMPLETA.flashcards[cardAtivo].regraDecisao}</span>
                 </div>
               )}
@@ -648,7 +648,7 @@ export const LessonView: React.FC = () => {
                       <span className="font-semibold text-slate-800 block mb-0.5">Resposta</span>
                       <p className="text-slate-600">{item.respostaEsperada}</p>
                     </div>
-                    <div className="pt-2 border-t border-slate-100 text-indigo-900 font-medium">
+                    <div className="pt-2 border-t border-slate-100 text-orange-900 font-medium">
                       Critério Objetivo de Domínio: {item.criterioDominio}
                     </div>
                   </div>

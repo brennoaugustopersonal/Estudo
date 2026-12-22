@@ -6,7 +6,7 @@ export const TEORIA_APROFUNDAMENTO_BASICAS_TRANSITO: Record<string, ConteudoApro
       {
         titulo: '1. Essência Fonética e Sintática da Crase: Os 6 Passos Infalíveis',
         conteudo:
-          'Crase NÃO é um acento — é a contração (fusão) da preposição "a" (exigida por um verbo ou nome anterior) com o artigo definido feminino "a(s)" (ou com o "a" inicial dos pronomes demonstrativos aquele/aquela/aquilo ou relativo a qual/as quais). O acento indicador (`) chama-se acento grave. Para nunca errar na FSADU ou no CEBRASPE, execute mentalmente os 3 testes: (1) O termo regente exige preposição "a"? (quem vai, vai A algum lugar; quem obedece, obedece A alguém; quem se refere, refere-se A algo); (2) A palavra seguinte é feminina e aceita artigo definido "a"?; (3) Substitua o substantivo feminino por um masculino equivalente: se "a" virar "AO" (ou "os" virar "AOS"), EXISTE CRASE! Ex.: "Entregou o laudo à delegada" -> "Entregou o laudo AO delegado" (tem crase!). "Visitou a delegacia" -> "Visitou O quartel" (não deu "AO", não tem crase!).',
+          'Crase NÃO é um acento — é a contração (fusão) da preposição "a" (exigida por um verbo ou nome anterior) com o artigo definido feminino "a(s)" (ou com o "a" inicial dos pronomes demonstrativos aquele/aquela/aquilo ou relativo a qual/as quais). O acento indicador (`) chama-se acento grave. Para não errar, execute mentalmente os 3 testes: (1) O termo regente exige preposição "a"? (quem vai, vai A algum lugar; quem obedece, obedece A alguém; quem se refere, refere-se A algo); (2) A palavra seguinte é feminina e aceita artigo definido "a"?; (3) Substitua o substantivo feminino por um masculino equivalente: se "a" virar "AO" (ou "os" virar "AOS"), EXISTE CRASE! Ex.: "Entregou o laudo à delegada" -> "Entregou o laudo AO delegado" (tem crase!). "Visitou a delegacia" -> "Visitou O quartel" (não deu "AO", não tem crase!).',
         pontosChave: [
           'Troque por palavra masculina: A -> AO = CRASE OBRIGATÓRIA! (Ex.: Refiro-me à lei = Refiro-me AO código).',
           'Nomes geográficos (Cidades/Estados/Países): "Vou A, volto DA = crase HÁ! Vou A, volto DE = crase PRA QUÊ?" Ex.: Foi à Bahia (volto DA Bahia). Foi a Imperatriz (volto DE Imperatriz -> SEM crase! Salvo se especificada: Foi à Imperatriz do Rio Tocantins -> crase!).',
@@ -24,7 +24,7 @@ export const TEORIA_APROFUNDAMENTO_BASICAS_TRANSITO: Record<string, ConteudoApro
       {
         titulo: '3. Os 3 Casos Facultativos (Mnemônico "ATÉ A SUA MARIA") & Pronomes Demonstrativos',
         conteudo:
-          'Existem exatamente três situações em que a norma culta e o CEBRASPE/FSADU admitem o acento grave como FACULTATIVO: (1) Após a preposição ATÉ ("Seguiu a viatura até a / à avenida"); (2) Antes de pronome possessivo feminino singular ("Reportou o fato a / à sua chefia" — atenção: se o substantivo vier subentendido ou no plural sem artigo, há regras próprias; no singular expresso com artigo opcional é facultativa); (3) Antes de nome próprio feminino de pessoa ("Entregou a intimação a / à Maria"). Quanto aos pronomes demonstrativos "aquele(s), aquela(s), aquilo": ocorre crase sempre que o termo regente exigir a preposição "a"! Troque por "a este(a)/a isto": "Refiro-me àquele processo" (= Refiro-me a este processo — tem crase!).',
+          'Existem exatamente três situações em que a norma culta admite o acento grave como FACULTATIVO: (1) Após a preposição ATÉ ("Seguiu a viatura até a / à avenida"); (2) Antes de pronome possessivo feminino singular ("Reportou o fato a / à sua chefia" — atenção: se o substantivo vier subentendido ou no plural sem artigo, há regras próprias; no singular expresso com artigo opcional é facultativa); (3) Antes de nome próprio feminino de pessoa ("Entregou a intimação a / à Maria"). Quanto aos pronomes demonstrativos "aquele(s), aquela(s), aquilo": ocorre crase sempre que o termo regente exigir a preposição "a"! Troque por "a este(a)/a isto": "Refiro-me àquele processo" (= Refiro-me a este processo — tem crase!).',
         pontosChave: [
           'Casa / Terra: Sem especificação = SEM crase ("Voltou a casa cedo", "Os marinheiros desceram a terra"). Especificadas = COM crase ("Voltou à casa dos pais", "Chegou à terra natal").',
           'CEBRASPE cobra reescrita: se o enunciado diz que a retirada do acento grave mantém a correção gramatical, só será verdadeira se o caso for FACULTATIVO OU se a alteração mudar o artigo sem erro sintático (mas cuidado com alteração de sentido!).',
@@ -32,7 +32,7 @@ export const TEORIA_APROFUNDAMENTO_BASICAS_TRANSITO: Record<string, ConteudoApro
       },
     ],
     exemploAplicado: {
-      titulo: 'Resolução Guiada FSADU/CEBRASPE — Preenchimento & Reescrita de Crase',
+      titulo: 'Resolução guiada: preenchimento & Reescrita de Crase',
       cenario:
         'Analise a frase: "O agente encaminhou ___ autoridade competente o relatório referente ___ ocorrências registradas ___ 14 horas junto ___ sua seção."',
       analisePassoAPasso: [
@@ -46,7 +46,7 @@ export const TEORIA_APROFUNDAMENTO_BASICAS_TRANSITO: Record<string, ConteudoApro
     },
     jurisprudenciaVinculada: [
       'Padrão CEBRASPE: Trocar crase facultativa antes de possessivo feminino plural ("às suas normas") x singular ("à/a sua norma") — no plural "às suas", se houver "as", só mantém a correção se o artigo plural acompanhar ("a suas" = preposição pura sem artigo; "às suas" = preposição + artigo).',
-      'Padrão FSADU: Questões diretas com 4 lacunas combinando verbo no infinitivo (sem crase), masculino (sem crase), hora exata (com crase) e locução adverbial feminina (com crase).',
+      'Formato comum: questão direta com 4 lacunas combinando verbo no infinitivo (sem crase), masculino (sem crase), hora exata (com crase) e locução adverbial feminina (com crase).',
     ],
     miniQuizFixacao: [
       {
@@ -115,7 +115,7 @@ export const TEORIA_APROFUNDAMENTO_BASICAS_TRANSITO: Record<string, ConteudoApro
     },
     jurisprudenciaVinculada: [
       'Cebraspe frequentemente mistura troca semântica correta com erro sutil de "se" indeterminador vs apassivador para invalidar reescritas.',
-      'FSADU cobra lacunas diretas de concordância nominal com "anexo/em anexo", "é necessário/é necessária a" e "bastante/bastantes".',
+      'A banca cobra lacunas diretas de concordância nominal com "anexo/em anexo", "é necessário/é necessária a" e "bastante/bastantes".',
     ],
     miniQuizFixacao: [
       {
@@ -215,7 +215,7 @@ export const TEORIA_APROFUNDAMENTO_BASICAS_TRANSITO: Record<string, ConteudoApro
       {
         titulo: '1. A Fronteira Dogmática do CTB: Penalidades (Art. 256) vs Medidas Administrativas (Art. 269)',
         conteudo:
-          'Nas provas de Agente de Trânsito e Guarda Municipal, a banca testa se o candidato sabe separar o que é PENALIDADE do que é MEDIDA ADMINISTRATIVA. As Penalidades (Art. 256 CTB) possuem natureza sancionatória punitiva e são aplicadas EXCLUSIVAMENTE pela AUTORIDADE DE TRÂNSITO (dirigente do órgão executivo/rodoviário, como o diretor da SETRAN, DETRAN ou PRF), após o devido processo administrativo com direito à defesa prévia e recurso. Já as Medidas Administrativas (Art. 269 CTB) possuem natureza acautelatória/preventiva imediata para fazer cessar o risco viário ou preservar a fiscalização e são adotadas DIRETAMENTE NA VIA PELO AGENTE DE TRÂNSITO no instante da abordagem — sem substituir e sem depender da imposição posterior da multa!',
+          'A banca testa se o candidato sabe separar o que é PENALIDADE do que é MEDIDA ADMINISTRATIVA. As Penalidades (Art. 256 CTB) possuem natureza sancionatória punitiva e são aplicadas EXCLUSIVAMENTE pela AUTORIDADE DE TRÂNSITO (dirigente do órgão executivo ou rodoviário: DETRAN, PRF ou órgão municipal), após o devido processo administrativo com direito à defesa prévia e recurso. Já as Medidas Administrativas (Art. 269 CTB) possuem natureza acautelatória/preventiva imediata para fazer cessar o risco viário ou preservar a fiscalização e são adotadas DIRETAMENTE NA VIA PELO AGENTE DE TRÂNSITO no instante da abordagem — sem substituir e sem depender da imposição posterior da multa!',
         pontosChave: [
           'Rol Taxativo das 5 Penalidades vigentes (Art. 256 CTB): I – Advertência por escrito; II – Multa; III – Suspensão do direito de dirigir; IV – Cassação da CNH; V – Cassação da PPD; VI – Frequência obrigatória em curso de reciclagem. (Apreensão do veículo foi REVOGADA pela Lei 13.281/2016!).',
           'Mnemônico das Medidas Administrativas: quase todas começam pela letra "R" (Retenção do veículo, Remoção do veículo, Recolhimento da CNH/PPD/ACC, Recolhimento do CRV/CRLV, Realização de teste de alcoolemia, Recolhimento de animais, Realização de exames de aptidão). Exceções de "R": Transbordo do excesso de carga (começa com T, é Medida Adm!) e Advertência/Multa/Reciclagem (Reciclagem começa com R mas é PENALIDADE!).',
@@ -241,13 +241,13 @@ export const TEORIA_APROFUNDAMENTO_BASICAS_TRANSITO: Record<string, ConteudoApro
       },
     ],
     exemploAplicado: {
-      titulo: 'Caso Prático FSADU/SETRAN — Blitz na Avenida Bernardo Sayão',
+      titulo: 'Caso prático: motociclista sem capacete na blitz',
       cenario:
-        'Durante fiscalização em Imperatriz, o Agente da SETRAN aborda motociclista conduzindo sem capacete (Art. 244, I CTB — infração gravíssima com multa, suspensão do direito de dirigir, retenção do veículo e recolhimento da CNH). O condutor traz o capacete no braço e o coloca imediatamente.',
+        'Durante uma fiscalização, o agente de trânsito aborda motociclista conduzindo sem capacete (Art. 244, I CTB — infração gravíssima com multa, suspensão do direito de dirigir, retenção do veículo e recolhimento da CNH). O condutor traz o capacete no braço e o coloca imediatamente.',
       analisePassoAPasso: [
         '1º — Conduta do agente no ato: lavrar o Auto de Infração de Trânsito (AIT) pela infração do Art. 244, I.',
         '2º — O agente NÃO aplica a multa nem suspende a CNH na rua: ele recolhe o documento de habilitação (medida administrativa) e aplica a retenção do veículo até sanar (colocação imediata do capacete).',
-        '3º — Quem aplicará as penalidades de multa e suspensão do direito de dirigir? Exclusivamente as autoridades competentes (SETRAN/DETRAN) após notificação e prazo de defesa.',
+        '3º — Quem aplicará as penalidades de multa e suspensão do direito de dirigir? Exclusivamente as autoridades competentes (órgão autuador e DETRAN) após notificação e prazo de defesa.',
       ],
       conclusaoBanca:
         'Retenção e recolhimento da CNH são Medidas Administrativas do agente; Multa e Suspensão são Penalidades privativas da Autoridade de Trânsito.',

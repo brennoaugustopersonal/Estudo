@@ -32,7 +32,7 @@ const CabecalhoLei: React.FC<{ lei: LeiDoAcervo }> = ({ lei }) => {
                 href={FONTE_LEIS + lei.integral.fonte}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1 text-indigo-700 hover:underline"
+                className="inline-flex items-center gap-1 text-orange-700 hover:underline"
               >
                 conferir na Câmara <ExternalLink className="w-3 h-3" />
               </a>
@@ -149,7 +149,7 @@ const BuscaNoEdital: React.FC<{ leis: LeiDoAcervo[]; onAbrir: (leiId: string, ar
                         setTermo('');
                         onAbrir(lei.id, n);
                       }}
-                      className="px-2.5 py-1.5 text-xs font-medium text-indigo-700 bg-indigo-50 border border-indigo-200 rounded-md hover:bg-indigo-100 cursor-pointer"
+                      className="px-2.5 py-1.5 text-xs font-medium text-orange-700 bg-orange-50 border border-orange-200 rounded-md hover:bg-orange-100 cursor-pointer"
                     >
                       {n === 'Anexo I' ? n : `art. ${n}`}
                     </button>

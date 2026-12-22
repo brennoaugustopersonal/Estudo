@@ -5,21 +5,21 @@ export const TEORIA_EXPANSAO_PARTE_2: Record<string, TopicoTeoriaItem[]> = {
     {
       id: 'snt-competencias-municipais-art24',
       titulo: 'Sistema Nacional de Trânsito (SNT) e Competências Municipais (Art. 24 CTB)',
-      subtitulo: 'Órgãos Normativos vs Executivos, Competências da SETRAN e Alterações da Lei 14.599/2023',
+      subtitulo: 'Órgãos Normativos vs Executivos, Competências do Município e Alterações da Lei 14.599/2023',
       artigosOuFundamentos: [
         'Órgãos Normativos e Consultivos: CONTRAN (federal, coordenador máximo), CETRAN (estadual) e CONTRANDIFE (DF)',
-        'Órgãos Executivos de Trânsito: SENATRAN (federal), DETRAN (estadual/DF) e órgãos municipais integrados ao SNT (ex.: SETRAN-Imperatriz)',
+        'Órgãos Executivos de Trânsito: SENATRAN (federal), DETRAN (estadual/DF) e órgãos municipais integrados ao SNT',
         'Art. 24 CTB (Competência Municipal): planejar, projetar, regulamentar e operar o trânsito de veículos, pedestres e animais; implantar sinalização; fiscalizar infrações de circulação, estacionamento e parada, além de excesso de peso/dimensões/lotação',
         'Lei 14.599/2023: ampliou e redefiniu competências fiscalizatórias compartilhadas entre Estados e Municípios (inclusive fiscalização de licenciamento, equipamentos obrigatórios e habilitação quando conveniados/previstos no Art. 24)',
       ],
       resumoDoutrinario:
-        'Para Agente de Trânsito da SETRAN-Imperatriz, o Art. 24 do CTB é obrigatório. O município integrado ao SNT tem competência originária sobre circulação, estacionamento e parada nas vias urbanas municipais, além de arrecadar os valores das multas aplicadas (Art. 320: receita vinculada exclusivamente a sinalização, engenharia de tráfego/campo, policiamento, fiscalização, renovação de frota circulante e educação de trânsito, com 5% destinados ao FUNSET).',
+        'O Art. 24 do CTB é a base de toda prova de agente municipal e aparece em PRF e DETRAN para separar competências. O município integrado ao SNT tem competência originária sobre circulação, estacionamento e parada nas vias urbanas municipais, além de arrecadar os valores das multas aplicadas (Art. 320: receita vinculada exclusivamente a sinalização, engenharia de tráfego/campo, policiamento, fiscalização, renovação de frota circulante e educação de trânsito, com 5% destinados ao FUNSET).',
       tabelaComparativa: {
         titulo: 'Divisão Funcional dos Órgãos do SNT',
-        colunas: ['Tipo de Órgão', 'Esfera Federal', 'Esfera Estadual', 'Esfera Municipal (Imperatriz)'],
+        colunas: ['Tipo de Órgão', 'Esfera Federal', 'Esfera Estadual', 'Esfera Municipal'],
         linhas: [
           ['Normativo/Consultivo', 'CONTRAN', 'CETRAN / CONTRANDIFE', 'Não existe órgão normativo próprio'],
-          ['Executivo de Trânsito', 'SENATRAN', 'DETRAN', 'SETRAN-ITZ (Órgão Municipal)'],
+          ['Executivo de Trânsito', 'SENATRAN', 'DETRAN', 'Órgão municipal de trânsito'],
           ['Executivo Rodoviário', 'DNIT', 'DER / SINFRA', 'Órgão Rodoviário Municipal (se houver)'],
           ['Julgador de Recursos (1ª inst.)', 'JARI Federal', 'JARI Estadual', 'JARI Municipal (2ª inst.: CETRAN)'],
         ],
@@ -40,7 +40,7 @@ export const TEORIA_EXPANSAO_PARTE_2: Record<string, TopicoTeoriaItem[]> = {
         'Art. 40 (Lei 14.071/20): Farol baixo aceso durante o dia em rodovias de PISTA SIMPLES situadas fora dos perímetros urbanos para veículos sem DRL (luz de rodagem diurna)',
       ],
       resumoDoutrinario:
-        'A FSADU e o CEBRASPE exploram detalhadamente as regras de preferência e os limites de velocidade na ausência de placas. Lembre-se da regra da ultrapassagem (Art. 29, IX): faz-se pela ESQUERDA, salvo quando o veículo a ser ultrapassado estiver sinalizando o propósito de entrar à esquerda. Em relação aos ciclistas, o condutor deve guardar distância lateral mínima de 1,50m ao passar ou ultrapassar bicicleta (Art. 201 CTB — infração média).',
+        'As bancas exploram em detalhe as regras de preferência e os limites de velocidade na ausência de placas. Lembre-se da regra da ultrapassagem (Art. 29, IX): faz-se pela ESQUERDA, salvo quando o veículo a ser ultrapassado estiver sinalizando o propósito de entrar à esquerda. Em relação aos ciclistas, o condutor deve guardar distância lateral mínima de 1,50m ao passar ou ultrapassar bicicleta (Art. 201 CTB — infração média).',
       tabelaComparativa: {
         titulo: 'Classificação das Vias e Velocidades Máximas sem Placa (Art. 61 CTB)',
         colunas: ['Tipo de Via', 'Característica Principal', 'Máxima', 'Mínima (Art. 62)'],
@@ -202,7 +202,7 @@ export const TEORIA_EXPANSAO_PARTE_2: Record<string, TopicoTeoriaItem[]> = {
         'Equivalência de Diagramas: "Todo A é B" significa que o círculo A está CONTIDO dentro do círculo B (mas NÃO significa que "Todo B é A"!)',
       ],
       resumoDoutrinario:
-        'Questões de diagramas lógicos e negação de quantificadores são frequentes em RLM na CEBRASPE e na FSADU. Use o mnemônico PEA (Pelo menos um, Existe, Algum): para negar um quantificador UNIVERSAL (Todo/Nenhum), troque por um EXISTENCIAL (PEA) e inverta o verbo (se era afirmativo, nega; se era "Nenhum", afirma).',
+        'Questões de diagramas lógicos e negação de quantificadores são frequentes em RLM. Use o mnemônico PEA (Pelo menos um, Existe, Algum): para negar um quantificador UNIVERSAL (Todo/Nenhum), troque por um EXISTENCIAL (PEA) e inverta o verbo (se era afirmativo, nega; se era "Nenhum", afirma).',
       mnemonicos: [
         {
           sigla: 'PEA + Inverte',
@@ -225,7 +225,7 @@ export const TEORIA_EXPANSAO_PARTE_2: Record<string, TopicoTeoriaItem[]> = {
         'Probabilidade Clássica: P(E) = Casos Favoráveis / Casos Possíveis; eventos independentes multiplicam-se (E = ×); eventos mutuamente exclusivos somam-se (OU = +)',
       ],
       resumoDoutrinario:
-        'Na FSADU (GMI e SETRAN), matemática aplicada envolve problemas rápidos de porcentagem em multas/efetivo, regra de três inversamente proporcional (equipes vs tempo de operação) e contagem de escalas de plantão (combinação). Sempre verifique primeiro se a ordem altera o resultado antes de escolher entre Arranjo e Combinação.',
+        'Em prova policial e de trânsito, matemática aplicada envolve problemas rápidos de porcentagem em multas/efetivo, regra de três inversamente proporcional (equipes vs tempo de operação) e contagem de escalas de plantão (combinação). Sempre verifique primeiro se a ordem altera o resultado antes de escolher entre Arranjo e Combinação.',
       armadilhaBanca:
         'Somar dois aumentos de 10% como 20% (na verdade 1,10 × 1,10 = 1,21 -> 21%) ou esquecer de inverter a fração quando o número de agentes aumenta e o tempo da tarefa diminui.',
       questoesRelacionadasIds: ['exp-rlm-02', 'exp-rlm-03'],
@@ -245,7 +245,7 @@ export const TEORIA_EXPANSAO_PARTE_2: Record<string, TopicoTeoriaItem[]> = {
         'Computação em Nuvem: IaaS (infraestrutura/servidores), PaaS (plataforma de desenvolvimento) e SaaS (software pronto como Gmail, Google Docs, Microsoft 365)',
       ],
       resumoDoutrinario:
-        'Protocolos de rede e navegação segura estão presentes tanto na PCMA (CEBRASPE) quanto em Imperatriz (FSADU). Um clássico de prova sobre navegação anônima/privada: ela NÃO deixa você invisível para o provedor de internet, para a rede do trabalho ou para os sites visitados — ela apenas evita salvar histórico, cookies e cache localmente no computador após fechar a janela.',
+        'Protocolos de rede e navegação segura aparecem em quase todo edital policial. Um clássico de prova sobre navegação anônima/privada: ela NÃO deixa você invisível para o provedor de internet, para a rede do trabalho ou para os sites visitados — ela apenas evita salvar histórico, cookies e cache localmente no computador após fechar a janela.',
       armadilhaBanca:
         'Afirmar que o modo anônimo do navegador oculta seu endereço IP ou impede que o administrador da rede veja os sites acessados (ERRADO — para criptografar o tráfego na rede usa-se VPN/HTTPS).',
       questoesRelacionadasIds: ['exp-info-01'],
@@ -261,7 +261,7 @@ export const TEORIA_EXPANSAO_PARTE_2: Record<string, TopicoTeoriaItem[]> = {
         'Tipos de Backup: Completo (copia tudo e limpa atributo de arquivamento), Incremental (copia só o alterado desde o ÚLTIMO backup qualquer — mais rápido para gravar, restauração mais lenta) e Diferencial (copia tudo desde o último COMPLETO)',
       ],
       resumoDoutrinario:
-        'Na FSADU, questões práticas de fórmulas de Excel/Calc (principalmente a diferença entre `: ` intervalo e `;` união, além da função `SE` e `MÉDIA`) e atalhos do Word/Writer caem com altíssima frequência. Lembre-se que no LibreOffice Writer (muito usado em órgãos públicos), "Salvar" é Ctrl+S e "Negrito" é Ctrl+B (ou Ctrl+N no Word em português).',
+        'Questões práticas de fórmulas de Excel/Calc (principalmente a diferença entre `: ` intervalo e `;` união, além da função `SE` e `MÉDIA`) e atalhos do Word/Writer caem com altíssima frequência. Lembre-se que no LibreOffice Writer (muito usado em órgãos públicos), "Salvar" é Ctrl+S e "Negrito" é Ctrl+B (ou Ctrl+N no Word em português).',
       armadilhaBanca:
         'Confundir `=SOMA(A1:A3)` (soma A1, A2 e A3) com `=SOMA(A1;A3)` (soma APENAS A1 e A3) ou inverter Incremental com Diferencial.',
       questoesRelacionadasIds: ['exp-info-02'],

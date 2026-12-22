@@ -26,7 +26,7 @@ export const TEORIA_APROFUNDAMENTO_ADM: Record<string, ConteudoAprofundadoTopico
       },
     ],
     exemploAplicado: {
-      titulo: 'Casos Clássicos — Foro da SEM Federal e Criação de Autarquia (CEBRASPE / FSADU)',
+      titulo: 'Casos Clássicos — Foro da SEM Federal e Criação de Autarquia',
       cenario:
         'A União cria, por decreto presidencial autônomo, uma autarquia federal de pesquisa e é demandada judicialmente junto a uma Sociedade de Economia Mista federal por acidente de trabalho.',
       analisePassoAPasso: [

@@ -28,7 +28,7 @@ const NOTAS: { nota: AvaliacaoCard; rotulo: string; classe: string }[] = [
   { nota: 'ERREI', rotulo: 'Errei', classe: 'bg-rose-50 hover:bg-rose-100 border-rose-200 text-rose-800' },
   { nota: 'DIFICIL', rotulo: 'Difícil', classe: 'bg-amber-50 hover:bg-amber-100 border-amber-200 text-amber-800' },
   { nota: 'BOM', rotulo: 'Bom', classe: 'bg-emerald-50 hover:bg-emerald-100 border-emerald-200 text-emerald-800' },
-  { nota: 'FACIL', rotulo: 'Fácil', classe: 'bg-indigo-50 hover:bg-indigo-100 border-indigo-200 text-indigo-800' },
+  { nota: 'FACIL', rotulo: 'Fácil', classe: 'bg-slate-50 hover:bg-slate-100 border-slate-300 text-slate-800' },
 ];
 
 type Modo = 'HOJE' | 'DIFICEIS' | 'TODOS';

@@ -231,20 +231,20 @@ export function calcularResumoSemanal(params: {
   const deltaTaxaAcerto = qAtual > 0 && qAnt > 0 ? taxaAcertoSemana - taxaAcertoAnterior : null;
   const tempoMedioSegundos = qAtual > 0 ? Math.round(tAtual / qAtual) : 0;
 
-  let focoSugerido = 'Resolva seu primeiro bloco de questões para calibrar sua semana.';
+  let focoSugerido = 'Resolva o primeiro bloco de questões da semana.';
   let acaoSugerida: ResumoSemanalAutomatico['acaoSugerida'] = 'questoes';
 
   if (params.revisoesPendentes >= 5) {
-    focoSugerido = `Você tem ${params.revisoesPendentes} revisões vencidas — priorize zerar a fila SM-2 antes de avançar.`;
+    focoSugerido = `Você tem ${params.revisoesPendentes} revisões vencidas. Faça essas antes de avançar.`;
     acaoSugerida = 'revisao';
   } else if (qAtual >= 20 && taxaAcertoSemana >= 75) {
-    focoSugerido = 'Excelente consistência semanal. Faça um simulado completo para testar tempo e resistência de prova.';
+    focoSugerido = 'Você acertou 75% ou mais. Faça um simulado completo para treinar tempo e resistência.';
     acaoSugerida = 'simulado';
   } else if (qAtual > 0 && taxaAcertoSemana < 65) {
-    focoSugerido = 'Reforce os erros recentes e revise a teoria dos temas com menor acerto antes de acelerar o volume.';
+    focoSugerido = 'Refaça os erros recentes e releia a teoria dos temas com menor acerto.';
     acaoSugerida = 'revisao';
   } else if (qAtual > 0) {
-    focoSugerido = 'Mantenha o ritmo diário de questões comentadas e revise os itens agendados no vencimento.';
+    focoSugerido = 'Mantenha o ritmo diário de questões e faça as revisões na data.';
     acaoSugerida = 'questoes';
   }
 

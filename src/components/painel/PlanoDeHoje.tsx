@@ -48,7 +48,7 @@ export const PlanoDeHoje: React.FC = () => {
       <button
         type="button"
         onClick={() => setAbaAtiva('cronograma')}
-        className="mt-2 text-xs font-semibold text-indigo-700 hover:underline cursor-pointer"
+        className="mt-2 text-xs font-semibold text-orange-700 hover:underline cursor-pointer"
       >
         {estadoCronograma.config.dataProvaAlvo
           ? 'Ver a semana e ajustar a carga horária'

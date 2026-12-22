@@ -329,7 +329,7 @@ export const TEORIA_APROFUNDAMENTO_BASICAS_LOTE: Record<string, ConteudoAprofund
       },
     ],
     exemploAplicado: {
-      titulo: 'Análise CEBRASPE / FSADU — Deslocamento de Preposição e Cujo',
+      titulo: 'Análise guiada: deslocamento de Preposição e Cujo',
       cenario:
         'Julgue a correção: "O relatório cujo o teor assistimos ontem refere-se ao local aonde ocorreu o acidente."',
       analisePassoAPasso: [
@@ -488,7 +488,7 @@ export const TEORIA_APROFUNDAMENTO_BASICAS_LOTE: Record<string, ConteudoAprofund
       },
     ],
     exemploAplicado: {
-      titulo: 'Bateria FSADU/CEBRASPE — Acentuação Pós-Acordo e Próclise',
+      titulo: 'Bateria: acentuação Pós-Acordo e Próclise',
       cenario:
         'Verifique os desvios em: "Não realizar-se-á a assembleia heróica porque os ítens não mantêm-se válidos."',
       analisePassoAPasso: [
@@ -579,7 +579,7 @@ export const TEORIA_APROFUNDAMENTO_BASICAS_LOTE: Record<string, ConteudoAprofund
       conclusaoBanca: 'Item I certo (Partícula Apassivadora); Item II errado (IIS impõe singular invariável).',
     },
     jurisprudenciaVinculada: [
-      'CEBRASPE / FSADU / FGV: Concordância da partícula "se" e conversão de voz ativa em passiva analítica são cobranças recorrentes: identifique antes a transitividade do verbo.',
+      'Concordância da partícula "se" e conversão de voz ativa em passiva analítica são cobranças recorrentes: identifique antes a transitividade do verbo.',
     ],
     mnemonicos: [
       {
@@ -631,7 +631,7 @@ export const TEORIA_APROFUNDAMENTO_BASICAS_LOTE: Record<string, ConteudoAprofund
       {
         titulo: '1. Conjunções Coordenativas e Subordinativas: Valores Semânticos Decisivos',
         conteudo:
-          'CEBRASPE, FGV e FSADU costumam pedir a troca de conectivos preservando sentido e correção. Domine os blocos: (a) ADVERSIDADE / OPOSIÇÃO: mas, porém, contudo, todavia, entretanto, no entanto (coordenativas; sempre após a 1ª oração — "mas" nunca vai entre vírgulas após o verbo!). (b) CONCESSÃO (subordinada que admite obstáculo vencido): embora, ainda que, mesmo que, conquanto, apesar de, malgrado, posto que (atenção: no padrão culto e CEBRASPE, "posto que" = embora [concessiva], NUNCA causa!; exigem verbo no SUBJUNTIVO!). (c) CAUSA (motivo anterior): porque, pois (antes do verbo), visto que, já que, uma vez que, porquanto, como (anteposto). (d) CONSEQUÊNCIA (resultado): tão/tanto/tamanho... que, de modo que, de sorte que. (e) CONCLUSÃO: logo, portanto, por isso, assim, pois (depois do verbo, entre vírgulas!). (f) FINALIDADE: a fim de que, para que. (g) PROPORÇÃO: à medida que, à proporção que (ambas COM crase!), quanto mais... mais.',
+          'As bancas costumam pedir a troca de conectivos preservando sentido e correção. Domine os blocos: (a) ADVERSIDADE / OPOSIÇÃO: mas, porém, contudo, todavia, entretanto, no entanto (coordenativas; sempre após a 1ª oração — "mas" nunca vai entre vírgulas após o verbo!). (b) CONCESSÃO (subordinada que admite obstáculo vencido): embora, ainda que, mesmo que, conquanto, apesar de, malgrado, posto que (atenção: no padrão culto e CEBRASPE, "posto que" = embora [concessiva], NUNCA causa!; exigem verbo no SUBJUNTIVO!). (c) CAUSA (motivo anterior): porque, pois (antes do verbo), visto que, já que, uma vez que, porquanto, como (anteposto). (d) CONSEQUÊNCIA (resultado): tão/tanto/tamanho... que, de modo que, de sorte que. (e) CONCLUSÃO: logo, portanto, por isso, assim, pois (depois do verbo, entre vírgulas!). (f) FINALIDADE: a fim de que, para que. (g) PROPORÇÃO: à medida que, à proporção que (ambas COM crase!), quanto mais... mais.',
         pontosChave: [
           'NUNCA misture Concessão ("embora/conquanto") com Causa ("já que/visto que"): elas têm sentidos opostos!',
           '"À medida que" = proporção (COM crase); "na medida em que" = causa (= já que, SEM crase!).',
@@ -890,7 +890,7 @@ export const TEORIA_APROFUNDAMENTO_BASICAS_LOTE: Record<string, ConteudoAprofund
       conclusaoBanca: 'P é necessariamente Falsa (Modus Tollens: P → Q e ~Q concluem ~P).',
     },
     jurisprudenciaVinculada: [
-      'Padrão CEBRASPE (PF/PRF/PCMA) & FSADU: Identificação de proposições lógicas, contagem 2ⁿ de linhas e tradução de condição suficiente/necessária.',
+      'O que mais aparece: identificação de proposições lógicas, contagem 2ⁿ de linhas e tradução de condição suficiente/necessária.',
     ],
     mnemonicos: [
       {
@@ -966,7 +966,7 @@ export const TEORIA_APROFUNDAMENTO_BASICAS_LOTE: Record<string, ConteudoAprofund
       conclusaoBanca: '25 estudam ambas e 25 estudam exclusivamente Penal (e 20 estudam exclusivamente CTB).',
     },
     jurisprudenciaVinculada: [
-      'CEBRASPE / FSADU / IBFC: Negação de "Todo" e contagem de interseção de 2 ou 3 conjuntos são as duas questões estatisticamente mais frequentes de RLM.',
+      'Negação de "Todo" e contagem de interseção de 2 ou 3 conjuntos aparecem com muita frequência em RLM.',
     ],
     mnemonicos: [
       {
@@ -1042,7 +1042,7 @@ export const TEORIA_APROFUNDAMENTO_BASICAS_LOTE: Record<string, ConteudoAprofund
       conclusaoBanca: 'Existem exatamente 90 formas de compor a equipe mista.',
     },
     jurisprudenciaVinculada: [
-      'CEBRASPE / FSADU / VUNESP: Formação de equipes mistas (Combinação × Combinação) e descontos sucessivos são os problemas quantitativos nº 1.',
+      'Formação de equipes mistas (Combinação × Combinação) e descontos sucessivos são problemas clássicos de prova.',
     ],
     mnemonicos: [
       {

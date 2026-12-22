@@ -334,7 +334,7 @@ export const TEORIA_APROFUNDAMENTO_COMPLEMENTAR: Record<string, ConteudoAprofund
       {
         titulo: '1. Leis de De Morgan e Negações das Proposições Compostas',
         conteudo:
-          'As bancas FSADU, CEBRASPE, FGV e IBFC adoram transformar frases longas em estruturas lógicas para cobrar negação e equivalência. Domine a tabela fixa: (1) Negação de Conjunção ~(P ∧ Q) ≡ ~P ∨ ~Q ("nega tudo e troca E por OU"); (2) Negação de Disjunção Inclusiva ~(P ∨ Q) ≡ ~P ∧ ~Q ("nega tudo e troca OU por E"); (3) Negação da Condicional ~(P → Q) ≡ P ∧ ~Q (Regra do MANÉ: MAntém a primeira E NEga a segunda — jamais use "se... então" na negação da condicional!); (4) Negação de Bicondicional ~(P ↔ Q) ≡ P ⊻ Q (ou "não P se e somente se Q").',
+          'As bancas gostam de transformar frases longas em estruturas lógicas para cobrar negação e equivalência. Domine a tabela fixa: (1) Negação de Conjunção ~(P ∧ Q) ≡ ~P ∨ ~Q ("nega tudo e troca E por OU"); (2) Negação de Disjunção Inclusiva ~(P ∨ Q) ≡ ~P ∧ ~Q ("nega tudo e troca OU por E"); (3) Negação da Condicional ~(P → Q) ≡ P ∧ ~Q (Regra do MANÉ: MAntém a primeira E NEga a segunda — jamais use "se... então" na negação da condicional!); (4) Negação de Bicondicional ~(P ↔ Q) ≡ P ⊻ Q (ou "não P se e somente se Q").',
         pontosChave: [
           'Negação do "Todo A é B": NÃO é "Nenhum A é B"! A negação correta usa o quantificador existencial: "Algum A não é B" (ou "Pelo menos um A não é B" / "Existe A que não é B").',
           'Negação do "Algum A é B": "Nenhum A é B" (ou "Todo A não é B").',
@@ -351,7 +351,7 @@ export const TEORIA_APROFUNDAMENTO_COMPLEMENTAR: Record<string, ConteudoAprofund
       },
     ],
     exemploAplicado: {
-      titulo: 'Resolução FSADU/CEBRASPE — Negação e Equivalência Combinadas',
+      titulo: 'Resolução guiada: negação e Equivalência Combinadas',
       cenario:
         'Considere a frase: "Se o agente patrulhou a avenida, então a ocorrência diminuiu e a multa foi anulada." Pede-se: (A) a negação lógica e (B) a equivalência contrapositiva.',
       analisePassoAPasso: [
@@ -363,7 +363,7 @@ export const TEORIA_APROFUNDAMENTO_COMPLEMENTAR: Record<string, ConteudoAprofund
         'Aplicar MANÉ no conectivo principal e De Morgan na proposição composta interna evita o erro clássico de trocar o "e" sem negar ou manter o "se... então" na negação.',
     },
     jurisprudenciaVinculada: [
-      'Padrão FSADU: Cobra repetidamente negação de quantificadores ("Todo servidor...") e transformação de "A ou B" em condicional.',
+      'O que mais aparece: negação de quantificadores ("Todo servidor...") e transformação de "A ou B" em condicional.',
       'Padrão CEBRASPE: Usa paráfrases com "condição necessária", "condição suficiente" e "desde que".',
     ],
     miniQuizFixacao: [
@@ -427,7 +427,7 @@ export const TEORIA_APROFUNDAMENTO_COMPLEMENTAR: Record<string, ConteudoAprofund
         'Assinatura usa chave privada do remetente; confidencialidade assimétrica usa chave pública do destinatário.',
     },
     jurisprudenciaVinculada: [
-      'CERT.br (Cartilha de Segurança para Internet): Fonte oficial adotada literalmente por CEBRASPE, FGV, VUNESP e FSADU em provas policiais.',
+      'CERT.br (Cartilha de Segurança para Internet): Boa referência para os conceitos de malware e golpes cobrados em prova.',
     ],
     miniQuizFixacao: [
       {

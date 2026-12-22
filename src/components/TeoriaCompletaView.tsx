@@ -190,7 +190,7 @@ export const TeoriaCompletaView: React.FC = () => {
         <button
           type="button"
           onClick={() => setAbaAtiva('edital')}
-          className="min-h-9 text-sm font-semibold text-indigo-700 hover:underline self-start sm:self-auto cursor-pointer"
+          className="min-h-9 text-sm font-semibold text-orange-700 hover:underline self-start sm:self-auto cursor-pointer"
         >
           Voltar ao edital
         </button>
@@ -395,13 +395,13 @@ export const TeoriaCompletaView: React.FC = () => {
                 <ol className="mt-1">
                   {aula.secoesDoutrina.map((secao, i) => (
                     <li key={secao.titulo}>
-                      <a href={`#secao-aula-${i}`} className="block py-1.5 text-indigo-700 hover:underline">
+                      <a href={`#secao-aula-${i}`} className="block py-1.5 text-orange-700 hover:underline">
                         {i + 1}. {secao.titulo}
                       </a>
                     </li>
                   ))}
-                  <li><a href="#pegadinhas-aula" className="block py-1.5 text-indigo-700 hover:underline">Pegadinhas</a></li>
-                  <li><a href="#exercicio-aula" className="block py-1.5 text-indigo-700 hover:underline">Exercícios</a></li>
+                  <li><a href="#pegadinhas-aula" className="block py-1.5 text-orange-700 hover:underline">Pegadinhas</a></li>
+                  <li><a href="#exercicio-aula" className="block py-1.5 text-orange-700 hover:underline">Exercícios</a></li>
                 </ol>
               </details>
             )}

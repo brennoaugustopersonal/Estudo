@@ -43,7 +43,7 @@ export const AcoesArtigo: React.FC<Props & { anotando: boolean; onAnotar: () => 
         title="Anotar"
         className={`p-2 rounded-lg border transition-colors cursor-pointer ${
           temNota
-            ? 'bg-indigo-50 border-indigo-200 text-indigo-700'
+            ? 'bg-orange-50 border-orange-200 text-orange-700'
             : 'bg-white border-slate-200 text-slate-500 hover:text-slate-800'
         }`}
       >
@@ -120,7 +120,7 @@ export const NotaArtigo: React.FC<Props & { anotando: boolean; onAnotar: (aberto
           <button
             type="button"
             onClick={() => onAnotar(true)}
-            className="text-xs py-1 text-indigo-700 hover:underline font-medium cursor-pointer shrink-0"
+            className="text-xs py-1 text-orange-700 hover:underline font-medium cursor-pointer shrink-0"
           >
             Editar
           </button>
