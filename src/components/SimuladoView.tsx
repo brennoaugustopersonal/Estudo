@@ -20,6 +20,8 @@ import { AlternativasCorrigidas, EnunciadoQuestao, ProcedenciaQuestao } from './
 import { QuestionExplanation } from './QuestionExplanation';
 import { RecortadorProvaPanel } from './RecortadorProvaPanel';
 import { CadernoLongoPlayer } from './CadernoLongoPlayer';
+import { BarraProvaMovel } from './BarraProvaMovel';
+import { useTopoDaQuestao } from '../hooks/useTopoDaQuestao';
 import type { Concurso, Questao } from '../types';
 import {
   Clock,
@@ -582,6 +584,16 @@ export const SimuladoView: React.FC = () => {
   const segundos = tempoRestanteSegundos % 60;
   const questaoAtiva = questoesEmExecucao[indiceAtual];
   const totalQuestoes = questoesEmExecucao.length;
+  const cartaoQuestaoRef = useTopoDaQuestao<HTMLDivElement>(questaoAtiva?.id);
+  const cartaoRespostasRef = useRef<HTMLDivElement>(null);
+
+  // Entrar na prova, entregar ou sair troca a tela inteira: recomeça do topo.
+  const etapa = finalizado ? 'RESULTADO' : simuladoIniciado ? 'PROVA' : 'INICIO';
+  const etapaAnterior = useRef(etapa);
+  useEffect(() => {
+    if (etapaAnterior.current !== etapa) window.scrollTo({ top: 0 });
+    etapaAnterior.current = etapa;
+  }, [etapa]);
   const totalRespondidas = Object.keys(respostas).length;
   const totalEmBranco = totalQuestoes - totalRespondidas;
   const totalMarcadas = marcadasRevisao.length;
@@ -1294,9 +1306,21 @@ export const SimuladoView: React.FC = () => {
         </div>
       ) : !finalizado && questaoAtiva ? (
         /* SALA DE PROVA / SIMULADO INTERATIVO EM ANDAMENTO */
+        <>
+        <BarraProvaMovel
+          segundosRestantes={tempoRestanteSegundos}
+          respondidas={totalRespondidas}
+          total={totalQuestoes}
+          cartao={cartaoRespostasRef}
+          emPausa={emPausa}
+          onAlternarPausa={() => setEmPausa((p) => !p)}
+        />
         <div className="grid grid-cols-1 lg:grid-cols-4 gap-6">
           {/* Coluna da Questão Principal (75%) */}
-          <div className="lg:col-span-3 bg-white border border-slate-200 rounded-xl p-4 sm:p-6 shadow-xs space-y-6">
+          <div
+            ref={cartaoQuestaoRef}
+            className="lg:col-span-3 bg-white border border-slate-200 rounded-xl p-4 sm:p-6 shadow-xs space-y-6 scroll-mt-36 lg:scroll-mt-20"
+          >
             <ProcedenciaQuestao questao={questaoAtiva} />
 
             {/* Barra de Status do Item */}
@@ -1342,7 +1366,7 @@ export const SimuladoView: React.FC = () => {
               </div>
             </div>
 
-            <EnunciadoQuestao key={questaoAtiva.id} questao={questaoAtiva} />
+            <EnunciadoQuestao questao={questaoAtiva} />
 
             {/* Alternativas com ferramenta de Riscar / Tachar Distratores */}
             <div className="space-y-2.5">
@@ -1447,8 +1471,8 @@ export const SimuladoView: React.FC = () => {
           </div>
 
           {/* Coluna Lateral: Cronômetro & Cartão de Respostas Digital (25%) */}
-          <div className="space-y-4">
-            <div className="bg-white border border-slate-200 rounded-xl p-4 shadow-xs text-center space-y-2">
+          <div className="space-y-4 lg:sticky lg:top-20 lg:self-start">
+            <div className="hidden lg:block bg-white border border-slate-200 rounded-xl p-4 shadow-xs text-center space-y-2">
               <div className="flex items-center justify-between text-xs text-slate-500">
                 <span className="flex items-center gap-1">
                   <Clock className="w-3.5 h-3.5" /> Tempo restante
@@ -1496,7 +1520,10 @@ export const SimuladoView: React.FC = () => {
                     : resumoCartao.itens;
 
               return (
-                <div className="bg-white dark:bg-[#0b0b0f] border border-slate-200 dark:border-[#1b1b22] rounded-xl p-4 shadow-xs space-y-3">
+                <div
+                  ref={cartaoRespostasRef}
+                  className="bg-white dark:bg-[#0b0b0f] border border-slate-200 dark:border-[#1b1b22] rounded-xl p-4 shadow-xs space-y-3 scroll-mt-36"
+                >
                   <div className="flex items-center justify-between text-xs">
                     <span className="font-semibold text-slate-900 dark:text-[#e6e6eb]">Cartão de respostas</span>
                     <span className="text-slate-500 dark:text-[#9898a6] font-mono tabular-nums text-[11px]">
@@ -1721,6 +1748,7 @@ export const SimuladoView: React.FC = () => {
             );
           })()}
         </div>
+        </>
       ) : (
         /* BOLETIM DE DESEMPENHO OFICIAL (PÓS-PROVA) */
         <div className="max-w-4xl mx-auto space-y-6">

@@ -171,3 +171,19 @@ test('questões oficiais trazem o texto que citam, sem sobras de conversão nem 
     }
   }
 });
+
+test('dicas das questões oficiais são da própria questão, não uma frase repetida', () => {
+  const normaliza = (t: string) => t.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
+  for (const campo of ['er', 'ar', 'es'] as const) {
+    const donos = new Map<string, string>();
+    for (const { pacote } of PACOTES_PROVAS) {
+      for (const q of pacote.questoes) {
+        if (q[campo] === undefined) continue;
+        const chave = normaliza(q[campo]);
+        assert.ok(chave, `${q.id} tem ${campo} vazio`);
+        assert.ok(!donos.has(chave), `${q.id} e ${donos.get(chave)} repetem "${q[campo]}"`);
+        donos.set(chave, q.id);
+      }
+    }
+  }
+});

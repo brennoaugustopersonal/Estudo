@@ -20,6 +20,7 @@ export const EnunciadoQuestao: React.FC<{
     <div className="space-y-4">
       {questao.textoBase && (
         <details
+          key={questao.textoBase}
           open={!recolherTexto}
           className="group bg-slate-50 rounded-lg border border-slate-200 dark:bg-[#101016] dark:border-[#1b1b22]"
         >

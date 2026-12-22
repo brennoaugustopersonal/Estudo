@@ -1,4 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react';
+import { useTopoDaQuestao } from '../hooks/useTopoDaQuestao';
 import { ignorarAtalhoQuestao } from '../utils/atalhosQuestoes';
 import { createPortal } from 'react-dom';
 import {
@@ -96,6 +97,7 @@ export const ImmersiveQuestionMode: React.FC<ImmersiveQuestionModeProps> = ({
   const [filtroRevisao, setFiltroRevisao] = useState<'TODAS' | 'ERRADAS' | 'LENTAS'>('TODAS');
 
   const questaoAtual = questoes[indiceAtual];
+  const cartaoQuestaoRef = useTopoDaQuestao<HTMLDivElement>(questaoAtual?.id);
   const registroPorId = useMemo(() => {
     const mapa = new Map<string, RegistroTempoItem>();
     for (const r of registrosSessao) {
@@ -662,7 +664,7 @@ export const ImmersiveQuestionMode: React.FC<ImmersiveQuestionModeProps> = ({
         {mostrarRelatorioFinal ? (
           renderPainelEstatisticas(true)
         ) : (
-          <div className="max-w-3xl mx-auto px-4 sm:px-6 py-6 sm:py-8 space-y-6">
+          <div ref={cartaoQuestaoRef} className="max-w-3xl mx-auto px-4 sm:px-6 py-6 sm:py-8 space-y-6">
             {/* Banner de pausa */}
             {cronometroPausado && !respondida && (
               <div className="px-4 py-2.5 rounded-xl bg-amber-50 border border-amber-300 dark:bg-yellow-950/35 dark:border-yellow-500/40 flex items-center justify-between gap-3 text-xs">

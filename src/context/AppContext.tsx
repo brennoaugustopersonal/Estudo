@@ -1,4 +1,5 @@
 import React, { createContext, useContext, useState, useEffect, useMemo, useCallback, useRef } from 'react';
+import { useAbaNoHistorico } from '../hooks/useAbaNoHistorico';
 import {
   ConcursoId,
   Concurso,
@@ -395,7 +396,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode; uid: string }> =
   const leiSecaPresetInicial = recuperarLeiSecaPreset(estadoNavegacaoRecuperado?.leiSecaPreset);
   const questaoFocadaInicial = typeof estadoNavegacaoRecuperado?.questaoFocadaId === 'string' ? estadoNavegacaoRecuperado.questaoFocadaId : null;
   const [concursoAtivoId, setConcursoAtivoId] = useState<ConcursoId>(concursoInicial);
-  const [abaAtiva, setAbaAtiva] = useState<AppContextType['abaAtiva']>(abaInicial);
+  const [abaAtiva, setAbaAtiva] = useAbaNoHistorico<AppContextType['abaAtiva']>(abaInicial, ABAS_VALIDAS);
   const [tentativas, setTentativas] = useState<TentativaRegistro[]>([]);
   const [itensRevisao, setItensRevisao] = useState<ItemRevisaoEspacada[]>([]);
   const [topicosEstudados, setTopicosEstudados] = useState<Record<string, 'LIDO' | 'PRATICADO' | 'REVISADO' | 'DOMINADO'>>({

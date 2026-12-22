@@ -8,6 +8,8 @@ import {
   ResultadoSimuladoCalculado,
 } from '../utils/scoring';
 import { AlternativasCorrigidas, EnunciadoQuestao } from './QuestaoConteudo';
+import { BarraProvaMovel } from './BarraProvaMovel';
+import { useTopoDaQuestao } from '../hooks/useTopoDaQuestao';
 import { DialogoUI, acionadorDialogo } from './DialogoUI';
 import { QuestionExplanation } from './QuestionExplanation';
 import {
@@ -59,6 +61,8 @@ export const CadernoLongoPlayer: React.FC<CadernoLongoPlayerProps> = ({ cadernoI
   useEffect(() => {
     questaoAtualId.current = cadernoAtivo?.questoes[indiceAtual]?.id;
   }, [cadernoAtivo, indiceAtual]);
+  const cartaoQuestaoRef = useTopoDaQuestao<HTMLDivElement>(cadernoAtivo?.questoes[indiceAtual]?.id);
+  const cartaoRespostasRef = useRef<HTMLDivElement>(null);
 
   const iniciarCaderno = (caderno: CadernoCompletoOficial) => {
     entregue.current = false;
@@ -386,10 +390,10 @@ export const CadernoLongoPlayer: React.FC<CadernoLongoPlayerProps> = ({ cadernoI
         </div>
 
         <div className="flex items-center gap-3">
-          <span className="font-mono tabular-nums text-slate-600">
+          <span className="hidden lg:inline font-mono tabular-nums text-slate-600">
             Respondidas: <strong className="text-slate-900">{totalResp}/{cadernoAtivo.questoes.length}</strong>
           </span>
-          <span className="font-mono font-bold tabular-nums text-slate-900 inline-flex items-center gap-1 bg-slate-100 px-2.5 py-1 rounded-md">
+          <span className="font-mono font-bold tabular-nums text-slate-900 hidden lg:inline-flex items-center gap-1 bg-slate-100 px-2.5 py-1 rounded-md">
             <Clock className="w-3.5 h-3.5 text-slate-600" />
             {String(min).padStart(2, '0')}:{String(seg).padStart(2, '0')}
           </span>
@@ -402,6 +406,13 @@ export const CadernoLongoPlayer: React.FC<CadernoLongoPlayerProps> = ({ cadernoI
           </button>
         </div>
       </div>
+
+      <BarraProvaMovel
+        segundosRestantes={tempoRestanteSeg}
+        respondidas={totalResp}
+        total={cadernoAtivo.questoes.length}
+        cartao={cartaoRespostasRef}
+      />
 
       {/* Layout Split-Screen 50/50 no Desktop (Colapsável no Mobile) */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
@@ -468,7 +479,7 @@ export const CadernoLongoPlayer: React.FC<CadernoLongoPlayerProps> = ({ cadernoI
 
         {/* Painel Direito: Questão Vinculada + Navegador (50%) */}
         <section className="lg:col-span-6 space-y-4">
-          <div className="bg-white border border-slate-200 rounded-xl p-5 space-y-5">
+          <div ref={cartaoQuestaoRef} className="bg-white border border-slate-200 rounded-xl p-5 space-y-5 scroll-mt-36 lg:scroll-mt-20">
             <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-100 text-xs">
               <div className="flex items-center gap-2">
                 <span className="font-mono font-bold text-slate-900">
@@ -586,7 +597,7 @@ export const CadernoLongoPlayer: React.FC<CadernoLongoPlayerProps> = ({ cadernoI
           </div>
 
           {/* Cartão de Navegação Rápida */}
-          <div className="bg-white border border-slate-200 rounded-xl p-4 space-y-2">
+          <div ref={cartaoRespostasRef} className="scroll-mt-36 bg-white border border-slate-200 rounded-xl p-4 space-y-2">
             <div className="flex items-center justify-between text-xs text-slate-600">
               <span className="font-semibold text-slate-900">Cartão de respostas</span>
               <span className="font-mono text-[11px]">

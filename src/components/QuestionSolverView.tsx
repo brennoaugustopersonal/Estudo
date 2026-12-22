@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useMemo, useRef } from 'react';
 import { useApp } from '../context/AppContext';
 import { CONCURSOS_DATA } from '../data/concursos';
+import { useTopoDaQuestao } from '../hooks/useTopoDaQuestao';
 import { normalizarNomeBanca } from '../utils/examClipper';
 import type { ConcursoId, Questao, GrauConfiancaUsuario, TipoErroClassificacao } from '../types';
 import { criarBuscaQuestoes, filtrarEstadoDaSessao } from '../utils/filtrosQuestoes';
@@ -187,6 +188,7 @@ export const QuestionSolverView: React.FC = () => {
 
   const indiceSeguro = Math.min(indiceQuestao, Math.max(0, questoesFiltradas.length - 1));
   const questaoAtual: Questao | undefined = questoesFiltradas[indiceSeguro];
+  const cartaoQuestaoRef = useTopoDaQuestao<HTMLElement>(questaoAtual?.id);
 
   // Se o banco crescer durante o estudo, a questão aberta continua sendo a mesma.
   const questaoAberta = useRef<{ banco: Questao[]; id?: string }>({ banco: todasQuestoes });
@@ -592,7 +594,10 @@ export const QuestionSolverView: React.FC = () => {
           </button>
         </div>
       ) : (
-        <article className="bg-white border border-slate-200 rounded-xl p-4 sm:p-6 space-y-5 dark:bg-[#0b0b0f] dark:border-[#1b1b22]">
+        <article
+          ref={cartaoQuestaoRef}
+          className="bg-white border border-slate-200 rounded-xl p-4 sm:p-6 space-y-5 scroll-mt-20 dark:bg-[#0b0b0f] dark:border-[#1b1b22]"
+        >
           <div className="flex flex-wrap items-start justify-between gap-3 pb-4 border-b border-slate-100 dark:border-[#1b1b22]">
             <div className="space-y-1.5 min-w-0">
               <ProcedenciaQuestao questao={questaoAtual} />
