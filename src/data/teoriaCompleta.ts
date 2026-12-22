@@ -390,10 +390,10 @@ const TEORIA_BASE_DATA: ModuloDisciplinaTeoria[] = [
   // 7. LÍNGUA PORTUGUESA NORMATIVA & APLICADA
   {
     id: 'lingua-portuguesa-completa',
-    nome: 'Língua Portuguesa: Crase & Concordância',
+    nome: 'Língua Portuguesa, Redação e Literatura',
     sigla: 'PORTUGUÊS',
     concursosAlvo: ['pcma-investigador', 'gmi-imperatriz', 'transito-imperatriz'],
-    descricao: 'Gramática aplicada a textos de segurança pública: crase obrigatória, facultativa e proibida, regência verbal/nominal e concordância.',
+    descricao: 'Interpretação, gramática, semântica, redação oficial e dissertativa, literatura brasileira e maranhense e ensino de Português.',
     topicos: [
       {
         id: 'crase-regras-ouro',

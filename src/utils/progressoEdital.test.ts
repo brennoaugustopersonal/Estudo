@@ -11,7 +11,7 @@ import { gerarCronogramaSemanalAdaptativo } from './cronogramaEngine';
 
 const pcma = CONCURSOS_DATA.find((c) => c.id === 'pcma-investigador')!;
 
-test('estudar no app avança o edital das 160 carreiras até 100%', () => {
+test('estudar no app avança o edital das 178 carreiras até 100%', () => {
   for (const concurso of CONCURSOS_DATA) {
     const estudo: Record<string, NivelTopico> = {};
     const topicos = concurso.disciplinas.flatMap((d) => d.topicos.map((t) => ({ d, t })));

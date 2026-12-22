@@ -4,21 +4,27 @@ import { MODULO_AMBIENTAL } from './ambiental';
 import { AULAS_DETRAN } from './atendimentoTransito';
 import { MODULO_ATUALIZACAO_LEGISLATIVA } from './atualizacaoLegislativa';
 import { MODULO_BIOLOGIA } from './biologia';
+import { AULAS_BIOLOGIA_DOCENCIA } from './biologiaDocencia';
 import {
   AULA_ASSOCIACAO_SEQUENCIAS, AULA_CLT_ROTINAS, AULA_FORMACAO_PALAVRAS, AULA_SISTEMAS_ORCAMENTO,
 } from './complementosMaranhao';
 import { AULAS_CRIMINOLOGIA_INTELIGENCIA, MODULO_ELEITORAL } from './criminologiaInteligenciaEleitoral';
 import { MODULO_DIREITO_CIVIL } from './direitoCivil';
 import { AULAS_EDUCACAO_BASICA } from './educacaoBasica';
+import { AULAS_EDUCACAO_DOCENCIA } from './educacaoDocencia';
 import { AULAS_FINANCAS_PUBLICAS } from './financasControle';
+import { AULAS_FISICA_DOCENCIA, AULAS_QUIMICA_DOCENCIA } from './fisicaQuimicaDocencia';
+import { AULAS_GEOGRAFIA_DOCENCIA } from './geografiaDocencia';
 import { AULAS_GESTAO_ESTRATEGIA } from './gestaoEstrategia';
 import { AULAS_GESTAO_PESSOAS } from './gestaoPessoasOrganizacao';
+import { AULAS_HISTORIA_DOCENCIA } from './historiaDocencia';
 import { MODULO_HISTORIA_GEOGRAFIA } from './historiaGeografia';
 import { AULAS_LEGISLACAO_ESPECIAL } from './legislacaoEspecial';
 import {
   AULA_GOVERNO_DIGITAL, AULA_INF_COLABORACAO, AULA_MA_CULTURA, AULA_MA_PROVINCIA, AULA_REDACAO_FCC,
 } from './maranhaoGerais';
 import { AULAS_LEIS_IMPERATRIZ } from './leisImperatriz';
+import { AULAS_MATEMATICA_DOCENCIA, AULAS_PORTUGUES_DOCENCIA } from './linguasMatematicaDocencia';
 import { MODULO_MEDICINA_LEGAL } from './medicinaLegal';
 import { AULAS_GEOHISTORIA_ESTADOS } from './militaresEstados';
 import { AULAS_ESTATUTOS_ESTADUAIS } from './militaresEstatutos';
@@ -33,6 +39,7 @@ import {
 import {
   AULA_MA_COLONIA, AULA_MA_GEO_ECONOMIA, AULA_MA_GEO_FISICA, AULA_MA_INCENDIO, AULA_MA_ORGANIZACAO, AULA_MA_REPUBLICA,
 } from './militaresMaranhao';
+import { MODULOS_DOCENCIA } from './modulosDocencia';
 import { AULAS_DIREITO_PENAL, AULAS_PROCESSO_PENAL } from './penalProcessoPenal';
 import { AULAS_INFORMATICA, AULAS_PORTUGUES } from './portuguesInformatica';
 import { AULAS_PREVIDENCIARIO } from './previdenciario';
@@ -42,7 +49,7 @@ import { AULA_TEORIAS_APRENDIZAGEM } from './teoriasAprendizagem';
 import { AULAS_ADMINISTRATIVO, AULAS_CONSTITUCIONAL } from './publico';
 import { MODULO_TRIBUTARIO_FINANCEIRO } from './tributarioFinanceiro';
 
-const AULAS_AVULSAS = [...AULAS_FINANCAS_PUBLICAS, ...AULAS_DETRAN];
+const AULAS_AVULSAS = [...AULAS_FINANCAS_PUBLICAS, ...AULAS_DETRAN, ...AULAS_BIOLOGIA_DOCENCIA];
 const aulas = (...ids: string[]): TopicoTeoriaItem[] =>
   ids.map((id) => {
     const achada = AULAS_AVULSAS.find((a) => a.id === id);
@@ -82,11 +89,12 @@ const MODULOS_MARANHAO: ModuloDisciplinaTeoria[] = [
   },
   {
     id: 'educacao-pedagogia',
-    nome: 'Educação: Legislação, Inclusão e Rede de Proteção',
+    nome: 'Educação: Legislação, Didática e Inclusão',
     sigla: 'EDUCAÇÃO',
     concursosAlvo: [],
-    descricao: 'LDB, projeto político-pedagógico, educação especial inclusiva, violência escolar e rede de proteção à criança.',
-    topicos: AULAS_EDUCACAO_BASICA,
+    descricao:
+      'LDB, novo ensino médio, BNCC, didática, supervisão escolar, relações étnico-raciais, educação especial, ensino de Ciências, violência escolar e rede de proteção.',
+    topicos: [...AULAS_EDUCACAO_BASICA, ...AULAS_EDUCACAO_DOCENCIA, ...aulas('cie-ensino-ciencias-cts-investigacao')],
   },
   {
     id: 'psicologia-escolar',
@@ -104,6 +112,7 @@ const MODULOS_MARANHAO: ModuloDisciplinaTeoria[] = [
     descricao: 'Regulamentação da profissão, projeto ético-político e atuação de assistentes sociais na educação.',
     topicos: AULAS_SERVICO_SOCIAL,
   },
+  ...MODULOS_DOCENCIA,
 ];
 
 /** Módulos criados a partir dos temas que as provas oficiais cobram e o acervo não cobria. */
@@ -131,7 +140,7 @@ export const TEORIA_AULAS_TEMAS: Record<string, TopicoTeoriaItem[]> = {
   'legislacao-penal-extravagante': [
     ...AULAS_LEGISLACAO_ESPECIAL, AULA_CONTRAVENCOES, AULA_HENRY_BOREL, AULA_IGUALDADE_RACIAL_GENERO,
   ],
-  'lingua-portuguesa-completa': [...AULAS_PORTUGUES, AULA_FORMACAO_PALAVRAS, AULA_LITERATURA, AULA_REDACAO_FCC],
+  'lingua-portuguesa-completa': [...AULAS_PORTUGUES, AULA_FORMACAO_PALAVRAS, AULA_LITERATURA, AULA_REDACAO_FCC, ...AULAS_PORTUGUES_DOCENCIA],
   'raciocinio-logico-matematico': [AULA_ASSOCIACAO_SEQUENCIAS],
   'informatica-seguranca-cibernetica': [...AULAS_INFORMATICA, AULA_INF_COLABORACAO, AULA_GOVERNO_DIGITAL],
   'tributario-financeiro': [
@@ -146,10 +155,13 @@ export const TEORIA_AULAS_TEMAS: Record<string, TopicoTeoriaItem[]> = {
     AULA_ESTATUTO_MILITARES, AULA_DL667_R200, AULA_MA_ORGANIZACAO, ...AULAS_ESTATUTOS_ESTADUAIS,
   ],
   'aph-combate-incendio-cbmma': [AULA_SEGURANCA_INCENDIO, AULA_MA_INCENDIO],
-  'matematica-militar-cfo': [AULA_MAT_BASICA, AULA_MAT_POLINOMIOS],
-  'fisica-bombeiros-cfo': [AULA_FIS_OPTICA, AULA_FIS_ELETROMAGNETISMO],
-  'quimica-militar-bombeiros': [AULA_QUI_ATOMISTICA, AULA_QUI_TERMOQUIMICA],
-  'historia-geografia-brasil': [AULA_HIST_ANTIGA, AULA_HIST_CONTEMPORANEA, AULA_SOCIOLOGIA],
+  'matematica-militar-cfo': [AULA_MAT_BASICA, AULA_MAT_POLINOMIOS, ...AULAS_MATEMATICA_DOCENCIA],
+  'fisica-bombeiros-cfo': [AULA_FIS_OPTICA, AULA_FIS_ELETROMAGNETISMO, ...AULAS_FISICA_DOCENCIA],
+  'quimica-militar-bombeiros': [AULA_QUI_ATOMISTICA, AULA_QUI_TERMOQUIMICA, ...AULAS_QUIMICA_DOCENCIA],
+  'biologia-bombeiros-pericia': AULAS_BIOLOGIA_DOCENCIA.filter((a) => a.id.startsWith('bio-')),
+  'historia-geografia-brasil': [
+    AULA_HIST_ANTIGA, AULA_HIST_CONTEMPORANEA, AULA_SOCIOLOGIA, ...AULAS_HISTORIA_DOCENCIA, ...AULAS_GEOGRAFIA_DOCENCIA,
+  ],
   'legislacao-municipal-imperatriz': AULAS_LEIS_IMPERATRIZ,
   'historia-geo-imperatriz-ma': [
     AULA_MA_COLONIA, AULA_MA_PROVINCIA, AULA_MA_REPUBLICA, AULA_MA_CULTURA, AULA_MA_GEO_FISICA, AULA_MA_GEO_ECONOMIA,

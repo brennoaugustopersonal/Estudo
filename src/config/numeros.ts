@@ -5,13 +5,13 @@
  */
 export const ACERVO = {
   questoesOficiais: 6424,
-  questoesTreino: 6186,
+  questoesTreino: 6936,
   provasOficiais: 85,
-  aulas: 362,
+  aulas: 437,
   leisIntegrais: 60,
   discursivas: 83,
-  flashcards: 2198,
-  carreiras: 160,
+  flashcards: 2645,
+  carreiras: 178,
 } as const;
 
 export const numero = (n: number) => n.toLocaleString('pt-BR');

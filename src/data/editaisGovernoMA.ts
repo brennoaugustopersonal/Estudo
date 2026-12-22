@@ -1,4 +1,5 @@
 import type { Concurso } from '../types';
+import { CARGOS_SEDUC } from './cargosSeduc';
 import { montarConcurso, type Identidade } from './carreirasMilitares';
 import type { EditalReferencia } from './editaisReferencia';
 
@@ -21,7 +22,7 @@ const GERAIS_SUPERIOR = [`portugues|Língua Portuguesa e Redação|8|1|${PORT} r
 
 const DIVISAO = 'o edital fixa 20 questões de conhecimentos gerais (peso 1) e 30 de específicos (peso 2), sem dividir por matéria';
 
-interface Cargo {
+export interface Cargo {
   id: string;
   prefixo: string;
   edital: keyof typeof EDITAIS;
@@ -34,6 +35,8 @@ interface Cargo {
   vagas: string;
   remuneracao: string;
   especificas: string[];
+  /** Conhecimentos gerais próprios, quando o edital dispensa o cargo de uma das matérias comuns. */
+  gerais?: string[];
   observacao?: string;
   destaque?: boolean;
 }
@@ -144,9 +147,9 @@ function montarCargo(c: Cargo): Concurso {
     discursiva: superior ? 'Redação dissertativo-argumentativa de 20 a 30 linhas, de 0 a 10' : undefined,
     duracao: superior ? '4 horas' : '3 horas',
     escolaridade: c.escolaridade, vagas: c.vagas, observacao: c.observacao,
-    quadro: [...(superior ? GERAIS_SUPERIOR : GERAIS_MEDIO), ...c.especificas],
+    quadro: [...(c.gerais ?? (superior ? GERAIS_SUPERIOR : GERAIS_MEDIO)), ...c.especificas],
   };
   return montarConcurso(c.id, identidade, ref, c.prefixo);
 }
 
-export const CARREIRAS_GOVERNO_MA_DATA: Concurso[] = CARGOS.map(montarCargo);
+export const CARREIRAS_GOVERNO_MA_DATA: Concurso[] = [...CARGOS, ...CARGOS_SEDUC].map(montarCargo);

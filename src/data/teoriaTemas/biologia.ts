@@ -5,11 +5,11 @@ const disciplina = 'biologia';
 
 export const MODULO_BIOLOGIA: ModuloDisciplinaTeoria = {
   id: 'biologia-bombeiros-pericia',
-  nome: 'Biologia para Bombeiros, CFO e Perícia',
+  nome: 'Biologia: Célula, Genética, Fisiologia e Ecologia',
   sigla: 'BIO',
   concursosAlvo: ['cbmma-soldado'],
   descricao:
-    'Célula, genética, evolução, corpo humano, seres vivos, ecologia e saúde pública, no recorte das provas de Bombeiros e de perícia.',
+    'Célula, bioquímica, genética, evolução, corpo humano, seres vivos, ecologia e saúde pública, para Bombeiros, CFO, perícia e professores.',
   topicos: [
     aula({
       id: 'bio-celula-metabolismo-divisao',

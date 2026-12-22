@@ -213,6 +213,27 @@ export const MAPA_MODULO_TEORIA_PARA_ESTUDO: Record<
   'servico-social': {
     questoesDisciplinaId: 'servico-social',
   },
+  'arte-ensino': {
+    questoesDisciplinaId: 'arte',
+  },
+  'educacao-fisica-escolar': {
+    questoesDisciplinaId: 'educacao-fisica',
+  },
+  'filosofia-ensino': {
+    questoesDisciplinaId: 'filosofia',
+  },
+  'sociologia-ensino': {
+    questoesDisciplinaId: 'sociologia',
+  },
+  'libras-educacao-surdos': {
+    questoesDisciplinaId: 'libras',
+  },
+  'braille-deficiencia-visual': {
+    questoesDisciplinaId: 'braille',
+  },
+  'lingua-inglesa-docencia': {
+    questoesDisciplinaId: 'lingua-estrangeira',
+  },
 };
 
 const MAPA_TOPICO_EDITAL_PARA_TEORIA: Record<string, { moduloId: string; topicoId: string; questoesDisciplinaId?: string }> = {

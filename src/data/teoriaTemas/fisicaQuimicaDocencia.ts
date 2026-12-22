@@ -7,6 +7,28 @@ const qui = 'quimica-militar';
 /** Conteúdo do cargo de Professor de Física que vai além das aulas de concursos militares. */
 export const AULAS_FISICA_DOCENCIA: TopicoTeoriaItem[] = [
   aula({
+    id: 'fis-cinematica-vetores-duas-dimensoes',
+    titulo: 'Cinemática em Uma e Duas Dimensões',
+    subtitulo: 'Referencial, MU, MUV, queda livre, gráficos, vetores, lançamento oblíquo e movimento circular',
+    disciplina: fis,
+    base: ['HALLIDAY, D.; RESNICK, R. Fundamentos de física, v. 1', 'Programa de Física do Edital 01/2026 (FCC)'],
+    resumo: 'Cinemática descreve o movimento sem perguntar a causa. Em linha reta, bastam posição, velocidade e aceleração. No plano, separa-se o movimento em dois eixos independentes, que têm em comum apenas o tempo.',
+    secoes: [
+      ['Referencial e grandezas', 'Movimento e repouso dependem do referencial: quem viaja sentado no ônibus está parado para o vizinho de banco e em movimento para quem está na calçada. Distância percorrida soma todo o caminho; deslocamento é a diferença entre a posição final e a inicial. Velocidade média é deslocamento dividido pelo tempo. Quem dá uma volta completa na pista tem deslocamento nulo e velocidade vetorial média nula. Para passar de km/h para m/s, divide-se por 3,6.', ['A trajetória também depende de quem observa.']],
+      ['Movimento uniforme e variado', 'No uniforme, s = s₀ + v·t. No uniformemente variado, a aceleração é constante: v = v₀ + a·t; s = s₀ + v₀·t + a·t²/2; e, sem o tempo, Torricelli: v² = v₀² + 2·a·Δs. O movimento é acelerado quando velocidade e aceleração têm o mesmo sinal e retardado quando têm sinais opostos. Aceleração negativa, sozinha, não quer dizer freio.', ['Sinais iguais: acelera. Sinais opostos: freia.']],
+      ['Queda livre e gráficos', 'Sem resistência do ar, todos os corpos caem com a mesma aceleração, cerca de 10 m/s², seja qual for a massa. Na subida, o corpo para no ponto mais alto, mas a aceleração continua sendo g. O tempo de subida é igual ao de descida até a mesma altura. No gráfico de posição por tempo, a inclinação é a velocidade. No de velocidade por tempo, a inclinação é a aceleração, e a área é o deslocamento.', ['No ponto mais alto, v = 0 e a = g.']],
+      ['Vetores e lançamento oblíquo', 'Vetor tem módulo, direção e sentido. Somam-se vetores pela regra do paralelogramo ou pelas componentes: vₓ = v·cos θ e v_y = v·sen θ. No lançamento oblíquo sem resistência do ar, a horizontal é uniforme e a vertical é uniformemente variada. O alcance é v₀²·sen 2θ/g: é máximo a 45°, e ângulos complementares, como 30° e 60°, dão o mesmo alcance. No ponto mais alto só resta a velocidade horizontal. No lançamento horizontal, o tempo de queda depende apenas da altura.', ['Horizontal uniforme, vertical variada, tempo comum.']],
+      ['Movimento circular', 'Período é o tempo de uma volta; frequência, o número de voltas por segundo: f = 1/T. Velocidade angular: ω = 2π/T. A velocidade linear é v = ω·R. No circular uniforme, o módulo da velocidade não muda, mas a direção muda, e por isso há aceleração: a centrípeta, v²/R, voltada para o centro. Polias ligadas por correia têm a mesma velocidade linear na borda; polias no mesmo eixo têm a mesma velocidade angular.', ['Correia: mesmo v. Mesmo eixo: mesmo ω.']],
+    ],
+    tabela: { titulo: 'O que o gráfico informa', colunas: ['Gráfico', 'Inclinação', 'Área'], linhas: [['Posição × tempo', 'Velocidade', 'Sem uso'], ['Velocidade × tempo', 'Aceleração', 'Deslocamento'], ['Aceleração × tempo', 'Sem uso', 'Variação da velocidade']] },
+    mnemonicos: [['SORVETE', 's = s₀ + v·t', 'Lembra a função do movimento uniforme.'], ['Sozinho vi vô mais 2 amigos no deslocamento', 'v² = v₀² + 2·a·Δs', 'Torricelli: use quando faltar o tempo.']],
+    dicas: ['Sem o tempo no enunciado, comece por Torricelli.', 'Em lançamento, escreva duas colunas, uma para cada eixo, e ligue as duas pelo tempo.'],
+    pegadinhas: [['No ponto mais alto a aceleração vale g.', 'Dizer que ela é zero porque o corpo parou.'], ['Movimento circular uniforme tem aceleração.', 'Confundir módulo constante com velocidade constante.'], ['Uma bala disparada na horizontal e outra solta da mesma altura caem juntas.', 'Achar que a disparada demora mais.']],
+    armadilha: 'Velocidade média não é a média das velocidades. Ir a 60 km/h e voltar a 40 km/h pelo mesmo caminho dá 48 km/h, e não 50.',
+    exemplo: { titulo: 'Chute para o gol', cenario: 'Uma bola sai do chão a 20 m/s, formando 30° com a horizontal. Use g = 10 m/s² e cos 30° = 0,87.', passos: ['Componentes: v_y = 20·0,5 = 10 m/s; vₓ = 20·0,87 = 17,4 m/s.', 'Tempo de subida: 10/10 = 1 s. Tempo total: 2 s.', 'Altura máxima: 10²/(2·10) = 5 m.', 'Alcance: 17,4·2 = 34,8 m.'], conclusao: 'A vertical deu o tempo, e a horizontal deu o alcance. Essa separação resolve qualquer lançamento.' },
+    quiz: [['Um corpo lançado para cima atinge o ponto mais alto. Nesse instante:', ['v = 0 e a = 0', 'v = 0 e a = g', 'v = g e a = 0', 'v e a são máximas'], 1, 'A gravidade não deixa de atuar no ponto mais alto.'], ['A área sob o gráfico de velocidade por tempo indica:', ['a aceleração', 'o deslocamento', 'a força', 'a velocidade média'], 1, 'Velocidade multiplicada por tempo resulta em deslocamento.']],
+  }),
+  aula({
     id: 'fis-rotacao-estatica-gravitacao-fluidos',
     titulo: 'Rotação, Estática, Gravitação e Fluidos em Movimento',
     subtitulo: 'Centro de massa, torque, momento angular, leis de Kepler, equação da continuidade e Bernoulli',

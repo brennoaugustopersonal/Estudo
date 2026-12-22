@@ -14,6 +14,14 @@ import { BATERIAS_MA_PESSOAS } from './pessoas';
 import { BATERIAS_MA_PREVIDENCIA } from './previdencia';
 import { BATERIAS_PSICOLOGIA_ETICA } from './psicologiaEtica';
 import { BATERIAS_MA_PSICO_SOCIAL } from './psicologiaServicoSocial';
+import { BATERIAS_SEDUC_ARTE_EF } from './seduc/arteEducacaoFisica';
+import { BATERIAS_SEDUC_BIOLOGIA } from './seduc/biologia';
+import { BATERIAS_SEDUC_EDUCACAO } from './seduc/educacao';
+import { BATERIAS_SEDUC_FIL_SOC } from './seduc/filosofiaSociologia';
+import { BATERIAS_SEDUC_FISICA_QUIMICA } from './seduc/fisicaQuimica';
+import { BATERIAS_SEDUC_GEO_HIS } from './seduc/geografiaHistoria';
+import { BATERIAS_SEDUC_LIBRAS_BRAILLE } from './seduc/librasBraille';
+import { BATERIAS_SEDUC_LINGUAS_MATEMATICA } from './seduc/linguasMatematica';
 import { BATERIAS_MA_TRANSITO_EDUCACAO } from './transitoEducacao';
 
 const BATERIAS: BateriaDeAula[] = [
@@ -26,6 +34,14 @@ const BATERIAS: BateriaDeAula[] = [
   ...BATERIAS_MA_PSICO_SOCIAL,
   ...BATERIAS_MA_COMPLEMENTOS,
   ...BATERIAS_MA_EDUCACAO,
+  ...BATERIAS_SEDUC_EDUCACAO,
+  ...BATERIAS_SEDUC_ARTE_EF,
+  ...BATERIAS_SEDUC_FIL_SOC,
+  ...BATERIAS_SEDUC_LIBRAS_BRAILLE,
+  ...BATERIAS_SEDUC_BIOLOGIA,
+  ...BATERIAS_SEDUC_FISICA_QUIMICA,
+  ...BATERIAS_SEDUC_GEO_HIS,
+  ...BATERIAS_SEDUC_LINGUAS_MATEMATICA,
 ];
 
 const carreiras = carreirasPorAula(CONCURSOS_DATA);

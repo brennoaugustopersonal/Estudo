@@ -57,6 +57,11 @@ export function cartaoDePegadinha(certo: string, pegadinha: string): Conteudo {
     : { comando: 'Certo ou errado?', frente: afirmacao, verso: `Errado. ${certo}` };
 }
 
+/** A mesma regra pelo avesso: em vez de julgar, o aluno lembra qual erro a prova costuma plantar. */
+export function cartaoDoErroComum(certo: string, pegadinha: string): Conteudo {
+  return { comando: 'Que erro a banca costuma plantar aqui?', frente: certo, verso: maiuscula(pegadinha.replace(NOTA_DE_ERRO, '').trim()) };
+}
+
 export function cartaoDeMacete(m: { sigla: string; significado: string; aplicacao: string }): Conteudo {
   const detalhe = m.aplicacao || undefined;
   // Sigla curta: o aluno lembra o conteúdo. Frase-resumo já traz a resposta, então fica no verso.
@@ -114,7 +119,10 @@ function construirBancoFlashcards(): FlashcardEstudo[] {
       });
       enr.pegadinhasComparadas.slice(0, 2).forEach((p, i) => {
         if (!p.certo || !p.pegadinha) return;
-        adicionar({ ...base, id: `fc-pg-${topico.id}-${i}`, categoria: 'PEGADINHA', ...cartaoDePegadinha(p.certo, p.pegadinha) });
+        const cartao = cartaoDePegadinha(p.certo, p.pegadinha);
+        // Sem alternar, a resposta de "Certo ou errado?" seria quase sempre "Certo".
+        const conteudo = i % 2 && cartao.verso === 'Certo.' ? cartaoDoErroComum(p.certo, p.pegadinha) : cartao;
+        adicionar({ ...base, id: `fc-pg-${topico.id}-${i}`, categoria: 'PEGADINHA', ...conteudo });
       });
       enr.mnemonicos.slice(0, 2).forEach((m, i) => {
         if (!m.sigla || !m.significado) return;

@@ -137,11 +137,18 @@ function agruparPorDisciplina(concurso: Concurso, questoes: Questao[]) {
     for (const t of d.topicos) donosDoTopico.set(t, [...(donosDoTopico.get(t) ?? []), d.id]);
   }
   const disciplinaPorQuestao = new Map<string, string>();
+  const usosDoTopico = new Map<string, number>();
   const aliases = new Map<string, string | undefined>();
   for (const q of questoes) {
     if (disciplinaPorQuestao.has(q.id)) continue;
     const donos = donosDoTopico.get(q.topicoId);
-    let id: string | undefined = donos && (donos.includes(q.disciplinaId) ? q.disciplinaId : donos[0]);
+    let id: string | undefined = donos?.[0];
+    if (donos && donos.length > 1) {
+      // Assunto cobrado em duas matérias do edital, como a geografia do estado: as questões se alternam entre elas.
+      const uso = usosDoTopico.get(q.topicoId) ?? 0;
+      usosDoTopico.set(q.topicoId, uso + 1);
+      id = [...donos].sort((a, b) => Number(b === q.disciplinaId) - Number(a === q.disciplinaId))[uso % donos.length];
+    }
     id ??= q.disciplinaId;
     if (!porDisciplina.has(id)) {
       const chave = JSON.stringify([q.disciplinaId, q.disciplinaNome]);

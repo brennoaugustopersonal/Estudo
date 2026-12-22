@@ -46,4 +46,10 @@ export const DISCIPLINAS_CANONICAS_MAP: Record<string, string> = {
   educacao: 'Educação e Legislação Educacional',
   psicologia: 'Psicologia Escolar e Educacional',
   'servico-social': 'Serviço Social',
+  arte: 'Arte',
+  'educacao-fisica': 'Educação Física',
+  filosofia: 'Filosofia',
+  sociologia: 'Sociologia',
+  libras: 'Libras',
+  braille: 'Sistema Braille',
 };

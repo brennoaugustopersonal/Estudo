@@ -15,8 +15,8 @@ import { enriquecerTopicoTeoria } from './teoriaEnrichment';
 import { sanitizarEditalVerticalizadoImportado } from './urlSecurity';
 
 describe('Integridade do Edital Verticalizado, Links Profundos e Manual Teórico', () => {
-  it('mantém 160 carreiras nacionais e subitens verticalizados detalhados em cada uma', () => {
-    assert.equal(CONCURSOS_DATA.length, 160);
+  it('mantém 178 carreiras nacionais e subitens verticalizados detalhados em cada uma', () => {
+    assert.equal(CONCURSOS_DATA.length, 178);
 
     for (const concurso of CONCURSOS_DATA) {
       // Estas provas cobram só duas matérias.
@@ -40,7 +40,7 @@ describe('Integridade do Edital Verticalizado, Links Profundos e Manual Teórico
     }
   });
 
-  it('resolve links válidos para Teoria, Questões e Lei Seca em todos os tópicos dos 160 editais', () => {
+  it('resolve links válidos para Teoria, Questões e Lei Seca em todos os tópicos dos 178 editais', () => {
     const modulosIds = new Set(TEORIA_COMPLETA_DATA.map((m) => m.id));
     const topicosPorModulo = new Map(
       TEORIA_COMPLETA_DATA.map((m) => [m.id, new Set(m.topicos.map((t) => t.id))])
@@ -76,8 +76,8 @@ describe('Integridade do Edital Verticalizado, Links Profundos e Manual Teórico
     }
   });
 
-  it('enriquece 100% dos tópicos nos 52 módulos com seções doutrinárias, caso aplicado e mini-quiz', () => {
-    assert.equal(TEORIA_COMPLETA_DATA.length, 52);
+  it('enriquece 100% dos tópicos nos 59 módulos com seções doutrinárias, caso aplicado e mini-quiz', () => {
+    assert.equal(TEORIA_COMPLETA_DATA.length, 59);
     const disciplinasQuestoesIds = new Set([...BANCO_PROVAS.questoes, ...QUESTOES_DATA].map((q) => q.disciplinaId));
 
     let totalTopicos = 0;
