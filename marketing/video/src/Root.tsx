@@ -44,7 +44,7 @@ export const RemotionRoot: React.FC = () => (
         defaultProps={{
           gancho: 'Erro clássico em simulado:\n*entregar sem conferir*',
           trechos: [
-            { tipo: 'gravacao', inicioSegundos: 22.8, duracao: 147 },
+            { tipo: 'gravacao', inicioSegundos: 12, duracao: 147 },
             { tipo: 'captura', src: 'capturas/m-claro-conferencia.png', origem: '50% 22%', duracao: 110 },
             {
               tipo: 'recorte',
@@ -76,21 +76,21 @@ export const RemotionRoot: React.FC = () => (
         defaultProps={{
           gancho: 'Teoria pra concurso\n*sem enrolação*',
           trechos: [
-            { tipo: 'gravacao', inicioSegundos: 16.0, duracao: 140 },
+            { tipo: 'gravacao', inicioSegundos: 6, duracao: 140 },
             { tipo: 'captura', src: 'capturas/m-claro-teoria.png', origem: '50% 62%', duracao: 120 },
             {
               tipo: 'recorte',
               src: 'capturas/d-claro-teoria-tabela.png',
-              de: { x: 0.37, y: 0.3, w: 0.56 },
-              ate: { x: 0.375, y: 0.35, w: 0.54 },
+              de: { x: 0.3, y: 0.15, w: 0.62 },
+              ate: { x: 0.31, y: 0.165, w: 0.595 },
               altura: 700,
               duracao: 120,
             },
           ],
           falas: [
-            { texto: 'Cada tópico vem com *esquema e mnemônico*', de: 0, ate: 70 },
-            { texto: 'e a matéria explicada com a *lei atualizada*', de: 70, ate: 140 },
-            { texto: '*Ponto-chave* do que a banca cobra', de: 140, ate: 260 },
+            { texto: 'A aula começa pelo que *mais cai*', de: 0, ate: 62 },
+            { texto: 'traz o artigo da lei e o *macete*', de: 62, ate: 140 },
+            { texto: 'Dá pra ler a *aula completa* ou só a revisão', de: 140, ate: 260 },
             { texto: 'E *quadro comparativo* do que mais confunde', de: 260, ate: 380 },
           ],
           chamada: 'Teste 7 dias grátis',
@@ -107,7 +107,7 @@ export const RemotionRoot: React.FC = () => (
         defaultProps={{
           gancho: 'Estudar por questões\n*do jeito certo*',
           trechos: [
-            { tipo: 'gravacao', inicioSegundos: 10.0, duracao: 168 },
+            { tipo: 'gravacao', inicioSegundos: 0, duracao: 168 },
             {
               tipo: 'recorte',
               src: 'capturas/d-claro-caderno-erros.png',
@@ -119,7 +119,7 @@ export const RemotionRoot: React.FC = () => (
           ],
           falas: [
             { texto: '*1.* Filtra pela sua carreira e pela banca', de: 0, ate: 58 },
-            { texto: '*2.* Responde e lê o comentário *de cada alternativa*', de: 58, ate: 168 },
+            { texto: '*2.* Responde e lê o *comentário* na hora', de: 58, ate: 168 },
             { texto: '*3.* Errou? Vai pro *caderno de erros* pra revisar', de: 168, ate: 298 },
           ],
           chamada: 'Teste 7 dias grátis',
@@ -152,12 +152,12 @@ export const RemotionRoot: React.FC = () => (
         height={1080}
         defaultProps={{
           rotulo: 'Banco de questões',
-          titulo: 'Questões com',
-          destaque: 'comentário de cada alternativa',
-          itens: ['Filtro por carreira, banca e disciplina', 'Armadilha da banca explicada', 'Erros vão para o caderno de erros'],
+          titulo: 'Questões de',
+          destaque: 'provas oficiais',
+          itens: ['85 provas da Cebraspe e da FGV', 'Filtro por banca, disciplina e origem', 'Comentário logo depois da resposta'],
           captura: 'capturas/d-claro-questao-explicacao.png',
-          origem: '40% 40%',
-          etiqueta: 'Análise de todas as alternativas',
+          origem: '40% 45%',
+          etiqueta: 'Comentário da questão',
         }}
       />
       <Composition id="CenaFerramentas" component={Ferramentas} durationInFrames={180} fps={30} width={1920} height={1080} />

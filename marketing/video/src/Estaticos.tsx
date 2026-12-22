@@ -68,10 +68,10 @@ const Conteudo: React.FC<PecaProps> = ({ peca, endereco }) => {
         <>
           <Cabecalho pagina="2/5" />
           <div style={{ position: 'absolute', top: 220, left: 80, right: 80 }}>
-            <Titulo texto={`*${formatarNumero(NUMEROS.questoes)} questões*\ncomentadas`} tamanho={96} />
+            <Titulo texto={`*${formatarNumero(NUMEROS.questoesOficiais)} questões*\nde provas oficiais`} tamanho={96} />
             <div style={{ fontFamily, fontSize: 44, fontWeight: 600, color: COR.texto, marginTop: 24, lineHeight: 1.25 }}>
-              Comentário de cada alternativa
-              <br />e a armadilha da banca explicada.
+              {NUMEROS.provasOficiais} provas da Cebraspe e da FGV,
+              <br />com gabarito definitivo.
             </div>
           </div>
           <div style={{ position: 'absolute', top: 640, left: '50%', marginLeft: -270 }}>
@@ -85,15 +85,15 @@ const Conteudo: React.FC<PecaProps> = ({ peca, endereco }) => {
         <>
           <Cabecalho pagina="3/5" />
           <div style={{ position: 'absolute', top: 220, left: 80, right: 80 }}>
-            <Titulo texto={'Teoria *curada*,\ntópico a tópico'} tamanho={96} />
+            <Titulo texto={'Teoria pelo edital,\n*aula por aula*'} tamanho={96} />
             <div style={{ fontFamily, fontSize: 44, fontWeight: 600, color: COR.texto, marginTop: 24, lineHeight: 1.25 }}>
-              Quadros comparativos, mnemônicos,
+              Quadros comparativos, macetes,
               <br />
               pegadinhas e jurisprudência.
             </div>
           </div>
           <div style={{ position: 'absolute', top: 650, left: 80, borderRadius: 36, overflow: 'hidden', border: `2px solid ${COR.borda}`, boxShadow: '0 40px 120px rgba(0,0,0,0.6)' }}>
-            <Recorte src="capturas/d-claro-teoria-tabela.png" largura={920} altura={560} de={{ x: 0.365, y: 0.3, w: 0.55 }} />
+            <Recorte src="capturas/d-claro-teoria-tabela.png" largura={920} altura={560} de={{ x: 0.305, y: 0.155, w: 0.605 }} />
           </div>
           <Arraste />
         </>
@@ -185,7 +185,9 @@ const Conteudo: React.FC<PecaProps> = ({ peca, endereco }) => {
           <div style={{ position: 'absolute', top: 160, left: 64, width: 560 }}>
             <Titulo texto={'Da teoria à revisão,\n*um plano de estudo*'} tamanho={56} />
             <div style={{ fontFamily, fontSize: 26, fontWeight: 600, color: COR.texto, marginTop: 22, lineHeight: 1.4 }}>
-              {formatarNumero(NUMEROS.carreiras)} carreiras · {formatarNumero(NUMEROS.questoes)} questões comentadas
+              {formatarNumero(NUMEROS.questoesOficiais)} questões de provas oficiais
+              <br />
+              {NUMEROS.carreiras} carreiras no catálogo
             </div>
             <div
               style={{

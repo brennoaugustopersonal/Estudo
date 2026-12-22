@@ -28,21 +28,21 @@ export const Apresentacao: React.FC<ApresentacaoProps> = ({ chamada, endereco })
     <TransitionSeries.Sequence name="Questões" durationInFrames={195}>
       <Recurso
         rotulo="Banco de questões"
-        titulo="Questões com"
-        destaque="comentário de cada alternativa"
-        itens={['Filtro por carreira, banca e disciplina', 'Armadilha da banca explicada', 'Erros vão para o caderno de erros']}
+        titulo="Questões de"
+        destaque="provas oficiais"
+        itens={['85 provas da Cebraspe e da FGV', 'Filtro por banca, disciplina e origem', 'Comentário logo depois da resposta']}
         captura="capturas/d-claro-questao-explicacao.png"
-        origem="40% 40%"
-        etiqueta="Análise de todas as alternativas"
+        origem="40% 45%"
+        etiqueta="Comentário da questão"
       />
     </TransitionSeries.Sequence>
     <TransitionSeries.Transition presentation={slide({ direction: 'from-right' })} timing={linearTiming({ durationInFrames: T })} />
     <TransitionSeries.Sequence name="Teoria" durationInFrames={195}>
       <Recurso
         rotulo="Teoria"
-        titulo="Teoria curada,"
-        destaque="tópico a tópico"
-        itens={['Tabelas comparativas de prova', 'Mnemônicos e pegadinhas', 'Jurisprudência e casos práticos']}
+        titulo="Teoria pelo edital,"
+        destaque="aula por aula"
+        itens={['Quadros comparativos', 'Macetes e pegadinhas', 'Jurisprudência e casos práticos']}
         captura="capturas/d-claro-teoria-tabela.png"
         origem="60% 45%"
         etiqueta="Quadro comparativo"
@@ -66,7 +66,7 @@ export const Apresentacao: React.FC<ApresentacaoProps> = ({ chamada, endereco })
         rotulo="Desempenho"
         titulo="Sua evolução"
         destaque="em números"
-        itens={['Acerto e tempo por questão', 'Evolução por dia e por disciplina', 'Resumo semanal automático']}
+        itens={['Acerto e tempo por questão', 'Evolução por dia e por disciplina', 'Motivo de cada erro']}
         captura="capturas/d-claro-painel-graficos.png"
         origem="40% 60%"
         etiqueta="Resumo da semana"

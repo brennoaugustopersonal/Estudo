@@ -102,10 +102,10 @@ export const Marcacao: React.FC = () => {
 };
 
 const CONTADORES = [
-  { valor: NUMEROS.carreiras, rotulo: 'carreiras no catálogo' },
-  { valor: NUMEROS.questoes, rotulo: 'questões comentadas' },
-  { valor: NUMEROS.topicosTeoria, rotulo: 'tópicos de teoria' },
-  { valor: NUMEROS.discursivas, rotulo: 'casos discursivos' },
+  { valor: NUMEROS.questoesOficiais, rotulo: 'questões de provas oficiais' },
+  { valor: NUMEROS.provasOficiais, rotulo: 'provas da Cebraspe e da FGV' },
+  { valor: NUMEROS.aulas, rotulo: 'aulas de teoria' },
+  { valor: NUMEROS.flashcards, rotulo: 'flashcards' },
 ] as const;
 
 /** Cena 3 — números verificados da base do app, contando para cima. */
@@ -148,7 +148,7 @@ export const Numeros: React.FC = () => {
                 <div style={{ fontSize: 104, fontWeight: 800, letterSpacing: -3, color: COR.laranja, fontVariantNumeric: 'tabular-nums' }}>
                   {formatarNumero(interpolate(frame, [inicio, inicio + 50], [0, c.valor], { ...CLAMP, easing: SUAVE }))}
                 </div>
-                <div style={{ fontSize: 38, fontWeight: 600, color: COR.texto, marginTop: 6 }}>{c.rotulo}</div>
+                <div style={{ fontSize: 34, fontWeight: 600, color: COR.texto, marginTop: 6, lineHeight: 1.2 }}>{c.rotulo}</div>
               </div>
             );
           })}

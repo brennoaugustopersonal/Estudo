@@ -40,15 +40,8 @@ export const SUAVE = Easing.bezier(0.16, 1, 0.3, 1);
 export const MOLA = Easing.spring({ damping: 200 });
 export const CLAMP = { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' } as const;
 
-// Números verificados na base do app (scripts/auditoria-conteudo.ts)
-export const NUMEROS = {
-  questoes: 16287,
-  carreiras: 151,
-  topicosTeoria: 203,
-  discursivas: 182,
-  flashcards: 1047,
-  bancas: 17,
-} as const;
+// Mesmos números da página de vendas; um teste do app os compara com a base.
+export { ACERVO as NUMEROS } from '../../../src/config/numeros';
 
 export const PRECOS = [
   { plano: 'Mensal', preco: 'R$ 39,90', periodo: 'por mês', detalhe: 'Cobrança mensal', destaque: false },

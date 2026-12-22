@@ -6,7 +6,7 @@ import { AbsoluteFill, Img, Interactive, interpolate, Sequence, staticFile, useC
 import { Celular, Etiqueta, Fundo, Marca, Recorte, Regiao, Rotulo, Selo } from './componentes/Base';
 import { Fala, Legendas, TextoMarcado } from './componentes/Legenda';
 import { CartoesPreco } from './cenas/Fechamento';
-import { CLAMP, COR, fontFamily, MOLA, SUAVE } from './tema';
+import { CLAMP, COR, fontFamily, formatarNumero, MOLA, NUMEROS, SUAVE } from './tema';
 
 const GRAVACAO = 'gravacoes/mobile-escuro.mp4';
 
@@ -207,11 +207,11 @@ export const Reels: React.FC<ChamadaProps> = ({ chamada, endereco }) => (
     </TransitionSeries.Sequence>
     <TransitionSeries.Transition presentation={fade()} timing={linearTiming({ durationInFrames: T })} />
     <TransitionSeries.Sequence name="Questões" durationInFrames={135}>
-      <CenaCelular titulo={'*16.287 questões*\ncomentadas'} src="capturas/m-claro-questao.png" etiqueta="Filtro por banca e disciplina" />
+      <CenaCelular titulo={`*${formatarNumero(NUMEROS.questoesOficiais)} questões*\nde provas oficiais`} src="capturas/m-claro-questao.png" etiqueta="Cebraspe e FGV" />
     </TransitionSeries.Sequence>
     <TransitionSeries.Transition presentation={fade()} timing={linearTiming({ durationInFrames: T })} />
     <TransitionSeries.Sequence name="Teoria" durationInFrames={135}>
-      <CenaCelular titulo={'Teoria com *macete*\ne pegadinha'} src="capturas/m-claro-teoria.png" etiqueta="Ponto-chave de prova" />
+      <CenaCelular titulo={'Teoria com *macete*\ne pegadinha'} src="capturas/m-claro-teoria.png" etiqueta="Aula completa ou revisão rápida" />
     </TransitionSeries.Sequence>
     <TransitionSeries.Transition presentation={fade()} timing={linearTiming({ durationInFrames: T })} />
     <TransitionSeries.Sequence name="Simulado" durationInFrames={135}>
@@ -224,8 +224,8 @@ export const Reels: React.FC<ChamadaProps> = ({ chamada, endereco }) => (
         <TituloVertical texto={'Sua evolução\n*em números*'} />
         <CartaoTela
           src="capturas/d-claro-painel-graficos.png"
-          de={{ x: 0.07, y: 0.2, w: 0.5 }}
-          ate={{ x: 0.08, y: 0.25, w: 0.46 }}
+          de={{ x: 0.07, y: 0.24, w: 0.6 }}
+          ate={{ x: 0.075, y: 0.255, w: 0.52 }}
           top={520}
           altura={900}
         />
