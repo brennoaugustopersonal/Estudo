@@ -106,7 +106,7 @@ export const GuardaMunicipalModule: React.FC = () => {
               }`}
             >
               <span className="block truncate text-xs">Caso #{idx + 1}</span>
-              <span className={`text-[10px] block truncate ${casoIndex === idx ? 'text-slate-300' : 'text-slate-500'}`}>
+              <span className={`text-[11px] block truncate ${casoIndex === idx ? 'text-slate-300' : 'text-slate-500'}`}>
                 {caso.titulo.split(':')[1]?.trim() || caso.titulo}
               </span>
             </button>

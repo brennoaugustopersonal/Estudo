@@ -198,7 +198,7 @@ export const CronogramaTAFView: React.FC = () => {
                   onChange={(e) => atualizarConfigCronograma({ horasPorDia: Number(e.target.value) })}
                   className="w-full accent-slate-900 cursor-pointer"
                 />
-                <div className="flex justify-between text-[10px] text-slate-500 font-mono dark:text-[#9898a6]">
+                <div className="flex justify-between text-[11px] text-slate-500 font-mono dark:text-[#9898a6]">
                   <span>1h</span>
                   <span>4h</span>
                   <span>8h</span>
@@ -483,19 +483,19 @@ export const CronogramaTAFView: React.FC = () => {
 
                     <div className="grid grid-cols-3 gap-2 bg-slate-50 border border-slate-100 rounded-lg p-3 text-xs dark:bg-[#101016] dark:border-[#1b1b22]">
                       <div>
-                        <span className="text-[10px] text-slate-500 block dark:text-[#9898a6]">{res.exercicio.menorMelhor ? 'Tempo máximo' : 'Meta mínima'}</span>
+                        <span className="text-[11px] text-slate-500 block dark:text-[#9898a6]">{res.exercicio.menorMelhor ? 'Tempo máximo' : 'Meta mínima'}</span>
                         <strong className="font-mono tabular-nums text-slate-900 dark:text-[#e6e6eb]">
                           {formatarValorTAF(res.minimoExigido, res.exercicio)}
                         </strong>
                       </div>
                       <div>
-                        <span className="text-[10px] text-slate-500 block dark:text-[#9898a6]">Meta avançada</span>
+                        <span className="text-[11px] text-slate-500 block dark:text-[#9898a6]">Meta avançada</span>
                         <strong className="font-mono tabular-nums text-orange-700 dark:text-[#f97316]">
                           {formatarValorTAF(res.referenciaMaxima, res.exercicio)}
                         </strong>
                       </div>
                       <div>
-                        <span className="text-[10px] text-slate-500 block dark:text-[#9898a6]">Sua Marca</span>
+                        <span className="text-[11px] text-slate-500 block dark:text-[#9898a6]">Sua Marca</span>
                         <strong className="font-mono tabular-nums text-slate-900 dark:text-[#e6e6eb]">
                           {res.ultimoValor !== null
                             ? formatarValorTAF(res.ultimoValor, res.exercicio)

@@ -1,27 +1,9 @@
-import type { TopicoTeoriaItem } from '../data/teoriaCompleta';
 import type { ProvaDiscursivaCaso } from '../data/discursivas';
-
-export type CamadaDidaticaId = 'COMPLETA' | 'MODO_DIRETO' | 'MODO_PROVA' | 'APLICACAO_PRATICA';
 
 export interface QuadroComparativoItem {
   conceitoA: string;
   conceitoB: string;
   diferencaChave: string;
-}
-
-export interface PassoAplicacaoPratica {
-  passo: number;
-  titulo: string;
-  acao: string;
-}
-
-export interface CamadasDidaticasTopico {
-  resumoUmaFrase: string;
-  analogiaCotidiano: string;
-  sinalAlertaProva: string;
-  quadroNaoConfunda: QuadroComparativoItem[];
-  passoAPassoAplicado: PassoAplicacaoPratica[];
-  checklistMemorizacao: string[];
 }
 
 export interface ParagrafoEsqueletoDiscursiva {
@@ -199,9 +181,9 @@ const QUADROS_POR_AREA: Record<string, QuadroComparativoItem[]> = {
   ],
 };
 
-// Um módulo reúne assuntos diferentes. Só use comparações cujo tema aparece na aula.
-function montarQuadro(topico: TopicoTeoriaItem, ponto: string, alerta: string): QuadroComparativoItem[] {
-  const titulo = topico.titulo.toLowerCase();
+/** Pares de conceitos que a banca troca entre si. Só aparecem quando o tema está no título da aula. */
+export function conceitosParecidos(tituloDaAula: string): QuadroComparativoItem[] {
+  const titulo = tituloDaAula.toLowerCase();
   if (/\bsql\b/.test(titulo)) return QUADROS_POR_AREA.sql;
 
   const temas: [RegExp, QuadroComparativoItem][] = [
@@ -226,87 +208,7 @@ function montarQuadro(topico: TopicoTeoriaItem, ponto: string, alerta: string): 
     [/regime de competência/, QUADROS_POR_AREA.contabilidade[0]],
     [/custos/, QUADROS_POR_AREA.contabilidade[1]],
   ];
-  const quadro = temas.filter(([padrao]) => padrao.test(titulo)).map(([, item]) => item);
-  for (const par of topico.pegadinhasComparadas ?? []) {
-    if (quadro.length >= 2) break;
-    quadro.push({
-      conceitoA: 'Referência',
-      conceitoB: 'Armadilha',
-      diferencaChave: `${par.certo} Atenção ao erro: ${par.pegadinha}`,
-    });
-  }
-  if (!quadro.length) {
-    quadro.push({ conceitoA: 'Ponto de estudo', conceitoB: 'Erro a evitar', diferencaChave: `${ponto} Atenção: ${alerta}` });
-  }
-  if (quadro.length === 1) {
-    quadro.push({
-      conceitoA: 'Comando',
-      conceitoB: 'Resposta',
-      diferencaChave: `Ao revisar “${topico.titulo}”, confira se a questão pede a afirmação correta ou a exceção. ${topico.dicasProva?.[1] || topico.subtitulo}`,
-    });
-  }
-  return quadro;
-}
-
-export function gerarCamadasDidaticasTopico(
-  _moduloId: string,
-  topico: TopicoTeoriaItem
-): CamadasDidaticasTopico {
-  const resumoBase = (topico.resumoDoutrinario || topico.subtitulo || topico.titulo).trim();
-  const primeiroPonto =
-    topico.dicasProva?.[0] ||
-    topico.artigosOuFundamentos?.[0] ||
-    resumoBase;
-  const primeiraPegadinha =
-    (topico.armadilhaBanca || '').trim() ||
-    topico.pegadinhasComparadas?.[0]?.pegadinha ||
-    'A banca costuma inverter a regra geral com a exceção ou inserir advérbios absolutistas ("sempre", "nunca", "exclusivamente").';
-
-  const sentencaMatch = resumoBase.match(/^.{35,240}?[.!?](?=\s|$)/);
-  const resumoUmaFrase = (
-    sentencaMatch?.[0] ||
-    (resumoBase.length > 220 ? `${resumoBase.slice(0, 217).trim()}...` : resumoBase)
-  ).trim();
-
-  const analogiaCotidiano = `Pense em "${topico.titulo}" como um protocolo operacional com regra-base e exceções claras: primeiro fixe o núcleo (${primeiroPonto.slice(0, 130)}${primeiroPonto.length > 130 ? '...' : ''}), e depois teste cada alternativa perguntando se ela respeita os limites previstos no assunto estudado.`;
-
-  const passoAPassoAplicado: PassoAplicacaoPratica[] = [
-    {
-      passo: 1,
-      titulo: 'Identifique o comando exato da banca',
-      acao: 'Sublinhe se a questão pede a regra correta, a incorreta, a exceção legal ou a aplicação a um caso hipotético.',
-    },
-    {
-      passo: 2,
-      titulo: 'Acione o núcleo do conceito',
-      acao: `Recupere o ponto central de ${topico.titulo}: ${primeiroPonto}`,
-    },
-    {
-      passo: 3,
-      titulo: 'Aplique o filtro anti-pegadinha',
-      acao: `Cheque termos restritivos/absolutos e a armadilha clássica: ${primeiraPegadinha}`,
-    },
-    {
-      passo: 4,
-      titulo: 'Elimine distratores e valide o gabarito',
-      acao: 'Descarte alternativas com premissa certa + conclusão errada; confirme a opção coerente com os fundamentos deste tópico.',
-    },
-  ];
-
-  const checklistMemorizacao = [
-    ...(topico.dicasProva || []).slice(0, 2),
-    ...(topico.artigosOuFundamentos || []).slice(0, 2).map((a) => `Fundamento-chave: ${a}`),
-    `Rever pegadinha clássica: ${primeiraPegadinha}`,
-  ];
-
-  return {
-    resumoUmaFrase,
-    analogiaCotidiano,
-    sinalAlertaProva: primeiraPegadinha,
-    quadroNaoConfunda: montarQuadro(topico, primeiroPonto, primeiraPegadinha),
-    passoAPassoAplicado,
-    checklistMemorizacao,
-  };
+  return temas.filter(([padrao]) => padrao.test(titulo)).map(([, item]) => item);
 }
 
 export const BANCO_CONECTIVOS_DISCURSIVA: GrupoConectivos[] = [

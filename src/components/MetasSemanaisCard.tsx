@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { DialogoUI, acionadorDialogo } from './DialogoUI';
 import { useApp } from '../context/AppContext';
 import { calcularProgressoMetasSemanais } from '../utils/goals';
 import {
@@ -94,7 +95,7 @@ export const MetasSemanaisCard: React.FC = () => {
         </div>
         <button
           type="button"
-          onClick={abrirModalEdicao}
+          {...acionadorDialogo(abrirModalEdicao)}
           className="px-3 py-2 text-xs font-semibold text-slate-800 bg-white border border-slate-300 hover:bg-slate-50 rounded-lg inline-flex items-center gap-1.5 cursor-pointer"
         >
           <Settings2 className="w-3.5 h-3.5" /> Ajustar metas
@@ -161,15 +162,15 @@ export const MetasSemanaisCard: React.FC = () => {
 
       {/* Modal / Diálogo de Configuração de Metas */}
       {modalEdicaoAberto && (
-        <div className="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
-          <div className="bg-white rounded-2xl max-w-md w-full border border-slate-200 shadow-2xl p-6 space-y-5 animate-in fade-in duration-200 dark:bg-[#0b0b0f] dark:border-[#1b1b22]">
+        <DialogoUI tituloId="titulo-metas" aoFechar={() => setModalEdicaoAberto(false)}>
+          <div className="bg-white rounded-2xl max-w-md w-full max-h-[90dvh] overflow-y-auto border border-slate-200 shadow-2xl p-5 sm:p-6 space-y-5 dark:bg-[#0b0b0f] dark:border-[#1b1b22]">
             <div className="flex items-center justify-between border-b border-slate-100 pb-3 dark:border-[#1b1b22]">
               <div className="flex items-center gap-2">
                 <div className="p-2 rounded-lg bg-orange-50 text-orange-700 dark:bg-orange-500/12 dark:text-[#f97316]">
                   <Settings2 className="w-5 h-5" />
                 </div>
                 <div>
-                  <h3 className="font-bold text-slate-900 text-base dark:text-[#e6e6eb]">
+                  <h3 id="titulo-metas" className="font-bold text-slate-900 text-base dark:text-[#e6e6eb]">
                     Metas de estudo
                   </h3>
                   <p className="text-xs text-slate-500 dark:text-[#9898a6]">
@@ -178,8 +179,9 @@ export const MetasSemanaisCard: React.FC = () => {
                 </div>
               </div>
               <button
+                type="button"
                 onClick={() => setModalEdicaoAberto(false)}
-                className="text-slate-500 hover:text-slate-600 p-1 rounded-lg hover:bg-slate-100 transition-colors dark:text-[#9898a6] dark:hover:bg-[#15151d]"
+                className="w-11 h-11 grid place-items-center cursor-pointer text-slate-500 hover:text-slate-600 rounded-lg hover:bg-slate-100 transition-colors dark:text-[#9898a6] dark:hover:bg-[#15151d]"
                 aria-label="Fechar"
               >
                 <X className="w-5 h-5" />
@@ -191,10 +193,10 @@ export const MetasSemanaisCard: React.FC = () => {
               <div className="space-y-2">
                 <div className="flex items-center justify-between">
                   <label className="text-xs font-bold text-slate-800 dark:text-[#dcdce4]">
-                    Meta de Questões Diárias
+                    Questões por dia
                   </label>
                   <span className="text-xs font-mono font-bold text-emerald-700 dark:text-emerald-300">
-                    {tempQuestoes} questões / dia
+                    {tempQuestoes}
                   </span>
                 </div>
 
@@ -202,7 +204,7 @@ export const MetasSemanaisCard: React.FC = () => {
                   <button
                     type="button"
                     onClick={() => setTempQuestoes((prev) => Math.max(1, prev - 5))}
-                    className="p-2 rounded-lg border border-slate-300 hover:bg-slate-50 text-slate-700 dark:border-[#23232c] dark:hover:bg-[#15151d] dark:text-[#cfcfd8]"
+                    className="w-11 h-11 grid place-items-center cursor-pointer rounded-lg border border-slate-300 hover:bg-slate-50 text-slate-700 dark:border-[#23232c] dark:hover:bg-[#15151d] dark:text-[#cfcfd8]"
                     aria-label="Diminuir questões"
                   >
                     <Minus className="w-4 h-4" />
@@ -210,7 +212,8 @@ export const MetasSemanaisCard: React.FC = () => {
                   <input
                     type="range"
                     min={1}
-                    max={100}
+                    max={200}
+                    aria-label="Questões por dia"
                     value={tempQuestoes}
                     onChange={(e) => setTempQuestoes(Number(e.target.value))}
                     className="flex-1 accent-emerald-600"
@@ -218,7 +221,7 @@ export const MetasSemanaisCard: React.FC = () => {
                   <button
                     type="button"
                     onClick={() => setTempQuestoes((prev) => Math.min(200, prev + 5))}
-                    className="p-2 rounded-lg border border-slate-300 hover:bg-slate-50 text-slate-700 dark:border-[#23232c] dark:hover:bg-[#15151d] dark:text-[#cfcfd8]"
+                    className="w-11 h-11 grid place-items-center cursor-pointer rounded-lg border border-slate-300 hover:bg-slate-50 text-slate-700 dark:border-[#23232c] dark:hover:bg-[#15151d] dark:text-[#cfcfd8]"
                     aria-label="Aumentar questões"
                   >
                     <Plus className="w-4 h-4" />
@@ -235,7 +238,7 @@ export const MetasSemanaisCard: React.FC = () => {
                       onClick={() => setTempQuestoes(qtd)}
                       className={`px-2 py-0.5 text-xs font-semibold rounded-md border transition-colors ${
                         tempQuestoes === qtd
-                          ? 'bg-emerald-600 text-white border-emerald-600'
+                          ? 'bg-emerald-700 text-white border-emerald-700'
                           : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100 dark:bg-[#101016] dark:text-[#cfcfd8] dark:border-[#1b1b22] dark:hover:bg-[#15151d]'
                       }`}
                     >
@@ -249,10 +252,10 @@ export const MetasSemanaisCard: React.FC = () => {
               <div className="space-y-2 pt-2 border-t border-slate-100 dark:border-[#1b1b22]">
                 <div className="flex items-center justify-between">
                   <label className="text-xs font-bold text-slate-800 dark:text-[#dcdce4]">
-                    Meta de Lições Teóricas Diárias
+                    Aulas por dia
                   </label>
                   <span className="text-xs font-mono font-bold text-orange-700 dark:text-[#f97316]">
-                    {tempLicoes} lições / dia
+                    {tempLicoes}
                   </span>
                 </div>
 
@@ -260,15 +263,16 @@ export const MetasSemanaisCard: React.FC = () => {
                   <button
                     type="button"
                     onClick={() => setTempLicoes((prev) => Math.max(1, prev - 1))}
-                    className="p-2 rounded-lg border border-slate-300 hover:bg-slate-50 text-slate-700 dark:border-[#23232c] dark:hover:bg-[#15151d] dark:text-[#cfcfd8]"
-                    aria-label="Diminuir lições"
+                    className="w-11 h-11 grid place-items-center cursor-pointer rounded-lg border border-slate-300 hover:bg-slate-50 text-slate-700 dark:border-[#23232c] dark:hover:bg-[#15151d] dark:text-[#cfcfd8]"
+                    aria-label="Diminuir aulas"
                   >
                     <Minus className="w-4 h-4" />
                   </button>
                   <input
                     type="range"
                     min={1}
-                    max={10}
+                    max={20}
+                    aria-label="Aulas por dia"
                     value={tempLicoes}
                     onChange={(e) => setTempLicoes(Number(e.target.value))}
                     className="flex-1 accent-orange-600"
@@ -276,8 +280,8 @@ export const MetasSemanaisCard: React.FC = () => {
                   <button
                     type="button"
                     onClick={() => setTempLicoes((prev) => Math.min(20, prev + 1))}
-                    className="p-2 rounded-lg border border-slate-300 hover:bg-slate-50 text-slate-700 dark:border-[#23232c] dark:hover:bg-[#15151d] dark:text-[#cfcfd8]"
-                    aria-label="Aumentar lições"
+                    className="w-11 h-11 grid place-items-center cursor-pointer rounded-lg border border-slate-300 hover:bg-slate-50 text-slate-700 dark:border-[#23232c] dark:hover:bg-[#15151d] dark:text-[#cfcfd8]"
+                    aria-label="Aumentar aulas"
                   >
                     <Plus className="w-4 h-4" />
                   </button>
@@ -303,14 +307,14 @@ export const MetasSemanaisCard: React.FC = () => {
                 </div>
               </div>
 
-              {/* Dias de Estudo por Semana */}
+              {/* Dias de estudo por semana */}
               <div className="space-y-2 pt-2 border-t border-slate-100 dark:border-[#1b1b22]">
                 <div className="flex items-center justify-between">
                   <label className="text-xs font-bold text-slate-800 dark:text-[#dcdce4]">
-                    Dias de Estudo por Semana
+                    Dias de estudo por semana
                   </label>
                   <span className="text-xs font-mono font-bold text-amber-700 dark:text-[#facc15]">
-                    {tempDias} dias / semana
+                    {tempDias}
                   </span>
                 </div>
 
@@ -320,20 +324,20 @@ export const MetasSemanaisCard: React.FC = () => {
                       key={dias}
                       type="button"
                       onClick={() => setTempDias(dias)}
-                      className={`py-2 px-3 text-xs font-bold rounded-lg border text-center transition-all ${
+                      className={`min-h-11 px-3 text-xs font-bold rounded-lg border text-center cursor-pointer transition-all ${
                         tempDias === dias
-                          ? 'bg-amber-500 text-white border-amber-600 shadow-xs'
+                          ? 'bg-slate-900 text-white border-slate-900'
                           : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100 dark:bg-[#101016] dark:text-[#cfcfd8] dark:border-[#1b1b22] dark:hover:bg-[#15151d]'
                       }`}
                     >
-                      {dias} Dias {dias === 6 ? '(Recomendado)' : ''}
+                      {dias} dias
                     </button>
                   ))}
                 </div>
 
                 <p className="text-[11px] text-slate-500 dark:text-[#9898a6]">
-                  Alvo semanal estimado: <strong>{tempQuestoes * tempDias} questões</strong> e{' '}
-                  <strong>{tempLicoes * tempDias} lições</strong>.
+                  Na semana: <strong>{tempQuestoes * tempDias} questões</strong> e{' '}
+                  <strong>{tempLicoes * tempDias} aulas</strong>.
                 </p>
               </div>
 
@@ -355,7 +359,7 @@ export const MetasSemanaisCard: React.FC = () => {
               </div>
             </form>
           </div>
-        </div>
+        </DialogoUI>
       )}
     </section>
   );

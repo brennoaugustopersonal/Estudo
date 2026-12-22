@@ -14,7 +14,7 @@ import {
   calcularRaioXBanca,
   questaoPertenceABanca,
 } from './bancaEditalIntelligence';
-import { gerarCamadasDidaticasTopico } from './didaticaDiscursivaEngine';
+import { conceitosParecidos } from './didaticaDiscursivaEngine';
 import {
   calcularEstatisticasEditalVerticalizado,
   gerarChaveSubitemEdital,
@@ -90,8 +90,7 @@ test('PCMA com teoria e questões praticadas mostra 40% no checklist e nos próx
 test('teoria abre destinos válidos e a aula de banco relacional compara SQL', () => {
   const modulo = TEORIA_COMPLETA_DATA.find((m) => m.id === 'ti-avancada-pf')!;
   const sql = modulo.topicos.find((t) => t.id === 'ti-pf-bd-sql-acid')!;
-  const camadas = gerarCamadasDidaticasTopico(modulo.id, enriquecerTopicoTeoria(modulo, sql));
-  assert.deepEqual(camadas.quadroNaoConfunda.map((q) => [q.conceitoA, q.conceitoB]),
+  assert.deepEqual(conceitosParecidos(sql.titulo).map((q) => [q.conceitoA, q.conceitoB]),
     [['WHERE', 'HAVING'], ['INNER JOIN', 'LEFT JOIN']]);
   for (const materia of TEORIA_COMPLETA_DATA) {
     for (const topico of materia.topicos) conferirLeis(enriquecerTopicoTeoria(materia, topico));

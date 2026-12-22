@@ -53,7 +53,7 @@ export const AcoesArtigo: React.FC<Props & { anotando: boolean; onAnotar: () => 
         type="button"
         onClick={() => alternarArtigoLido(id, rotulo)}
         aria-pressed={lido}
-        aria-label={`${lido ? 'Desmarcar leitura de' : 'Marcar como lido'} ${rotulo}`}
+        aria-label={`${lido ? 'Lido' : 'Marcar lido'}: ${rotulo}`}
         className={`px-3 py-2 rounded-lg text-xs font-semibold border inline-flex items-center gap-1.5 transition-colors cursor-pointer ${
           lido
             ? 'bg-emerald-50 border-emerald-300 text-emerald-800'

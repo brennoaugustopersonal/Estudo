@@ -1,7 +1,8 @@
 FROM node:22-alpine AS build
 WORKDIR /app
-COPY package.json bun.lock* ./
-RUN npm install --ignore-scripts --no-audit --no-fund
+COPY package.json package-lock.json ./
+# As versões exatas testadas; npm install buscaria versões novas a cada publicação
+RUN npm ci --ignore-scripts --no-audit --no-fund
 COPY . .
 RUN npm run build
 

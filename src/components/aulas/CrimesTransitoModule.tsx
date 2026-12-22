@@ -159,7 +159,7 @@ export const CrimesTransitoModule: React.FC = () => {
               onChange={(e) => setTeorAlcoolico(Number(e.target.value))}
               className="w-full disabled:opacity-40"
             />
-            <div className="flex justify-between text-[10px] text-slate-500 font-mono">
+            <div className="flex justify-between text-[11px] text-slate-500 font-mono">
               <span>0.00</span>
               <span className="text-amber-600 font-bold">0.05 (tolerância)</span>
               <span className="text-rose-600 font-bold">0.34 (limite crime)</span>
@@ -243,7 +243,7 @@ export const CrimesTransitoModule: React.FC = () => {
                 <strong className="text-slate-900 text-sm">
                   {crime.artigo} - {crime.nome}
                 </strong>
-                <span className={`text-[10px] font-bold px-2 py-0.5 rounded font-mono ${
+                <span className={`text-[11px] font-bold px-2 py-0.5 rounded font-mono ${
                   crime.modalidade === 'Doloso' ? 'bg-amber-100 text-amber-900' : 'bg-indigo-100 text-indigo-900'
                 }`}>
                   {crime.modalidade}

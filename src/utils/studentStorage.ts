@@ -6,6 +6,7 @@ const areas = {
   flashcards: 'metaconcursos_flashcards_v1',
   notas: 'metaconcursos_notas_teoria_v1',
   rascunhos: 'metaconcursos_rascunhos_discursiva_v1',
+  aula: 'metaconcursos_ultima_aula_v1',
   recuperacao: 'metaconcursos_antes_de_restaurar_v1',
 };
 

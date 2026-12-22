@@ -384,14 +384,14 @@ const MainContent: React.FC<{
                         />
                         {m.titulo}
                       </span>
-                      <span className="text-[10px] font-mono font-bold text-amber-600 dark:text-[#facc15] shrink-0">
+                      <span className="text-[11px] font-mono font-bold text-amber-600 dark:text-[#facc15] shrink-0">
                         +{m.xpBonus} XP
                       </span>
                     </div>
                     <p className="text-[11px] text-slate-500 dark:text-[#9898a6] mt-1 leading-snug">
                       {m.descricao}
                     </p>
-                    <div className="mt-2 flex items-center justify-between gap-2 text-[10px] font-semibold">
+                    <div className="mt-2 flex items-center justify-between gap-2 text-[11px] font-semibold">
                       <span className="font-mono tabular-nums text-slate-600 dark:text-[#b4b4c2]">
                         {m.progressoAtual}/{m.meta}
                       </span>

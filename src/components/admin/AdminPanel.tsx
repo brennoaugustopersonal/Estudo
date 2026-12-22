@@ -877,8 +877,8 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({ aberto, aoFechar }) => {
             disabled={carregando || carregandoAuditoria}
             className="px-3 py-1.5 rounded-lg border border-slate-300 dark:border-[#23232c] bg-white dark:bg-[#101016] hover:bg-slate-50 dark:hover:bg-[#1a1a22] text-xs font-medium text-slate-700 dark:text-[#cfcfd8] inline-flex items-center gap-1.5 whitespace-nowrap shrink-0 cursor-pointer disabled:opacity-50"
           >
-            <RefreshCw className={`w-3.5 h-3.5 ${carregando || carregandoAuditoria ? 'animate-spin' : ''}`} />
-            <span className="hidden sm:inline">Atualizar</span>
+            <RefreshCw className={`w-3.5 h-3.5 ${carregando || carregandoAuditoria ? 'animate-spin' : ''}`} aria-hidden="true" />
+            <span className="max-sm:sr-only">Atualizar</span>
           </button>
           <button
             type="button"
@@ -887,7 +887,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({ aberto, aoFechar }) => {
             className="px-3 py-1.5 rounded-lg border border-slate-300 dark:border-[#23232c] bg-white dark:bg-[#101016] hover:bg-slate-50 dark:hover:bg-[#1a1a22] text-xs font-medium text-slate-700 dark:text-[#cfcfd8] inline-flex items-center gap-1.5 whitespace-nowrap shrink-0 cursor-pointer disabled:opacity-45"
           >
             <Download className="w-3.5 h-3.5" />
-            <span className="hidden sm:inline">Exportar CSV</span>
+            <span className="max-sm:sr-only">Exportar CSV</span>
           </button>
           <button
             type="button"

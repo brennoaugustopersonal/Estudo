@@ -144,7 +144,7 @@ export const ProvasReaisView: React.FC = () => {
             type="button"
             disabled={!itens.length}
             onClick={() => resolver(prova)}
-            aria-label={`Resolver a prova ${tituloDaProva(prova)}`}
+            aria-label={`Resolver prova: ${tituloDaProva(prova)}`}
             className="inline-flex items-center gap-1.5 min-h-10 px-4 text-xs font-semibold text-white bg-orange-600 hover:bg-orange-700 rounded-lg transition-colors cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
           >
             <Play className="w-3.5 h-3.5" aria-hidden="true" />
@@ -154,7 +154,7 @@ export const ProvasReaisView: React.FC = () => {
             type="button"
             disabled={!itens.length}
             onClick={() => abrirQuestoesComFiltro({ concursoId: 'TODOS', provaId: prova.id, topicoNome: tituloDaProva(prova) })}
-            aria-label={`Treinar a prova ${tituloDaProva(prova)} com comentário a cada questão`}
+            aria-label={`Uma a uma, com comentário: ${tituloDaProva(prova)}`}
             className="inline-flex items-center gap-1.5 min-h-10 px-3 text-xs font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 rounded-lg transition-colors cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed dark:text-[#cfcfd8] dark:bg-[#14141c] dark:hover:bg-[#23232c]"
           >
             <ListChecks className="w-3.5 h-3.5" aria-hidden="true" />
@@ -164,7 +164,7 @@ export const ProvasReaisView: React.FC = () => {
             href={prova.fonteUrl}
             target="_blank"
             rel="noopener noreferrer"
-            aria-label={`Abrir o caderno original de ${tituloDaProva(prova)} no site da banca`}
+            aria-label={`Caderno da banca: ${tituloDaProva(prova)} (abre outro site)`}
             className="inline-flex items-center gap-1 min-h-10 px-2 text-xs font-medium text-blue-600 hover:underline dark:text-[#facc15]"
           >
             Caderno da banca <ExternalLink className="w-3 h-3" aria-hidden="true" />

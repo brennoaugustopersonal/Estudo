@@ -307,7 +307,7 @@ export const TutorChatModal: React.FC<TutorChatModalProps> = ({ aberto, aoFechar
 
                   {msg.sources && msg.sources.length > 0 && (
                     <div className="mt-3 pt-2.5 border-t border-slate-100 dark:border-zinc-800 space-y-1.5">
-                      <span className="text-[10px] font-bold text-slate-500 dark:text-amber-400 uppercase tracking-wider block">
+                      <span className="text-[11px] font-bold text-slate-500 dark:text-amber-400 uppercase tracking-wider block">
                         Fontes e Fundamentos Verificados:
                       </span>
                       <div className="flex flex-col gap-1">
@@ -332,7 +332,7 @@ export const TutorChatModal: React.FC<TutorChatModalProps> = ({ aberto, aoFechar
                   )}
 
                   <div
-                    className={`text-[10px] text-right pt-1 tabular-nums ${
+                    className={`text-[11px] text-right pt-1 tabular-nums ${
                       isUser ? 'text-slate-300 dark:text-orange-100' : 'text-slate-400 dark:text-zinc-500'
                     }`}
                   >

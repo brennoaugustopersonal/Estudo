@@ -238,7 +238,10 @@ const LaboratorioDiscursiva: React.FC = () => {
     cancelarIA();
     const offline = avaliacaoOffline && correcaoAtual(casoAtual, textoRedacao, avaliacaoOffline)
       ? avaliacaoOffline : corrigir();
-    if (offline.impedimento) return;
+    if (offline.impedimento) {
+      setErroIA(offline.impedimento);
+      return;
+    }
 
     const controle = new AbortController();
     requisicao.current = controle;
@@ -451,7 +454,7 @@ const LaboratorioDiscursiva: React.FC = () => {
                     >
                       <div className="flex items-center justify-between gap-2">
                         <span className="font-bold text-slate-900 dark:text-[#e6e6eb]">{p.titulo}</span>
-                        <span className="text-[10px] font-mono text-orange-700 dark:text-[#facc15]">
+                        <span className="text-[11px] font-mono text-orange-700 dark:text-[#facc15]">
                           {p.linhasSugeridas}
                         </span>
                       </div>
@@ -621,7 +624,7 @@ const LaboratorioDiscursiva: React.FC = () => {
                   </h3>
                 </div>
                 <div className="text-right">
-                  <span className="text-[10px] text-slate-500 uppercase font-mono block dark:text-[#9898a6]">
+                  <span className="text-[11px] text-slate-500 uppercase font-mono block dark:text-[#9898a6]">
                     Estimativa
                   </span>
                   <span className="text-xl font-bold font-mono tabular-nums text-slate-900 dark:text-[#e6e6eb]">
@@ -632,19 +635,19 @@ const LaboratorioDiscursiva: React.FC = () => {
 
               <div className="grid grid-cols-3 gap-2 text-xs bg-slate-50 border border-slate-100 rounded-lg p-3 dark:bg-[#101016] dark:border-[#1b1b22]">
                 <div>
-                  <span className="text-[10px] text-slate-500 block dark:text-[#9898a6]">Grade estimada</span>
+                  <span className="text-[11px] text-slate-500 block dark:text-[#9898a6]">Grade estimada</span>
                   <strong className="font-mono tabular-nums text-slate-900 dark:text-[#e6e6eb]">
                     {pontos(avaliacaoOffline.notaConteudoEstimada)} pts
                   </strong>
                 </div>
                 <div>
-                  <span className="text-[10px] text-slate-500 block dark:text-[#9898a6]">Alertas de estrutura</span>
+                  <span className="text-[11px] text-slate-500 block dark:text-[#9898a6]">Alertas de estrutura</span>
                   <strong className="font-mono tabular-nums text-amber-800 dark:text-[#facc15]">
                     {avaliacaoOffline.desviosEstruturaisEstimados}
                   </strong>
                 </div>
                 <div>
-                  <span className="text-[10px] text-slate-500 block dark:text-[#9898a6]">Conectivos</span>
+                  <span className="text-[11px] text-slate-500 block dark:text-[#9898a6]">Conectivos</span>
                   <strong className="font-mono tabular-nums text-orange-700 dark:text-[#f97316]">
                     {avaliacaoOffline.conectivosEncontrados.length}
                   </strong>
@@ -768,7 +771,7 @@ const LaboratorioDiscursiva: React.FC = () => {
                 </p>
               </div>
               <div className="text-right">
-                <span className="text-[10px] text-slate-500 uppercase font-mono block dark:text-[#9898a6]">Nota</span>
+                <span className="text-[11px] text-slate-500 uppercase font-mono block dark:text-[#9898a6]">Nota</span>
                 <span className="text-lg font-bold font-mono tabular-nums text-slate-900 dark:text-[#e6e6eb]">
                   {pontos(notaTotalObtida)} / {pesoTotalMaximo}
                 </span>

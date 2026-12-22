@@ -115,7 +115,7 @@ export const AdminBillingTab: React.FC<AdminBillingTabProps> = ({
           </span>
         </div>
 
-        <div className="overflow-x-auto">
+        <div className="overflow-x-auto" role="region" aria-label="Planos e preços" tabIndex={0}>
           <table className="w-full text-left border-collapse text-xs">
             <thead>
               <tr className="border-b border-slate-100 dark:border-[#1b1b22] text-[11px] font-medium text-slate-500 dark:text-[#848494]">

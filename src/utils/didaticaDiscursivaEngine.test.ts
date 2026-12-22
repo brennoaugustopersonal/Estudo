@@ -2,26 +2,18 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
   BANCO_CONECTIVOS_DISCURSIVA,
-  gerarCamadasDidaticasTopico,
+  conceitosParecidos,
   gerarEsqueletoDiscursivaGuiado,
 } from './didaticaDiscursivaEngine';
 import { TEORIA_COMPLETA_DATA } from '../data/teoriaCompleta';
 import { CASOS_DISCURSIVOS } from '../data/discursivas';
 
-test('gerarCamadasDidaticasTopico gera 3 camadas completas para todos os topicos da teoria', () => {
-  let totalTopicos = 0;
-  for (const modulo of TEORIA_COMPLETA_DATA) {
-    for (const topico of modulo.topicos) {
-      totalTopicos++;
-      const camadas = gerarCamadasDidaticasTopico(modulo.id, topico);
-      assert.ok(camadas.resumoUmaFrase.length > 10, `Resumo vazio em ${topico.id}`);
-      assert.ok(camadas.analogiaCotidiano.length > 20, `Analogia vazia em ${topico.id}`);
-      assert.ok(camadas.quadroNaoConfunda.length >= 2, `Quadro comparativo curto em ${topico.id}`);
-      assert.equal(camadas.passoAPassoAplicado.length, 4, `Passo a passo incompleto em ${topico.id}`);
-      assert.ok(camadas.checklistMemorizacao.length >= 1, `Checklist vazio em ${topico.id}`);
-    }
-  }
-  assert.ok(totalTopicos >= 200, `Esperado >= 200 topicos, encontrado ${totalTopicos}`);
+test('conceitosParecidos só compara temas que estão no título da aula', () => {
+  const aulas = TEORIA_COMPLETA_DATA.flatMap((m) => m.topicos);
+  assert.ok(aulas.length >= 200);
+  assert.ok(aulas.some((a) => conceitosParecidos(a.titulo).length > 0));
+  assert.deepEqual(conceitosParecidos('Emprego da crase').map((p) => p.conceitoA), ['Crase Obrigatória']);
+  assert.deepEqual(conceitosParecidos('História do Maranhão'), []);
 });
 
 test('gerarEsqueletoDiscursivaGuiado gera um parágrafo por item cobrado em todos os casos', () => {

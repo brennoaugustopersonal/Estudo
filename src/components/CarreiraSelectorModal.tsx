@@ -189,7 +189,7 @@ export const CarreiraSelectorModal: React.FC<CarreiraSelectorModalProps> = ({
               {c.sigla}
             </span>
             {ativo && (
-              <span className="inline-flex items-center gap-0.5 text-[10px] font-bold text-orange-700 dark:text-[#f97316] shrink-0">
+              <span className="inline-flex items-center gap-0.5 text-[11px] font-bold text-orange-700 dark:text-[#f97316] shrink-0">
                 <Check className="w-3 h-3" />
                 Ativa
               </span>
@@ -392,7 +392,7 @@ export const CarreiraSelectorModal: React.FC<CarreiraSelectorModalProps> = ({
           <span className="truncate">
             Dados de editais anteriores como referência · confira sempre o edital vigente.
           </span>
-          <span className="hidden sm:inline font-mono text-[10px] shrink-0">ESC para fechar</span>
+          <span className="hidden sm:inline font-mono text-[11px] shrink-0">ESC para fechar</span>
         </div>
       </div>
     </div>

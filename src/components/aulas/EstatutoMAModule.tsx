@@ -115,7 +115,7 @@ export const EstatutoMAModule: React.FC = () => {
               <p className="text-slate-600 text-[11px] leading-relaxed">
                 {item.detalheExaminador}
               </p>
-              <span className="text-[10px] font-mono text-slate-500 block pt-1 border-t border-slate-200/60">
+              <span className="text-[11px] font-mono text-slate-500 block pt-1 border-t border-slate-200/60">
                 {item.artigoLegal}
               </span>
             </div>
@@ -148,7 +148,7 @@ export const EstatutoMAModule: React.FC = () => {
               }`}
             >
               <span className="block truncate text-xs">Cenário #{idx + 1}</span>
-              <span className={`text-[10px] block truncate ${cenarioSelecionado === idx ? 'text-slate-300' : 'text-slate-500'}`}>
+              <span className={`text-[11px] block truncate ${cenarioSelecionado === idx ? 'text-slate-300' : 'text-slate-500'}`}>
                 {cenario.instituto.split(' ')[0]}
               </span>
             </button>
@@ -191,14 +191,14 @@ export const EstatutoMAModule: React.FC = () => {
             <div key={i} className="p-3.5 bg-slate-50 rounded-lg border border-slate-200 space-y-1.5">
               <div className="flex items-center justify-between">
                 <strong className="text-slate-900 text-sm">{forma.nome}</strong>
-                <span className={`text-[10px] font-bold px-1.5 py-0.5 rounded font-mono ${
+                <span className={`text-[11px] font-bold px-1.5 py-0.5 rounded font-mono ${
                   forma.tipo === 'ORIGINÁRIO' ? 'bg-amber-100 text-amber-900' : 'bg-slate-200 text-slate-800'
                 }`}>
                   {forma.tipo}
                 </span>
               </div>
               <p className="text-slate-600 text-[11px] leading-relaxed">{forma.conceito}</p>
-              <div className="bg-white p-2 rounded border border-slate-200 text-[10px] text-slate-500">
+              <div className="bg-white p-2 rounded border border-slate-200 text-[11px] text-slate-500">
                 <strong>Exemplo:</strong> {forma.exemploPratico}
               </div>
             </div>

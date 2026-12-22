@@ -1,3 +1,4 @@
+import { servirBuild } from './src/utils/arquivosEstaticos';
 import express from 'express';
 import type { Request, Response, NextFunction } from 'express';
 import path from 'path';
@@ -1440,14 +1441,7 @@ async function startServer() {
     app.use(vite.middlewares);
   } else {
     // Modo produção
-    const distPath = path.resolve(__dirname, 'dist');
-    app.use(express.static(distPath));
-    app.use((req: Request, res: Response, next: NextFunction) => {
-      if (req.method !== 'GET' || req.path.startsWith('/api')) {
-        return next();
-      }
-      res.sendFile(path.join(distPath, 'index.html'));
-    });
+    servirBuild(app, path.resolve(__dirname, 'dist'));
   }
 
   app.listen(PORT, '0.0.0.0', () => {

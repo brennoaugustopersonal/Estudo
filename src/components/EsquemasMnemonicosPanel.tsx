@@ -17,7 +17,7 @@ export const EsquemasMnemonicosPanel: React.FC<Props> = ({ dados }) => {
       {/* Header */}
       <div className="px-4 py-3 border-b border-orange-200/80 dark:border-[#242429] flex flex-wrap items-center justify-between gap-2 bg-white/70 dark:bg-[#141418]">
         <div className="space-y-0.5">
-          <div className="text-[10px] font-bold uppercase tracking-wider text-orange-700 dark:text-orange-400">
+          <div className="text-[11px] font-bold uppercase tracking-wider text-orange-700 dark:text-orange-400">
             {dados.categoria}
           </div>
           <h3 className="text-sm font-bold text-slate-900 dark:text-zinc-50 flex items-center gap-1.5">
@@ -67,7 +67,7 @@ export const EsquemasMnemonicosPanel: React.FC<Props> = ({ dados }) => {
                   <h4 className="text-xs font-bold text-slate-900 dark:text-zinc-50">
                     {esq.titulo}
                   </h4>
-                  <span className="text-[10px] font-mono uppercase tracking-wider px-2 py-0.5 rounded bg-orange-100 text-orange-800 dark:bg-orange-500/15 dark:text-orange-300 border border-orange-200 dark:border-orange-500/30">
+                  <span className="text-[11px] font-mono uppercase tracking-wider px-2 py-0.5 rounded bg-orange-100 text-orange-800 dark:bg-orange-500/15 dark:text-orange-300 border border-orange-200 dark:border-orange-500/30">
                     {esq.tipo.replace('-', ' ')}
                   </span>
                 </div>
@@ -96,7 +96,7 @@ export const EsquemasMnemonicosPanel: React.FC<Props> = ({ dados }) => {
                   >
                     <div className="flex items-center justify-between gap-1.5">
                       <span
-                        className={`text-[10px] font-mono font-bold px-1.5 py-0.5 rounded ${
+                        className={`text-[11px] font-mono font-bold px-1.5 py-0.5 rounded ${
                           etapa.destaque
                             ? 'bg-orange-600 text-white dark:bg-yellow-400 dark:text-zinc-950'
                             : 'bg-slate-200 text-slate-800 dark:bg-[#232329] dark:text-orange-300'
@@ -141,7 +141,7 @@ export const EsquemasMnemonicosPanel: React.FC<Props> = ({ dados }) => {
                     <span className="font-mono font-extrabold text-sm tracking-tight px-2 py-0.5 rounded bg-orange-600 text-white dark:bg-gradient-to-r dark:from-orange-500 dark:to-yellow-400 dark:text-zinc-950">
                       {mnem.sigla}
                     </span>
-                    <span className="text-[10px] font-medium text-slate-500 dark:text-zinc-400">
+                    <span className="text-[11px] font-medium text-slate-500 dark:text-zinc-400">
                       {mnem.gatilhoProva}
                     </span>
                   </div>

@@ -238,11 +238,11 @@ export const PaywallScreen: React.FC = () => {
                   <div className="space-y-1">
                     <div className="h-5 flex items-center">
                       {plano.selo ? (
-                        <span className="text-[10px] font-bold px-2 py-0.5 rounded bg-amber-100 dark:bg-amber-950/50 text-amber-800 dark:text-[#facc15] border border-amber-200 dark:border-amber-800/50">
+                        <span className="text-[11px] font-bold px-2 py-0.5 rounded bg-amber-100 dark:bg-amber-950/50 text-amber-800 dark:text-[#facc15] border border-amber-200 dark:border-amber-800/50">
                           {plano.selo}
                         </span>
                       ) : (
-                        <span className="text-[10px] font-bold uppercase tracking-wide text-slate-400 dark:text-[#7c7c8a]">
+                        <span className="text-[11px] font-bold uppercase tracking-wide text-slate-400 dark:text-[#7c7c8a]">
                           Plano padrão
                         </span>
                       )}

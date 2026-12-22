@@ -374,7 +374,7 @@ export const GlobalSearchModal: React.FC<GlobalSearchModalProps> = ({ aberto, ao
                   </div>
                   <div className="flex-1 min-w-0">
                     <div className="flex items-center gap-2">
-                      <span className={`px-1.5 py-0.5 rounded text-[10px] font-bold shrink-0 ${badge.cor}`}>
+                      <span className={`px-1.5 py-0.5 rounded text-[11px] font-bold shrink-0 ${badge.cor}`}>
                         {badge.label}
                       </span>
                       <span className="text-xs font-semibold text-slate-900 dark:text-slate-100 truncate">

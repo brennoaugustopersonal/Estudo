@@ -249,6 +249,7 @@ export const EditalMatrixView: React.FC = () => {
         <div className="flex items-center gap-1 p-1 bg-slate-100 rounded-lg shrink-0 self-start md:self-auto dark:bg-[#14141c]">
           <button
             type="button"
+            aria-pressed={visao === 'edital'}
             onClick={() => setVisao('edital')}
             className={`px-3 py-1.5 text-xs font-medium rounded-md transition-colors whitespace-nowrap cursor-pointer ${
               visao === 'edital' ? 'bg-white text-slate-900 shadow-xs font-semibold dark:bg-[#0b0b0f] dark:text-[#e6e6eb]' : 'text-slate-600 hover:text-slate-900 dark:text-[#b4b4c2] dark:hover:text-[#e6e6eb]'
@@ -258,6 +259,7 @@ export const EditalMatrixView: React.FC = () => {
           </button>
           <button
             type="button"
+            aria-pressed={visao === 'compartilhada'}
             onClick={() => setVisao('compartilhada')}
             className={`px-3 py-1.5 text-xs font-medium rounded-md transition-colors whitespace-nowrap cursor-pointer ${
               visao === 'compartilhada'
@@ -589,7 +591,7 @@ export const EditalMatrixView: React.FC = () => {
                           <h2 className="font-bold text-slate-900 text-base dark:text-[#e6e6eb]">{disc.nome}</h2>
                           {domDisc && domDisc.taxaAcerto !== null && (
                             <span
-                              className={`text-[10px] font-bold px-2 py-0.5 rounded-full tabular-nums ${
+                              className={`text-[11px] font-bold px-2 py-0.5 rounded-full tabular-nums ${
                                 domDisc.nivel === 'CONSOLIDADO'
                                   ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950/50 dark:text-emerald-300'
                                   : domDisc.nivel === 'EM_EVOLUCAO'

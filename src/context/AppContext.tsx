@@ -204,6 +204,7 @@ interface AppContextType {
   estatisticas: EstatisticasUsuario;
   topicosEstudados: Record<string, 'LIDO' | 'PRATICADO' | 'REVISADO' | 'DOMINADO'>;
   alternarAulaLida: (aulaId: string, titulo: string) => void;
+  creditarUmaVez: (pontos: number, descricao: string) => void;
   questoesFavoritas: string[];
   alternarFavorito: (questaoId: string) => void;
   anotacoesQuestoes: Record<string, string>;
@@ -770,6 +771,8 @@ export const AppProvider: React.FC<{ children: React.ReactNode; uid: string }> =
     licoesConcluidas,
     historicoXP,
     metasEstudo,
+    onboardingConcluido,
+    simuladosRecentes,
     progressoLeiSeca,
     historicoDiscursivas,
     estadoCronograma,
@@ -1772,6 +1775,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode; uid: string }> =
         estatisticas,
         topicosEstudados,
         alternarAulaLida,
+        creditarUmaVez,
         questoesFavoritas,
         alternarFavorito,
         anotacoesQuestoes,

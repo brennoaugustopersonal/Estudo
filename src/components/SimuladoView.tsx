@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useEffectEvent, useMemo, useCallback, useRef } from 'react';
+import { DialogoUI } from './DialogoUI';
 import { useApp } from '../context/AppContext';
 import {
   avaliarSimulado,
@@ -703,7 +704,7 @@ export const SimuladoView: React.FC = () => {
                 type="button"
                 onClick={handleIniciarSimuladoAdaptativo}
                 disabled={bancoQuestoesCarregando || !previaAdaptativa.questoes.length}
-                className="min-h-11 px-4 py-2 text-xs font-bold text-white bg-indigo-700 hover:bg-indigo-800 rounded-lg transition-colors inline-flex items-center gap-1.5 cursor-pointer disabled:cursor-not-allowed disabled:opacity-60"
+                className="min-h-11 px-4 py-2 text-xs font-bold text-white bg-orange-600 hover:bg-orange-700 rounded-lg transition-colors inline-flex items-center gap-1.5 cursor-pointer disabled:cursor-not-allowed disabled:opacity-60"
               >
                 <Sparkles className="w-3.5 h-3.5" />
                 <span>{bancoQuestoesCarregando ? 'Carregando banco' : previaAdaptativa.aviso
@@ -790,7 +791,7 @@ export const SimuladoView: React.FC = () => {
                 {bannerPreset && (
                   <div className="bg-slate-900 text-white rounded-xl px-4 py-3 text-xs flex items-center justify-between gap-3">
                     <div>
-                      <span className="text-slate-400 block text-[10px] uppercase tracking-wider">
+                      <span className="text-slate-400 block text-[11px] uppercase tracking-wider">
                         Configuração do simulado
                       </span>
                       <strong className="font-semibold">{bannerPreset}</strong>
@@ -1612,11 +1613,8 @@ export const SimuladoView: React.FC = () => {
               setConfirmoPendencias(false);
             };
             return (
-              <div className="fixed inset-0 z-50 bg-slate-900/50 dark:bg-black/75 backdrop-blur-xs flex items-center justify-center p-4">
+              <DialogoUI tituloId="titulo-confirmar-entrega" aoFechar={() => setModalConfirmacaoAberto(false)}>
                 <div
-                  role="dialog"
-                  aria-modal="true"
-                  aria-labelledby="titulo-confirmar-entrega"
                   className="bg-white dark:bg-[#0e0e14] text-slate-900 dark:text-[#e6e6eb] rounded-2xl max-w-lg w-full p-6 shadow-2xl border border-slate-200 dark:border-[#242430] space-y-4 max-h-[90vh] overflow-y-auto"
                 >
                   <div className="space-y-1">
@@ -1728,7 +1726,7 @@ export const SimuladoView: React.FC = () => {
                     </button>
                   </div>
                 </div>
-              </div>
+              </DialogoUI>
             );
           })()}
         </div>

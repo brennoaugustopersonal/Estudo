@@ -77,7 +77,7 @@ export const BlocoPlano: React.FC<BlocoPlanoProps> = ({ bloco, dataIso, concluid
       <button
         type="button"
         onClick={abrir}
-        aria-label={`Abrir: ${bloco.titulo}`}
+        aria-label={`${concluido ? 'Rever' : 'Começar'}: ${bloco.titulo}`}
         className={`shrink-0 px-3 py-2 rounded-lg text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer ${
           concluido
             ? 'text-slate-700 border border-slate-300 hover:bg-slate-50'

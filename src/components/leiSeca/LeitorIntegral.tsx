@@ -285,7 +285,7 @@ export const LeitorIntegral: React.FC<{ lei: LeiDoAcervo; artigoInicial?: string
   return (
     <div className="bg-white border border-slate-200 rounded-xl">
       {/* No celular só a busca fica presa no topo; os filtros rolam com o texto. */}
-      <div className="contents sm:block sm:sticky sm:top-16 sm:z-10 sm:bg-white sm:border-b sm:border-slate-200 sm:rounded-t-xl sm:px-6 sm:py-3 sm:space-y-2.5">
+      <div className="contents sm:block sm:sticky sm:top-16 sm:z-10 sm:bg-white sm:dark:bg-[#0b0b0f] sm:border-b sm:border-slate-200 sm:dark:border-[#1b1b22] sm:rounded-t-xl sm:px-6 sm:py-3 sm:space-y-2.5">
         <div className="sticky top-16 z-10 sm:static flex gap-2 bg-white p-3 sm:p-0 border-b border-slate-200 sm:border-0 rounded-t-xl">
           <form onSubmit={enviarBusca} className="relative flex-1 min-w-0" role="search">
             <Search className="w-4 h-4 text-slate-500 absolute left-3 top-1/2 -translate-y-1/2" />
@@ -375,7 +375,7 @@ export const LeitorIntegral: React.FC<{ lei: LeiDoAcervo; artigoInicial?: string
               Continuar no art. {(texto.blocos[continuar] as ArtigoIntegral).n}
             </button>
           )}
-          <span className="ml-auto text-slate-500 tabular-nums">
+          <span className="ml-auto text-slate-600 tabular-nums">
             {totalLidos} de {lei.integral!.artigos} lidos
           </span>
         </div>

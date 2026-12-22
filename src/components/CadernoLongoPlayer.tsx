@@ -409,7 +409,7 @@ export const CadernoLongoPlayer: React.FC<CadernoLongoPlayerProps> = ({ cadernoI
         <section className="lg:col-span-6 bg-white border border-slate-200 rounded-xl overflow-hidden lg:sticky lg:top-20">
           <div className="px-5 py-3.5 bg-slate-50 border-b border-slate-200 flex items-center justify-between gap-2">
             <div className="min-w-0">
-              <span className="text-[10px] font-mono uppercase tracking-wider text-slate-500 block">
+              <span className="text-[11px] font-mono uppercase tracking-wider text-slate-500 block">
                 {textoVinculado.referencia}
               </span>
               <h3 className="text-sm font-bold text-slate-900 truncate">{textoVinculado.titulo}</h3>

@@ -171,7 +171,7 @@ export const AccountModal: React.FC<AccountModalProps> = ({
               </div>
             </div>
             {isAdmin && (
-              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-amber-100 dark:bg-amber-950/50 text-amber-800 dark:text-[#facc15] text-[10px] font-bold">
+              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-amber-100 dark:bg-amber-950/50 text-amber-800 dark:text-[#facc15] text-[11px] font-bold">
                 <Crown className="w-3 h-3" /> Admin
               </span>
             )}

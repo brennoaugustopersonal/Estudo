@@ -209,7 +209,7 @@ export const LevelUpBanner: React.FC<LevelUpBannerProps> = ({
     >
       <div className="p-4 flex items-center gap-3.5">
         <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-orange-600 to-amber-400 text-slate-950 flex flex-col items-center justify-center font-extrabold shrink-0 shadow-md">
-          <span className="text-[10px] leading-none font-bold opacity-80">Nv.</span>
+          <span className="text-[11px] leading-none font-bold opacity-80">Nv.</span>
           <span className="text-lg leading-tight tabular-nums font-mono">
             {evento.nivelNovo.nivel}
           </span>

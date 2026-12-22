@@ -199,7 +199,7 @@ export const AdminSubscribersTable: React.FC<AdminSubscribersTableProps> = ({
 
       {/* Tabela compacta */}
       <div className="rounded-xl border border-slate-200 dark:border-[#1b1b22] bg-white dark:bg-[#0b0b0f] overflow-hidden">
-        <div className="overflow-x-auto">
+        <div className="overflow-x-auto" role="region" aria-label="Tabela de assinantes" tabIndex={0}>
           <table className="w-full text-left border-collapse text-xs">
             <thead>
               <tr className="border-b border-slate-100 dark:border-[#1b1b22] bg-slate-50/70 dark:bg-[#0e0e13] text-[11px] font-medium text-slate-500 dark:text-[#848494]">

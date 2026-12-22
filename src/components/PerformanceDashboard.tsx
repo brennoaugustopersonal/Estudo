@@ -366,7 +366,7 @@ export const PerformanceDashboard: React.FC = () => {
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-slate-100 pb-5">
           <div className="flex items-start gap-4">
             <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-slate-900 to-orange-950 dark:from-orange-600 dark:to-amber-500 text-white dark:text-zinc-950 flex flex-col items-center justify-center font-extrabold shadow-sm shrink-0">
-              <span className="text-[10px] uppercase font-semibold text-orange-200 dark:text-zinc-900 tracking-wider">Nível</span>
+              <span className="text-[11px] uppercase font-semibold text-orange-200 dark:text-zinc-900 tracking-wider">Nível</span>
               <span className="text-xl tabular-nums leading-none">{nivelUsuario.nivel}</span>
             </div>
             <div>
@@ -436,7 +436,7 @@ export const PerformanceDashboard: React.FC = () => {
               return (
                 <div
                   key={patente.nivel}
-                  className={`px-2 py-1.5 rounded-lg border text-[10px] leading-tight transition-colors ${
+                  className={`px-2 py-1.5 rounded-lg border text-[11px] leading-tight transition-colors ${
                     atual
                       ? 'bg-slate-900 dark:bg-orange-600 text-white border-slate-900 dark:border-orange-500 font-bold shadow-xs animate-badge-pop'
                       : alcancada
@@ -491,7 +491,7 @@ export const PerformanceDashboard: React.FC = () => {
                         <span className={`font-bold truncate ${medalha.desbloqueada ? 'text-slate-900 dark:text-[#f4f4f6]' : 'text-slate-600 dark:text-[#a7a7b5]'}`}>
                           {medalha.titulo}
                         </span>
-                        <span className="text-[10px] font-bold font-mono tabular-nums text-orange-700 dark:text-[#facc15] shrink-0">
+                        <span className="text-[11px] font-bold font-mono tabular-nums text-orange-700 dark:text-[#facc15] shrink-0">
                           +{medalha.xpRecompensa} XP
                         </span>
                       </div>
@@ -551,7 +551,7 @@ export const PerformanceDashboard: React.FC = () => {
                 >
                   <div className="truncate min-w-0">
                     <span className="font-medium text-slate-800 dark:text-[#e6e6eb] block truncate">{item.descricao}</span>
-                    <span className="text-[10px] text-slate-400 dark:text-[#848494] tabular-nums">
+                    <span className="text-[11px] text-slate-400 dark:text-[#848494] tabular-nums">
                       {new Date(item.data).toLocaleDateString('pt-BR')}
                     </span>
                   </div>

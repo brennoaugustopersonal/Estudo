@@ -330,7 +330,7 @@ export const TopBar: React.FC<TopBarProps> = ({
               )}
 
               <div>
-                <div className="px-2 pb-1.5 text-[10px] font-bold uppercase tracking-wider text-slate-400 dark:text-zinc-500">
+                <div className="px-2 pb-1.5 text-[11px] font-bold uppercase tracking-wider text-slate-400 dark:text-zinc-500">
                   Estudo Principal
                 </div>
                 <div className="space-y-0.5">
@@ -356,7 +356,7 @@ export const TopBar: React.FC<TopBarProps> = ({
               </div>
 
               <div>
-                <div className="px-2 pb-1.5 text-[10px] font-bold uppercase tracking-wider text-slate-400 dark:text-zinc-500">
+                <div className="px-2 pb-1.5 text-[11px] font-bold uppercase tracking-wider text-slate-400 dark:text-zinc-500">
                   Prática Ativa & Ferramentas
                 </div>
                 <div className="space-y-0.5">

@@ -290,7 +290,7 @@ export const ImmersiveQuestionMode: React.FC<ImmersiveQuestionModeProps> = ({
         {/* Grade de KPIs */}
         <div className={`grid gap-3 ${modoRelatorio ? 'grid-cols-2 sm:grid-cols-3 lg:grid-cols-6' : 'grid-cols-2'}`}>
           <div className="p-3.5 rounded-xl bg-white border border-slate-200 dark:bg-[#141418] dark:border-zinc-800">
-            <span className="text-[10px] uppercase tracking-wider font-semibold text-slate-500 dark:text-zinc-400 block">
+            <span className="text-[11px] uppercase tracking-wider font-semibold text-slate-500 dark:text-zinc-400 block">
               Média / Item
             </span>
             <span className="text-lg font-bold font-mono tabular-nums text-slate-900 dark:text-yellow-300 mt-0.5 block">
@@ -299,7 +299,7 @@ export const ImmersiveQuestionMode: React.FC<ImmersiveQuestionModeProps> = ({
           </div>
 
           <div className="p-3.5 rounded-xl bg-white border border-slate-200 dark:bg-[#141418] dark:border-zinc-800">
-            <span className="text-[10px] uppercase tracking-wider font-semibold text-slate-500 dark:text-zinc-400 block">
+            <span className="text-[11px] uppercase tracking-wider font-semibold text-slate-500 dark:text-zinc-400 block">
               Na Meta (≤2m)
             </span>
             <span className="text-lg font-bold font-mono tabular-nums text-emerald-700 dark:text-emerald-400 mt-0.5 block">
@@ -308,43 +308,43 @@ export const ImmersiveQuestionMode: React.FC<ImmersiveQuestionModeProps> = ({
           </div>
 
           <div className="p-3.5 rounded-xl bg-white border border-slate-200 dark:bg-[#141418] dark:border-zinc-800">
-            <span className="text-[10px] uppercase tracking-wider font-semibold text-slate-500 dark:text-zinc-400 block">
+            <span className="text-[11px] uppercase tracking-wider font-semibold text-slate-500 dark:text-zinc-400 block">
               Mais Rápida
             </span>
             <span className="text-lg font-bold font-mono tabular-nums text-slate-900 dark:text-zinc-100 mt-0.5 block">
               {stats.maisRapida ? formatarCronometro(stats.maisRapida.tempoSegundos) : '--:--'}
             </span>
             {stats.maisRapida && (
-              <span className="text-[10px] text-slate-500 dark:text-zinc-400">Item #{stats.maisRapida.numeroOrdem}</span>
+              <span className="text-[11px] text-slate-500 dark:text-zinc-400">Item #{stats.maisRapida.numeroOrdem}</span>
             )}
           </div>
 
           <div className="p-3.5 rounded-xl bg-white border border-slate-200 dark:bg-[#141418] dark:border-zinc-800">
-            <span className="text-[10px] uppercase tracking-wider font-semibold text-slate-500 dark:text-zinc-400 block">
+            <span className="text-[11px] uppercase tracking-wider font-semibold text-slate-500 dark:text-zinc-400 block">
               Mais Lenta
             </span>
             <span className="text-lg font-bold font-mono tabular-nums text-orange-700 dark:text-orange-400 mt-0.5 block">
               {stats.maisLenta ? formatarCronometro(stats.maisLenta.tempoSegundos) : '--:--'}
             </span>
             {stats.maisLenta && (
-              <span className="text-[10px] text-slate-500 dark:text-zinc-400">Item #{stats.maisLenta.numeroOrdem}</span>
+              <span className="text-[11px] text-slate-500 dark:text-zinc-400">Item #{stats.maisLenta.numeroOrdem}</span>
             )}
           </div>
 
           <div className="p-3.5 rounded-xl bg-white border border-slate-200 dark:bg-[#141418] dark:border-zinc-800">
-            <span className="text-[10px] uppercase tracking-wider font-semibold text-slate-500 dark:text-zinc-400 block">
+            <span className="text-[11px] uppercase tracking-wider font-semibold text-slate-500 dark:text-zinc-400 block">
               Precisão
             </span>
             <span className="text-lg font-bold font-mono tabular-nums text-slate-900 dark:text-zinc-100 mt-0.5 block">
               {stats.taxaAcerto}%
             </span>
-            <span className="text-[10px] text-slate-500 dark:text-zinc-400">
+            <span className="text-[11px] text-slate-500 dark:text-zinc-400">
               {stats.acertos}✓ · {stats.erros}✗
             </span>
           </div>
 
           <div className="p-3.5 rounded-xl bg-white border border-slate-200 dark:bg-[#141418] dark:border-zinc-800">
-            <span className="text-[10px] uppercase tracking-wider font-semibold text-slate-500 dark:text-zinc-400 block">
+            <span className="text-[11px] uppercase tracking-wider font-semibold text-slate-500 dark:text-zinc-400 block">
               Tempo Total
             </span>
             <span className="text-lg font-bold font-mono tabular-nums text-slate-900 dark:text-zinc-100 mt-0.5 block">
@@ -456,7 +456,7 @@ export const ImmersiveQuestionMode: React.FC<ImmersiveQuestionModeProps> = ({
                   </button>
                 );
               })}
-              <div className="flex items-center justify-between text-[10px] text-slate-500 dark:text-zinc-500 pt-1">
+              <div className="flex items-center justify-between text-[11px] text-slate-500 dark:text-zinc-500 pt-1">
                 <span>Linha tracejada = meta de {formatarTempoCurto(META_SEGUNDOS_POR_QUESTAO)}</span>
                 <span className="flex items-center gap-2">
                   <span className="inline-flex items-center gap-1">
@@ -544,7 +544,7 @@ export const ImmersiveQuestionMode: React.FC<ImmersiveQuestionModeProps> = ({
                   {questaoAtual.disciplinaNome}
                 </span>
               </div>
-              <span className="hidden sm:block text-[10px] text-slate-500 dark:text-zinc-500 truncate max-w-[260px]">
+              <span className="hidden sm:block text-[11px] text-slate-500 dark:text-zinc-500 truncate max-w-[260px]">
                 {questaoAtual.banca} · {questaoAtual.ano}
               </span>
             </div>
@@ -569,7 +569,7 @@ export const ImmersiveQuestionMode: React.FC<ImmersiveQuestionModeProps> = ({
                     {formatarCronometro(segundosExibidos)}
                   </span>
                 </div>
-                <span className="text-[10px] font-semibold text-slate-500 dark:text-zinc-400">
+                <span className="text-[11px] font-semibold text-slate-500 dark:text-zinc-400">
                   {cronometroPausado && !respondida ? 'Pausado' : metaRitmo.label}
                 </span>
                 {!respondida && (
@@ -894,7 +894,7 @@ export const ImmersiveQuestionMode: React.FC<ImmersiveQuestionModeProps> = ({
               </button>
             </div>
 
-            <div className="hidden md:flex items-center justify-center gap-4 text-[10px] text-slate-400 dark:text-zinc-500">
+            <div className="hidden md:flex items-center justify-center gap-4 text-[11px] text-slate-400 dark:text-zinc-500">
               <span>A–E selecionar</span>
               <span>Enter confirmar / avançar</span>
               <span>Espaço pausar</span>

@@ -21,6 +21,14 @@
     --text-muted: #9898a6;
   }
 
+  /* Toque: nenhum botão com menos de 36px de altura, salvo onde uma classe define outra medida. */
+  @media (pointer: coarse) {
+    main button:not([role='switch']),
+    dialog button:not([role='switch']) {
+      min-height: 2.25rem;
+    }
+  }
+
   body {
     font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
     color: #0f172a;

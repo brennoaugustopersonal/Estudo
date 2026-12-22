@@ -262,7 +262,7 @@ export const LeiSecaView: React.FC = () => {
                                 }`}
                               >
                                 <span className="block text-sm font-medium leading-snug">{l.nome}</span>
-                                <span className={`block text-xs mt-0.5 ${ativa ? 'text-slate-200' : 'text-slate-600'}`}>
+                                <span className={`block text-xs mt-0.5 ${ativa ? 'text-white' : 'text-slate-600'}`}>
                                   {l.norma}
                                   {lidos ? ` · ${lidos} lidos` : ''}
                                   {l.integral?.mudancas ? ` · ${l.integral.mudancas} mudaram` : ''}
