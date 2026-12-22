@@ -1,4 +1,4 @@
-import { servirBuild } from './src/utils/arquivosEstaticos';
+import { servirBuild } from './src/utils/arquivosEstaticos.ts';
 import express from 'express';
 import type { Request, Response, NextFunction } from 'express';
 import path from 'path';
