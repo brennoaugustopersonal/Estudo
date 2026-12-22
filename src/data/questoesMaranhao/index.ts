@@ -7,10 +7,12 @@ import { BATERIAS_MA_COMPLEMENTOS } from './complementos';
 import { BATERIAS_MA_EDUCACAO } from './educacao';
 import { BATERIAS_MA_FINANCAS } from './financas';
 import { BATERIAS_IMPERATRIZ } from './imperatriz';
+import { BATERIAS_LEIS_IMPERATRIZ } from './imperatrizLeis';
 import { BATERIAS_MA_GERAIS } from './gerais';
 import { BATERIAS_MA_GESTAO } from './gestao';
 import { BATERIAS_MA_PESSOAS } from './pessoas';
 import { BATERIAS_MA_PREVIDENCIA } from './previdencia';
+import { BATERIAS_PSICOLOGIA_ETICA } from './psicologiaEtica';
 import { BATERIAS_MA_PSICO_SOCIAL } from './psicologiaServicoSocial';
 import { BATERIAS_MA_TRANSITO_EDUCACAO } from './transitoEducacao';
 
@@ -39,4 +41,5 @@ export const QUESTOES_MARANHAO: Questao[] = [
   ...BATERIAS.flatMap((b) => questoesDaBateria(b, tituloDaAula(b.aula), carreiras(b.aula))),
   // Estas aulas já tinham bateria em questoesPorAula: o prefixo próprio evita ID repetido.
   ...BATERIAS_IMPERATRIZ.flatMap((b) => questoesDaBateria(b, tituloDaAula(b.aula), carreiras(b.aula), 'itz')),
+  ...[...BATERIAS_LEIS_IMPERATRIZ, ...BATERIAS_PSICOLOGIA_ETICA].flatMap((b) => questoesDaBateria(b, tituloDaAula(b.aula), carreiras(b.aula), 'itzlei')),
 ];

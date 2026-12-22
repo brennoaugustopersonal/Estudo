@@ -562,6 +562,30 @@ const DISCIPLINAS_EXTRAS_POR_CONCURSO: Record<string, DisciplinaEdital[]> = {
           teoriaTopicoId: 'estatuto-imperatriz-prazos',
           questoesDisciplinaId: 'legislacao-imperatriz',
         },
+        {
+          id: 'setran-carreira-agente',
+          nome: '3. Carreira do Agente Municipal de Trânsito (Lei nº 1.593/2015, arts. 188 a 195)',
+          subitens: [
+            'Classes Iniciante, A, B, C e D: requisitos e percentuais',
+            'Atribuições do agente e limites da autuação',
+            'Gratificações de risco de morte, motorista e educação no trânsito',
+          ],
+          teoriaModuloId: 'legislacao-municipal-imperatriz',
+          teoriaTopicoId: 'itz-carreira-agente-transito-1593',
+          questoesDisciplinaId: 'legislacao-imperatriz',
+        },
+        {
+          id: 'setran-lei-organica',
+          nome: '4. Lei Orgânica do Município de Imperatriz',
+          subitens: [
+            'Câmara Municipal, Prefeito e processo legislativo',
+            'Participação popular e consulta popular',
+            'Bens municipais, contas e controle externo',
+          ],
+          teoriaModuloId: 'legislacao-municipal-imperatriz',
+          teoriaTopicoId: 'lei-organica-imperatriz',
+          questoesDisciplinaId: 'legislacao-imperatriz',
+        },
       ],
     },
     {

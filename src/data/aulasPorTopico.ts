@@ -9,7 +9,7 @@ export const TOPICOS_DE_TREINO_POR_AULA: Record<string, string[]> = {
   'matematica-porcentagem-regra-tres-combinatoria': ['porcentagem-juros-combinatoria', 'rlm-matematica-basica'],
   'rlm-conjuntos-combinatoria': ['analise-combinatoria'],
   'rlm-matrizes-sistemas-juros-compostos': ['juros-compostos-porcentagem'],
-  'estatuto-imperatriz-prazos': ['lei-municipal-844', 'lei-organica-imperatriz', 'estatuto-servidores-imperatriz'],
+  'estatuto-imperatriz-prazos': ['lei-municipal-844', 'estatuto-servidores-imperatriz'],
   'art-144-seguranca-publica': ['prf-competencia-art144', 'policias-penais-ec104', 'regime-pmdf-uniao'],
   'art-5-garantias-fundamentais': ['art-5-direitos-garantias', 'art-5-direitos-fundamentais', 'remedios-constitucionais', 'direitos-garantias-art5'],
   'administracao-publica-cf-37-41': ['adm-publica-art-37', 'garantias-vedacoes-militares-cf'],

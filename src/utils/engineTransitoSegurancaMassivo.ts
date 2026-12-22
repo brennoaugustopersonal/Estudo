@@ -183,7 +183,7 @@ const NUCLEOS_TRANSITO_LOCAL: NucleoTransito[] = [
   {
     id: 'li01', disciplinaId: 'legislacao-imperatriz', concursos: ['gmi-imperatriz', 'transito-imperatriz'], topicoId: 'estatuto-servidores-imperatriz', topicoNome: 'Estatuto dos Servidores de Imperatriz (Lei Ordinária 1.593/2015)',
     tema: 'estágio probatório, posse, exercício e penalidades disciplinares na Lei 1.593/2015 de Imperatriz',
-    correta: 'no regime estatutário de Imperatriz (Lei 1.593/2015 e Art. 41 CF/88), a estabilidade adquire-se após 3 anos de efetivo exercício mediante avaliação especial de desempenho; a posse ocorre no prazo legal após a nomeação, iniciando-se o efetivo desempenho no exercício',
+    correta: 'no regime estatutário de Imperatriz (Lei 1.593/2015 e Art. 41 CF/88), a estabilidade adquire-se após 3 anos de efetivo exercício mediante avaliação especial de desempenho; a posse ocorre em até 30 dias e o exercício começa em até 5 dias úteis da posse',
     falsa: 'na Lei 1.593/2015 de Imperatriz, o servidor municipal adquire estabilidade automática após 2 anos da nomeação, dispensada avaliação especial de desempenho',
     distratores: [
       'a suspensão disciplinar no regime estatutário municipal pode ser aplicada pelo prazo de até 180 dias sem processo administrativo',
@@ -350,8 +350,8 @@ const ASPECTOS_TRANSITO: Record<string, AspectoTransito[]> = {
   ],
   li01: [
     { rotulo: 'estabilidade do servidor', texto: 'no regime estatutário de Imperatriz, a estabilidade adquire-se após 3 anos de efetivo exercício mediante avaliação especial de desempenho' },
-    { rotulo: 'posse e nomeação', texto: 'a posse ocorre no prazo legal após a nomeação do servidor' },
-    { rotulo: 'início do exercício', texto: 'o efetivo desempenho das funções inicia-se com o exercício do cargo' },
+    { rotulo: 'posse e nomeação', texto: 'depois da posse, o servidor tem até 5 dias úteis para entrar em exercício' },
+    { rotulo: 'início do exercício', texto: 'a posse ocorre em até 30 dias, contados da apresentação do servidor' },
   ],
   li02: [
     { rotulo: 'organização do poder executivo', texto: 'a Lei Orgânica de Imperatriz organiza o Poder Executivo municipal, composto pelo Prefeito e por Secretarias como a SETRAN' },

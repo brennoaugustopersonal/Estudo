@@ -638,8 +638,8 @@ const CONCURSOS_BASE_DATA: Concurso[] = [
             id: 'lei-municipal-844',
             nome: '1. Estatuto dos Servidores de Imperatriz (Lei Municipal nº 1.593/2015)',
             subitens: [
-              'Regime jurídico, formas de provimento (nomeação, readaptação, reversão, reintegração) e vacância',
-              'Prazos críticos: Posse em 30 dias (+30) e Exercício em 15 DIAS',
+              'Seis formas de provimento (art. 8º) e oito de vacância (art. 32)',
+              'Prazos críticos: posse em até 30 dias e exercício em até 5 dias úteis',
               'Estágio probatório (36 meses), direitos, vantagens, licenças e afastamentos',
             ],
             teoriaModuloId: 'legislacao-municipal-imperatriz',
@@ -651,8 +651,8 @@ const CONCURSOS_BASE_DATA: Concurso[] = [
             nome: '2. Regime Disciplinar, PAD (Lei 1.593/15), Lei Orgânica e Código de Posturas',
             subitens: [
               'Deveres, proibições, acumulação de cargos e responsabilidade civil/penal/administrativa',
-              'Penalidades: advertência, suspensão (até 90 dias), demissão e cassação de aposentadoria',
-              'Sindicância (30d) vs Processo Administrativo Disciplinar - PAD (60d + 60d)',
+              'Penalidades: advertência, suspensão (até 3 dias, art. 110) e demissão',
+              'Sindicância (30 dias) e PAD (60 dias), cada um prorrogável uma única vez',
               'Lei Orgânica de Imperatriz e poder de polícia sanitário, urbanístico e de posturas',
             ],
             teoriaModuloId: 'legislacao-municipal-imperatriz',
@@ -954,7 +954,7 @@ const CONCURSOS_BASE_DATA: Concurso[] = [
             id: 'lei-municipal-844',
             nome: '2. Estatuto dos Servidores de Imperatriz (Lei Municipal nº 1.593/2015)',
             subitens: [
-              'Provimento, posse (30d), exercício (15d) e estágio probatório',
+              'Provimento, posse (30 dias), exercício (5 dias úteis) e estágio probatório',
               'Deveres, proibições e penalidades disciplinares (advertência, suspensão e demissão)',
               'Prazos do PAD e garantias do agente público efetivo',
             ],

@@ -2,7 +2,6 @@
 export const PEGADINHAS_PRINCIPAIS: Record<string, [certo: string, pegadinha: string]> = {
   'fundacao-imperatriz': ['Imperatriz foi fundada em 16 de julho de 1852, a partir da navegação pelo rio Tocantins.', 'Imperatriz nasceu com a construção da Estrada de Ferro Carajás.'],
   'negacao-equivalencia-de-morgan': ['A negação de "Se chove, fico em casa" é "Chove e não fico em casa".', 'A negação de "Se chove, fico em casa" é "Se não chove, não fico em casa".'],
-  'estatuto-imperatriz-prazos': ['Em Imperatriz, o servidor empossado tem 15 dias para entrar em exercício (Lei Municipal nº 1.593/2015).', 'Em Imperatriz, o servidor empossado tem 30 dias para entrar em exercício.'],
   'art-144-seguranca-publica': ['As polícias penais federal, estaduais e distrital são órgãos de segurança pública desde a EC nº 104/2019.', 'A Polícia Penal não está entre os órgãos de segurança pública do art. 144 da Constituição.'],
   'art-5-garantias-fundamentais': ['O mandado judicial só autoriza entrar na casa sem consentimento durante o dia.', 'Com mandado judicial, a autoridade pode entrar na casa a qualquer hora, inclusive à noite.'],
   'teoria-do-crime-tripartite': ['A legítima defesa exige agressão injusta atual ou iminente.', 'A legítima defesa ampara quem reage a agressão já encerrada ou apenas futura.'],

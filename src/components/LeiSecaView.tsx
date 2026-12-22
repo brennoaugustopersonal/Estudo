@@ -34,7 +34,7 @@ const CabecalhoLei: React.FC<{ lei: LeiDoAcervo }> = ({ lei }) => {
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-1 text-orange-700 hover:underline"
               >
-                conferir na Câmara <ExternalLink className="w-3 h-3" />
+                conferir {enderecoDaLei(lei.integral.fonte).includes('planalto') ? 'no Planalto' : 'na Câmara'} <ExternalLink className="w-3 h-3" />
               </a>
             </>
           )}

@@ -128,48 +128,6 @@ export const TEORIA_EXPANSAO_PARTE_2: Record<string, TopicoTeoriaItem[]> = {
     },
   ],
 
-  'legislacao-municipal-imperatriz': [
-    {
-      id: 'provimento-vacancia-estabilidade-1593',
-      titulo: 'Formas de Provimento, Vacância e Estágio Probatório (Lei Municipal nº 1.593/2015)',
-      subtitulo: 'Nomeação, Readaptação, Reversão, Reintegração, Recondução, Aproveitamento e Vacância',
-      artigosOuFundamentos: [
-        'Provimento Originário: apenas a NOMEAÇÃO (em caráter efetivo via concurso público ou em comissão de livre nomeação/exoneração)',
-        'Provimentos Derivados Clássicos: Readaptação (limitação física/mental), Reversão (retorno do aposentado), Reintegração (retorno do estável cuja demissão foi invalidada), Recondução (retorno do estável ao cargo anterior por inabilitação em estágio ou reintegração do anterior ocupante) e Aproveitamento (retorno do servidor em disponibilidade)',
-        'Formas de Vacância: exoneração, demissão, promoção, readaptação, aposentadoria, posse em outro cargo inacumulável e falecimento',
-        'Exoneração NÃO é punição (pode ocorrer a pedido ou de ofício quando não satisfeito o estágio probatório ou não entrar em exercício no prazo); DEMISSÃO é penalidade disciplinar grave',
-      ],
-      resumoDoutrinario:
-        'O Estatuto do Servidor Público Municipal Efetivo de Imperatriz (Lei Municipal nº 1.593/2015) segue a matriz constitucional dos regimes estatutários brasileiros. A FSADU adora trocar os conceitos dos provimentos derivados começados por "RE": Reintegração (demissão anulada), Reversão (velhinho aposentado volta), Readaptação (adapta função por limitação de saúde) e Recondução (volta ao cargo anterior). Note que a Readaptação gera simultaneamente vacância do cargo antigo e provimento do novo!',
-      mnemonicos: [
-        {
-          sigla: 'Os 4 REs do Provimento',
-          significado: 'REintegração (demissão anulada) | REversão (aposentado volta) | REadaptação (saúde) | REcondução (volta ao cargo anterior)',
-          aplicacao: 'Associe cada nome ao motivo da volta ou da mudança do servidor.',
-        },
-      ],
-      armadilhaBanca:
-        'Classificar a EXONERAÇÃO como penalidade disciplinar (ERRADO — exoneração não tem caráter punitivo) ou confundir Reversão (aposentado) com Reintegração (demitido).',
-      questoesRelacionadasIds: ['exp-itz-est-01'],
-    },
-    {
-      id: 'regime-disciplinar-pad-imperatriz',
-      titulo: 'Deveres, Proibições, Penalidades e Processo Administrativo Disciplinar (PAD)',
-      subtitulo: 'Advertência, Suspensão, Demissão, Acumulação Ilegal e Prazos Prescricionais Disciplinares',
-      artigosOuFundamentos: [
-        'Penalidades Disciplinares Principais: Advertência (por escrito, infrações leves), Suspensão (até 90 dias, reincidência de falta punida com advertência ou violação de proibições menos graves), Demissão, Cassação de Aposentadoria/Disponibilidade e Destituição de Cargo em Comissão',
-        'Sindicância (apuração sumária: arquivamento, advertência ou suspensão até 30 dias; se pena maior, instaura-se PAD) vs PAD (obrigatório para suspensão > 30 dias, demissão ou cassação)',
-        'Garantias no PAD: contraditório, ampla defesa, comissão imparcial e vedação de aplicação de penalidade sem prévia oportunidade de defesa (Súmula Vinculante 5: advogado é facultativo)',
-        'Independência das Instâncias (Civil, Penal e Administrativa): a absolvição penal SÓ vincula a esfera administrativa quando reconhecer NEGATIVA DE AUTORIA ou INEXISTÊNCIA DO FATO (falta de provas no penal NÃO impede demissão no PAD!)',
-      ],
-      resumoDoutrinario:
-        'Para Guardas Municipais e Agentes de Trânsito de Imperatriz, o regime disciplinar é cobrado tanto na literalidade das penalidades quanto na regra de comunicação entre as esferas penal e administrativa. Lembre que a demissão a bem do serviço público por improbidade, corrupção ou abandono de cargo independe de condenação criminal prévia, e a absolvição criminal por "insuficiência de provas" (Art. 386, VII CPP) NÃO anula o PAD.',
-      armadilhaBanca:
-        'Afirmar que a absolvição do servidor na Justiça Criminal por falta de provas obriga a Prefeitura a reintegrá-lo no cargo (ERRADO — apenas inexistência do fato ou negativa de autoria vinculam a Administração).',
-      questoesRelacionadasIds: ['exp-itz-est-02'],
-    },
-  ],
-
   'historia-geo-imperatriz-ma': [
     {
       id: 'mobilidade-urbana-biomas-maranhao',

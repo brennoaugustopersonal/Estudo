@@ -80,6 +80,18 @@ const TOPICOS_EXTRAS_POR_DISCIPLINA: Record<string, Record<string, TopicoEdital[
         teoriaTopicoId: 'itz-codigo-posturas-poder-policia-municipal',
         questoesDisciplinaId: 'legislacao-imperatriz',
       },
+      {
+        id: 'gmi-lei-organica',
+        nome: '4. Lei Orgânica do Município de Imperatriz',
+        subitens: [
+          'Câmara Municipal, Prefeito e processo legislativo',
+          'Participação popular e consulta popular',
+          'Bens municipais, contas e controle externo',
+        ],
+        teoriaModuloId: 'legislacao-municipal-imperatriz',
+        teoriaTopicoId: 'lei-organica-imperatriz',
+        questoesDisciplinaId: 'legislacao-imperatriz',
+      },
     ],
   },
   'transito-imperatriz': {

@@ -763,7 +763,7 @@ const CADERNOS_COMPLETOS_RAW: CadernoCompletoRaw[] = [
       {
         id: 'bloco-gmi-2',
         nome: 'Bloco II — Legislação Específica da GMI & STF',
-        descricao: 'Lei 13.022/14, ADPF 995, ADC 38 e Lei Municipal 1.593/15.',
+        descricao: 'Lei 13.022/14, ADPF 995 e ADC 38.',
         questoesIds: ['cad-gmi-q3', 'cad-gmi-q4', 'cad-gmi-q5', 'cad-gmi-q6'],
       },
     ],
@@ -858,7 +858,7 @@ const CADERNOS_COMPLETOS_RAW: CadernoCompletoRaw[] = [
           { letra: 'D', texto: 'Paramilitar municipal, estruturada em postos de oficiais e graduações de praças.' },
         ],
         gabaritoOficial: 'B',
-        explicacao: 'Art. 2º e art. 6º da Lei nº 13.022/14 c/c Lei Municipal 1.593/15: a Guarda Municipal é instituição de caráter CIVIL, uniformizada e armada conforme previsto em lei, subordinada ao Chefe do Poder Executivo Municipal (Prefeito).',
+        explicacao: 'Art. 2º e art. 6º da Lei nº 13.022/14: a Guarda Municipal é instituição de caráter CIVIL, uniformizada e armada conforme previsto em lei, subordinada ao Chefe do Poder Executivo Municipal (Prefeito).',
         conceitoChave: 'Caráter civil e subordinação ao Prefeito Municipal',
         padraoCobranca: 'Literalidade do Estatuto Geral das Guardas Municipais',
         padraoErroExplorado: 'Atribuir natureza militar ou competência de polícia judiciária à GM.',

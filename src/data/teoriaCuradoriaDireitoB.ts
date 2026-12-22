@@ -310,8 +310,8 @@ export const CURADORIA_DIREITO_B: Record<string, CuradoriaTopicoTeoria> = {
       titulo: 'Prazos Comparados: Maranhão, União e Imperatriz',
       colunas: ['Prazo', 'Lei 6.107/94 (Maranhão)', 'Lei 8.112/90 (União)', 'Lei 1.593/2015 (Imperatriz)'],
       linhas: [
-        ['Posse', '30 dias da publicação do ato, prorrogáveis por mais 30', '30 dias da publicação do ato', '30 dias, prorrogáveis por mais 30'],
-        ['Exercício', '30 dias da posse', '15 dias da posse', '15 dias da posse'],
+        ['Posse', '30 dias da publicação do ato, prorrogáveis por mais 30', '30 dias da publicação do ato', '30 dias da apresentação do servidor'],
+        ['Exercício', '30 dias da posse', '15 dias da posse', '5 dias úteis da posse'],
         ['Estabilidade', '3 anos de efetivo exercício (art. 41 da CF)', '3 anos — o art. 20 fala em 24 meses, mas prevalece o prazo constitucional', '3 anos de efetivo exercício'],
         ['Aplicação à Polícia Civil do MA', 'Subsidiária ao Estatuto da Polícia Civil (Lei 8.508/2006)', 'Não se aplica', 'Não se aplica'],
       ],
@@ -432,55 +432,6 @@ export const CURADORIA_DIREITO_B: Record<string, CuradoriaTopicoTeoria> = {
         ['Investigação e polícia judiciária', 'Não pode', 'Atribuição das Polícias Civil e Federal (art. 144, §§ 1º e 4º)'],
         ['Fiscalização de trânsito', 'Pode, inclusive autuar', 'STF, Tema 472'],
         ['Controle externo', 'Submete-se ao Ministério Público', 'Tema 656'],
-      ],
-    },
-  },
-
-  // ---------------- LEGISLAÇÃO MUNICIPAL DE IMPERATRIZ ----------------
-  'estatuto-imperatriz-prazos': {
-    dicasProva: [
-      'Na Lei 1.593/2015 a posse ocorre em 30 dias da publicação do ato de provimento, prorrogáveis por mais 30; o exercício, em 15 dias da posse.',
-      'Cuidado com a troca entre esferas: no estatuto estadual do Maranhão (Lei 6.107/94) o exercício é em 30 dias; no municipal de Imperatriz e no federal, em 15.',
-      'A estabilidade vem com 3 anos de efetivo exercício e avaliação especial de desempenho (art. 41 da CF).',
-    ],
-  },
-  'provimento-vacancia-estabilidade-1593': {
-    tabelaComparativa: {
-      titulo: 'Provimento e Vacância (Lei 1.593/2015)',
-      colunas: ['Instituto', 'Hipótese', 'Observação'],
-      linhas: [
-        ['Nomeação', 'Única forma de provimento originário', 'Efetiva (concurso) ou em comissão'],
-        ['Readaptação', 'Limitação física ou mental verificada em inspeção', 'Cargo compatível'],
-        ['Reversão', 'Retorno do aposentado à atividade', 'Cessados os motivos da aposentadoria por invalidez, entre outras hipóteses'],
-        ['Reintegração', 'Retorno do estável cuja demissão foi invalidada', 'Com ressarcimento das vantagens'],
-        ['Recondução', 'Retorno do estável ao cargo anterior', 'Inabilitação em estágio de outro cargo ou reintegração do anterior ocupante'],
-        ['Aproveitamento', 'Retorno do servidor em disponibilidade', 'Cargo de atribuições compatíveis'],
-        ['Exoneração x demissão', 'Ambas são formas de vacância', 'Exoneração não é punição; demissão é penalidade e exige PAD'],
-      ],
-    },
-  },
-  'regime-disciplinar-pad-imperatriz': {
-    tabelaComparativa: {
-      titulo: 'Sindicância x PAD e Penalidades (Imperatriz)',
-      colunas: ['Procedimento ou pena', 'Alcance', 'Quando é exigido'],
-      linhas: [
-        ['Sindicância', 'Pode resultar em arquivamento, advertência, suspensão de até 30 dias ou abertura de PAD', 'Apuração sumária'],
-        ['Processo administrativo disciplinar', 'Pode aplicar qualquer penalidade', 'Obrigatório para suspensão acima de 30 dias, demissão, cassação e destituição'],
-        ['Advertência', 'Por escrito, para infrações leves', '—'],
-        ['Suspensão', 'Até 90 dias', 'Reincidência em falta punida com advertência ou violação de proibições menos graves'],
-        ['Demissão', 'Infrações graves', 'Sempre precedida de PAD'],
-      ],
-    },
-  },
-  'itz-codigo-posturas-poder-policia-municipal': {
-    tabelaComparativa: {
-      titulo: 'Atributos do Poder de Polícia Municipal',
-      colunas: ['Atributo', 'Significado', 'Exemplo municipal'],
-      linhas: [
-        ['Discricionariedade', 'Margem de escolha de oportunidade e conveniência, nos limites da lei', 'Definir horários e locais de feiras livres'],
-        ['Autoexecutoriedade', 'Executa a decisão sem ordem judicial prévia', 'Remover obstáculo em via pública; apreender mercadoria irregular'],
-        ['Coercibilidade', 'Imposição coativa, com uso moderado da força quando necessário', 'Interditar estabelecimento sem alvará'],
-        ['Delegação (STF, Tema 532)', 'Fases de consentimento, fiscalização e sanção podem ser delegadas por lei a estatais de direito privado prestadoras de serviço público em regime não concorrencial', 'A ordem de polícia (legislar) é indelegável'],
       ],
     },
   },

@@ -46,7 +46,7 @@ const TRILHA_GERAL: Concurso = {
         'portugues|Língua Portuguesa|12|1|port-interp port-tipos port-ortog port-form port-morf port-sint port-pont port-gram port-conc port-reg port-sem port-redof',
         'raciocinio-logico|Raciocínio Lógico e Matemática|6|1|rlm-logica rlm-neg rlm-arg rlm-assoc rlm-mat mat-basica',
         'informatica|Noções de Informática|5|1|inf-so inf-off inf-plan inf-net inf-seg',
-        'legislacao-imperatriz|Legislação Municipal de Imperatriz|6|1|itz-estat itz-prov itz-disc itz-post',
+        'legislacao-imperatriz|Legislação Municipal de Imperatriz|6|1|itz-estat itz-prov itz-disc itz-lom itz-post',
         'geohistoria-imperatriz|História e Geografia de Imperatriz e do Maranhão|5|1|itz-hist itz-geo ma-hist-adesao ma-hist-rep ma-geo-eco',
         'dir-administrativo|Noções de Direito Constitucional e Administrativo|6|1|const-5 const-org const-adm adm-atos adm-pod adm-lic adm-improb',
       ],
@@ -64,7 +64,7 @@ export const CARREIRAS_IMPERATRIZ_DATA: Concurso[] = [
     'itz-semed-psicologo', semed('Psicólogo', 'R$ 3.904,71 (30 horas)'),
     {
       ...REF_SEMED, escolaridade: 'Graduação em Psicologia e registro ativo no CRP',
-      quadro: [`portugues|Língua Portuguesa|10|2|${PORTUGUES}`, 'psicologia|Conhecimentos Específicos|10|2|psi-inst edu-ldb edu-ppp edu-incl edu-viol edu-rede'],
+      quadro: [`portugues|Língua Portuguesa|10|2|${PORTUGUES}`, 'psicologia|Conhecimentos Específicos|10|2|psi-inst psi-etica psi-aval edu-ldb edu-ppp edu-incl edu-viol edu-rede'],
     },
     'itz-psi'
   ),

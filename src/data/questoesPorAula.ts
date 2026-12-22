@@ -25,12 +25,12 @@ const BATERIAS: Bateria[] = [
     disciplina: 'legislacao-imperatriz',
     carreiras: IMPERATRIZ,
     banca: FSADU,
-    fonte: ['Lei Municipal nº 1.593/2015 e Súmulas do STF e do STJ', 'https://imperatriz.ma.gov.br/'],
+    fonte: ['Lei Municipal nº 1.593/2015 e Súmulas do STF e do STJ', 'https://imperatriz.ma.gov.br/portal/imperatriz/leis-municipais.html'],
     itens: [
-      ['Da sindicância pode resultar a aplicação de suspensão de até trinta dias; acima disso, é obrigatório o processo administrativo disciplinar.', 'C', 'A sindicância punitiva alcança advertência e suspensão de até 30 dias. Suspensão maior, demissão e cassação dependem de PAD.'],
-      ['Durante o afastamento preventivo, o servidor deixa de receber a remuneração, que lhe será devolvida se for absolvido.', 'E', 'O afastamento preventivo é medida cautelar, e não punição: ocorre sem prejuízo da remuneração.'],
+      ['Segundo o art. 146 da Lei nº 1.593/2015, da sindicância pode resultar arquivamento, advertência, suspensão de até trinta dias ou instauração de processo disciplinar.', 'C', 'São os três resultados do art. 146. O limite de 3 dias está em outro artigo, o 110, que define a pena de suspensão.'],
+      ['Durante o afastamento preventivo, o servidor de Imperatriz deixa de receber o vencimento básico, que lhe será devolvido se for absolvido.', 'E', 'O afastamento é medida cautelar, e não punição: ocorre sem prejuízo do vencimento básico (art. 116).'],
       ['A falta de advogado no processo administrativo disciplinar, por si só, não ofende a Constituição Federal.', 'C', 'É o teor da Súmula Vinculante 5 do STF. O que não pode faltar é a oportunidade de defesa.'],
-      ['Faltar ao serviço, sem justa causa, por sessenta dias interpolados no período de doze meses caracteriza abandono de cargo.', 'E', 'O caso é de inassiduidade habitual. Abandono de cargo é a ausência intencional por mais de 30 dias consecutivos.'],
+      ['Em Imperatriz, faltar ao serviço, sem causa justificada, por sessenta dias interpolados em doze meses configura inassiduidade habitual.', 'C', 'É o conceito do art. 113. O abandono de cargo está no art. 112 e exige ausência intencional.'],
     ],
     multiplas: [
       {

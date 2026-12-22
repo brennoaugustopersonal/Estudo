@@ -707,11 +707,11 @@ export const ARTIGOS_EXPANSAO_POR_DIPLOMA: Record<string, ArtigoLeiSeca[]> = {
       numero: 'Lei MA nº 6.107/1994 (Estatuto Civil MA)',
       epigrafe: 'Posse (30 dias) e Exercício (30 dias) no Estado do Maranhão',
       texto:
-        'Aplica-se subsidiariamente à Polícia Civil do Maranhão (Lei nº 8.508/2006). No Estado do Maranhão, a posse ocorrerá em até 30 dias da publicação do ato de provimento, e o prazo para entrada em exercício é de 30 dias contados da posse — distinto dos 15 dias da Lei Municipal nº 1.593/2015 de Imperatriz.',
+        'Aplica-se subsidiariamente à Polícia Civil do Maranhão (Lei nº 8.508/2006). No Estado do Maranhão, a posse ocorrerá em até 30 dias da publicação do ato de provimento, e o prazo para entrada em exercício é de 30 dias contados da posse — distinto dos 5 dias úteis da Lei Municipal nº 1.593/2015 de Imperatriz.',
       grifos: [
-        { trecho: '30 dias contados da posse', tipo: 'PRAZO', nota: 'Compare: Estado do MA (Lei 6.107/94) = 30d posse / 30d exercício; Imperatriz (Lei 1.593/15) = 30d posse / 15d exercício!' },
+        { trecho: '30 dias contados da posse', tipo: 'PRAZO', nota: 'Compare: Estado do MA (Lei 6.107/94) = 30d posse / 30d exercício; Imperatriz (Lei 1.593/15) = 30d posse / 5 dias úteis para o exercício!' },
       ],
-      lacunas: ['8.508/2006', '30 dias', '15 dias'],
+      lacunas: ['8.508/2006', '30 dias', '5 dias úteis'],
       disciplinaId: 'legislacao-estadual',
       topicoRelacionado: 'Estatuto Civil MA vs. Imperatriz',
       incidencia: 'ALTISSIMA',
@@ -720,17 +720,93 @@ export const ARTIGOS_EXPANSAO_POR_DIPLOMA: Record<string, ArtigoLeiSeca[]> = {
   'legislacao-municipal-itz': [
     {
       id: 'itz-lei-1593-prazos-pad',
-      numero: 'Lei Municipal nº 1.593/2015 (Prazos Estatutários)',
-      epigrafe: 'Posse (30d), Exercício (15d), Sindicância (30d) e PAD (60d+60d)',
+      numero: 'Lei Municipal nº 1.593/2015, arts. 12 e 14',
+      epigrafe: 'Posse e exercício em Imperatriz',
       texto:
-        'No âmbito dos servidores efetivos de Imperatriz/MA (incluindo GMI e SETRAN), a posse dá-se em 30 dias (+30d), e o exercício em 15 dias da posse. A sindicância deve concluir-se em 30 dias, e o Processo Administrativo Disciplinar (PAD) em 60 dias, prorrogáveis por igual período.',
+        'Art. 12, § 1º A posse ocorrerá no prazo de até 30 (trinta) dias contados a partir da apresentação do respectivo servidor, ressalvados os casos de força maior. § 2º A posse poderá dar-se mediante procuração específica. Art. 14. Depois da posse, o servidor terá o prazo de até 05 (cinco) dias úteis para entrar em exercício, contados da data da posse.',
       grifos: [
-        { trecho: 'exercício em 15 dias da posse', tipo: 'PRAZO', nota: 'Pegadinha clássica da FSADU: colocar 30 dias para exercício em Imperatriz!' },
+        { trecho: '05 (cinco) dias úteis', tipo: 'PRAZO', nota: 'Na União (Lei 8.112/1990) são 15 dias. Em Imperatriz são 5 dias úteis.' },
+        { trecho: 'procuração específica', tipo: 'EXCECAO', nota: 'A posse não exige presença pessoal.' },
       ],
-      lacunas: ['30 dias', '15 dias', '60 dias'],
+      lacunas: ['30 (trinta) dias', 'procuração específica', '05 (cinco) dias úteis'],
       disciplinaId: 'legislacao-municipal',
-      topicoRelacionado: 'Prazos Críticos da Lei 1.593/2015',
+      topicoRelacionado: 'Ingresso no serviço municipal',
       incidencia: 'ALTISSIMA',
+    },
+    {
+      id: 'itz-lei-1593-estagio',
+      numero: 'Lei Municipal nº 1.593/2015, art. 20',
+      epigrafe: 'Estágio probatório de 36 meses',
+      texto:
+        'Ao entrar em exercício, o servidor nomeado para cargo de provimento efetivo ficará sujeito a estágio probatório por período de 36 (trinta e seis) meses, observados os seguintes fatores: I – assiduidade; II – disciplina; III – capacidade de iniciativa; IV – produtividade; V – responsabilidade. § 2º Os servidores em estágio probatório não farão jus a licença para tratamento de interesses particulares.',
+      grifos: [
+        { trecho: '36 (trinta e seis) meses', tipo: 'PRAZO', nota: 'É o mesmo tempo da estabilidade constitucional: 3 anos.' },
+        { trecho: 'não farão jus a licença para tratamento de interesses particulares', tipo: 'PEGADINHA', nota: 'A banca pode dizer que o servidor em estágio obtém essa licença sem remuneração.' },
+      ],
+      lacunas: ['36 (trinta e seis) meses', 'capacidade de iniciativa', 'responsabilidade'],
+      disciplinaId: 'legislacao-municipal',
+      topicoRelacionado: 'Estágio probatório municipal',
+      incidencia: 'ALTISSIMA',
+    },
+    {
+      id: 'itz-lei-1593-penalidades',
+      numero: 'Lei Municipal nº 1.593/2015, arts. 107 e 110',
+      epigrafe: 'Só três penalidades; suspensão de até 3 dias',
+      texto:
+        'Art. 107. São penalidades disciplinares: I – advertência; II – suspensão; III – demissão. Art. 110. Suspensão é o ato jurídico fundamentado, expedido pelo superior hierárquico, que afasta o servidor da atividade laboral por período não superior a 03 (três) dias consecutivos, e será aplicada em face de servidor que faltar ao serviço reiteradas vezes, sem justificativa plausível.',
+      grifos: [
+        { trecho: '03 (três) dias consecutivos', tipo: 'PEGADINHA', nota: 'Noventa dias é o limite da Lei 8.112/1990, não o de Imperatriz.' },
+        { trecho: 'advertência; II – suspensão; III – demissão', tipo: 'PEGADINHA', nota: 'Cassação de aposentadoria não está na lista municipal.' },
+      ],
+      lacunas: ['advertência', 'demissão', '03 (três) dias consecutivos'],
+      disciplinaId: 'legislacao-municipal',
+      topicoRelacionado: 'Penalidades disciplinares municipais',
+      incidencia: 'ALTISSIMA',
+    },
+    {
+      id: 'itz-lei-1593-prescricao',
+      numero: 'Lei Municipal nº 1.593/2015, arts. 117, 126 e 147',
+      epigrafe: 'Prescrição, PAD e sindicância',
+      texto:
+        'Art. 117. A ação disciplinar prescreverá: I – em 05 (cinco) anos, quanto às infrações puníveis com demissão; II – em 02 (dois) anos, quanto à suspensão; III – em 180 (cento e oitenta) dias, quanto à advertência. Art. 126. O prazo para a conclusão do processo disciplinar será de 60 (sessenta) dias, podendo ser prorrogado uma única vez. Art. 147. A sindicância terá duração de 30 (trinta) dias, podendo ser prorrogada uma única vez.',
+      grifos: [
+        { trecho: 'prorrogado uma única vez', tipo: 'PRAZO', nota: 'A mesma regra vale para o PAD e para a sindicância.' },
+        { trecho: '180 (cento e oitenta) dias', tipo: 'PRAZO', nota: 'Prescrição da advertência.' },
+      ],
+      lacunas: ['05 (cinco) anos', '60 (sessenta) dias', '30 (trinta) dias'],
+      disciplinaId: 'legislacao-municipal',
+      topicoRelacionado: 'Prescrição e processo disciplinar municipal',
+      incidencia: 'ALTISSIMA',
+    },
+    {
+      id: 'itz-lom-emenda',
+      numero: 'Lei Orgânica de Imperatriz, arts. 23 e 28',
+      epigrafe: 'Emenda à Lei Orgânica, sanção e veto',
+      texto:
+        'Art. 23, § 1º A proposta de emenda à Lei Orgânica será discutida e votada em dois turnos, com interstício mínimo de 10 (dez) dias, considerando-se aprovada se obtiver, em cada um, 2/3 (dois terços) dos votos dos membros da Câmara. § 2º A emenda à Lei Orgânica Municipal será promulgada pela Mesa da Câmara. Art. 28, § 1º Decorrido o prazo de 15 (quinze) dias úteis, o silêncio do Prefeito Municipal importará em sanção.',
+      grifos: [
+        { trecho: 'promulgada pela Mesa da Câmara', tipo: 'PEGADINHA', nota: 'O Prefeito não sanciona nem veta emenda à Lei Orgânica.' },
+        { trecho: 'silêncio do Prefeito Municipal importará em sanção', tipo: 'EXCECAO', nota: 'Não existe veto tácito.' },
+      ],
+      lacunas: ['dois turnos', '2/3 (dois terços)', '15 (quinze) dias úteis'],
+      disciplinaId: 'legislacao-municipal',
+      topicoRelacionado: 'Lei Orgânica do Município',
+      incidencia: 'ALTISSIMA',
+    },
+    {
+      id: 'itz-posturas-processo',
+      numero: 'Lei Municipal nº 850/1997 (Código de Posturas), arts. 110 e 115',
+      epigrafe: 'Notificação preliminar e defesa',
+      texto:
+        'Art. 110. Verificando-se infração a lei ou regulamento municipal, e sempre que se constate não implicar em prejuízo iminente para a comunidade, será expedida, contra o infrator, notificação preliminar. § 1º O prazo para a regularização da situação não deve exceder o máximo de 30 (trinta) dias. Art. 115. O infrator terá o prazo de 7 (sete) dias para apresentar defesa, devendo fazê-la em requerimento dirigido ao Prefeito. Parágrafo único. Não caberá defesa contra notificação preliminar.',
+      grifos: [
+        { trecho: 'Não caberá defesa contra notificação preliminar', tipo: 'PEGADINHA', nota: 'A defesa é contra o auto de infração.' },
+        { trecho: '7 (sete) dias', tipo: 'PRAZO', nota: 'Depois, a multa é paga em 5 dias.' },
+      ],
+      lacunas: ['notificação preliminar', '30 (trinta) dias', '7 (sete) dias'],
+      disciplinaId: 'legislacao-municipal',
+      topicoRelacionado: 'Código de Posturas',
+      incidencia: 'ALTA',
     },
   ],
 };

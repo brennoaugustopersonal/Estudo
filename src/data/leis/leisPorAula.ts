@@ -126,6 +126,8 @@ export const LEIS_POR_AULA: Record<string, string[]> = {
   'estatuto-imperatriz-prazos': ['legislacao-municipal-itz'],
   'provimento-vacancia-estabilidade-1593': ['legislacao-municipal-itz'],
   'regime-disciplinar-pad-imperatriz': ['legislacao-municipal-itz'],
+  'lei-organica-imperatriz': ['legislacao-municipal-itz'],
+  'itz-carreira-agente-transito-1593': ['legislacao-municipal-itz'],
   'itz-codigo-posturas-poder-policia-municipal': ['legislacao-municipal-itz', 'codigo-tributario:78'],
   'guardas-principios-competencias': ['guardas-municipais:3', 'cf:144'],
   'criacao-investidura-controle-13022': ['guardas-municipais:6'],

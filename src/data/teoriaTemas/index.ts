@@ -18,6 +18,7 @@ import { AULAS_LEGISLACAO_ESPECIAL } from './legislacaoEspecial';
 import {
   AULA_GOVERNO_DIGITAL, AULA_INF_COLABORACAO, AULA_MA_CULTURA, AULA_MA_PROVINCIA, AULA_REDACAO_FCC,
 } from './maranhaoGerais';
+import { AULAS_LEIS_IMPERATRIZ } from './leisImperatriz';
 import { MODULO_MEDICINA_LEGAL } from './medicinaLegal';
 import { AULAS_GEOHISTORIA_ESTADOS } from './militaresEstados';
 import { AULAS_ESTATUTOS_ESTADUAIS } from './militaresEstatutos';
@@ -35,6 +36,7 @@ import {
 import { AULAS_DIREITO_PENAL, AULAS_PROCESSO_PENAL } from './penalProcessoPenal';
 import { AULAS_INFORMATICA, AULAS_PORTUGUES } from './portuguesInformatica';
 import { AULAS_PREVIDENCIARIO } from './previdenciario';
+import { AULAS_PSICOLOGIA_ETICA } from './psicologiaEtica';
 import { AULAS_PSICOLOGIA_ESCOLAR, AULAS_SERVICO_SOCIAL } from './psicologiaServicoSocial';
 import { AULA_TEORIAS_APRENDIZAGEM } from './teoriasAprendizagem';
 import { AULAS_ADMINISTRATIVO, AULAS_CONSTITUCIONAL } from './publico';
@@ -92,7 +94,7 @@ const MODULOS_MARANHAO: ModuloDisciplinaTeoria[] = [
     sigla: 'PSI-ESC',
     concursosAlvo: [],
     descricao: 'Atuação institucional da psicologia na escola pública e limites com o atendimento clínico.',
-    topicos: [...AULAS_PSICOLOGIA_ESCOLAR, AULA_TEORIAS_APRENDIZAGEM],
+    topicos: [...AULAS_PSICOLOGIA_ESCOLAR, ...AULAS_PSICOLOGIA_ETICA, AULA_TEORIAS_APRENDIZAGEM],
   },
   {
     id: 'servico-social',
@@ -148,6 +150,7 @@ export const TEORIA_AULAS_TEMAS: Record<string, TopicoTeoriaItem[]> = {
   'fisica-bombeiros-cfo': [AULA_FIS_OPTICA, AULA_FIS_ELETROMAGNETISMO],
   'quimica-militar-bombeiros': [AULA_QUI_ATOMISTICA, AULA_QUI_TERMOQUIMICA],
   'historia-geografia-brasil': [AULA_HIST_ANTIGA, AULA_HIST_CONTEMPORANEA, AULA_SOCIOLOGIA],
+  'legislacao-municipal-imperatriz': AULAS_LEIS_IMPERATRIZ,
   'historia-geo-imperatriz-ma': [
     AULA_MA_COLONIA, AULA_MA_PROVINCIA, AULA_MA_REPUBLICA, AULA_MA_CULTURA, AULA_MA_GEO_FISICA, AULA_MA_GEO_ECONOMIA,
   ],

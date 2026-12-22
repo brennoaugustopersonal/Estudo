@@ -999,17 +999,17 @@ const DIPLOMAS_LEI_SECA_RAW: DiplomaLegal[] = [
     id: 'legislacao-municipal-itz',
     sigla: 'Leis Imperatriz',
     titulo: 'Legislação Municipal de Imperatriz/MA — GMI e SETRAN',
-    numeroNorma: 'Lei Orgânica de Imperatriz & Lei Ordinária nº 1.593/2015',
+    numeroNorma: 'Lei Orgânica, Lei nº 1.593/2015 e Lei nº 850/1997',
     esfera: 'MUNICIPAL_ITZ',
     ultimaAtualizacao: 'Normas Municipais Vigentes de Imperatriz/MA',
     resumoEstrategico:
-      'Diferencial exclusivo para quem disputa vagas na Guarda Municipal de Imperatriz (GMI) e Agente de Trânsito (SETRAN-ITZ) sob a banca FSADU: estrutura municipal, competências locais de trânsito e criação/atribuições da Guarda Municipal de Imperatriz.',
+      'Prazos do Estatuto do Servidor, regras da Lei Orgânica e do Código de Posturas, com o texto publicado pela Prefeitura, e as competências locais de trânsito.',
     concursosAlvo: ['gmi-imperatriz', 'transito-imperatriz'],
     artigos: [
       {
         id: 'itz-lei-1593-gmi',
-        numero: 'Lei Municipal nº 1.593/2015 (Imperatriz/MA)',
-        epigrafe: 'Criação, Natureza e Atribuições da Guarda Municipal de Imperatriz',
+        numero: 'Lei nº 13.022/2014 aplicada à GMI (Resumo)',
+        epigrafe: 'Natureza e Atribuições da Guarda Municipal',
         texto:
           'A Guarda Municipal de Imperatriz (GMI) é instituição de caráter civil, uniformizada e armada conforme a legislação federal, subordinada ao Chefe do Poder Executivo Municipal, com competência para proteção preventiva dos bens, serviços, logradouros públicos municipais e instalações do Município, colaboração integrada com a SETRAN na fiscalização e educação de trânsito mediante competência legal, e atuação comunitária em parceria com os órgãos estaduais e federais de segurança pública.',
         grifos: [
@@ -1021,7 +1021,7 @@ const DIPLOMAS_LEI_SECA_RAW: DiplomaLegal[] = [
           {
             trecho: 'subordinada ao Chefe do Poder Executivo Municipal',
             tipo: 'EXCECAO',
-            nota: 'Subordina-se ao Prefeito Municipal (art. 6º da Lei 13.022/14 e Lei Municipal 1.593/15).',
+            nota: 'Subordina-se ao Prefeito Municipal (art. 6º da Lei 13.022/14).',
           },
         ],
         lacunas: ['caráter civil', 'Chefe do Poder Executivo Municipal', 'proteção preventiva', 'SETRAN'],
