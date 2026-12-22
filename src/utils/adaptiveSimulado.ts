@@ -260,7 +260,7 @@ function ajustarAlternativas(concurso: Concurso, q: Questao): Questao {
 
 /** "4h30" vira 270. Prova em mais de um dia não tem tempo único. */
 export function minutosDaProva(duracao?: string): number | null {
-  const m = duracao?.match(/^(\d+)h(\d{2})?$/);
+  const m = duracao?.match(/^(\d+)(?:h(\d{2})?| horas?)(?: na objetiva.*)?$/);
   return m ? Number(m[1]) * 60 + Number(m[2] ?? 0) : null;
 }
 

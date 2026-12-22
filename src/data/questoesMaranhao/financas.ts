@@ -51,7 +51,7 @@ export const BATERIAS_MA_FINANCAS: BateriaDeAula[] = [
     mc('O lançamento contábil, no PCASP, deve debitar e creditar contas:', 'da mesma natureza de informação.', 'Um lançamento patrimonial fecha nas classes 1 a 4; um orçamentário, nas 5 e 6; um de controle, nas 7 e 8.', ['de naturezas diferentes, sempre.', 'Misturaria informações.'], ['só do ativo.', 'Há várias classes.'], ['apenas da classe 8.', 'É uma das classes de controle.'], ['escolhidas pelo credor.', 'O plano é padronizado.']),
     mc('Provisão, na contabilidade pública, é:', 'passivo de prazo ou valor incerto, com saída provável e estimativa confiável.', 'Se a saída for apenas possível, há passivo contingente, divulgado em nota.', ['reserva de dinheiro em conta.', 'Não é separação de caixa.'], ['dívida de valor e prazo certos.', 'É obrigação comum.'], ['receita ainda não recebida.', 'É ativo a receber.'], ['ativo de valor incerto.', 'Provisão é passivo.'])),
 
-  bateria('aud-governamental-normas-testes', 'administracao-geral', ['Normas Brasileiras de Auditoria do Setor Público (NBASP) e NBC TA', 'https://irbcontas.org.br/nbasp/'],
+  bateria('aud-governamental-normas-testes', 'auditoria', ['Normas Brasileiras de Auditoria do Setor Público (NBASP) e NBC TA', 'https://irbcontas.org.br/nbasp/'],
     ce('Risco de auditoria é a chance de o auditor dar opinião inadequada quando há distorção relevante.', 'C', 'Resulta dos riscos de distorção relevante (inerente e de controle) e do risco de detecção.'),
     ce('Teste de controle verifica se o valor de um saldo está correto.', 'E', 'Isso é procedimento substantivo. O teste de controle verifica se o controle funciona.'),
     ce('Na auditoria operacional, avalia-se economia, eficiência, eficácia e efetividade.', 'C', 'São os “quatro Es” do desempenho: custo dos meios, uso dos meios, metas e resultados.'),
@@ -63,7 +63,7 @@ export const BATERIAS_MA_FINANCAS: BateriaDeAula[] = [
     mc('Se o risco inerente e o de controle são altos, o auditor deve:', 'reduzir o risco de detecção, com mais testes substantivos.', 'Assim, mantém o risco total em nível aceitável.', ['aumentar o risco de detecção.', 'Elevaria o risco total.'], ['dispensar a amostra.', 'Precisa de mais evidência.'], ['emitir opinião sem teste.', 'Falta evidência.'], ['eliminar o risco inerente.', 'Ele existe independentemente do auditor.']),
     mc('Auditoria de conformidade verifica principalmente:', 'se os atos seguem leis, normas e contratos.', 'É a auditoria mais ligada à legalidade: compara o ato com a norma aplicável.', ['se o programa gerou impacto social.', 'É a operacional.'], ['se as demonstrações estão corretas.', 'É a financeira.'], ['se a equipe está satisfeita.', 'É pesquisa de clima.'], ['se o software é rápido.', 'É teste técnico.'])),
 
-  bateria('aud-controle-interno-coso-iso31000', 'administracao-geral', ['Constituição Federal, arts. 70 a 74, COSO e ABNT NBR ISO 31000', `${PLANALTO}constituicao/constituicao.htm`],
+  bateria('aud-controle-interno-coso-iso31000', 'auditoria', ['Constituição Federal, arts. 70 a 74, COSO e ABNT NBR ISO 31000', `${PLANALTO}constituicao/constituicao.htm`],
     ce('O controle externo é do Legislativo, com auxílio do Tribunal de Contas.', 'C', 'Art. 71 da Constituição, aplicável aos Estados pelo art. 75.'),
     ce('Controle interno garante de forma absoluta que os objetivos serão atingidos.', 'E', 'A segurança é razoável: há erro humano, conluio e custo.'),
     ce('Segregar funções é impedir que a mesma pessoa autorize, execute, registre e guarde.', 'C', 'A separação reduz o risco de erro e de fraude, porque uma pessoa confere a outra.'),
@@ -75,7 +75,7 @@ export const BATERIAS_MA_FINANCAS: BateriaDeAula[] = [
     mc('Risco residual é o que:', 'permanece depois dos controles.', 'O risco inerente existe antes dos controles. O residual é o que sobra depois deles.', ['existe antes de qualquer controle.', 'É o risco inerente.'], ['nunca ocorre.', 'Pode ocorrer.'], ['vem só de fora.', 'A origem não define o conceito.'], ['é sempre inaceitável.', 'Depende do apetite a risco.']),
     mc('Exemplo de controle detectivo:', 'conciliação bancária mensal.', 'Encontra o erro depois que ele aconteceu.', ['senha de acesso.', 'É preventivo.'], ['autorização prévia de compra.', 'É preventivo.'], ['treinamento.', 'É preventivo.'], ['limite de valor no sistema.', 'É preventivo.'])),
 
-  bateria('adm-politicas-publicas-ciclo-avaliacao', 'administracao-geral', ['Constituição Federal, arts. 37, § 16, e 165, § 16, e literatura de políticas públicas', `${PLANALTO}constituicao/constituicao.htm`],
+  bateria('adm-politicas-publicas-ciclo-avaliacao', 'auditoria', ['Constituição Federal, arts. 37, § 16, e 165, § 16, e literatura de políticas públicas', `${PLANALTO}constituicao/constituicao.htm`],
     ce('A Constituição determina que a administração avalie políticas públicas, com divulgação do objeto e dos resultados.', 'C', 'Art. 37, § 16, incluído pela EC nº 109/2021.'),
     ce('Avaliação ex ante é feita depois do fim do programa.', 'E', 'É feita antes, para decidir o desenho e se vale implantar.'),
     ce('Entrar na agenda significa que o governo reconheceu o problema como questão a tratar.', 'C', 'Nem todo problema social chega à agenda.'),

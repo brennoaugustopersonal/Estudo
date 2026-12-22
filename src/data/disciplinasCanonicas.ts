@@ -52,4 +52,10 @@ export const DISCIPLINAS_CANONICAS_MAP: Record<string, string> = {
   sociologia: 'Sociologia',
   libras: 'Libras',
   braille: 'Sistema Braille',
+  auditoria: 'Auditoria, Controle e Políticas Públicas',
+  economia: 'Economia',
+  geociencias: 'Geociências e Geoprocessamento',
+  turismo: 'Turismo',
+  engenharia: 'Engenharia e Obras Públicas',
+  pesquisa: 'Pesquisa e Indicadores Sociais',
 };

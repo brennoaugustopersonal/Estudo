@@ -146,6 +146,8 @@ export const LEIS_POR_AULA: Record<string, string[]> = {
   'to-leis-especiais-policia-judiciaria': ['abuso-autoridade:1', 'drogas:28', 'maria-da-penha:5', 'desarmamento:12'],
   // Informática e redação
   'inf-office-calc-navegadores-lgpd': ['lgpd:1'],
+  'inf-internet-busca-software-livre-ia': ['marco-civil:13', 'lgpd:20'],
+  'inf-governo-digital-assinaturas-ia': ['usuario-servico-publico:1', 'lgpd:6'],
   'red-estudo-caso-policial-espelho': ['cpp:6', 'cpp:304'],
   // Defesa civil
   'cbm-salvamento-defesa-civil-12608': ['defesa-civil-12608'],
@@ -204,6 +206,34 @@ export const LEIS_POR_AULA: Record<string, string[]> = {
   'psi-escolar-atuacao-institucional': ['psicologia-escola:1', 'ldb:12'],
   'ss-lei-8662-regulamentacao': ['servico-social:1', 'servico-social:4'],
   'ss-politica-educacao-atuacao': ['psicologia-escola:1', 'servico-social:4'],
+  // Controle, gestão e obras
+  'aud-achados-relatorio-monitoramento': ['licitacoes:169', 'licitacoes:171'],
+  'aud-riscos-fraudes-corrupcao': ['licitacoes:169', 'anticorrupcao:5'],
+  'aud-conformidade-operacional-financeira': ['cf:70'],
+  'ctrl-tribunais-contas-responsabilizacao': ['cf:71', 'cf:70', 'improbidade:23'],
+  'pol-avaliacao-tipos-qualitativa-custos': ['cf:37'],
+  'adm-modelos-gestao-publica-governanca': ['cf:37'],
+  'lic-planejamento-fiscalizacao-gestao-contratual': ['licitacoes:117', 'licitacoes:18', 'licitacoes:124', 'licitacoes:156'],
+  'adm-integridade-ouvidoria-conflito-interesses': ['anticorrupcao:7', 'usuario-servico-publico:13'],
+  'fin-tecnicas-orcamentarias-participativo-sensivel': ['cf:165', 'direito-financeiro:2', 'responsabilidade-fiscal:48'],
+  'fin-divida-credito-nfsp-programacao': ['responsabilidade-fiscal:29', 'responsabilidade-fiscal:9', 'direito-financeiro:92', 'cf:52'],
+  'fin-economia-setor-publico': ['responsabilidade-fiscal:4', 'cp:359-A', 'cf:157'],
+  'tic-contratacao-sla-fornecedores': ['licitacoes:117', 'licitacoes:140'],
+  'tic-legislacao-lgpd-governo-digital': ['lgpd:23', 'acesso-informacao:11'],
+  'tic-dados-qualidade-cruzamento': ['lgpd:26', 'lgpd:7'],
+  'eng-obras-planejamento-projetos': ['licitacoes:46', 'licitacoes:18'],
+  // Ambiental, turismo e pesquisa
+  'amb-recursos-hidricos-lei-9433': ['cf:20', 'cf:26'],
+  'amb-competencias-lc140-costeira-educacao': ['cf:23', 'cf:225'],
+  'amb-responsabilidade-jurisprudencia-stf-stj': ['cf:225', 'crimes-ambientais:3'],
+  'amb-manejo-integrado-fogo-monitoramento': ['codigo-florestal:38', 'crimes-ambientais:41'],
+  'amb-planejamento-territorial-zee-estatuto-cidade': ['cf:182', 'cf:183'],
+  'amb-povos-tradicionais-obras-desapropriacao': ['cf:231', 'cf:216', 'cf:184'],
+  'tur-uso-publico-areas-protegidas': ['snuc:11', 'snuc:7', 'snuc:27'],
+  'tur-base-comunitaria-participacao': ['cf:215', 'cf:216', 'snuc:18'],
+  'tur-aventura-seguranca-acessibilidade': ['pessoa-deficiencia:42', 'pessoa-deficiencia:44'],
+  'tur-concessoes-parcerias-uso-publico': ['licitacoes:28', 'snuc:33'],
+  'pesq-metodologia-etapas-etica': ['lgpd:7', 'lgpd:13'],
 };
 
 export interface RefLei {

@@ -1,4 +1,5 @@
 import { CASOS_DISCURSIVOS_EXPANSAO } from './discursivasExpansao';
+import { DISCURSIVAS_CONTROLE } from './discursivasControle';
 import { DISCURSIVAS_MARANHAO } from './discursivasMaranhao';
 import { CASOS_DISCURSIVOS_MILITARES } from './discursivasMilitares';
 import { CASOS_DISCURSIVOS_SUTRAN_ENFERMAGEM } from './discursivasSutranEnfermagem';
@@ -413,6 +414,7 @@ export const CASOS_DISCURSIVOS: ProvaDiscursivaCaso[] = completarDiscursivasNaci
   ...CASOS_DISCURSIVOS_SUTRAN_ENFERMAGEM.filter((c) => !IDS_DISCURSIVAS_BASE.has(c.id)),
   ...TEMAS_MILITARES,
   ...DISCURSIVAS_MARANHAO,
+  ...DISCURSIVAS_CONTROLE,
 ]);
 
 

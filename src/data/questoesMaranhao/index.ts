@@ -5,6 +5,16 @@ import { questoesDaBateria, type BateriaDeAula } from '../baterias';
 import { CONCURSOS_DATA } from '../concursos';
 import { BATERIAS_MA_COMPLEMENTOS } from './complementos';
 import { BATERIAS_MA_EDUCACAO } from './educacao';
+import { BATERIAS_AMBIENTAL_GESTAO } from './estado/ambientalGestao';
+import { BATERIAS_AUDITORIA } from './estado/auditoria';
+import { BATERIAS_CONTRATOS_FINANCAS } from './estado/contratosFinancas';
+import { BATERIAS_ECONOMIA } from './estado/economia';
+import { BATERIAS_ENGENHARIA } from './estado/engenhariaObras';
+import { BATERIAS_ESTATISTICA_IMESC } from './estado/estatistica';
+import { BATERIAS_GEOCIENCIAS } from './estado/geociencias';
+import { BATERIAS_POLITICAS_GESTAO } from './estado/politicasGestao';
+import { BATERIAS_CRIPTOGRAFIA, BATERIAS_INGLES_TECNICO, BATERIAS_TI_CONTROLE } from './estado/tiControle';
+import { BATERIAS_REALIDADE_MA, BATERIAS_PESQUISA, BATERIAS_TURISMO } from './estado/turismoPesquisa';
 import { BATERIAS_MA_FINANCAS } from './financas';
 import { BATERIAS_IMPERATRIZ } from './imperatriz';
 import { BATERIAS_LEIS_IMPERATRIZ } from './imperatrizLeis';
@@ -42,6 +52,18 @@ const BATERIAS: BateriaDeAula[] = [
   ...BATERIAS_SEDUC_FISICA_QUIMICA,
   ...BATERIAS_SEDUC_GEO_HIS,
   ...BATERIAS_SEDUC_LINGUAS_MATEMATICA,
+  ...BATERIAS_AUDITORIA,
+  ...BATERIAS_POLITICAS_GESTAO,
+  ...BATERIAS_CONTRATOS_FINANCAS,
+  ...BATERIAS_ECONOMIA,
+  ...BATERIAS_ESTATISTICA_IMESC,
+  ...BATERIAS_GEOCIENCIAS,
+  ...BATERIAS_AMBIENTAL_GESTAO,
+  ...BATERIAS_TURISMO,
+  ...BATERIAS_PESQUISA,
+  ...BATERIAS_TI_CONTROLE,
+  ...BATERIAS_INGLES_TECNICO,
+  ...BATERIAS_ENGENHARIA,
 ];
 
 const carreiras = carreirasPorAula(CONCURSOS_DATA);
@@ -58,4 +80,6 @@ export const QUESTOES_MARANHAO: Questao[] = [
   // Estas aulas já tinham bateria em questoesPorAula: o prefixo próprio evita ID repetido.
   ...BATERIAS_IMPERATRIZ.flatMap((b) => questoesDaBateria(b, tituloDaAula(b.aula), carreiras(b.aula), 'itz')),
   ...[...BATERIAS_LEIS_IMPERATRIZ, ...BATERIAS_PSICOLOGIA_ETICA].flatMap((b) => questoesDaBateria(b, tituloDaAula(b.aula), carreiras(b.aula), 'itzlei')),
+  ...BATERIAS_REALIDADE_MA.flatMap((b) => questoesDaBateria(b, tituloDaAula(b.aula), carreiras(b.aula), 'imesc')),
+  ...BATERIAS_CRIPTOGRAFIA.flatMap((b) => questoesDaBateria(b, tituloDaAula(b.aula), carreiras(b.aula), 'stc')),
 ];

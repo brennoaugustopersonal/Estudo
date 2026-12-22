@@ -98,7 +98,7 @@ export const AULAS_FINANCAS_PUBLICAS = [
     id: 'aud-governamental-normas-testes',
     titulo: 'Auditoria Governamental: Normas, Planejamento, Riscos, Testes e Relatório',
     subtitulo: 'Tipos de auditoria, instrumentos de fiscalização, amostragem, evidência, achados e opinião',
-    disciplina: 'administracao-geral',
+    disciplina: 'auditoria',
     base: ['Editais 01 e 02/2026 do Governo do Maranhão (FCC): Auditoria', 'Normas Brasileiras de Auditoria do Setor Público (NBASP) e NBC TA', 'Modelo das Três Linhas do IIA (2020) e IA-CM'],
     resumo:
       'Auditar é comparar o que é (condição) com o que deveria ser (critério), com evidência. A prova cobra tipos de auditoria, a conta do risco, as técnicas de teste e a montagem do achado.',
@@ -121,7 +121,7 @@ export const AULAS_FINANCAS_PUBLICAS = [
     id: 'aud-controle-interno-coso-iso31000',
     titulo: 'Controle Interno e Gestão de Riscos: COSO, ISO 31000 e Controle da Gestão Pública',
     subtitulo: 'Artigos 70 a 75 da Constituição, componentes, princípios, tratamento do risco e controle social',
-    disciplina: 'administracao-geral',
+    disciplina: 'auditoria',
     base: ['Constituição Federal, arts. 70 a 75', 'COSO: Controle Interno (2013) e Gestão de Riscos Corporativos (2004 e 2017)', 'ABNT NBR ISO 31000:2018'],
     resumo:
       'Risco é o efeito da incerteza sobre os objetivos. Controle é o que se faz para manter o risco aceitável. A FCC pergunta quantos e quais componentes cada modelo tem; confira o ano, porque o COSO mudou.',
@@ -144,7 +144,7 @@ export const AULAS_FINANCAS_PUBLICAS = [
     id: 'adm-politicas-publicas-ciclo-avaliacao',
     titulo: 'Políticas Públicas: Ciclo, Atores, Indicadores e Avaliação',
     subtitulo: 'Agenda, decisão, implementação, clientelismo e corporativismo, eficiência, eficácia e efetividade',
-    disciplina: 'administracao-geral',
+    disciplina: 'auditoria',
     base: ['Editais 01 e 02/2026 do Governo do Maranhão (FCC): Políticas Públicas', 'Lowi, Lindblom, Kingdon e Lipsky', 'Constituição Federal, art. 37, § 16, e art. 165, § 16 (avaliação de políticas públicas, EC 109/2021)'],
     resumo:
       'Política pública é resposta do Estado a um problema público, e não fazer também é escolha. Estude o ciclo, quem participa e como medir. Desde 2021, avaliar é dever constitucional.',

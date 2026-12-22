@@ -12,6 +12,8 @@ function familias(concurso: Concurso): string[] {
   if (concurso.id === 'pf-agente') return ['PF', 'Polícia Civil'];
   if (categoria === 'GOVERNO_MA') {
     if (/detran/i.test(subcategoria)) return [categoria, 'ADMINISTRATIVO', 'Trânsito'];
+    // Os auditores da STC fazem estudos de caso no lugar da redação.
+    if (subcategoria === 'STC') return ['STC', 'ADMINISTRATIVO'];
     return subcategoria === 'IPREV' ? [categoria, 'PREVIDENCIA', 'ADMINISTRATIVO'] : [categoria, 'ADMINISTRATIVO'];
   }
   if (categoria === 'IMPERATRIZ') return subcategoria === 'Semed' ? ['SEMED', categoria] : [categoria, 'ADMINISTRATIVO'];

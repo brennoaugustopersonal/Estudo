@@ -18,6 +18,13 @@ import { AULAS_GEOGRAFIA_DOCENCIA } from './geografiaDocencia';
 import { AULAS_GESTAO_ESTRATEGIA } from './gestaoEstrategia';
 import { AULAS_GESTAO_PESSOAS } from './gestaoPessoasOrganizacao';
 import { AULAS_HISTORIA_DOCENCIA } from './historiaDocencia';
+import { AULAS_AMBIENTAL_GESTAO } from './ambientalGestao';
+import { AULAS_AUDITORIA } from './auditoria';
+import { AULAS_CONTRATOS_INTEGRIDADE, AULAS_FINANCAS_ESTADO } from './contratosFinancas';
+import { AULAS_ECONOMIA } from './economia';
+import { AULAS_ENGENHARIA } from './engenhariaObras';
+import { AULAS_ESTATISTICA } from './estatistica';
+import { AULAS_GEOCIENCIAS } from './geociencias';
 import { MODULO_HISTORIA_GEOGRAFIA } from './historiaGeografia';
 import { AULAS_LEGISLACAO_ESPECIAL } from './legislacaoEspecial';
 import {
@@ -47,7 +54,10 @@ import { AULAS_PSICOLOGIA_ETICA } from './psicologiaEtica';
 import { AULAS_PSICOLOGIA_ESCOLAR, AULAS_SERVICO_SOCIAL } from './psicologiaServicoSocial';
 import { AULA_TEORIAS_APRENDIZAGEM } from './teoriasAprendizagem';
 import { AULAS_ADMINISTRATIVO, AULAS_CONSTITUCIONAL } from './publico';
+import { AULAS_GESTAO_PUBLICA, AULAS_POLITICAS } from './politicasGestao';
+import { AULAS_INGLES_TECNICO, AULAS_TI_CONTROLE } from './tiControle';
 import { MODULO_TRIBUTARIO_FINANCEIRO } from './tributarioFinanceiro';
+import { AULAS_PESQUISA, AULAS_TURISMO } from './turismoPesquisa';
 
 const AULAS_AVULSAS = [...AULAS_FINANCAS_PUBLICAS, ...AULAS_DETRAN, ...AULAS_BIOLOGIA_DOCENCIA];
 const aulas = (...ids: string[]): TopicoTeoriaItem[] =>
@@ -67,6 +77,7 @@ const MODULOS_MARANHAO: ModuloDisciplinaTeoria[] = [
       'Teorias da administração, estratégia, projetos, ESG, finanças, materiais, logística, gestão de pessoas, comportamento organizacional e atendimento ao usuário do serviço público.',
     topicos: [
       ...AULAS_GESTAO_ESTRATEGIA, ...AULAS_GESTAO_PESSOAS, AULA_CLT_ROTINAS, ...aulas('adm-atendimento-publico-usuario-13460'),
+      ...AULAS_GESTAO_PUBLICA,
     ],
   },
   {
@@ -74,10 +85,51 @@ const MODULOS_MARANHAO: ModuloDisciplinaTeoria[] = [
     nome: 'Auditoria, Controle Interno e Políticas Públicas',
     sigla: 'AUDITORIA',
     concursosAlvo: [],
-    descricao: 'Auditoria governamental, testes e achados, controle interno, COSO, ISO 31000 e ciclo das políticas públicas.',
-    topicos: aulas(
-      'aud-governamental-normas-testes', 'aud-controle-interno-coso-iso31000', 'adm-politicas-publicas-ciclo-avaliacao'
-    ),
+    descricao: 'Normas, planejamento, evidências, achados, fraude, controle interno, Tribunais de Contas e avaliação de políticas públicas.',
+    topicos: [
+      ...aulas('aud-governamental-normas-testes', 'aud-controle-interno-coso-iso31000'), ...AULAS_AUDITORIA,
+      ...aulas('adm-politicas-publicas-ciclo-avaliacao'), ...AULAS_POLITICAS,
+    ],
+  },
+  {
+    id: 'economia',
+    nome: 'Economia: Micro, Macro, Econometria e Projetos',
+    sigla: 'ECONOMIA',
+    concursosAlvo: [],
+    descricao: 'Demanda, oferta, custos, mercados, contas nacionais, renda, moeda, regressão, avaliação de projetos e economia ambiental.',
+    topicos: AULAS_ECONOMIA,
+  },
+  {
+    id: 'geociencias-geoprocessamento',
+    nome: 'Geociências e Geoprocessamento',
+    sigla: 'GEO-TEC',
+    concursosAlvo: [],
+    descricao: 'Sensoriamento remoto, geodésia, SIG, hidrologia, solos, geomorfologia, biomas e ciclos biogeoquímicos.',
+    topicos: AULAS_GEOCIENCIAS,
+  },
+  {
+    id: 'turismo',
+    nome: 'Turismo, Uso Público e Concessões',
+    sigla: 'TURISMO',
+    concursosAlvo: [],
+    descricao: 'Política Nacional de Turismo, planejamento, áreas protegidas, base comunitária, aventura, segurança e parcerias.',
+    topicos: AULAS_TURISMO,
+  },
+  {
+    id: 'engenharia-obras-publicas',
+    nome: 'Engenharia e Auditoria de Obras Públicas',
+    sigla: 'OBRAS',
+    concursosAlvo: [],
+    descricao: 'Projetos, orçamento, BDI, regimes de execução, sobrepreço, medição, recebimento e inspeção de obras.',
+    topicos: AULAS_ENGENHARIA,
+  },
+  {
+    id: 'pesquisa-indicadores',
+    nome: 'Pesquisa Social e Indicadores',
+    sigla: 'PESQUISA',
+    concursosAlvo: [],
+    descricao: 'Etapas da pesquisa, coleta de campo, organização de dados, amostragem e indicadores demográficos e sociais.',
+    topicos: AULAS_PESQUISA,
   },
   {
     id: 'direito-previdenciario',
@@ -133,7 +185,7 @@ export const TEORIA_MODULOS_TEMAS: ModuloDisciplinaTeoria[] = [
 export const TEORIA_AULAS_TEMAS: Record<string, TopicoTeoriaItem[]> = {
   'direito-constitucional-seguranca': AULAS_CONSTITUCIONAL,
   'direito-administrativo-completo': [
-    ...AULAS_ADMINISTRATIVO, AULA_LAI_LGPD, ...aulas('adm-anticorrupcao-12846-estatais-lindb'),
+    ...AULAS_ADMINISTRATIVO, AULA_LAI_LGPD, ...aulas('adm-anticorrupcao-12846-estatais-lindb'), ...AULAS_CONTRATOS_INTEGRIDADE,
   ],
   'direito-penal-completo': AULAS_DIREITO_PENAL,
   'direito-processual-penal-completo': AULAS_PROCESSO_PENAL,
@@ -144,8 +196,12 @@ export const TEORIA_AULAS_TEMAS: Record<string, TopicoTeoriaItem[]> = {
   'raciocinio-logico-matematico': [AULA_ASSOCIACAO_SEQUENCIAS],
   'informatica-seguranca-cibernetica': [...AULAS_INFORMATICA, AULA_INF_COLABORACAO, AULA_GOVERNO_DIGITAL],
   'tributario-financeiro': [
-    ...aulas('fin-lei-4320-receita-despesa', 'fin-lrf-artigos-1-59', 'fin-economia-setor-publico'), AULA_SISTEMAS_ORCAMENTO,
+    ...aulas('fin-lei-4320-receita-despesa', 'fin-lrf-artigos-1-59', 'fin-economia-setor-publico'), AULA_SISTEMAS_ORCAMENTO, ...AULAS_FINANCAS_ESTADO,
   ],
+  'direito-ambiental': AULAS_AMBIENTAL_GESTAO,
+  'estatistica-pf': AULAS_ESTATISTICA,
+  'ti-avancada-pf': AULAS_TI_CONTROLE,
+  'lingua-inglesa-docencia': AULAS_INGLES_TECNICO,
   'contabilidade-pf': aulas('cont-publica-mcasp-pcasp-dcasp'),
   'ctb-legislacao-transito': aulas('ctb-registro-licenciamento-remocao-leilao', 'ctb-habilitacao-educacao-transito'),
   'seguranca-criminologia-susp': AULAS_CRIMINOLOGIA_INTELIGENCIA,

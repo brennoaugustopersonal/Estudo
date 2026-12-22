@@ -199,7 +199,22 @@ export const MAPA_MODULO_TEORIA_PARA_ESTUDO: Record<
     questoesDisciplinaId: 'administracao-geral',
   },
   'auditoria-controle-politicas': {
-    questoesDisciplinaId: 'administracao-geral',
+    questoesDisciplinaId: 'auditoria',
+  },
+  economia: {
+    questoesDisciplinaId: 'economia',
+  },
+  'geociencias-geoprocessamento': {
+    questoesDisciplinaId: 'geociencias',
+  },
+  turismo: {
+    questoesDisciplinaId: 'turismo',
+  },
+  'engenharia-obras-publicas': {
+    questoesDisciplinaId: 'engenharia',
+  },
+  'pesquisa-indicadores': {
+    questoesDisciplinaId: 'pesquisa',
   },
   'direito-previdenciario': {
     questoesDisciplinaId: 'dir-previdenciario',

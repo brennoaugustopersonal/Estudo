@@ -1,4 +1,5 @@
 import type { Concurso } from '../types';
+import { CARGOS_CONTROLE_GESTAO } from './cargosControleGestao';
 import { CARGOS_SEDUC } from './cargosSeduc';
 import { montarConcurso, type Identidade } from './carreirasMilitares';
 import type { EditalReferencia } from './editaisReferencia';
@@ -39,6 +40,11 @@ export interface Cargo {
   gerais?: string[];
   observacao?: string;
   destaque?: boolean;
+  /** Formato próprio da prova, quando difere do padrão de 20 gerais e 30 específicas do edital. */
+  divisao?: string;
+  regraMinima?: string;
+  discursiva?: string;
+  duracao?: string;
 }
 
 const ORGAO = {
@@ -142,14 +148,14 @@ function montarCargo(c: Cargo): Concurso {
   };
   const ref: EditalReferencia = {
     banca: 'FCC', bancaId: 'fcc', ano: '2026', edital: doc.edital, fonteUrl: doc.pagina, formato: 'ME5',
-    pontos: 10, minimo: 6, mediaPonderada: true, divisaoEstimada: DIVISAO,
-    regraMinima: `média ponderada das objetivas de 6,00 ou mais${superior ? ' e pelo menos 6,00 na redação' : ''}`,
-    discursiva: superior ? 'Redação dissertativo-argumentativa de 20 a 30 linhas, de 0 a 10' : undefined,
-    duracao: superior ? '4 horas' : '3 horas',
+    pontos: 10, minimo: 6, mediaPonderada: true, divisaoEstimada: c.divisao ?? DIVISAO,
+    regraMinima: c.regraMinima ?? `média ponderada das objetivas de 6,00 ou mais${superior ? ' e pelo menos 6,00 na redação' : ''}`,
+    discursiva: c.discursiva ?? (superior ? 'Redação dissertativo-argumentativa de 20 a 30 linhas, de 0 a 10' : undefined),
+    duracao: c.duracao ?? (superior ? '4 horas' : '3 horas'),
     escolaridade: c.escolaridade, vagas: c.vagas, observacao: c.observacao,
     quadro: [...(c.gerais ?? (superior ? GERAIS_SUPERIOR : GERAIS_MEDIO)), ...c.especificas],
   };
   return montarConcurso(c.id, identidade, ref, c.prefixo);
 }
 
-export const CARREIRAS_GOVERNO_MA_DATA: Concurso[] = [...CARGOS, ...CARGOS_SEDUC].map(montarCargo);
+export const CARREIRAS_GOVERNO_MA_DATA: Concurso[] = [...CARGOS, ...CARGOS_SEDUC, ...CARGOS_CONTROLE_GESTAO].map(montarCargo);

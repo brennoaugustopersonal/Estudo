@@ -95,6 +95,8 @@ test('simulado inteiro sai com o total, os pesos, o tempo e a divisão do edital
 test('"4h30" vira minutos e prova de dois dias não tem tempo único', () => {
   assert.equal(minutosDaProva('4h30'), 270);
   assert.equal(minutosDaProva('5h'), 300);
+  assert.equal(minutosDaProva('4 horas'), 240);
+  assert.equal(minutosDaProva('4 horas na objetiva e 3 horas nos estudos de caso'), 240);
   assert.equal(minutosDaProva('4h30 por dia, em dois dias'), null);
   assert.equal(minutosDaProva(undefined), null);
 });

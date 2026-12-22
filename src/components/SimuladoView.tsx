@@ -692,7 +692,7 @@ export const SimuladoView: React.FC = () => {
                   Regra do edital: {concursoAtivo.edital.regraMinima.replace(/^./, (l) => l.toLowerCase())}.
                 </p>
               )}
-              {previaAdaptativa.tempoDoEdital && concursoAtivo.edital?.discursiva && (
+              {previaAdaptativa.tempoDoEdital && concursoAtivo.edital?.discursiva && !/prova separada/i.test(concursoAtivo.edital.discursiva) && (
                 <p className="text-xs text-slate-600">
                   O tempo do edital inclui a prova escrita. Reserve uma parte para ela.
                 </p>
