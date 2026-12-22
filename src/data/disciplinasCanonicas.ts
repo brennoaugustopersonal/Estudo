@@ -65,6 +65,7 @@ export const DISCIPLINAS_CANONICAS_MAP: Record<string, string> = {
   'quimica-ambiental': 'Química Ambiental e Laboratório',
   'mar-pesca': 'Oceanografia, Zona Costeira e Pesca',
   meteorologia: 'Meteorologia e Clima',
+  'seguranca-trabalho': 'Segurança e Saúde no Trabalho',
   'processo-civil': 'Direito Processual Civil',
   'terapia-ocupacional': 'Terapia Ocupacional',
   'nutricao': 'Nutrição',

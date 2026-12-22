@@ -255,6 +255,15 @@ export const MAPA_MODULO_TEORIA_PARA_ESTUDO: Record<
   'processo-civil': {
     questoesDisciplinaId: 'processo-civil',
   },
+  'seguranca-trabalho': {
+    questoesDisciplinaId: 'seguranca-trabalho',
+  },
+  'contabilidade-setor-publico': {
+    questoesDisciplinaId: 'contabilidade-pf',
+  },
+  'suporte-informatica': {
+    questoesDisciplinaId: 'informatica',
+  },
   'meteorologia-clima': {
     questoesDisciplinaId: 'meteorologia',
   },

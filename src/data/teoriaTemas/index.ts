@@ -27,6 +27,7 @@ import { AULAS_ESTATISTICA } from './estatistica';
 import { AULAS_GEOCIENCIAS } from './geociencias';
 import { AULAS_ENGENHARIA_CIVIL } from './engenhariaCivil';
 import { AULAS_GEOLOGIA } from './geologia';
+import { AULAS_TECNICO_TERRITORIO_EDIFICACAO } from './tecnicosSead';
 import { AULAS_GEOPROCESSAMENTO_APLICADO } from './geoprocessamentoAplicado';
 import { MODULO_HISTORIA_GEOGRAFIA } from './historiaGeografia';
 import { AULAS_LEGISLACAO_ESPECIAL } from './legislacaoEspecial';
@@ -110,7 +111,7 @@ const MODULOS_MARANHAO: ModuloDisciplinaTeoria[] = [
     sigla: 'GEO-TEC',
     concursosAlvo: [],
     descricao: 'Sensoriamento remoto, geodésia, SIG, hidrologia, solos, geomorfologia, biomas e ciclos biogeoquímicos.',
-    topicos: [...AULAS_GEOCIENCIAS, ...AULAS_GEOLOGIA, ...AULAS_GEOPROCESSAMENTO_APLICADO],
+    topicos: [...AULAS_GEOCIENCIAS, ...AULAS_GEOLOGIA, ...AULAS_GEOPROCESSAMENTO_APLICADO, AULAS_TECNICO_TERRITORIO_EDIFICACAO[0]],
   },
   {
     id: 'turismo',
@@ -126,7 +127,7 @@ const MODULOS_MARANHAO: ModuloDisciplinaTeoria[] = [
     sigla: 'OBRAS',
     concursosAlvo: [],
     descricao: 'Projetos, orçamento, BDI, regimes de execução, sobrepreço, medição, recebimento e inspeção de obras.',
-    topicos: [...AULAS_ENGENHARIA, ...AULAS_ENGENHARIA_CIVIL],
+    topicos: [...AULAS_ENGENHARIA, ...AULAS_ENGENHARIA_CIVIL, AULAS_TECNICO_TERRITORIO_EDIFICACAO[1]],
   },
   {
     id: 'pesquisa-indicadores',

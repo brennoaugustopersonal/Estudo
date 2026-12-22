@@ -1,7 +1,11 @@
+import { AULAS_SUPORTE_INFORMATICA } from './tecnicosSead';
+import { AULAS_CONTABILIDADE_PUBLICA } from './tecnicosSead';
+import { AULAS_SEGURANCA_TRABALHO } from './segurancaTrabalho';
 import { AULAS_PROCESSO_CIVIL } from './humanasSocioeducativo';
 import { AULAS_TERAPIA_OCUPACIONAL } from './saudeSocioeducativo';
 import { AULAS_NUTRICAO } from './saudeSocioeducativo';
 import { AULAS_FARMACIA } from './saudeSocioeducativo';
+import { AULA_SAUDE_TRABALHADOR } from './tecnicosSead';
 import { AULAS_ENFERMAGEM_SOCIOEDUCATIVO } from './saudeSocioeducativo';
 import { AULAS_DEFESA_VEGETAL } from './defesaVegetal';
 import { AULAS_DEFESA_ANIMAL } from './defesaAnimal';
@@ -94,7 +98,7 @@ export const MODULOS_TECNICOS: ModuloDisciplinaTeoria[] = [
     sigla: 'ENF-ADOL',
     concursosAlvo: [],
     descricao: 'Processo de enfermagem, segurança do paciente, registros, saúde mental, prevenção do suicídio e manejo de crise.',
-    topicos: AULAS_ENFERMAGEM_SOCIOEDUCATIVO,
+    topicos: [...AULAS_ENFERMAGEM_SOCIOEDUCATIVO, AULA_SAUDE_TRABALHADOR],
   },
   {
     id: 'farmacia-assistencia',
@@ -127,5 +131,29 @@ export const MODULOS_TECNICOS: ModuloDisciplinaTeoria[] = [
     concursosAlvo: [],
     descricao: 'Processo de conhecimento, recursos, execução, procedimentos especiais, Fazenda Pública em juízo e juizados.',
     topicos: AULAS_PROCESSO_CIVIL,
+  },
+  {
+    id: 'seguranca-trabalho',
+    nome: 'Segurança e Saúde no Trabalho',
+    sigla: 'SST',
+    concursosAlvo: [],
+    descricao: 'PGR, PCMSO, SESMT, CIPA, EPI, insalubridade, ergonomia, atividades críticas e acidente do trabalho.',
+    topicos: AULAS_SEGURANCA_TRABALHO,
+  },
+  {
+    id: 'contabilidade-setor-publico',
+    nome: 'Contabilidade Aplicada ao Setor Público',
+    sigla: 'CASP',
+    concursosAlvo: [],
+    descricao: 'Estrutura Conceitual, elementos, mensuração, demonstrações da Lei nº 4.320/1964 e cálculos.',
+    topicos: AULAS_CONTABILIDADE_PUBLICA,
+  },
+  {
+    id: 'suporte-informatica',
+    nome: 'Suporte Técnico e Redes',
+    sigla: 'SUPORTE',
+    concursosAlvo: [],
+    descricao: 'Service Desk, ITIL, diagnóstico, peças, cabeamento, Wi-Fi, endereços, VoIP e monitoramento.',
+    topicos: AULAS_SUPORTE_INFORMATICA,
   },
 ];

@@ -12,6 +12,8 @@ import { BATERIAS_DEFESA_VEGETAL } from './defesaVegetal';
 import { BATERIAS_DEFESA_ANIMAL } from './defesaAnimal';
 import { BATERIAS_SAUDE_SOCIOEDUCATIVO } from './saudeSocioeducativo';
 import { BATERIAS_HUMANAS_SOCIOEDUCATIVO } from './humanasSocioeducativo';
+import { BATERIAS_SEGURANCA_TRABALHO } from './segurancaTrabalho';
+import { BATERIAS_TECNICOS_SEAD } from './tecnicosSead';
 import { BATERIAS_SOCIOEDUCATIVO } from './socioeducativo';
 
 /** Baterias dos cargos técnicos e ambientais: SEMA, AGED, FASE e técnicos da SEAD. */
@@ -30,4 +32,6 @@ export const BATERIAS_TECNICOS: BateriaDeAula[] = [
   ...BATERIAS_DEFESA_ANIMAL,
   ...BATERIAS_SAUDE_SOCIOEDUCATIVO,
   ...BATERIAS_HUMANAS_SOCIOEDUCATIVO,
+  ...BATERIAS_SEGURANCA_TRABALHO,
+  ...BATERIAS_TECNICOS_SEAD,
 ];
