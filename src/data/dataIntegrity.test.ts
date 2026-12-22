@@ -217,3 +217,10 @@ test('Módulos complementares atingem metas de expansão (Lei Seca, Jurisprudên
     'Tabela TAF PC-TO ausente'
   );
 });
+
+test('nenhuma questão repete alternativa', () => {
+  for (const q of QUESTOES_DATA) {
+    const textos = (q.alternativas ?? []).map((a) => a.texto.trim().toLowerCase().replace(/[.;]$/, ''));
+    assert.equal(new Set(textos).size, textos.length, q.id);
+  }
+});
