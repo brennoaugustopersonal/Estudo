@@ -59,7 +59,13 @@ import {
 } from '../utils/urlSecurity';
 import { consumirEstadoNavegacaoRecarregado, registrarEstadoNavegacao } from '../utils/navegacaoRecarga';
 
-import { chaveAluno, gravarAreasLocais, lerAreasLocais } from '../utils/studentStorage';
+import {
+  chaveAluno, gravarAreasLocais, gravarAreasSincronizadas, lerAreasLocais, lerAreasSincronizadas, ouvirAreas,
+} from '../utils/studentStorage';
+import {
+  FONTES_VAZIAS, aplicarExtras, carimbar, extrairExtras, lerCarimbos, montarExtras, planejarRecebimento,
+  type Carimbos, type ExtrasRemotos, type FontesExtras,
+} from '../utils/extrasNuvem';
 import { prepararBackup } from '../utils/restoreBackup';
 import { historicoSemRepetidas, vinculos } from '../utils/versoesQuestoes';
 import { carregarProvasReais } from '../utils/carregarProvasReais';
@@ -168,6 +174,11 @@ interface AppContextType {
   hidratarProgresso: (remoto: ProgressoCompacto) => void;
   /** Junta ao histórico deste aparelho o que veio da nuvem. */
   receberEstudo: (remoto: Omit<Estudo, 'flashcards'>) => void;
+  /** Edital marcado, discursivas, cronograma, TAF, anotações e recortes: muda quando há o que enviar. */
+  fontesExtras: FontesExtras;
+  extrasParaNuvem: () => ExtrasRemotos;
+  /** Tudo o que está aqui já está na nuvem. */
+  confirmarExtras: () => void;
   /** Hora da última edição de cada anotação, inclusive das apagadas. */
   anotacoesEm: Record<string, string>;
   geracao: string;
@@ -528,6 +539,67 @@ export const AppProvider: React.FC<{ children: React.ReactNode; uid: string }> =
     };
   }, [carregarOficiais]);
 
+  // Com espera: escrever uma discursiva não pode redesenhar o app inteiro a cada tecla.
+  const [areas, setAreas] = useState(() => lerAreasSincronizadas(uid));
+  useEffect(() => {
+    let timer: number | undefined;
+    const parar = ouvirAreas(() => {
+      window.clearTimeout(timer);
+      timer = window.setTimeout(() => setAreas(lerAreasSincronizadas(uid)), 1500);
+    });
+    return () => {
+      window.clearTimeout(timer);
+      parar();
+    };
+  }, [uid]);
+  const fontesExtras = useMemo<FontesExtras>(() => ({
+    progressoLeiSeca, historicoDiscursivas, estadoCronograma, estadoTAF, editalVerticalizado, questoesRecortadas, areas,
+  }), [progressoLeiSeca, historicoDiscursivas, estadoCronograma, estadoTAF, editalVerticalizado, questoesRecortadas, areas]);
+  const fontesAtuais = useRef(fontesExtras);
+  useEffect(() => { fontesAtuais.current = fontesExtras; }, [fontesExtras]);
+  /** `null`: aparelho que nunca anotou horas, com dados de antes da nuvem. */
+  const carimbos = useRef<Carimbos | null>(null);
+  const extrasNaNuvem = useRef(false);
+  const aberturaPendente = useRef(true);
+
+  const lerExtrasAtuais = React.useCallback(() => {
+    const valores = extrairExtras({ ...fontesAtuais.current, areas: lerAreasSincronizadas(uid) });
+    const momento = carimbos.current === null ? 'primeiraVez' : aberturaPendente.current ? 'abertura' : undefined;
+    aberturaPendente.current = false;
+    carimbos.current = carimbar(carimbos.current ?? {}, valores, new Date().toISOString(), momento);
+    return { valores, carimbos: carimbos.current };
+  }, [uid]);
+  const extrasParaNuvem = React.useCallback(() => {
+    const { valores, carimbos: horas } = lerExtrasAtuais();
+    return montarExtras(horas, valores);
+  }, [lerExtrasAtuais]);
+  const confirmarExtras = React.useCallback(() => { extrasNaNuvem.current = true; }, []);
+
+  const usarFontes = React.useCallback((f: FontesExtras) => {
+    fontesAtuais.current = f;
+    setProgressoLeiSeca((atual) => ({ ...f.progressoLeiSeca, artigosLidos: atual.artigosLidos }));
+    setHistoricoDiscursivas(f.historicoDiscursivas);
+    setEstadoCronograma(f.estadoCronograma);
+    setEstadoTAF(f.estadoTAF);
+    setEditalVerticalizado(f.editalVerticalizado);
+    setQuestoesRecortadas(f.questoesRecortadas);
+    gravarAreasSincronizadas(uid, f.areas);
+  }, [uid]);
+  const receberExtras = React.useCallback((remotos: ExtrasRemotos) => {
+    const locais = lerExtrasAtuais();
+    const plano = planejarRecebimento(locais.carimbos, locais.valores, remotos, new Date().toISOString());
+    carimbos.current = plano.carimbos;
+    if (!Object.keys(plano.mudancas).length) return;
+    usarFontes(aplicarExtras({ ...fontesAtuais.current, areas: lerAreasSincronizadas(uid) }, plano.mudancas));
+  }, [uid, lerExtrasAtuais, usarFontes]);
+  /** Outro aparelho reiniciou ou restaurou: o que vale vem da nuvem. O que nunca subiu daqui fica. */
+  const esquecerExtras = React.useCallback(() => {
+    if (!extrasNaNuvem.current) return;
+    extrasNaNuvem.current = false;
+    carimbos.current = {};
+    usarFontes(FONTES_VAZIAS);
+  }, [usarFontes]);
+
   const leituraFalhou = React.useRef(false);
   const alunoNovo = React.useRef(false);
   const backupAtual = React.useRef<() => string | null>(() => null);
@@ -545,6 +617,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode; uid: string }> =
       limparHistorico(true);
       // As anotações voltam da nuvem; se ficassem, o reinício feito em outro aparelho seria desfeito.
       setNotas(NOTAS_VAZIAS);
+      esquecerExtras();
       setVersao({ geracao: remoto.geracao, geracaoBase: remoto.geracao, substituirResumo: false });
       xpAtualRef.current = remoto.xpTotal;
       setXpTotal(remoto.xpTotal);
@@ -602,7 +675,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode; uid: string }> =
     if (alunoNovo.current && carreira && !concursoRecuperado) {
       setConcursoAtivoId(atual => atual === concursoInicial ? carreira : atual);
     }
-  }, [concursoInicial, concursoRecuperado, versao]);
+  }, [concursoInicial, concursoRecuperado, versao, esquecerExtras]);
 
   const receberEstudo = React.useCallback((remoto: Omit<Estudo, 'flashcards'>) => {
     setTentativas((atual) => unirTentativas(atual, remoto.tentativas));
@@ -617,7 +690,8 @@ export const AppProvider: React.FC<{ children: React.ReactNode; uid: string }> =
     });
     setHistoricoXP((atual) => unirHistoricoXP(atual, remoto.historicoXP));
     setMedalhas((atual) => unirMedalhas(atual, remoto.medalhas));
-  }, []);
+    receberExtras(remoto.extras);
+  }, [receberExtras]);
 
   // Carregar dados salvos do localStorage
   useEffect(() => {
@@ -711,6 +785,8 @@ export const AppProvider: React.FC<{ children: React.ReactNode; uid: string }> =
             alteracoesDesdeBackup: Number(dados.metadadosBackup.alteracoesDesdeBackup) || 0,
           });
         }
+        carimbos.current = lerCarimbos(dados.extrasEm);
+        extrasNaNuvem.current = dados.extrasNaNuvem === true;
         if (dados.editalVerticalizado && typeof dados.editalVerticalizado === 'object') {
           setEditalVerticalizado(sanitizarEditalVerticalizadoImportado(dados.editalVerticalizado));
         }
@@ -738,6 +814,11 @@ export const AppProvider: React.FC<{ children: React.ReactNode; uid: string }> =
       console.warn('Erro ao salvar recortes no localStorage:', e);
     }
   }, [questoesRecortadas, hidratado]);
+
+  // Depois dos efeitos acima, que já copiaram para `fontesAtuais` o que foi lido do aparelho.
+  useEffect(() => {
+    if (hidratado) lerExtrasAtuais();
+  }, [hidratado, lerExtrasAtuais]);
 
   const pendente = React.useRef<(() => void) | null>(null);
   useEffect(() => {
@@ -777,6 +858,8 @@ export const AppProvider: React.FC<{ children: React.ReactNode; uid: string }> =
           estadoTAF,
           metadadosBackup,
           editalVerticalizado,
+          extrasEm: lerExtrasAtuais().carimbos,
+          extrasNaNuvem: extrasNaNuvem.current,
         };
         localStorage.setItem(STORAGE_KEY, JSON.stringify(dados));
         setErroPersistencia(null);
@@ -812,6 +895,8 @@ export const AppProvider: React.FC<{ children: React.ReactNode; uid: string }> =
     estadoTAF,
     metadadosBackup,
     editalVerticalizado,
+    questoesRecortadas,
+    areas,
   ]);
 
   const concursoAtivo = CONCURSOS_DATA.find((c) => c.id === concursoAtivoId) || CONCURSOS_DATA[0];
@@ -1684,7 +1769,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode; uid: string }> =
   backupAtual.current = () => temProgressoParaRecuperar({
     xpTotal, tentativas, itensRevisao, topicosEstudados, questoesFavoritas,
     artigosLidos: progressoLeiSeca.artigosLidos, licoesConcluidas, historicoXP, medalhas,
-  }) || Object.keys(anotacoesQuestoes).length > 0 ? gerarBackup() : null;
+  }) || Object.keys(anotacoesQuestoes).length > 0 || extrasNaNuvem.current ? gerarBackup() : null;
   const exportarDadosJson = () => {
     registrarBackupRealizado();
     return gerarBackup();
@@ -1709,6 +1794,8 @@ export const AppProvider: React.FC<{ children: React.ReactNode; uid: string }> =
       const dados = prepararBackup(jsonString, uid);
       localStorage.setItem(chaveRecuperacao, gerarBackup());
       novaVersao();
+      carimbos.current = {};
+      extrasNaNuvem.current = false;
       leituraFalhou.current = false;
       setConcursoAtivoId(dados.concursoAtivoId);
       setTentativas(dados.tentativas);
@@ -1755,6 +1842,8 @@ export const AppProvider: React.FC<{ children: React.ReactNode; uid: string }> =
 
   const reiniciarProgresso = () => {
     novaVersao();
+    carimbos.current = {};
+    extrasNaNuvem.current = false;
     limparHistorico();
   };
 
@@ -1794,6 +1883,9 @@ export const AppProvider: React.FC<{ children: React.ReactNode; uid: string }> =
         uid,
         hidratarProgresso,
         receberEstudo,
+        fontesExtras,
+        extrasParaNuvem,
+        confirmarExtras,
         anotacoesEm,
         ...versao,
         confirmarResumo,

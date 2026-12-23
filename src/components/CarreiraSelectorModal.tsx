@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useRef, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react';
 import {
   Search,
   Star,
@@ -13,7 +13,7 @@ import type { CategoriaCarreira, Concurso, ConcursoId, RegiaoBrasil } from '../t
 
 import { useApp } from '../context/AppContext';
 import { grupoDaCarreira } from '../utils/gruposCarreira';
-import { chaveAluno } from '../utils/studentStorage';
+import { gravarAreasSincronizadas, lerAreasSincronizadas, ouvirAreas } from '../utils/studentStorage';
 
 interface CarreiraSelectorModalProps {
   aberto: boolean;
@@ -57,17 +57,6 @@ function normalizar(texto: string): string {
     .trim();
 }
 
-function carregarFavoritos(chave: string): ConcursoId[] {
-  try {
-    const raw = localStorage.getItem(chave);
-    if (!raw) return [];
-    const parsed = JSON.parse(raw);
-    return Array.isArray(parsed) ? parsed.filter((x): x is ConcursoId => typeof x === 'string') : [];
-  } catch {
-    return [];
-  }
-}
-
 export const CarreiraSelectorModal: React.FC<CarreiraSelectorModalProps> = ({
   aberto,
   concursoAtivoId,
@@ -79,8 +68,8 @@ export const CarreiraSelectorModal: React.FC<CarreiraSelectorModalProps> = ({
   const [categoria, setCategoria] = useState<'TODAS' | CategoriaCarreira>('TODAS');
   const [orgao, setOrgao] = useState('TODOS');
   const [somenteFavoritos, setSomenteFavoritos] = useState(false);
-  const STORAGE_FAVORITOS_KEY = chaveAluno(useApp().uid, 'carreiras');
-  const [favoritos, setFavoritos] = useState<ConcursoId[]>(() => carregarFavoritos(STORAGE_FAVORITOS_KEY));
+  const { uid } = useApp();
+  const { carreiras: favoritos } = useSyncExternalStore(ouvirAreas, () => lerAreasSincronizadas(uid));
   const inputRef = useRef<HTMLInputElement>(null);
 
   const favoritosSet = useMemo(() => new Set<string>(favoritos), [favoritos]);
@@ -100,15 +89,8 @@ export const CarreiraSelectorModal: React.FC<CarreiraSelectorModalProps> = ({
 
   const alternarFavorito = (id: ConcursoId, e: React.MouseEvent) => {
     e.stopPropagation();
-    setFavoritos((prev) => {
-      const existe = prev.includes(id);
-      const next = existe ? prev.filter((item) => item !== id) : [id, ...prev];
-      try {
-        localStorage.setItem(STORAGE_FAVORITOS_KEY, JSON.stringify(next));
-      } catch {
-        // Ignora erro de quota
-      }
-      return next;
+    gravarAreasSincronizadas(uid, {
+      carreiras: favoritos.includes(id) ? favoritos.filter((item) => item !== id) : [id, ...favoritos],
     });
   };
 

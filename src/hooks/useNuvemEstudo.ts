@@ -18,19 +18,20 @@ const LIMITE_GRUPO_BYTES = 4_000_000;
 type Conhecida = ParteRemota & { em: Timestamp | null };
 
 /**
- * Leva o caderno de erros (respostas, revisões e anotações), os flashcards e as conquistas para a
- * nuvem e traz o que foi feito em outro aparelho. Só começa depois do resumo (`pronto`), que diz
+ * Leva o estudo do aluno (caderno de erros, flashcards, conquistas, discursivas, edital marcado,
+ * cronograma, TAF, recortes e anotações) para a nuvem e traz o que foi feito em outro aparelho. Só começa depois do resumo (`pronto`), que diz
  * qual reinício ou restauração vale.
  */
 export function useNuvemEstudo(pronto: boolean): { status: StatusSyncNuvem; salvoEm: string | null } {
   const {
     uid, geracao, substituirResumo, tentativas, itensRevisao, anotacoesQuestoes, anotacoesEm, historicoXP, medalhas,
-    receberEstudo,
+    receberEstudo, fontesExtras, extrasParaNuvem, confirmarExtras,
   } = useApp();
   const flashcards = useSyncExternalStore(ouvirFlashcards, () => lerFlashcards(uid));
   const local = useMemo(
     () => ({ tentativas, itensRevisao, anotacoesQuestoes, anotacoesEm, historicoXP, medalhas, flashcards }),
-    [tentativas, itensRevisao, anotacoesQuestoes, anotacoesEm, historicoXP, medalhas, flashcards]
+    // As fontes dos extras só avisam que há o que enviar; o conteúdo é montado na hora.
+    [tentativas, itensRevisao, anotacoesQuestoes, anotacoesEm, historicoXP, medalhas, flashcards, fontesExtras]
   );
   const atual = useRef(local);
   const agendar = useRef<() => void>(() => {});
@@ -108,9 +109,12 @@ export function useNuvemEstudo(pronto: boolean): { status: StatusSyncNuvem; salv
       if (cancelado) return;
       const { anotacoesQuestoes: textos, anotacoesEm: em, medalhas: todas, ...resto } = atual.current;
       const envio = planejarEnvio(
-        remotas, repartir({ ...resto, notas: juntarNotas(textos, em), medalhas: medalhasGanhas(todas) }), geracao
+        remotas,
+        repartir({ ...resto, notas: juntarNotas(textos, em), medalhas: medalhasGanhas(todas), extras: extrasParaNuvem() }),
+        geracao
       );
       if (!envio.size) {
+        confirmarExtras();
         setStatus('synced');
         return;
       }
@@ -125,6 +129,7 @@ export function useNuvemEstudo(pronto: boolean): { status: StatusSyncNuvem; salv
         falhas = 0;
         // Outro aparelho gravou no meio: a novidade chega pela escuta e a conta é refeita.
         if (!conferidas) return marcar(3000);
+        confirmarExtras();
         setSalvoEm(new Date().toISOString());
         // Mudou alguma coisa durante a gravação: continua "salvando" até a próxima.
         if (timer === undefined) setStatus('synced');
@@ -172,7 +177,7 @@ export function useNuvemEstudo(pronto: boolean): { status: StatusSyncNuvem; salv
       esquecer();
       parar?.();
     };
-  }, [ativo, uid, geracao, receberEstudo]);
+  }, [ativo, uid, geracao, receberEstudo, extrasParaNuvem, confirmarExtras]);
 
   useEffect(() => {
     atual.current = local;

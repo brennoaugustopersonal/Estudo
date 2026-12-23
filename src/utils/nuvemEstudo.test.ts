@@ -19,7 +19,7 @@ const revisao = (questaoId: string, extra: Partial<ItemRevisaoEspacada> = {}): I
   intervaloAnteriorDias: 1, fatorFacilidadeAnterior: 2.5, repeticoesAnteriores: 0,
   atualizadoEm: '2026-12-20T10:00:00.000Z', ...extra,
 });
-const vazio = (): Estudo => ({ tentativas: [], itensRevisao: [], notas: {}, flashcards: {}, historicoXP: [], medalhas: {} });
+const vazio = (): Estudo => ({ tentativas: [], itensRevisao: [], notas: {}, flashcards: {}, historicoXP: [], medalhas: {}, extras: {} });
 const completo = (): Estudo => ({
   tentativas: [tentativa('b', { dataTentativa: '2026-12-21T09:00:00.000Z', atualizadoEm: '2026-12-21T09:05:00.000Z' }), tentativa('a')],
   itensRevisao: [revisao('q-a'), revisao('q-antiga', { atualizadoEm: undefined, intervaloAnteriorDias: undefined })],
@@ -27,6 +27,7 @@ const completo = (): Estudo => ({
   flashcards: { c1: { avaliacao: 'BOM', atualizadoEm: '2026-12-20T10:00:00.000Z', intervalo: 2, proxima: '2026-12-22', primeira: '2026-12-20' }, legado: { avaliacao: 'FACIL', atualizadoEm: '2026-11-01T10:00:00.000Z' } },
   historicoXP: [{ id: 'xp-1', descricao: 'Missão Diária: Bloco', pontosXP: 40, data: '2026-12-20T10:00:00.000Z', origem: 'MEDALHA' }],
   medalhas: { 'badge-primeiro-tiro': '2026-12-20T10:00:00.000Z' },
+  extras: { 'l:cf-5': { em: '2026-12-20T10:00:00.000Z', valor: '"Art. 5º"' }, 'w:caso-1': { em: '2026-12-20T10:00:00.000Z', valor: null } },
 });
 
 /** Um banco de mentira com a mesma regra do app: a nuvem só recebe o que o plano de envio manda. */
@@ -52,6 +53,7 @@ const unir = (local: Estudo, remoto: Estudo): Estudo => ({
   flashcards: unirFlashcards(local.flashcards, remoto.flashcards),
   historicoXP: unirHistoricoXP(local.historicoXP, remoto.historicoXP),
   medalhas: { ...remoto.medalhas, ...local.medalhas },
+  extras: { ...local.extras, ...remoto.extras },
 });
 
 test('aparelho novo recebe tudo o que o outro gravou, e nada precisa ser gravado de novo', () => {

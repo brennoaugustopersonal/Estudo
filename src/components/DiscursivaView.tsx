@@ -1,9 +1,9 @@
-import React, { useState, useEffect, useMemo, useRef, useLayoutEffect } from 'react';
+import React, { useState, useEffect, useMemo, useRef, useLayoutEffect, useSyncExternalStore } from 'react';
 import { useApp } from '../context/AppContext';
 import { CONCURSOS_DATA } from '../data/concursos';
 import { CASOS_DISCURSIVOS, ProvaDiscursivaCaso } from '../data/discursivas';
 import { casoPorId, casosDaCarreira } from '../utils/casosDiscursivos';
-import { chaveAluno } from '../utils/studentStorage';
+import { gravarRascunho, lerAreasSincronizadas, lerUltimoRascunho, ouvirAreas } from '../utils/studentStorage';
 import {
   avaliarDiscursivaOffline,
   correcaoAtual,
@@ -40,24 +40,6 @@ export const DiscursivaView: React.FC = () => {
 
 const pontos = (n: number) => n.toLocaleString('pt-BR', { maximumFractionDigits: 1 });
 
-interface Rascunhos {
-  ultimo?: string;
-  textos: Record<string, string>;
-}
-
-function lerRascunhos(chave: string): Rascunhos {
-  try {
-    const salvo = JSON.parse(localStorage.getItem(chave) ?? 'null');
-    if (!salvo || typeof salvo.textos !== 'object' || !salvo.textos) return { textos: {} };
-    const textos = Object.fromEntries(
-      Object.entries(salvo.textos).filter((par): par is [string, string] => typeof par[1] === 'string')
-    );
-    return { ultimo: typeof salvo.ultimo === 'string' ? salvo.ultimo : undefined, textos };
-  } catch {
-    return { textos: {} };
-  }
-}
-
 const LaboratorioDiscursiva: React.FC = () => {
   const {
     uid,
@@ -76,12 +58,10 @@ const LaboratorioDiscursiva: React.FC = () => {
     const casos = [...proprios, ...proximos];
     return casos.length ? casos : CASOS_DISCURSIVOS;
   }, [proprios, proximos]);
-  const chaveRascunhos = chaveAluno(uid, 'rascunhos');
-  const rascunhos = useRef<Rascunhos | null>(null);
-  rascunhos.current ??= lerRascunhos(chaveRascunhos);
   const [casoId, setCasoId] = useState(() => {
     const pedido = casoDiscursivoId && casoPorId(casoDiscursivoId)?.id;
-    const ultimo = daCarreira.find((c) => c.id === rascunhos.current?.ultimo)?.id;
+    const aberta = lerUltimoRascunho(uid);
+    const ultimo = daCarreira.find((c) => c.id === aberta)?.id;
     return pedido || ultimo || daCarreira[0].id;
   });
   const casoAtual = casoPorId(casoId) ?? daCarreira[0];
@@ -91,7 +71,7 @@ const LaboratorioDiscursiva: React.FC = () => {
   const concursoCaso = CONCURSOS_DATA.find(c => c.id === casoAtual.concursoId)!;
   const faixa = faixaLinhasDiscursiva(casoAtual);
 
-  const [textoRedacao, setTextoRedacao] = useState(() => rascunhos.current?.textos[casoId] ?? '');
+  const [textoRedacao, setTextoRedacao] = useState(() => lerAreasSincronizadas(uid).rascunhos[casoId] ?? '');
   const [espelhoAberto, setEspelhoAberto] = useState(false);
   const [esqueletoAberto, setEsqueletoAberto] = useState(false);
   const [confirmandoEsqueleto, setConfirmandoEsqueleto] = useState(false);
@@ -118,32 +98,27 @@ const LaboratorioDiscursiva: React.FC = () => {
     setErroIA(null);
   };
 
-  const guardarRascunho = (id: string, texto: string) => {
-    const { textos } = rascunhos.current!;
-    if (texto.trim()) textos[id] = texto;
-    else delete textos[id];
-    rascunhos.current = { ultimo: id, textos };
-    try {
-      localStorage.setItem(chaveRascunhos, JSON.stringify(rascunhos.current));
-    } catch {
-      // Sem espaço no aparelho: o texto continua na tela.
-    }
-  };
-
   const editarTexto = (texto: string, id = casoAtual.id) => {
     cancelarIA();
     setTextoRedacao(texto);
-    guardarRascunho(id, texto);
+    gravarRascunho(uid, id, texto);
     setAvaliacaoOffline(null);
     setAvaliacaoIA(undefined);
     setCasoFinalizado(false);
   };
 
+  // O que o aluno escreveu em outro aparelho entra aqui quando chega da nuvem.
+  const rascunhoSalvo = useSyncExternalStore(ouvirAreas, () => lerAreasSincronizadas(uid).rascunhos[casoAtual.id] ?? '');
+  useEffect(() => {
+    if (rascunhoSalvo === textoRedacao || (!rascunhoSalvo && !textoRedacao.trim())) return;
+    editarTexto(rascunhoSalvo);
+  }, [rascunhoSalvo]); // eslint-disable-line react-hooks/exhaustive-deps
+
   const abrirCaso = (caso: ProvaDiscursivaCaso, registro?: RegistroDiscursivaSalva) => {
     if (caso.id === casoAtual.id && !registro) return;
     setCasoId(caso.id);
     setRegistroSalvoId(registro?.id);
-    editarTexto(registro?.texto ?? rascunhos.current?.textos[caso.id] ?? '', caso.id);
+    editarTexto(registro?.texto ?? lerAreasSincronizadas(uid).rascunhos[caso.id] ?? '', caso.id);
     setEspelhoAberto(false);
     setEsqueletoAberto(false);
     setTempoRestanteSegundos(3600);
@@ -306,7 +281,7 @@ const LaboratorioDiscursiva: React.FC = () => {
       <div className="border-b border-slate-200 pb-4 space-y-1">
         <h1 className="text-2xl font-bold tracking-tight text-slate-900">Discursivas</h1>
         <p className="text-sm text-slate-600">
-          Escreva a resposta, corrija na hora e compare com o padrão esperado. O rascunho fica salvo neste aparelho.
+          Escreva a resposta, corrija na hora e compare com o padrão esperado. O rascunho fica salvo na sua conta.
         </p>
         {concursoAtivo.regrasPontuacao.temDiscursiva ? (
           concursoAtivo.edital?.discursiva && (

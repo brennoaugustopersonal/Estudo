@@ -33,7 +33,7 @@ const PERGUNTAS_FAQ = [
   },
   {
     q: 'O que posso recuperar em outro aparelho?',
-    a: 'Entre com a mesma conta e, com internet, voltam suas respostas, o caderno de erros com as anotações, as revisões, os flashcards e o resumo do progresso. Discursivas, anotações de aula e de lei, cronograma, edital marcado, recortes e TAF ficam no navegador de origem: baixe o backup antes de limpar os dados ou trocar de aparelho.',
+    a: 'Entre com a mesma conta e, com internet, voltam suas respostas, o caderno de erros, as revisões, os flashcards, as discursivas, as anotações, o edital marcado, o cronograma, os recortes, o TAF e o resumo do progresso. Só o simulado em andamento continua no aparelho em que começou.',
   },
   {
     q: 'Como funciona o pagamento?',
@@ -311,7 +311,7 @@ export const LandingSalesPage: React.FC<LandingSalesPageProps> = ({
                 {
                   icon: MoonStar,
                   titulo: 'Leitura no celular e no computador',
-                  desc: 'Escolha o tema claro ou escuro. Respostas, caderno de erros e flashcards acompanham sua conta de um aparelho para o outro.',
+                  desc: 'Escolha o tema claro ou escuro. Respostas, caderno de erros, discursivas e anotações acompanham sua conta de um aparelho para o outro.',
                 },
               ].map((item) => {
                 const Icon = item.icon;

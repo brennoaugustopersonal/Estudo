@@ -164,9 +164,9 @@ export const SeusDados: React.FC = () => {
         <div className="text-xs text-slate-700">
           <h3 className="text-sm font-semibold text-slate-900">Backup</h3>
           <p className="mt-1 max-w-[72ch]">
-            Respostas, caderno de erros, revisões, flashcards, XP, aulas, favoritas e artigos lidos acompanham sua conta em
-            qualquer aparelho. Discursivas, anotações de aula e de lei, cronograma, edital marcado, recortes e TAF ficam
-            neste navegador: guarde uma cópia antes de trocar de aparelho.{' '}
+            Todo o seu estudo acompanha sua conta em qualquer aparelho: respostas, caderno de erros, revisões,
+            flashcards, discursivas, anotações, edital marcado, cronograma, recortes e TAF. O arquivo é uma cópia extra,
+            que fica com você.{' '}
             {metadadosBackup.ultimoBackupIso
               ? `Último backup em ${new Date(metadadosBackup.ultimoBackupIso).toLocaleDateString('pt-BR')}.`
               : 'Você ainda não baixou nenhum backup.'}
@@ -337,7 +337,7 @@ export const SeusDados: React.FC = () => {
               Zerar progresso em todos os aparelhos?
             </h3>
             <p className="text-xs text-slate-600 dark:text-[#9898a6] leading-relaxed">
-              Respostas, caderno de erros, anotações das questões, revisões, XP e medalhas serão apagados na nuvem e em todos os aparelhos. Neste navegador, também recortes, discursivas, cronograma e TAF. Os flashcards continuam como estão. Baixe um backup antes.
+              Respostas, caderno de erros, anotações das questões, revisões, XP e medalhas serão apagados na nuvem e em todos os aparelhos, assim como discursivas corrigidas, edital marcado, anotações de lei, cronograma, recortes e TAF. Flashcards, rascunhos e anotações de aula continuam como estão. Baixe um backup antes.
             </p>
             <div className="flex items-center justify-end gap-2 text-xs pt-2">
               <button
