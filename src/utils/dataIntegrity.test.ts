@@ -168,8 +168,8 @@ test('distribuição de gabaritos é equilibrada sem viés artificial em uma ún
   );
 });
 
-test('teoria completa cobre 81 módulos, >= 200 tópicos e todas as questões relacionadas existem', () => {
-  assert.equal(TEORIA_COMPLETA_DATA.length, 81, 'Devem existir exatamente 81 módulos');
+test('teoria completa cobre 83 módulos, >= 200 tópicos e todas as questões relacionadas existem', () => {
+  assert.equal(TEORIA_COMPLETA_DATA.length, 83, 'Devem existir exatamente 83 módulos');
 
   const idsQuestoes = new Set(QUESTOES_DATA.map((q) => q.id));
   const idsTopicos = new Set<string>();

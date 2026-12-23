@@ -31,6 +31,9 @@ export const LEIS_POR_AULA: Record<string, string[]> = {
   'penal-dignidade-sexual-lei-15280': ['cp:213'],
   'penal-honra-liberdade-individual': ['cp:138', 'cp:146'],
   'penal-fe-publica-administracao-justica': ['cp:289', 'cp:338'],
+  'cpp-principios-sistemas-lei-processual': ['cpp:1', 'cpp:185'],
+  'ml-psiquiatria-forense-exumacao': ['cpp:149', 'cp:26'],
+  'penal-incolumidade-paz-publica': ['cp:250', 'cp:286'],
   'penal-aplicacao-pena-dosimetria': ['cp:32', 'cp:59'],
   // Processo penal
   'inquerito-policial-caracteristicas': ['cpp:4', 'investigacao-delegado:1'],
@@ -69,6 +72,8 @@ export const LEIS_POR_AULA: Record<string, string[]> = {
   'abuso-autoridade-13869': ['abuso-autoridade:1'],
   'crimes-hediondos-8072': ['hediondos:1'],
   'tortura-racismo-injuria-racial': ['tortura:1', 'racismo:1'],
+  'leg-crime-organizado-15358': ['crime-organizado-2026:2', 'organizacao-criminosa:1'],
+  'adm-regime-policial-4878-15047': ['regime-disciplinar-pf:2', 'policiais-civis-uniao:1'],
   'organizacoes-criminosas-12850': ['organizacao-criminosa:1', 'crime-organizado-2026:2'],
   'leg-drogas-11343-tema506': ['drogas:28', 'drogas:33'],
   'leg-hediondos-8072-atualizada': ['hediondos:1', 'crime-organizado-2026:2'],
@@ -139,9 +144,13 @@ export const LEIS_POR_AULA: Record<string, string[]> = {
   'cadeia-custodia-provas': ['cpp:158-A'],
   'estatuto-servidores-maranhao-6107': ['legislacao-estadual-ma', 'cf:37'],
   'pcma-regime-disciplinar-pad-8508': ['legislacao-estadual-ma'],
-  'pcto-estatuto-3461-carreira-unificada': ['legislacao-estadual-to', 'policias-civis:1'],
-  'pcto-regime-disciplinar-pad-3461': ['legislacao-estadual-to'],
-  'to-lei-1818-provimento-vacancia': ['legislacao-estadual-to'],
+  'pcto-estatuto-3461-carreira-unificada': ['estatuto-pc-to:2', 'legislacao-estadual-to'],
+  'pcto-direitos-licencas-3461': ['estatuto-pc-to:56'],
+  'pcto-regime-disciplinar-pad-3461': ['estatuto-pc-to:98'],
+  'pcto-processo-disciplinar-3461': ['estatuto-pc-to:175'],
+  'pj-lei-organica-14735': ['policias-civis:1'],
+  'pj-oficial-investigador-atribuicoes': ['policias-civis:27', 'investigacao-delegado:2'],
+  'pj-estatuto-juventude-12852': ['estatuto-juventude:1', 'eca:103'],
   'to-constituicao-seguranca-publica': ['policias-civis:1', 'legislacao-estadual-to'],
   'to-leis-especiais-policia-judiciaria': ['abuso-autoridade:1', 'drogas:28', 'maria-da-penha:5', 'desarmamento:12'],
   // Informática e redação
@@ -324,6 +333,16 @@ export const LEIS_POR_AULA: Record<string, string[]> = {
   'cont-dcasp-calculo-superavit-resultado': ['direito-financeiro:35', 'direito-financeiro:36', 'direito-financeiro:43', 'direito-financeiro:102', 'direito-financeiro:105'],
   'inf-suporte-service-desk-diagnostico': ['lgpd:6', 'lgpd:46'],
   'adm-lai-lgpd': ['acesso-informacao:3', 'acesso-informacao:11', 'lgpd:5', 'lgpd:7'],
+  // Investigação digital
+  'invdig-ip-portas-registros': ['marco-civil:13', 'marco-civil-decreto:15-A'],
+  'invdig-anonimato-vpn-tor': ['marco-civil:11', 'organizacao-criminosa:10-A'],
+  'invdig-email-fraudes-deepfake': ['cp:154-A', 'cp:155', 'cp:171', 'cp:298'],
+  'invdig-evidencia-digital-custodia': ['cpp:158-A', 'cpp:6'],
+  'invdig-dispositivos-moveis-erb': ['cpp:13-A', 'cpp:13-B', 'organizacao-criminosa:15'],
+  'invdig-osint-fontes-abertas': ['organizacao-criminosa:10-A', 'lgpd:4', 'cpc:384'],
+  'invdig-dados-vinculos-ia': ['lgpd:5', 'lgpd:6'],
+  'invdig-criptoativos': ['ativos-virtuais:3', 'cp:171-A'],
+  'invdig-marco-legal-provas': ['marco-civil:10', 'marco-civil:22', 'marco-civil-decreto:11', 'lgpd:4'],
 };
 
 export interface RefLei {

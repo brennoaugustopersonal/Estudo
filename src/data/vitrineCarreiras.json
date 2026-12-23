@@ -76,6 +76,83 @@
    }
   ]
  },
+ "Norte": {
+  "total": 36,
+  "carreiras": [
+   {
+    "id": "cbmpa-soldado",
+    "sigla": "CBMPA",
+    "cargo": "Soldado BM",
+    "banca": "Cebraspe",
+    "uf": "PA",
+    "materias": 6
+   },
+   {
+    "id": "cfo-pmpa",
+    "sigla": "CFO-PMPA",
+    "cargo": "Cadete / Oficial PM",
+    "banca": "Cebraspe",
+    "uf": "PA",
+    "materias": 11
+   },
+   {
+    "id": "pcto-investigador",
+    "sigla": "PC-TO",
+    "cargo": "Oficial Investigador de Polícia Civil",
+    "banca": "CEBRASPE / CESPE",
+    "uf": "TO",
+    "materias": 12
+   },
+   {
+    "id": "pmpa-soldado",
+    "sigla": "PMPA",
+    "cargo": "Soldado PM",
+    "banca": "Cebraspe",
+    "uf": "PA",
+    "materias": 11
+   },
+   {
+    "id": "pp-pa",
+    "sigla": "PP-PA",
+    "cargo": "Policial Penal Estadual (PA)",
+    "banca": "CEBRASPE / CESPE",
+    "uf": "PA",
+    "materias": 6
+   },
+   {
+    "id": "cbmac-soldado",
+    "sigla": "CBMAC",
+    "cargo": "Soldado BM",
+    "banca": "IBADE",
+    "uf": "AC",
+    "materias": 8
+   },
+   {
+    "id": "cbmam-soldado",
+    "sigla": "CBMAM",
+    "cargo": "Soldado BM",
+    "banca": "FGV",
+    "uf": "AM",
+    "materias": 5
+   },
+   {
+    "id": "cbmap-soldado",
+    "sigla": "CBMAP",
+    "cargo": "Soldado BM",
+    "banca": "FCC",
+    "uf": "AP",
+    "materias": 9
+   },
+   {
+    "id": "cbmro-soldado",
+    "sigla": "CBMRO",
+    "cargo": "Soldado BM",
+    "banca": "Cebraspe",
+    "uf": "RO",
+    "materias": 8
+   }
+  ]
+ },
  "Nacional": {
   "total": 10,
   "carreiras": [
@@ -150,83 +227,6 @@
     "banca": "CEBRASPE / CESPE",
     "uf": "BR",
     "materias": 13
-   }
-  ]
- },
- "Norte": {
-  "total": 36,
-  "carreiras": [
-   {
-    "id": "cbmpa-soldado",
-    "sigla": "CBMPA",
-    "cargo": "Soldado BM",
-    "banca": "Cebraspe",
-    "uf": "PA",
-    "materias": 6
-   },
-   {
-    "id": "cfo-pmpa",
-    "sigla": "CFO-PMPA",
-    "cargo": "Cadete / Oficial PM",
-    "banca": "Cebraspe",
-    "uf": "PA",
-    "materias": 11
-   },
-   {
-    "id": "pmpa-soldado",
-    "sigla": "PMPA",
-    "cargo": "Soldado PM",
-    "banca": "Cebraspe",
-    "uf": "PA",
-    "materias": 11
-   },
-   {
-    "id": "pp-pa",
-    "sigla": "PP-PA",
-    "cargo": "Policial Penal Estadual (PA)",
-    "banca": "CEBRASPE / CESPE",
-    "uf": "PA",
-    "materias": 6
-   },
-   {
-    "id": "cbmac-soldado",
-    "sigla": "CBMAC",
-    "cargo": "Soldado BM",
-    "banca": "IBADE",
-    "uf": "AC",
-    "materias": 8
-   },
-   {
-    "id": "cbmam-soldado",
-    "sigla": "CBMAM",
-    "cargo": "Soldado BM",
-    "banca": "FGV",
-    "uf": "AM",
-    "materias": 5
-   },
-   {
-    "id": "cbmap-soldado",
-    "sigla": "CBMAP",
-    "cargo": "Soldado BM",
-    "banca": "FCC",
-    "uf": "AP",
-    "materias": 9
-   },
-   {
-    "id": "cbmro-soldado",
-    "sigla": "CBMRO",
-    "cargo": "Soldado BM",
-    "banca": "Cebraspe",
-    "uf": "RO",
-    "materias": 8
-   },
-   {
-    "id": "cbmrr-soldado",
-    "sigla": "CBMRR",
-    "cargo": "Soldado BM",
-    "banca": "IDECAN",
-    "uf": "RR",
-    "materias": 10
    }
   ]
  },

@@ -307,10 +307,10 @@ const SPECS_PCTO: ItemPctoSpec[] = [
     ],
     gabarito: 'A',
     explicacao:
-      'No Tocantins, o Estatuto vigente da Polícia Civil é a Lei Estadual nº 3.461/2019, que revogou a antiga Lei nº 1.654/2006. Posteriormente, a Lei Estadual TO nº 4.653/2025 unificou os cargos de Agente e Escrivão em Oficial Investigador de Polícia, em consonância com a Lei Orgânica Nacional das Polícias Civis (Lei nº 14.735/2023), exigindo nível superior em qualquer área + CNH B. Jamais confunda com as leis do Maranhão (8.508/06 e 6.107/94).',
-    conceitoChave: 'Tríade legal PC-TO: Lei TO 3.461/19 (Estatuto vigente) + Lei TO 4.653/25 (unificação OIP) + Lei TO 1.818/07 (Estatuto Civil).',
+      'No Tocantins, o Estatuto vigente da Polícia Civil é a Lei Estadual nº 3.461/2019, que revogou a antiga Lei nº 1.654/2006. Posteriormente, a Lei Estadual TO nº 4.653/2025 unificou os cargos de Agente e Escrivão em Oficial Investigador de Polícia, em consonância com a Lei Orgânica Nacional das Polícias Civis (Lei nº 14.735/2023), com curso superior em qualquer área e carteira de habilitação (o edital de 2026 pede categoria B). Jamais confunda com as leis do Maranhão (8.508/06 e 6.107/94).',
+    conceitoChave: 'Leis da PC-TO no edital: 3.461/2019 (estatuto), 4.653/2025 (oficial investigador) e 14.735/2023 (lei orgânica nacional).',
     armadilha: 'Misturar a legislação revogada (1.654/2006) ou leis do Maranhão (8.508/06) com as normas do Tocantins.',
-    estrategia: 'Decore os 3 números do TO: 3.461 (PC-TO), 4.653 (OIP 2025) e 1.818 (Civil TO).',
+    estrategia: 'Decore os três números do edital: 3.461 (estatuto), 4.653 (oficial investigador) e 14.735 (lei nacional).',
     dificuldade: 'Fácil',
   },
   {
@@ -320,7 +320,7 @@ const SPECS_PCTO: ItemPctoSpec[] = [
     topicoId: 'pcto-estatuto-3461-carreira-unificada',
     topicoNome: 'Estatuto PC-TO (Lei TO nº 3.461/19) e Unificação (Lei TO nº 4.653/25)',
     enunciado:
-      'À luz da Lei Orgânica Nacional das Polícias Civis (Lei Federal nº 14.735/2023) e da Lei Estadual TO nº 4.653/2025, constitui requisito para ingresso no cargo de Oficial Investigador de Polícia da PC-TO:',
+      'À luz da Lei Estadual TO nº 4.653/2025 e do edital de 2026, constitui requisito para ingresso no cargo de Oficial Investigador de Polícia da PC-TO:',
     opcoes: [
       'Diploma de nível superior em qualquer área de formação e Carteira Nacional de Habilitação (CNH) categoria "B" ou superior, além de aprovação nas etapas do concurso público.',
       'Diploma de bacharel em Direito registrado na OAB e três anos de atividade jurídica comprovada.',
@@ -330,7 +330,7 @@ const SPECS_PCTO: ItemPctoSpec[] = [
     ],
     gabarito: 'A',
     explicacao:
-      'O cargo de Oficial Investigador de Polícia da PC-TO exige nível superior em qualquer área de formação (reconhecido pelo MEC) e CNH categoria "B" ou superior, além de aprovação nas fases eliminatórias e classificatórias (objetiva, discursiva, exames médicos/toxicológicos, psicológico, TAF, investigação social e Curso de Formação). O bacharelado em Direito + 3 anos de atividade jurídica/policial é requisito de Delegado, não de Oficial Investigador.',
+      'O cargo de Oficial Investigador de Polícia da PC-TO exige nível superior em qualquer área de formação (reconhecido pelo MEC) e CNH categoria "B" ou superior, além de aprovação nas fases eliminatórias e classificatórias (objetiva, discursiva, exames médicos, teste físico, avaliação psicológica, investigação social e curso de formação). O bacharelado em Direito + 3 anos de atividade jurídica/policial é requisito de Delegado, não de Oficial Investigador.',
     conceitoChave: 'Requisitos PC-TO OIP: nível superior qualquer área + CNH B + etapas do concurso incluindo CFP.',
     armadilha: 'Confundir os requisitos de Delegado de Polícia (Direito + 3 anos) com os de Oficial Investigador.',
     estrategia: 'Oficial Investigador = qualquer curso superior + CNH B.',
@@ -376,7 +376,7 @@ const SPECS_PCTO: ItemPctoSpec[] = [
     ],
     gabarito: 'A',
     explicacao:
-      'A demissão é a penalidade disciplinar expulsiva aplicada ao servidor ativo pela prática de infração disciplinar grave prevista em lei (enquanto a cassação de aposentadoria alcança o inativo e a destituição de cargo em comissão recai sobre ocupante de cargo comissionado sem vínculo efetivo). Advertência, repreensão e suspensão são penalidades menos gravosas que preservam o vínculo.',
+      'A demissão é a penalidade disciplinar expulsiva aplicada ao servidor ativo pela prática de infração disciplinar grave prevista em lei (enquanto a cassação de aposentadoria alcança o inativo e a destituição de cargo em comissão recai sobre ocupante de cargo comissionado sem vínculo efetivo). Advertência e suspensão preservam o vínculo. A Lei TO nº 3.461/2019 não prevê repreensão.',
     conceitoChave: 'Espécies de penalidades expulsivas: Demissão (ativo), Cassação de Aposentadoria (inativo) e Destituição (comissionado).',
     armadilha: 'Confundir exoneração (não punitiva) com demissão (punitiva) ou remoção de ofício com pena disciplinar.',
     estrategia: 'Exoneração = a pedido ou interesse sem punição; Demissão = sanção disciplinar por falta grave.',
@@ -386,22 +386,22 @@ const SPECS_PCTO: ItemPctoSpec[] = [
     id: 'pcto-leg-05',
     disciplinaId: 'estatuto-pcto',
     disciplinaNome: 'Estatuto PC-TO & Legislação Estadual TO',
-    topicoId: 'to-lei-1818-provimento-vacancia',
-    topicoNome: 'Estatuto dos Servidores Públicos Civis do TO (Lei TO nº 1.818/2007)',
+    topicoId: 'pcto-estatuto-3461-carreira-unificada',
+    topicoNome: 'Estatuto PC-TO (Lei TO nº 3.461/19) e Unificação (Lei TO nº 4.653/25)',
     enunciado:
-      'De acordo com a Lei Estadual TO nº 1.818/2007 (Estatuto dos Servidores Públicos Civis do Estado do Tocantins), aplicada subsidiariamente à PC-TO, assinale a forma de provimento originário em cargo público.',
+      'Entre as formas de provimento previstas na Lei Estadual TO nº 3.461/2019 (Estatuto da Polícia Civil do Tocantins), assinale a que constitui provimento originário.',
     opcoes: [
       'Nomeação.',
-      'Promoção.',
+      'Progressão.',
       'Readaptação.',
       'Reversão.',
       'Reintegração.',
     ],
     gabarito: 'A',
     explicacao:
-      'A NOMEAÇÃO é a única forma de provimento originário do cargo público efetivo (após aprovação em concurso) ou em comissão. Promoção, readaptação, reversão, aproveitamento, reintegração e recondução são formas de provimento derivado (pressupõem vínculo estatutário anterior).',
-    conceitoChave: 'Provimento originário = exclusivamente Nomeação; demais (Promoção, Reversão, Reintegração, Readaptação, Recondução, Aproveitamento) = derivados.',
-    armadilha: 'Marcar promoção ou reintegração como provimento originário.',
+      'A NOMEAÇÃO é a única forma de provimento originário do cargo público efetivo (após aprovação em concurso) ou em comissão. Progressão, readaptação, reversão, aproveitamento, reintegração e recondução pressupõem vínculo anterior e, por isso, são formas de provimento derivado.',
+    conceitoChave: 'Provimento originário: só a nomeação. Progressão, reversão, reintegração, readaptação, recondução e aproveitamento são derivados.',
+    armadilha: 'Marcar progressão ou reintegração como provimento originário.',
     estrategia: 'Só existe UMA porta de entrada originária no serviço público: NOMEAÇÃO.',
     dificuldade: 'Fácil',
   },
@@ -409,10 +409,10 @@ const SPECS_PCTO: ItemPctoSpec[] = [
     id: 'pcto-leg-06',
     disciplinaId: 'estatuto-pcto',
     disciplinaNome: 'Estatuto PC-TO & Legislação Estadual TO',
-    topicoId: 'to-lei-1818-provimento-vacancia',
-    topicoNome: 'Estatuto dos Servidores Públicos Civis do TO (Lei TO nº 1.818/2007)',
+    topicoId: 'pcto-estatuto-3461-carreira-unificada',
+    topicoNome: 'Estatuto PC-TO (Lei TO nº 3.461/19) e Unificação (Lei TO nº 4.653/25)',
     enunciado:
-      'Conforme a Lei TO nº 1.818/2007 e o Art. 41 da Constituição Federal, a estabilidade do servidor nomeado para cargo de provimento efetivo em virtude de concurso público adquire-se após:',
+      'Conforme a Lei TO nº 3.461/2019 (art. 23) e o art. 41 da Constituição Federal, a estabilidade do servidor nomeado para cargo de provimento efetivo em virtude de concurso público adquire-se após:',
     opcoes: [
       '3 (três) anos de efetivo exercício e aprovação em avaliação especial de desempenho.',
       '2 (dois) anos de efetivo exercício, dispensada qualquer avaliação de desempenho.',

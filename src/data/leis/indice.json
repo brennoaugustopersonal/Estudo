@@ -436,5 +436,125 @@
   "artigos": 66,
   "mudancas": 0,
   "ultima": "Lei 14.711/2023"
+ },
+ "seguranca-privada": {
+  "artigos": 68,
+  "mudancas": 0
+ },
+ "produtos-quimicos": {
+  "artigos": 23,
+  "mudancas": 0
+ },
+ "migracao": {
+  "artigos": 125,
+  "mudancas": 0
+ },
+ "refugiados": {
+  "artigos": 49,
+  "mudancas": 0
+ },
+ "repressao-uniforme": {
+  "artigos": 2,
+  "mudancas": 0,
+  "ultima": "Lei 14.967/2024"
+ },
+ "identificacao-nacional": {
+  "artigos": 13,
+  "mudancas": 0,
+  "ultima": "Lei 14.534/2023"
+ },
+ "cpf-numero-unico": {
+  "artigos": 6,
+  "mudancas": 0
+ },
+ "carteira-identidade": {
+  "artigos": 13,
+  "mudancas": 0,
+  "ultima": "Lei 14.534/2023"
+ },
+ "registro-identidade": {
+  "artigos": 8,
+  "mudancas": 0,
+  "ultima": "Lei 14.534/2023"
+ },
+ "carteira-identidade-decreto": {
+  "artigos": 28,
+  "mudancas": 0,
+  "ultima": "Decreto 11.797/2023"
+ },
+ "identificacao-cidadao": {
+  "artigos": 29,
+  "mudancas": 0
+ },
+ "retencao-documentos": {
+  "artigos": 5,
+  "mudancas": 0,
+  "ultima": "Lei 9.453/1997"
+ },
+ "menor-potencial-ofensivo": {
+  "artigos": 8,
+  "mudancas": 0
+ },
+ "uso-forca-decreto": {
+  "artigos": 11,
+  "mudancas": 0
+ },
+ "marco-civil-decreto": {
+  "artigos": 41,
+  "mudancas": 20,
+  "ultima": "Decreto 12.975/2026"
+ },
+ "ativos-virtuais": {
+  "artigos": 12,
+  "mudancas": 0
+ },
+ "estatuto-juventude": {
+  "artigos": 48,
+  "mudancas": 1,
+  "ultima": "Lei 15.178/2025"
+ },
+ "genocidio": {
+  "artigos": 7,
+  "mudancas": 0
+ },
+ "policiais-civis-uniao": {
+  "artigos": 60,
+  "mudancas": 0,
+  "ultima": "Lei 15.047/2024"
+ },
+ "regime-disciplinar-pf": {
+  "artigos": 130,
+  "mudancas": 0
+ },
+ "carreira-prf": {
+  "artigos": 14,
+  "mudancas": 0,
+  "ultima": "Lei 14.875/2024"
+ },
+ "competencia-prf": {
+  "artigos": 3,
+  "mudancas": 0
+ },
+ "promocao-prf": {
+  "artigos": 15,
+  "mudancas": 0
+ },
+ "indenizacao-fronteira": {
+  "artigos": 6,
+  "mudancas": 2,
+  "ultima": "Lei 15.563/2026"
+ },
+ "indenizacao-prf": {
+  "artigos": 6,
+  "mudancas": 0
+ },
+ "acidente-transito-remocao": {
+  "artigos": 2,
+  "mudancas": 0
+ },
+ "estatuto-pc-to": {
+  "artigos": 263,
+  "mudancas": 2,
+  "ultima": "Lei 4.653/2025"
  }
 }

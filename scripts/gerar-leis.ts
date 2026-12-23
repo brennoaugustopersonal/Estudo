@@ -2,6 +2,7 @@
  * Baixa a legislação consolidada da Câmara dos Deputados e grava o texto integral
  * em src/data/leis/<id>.json, mais o índice com data da última alteração.
  * Fonte com endereço completo é do Planalto, usado quando a lei não está na coleção da Câmara.
+ * Fonte em PDF é a consolidação da Assembleia Legislativa do Tocantins (precisa do pdftotext).
  *
  *   npm run gerar:leis            todas as leis do catálogo
  *   npm run gerar:leis -- cp lep  só as informadas
@@ -166,12 +167,59 @@ function lerPlanalto(corpo: string) {
   return linhas;
 }
 
+/**
+ * A Assembleia do Tocantins publica a redação nova com "*" e, logo abaixo, a nota e o texto antigo.
+ * Fica o texto novo com a nota na forma da Câmara; o antigo, que repete o mesmo rótulo, sai.
+ */
+function lerPdfTocantins(texto: string) {
+  const numeroDeTitulo = /^(?:T[ÍI]TULO|CAP[ÍI]TULO|SE[ÇC][ÃA]O|SUBSE[ÇC][ÃA]O) [IVXL]+$/i;
+  const linhas: string[] = [];
+  const corpo = texto.slice(texto.search(/^\s*T[ÍI]TULO\s+I\b/m)).split(/^\s*Palácio Araguaia/m)[0];
+  for (const bruta of corpo.replace(/\f/g, '\n').split('\n')) {
+    // "V-     idade" e "§6o" são variações da mesma marca de inciso e de parágrafo.
+    const linha = bruta.replace(/\s+/g, ' ').trim().replace(/^(\*?[IVXL]+) ?[-–] ?/, '$1 - ').replace(/^(\*?§ ?\d+)[ºo]? ?(?=[^\dºo.])/, '$1º ');
+    if (!linha || /^\d+$/.test(linha)) continue;
+    const semMarca = linha.replace(/^\*/, '');
+    const anterior = linhas.at(-1) ?? '';
+    if (numeroDeTitulo.test(linha) || linha.startsWith('*') || DISPOSITIVO.test(semMarca) || ARTIGO.test(semMarca)) linhas.push(linha);
+    else linhas[linhas.length - 1] += numeroDeTitulo.test(anterior) ? ` — ${linha}` : ` ${linha}`;
+  }
+  const rotulo = (t: string) => /^\*?(Art\. ?\d+|§ ?\d+|[IVXL]+(?= -))/.exec(t)?.[1].replace(/ /g, '') ?? '';
+  const saida: string[] = [];
+  const novos = new Set<string>();
+  let artigo = '';
+  let antigo = false;
+  for (const t of linhas) {
+    const nota = /^\*(?:Art\. ?\d+|In[cx]i[sx]o \S+|§ ?\d+\S*) (?:com redação determinada|acrescentado) pela Lei nº ([\d.]+), de (\d+\/\d+\/\d{4})/.exec(t);
+    if (nota) {
+      saida[saida.length - 1] += ` (Dispositivo com redação dada pela Lei nº ${nota[1]}, de ${nota[2]})`;
+      novos.add(`${artigo}|${rotulo(saida.at(-1)!)}`);
+      continue;
+    }
+    const novo = /^\*?Art\./.test(t) ? rotulo(t) : '';
+    if (/^\*Extinto/.test(t)) antigo = true;
+    else if (novo && novo !== artigo) {
+      artigo = novo;
+      antigo = false;
+      saida.push(t.replace(/^\*/, ''));
+    } else if (!antigo && !novo && (t.startsWith('*') || !novos.has(`${artigo}|${rotulo(t)}`)))
+      saida.push(t.replace(/^\*/, '').replace(/\(Revogado pela Lei nº ([\d.]+), de (\S+?)\)\.?$/, '(Dispositivo revogado pela Lei nº $1, de $2)'));
+  }
+  return saida.map((t) => ({
+    centro: false,
+    // A consolidação esqueceu a nova redação do art. 3º, dada pelo art. 1º da Lei nº 4.653/2025.
+    texto: /^Art\. 3º O exercício de cargo de natureza policial civil/.test(t) ? `${t.replace('incisos de I a VI', 'incisos de I a V')} (Dispositivo com redação dada pela Lei nº 4.653, de 09/04/2025)` : t,
+  }));
+}
+
 export function converterLei(id: string, html: string): { lei: LeiIntegral; sobras: string[] } {
   let corpo = html.replace(/<(script|style|head)[\s\S]*?<\/\1>/gi, '');
   // Os dois artigos do decreto-lei que aprova a CLT vêm antes dela e recomeçam a numeração.
   if (id === 'clt') corpo = corpo.slice(corpo.search(/T[ÍI]TULO\s+I\b/));
-  const doPlanalto = !!CATALOGO_LEIS.find((l) => l.id === id)?.fonte.startsWith('https://');
-  const paragrafos = doPlanalto ? lerPlanalto(corpo) : /class="textoNorma"/.test(corpo) ? lerPublicacaoOriginal(corpo) : lerConsolidada(corpo);
+  const fonte = CATALOGO_LEIS.find((l) => l.id === id)?.fonte ?? '';
+  const emPdf = /\.pdf$/i.test(fonte);
+  const doPlanalto = fonte.startsWith('https://') && !emPdf;
+  const paragrafos = emPdf ? lerPdfTocantins(html) : doPlanalto ? lerPlanalto(corpo) : /class="textoNorma"/.test(corpo) ? lerPublicacaoOriginal(corpo) : lerConsolidada(corpo);
 
   const blocos: LeiIntegral['blocos'] = [];
   const sobras: string[] = [];
@@ -328,12 +376,14 @@ function principal() {
       // O site recusa o cliente HTTP do Node, mas atende o curl.
       const pagina = execFileSync('curl', ['-fsS', '--http1.1', '--retry', '2', '-m', '90', '-A', 'Mozilla/5.0', enderecoDaLei(item.fonte)], { maxBuffer: 32 * 1024 * 1024 });
       // O Planalto usa a codificação antiga do Windows em boa parte das páginas.
-      html = new TextDecoder(pagina.toString('utf8').includes('\ufffd') ? 'windows-1252' : 'utf-8').decode(pagina);
+      html = /\.pdf$/i.test(item.fonte)
+        ? execFileSync('pdftotext', ['-layout', '-', '-'], { input: pagina, maxBuffer: 32 * 1024 * 1024 }).toString('utf8')
+        : new TextDecoder(pagina.toString('utf8').includes('\ufffd') ? 'windows-1252' : 'utf-8').decode(pagina);
       if (cache) writeFileSync(cache, html);
     }
     const { lei, sobras } = converterLei(item.id, html);
     const resumo = indexar(lei);
-    if (resumo.artigos < 3) throw new Error(`${item.id}: só ${resumo.artigos} artigos lidos, confira a página`);
+    if (resumo.artigos < 2) throw new Error(`${item.id}: só ${resumo.artigos} artigos lidos, confira a página`);
     writeFileSync(join(DESTINO, `${item.id}.json`), `${JSON.stringify(lei)}\n`);
     indice[item.id] = resumo;
     console.log(`${item.id}: ${resumo.artigos} artigos, ${resumo.mudancas} mudaram desde 2025, última ${resumo.ultima ?? 'original'}${sobras.length ? `, ${sobras.length} trechos a conferir` : ''}`);

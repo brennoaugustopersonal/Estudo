@@ -1,4 +1,5 @@
 import { CASOS_DISCURSIVOS_EXPANSAO } from './discursivasExpansao';
+import { CASOS_DISCURSIVOS_POLICIAIS } from './discursivasPoliciais';
 import { DISCURSIVAS_AMBIENTAL_SOCIAL } from './discursivasAmbientalSocial';
 import { DISCURSIVAS_CONTROLE } from './discursivasControle';
 import { DISCURSIVAS_MARANHAO } from './discursivasMaranhao';
@@ -416,6 +417,7 @@ const IDS_DISCURSIVAS_BASE = new Set(CASOS_DISCURSIVOS_BASE.map((c) => c.id));
 export const CASOS_DISCURSIVOS: ProvaDiscursivaCaso[] = completarDiscursivasNacionais([
   ...CASOS_DISCURSIVOS_DELEGADO,
   ...CASOS_DISCURSIVOS_BASE,
+  ...CASOS_DISCURSIVOS_POLICIAIS,
   ...CASOS_DISCURSIVOS_EXPANSAO.filter((c) => !IDS_DISCURSIVAS_BASE.has(c.id)),
   ...CASOS_DISCURSIVOS_MILITARES.filter((c) => !IDS_DISCURSIVAS_BASE.has(c.id)),
   ...CASOS_DISCURSIVOS_SUTRAN_ENFERMAGEM.filter((c) => !IDS_DISCURSIVAS_BASE.has(c.id)),

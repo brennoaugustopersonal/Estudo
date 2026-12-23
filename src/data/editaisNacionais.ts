@@ -438,8 +438,7 @@ const METADADOS_LEGADOS: Record<
 > = {
   'pf-agente': { uf: 'BR', regiao: 'Nacional', categoria: 'PF_PRF', subcategoria: 'Polícia Federal', destaque: true },
   'policia-penal': { uf: 'BR', regiao: 'Nacional', categoria: 'POLICIA_PENAL', subcategoria: 'Federal / SENAPPEN', destaque: true },
-  'pcma-investigador': { uf: 'MA', regiao: 'Nordeste', categoria: 'OUTRAS', subcategoria: 'Polícia Civil' },
-  'pcto-investigador': { uf: 'TO', regiao: 'Norte', categoria: 'OUTRAS', subcategoria: 'Polícia Civil' },
+
   'gmi-imperatriz': { uf: 'MA', regiao: 'Nordeste', categoria: 'OUTRAS', subcategoria: 'Guarda Municipal' },
   'transito-imperatriz': { uf: 'MA', regiao: 'Nordeste', categoria: 'OUTRAS', subcategoria: 'Trânsito Municipal' },
   'transito-nacional': { uf: 'BR', regiao: 'Nacional', categoria: 'OUTRAS', subcategoria: 'Trânsito Nacional' },

@@ -7,51 +7,6 @@ import { aplicarDisciplinasExtrasEditais } from './editaisExpansaoCompleta';
  * o detalhamento programático de PC-TO, GMI, SETRAN-ITZ, TRÂNSITO-BR, PMMA, POL-PENAL e PF/PRF.
  */
 const TOPICOS_EXTRAS_POR_DISCIPLINA: Record<string, Record<string, TopicoEdital[]>> = {
-  'pcto-investigador': {
-    informatica: [
-      {
-        id: 'pcto-info-forense-evidencia',
-        nome: '4. Computação Forense, Metadados, Hash & Crimes Cibernéticos (Lei 12.737/12 & 14.155/21)',
-        subitens: [
-          'Coleta e preservação de evidências digitais (cadeia de custódia lógica e imagem bit-a-bit)',
-          'Funções hash (SHA-256) para garantia de integridade e não repúdio de provas digitais',
-          'Invasão de dispositivo informático (art. 154-A CP) e fraude eletrônica (art. 171 §2º-A CP)',
-          'Governança e boas práticas de segurança da informação (ISO/IEC 27001 e 27002)',
-        ],
-        teoriaModuloId: 'ti-avancada-pf',
-        teoriaTopicoId: 'pf-auditoria-sistemas-governanca-forense',
-        questoesDisciplinaId: 'ti-avancada-pf',
-      },
-    ],
-    'geohistoria-tocantins': [
-      {
-        id: 'pcto-to-sociedade-cultura',
-        nome: '3. Formação Social, Povos Indígenas, Patrimônio Cultural & Demografia do Tocantins',
-        subitens: [
-          'Terras indígenas (Xerente, Karajá/Iny, Apinajé, Krahô, Javaé) e comunidades quilombolas (Kalunga/Mumbuca)',
-          'Manifestações culturais tocantinenses (Festa do Divino, Cavalhadas, artesanato em capim-dourado)',
-          'Rede urbana estadual: Palmas (capital planejada), Araguaína, Gurupi, Porto Nacional e Paraíso do TO',
-        ],
-        teoriaModuloId: 'historia-geo-tocantins',
-        teoriaTopicoId: 'to-sociedade-cultura-povos-indigenas',
-        questoesDisciplinaId: 'geohistoria-tocantins',
-      },
-    ],
-    'legislacao-pcto': [
-      {
-        id: 'pcto-estatuto-pad-1818',
-        nome: '3. Regime Disciplinar PC-TO (Lei nº 3.461/19), PAD & Lei Civil TO nº 1.818/2007',
-        subitens: [
-          'Transgressões leves, médias e graves, sanções (repreensão, suspensão, demissão) e competências',
-          'Sindicância, Processo Administrativo Disciplinar (PAD) e garantias de ampla defesa/contraditório',
-          'Aplicação subsidiária da Lei nº 1.818/2007 (posse, exercício, licenças e vacância) e Lei Orgânica 14.735/23',
-        ],
-        teoriaModuloId: 'estatuto-pcto-leis-estaduais',
-        teoriaTopicoId: 'pcto-regime-disciplinar-pad-3461',
-        questoesDisciplinaId: 'estatuto-pcto',
-      },
-    ],
-  },
   'gmi-imperatriz': {
     'especifica-gmi': [
       {

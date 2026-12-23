@@ -22,6 +22,8 @@ export interface ProvaReal {
   ultimaNumerada: number;
   pacote: string;
   fonteUrl: string;
+  /** O gabarito definitivo ainda não saiu: respostas podem mudar após os recursos. */
+  gabaritoPreliminar?: boolean;
   disciplinas: Record<string, number>;
 }
 
@@ -222,7 +224,7 @@ export function montarBancoProvasReais(indice: ProvaReal[], pacotes: PacoteProva
         nivelDificuldade: nivelDaProva(prova),
         statusLegislacao: 'VIGENTE',
         fonteOficialUrl: prova.fonteUrl,
-        fonteNome: `${prova.orgao} · ${prova.cargo} · ${prova.ano} · questão ${q.n}`,
+        fonteNome: `${prova.orgao} · ${prova.cargo} · ${prova.ano} · questão ${q.n}${prova.gabaritoPreliminar ? ' · gabarito preliminar' : ''}`,
       };
       questao.notaAdaptacao = avisarMudancaLegislativa(questao);
       return questao;

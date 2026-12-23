@@ -264,6 +264,12 @@ export const MAPA_MODULO_TEORIA_PARA_ESTUDO: Record<
   'suporte-informatica': {
     questoesDisciplinaId: 'informatica',
   },
+  'policia-judiciaria': {
+    questoesDisciplinaId: 'legislacao-especial',
+  },
+  'investigacao-digital': {
+    questoesDisciplinaId: 'informatica',
+  },
   'meteorologia-clima': {
     questoesDisciplinaId: 'meteorologia',
   },

@@ -114,7 +114,7 @@ const BATERIAS: Bateria[] = [
     titulo: 'Estatuto da PC-TO e Carreira Unificada',
     disciplina: 'estatuto-pcto',
     carreiras: PCTO,
-    fonte: ['Lei Estadual TO nº 3.461/2019 e Lei Federal nº 14.735/2023', `${PLANALTO}_ato2023-2026/2023/lei/L14735.htm`],
+    fonte: ['Lei Estadual TO nº 3.461/2019 e Lei Federal nº 14.735/2023', 'https://www.al.to.leg.br/arquivos/lei_3461-2019_62254.PDF'],
     itens: [
       ['Na Polícia Civil do Tocantins, os cargos de agente e de escrivão foram unificados no cargo de oficial investigador de polícia.', 'C', 'A unificação veio com a Lei Estadual nº 4.653/2025, na linha da Lei Orgânica Nacional das Polícias Civis.'],
       ['O estatuto vigente da Polícia Civil do Tocantins é a Lei Estadual nº 1.654/2006.', 'E', 'A Lei nº 1.654/2006 foi revogada pela Lei nº 3.461/2019, que é o estatuto em vigor.'],
@@ -127,37 +127,12 @@ const BATERIAS: Bateria[] = [
     titulo: 'Regime Disciplinar da PC-TO',
     disciplina: 'estatuto-pcto',
     carreiras: PCTO,
-    fonte: ['Lei Estadual TO nº 3.461/2019 e Súmulas do STJ', 'https://www.al.to.leg.br/'],
+    fonte: ['Lei Estadual TO nº 3.461/2019 e Súmulas do STJ', 'https://www.al.to.leg.br/arquivos/lei_3461-2019_62254.PDF'],
     itens: [
       ['A absolvição criminal por falta de provas impede a punição administrativa pelo mesmo fato.', 'E', 'Só vinculam a esfera administrativa a negativa de autoria e a inexistência do fato. A falta de provas não impede a punição disciplinar.'],
       ['É permitida a prova emprestada no PAD, se autorizada pelo juízo competente e respeitados o contraditório e a ampla defesa.', 'C', 'É o teor da Súmula 591 do STJ. Sem autorização do juízo ou sem contraditório, a prova emprestada não vale no PAD.'],
       ['Caracterizada a hipótese legal de demissão, a autoridade pode optar por suspensão, conforme a conveniência do serviço.', 'E', 'Súmula 650 do STJ: a autoridade não dispõe de discricionariedade para aplicar pena diversa de demissão quando caracterizada hipótese que a exige.'],
       ['O policial civil deve cumprir a ordem do superior hierárquico, ainda que manifestamente ilegal, e comunicar o fato depois.', 'E', 'Ordem manifestamente ilegal não deve ser cumprida: a obediência não exclui a responsabilidade de quem a executa.'],
-    ],
-  },
-  {
-    aula: 'to-lei-1818-provimento-vacancia',
-    titulo: 'Provimento e Vacância na Lei nº 1.818/2007',
-    disciplina: 'estatuto-pcto',
-    carreiras: PCTO,
-    fonte: ['Lei Estadual TO nº 1.818/2007 e CF/88, art. 41', `${PLANALTO}constituicao/constituicao.htm`],
-    itens: [
-      ['Se o nomeado não tomar posse no prazo legal, será exonerado de ofício.', 'E', 'Sem posse não há investidura: a nomeação fica sem efeito. A exoneração de ofício cabe a quem tomou posse e não entrou em exercício.'],
-      ['Promoção e readaptação são, ao mesmo tempo, formas de provimento e de vacância.', 'C', 'Nos dois casos, o servidor deixa um cargo vago e ocupa outro.'],
-      ['Remoção é o deslocamento do servidor; redistribuição é o deslocamento do cargo.', 'C', 'Essa é a diferença que as bancas costumam inverter.'],
-    ],
-    multiplas: [
-      {
-        comando: 'Servidor estável teve a demissão anulada por decisão judicial. O retorno dele ao cargo, com ressarcimento das vantagens, chama-se:',
-        certa: 'reintegração.',
-        erradas: [
-          ['recondução.', 'Recondução é a volta ao cargo anterior por inabilitação em estágio probatório ou por reintegração do antigo ocupante.'],
-          ['reversão.', 'Reversão é o retorno do aposentado.'],
-          ['aproveitamento.', 'Aproveitamento é o retorno de quem estava em disponibilidade.'],
-          ['readaptação.', 'Readaptação decorre de limitação física ou mental.'],
-        ],
-        comentario: 'Anulada a demissão, há reintegração (art. 41, § 2º, da CF). Quem ocupava a vaga é reconduzido, aproveitado ou posto em disponibilidade.',
-      },
     ],
   },
   {

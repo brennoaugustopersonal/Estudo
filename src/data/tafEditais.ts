@@ -1,4 +1,5 @@
 import type { ExercicioTAF, TabelaTAFCarreira } from '../types/autonomy';
+import { REFERENCIAS_POLICIAIS } from './editaisPoliciais';
 import { EDITAIS_REFERENCIA } from './editaisReferencia';
 
 /**
@@ -346,14 +347,26 @@ export const TAF_DOS_EDITAIS: Record<string, TafDoEdital> = {
       ['abdominal', 30, 26, { nome: 'Abdominal remador em 1 minuto' }],
     ],
   },
+  'pcma-investigador': {
+    testes: [['barra', 5, 15], ['saltoHorizontal', 170, 130], ['abdominal', 30, 25], ['corrida12', 2200, 1800]],
+    regra: 'O teste é eliminatório: quem não atinge o mínimo de um exercício sai do concurso.',
+  },
+  'pcto-investigador': {
+    testes: [
+      ['flexao', 25, 20, { nome: 'Flexão de braços no solo em 1 minuto' }], ['abdominal', 35, 28],
+      ['agilidade', 12, 14, { obs: 'Duas linhas a 9,14 metros uma da outra e dois blocos de madeira.' }], ['corrida12', 2200, 1800],
+    ],
+    regra: 'O teste é eliminatório. Há segunda tentativa, depois de ao menos cinco minutos, em todos os exercícios, menos na corrida.',
+  },
 };
 
 /** Prefixo e sufixo dos IDs já gravados no histórico do aluno, para as marcas antigas continuarem valendo. */
 const PREFIXOS: Record<string, string> = {
+  'pcma-investigador': 'pcma', 'pcto-investigador': 'pcto',
   'pmma-soldado': 'pmma', 'cbmma-soldado': 'cbmma', 'cfo-pmma': 'cfopmma', 'pmpi-soldado': 'pmpi', 'pmce-soldado': 'pmce',
   'esa-sargento': 'esa', 'espcex-cadete': 'espcex', 'eear-sargento': 'eear', 'cfn-fuzileiro': 'cfn',
 };
-const CORRIDA_12_ANTIGA = new Set(['pmma', 'cbmma', 'cfopmma', 'pmpi', 'pmce']);
+const CORRIDA_12_ANTIGA = new Set(['pcma', 'pcto', 'pmma', 'cbmma', 'cfopmma', 'pmpi', 'pmce']);
 
 function idDoTeste(concursoId: string, modelo: Modelo): string {
   const prefixo = PREFIXOS[concursoId] ?? concursoId;
@@ -395,7 +408,7 @@ function montarExercicio(concursoId: string, [tipo, homens, mulheres, extra = {}
 export function aplicarEditais(tabelas: TabelaTAFCarreira[]): TabelaTAFCarreira[] {
   return tabelas.map((tabela) => {
     const taf = TAF_DOS_EDITAIS[tabela.concursoId];
-    const edital = EDITAIS_REFERENCIA[tabela.concursoId];
+    const edital = EDITAIS_REFERENCIA[tabela.concursoId] ?? REFERENCIAS_POLICIAIS[tabela.concursoId];
     if (!taf || !edital) return tabela;
     const resumo = [taf.regra, taf.outros && `O edital também cobra ${taf.outros}.`].filter(Boolean).join(' ');
     return {

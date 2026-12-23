@@ -373,7 +373,7 @@ export function calcularProximosPassosEdital(
   // Um assunto por disciplina em cada rodada: a lista curta não vira uma matéria só.
   const rodadas = new Map<string, number>();
   return candidatos
-    .sort((a, b) => b.scoreImpacto - a.scoreImpacto)
+    .sort((a, b) => b.scoreImpacto - a.scoreImpacto || b.questoesOficiais - a.questoesOficiais)
     .map((passo) => {
       const rodada = rodadas.get(passo.disciplinaId) ?? 0;
       rodadas.set(passo.disciplinaId, rodada + 1);

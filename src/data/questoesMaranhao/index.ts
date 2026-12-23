@@ -34,8 +34,15 @@ import { BATERIAS_SEDUC_GEO_HIS } from './seduc/geografiaHistoria';
 import { BATERIAS_SEDUC_LIBRAS_BRAILLE } from './seduc/librasBraille';
 import { BATERIAS_SEDUC_LINGUAS_MATEMATICA } from './seduc/linguasMatematica';
 import { BATERIAS_MA_TRANSITO_EDUCACAO } from './transitoEducacao';
+import { BATERIAS_INVESTIGACAO_DIGITAL } from '../questoesPoliciais/investigacaoDigital';
+import { BATERIAS_POLICIA_JUDICIARIA } from '../questoesPoliciais/policiaJudiciaria';
+import { BATERIAS_COMPLEMENTOS_POLICIAIS } from '../questoesPoliciais/complementosPoliciais';
+import { BATERIAS_REFORCO_POLICIAL } from '../questoesPoliciais/reforco';
+import { BATERIAS_LEIS_POLICIAIS } from '../questoesPoliciais/leisPoliciais';
 
 const BATERIAS: BateriaDeAula[] = [
+  ...BATERIAS_INVESTIGACAO_DIGITAL,
+  ...BATERIAS_LEIS_POLICIAIS, ...BATERIAS_COMPLEMENTOS_POLICIAIS,
   ...BATERIAS_MA_GERAIS,
   ...BATERIAS_MA_GESTAO,
   ...BATERIAS_MA_PESSOAS,
@@ -83,5 +90,7 @@ export const QUESTOES_MARANHAO: Questao[] = [
   ...BATERIAS_IMPERATRIZ.flatMap((b) => questoesDaBateria(b, tituloDaAula(b.aula), carreiras(b.aula), 'itz')),
   ...[...BATERIAS_LEIS_IMPERATRIZ, ...BATERIAS_PSICOLOGIA_ETICA].flatMap((b) => questoesDaBateria(b, tituloDaAula(b.aula), carreiras(b.aula), 'itzlei')),
   ...BATERIAS_REALIDADE_MA.flatMap((b) => questoesDaBateria(b, tituloDaAula(b.aula), carreiras(b.aula), 'imesc')),
+  ...BATERIAS_POLICIA_JUDICIARIA.flatMap((b) => questoesDaBateria(b, tituloDaAula(b.aula), carreiras(b.aula), 'pj')),
+  ...BATERIAS_REFORCO_POLICIAL.flatMap((b) => questoesDaBateria(b, tituloDaAula(b.aula), carreiras(b.aula), 'pol')),
   ...BATERIAS_CRIPTOGRAFIA.flatMap((b) => questoesDaBateria(b, tituloDaAula(b.aula), carreiras(b.aula), 'stc')),
 ];

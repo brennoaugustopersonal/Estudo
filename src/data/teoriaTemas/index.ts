@@ -20,6 +20,9 @@ import { AULAS_GESTAO_PESSOAS } from './gestaoPessoasOrganizacao';
 import { AULAS_HISTORIA_DOCENCIA } from './historiaDocencia';
 import { AULAS_AMBIENTAL_GESTAO } from './ambientalGestao';
 import { AULAS_AUDITORIA } from './auditoria';
+import {
+  AULA_EQUACOES_GRAFICOS, AULA_PLANO_CONTAS_OPERACOES, AULA_PRINCIPIOS_PROCESSO_PENAL, AULA_PSIQUIATRIA_FORENSE_EXUMACAO,
+} from './complementosPoliciais';
 import { AULAS_CONTRATOS_INTEGRIDADE, AULAS_FINANCAS_ESTADO } from './contratosFinancas';
 import { AULAS_ECONOMIA } from './economia';
 import { AULAS_ENGENHARIA } from './engenhariaObras';
@@ -35,6 +38,7 @@ import {
   AULA_GOVERNO_DIGITAL, AULA_INF_COLABORACAO, AULA_MA_CULTURA, AULA_MA_PROVINCIA, AULA_REDACAO_FCC,
 } from './maranhaoGerais';
 import { AULAS_LEIS_IMPERATRIZ } from './leisImperatriz';
+import { AULA_CRIME_ORGANIZADO_15358, AULA_INCOLUMIDADE_PAZ_PUBLICA, AULA_REGIME_POLICIAL_UNIAO } from './leisPoliciais';
 import { AULAS_MATEMATICA_DOCENCIA, AULAS_PORTUGUES_DOCENCIA } from './linguasMatematicaDocencia';
 import { MODULO_MEDICINA_LEGAL } from './medicinaLegal';
 import { AULAS_GEOHISTORIA_ESTADOS } from './militaresEstados';
@@ -193,14 +197,15 @@ export const TEORIA_AULAS_TEMAS: Record<string, TopicoTeoriaItem[]> = {
   'direito-constitucional-seguranca': AULAS_CONSTITUCIONAL,
   'direito-administrativo-completo': [
     ...AULAS_ADMINISTRATIVO, AULA_LAI_LGPD, ...aulas('adm-anticorrupcao-12846-estatais-lindb'), ...AULAS_CONTRATOS_INTEGRIDADE,
+    AULA_REGIME_POLICIAL_UNIAO,
   ],
-  'direito-penal-completo': AULAS_DIREITO_PENAL,
-  'direito-processual-penal-completo': AULAS_PROCESSO_PENAL,
+  'direito-penal-completo': [...AULAS_DIREITO_PENAL, AULA_INCOLUMIDADE_PAZ_PUBLICA],
+  'direito-processual-penal-completo': [...AULAS_PROCESSO_PENAL, AULA_PRINCIPIOS_PROCESSO_PENAL],
   'legislacao-penal-extravagante': [
-    ...AULAS_LEGISLACAO_ESPECIAL, AULA_CONTRAVENCOES, AULA_HENRY_BOREL, AULA_IGUALDADE_RACIAL_GENERO,
+    ...AULAS_LEGISLACAO_ESPECIAL, AULA_CRIME_ORGANIZADO_15358, AULA_CONTRAVENCOES, AULA_HENRY_BOREL, AULA_IGUALDADE_RACIAL_GENERO,
   ],
   'lingua-portuguesa-completa': [...AULAS_PORTUGUES, AULA_FORMACAO_PALAVRAS, AULA_LITERATURA, AULA_REDACAO_FCC, ...AULAS_PORTUGUES_DOCENCIA],
-  'raciocinio-logico-matematico': [AULA_ASSOCIACAO_SEQUENCIAS],
+  'raciocinio-logico-matematico': [AULA_ASSOCIACAO_SEQUENCIAS, AULA_EQUACOES_GRAFICOS],
   'informatica-seguranca-cibernetica': [...AULAS_INFORMATICA, AULA_INF_COLABORACAO, AULA_GOVERNO_DIGITAL],
   'tributario-financeiro': [
     ...aulas('fin-lei-4320-receita-despesa', 'fin-lrf-artigos-1-59', 'fin-economia-setor-publico'), AULA_SISTEMAS_ORCAMENTO, ...AULAS_FINANCAS_ESTADO,
@@ -209,8 +214,9 @@ export const TEORIA_AULAS_TEMAS: Record<string, TopicoTeoriaItem[]> = {
   'estatistica-pf': AULAS_ESTATISTICA,
   'ti-avancada-pf': AULAS_TI_CONTROLE,
   'lingua-inglesa-docencia': AULAS_INGLES_TECNICO,
-  'contabilidade-pf': aulas('cont-publica-mcasp-pcasp-dcasp'),
+  'contabilidade-pf': [AULA_PLANO_CONTAS_OPERACOES, ...aulas('cont-publica-mcasp-pcasp-dcasp')],
   'ctb-legislacao-transito': aulas('ctb-registro-licenciamento-remocao-leilao', 'ctb-habilitacao-educacao-transito'),
+  'medicina-legal-pericia': [AULA_PSIQUIATRIA_FORENSE_EXUMACAO],
   'seguranca-criminologia-susp': AULAS_CRIMINOLOGIA_INTELIGENCIA,
   'administracao-arquivologia': [AULA_RELACOES_INTERPESSOAIS],
   'direito-civil-empresarial': [AULA_PROCESSO_CIVIL],

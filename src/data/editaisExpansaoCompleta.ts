@@ -634,72 +634,7 @@ const DISCIPLINAS_EXTRAS_POR_CONCURSO: Record<string, DisciplinaEdital[]> = {
     },
   ],
 
-  'pcto-investigador': [
-    {
-      id: 'pcto-redacao-criminologia',
-      nome: 'Redação Oficial, Discursiva, SUSP & Criminologia (PC-TO)',
-      peso: 1,
-      questoesQtd: 0,
-      topicos: [
-        {
-          id: 'pcto-redacao-estudo-caso',
-          nome: '1. Estudo de Caso Policial (15 linhas · 20 pts) & Manual de Redação 2018',
-          subitens: [
-            'Estrutura R-B-E (Resposta Direta · Base Legal/STF-STJ · Efeito Processual)',
-            'Fórmula CEBRASPE de desconto gramatical e otimização das 15 linhas',
-            'Padrão Ofício único, fechos e pronomes de tratamento (Decreto 9.758/19)',
-          ],
-          teoriaModuloId: 'redacao-oficial-discursiva',
-          teoriaTopicoId: 'red-estudo-caso-policial-espelho',
-          questoesDisciplinaId: 'portugues',
-        },
-        {
-          id: 'pcto-susp-criminologia',
-          nome: '2. SUSP (13.675/18), Uso da Força (13.060/14) & Criminologia Básica',
-          subitens: [
-            'Papel das Polícias Civis no SUSP e integração com forças estaduais/federais',
-            'Escolas Criminológicas, vitimização secundária e cifras da criminalidade',
-          ],
-          teoriaModuloId: 'seguranca-criminologia-susp',
-          teoriaTopicoId: 'criminologia-escolas-cifra-negra',
-          questoesDisciplinaId: 'direitos-humanos',
-        },
-      ],
-    },
-  ],
 
-  'pcma-investigador': [
-    {
-      id: 'pcma-redacao-criminologia',
-      nome: 'Redação Oficial, Discursiva, SUSP & Criminologia (PCMA)',
-      peso: 1,
-      questoesQtd: 0,
-      topicos: [
-        {
-          id: 'pcma-redacao-caso',
-          nome: '1. Estudo de Caso Policial CEBRASPE & Manual de Redação (2018)',
-          subitens: [
-            'Método R-B-E, atendimento integral do espelho e súmulas vinculantes (SV 11 e 14)',
-            'Padrão Ofício único, fechos ("Respeitosamente," / "Atenciosamente,")',
-          ],
-          teoriaModuloId: 'redacao-oficial-discursiva',
-          teoriaTopicoId: 'red-estudo-caso-policial-espelho',
-          questoesDisciplinaId: 'portugues',
-        },
-        {
-          id: 'pcma-susp-crim',
-          nome: '2. SUSP (13.675/18), Uso da Força & Criminologia Aplicada',
-          subitens: [
-            'Polícia Civil no SUSP e atuação integrada sem subordinação hierárquica',
-            'Escolas Clássica/Positiva, associação diferencial, Labeling Approach e cifra negra',
-          ],
-          teoriaModuloId: 'seguranca-criminologia-susp',
-          teoriaTopicoId: 'criminologia-escolas-cifra-negra',
-          questoesDisciplinaId: 'direitos-humanos',
-        },
-      ],
-    },
-  ],
 };
 
 export function aplicarDisciplinasExtrasEditais(concursos: Concurso[]): Concurso[] {

@@ -128,6 +128,12 @@ export const ProvasReaisView: React.FC = () => {
           </p>
         )}
 
+        {prova.gabaritoPreliminar && (
+          <p className="text-xs text-amber-800 dark:text-[#facc15]">
+            Gabarito preliminar: a banca ainda pode mudar respostas depois dos recursos.
+          </p>
+        )}
+
         {feitas > 0 && (
           <div>
             <div className="h-1.5 rounded-full bg-slate-100 overflow-hidden dark:bg-[#1b1b22]" aria-hidden="true">
@@ -182,7 +188,7 @@ export const ProvasReaisView: React.FC = () => {
         <h1 className="text-2xl font-bold tracking-tight text-slate-900 dark:text-[#e6e6eb]">Provas oficiais</h1>
         <p className="text-sm text-slate-600 mt-1 max-w-3xl leading-relaxed dark:text-[#b4b4c2]">
           {PROVAS.length} cadernos aplicados por Cebraspe e FGV
-          {provasReais ? `, com ${provasReais.questoes.length.toLocaleString('pt-BR')} questões e o gabarito definitivo` : ''}.
+          {provasReais ? `, com ${provasReais.questoes.length.toLocaleString('pt-BR')} questões e o gabarito da banca` : ''}.
           Resolva a prova inteira com cronômetro ou treine uma questão por vez com o comentário.
         </p>
       </header>

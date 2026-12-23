@@ -1,3 +1,5 @@
+import { AULAS_INFORMATICA_365, AULAS_POLICIA_JUDICIARIA } from './policiaJudiciaria';
+import { AULAS_INVESTIGACAO_DIGITAL } from './investigacaoDigital';
 import { AULAS_SUPORTE_INFORMATICA } from './tecnicosSead';
 import { AULAS_CONTABILIDADE_PUBLICA } from './tecnicosSead';
 import { AULAS_SEGURANCA_TRABALHO } from './segurancaTrabalho';
@@ -154,6 +156,22 @@ export const MODULOS_TECNICOS: ModuloDisciplinaTeoria[] = [
     sigla: 'SUPORTE',
     concursosAlvo: [],
     descricao: 'Service Desk, ITIL, diagnóstico, peças, cabeamento, Wi-Fi, endereços, VoIP e monitoramento.',
-    topicos: AULAS_SUPORTE_INFORMATICA,
+    topicos: [...AULAS_SUPORTE_INFORMATICA, ...AULAS_INFORMATICA_365],
+  },
+  {
+    id: 'policia-judiciaria',
+    nome: 'Polícia Judiciária e Direitos Humanos',
+    sigla: 'PJ',
+    concursosAlvo: [],
+    descricao: 'Lei Orgânica Nacional das Polícias Civis, oficial investigador, Estatuto da Juventude, pactos de 1966 e PNDH-3.',
+    topicos: AULAS_POLICIA_JUDICIARIA,
+  },
+  {
+    id: 'investigacao-digital',
+    nome: 'Investigação Digital',
+    sigla: 'INV. DIGITAL',
+    concursosAlvo: [],
+    descricao: 'IP e registros, anonimato, fraudes eletrônicas, evidência digital, dispositivos móveis, OSINT, IA, criptoativos e marco legal.',
+    topicos: AULAS_INVESTIGACAO_DIGITAL,
   },
 ];

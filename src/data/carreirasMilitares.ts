@@ -111,12 +111,30 @@ const LEIS_POR_BLOCO: [RegExp, string][] = [
   [/-edu-ppp/, 'Psicologia e Serviço Social na educação básica (Lei nº 13.935/2019)'],
   [/-edu-viol/, 'Proteção contra a violência escolar (Lei nº 14.811/2024)'],
   [/-ss-8662/, 'Regulamentação da profissão de assistente social (Lei nº 8.662/1993)'],
-  [/-itz-(estat|prov|disc)/, 'Estatuto do Servidor de Imperatriz (Lei Municipal nº 1.593/2015)'],
+  [/-itz-(estat|prov|disc)|estatuto-imperatriz/, 'Estatuto do Servidor de Imperatriz (Lei Municipal nº 1.593/2015)'],
+  [/lei-organica-imperatriz/, 'Lei Orgânica do Município de Imperatriz'],
+  [/pj-lei-organica-14735/, 'Lei Orgânica Nacional das Polícias Civis (Lei nº 14.735/2023)'],
+  [/pcto-estatuto-3461/, 'Estatuto dos Servidores da Polícia Civil do Tocantins (Lei TO nº 3.461/2019, com a Lei TO nº 4.653/2025)'],
+  [/estatuto-pcma-8508/, 'Estatuto da Polícia Civil do Maranhão (Lei MA nº 8.508/2006)'],
+  [/maranhao-6107/, 'Estatuto dos Servidores do Maranhão (Lei MA nº 6.107/1994)'],
+  [/guardas-principios/, 'Estatuto Geral das Guardas Municipais (Lei nº 13.022/2014)'],
+  [/susp-lei-13675/, 'Sistema Único de Segurança Pública (Lei nº 13.675/2018)'],
+  [/lei-drogas-porte/, 'Lei de Drogas (Lei nº 11.343/2006)'],
+  [/leg-desarmamento-10826|porte-arma-susp/, 'Estatuto do Desarmamento (Lei nº 10.826/2003)'],
+  [/abuso-autoridade-13869/, 'Lei de Abuso de Autoridade (Lei nº 13.869/2019)'],
+  [/tortura-racismo/, 'Lei de Tortura (Lei nº 9.455/1997) e Lei do Racismo (Lei nº 7.716/1989)'],
+  [/crimes-hediondos-8072/, 'Lei dos Crimes Hediondos (Lei nº 8.072/1990)'],
+  [/organizacoes-criminosas-12850/, 'Lei das Organizações Criminosas (Lei nº 12.850/2013)'],
+  [/crime-organizado-15358/, 'Marco Legal do Combate ao Crime Organizado (Lei nº 15.358/2026)'],
+  [/lei-maria-da-penha/, 'Lei Maria da Penha (Lei nº 11.340/2006)'],
+  [/leg-eca-ato/, 'Estatuto da Criança e do Adolescente (Lei nº 8.069/1990)'],
+  [/amb-crimes-9605/, 'Lei de Crimes Ambientais (Lei nº 9.605/1998)'],
+  [/invdig-marco-legal/, 'Marco Civil da Internet (Lei nº 12.965/2014) e LGPD (Lei nº 13.709/2018)'],
 ];
 
 const leisCobradas = (disciplinas: DisciplinaEdital[], estatuto?: string): string[] => {
   const topicos = disciplinas.flatMap((d) => d.topicos);
-  const leis = LEIS_POR_BLOCO.filter(([regra]) => topicos.some((t) => regra.test(t.id))).map(([, lei]) => lei);
+  const leis = LEIS_POR_BLOCO.filter(([regra]) => topicos.some((t) => regra.test(`${t.id}|${t.teoriaTopicoId}`))).map(([, lei]) => lei);
   if (estatuto && topicos.some((t) => t.nome.includes('Estatuto e Legislação de Pessoal'))) leis.push(estatuto);
   return leis;
 };

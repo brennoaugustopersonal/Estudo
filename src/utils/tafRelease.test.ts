@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
+import { REFERENCIAS_POLICIAIS } from '../data/editaisPoliciais';
 import { TABELAS_TAF_CARREIRAS, TABELAS_TAF_REFERENCIA } from '../data/tafData';
 import { TAF_DOS_EDITAIS } from '../data/tafEditais';
 import { IDS_CARREIRAS_MILITARES } from '../data/carreirasMilitares';
@@ -116,7 +117,7 @@ test('todas as tabelas: fronteira do mínimo, isolamento por sexo e unidade das 
 test('índice de edital sempre traz o link do edital; o resto aparece como tabela de treino', () => {
   const porId = new Map<string, (typeof TABELAS_TAF_CARREIRAS)[number]>(TABELAS_TAF_CARREIRAS.map((t) => [t.concursoId, t]));
   for (const id of Object.keys(TAF_DOS_EDITAIS)) {
-    assert.ok(IDS_CARREIRAS_MILITARES.has(id), `${id} não é carreira militar`);
+    assert.ok(IDS_CARREIRAS_MILITARES.has(id) || id in REFERENCIAS_POLICIAIS, `${id} sem edital de referência`);
     assert.match(porId.get(id)?.fonte?.url ?? '', /^https:\/\//, `${id} sem link do edital`);
   }
   for (const id of IDS_CARREIRAS_MILITARES) {

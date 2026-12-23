@@ -14,6 +14,12 @@ import { buscarNaLei, semAcento } from '../utils/leiSecaTexto';
 import { ArtigosComentados } from './leiSeca/ArtigosComentados';
 import { LeitorIntegral } from './leiSeca/LeitorIntegral';
 
+const ondeConferir = (url: string) => {
+  if (url.includes('planalto')) return 'no Planalto';
+  if (url.includes('al.to.leg.br')) return 'na Assembleia do Tocantins';
+  return 'na Câmara';
+};
+
 const CabecalhoLei: React.FC<{ lei: LeiDoAcervo }> = ({ lei }) => {
   const { abrirQuestoesComFiltro, abrirTeoriaTopico } = useApp();
   const estudo = useMemo(() => estudoDaLei(lei.id), [lei.id]);
@@ -34,7 +40,7 @@ const CabecalhoLei: React.FC<{ lei: LeiDoAcervo }> = ({ lei }) => {
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-1 text-orange-700 hover:underline"
               >
-                conferir {enderecoDaLei(lei.integral.fonte).includes('planalto') ? 'no Planalto' : 'na Câmara'} <ExternalLink className="w-3 h-3" />
+                conferir {ondeConferir(enderecoDaLei(lei.integral.fonte))} <ExternalLink className="w-3 h-3" />
               </a>
             </>
           )}
