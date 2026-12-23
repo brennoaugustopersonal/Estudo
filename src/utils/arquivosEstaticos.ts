@@ -20,16 +20,53 @@ function cacheDe(caminho: string): string {
   return 'public, max-age=86400';
 }
 
-/** Serve o build com as versões .br e .gz geradas por scripts/comprimir-dist.mjs. */
-export function servirBuild(app: Express, dist: string) {
+/** Lista gerada no build (vite.config.ts) com os arquivos de aulas, questões, provas e leis. */
+export const LISTA_PROTEGIDA = 'conteudo-protegido.json';
+
+function lerProtegidos(dist: string): Set<string> {
+  try {
+    return new Set((JSON.parse(fs.readFileSync(path.join(dist, LISTA_PROTEGIDA), 'utf8')) as string[]).map((nome) => `/${nome}`));
+  } catch {
+    return new Set();
+  }
+}
+
+/** O caminho do arquivo que o Express abriria: sem %2E, barras repetidas, "..", .br nem .gz. */
+function caminhoReal(caminho: string): string | null {
+  try {
+    return path.posix.normalize(decodeURIComponent(caminho)).replace(/^\/+/, '/').replace(/(\.(br|gz))+$/, '');
+  } catch {
+    return null;
+  }
+}
+
+/**
+ * Serve o build com as versões .br e .gz geradas por scripts/comprimir-dist.mjs. Com `liberado`, o
+ * conteúdo de estudo só sai para quem tem acesso.
+ */
+export function servirBuild(app: Express, dist: string, liberado?: (req: Request) => boolean) {
+  const protegidos = liberado ? lerProtegidos(dist) : new Set<string>();
+  // Só o navegador do aluno guarda o arquivo pago, nunca um cache compartilhado.
+  const cache = (caminho: string) =>
+    protegidos.has(caminho) ? cacheDe(caminho).replace('public', 'private') : cacheDe(caminho);
   const compactados = new Set(
     (fs.readdirSync(dist, { recursive: true }) as string[])
       .filter((nome) => /\.(br|gz)$/.test(nome))
       .map((nome) => `/${nome.split(path.sep).join('/')}`)
   );
 
+  app.use((req, res, next) => {
+    const caminho = caminhoReal(req.path);
+    if (caminho === null) return res.status(400).end();
+    if (caminho === `/${LISTA_PROTEGIDA}`) return res.status(404).end();
+    if (!protegidos.has(caminho)) return next();
+    if (liberado?.(req)) return next();
+    res.setHeader('Cache-Control', 'no-store');
+    return res.status(403).type('txt').send('Entre com uma conta com acesso para abrir este conteúdo.');
+  });
+
   const entregar = (caminho: string, req: Request, res: Response, next: NextFunction) => {
-    res.setHeader('Cache-Control', cacheDe(caminho));
+    res.setHeader('Cache-Control', cache(caminho));
     const tipo = TIPOS[path.extname(caminho)];
     if (tipo && compactados.has(`${caminho}.gz`)) {
       res.vary('Accept-Encoding');
@@ -53,7 +90,7 @@ export function servirBuild(app: Express, dist: string) {
   app.use(express.static(dist, {
     index: false,
     setHeaders: (res, arquivo) => {
-      res.setHeader('Cache-Control', cacheDe(`/${path.relative(dist, arquivo).split(path.sep).join('/')}`));
+      res.setHeader('Cache-Control', cache(`/${path.relative(dist, arquivo).split(path.sep).join('/')}`));
     },
   }));
   app.use((req, res, next) => {

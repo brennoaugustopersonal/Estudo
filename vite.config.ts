@@ -6,6 +6,7 @@ import {tsImport} from 'tsx/esm/api';
 import {defineConfig, type Plugin} from 'vite';
 import {VitePWA} from 'vite-plugin-pwa';
 import {ACERVO, numero} from './src/config/numeros.ts';
+import {LISTA_PROTEGIDA} from './src/utils/arquivosEstaticos.ts';
 import {CACHE_MODULOS, CACHE_PROVAS} from './src/utils/pacotesOffline.ts';
 
 export default defineConfig(async () => {
@@ -50,6 +51,23 @@ export default defineConfig(async () => {
           for (const nome of Object.keys(bundle)) {
             if (nome.endsWith('.js') && !essenciais.has(nome)) modulosOpcionais.add(nome);
           }
+          // Aulas, questões, provas e leis: o servidor só entrega a quem tem acesso (arquivosEstaticos.ts).
+          // Fica aberto o que a página de vendas, o login e o service worker baixam antes disso.
+          const abertos = new Set<string>(essenciais);
+          function abrir(nome: string) {
+            const arquivo = bundle[nome];
+            if (abertos.has(nome) || arquivo?.type !== 'chunk') return;
+            abertos.add(nome);
+            arquivo.imports.forEach(abrir);
+          }
+          for (const arquivo of Object.values(bundle)) {
+            if (arquivo.type === 'chunk' && ['AreaDoAluno', 'AdminPanel'].includes(arquivo.name)) abrir(arquivo.fileName);
+          }
+          const protegidos = Object.values(bundle).flatMap((arquivo) =>
+            arquivo.type === 'chunk' && !abertos.has(arquivo.fileName) &&
+            arquivo.moduleIds.some((id) => id.replaceAll('\\', '/').includes('/src/data/')) ? [arquivo.fileName] : []);
+          if (protegidos.length < 50) throw new Error(`Só ${protegidos.length} arquivos de conteúdo protegidos: confira a divisão do build`);
+          this.emitFile({type: 'asset', fileName: LISTA_PROTEGIDA, source: JSON.stringify(protegidos)});
           const provas = readdirSync('public/provas', {recursive: true, encoding: 'utf8'})
             .filter((nome) => /\.(png|jpe?g|webp|svg)$/i.test(nome))
             .map((nome) => 'provas/' + nome.split(path.sep).join('/'));
