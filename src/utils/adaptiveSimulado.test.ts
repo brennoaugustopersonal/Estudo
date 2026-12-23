@@ -170,3 +170,37 @@ test('montarSimuladoAdaptativo completa até o total quando uma disciplina tem p
   assert.equal(resultado.questoes.length, 5);
   assert.equal(new Set(resultado.questoes.map((q) => q.id)).size, 5);
 });
+
+test('assunto que só tem treino entra no simulado junto com os que têm prova oficial', () => {
+  const concurso = criarConcursoBase();
+  concurso.disciplinas = [concurso.disciplinas[0]];
+  const questoes: Questao[] = [];
+  for (const t of ['a', 'b', 'c', 'd', 'e', 'f']) {
+    for (let i = 1; i <= 12; i += 1) {
+      const q = criarQuestao(`${t}-${i}`, 'informatica', 'Informática');
+      questoes.push({ ...q, topicoId: t, tipo: t < 'd' ? 'REAL' : 'INEDITA' });
+    }
+  }
+  const primeiro = montarSimuladoAdaptativo({ concurso, tentativas: [], questoes, totalDesejado: 6 });
+  assert.deepEqual([...new Set(primeiro.questoes.map((q) => q.topicoId))].sort(), ['a', 'b', 'c', 'd', 'e', 'f']);
+
+  // Com menos vagas que assuntos, o simulado seguinte traz os que ficaram de fora.
+  const vistos = new Set<string>();
+  const tentativas: TentativaRegistro[] = [];
+  for (let k = 0; k < 2; k += 1) {
+    for (const q of montarSimuladoAdaptativo({ concurso, tentativas, questoes, totalDesejado: 3 }).questoes) {
+      vistos.add(q.topicoId);
+      tentativas.push(criarTentativa(q.id, true, `2026-12-1${k}T10:00:00Z`));
+    }
+  }
+  assert.equal(vistos.size, 6);
+});
+
+test('questões erradas ocupam no máximo metade de cada matéria enquanto houver questão nova', () => {
+  const concurso = criarConcursoBase();
+  const questoes = criarBanco();
+  const tentativas = questoes.filter((q) => Number(q.id.split('-')[1]) <= 8).map((q) => criarTentativa(q.id, false, '2026-12-11T09:00:00Z'));
+  const { totalErrosPriorizados, totalIneditas } = montarSimuladoAdaptativo({ concurso, tentativas, questoes, totalDesejado: 24 });
+  assert.equal(totalErrosPriorizados, 12);
+  assert.equal(totalIneditas, 12);
+});

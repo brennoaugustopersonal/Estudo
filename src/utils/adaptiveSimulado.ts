@@ -1,6 +1,6 @@
 import type { Concurso, Questao, TentativaRegistro } from '../types';
 import { normalizarNomeBanca } from './examClipper';
-import { disciplinasDeTreino, topicosDeTreino } from './editalLinks';
+import { assuntosDeTreino, disciplinasDeTreino } from './editalLinks';
 
 export interface PesoDisciplinaAdaptativo {
   disciplinaId: string;
@@ -121,13 +121,20 @@ function alocarCotasMaiorResto(scores: number[], total: number): number[] {
 }
 
 function agruparPorDisciplina(concurso: Concurso, questoes: Questao[]) {
-  const disciplinas = concurso.disciplinas.map(d => ({
-    id: d.id,
-    treino: disciplinasDeTreino(concurso.id, d),
-    topicos: topicosDeTreino(concurso.id, d),
-    nomeNorm: normalizarTexto(d.nome),
-    idNorm: normalizarTexto(d.id),
-  }));
+  const assuntoDoTopico = new Map<string, string>();
+  const disciplinas = concurso.disciplinas.map(d => {
+    const assuntos = assuntosDeTreino(concurso.id, d);
+    for (const { assunto, topicos } of assuntos) {
+      for (const t of topicos) if (!assuntoDoTopico.has(t)) assuntoDoTopico.set(t, assunto);
+    }
+    return {
+      id: d.id,
+      treino: disciplinasDeTreino(concurso.id, d),
+      topicos: new Set(assuntos.flatMap(a => a.topicos)),
+      nomeNorm: normalizarTexto(d.nome),
+      idNorm: normalizarTexto(d.id),
+    };
+  });
   const porDisciplina = new Map(disciplinas.map(d => [d.id, [] as Questao[]]));
   // Nos vínculos compartilhados, prefira o bloco específico ao bloco geral.
   const porEspecificidade = [...disciplinas].sort((a, b) => a.treino.size - b.treino.size);
@@ -163,7 +170,7 @@ function agruparPorDisciplina(concurso: Concurso, questoes: Questao[]) {
     porDisciplina.get(id)!.push(q);
     disciplinaPorQuestao.set(q.id, id);
   }
-  return { porDisciplina, disciplinaPorQuestao };
+  return { porDisciplina, disciplinaPorQuestao, assuntoDoTopico };
 }
 
 export function calcularPesosAdaptativos(
@@ -314,38 +321,59 @@ export function montarSimuladoAdaptativo({
   const distribuicao = distribuirCotas(concurso, tentativas, grupos, Math.min(alvo, disponiveis));
 
   const bancasDoEdital = new Set([concurso.banca, ...concurso.banca.split('/')].map(normalizarNomeBanca));
-  const prioridade = (q: Questao): number => {
-    const alvo = q.concursoAlvo.includes(concurso.id) ? 0 : 1;
+  // Prova do próprio cargo, prova da mesma banca, outra prova oficial, treino e, por fim, gabarito de lei já alterada.
+  const origem = (q: Questao): number =>
+    q.tipo !== 'REAL' ? 3
+    : q.notaAdaptacao ? 4
+    : q.provaDoCargo?.includes(concurso.id) ? 0
+    : bancasDoEdital.has(normalizarNomeBanca(q.banca)) ? 1 : 2;
+  /** 0 = errou por último, 1 = inédita, 2 = acertou. Questões fora do cargo vêm depois de todas as do cargo. */
+  const faixa = (q: Questao): number => {
     const ultima = ultimaTentativaPorQuestao.get(q.id);
-    const historico = ultima ? (ultima.acertou ? 2 : 0) : 1; // 0 = errou por último, 1 = inédita, 2 = acertou
-    // Prova do próprio cargo, prova da mesma banca, outra prova oficial, treino e, por fim, gabarito de lei já alterada.
-    const origem = q.tipo !== 'REAL' ? 3
-      : q.notaAdaptacao ? 4
-      : q.provaDoCargo?.includes(concurso.id) ? 0
-      : bancasDoEdital.has(normalizarNomeBanca(q.banca)) ? 1 : 2;
-    return alvo * 100 + historico * 10 + origem;
+    return (q.concursoAlvo.includes(concurso.id) ? 0 : 3) + (ultima ? (ultima.acertou ? 2 : 0) : 1);
   };
-  /** Dentro da mesma prioridade, alterna os tópicos, das questões mais recentes para as mais antigas. */
+  const assunto = (q: Questao): string => grupos.assuntoDoTopico.get(q.topicoId) ?? q.topicoId;
+  const jaFeitas = new Map<string, number>();
+  for (const q of candidatas) {
+    if (ultimaTentativaPorQuestao.has(q.id)) jaFeitas.set(assunto(q), (jaFeitas.get(assunto(q)) ?? 0) + 1);
+  }
+
+  /**
+   * Alterna os assuntos do edital, começando pelos menos treinados. Em cada assunto, a prova oficial vem antes do treino.
+   * O assunto que só tem treino, como a lei do próprio órgão, entra intercalado para não ficar sempre de fora.
+   */
   const ordenar = (itens: Questao[]): Questao[] => {
     const vezes = new Map<string, number>();
-    return itens
-      .map((q) => ({ q, faixa: prioridade(q) }))
-      .sort((a, b) => a.faixa - b.faixa || b.q.ano - a.q.ano || a.q.id.localeCompare(b.q.id))
-      .map(({ q, faixa }) => {
-        const chave = `${faixa}|${q.topicoId}`;
-        const rodada = vezes.get(chave) ?? 0;
-        vezes.set(chave, rodada + 1);
-        return { q, faixa, rodada };
-      })
-      .sort((a, b) => a.faixa - b.faixa || a.rodada - b.rodada)
-      .map(({ q }) => q);
+    const rodadas = new Map<string, { oficiais: Questao[]; treino: Questao[] }>();
+    const emOrdem = [...itens].sort((a, b) => faixa(a) - faixa(b) || origem(a) - origem(b) || b.ano - a.ano || a.id.localeCompare(b.id));
+    for (const q of emOrdem) {
+      const f = faixa(q);
+      const chave = `${f}|${assunto(q)}`;
+      const vez = vezes.get(chave) ?? 0;
+      vezes.set(chave, vez + 1);
+      const rodada = `${f}|${String(vez + (f % 3 === 1 ? jaFeitas.get(assunto(q)) ?? 0 : 0)).padStart(5, '0')}`;
+      const grupo = rodadas.get(rodada) ?? { oficiais: [], treino: [] };
+      grupo[origem(q) < 3 ? 'oficiais' : 'treino'].push(q);
+      rodadas.set(rodada, grupo);
+    }
+    return [...rodadas.keys()].sort().flatMap((r) => {
+      const { oficiais, treino } = rodadas.get(r)!;
+      return [oficiais, treino]
+        .flatMap((lista) => lista.map((q, i) => ({ q, posicao: (i + 0.5) / lista.length })))
+        .sort((a, b) => a.posicao - b.posicao)
+        .map(({ q }) => q);
+    });
   };
 
   const escolhidas: Questao[] = [];
   const restantes: Questao[] = [];
 
   for (const dist of distribuicao) {
-    const itens = ordenar(grupos.porDisciplina.get(dist.disciplinaId)!);
+    const ordenadas = ordenar(grupos.porDisciplina.get(dist.disciplinaId)!);
+    // Os erros voltam em até metade da matéria. O resto é questão nova, para o simulado não virar repetição.
+    const erros = ordenadas.filter((q) => faixa(q) === 0);
+    const limite = Math.ceil(dist.cotaQuestoes / 2);
+    const itens = [...erros.slice(0, limite), ...ordenadas.filter((q) => faixa(q) !== 0), ...erros.slice(limite)];
     escolhidas.push(...itens.slice(0, dist.cotaQuestoes));
     restantes.push(...itens.slice(dist.cotaQuestoes));
   }

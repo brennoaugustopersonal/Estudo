@@ -526,14 +526,17 @@ export function disciplinasDeTreino(concursoId: ConcursoId, disciplina: Discipli
   return ids;
 }
 
+/** Tópicos do banco reunidos por assunto do edital. O mesmo assunto pode ter vários ids no banco. */
+export function assuntosDeTreino(concursoId: ConcursoId, disciplina: DisciplinaEdital): { assunto: string; topicos: string[] }[] {
+  return disciplina.topicos.map((topico) => {
+    const { teoriaTopicoId } = resolverLinksTopicoEdital(concursoId, disciplina.id, topico);
+    return { assunto: topico.id, topicos: [topico.id, ...(teoriaTopicoId ? topicosDaAula(teoriaTopicoId) : [])] };
+  });
+}
+
 /** Tópicos do banco que o botão "Praticar" abre a partir de cada item da disciplina. */
 export function topicosDeTreino(concursoId: ConcursoId, disciplina: DisciplinaEdital): Set<string> {
-  return new Set(
-    disciplina.topicos.flatMap((topico) => {
-      const { teoriaTopicoId } = resolverLinksTopicoEdital(concursoId, disciplina.id, topico);
-      return [topico.id, ...(teoriaTopicoId ? topicosDaAula(teoriaTopicoId) : [])];
-    })
-  );
+  return new Set(assuntosDeTreino(concursoId, disciplina).flatMap((a) => a.topicos));
 }
 
 export function topicosTeoriaDoEdital(concurso: Concurso): Map<string, Set<string>> {

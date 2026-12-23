@@ -654,7 +654,7 @@ export const SimuladoView: React.FC = () => {
                 </h2>
               </div>
               <p className="text-xs text-slate-600">
-                {totalAdaptativo === totalDoEdital ? 'Com o número de questões de cada matéria' : 'Na proporção das disciplinas'} do edital e as provas oficiais primeiro.
+                {totalAdaptativo === totalDoEdital ? 'Com o número de questões de cada matéria' : 'Na proporção das disciplinas'} do edital, alternando os assuntos. A prova oficial vem primeiro em cada assunto.
                 {totalAdaptativo === totalDoEdital ? '' : previaAdaptativa.totalComErro > 0
                   ? ` ${previaAdaptativa.totalComErro === 1 ? 'Uma matéria ganhou' : `${previaAdaptativa.totalComErro} matérias ganharam`} mais itens por causa dos seus erros.`
                   : ' Conforme você responde, as matérias em que mais erra ganham espaço.'}
@@ -689,7 +689,7 @@ export const SimuladoView: React.FC = () => {
               )}
               {concursoAtivo.edital?.regraMinima && (
                 <p className="text-xs text-slate-600">
-                  Regra do edital: {concursoAtivo.edital.regraMinima.replace(/^./, (l) => l.toLowerCase())}.
+                  Regra do edital: {concursoAtivo.edital.regraMinima.replace(/^./, (l) => l.toLowerCase()).replace(/\.$/, '')}.
                 </p>
               )}
               {previaAdaptativa.tempoDoEdital && concursoAtivo.edital?.discursiva && !/prova separada/i.test(concursoAtivo.edital.discursiva) && (

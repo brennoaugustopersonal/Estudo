@@ -232,17 +232,9 @@ export const EditalMatrixView: React.FC = () => {
       {/* Cabeçalho & Alternância de Visão */}
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-4 border-b border-slate-200 dark:border-[#1b1b22]">
         <div>
-          <div className="flex flex-wrap items-center gap-2 text-xs text-slate-500 mb-1 dark:text-[#9898a6]">
-            <span>{concursoAtivo.orgao}</span>
-            <span aria-hidden="true">·</span>
-            <span>Banca {concursoAtivo.banca}</span>
-            {concursoAtivo.anoReferencia && (
-              <>
-                <span aria-hidden="true">·</span>
-                <span>Edital de {concursoAtivo.anoReferencia}</span>
-              </>
-            )}
-          </div>
+          <p className="text-xs leading-relaxed text-slate-500 mb-1 dark:text-[#9898a6]">
+            {[concursoAtivo.orgao, `Banca ${concursoAtivo.banca}`, concursoAtivo.anoReferencia && `Edital de ${concursoAtivo.anoReferencia}`].filter(Boolean).join(' · ')}
+          </p>
           <h1 className="text-2xl font-bold tracking-tight text-slate-900 dark:text-[#e6e6eb]">
             {visao === 'edital'
               ? `Edital: ${concursoAtivo.cargo}`
