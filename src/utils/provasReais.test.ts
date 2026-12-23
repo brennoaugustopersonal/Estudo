@@ -187,3 +187,19 @@ test('dicas das questões oficiais são da própria questão, não uma frase rep
     }
   }
 });
+
+test('comentário de prova oficial explica a resposta e não traz nota de bastidor nem frase cortada', () => {
+  const bastidor = /chave oficial|preserv\w* (o|a) (gabarito|chave|linha)|deve ser preservad|gabarito definitiva|a correta é a d|tensão (técnica|doutrinária|didática|textual)|documentad[ao]\.$/i;
+  const cortada = /( d[aeo]| a| e| que| com)\.$/;
+  const ruins = BANCO_PROVAS.questoes
+    .filter((q) => bastidor.test(q.explicacao) || cortada.test(q.explicacao.trim()))
+    .map((q) => q.id);
+  assert.deepEqual(ruins, []);
+});
+
+test('todo complemento de aula nascido de prova oficial aponta para uma aula que existe', async () => {
+  const { COMPLEMENTOS_PROVAS } = await import('../data/teoriaComplementosProvas');
+  const { TEORIA_COMPLETA_DATA } = await import('../data/teoriaCompleta');
+  const aulas = new Set(TEORIA_COMPLETA_DATA.flatMap((m) => m.topicos.map((t) => t.id)));
+  assert.deepEqual(Object.keys(COMPLEMENTOS_PROVAS).filter((id) => !aulas.has(id)), []);
+});

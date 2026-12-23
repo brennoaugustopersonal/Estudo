@@ -29,6 +29,7 @@ import { TEORIA_APROFUNDAMENTO_CONTAB } from '../data/teoriaAprofundamentoContab
 import { TEORIA_APROFUNDAMENTO_ESTAT } from '../data/teoriaAprofundamentoEstat';
 import type { ComplementoMestreTopico } from '../data/teoriaMestreTypes';
 import { TEORIA_MESTRE_TOCANTINS } from '../data/teoriaMestreTocantins';
+import { COMPLEMENTOS_PROVAS } from '../data/teoriaComplementosProvas';
 import { TEORIA_MESTRE_DIREITO_A } from '../data/teoriaMestreDireitoA';
 import { TEORIA_MESTRE_DIREITO_B } from '../data/teoriaMestreDireitoB';
 import { TEORIA_MESTRE_CARREIRAS } from '../data/teoriaMestreCarreiras';
@@ -251,6 +252,7 @@ export function enriquecerTopicoTeoria(
     ...secoesBaseIniciais,
     ...(mestre?.secoesExtras ?? []),
     ...(final?.secoesExtras ?? []),
+    ...(COMPLEMENTOS_PROVAS[topico.id] ?? []),
   ];
 
   const exemploAplicado =
