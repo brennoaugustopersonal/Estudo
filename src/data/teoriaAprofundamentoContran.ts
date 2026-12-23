@@ -97,12 +97,13 @@ export const TEORIA_APROFUNDAMENTO_CONTRAN: Record<string, ConteudoAprofundadoTo
         ],
       },
       {
-        titulo: '2. Alcoolemia (Resolução CONTRAN nº 432/2013 & Margem do Etilômetro)',
+        titulo: '2. Alcoolemia (Resolução CONTRAN nº 1.031/2026 e Margem do Etilômetro)',
         conteudo:
-          'No CTB vigora a "Tolerância Zero" administrativa (qualquer concentração de álcool comprova a infração do Art. 165!), MAS o etilômetro possui ERRO MÁXIMO ADMISSÍVEL (margem de tolerância metrológica do INMETRO na Res. 432/13): (1) Medição de 0,00 a 0,04 mg/L no ar alveolar -> descontando a margem de 0,04 mg/L, resultado considerado ZERO (NÃO autua por teste de etilômetro se der 0,04 mg/L — atenção se não houver outros sinais!); (2) Medição entre 0,05 mg/L e 0,33 mg/L (valor considerado >= 0,01 após desconto!) -> INFRAÇÃO ADMINISTRATIVA GRAVÍSSIMA x10 + suspensão 12 meses (Art. 165); (3) Medição IGUAL OU SUPERIOR A 0,34 mg/L no etilômetro (ou >= 6 dg/L no exame de sangue!) -> CONFIGURA CRIME DO ART. 306 DO CTB + Infração Administrativa!',
+          'No CTB vigora a "Tolerância Zero" administrativa (qualquer concentração de álcool comprova a infração do Art. 165!), MAS o etilômetro possui ERRO MÁXIMO ADMISSÍVEL (margem metrológica do Inmetro, na tabela do Anexo I da Resolução nº 1.031/2026, que revogou a nº 432/2013): (1) Medição de 0,00 a 0,04 mg/L no ar alveolar -> descontando a margem de 0,04 mg/L, resultado considerado ZERO (NÃO autua por teste de etilômetro se der 0,04 mg/L — atenção se não houver outros sinais!); (2) Medição entre 0,05 mg/L e 0,33 mg/L (valor considerado >= 0,01 após desconto!) -> INFRAÇÃO ADMINISTRATIVA GRAVÍSSIMA x10 + suspensão 12 meses (Art. 165); (3) Medição IGUAL OU SUPERIOR A 0,34 mg/L no etilômetro (ou >= 6 dg/L no exame de sangue!) -> CONFIGURA CRIME DO ART. 306 DO CTB + Infração Administrativa!',
         pontosChave: [
           'Cuidado com o valor exato: 0,34 mg/L na leitura do bafômetro já configura CRIME (pois descontando 0,04 mg/L resta 0,30 mg/L — o patamar legal do Art. 306 § 1º I do CTB)! E entre 0,05 mg/L e 0,33 mg/L na leitura = apenas infração administrativa!',
-          'Termo de Constatação de Sinais (Anexo II da Res. 432/13): Mesmos sem bafômetro (ou diante da recusa), se o condutor apresentar CONJUNTO DE SINAIS notórios de alteração psicomotora (hálito etílico, fala arrastada, olhos vermelhos, desequilíbrio, agitação), o agente lavra o Termo de Constatação e configura-se o CRIME DO ART. 306 + prisão em flagrante (além do Art. 165-A pela recusa)!',
+          'Sinais de alteração (art. 7º e Anexo II): com pelo menos DOIS sinais em conjunto (odor de álcool, olhos vermelhos, fala alterada, desequilíbrio), a autuação é pelo Art. 165, mesmo se houve recusa, e cabe o crime do Art. 306. Recusa sem dois sinais: Art. 165-A (art. 8º, §§ 1º e 2º).',
+          'Novidades de 2026: pré-teste passivo só para triagem (art. 4º); aparelho para detectar outras drogas, certificado (art. 6º); o agente não recolhe a habilitação (art. 12); se o veículo voltar às mãos do condutor já autuado, vai ao depósito (art. 11, § 4º).',
         ],
       },
     ],
@@ -118,12 +119,12 @@ export const TEORIA_APROFUNDAMENTO_CONTRAN: Record<string, ConteudoAprofundadoTo
     },
     jurisprudenciaVinculada: [
       'Resolução CONTRAN nº 996/2023: Requisitos técnicos objetivos para diferenciar bicicleta elétrica, autopropelido e ciclomotor.',
-      'Resolução CONTRAN nº 432/2013 + Tema 1.079 STF: Margens do etilômetro (0,04 / 0,05 / 0,34 mg/L) e constitucionalidade do Art. 165-A (recusa).',
+      'Resolução CONTRAN nº 1.031/2026 e Tema 1.079 do STF: margens do etilômetro (0,04 / 0,05 / 0,34 mg/L) e constitucionalidade do Art. 165-A (recusa).',
     ],
     mnemonicos: [
       {
         sigla: 'ETILÔMETRO (Visor): <= 0,04 (Nada) · 0,05 a 0,33 (Multa 165) · >= 0,34 (CRIME 306)',
-        significado: 'Faixas exatas da Resolução CONTRAN nº 432/2013',
+        significado: 'Faixas da Resolução CONTRAN nº 1.031/2026, iguais às da antiga nº 432/2013',
         aplicacao: 'No exame de SANGUE: >= 6 dg/L = Crime (qualquer concentração > 0 no sangue = Infração!).',
       },
       {
@@ -133,7 +134,7 @@ export const TEORIA_APROFUNDAMENTO_CONTRAN: Record<string, ConteudoAprofundadoTo
       },
     ],
     dicasProva: [
-      'A simples recusa ao etilômetro gera o Art. 165-A (infração gravíssima x10 + suspensão 12m); se além da recusa houver sinais notórios descritos no Termo de Constatação, lavra-se também o flagrante pelo crime do Art. 306!',
+      'A recusa sem dois sinais de alteração gera o Art. 165-A. Com dois ou mais sinais descritos no auto ou no termo, a autuação é pelo Art. 165 e cabe o flagrante pelo crime do Art. 306.',
       'A apreensão/remoção do veículo na blitz por alcoolemia só NÃO ocorrerá se se apresentar condutor habilitado e submetido ao teste com resultado negativo para levar o veículo com segurança (Art. 270 § 4º CTB)!',
     ],
     pegadinhasComparadas: [
@@ -158,7 +159,7 @@ export const TEORIA_APROFUNDAMENTO_CONTRAN: Record<string, ConteudoAprofundadoTo
         explicacao: 'Resolução CONTRAN nº 996/2023: bicicleta elétrica exige pedal assistido e ausência de acelerador ou variação de potência independente.',
       },
       {
-        pergunta: 'Na fiscalização de alcoolemia com etilômetro (Res. CONTRAN 432/13), qual medição no visor do aparelho caracteriza objetivamente o CRIME do Art. 306 do CTB?',
+        pergunta: 'Na fiscalização de alcoolemia com etilômetro (Resolução CONTRAN nº 1.031/2026), qual medição no visor do aparelho caracteriza objetivamente o CRIME do Art. 306 do CTB?',
         opcoes: [
           'Igual ou superior a 0,34 mg/L de ar alveolar.',
           'Igual ou superior a 0,05 mg/L de ar alveolar.',

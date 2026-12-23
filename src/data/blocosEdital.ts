@@ -665,6 +665,7 @@ export const BLOCOS_EDITAL = {
   'gm-carreira': ['Guarda de Imperatriz: Carreira, Disciplina e Grupamentos', 'gmi-lei-1694-carreira', 'Ingresso, níveis e progressão|Jornada, gratificações e porte|Grupamentos e curso de formação (decretos de 2025)'],
   'gm-instal': ['Hierarquia, Disciplina e Segurança de Instalações', 'gmi-hierarquia-seguranca-instalacoes', 'Hierarquia e disciplina|Segurança individual e coletiva|Controle de acesso e ronda'],
   'itz-simb': ['Símbolos, Feriados e Limites de Imperatriz', 'itz-simbolos-feriados-limites', 'Bandeira, hino, brasão e chave|Feriados municipais|Área urbana'],
+  'ma-const': ['Constituição do Estado do Maranhão', 'ma-constituicao-estadual', 'Fundamentos, competências e administração (arts. 2º a 19)|Segurança pública (arts. 112 a 121)|Municípios (arts. 147 a 159)'],
   // Técnico de Enfermagem (Imperatriz, 2019)
   'enf-anat': ['Anatomia Humana Básica', 'enf-anatomia-basica', 'Posição, planos e quadrantes|Coração, circulação e respiração|Digestão, rins e nervos'],
   'enf-patol': ['Patologia: Sinais, Sintomas e Conceitos', 'enf-patologia-sinais-sintomas', 'Sinal, sintoma e síndrome|Inflamação, infecção e circulação|Termos do prontuário'],

@@ -1534,12 +1534,12 @@ export const TEORIA_ENFERMAGEM_SUTRAN: ModuloDisciplinaTeoria[] = [
           cenario:
             'Abordado pela SUTRAN, o condutor recusa o teste do etilômetro, mas apresenta hálito etílico acentuado, fala arrastada, olhos vermelhos e cambaleio, registrados em vídeo e termo de constatação assinado por duas testemunhas.',
           analisePassoAPasso: [
-            '1º Recusa ao etilômetro gera autuação administrativa pelo Art. 165-A (gravíssima ×10, suspensão 12 meses).',
+            '1º Há recusa e há pelo menos dois sinais de alteração: a autuação é pelo Art. 165 (gravíssima ×10, suspensão de 12 meses). Sem dois sinais, seria pelo Art. 165-A, com as mesmas penalidades (Resolução CONTRAN nº 1.031/2026, art. 8º, §§ 1º e 2º).',
             '2º Os sinais notórios documentados em termo/vídeo provam o crime do Art. 306 independentemente do bafômetro!',
             '3º Condutor deve ser encaminhado à autoridade policial (não é liberado dirigindo!).',
           ],
           conclusaoBanca:
-            'Cabem concomitantemente a penalidade administrativa (Art. 165-A) e a responsabilização criminal (Art. 306) comprovada pelos sinais psicomotores alterados.',
+            'Cabem ao mesmo tempo a autuação administrativa, que é pelo Art. 165 por haver dois sinais, e a responsabilização criminal do Art. 306, comprovada pelos mesmos sinais.',
         },
         jurisprudenciaVinculada: [
           'STF Tema 1079 (RE 1.224.374): constitucionalidade da multa por recusa ao etilômetro (Art. 165-A CTB).',

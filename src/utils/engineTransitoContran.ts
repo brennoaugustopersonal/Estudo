@@ -354,7 +354,7 @@ export function gerarQuestoesTransitoContran(): Questao[] {
         armadilha: 'Confundir valor medido (0,34) com valor considerado (0,30).',
         estrategia: 'Visor: 0,05 = multa; 0,34 = crime.',
         dificuldade: 'Médio',
-        fonteUrl: 'https://www.gov.br/transportes/pt-br/assuntos/transito/conteudo-contran/resolucoes',
+        fonteUrl: 'https://www.gov.br/transportes/pt-br/assuntos/transito/conteudo-contran/resolucoes/resolucao10312026.pdf/@@display-file/file',
         fonteNome: 'Resolução CONTRAN nº 1.031/2026',
       })
     );
@@ -379,7 +379,7 @@ export function gerarQuestoesTransitoContran(): Questao[] {
         armadilha: 'Esquecer o desconto metrológico de 0,04 mg/L.',
         estrategia: '<=0,04 nada; 0,05–0,33 multa; >=0,34 crime.',
         dificuldade: 'Médio',
-        fonteUrl: 'https://www.gov.br/transportes/pt-br/assuntos/transito/conteudo-contran/resolucoes',
+        fonteUrl: 'https://www.gov.br/transportes/pt-br/assuntos/transito/conteudo-contran/resolucoes/resolucao10312026.pdf/@@display-file/file',
         fonteNome: 'Resolução CONTRAN nº 1.031/2026',
       })
     );
@@ -408,7 +408,7 @@ export function gerarQuestoesTransitoContran(): Questao[] {
         armadilha: 'Confundir 6 dg/L no sangue com 0,30 mg/L no ar alveolar.',
         estrategia: 'Visor >= 0,34 = crime; abaixo de 0,34 = não atinge critério etilométrico de crime.',
         dificuldade: 'Médio',
-        fonteUrl: 'https://www.gov.br/transportes/pt-br/assuntos/transito/conteudo-contran/resolucoes',
+        fonteUrl: 'https://www.gov.br/transportes/pt-br/assuntos/transito/conteudo-contran/resolucoes/resolucao10312026.pdf/@@display-file/file',
         fonteNome: 'Resolução CONTRAN nº 1.031/2026',
       })
     );

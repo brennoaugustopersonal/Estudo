@@ -20,6 +20,7 @@ import { BATERIAS_MA_FINANCAS } from './financas';
 import { BATERIAS_IMPERATRIZ } from './imperatriz';
 import { BATERIAS_LEIS_IMPERATRIZ } from './imperatrizLeis';
 import { BATERIAS_ENFERMAGEM_CLINICA } from './enfermagemClinica';
+import { BATERIAS_CONSTITUICAO_MARANHAO } from './constituicaoMaranhao';
 import { BATERIAS_GUARDA_IMPERATRIZ } from './guardaImperatriz';
 import { BATERIAS_REFORCO_IMPERATRIZ } from './reforcoImperatriz';
 import { BATERIAS_MA_GERAIS } from './gerais';
@@ -92,7 +93,7 @@ export const QUESTOES_MARANHAO: Questao[] = [
   ...BATERIAS.flatMap((b) => questoesDaBateria(b, tituloDaAula(b.aula), carreiras(b.aula))),
   // Estas aulas já tinham bateria em questoesPorAula: o prefixo próprio evita ID repetido.
   ...BATERIAS_IMPERATRIZ.flatMap((b) => questoesDaBateria(b, tituloDaAula(b.aula), carreiras(b.aula), 'itz')),
-  ...[...BATERIAS_LEIS_IMPERATRIZ, ...BATERIAS_GUARDA_IMPERATRIZ, ...BATERIAS_REFORCO_IMPERATRIZ, ...BATERIAS_ENFERMAGEM_CLINICA, ...BATERIAS_PSICOLOGIA_ETICA].flatMap((b) => questoesDaBateria(b, tituloDaAula(b.aula), carreiras(b.aula), 'itzlei')),
+  ...[...BATERIAS_LEIS_IMPERATRIZ, ...BATERIAS_GUARDA_IMPERATRIZ, ...BATERIAS_REFORCO_IMPERATRIZ, ...BATERIAS_CONSTITUICAO_MARANHAO, ...BATERIAS_ENFERMAGEM_CLINICA, ...BATERIAS_PSICOLOGIA_ETICA].flatMap((b) => questoesDaBateria(b, tituloDaAula(b.aula), carreiras(b.aula), 'itzlei')),
   ...BATERIAS_REALIDADE_MA.flatMap((b) => questoesDaBateria(b, tituloDaAula(b.aula), carreiras(b.aula), 'imesc')),
   ...BATERIAS_POLICIA_JUDICIARIA.flatMap((b) => questoesDaBateria(b, tituloDaAula(b.aula), carreiras(b.aula), 'pj')),
   ...BATERIAS_REFORCO_POLICIAL.flatMap((b) => questoesDaBateria(b, tituloDaAula(b.aula), carreiras(b.aula), 'pol')),

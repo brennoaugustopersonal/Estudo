@@ -27,7 +27,7 @@ const TOPICOS_EXTRAS_POR_DISCIPLINA: Record<string, Record<string, TopicoEdital[
         subitens: [
           'Decreto nº 1.171/1994 (Código de Ética Profissional do Servidor Público Civil Federal)',
           'Integração rodoviária nacional, corredores logísticos, fronteiras e segurança viária',
-          'Resolução CONTRAN nº 1.031/2025 e atualização do Manual Brasileiro de Fiscalização (MBFT)',
+          'Resolução CONTRAN nº 1.031/2026 e atualização do Manual Brasileiro de Fiscalização (MBFT)',
         ],
         teoriaModuloId: 'direito-administrativo-completo',
         teoriaTopicoId: 'prf-etica-servico-publico',

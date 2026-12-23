@@ -665,6 +665,23 @@ export const ARTIGOS_EXPANSAO_POR_DIPLOMA: Record<string, ArtigoLeiSeca[]> = {
   ],
   'resolucoes-contran': [
     {
+      id: 'contran-1031-alcoolemia',
+      numero: 'Resolução CONTRAN nº 1.031/2026',
+      epigrafe: 'Fiscalização de Álcool e Drogas: Pré-teste, Sinais, Recusa e Crime',
+      texto:
+        'Art. 4º, § 2º O resultado obtido no pré-teste ou teste passivo possui caráter exclusivamente indicativo e não poderá ser utilizado para caracterizar a infração de trânsito, fundamentar a autuação ou imputar ao condutor a prática de infração decorrente da influência de álcool. Art. 7º, § 1º Para a constatação da alteração da capacidade psicomotora deverá ser considerada a existência de pelo menos dois sinais que, em conjunto, comprovem a situação do condutor. Art. 8º, § 1º Serão aplicadas as penalidades e medidas administrativas previstas no art. 165-A do CTB ao condutor que recusar a se submeter a qualquer um dos procedimentos previstos nos incisos do caput deste artigo, desde que não estejam presentes pelo menos dois sinais de alteração da capacidade psicomotora. § 2º Estando presentes pelo menos dois sinais de alteração da capacidade psicomotora, serão aplicadas as penalidades e medidas administrativas previstas no art. 165, sem prejuízo da incidência do crime previsto no art. 306, ambos do CTB. Art. 12. O agente da autoridade de trânsito não promoverá o recolhimento do documento de habilitação em decorrência das infrações previstas nesta Resolução.',
+      grifos: [
+        { trecho: 'pelo menos dois sinais', tipo: 'PEGADINHA', nota: 'Um sinal isolado, como o odor de álcool, não basta.' },
+        { trecho: 'desde que não estejam presentes pelo menos dois sinais', tipo: 'EXCECAO', nota: 'Recusa sem dois sinais: art. 165-A. Recusa com dois sinais: art. 165, sem prejuízo do crime.' },
+        { trecho: 'não promoverá o recolhimento do documento de habilitação', tipo: 'PEGADINHA', nota: 'O texto do CTB ainda prevê o recolhimento. Leia se o enunciado pede a lei ou a resolução.' },
+      ],
+      lacunas: ['exclusivamente indicativo', 'dois sinais', '165-A', 'não promoverá'],
+      disciplinaId: 'legislacao-transito',
+      topicoRelacionado: 'Alcoolemia (Res. 1.031/2026)',
+      incidencia: 'ALTISSIMA',
+      atualizacao: 'Resolução CONTRAN nº 1.031/2026',
+    },
+    {
       id: 'contran-996-autopropelidos',
       numero: 'Resolução CONTRAN nº 996/2023',
       epigrafe: 'Bicicletas Elétricas, Autopropelidos e Ciclomotores',

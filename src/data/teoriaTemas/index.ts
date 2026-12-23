@@ -37,6 +37,7 @@ import { AULAS_LEGISLACAO_ESPECIAL } from './legislacaoEspecial';
 import {
   AULA_GOVERNO_DIGITAL, AULA_INF_COLABORACAO, AULA_MA_CULTURA, AULA_MA_PROVINCIA, AULA_REDACAO_FCC,
 } from './maranhaoGerais';
+import { AULA_CONSTITUICAO_MARANHAO } from './constituicaoMaranhao';
 import { AULA_SIMBOLOS_IMPERATRIZ, AULAS_GUARDA_IMPERATRIZ } from './guardaImperatriz';
 import { AULAS_LEIS_IMPERATRIZ } from './leisImperatriz';
 import { AULA_CRIME_ORGANIZADO_15358, AULA_INCOLUMIDADE_PAZ_PUBLICA, AULA_REGIME_POLICIAL_UNIAO } from './leisPoliciais';
@@ -195,7 +196,7 @@ export const TEORIA_MODULOS_TEMAS: ModuloDisciplinaTeoria[] = [
 
 /** Aulas novas de módulos que já existiam. */
 export const TEORIA_AULAS_TEMAS: Record<string, TopicoTeoriaItem[]> = {
-  'direito-constitucional-seguranca': AULAS_CONSTITUCIONAL,
+  'direito-constitucional-seguranca': [...AULAS_CONSTITUCIONAL, AULA_CONSTITUICAO_MARANHAO],
   'direito-administrativo-completo': [
     ...AULAS_ADMINISTRATIVO, AULA_LAI_LGPD, ...aulas('adm-anticorrupcao-12846-estatais-lindb'), ...AULAS_CONTRATOS_INTEGRIDADE,
     AULA_REGIME_POLICIAL_UNIAO,

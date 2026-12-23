@@ -66,7 +66,7 @@ export const REFERENCIAS_IMPERATRIZ: Record<string, EditalReferencia> = {
       'informatica|Noções de Informática|9|1|inf-hw inf-so inf-off inf-plan=setran-info-top inf-net inf-seg',
       'geohistoria-imperatriz|História e Geografia do Município|6|1|itz-hist itz-geo itz-simb',
       'ctb-especifica|Específicos · Legislação de Trânsito|15|1|ctb-snt=ctb-snv-competencias ctb-mun ctb-normas=normas-circulacao-conduta ctb-sin=setran-sinalizacao-engenharia ctb-hab ctb-reg ctb-pen=penalidades-medidas ctb-susp=ctb-sinalizacao-processo ctb-alcool=infracoes-crime-transito ctb ctb-996=setran-resolucoes-contran ctb-mbft ctb-autu=res-918-985-mbft ctb-proc ctb-dd=direcao-defensiva-socorros ctb-mob=malha-urbana-itz',
-      'dir-administrativo|Específicos · Direito Constitucional e Administrativo|8|1|const-5 const-144 const-org const-ordsoc const-adm adm-atos=setran-adm-policia adm-org adm-pod',
+      'dir-administrativo|Específicos · Direito Constitucional e Administrativo|8|1|const-5 const-144 const-org const-ordsoc const-adm ma-const adm-atos=setran-adm-policia adm-org adm-pod',
       'legislacao-especial|Específicos · Direito Penal|3|1|penal-geral penal-ilic penal-adm leg-abuso',
       'legislacao-imperatriz|Específicos · Estatuto do Servidor de Imperatriz|2|1|itz-agente=setran-carreira-agente itz-estat=lei-municipal-844 itz-prov itz-disc=setran-itz-1593',
       'administracao-geral|Específicos · Situações-Problema e Relações no Trabalho|2|1|relint atend',

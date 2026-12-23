@@ -528,10 +528,10 @@ export const TEORIA_MESTRE_CARREIRAS: Record<string, ComplementoMestreTopico> = 
       {
         titulo: '4. Classificação (Art. 5º–9º-A) e Exame de DNA Obrigatório',
         conteudo:
-          'Os condenados serão classificados segundo os antecedentes e a personalidade, para orientar a individualização da execução penal, mediante Comissão Técnica de Classificação (CTC), que no regime fechado é presidida pelo diretor e composta, no mínimo, por dois chefes de serviço, um psiquiatra, um psicólogo e um assistente social. Quanto ao perfil genético (art. 9º-A, alterado pelo Pacote Anticrime), os condenados por crime doloso praticado com violência grave contra a pessoa, bem como por crime contra a vida, contra a liberdade sexual ou por crime sexual contra vulnerável, serão submetidos OBRIGATORIAMENTE à identificação do perfil genético (banco estadual/nacional de perfis genéticos), mediante técnica adequada e indolor. A recusa constitui falta grave (art. 9º-A, §8º).',
+          'Os condenados serão classificados segundo os antecedentes e a personalidade, para orientar a individualização da execução penal, mediante Comissão Técnica de Classificação (CTC), que no regime fechado é presidida pelo diretor e composta, no mínimo, por dois chefes de serviço, um psiquiatra, um psicólogo e um assistente social. Quanto ao perfil genético, a Lei nº 15.295/2025 mudou o art. 9º-A: agora todo condenado a pena de reclusão em regime inicial fechado é submetido OBRIGATORIAMENTE à extração de DNA, por técnica adequada e indolor, ao ingressar no presídio. Antes, a lei listava crimes, como os dolosos com violência grave contra a pessoa. A amostra só serve para identificação, e é proibida a fenotipagem (§ 5º). A recusa constitui falta grave (§ 8º).',
         pontosChave: [
           'CTC: composta por diretor (presidente), 2 chefes de serviço, 1 psiquiatra, 1 psicólogo e 1 assistente social.',
-          'Recusa injustificada à coleta obrigatória de DNA (art. 9º-A, §8º) = falta grave.',
+          'DNA obrigatório: reclusão em regime inicial fechado (Lei nº 15.295/2025). Recusa = falta grave (art. 9º-A, § 8º).',
           'Exame criminológico (Lei 14.843/2024): voltou a ser exigido para progressão de regime (observar discussão/veto derrubado e Súmula Vinculante 26).',
         ],
       },

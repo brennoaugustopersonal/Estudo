@@ -92,7 +92,7 @@ test('QUESTOES_DATA tem >= 4.500 questões distintas e comentadas, IDs únicos, 
   assert.ok(pctoCount >= 65, `Esperado >= 65 questões vinculadas a PC-TO, encontrado ${pctoCount}`);
 });
 
-test('TEORIA_COMPLETA_DATA tem 86 módulos, 672 tópicos aprofundados (nível apostila) e >= 3 pegadinhas por tópico', () => {
+test('TEORIA_COMPLETA_DATA tem 86 módulos, 673 tópicos aprofundados (nível apostila) e >= 3 pegadinhas por tópico', () => {
   assert.equal(
     TEORIA_COMPLETA_DATA.length,
     86,
@@ -157,7 +157,7 @@ test('TEORIA_COMPLETA_DATA tem 86 módulos, 672 tópicos aprofundados (nível ap
     }
   }
 
-  assert.equal(totalTopicos, 672, `Esperado 672 tópicos teóricos, encontrado ${totalTopicos}`);
+  assert.equal(totalTopicos, 673, `Esperado 673 tópicos teóricos, encontrado ${totalTopicos}`);
 });
 
 test('Módulos complementares atingem metas de expansão (Lei Seca, Jurisprudência, Discursivas, Cadernos, TAF, Provas)', () => {

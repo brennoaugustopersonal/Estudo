@@ -418,7 +418,7 @@ const DIPLOMAS_LEI_SECA_RAW: DiplomaLegal[] = [
           {
             trecho: 'recolhimento do documento de habilitação e retenção do veículo',
             tipo: 'PEGADINHA',
-            nota: 'A medida administrativa primária é RETENÇÃO (até apresentação de condutor habilitado), e NÃO remoção imediata!',
+            nota: 'O veículo é RETIDO até chegar condutor habilitado; sem ele, vai ao depósito. O texto do CTB ainda fala em recolher a habilitação, mas a Resolução CONTRAN nº 1.031/2026 (art. 12) diz que o agente não promove esse recolhimento.',
           },
         ],
         lacunas: ['gravíssima', 'dez vezes', '12 (doze) meses', 'recolhimento do documento', 'retenção do veículo'],
@@ -476,23 +476,23 @@ const DIPLOMAS_LEI_SECA_RAW: DiplomaLegal[] = [
       },
       {
         id: 'ctb-art270-271-medidas',
-        numero: 'Arts. 270 e 271, § 9º-A',
+        numero: 'Arts. 270 e 271, §§ 9º a 9º-B',
         epigrafe: 'Retenção vs. Remoção de Veículos e Regra do Guincho',
         texto:
-          'Art. 270, § 1º Quando a irregularidade puder ser sanada no local da infração, o veículo será liberado tão logo seja regularizada a situação. § 2º Não sendo possível sanar a falha no local da infração, o veículo, desde que ofereça condições de segurança para circulação, deverá ser liberado e entregue a condutor regularmente habilitado, mediante recolhimento do Certificado de Licenciamento Anual, contra apresentação de recibo, assinalando-se ao condutor prazo razoável, não superior a 30 (trinta) dias, para regularizar a situação. Art. 271, § 9º-A Quando não for possível sanar a irregularidade no local da infração, o veículo será removido ao depósito, mas se o condutor chegar antes do início da operação de remoção e puder retirar o veículo imediatamente, a remoção não será efetivada.',
+          'Art. 270, § 1º Quando a irregularidade puder ser sanada no local da infração, o veículo será liberado tão logo seja regularizada a situação. § 2º Não sendo possível sanar a falha no local da infração, o veículo, desde que ofereça condições de segurança para circulação, deverá ser liberado e entregue a condutor regularmente habilitado, mediante recolhimento do Certificado de Licenciamento Anual, contra apresentação de recibo, assinalando-se ao condutor prazo razoável, não superior a 30 (trinta) dias, para regularizar a situação. Art. 271, § 9º Não caberá remoção nos casos em que a irregularidade for sanada no local da infração. § 9º-A Quando não for possível sanar a irregularidade no local da infração, o veículo, desde que ofereça condições de segurança para circulação, será liberado e entregue a condutor regularmente habilitado, mediante recolhimento do Certificado de Licenciamento Anual, contra a apresentação de recibo, e prazo razoável, não superior a 15 (quinze) dias, será assinalado ao condutor para regularizar a situação. § 9º-B O disposto no § 9º-A deste artigo não se aplica às infrações previstas no inciso V do caput do art. 230 e no inciso VIII do caput do art. 231 deste Código.',
         grifos: [
           {
             trecho: 'não superior a 30 (trinta) dias',
             tipo: 'PRAZO',
-            nota: 'Prazo máximo na retenção com liberação sob recibo (art. 270, § 2º) — alterado pela Lei 14.229/2021.',
+            nota: 'Prazo máximo na RETENÇÃO (art. 270, § 2º, redação da Lei 14.071/2020). Não confunda com os 15 dias da REMOÇÃO (art. 271, § 9º-A, da Lei 14.229/2021).',
           },
           {
-            trecho: 'chegar antes do início da operação de remoção',
+            trecho: 'Não caberá remoção nos casos em que a irregularidade for sanada no local da infração',
             tipo: 'EXCECAO',
-            nota: 'Se o motorista chegar antes do guincho iniciar a remoção e sanar/retirar o veículo, NÃO se remove o carro (mantendo-se o AIT).',
+            nota: 'É o § 9º que resolve o caso do carro mal estacionado: o condutor chega e o retira, a irregularidade está sanada e não há remoção. O auto de infração continua valendo.',
           },
         ],
-        lacunas: ['sanada no local', 'condições de segurança', '30 (trinta) dias', 'antes do início da operação de remoção'],
+        lacunas: ['sanada no local', 'condições de segurança', '30 (trinta) dias', '15 (quinze) dias'],
         disciplinaId: 'legislacao-transito',
         topicoRelacionado: 'Medidas Administrativas (Arts. 269–271)',
         incidencia: 'ALTISSIMA',
