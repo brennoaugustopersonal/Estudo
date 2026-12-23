@@ -245,7 +245,7 @@
   "ultima": "LC 219/2025"
  },
  "ldb": {
-  "artigos": 120,
+  "artigos": 121,
   "mudancas": 7,
   "ultima": "Lei 15.468/2026"
  },
@@ -419,7 +419,7 @@
   "ultima": "Lei 15.415/2026"
  },
  "clt": {
-  "artigos": 1025,
+  "artigos": 1027,
   "mudancas": 4,
   "ultima": "Lei 15.377/2026"
  },
@@ -614,5 +614,44 @@
   "artigos": 89,
   "mudancas": 1,
   "ultima": "Lei 18.442/2026"
+ },
+ "estatuto-militares-go": {
+  "artigos": 140,
+  "mudancas": 1,
+  "ultima": "Lei 24.402/2026"
+ },
+ "estatuto-militares-ce": {
+  "artigos": 238,
+  "mudancas": 2,
+  "ultima": "Lei 19.720/2026"
+ },
+ "estatuto-militares-pr": {
+  "artigos": 321,
+  "mudancas": 0,
+  "ultima": "Lei 21.110/2022"
+ },
+ "estatuto-militares-al": {
+  "artigos": 136,
+  "mudancas": 0,
+  "ultima": "Lei 9.381/2024"
+ },
+ "estatuto-militares-es": {
+  "artigos": 146,
+  "mudancas": 0,
+  "ultima": "LC 845/2016"
+ },
+ "lei-organica-imperatriz": {
+  "artigos": 193,
+  "mudancas": 0,
+  "ultima": "ELO 21/2006"
+ },
+ "estatuto-servidor-imperatriz": {
+  "artigos": 229,
+  "mudancas": 0
+ },
+ "posturas-imperatriz": {
+  "artigos": 117,
+  "mudancas": 0,
+  "ultima": "Lei 1.110/2004"
  }
 }

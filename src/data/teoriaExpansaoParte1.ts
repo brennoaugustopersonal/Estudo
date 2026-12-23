@@ -291,7 +291,7 @@ export const TEORIA_EXPANSAO_PARTE_1: Record<string, TopicoTeoriaItem[]> = {
         'Interceptação Telefônica (Lei 9.296/96): somente por ORDEM JUDICIAL, em crimes punidos com RECLUSÃO (não detenção), se não houver outro meio de prova; prazo de 15 dias renovável por igual período',
       ],
       resumoDoutrinario:
-        'A legalidade da prova obtida na abordagem policial e no ingresso domiciliar é o tema mais cobrado em jurisprudência processual penal. Se o policial invade residência sem mandado baseando-se apenas em denúncia anônima não confirmada por diligências prévias, toda a droga/arma apreendida será declarada ilícita e o processo anulado. Da mesma forma, o juiz que conhece do conteúdo de prova declarada inadmissível não poderá proferir a sentença (Art. 157, § 5º CPP — Pacote Anticrime).',
+        'A legalidade da prova obtida na abordagem policial e no ingresso domiciliar é o tema mais cobrado em jurisprudência processual penal. Se o policial invade residência sem mandado baseando-se apenas em denúncia anônima não confirmada por diligências prévias, toda a droga/arma apreendida será declarada ilícita e o processo anulado. O art. 157, § 5º, do CPP impedia de sentenciar o juiz que conhecesse a prova inadmissível, mas o STF declarou essa regra inconstitucional (ADI 6.298): ele pode julgar, desde que não use a prova ilícita.',
       armadilhaBanca:
         'Afirmar que a autoridade policial (Delegado) pode autorizar interceptação telefônica em caso de urgência ou que a interceptação cabe para crimes punidos com detenção. ERRADO: exige reserva de jurisdição e crime punido com RECLUSÃO.',
       questoesRelacionadasIds: ['exp-pcma-cpp-01', 'exp-gmi-cpp-01'],

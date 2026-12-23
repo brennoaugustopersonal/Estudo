@@ -55,15 +55,15 @@ const LEI_DO_ARTIGO: Record<string, string> = {
   'ma-6513-hierarquia-agregacao': 'legislacao-estadual-ma',
   'to-2578-estatuto-pmto': 'estatuto-militares-to',
   'pi-3808-estatuto-pmpi': 'estatuto-militares-pi',
-  'ce-13407-cdm-pmce': 'estatuto-militares-ce',
+  'ce-13407-cdm-pmce': 'codigo-disciplinar-ce',
   'dc-art3-5': 'defesa-civil',
 };
 
 /** Seleção sem texto integral que nasce de um artigo de outra seleção. */
 const NOME_DA_SELECAO: Record<string, Pick<LeiDoAcervo, 'sigla' | 'nome' | 'norma' | 'resumo'>> = {
-  'estatuto-militares-ce': {
-    sigla: 'PM/CBM-CE', nome: 'Estatuto e Código Disciplinar dos Militares do Ceará', norma: 'Leis CE nº 13.729/2006 e 13.407/2003',
-    resumo: 'Pontos de prova do estatuto e do código disciplinar. O texto integral está no site da Assembleia Legislativa do Ceará.',
+  'codigo-disciplinar-ce': {
+    sigla: 'CDM-CE', nome: 'Código Disciplinar dos Militares do Ceará', norma: 'Lei CE nº 13.407/2003',
+    resumo: 'Pontos de prova do código disciplinar. O texto integral está no site da Assembleia Legislativa do Ceará. O Estatuto dos Militares (Lei nº 13.729/2006) está completo aqui na Lei Seca.',
   },
 };
 
@@ -73,6 +73,8 @@ export const ESTADO_DA_LEI: Record<string, UFBrasil> = {
   'estatuto-pc-to': 'TO', 'legislacao-estadual-to': 'TO', 'estatuto-militares-to': 'TO',
   'estatuto-militares-pi': 'PI', 'estatuto-pm-ba': 'BA', 'estatuto-militares-df': 'DF', 'estatuto-militares-ms': 'MS',
   'estatuto-militares-mg': 'MG', 'estatuto-militares-rr': 'RR', 'disciplina-pm-sp': 'SP', 'estatuto-militares-ce': 'CE',
+  'codigo-disciplinar-ce': 'CE', 'estatuto-militares-al': 'AL', 'estatuto-militares-go': 'GO', 'estatuto-militares-es': 'ES', 'estatuto-militares-pr': 'PR',
+  'lei-organica-imperatriz': 'MA', 'estatuto-servidor-imperatriz': 'MA', 'posturas-imperatriz': 'MA',
 };
 
 /** Os guias regionais só listam nomes de leis, sem texto para estudar: não entram na Lei Seca. */
@@ -89,6 +91,8 @@ export interface LeiDoAcervo {
   comentados: ArtigoLeiSeca[];
   resumo?: string;
   atualizacao?: string;
+  /** Limite do texto publicado: consolidação antiga, transcrição de imagem etc. */
+  aviso?: string;
 }
 
 const indice = INDICE as Record<string, IndiceLei>;

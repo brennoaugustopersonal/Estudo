@@ -27,7 +27,7 @@ export const BATERIAS_ESTATUTOS: BateriaDeAula[] = [
     ['A carreira de oficial da Polícia Militar do Espírito Santo é privativa de brasileiro nato.', 'C', 'É a regra do art. 5º, § 2º, da Lei nº 3.196/1978.'],
     ['Compete ao Comandante-Geral julgar, em última instância, os processos do Conselho de Justificação.', 'E', 'Esse julgamento cabe ao Tribunal de Justiça (art. 46). O Comandante-Geral julga o Conselho de Disciplina.'],
     ['O merecimento intelectual é um dos critérios de promoção previstos na lei capixaba.', 'C', 'Entrou no art. 58 com a Lei Complementar nº 321/2005.'],
-    ['A licença especial tem duração de seis meses para cada quinquênio de efetivo serviço.', 'E', 'A duração é de seis meses, mas o período é o decênio (art. 65).'],
+    ['A licença especial tem duração de seis meses para cada quinquênio de efetivo serviço.', 'E', 'São três meses para cada decênio (art. 65, na redação das Leis nº 3.841/1986 e Complementar nº 80/1996).'],
     ['É considerado ausente o policial militar que falta à sua organização por mais de vinte e quatro horas consecutivas sem comunicar o motivo.', 'C', 'Art. 80, I. Também é ausente quem se afasta sem licença por esse tempo.'],
     ['A demissão pode ser aplicada tanto a oficiais quanto a praças.', 'E', 'O art. 104 a reserva exclusivamente aos oficiais. A praça é licenciada ou excluída.'],
     ['A licença para tratar de interesse particular é concedida com prejuízo da remuneração e da contagem do tempo de serviço.', 'C', 'Exige mais de dez anos de efetivo serviço e depende do Comandante-Geral.'],
@@ -167,8 +167,8 @@ export const BATERIAS_ESTATUTOS: BateriaDeAula[] = [
     { comando: 'A praça piauiense, segundo o estatuto, adquire estabilidade com:', certa: 'dez anos ou mais de efetivo serviço.', erradas: [['dois anos.', 'Não corresponde ao art. 49.'], ['três anos.', 'É o tempo de estatutos mais recentes, como o do Tocantins.'], ['cinco anos.', 'Não consta da lei piauiense.'], ['quinze anos.', 'É mais do que o art. 49 exige.']], comentario: 'É a regra do art. 49, III, a, da Lei nº 3.808/1981.' },
   ]),
   doEstado('ce', ['Lei CE nº 13.729/2006 (Assembleia Legislativa do Ceará)', 'https://belt.al.ce.gov.br/index.php/legislacao-do-ceara/organizacao-tematica/trabalho-administracao-e-servico-publico/item/4482-lei-n-13-729-de-11-01-06-do-13-01-06'], [
-    ['No Ceará, o oficial tem estabilidade desde a investidura.', 'C', 'O art. 52, II, reserva os mais de três anos de serviço à praça.'],
-    ['A idade máxima para ingresso é verificada na data de inscrição no concurso.', 'C', 'É a regra da Lei nº 16.010/2016: menos de 30 anos para praça e oficial combatente.'],
+    ['No Ceará, o oficial aprovado no estágio supervisionado tem estabilidade desde a promoção ao posto de 2º Tenente.', 'C', 'É o art. 52, II, na redação da Lei nº 17.478/2021. Os três anos de efetivo serviço valem para a praça.'],
+    ['A idade máxima para ingresso é verificada na data de inscrição no concurso.', 'C', 'Art. 10, II, na redação da Lei nº 17.478/2021. A idade mínima de 18 anos é que se verifica no ingresso.'],
     ['A reversão só se aplica ao militar agregado.', 'E', 'O art. 174 inclui o inativo que volta ao serviço temporário, por ato do Governador.'],
     ['A licença à gestante é de 120 dias, prorrogáveis por mais 60.', 'C', 'Art. 62, § 1º, I, na redação da Lei Complementar nº 159/2016.'],
     ['O militar da ativa que toma posse em cargo civil permanente é agregado até a aposentadoria.', 'E', 'O art. 199 prevê demissão ex officio e reserva sem remuneração.'],
@@ -177,6 +177,6 @@ export const BATERIAS_ESTATUTOS: BateriaDeAula[] = [
   ], [
     { comando: 'Em igualdade de posto, o primeiro critério para definir a antiguidade é:', certa: 'a data da última promoção.', erradas: [['a maior idade.', 'É o último critério do art. 31, § 1º.'], ['a data de admissão.', 'Vem depois da classificação no curso.'], ['a classificação no curso de formação.', 'É o terceiro critério.'], ['o tempo de permanência na unidade atual.', 'Não é critério legal de antiguidade.']], comentario: 'A ordem é: última promoção, graus anteriores, curso, admissão e idade.' },
     { comando: 'A demissão e a expulsão por motivo disciplinar, no Ceará, são reguladas pelo:', certa: 'Código Disciplinar da PM e do CBM.', erradas: [['Código Penal Militar.', 'Trata de crimes, e não de sanção administrativa.'], ['regimento interno da Assembleia.', 'Não tem relação com a disciplina militar.'], ['Estatuto dos Servidores Civis.', 'Não se aplica aos militares estaduais.'], ['Código de Processo Penal.', 'Regula o processo penal comum.']], comentario: 'O art. 200 remete ao Código Disciplinar, a Lei nº 13.407/2003.' },
-    { comando: 'A licença-paternidade no estatuto cearense é de:', certa: 'dez dias.', erradas: [['cinco dias.', 'É o prazo transitório da Constituição, menor que o da lei estadual.'], ['oito dias.', 'É o prazo de núpcias e de luto.'], ['vinte dias.', 'Não consta do art. 62.'], ['trinta dias.', 'Supera o prazo da lei.']], comentario: 'Começa na data do nascimento do filho (art. 62, § 3º).' },
+    { comando: 'A licença-paternidade no estatuto cearense é de:', certa: 'vinte dias.', erradas: [['cinco dias.', 'É menor que o prazo da lei estadual.'], ['oito dias.', 'É o prazo de núpcias e de luto.'], ['dez dias.', 'Era o prazo antes da Lei nº 18.975/2024.'], ['trinta dias.', 'Supera o prazo da lei.']], comentario: 'Art. 62, § 1º, II, na redação da Lei nº 18.975/2024. Começa na data do nascimento do filho (§ 3º).' },
   ]),
 ];

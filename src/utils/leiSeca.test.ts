@@ -102,10 +102,29 @@ test('leis estaduais e municipais mostram a redação em vigor', () => {
   assert.match(corpo('estatuto-militares-to', '11'), /de 32 anos/);
   assert.doesNotMatch(corpo('estatuto-militares-to', '11'), /de 30 anos/);
   assert.match(corpo('estatuto-militares-df', '11'), /\S/);
-  for (const id of ['estatuto-militares-to', 'estatuto-militares-pi', 'estatuto-pm-ba', 'estatuto-militares-df', 'estatuto-militares-ms', 'estatuto-militares-mg', 'estatuto-militares-rr', 'disciplina-pm-sp', 'guarda-imperatriz']) {
+  for (const id of ['estatuto-militares-to', 'estatuto-militares-pi', 'estatuto-pm-ba', 'estatuto-militares-df', 'estatuto-militares-ms', 'estatuto-militares-mg', 'estatuto-militares-rr', 'disciplina-pm-sp', 'guarda-imperatriz',
+    'estatuto-militares-al', 'estatuto-militares-go', 'estatuto-militares-es', 'estatuto-militares-pr', 'estatuto-militares-ce', 'lei-organica-imperatriz', 'estatuto-servidor-imperatriz', 'posturas-imperatriz']) {
     const numeros = textos.get(id)!.blocos.filter(ehArtigo).map((a) => parseInt(a.n, 10));
     const faltam = Array.from({ length: Math.max(...numeros) }, (_, i) => i + 1).filter((n) => !numeros.includes(n));
     assert.deepEqual(faltam, [], id);
+  }
+});
+
+test('o que o STF derrubou, ou a lei mudou, aparece no texto', () => {
+  const notas = (id: string, n: string) => artigo(id, n).p.map(notaDe).join(' | ');
+  assert.match(notas('desarmamento', '21'), /Inconstitucional, segundo o STF \(ADI 3\.112\)/);
+  assert.match(notas('cpp', '157'), /Inconstitucional, segundo o STF/);
+  assert.match(corpo('estatuto-militares-to', '92'), /ADI 6\.600/);
+  assert.match(corpo('estatuto-militares-to', '94'), /Artigo declarado inconstitucional: ADI 6\.600/);
+  assert.doesNotMatch(corpo('estatuto-militares-pi', '91'), /^[\s.]+$/m);
+  assert.match(corpo('lei-organica-imperatriz', '15'), /reelei/);
+  assert.match(corpo('estatuto-militares-ce', '30'), /Segundo-Tenente/);
+  assert.match(corpo('estatuto-militares-ce', '62'), /20 \(vinte\) dias|vinte dias/);
+  assert.match(corpo('estatuto-militares-ce', '182'), /redação anterior/);
+  for (const lei of CATALOGO_LEIS) {
+    for (const b of textos.get(lei.id)!.blocos.filter(ehArtigo)) {
+      assert.doesNotMatch(b.p.map(textoDe).join('\n'), /^[\s.…]*$/m, `${lei.id} ${b.n}`);
+    }
   }
 });
 

@@ -9,6 +9,8 @@ export interface LeiCatalogo {
   norma: string;
   /** Caminho em https://www2.camara.leg.br/legin/fed/ ou endereço completo da fonte oficial. */
   fonte: string;
+  /** O que o aluno precisa saber sobre a data ou a origem do texto. */
+  aviso?: string;
 }
 
 const PLANALTO = 'https://www.planalto.gov.br/ccivil_03/';
@@ -146,6 +148,14 @@ export const CATALOGO_LEIS: LeiCatalogo[] = [
   { id: 'estatuto-militares-mg', sigla: 'PM/CBM-MG', nome: 'Estatuto dos Militares de Minas Gerais', norma: 'Lei MG nº 5.301/1969', fonte: 'https://www.almg.gov.br/legislacao-mineira/texto/LEI/5301/1969/' },
   { id: 'estatuto-militares-rr', sigla: 'PM/CBM-RR', nome: 'Estatuto dos Militares de Roraima', norma: 'Lei Complementar RR nº 194/2012', fonte: 'https://atos.tjrr.jus.br/files/compilado112538202605206a0dd272794c8.pdf' },
   { id: 'disciplina-pm-sp', sigla: 'RDPM-SP', nome: 'Regulamento Disciplinar da PM de São Paulo', norma: 'Lei Complementar SP nº 893/2001', fonte: 'https://www.al.sp.gov.br/repositorio/legislacao/lei.complementar/2001/compilacao-lei.complementar-893-09.03.2001.html' },
+  { id: 'estatuto-militares-go', sigla: 'PM-GO', nome: 'Estatuto dos Policiais Militares de Goiás', norma: 'Lei GO nº 8.033/1975', fonte: 'https://legisla.casacivil.go.gov.br/pesquisa_legislacao/88165' },
+  { id: 'estatuto-militares-ce', sigla: 'PM/CBM-CE', nome: 'Estatuto dos Militares do Ceará', norma: 'Lei CE nº 13.729/2006', fonte: 'https://www2.al.ce.gov.br/legislativo/legislacao5/leis2006/13729.htm', aviso: 'O quadro de hierarquia do art. 30 aparece resumido, e as fichas de promoção (anexos) estão só na página oficial.' },
+  { id: 'estatuto-militares-pr', sigla: 'PM-PR', nome: 'Código da Polícia Militar do Paraná', norma: 'Lei PR nº 1.943/1954', fonte: 'https://www.legislacao.pr.gov.br/legislacao/pesquisarAto.do?action=exibir&codAto=14555&indice=1&totalRegistros=1', aviso: 'O próprio portal do Paraná marca esta lei como desatualizada. Vários pontos (ingresso, promoções, inatividade) hoje seguem leis posteriores: confira sempre a que o edital citar.' },
+  { id: 'estatuto-militares-al', sigla: 'PM-AL', nome: 'Estatuto dos Policiais Militares de Alagoas', norma: 'Lei AL nº 5.346/1992', fonte: 'https://sapl.al.al.leg.br/media/sapl/public/normajuridica/1992/845/845_texto_integral.pdf', aviso: 'A consolidação oficial vai até 2014. O app acrescentou as mudanças das Leis nº 7.930/2017, 8.409/2021 e 9.381/2024, a partir do texto oficial de cada uma.' },
+  { id: 'estatuto-militares-es', sigla: 'PM-ES', nome: 'Estatuto dos Policiais Militares do Espírito Santo', norma: 'Lei ES nº 3.196/1978', fonte: 'https://sesp.es.gov.br/Media/Gest%C3%A3o%20estrat%C3%A9gica/Lei%20Estadual%20n%C2%B0%203.196-1978.pdf', aviso: 'Texto compilado pela Secretaria da Segurança em 2017. Mudanças posteriores não estão aqui: confira a lei que o edital citar.' },
+  { id: 'lei-organica-imperatriz', sigla: 'LOM', nome: 'Lei Orgânica de Imperatriz', norma: 'Lei Orgânica do Município de Imperatriz/1990', fonte: 'https://novo.imperatriz.ma.gov.br/media/site/download/legislacao/lei_organica_municipal.pdf', aviso: 'O arquivo oficial traz o texto de 1990 e, no fim, as emendas até 2006. O app encaixou cada emenda no artigo que ela mudou. Emendas posteriores não estão no arquivo, e as disposições transitórias, com prazos já vencidos, ficaram de fora.' },
+  { id: 'estatuto-servidor-imperatriz', sigla: 'Servidor-ITZ', nome: 'Estatuto do Servidor Público de Imperatriz', norma: 'Lei Municipal nº 1.593/2015', fonte: 'https://novo.imperatriz.ma.gov.br/media/site/download/legislacao/Lei_Ordin%C3%A1ria_Municipal_n_1593_-_Estatuto_do_Servidor_P%C3%BAblico_Municipal.pdf', aviso: 'A Prefeitura só publica esta lei em imagem. O texto foi transcrito e revisado; em caso de dúvida, vale o documento oficial. Mudanças posteriores à publicação não estão aqui.' },
+  { id: 'posturas-imperatriz', sigla: 'Posturas-ITZ', nome: 'Código de Posturas de Imperatriz', norma: 'Lei Municipal nº 850/1997', fonte: 'https://novo.imperatriz.ma.gov.br/media/site/download/legislacao/02_lei_00850_97_codposturaalteracoes.pdf', aviso: 'A Prefeitura só publica esta lei em imagem. O texto foi transcrito e revisado; em caso de dúvida, vale o documento oficial. O art. 94 tem anotação de mudança pela Lei nº 1.110/2004, cujo texto não localizamos.' },
 ];
 
 export const enderecoDaLei = (fonte: string) => (fonte.startsWith('https://') ? fonte : `https://www2.camara.leg.br/legin/fed/${fonte}`);
