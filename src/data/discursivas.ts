@@ -1,4 +1,5 @@
 import { CASOS_DISCURSIVOS_EXPANSAO } from './discursivasExpansao';
+import { DISCURSIVAS_AMBIENTAL_SOCIAL } from './discursivasAmbientalSocial';
 import { DISCURSIVAS_CONTROLE } from './discursivasControle';
 import { DISCURSIVAS_MARANHAO } from './discursivasMaranhao';
 import { CASOS_DISCURSIVOS_MILITARES } from './discursivasMilitares';
@@ -415,6 +416,7 @@ export const CASOS_DISCURSIVOS: ProvaDiscursivaCaso[] = completarDiscursivasNaci
   ...TEMAS_MILITARES,
   ...DISCURSIVAS_MARANHAO,
   ...DISCURSIVAS_CONTROLE,
+  ...DISCURSIVAS_AMBIENTAL_SOCIAL,
 ]);
 
 

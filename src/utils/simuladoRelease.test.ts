@@ -299,15 +299,20 @@ test('o Raio-X não sugere recuperação nem elogia uma entrega em branco', () =
 test('simulado do edital traz provas oficiais antes do treino e varia os tópicos em todas as carreiras', () => {
   const questoes = [...BANCO_PROVAS.questoes, ...QUESTOES_DATA];
   let oficiais = 0;
+  let evitaveis = 0;
   for (const concurso of CONCURSOS_DATA) {
     const simulado = montarSimuladoAdaptativo({ concurso, questoes, tentativas: [], totalDesejado: 40, multibancas: true });
     assert.equal(simulado.aviso, null, concurso.id);
+    // Vários cargos têm tópicos sem prova anterior. A regra vale onde existe questão oficial do tópico.
+    const cabeNaProva = criarFiltroPerfilProva(concurso, true, true);
+    const comOficial = new Set(questoes.filter(q => q.tipo === 'REAL' && cabeNaProva(q)).map(q => q.topicoId));
     oficiais += simulado.questoes.filter(q => q.tipo === 'REAL').length;
+    evitaveis += simulado.questoes.filter(q => q.tipo !== 'REAL' && comOficial.has(q.topicoId)).length;
     assert.ok(new Set(simulado.questoes.map(q => q.topicoId)).size >= 15, `${concurso.id}: tópicos repetidos`);
     const gabaritos = Object.values(Object.groupBy(simulado.questoes, q => q.gabaritoOficial)).map(g => g!.length);
     assert.ok(Math.max(...gabaritos) <= 40 * (gabaritos.length === 2 ? 0.75 : 0.5), `${concurso.id}: gabarito viciado`);
   }
-  assert.ok(oficiais / (40 * CONCURSOS_DATA.length) >= 0.8, `${oficiais} oficiais`);
+  assert.ok(evitaveis / oficiais <= 0.05, `${evitaveis} de treino em tópico que tem prova oficial, para ${oficiais} oficiais`);
 });
 
 test('simulado do edital segue a ordem das disciplinas e mantém juntas as questões do mesmo texto', () => {

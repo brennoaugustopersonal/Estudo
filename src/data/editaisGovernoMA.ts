@@ -1,4 +1,5 @@
 import type { Concurso } from '../types';
+import { CARGOS_AMBIENTAL_SOCIAL } from './cargosAmbientalSocial';
 import { CARGOS_CONTROLE_GESTAO } from './cargosControleGestao';
 import { CARGOS_SEDUC } from './cargosSeduc';
 import { montarConcurso, type Identidade } from './carreirasMilitares';
@@ -126,7 +127,7 @@ const CARGOS: Cargo[] = [
       'administracao-geral|Auditoria Governamental e Controle Interno|7|2|aud-gov aud-ci',
       'dir-tributario|Administração Financeira e Orçamentária|7|2|fin-orc fin-4320 fin-lrf fin-sis fin-eco',
       'contabilidade-pf|Contabilidade Geral|5|2|cont-eq cont-fatos cont-escr cont-bp cont-dfc',
-      'contabilidade-publica|Contabilidade Aplicada ao Setor Público|4|2|cont-pub',
+      'contabilidade-publica|Contabilidade Aplicada ao Setor Público|4|2|cont-pub cont-nbc cont-dcasp',
       'dir-administrativo|Direito Administrativo|5|2|adm-atos adm-org adm-pod adm-ag adm-improb adm-lic adm-resp adm-corrup',
       'politicas-publicas|Avaliação de Políticas Públicas|2|2|pol-pub',
     ],
@@ -158,4 +159,4 @@ function montarCargo(c: Cargo): Concurso {
   return montarConcurso(c.id, identidade, ref, c.prefixo);
 }
 
-export const CARREIRAS_GOVERNO_MA_DATA: Concurso[] = [...CARGOS, ...CARGOS_SEDUC, ...CARGOS_CONTROLE_GESTAO].map(montarCargo);
+export const CARREIRAS_GOVERNO_MA_DATA: Concurso[] = [...CARGOS, ...CARGOS_SEDUC, ...CARGOS_CONTROLE_GESTAO, ...CARGOS_AMBIENTAL_SOCIAL].map(montarCargo);

@@ -1,7 +1,23 @@
 {
  "Nordeste": {
-  "total": 88,
+  "total": 129,
   "carreiras": [
+   {
+    "id": "ma-aged-tecnico",
+    "sigla": "AGED-MA Técnico",
+    "cargo": "Técnico de Fiscalização Agropecuária",
+    "banca": "FCC",
+    "uf": "MA",
+    "materias": 7
+   },
+   {
+    "id": "ma-aged-veterinario",
+    "sigla": "AGED-MA Veterinário",
+    "cargo": "Fiscal Estadual Agropecuário: Médico Veterinário",
+    "banca": "FCC",
+    "uf": "MA",
+    "materias": 6
+   },
    {
     "id": "cbmba-soldado",
     "sigla": "CBMBA",
@@ -57,22 +73,6 @@
     "banca": "FSADU (banca de 2019)",
     "uf": "MA",
     "materias": 6
-   },
-   {
-    "id": "ma-detran-analista",
-    "sigla": "Detran-MA Analista",
-    "cargo": "Analista de Trânsito",
-    "banca": "FCC",
-    "uf": "MA",
-    "materias": 8
-   },
-   {
-    "id": "ma-detran-assistente",
-    "sigla": "Detran-MA Assistente",
-    "cargo": "Assistente de Trânsito",
-    "banca": "FCC",
-    "uf": "MA",
-    "materias": 8
    }
   ]
  },

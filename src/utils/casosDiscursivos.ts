@@ -14,6 +14,8 @@ function familias(concurso: Concurso): string[] {
     if (/detran/i.test(subcategoria)) return [categoria, 'ADMINISTRATIVO', 'Trânsito'];
     // Os auditores da STC fazem estudos de caso no lugar da redação.
     if (subcategoria === 'STC') return ['STC', 'ADMINISTRATIVO'];
+    if (['SEMA', 'AGED', 'FASE'].includes(subcategoria)) return [categoria, subcategoria];
+    if (/-(seguranca|enfermagem)-trabalho$/.test(concurso.id)) return [categoria, 'SST'];
     return subcategoria === 'IPREV' ? [categoria, 'PREVIDENCIA', 'ADMINISTRATIVO'] : [categoria, 'ADMINISTRATIVO'];
   }
   if (categoria === 'IMPERATRIZ') return subcategoria === 'Semed' ? ['SEMED', categoria] : [categoria, 'ADMINISTRATIVO'];

@@ -14,8 +14,8 @@ import { topicosDaAula } from '../utils/indiceTeoria';
 import { enriquecerTopicoTeoria } from '../utils/teoriaEnrichment';
 import { sanitizarUrlExterna } from '../utils/urlSecurity';
 
-test('CONCURSOS_DATA tem 189 carreiras nacionais incluindo 27 UFs, FFAA, PRF, PF, PM, CBM, CFO e PP', () => {
-  assert.equal(CONCURSOS_DATA.length, 189, `Esperado 189 carreiras, encontrado ${CONCURSOS_DATA.length}`);
+test('CONCURSOS_DATA tem 230 carreiras nacionais incluindo 27 UFs, FFAA, PRF, PF, PM, CBM, CFO e PP', () => {
+  assert.equal(CONCURSOS_DATA.length, 230, `Esperado 230 carreiras, encontrado ${CONCURSOS_DATA.length}`);
   const pcto = CONCURSOS_DATA.find((c) => c.id === 'pcto-investigador');
   assert.ok(pcto, 'Carreira pcto-investigador ausente');
   assert.equal(pcto.regrasPontuacao.totalQuestoes, 80);

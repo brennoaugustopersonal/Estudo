@@ -120,8 +120,9 @@ function construirBancoFlashcards(): FlashcardEstudo[] {
       enr.pegadinhasComparadas.slice(0, 2).forEach((p, i) => {
         if (!p.certo || !p.pegadinha) return;
         const cartao = cartaoDePegadinha(p.certo, p.pegadinha);
-        // Sem alternar, a resposta de "Certo ou errado?" seria quase sempre "Certo".
-        const conteudo = i % 2 && cartao.verso === 'Certo.' ? cartaoDoErroComum(p.certo, p.pegadinha) : cartao;
+        // Com "Certo" em quase todas, o aluno acertaria no chute: parte dos cartões pergunta o erro comum.
+        // O tamanho do ID decide, para o cartão não mudar quando entram aulas novas.
+        const conteudo = (i % 2 || topico.id.length % 3 === 0) && cartao.verso === 'Certo.' ? cartaoDoErroComum(p.certo, p.pegadinha) : cartao;
         adicionar({ ...base, id: `fc-pg-${topico.id}-${i}`, categoria: 'PEGADINHA', ...conteudo });
       });
       enr.mnemonicos.slice(0, 2).forEach((m, i) => {

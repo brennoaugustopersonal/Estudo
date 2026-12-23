@@ -147,7 +147,7 @@ function lerPlanalto(corpo: string) {
       .replace(/^(§ ?\d+)(?= [A-ZÀ-Ú])/, '$1º')
       .replace(/^Artigo (?=\d)/, 'Art. ')
       // "Art. 11 - A receita": o traço separa o texto, não é o artigo 11-A.
-      .replace(/^(Art\. ?\d+[º°]?) - (?=[A-ZÀ-Ú])/, '$1. ')
+      .replace(/^Art\.{0,2} ?(\d+[º°]?) - (?=[A-ZÀ-Ú])/, 'Art. $1. ')
       .replace(/\s+/g, ' ')
       .trim();
     // Só a anotação: o dispositivo revogado já saiu com o texto riscado.
@@ -167,7 +167,9 @@ function lerPlanalto(corpo: string) {
 }
 
 export function converterLei(id: string, html: string): { lei: LeiIntegral; sobras: string[] } {
-  const corpo = html.replace(/<(script|style|head)[\s\S]*?<\/\1>/gi, '');
+  let corpo = html.replace(/<(script|style|head)[\s\S]*?<\/\1>/gi, '');
+  // Os dois artigos do decreto-lei que aprova a CLT vêm antes dela e recomeçam a numeração.
+  if (id === 'clt') corpo = corpo.slice(corpo.search(/T[ÍI]TULO\s+I\b/));
   const doPlanalto = !!CATALOGO_LEIS.find((l) => l.id === id)?.fonte.startsWith('https://');
   const paragrafos = doPlanalto ? lerPlanalto(corpo) : /class="textoNorma"/.test(corpo) ? lerPublicacaoOriginal(corpo) : lerConsolidada(corpo);
 
@@ -183,6 +185,8 @@ export function converterLei(id: string, html: string): { lei: LeiIntegral; sobr
   for (const [posicao, { centro, texto: lido }] of paragrafos.entries()) {
     const bruto = lido
       .replace(/^(Art\. )l(?=\d)/, '$11')
+      .replace(/^Art(?:\.\.)? ?(?=\d)/, 'Art. ')
+      .replace(/^(Art\. \d+)([A-Z])(?=\.)/, '$1-$2')
       // Nota sem o parêntese final na página de origem.
       .replace(/ \((?:Parágrafo|Inciso|Artigo|Alínea|Dispositivo)[^()]*(?:acrescid|redação dada)[^()]*$/, '$&)');
     if (!bruto || /^[*_\-–\s.]+$/.test(bruto)) continue;
@@ -194,7 +198,7 @@ export function converterLei(id: string, html: string): { lei: LeiIntegral; sobr
 
     const notas = bruto.match(NOTA) ?? [];
     const nota = notas.length ? resumirNota(notas) : undefined;
-    let texto = bruto.replace(NOTA, '').replace(/\s+/g, ' ').replace(/ ([,;.:])(?=\s|$)/g, '$1').trim();
+    let texto = bruto.replace(NOTA, '').replace(/\s+/g, ' ').replace(/ ([,;.:])(?=\s|$)/g, '$1').replace(/,,+/g, ',').trim().replace(/^\.$/, '');
     for (const m of texto.matchAll(/\([^()]*(?:redação dada|acrescid|revogad)[^()]*\)/gi)) sobras.push(m[0]);
 
     if (TITULO.test(texto) && texto.length < 200 && !ARTIGO.test(texto)) {
@@ -213,16 +217,20 @@ export function converterLei(id: string, html: string): { lei: LeiIntegral; sobr
     if (art) {
       principal = art[1].includes(' ') ? Number(art[1].split(' ')[2]) : inicial;
       const numero = `${art[1].replace(/\.$|[ºo°]/g, '')}${Number(art[1].replace(/[^\d ]/g, '')) < 10 ? 'º' : ''}${art[3]?.replace(/\s/g, '') ?? ''}`;
-      const conteudo = texto.slice(art[0].length).replace(/^\.$/, '').trim() || (notas.length ? situacaoSemTexto(notas) : '');
+      const conteudo = texto.slice(art[0].length).replace(/^\.$/, '').replace(/^\s*\)\s*/, '').trim() || (notas.length ? situacaoSemTexto(notas) : '');
       artigo = { n: numero, p: [nota ? [conteudo, nota] : conteudo] };
       if (rubrica) artigo.r = typeof rubrica === 'string' ? rubrica : rubrica[0];
       rubrica = undefined;
       tituloAberto = false;
+      // Artigo vetado que outra lei reescreveu com o mesmo número: fica o texto em vigor.
+      const vetado = blocos.findIndex((b) => 'n' in b && b.n === numero && b.p.length === 1 && b.p[0] === '(VETADO).');
+      if (vetado >= 0) blocos.splice(vetado, 1);
       blocos.push(artigo);
       continue;
     }
     if (!texto && nota) texto = nota.startsWith('Revogad') ? '(Revogado)' : '';
-    if (!texto) continue;
+    // Numeral solto, resto de inciso riscado na página de origem.
+    if (!texto || (!notas.length && /^[IVXLC]+ ?[-–]?$/.test(texto))) continue;
     const ultimo = blocos.at(-1);
     if (tituloAberto && ultimo && 't' in ultimo && !DISPOSITIVO.test(texto)) {
       // O nome do título vem na linha seguinte ao número.
@@ -279,7 +287,7 @@ export function converterLei(id: string, html: string): { lei: LeiIntegral; sobr
       const anterior = Math.max(...blocos.slice(0, i).map(numero));
       if (!atual || atual <= anterior + 1) continue;
       for (let n = atual - 1; n > anterior; n--) {
-        if (!new RegExp(`Art\\.\\s*${n}(?!\\d)`).test(limpar(corpo))) throw new Error(`${id}: o art. ${n} sumiu na leitura`);
+        if (!new RegExp(`Art(?:\\.|igo)?\\s*${n}(?!\\d)`).test(limpar(corpo))) throw new Error(`${id}: o art. ${n} sumiu na leitura`);
         blocos.splice(i, 0, { n: `${n}${n < 10 ? 'º' : ''}`, p: ['(Revogado)'] });
       }
     }

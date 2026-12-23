@@ -290,5 +290,151 @@
   "artigos": 41,
   "mudancas": 0,
   "ultima": "Lei 13.464/2017"
+ },
+ "sinase": {
+  "artigos": 90,
+  "mudancas": 0
+ },
+ "prevencao-tortura": {
+  "artigos": 15,
+  "mudancas": 0
+ },
+ "politica-meio-ambiente": {
+  "artigos": 39,
+  "mudancas": 2,
+  "ultima": "Lei 15.512/2026"
+ },
+ "recursos-hidricos": {
+  "artigos": 57,
+  "mudancas": 2,
+  "ultima": "Lei 15.269/2025"
+ },
+ "residuos-solidos": {
+  "artigos": 57,
+  "mudancas": 1,
+  "ultima": "Lei 15.088/2025"
+ },
+ "licenciamento-ambiental": {
+  "artigos": 67,
+  "mudancas": 6,
+  "ultima": "Lei 15.300/2025"
+ },
+ "barragens": {
+  "artigos": 32,
+  "mudancas": 2,
+  "ultima": "Lei 15.355/2026"
+ },
+ "saneamento": {
+  "artigos": 83,
+  "mudancas": 1,
+  "ultima": "Lei 15.112/2025"
+ },
+ "mudanca-clima": {
+  "artigos": 13,
+  "mudancas": 1,
+  "ultima": "Lei 15.512/2026"
+ },
+ "gerenciamento-costeiro": {
+  "artigos": 13,
+  "mudancas": 0,
+  "ultima": "Lei 14.714/2023"
+ },
+ "pesca": {
+  "artigos": 38,
+  "mudancas": 0
+ },
+ "defesa-civil": {
+  "artigos": 38,
+  "mudancas": 1,
+  "ultima": "Lei 15.367/2026"
+ },
+ "politica-agricola": {
+  "artigos": 117,
+  "mudancas": 9,
+  "ultima": "Lei 15.526/2026"
+ },
+ "agricultura-familiar": {
+  "artigos": 7,
+  "mudancas": 0,
+  "ultima": "Lei 14.828/2024"
+ },
+ "agrotoxicos": {
+  "artigos": 66,
+  "mudancas": 0,
+  "ultima": "Lei 15.070/2024"
+ },
+ "bioinsumos": {
+  "artigos": 44,
+  "mudancas": 0
+ },
+ "sementes": {
+  "artigos": 52,
+  "mudancas": 0
+ },
+ "autocontrole-agropecuario": {
+  "artigos": 51,
+  "mudancas": 0
+ },
+ "atividades-farmaceuticas": {
+  "artigos": 18,
+  "mudancas": 0
+ },
+ "comercio-medicamentos": {
+  "artigos": 61,
+  "mudancas": 1,
+  "ultima": "Lei 15.357/2026"
+ },
+ "saude-mental": {
+  "artigos": 13,
+  "mudancas": 0
+ },
+ "prevencao-suicidio": {
+  "artigos": 11,
+  "mudancas": 2,
+  "ultima": "Lei 15.232/2025"
+ },
+ "seguranca-alimentar": {
+  "artigos": 13,
+  "mudancas": 2,
+  "ultima": "Lei 15.451/2026"
+ },
+ "assistencia-social": {
+  "artigos": 69,
+  "mudancas": 2,
+  "ultima": "Lei 15.157/2025"
+ },
+ "esporte": {
+  "artigos": 220,
+  "mudancas": 3,
+  "ultima": "Lei 15.522/2026"
+ },
+ "previdencia": {
+  "artigos": 180,
+  "mudancas": 11,
+  "ultima": "Lei 15.415/2026"
+ },
+ "clt": {
+  "artigos": 1025,
+  "mudancas": 4,
+  "ultima": "Lei 15.377/2026"
+ },
+ "cpc": {
+  "artigos": 1074,
+  "mudancas": 10,
+  "ultima": "Lei 15.484/2026"
+ },
+ "juizados-fazenda": {
+  "artigos": 28,
+  "mudancas": 0
+ },
+ "regularizacao-fundiaria": {
+  "artigos": 111,
+  "mudancas": 0,
+  "ultima": "Lei 14.757/2023"
+ },
+ "parcelamento-solo": {
+  "artigos": 66,
+  "mudancas": 0,
+  "ultima": "Lei 14.711/2023"
  }
 }

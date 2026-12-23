@@ -30,12 +30,12 @@ const BANCAS_CANONICAS = new Set([
   'SELECON',
 ]);
 
-test('banco de treino supera 4.500 questões distintas, sem repetir ID nem pergunta com a mesma resposta, cobrindo bancas nacionais, 189 carreiras e 30 disciplinas', () => {
+test('banco de treino supera 4.500 questões distintas, sem repetir ID nem pergunta com a mesma resposta, cobrindo bancas nacionais, 230 carreiras e 30 disciplinas', () => {
   assert.ok(
     QUESTOES_DATA.length >= 4500,
     `Esperado >= 4.500 questões offline, encontrado ${QUESTOES_DATA.length}`
   );
-  assert.equal(CONCURSOS_DATA.length, 189, `Devem existir exatamente 189 carreiras configuradas, encontrado ${CONCURSOS_DATA.length}`);
+  assert.equal(CONCURSOS_DATA.length, 230, `Devem existir exatamente 230 carreiras configuradas, encontrado ${CONCURSOS_DATA.length}`);
 
   const idRuleRegex = /^[a-z0-9-]+$/;
   const idsCarreiras = new Set<string>();

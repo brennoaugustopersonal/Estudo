@@ -8,10 +8,10 @@ export const ACERVO = {
   questoesTreino: 8798,
   provasOficiais: 85,
   aulas: 621,
-  leisIntegrais: 60,
-  discursivas: 92,
+  leisIntegrais: 91,
+  discursivas: 106,
   flashcards: 3741,
-  carreiras: 189,
+  carreiras: 230,
 } as const;
 
 export const numero = (n: number) => n.toLocaleString('pt-BR');

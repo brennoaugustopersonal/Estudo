@@ -15,8 +15,8 @@ import { enriquecerTopicoTeoria } from './teoriaEnrichment';
 import { sanitizarEditalVerticalizadoImportado } from './urlSecurity';
 
 describe('Integridade do Edital Verticalizado, Links Profundos e Manual Teórico', () => {
-  it('mantém 189 carreiras nacionais e subitens verticalizados detalhados em cada uma', () => {
-    assert.equal(CONCURSOS_DATA.length, 189);
+  it('mantém 230 carreiras nacionais e subitens verticalizados detalhados em cada uma', () => {
+    assert.equal(CONCURSOS_DATA.length, 230);
 
     for (const concurso of CONCURSOS_DATA) {
       // Estas provas cobram só duas matérias.
@@ -40,7 +40,7 @@ describe('Integridade do Edital Verticalizado, Links Profundos e Manual Teórico
     }
   });
 
-  it('resolve links válidos para Teoria, Questões e Lei Seca em todos os tópicos dos 189 editais', () => {
+  it('resolve links válidos para Teoria, Questões e Lei Seca em todos os tópicos dos 230 editais', () => {
     const modulosIds = new Set(TEORIA_COMPLETA_DATA.map((m) => m.id));
     const topicosPorModulo = new Map(
       TEORIA_COMPLETA_DATA.map((m) => [m.id, new Set(m.topicos.map((t) => t.id))])
