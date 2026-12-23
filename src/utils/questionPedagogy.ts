@@ -78,11 +78,12 @@ const chaveTexto = (texto: string) =>
 
 function fundamentacaoOuGabarito(questao: Questao): string {
   if (questao.explicacao.trim()) return questao.explicacao;
+  const gabarito = questao.fonteNome?.includes('gabarito preliminar') ? 'preliminar' : 'definitivo';
   const correta = questao.alternativas?.find((a) => a.letra === questao.gabaritoOficial);
   if (questao.formato === 'CERTO_ERRADO') {
-    return `O gabarito definitivo da banca considera o item ${questao.gabaritoOficial === 'C' ? 'certo' : 'errado'}.`;
+    return `O gabarito ${gabarito} da banca considera o item ${questao.gabaritoOficial === 'C' ? 'certo' : 'errado'}.`;
   }
-  return `O gabarito definitivo da banca é a letra ${questao.gabaritoOficial}${correta ? `: “${correta.texto.replace(/[.;]$/, '')}”` : ''}.`;
+  return `O gabarito ${gabarito} da banca é a letra ${questao.gabaritoOficial}${correta ? `: “${correta.texto.replace(/[.;]$/, '')}”` : ''}.`;
 }
 
 /** Reúne o comentário da questão sem repetir campos vazios ou iguais. */

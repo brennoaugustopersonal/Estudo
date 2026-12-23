@@ -330,23 +330,4 @@ export const TEORIA_EXPANSAO_PROFUNDA_3: Record<string, TopicoTeoriaItem[]> = {
       questoesRelacionadasIds: [],
     },
   ],
-
-  'legislacao-municipal-imperatriz': [
-    {
-      id: 'itz-codigo-posturas-poder-policia-municipal',
-      titulo: 'Lei Orgânica de Imperatriz (Aprofundamento), Poder de Polícia Municipal & Código de Posturas',
-      subtitulo: 'Competências Municipais (Art. 30 CF), Alvarás, Processo Legislativo Local, Licenças e Remoção de Obstáculos Viários',
-      artigosOuFundamentos: [
-        'Art. 30 CF + Lei Orgânica de Imperatriz: Compete ao Município legislar sobre assuntos de interesse local, suplementar legislação federal/estadual, organizar transporte coletivo essencial e ordenar o solo urbano',
-        'Poder de Polícia Municipal (Atributos: Discricionariedade, Autoexecutoriedade e Coercibilidade): Fiscalização de posturas, uso de vias/logradouros, comércio ambulante, poluição sonora e segurança patrimonial municipal',
-        'Regime Jurídico Imperatriz (Lei 1.593/2015): Licenças (tratamento de saúde, gestante/adotante, paternidade, serviço militar, atividade política, capacitação, interesses particulares), férias, adicional noturno e 13º salário',
-        'Processo Legislativo Municipal: Iniciativa privativa do Prefeito para leis que criem cargos/funções, aumentem remuneração ou disponham sobre organização da Administração Municipal',
-      ],
-      resumoDoutrinario:
-        'A FSADU cobra em conjunto a Lei Orgânica do Município de Imperatriz e o Regime Jurídico Único (Lei Ordinária Municipal nº 1.593/2015). Fique atento à iniciativa reservada do Chefe do Poder Executivo: a Câmara Municipal de Imperatriz NÃO pode aprovar projeto de lei de iniciativa parlamentar criando cargos na Guarda Municipal ou na SETRAN nem elevando vencimentos (vício de iniciativa insanável, nem mesmo pela sanção do Prefeito!). Nas licenças da Lei 1.593/15, destaque a diferença entre licença para trato de interesses particulares (SEM remuneração, a critério da Administração, apenas para servidor estável) e licença para capacitação.',
-      armadilhaBanca:
-        'Afirmar que a sanção do Prefeito convalida vício formal de iniciativa parlamentar em lei que cria cargos públicos (STF pacificou que a sanção NÃO sana vício de iniciativa!) ou que servidor em estágio probatório tem direito à licença para interesses particulares.',
-      questoesRelacionadasIds: [],
-    },
-  ],
 };

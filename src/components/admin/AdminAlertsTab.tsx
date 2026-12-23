@@ -25,6 +25,24 @@ const DEFINICAO_FILAS: {
   vazio: string;
 }[] = [
   {
+    id: 'reembolso_pedido',
+    rotulo: 'Pedidos de reembolso',
+    descricao: 'Alunos que pediram o dinheiro de volta em Minha Conta. Abra a ficha para devolver ou encerrar o pedido.',
+    vazio: 'Nenhum pedido de reembolso aberto.',
+  },
+  {
+    id: 'cobranca_problema',
+    rotulo: 'Cobrança com problema',
+    descricao: 'Cartão recusado na renovação, contestação no banco ou reembolso que falhou.',
+    vazio: 'Nenhuma cobrança com problema.',
+  },
+  {
+    id: 'renovacao_cancelada',
+    rotulo: 'Renovação cancelada',
+    descricao: 'Assinantes que desligaram a renovação e ainda têm acesso até o fim do período pago.',
+    vazio: 'Nenhum assinante com a renovação cancelada.',
+  },
+  {
     id: 'trial_vencendo',
     rotulo: 'Teste acabando',
     descricao: 'Alunos em teste grátis com 3 dias ou menos restantes.',
@@ -134,6 +152,13 @@ export const AdminAlertsTab: React.FC<AdminAlertsTabProps> = ({
                         <div className="text-[11px] text-slate-500 dark:text-[#848494] truncate max-w-[240px]">
                           {aluno.email}
                         </div>
+                        {(filaAtiva === 'reembolso_pedido' || filaAtiva === 'cobranca_problema') && (
+                          <div className="mt-0.5 text-[11px] text-amber-700 dark:text-amber-400 max-w-[280px]">
+                            {filaAtiva === 'reembolso_pedido'
+                              ? `${formatarDataCurta(aluno.pedidoReembolsoEm)} · ${aluno.pedidoReembolsoMotivo}`
+                              : aluno.ultimoEvento}
+                          </div>
+                        )}
                       </td>
                       <td className="py-2.5 px-3 whitespace-nowrap text-slate-700 dark:text-[#cfcfd8]">
                         {aluno.concursoSigla}
@@ -153,7 +178,7 @@ export const AdminAlertsTab: React.FC<AdminAlertsTabProps> = ({
                       </td>
                       <td className="py-2.5 px-4 text-right whitespace-nowrap">
                         <div className="inline-flex items-center gap-1.5">
-                          {aluno.assinatura && (
+                          {aluno.assinatura && filaAtiva !== 'reembolso_pedido' && (
                             <button
                               type="button"
                               disabled={ocupado}

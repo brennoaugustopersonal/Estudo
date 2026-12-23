@@ -6,9 +6,11 @@ import { useApp } from '../context/AppContext';
 import { NOMES_DIAS_SEMANA } from '../utils/cronogramaEngine';
 import {
   avaliarDesempenhoTAF,
+  exerciciosDoHistorico,
   type ExercicioTAFResolvido,
   formatarValorTAF,
   gerarPlanoCondicionamento8Semanas,
+  marcaTAFCompativel,
   resolverExercicioTAF,
   valorTAFValido,
 } from '../utils/tafEngine';
@@ -34,7 +36,8 @@ export const CronogramaTAFView: React.FC = () => {
     removerTesteTAF,
   } = useApp();
 
-  const [subAba, setSubAba] = useState<'CRONOGRAMA' | 'TAF'>('CRONOGRAMA');
+  const [abaEscolhida, setSubAba] = useState<'CRONOGRAMA' | 'TAF'>('CRONOGRAMA');
+  const subAba = concursoAtivo.semTaf ? 'CRONOGRAMA' : abaEscolhida;
   const hoje = hojeEmBrasilia();
   const hojeIso = formatarDataIsoLocal(hoje);
   const [diaSelecionado, setDiaSelecionado] = useState<number>(
@@ -128,7 +131,7 @@ export const CronogramaTAFView: React.FC = () => {
             )}
           </div>
           <h1 className="text-2xl font-bold tracking-tight text-slate-900 dark:text-[#e6e6eb]">
-            Cronograma e TAF
+            {concursoAtivo.semTaf ? 'Cronograma' : 'Cronograma e TAF'}
           </h1>
         </div>
 
@@ -152,7 +155,7 @@ export const CronogramaTAFView: React.FC = () => {
             <CalendarDays className="w-3.5 h-3.5" />
             <span>Cronograma</span>
           </button>
-          <button
+          {!concursoAtivo.semTaf && <button
             type="button"
             role="tab"
             aria-selected={subAba === 'TAF'}
@@ -165,7 +168,7 @@ export const CronogramaTAFView: React.FC = () => {
           >
             <Dumbbell className="w-3.5 h-3.5" />
             <span>TAF ({avaliacaoTAF.totalAptos}/{avaliacaoTAF.totalExercicios} aptos)</span>
-          </button>
+          </button>}
         </div>
       </div>
 
@@ -251,7 +254,7 @@ export const CronogramaTAFView: React.FC = () => {
                   />
                   <span>Incluir Discursiva semanal</span>
                 </label>
-                <label className="flex items-center gap-2 cursor-pointer text-slate-700 font-medium dark:text-[#cfcfd8]">
+                {!concursoAtivo.semTaf && <label className="flex items-center gap-2 cursor-pointer text-slate-700 font-medium dark:text-[#cfcfd8]">
                   <input
                     type="checkbox"
                     checked={estadoCronograma.config.incluirTAF}
@@ -259,7 +262,7 @@ export const CronogramaTAFView: React.FC = () => {
                     className="rounded border-slate-300 text-slate-900 dark:border-[#23232c] dark:text-[#e6e6eb]"
                   />
                   <span>Incluir sessões de TAF (até 3 por semana)</span>
-                </label>
+                </label>}
               </div>
             </div>
           </div>
@@ -362,16 +365,25 @@ export const CronogramaTAFView: React.FC = () => {
           {/* Resumo & Seletor de Sexo */}
           <div className="bg-white border border-slate-200 rounded-xl p-5 flex flex-col md:flex-row md:items-center justify-between gap-4 dark:bg-[#0b0b0f] dark:border-[#1b1b22]">
             <div className="space-y-1">
-              <span className="text-xs font-semibold text-slate-500 block dark:text-[#9898a6]">
-                {avaliacaoTAF.tabela.resumoBanca}
-              </span>
               <h2 className="text-base font-bold text-slate-900 dark:text-[#e6e6eb]">
-                {avaliacaoTAF.tabela.tituloEdital.replace('TAF Oficial', 'TAF de referência')}
+                {avaliacaoTAF.tabela.tituloEdital}
               </h2>
-              <p className="text-xs text-slate-600 dark:text-[#b4b4c2]">
-                Referência de treino. Confira no edital vigente os exercícios, a pontuação e a média exigida.
-                Atingir as metas individuais não garante aprovação.
-              </p>
+              {avaliacaoTAF.tabela.resumoBanca && (
+                <p className="text-xs font-semibold text-slate-600 dark:text-[#b4b4c2]">{avaliacaoTAF.tabela.resumoBanca}</p>
+              )}
+              {avaliacaoTAF.tabela.fonte ? (
+                <p className="text-xs text-slate-600 dark:text-[#b4b4c2]">
+                  Índices copiados do{' '}
+                  <a href={avaliacaoTAF.tabela.fonte.url} target="_blank" rel="noopener noreferrer" className="font-semibold text-orange-700 underline dark:text-[#f97316]">
+                    edital desta carreira
+                  </a>
+                  . Um edital novo pode mudar os testes: confira antes da prova.
+                </p>
+              ) : (
+                <p className="text-xs text-slate-600 dark:text-[#b4b4c2]">
+                  Tabela de treino do app, sem edital desta carreira por trás. Confira no edital os exercícios, a pontuação e a média exigida.
+                </p>
+              )}
               <div className="text-xs pt-1">
                 {avaliacaoTAF.statusGeral === 'APTO_GERAL' && (
                   <span className="font-bold text-emerald-700 inline-flex items-center gap-1.5 dark:text-emerald-300">
@@ -489,7 +501,9 @@ export const CronogramaTAFView: React.FC = () => {
                         </strong>
                       </div>
                       <div>
-                        <span className="text-[11px] text-slate-500 block dark:text-[#9898a6]">Meta avançada</span>
+                        <span className="text-[11px] text-slate-500 block dark:text-[#9898a6]">
+                          {res.exercicio.maximoDoEdital ? 'Nota máxima' : avaliacaoTAF.tabela.fonte ? 'Meta com folga' : 'Meta avançada'}
+                        </span>
                         <strong className="font-mono tabular-nums text-orange-700 dark:text-[#f97316]">
                           {formatarValorTAF(res.referenciaMaxima, res.exercicio)}
                         </strong>
@@ -600,8 +614,12 @@ export const CronogramaTAFView: React.FC = () => {
                 </h4>
                 <div className="divide-y divide-slate-100 text-xs max-h-56 overflow-y-auto dark:divide-[#1b1b22]">
                   {registrosCarreiraTAF.map((reg) => {
-                    const original = avaliacaoTAF.tabela.exercicios.find((e) => e.id === reg.exercicioId);
-                    const ex = original && reg.sexo ? resolverExercicioTAF(original, reg.sexo) : null;
+                    const opcoes = exerciciosDoHistorico(concursoAtivo.id, reg.exercicioId);
+                    const original = opcoes[0];
+                    const { sexo } = reg;
+                    const ex = sexo
+                      ? opcoes.map((e) => resolverExercicioTAF(e, sexo)).find((e) => marcaTAFCompativel(reg, e)) ?? null
+                      : null;
                     return (
                       <div key={reg.id} className="py-2 flex items-center justify-between gap-2">
                         <div>

@@ -78,12 +78,12 @@ test('PMGO: compartilha crimes do CPM sem incluir a hierarquia da PMMA', () => {
   assert.ok(QUESTOES_DATA.some(q => q.id.endsWith('hierarquia-pmma') && q.concursoAlvo.includes('pmma-soldado')));
 });
 
-test('os oficiais de CE e PI recebem apenas a geohistória do próprio estado', () => {
+test('as carreiras de CE e PI recebem apenas a geohistória do próprio estado', () => {
   for (const [uf, topico] of [['ce', 'historia-geo-ceara'], ['pi', 'historia-geo-piaui']]) {
     const locais = QUESTOES_DATA.filter(q => q.topicoId === topico);
     assert.ok(locais.length >= 6, `${topico}: ${locais.length}`);
     for (const q of locais) {
-      assert.deepEqual(new Set(q.concursoAlvo), new Set([`pm${uf}-soldado`, `cfo-pm${uf}`, `cfo-cbm${uf}`]));
+      assert.ok(q.concursoAlvo.length > 0 && q.concursoAlvo.every(id => new RegExp(`^(cfo-)?(pm|cbm)${uf}(-soldado)?$`).test(id)), `${q.id}: ${q.concursoAlvo}`);
     }
   }
 });
@@ -123,16 +123,18 @@ test('treino multibancas oferece 30 itens distintos por edital sem alterar o for
     assert.equal(treino.distribuicao.reduce((n, d) => n + d.cotaQuestoes, 0), 30, concurso.id);
     for (const q of treino.questoes) {
       assert.ok(criarFiltroPerfilProva({ ...concurso, banca: q.banca })(q), `${concurso.id}: ${q.id}`);
+      const letras = q.formato === 'CERTO_ERRADO' ? 2 : concurso.formatoProva.endsWith('E)') ? 5 : 4;
+      assert.equal(q.alternativas?.length ?? 2, letras, `${concurso.id}: ${q.id}`);
     }
   }
 });
 
 test('PM-PI: aceita as disciplinas vinculadas no edital mesmo com nomes diferentes', () => {
   const concurso = CONCURSOS_DATA.find(c => c.id === 'pmpi-soldado')!;
-  const questoes = QUESTOES_DATA.filter(criarFiltroPerfilProva(concurso)).filter(q =>
-    ['matematica-militar', 'direito-militar-estadual', 'geohistoria-militar'].includes(q.disciplinaId));
+  const questoes = QUESTOES_DATA.filter(criarFiltroPerfilProva(concurso, true, true)).filter(q =>
+    ['estatuto-militares-pi', 'historia-geo-piaui'].includes(q.topicoId));
   assert.ok(questoes.length >= 4);
-  const resultado = montarSimuladoAdaptativo({ concurso, questoes, tentativas: [], totalDesejado: questoes.length });
+  const resultado = montarSimuladoAdaptativo({ concurso, questoes, tentativas: [], totalDesejado: questoes.length, multibancas: true });
   assert.deepEqual(new Set(resultado.questoes.map(q => q.id)), new Set(questoes.map(q => q.id)));
 });
 
@@ -140,7 +142,7 @@ test('PF: vínculos compartilhados alimentam as cotas específicas e não inflam
   const resultado = montarSimuladoAdaptativo({
     concurso: pf, tentativas: [], questoes: QUESTOES_DATA, totalDesejado: 30,
   });
-  for (const id of ['pf-direito-publico-bloco1', 'pf-rlm-bloco1', 'portugues']) {
+  for (const id of ['ti-avancada-pf', 'contabilidade-pf', 'portugues']) {
     assert.ok(resultado.distribuicao.some(d => d.disciplinaId === id && d.cotaQuestoes > 0), id);
   }
   assert.ok(resultado.questoes.some(q => ['constitucional', 'dir-administrativo'].includes(q.disciplinaId)));
@@ -204,7 +206,9 @@ test('o perfil diferencia A–E de A–D mesmo sob a mesma banca e sem penalidad
   const aceitaQuatro = criarFiltroPerfilProva({ ...pcto, formatoProva: 'Múltipla Escolha (A, B, C, D)' });
   assert.ok(criarFiltroPerfilProva(pcto)(item));
   assert.ok(!criarFiltroPerfilProva(pcto)(quatro));
-  assert.ok(!aceitaQuatro(item));
+  assert.ok(!aceitaQuatro({ ...item, tipo: 'REAL' }), 'questão oficial não perde alternativa');
+  assert.ok(aceitaQuatro({ ...item, tipo: 'INEDITA' }), 'autoral entra sem a quinta alternativa');
+  assert.ok(!aceitaQuatro({ ...item, tipo: 'INEDITA', gabaritoOficial: 'E' }));
   assert.ok(aceitaQuatro(quatro));
   assert.ok(!aceitaQuatro({ ...quatro, gabaritoOficial: 'E' }));
 });
@@ -295,25 +299,31 @@ test('o Raio-X não sugere recuperação nem elogia uma entrega em branco', () =
 test('simulado do edital traz provas oficiais antes do treino e varia os tópicos em todas as carreiras', () => {
   const questoes = [...BANCO_PROVAS.questoes, ...QUESTOES_DATA];
   let oficiais = 0;
+  let evitaveis = 0;
   for (const concurso of CONCURSOS_DATA) {
     const simulado = montarSimuladoAdaptativo({ concurso, questoes, tentativas: [], totalDesejado: 40, multibancas: true });
     assert.equal(simulado.aviso, null, concurso.id);
+    // Vários cargos têm tópicos sem prova anterior. A regra vale onde existe questão oficial do tópico.
+    const cabeNaProva = criarFiltroPerfilProva(concurso, true, true);
+    const comOficial = new Set(questoes.filter(q => q.tipo === 'REAL' && cabeNaProva(q)).map(q => q.topicoId));
     oficiais += simulado.questoes.filter(q => q.tipo === 'REAL').length;
+    evitaveis += simulado.questoes.filter(q => q.tipo !== 'REAL' && comOficial.has(q.topicoId)).length;
     assert.ok(new Set(simulado.questoes.map(q => q.topicoId)).size >= 15, `${concurso.id}: tópicos repetidos`);
     const gabaritos = Object.values(Object.groupBy(simulado.questoes, q => q.gabaritoOficial)).map(g => g!.length);
     assert.ok(Math.max(...gabaritos) <= 40 * (gabaritos.length === 2 ? 0.75 : 0.5), `${concurso.id}: gabarito viciado`);
   }
-  assert.ok(oficiais / (40 * CONCURSOS_DATA.length) >= 0.8, `${oficiais} oficiais`);
+  assert.ok(evitaveis / oficiais <= 0.05, `${evitaveis} de treino em tópico que tem prova oficial, para ${oficiais} oficiais`);
 });
 
 test('simulado do edital segue a ordem das disciplinas e mantém juntas as questões do mesmo texto', () => {
   const questoes = [...BANCO_PROVAS.questoes, ...QUESTOES_DATA];
   const simulado = montarSimuladoAdaptativo({ concurso: pf, questoes, tentativas: [], totalDesejado: 120, multibancas: true });
-  const textos = simulado.questoes.map(q => q.textoBase).filter((t, i, lista) => t && t !== lista[i - 1]);
   const portugues = simulado.questoes.map(q => q.disciplinaId === 'portugues');
   assert.equal(portugues.lastIndexOf(true) - portugues.indexOf(true) + 1, portugues.filter(Boolean).length);
-  // Só um texto usado por disciplinas diferentes pode reaparecer.
-  assert.ok(textos.length - new Set(textos).size <= 1);
+  // Um texto só reaparece se for usado por outra matéria.
+  const chaves = simulado.questoes.map(q => q.textoBase && `${q.disciplinaId}|${q.textoBase}`)
+    .filter((t, i, lista) => t && t !== lista[i - 1]);
+  assert.equal(new Set(chaves).size, chaves.length);
 });
 
 test('itens dos cadernos fixos antigos apontam para a questão nacional que os originou', () => {

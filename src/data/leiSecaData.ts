@@ -418,7 +418,7 @@ const DIPLOMAS_LEI_SECA_RAW: DiplomaLegal[] = [
           {
             trecho: 'recolhimento do documento de habilitação e retenção do veículo',
             tipo: 'PEGADINHA',
-            nota: 'A medida administrativa primária é RETENÇÃO (até apresentação de condutor habilitado), e NÃO remoção imediata!',
+            nota: 'O veículo é RETIDO até chegar condutor habilitado; sem ele, vai ao depósito. O texto do CTB ainda fala em recolher a habilitação, mas a Resolução CONTRAN nº 1.031/2026 (art. 12) diz que o agente não promove esse recolhimento.',
           },
         ],
         lacunas: ['gravíssima', 'dez vezes', '12 (doze) meses', 'recolhimento do documento', 'retenção do veículo'],
@@ -476,23 +476,23 @@ const DIPLOMAS_LEI_SECA_RAW: DiplomaLegal[] = [
       },
       {
         id: 'ctb-art270-271-medidas',
-        numero: 'Arts. 270 e 271, § 9º-A',
+        numero: 'Arts. 270 e 271, §§ 9º a 9º-B',
         epigrafe: 'Retenção vs. Remoção de Veículos e Regra do Guincho',
         texto:
-          'Art. 270, § 1º Quando a irregularidade puder ser sanada no local da infração, o veículo será liberado tão logo seja regularizada a situação. § 2º Não sendo possível sanar a falha no local da infração, o veículo, desde que ofereça condições de segurança para circulação, deverá ser liberado e entregue a condutor regularmente habilitado, mediante recolhimento do Certificado de Licenciamento Anual, contra apresentação de recibo, assinalando-se ao condutor prazo razoável, não superior a 30 (trinta) dias, para regularizar a situação. Art. 271, § 9º-A Quando não for possível sanar a irregularidade no local da infração, o veículo será removido ao depósito, mas se o condutor chegar antes do início da operação de remoção e puder retirar o veículo imediatamente, a remoção não será efetivada.',
+          'Art. 270, § 1º Quando a irregularidade puder ser sanada no local da infração, o veículo será liberado tão logo seja regularizada a situação. § 2º Não sendo possível sanar a falha no local da infração, o veículo, desde que ofereça condições de segurança para circulação, deverá ser liberado e entregue a condutor regularmente habilitado, mediante recolhimento do Certificado de Licenciamento Anual, contra apresentação de recibo, assinalando-se ao condutor prazo razoável, não superior a 30 (trinta) dias, para regularizar a situação. Art. 271, § 9º Não caberá remoção nos casos em que a irregularidade for sanada no local da infração. § 9º-A Quando não for possível sanar a irregularidade no local da infração, o veículo, desde que ofereça condições de segurança para circulação, será liberado e entregue a condutor regularmente habilitado, mediante recolhimento do Certificado de Licenciamento Anual, contra a apresentação de recibo, e prazo razoável, não superior a 15 (quinze) dias, será assinalado ao condutor para regularizar a situação. § 9º-B O disposto no § 9º-A deste artigo não se aplica às infrações previstas no inciso V do caput do art. 230 e no inciso VIII do caput do art. 231 deste Código.',
         grifos: [
           {
             trecho: 'não superior a 30 (trinta) dias',
             tipo: 'PRAZO',
-            nota: 'Prazo máximo na retenção com liberação sob recibo (art. 270, § 2º) — alterado pela Lei 14.229/2021.',
+            nota: 'Prazo máximo na RETENÇÃO (art. 270, § 2º, redação da Lei 14.071/2020). Não confunda com os 15 dias da REMOÇÃO (art. 271, § 9º-A, da Lei 14.229/2021).',
           },
           {
-            trecho: 'chegar antes do início da operação de remoção',
+            trecho: 'Não caberá remoção nos casos em que a irregularidade for sanada no local da infração',
             tipo: 'EXCECAO',
-            nota: 'Se o motorista chegar antes do guincho iniciar a remoção e sanar/retirar o veículo, NÃO se remove o carro (mantendo-se o AIT).',
+            nota: 'É o § 9º que resolve o caso do carro mal estacionado: o condutor chega e o retira, a irregularidade está sanada e não há remoção. O auto de infração continua valendo.',
           },
         ],
-        lacunas: ['sanada no local', 'condições de segurança', '30 (trinta) dias', 'antes do início da operação de remoção'],
+        lacunas: ['sanada no local', 'condições de segurança', '30 (trinta) dias', '15 (quinze) dias'],
         disciplinaId: 'legislacao-transito',
         topicoRelacionado: 'Medidas Administrativas (Arts. 269–271)',
         incidencia: 'ALTISSIMA',
@@ -539,7 +539,7 @@ const DIPLOMAS_LEI_SECA_RAW: DiplomaLegal[] = [
         numero: 'Res. 996/2023 — Arts. 2º e 3º',
         epigrafe: 'Bicicleta Elétrica, Autopropelido e Ciclomotor',
         texto:
-          'Bicicleta elétrica é o veículo de propulsão humana dotado de motor elétrico auxiliar com potência nominal máxima de até 1.000 W, sistema que garanta funcionamento apenas quando o condutor pedalar (pedal assistido), sem acelerador manual, e velocidade máxima assistida de até 32 km/h. Equipamento de mobilidade individual autopropelido possui potência máxima de até 1.000 W e velocidade máxima de fabricação de até 32 km/h. Ciclomotor é o veículo de 2 ou 3 rodas com motor de combustão até 50 cm³ ou motor elétrico de até 4 kW (4.000 W) cuja velocidade máxima de fabricação não exceda 50 km/h, exigindo registro, licenciamento, emplacamento, uso de capacete e ACC ou CNH categoria A.',
+          'Bicicleta elétrica é o veículo de propulsão humana dotado de motor elétrico auxiliar com potência nominal máxima de até 1.000 W, sistema que garanta funcionamento apenas quando o condutor pedalar (pedal assistido), sem acelerador manual, e velocidade máxima assistida de até 32 km/h. Equipamento de mobilidade individual autopropelido possui potência máxima de até 1.000 W, velocidade máxima de fabricação de até 32 km/h, largura de até 70 cm e distância entre eixos de até 130 cm; pode ter acelerador. Ciclomotor é o veículo de 2 ou 3 rodas com motor de combustão até 50 cm³ ou motor elétrico de até 4 kW (4.000 W) cuja velocidade máxima de fabricação não exceda 50 km/h, exigindo registro, licenciamento, emplacamento, uso de capacete e ACC ou CNH categoria A.',
         grifos: [
           {
             trecho: 'até 1.000 W',
@@ -549,7 +549,7 @@ const DIPLOMAS_LEI_SECA_RAW: DiplomaLegal[] = [
           {
             trecho: 'apenas quando o condutor pedalar (pedal assistido), sem acelerador manual',
             tipo: 'PEGADINHA',
-            nota: 'Se tiver acelerador de punho e passar de 1.000W (ou 32 km/h), deixa de ser bicicleta elétrica e vira CICLOMOTOR ou MOTOCICLETA!',
+            nota: 'Com acelerador, deixa de ser bicicleta elétrica. Até 1.000 W, 32 km/h, 70 cm de largura e 130 cm entre eixos, é autopropelido. Acima disso, é ciclomotor ou motocicleta.',
           },
           {
             trecho: 'até 4 kW (4.000 W) cuja velocidade máxima de fabricação não exceda 50 km/h',
@@ -598,7 +598,7 @@ const DIPLOMAS_LEI_SECA_RAW: DiplomaLegal[] = [
     ultimaAtualizacao: 'Atualizada até a Lei nº 15.410/2026 (progressão das Leis 15.358 e 15.402/2026)',
     resumoEstrategico:
       'Matéria central da Polícia Penal (SEAP-MA / SENAPPEN) e frequente em PCMA/PF. Memorize os prazos do RDD (até 2 anos), isolamento preventivo (até 10 dias), percentuais do art. 112 (de 1/6 a 85%, redação de 2026), remição 3:1 trabalho / 12h estudo e as mudanças da Lei 14.843/2024.',
-    concursosAlvo: ['policia-penal', 'pcma-investigador', 'pf-agente'],
+    concursosAlvo: ['policia-penal', 'pp-ma', 'ma-monitor-ressocializacao', 'pcma-investigador', 'pf-agente'],
     artigos: [
       {
         id: 'lep-art50-52-rdd',
@@ -949,7 +949,7 @@ const DIPLOMAS_LEI_SECA_RAW: DiplomaLegal[] = [
     ultimaAtualizacao: 'Atualizado com Lei Orgânica Nacional das Polícias Civis (Lei 14.735/23)',
     resumoEstrategico:
       'Normas institucionais estaduais do Maranhão: Estatuto da Polícia Civil do MA (Lei 8.508/06) combinado com a nova nomenclatura de Oficial Investigador de Polícia (Lei 14.735/23), Estatuto dos Policiais Militares do MA (Lei 6.513/95) e carreira de Policial Penal do MA (Lei 11.342/20).',
-    concursosAlvo: ['pcma-investigador', 'pmma-soldado', 'policia-penal'],
+    concursosAlvo: ['pcma-investigador', 'pmma-soldado', 'pp-ma', 'ma-monitor-ressocializacao'],
     artigos: [
       {
         id: 'ma-pcma-8508',
@@ -993,23 +993,52 @@ const DIPLOMAS_LEI_SECA_RAW: DiplomaLegal[] = [
         topicoRelacionado: 'Estatuto da PMMA (Lei 6.513/95)',
         incidencia: 'ALTA',
       },
+      {
+        id: 'ma-pp-11342-art2',
+        numero: 'Lei MA nº 11.342/2020, art. 2º',
+        epigrafe: 'Instituição da Polícia Penal do Maranhão',
+        texto:
+          'Fica instituída, no âmbito do Poder Executivo, como órgão do Sistema de Segurança Pública, a Polícia Penal do Estado do Maranhão, que tem por atribuição realizar a segurança dos estabelecimentos penais estaduais. § 1º A Polícia Penal integrará a estrutura da Secretaria de Estado de Administração Penitenciária - SEAP. § 2º O preenchimento do quadro de servidores da Polícia Penal dar-se-á, exclusivamente, por meio de concurso público e por meio da transformação dos cargos efetivos de Inspetor Estadual de Execução Penal e de Agente Estadual de Execução Penal em Inspetor de Polícia Penal.',
+        grifos: [
+          { trecho: 'realizar a segurança dos estabelecimentos penais estaduais', tipo: 'PEGADINHA', nota: 'A lei não dá à Polícia Penal a investigação de crimes comuns, que é da polícia judiciária.' },
+          { trecho: 'exclusivamente, por meio de concurso público', tipo: 'EXCECAO', nota: 'A única outra via é a transformação dos dois cargos citados no próprio parágrafo.' },
+        ],
+        lacunas: ['Poder Executivo', 'segurança dos estabelecimentos penais estaduais', 'Secretaria de Estado de Administração Penitenciária', 'concurso público'],
+        disciplinaId: 'execucao-penal',
+        topicoRelacionado: 'Polícia Penal do Maranhão (Lei 11.342/2020)',
+        incidencia: 'ALTA',
+      },
+      {
+        id: 'ma-pp-11342-art4',
+        numero: 'Lei MA nº 11.342/2020, art. 4º',
+        epigrafe: 'Atribuições do Inspetor de Polícia Penal',
+        texto:
+          'As atribuições dos cargos de Inspetor de Polícia Penal I e II, que integram a Polícia Penal Estadual são essenciais, próprias e típicas de Estado, têm caráter técnico-científico, na forma da Constituição Federal de 1988.',
+        grifos: [
+          { trecho: 'essenciais, próprias e típicas de Estado', tipo: 'PEGADINHA', nota: 'Por serem típicas de Estado, não podem ser entregues a empresa terceirizada.' },
+        ],
+        lacunas: ['essenciais', 'típicas de Estado', 'caráter técnico-científico'],
+        disciplinaId: 'execucao-penal',
+        topicoRelacionado: 'Polícia Penal do Maranhão (Lei 11.342/2020)',
+        incidencia: 'ALTA',
+      },
     ],
   },
   {
     id: 'legislacao-municipal-itz',
     sigla: 'Leis Imperatriz',
     titulo: 'Legislação Municipal de Imperatriz/MA — GMI e SETRAN',
-    numeroNorma: 'Lei Orgânica de Imperatriz & Lei Ordinária nº 1.593/2015',
+    numeroNorma: 'Lei Orgânica, Lei nº 1.593/2015 e Lei nº 850/1997',
     esfera: 'MUNICIPAL_ITZ',
     ultimaAtualizacao: 'Normas Municipais Vigentes de Imperatriz/MA',
     resumoEstrategico:
-      'Diferencial exclusivo para quem disputa vagas na Guarda Municipal de Imperatriz (GMI) e Agente de Trânsito (SETRAN-ITZ) sob a banca FSADU: estrutura municipal, competências locais de trânsito e criação/atribuições da Guarda Municipal de Imperatriz.',
+      'Prazos do Estatuto do Servidor, regras da Lei Orgânica e do Código de Posturas, com o texto publicado pela Prefeitura, e as competências locais de trânsito.',
     concursosAlvo: ['gmi-imperatriz', 'transito-imperatriz'],
     artigos: [
       {
         id: 'itz-lei-1593-gmi',
-        numero: 'Lei Municipal nº 1.593/2015 (Imperatriz/MA)',
-        epigrafe: 'Criação, Natureza e Atribuições da Guarda Municipal de Imperatriz',
+        numero: 'Lei nº 13.022/2014 aplicada à GMI (Resumo)',
+        epigrafe: 'Natureza e Atribuições da Guarda Municipal',
         texto:
           'A Guarda Municipal de Imperatriz (GMI) é instituição de caráter civil, uniformizada e armada conforme a legislação federal, subordinada ao Chefe do Poder Executivo Municipal, com competência para proteção preventiva dos bens, serviços, logradouros públicos municipais e instalações do Município, colaboração integrada com a SETRAN na fiscalização e educação de trânsito mediante competência legal, e atuação comunitária em parceria com os órgãos estaduais e federais de segurança pública.',
         grifos: [
@@ -1021,7 +1050,7 @@ const DIPLOMAS_LEI_SECA_RAW: DiplomaLegal[] = [
           {
             trecho: 'subordinada ao Chefe do Poder Executivo Municipal',
             tipo: 'EXCECAO',
-            nota: 'Subordina-se ao Prefeito Municipal (art. 6º da Lei 13.022/14 e Lei Municipal 1.593/15).',
+            nota: 'Subordina-se ao Prefeito Municipal (art. 6º da Lei 13.022/14).',
           },
         ],
         lacunas: ['caráter civil', 'Chefe do Poder Executivo Municipal', 'proteção preventiva', 'SETRAN'],

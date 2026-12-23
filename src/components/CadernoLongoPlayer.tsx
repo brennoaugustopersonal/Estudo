@@ -542,7 +542,7 @@ export const CadernoLongoPlayer: React.FC<CadernoLongoPlayerProps> = ({ cadernoI
                       >
                         {alt.letra}
                       </span>
-                      <span className={`pt-0.5 leading-relaxed ${riscada ? 'line-through opacity-45' : ''}`}>
+                      <span className={`min-w-0 pt-0.5 leading-relaxed wrap-anywhere ${riscada ? 'line-through opacity-45' : ''}`}>
                         {alt.texto}
                       </span>
                     </button>

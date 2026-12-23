@@ -113,13 +113,18 @@ try {
     assert.ok((await getDocsFromServer(collection(admin, 'subscriptions'))).size >= 2);
     assert.ok((await getDocsFromServer(collection(admin, 'progress'))).size >= 1);
   });
-  await caso('admin libera plano anual para o aluno', () =>
-    updateDoc(doc(admin, 'subscriptions', uidA), {
+  await caso('nem o admin altera assinatura direto pelo navegador', () =>
+    assert.rejects(updateDoc(doc(admin, 'subscriptions', uidA), {
       status: 'active', planId: 'anual', gatewayProvider: 'manual_admin',
       accessUntil: Timestamp.fromMillis(Date.now() + 365 * 86400000), updatedAt: serverTimestamp(),
-    }));
-  await caso('admin não troca o dono da assinatura', () =>
-    assert.rejects(updateDoc(doc(admin, 'subscriptions', uidA), { uid: uidB, updatedAt: serverTimestamp() }), negado));
+    }), negado));
+  await caso('nem o admin apaga assinatura pelo navegador', () =>
+    assert.rejects(deleteDoc(doc(admin, 'subscriptions', uidA)), negado));
+  await caso('admin lê as notas internas', () => getDocsFromServer(collection(admin, 'adminNotes')));
+  await caso('aluno não lê nota interna, nem a dele', () =>
+    assert.rejects(getDocFromServer(doc(a, 'adminNotes', uidA)), negado));
+  await caso('ninguém no cliente grava nota interna', () =>
+    assert.rejects(setDoc(doc(admin, 'adminNotes', uidA), { uid: uidA, nota: 'x' }), negado));
 
   // ---- Quem não é admin ----
   await caso('e-mail do admin sem verificação não lista alunos', () =>
@@ -135,11 +140,9 @@ try {
   };
   await caso('aluno não grava auditoria', () =>
     assert.rejects(setDoc(doc(a, 'admin_audit_logs', logId), { ...log, adminEmail: `${uidA}@example.org` }), negado));
-  await caso('admin grava auditoria', () => setDoc(doc(admin, 'admin_audit_logs', logId), log));
-  await caso('auditoria não pode ser alterada', () =>
-    assert.rejects(updateDoc(doc(admin, 'admin_audit_logs', logId), { resumo: 'editado' }), negado));
-  await caso('auditoria não pode ser apagada', () =>
-    assert.rejects(deleteDoc(doc(admin, 'admin_audit_logs', logId)), negado));
+  await caso('nem o admin grava auditoria pelo navegador', () =>
+    assert.rejects(setDoc(doc(admin, 'admin_audit_logs', logId), log), negado));
+  await caso('admin lê a auditoria', () => getDocsFromServer(collection(admin, 'admin_audit_logs')));
   await caso('aluno não lê auditoria', () =>
     assert.rejects(getDocsFromServer(collection(a, 'admin_audit_logs')), negado));
 

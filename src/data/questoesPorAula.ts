@@ -1,26 +1,14 @@
 import type { ConcursoId, Questao } from '../types';
-import { criarCE, criarMC, TODAS_POLICIAS } from '../utils/questionEngineHelpers';
+import { TODAS_POLICIAS } from '../utils/questionEngineHelpers';
+import { carreirasPorAula } from '../utils/vinculoEdital';
+import { CONCURSOS_DATA } from './concursos';
+import { PLANALTO, questoesDaBateria, type BateriaDeAula } from './baterias';
 
-type Item = [texto: string, gabarito: 'C' | 'E', comentario: string];
-type Opcao = [texto: string, motivo: string];
-interface Multipla {
-  comando: string;
-  certa: string;
-  erradas: Opcao[];
-  comentario: string;
-}
-interface Bateria {
-  aula: string;
+interface Bateria extends BateriaDeAula {
   titulo: string;
-  disciplina: string;
   carreiras: ConcursoId[];
-  banca?: string;
-  fonte: [nome: string, url: string];
-  itens: Item[];
-  multiplas?: Multipla[];
 }
 
-const PLANALTO = 'https://www.planalto.gov.br/ccivil_03/';
 const IMPERATRIZ: ConcursoId[] = ['gmi-imperatriz', 'transito-imperatriz', 'detran-sutran', 'tec-enfermagem-imperatriz'];
 const TOCANTINS: ConcursoId[] = ['pcto-investigador', 'pmto-soldado'];
 const PCTO: ConcursoId[] = ['pcto-investigador'];
@@ -37,12 +25,12 @@ const BATERIAS: Bateria[] = [
     disciplina: 'legislacao-imperatriz',
     carreiras: IMPERATRIZ,
     banca: FSADU,
-    fonte: ['Lei Municipal nº 1.593/2015 e Súmulas do STF e do STJ', 'https://imperatriz.ma.gov.br/'],
+    fonte: ['Lei Municipal nº 1.593/2015 e Súmulas do STF e do STJ', 'https://imperatriz.ma.gov.br/portal/imperatriz/leis-municipais.html'],
     itens: [
-      ['Da sindicância pode resultar a aplicação de suspensão de até trinta dias; acima disso, é obrigatório o processo administrativo disciplinar.', 'C', 'A sindicância punitiva alcança advertência e suspensão de até 30 dias. Suspensão maior, demissão e cassação dependem de PAD.'],
-      ['Durante o afastamento preventivo, o servidor deixa de receber a remuneração, que lhe será devolvida se for absolvido.', 'E', 'O afastamento preventivo é medida cautelar, e não punição: ocorre sem prejuízo da remuneração.'],
+      ['Segundo o art. 146 da Lei nº 1.593/2015, da sindicância pode resultar arquivamento, advertência, suspensão de até trinta dias ou instauração de processo disciplinar.', 'C', 'São os três resultados do art. 146. O limite de 3 dias está em outro artigo, o 110, que define a pena de suspensão.'],
+      ['Durante o afastamento preventivo, o servidor de Imperatriz deixa de receber o vencimento básico, que lhe será devolvido se for absolvido.', 'E', 'O afastamento é medida cautelar, e não punição: ocorre sem prejuízo do vencimento básico (art. 116).'],
       ['A falta de advogado no processo administrativo disciplinar, por si só, não ofende a Constituição Federal.', 'C', 'É o teor da Súmula Vinculante 5 do STF. O que não pode faltar é a oportunidade de defesa.'],
-      ['Faltar ao serviço, sem justa causa, por sessenta dias interpolados no período de doze meses caracteriza abandono de cargo.', 'E', 'O caso é de inassiduidade habitual. Abandono de cargo é a ausência intencional por mais de 30 dias consecutivos.'],
+      ['Em Imperatriz, faltar ao serviço, sem causa justificada, por sessenta dias interpolados em doze meses configura inassiduidade habitual.', 'C', 'É o conceito do art. 113. O abandono de cargo está no art. 112 e exige ausência intencional.'],
     ],
     multiplas: [
       {
@@ -52,6 +40,7 @@ const BATERIAS: Bateria[] = [
           ['causa a nulidade automática do processo.', 'A Súmula 592 do STJ exige demonstração de prejuízo.'],
           ['obriga ao arquivamento definitivo da apuração.', 'Não há previsão de arquivamento pelo simples excesso de prazo.'],
           ['converte a demissão em suspensão.', 'O prazo do processo não altera a penalidade cabível.'],
+        ['transfere o julgamento ao Poder Judiciário.', 'O excesso de prazo não muda a competência.'],
         ],
         comentario: 'Súmula 592 do STJ: o excesso de prazo para a conclusão do PAD só causa nulidade se houver demonstração de prejuízo à defesa.',
       },
@@ -77,6 +66,7 @@ const BATERIAS: Bateria[] = [
           ['votada em turno único, aprovada por maioria absoluta e sancionada pelo Prefeito.', 'Não há sanção: a própria Câmara promulga.'],
           ['votada em dois turnos, aprovada por três quintos da Câmara e promulgada pelo Governador.', 'Três quintos é o quórum de emenda à Constituição Federal.'],
           ['aprovada por lei complementar da Assembleia Legislativa do Estado.', 'A lei orgânica é obra da Câmara Municipal.'],
+        ['votada em dois turnos e submetida a referendo popular obrigatório.', 'A Constituição não exige referendo.'],
         ],
         comentario: 'Art. 29 da CF: dois turnos, interstício mínimo de dez dias, dois terços dos membros da Câmara Municipal, que a promulga.',
       },
@@ -87,6 +77,7 @@ const BATERIAS: Bateria[] = [
           ['ordem, consentimento, fiscalização e sanção.', 'A ordem de polícia, que depende de lei, não é delegável.'],
           ['ordem e sanção, apenas.', 'A ordem de polícia não é delegável.'],
           ['consentimento e ordem, apenas.', 'A ordem de polícia não é delegável, e a sanção é.'],
+        ['ordem, apenas.', 'Justamente a ordem não pode ser delegada.'],
         ],
         comentario: 'Tema 532 do STF (RE 633.782): são delegáveis o consentimento, a fiscalização e a sanção; a ordem de polícia não.',
       },
@@ -112,6 +103,7 @@ const BATERIAS: Bateria[] = [
           ['Xerente.', 'Os Xerente vivem na região de Tocantínia.'],
           ['Apinajé.', 'Os Apinajé vivem no norte do estado, na região de Tocantinópolis.'],
           ['Krahô.', 'Os Krahô vivem na Kraolândia, na região de Itacajá e Goiatins.'],
+        ['Javaé.', 'É povo próximo, mas o registro se refere aos Karajá.'],
         ],
         comentario: 'As ritxoko são feitas pelas mulheres Karajá, povo que vive na região da Ilha do Bananal.',
       },
@@ -122,7 +114,7 @@ const BATERIAS: Bateria[] = [
     titulo: 'Estatuto da PC-TO e Carreira Unificada',
     disciplina: 'estatuto-pcto',
     carreiras: PCTO,
-    fonte: ['Lei Estadual TO nº 3.461/2019 e Lei Federal nº 14.735/2023', `${PLANALTO}_ato2023-2026/2023/lei/L14735.htm`],
+    fonte: ['Lei Estadual TO nº 3.461/2019 e Lei Federal nº 14.735/2023', 'https://www.al.to.leg.br/arquivos/lei_3461-2019_62254.PDF'],
     itens: [
       ['Na Polícia Civil do Tocantins, os cargos de agente e de escrivão foram unificados no cargo de oficial investigador de polícia.', 'C', 'A unificação veio com a Lei Estadual nº 4.653/2025, na linha da Lei Orgânica Nacional das Polícias Civis.'],
       ['O estatuto vigente da Polícia Civil do Tocantins é a Lei Estadual nº 1.654/2006.', 'E', 'A Lei nº 1.654/2006 foi revogada pela Lei nº 3.461/2019, que é o estatuto em vigor.'],
@@ -135,37 +127,12 @@ const BATERIAS: Bateria[] = [
     titulo: 'Regime Disciplinar da PC-TO',
     disciplina: 'estatuto-pcto',
     carreiras: PCTO,
-    fonte: ['Lei Estadual TO nº 3.461/2019 e Súmulas do STJ', 'https://www.al.to.leg.br/'],
+    fonte: ['Lei Estadual TO nº 3.461/2019 e Súmulas do STJ', 'https://www.al.to.leg.br/arquivos/lei_3461-2019_62254.PDF'],
     itens: [
       ['A absolvição criminal por falta de provas impede a punição administrativa pelo mesmo fato.', 'E', 'Só vinculam a esfera administrativa a negativa de autoria e a inexistência do fato. A falta de provas não impede a punição disciplinar.'],
       ['É permitida a prova emprestada no PAD, se autorizada pelo juízo competente e respeitados o contraditório e a ampla defesa.', 'C', 'É o teor da Súmula 591 do STJ. Sem autorização do juízo ou sem contraditório, a prova emprestada não vale no PAD.'],
       ['Caracterizada a hipótese legal de demissão, a autoridade pode optar por suspensão, conforme a conveniência do serviço.', 'E', 'Súmula 650 do STJ: a autoridade não dispõe de discricionariedade para aplicar pena diversa de demissão quando caracterizada hipótese que a exige.'],
       ['O policial civil deve cumprir a ordem do superior hierárquico, ainda que manifestamente ilegal, e comunicar o fato depois.', 'E', 'Ordem manifestamente ilegal não deve ser cumprida: a obediência não exclui a responsabilidade de quem a executa.'],
-    ],
-  },
-  {
-    aula: 'to-lei-1818-provimento-vacancia',
-    titulo: 'Provimento e Vacância na Lei nº 1.818/2007',
-    disciplina: 'estatuto-pcto',
-    carreiras: PCTO,
-    fonte: ['Lei Estadual TO nº 1.818/2007 e CF/88, art. 41', `${PLANALTO}constituicao/constituicao.htm`],
-    itens: [
-      ['Se o nomeado não tomar posse no prazo legal, será exonerado de ofício.', 'E', 'Sem posse não há investidura: a nomeação fica sem efeito. A exoneração de ofício cabe a quem tomou posse e não entrou em exercício.'],
-      ['Promoção e readaptação são, ao mesmo tempo, formas de provimento e de vacância.', 'C', 'Nos dois casos, o servidor deixa um cargo vago e ocupa outro.'],
-      ['Remoção é o deslocamento do servidor; redistribuição é o deslocamento do cargo.', 'C', 'Essa é a diferença que as bancas costumam inverter.'],
-    ],
-    multiplas: [
-      {
-        comando: 'Servidor estável teve a demissão anulada por decisão judicial. O retorno dele ao cargo, com ressarcimento das vantagens, chama-se:',
-        certa: 'reintegração.',
-        erradas: [
-          ['recondução.', 'Recondução é a volta ao cargo anterior por inabilitação em estágio probatório ou por reintegração do antigo ocupante.'],
-          ['reversão.', 'Reversão é o retorno do aposentado.'],
-          ['aproveitamento.', 'Aproveitamento é o retorno de quem estava em disponibilidade.'],
-          ['readaptação.', 'Readaptação decorre de limitação física ou mental.'],
-        ],
-        comentario: 'Anulada a demissão, há reintegração (art. 41, § 2º, da CF). Quem ocupava a vaga é reconduzido, aproveitado ou posto em disponibilidade.',
-      },
     ],
   },
   {
@@ -214,6 +181,7 @@ const BATERIAS: Bateria[] = [
           ['1.800 N.', 'Aqui a resistência foi subtraída, e não somada.'],
           ['2.400 N.', 'Esse valor é o da força resultante, sem considerar a resistência.'],
           ['12.000 N.', 'Esse valor é o do peso do carro com g = 10 m/s².'],
+        ['600 N.', 'É só o valor da resistência.'],
         ],
         comentario: 'Força resultante: 1.200 × 2 = 2.400 N. Como F − 600 = 2.400, a força motriz é 3.000 N.',
       },
@@ -224,6 +192,7 @@ const BATERIAS: Bateria[] = [
           ['40 m/s (144 km/h).', 'Faltou aplicar a raiz corretamente: √400 = 20.'],
           ['25 m/s (90 km/h).', 'Esse valor não satisfaz v² = μgR.'],
           ['16 m/s (57,6 km/h).', 'Esse valor não satisfaz v² = μgR.'],
+        ['400 m/s.', 'É o quadrado da velocidade, sem extrair a raiz.'],
         ],
         comentario: 'v = √(μgR) = √(0,8 × 10 × 50) = √400 = 20 m/s, ou 72 km/h.',
       },
@@ -247,6 +216,7 @@ const BATERIAS: Bateria[] = [
           ['20 m.', 'A distância não cresce na mesma proporção da velocidade.'],
           ['30 m.', 'O fator é o quadrado da razão entre as velocidades.'],
           ['80 m.', 'O fator é quatro, e não oito.'],
+        ['160 m.', 'Seria multiplicar por 16, e não por 4.'],
         ],
         comentario: 'A energia cinética depende do quadrado da velocidade. Dobrou a velocidade, a distância de frenagem quadruplica: 4 × 10 = 40 m.',
       },
@@ -257,6 +227,7 @@ const BATERIAS: Bateria[] = [
           ['10 m/s.', 'A massa total aumentou, então a velocidade tem de cair.'],
           ['5 m/s.', 'Isso só ocorreria se as massas fossem iguais.'],
           ['12,5 m/s.', 'A velocidade do conjunto não pode superar a do caminhão.'],
+        ['2 m/s.', 'Usa a massa do carro no lugar da do caminhão.'],
         ],
         comentario: 'Conservação da quantidade de movimento: 8.000 × 10 = (8.000 + 2.000) × v, logo v = 8 m/s.',
       },
@@ -280,6 +251,7 @@ const BATERIAS: Bateria[] = [
           ['240 N.', 'A razão entre as áreas é 20, e não 50.'],
           ['1.200 N.', 'A razão entre as áreas é 20, e não 10.'],
           ['12.000 N.', 'Força igual exigiria áreas iguais.'],
+        ['60 N.', 'Erra por um fator de dez.'],
         ],
         comentario: 'Princípio de Pascal: F/20 = 12.000/400, logo F = 600 N.',
       },
@@ -306,6 +278,7 @@ const BATERIAS: Bateria[] = [
           ['por lo tanto.', 'Indica conclusão.'],
           ['mientras.', 'Indica simultaneidade.'],
           ['ya que.', 'Indica causa.'],
+        ['además.', 'Acrescenta informação, sem ideia de oposição.'],
         ],
         comentario: '“Sin embargo” e “no obstante” marcam contraste: chovia muito, mas o condutor não reduziu a velocidade.',
       },
@@ -369,6 +342,7 @@ const BATERIAS: Bateria[] = [
           ['Parnaíba.', 'Parnaíba foi centro comercial, mas não capital da província.'],
           ['Campo Maior.', 'Campo Maior foi o local da Batalha do Jenipapo.'],
           ['São Raimundo Nonato.', 'A cidade dá acesso ao Parque Nacional da Serra da Capivara.'],
+        ['Floriano.', 'Fica no sul do estado e não foi capital.'],
         ],
         comentario: 'Oeiras foi a primeira capital. A mudança foi conduzida pelo presidente da província José Antônio Saraiva.',
       },
@@ -379,6 +353,7 @@ const BATERIAS: Bateria[] = [
           ['Serra das Confusões.', 'Também fica no Piauí, mas não é o sítio reconhecido em 1991.'],
           ['Chapada das Mesas.', 'Fica no Maranhão.'],
           ['Sete Cidades.', 'Fica no Piauí e tem formações rochosas, mas não é Patrimônio Mundial.'],
+        ['Lençóis Maranhenses.', 'Fica no Maranhão.'],
         ],
         comentario: 'A Serra da Capivara, na região de São Raimundo Nonato, foi inscrita na lista da Unesco em 1991.',
       },
@@ -403,6 +378,7 @@ const BATERIAS: Bateria[] = [
           ['defendia a volta da monarquia no Ceará.', 'O conflito foi entre oligarquias, e não contra a República.'],
           ['lutava pela abolição da escravidão no Cariri.', 'A escravidão já havia acabado em 1888.'],
           ['buscava separar o Cariri para criar um novo estado.', 'O objetivo era derrubar o governo estadual.'],
+        ['exigia a construção da ferrovia de Baturité.', 'A ferrovia é anterior ao conflito.'],
         ],
         comentario: 'Liderado por Floro Bartolomeu, o movimento reagiu à política das salvações do presidente Hermes da Fonseca.',
       },
@@ -413,6 +389,7 @@ const BATERIAS: Bateria[] = [
           ['Parnaíba.', 'O Parnaíba separa o Piauí do Maranhão.'],
           ['Acaraú.', 'O Acaraú corre no norte do estado, na região de Sobral.'],
           ['São Francisco.', 'O São Francisco não passa pelo Ceará.'],
+        ['Parnaibinha.', 'Não é o rio desse açude.'],
         ],
         comentario: 'O Castanhão regula o rio Jaguaribe, o principal do estado, e ajuda a abastecer a região de Fortaleza.',
       },
@@ -437,6 +414,7 @@ const BATERIAS: Bateria[] = [
           ['água pressurizada.', 'A água conduz eletricidade e expõe o operador a choque.'],
           ['espuma mecânica.', 'A espuma contém água e também conduz eletricidade.'],
           ['agente classe K.', 'É solução aquosa para óleo e gordura de cozinha.'],
+        ['água com aditivo espumante.', 'A água conduz corrente e expõe quem combate o fogo.'],
         ],
         comentario: 'É incêndio de classe C. O CO₂ não conduz eletricidade e não deixa resíduo no equipamento.',
       },
@@ -461,6 +439,7 @@ const BATERIAS: Bateria[] = [
           ['18%.', 'Esse valor conta apenas a frente do tronco.'],
           ['36%.', 'Esse valor corresponde à frente e às costas do tronco.'],
           ['45%.', 'Esse valor conta o tronco inteiro e um braço.'],
+        ['13,5%.', 'Conta só metade da frente do tronco e do braço.'],
         ],
         comentario: 'Frente do tronco: 18%. Cada braço: 9%. Total: 27%.',
       },
@@ -499,6 +478,7 @@ const BATERIAS: Bateria[] = [
           ['todos os meses, em caráter permanente e deliberativo.', 'Permanente e deliberativo é o Conselho de Saúde.'],
           ['a cada dois anos, para aprovar as contas do gestor.', 'Não é essa a periodicidade nem a finalidade.'],
           ['a cada cinco anos, apenas com representantes do governo.', 'Ela reúne vários segmentos sociais.'],
+        ['a cada três anos, para eleger o Secretário de Saúde.', 'A Conferência não elege o gestor.'],
         ],
         comentario: 'Art. 1º, § 1º, da Lei nº 8.142/1990. O Conselho é permanente; a Conferência é a cada quatro anos.',
       },
@@ -509,6 +489,7 @@ const BATERIAS: Bateria[] = [
           ['6.', 'Seis corresponderia a um quarto das vagas.'],
           ['8.', 'Oito corresponderia a um terço das vagas.'],
           ['18.', 'Dezoito corresponderia a três quartos das vagas.'],
+        ['16.', 'Seriam dois terços, acima da metade exigida.'],
         ],
         comentario: 'A representação dos usuários é paritária em relação ao conjunto dos demais segmentos, ou seja, metade: 12.',
       },
@@ -534,6 +515,7 @@ const BATERIAS: Bateria[] = [
           ['médico, cirurgião-dentista, psicólogo e agente comunitário de saúde.', 'A saúde bucal e a psicologia podem se somar, mas não integram o mínimo.'],
           ['enfermeiro, nutricionista, fisioterapeuta e técnico de enfermagem.', 'Falta o médico e o agente comunitário.'],
           ['médico, enfermeiro, assistente social e farmacêutico.', 'Faltam o técnico ou auxiliar e o agente comunitário.'],
+        ['enfermeiro, técnico de enfermagem, dentista e recepcionista.', 'Faltam o médico e o agente comunitário.'],
         ],
         comentario: 'É a composição mínima da PNAB. Agentes de combate às endemias e equipe de saúde bucal podem ser acrescentados.',
       },
@@ -559,6 +541,7 @@ const BATERIAS: Bateria[] = [
           ['imperícia.', 'Imperícia é falta de conhecimento ou de habilidade técnica.'],
           ['imprudência.', 'Imprudência é agir com precipitação, assumindo risco desnecessário.'],
           ['dolo.', 'Não houve intenção de causar dano.'],
+        ['iatrogenia inevitável.', 'A conferência evitaria o erro.'],
         ],
         comentario: 'Deixar de fazer o que o cuidado exige, como conferir a identificação, é negligência.',
       },
@@ -585,6 +568,7 @@ const BATERIAS: Bateria[] = [
           ['taquicardia e bradipneia.', 'Bradipneia é frequência respiratória abaixo do normal.'],
           ['bradicardia e taquipneia.', 'Bradicardia é frequência cardíaca abaixo de 60 bpm.'],
           ['normocardia e dispneia.', 'A frequência normal vai de 60 a 100 bpm, e dispneia é a dificuldade de respirar.'],
+        ['bradicardia e bradipneia.', 'Os dois valores estão acima do normal, e não abaixo.'],
         ],
         comentario: 'Referência do adulto: 60 a 100 bpm e 12 a 20 irpm. Os dois valores estão acima.',
       },
@@ -595,6 +579,7 @@ const BATERIAS: Bateria[] = [
           ['hidrocoloide.', 'Serve para feridas com pouca exsudação e sem infecção.'],
           ['hidrogel.', 'Hidrata tecido seco; aumentaria a umidade.'],
           ['filme transparente.', 'Não absorve exsudato.'],
+        ['gaze seca aderente.', 'Adere à ferida e aumenta o sangramento na troca.'],
         ],
         comentario: 'O alginato de cálcio absorve grande volume de exsudato e ajuda na hemostasia.',
       },
@@ -620,6 +605,7 @@ const BATERIAS: Bateria[] = [
           ['máscara cirúrgica.', 'Durante o transporte, quem usa a cirúrgica é o paciente.'],
           ['apenas luvas e avental.', 'São os itens da precaução de contato.'],
           ['máscara de tecido.', 'Não filtra aerossóis.'],
+        ['protetor facial isolado.', 'Não filtra o ar inspirado.'],
         ],
         comentario: 'Tuberculose, sarampo e varicela exigem precaução para aerossóis: PFF2 para o profissional e quarto com porta fechada.',
       },
@@ -645,6 +631,7 @@ const BATERIAS: Bateria[] = [
           ['0 °C e +4 °C.', 'A zero grau há risco de congelamento.'],
           ['−15 °C e −25 °C.', 'Temperatura negativa é de instâncias centrais, para algumas vacinas.'],
           ['+8 °C e +15 °C.', 'Acima de 8 °C a vacina perde potência.'],
+        ['+15 °C e +25 °C.', 'É temperatura ambiente, que inutiliza as vacinas.'],
         ],
         comentario: 'A faixa da sala de vacinação é de +2 °C a +8 °C, com registro de temperatura no início e no fim da jornada.',
       },
@@ -655,6 +642,7 @@ const BATERIAS: Bateria[] = [
           ['intramuscular.', 'É a via da hepatite B e da pentavalente, por exemplo.'],
           ['subcutânea.', 'É a via da tríplice viral e da febre amarela.'],
           ['oral.', 'É a via da vacina contra o rotavírus.'],
+        ['endovenosa.', 'Nenhuma vacina do calendário usa essa via.'],
         ],
         comentario: 'A BCG é aplicada ao nascer, em dose única, por via intradérmica, na região do deltoide direito.',
       },
@@ -678,6 +666,7 @@ const BATERIAS: Bateria[] = [
           ['21.', 'Seria o resultado para 500 mL no mesmo tempo.'],
           ['63.', 'Esse valor não resulta da fórmula V ÷ (T × 3).'],
           ['125.', 'Esse é o resultado em microgotas por minuto.'],
+        ['84.', 'É o dobro do valor correto.'],
         ],
         comentario: 'V ÷ (T × 3) = 1.000 ÷ 24 = 41,67, ou cerca de 42 gotas por minuto.',
       },
@@ -688,6 +677,7 @@ const BATERIAS: Bateria[] = [
           ['50 microgotas por minuto.', 'Esse é o valor em gotas por minuto.'],
           ['75 microgotas por minuto.', 'Metade do valor correto.'],
           ['240 microgotas por minuto.', 'O tempo é de 40 minutos, e não de 25.'],
+        ['100 microgotas por minuto.', 'Não considera o tempo de 40 minutos.'],
         ],
         comentario: '(100 × 60) ÷ 40 = 150 microgotas por minuto.',
       },
@@ -698,6 +688,7 @@ const BATERIAS: Bateria[] = [
           ['0,75 mL.', 'Houve erro de casa decimal.'],
           ['5 mL.', 'Cinco mililitros têm 500 mg.'],
           ['13,3 mL.', 'A regra de três foi invertida.'],
+        ['75 mL.', 'Erra por um fator de dez.'],
         ],
         comentario: '1 g = 1.000 mg. Se 1.000 mg estão em 10 mL, 750 mg estão em 7,5 mL.',
       },
@@ -708,6 +699,7 @@ const BATERIAS: Bateria[] = [
           ['5 g.', 'Cinco gramas é o que existe em cada 100 mL.'],
           ['50 g.', 'Seria o conteúdo de 1 litro.'],
           ['2,5 g.', 'Houve erro de casa decimal.'],
+        ['250 g.', 'Erra por um fator de dez.'],
         ],
         comentario: '5% significa 5 g em 100 mL. Em 500 mL, 5 × 5 = 25 g.',
       },
@@ -733,6 +725,7 @@ const BATERIAS: Bateria[] = [
           ['hidrocortisona endovenosa.', 'O corticoide é complementar e demora a agir.'],
           ['prometazina oral.', 'O anti-histamínico não reverte o choque.'],
           ['atropina endovenosa.', 'Atropina trata bradicardia, e não anafilaxia.'],
+        ['dipirona intramuscular.', 'Não reverte choque nem edema.'],
         ],
         comentario: 'No choque anafilático, a adrenalina intramuscular, na face lateral da coxa, vem primeiro.',
       },
@@ -743,6 +736,7 @@ const BATERIAS: Bateria[] = [
           ['10 minutos.', 'É o tempo da cor laranja.'],
           ['120 minutos.', 'É o tempo da cor verde.'],
           ['240 minutos.', 'É o tempo da cor azul.'],
+        ['zero minuto.', 'É a cor vermelha, de atendimento imediato.'],
         ],
         comentario: 'Vermelho, imediato; laranja, 10; amarelo, 60; verde, 120; azul, 240 minutos.',
       },
@@ -769,6 +763,7 @@ const BATERIAS: Bateria[] = [
           ['nas primeiras 12 horas de vida.', 'Coleta precoce demais pode dar resultado falso.'],
           ['entre o 15º e o 20º dia de vida.', 'O atraso prejudica o início do tratamento.'],
           ['aos 2 meses, com as primeiras vacinas.', 'É tarde para doenças que exigem tratamento nos primeiros dias.'],
+        ['aos 30 dias de vida.', 'Atrasa o diagnóstico de doenças tratáveis.'],
         ],
         comentario: 'A coleta entre o 3º e o 5º dia dá tempo de o metabolismo mostrar a alteração e de iniciar o tratamento.',
       },
@@ -833,48 +828,6 @@ const BATERIAS: Bateria[] = [
   },
 ];
 
-export const QUESTOES_POR_AULA: Questao[] = BATERIAS.flatMap((b) => {
-  const banca = b.banca ?? 'CEBRASPE / CESPE';
-  const comuns = {
-    concursoAlvo: b.carreiras,
-    concursoOrigem: 'Questões por aula',
-    cargoOrigem: 'Treino autoral',
-    ano: 2026,
-    disciplinaId: b.disciplina,
-    topicoId: b.aula,
-    topicoNome: b.titulo,
-    conceitoChave: '',
-    armadilha: '',
-    estrategia: '',
-    dificuldade: 'Médio' as const,
-    fonteNome: b.fonte[0],
-    fonteUrl: b.fonte[1],
-  };
-  return [
-    ...b.itens.map(([enunciado, gabarito, comentario], i) =>
-      criarCE({
-        ...comuns,
-        id: `aula-${b.aula}-ce-${i + 1}`,
-        numeroOriginal: i + 1,
-        enunciado,
-        gabarito,
-        explicacao: comentario,
-        justC: '',
-        justE: '',
-      })
-    ),
-    ...(b.multiplas ?? []).map((m, i) =>
-      criarMC({
-        ...comuns,
-        id: `aula-${b.aula}-mc-${i + 1}`,
-        banca,
-        numeroOriginal: b.itens.length + i + 1,
-        enunciado: m.comando,
-        corretaTexto: m.certa,
-        corretaJust: m.comentario,
-        distratores: m.erradas.map(([texto, just]) => ({ texto, just })),
-        explicacao: m.comentario,
-      })
-    ),
-  ];
-});
+const civis = carreirasPorAula(CONCURSOS_DATA);
+
+export const QUESTOES_POR_AULA: Questao[] = BATERIAS.flatMap((b) => questoesDaBateria(b, b.titulo, [...new Set([...b.carreiras, ...civis(b.aula)])]));

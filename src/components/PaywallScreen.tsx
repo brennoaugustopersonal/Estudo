@@ -11,13 +11,15 @@ import {
   RefreshCw,
   CheckCircle2,
   Download,
+  X,
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { PLANOS_ASSINATURA, formatarBRL, type PlanoAssinaturaId } from '../config/planos';
-import { obterRotuloStatusAssinatura } from '../utils/subscription';
+import { DIAS_ARREPENDIMENTO, obterRotuloStatusAssinatura } from '../utils/subscription';
 import { baixarDadosLgpdUsuario } from '../utils/lgpdExport';
 
 interface CheckoutResposta {
+  code?: 'pagamento_pendente' | 'assinatura_ativa';
   mode?: 'configured' | 'unconfigured';
   provider?: string;
   sessionId?: string;
@@ -25,7 +27,7 @@ interface CheckoutResposta {
   error?: string;
 }
 
-export const PaywallScreen: React.FC = () => {
+export const PaywallScreen: React.FC<{ onVoltar?: () => void }> = ({ onVoltar }) => {
   const { user, assinatura, statusAcesso, sair, obterIdToken } = useAuth();
   const [planoSelecionado, setPlanoSelecionado] = useState<PlanoAssinaturaId>('anual');
   const [metodo, setMetodo] = useState<'PIX' | 'CREDIT_CARD'>('PIX');
@@ -79,7 +81,7 @@ export const PaywallScreen: React.FC = () => {
             setMensagemRetorno({
               tipo: 'sucesso',
               texto:
-                'Pagamento confirmado pela Stripe! Caso o acesso ainda não tenha liberado automaticamente, aguarde alguns segundos ou fale com o administrador.',
+                'Pagamento confirmado! O acesso costuma liberar em alguns segundos. Se não liberar, atualize a página em um minuto; não é preciso pagar de novo.',
             });
           } else if (data.status === 'expired') {
             limparRetorno();
@@ -88,7 +90,7 @@ export const PaywallScreen: React.FC = () => {
             setMensagemRetorno({
               tipo: 'info',
               texto:
-                'Seu checkout Pix/cartão está aguardando confirmação da Stripe. Assim que o pagamento compensar, seu acesso será liberado.',
+                'O pagamento ainda está em processamento. Assim que for confirmado, seu acesso é liberado sozinho.',
             });
           }
         } catch {
@@ -108,6 +110,8 @@ export const PaywallScreen: React.FC = () => {
 
   // Aberta voluntariamente (trial ou plano ativo): sem tom de bloqueio.
   const acessoEmDia = statusAcesso.estado === 'trialing' || statusAcesso.estado === 'active';
+  // Cartão recusado: comprar outro plano cobraria duas vezes, então a saída é acertar o cartão atual.
+  const cartaoPendente = statusAcesso.estado === 'past_due' && Boolean(assinatura?.gatewayCustomerId);
   const tituloBloqueio =
     statusAcesso.estado === 'trialing'
       ? 'Escolha seu plano'
@@ -120,6 +124,28 @@ export const PaywallScreen: React.FC = () => {
       : statusAcesso.estado === 'canceled'
       ? 'Assinatura cancelada'
       : 'Renove sua assinatura para continuar';
+
+  const abrirPortal = async () => {
+    setCarregando(true);
+    setRespostaCheckout(null);
+    try {
+      const token = await obterIdToken();
+      const resposta = await fetch('/api/billing/portal', {
+        method: 'POST',
+        headers: token ? { Authorization: `Bearer ${token}` } : undefined,
+      });
+      const dados = (await resposta.json()) as { url?: string; error?: string };
+      if (!resposta.ok || !dados.url?.startsWith('https://')) {
+        setRespostaCheckout({ error: dados.error || 'Não foi possível abrir a página de pagamento agora.' });
+        return;
+      }
+      window.location.assign(dados.url);
+    } catch {
+      setRespostaCheckout({ error: 'Não foi possível abrir a página de pagamento agora. Tente novamente em instantes.' });
+    } finally {
+      setCarregando(false);
+    }
+  };
 
   const handleGerarPagamento = async () => {
     setCarregando(true);
@@ -156,7 +182,7 @@ export const PaywallScreen: React.FC = () => {
 
   return (
     <div className="min-h-screen bg-[#f8fafc] dark:bg-[#050506] text-slate-900 dark:text-[#cfcfd8] flex flex-col">
-      <header className="border-b border-slate-200 dark:border-[#1b1b22] bg-white dark:bg-[#0b0b0f]">
+      <header className="sticky top-0 z-10 border-b border-slate-200 dark:border-[#1b1b22] bg-white dark:bg-[#0b0b0f]">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
           <div className="text-base font-bold tracking-tight text-slate-900 dark:text-[#e6e6eb]">
             Meta<span className="text-orange-600 dark:text-[#f97316]">Concursos</span>
@@ -167,11 +193,11 @@ export const PaywallScreen: React.FC = () => {
             </span>
             <button
               type="button"
-              onClick={sair}
+              onClick={onVoltar || sair}
               className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-300 dark:border-[#23232c] text-slate-700 dark:text-[#cfcfd8] hover:bg-slate-100 dark:hover:bg-[#15151d] font-semibold cursor-pointer"
             >
-              <LogOut className="w-3.5 h-3.5" />
-              <span>Sair</span>
+              {onVoltar ? <X className="w-3.5 h-3.5" /> : <LogOut className="w-3.5 h-3.5" />}
+              <span>{onVoltar ? 'Voltar aos estudos' : 'Sair'}</span>
             </button>
           </div>
         </div>
@@ -186,15 +212,27 @@ export const PaywallScreen: React.FC = () => {
             {tituloBloqueio}
           </h1>
           <p className="text-sm text-slate-600 dark:text-[#9898a6] leading-relaxed">
-            {statusAcesso.estado === 'trialing'
-              ? 'Ao pagar, o plano começa na hora e substitui o teste grátis. No cartão, a assinatura renova sozinha e pode ser trocada depois em Minha Conta. Status atual: '
-              : statusAcesso.estado === 'active'
-              ? 'Seu acesso continua liberado. No Pix, os dias do novo plano somam ao prazo atual. Status atual: '
-              : 'Seu progresso, questões resolvidas, XP e anotações estão 100% preservados. Status atual: '}
-            <strong className="text-slate-900 dark:text-[#facc15]">
-              {obterRotuloStatusAssinatura(assinatura?.status)}
-            </strong>
-            . Escolha um plano abaixo para pagar via <strong>Stripe</strong> (Pix ou cartão).
+            {cartaoPendente ? (
+              <>
+                O banco recusou a cobrança da renovação.{' '}
+                {statusAcesso.temAcesso
+                  ? `Seu acesso continua por mais ${statusAcesso.diasRestantesAcesso} ${statusAcesso.diasRestantesAcesso === 1 ? 'dia' : 'dias'}. `
+                  : 'Seu progresso está guardado. '}
+                Atualize o cartão ou pague a fatura em aberto para continuar.
+              </>
+            ) : (
+              <>
+                {statusAcesso.estado === 'trialing'
+                  ? 'Ao pagar, o plano começa na hora e substitui o teste grátis. No cartão, a assinatura renova sozinha e pode ser trocada ou cancelada em Minha Conta. Status atual: '
+                  : statusAcesso.estado === 'active'
+                  ? 'Seu acesso continua liberado. No Pix, os dias do novo plano somam ao prazo atual. Status atual: '
+                  : 'Seu progresso, questões resolvidas, XP e anotações continuam guardados. Status atual: '}
+                <strong className="text-slate-900 dark:text-[#facc15]">
+                  {obterRotuloStatusAssinatura(assinatura?.status, assinatura)}
+                </strong>
+                . Escolha um plano e pague com Pix ou cartão.
+              </>
+            )}
           </p>
         </div>
 
@@ -216,6 +254,28 @@ export const PaywallScreen: React.FC = () => {
           </div>
         )}
 
+        {cartaoPendente ? (
+          <div className="max-w-xl mx-auto rounded-2xl bg-white dark:bg-[#0b0b0f] border border-slate-200 dark:border-[#1b1b22] p-6 space-y-4">
+            <button
+              type="button"
+              disabled={carregando}
+              onClick={abrirPortal}
+              className="w-full py-3.5 px-4 rounded-xl bg-orange-600 hover:bg-orange-500 text-white text-sm font-bold inline-flex items-center justify-center gap-2 transition-colors cursor-pointer disabled:opacity-60"
+            >
+              {carregando ? <RefreshCw className="w-4 h-4 animate-spin" /> : <CreditCard className="w-4 h-4" />}
+              <span>Atualizar cartão e pagar</span>
+            </button>
+            <p className="text-xs text-slate-600 dark:text-[#9898a6] leading-relaxed">
+              Você também pode cancelar a assinatura nessa mesma página. Depois de encerrada, dá para escolher outro plano aqui.
+            </p>
+            {respostaCheckout?.error && (
+              <p role="alert" className="text-xs text-amber-900 dark:text-[#fde68a]">
+                {respostaCheckout.error}
+              </p>
+            )}
+          </div>
+        ) : (
+        <>
         {/* Seleção de Planos */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
           {PLANOS_ASSINATURA.map((plano) => {
@@ -302,7 +362,7 @@ export const PaywallScreen: React.FC = () => {
               }`}
             >
               <QrCode className="w-4 h-4" />
-              <span>Pix (Avulso p/ ciclo)</span>
+              <span>Pix (sem renovação)</span>
             </button>
             <button
               type="button"
@@ -314,28 +374,13 @@ export const PaywallScreen: React.FC = () => {
               }`}
             >
               <CreditCard className="w-4 h-4" />
-              <span>Cartão (Recorrente)</span>
+              <span>Cartão (renova sozinho)</span>
             </button>
           </div>
 
           {assinatura?.gatewayCustomerId && (
             <button type="button" disabled={carregando} className="min-h-11 w-full text-sm font-semibold underline"
-              onClick={async () => {
-                setCarregando(true);
-                try {
-                  const token = await obterIdToken();
-                  const resposta = await fetch('/api/billing/portal', {
-                    method: 'POST', headers: { Authorization: `Bearer ${token}` },
-                  });
-                  const dados = await resposta.json();
-                  if (!resposta.ok || !dados.url?.startsWith('https://')) throw new Error();
-                  window.location.assign(dados.url);
-                } catch {
-                  setRespostaCheckout({ error: 'Não foi possível abrir o portal de faturas agora.' });
-                } finally {
-                  setCarregando(false);
-                }
-              }}>
+              onClick={abrirPortal}>
               Gerenciar assinatura e faturas existentes
             </button>
           )}
@@ -348,13 +393,13 @@ export const PaywallScreen: React.FC = () => {
             {carregando ? (
               <>
                 <RefreshCw className="w-4 h-4 animate-spin" />
-                <span>Abrindo checkout seguro Stripe...</span>
+                <span>Abrindo o pagamento...</span>
               </>
             ) : (
               <span>
                 {metodo === 'PIX'
-                  ? 'Pagar com Pix via Stripe'
-                  : 'Assinar no cartão via Stripe'}
+                  ? 'Pagar com Pix'
+                  : 'Assinar no cartão'}
               </span>
             )}
           </button>
@@ -366,8 +411,15 @@ export const PaywallScreen: React.FC = () => {
             >
               <AlertCircle className="w-4 h-4 shrink-0 mt-0.5 text-amber-600 dark:text-[#facc15]" />
               <div className="space-y-1">
-                <p className="font-semibold">Configuração Stripe</p>
+                <p className="font-semibold">
+                  {respostaCheckout.code ? 'Você já tem uma assinatura' : 'Pagamento não iniciado'}
+                </p>
                 <p className="leading-relaxed">{respostaCheckout.error}</p>
+                {respostaCheckout.code && (
+                  <button type="button" disabled={carregando} onClick={abrirPortal} className="min-h-11 font-bold underline underline-offset-4 cursor-pointer">
+                    Gerenciar assinatura
+                  </button>
+                )}
               </div>
             </div>
           )}
@@ -379,10 +431,17 @@ export const PaywallScreen: React.FC = () => {
               rel="noopener noreferrer"
               className="w-full py-2.5 px-4 rounded-xl border border-orange-500 text-orange-700 dark:text-[#facc15] font-bold text-xs inline-flex items-center justify-center gap-2 hover:bg-orange-50 dark:hover:bg-orange-950/30"
             >
-              <span>Abrir checkout Stripe em nova aba</span>
+              <span>Abrir o pagamento em nova aba</span>
               <ExternalLink className="w-3.5 h-3.5" />
             </a>
           )}
+
+          <p className="text-[11px] text-slate-600 dark:text-[#9898a6] leading-relaxed">
+            {metodo === 'PIX'
+              ? 'Pagamento único: o acesso vale pelo período do plano e não há nova cobrança.'
+              : 'Renova no fim de cada período até você cancelar. O cancelamento é em Minha Conta e o período já pago continua valendo.'}{' '}
+            Você tem {DIAS_ARREPENDIMENTO} dias após a compra para desistir e receber o dinheiro de volta.
+          </p>
 
           <div className="flex flex-col sm:flex-row items-center justify-between gap-2 pt-2 border-t border-slate-100 dark:border-[#1b1b22] text-[11px] text-slate-500 dark:text-[#848494]">
             <span className="inline-flex items-center gap-1.5">
@@ -407,6 +466,8 @@ export const PaywallScreen: React.FC = () => {
             )}
           </div>
         </div>
+        </>
+        )}
       </main>
     </div>
   );

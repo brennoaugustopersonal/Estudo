@@ -91,7 +91,7 @@ export const CURADORIA_TRANSITO: Record<string, CuradoriaTopicoTeoria> = {
       titulo: 'Prazos do Processo Administrativo de Trânsito',
       colunas: ['Etapa', 'Prazo', 'Consequência ou observação'],
       linhas: [
-        ['Notificação da autuação (NA)', 'Expedida em até 30 dias da infração', 'Fora do prazo, o auto é arquivado (art. 281, parágrafo único, II)'],
+        ['Notificação da autuação (NA)', 'Expedida em até 30 dias da infração', 'Fora do prazo, o auto é arquivado (art. 281, § 1º, II)'],
         ['Indicação do condutor (FICI)', '30 dias da notificação da autuação', 'Prazo ampliado pela Lei 14.071/2020 (antes eram 15 dias)'],
         ['Notificação da penalidade (NP)', '180 dias sem defesa prévia ou 360 dias com defesa prévia tempestiva', 'Sob pena de decadência (Lei 14.229/2021)'],
         ['Recurso à JARI', 'Prazo não inferior a 30 dias; a JARI julga em até 30 dias', 'Sem julgamento no prazo, o recurso ganha efeito suspensivo · Não exige depósito prévio (SV 21)'],
@@ -133,7 +133,7 @@ export const CURADORIA_TRANSITO: Record<string, CuradoriaTopicoTeoria> = {
       },
     ],
     dicasProva: [
-      'Sem expedição da notificação da autuação em 30 dias, o auto é arquivado e o registro julgado insubsistente (art. 281, parágrafo único, II).',
+      'Sem expedição da notificação da autuação em 30 dias, o auto é arquivado e o registro julgado insubsistente (art. 281, § 1º, II).',
       'Quem adere ao SNE e não recorre paga a multa com 40% de desconto; fora dele, o desconto é de 20% até o vencimento (art. 284).',
       'Se o veículo de pessoa jurídica não tiver o condutor indicado no prazo, lavra-se nova multa ao proprietário, mantida a original (art. 257, § 8º).',
     ],

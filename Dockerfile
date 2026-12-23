@@ -14,5 +14,6 @@ COPY --from=build /app/dist ./dist
 COPY package.json server.ts firebase-applet-config.json ./
 # Utilitários importados pelo server.ts (a pasta inteira evita quebrar o boot quando surgir um import novo)
 COPY src/utils ./src/utils
+COPY src/config ./src/config
 EXPOSE 8080
 CMD ["npx", "tsx", "server.ts"]

@@ -131,7 +131,7 @@ test('espelhos: indicar cobertura sem prometer aprovação nem liberar XP por c�
       assert.ok(d.feedback.length > 0);
     }
   }
-  assert.ok(comCobertura >= CASOS_DISCURSIVOS.length - 4, `Espelhos com pelo menos 50% de cobertura: ${comCobertura}`);
+  assert.ok(comCobertura === CASOS_DISCURSIVOS.length, `Espelhos com pelo menos 50% de cobertura: ${comCobertura}`);
 });
 
 test('Polícia Penal 05: reconhecer frações, CLT e LEP em resposta própria', () => {

@@ -32,7 +32,8 @@ const corpo = (lei: string, numero: string) => artigo(lei, numero).p.map(textoDe
 test('todas as leis têm texto, sem anotação da consolidação perdida no meio do artigo', () => {
   for (const [id, lei] of textos) {
     assert.equal(lei.id, id);
-    assert.ok(lei.blocos.filter(ehArtigo).length >= 4, id);
+    // A Lei nº 10.446/2002 tem só dois artigos.
+    assert.ok(lei.blocos.filter(ehArtigo).length >= 2, id);
     const numeros = lei.blocos.filter(ehArtigo).filter((a) => a.n !== 'Anexo I').map((a) => a.n);
     // Número repetido é erro de leitura da página.
     assert.deepEqual(numeros.filter((n, i) => numeros.indexOf(n) !== i), [], id);
@@ -41,6 +42,15 @@ test('todas as leis têm texto, sem anotação da consolidação perdida no meio
       for (const p of a.p) assert.doesNotMatch(textoDe(p), /\((?:Artigo|Parágrafo|Inciso|Alínea)[^)]*(?:acrescid|redação dada)|&[a-z]+;/i, `${id} ${a.n}`);
     }
   }
+});
+
+test('nenhum dispositivo aparece vazio: o aluno lê o texto ou o motivo de ele não existir', () => {
+  const soMarcador = /^\s*(?:(?:§ ?\d+º?(?:-[A-Z])?|Parágrafo único|[IVXLC]+(?:-[A-Z])? ?[-–]?|[a-z]\))\.?|\.)?\s*$/;
+  for (const [id, lei] of textos) {
+    for (const a of lei.blocos.filter(ehArtigo)) for (const p of a.p) assert.doesNotMatch(textoDe(p), soMarcador, `${id} ${a.n}`);
+  }
+  assert.match(corpo('ctb', '147'), /§ 6º \(Revogado\)/);
+  assert.match(corpo('cpm', '236'), /III - \(Não recepcionado pela Constituição, segundo o STF\)/);
 });
 
 test('o texto traz as mudanças de 2025 e 2026', () => {

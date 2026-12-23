@@ -2,7 +2,7 @@ import { MEDALHAS_PADRAO } from './gamification';
 import { filtrarAreasLocais } from './studentStorage';
 import { vinculos } from './versoesQuestoes';
 import { sanitizarMetas, METAS_PADRAO } from './goals';
-import { CONFIG_CRONOGRAMA_PADRAO } from './cronogramaEngine';
+import { CONFIG_CRONOGRAMA_PADRAO } from '../config/cronograma';
 import {
   sanitizarConcursoId, sanitizarMapaSeguro, sanitizarQuestoesRecortadasImportadas,
   sanitizarEstadoCronogramaImportado, sanitizarHistoricoDiscursivasImportado,

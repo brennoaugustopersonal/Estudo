@@ -58,7 +58,7 @@ export const AULAS_CONSTITUCIONAL: TopicoTeoriaItem[] = [
     ],
     dicas: [
       'Se a alternativa começa com verbo, pertence aos objetivos.',
-      'Edital publicado antes da EC 141/2026 cobra a jornada de 44 horas.',
+      'Edital publicado antes da EC 141/2026 cobra 44 horas. Pela regra de transição, o limite é de 42 horas desde dezembro de 2026 e de 40 a partir de dezembro de 2027.',
     ],
     pegadinhas: [
       ['Erradicar a pobreza é objetivo.', 'Apresentar como fundamento.'],

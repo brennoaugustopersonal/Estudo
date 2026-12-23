@@ -12,6 +12,7 @@ import { CONCURSOS_DATA } from '../data/concursos';
 import type { CategoriaCarreira, Concurso, ConcursoId, RegiaoBrasil } from '../types';
 
 import { useApp } from '../context/AppContext';
+import { grupoDaCarreira } from '../utils/gruposCarreira';
 import { chaveAluno } from '../utils/studentStorage';
 
 interface CarreiraSelectorModalProps {
@@ -39,8 +40,14 @@ const CATEGORIAS_FILTRO: { id: 'TODAS' | CategoriaCarreira; label: string }[] = 
   { id: 'CFO', label: 'CFO / Oficiais' },
   { id: 'PF_PRF', label: 'PF / PRF' },
   { id: 'POLICIA_PENAL', label: 'Polícia Penal' },
+  { id: 'GOVERNO_MA', label: 'Governo do Maranhão' },
+  { id: 'IMPERATRIZ', label: 'Prefeitura de Imperatriz' },
   { id: 'OUTRAS', label: 'Outras' },
 ];
+
+const ORGAOS_MA = [
+  ...new Set(CONCURSOS_DATA.filter((c) => c.categoria === 'GOVERNO_MA').map((c) => c.subcategoria ?? '')),
+].sort((a, b) => a.localeCompare(b, 'pt-BR'));
 
 function normalizar(texto: string): string {
   return texto
@@ -70,6 +77,7 @@ export const CarreiraSelectorModal: React.FC<CarreiraSelectorModalProps> = ({
   const [busca, setBusca] = useState('');
   const [regiao, setRegiao] = useState<'TODAS' | RegiaoBrasil>('TODAS');
   const [categoria, setCategoria] = useState<'TODAS' | CategoriaCarreira>('TODAS');
+  const [orgao, setOrgao] = useState('TODOS');
   const [somenteFavoritos, setSomenteFavoritos] = useState(false);
   const STORAGE_FAVORITOS_KEY = chaveAluno(useApp().uid, 'carreiras');
   const [favoritos, setFavoritos] = useState<ConcursoId[]>(() => carregarFavoritos(STORAGE_FAVORITOS_KEY));
@@ -108,6 +116,7 @@ export const CarreiraSelectorModal: React.FC<CarreiraSelectorModalProps> = ({
     setBusca('');
     setRegiao('TODAS');
     setCategoria('TODAS');
+    setOrgao('TODOS');
     setSomenteFavoritos(false);
   };
 
@@ -117,7 +126,8 @@ export const CarreiraSelectorModal: React.FC<CarreiraSelectorModalProps> = ({
     const match = CONCURSOS_DATA.filter((c) => {
       if (somenteFavoritos && !favoritosSet.has(c.id)) return false;
       if (regiao !== 'TODAS' && c.regiao !== regiao) return false;
-      if (categoria !== 'TODAS' && c.categoria !== categoria) return false;
+      if (categoria !== 'TODAS' && c.categoria !== categoria && grupoDaCarreira(c) !== categoria) return false;
+      if (categoria === 'GOVERNO_MA' && orgao !== 'TODOS' && c.subcategoria !== orgao) return false;
       if (!termo) return true;
       const haystack = normalizar(
         `${c.sigla} ${c.nome} ${c.cargo} ${c.orgao} ${c.banca} ${c.uf || ''} ${c.regiao || ''} ${c.subcategoria || ''}`
@@ -141,7 +151,7 @@ export const CarreiraSelectorModal: React.FC<CarreiraSelectorModalProps> = ({
 
       return a.sigla.localeCompare(b.sigla, 'pt-BR');
     });
-  }, [busca, regiao, categoria, somenteFavoritos, favoritosSet, concursoAtivoId]);
+  }, [busca, regiao, categoria, orgao, somenteFavoritos, favoritosSet, concursoAtivoId]);
 
   const contagensRegiao = useMemo(() => {
     const mapa: Record<string, number> = { TODAS: CONCURSOS_DATA.length };
@@ -201,6 +211,9 @@ export const CarreiraSelectorModal: React.FC<CarreiraSelectorModalProps> = ({
           <div className="text-[11px] text-slate-500 dark:text-[#9898a6] truncate">
             {c.uf || 'BR'} · {c.banca} · {c.formatoProva.startsWith('Certo') ? 'C/E' : 'Múltipla'}
           </div>
+          {c.situacao && (
+            <div className="text-[11px] font-semibold text-amber-800 dark:text-[#facc15] truncate">{c.situacao.rotulo}</div>
+          )}
         </div>
 
         <button
@@ -271,7 +284,7 @@ export const CarreiraSelectorModal: React.FC<CarreiraSelectorModalProps> = ({
                 type="search"
                 value={busca}
                 onChange={(e) => setBusca(e.target.value)}
-                placeholder="Buscar por UF, estado, sigla, banca ou força (ex: SP, PMMG, ESA, PRF, Vunesp)..."
+                placeholder="Buscar por estado, cargo, órgão, sigla ou banca (ex.: PMMG, Detran, professor, FCC)..."
                 aria-label="Buscar carreira"
                 className="w-full h-11 pl-10 pr-4 rounded-xl bg-white dark:bg-[#101016] border border-slate-200 dark:border-[#23232c] text-sm text-slate-900 dark:text-[#e6e6eb] placeholder:text-slate-400 dark:placeholder:text-[#6f6f7e] focus:outline-none focus:border-orange-500 dark:focus:border-[#f97316]"
               />
@@ -325,7 +338,11 @@ export const CarreiraSelectorModal: React.FC<CarreiraSelectorModalProps> = ({
                 <button
                   key={cat.id}
                   type="button"
-                  onClick={() => setCategoria(cat.id)}
+                  aria-pressed={ativo}
+                  onClick={() => {
+                    setCategoria(cat.id);
+                    setOrgao('TODOS');
+                  }}
                   className={`px-2.5 py-1 rounded-md text-[11px] font-semibold whitespace-nowrap shrink-0 border transition-colors cursor-pointer ${
                     ativo
                       ? 'border-orange-500 dark:border-[#f97316] text-orange-700 dark:text-[#fdba74] bg-orange-50 dark:bg-orange-950/35'
@@ -337,6 +354,26 @@ export const CarreiraSelectorModal: React.FC<CarreiraSelectorModalProps> = ({
               );
             })}
           </div>
+
+          {categoria === 'GOVERNO_MA' && (
+            <div className="flex items-center gap-1.5 overflow-x-auto pb-0.5" role="group" aria-label="Órgão do Governo do Maranhão">
+              {['TODOS', ...ORGAOS_MA].map((o) => (
+                <button
+                  key={o}
+                  type="button"
+                  aria-pressed={orgao === o}
+                  onClick={() => setOrgao(o)}
+                  className={`px-2.5 py-1 rounded-md text-[11px] font-semibold whitespace-nowrap shrink-0 border transition-colors cursor-pointer ${
+                    orgao === o
+                      ? 'border-slate-900 bg-slate-900 text-white dark:border-orange-600 dark:bg-orange-600'
+                      : 'border-slate-200 text-slate-600 hover:border-slate-400 dark:border-[#1f1f27] dark:text-[#9898a6] dark:hover:border-[#343442]'
+                  }`}
+                >
+                  {o === 'TODOS' ? 'Todos os órgãos' : o}
+                </button>
+              ))}
+            </div>
+          )}
         </div>
 
         {/* Lista de Resultados */}

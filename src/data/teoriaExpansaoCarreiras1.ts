@@ -98,24 +98,6 @@ export const TEORIA_EXPANSAO_CARREIRAS_1: Record<string, TopicoTeoriaItem[]> = {
       questoesRelacionadasIds: ['carreira-pcma-eca-01'],
     },
   ],
-  'legislacao-imperatriz': [
-    {
-      id: 'lei-organica-imperatriz',
-      titulo: 'Lei Orgânica do Município de Imperatriz (Estrutura, Poderes e Competências)',
-      subtitulo: 'Autonomia Municipal, Poder Legislativo/Executivo, Bens Municipais e Segurança Urbana',
-      artigosOuFundamentos: [
-        'CF/88 Arts. 29 e 30 c/c Lei Orgânica de Imperatriz (promulgada em 1990 com emendas posteriores)',
-        'Competência privativa do Município: legislar sobre assuntos de interesse local, suplementar legislação federal/estadual, organizar trânsito e transporte coletivo local',
-        'Guarda Municipal prevista para proteção de bens, serviços e instalações do Município (Art. 144, § 8º CF)',
-        'Bens Municipais: uso comum do povo, uso especial e dominicais; alienação de imóveis exige autorização legislativa, interesse público e licitação',
-      ],
-      resumoDoutrinario:
-        'A Lei Orgânica funciona como a "Constituição" do Município de Imperatriz, votada em dois turnos pela Câmara Municipal com interstício mínimo de 10 dias e aprovada por 2/3 dos vereadores (Art. 29 CF). Disciplina a organização dos Poderes Executivo (Prefeito e Secretários) e Legislativo (Câmara de Vereadores — não existe Poder Judiciário Municipal!), a fiscalização contábil (com auxílio do Tribunal de Contas do Estado do Maranhão — TCE/MA), o processo legislativo municipal, a gestão dos bens municipais e as políticas de mobilidade urbana (SETRAN) e segurança municipal (GMI).',
-      armadilhaBanca:
-        'Afirmar que a Lei Orgânica Municipal é promulgada pelo Prefeito ou que o Município de Imperatriz possui Poder Judiciário próprio ou Tribunal de Contas Municipal. ERRADO! A Lei Orgânica é promulgada pela própria Câmara Municipal, não existe Judiciário municipal e as contas de Imperatriz são fiscalizadas pelo TCE-MA.',
-      questoesRelacionadasIds: ['carreira-itz-lom-01'],
-    },
-  ],
   'administrativo': [
     {
       id: 'licitacoes-14133',

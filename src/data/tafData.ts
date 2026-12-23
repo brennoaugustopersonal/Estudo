@@ -2,11 +2,13 @@ import { TabelaTAFCarreira } from '../types/autonomy';
 import { TABELAS_TAF_MILITARES } from './tafMilitares';
 import { TABELAS_TAF_SUTRAN_ENFERMAGEM } from './tafSutranEnfermagem';
 import { completarTabelasTAFNacionais } from './tafNacional';
+import { aplicarEditais } from './tafEditais';
 
-export const TABELAS_TAF_CARREIRAS: TabelaTAFCarreira[] = completarTabelasTAFNacionais([
+/** Tabelas de treino do app, usadas quando não há edital. Seguem valendo para ler marcas antigas do histórico. */
+export const TABELAS_TAF_REFERENCIA: TabelaTAFCarreira[] = completarTabelasTAFNacionais([
   {
     concursoId: 'pcma-investigador',
-    tituloEdital: 'TAF Oficial — Polícia Civil do Maranhão (Oficial Investigador)',
+    tituloEdital: 'TAF de referência — Polícia Civil do Maranhão (Oficial Investigador)',
     resumoBanca: 'Padrão CEBRASPE · Caráter eliminatório com exigência mínima em todos os testes.',
     exercicios: [
       {
@@ -60,64 +62,9 @@ export const TABELAS_TAF_CARREIRAS: TabelaTAFCarreira[] = completarTabelasTAFNac
     ],
   },
   {
-    concursoId: 'pf-agente',
-    tituloEdital: 'TAF Oficial — Polícia Federal (Agente / Escrivão / Papiloscopista)',
-    resumoBanca: 'Padrão CEBRASPE · Eliminatório (mínimo 2,0 pts por teste e média mínima 3,0 pts nos 4 testes, incluindo Natação 50m).',
-    exercicios: [
-      {
-        id: 'pf-barra',
-        nome: 'Barra Fixa (M: Dinâmica / F: Estática em segundos)',
-        unidade: 'REPETICOES',
-        unidadeLabel: 'reps (M) / seg (F)',
-        menorMelhor: false,
-        minimoMasculino: 3,
-        maximoMasculino: 12,
-        minimoFeminino: 15,
-        maximoFeminino: 35,
-        observacaoEdital: 'Pegada pronada obrigatória na PF (dorso da mão voltado para o rosto). Sem balanço de pernas.',
-      },
-      {
-        id: 'pf-impulsao',
-        nome: 'Impulsão Horizontal',
-        unidade: 'CENTIMETROS',
-        unidadeLabel: 'cm',
-        menorMelhor: false,
-        minimoMasculino: 214,
-        maximoMasculino: 244,
-        minimoFeminino: 166,
-        maximoFeminino: 196,
-        observacaoEdital: 'Índice de corte rigoroso da PF: 2,14m (M) e 1,66m (F) para pontuação mínima (2,0 pts).',
-      },
-      {
-        id: 'pf-natacao',
-        nome: 'Natação 50 Metros (Estilo Livre)',
-        unidade: 'SEGUNDOS',
-        unidadeLabel: 'segundos',
-        menorMelhor: true,
-        minimoMasculino: 41,
-        maximoMasculino: 31,
-        minimoFeminino: 47,
-        maximoFeminino: 37,
-        observacaoEdital: 'Piscina de 25m ou 50m. Proibido tocar o fundo da piscina ou apoiar-se nas raias. Menor tempo = maior nota.',
-      },
-      {
-        id: 'pf-corrida-12',
-        nome: 'Corrida de 12 Minutos',
-        unidade: 'METROS',
-        unidadeLabel: 'metros',
-        menorMelhor: false,
-        minimoMasculino: 2300,
-        maximoMasculino: 2900,
-        minimoFeminino: 1950,
-        maximoFeminino: 2500,
-        observacaoEdital: 'Mínimo 2.300m (M) e 1.950m (F) para nota 2,0. Recomenda-se treinar acima de 2.500m (M) / 2.150m (F) para garantir média 3,0.',
-      },
-    ],
-  },
-  {
     concursoId: 'gmi-imperatriz',
-    tituloEdital: 'TAF Oficial — Guarda Municipal de Imperatriz (GMI · FSADU)',
-    resumoBanca: 'Padrão FSADU · Caráter eliminatório para ingresso no curso de formação da GMI.',
+    tituloEdital: 'TAF de referência — Guarda Municipal de Imperatriz (GMI)',
+    resumoBanca: 'Tabela antiga de treino, mantida para o histórico de marcas. A tela usa os índices do Edital nº 001/2018.',
     exercicios: [
       {
         id: 'gmi-barra',
@@ -141,7 +88,7 @@ export const TABELAS_TAF_CARREIRAS: TabelaTAFCarreira[] = completarTabelasTAFNac
         maximoMasculino: 42,
         minimoFeminino: 18,
         maximoFeminino: 32,
-        observacaoEdital: 'Masculino: 4 apoios (mãos e pontas dos pés). Feminino: 6 apoios (joelhos permitidos conforme edital municipal).',
+        observacaoEdital: 'Masculino: 4 apoios (mãos e pontas dos pés). Feminino: 6 apoios, com os joelhos no solo, salvo regra diferente do edital.',
       },
       {
         id: 'gmi-abdominal',
@@ -165,14 +112,14 @@ export const TABELAS_TAF_CARREIRAS: TabelaTAFCarreira[] = completarTabelasTAFNac
         maximoMasculino: 2700,
         minimoFeminino: 1800,
         maximoFeminino: 2300,
-        observacaoEdital: 'Clima quente de Imperatriz/MA: treine hidratação e ritmo constante (pace ~5:15/km M / ~6:20/km F).',
+        observacaoEdital: 'No calor de Imperatriz, treine hidratação e ritmo constante.',
       },
     ],
   },
   {
     concursoId: 'transito-imperatriz',
-    tituloEdital: 'TAF Referência — Agente de Trânsito de Imperatriz (SETRAN · FSADU)',
-    resumoBanca: 'Índices de aptidão física de referência para agentes de fiscalização viária municipal.',
+    tituloEdital: 'TAF de referência — Agente de Trânsito de Imperatriz (SETRAN)',
+    resumoBanca: 'Tabela antiga de treino, mantida para o histórico de marcas. A tela usa os índices do Edital nº 002/2019.',
     exercicios: [
       {
         id: 'setran-flexao',
@@ -208,13 +155,13 @@ export const TABELAS_TAF_CARREIRAS: TabelaTAFCarreira[] = completarTabelasTAFNac
         maximoMasculino: 2600,
         minimoFeminino: 1650,
         maximoFeminino: 2200,
-        observacaoEdital: 'Capacidade aeróbica mínima de referência em concursos municipais de agentes de trânsito.',
+        observacaoEdital: 'Vale a distância percorrida em 12 minutos.',
       },
     ],
   },
   {
     concursoId: 'transito-nacional',
-    tituloEdital: 'TAF Oficial — PRF & Agentes de Trânsito Estaduais/Municipais',
+    tituloEdital: 'TAF de referência — PRF & Agentes de Trânsito Estaduais/Municipais',
     resumoBanca: 'Padrão PRF / CEBRASPE (Barra Fixa, Shuttle Run, Impulsão, Abdominal e Corrida 12 min).',
     exercicios: [
       {
@@ -269,7 +216,7 @@ export const TABELAS_TAF_CARREIRAS: TabelaTAFCarreira[] = completarTabelasTAFNac
   },
   {
     concursoId: 'pmma-soldado',
-    tituloEdital: 'TAF Oficial — Polícia Militar do Maranhão (PMMA · Soldado / CFO)',
+    tituloEdital: 'TAF de referência — Polícia Militar do Maranhão (PMMA · Soldado / CFO)',
     resumoBanca: 'Padrão PMMA · Eliminatório (Barra Fixa, Abdominal Remador, Flexão de Braços e Corrida 2.400m).',
     exercicios: [
       {
@@ -312,7 +259,7 @@ export const TABELAS_TAF_CARREIRAS: TabelaTAFCarreira[] = completarTabelasTAFNac
   },
   {
     concursoId: 'policia-penal',
-    tituloEdital: 'TAF Oficial — Polícia Penal (SEAP-MA & SENAPPEN Federal)',
+    tituloEdital: 'TAF de referência — Polícia Penal Federal',
     resumoBanca: 'Padrão CEBRASPE / Polícia Penal · Eliminatório em todos os 4 exercícios.',
     exercicios: [
       {
@@ -325,7 +272,7 @@ export const TABELAS_TAF_CARREIRAS: TabelaTAFCarreira[] = completarTabelasTAFNac
         maximoMasculino: 10,
         minimoFeminino: 12,
         maximoFeminino: 30,
-        observacaoEdital: 'Pegada pronada ou supinada (verificar edital específico SEAP-MA / SENAPPEN).',
+        observacaoEdital: 'Pegada pronada ou supinada (verificar o edital).',
       },
       {
         id: 'pp-impulsao',
@@ -367,7 +314,7 @@ export const TABELAS_TAF_CARREIRAS: TabelaTAFCarreira[] = completarTabelasTAFNac
   },
   {
     concursoId: 'pcto-investigador',
-    tituloEdital: 'TAF Oficial — Polícia Civil do Tocantins (PC-TO · Oficial Investigador)',
+    tituloEdital: 'TAF de referência — Polícia Civil do Tocantins (PC-TO · Oficial Investigador)',
     resumoBanca: 'Padrão CEBRASPE · Eliminatório (Art. 6º Lei Estadual TO nº 3.461/2019): Flexão de braços, Abdominal, Corrida 12 min e Shuttle Run.',
     exercicios: [
       {
@@ -423,3 +370,5 @@ export const TABELAS_TAF_CARREIRAS: TabelaTAFCarreira[] = completarTabelasTAFNac
   ...TABELAS_TAF_MILITARES,
   ...TABELAS_TAF_SUTRAN_ENFERMAGEM,
 ]);
+
+export const TABELAS_TAF_CARREIRAS: TabelaTAFCarreira[] = aplicarEditais(TABELAS_TAF_REFERENCIA);

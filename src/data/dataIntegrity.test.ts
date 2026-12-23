@@ -14,8 +14,8 @@ import { topicosDaAula } from '../utils/indiceTeoria';
 import { enriquecerTopicoTeoria } from '../utils/teoriaEnrichment';
 import { sanitizarUrlExterna } from '../utils/urlSecurity';
 
-test('CONCURSOS_DATA tem 151 carreiras nacionais incluindo 27 UFs, FFAA, PRF, PF, PM, CBM, CFO e PP', () => {
-  assert.equal(CONCURSOS_DATA.length, 151, `Esperado 151 carreiras, encontrado ${CONCURSOS_DATA.length}`);
+test('CONCURSOS_DATA tem 231 carreiras nacionais incluindo 27 UFs, FFAA, PRF, PF, PM, CBM, CFO e PP', () => {
+  assert.equal(CONCURSOS_DATA.length, 231, `Esperado 231 carreiras, encontrado ${CONCURSOS_DATA.length}`);
   const pcto = CONCURSOS_DATA.find((c) => c.id === 'pcto-investigador');
   assert.ok(pcto, 'Carreira pcto-investigador ausente');
   assert.equal(pcto.regrasPontuacao.totalQuestoes, 80);
@@ -92,11 +92,11 @@ test('QUESTOES_DATA tem >= 4.500 questões distintas e comentadas, IDs únicos, 
   assert.ok(pctoCount >= 65, `Esperado >= 65 questões vinculadas a PC-TO, encontrado ${pctoCount}`);
 });
 
-test('TEORIA_COMPLETA_DATA tem 46 módulos, 261 tópicos aprofundados (nível apostila) e >= 3 pegadinhas por tópico', () => {
+test('TEORIA_COMPLETA_DATA tem 87 módulos, 680 tópicos aprofundados (nível apostila) e >= 3 pegadinhas por tópico', () => {
   assert.equal(
     TEORIA_COMPLETA_DATA.length,
-    46,
-    `Esperado exatamente 46 módulos, encontrado ${TEORIA_COMPLETA_DATA.length}`
+    87,
+    `Esperado exatamente 87 módulos, encontrado ${TEORIA_COMPLETA_DATA.length}`
   );
 
   const idsValidos = new Set(QUESTOES_DATA.map((q) => q.id));
@@ -157,7 +157,7 @@ test('TEORIA_COMPLETA_DATA tem 46 módulos, 261 tópicos aprofundados (nível ap
     }
   }
 
-  assert.equal(totalTopicos, 261, `Esperado 261 tópicos teóricos, encontrado ${totalTopicos}`);
+  assert.equal(totalTopicos, 680, `Esperado 680 tópicos teóricos, encontrado ${totalTopicos}`);
 });
 
 test('Módulos complementares atingem metas de expansão (Lei Seca, Jurisprudência, Discursivas, Cadernos, TAF, Provas)', () => {
@@ -216,4 +216,11 @@ test('Módulos complementares atingem metas de expansão (Lei Seca, Jurisprudên
     TABELAS_TAF_CARREIRAS.some((t) => t.concursoId === 'pcto-investigador'),
     'Tabela TAF PC-TO ausente'
   );
+});
+
+test('nenhuma questão repete alternativa', () => {
+  for (const q of QUESTOES_DATA) {
+    const textos = (q.alternativas ?? []).map((a) => a.texto.trim().toLowerCase().replace(/[.;]$/, ''));
+    assert.equal(new Set(textos).size, textos.length, q.id);
+  }
 });

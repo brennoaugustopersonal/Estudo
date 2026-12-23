@@ -172,5 +172,10 @@ test('firestore.rules remove /admins, trava admin no email verificado e protege 
   assert.ok(rules.includes("request.auth.token.email == 'brennoaugusto2012@gmail.com'"));
   assert.ok(rules.includes('request.auth.token.email_verified == true'));
   assert.ok(rules.includes('match /admin_audit_logs/{logId}'));
-  assert.ok(rules.includes('allow update, delete: if false;'));
+  assert.ok(rules.includes('match /adminNotes/{userId}'));
+  // Assinatura, auditoria e notas só são gravadas pelo servidor, nem o admin grava pelo navegador.
+  const bloco = (inicio: string) => rules.slice(rules.indexOf(inicio), rules.indexOf('\n    }', rules.indexOf(inicio)));
+  assert.ok(bloco('match /admin_audit_logs/').includes('allow write: if false;'));
+  assert.ok(bloco('match /adminNotes/').includes('allow write: if false;'));
+  assert.ok(bloco('match /subscriptions/').includes('allow update, delete: if false;'));
 });

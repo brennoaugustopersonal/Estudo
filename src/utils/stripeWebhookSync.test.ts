@@ -26,7 +26,7 @@ test('renovação Pix que falhou não interrompe os dias já pagos', () => {
 
 test('uma notificação antiga não encurta uma renovação mais recente', () => {
   const decisao = avaliarAplicacaoWebhook({
-    status: 'active', notes: 'Fatura', accessUntilIso: '2026-12-21T00:00:00Z',
+    tipo: 'pagamento', status: 'active', notes: 'Fatura', accessUntilIso: '2026-12-21T00:00:00Z',
     eventCreatedIso: '2026-12-19T00:00:00Z',
   }, {
     status: { stringValue: 'active' }, accessUntil: { timestampValue: '2027-01-28T00:00:00Z' },
@@ -536,14 +536,15 @@ test('troca de plano no Portal: subscription.updated usa o preço novo e sinaliz
         customer: 'cus_troca',
         status: 'active',
         metadata: { uid: 'uid_troca', email: 'aluno@teste.com', planId: 'mensal' },
-        items: { data: [{ current_period_end: fim, price: { id: 'price_anual1', lookup_key: 'metaconcursos_anual', recurring: { interval: 'year', interval_count: 1 } } }] },
+        items: { data: [{ current_period_start: fim - 365 * 86400, current_period_end: fim, price: { id: 'price_anual1', lookup_key: 'metaconcursos_anual', recurring: { interval: 'year', interval_count: 1 } } }] },
       },
     },
   }, new Date('2026-12-21T10:00:00Z'), catalogoTeste);
   assert.ok(res);
   assert.equal(res.planId, 'anual');
   assert.equal(res.planoMetadataDesatualizado, true);
-  assert.equal(res.accessUntilIso, '2027-12-21T00:00:00.000Z');
+  // A troca só estende o acesso quando a fatura é paga; o aviso sozinho dá 3 dias de folga.
+  assert.equal(res.accessUntilIso, '2026-12-24T00:00:00.000Z');
 });
 
 test('subscription.updated sem troca não pede para alinhar metadata', () => {

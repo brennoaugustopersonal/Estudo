@@ -4,7 +4,7 @@ import type { ProvaDiscursivaCaso } from './discursivas';
 const CASOS_POR_FAMILIA: ProvaDiscursivaCaso[] = [
   {
     id: 'discursiva-geral-cbm',
-    concursoId: 'cbmma-soldado',
+    concursoId: 'cbmma-soldado', para: ['CBM'],
     titulo: 'Bombeiro: incêndio em quadro elétrico e vítima com hemorragia',
     contextoCasoPratico:
       'Uma loja tem princípio de incêndio no quadro elétrico, ainda energizado. Uma pessoa que tentou apagar o fogo cortou o braço e perde muito sangue. Funcionários querem jogar água no quadro.',
@@ -21,7 +21,7 @@ const CASOS_POR_FAMILIA: ProvaDiscursivaCaso[] = [
   },
   {
     id: 'discursiva-geral-cbm-02',
-    concursoId: 'cbmma-soldado',
+    concursoId: 'cbmma-soldado', para: ['CBM'],
     titulo: 'Bombeiro: incêndio em casa noturna e triagem de vítimas',
     contextoCasoPratico:
       'Uma casa noturna com 300 pessoas pega fogo. O forro libera fumaça escura, a temperatura sobe depressa e há uma porta fechada de onde sai fumaça em pulsos. A única saída está parcialmente bloqueada. Do lado de fora, a guarnição encontra 25 vítimas e só uma ambulância.',
@@ -38,7 +38,7 @@ const CASOS_POR_FAMILIA: ProvaDiscursivaCaso[] = [
   },
   {
     id: 'discursiva-geral-cbm-03',
-    concursoId: 'cbmma-soldado',
+    concursoId: 'cbmma-soldado', para: ['CBM'],
     titulo: 'Bombeiro: afogamento em represa',
     contextoCasoPratico:
       'Em uma represa sem guarda-vidas, um jovem se afoga a 15 metros da margem. Um amigo quer pular para buscá-lo. A guarnição retira a vítima da água cinco minutos depois. Ela não responde e não respira.',
@@ -55,7 +55,7 @@ const CASOS_POR_FAMILIA: ProvaDiscursivaCaso[] = [
   },
   {
     id: 'discursiva-geral-pp',
-    concursoId: 'policia-penal',
+    concursoId: 'policia-penal', para: ['POLICIA_PENAL'],
     titulo: 'Polícia Penal: celular na cela, falta grave e RDD',
     contextoCasoPratico:
       'Em revista, um policial penal encontra um celular com um preso provisório. Mensagens mostram que ele dava ordens a uma facção fora do presídio. A direção quer transferi-lo de imediato, por decisão própria, para o regime disciplinar diferenciado.',
@@ -72,7 +72,7 @@ const CASOS_POR_FAMILIA: ProvaDiscursivaCaso[] = [
   },
   {
     id: 'discursiva-geral-pm',
-    concursoId: 'pmma-soldado',
+    concursoId: 'pmma-soldado', para: ['PM'],
     titulo: 'Polícia Militar: denúncia anônima e entrada em domicílio',
     contextoCasoPratico:
       'Durante o patrulhamento, uma guarnição recebe denúncia anônima de que há drogas em uma casa. Sem outra diligência e sem mandado, os policiais entram no imóvel. Um dos militares havia se recusado a participar e agora responde a procedimento disciplinar.',
@@ -148,11 +148,11 @@ export function completarDiscursivasNacionais(
       perguntaComando:
         'Na qualidade de Policial Rodoviário Federal, redija texto dissertativo (até 30 linhas) abordando: (1) validade da autuação do art. 165-A do CTB (Tema 1.079 STF); (2) meios supletivos para comprovação do crime do art. 306 do CTB; e (3) medidas administrativas imediatas para preservação da segurança viária.',
       padraoRespostaOficial:
-        'O candidato deve enfrentar os 3 tópicos na ordem do comando Cebraspe: (1) explicar que o art. 165-A é infração gravíssima autônoma (multa ×10 e suspensão 12m), julgada constitucional pelo STF no Tema 1.079 (sem violação ao nemo tenetur); (2) demonstrar que a ausência de etilômetro não impede o enquadramento penal no art. 306 quando houver sinais de alteração psicomotora documentados em termo de constatação, vídeo ou testemunhas (Res. CONTRAN); (3) detalhar recolhimento da habilitação, retenção do veículo até condutor habilitado sóbrio e encaminhamento à autoridade policial judiciária.',
+        'O candidato deve enfrentar os 3 tópicos na ordem do comando Cebraspe: (1) explicar que o art. 165-A é infração gravíssima autônoma (multa ×10 e suspensão de 12 meses), julgada constitucional pelo STF no Tema 1.079, e que, havendo pelo menos dois sinais de alteração, como no caso, a autuação passa a ser pelo art. 165, com as mesmas penalidades (Resolução CONTRAN nº 1.031/2026, art. 8º, §§ 1º e 2º); (2) demonstrar que a ausência de etilômetro não impede o enquadramento penal no art. 306 quando houver sinais de alteração psicomotora documentados em termo de constatação, vídeo ou testemunhas (Resolução nº 1.031/2026, arts. 3º, § 4º, 7º e 9º); (3) detalhar a retenção do veículo até condutor habilitado, também fiscalizado, ou o depósito, e o encaminhamento à polícia judiciária. O CTB prevê o recolhimento da habilitação, mas o art. 12 da resolução diz que o agente não o promove.',
       criteriosAvaliacao: [
-        { criterio: 'Art. 165-A e Tema 1.079 STF', pesoMaximo: 6, descricao: 'Distinguir recusa autônoma e constitucionalidade.' },
+        { criterio: 'Art. 165-A e Tema 1.079 STF', pesoMaximo: 6, descricao: 'Explicar a recusa autônoma, a constitucionalidade e a passagem ao art. 165 quando há dois sinais.' },
         { criterio: 'Crime do Art. 306 e Meios Supletivos', pesoMaximo: 7, descricao: 'Citar sinais, vídeo, testemunhas e termo de constatação.' },
-        { criterio: 'Medidas Administrativas e Fluxo Operacional', pesoMaximo: 5, descricao: 'Retenção/remoção, recolhimento de CNH e condução à delegacia.' },
+        { criterio: 'Medidas Administrativas e Fluxo Operacional', pesoMaximo: 5, descricao: 'Retenção ou depósito do veículo e condução à delegacia.' },
         { criterio: 'Domínio da Modalidade Escrita', pesoMaximo: 2, descricao: 'Coesão e precisão gramatical.' },
       ],
       dicasRedacaoBanca: [

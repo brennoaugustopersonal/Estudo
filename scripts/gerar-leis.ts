@@ -1,6 +1,8 @@
 /**
  * Baixa a legislação consolidada da Câmara dos Deputados e grava o texto integral
  * em src/data/leis/<id>.json, mais o índice com data da última alteração.
+ * Fonte com endereço completo é do Planalto, usado quando a lei não está na coleção da Câmara.
+ * Fonte em PDF é a consolidação da Assembleia Legislativa do Tocantins (precisa do pdftotext).
  *
  *   npm run gerar:leis            todas as leis do catálogo
  *   npm run gerar:leis -- cp lep  só as informadas
@@ -9,7 +11,7 @@
 import { execFileSync } from 'node:child_process';
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { CATALOGO_LEIS, FONTE_LEIS } from '../src/data/leis/catalogo';
+import { CATALOGO_LEIS, enderecoDaLei } from '../src/data/leis/catalogo';
 import type { ArtigoIntegral, IndiceLei, LeiIntegral, ParagrafoLei } from '../src/data/leis/tipos';
 
 const DESTINO = join(import.meta.dirname, '../src/data/leis');
@@ -45,19 +47,35 @@ const SIGLA: Record<string, string> = { 'Lei Complementar': 'LC', Lei: 'Lei', 'E
 
 function resumirNota(notas: string[]): string | undefined {
   const texto = notas.join(' ');
-  const normas = [...texto.matchAll(NORMA)]
+  const citadas = [...texto.matchAll(NORMA)]
     .map((m) => ({ nome: `${SIGLA[m[1]] ?? m[1]} ${m[2]}`, ano: Number(m[3] ?? m[4] ?? 0), fim: m.index! }))
-    .filter((n) => n.ano > 1900 && n.ano < 2100 && !n.nome.startsWith('MP'));
+    .filter((n) => n.ano > 1900 && n.ano < 2100);
+  // A medida provisória só é citada quando ela mesma mudou o texto, sem lei de conversão.
+  const convertidas = citadas.filter((n) => !n.nome.startsWith('MP'));
+  const normas = convertidas.length ? convertidas : citadas;
   if (!normas.length) {
     const vide = /Vide ((?:ADIs?|ADC|ADPF|ADO|Súmula)[^()]*)/.exec(texto);
     return vide ? `Ver ${vide[1].trim().replace(/\s+/g, ' ')}` : undefined;
   }
   // As normas vêm em ordem cronológica: a última é a que deu o texto atual.
   const ultima = normas.reduce((a, b) => (b.ano >= a.ano ? b : a));
-  const antes = texto.slice(0, ultima.fim);
+  // "revogado pela Medida Provisória X, convertida na Lei Y": o verbo está antes da medida provisória.
+  const ateNorma = texto.slice(0, ultima.fim);
+  const medida = /convertida[^,;()]*$/i.test(ateNorma) ? ateNorma.lastIndexOf('pela Medida Provisória') : -1;
+  const antes = medida > 0 ? ateNorma.slice(0, medida).replace(/a partir de [\d/]+ $/, '') : ateNorma;
   const acao = /revogad[^,;]*$/i.test(antes) ? 'Revogado pela' : /acrescid[^,;]*$/i.test(antes) ? 'Incluído pela' : /redação[^,;]*$/i.test(antes) ? 'Redação da' : /vetad/i.test(antes) ? 'Vetado na' : 'Alterado pela';
   const masculino = /^(DL|Decreto)/.test(ultima.nome);
   return `${masculino ? acao.replace(/pela$/, 'pelo').replace(/da$/, 'do').replace(/na$/, 'no') : acao} ${ultima.nome}/${ultima.ano}`;
+}
+
+/** Dispositivo que ficou sem texto na consolidação: diz ao aluno o motivo. */
+function situacaoSemTexto(notas: string[]): string {
+  const texto = notas.join(' ');
+  if (/não recepcionad/i.test(texto)) return '(Não recepcionado pela Constituição, segundo o STF)';
+  if (/inconstitucional/i.test(texto)) return '(Declarado inconstitucional pelo STF)';
+  if (/não mantid/i.test(texto)) return '(Não mantido na conversão da medida provisória em lei)';
+  if (/^\(Vide (?:Lei|Emenda)/i.test(texto) && !/revogad|acrescid|redação/i.test(texto)) return '(Acréscimo com vigência própria: confira na norma indicada)';
+  return '(Revogado)';
 }
 
 const ARTIGO = /^Arts?\s?\.?\s*(\d[\d.]*(?:[ºo°]? [ae] \d+)?)\s*([ºo°])?\s*((?:-\s?[A-Z]{1,2}(?![a-zà-ú]))+)?\s*[.\-–]?\s*/;
@@ -85,9 +103,123 @@ function lerPublicacaoOriginal(corpo: string) {
     });
 }
 
+/** Tira o texto riscado, que é a redação sem vigência, por tag própria ou por estilo. */
+function semRiscado(html: string) {
+  const abertas = new Map<string, boolean[]>();
+  let saida = '';
+  for (const parte of html.split(/(<[^>]+>)/)) {
+    const tag = /^<(\/?)([a-z]\w*)([^>]*)>$/i.exec(parte);
+    if (!tag) {
+      if (![...abertas.values()].some((pilha) => pilha.includes(true))) saida += parte;
+      continue;
+    }
+    saida += parte;
+    const nome = tag[2].toLowerCase();
+    if (/^(br|hr|img|meta|link|input)$/.test(nome)) continue;
+    const pilha = abertas.get(nome) ?? [];
+    if (tag[1]) pilha.pop();
+    else {
+      // Parágrafo aberto fecha o anterior, mesmo sem a tag de fim.
+      if (nome === 'p') pilha.length = 0;
+      pilha.push(/^(strike|s|del)$/.test(nome) || /line-through/i.test(tag[3]));
+    }
+    abertas.set(nome, pilha);
+  }
+  return saida;
+}
+
+/**
+ * No Planalto a redação antiga vem riscada e a quebra de linha cai no meio da frase.
+ * As anotações são levadas para a forma da Câmara, que o resto do gerador entende.
+ */
+function lerPlanalto(corpo: string) {
+  const linhas: { centro: boolean; texto: string }[] = [];
+  let citando = false;
+  for (const trecho of semRiscado(corpo).split(/<\/?(?:p|h\d|div|td|tr|table|blockquote|li|ul|ol)\b[^>]*>|<br\s*\/?>/i)) {
+    const texto = limpar(trecho)
+      // Travessão da codificação antiga que a página publica como caractere de controle.
+      .replace(/\u0096|\u0097/g, '–')
+      .replace(/ ?\bVig[êe]ncia(?: encerrada)?$|\(?Sem eficácia\)?/g, '')
+      .replace(/\(\s*(?:Vide\b|Vig[êe]ncia|Vig[êe]ncia encerrada|Regulament|Produ[çc][ãa]o de efeitos?|NR|Promulga[çc][ãa]o|Convers[ãa]o|Vig[êe]ncia pr)[^()]*(?:\([^()]*\)[^()]*)*\)/gi, '')
+      .replace(/\(\s*Inclu[íi]d[oa]\b/gi, '(Dispositivo acrescido')
+      .replace(/\(\s*(?:Reda[çc][ãa]o dada|Renumerad[oa])\b/gi, (m) => `(Dispositivo com ${/renum/i.test(m) ? 'número renumerado' : 'redação dada'}`)
+      .replace(/\(\s*Revogad[oa]\b(?: pel[oa])?(?= \S)/gi, '(Dispositivo revogado pela')
+      .replace(/((?:§§?|[Aa]rts?\.) ?\d+) ?o\b/g, '$1º')
+      .replace(/^(§ ?\d+)(?= [A-ZÀ-Ú])/, '$1º')
+      .replace(/^Artigo (?=\d)/, 'Art. ')
+      // "Art. 11 - A receita": o traço separa o texto, não é o artigo 11-A.
+      .replace(/^Art\.{0,2} ?(\d+[º°]?) - (?=[A-ZÀ-Ú])/, 'Art. $1. ')
+      .replace(/\s+/g, ' ')
+      .trim();
+    // Só a anotação: o dispositivo revogado já saiu com o texto riscado.
+    if (!texto || /^[§º]$/.test(texto) || /^\((?:Dispositivo revogado|Revogado)[^()]*\)\.?$/i.test(texto)) continue;
+    // Redação nova de outra lei: já está no texto atualizado dela.
+    const pular = citando || /^[“"]/.test(texto);
+    if (pular) {
+      citando = !/[”"](\s*\(NR\))?[.;]?$/.test(texto) || /^[“"][^”"]*$/.test(texto);
+      continue;
+    }
+    const anterior = linhas.at(-1);
+    const continua = anterior && !DISPOSITIVO.test(texto) && !ARTIGO.test(texto) && !TITULO.test(texto) && !/[.;:)]$/.test(anterior.texto) && !TITULO.test(anterior.texto);
+    if (continua) anterior.texto += ` ${texto}`;
+    else linhas.push({ centro: false, texto });
+  }
+  return linhas;
+}
+
+/**
+ * A Assembleia do Tocantins publica a redação nova com "*" e, logo abaixo, a nota e o texto antigo.
+ * Fica o texto novo com a nota na forma da Câmara; o antigo, que repete o mesmo rótulo, sai.
+ */
+function lerPdfTocantins(texto: string) {
+  const numeroDeTitulo = /^(?:T[ÍI]TULO|CAP[ÍI]TULO|SE[ÇC][ÃA]O|SUBSE[ÇC][ÃA]O) [IVXL]+$/i;
+  const linhas: string[] = [];
+  const corpo = texto.slice(texto.search(/^\s*T[ÍI]TULO\s+I\b/m)).split(/^\s*Palácio Araguaia/m)[0];
+  for (const bruta of corpo.replace(/\f/g, '\n').split('\n')) {
+    // "V-     idade" e "§6o" são variações da mesma marca de inciso e de parágrafo.
+    const linha = bruta.replace(/\s+/g, ' ').trim().replace(/^(\*?[IVXL]+) ?[-–] ?/, '$1 - ').replace(/^(\*?§ ?\d+)[ºo]? ?(?=[^\dºo.])/, '$1º ');
+    if (!linha || /^\d+$/.test(linha)) continue;
+    const semMarca = linha.replace(/^\*/, '');
+    const anterior = linhas.at(-1) ?? '';
+    if (numeroDeTitulo.test(linha) || linha.startsWith('*') || DISPOSITIVO.test(semMarca) || ARTIGO.test(semMarca)) linhas.push(linha);
+    else linhas[linhas.length - 1] += numeroDeTitulo.test(anterior) ? ` — ${linha}` : ` ${linha}`;
+  }
+  const rotulo = (t: string) => /^\*?(Art\. ?\d+|§ ?\d+|[IVXL]+(?= -))/.exec(t)?.[1].replace(/ /g, '') ?? '';
+  const saida: string[] = [];
+  const novos = new Set<string>();
+  let artigo = '';
+  let antigo = false;
+  for (const t of linhas) {
+    const nota = /^\*(?:Art\. ?\d+|In[cx]i[sx]o \S+|§ ?\d+\S*) (?:com redação determinada|acrescentado) pela Lei nº ([\d.]+), de (\d+\/\d+\/\d{4})/.exec(t);
+    if (nota) {
+      saida[saida.length - 1] += ` (Dispositivo com redação dada pela Lei nº ${nota[1]}, de ${nota[2]})`;
+      novos.add(`${artigo}|${rotulo(saida.at(-1)!)}`);
+      continue;
+    }
+    const novo = /^\*?Art\./.test(t) ? rotulo(t) : '';
+    if (/^\*Extinto/.test(t)) antigo = true;
+    else if (novo && novo !== artigo) {
+      artigo = novo;
+      antigo = false;
+      saida.push(t.replace(/^\*/, ''));
+    } else if (!antigo && !novo && (t.startsWith('*') || !novos.has(`${artigo}|${rotulo(t)}`)))
+      saida.push(t.replace(/^\*/, '').replace(/\(Revogado pela Lei nº ([\d.]+), de (\S+?)\)\.?$/, '(Dispositivo revogado pela Lei nº $1, de $2)'));
+  }
+  return saida.map((t) => ({
+    centro: false,
+    // A consolidação esqueceu a nova redação do art. 3º, dada pelo art. 1º da Lei nº 4.653/2025.
+    texto: /^Art\. 3º O exercício de cargo de natureza policial civil/.test(t) ? `${t.replace('incisos de I a VI', 'incisos de I a V')} (Dispositivo com redação dada pela Lei nº 4.653, de 09/04/2025)` : t,
+  }));
+}
+
 export function converterLei(id: string, html: string): { lei: LeiIntegral; sobras: string[] } {
-  const corpo = html.replace(/<(script|style|head)[\s\S]*?<\/\1>/gi, '');
-  const paragrafos = /class="textoNorma"/.test(corpo) ? lerPublicacaoOriginal(corpo) : lerConsolidada(corpo);
+  let corpo = html.replace(/<(script|style|head)[\s\S]*?<\/\1>/gi, '');
+  // Os dois artigos do decreto-lei que aprova a CLT vêm antes dela e recomeçam a numeração.
+  if (id === 'clt') corpo = corpo.slice(corpo.search(/T[ÍI]TULO\s+I\b/));
+  const fonte = CATALOGO_LEIS.find((l) => l.id === id)?.fonte ?? '';
+  const emPdf = /\.pdf$/i.test(fonte);
+  const doPlanalto = fonte.startsWith('https://') && !emPdf;
+  const paragrafos = emPdf ? lerPdfTocantins(html) : doPlanalto ? lerPlanalto(corpo) : /class="textoNorma"/.test(corpo) ? lerPublicacaoOriginal(corpo) : lerConsolidada(corpo);
 
   const blocos: LeiIntegral['blocos'] = [];
   const sobras: string[] = [];
@@ -101,18 +233,20 @@ export function converterLei(id: string, html: string): { lei: LeiIntegral; sobr
   for (const [posicao, { centro, texto: lido }] of paragrafos.entries()) {
     const bruto = lido
       .replace(/^(Art\. )l(?=\d)/, '$11')
+      .replace(/^Art(?:\.\.)? ?(?=\d)/, 'Art. ')
+      .replace(/^(Art\. \d+)([A-Z])(?=\.)/, '$1-$2')
       // Nota sem o parêntese final na página de origem.
-      .replace(/ \((?:Parágrafo|Inciso|Artigo|Alínea)[^()]*(?:acrescid|redação dada)[^()]*$/, '$&)');
+      .replace(/ \((?:Parágrafo|Inciso|Artigo|Alínea|Dispositivo)[^()]*(?:acrescid|redação dada)[^()]*$/, '$&)');
     if (!bruto || /^[*_\-–\s.]+$/.test(bruto)) continue;
     const comeco = TITULO.test(bruto) || ARTIGO.test(bruto);
     if (!iniciou && !comeco) continue;
     if (!iniciou && /^PRE[ÂA]MBULO/i.test(bruto)) continue;
-    if (/^(Bras[íi]lia|Rio de Janeiro)[,;]/.test(bruto) && artigo) break;
+    if (/^(Bras[íi]lia|Rio de Janeiro|Congresso Nacional)[,;]/.test(bruto) && artigo) break;
     iniciou = true;
 
     const notas = bruto.match(NOTA) ?? [];
     const nota = notas.length ? resumirNota(notas) : undefined;
-    let texto = bruto.replace(NOTA, '').replace(/\s+/g, ' ').replace(/ ([,;.:])(?=\s|$)/g, '$1').trim();
+    let texto = bruto.replace(NOTA, '').replace(/\s+/g, ' ').replace(/ ([,;.:])(?=\s|$)/g, '$1').replace(/,,+/g, ',').trim().replace(/^\.$/, '');
     for (const m of texto.matchAll(/\([^()]*(?:redação dada|acrescid|revogad)[^()]*\)/gi)) sobras.push(m[0]);
 
     if (TITULO.test(texto) && texto.length < 200 && !ARTIGO.test(texto)) {
@@ -131,16 +265,20 @@ export function converterLei(id: string, html: string): { lei: LeiIntegral; sobr
     if (art) {
       principal = art[1].includes(' ') ? Number(art[1].split(' ')[2]) : inicial;
       const numero = `${art[1].replace(/\.$|[ºo°]/g, '')}${Number(art[1].replace(/[^\d ]/g, '')) < 10 ? 'º' : ''}${art[3]?.replace(/\s/g, '') ?? ''}`;
-      const conteudo = texto.slice(art[0].length).trim() || (nota?.startsWith('Revogado') ? '(Revogado)' : '');
+      const conteudo = texto.slice(art[0].length).replace(/^\.$/, '').replace(/^\s*\)\s*/, '').trim() || (notas.length ? situacaoSemTexto(notas) : '');
       artigo = { n: numero, p: [nota ? [conteudo, nota] : conteudo] };
       if (rubrica) artigo.r = typeof rubrica === 'string' ? rubrica : rubrica[0];
       rubrica = undefined;
       tituloAberto = false;
+      // Artigo vetado que outra lei reescreveu com o mesmo número: fica o texto em vigor.
+      const vetado = blocos.findIndex((b) => 'n' in b && b.n === numero && b.p.length === 1 && b.p[0] === '(VETADO).');
+      if (vetado >= 0) blocos.splice(vetado, 1);
       blocos.push(artigo);
       continue;
     }
-    if (!texto && nota) texto = nota.startsWith('Revogado') ? '(Revogado)' : '';
-    if (!texto) continue;
+    if (!texto && nota) texto = nota.startsWith('Revogad') ? '(Revogado)' : '';
+    // Numeral solto, resto de inciso riscado na página de origem.
+    if (!texto || (!notas.length && /^[IVXLC]+ ?[-–]?$/.test(texto))) continue;
     const ultimo = blocos.at(-1);
     if (tituloAberto && ultimo && 't' in ultimo && !DISPOSITIVO.test(texto)) {
       // O nome do título vem na linha seguinte ao número.
@@ -164,7 +302,8 @@ export function converterLei(id: string, html: string): { lei: LeiIntegral; sobr
       if (!anterior) continue;
       artigo = anterior;
     }
-    if (nota?.startsWith('Revogad') && /^.{1,24}[-–).º]$/.test(texto)) texto += ' (Revogado)';
+    if (notas.length && /^(?:§ ?\d+º?(?:-[A-Z])?|Parágrafo único|[IVXLC]+(?:-[A-Z])? ?[-–]?|[a-z]\))\.?$/.test(texto)) texto += ` ${situacaoSemTexto(notas)}`;
+    else if (nota?.startsWith('Revogad') && /^.{1,24}[-–).º]$/.test(texto)) texto += ' (Revogado)';
     if (rubrica) {
       artigo.p.push([typeof rubrica === 'string' ? rubrica : rubrica[0], 'rubrica']);
       rubrica = undefined;
@@ -185,6 +324,19 @@ export function converterLei(id: string, html: string): { lei: LeiIntegral; sobr
         const termo = /^[A-ZÀ-Ú ,/()-]+?(?= ?[-–:] ?(?![A-ZÀ-Ú]{2}))/.exec(limpo)?.[0] ?? limpo.split(' - ')[0];
         const definicao = limpo.slice(termo.length).replace(/^ ?[-–:] ?/, '');
         blocos.push({ n: 'Anexo I', r: termo, p: [nota ? [definicao, nota] : definicao] });
+      }
+    }
+  }
+  if (doPlanalto) {
+    // O número do artigo revogado também vem riscado: a sequência não pode saltar sem explicação.
+    const numero = (b: LeiIntegral['blocos'][number]) => ('n' in b ? Number(b.n.replace(/\D/g, '')) : 0);
+    for (let i = blocos.length - 1; i > 0; i--) {
+      const atual = numero(blocos[i]);
+      const anterior = Math.max(...blocos.slice(0, i).map(numero));
+      if (!atual || atual <= anterior + 1) continue;
+      for (let n = atual - 1; n > anterior; n--) {
+        if (!new RegExp(`Art(?:\\.|igo)?\\s*${n}(?!\\d)`).test(limpar(corpo))) throw new Error(`${id}: o art. ${n} sumiu na leitura`);
+        blocos.splice(i, 0, { n: `${n}${n < 10 ? 'º' : ''}`, p: ['(Revogado)'] });
       }
     }
   }
@@ -222,16 +374,20 @@ function principal() {
     if (cache && existsSync(cache)) html = readFileSync(cache, 'utf8');
     else {
       // O site recusa o cliente HTTP do Node, mas atende o curl.
-      html = execFileSync('curl', ['-fsS', '--retry', '2', '-m', '90', FONTE_LEIS + item.fonte], { encoding: 'utf8', maxBuffer: 32 * 1024 * 1024 });
+      const pagina = execFileSync('curl', ['-fsS', '--http1.1', '--retry', '2', '-m', '90', '-A', 'Mozilla/5.0', enderecoDaLei(item.fonte)], { maxBuffer: 32 * 1024 * 1024 });
+      // O Planalto usa a codificação antiga do Windows em boa parte das páginas.
+      html = /\.pdf$/i.test(item.fonte)
+        ? execFileSync('pdftotext', ['-layout', '-', '-'], { input: pagina, maxBuffer: 32 * 1024 * 1024 }).toString('utf8')
+        : new TextDecoder(pagina.toString('utf8').includes('\ufffd') ? 'windows-1252' : 'utf-8').decode(pagina);
       if (cache) writeFileSync(cache, html);
     }
     const { lei, sobras } = converterLei(item.id, html);
     const resumo = indexar(lei);
-    if (resumo.artigos < 4) throw new Error(`${item.id}: só ${resumo.artigos} artigos lidos, confira a página`);
+    if (resumo.artigos < 2) throw new Error(`${item.id}: só ${resumo.artigos} artigos lidos, confira a página`);
     writeFileSync(join(DESTINO, `${item.id}.json`), `${JSON.stringify(lei)}\n`);
     indice[item.id] = resumo;
     console.log(`${item.id}: ${resumo.artigos} artigos, ${resumo.mudancas} mudaram desde 2025, última ${resumo.ultima ?? 'original'}${sobras.length ? `, ${sobras.length} trechos a conferir` : ''}`);
-    if (process.env.LEIS_SOBRAS) sobras.slice(0, 12).forEach((s) => console.log('   ', s.slice(0, 200)));
+    if (process.env.LEIS_SOBRAS) sobras.slice(0, 40).forEach((s) => console.log('   ', s.slice(0, 200)));
   }
   const ordenado = Object.fromEntries(CATALOGO_LEIS.filter((l) => indice[l.id]).map((l) => [l.id, indice[l.id]]));
   writeFileSync(arquivoIndice, `${JSON.stringify(ordenado, null, 1)}\n`);

@@ -7,7 +7,9 @@ import {
   obterRotuloPlano,
   obterRotuloStatusAssinatura,
   obterAvisoVencimentoAcesso,
+  obterSituacaoReembolso,
   DATA_ACESSO_PERMANENTE,
+  type AssinaturaRegistro,
 } from './subscription';
 
 const AGORA = new Date('2026-12-20T12:00:00.000Z');
@@ -208,4 +210,33 @@ test('obterAvisoVencimentoAcesso exibe banner nos últimos 3 dias do trial e do 
     obterAvisoVencimentoAcesso(permanente, calcularStatusAcesso(permanente, AGORA)),
     null
   );
+});
+
+test('cartão recusado, renovação cancelada e Pix avisam cada um do seu jeito', () => {
+  const agora = new Date('2026-12-20T12:00:00Z');
+  const aviso = (a: Partial<AssinaturaRegistro>) => obterAvisoVencimentoAcesso(a, calcularStatusAcesso(a, agora));
+  const base = { planId: 'mensal', gatewayProvider: 'stripe', gatewaySubscriptionId: 'sub_1' } as const;
+  const em = (dias: number) => new Date(agora.getTime() + dias * 86400000);
+
+  const recusado = aviso({ ...base, status: 'past_due', accessUntil: em(2) });
+  assert.equal(recusado?.tipo, 'cartao_recusado');
+  assert.match(recusado!.mensagem, /em até 2 dias/);
+  assert.equal(aviso({ ...base, status: 'past_due', accessUntil: em(-1) }), null, 'sem acesso, quem fala é a tela de planos');
+
+  assert.equal(aviso({ ...base, status: 'active', accessUntil: em(2) }), null, 'com renovação ligada não há o que avisar');
+  assert.equal(aviso({ ...base, status: 'active', accessUntil: em(2), cancelAtPeriodEnd: true })?.tipo, 'renovacao_cancelada');
+  assert.equal(aviso({ ...base, status: 'active', accessUntil: em(20), cancelAtPeriodEnd: true }), null);
+  assert.equal(aviso({ ...base, gatewaySubscriptionId: '', status: 'active', accessUntil: em(2) })?.tipo, 'pix');
+});
+
+test('reembolso: 7 dias contados do último pagamento, só para quem pagou na Stripe', () => {
+  const pago = new Date('2026-12-10T12:00:00Z');
+  const conta = { status: 'active', gatewayProvider: 'stripe', gatewayCustomerId: 'cus_1', lastPaymentAt: pago } as const;
+  assert.equal(obterSituacaoReembolso(conta, new Date('2026-12-17T11:59:00Z')).dentroDoPrazo, true);
+  const depois = obterSituacaoReembolso(conta, new Date('2026-12-17T12:01:00Z'));
+  assert.equal(depois.dentroDoPrazo, false);
+  assert.equal(depois.podePedir, true, 'depois do prazo ainda pode pedir análise');
+  assert.equal(obterSituacaoReembolso({ gatewayProvider: 'manual_admin', lastPaymentAt: pago }).podePedir, false);
+  assert.equal(obterSituacaoReembolso({ ...conta, status: 'canceled' }, pago).podePedir, false, 'já reembolsado');
+  assert.equal(obterSituacaoReembolso(null).podePedir, false);
 });

@@ -1,14 +1,15 @@
 import type { Questao, ConcursoId } from '../types';
+import { ligadaPeloEdital, carreirasQueCobram } from '../utils/vinculoEdital';
 import { ESTADOS_BRASIL_META } from './brasilEstados';
 
 const TODOS_PM: ConcursoId[] = ESTADOS_BRASIL_META.map(
-  (e) => (e.pmExistenteId || `pm${e.ufLower}-soldado`) as ConcursoId
+  (e) => `pm${e.ufLower}-soldado` as ConcursoId
 );
 const TODOS_CBM: ConcursoId[] = ESTADOS_BRASIL_META.map(
-  (e) => (e.cbmExistenteId || `cbm${e.ufLower}-soldado`) as ConcursoId
+  (e) => `cbm${e.ufLower}-soldado` as ConcursoId
 );
 const TODOS_CFO_PM: ConcursoId[] = ESTADOS_BRASIL_META.map(
-  (e) => (e.cfoPmExistenteId || `cfo-pm${e.ufLower}`) as ConcursoId
+  (e) => `cfo-pm${e.ufLower}` as ConcursoId
 );
 const TODOS_CFO_CBM: ConcursoId[] = ESTADOS_BRASIL_META.map(
   (e) => `cfo-cbm${e.ufLower}` as ConcursoId
@@ -26,8 +27,8 @@ const TODOS_FFAA: ConcursoId[] = [
 
 const PM_POR_REGIAO = (regiao: string): ConcursoId[] =>
   ESTADOS_BRASIL_META.filter((e) => e.regiao === regiao).flatMap((e) => [
-    (e.pmExistenteId || `pm${e.ufLower}-soldado`) as ConcursoId,
-    (e.cfoPmExistenteId || `cfo-pm${e.ufLower}`) as ConcursoId,
+    `pm${e.ufLower}-soldado` as ConcursoId,
+    `cfo-pm${e.ufLower}` as ConcursoId,
   ]);
 
 const TODOS_MILITARES_ESTADUAIS: ConcursoId[] = [
@@ -774,14 +775,6 @@ export const QUESTOES_NACIONAIS: Questao[] = [
   },
 ];
 
-const TOPICOS_MILITARES_NACIONAIS = new Set([
-  'cpm-crimes-especie',
-  'cpm-crime-militar-art9', 'cppm-ipm-prisao-militar', 'mil-crimes-autoridade-disciplina-servico',
-  'mil-ipm-prisao-menagem-cppm', 'pmma-lei-organica-14751', 'lei-organica-14751-2023',
-  'competencia-jm-13491', 'desercao-insubmissao-cpm', 'ipm-cppm-prazos', 'menagem-prisoes-cppm',
-  'garantias-vedacoes-militares-cf', 'penas-cpm-aplicacao',
-]);
-
 // O pacote nacional já define seus próprios recortes por região, carreira e estado.
 export const ALVOS_EXPLICITOS = new Set(QUESTOES_NACIONAIS.map(q => q.id));
 
@@ -792,82 +785,31 @@ const TREINO_PC_COMUM = [
 const TREINO_PC_AGENTE = new Set([...TREINO_PC_COMUM, 'raciocinio-logico', 'informatica']);
 const TREINO_PC_DELEGADO = new Set([...TREINO_PC_COMUM, 'medicina-legal', 'criminologia', 'dir-eleitoral']);
 
+const TREINO_PRF = new Set([
+  'portugues', 'raciocinio-logico', 'fisica-militar', 'ctb-especifica', 'contran-mbft', 'constitucional',
+  'dir-administrativo', 'dir-penal', 'dir-processual-penal', 'legislacao-especial', 'direitos-humanos', 'informatica',
+]);
+const TREINO_POLICIA_PENAL = new Set([
+  'portugues', 'raciocinio-logico', 'execucao-penal', 'constitucional', 'dir-administrativo', 'dir-penal',
+  'dir-processual-penal', 'legislacao-especial', 'direitos-humanos', 'informatica',
+]);
+
+/** Liga cada questão às carreiras que cobram o assunto. Nas militares, quem decide é o edital de cada uma. */
 export function aplicarVinculoMatrizNacional(questoes: Questao[]): Questao[] {
   return questoes.map((q) => {
-    if (ALVOS_EXPLICITOS.has(q.id)) return q;
-    const extras = new Set<ConcursoId>();
     const d = q.disciplinaId;
-
-    // 1. Núcleo universal de Português & RLM
-    if (d === 'portugues') {
-      for (const id of TODOS_FFAA) extras.add(id);
-      extras.add('prf-policial');
-      for (const id of TODOS_PM) extras.add(id);
-      for (const id of TODOS_CBM) extras.add(id);
-      for (const id of TODOS_CFO_PM) extras.add(id);
-      for (const id of TODOS_CFO_CBM) extras.add(id);
-      for (const id of TODOS_PP) extras.add(id);
-    } else if (d === 'raciocinio-logico') {
-      extras.add('prf-policial');
-      for (const id of TODOS_PM) extras.add(id);
-      for (const id of TODOS_CFO_PM) extras.add(id);
-      for (const id of TODOS_PP) extras.add(id);
-    } else if (d === 'matematica-militar') {
-      for (const id of TODOS_FFAA) extras.add(id);
-      for (const id of TODOS_CBM) extras.add(id);
-      for (const id of TODOS_CFO_PM) extras.add(id);
-      for (const id of TODOS_CFO_CBM) extras.add(id);
-    } else if (d === 'fisica-militar') {
-      extras.add('eear-sargento');
-      extras.add('espcex-cadete');
-      extras.add('prf-policial');
-      for (const id of TODOS_CBM) extras.add(id);
-      for (const id of TODOS_CFO_CBM) extras.add(id);
-    } else if (d === 'quimica-militar') {
-      extras.add('espcex-cadete');
-      for (const id of TODOS_CBM) extras.add(id);
-      for (const id of TODOS_CFO_CBM) extras.add(id);
-    } else if (d === 'aph-incendio') {
-      for (const id of TODOS_CBM) extras.add(id);
-      for (const id of TODOS_CFO_CBM) extras.add(id);
-    } else if (d === 'geohistoria-militar' && q.topicoId === 'historia-brasil-militar-republica') {
-      extras.add('esa-sargento');
-      extras.add('espcex-cadete');
-      for (const id of TODOS_CFO_PM) extras.add(id);
-      for (const id of TODOS_CFO_CBM) extras.add(id);
-    } else if ((d === 'direito-militar' || d === 'direito-militar-estadual') && TOPICOS_MILITARES_NACIONAIS.has(q.topicoId)) {
-      for (const id of TODOS_MILITARES_ESTADUAIS) extras.add(id);
-    } else if (d === 'execucao-penal') {
-      for (const id of TODOS_PP) extras.add(id);
-    } else if (d === 'ctb-especifica' || d === 'contran-mbft') {
-      extras.add('prf-policial');
-    } else if (
-      d === 'constitucional' ||
-      d === 'dir-administrativo' ||
-      d === 'dir-penal' ||
-      d === 'dir-processual-penal' ||
-      d === 'legislacao-especial' ||
-      d === 'direitos-humanos'
-    ) {
-      extras.add('prf-policial');
-      for (const id of TODOS_PM) extras.add(id);
-      for (const id of TODOS_CFO_PM) extras.add(id);
-      for (const id of TODOS_PP) extras.add(id);
-    } else if (d === 'informatica') {
-      extras.add('prf-policial');
-      for (const id of TODOS_PP) extras.add(id);
+    const alvos = new Set<ConcursoId>(q.concursoAlvo.filter((id) => !ligadaPeloEdital(id)));
+    const militares = carreirasQueCobram(d, q.topicoId);
+    if (ALVOS_EXPLICITOS.has(q.id)) {
+      const explicitos = militares.filter((id) => q.concursoAlvo.includes(id));
+      for (const id of explicitos.length ? explicitos : militares) alvos.add(id);
+      return { ...q, concursoAlvo: Array.from(alvos) };
     }
-
-    if (TREINO_PC_AGENTE.has(d)) extras.add('pc-agente');
-    if (TREINO_PC_DELEGADO.has(d)) extras.add('pc-delegado');
-
-    if (extras.size === 0) return q;
-
-    const merged = new Set<ConcursoId>(q.concursoAlvo);
-    for (const id of extras) merged.add(id);
-    return {
-      ...q,
-      concursoAlvo: Array.from(merged),
-    };
+    for (const id of militares) alvos.add(id);
+    if (TREINO_PRF.has(d)) alvos.add('prf-policial');
+    if (TREINO_POLICIA_PENAL.has(d)) for (const id of TODOS_PP) alvos.add(id);
+    if (TREINO_PC_AGENTE.has(d)) alvos.add('pc-agente');
+    if (TREINO_PC_DELEGADO.has(d)) alvos.add('pc-delegado');
+    return { ...q, concursoAlvo: Array.from(alvos) };
   });
 }

@@ -2,6 +2,7 @@ import React from 'react';
 import { CheckCircle2, AlertTriangle, RefreshCw } from 'lucide-react';
 import { PLANOS_ASSINATURA, formatarBRL } from '../../config/planos';
 import type { MetricasPainelAdmin } from '../../utils/adminAnalytics';
+import type { ReceitaStripe } from '../../utils/stripeApi';
 
 export interface BillingStatusAdmin {
   configured: boolean;
@@ -12,6 +13,7 @@ export interface BillingStatusAdmin {
 interface AdminBillingTabProps {
   billingStatus: BillingStatusAdmin | null;
   metricas: MetricasPainelAdmin;
+  receita: ReceitaStripe | null;
   carregandoBilling: boolean;
   onReverificar?: () => void;
 }
@@ -19,6 +21,7 @@ interface AdminBillingTabProps {
 export const AdminBillingTab: React.FC<AdminBillingTabProps> = ({
   billingStatus,
   metricas,
+  receita,
   carregandoBilling,
   onReverificar,
 }) => {
@@ -102,6 +105,55 @@ export const AdminBillingTab: React.FC<AdminBillingTabProps> = ({
             </div>
           ))}
         </div>
+      </section>
+
+      {/* Receita confirmada */}
+      <section className="rounded-xl border border-slate-200 dark:border-[#1b1b22] bg-white dark:bg-[#0b0b0f] overflow-hidden">
+        <div className="px-4 py-3 border-b border-slate-100 dark:border-[#1b1b22]">
+          <h3 className="text-sm font-semibold text-slate-900 dark:text-[#e6e6eb]">Receita confirmada na Stripe</h3>
+          <p className="text-[11px] text-slate-500 dark:text-[#848494]">
+            Valores brutos dos últimos 6 meses, antes das tarifas da Stripe.
+            {receita && !receita.completa && ' Há mais de 1.000 pagamentos no período: o total abaixo é parcial.'}
+          </p>
+        </div>
+        {!receita ? (
+          <p className="px-4 py-6 text-xs text-slate-500 dark:text-[#9898a6]">
+            Não foi possível ler a receita na Stripe agora. Use “Reverificar status” para tentar de novo.
+          </p>
+        ) : (
+          <div className="overflow-x-auto" role="region" aria-label="Receita por mês" tabIndex={0}>
+            <table className="w-full text-left border-collapse text-xs">
+              <thead>
+                <tr className="border-b border-slate-100 dark:border-[#1b1b22] text-[11px] font-medium text-slate-500 dark:text-[#848494]">
+                  <th className="py-2.5 px-4">Mês</th>
+                  <th className="py-2.5 px-3 text-right">Pagamentos</th>
+                  <th className="py-2.5 px-3 text-right">Recebido</th>
+                  <th className="py-2.5 px-3 text-right">Devolvido</th>
+                  <th className="py-2.5 px-4 text-right">Saldo</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-slate-100 dark:divide-[#1b1b22] font-mono tabular-nums">
+                {[...receita.meses].reverse().map((m) => (
+                  <tr key={m.mes}>
+                    <td className="py-2.5 px-4 text-slate-900 dark:text-[#e6e6eb]">
+                      {m.mes.slice(5)}/{m.mes.slice(0, 4)}
+                    </td>
+                    <td className="py-2.5 px-3 text-right text-slate-600 dark:text-[#b4b4c0]">{m.pagamentos}</td>
+                    <td className="py-2.5 px-3 text-right text-slate-700 dark:text-[#cfcfd8]">
+                      {formatarBRL(m.recebidoCentavos / 100)}
+                    </td>
+                    <td className="py-2.5 px-3 text-right text-slate-700 dark:text-[#cfcfd8]">
+                      {formatarBRL(m.devolvidoCentavos / 100)}
+                    </td>
+                    <td className="py-2.5 px-4 text-right font-semibold text-emerald-700 dark:text-emerald-400">
+                      {formatarBRL((m.recebidoCentavos - m.devolvidoCentavos) / 100)}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        )}
       </section>
 
       {/* Catálogo de planos e contribuição */}

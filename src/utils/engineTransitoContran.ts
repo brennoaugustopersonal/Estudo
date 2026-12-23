@@ -310,11 +310,13 @@ export function gerarQuestoesTransitoContran(): Questao[] {
     }
   }
 
-  // 2D. Etilômetro Res. CONTRAN nº 1.031/2026 — 24 × 3 = 72 questions
+  // 2D. Etilômetro Res. CONTRAN nº 1.031/2026: só as leituras que mudam o enquadramento ou o desconto (o índice preserva os IDs antigos)
+  const leiturasDeProva = new Set([0.03, 0.04, 0.05, 0.2, 0.33, 0.34, 0.4, 0.62]);
   const leituras = [0.01, 0.02, 0.03, 0.04, 0.05, 0.06, 0.08, 0.11, 0.15, 0.2, 0.24, 0.28, 0.31, 0.32, 0.33, 0.34, 0.35, 0.37, 0.4, 0.45, 0.52, 0.62, 0.78, 0.95];
   const cidades = ['Imperatriz (MA)', 'São Luís (MA)', 'Brasília (DF)', 'São Paulo (SP)', 'Belo Horizonte (MG)', 'Curitiba (PR)'];
   for (let i = 0; i < leituras.length; i++) {
     const med = leituras[i];
+    if (!leiturasDeProva.has(med)) continue;
     const desconto = med <= 0.4 ? 0.04 : Number((med * 0.08).toFixed(2));
     const cons = Math.max(0, Number((med - desconto).toFixed(2)));
     const ehCrime = cons >= 0.3;
@@ -352,7 +354,7 @@ export function gerarQuestoesTransitoContran(): Questao[] {
         armadilha: 'Confundir valor medido (0,34) com valor considerado (0,30).',
         estrategia: 'Visor: 0,05 = multa; 0,34 = crime.',
         dificuldade: 'Médio',
-        fonteUrl: 'https://www.gov.br/transportes/pt-br/assuntos/transito/conteudo-contran/resolucoes',
+        fonteUrl: 'https://www.gov.br/transportes/pt-br/assuntos/transito/conteudo-contran/resolucoes/resolucao10312026.pdf/@@display-file/file',
         fonteNome: 'Resolução CONTRAN nº 1.031/2026',
       })
     );
@@ -377,7 +379,7 @@ export function gerarQuestoesTransitoContran(): Questao[] {
         armadilha: 'Esquecer o desconto metrológico de 0,04 mg/L.',
         estrategia: '<=0,04 nada; 0,05–0,33 multa; >=0,34 crime.',
         dificuldade: 'Médio',
-        fonteUrl: 'https://www.gov.br/transportes/pt-br/assuntos/transito/conteudo-contran/resolucoes',
+        fonteUrl: 'https://www.gov.br/transportes/pt-br/assuntos/transito/conteudo-contran/resolucoes/resolucao10312026.pdf/@@display-file/file',
         fonteNome: 'Resolução CONTRAN nº 1.031/2026',
       })
     );
@@ -406,7 +408,7 @@ export function gerarQuestoesTransitoContran(): Questao[] {
         armadilha: 'Confundir 6 dg/L no sangue com 0,30 mg/L no ar alveolar.',
         estrategia: 'Visor >= 0,34 = crime; abaixo de 0,34 = não atinge critério etilométrico de crime.',
         dificuldade: 'Médio',
-        fonteUrl: 'https://www.gov.br/transportes/pt-br/assuntos/transito/conteudo-contran/resolucoes',
+        fonteUrl: 'https://www.gov.br/transportes/pt-br/assuntos/transito/conteudo-contran/resolucoes/resolucao10312026.pdf/@@display-file/file',
         fonteNome: 'Resolução CONTRAN nº 1.031/2026',
       })
     );
@@ -605,7 +607,7 @@ export function gerarQuestoesTransitoContran(): Questao[] {
         })),
         explicacao: `Res. 996/2023: Bike elétrica (<=1000W, pedal assistido, <=32km/h) e Autopropelido dispensam placa/CNH; Ciclomotor (<=4kW/50cc e <=50km/h) exige placa + ACC/A; acima = Motocicleta (CNH A).`,
         conceitoChave: `Res. 996/23: ${m.classe} (${m.req}).`,
-        armadilha: 'Usar o limite antigo de 350W/25km/h ou confundir acelerador manual com pedal assistido.',
+        armadilha: 'Usar o limite antigo de 350W/25km/h ou achar que o acelerador, sozinho, torna o veículo ciclomotor.',
         estrategia: 'Cheque acelerador, potência (1kW / 4kW) e velocidade (32 / 50 km/h).',
         dificuldade: 'Médio',
         fonteUrl: 'https://www.gov.br/transportes/pt-br/assuntos/transito/conteudo-contran/resolucoes',
@@ -629,12 +631,12 @@ export function gerarQuestoesTransitoContran(): Questao[] {
           ? `Pela Res. CONTRAN nº 996/2023, um ${m.desc} classifica-se como ${m.classe}, sendo ${m.req.toLowerCase()}.`
           : `Pela Res. CONTRAN nº 996/2023, um ${m.desc} classifica-se como ${outras[0]}.`,
         gabarito: ehCerto ? 'C' : 'E',
-        explicacao: `${ehCerto ? 'CERTO' : 'ERRADO'}. Segundo a Resolução CONTRAN nº 996/2023, o modal descrito enquadra-se tecnicamente como ${m.classe} (${m.req}). Memorize os divisores: até 1.000W / 32 km/h com pedal assistido = bicicleta elétrica; acelerador até 4 kW / 50 km/h = ciclomotor (ACC/A + placa).`,
+        explicacao: `${ehCerto ? 'CERTO' : 'ERRADO'}. Segundo a Resolução CONTRAN nº 996/2023, o modal descrito enquadra-se tecnicamente como ${m.classe} (${m.req}). Memorize os divisores: até 1.000W / 32 km/h com pedal assistido = bicicleta elétrica; mesmos limites com acelerador, 70 cm de largura e 130 cm entre eixos = autopropelido; acima disso, até 4 kW / 50 km/h = ciclomotor (ACC/A + placa).`,
         justC: ehCerto ? 'CORRETA. Enquadramento exato.' : `INCORRETA. Trata-se de ${m.classe}.`,
         justE: ehCerto ? 'INCORRETA. Enquadramento exato.' : `CORRETA. O veículo descrito é ${m.classe}.`,
         conceitoChave: `Res. 996/23: ${m.classe}.`,
         armadilha: 'Confundir limites técnicos da Res. 996/2023.',
-        estrategia: '1000W/32km/h sem acelerador = bike elétrica; <=4kW/50km/h = ciclomotor; >4kW ou >50km/h = moto.',
+        estrategia: '1000W/32km/h: com pedal assistido, bike elétrica; com acelerador, autopropelido. Até 4kW/50km/h = ciclomotor. Acima = moto.',
         dificuldade: 'Médio',
         fonteUrl: 'https://www.gov.br/transportes/pt-br/assuntos/transito/conteudo-contran/resolucoes',
         fonteNome: 'Resolução CONTRAN nº 996/2023',

@@ -7,7 +7,7 @@ import { TabelaTAFCarreira } from '../types/autonomy';
 export const TABELAS_TAF_MILITARES: TabelaTAFCarreira[] = [
   {
     concursoId: 'cfo-pmma',
-    tituloEdital: 'TAF Oficial — CFO-PMMA (Curso de Formação de Oficiais)',
+    tituloEdital: 'TAF de referência — CFO-PMMA (Curso de Formação de Oficiais)',
     resumoBanca: 'Padrão UEMA / PMMA · Eliminatório. Exige alto condicionamento global para futuras funções de comando.',
     exercicios: [
       {
@@ -62,7 +62,7 @@ export const TABELAS_TAF_MILITARES: TabelaTAFCarreira[] = [
   },
   {
     concursoId: 'cbmma-soldado',
-    tituloEdital: 'TAF Oficial — Corpo de Bombeiros Militar do Maranhão (CBMMA)',
+    tituloEdital: 'TAF de referência — Corpo de Bombeiros Militar do Maranhão (CBMMA)',
     resumoBanca: 'Padrão CBMMA · Eliminatório e classificatório em alguns certames. Inclui Natação de 50 metros obrigatória.',
     exercicios: [
       {
@@ -117,8 +117,8 @@ export const TABELAS_TAF_MILITARES: TabelaTAFCarreira[] = [
   },
   {
     concursoId: 'pmto-soldado',
-    tituloEdital: 'TAF Oficial — Polícia Militar do Tocantins (PMTO)',
-    resumoBanca: 'Padrão FGV / PMTO · Eliminatório. Índices calibrados com base nos últimos editais de Soldado QPPM.',
+    tituloEdital: 'TAF de referência — Polícia Militar do Tocantins (PMTO)',
+    resumoBanca: '',
     exercicios: [
       {
         id: 'pmto-barra',
@@ -172,7 +172,7 @@ export const TABELAS_TAF_MILITARES: TabelaTAFCarreira[] = [
   },
   {
     concursoId: 'pmpi-soldado',
-    tituloEdital: 'TAF Oficial — Polícia Militar do Piauí (PMPI)',
+    tituloEdital: 'TAF de referência — Polícia Militar do Piauí (PMPI)',
     resumoBanca: 'Padrão NUCEPE / UESPI · Caráter eliminatório. Avalia força, resistência abdominal e capacidade aeróbica.',
     exercicios: [
       {
@@ -215,7 +215,7 @@ export const TABELAS_TAF_MILITARES: TabelaTAFCarreira[] = [
   },
   {
     concursoId: 'pmce-soldado',
-    tituloEdital: 'TAF Oficial — Polícia Militar do Ceará (PMCE)',
+    tituloEdital: 'TAF de referência — Polícia Militar do Ceará (PMCE)',
     resumoBanca: 'Padrão IDECAN / PMCE · Eliminatório. Inclui Barra, Abdominal, Corrida de 50m (velocidade) e Corrida de 12 min.',
     exercicios: [
       {

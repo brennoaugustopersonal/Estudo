@@ -690,7 +690,7 @@ export const QuestionSolverView: React.FC = () => {
                     >
                       {alt.letra}
                     </span>
-                    <span className="leading-relaxed">{alt.texto}</span>
+                    <span className="min-w-0 leading-relaxed wrap-anywhere">{alt.texto}</span>
                     {respondida && ehCorreta && <span className="sr-only">(gabarito)</span>}
                     {respondida && selecionada && !ehCorreta && <span className="sr-only">(sua resposta)</span>}
                   </button>

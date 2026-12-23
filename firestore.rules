@@ -81,25 +81,6 @@ service cloud.firestore {
         && data.trialEndsAt <= request.time + duration.value(7, 'd') + duration.value(10, 'm');
     }
 
-    function isValidSubscriptionAdmin(data, userId) {
-      return data.keys().hasAll(['uid', 'email', 'status', 'planId', 'gatewayProvider', 'trialEndsAt', 'accessUntil', 'createdAt', 'updatedAt'])
-        && data.keys().hasOnly(['uid', 'email', 'status', 'planId', 'gatewayProvider', 'gatewayCustomerId', 'gatewaySubscriptionId', 'trialEndsAt', 'accessUntil', 'lastPaymentAt', 'notes', 'createdAt', 'updatedAt'])
-        && data.uid == userId
-        && isValidId(data.uid)
-        && isValidEmail(data.email)
-        && data.status in ['trialing', 'active', 'past_due', 'canceled', 'expired']
-        && data.planId in ['trial', 'mensal', 'trimestral', 'anual', 'vitalicio']
-        && data.gatewayProvider in ['none', 'stripe', 'manual_admin']
-        && (!('gatewayCustomerId' in data) || (data.gatewayCustomerId is string && data.gatewayCustomerId.size() <= 128))
-        && (!('gatewaySubscriptionId' in data) || (data.gatewaySubscriptionId is string && data.gatewaySubscriptionId.size() <= 128))
-        && (!('notes' in data) || (data.notes is string && data.notes.size() <= 300))
-        && (!('lastPaymentAt' in data) || data.lastPaymentAt is timestamp)
-        && data.trialEndsAt is timestamp
-        && data.accessUntil is timestamp
-        && data.createdAt is timestamp
-        && data.updatedAt == request.time;
-    }
-
     function isValidUserProgress(data, userId) {
       return data.keys().hasAll(['uid', 'concursoAtivoId', 'xpTotal', 'totalResolvidas', 'totalAcertos', 'tempoMedioSegundos', 'updatedAt'])
         && data.keys().hasOnly(['uid', 'concursoAtivoId', 'xpTotal', 'totalResolvidas', 'totalAcertos', 'tempoMedioSegundos', 'resumoDiario', 'topicosEstudados', 'questoesFavoritas', 'artigosLidos', 'metaSemanalQuestoes', 'onboardingConcluido', 'licoesConcluidas', 'simuladosRecentes', 'updatedAt', 'geracao'])
@@ -122,25 +103,16 @@ service cloud.firestore {
         && data.updatedAt == request.time;
     }
 
-    function isValidAdminAuditLog(data) {
-      return data.keys().hasAll(['acao', 'adminEmail', 'targetUid', 'targetEmail', 'resumo', 'origem', 'createdAt'])
-        && data.keys().hasOnly(['acao', 'adminEmail', 'targetUid', 'targetEmail', 'resumo', 'origem', 'detalhes', 'createdAt'])
-        && data.acao in ['EXTEND_DAYS', 'GRANT_PLAN', 'GRANT_CUSTOM_DATE', 'GRANT_PERMANENT', 'BLOCK_ACCESS', 'CANCEL_STRIPE', 'UPDATE_NOTE']
-        && isValidEmail(data.adminEmail)
-        && data.adminEmail.lower() == request.auth.token.email.lower()
-        && isValidId(data.targetUid)
-        && isValidEmail(data.targetEmail)
-        && data.resumo is string && data.resumo.size() >= 1 && data.resumo.size() <= 240
-        && data.origem in ['server_verified', 'server_firestore']
-        && (!('detalhes' in data) || (data.detalhes is map && data.detalhes.size() <= 10))
-        && data.createdAt == request.time;
-    }
-
-    // === Coleção: admin_audit_logs (imutável; leitura e criação exclusivas do admin verificado) ===
+    // === Coleção: admin_audit_logs (imutável; só o servidor grava, só o admin verificado lê) ===
     match /admin_audit_logs/{logId} {
       allow get, list: if isAdmin();
-      allow create: if isAdmin() && isValidId(logId) && isValidAdminAuditLog(incoming());
-      allow update, delete: if false;
+      allow write: if false;
+    }
+
+    // === Coleção: adminNotes (nota interna sobre o aluno; só o servidor grava, só o admin lê) ===
+    match /adminNotes/{userId} {
+      allow get, list: if isAdmin();
+      allow write: if false;
     }
 
     // === Coleção: users (PII isolada ao dono ou admin) ===
@@ -172,32 +144,13 @@ service cloud.firestore {
       allow delete: if isAdmin();
     }
 
-    // === Coleção: subscriptions (alunos SÓ criam trial inicial de 7 dias; NUNCA editam) ===
+    // === Coleção: subscriptions (o aluno só cria o teste de 7 dias; todo o resto passa pelo servidor) ===
     match /subscriptions/{userId} {
       allow get: if isSignedIn() && isValidId(userId) && (isOwner(userId) || isAdmin());
       allow list: if isAdmin();
-      allow create: if isSignedIn() && isValidId(userId) && (
-        (isAdmin() && isValidSubscriptionAdmin(incoming(), userId) && incoming().createdAt == request.time) ||
-        (isOwner(userId) && isValidTrialSubscriptionCreate(incoming(), userId))
-      );
-      allow update: if isAdmin()
-        && isValidId(userId)
-        && isValidSubscriptionAdmin(incoming(), userId)
-        && incoming().uid == existing().uid
-        && incoming().createdAt == existing().createdAt
-        && incoming().diff(existing()).affectedKeys().hasOnly([
-          'status',
-          'planId',
-          'gatewayProvider',
-          'gatewayCustomerId',
-          'gatewaySubscriptionId',
-          'trialEndsAt',
-          'accessUntil',
-          'lastPaymentAt',
-          'notes',
-          'updatedAt'
-        ]);
-      allow delete: if isAdmin();
+      allow create: if isSignedIn() && isValidId(userId) && isOwner(userId)
+        && isValidTrialSubscriptionCreate(incoming(), userId);
+      allow update, delete: if false;
     }
 
     // === Coleção: progress (sincronização compacta por usuário) ===

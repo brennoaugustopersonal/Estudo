@@ -23,6 +23,8 @@ import type {
 interface AdminOverviewTabProps {
   metricas: MetricasPainelAdmin;
   serieMensal: SerieMensalAdminPonto[];
+  /** A receita do gráfico veio da Stripe (e não de estimativa). */
+  receitaReal: boolean;
   carregando: boolean;
   onIrParaAssinantes: (status: FiltroStatusAdmin, regiao?: string, carreiraId?: string) => void;
   onIrParaAlertas: (fila: TipoFilaAlertaAdmin) => void;
@@ -40,6 +42,7 @@ const CORES_PLANOS: Record<string, string> = {
 export const AdminOverviewTab: React.FC<AdminOverviewTabProps> = ({
   metricas,
   serieMensal,
+  receitaReal,
   carregando,
   onIrParaAssinantes,
   onIrParaAlertas,
@@ -47,6 +50,19 @@ export const AdminOverviewTab: React.FC<AdminOverviewTabProps> = ({
   const temMovimentoMensal = serieMensal.some(
     (p) => p.receitaEstimadaReais > 0 || p.ativacoesRenovacoes > 0 || p.cancelamentosAtrasos > 0
   );
+  const vermelho = 'text-rose-700 dark:text-rose-400';
+  const ambar = 'text-amber-700 dark:text-amber-400';
+  const filas: { id: TipoFilaAlertaAdmin | 'novas'; rotulo: string; detalhe: string; valor: number; cor: string }[] = [
+    { id: 'reembolso_pedido', rotulo: 'Pedidos de reembolso', detalhe: 'Aguardando você', valor: metricas.pedidosReembolso, cor: vermelho },
+    { id: 'cobranca_problema', rotulo: 'Cobrança com problema', detalhe: 'Recusa ou contestação', valor: metricas.cobrancasComProblema, cor: vermelho },
+    { id: 'renovacao_cancelada', rotulo: 'Renovação cancelada', detalhe: 'Ainda com acesso', valor: metricas.renovacoesCanceladas, cor: ambar },
+    { id: 'trial_vencendo', rotulo: 'Testes acabando', detalhe: 'Até 3 dias restantes', valor: metricas.trialsVencendo3d, cor: ambar },
+    { id: 'pix_vencendo', rotulo: 'Pix vencendo', detalhe: 'Sem renovação automática', valor: metricas.pixVencendo3d, cor: ambar },
+    { id: 'inativos', rotulo: 'Sem estudar', detalhe: '7 dias ou mais', valor: metricas.inativos7d, cor: ambar },
+    { id: 'expirados_recentes', rotulo: 'Expirados recentes', detalhe: 'Últimos 14 dias', valor: metricas.expiradosRecentes14d, cor: vermelho },
+    { id: 'novas', rotulo: 'Contas novas', detalhe: 'Últimos 7 dias', valor: metricas.novasContas7d, cor: 'text-emerald-700 dark:text-emerald-400' },
+  ];
+
   if (carregando && metricas.totalAlunos === 0) {
     return (
       <div className="space-y-6 animate-pulse">
@@ -128,87 +144,34 @@ export const AdminOverviewTab: React.FC<AdminOverviewTabProps> = ({
       <section className="rounded-xl border border-slate-200 dark:border-[#1b1b22] bg-white dark:bg-[#0b0b0f] overflow-hidden">
         <div className="px-4 py-3 border-b border-slate-100 dark:border-[#1b1b22] flex items-center justify-between">
           <h3 className="text-sm font-semibold text-slate-900 dark:text-[#e6e6eb]">
-            Ações recomendadas de retenção
+            O que precisa da sua atenção
           </h3>
           <span className="text-[11px] text-slate-500 dark:text-[#848494] tabular-nums">
             {metricas.totalQuestoesResolvidas.toLocaleString('pt-BR')} questões na base · média {metricas.mediaQuestoesPorAluno}/aluno
           </span>
         </div>
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 divide-y sm:divide-y-0 sm:divide-x divide-slate-100 dark:divide-[#1b1b22]">
-          <button
-            type="button"
-            onClick={() => onIrParaAssinantes('atrasado')}
-            className="p-4 text-left hover:bg-slate-50 dark:hover:bg-[#101016] transition-colors flex items-center justify-between gap-2 cursor-pointer"
-          >
-            <div>
-              <div className="text-xs text-slate-500 dark:text-[#9898a6]">Pagamentos em atraso</div>
-              <div className="text-lg font-bold text-rose-700 dark:text-rose-400 font-mono tabular-nums mt-0.5">
-                {metricas.emAtraso}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-px bg-slate-100 dark:bg-[#1b1b22]">
+          {filas.map((fila) => (
+            <button
+              key={fila.id}
+              type="button"
+              onClick={() => (fila.id === 'novas' ? onIrParaAssinantes('todos') : onIrParaAlertas(fila.id))}
+              className="p-4 text-left bg-white dark:bg-[#0b0b0f] hover:bg-slate-50 dark:hover:bg-[#101016] transition-colors flex items-center justify-between gap-2 cursor-pointer"
+            >
+              <div>
+                <div className="text-xs text-slate-500 dark:text-[#9898a6]">{fila.rotulo}</div>
+                <div
+                  className={`text-lg font-bold font-mono tabular-nums mt-0.5 ${
+                    fila.valor > 0 ? fila.cor : 'text-slate-900 dark:text-[#e6e6eb]'
+                  }`}
+                >
+                  {fila.valor}
+                </div>
+                <div className="text-[11px] text-slate-500 dark:text-[#848494]">{fila.detalhe}</div>
               </div>
-              <div className="text-[11px] text-slate-400 dark:text-[#848494]">Ação imediata</div>
-            </div>
-            <ArrowRight className="w-4 h-4 text-slate-400 shrink-0" />
-          </button>
-
-          <button
-            type="button"
-            onClick={() => onIrParaAlertas('trial_vencendo')}
-            className="p-4 text-left hover:bg-slate-50 dark:hover:bg-[#101016] transition-colors flex items-center justify-between gap-2 cursor-pointer"
-          >
-            <div>
-              <div className="text-xs text-slate-500 dark:text-[#9898a6]">Testes acabando</div>
-              <div className="text-lg font-bold text-amber-700 dark:text-amber-400 font-mono tabular-nums mt-0.5">
-                {metricas.trialsVencendo3d}
-              </div>
-              <div className="text-[11px] text-slate-400 dark:text-[#848494]">≤ 3 dias restantes</div>
-            </div>
-            <ArrowRight className="w-4 h-4 text-slate-400 shrink-0" />
-          </button>
-
-          <button
-            type="button"
-            onClick={() => onIrParaAlertas('pix_vencendo')}
-            className="p-4 text-left hover:bg-slate-50 dark:hover:bg-[#101016] transition-colors flex items-center justify-between gap-2 cursor-pointer"
-          >
-            <div>
-              <div className="text-xs text-slate-500 dark:text-[#9898a6]">Pix / avulso vencendo</div>
-              <div className="text-lg font-bold text-orange-700 dark:text-orange-400 font-mono tabular-nums mt-0.5">
-                {metricas.pixVencendo3d}
-              </div>
-              <div className="text-[11px] text-slate-400 dark:text-[#848494]">Sem renovação auto</div>
-            </div>
-            <ArrowRight className="w-4 h-4 text-slate-400 shrink-0" />
-          </button>
-
-          <button
-            type="button"
-            onClick={() => onIrParaAlertas('inativos')}
-            className="p-4 text-left hover:bg-slate-50 dark:hover:bg-[#101016] transition-colors flex items-center justify-between gap-2 cursor-pointer"
-          >
-            <div>
-              <div className="text-xs text-slate-500 dark:text-[#9898a6]">Ativos inativos</div>
-              <div className="text-lg font-bold text-slate-900 dark:text-[#e6e6eb] font-mono tabular-nums mt-0.5">
-                {metricas.inativos7d}
-              </div>
-              <div className="text-[11px] text-slate-400 dark:text-[#848494]">7+ dias sem estudar</div>
-            </div>
-            <ArrowRight className="w-4 h-4 text-slate-400 shrink-0" />
-          </button>
-
-          <button
-            type="button"
-            onClick={() => onIrParaAlertas('expirados_recentes')}
-            className="p-4 text-left hover:bg-slate-50 dark:hover:bg-[#101016] transition-colors flex items-center justify-between gap-2 cursor-pointer"
-          >
-            <div>
-              <div className="text-xs text-slate-500 dark:text-[#9898a6]">Expirados recentes</div>
-              <div className="text-lg font-bold text-rose-700 dark:text-rose-400 font-mono tabular-nums mt-0.5">
-                {metricas.expiradosRecentes14d}
-              </div>
-              <div className="text-[11px] text-slate-400 dark:text-[#848494]">Últimos 14 dias</div>
-            </div>
-            <ArrowRight className="w-4 h-4 text-slate-400 shrink-0" />
-          </button>
+              <ArrowRight className="w-4 h-4 text-slate-400 shrink-0" aria-hidden="true" />
+            </button>
+          ))}
         </div>
       </section>
 
@@ -220,7 +183,9 @@ export const AdminOverviewTab: React.FC<AdminOverviewTabProps> = ({
               Evolução mensal (últimos 6 meses)
             </h3>
             <p className="text-[11px] text-slate-500 dark:text-[#848494]">
-              Receita estimada de pagamentos confirmados, ativações/renovações e cancelamentos/atrasos reais.
+              {receitaReal
+                ? 'Receita confirmada na Stripe, já sem os reembolsos, ao lado de ativações e cancelamentos.'
+                : 'Receita estimada pelo último pagamento de cada aluno, ao lado de ativações e cancelamentos.'}
             </p>
           </div>
           <span className="text-[11px] font-mono tabular-nums text-slate-500 dark:text-[#848494]">
@@ -264,7 +229,7 @@ export const AdminOverviewTab: React.FC<AdminOverviewTabProps> = ({
                   }}
                   formatter={(value: unknown, name: unknown) => {
                     const n = String(name ?? '');
-                    if (n === 'receitaEstimadaReais') return [formatarBRL(Number(value ?? 0)), 'Receita est.'];
+                    if (n === 'receitaEstimadaReais') return [formatarBRL(Number(value ?? 0)), receitaReal ? 'Receita' : 'Receita est.'];
                     if (n === 'ativacoesRenovacoes') return [String(Number(value ?? 0)), 'Ativações / renov.'];
                     return [String(Number(value ?? 0)), 'Cancel. / atrasos'];
                   }}
@@ -273,7 +238,9 @@ export const AdminOverviewTab: React.FC<AdminOverviewTabProps> = ({
                   wrapperStyle={{ fontSize: '11px' }}
                   formatter={(value: string) =>
                     value === 'receitaEstimadaReais'
-                      ? 'Receita estimada (R$)'
+                      ? receitaReal
+                        ? 'Receita na Stripe (R$)'
+                        : 'Receita estimada (R$)'
                       : value === 'ativacoesRenovacoes'
                         ? 'Ativações / renovações'
                         : 'Cancelamentos / atrasos'

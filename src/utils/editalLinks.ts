@@ -167,7 +167,8 @@ export const MAPA_MODULO_TEORIA_PARA_ESTUDO: Record<
   },
   'sutran-detran-engenharia-fiscalizacao': {
     questoesDisciplinaId: 'ctb-especifica',
-  },  'atualizacao-legislativa-2025-2026': {
+  },
+  'atualizacao-legislativa-2025-2026': {
     questoesDisciplinaId: 'dir-penal',
   },
   'medicina-legal-pericia': {
@@ -194,6 +195,126 @@ export const MAPA_MODULO_TEORIA_PARA_ESTUDO: Record<
   'biologia-bombeiros-pericia': {
     questoesDisciplinaId: 'biologia',
   },
+  'gestao-estrategia-pessoas': {
+    questoesDisciplinaId: 'administracao-geral',
+  },
+  'auditoria-controle-politicas': {
+    questoesDisciplinaId: 'auditoria',
+  },
+  economia: {
+    questoesDisciplinaId: 'economia',
+  },
+  'geociencias-geoprocessamento': {
+    questoesDisciplinaId: 'geociencias',
+  },
+  turismo: {
+    questoesDisciplinaId: 'turismo',
+  },
+  'engenharia-obras-publicas': {
+    questoesDisciplinaId: 'engenharia',
+  },
+  'pesquisa-indicadores': {
+    questoesDisciplinaId: 'pesquisa',
+  },
+  'atendimento-socioeducativo': {
+    questoesDisciplinaId: 'socioeducativo',
+  },
+  'gestao-ambiental-licenciamento': {
+    questoesDisciplinaId: 'gestao-ambiental',
+  },
+  'biodiversidade-fauna-flora': {
+    questoesDisciplinaId: 'biodiversidade',
+  },
+  'agua-saneamento-poluicao': {
+    questoesDisciplinaId: 'saneamento-ambiental',
+  },
+  'quimica-laboratorio-ambiental': {
+    questoesDisciplinaId: 'quimica-ambiental',
+  },
+  'mar-costa-pesca': {
+    questoesDisciplinaId: 'mar-pesca',
+  },
+  'agronomia-producao': {
+    questoesDisciplinaId: 'agronomia',
+  },
+  'defesa-inspecao-agropecuaria': {
+    questoesDisciplinaId: 'defesa-agropecuaria',
+  },
+  'enfermagem-seguranca-crise': {
+    questoesDisciplinaId: 'enfermagem-clinica',
+  },
+  'enfermagem-hospitalar': {
+    questoesDisciplinaId: 'enfermagem-clinica',
+  },
+  'farmacia-assistencia': {
+    questoesDisciplinaId: 'farmacia',
+  },
+  'nutricao-alimentacao': {
+    questoesDisciplinaId: 'nutricao',
+  },
+  'terapia-ocupacional': {
+    questoesDisciplinaId: 'terapia-ocupacional',
+  },
+  'processo-civil': {
+    questoesDisciplinaId: 'processo-civil',
+  },
+  'seguranca-trabalho': {
+    questoesDisciplinaId: 'seguranca-trabalho',
+  },
+  'contabilidade-setor-publico': {
+    questoesDisciplinaId: 'contabilidade-pf',
+  },
+  'suporte-informatica': {
+    questoesDisciplinaId: 'informatica',
+  },
+  'leis-policia-federal': {
+    questoesDisciplinaId: 'legislacao-especial',
+  },
+  'informatica-policia-federal': {
+    questoesDisciplinaId: 'informatica',
+  },
+  'policia-judiciaria': {
+    questoesDisciplinaId: 'legislacao-especial',
+  },
+  'investigacao-digital': {
+    questoesDisciplinaId: 'informatica',
+  },
+  'meteorologia-clima': {
+    questoesDisciplinaId: 'meteorologia',
+  },
+  'direito-previdenciario': {
+    questoesDisciplinaId: 'dir-previdenciario',
+  },
+  'educacao-pedagogia': {
+    questoesDisciplinaId: 'educacao',
+  },
+  'psicologia-escolar': {
+    questoesDisciplinaId: 'psicologia',
+  },
+  'servico-social': {
+    questoesDisciplinaId: 'servico-social',
+  },
+  'arte-ensino': {
+    questoesDisciplinaId: 'arte',
+  },
+  'educacao-fisica-escolar': {
+    questoesDisciplinaId: 'educacao-fisica',
+  },
+  'filosofia-ensino': {
+    questoesDisciplinaId: 'filosofia',
+  },
+  'sociologia-ensino': {
+    questoesDisciplinaId: 'sociologia',
+  },
+  'libras-educacao-surdos': {
+    questoesDisciplinaId: 'libras',
+  },
+  'braille-deficiencia-visual': {
+    questoesDisciplinaId: 'braille',
+  },
+  'lingua-inglesa-docencia': {
+    questoesDisciplinaId: 'lingua-estrangeira',
+  },
 };
 
 const MAPA_TOPICO_EDITAL_PARA_TEORIA: Record<string, { moduloId: string; topicoId: string; questoesDisciplinaId?: string }> = {
@@ -206,10 +327,7 @@ const MAPA_TOPICO_EDITAL_PARA_TEORIA: Record<string, { moduloId: string; topicoI
   pontuacao: { moduloId: 'lingua-portuguesa-completa', topicoId: 'pontuacao-virgula-sintaxe' },
   'interpretacao-coesao': { moduloId: 'lingua-portuguesa-completa', topicoId: 'interpretacao-reescrita-coesao' },
   'regencia-pronomes': { moduloId: 'lingua-portuguesa-completa', topicoId: 'regencia-pronomes-relativos' },
-  'morfologia-vozes': { moduloId: 'lingua-portuguesa-completa', topicoId: 'port-morfologia-vozes-verbais' },
   'port-transito-geral': { moduloId: 'lingua-portuguesa-completa', topicoId: 'interpretacao-reescrita-coesao' },
-  'port-redacao-oficial': { moduloId: 'lingua-portuguesa-completa', topicoId: 'port-semantica-tipologia-redacao-oficial' },
-  'port-periodo-composto': { moduloId: 'lingua-portuguesa-completa', topicoId: 'port-sintaxe-periodo-composto' },
 
   // Penal
   'teoria-crime': { moduloId: 'direito-penal-completo', topicoId: 'teoria-do-crime-tripartite' },
@@ -222,26 +340,22 @@ const MAPA_TOPICO_EDITAL_PARA_TEORIA: Record<string, { moduloId: string; topicoI
   'inquerito-policial': { moduloId: 'direito-processual-penal-completo', topicoId: 'inquerito-policial-caracteristicas' },
   'prisao-flagrante-cautelares': { moduloId: 'direito-processual-penal-completo', topicoId: 'prisoes-flagrante-cautelares' },
   'provas-cadeia-custodia': { moduloId: 'direito-processual-penal-completo', topicoId: 'provas-busca-domiciliar-interceptacao' },
-  'acao-penal-competencia': { moduloId: 'direito-processual-penal-completo', topicoId: 'acao-penal-competencia-anpp' },
 
   // Constitucional
   'direitos-individuais': { moduloId: 'direito-constitucional-seguranca', topicoId: 'art-5-garantias-fundamentais' },
   'seguranca-publica': { moduloId: 'direito-constitucional-seguranca', topicoId: 'art-144-seguranca-publica' },
   'const-nacionalidade-adm': { moduloId: 'direito-constitucional-seguranca', topicoId: 'administracao-publica-cf-37-41' },
-  'const-militares-144': { moduloId: 'direito-constitucional-seguranca', topicoId: 'art-144-seguranca-publica' },
   'const-organizacao-poderes': { moduloId: 'direito-constitucional-seguranca', topicoId: 'const-organizacao-estado-competencias' },
 
   // Administrativo
   'adm-principios-atos': { moduloId: 'direito-administrativo-completo', topicoId: 'principios-atos-administrativos' },
   'adm-organizacao-resp': { moduloId: 'direito-administrativo-completo', topicoId: 'organizacao-administrativa-indireta' },
   'adm-improbidade-licitacoes': { moduloId: 'direito-administrativo-completo', topicoId: 'improbidade-administrativa-14230' },
-  'adm-agentes-processo': { moduloId: 'direito-administrativo-completo', topicoId: 'agentes-publicos-processo-administrativo' },
 
   // Legislação Especial & Estatutos
   'drogas-armas-abuso': { moduloId: 'legislacao-penal-extravagante', topicoId: 'lei-drogas-porte-trafico' },
   'abuso-autoridade-edital': { moduloId: 'legislacao-penal-extravagante', topicoId: 'abuso-autoridade-13869' },
   'maria-penha-desarmamento-edital': { moduloId: 'estatuto-pcma-leis-policiais', topicoId: 'lei-maria-da-penha-desarmamento', questoesDisciplinaId: 'legislacao-especial' },
-  'orcrim-lavagem-interceptacao-edital': { moduloId: 'legislacao-penal-extravagante', topicoId: 'leg-orcrim-12850-lavagem-9613' },
   'estatuto-pcma-ma-edital': { moduloId: 'estatuto-pcma-leis-policiais', topicoId: 'estatuto-pcma-8508' },
   'lei-13022': { moduloId: 'estatuto-guardas-13022', topicoId: 'guardas-principios-competencias' },
   'gmi-porte-susp-stf': { moduloId: 'estatuto-guardas-13022', topicoId: 'gmi-stf-re608588-poder-policia-2025' },
@@ -256,7 +370,6 @@ const MAPA_TOPICO_EDITAL_PARA_TEORIA: Record<string, { moduloId: string; topicoI
   // Informática & RLM
   'seguranca-redes': { moduloId: 'informatica-seguranca-cibernetica', topicoId: 'seguranca-informacao-malware' },
   'windows-office': { moduloId: 'informatica-seguranca-cibernetica', topicoId: 'sistemas-operacionais-office-backup' },
-  'redes-nuvem-lgpd': { moduloId: 'informatica-seguranca-cibernetica', topicoId: 'inf-office-calc-navegadores-lgpd' },
   'proposicoes-tabelas': { moduloId: 'raciocinio-logico-matematico', topicoId: 'negacao-equivalencia-de-morgan' },
   'rlm-conjuntos-quantificadores': { moduloId: 'raciocinio-logico-matematico', topicoId: 'conjuntos-diagramas-quantificadores' },
   'rlm-matematica-combinatoria': { moduloId: 'raciocinio-logico-matematico', topicoId: 'matematica-porcentagem-regra-tres-combinatoria' },
@@ -279,8 +392,6 @@ const MAPA_TOPICO_EDITAL_PARA_TEORIA: Record<string, { moduloId: string; topicoI
 
   // Militar PMMA
   'estatuto-pmma-6513': { moduloId: 'direito-militar', topicoId: 'estatuto-pmma-6513' },
-  'cpm-cppm-essencial': { moduloId: 'direito-militar', topicoId: 'cpm-crime-militar-art9' },
-  'cpm-crimes-ipm-prisao': { moduloId: 'direito-militar', topicoId: 'cppm-ipm-prisao-militar' },
 
   // Execução Penal
   'lep-disciplina-rdd': { moduloId: 'execucao-penal', topicoId: 'lep-faltas-sancoes-rdd' },
@@ -328,14 +439,11 @@ const MAPA_TOPICO_EDITAL_PARA_TEORIA: Record<string, { moduloId: string; topicoI
   'pcto-to-geo-economia': { moduloId: 'historia-geo-tocantins', topicoId: 'to-geografia-cerrado-hidrografia' },
   'pcto-to-sociedade-cultura': { moduloId: 'historia-geo-tocantins', topicoId: 'to-sociedade-cultura-povos-indigenas' },
   'pcto-estatuto-3461-4653': { moduloId: 'estatuto-pcto-leis-estaduais', topicoId: 'pcto-estatuto-3461-carreira-unificada' },
-  'pcto-estatuto-pad-1818': { moduloId: 'estatuto-pcto-leis-estaduais', topicoId: 'pcto-regime-disciplinar-pad-3461' },
   'pcto-leis-extravagantes': { moduloId: 'legislacao-penal-extravagante', topicoId: 'lei-drogas-porte-trafico' },
 };
 
 const MAPA_DISCIPLINA_EDITAL_PARA_MODULO: Record<string, string> = {
   portugues: 'lingua-portuguesa-completa',
-  'portugues-gmi': 'lingua-portuguesa-completa',
-  'portugues-transito': 'lingua-portuguesa-completa',
   'dir-penal': 'direito-penal-completo',
   'dir-processual-penal': 'direito-processual-penal-completo',
   'dir-constitucional': 'direito-constitucional-seguranca',
@@ -346,13 +454,11 @@ const MAPA_DISCIPLINA_EDITAL_PARA_MODULO: Record<string, string> = {
   'estatuto-pcto': 'estatuto-pcto-leis-estaduais',
   'legislacao-pcto': 'estatuto-pcto-leis-estaduais',
   informatica: 'informatica-seguranca-cibernetica',
-  'informatica-gmi': 'informatica-seguranca-cibernetica',
   rlm: 'raciocinio-logico-matematico',
   'especifica-gmi': 'estatuto-guardas-13022',
   'legislacao-imperatriz': 'legislacao-municipal-imperatriz',
   'geohistoria-imperatriz': 'historia-geo-imperatriz-ma',
   'geohistoria-tocantins': 'historia-geo-tocantins',
-  'geohistoria-transito': 'historia-geo-imperatriz-ma',
   'ctb-especifica': 'ctb-legislacao-transito',
   'contran-mbft': 'contran-mbft',
   'direito-militar': 'direito-militar',
@@ -366,22 +472,11 @@ const MAPA_DISCIPLINA_EDITAL_PARA_MODULO: Record<string, string> = {
   'aph-incendio': 'aph-combate-incendio-cbmma',
   'direito-militar-estadual': 'direito-militar-estadual-14751',
   'geohistoria-militar': 'historia-geo-pi-ce-brasil-militar',
-  'legislacao-pmto': 'direito-militar-estadual-14751',
-  'legislacao-pmpi': 'direito-militar-estadual-14751',
-  'legislacao-pmce': 'direito-militar-estadual-14751',
-  'direito-militar-cfo': 'direito-militar-estadual-14751',
-  'legislacao-militar-cbm': 'direito-militar-estadual-14751',
-  'conhecimentos-regionais-pi': 'historia-geo-pi-ce-brasil-militar',
   'ctb-sutran-detran': 'sutran-detran-engenharia-fiscalizacao',
   'contran-mbft-engenharia': 'sutran-detran-engenharia-fiscalizacao',
   'portugues-sutran': 'lingua-portuguesa-completa',
   'dir-const-adm-sutran': 'direito-constitucional-seguranca',
   'rlm-info-geohist-sutran': 'raciocinio-logico-matematico',
-  'sus-legislacao-enf': 'enfermagem-sus-legislacao',
-  'conhecimentos-especificos-enf': 'enfermagem-pratica-calculos-pni',
-  'medicacao-urgencia-enf': 'enfermagem-medicacao-urgencia',
-  'portugues-enf': 'lingua-portuguesa-completa',
-  'geohist-info-enf': 'historia-geo-imperatriz-ma',
   'enfermagem-sus': 'enfermagem-sus-legislacao',
   'enfermagem-clinica': 'enfermagem-pratica-calculos-pni',
 };
@@ -431,14 +526,17 @@ export function disciplinasDeTreino(concursoId: ConcursoId, disciplina: Discipli
   return ids;
 }
 
+/** Tópicos do banco reunidos por assunto do edital. O mesmo assunto pode ter vários ids no banco. */
+export function assuntosDeTreino(concursoId: ConcursoId, disciplina: DisciplinaEdital): { assunto: string; topicos: string[] }[] {
+  return disciplina.topicos.map((topico) => {
+    const { teoriaTopicoId } = resolverLinksTopicoEdital(concursoId, disciplina.id, topico);
+    return { assunto: topico.id, topicos: [topico.id, ...(teoriaTopicoId ? topicosDaAula(teoriaTopicoId) : [])] };
+  });
+}
+
 /** Tópicos do banco que o botão "Praticar" abre a partir de cada item da disciplina. */
 export function topicosDeTreino(concursoId: ConcursoId, disciplina: DisciplinaEdital): Set<string> {
-  return new Set(
-    disciplina.topicos.flatMap((topico) => {
-      const { teoriaTopicoId } = resolverLinksTopicoEdital(concursoId, disciplina.id, topico);
-      return [topico.id, ...(teoriaTopicoId ? topicosDaAula(teoriaTopicoId) : [])];
-    })
-  );
+  return new Set(assuntosDeTreino(concursoId, disciplina).flatMap((a) => a.topicos));
 }
 
 export function topicosTeoriaDoEdital(concurso: Concurso): Map<string, Set<string>> {

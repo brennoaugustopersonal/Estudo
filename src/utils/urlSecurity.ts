@@ -8,7 +8,7 @@ import {
 } from '../types';
 import type { Medalha, RegistroHistoricoXP } from '../types/gamification';
 import { CONCURSOS_DATA } from '../data/concursos';
-import { marcaTAFCompativel, obterTabelaTAF, resolverExercicioTAF } from './tafEngine';
+import { exerciciosDoHistorico, marcaTAFCompativel, resolverExercicioTAF } from './tafEngine';
 import type {
   ConfiguracaoCronograma,
   EstadoCronograma,
@@ -384,10 +384,11 @@ export function sanitizarEstadoTAFImportado(raw: unknown): EstadoTAF {
     // O legado fica no histórico com o valor original, sem inferir o sexo pelo seletor atual.
     if ('sexo' in r || 'modalidade' in r || 'unidade' in r) {
       if (r.sexo !== 'MASCULINO' && r.sexo !== 'FEMININO') continue;
-      const original = obterTabelaTAF(concursoValido).exercicios.find(e => e.id === registro.exercicioId);
-      if (!original) continue;
-      const ex = resolverExercicioTAF(original, r.sexo);
-      if (!marcaTAFCompativel({ ...r, valor: valorNum }, ex)) continue;
+      const sexoDaMarca = r.sexo;
+      const ex = exerciciosDoHistorico(concursoValido, registro.exercicioId)
+        .map((e) => resolverExercicioTAF(e, sexoDaMarca))
+        .find((e) => marcaTAFCompativel({ ...r, valor: valorNum }, e));
+      if (!ex) continue;
       registro.sexo = ex.sexo;
       registro.modalidade = ex.modalidade;
       registro.unidade = ex.unidade;

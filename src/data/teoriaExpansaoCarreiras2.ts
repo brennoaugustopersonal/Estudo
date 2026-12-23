@@ -15,7 +15,7 @@ export const TEORIA_NOVOS_MODULOS_CARREIRAS: ModuloDisciplinaTeoria[] = [
     id: 'execucao-penal',
     nome: 'Execução Penal (LEP), Polícia Penal MA & Sistema Federal',
     sigla: 'LEP / PP',
-    concursosAlvo: ['policia-penal'],
+    concursosAlvo: ['policia-penal', 'pp-ma', 'ma-monitor-ressocializacao'],
     descricao:
       'Lei de Execução Penal (Lei nº 7.210/1984 atualizada pelo Pacote Anticrime e Lei 14.843/2024), RDD, Faltas Graves, Progressão Art. 112, Remição, Polícia Penal MA (Lei 11.342/20) e Regras de Mandela.',
     topicos: [
@@ -30,7 +30,7 @@ export const TEORIA_NOVOS_MODULOS_CARREIRAS: ModuloDisciplinaTeoria[] = [
           'Art. 28 e 29 LEP: Trabalho do preso NÃO está sujeito à CLT; remuneração mínima de 3/4 do salário mínimo; obrigatório para condenado, facultativo para preso provisório (Art. 31)',
         ],
         resumoDoutrinario:
-          'A Lei de Execução Penal (Lei nº 7.210/1984) aplica-se igualmente ao preso provisório e ao condenado pela Justiça Eleitoral ou Militar quando recolhido a estabelecimento sujeito à jurisdição ordinária (Art. 2º, parágrafo único). A identificação do perfil genético (DNA — Art. 9º-A) é obrigatória para condenados por crimes dolosos praticados com violência grave contra a pessoa, crimes contra a vida, liberdade sexual ou crime sexual contra vulnerável, e sua recusa constitui FALTA GRAVE! Atenção: o trabalho interno é DEVER do condenado (recusa gera falta grave), mas FACULTATIVO para o preso provisório e para o condenado por crime político (Art. 200).',
+          'A Lei de Execução Penal (Lei nº 7.210/1984) aplica-se igualmente ao preso provisório e ao condenado pela Justiça Eleitoral ou Militar quando recolhido a estabelecimento sujeito à jurisdição ordinária (Art. 2º, parágrafo único). A identificação do perfil genético (DNA — Art. 9º-A, redação da Lei nº 15.295/2025) é obrigatória para todo condenado a pena de reclusão em regime inicial fechado, no ingresso no presídio, e a recusa é FALTA GRAVE. Atenção: o trabalho interno é DEVER do condenado (recusa gera falta grave), mas FACULTATIVO para o preso provisório e para o condenado por crime político (Art. 200).',
         mnemonicos: [
           {
             sigla: 'M-S-J-E-S-R (6 Assistências da LEP)',
@@ -100,7 +100,7 @@ export const TEORIA_NOVOS_MODULOS_CARREIRAS: ModuloDisciplinaTeoria[] = [
         subtitulo: 'Art. 144 § 5º-A CF, Lei 11.671/2008 (Presídios Federais) e Regras Mínimas da ONU (Mandela & Bangkok)',
         artigosOuFundamentos: [
           'EC nº 104/2019 (Art. 144, § 5º-A CF): Instituiu as Polícias Penais federal, estaduais e distrital, incumbidas da custódia, da ordem e disciplina e da segurança dos estabelecimentos penais (redação da EC nº 142/2026)',
-          'Lei Estadual nº 11.342/2020 (MA): Regulamenta a Polícia Penal do Estado do Maranhão no âmbito da SEAP-MA',
+          'Lei Estadual nº 11.342/2020 (MA): institui a Polícia Penal do Maranhão, vinculada à SEAP-MA',
           'Lei nº 11.671/2008 (Sistema Penitenciário Federal): Prazo de permanência de até 3 anos (renovável por iguais períodos — Pacote Anticrime)',
           'Regras de Mandela (ONU): Proíbe isolamento solitário indefinido e solitário prolongado (> 15 dias consecutivos); Regras de Bangkok protegem mulheres presas e gestantes',
         ],
@@ -224,7 +224,7 @@ export const TEORIA_NOVOS_MODULOS_CARREIRAS: ModuloDisciplinaTeoria[] = [
         subtitulo: 'Prazo de 30 dias da Notificação da Autuação (NA), Indicação de Condutor, Defesa Prévia, JARI e CETRAN',
         artigosOuFundamentos: [
           'Resolução CONTRAN nº 918/2022 (substituiu a antiga Res. 619/2016)',
-          'CTB Art. 281, parágrafo único, II: Prazo máximo de 30 DIAS para expedição da Notificação da Autuação (NA), sob pena de arquivamento do AIT',
+          'CTB Art. 281, § 1º, II: Prazo máximo de 30 DIAS para expedição da Notificação da Autuação (NA), sob pena de arquivamento do AIT',
           'CTB Art. 282, § 6º (Lei 14.229/21): Prazo de 180 dias (sem defesa prévia) ou 360 dias (com defesa prévia) para expedição da Notificação da Penalidade (NP), sob pena de decadência',
           'Súmula 312 STJ: É obrigatória a dupla notificação (Autuação + Penalidade) no processo administrativo de trânsito',
         ],
@@ -265,9 +265,9 @@ export const TEORIA_NOVOS_MODULOS_CARREIRAS: ModuloDisciplinaTeoria[] = [
         subtitulo: 'Bicicletas Elétricas vs. Autopropelidos vs. Ciclomotores e Novas Normas de Fiscalização da Lei Seca',
         artigosOuFundamentos: [
           'Resolução CONTRAN nº 996/2023: Bicicleta elétrica (pedal assistido sem acelerador, até 1000W, velocidade assistida até 32 km/h) -> DISPENSADA de registro, emplacamento e CNH/ACC',
-          'Res. 996/2023: Equipamento de mobilidade individual autopropelido (patinete/monociclo elétrico até 32 km/h, largura <= 70cm) -> dispensado de registro e CNH; em calçadas máx. 6 km/h, em ciclovias máx. 20 km/h',
+          'Res. 996/2023: Equipamento de mobilidade individual autopropelido (patinete, monociclo ou bicicleta com acelerador: até 1.000 W, 32 km/h, 70 cm de largura e 130 cm entre eixos) -> dispensado de registro e CNH; em áreas de pedestres, máx. 6 km/h; em ciclovias, a velocidade definida pelo órgão de trânsito local',
           'Res. 996/2023: Ciclomotor (até 50cc ou motor elétrico até 4 kW, velocidade máx. 50 km/h) -> EXIGE registro, licenciamento, placa, capacete e ACC ou CNH categoria A!',
-          'Resolução CONTRAN nº 1.031/2026 (substituiu a Res. 432/2013): Atualiza procedimentos de fiscalização de álcool/psicoativos, margem de erro do etilômetro (0,04 mg/L para medições baixas -> >= 0,05 mg/L infração; >= 0,34 mg/L crime do Art. 306 CTB)',
+          'Resolução CONTRAN nº 1.031/2026 (revogou a nº 432/2013): 0,05 mg/L no visor já é infração e 0,34 mg/L é também crime; pré-teste passivo só para triagem; pelo menos dois sinais de alteração; recusa sem dois sinais é art. 165-A, com dois sinais é art. 165',
         ],
         resumoDoutrinario:
           'Duas das resoluções mais cobradas nos editais modernos de Trânsito! A Res. 996/2023 acabou com a confusão nas ruas brasileiras: se o veículo elétrico tem acelerador e ultrapassa os parâmetros de bicicleta/autopropelido (até 4 kW e 50 km/h), é CICLOMOTOR e exige emplacamento + ACC ou CNH A + capacete! Já a bicicleta elétrica com pedal assistido até 32 km/h (até 1.000W) não exige CNH nem placa, mas exige indicador de velocidade, campainha, sinalização noturna e espelho retrovisor esquerdo. Quanto à alcoolemia (Res. 1.031/2026), mantém-se o rigor do CTB: qualquer concentração >= 0,05 mg/L de ar alveolar já gera infração gravíssima 10x (Art. 165) e medição >= 0,34 mg/L (após desconto do erro máximo admissível de 0,04 mg/L sobre 0,30 mg/L) configura o CRIME do Art. 306 do CTB.',

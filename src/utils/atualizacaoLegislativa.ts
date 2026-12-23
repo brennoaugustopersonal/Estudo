@@ -19,6 +19,13 @@ const PUBLICO = ['constitucional', 'dir-administrativo', 'administracao-geral', 
 const MILITAR = ['direito-militar', 'direito-militar-estadual'];
 
 const MUDANCAS: MudancaLegislativa[] = [
+  {
+    ate: 2021,
+    disciplinas: ['ctb-especifica', 'contran-mbft'],
+    termo: /tolerancia.{0,120}(peso|eixo)|(peso|eixo).{0,120}tolerancia/,
+    salvo: /14\.?229/,
+    aviso: 'A Lei nº 14.229/2021 fixou a tolerância de peso por eixo em 12,5%; antes eram 10%. Sobre o peso bruto total, continua em 5%.',
+  },
   // Mudanças de 2025 e 2026 primeiro: são as que ainda não estão em nenhum material antigo.
   {
     ate: 2026,
@@ -112,7 +119,7 @@ const MUDANCAS: MudancaLegislativa[] = [
     ate: 2026,
     disciplinas: ['constitucional'],
     termo: /(quarenta e quatro|44) (\(quarenta e quatro\) )?horas/,
-    aviso: 'A EC nº 141/2026 reduziu a jornada semanal máxima do art. 7º, XIII, de 44 para 40 horas, com dois dias de repouso.',
+    aviso: 'A EC nº 141/2026 reduziu a jornada semanal máxima do art. 7º, XIII, de 44 para 40 horas, com dois dias de repouso. A mudança é gradual: 42 horas desde dezembro de 2026 e 40 horas a partir de dezembro de 2027.',
   },
   {
     ate: 2021,

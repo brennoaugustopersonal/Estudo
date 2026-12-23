@@ -1,14 +1,9 @@
 import type { ModuloDisciplinaTeoria } from './teoriaCompleta';
+import { AULAS_ESTATUTO_PCTO, AULAS_TOCANTINS_COMPLEMENTO } from './teoriaTemas/policiaJudiciaria';
 
 /**
- * 2 Novos Módulos Teóricos Completos dedicados à PC-TO (Oficial Investigador de Polícia)
- * - Módulo 1: História e Geografia do Tocantins (5 tópicos profundos)
- * - Módulo 2: Estatuto da PC-TO (Lei nº 3.461/2019), Unificação (Lei nº 4.653/2025)
- *             & Estatuto dos Servidores Civis do TO (Lei nº 1.818/2007) (5 tópicos profundos)
- *
- * Todos os 10 tópicos possuem >=3 seções doutrinárias densas (>2.000 chars),
- * tabela comparativa, caso aplicado, mnemônicos, dicas táticas, pegadinhas comparadas,
- * mini-quiz com gabarito explicado e vínculo com Lei Seca TO.
+ * Módulos do Tocantins: História e Geografia, e Estatuto da Polícia Civil.
+ * As aulas do estatuto e o complemento de símbolos, energia e ambiente vêm de teoriaTemas/policiaJudiciaria.ts.
  */
 export const TEORIA_MODULOS_TOCANTINS: ModuloDisciplinaTeoria[] = [
   {
@@ -528,339 +523,25 @@ export const TEORIA_MODULOS_TOCANTINS: ModuloDisciplinaTeoria[] = [
         questoesRelacionadasIds: ['pcto-to-09'],
         questoesDisciplinaId: 'geohistoria-tocantins',
       },
+      ...AULAS_TOCANTINS_COMPLEMENTO,
     ],
   },
   {
     id: 'estatuto-pcto-leis-estaduais',
-    nome: 'Estatuto PC-TO, Unificação (4.653/25) & Lei 1.818/07',
+    nome: 'Estatuto da Polícia Civil do Tocantins',
     sigla: 'PC-TO',
     concursosAlvo: ['pcto-investigador'],
     descricao:
-      'Estatuto dos Servidores da Polícia Civil do Tocantins (Lei Estadual nº 3.461/2019), unificação do Oficial Investigador (Lei nº 4.653/2025), Lei Orgânica Nacional das Polícias Civis (14.735/23) e Regime Jurídico dos Servidores Civis do TO (Lei nº 1.818/2007).',
+      'Lei TO nº 3.461/2019 (ingresso, direitos, regime disciplinar e processo), Lei TO nº 4.653/2025 (oficial investigador), segurança pública na Constituição do Estado e leis especiais da polícia judiciária.',
     topicos: [
-      {
-        id: 'pcto-estatuto-3461-carreira-unificada',
-        titulo: 'Estatuto PC-TO (Lei nº 3.461/2019) & Criação do Oficial Investigador (Lei nº 4.653/2025)',
-        subtitulo: 'Unificação de Agente + Escrivão, Etapas do Concurso (Art. 6º) & Alinhamento à Lei 14.735/23',
-        artigosOuFundamentos: [
-          'Lei Estadual nº 3.461/2019: Estatuto vigente dos Servidores da Polícia Civil do TO (revogou a antiga Lei nº 1.654/2006)',
-          'Lei Estadual nº 4.653/2025: unificou os cargos de Agente e Escrivão de Polícia no cargo de Oficial Investigador de Polícia',
-          'Lei Federal nº 14.735/2023 (Lei Orgânica Nacional das Polícias Civis): diretriz nacional de 3 carreiras (Delegado, Oficial Investigador, Perito)',
-          'Art. 6º da Lei nº 3.461/2019: etapas obrigatórias do concurso (provas, TAF, exames médicos, psicológico, investigação social e Curso de Formação)',
-        ],
-        resumoDoutrinario:
-          'A legislação institucional da Polícia Civil do Tocantins passou por modernização histórica em 2025 com a edição da Lei nº 4.653/2025, adequando o Estatuto (Lei nº 3.461/2019) à Lei Orgânica Nacional das Polícias Civis (Lei Federal nº 14.735/2023). Extinguindo a antiga dualidade entre Agente e Escrivão, o Estado criou a carreira única de Oficial Investigador de Polícia, exigindo nível superior em qualquer área e CNH B, com atribuições integradas de investigação, diligências operacionais e formalização procedimental.',
-        secoesDoutrina: [
-          {
-            titulo: '1. Da Lei nº 1.654/2006 ao Estatuto Vigente (Lei nº 3.461/2019)',
-            conteudo:
-              'Atenção máxima em prova: muitos materiais antigos ainda citam a Lei nº 1.654/2006, mas ela foi expressamente REVOGADA pela Lei Estadual nº 3.461/2019, que instituiu o atual Estatuto dos Policiais Civis do Tocantins. A norma estabelece a estrutura da corporação, seus princípios fundamentais (legalidade, hierarquia funcional, disciplina, unidade de doutrina, respeito aos direitos humanos e preservação do sigilo legal), além dos deveres, proibições, garantias, direitos, prerrogativas e regime disciplinar dos servidores policiais civis tocantinenses.',
-            pontosChave: [
-              'Lei vigente = Lei Estadual TO nº 3.461/2019 (a Lei 1.654/2006 está REVOGADA!).',
-              'Prerrogativa institucional: porte livre de arma de fogo em todo território nacional na forma da lei e identidade funcional com fé pública.',
-            ],
-          },
-          {
-            titulo: '2. Lei nº 4.653/2025: Unificação de Agente e Escrivão em Oficial Investigador',
-            conteudo:
-              'Inspirada diretamente na Lei Federal nº 14.735/2023 (Lei Orgânica Nacional das Polícias Civis), a Lei Estadual nº 4.653/2025 reorganizou o quadro da PC-TO extinguindo as nomenclaturas separadas de Agente de Polícia e Escrivão de Polícia para transformá-las no cargo único de Oficial Investigador de Polícia. Com isso, o mesmo servidor de nível superior passa a exercer tanto atividades de campo e inteligência (diligências, campanas, cumprimento de mandados, prisões em flagrante) quanto funções cartorárias e de documentação investigativa (lavratura de termos, oitivas, relatórios de investigação e instrução do inquérito policial sob a direção do Delegado de Polícia).',
-            pontosChave: [
-              'Carreiras policiais civis no modelo nacional (Lei 14.735/23): Delegado de Polícia, Oficial Investigador de Polícia e Perito Oficial Criminal.',
-              'Requisito do Oficial Investigador na PC-TO: diploma de nível superior em qualquer área + CNH B ou superior.',
-            ],
-          },
-          {
-            titulo: '3. Etapas Obrigatórias de Ingresso (Art. 6º) e Escola Superior de Polícia',
-            conteudo:
-              'O ingresso na carreira de Oficial Investigador ocorre mediante concurso público de provas ou provas e títulos, exigindo aprovação sequencial em: (1) provas objetiva e discursiva; (2) Teste de Aptidão Física (TAF), de caráter eliminatório; (3) exames médicos/toxicológicos e avaliação psicológica; (4) investigação social e da vida pregressa; e (5) Curso de Formação Profissional (segunda etapa) ministrado pela Escola Superior de Polícia (ESPOL-TO). Durante o estágio probatório de 3 anos (36 meses), avalia-se aptidão, disciplina, assiduidade, produtividade e conduta ilibada.',
-            pontosChave: [
-              'TAF, exames médicos, psicológico e investigação social têm caráter ELIMINATÓRIO.',
-              'Estágio probatório constitucional: 3 anos (36 meses) de efetivo exercício.',
-            ],
-          },
-        ],
-        tabelaComparativa: {
-          titulo: 'Comparativo Institucional: PC-TO Antes vs. Depois da Lei nº 4.653/2025',
-          colunas: ['Critério', 'Modelo Anterior (Lei 3.461/19 original)', 'Modelo Atual (Lei 4.653/2025 + 14.735/23)'],
-          linhas: [
-            ['Cargos de base', 'Agente de Polícia e Escrivão separados', 'Cargo único: Oficial Investigador de Polícia'],
-            ['Escolaridade', 'Nível superior', 'Nível superior em qualquer área + CNH B'],
-            ['Atribuições', 'Campo vs. Cartório divididos', 'Integradas: investigação, operação e formalização'],
-            ['Estatuto Base', 'Lei nº 1.654/2006 (revogada) → 3.461/2019', 'Lei nº 3.461/2019 com redação da 4.653/2025'],
-          ],
-        },
-        exemploAplicado: {
-          titulo: 'Caso CEBRASPE — Atribuição do Oficial Investigador',
-          cenario:
-            'Questão afirma que, mesmo após a Lei nº 4.653/2025, é vedado ao Oficial Investigador de Polícia do Tocantins reduzir a termo depoimentos e formalizar autos no inquérito policial, atividade exclusiva de Escrivão.',
-          analisePassoAPasso: [
-            '1º — A Lei nº 4.653/2025 unificou os cargos de Agente e Escrivão em Oficial Investigador de Polícia.',
-            '2º — Logo, o Oficial Investigador possui atribuição tanto de campo/investigação quanto de documentação/escrivania do procedimento investigativo.',
-          ],
-          conclusaoBanca: 'ERRADO. As funções cartorárias e investigativas foram unificadas no Oficial Investigador.',
-        },
-        jurisprudenciaVinculada: [
-          'Lei Federal nº 14.735/2023 (arts. 17–21) — Diretrizes nacionais das polícias civis e garantia de isonomia/unificação.',
-        ],
-        mnemonicos: [
-          {
-            sigla: '3.461/19 + 4.653/25',
-            significado: 'Estatuto PC-TO + Unificação do Oficial Investigador',
-            aplicacao: 'Memorize: a antiga 1.654/2006 já está revogada!',
-          },
-        ],
-        dicasProva: [
-          'Se a banca citar "Agente e Escrivão permanecem como carreiras distintas na PC-TO", marque ERRADO sem hesitar.',
-          'O Delegado de Polícia continua exercendo a presidência do inquérito policial e a chefia jurídica das investigações.',
-        ],
-        pegadinhasComparadas: [
-          {
-            certo: 'A Lei nº 3.461/2019 é o Estatuto vigente da PC-TO, atualizada pela Lei nº 4.653/2025 que criou o Oficial Investigador.',
-            pegadinha: 'Citar a Lei nº 1.654/2006 como estatuto vigente da PC-TO ou exigir formação exclusiva em Direito para Oficial Investigador.',
-          },
-        ],
-        armadilhaBanca:
-          'Exigir bacharelado em Direito para Oficial Investigador (falso — qualquer área de nível superior; Direito + 3 anos é apenas para Delegado!).',
-        miniQuizFixacao: [
-          {
-            pergunta: 'Qual lei estadual do Tocantins unificou os cargos de Agente e Escrivão em Oficial Investigador de Polícia?',
-            opcoes: ['Lei Estadual nº 4.653/2025.', 'Lei Estadual nº 1.654/2006.', 'Lei Estadual nº 1.818/2007.'],
-            corretaIndex: 0,
-            explicacao: 'A Lei nº 4.653/2025 alterou o Estatuto (Lei nº 3.461/2019) para criar o cargo unificado de Oficial Investigador, alinhado à Lei nº 14.735/2023.',
-          },
-          {
-            pergunta: 'Qual é o requisito de escolaridade para o cargo de Oficial Investigador da PC-TO?',
-            opcoes: [
-              'Nível superior em qualquer área de formação + CNH B.',
-              'Bacharelado em Direito + 3 anos de atividade jurídica.',
-              'Nível médio completo + CNH A.',
-            ],
-            corretaIndex: 0,
-            explicacao: 'Exige-se diploma de nível superior em qualquer área de formação (reconhecido pelo MEC) e CNH B ou superior.',
-          },
-        ],
-        questoesRelacionadasIds: ['pcto-leg-01', 'pcto-leg-02'],
-        questoesDisciplinaId: 'estatuto-pcto',
-      },
-      {
-        id: 'pcto-regime-disciplinar-pad-3461',
-        titulo: 'Regime Disciplinar, Transgressões, Penalidades & PAD Policial (Lei nº 3.461/2019)',
-        subtitulo: 'Deveres, Proibições, Demissão, Cassação de Aposentadoria, Sindicância & Prescrição',
-        artigosOuFundamentos: [
-          'Deveres e ética policial: sigilo funcional, respeito à dignidade da pessoa humana e urbanidade no atendimento',
-          'Sanções disciplinares: advertência/repreensão, suspensão (conforme gravidade), demissão e cassação de aposentadoria/disponibilidade',
-          'Independência das instâncias: administrativa, civil e penal (absolvição penal por negativa de autoria ou inexistência do fato vincula a administrativa!)',
-          'Garantias no PAD: contraditório, ampla defesa e Súmula Vinculante 5 STF (defesa técnica por advogado é facultativa)',
-        ],
-        resumoDoutrinario:
-          'O regime disciplinar da Polícia Civil do Tocantins impõe elevado padrão ético e funcional. Qualquer violação aos deveres ou incidência em proibições estatutárias sujeita o servidor às penalidades disciplinares apuradas em Sindicância ou Processo Administrativo Disciplinar (PAD), respeitados o devido processo legal, o contraditório e a ampla defesa, sob controle interno da Corregedoria-Geral de Polícia Civil e controle externo do Ministério Público (art. 129, VII CF).',
-        secoesDoutrina: [
-          {
-            titulo: '1. Transgressões Disciplinares, Acumulação e Vedações',
-            conteudo:
-              'Entre as principais transgressões disciplinares policiais previstas no estatuto estadual destacam-se: violar sigilo de investigação ou de procedimento policial; valer-se do cargo ou da carteira funcional para lograr proveito ilícito pessoal ou de terceiros; praticar usura, coação ou abuso contra preso ou cidadão; ausentar-se do serviço sem autorização ou deixar de cumprir ordem legal de superior hierárquico (ressalvadas ordens manifestamente ilegais!). O policial civil também se submete à regra constitucional da vedação de acumulação remunerada de cargos públicos (art. 37, XVI CF), salvo as exceções constitucionais com compatibilidade de horários.',
-            pontosChave: [
-              'Ordem manifestamente ilegal NÃO deve ser cumprida pelo policial civil.',
-              'Usar a carteira funcional/porte para vantagem privada é falta disciplinar grave sujeita a demissão.',
-            ],
-          },
-          {
-            titulo: '2. Espécies de Penalidades e Independência das Instâncias',
-            conteudo:
-              'As sanções administrativas seguem gradação de proporcionalidade conforme a natureza, gravidade, antecedentes e dano causado ao serviço público: (1) repreensão/advertência (faltas leves, por escrito); (2) suspensão (reincidência ou falta média/grave, com perda da remuneração dos dias suspensos, não podendo exceder 90 dias no padrão estatutário); (3) demissão (faltas graves como improbidade, corrupção, crime contra a administração, abandono de cargo); e (4) cassação de aposentadoria ou disponibilidade. As responsabilidades civil, penal e administrativa são independentes e cumuláveis — mas a absolvição criminal por INEXISTÊNCIA DO FATO ou NEGATIVA DE AUTORIA afasta automaticamente a punição administrativa.',
-            pontosChave: [
-              'Absolvição penal por "falta de provas" NÃO impede a punição administrativa no PAD!',
-              'Apenas negativa de autoria ou inexistência do fato repercutem obrigatoriamente na esfera administrativa.',
-            ],
-          },
-          {
-            titulo: '3. Sindicância, PAD, Afastamento Preventivo e Súmula Vinculante 5 STF',
-            conteudo:
-              'O procedimento apuratório divide-se em Sindicância (investigativa ou punitiva para faltas leves) e Processo Administrativo Disciplinar (PAD), obrigatório para aplicação de suspensão superior a 30 dias, demissão ou cassação de aposentadoria. Durante o processo, para evitar interferência na instrução, a autoridade pode determinar o afastamento preventivo do servidor por prazo certo sem prejuízo da remuneração. Por fim, atenção à Súmula Vinculante nº 5 do STF: a falta de defesa técnica por advogado no processo administrativo disciplinar NÃO ofende a Constituição Federal, desde que assegurada ao servidor a oportunidade de defender-se.',
-            pontosChave: [
-              'Sindicância não pode aplicar pena de demissão diretamente.',
-              'Afastamento preventivo/cautelar não constitui penalidade e preserva a remuneração básica.',
-            ],
-          },
-        ],
-        tabelaComparativa: {
-          titulo: 'Repercussão da Sentença Penal na Esfera Administrativa (PAD)',
-          colunas: ['Resultado na Ação Penal', 'Efeito no PAD / Demissão', 'Regra de Ouro'],
-          linhas: [
-            ['Condenação definitiva', 'Vincula quando há perda do cargo', 'Pode gerar demissão conforme art. 92 CP.'],
-            ['Absolvição por inexistência do fato', 'AFASTA a punição administrativa', 'Não há fato ilícito a punir.'],
-            ['Absolvição por negativa de autoria', 'AFASTA a punição administrativa', 'Comprovado que não foi o servidor.'],
-            ['Absolvição por falta de provas', 'NÃO impede punição no PAD', 'Resíduo administrativo pode subsistir (Súmula 18 STF).'],
-          ],
-        },
-        exemploAplicado: {
-          titulo: 'Análise CEBRASPE — Absolvição por Falta de Provas & Defesa no PAD',
-          cenario:
-            'Um Oficial Investigador foi absolvido criminalmente por insuficiência de provas (art. 386, VII CPP) e alegou nulidade do PAD porque compareceu sem advogado constituído.',
-          analisePassoAPasso: [
-            '1º — Absolvição por falta de provas NÃO vincula a esfera administrativa: o PAD pode punir se houver falta residual comprovada.',
-            '2º — Conforme a Súmula Vinculante nº 5 do STF, a ausência de advogado no PAD não acarreta nulidade constitucional.',
-          ],
-          conclusaoBanca: 'O PAD é plenamente válido e a punição administrativa subsiste se comprovada a transgressão disciplinar.',
-        },
-        jurisprudenciaVinculada: [
-          'Súmula Vinculante nº 5 STF: falta de defesa técnica por advogado no PAD não ofende a Constituição.',
-          'Súmula 18 STF: pela falta residual, não compreendida na absolvição pelo juízo criminal, é admissível a punição administrativa.',
-        ],
-        mnemonicos: [
-          {
-            sigla: 'IN-NE VINCULA · FA-PRO NÃO',
-            significado: 'Inexistência do fato e Negativa de autoria vinculam; Falta de provas não',
-            aplicacao: 'Use quando o enunciado misturar absolvição penal e punição administrativa.',
-          },
-        ],
-        dicasProva: [
-          'Jamais confunda afastamento preventivo (medida cautelar remunerada) com suspensão (penalidade sem remuneração).',
-        ],
-        pegadinhasComparadas: [
-          {
-            certo: 'A falta de defesa técnica por advogado no PAD não ofende a Constituição (SV 5 STF).',
-            pegadinha: 'Afirmar que é obrigatório advogado no PAD sob pena de nulidade absoluta (regra superada da Súmula 343 STJ).',
-          },
-        ],
-        armadilhaBanca:
-          'Dizer que toda absolvição criminal arquiva automaticamente o PAD ou que a autoridade superior pode obrigar o subordinado a cumprir ordem manifestamente ilegal.',
-        miniQuizFixacao: [
-          {
-            pergunta: 'Qual hipótese de absolvição criminal impede a punição administrativa pelo mesmo fato?',
-            opcoes: [
-              'Negativa de autoria ou inexistência do fato.',
-              'Insuficiência de provas.',
-              'Prescrição da pretensão punitiva penal.',
-            ],
-            corretaIndex: 0,
-            explicacao: 'Apenas a inexistência material do fato ou a negativa de autoria afastam automaticamente a responsabilidade administrativa.',
-          },
-          {
-            pergunta: 'Segundo a Súmula Vinculante nº 5 do STF, a falta de advogado no PAD:',
-            opcoes: [
-              'Não ofende a Constituição Federal.',
-              'Gera nulidade absoluta insanável.',
-              'É permitida apenas em sindicância verbal.',
-            ],
-            corretaIndex: 0,
-            explicacao: 'A SV 5 do STF superou a antiga Súmula 343 STJ e dispensou obrigatoriedade de defesa técnica por advogado no PAD.',
-          },
-        ],
-        questoesRelacionadasIds: ['pcto-leg-03', 'pcto-leg-04'],
-        questoesDisciplinaId: 'estatuto-pcto',
-      },
-      {
-        id: 'to-lei-1818-provimento-vacancia',
-        titulo: 'Estatuto dos Servidores Civis do TO (Lei nº 1.818/2007): Provimento, Vacância & Estágio',
-        subtitulo: 'Formas de Provimento, Prazos de Posse/Exercício, Reintegração, Reversão & Licenças',
-        artigosOuFundamentos: [
-          'Lei Estadual TO nº 1.818/2007: regime jurídico único dos servidores públicos civis do Tocantins (aplicação subsidiária à PC-TO)',
-          'Formas de provimento derivado: promoção, readaptação, reversão, aproveitamento, reintegração e recondução',
-          'Vacância: exoneração, demissão, promoção, readaptação, posse em outro cargo inacumulável, aposentadoria e falecimento',
-          'Prazos estatutários clássicos: posse em 30 dias da publicação; exercício em 15 dias da posse; estágio probatório de 36 meses',
-        ],
-        resumoDoutrinario:
-          'A Lei Estadual nº 1.818/2007 disciplina o regime jurídico geral dos servidores públicos civis do Estado do Tocantins e aplica-se de forma subsidiária em matérias não esgotadas pelo Estatuto da Polícia Civil (Lei nº 3.461/2019). Seus dispositivos sobre provimento, vacância, direitos, vantagens, licenças e afastamentos seguem de perto a estrutura da Lei Federal nº 8.112/90 — com atenção redobrada aos prazos específicos.',
-        secoesDoutrina: [
-          {
-            titulo: '1. Formas de Provimento Originário e Derivado',
-            conteudo:
-              'A nomeação é a única forma de provimento ORIGINÁRIO (em caráter efetivo para cargos de concurso ou em comissão para livre nomeação e exoneração). As demais formas são DERIVADAS: Promoção (elevação na carreira); Readaptação (limitação física/mental superveniente compatível com outro cargo de atribuições afins e mesma remuneração); Reversão (retorno do aposentado por invalidez ou no interesse da administração); Aproveitamento (retorno do servidor posto em disponibilidade); Reintegração (reinvestidura do estável invalidada sua demissão por decisão administrativa ou judicial, com ressarcimento integral!); e Recondução (retorno do estável ao cargo anterior por inabilitação no estágio probatório de outro cargo ou reintegração do anterior ocupante).',
-            pontosChave: [
-              'Nomeação é a ÚNICA forma de provimento originário.',
-              'Na reintegração, quem estava ocupando a vaga do reintegrado é reconduzido ao cargo de origem, aproveitado ou posto em disponibilidade (sem direito a indenização!).',
-            ],
-          },
-          {
-            titulo: '2. Prazos de Posse, Exercício e Estágio Probatório',
-            conteudo:
-              'A posse (investidura no cargo público mediante assinatura do termo) ocorre no prazo de até 30 dias contados da publicação do ato de provimento, podendo ser prorrogada conforme os requisitos legais; se não tomar posse no prazo, o ato de nomeação torna-se sem efeito (NÃO é exoneração!). Após a posse, o servidor tem 15 dias para entrar em efetivo exercício; caso não entre em exercício no prazo, será EXONERADO de ofício (lembre-se: já era titular pela posse!). Durante os 3 anos (36 meses) de estágio probatório são avaliados assiduidade, disciplina, capacidade de iniciativa, produtividade e responsabilidade.',
-            pontosChave: [
-              'Não tomou POSSE → nomeação tornada SEM EFEITO.',
-              'Tomou posse, mas não entrou em EXERCÍCIO → EXONERAÇÃO (não é demissão!).',
-            ],
-          },
-          {
-            titulo: '3. Vacância, Remoção, Redistribuição e Licenças',
-            conteudo:
-              'A vacância do cargo público decorre de exoneração (não punitiva!), demissão (punitiva!), promoção, readaptação, posse em outro cargo inacumulável, aposentadoria e falecimento. Não confunda Remoção (deslocamento do SERVIDOR no âmbito do mesmo quadro, com ou sem mudança de sede) com Redistribuição (deslocamento do CARGO de provimento efetivo para outro órgão ou entidade do mesmo Poder). Entre as licenças previstas no regime civil destacam-se: licença para tratamento de saúde, licença por motivo de doença em pessoa da família, licença para atividade política, licença para capacitação, licença-prêmio/interesse particular (discricionária!) e licença por motivo de afastamento do cônjuge.',
-            pontosChave: [
-              'Remoção = desloca o SERVIDOR. Redistribuição = desloca o CARGO.',
-              'Promoção e Readaptação são ao mesmo tempo formas de PROVIMENTO e de VACÂNCIA!',
-            ],
-          },
-        ],
-        tabelaComparativa: {
-          titulo: 'Provimento vs. Vacância — Quadro de Memorização Rápida',
-          colunas: ['Instituto', 'Conceito em 1 Linha', 'Pegadinha Típica'],
-          linhas: [
-            ['Reintegração', 'Demissão invalidada → retorno do estável', 'Exige pagamento integral dos atrasados.'],
-            ['Reversão', 'Retorno do servidor APOSENTADO', 'Confundir com Readaptação (limitação).'],
-            ['Recondução', 'Retorno ao cargo anterior (estável)', 'Só cabe para servidor JÁ ESTÁVEL.'],
-            ['Aproveitamento', 'Retorno do servidor em disponibilidade', 'Não é reintegração nem reversão.'],
-            ['Exoneração × Demissão', 'Exoneração ≠ sanção; Demissão = sanção', 'Reprovação em estágio gera exoneração!'],
-          ],
-        },
-        exemploAplicado: {
-          titulo: 'Caso CEBRASPE — Reprovação em Estágio Probatório e Posse Sem Exercício',
-          cenario:
-            'Questão afirma que o servidor nomeado que não toma posse no prazo legal sofre demissão, e que o servidor já estável inabilitado em estágio probatório em outro cargo tem direito à reintegração no cargo anterior.',
-          analisePassoAPasso: [
-            '1º — Sem posse = ato de nomeação tornado sem efeito (não há demissão nem exoneração).',
-            '2º — Servidor estável inabilitado em outro cargo tem direito à RECONDUÇÃO (e não reintegração!).',
-          ],
-          conclusaoBanca: 'ERRADO pelos dois erros conceituais.',
-        },
-        jurisprudenciaVinculada: [
-          'Súmula 21 STF: funcionário em estágio probatório não pode ser exonerado nem demitido sem inquérito ou sem as formalidades legais de apuração de sua capacidade.',
-        ],
-        mnemonicos: [
-          {
-            sigla: '4 Rs + PAN (NO-PRO-RE-RE-RE-A)',
-            significado: 'Nomeação, Promoção, Readaptação, Reversão, Reintegração, Recondução, Aproveitamento',
-            aplicacao: 'Lembre-se dos "4 Rs": Readaptação (doença), Reversão (aposentado), Reintegração (demissão anulada), Recondução (volta).',
-          },
-        ],
-        dicasProva: [
-          'No Tocantins (Lei 1.818/07), a posse e o exercício seguem prazos de 30d e 15d — sempre diferencie "tornar sem efeito" de "exoneração".',
-        ],
-        pegadinhasComparadas: [
-          {
-            certo: 'Promoção e readaptação são formas simultâneas de provimento derivado e de vacância.',
-            pegadinha: 'Dizer que exoneração por não entrar em exercício tem natureza de penalidade disciplinar.',
-          },
-        ],
-        armadilhaBanca:
-          'Trocar Reversão (aposentado), Readaptação (limitação física/mental), Reintegração (demissão anulada) e Recondução (retorno ao cargo de origem).',
-        miniQuizFixacao: [
-          {
-            pergunta: 'Qual forma de provimento derivado corresponde ao retorno do servidor aposentado à atividade?',
-            opcoes: ['Reversão.', 'Reintegração.', 'Recondução.'],
-            corretaIndex: 0,
-            explicacao: 'Reversão é o retorno do aposentado (o "velho" reverte). Reintegração refere-se ao demitido reintegrado.',
-          },
-          {
-            pergunta: 'O que acontece quando o candidato toma posse, mas não entra em exercício no prazo legal?',
-            opcoes: [
-              'É exonerado de ofício (sem caráter punitivo).',
-              'Tem o ato de nomeação tornado sem efeito.',
-              'Sofre demissão por abandono de cargo.',
-            ],
-            corretaIndex: 0,
-            explicacao: 'Sem posse → ato sem efeito. Com posse e sem exercício → exoneração de ofício (abandono exige exercício por mais de 30 dias).',
-          },
-        ],
-        questoesRelacionadasIds: ['pcto-leg-05', 'pcto-leg-06'],
-        questoesDisciplinaId: 'estatuto-pcto',
-      },
+      ...AULAS_ESTATUTO_PCTO,
       {
         id: 'to-constituicao-seguranca-publica',
         titulo: 'Segurança Pública na Constituição do Tocantins & Lei Orgânica Nacional (14.735/23)',
         subtitulo: 'Art. 144 §4º CF, Autonomia da Polícia Civil, Controle Externo do MP & Diretrizes Nacionais',
         artigosOuFundamentos: [
           'Art. 144, §4º da CF/88: funções de polícia judiciária e apuração de infrações penais (exceto as militares)',
-          'Constituição do Estado do Tocantins (1989): organização da Polícia Civil, Polícia Militar, Bombeiros e Polícia Penal TO',
+          'Constituição do Estado do Tocantins, arts. 114 a 117: Polícia Civil, Polícia Militar, Bombeiros, Polícia Penal (EC nº 40/2020) e segurança viária (EC nº 49/2023)',
           'Lei Federal nº 14.735/2023 (Lei Orgânica Nacional das Polícias Civis): autonomia técnica/funcional e 3 carreiras típicas',
           'Art. 129, VII CF: controle externo da atividade policial exercido pelo Ministério Público',
         ],
@@ -917,6 +598,7 @@ export const TEORIA_MODULOS_TOCANTINS: ModuloDisciplinaTeoria[] = [
         },
         jurisprudenciaVinculada: [
           'Art. 144, §4º CF c/c Lei nº 14.735/2023 e Lei nº 13.675/2018 (SUSP).',
+          'STF, ADI 5528: no texto oficial da Assembleia, a expressão “de natureza jurídica, essenciais e exclusivas do Estado” (art. 116, § 1º) e o § 5º, sobre carreira jurídica em quadro próprio, têm nota de inconstitucionalidade.',
         ],
         mnemonicos: [
           {
@@ -960,7 +642,7 @@ export const TEORIA_MODULOS_TOCANTINS: ModuloDisciplinaTeoria[] = [
       {
         id: 'to-leis-especiais-policia-judiciaria',
         titulo: 'Leis Especiais na Atuação da PC-TO: Abuso (13.869/19), Drogas, Desarmamento & Maria da Penha',
-        subtitulo: 'Roteiro Prático Integrado de Legislação Extravagante para as 4 Questões de Legislação Especial',
+        subtitulo: 'Leis que o edital cobra em Direito Penal, com o olhar do oficial investigador',
         artigosOuFundamentos: [
           'Lei nº 13.869/2019 (Abuso de Autoridade): exige dolo específico (prejudicar outrem, beneficiar a si/terceiro ou mero capricho/satisfação pessoal)',
           'Lei nº 11.343/2006 (Drogas): posse para consumo (art. 28, sem pena de prisão!) vs. tráfico privilegiado (art. 33 §4º, não hediondo)',

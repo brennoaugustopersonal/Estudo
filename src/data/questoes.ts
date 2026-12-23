@@ -13,6 +13,8 @@ import { QUESTOES_MILITARES } from './questoesMilitares';
 import { QUESTOES_SUTRAN_ENFERMAGEM } from './questoesSutranEnfermagem';
 import { gerarQuestoesCarreiras2026 } from './questoesExpansaoCarreiras2026';
 import { gerarQuestoesPcma2026 } from './questoesExpansaoPcma2026';
+import { QUESTOES_MILITARES_POR_AULA } from './questoesMilitares/index';
+import { QUESTOES_MARANHAO } from './questoesMaranhao/index';
 import { QUESTOES_POR_AULA } from './questoesPorAula';
 import { apelidosDosCadernosAntigos } from './cadernosNacionaisAntigos';
 import { CONCURSOS_DATA } from './concursos';
@@ -613,27 +615,27 @@ const QUESTOES_BASE_DATA: Questao[] = [
     topicoId: 'estatuto-imperatriz-prazos',
     topicoNome: 'Estatuto dos Servidores de Imperatriz (Lei Municipal nº 1.593/2015)',
     enunciado:
-      'De acordo com o Estatuto do Servidor Público Municipal Efetivo de Imperatriz (Lei Municipal nº 1.593/2015), após tomar posse formal no cargo público de provimento efetivo, o servidor tem o prazo improrrogável de quantos dias para entrar em efetivo exercício, sob pena de exoneração de ofício?',
+      'De acordo com o Estatuto do Servidor Público Municipal Efetivo de Imperatriz (Lei Municipal nº 1.593/2015), após tomar posse formal no cargo público de provimento efetivo, o servidor tem que prazo máximo para entrar em exercício?',
     alternativas: [
-      { letra: 'A', texto: '15 (quinze) dias.' },
-      { letra: 'B', texto: '30 (trinta) dias.' },
-      { letra: 'C', texto: '45 (quarenta e cinco) dias.' },
+      { letra: 'A', texto: '5 (cinco) dias úteis.' },
+      { letra: 'B', texto: '15 (quinze) dias.' },
+      { letra: 'C', texto: '30 (trinta) dias.' },
       { letra: 'D', texto: '60 (sessenta) dias.' },
     ],
     gabaritoOficial: 'A',
     explicacao:
-      'A opção correta é a letra A (15 dias).\n\nConforme o Estatuto do Servidor Público Municipal Efetivo de Imperatriz (Lei Municipal nº 1.593/2015):\n- Para a POSSE: 30 dias contados da publicação do ato de nomeação;\n- Para o EXERCÍCIO: 15 DIAS contados da data da posse.\n\nSe o servidor empossado não entrar em exercício dentro desse prazo legal de 15 dias, será exonerado de ofício pela autoridade municipal competente.',
+      'A opção correta é a letra A.\n\nO art. 14 da Lei Municipal nº 1.593/2015 dá até 5 dias úteis, contados da posse, para o servidor entrar em exercício. Quem descumpre o prazo é exonerado, com direito a ampla defesa e contraditório. A posse, por sua vez, ocorre em até 30 dias da apresentação do servidor (art. 12, § 1º).',
     justificativaAlternativas: {
-      A: 'CORRETA. O Estatuto de Imperatriz fixa estritamente 15 dias para o início do exercício funcional.',
-      B: 'INCORRETA. 30 dias é o prazo da Lei Estadual 6.107/94 (Maranhão). No Município de Imperatriz, o prazo de exercício é de 15 dias.',
-      C: 'INCORRETA. Prazo inexistente no estatuto de Imperatriz.',
+      A: 'CORRETA. É o texto do art. 14: até 5 dias úteis, contados da data da posse.',
+      B: 'INCORRETA. Quinze dias é o prazo da Lei Federal nº 8.112/1990.',
+      C: 'INCORRETA. Trinta dias é o prazo da posse, no art. 12, § 1º.',
       D: 'INCORRETA. Prazo de 60 dias não se aplica ao exercício inicial.',
     },
-    conceitoChave: 'Estatuto de Imperatriz (Lei nº 1.593/2015): Exercício ocorre em 15 dias contados da posse.',
+    conceitoChave: 'Estatuto de Imperatriz: posse em até 30 dias; exercício em até 5 dias úteis da posse.',
     padraoCobranca: 'Literalidade de prazos do regime jurídico municipal de Imperatriz.',
-    padraoErroExplorado: 'Confundir os 15 dias de Imperatriz com os 30 dias previstos no Estatuto Estadual do Maranhão.',
-    armadilhaIdentificada: 'A aplicação automática do prazo estadual de 30 dias.',
-    estrategiaResolucao: 'Em Imperatriz: Posse em 30 dias; Exercício em 15 dias.',
+    padraoErroExplorado: 'Usar no Município os 15 dias da lei federal.',
+    armadilhaIdentificada: 'A letra B captura quem decorou só a Lei nº 8.112/1990.',
+    estrategiaResolucao: 'Em Imperatriz: posse em 30 dias; exercício em 5 dias úteis.',
     nivelDificuldade: 'Médio',
     statusLegislacao: 'ADAPTADA_LEGISLACAO_VIGENTE',
     notaAdaptacao: 'Referência legal corrigida para a Lei Municipal nº 1.593/2015 (Estatuto do Servidor Público Municipal Efetivo de Imperatriz).',
@@ -2132,6 +2134,8 @@ const QUESTOES_CURADAS_BRUTAS: Questao[] = [
   ...gerarQuestoesCarreiras2026(),
   ...gerarQuestoesPcma2026(),
   ...QUESTOES_POR_AULA,
+  ...QUESTOES_MILITARES_POR_AULA,
+  ...QUESTOES_MARANHAO,
 ];
 
 const DISCIPLINAS_COMPARTILHADAS_PCTO = new Set([
@@ -2154,26 +2158,6 @@ const DISCIPLINAS_COMPARTILHADAS_PCTO = new Set([
   'geohistoria-tocantins',
 ]);
 
-const DISCIPLINAS_COMPARTILHADAS_MILITARES = new Set([
-  'portugues',
-  'informatica',
-  'raciocinio-logico',
-  'constitucional',
-  'dir-administrativo',
-  'dir-penal',
-  'dir-processual-penal',
-  'direitos-humanos',
-  'legislacao-especial',
-]);
-
-const NOVAS_MILITARES_IDS = [
-  'cfo-pmma',
-  'cbmma-soldado',
-  'pmto-soldado',
-  'pmpi-soldado',
-  'pmce-soldado',
-] as const;
-
 const TOPICOS_PENAIS_TRANSITO = new Set([
   'teoria-do-crime-tripartite',
   'teoria-crime-elementos',
@@ -2188,26 +2172,12 @@ function enriquecerQuestao(q: Questao): Questao {
   const disciplinaNome = DISCIPLINAS_CANONICAS_MAP[disciplinaId] ?? q.disciplinaNome;
 
   const alvoSet = new Set(q.concursoAlvo);
-  if (disciplinaId === 'direito-militar' && alvoSet.has('pmma-soldado')) {
-    alvoSet.add('cfo-pmma');
-    alvoSet.add('cbmma-soldado');
-  }
   // Núcleo penal transversal previsto na expansão de Trânsito Nacional.
   if (disciplinaId === 'dir-penal' && TOPICOS_PENAIS_TRANSITO.has(q.topicoId)) {
     alvoSet.add('transito-nacional');
   }
   if (DISCIPLINAS_COMPARTILHADAS_PCTO.has(disciplinaId)) {
     alvoSet.add('pcto-investigador');
-  }
-  if (DISCIPLINAS_COMPARTILHADAS_MILITARES.has(disciplinaId)) {
-    for (const mil of NOVAS_MILITARES_IDS) alvoSet.add(mil);
-  }
-  if (disciplinaId === 'geohistoria-imperatriz') {
-    alvoSet.add('cfo-pmma');
-    alvoSet.add('cbmma-soldado');
-  }
-  if (disciplinaId === 'geohistoria-tocantins') {
-    alvoSet.add('pmto-soldado');
   }
   const DISCIPLINAS_SUTRAN = new Set([
     'portugues',

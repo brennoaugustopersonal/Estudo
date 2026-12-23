@@ -158,14 +158,14 @@ const NUCLEOS_TRANSITO_LOCAL: NucleoTransito[] = [
   {
     id: 'cm04', disciplinaId: 'contran-mbft', concursos: TRANSITO_TODOS, topicoId: 'res-996-ciclomotores-equip', topicoNome: 'Ciclomotores, Bicicletas Elétricas, Autopropelidos (Res. 996/23) e Fiscalização Metrológica',
     tema: 'classificação de ciclomotores vs bicicletas elétricas vs autopropelidos (Res. 996/23) e etilômetro/radar (Res. 432 e 798)',
-    correta: 'pela Res. 996/2023, bicicleta elétrica tem motor auxiliar até 1.000W acionado apenas ao pedalar (sem acelerador) e corte em 32 km/h (dispensa emplacamento/CNH); ciclomotor (até 50cc ou 4 kW, máx. 50 km/h) exige registro, emplacamento e ACC ou CNH A; na Res. 432/13, o erro máximo admissível do etilômetro fixa autuação a partir de 0,05 mg/L (0,04 descontado)',
+    correta: 'pela Res. 996/2023, bicicleta elétrica tem motor auxiliar até 1.000W acionado apenas ao pedalar (sem acelerador) e corte em 32 km/h (dispensa emplacamento/CNH); ciclomotor (até 50cc ou 4 kW, máx. 50 km/h) exige registro, emplacamento e ACC ou CNH A; na Res. 1.031/2026, o erro máximo admissível do etilômetro fixa autuação a partir de 0,05 mg/L (0,04 descontado)',
     falsa: 'pela Res. 996/2023, ciclomotores elétricos até 4 kW com acelerador estão dispensados de emplacamento e de habilitação (ACC ou categoria A)',
     distratores: [
       'na fiscalização de velocidade (Res. 798/2020), os medidores portáteis podem operar ocultos atrás de árvores ou placas sem visibilidade',
       'a aferição periódica de etilômetros e radares pelo INMETRO tem validade de 36 meses após a Res. 798/2020',
       'os equipamentos de mobilidade individual autopropelidos (patinetes até 32 km/h) exigem licenciamento anual obrigatório no DETRAN',
     ],
-    fundamento: 'Resoluções CONTRAN nº 996/2023, 798/2020 e 432/2013', url: URL_CONTRAN,
+    fundamento: 'Resoluções CONTRAN nº 996/2023, 798/2020 e 1.031/2026', url: URL_CONTRAN,
   },
   {
     id: 'cm05', disciplinaId: 'contran-mbft', concursos: TRANSITO_TODOS, topicoId: 'res-transporte-escolares-criancas', topicoNome: 'Transporte de Crianças (Res. 819/21), Cargas e Inovações CONTRAN',
@@ -183,7 +183,7 @@ const NUCLEOS_TRANSITO_LOCAL: NucleoTransito[] = [
   {
     id: 'li01', disciplinaId: 'legislacao-imperatriz', concursos: ['gmi-imperatriz', 'transito-imperatriz'], topicoId: 'estatuto-servidores-imperatriz', topicoNome: 'Estatuto dos Servidores de Imperatriz (Lei Ordinária 1.593/2015)',
     tema: 'estágio probatório, posse, exercício e penalidades disciplinares na Lei 1.593/2015 de Imperatriz',
-    correta: 'no regime estatutário de Imperatriz (Lei 1.593/2015 e Art. 41 CF/88), a estabilidade adquire-se após 3 anos de efetivo exercício mediante avaliação especial de desempenho; a posse ocorre no prazo legal após a nomeação, iniciando-se o efetivo desempenho no exercício',
+    correta: 'no regime estatutário de Imperatriz (Lei 1.593/2015 e Art. 41 CF/88), a estabilidade adquire-se após 3 anos de efetivo exercício mediante avaliação especial de desempenho; a posse ocorre em até 30 dias e o exercício começa em até 5 dias úteis da posse',
     falsa: 'na Lei 1.593/2015 de Imperatriz, o servidor municipal adquire estabilidade automática após 2 anos da nomeação, dispensada avaliação especial de desempenho',
     distratores: [
       'a suspensão disciplinar no regime estatutário municipal pode ser aplicada pelo prazo de até 180 dias sem processo administrativo',
@@ -341,7 +341,7 @@ const ASPECTOS_TRANSITO: Record<string, AspectoTransito[]> = {
     { rotulo: 'bicicleta elétrica', texto: 'pela Resolução 996/2023, bicicleta elétrica tem motor auxiliar de até 1.000 watts acionado apenas ao pedalar, sem acelerador, e corte em 32 km/h' },
     { rotulo: 'dispensa da bicicleta elétrica', texto: 'a bicicleta elétrica enquadrada na Resolução 996/2023 dispensa emplacamento e CNH' },
     { rotulo: 'ciclomotor', texto: 'o ciclomotor de até 50 cilindradas ou 4 kW e velocidade máxima de 50 km/h exige registro, emplacamento e ACC ou CNH categoria A' },
-    { rotulo: 'erro metrológico do etilômetro', texto: 'na Resolução 432/2013, o erro máximo admissível do etilômetro fixa autuação a partir de 0,05 mg/L, com 0,04 descontado' },
+    { rotulo: 'erro metrológico do etilômetro', texto: 'na Resolução 1.031/2026, o erro máximo admissível do etilômetro fixa autuação a partir de 0,05 mg/L, com 0,04 descontado' },
   ],
   cm05: [
     { rotulo: 'regra do banco traseiro infantil', texto: 'crianças com idade inferior a 10 anos que não tenham atingido 1,45 metro de altura devem ser transportadas no banco traseiro' },
@@ -350,8 +350,8 @@ const ASPECTOS_TRANSITO: Record<string, AspectoTransito[]> = {
   ],
   li01: [
     { rotulo: 'estabilidade do servidor', texto: 'no regime estatutário de Imperatriz, a estabilidade adquire-se após 3 anos de efetivo exercício mediante avaliação especial de desempenho' },
-    { rotulo: 'posse e nomeação', texto: 'a posse ocorre no prazo legal após a nomeação do servidor' },
-    { rotulo: 'início do exercício', texto: 'o efetivo desempenho das funções inicia-se com o exercício do cargo' },
+    { rotulo: 'posse e nomeação', texto: 'depois da posse, o servidor tem até 5 dias úteis para entrar em exercício' },
+    { rotulo: 'início do exercício', texto: 'a posse ocorre em até 30 dias, contados da apresentação do servidor' },
   ],
   li02: [
     { rotulo: 'organização do poder executivo', texto: 'a Lei Orgânica de Imperatriz organiza o Poder Executivo municipal, composto pelo Prefeito e por Secretarias como a SETRAN' },

@@ -256,7 +256,7 @@ export const TEORIA_APROFUNDAMENTO_CTB: Record<string, ConteudoAprofundadoTopico
         pontosChave: [
           'VALIDADE DA CNH (Art. 147 § 2º — Lei 14.071/20): (a) ATÉ 10 ANOS para condutores com idade INFERIOR A 50 ANOS; (b) ATÉ 5 ANOS para idade IGUAL OU SUPERIOR A 50 e INFERIOR A 70 ANOS; (c) ATÉ 3 ANOS para idade IGUAL OU SUPERIOR A 70 ANOS! (Atenção: não tem mais validade automática de 5 anos para todo mundo — mudou para 10 / 5 / 3!).',
           'Permissão Para Dirigir (PPD — 1 ano): NÃO se confere CNH definitiva se o permissionário cometer nos 12 meses 1 infração GRAVE, 1 GRAVÍSSIMA ou FOR REINCIDENTE em infrações MÉDIAS (pode cometer quantas LEVES quiser e até UMA média sem perder a PPD!).',
-          'Exame Toxicológico (C, D e E — Art. 148-A): obrigatório na obtenção/renovação e periodicamente a cada 2 anos e 6 meses para condutores com < 70 anos! Dirigir com toxicológico vencido > 30 dias = Infração Gravíssima x5 + multa (Lei 14.599/23 retirou a suspensão automática da CNH em uma das modalidades? CUIDADO: Lei 14.599/23 manteve multa x5 no Art. 165-B e aplicou suspensão de 3 meses apenas na REINCIDÊNCIA em 12 meses no Art. 165-B § único!).',
+          'Exame toxicológico (art. 148-A): C, D e E fazem na obtenção, na renovação e a cada 2 anos e 6 meses, até os 70 anos. Desde a Lei nº 15.153/2025, a primeira habilitação de A e B também exige (§ 10). Dirigir sem o exame é gravíssima, com multa (5x); na reincidência em 12 meses, multa (10x) e suspensão (art. 165-B). Resultado positivo no exame periódico suspende o direito de dirigir por 3 meses (art. 148-A, § 5º).',
         ],
       },
       {

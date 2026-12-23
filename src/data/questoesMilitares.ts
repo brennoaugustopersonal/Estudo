@@ -797,7 +797,7 @@ export const QUESTOES_MILITARES: Questao[] = [
     ano: 2025,
     numeroOriginal: 3,
     disciplinaId: 'direito-militar-estadual',
-    topicoId: 'estatutos-comparados-to-pi-ce-ma',
+    topicoId: 'estatuto-pmma-6513',
     topicoNome: 'Estatuto Militar do Maranhão (Lei nº 6.513/1995)',
     enunciado:
       'Segundo o Estatuto dos Policiais Militares e Bombeiros Militares do Estado do Maranhão (Lei Estadual MA nº 6.513/1995), a situação na qual o militar da ativa deixa de ocupar vaga na escala hierárquica de seu quadro, nela permanecendo sem número, denomina-se:',
@@ -857,7 +857,7 @@ export const QUESTOES_MILITARES: Questao[] = [
     ano: 2025,
     numeroOriginal: 5,
     disciplinaId: 'direito-militar-estadual',
-    topicoId: 'estatutos-comparados-to-pi-ce-ma',
+    topicoId: 'estatuto-militares-to',
     topicoNome: 'Legislação Militar do Tocantins (Lei 2.578/2012 e LC 128/2021)',
     enunciado:
       'Sobre a separação dos regimes jurídicos das forças de segurança do Estado do Tocantins, assinale a opção que identifica CORRETAMENTE os diplomas aplicáveis à Polícia Militar do Tocantins (PMTO):',
@@ -887,7 +887,7 @@ export const QUESTOES_MILITARES: Questao[] = [
     ano: 2025,
     numeroOriginal: 6,
     disciplinaId: 'direito-militar-estadual',
-    topicoId: 'estatutos-comparados-to-pi-ce-ma',
+    topicoId: 'estatuto-militares-pi',
     topicoNome: 'Estatuto da PMPI (Lei Estadual PI nº 3.808/1981)',
     enunciado:
       'Com base no Estatuto dos Policiais Militares do Estado do Piauí (Lei Estadual nº 3.808/1981) e na ordem constitucional vigente, assinale a diferença correta entre reserva remunerada e reforma:',

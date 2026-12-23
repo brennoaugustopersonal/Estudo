@@ -2,151 +2,221 @@ import { ArtigoLeiSeca, DiplomaLegal } from '../types/autonomy';
 
 /**
  * Novos diplomas legais adicionados ao Vade Mecum de Lei Seca:
- * 1) Legislação Estadual do Tocantins (PC-TO — Lei 3.461/19, Lei 4.653/25, Lei 1.818/07, Lei 14.735/23)
+ * 1) Leis da Polícia Civil do Tocantins (Leis 3.461/2019, 4.653/2025 e 14.735/2023), em texto literal
  * 2) Licitações e Improbidade Administrativa (Lei 14.133/2021 e Lei 8.429/92 pós-Lei 14.230/2021)
  */
 export const DIPLOMAS_LEI_SECA_NOVOS: DiplomaLegal[] = [
   {
     id: 'legislacao-estadual-to',
     sigla: 'Leis TO / PC-TO',
-    titulo: 'Legislação Estadual do Tocantins & Estatuto da PC-TO',
-    numeroNorma: 'Leis TO nº 3.461/2019, 4.653/2025, 1.818/2007 & Lei Orgânica 14.735/2023',
+    titulo: 'Leis da Polícia Civil do Tocantins',
+    numeroNorma: 'Leis TO nº 3.461/2019 e 4.653/2025, Lei nº 14.735/2023 e ADCT, art. 13',
     esfera: 'ESTADUAL_TO',
-    ultimaAtualizacao: 'Atualizado até a Lei TO nº 4.653/2025 (Unificação Oficial Investigador)',
+    ultimaAtualizacao: 'Texto conferido na Assembleia Legislativa do Tocantins e na Câmara dos Deputados',
     resumoEstrategico:
-      'Diploma exclusivo da PC-TO (SEPARADO da legislação do Maranhão!). Cobre a unificação Agente + Escrivão em Oficial Investigador de Polícia (Lei nº 4.653/2025), o Estatuto vigente da PC-TO (Lei nº 3.461/2019), o Estatuto Civil TO (Lei nº 1.818/2007) e a base constitucional da criação do Estado (ADCT Art. 13).',
+      'Os artigos que mais rendem questão nas três leis do edital da PC-TO e o artigo que criou o Estado. O estatuto completo, com os 263 artigos, está na lista de leis como “Estatuto da PC-TO”.',
     concursosAlvo: ['pcto-investigador'],
     artigos: [
       {
         id: 'to-lei-4653-unificacao',
-        numero: 'Lei TO nº 4.653/2025 (Arts. 1º e 2º)',
-        epigrafe: 'Unificação dos Cargos de Agente e Escrivão em Oficial Investigador de Polícia',
+        numero: 'Lei TO nº 4.653/2025, art. 2º',
+        epigrafe: 'Extinção dos cargos de agente e escrivão',
         texto:
-          'Ficam unificados, na estrutura da carreira da Polícia Civil do Estado do Tocantins, os cargos de Agente de Polícia e de Escrivão de Polícia sob a denominação única de Oficial Investigador de Polícia, em alinhamento à Lei Orgânica Nacional das Polícias Civis (Lei Federal nº 14.735/2023), exigindo-se diploma de nível superior em qualquer área de formação e Carteira Nacional de Habilitação categoria B ou superior para ingresso.',
+          'Ficam extintos os cargos de agente de polícia e escrivão de polícia, previstos na Lei Estadual nº 3.461 de 25 de abril de 2019. § 1º Os atuais ocupantes dos cargos extintos, nos termos do caput, serão aproveitados no cargo de oficial investigador de polícia, mantidas as respectivas classes e referências. § 2º Os policiais civis aposentados e seus respectivos pensionistas, vinculados aos cargos extintos referidos no caput, terão preservados os seus direitos previdenciários, assegurada a paridade com o cargo de oficial investigador de polícia. § 3º Para os fins do disposto no § 2º, os policiais civis aposentados terão a nomenclatura de seus cargos renomeados para oficial investigador de polícia.',
         grifos: [
           {
-            trecho: 'Oficial Investigador de Polícia',
+            trecho: 'serão aproveitados no cargo de oficial investigador de polícia',
             tipo: 'PEGADINHA',
-            nota: 'A Lei TO nº 4.653/2025 extinguiu a separação entre Agente e Escrivão! Não confunda com cargos isolados de editais de 2014.',
+            nota: 'O servidor não é exonerado nem faz novo concurso: é aproveitado, com a mesma classe e referência.',
           },
           {
-            trecho: 'nível superior em qualquer área',
+            trecho: 'agente de polícia e escrivão de polícia',
             tipo: 'EXCECAO',
-            nota: 'Exige superior em qualquer área + CNH B; o bacharelado em Direito é exigido apenas para Delegado de Polícia.',
+            nota: 'Só esses dois cargos foram extintos aqui. Papiloscopista, agente de necrotomia e perito oficial continuam no art. 2º do estatuto.',
           },
         ],
-        lacunas: ['Oficial Investigador de Polícia', '14.735/2023', 'nível superior em qualquer área', 'categoria B'],
+        lacunas: ['extintos', 'oficial investigador de polícia', 'classes e referências', 'paridade'],
         disciplinaId: 'estatuto-pcto',
-        topicoRelacionado: 'Unificação da Carreira PC-TO (Lei 4.653/2025)',
+        topicoRelacionado: 'Oficial investigador de polícia (Lei 4.653/2025)',
         incidencia: 'ALTISSIMA',
         atualizacao: 'Lei TO nº 4.653/2025',
       },
       {
-        id: 'to-lei-3461-etapas-taf',
-        numero: 'Lei TO nº 3.461/2019 (Art. 6º)',
-        epigrafe: 'Etapas do Concurso Público e TAF da Polícia Civil do Tocantins',
+        id: 'to-lei-4653-formacao',
+        numero: 'Lei TO nº 4.653/2025, art. 7º',
+        epigrafe: 'Curso de formação para quem foi aproveitado',
         texto:
-          'O ingresso na carreira policial civil do Tocantins far-se-á mediante concurso público de provas ou de provas e títulos, compreendendo etapas eliminatórias e/ou classificatórias, incluindo provas objetiva e discursiva, exame médico e toxicológico, avaliação psicológica, teste de aptidão física (flexão de braços, abdominal, corrida de 12 minutos e shuttle run), investigação social e Curso de Formação Profissional.',
+          'O exercício integral das atribuições do cargo de oficial investigador de polícia pelos servidores aproveitados nos termos do § 1º do art. 2º fica condicionado à realização de curso de formação, a ser realizado pelo Estado. Parágrafo único. O curso de formação de que trata o caput será ofertado após 3 (três) anos, contados da data de publicação desta Lei, observada a disponibilidade orçamentária e financeira.',
         grifos: [
           {
-            trecho: 'exame médico e toxicológico, avaliação psicológica',
-            tipo: 'PEGADINHA',
-            nota: 'A Lei TO nº 3.461/2019 REVOGOU a antiga Lei 1.654/2006. Questão que citar a 1.654/2006 como vigente está ERRADA!',
+            trecho: 'após 3 (três) anos',
+            tipo: 'PRAZO',
+            nota: 'A lei diz “após” três anos da publicação, e não “em até” três anos.',
           },
           {
-            trecho: 'Curso de Formação Profissional',
-            tipo: 'EXCECAO',
-            nota: 'O curso de formação integra a fase eliminatória final antes da nomeação e posse no cargo efetivo.',
+            trecho: 'exercício integral das atribuições',
+            tipo: 'PEGADINHA',
+            nota: 'O aproveitamento no cargo é imediato. O que depende do curso é exercer todas as atribuições.',
           },
         ],
-        lacunas: ['concurso público', 'exame médico', 'teste de aptidão física', 'Curso de Formação Profissional'],
+        lacunas: ['curso de formação', '3 (três) anos', 'disponibilidade orçamentária e financeira'],
         disciplinaId: 'estatuto-pcto',
-        topicoRelacionado: 'Estatuto PC-TO (Lei 3.461/2019) — Ingresso e TAF',
+        topicoRelacionado: 'Oficial investigador de polícia (Lei 4.653/2025)',
+        incidencia: 'ALTA',
+        atualizacao: 'Lei TO nº 4.653/2025',
+      },
+      {
+        id: 'to-lei-3461-etapas-taf',
+        numero: 'Lei TO nº 3.461/2019, art. 6º',
+        epigrafe: 'Etapas do concurso e nomeação',
+        texto:
+          'O concurso público para provimento dos cargos da Polícia Civil compreende a realização de provas ou provas e títulos, testes de aptidão física, exames médicos, psicotécnicos ou psicológicos, curso de formação na Escola Superior de Polícia, e outras etapas previstas no edital de convocação do certame. § 1º A nomeação dos aprovados obedece: I - ordem de classificação em curso de formação na Escola Superior de Polícia; II - à escolha da respectiva vaga, pelo candidato, obedecido o critério de classificação, em ordem rigorosa, com desempate sucessivo: a) pelo tempo de serviço público no Estado do Tocantins; b) pelo tempo de serviço público; c) pela maior idade. § 2º A nomeação dos aprovados é feita considerando a classificação e depende de aprovação em curso de formação na Escola Superior de Polícia, dentro do prazo de validade do concurso.',
+        grifos: [
+          {
+            trecho: 'pelo tempo de serviço público no Estado do Tocantins',
+            tipo: 'PEGADINHA',
+            nota: 'Na escolha da vaga, o primeiro desempate é o tempo de serviço no Tocantins. A idade é o último.',
+          },
+          {
+            trecho: 'dentro do prazo de validade do concurso',
+            tipo: 'PRAZO',
+            nota: 'A nomeação depende de aprovação no curso de formação e precisa ocorrer enquanto o concurso é válido.',
+          },
+        ],
+        lacunas: ['testes de aptidão física', 'Escola Superior de Polícia', 'tempo de serviço público no Estado do Tocantins', 'maior idade'],
+        disciplinaId: 'estatuto-pcto',
+        topicoRelacionado: 'Estatuto PC-TO (Lei 3.461/2019): ingresso',
         incidencia: 'ALTISSIMA',
       },
       {
         id: 'to-lei-3461-pad',
-        numero: 'Lei TO nº 3.461/2019 (Regime Disciplinar)',
-        epigrafe: 'Transgressões Disciplinares, Penalidades e Garantias no PAD Policial',
-        texto:
-          'O regime disciplinar da Polícia Civil do Tocantins pauta-se na hierarquia, disciplina, legalidade e respeito à dignidade da pessoa humana. As penalidades disciplinares — advertência, repreensão, suspensão, demissão, cassação de aposentadoria e destituição de cargo em comissão — somente poderão ser aplicadas após regular apuração mediante sindicância ou processo administrativo disciplinar (PAD), assegurados o contraditório e a ampla defesa.',
+        numero: 'Lei TO nº 3.461/2019, art. 105',
+        epigrafe: 'As seis sanções disciplinares',
+        texto: 'São sanções disciplinares: a) advertência; b) suspensão; c) demissão; d) cassação de aposentadoria ou disponibilidade; e) destituição de cargo de provimento em comissão; f) destituição de função de confiança.',
         grifos: [
           {
-            trecho: 'somente poderão ser aplicadas após regular apuração',
-            tipo: 'EXCECAO',
-            nota: 'É vedada qualquer punição disciplinar sumária sem contraditório e ampla defesa (art. 5º, LV da CF/88).',
-          },
-          {
-            trecho: 'advertência, repreensão, suspensão, demissão',
+            trecho: 'a) advertência; b) suspensão',
             tipo: 'PEGADINHA',
-            nota: 'Multa não é penalidade disciplinar autônoma em regra; suspensão pode ser convertida em multa apenas quando prevista legalmente.',
+            nota: 'Não existe repreensão no estatuto. A multa também não está na lista: ela só substitui a suspensão, por conveniência do serviço (art. 107, § 1º).',
           },
         ],
-        lacunas: ['hierarquia, disciplina', 'demissão', 'sindicância', 'contraditório e a ampla defesa'],
+        lacunas: ['advertência', 'suspensão', 'demissão', 'destituição de função de confiança'],
         disciplinaId: 'estatuto-pcto',
-        topicoRelacionado: 'Regime Disciplinar e PAD na PC-TO',
+        topicoRelacionado: 'Regime Disciplinar na PC-TO',
+        incidencia: 'ALTISSIMA',
+      },
+      {
+        id: 'to-lei-3461-suspensao',
+        numero: 'Lei TO nº 3.461/2019, art. 107, caput e § 1º',
+        epigrafe: 'Suspensão e conversão em multa',
+        texto: 'A suspensão, que não poderá exceder o período de 90 (noventa) dias, será aplicada em caso de reincidência em faltas punidas com advertência ou violação das faltas disciplinares previstas no art. 98 desta Lei. § 1º Quando houver conveniência para o serviço, a penalidade de suspensão poderá ser convertida em multa, na base de 25% (vinte e cinco por cento) por dia de subsídio, ficando o servidor obrigado a permanecer em serviço.',
+        grifos: [
+          {
+            trecho: '90 (noventa) dias',
+            tipo: 'PRAZO',
+            nota: 'É o teto da suspensão. O art. 98 divide as faltas em faixas, de 1 a 5 dias até 61 a 90 dias.',
+          },
+          {
+            trecho: '25% (vinte e cinco por cento) por dia de subsídio',
+            tipo: 'PEGADINHA',
+            nota: 'Em outros estatutos o percentual é de 50%. Aqui são 25%, com o servidor em serviço.',
+          },
+        ],
+        lacunas: ['90 (noventa) dias', 'reincidência', '25% (vinte e cinco por cento)', 'permanecer em serviço'],
+        disciplinaId: 'estatuto-pcto',
+        topicoRelacionado: 'Regime Disciplinar na PC-TO',
         incidencia: 'ALTA',
       },
       {
-        id: 'to-lei-1818-posse-exercicio',
-        numero: 'Lei TO nº 1.818/2007 (Estatuto Civil TO)',
-        epigrafe: 'Aplicação Subsidiária: Provimento, Posse, Exercício e Estabilidade',
-        texto:
-          'Aos servidores da Polícia Civil do Tocantins aplicam-se subsidiariamente as normas gerais da Lei Estadual nº 1.818/2007. A posse dar-se-á no prazo de até 30 dias contados da publicação do ato de provimento, prorrogável mediante requerimento fundamentado. Entrará o servidor em exercício no prazo legal subsequente à posse, adquirindo estabilidade após 3 anos de efetivo exercício mediante avaliação especial de desempenho.',
+        id: 'to-lei-3461-competencia',
+        numero: 'Lei TO nº 3.461/2019, art. 113',
+        epigrafe: 'Quem aplica cada sanção',
+        texto: 'Para a aplicação das penalidades previstas nesta Lei, são competentes: I - o Chefe do Poder Executivo, para aplicação das penas disciplinares de demissão, destituição de cargo de provimento em comissão e cassação de aposentadoria e disponibilidade. II - o Secretário de Estado da Segurança Pública, para aplicação das penas disciplinares de destituição da função de confiança e de suspensão de 41 até 90 dias. III - o Corregedor-Geral de Polícia, para aplicação das penas disciplinares de advertência e suspensão até 40 dias. Parágrafo único. No Processo Administrativo Disciplinar em que a Comissão concluir pela pena de demissão do delegado de polícia, os autos serão encaminhados ao Secretário de Estado da Segurança Pública, para fins de remessa à Procuradoria do Estado, que provocará o Poder Judiciário objetivando a declaração judicial de perda do cargo.',
         grifos: [
           {
-            trecho: 'até 30 dias contados da publicação',
+            trecho: 'suspensão de 41 até 90 dias',
             tipo: 'PRAZO',
-            nota: 'Atenção: não confundir o Estatuto do Tocantins (Lei 1.818/2007) com o do Maranhão (Lei 6.107/94) nem com o Federal (Lei 8.112/90).',
+            nota: 'Até 40 dias, decide o corregedor-geral. De 41 a 90, o secretário. Demissão, só o governador.',
           },
           {
-            trecho: '3 anos de efetivo exercício',
-            tipo: 'PRAZO',
-            nota: 'Prazo constitucional obrigatório (art. 41 CF/88) para aquisição da estabilidade.',
+            trecho: 'declaração judicial de perda do cargo',
+            tipo: 'EXCECAO',
+            nota: 'Para delegado, a conclusão pela demissão segue para a Procuradoria do Estado, que vai ao Judiciário.',
           },
         ],
-        lacunas: ['1.818/2007', '30 dias', '3 anos de efetivo exercício', 'avaliação especial de desempenho'],
+        lacunas: ['Chefe do Poder Executivo', '41 até 90 dias', 'Corregedor-Geral de Polícia', 'até 40 dias'],
         disciplinaId: 'estatuto-pcto',
-        topicoRelacionado: 'Estatuto Civil TO (Lei 1.818/2007)',
+        topicoRelacionado: 'Regime Disciplinar na PC-TO',
+        incidencia: 'ALTISSIMA',
+      },
+      {
+        id: 'to-lei-3461-prescricao',
+        numero: 'Lei TO nº 3.461/2019, art. 118, caput e §§ 1º e 2º',
+        epigrafe: 'Prescrição da ação disciplinar',
+        texto: 'A ação disciplinar prescreverá: I - em 5 anos, quanto às infrações puníveis com demissão, cassação de aposentadoria ou disponibilidade e destituição de cargo em comissão; II - em 2 anos, quanto à suspensão; III - em 180 dias, quanto à advertência. § 1º O prazo de prescrição começa correr da data em que o fato se tornou conhecido pela autoridade competente para instaurar o procedimento disciplinar. § 2º A abertura de sindicância ou a instauração de Processo Administrativo Disciplinar interrompe a prescrição até a decisão final, proferida por autoridade competente.',
+        grifos: [
+          {
+            trecho: 'data em que o fato se tornou conhecido',
+            tipo: 'PEGADINHA',
+            nota: 'O prazo não corre da data do fato, e sim de quando a autoridade competente soube dele.',
+          },
+          {
+            trecho: 'interrompe a prescrição até a decisão final',
+            tipo: 'PRAZO',
+            nota: 'Abrir sindicância ou PAD interrompe. O sobrestamento, previsto no § 5º, suspende.',
+          },
+        ],
+        lacunas: ['5 anos', '2 anos', '180 dias', 'interrompe'],
+        disciplinaId: 'estatuto-pcto',
+        topicoRelacionado: 'Regime Disciplinar na PC-TO',
         incidencia: 'ALTA',
       },
       {
         id: 'to-adct-art13-criacao',
-        numero: 'CF/88 — ADCT, Art. 13',
-        epigrafe: 'Criação Constitucional do Estado do Tocantins (05/10/1988)',
+        numero: 'CF/88, ADCT, art. 13, caput e §§ 1º e 2º',
+        epigrafe: 'Criação do Estado do Tocantins',
         texto:
-          'É criado o Estado do Tocantins, pelo desmembramento da área descrita neste artigo, dando-se sua instalação no quadragésimo sexto dia após a eleição prevista no § 3º, mas não antes de 1º de janeiro de 1989. A capital provisória foi fixada em Miracema do Tocantins, e Palmas foi fundada em 20 de maio de 1989, tornando-se capital definitiva em 1º de janeiro de 1990.',
+          'É criado o Estado do Tocantins, pelo desmembramento da área descrita neste artigo, dando-se sua instalação no quadragésimo sexto dia após a eleição prevista no § 3º, mas não antes de 1º de janeiro de 1989. § 1º O Estado do Tocantins integra a Região Norte e limita-se com o Estado de Goiás pelas divisas norte dos Municípios de São Miguel do Araguaia, Porangatu, Formoso, Minaçu, Cavalcante, Monte Alegre de Goiás e Campos Belos, conservando a leste, norte e oeste as divisas atuais de Goiás com os Estados da Bahia, Piauí, Maranhão, Pará e Mato Grosso. § 2º O Poder Executivo designará uma das cidades do Estado para sua capital provisória até a aprovação da sede definitiva do governo pela Assembléia Constituinte.',
         grifos: [
           {
-            trecho: '1º de janeiro de 1989',
+            trecho: 'não antes de 1º de janeiro de 1989',
             tipo: 'PRAZO',
-            nota: 'Criação jurídica: 05/10/1988 (promulgação CF/88). Instalação efetiva: 01/01/1989. Fundação de Palmas: 20/05/1989.',
+            nota: 'A criação é de 5 de outubro de 1988, com a Constituição. A instalação veio em 1º de janeiro de 1989.',
           },
           {
-            trecho: 'Miracema do Tocantins',
+            trecho: 'uma das cidades do Estado para sua capital provisória',
             tipo: 'PEGADINHA',
-            nota: 'A capital provisória foi Miracema do Tocantins (ex-Miracema do Norte), NUNCA Araguaína ou Gurupi!',
+            nota: 'O ADCT não cita a cidade. A escolhida foi Miracema do Norte, hoje Miracema do Tocantins.',
+          },
+          {
+            trecho: 'integra a Região Norte',
+            tipo: 'EXCECAO',
+            nota: 'Goiás é do Centro-Oeste. O novo Estado passou para a Região Norte.',
           },
         ],
-        lacunas: ['Estado do Tocantins', '1º de janeiro de 1989', 'Miracema do Tocantins', '20 de maio de 1989'],
+        lacunas: ['desmembramento', '1º de janeiro de 1989', 'Região Norte', 'capital provisória'],
         disciplinaId: 'geohistoria-tocantins',
         topicoRelacionado: 'História e Criação do Tocantins',
         incidencia: 'ALTISSIMA',
       },
       {
         id: 'to-lei-14735-org-pc',
-        numero: 'Lei Federal nº 14.735/2023',
-        epigrafe: 'Lei Orgânica Nacional das Polícias Civis',
-        texto:
-          'As polícias civis, instituições permanentes, essenciais à função jurisdicional do Estado e integrantes do SUSP, são dirigidas por delegados de polícia de carreira. A Lei Orgânica Nacional uniformiza diretrizes estruturais e reconhece os cargos de Delegado de Polícia, Oficial Investigador de Polícia e Perito Oficial Criminal, servindo de parâmetro para a reforma promovida pelo Tocantins via Lei nº 4.653/2025.',
+        numero: 'Lei nº 14.735/2023, art. 19, caput',
+        epigrafe: 'Cargos da polícia civil',
+        texto: 'O quadro de servidores da polícia civil, cujas atribuições são de nível superior, é integrado pelos seguintes cargos: I - delegado de polícia; II - oficial investigador de polícia; e III - perito oficial criminal, se o órgão central de perícia oficial de natureza criminal estiver integrado na estrutura da polícia civil.',
         grifos: [
           {
-            trecho: 'Delegado de Polícia, Oficial Investigador de Polícia e Perito Oficial Criminal',
+            trecho: 'de nível superior',
             tipo: 'EXCECAO',
-            nota: 'Essa tríade da Lei 14.735/2023 é exatamente a base jurídica da unificação estadual no Tocantins (2025) e em outros Estados.',
+            nota: 'Vale para os três cargos. A lei nacional não exige Direito do oficial investigador.',
+          },
+          {
+            trecho: 'se o órgão central de perícia oficial de natureza criminal estiver integrado na estrutura da polícia civil',
+            tipo: 'PEGADINHA',
+            nota: 'O perito só faz parte do quadro da polícia civil onde a perícia estiver dentro dela.',
           },
         ],
-        lacunas: ['SUSP', 'delegados de polícia de carreira', 'Oficial Investigador de Polícia'],
+        lacunas: ['nível superior', 'delegado de polícia', 'oficial investigador de polícia', 'perito oficial criminal'],
         disciplinaId: 'estatuto-pcto',
         topicoRelacionado: 'Lei Orgânica Nacional das Polícias Civis',
         incidencia: 'ALTISSIMA',
@@ -595,11 +665,28 @@ export const ARTIGOS_EXPANSAO_POR_DIPLOMA: Record<string, ArtigoLeiSeca[]> = {
   ],
   'resolucoes-contran': [
     {
+      id: 'contran-1031-alcoolemia',
+      numero: 'Resolução CONTRAN nº 1.031/2026',
+      epigrafe: 'Fiscalização de Álcool e Drogas: Pré-teste, Sinais, Recusa e Crime',
+      texto:
+        'Art. 4º, § 2º O resultado obtido no pré-teste ou teste passivo possui caráter exclusivamente indicativo e não poderá ser utilizado para caracterizar a infração de trânsito, fundamentar a autuação ou imputar ao condutor a prática de infração decorrente da influência de álcool. Art. 7º, § 1º Para a constatação da alteração da capacidade psicomotora deverá ser considerada a existência de pelo menos dois sinais que, em conjunto, comprovem a situação do condutor. Art. 8º, § 1º Serão aplicadas as penalidades e medidas administrativas previstas no art. 165-A do CTB ao condutor que recusar a se submeter a qualquer um dos procedimentos previstos nos incisos do caput deste artigo, desde que não estejam presentes pelo menos dois sinais de alteração da capacidade psicomotora. § 2º Estando presentes pelo menos dois sinais de alteração da capacidade psicomotora, serão aplicadas as penalidades e medidas administrativas previstas no art. 165, sem prejuízo da incidência do crime previsto no art. 306, ambos do CTB. Art. 12. O agente da autoridade de trânsito não promoverá o recolhimento do documento de habilitação em decorrência das infrações previstas nesta Resolução.',
+      grifos: [
+        { trecho: 'pelo menos dois sinais', tipo: 'PEGADINHA', nota: 'Um sinal isolado, como o odor de álcool, não basta.' },
+        { trecho: 'desde que não estejam presentes pelo menos dois sinais', tipo: 'EXCECAO', nota: 'Recusa sem dois sinais: art. 165-A. Recusa com dois sinais: art. 165, sem prejuízo do crime.' },
+        { trecho: 'não promoverá o recolhimento do documento de habilitação', tipo: 'PEGADINHA', nota: 'O texto do CTB ainda prevê o recolhimento. Leia se o enunciado pede a lei ou a resolução.' },
+      ],
+      lacunas: ['exclusivamente indicativo', 'dois sinais', '165-A', 'não promoverá'],
+      disciplinaId: 'legislacao-transito',
+      topicoRelacionado: 'Alcoolemia (Res. 1.031/2026)',
+      incidencia: 'ALTISSIMA',
+      atualizacao: 'Resolução CONTRAN nº 1.031/2026',
+    },
+    {
       id: 'contran-996-autopropelidos',
       numero: 'Resolução CONTRAN nº 996/2023',
       epigrafe: 'Bicicletas Elétricas, Autopropelidos e Ciclomotores',
       texto:
-        'Distingue bicicleta elétrica (potência até 1.000 W, velocidade até 32 km/h, com pedal assistido), equipamento de mobilidade individual autopropelido (até 1.000 W e 32 km/h) e ciclomotor (até 50 cm³ ou 4 kW e 50 km/h — exige registro, licenciamento e ACC/CNH A).',
+        'Distingue bicicleta elétrica (potência até 1.000 W, velocidade até 32 km/h, com pedal assistido), equipamento de mobilidade individual autopropelido (até 1.000 W, 32 km/h, 70 cm de largura e 130 cm entre eixos, com ou sem acelerador) e ciclomotor (até 50 cm³ ou 4 kW e 50 km/h — exige registro, licenciamento e ACC/CNH A).',
       grifos: [
         { trecho: '32 km/h', tipo: 'PRAZO', nota: 'Autopropelido/bicicleta elétrica até 32 km/h dispensa CNH/registro; ciclomotor exige ACC ou categoria A + emplacamento!' },
       ],
@@ -707,11 +794,11 @@ export const ARTIGOS_EXPANSAO_POR_DIPLOMA: Record<string, ArtigoLeiSeca[]> = {
       numero: 'Lei MA nº 6.107/1994 (Estatuto Civil MA)',
       epigrafe: 'Posse (30 dias) e Exercício (30 dias) no Estado do Maranhão',
       texto:
-        'Aplica-se subsidiariamente à Polícia Civil do Maranhão (Lei nº 8.508/2006). No Estado do Maranhão, a posse ocorrerá em até 30 dias da publicação do ato de provimento, e o prazo para entrada em exercício é de 30 dias contados da posse — distinto dos 15 dias da Lei Municipal nº 1.593/2015 de Imperatriz.',
+        'Aplica-se subsidiariamente à Polícia Civil do Maranhão (Lei nº 8.508/2006). No Estado do Maranhão, a posse ocorrerá em até 30 dias da publicação do ato de provimento, e o prazo para entrada em exercício é de 30 dias contados da posse — distinto dos 5 dias úteis da Lei Municipal nº 1.593/2015 de Imperatriz.',
       grifos: [
-        { trecho: '30 dias contados da posse', tipo: 'PRAZO', nota: 'Compare: Estado do MA (Lei 6.107/94) = 30d posse / 30d exercício; Imperatriz (Lei 1.593/15) = 30d posse / 15d exercício!' },
+        { trecho: '30 dias contados da posse', tipo: 'PRAZO', nota: 'Compare: Estado do MA (Lei 6.107/94) = 30d posse / 30d exercício; Imperatriz (Lei 1.593/15) = 30d posse / 5 dias úteis para o exercício!' },
       ],
-      lacunas: ['8.508/2006', '30 dias', '15 dias'],
+      lacunas: ['8.508/2006', '30 dias', '5 dias úteis'],
       disciplinaId: 'legislacao-estadual',
       topicoRelacionado: 'Estatuto Civil MA vs. Imperatriz',
       incidencia: 'ALTISSIMA',
@@ -720,17 +807,93 @@ export const ARTIGOS_EXPANSAO_POR_DIPLOMA: Record<string, ArtigoLeiSeca[]> = {
   'legislacao-municipal-itz': [
     {
       id: 'itz-lei-1593-prazos-pad',
-      numero: 'Lei Municipal nº 1.593/2015 (Prazos Estatutários)',
-      epigrafe: 'Posse (30d), Exercício (15d), Sindicância (30d) e PAD (60d+60d)',
+      numero: 'Lei Municipal nº 1.593/2015, arts. 12 e 14',
+      epigrafe: 'Posse e exercício em Imperatriz',
       texto:
-        'No âmbito dos servidores efetivos de Imperatriz/MA (incluindo GMI e SETRAN), a posse dá-se em 30 dias (+30d), e o exercício em 15 dias da posse. A sindicância deve concluir-se em 30 dias, e o Processo Administrativo Disciplinar (PAD) em 60 dias, prorrogáveis por igual período.',
+        'Art. 12, § 1º A posse ocorrerá no prazo de até 30 (trinta) dias contados a partir da apresentação do respectivo servidor, ressalvados os casos de força maior. § 2º A posse poderá dar-se mediante procuração específica. Art. 14. Depois da posse, o servidor terá o prazo de até 05 (cinco) dias úteis para entrar em exercício, contados da data da posse.',
       grifos: [
-        { trecho: 'exercício em 15 dias da posse', tipo: 'PRAZO', nota: 'Pegadinha clássica da FSADU: colocar 30 dias para exercício em Imperatriz!' },
+        { trecho: '05 (cinco) dias úteis', tipo: 'PRAZO', nota: 'Na União (Lei 8.112/1990) são 15 dias. Em Imperatriz são 5 dias úteis.' },
+        { trecho: 'procuração específica', tipo: 'EXCECAO', nota: 'A posse não exige presença pessoal.' },
       ],
-      lacunas: ['30 dias', '15 dias', '60 dias'],
+      lacunas: ['30 (trinta) dias', 'procuração específica', '05 (cinco) dias úteis'],
       disciplinaId: 'legislacao-municipal',
-      topicoRelacionado: 'Prazos Críticos da Lei 1.593/2015',
+      topicoRelacionado: 'Ingresso no serviço municipal',
       incidencia: 'ALTISSIMA',
+    },
+    {
+      id: 'itz-lei-1593-estagio',
+      numero: 'Lei Municipal nº 1.593/2015, art. 20',
+      epigrafe: 'Estágio probatório de 36 meses',
+      texto:
+        'Ao entrar em exercício, o servidor nomeado para cargo de provimento efetivo ficará sujeito a estágio probatório por período de 36 (trinta e seis) meses, observados os seguintes fatores: I – assiduidade; II – disciplina; III – capacidade de iniciativa; IV – produtividade; V – responsabilidade. § 2º Os servidores em estágio probatório não farão jus a licença para tratamento de interesses particulares.',
+      grifos: [
+        { trecho: '36 (trinta e seis) meses', tipo: 'PRAZO', nota: 'É o mesmo tempo da estabilidade constitucional: 3 anos.' },
+        { trecho: 'não farão jus a licença para tratamento de interesses particulares', tipo: 'PEGADINHA', nota: 'A banca pode dizer que o servidor em estágio obtém essa licença sem remuneração.' },
+      ],
+      lacunas: ['36 (trinta e seis) meses', 'capacidade de iniciativa', 'responsabilidade'],
+      disciplinaId: 'legislacao-municipal',
+      topicoRelacionado: 'Estágio probatório municipal',
+      incidencia: 'ALTISSIMA',
+    },
+    {
+      id: 'itz-lei-1593-penalidades',
+      numero: 'Lei Municipal nº 1.593/2015, arts. 107 e 110',
+      epigrafe: 'Só três penalidades; suspensão de até 3 dias',
+      texto:
+        'Art. 107. São penalidades disciplinares: I – advertência; II – suspensão; III – demissão. Art. 110. Suspensão é o ato jurídico fundamentado, expedido pelo superior hierárquico, que afasta o servidor da atividade laboral por período não superior a 03 (três) dias consecutivos, e será aplicada em face de servidor que faltar ao serviço reiteradas vezes, sem justificativa plausível.',
+      grifos: [
+        { trecho: '03 (três) dias consecutivos', tipo: 'PEGADINHA', nota: 'Noventa dias é o limite da Lei 8.112/1990, não o de Imperatriz.' },
+        { trecho: 'advertência; II – suspensão; III – demissão', tipo: 'PEGADINHA', nota: 'Cassação de aposentadoria não está na lista municipal.' },
+      ],
+      lacunas: ['advertência', 'demissão', '03 (três) dias consecutivos'],
+      disciplinaId: 'legislacao-municipal',
+      topicoRelacionado: 'Penalidades disciplinares municipais',
+      incidencia: 'ALTISSIMA',
+    },
+    {
+      id: 'itz-lei-1593-prescricao',
+      numero: 'Lei Municipal nº 1.593/2015, arts. 117, 126 e 147',
+      epigrafe: 'Prescrição, PAD e sindicância',
+      texto:
+        'Art. 117. A ação disciplinar prescreverá: I – em 05 (cinco) anos, quanto às infrações puníveis com demissão; II – em 02 (dois) anos, quanto à suspensão; III – em 180 (cento e oitenta) dias, quanto à advertência. Art. 126. O prazo para a conclusão do processo disciplinar será de 60 (sessenta) dias, podendo ser prorrogado uma única vez. Art. 147. A sindicância terá duração de 30 (trinta) dias, podendo ser prorrogada uma única vez.',
+      grifos: [
+        { trecho: 'prorrogado uma única vez', tipo: 'PRAZO', nota: 'A mesma regra vale para o PAD e para a sindicância.' },
+        { trecho: '180 (cento e oitenta) dias', tipo: 'PRAZO', nota: 'Prescrição da advertência.' },
+      ],
+      lacunas: ['05 (cinco) anos', '60 (sessenta) dias', '30 (trinta) dias'],
+      disciplinaId: 'legislacao-municipal',
+      topicoRelacionado: 'Prescrição e processo disciplinar municipal',
+      incidencia: 'ALTISSIMA',
+    },
+    {
+      id: 'itz-lom-emenda',
+      numero: 'Lei Orgânica de Imperatriz, arts. 23 e 28',
+      epigrafe: 'Emenda à Lei Orgânica, sanção e veto',
+      texto:
+        'Art. 23, § 1º A proposta de emenda à Lei Orgânica será discutida e votada em dois turnos, com interstício mínimo de 10 (dez) dias, considerando-se aprovada se obtiver, em cada um, 2/3 (dois terços) dos votos dos membros da Câmara. § 2º A emenda à Lei Orgânica Municipal será promulgada pela Mesa da Câmara. Art. 28, § 1º Decorrido o prazo de 15 (quinze) dias úteis, o silêncio do Prefeito Municipal importará em sanção.',
+      grifos: [
+        { trecho: 'promulgada pela Mesa da Câmara', tipo: 'PEGADINHA', nota: 'O Prefeito não sanciona nem veta emenda à Lei Orgânica.' },
+        { trecho: 'silêncio do Prefeito Municipal importará em sanção', tipo: 'EXCECAO', nota: 'Não existe veto tácito.' },
+      ],
+      lacunas: ['dois turnos', '2/3 (dois terços)', '15 (quinze) dias úteis'],
+      disciplinaId: 'legislacao-municipal',
+      topicoRelacionado: 'Lei Orgânica do Município',
+      incidencia: 'ALTISSIMA',
+    },
+    {
+      id: 'itz-posturas-processo',
+      numero: 'Lei Municipal nº 850/1997 (Código de Posturas), arts. 110 e 115',
+      epigrafe: 'Notificação preliminar e defesa',
+      texto:
+        'Art. 110. Verificando-se infração a lei ou regulamento municipal, e sempre que se constate não implicar em prejuízo iminente para a comunidade, será expedida, contra o infrator, notificação preliminar. § 1º O prazo para a regularização da situação não deve exceder o máximo de 30 (trinta) dias. Art. 115. O infrator terá o prazo de 7 (sete) dias para apresentar defesa, devendo fazê-la em requerimento dirigido ao Prefeito. Parágrafo único. Não caberá defesa contra notificação preliminar.',
+      grifos: [
+        { trecho: 'Não caberá defesa contra notificação preliminar', tipo: 'PEGADINHA', nota: 'A defesa é contra o auto de infração.' },
+        { trecho: '7 (sete) dias', tipo: 'PRAZO', nota: 'Depois, a multa é paga em 5 dias.' },
+      ],
+      lacunas: ['notificação preliminar', '30 (trinta) dias', '7 (sete) dias'],
+      disciplinaId: 'legislacao-municipal',
+      topicoRelacionado: 'Código de Posturas',
+      incidencia: 'ALTA',
     },
   ],
 };

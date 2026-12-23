@@ -146,7 +146,7 @@ export const TEORIA_EXPANSAO_PROFUNDA_2: Record<string, TopicoTeoriaItem[]> = {
       titulo: 'Processo Administrativo de Trânsito: AIT, Notificações, Defesa, JARI & SNE (Res. CONTRAN 918/22)',
       subtitulo: 'Prazos Decadenciais (30/180/360 Dias), FICI (30 Dias), Desconto SNE (40%) e Efeito Suspensivo',
       artigosOuFundamentos: [
-        'Art. 281, parágrafo único, II CTB: Auto de Infração será ARQUIVADO se a Notificação da Autuação (NA) não for expedida no prazo máximo de 30 dias',
+        'Art. 281, § 1º, II CTB: Auto de Infração será ARQUIVADO se a Notificação da Autuação (NA) não for expedida no prazo máximo de 30 dias',
         'Art. 281-A / Art. 282 §6º (Lei 14.229/21): Prazo para expedir Notificação da Penalidade (NP) = 180 dias (se não houve defesa prévia) ou 360 dias (se houve defesa prévia tempestiva), sob pena de decadência!',
         'Art. 257, §7º (FICI — Indicação de Real Infrator): Prazo de 30 dias (ampliado pela Lei 14.071/20; antes eram 15 dias!) contados da notificação da autuação',
         'Art. 284, §1º (SNE — Sistema de Notificação Eletrônica): Desconto de 40% se o infrator reconhecer o cometimento da infração e renunciar à defesa/recurso até o vencimento (sem SNE, desconto padrão é 20%)',

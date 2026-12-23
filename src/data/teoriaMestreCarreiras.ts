@@ -195,150 +195,8 @@ export const TEORIA_MESTRE_CARREIRAS: Record<string, ComplementoMestreTopico> = 
     ],
   },
 
-  // === LEGISLAÇÃO MUNICIPAL DE IMPERATRIZ — LEI 1.593/2015 (4) ===
-  'estatuto-imperatriz-prazos': {
-    secoesExtras: [
-      {
-        titulo: '4. Linha do Tempo Completa: Nomeação, Posse, Exercício e Estágio Probatório',
-        conteudo:
-          'O Estatuto dos Servidores Públicos do Município de Imperatriz (Lei Municipal nº 1.593/2015) segue a lógica clássica do regime estatutário municipal, mas exige atenção milimétrica aos prazos cobrados pela banca local: a posse ocorre no prazo de até 30 dias contados da publicação do ato de provimento (prorrogável por mais 30 dias a requerimento do interessado ou mediante justificativa prevista na lei). Caso não haja posse no prazo, o ato de provimento é tornado sem efeito (NÃO é exoneração nem demissão!). Empossado, o servidor dispõe de até 30 dias (atenção: comparar sempre com o texto literal do art. específico da Lei 1.593/2015 vs. Lei 8.112/90, que fixa 15 dias!) para entrar em exercício; se não entrar em exercício, será exonerado de ofício.',
-        pontosChave: [
-          'Não tomou posse no prazo → ato de provimento tornado SEM EFEITO.',
-          'Tomou posse, mas não entrou em exercício → EXONERAÇÃO de ofício.',
-          'Estágio probatório: 3 anos (36 meses), alinhado ao art. 41 da CF/88 (EC 19/1998).',
-        ],
-      },
-      {
-        titulo: '5. Férias, Licenças e Acumulação de Cargos no Regime Municipal',
-        conteudo:
-          'O servidor municipal tem direito a 30 dias anuais de férias (após 12 meses de exercício no primeiro período aquisitivo), acrescidos do terço constitucional (art. 7º, XVII c/c art. 39, §3º da CF/88). As licenças seguem o rol estatutário (tratamento de saúde, motivo de doença em pessoa da família, gestante/adotante, paternidade, serviço militar, atividade política, capacitação e trato de interesses particulares — esta última sem remuneração e sujeita à conveniência administrativa, não sendo direito subjetivo absoluto). Quanto à acumulação, aplicam-se diretamente as exceções do art. 37, XVI da CF/88 (2 de professor; 1 de professor + 1 técnico/científico; 2 de saúde com profissões regulamentadas), sempre condicionadas à compatibilidade de horários e ao teto constitucional.',
-        pontosChave: [
-          'Licença para trato de interesses particulares: discricionária e SEM remuneração.',
-          'Teto remuneratório municipal: subsídio do PREFEITO (art. 37, XI, CF/88).',
-          'Regras da Lei 1.593/2015 nunca se confundem com a Lei Estadual 6.107/94 (MA) ou Lei 1.818/07 (TO).',
-        ],
-      },
-    ],
-    pegadinhasExtras: [
-      {
-        certo: 'Se o candidato nomeado não tomar posse no prazo legal, o ato de provimento é tornado sem efeito.',
-        pegadinha: 'Dizer que a não tomada de posse acarreta demissão ou exoneração de ofício com proibição de novo concurso.',
-      },
-      {
-        certo: 'No âmbito do Poder Executivo municipal de Imperatriz, o teto remuneratório corresponde ao subsídio do Prefeito.',
-        pegadinha: 'Aplicar automaticamente o subsídio de Desembargador estadual ou de Governador como teto para servidores municipais.',
-      },
-    ],
-  },
 
-  'provimento-vacancia-estabilidade-1593': {
-    secoesExtras: [
-      {
-        titulo: '4. Quadro Técnico das Formas de Provimento e Vacância',
-        conteudo:
-          'São formas típicas de provimento nos estatutos municipais estruturados segundo a Lei 1.593/2015: nomeação (única forma originária), promoção, readaptação, reversão, aproveitamento, reintegração e recondução. Já as formas de vacância são: exoneração, demissão, promoção, readaptação, aposentadoria, posse em outro cargo inacumulável e falecimento. Atenção à dupla natureza de PROMOÇÃO e READAPTAÇÃO: simultaneamente encerram o vínculo no cargo anterior (vacância) e investem o servidor em novo cargo (provimento). A transferência e a ascensão foram declaradas inconstitucionais pelo STF (Súmula Vinculante 43) por violarem a exigência de concurso público.',
-        pontosChave: [
-          'Nomeação: única forma de provimento originário (em caráter efetivo ou em comissão).',
-          'Promoção e readaptação: figuram tanto no rol de provimento quanto no de vacância.',
-          'SV 43 STF: é inconstitucional provimento derivado sem concurso em cargo de carreira diversa.',
-        ],
-      },
-      {
-        titulo: '5. Reintegração, Recondução, Reversão e Aproveitamento — Diferenças Fatais',
-        conteudo:
-          'As bancas exploram sistematicamente a troca de definições entre os provimentos derivados por retorno: (a) Reintegração = retorno do servidor ESTÁVEL cuja demissão foi invalidada por decisão administrativa ou judicial, com ressarcimento de todas as vantagens (e o eventual ocupante da vaga é reconduzido ao cargo de origem sem direito a indenização, aproveitado em outro cargo ou posto em disponibilidade); (b) Recondução = retorno do servidor estável ao cargo anteriormente ocupado por inabilitação em estágio probatório de novo cargo ou reintegração do anterior ocupante; (c) Reversão = retorno do servidor aposentado (por invalidez cessada ou no interesse da administração); (d) Aproveitamento = retorno do servidor em disponibilidade remunerada.',
-        pontosChave: [
-          'Reintegração = demissão inválida + ressarcimento integral + estável.',
-          'Reversão = volta da aposentadoria (lembre do "V" de velhice/aposentadoria).',
-          'Aproveitamento = volta da disponibilidade (remuneração proporcional ao tempo de serviço).',
-        ],
-      },
-    ],
-    pegadinhasExtras: [
-      {
-        certo: 'A posse em outro cargo inacumulável é causa de vacância e não representa penalidade disciplinar.',
-        pegadinha: 'Classificar a posse em outro cargo inacumulável como demissão ou abandono de cargo.',
-      },
-      {
-        certo: 'A estabilidade é adquirida após 3 anos de efetivo exercício e avaliação especial de desempenho, não se confundindo com a aprovação isolada no estágio.',
-        pegadinha: 'Dizer que o servidor adquire estabilidade automaticamente no momento da posse ou após apenas 2 anos de exercício.',
-      },
-    ],
-  },
 
-  'regime-disciplinar-pad-imperatriz': {
-    secoesExtras: [
-      {
-        titulo: '4. Sindicância vs. PAD, Penalidades e Prazos Prescricionais',
-        conteudo:
-          'No regime disciplinar estatutário municipal (Lei 1.593/2015), a autoridade que tiver ciência de irregularidade no serviço público é obrigada a promover sua apuração imediata mediante sindicância ou Processo Administrativo Disciplinar (PAD), assegurados contraditório e ampla defesa (art. 5º, LV, CF/88). Da sindicância podem resultar: arquivamento, penalidade leve (advertência ou suspensão de até 30 dias) ou instauração de PAD. A penalidade de advertência é aplicada por escrito; a suspensão (em regra até 90 dias) pode ser convertida em multa (50% por dia de vencimento/remuneração, com o servidor obrigado a permanecer em serviço) quando houver conveniência administrativa. Demissão, cassação de aposentadoria/disponibilidade e destituição de cargo em comissão exigem obrigatoriamente PAD.',
-        pontosChave: [
-          'Demissão ou suspensão superior a 30 dias exige PAD (vedada imposição apenas por sindicância).',
-          'SV 5 do STF: a falta de defesa técnica por advogado no PAD não ofende a Constituição.',
-          'Súmula 592 STJ: excesso de prazo para conclusão do PAD só anula o processo se demonstrado prejuízo efetivo (pas de nullité sans grief).',
-        ],
-      },
-      {
-        titulo: '5. Acumulação Ilegal, Abandono, Inassiduidade e Afastamento Preventivo',
-        conteudo:
-          'Configura abandono de cargo a ausência intencional do servidor ao serviço por mais de 30 dias consecutivos (art. 138 da Lei 8.112/90 — exige o animus abandonandi, por isso a justificativa do servidor precisa ser examinada). Já a inassiduidade habitual configura-se pela falta injustificada por 60 dias, interpoladamente, no período de 12 meses. Como medida cautelar para evitar influência na apuração, a autoridade instauradora pode determinar o afastamento preventivo do servidor (por até 60 dias, prorrogável por igual período), SEM prejuízo da remuneração. Sobre a revisão do PAD (fato novo ou circunstância suscetível de justificar inocência), nunca pode resultar em agravamento da penalidade (vedação à reformatio in pejus).',
-        pontosChave: [
-          'Abandono de cargo: >30 dias consecutivos (+ intenção). Inassiduidade: 60 dias interpolados em 12 meses.',
-          'Afastamento preventivo: cautelar, SEM corte salarial (não é sanção).',
-          'Revisão do PAD: vedado agravar a penalidade anteriormente aplicada.',
-        ],
-      },
-    ],
-    pegadinhasExtras: [
-      {
-        certo: 'A falta de advogado constituído no PAD não gera nulidade automática, conforme a Súmula Vinculante nº 5 do STF.',
-        pegadinha: 'Afirmar que todo PAD é absolutamente nulo se o servidor optar por apresentar defesa técnica própria sem advogado.',
-      },
-      {
-        certo: 'A revisão de processo disciplinar já findo jamais pode agravar a penalidade imposta ao servidor.',
-        pegadinha: 'Permitir que o pedido de revisão formulado pelo servidor punido com suspensão seja convertido em demissão.',
-      },
-    ],
-    jurisprudenciaExtra: [
-      'STJ, Súmula 641: a portaria de instauração do PAD prescinde da exposição detalhada dos fatos a serem apurados.',
-      'STJ, Súmula 650: a autoridade administrativa não dispõe de discricionariedade para aplicar ao servidor pena diversa de demissão quando caracterizadas as hipóteses do art. 132 da Lei 8.112/1990.',
-    ],
-  },
-
-  'itz-codigo-posturas-poder-policia-municipal': {
-    secoesExtras: [
-      {
-        titulo: '4. Atributos do Poder de Polícia Municipal e Aplicação em Posturas Urbanas',
-        conteudo:
-          'O poder de polícia administrativo do município de Imperatriz manifesta-se por meio do Código de Posturas, do Código de Obras, da legislação sanitária e da fiscalização de trânsito (SETRAN) e urbana (GMI). Seus três atributos clássicos (mnemônico DAC) são: Discricionariedade (margem de escolha legal na conveniência/oportunidade, embora alguns atos vinculados como licença de funcionamento preenchidos os requisitos não sejam discricionários), Autoexecutoriedade (possibilidade de executar diretamente a medida sem prévia ordem judicial em casos previstos em lei ou urgentes, como interdição de obra prestes a desabar ou apreensão de mercadoria perecível clandestina) e Coercibilidade (obrigatoriedade do ato, admitindo força proporcional). A cobrança judicial de multa NÃO possui autoexecutoriedade: depende de inscrição em dívida ativa e execução fiscal.',
-        pontosChave: [
-          'Atributos: Discricionariedade (regra), Autoexecutoriedade (não abrange execução de multas), Coercibilidade.',
-          'Ciclo de polícia (STF RE 633.782 — Tema 532): ordem, consentimento, fiscalização e sanção.',
-          'Delegação a estatal de capital misto prestadora de serviço público não concorrencial: possível para consentimento, fiscalização e sanção (STF Tema 532), exceto legislação/ordem.',
-        ],
-      },
-      {
-        titulo: '5. Poluição Sonora, Ocupação de Calçadas e Competência Concorrente Local',
-        conteudo:
-          'O Código de Posturas municipal disciplina higiene pública, sossego público (limites de decibéis por horário e zona urbana, vedação a som automotivo abusivo em vias públicas sem autorização), licenciamento de comércio ambulante, uso de passeios públicos/calçadas (garantia de faixa livre acessível conforme NBR 9050), terrenos baldios murados/limpos e publicidade visual. A fiscalização deve respeitar o devido processo legal antes da imposição de multa definitiva ou cassação de alvará — admitindo interdição cautelar apenas diante de risco iminente à saúde, segurança ou ordem pública. A Guarda Municipal pode atuar de forma integrada na preservação dos bens, serviços e instalações municipais e em ações preventivas urbanas.',
-        pontosChave: [
-          'Multa de posturas exige notificação prévia e oportunidade de defesa; cobrança forçada vai à execução fiscal.',
-          'Alvará de funcionamento: ato administrativo vinculado (licença) quando preenchidos todos os requisitos legais.',
-          'Interesse local (art. 30, I, CF/88): base constitucional para o município legislar sobre posturas e horários comerciais (SV 38 STF).',
-        ],
-      },
-    ],
-    pegadinhasExtras: [
-      {
-        certo: 'A cobrança coercitiva de multa administrativa decorrente do poder de polícia não é autoexecutória, dependendo de execução judicial.',
-        pegadinha: 'Afirmar que a Prefeitura pode bloquear contas bancárias do infrator administrativamente por meio da autoexecutoriedade.',
-      },
-      {
-        certo: 'Conforme a Súmula Vinculante 38 do STF, é competente o município para fixar o horário de funcionamento de estabelecimento comercial.',
-        pegadinha: 'Dizer que somente a União pode fixar horário de funcionamento de comércio local e farmácias.',
-      },
-    ],
-  },
 
   // === ESTATUTO DAS GUARDAS — LEI 13.022/2014 (4) ===
   'guardas-principios-competencias': {
@@ -670,10 +528,10 @@ export const TEORIA_MESTRE_CARREIRAS: Record<string, ComplementoMestreTopico> = 
       {
         titulo: '4. Classificação (Art. 5º–9º-A) e Exame de DNA Obrigatório',
         conteudo:
-          'Os condenados serão classificados segundo os antecedentes e a personalidade, para orientar a individualização da execução penal, mediante Comissão Técnica de Classificação (CTC), que no regime fechado é presidida pelo diretor e composta, no mínimo, por dois chefes de serviço, um psiquiatra, um psicólogo e um assistente social. Quanto ao perfil genético (art. 9º-A, alterado pelo Pacote Anticrime), os condenados por crime doloso praticado com violência grave contra a pessoa, bem como por crime contra a vida, contra a liberdade sexual ou por crime sexual contra vulnerável, serão submetidos OBRIGATORIAMENTE à identificação do perfil genético (banco estadual/nacional de perfis genéticos), mediante técnica adequada e indolor. A recusa constitui falta grave (art. 9º-A, §8º).',
+          'Os condenados serão classificados segundo os antecedentes e a personalidade, para orientar a individualização da execução penal, mediante Comissão Técnica de Classificação (CTC), que no regime fechado é presidida pelo diretor e composta, no mínimo, por dois chefes de serviço, um psiquiatra, um psicólogo e um assistente social. Quanto ao perfil genético, a Lei nº 15.295/2025 mudou o art. 9º-A: agora todo condenado a pena de reclusão em regime inicial fechado é submetido OBRIGATORIAMENTE à extração de DNA, por técnica adequada e indolor, ao ingressar no presídio. Antes, a lei listava crimes, como os dolosos com violência grave contra a pessoa. A amostra só serve para identificação, e é proibida a fenotipagem (§ 5º). A recusa constitui falta grave (§ 8º).',
         pontosChave: [
           'CTC: composta por diretor (presidente), 2 chefes de serviço, 1 psiquiatra, 1 psicólogo e 1 assistente social.',
-          'Recusa injustificada à coleta obrigatória de DNA (art. 9º-A, §8º) = falta grave.',
+          'DNA obrigatório: reclusão em regime inicial fechado (Lei nº 15.295/2025). Recusa = falta grave (art. 9º-A, § 8º).',
           'Exame criminológico (Lei 14.843/2024): voltou a ser exigido para progressão de regime (observar discussão/veto derrubado e Súmula Vinculante 26).',
         ],
       },

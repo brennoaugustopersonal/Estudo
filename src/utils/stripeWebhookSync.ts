@@ -1,4 +1,11 @@
 import crypto from 'crypto';
+import type { AcaoAuditoriaAdmin } from './adminPrivileges.ts';
+import {
+  DIAS_TOLERANCIA_RENOVACAO,
+  calcularStatusAcesso,
+  type PlanoRegistroId,
+  type StatusAssinatura,
+} from './subscription.ts';
 
 export type PlanoStripeId = 'mensal' | 'trimestral' | 'anual';
 export type StatusAssinaturaWebhook = 'trialing' | 'active' | 'past_due' | 'canceled' | 'expired';
@@ -12,8 +19,30 @@ export interface StripeWebhookEvent {
   };
 }
 
+/** Origem do evento: decide quem pode ampliar, manter ou encerrar o acesso. */
+export type TipoEventoCobranca =
+  | 'pagamento'
+  | 'falha'
+  | 'assinatura'
+  | 'reembolso'
+  | 'contestacao'
+  | 'aviso';
+
+export interface DadosReembolsoStripe {
+  cobrancaId: string;
+  total: boolean;
+  valorCentavos: number;
+  reembolsadoCentavos: number;
+  cobradoEmIso: string;
+  /** Cobrança de assinatura no cartão; falso no Pix avulso. */
+  deAssinatura: boolean;
+  /** Dias comprados no Pix, quando a cobrança traz essa informação. */
+  duracaoDias?: number;
+}
+
 export interface AtualizacaoAssinaturaStripe {
   comprovanteId?: string;
+  tipo: TipoEventoCobranca;
   uid?: string;
   email?: string;
   status: StatusAssinaturaWebhook;
@@ -29,6 +58,11 @@ export interface AtualizacaoAssinaturaStripe {
   notes: string;
   /** Plano do preço atual diverge de metadata.planId da assinatura (troca pelo Portal). */
   planoMetadataDesatualizado?: boolean;
+  /** O aluno desligou a renovação automática, mas o período pago continua. */
+  cancelAtPeriodEnd?: boolean;
+  /** Falha da primeira cobrança: a assinatura nem chegou a existir. */
+  primeiraCobranca?: boolean;
+  reembolso?: DadosReembolsoStripe;
 }
 
 export interface FirestoreRestConfig {
@@ -36,6 +70,11 @@ export interface FirestoreRestConfig {
   databaseId: string;
   serviceAccountJson: string;
 }
+
+const MS_POR_DIA = 24 * 60 * 60 * 1000;
+
+// Na virada do ciclo a Stripe avisa o novo período antes de cobrar (a fatura fecha cerca de 1 hora depois).
+// DIAS_TOLERANCIA_RENOVACAO mantém o aluno estudando nesse intervalo; o ciclo inteiro só entra com a fatura paga.
 
 const DURACAO_DIAS_PLANO: Record<PlanoStripeId, number> = {
   mensal: 30,
@@ -193,6 +232,73 @@ function lerObjeto(val: unknown): Record<string, unknown> | undefined {
     : undefined;
 }
 
+function menorIso(a: string, b: string): string {
+  return Date.parse(a) <= Date.parse(b) ? a : b;
+}
+
+function formatarCentavos(centavos: number): string {
+  return `R$ ${(centavos / 100).toFixed(2).replace('.', ',')}`;
+}
+
+/** Lê uma cobrança (charge) reembolsada, vinda do webhook ou da resposta da API ao admin. */
+export function montarAtualizacaoReembolso(
+  cobranca: Record<string, unknown>,
+  eventCreatedIso: string
+): AtualizacaoAssinaturaStripe | null {
+  const cobrancaId = limparString(cobranca.id, 128);
+  const valorCentavos = Number(cobranca.amount);
+  const reembolsadoCentavos = Number(cobranca.amount_refunded);
+  if (!cobrancaId || !(valorCentavos > 0) || !(reembolsadoCentavos > 0)) return null;
+
+  const metadata = lerObjeto(cobranca.metadata) || {};
+  const metodo = limparString(lerObjeto(cobranca.payment_method_details)?.type, 40);
+  const duracao = Number(metadata.duracaoDias);
+  const duracaoDias =
+    Number.isInteger(duracao) && duracao >= 1 && duracao <= 400 ? duracao : undefined;
+  const total = cobranca.refunded === true || reembolsadoCentavos >= valorCentavos;
+
+  return {
+    tipo: 'reembolso',
+    uid: extrairUidValido(metadata.uid),
+    email: extrairEmailValido(metadata.email),
+    status: 'canceled',
+    gatewayCustomerId: limparString(cobranca.customer, 128) || limparString(lerObjeto(cobranca.customer)?.id, 128),
+    eventCreatedIso,
+    notes: total
+      ? `Reembolso total de ${formatarCentavos(reembolsadoCentavos)}: acesso encerrado`
+      : `Reembolso parcial de ${formatarCentavos(reembolsadoCentavos)}: acesso mantido`,
+    reembolso: {
+      cobrancaId,
+      total,
+      valorCentavos,
+      reembolsadoCentavos,
+      cobradoEmIso: unixSegundosParaIso(cobranca.created) || eventCreatedIso,
+      deAssinatura: metodo !== 'pix' && !duracaoDias,
+      duracaoDias,
+    },
+  };
+}
+
+/** Eventos que só trazem o ID da cobrança: o servidor precisa buscá-la para achar o aluno. */
+export function cobrancaReferenciadaNoEvento(event: StripeWebhookEvent): string | undefined {
+  const tipo = event.type || '';
+  if (!tipo.startsWith('charge.dispute.') && tipo !== 'refund.failed') return undefined;
+  const obj = lerObjeto(event.data?.object);
+  const id = limparString(obj?.charge, 128) || limparString(lerObjeto(obj?.charge)?.id, 128);
+  return id && /^(ch|py)_[a-zA-Z0-9_]+$/.test(id) ? id : undefined;
+}
+
+const MOTIVOS_CONTESTACAO: Record<string, string> = {
+  fraudulent: 'compra não reconhecida',
+  subscription_canceled: 'assinatura que o cliente diz ter cancelado',
+  product_not_received: 'produto não recebido',
+  product_unacceptable: 'produto diferente do esperado',
+  duplicate: 'cobrança em dobro',
+  credit_not_processed: 'reembolso não recebido',
+  unrecognized: 'cobrança não reconhecida',
+  general: 'motivo geral',
+};
+
 function mapearStatusSubStripe(stripeStatus: string | undefined): StatusAssinaturaWebhook | null {
   switch (stripeStatus) {
     case 'active':
@@ -214,23 +320,32 @@ function mapearStatusSubStripe(stripeStatus: string | undefined): StatusAssinatu
 export function extrairAtualizacaoAssinaturaStripe(
   event: StripeWebhookEvent,
   agora: Date = new Date(),
-  catalogo?: CatalogoPlanosStripe | null
+  catalogo?: CatalogoPlanosStripe | null,
+  cobranca?: Record<string, unknown> | null
 ): AtualizacaoAssinaturaStripe | null {
-  const dados = interpretarEvento(event, agora, catalogo);
+  const dados = interpretarEvento(event, agora, catalogo, cobranca);
   if (!dados) return null;
   // Checkout pode emitir dois eventos distintos para a mesma sessão paga.
-  const pagamento = dados.status === 'active' && dados.lastPaymentAtIso;
-  const id = pagamento ? event.data?.object?.id ?? event.id : event.id;
-  if (typeof id === 'string' && /^[a-zA-Z0-9_-]{1,255}$/.test(id)) {
-    dados.comprovanteId = crypto.createHash('sha256').update(id).digest('hex');
-  }
+  const id = dados.tipo === 'pagamento' ? event.data?.object?.id ?? event.id : event.id;
+  dados.comprovanteId = gerarComprovanteId(dados, id);
   return dados;
+}
+
+/** O reembolso total usa a cobrança como chave: a ação do admin e o webhook dividem um só recibo. */
+export function gerarComprovanteId(
+  dados: AtualizacaoAssinaturaStripe,
+  idEvento?: unknown
+): string | undefined {
+  const id = dados.reembolso?.total ? `refund:${dados.reembolso.cobrancaId}` : idEvento;
+  if (typeof id !== 'string' || !/^[a-zA-Z0-9_:-]{1,255}$/.test(id)) return undefined;
+  return crypto.createHash('sha256').update(id).digest('hex');
 }
 
 function interpretarEvento(
   event: StripeWebhookEvent,
   agora: Date = new Date(),
-  catalogo?: CatalogoPlanosStripe | null
+  catalogo?: CatalogoPlanosStripe | null,
+  cobranca?: Record<string, unknown> | null
 ): AtualizacaoAssinaturaStripe | null {
   const eventType = limparString(event.type, 80);
   const obj = lerObjeto(event.data?.object);
@@ -238,6 +353,54 @@ function interpretarEvento(
 
   const metadata = lerObjeto(obj.metadata) || {};
   const eventCreatedIso = unixSegundosParaIso(event.created) || agora.toISOString();
+
+  if (eventType === 'charge.refunded') {
+    return montarAtualizacaoReembolso(obj, eventCreatedIso);
+  }
+
+  if (
+    eventType === 'charge.dispute.created' ||
+    eventType === 'charge.dispute.closed' ||
+    eventType === 'refund.failed'
+  ) {
+    const metaCobranca = lerObjeto(cobranca?.metadata) || {};
+    const base = {
+      uid: extrairUidValido(metaCobranca.uid),
+      email: extrairEmailValido(metaCobranca.email),
+      status: 'canceled' as const,
+      gatewayCustomerId:
+        limparString(cobranca?.customer, 128) || limparString(lerObjeto(cobranca?.customer)?.id, 128),
+      eventCreatedIso,
+    };
+    const valor = formatarCentavos(Number(obj.amount) || 0);
+    if (eventType === 'refund.failed') {
+      return {
+        ...base,
+        tipo: 'aviso',
+        notes: `ATENÇÃO: o reembolso de ${valor} falhou no banco. Confira na Stripe e combine outra forma com o aluno`,
+      };
+    }
+    const situacao = limparString(obj.status, 40) || '';
+    if (eventType === 'charge.dispute.closed') {
+      const desfecho =
+        situacao === 'won'
+          ? 'ganha: reative o acesso se for o caso'
+          : situacao === 'lost'
+            ? 'perdida: o valor voltou para o cliente'
+            : 'encerrada sem débito: reative o acesso se for o caso';
+      return { ...base, tipo: 'aviso', notes: `Contestação de ${valor} ${desfecho}` };
+    }
+    const motivo = MOTIVOS_CONTESTACAO[limparString(obj.reason, 60) || ''] || 'motivo não informado';
+    // Consulta prévia do banco (warning_*): ainda não há débito, só avisa o admin.
+    if (situacao.startsWith('warning_')) {
+      return { ...base, tipo: 'aviso', notes: `Consulta do banco sobre ${valor} (${motivo}). Responda na Stripe` };
+    }
+    return {
+      ...base,
+      tipo: 'contestacao',
+      notes: `Contestação de ${valor} aberta no banco (${motivo}): acesso suspenso. Responda na Stripe`,
+    };
+  }
 
   if (
     eventType === 'checkout.session.completed' ||
@@ -266,14 +429,17 @@ function interpretarEvento(
     const isPagamentoAvulso = obj.mode === 'payment' || !subscriptionId;
 
     return {
+      tipo: 'pagamento',
       uid,
       email,
       status: 'active',
       planId,
+      cancelAtPeriodEnd: false,
       gatewayCustomerId: limparString(obj.customer, 128),
       gatewaySubscriptionId: subscriptionId,
       limparGatewaySubscriptionId: isPagamentoAvulso,
-      accessUntilIso: somarDiasIso(agora, duracaoDias),
+      // No cartão o período começa na compra: um aviso reenviado dias depois não dá dias a mais.
+      accessUntilIso: somarDiasIso(isPagamentoAvulso ? agora : new Date(eventCreatedIso), duracaoDias),
       accessUntilEstimado: !isPagamentoAvulso,
       duracaoDiasAvulso: isPagamentoAvulso ? duracaoDias : undefined,
       lastPaymentAtIso: eventCreatedIso,
@@ -291,6 +457,7 @@ function interpretarEvento(
       extrairEmailValido(obj.customer_email);
 
     return {
+      tipo: 'falha',
       uid,
       email,
       status: 'past_due',
@@ -332,6 +499,7 @@ function interpretarEvento(
         somarDiasIso(agora, planId ? DURACAO_DIAS_PLANO[planId] : 30);
 
       return {
+        tipo: 'pagamento',
         uid,
         email,
         status: 'active',
@@ -346,14 +514,15 @@ function interpretarEvento(
     }
 
     return {
+      tipo: 'falha',
       uid,
       email,
       status: 'past_due',
-      planId,
+      primeiraCobranca: limparString(obj.billing_reason, 40) === 'subscription_create',
       gatewayCustomerId: limparString(obj.customer, 128),
       gatewaySubscriptionId,
       eventCreatedIso,
-      notes: 'Falha na cobrança da fatura Stripe',
+      notes: 'Falha na cobrança do cartão. A Stripe vai tentar de novo',
     };
   }
 
@@ -373,22 +542,44 @@ function interpretarEvento(
     const periodEndIso =
       unixSegundosParaIso(obj.current_period_end) ||
       unixSegundosParaIso(firstItem?.current_period_end);
+    const periodStartIso =
+      unixSegundosParaIso(obj.current_period_start) ||
+      unixSegundosParaIso(firstItem?.current_period_start);
+    // Assinatura "ativa" não prova pagamento: só garante a folga até a fatura do ciclo ser paga.
+    let accessUntilIso: string | undefined;
+    if (status === 'trialing') {
+      accessUntilIso = periodEndIso;
+    } else if (status === 'active' && periodStartIso && periodEndIso) {
+      accessUntilIso = menorIso(
+        somarDiasIso(new Date(periodStartIso), DIAS_TOLERANCIA_RENOVACAO),
+        periodEndIso
+      );
+    }
+    const renovacaoDesligada = obj.cancel_at_period_end === true || Number(obj.cancel_at) > 0;
     const planoMetadata = extrairPlano(metadata.planId);
     const planoPreco = extrairPlanoDePrecoStripe(firstItem?.price ?? firstItem?.plan, undefined, catalogo);
     const planId = planoPreco || planoMetadata;
 
     return {
+      tipo: 'assinatura',
       uid: extrairUidValido(metadata.uid),
       email: extrairEmailValido(metadata.email),
       status,
       planId,
+      cancelAtPeriodEnd: status !== 'canceled' && renovacaoDesligada,
+      primeiraCobranca: ['incomplete', 'incomplete_expired'].includes(limparString(obj.status, 40) || ''),
       planoMetadataDesatualizado:
         eventType !== 'customer.subscription.deleted' && Boolean(planoPreco && planoPreco !== planoMetadata),
       gatewayCustomerId: limparString(obj.customer, 128),
       gatewaySubscriptionId: limparString(obj.id, 128),
-      accessUntilIso: periodEndIso,
+      accessUntilIso,
       eventCreatedIso,
-      notes: `Assinatura sincronizada via Stripe (${eventType})`,
+      notes:
+        status === 'canceled'
+          ? 'Assinatura encerrada na Stripe'
+          : renovacaoDesligada
+            ? 'Renovação automática desligada'
+            : `Assinatura sincronizada via Stripe (${eventType})`,
     };
   }
 
@@ -441,6 +632,9 @@ export interface FirestoreDocFields {
   trialEndsAt?: { timestampValue?: string };
   lastPaymentAt?: { timestampValue?: string };
   updatedAt?: { timestampValue?: string };
+  cancelAtPeriodEnd?: { booleanValue?: boolean };
+  refundRequestedAt?: { timestampValue?: string };
+  email?: { stringValue?: string };
 }
 
 export function devePreservarAssinaturaManualPermanente(fields?: FirestoreDocFields): boolean {
@@ -456,30 +650,109 @@ export function devePreservarAssinaturaManualPermanente(fields?: FirestoreDocFie
   return false;
 }
 
-export function avaliarAplicacaoWebhook(
-  atualizacao: AtualizacaoAssinaturaStripe,
-  existingFields?: FirestoreDocFields,
-  agora: Date = new Date()
-): {
+export interface DecisaoWebhook {
   aplicar: boolean;
   reason?: string;
   preservarAccessUntilExistente?: boolean;
   preservarLastPaymentAtExistente?: boolean;
   accessUntilCalculadoIso?: string;
-} {
-  if (devePreservarAssinaturaManualPermanente(existingFields)) {
+  /** Troca o status do evento: cancelar com período pago mantém o acesso ativo. */
+  statusFinal?: StatusAssinaturaWebhook;
+  notaFinal?: string;
+  /** Registra só a anotação, sem mexer em acesso, plano ou renovação. */
+  somenteNota?: boolean;
+  limparGatewaySubscriptionId?: boolean;
+  /** Recorrência que o servidor deve encerrar na Stripe antes de gravar. */
+  cancelarAssinaturaId?: string;
+}
+
+function lerMs(campo?: { timestampValue?: string }): number {
+  return campo?.timestampValue ? new Date(campo.timestampValue).getTime() : NaN;
+}
+
+function dataPtBr(iso: string): string {
+  return new Date(iso).toLocaleDateString('pt-BR', { timeZone: 'America/Sao_Paulo' });
+}
+
+/** Reembolso total encerra o que foi pago; parcial, antigo ou de quem tem cortesia vira só anotação. */
+function avaliarReembolso(
+  atualizacao: AtualizacaoAssinaturaStripe,
+  reembolso: DadosReembolsoStripe,
+  existente: FirestoreDocFields,
+  agora: Date
+): DecisaoWebhook {
+  const status = existente.status?.stringValue || '';
+  const nota = (texto: string): DecisaoWebhook => ({ aplicar: true, somenteNota: true, notaFinal: texto });
+  const valor = formatarCentavos(reembolso.reembolsadoCentavos);
+
+  if (!reembolso.total) return nota(atualizacao.notes);
+  if (existente.gatewayProvider?.stringValue === 'manual_admin' && status === 'active') {
+    return nota(`Reembolso total de ${valor}: acesso de cortesia mantido`);
+  }
+  if (status !== 'active' && status !== 'past_due') {
+    return nota(`Reembolso total de ${valor}: a conta já estava sem plano pago`);
+  }
+
+  const assinaturaId = existente.gatewaySubscriptionId?.stringValue || '';
+  const cancelarAssinaturaId = /^sub_[a-zA-Z0-9_]+$/.test(assinaturaId) ? assinaturaId : undefined;
+  const cobradoMs = Date.parse(reembolso.cobradoEmIso);
+  const encerrar: DecisaoWebhook = {
+    aplicar: true,
+    statusFinal: 'canceled',
+    accessUntilCalculadoIso: agora.toISOString(),
+    cancelarAssinaturaId,
+  };
+
+  if (reembolso.deAssinatura) {
+    const ultimoPagamentoMs = lerMs(existente.lastPaymentAt);
+    const cobrancaAntiga = Number.isFinite(ultimoPagamentoMs) && ultimoPagamentoMs - cobradoMs > 60 * 60 * 1000;
+    return cobrancaAntiga
+      ? nota(`Reembolso de ${valor} de uma cobrança antiga: acesso atual mantido`)
+      : encerrar;
+  }
+
+  if (cancelarAssinaturaId && status === 'active') {
+    return nota(`Reembolso de ${valor} de um Pix: acesso mantido pela assinatura no cartão`);
+  }
+
+  const plano = extrairPlano(existente.planId?.stringValue);
+  const dias = reembolso.duracaoDias ?? (plano ? DURACAO_DIAS_PLANO[plano] : 30);
+  if (cobradoMs + dias * MS_POR_DIA <= agora.getTime()) {
+    return nota(`Reembolso de ${valor} de um Pix antigo: acesso atual mantido`);
+  }
+  const novoFimMs = lerMs(existente.accessUntil) - dias * MS_POR_DIA;
+  if (!Number.isFinite(novoFimMs) || novoFimMs <= agora.getTime()) return encerrar;
+  const novoFimIso = new Date(novoFimMs).toISOString();
+  return {
+    aplicar: true,
+    statusFinal: 'active',
+    accessUntilCalculadoIso: novoFimIso,
+    notaFinal: `Reembolso total de ${valor}: ${dias} dias retirados. Acesso até ${dataPtBr(novoFimIso)}`,
+  };
+}
+
+export function avaliarAplicacaoWebhook(
+  atualizacao: AtualizacaoAssinaturaStripe,
+  existingFields?: FirestoreDocFields,
+  agora: Date = new Date()
+): DecisaoWebhook {
+  const permanente = devePreservarAssinaturaManualPermanente(existingFields);
+
+  if (atualizacao.tipo === 'aviso') return { aplicar: true, somenteNota: true };
+  if (atualizacao.reembolso) {
+    return permanente
+      ? { aplicar: true, somenteNota: true, notaFinal: 'Reembolso registrado: acesso permanente mantido' }
+      : avaliarReembolso(atualizacao, atualizacao.reembolso, existingFields || {}, agora);
+  }
+  if (permanente) {
     return { aplicar: false, reason: 'preserved_permanent_manual' };
   }
 
   const existingStatus = existingFields?.status?.stringValue || '';
-  const existingActive = existingStatus === 'active';
+  const existingActive = existingStatus === 'active' || existingStatus === 'past_due';
   const existingTrial = existingStatus === 'trial' || existingStatus === 'trialing';
-  const existingTrialEndsMs = existingFields?.trialEndsAt?.timestampValue
-    ? new Date(existingFields.trialEndsAt.timestampValue).getTime()
-    : NaN;
-  const existingAccessUntilMs = existingFields?.accessUntil?.timestampValue
-    ? new Date(existingFields.accessUntil.timestampValue).getTime()
-    : NaN;
+  const existingTrialEndsMs = lerMs(existingFields?.trialEndsAt);
+  const existingAccessUntilMs = lerMs(existingFields?.accessUntil);
   const existingAccessFuture =
     Number.isFinite(existingAccessUntilMs) && existingAccessUntilMs > agora.getTime();
   const existingTrialFuture =
@@ -488,54 +761,95 @@ export function avaliarAplicacaoWebhook(
       existingAccessFuture);
   const existingSubId = existingFields?.gatewaySubscriptionId?.stringValue || '';
   const existingIsStripe = existingFields?.gatewayProvider?.stringValue === 'stripe';
-  const existingLastPayMs = existingFields?.lastPaymentAt?.timestampValue
-    ? new Date(existingFields.lastPaymentAt.timestampValue).getTime()
-    : NaN;
-  const existingUpdatedAtMs = existingFields?.updatedAt?.timestampValue
-    ? new Date(existingFields.updatedAt.timestampValue).getTime()
-    : NaN;
+  const existingLastPayMs = lerMs(existingFields?.lastPaymentAt);
+  const existingUpdatedAtMs = lerMs(existingFields?.updatedAt);
   const eventMs = new Date(atualizacao.eventCreatedIso).getTime();
+  const eventoAnteriorAoRegistro =
+    Number.isFinite(existingUpdatedAtMs) && Number.isFinite(eventMs) && eventMs <= existingUpdatedAtMs;
+
+  if (atualizacao.tipo === 'contestacao') {
+    if (existingFields?.gatewayProvider?.stringValue === 'manual_admin' && existingStatus === 'active') {
+      return { aplicar: true, somenteNota: true };
+    }
+    return {
+      aplicar: true,
+      statusFinal: 'canceled',
+      accessUntilCalculadoIso: new Date(
+        Math.min(agora.getTime(), Number.isFinite(existingAccessUntilMs) ? existingAccessUntilMs : Infinity)
+      ).toISOString(),
+      cancelarAssinaturaId: /^sub_[a-zA-Z0-9_]+$/.test(existingSubId) ? existingSubId : undefined,
+    };
+  }
 
   if (
     atualizacao.status === 'active' &&
     existingStatus === 'canceled' &&
     atualizacao.gatewaySubscriptionId &&
     existingSubId === atualizacao.gatewaySubscriptionId &&
-    Number.isFinite(existingUpdatedAtMs) &&
-    Number.isFinite(eventMs) &&
-    eventMs <= existingUpdatedAtMs
+    eventoAnteriorAoRegistro
   ) {
     return { aplicar: false, reason: 'stale_activation_after_cancel' };
   }
 
-  if ((atualizacao.status === 'past_due' || atualizacao.status === 'canceled') && existingTrialFuture) {
-    if (!existingSubId || existingSubId !== atualizacao.gatewaySubscriptionId) {
-      return { aplicar: false, reason: 'preserved_active_trial' };
-    }
+  // Renovação já encerrada com o período pago mantido: aviso atrasado não religa a recorrência.
+  if (
+    atualizacao.tipo === 'assinatura' &&
+    atualizacao.status === 'active' &&
+    existingActive &&
+    existingIsStripe &&
+    !existingSubId &&
+    eventoAnteriorAoRegistro
+  ) {
+    return { aplicar: false, reason: 'stale_subscription_event' };
   }
 
-  if ((atualizacao.status === 'past_due' || atualizacao.status === 'canceled') && existingActive) {
-    if (
-      atualizacao.gatewaySubscriptionId &&
-      existingAccessFuture &&
-      (!existingSubId || existingSubId !== atualizacao.gatewaySubscriptionId)
-    ) {
-      return { aplicar: false, reason: 'stale_different_subscription' };
+  if (atualizacao.status === 'past_due' || atualizacao.status === 'canceled') {
+    if (existingTrialFuture && (!existingSubId || existingSubId !== atualizacao.gatewaySubscriptionId)) {
+      return { aplicar: false, reason: 'preserved_active_trial' };
     }
-
-    if (atualizacao.status === 'past_due' && Number.isFinite(existingLastPayMs)) {
-      if (Number.isFinite(eventMs) && existingLastPayMs >= eventMs) {
+    if (atualizacao.primeiraCobranca) {
+      return { aplicar: false, reason: 'first_payment_not_completed' };
+    }
+    if (existingActive) {
+      if (
+        atualizacao.gatewaySubscriptionId &&
+        existingAccessFuture &&
+        existingSubId !== atualizacao.gatewaySubscriptionId
+      ) {
+        return { aplicar: false, reason: 'stale_different_subscription' };
+      }
+      if (
+        atualizacao.status === 'past_due' &&
+        Number.isFinite(existingLastPayMs) &&
+        Number.isFinite(eventMs) &&
+        existingLastPayMs >= eventMs
+      ) {
         return { aplicar: false, reason: 'stale_failure_after_payment' };
       }
+      // Pix que não foi pago: nada a cobrar, o período em curso continua igual.
+      if (atualizacao.status === 'past_due' && existingAccessFuture && !atualizacao.gatewaySubscriptionId) {
+        return { aplicar: false, reason: 'preserved_paid_period' };
+      }
+      // Cancelar encerra a renovação, não o que já foi pago.
+      if (atualizacao.status === 'canceled' && existingStatus === 'active' && existingAccessFuture) {
+        return {
+          aplicar: true,
+          statusFinal: 'active',
+          preservarAccessUntilExistente: true,
+          limparGatewaySubscriptionId: true,
+          notaFinal: `Renovação encerrada: acesso mantido até ${dataPtBr(new Date(existingAccessUntilMs).toISOString())}`,
+        };
+      }
     }
-    if (atualizacao.status === 'past_due' && existingAccessFuture) {
-      return { aplicar: false, reason: 'preserved_paid_period' };
-    }
+    return {
+      aplicar: true,
+      accessUntilCalculadoIso:
+        atualizacao.status === 'canceled' && existingAccessFuture ? agora.toISOString() : undefined,
+    };
   }
 
   const preservarAccessUntilExistente = Boolean(
-    existingActive && existingAccessFuture && atualizacao.status === 'active' &&
-    !atualizacao.duracaoDiasAvulso && (
+    existingActive && existingAccessFuture && !atualizacao.duracaoDiasAvulso && (
       (atualizacao.accessUntilEstimado && existingSubId === atualizacao.gatewaySubscriptionId) ||
       (atualizacao.accessUntilIso && Date.parse(atualizacao.accessUntilIso) < existingAccessUntilMs)
     )
@@ -661,19 +975,34 @@ async function localizarUidPorCampoFirestore(
   return docName ? docName.split('/').pop() : undefined;
 }
 
+export interface OpcoesGravacaoAssinatura {
+  /** Encerra a recorrência na Stripe. Se falhar, nada é gravado e a Stripe reenvia o evento. */
+  cancelarAssinaturaStripe?: (assinaturaId: string) => Promise<void>;
+}
+
+export interface ResultadoGravacaoAssinatura {
+  synced: boolean;
+  uid?: string;
+  reason?: string;
+}
+
 export async function sincronizarAssinaturaFirestoreViaRest(
   atualizacao: AtualizacaoAssinaturaStripe,
-  config: FirestoreRestConfig
-): Promise<{ synced: boolean; uid?: string; reason?: string }> {
+  config: FirestoreRestConfig,
+  opcoes: OpcoesGravacaoAssinatura = {}
+): Promise<ResultadoGravacaoAssinatura> {
   const accessToken = await obterAccessTokenGoogle(config);
-  return gravarAssinatura(atualizacao, config, accessToken);
+  return gravarAssinatura(atualizacao, config, accessToken, opcoes);
 }
+
+const MAX_TENTATIVAS_GRAVACAO = 4;
 
 export async function gravarAssinatura(
   atualizacao: AtualizacaoAssinaturaStripe,
   config: Pick<FirestoreRestConfig, 'projectId' | 'databaseId'>,
-  accessToken: string
-): Promise<{ synced: boolean; uid?: string; reason?: string }> {
+  accessToken: string,
+  opcoes: OpcoesGravacaoAssinatura = {}
+): Promise<ResultadoGravacaoAssinatura> {
   if (!atualizacao.comprovanteId) throw new Error('Evento sem identificação.');
   const baseDocsUrl = `https://firestore.googleapis.com/v1/projects/${encodeURIComponent(
     config.projectId
@@ -700,9 +1029,26 @@ export async function gravarAssinatura(
     return { synced: false, reason: 'uid_not_found' };
   }
 
+  // Dois eventos do mesmo aluno podem chegar juntos: relê e reavalia em vez de sobrescrever.
+  for (let tentativa = 1; ; tentativa++) {
+    const resultado = await tentarGravarAssinatura(atualizacao, uid, config, baseDocsUrl, accessToken, opcoes);
+    if (resultado !== 'conflito') return resultado;
+    if (tentativa >= MAX_TENTATIVAS_GRAVACAO) {
+      throw new Error('Assinatura alterada ao mesmo tempo por outro evento.');
+    }
+  }
+}
+
+async function tentarGravarAssinatura(
+  atualizacao: AtualizacaoAssinaturaStripe,
+  uid: string,
+  config: Pick<FirestoreRestConfig, 'projectId' | 'databaseId'>,
+  baseDocsUrl: string,
+  accessToken: string,
+  opcoes: OpcoesGravacaoAssinatura
+): Promise<ResultadoGravacaoAssinatura | 'conflito'> {
   const docName = `projects/${config.projectId}/databases/${config.databaseId}/documents/subscriptions/${uid}`;
-  const docUrl = `${baseDocsUrl}/subscriptions/${encodeURIComponent(uid)}`;
-  const existingResp = await fetch(docUrl, {
+  const existingResp = await fetch(`${baseDocsUrl}/subscriptions/${encodeURIComponent(uid)}`, {
     headers: { Authorization: `Bearer ${accessToken}` },
   });
 
@@ -714,51 +1060,56 @@ export async function gravarAssinatura(
   }
 
   const exists = existingResp.status !== 404;
-  let existingFields: FirestoreDocFields | undefined;
   let existingUpdateTime: string | undefined;
-  let preservarAccessUntilExistente = false;
-  let preservarLastPaymentAtExistente = false;
-  let accessUntilCalculadoIso: string | undefined;
+  let decisao: DecisaoWebhook = { aplicar: true };
   if (exists) {
     const existingDoc = (await existingResp.json()) as {
       fields?: FirestoreDocFields;
       updateTime?: string;
     };
-    existingFields = existingDoc.fields;
     existingUpdateTime = existingDoc.updateTime;
-    const decisao = avaliarAplicacaoWebhook(atualizacao, existingFields);
+    decisao = avaliarAplicacaoWebhook(atualizacao, existingDoc.fields);
     if (!decisao.aplicar) {
       return { synced: false, uid, reason: decisao.reason };
     }
-    preservarAccessUntilExistente = Boolean(decisao.preservarAccessUntilExistente);
-    preservarLastPaymentAtExistente = Boolean(decisao.preservarLastPaymentAtExistente);
-    accessUntilCalculadoIso = decisao.accessUntilCalculadoIso;
+    if (decisao.cancelarAssinaturaId && opcoes.cancelarAssinaturaStripe) {
+      await opcoes.cancelarAssinaturaStripe(decisao.cancelarAssinaturaId);
+    }
+  } else if (atualizacao.tipo === 'reembolso' || atualizacao.tipo === 'contestacao' || atualizacao.tipo === 'aviso') {
+    return { synced: false, uid, reason: 'subscription_not_found' };
   }
 
   const agoraIso = new Date().toISOString();
-  const fields: Record<string, { stringValue?: string; timestampValue?: string }> = {
-    status: { stringValue: atualizacao.status },
-    gatewayProvider: { stringValue: 'stripe' },
-    notes: { stringValue: atualizacao.notes.slice(0, 300) },
+  const fields: Record<string, { stringValue?: string; timestampValue?: string; booleanValue?: boolean }> = {
+    notes: { stringValue: (decisao.notaFinal || atualizacao.notes).slice(0, 300) },
   };
 
-  if (atualizacao.planId) {
-    fields.planId = { stringValue: atualizacao.planId };
-  }
-  if (atualizacao.gatewayCustomerId) {
-    fields.gatewayCustomerId = { stringValue: atualizacao.gatewayCustomerId };
-  }
-  if (atualizacao.limparGatewaySubscriptionId) {
-    fields.gatewaySubscriptionId = { stringValue: '' };
-  } else if (atualizacao.gatewaySubscriptionId) {
-    fields.gatewaySubscriptionId = { stringValue: atualizacao.gatewaySubscriptionId };
-  }
-  const accessUntilFinalIso = accessUntilCalculadoIso || atualizacao.accessUntilIso;
-  if (accessUntilFinalIso && !preservarAccessUntilExistente) {
-    fields.accessUntil = { timestampValue: accessUntilFinalIso };
-  }
-  if (atualizacao.lastPaymentAtIso && !preservarLastPaymentAtExistente) {
-    fields.lastPaymentAt = { timestampValue: atualizacao.lastPaymentAtIso };
+  if (!decisao.somenteNota) {
+    fields.status = { stringValue: decisao.statusFinal || atualizacao.status };
+    fields.gatewayProvider = { stringValue: 'stripe' };
+    if (atualizacao.planId) {
+      fields.planId = { stringValue: atualizacao.planId };
+    }
+    if (atualizacao.gatewayCustomerId) {
+      fields.gatewayCustomerId = { stringValue: atualizacao.gatewayCustomerId };
+    }
+    if (atualizacao.limparGatewaySubscriptionId || decisao.limparGatewaySubscriptionId) {
+      fields.gatewaySubscriptionId = { stringValue: '' };
+    } else if (atualizacao.gatewaySubscriptionId) {
+      fields.gatewaySubscriptionId = { stringValue: atualizacao.gatewaySubscriptionId };
+    }
+    const accessUntilFinalIso = decisao.accessUntilCalculadoIso || atualizacao.accessUntilIso;
+    if (accessUntilFinalIso && !decisao.preservarAccessUntilExistente) {
+      fields.accessUntil = { timestampValue: accessUntilFinalIso };
+    }
+    if (atualizacao.lastPaymentAtIso && !decisao.preservarLastPaymentAtExistente) {
+      fields.lastPaymentAt = { timestampValue: atualizacao.lastPaymentAtIso };
+    }
+    if (decisao.limparGatewaySubscriptionId || fields.status.stringValue === 'canceled') {
+      fields.cancelAtPeriodEnd = { booleanValue: false };
+    } else if (atualizacao.cancelAtPeriodEnd !== undefined) {
+      fields.cancelAtPeriodEnd = { booleanValue: atualizacao.cancelAtPeriodEnd };
+    }
   }
 
   const updateTransforms: { fieldPath: string; setToServerValue: 'REQUEST_TIME' }[] = [
@@ -784,6 +1135,9 @@ export async function gravarAssinatura(
         ? { exists: true }
         : { exists: false };
 
+  // O pedido do aluno sai da fila quando o dinheiro volta: campo na máscara e sem valor é apagado.
+  const camposApagados = atualizacao.reembolso?.total ? ['refundRequestedAt', 'refundRequestReason'] : [];
+
   const recibo = `stripeReceipts/${atualizacao.comprovanteId}`;
   const commitResp = await fetch(`${baseDocsUrl}:commit`, {
     method: 'POST',
@@ -806,7 +1160,7 @@ export async function gravarAssinatura(
             fields,
           },
           updateMask: {
-            fieldPaths: Object.keys(fields),
+            fieldPaths: [...Object.keys(fields), ...camposApagados],
           },
           updateTransforms,
           currentDocument,
@@ -820,6 +1174,8 @@ export async function gravarAssinatura(
       headers: { Authorization: `Bearer ${accessToken}` },
     });
     if (confirmado.ok) return { synced: false, uid, reason: 'duplicate' };
+    // 400 FAILED_PRECONDITION / 409 ABORTED: o documento mudou depois da leitura.
+    if (commitResp.status === 400 || commitResp.status === 409) return 'conflito';
     throw new Error(`Erro Firestore commit (HTTP ${commitResp.status})`);
   }
 
@@ -842,58 +1198,53 @@ export async function consultarAssinaturaFirestore(
   return doc.fields;
 }
 
+/** Nível de uso da IA. Conta sem documento ainda está em cadastro e conta como teste. */
+export function definirNivelIA(
+  campos: FirestoreDocFields | undefined,
+  agora: Date = new Date()
+): 'paid' | 'trial' | 'sem_acesso' {
+  if (!campos) return 'trial';
+  if (devePreservarAssinaturaManualPermanente(campos)) return 'paid';
+  const { temAcesso, estado } = calcularStatusAcesso(
+    {
+      status: campos.status?.stringValue as StatusAssinatura | undefined,
+      planId: campos.planId?.stringValue as PlanoRegistroId | undefined,
+      trialEndsAt: campos.trialEndsAt?.timestampValue,
+      accessUntil: campos.accessUntil?.timestampValue,
+    },
+    agora
+  );
+  if (!temAcesso) return 'sem_acesso';
+  return estado === 'trialing' ? 'trial' : 'paid';
+}
+
 export async function consultarTierAssinaturaFirestoreViaRest(
   uid: string,
   config: FirestoreRestConfig,
   agora: Date = new Date()
-): Promise<'paid' | 'trial'> {
-  const fields = await consultarAssinaturaFirestore(uid, config);
-  if (!fields) return 'trial';
-
-  if (devePreservarAssinaturaManualPermanente(fields)) {
-    return 'paid';
-  }
-
-  const status = fields.status?.stringValue;
-  const planId = fields.planId?.stringValue;
-  const accessUntilIso = fields.accessUntil?.timestampValue;
-  const accessUntilMs = accessUntilIso ? new Date(accessUntilIso).getTime() : NaN;
-
-  if (
-    status === 'active' &&
-    planId !== 'trial' &&
-    Number.isFinite(accessUntilMs) &&
-    accessUntilMs > agora.getTime()
-  ) {
-    return 'paid';
-  }
-
-  return 'trial';
+): Promise<'paid' | 'trial' | 'sem_acesso'> {
+  return definirNivelIA(await consultarAssinaturaFirestore(uid, config), agora);
 }
 
 export interface EntradaExecucaoAcaoAdminRest {
   auditLogId: string;
   adminEmail: string;
-  acao:
-    | 'EXTEND_DAYS'
-    | 'GRANT_PLAN'
-    | 'GRANT_CUSTOM_DATE'
-    | 'GRANT_PERMANENT'
-    | 'BLOCK_ACCESS'
-    | 'CANCEL_STRIPE'
-    | 'UPDATE_NOTE';
+  acao: AcaoAuditoriaAdmin;
   targetUid: string;
   targetEmail: string;
   dias?: number;
   planId?: PlanoStripeId;
   dataFimIso?: string;
   nota?: string;
-  qtdCanceladasStripe?: number;
+  /** Recorrências que o servidor acabou de encerrar na Stripe. */
+  recorrenciasCanceladas?: number;
   resumo: string;
   detalhes: Record<string, string | number>;
 }
 
 const DATA_PERMANENTE_ISO = '2099-12-31T23:59:59.000Z';
+
+type CamposFirestore = Record<string, { stringValue?: string; timestampValue?: string; booleanValue?: boolean }>;
 
 function paraValorFirestoreRest(valor: string | number): {
   stringValue?: string;
@@ -905,6 +1256,125 @@ function paraValorFirestoreRest(valor: string | number): {
   return { stringValue: String(valor).slice(0, 240) };
 }
 
+/** O que cada ação do admin grava na assinatura. `null` = a ação não se aplica a esta conta. */
+export function montarCamposAcaoAdmin(
+  entrada: EntradaExecucaoAcaoAdminRest,
+  existente: FirestoreDocFields,
+  agora: Date
+): { campos: CamposFirestore; apagar?: string[] } | { recusa: string } {
+  const status = existente.status?.stringValue || '';
+  const plano = existente.planId?.stringValue || 'trial';
+  const fimMs = lerMs(existente.accessUntil);
+  const vigente = Number.isFinite(fimMs) && fimMs > agora.getTime();
+  const comRecorrencia =
+    (status === 'active' || status === 'past_due') && Boolean(existente.gatewaySubscriptionId?.stringValue);
+  const canceladas = entrada.recorrenciasCanceladas || 0;
+  const nota = (texto: string) => ({ stringValue: texto.slice(0, 300) });
+
+  switch (entrada.acao) {
+    case 'EXTEND_DAYS': {
+      const dias = Math.max(1, Math.min(3650, Math.trunc(entrada.dias || 1)));
+      const fim = { timestampValue: new Date((vigente ? fimMs : agora.getTime()) + dias * MS_POR_DIA).toISOString() };
+      if (plano === 'trial') {
+        return { campos: { status: { stringValue: 'trialing' }, accessUntil: fim, trialEndsAt: fim, notes: nota(`Estendido +${dias} dias pelo admin`) } };
+      }
+      const pagamentoPendente = status === 'past_due' && comRecorrencia;
+      return {
+        campos: {
+          status: { stringValue: pagamentoPendente ? 'past_due' : 'active' },
+          accessUntil: fim,
+          // Dias dados a quem já não pagava são cortesia, não receita.
+          ...(status !== 'active' && !pagamentoPendente
+            ? { gatewayProvider: { stringValue: 'manual_admin' }, gatewaySubscriptionId: { stringValue: '' } }
+            : {}),
+          notes: nota(`Estendido +${dias} dias pelo admin`),
+        },
+      };
+    }
+    case 'GRANT_PLAN':
+    case 'GRANT_CUSTOM_DATE': {
+      if (comRecorrencia) return { recusa: 'has_active_recurrence' };
+      const planId = entrada.planId || 'mensal';
+      const pagoVigente = vigente && status === 'active' && plano !== 'trial';
+      const fimPlano = agora.getTime() + DURACAO_DIAS_PLANO[planId] * MS_POR_DIA;
+      return {
+        campos: {
+          status: { stringValue: 'active' },
+          planId: { stringValue: planId },
+          gatewayProvider: { stringValue: 'manual_admin' },
+          gatewaySubscriptionId: { stringValue: '' },
+          cancelAtPeriodEnd: { booleanValue: false },
+          accessUntil: {
+            timestampValue:
+              entrada.acao === 'GRANT_CUSTOM_DATE'
+                ? entrada.dataFimIso || agora.toISOString()
+                // Liberar um plano nunca encurta o prazo que o aluno já tem.
+                : new Date(pagoVigente ? Math.max(fimPlano, fimMs) : fimPlano).toISOString(),
+          },
+          notes: nota(entrada.acao === 'GRANT_PLAN' ? `Liberado manualmente (${planId})` : entrada.nota || `Cortesia ${planId}`),
+        },
+      };
+    }
+    case 'GRANT_PERMANENT':
+      return {
+        campos: {
+          status: { stringValue: 'active' },
+          planId: { stringValue: 'vitalicio' },
+          gatewayProvider: { stringValue: 'manual_admin' },
+          gatewaySubscriptionId: { stringValue: '' },
+          cancelAtPeriodEnd: { booleanValue: false },
+          accessUntil: { timestampValue: DATA_PERMANENTE_ISO },
+          notes: nota(
+            canceladas > 0
+              ? 'Acesso permanente (cortesia; recorrência no cartão cancelada)'
+              : 'Acesso permanente (cortesia; sem recorrência ativa)'
+          ),
+        },
+      };
+    case 'BLOCK_ACCESS':
+      return {
+        campos: {
+          status: { stringValue: 'expired' },
+          gatewaySubscriptionId: { stringValue: '' },
+          cancelAtPeriodEnd: { booleanValue: false },
+          accessUntil: { timestampValue: new Date(agora.getTime() - 1000).toISOString() },
+          notes: nota(
+            canceladas > 0
+              ? 'Acesso bloqueado pelo admin e recorrência no cartão cancelada'
+              : 'Acesso bloqueado pelo admin'
+          ),
+        },
+      };
+    case 'CANCEL_STRIPE': {
+      // Em atraso não há período pago a preservar: a folga acaba junto com a recorrência.
+      const encerrar = status === 'past_due';
+      return {
+        campos: {
+          gatewaySubscriptionId: { stringValue: '' },
+          cancelAtPeriodEnd: { booleanValue: false },
+          ...(encerrar
+            ? { status: { stringValue: 'canceled' }, accessUntil: { timestampValue: agora.toISOString() } }
+            : {}),
+          notes: nota(
+            canceladas === 0
+              ? 'Verificação na Stripe: nenhuma recorrência ativa'
+              : encerrar || !vigente
+                ? 'Recorrência cancelada pelo admin'
+                : `Recorrência cancelada pelo admin: acesso mantido até ${dataPtBr(new Date(fimMs).toISOString())}`
+          ),
+        },
+      };
+    }
+    case 'CLOSE_REFUND_REQUEST':
+      return {
+        campos: { notes: nota('Pedido de reembolso encerrado pelo admin') },
+        apagar: ['refundRequestedAt', 'refundRequestReason'],
+      };
+    default:
+      return { campos: {} };
+  }
+}
+
 export async function executarAcaoAdminFirestoreViaRest(
   entrada: EntradaExecucaoAcaoAdminRest,
   config: FirestoreRestConfig,
@@ -914,148 +1384,109 @@ export async function executarAcaoAdminFirestoreViaRest(
     return { applied: false, reason: 'invalid_id' };
   }
   const accessToken = await obterAccessTokenGoogle(config);
+  const raiz = `projects/${config.projectId}/databases/${config.databaseId}/documents`;
   const baseDocsUrl = `https://firestore.googleapis.com/v1/projects/${encodeURIComponent(
     config.projectId
   )}/databases/${encodeURIComponent(config.databaseId)}/documents`;
-
-  const subDocName = `projects/${config.projectId}/databases/${config.databaseId}/documents/subscriptions/${entrada.targetUid}`;
-  const subDocUrl = `${baseDocsUrl}/subscriptions/${encodeURIComponent(entrada.targetUid)}`;
-  const existingResp = await fetch(subDocUrl, {
-    headers: { Authorization: `Bearer ${accessToken}` },
-  });
-
-  if (existingResp.status === 404) {
-    return { applied: false, reason: 'subscription_not_found' };
-  }
-  if (!existingResp.ok) {
-    throw new Error(`Erro ao ler assinatura no Firestore (HTTP ${existingResp.status})`);
-  }
-
-  const existingDoc = (await existingResp.json()) as {
-    fields?: FirestoreDocFields;
-    updateTime?: string;
-  };
-  const existingFields = existingDoc.fields || {};
-  const planoAtual = existingFields.planId?.stringValue || 'trial';
-  const accessUntilAtualIso = existingFields.accessUntil?.timestampValue;
-  const accessUntilAtualMs = accessUntilAtualIso ? new Date(accessUntilAtualIso).getTime() : NaN;
-
-  const subFields: Record<string, { stringValue?: string; timestampValue?: string }> = {};
-
-  if (entrada.acao === 'EXTEND_DAYS') {
-    const dias = Math.max(1, Math.min(3650, Math.trunc(entrada.dias || 1)));
-    const baseMs =
-      Number.isFinite(accessUntilAtualMs) && accessUntilAtualMs > agora.getTime()
-        ? accessUntilAtualMs
-        : agora.getTime();
-    const novoAteIso = new Date(baseMs + dias * 24 * 60 * 60 * 1000).toISOString();
-    subFields.status = { stringValue: planoAtual === 'trial' ? 'trialing' : 'active' };
-    subFields.accessUntil = { timestampValue: novoAteIso };
-    if (planoAtual === 'trial') {
-      subFields.trialEndsAt = { timestampValue: novoAteIso };
-    }
-    subFields.notes = { stringValue: `Estendido +${dias} dias pelo admin`.slice(0, 300) };
-  } else if (entrada.acao === 'GRANT_PLAN') {
-    const planId = entrada.planId || 'mensal';
-    const duracao = DURACAO_DIAS_PLANO[planId];
-    const novoAteIso = new Date(agora.getTime() + duracao * 24 * 60 * 60 * 1000).toISOString();
-    subFields.status = { stringValue: 'active' };
-    subFields.planId = { stringValue: planId };
-    subFields.gatewayProvider = { stringValue: 'manual_admin' };
-    subFields.accessUntil = { timestampValue: novoAteIso };
-    subFields.lastPaymentAt = { timestampValue: agora.toISOString() };
-    subFields.notes = { stringValue: `Liberado manualmente (${planId})`.slice(0, 300) };
-  } else if (entrada.acao === 'GRANT_CUSTOM_DATE') {
-    const planId = entrada.planId || 'mensal';
-    const dataFimIso = entrada.dataFimIso || agora.toISOString();
-    subFields.status = { stringValue: 'active' };
-    subFields.planId = { stringValue: planId };
-    subFields.gatewayProvider = { stringValue: 'manual_admin' };
-    subFields.accessUntil = { timestampValue: dataFimIso };
-    subFields.lastPaymentAt = { timestampValue: agora.toISOString() };
-    subFields.notes = {
-      stringValue: (entrada.nota || `Cortesia ${planId}`).slice(0, 300),
-    };
-  } else if (entrada.acao === 'GRANT_PERMANENT') {
-    const qtd = entrada.qtdCanceladasStripe || 0;
-    subFields.status = { stringValue: 'active' };
-    subFields.planId = { stringValue: 'vitalicio' };
-    subFields.gatewayProvider = { stringValue: 'manual_admin' };
-    subFields.gatewaySubscriptionId = { stringValue: '' };
-    subFields.accessUntil = { timestampValue: DATA_PERMANENTE_ISO };
-    subFields.notes = {
-      stringValue: (qtd > 0
-        ? 'Acesso permanente (cortesia admin — recorrência Stripe cancelada)'
-        : 'Acesso permanente (cortesia admin — sem recorrência ativa)'
-      ).slice(0, 300),
-    };
-  } else if (entrada.acao === 'BLOCK_ACCESS') {
-    subFields.status = { stringValue: 'expired' };
-    subFields.accessUntil = { timestampValue: new Date(agora.getTime() - 1000).toISOString() };
-    subFields.notes = { stringValue: 'Acesso bloqueado manualmente pelo admin' };
-  } else if (entrada.acao === 'CANCEL_STRIPE') {
-    const qtd = entrada.qtdCanceladasStripe || 0;
-    subFields.gatewaySubscriptionId = { stringValue: '' };
-    subFields.notes = {
-      stringValue: (qtd > 0
-        ? `Recorrência Stripe cancelada (${qtd}) mantendo prazo atual`
-        : 'Verificação Stripe sem recorrência ativa'
-      ).slice(0, 300),
-    };
-  } else {
-    subFields.notes = { stringValue: (entrada.nota || '').slice(0, 300) };
-  }
+  const cabecalhos = { Authorization: `Bearer ${accessToken}`, 'Content-Type': 'application/json' };
 
   const detalhesFields: Record<string, { stringValue?: string; integerValue?: string }> = {};
   for (const [chave, val] of Object.entries(entrada.detalhes).slice(0, 10)) {
     detalhesFields[chave] = paraValorFirestoreRest(val);
   }
-
-  const auditDocName = `projects/${config.projectId}/databases/${config.databaseId}/documents/admin_audit_logs/${entrada.auditLogId}`;
-  const commitResp = await fetch(`${baseDocsUrl}:commit`, {
-    method: 'POST',
-    headers: {
-      Authorization: `Bearer ${accessToken}`,
-      'Content-Type': 'application/json',
+  const auditoria = {
+    update: {
+      name: `${raiz}/admin_audit_logs/${entrada.auditLogId}`,
+      fields: {
+        acao: { stringValue: entrada.acao },
+        adminEmail: { stringValue: entrada.adminEmail.toLowerCase() },
+        targetUid: { stringValue: entrada.targetUid },
+        targetEmail: { stringValue: entrada.targetEmail.toLowerCase() },
+        resumo: { stringValue: entrada.resumo.slice(0, 240) },
+        origem: { stringValue: 'server_firestore' },
+        detalhes: { mapValue: { fields: detalhesFields } },
+      },
     },
-    body: JSON.stringify({
-      writes: [
-        {
-          update: {
-            name: subDocName,
-            fields: subFields,
-          },
-          updateMask: {
-            fieldPaths: Object.keys(subFields),
-          },
-          updateTransforms: [{ fieldPath: 'updatedAt', setToServerValue: 'REQUEST_TIME' }],
-          currentDocument: existingDoc.updateTime
-            ? { updateTime: existingDoc.updateTime }
-            : { exists: true },
-        },
-        {
-          update: {
-            name: auditDocName,
-            fields: {
-              acao: { stringValue: entrada.acao },
-              adminEmail: { stringValue: entrada.adminEmail.toLowerCase() },
-              targetUid: { stringValue: entrada.targetUid },
-              targetEmail: { stringValue: entrada.targetEmail.toLowerCase() },
-              resumo: { stringValue: entrada.resumo.slice(0, 240) },
-              origem: { stringValue: 'server_firestore' },
-              detalhes: { mapValue: { fields: detalhesFields } },
-            },
-          },
-          updateTransforms: [{ fieldPath: 'createdAt', setToServerValue: 'REQUEST_TIME' }],
-          currentDocument: { exists: false },
-        },
-      ],
-    }),
-  });
+    updateTransforms: [{ fieldPath: 'createdAt', setToServerValue: 'REQUEST_TIME' }],
+    currentDocument: { exists: false },
+  };
+  const gravar = (writes: unknown[]) =>
+    fetch(`${baseDocsUrl}:commit`, { method: 'POST', headers: cabecalhos, body: JSON.stringify({ writes }) });
 
-  if (!commitResp.ok) {
-    throw new Error(`Erro Firestore commit admin (HTTP ${commitResp.status})`);
+  // Reembolso já aconteceu na Stripe e a nota fica fora da assinatura: só registra.
+  if (entrada.acao === 'REFUND' || entrada.acao === 'UPDATE_NOTE') {
+    const writes: unknown[] = [auditoria];
+    if (entrada.acao === 'UPDATE_NOTE') {
+      writes.push({
+        update: {
+          name: `${raiz}/adminNotes/${entrada.targetUid}`,
+          fields: { uid: { stringValue: entrada.targetUid }, nota: { stringValue: (entrada.nota || '').slice(0, 300) } },
+        },
+        updateTransforms: [{ fieldPath: 'updatedAt', setToServerValue: 'REQUEST_TIME' }],
+      });
+    }
+    const resp = await gravar(writes);
+    if (!resp.ok) throw new Error(`Erro Firestore commit admin (HTTP ${resp.status})`);
+    return { applied: true };
   }
 
-  return { applied: true };
+  // Cancelar na Stripe dispara um webhook que pode gravar no meio do caminho: relê e tenta de novo.
+  for (let tentativa = 1; ; tentativa++) {
+    const existingResp = await fetch(`${baseDocsUrl}/subscriptions/${encodeURIComponent(entrada.targetUid)}`, {
+      headers: { Authorization: `Bearer ${accessToken}` },
+    });
+    if (existingResp.status === 404) return { applied: false, reason: 'subscription_not_found' };
+    if (!existingResp.ok) {
+      throw new Error(`Erro ao ler assinatura no Firestore (HTTP ${existingResp.status})`);
+    }
+    const existingDoc = (await existingResp.json()) as { fields?: FirestoreDocFields; updateTime?: string };
+    const montagem = montarCamposAcaoAdmin(entrada, existingDoc.fields || {}, agora);
+    if ('recusa' in montagem) return { applied: false, reason: montagem.recusa };
+
+    const commitResp = await gravar([
+      {
+        update: { name: `${raiz}/subscriptions/${entrada.targetUid}`, fields: montagem.campos },
+        updateMask: { fieldPaths: [...Object.keys(montagem.campos), ...(montagem.apagar || [])] },
+        updateTransforms: [{ fieldPath: 'updatedAt', setToServerValue: 'REQUEST_TIME' }],
+        currentDocument: existingDoc.updateTime ? { updateTime: existingDoc.updateTime } : { exists: true },
+      },
+      auditoria,
+    ]);
+    if (commitResp.ok) return { applied: true };
+    const conflito = commitResp.status === 400 || commitResp.status === 409;
+    if (!conflito || tentativa >= MAX_TENTATIVAS_GRAVACAO) {
+      throw new Error(`Erro Firestore commit admin (HTTP ${commitResp.status})`);
+    }
+  }
+}
+
+/** Pedido de reembolso feito pelo aluno (texto) ou retirado por ele (null). */
+export async function registrarPedidoReembolso(
+  uid: string,
+  motivo: string | null,
+  config: FirestoreRestConfig
+): Promise<void> {
+  if (!extrairUidValido(uid)) throw new Error('Conta inválida.');
+  const accessToken = await obterAccessTokenGoogle(config);
+  const url = new URL(
+    `https://firestore.googleapis.com/v1/projects/${encodeURIComponent(config.projectId)}/databases/${encodeURIComponent(
+      config.databaseId
+    )}/documents/subscriptions/${encodeURIComponent(uid)}`
+  );
+  url.searchParams.append('updateMask.fieldPaths', 'refundRequestedAt');
+  url.searchParams.append('updateMask.fieldPaths', 'refundRequestReason');
+  url.searchParams.set('currentDocument.exists', 'true');
+  const fields =
+    motivo === null
+      ? {}
+      : {
+          refundRequestedAt: { timestampValue: new Date().toISOString() },
+          refundRequestReason: { stringValue: motivo.slice(0, 300) },
+        };
+  const resp = await fetch(url, {
+    method: 'PATCH',
+    headers: { Authorization: `Bearer ${accessToken}`, 'Content-Type': 'application/json' },
+    body: JSON.stringify({ fields }),
+  });
+  if (!resp.ok) throw new Error(`Erro ao registrar pedido de reembolso (HTTP ${resp.status})`);
 }

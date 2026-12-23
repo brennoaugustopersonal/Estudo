@@ -411,7 +411,7 @@ export const TEORIA_APROFUNDAMENTO_DH_PCMA: Record<string, ConteudoAprofundadoTo
       {
         titulo: '1. Lei Estadual nº 6.107/1994 (Estatuto do Maranhão) — Posse, Exercício e Estágio',
         conteudo:
-          'A Lei Estadual nº 6.107/1994 é o Estatuto dos Servidores Públicos Civis do Estado do Maranhão (cobrada na PCMA e concursos estaduais maranhenses!). ATENÇÃO MÁXIMA À DIFERENÇA DE PRAZOS EM RELAÇÃO À UNIÃO E IMPERATRIZ: Na Lei 6.107/94 (Maranhão): (1) Prazo para POSSE = 30 DIAS a contar da publicação do ato de provimento no Diário Oficial (prorrogável por mais 30 dias a requerimento); (2) Prazo para ENTRAR EM EXERCÍCIO = 30 DIAS contados da data da posse! (Atenção: na União 8.112 e em Imperatriz 1.593 são 15 dias — no Estado do Maranhão 6.107/94 são 30 dias para posse e 30 dias para exercício!).',
+          'A Lei Estadual nº 6.107/1994 é o Estatuto dos Servidores Públicos Civis do Estado do Maranhão (cobrada na PCMA e concursos estaduais maranhenses!). ATENÇÃO MÁXIMA À DIFERENÇA DE PRAZOS EM RELAÇÃO À UNIÃO E IMPERATRIZ: Na Lei 6.107/94 (Maranhão): (1) Prazo para POSSE = 30 DIAS a contar da publicação do ato de provimento no Diário Oficial (prorrogável por mais 30 dias a requerimento); (2) Prazo para ENTRAR EM EXERCÍCIO = 30 DIAS contados da data da posse! (Atenção: na União, Lei 8.112, são 15 dias, e em Imperatriz, Lei 1.593/2015, são 5 dias úteis — no Estado do Maranhão 6.107/94 são 30 dias para posse e 30 dias para exercício!).',
         pontosChave: [
           'Efeito da perda de prazo na Lei 6.107/94: não tomou posse no prazo -> ato de provimento tornado SEM EFEITO; tomou posse e não entrou em exercício -> EXONERAÇÃO de ofício!',
           'Estabilidade constitucional após reforma da EC 19/98: 3 anos (36 meses) de efetivo exercício e avaliação especial de desempenho (ainda que o texto antigo estadual de 1994 mencionasse 2 anos — prevalece o Art. 41 da CF/88!).',
@@ -433,9 +433,9 @@ export const TEORIA_APROFUNDAMENTO_DH_PCMA: Record<string, ConteudoAprofundadoTo
         'Candidato aprovado simultaneamente para Investigador da PCMA (Estado/MA) e Guarda Municipal de Imperatriz (Município) toma posse nos dois em diferentes datas e conta 25 dias após a posse para iniciar o exercício.',
       analisePassoAPasso: [
         '1º — Na PCMA (Lei Estadual 6.107/94): o prazo de exercício é de 30 DIAS da posse — logo, no 25º dia ainda está dentro do prazo legal estadual!',
-        '2º — Em Imperatriz (Lei Municipal 1.593/15): o prazo de exercício é de apenas 15 DIAS da posse — logo, no 25º dia já perdeu o prazo e será exonerado de ofício!',
+        '2º — Em Imperatriz (Lei Municipal 1.593/15): o prazo de exercício é de apenas 5 DIAS ÚTEIS da posse (art. 14). No 25º dia, já perdeu o prazo e fica sujeito à exoneração!',
       ],
-      conclusaoBanca: 'Estado do Maranhão (6.107/94) = 30d posse / 30d exercício; Imperatriz (1.593/15) e União (8.112/90) = 30d posse / 15d exercício.',
+      conclusaoBanca: 'Estado do Maranhão (6.107/94) = 30d posse / 30d exercício; União (8.112/90) = 30d posse / 15d exercício; Imperatriz (1.593/15) = 30d posse / 5 dias úteis para o exercício.',
     },
     jurisprudenciaVinculada: [
       'STF Súmula Vinculante 43: Inconstitucionalidade de ascensão funcional e transferência entre carreiras distintas sem concurso.',

@@ -6,11 +6,12 @@ import { calcularEstatisticasEditalVerticalizado, resolverLinksTopicoEdital } fr
 import { topicosDaAula } from './indiceTeoria';
 import { idAulaLida, nivelPorDesempenho, progressoDoEdital, type NivelTopico } from './progressoEdital';
 import { contarTopicosCumulativosEdital } from './readiness';
-import { CONFIG_CRONOGRAMA_PADRAO, gerarCronogramaSemanalAdaptativo } from './cronogramaEngine';
+import { CONFIG_CRONOGRAMA_PADRAO } from '../config/cronograma';
+import { gerarCronogramaSemanalAdaptativo } from './cronogramaEngine';
 
 const pcma = CONCURSOS_DATA.find((c) => c.id === 'pcma-investigador')!;
 
-test('estudar no app avança o edital das 151 carreiras até 100%', () => {
+test('estudar no app avança o edital das 231 carreiras até 100%', () => {
   for (const concurso of CONCURSOS_DATA) {
     const estudo: Record<string, NivelTopico> = {};
     const topicos = concurso.disciplinas.flatMap((d) => d.topicos.map((t) => ({ d, t })));

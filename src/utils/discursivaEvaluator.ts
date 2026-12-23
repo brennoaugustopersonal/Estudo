@@ -69,6 +69,7 @@ const STOPWORDS_PT = new Set([
   'crime', 'crimes', 'texto', 'resposta', 'esperado', 'padrao', 'quesito',
   'demonstrar', 'identificar', 'explicar', 'citar', 'apontar', 'definir',
   'diferenciar', 'aplicar', 'indicar', 'estruturada', 'redacao', 'clareza',
+  'depois', 'durante', 'desde', 'sempre', 'pontos', 'argumentos',
 ]);
 
 function normalizar(texto: string): string {
@@ -266,13 +267,16 @@ export function avaliarDiscursivaOffline(
   const pesoTotalMaximo = caso.criteriosAvaliacao.reduce((acc, c) => acc + c.pesoMaximo, 0);
   const espelho = chaveTermo(' ' + palavras(caso.padraoRespostaOficial).join(' ') + ' ');
   const termosTema = extrairTermosTecnicos(caso.padraoRespostaOficial);
+  const conceitosDoTema = extrairTermosTecnicos(
+    `${caso.titulo.replace(/^Redação[^:]*:/, '')} ${caso.padraoRespostaOficial.replace(/^[^:\n]{0,30}:/, '')}`
+  );
   const temIndicioTematico = termosTema.filter(t => verificarTermoPresente(textoNorm, t)).length >= 2;
   if (!insuficiente && !temIndicioTematico) {
     alertasLinguisticos.push('Pouca correspondência com o espelho. Retome um fato do enunciado e justifique a solução proposta.');
   }
   const diagnosticoCriterios: DiagnosticoCriterioOffline[] = caso.criteriosAvaliacao.map(
     (crit, idx) => {
-      const formal = /estrutura|coesao|clareza|gramat|^norma\b|dominio da norma|linguagem|vernacula/.test(
+      const formal = /estrutura|coesao|progressao|clareza|gramat|^norma\b|dominio da norma|linguagem|vernacula/.test(
         normalizar(crit.criterio)
       );
       let encontrados: string[];
@@ -289,7 +293,10 @@ export function avaliarDiscursivaOffline(
         faltantes = sinais.filter(s => !s.presente).map(s => s.nome);
         ratio = temIndicioTematico ? encontrados.length / sinais.length : 0;
       } else {
-        const termos = extrairTermosTecnicos(crit.criterio + ' ' + crit.descricao);
+        let termos = extrairTermosTecnicos(crit.criterio + ' ' + crit.descricao);
+        // Quesito de redação ("tema e tese", "recorte") descreve a qualidade do texto, e não o
+        // conteúdo: nenhum aluno escreveria aquelas palavras. Valem os conceitos do próprio tema.
+        if (termos.filter((t) => verificarTermoPresente(espelho, t)).length < 2) termos = conceitosDoTema;
         encontrados = termos.filter(t => verificarTermoPresente(textoNorm, t));
         faltantes = termos.filter(t => !encontrados.includes(t));
         // Dê mais peso aos conceitos que a própria resposta de referência usa.

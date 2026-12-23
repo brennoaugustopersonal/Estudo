@@ -1,21 +1,24 @@
 /**
- * Leis com texto integral. O texto vem da legislação consolidada da Câmara dos
- * Deputados e é gerado por `npm run gerar:leis`; aqui ficam só os nomes e o endereço.
+ * Leis com texto integral, tirado da legislação consolidada da Câmara dos Deputados ou
+ * do Planalto por `npm run gerar:leis`; aqui ficam só os nomes e o endereço.
  */
 export interface LeiCatalogo {
   id: string;
   sigla: string;
   nome: string;
   norma: string;
-  /** Caminho em https://www2.camara.leg.br/legin/fed/ */
+  /** Caminho em https://www2.camara.leg.br/legin/fed/ ou endereço completo no Planalto. */
   fonte: string;
 }
+
+const PLANALTO = 'https://www.planalto.gov.br/ccivil_03/';
 
 export const CATALOGO_LEIS: LeiCatalogo[] = [
   { id: 'cf', sigla: 'CF', nome: 'Constituição Federal', norma: 'CF/1988', fonte: 'consti/1988/constituicao-1988-5-outubro-1988-322142-normaatualizada-pl.html' },
   { id: 'cp', sigla: 'CP', nome: 'Código Penal', norma: 'Decreto-Lei nº 2.848/1940', fonte: 'declei/1940-1949/decreto-lei-2848-7-dezembro-1940-412868-normaatualizada-pe.html' },
   { id: 'cpp', sigla: 'CPP', nome: 'Código de Processo Penal', norma: 'Decreto-Lei nº 3.689/1941', fonte: 'declei/1940-1949/decreto-lei-3689-3-outubro-1941-322206-normaatualizada-pe.html' },
   { id: 'lep', sigla: 'LEP', nome: 'Lei de Execução Penal', norma: 'Lei nº 7.210/1984', fonte: 'lei/1980-1987/lei-7210-11-julho-1984-356938-normaatualizada-pl.html' },
+  { id: 'presidios-federais', sigla: 'Presídios Federais', nome: 'Presídios Federais de Segurança Máxima', norma: 'Lei nº 11.671/2008', fonte: 'lei/2008/lei-11671-8-maio-2008-575046-normaatualizada-pl.html' },
   { id: 'ctb', sigla: 'CTB', nome: 'Código de Trânsito Brasileiro', norma: 'Lei nº 9.503/1997', fonte: 'lei/1997/lei-9503-23-setembro-1997-372348-normaatualizada-pl.html' },
   { id: 'drogas', sigla: 'Drogas', nome: 'Lei de Drogas', norma: 'Lei nº 11.343/2006', fonte: 'lei/2006/lei-11343-23-agosto-2006-545399-normaatualizada-pl.html' },
   { id: 'desarmamento', sigla: 'Armas', nome: 'Estatuto do Desarmamento', norma: 'Lei nº 10.826/2003', fonte: 'lei/2003/lei-10826-22-dezembro-2003-490580-normaatualizada-pl.html' },
@@ -61,6 +64,76 @@ export const CATALOGO_LEIS: LeiCatalogo[] = [
   { id: 'snuc', sigla: 'SNUC', nome: 'Lei das Unidades de Conservação', norma: 'Lei nº 9.985/2000', fonte: 'lei/2000/lei-9985-18-julho-2000-359708-normaatualizada-pl.html' },
   { id: 'codigo-eleitoral', sigla: 'Eleitoral', nome: 'Código Eleitoral', norma: 'Lei nº 4.737/1965', fonte: 'lei/1960-1969/lei-4737-15-julho-1965-356297-normaatualizada-pl.html' },
   { id: 'inelegibilidade', sigla: 'LC 64', nome: 'Lei das Inelegibilidades', norma: 'Lei Complementar nº 64/1990', fonte: 'leicom/1990/leicomplementar-64-18-maio-1990-363991-normaatualizada-pl.html' },
+  { id: 'ldb', sigla: 'LDB', nome: 'Lei de Diretrizes e Bases da Educação', norma: 'Lei nº 9.394/1996', fonte: `${PLANALTO}leis/l9394compilado.htm` },
+  { id: 'psicologia-escola', sigla: '13.935', nome: 'Psicologia e Serviço Social na Educação Básica', norma: 'Lei nº 13.935/2019', fonte: `${PLANALTO}_ato2019-2022/2019/lei/l13935.htm` },
+  { id: 'violencia-escolar', sigla: '14.811', nome: 'Proteção contra a Violência Escolar', norma: 'Lei nº 14.811/2024', fonte: `${PLANALTO}_ato2023-2026/2024/lei/l14811.htm` },
+  { id: 'servico-social', sigla: '8.662', nome: 'Lei da Profissão de Assistente Social', norma: 'Lei nº 8.662/1993', fonte: `${PLANALTO}leis/l8662.htm` },
+  { id: 'direito-financeiro', sigla: '4.320', nome: 'Normas Gerais de Direito Financeiro', norma: 'Lei nº 4.320/1964', fonte: `${PLANALTO}leis/l4320.htm` },
+  { id: 'regimes-proprios', sigla: '9.717', nome: 'Normas Gerais dos Regimes Próprios de Previdência', norma: 'Lei nº 9.717/1998', fonte: `${PLANALTO}leis/l9717.htm` },
+  { id: 'calculo-aposentadorias', sigla: '10.887', nome: 'Cálculo de Proventos do Servidor', norma: 'Lei nº 10.887/2004', fonte: `${PLANALTO}_ato2004-2006/2004/lei/l10.887.htm` },
+  { id: 'usuario-servico-publico', sigla: '13.460', nome: 'Código de Defesa do Usuário do Serviço Público', norma: 'Lei nº 13.460/2017', fonte: `${PLANALTO}_ato2015-2018/2017/lei/l13460.htm` },
+  { id: 'anticorrupcao', sigla: '12.846', nome: 'Lei Anticorrupção', norma: 'Lei nº 12.846/2013', fonte: `${PLANALTO}_ato2011-2014/2013/lei/l12846.htm` },
+  { id: 'estatais', sigla: '13.303', nome: 'Lei das Estatais', norma: 'Lei nº 13.303/2016', fonte: `${PLANALTO}_ato2015-2018/2016/lei/l13303.htm` },
+  { id: 'sistemas-financeiros', sigla: '10.180', nome: 'Sistemas de Planejamento, Finanças e Controle', norma: 'Lei nº 10.180/2001', fonte: `${PLANALTO}leis/leis_2001/l10180.htm` },
+  { id: 'sinase', sigla: '12.594', nome: 'Sistema Nacional de Atendimento Socioeducativo', norma: 'Lei nº 12.594/2012', fonte: `${PLANALTO}_ato2011-2014/2012/lei/l12594.htm` },
+  { id: 'prevencao-tortura', sigla: '12.847', nome: 'Sistema de Prevenção e Combate à Tortura', norma: 'Lei nº 12.847/2013', fonte: `${PLANALTO}_ato2011-2014/2013/lei/l12847.htm` },
+  { id: 'politica-meio-ambiente', sigla: '6.938', nome: 'Política Nacional do Meio Ambiente', norma: 'Lei nº 6.938/1981', fonte: `${PLANALTO}leis/l6938.htm` },
+  { id: 'recursos-hidricos', sigla: '9.433', nome: 'Política Nacional de Recursos Hídricos', norma: 'Lei nº 9.433/1997', fonte: `${PLANALTO}leis/l9433.htm` },
+  { id: 'residuos-solidos', sigla: '12.305', nome: 'Política Nacional de Resíduos Sólidos', norma: 'Lei nº 12.305/2010', fonte: `${PLANALTO}_ato2007-2010/2010/lei/l12305.htm` },
+  { id: 'licenciamento-ambiental', sigla: '15.190', nome: 'Lei Geral do Licenciamento Ambiental', norma: 'Lei nº 15.190/2025', fonte: `${PLANALTO}_ato2023-2026/2025/lei/L15190.htm` },
+  { id: 'barragens', sigla: '12.334', nome: 'Política Nacional de Segurança de Barragens', norma: 'Lei nº 12.334/2010', fonte: `${PLANALTO}_ato2007-2010/2010/lei/l12334.htm` },
+  { id: 'saneamento', sigla: '11.445', nome: 'Diretrizes Nacionais do Saneamento Básico', norma: 'Lei nº 11.445/2007', fonte: `${PLANALTO}_ato2007-2010/2007/lei/l11445.htm` },
+  { id: 'mudanca-clima', sigla: '12.187', nome: 'Política Nacional sobre Mudança do Clima', norma: 'Lei nº 12.187/2009', fonte: `${PLANALTO}_ato2007-2010/2009/lei/l12187.htm` },
+  { id: 'gerenciamento-costeiro', sigla: '7.661', nome: 'Plano Nacional de Gerenciamento Costeiro', norma: 'Lei nº 7.661/1988', fonte: `${PLANALTO}leis/l7661.htm` },
+  { id: 'pesca', sigla: '11.959', nome: 'Política Nacional da Aquicultura e da Pesca', norma: 'Lei nº 11.959/2009', fonte: `${PLANALTO}_ato2007-2010/2009/lei/l11959.htm` },
+  { id: 'defesa-civil', sigla: '12.608', nome: 'Política Nacional de Proteção e Defesa Civil', norma: 'Lei nº 12.608/2012', fonte: `${PLANALTO}_ato2011-2014/2012/lei/l12608.htm` },
+  { id: 'politica-agricola', sigla: '8.171', nome: 'Política Agrícola', norma: 'Lei nº 8.171/1991', fonte: `${PLANALTO}leis/l8171.htm` },
+  { id: 'agricultura-familiar', sigla: '11.326', nome: 'Política Nacional da Agricultura Familiar', norma: 'Lei nº 11.326/2006', fonte: `${PLANALTO}_ato2004-2006/2006/lei/l11326.htm` },
+  { id: 'agrotoxicos', sigla: '14.785', nome: 'Lei dos Agrotóxicos', norma: 'Lei nº 14.785/2023', fonte: `${PLANALTO}_ato2023-2026/2023/lei/L14785.htm` },
+  { id: 'bioinsumos', sigla: '15.070', nome: 'Lei dos Bioinsumos', norma: 'Lei nº 15.070/2024', fonte: `${PLANALTO}_ato2023-2026/2024/lei/L15070.htm` },
+  { id: 'sementes', sigla: '10.711', nome: 'Sistema Nacional de Sementes e Mudas', norma: 'Lei nº 10.711/2003', fonte: `${PLANALTO}leis/2003/l10.711.htm` },
+  { id: 'autocontrole-agropecuario', sigla: '14.515', nome: 'Autocontrole na Defesa Agropecuária', norma: 'Lei nº 14.515/2022', fonte: `${PLANALTO}_ato2019-2022/2022/lei/L14515.htm` },
+  { id: 'atividades-farmaceuticas', sigla: '13.021', nome: 'Exercício e Fiscalização das Atividades Farmacêuticas', norma: 'Lei nº 13.021/2014', fonte: `${PLANALTO}_ato2011-2014/2014/lei/l13021.htm` },
+  { id: 'comercio-medicamentos', sigla: '5.991', nome: 'Controle Sanitário do Comércio de Medicamentos', norma: 'Lei nº 5.991/1973', fonte: `${PLANALTO}leis/l5991.htm` },
+  { id: 'saude-mental', sigla: '10.216', nome: 'Direitos das Pessoas com Transtorno Mental', norma: 'Lei nº 10.216/2001', fonte: `${PLANALTO}leis/leis_2001/l10216.htm` },
+  { id: 'prevencao-suicidio', sigla: '13.819', nome: 'Política de Prevenção da Automutilação e do Suicídio', norma: 'Lei nº 13.819/2019', fonte: `${PLANALTO}_ato2019-2022/2019/lei/l13819.htm` },
+  { id: 'seguranca-alimentar', sigla: '11.346', nome: 'Sistema Nacional de Segurança Alimentar', norma: 'Lei nº 11.346/2006', fonte: `${PLANALTO}_ato2004-2006/2006/lei/l11346.htm` },
+  { id: 'assistencia-social', sigla: '8.742', nome: 'Lei Orgânica da Assistência Social', norma: 'Lei nº 8.742/1993', fonte: `${PLANALTO}leis/l8742.htm` },
+  { id: 'esporte', sigla: '14.597', nome: 'Lei Geral do Esporte', norma: 'Lei nº 14.597/2023', fonte: `${PLANALTO}_ato2023-2026/2023/lei/L14597.htm` },
+  { id: 'previdencia', sigla: '8.213', nome: 'Benefícios da Previdência Social', norma: 'Lei nº 8.213/1991', fonte: `${PLANALTO}leis/l8213cons.htm` },
+  { id: 'clt', sigla: 'CLT', nome: 'Consolidação das Leis do Trabalho', norma: 'Decreto-Lei nº 5.452/1943', fonte: `${PLANALTO}decreto-lei/del5452compilado.htm` },
+  { id: 'cpc', sigla: 'CPC', nome: 'Código de Processo Civil', norma: 'Lei nº 13.105/2015', fonte: `${PLANALTO}_ato2015-2018/2015/lei/l13105.htm` },
+  { id: 'juizados-fazenda', sigla: '12.153', nome: 'Juizados Especiais da Fazenda Pública', norma: 'Lei nº 12.153/2009', fonte: `${PLANALTO}_ato2007-2010/2009/lei/l12153.htm` },
+  { id: 'regularizacao-fundiaria', sigla: '13.465', nome: 'Regularização Fundiária Rural e Urbana', norma: 'Lei nº 13.465/2017', fonte: `${PLANALTO}_ato2015-2018/2017/lei/l13465.htm` },
+  { id: 'parcelamento-solo', sigla: '6.766', nome: 'Parcelamento do Solo Urbano', norma: 'Lei nº 6.766/1979', fonte: `${PLANALTO}leis/l6766.htm` },
+  // Polícia Federal, Polícia Rodoviária Federal e investigação digital
+  { id: 'seguranca-privada', sigla: '14.967', nome: 'Estatuto da Segurança Privada', norma: 'Lei nº 14.967/2024', fonte: 'lei/2024/lei-14967-9-setembro-2024-796214-publicacaooriginal-172963-pl.html' },
+  { id: 'produtos-quimicos', sigla: '10.357', nome: 'Controle de Produtos Químicos', norma: 'Lei nº 10.357/2001', fonte: 'lei/2001/lei-10357-27-dezembro-2001-429607-publicacaooriginal-1-pl.html' },
+  { id: 'migracao', sigla: 'Migração', nome: 'Lei de Migração', norma: 'Lei nº 13.445/2017', fonte: 'lei/2017/lei-13445-24-maio-2017-784925-publicacaooriginal-152812-pl.html' },
+  { id: 'refugiados', sigla: 'Refugiados', nome: 'Estatuto dos Refugiados', norma: 'Lei nº 9.474/1997', fonte: 'lei/1997/lei-9474-22-julho-1997-365390-publicacaooriginal-1-pl.html' },
+  { id: 'repressao-uniforme', sigla: '10.446', nome: 'Infrações de Repercussão Interestadual ou Internacional', norma: 'Lei nº 10.446/2002', fonte: 'lei/2002/lei-10446-8-maio-2002-379035-normaatualizada-pl.html' },
+  { id: 'identificacao-nacional', sigla: 'ICN', nome: 'Identificação Civil Nacional', norma: 'Lei nº 13.444/2017', fonte: 'lei/2017/lei-13444-11-maio-2017-784695-normaatualizada-pl.html' },
+  { id: 'cpf-numero-unico', sigla: '14.534', nome: 'CPF como Número Único de Identificação', norma: 'Lei nº 14.534/2023', fonte: 'lei/2023/lei-14534-11-janeiro-2023-793687-publicacaooriginal-166858-pl.html' },
+  { id: 'carteira-identidade', sigla: '7.116', nome: 'Carteira de Identidade', norma: 'Lei nº 7.116/1983', fonte: 'lei/1980-1987/lei-7116-29-agosto-1983-356591-normaatualizada-pl.html' },
+  { id: 'registro-identidade', sigla: '9.454', nome: 'Registro de Identidade Civil', norma: 'Lei nº 9.454/1997', fonte: 'lei/1997/lei-9454-7-abril-1997-349415-normaatualizada-pl.html' },
+  { id: 'carteira-identidade-decreto', sigla: 'Dec. 10.977', nome: 'Regulamento da Carteira de Identidade', norma: 'Decreto nº 10.977/2022', fonte: 'decret/2022/decreto-10977-23-fevereiro-2022-792318-normaatualizada-pe.html' },
+  { id: 'identificacao-cidadao', sigla: 'Dec. 11.797', nome: 'Serviço de Identificação do Cidadão', norma: 'Decreto nº 11.797/2023', fonte: 'decret/2023/decreto-11797-27-novembro-2023-794994-publicacaooriginal-170228-pe.html' },
+  { id: 'retencao-documentos', sigla: '5.553', nome: 'Uso e Retenção de Documentos de Identificação', norma: 'Lei nº 5.553/1968', fonte: 'lei/1960-1969/lei-5553-6-dezembro-1968-358562-normaatualizada-pl.html' },
+  { id: 'menor-potencial-ofensivo', sigla: '13.060', nome: 'Instrumentos de Menor Potencial Ofensivo', norma: 'Lei nº 13.060/2014', fonte: 'lei/2014/lei-13060-22-dezembro-2014-779830-publicacaooriginal-145708-pl.html' },
+  { id: 'uso-forca-decreto', sigla: 'Dec. 12.341', nome: 'Uso da Força pelos Profissionais de Segurança', norma: 'Decreto nº 12.341/2024', fonte: 'decret/2024/decreto-12341-23-dezembro-2024-796804-publicacaooriginal-173910-pe.html' },
+  { id: 'marco-civil-decreto', sigla: 'Dec. 8.771', nome: 'Regulamento do Marco Civil da Internet', norma: 'Decreto nº 8.771/2016', fonte: 'decret/2016/decreto-8771-11-maio-2016-783094-normaatualizada-pe.html' },
+  { id: 'ativos-virtuais', sigla: '14.478', nome: 'Marco Legal dos Ativos Virtuais', norma: 'Lei nº 14.478/2022', fonte: 'lei/2022/lei-14478-21-dezembro-2022-793516-publicacaooriginal-166582-pl.html' },
+  { id: 'estatuto-juventude', sigla: 'Juventude', nome: 'Estatuto da Juventude', norma: 'Lei nº 12.852/2013', fonte: 'lei/2013/lei-12852-5-agosto-2013-776713-normaatualizada-pl.html' },
+  { id: 'genocidio', sigla: 'Genocídio', nome: 'Lei do Genocídio', norma: 'Lei nº 2.889/1956', fonte: 'lei/1950-1959/lei-2889-1-outubro-1956-355184-normaatualizada-pl.html' },
+  { id: 'policiais-civis-uniao', sigla: '4.878', nome: 'Regime Jurídico dos Policiais Civis da União e do DF', norma: 'Lei nº 4.878/1965', fonte: 'lei/1960-1969/lei-4878-3-dezembro-1965-368395-normaatualizada-pl.html' },
+  { id: 'regime-disciplinar-pf', sigla: '15.047', nome: 'Regime Disciplinar da PF e da PC-DF', norma: 'Lei nº 15.047/2024', fonte: 'lei/2024/lei-15047-17-dezembro-2024-796740-publicacaooriginal-173808-pl.html' },
+  { id: 'carreira-prf', sigla: '9.654', nome: 'Carreira de Policial Rodoviário Federal', norma: 'Lei nº 9.654/1998', fonte: 'lei/1998/lei-9654-2-junho-1998-353420-normaatualizada-pl.html' },
+  { id: 'competencia-prf', sigla: 'Dec. 1.655', nome: 'Competência da Polícia Rodoviária Federal', norma: 'Decreto nº 1.655/1995', fonte: 'decret/1995/decreto-1655-3-outubro-1995-431771-publicacaooriginal-1-pe.html' },
+  { id: 'promocao-prf', sigla: 'Dec. 8.282', nome: 'Progressão e Promoção na Carreira da PRF', norma: 'Decreto nº 8.282/2014', fonte: 'decret/2014/decreto-8282-3-julho-2014-779027-publicacaooriginal-144545-pe.html' },
+  { id: 'indenizacao-fronteira', sigla: '12.855', nome: 'Indenização em Localidades de Fronteira', norma: 'Lei nº 12.855/2013', fonte: 'lei/2013/lei-12855-2-setembro-2013-776955-normaatualizada-pl.html' },
+  { id: 'indenizacao-prf', sigla: '13.712', nome: 'Indenização por Serviço Voluntário na PRF', norma: 'Lei nº 13.712/2018', fonte: 'lei/2018/lei-13712-24-agosto-2018-787106-publicacaooriginal-156268-pl.html' },
+  { id: 'acidente-transito-remocao', sigla: '5.970', nome: 'Remoção de Vítimas e Veículos em Acidentes', norma: 'Lei nº 5.970/1973', fonte: 'lei/1970-1979/lei-5970-11-dezembro-1973-357387-publicacaooriginal-1-pl.html' },
+  { id: 'estatuto-pc-to', sigla: 'PC-TO', nome: 'Estatuto da Polícia Civil do Tocantins', norma: 'Lei TO nº 3.461/2019', fonte: 'https://www.al.to.leg.br/arquivos/lei_3461-2019_62254.PDF' },
 ];
 
-export const FONTE_LEIS = 'https://www2.camara.leg.br/legin/fed/';
+export const enderecoDaLei = (fonte: string) => (fonte.startsWith('https://') ? fonte : `https://www2.camara.leg.br/legin/fed/${fonte}`);

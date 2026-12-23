@@ -89,19 +89,21 @@ export const TEORIA_APROFUNDAMENTO_CONTRAN: Record<string, ConteudoAprofundadoTo
       {
         titulo: '1. Resolução CONTRAN nº 996/2023 (Ciclomotores, Bicicletas Elétricas e Autopropelidos)',
         conteudo:
-          'NORMA CAMPEÃ DE PROVAS EM 2024–2026 (Resolução CONTRAN nº 996/2023): Definiu as regras exatas entre BICICLETA, BICICLETA ELÉTRICA, AUTOPROPELIDO (patinete/monociclo elétrico) e CICLOMOTOR! (1) CICLOMOTOR: veículo de 2 ou 3 rodas com motor à combustão até 50cm³ OU elétrico até 4 kW cuja velocidade máxima de fabricação NÃO exceda 50 km/h -> EXIGE REGISTRO/EMPLACAMENTO no DETRAN, habilitação ACC ou CNH A, e uso de capacete! (Prazo final para proprietários de ciclomotores antigos regularizarem emplacamento encerrou em 31/12/2025 — a partir de 2026, todos os ciclomotores precisam estar emplacados!); (2) BICICLETA ELÉTRICA: assistência elétrica de até 1.000 W, SEM acelerador manual (o motor só ajuda quando o ciclista PEDALA — pedal assistido!), limitada a 32 km/h -> NÃO exige placa nem CNH/ACC! (3) EQUIPAMENTO DE MOBILIDADE INDIVIDUAL AUTOPROPELIDO (patinetes/hoverboards): até 1.000 W, velocidade até 32 km/h, largura <= 70 cm e distância entre eixos <= 130 cm -> NÃO exige placa nem CNH/ACC!',
+          'NORMA CAMPEÃ DE PROVAS EM 2024–2026 (Resolução CONTRAN nº 996/2023): Definiu as regras exatas entre BICICLETA, BICICLETA ELÉTRICA, AUTOPROPELIDO (patinete/monociclo elétrico) e CICLOMOTOR! (1) CICLOMOTOR: veículo de 2 ou 3 rodas com motor à combustão até 50cm³ OU elétrico até 4 kW cuja velocidade máxima de fabricação NÃO exceda 50 km/h -> EXIGE REGISTRO/EMPLACAMENTO no DETRAN, habilitação ACC ou CNH A, e uso de capacete! (Prazo final para proprietários de ciclomotores antigos regularizarem emplacamento encerrou em 31/12/2025 — a partir de 2026, todos os ciclomotores precisam estar emplacados!); (2) BICICLETA ELÉTRICA: assistência elétrica de até 1.000 W, SEM acelerador manual (o motor só ajuda quando o ciclista PEDALA — pedal assistido!), limitada a 32 km/h -> NÃO exige placa nem CNH/ACC! (3) EQUIPAMENTO DE MOBILIDADE INDIVIDUAL AUTOPROPELIDO (patinetes, monociclos e também “bicicletas” com acelerador): até 1.000 W, velocidade até 32 km/h, largura <= 70 cm e distância entre eixos <= 130 cm -> NÃO exige placa nem CNH/ACC!',
         pontosChave: [
-          'PONTO FATAL DA RES. 996/2023: Se a "bike elétrica" tiver ACELERADOR DE PUNHO (funciona sem pedalar) -> NÃO É BICICLETA ELÉTRICA! Passa a ser classificada como CICLOMOTOR (se até 50 km/h / 4 kW -> exige placa + ACC/CNH A + capacete!) ou MOTOCICLETA (se passar de 50 km/h / 4 kW)!',
+          'Acelerador de punho tira o veículo da categoria de bicicleta elétrica, mas não o torna ciclomotor por si só. Se ele respeitar 1.000 W, 32 km/h, 70 cm de largura e 130 cm entre eixos, é autopropelido e dispensa placa e habilitação. O art. 2º, § 5º, fala dos autopropelidos “que se assemelham a bicicletas com acelerador”.',
+          'Acima de qualquer limite do autopropelido, é ciclomotor (até 4 kW e 50 km/h: placa, capacete e ACC ou CNH A). Acima dos limites do ciclomotor, é motocicleta ou motoneta (art. 2º, §§ 6º e 7º).',
           'Velocidade de autopropelidos em áreas de circulação de pedestres (calçadas, quando autorizadas pelo órgão local): MÁXIMA de 6 km/h!',
         ],
       },
       {
-        titulo: '2. Alcoolemia (Resolução CONTRAN nº 432/2013 & Margem do Etilômetro)',
+        titulo: '2. Alcoolemia (Resolução CONTRAN nº 1.031/2026 e Margem do Etilômetro)',
         conteudo:
-          'No CTB vigora a "Tolerância Zero" administrativa (qualquer concentração de álcool comprova a infração do Art. 165!), MAS o etilômetro possui ERRO MÁXIMO ADMISSÍVEL (margem de tolerância metrológica do INMETRO na Res. 432/13): (1) Medição de 0,00 a 0,04 mg/L no ar alveolar -> descontando a margem de 0,04 mg/L, resultado considerado ZERO (NÃO autua por teste de etilômetro se der 0,04 mg/L — atenção se não houver outros sinais!); (2) Medição entre 0,05 mg/L e 0,33 mg/L (valor considerado >= 0,01 após desconto!) -> INFRAÇÃO ADMINISTRATIVA GRAVÍSSIMA x10 + suspensão 12 meses (Art. 165); (3) Medição IGUAL OU SUPERIOR A 0,34 mg/L no etilômetro (ou >= 6 dg/L no exame de sangue!) -> CONFIGURA CRIME DO ART. 306 DO CTB + Infração Administrativa!',
+          'No CTB vigora a "Tolerância Zero" administrativa (qualquer concentração de álcool comprova a infração do Art. 165!), MAS o etilômetro possui ERRO MÁXIMO ADMISSÍVEL (margem metrológica do Inmetro, na tabela do Anexo I da Resolução nº 1.031/2026, que revogou a nº 432/2013): (1) Medição de 0,00 a 0,04 mg/L no ar alveolar -> descontando a margem de 0,04 mg/L, resultado considerado ZERO (NÃO autua por teste de etilômetro se der 0,04 mg/L — atenção se não houver outros sinais!); (2) Medição entre 0,05 mg/L e 0,33 mg/L (valor considerado >= 0,01 após desconto!) -> INFRAÇÃO ADMINISTRATIVA GRAVÍSSIMA x10 + suspensão 12 meses (Art. 165); (3) Medição IGUAL OU SUPERIOR A 0,34 mg/L no etilômetro (ou >= 6 dg/L no exame de sangue!) -> CONFIGURA CRIME DO ART. 306 DO CTB + Infração Administrativa!',
         pontosChave: [
           'Cuidado com o valor exato: 0,34 mg/L na leitura do bafômetro já configura CRIME (pois descontando 0,04 mg/L resta 0,30 mg/L — o patamar legal do Art. 306 § 1º I do CTB)! E entre 0,05 mg/L e 0,33 mg/L na leitura = apenas infração administrativa!',
-          'Termo de Constatação de Sinais (Anexo II da Res. 432/13): Mesmos sem bafômetro (ou diante da recusa), se o condutor apresentar CONJUNTO DE SINAIS notórios de alteração psicomotora (hálito etílico, fala arrastada, olhos vermelhos, desequilíbrio, agitação), o agente lavra o Termo de Constatação e configura-se o CRIME DO ART. 306 + prisão em flagrante (além do Art. 165-A pela recusa)!',
+          'Sinais de alteração (art. 7º e Anexo II): com pelo menos DOIS sinais em conjunto (odor de álcool, olhos vermelhos, fala alterada, desequilíbrio), a autuação é pelo Art. 165, mesmo se houve recusa, e cabe o crime do Art. 306. Recusa sem dois sinais: Art. 165-A (art. 8º, §§ 1º e 2º).',
+          'Novidades de 2026: pré-teste passivo só para triagem (art. 4º); aparelho para detectar outras drogas, certificado (art. 6º); o agente não recolhe a habilitação (art. 12); se o veículo voltar às mãos do condutor já autuado, vai ao depósito (art. 11, § 4º).',
         ],
       },
     ],
@@ -110,35 +112,35 @@ export const TEORIA_APROFUNDAMENTO_CONTRAN: Record<string, ConteudoAprofundadoTo
       cenario:
         'Jovem conduz veículo elétrico de 2 rodas de 800 W com acelerador manual (sem pedalar) a 40 km/h sem placa nem CNH; outro motorista assopra o etilômetro registrando 0,32 mg/L de álcool no visor.',
       analisePassoAPasso: [
-        '1º — Pela Resolução 996/2023, veículo elétrico de duas rodas que funciona com acelerador sem pedalar (até 50 km/h / 4 kW) é CICLOMOTOR — exige ACC/CNH A, capacete e registro/emplacamento!',
+        '1º — O acelerador afasta a bicicleta elétrica. A velocidade de 40 km/h passa do limite do autopropelido, que é 32 km/h. O veículo é ciclomotor e exige ACC ou CNH A, capacete e registro.',
         '2º — Leitura de 0,32 mg/L no visor do bafômetro (abaixo de 0,34 mg/L) configura exclusivamente INFRAÇÃO ADMINISTRATIVA (Art. 165 CTB), NÃO configurando o crime do Art. 306 por medição isolada (salvo se houver exame de sangue >= 6 dg/L ou conjunto de sinais no termo de constatação!).',
       ],
-      conclusaoBanca: 'Acelerador sem pedal assistido = Ciclomotor; bafômetro 0,05 a 0,33 = Infração; >= 0,34 = Crime.',
+      conclusaoBanca: 'Com acelerador e acima de 32 km/h, é ciclomotor. No etilômetro, de 0,05 a 0,33 mg/L há infração; a partir de 0,34 mg/L, também crime.',
     },
     jurisprudenciaVinculada: [
       'Resolução CONTRAN nº 996/2023: Requisitos técnicos objetivos para diferenciar bicicleta elétrica, autopropelido e ciclomotor.',
-      'Resolução CONTRAN nº 432/2013 + Tema 1.079 STF: Margens do etilômetro (0,04 / 0,05 / 0,34 mg/L) e constitucionalidade do Art. 165-A (recusa).',
+      'Resolução CONTRAN nº 1.031/2026 e Tema 1.079 do STF: margens do etilômetro (0,04 / 0,05 / 0,34 mg/L) e constitucionalidade do Art. 165-A (recusa).',
     ],
     mnemonicos: [
       {
         sigla: 'ETILÔMETRO (Visor): <= 0,04 (Nada) · 0,05 a 0,33 (Multa 165) · >= 0,34 (CRIME 306)',
-        significado: 'Faixas exatas da Resolução CONTRAN nº 432/2013',
+        significado: 'Faixas da Resolução CONTRAN nº 1.031/2026, iguais às da antiga nº 432/2013',
         aplicacao: 'No exame de SANGUE: >= 6 dg/L = Crime (qualquer concentração > 0 no sangue = Infração!).',
       },
       {
         sigla: 'BIKE ELÉTRICA (Res. 996) = Até 1000W + Até 32 km/h + SÓ PEDAL ASSISTIDO (Sem acelerador!)',
-        significado: 'Se tiver acelerador de punho = Ciclomotor (exige ACC/CNH A + Placa)',
-        aplicacao: 'Procure no enunciado se há acelerador de punho.',
+        significado: 'Com acelerador: autopropelido, se ficar em 1.000 W, 32 km/h, 70 cm e 130 cm; acima disso, ciclomotor',
+        aplicacao: 'Procure primeiro o acelerador e depois a potência, a velocidade e as medidas.',
       },
     ],
     dicasProva: [
-      'A simples recusa ao etilômetro gera o Art. 165-A (infração gravíssima x10 + suspensão 12m); se além da recusa houver sinais notórios descritos no Termo de Constatação, lavra-se também o flagrante pelo crime do Art. 306!',
+      'A recusa sem dois sinais de alteração gera o Art. 165-A. Com dois ou mais sinais descritos no auto ou no termo, a autuação é pelo Art. 165 e cabe o flagrante pelo crime do Art. 306.',
       'A apreensão/remoção do veículo na blitz por alcoolemia só NÃO ocorrerá se se apresentar condutor habilitado e submetido ao teste com resultado negativo para levar o veículo com segurança (Art. 270 § 4º CTB)!',
     ],
     pegadinhasComparadas: [
       {
-        certo: 'Bicicleta elétrica dotada de acelerador de punho que dispense o acionamento dos pedais enquadra-se como ciclomotor ou motocicleta (Res. 996/2023).',
-        pegadinha: 'Afirmar que qualquer veículo elétrico de duas rodas abaixo de 1.000 W dispensa emplacamento e CNH/ACC mesmo tendo acelerador manual.',
+        certo: 'Veículo com acelerador, 900 W, 30 km/h, 60 cm de largura e 120 cm entre eixos é autopropelido e dispensa placa e habilitação (Res. 996/2023, arts. 2º e 12).',
+        pegadinha: 'Dizer que todo veículo elétrico com acelerador é ciclomotor, ou que todo veículo de até 1.000 W dispensa placa, sem conferir velocidade e medidas.',
       },
       {
         certo: 'A aferição de 0,04 mg/L no etilômetro, dentro da margem de erro metrológico, não autoriza autuação administrativa isolada pelo Art. 165.',
@@ -157,7 +159,7 @@ export const TEORIA_APROFUNDAMENTO_CONTRAN: Record<string, ConteudoAprofundadoTo
         explicacao: 'Resolução CONTRAN nº 996/2023: bicicleta elétrica exige pedal assistido e ausência de acelerador ou variação de potência independente.',
       },
       {
-        pergunta: 'Na fiscalização de alcoolemia com etilômetro (Res. CONTRAN 432/13), qual medição no visor do aparelho caracteriza objetivamente o CRIME do Art. 306 do CTB?',
+        pergunta: 'Na fiscalização de alcoolemia com etilômetro (Resolução CONTRAN nº 1.031/2026), qual medição no visor do aparelho caracteriza objetivamente o CRIME do Art. 306 do CTB?',
         opcoes: [
           'Igual ou superior a 0,34 mg/L de ar alveolar.',
           'Igual ou superior a 0,05 mg/L de ar alveolar.',
@@ -345,17 +347,17 @@ export const TEORIA_APROFUNDAMENTO_CONTRAN: Record<string, ConteudoAprofundadoTo
       {
         titulo: '1. Pesos e Dimensões de Veículos (Resolução CONTRAN nº 882/2021) — Campeã na PRF!',
         conteudo:
-          'A Resolução CONTRAN nº 882/2021 unificou as normas de limites de dimensões, pesos e Combinações de Veículos de Carga (CVC — substituta das antigas Res. 210 e 211!). DIMENSÕES MÁXIMAS GERAIS sem Autorização Especial de Trânsito (AET): (1) LARGURA máxima = 2,60 metros; (2) ALTURA máxima = 4,40 metros; (3) COMPRIMENTO máximo: Veículos NÃO articulados (simples, ex: caminhão toco/truck) = 14,00 metros (ônibus urbano/rodoviário de características específicas até 15,00m); Veículos não articulados de transporte coletivo urbano articulado? Veículos ARTICULADOS com 2 unidades (caminhão-trator + semirreboque) = 18,60 metros; Veículos com REBOQUE ("Romeu e Julieta") = 19,80 metros!',
+          'A Resolução CONTRAN nº 882/2021 unificou as normas de limites de dimensões, pesos e Combinações de Veículos de Carga (CVC — substituta das antigas Res. 210 e 211!). DIMENSÕES MÁXIMAS GERAIS sem Autorização Especial de Trânsito (AET): (1) LARGURA máxima = 2,60 metros; (2) ALTURA máxima = 4,40 metros; (3) COMPRIMENTO máximo: Veículos NÃO articulados (simples, ex: caminhão toco/truck) = 14,00 metros (ônibus urbano/rodoviário de características específicas até 15,00m); Veículos ARTICULADOS com 2 unidades (caminhão-trator + semirreboque) = 18,60 metros; Veículos com REBOQUE ("Romeu e Julieta") = 19,80 metros!',
         pontosChave: [
-          'CVC com mais de 19,80m até 30,00m (Bitrem 7 eixos, Rodotrem 9 eixos): EXIGE AET (Autorização Especial de Trânsito) e PBTC máximo de até 74 toneladas (ou até 91t em casos especiais com 11 eixos)!',
-          'LIMITE LEGAL DE PBTC sem AET = 45 toneladas; limite por eixo simples isolado (rodagem dupla) = 10 toneladas (eixo direcional simples isolado = 6t; conjunto de 2 eixos tandem = 17t)!',
+          'Combinação com mais de duas unidades e mais de 57 t ou mais de 19,80 m só circula com AET, a autorização especial de trânsito (Res. 882/2021, art. 18). Com AET, o peso pode chegar a 74 t e o comprimento a 30 m (art. 19).',
+          'O peso máximo sem AET muda com a combinação (art. 6º): 29 t no veículo não articulado; 45 t no caminhão-trator com semirreboque de menos de 16 m; até 57 t com mais de duas unidades. Por eixo: 6 t com dois pneus, 10 t com quatro pneus e 17 t no conjunto de dois eixos em tandem.',
           'TOLERÂNCIA DE BALANÇA RODOVIÁRIA (Lei 14.229/21 + Res. 882/21 — ATUALIZADA!): 5% sobre os limites regulamentares de PESO BRUTO TOTAL (PBT/PBTC) e 12,5% sobre o limite de PESO POR EIXO (antes era 10% — subiu para 12,5% no peso por eixo, desde que respeitado o PBT + 5%!)!',
         ],
       },
       {
         titulo: '2. Equipamentos Obrigatórios (Res. 993/23 & 912/22) e Transporte de Cargas Indivisíveis',
         conteudo:
-          'Equipamentos obrigatórios básicos dos automóveis (Art. 105 CTB + Res. 912/22 & 993/23): para-choques, espelhos retrovisores (interno e externos), limpador de para-brisa, lavador de para-brisa, pala interna de proteção solar, faróis principais, lanternas, velocímetro, buzina, cinto de segurança para todos os ocupantes, extintor de incêndio (OPCIONAL para carros de passeio/utilitários/camionetas desde 2015, MAS OBRIGATÓRIO para caminhões, ônibus, micro-ônibus, veículos de carga inflamável/explosiva e táxis/escolares!), estepe/macaco/chave de roda e TRIÂNGULO de sinalização, além de registrador instantâneo de velocidade e tempo (TACÓGRAFO) para transporte de escolares, passageiros > 10 lugares e carga com PBT > 4.536 kg (ou > 19t conforme especificação atual)!',
+          'Equipamentos obrigatórios básicos dos automóveis (Art. 105 CTB + Res. 912/22 & 993/23): para-choques, espelhos retrovisores (interno e externos), limpador de para-brisa, lavador de para-brisa, pala interna de proteção solar, faróis principais, lanternas, velocímetro, buzina, cinto de segurança para todos os ocupantes, extintor de incêndio (OPCIONAL para carros de passeio/utilitários/camionetas desde 2015, MAS OBRIGATÓRIO para caminhões, ônibus, micro-ônibus, veículos de carga inflamável/explosiva e táxis/escolares!), estepe/macaco/chave de roda e TRIÂNGULO de sinalização, além de registrador instantâneo de velocidade e tempo (TACÓGRAFO) para transporte de escolares, passageiros > 10 lugares e carga com PBT > 4.536 kg (CTB, art. 105, II)!',
         pontosChave: [
           'Cuidado com o EXTINTOR DE INCÊNDIO: É FACULTATIVO em automóveis particulares comuns (desde a Res. 556/15 consolidada na 993/23), mas CONTINUA OBRIGATÓRIO em caminhões, caminhão-trator, micro-ônibus, ônibus, veículos destinados a produtos inflamáveis e transporte coletivo/escolar!',
           'Transporte de carga excedendo as dimensões laterais/traseiras em caminhonete ou caminhão (Res. 955/22): admite excesso traseiro limitado apenas mediante sinalização luminosa/refletora e autorização nas regras da resolução, nunca podendo exceder a largura máxima do veículo sem AET.',
@@ -368,7 +370,7 @@ export const TEORIA_APROFUNDAMENTO_CONTRAN: Record<string, ConteudoAprofundadoTo
         'Em posto de pesagem da PRF na BR-010, caminhão simples não articulado mede 2,55 m de largura, 4,35 m de altura e 13,80 m de comprimento, apresentando excesso de 11% no eixo traseiro (dentro dos 5% de tolerância do PBT total); além disso, um carro de passeio particular é abordado sem extintor de incêndio.',
       analisePassoAPasso: [
         '1º — As dimensões (<= 2,60m larg., <= 4,40m alt., <= 14,00m comp.) estão todas DENTRO dos limites da Res. 882/21.',
-        '2º — Pela Lei 14.229/21 + Res. 882/21, a tolerância de peso por EIXO é de 12,5% (logo 11% no eixo dentro do PBT regular NÃO gera autuação!).',
+        '2º — Caminhão com peso regulamentar de até 50 t é fiscalizado, em regra, só pelo peso bruto total (Res. 882/2021, art. 50, § 1º). Dentro da tolerância de 5% no total, os 11% no eixo não geram autuação.',
         '3º — Carro particular de passeio não é obrigado a portar extintor de incêndio (obrigatório apenas para comerciais/pesados/escolares/inflamáveis)!',
       ],
       conclusaoBanca: 'Dimensões regulares, 11% <= 12,5% de tolerância no eixo sem multa, e carro de passeio dispensa extintor.',
@@ -381,7 +383,7 @@ export const TEORIA_APROFUNDAMENTO_CONTRAN: Record<string, ConteudoAprofundadoTo
       {
         sigla: 'DIMENSÕES (882): 2,60m Largura · 4,40m Altura · 14m (Simples) / 18,60m (Artic.) / 19,80m (Reboque)',
         significado: 'Dimensões máximas livres de Autorização Especial (AET)',
-        aplicacao: 'Acima de 19,80m (como Bitrem e Rodotrem) = exige AET!',
+        aplicacao: 'Acima de 19,80 m ou de 57 t: exige AET.',
       },
       {
         sigla: 'BALANÇA PRF: 5% no PBT Total · 12,5% por Eixo',

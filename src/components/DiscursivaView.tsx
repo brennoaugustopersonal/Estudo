@@ -356,7 +356,7 @@ const LaboratorioDiscursiva: React.FC = () => {
         <div className="space-y-4">
           <div className="bg-white border border-slate-200 rounded-xl p-5 shadow-xs space-y-4 dark:bg-[#0b0b0f] dark:border-[#1b1b22]">
             <div className="flex items-center justify-between text-xs">
-              <span className="font-semibold text-orange-700 dark:text-[#f97316]">Estudo de caso</span>
+              <span className="font-semibold text-orange-700 dark:text-[#f97316]">{casoAtual.titulo.startsWith('Redação') ? 'Redação' : 'Estudo de caso'}</span>
               <span className="text-slate-500 font-mono tabular-nums dark:text-[#9898a6]">
                 Vale {pesoTotalMaximo} pontos
               </span>
@@ -365,7 +365,7 @@ const LaboratorioDiscursiva: React.FC = () => {
             <h3 className="font-bold text-slate-900 text-base dark:text-[#e6e6eb]">{casoAtual.titulo}</h3>
 
             <div className="bg-slate-50 p-4 rounded-lg border border-slate-200 text-xs text-slate-800 leading-relaxed font-serif dark:bg-[#101016] dark:border-[#1b1b22] dark:text-[#dcdce4]">
-              <strong className="font-sans text-slate-900 block mb-1 dark:text-[#e6e6eb]">Situação</strong>
+              <strong className="font-sans text-slate-900 block mb-1 dark:text-[#e6e6eb]">{casoAtual.titulo.startsWith('Redação') ? 'Texto de apoio' : 'Situação'}</strong>
               {casoAtual.contextoCasoPratico}
             </div>
 

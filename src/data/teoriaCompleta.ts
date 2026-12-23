@@ -219,37 +219,11 @@ const TEORIA_BASE_DATA: ModuloDisciplinaTeoria[] = [
   // 3. LEGISLAÇÃO MUNICIPAL DE IMPERATRIZ (LEI Nº 1.593/2015)
   {
     id: 'legislacao-municipal-imperatriz',
-    nome: 'Legislação Municipal de Imperatriz (Lei nº 1.593/2015)',
-    sigla: 'LEI 1.593',
+    nome: 'Legislação Municipal de Imperatriz',
+    sigla: 'LEIS ITZ',
     concursosAlvo: ['gmi-imperatriz', 'transito-imperatriz'],
-    descricao: 'Estatuto do Servidor Público Municipal Efetivo de Imperatriz (Lei Municipal nº 1.593/2015): direitos, deveres, prazos de posse e exercício, licenças e regime disciplinar municipal.',
+    descricao: 'Estatuto do Servidor (Lei nº 1.593/2015), Lei Orgânica, Código de Posturas e carreira do agente de trânsito, escritos a partir dos textos publicados pela Prefeitura.',
     topicos: [
-      {
-        id: 'estatuto-imperatriz-prazos',
-        titulo: 'Estatuto dos Servidores de Imperatriz (Lei Municipal nº 1.593/2015)',
-        subtitulo: 'Regime Jurídico dos Servidores Públicos Municipais Efetivos de Imperatriz',
-        artigosOuFundamentos: [
-          'Lei Ordinária Municipal nº 1.593, de 08 de julho de 2015 (Estatuto do Servidor Público Municipal Efetivo de Imperatriz)',
-          'Posse: 30 dias contados da publicação do ato de provimento (prorrogável por mais 30)',
-          'Exercício: 15 dias contados da data da posse no Município de Imperatriz',
-          'Estabilidade: 3 anos de efetivo exercício com avaliação especial de desempenho (Art. 41 CF/88)',
-        ],
-        resumoDoutrinario:
-          'A Lei Municipal nº 1.593/2015 instituiu e consolidou o Estatuto do Servidor Público Municipal Efetivo de Imperatriz, regendo direitos, deveres, provimento e regime disciplinar dos servidores efetivos municipais, incluindo Guardas Municipais e Agentes de Trânsito da SETRAN. Um ponto clássico de cobrança em relação à Lei Estadual 6.107/94 do Maranhão é a comparação de prazos de posse, exercício e estágio probatório — sempre confira o texto atualizado da lei municipal no Portal da Câmara de Imperatriz.',
-        tabelaComparativa: {
-          titulo: 'Comparativo de Prazos Estatutários: Estado do Maranhão vs Município de Imperatriz',
-          colunas: ['Ato Funcional', 'Lei Estadual 6.107/94 (PCMA)', 'Lei Municipal nº 1.593/2015 (Imperatriz - GMI/SETRAN)'],
-          linhas: [
-            ['Prazo para Posse', '30 dias da nomeação (prorrogável por +30d)', '30 dias da nomeação (prorrogável por +30d)'],
-            ['Prazo para Exercício', '30 dias a contar da posse', '15 DIAS a contar da posse (ATENÇÃO!)'],
-            ['Efeito de não entrar em exercício', 'Exoneração de ofício', 'Exoneração de ofício'],
-            ['Estabilidade Constitucional', '3 anos (36 meses)', '3 anos (36 meses)'],
-          ],
-        },
-        armadilhaBanca:
-          'A FSADU adora colocar 30 dias para o exercício no concurso de Imperatriz, pegando candidatos que estudaram apenas o Estatuto Estadual do Maranhão. No Município de Imperatriz, o exercício é em 15 DIAS!',
-        questoesRelacionadasIds: ['fsadu-gmi-estatuto-848-01'],
-      },
     ],
   },
 
@@ -416,10 +390,10 @@ const TEORIA_BASE_DATA: ModuloDisciplinaTeoria[] = [
   // 7. LÍNGUA PORTUGUESA NORMATIVA & APLICADA
   {
     id: 'lingua-portuguesa-completa',
-    nome: 'Língua Portuguesa: Crase & Concordância',
+    nome: 'Língua Portuguesa, Redação e Literatura',
     sigla: 'PORTUGUÊS',
     concursosAlvo: ['pcma-investigador', 'gmi-imperatriz', 'transito-imperatriz'],
-    descricao: 'Gramática aplicada a textos de segurança pública: crase obrigatória, facultativa e proibida, regência verbal/nominal e concordância.',
+    descricao: 'Interpretação, gramática, semântica, redação oficial e dissertativa, literatura brasileira e maranhense e ensino de Português.',
     topicos: [
       {
         id: 'crase-regras-ouro',

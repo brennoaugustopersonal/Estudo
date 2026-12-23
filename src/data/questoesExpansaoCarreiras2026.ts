@@ -145,7 +145,7 @@ const FATOS: FatoCarreira2026[] = [
   {
     id: 'mandela-isolamento',
     carreira: 'seap',
-    concursoAlvo: ['policia-penal'],
+    concursoAlvo: ['policia-penal', 'pp-ma', 'ma-monitor-ressocializacao'],
     disciplinaId: 'direitos-humanos',
     topicoId: 'mandela-bangkok',
     topicoNome: 'Regras de Mandela e Bangkok',
@@ -167,7 +167,7 @@ const FATOS: FatoCarreira2026[] = [
   {
     id: 'bangkok-mulheres',
     carreira: 'seap',
-    concursoAlvo: ['policia-penal'],
+    concursoAlvo: ['policia-penal', 'pp-ma', 'ma-monitor-ressocializacao'],
     disciplinaId: 'direitos-humanos',
     topicoId: 'mandela-bangkok',
     topicoNome: 'Regras de Mandela e Bangkok',
@@ -189,7 +189,7 @@ const FATOS: FatoCarreira2026[] = [
   {
     id: 'lep-remicao-trabalho',
     carreira: 'seap',
-    concursoAlvo: ['policia-penal'],
+    concursoAlvo: ['policia-penal', 'pp-ma', 'ma-monitor-ressocializacao'],
     disciplinaId: 'execucao-penal',
     topicoId: 'lep-progressao-remicao',
     topicoNome: 'LEP, execução penal e remição',
@@ -211,7 +211,7 @@ const FATOS: FatoCarreira2026[] = [
   {
     id: 'ppma-lei-11342',
     carreira: 'seap',
-    concursoAlvo: ['policia-penal'],
+    concursoAlvo: ['pp-ma', 'ma-monitor-ressocializacao'],
     disciplinaId: 'legislacao-especial',
     topicoId: 'crimes-execucao-tortura',
     topicoNome: 'Legislação extravagante penal e penitenciária',
@@ -233,7 +233,7 @@ const FATOS: FatoCarreira2026[] = [
   {
     id: 'susp-13675',
     carreira: 'seap',
-    concursoAlvo: ['policia-penal'],
+    concursoAlvo: ['policia-penal', 'pp-ma', 'ma-monitor-ressocializacao'],
     disciplinaId: 'legislacao-especial',
     topicoId: 'crimes-execucao-tortura',
     topicoNome: 'Legislação extravagante penal e penitenciária',

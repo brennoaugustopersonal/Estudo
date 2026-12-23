@@ -3,13 +3,13 @@ import type { ConcursoId, RegiaoBrasil } from '../types';
 import { ESTADOS_BRASIL_META } from './brasilEstados';
 
 const TODOS_PM: ConcursoId[] = ESTADOS_BRASIL_META.map(
-  (e) => (e.pmExistenteId || `pm${e.ufLower}-soldado`) as ConcursoId
+  (e) => `pm${e.ufLower}-soldado` as ConcursoId
 );
 const TODOS_CBM: ConcursoId[] = ESTADOS_BRASIL_META.map(
-  (e) => (e.cbmExistenteId || `cbm${e.ufLower}-soldado`) as ConcursoId
+  (e) => `cbm${e.ufLower}-soldado` as ConcursoId
 );
 const TODOS_CFO_PM: ConcursoId[] = ESTADOS_BRASIL_META.map(
-  (e) => (e.cfoPmExistenteId || `cfo-pm${e.ufLower}`) as ConcursoId
+  (e) => `cfo-pm${e.ufLower}` as ConcursoId
 );
 const TODOS_CFO_CBM: ConcursoId[] = ESTADOS_BRASIL_META.map(
   (e) => `cfo-cbm${e.ufLower}` as ConcursoId
@@ -27,9 +27,9 @@ const TODOS_FFAA: ConcursoId[] = [
 
 function carreirasPorRegiao(regiao: Exclude<RegiaoBrasil, 'Nacional'>): ConcursoId[] {
   return ESTADOS_BRASIL_META.filter((e) => e.regiao === regiao).flatMap((e) => [
-    (e.pmExistenteId || `pm${e.ufLower}-soldado`) as ConcursoId,
-    (e.cbmExistenteId || `cbm${e.ufLower}-soldado`) as ConcursoId,
-    (e.cfoPmExistenteId || `cfo-pm${e.ufLower}`) as ConcursoId,
+    `pm${e.ufLower}-soldado` as ConcursoId,
+    `cbm${e.ufLower}-soldado` as ConcursoId,
+    `cfo-pm${e.ufLower}` as ConcursoId,
     `cfo-cbm${e.ufLower}` as ConcursoId,
     `pp-${e.ufLower}` as ConcursoId,
   ]);
@@ -185,7 +185,7 @@ export const DIPLOMAS_LEI_SECA_NACIONAIS: DiplomaLegal[] = [
       sigla: 'EST-NE',
       regiao: 'Nordeste' as const,
       titulo: 'Estatutos Militares e Penais — Região Nordeste (AL, BA, CE, MA, PB, PE, PI, RN, SE)',
-      normas: 'PMBA 7.990/01 · PMPE 6.783/74 · PMCE 13.729/06 · PMMA 6.513/95 · PMPI 3.808/81 · PMPB 3.909/77 · PMRN 4.630/76 · PMAL 5.346/92 · PMSE 2.066/76',
+      normas: 'PMBA 7.990/01 · PMPE 6.783/74 · PMCE 13.729/06 · PMMA 6.513/95 · PMPI 3.808/81 · PMPB 3.909/77 · PMRN 4.630/76 · PMAL 5.346/92 · PMSE LC 277/16',
       resumo: 'Guia comparado de ingresso, garantias, perda de posto/patente (TJ estadual), conselhos de disciplina e regimes disciplinares dos estados do Nordeste.',
     },
     {

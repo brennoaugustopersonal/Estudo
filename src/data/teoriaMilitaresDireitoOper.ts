@@ -29,12 +29,12 @@ export const TEORIA_MILITARES_DIREITO_OPER: ModuloDisciplinaTeoria[] = [
           'CF/88, Art. 144, § 5º e § 6º: PMs (polícia ostensiva/ordem pública) e CBMs (defesa civil) subordinados aos Governadores',
         ],
         resumoDoutrinario:
-          'Promulgada em dezembro de 2023, a Lei nº 14.751/2023 substituiu normas antigas do Decreto-Lei 667/69 e passou a ser o principal diploma nacional das PMs e CBMs em concursos a partir de 2024. Ela padroniza quadros, garantias, simetria de direitos, competências de polícia ostensiva/preservação da ordem e defesa civil. Na ADI 6.595, o STF declarou a Lei nº 13.967/2019 inconstitucional por vícios formais e materiais.',
+          'Promulgada em dezembro de 2023, a Lei nº 14.751/2023 revogou boa parte do Decreto-Lei nº 667/1969 e passou a ser o principal diploma nacional das PMs e CBMs em concursos a partir de 2024. Ela traz normas gerais sobre quadros, ingresso, garantias e competências das duas corporações. Na ADI 6.595, o STF declarou a Lei nº 13.967/2019 inconstitucional por vícios formais e materiais.',
         secoesDoutrina: [
           {
             titulo: '1. Competências Institucionais na Lei nº 14.751/2023',
             conteudo:
-              'Às PMs cabem o planejamento, coordenação e execução do policiamento ostensivo e a preservação da ordem pública, bem como polícia judiciária militar e apoio aos demais órgãos de segurança. Aos CBMs incumbem atividades de proteção e defesa civil, prevenção e combate a incêndios, busca, salvamento e atendimento pré-hospitalar (APH), além de vistorias técnicas em edificações.',
+              'Às PMs cabem a polícia ostensiva, a preservação da ordem pública e, de forma privativa, a polícia judiciária militar (art. 5º). Aos CBMs cabem, de forma privativa, a prevenção, o combate e a perícia administrativa de incêndios e a sua própria polícia judiciária militar. Busca, salvamento e resgate são ações prioritárias dos bombeiros, sem exclusividade (art. 6º, II). Eles também editam normas de segurança contra incêndio e pânico e fazem vistorias e licenciamento de edificações e eventos.',
             pontosChave: [
               'As PMs e CBMs continuam como forças auxiliares e reserva do Exército Brasileiro (art. 144, § 6º, CF).',
               'Art. 2º: o comando cabe a oficial da ativa do último posto, integrante do QOEM da respectiva instituição.',
@@ -43,9 +43,9 @@ export const TEORIA_MILITARES_DIREITO_OPER: ModuloDisciplinaTeoria[] = [
           {
             titulo: '2. Quadros, Ingresso e Garantias',
             conteudo:
-              'A Lei 14.751/2023 estrutura os quadros de Oficiais (QOPM/QOBM, saúde, complementares) e Praças (QPPM/QPBM). Como regra de transição e uniformização nacional, prevê exigência de nível superior para o ingresso no quadro de Oficiais e regras claras de promoção, prerrogativas, porte de arma em serviço e fora dele, além de assistência jurídica em atos praticados no estrito cumprimento do dever.',
+              'O art. 15 prevê o Quadro de Oficiais de Estado-Maior (QOEM), de comando e direção; o de Oficiais Especialistas (QOE), formado por quem veio das praças; o de Oficiais de Saúde (QOS); o Quadro de Praças (QP); e os da reserva e reformados. O ingresso passa a exigir escolaridade superior para oficiais e praças (art. 13, IX). No QOEM, a regra é o bacharelado em Direito; para oficial bombeiro, a lei estadual pode aceitar outra graduação. A adaptação tem prazo de até 6 anos, contado da publicação da lei (art. 39), por isso muitos editais ainda seguem a regra estadual. Entre as garantias do art. 18 estão a identidade militar com livre porte de arma, a estabilidade após 3 anos de efetivo serviço e a assistência jurídica por atos ligados à função. A estrutura básica das corporações reúne órgãos de direção, assessoramento, apoio, execução e correição (art. 10).',
             pontosChave: [
-              'É garantido o livre porte de arma de fogo ao militar estadual na ativa e na reserva (conforme regulamentação legal).',
+              'Livre porte de arma na ativa, na reserva remunerada e na reforma, conforme regulamentação do comandante-geral (art. 18, IV).',
               'A perda do posto e da patente de oficial exige decisão judicial do Tribunal competente (TJ/TJM).',
             ],
           },
@@ -128,120 +128,6 @@ export const TEORIA_MILITARES_DIREITO_OPER: ModuloDisciplinaTeoria[] = [
           },
         ],
         armadilhaBanca: 'Separe a Lei Orgânica das PMs e CBMs (14.751/2023) do julgamento da Lei nº 13.967/2019 na ADI 6.595.',
-        questoesRelacionadasIds: [],
-        questoesDisciplinaId: 'direito-militar-estadual',
-      },
-      {
-        id: 'estatutos-comparados-to-pi-ce-ma',
-        titulo: 'Estatutos Militares Estaduais Comparados (MA · TO · PI · CE)',
-        subtitulo: 'Separação Legal Obrigatória: MA 6.513/95 × TO 2.578/12 × PI 3.808/81 × CE 13.729/06',
-        artigosOuFundamentos: [
-          'MARANHÃO (PMMA / CFO-PMMA / CBMMA): Lei Estadual MA nº 6.513/1995',
-          'TOCANTINS (PMTO): Lei Estadual TO nº 2.578/2012 e LC TO nº 128/2021 (Organização Básica)',
-          'PIAUÍ (PMPI): Lei Estadual PI nº 3.808/1981',
-          'CEARÁ (PMCE): Lei Estadual CE nº 13.729/2006 (Estatuto) e Lei CE nº 13.407/2003 (Código Disciplinar)',
-        ],
-        resumoDoutrinario:
-          'Este quadro comparativo blinda o candidato contra a armadilha fatal de estudar para mais de uma PM e trocar leis estaduais! Embora a estrutura clássica dos estatutos militares (hierarquia, disciplina, círculos de oficiais/praças, agregação, reversão, reserva remunerada, reforma, exclusão e demissão) seja semelhante, cada estado possui lei própria, nomenclatura e órgãos disciplinares específicos.',
-        secoesDoutrina: [
-          {
-            titulo: '1. Maranhão — Lei Estadual MA nº 6.513/1995 (PMMA & CBMMA)',
-            conteudo:
-              'Rege tanto os Policiais Militares quanto os Bombeiros Militares do Maranhão. Não confundir com a Lei MA nº 8.508/2006 (Estatuto da Polícia Civil do MA) nem com a Lei MA nº 6.107/1994 (Servidores Civis do MA). Disciplina os postos (de 2º Tenente a Coronel), graduações (de Soldado a Subtenente), estabilidade de praças (após 10 anos de efetivo serviço no texto estatutário clássico, atentando-se ao diálogo constitucional), agregação, ausência (> 24h) e deserção (> 8 dias).',
-            pontosChave: [
-              'Militar ausente: falta sem licença por mais de 24 horas consecutivas.',
-              'Deserção: ausência injustificada por mais de 8 dias (CPM art. 187).',
-            ],
-          },
-          {
-            titulo: '2. Tocantins — Lei Estadual TO nº 2.578/2012 & LC TO nº 128/2021 (PMTO)',
-            conteudo:
-              'No Tocantins, o Estatuto dos Policiais Militares e Bombeiros Militares é a Lei Estadual nº 2.578/2012 (revogando a antiga Lei 125/90), enquanto a Lei Complementar nº 128/2021 trata da Organização Básica da PMTO (órgãos de direção geral/setorial, apoio e execução). Jamais confunda com a Lei TO nº 3.461/2019 (Polícia Civil do Tocantins) ou Lei nº 1.818/2007 (servidores civis TO).',
-            pontosChave: [
-              'PMTO = Lei 2.578/2012 (Estatuto) + LC 128/2021 (Organização Básica).',
-              'PC-TO = Lei 3.461/2019 + Lei 4.653/2025 (unificação civil).',
-            ],
-          },
-          {
-            titulo: '3. Piauí — Lei Estadual PI nº 3.808/1981 (PMPI)',
-            conteudo:
-              'Estatuto dos Policiais Militares do Estado do Piauí (Lei nº 3.808/1981). Muito cobrada pela banca NUCEPE/UESPI em sua literalidade: hierarquia (ordenação da autoridade em níveis diferentes dentro da estrutura), disciplina (rigorosa observância e acatamento integral das leis e regulamentos), postos/graduações, precedência (antiguidade no posto/graduação), direitos, remuneração, licenças, agregação e passagem à inatividade (reserva remunerada ou reforma).',
-            pontosChave: [
-              'Posto = grau hierárquico do Oficial (conferido por ato do Governador — Carta Patente).',
-              'Graduação = grau hierárquico da Praça (conferido pelo Comandante-Geral).',
-            ],
-          },
-          {
-            titulo: '4. Ceará — Lei Estadual CE nº 13.729/2006 (PMCE)',
-            conteudo:
-              'A Lei Estadual CE nº 13.729/2006 regula a situação, obrigações, deveres, direitos e prerrogativas dos militares estaduais do Ceará (PMCE e CBMCE). A prova IDECAN costuma distinguir claramente Agregação (situação transitória de militar na ativa fora de vaga do quadro), Reversão (retorno à ativa após cessar o motivo da agregação), Reserva Remunerada (pode ser convocado em situações legais) e Reforma (inatividade definitiva por idade-limite, invalidez ou decisão disciplinar/judicial).',
-            pontosChave: [
-              'Reserva remunerada ≠ Reforma: na reserva ainda cabe convocação; na reforma o desligamento é definitivo.',
-              'Conselho de Justificação (Oficiais) ≠ Conselho de Disciplina (Praças com estabilidade).',
-            ],
-          },
-        ],
-        tabelaComparativa: {
-          titulo: 'Matriz de Separação Legal — Nunca Misture os Estados!',
-          colunas: ['Estado / Carreira', 'Estatuto Militar', 'Lei Complementar / Disciplinar', 'Polícia Civil (NÃO confundir)'],
-          linhas: [
-            ['MA (PMMA/CFO/CBMMA)', 'Lei MA nº 6.513/1995', 'Lei 14.751/23 + RDPM', 'Lei MA nº 8.508/2006'],
-            ['TO (PMTO)', 'Lei TO nº 2.578/2012', 'LC TO nº 128/2021 (LOB)', 'Lei TO nº 3.461/2019'],
-            ['PI (PMPI)', 'Lei PI nº 3.808/1981', 'Lei 14.751/23 + RDPM-PI', 'Estatuto PC-PI (LC 37/04)'],
-            ['CE (PMCE)', 'Lei CE nº 13.729/2006', 'Lei CE nº 13.407/2003 (CDM)', 'Estatuto PC-CE'],
-          ],
-        },
-        mnemonicos: [
-          {
-            sigla: 'MA-6513 · TO-2578 · PI-3808 · CE-13729',
-            significado: 'Quatro números de estatuto, quatro estados distintos',
-            aplicacao: 'Cheque sempre o número da lei antes de marcar alternativa de legislação estadual.',
-          },
-        ],
-        exemploAplicado: {
-          titulo: 'Situação de Agregação e Reforma (Padrão NUCEPE/IDECAN/FGV)',
-          cenario:
-            'Um Sargento estável da PM passa a exercer cargo público civil temporário não eletivo por mais de 2 anos contínuos e, anos depois, sofre acidente em serviço que o torna definitivamente incapaz para todo trabalho.',
-          analisePassoAPasso: [
-            '1. Ao ultrapassar 2 anos em cargo civil temporário não eletivo, o militar é agregado e pode passar à reserva (conforme regra do art. 142 §3º III CF).',
-            '2. A incapacidade definitiva para o serviço policial militar leva à REFORMA (inatividade definitiva), nunca à simples reserva remunerada.',
-            '3. Como decorreu de acidente em serviço, os proventos da reforma são integrais conforme o estatuto estadual.',
-          ],
-          conclusaoBanca: 'Distinção clássica entre Agregação (ativa fora do quadro), Reserva e Reforma.',
-        },
-        pegadinhasComparadas: [
-          {
-            certo: 'Na PMTO vigem a Lei Estadual TO nº 2.578/2012 (Estatuto) e a LC TO nº 128/2021 (Organização Básica).',
-            pegadinha: 'Aplicar à PMTO a Lei TO nº 3.461/2019 (Estatuto da Polícia Civil) ou a Lei MA nº 6.513/1995.',
-          },
-          {
-            certo: 'Posto é o grau hierárquico do Oficial (conferido por ato do Governador); graduação é o da Praça (conferido pelo Comandante-Geral).',
-            pegadinha: 'Chamar Cabo ou Sargento de "posto" ou dizer que o Comandante-Geral expede carta patente de Oficial.',
-          },
-          {
-            certo: 'O militar da Reserva Remunerada pode ser convocado em situações previstas em lei; o militar Reformado está definitivamente dispensado da ativa.',
-            pegadinha: 'Inverter os conceitos de reserva remunerada e reforma.',
-          },
-          {
-            certo: 'Conselho de Justificação julga a capacidade de permanência de Oficiais; Conselho de Disciplina julga Praças com estabilidade.',
-            pegadinha: 'Atribuir julgamento de Oficial a Conselho de Disciplina ou de Soldado estável a Conselho de Justificação.',
-          },
-        ],
-        miniQuizFixacao: [
-          {
-            pergunta: 'Qual lei estadual institui o Estatuto dos Policiais Militares do Estado do Tocantins (PMTO)?',
-            opcoes: ['Lei Estadual nº 3.461/2019', 'Lei Estadual nº 2.578/2012', 'Lei Estadual nº 6.513/1995', 'Lei Estadual nº 3.808/1981'],
-            corretaIndex: 1,
-            explicacao: 'A Lei TO nº 2.578/2012 é o Estatuto PM/BM-TO. (3.461/19 = PC-TO; 6.513/95 = MA; 3.808/81 = PI.)',
-          },
-          {
-            pergunta: 'Qual é o Estatuto dos Policiais Militares do Estado do Piauí (PMPI)?',
-            opcoes: ['Lei Estadual PI nº 3.808/1981', 'Lei Estadual CE nº 13.729/2006', 'Lei Estadual MA nº 6.513/1995', 'Lei Estadual CE nº 13.407/2003'],
-            corretaIndex: 0,
-            explicacao: 'O Estatuto dos Policiais Militares do Piauí é a Lei Estadual nº 3.808/1981.',
-          },
-        ],
-        armadilhaBanca: 'Trocar o estatuto estadual de um estado pelo de outro (especialmente TO 2.578 x PC-TO 3.461).',
         questoesRelacionadasIds: [],
         questoesDisciplinaId: 'direito-militar-estadual',
       },

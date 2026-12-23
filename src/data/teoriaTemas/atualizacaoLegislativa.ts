@@ -211,7 +211,7 @@ export const MODULO_ATUALIZACAO_LEGISLATIVA: ModuloDisciplinaTeoria = {
         ],
         [
           'Outras emendas e licitações',
-          'EC 138: o cargo de professor pode ser acumulado com outro de qualquer natureza, se houver horário compatível e respeitado o teto. EC 139: tribunais de contas são permanentes e não podem ser extintos nem criados outros. EC 141: jornada máxima de 40 horas semanais, com dois dias de repouso. EC 143: todo valor pago a agente público deve ser divulgado de forma individual. Lei 14.133 em 2026: dispensa até R$ 130.984,20 para obras e serviços de engenharia e R$ 65.492,11 para os demais.',
+          'EC 138: o cargo de professor pode ser acumulado com outro de qualquer natureza, se houver horário compatível e respeitado o teto. EC 139: tribunais de contas são permanentes e não podem ser extintos nem criados outros. EC 141: jornada máxima de 40 horas semanais, com dois dias de repouso. A redução é gradual: 42 horas dois meses após a publicação (dezembro de 2026) e 40 horas um ano depois. EC 143: todo valor pago a agente público deve ser divulgado de forma individual. Lei 14.133 em 2026: dispensa até R$ 130.984,20 para obras e serviços de engenharia e R$ 65.492,11 para os demais.',
           ['Os valores da Lei 14.133 mudam todo ano, por decreto: um novo decreto deve valer para 2027.'],
         ],
       ],

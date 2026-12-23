@@ -12,7 +12,7 @@ export const TEORIA_MILITARES_CIENCIAS: ModuloDisciplinaTeoria[] = [
   // =========================================================================
   {
     id: 'quimica-militar-bombeiros',
-    nome: 'Química Militar, Combustão & Produtos Perigosos',
+    nome: 'Química, Combustão e Produtos Perigosos',
     sigla: 'QUIM-MIL',
     concursosAlvo: ['cfo-pmma', 'cbmma-soldado'],
     descricao:
@@ -382,7 +382,7 @@ export const TEORIA_MILITARES_CIENCIAS: ModuloDisciplinaTeoria[] = [
   // =========================================================================
   {
     id: 'fisica-bombeiros-cfo',
-    nome: 'Física Aplicada (Termodinâmica, Hidráulica, Eletricidade & Mecânica)',
+    nome: 'Física: Mecânica, Calor, Eletricidade, Ondas e Física Moderna',
     sigla: 'FIS-MIL',
     concursosAlvo: ['cfo-pmma', 'cbmma-soldado'],
     descricao:
@@ -726,7 +726,7 @@ export const TEORIA_MILITARES_CIENCIAS: ModuloDisciplinaTeoria[] = [
   // =========================================================================
   {
     id: 'matematica-militar-cfo',
-    nome: 'Matemática Militar (Funções, PA/PG, Geometria, Trigonometria & Combinatória)',
+    nome: 'Matemática: Funções, Geometria, Combinatória e Ensino',
     sigla: 'MAT-MIL',
     concursosAlvo: ['cfo-pmma', 'pmto-soldado', 'pmpi-soldado', 'pmce-soldado'],
     descricao:

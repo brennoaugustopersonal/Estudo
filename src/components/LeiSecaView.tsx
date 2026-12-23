@@ -1,7 +1,7 @@
 import React, { useDeferredValue, useEffect, useMemo, useState } from 'react';
 import { ArrowRight, BookOpen, ChevronDown, ExternalLink, Search } from 'lucide-react';
 import { useApp } from '../context/AppContext';
-import { FONTE_LEIS } from '../data/leis/catalogo';
+import { enderecoDaLei } from '../data/leis/catalogo';
 import type { LeiIntegral } from '../data/leis/tipos';
 import {
   carregarLei,
@@ -13,6 +13,12 @@ import {
 import { buscarNaLei, semAcento } from '../utils/leiSecaTexto';
 import { ArtigosComentados } from './leiSeca/ArtigosComentados';
 import { LeitorIntegral } from './leiSeca/LeitorIntegral';
+
+const ondeConferir = (url: string) => {
+  if (url.includes('planalto')) return 'no Planalto';
+  if (url.includes('al.to.leg.br')) return 'na Assembleia do Tocantins';
+  return 'na Câmara';
+};
 
 const CabecalhoLei: React.FC<{ lei: LeiDoAcervo }> = ({ lei }) => {
   const { abrirQuestoesComFiltro, abrirTeoriaTopico } = useApp();
@@ -29,12 +35,12 @@ const CabecalhoLei: React.FC<{ lei: LeiDoAcervo }> = ({ lei }) => {
             <>
               {' · '}
               <a
-                href={FONTE_LEIS + lei.integral.fonte}
+                href={enderecoDaLei(lei.integral.fonte)}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-1 text-orange-700 hover:underline"
               >
-                conferir na Câmara <ExternalLink className="w-3 h-3" />
+                conferir {ondeConferir(enderecoDaLei(lei.integral.fonte))} <ExternalLink className="w-3 h-3" />
               </a>
             </>
           )}

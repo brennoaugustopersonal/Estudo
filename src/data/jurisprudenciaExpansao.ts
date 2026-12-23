@@ -258,7 +258,7 @@ export const JURISPRUDENCIA_EXPANSAO: TeseJurisprudencial[] = [
     aplicacaoPraticaPolicial:
       'A denúncia anônima isolada não basta, mas autoriza averiguação preliminar/sindicância.',
     pegadinhaBanca: 'Vedar completamente a instauração de sindicância a partir de notícia apócrifa.',
-    artigosCorrelacionados: ['Lei 8.112/90', 'Lei TO 1.818/07'],
+    artigosCorrelacionados: ['Lei 8.112/90', 'Lei TO 3.461/19'],
   },
   {
     id: 'stj-sumula-636',
