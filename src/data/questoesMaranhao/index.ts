@@ -23,6 +23,7 @@ import { BATERIAS_ENFERMAGEM_CLINICA } from './enfermagemClinica';
 import { BATERIAS_CONSTITUICAO_MARANHAO } from './constituicaoMaranhao';
 import { BATERIAS_GUARDA_IMPERATRIZ } from './guardaImperatriz';
 import { BATERIAS_REFORCO_COMUM } from './reforcoComum';
+import { BATERIAS_REFORCO_MAIS_USADAS } from './reforcoMaisUsadas';
 import { BATERIAS_REFORCO_GUARDA } from './reforcoGuarda';
 import { BATERIAS_REFORCO_IMPERATRIZ } from './reforcoImperatriz';
 import { BATERIAS_MA_GERAIS } from './gerais';
@@ -101,5 +102,6 @@ export const QUESTOES_MARANHAO: Questao[] = [
   ...BATERIAS_POLICIA_JUDICIARIA.flatMap((b) => questoesDaBateria(b, tituloDaAula(b.aula), carreiras(b.aula), 'pj')),
   ...BATERIAS_REFORCO_POLICIAL.flatMap((b) => questoesDaBateria(b, tituloDaAula(b.aula), carreiras(b.aula), 'pol')),
   ...[...BATERIAS_REFORCO_GUARDA, ...BATERIAS_REFORCO_COMUM].flatMap((b) => questoesDaBateria(b, tituloDaAula(b.aula), carreiras(b.aula), 'ref')),
+  ...BATERIAS_REFORCO_MAIS_USADAS.flatMap((b) => questoesDaBateria(b, tituloDaAula(b.aula), carreiras(b.aula), 'ref3')),
   ...BATERIAS_CRIPTOGRAFIA.flatMap((b) => questoesDaBateria(b, tituloDaAula(b.aula), carreiras(b.aula), 'stc')),
 ];
