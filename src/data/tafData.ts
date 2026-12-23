@@ -259,7 +259,7 @@ export const TABELAS_TAF_REFERENCIA: TabelaTAFCarreira[] = completarTabelasTAFNa
   },
   {
     concursoId: 'policia-penal',
-    tituloEdital: 'TAF de referência — Polícia Penal (SEAP-MA & SENAPPEN Federal)',
+    tituloEdital: 'TAF de referência — Polícia Penal Federal',
     resumoBanca: 'Padrão CEBRASPE / Polícia Penal · Eliminatório em todos os 4 exercícios.',
     exercicios: [
       {
@@ -272,7 +272,7 @@ export const TABELAS_TAF_REFERENCIA: TabelaTAFCarreira[] = completarTabelasTAFNa
         maximoMasculino: 10,
         minimoFeminino: 12,
         maximoFeminino: 30,
-        observacaoEdital: 'Pegada pronada ou supinada (verificar edital específico SEAP-MA / SENAPPEN).',
+        observacaoEdital: 'Pegada pronada ou supinada (verificar o edital).',
       },
       {
         id: 'pp-impulsao',

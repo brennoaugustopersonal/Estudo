@@ -98,6 +98,20 @@ test('scoring: fator de penalidade proporcional (0.5 = 2 erros anulam 1 acerto)'
   assert.equal(resultado.aprovado, true);
 });
 
+test('scoring: com pesos, o erro desconta o valor da própria questão (edital do Depen 2020)', () => {
+  // Bloco com peso 1,5: seis certas e duas erradas dão (6 − 2) × 1,5. Bloco com peso 0,75: duas certas e uma errada.
+  const itens = [
+    ...Array.from({ length: 8 }, (_, i) => ({ disciplinaId: 'lep', disciplinaNome: 'LEP', respostaUsuario: 'C', gabaritoOficial: i < 6 ? 'C' : 'E', peso: 1.5 })),
+    ...Array.from({ length: 3 }, (_, i) => ({ disciplinaId: 'port', disciplinaNome: 'Português', respostaUsuario: 'C', gabaritoOficial: i < 2 ? 'C' : 'E', peso: 0.75 })),
+  ];
+  const r = calcularResultadoSimulado(itens.map((x, i) => ({ ...x, questaoId: `q${i}` })), {
+    temPenalizacaoErro: true, fatorPenalizacao: 1, notaMinimaAprovacao: 6, pontuacaoMaxima: 14.25,
+  });
+  assert.equal(r.penalidadeTotal, 3.75);
+  assert.equal(r.pontosLiquidos, 6.75);
+  assert.deepEqual(calcularDesempenhoPorDisciplina(itens, 1).map((d) => d.pontosLiquidos), [6, 0.75]);
+});
+
 test('spacedRepetition: acerto por chute NÃO deve consolidar domínio e exige revisão em 24h', () => {
   const resultado = calcularProximaRevisao({
     intervaloAtualDias: 7,

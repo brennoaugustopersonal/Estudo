@@ -676,6 +676,22 @@ export const BLOCOS_EDITAL = {
   'enf-uti': ['Unidade de Terapia Intensiva', 'enf-uti-ventilacao-monitorizacao', 'Monitorização e Glasgow|Tubo, ventilador e aspiração|Balanço hídrico e cateteres'],
   'enf-transm': ['Doenças Transmissíveis e Notificação', 'enf-transmissiveis-notificacao', 'Tuberculose e hanseníase|Sífilis|Lista de notificação compulsória'],
   'enf-hig': ['Higiene, Curativos, Sondas, Oxigênio e Coleta', 'enf-higiene-sondas-oxigenio', 'Banho e posições|Curativos e sondas|Oxigenoterapia e exames'],
+  // Polícia Penal
+  'penal-fam': ['Crimes contra a Família', 'penal-crimes-familia', 'Casamento e filiação|Abandono material e intelectual|Guarda e subtração de incapazes'],
+  'lep-org': ['Lei de Execução Penal: Finalidade, Órgãos, Classificação e Assistências', 'lep-orgaos-classificacao-assistencias', 'Finalidade e perfil genético|Classificação e assistências|Direitos e deveres do preso'],
+  'lep-trab': ['Assistências, Trabalho do Preso e Remição', 'lep-assistencias-trabalho-remicao', 'Trabalho interno e externo|Remuneração|Remição por trabalho e estudo'],
+  'lep-falta': ['Faltas Disciplinares, Sanções e Regime Diferenciado', 'lep-faltas-sancoes-rdd', 'Faltas graves (art. 50)|Sanções e competência|Regime disciplinar diferenciado (art. 52)'],
+  'lep-disc': ['Disciplina Prisional e Procedimento Disciplinar', 'lep-faltas-graves-rdd-sancoes', 'Sanção coletiva e isolamento|Procedimento e defesa|Súmulas do STJ'],
+  'lep-inc': ['Órgãos da Execução, Saída Temporária e Incidentes', 'lep-orgaos-execucao-incidentes', 'Conselhos e juízo da execução|Permissão de saída e saída temporária|Conversões, excesso e desvio'],
+  'lep-prog': ['Progressão de Regime, Remição e Saída Temporária', 'lep-progressao-remicao-saida', 'Percentuais do art. 112 e fatos antigos|Remição e perda por falta grave|Exame criminológico e saída temporária'],
+  'pp-ec104': ['Polícia Penal na Constituição', 'policia-penal-ma-federal-mandela', 'EC 104/2019 e EC 142/2026|Vinculação e forma de ingresso|Direitos do preso e regras da ONU'],
+  'pp-spf': ['Sistema Penitenciário Federal (Lei 11.671/2008 e Decreto 6.049/2007)', 'pp-sistema-penitenciario-federal', 'Inclusão, prazo e renovação|Visitas e monitoramento|Faltas, sanções e reabilitação'],
+  'pp-lei': ['Polícia Penal do Maranhão: Carreiras e Ingresso (Lei MA 11.342/2020)', 'pp-ma-lei-11342-carreira', 'Criação e estrutura|Cargos depois da Lei 12.890/2026|Prerrogativas do Inspetor'],
+  'pp-dever': ['Polícia Penal do Maranhão: Deveres, Vedações e Jornada', 'pp-ma-lei-11342-deveres', 'Hierarquia e plantão|Vedações sobre informação e serviço|Trabalho do preso e do egresso'],
+  'pp-cnpcp': ['Resoluções do CNPCP: Educação, Saúde e Assistência Material', 'pp-cnpcp-saude-educacao-material', 'Educação (Res. 3/2009)|Saúde mental e saúde (Res. 1 e 4/2014)|Assistência material (Res. 4/2017)'],
+  'pp-monit': ['Monitoração Eletrônica (Resolução CNPCP 31/2022)', 'pp-monitoracao-eletronica-cnpcp-31', 'Princípios e hipóteses|Central e equipe|Tratamento de incidentes e dados'],
+  'pp-saude': ['Saúde no Sistema Prisional e Atenção às Mulheres (PNAISP e PNAMPE)', 'pp-pnaisp-pnampe', 'PNAISP: princípios e gestão|PNAMPE: diretrizes e metas|Gestação, parto e filhos'],
+  'dh-mandela': ['Regras de Mandela e Regras de Bangkok', 'dh-regras-mandela-bangkok-uso-forca', 'Isolamento e castigos proibidos|Saúde e revista|Mulheres presas, gestantes e mães'],
 } satisfies Record<string, Bloco>;
 
 export type BlocoId = keyof typeof BLOCOS_EDITAL;

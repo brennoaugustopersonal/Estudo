@@ -4,14 +4,14 @@
  * `numeros.test.ts` compara cada um com a base e falha se ela mudar.
  */
 export const ACERVO = {
-  questoesOficiais: 6469,
-  questoesTreino: 9386,
-  provasOficiais: 86,
-  aulas: 673,
-  leisIntegrais: 118,
-  discursivas: 115,
-  flashcards: 4090,
-  carreiras: 230,
+  questoesOficiais: 6609,
+  questoesTreino: 9466,
+  provasOficiais: 88,
+  aulas: 680,
+  leisIntegrais: 119,
+  discursivas: 119,
+  flashcards: 4142,
+  carreiras: 231,
 } as const;
 
 export const numero = (n: number) => n.toLocaleString('pt-BR');

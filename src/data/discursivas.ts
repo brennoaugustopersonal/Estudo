@@ -332,7 +332,7 @@ const CASOS_DISCURSIVOS_BASE: ProvaDiscursivaCaso[] = [
   {
     id: 'discursiva-policia-penal-rdd-remicao-02',
     concursoId: 'policia-penal',
-    titulo: 'Estudo de Caso Polícia Penal (SEAP-MA / DEPEN): RDD, Falta Grave (Celular), Remição e Lei 14.843/2024',
+    titulo: 'Estudo de Caso Polícia Penal: RDD, Falta Grave (Celular), Remição e Lei 14.843/2024',
     contextoCasoPratico:
       'Durante revista rotineira em unidade prisional do Maranhão, policiais penais apreenderam um aparelho celular funcional oculto na cela de um condenado definitivo que já possuía 90 dias de pena remidos por trabalho. O diretor da unidade determinou imediatamente a inclusão definitiva do preso no Regime Disciplinar Diferenciado (RDD) pelo prazo de 360 dias e declarou perdidos integralmente todos os 90 dias remidos.',
     perguntaComando:

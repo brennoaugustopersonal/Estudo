@@ -209,7 +209,8 @@ function gerarEditaisPoliciaPenal(): Concurso[] {
   const lista: Concurso[] = [];
 
   for (const estado of ESTADOS_BRASIL_META) {
-    {
+    // O Maranhão tem edital próprio (editaisPoliciais.ts).
+    if (estado.uf !== 'MA') {
       const id = `pp-${estado.ufLower}` as ConcursoId;
       const totalQ = 60;
       lista.push({
@@ -260,8 +261,6 @@ const METADADOS_LEGADOS: Record<
   string,
   { uf: UFBrasil | 'BR'; regiao: RegiaoBrasil; categoria: CategoriaCarreira; subcategoria: string; destaque?: boolean }
 > = {
-  'policia-penal': { uf: 'BR', regiao: 'Nacional', categoria: 'POLICIA_PENAL', subcategoria: 'Federal / SENAPPEN', destaque: true },
-
   'transito-nacional': { uf: 'BR', regiao: 'Nacional', categoria: 'OUTRAS', subcategoria: 'Trânsito Nacional' },
   'detran-sutran': { uf: 'MA', regiao: 'Nordeste', categoria: 'OUTRAS', subcategoria: 'DETRAN / SUTRAN' },
 };

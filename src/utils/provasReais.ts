@@ -75,7 +75,10 @@ export function concursosDaProva(prova: Pick<ProvaReal, 'orgao' | 'cargo' | 'uf'
   }
   else if (orgao === 'Polícia Federal' && !/delegado/.test(cargo)) ids = ['pf-agente'];
   else if (orgao === 'Polícia Rodoviária Federal') ids = ['prf-policial', 'transito-nacional'];
-  else if (categoria === 'POLICIA_PENAL') ids = ['policia-penal', uf === 'BR' ? '' : `pp-${uf.toLowerCase()}`];
+  else if (categoria === 'POLICIA_PENAL') {
+    // Prova federal serve à trilha federal; a estadual, ao cargo do estado. No Maranhão, os dois cargos saíram do mesmo edital.
+    ids = uf === 'BR' ? ['policia-penal'] : [`pp-${uf.toLowerCase()}`, ...(uf === 'MA' ? ['ma-monitor-ressocializacao'] : [])];
+  }
   else if (categoria === 'TRANSITO') ids = ['detran-sutran', 'transito-nacional', 'transito-imperatriz'];
   else if (categoria === 'CFO') {
     ids = [`cfo-${/bombeiro|^cbm/i.test(orgao) ? 'cbm' : 'pm'}${uf.toLowerCase()}`];

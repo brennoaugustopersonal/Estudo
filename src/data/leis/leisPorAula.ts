@@ -29,6 +29,7 @@ export const LEIS_POR_AULA: Record<string, string[]> = {
   'penal-concurso-pessoas-crimes': ['cp:29', 'cp:69'],
   'penal-extincao-punibilidade-crimes-especie': ['cp:107', 'cp:213'],
   'penal-dignidade-sexual-lei-15280': ['cp:213'],
+  'penal-crimes-familia': ['cp:235'],
   'penal-honra-liberdade-individual': ['cp:138', 'cp:146'],
   'penal-fe-publica-administracao-justica': ['cp:289', 'cp:338'],
   'cpp-principios-sistemas-lei-processual': ['cpp:1', 'cpp:185'],
@@ -123,6 +124,7 @@ export const LEIS_POR_AULA: Record<string, string[]> = {
   'lep-assistencias-trabalho-remicao': ['lep:10', 'lep:28', 'lep:126'],
   'lep-faltas-graves-rdd-sancoes': ['lep:44', 'lep:50', 'lep:52'],
   'lep-orgaos-execucao-incidentes': ['lep:61', 'lep:122', 'lep:180'],
+  'pp-sistema-penitenciario-federal': ['presidios-federais:1', 'lep:52'],
   // Militar
   'estatuto-pmma-6513': ['legislacao-estadual-ma', 'policias-militares:1'],
   'cpm-crime-militar-art9': ['cpm:9'],

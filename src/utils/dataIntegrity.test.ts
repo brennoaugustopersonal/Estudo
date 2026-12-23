@@ -30,12 +30,12 @@ const BANCAS_CANONICAS = new Set([
   'SELECON',
 ]);
 
-test('banco de treino supera 4.500 questões distintas, sem repetir ID nem pergunta com a mesma resposta, cobrindo bancas nacionais, 230 carreiras e 30 disciplinas', () => {
+test('banco de treino supera 4.500 questões distintas, sem repetir ID nem pergunta com a mesma resposta, cobrindo bancas nacionais, 231 carreiras e 30 disciplinas', () => {
   assert.ok(
     QUESTOES_DATA.length >= 4500,
     `Esperado >= 4.500 questões offline, encontrado ${QUESTOES_DATA.length}`
   );
-  assert.equal(CONCURSOS_DATA.length, 230, `Devem existir exatamente 230 carreiras configuradas, encontrado ${CONCURSOS_DATA.length}`);
+  assert.equal(CONCURSOS_DATA.length, 231, `Devem existir exatamente 231 carreiras configuradas, encontrado ${CONCURSOS_DATA.length}`);
 
   const idRuleRegex = /^[a-z0-9-]+$/;
   const idsCarreiras = new Set<string>();
@@ -168,8 +168,8 @@ test('distribuição de gabaritos é equilibrada sem viés artificial em uma ún
   );
 });
 
-test('teoria completa cobre 86 módulos, >= 200 tópicos e todas as questões relacionadas existem', () => {
-  assert.equal(TEORIA_COMPLETA_DATA.length, 86, 'Devem existir exatamente 86 módulos');
+test('teoria completa cobre 87 módulos, >= 200 tópicos e todas as questões relacionadas existem', () => {
+  assert.equal(TEORIA_COMPLETA_DATA.length, 87, 'Devem existir exatamente 87 módulos');
 
   const idsQuestoes = new Set(QUESTOES_DATA.map((q) => q.id));
   const idsTopicos = new Set<string>();

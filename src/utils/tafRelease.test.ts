@@ -81,7 +81,7 @@ test('PF: a natação preserva centésimos, compara pelo tempo máximo e respeit
 });
 
 test('todas as tabelas: fronteira do mínimo, isolamento por sexo e unidade das barras mistas', () => {
-  assert.equal(TABELAS_TAF_CARREIRAS.length, 151);
+  assert.equal(TABELAS_TAF_CARREIRAS.length, 152);
   for (const { concursoId, exercicios } of TABELAS_TAF_CARREIRAS) {
     assert.equal(new Set(exercicios.map((e) => e.id)).size, exercicios.length, `ID repetido em ${concursoId}`);
     for (const original of exercicios) {

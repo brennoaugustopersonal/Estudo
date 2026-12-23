@@ -18,6 +18,7 @@ export const CATALOGO_LEIS: LeiCatalogo[] = [
   { id: 'cp', sigla: 'CP', nome: 'Código Penal', norma: 'Decreto-Lei nº 2.848/1940', fonte: 'declei/1940-1949/decreto-lei-2848-7-dezembro-1940-412868-normaatualizada-pe.html' },
   { id: 'cpp', sigla: 'CPP', nome: 'Código de Processo Penal', norma: 'Decreto-Lei nº 3.689/1941', fonte: 'declei/1940-1949/decreto-lei-3689-3-outubro-1941-322206-normaatualizada-pe.html' },
   { id: 'lep', sigla: 'LEP', nome: 'Lei de Execução Penal', norma: 'Lei nº 7.210/1984', fonte: 'lei/1980-1987/lei-7210-11-julho-1984-356938-normaatualizada-pl.html' },
+  { id: 'presidios-federais', sigla: 'Presídios Federais', nome: 'Presídios Federais de Segurança Máxima', norma: 'Lei nº 11.671/2008', fonte: 'lei/2008/lei-11671-8-maio-2008-575046-normaatualizada-pl.html' },
   { id: 'ctb', sigla: 'CTB', nome: 'Código de Trânsito Brasileiro', norma: 'Lei nº 9.503/1997', fonte: 'lei/1997/lei-9503-23-setembro-1997-372348-normaatualizada-pl.html' },
   { id: 'drogas', sigla: 'Drogas', nome: 'Lei de Drogas', norma: 'Lei nº 11.343/2006', fonte: 'lei/2006/lei-11343-23-agosto-2006-545399-normaatualizada-pl.html' },
   { id: 'desarmamento', sigla: 'Armas', nome: 'Estatuto do Desarmamento', norma: 'Lei nº 10.826/2003', fonte: 'lei/2003/lei-10826-22-dezembro-2003-490580-normaatualizada-pl.html' },

@@ -1521,7 +1521,7 @@ const CADERNOS_COMPLETOS_RAW: CadernoCompletoRaw[] = [
     textosBase: [
       {
         id: 'txt-pp-caso-1',
-        titulo: 'Texto Base — Relatório Disciplinar de Estabelecimento Penal (SEAP-MA / SENAPPEN)',
+        titulo: 'Texto Base — Relatório Disciplinar de Estabelecimento Penal',
         referencia: 'Caso Integrado · LEP (Lei 7.210/84), Lei 14.843/24 e Súmulas STJ',
         categoria: 'LEGISLACAO_ESPECIAL',
         paragrafos: [

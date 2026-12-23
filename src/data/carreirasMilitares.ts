@@ -129,6 +129,9 @@ const LEIS_POR_BLOCO: [RegExp, string][] = [
   [/crimes-hediondos-8072/, 'Lei dos Crimes Hediondos (Lei nº 8.072/1990)'],
   [/organizacoes-criminosas-12850/, 'Lei das Organizações Criminosas (Lei nº 12.850/2013)'],
   [/crime-organizado-15358/, 'Marco Legal do Combate ao Crime Organizado (Lei nº 15.358/2026)'],
+  [/-lep-|lep-progressao-remicao/, 'Lei de Execução Penal (Lei nº 7.210/1984)'],
+  [/pp-sistema-penitenciario-federal/, 'Presídios federais de segurança máxima (Lei nº 11.671/2008)'],
+  [/pp-ma-lei-11342/, 'Polícia Penal do Maranhão (Lei MA nº 11.342/2020)'],
   [/lei-maria-da-penha/, 'Lei Maria da Penha (Lei nº 11.340/2006)'],
   [/leg-eca-ato/, 'Estatuto da Criança e do Adolescente (Lei nº 8.069/1990)'],
   [/amb-crimes-9605/, 'Lei de Crimes Ambientais (Lei nº 9.605/1998)'],
@@ -184,7 +187,7 @@ export function montarConcurso(
     bancaId: ref.bancaId,
     anoReferencia: Number(ref.ano),
     linkEdital: ref.fonteUrl,
-    totalVagas: ref.vagas && `${ref.vagas} vagas`,
+    totalVagas: ref.vagas && (/\bvagas?\b/.test(ref.vagas) ? ref.vagas : `${ref.vagas} vagas`),
     escolaridade: ref.escolaridade ?? 'Confira no edital',
     formatoProva: FORMATO[ref.formato],
     regrasPontuacao: {

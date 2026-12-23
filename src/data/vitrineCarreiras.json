@@ -1,6 +1,6 @@
 {
  "Nordeste": {
-  "total": 129,
+  "total": 130,
   "carreiras": [
    {
     "id": "ma-aged-tecnico",
@@ -199,10 +199,10 @@
    {
     "id": "policia-penal",
     "sigla": "POL-PENAL",
-    "cargo": "Inspetor de Polícia Penal (MA) / Agente Federal de Execução Penal",
+    "cargo": "Policial Penal Federal",
     "banca": "CEBRASPE / CESPE",
     "uf": "BR",
-    "materias": 7
+    "materias": 11
    },
    {
     "id": "prf-policial",

@@ -35,34 +35,6 @@ const TOPICOS_EXTRAS_POR_DISCIPLINA: Record<string, Record<string, TopicoEdital[
       },
     ],
   },
-  'policia-penal': {
-    'execucao-penal': [
-      {
-        id: 'pp-lei-14843-saidas-criminologico',
-        nome: '5. Atualizações da LEP (Lei nº 14.843/2024): Saída Temporária & Exame Criminológico',
-        subitens: [
-          'Restrição da saída temporária (apenas estudo, vedada visita à família/convívio em regra)',
-          'Retorno da obrigatoriedade do exame criminológico para progressão de regime',
-          'Monitoração eletrônica, trabalho prisional (remição 3:1) e estudo (remição 12h:1d)',
-        ],
-        teoriaModuloId: 'execucao-penal',
-        teoriaTopicoId: 'lep-progressao-remicao-saida',
-        questoesDisciplinaId: 'execucao-penal',
-      },
-      {
-        id: 'pp-feminicidio-lei-14994-lep',
-        nome: '6. Pacote Antifeminicídio (Lei nº 14.994/2024) na Execução Penal',
-        subitens: [
-          'Vedação a visita íntima/conjugal para condenados por feminicídio ou violência doméstica',
-          'Transferência de preso para estabelecimento distante da residência da vítima',
-          'Progressão de regime diferenciada (75% para o primário, Lei 15.358/2026) e vedação ao livramento condicional no feminicídio',
-        ],
-        teoriaModuloId: 'execucao-penal',
-        teoriaTopicoId: 'lep-faltas-sancoes-rdd',
-        questoesDisciplinaId: 'execucao-penal',
-      },
-    ],
-  },
 };
 
 export function aplicarExpansaoEditais(concursos: Concurso[]): Concurso[] {

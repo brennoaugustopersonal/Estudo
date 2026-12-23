@@ -1,5 +1,6 @@
 import { AULAS_INFORMATICA_365, AULAS_POLICIA_JUDICIARIA } from './policiaJudiciaria';
 import { AULAS_INVESTIGACAO_DIGITAL } from './investigacaoDigital';
+import { AULAS_POLICIA_PENAL } from './policiaPenal';
 import { AULAS_POLICIA_FEDERAL_LEIS, AULAS_POLICIA_RODOVIARIA } from './policiaFederal';
 import { AULAS_POLICIA_FEDERAL_TI } from './policiaFederalInformatica';
 import { AULAS_SUPORTE_INFORMATICA } from './tecnicosSead';
@@ -176,6 +177,14 @@ export const MODULOS_TECNICOS: ModuloDisciplinaTeoria[] = [
     concursosAlvo: [],
     descricao: 'Lei Orgânica Nacional das Polícias Civis, oficial investigador, Estatuto da Juventude, pactos de 1966 e PNDH-3.',
     topicos: AULAS_POLICIA_JUDICIARIA,
+  },
+  {
+    id: 'policia-penal-maranhao',
+    nome: 'Polícia Penal do Maranhão e Política Penitenciária',
+    sigla: 'PP-MA',
+    concursosAlvo: [],
+    descricao: 'Lei MA nº 11.342/2020 com as mudanças de 2026, resoluções do CNPCP, monitoração eletrônica, PNAISP e PNAMPE.',
+    topicos: AULAS_POLICIA_PENAL,
   },
   {
     id: 'investigacao-digital',

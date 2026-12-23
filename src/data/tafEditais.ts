@@ -153,6 +153,11 @@ const EB: TafDoEdital = {
   ],
 };
 
+const SEAP_MA: TafDoEdital = {
+  testes: [['barra', 6, 20], ['abdominal', 30, 25, { nome: 'Abdominal remador em 1 minuto' }], ['corrida12', 2200, 1800]],
+  regra: 'O teste é eliminatório. Na barra e no abdominal há segunda tentativa, depois de ao menos dez minutos. A corrida tem tentativa única.',
+};
+
 export const TAF_DOS_EDITAIS: Record<string, TafDoEdital> = {
   // Prefeitura de Imperatriz: Guarda (2018) e Agente de Trânsito (2019)
   'gmi-imperatriz': {
@@ -387,15 +392,25 @@ export const TAF_DOS_EDITAIS: Record<string, TafDoEdital> = {
     ],
     regra: 'O teste é eliminatório. Há segunda tentativa, depois de ao menos cinco minutos, em todos os exercícios, menos na corrida.',
   },
+  // Inspetor e Monitor fazem o mesmo teste.
+  'pp-ma': SEAP_MA,
+  'ma-monitor-ressocializacao': SEAP_MA,
+  'policia-penal': {
+    testes: [
+      ['barra', 3, 11, { max: [6, 26] }], ['abdominal', 31, 25, { max: [43, 34] }],
+      ['saltoHorizontal', 186, 146, { max: [216, 176] }], ['corrida12', 2301, 2001, { max: [2601, 2301] }],
+    ],
+    regra: 'Cada teste vale de 0 a 5 pontos. É preciso tirar ao menos 2 em cada um e média mínima de 3. Há segunda tentativa, depois de ao menos cinco minutos, em todos os exercícios, menos na corrida.',
+  },
 };
 
 /** Prefixo e sufixo dos IDs já gravados no histórico do aluno, para as marcas antigas continuarem valendo. */
 const PREFIXOS: Record<string, string> = {
-  'pcma-investigador': 'pcma', 'pcto-investigador': 'pcto', 'pf-agente': 'pf', 'prf-policial': 'prf',
+  'pcma-investigador': 'pcma', 'pcto-investigador': 'pcto', 'pf-agente': 'pf', 'prf-policial': 'prf', 'policia-penal': 'pp',
   'pmma-soldado': 'pmma', 'cbmma-soldado': 'cbmma', 'cfo-pmma': 'cfopmma', 'pmpi-soldado': 'pmpi', 'pmce-soldado': 'pmce',
   'esa-sargento': 'esa', 'espcex-cadete': 'espcex', 'eear-sargento': 'eear', 'cfn-fuzileiro': 'cfn',
 };
-const CORRIDA_12_ANTIGA = new Set(['pcma', 'pcto', 'pf', 'pmma', 'cbmma', 'cfopmma', 'pmpi', 'pmce']);
+const CORRIDA_12_ANTIGA = new Set(['pcma', 'pcto', 'pf', 'pp', 'pmma', 'cbmma', 'cfopmma', 'pmpi', 'pmce']);
 
 function idDoTeste(concursoId: string, modelo: Modelo): string {
   const prefixo = PREFIXOS[concursoId] ?? concursoId;

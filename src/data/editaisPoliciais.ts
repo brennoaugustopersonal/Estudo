@@ -3,10 +3,13 @@ import { montarConcurso } from './carreirasMilitares';
 import type { EditalReferencia } from './editaisReferencia';
 
 /**
- * Polícias Civis do Maranhão e do Tocantins (editais de 2026), Polícia Federal (2025) e Polícia Rodoviária Federal (2021).
+ * Polícias Civis do Maranhão e do Tocantins (editais de 2026), Polícia Penal do Maranhão (2026), Polícia Federal (2025),
+ * Polícia Rodoviária Federal (2021) e Polícia Penal Federal (Depen, 2020).
  * Matérias, números e regras conferidos em cada edital.
  * O quadro segue o formato de editaisReferencia.ts; "bloco=id" mantém o ID antigo do tópico e o progresso do aluno.
  */
+
+const SEAP_MA = 'https://cdn.cebraspe.org.br/concursos/SEAP_MA_26_INSPETOR_MONITOR/arquivos/F4128FEF48467ECD44F454AF1C39E7723829034486E0BE2BF1D1B803914B8742.pdf';
 
 /** Edital de cada carreira. O teste físico (tafEditais.ts) usa o mesmo documento. */
 export const REFERENCIAS_POLICIAIS: Record<string, EditalReferencia> = {
@@ -114,6 +117,78 @@ export const REFERENCIAS_POLICIAIS: Record<string, EditalReferencia> = {
       'criminologia|Criminologia|3|1|crimin=pcma-susp-crim crimin-prev',
     ],
   },
+  'pp-ma': {
+    banca: 'CEBRASPE / CESPE', bancaId: 'cebraspe', ano: '2026',
+    edital: 'Edital nº 1 da SEAP/MA, de 21/7/2026, atualizado pelo Edital nº 2 (Inspetor de Polícia Penal)',
+    fonteUrl: SEAP_MA,
+    formato: 'ME5', pontos: 80, minimo: 40,
+    regraMinima: 'Mínimo de 40 pontos na objetiva e de 5 pontos na discursiva.',
+    discursiva: 'Texto dissertativo de até 30 linhas sobre tema de Atualidades, 10 pontos. A nota é NC − (2 × NE ÷ TL): conteúdo menos 2 vezes os erros de português divididos pelas linhas escritas',
+    duracao: '5 horas para a objetiva e a discursiva',
+    escolaridade: 'Nível superior em qualquer área e CNH categoria B',
+    vagas: '305 imediatas (244 para homens e 61 para mulheres) e 305 de cadastro de reserva, num total de 610',
+    divisaoEstimada: 'pela contagem das questões da prova de 2026. O edital fixa só o total de cada bloco: 30 e 50',
+    quadro: [
+      'portugues|Língua Portuguesa|8|1|port-interp=pp-ma-pp-port-1 port-tipos port-ortog port-morf port-sint port-pont port-gram=pp-ma-pp-port-2 port-conc port-reg port-sem geo-red',
+      'rlm|Raciocínio Lógico|4|1|rlm-logica=pp-ma-pp-rlm rlm-assoc rlm-conj rlm-mat mat-basica mat-geo mat-matriz',
+      'geohistoria-ma|História e Geografia do Maranhão|12|1|ma-hist-col ma-hist-prov ma-hist-adesao ma-hist-rep ma-geo-fis ma-geo-eco ma-cult',
+      'informatica|Informática|6|1|inf-so inf-ms inf-plan inf-net inf-seg=pp-ma-pp-inf',
+      'dir-administrativo|Direito Administrativo|8|1|adm-atos adm-pod adm-ag adm-proc adm-resp=pp-ma-pp-adm adm-improb',
+      'dir-constitucional|Direito Constitucional|8|1|const-teoria const-princ const-5 const-nac const-org const-adm const-pod const-144=pp-ma-pp-const-1 const-ordsoc ma-const',
+      'dir-penal|Direito Penal|10|1|penal-lei penal-geral penal-erro penal-ilic penal-conc penal-vida penal-patr penal-sex penal-incol penal-fe penal-adm=pp-ma-pp-penal',
+      'dir-processual-penal|Direito Processual Penal|10|1|cpp-princ cpp-ip cpp-acao cpp-comp cpp-prisao cpp-prova cpp-rec cpp-proc',
+      'direitos-humanos|Direitos Humanos|7|1|dh-teoria dh-trat dh-mandela=pp-ma-pp-dh dh-pndh',
+      'execucao-penal|Legislação Extravagante e Penitenciária|7|1|lep-org=pp-ma-pp-lep-1 lep-trab lep-falta=pp-ma-pp-lep-2 lep-disc lep-prog lep-inc pp-ec104 pp-lei pp-dever pp-cnpcp pp-monit pp-saude leg-tortura leg-armas adm-corrup leg-orcrim=pp-ma-pp-leg leg-abuso leg-hediondos leg-drogas susp',
+    ],
+  },
+  'ma-monitor-ressocializacao': {
+    banca: 'CEBRASPE / CESPE', bancaId: 'cebraspe', ano: '2026',
+    edital: 'Edital nº 1 da SEAP/MA, de 21/7/2026, atualizado pelo Edital nº 2 (Monitor de Ressocialização)',
+    fonteUrl: SEAP_MA,
+    formato: 'ME5', pontos: 60, minimo: 30,
+    regraMinima: 'Mínimo de 30 pontos na objetiva e de 5 pontos na discursiva.',
+    discursiva: 'Texto dissertativo de até 30 linhas sobre tema de Atualidades, 10 pontos. A nota é NC − (2 × NE ÷ TL): conteúdo menos 2 vezes os erros de português divididos pelas linhas escritas',
+    duracao: '4 horas para a objetiva e a discursiva',
+    escolaridade: 'Nível médio e CNH categoria B',
+    vagas: '450 imediatas (360 para homens e 90 para mulheres) e 450 de cadastro de reserva, num total de 900',
+    divisaoEstimada: 'pela contagem das questões da prova de 2026. O edital fixa só o total de cada bloco: 30 e 30',
+    quadro: [
+      'portugues|Língua Portuguesa|8|1|port-interp port-tipos port-ortog port-morf port-sint port-pont port-gram port-conc port-reg port-sem geo-red',
+      'rlm|Raciocínio Lógico|4|1|rlm-logica rlm-assoc rlm-conj rlm-mat mat-basica mat-geo mat-matriz',
+      'geohistoria-ma|História e Geografia do Maranhão|12|1|ma-hist-col ma-hist-prov ma-hist-adesao ma-hist-rep ma-geo-fis ma-geo-eco ma-cult',
+      'informatica|Informática|6|1|inf-so inf-ms inf-plan inf-net inf-seg',
+      'dir-administrativo|Noções de Direito Administrativo|6|1|adm-atos adm-org adm-pod adm-ag adm-resp adm-proc adm-improb adm-lic',
+      'dir-constitucional|Noções de Direito Constitucional|6|1|const-5 const-nac const-pod const-144 const-ordsoc',
+      'dir-penal|Noções de Direito Penal|6|1|penal-geral penal-ilic penal-conc penal-vida penal-patr penal-sex penal-fam penal-fe penal-adm',
+      'direitos-humanos|Direitos Humanos|6|1|dh-teoria dh-trat dh-mandela',
+      'execucao-penal|Legislação Extravagante e Penitenciária|6|1|lep-org lep-trab lep-falta lep-disc lep-prog lep-inc pp-ec104 pp-lei pp-dever leg-tortura leg-armas adm-corrup leg-orcrim leg-abuso leg-hediondos cpp-prisao leg-drogas',
+    ],
+  },
+  'policia-penal': {
+    banca: 'CEBRASPE / CESPE', bancaId: 'cebraspe', ano: '2020',
+    edital: 'Edital nº 1 do Depen, de 4/5/2020 (Agente Federal de Execução Penal, hoje policial penal federal)',
+    fonteUrl: 'https://cdn.cebraspe.org.br/concursos/DEPEN_20/arquivos/ED_1_DEPEN_2020_ABT.PDF',
+    formato: 'CE', pontos: 120, minimo: 36,
+    regraMinima: 'Mínimo de 36 pontos na soma ponderada, 6 acertos líquidos no bloco I, 10 no bloco II e 8 no bloco III. Na discursiva, o mínimo é 10 de 20.',
+    discursiva: 'Texto dissertativo de até 30 linhas sobre justiça criminal, sistema prisional ou segurança pública, 20 pontos',
+    duracao: '4h30 para a objetiva e a discursiva',
+    escolaridade: 'Nível médio e CNH categoria B no edital de 2020',
+    vagas: '294 vagas de agente no edital de 2020',
+    divisaoEstimada: 'pela contagem dos itens da prova. O edital fixa só o total e o peso de cada bloco: 30 itens com peso 0,75, 50 com peso 0,75 e 40 com peso 1,5',
+    quadro: [
+      'execucao-penal|Bloco III · Execução Penal e Sistema Penitenciário Federal|40|1.5|lep-org=lep-assistencias-trabalho lep-trab lep-falta=lep-disciplina-rdd lep-disc lep-prog=lep-progressao-remicao lep-inc pp-ec104=pp-sistema-federal-ma pp-spf dh-forca susp',
+      'portugues|Bloco I · Língua Portuguesa|13|0.75|port-interp=interpretacao-coesao port-tipos port-ortog port-morf port-sint port-pont port-gram port-conc port-reg port-sem port-redof red-manual',
+      'etica-servico-publico|Bloco I · Ética no Serviço Público|6|0.75|etica etica-gov adm-corrup',
+      'rlm|Bloco I · Raciocínio Lógico|5|0.75|rlm-logica=proposicoes-tabelas rlm-neg rlm-arg rlm-conj rlm-mat rlm-comb mat-matriz',
+      'informatica|Bloco I · Informática|6|0.75|inf-net inf-win inf-off inf-plan inf-seg inf-hw ti-bd',
+      'constitucional|Bloco II · Direito Constitucional|6|0.75|const-5 const-nac const-pod const-144',
+      'dir-administrativo|Bloco II · Direito Administrativo|8|0.75|adm-8112 adm-pod adm-lic adm-resp=dir-constitucional-pp adm-proc',
+      'dir-penal|Bloco II · Direito Penal|10|0.75|penal-lei penal-geral penal-ilic penal-vida penal-patr penal-fe penal-adm',
+      'dir-processual-penal|Bloco II · Direito Processual Penal|8|0.75|cpp-princ cpp-ip cpp-acao cpp-prisao cpp-proc cpp-rec',
+      'direitos-humanos|Bloco II · Direitos Humanos e Participação Social|10|0.75|dh-teoria dh-trat=dh-tratados-dudh-edital dh-mandela=mandela-bangkok dh-pndh',
+      'legislacao-especial|Bloco II · Legislação Especial|8|0.75|leg-tortura=crimes-execucao-tortura leg-orcrim leg-lavagem leg-abuso adm-improb leg-armas leg-drogas leg-hediondos',
+    ],
+  },
 };
 
 const PCTO = montarConcurso('pcto-investigador', {
@@ -179,4 +254,49 @@ const PRF = montarConcurso('prf-policial', {
   },
 }, REFERENCIAS_POLICIAIS['prf-policial'], 'prf');
 
-export const EDITAIS_POLICIAIS_DATA: Concurso[] = [PCMA, PCTO, PF, PRF];
+const PAGINA_SEAP_MA = 'https://www.cebraspe.org.br/concursos/seap_ma_26_inspetor_monitor';
+const SITUACAO_SEAP_MA: Concurso['situacao'] = {
+  rotulo: 'Provas aplicadas em 13/12/2026',
+  texto: 'A trilha segue o edital de 2026 e serve para a próxima seleção. O gabarito das questões reais desta prova ainda é o preliminar, e o resultado está previsto para 19/1/2027.',
+  fonteNome: 'Página do concurso no Cebraspe',
+  fonteUrl: PAGINA_SEAP_MA,
+};
+
+const PPMA = montarConcurso('pp-ma', {
+  nome: 'Polícia Penal do Maranhão (SEAP-MA)',
+  sigla: 'PP-MA',
+  orgao: 'Secretaria de Estado de Administração Penitenciária do Maranhão',
+  cargo: 'Inspetor de Polícia Penal',
+  linkPaginaOficial: PAGINA_SEAP_MA,
+  uf: 'MA', regiao: 'Nordeste', categoria: 'POLICIA_PENAL', subcategoria: 'Polícia Penal Estadual', destaque: true,
+  remuneracao: 'R$ 8.638,77 iniciais, 40 horas semanais',
+  situacao: SITUACAO_SEAP_MA,
+}, REFERENCIAS_POLICIAIS['pp-ma'], 'ppma');
+
+const MONITOR_MA = montarConcurso('ma-monitor-ressocializacao', {
+  nome: 'Monitor de Ressocialização do Maranhão (SEAP-MA)',
+  sigla: 'MONITOR-MA',
+  orgao: 'Secretaria de Estado de Administração Penitenciária do Maranhão',
+  cargo: 'Monitor de Ressocialização',
+  linkPaginaOficial: PAGINA_SEAP_MA,
+  uf: 'MA', regiao: 'Nordeste', categoria: 'POLICIA_PENAL', subcategoria: 'Sistema Penitenciário Estadual', destaque: true,
+  remuneracao: 'R$ 1.822,34 iniciais, 40 horas semanais',
+  situacao: SITUACAO_SEAP_MA,
+}, REFERENCIAS_POLICIAIS['ma-monitor-ressocializacao'], 'mrma');
+
+const PPF = montarConcurso('policia-penal', {
+  nome: 'Polícia Penal Federal (SENAPPEN)',
+  sigla: 'POL-PENAL',
+  orgao: 'Secretaria Nacional de Políticas Penais, Ministério da Justiça e Segurança Pública',
+  cargo: 'Policial Penal Federal',
+  linkPaginaOficial: 'https://www.gov.br/senappen',
+  uf: 'BR', regiao: 'Nacional', categoria: 'POLICIA_PENAL', subcategoria: 'Polícia Penal Federal', destaque: true,
+  situacao: {
+    rotulo: 'Sem edital novo publicado',
+    texto: 'O último concurso é o de 2020, quando o órgão se chamava Depen. A trilha segue o edital dele, e as aulas usam a lei em vigor. O próximo edital pode mudar matérias, pesos e escolaridade.',
+    fonteNome: 'Edital nº 1 do Depen, de 2020',
+    fonteUrl: REFERENCIAS_POLICIAIS['policia-penal'].fonteUrl,
+  },
+}, REFERENCIAS_POLICIAIS['policia-penal'], 'ppf');
+
+export const EDITAIS_POLICIAIS_DATA: Concurso[] = [PCMA, PCTO, PF, PRF, PPMA, MONITOR_MA, PPF];

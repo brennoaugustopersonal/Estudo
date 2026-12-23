@@ -15,7 +15,7 @@ export const TEORIA_NOVOS_MODULOS_CARREIRAS: ModuloDisciplinaTeoria[] = [
     id: 'execucao-penal',
     nome: 'Execução Penal (LEP), Polícia Penal MA & Sistema Federal',
     sigla: 'LEP / PP',
-    concursosAlvo: ['policia-penal'],
+    concursosAlvo: ['policia-penal', 'pp-ma', 'ma-monitor-ressocializacao'],
     descricao:
       'Lei de Execução Penal (Lei nº 7.210/1984 atualizada pelo Pacote Anticrime e Lei 14.843/2024), RDD, Faltas Graves, Progressão Art. 112, Remição, Polícia Penal MA (Lei 11.342/20) e Regras de Mandela.',
     topicos: [
@@ -100,7 +100,7 @@ export const TEORIA_NOVOS_MODULOS_CARREIRAS: ModuloDisciplinaTeoria[] = [
         subtitulo: 'Art. 144 § 5º-A CF, Lei 11.671/2008 (Presídios Federais) e Regras Mínimas da ONU (Mandela & Bangkok)',
         artigosOuFundamentos: [
           'EC nº 104/2019 (Art. 144, § 5º-A CF): Instituiu as Polícias Penais federal, estaduais e distrital, incumbidas da custódia, da ordem e disciplina e da segurança dos estabelecimentos penais (redação da EC nº 142/2026)',
-          'Lei Estadual nº 11.342/2020 (MA): Regulamenta a Polícia Penal do Estado do Maranhão no âmbito da SEAP-MA',
+          'Lei Estadual nº 11.342/2020 (MA): institui a Polícia Penal do Maranhão, vinculada à SEAP-MA',
           'Lei nº 11.671/2008 (Sistema Penitenciário Federal): Prazo de permanência de até 3 anos (renovável por iguais períodos — Pacote Anticrime)',
           'Regras de Mandela (ONU): Proíbe isolamento solitário indefinido e solitário prolongado (> 15 dias consecutivos); Regras de Bangkok protegem mulheres presas e gestantes',
         ],

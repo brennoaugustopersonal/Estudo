@@ -54,6 +54,12 @@ const formatoDoEdital = (concurso: Concurso) =>
 const rotuloDuracao = (min: number) =>
   min < 60 ? `${min} min` : `${Math.floor(min / 60)}h${min % 60 ? String(min % 60).padStart(2, '0') : ''}`;
 
+/** Com pesos, um erro anula um acerto da mesma matéria, e não um ponto fixo. */
+const textoDoDesconto = (fator: number, pesos?: Record<string, number>) =>
+  !pesos ? `cada erro desconta ${fator.toLocaleString('pt-BR')} ponto`
+    : fator === 1 ? 'cada erro desconta o valor da própria questão'
+    : `cada erro desconta ${fator.toLocaleString('pt-BR')} do valor da questão`;
+
 const penalidadeDoEdital = ({ regrasPontuacao }: Concurso) =>
   regrasPontuacao.temPenalizacaoErro ? regrasPontuacao.fatorPenalizacao : 0;
 
@@ -676,7 +682,7 @@ export const SimuladoView: React.FC = () => {
                     </strong>
                     {' '}· {rotuloDuracao(previaAdaptativa.duracaoMinutosSugerida)}{previaAdaptativa.tempoDoEdital && ', como no edital'} ·{' '}
                     {previaAdaptativa.fatorPenalidadeSugerido > 0
-                      ? `cada erro desconta ${previaAdaptativa.fatorPenalidadeSugerido.toLocaleString('pt-BR')} ponto`
+                      ? textoDoDesconto(previaAdaptativa.fatorPenalidadeSugerido, previaAdaptativa.pesos)
                       : 'erro não desconta ponto'}
                     {' '}· corte de {corteAdaptativo}{previaAdaptativa.pesos && ` de ${previaAdaptativa.pontosMaximos.toLocaleString('pt-BR')}`} pontos
                   </>
@@ -1641,7 +1647,7 @@ export const SimuladoView: React.FC = () => {
 
             {fatorPenalidadeCustom > 0 && (
               <p className="px-1 text-xs leading-relaxed text-slate-600">
-                Cada erro desconta {fatorPenalidadeCustom.toLocaleString('pt-BR')} ponto. Na dúvida total, deixe em branco.
+                {textoDoDesconto(fatorPenalidadeCustom, pesos).replace('cada', 'Cada')}. Na dúvida total, deixe em branco.
               </p>
             )}
           </div>
@@ -2073,7 +2079,7 @@ export const SimuladoView: React.FC = () => {
                             <span className="text-rose-700 font-semibold inline-flex items-center gap-1">
                               <XCircle className="w-3.5 h-3.5" />
                               {fatorPenalidadeCustom > 0
-                                ? `−${fatorPenalidadeCustom.toLocaleString('pt-BR')} ponto`
+                                ? `−${(fatorPenalidadeCustom * (pesos?.[q.id] ?? 1)).toLocaleString('pt-BR')} ponto`
                                 : '0 pontos'}
                             </span>
                           )}

@@ -598,7 +598,7 @@ const DIPLOMAS_LEI_SECA_RAW: DiplomaLegal[] = [
     ultimaAtualizacao: 'Atualizada até a Lei nº 15.410/2026 (progressão das Leis 15.358 e 15.402/2026)',
     resumoEstrategico:
       'Matéria central da Polícia Penal (SEAP-MA / SENAPPEN) e frequente em PCMA/PF. Memorize os prazos do RDD (até 2 anos), isolamento preventivo (até 10 dias), percentuais do art. 112 (de 1/6 a 85%, redação de 2026), remição 3:1 trabalho / 12h estudo e as mudanças da Lei 14.843/2024.',
-    concursosAlvo: ['policia-penal', 'pcma-investigador', 'pf-agente'],
+    concursosAlvo: ['policia-penal', 'pp-ma', 'ma-monitor-ressocializacao', 'pcma-investigador', 'pf-agente'],
     artigos: [
       {
         id: 'lep-art50-52-rdd',
@@ -949,7 +949,7 @@ const DIPLOMAS_LEI_SECA_RAW: DiplomaLegal[] = [
     ultimaAtualizacao: 'Atualizado com Lei Orgânica Nacional das Polícias Civis (Lei 14.735/23)',
     resumoEstrategico:
       'Normas institucionais estaduais do Maranhão: Estatuto da Polícia Civil do MA (Lei 8.508/06) combinado com a nova nomenclatura de Oficial Investigador de Polícia (Lei 14.735/23), Estatuto dos Policiais Militares do MA (Lei 6.513/95) e carreira de Policial Penal do MA (Lei 11.342/20).',
-    concursosAlvo: ['pcma-investigador', 'pmma-soldado', 'policia-penal'],
+    concursosAlvo: ['pcma-investigador', 'pmma-soldado', 'pp-ma', 'ma-monitor-ressocializacao'],
     artigos: [
       {
         id: 'ma-pcma-8508',
@@ -991,6 +991,35 @@ const DIPLOMAS_LEI_SECA_RAW: DiplomaLegal[] = [
         lacunas: ['força auxiliar e reserva do Exército', 'hierarquia e disciplina', 'postos (oficiais)', 'graduações (praças)'],
         disciplinaId: 'legislacao-estadual',
         topicoRelacionado: 'Estatuto da PMMA (Lei 6.513/95)',
+        incidencia: 'ALTA',
+      },
+      {
+        id: 'ma-pp-11342-art2',
+        numero: 'Lei MA nº 11.342/2020, art. 2º',
+        epigrafe: 'Instituição da Polícia Penal do Maranhão',
+        texto:
+          'Fica instituída, no âmbito do Poder Executivo, como órgão do Sistema de Segurança Pública, a Polícia Penal do Estado do Maranhão, que tem por atribuição realizar a segurança dos estabelecimentos penais estaduais. § 1º A Polícia Penal integrará a estrutura da Secretaria de Estado de Administração Penitenciária - SEAP. § 2º O preenchimento do quadro de servidores da Polícia Penal dar-se-á, exclusivamente, por meio de concurso público e por meio da transformação dos cargos efetivos de Inspetor Estadual de Execução Penal e de Agente Estadual de Execução Penal em Inspetor de Polícia Penal.',
+        grifos: [
+          { trecho: 'realizar a segurança dos estabelecimentos penais estaduais', tipo: 'PEGADINHA', nota: 'A lei não dá à Polícia Penal a investigação de crimes comuns, que é da polícia judiciária.' },
+          { trecho: 'exclusivamente, por meio de concurso público', tipo: 'EXCECAO', nota: 'A única outra via é a transformação dos dois cargos citados no próprio parágrafo.' },
+        ],
+        lacunas: ['Poder Executivo', 'segurança dos estabelecimentos penais estaduais', 'Secretaria de Estado de Administração Penitenciária', 'concurso público'],
+        disciplinaId: 'execucao-penal',
+        topicoRelacionado: 'Polícia Penal do Maranhão (Lei 11.342/2020)',
+        incidencia: 'ALTA',
+      },
+      {
+        id: 'ma-pp-11342-art4',
+        numero: 'Lei MA nº 11.342/2020, art. 4º',
+        epigrafe: 'Atribuições do Inspetor de Polícia Penal',
+        texto:
+          'As atribuições dos cargos de Inspetor de Polícia Penal I e II, que integram a Polícia Penal Estadual são essenciais, próprias e típicas de Estado, têm caráter técnico-científico, na forma da Constituição Federal de 1988.',
+        grifos: [
+          { trecho: 'essenciais, próprias e típicas de Estado', tipo: 'PEGADINHA', nota: 'Por serem típicas de Estado, não podem ser entregues a empresa terceirizada.' },
+        ],
+        lacunas: ['essenciais', 'típicas de Estado', 'caráter técnico-científico'],
+        disciplinaId: 'execucao-penal',
+        topicoRelacionado: 'Polícia Penal do Maranhão (Lei 11.342/2020)',
         incidencia: 'ALTA',
       },
     ],

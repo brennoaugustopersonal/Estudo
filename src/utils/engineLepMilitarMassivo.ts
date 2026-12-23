@@ -95,10 +95,10 @@ const NUCLEOS_LEP_MILITAR: NucleoLepMil[] = [
     fundamento: 'Arts. 3º, 5º e 10 da Lei 11.671/2008 (Lei 13.964/2019)', url: URL_LEP,
   },
   {
-    id: 'lp06', disciplinaId: 'execucao-penal', concursos: ['policia-penal'],
+    id: 'lp06', disciplinaId: 'execucao-penal', concursos: ['policia-penal', 'pp-ma', 'ma-monitor-ressocializacao'],
     topicoId: 'policia-penal-ma-ec104', topicoNome: 'Polícia Penal Constitucional (EC 104/19) e Lei Estadual MA 11.342/2020',
     tema: 'constitucionalização da Polícia Penal (Art. 144, VI, CF) e estrutura da Polícia Penal do Maranhão (SEAP-MA)',
-    correta: 'a EC 104/2019 incluiu as Polícias Penais (federal, estaduais e distrital) no Art. 144 da CF/88 como órgãos de segurança pública responsáveis pela segurança dos estabelecimentos penais; no Maranhão, a Lei 11.342/2020 estruturou a Polícia Penal vinculada à SEAP-MA com atribuições de custódia, escolta e inteligência penitenciária',
+    correta: 'a EC 104/2019 incluiu as Polícias Penais (federal, estaduais e distrital) no Art. 144 da CF/88 como órgãos de segurança pública responsáveis pela segurança dos estabelecimentos penais; no Maranhão, a Lei 11.342/2020 instituiu a Polícia Penal, vinculada à SEAP-MA e incumbida da segurança dos estabelecimentos penais estaduais',
     falsa: 'as Polícias Penais permanecem fora do rol do Art. 144 da CF/88 e vinculam-se obrigatoriamente ao Poder Judiciário estadual',
     distratores: [
       'a EC 104/2019 permitiu o preenchimento de cargos efetivos da Polícia Penal por contratação temporária sem concurso público',
@@ -281,7 +281,7 @@ const ASPECTOS_NUCLEOS: Record<string, AspectoNucleo[]> = {
   lp06: [
     { rotulo: 'Polícias Penais na Constituição', texto: 'a EC 104/2019 incluiu as Polícias Penais federal, estaduais e distrital no Art. 144 da CF/88 como órgãos de segurança pública' },
     { rotulo: 'competência constitucional das Polícias Penais', texto: 'compete às Polícias Penais a segurança dos estabelecimentos penais' },
-    { rotulo: 'estrutura da Polícia Penal do Maranhão', texto: 'a Lei 11.342/2020 estruturou a Polícia Penal do Maranhão vinculada à SEAP-MA, com atribuições de custódia, escolta e inteligência penitenciária' },
+    { rotulo: 'estrutura da Polícia Penal do Maranhão', texto: 'a Lei 11.342/2020 instituiu a Polícia Penal do Maranhão, vinculada à SEAP-MA e incumbida da segurança dos estabelecimentos penais estaduais' },
   ],
   lp07: [
     { rotulo: 'tipos de estabelecimento penal', texto: 'a penitenciária destina-se ao regime fechado, a colônia agrícola ou industrial ao semiaberto, a casa do albergado ao aberto e a cadeia pública ao preso provisório' },

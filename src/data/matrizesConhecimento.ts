@@ -964,11 +964,11 @@ export const FATOS_NORMATIVOS: FatoNormativo[] = [
     disciplinaId: 'execucao-penal',
     topicoId: 'policia-penal-ma-federal',
     topicoNome: 'Polícia Penal do MA (Lei nº 11.342/2020) e Sistema Penitenciário Federal (Lei nº 11.671/08)',
-    concursos: ['policia-penal'],
+    concursos: ['policia-penal', 'pp-ma', 'ma-monitor-ressocializacao'],
     leiRef: 'Lei Estadual MA nº 11.342/2020 + Lei Federal nº 11.671/2008',
     fonteUrl: 'https://www.planalto.gov.br/ccivil_03/_ato2007-2010/2008/lei/l11671.htm',
     contexto: 'Sobre a Polícia Penal do Maranhão e o Sistema Penitenciário Federal (SPF)',
-    afirmacaoCorreta: 'no Maranhão, a Lei nº 11.342/2020 regulamentou a Polícia Penal vinculada à SEAP, e na esfera federal (Lei nº 11.671/2008 com Pacote Anticrime), a permanência em presídio federal de segurança máxima é de até 3 anos, renovável por iguais períodos mediante decisão judicial motivada',
+    afirmacaoCorreta: 'no Maranhão, a Lei nº 11.342/2020 instituiu a Polícia Penal vinculada à SEAP, e na esfera federal (Lei nº 11.671/2008 com Pacote Anticrime), a permanência em presídio federal de segurança máxima é de até 3 anos, renovável por iguais períodos mediante decisão judicial motivada',
     afirmacaoErrada: 'a inclusão e a permanência de preso em estabelecimento penal federal de segurança máxima têm prazo máximo improrrogável de 360 dias',
     motivoErro: 'O Pacote Anticrime (Lei 13.964/19) alterou o art. 10, § 1º da Lei 11.671/2008: prazo de até 3 ANOS, renovável por iguais períodos.',
     distratores: [

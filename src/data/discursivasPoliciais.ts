@@ -5,13 +5,16 @@ type Aspecto = [aspecto: string, pontos: number, descricao: string];
 const FORMATO_PCTO = 'Redação no formato do edital de 2026: até 15 linhas, 20 pontos, mínimo de 10.';
 const FORMATO_PCMA = 'Redação no formato do edital de 2026: até 30 linhas, 20 pontos, mínimo de 10.';
 
-const caso = (concursoId: string, formato: string, linhas: number, prefixo: string) =>
+const FORMATO_SEAP = 'Redação no formato do edital de 2026 (Inspetor e Monitor): até 30 linhas, 10 pontos, mínimo de 5. Até 0,50 ponto vale a apresentação e a estrutura do texto.';
+
+const caso = (concursoId: string, formato: string, linhas: number, prefixo: string, para?: string[]) =>
   (n: string, titulo: string, situacao: string, aspectos: Aspecto[], padrao: string, dicas: string[]): ProvaDiscursivaCaso => ({
     id: `discursiva-${prefixo}-${n}`,
     concursoId,
+    ...(para && { para }),
     titulo,
     contextoCasoPratico: `${formato}\n\n${situacao}`,
-    perguntaComando: `Redija um texto dissertativo de até ${linhas} linhas e aborde, necessariamente:\n${aspectos.map(([a], i) => `${i + 1}. ${a}`).join(';\n')}.`,
+    perguntaComando: `Redija um texto dissertativo de até ${linhas} linhas e aborde, necessariamente:\n${aspectos.filter((a) => a !== APRESENTACAO).map(([a], i) => `${i + 1}. ${a}`).join(';\n')}.`,
     padraoRespostaOficial: padrao,
     criteriosAvaliacao: aspectos.map(([criterio, pesoMaximo, descricao]) => ({ criterio, pesoMaximo, descricao })),
     dicasRedacaoBanca: dicas,
@@ -19,10 +22,14 @@ const caso = (concursoId: string, formato: string, linhas: number, prefixo: stri
 
 const pcto = caso('pcto-investigador', FORMATO_PCTO, 15, 'pcto');
 const pcma = caso('pcma-investigador', FORMATO_PCMA, 30, 'pcma-red');
+const seap = caso('pp-ma', FORMATO_SEAP, 30, 'ppma', ['ma-monitor-ressocializacao']);
 
 const DESCONTO = 'A nota é NC − (4 × NE ÷ TL). Em 15 linhas, cada erro de português custa cerca de 0,27 ponto: guarde dois minutos para revisar.';
 
-/** Casos escritos para treino, com as leis conferidas nos textos do app. Não são temas oficiais. */
+const DESCONTO_SEAP = 'A nota é NC − (2 × NE ÷ TL). Em 30 linhas, cada erro de português custa cerca de 0,07 ponto. Texto mais curto aumenta esse custo.';
+const APRESENTACAO: Aspecto = ['apresentação e estrutura do texto', 0.5, 'Letra legível, margens respeitadas, parágrafos marcados e ideias em ordem.'];
+
+/** Casos escritos para treino, com as leis conferidas nos textos do app. Só os marcados como “tema oficial” caíram em prova. */
 export const CASOS_DISCURSIVOS_POLICIAIS: ProvaDiscursivaCaso[] = [
   pcto('01', 'PC-TO: oficial investigador e cadeia de custódia do celular apreendido',
     'Em diligência em Palmas, um oficial investigador encontra um celular no local de um furto mediante fraude eletrônica. Um colega afirma que só o antigo escrivão poderia cuidar do aparelho e sugere guardá-lo no bolso até a delegacia.',
@@ -124,4 +131,44 @@ export const CASOS_DISCURSIVOS_POLICIAIS: ProvaDiscursivaCaso[] = [
     ],
     'Uma investigação atual pode reunir milhares de mensagens, horas de áudio e extensas planilhas bancárias. A inteligência artificial ajuda a separar o que importa: transcreve conversas, aponta transações repetidas e encontra ligações entre casos de cidades diferentes. O tempo poupado volta para o trabalho de rua e para a análise.\nO risco está em tratar o resultado como verdade. O reconhecimento facial pode apontar a pessoa errada, sobretudo com imagem ruim ou com dados de treinamento pouco variados. Transcrições trocam palavras. Se o erro não é percebido, um inocente pode ser preso, e a presunção de inocência deixa de valer na prática. Há ainda o sigilo: dados de investigação não podem ser colocados em serviço externo sem controle.\nPor isso, a tecnologia deve indicar caminhos, nunca concluir sozinha. O resultado precisa ser conferido por servidor, confirmado por prova independente e descrito nos autos, com a ferramenta e o método usados, para que a defesa possa contestá-lo. O acesso a comunicações e a registros continua a depender de ordem judicial, por mais fácil que seja obtê-los.\nUsada assim, a inteligência artificial torna a investigação mais rápida sem torná-la menos justa. A máquina organiza; quem responde pela conclusão é o agente público.',
     ['Mostre os dois lados e feche com uma posição. Texto que só elogia ou só critica perde força.', 'Dê um exemplo concreto de erro e a conferência que o evitaria.']),
+  seap('01', 'SEAP/MA 2026, tema oficial do Inspetor: o trabalho obrigatório como fator de ressocialização',
+    'Tema da prova de 13/12/2026, com o espelho reescrito em resumo a partir do padrão de resposta do Cebraspe.\n\nO art. 31 da Lei de Execução Penal obriga o condenado à pena privativa de liberdade ao trabalho, na medida de suas aptidões e capacidade. Faltam vagas de trabalho nas unidades, e parte das que existem não ensina uma profissão.',
+    [
+      ['o trabalho como dever e direito, com finalidade educativa e de reinserção social', 4, 'Tratar dos quatro pontos do espelho: dever, direito, finalidade educativa e reinserção. Ajudam a recusa como falta grave, a remuneração e a remição de um dia por três trabalhados.'],
+      ['o contraste entre qualificação e mera exploração', 3.5, 'Comparar trabalho que forma com ocupação repetitiva ou mão de obra barata e ligar o contraste à superlotação e à falta de vagas.'],
+      ['o respeito aos direitos humanos na aplicação do art. 31 da LEP', 2, 'Distinguir trabalho obrigatório de trabalho forçado e citar salubridade, segurança, integridade e remuneração.'],
+      APRESENTACAO,
+    ],
+    'O trabalho do condenado é, ao mesmo tempo, dever e direito. É dever porque a Lei de Execução Penal o impõe a quem cumpre pena privativa de liberdade e trata a recusa como falta grave. É direito porque o Estado precisa oferecê-lo, com remuneração não inferior a três quartos do salário mínimo e remição de um dia de pena a cada três trabalhados. A finalidade é educar, disciplinar e preparar a volta ao convívio social.\nNa prática, esse ideal esbarra na superlotação e na falta de vagas. Muitas atividades são repetitivas, limitam-se à manutenção da própria unidade ou servem para reduzir custos. Trabalho assim ocupa o tempo, mas não forma. Sem qualificação ligada ao mercado, o egresso sai como entrou, e a reincidência tende a se manter.\nPor fim, obrigatório não significa forçado. O preso conserva todos os direitos não atingidos pela perda da liberdade. O trabalho exige salubridade, segurança, respeito à integridade física e moral e pagamento justo, sem violência nem castigo. Só nessas condições a obrigação do art. 31 se torna instrumento de cidadania.',
+    ['O primeiro aspecto vale 4 pontos: dê a ele o maior parágrafo.', 'O espelho pede a realidade carcerária no segundo aspecto. Texto só teórico perde nota ali.', DESCONTO_SEAP]),
+  seap('02', 'SEAP/MA 2026, tema oficial do Monitor: petróleo e gás na Margem Equatorial brasileira',
+    'Tema da prova de 13/12/2026, com o espelho reescrito em resumo a partir do padrão de resposta do Cebraspe. A prova não informou quanto vale cada aspecto: a divisão abaixo é do app.\n\nA Margem Equatorial vai do Amapá ao Rio Grande do Norte e é tratada como nova fronteira do petróleo no país. Os projetos animam a economia e encontram resistência de órgãos ambientais e de organizações sociais.',
+    [
+      ['as áreas do território maranhense que integram a Margem Equatorial', 3, 'Citar as bacias do Pará-Maranhão e de Barreirinhas e dizer que a exploração é sobretudo no mar, com uma faixa em terra em Barreirinhas.'],
+      ['os impactos econômicos dessa exploração no Maranhão', 3.25, 'Citar dois ou mais: empregos, royalties, aumento do PIB, fornecedores locais e fortalecimento do polo de energia.'],
+      ['os impactos socioambientais dessa exploração no Maranhão', 3.25, 'Citar dois ou mais: risco ao Parcel de Manuel Luís e aos manguezais, prejuízo à pesca artesanal e contradição com a transição energética.'],
+      APRESENTACAO,
+    ],
+    'O Maranhão ocupa posição central na Margem Equatorial, pois abriga duas de suas cinco bacias sedimentares: a do Pará-Maranhão e a de Barreirinhas. A exploração se concentra no mar, em águas profundas, mas Barreirinhas também tem uma pequena faixa em terra firme, com produção em escala reduzida.\nOs ganhos econômicos podem ser expressivos. Estudos do setor, como os da federação das indústrias do estado, projetam aumento do PIB e dezenas de milhares de empregos diretos e indiretos. Royalties e tributos ampliariam a capacidade de investir em saúde, educação e infraestrutura, e pequenas empresas locais poderiam fornecer serviços às plataformas.\nOs riscos, porém, são graves. Um vazamento atingiria o Parcel de Manuel Luís, grande formação de corais, e uma extensa faixa de manguezais. Pescadores artesanais e comunidades ribeirinhas dependem dessas áreas para viver. Além disso, abrir nova fronteira de combustível fóssil contraria as metas de combate à mudança do clima. O licenciamento rigoroso e a escuta dessas comunidades são condições mínimas para que o ganho de poucos não vire prejuízo de muitos.',
+    ['O espelho dá o conceito máximo a quem cita dois ou mais impactos em cada aspecto. Um exemplo só não basta.', 'Número de estudo só entra com a fonte ao lado. Sem lembrar a fonte, escreva a ideia sem o número.', DESCONTO_SEAP]),
+  seap('03', 'SEAP/MA: educação de pessoas privadas de liberdade',
+    'Tema de treino, no estilo do edital.\n\nA Lei de Execução Penal prevê assistência educacional ao preso e permite reduzir a pena pelo estudo. Muitas unidades, porém, não têm sala de aula suficiente nem professores para todos.',
+    [
+      ['a educação como direito e como instrumento de reinserção', 3.5, 'Citar a assistência educacional da LEP (instrução escolar e formação profissional) e a remição de um dia a cada 12 horas de estudo.'],
+      ['os obstáculos para oferecer ensino nas unidades prisionais', 3, 'Discutir superlotação, falta de espaço e de professores, rotina de segurança e baixa escolaridade.'],
+      ['medidas para ampliar o acesso e o papel dos servidores', 3, 'Propor parcerias com a rede de ensino, bibliotecas, ensino a distância e rotina de segurança que permita a aula.'],
+      APRESENTACAO,
+    ],
+    'A pena retira a liberdade, mas não o direito de aprender. A Lei de Execução Penal inclui a instrução escolar e a formação profissional entre as assistências devidas ao preso e permite remir um dia de pena a cada doze horas de frequência escolar. Estudar amplia as chances de emprego e ajuda a romper o ciclo que leva muitos de volta à prisão.\nO acesso, contudo, ainda é limitado. Celas superlotadas ocupam o espaço que seria da escola, faltam professores e a movimentação de presos exige escolta. Parte dos internos chega sem saber ler, o que torna insuficiente a oferta apenas de cursos avançados.\nO avanço depende de convênios com as redes de ensino, de bibliotecas em todas as unidades e de aulas a distância onde não houver professor. Também depende dos servidores: uma rotina de segurança bem planejada garante que a aula aconteça no horário, sem expor ninguém a risco. Escola aberta dentro do presídio protege também quem está fora dele.',
+    ['Três aspectos, três parágrafos. A conclusão pode caber na última frase do terceiro.', 'Não invente percentual de presos que estudam. A ideia vale sem o número.', DESCONTO_SEAP]),
+  seap('04', 'SEAP/MA: desinformação e inteligência artificial',
+    'Tema de treino, no estilo do edital.\n\nVídeos, áudios e imagens criados por inteligência artificial circulam como se fossem reais. Eles já foram usados para aplicar golpes, atacar pessoas e espalhar boatos.',
+    [
+      ['como a inteligência artificial facilita a desinformação', 3.5, 'Explicar que ficou barato e rápido criar voz, rosto e texto falsos e que as redes espalham o que provoca reação.'],
+      ['as consequências para as pessoas e para o serviço público', 3, 'Citar golpes, dano à honra, descrença em fontes confiáveis e boatos que atrapalham a segurança e a saúde.'],
+      ['as formas de enfrentar o problema sem ferir a liberdade de expressão', 3, 'Propor educação digital, checagem, transparência das plataformas e responsabilização prevista em lei.'],
+      APRESENTACAO,
+    ],
+    'Criar uma mentira convincente ficou fácil. Ferramentas de inteligência artificial imitam vozes, trocam rostos em vídeos e escrevem textos em segundos. As redes sociais completam o serviço, porque dão mais alcance ao que provoca medo ou raiva, e não ao que é verdadeiro.\nAs consequências atingem a todos. Famílias perdem dinheiro com ligações que imitam a voz de um parente, e pessoas têm a imagem destruída por montagens. No serviço público, o boato de uma rebelião ou de uma vacina perigosa mobiliza equipes, assusta a população e enfraquece a confiança nas fontes oficiais.\nO combate não exige censura. A escola pode ensinar a verificar a origem de uma informação antes de compartilhá-la. As plataformas devem identificar conteúdo sintético e explicar como distribuem as publicações. Já quem usa a mentira para lesar alguém deve responder na Justiça, com direito de defesa. Liberdade de expressão protege a opinião; não protege a fraude.',
+    ['Evite listar ferramentas e marcas. A banca avalia o argumento.', 'O terceiro aspecto tem uma restrição: a solução precisa respeitar a liberdade de expressão.', DESCONTO_SEAP]),
 ];

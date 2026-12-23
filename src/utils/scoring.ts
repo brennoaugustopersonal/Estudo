@@ -18,7 +18,7 @@ export interface RespostaSimuladoItem {
 
 export interface RegrasPontuacaoSimulado {
   temPenalizacaoErro: boolean;
-  fatorPenalizacao: number; // Ex: 1.0 = cada erro anula 1 acerto; 0.5 = 2 erros anulam 1 acerto
+  fatorPenalizacao: number; // Ex: 1.0 = cada erro anula 1 acerto do mesmo peso; 0.5 = 2 erros anulam 1 acerto
   notaMinimaAprovacao: number;
   pontuacaoMaxima: number;
   blocos?: BlocoCaderno[];
@@ -82,6 +82,7 @@ function pontuarItens(
   let emBranco = 0;
   let anuladas = 0;
   let pontosBrutos = 0;
+  let pesoErrado = 0;
 
   for (const item of respostas) {
     if (item.foiAnulada) {
@@ -104,10 +105,12 @@ function pontuarItens(
       pontosBrutos += peso;
     } else {
       erros++;
+      pesoErrado += peso;
     }
   }
 
-  const penalidadeTotal = regras.temPenalizacaoErro ? erros * regras.fatorPenalizacao : 0;
+  // O edital aplica o peso ao saldo (acertos menos erros): o erro custa o mesmo que o acerto vale.
+  const penalidadeTotal = regras.temPenalizacaoErro ? Math.round(pesoErrado * regras.fatorPenalizacao * 100) / 100 : 0;
   const pontosLiquidosCalculados = pontosBrutos - penalidadeTotal;
   // Pontuação líquida mínima é 0
   const pontosLiquidos = Math.max(0, Math.round(pontosLiquidosCalculados * 100) / 100);
@@ -197,6 +200,7 @@ export function calcularDesempenhoPorDisciplina(
       erros: number;
       emBranco: number;
       pontosBrutos: number;
+      pesoErrado: number;
       pontuacaoMaxima: number;
     }
   >();
@@ -215,6 +219,7 @@ export function calcularDesempenhoPorDisciplina(
         erros: 0,
         emBranco: 0,
         pontosBrutos: 0,
+        pesoErrado: 0,
         pontuacaoMaxima: 0,
       });
     }
@@ -239,12 +244,13 @@ export function calcularDesempenhoPorDisciplina(
       acc.pontosBrutos += peso;
     } else {
       acc.erros += 1;
+      acc.pesoErrado += peso;
     }
   }
 
   return Array.from(mapa.values())
     .map((entry) => {
-      const penalidade = fatorPenalizacao > 0 ? entry.erros * fatorPenalizacao : 0;
+      const penalidade = fatorPenalizacao > 0 ? entry.pesoErrado * fatorPenalizacao : 0;
       const pontosLiquidos = Math.max(
         0,
         Math.round((entry.pontosBrutos - penalidade) * 100) / 100
