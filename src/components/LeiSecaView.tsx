@@ -276,7 +276,7 @@ export const LeiSecaView: React.FC = () => {
                                 <span className={`block text-xs mt-0.5 ${ativa ? 'text-white' : 'text-slate-600'}`}>
                                   {l.norma}
                                   {lidos ? ` · ${lidos} lidos` : ''}
-                                  {l.integral?.mudancas ? ` · ${l.integral.mudancas} mudaram` : ''}
+                                  {l.integral?.mudancas ? ` · ${l.integral.mudancas} ${l.integral.mudancas === 1 ? 'mudou' : 'mudaram'}` : ''}
                                 </span>
                               </button>
                             </li>

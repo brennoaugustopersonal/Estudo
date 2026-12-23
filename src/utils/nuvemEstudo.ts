@@ -264,12 +264,6 @@ export function unirNotas(local: Notas, remotas: Notas): Notas {
   return saida ?? local;
 }
 
-export function unirFlashcards(local: RegistrosFlashcards, remotos: RegistrosFlashcards): RegistrosFlashcards {
-  const novos = Object.entries(remotos).filter(([id, r]) =>
-    !Object.hasOwn(local, id) || r.atualizadoEm > String(local[id].atualizadoEm ?? ''));
-  return novos.length ? { ...local, ...Object.fromEntries(novos) } : local;
-}
-
 export const medalhasGanhas = (medalhas: Medalha[]) =>
   Object.fromEntries(medalhas.flatMap((m) => (m.desbloqueada ? [[m.id, m.dataDesbloqueio ?? '']] : [])));
 

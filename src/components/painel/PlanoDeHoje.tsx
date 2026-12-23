@@ -31,7 +31,7 @@ export const PlanoDeHoje: React.FC = () => {
           {feitos === blocos.length && !folga
             ? 'Tudo feito por hoje.'
             : `${feitos} de ${blocos.length} feitos · faltam ${restante}`}
-          {cronograma.diasRestantesProva !== null && ` · ${cronograma.diasRestantesProva} dias até a prova`}
+          {cronograma.diasRestantesProva !== null && ` · ${cronograma.diasRestantesProva === 1 ? '1 dia' : `${cronograma.diasRestantesProva} dias`} até a prova`}
         </p>
       </div>
       <ul className="divide-y divide-slate-100 mt-2">

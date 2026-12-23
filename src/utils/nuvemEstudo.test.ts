@@ -3,10 +3,11 @@ import assert from 'node:assert/strict';
 import type { ItemRevisaoEspacada, TentativaRegistro } from '../types';
 import { MEDALHAS_PADRAO } from './gamification';
 import {
-  juntar, juntarNotas, lerLinhas, LIMITE_PARTE_BYTES, medalhasGanhas, planejarEnvio, repartir, separarNotas, unirFlashcards,
+  juntar, juntarNotas, lerLinhas, LIMITE_PARTE_BYTES, medalhasGanhas, planejarEnvio, repartir, separarNotas,
   unirHistoricoXP, unirLinhas, unirMedalhas, unirNotas, unirRevisoes, unirTentativas,
   type Estudo, type Linha, type ParteRemota,
 } from './nuvemEstudo';
+import { unirFlashcards } from './studentStorage';
 
 const tentativa = (id: string, extra: Partial<TentativaRegistro> = {}): TentativaRegistro => ({
   id, questaoId: `q-${id}`, respostaUsuario: 'B', acertou: false, tempoSegundos: 42, confianca: 'MEDIA',

@@ -1,5 +1,4 @@
 import type { RegistrosFlashcards } from './flashcards';
-import { unirFlashcards } from './nuvemEstudo';
 
 const areas = {
   dados: 'concursos_plataforma_dados_v2',
@@ -53,6 +52,12 @@ export function gravarAreasLocais(uid: string, dados: AreasLocais) {
 }
 
 // ---- Flashcards: a tela e a sincronização com a nuvem usam os mesmos registros ----
+
+export function unirFlashcards(local: RegistrosFlashcards, remotos: RegistrosFlashcards): RegistrosFlashcards {
+  const novos = Object.entries(remotos).filter(([id, r]) =>
+    !Object.hasOwn(local, id) || r.atualizadoEm > String(local[id].atualizadoEm ?? ''));
+  return novos.length ? { ...local, ...Object.fromEntries(novos) } : local;
+}
 
 let emMemoria: { uid: string; registros: RegistrosFlashcards } | null = null;
 let chegadasDaNuvem = 0;

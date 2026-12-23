@@ -6,7 +6,7 @@ import {
   type ResultadoStatusAcesso,
 } from './subscription';
 
-import { juntar, lerLinhas, type Linha } from './nuvemEstudo';
+import type { Linha } from './nuvemEstudo';
 import { chaveAluno } from './studentStorage';
 
 function lerJsonLocalSeguro(chave: string): unknown {
@@ -84,9 +84,11 @@ export function montarPayloadLgpd(params: {
 async function lerEstudosNaNuvem(uid: string) {
   if (!navigator.onLine) return null;
   try {
-    const [{ collection, doc, getDocFromServer, getDocsFromServer }, { db }] = await Promise.all([
+    const [{ collection, doc, getDocFromServer, getDocsFromServer }, { db }, { juntar, lerLinhas }] = await Promise.all([
       import('firebase/firestore'),
       import('../firebase'),
+      // Sob demanda: traz a lista de editais, pesada demais para a página de abertura.
+      import('./nuvemEstudo'),
     ]);
     const [resumo, partes] = await Promise.all([
       getDocFromServer(doc(db, 'progress', uid)),
