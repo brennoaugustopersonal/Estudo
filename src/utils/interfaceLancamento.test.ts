@@ -97,7 +97,8 @@ test('oferta pública mostra totais e limites de sincronização sem prometer ap
   }
   assert.match(html, /Pix é avulso/);
   assert.match(html, /renovação é automática/);
-  assert.match(html, /histórico completo fica no navegador de origem/);
+  assert.match(html, /caderno de erros e flashcards acompanham sua conta/);
+  assert.match(html, /ficam no navegador de origem: baixe o backup/);
   assert.doesNotMatch(html, /aprovação|Mais escolhido|100% offline|16\.200\+|16 mil/i);
   // O total citado é o de `ACERVO`, que numeros.test.ts confere com o banco de provas.
   assert.deepEqual([...new Set(html.match(/[\d.]+(?= questões de provas oficiais)/g))], [numero(ACERVO.questoesOficiais)]);

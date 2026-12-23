@@ -56,6 +56,8 @@ export function historicoSemRepetidas(apelidos: Map<string, string>, questoes: M
       for (const id of antigas) {
         delete novas[id];
         const destino = atual(id);
+        // A nuvem pode devolver a anotação antiga depois que ela já foi juntada.
+        if (novas[destino]?.includes(notas[id])) continue;
         novas[destino] = [novas[destino], notas[id]].filter((n) => n?.trim()).join('\n\n');
       }
       return novas;

@@ -6,6 +6,7 @@ import {
   type ResultadoStatusAcesso,
 } from './subscription';
 
+import { juntar, lerLinhas, type Linha } from './nuvemEstudo';
 import { chaveAluno } from './studentStorage';
 
 function lerJsonLocalSeguro(chave: string): unknown {
@@ -24,6 +25,7 @@ export function montarPayloadLgpd(params: {
   assinatura: AssinaturaRegistro | null;
   statusAcesso: ResultadoStatusAcesso;
   historicoEstudosJson?: string | null;
+  estudosNaNuvem?: unknown;
 }) {
   const provedorPrincipal = params.user.providerData?.[0]?.providerId ?? 'password';
   const ler = (area: Parameters<typeof chaveAluno>[1]) => lerJsonLocalSeguro(chaveAluno(params.user.uid, area));
@@ -75,17 +77,40 @@ export function montarPayloadLgpd(params: {
       carreirasFavoritas: ler('carreiras'),
       sessaoSimulado: ler('simulado'),
     },
+    estudosNaNuvem: params.estudosNaNuvem ?? null,
   };
 }
 
-export function baixarDadosLgpdUsuario(params: {
+async function lerEstudosNaNuvem(uid: string) {
+  if (!navigator.onLine) return null;
+  try {
+    const [{ collection, doc, getDocFromServer, getDocsFromServer }, { db }] = await Promise.all([
+      import('firebase/firestore'),
+      import('../firebase'),
+    ]);
+    const [resumo, partes] = await Promise.all([
+      getDocFromServer(doc(db, 'progress', uid)),
+      getDocsFromServer(collection(db, 'estudos', uid, 'partes')),
+    ]);
+    return {
+      resumo: resumo.data() ?? null,
+      ...juntar(partes.docs.map((d): [string, Linha[]] => [d.id, lerLinhas(d.data().dados)])),
+    };
+  } catch {
+    return null;
+  }
+}
+
+/** Devolve se o arquivo saiu com o que está na nuvem, além dos dados deste aparelho. */
+export async function baixarDadosLgpdUsuario(params: {
   user: User;
   displayName?: string | null;
   assinatura: AssinaturaRegistro | null;
   statusAcesso: ResultadoStatusAcesso;
   historicoEstudosJson?: string | null;
-}): void {
-  const payload = montarPayloadLgpd(params);
+}): Promise<boolean> {
+  const estudosNaNuvem = await lerEstudosNaNuvem(params.user.uid);
+  const payload = montarPayloadLgpd({ ...params, estudosNaNuvem });
   const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
   const url = URL.createObjectURL(blob);
   const a = document.createElement('a');
@@ -95,4 +120,5 @@ export function baixarDadosLgpdUsuario(params: {
   a.click();
   document.body.removeChild(a);
   window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+  return estudosNaNuvem !== null;
 }

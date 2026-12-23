@@ -2,6 +2,7 @@ import React, { useState, useEffect, lazy, Suspense } from 'react';
 import { AppProvider, useApp } from './context/AppContext';
 import { useAuth } from './context/AuthContext';
 import { useCloudProgressSync } from './hooks/useCloudProgressSync';
+import { useNuvemEstudo } from './hooks/useNuvemEstudo';
 import { TopBar } from './components/TopBar';
 import { MobileBottomNav } from './components/MobileBottomNav';
 import { OfflineIndicator } from './components/OfflineIndicator';
@@ -113,7 +114,11 @@ const Conteudo: React.FC<AreaDoAlunoProps> = ({ aoVoltarAoAdmin, avisoAcessoNega
     concluirOnboarding,
   } = useApp();
   const { statusAcesso, assinatura, perfil, user, isAdmin } = useAuth();
-  const { statusSync, ultimaSyncIso } = useCloudProgressSync(true);
+  const resumoNuvem = useCloudProgressSync(true);
+  const estudoNuvem = useNuvemEstudo(resumoNuvem.pronto);
+  const situacoes = [resumoNuvem.statusSync, estudoNuvem.status];
+  const statusSync = situacoes.includes('error') ? 'error' : situacoes.includes('syncing') ? 'syncing' : resumoNuvem.statusSync;
+  const ultimaSyncIso = [resumoNuvem.ultimaSyncIso, estudoNuvem.salvoEm].reduce((a, b) => (!a || (b && b > a) ? b : a), null);
 
   const [tutorAberto, setTutorAberto] = useState(false);
   const [buscaGlobalAberta, setBuscaGlobalAberta] = useState(false);

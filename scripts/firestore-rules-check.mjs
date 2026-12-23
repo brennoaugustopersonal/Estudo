@@ -106,6 +106,36 @@ try {
   await caso('aluno B não lê progresso do aluno A', () =>
     assert.rejects(getDocFromServer(doc(b, 'progress', uidA)), negado));
 
+  // ---- Caderno de erros e flashcards ----
+  const pasta = (db, uid) => collection(db, 'estudos', uid, 'partes');
+  const parte = (uid, extra = {}) => ({ uid, geracao: '', dados: '[["t1","","q1"]]', updatedAt: serverTimestamp(), ...extra });
+  await caso('aluno grava, lista, troca e apaga as próprias partes do estudo', async () => {
+    for (const id of ['t-2026-12-2', 'x-2026-12-0', 'r-7', 'n-0', 'f-3', 'm-0']) await setDoc(doc(pasta(a, uidA), id), parte(uidA));
+    assert.equal((await getDocsFromServer(pasta(a, uidA))).size, 6);
+    await setDoc(doc(pasta(a, uidA), 'r-7'), parte(uidA, { geracao: 'g2', dados: '[]' }));
+    await deleteDoc(doc(pasta(a, uidA), 'r-7'));
+  });
+  await caso('aluno B não lê, não lista, não grava nem apaga o estudo do aluno A', async () => {
+    await assert.rejects(getDocFromServer(doc(pasta(b, uidA), 'm-0')), negado);
+    await assert.rejects(getDocsFromServer(pasta(b, uidA)), negado);
+    await assert.rejects(setDoc(doc(pasta(b, uidA), 'm-0'), parte(uidA)), negado);
+    await assert.rejects(deleteDoc(doc(pasta(b, uidA), 'm-0')), negado);
+  });
+  await caso('nem o admin lê as respostas e anotações do aluno', () =>
+    assert.rejects(getDocsFromServer(pasta(admin, uidA)), negado));
+  await caso('estudo recusa parte com nome fora do padrão', async () => {
+    for (const id of ['qualquer', 't-2026-13-0', 't-1999-01-0', 'r-100', 'm-1']) {
+      await assert.rejects(setDoc(doc(pasta(a, uidA), id), parte(uidA)), negado);
+    }
+  });
+  await caso('estudo recusa campo extra, dono trocado, hora do aparelho e texto grande demais', async () => {
+    for (const extra of [{ admin: true }, { uid: uidB }, { updatedAt: Timestamp.now() }, { dados: [1] }, { dados: 'x'.repeat(1000001) }]) {
+      await assert.rejects(setDoc(doc(pasta(a, uidA), 'm-0'), parte(uidA, extra)), negado);
+    }
+  });
+  await caso('estudo aceita parte cheia, no limite que o app usa', () =>
+    setDoc(doc(pasta(a, uidA), 'f-0'), parte(uidA, { dados: 'x'.repeat(950000) })));
+
   // ---- Admin verificado ----
   await caso('admin verificado lista alunos', async () =>
     assert.ok((await getDocsFromServer(collection(admin, 'users'))).size >= 2));

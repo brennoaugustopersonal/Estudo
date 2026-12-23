@@ -270,6 +270,8 @@ export interface TentativaRegistro {
   confianca: GrauConfiancaUsuario;
   tipoErro?: TipoErroClassificacao;
   dataTentativa: string;
+  /** Hora em que o aluno trocou o motivo do erro; vale a troca mais recente entre aparelhos. */
+  atualizadoEm?: string;
 }
 
 export interface FlashcardItem {
@@ -328,6 +330,8 @@ export interface ItemRevisaoEspacada {
   intervaloAnteriorDias?: number;
   fatorFacilidadeAnterior?: number;
   repeticoesAnteriores?: number;
+  /** Hora da última mudança; entre dois aparelhos, vale a mais recente. */
+  atualizadoEm?: string;
 }
 
 export interface EstatisticasUsuario {

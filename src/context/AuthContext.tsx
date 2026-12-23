@@ -28,6 +28,7 @@ import {
   ehErroDePermissaoFirestore,
 } from '../firebase';
 import { TRIAL_DIAS } from '../config/planos';
+import { enviarPendencias } from '../utils/pendenciasNuvem';
 import {
   calcularStatusAcesso,
   type AssinaturaRegistro,
@@ -365,6 +366,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
 
   const sair = useCallback(async () => {
     setErroAuth(null);
+    await enviarPendencias();
     await signOut(auth);
   }, []);
 

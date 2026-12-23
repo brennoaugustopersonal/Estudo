@@ -534,6 +534,7 @@ export function sanitizarTentativasImportadas(lista: unknown): TentativaRegistro
       confianca,
       ...(tipoErro ? { tipoErro } : {}),
       dataTentativa,
+      ...(ehDataIsoValida(r.atualizadoEm) ? { atualizadoEm: r.atualizadoEm.trim() } : {}),
     });
   }
 
@@ -608,6 +609,7 @@ export function sanitizarItensRevisaoImportados(lista: unknown): ItemRevisaoEspa
       repeticoesAnteriores <= 1000
         ? { repeticoesAnteriores: Math.trunc(repeticoesAnteriores) }
         : {}),
+      ...(ehDataIsoValida(r.atualizadoEm) ? { atualizadoEm: r.atualizadoEm.trim() } : {}),
     });
   }
 
