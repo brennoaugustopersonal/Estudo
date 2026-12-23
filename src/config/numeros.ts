@@ -4,7 +4,7 @@
  * `numeros.test.ts` compara cada um com a base e falha se ela mudar.
  */
 export const ACERVO = {
-  questoesOficiais: 6609,
+  questoesOficiais: 6664,
   questoesTreino: 9623,
   provasOficiais: 88,
   aulas: 680,
