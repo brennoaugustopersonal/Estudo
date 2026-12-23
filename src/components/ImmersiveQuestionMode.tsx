@@ -747,7 +747,7 @@ export const ImmersiveQuestionMode: React.FC<ImmersiveQuestionModeProps> = ({
                       >
                         {alt.letra}
                       </span>
-                      <span className="pt-0.5">{alt.texto}</span>
+                      <span className="min-w-0 pt-0.5 wrap-anywhere">{alt.texto}</span>
                     </button>
                   );
                 })}

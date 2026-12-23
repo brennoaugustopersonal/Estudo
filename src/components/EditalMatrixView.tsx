@@ -324,22 +324,23 @@ export const EditalMatrixView: React.FC = () => {
               </p>
             </div>
 
-            <AvisoSituacao situacao={concursoAtivo.situacao} className="-mx-5 sm:-mx-6 px-5 sm:px-6 py-4 border-t" />
-
-            {concursoAtivo.modeloReferencia && (
-              <div role="note" className="pt-4 border-t border-amber-100 bg-amber-50/70 -mx-5 sm:-mx-6 px-5 sm:px-6 pb-4 text-xs text-amber-900 leading-relaxed dark:bg-amber-400/10 dark:text-[#facc15]">
-                <strong className="font-semibold">Modelo de referência. </strong>
-                {concursoAtivo.modeloReferencia}
+            {(concursoAtivo.situacao || concursoAtivo.modeloReferencia || concursoAtivo.observacaoEdital) && (
+              <div className="-mx-5 -mb-5 sm:-mx-6 sm:-mb-6 rounded-b-xl overflow-hidden divide-y divide-amber-200 border-t border-amber-200 dark:divide-amber-400/25 dark:border-amber-400/25">
+                <AvisoSituacao situacao={concursoAtivo.situacao} className="px-5 sm:px-6 py-4" />
+                {concursoAtivo.modeloReferencia && (
+                  <div role="note" className="bg-amber-50/70 px-5 sm:px-6 py-4 text-xs text-amber-900 leading-relaxed dark:bg-amber-400/10 dark:text-[#facc15]">
+                    <strong className="font-semibold">Modelo de referência. </strong>
+                    {concursoAtivo.modeloReferencia}
+                  </div>
+                )}
+                {concursoAtivo.observacaoEdital && (
+                  <div role="note" className="bg-amber-50/70 px-5 sm:px-6 py-4 text-xs text-amber-900 leading-relaxed dark:bg-amber-400/10 dark:text-[#facc15]">
+                    <strong className="font-semibold">Sobre este edital: </strong>
+                    {concursoAtivo.observacaoEdital}
+                  </div>
+                )}
               </div>
             )}
-
-            {concursoAtivo.observacaoEdital && (
-              <div className="pt-4 border-t border-amber-100 bg-amber-50/70 -mx-5 sm:-mx-6 px-5 sm:px-6 pb-1 text-xs text-amber-900 leading-relaxed dark:bg-amber-400/10 dark:text-[#facc15]">
-                <strong className="font-semibold">Sobre este edital: </strong>
-                {concursoAtivo.observacaoEdital}
-              </div>
-            )}
-
           </div>
 
           <div className="bg-white border border-slate-200 rounded-xl p-5 shadow-xs space-y-3.5 dark:bg-[#0b0b0f] dark:border-[#1b1b22]">

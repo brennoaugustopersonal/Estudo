@@ -1434,7 +1434,7 @@ export const SimuladoView: React.FC = () => {
                         {alt.letra}
                       </span>
                       <span
-                        className={`pt-0.5 leading-relaxed flex-1 ${
+                        className={`min-w-0 pt-0.5 leading-relaxed flex-1 wrap-anywhere ${
                           riscada ? 'line-through opacity-45' : ''
                         }`}
                       >

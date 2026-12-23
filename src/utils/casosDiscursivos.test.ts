@@ -1,6 +1,5 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { CARREIRAS_MILITARES_DATA } from '../data/carreirasMilitares';
 import { CONCURSOS_DATA } from '../data/concursos';
 import { CASOS_DISCURSIVOS } from '../data/discursivas';
 import { casoPorId, casosDaCarreira } from './casosDiscursivos';
@@ -15,8 +14,14 @@ test('toda carreira tem casos próprios ou de carreiras próximas, sem repetiç�
   }
 });
 
-test('toda carreira militar tem pelo menos três discursivas do seu grupo', () => {
-  for (const c of CARREIRAS_MILITARES_DATA) assert.ok(casosDaCarreira(c).proprios.length >= 3, c.id);
+test('toda carreira tem pelo menos três discursivas próprias', () => {
+  for (const c of CONCURSOS_DATA) assert.ok(casosDaCarreira(c).proprios.length >= 3, c.id);
+});
+
+test('caso escrito só para a carreira vem antes dos compartilhados', () => {
+  const primeiro = (id: string) => casosDaCarreira(CONCURSOS_DATA.find((c) => c.id === id)!).proprios[0].id;
+  assert.match(primeiro('itz-semed-psicologo'), /itz-caso/);
+  assert.match(primeiro('ma-stc-auditor-ti'), /stc/);
 });
 
 test('cargos do Maranhão e de Imperatriz têm redação e casos da própria área', () => {

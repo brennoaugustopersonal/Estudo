@@ -4,7 +4,7 @@ import type { Concurso } from '../types';
 
 const porId = new Map(CONCURSOS_DATA.map((c) => [c.id as string, c]));
 
-/** Carreiras com provas discursivas parecidas compartilham os casos. */
+/** Carreiras com provas discursivas parecidas compartilham os casos. A primeira família é a mais próxima da prova. */
 function familias(concurso: Concurso): string[] {
   const { categoria, subcategoria = '' } = concurso;
   if (categoria === 'CFO') return ['CFO', subcategoria.includes('CBM') || concurso.id.startsWith('cfo-cbm') ? 'CBM' : 'PM'];
@@ -31,8 +31,10 @@ export interface CasosDaCarreira {
 
 export function casosDaCarreira(concurso: Concurso): CasosDaCarreira {
   const grupos = familias(concurso);
-  const ehProprio = (c: ProvaDiscursivaCaso) => c.concursoId === concurso.id || Boolean(c.para?.some((f) => grupos.includes(f)));
-  const proprios = CASOS_DISCURSIVOS.filter(ehProprio);
+  const ehProprio = (c: ProvaDiscursivaCaso) => c.concursoId === concurso.id || Boolean(c.para?.some((f) => f === concurso.id || grupos.includes(f)));
+  // Caso só da carreira vem antes; os compartilhados seguem a ordem das famílias.
+  const ordem = (c: ProvaDiscursivaCaso) => grupos.findIndex((g) => c.para?.includes(g));
+  const proprios = CASOS_DISCURSIVOS.filter(ehProprio).sort((a, b) => ordem(a) - ordem(b));
   const proximos = CASOS_DISCURSIVOS.filter((c) => {
     const dono = porId.get(c.concursoId);
     return dono && !ehProprio(c) && familias(dono).some((f) => grupos.includes(f));

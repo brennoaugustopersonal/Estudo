@@ -93,6 +93,7 @@ export const CASOS_DISCURSIVOS_EXPANSAO: ProvaDiscursivaCaso[] = [
   {
     id: 'discursiva-prf-01',
     concursoId: 'transito-nacional',
+    para: ['prf-policial'],
     titulo: 'PRF / Trânsito Nacional: Homicídio Culposo na Direção (Art. 302 § 3º) e Impossibilidade de Fiança',
     contextoCasoPratico:
       'Na BR-010, condutor com capacidade psicomotora alterada por ingestão de álcool (0,42 mg/L no etilômetro) realizou ultrapassagem em curva com faixa dupla contínua e causou a morte de um motociclista. Conduzido à delegacia, a defesa requereu concessão de fiança pelo Delegado de Polícia e conversão da pena em restritiva de direitos.',
@@ -112,6 +113,7 @@ export const CASOS_DISCURSIVOS_EXPANSAO: ProvaDiscursivaCaso[] = [
   {
     id: 'discursiva-prf-02',
     concursoId: 'transito-nacional',
+    para: ['prf-policial'],
     titulo: 'PRF / Trânsito Nacional: Física Aplicada — Frenagem, Distância de Parada e Tacógrafo',
     contextoCasoPratico:
       'Em perícia preliminar de colisão traseira em rodovia federal, o PRF verificou pelo cronotacógrafo que o veículo pesado trafegava a 72 km/h (20 m/s). O condutor teve tempo de reação de 1 segundo e desaceleração constante de 5 m/s² durante a frenagem até parar completamente.',
@@ -131,6 +133,7 @@ export const CASOS_DISCURSIVOS_EXPANSAO: ProvaDiscursivaCaso[] = [
   {
     id: 'discursiva-prf-03',
     concursoId: 'transito-nacional',
+    para: ['prf-policial'],
     titulo: 'PRF / Trânsito Nacional: Direitos Humanos em Rodovias e Combate ao Trabalho Análogo à Escravidão',
     contextoCasoPratico:
       'Durante fiscalização de ônibus interestadual na região Norte, equipe da PRF identificou 18 trabalhadores sem registro formal, com documentos retidos pelo aliciador, endividados pelo transporte e alojamento precário. O responsável alegou ausência de cercas ou violência física.',
@@ -150,6 +153,7 @@ export const CASOS_DISCURSIVOS_EXPANSAO: ProvaDiscursivaCaso[] = [
   {
     id: 'discursiva-prf-04',
     concursoId: 'transito-nacional',
+    para: ['prf-policial', 'detran-sutran'],
     titulo: 'PRF / Trânsito Nacional: Competências da Lei 14.599/2023 e Limite da Fiscalização Municipal x Federal',
     contextoCasoPratico:
       'Um motorista autuado por excesso de carga e alcoolemia na via urbana municipal contestou a validade do Auto de Infração sustentando que apenas a PRF poderia fiscalizar tais infrações, e que a retenção por lâmpada queimada deveria gerar remoção imediata ao pátio.',
@@ -234,6 +238,7 @@ export const CASOS_DISCURSIVOS_EXPANSAO: ProvaDiscursivaCaso[] = [
   {
     id: 'discursiva-pp-03',
     concursoId: 'policia-penal',
+    para: ['POLICIA_PENAL'],
     titulo: 'Polícia Penal: Monitoramento Eletrônico, SV 56 STF e Falta de Vagas no Regime Semiaberto',
     contextoCasoPratico:
       'Condenado que cumpria pena em regime fechado obteve decisão de progressão ao semiaberto, mas a administração prisional não dispõe de vagas imediatas em colônia agrícola/industrial. Mantido em cela fechada por 45 dias extras, o apenado pleiteou liberdade monitorada.',
@@ -253,6 +258,7 @@ export const CASOS_DISCURSIVOS_EXPANSAO: ProvaDiscursivaCaso[] = [
   {
     id: 'discursiva-pp-04',
     concursoId: 'policia-penal',
+    para: ['POLICIA_PENAL'],
     titulo: 'Polícia Penal: Regras de Mandela, Regras de Bangkok e Custódia de Gestantes',
     contextoCasoPratico:
       'Em unidade prisional feminina, policial penal ordena o algemamento de detenta durante o trabalho de parto no hospital público, sob justificativa de segurança padronizada. Órgãos de fiscalização notificam a direção da unidade.',
@@ -272,6 +278,7 @@ export const CASOS_DISCURSIVOS_EXPANSAO: ProvaDiscursivaCaso[] = [
   {
     id: 'discursiva-pp-05',
     concursoId: 'policia-penal',
+    para: ['POLICIA_PENAL'],
     titulo: 'Polícia Penal: Órgãos da Execução Penal, Trabalho do Preso e Remição por Leitura/Estudo',
     contextoCasoPratico:
       'Apenado cumpre pena em regime fechado e acumula 36 horas de estudo regular distribuídas em 9 dias, concluindo o ensino médio durante o cumprimento da pena. Pretende remir pena também pela dispensa do vínculo celetista no trabalho interno.',

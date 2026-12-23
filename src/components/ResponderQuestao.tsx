@@ -45,7 +45,7 @@ export const ResponderQuestao: React.FC<Props> = ({ questao, tipoErro, onRespond
               className="w-full min-h-11 text-left flex items-start gap-2.5 p-3 rounded-lg border border-slate-200 bg-white text-sm text-slate-800 leading-relaxed hover:border-slate-400 transition-colors cursor-pointer"
             >
               <strong className="shrink-0">{alt.letra}</strong>
-              <span>{alt.texto}</span>
+              <span className="min-w-0 wrap-anywhere">{alt.texto}</span>
             </button>
           ))}
         </div>

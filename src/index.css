@@ -30,6 +30,7 @@
   }
 
   body {
+    overflow-wrap: break-word; /* endereços longos das provas não alargam a tela */
     font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
     color: #0f172a;
     background-color: #f8fafc;

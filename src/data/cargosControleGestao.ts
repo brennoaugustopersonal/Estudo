@@ -87,6 +87,7 @@ export const CARGOS_CONTROLE_GESTAO: Cargo[] = [
       'politicas-publicas|Políticas Públicas: Formulação, Monitoramento e Avaliação|11|2|pol-pub pol-agenda pol-logico pol-tipos pol-causal ges-esg',
       'dir-tributario|Administração Financeira e Orçamentária|8|2|fin-orc fin-4320 fin-lrf fin-tec',
     ],
+    observacao: 'O programa também cobra o Decreto estadual nº 39.336/2013, sobre valor público. O app ensina planejamento e avaliação de políticas, mas não traz o texto desse decreto. Leia na fonte oficial antes da prova.',
   },
   {
     ...SEPLAN, id: 'ma-seplan-planejamento', prefixo: 'ma-spl-pla',
@@ -99,6 +100,7 @@ export const CARGOS_CONTROLE_GESTAO: Cargo[] = [
       'financas-publicas|Finanças Públicas, Responsabilidade Fiscal e Transparência|6|2|fin-eco fin-lrf fin-div adm-lai',
       'projetos-inovacao|Projetos, Processos e Inovação|4|2|ges-proj adm-bpm adm-inov',
     ],
+    observacao: 'O programa também cobra o planejamento e o orçamento do Maranhão: Plano Plurianual, Maranhão 2050, SIGEF/MA, Manual Técnico de Orçamento e a Constituição do estado. O app ensina as regras nacionais, mas não traz esses documentos. Leia cada um na fonte oficial antes da prova.',
   },
   {
     ...SEPLAN, id: 'ma-seplan-financas-controle', prefixo: 'ma-spl-fin',
@@ -163,5 +165,6 @@ export const CARGOS_CONTROLE_GESTAO: Cargo[] = [
       'informatica-pesquisa|Informática Aplicada à Pesquisa|5|2|inf-plan inf-off inf-seg',
       'realidade-maranhense|Realidade Socioeconômica do Maranhão|4|2|ma-geo-eco',
     ],
+    observacao: 'O programa cobra indicadores socioeconômicos atuais do Maranhão. O app ensina a economia do estado e a leitura de indicadores. Confira os números mais recentes no IBGE e no IMESC antes da prova.',
   },
 ];

@@ -29,6 +29,7 @@ const CASOS_DISCURSIVOS_BASE: ProvaDiscursivaCaso[] = [
   {
     id: 'discursiva-pcma-01',
     concursoId: 'pcma-investigador',
+    para: ['pc-agente'],
     titulo: 'Caso Prático: Prisão em Flagrante, Inviolabilidade de Domicílio e Cadeia de Custódia',
     contextoCasoPratico:
       'Durante patrulhamento de rotina em São Luís/MA, agentes da Polícia Civil receberam denúncia anônima informando que em determinado imóvel estaria ocorrendo armazenamento de substâncias entorpecentes e armas de fogo. Sem prévia investigação preliminar e sem mandado judicial, os policiais adentraram na residência durante a noite, arrombando a porta. No local, encontraram 2 kg de pasta-base de cocaína e prenderam em flagrante o morador Carlos. As substâncias apreendidas foram acondicionadas em sacola plástica comum, sem aposição de lacre inviolável numerado e sem registro da cadeia de custódia na guia de encaminhamento pericial.',
@@ -92,6 +93,7 @@ const CASOS_DISCURSIVOS_BASE: ProvaDiscursivaCaso[] = [
   {
     id: 'discursiva-pcma-02',
     concursoId: 'pcma-investigador',
+    para: ['pc-agente'],
     titulo: 'Caso Prático: Inquérito Policial, Súmula Vinculante 14 e Sigilo das Diligências',
     contextoCasoPratico:
       'Em investigação sigilosa conduzida pela Delegacia de Homicídios da PCMA em Imperatriz/MA, apura-se a autoria de crime praticado por organização criminosa. Um dos investigados comparece à delegacia acompanhado de advogado, que exige vista imediata e irrestrita de todos os autos do inquérito policial, inclusive das escutas telefônicas e mandados de busca e apreensão que se encontram em pleno cumprimento naquele instante. O delegado indefere o acesso aos atos ainda em andamento.',
@@ -114,11 +116,12 @@ const CASOS_DISCURSIVOS_BASE: ProvaDiscursivaCaso[] = [
   {
     id: 'discursiva-pcma-03',
     concursoId: 'pcma-investigador',
+    para: ['pc-agente'],
     titulo: 'Caso Prático: Feminicídio Autônomo (Lei nº 14.994/2024) e Medidas Protetivas da Lei Maria da Penha',
     contextoCasoPratico:
       'Em Imperatriz/MA, um ex-companheiro descumpriu medida protetiva de urgência deferida há dois meses e invadiu a residência da vítima durante o período noturno, matando-a com golpes de arma branca na presença da filha menor de 10 anos de idade. Conduzido à Delegacia Especial da Mulher (DEM), a defesa alegou que o crime configuraria apenas homicídio qualificado (art. 121, § 2º, VI, do CP) com pena base de 12 a 30 anos e que a ausência de nova representação da vítima quanto ao descumprimento anterior impediria a apuração conjunta.',
     perguntaComando:
-      'Na qualidade de Oficial Investigador de Polícia Civil do Maranhão, elabore parecer técnico fundamentado respondendo:\n1. Qual a tipificação penal vigente após a Lei nº 14.994/2024 (Pacote Antifeminicídio) e qual a pena abstrata cominada, inclusive diante da causa de aumento pela prática na presença de descendente?\n2. O descumprimento de medida protetiva de urgência (art. 24-A da Lei nº 11.340/2006) depende de representação da vítima e admite arbitramento de fiança pela autoridade policial?\n3. A conduta admite a incidência do princípio da insignificância ou a substituição da pena por prestação pecuniária à luz das Súmulas do STJ?',
+      'Na qualidade de investigador da Polícia Civil, elabore parecer técnico fundamentado respondendo:\n1. Qual a tipificação penal vigente após a Lei nº 14.994/2024 (Pacote Antifeminicídio) e qual a pena abstrata cominada, inclusive diante da causa de aumento pela prática na presença de descendente?\n2. O descumprimento de medida protetiva de urgência (art. 24-A da Lei nº 11.340/2006) depende de representação da vítima e admite arbitramento de fiança pela autoridade policial?\n3. A conduta admite a incidência do princípio da insignificância ou a substituição da pena por prestação pecuniária à luz das Súmulas do STJ?',
     padraoRespostaOficial:
       'Padrão de Resposta Esperado:\n\n1. Tipificação Autônoma e Pena (Lei nº 14.994/2024): A Lei nº 14.994/2024 revogou o inciso VI do § 2º do art. 121 do CP e criou o crime autônomo de Feminicídio no art. 121-A do Código Penal, com pena de reclusão de 20 (vinte) a 40 (quarenta) anos — a mais severa do ordenamento penal brasileiro. Ademais, a prática do delito na presença física ou virtual de descendente ou ascendente da vítima, bem como em descumprimento das medidas protetivas de urgência, constitui causa de aumento de pena de 1/3 (um terço) até a metade (art. 121-A, § 2º, III e IV, do CP).\n\n2. Descumprimento de Medida Protetiva (Art. 24-A da Lei Maria da Penha): O crime do art. 24-A da Lei nº 11.340/2006 (reclusão de 2 a 5 anos e multa, com redação atualizada pela Lei 14.994/2024) é de ação penal pública incondicionada, independendo de representação da ofendida. Além disso, o § 2º do art. 24-A estabelece expressamente que, na hipótese de prisão em flagrante, apenas a autoridade judicial poderá conceder fiança, sendo vedado ao Delegado de Polícia arbitrá-la.\n\n3. Vedação à Insignificância e Penas Alternativas (STJ): A Súmula 589 do STJ veda categoricamente a aplicação do princípio da insignificância aos crimes ou contravenções praticados contra a mulher no âmbito das relações domésticas. No mesmo sentido, o art. 17 da Lei nº 11.340/2006 e a Súmula 588 do STJ proíbem a substituição da pena privativa de liberdade por cestas básicas, multa isolada ou prestação pecuniária.',
     criteriosAvaliacao: [
@@ -178,6 +181,7 @@ const CASOS_DISCURSIVOS_BASE: ProvaDiscursivaCaso[] = [
   {
     id: 'discursiva-pcma-04',
     concursoId: 'pcma-investigador',
+    para: ['pc-agente'],
     titulo: 'Caso Prático: Prisão Temporária (Lei nº 7.960/89), Súmula Vinculante 11 e Abuso de Autoridade (Lei nº 13.869/2019)',
     contextoCasoPratico:
       'No bojo de investigação de roubo majorado pelo emprego de arma de fogo em São Luís/MA, o Delegado de Polícia representou pela prisão temporária do suspeito Marcos por 15 dias, fundamentando o pedido na necessidade de assegurar a realização de diligências imprescindíveis e no fato de o investigado não possuir residência fixa. Durante o cumprimento do mandado judicial, Marcos não ofereceu qualquer resistência, encontrava-se desarmado e cooperou com a equipe, mas um dos agentes decidiu algemá-lo diante da imprensa local e manteve-o preso na mesma cela que presos definitivos, deixando de comunicar a prisão à família.',
@@ -220,11 +224,12 @@ const CASOS_DISCURSIVOS_BASE: ProvaDiscursivaCaso[] = [
   {
     id: 'discursiva-pp-01',
     concursoId: 'policia-penal',
+    para: ['POLICIA_PENAL'],
     titulo: 'Estudo de Caso Polícia Penal: Falta Grave (Art. 50 LEP), RDD (Art. 52) e Progressão/Remição',
     contextoCasoPratico:
-      'Durante revista estrutural em penitenciária estadual no Maranhão, policiais penais encontraram um aparelho celular escondido na cela do condenado João (primário, condenado a 10 anos por crime hediondo sem resultado morte praticado em abril de 2026, já tendo trabalhado 90 dias no presídio). Diante da gravidade e da suspeita de comando de facção criminosa, o Diretor do presídio aplicou imediatamente a inclusão definitiva de João no Regime Disciplinar Diferenciado (RDD) pelo prazo de 2 anos, sem oitiva de advogado, e declarou perdidos 100% dos dias remidos pelo trabalho.',
+      'Durante revista estrutural em penitenciária estadual, policiais penais encontraram um aparelho celular escondido na cela do condenado João (primário, condenado a 10 anos por crime hediondo sem resultado morte praticado em abril de 2026, já tendo trabalhado 90 dias no presídio). Diante da gravidade e da suspeita de comando de facção criminosa, o Diretor do presídio aplicou imediatamente a inclusão definitiva de João no Regime Disciplinar Diferenciado (RDD) pelo prazo de 2 anos, sem oitiva de advogado, e declarou perdidos 100% dos dias remidos pelo trabalho.',
     perguntaComando:
-      'Na qualidade de Policial Penal (SEAP-MA / SENAPPEN), analise juridicamente o caso à luz da LEP (Lei nº 7.210/1984) e das Súmulas do STJ:\n1. A posse de celular configura falta grave? O Diretor do estabelecimento poderia decretar diretamente o RDD sem decisão judicial e sem PAD com defesa técnica (Súmula 533 STJ)?\n2. É legal a declaração de perda de 100% dos dias remidos (90 dias trabalhados = quantos dias remidos)? Qual o limite previsto no art. 127 da LEP?\n3. Qual o percentual mínimo de cumprimento de pena exigido para progressão de regime de João (art. 112 da LEP) e qual o efeito da falta grave sobre a contagem da progressão e do livramento condicional (Súmulas 441 e 534 STJ)?',
+      'Na qualidade de Policial Penal, analise juridicamente o caso à luz da LEP (Lei nº 7.210/1984) e das Súmulas do STJ:\n1. A posse de celular configura falta grave? O Diretor do estabelecimento poderia decretar diretamente o RDD sem decisão judicial e sem PAD com defesa técnica (Súmula 533 STJ)?\n2. É legal a declaração de perda de 100% dos dias remidos (90 dias trabalhados = quantos dias remidos)? Qual o limite previsto no art. 127 da LEP?\n3. Qual o percentual mínimo de cumprimento de pena exigido para progressão de regime de João (art. 112 da LEP) e qual o efeito da falta grave sobre a contagem da progressão e do livramento condicional (Súmulas 441 e 534 STJ)?',
     padraoRespostaOficial:
       'Padrão de Resposta Esperado:\n\n1. Falta Grave, Competência do RDD e Súmula 533 STJ: A posse de aparelho telefônico/celular no interior de estabelecimento prisional configura FALTA GRAVE expressa no art. 50, VII, da LEP. Contudo, o Diretor agiu de forma ILEGAL em dois pontos: (a) a inclusão no RDD (art. 52 da LEP, duração de até 2 anos após o Pacote Anticrime) é de competência EXCLUSIVA do Juiz da Execução Penal, cabendo ao Diretor apenas o isolamento preventivo por até 10 dias (art. 60); (b) nos termos da Súmula 533 do STJ, o reconhecimento de falta grave exige obrigatoriamente PAD instaurado pelo diretor com defesa técnica (advogado ou defensor público).\n\n2. Cálculo e Limite de Perda da Remição (Arts. 126 e 127 LEP): Na razão legal de 1 dia de pena para cada 3 dias de trabalho (art. 126, § 1º, II), 90 dias trabalhados geram 30 dias remidos. O art. 127 da LEP proíbe a revogação integral: em caso de falta grave, o juiz poderá revogar ATÉ 1/3 (um terço) do tempo remido (no máximo 10 dias), e não 100%.\n\n3. Progressão Art. 112 e Súmulas 441 e 534 STJ: Por se tratar de condenado primário por crime hediondo sem resultado morte, o art. 112, V, da LEP, na redação da Lei nº 15.358/2026 (aplicável porque o fato é de abril de 2026), exige o cumprimento de 70% da pena (7 anos de 10 anos) para progressão, além de boa conduta e exame criminológico (Lei 14.843/2024). Se o fato fosse anterior a 25/3/2026, o percentual seria de 40%, porque a lei penal mais grave não retroage. Reconhecida a falta grave em PAD regular, interrompe-se a contagem do prazo para a PROGRESSÃO de regime (Súmula 534 STJ), mas NÃO se interrompe o prazo para LIVRAMENTO CONDICIONAL (Súmula 441 STJ) nem para indulto/comutação (Súmula 535 STJ).',
     criteriosAvaliacao: [
@@ -262,6 +267,7 @@ const CASOS_DISCURSIVOS_BASE: ProvaDiscursivaCaso[] = [
   {
     id: 'discursiva-transito-nacional-01',
     concursoId: 'transito-nacional',
+    para: ['detran-sutran'],
     titulo: 'Estudo de Caso Trânsito Nacional: MBFT (Res. 985/22), Res. 996/23 (Ciclomotores) e Dupla Notificação (Res. 918/22)',
     contextoCasoPratico:
       'Em fiscalização viária realizada por órgão estadual/municipal de trânsito, um agente abordou condutor sem habilitação pilotando um veículo elétrico de duas rodas com acelerador de punho, motor de 3.000W (3 kW) e velocidade máxima de 45 km/h, sem placa de identificação e sem capacete. O agente lavrou dois autos de infração: um por dirigir sem possuir CNH/ACC (art. 162, I) e outro por conduzir veículo sem portar o documento de habilitação (art. 232). Posteriormente, o órgão expediu a Notificação da Autuação apenas 45 dias após o cometimento da infração.',

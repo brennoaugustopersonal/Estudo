@@ -105,7 +105,7 @@ export const AlternativasCorrigidas: React.FC<{ questao: Questao; resposta?: str
           }`}
         >
           <strong className="tabular-nums shrink-0">{alt.letra}</strong>
-          <span className="flex-1">{alt.texto}</span>
+          <span className="min-w-0 flex-1 wrap-anywhere">{alt.texto}</span>
           {correta && (
             <span className="inline-flex items-center gap-1 text-xs font-semibold shrink-0">
               <Check className="w-3.5 h-3.5" aria-hidden="true" /> gabarito
