@@ -5,6 +5,7 @@ import {readdirSync} from 'node:fs';
 import {tsImport} from 'tsx/esm/api';
 import {defineConfig, type Plugin} from 'vite';
 import {VitePWA} from 'vite-plugin-pwa';
+import {ACERVO, numero} from './src/config/numeros.ts';
 import {CACHE_MODULOS, CACHE_PROVAS} from './src/utils/pacotesOffline.ts';
 
 export default defineConfig(async () => {
@@ -18,6 +19,15 @@ export default defineConfig(async () => {
     plugins: [
       react(),
       tailwindcss(),
+      {
+        // Os textos do Google e das redes usam {{campo}} de ACERVO, para não ficarem com número antigo.
+        name: 'numeros-do-acervo',
+        transformIndexHtml: (html) =>
+          html.replace(/\{\{(\w+)\}\}/g, (_, campo: string) => {
+            if (!(campo in ACERVO)) throw new Error(`index.html cita {{${campo}}}, que não existe em ACERVO`);
+            return numero(ACERVO[campo as keyof typeof ACERVO]);
+          }),
+      } satisfies Plugin,
       {
         name: 'pacotes-offline',
         apply: 'build',
@@ -58,7 +68,7 @@ export default defineConfig(async () => {
           name: 'MetaConcursos — Preparatório Militar, Policial e Carreiras Públicas',
           short_name: 'MetaConcursos',
           description:
-            'Plataforma nacional com 151 carreiras em 26 estados + DF (PM, CBM, CFO e Polícia Penal), Forças Armadas (ESA, EEAR, EsPCEx, CFN), PRF e PF.',
+            `Plataforma com ${ACERVO.carreiras} carreiras: PM, CBM, CFO e Polícia Penal dos 26 estados + DF, Forças Armadas (ESA, EEAR, EsPCEx, CFN), PRF, PF, Governo do Maranhão e Prefeitura de Imperatriz.`,
           theme_color: '#050506',
           background_color: '#050506',
           display: 'standalone',
