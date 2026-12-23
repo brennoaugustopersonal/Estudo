@@ -1,5 +1,7 @@
 import { AULAS_INFORMATICA_365, AULAS_POLICIA_JUDICIARIA } from './policiaJudiciaria';
 import { AULAS_INVESTIGACAO_DIGITAL } from './investigacaoDigital';
+import { AULAS_POLICIA_FEDERAL_LEIS, AULAS_POLICIA_RODOVIARIA } from './policiaFederal';
+import { AULAS_POLICIA_FEDERAL_TI } from './policiaFederalInformatica';
 import { AULAS_SUPORTE_INFORMATICA } from './tecnicosSead';
 import { AULAS_CONTABILIDADE_PUBLICA } from './tecnicosSead';
 import { AULAS_SEGURANCA_TRABALHO } from './segurancaTrabalho';
@@ -173,5 +175,21 @@ export const MODULOS_TECNICOS: ModuloDisciplinaTeoria[] = [
     concursosAlvo: [],
     descricao: 'IP e registros, anonimato, fraudes eletrônicas, evidência digital, dispositivos móveis, OSINT, IA, criptoativos e marco legal.',
     topicos: AULAS_INVESTIGACAO_DIGITAL,
+  },
+  {
+    id: 'leis-policia-federal',
+    nome: 'Leis e Tratados da PF e da PRF',
+    sigla: 'PF E PRF',
+    concursosAlvo: [],
+    descricao: 'Segurança privada, produtos químicos, migração, refúgio, identificação civil, convenções da ONU, carreira da PRF e ética federal.',
+    topicos: [...AULAS_POLICIA_FEDERAL_LEIS, ...AULAS_POLICIA_RODOVIARIA],
+  },
+  {
+    id: 'informatica-policia-federal',
+    nome: 'Informática da Polícia Federal',
+    sigla: 'TI PF',
+    concursosAlvo: [],
+    descricao: 'Sistemas de informação, biometria, engenharia de dados, transmissão e redes sem fio.',
+    topicos: AULAS_POLICIA_FEDERAL_TI,
   },
 ];

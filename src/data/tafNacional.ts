@@ -123,19 +123,6 @@ function tabelaEspecificaFFAA(concursoId: string): TabelaTAFCarreira | null {
       ],
     };
   }
-  if (concursoId === 'prf-policial') {
-    return {
-      concursoId: 'prf-policial',
-      tituloEdital: 'TAF de referência — Polícia Rodoviária Federal (PRF)',
-      resumoBanca: 'CEBRASPE · Barra fixa, Shuttle Run, Impulsão horizontal, Flexão abdominal e Corrida 12 min.',
-      exercicios: [
-        { id: 'prf-barra', nome: 'Barra Fixa (M: reps / F: isometria seg)', unidade: 'REPETICOES', unidadeLabel: 'reps / seg', menorMelhor: false, minimoMasculino: 3, maximoMasculino: 12, minimoFeminino: 12, maximoFeminino: 32, observacaoEdital: 'Mínimo para aprovação na PRF (ref. edital 2021).' },
-        { id: 'prf-impulsao', nome: 'Impulsão Horizontal', unidade: 'CENTIMETROS', unidadeLabel: 'cm', menorMelhor: false, minimoMasculino: 196, maximoMasculino: 236, minimoFeminino: 156, maximoFeminino: 196, observacaoEdital: 'Duas tentativas válidas.' },
-        { id: 'prf-abdominal', nome: 'Flexão Abdominal (1 minuto)', unidade: 'REPETICOES', unidadeLabel: 'reps/min', menorMelhor: false, minimoMasculino: 30, maximoMasculino: 50, minimoFeminino: 25, maximoFeminino: 45, observacaoEdital: 'Padrão remador / supra conforme edital PRF.' },
-        { id: 'prf-corrida', nome: 'Corrida de 12 Minutos', unidade: 'METROS', unidadeLabel: 'metros', menorMelhor: false, minimoMasculino: 2300, maximoMasculino: 2800, minimoFeminino: 1900, maximoFeminino: 2400, observacaoEdital: 'Pista oficial de atletismo.' },
-      ],
-    };
-  }
   return null;
 }
 

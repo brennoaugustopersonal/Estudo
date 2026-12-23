@@ -2,11 +2,12 @@ import type { Concurso, ConcursoId } from '../types';
 import { CARREIRAS_MILITARES_DATA } from '../data/carreirasMilitares';
 import { CARREIRAS_GOVERNO_MA_DATA } from '../data/editaisGovernoMA';
 import { CARREIRAS_IMPERATRIZ_DATA } from '../data/editaisImperatriz';
+import { EDITAIS_POLICIAIS_DATA } from '../data/editaisPoliciais';
 import { disciplinasDeTreino, topicosDeTreino } from './editalLinks';
 import { aulaDoTopico } from './indiceTeoria';
 
 /** Carreiras em que cada questão chega pelo tópico do edital, e não por uma lista fixa de matérias. */
-const PERFIS = [...CARREIRAS_MILITARES_DATA, ...CARREIRAS_GOVERNO_MA_DATA, ...CARREIRAS_IMPERATRIZ_DATA].map((c) => ({
+const PERFIS = [...CARREIRAS_MILITARES_DATA, ...CARREIRAS_GOVERNO_MA_DATA, ...CARREIRAS_IMPERATRIZ_DATA, ...EDITAIS_POLICIAIS_DATA].map((c) => ({
   id: c.id,
   uf: c.uf ?? 'BR',
   topicos: new Set(c.disciplinas.flatMap((d) => [...topicosDeTreino(c.id, d)])),

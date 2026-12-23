@@ -347,6 +347,17 @@ export const TAF_DOS_EDITAIS: Record<string, TafDoEdital> = {
       ['abdominal', 30, 26, { nome: 'Abdominal remador em 1 minuto' }],
     ],
   },
+  'pf-agente': {
+    testes: [['barra', 5, 15], ['saltoHorizontal', 205, 156], ['natacao50', 56, 64], ['corrida12', 2300, 1800]],
+    regra: 'O teste é eliminatório: quem não atinge o mínimo de um exercício sai do concurso.',
+  },
+  'prf-policial': {
+    testes: [
+      ['barra', 3, 10, { max: [9, 28] }], ['agilidade', 13.9, 15.9, { max: [10.9, 12.9] }], ['saltoHorizontal', 201, 161, { max: [231, 191] }],
+      ['abdominal', 35, 28, { max: [59, 46] }], ['corrida12', 2301, 2001, { max: [2901, 2601] }],
+    ],
+    regra: 'Cada teste vale de 0 a 5 pontos. É preciso tirar ao menos 2 em cada um e média mínima de 3.',
+  },
   'pcma-investigador': {
     testes: [['barra', 5, 15], ['saltoHorizontal', 170, 130], ['abdominal', 30, 25], ['corrida12', 2200, 1800]],
     regra: 'O teste é eliminatório: quem não atinge o mínimo de um exercício sai do concurso.',
@@ -362,11 +373,11 @@ export const TAF_DOS_EDITAIS: Record<string, TafDoEdital> = {
 
 /** Prefixo e sufixo dos IDs já gravados no histórico do aluno, para as marcas antigas continuarem valendo. */
 const PREFIXOS: Record<string, string> = {
-  'pcma-investigador': 'pcma', 'pcto-investigador': 'pcto',
+  'pcma-investigador': 'pcma', 'pcto-investigador': 'pcto', 'pf-agente': 'pf', 'prf-policial': 'prf',
   'pmma-soldado': 'pmma', 'cbmma-soldado': 'cbmma', 'cfo-pmma': 'cfopmma', 'pmpi-soldado': 'pmpi', 'pmce-soldado': 'pmce',
   'esa-sargento': 'esa', 'espcex-cadete': 'espcex', 'eear-sargento': 'eear', 'cfn-fuzileiro': 'cfn',
 };
-const CORRIDA_12_ANTIGA = new Set(['pcma', 'pcto', 'pmma', 'cbmma', 'cfopmma', 'pmpi', 'pmce']);
+const CORRIDA_12_ANTIGA = new Set(['pcma', 'pcto', 'pf', 'pmma', 'cbmma', 'cfopmma', 'pmpi', 'pmce']);
 
 function idDoTeste(concursoId: string, modelo: Modelo): string {
   const prefixo = PREFIXOS[concursoId] ?? concursoId;

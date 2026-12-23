@@ -2,81 +2,9 @@ import { Concurso, TopicoEdital } from '../types';
 import { aplicarDisciplinasExtrasEditais } from './editaisExpansaoCompleta';
 
 /**
- * Expansão equilibrada dos Editais Verticalizados das 8 carreiras.
- * Adiciona tópicos complementares reais (sem duplicar IDs existentes) e reforça
- * o detalhamento programático de PC-TO, GMI, SETRAN-ITZ, TRÂNSITO-BR, PMMA, POL-PENAL e PF/PRF.
+ * Tópicos complementares das carreiras ainda descritas à mão (sem duplicar IDs existentes).
  */
 const TOPICOS_EXTRAS_POR_DISCIPLINA: Record<string, Record<string, TopicoEdital[]>> = {
-  'gmi-imperatriz': {
-    'especifica-gmi': [
-      {
-        id: 'gmi-uso-forca-dh',
-        nome: '3. Uso Progressivo da Força (Lei nº 13.060/14) & Proteção à Mulher (Maria da Penha)',
-        subitens: [
-          'Instrumentos de menor potencial ofensivo e princípios (legalidade, necessidade, proporcionalidade)',
-          'Atuação preventiva da Patrulha Maria da Penha e art. 12-C (afastamento imediato do agressor)',
-          'Integração comunitária, prevenção primária e vedação ao uso de arma contra pessoa em fuga desarmada',
-        ],
-        teoriaModuloId: 'direitos-humanos-completo',
-        teoriaTopicoId: 'uso-forca-regras-mandela-vulneraveis',
-        questoesDisciplinaId: 'direitos-humanos',
-      },
-    ],
-    'legislacao-imperatriz': [
-      {
-        id: 'gmi-posturas-urbanismo',
-        nome: '3. Código de Posturas, Bens Públicos Municipais & Licitações Locais (Noções)',
-        subitens: [
-          'Uso regular de praças, mercados públicos, sossego urbano e poluição sonora',
-          'Atributos do poder de polícia municipal (discricionariedade, autoexecutoriedade e coercibilidade)',
-          'Acesso à informação pública (Lei 12.527/11) e ética no serviço público municipal',
-        ],
-        teoriaModuloId: 'legislacao-municipal-imperatriz',
-        teoriaTopicoId: 'itz-codigo-posturas-poder-policia-municipal',
-        questoesDisciplinaId: 'legislacao-imperatriz',
-      },
-      {
-        id: 'gmi-lei-organica',
-        nome: '4. Lei Orgânica do Município de Imperatriz',
-        subitens: [
-          'Câmara Municipal, Prefeito e processo legislativo',
-          'Participação popular e consulta popular',
-          'Bens municipais, contas e controle externo',
-        ],
-        teoriaModuloId: 'legislacao-municipal-imperatriz',
-        teoriaTopicoId: 'lei-organica-imperatriz',
-        questoesDisciplinaId: 'legislacao-imperatriz',
-      },
-    ],
-  },
-  'transito-imperatriz': {
-    'ctb-especifica': [
-      {
-        id: 'setran-sinalizacao-engenharia',
-        nome: '4. Sinalização Viária, Educação para o Trânsito & Ordem de Prevalência (Art. 89 CTB)',
-        subitens: [
-          'Hierarquia da sinalização: ordens do agente > semáforo > placas/demais sinais',
-          'Sinalização vertical (regulamentação, advertência, indicação), horizontal e dispositivos auxiliares',
-          'Campanhas educativas obrigatórias, engenharia de tráfego e competência municipal (Art. 24 CTB)',
-        ],
-        teoriaModuloId: 'ctb-legislacao-transito',
-        teoriaTopicoId: 'sinalizacao-transito-ordem-prevalencia',
-        questoesDisciplinaId: 'ctb-especifica',
-      },
-      {
-        id: 'setran-resolucoes-contran',
-        nome: '5. Resoluções CONTRAN Essenciais (918/22, 985/22 MBFT, 996/23) & Lei 14.599/23',
-        subitens: [
-          'Notificações, defesa prévia, JARI, CETRAN e efeito suspensivo (Res. 918/2022)',
-          'Cicloelétricos, autopropelidos, bicicletas elétricas e regras de circulação (Res. 996/2023)',
-          'Fiscalização municipal concorrente e exame toxicológico periódico (Lei nº 14.599/2023)',
-        ],
-        teoriaModuloId: 'contran-mbft',
-        teoriaTopicoId: 'contran-996-1031-mobilidade-alcoolemia',
-        questoesDisciplinaId: 'contran-mbft',
-      },
-    ],
-  },
   'transito-nacional': {
     'ctb-especifica': [
       {
@@ -132,35 +60,6 @@ const TOPICOS_EXTRAS_POR_DISCIPLINA: Record<string, Record<string, TopicoEdital[
         teoriaModuloId: 'execucao-penal',
         teoriaTopicoId: 'lep-faltas-sancoes-rdd',
         questoesDisciplinaId: 'execucao-penal',
-      },
-    ],
-  },
-  'pf-agente': {
-    'ti-avancada-pf': [
-      {
-        id: 'pf-ti-governanca-forense',
-        nome: '4. Computação Forense, Governança de TI (COBIT/ITIL), ISO 27001/27002 & Blockchain',
-        subitens: [
-          'Aquisição forense bit-a-bit, cadeia de custódia digital, hash criptográfico e análise de logs',
-          'Governança COBIT 2019 vs. Gerenciamento de Serviços ITIL v4 e gestão de riscos (ISO 27005)',
-          'Criptomoedas, rastreabilidade on-chain (lavagem de dinheiro), Cloud (Zero Trust) e APIs REST',
-        ],
-        teoriaModuloId: 'ti-avancada-pf',
-        teoriaTopicoId: 'pf-auditoria-sistemas-governanca-forense',
-        questoesDisciplinaId: 'ti-avancada-pf',
-      },
-    ],
-    portugues: [
-      {
-        id: 'pf-dir-redacao-oficial',
-        nome: '2. Redação Oficial (Manual 2018) & Discursiva Federal (30 linhas)',
-        subitens: [
-          'Padrão Ofício único, fechos, pronomes de tratamento e Decreto nº 9.758/2019',
-          'Estudo de caso e dissertação policial (fórmula CEBRASPE NC − 2×NE/TL)',
-        ],
-        teoriaModuloId: 'redacao-oficial-discursiva',
-        teoriaTopicoId: 'red-dissertacao-policial-cebraspe',
-        questoesDisciplinaId: 'portugues',
       },
     ],
   },

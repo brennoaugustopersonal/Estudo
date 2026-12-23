@@ -67,7 +67,7 @@ test('a conclusão usa o dia da semana local, inclusive no domingo e na virada d
 
 test('blocos de teoria e questões levam aos destinos da disciplina no edital da GMI', () => {
   const gmi = CONCURSOS_DATA.find(c => c.id === 'gmi-imperatriz')!;
-  const portugues = gmi.disciplinas.find(d => d.id === 'portugues-gmi')!;
+  const portugues = gmi.disciplinas.find(d => d.id === 'portugues')!;
   const concurso = { ...gmi, disciplinas: [portugues] };
   const config = CONFIG_CRONOGRAMA_PADRAO;
   const { blocosPorDia } = gerarCronogramaSemanalAdaptativo({ ...base, concurso, config });

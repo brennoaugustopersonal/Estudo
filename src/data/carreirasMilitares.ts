@@ -21,7 +21,10 @@ const AULA_GEOHISTORIA: Partial<Record<UFBrasil, string>> = {
 };
 
 /** Aulas guardadas em módulo de outra carreira, cujas questões ficam em outra disciplina do banco. */
-const DISCIPLINA_DA_AULA: Record<string, string> = { 'lei-maria-da-penha-desarmamento': 'legislacao-especial' };
+const DISCIPLINA_DA_AULA: Record<string, string> = {
+  'lei-maria-da-penha-desarmamento': 'legislacao-especial',
+  'cadeia-custodia-provas': 'dir-processual-penal',
+};
 
 type Familia = 'PM' | 'CBM' | 'CFO_PM' | 'CFO_CBM';
 

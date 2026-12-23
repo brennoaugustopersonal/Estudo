@@ -70,7 +70,7 @@
     "id": "itz-concurso-geral",
     "sigla": "Concurso ITZ",
     "cargo": "Matérias comuns (nível médio e superior)",
-    "banca": "FSADU (banca de 2019)",
+    "banca": "FSADU (Fundação Sousândrade)",
     "uf": "MA",
     "materias": 6
    }
@@ -194,7 +194,7 @@
     "cargo": "Agente de Polícia Federal",
     "banca": "CEBRASPE / CESPE",
     "uf": "BR",
-    "materias": 7
+    "materias": 10
    },
    {
     "id": "policia-penal",
@@ -210,7 +210,7 @@
     "cargo": "Policial Rodoviário Federal",
     "banca": "CEBRASPE / CESPE",
     "uf": "BR",
-    "materias": 4
+    "materias": 13
    },
    {
     "id": "pc-agente",

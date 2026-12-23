@@ -3,7 +3,8 @@ import { montarConcurso } from './carreirasMilitares';
 import type { EditalReferencia } from './editaisReferencia';
 
 /**
- * Polícias Civis do Maranhão e do Tocantins: matérias, números e regras conferidos nos editais de 2026.
+ * Polícias Civis do Maranhão e do Tocantins (editais de 2026), Polícia Federal (2025) e Polícia Rodoviária Federal (2021).
+ * Matérias, números e regras conferidos em cada edital.
  * O quadro segue o formato de editaisReferencia.ts; "bloco=id" mantém o ID antigo do tópico e o progresso do aluno.
  */
 
@@ -32,6 +33,57 @@ export const REFERENCIAS_POLICIAIS: Record<string, EditalReferencia> = {
       'estatistica-pf|Estatística|5|1|estat=pcto-est-descritiva est-box est-pcond=pcto-est-prob-inferencia est-plano',
       'geohistoria-tocantins|História e Geografia do Tocantins|4|1|to-hist=pcto-to-historia-emancipacao to-pol to-geo=pcto-to-geo-economia to-eco to-cult=pcto-to-sociedade-cultura to-simb',
       'legislacao-pcto|Legislação Especial|4|1|pcto-estat=pcto-estatuto-3461-4653 pcto-dir pcto-disc pcto-pad pj-lonpc pj-ofic',
+    ],
+  },
+  'pf-agente': {
+    banca: 'CEBRASPE / CESPE', bancaId: 'cebraspe', ano: '2025',
+    edital: 'Edital nº 1 da Polícia Federal, de 2025 (Agente de Polícia Federal)',
+    fonteUrl: 'https://www.gov.br/pf/pt-br/acesso-a-informacao/servidores/concursos/edital/carreira-policial-2025/editais/edital-no-1_2025-dgp-pf.pdf',
+    formato: 'CE', pontos: 120, minimo: 48,
+    regraMinima: 'Mínimo de 48 pontos no total, 6 no bloco I, 3 no bloco II e 2 no bloco III. Na discursiva, o mínimo é 10 de 20.',
+    discursiva: 'Texto dissertativo de até 30 linhas, 20 pontos',
+    duracao: '4h30 para a objetiva e a discursiva',
+    escolaridade: 'Nível superior em qualquer área e CNH categoria B',
+    vagas: '630 para agente no edital de 2025',
+    divisaoEstimada: 'pela contagem dos itens da prova de 2025. O edital fixa só o total de cada bloco: 60, 36 e 24',
+    quadro: [
+      'ti-avancada-pf|Bloco II · Informática|36|1|ti-bd=ti-bd-sql-normalizacao ti-model ti-sql ti-redes=ti-redes-python-ml ti-trans ti-py=ti-python-bigdata-cripto ti-big ti-dados ti-tgs ti-bio ti-cripto=ti-seguranca-owasp-scrum inf-seg inf-net inf-win inf-linux inf-365 inf-off inf-iagen ti-forense=pf-ti-governanca-forense',
+      'contabilidade-pf|Bloco III · Contabilidade Geral|24|1|cont-eq=contab-equacao-fatos cont-fatos cont-plano cont-escr cont-bp=contab-bp-dre-estoques cont-est cont-merc cont-imob=contab-imobilizado-dfc-analise cont-nbc',
+      'portugues|Bloco I · Língua Portuguesa|10|1|port-interp=interpretacao-coesao port-tipos port-ortog port-morf port-sint port-pont port-gram port-conc port-reg port-sem port-redof=pf-dir-redacao-oficial red-manual',
+      'legislacao-especial|Bloco I · Legislação Especial|10|1|leg-drogas=pf-bloco1-integrado leg-armas leg-tortura leg-eca leg-amb leg-segpriv leg-quim leg-migra leg-ident dig-leis=pf-penal-lavagem-orcrim',
+      'estatistica-pf|Bloco I · Estatística|8|1|estat=estat-descritiva-prob est-box est-prob=estat-bayes-distribuicoes-testes est-pcond est-var est-cont est-tcl est-teste est-np est-amos=estat-inferencia-regressao est-estim est-anova',
+      'rlm|Bloco I · Raciocínio Lógico|8|1|rlm-logica=proposicoes-tabelas rlm-neg rlm-arg=pf-rlm-proposicional rlm-conj rlm-comb=pf-rlm-combinatoria-prob rlm-mat mat-matriz mat-geo',
+      'dir-administrativo|Bloco I · Direito Administrativo|6|1|adm-atos adm-org adm-pod adm-ag adm-8112=pf-dir-adm-8112-14230 adm-lic adm-resp',
+      'constitucional|Bloco I · Direito Constitucional|6|1|const-5 const-nac const-pod=const-organizacao-poderes const-144 const-pf=pf-dir-const-144-109 const-ordsoc',
+      'dir-penal|Bloco I · Direito Penal e Processual Penal|6|1|penal-lei penal-geral penal-erro penal-ilic penal-vida penal-patr penal-fe penal-adm cpp-ip=pf-cpp-ip-provas-abuso cpp-prova cpp-226 cpp-prisao',
+      'direitos-humanos|Bloco I · Direitos Humanos|6|1|dh-teoria dh-trat dh-onu dh-refugio dh-forca leg-igual',
+    ],
+  },
+  'prf-policial': {
+    banca: 'CEBRASPE / CESPE', bancaId: 'cebraspe', ano: '2021',
+    edital: 'Edital nº 1 da PRF, de 18/1/2021 (Policial Rodoviário Federal)',
+    fonteUrl: 'https://cdn.cebraspe.org.br/concursos/PRF_21/arquivos/ED_1_PRF_2021_ABERTURA.PDF',
+    formato: 'CE', pontos: 120, minimo: 50,
+    regraMinima: 'Mínimo de 50 pontos no total, 15 no bloco I, 10 no bloco II e 10 no bloco III. Na discursiva, o mínimo é 10 de 20.',
+    discursiva: 'Texto dissertativo de até 30 linhas, 20 pontos',
+    duracao: '4h30 para a objetiva e a discursiva',
+    escolaridade: 'Nível superior em qualquer área e CNH categoria B',
+    vagas: '1.500 no edital de 2021',
+    divisaoEstimada: 'pela contagem dos itens da prova de 2021. O edital fixa só o total de cada bloco: 55, 30 e 35',
+    quadro: [
+      'ctb-especifica|Bloco II · Legislação de Trânsito|30|1|ctb-snt=prf-ctb-normas ctb-normas ctb-pen ctb-hab ctb-reg ctb-susp ctb-proc ctb-autu ctb-sin ctb-sinalres ctb-mbft ctb-equip ctb-carga ctb-radar ctb-996 ctb-alcool=prf-ctb-crimes ctb',
+      'portugues|Bloco I · Língua Portuguesa|18|1|port-interp=prf-port port-tipos port-ortog port-morf port-sint port-pont port-gram port-conc port-reg port-sem port-redof=prf-redacao-oficial-lingua red-manual',
+      'lingua-estrangeira|Bloco I · Inglês ou Espanhol|8|1|ing-read ing-gram esp',
+      'informatica|Bloco I · Informática|7|1|inf-net inf-so inf-seg inf-ia inf-iagen ti-big',
+      'fisica-militar|Bloco I · Física|6|1|fis-freio=prf-fis fis-newton fis-colisao fis-cin fis-mec',
+      'rlm|Bloco I · Raciocínio Lógico e Matemática|6|1|rlm-mat=prf-rlm-inf mat-eq mat-func rlm-comb rlm-conj estat mat-geo rlm-logica rlm-arg',
+      'etica-prf|Bloco I · Ética e Cidadania|5|1|etica etica-1171 etica-gov adm-lai adm-integr',
+      'geopolitica-prf|Bloco I · Geopolítica|5|1|geopol-front geopol-rodov geo-br geo-pop geo-ind',
+      'constitucional|Bloco III · Direito Constitucional|7|1|const-teoria const-princ const-5 const-nac const-org const-pod const-144=prf-dir-const const-ordsoc',
+      'dir-administrativo|Bloco III · Direito Administrativo|5|1|adm-atos adm-org adm-pod adm-ag adm-8112 adm-lic adm-resp',
+      'dir-penal|Bloco III · Direito Penal e Processual Penal|10|1|penal-geral=prf-dir-penal penal-erro penal-ilic penal-ext penal-vida penal-patr penal-sex penal-incol penal-fe penal-adm cpp-acao cpp-ip cpp-prova cpp-prisao cpp-invest',
+      'legislacao-especial|Bloco III · Legislação Especial e Carreira|10|1|prf-carreira leg-drogas leg-armas leg-abuso leg-tortura leg-hediondos leg-orcrim leg-eca leg-amb leg-jecrim susp',
+      'direitos-humanos|Bloco III · Direitos Humanos|3|1|dh-teoria dh-trat dh-pactos dh-forca',
     ],
   },
   'pcma-investigador': {
@@ -78,7 +130,7 @@ const PCTO = montarConcurso('pcto-investigador', {
     fonteNome: 'Edital nº 1 da PC-TO, de 17/12/2026',
     fonteUrl: 'https://cdn.cebraspe.org.br/concursos/PC_TO_26_OFICIAL/arquivos/9AA639E159051A4D037572AAB72400EC68C7C5BBDA6A371FFE7E92A2FFC723B6.pdf',
   },
-},REFERENCIAS_POLICIAIS['pcto-investigador'], 'pcto');
+}, REFERENCIAS_POLICIAIS['pcto-investigador'], 'pcto');
 
 const PCMA = montarConcurso('pcma-investigador', {
   nome: 'Polícia Civil do Estado do Maranhão (PC-MA)',
@@ -94,6 +146,37 @@ const PCMA = montarConcurso('pcma-investigador', {
     fonteNome: 'Página do concurso no Cebraspe',
     fonteUrl: 'https://www.cebraspe.org.br/concursos/pc_ma_26_investigador',
   },
-},REFERENCIAS_POLICIAIS['pcma-investigador'], 'pcma');
+}, REFERENCIAS_POLICIAIS['pcma-investigador'], 'pcma');
 
-export const EDITAIS_POLICIAIS_DATA: Concurso[] = [PCMA, PCTO];
+const PF = montarConcurso('pf-agente', {
+  nome: 'Polícia Federal (PF)',
+  sigla: 'PF',
+  orgao: 'Polícia Federal, Ministério da Justiça e Segurança Pública',
+  cargo: 'Agente de Polícia Federal',
+  linkPaginaOficial: 'https://www.gov.br/pf/pt-br/acesso-a-informacao/servidores/concursos',
+  uf: 'BR', regiao: 'Nacional', categoria: 'PF_PRF', subcategoria: 'Polícia Federal', destaque: true,
+  remuneracao: 'R$ 14.164,81 no edital de 2025',
+  situacao: {
+    rotulo: 'Sem edital novo publicado',
+    texto: 'O último concurso é o de 2025. A trilha segue o edital dele, e o próximo pode mudar matérias e pesos. O app troca a trilha quando sair o edital novo.',
+    fonteNome: 'Edital nº 1 da Polícia Federal, de 2025',
+    fonteUrl: REFERENCIAS_POLICIAIS['pf-agente'].fonteUrl,
+  },
+}, REFERENCIAS_POLICIAIS['pf-agente'], 'pf');
+
+const PRF = montarConcurso('prf-policial', {
+  nome: 'Polícia Rodoviária Federal (PRF)',
+  sigla: 'PRF',
+  orgao: 'Polícia Rodoviária Federal, Ministério da Justiça e Segurança Pública',
+  cargo: 'Policial Rodoviário Federal',
+  linkPaginaOficial: 'https://www.gov.br/prf',
+  uf: 'BR', regiao: 'Nacional', categoria: 'PF_PRF', subcategoria: 'Polícia Rodoviária Federal', destaque: true,
+  situacao: {
+    rotulo: 'Sem edital novo publicado',
+    texto: 'O último concurso é o de 2021. A trilha segue o edital dele, mas as aulas usam as leis e resoluções em vigor. Parte das resoluções listadas em 2021 já foi substituída.',
+    fonteNome: 'Edital nº 1 da PRF, de 2021',
+    fonteUrl: REFERENCIAS_POLICIAIS['prf-policial'].fonteUrl,
+  },
+}, REFERENCIAS_POLICIAIS['prf-policial'], 'prf');
+
+export const EDITAIS_POLICIAIS_DATA: Concurso[] = [PCMA, PCTO, PF, PRF];

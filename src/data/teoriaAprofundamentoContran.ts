@@ -345,17 +345,17 @@ export const TEORIA_APROFUNDAMENTO_CONTRAN: Record<string, ConteudoAprofundadoTo
       {
         titulo: '1. Pesos e Dimensões de Veículos (Resolução CONTRAN nº 882/2021) — Campeã na PRF!',
         conteudo:
-          'A Resolução CONTRAN nº 882/2021 unificou as normas de limites de dimensões, pesos e Combinações de Veículos de Carga (CVC — substituta das antigas Res. 210 e 211!). DIMENSÕES MÁXIMAS GERAIS sem Autorização Especial de Trânsito (AET): (1) LARGURA máxima = 2,60 metros; (2) ALTURA máxima = 4,40 metros; (3) COMPRIMENTO máximo: Veículos NÃO articulados (simples, ex: caminhão toco/truck) = 14,00 metros (ônibus urbano/rodoviário de características específicas até 15,00m); Veículos não articulados de transporte coletivo urbano articulado? Veículos ARTICULADOS com 2 unidades (caminhão-trator + semirreboque) = 18,60 metros; Veículos com REBOQUE ("Romeu e Julieta") = 19,80 metros!',
+          'A Resolução CONTRAN nº 882/2021 unificou as normas de limites de dimensões, pesos e Combinações de Veículos de Carga (CVC — substituta das antigas Res. 210 e 211!). DIMENSÕES MÁXIMAS GERAIS sem Autorização Especial de Trânsito (AET): (1) LARGURA máxima = 2,60 metros; (2) ALTURA máxima = 4,40 metros; (3) COMPRIMENTO máximo: Veículos NÃO articulados (simples, ex: caminhão toco/truck) = 14,00 metros (ônibus urbano/rodoviário de características específicas até 15,00m); Veículos ARTICULADOS com 2 unidades (caminhão-trator + semirreboque) = 18,60 metros; Veículos com REBOQUE ("Romeu e Julieta") = 19,80 metros!',
         pontosChave: [
-          'CVC com mais de 19,80m até 30,00m (Bitrem 7 eixos, Rodotrem 9 eixos): EXIGE AET (Autorização Especial de Trânsito) e PBTC máximo de até 74 toneladas (ou até 91t em casos especiais com 11 eixos)!',
-          'LIMITE LEGAL DE PBTC sem AET = 45 toneladas; limite por eixo simples isolado (rodagem dupla) = 10 toneladas (eixo direcional simples isolado = 6t; conjunto de 2 eixos tandem = 17t)!',
+          'Combinação com mais de duas unidades e mais de 57 t ou mais de 19,80 m só circula com AET, a autorização especial de trânsito (Res. 882/2021, art. 18). Com AET, o peso pode chegar a 74 t e o comprimento a 30 m (art. 19).',
+          'O peso máximo sem AET muda com a combinação (art. 6º): 29 t no veículo não articulado; 45 t no caminhão-trator com semirreboque de menos de 16 m; até 57 t com mais de duas unidades. Por eixo: 6 t com dois pneus, 10 t com quatro pneus e 17 t no conjunto de dois eixos em tandem.',
           'TOLERÂNCIA DE BALANÇA RODOVIÁRIA (Lei 14.229/21 + Res. 882/21 — ATUALIZADA!): 5% sobre os limites regulamentares de PESO BRUTO TOTAL (PBT/PBTC) e 12,5% sobre o limite de PESO POR EIXO (antes era 10% — subiu para 12,5% no peso por eixo, desde que respeitado o PBT + 5%!)!',
         ],
       },
       {
         titulo: '2. Equipamentos Obrigatórios (Res. 993/23 & 912/22) e Transporte de Cargas Indivisíveis',
         conteudo:
-          'Equipamentos obrigatórios básicos dos automóveis (Art. 105 CTB + Res. 912/22 & 993/23): para-choques, espelhos retrovisores (interno e externos), limpador de para-brisa, lavador de para-brisa, pala interna de proteção solar, faróis principais, lanternas, velocímetro, buzina, cinto de segurança para todos os ocupantes, extintor de incêndio (OPCIONAL para carros de passeio/utilitários/camionetas desde 2015, MAS OBRIGATÓRIO para caminhões, ônibus, micro-ônibus, veículos de carga inflamável/explosiva e táxis/escolares!), estepe/macaco/chave de roda e TRIÂNGULO de sinalização, além de registrador instantâneo de velocidade e tempo (TACÓGRAFO) para transporte de escolares, passageiros > 10 lugares e carga com PBT > 4.536 kg (ou > 19t conforme especificação atual)!',
+          'Equipamentos obrigatórios básicos dos automóveis (Art. 105 CTB + Res. 912/22 & 993/23): para-choques, espelhos retrovisores (interno e externos), limpador de para-brisa, lavador de para-brisa, pala interna de proteção solar, faróis principais, lanternas, velocímetro, buzina, cinto de segurança para todos os ocupantes, extintor de incêndio (OPCIONAL para carros de passeio/utilitários/camionetas desde 2015, MAS OBRIGATÓRIO para caminhões, ônibus, micro-ônibus, veículos de carga inflamável/explosiva e táxis/escolares!), estepe/macaco/chave de roda e TRIÂNGULO de sinalização, além de registrador instantâneo de velocidade e tempo (TACÓGRAFO) para transporte de escolares, passageiros > 10 lugares e carga com PBT > 4.536 kg (CTB, art. 105, II)!',
         pontosChave: [
           'Cuidado com o EXTINTOR DE INCÊNDIO: É FACULTATIVO em automóveis particulares comuns (desde a Res. 556/15 consolidada na 993/23), mas CONTINUA OBRIGATÓRIO em caminhões, caminhão-trator, micro-ônibus, ônibus, veículos destinados a produtos inflamáveis e transporte coletivo/escolar!',
           'Transporte de carga excedendo as dimensões laterais/traseiras em caminhonete ou caminhão (Res. 955/22): admite excesso traseiro limitado apenas mediante sinalização luminosa/refletora e autorização nas regras da resolução, nunca podendo exceder a largura máxima do veículo sem AET.',
@@ -368,7 +368,7 @@ export const TEORIA_APROFUNDAMENTO_CONTRAN: Record<string, ConteudoAprofundadoTo
         'Em posto de pesagem da PRF na BR-010, caminhão simples não articulado mede 2,55 m de largura, 4,35 m de altura e 13,80 m de comprimento, apresentando excesso de 11% no eixo traseiro (dentro dos 5% de tolerância do PBT total); além disso, um carro de passeio particular é abordado sem extintor de incêndio.',
       analisePassoAPasso: [
         '1º — As dimensões (<= 2,60m larg., <= 4,40m alt., <= 14,00m comp.) estão todas DENTRO dos limites da Res. 882/21.',
-        '2º — Pela Lei 14.229/21 + Res. 882/21, a tolerância de peso por EIXO é de 12,5% (logo 11% no eixo dentro do PBT regular NÃO gera autuação!).',
+        '2º — Caminhão com peso regulamentar de até 50 t é fiscalizado, em regra, só pelo peso bruto total (Res. 882/2021, art. 50, § 1º). Dentro da tolerância de 5% no total, os 11% no eixo não geram autuação.',
         '3º — Carro particular de passeio não é obrigado a portar extintor de incêndio (obrigatório apenas para comerciais/pesados/escolares/inflamáveis)!',
       ],
       conclusaoBanca: 'Dimensões regulares, 11% <= 12,5% de tolerância no eixo sem multa, e carro de passeio dispensa extintor.',
@@ -381,7 +381,7 @@ export const TEORIA_APROFUNDAMENTO_CONTRAN: Record<string, ConteudoAprofundadoTo
       {
         sigla: 'DIMENSÕES (882): 2,60m Largura · 4,40m Altura · 14m (Simples) / 18,60m (Artic.) / 19,80m (Reboque)',
         significado: 'Dimensões máximas livres de Autorização Especial (AET)',
-        aplicacao: 'Acima de 19,80m (como Bitrem e Rodotrem) = exige AET!',
+        aplicacao: 'Acima de 19,80 m ou de 57 t: exige AET.',
       },
       {
         sigla: 'BALANÇA PRF: 5% no PBT Total · 12,5% por Eixo',

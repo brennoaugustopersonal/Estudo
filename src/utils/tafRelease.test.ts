@@ -69,12 +69,12 @@ test('marcas inválidas, parciais ou de outra modalidade não entram pela import
 });
 
 test('PF: a natação preserva centésimos, compara pelo tempo máximo e respeita o sexo registrado', () => {
-  const natacao: RegistroTesteTAF = { ...barra, exercicioId: 'pf-natacao', sexo: 'MASCULINO', modalidade: 'TEMPO', valor: 41.01 };
+  const natacao: RegistroTesteTAF = { ...barra, exercicioId: 'pf-natacao', sexo: 'MASCULINO', modalidade: 'TEMPO', valor: 56.01 };
   const resultado = avaliarPF('MASCULINO', [natacao], natacao.exercicioId);
   assert.equal(resultado.status, 'QUASE_LA');
   assert.equal(resultado.percentualMeta, 99);
   assert.equal(resultado.diferencaParaMinimo, -0.01);
-  assert.equal(formatarValorTAF(41.01, resultado.exercicio), '41,01s');
+  assert.equal(formatarValorTAF(56.01, resultado.exercicio), '56,01s');
   assert.equal(avaliarPF('FEMININO', [natacao], natacao.exercicioId).status, 'SEM_REGISTRO');
   assert.equal(avaliarPF('MASCULINO', [{ ...natacao, valor: 0 }], natacao.exercicioId).status, 'SEM_REGISTRO');
 });

@@ -1835,10 +1835,10 @@ export const TEORIA_NOVOS_MODULOS_COMPLETOS: ModuloDisciplinaTeoria[] = [
           {
             titulo: '2. Lei nº 13.060/2014 — IMPO e Vedações Expressas de Arma de Fogo',
             conteudo:
-              'A Lei nº 13.060/2014 disciplina o uso dos instrumentos de menor potencial ofensivo (IMPO) pelos agentes de segurança pública. Os órgãos devem fornecer aos policiais, no mínimo, DOIS instrumentos de menor potencial ofensivo (ex.: espargidor de pimenta e bastão/taser) e equipamentos de proteção individual (EPI). O parágrafo único do art. 2º proíbe EXPRESSAMENTE o uso de arma de fogo: (I) contra pessoa em fuga que esteja desarmada ou que não represente risco imediato de morte ou de lesão aos agentes ou a terceiros; e (II) contra veículo que desrespeite bloqueio policial em via pública, exceto quando o ato represente risco de morte ou lesão aos agentes ou a terceiros.',
+              'A Lei nº 13.060/2014 disciplina o uso dos instrumentos de menor potencial ofensivo (IMPO) pelos agentes de segurança pública. O art. 5º obriga o poder público a fornecer esses instrumentos a todo agente. O número mínimo vem do Decreto nº 12.341/2024, art. 6º, III: pelo menos DOIS instrumentos (ex.: espargidor de pimenta e bastão) e equipamento de proteção individual para cada profissional em serviço. O parágrafo único do art. 2º proíbe EXPRESSAMENTE o uso de arma de fogo: (I) contra pessoa em fuga que esteja desarmada ou que não represente risco imediato de morte ou de lesão aos agentes ou a terceiros; e (II) contra veículo que desrespeite bloqueio policial em via pública, exceto quando o ato represente risco de morte ou lesão aos agentes ou a terceiros.',
             pontosChave: [
               'Fura-bloqueio isolado SEM risco imediato = PROIBIDO atirar no veículo!',
-              'Mínimo obrigatório de IMPO por agente em serviço: 2 instrumentos.',
+              'Mínimo por profissional em serviço: 2 instrumentos, pelo Decreto nº 12.341/2024 (a lei não traz número).',
             ],
           },
           {

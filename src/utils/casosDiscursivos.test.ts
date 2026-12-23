@@ -35,8 +35,11 @@ test('cargos do Maranhão e de Imperatriz têm redação e casos da própria ár
       assert.ok(proprios.filter((p) => p.id.startsWith('discursiva-stc-')).length >= 5, c.id);
       assert.ok(!proprios.some((p) => p.id.startsWith('discursiva-ma-redacao')), c.id);
     } else assert.ok(proprios.some((p) => p.id.startsWith('discursiva-ma-redacao')), c.id);
-    // A pontuação da redação é a do edital: soma 10.
-    for (const p of proprios) assert.equal(Number(p.criteriosAvaliacao.reduce((s, x) => s + x.pesoMaximo, 0).toFixed(2)), 10, p.id);
+    // A redação da FCC e da Semed vale 10. Os estudos de caso da Guarda, do trânsito e da enfermagem valem 20.
+    for (const p of proprios) {
+      const total = /^discursiva-(gmi|transito|tec-enf)-/.test(p.id) ? 20 : 10;
+      assert.equal(Number(p.criteriosAvaliacao.reduce((s, x) => s + x.pesoMaximo, 0).toFixed(2)), total, p.id);
+    }
   }
 });
 

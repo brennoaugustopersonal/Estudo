@@ -127,8 +127,8 @@ test('banco de treino supera 4.500 questões distintas, sem repetir ID nem pergu
   }
   assert.equal(
     mapaDisciplinas.size,
-    69,
-    `Esperado exatamente 69 disciplinas canônicas nas questões, encontrado ${mapaDisciplinas.size}`
+    70,
+    `Esperado exatamente 70 disciplinas canônicas nas questões, encontrado ${mapaDisciplinas.size}`
   );
   const nomesDisciplinas = Array.from(mapaDisciplinas.values());
   assert.equal(
@@ -168,8 +168,8 @@ test('distribuição de gabaritos é equilibrada sem viés artificial em uma ún
   );
 });
 
-test('teoria completa cobre 83 módulos, >= 200 tópicos e todas as questões relacionadas existem', () => {
-  assert.equal(TEORIA_COMPLETA_DATA.length, 83, 'Devem existir exatamente 83 módulos');
+test('teoria completa cobre 85 módulos, >= 200 tópicos e todas as questões relacionadas existem', () => {
+  assert.equal(TEORIA_COMPLETA_DATA.length, 85, 'Devem existir exatamente 85 módulos');
 
   const idsQuestoes = new Set(QUESTOES_DATA.map((q) => q.id));
   const idsTopicos = new Set<string>();

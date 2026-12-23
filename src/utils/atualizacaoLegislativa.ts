@@ -19,6 +19,13 @@ const PUBLICO = ['constitucional', 'dir-administrativo', 'administracao-geral', 
 const MILITAR = ['direito-militar', 'direito-militar-estadual'];
 
 const MUDANCAS: MudancaLegislativa[] = [
+  {
+    ate: 2021,
+    disciplinas: ['ctb-especifica', 'contran-mbft'],
+    termo: /tolerancia.{0,120}(peso|eixo)|(peso|eixo).{0,120}tolerancia/,
+    salvo: /14\.?229/,
+    aviso: 'A Lei nº 14.229/2021 fixou a tolerância de peso por eixo em 12,5%; antes eram 10%. Sobre o peso bruto total, continua em 5%.',
+  },
   // Mudanças de 2025 e 2026 primeiro: são as que ainda não estão em nenhum material antigo.
   {
     ate: 2026,

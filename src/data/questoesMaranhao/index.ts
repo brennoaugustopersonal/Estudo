@@ -39,10 +39,11 @@ import { BATERIAS_POLICIA_JUDICIARIA } from '../questoesPoliciais/policiaJudicia
 import { BATERIAS_COMPLEMENTOS_POLICIAIS } from '../questoesPoliciais/complementosPoliciais';
 import { BATERIAS_REFORCO_POLICIAL } from '../questoesPoliciais/reforco';
 import { BATERIAS_LEIS_POLICIAIS } from '../questoesPoliciais/leisPoliciais';
+import { BATERIAS_POLICIA_FEDERAL } from '../questoesPoliciais/policiaFederal';
 
 const BATERIAS: BateriaDeAula[] = [
   ...BATERIAS_INVESTIGACAO_DIGITAL,
-  ...BATERIAS_LEIS_POLICIAIS, ...BATERIAS_COMPLEMENTOS_POLICIAIS,
+  ...BATERIAS_LEIS_POLICIAIS, ...BATERIAS_COMPLEMENTOS_POLICIAIS, ...BATERIAS_POLICIA_FEDERAL,
   ...BATERIAS_MA_GERAIS,
   ...BATERIAS_MA_GESTAO,
   ...BATERIAS_MA_PESSOAS,

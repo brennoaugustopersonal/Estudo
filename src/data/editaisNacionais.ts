@@ -205,179 +205,6 @@ function disciplinasPP(estado: EstadoBrasilMeta, prefixo: string): DisciplinaEdi
   ];
 }
 
-// =========================================================================
-// 5 EDITAIS NACIONAIS DEDICADOS: ESA, EEAR, EsPCEx, CFN e PRF
-// =========================================================================
-
-const EDITAIS_NACIONAIS_CIVIS: Concurso[] = [
-  {
-    id: 'prf-policial',
-    nome: 'Polícia Rodoviária Federal (PRF)',
-    sigla: 'PRF',
-    orgao: 'Ministério da Justiça e Segurança Pública (PRF)',
-    cargo: 'Policial Rodoviário Federal',
-    banca: 'CEBRASPE / CESPE',
-    bancaId: 'cebraspe',
-    anoReferencia: 2021,
-    linkEdital: 'https://www.cebraspe.org.br/concursos/prf_21',
-    linkPaginaOficial: 'https://www.gov.br/prf',
-    escolaridade: 'Nível Superior em qualquer área + CNH categoria B ou superior',
-    formatoProva: 'Certo / Errado com Penalidade',
-    regrasPontuacao: {
-      totalQuestoes: 120,
-      pontuacaoMaxima: 120,
-      temPenalizacaoErro: true,
-      fatorPenalizacao: 1,
-      notaMinimaAprovacao: 50,
-      temDiscursiva: true,
-      pesoDiscursiva: 20,
-    },
-    resumoBanca:
-      'Clássico modelo CEBRASPE de 120 itens Certo/Errado (1 erro anula 1 acerto) em 3 blocos: Bloco I (Português, RLM, Informática, Física, Ética, Geopolítica, Língua Estrangeira — 55 itens), Bloco II (Legislação de Trânsito — 30 itens, peso decisivo!) e Bloco III (Direitos — 35 itens), além de Discursiva de 30 linhas.',
-    legislacaoPrincipal: [
-      'Código de Trânsito Brasileiro (Lei nº 9.503/1997 e atualizações)',
-      'Resoluções CONTRAN (918, 973, 985/MBFT, 996)',
-      'Constituição Federal de 1988 (Art. 5º e Art. 144, §2º)',
-      'Código Penal, CPP e Legislação Especial de Segurança Pública',
-    ],
-    uf: 'BR',
-    regiao: 'Nacional',
-    categoria: 'PF_PRF',
-    subcategoria: 'Polícia Federal / Rodoviária',
-    destaque: true,
-    disciplinas: [
-      {
-        id: 'ctb-especifica',
-        nome: 'Bloco II — Legislação de Trânsito (CTB & CONTRAN)',
-        peso: 3,
-        questoesQtd: 30,
-        topicos: [
-          {
-            id: 'prf-ctb-normas',
-            nome: '1. SNT, Competências PRF (Art. 20), Normas e Infrações',
-            subitens: [
-              'Competências da PRF nas rodovias federais e integração ao SNT',
-              'Infrações, penalidades, medidas administrativas e processo (Res. 918)',
-              'Manual Brasileiro de Fiscalização de Trânsito — MBFT (Res. 985)',
-            ],
-            teoriaModuloId: 'ctb-legislacao-transito',
-            teoriaTopicoId: 'ctb-penalidades-medidas-adm',
-            questoesDisciplinaId: 'ctb-especifica',
-          },
-          {
-            id: 'prf-ctb-crimes',
-            nome: '2. Alcoolemia (165 / 165-A), Crimes de Trânsito e Sinalização',
-            subitens: [
-              'Crimes em espécie (Arts. 302 a 312-B CTB) e alterações recentes',
-              'Recusa ao etilômetro (ADI 4.103 STF) e meios supletivos de prova',
-              'Sinalização viária (Res. 973) e pesos/dimensões de veículos',
-            ],
-            teoriaModuloId: 'ctb-legislacao-transito',
-            teoriaTopicoId: 'ctb-alcool-recusa-crimes',
-            questoesDisciplinaId: 'contran-mbft',
-          },
-        ],
-      },
-      {
-        id: 'portugues',
-        nome: 'Bloco I — Língua Portuguesa & Língua Estrangeira',
-        peso: 1,
-        questoesQtd: 25,
-        topicos: [
-          {
-            id: 'prf-port',
-            nome: '1. Interpretação, Reescrita e Coesão (Padrão Cebraspe)',
-            subitens: [
-              'Compreensão, inferência textual e tipologia discursiva',
-              'Reescrita frasal com preservação semântica e correção gramatical',
-              'Pontuação, crase, regência, concordância e colocação pronominal',
-            ],
-            teoriaModuloId: 'lingua-portuguesa-completa',
-            teoriaTopicoId: 'interpretacao-reescrita-coesao',
-            questoesDisciplinaId: 'portugues',
-          },
-          {
-            id: 'prf-redacao-oficial-lingua',
-            nome: '2. Redação Oficial e Língua Estrangeira Instrumental',
-            subitens: [
-              'Manual de Redação da Presidência da República (padrão ofício)',
-              'Inglês ou Espanhol instrumental (interpretação de textos técnicos)',
-              'Vocabulário de segurança viária, direitos humanos e cooperação internacional',
-            ],
-            teoriaModuloId: 'lingua-portuguesa-completa',
-            teoriaTopicoId: 'crase-regras-ouro',
-            questoesDisciplinaId: 'portugues',
-          },
-        ],
-      },
-      {
-        id: 'fisica-militar',
-        nome: 'Bloco I — Física Aplicada, RLM, Informática & Geopolítica',
-        peso: 1,
-        questoesQtd: 30,
-        topicos: [
-          {
-            id: 'prf-fis',
-            nome: '1. Física Aplicada a Sinistros e Cinemática Veicular',
-            subitens: [
-              'MRUV, distância de frenagem, atrito e curvas (força centrípeta)',
-              'Conservação de energia, impulso e colisões elásticas/inelásticas',
-              'Noções de ética (Decreto 1.171/94) e geopolítica de fronteiras',
-            ],
-            teoriaModuloId: 'fisica-prf',
-            teoriaTopicoId: 'fis-cinematica-frenagem',
-            questoesDisciplinaId: 'fisica-militar',
-          },
-          {
-            id: 'prf-rlm-inf',
-            nome: '2. Raciocínio Lógico, Informática e Geopolítica',
-            subitens: [
-              'Proposições, análise combinatória, estatística descritiva e funções',
-              'Redes, segurança cibernética, computação em nuvem e Linux/Windows',
-              'Fronteiras terrestres, modais de transporte e integração sul-americana',
-            ],
-            teoriaModuloId: 'etica-geopolitica-prf',
-            teoriaTopicoId: 'geopolitica-brasileira-fronteiras-prf',
-            questoesDisciplinaId: 'raciocinio-logico',
-          },
-        ],
-      },
-      {
-        id: 'constitucional',
-        nome: 'Bloco III — Direitos (Const., Adm., Penal, CPP, Leg. Esp. e DH)',
-        peso: 1.5,
-        questoesQtd: 35,
-        topicos: [
-          {
-            id: 'prf-dir-const',
-            nome: '1. Constitucional, Administrativo e Direitos Humanos',
-            subitens: [
-              'Art. 5º, Art. 144 (§2º PRF), Poderes e Organização Político-Administrativa',
-              'Atos, Poder de Polícia, Lei 8.112/90 e Improbidade (14.230/21)',
-              'Tratados de DH, uso da força e proteção de direitos fundamentais',
-            ],
-            teoriaModuloId: 'direito-constitucional-seguranca',
-            teoriaTopicoId: 'art-144-seguranca-publica',
-            questoesDisciplinaId: 'constitucional',
-          },
-          {
-            id: 'prf-dir-penal',
-            nome: '2. Penal, Processo Penal e Legislação Especial',
-            subitens: [
-              'Teoria do crime, crimes contra a vida, patrimônio e Adm. Pública',
-              'Inquérito, prisões, cadeia de custódia e interceptação',
-              'Drogas (11.343/06), Desarmamento (10.826/03), Abuso (13.869/19) e Hediondos',
-            ],
-            teoriaModuloId: 'direito-penal-completo',
-            teoriaTopicoId: 'teoria-do-crime-tripartite',
-            questoesDisciplinaId: 'dir-penal',
-          },
-        ],
-      },
-    ],
-  },
-];
-
 function gerarEditaisPoliciaPenal(): Concurso[] {
   const lista: Concurso[] = [];
 
@@ -427,23 +254,16 @@ function gerarEditaisPoliciaPenal(): Concurso[] {
   return lista;
 }
 
-export const EDITAIS_NACIONAIS_DATA: Concurso[] = [
-  ...EDITAIS_NACIONAIS_CIVIS,
-  ...gerarEditaisPoliciaPenal(),
-];
+export const EDITAIS_NACIONAIS_DATA: Concurso[] = gerarEditaisPoliciaPenal();
 
 const METADADOS_LEGADOS: Record<
   string,
   { uf: UFBrasil | 'BR'; regiao: RegiaoBrasil; categoria: CategoriaCarreira; subcategoria: string; destaque?: boolean }
 > = {
-  'pf-agente': { uf: 'BR', regiao: 'Nacional', categoria: 'PF_PRF', subcategoria: 'Polícia Federal', destaque: true },
   'policia-penal': { uf: 'BR', regiao: 'Nacional', categoria: 'POLICIA_PENAL', subcategoria: 'Federal / SENAPPEN', destaque: true },
 
-  'gmi-imperatriz': { uf: 'MA', regiao: 'Nordeste', categoria: 'OUTRAS', subcategoria: 'Guarda Municipal' },
-  'transito-imperatriz': { uf: 'MA', regiao: 'Nordeste', categoria: 'OUTRAS', subcategoria: 'Trânsito Municipal' },
   'transito-nacional': { uf: 'BR', regiao: 'Nacional', categoria: 'OUTRAS', subcategoria: 'Trânsito Nacional' },
   'detran-sutran': { uf: 'MA', regiao: 'Nordeste', categoria: 'OUTRAS', subcategoria: 'DETRAN / SUTRAN' },
-  'tec-enfermagem-imperatriz': { uf: 'MA', regiao: 'Nordeste', categoria: 'OUTRAS', subcategoria: 'Saúde Municipal' },
 };
 
 export function enriquecerConcursoMetadados(concurso: Concurso): Concurso {

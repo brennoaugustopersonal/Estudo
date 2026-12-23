@@ -142,7 +142,7 @@ test('PF: vínculos compartilhados alimentam as cotas específicas e não inflam
   const resultado = montarSimuladoAdaptativo({
     concurso: pf, tentativas: [], questoes: QUESTOES_DATA, totalDesejado: 30,
   });
-  for (const id of ['pf-direito-publico-bloco1', 'pf-rlm-bloco1', 'portugues']) {
+  for (const id of ['ti-avancada-pf', 'contabilidade-pf', 'portugues']) {
     assert.ok(resultado.distribuicao.some(d => d.disciplinaId === id && d.cotaQuestoes > 0), id);
   }
   assert.ok(resultado.questoes.some(q => ['constitucional', 'dir-administrativo'].includes(q.disciplinaId)));

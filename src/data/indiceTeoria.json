@@ -643,5 +643,19 @@
   "invdig-osint-fontes-abertas": ["investigacao-digital","OSINT: Investigação em Fontes Abertas"],
   "invdig-dados-vinculos-ia": ["investigacao-digital","Dados, Análise de Vínculos e IA Generativa"],
   "invdig-criptoativos": ["investigacao-digital","Criptoativos: Blockchain, Carteiras e Rastreamento"],
-  "invdig-marco-legal-provas": ["investigacao-digital","Marco Civil, LGPD, Lei nº 12.737 e Budapeste na Investigação"]
+  "invdig-marco-legal-provas": ["investigacao-digital","Marco Civil, LGPD, Lei nº 12.737 e Budapeste na Investigação"],
+  "leg-seguranca-privada-14967": ["leis-policia-federal","Estatuto da Segurança Privada (Lei nº 14.967/2024)"],
+  "leg-produtos-quimicos-10357-10446": ["leis-policia-federal","Controle de Produtos Químicos (10.357/2001) e Repressão Uniforme (10.446/2002)"],
+  "leg-migracao-13445": ["leis-policia-federal","Lei de Migração (Lei nº 13.445/2017)"],
+  "dh-refugio-9474": ["leis-policia-federal","Refúgio: Convenção de 1951, Protocolo de 1967 e Lei nº 9.474/1997"],
+  "leg-identificacao-civil-cin": ["leis-policia-federal","Identificação Civil: Carteira de Identidade Nacional, CPF Único e ICN"],
+  "dh-convencoes-onu-policia": ["leis-policia-federal","Convenções da ONU na Prova Policial: Genocídio, Racismo, Mulher, Tortura e Desaparecimento Forçado"],
+  "prf-carreira-competencias": ["leis-policia-federal","Polícia Rodoviária Federal: Competências, Carreira e Sinistro na Rodovia"],
+  "prf-etica-governanca-conflito": ["leis-policia-federal","Governança, Sistema de Ética, Conflito de Interesses e Nepotismo"],
+  "prf-carga-peso-amarracao-tacografo": ["leis-policia-federal","Transporte de Carga: Peso, Amarração, Cronotacógrafo e Tempo de Direção"],
+  "prf-velocidade-videomonitoramento-placas": ["leis-policia-federal","Medidores de Velocidade, Videomonitoramento e Placas de Identificação"],
+  "ti-sistemas-informacao-tgs": ["informatica-policia-federal","Teoria Geral de Sistemas, Sistemas de Informação e Ciclo de Desenvolvimento"],
+  "ti-biometria-nist-acuracia": ["informatica-policia-federal","Biometria: NIST, XML, JSON e Testes de Acurácia (FPIR e FNIR)"],
+  "ti-dw-lake-etl-api": ["informatica-policia-federal","Data Warehouse, Data Mart, Data Lake, Data Mesh, ETL/ELT, BI e API"],
+  "ti-transmissao-enlace-wifi": ["informatica-policia-federal","Transmissão de Dados, Camada Física, Enlace e Redes sem Fio (IEEE 802.11)"]
 }
