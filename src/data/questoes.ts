@@ -17,6 +17,7 @@ import { QUESTOES_MILITARES_POR_AULA } from './questoesMilitares/index';
 import { QUESTOES_MARANHAO } from './questoesMaranhao/index';
 import { QUESTOES_POR_AULA } from './questoesPorAula';
 import { apelidosDosCadernosAntigos } from './cadernosNacionaisAntigos';
+import { apelidosDosFormatosRetirados, apelidosDosNucleosAntigos } from './nucleosAntigos';
 import { CONCURSOS_DATA } from './concursos';
 import { ALVOS_EXPLICITOS, QUESTOES_NACIONAIS, aplicarVinculoMatrizNacional } from './questoesNacionais';
 import { gerarBancoTreino } from '../utils/questionBankEngine';
@@ -2219,7 +2220,12 @@ function enriquecerQuestao(q: Questao): Questao {
 const { questoes: QUESTOES_GERADAS, repetidas } = gerarBancoTreino(QUESTOES_CURADAS_BRUTAS);
 
 /** Questões repetidas que saíram do banco → a equivalente que ficou. Preserva o histórico de quem já as resolveu. */
-export const QUESTOES_REPETIDAS = new Map([...repetidas, ...apelidosDosCadernosAntigos(CONCURSOS_DATA)]);
+export const QUESTOES_REPETIDAS = new Map([
+  ...apelidosDosFormatosRetirados(new Map([...repetidas, ...QUESTOES_GERADAS.map((q): [string, string] => [q.id, q.id])])),
+  ...repetidas,
+  ...apelidosDosCadernosAntigos(CONCURSOS_DATA),
+  ...apelidosDosNucleosAntigos(QUESTOES_GERADAS.filter((q) => q.id.startsWith('fato-'))),
+]);
 
 export const QUESTOES_DATA: Questao[] = aplicarVinculoMatrizNacional(
   [...QUESTOES_CURADAS_BRUTAS, ...QUESTOES_NACIONAIS, ...QUESTOES_GERADAS].map(enriquecerQuestao)

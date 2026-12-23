@@ -25,6 +25,7 @@ import { BATERIAS_GUARDA_IMPERATRIZ } from './guardaImperatriz';
 import { BATERIAS_REFORCO_COMUM } from './reforcoComum';
 import { BATERIAS_REFORCO_MAIS_USADAS } from './reforcoMaisUsadas';
 import { BATERIAS_REFORCO_GUARDA } from './reforcoGuarda';
+import { BATERIAS_REFORCO_SEMED } from './reforcoSemed';
 import { BATERIAS_REFORCO_IMPERATRIZ } from './reforcoImperatriz';
 import { BATERIAS_MA_GERAIS } from './gerais';
 import { BATERIAS_MA_GESTAO } from './gestao';
@@ -103,5 +104,6 @@ export const QUESTOES_MARANHAO: Questao[] = [
   ...BATERIAS_REFORCO_POLICIAL.flatMap((b) => questoesDaBateria(b, tituloDaAula(b.aula), carreiras(b.aula), 'pol')),
   ...[...BATERIAS_REFORCO_GUARDA, ...BATERIAS_REFORCO_COMUM].flatMap((b) => questoesDaBateria(b, tituloDaAula(b.aula), carreiras(b.aula), 'ref')),
   ...BATERIAS_REFORCO_MAIS_USADAS.flatMap((b) => questoesDaBateria(b, tituloDaAula(b.aula), carreiras(b.aula), 'ref3')),
+  ...BATERIAS_REFORCO_SEMED.flatMap((b) => questoesDaBateria(b, tituloDaAula(b.aula), carreiras(b.aula), 'ref4')),
   ...BATERIAS_CRIPTOGRAFIA.flatMap((b) => questoesDaBateria(b, tituloDaAula(b.aula), carreiras(b.aula), 'stc')),
 ];

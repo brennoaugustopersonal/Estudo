@@ -252,12 +252,12 @@ export const TEORIA_EXPANSAO_PARTE_2: Record<string, TopicoTeoriaItem[]> = {
       subtitulo: 'Aplicação Subsidiária à PCMA, Prazos de Posse/Exercício (30 + 30 dias) e Regime Disciplinar Estadual',
       artigosOuFundamentos: [
         'Aplicação subsidiária: O Estatuto da Polícia Civil do Maranhão (Lei Estadual nº 8.508/2006) rege as normas específicas da carreira policial, aplicando-se subsidiariamente a Lei Estadual nº 6.107/1994 (Estatuto dos Servidores Públicos Civis do MA)',
-        'Prazos na Lei Estadual 6.107/94: Posse em 30 dias da publicação do ato de provimento (prorrogável por mais 30); Exercício em 30 DIAS contados da data da posse (atenção: diferente dos 15 dias da esfera federal/municipal!)',
+        'Prazos na Lei Estadual 6.107/94: Posse em 30 dias da publicação do ato de provimento (prorrogável por mais 30); Exercício em 30 DIAS contados da data da posse (atenção: diferente dos 15 dias da União e dos 5 dias úteis de Imperatriz!)',
         'Estágio Probatório (Art. 41 CF): 3 anos (36 meses) de efetivo exercício avaliados quanto à assiduidade, disciplina, capacidade de iniciativa, produtividade e responsabilidade',
         'Acúmulo com Magistério: servidor policial civil (cargo técnico/científico ou dedicação exclusiva conforme estatuto específico) sujeita-se às regras de acumulação do Art. 37, XVI da CF e às restrições de incompatibilidade horária e funcional da Lei 8.508/06',
       ],
       resumoDoutrinario:
-        'Candidatos que prestam tanto PCMA quanto concursos municipais de Imperatriz frequentemente perdem pontos trocando o prazo de entrada em exercício: no Estado do Maranhão (Lei 6.107/94), o exercício ocorre em 30 dias após a posse; na União (Lei 8.112/90) e no Município de Imperatriz (Lei 1.593/2015), o prazo de exercício é de 15 dias.',
+        'Candidatos que prestam tanto PCMA quanto concursos municipais de Imperatriz frequentemente perdem pontos trocando o prazo de entrada em exercício: no Estado do Maranhão (Lei 6.107/94), o exercício ocorre em 30 dias após a posse; na União (Lei 8.112/90), em 15 dias; e no Município de Imperatriz (Lei 1.593/2015), em 5 dias úteis.',
       armadilhaBanca:
         'Aplicar automaticamente o prazo de 15 dias da Lei 8.112/90 em questão que pergunta expressamente pelo Estatuto Estadual do Maranhão (Lei 6.107/94 — 30 dias).',
       questoesRelacionadasIds: ['exp-pcma-est-01'],

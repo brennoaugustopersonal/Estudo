@@ -59,7 +59,7 @@ export function gerarQuestoesLepMilitar(): Questao[] {
           topicoId: 'lep-progressao-remicao',
           topicoNome: 'Progressão de Regime — Art. 112 da LEP (redação de 2026)',
           enunciado: `Um ${perf.perfil} foi condenado à pena definitiva de ${pena} anos de reclusão por fato praticado em junho de 2026. Considerando apenas o requisito objetivo do Art. 112 da LEP (sem remição ou falta grave), qual a fração mínima e o tempo de cumprimento exigidos para a primeira progressão de regime?`,
-          corretaTexto: `${perf.rotulo} da pena (${textoTempo}) — ${perf.inciso}${perf.vedadoLC ? ', vedado o livramento condicional' : ''}.`,
+          corretaTexto: `${perf.rotulo} da pena (${textoTempo}) — ${perf.inciso}.`,
           corretaJust: `${perf.rotulo} de ${pena} anos (${pena * 12} meses) = ${mesesExigidos} meses (${textoTempo}) — ${perf.inciso}.`,
           distratores: [d1, d2, d3].map((d) => ({
             texto: `${d.rotulo} da pena (${fmtTempo(mesesDe(d))}) — ${d.inciso}.`,
@@ -213,145 +213,146 @@ export function gerarQuestoesLepMilitar(): Questao[] {
     }
   }
 
-  // 3C. Direito Militar (PMMA / CPM / CPPM) — 15 regras × 4 formatos + Deserção 15 dias + Postos/Graduações + Prazos Inquérito/Estatutos (~190 questions)
-  const regrasMil = [
-    { id: 'desercao', titulo: 'Deserção (Art. 187 CPM)', regra: 'Ausentar-se o militar sem licença da unidade por MAIS DE 8 DIAS (prazo de graça contado da 0h do dia seguinte à falta)', erro: 'consuma-se após 24 horas de ausência injustificada', det: 'Até 8 dias = transgressão; a partir do 9º dia = crime propriamente militar de deserção.' },
-    { id: 'motim-revolta', titulo: 'Motim vs. Revolta (Art. 149 CPM)', regra: 'Militares reunidos agindo contra ordem superior ou recusando obediência cometem MOTIM (desarmados) ou REVOLTA (se ARMADOS)', erro: 'revolta ocorre sem armas e motim com armas de fogo', det: 'Revolta = forma qualificada pelo emprego de armas (reclusão de 8 a 20 anos).' },
-    { id: 'insubordinacao', titulo: 'Recusa de Obediência (Art. 163 CPM)', regra: 'Recusar obedecer a ordem do superior sobre assunto de serviço configura crime militar, salvo ordem manifestamente criminosa', erro: 'recusar ordem manifestamente criminosa configura crime de insubordinação', det: 'Ordem manifestamente criminosa jamais deve ser cumprida.' },
-    { id: 'abandono-posto', titulo: 'Abandono de Posto (Art. 195 CPM)', regra: 'Abandonar sem ordem superior o posto ou serviço antes de terminá-lo é crime propriamente militar de perigo abstrato', erro: 'exige prova de prejuízo material concreto ao patrimônio do quartel', det: 'Consuma-se no instante do abandono injustificado, independentemente de dano.' },
-    { id: 'dormir-servico', titulo: 'Dormir em Serviço (Art. 203 CPM)', regra: 'Dormir o militar quando em serviço de sentinela, vigia, plantão ou ronda configura crime previsto no Art. 203 do CPM (detenção 3 meses a 1 ano)', erro: 'é mera falta disciplinar administrativa não tipificada no CPM', det: 'Expressamente tipificado como crime propriamente militar.' },
-    { id: 'violencia-sup', titulo: 'Violência contra Superior (Art. 157 CPM)', regra: 'Praticar violência contra superior é crime militar (qualificado se contra comandante ou oficial general)', erro: 'é absorvido por transgressão leve quando não resulta lesão grave', det: 'Tutela a hierarquia e autoridade militar.' },
-    { id: 'desrespeito-sup', titulo: 'Desrespeito a Superior (Art. 160 CPM)', regra: 'Desrespeitar superior DIANTE DE OUTRO MILITAR configura crime militar (exige presença de terceiro militar)', erro: 'consuma-se mesmo quando praticado a sós sem outro militar presente', det: 'Elementar indispensável: "diante de outro militar".' },
-    { id: 'rigor-excessivo', titulo: 'Rigor Excessivo (Art. 174 CPM)', regra: 'Exceder a faculdade de punir subordinado com rigor não permitido ou ofendendo-o por palavra/ato/escrito é crime militar', erro: 'é amparado pela discricionariedade absoluta do comandante', det: 'A disciplina militar submete-se à legalidade e dignidade humana.' },
-    { id: 'embriaguez-serv', titulo: 'Embriaguez em Serviço (Art. 202 CPM)', regra: 'Embriagar-se em serviço ou apresentar-se embriagado para prestá-lo é crime propriamente militar (detenção 6m a 2a)', erro: 'só configura crime militar se envolver condução de viatura', det: 'Basta apresentar-se embriagado ou embriagar-se durante o serviço.' },
-    { id: 'peculato-mil', titulo: 'Peculato Militar (Art. 303 CPM)', regra: 'Admite modalidade culposa, cuja reparação antes da sentença irrecorrível extingue a punibilidade (e posterior reduz metade)', erro: 'o CPM não prevê modalidade culposa de peculato', det: 'Art. 303, §§ 3º e 4º do CPM espelham o CP comum.' },
-    { id: 'juri-pm', titulo: 'Tribunal do Júri — PM vs. Civil (Art. 125 §4º CF)', regra: 'Crime doloso contra a vida de civil praticado por Policial Militar estadual (mesmo em serviço) é julgado pelo Tribunal do Júri', erro: 'a Lei 13.491/17 transferiu o homicídio doloso de PM estadual contra civil para a Justiça Militar Estadual', det: 'Art. 9º §2º CPM aplica-se APENAS às Forças Armadas, nunca a PMs estaduais.' },
-    { id: 'jme-civil', titulo: 'Justiça Militar Estadual x Civil (Art. 125 §4º CF)', regra: 'A Justiça Militar Estadual julga APENAS militares estaduais — NUNCA julga civis (diferente da Justiça Militar da União)', erro: 'a Justiça Militar Estadual julga civis que desacatem policiais militares em serviço', det: 'Civil nunca é julgado na Justiça Militar Estadual.' },
-    { id: 'hierarquia-pmma', titulo: 'Postos e Graduações na PMMA (Lei nº 6.513/1995)', regra: 'Oficiais possuem POSTO (2º Tenente a Coronel, conferido pelo Governador) e Praças possuem GRADUAÇÃO (Soldado a Subtenente)', erro: 'Subtenente é o primeiro posto de Oficial e 2º Tenente a maior graduação de Praça', det: 'Subtenente = maior graduação de Praça; 2º Tenente = primeiro posto de Oficial.' },
-    { id: 'penas-cpm', titulo: 'Penas Principais no CPM (Art. 55)', regra: 'Rol do Art. 55: morte (guerra), reclusão, detenção, prisão, impedimento, suspensão do posto/graduação e reforma — NÃO há multa principal', erro: 'o CPM prevê pena de multa como pena principal ordinária para delitos leves', det: 'Pegadinha clássica: o CPM não prevê pena de multa no Art. 55.' },
-    { id: 'lei9099-jm', titulo: 'Inaplicabilidade da Lei 9.099/95 na Justiça Militar', regra: 'Art. 90-A da Lei nº 9.099/95 veda integralmente a aplicação dos Juizados Especiais Criminais (transação/sursis) no âmbito da Justiça Militar', erro: 'crimes militares com pena até 2 anos admitem transação penal da Lei 9.099/95', det: 'Constitucionalidade confirmada pelo STF.' },
+  // 3C. Direito Militar (PMMA / CPM): um item certo, um errado e uma múltipla escolha por regra
+  const regrasMil: { id: string; titulo: string; tema: string; regra: string; erro: string; det: string; outras: [string, string, string] }[] = [
+    { id: 'desercao', titulo: 'Deserção (Art. 187 CPM)', tema: 'Sobre o crime de deserção',
+      regra: 'a deserção se consuma quando a ausência sem licença passa de oito dias',
+      erro: 'a deserção se consuma após 24 horas de ausência sem licença',
+      det: 'O art. 187 do CPM exige ausência por mais de oito dias. Até o oitavo dia há transgressão disciplinar. O dia da falta não conta: a contagem começa à zero hora do dia seguinte (CPPM, art. 451, § 1º).',
+      outras: ['a deserção só se consuma após quinze dias de ausência', 'a deserção pode ser praticada por civil convocado que não se apresenta', 'a deserção exige que o militar abandone o serviço levando a arma'] },
+    { id: 'motim-revolta', titulo: 'Motim e revolta (Art. 149 CPM)', tema: 'Sobre os crimes de motim e de revolta',
+      regra: 'a reunião de militares em desobediência a ordem superior é motim e passa a ser revolta quando os agentes estão armados',
+      erro: 'a revolta é praticada por militares desarmados, e o motim, por militares armados',
+      det: 'O parágrafo único do art. 149 do CPM trata da revolta: agentes armados, reclusão de 8 a 20 anos, com aumento de um terço para os cabeças.',
+      outras: ['o motim pode ser praticado por um único militar que recusa a ordem', 'a revolta tem a mesma pena do motim, sem distinção quanto às armas', 'o motim exige violência com resultado morte ou lesão grave'] },
+    { id: 'insubordinacao', titulo: 'Recusa de obediência (Art. 163 CPM)', tema: 'Sobre o crime de recusa de obediência',
+      regra: 'recusar obedecer a ordem do superior sobre matéria de serviço é crime militar',
+      erro: 'recusar o cumprimento de ordem manifestamente criminosa é crime de recusa de obediência',
+      det: 'O art. 163 do CPM pune com detenção de um a dois anos. Ordem manifestamente criminosa não deve ser cumprida: quem a cumpre também responde (CPM, art. 38, § 2º).',
+      outras: ['a recusa só é crime quando causa prejuízo material à unidade', 'a recusa de ordem de serviço é sempre mera transgressão disciplinar', 'a recusa só é crime quando praticada por dois ou mais militares'] },
+    { id: 'abandono-posto', titulo: 'Abandono de posto (Art. 195 CPM)', tema: 'Sobre o crime de abandono de posto',
+      regra: 'o abandono do posto sem ordem superior é crime, ainda que não resulte dano à unidade',
+      erro: 'o abandono de posto depende de prova de prejuízo material à unidade',
+      det: 'O art. 195 do CPM descreve crime de perigo abstrato, consumado no momento em que o militar deixa o posto ou o serviço antes de terminá-lo.',
+      outras: ['o abandono de posto só se consuma após oito dias de ausência', 'o abandono de posto deixa de ser crime se houver outro militar no local', 'o abandono de posto exige que o militar esteja armado'] },
+    { id: 'dormir-servico', titulo: 'Dormir em serviço (Art. 203 CPM)', tema: 'Sobre o militar que dorme em serviço',
+      regra: 'dormir em serviço de sentinela ou de vigia é crime previsto no Código Penal Militar',
+      erro: 'dormir em serviço de sentinela é apenas falta disciplinar, sem previsão no Código Penal Militar',
+      det: 'O art. 203 do CPM pune com detenção de três meses a um ano quem dorme em serviço de sentinela, vigia, ronda ou serviço de natureza semelhante.',
+      outras: ['dormir em serviço só é crime em tempo de guerra', 'dormir em serviço só é crime se houver invasão do quartel', 'dormir em serviço é crime apenas quando praticado por oficial'] },
+    { id: 'violencia-sup', titulo: 'Violência contra superior (Art. 157 CPM)', tema: 'Sobre o crime de violência contra superior',
+      regra: 'a violência contra o comandante da unidade a que pertence o agente é forma qualificada',
+      erro: 'a violência contra superior é absorvida pela transgressão disciplinar quando não há lesão grave',
+      det: 'Pelo art. 157 do CPM, a pena básica é detenção de três meses a dois anos. Se o superior é comandante da unidade do agente ou oficial-general, a pena passa a reclusão de três a nove anos.',
+      outras: ['a violência contra superior só é crime quando praticada com arma', 'a violência contra superior exige que o agente seja oficial', 'a violência contra superior deixa de ser crime fora do quartel'] },
+    { id: 'desrespeito-sup', titulo: 'Desrespeito a superior (Art. 160 CPM)', tema: 'Sobre o crime de desrespeito a superior',
+      regra: 'o crime exige que o desrespeito ocorra diante de outro militar',
+      erro: 'o crime se consuma ainda que nenhum outro militar esteja presente',
+      det: 'O art. 160 do CPM traz a elementar “diante de outro militar”. Sem ela, o fato pode ser transgressão disciplinar ou outro crime.',
+      outras: ['o crime exige que o desrespeito ocorra diante de civis', 'o crime só existe quando o desrespeito vem acompanhado de violência', 'o crime tem a pena reduzida quando a vítima é o comandante da unidade'] },
+    { id: 'rigor-excessivo', titulo: 'Rigor excessivo (Art. 174 CPM)', tema: 'Sobre a punição disciplinar de subordinado',
+      regra: 'punir o subordinado com rigor não permitido é crime militar do superior',
+      erro: 'a discricionariedade do comandante autoriza punir com rigor além do permitido em regulamento',
+      det: 'O art. 174 do CPM pune o rigor excessivo e a ofensa por palavra, ato ou escrito. Desde a Lei nº 14.688/2023, a pena é detenção de um a dois anos.',
+      outras: ['o rigor excessivo é apenas transgressão disciplinar do superior', 'o rigor excessivo só é crime se resultar lesão corporal grave', 'o rigor excessivo não alcança a ofensa feita por escrito'] },
+    { id: 'embriaguez-serv', titulo: 'Embriaguez em serviço (Art. 202 CPM)', tema: 'Sobre o crime de embriaguez em serviço',
+      regra: 'comete o crime o militar que se apresenta embriagado para prestar o serviço',
+      erro: 'o crime só existe quando o militar embriagado conduz viatura',
+      det: 'O art. 202 do CPM alcança quem se embriaga em serviço e quem se apresenta embriagado para prestá-lo. A pena é detenção de seis meses a dois anos.',
+      outras: ['o crime exige que a embriaguez cause acidente ou dano', 'o crime só ocorre se o militar já tiver iniciado o serviço', 'o crime alcança apenas o militar que estiver armado'] },
+    { id: 'peculato-mil', titulo: 'Peculato (Art. 303 CPM)', tema: 'Sobre o crime de peculato no Código Penal Militar',
+      regra: 'no peculato culposo, a reparação do dano antes da sentença irrecorrível extingue a punibilidade',
+      erro: 'o Código Penal Militar não prevê modalidade culposa de peculato',
+      det: 'Os §§ 3º e 4º do art. 303 do CPM seguem a lógica do Código Penal: reparação anterior à sentença irrecorrível extingue a punibilidade; posterior, reduz a pena de metade.',
+      outras: ['no peculato culposo, a reparação do dano nunca beneficia o agente', 'no peculato doloso, a reparação do dano antes da sentença extingue a punibilidade', 'no peculato culposo, a pena é igual à do peculato doloso'] },
+    { id: 'juri-pm', titulo: 'Homicídio doloso de civil por policial militar (CF, Art. 125, § 4º)', tema: 'Sobre o homicídio doloso de civil praticado por policial militar estadual em serviço',
+      regra: 'o julgamento cabe ao Tribunal do Júri',
+      erro: 'o julgamento passou para a Justiça Militar estadual com a Lei nº 13.491/2017',
+      det: 'O art. 125, § 4º, da Constituição ressalva a competência do júri quando a vítima é civil. O § 2º do art. 9º do CPM trata só dos militares das Forças Armadas.',
+      outras: ['o julgamento cabe à Justiça Militar da União', 'o julgamento cabe ao Conselho de Justiça do Estado', 'o julgamento cabe ao juiz de direito do juízo militar, sem o júri'] },
+    { id: 'jme-civil', titulo: 'Competência da Justiça Militar estadual (CF, Art. 125, § 4º)', tema: 'Sobre a competência da Justiça Militar estadual',
+      regra: 'ela julga militares dos Estados, e nunca civis',
+      erro: 'ela julga o civil que desacata policial militar em serviço',
+      det: 'O art. 125, § 4º, da Constituição limita a Justiça Militar estadual aos militares dos Estados. A Justiça Militar da União é que pode julgar civil, nas hipóteses do CPM.',
+      outras: ['ela julga militares das Forças Armadas lotados no Estado', 'ela julga civis que participam de crime em quartel da polícia militar', 'ela julga qualquer crime cometido com arma da corporação'] },
+    { id: 'hierarquia-pmma', titulo: 'Postos e graduações na PMMA (Lei nº 6.513/1995)', tema: 'Sobre a hierarquia na Polícia Militar do Maranhão',
+      regra: 'os oficiais têm posto, e as praças têm graduação',
+      erro: 'Subtenente é o primeiro posto do oficialato, e 2º Tenente, a maior graduação das praças',
+      det: 'Subtenente é a maior graduação das praças. O 2º Tenente é o primeiro posto do oficialato.',
+      outras: ['os oficiais têm graduação, e as praças têm posto', 'posto e graduação são sinônimos na lei estadual', 'Aspirante a Oficial é o posto mais alto da corporação'] },
+    { id: 'penas-cpm', titulo: 'Penas principais (Art. 55 CPM)', tema: 'Sobre as penas principais do Código Penal Militar',
+      regra: 'o impedimento é pena principal, ao lado da reclusão, da detenção e da prisão',
+      erro: 'a multa é pena principal para os crimes militares leves',
+      det: 'O art. 55 do CPM prevê morte, reclusão, detenção, prisão e impedimento. A Lei nº 14.688/2023 revogou a suspensão do exercício do posto e a reforma. O CPM não prevê multa.',
+      outras: ['a reforma continua no rol de penas principais', 'a prestação de serviços à comunidade é pena principal', 'a suspensão do exercício do posto continua no rol de penas principais'] },
+    { id: 'lei9099-jm', titulo: 'Lei nº 9.099/1995 e Justiça Militar', tema: 'Sobre os institutos da Lei nº 9.099/1995 nos processos da Justiça Militar',
+      regra: 'eles não se aplicam aos processos da Justiça Militar',
+      erro: 'a transação penal cabe nos crimes militares com pena de até dois anos',
+      det: 'O art. 90-A da Lei nº 9.099/1995 afasta a aplicação da lei no âmbito da Justiça Militar.',
+      outras: ['só a suspensão condicional do processo se aplica aos crimes militares', 'eles se aplicam apenas quando a vítima é civil', 'eles se aplicam desde que o comandante concorde'] },
   ];
+  const frase = (t: string) => `${t.charAt(0).toUpperCase()}${t.slice(1)}.`;
 
   for (let i = 0; i < regrasMil.length; i++) {
     const cm = regrasMil[i];
-    const topicoId = cm.id === 'hierarquia-pmma' ? 'estatuto-pmma-6513' : 'cpm-crimes-especie';
-    const outros = regrasMil.filter((_, idx) => idx !== i);
-    const b1 = bancas[i % bancas.length];
-    const b2 = bancas[(i + 2) % bancas.length];
+    const banca = bancas[i % bancas.length];
+    const comum = {
+      concursoAlvo: ['pmma-soldado'] as ConcursoId[],
+      cargoOrigem: 'Soldado / Oficial PMMA',
+      ano: 2025,
+      disciplinaId: 'direito-militar',
+      topicoId: cm.id === 'hierarquia-pmma' ? 'estatuto-pmma-6513' : 'cpm-crimes-especie',
+      topicoNome: cm.titulo,
+      conceitoChave: cm.det,
+      armadilha: `Marcar que ${cm.erro}.`,
+      dificuldade: 'Médio' as const,
+      fonteUrl: 'https://www.planalto.gov.br/ccivil_03/decreto-lei/del1001.htm',
+      fonteNome: cm.titulo,
+    };
 
     out.push(
       criarCE({
+        ...comum,
         id: `eng-mil-ce-c-${cm.id}`,
-        concursoAlvo: ['pmma-soldado'],
         concursoOrigem: 'PMMA / Direito Militar — CEBRASPE',
-        cargoOrigem: 'Soldado / Oficial PMMA',
-        ano: 2025,
         numeroOriginal: ++seq,
-        disciplinaId: 'direito-militar',
-        topicoId,
-        topicoNome: cm.titulo,
-        enunciado: `À luz da legislação militar (${cm.titulo}), julgue: ${cm.regra}.`,
+        enunciado: `Julgue o item a seguir. ${cm.tema}, é correto afirmar que ${cm.regra}.`,
         gabarito: 'C',
-        explicacao: `CERTO. ${cm.regra}. ${cm.det}`,
+        explicacao: `CERTO. ${cm.det}`,
         justC: `CORRETA. ${cm.det}`,
-        justE: 'INCORRETA. A proposição está rigorosamente correta.',
-        conceitoChave: `${cm.titulo}: ${cm.det}`,
-        armadilha: cm.erro,
-        estrategia: `Fixe: ${cm.det}`,
-        dificuldade: 'Médio',
-        fonteUrl: 'https://www.planalto.gov.br/ccivil_03/decreto-lei/del1001.htm',
-        fonteNome: `CPM / CPPM / PMMA — ${cm.titulo}`,
-      })
-    );
-
-    out.push(
+        justE: `INCORRETA. O item está de acordo com a norma: ${cm.regra}.`,
+        estrategia: `Compare o item com a regra: ${cm.regra}.`,
+      }),
       criarCE({
+        ...comum,
         id: `eng-mil-ce-e-${cm.id}`,
-        concursoAlvo: ['pmma-soldado'],
         concursoOrigem: 'PMMA / Direito Militar — CEBRASPE',
-        cargoOrigem: 'Soldado / Oficial PMMA',
-        ano: 2025,
         numeroOriginal: ++seq,
-        disciplinaId: 'direito-militar',
-        topicoId,
-        topicoNome: cm.titulo,
-        enunciado: `Sobre ${cm.titulo}, julgue o item: Segundo o regime jurídico militar brasileiro, ${cm.erro}.`,
+        enunciado: `Julgue o item a seguir. ${cm.tema}, é correto afirmar que ${cm.erro}.`,
         gabarito: 'E',
-        explicacao: `ERRADO. Regra correta: ${cm.regra}. ${cm.det}`,
+        explicacao: `ERRADO. O certo: ${cm.regra}. ${cm.det}`,
         justC: `INCORRETA. ${cm.det}`,
-        justE: `CORRETA. ${cm.det}`,
-        conceitoChave: `${cm.titulo}: ${cm.det}`,
-        armadilha: cm.erro,
-        estrategia: `Identifique a pegadinha: ${cm.det}`,
-        dificuldade: 'Médio',
-        fonteUrl: 'https://www.planalto.gov.br/ccivil_03/decreto-lei/del1001.htm',
-        fonteNome: `CPM / CPPM / PMMA — ${cm.titulo}`,
-      })
-    );
-
-    out.push(
+        justE: `CORRETA. O certo: ${cm.regra}.`,
+        estrategia: `Compare o item com a regra: ${cm.regra}.`,
+      }),
       criarMC({
+        ...comum,
         id: `eng-mil-mc-cor-${cm.id}`,
-        concursoAlvo: ['pmma-soldado'],
-        banca: b1,
-        concursoOrigem: `PMMA (CPM/CPPM/Estatuto) — ${b1}`,
-        cargoOrigem: 'Soldado / Oficial PMMA',
-        ano: 2025,
+        banca,
+        concursoOrigem: `PMMA (CPM/CPPM/Estatuto) — ${banca}`,
         numeroOriginal: ++seq,
-        disciplinaId: 'direito-militar',
-        topicoId,
-        topicoNome: cm.titulo,
-        enunciado: `No tocante a ${cm.titulo}, assinale a alternativa CORRETA segundo a legislação militar vigente:`,
-        corretaTexto: `${cm.regra}.`,
+        enunciado: `${cm.tema}, assinale a alternativa correta.`,
+        corretaTexto: frase(cm.regra),
         corretaJust: cm.det,
-        distratores: [
-          { texto: `${cm.erro.charAt(0).toUpperCase()}${cm.erro.slice(1)}.`, just: `Contradiz ${cm.titulo}.` },
-          { texto: `${outros[0].erro.charAt(0).toUpperCase()}${outros[0].erro.slice(1)}.`, just: `Erro sobre ${outros[0].titulo}.` },
-          { texto: `${outros[1].erro.charAt(0).toUpperCase()}${outros[1].erro.slice(1)}.`, just: `Erro sobre ${outros[1].titulo}.` },
-        ],
-        explicacao: `${cm.regra}. ${cm.det}`,
-        conceitoChave: `${cm.titulo}: ${cm.det}`,
-        armadilha: cm.erro,
-        estrategia: 'Atenção às peculiaridades do CPM/CPPM/PMMA.',
-        dificuldade: 'Médio',
-        fonteUrl: 'https://www.planalto.gov.br/ccivil_03/decreto-lei/del1001.htm',
-        fonteNome: `Direito Militar — ${cm.titulo}`,
-      })
-    );
-
-    out.push(
-      criarMC({
-        id: `eng-mil-mc-inc-${cm.id}`,
-        concursoAlvo: ['pmma-soldado'],
-        banca: b2,
-        concursoOrigem: `PMMA Revisão de Pegadinhas — ${b2}`,
-        cargoOrigem: 'Soldado / Oficial PMMA',
-        ano: 2026,
-        numeroOriginal: ++seq,
-        disciplinaId: 'direito-militar',
-        topicoId,
-        topicoNome: cm.titulo,
-        enunciado: `Relativamente à legislação militar (foco em ${cm.titulo}), assinale a alternativa INCORRETA:`,
-        corretaTexto: `Em matéria de ${cm.titulo}, ${cm.erro}.`,
-        corretaJust: `Assertiva incorreta buscada. ${cm.det}`,
-        distratores: [
-          { texto: `${cm.regra}.`, just: 'Correta segundo a legislação militar.' },
-          { texto: `${outros[2].regra}.`, just: `Correta sobre ${outros[2].titulo}.` },
-          { texto: `${outros[3].regra}.`, just: `Correta sobre ${outros[3].titulo}.` },
-        ],
-        explicacao: `A alternativa incorreta afirma que "${cm.erro}". Na realidade: ${cm.regra}.`,
-        conceitoChave: cm.det,
-        armadilha: cm.erro,
-        estrategia: 'Questão negativa: identifique a única contradição ao CPM/CPPM/CF.',
-        dificuldade: 'Médio',
-        fonteUrl: 'https://www.planalto.gov.br/ccivil_03/decreto-lei/del1001.htm',
-        fonteNome: `Direito Militar — ${cm.titulo}`,
+        distratores: [cm.erro, ...cm.outras].map((texto) => ({ texto: frase(texto), just: `O certo: ${cm.regra}.` })),
+        explicacao: `${frase(cm.regra)} ${cm.det}`,
+        estrategia: `Elimine o que contraria a regra: ${cm.regra}.`,
       })
     );
   }
 
-  // Parametric Deserção Day Count (1 to 15 days -> MC + CE = 30 questions)
-  for (let dia = 1; dia <= 15; dia++) {
+  // Contagem da deserção nos dias que a banca usa para confundir
+  for (const dia of [2, 8, 9, 15]) {
     const consumou = dia > 8;
     const banca = bancas[dia % bancas.length];
     out.push(
@@ -366,21 +367,21 @@ export function gerarQuestoesLepMilitar(): Questao[] {
         disciplinaId: 'direito-militar',
         topicoId: 'cpm-crimes-especie',
         topicoNome: 'Deserção e Prazo de Graça (Art. 187 CPM)',
-        enunciado: `Policial militar ausentou-se sem licença da unidade completando exatamente ${dia} dia(s) contínuo(s) de ausência (contados da 0h do dia seguinte à falta, Art. 451 CPPM). Pelo Art. 187 do CPM, nessa exata data:`,
+        enunciado: `Policial militar ausentou-se sem licença da unidade e completa hoje ${dia} dias seguidos de ausência, contados da zero hora do dia seguinte à falta (CPPM, art. 451, § 1º). Pelo art. 187 do CPM, hoje:`,
         corretaTexto: consumou
-          ? 'O crime de DESERÇÃO já está consumado (ultrapassou o prazo de graça de 8 dias).'
-          : 'Ainda NÃO se consumou a deserção (dentro do prazo de graça de até 8 dias — apenas transgressão disciplinar).',
+          ? 'O crime de deserção já está consumado.'
+          : 'A deserção ainda não se consumou.',
         corretaJust: `Art. 187 CPM exige MAIS DE 8 DIAS. Dia ${dia}: ${consumou ? 'consumado (>=9º dia)' : 'ainda não consumado (<=8º dia)'}.`,
         distratores: [
-          { texto: consumou ? 'Ainda não houve crime, pois o CPM exige mais de 15 dias.' : 'Deserção consumou-se após 24 horas de ausência.', just: 'O critério legal exato é MAIS DE 8 DIAS.' },
-          { texto: 'Configura-se crime de insubmissão (Art. 183 CPM).', just: 'Insubmissão é praticada por civil convocado antes da incorporação.' },
+          { texto: consumou ? 'Ainda não houve crime, pois se exigem mais de 15 dias.' : 'A deserção se consumou após 24 horas de ausência.', just: 'O critério legal exato é MAIS DE 8 DIAS.' },
+          { texto: 'Configura-se crime de insubmissão (Art. 183 CPM).', just: 'A insubmissão é do convocado que não se apresenta à incorporação.' },
           { texto: 'Configura-se crime de motim por omissão.', just: 'Motim exige reunião de militares em recusa coletiva.' },
         ],
-        explicacao: `Art. 187 CPM: mais de 8 dias = deserção consumada (a partir do 9º dia). Dia ${dia} -> ${consumou ? 'CONSUMADA' : 'NÃO CONSUMADA'}.`,
+        explicacao: `O art. 187 do CPM exige ausência por mais de oito dias, ou seja, a partir do nono. Com ${dia} dias, a deserção ${consumou ? 'está' : 'ainda não está'} consumada${consumou ? '' : ', e o fato é transgressão disciplinar'}.`,
         conceitoChave: 'Art. 187 CPM: > 8 dias (9º dia consuma).',
         armadilha: 'Achar que 8 dias exatos já consuma deserção.',
         estrategia: '<= 8 dias = ausência disciplinar; >= 9 dias = deserção.',
-        dificuldade: dia === 8 || dia === 9 ? 'Difícil' : 'Fácil',
+        dificuldade: dia === 8 || dia === 9 ? 'Médio' : 'Fácil',
         fonteUrl: 'https://www.planalto.gov.br/ccivil_03/decreto-lei/del1001.htm',
         fonteNome: 'CPM Art. 187 & CPPM Art. 451',
       })

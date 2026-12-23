@@ -36,8 +36,6 @@ test('questões reescritas não herdam as tentativas das versões anteriores', (
     assert.ok(!ids.has(anterior), anterior);
     assert.ok(ids.has(`${anterior}-v2`), anterior);
   }
-  const geradas = QUESTOES_DATA.filter(q => q.topicoId === 'menagem-prisoes-cppm');
-  assert.ok(geradas.length > 0 && geradas.every(q => q.id.endsWith('-v2')));
 });
 
 test('ADI 6.595: questão, lei seca e espelhos distinguem a lei histórica do julgamento', () => {

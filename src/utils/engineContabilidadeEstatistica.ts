@@ -13,6 +13,7 @@ export function gerarQuestoesContabilidadeEstatistica(): Questao[] {
   // 4A. Equação Patrimonial (A = P + PL & Situação Líquida) — 120 × 2 = 240
   const ativosBase = [120000, 150000, 180000, 210000, 240000, 275000, 320000, 360000, 400000, 450000, 520000, 600000];
   const passivosPerc = [0.3, 0.45, 0.6, 0.75, 0.9, 1.0, 1.15, 1.25, 1.35, 1.5];
+  const nomeSit = (v: number) => (v > 0 ? 'situação líquida positiva' : v === 0 ? 'situação líquida nula' : 'passivo a descoberto');
   for (let ai = 0; ai < ativosBase.length; ai++) {
     const ativo = ativosBase[ai];
     for (let pi = 0; pi < passivosPerc.length; pi++) {
@@ -39,12 +40,17 @@ export function gerarQuestoesContabilidadeEstatistica(): Questao[] {
           topicoId: 'contab-patrimonio-equacao',
           topicoNome: 'Equação Fundamental do Patrimônio e Situações Líquidas',
           enunciado: `Em perícia contábil policial, apurou-se que determinada empresa possui Ativo Total de R$ ${formatarReais(ativo)} e Passivo Exigível de R$ ${formatarReais(passivo)}. Pela Equação Fundamental do Patrimônio (A = P + PL), o valor do Patrimônio Líquido (PL) e a respectiva Situação Líquida são:`,
-          corretaTexto: `PL = R$ ${formatarReais(pl)} — ${situacao}.`,
+          corretaTexto: `R$ ${formatarReais(pl)}, com ${nomeSit(pl)}.`,
           corretaJust: `PL = Ativo − Passivo = R$ ${formatarReais(ativo)} − R$ ${formatarReais(passivo)} = R$ ${formatarReais(pl)} (${situacao}).`,
           distratores: [
-            { texto: `PL = R$ ${formatarReais(ativo + passivo)} — Situação Líquida Positiva.`, just: 'Somou Ativo e Passivo em vez de subtrair (PL = A − P).' },
-            { texto: `PL = R$ ${formatarReais(-pl)} — ${pl > 0 ? 'Passivo a Descoberto' : 'Situação Líquida Positiva'}.`, just: 'Inverteu o sinal da diferença (calculou P − A em vez de A − P).' },
-            { texto: `PL = R$ ${formatarReais(Math.round(ativo * 0.5))} — Situação Líquida Compensada.`, just: 'Valor incorreto frente à equação patrimonial.' },
+            { texto: `R$ ${formatarReais(ativo + passivo)}, com situação líquida positiva.`, just: 'Somou ativo e passivo. O certo é subtrair: PL = A − P.' },
+            {
+              texto: `R$ ${formatarReais(Math.abs(pl))}, com ${pl > 0 ? 'passivo a descoberto' : 'situação líquida positiva'}.`,
+              just: `O saldo de A − P é R$ ${formatarReais(pl)}: ${nomeSit(pl)}.`,
+            },
+            pl === 0
+              ? { texto: `R$ ${formatarReais(passivo)}, com situação líquida positiva.`, just: 'Tomou o valor do passivo como se fosse o PL.' }
+              : { texto: `R$ ${formatarReais(-pl)}, com ${pl > 0 ? 'passivo a descoberto' : 'situação líquida nula'}.`, just: 'Calculou P − A. O certo é A − P.' },
           ],
           explicacao: `Equação Fundamental: A = P + PL -> PL = A − P = ${formatarReais(ativo)} − ${formatarReais(passivo)} = R$ ${formatarReais(pl)}.\nSe PL > 0: Positiva; PL = 0: Nula; PL < 0: Passivo a Descoberto.`,
           conceitoChave: 'A = P + PL; quando P > A, ocorre Passivo a Descoberto (PL negativo).',
@@ -362,7 +368,7 @@ export function gerarQuestoesContabilidadeEstatistica(): Questao[] {
           topicoId: 'estat-probabilidade-distribuicoes',
           topicoNome: 'Distribuição Binomial — Esperança, Variância e Desvio Padrão',
           enunciado: `Em auditoria de ${n} processos independentes (n = ${n}), cada processo possui probabilidade constante p = ${formatarNum(p, 2)} de conter inconsistência fiscal (X ~ Binomial(n=${n}, p=${formatarNum(p, 2)})). A Esperança E(X) e a Variância Var(X) dessa variável aleatória são, respectivamente:`,
-          corretaTexto: `E(X) = ${formatarNum(esp, 2)} e Var(X) = ${formatarNum(vari, 2)} (DP ≈ ${formatarNum(dp, 2)}).`,
+          corretaTexto: `E(X) = ${formatarNum(esp, 2)} e Var(X) = ${formatarNum(vari, 2)}.`,
           corretaJust: `Binomial: E(X) = n·p = ${n}·${formatarNum(p, 2)} = ${formatarNum(esp, 2)}; Var(X) = n·p·(1−p) = ${n}·${formatarNum(p, 2)}·${formatarNum(q, 2)} = ${formatarNum(vari, 2)}.`,
           distratores: [
             { texto: `E(X) = ${formatarNum(esp, 2)} e Var(X) = ${formatarNum(esp, 2)}.`, just: 'E(X) = Var(X) é propriedade da distribuição de POISSON, não da Binomial (onde Var = npq < np).' },
@@ -475,20 +481,13 @@ export function gerarQuestoesContabilidadeEstatistica(): Questao[] {
           disciplinaId: 'estatistica-pf',
           topicoId: 'estat-inferencia-regressao',
           topicoNome: 'Teste de Hipóteses — Decisão pelo p-valor',
-          enunciado: `Em um teste de hipóteses bilateral ao nível de significância α = ${formatarNum(alfa * 100, 0)}% (${formatarNum(alfa, 2)}), o software estatístico retornou p-valor = ${formatarNum(pv, 3)}. Qual deve ser a decisão estatística rigorosa quanto à hipótese nula H0?`,
-          corretaTexto: rejeita
-            ? `Rejeita-se H0 ao nível de significância de ${formatarNum(alfa * 100, 0)}% (pois p-valor = ${formatarNum(pv, 3)} <= α = ${formatarNum(alfa, 2)}).`
-            : `NÃO se rejeita H0 ao nível de significância de ${formatarNum(alfa * 100, 0)}% (pois p-valor = ${formatarNum(pv, 3)} > α = ${formatarNum(alfa, 2)}).`,
-          corretaJust: `Regra universal: p-valor <= α -> rejeita H0; p-valor > α -> não rejeita H0.`,
+          enunciado: `Em um teste de hipóteses bilateral ao nível de significância α = ${formatarNum(alfa * 100, 0)}% (${formatarNum(alfa, 2)}), o software estatístico retornou p-valor = ${formatarNum(pv, 3)}. Qual é a decisão correta sobre a hipótese nula H0?`,
+          corretaTexto: `${rejeita ? 'Rejeitar H0' : 'Não rejeitar H0'}, pois o p-valor é ${rejeita ? 'menor' : 'maior'} que α.`,
+          corretaJust: `O p-valor ${formatarNum(pv, 3)} é ${rejeita ? 'menor' : 'maior'} que α = ${formatarNum(alfa, 2)}. Rejeita-se H0 quando o p-valor não passa de α.`,
           distratores: [
-            {
-              texto: rejeita
-                ? `Não se rejeita H0, pois o p-valor foi menor que α.`
-                : `Rejeita-se H0, pois o p-valor superou o nível α.`,
-              just: 'Inverteu a regra de decisão do p-valor.',
-            },
-            { texto: 'Comprova-se com 100% de certeza matemática que H0 é verdadeira.', just: 'Testes estatísticos jamais provam certeza absoluta (100%); apenas rejeitam ou deixam de rejeitar H0.' },
-            { texto: 'O resultado indica que o nível de confiança do teste é igual ao p-valor.', just: 'Nível de confiança é 1 − α, não o p-valor.' },
+            { texto: `${rejeita ? 'Não rejeitar H0' : 'Rejeitar H0'}, pois o p-valor é ${rejeita ? 'menor' : 'maior'} que α.`, just: 'A comparação está certa, mas a decisão foi invertida.' },
+            { texto: `Rejeitar H0, pois o p-valor é ${rejeita ? 'maior' : 'menor'} que α.`, just: `O p-valor ${formatarNum(pv, 3)} é ${rejeita ? 'menor' : 'maior'} que ${formatarNum(alfa, 2)}.` },
+            { texto: `Não rejeitar H0, pois o p-valor é ${rejeita ? 'maior' : 'menor'} que α.`, just: `O p-valor ${formatarNum(pv, 3)} é ${rejeita ? 'menor' : 'maior'} que ${formatarNum(alfa, 2)}.` },
           ],
           explicacao: `Regra do p-valor: compara-se p-valor (${formatarNum(pv, 3)}) com α (${formatarNum(alfa, 2)}). Como ${formatarNum(pv, 3)} ${rejeita ? '<=' : '>'} ${formatarNum(alfa, 2)}, ${rejeita ? 'REJEITA-SE H0' : 'NÃO SE REJEITA H0'}.`,
           conceitoChave: 'p-valor <= α -> Rejeita H0 | p-valor > α -> Não rejeita H0.',

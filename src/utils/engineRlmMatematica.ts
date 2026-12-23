@@ -233,7 +233,7 @@ export function gerarQuestoesRlmMatematica(): Questao[] {
         topicoId: 'negacao-equivalencia-de-morgan',
         topicoNome: 'Negação de Quantificadores (Todo / Algum / Nenhum)',
         enunciado: `A negação lógica correta da proposição categórica "Todo ${q.grupo} ${q.pred}" é:`,
-        corretaTexto: `Existe pelo menos um ${q.grupo} que ${q.npred} (Algum ${q.grupo} ${q.npred}).`,
+        corretaTexto: `Existe pelo menos um ${q.grupo} que ${q.npred}.`,
         corretaJust: 'Regra PEA + Não: negação de TODO é Algum/Existe/Pelo menos um ... NÃO.',
         distratores: [
           { texto: `Nenhum ${q.grupo} ${q.pred}.`, just: 'Pegadinha clássica! A negação de TODO jamais é NENHUM.' },
@@ -263,7 +263,7 @@ export function gerarQuestoesRlmMatematica(): Questao[] {
         topicoId: 'negacao-equivalencia-de-morgan',
         topicoNome: 'Negação de Quantificadores (Nenhum)',
         enunciado: `Assinale a alternativa que expressa a NEGAÇÃO LÓGICA de: "Nenhum ${q.grupo} ${q.pred}."`,
-        corretaTexto: `Pelo menos um ${q.grupo} ${q.pred} (Algum ${q.grupo} ${q.pred}).`,
+        corretaTexto: `Pelo menos um ${q.grupo} ${q.pred}.`,
         corretaJust: 'Negação de NENHUM é Algum / Existe / Pelo menos um (sem o NÃO!).',
         distratores: [
           { texto: `Todo ${q.grupo} ${q.pred}.`, just: 'A negação de NENHUM não exige que TODOS façam, basta UM (Algum).' },
@@ -297,6 +297,10 @@ export function gerarQuestoesRlmMatematica(): Questao[] {
         : Number((val * (1 + p1 / 100) * (1 + p2 / 100)).toFixed(2));
       const varPct = Number((((finalVal - val) / val) * 100).toFixed(2));
       const somaIngenua = aumentaDepoisDesconta ? val * (1 + (p1 - p2) / 100) : val * (1 + (p1 + p2) / 100);
+      const opcaoPct = (v: number) => {
+        const pct = Number(((v / val - 1) * 100).toFixed(2));
+        return `R$ ${formatarReais(Number(v.toFixed(2)))}, com variação de ${pct > 0 ? '+' : ''}${formatarNum(pct, 2)}%.`;
+      };
       const banca = bancas[(vi + ti) % bancas.length];
 
       out.push(
@@ -314,23 +318,16 @@ export function gerarQuestoesRlmMatematica(): Questao[] {
           enunciado: aumentaDepoisDesconta
             ? `Um equipamento de fiscalização que custava R$ ${formatarReais(val)} sofreu um aumento de ${p1}% e, no mês seguinte, recebeu um desconto de ${p2}% sobre o novo preço. Qual é o preço final e a variação percentual acumulada?`
             : `O orçamento mensal de uma unidade operacional de R$ ${formatarReais(val)} recebeu dois reajustes sucessivos de +${p1}% e +${p2}% (sobre o valor já reajustado). Qual é o valor final e o aumento percentual acumulado?`,
-          corretaTexto: `R$ ${formatarReais(finalVal)} (variação acumulada de ${varPct >= 0 ? '+' : ''}${formatarNum(varPct, 2)}%).`,
+          corretaTexto: opcaoPct(finalVal),
           corretaJust: aumentaDepoisDesconta
             ? `Fator = (1 + ${p1 / 100}) × (1 − ${p2 / 100}) = ${formatarNum((1 + p1 / 100) * (1 - p2 / 100), 4)} -> R$ ${formatarReais(finalVal)} (${formatarNum(varPct, 2)}%).`
             : `Fator = (1 + ${p1 / 100}) × (1 + ${p2 / 100}) = ${formatarNum((1 + p1 / 100) * (1 + p2 / 100), 4)} -> R$ ${formatarReais(finalVal)} (+${formatarNum(varPct, 2)}%).`,
           distratores: [
-            {
-              texto: `R$ ${formatarReais(somaIngenua)} (variação simples de ${aumentaDepoisDesconta ? p1 - p2 : p1 + p2}%).`,
-              just: 'Erro clássico: somou/subtraiu percentuais diretamente em vez de multiplicar os fatores!',
-            },
-            {
-              texto: `R$ ${formatarReais(Number((finalVal * 1.05).toFixed(2)))} (acréscimo adicional de 5%).`,
-              just: 'Cálculo incompatível com os fatores multiplicativos sucessivos.',
-            },
-            {
-              texto: `R$ ${formatarReais(Number((val * (1 - p2 / 100)).toFixed(2)))} (aplicando apenas a segunda taxa).`,
-              just: 'Desconsiderou o primeiro reajuste percentual.',
-            },
+            { texto: opcaoPct(somaIngenua), just: 'Somou ou subtraiu os percentuais. Taxas sucessivas se multiplicam: cada uma incide sobre o valor já alterado.' },
+            { texto: opcaoPct(val * (1 + p1 / 100)), just: `Aplicou só a primeira taxa, de ${p1}%.` },
+            p1 === p2 && !aumentaDepoisDesconta
+              ? { texto: opcaoPct(val * (1 + p1 / 100) ** 3), just: 'Aplicou a taxa três vezes, e foram só dois reajustes.' }
+              : { texto: opcaoPct(val * (1 + (aumentaDepoisDesconta ? -p2 : p2) / 100)), just: `Aplicou só a segunda taxa, de ${p2}%.` },
           ],
           explicacao: `Variações sucessivas SEMPRE se multiplicam: ${val} × ${formatarNum(1 + p1 / 100, 2)} × ${formatarNum(aumentaDepoisDesconta ? 1 - p2 / 100 : 1 + p2 / 100, 2)} = R$ ${formatarReais(finalVal)} (variação acumulada: ${formatarNum(varPct, 2)}%).`,
           conceitoChave: 'Variações sucessivas: multiplique os fatores (1 ± i1)·(1 ± i2), nunca some as taxas!',
@@ -457,11 +454,11 @@ export function gerarQuestoesRlmMatematica(): Questao[] {
             topicoId: 'porcentagem-juros-combinatoria',
             topicoNome: 'Análise Combinatória (Combinação vs. Arranjo)',
             enunciado: `De um grupo de ${n} ${cen.item} disponíveis, deseja-se formar ${cen.vaga} composta por exatamente ${k} integrantes. De quantas maneiras distintas essa equipe pode ser formada?`,
-            corretaTexto: `${cVal.toLocaleString('pt-BR')} maneiras (Combinação C(${n}, ${k}) — a ordem NÃO importa).`,
+            corretaTexto: `${cVal.toLocaleString('pt-BR')} maneiras.`,
             corretaJust: `Como não há distinção de cargos, a ordem não importa: C(${n},${k}) = ${n}! / (${k}!·${n - k}!) = ${cVal}.`,
             distratores: [
-              { texto: `${aVal.toLocaleString('pt-BR')} maneiras (Arranjo A(${n}, ${k})).`, just: `Arranjo (${aVal}) só se usa quando a ORDEM importa (ex.: presidente, vice, secretário)!` },
-              { texto: `${(n * k).toLocaleString('pt-BR')} maneiras.`, just: 'Multiplicou n por k em vez de aplicar a fórmula da combinação.' },
+              { texto: `${aVal.toLocaleString('pt-BR')} maneiras.`, just: `Arranjo (${aVal}) só se usa quando a ORDEM importa (ex.: presidente, vice, secretário)!` },
+              { texto: `${(n * k === cVal ? n + k : n * k).toLocaleString('pt-BR')} maneiras.`, just: `${n * k === cVal ? 'Somou' : 'Multiplicou'} ${n} e ${k} em vez de calcular a combinação.` },
               { texto: `${(cVal + k).toLocaleString('pt-BR')} maneiras.`, just: 'Resultado incompatível com o coeficiente binomial.' },
             ],
             explicacao: `A ordem de escolha não altera a equipe -> Combinação simples: C(${n},${k}) = ${cVal} (enquanto o Arranjo A(${n},${k}) seria ${aVal}).`,
@@ -488,12 +485,12 @@ export function gerarQuestoesRlmMatematica(): Questao[] {
             topicoId: 'porcentagem-juros-combinatoria',
             topicoNome: 'Análise Combinatória — Arranjo Simples',
             enunciado: `Entre ${n} ${cen.item}, serão escolhidos ${k} servidores para ocupar ${k} funções hierárquicas DISTINTAS (1º coordenador, 2º relator${k >= 3 ? ', 3º fiscal' : ''}${k >= 4 ? ', 4º secretário' : ''}), sem acúmulo. Quantas formações distintas são possíveis?`,
-            corretaTexto: `${aVal.toLocaleString('pt-BR')} formações (Arranjo A(${n}, ${k}) — a ordem IMPORTA).`,
+            corretaTexto: `${aVal.toLocaleString('pt-BR')} formações.`,
             corretaJust: `Funções hierárquicas distintas fazem a ordem importar: A(${n},${k}) = ${n}! / ${n - k}! = ${aVal}.`,
             distratores: [
-              { texto: `${cVal.toLocaleString('pt-BR')} formações (Combinação C(${n}, ${k})).`, just: 'Como os cargos são distintos, a ordem IMPORTA — deve-se usar Arranjo, não Combinação.' },
-              { texto: `${Math.pow(n, k).toLocaleString('pt-BR')} formações (com repetição).`, just: 'O enunciado veda acúmulo de cargos (sem repetição).' },
-              { texto: `${(n * k).toLocaleString('pt-BR')} formações.`, just: 'Princípio multiplicativo incorreto.' },
+              { texto: `${cVal.toLocaleString('pt-BR')} formações.`, just: 'Como os cargos são distintos, a ordem IMPORTA — deve-se usar Arranjo, não Combinação.' },
+              { texto: `${Math.pow(n, k).toLocaleString('pt-BR')} formações.`, just: 'O enunciado veda acúmulo de cargos (sem repetição).' },
+              { texto: `${(n * k === cVal ? n + k : n * k).toLocaleString('pt-BR')} formações.`, just: `${n * k === cVal ? 'Somou' : 'Multiplicou'} ${n} e ${k}. O certo é multiplicar as opções de cada função.` },
             ],
             explicacao: `Quando os cargos ocupados são hierárquica ou funcionalmente distintos, a ordem de escolha altera o resultado (ex.: 1º coordenador ≠ 2º relator). Logo, aplica-se o Arranjo Simples: A(${n},${k}) = ${n}! / (${n}−${k})! = ${aVal} formações possíveis (diferente da Combinação C(${n},${k}) = ${cVal}).`,
             conceitoChave: 'Cargos distintos = Arranjo A(n,k) = n!/(n−k)!.',

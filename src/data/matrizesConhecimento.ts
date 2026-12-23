@@ -39,6 +39,8 @@ export interface ItemGramaticalMatriz {
   erroExplicado: string;
   distratores: [string, string, string];
   dificuldade: NivelDificuldade;
+  /** As frases são afirmações sobre a regra, e não exemplos a corrigir. */
+  afirmacoes?: true;
 }
 
 
@@ -91,7 +93,7 @@ export const FATOS_NORMATIVOS: FatoNormativo[] = [
     leiRef: 'CF/88, Art. 5º, XI',
     fonteUrl: 'https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm',
     contexto: 'Sobre a inviolabilidade de domicílio prevista na Constituição Federal',
-    afirmacaoCorreta: 'ninguém pode penetrar na casa sem consentimento do morador, salvo em caso de flagrante delito, desastre, para prestar socorro ou, durante o dia, por determinação judicial',
+    afirmacaoCorreta: 'a ordem judicial autoriza a entrada sem consentimento do morador apenas durante o dia; o flagrante, o desastre e o socorro autorizam a qualquer hora',
     afirmacaoErrada: 'a determinação judicial de busca e apreensão domiciliar pode ser cumprida a qualquer hora do dia ou da noite, independentemente do consentimento do morador',
     motivoErro: 'A ordem judicial só autoriza ingresso domiciliar DURANTE O DIA; à noite exige-se flagrante delito, desastre, socorro ou consentimento.',
     distratores: [
@@ -112,7 +114,7 @@ export const FATOS_NORMATIVOS: FatoNormativo[] = [
     leiRef: 'CF/88, Art. 5º, XLII e XLIV',
     fonteUrl: 'https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm',
     contexto: 'Acerca dos mandados constitucionais de criminalização no Art. 5º da CF/88',
-    afirmacaoCorreta: 'apenas o racismo (incluindo injúria racial segundo o STF e a Lei 14.532/23) e a ação de grupos armados contra a ordem constitucional e o Estado Democrático são simultaneamente inafiançáveis e imprescritíveis',
+    afirmacaoCorreta: 'o racismo e a ação de grupos armados contra a ordem constitucional e o Estado Democrático são os crimes que a Constituição declara imprescritíveis',
     afirmacaoErrada: 'a tortura, o tráfico ilícito de entorpecentes, o terrorismo e os crimes hediondos são classificados pela Constituição Federal como imprescritíveis e inafiançáveis',
     motivoErro: 'Os 3T + Hediondos (art. 5º, XLIII) são inafiançáveis e insuscetíveis de graça ou anistia, MAS SÃO PRESCRITÍVEIS.',
     distratores: [
@@ -133,7 +135,7 @@ export const FATOS_NORMATIVOS: FatoNormativo[] = [
     leiRef: 'CF/88, Art. 144, §§ 1º e 4º',
     fonteUrl: 'https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm',
     contexto: 'No tocante às atribuições constitucionais das polícias judiciárias no Art. 144',
-    afirmacaoCorreta: 'à Polícia Federal incumbe exercer com exclusividade as funções de polícia judiciária da União, enquanto às Polícias Civis, dirigidas por delegados de carreira, incumbe a apuração de infrações penais, exceto as militares e as de competência federal',
+    afirmacaoCorreta: 'às polícias civis, dirigidas por delegados de carreira, cabe apurar as infrações penais, exceto as militares, ressalvada a competência da União',
     afirmacaoErrada: 'as Polícias Civis estaduais exercem com exclusividade a apuração de todas as infrações penais ocorridas no Estado, inclusive os crimes militares próprios',
     motivoErro: 'O art. 144, § 4º, exclui expressamente as infrações militares e ressalva a competência da União.',
     distratores: [
@@ -154,7 +156,7 @@ export const FATOS_NORMATIVOS: FatoNormativo[] = [
     leiRef: 'CF/88, Art. 144, VI e § 5º-A (EC 104/2019 e EC 142/2026)',
     fonteUrl: 'https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm',
     contexto: 'Sobre a Polícia Penal após a Emenda Constitucional nº 104/2019',
-    afirmacaoCorreta: 'às polícias penais, vinculadas ao órgão administrador do sistema penal da unidade federativa a que pertencem, cabem a custódia, a ordem e disciplina e a segurança dos estabelecimentos penais',
+    afirmacaoCorreta: 'as polícias penais vinculam-se ao órgão administrador do sistema penal e cuidam da segurança dos estabelecimentos penais',
     afirmacaoErrada: 'as polícias penais estaduais são vinculadas diretamente ao Poder Judiciário estadual e exercem funções de polícia judiciária comum fora dos presídios',
     motivoErro: 'Vinculam-se ao órgão administrador do sistema penal (Poder Executivo — SEAP/SENAPPEN) e têm foco na segurança dos estabelecimentos penais.',
     distratores: [
@@ -196,7 +198,7 @@ export const FATOS_NORMATIVOS: FatoNormativo[] = [
     leiRef: 'CF/88, Art. 144, VII, §§ 8º-A e 8º-B (EC 142/2026)',
     fonteUrl: 'https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm',
     contexto: 'Sobre as polícias municipais, incluídas no art. 144 pela Emenda Constitucional nº 142/2026',
-    afirmacaoCorreta: 'os Municípios poderão constituir polícias municipais, de natureza civil e organizadas em carreira, para ações de policiamento ostensivo e comunitário, com acreditação periódica pelo conselho estadual de segurança pública e defesa social',
+    afirmacaoCorreta: 'os Municípios poderão constituir polícias municipais de natureza civil para policiamento ostensivo e comunitário, com acreditação periódica',
     afirmacaoErrada: 'as guardas municipais existentes foram convertidas automaticamente em polícias municipais, dispensada qualquer avaliação do Município',
     motivoErro: 'O § 8º-A usa "poderão constituir" e exige capacidade financeira, formação no padrão nacional e acreditação; não houve conversão automática.',
     distratores: [
@@ -217,7 +219,7 @@ export const FATOS_NORMATIVOS: FatoNormativo[] = [
     leiRef: 'CF/88, Art. 144, §§ 8º e 10 + STF ADPF 995 / RE 608.588',
     fonteUrl: 'https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm',
     contexto: 'Quanto às Guardas Municipais e aos órgãos de segurança viária no Art. 144 da CF/88',
-    afirmacaoCorreta: 'os Municípios podem constituir guardas municipais destinadas à proteção de seus bens, serviços e instalações, reconhecidas pelo STF como integrantes do SUSP e aptas ao policiamento ostensivo comunitário em cooperação com demais órgãos',
+    afirmacaoCorreta: 'os Municípios podem criar guardas para proteger seus bens, serviços e instalações, e o STF as reconhece como integrantes do SUSP',
     afirmacaoErrada: 'a Constituição Federal obriga todos os Municípios brasileiros a instituir guarda municipal armada e veda sua cooperação na fiscalização de trânsito',
     motivoErro: 'O art. 144, § 8º, prevê faculdade ("poderão constituir"), não obrigação, e o STF reconheceu a constitucionalidade da fiscalização de trânsito pelas GMs (Tema 472).',
     distratores: [
@@ -238,7 +240,7 @@ export const FATOS_NORMATIVOS: FatoNormativo[] = [
     leiRef: 'CF/88, Art. 109, IV e V + Súmula 42 STJ',
     fonteUrl: 'https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm',
     contexto: 'Acerca da competência criminal da Justiça Federal e atribuição correlata da Polícia Federal',
-    afirmacaoCorreta: 'compete aos juízes federais processar e julgar crimes políticos e infrações penais praticadas em detrimento de bens, serviços ou interesse da União, suas autarquias ou empresas públicas, excluídas as contravenções penais e ressalvada a competência militar e eleitoral',
+    afirmacaoCorreta: 'compete à Justiça Federal julgar os crimes contra bens, serviços ou interesse da União, de suas autarquias e empresas públicas, excluídas as contravenções',
     afirmacaoErrada: 'compete à Justiça Federal julgar contravenções penais praticadas contra bens da União bem como crimes praticados em detrimento de sociedades de economia mista federais',
     motivoErro: 'Art. 109, IV exclui expressamente as contravenções penais e NÃO abrange sociedades de economia mista (Súmula 42 STJ — ex.: Banco do Brasil, Petrobras).',
     distratores: [
@@ -259,7 +261,7 @@ export const FATOS_NORMATIVOS: FatoNormativo[] = [
     leiRef: 'CF/88, Arts. 37 e 41',
     fonteUrl: 'https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm',
     contexto: 'Sobre cargos públicos e estabilidade previstos nos Arts. 37 e 41 da CF/88',
-    afirmacaoCorreta: 'o concurso público tem prazo de validade de até dois anos, prorrogável uma vez por igual período, e a estabilidade exige três anos de efetivo exercício e aprovação em avaliação especial de desempenho',
+    afirmacaoCorreta: 'a estabilidade exige três anos de efetivo exercício e aprovação em avaliação especial de desempenho',
     afirmacaoErrada: 'o servidor público estável somente perderá o cargo mediante sentença judicial transitada em julgado, sendo vedada sua perda em processo administrativo disciplinar',
     motivoErro: 'O art. 41, § 1º admite perda do cargo por sentença transitada em julgado, PAD com ampla defesa, avaliação periódica de desempenho e excesso de despesa (art. 169, § 4º).',
     distratores: [
@@ -280,7 +282,7 @@ export const FATOS_NORMATIVOS: FatoNormativo[] = [
     leiRef: 'CF/88, Art. 5º, LXVIII–LXXIII',
     fonteUrl: 'https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm',
     contexto: 'Relativamente aos remédios constitucionais do Art. 5º da CF/88',
-    afirmacaoCorreta: 'o Habeas Corpus e o Habeas Data são ações gratuitas, cabendo o Mandado de Segurança para proteger direito líquido e certo não amparado por HC ou HD',
+    afirmacaoCorreta: 'o habeas corpus e o habeas data são gratuitos, e o mandado de segurança protege direito líquido e certo não amparado por eles',
     afirmacaoErrada: 'a Ação Popular pode ser ajuizada por qualquer pessoa física ou jurídica residente no Brasil, dispensada a comprovação da condição de cidadão eleitor',
     motivoErro: 'Apenas o CIDADÃO (pessoa física no pleno gozo dos direitos políticos — título de eleitor) tem legitimidade ativa para Ação Popular (Súmula 365 STF veda pessoa jurídica).',
     distratores: [
@@ -303,7 +305,7 @@ export const FATOS_NORMATIVOS: FatoNormativo[] = [
     leiRef: 'Lei nº 4.717/1965 + Doutrina Majoritária (Di Pietro)',
     fonteUrl: 'https://www.planalto.gov.br/ccivil_03/leis/l4717.htm',
     contexto: 'Acerca dos atributos e elementos dos atos administrativos',
-    afirmacaoCorreta: 'a presunção de legitimidade e a tipicidade estão presentes em todos os atos administrativos, enquanto a autoexecutoriedade e a imperatividade não se fazem presentes em todos eles (ex.: certidões e cobrança judicial de multas)',
+    afirmacaoCorreta: 'a presunção de legitimidade está presente em todos os atos administrativos, mas a autoexecutoriedade e a imperatividade não',
     afirmacaoErrada: 'a autoexecutoriedade autoriza a Administração Pública a executar diretamente, sem intervenção judicial, a cobrança forçada de multas de trânsito inadimplidas mediante bloqueio bancário administrativo',
     motivoErro: 'A cobrança coercitiva de multa pecuniária NÃO tem autoexecutoriedade; exige inscrição em dívida ativa e execução fiscal judicial.',
     distratores: [
@@ -324,7 +326,7 @@ export const FATOS_NORMATIVOS: FatoNormativo[] = [
     leiRef: 'Súmula 473 STF + Lei nº 9.784/1999, Arts. 53 e 54',
     fonteUrl: 'https://www.planalto.gov.br/ccivil_03/leis/l9784.htm',
     contexto: 'Segundo a Súmula 473 do STF e a Lei nº 9.784/1999 sobre extinção de atos administrativos',
-    afirmacaoCorreta: 'a Administração pode anular seus próprios atos quando eivados de vícios que os tornam ilegais (efeitos ex tunc) ou revogá-los por conveniência ou oportunidade (efeitos ex nunc), respeitados os direitos adquiridos',
+    afirmacaoCorreta: 'a Administração pode anular seus atos ilegais e revogar os inconvenientes ou inoportunos, respeitados os direitos adquiridos',
     afirmacaoErrada: 'o direito da Administração Federal de anular atos favoráveis aos destinatários decai em dez anos, ainda que comprovada má-fé do beneficiário',
     motivoErro: 'Art. 54 da Lei 9.784/99: prazo decadencial é de 5 ANOS, salvo comprovada má-fé (hipótese em que não decai).',
     distratores: [
@@ -345,7 +347,7 @@ export const FATOS_NORMATIVOS: FatoNormativo[] = [
     leiRef: 'CTN Art. 78 + STF RE 633.782 (Tema 532)',
     fonteUrl: 'https://www.planalto.gov.br/ccivil_03/leis/l5172compilado.htm',
     contexto: 'No que concerne ao Poder de Polícia Administrativa e sua delegação segundo o STF',
-    afirmacaoCorreta: 'é constitucional a delegação das fases de consentimento, fiscalização e sanção do poder de polícia a pessoas jurídicas de direito privado integrantes da Administração Indireta de capital social majoritariamente público que prestem serviço público exclusivo em regime não concorrencial',
+    afirmacaoCorreta: 'consentimento, fiscalização e sanção podem ser delegados a estatal de capital majoritariamente público que preste serviço público em regime não concorrencial',
     afirmacaoErrada: 'o poder de polícia administrativa incide diretamente sobre pessoas investigadas por crimes, confundindo-se com a polícia judiciária prevista no Código de Processo Penal',
     motivoErro: 'Polícia administrativa é preventiva/repressiva de ilícitos administrativos e incide sobre bens, direitos e atividades; polícia judiciária investiga infrações penais e incide sobre pessoas.',
     distratores: [
@@ -366,7 +368,7 @@ export const FATOS_NORMATIVOS: FatoNormativo[] = [
     leiRef: 'CF/88, Art. 37, § 6º + STF RE 1.027.633 (Tema 940)',
     fonteUrl: 'https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm',
     contexto: 'Acerca da responsabilidade civil do Estado na Constituição Federal e jurisprudência do STF',
-    afirmacaoCorreta: 'as pessoas jurídicas de direito público e as de direito privado prestadoras de serviços públicos respondem objetivamente (teoria do risco administrativo) pelos danos causados por seus agentes nessa qualidade, assegurado o direito de regresso contra o responsável nos casos de dolo ou culpa',
+    afirmacaoCorreta: 'o Estado responde objetivamente pelos danos que seus agentes causam nessa qualidade, com direito de regresso em caso de dolo ou culpa',
     afirmacaoErrada: 'a vítima de dano causado por agente policial em serviço pode ajuizar ação indenizatória diretamente contra o servidor público em primeiro grau, conforme jurisprudência do STF',
     motivoErro: 'STF Tema 940 (Teoria da Dupla Garantia): a ação indenizatória deve ser ajuizada APENAS contra o Estado, cabendo a este eventual ação regressiva contra o servidor.',
     distratores: [
@@ -387,7 +389,7 @@ export const FATOS_NORMATIVOS: FatoNormativo[] = [
     leiRef: 'Lei nº 14.133/2021, Arts. 28, 74 e 75',
     fonteUrl: 'https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2021/lei/l14133.htm',
     contexto: 'De acordo com a Nova Lei de Licitações e Contratos Administrativos (Lei nº 14.133/2021)',
-    afirmacaoCorreta: 'são modalidades de licitação o pregão, a concorrência, o concurso, o leilão e o diálogo competitivo, tendo sido extintas as antigas modalidades tomada de preços e convite',
+    afirmacaoCorreta: 'são modalidades o pregão, a concorrência, o concurso, o leilão e o diálogo competitivo, extintos o convite e a tomada de preços',
     afirmacaoErrada: 'a Lei nº 14.133/2021 manteve a tomada de preços e o convite e estabeleceu o rol de inexigibilidade de licitação como taxativo',
     motivoErro: 'Tomada de preços e convite foram EXTINTOS; o rol de inexigibilidade (art. 74) é EXEMPLIFICATIVO (inviabilidade de competição), enquanto o de dispensa (art. 75) é taxativo.',
     distratores: [
@@ -408,7 +410,7 @@ export const FATOS_NORMATIVOS: FatoNormativo[] = [
     leiRef: 'Lei nº 8.429/1992 (redação da Lei nº 14.230/2021)',
     fonteUrl: 'https://www.planalto.gov.br/ccivil_03/leis/l8429.htm',
     contexto: 'À luz da Lei de Improbidade Administrativa reformada pela Lei nº 14.230/2021',
-    afirmacaoCorreta: 'todos os atos de improbidade administrativa exigem comprovação de DOLO específico, não mais subsistindo modalidade culposa, e o prazo prescricional geral passou a ser de 8 anos contados da ocorrência do fato',
+    afirmacaoCorreta: 'todo ato de improbidade exige dolo, e a ação prescreve em 8 anos, contados do fato',
     afirmacaoErrada: 'os atos de improbidade que causam lesão ao erário continuam sendo punidos a título de culpa grave, com prescrição quinquenal contada apenas do término do mandato',
     motivoErro: 'A Lei 14.230/21 extinguiu a improbidade culposa em todas as modalidades (inclusive art. 10) e fixou prescrição de 8 anos contados do fato.',
     distratores: [
@@ -431,7 +433,7 @@ export const FATOS_NORMATIVOS: FatoNormativo[] = [
     leiRef: 'Código Penal, Arts. 4º e 6º',
     fonteUrl: 'https://www.planalto.gov.br/ccivil_03/decreto-lei/del2848compilado.htm',
     contexto: 'Sobre a aplicação da lei penal no tempo e no espaço segundo o Código Penal',
-    afirmacaoCorreta: 'adota-se a teoria da ATIVIDADE quanto ao tempo do crime (momento da ação ou omissão) e a teoria da UBIQUIDADE quanto ao lugar do crime (local da ação/omissão ou do resultado)',
+    afirmacaoCorreta: 'adota-se a teoria da atividade para o tempo do crime e a teoria da ubiquidade para o lugar do crime',
     afirmacaoErrada: 'o Código Penal brasileiro adotou a teoria do resultado para o tempo do crime e a teoria da atividade para o lugar do crime',
     motivoErro: 'Mnemônico LUTA: Lugar = Ubiquidade (art. 6º); Tempo = Atividade (art. 4º).',
     distratores: [
@@ -452,7 +454,7 @@ export const FATOS_NORMATIVOS: FatoNormativo[] = [
     leiRef: 'Código Penal, Arts. 20 e 21',
     fonteUrl: 'https://www.planalto.gov.br/ccivil_03/decreto-lei/del2848compilado.htm',
     contexto: 'Acerca dos efeitos jurídicos do erro de tipo essencial e do erro de proibição no Código Penal',
-    afirmacaoCorreta: 'o erro de tipo essencial exclui sempre o dolo (permitindo punição por culpa se prevista em lei e evitável), enquanto o erro de proibição inevitável isenta de pena por excluir a potencial consciência da ilicitude (culpabilidade)',
+    afirmacaoCorreta: 'o erro de tipo essencial sempre exclui o dolo, e o erro de proibição inevitável isenta de pena',
     afirmacaoErrada: 'o erro de tipo vencível (inescusável) exclui a culpabilidade do agente e o erro de proibição inevitável exclui a tipicidade da conduta',
     motivoErro: 'Erro de tipo recai sobre a TIPICIDADE (exclui sempre o dolo); erro de proibição recai sobre a CULPABILIDADE (inevitável isenta de pena; evitável reduz pena de 1/6 a 1/3).',
     distratores: [
@@ -473,7 +475,7 @@ export const FATOS_NORMATIVOS: FatoNormativo[] = [
     leiRef: 'Código Penal, Arts. 15 e 16',
     fonteUrl: 'https://www.planalto.gov.br/ccivil_03/decreto-lei/del2848compilado.htm',
     contexto: 'Quanto aos institutos dos artigos 15 e 16 do Código Penal',
-    afirmacaoCorreta: 'na desistência voluntária e no arrependimento eficaz o agente responde apenas pelos atos já praticados (ponte de ouro), ao passo que o arrependimento posterior exige crime sem violência ou grave ameaça e reparação integral até o recebimento da denúncia ou queixa, reduzindo a pena de 1/3 a 2/3',
+    afirmacaoCorreta: 'na desistência voluntária e no arrependimento eficaz, o agente responde só pelos atos já praticados',
     afirmacaoErrada: 'o arrependimento posterior aplica-se a crimes cometidos com grave ameaça e extingue a punibilidade se o dano for reparado até a sentença condenatória',
     motivoErro: 'Art. 16 CP: exige crime SEM violência ou grave ameaça à pessoa, reparação ATÉ O RECEBIMENTO da denúncia/queixa, e é causa de DIMINUIÇÃO de pena (1/3 a 2/3), não extinção.',
     distratores: [
@@ -494,7 +496,7 @@ export const FATOS_NORMATIVOS: FatoNormativo[] = [
     leiRef: 'Código Penal, Art. 121-A (Lei nº 14.994/2024)',
     fonteUrl: 'https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2024/lei/l14994.htm',
     contexto: 'Com as alterações introduzidas pelo Pacote Antifeminicídio (Lei nº 14.994/2024)',
-    afirmacaoCorreta: 'o feminicídio deixou de ser qualificadora do art. 121 e passou a figurar como crime autônomo no art. 121-A do Código Penal, com pena de reclusão de 20 a 40 anos e vedação ao livramento condicional',
+    afirmacaoCorreta: 'o feminicídio passou a ser crime autônomo, no art. 121-A, com pena de reclusão de 20 a 40 anos',
     afirmacaoErrada: 'o feminicídio permanece previsto no inciso VI do § 2º do art. 121 do Código Penal como qualificadora do homicídio com pena de 12 a 30 anos',
     motivoErro: 'A Lei nº 14.994/2024 revogou a qualificadora do art. 121 e criou o tipo penal autônomo do art. 121-A com reclusão de 20 a 40 anos.',
     distratores: [
@@ -515,7 +517,7 @@ export const FATOS_NORMATIVOS: FatoNormativo[] = [
     leiRef: 'Código Penal, Arts. 312, 316, 317 e 319',
     fonteUrl: 'https://www.planalto.gov.br/ccivil_03/decreto-lei/del2848compilado.htm',
     contexto: 'Sobre os crimes praticados por funcionário público contra a Administração Pública no Código Penal',
-    afirmacaoCorreta: 'a concussão caracteriza-se pelo verbo EXIGIR vantagem indevida, a corrupção passiva pelos verbos SOLICITAR, RECEBER ou ACEITAR promessa, e apenas o peculato (art. 312, § 2º) admite modalidade culposa entre esses delitos',
+    afirmacaoCorreta: 'exigir vantagem indevida é concussão; solicitar, receber ou aceitar promessa dela é corrupção passiva',
     afirmacaoErrada: 'a prevaricação ocorre quando o servidor cede a pedido ou influência de outrem para retardar ato de ofício, enquanto a corrupção passiva admite modalidade culposa',
     motivoErro: 'Ceder a pedido ou influência de outrem configura corrupção passiva privilegiada (art. 317, § 2º); prevaricação exige satisfação de interesse ou sentimento PESSOAL (art. 319).',
     distratores: [
@@ -536,7 +538,7 @@ export const FATOS_NORMATIVOS: FatoNormativo[] = [
     leiRef: 'Código Penal, Arts. 297, 298, 299 e 304 + Súmula 17 STJ',
     fonteUrl: 'https://www.planalto.gov.br/ccivil_03/decreto-lei/del2848compilado.htm',
     contexto: 'Acerca dos crimes contra a fé pública previstos no Código Penal e na jurisprudência do STJ',
-    afirmacaoCorreta: 'na falsidade ideológica (art. 299) o documento é formalmente autêntico, mas seu conteúdo intelectual é falso, enquanto na falsidade material (arts. 297/298) altera-se ou fabrica-se a estrutura física do documento; ademais, pela Súmula 17 do STJ, quando o falso se exaure no estelionato, sem mais potencialidade lesiva, é por este absorvido',
+    afirmacaoCorreta: 'na falsidade ideológica o documento é formalmente verdadeiro, mas o conteúdo é falso; na material, frauda-se a própria forma do documento',
     afirmacaoErrada: 'o cartão de crédito ou débito equipara-se a documento público para fins do art. 297 do Código Penal, e a falsificação grosseira configura crime consumado de uso de documento falso',
     motivoErro: 'Art. 298, parágrafo único: cartão de crédito/débito equipara-se a documento PARTICULAR. Falsificação grosseira (sem idoneidade para enganar) é atípica (crime impossível).',
     distratores: [
@@ -559,7 +561,7 @@ export const FATOS_NORMATIVOS: FatoNormativo[] = [
     leiRef: 'CPP, Arts. 4º a 23 + SV 14 STF',
     fonteUrl: 'https://www.planalto.gov.br/ccivil_03/decreto-lei/del3689compilado.htm',
     contexto: 'Sobre a natureza, características e prazos do Inquérito Policial no CPP',
-    afirmacaoCorreta: 'o inquérito policial é escrito, dispensável, inquisitivo, oficial, oficioso, sigiloso (ressalvada a SV 14 STF ao defensor quanto a diligências já documentadas) e indisponível para a autoridade policial (art. 17)',
+    afirmacaoCorreta: 'o inquérito é escrito, sigiloso, inquisitivo e dispensável, e a autoridade policial não pode mandar arquivá-lo',
     afirmacaoErrada: 'verificando a manifesta atipicidade ou extinção da punibilidade, o delegado de polícia poderá determinar diretamente o arquivamento dos autos do inquérito policial',
     motivoErro: 'Art. 17 do CPP: "A autoridade policial não poderá mandar arquivar autos de inquérito."',
     distratores: [
@@ -580,7 +582,7 @@ export const FATOS_NORMATIVOS: FatoNormativo[] = [
     leiRef: 'CPP, Arts. 301, 302, 306 e 310 + Súmula 145 STF',
     fonteUrl: 'https://www.planalto.gov.br/ccivil_03/decreto-lei/del3689compilado.htm',
     contexto: 'Relativamente à prisão em flagrante e suas espécies no processo penal brasileiro',
-    afirmacaoCorreta: 'o flagrante preparado (provocado por agente provocador) torna a consumação impossível e é ilegal (Súmula 145 STF), ao passo que o flagrante esperado e o flagrante diferido (ação controlada) são lícitos, devendo a audiência de custódia ocorrer em até 24 horas',
+    afirmacaoCorreta: 'o flagrante preparado é ilegal, enquanto o esperado e o diferido (ação controlada) são admitidos',
     afirmacaoErrada: 'qualquer do povo tem o dever obrigatório de prender quem quer que seja encontrado em flagrante delito, e o juiz pode converter de ofício o flagrante em prisão preventiva sem requerimento',
     motivoErro: 'Qualquer do povo PODE (flagrante facultativo); autoridades policiais e agentes DEVEM (obrigatório). Após o Pacote Anticrime (art. 311 CPP), o juiz NÃO pode decretar ou converter preventiva de ofício.',
     distratores: [
@@ -601,7 +603,7 @@ export const FATOS_NORMATIVOS: FatoNormativo[] = [
     leiRef: 'CPP, Arts. 157, 158-A a 158-F e 226 + STJ HC 598.886',
     fonteUrl: 'https://www.planalto.gov.br/ccivil_03/decreto-lei/del3689compilado.htm',
     contexto: 'Sobre provas ilícitas, cadeia de custódia (Pacote Anticrime) e reconhecimento de pessoas no CPP',
-    afirmacaoCorreta: 'a cadeia de custódia inicia-se com a preservação do local ou procedimento policial em que se detecte vestígio e compõe-se de 10 etapas (do reconhecimento ao descarte), e o reconhecimento pessoal/fotográfico exige observância obrigatória das formalidades do art. 226 do CPP segundo o STJ',
+    afirmacaoCorreta: 'a cadeia de custódia tem dez etapas, do reconhecimento ao descarte, e o rito do art. 226 no reconhecimento de pessoas é obrigatório, segundo o STJ',
     afirmacaoErrada: 'o reconhecimento fotográfico feito em delegacia sem observância do art. 226 do CPP constitui prova autônoma suficiente para fundamentar sentença condenatória, segundo entendimento atual do STJ',
     motivoErro: 'STJ (HC 598.886): o rito do art. 226 é garantia mínima OBRIGATÓRIA, sob pena de nulidade, e o reconhecimento fotográfico isolado não sustenta condenação.',
     distratores: [
@@ -624,7 +626,7 @@ export const FATOS_NORMATIVOS: FatoNormativo[] = [
     leiRef: 'Lei nº 11.343/2006, Arts. 33 §4º e 51 + STF HC 118.533',
     fonteUrl: 'https://www.planalto.gov.br/ccivil_03/_ato2004-2006/2006/lei/l11343.htm',
     contexto: 'Conforme a Lei nº 11.343/2006 e o entendimento consolidado do STF/STJ',
-    afirmacaoCorreta: 'o inquérito na Lei de Drogas deve ser concluído em 30 dias (indiciado preso) ou 90 dias (solto), ambos duplicáveis pelo juiz, e o tráfico privilegiado (art. 33, § 4º) NÃO tem natureza hedionda',
+    afirmacaoCorreta: 'o inquérito termina em 30 dias, se o indiciado estiver preso, ou 90, se solto, prazos que o juiz pode duplicar',
     afirmacaoErrada: 'o tráfico privilegiado do art. 33, § 4º da Lei de Drogas mantém natureza equiparada a hediondo e exige prisão em regime inicial obrigatoriamente fechado',
     motivoErro: 'STF (HC 118.533) e art. 112, § 5º da LEP: o tráfico privilegiado NÃO é crime hediondo nem equiparado; ademais, o STF declarou inconstitucional o regime inicial fechado obrigatório.',
     distratores: [
@@ -645,7 +647,7 @@ export const FATOS_NORMATIVOS: FatoNormativo[] = [
     leiRef: 'Lei nº 13.869/2019, Arts. 1º, 3º e 4º',
     fonteUrl: 'https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2019/lei/l13869.htm',
     contexto: 'De acordo com a Lei de Abuso de Autoridade (Lei nº 13.869/2019)',
-    afirmacaoCorreta: 'todos os crimes de abuso de autoridade são de ação penal pública incondicionada, exigem finalidade específica (dolo específico de prejudicar outrem, beneficiar a si/terceiro ou agir por mero capricho) e a perda do cargo não é automática, exigindo reincidência em crime de abuso e declaração motivada na sentença',
+    afirmacaoCorreta: 'os crimes são de ação pública incondicionada, e a perda do cargo depende de reincidência e de declaração motivada na sentença',
     afirmacaoErrada: 'a divergência razoável na interpretação da lei ou na avaliação de fatos e provas configura crime de abuso de autoridade na modalidade culposa',
     motivoErro: 'Art. 1º, § 2º: a divergência na interpretação de lei ou avaliação de fatos NÃO configura abuso; inexiste modalidade culposa.',
     distratores: [
@@ -666,7 +668,7 @@ export const FATOS_NORMATIVOS: FatoNormativo[] = [
     leiRef: 'Lei nº 11.340/2006 + Súmulas 536, 542, 588, 589 e 600 STJ',
     fonteUrl: 'https://www.planalto.gov.br/ccivil_03/_ato2003-2006/2006/lei/l11340.htm',
     contexto: 'À luz da Lei Maria da Penha e das Súmulas do STJ aplicáveis à violência doméstica contra a mulher',
-    afirmacaoCorreta: 'a ação penal por lesão corporal resultante de violência doméstica contra a mulher é pública incondicionada (Súmula 542 STJ), independe de coabitação (Súmula 600 STJ) e é inaplicável o princípio da insignificância (Súmula 589 STJ)',
+    afirmacaoCorreta: 'a ação penal por lesão corporal é pública incondicionada, e não se exige coabitação entre autor e vítima',
     afirmacaoErrada: 'nos crimes praticados com violência doméstica contra a mulher, admite-se a suspensão condicional do processo e a substituição da pena privativa de liberdade por prestação pecuniária de cesta básica',
     motivoErro: 'Art. 17 veda cesta básica/prestação pecuniária isolada; Art. 41 e Súmula 536 STJ vedam institutos da Lei 9.099/95 (transação penal e sursis processual).',
     distratores: [
@@ -687,7 +689,7 @@ export const FATOS_NORMATIVOS: FatoNormativo[] = [
     leiRef: 'Lei nº 10.826/2003, Arts. 12, 14, 16 + Súmula 513 STJ',
     fonteUrl: 'https://www.planalto.gov.br/ccivil_03/leis/2003/l10.826.htm',
     contexto: 'Sobre os crimes previstos no Estatuto do Desarmamento (Lei nº 10.826/2003)',
-    afirmacaoCorreta: 'a posse irregular (art. 12) ocorre no interior da residência ou local de trabalho, o porte ilegal (art. 14) ocorre fora desses locais, e a posse ou porte de arma de fogo de uso proibido configura crime hediondo (art. 16, § 2º)',
+    afirmacaoCorreta: 'manter arma irregular em casa ou no local de trabalho é posse (art. 12); levá-la fora desses locais é porte (art. 14)',
     afirmacaoErrada: 'os crimes de porte ilegal de arma de fogo de uso permitido e de disparo em via pública são delitos de dano que exigem lesão concreta à integridade física de alguém',
     motivoErro: 'São crimes de PERIGO ABSTRATO (presume-se o risco à incolumidade pública independentemente de lesão ou perigo concreto).',
     distratores: [
@@ -708,7 +710,7 @@ export const FATOS_NORMATIVOS: FatoNormativo[] = [
     leiRef: 'Lei nº 9.455/1997, Arts. 1º e 2º',
     fonteUrl: 'https://www.planalto.gov.br/ccivil_03/leis/l9455.htm',
     contexto: 'Conforme a Lei de Tortura (Lei nº 9.455/1997)',
-    afirmacaoCorreta: 'a tortura é crime comum (pode ser praticada por particular, havendo aumento de pena de 1/6 a 1/3 se cometida por agente público), e a condenação acarreta AUTOMATICAMENTE a perda do cargo público e a interdição para seu exercício pelo dobro do prazo da pena aplicada',
+    afirmacaoCorreta: 'a tortura é, em regra, crime comum, e a condenação do agente público acarreta a perda do cargo e a interdição pelo dobro da pena',
     afirmacaoErrada: 'o crime de tortura no direito brasileiro é crime próprio exclusivo de agente público e sua perda de cargo depende de reincidência específica',
     motivoErro: 'Diferente da Lei de Abuso de Autoridade, na Lei de Tortura o crime é COMUM (salvo tortura-castigo/custódia) e a perda do cargo é EFEITO AUTOMÁTICO (art. 1º, § 5º).',
     distratores: [
@@ -729,7 +731,7 @@ export const FATOS_NORMATIVOS: FatoNormativo[] = [
     leiRef: 'Lei nº 9.296/1996, Arts. 2º, 5º e 8º-A',
     fonteUrl: 'https://www.planalto.gov.br/ccivil_03/leis/l9296.htm',
     contexto: 'Nos termos da Lei nº 9.296/1996 (Interceptação Telefônica e Captação Ambiental)',
-    afirmacaoCorreta: 'a interceptação telefônica somente é admitida em crimes punidos com RECLUSÃO, por decisão judicial fundamentada e prazo inicial não excedente a 15 dias (renovável enquanto indispensável segundo o STF), vedada para infrações punidas com detenção',
+    afirmacaoCorreta: 'a interceptação depende de ordem judicial, só cabe em crime punido com reclusão e dura até 15 dias, renováveis',
     afirmacaoErrada: 'o delegado de polícia pode autorizar diretamente a interceptação telefônica em casos urgentes por até 72 horas, comunicando posteriormente ao juiz',
     motivoErro: 'Reserva de jurisdição absoluta (Art. 5º, XII, CF/88): SOMENTE o juiz competente pode autorizar interceptação telefônica.',
     distratores: [
@@ -750,7 +752,7 @@ export const FATOS_NORMATIVOS: FatoNormativo[] = [
     leiRef: 'Lei nº 8.069/1990, Arts. 2º, 112 e 121 + Lei nº 10.741/2003, Art. 1º',
     fonteUrl: 'https://www.planalto.gov.br/ccivil_03/leis/l8069.htm',
     contexto: 'De acordo com o Estatuto da Criança e do Adolescente (ECA) e o Estatuto da Pessoa Idosa',
-    afirmacaoCorreta: 'no ECA, criança é a pessoa até 12 anos incompletos e adolescente entre 12 e 18 anos, sendo o prazo máximo de internação de 3 anos com liberação compulsória aos 21 anos; no Estatuto da Pessoa Idosa, idosa é a pessoa com idade igual ou superior a 60 anos',
+    afirmacaoCorreta: 'criança é quem tem até 12 anos incompletos, adolescente vai dos 12 aos 18 e pessoa idosa é a de 60 anos ou mais',
     afirmacaoErrada: 'a criança que pratica ato infracional análogo a crime hediondo submete-se à medida socioeducativa de internação pelo prazo máximo de cinco anos',
     motivoErro: 'Criança (menor de 12 anos) NÃO sofre medida socioeducativa — apenas medidas de PROTEÇÃO (art. 105 ECA). E a internação para adolescente tem máximo de 3 anos.',
     distratores: [
@@ -773,7 +775,7 @@ export const FATOS_NORMATIVOS: FatoNormativo[] = [
     leiRef: 'DUDH (1948) + Decreto nº 678/1992 (CADH) + STF RE 466.343',
     fonteUrl: 'https://www.planalto.gov.br/ccivil_03/decreto/d0678.htm',
     contexto: 'Acerca dos tratados internacionais de direitos humanos e sua hierarquia no ordenamento brasileiro',
-    afirmacaoCorreta: 'tratados de direitos humanos aprovados pelo rito do art. 5º, § 3º da CF/88 (3/5, 2 turnos em cada Casa) equivalem a emendas constitucionais, enquanto os demais — como o Pacto de San José — possuem status supralegal (acima das leis, abaixo da CF/88)',
+    afirmacaoCorreta: 'tratados de direitos humanos aprovados pelo rito do art. 5º, § 3º, equivalem a emenda; o Pacto de San José, aprovado sem ele, é supralegal',
     afirmacaoErrada: 'o Pacto de San José da Costa Rica possui status de emenda constitucional e admite a prisão civil do depositário infiel no Brasil',
     motivoErro: 'O Pacto de San José tem status SUPRALEGAL (STF RE 466.343) e proíbe a prisão civil por dívida, salvo inadimplemento de obrigação alimentar (SV 25 STF).',
     distratores: [
@@ -794,7 +796,7 @@ export const FATOS_NORMATIVOS: FatoNormativo[] = [
     leiRef: 'Resoluções ONU 70/175 (Mandela) e 65/229 (Bangkok)',
     fonteUrl: 'https://www.cnj.jus.br/sistema-carcerario/regras-de-mandela/',
     contexto: 'Conforme as Regras Mínimas das Nações Unidas para o Tratamento de Presos (Mandela) e Mulheres Presas (Bangkok)',
-    afirmacaoCorreta: 'as Regras de Mandela proíbem o confinamento solitário indefinido e o prolongado (superior a 15 dias consecutivos), e as Regras de Bangkok vedam o uso de algemas durante o trabalho de parto, parto e pós-parto imediato',
+    afirmacaoCorreta: 'as Regras de Mandela proíbem o confinamento solitário por mais de 15 dias seguidos, e as de Bangkok, algemas no parto',
     afirmacaoErrada: 'as Regras de Mandela autorizam o confinamento solitário por até 60 dias consecutivos como sanção disciplinar ordinária e permitem revistas íntimas vexatórias rotineiras',
     motivoErro: 'Regra 43/44 de Mandela: confinamento solitário prolongado (> 15 dias consecutivos) e indefinido são expressamente PROIBIDOS como tortura/tratamento cruel.',
     distratores: [
@@ -817,9 +819,9 @@ export const FATOS_NORMATIVOS: FatoNormativo[] = [
     leiRef: 'Lei Estadual MA nº 8.508/2006 + Lei nº 6.107/1994',
     fonteUrl: 'https://www.policiacivil.ma.gov.br',
     contexto: 'Acerca do regime jurídico dos servidores civis do Estado do Maranhão e da Polícia Civil do MA',
-    afirmacaoCorreta: 'a Lei Estadual nº 6.107/1994 (Estatuto dos Servidores do MA) aplica-se subsidiariamente à PCMA, prevendo prazo de 30 dias para posse (prorrogável por mais 30) e 30 dias para exercício após a posse, além de estágio probatório constitucional de 3 anos',
+    afirmacaoCorreta: 'pela Lei nº 6.107/1994, aplicada de forma subsidiária à Polícia Civil, a posse e o exercício têm prazo de 30 dias cada',
     afirmacaoErrada: 'no Estatuto dos Servidores Públicos Civis do Estado do Maranhão (Lei nº 6.107/1994), o servidor tem apenas 10 dias improrrogáveis para entrar em exercício após a posse',
-    motivoErro: 'Na Lei Estadual MA nº 6.107/1994, tanto a posse quanto o exercício têm prazo de 30 dias (diferente de Imperatriz e da Lei 8.112/90, onde o exercício é de 15 dias).',
+    motivoErro: 'Na Lei Estadual MA nº 6.107/1994, tanto a posse quanto o exercício têm prazo de 30 dias (diferente de Imperatriz e da Lei 8.112/90, onde o exercício é de 5 dias úteis e de 15 dias, respectivamente).',
     distratores: [
       'a demissão de policial civil estável prescinde de processo administrativo disciplinar quando houver confissão em sindicância',
       'a suspensão disciplinar na Lei 6.107/94 pode ultrapassar 180 dias consecutivos em caso de reincidência',
@@ -840,7 +842,7 @@ export const FATOS_NORMATIVOS: FatoNormativo[] = [
     leiRef: 'Lei Federal nº 13.022/2014, Arts. 3º, 5º, 7º e 10',
     fonteUrl: 'https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2014/lei/l13022.htm',
     contexto: 'Segundo o Estatuto Geral das Guardas Municipais (Lei Federal nº 13.022/2014)',
-    afirmacaoCorreta: 'as guardas municipais não podem ficar sujeitas a regulamentos disciplinares de natureza militar, possuem efetivo limitado conforme a população do Município (0,4% até 50 mil; 0,3% entre 50 mil e 500 mil; 0,2% acima de 500 mil) e exigem escolaridade mínima de nível médio completo para investidura',
+    afirmacaoCorreta: 'as guardas não podem ter regulamento disciplinar militar, e o ingresso exige nível médio completo',
     afirmacaoErrada: 'a Lei nº 13.022/2014 autoriza que os municípios adotem patentes militares (como coronel e sargento) e regulamentos disciplinares castrenses para suas guardas municipais',
     motivoErro: 'Arts. 14 e 19 da Lei 13.022/14 VEDAM expressamente denominação idêntica às forças militares e sujeição a regulamentos disciplinares militares.',
     distratores: [
@@ -861,7 +863,7 @@ export const FATOS_NORMATIVOS: FatoNormativo[] = [
     leiRef: 'Lei Orgânica de Imperatriz + Lei Municipal nº 1.593/2015',
     fonteUrl: 'https://imperatriz.ma.gov.br/portal/imperatriz/leis-municipais.html',
     contexto: 'À luz da Lei Orgânica do Município de Imperatriz e da Lei Municipal nº 1.593/2015',
-    afirmacaoCorreta: 'no Município de Imperatriz, o servidor efetivo toma posse em até 30 dias e entra em exercício em até 5 dias úteis da posse, sendo os Poderes Municipais o Legislativo (Câmara Municipal) e o Executivo (Prefeito)',
+    afirmacaoCorreta: 'o servidor efetivo toma posse em até 30 dias e entra em exercício em até 5 dias úteis, contados da posse',
     afirmacaoErrada: 'a Lei Orgânica de Imperatriz institui três Poderes Municipais independentes — Executivo, Legislativo e Judiciário Municipal — e fixa prazo de 45 dias para o início do exercício',
     motivoErro: 'Municípios NÃO possuem Poder Judiciário próprio (CF/88 art. 2º e 29); e na Lei nº 1.593/2015 o exercício ocorre em até 5 dias úteis da posse (art. 14).',
     distratores: [
@@ -882,7 +884,7 @@ export const FATOS_NORMATIVOS: FatoNormativo[] = [
     leiRef: 'Historiografia Oficial de Imperatriz e IBGE/MA',
     fonteUrl: 'https://cidades.ibge.gov.br/brasil/ma/imperatriz/panorama',
     contexto: 'Sobre a formação histórica, hidrografia e economia de Imperatriz e do Maranhão',
-    afirmacaoCorreta: 'Imperatriz foi fundada em 16 de julho de 1852 por Frei Manoel Procópio do Coração de Maria às margens do Rio Tocantins (inicialmente Povoação de Santa Teresa do Tocantins), experimentando intenso crescimento a partir da abertura da BR-010 (Belém-Brasília) por Bernardo Sayão',
+    afirmacaoCorreta: 'Imperatriz foi fundada em 16 de julho de 1852 por Frei Manoel Procópio, à margem do Rio Tocantins, e cresceu com a abertura da Belém-Brasília',
     afirmacaoErrada: 'Imperatriz localiza-se na margem esquerda do Rio Parnaíba, tendo sido fundada em 1958 por Bernardo Sayão durante a construção da Estrada de Ferro Carajás',
     motivoErro: 'Imperatriz situa-se na margem DIREITA do RIO TOCANTINS, foi fundada em 1852 por Frei Manoel Procópio, e Bernardo Sayão abriu a rodovia BR-010 (não a ferrovia Carajás).',
     distratores: [
@@ -902,18 +904,18 @@ export const FATOS_NORMATIVOS: FatoNormativo[] = [
     topicoId: 'lep-faltas-disciplinares-rdd',
     topicoNome: 'Faltas Graves, PAD e Súmulas STJ (LEP)',
     concursos: ['policia-penal', 'pcma-investigador', 'pf-agente'],
-    leiRef: 'LEP (Lei nº 7.210/84), Arts. 50, 52, 57 e 127 + Súmulas 526/533/534/535 STJ',
+    leiRef: 'LEP (Lei nº 7.210/84), Arts. 50, 52, 57 e 127 + Súmulas 441, 526, 533, 534 e 535 do STJ',
     fonteUrl: 'https://www.planalto.gov.br/ccivil_03/leis/l7210.htm',
     contexto: 'À luz da Lei de Execução Penal e das Súmulas do STJ sobre faltas disciplinares graves',
-    afirmacaoCorreta: 'o reconhecimento de falta grave exige PAD com defesa técnica (Súmula 533 STJ), interrompe a contagem para progressão de regime (Súmula 534 STJ), NÃO interrompe o prazo para livramento condicional nem indulto/comutação (Súmula 535 STJ) e permite revogar até 1/3 do tempo remido (art. 127)',
+    afirmacaoCorreta: 'a falta grave interrompe o prazo para a progressão de regime, mas não o do livramento condicional nem o do indulto',
     afirmacaoErrada: 'a prática de falta grave durante a execução penal interrompe o prazo para obtenção de livramento condicional e acarreta a perda integral de todos os dias anteriormente remidos',
-    motivoErro: 'Súmula 535 STJ: falta grave NÃO interrompe prazo de livramento condicional; Art. 127 LEP: perda limitada a ATÉ 1/3 do tempo remido.',
+    motivoErro: 'Súmula 441 STJ: falta grave NÃO interrompe prazo de livramento condicional; Art. 127 LEP: perda limitada a ATÉ 1/3 do tempo remido.',
     distratores: [
       'a apuração de falta grave pode ser feita de plano pelo diretor do presídio sem participação de advogado ou defensor público',
       'a posse de aparelho celular dentro da cela configura falta disciplinar média prevista em regulamento estadual',
       'o reconhecimento de falta grave pela prática de crime doloso exige trânsito em julgado da nova condenação criminal',
     ],
-    conceito: 'Súmulas STJ: 526 (dispensa trânsito em julgado), 533 (PAD com advogado), 534 (interrompe progressão), 535 (NÃO interrompe livramento). Art. 127 = perde até 1/3.',
+    conceito: 'Súmulas STJ: 526 (dispensa trânsito em julgado), 533 (PAD com advogado), 534 (interrompe progressão), 441 (NÃO interrompe livramento), 535 (nem indulto e comutação). Art. 127 = perde até 1/3.',
     armadilha: 'Afirmar que falta grave interrompe livramento condicional ou revoga 100% dos dias remidos.',
     dificuldade: 'Médio',
   },
@@ -926,7 +928,7 @@ export const FATOS_NORMATIVOS: FatoNormativo[] = [
     leiRef: 'LEP, Art. 52 (redação da Lei nº 13.964/2019 — Pacote Anticrime)',
     fonteUrl: 'https://www.planalto.gov.br/ccivil_03/leis/l7210.htm',
     contexto: 'Sobre o Regime Disciplinar Diferenciado (RDD) após o Pacote Anticrime (Lei nº 13.964/2019)',
-    afirmacaoCorreta: 'o RDD tem duração máxima de até 2 anos (sem prejuízo de repetição por nova falta grave), cela individual, visitas quinzenais de 2 pessoas por 2 horas (com separação física/vidro), banho de sol de 2 horas diárias em grupos de até 4 presos e depende de decisão judicial prévia',
+    afirmacaoCorreta: 'o RDD dura até 2 anos, sem prejuízo de repetição por nova falta grave, e depende de decisão judicial',
     afirmacaoErrada: 'o diretor do estabelecimento prisional pode incluir diretamente o preso no RDD pelo prazo máximo de 360 dias, com visitas semanais íntimas',
     motivoErro: 'O Pacote Anticrime ampliou o RDD de 360 dias para até 2 ANOS, visitas são QUINZENAIS sem contato físico, e a inclusão exige DECISÃO JUDICIAL (art. 54 LEP).',
     distratores: [
@@ -947,7 +949,7 @@ export const FATOS_NORMATIVOS: FatoNormativo[] = [
     leiRef: 'LEP, Arts. 112 § 1º e 122 (redação da Lei nº 14.843/2024)',
     fonteUrl: 'https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2024/lei/l14843.htm',
     contexto: 'Considerando as mudanças promovidas na LEP pela Lei nº 14.843/2024',
-    afirmacaoCorreta: 'a saída temporária no regime semiaberto ficou restrita à frequência a curso supletivo profissionalizante, de instrução de ensino médio ou superior (vedada a visita à família e participação em atividades festivas), vedando-se ainda a condenados por crime hediondo ou com violência/grave ameaça contra pessoa, além de tornar obrigatório o exame criminológico para progressão',
+    afirmacaoCorreta: 'a saída temporária ficou restrita ao estudo, vedada a condenados por crime hediondo ou com violência ou grave ameaça contra pessoa',
     afirmacaoErrada: 'a Lei nº 14.843/2024 ampliou a saída temporária para incluir condenados no regime fechado e dispensou o exame criminológico para progressão de regime',
     motivoErro: 'A Lei 14.843/2024 RESTRINGIU a saída temporária (apenas estudo, vedada para hediondos e violência/ameaça) e tornou o exame criminológico OBRIGATÓRIO para progressão.',
     distratores: [
@@ -968,7 +970,7 @@ export const FATOS_NORMATIVOS: FatoNormativo[] = [
     leiRef: 'Lei Estadual MA nº 11.342/2020 + Lei Federal nº 11.671/2008',
     fonteUrl: 'https://www.planalto.gov.br/ccivil_03/_ato2007-2010/2008/lei/l11671.htm',
     contexto: 'Sobre a Polícia Penal do Maranhão e o Sistema Penitenciário Federal (SPF)',
-    afirmacaoCorreta: 'no Maranhão, a Lei nº 11.342/2020 instituiu a Polícia Penal vinculada à SEAP, e na esfera federal (Lei nº 11.671/2008 com Pacote Anticrime), a permanência em presídio federal de segurança máxima é de até 3 anos, renovável por iguais períodos mediante decisão judicial motivada',
+    afirmacaoCorreta: 'a permanência em presídio federal de segurança máxima é de até 3 anos, renovável por iguais períodos com decisão judicial motivada',
     afirmacaoErrada: 'a inclusão e a permanência de preso em estabelecimento penal federal de segurança máxima têm prazo máximo improrrogável de 360 dias',
     motivoErro: 'O Pacote Anticrime (Lei 13.964/19) alterou o art. 10, § 1º da Lei 11.671/2008: prazo de até 3 ANOS, renovável por iguais períodos.',
     distratores: [
@@ -991,7 +993,7 @@ export const FATOS_NORMATIVOS: FatoNormativo[] = [
     leiRef: 'CPM Art. 9º (Lei nº 13.491/2017) + CF/88 Art. 125 § 4º',
     fonteUrl: 'https://www.planalto.gov.br/ccivil_03/decreto-lei/del1001.htm',
     contexto: 'Acerca dos crimes militares em tempo de paz após a Lei nº 13.491/2017 e da Justiça Militar Estadual',
-    afirmacaoCorreta: 'a Lei nº 13.491/2017 ampliou o conceito de crime militar para abranger também crimes previstos na legislação penal comum e especial quando praticados nas hipóteses do art. 9º, II do CPM; contudo, crimes dolosos contra a vida praticados por policial militar estadual contra civil continuam sendo de competência do Tribunal do Júri',
+    afirmacaoCorreta: 'crimes da legislação penal comum também podem ser militares, mas o homicídio doloso de civil por policial militar estadual continua no Tribunal do Júri',
     afirmacaoErrada: 'a Justiça Militar Estadual possui competência para julgar civis que pratiquem crimes contra instituições militares estaduais e crimes dolosos contra a vida de civil cometidos por PM em serviço',
     motivoErro: 'Art. 125, § 4º da CF/88: a Justiça Militar ESTADUAL julga APENAS militares dos Estados (NUNCA civis!) e ressalva expressamente a competência do Tribunal do Júri quando a vítima for civil.',
     distratores: [
@@ -1012,7 +1014,7 @@ export const FATOS_NORMATIVOS: FatoNormativo[] = [
     leiRef: 'Lei Estadual MA nº 6.513/1995 + CF/88 Art. 142 § 3º',
     fonteUrl: 'https://www.pm.ma.gov.br',
     contexto: 'Conforme o Estatuto dos Policiais Militares do Estado do Maranhão (Lei nº 6.513/1995) e a CF/88',
-    afirmacaoCorreta: 'a Polícia Militar do Maranhão é força auxiliar e reserva do Exército, baseada na hierarquia e na disciplina, sendo o posto o grau hierárquico privativo de Oficial (conferido por ato do Governador) e a graduação o grau hierárquico da Praça',
+    afirmacaoCorreta: 'posto é o grau hierárquico do oficial, conferido por ato do Governador, e graduação é o grau hierárquico da praça',
     afirmacaoErrada: 'aos policiais militares do Maranhão são assegurados constitucionalmente o direito de greve, a sindicalização e a filiação partidária enquanto estiverem no serviço ativo',
     motivoErro: 'Art. 142, § 3º, IV e V c/c Art. 42, § 1º da CF/88: ao militar da ativa são PROIBIDAS a sindicalização, a greve e a filiação a partido político.',
     distratores: [
@@ -1035,8 +1037,8 @@ export const FATOS_NORMATIVOS: FatoNormativo[] = [
     leiRef: 'Resolução CONTRAN nº 985/2022 (MBFT)',
     fonteUrl: 'https://www.gov.br/transportes/pt-br/assuntos/transito/conteudo-contran/resolucoes',
     contexto: 'De acordo com o Manual Brasileiro de Fiscalização de Trânsito (Resolução CONTRAN nº 985/2022)',
-    afirmacaoCorreta: 'infrações CONCORRENTES são aquelas em que o cometimento de uma tem como pressuposto o cometimento da outra (lavra-se apenas um AIT), enquanto infrações CONCOMITANTES não têm relação de dependência entre si (lavram-se tantos AITs quantas forem as infrações constatadas)',
-    afirmacaoErrada: 'quando o agente de trânsito constata duas infrações concomitantes sem relação de dependência (como dirigir sem cinto e falando ao celular), deve lavrar apenas um único Auto de Infração pela mais grave',
+    afirmacaoCorreta: 'nas infrações concorrentes, em que uma tem a outra como consequência, lavra-se um só auto; nas concomitantes, um auto para cada infração',
+    afirmacaoErrada: 'quando o agente de trânsito constata duas infrações concomitantes (como dirigir sem cinto e falando ao celular), deve lavrar apenas um único Auto de Infração pela mais grave',
     motivoErro: 'Infrações CONCOMITANTES (independentes: sem cinto + celular) exigem lavratura de TODOS os AITs correspondentes; apenas nas CONCORRENTES lavra-se um só AIT.',
     distratores: [
       'o Auto de Infração de Trânsito é nulo se o condutor infrator se recusar a assiná-lo no momento da abordagem',
@@ -1056,7 +1058,7 @@ export const FATOS_NORMATIVOS: FatoNormativo[] = [
     leiRef: 'CTB Art. 89 + Resolução CONTRAN nº 973/2022',
     fonteUrl: 'https://www.planalto.gov.br/ccivil_03/leis/l9503compilado.htm',
     contexto: 'Sobre a ordem de prevalência da sinalização e gestos/silvos do Agente de Trânsito (Art. 89 CTB e Res. 973/2022)',
-    afirmacaoCorreta: 'as ordens do agente de trânsito prevalecem sobre as normas de circulação e outros sinais; as indicações do semáforo prevalecem sobre os demais sinais; e um silvo breve significa "Siga", dois silvos breves "Pare" e um silvo longo "Diminua a marcha"',
+    afirmacaoCorreta: 'as ordens do agente prevalecem sobre os demais sinais; um silvo breve manda seguir, dois breves mandam parar e um longo manda diminuir a marcha',
     afirmacaoErrada: 'em um cruzamento semaforizado, a luz vermelha do semáforo prevalece sobre a ordem expressa do agente de trânsito que manda avançar, e dois silvos longos significam "Siga"',
     motivoErro: 'Hierarquia do Art. 89 CTB: 1º Ordens do Agente > 2º Semáforo > 3º Demais sinais > 4º Normas gerais. Silvos: 1 breve = Siga; 2 breves = Pare; 1 longo = Diminua.',
     distratores: [
@@ -1077,7 +1079,7 @@ export const FATOS_NORMATIVOS: FatoNormativo[] = [
     leiRef: 'Manuais DENATRAN/SENATRAN de Direção Defensiva e Primeiros Socorros',
     fonteUrl: 'https://www.gov.br/transportes/pt-br/assuntos/transito',
     contexto: 'Segundo os preceitos de Direção Defensiva e Primeiros Socorros cobrados em concursos de Trânsito',
-    afirmacaoCorreta: 'em aquaplanagem, o condutor deve desacelerar suavemente SEM frear bruscamente mantendo a direção firme; em sinistros com motociclista, NÃO se deve retirar o capacete da vítima nem movimentá-la (salvo risco iminente de incêndio/explosão), priorizando a sinalização da via e o acionamento do SAMU (192) ou Bombeiros (193)',
+    afirmacaoCorreta: 'na aquaplanagem deve-se tirar o pé do acelerador sem frear bruscamente, e não se retira o capacete do motociclista acidentado',
     afirmacaoErrada: 'ao presenciar aquaplanagem o condutor deve pisar fundo no pedal de freio e girar rapidamente o volante, e ao socorrer motociclista caído deve retirar imediatamente o capacete e oferecer água',
     motivoErro: 'Frear bruscamente na aquaplanagem agrava a perda de aderência; retirar capacete de motociclista pode causar lesão medular irreversível; nunca oferecer líquidos à vítima.',
     distratores: [
@@ -1100,7 +1102,7 @@ export const FATOS_NORMATIVOS: FatoNormativo[] = [
     leiRef: 'CPC 00 (R2) + Lei nº 6.404/1976',
     fonteUrl: 'https://www.planalto.gov.br/ccivil_03/leis/l6404consol.htm',
     contexto: 'Conforme a Estrutura Conceitual para Relatório Financeiro (CPC 00 R2)',
-    afirmacaoCorreta: 'as características qualitativas FUNDAMENTAIS da informação contábil-financeira útil são a Relevância e a Representação Fidedigna, enquanto Comparabilidade, Verificabilidade, Tempestividade e Compreensibilidade são características qualitativas de MELHORIA',
+    afirmacaoCorreta: 'as características qualitativas fundamentais da informação contábil são a relevância e a representação fidedigna',
     afirmacaoErrada: 'segundo o CPC 00 (R2), a Tempestividade e a Verificabilidade constituem características qualitativas fundamentais, enquanto a Relevância é característica de melhoria',
     motivoErro: 'Fundamentais = apenas 2 (Relevância + Representação Fidedigna). Melhoria = 4 (CO-VE-TE-CO: Comparabilidade, Verificabilidade, Tempestividade, Compreensibilidade).',
     distratores: [
@@ -1121,7 +1123,7 @@ export const FATOS_NORMATIVOS: FatoNormativo[] = [
     leiRef: 'Lei nº 6.404/1976, Arts. 176 a 188',
     fonteUrl: 'https://www.planalto.gov.br/ccivil_03/leis/l6404consol.htm',
     contexto: 'Acerca das Demonstrações Contábeis disciplinadas na Lei das Sociedades por Ações (Lei nº 6.404/1976)',
-    afirmacaoCorreta: 'no Balanço Patrimonial, as contas do Ativo são dispostas em ordem decrescente de grau de liquidez, as contas retificadoras do Ativo (como Depreciação Acumulada e PECLD) possuem natureza CREDORA, e a DVA é obrigatória apenas para companhias abertas',
+    afirmacaoCorreta: 'o ativo é disposto em ordem decrescente de liquidez, e suas contas retificadoras, como a depreciação acumulada, têm saldo credor',
     afirmacaoErrada: 'as contas retificadoras do Ativo possuem saldo de natureza devedora e a Demonstração dos Fluxos de Caixa (DFC) segue exclusivamente o regime de competência',
     motivoErro: 'Contas retificadoras têm natureza OPOSTA ao grupo: retificadora do Ativo é CREDORA; retificadora do Passivo/PL (ex.: Ações em Tesouraria, Capital a Integralizar) é DEVEDORA. A DFC segue o regime de CAIXA.',
     distratores: [
@@ -1144,7 +1146,7 @@ export const FATOS_NORMATIVOS: FatoNormativo[] = [
     leiRef: 'Estatística Descritiva — Padrão CEBRASPE PF',
     fonteUrl: 'https://www.cebraspe.org.br/concursos/pf_21',
     contexto: 'A respeito das propriedades das medidas de tendência central e dispersão em Estatística',
-    afirmacaoCorreta: 'a mediana é resistente a valores extremos (outliers), o desvio padrão é invariante à soma de uma constante k a todos os dados e multiplica-se por |c| quando todos os dados são multiplicados pela constante c, e o coeficiente de variação (CV = σ / μ) é adimensional',
+    afirmacaoCorreta: 'a mediana resiste a valores extremos, e o desvio padrão não muda quando se soma uma constante a todos os dados',
     afirmacaoErrada: 'somar uma constante positiva k a todos os elementos de um conjunto de dados aumenta tanto a média aritmética quanto o desvio padrão em exatamente k unidades',
     motivoErro: 'Somar constante k translada a média e a mediana em +k, MAS NÃO ALTERA a variância nem o desvio padrão (pois a distância entre os pontos permanece idêntica).',
     distratores: [
@@ -1165,7 +1167,7 @@ export const FATOS_NORMATIVOS: FatoNormativo[] = [
     leiRef: 'Inferência Estatística — Padrão CEBRASPE PF',
     fonteUrl: 'https://www.cebraspe.org.br/concursos/pf_21',
     contexto: 'Em testes de hipóteses estatísticos paramétricos (H0 vs. H1)',
-    afirmacaoCorreta: 'o Erro Tipo I (probabilidade α — nível de significância) consiste em rejeitar H0 quando ela é verdadeira, o Erro Tipo II (probabilidade β) consiste em não rejeitar H0 quando ela é falsa, e rejeita-se H0 sempre que o p-valor for menor ou igual a α',
+    afirmacaoCorreta: 'o Erro Tipo I consiste em rejeitar H0 verdadeira, e o Tipo II, em não rejeitar H0 falsa',
     afirmacaoErrada: 'o poder de um teste estatístico é dado por 1 − α, e deve-se rejeitar a hipótese nula H0 sempre que o p-valor obtido for estritamente superior ao nível de significância α',
     motivoErro: 'O poder do teste é 1 − β (probabilidade de rejeitar H0 corretamente quando é falsa), e rejeita-se H0 quando p-valor <= α (se p-valor > α, NÃO se rejeita H0).',
     distratores: [
@@ -1188,7 +1190,7 @@ export const FATOS_NORMATIVOS: FatoNormativo[] = [
     leiRef: 'SGBD Relacional / SQL ANSI — Padrão CEBRASPE PF',
     fonteUrl: 'https://www.cebraspe.org.br/concursos/pf_21',
     contexto: 'Acerca das propriedades ACID, Formas Normais e comandos SQL em bancos relacionais',
-    afirmacaoCorreta: 'a 1FN elimina atributos multivalorados/compostos (atomicidade), a 2FN elimina dependências parciais da chave primária composta e a 3FN elimina dependências transitivas entre atributos não-chave; na SQL, WHERE filtra linhas antes do GROUP BY enquanto HAVING filtra grupos após a agregação',
+    afirmacaoCorreta: 'a 2FN elimina dependências parciais da chave composta, e, na SQL, WHERE filtra linhas antes do agrupamento, enquanto HAVING filtra grupos',
     afirmacaoErrada: 'em consultas SQL, a cláusula WHERE pode conter funções de agregação como SUM() e COUNT() diretamente para filtrar grupos, sendo o comando TRUNCATE classificado como DML passível de desfazer com ROLLBACK sem restrições',
     motivoErro: 'Funções de agregação (SUM/COUNT/AVG) na filtragem de grupos exigem HAVING (não WHERE). TRUNCATE é DDL (remove todas as linhas rapidamente redefinindo estrutura/armazenamento).',
     distratores: [
@@ -1209,7 +1211,7 @@ export const FATOS_NORMATIVOS: FatoNormativo[] = [
     leiRef: 'ICP-Brasil (MP nº 2.200-2/2001) + Segurança da Informação',
     fonteUrl: 'https://www.gov.br/iti/pt-br',
     contexto: 'Sobre assinatura digital, funções hash e certificados digitais na ICP-Brasil',
-    afirmacaoCorreta: 'na assinatura digital, o remetente gera o resumo criptográfico (hash — ex.: SHA-256) e cifra esse hash com sua CHAVE PRIVADA, permitindo que qualquer destinatário verifique autenticidade, integridade e não repúdio com a CHAVE PÚBLICA do remetente',
+    afirmacaoCorreta: 'na assinatura digital, o remetente cifra o resumo (hash) da mensagem com sua chave privada, e o destinatário o confere com a chave pública dele',
     afirmacaoErrada: 'a assinatura digital garante confidencialidade automática da mensagem ao cifrar o documento inteiro com a chave pública do remetente',
     motivoErro: 'Assinatura digital usa chave PRIVADA do remetente sobre o hash e garante Autenticidade, Integridade e Não Repúdio — NÃO garante confidencialidade (para confidencialidade cifra-se com a chave PÚBLICA do destinatário).',
     distratores: [
@@ -1230,7 +1232,7 @@ export const FATOS_NORMATIVOS: FatoNormativo[] = [
     leiRef: 'Cartilha de Segurança CERT.br (NIC.br)',
     fonteUrl: 'https://cartilha.cert.br/',
     contexto: 'Segundo a Cartilha de Segurança do CERT.br sobre malwares e golpes na Internet',
-    afirmacaoCorreta: 'o Worm propaga-se automaticamente pela rede explorando vulnerabilidades sem depender de arquivo hospedeiro; o Ransomware criptografa arquivos exigindo resgate; e o Phishing utiliza engenharia social (e-mails/páginas falsas) para furtar credenciais',
+    afirmacaoCorreta: 'o worm se propaga sozinho pela rede, sem arquivo hospedeiro, e o ransomware cifra arquivos para exigir resgate',
     afirmacaoErrada: 'o Vírus de computador propaga-se autonomamente pela rede sem necessitar de execução humana ou arquivo hospedeiro, enquanto o Cavalo de Troia se autorreplica infectando todos os arquivos executáveis do disco',
     motivoErro: 'Quem se propaga autonomamente sem hospedeiro é o WORM; o Vírus precisa de hospedeiro e execução. O Cavalo de Troia (Trojan) disfarça-se de programa legítimo e NÃO se autorreplica.',
     distratores: [
@@ -1252,13 +1254,13 @@ export const ARTIGOS_CTB_MATRIZ: ArtigoCtbMatriz[] = [
   { artigo: 'Art. 162, VI', conduta: 'dirigir veículo sem usar lentes corretoras de visão ou aparelho auditivo impostos na concessão da licença', natureza: 'Gravíssima', pontos: 7, fatorMulta: 1, penalidade: 'Multa', medidaAdm: 'Retenção do veículo até o saneamento da irregularidade ou apresentação de condutor habilitado', detalhe: 'Restrição médica na CNH (ex.: código A = lentes).' },
   { artigo: 'Art. 165', conduta: 'dirigir sob a influência de álcool ou de qualquer outra substância psicoativa que determine dependência', natureza: 'Gravíssima', pontos: 7, fatorMulta: 10, penalidade: 'Multa (10x) e suspensão do direito de dirigir por 12 meses', medidaAdm: 'Recolhimento do documento de habilitação e retenção do veículo', detalhe: 'Reincidência em 12 meses dobra a multa (20x) e gera cassação da CNH.' },
   { artigo: 'Art. 165-A', conduta: 'recusar-se a ser submetido a teste, exame clínico, perícia ou outro procedimento que permita certificar influência de álcool', natureza: 'Gravíssima', pontos: 7, fatorMulta: 10, penalidade: 'Multa (10x) e suspensão do direito de dirigir por 12 meses', medidaAdm: 'Recolhimento do documento de habilitação e retenção do veículo', detalhe: 'STF Tema 1.079 declarou a constitucionalidade do Art. 165-A.' },
-  { artigo: 'Art. 165-B', conduta: 'conduzir veículo das categorias C, D ou E com exame toxicológico periódico vencido há mais de 30 dias', natureza: 'Gravíssima', pontos: 7, fatorMulta: 5, penalidade: 'Multa (5x); na reincidência em até 12 meses, multa (10x) e suspensão do direito de dirigir', medidaAdm: 'Não há medida administrativa específica de retenção no caput', detalhe: 'Redação da Lei nº 14.599/2023. A suspensão de 3 meses é outra regra: vale para o resultado positivo no exame periódico (art. 148-A, § 5º).' },
+  { artigo: 'Art. 165-B', conduta: 'conduzir veículo das categorias C, D ou E com exame toxicológico periódico vencido há mais de 30 dias', natureza: 'Gravíssima', pontos: 7, fatorMulta: 5, penalidade: 'Multa (5x); na reincidência em até 12 meses, multa (10x) e suspensão do direito de dirigir', medidaAdm: 'Não há medida administrativa prevista', detalhe: 'Redação da Lei nº 14.599/2023. A suspensão de 3 meses é outra regra: vale para o resultado positivo no exame periódico (art. 148-A, § 5º).' },
   { artigo: 'Art. 167', conduta: 'deixar o condutor ou passageiro de usar o cinto de segurança', natureza: 'Grave', pontos: 5, fatorMulta: 1, penalidade: 'Multa', medidaAdm: 'Retenção do veículo até colocação do cinto pelo infrator', detalhe: 'Infração grave com medida de retenção no local.' },
   { artigo: 'Art. 168', conduta: 'transportar crianças em veículo automotor sem observância das normas de segurança especiais (dispositivo de retenção)', natureza: 'Gravíssima', pontos: 7, fatorMulta: 1, penalidade: 'Multa', medidaAdm: 'Retenção do veículo até que a irregularidade seja sanada', detalhe: 'Lei 14.071/2020: crianças < 10 anos que não atingiram 1,45m devem ir no banco traseiro com cadeirinha/assento.' },
   { artigo: 'Art. 169', conduta: 'dirigir sem atenção ou sem os cuidados indispensáveis à segurança', natureza: 'Leve', pontos: 3, fatorMulta: 1, penalidade: 'Multa', medidaAdm: 'Não há medida administrativa prevista', detalhe: 'Infração leve clássica (3 pontos).' },
   { artigo: 'Art. 170', conduta: 'dirigir ameaçando os pedestres que estejam atravessando a via pública, ou os demais veículos', natureza: 'Gravíssima', pontos: 7, fatorMulta: 1, penalidade: 'Multa e suspensão do direito de dirigir', medidaAdm: 'Retenção do veículo e recolhimento do documento de habilitação', detalhe: 'Infração gravíssima autossuspensiva.' },
-  { artigo: 'Art. 173', conduta: 'disputar corrida ("racha") em via pública', natureza: 'Gravíssima', pontos: 7, fatorMulta: 10, penalidade: 'Multa (10x), suspensão do direito de dirigir e apreensão/remoção do veículo', medidaAdm: 'Recolhimento do documento de habilitação e remoção do veículo', detalhe: 'Reincidência em 12 meses dobra a multa (20x).' },
-  { artigo: 'Art. 175', conduta: 'utilizar-se de veículo para demonstrar ou exibir manobra perigosa mediante arrancada brusca, derrapagem ou frenagem com arrastamento de pneus', natureza: 'Gravíssima', pontos: 7, fatorMulta: 10, penalidade: 'Multa (10x) e suspensão do direito de dirigir', medidaAdm: 'Recolhimento do documento de habilitação e remoção do veículo', detalhe: 'Manobra perigosa ("cavalo de pau") = multa 10x + remoção.' },
+  { artigo: 'Art. 173', conduta: 'disputar corrida ("racha") em via pública', natureza: 'Gravíssima', pontos: 7, fatorMulta: 10, penalidade: 'Multa (10x), suspensão do direito de dirigir e apreensão do veículo', medidaAdm: 'Recolhimento do documento de habilitação e remoção do veículo', detalhe: 'Reincidência em 12 meses dobra a multa (20x).' },
+  { artigo: 'Art. 175', conduta: 'utilizar-se de veículo para demonstrar ou exibir manobra perigosa mediante arrancada brusca, derrapagem ou frenagem com arrastamento de pneus', natureza: 'Gravíssima', pontos: 7, fatorMulta: 10, penalidade: 'Multa (10x), suspensão do direito de dirigir e apreensão do veículo', medidaAdm: 'Recolhimento do documento de habilitação e remoção do veículo', detalhe: 'Manobra perigosa ("cavalo de pau") = multa 10x + remoção.' },
   { artigo: 'Art. 180', conduta: 'ter seu veículo imobilizado na via por falta de combustível ("pane seca")', natureza: 'Média', pontos: 4, fatorMulta: 1, penalidade: 'Multa', medidaAdm: 'Remoção do veículo', detalhe: 'Pane seca é infração média sujeita à remoção.' },
   { artigo: 'Art. 181, VIII', conduta: 'estacionar o veículo no passeio (calçada) ou sobre faixa destinada a pedestre ou ciclovia', natureza: 'Grave', pontos: 5, fatorMulta: 1, penalidade: 'Multa', medidaAdm: 'Remoção do veículo', detalhe: 'Estacionamento irregular sobre calçada ou faixa de pedestres.' },
   { artigo: 'Art. 181, XX', conduta: 'estacionar nas vagas reservadas às pessoas com deficiência ou idosos, sem credencial que comprove tal condição', natureza: 'Gravíssima', pontos: 7, fatorMulta: 1, penalidade: 'Multa', medidaAdm: 'Remoção do veículo', detalhe: 'O inciso XX, incluído pela Lei nº 13.281/2016, já nasceu como infração gravíssima.' },
@@ -1267,11 +1269,11 @@ export const ARTIGOS_CTB_MATRIZ: ArtigoCtbMatriz[] = [
   { artigo: 'Art. 195', conduta: 'desobedecer às ordens emanadas da autoridade competente de trânsito ou de seus agentes', natureza: 'Grave', pontos: 5, fatorMulta: 1, penalidade: 'Multa', medidaAdm: 'Não há medida administrativa prevista', detalhe: 'Desobediência a ordem de agente de trânsito = infração GRAVE (não gravíssima!).' },
   { artigo: 'Art. 203, V', conduta: 'ultrapassar pela contramão outro veículo onde houver marcação viária longitudinal de divisão de fluxos opostos do tipo linha dupla contínua ou simples contínua amarela', natureza: 'Gravíssima', pontos: 7, fatorMulta: 5, penalidade: 'Multa (5x)', medidaAdm: 'Não há medida administrativa prevista', detalhe: 'Ultrapassagem em faixa contínua amarela = gravíssima 5x (dobra em reincidência 12m).' },
   { artigo: 'Art. 208', conduta: 'avançar o sinal vermelho do semáforo ou o de parada obrigatória (placa PARE), exceto onde houver sinalização que permita livre conversão à direita', natureza: 'Gravíssima', pontos: 7, fatorMulta: 1, penalidade: 'Multa', medidaAdm: 'Não há medida administrativa prevista', detalhe: 'Lei 14.071/2020 inseriu a exceção de conversão livre à direita sinalizada.' },
-  { artigo: 'Art. 210', conduta: 'transpor, sem autorização, bloqueio viário policial', natureza: 'Gravíssima', pontos: 7, fatorMulta: 1, penalidade: 'Multa e suspensão do direito de dirigir', medidaAdm: 'Remoção do veículo e recolhimento do documento de habilitação', detalhe: 'Furar blitz policial é gravíssima autossuspensiva + remoção.' },
+  { artigo: 'Art. 210', conduta: 'transpor, sem autorização, bloqueio viário policial', natureza: 'Gravíssima', pontos: 7, fatorMulta: 1, penalidade: 'Multa, apreensão do veículo e suspensão do direito de dirigir', medidaAdm: 'Remoção do veículo e recolhimento do documento de habilitação', detalhe: 'Furar blitz policial é gravíssima autossuspensiva + remoção.' },
   { artigo: 'Art. 214, I', conduta: 'deixar de dar preferência de passagem a pedestre e a veículo não motorizado que se encontre na faixa a ele destinada', natureza: 'Gravíssima', pontos: 7, fatorMulta: 1, penalidade: 'Multa', medidaAdm: 'Não há medida administrativa prevista', detalhe: 'Prioridade absoluta do pedestre na faixa.' },
   { artigo: 'Art. 218, I', conduta: 'transitar em velocidade superior à máxima permitida para o local em até 20%', natureza: 'Média', pontos: 4, fatorMulta: 1, penalidade: 'Multa', medidaAdm: 'Não há medida administrativa prevista', detalhe: 'Até 20% = Média (4 pts).' },
   { artigo: 'Art. 218, II', conduta: 'transitar em velocidade superior à máxima permitida para o local em mais de 20% até 50%', natureza: 'Grave', pontos: 5, fatorMulta: 1, penalidade: 'Multa', medidaAdm: 'Não há medida administrativa prevista', detalhe: 'Mais de 20% até 50% = Grave (5 pts).' },
-  { artigo: 'Art. 218, III', conduta: 'transitar em velocidade superior à máxima permitida para o local em mais de 50%', natureza: 'Gravíssima', pontos: 7, fatorMulta: 3, penalidade: 'Multa (3x) e suspensão do direito de dirigir', medidaAdm: 'Não há recolhimento imediato da CNH após Lei 14.071/2020', detalhe: 'Mais de 50% = Gravíssima 3x + suspensão do direito de dirigir.' },
+  { artigo: 'Art. 218, III', conduta: 'transitar em velocidade superior à máxima permitida para o local em mais de 50%', natureza: 'Gravíssima', pontos: 7, fatorMulta: 3, penalidade: 'Multa (3x) e suspensão do direito de dirigir', medidaAdm: 'Não há medida administrativa prevista', detalhe: 'Mais de 50% = gravíssima, multa 3x e suspensão. A Lei nº 14.071/2020 retirou o recolhimento imediato da CNH.' },
   { artigo: 'Art. 220, XIII', conduta: 'deixar de reduzir a velocidade do veículo de forma compatível com a segurança ao ultrapassar ciclista', natureza: 'Gravíssima', pontos: 7, fatorMulta: 1, penalidade: 'Multa', medidaAdm: 'Não há medida administrativa prevista', detalhe: 'Lei 14.071/2020 elevou para gravíssima!' },
   { artigo: 'Art. 228', conduta: 'usar no veículo equipamento com som em volume ou frequência que não sejam autorizados pelo CONTRAN', natureza: 'Grave', pontos: 5, fatorMulta: 1, penalidade: 'Multa', medidaAdm: 'Retenção do veículo para regularização', detalhe: 'Som automotivo audível do lado externo perturbando o sossego (Res. 958/22).' },
   { artigo: 'Art. 230, V', conduta: 'conduzir o veículo que não esteja registrado e devidamente licenciado', natureza: 'Gravíssima', pontos: 7, fatorMulta: 1, penalidade: 'Multa', medidaAdm: 'Remoção do veículo', detalhe: 'Falta de licenciamento = Gravíssima + Remoção. Regularizou no local, não há remoção (art. 271, § 9º). A liberação por recibo do § 9º-A não vale para essa infração (§ 9º-B).' },
@@ -1289,7 +1291,7 @@ export const REGRAS_GRAMATICAIS_MATRIZ: ItemGramaticalMatriz[] = [
   { id: 'pt-crase-03', topicoId: 'crase', topicoNome: 'Emprego da Crase', regra: 'Obrigatória em locuções adverbiais femininas e horas exatas', fraseCorreta: 'Às 14 horas, a guarnição saiu às pressas em atendimento à vítima.', fraseErrada: 'As 14 horas, a guarnição saiu as pressas em atendimento a vítima.', erroExplicado: 'Horas exatas ("às 14 horas"), locução adverbial feminina ("às pressas") e regência de "atendimento a + a vítima" exigem crase.', distratores: ['As 14 horas, a guarnição saiu às pressas em atendimento a vítima.', 'Às 14 horas, a guarnição saiu as pressas em atendimento à vítima.', 'Às 14 horas, a guarnição saiu a pressas em atendimento a vítima.'], dificuldade: 'Fácil' },
   { id: 'pt-crase-04', topicoId: 'crase', topicoNome: 'Emprego da Crase', regra: 'A singular antes de plural proíbe crase', fraseCorreta: 'O edital faz referência a normas internas e a diretrizes operacionais.', fraseErrada: 'O edital faz referência à normas internas e à diretrizes operacionais.', erroExplicado: 'Com "a" no singular diante de substantivo feminino no plural ("normas", "diretrizes"), ocorre apenas preposição sem artigo — crase proibida.', distratores: ['O edital faz referência à normas internas e as diretrizes operacionais.', 'O edital faz referência a normas internas e à diretrizes operacionais.', 'O edital faz referência há normas internas e a diretrizes operacionais.'], dificuldade: 'Fácil' },
   { id: 'pt-crase-05', topicoId: 'crase', topicoNome: 'Emprego da Crase', regra: 'Crase com pronome demonstrativo "àquele(s)/àquela(s)"', fraseCorreta: 'O delegado reportou o fato àquele juiz e remeteu os autos àquela vara.', fraseErrada: 'O delegado reportou o fato aquele juiz e remeteu os autos aquela vara.', erroExplicado: 'Reportar a + aquele = àquele; remeter a + aquela = àquela. Crase independe do gênero da palavra seguinte nesse caso.', distratores: ['O delegado reportou o fato aquele juiz e remeteu os autos àquela vara.', 'O delegado reportou o fato àquele juiz e remeteu os autos aquela vara.', 'O delegado reportou o fato há aquele juiz e remeteu os autos aquela vara.'], dificuldade: 'Médio' },
-  { id: 'pt-crase-06', topicoId: 'crase', topicoNome: 'Emprego da Crase', regra: 'Facultativa antes de pronome possessivo feminino singular', fraseCorreta: 'O policial entregou a intimação à sua superiora (ou: a sua superiora).', fraseErrada: 'O policial entregou a intimação à suas superioras.', erroExplicado: 'Antes de possessivo feminino SINGULAR a crase é facultativa; com "a" singular antes de "suas" plural é PROIBIDA.', distratores: ['O policial entregou a intimação à suas superioras imediatamente.', 'O policial entregou a intimação há sua superiora.', 'O policial entregou à intimação à sua superiora.'], dificuldade: 'Médio' },
+  { id: 'pt-crase-06', topicoId: 'crase', topicoNome: 'Emprego da Crase', regra: 'Facultativa antes de pronome possessivo feminino singular', fraseCorreta: 'O policial entregou a intimação à sua superiora.', fraseErrada: 'O policial entregou a intimação à suas superioras.', erroExplicado: 'Antes de possessivo feminino singular a crase é facultativa (“a sua superiora” também estaria certo); com "a" singular antes de "suas" plural é PROIBIDA.', distratores: ['O policial entregou a intimação à suas superioras imediatamente.', 'O policial entregou a intimação há sua superiora.', 'O policial entregou à intimação à sua superiora.'], dificuldade: 'Médio' },
   { id: 'pt-crase-07', topicoId: 'crase', topicoNome: 'Emprego da Crase', regra: 'Palavra "casa" sem especificador rejeita crase; especificada exige', fraseCorreta: 'Após o plantão, retornou a casa, mas antes passou à casa dos pais.', fraseErrada: 'Após o plantão, retornou à casa, mas antes passou a casa dos pais.', erroExplicado: '"Casa" no sentido de lar próprio sem especificador não admite artigo ("a casa"); especificada ("dos pais") exige artigo ("à casa dos pais").', distratores: ['Após o plantão, retornou à casa, mas antes passou à casa dos pais.', 'Após o plantão, retornou a casa, mas antes passou a casa dos pais.', 'Após o plantão, retornou há casa, mas antes passou à casa dos pais.'], dificuldade: 'Médio' },
   { id: 'pt-crase-08', topicoId: 'crase', topicoNome: 'Emprego da Crase', regra: 'Palavra "distância" só leva crase se especificada', fraseCorreta: 'A equipe observou a abordagem a distância, posicionada à distância de 50 metros.', fraseErrada: 'A equipe observou a abordagem à distância, posicionada a distância de 50 metros.', erroExplicado: 'Sem determinação ("a distância"), não há crase segundo a gramática tradicional; determinada ("de 50 metros"), exige crase ("à distância de").', distratores: ['A equipe observou a abordagem à distância, posicionada à distância de 50 metros.', 'A equipe observou a abordagem a distância, posicionada a distância de 50 metros.', 'A equipe observou à abordagem a distância, posicionada à distância de 50 metros.'], dificuldade: 'Médio' },
   { id: 'pt-crase-09', topicoId: 'crase', topicoNome: 'Emprego da Crase', regra: 'Proibida entre palavras repetidas', fraseCorreta: 'O perito examinou os vestígios gota a gota e cara a cara com o suspeito.', fraseErrada: 'O perito examinou os vestígios gota à gota e cara à cara com o suspeito.', erroExplicado: 'Em expressões com palavras repetidas (dia a dia, frente a frente, gota a gota, cara a cara), não ocorre crase.', distratores: ['O perito examinou os vestígios gota à gota e cara a cara com o suspeito.', 'O perito examinou os vestígios gota a gota e cara à cara com o suspeito.', 'O perito examinou os vestígios gota há gota e cara a cara com o suspeito.'], dificuldade: 'Fácil' },
@@ -1309,12 +1311,12 @@ export const REGRAS_GRAMATICAIS_MATRIZ: ItemGramaticalMatriz[] = [
   { id: 'pt-reg-01', topicoId: 'concordancia-regencia', topicoNome: 'Regência Verbal (Assistir, Visar, Aspirar)', regra: 'Assistir (ver/presenciar) é VTI com preposição "a" e não aceita "lhe"', fraseCorreta: 'Os delegados assistiram ao interrogatório e visaram ao cumprimento da lei.', fraseErrada: 'Os delegados assistiram o interrogatório e visaram o cumprimento da lei.', erroExplicado: 'Na norma culta, "assistir" (ver) e "visar" (objetivar) são VTI regendo preposição "a".', distratores: ['O perito assistiu-lhe atentamente durante o exame do filme.', 'O candidato aspira o cargo de Agente da Polícia Federal.', 'O relatório implicou em nulidade absoluta do procedimento.'], dificuldade: 'Médio' },
   { id: 'pt-reg-02', topicoId: 'concordancia-regencia', topicoNome: 'Regência Verbal (Implicar e Acarretar)', regra: 'Implicar (acarretar) é VTD — não usa preposição "em"', fraseCorreta: 'A violação da cadeia de custódia implica sérios prejuízos probatórios.', fraseErrada: 'A violação da cadeia de custódia implica em sérios prejuízos probatórios.', erroExplicado: '"Implicar" no sentido de acarretar é transitivo direto (sem preposição "em").', distratores: ['A falta grave implica em perda integral de todos os dias remidos.', 'O excesso de velocidade acarreta em suspensão imediata sem processo.', 'A decisão implicou na revogação do mandado judicial.'], dificuldade: 'Fácil' },
   { id: 'pt-reg-03', topicoId: 'concordancia-regencia', topicoNome: 'Regência Verbal (Preferir)', regra: 'Preferir exige "a" e rejeita "do que" ou intensificadores como "mais/muito mais"', fraseCorreta: 'A equipe prefere o patrulhamento ostensivo preventivo ao atendimento reativo.', fraseErrada: 'A equipe prefere muito mais o patrulhamento preventivo do que o atendimento reativo.', erroExplicado: 'Quem prefere, prefere ALGO A OUTRO (sem "mais", "antes" ou "do que").', distratores: ['A equipe prefere mais o patrulhamento preventivo do que o reativo.', 'A equipe prefere o patrulhamento preventivo do que o reativo.', 'A equipe prefere antes o patrulhamento preventivo que o reativo.'], dificuldade: 'Fácil' },
-  { id: 'pt-reg-04', topicoId: 'concordancia-regencia', topicoNome: 'Regência Verbal (Obedecer, Desobedecer e Pagar)', regra: 'Obedecer/Desobedecer são VTI ("a"); Pagar coisa é VTD, pagar pessoa é VTI', fraseCorreta: 'O condutor obedeceu à sinalização e pagou a multa ao órgão municipal.', fraseErrada: 'O condutor obedeceu a sinalização sem crase e pagou o órgão municipal.', erroExplicado: '"Obedecer" rege preposição "a" ("à sinalização"); "pagar" pessoa/entidade rege preposição "a" ("ao órgão").', distratores: ['O condutor desobedeceu o agente de trânsito e lhe pagou a taxa.', 'O motorista não obedeceu os limites de velocidade da rodovia.', 'A prefeitura pagou os servidores sem atraso (como VTD).'], dificuldade: 'Médio' },
+  { id: 'pt-reg-04', topicoId: 'concordancia-regencia', topicoNome: 'Regência Verbal (Obedecer, Desobedecer e Pagar)', regra: 'Obedecer/Desobedecer são VTI ("a"); Pagar coisa é VTD, pagar pessoa é VTI', fraseCorreta: 'O condutor obedeceu à sinalização e pagou a multa ao órgão municipal.', fraseErrada: 'O condutor obedeceu a sinalização e pagou o órgão municipal.', erroExplicado: '"Obedecer" rege preposição "a" ("à sinalização"); "pagar" pessoa/entidade rege preposição "a" ("ao órgão").', distratores: ['O condutor desobedeceu o agente de trânsito e lhe pagou a taxa.', 'O motorista não obedeceu os limites de velocidade da rodovia.', 'A prefeitura pagou os servidores sem atraso.'], dificuldade: 'Médio' },
   { id: 'pt-reg-05', topicoId: 'concordancia-regencia', topicoNome: 'Regência Verbal (Esquecer/Lembrar e Chegar/Ir)', regra: 'Pronominal exige "de"; não pronominal rejeita "de". Chegar/Ir regem "a"', fraseCorreta: 'O réu lembrou-se do álibi quando chegou à delegacia de plantão.', fraseErrada: 'O réu lembrou do álibi quando chegou na delegacia de plantão.', erroExplicado: '"Lembrar-se de" (ou "lembrar o álibi"); "chegar" exige preposição "a" ("à delegacia"), nunca "em".', distratores: ['O réu se esqueceu o número do processo ao chegar na audiência.', 'O policial chegou na cena do crime e lembrou do protocolo.', 'O investigado esqueceu-se o documento quando foi no posto fiscal.'], dificuldade: 'Fácil' },
 
   // PONTUAÇÃO & REDAÇÃO OFICIAL MRPR (8)
   { id: 'pt-pont-01', topicoId: 'pontuacao-sintaxe', topicoNome: 'Pontuação — Proibição de Vírgula entre Sujeito e Verbo', regra: 'Nunca se separa sujeito de predicado nem verbo de complemento com uma única vírgula', fraseCorreta: 'Os agentes de trânsito da SETRAN fiscalizaram a avenida durante o feriado.', fraseErrada: 'Os agentes de trânsito da SETRAN, fiscalizaram a avenida durante o feriado.', erroExplicado: 'A vírgula isolada separa indevidamente o sujeito ("Os agentes de trânsito da SETRAN") do verbo ("fiscalizaram").', distratores: ['O delegado determinou, a instauração imediata do inquérito policial.', 'A equipe de perícia criminal, coletou os vestígios biológicos no local.', 'O juiz julgou procedente, o pedido de prisão preventiva formulado.'], dificuldade: 'Fácil' },
-  { id: 'pt-pont-02', topicoId: 'pontuacao-sintaxe', topicoNome: 'Pontuação — Orações Adjetivas Restritivas vs. Explicativas', regra: 'A inserção ou retirada de vírgulas em oração adjetiva altera o sentido (restringe vs. generaliza)', fraseCorreta: 'Os policiais que concluíram o curso receberam certificação (sentido restritivo: apenas os que concluíram).', fraseErrada: 'A inserção de vírgulas isolando "que concluíram o curso" manteria inalterado o sentido original do período.', erroExplicado: 'Sem vírgulas (restritiva) = apenas parte dos policiais; com vírgulas (explicativa) = todos os policiais concluíram o curso. Há alteração semântica.', distratores: ['Retirar as vírgulas de uma oração adjetiva explicativa acarreta erro gramatical obrigatório.', 'Orações subordinadas substantivas objetivas diretas devem ser sempre separadas por vírgula.', 'O adjunto adverbial de curta extensão no fim da frase exige vírgula obrigatória.'], dificuldade: 'Médio' },
-  { id: 'pt-mrpr-01', topicoId: 'redacao-oficial-mrpr', topicoNome: 'Redação Oficial (MRPR 3ª Edição — Padrão Ofício e Fechos)', regra: 'Padrão Ofício unificou ofício/memorando/aviso; fechos são apenas dois', fraseCorreta: 'Usa-se "Respeitosamente," para autoridades superiores e "Atenciosamente," para autoridades de mesma hierarquia ou inferior, com concordância na 3ª pessoa para Vossa Excelência.', fraseErrada: 'Em comunicações oficiais dirigidas a Vossa Excelência, os pronomes possessivos e verbos devem ser flexionados na 2ª pessoa do plural (vossa/vosso) e usa-se o fecho "Cordialmente".', erroExplicado: 'MRPR 3ª Ed.: pronomes de tratamento exigem concordância na 3ª pessoa ("Vossa Excelência determinou sua equipe"); fechos oficiais são SOMENTE "Respeitosamente," e "Atenciosamente,". ', distratores: ['O memorando e o aviso mantiveram formatações distintas e separadas do padrão ofício na 3ª edição do MRPR.', 'O vocativo para o Presidente da República é "Digníssimo Senhor Presidente".', 'Emprega-se "Sua Excelência" ao dirigir-se diretamente ao destinatário da comunicação oficial.'], dificuldade: 'Médio' },
-  { id: 'pt-mrpr-02', topicoId: 'redacao-oficial-mrpr', topicoNome: 'Redação Oficial (MRPR — Emprego de Vossa vs. Sua e Signatário)', regra: 'Vossa = com quem se fala; Sua = de quem se fala; negrito no nome do signatário', fraseCorreta: 'Emprega-se "Vossa Senhoria" ao dirigir-se diretamente ao destinatário e "Sua Senhoria" ao referir-se a ele em terceira pessoa, observando os atributos de clareza, precisão, objetividade, concisão, coesão, coerência, impessoalidade, formalidade e padronização.', fraseErrada: 'Na redação oficial, permite-se o uso de impressões pessoais subjetivas para aproximar o servidor do cidadão e o emprego de "Ilustríssimo" antes de Vossa Senhoria.', erroExplicado: 'MRPR 3ª Ed.: veda "Ilustríssimo" e "Digníssimo"; impessoalidade proíbe subjetividade e promoção pessoal (Art. 37, § 1º CF).', distratores: ['A abolição do padrão ofício na 3ª edição do MRPR restaurou a distinção entre aviso, ofício e memorando.', 'A concisão na redação oficial significa cortar informações essenciais mesmo que prejudique a clareza do texto.', 'A exposição de motivos é o expediente usado para comunicação entre chefes de delegacia estadual.'], dificuldade: 'Médio' },
+  { id: 'pt-pont-02', topicoId: 'pontuacao-sintaxe', topicoNome: 'Pontuação — Orações Adjetivas Restritivas vs. Explicativas', regra: 'A inserção ou retirada de vírgulas em oração adjetiva altera o sentido (restringe vs. generaliza)', fraseCorreta: 'Em “Os policiais que concluíram o curso receberam certificação”, a ausência de vírgulas indica que só parte dos policiais concluiu o curso.', fraseErrada: 'Em “Os policiais que concluíram o curso receberam certificação”, isolar a oração adjetiva entre vírgulas manteria o sentido original.', erroExplicado: 'Sem vírgulas (restritiva) = apenas parte dos policiais; com vírgulas (explicativa) = todos os policiais concluíram o curso. Há alteração semântica.', distratores: ['Retirar as vírgulas de uma oração adjetiva explicativa acarreta erro gramatical obrigatório.', 'Orações subordinadas substantivas objetivas diretas devem ser sempre separadas por vírgula.', 'O adjunto adverbial de curta extensão no fim da frase exige vírgula obrigatória.'], dificuldade: 'Médio', afirmacoes: true },
+  { id: 'pt-mrpr-01', topicoId: 'redacao-oficial-mrpr', topicoNome: 'Redação Oficial (MRPR 3ª Edição — Padrão Ofício e Fechos)', regra: 'Padrão Ofício unificou ofício/memorando/aviso; fechos são apenas dois', fraseCorreta: 'Na 3ª edição do Manual, o fecho é “Respeitosamente” para autoridades superiores à do remetente e “Atenciosamente” nos demais casos.', fraseErrada: 'Em ofício dirigido a Vossa Excelência, o verbo e os possessivos vão para a 2ª pessoa do plural, e o fecho é “Cordialmente”.', erroExplicado: 'MRPR 3ª Ed.: pronomes de tratamento exigem concordância na 3ª pessoa ("Vossa Excelência determinou sua equipe"); fechos oficiais são SOMENTE "Respeitosamente," e "Atenciosamente,". ', distratores: ['O memorando e o aviso mantiveram formatações distintas e separadas do padrão ofício na 3ª edição do MRPR.', 'O vocativo para o Presidente da República é "Digníssimo Senhor Presidente".', 'Emprega-se "Sua Excelência" ao dirigir-se diretamente ao destinatário da comunicação oficial.'], dificuldade: 'Médio', afirmacoes: true },
+  { id: 'pt-mrpr-02', topicoId: 'redacao-oficial-mrpr', topicoNome: 'Redação Oficial (MRPR — Emprego de Vossa vs. Sua e Signatário)', regra: 'Vossa = com quem se fala; Sua = de quem se fala; negrito no nome do signatário', fraseCorreta: 'Usa-se “Vossa Senhoria” para falar com o destinatário e “Sua Senhoria” para falar dele a outra pessoa.', fraseErrada: 'A redação oficial admite impressões pessoais para aproximar o servidor do cidadão e o uso de “Ilustríssimo” antes de Vossa Senhoria.', erroExplicado: 'MRPR 3ª Ed.: veda "Ilustríssimo" e "Digníssimo"; impessoalidade proíbe subjetividade e promoção pessoal (Art. 37, § 1º CF).', distratores: ['A abolição do padrão ofício na 3ª edição do MRPR restaurou a distinção entre aviso, ofício e memorando.', 'A concisão na redação oficial significa cortar informações essenciais mesmo que prejudique a clareza do texto.', 'A exposição de motivos é o expediente usado para comunicação entre chefes de delegacia estadual.'], dificuldade: 'Médio', afirmacoes: true },
 ];

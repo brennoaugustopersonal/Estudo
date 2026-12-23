@@ -1,17 +1,22 @@
 import { Questao } from '../types';
-import { FATOS_NORMATIVOS, REGRAS_GRAMATICAIS_MATRIZ } from '../data/matrizesConhecimento';
+import { FATOS_NORMATIVOS, REGRAS_GRAMATICAIS_MATRIZ, type ItemGramaticalMatriz } from '../data/matrizesConhecimento';
 import { criarCE, criarMC, TODAS_CARREIRAS } from './questionEngineHelpers';
+
+function itemDeLingua(g: ItemGramaticalMatriz, frase: string): string {
+  return g.afirmacoes
+    ? `Julgue o item a seguir. ${frase}`
+    : `Julgue se está de acordo com a norma-padrão o período a seguir. “${frase}”`;
+}
 
 export function gerarQuestoesNormativasEPortugues(): Questao[] {
   const out: Questao[] = [];
   let seq = 100;
   const bancasMC = ['FGV', 'FCC', 'FSADU - Fundação Sousândrade', 'VUNESP', 'IBFC'];
 
-  // 1A. Fatos Normativos × 4 distinct question formats
+  // 1A. Fatos normativos: um item certo, um errado e uma múltipla escolha
   for (let i = 0; i < FATOS_NORMATIVOS.length; i++) {
     const f = FATOS_NORMATIVOS[i];
     const b1 = bancasMC[i % bancasMC.length];
-    const b2 = bancasMC[(i + 2) % bancasMC.length];
 
     out.push(
       criarCE({
@@ -24,14 +29,14 @@ export function gerarQuestoesNormativasEPortugues(): Questao[] {
         disciplinaId: f.disciplinaId,
         topicoId: f.topicoId,
         topicoNome: f.topicoNome,
-        enunciado: `Julgue o item a seguir à luz de ${f.leiRef}: ${f.contexto}, ${f.afirmacaoCorreta}.`,
+        enunciado: `Julgue o item a seguir. ${f.contexto}, ${f.afirmacaoCorreta}.`,
         gabarito: 'C',
-        explicacao: `CERTO. A proposição reproduz com exatidão a norma vigente (${f.leiRef}): ${f.conceito}`,
-        justC: `CORRETA. Conforme ${f.leiRef}, ${f.afirmacaoCorreta}.`,
-        justE: `INCORRETA. O item está integralmente de acordo com ${f.leiRef}.`,
+        explicacao: `CERTO. Fundamento: ${f.leiRef}. ${f.conceito}`,
+        justC: `CORRETA. ${f.conceito}`,
+        justE: `INCORRETA. O item está de acordo com ${f.leiRef}.`,
         conceitoChave: f.conceito,
         armadilha: f.armadilha,
-        estrategia: `Verifique cada núcleo da norma (${f.leiRef}): ${f.conceito}`,
+        estrategia: `Confira o item com a síntese da norma: ${f.conceito}`,
         dificuldade: f.dificuldade,
         fonteUrl: f.fonteUrl,
         fonteNome: `Matriz Normativa Vigente — ${f.leiRef}`,
@@ -49,14 +54,14 @@ export function gerarQuestoesNormativasEPortugues(): Questao[] {
         disciplinaId: f.disciplinaId,
         topicoId: f.topicoId,
         topicoNome: f.topicoNome,
-        enunciado: `Julgue o item subsequente com base em ${f.leiRef}: ${f.contexto}, ${f.afirmacaoErrada}.`,
+        enunciado: `Julgue o item a seguir. ${f.contexto}, ${f.afirmacaoErrada}.`,
         gabarito: 'E',
         explicacao: `ERRADO. ${f.motivoErro} Regra correta: ${f.conceito}`,
         justC: `INCORRETA. ${f.motivoErro}`,
         justE: `CORRETA. ${f.motivoErro}`,
         conceitoChave: f.conceito,
         armadilha: f.armadilha,
-        estrategia: `Identifique a inversão legal da banca: ${f.armadilha}`,
+        estrategia: `Procure a troca mais comum neste tema: ${f.armadilha}`,
         dificuldade: f.dificuldade,
         fonteUrl: f.fonteUrl,
         fonteNome: `Matriz Normativa Vigente — ${f.leiRef}`,
@@ -75,49 +80,19 @@ export function gerarQuestoesNormativasEPortugues(): Questao[] {
         disciplinaId: f.disciplinaId,
         topicoId: f.topicoId,
         topicoNome: f.topicoNome,
-        enunciado: `${f.contexto} (${f.leiRef}), assinale a alternativa CORRETA:`,
+        enunciado: `${f.contexto}, assinale a alternativa correta.`,
         corretaTexto: `${f.afirmacaoCorreta.charAt(0).toUpperCase()}${f.afirmacaoCorreta.slice(1)}.`,
-        corretaJust: `Reflete fielmente o disposto em ${f.leiRef}.`,
+        corretaJust: `É o que dispõe ${f.leiRef}.`,
         distratores: [
           { texto: `${f.afirmacaoErrada.charAt(0).toUpperCase()}${f.afirmacaoErrada.slice(1)}.`, just: f.motivoErro },
-          { texto: `${f.distratores[0].charAt(0).toUpperCase()}${f.distratores[0].slice(1)}.`, just: `Contradiz ${f.leiRef}. ${f.conceito}` },
-          { texto: `${f.distratores[1].charAt(0).toUpperCase()}${f.distratores[1].slice(1)}.`, just: `Incompatível com a norma vigente (${f.leiRef}).` },
-          { texto: `${f.distratores[2].charAt(0).toUpperCase()}${f.distratores[2].slice(1)}.`, just: `Pegadinha clássica contrária a ${f.leiRef}.` },
+          { texto: `${f.distratores[0].charAt(0).toUpperCase()}${f.distratores[0].slice(1)}.`, just: `Contraria ${f.leiRef}. ${f.conceito}` },
+          { texto: `${f.distratores[1].charAt(0).toUpperCase()}${f.distratores[1].slice(1)}.`, just: `Não corresponde à norma vigente. ${f.conceito}` },
+          { texto: `${f.distratores[2].charAt(0).toUpperCase()}${f.distratores[2].slice(1)}.`, just: `Contraria ${f.leiRef}. ${f.armadilha}` },
         ],
-        explicacao: `Fundamentação (${f.leiRef}): ${f.afirmacaoCorreta}. Síntese: ${f.conceito}`,
+        explicacao: `Fundamento: ${f.leiRef}. ${f.conceito} Evite a pegadinha: ${f.armadilha}`,
         conceitoChave: f.conceito,
         armadilha: f.armadilha,
-        estrategia: `Elimine alternativas com trocas de prazo/competência e confirme: ${f.conceito}`,
-        dificuldade: f.dificuldade,
-        fonteUrl: f.fonteUrl,
-        fonteNome: `Matriz Normativa Vigente — ${f.leiRef}`,
-      })
-    );
-
-    out.push(
-      criarMC({
-        id: `eng-norm-mc-inc-${f.id}`,
-        concursoAlvo: f.concursos,
-        banca: b2,
-        concursoOrigem: `Caderno Revisão de Pegadinhas (${f.leiRef}) — ${b2}`,
-        cargoOrigem: 'Carreiras Policiais e de Trânsito',
-        ano: 2026,
-        numeroOriginal: ++seq,
-        disciplinaId: f.disciplinaId,
-        topicoId: f.topicoId,
-        topicoNome: f.topicoNome,
-        enunciado: `Com base na disciplina normativa de ${f.leiRef} (${f.topicoNome}), assinale a única afirmativa que apresenta o ERRO doutrinário/legal clássico explorado pelas bancas:`,
-        corretaTexto: `${f.afirmacaoErrada.charAt(0).toUpperCase()}${f.afirmacaoErrada.slice(1)}.`,
-        corretaJust: `Esta é exatamente a assertiva incorreta procurada. ${f.motivoErro}`,
-        distratores: [
-          { texto: `${f.afirmacaoCorreta.charAt(0).toUpperCase()}${f.afirmacaoCorreta.slice(1)}.`, just: `Esta afirmativa está CORRETA perante ${f.leiRef}.` },
-          { texto: `O núcleo essencial da regra em ${f.leiRef} pode ser sintetizado como: ${f.conceito}`, just: 'Síntese normativa verdadeira e fiel à lei.' },
-          { texto: `A correta aplicação de ${f.leiRef} exige atenção para não incidir na armadilha: ${f.armadilha}`, just: 'Orientação técnica verdadeira.' },
-        ],
-        explicacao: `A questão pede a afirmativa ERRADA segundo ${f.leiRef}. ${f.motivoErro}`,
-        conceitoChave: f.conceito,
-        armadilha: f.armadilha,
-        estrategia: 'Atenção ao comando negativo: busque a violação expressa à lei.',
+        estrategia: `Elimine as alternativas com troca de prazo ou de competência e confirme: ${f.conceito}`,
         dificuldade: f.dificuldade,
         fonteUrl: f.fonteUrl,
         fonteNome: `Matriz Normativa Vigente — ${f.leiRef}`,
@@ -125,16 +100,10 @@ export function gerarQuestoesNormativasEPortugues(): Questao[] {
     );
   }
 
-  // 1B. Língua Portuguesa & MRPR (27 matrizes × 4 formatos)
-  const contextos = [
-    { pre: 'Em relatório oficial da delegacia,', suf: 'no turno diurno' },
-    { pre: 'No boletim administrativo da corporação,', suf: 'conforme o protocolo' },
-    { pre: 'Durante revisão de expediente técnico,', suf: 'segundo a norma-padrão' },
-  ];
+  // 1B. Língua Portuguesa e redação oficial
   for (let i = 0; i < REGRAS_GRAMATICAIS_MATRIZ.length; i++) {
     const g = REGRAS_GRAMATICAIS_MATRIZ[i];
     const b1 = bancasMC[i % bancasMC.length];
-    const b2 = bancasMC[(i + 1) % bancasMC.length];
 
     out.push(
       criarMC({
@@ -148,9 +117,11 @@ export function gerarQuestoesNormativasEPortugues(): Questao[] {
         disciplinaId: 'portugues',
         topicoId: g.topicoId,
         topicoNome: g.topicoNome,
-        enunciado: `Considerando a norma-padrão da Língua Portuguesa quanto a "${g.topicoNome}", assinale a alternativa GRAMATICALMENTE CORRETA:`,
+        enunciado: g.afirmacoes
+          ? `Sobre o tema “${g.topicoNome}”, assinale a alternativa correta.`
+          : `Assinale a alternativa em que o período está de acordo com a norma-padrão (${g.topicoNome}).`,
         corretaTexto: g.fraseCorreta,
-        corretaJust: `Atende integralmente à regra: ${g.regra}.`,
+        corretaJust: `Segue a regra: ${g.regra}.`,
         distratores: [
           { texto: g.fraseErrada, just: g.erroExplicado },
           { texto: g.distratores[0], just: `Desvio gramatical relativo a ${g.topicoNome}.` },
@@ -160,7 +131,7 @@ export function gerarQuestoesNormativasEPortugues(): Questao[] {
         explicacao: `Regra aplicada: ${g.regra}. Erro nas demais: ${g.erroExplicado}`,
         conceitoChave: g.regra,
         armadilha: g.erroExplicado,
-        estrategia: `Aplique o teste da regra: ${g.regra}.`,
+        estrategia: `Teste cada frase pela regra: ${g.regra}.`,
         dificuldade: g.dificuldade,
         fonteUrl: 'https://www.gov.br/planalto/pt-br/assuntos/legislacao/manual-de-redacao-da-presidencia-da-republica',
         fonteNome: 'Gramática Normativa & MRPR 3ª Edição',
@@ -178,9 +149,9 @@ export function gerarQuestoesNormativasEPortugues(): Questao[] {
         disciplinaId: 'portugues',
         topicoId: g.topicoId,
         topicoNome: g.topicoNome,
-        enunciado: `Julgue o item quanto à correção gramatical (${g.topicoNome}): O período "${g.fraseCorreta}" está plenamente adequado à norma-padrão da Língua Portuguesa.`,
+        enunciado: itemDeLingua(g, g.fraseCorreta),
         gabarito: 'C',
-        explicacao: `CERTO. O período observa rigorosamente a regra: ${g.regra}.`,
+        explicacao: `CERTO. ${g.regra}. ${g.erroExplicado}`,
         justC: `CORRETA. ${g.regra}.`,
         justE: 'INCORRETA. Não há qualquer desvio de norma culta no período apresentado.',
         conceitoChave: g.regra,
@@ -203,45 +174,14 @@ export function gerarQuestoesNormativasEPortugues(): Questao[] {
         disciplinaId: 'portugues',
         topicoId: g.topicoId,
         topicoNome: g.topicoNome,
-        enunciado: `Julgue a adequação à norma culta (${g.topicoNome}): O enunciado "${g.fraseErrada}" respeita integralmente as regras gramaticais vigentes.`,
+        enunciado: itemDeLingua(g, g.fraseErrada),
         gabarito: 'E',
-        explicacao: `ERRADO. ${g.erroExplicado} Forma correta: "${g.fraseCorreta}"`,
+        explicacao: `ERRADO. ${g.erroExplicado} ${g.afirmacoes ? 'O certo é' : 'Forma correta'}: ${g.fraseCorreta}`,
         justC: `INCORRETA. ${g.erroExplicado}`,
         justE: `CORRETA. ${g.erroExplicado}`,
         conceitoChave: g.regra,
         armadilha: g.erroExplicado,
         estrategia: `Localize a falha normativa: ${g.erroExplicado}`,
-        dificuldade: g.dificuldade,
-        fonteUrl: 'https://www.gov.br/planalto/pt-br/assuntos/legislacao/manual-de-redacao-da-presidencia-da-republica',
-        fonteNome: 'Gramática Normativa & MRPR 3ª Edição',
-      })
-    );
-
-    const ctx = contextos[i % contextos.length];
-    out.push(
-      criarMC({
-        id: `eng-pt-mc-regra-${g.id}`,
-        concursoAlvo: TODAS_CARREIRAS,
-        banca: b2,
-        concursoOrigem: `Português Aplicado — Padrão ${b2}`,
-        cargoOrigem: 'Carreiras Policiais e de Trânsito',
-        ano: 2026,
-        numeroOriginal: ++seq,
-        disciplinaId: 'portugues',
-        topicoId: g.topicoId,
-        topicoNome: g.topicoNome,
-        enunciado: `${ctx.pre} avaliou-se a construção "${g.fraseErrada}". Assinale a opção que apresenta a correção adequada ${ctx.suf}:`,
-        corretaTexto: g.fraseCorreta,
-        corretaJust: `Corrige adequadamente o desvio: ${g.erroExplicado}`,
-        distratores: [
-          { texto: g.distratores[0], just: `Mantém erro de ${g.topicoNome}.` },
-          { texto: g.distratores[1], just: `Não atende à regra: ${g.regra}.` },
-          { texto: g.distratores[2], just: 'Introduz desvio gramatical incompatível com a norma-padrão.' },
-        ],
-        explicacao: `Forma corrigida: "${g.fraseCorreta}". Justificativa: ${g.erroExplicado}`,
-        conceitoChave: g.regra,
-        armadilha: g.erroExplicado,
-        estrategia: `Compare a reescrita com a regra: ${g.regra}.`,
         dificuldade: g.dificuldade,
         fonteUrl: 'https://www.gov.br/planalto/pt-br/assuntos/legislacao/manual-de-redacao-da-presidencia-da-republica',
         fonteNome: 'Gramática Normativa & MRPR 3ª Edição',
