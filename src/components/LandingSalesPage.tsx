@@ -286,7 +286,7 @@ export const LandingSalesPage: React.FC<LandingSalesPageProps> = ({
                 {
                   icon: Timer,
                   titulo: 'Provas oficiais',
-                  desc: `${numero(ACERVO.questoesOficiais)} questões de ${ACERVO.provasOficiais} provas da Cebraspe e da FGV, com gabarito definitivo. Refaça a prova inteira ou filtre por assunto.`,
+                  desc: `${numero(ACERVO.questoesOficiais)} questões de ${ACERVO.provasOficiais} provas da Cebraspe e da FGV, com o gabarito da banca. Refaça a prova inteira ou filtre por assunto.`,
                 },
                 {
                   icon: TrendingUp,

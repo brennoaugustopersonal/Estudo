@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import fs from 'node:fs';
 import test from 'node:test';
 import { CONCURSOS_DATA } from '../data/concursos';
 import { CASOS_DISCURSIVOS } from '../data/discursivas';
@@ -29,4 +30,11 @@ test('os números da página de vendas batem com o acervo', () => {
 
 test('a vitrine da página de vendas está em dia com o catálogo (npm run gerar:vitrine)', () => {
   assert.deepEqual(VITRINE, montarVitrine(CONCURSOS_DATA));
+});
+
+test('os textos do Google e do app instalado não têm número do acervo escrito à mão', () => {
+  for (const arquivo of ['index.html', 'vite.config.ts']) {
+    const texto = fs.readFileSync(arquivo, 'utf8');
+    assert.equal(texto.match(/\d[\d.]*\s+(carreiras|questões|aulas|leis|flashcards)/)?.[0], undefined, arquivo);
+  }
 });

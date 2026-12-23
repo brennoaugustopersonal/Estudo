@@ -11,16 +11,16 @@ Tudo aqui foi conferido na base do app em 22/12/2026. Se algum número mudar, at
 
 | Fato | Como falar |
 |---|---|
-| 151 carreiras no catálogo | "151 carreiras no catálogo" |
-| 6.424 questões de 85 provas oficiais da Cebraspe e da FGV, com gabarito definitivo | "mais de 6 mil questões de provas oficiais da Cebraspe e da FGV" |
-| 4.719 questões de treino, escritas ou adaptadas para o app e identificadas como treino | "e mais de 4 mil de treino" |
+| 231 carreiras no catálogo | "231 carreiras no catálogo" |
+| 6.609 questões de 88 provas oficiais da Cebraspe e da FGV, com o gabarito da banca (o das provas de 2026 ainda é preliminar) | "mais de 6 mil questões de provas oficiais da Cebraspe e da FGV" |
+| 9.466 questões de treino, escritas ou adaptadas para o app e identificadas como treino | "e mais de 9 mil de treino" |
 | Dá para refazer uma prova oficial inteira, na ordem do caderno | "refaça a prova inteira" |
-| 261 aulas em 46 módulos (quadro comparativo, macetes, pegadinhas, questões no fim) | "261 aulas, com quadro comparativo e macete" |
-| 61 temas de discursiva com padrão de resposta | "61 temas de discursiva" |
-| 1.583 flashcards com revisão espaçada | "mais de 1.500 flashcards" |
+| 680 aulas em 87 módulos (quadro comparativo, macetes, pegadinhas, questões no fim) | "680 aulas, com quadro comparativo e macete" |
+| 119 temas de discursiva com padrão de resposta | "119 temas de discursiva" |
+| 4.142 flashcards com revisão espaçada | "mais de 4 mil flashcards" |
 | Simulado com cronômetro, cartão-resposta e conferência antes de entregar | descrever o que aparece na tela |
 | Painel com acerto, tempo por questão, evolução e resumo semanal | descrever o painel, sem prometer resultado |
-| Edital verticalizado, 49 leis para ler com grifo, caderno de erros, cronograma | mostrar na tela |
+| Edital verticalizado, 119 leis para ler com grifo, caderno de erros, cronograma | mostrar na tela |
 | Teste grátis de 7 dias, sem cartão e sem cobrança automática no fim do teste | igual ao texto da página inicial |
 | Preços: Mensal R$ 39,90 · Trimestral R$ 89,70 (R$ 29,90/mês) · Anual R$ 238,80 (R$ 19,90/mês) | usar exatamente esses valores |
 | Pagamento por Pix ou cartão | "Pix ou cartão" |
@@ -126,9 +126,9 @@ Imagens em `marketing/video/out/imagens/`: carrossel de 5 telas (1080×1350), po
 
 > Seu estudo para concurso, do edital à revisão. 📚
 >
-> No MetaConcursos você escolhe a sua carreira (são 151 no catálogo) e estuda tudo no mesmo lugar:
-> ✅ 6.424 questões de provas oficiais da Cebraspe e da FGV, e mais 4.719 de treino
-> ✅ 261 aulas com quadro comparativo, macete e pegadinha
+> No MetaConcursos você escolhe a sua carreira (são 231 no catálogo) e estuda tudo no mesmo lugar:
+> ✅ 6.609 questões de provas oficiais da Cebraspe e da FGV, e mais 9.466 de treino
+> ✅ 680 aulas com quadro comparativo, macete e pegadinha
 > ✅ Simulado com cronômetro, cartão-resposta e conferência antes de entregar
 > ✅ Painel com seu acerto e tempo por questão
 >
@@ -149,7 +149,7 @@ Imagens em `marketing/video/out/imagens/`: carrossel de 5 telas (1080×1350), po
 Texto principal:
 
 1. "Edital publicado e você não sabe por onde começar? No MetaConcursos você escolhe a carreira e estuda por questões de prova, teoria e simulados no mesmo lugar. 7 dias grátis, sem cartão."
-2. "6.424 questões de 85 provas oficiais da Cebraspe e da FGV. Refaça a prova inteira ou filtre por assunto. Teste 7 dias grátis."
+2. "6.609 questões de 88 provas oficiais da Cebraspe e da FGV. Refaça a prova inteira ou filtre por assunto. Teste 7 dias grátis."
 3. "Simulado com cronômetro, cartão-resposta e conferência antes de entregar. Treine como no dia da prova. 7 dias grátis, sem cartão."
 
 Títulos: "Teste 7 dias grátis" · "Do edital à revisão" · "Anual: R$ 238,80 (R$ 19,90/mês)"
