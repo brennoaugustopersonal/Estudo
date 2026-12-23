@@ -213,12 +213,17 @@ export const LeiSecaView: React.FC = () => {
       <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-3">
         <div>
           <h1 className="text-2xl font-bold tracking-tight text-slate-900">Lei Seca</h1>
+          {doEdital.length === 0 && (
+            <p role="status" className="text-sm text-slate-900 mt-1">
+              O edital de {concursoAtivo.sigla} não cobra leis. As abaixo são de outras carreiras.
+            </p>
+          )}
           <p className="text-sm text-slate-600 mt-1">
-            Texto integral da legislação da Câmara, com o que mudou em 2025 e 2026 marcado no próprio artigo.
+            Texto integral das leis, tirado da fonte oficial, com o que mudou em 2025 e 2026 marcado no próprio artigo.
           </p>
         </div>
         <div className="lg:w-96">
-          <BuscaNoEdital leis={doEdital} onAbrir={abrir} />
+          {doEdital.length > 0 && <BuscaNoEdital leis={doEdital} onAbrir={abrir} />}
         </div>
       </div>
 
@@ -271,7 +276,7 @@ export const LeiSecaView: React.FC = () => {
                                 <span className={`block text-xs mt-0.5 ${ativa ? 'text-white' : 'text-slate-600'}`}>
                                   {l.norma}
                                   {lidos ? ` · ${lidos} lidos` : ''}
-                                  {l.integral?.mudancas ? ` · ${l.integral.mudancas} mudaram` : ''}
+                                  {l.integral?.mudancas ? ` · ${l.integral.mudancas} ${l.integral.mudancas === 1 ? 'mudou' : 'mudaram'}` : ''}
                                 </span>
                               </button>
                             </li>

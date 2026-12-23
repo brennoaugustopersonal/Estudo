@@ -334,7 +334,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
 
           <div className="pt-2 flex items-center justify-center gap-1.5 text-[11px] text-slate-500 dark:text-[#848494]">
             <Info className="w-4 h-4 shrink-0" />
-            <span>A nuvem sincroniza um resumo. O histórico completo fica neste navegador.</span>
+            <span>Respostas, caderno de erros e flashcards acompanham sua conta em qualquer aparelho.</span>
           </div>
         </div>
       </div>

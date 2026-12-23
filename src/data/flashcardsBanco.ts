@@ -1,7 +1,6 @@
 import { TEORIA_COMPLETA_DATA } from './teoriaCompleta';
-import { refDoComentado } from '../utils/leiSecaAcervo';
+import { DIPLOMAS_COMENTADOS, refDoComentado } from '../utils/leiSecaAcervo';
 import type { RefLei } from './leis/leisPorAula';
-import { DIPLOMAS_LEI_SECA } from './leiSecaData';
 import { enriquecerTopicoTeoria } from '../utils/teoriaEnrichment';
 
 export type CategoriaFlashcard = 'QUESTAO' | 'PEGADINHA' | 'MNEMONICO' | 'LEI_SECA';
@@ -132,7 +131,7 @@ function construirBancoFlashcards(): FlashcardEstudo[] {
     }
   }
 
-  for (const diploma of DIPLOMAS_LEI_SECA) {
+  for (const diploma of DIPLOMAS_COMENTADOS) {
     for (const art of diploma.artigos) {
       art.grifos.slice(0, 2).forEach((grifo, i) => {
         const conteudo = cartaoDeLei(art.texto, grifo.trecho, grifo.nota);

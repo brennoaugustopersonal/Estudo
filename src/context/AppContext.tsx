@@ -74,6 +74,9 @@ import {
   type ProgressoCompacto,
   type ResumoSimuladoCompacto,
 } from '../utils/cloudProgress';
+import {
+  juntarNotas, separarNotas, unirHistoricoXP, unirMedalhas, unirNotas, unirRevisoes, unirTentativas, type Estudo,
+} from '../utils/nuvemEstudo';
 import type { EventoPromocaoNivel, EventoXPToast } from '../components/GamificationEffects';
 
 export interface SimuladoPreset {
@@ -136,6 +139,8 @@ type ResultadoSimuladoContexto = DadosSimuladoContexto & {
   acertos?: number;
 };
 
+const NOTAS_VAZIAS = separarNotas({});
+
 const PROGRESSO_LEI_SECA_PADRAO: ProgressoLeiSeca = {
   artigosLidos: [],
   artigosFavoritos: [],
@@ -161,6 +166,10 @@ const METADADOS_BACKUP_PADRAO: MetadadosBackup = {
 interface AppContextType {
   uid: string;
   hidratarProgresso: (remoto: ProgressoCompacto) => void;
+  /** Junta ao histórico deste aparelho o que veio da nuvem. */
+  receberEstudo: (remoto: Omit<Estudo, 'flashcards'>) => void;
+  /** Hora da última edição de cada anotação, inclusive das apagadas. */
+  anotacoesEm: Record<string, string>;
   geracao: string;
   substituirResumo: boolean;
   geracaoBase: string;
@@ -402,7 +411,8 @@ export const AppProvider: React.FC<{ children: React.ReactNode; uid: string }> =
   const [topicosEstudados, setTopicosEstudados] = useState<Record<string, 'LIDO' | 'PRATICADO' | 'REVISADO' | 'DOMINADO'>>({
   });
   const [questoesFavoritas, setQuestoesFavoritas] = useState<string[]>([]);
-  const [anotacoesQuestoes, setAnotacoesQuestoes] = useState<Record<string, string>>({});
+  const [notas, setNotas] = useState(NOTAS_VAZIAS);
+  const { textos: anotacoesQuestoes, em: anotacoesEm } = notas;
 
   // Gamificação State
   const [xpTotal, setXpTotal] = useState<number>(80); // XP inicial de boas-vindas
@@ -533,6 +543,8 @@ export const AppProvider: React.FC<{ children: React.ReactNode; uid: string }> =
         }
       }
       limparHistorico(true);
+      // As anotações voltam da nuvem; se ficassem, o reinício feito em outro aparelho seria desfeito.
+      setNotas(NOTAS_VAZIAS);
       setVersao({ geracao: remoto.geracao, geracaoBase: remoto.geracao, substituirResumo: false });
       xpAtualRef.current = remoto.xpTotal;
       setXpTotal(remoto.xpTotal);
@@ -592,6 +604,21 @@ export const AppProvider: React.FC<{ children: React.ReactNode; uid: string }> =
     }
   }, [concursoInicial, concursoRecuperado, versao]);
 
+  const receberEstudo = React.useCallback((remoto: Omit<Estudo, 'flashcards'>) => {
+    setTentativas((atual) => unirTentativas(atual, remoto.tentativas));
+    setItensRevisao((atual) => {
+      const unidos = unirRevisoes(atual, remoto.itensRevisao);
+      return unidos === atual ? atual : vinculos.revisoes(unidos);
+    });
+    setNotas((atual) => {
+      const antes = juntarNotas(atual.textos, atual.em);
+      const unidas = unirNotas(antes, remoto.notas);
+      return unidas === antes ? atual : separarNotas(unidas);
+    });
+    setHistoricoXP((atual) => unirHistoricoXP(atual, remoto.historicoXP));
+    setMedalhas((atual) => unirMedalhas(atual, remoto.medalhas));
+  }, []);
+
   // Carregar dados salvos do localStorage
   useEffect(() => {
     try {
@@ -625,7 +652,11 @@ export const AppProvider: React.FC<{ children: React.ReactNode; uid: string }> =
         }
         if (Array.isArray(dados.questoesFavoritas)) setQuestoesFavoritas(vinculos.favoritas(sanitizarListaIdsImportada(dados.questoesFavoritas)));
         if (dados.anotacoesQuestoes && typeof dados.anotacoesQuestoes === 'object') {
-          setAnotacoesQuestoes(sanitizarMapaSeguro(dados.anotacoesQuestoes, (v): v is string => typeof v === 'string'));
+          const texto = (v: unknown): v is string => typeof v === 'string';
+          setNotas({
+            textos: sanitizarMapaSeguro(dados.anotacoesQuestoes, texto),
+            em: sanitizarMapaSeguro(dados.anotacoesEm, texto),
+          });
         }
         if (typeof dados.xpTotal === 'number' && Number.isFinite(dados.xpTotal) && dados.xpTotal >= 0) {
           const xpValido = Math.round(dados.xpTotal);
@@ -732,6 +763,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode; uid: string }> =
           topicosEstudados,
           questoesFavoritas,
           anotacoesQuestoes,
+          anotacoesEm,
           xpTotal,
           medalhas,
           licoesConcluidas,
@@ -766,7 +798,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode; uid: string }> =
     itensRevisao,
     topicosEstudados,
     questoesFavoritas,
-    anotacoesQuestoes,
+    notas,
     xpTotal,
     medalhas,
     licoesConcluidas,
@@ -812,7 +844,10 @@ export const AppProvider: React.FC<{ children: React.ReactNode; uid: string }> =
     setTentativas(semRepetidas.tentativas);
     setItensRevisao(semRepetidas.revisoes);
     setQuestoesFavoritas(semRepetidas.favoritas);
-    setAnotacoesQuestoes(semRepetidas.anotacoes);
+    setNotas((atual) => {
+      const textos = semRepetidas.anotacoes(atual.textos);
+      return textos === atual.textos ? atual : { ...atual, textos };
+    });
   }, [hidratado, semRepetidas, tentativas, itensRevisao, questoesFavoritas, anotacoesQuestoes]);
 
   const adicionarQuestoesRecortadas = (novas: Questao[]) => {
@@ -1016,16 +1051,12 @@ export const AppProvider: React.FC<{ children: React.ReactNode; uid: string }> =
   };
 
   const salvarAnotacaoQuestao = (questaoId: string, anotacao: string) => {
-    setAnotacoesQuestoes((prev) => {
-      if (anotacao === '') {
-        const copia = { ...prev };
-        delete copia[questaoId];
-        return copia;
-      }
-      return {
-        ...prev,
-        [questaoId]: anotacao,
-      };
+    const agora = new Date().toISOString();
+    setNotas((prev) => {
+      const textos = { ...prev.textos, [questaoId]: anotacao };
+      if (anotacao === '') delete textos[questaoId];
+      // A hora fica mesmo sem texto: é ela que apaga a anotação nos outros aparelhos.
+      return { textos, em: { ...prev.em, [questaoId]: agora } };
     });
   };
 
@@ -1226,6 +1257,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode; uid: string }> =
         historicoAcertos: itemExistente
           ? [...itemExistente.historicoAcertos, tentativa.acertou]
           : [tentativa.acertou],
+        atualizadoEm: agoraIso,
       });
     });
     const itensRevisaoAtualizados = Array.from(mapaRevisao.values());
@@ -1352,12 +1384,13 @@ export const AppProvider: React.FC<{ children: React.ReactNode; uid: string }> =
     const tentativaAtual = tentativas.find((t) => t.questaoId === questaoId);
     if (!tentativaAtual) return;
 
+    const atualizadoEm = new Date().toISOString();
     const tentativaReclassificada = { ...tentativaAtual, tipoErro };
     setTentativas((prev) => {
       const index = prev.findIndex((t) => t.questaoId === questaoId);
       if (index < 0) return prev;
       const atualizado = [...prev];
-      atualizado[index] = { ...atualizado[index], tipoErro };
+      atualizado[index] = { ...atualizado[index], tipoErro, atualizadoEm };
       return atualizado;
     });
 
@@ -1366,7 +1399,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode; uid: string }> =
         if (item.questaoId !== questaoId) return item;
 
         const recalculado = recalcularRevisaoAposReclassificacao(item, tentativaReclassificada);
-        if (recalculado) return recalculado;
+        if (recalculado) return { ...recalculado, atualizadoEm };
 
         // Fallback para dados legados sem snapshot anterior: preserva apenas a invariante de chute.
         if (tipoErro === 'CHUTE' && tentativaReclassificada.acertou) {
@@ -1377,6 +1410,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode; uid: string }> =
             intervaloDias: 1,
             repeticoes: 0,
             proximaRevisaoData: obterDataChaveLocal(amanha),
+            atualizadoEm,
           };
         }
         return item;
@@ -1650,7 +1684,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode; uid: string }> =
   backupAtual.current = () => temProgressoParaRecuperar({
     xpTotal, tentativas, itensRevisao, topicosEstudados, questoesFavoritas,
     artigosLidos: progressoLeiSeca.artigosLidos, licoesConcluidas, historicoXP, medalhas,
-  }) ? gerarBackup() : null;
+  }) || Object.keys(anotacoesQuestoes).length > 0 ? gerarBackup() : null;
   const exportarDadosJson = () => {
     registrarBackupRealizado();
     return gerarBackup();
@@ -1681,7 +1715,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode; uid: string }> =
       setItensRevisao(dados.itensRevisao);
       setTopicosEstudados(dados.topicosEstudados);
       setQuestoesFavoritas(dados.questoesFavoritas);
-      setAnotacoesQuestoes(dados.anotacoesQuestoes);
+      setNotas({ textos: dados.anotacoesQuestoes, em: {} });
       setQuestoesRecortadas(dados.questoesRecortadas);
       xpAtualRef.current = dados.xpTotal;
       setXpTotal(dados.xpTotal);
@@ -1742,7 +1776,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode; uid: string }> =
     setEventosXPRecentes([]);
     setEventoPromocaoNivel(null);
     if (somenteResumo) return;
-    setAnotacoesQuestoes({});
+    setNotas(NOTAS_VAZIAS);
     setQuestoesRecortadas([]);
     setMetasEstudo(METAS_PADRAO);
     setProgressoLeiSeca(PROGRESSO_LEI_SECA_PADRAO);
@@ -1759,6 +1793,8 @@ export const AppProvider: React.FC<{ children: React.ReactNode; uid: string }> =
       value={{
         uid,
         hidratarProgresso,
+        receberEstudo,
+        anotacoesEm,
         ...versao,
         confirmarResumo,
         recuperarBackupAnterior,

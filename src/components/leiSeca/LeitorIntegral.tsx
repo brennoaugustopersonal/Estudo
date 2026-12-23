@@ -294,7 +294,7 @@ export const LeitorIntegral: React.FC<{ lei: LeiDoAcervo; artigoInicial?: string
               value={busca}
               onChange={(e) => setBusca(e.target.value)}
               aria-label={`Buscar em ${lei.nome}`}
-              placeholder="Número do artigo ou palavra"
+              placeholder="Artigo ou palavra"
               className="w-full pl-9 pr-20 py-2 text-sm border border-slate-300 rounded-lg focus:outline-none focus:ring-1 focus:ring-slate-900"
             />
             {numeroBuscado && !semArtigo && (

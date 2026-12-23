@@ -45,6 +45,7 @@ export const AccountModal: React.FC<AccountModalProps> = ({
   const [abrindoPortal, setAbrindoPortal] = useState<false | 'gerenciar' | 'trocar_plano'>(false);
   const [erroPortal, setErroPortal] = useState<string | null>(null);
   const [enviandoReset, setEnviandoReset] = useState(false);
+  const [saindo, setSaindo] = useState(false);
   const [avisoSeguranca, setAvisoSeguranca] = useState<string | null>(null);
 
   const [formReembolso, setFormReembolso] = useState(false);
@@ -99,16 +100,18 @@ export const AccountModal: React.FC<AccountModalProps> = ({
     }
   };
 
-  const handleExportarDadosLgpd = () => {
+  const handleExportarDadosLgpd = async () => {
     if (!user) return;
-    baixarDadosLgpdUsuario({
+    const comNuvem = await baixarDadosLgpdUsuario({
       user,
       displayName: perfil?.displayName,
       assinatura,
       statusAcesso,
       historicoEstudosJson: exportarDadosJson(),
     });
-    setAvisoSeguranca('Arquivo JSON completo (cadastro, assinatura e histórico de estudos — LGPD) baixado.');
+    setAvisoSeguranca(comNuvem
+      ? 'Arquivo baixado com cadastro, assinatura e estudos, deste aparelho e da nuvem.'
+      : 'Arquivo baixado só com os dados deste aparelho: não foi possível ler a nuvem agora. Tente de novo com internet.');
   };
 
   const temAssinaturaCartao = /^sub_[a-zA-Z0-9_]+$/.test(assinatura?.gatewaySubscriptionId || '');
@@ -309,8 +312,9 @@ export const AccountModal: React.FC<AccountModalProps> = ({
               </span>
             </div>
             <p className="text-xs leading-relaxed text-slate-600 dark:text-slate-300">
-              A nuvem guarda um resumo, até 600 tópicos, 300 favoritas e 500 artigos.
-              Para transferir respostas, redações e revisões, exporte o backup no painel.
+              Sua conta leva para outro aparelho as respostas, o caderno de erros, as revisões, os flashcards e o
+              resumo do progresso (até 600 tópicos e 300 favoritas). Discursivas, anotações de aula e de lei,
+              cronograma, edital marcado, recortes e TAF ficam neste aparelho: para levá-los, baixe o backup no painel.
               Dados antigos sem conta não são associados automaticamente.
             </p>
             {erroPersistencia && <p role="alert">{erroPersistencia}</p>}
@@ -503,14 +507,16 @@ export const AccountModal: React.FC<AccountModalProps> = ({
 
             <button
               type="button"
+              disabled={saindo}
               onClick={async () => {
+                setSaindo(true);
+                await sair().finally(() => setSaindo(false));
                 aoFechar();
-                await sair();
               }}
               className="w-full py-2.5 px-4 rounded-xl border border-rose-200 dark:border-rose-900/50 bg-white dark:bg-[#0b0b0f] hover:bg-rose-50 dark:hover:bg-rose-950/30 text-rose-700 dark:text-rose-300 text-xs font-bold inline-flex items-center justify-center gap-2 cursor-pointer"
             >
               <LogOut className="w-4 h-4" />
-              <span>Sair da conta</span>
+              <span>{saindo ? 'Salvando e saindo…' : 'Sair da conta'}</span>
             </button>
           </div>
         </div>

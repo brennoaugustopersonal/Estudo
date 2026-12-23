@@ -163,9 +163,9 @@ export function completarDiscursivasNacionais(
     {
       id: 'discursiva-eear-opcional',
       concursoId: 'eear-sargento',
-      titulo: 'Treino Opcional (Sem redação no edital EEAR): Ética e Disciplina na Aviação Militar',
+      titulo: 'Redação: padronização e disciplina na aviação militar',
       contextoCasoPratico:
-        'Aviso: o edital regular da EEAR (CFS) NÃO exige prova de redação. Este tema é oferecido como treino complementar de argumentação e clareza técnica para quem também presta ESA ou EsPCEx.',
+        'Antes de cada voo, a equipe segue listas de verificação, registra a manutenção feita e comunica qualquer falha. Na aviação, um passo esquecido pode custar vidas.',
       perguntaComando:
         'Escreva um texto dissertativo curto (20 a 30 linhas) sobre a importância da padronização técnica e da disciplina operacional na segurança de voo e nas missões da Força Aérea Brasileira.',
       padraoRespostaOficial:
@@ -176,15 +176,15 @@ export function completarDiscursivasNacionais(
         { criterio: 'Norma-Padrão', pesoMaximo: 2, descricao: 'Ausência de desvios gramaticais graves.' },
       ],
       dicasRedacaoBanca: [
-        'Use este treino apenas se estiver conciliando EEAR com outros concursos militares com redação.',
+        'Cite um procedimento concreto, como a inspeção antes do voo, para provar a tese.',
       ],
     },
     {
       id: 'discursiva-cfn-opcional',
       concursoId: 'cfn-fuzileiro',
-      titulo: 'Treino Opcional (Sem redação no edital CFN): Espírito de Corpo e Pronto Emprego Naval',
+      titulo: 'Redação: espírito de corpo e pronto emprego naval',
       contextoCasoPratico:
-        'Aviso: o edital regular do CFN (Soldado Fuzileiro Naval) NÃO exige prova de redação. Este tema é opcional para reforço de escrita e preparação complementar.',
+        'A tropa de fuzileiros precisa estar pronta para embarcar em pouco tempo e atuar do mar para a terra. Para isso, depende de preparo físico, disciplina e confiança entre os companheiros.',
       perguntaComando:
         'Redija texto curto (15 a 25 linhas) destacando o valor do treinamento físico, da disciplina e do espírito de corpo na atuação do Corpo de Fuzileiros Navais.',
       padraoRespostaOficial:
@@ -194,7 +194,7 @@ export function completarDiscursivasNacionais(
         { criterio: 'Norma-Padrão', pesoMaximo: 5, descricao: 'Ortografia e concordância adequadas.' },
       ],
       dicasRedacaoBanca: [
-        'No CFN, priorize as 25 questões de Português e as 25 de Matemática da prova objetiva.',
+        'Dê um parágrafo a cada ideia do comando: preparo físico, disciplina e espírito de corpo.',
       ],
     },
   ];

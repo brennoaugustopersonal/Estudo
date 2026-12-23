@@ -103,6 +103,20 @@ service cloud.firestore {
         && data.updatedAt == request.time;
     }
 
+    // Uma parte do caderno de erros ou dos flashcards: linhas em JSON, com tamanho limitado.
+    function isValidParteEstudo(data, userId) {
+      return data.keys().hasAll(['uid', 'geracao', 'dados', 'updatedAt'])
+        && data.keys().hasOnly(['uid', 'geracao', 'dados', 'updatedAt'])
+        && data.uid == userId
+        && data.geracao is string && data.geracao.size() <= 64
+        && data.dados is string && data.dados.size() >= 2 && data.dados.size() <= 1000000
+        && data.updatedAt == request.time;
+    }
+
+    function isValidParteId(id) {
+      return id.matches('^([tx]-20(2[4-9]|3[0-9])-(0[1-9]|1[0-2])-[0-3]|[rnf]-[0-9]{1,2}|m-0)$');
+    }
+
     // === Coleção: admin_audit_logs (imutável; só o servidor grava, só o admin verificado lê) ===
     match /admin_audit_logs/{logId} {
       allow get, list: if isAdmin();
@@ -185,6 +199,15 @@ service cloud.firestore {
           'updatedAt'
         ]);
       allow delete: if isOwner(userId) || isAdmin();
+    }
+
+    // === Coleção: estudos (respostas, revisões, anotações e flashcards; só o próprio aluno lê e grava) ===
+    match /estudos/{userId}/partes/{parteId} {
+      allow get, list: if isOwner(userId) && isValidId(userId);
+      allow create, update: if isOwner(userId) && isValidId(userId)
+        && isValidParteId(parteId)
+        && isValidParteEstudo(incoming(), userId);
+      allow delete: if isOwner(userId) && isValidId(userId);
     }
   }
 }

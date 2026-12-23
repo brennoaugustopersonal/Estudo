@@ -6,7 +6,7 @@ import { CATALOGO_LEIS } from '../data/leis/catalogo';
 import INDICE_AULAS from '../data/indiceTeoria.json';
 import { LEIS_POR_AULA, leisDaAula } from '../data/leis/leisPorAula';
 import type { LeiIntegral } from '../data/leis/tipos';
-import { ACERVO_LEIS, leiDoAcervo, separarLeisDoEdital } from './leiSecaAcervo';
+import { ACERVO_LEIS, ESTADO_DA_LEI, leiDoAcervo, separarLeisDoEdital } from './leiSecaAcervo';
 import {
   artigosCitados,
   buscarNaLei,
@@ -76,11 +76,36 @@ test('cada aula aponta para uma lei e um artigo que existem', () => {
   assert.deepEqual(leisDaAula('crase-regras-ouro'), []);
 });
 
-test('todo edital tem leis próprias e nenhuma lei some da lista', () => {
+test('a carreira só vê como do edital as leis que as aulas dela usam', () => {
+  // Editais de língua, matemática e ciências, sem nenhuma lei no programa.
+  const semLeis = ['esa-sargento', 'eear-sargento', 'espcex-cadete', 'cfn-fuzileiro', 'cfo-pmma', 'cfo-cbmma', 'cfo-pmpb', 'cfo-cbmpb',
+    'pmes-soldado', 'cbmes-soldado', 'cfo-cbmes', 'cbmrj-soldado', 'cfo-cbmrj'];
+  const usadas = new Set<string>();
   for (const concurso of CONCURSOS_DATA) {
     const { doEdital, outras } = separarLeisDoEdital(concurso);
-    assert.ok(doEdital.length >= 2, concurso.id);
+    assert.equal(doEdital.length === 0, semLeis.includes(concurso.id), concurso.id);
     assert.equal(doEdital.length + outras.length, ACERVO_LEIS.length);
+    for (const lei of doEdital) {
+      usadas.add(lei.id);
+      if (ESTADO_DA_LEI[lei.id]) assert.equal(concurso.uf, ESTADO_DA_LEI[lei.id], `${lei.id} em ${concurso.id}`);
+    }
+  }
+  for (const id of Object.keys(ESTADO_DA_LEI)) assert.ok(usadas.has(id), `${id} não aparece em nenhum edital`);
+  const gmi = separarLeisDoEdital(CONCURSOS_DATA.find((c) => c.id === 'gmi-imperatriz')!).doEdital.map((l) => l.id);
+  assert.ok(gmi.includes('guarda-imperatriz') && gmi.includes('guardas-municipais'));
+  for (const id of ['policias-militares', 'policias-civis', 'sus', 'enfermagem']) assert.ok(!gmi.includes(id), id);
+});
+
+test('leis estaduais e municipais mostram a redação em vigor', () => {
+  assert.equal(textos.get('guarda-imperatriz')!.blocos.filter(ehArtigo).length, 43);
+  assert.match(corpo('guarda-imperatriz', '21'), /18 \(dezoito\) anos/);
+  assert.match(corpo('estatuto-militares-to', '11'), /de 32 anos/);
+  assert.doesNotMatch(corpo('estatuto-militares-to', '11'), /de 30 anos/);
+  assert.match(corpo('estatuto-militares-df', '11'), /\S/);
+  for (const id of ['estatuto-militares-to', 'estatuto-militares-pi', 'estatuto-pm-ba', 'estatuto-militares-df', 'estatuto-militares-ms', 'estatuto-militares-mg', 'estatuto-militares-rr', 'disciplina-pm-sp', 'guarda-imperatriz']) {
+    const numeros = textos.get(id)!.blocos.filter(ehArtigo).map((a) => parseInt(a.n, 10));
+    const faltam = Array.from({ length: Math.max(...numeros) }, (_, i) => i + 1).filter((n) => !numeros.includes(n));
+    assert.deepEqual(faltam, [], id);
   }
 });
 

@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react';
 import { BookOpen, ChevronLeft, ChevronRight, Scale } from 'lucide-react';
 import { useApp } from '../context/AppContext';
 import { FLASHCARDS_BANCO, type CategoriaFlashcard, type FlashcardEstudo } from '../data/flashcardsBanco';
@@ -15,7 +15,7 @@ import {
 } from '../utils/flashcards';
 import { obterDataChaveLocal } from '../utils/engagementEngine';
 import { rotuloRefLei } from '../utils/leiSecaAcervo';
-import { chaveAluno } from '../utils/studentStorage';
+import { contarChegadasDaNuvem, gravarFlashcards, lerFlashcards, ouvirFlashcards } from '../utils/studentStorage';
 
 const CATEGORIAS: Record<CategoriaFlashcard, string> = {
   QUESTAO: 'Perguntas',
@@ -40,23 +40,10 @@ const botaoLeve =
 const dias = (n: number) => (n === 0 ? 'ainda hoje' : n === 1 ? 'em 1 dia' : `em ${n} dias`);
 const cartoes = (n: number) => `${n.toLocaleString('pt-BR')} ${n === 1 ? 'cartão' : 'cartões'}`;
 
-function carregarRegistros(chave: string): RegistrosFlashcards {
-  try {
-    const salvo = JSON.parse(localStorage.getItem(chave) ?? 'null');
-    if (!salvo || typeof salvo !== 'object' || Array.isArray(salvo)) return {};
-    return Object.fromEntries(
-      Object.entries(salvo as RegistrosFlashcards).filter(([, r]) => NOTAS.some(({ nota }) => nota === r?.avaliacao))
-    );
-  } catch {
-    return {};
-  }
-}
-
 export const FlashcardsView: React.FC = () => {
   const { uid, concursoAtivo } = useApp();
-  const chave = chaveAluno(uid, 'flashcards');
-  const [registros, setRegistros] = useState(() => carregarRegistros(chave));
-  const registrosRef = useRef(registros);
+  const registros = useSyncExternalStore(ouvirFlashcards, () => lerFlashcards(uid));
+  const chegadas = useSyncExternalStore(ouvirFlashcards, contarChegadasDaNuvem);
   const [escopo, setEscopo] = useState<'EDITAL' | 'TODOS'>('EDITAL');
   const [disciplina, setDisciplina] = useState('');
   const [categoria, setCategoria] = useState<CategoriaFlashcard | ''>('');
@@ -86,22 +73,26 @@ export const FlashcardsView: React.FC = () => {
 
   // A fila é montada no começo da rodada; as respostas não mudam a ordem no meio dela.
   const fila = useMemo(() => {
-    const atuais = registrosRef.current;
+    const atuais = lerFlashcards(uid);
     if (modo === 'TODOS') return baralho;
     if (modo === 'DIFICEIS') return baralho.filter((c) => ['ERREI', 'DIFICIL'].includes(atuais[c.id]?.avaliacao));
     return montarFila(baralho, atuais, hoje, novosRestantesHoje(atuais, hoje) + extras);
-  }, [baralho, modo, hoje, extras, rodada]);
+  }, [uid, baralho, modo, hoje, extras, rodada]);
+
+  // O que chega de outro aparelho refaz a rodada, menos quando o aluno já respondeu algum cartão dela.
+  const respondeu = useRef(false);
+  useEffect(() => {
+    respondeu.current = false;
+  }, [fila]);
+  useEffect(() => {
+    if (chegadas && !respondeu.current) setRodada((r) => r + 1);
+  }, [chegadas]);
 
   const avaliar = useCallback((id: string, nota: AvaliacaoCard) => {
-    const novos = { ...registrosRef.current, [id]: avaliarCartao(registrosRef.current[id], nota, obterDataChaveLocal()) };
-    registrosRef.current = novos;
-    setRegistros(novos);
-    try {
-      localStorage.setItem(chave, JSON.stringify(novos));
-    } catch {
-      // Sem espaço no aparelho: a rodada segue, só não fica salva.
-    }
-  }, [chave]);
+    respondeu.current = true;
+    const atuais = lerFlashcards(uid);
+    gravarFlashcards(uid, { ...atuais, [id]: avaliarCartao(atuais[id], nota, obterDataChaveLocal()) });
+  }, [uid]);
 
   const abas: { id: Modo; rotulo: string; total: number }[] = [
     { id: 'HOJE', rotulo: 'Para hoje', total: resumo.vencidos + novosHoje },

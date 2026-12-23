@@ -157,7 +157,6 @@ export const AULAS_IRMAS: string[][] = [
   ['uso-forca-regras-mandela-vulneraveis', 'dh-regras-mandela-bangkok-uso-forca'],
   ['tratados-dudh-pacto-san-jose', 'dh-teoria-geracoes-cadh'],
   ['pontuacao-virgula-sintaxe', 'port-pontuacao-avancada'],
-  ['interpretacao-reescrita-coesao', 'port-interpretacao-semantica-provas'],
   ['red-manual-presidencia-2018', 'port-semantica-tipologia-redacao-oficial'],
   ['sistemas-operacionais-office-backup', 'inf-windows-linux-comandos-permissoes'],
   ['sistemas-operacionais-office-backup', 'inf-office-calc-navegadores-lgpd'],

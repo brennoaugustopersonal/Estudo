@@ -14,9 +14,8 @@ import {
 import { useApp } from '../context/AppContext';
 import { CONCURSOS_DATA } from '../data/concursos';
 import { TEORIA_COMPLETA_DATA } from '../data/teoriaCompleta';
-import { DIPLOMAS_LEI_SECA } from '../data/leiSecaData';
 import { CATALOGO_LEIS } from '../data/leis/catalogo';
-import { ACERVO_LEIS, refDoComentado } from '../utils/leiSecaAcervo';
+import { ACERVO_LEIS, DIPLOMAS_COMENTADOS, refDoComentado } from '../utils/leiSecaAcervo';
 import { JURISPRUDENCIA_DATA } from '../data/jurisprudencia';
 import { CASOS_DISCURSIVOS } from '../data/discursivas';
 
@@ -197,7 +196,7 @@ export const GlobalSearchModal: React.FC<GlobalSearchModalProps> = ({ aberto, ao
         });
       });
     let countLei = 0;
-    for (const dip of DIPLOMAS_LEI_SECA) {
+    for (const dip of DIPLOMAS_COMENTADOS) {
       for (const art of dip.artigos) {
         const alvo = normalizar(`${dip.sigla} ${dip.titulo} ${art.numero} ${art.epigrafe} ${art.texto}`);
         if (!alvo.includes(q) || countLei >= 5) continue;

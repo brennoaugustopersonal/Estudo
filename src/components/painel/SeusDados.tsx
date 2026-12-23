@@ -142,7 +142,7 @@ export const SeusDados: React.FC = () => {
   const handleConfirmarReset = () => {
     reiniciarProgresso();
     setModalResetAberto(false);
-    setMensagemSucesso('Progresso local zerado. A nuvem será atualizada na sincronização.');
+    setMensagemSucesso('Progresso zerado neste aparelho. A nuvem é atualizada em seguida, se houver internet.');
     setTimeout(() => setMensagemSucesso(''), 4000);
   };
 
@@ -164,8 +164,9 @@ export const SeusDados: React.FC = () => {
         <div className="text-xs text-slate-700">
           <h3 className="text-sm font-semibold text-slate-900">Backup</h3>
           <p className="mt-1 max-w-[72ch]">
-            XP, aulas, questões favoritas e artigos lidos acompanham sua conta em qualquer aparelho. Respostas detalhadas,
-            anotações, discursivas e TAF ficam neste navegador: guarde uma cópia antes de trocar de aparelho.{' '}
+            Respostas, caderno de erros, revisões, flashcards, XP, aulas, favoritas e artigos lidos acompanham sua conta em
+            qualquer aparelho. Discursivas, anotações de aula e de lei, cronograma, edital marcado, recortes e TAF ficam
+            neste navegador: guarde uma cópia antes de trocar de aparelho.{' '}
             {metadadosBackup.ultimoBackupIso
               ? `Último backup em ${new Date(metadadosBackup.ultimoBackupIso).toLocaleDateString('pt-BR')}.`
               : 'Você ainda não baixou nenhum backup.'}
@@ -278,7 +279,7 @@ export const SeusDados: React.FC = () => {
                 <div className="font-semibold">Confirmar substituição do progresso</div>
                 <p>
                   {confirmacaoImport.legado ? 'Arquivo sem identificação de conta — confirme que o backup é seu. ' : ''}
-                  Substituir o progresso local e o resumo na nuvem por{' '}
+                  Substituir o progresso deste aparelho e da nuvem por{' '}
                   <strong className="font-mono tabular-nums">{confirmacaoImport.tentativas}</strong> respostas e{' '}
                   <strong className="font-mono tabular-nums">{confirmacaoImport.xpTotal}</strong> XP? Uma cópia anterior ficará salva neste navegador.
                 </p>
@@ -336,7 +337,7 @@ export const SeusDados: React.FC = () => {
               Zerar progresso em todos os aparelhos?
             </h3>
             <p className="text-xs text-slate-600 dark:text-[#9898a6] leading-relaxed">
-              A sincronização zerará o resumo na nuvem, tentativas, revisões, XP e medalhas em todos os aparelhos. Neste navegador, apagará também notas de questões, recortes, discursivas, cronograma e TAF. Exporte um backup antes.
+              Respostas, caderno de erros, anotações das questões, revisões, XP e medalhas serão apagados na nuvem e em todos os aparelhos. Neste navegador, também recortes, discursivas, cronograma e TAF. Os flashcards continuam como estão. Baixe um backup antes.
             </p>
             <div className="flex items-center justify-end gap-2 text-xs pt-2">
               <button

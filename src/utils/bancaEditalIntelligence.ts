@@ -321,7 +321,8 @@ export function calcularProximosPassosEdital(
       }
 
       const questoesOficiais = incidencia[topico.id] ?? 0;
-      const fatorIncidencia = maiorIncidencia > 0 ? 0.5 + questoesOficiais / maiorIncidencia : 1;
+      // Sem prova no acervo não é sinal de que o assunto não cai: fica neutro, e não no fim da fila.
+      const fatorIncidencia = questoesOficiais > 0 ? 0.75 + (0.75 * questoesOficiais) / maiorIncidencia : 1;
       const fatorLacunaChecklist = (100 - percentualChecklist) / 100;
       const fatorDominio =
         taxa === null ? 1.15 : taxa < 55 ? 1.45 : taxa < 75 ? 1.15 : 0.75;
