@@ -9,34 +9,25 @@ import {
 } from 'lucide-react';
 import {
   collection,
-  doc,
   documentId,
   getDocs,
   limit,
   orderBy,
   query,
-  serverTimestamp,
   startAfter,
-  Timestamp,
-  writeBatch,
 } from 'firebase/firestore';
 import {
   ADMIN_EMAIL_PRINCIPAL,
   db,
-  ehErroDePermissaoFirestore,
   handleFirestoreError,
   OperationType,
 } from '../../firebase';
 import { useAuth } from '../../context/AuthContext';
-import { MAPA_PLANOS, type PlanoAssinaturaId } from '../../config/planos';
+import { MAPA_PLANOS, formatarBRL, type PlanoAssinaturaId } from '../../config/planos';
 import { CONCURSOS_DATA } from '../../data/concursos';
 import { lerProgresso } from '../../utils/cloudProgress';
-import {
-  DATA_ACESSO_PERMANENTE,
-  normalizarData,
-  statusAposProrrogacao,
-  type AssinaturaRegistro,
-} from '../../utils/subscription';
+import type { AssinaturaRegistro } from '../../utils/subscription';
+import type { PagamentoAluno, ReceitaStripe } from '../../utils/stripeApi';
 import {
   calcularMetricasPainelAdmin,
   classificarAlertasAdmin,
@@ -64,7 +55,6 @@ import { AdminStudentDrawer } from './AdminStudentDrawer';
 import { AdminConfirmDialog, type ConfigConfirmacaoAdmin } from './AdminConfirmDialog';
 import type {
   AcaoAuditoriaAdmin,
-  OrigemAuditoriaAdmin,
   RegistroAuditoriaAdmin,
 } from '../../utils/adminPrivileges';
 
@@ -72,6 +62,7 @@ type AbaPainelAdmin = 'visao' | 'assinantes' | 'alertas' | 'cobranca' | 'auditor
 
 const LIMITE_CONSULTA_ADMIN = 500;
 const LIMITE_AUDITORIA_ADMIN = 200;
+const LIMITE_NOTAS_ADMIN = 2000;
 
 interface AdminPanelProps {
   aberto: boolean;
@@ -115,6 +106,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({ aberto, aoFechar }) => {
   const [billingStatus, setBillingStatus] = useState<BillingStatusAdmin | null>(null);
 
   const cacheSubsRef = useRef<Map<string, AssinaturaRegistro>>(new Map());
+  const notasRef = useRef<Map<string, string>>(new Map());
   const cacheUsersRef = useRef<Map<string, PerfilAdminRegistro>>(new Map());
   const cacheProgRef = useRef<Map<string, { uid: string; data: ReturnType<typeof lerProgresso>; updatedAt?: unknown }>>(new Map());
   const cursoresRef = useRef<{
@@ -148,6 +140,8 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({ aberto, aoFechar }) => {
   const [auditLogs, setAuditLogs] = useState<RegistroAuditoriaAdmin[]>([]);
   const [carregandoAuditoria, setCarregandoAuditoria] = useState(false);
   const [erroAuditoria, setErroAuditoria] = useState<string | null>(null);
+  const [receita, setReceita] = useState<ReceitaStripe | null>(null);
+  const [versaoPagamentos, setVersaoPagamentos] = useState(0);
 
   const concursosMeta = useMemo<ConcursoResumoMeta[]>(
     () =>
@@ -209,11 +203,18 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({ aberto, aoFechar }) => {
           ? getDocs(montarQuery('progress', apenasProximoLote ? cur.prog : null))
           : Promise.resolve(null);
 
-      const [resSubs, resUsers, resProg] = await Promise.allSettled([
+      const [resSubs, resUsers, resProg, resNotas] = await Promise.allSettled([
         promessaSubs,
         promessaUsers,
         promessaProg,
+        apenasProximoLote ? Promise.resolve(null) : getDocs(query(collection(db, 'adminNotes'), limit(LIMITE_NOTAS_ADMIN))),
       ]);
+
+      if (resNotas.status === 'fulfilled' && resNotas.value) {
+        notasRef.current = new Map(
+          resNotas.value.docs.map((d) => [d.id, String((d.data() as { nota?: unknown }).nota || '')])
+        );
+      }
 
       if (
         !apenasProximoLote &&
@@ -267,6 +268,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({ aberto, aoFechar }) => {
       if (resSubs.status === 'rejected') avisos.push('assinaturas');
       if (resUsers.status === 'rejected') avisos.push('perfis');
       if (resProg.status === 'rejected') avisos.push('progresso');
+      if (resNotas.status === 'rejected') avisos.push('notas internas');
 
       const aindaTemMais = cur.temMaisSubs || cur.temMaisUsers || cur.temMaisProg;
       setTemMaisRegistros(aindaTemMais);
@@ -282,6 +284,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({ aberto, aoFechar }) => {
         assinaturas: Array.from(cacheSubsRef.current.values()),
         progressos: Array.from(cacheProgRef.current.values()),
         concursosMeta,
+        notasInternas: notasRef.current,
         agora: new Date(),
       });
       setRegistros(unificados);
@@ -321,6 +324,19 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({ aberto, aoFechar }) => {
       setCarregandoBilling(false);
     }
   }, []);
+
+  const carregarReceita = useCallback(async () => {
+    try {
+      const token = await obterIdToken();
+      const resp = await fetch('/api/admin/revenue', {
+        headers: token ? { Authorization: `Bearer ${token}` } : undefined,
+      });
+      const json = (await resp.json()) as Partial<ReceitaStripe>;
+      setReceita(resp.ok && Array.isArray(json.meses) ? { meses: json.meses, completa: json.completa !== false } : null);
+    } catch {
+      setReceita(null);
+    }
+  }, [obterIdToken]);
 
   const carregarAuditoria = useCallback(async () => {
     if (!isAdmin) return;
@@ -366,13 +382,23 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({ aberto, aoFechar }) => {
     void carregarDados();
     void consultarBillingStatus();
     void carregarAuditoria();
-  }, [aberto, isAdmin, carregarDados, consultarBillingStatus, carregarAuditoria]);
+    void carregarReceita();
+  }, [aberto, isAdmin, carregarDados, consultarBillingStatus, carregarAuditoria, carregarReceita]);
 
   const metricas = useMemo(() => calcularMetricasPainelAdmin(registros), [registros]);
   const alertas = useMemo(() => classificarAlertasAdmin(registros), [registros]);
   const serieMensal = useMemo(
-    () => construirSerieMensalAdmin(registros, auditLogs),
-    [registros, auditLogs]
+    () =>
+      construirSerieMensalAdmin(
+        registros,
+        auditLogs,
+        new Date(),
+        6,
+        receita
+          ? new Map(receita.meses.map((m) => [m.mes, (m.recebidoCentavos - m.devolvidoCentavos) / 100]))
+          : undefined
+      ),
+    [registros, auditLogs, receita]
   );
 
   const carreirasDisponiveis = useMemo(() => {
@@ -449,389 +475,161 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({ aberto, aoFechar }) => {
     mostrarSucesso(`Exportação CSV concluída (${lista.length} registro(s)).`);
   };
 
-  const chamarCancelamentoStripe = async (aluno: RegistroAlunoAdmin) => {
+  const chamarServidor = async (
+    rota: string,
+    corpo: Record<string, unknown>
+  ): Promise<{ ok: boolean; error?: string } & Record<string, unknown>> => {
     const token = await obterIdToken();
-    if (!token) {
-      return { ok: false as const, erro: 'Sessão expirada. Faça login novamente.' };
-    }
-    const resp = await fetch('/api/admin/cancel-stripe-subscription', {
+    if (!token) return { ok: false, error: 'Sessão expirada. Entre novamente.' };
+    const resp = await fetch(rota, {
       method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        Authorization: `Bearer ${token}`,
-      },
-      body: JSON.stringify({
-        uid: aluno.uid,
-        subscriptionId: aluno.assinatura?.gatewaySubscriptionId || '',
-        customerId: aluno.assinatura?.gatewayCustomerId || '',
-        email: aluno.email,
-      }),
+      headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
+      body: JSON.stringify(corpo),
     });
-    const json = (await resp.json().catch(() => ({}))) as {
-      ok?: boolean;
-      canceledIds?: string[];
-      error?: string;
-    };
-    if (!resp.ok || !json.ok) {
-      return {
-        ok: false as const,
-        erro: json.error || 'Não foi possível confirmar o cancelamento na Stripe.',
-      };
-    }
-    return {
-      ok: true as const,
-      qtdCanceladas: Array.isArray(json.canceledIds) ? json.canceledIds.length : 0,
-    };
+    const json = (await resp.json().catch(() => ({}))) as Record<string, unknown>;
+    return { ...json, ok: resp.ok && json.ok === true, error: typeof json.error === 'string' ? json.error : undefined };
   };
 
-  type RespostaValidacaoAcaoServidor =
-    | {
-        ok: true;
-        appliedOnServer: boolean;
-        auditLogId: string;
-        origem: OrigemAuditoriaAdmin;
-        resumo: string;
-        detalhes: Record<string, string | number>;
-      }
-    | { ok: false; erro: string };
-
-  const executarAcaoValidada = async (
+  /** Envia, mostra o resultado e recarrega. Toda regra de acesso e cobrança fica no servidor. */
+  const executar = async (
     aluno: RegistroAlunoAdmin,
-    payload: {
-      acao: AcaoAuditoriaAdmin;
-      dias?: number;
-      planId?: PlanoAssinaturaId;
-      dataFimIso?: string;
-      motivo?: string;
-      nota?: string;
-      qtdCanceladasStripe?: number;
-    },
-    camposAssinatura: Record<string, unknown>,
-    mensagemSucesso: string
-  ): Promise<boolean> => {
-    if (!user?.email) {
-      setErro('Sessão inválida. Entre novamente como administrador.');
-      return false;
-    }
-    const token = await obterIdToken();
-    if (!token) {
-      setErro('Sessão expirada. Faça login novamente.');
-      return false;
-    }
-
-    const resp = await fetch('/api/admin/subscriptions/action', {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        Authorization: `Bearer ${token}`,
-      },
-      body: JSON.stringify({
-        ...payload,
-        targetUid: aluno.uid,
-        targetEmail: aluno.email,
-      }),
-    });
-
-    const json = (await resp.json().catch(() => ({}))) as Partial<RespostaValidacaoAcaoServidor> & {
-      error?: string;
-    };
-
-    if (!resp.ok || !json.ok || !json.auditLogId || !json.resumo) {
-      setErro(json.error || 'Ação administrativa recusada pelo servidor.');
-      return false;
-    }
-
-    if (!json.appliedOnServer) {
-      const batch = writeBatch(db);
-      batch.update(doc(db, 'subscriptions', aluno.uid), {
-        ...camposAssinatura,
-        updatedAt: serverTimestamp(),
-      });
-      batch.set(doc(db, 'admin_audit_logs', json.auditLogId), {
-        acao: payload.acao,
-        adminEmail: user.email.toLowerCase(),
-        targetUid: aluno.uid,
-        targetEmail: aluno.email.toLowerCase(),
-        resumo: json.resumo,
-        origem: json.origem || 'server_verified',
-        detalhes: json.detalhes || {},
-        createdAt: serverTimestamp(),
-      });
-      await batch.commit();
-    }
-
-    mostrarSucesso(mensagemSucesso);
-    await Promise.all([carregarDados(), carregarAuditoria()]);
-    return true;
-  };
-
-  const salvarNota = async (aluno: RegistroAlunoAdmin, notaBruta: string) => {
-    if (!aluno.assinatura) return;
-    const nota = sanitizarNotaAdmin(notaBruta);
+    rota: string,
+    corpo: Record<string, unknown>,
+    mensagem: string | ((resposta: Record<string, unknown>) => string)
+  ) => {
     setProcessandoUid(aluno.uid);
     setErro(null);
     setSucesso(null);
     try {
-      await executarAcaoValidada(
-        aluno,
-        { acao: 'UPDATE_NOTE', nota },
-        { notes: nota },
-        `Nota interna salva para ${aluno.email}.`
-      );
+      const resposta = await chamarServidor(rota, corpo);
+      if (!resposta.ok) {
+        setErro(resposta.error || 'O servidor recusou a ação. Nada foi alterado.');
+        return;
+      }
+      mostrarSucesso(typeof mensagem === 'function' ? mensagem(resposta) : mensagem);
+      if (resposta.aviso) setErro(String(resposta.aviso));
+      setVersaoPagamentos((v) => v + 1);
+      await Promise.all([carregarDados(), carregarAuditoria()]);
     } catch {
-      setErro('Falha ao salvar nota interna no Firestore.');
+      setErro('Sem resposta do servidor. Atualize o painel e confira antes de repetir a ação.');
     } finally {
       setProcessandoUid(null);
+      setConfirmacao(null);
     }
   };
 
-  const estenderDias = async (aluno: RegistroAlunoAdmin, dias: number) => {
-    if (!aluno.assinatura) return;
-    setProcessandoUid(aluno.uid);
-    setErro(null);
-    setSucesso(null);
-    try {
-      const atual = normalizarData(aluno.assinatura.accessUntil);
-      const baseMs = atual && atual.getTime() > Date.now() ? atual.getTime() : Date.now();
-      const novoAte = Timestamp.fromDate(new Date(baseMs + dias * 24 * 60 * 60 * 1000));
-      await executarAcaoValidada(
-        aluno,
-        { acao: 'EXTEND_DAYS', dias },
-        {
-          status: statusAposProrrogacao(aluno.assinatura.planId),
-          accessUntil: novoAte,
-          trialEndsAt: aluno.assinatura.planId === 'trial' ? novoAte : aluno.assinatura.trialEndsAt,
-          notes: sanitizarNotaAdmin(`Estendido +${dias} dias pelo admin`),
-        },
-        `Prazo estendido em +${dias} dias para ${aluno.email}.`
-      );
-    } catch {
-      setErro('Falha ao estender prazo do aluno.');
-    } finally {
-      setProcessandoUid(null);
-    }
-  };
+  const executarAcao = (
+    aluno: RegistroAlunoAdmin,
+    acao: AcaoAuditoriaAdmin,
+    extra: Record<string, unknown>,
+    mensagem: string | ((resposta: Record<string, unknown>) => string)
+  ) =>
+    executar(
+      aluno,
+      '/api/admin/subscriptions/action',
+      { ...extra, acao, targetUid: aluno.uid, targetEmail: aluno.email },
+      mensagem
+    );
 
-  const concederPlano = async (aluno: RegistroAlunoAdmin, planId: PlanoAssinaturaId) => {
-    if (!aluno.assinatura) return;
-    const cfg = MAPA_PLANOS[planId];
-    const ate = new Date(Date.now() + cfg.duracaoDias * 24 * 60 * 60 * 1000);
-    setProcessandoUid(aluno.uid);
-    setErro(null);
-    setSucesso(null);
-    try {
-      await executarAcaoValidada(
-        aluno,
-        { acao: 'GRANT_PLAN', planId },
-        {
-          status: 'active',
-          planId,
-          gatewayProvider: 'manual_admin',
-          accessUntil: Timestamp.fromDate(ate),
-          lastPaymentAt: serverTimestamp(),
-          notes: sanitizarNotaAdmin(`Liberado manualmente (${cfg.nome})`),
-        },
-        `Plano ${cfg.nome} liberado para ${aluno.email} até ${ate.toLocaleDateString('pt-BR')}.`
-      );
-    } catch {
-      setErro('Falha ao atualizar assinatura do aluno.');
-    } finally {
-      setProcessandoUid(null);
-    }
-  };
+  const salvarNota = (aluno: RegistroAlunoAdmin, notaBruta: string) =>
+    executarAcao(aluno, 'UPDATE_NOTE', { nota: sanitizarNotaAdmin(notaBruta) }, `Nota interna salva para ${aluno.email}.`);
 
-  const concederDataCustomizada = async (
+  const estenderDias = (aluno: RegistroAlunoAdmin, dias: number) =>
+    executarAcao(aluno, 'EXTEND_DAYS', { dias }, `Prazo estendido em +${dias} dias para ${aluno.email}.`);
+
+  const concederPlano = (aluno: RegistroAlunoAdmin, planId: PlanoAssinaturaId) =>
+    executarAcao(aluno, 'GRANT_PLAN', { planId }, `Plano ${MAPA_PLANOS[planId].nome} liberado para ${aluno.email}.`);
+
+  const concederDataCustomizada = (
     aluno: RegistroAlunoAdmin,
     planId: PlanoAssinaturaId,
     dataFim: Date,
     motivo?: string
-  ) => {
-    if (!aluno.assinatura) return;
-    const cfg = MAPA_PLANOS[planId];
-    setProcessandoUid(aluno.uid);
-    setErro(null);
-    setSucesso(null);
-    try {
-      await executarAcaoValidada(
-        aluno,
-        {
-          acao: 'GRANT_CUSTOM_DATE',
-          planId,
-          dataFimIso: dataFim.toISOString(),
-          motivo,
-        },
-        {
-          status: 'active',
-          planId,
-          gatewayProvider: 'manual_admin',
-          accessUntil: Timestamp.fromDate(dataFim),
-          lastPaymentAt: serverTimestamp(),
-          notes: sanitizarNotaAdmin(
-            motivo || `Cortesia ${cfg.nome} até ${dataFim.toLocaleDateString('pt-BR')}`
-          ),
-        },
-        `Plano ${cfg.nome} liberado para ${aluno.email} até ${dataFim.toLocaleDateString('pt-BR')}.`
-      );
-    } catch {
-      setErro('Falha ao atualizar assinatura do aluno.');
-    } finally {
-      setProcessandoUid(null);
-    }
-  };
+  ) =>
+    executarAcao(
+      aluno,
+      'GRANT_CUSTOM_DATE',
+      { planId, dataFimIso: dataFim.toISOString(), motivo },
+      `Plano ${MAPA_PLANOS[planId].nome} liberado para ${aluno.email} até ${dataFim.toLocaleDateString('pt-BR')}.`
+    );
 
-  const executarPermanenteGratis = async (aluno: RegistroAlunoAdmin) => {
-    if (!aluno.assinatura) return;
-    setProcessandoUid(aluno.uid);
-    setErro(null);
-    setSucesso(null);
-
-    const resStripe = await chamarCancelamentoStripe(aluno).catch(() => ({
-      ok: false as const,
-      erro: 'Falha ao comunicar com a Stripe; operação abortada.',
-    }));
-    if (!resStripe.ok) {
-      setErro(resStripe.erro);
-      setProcessandoUid(null);
-      setConfirmacao(null);
-      return;
-    }
-
-    const basePayload: Record<string, unknown> = {
-      status: 'active' as const,
-      gatewayProvider: 'manual_admin' as const,
-      gatewaySubscriptionId: '',
-      accessUntil: Timestamp.fromDate(DATA_ACESSO_PERMANENTE),
-      notes: sanitizarNotaAdmin(
-        resStripe.qtdCanceladas > 0
-          ? 'Acesso permanente (cortesia admin — recorrência Stripe cancelada)'
-          : 'Acesso permanente (cortesia admin — sem recorrência ativa)'
-      ),
-    };
-
-    const msg =
-      resStripe.qtdCanceladas > 0
-        ? `${aluno.email} agora tem acesso permanente e ${resStripe.qtdCanceladas} recorrência(s) Stripe foram canceladas.`
-        : `${aluno.email} agora tem acesso permanente gratuito.`;
-
-    try {
-      await executarAcaoValidada(
-        aluno,
-        { acao: 'GRANT_PERMANENT', qtdCanceladasStripe: resStripe.qtdCanceladas },
-        { ...basePayload, planId: 'vitalicio' },
-        msg
-      );
-    } catch (err) {
-      if (ehErroDePermissaoFirestore(err)) {
-        try {
-          await executarAcaoValidada(
-            aluno,
-            { acao: 'GRANT_PERMANENT', qtdCanceladasStripe: resStripe.qtdCanceladas },
-            { ...basePayload, planId: 'anual' },
-            `${aluno.email} agora tem acesso permanente gratuito.`
-          );
-          return;
-        } catch {
-          setErro('Falha ao conceder acesso permanente gratuito.');
-        }
-      } else {
-        setErro('Falha ao conceder acesso permanente gratuito.');
-      }
-    } finally {
-      setProcessandoUid(null);
-      setConfirmacao(null);
-    }
-  };
-
-  const executarCancelamentoStripeAvulso = async (aluno: RegistroAlunoAdmin) => {
-    if (!aluno.assinatura) return;
-    setProcessandoUid(aluno.uid);
-    setErro(null);
-    setSucesso(null);
-    try {
-      const resStripe = await chamarCancelamentoStripe(aluno);
-      if (!resStripe.ok) {
-        setErro(resStripe.erro);
-        return;
-      }
-      await executarAcaoValidada(
-        aluno,
-        { acao: 'CANCEL_STRIPE', qtdCanceladasStripe: resStripe.qtdCanceladas },
-        {
-          gatewaySubscriptionId: '',
-          notes: sanitizarNotaAdmin(
-            resStripe.qtdCanceladas > 0
-              ? `Recorrência Stripe cancelada (${resStripe.qtdCanceladas}) mantendo prazo atual`
-              : 'Verificação Stripe sem recorrência ativa'
-          ),
-        },
-        resStripe.qtdCanceladas > 0
-          ? `${resStripe.qtdCanceladas} assinatura(s) recorrente(s) cancelada(s) na Stripe para ${aluno.email}.`
-          : `Nenhuma recorrência ativa encontrada na Stripe para ${aluno.email}.`
-      );
-    } catch {
-      setErro('Falha ao cancelar recorrência na Stripe.');
-    } finally {
-      setProcessandoUid(null);
-      setConfirmacao(null);
-    }
-  };
-
-  const executarBloqueio = async (aluno: RegistroAlunoAdmin) => {
-    if (!aluno.assinatura) return;
-    setProcessandoUid(aluno.uid);
-    setErro(null);
-    setSucesso(null);
-    try {
-      await executarAcaoValidada(
-        aluno,
-        { acao: 'BLOCK_ACCESS' },
-        {
-          status: 'expired',
-          accessUntil: Timestamp.fromDate(new Date(Date.now() - 1000)),
-          notes: sanitizarNotaAdmin('Acesso bloqueado manualmente pelo admin'),
-        },
-        `Acesso bloqueado para ${aluno.email}.`
-      );
-    } catch {
-      setErro('Falha ao bloquear acesso do aluno.');
-    } finally {
-      setProcessandoUid(null);
-      setConfirmacao(null);
-    }
-  };
+  const encerrarPedidoReembolso = (aluno: RegistroAlunoAdmin) =>
+    executarAcao(aluno, 'CLOSE_REFUND_REQUEST', {}, `Pedido de reembolso de ${aluno.email} encerrado sem devolução.`);
 
   const solicitarPermanente = (aluno: RegistroAlunoAdmin) => {
     setConfirmacao({
       titulo: 'Conceder acesso permanente gratuito',
-      descricao: `Ao confirmar, qualquer assinatura recorrente ativa de ${aluno.email} na Stripe será cancelada automaticamente e o aluno receberá acesso sem vencimento e sem cobrança.`,
+      descricao: `Qualquer assinatura no cartão de ${aluno.email} será cancelada na Stripe e o aluno terá acesso sem vencimento e sem cobrança.`,
       rotuloConfirmar: 'Confirmar permanente',
       tom: 'alerta',
-      onConfirmar: () => executarPermanenteGratis(aluno),
+      onConfirmar: () =>
+        executarAcao(aluno, 'GRANT_PERMANENT', {}, (r) =>
+          Number(r.recorrenciasCanceladas) > 0
+            ? `${aluno.email} agora tem acesso permanente. A cobrança no cartão foi cancelada.`
+            : `${aluno.email} agora tem acesso permanente gratuito.`
+        ),
     });
   };
 
   const solicitarCancelarStripe = (aluno: RegistroAlunoAdmin) => {
     setConfirmacao({
-      titulo: 'Cancelar recorrência na Stripe',
-      descricao: `As cobranças recorrentes futuras de ${aluno.email} serão encerradas na Stripe, mas o prazo de acesso atual já pago será preservado no aplicativo.`,
+      titulo: 'Cancelar recorrência no cartão',
+      descricao: `As próximas cobranças de ${aluno.email} serão encerradas na Stripe. O período já pago continua valendo. Nenhum valor é devolvido por aqui.`,
       rotuloConfirmar: 'Cancelar recorrência',
       tom: 'alerta',
-      onConfirmar: () => executarCancelamentoStripeAvulso(aluno),
+      onConfirmar: () =>
+        executarAcao(aluno, 'CANCEL_STRIPE', {}, (r) =>
+          Number(r.recorrenciasCanceladas) > 0
+            ? `Recorrência de ${aluno.email} cancelada na Stripe.`
+            : `Nenhuma recorrência ativa encontrada na Stripe para ${aluno.email}.`
+        ),
     });
   };
 
   const solicitarBloqueio = (aluno: RegistroAlunoAdmin) => {
     setConfirmacao({
       titulo: 'Bloquear acesso do aluno',
-      descricao: `O acesso de ${aluno.email} será marcado como expirado imediatamente e o aluno verá a tela de assinatura até nova liberação.`,
+      descricao: `${aluno.email} perde o acesso agora e a cobrança no cartão, se houver, é cancelada. Nenhum valor é devolvido: para isso, use "Reembolsar" no pagamento.`,
       rotuloConfirmar: 'Bloquear acesso',
       tom: 'perigo',
-      onConfirmar: () => executarBloqueio(aluno),
+      onConfirmar: () => executarAcao(aluno, 'BLOCK_ACCESS', {}, `Acesso bloqueado para ${aluno.email}.`),
+    });
+  };
+
+  const solicitarReembolso = (
+    aluno: RegistroAlunoAdmin,
+    pagamento: PagamentoAluno,
+    valorCentavos: number,
+    motivo: string
+  ) => {
+    const valor = formatarBRL(valorCentavos / 100);
+    const total = valorCentavos === pagamento.valorCentavos - pagamento.reembolsadoCentavos;
+    const efeito = !total
+      ? 'O acesso do aluno não muda.'
+      : pagamento.metodo === 'pix'
+        ? 'Os dias desta compra saem do prazo do aluno.'
+        : 'Se for a cobrança do período atual, a renovação é cancelada e o acesso termina agora.';
+    setConfirmacao({
+      titulo: `Devolver ${valor}`,
+      descricao: `${valor} voltam para ${aluno.email} pelo mesmo meio de pagamento. ${efeito} Um reembolso não pode ser desfeito.`,
+      rotuloConfirmar: `Devolver ${valor}`,
+      tom: 'perigo',
+      onConfirmar: () =>
+        executar(
+          aluno,
+          '/api/admin/refund',
+          { uid: aluno.uid, cobrancaId: pagamento.id, motivo, ...(total ? {} : { valorCentavos }) },
+          `${valor} devolvidos para ${aluno.email}.`
+        ).then(() => carregarReceita()),
     });
   };
 
   const totalAlertas =
-    metricas.trialsVencendo3d + metricas.pixVencendo3d + metricas.inativos7d;
+    metricas.pedidosReembolso +
+    metricas.cobrancasComProblema +
+    metricas.trialsVencendo3d +
+    metricas.pixVencendo3d +
+    metricas.inativos7d;
 
   const abas: { id: AbaPainelAdmin; rotulo: string; contador?: number }[] = [
     { id: 'visao', rotulo: 'Visão geral' },
@@ -856,7 +654,10 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({ aberto, aoFechar }) => {
             id="admin-panel-title"
             className="text-sm font-bold text-slate-900 dark:text-[#e6e6eb] whitespace-nowrap truncate"
           >
-            MetaConcursos <span className="font-normal text-slate-400">/</span> Admin
+            <span className="hidden sm:inline">
+              MetaConcursos <span className="font-normal text-slate-400">/</span>{' '}
+            </span>
+            Admin
           </h1>
           {ultimaAtualizacao && (
             <span className="hidden md:inline text-[11px] font-mono tabular-nums text-slate-400 dark:text-[#848494] whitespace-nowrap">
@@ -873,6 +674,8 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({ aberto, aoFechar }) => {
               void carregarDados();
               void consultarBillingStatus();
               void carregarAuditoria();
+              void carregarReceita();
+              setVersaoPagamentos((v) => v + 1);
             }}
             disabled={carregando || carregandoAuditoria}
             className="px-3 py-1.5 rounded-lg border border-slate-300 dark:border-[#23232c] bg-white dark:bg-[#101016] hover:bg-slate-50 dark:hover:bg-[#1a1a22] text-xs font-medium text-slate-700 dark:text-[#cfcfd8] inline-flex items-center gap-1.5 whitespace-nowrap shrink-0 cursor-pointer disabled:opacity-50"
@@ -966,6 +769,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({ aberto, aoFechar }) => {
             <AdminOverviewTab
               metricas={metricas}
               serieMensal={serieMensal}
+              receitaReal={Boolean(receita)}
               carregando={carregando}
               onIrParaAssinantes={irParaAssinantes}
               onIrParaAlertas={irParaAlertas}
@@ -1012,9 +816,11 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({ aberto, aoFechar }) => {
             <AdminBillingTab
               billingStatus={billingStatus}
               metricas={metricas}
+              receita={receita}
               carregandoBilling={carregandoBilling}
               onReverificar={() => {
                 void consultarBillingStatus();
+                void carregarReceita();
               }}
             />
           )}
@@ -1042,6 +848,10 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({ aberto, aoFechar }) => {
         onSolicitarPermanente={solicitarPermanente}
         onSolicitarCancelarStripe={solicitarCancelarStripe}
         onSolicitarBloqueio={solicitarBloqueio}
+        versaoPagamentos={versaoPagamentos}
+        obterIdToken={obterIdToken}
+        onSolicitarReembolso={solicitarReembolso}
+        onEncerrarPedidoReembolso={encerrarPedidoReembolso}
       />
 
       <AdminConfirmDialog

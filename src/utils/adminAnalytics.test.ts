@@ -7,6 +7,7 @@ import {
   filtrarRegistrosAdmin,
   ordenarRegistrosAdmin,
   construirSerieAtividade14Dias,
+  construirSerieMensalAdmin,
   sanitizarCelulaCSV,
   gerarCsvAssinantes,
   validarDiasExtensao,
@@ -72,7 +73,7 @@ function montarBase() {
       gatewayProvider: 'manual_admin',
       trialEndsAt: new Date('2026-10-01T00:00:00Z'),
       accessUntil: DATA_ACESSO_PERMANENTE,
-      notes: '=SUM(A1:A10) cortesia especial',
+      notes: 'Acesso permanente gratuito concedido pelo admin',
     },
     {
       uid: 'u5',
@@ -108,10 +109,72 @@ function montarBase() {
     },
   ];
 
-  return construirRegistrosAlunosAdmin({ perfis, assinaturas, progressos, concursosMeta: CONCURSOS_META, agora: AGORA });
+  return construirRegistrosAlunosAdmin({
+    perfis,
+    assinaturas,
+    progressos,
+    concursosMeta: CONCURSOS_META,
+    notasInternas: new Map([['u4', '=SUM(A1:A10) cortesia especial']]),
+    agora: AGORA,
+  });
+}
+
+function registroDe(assinatura: Partial<AssinaturaRegistro>) {
+  const base = {
+    uid: 'x', email: 'x@ex.com', status: 'active', planId: 'mensal', gatewayProvider: 'stripe',
+    gatewayCustomerId: 'cus_1', gatewaySubscriptionId: 'sub_1',
+    trialEndsAt: new Date('2026-11-01T00:00:00Z'), accessUntil: new Date('2027-01-10T12:00:00Z'),
+  } as const;
+  return construirRegistrosAlunosAdmin({
+    perfis: [{ uid: 'x', email: 'x@ex.com', displayName: 'X', concursoAtivoId: 'pmma-soldado', role: 'ALUNO' }],
+    assinaturas: [{ ...base, ...assinatura }],
+    progressos: [],
+    concursosMeta: CONCURSOS_META,
+    agora: AGORA,
+  });
 }
 
 describe('adminAnalytics', () => {
+  it('separa nota interna de último evento de cobrança', () => {
+    const u4 = montarBase().find((r) => r.uid === 'u4')!;
+    assert.match(u4.notas, /cortesia especial/);
+    assert.match(u4.ultimoEvento, /concedido pelo admin/);
+  });
+
+  it('filas de cobrança: pedido de reembolso, cartão recusado, contestação e renovação cancelada', () => {
+    const filas = (a: Partial<AssinaturaRegistro>) => {
+      const alertas = classificarAlertasAdmin(registroDe(a), AGORA);
+      return Object.entries(alertas).filter(([, l]) => l.length > 0).map(([id]) => id);
+    };
+    assert.deepEqual(filas({}), []);
+    assert.deepEqual(filas({ refundRequestedAt: new Date('2026-12-19T00:00:00Z'), refundRequestReason: 'desisti' }), ['reembolso_pedido']);
+    assert.deepEqual(filas({ status: 'past_due' }), ['cobranca_problema']);
+    assert.deepEqual(filas({ cancelAtPeriodEnd: true }), ['renovacao_cancelada']);
+    assert.deepEqual(filas({ notes: 'ATENÇÃO: o reembolso de R$ 39,90 falhou no banco.' }), ['cobranca_problema']);
+  });
+
+  it('cartão recusado dentro da folga conta como atraso, não como bloqueado, e renovação desligada não é automática', () => {
+    const atrasado = registroDe({ status: 'past_due', accessUntil: new Date('2026-12-22T12:00:00Z') });
+    const m = calcularMetricasPainelAdmin(atrasado, AGORA);
+    assert.equal(m.emAtraso, 1);
+    assert.equal(m.bloqueados, 0);
+    const vencido = registroDe({ status: 'past_due', accessUntil: new Date('2026-12-19T12:00:00Z') });
+    assert.equal(calcularMetricasPainelAdmin(vencido, AGORA).bloqueados, 1);
+    assert.equal(registroDe({})[0].temRenovacaoAutomatica, true);
+    const [desligado] = registroDe({ cancelAtPeriodEnd: true });
+    assert.equal(desligado.temRenovacaoAutomatica, false);
+    assert.equal(desligado.renovacaoDesligada, true);
+  });
+
+  it('gráfico mensal usa a receita da Stripe quando ela está disponível', () => {
+    const registros = registroDe({ lastPaymentAt: new Date('2026-12-05T12:00:00Z') });
+    const estimada = construirSerieMensalAdmin(registros, [], AGORA);
+    assert.equal(estimada.at(-1)!.receitaEstimadaReais, 39.9);
+    const real = construirSerieMensalAdmin(registros, [], AGORA, 6, new Map([['2026-12', 120.5]]));
+    assert.equal(real.at(-1)!.receitaEstimadaReais, 120.5);
+    assert.equal(real[0].receitaEstimadaReais, 0);
+  });
+
   it('cruza perfis, assinaturas, progresso e calcula MRR excluindo permanentes e trials', () => {
     const registros = montarBase();
     assert.equal(registros.length, 5);

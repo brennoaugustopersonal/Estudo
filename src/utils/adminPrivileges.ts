@@ -5,6 +5,8 @@ export const ACOES_AUDITORIA_ADMIN = [
   'GRANT_PERMANENT',
   'BLOCK_ACCESS',
   'CANCEL_STRIPE',
+  'REFUND',
+  'CLOSE_REFUND_REQUEST',
   'UPDATE_NOTE',
 ] as const;
 
@@ -20,7 +22,9 @@ export const ROTULOS_ACAO_AUDITORIA: Record<AcaoAuditoriaAdmin, string> = {
   GRANT_CUSTOM_DATE: 'Cortesia customizada',
   GRANT_PERMANENT: 'Acesso permanente',
   BLOCK_ACCESS: 'Acesso bloqueado',
-  CANCEL_STRIPE: 'Recorrência Stripe cancelada',
+  CANCEL_STRIPE: 'Recorrência cancelada',
+  REFUND: 'Reembolso',
+  CLOSE_REFUND_REQUEST: 'Pedido de reembolso encerrado',
   UPDATE_NOTE: 'Nota interna',
 };
 
@@ -49,7 +53,6 @@ export interface PayloadValidadoAcaoAdmin {
   planId?: PlanoComercialAdminId;
   dataFimIso?: string;
   nota?: string;
-  qtdCanceladasStripe?: number;
   resumo: string;
   detalhes: Record<string, string | number>;
 }
@@ -138,7 +141,8 @@ export function validarRequisicaoAcaoAdmin(
   }
   const body = raw as Record<string, unknown>;
   const acaoRaw = typeof body.acao === 'string' ? body.acao.trim() : '';
-  if (!ACOES_AUDITORIA_ADMIN.includes(acaoRaw as AcaoAuditoriaAdmin)) {
+  // Reembolso mexe com dinheiro e tem rota própria, que confere o pagamento na Stripe.
+  if (acaoRaw === 'REFUND' || !ACOES_AUDITORIA_ADMIN.includes(acaoRaw as AcaoAuditoriaAdmin)) {
     return { ok: false, erro: 'Ação administrativa inválida.' };
   }
   const acao = acaoRaw as AcaoAuditoriaAdmin;
@@ -233,22 +237,14 @@ export function validarRequisicaoAcaoAdmin(
   }
 
   if (acao === 'GRANT_PERMANENT') {
-    const qtd = Number(body.qtdCanceladasStripe ?? 0);
-    const qtdCanceladasStripe = Number.isInteger(qtd) && qtd >= 0 && qtd <= 100 ? qtd : 0;
     return {
       ok: true,
       dados: {
         acao,
         targetUid,
         targetEmail,
-        qtdCanceladasStripe,
-        resumo: sanitizarTextoSimples(
-          qtdCanceladasStripe > 0
-            ? `Acesso permanente liberado (${qtdCanceladasStripe} recorrência(s) Stripe cancelada(s))`
-            : 'Acesso permanente gratuito liberado',
-          240
-        ),
-        detalhes: { qtdCanceladasStripe },
+        resumo: 'Acesso permanente gratuito liberado',
+        detalhes: {},
       },
     };
   }
@@ -267,22 +263,30 @@ export function validarRequisicaoAcaoAdmin(
   }
 
   if (acao === 'CANCEL_STRIPE') {
-    const qtd = Number(body.qtdCanceladasStripe ?? 0);
-    const qtdCanceladasStripe = Number.isInteger(qtd) && qtd >= 0 && qtd <= 100 ? qtd : 0;
     return {
       ok: true,
       dados: {
         acao,
         targetUid,
         targetEmail,
-        qtdCanceladasStripe,
+        resumo: 'Recorrência no cartão encerrada',
+        detalhes: {},
+      },
+    };
+  }
+
+  if (acao === 'CLOSE_REFUND_REQUEST') {
+    return {
+      ok: true,
+      dados: {
+        acao,
+        targetUid,
+        targetEmail,
         resumo: sanitizarTextoSimples(
-          qtdCanceladasStripe > 0
-            ? `Recorrência Stripe cancelada (${qtdCanceladasStripe}) mantendo prazo atual`
-            : 'Verificação Stripe sem recorrência ativa',
+          motivoExtra ? `Pedido de reembolso encerrado: ${motivoExtra}` : 'Pedido de reembolso encerrado sem devolução',
           240
         ),
-        detalhes: { qtdCanceladasStripe },
+        detalhes: {},
       },
     };
   }
@@ -302,4 +306,44 @@ export function validarRequisicaoAcaoAdmin(
       detalhes: { tamanhoNota: nota.length },
     },
   };
+}
+
+/** Ações que encerram a cobrança no cartão antes de mudar o acesso. */
+export const ACOES_QUE_CANCELAM_RECORRENCIA: ReadonlySet<AcaoAuditoriaAdmin> = new Set([
+  'GRANT_PERMANENT',
+  'BLOCK_ACCESS',
+  'CANCEL_STRIPE',
+]);
+
+export interface PedidoReembolsoAdmin {
+  uid: string;
+  cobrancaId: string;
+  motivo: string;
+  /** Ausente = devolver tudo o que resta. */
+  valorCentavos?: number;
+}
+
+export function validarPedidoReembolsoAdmin(
+  raw: unknown
+): { ok: true; dados: PedidoReembolsoAdmin } | { ok: false; erro: string } {
+  const body = raw && typeof raw === 'object' ? (raw as Record<string, unknown>) : {};
+  const uid = typeof body.uid === 'string' ? body.uid.trim() : '';
+  if (!REGEX_UID.test(uid)) return { ok: false, erro: 'Identificador do aluno inválido.' };
+  const cobrancaId = typeof body.cobrancaId === 'string' ? body.cobrancaId.trim() : '';
+  if (!/^(ch|py)_[a-zA-Z0-9_]{1,120}$/.test(cobrancaId)) return { ok: false, erro: 'Pagamento inválido.' };
+  const motivo = sanitizarTextoSimples(body.motivo, 200);
+  if (motivo.length < 3) return { ok: false, erro: 'Escreva o motivo do reembolso.' };
+  if (body.valorCentavos === undefined || body.valorCentavos === null) {
+    return { ok: true, dados: { uid, cobrancaId, motivo } };
+  }
+  const valorCentavos = Number(body.valorCentavos);
+  if (!Number.isInteger(valorCentavos) || valorCentavos < 1) {
+    return { ok: false, erro: 'Informe um valor de reembolso válido.' };
+  }
+  return { ok: true, dados: { uid, cobrancaId, motivo, valorCentavos } };
+}
+
+/** Texto livre digitado pelo aluno no pedido de reembolso. */
+export function sanitizarMotivoReembolso(valor: unknown): string {
+  return sanitizarTextoSimples(valor, 300);
 }

@@ -30,6 +30,7 @@ function formatarDataHora(valor: unknown): string {
 function corAcaoTexto(acao: AcaoAuditoriaAdmin): string {
   switch (acao) {
     case 'BLOCK_ACCESS':
+    case 'REFUND':
       return 'text-rose-700 dark:text-rose-300';
     case 'GRANT_PERMANENT':
     case 'GRANT_PLAN':
@@ -69,7 +70,7 @@ export const AdminAuditTab: React.FC<AdminAuditTabProps> = ({ logs, carregando, 
             Trilha de auditoria administrativa
           </h2>
           <p className="text-xs text-slate-500 dark:text-[#9898a6]">
-            Registros imutáveis das ações de acesso, planos, bloqueios e notas internas (últimos 200 eventos).
+            Registros imutáveis das ações de acesso, planos, reembolsos, bloqueios e notas internas (últimos 200 eventos).
           </p>
         </div>
 
@@ -158,7 +159,7 @@ export const AdminAuditTab: React.FC<AdminAuditTabProps> = ({ logs, carregando, 
                     </p>
                     <p className="text-[11px] text-slate-500 dark:text-[#848494] mt-0.5">
                       {logs.length === 0
-                        ? 'Toda liberação de plano, prorrogação, bloqueio, cancelamento Stripe ou nota salva aparecerá aqui automaticamente.'
+                        ? 'Toda liberação de plano, prorrogação, bloqueio, cancelamento, reembolso ou nota salva aparecerá aqui automaticamente.'
                         : 'Limpe a busca ou troque o filtro de ação para visualizar outros eventos.'}
                     </p>
                   </td>

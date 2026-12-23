@@ -29,7 +29,13 @@ export interface AssinaturaRegistro {
   trialEndsAt: unknown;
   accessUntil: unknown;
   lastPaymentAt?: unknown;
+  /** Último acontecimento da assinatura, escrito pelo sistema. A nota do admin fica em adminNotes. */
   notes?: string;
+  /** Renovação automática desligada: o acesso vale até accessUntil e não há nova cobrança. */
+  cancelAtPeriodEnd?: boolean;
+  /** Pedido de reembolso feito pelo aluno em Minha Conta. */
+  refundRequestedAt?: unknown;
+  refundRequestReason?: string;
   createdAt?: unknown;
   updatedAt?: unknown;
 }
@@ -170,12 +176,14 @@ export function calcularStatusAcesso(
     };
   }
 
+  // Cartão recusado na renovação: a folga gravada em accessUntil dá tempo de atualizar o pagamento.
   if (assinatura.status === 'past_due') {
+    const naFolga = Boolean(accessUntil && accessUntil.getTime() > agora.getTime());
     return {
-      temAcesso: false,
+      temAcesso: naFolga,
       estado: 'past_due',
       diasRestantesTrial: 0,
-      diasRestantesAcesso: 0,
+      diasRestantesAcesso: naFolga && accessUntil ? diasAte(accessUntil, agora) : 0,
       expiraEmIso: accessUntil ? accessUntil.toISOString() : null,
     };
   }
@@ -257,8 +265,40 @@ export function obterRotuloStatusAssinatura(
   }
 }
 
+/** Prazo do art. 49 do Código de Defesa do Consumidor para desistir de compra feita pela internet. */
+export const DIAS_ARREPENDIMENTO = 7;
+
+/** Folga de acesso enquanto a Stripe tenta de novo um cartão recusado na renovação. */
+export const DIAS_TOLERANCIA_RENOVACAO = 3;
+
+export interface SituacaoReembolsoAluno {
+  /** Há pagamento da Stripe nesta conta que pode ser devolvido. */
+  podePedir: boolean;
+  pedidoEm: Date | null;
+  /** O último pagamento ainda está dentro do prazo de desistência. */
+  dentroDoPrazo: boolean;
+  prazoAte: Date | null;
+}
+
+export function obterSituacaoReembolso(
+  assinatura: Partial<AssinaturaRegistro> | null | undefined,
+  agora: Date = new Date()
+): SituacaoReembolsoAluno {
+  const pago = normalizarData(assinatura?.lastPaymentAt);
+  const pedidoEm = normalizarData(assinatura?.refundRequestedAt);
+  if (!pago || !assinatura?.gatewayCustomerId) {
+    return { podePedir: false, pedidoEm, dentroDoPrazo: false, prazoAte: null };
+  }
+  const prazoAte = new Date(pago.getTime() + DIAS_ARREPENDIMENTO * 24 * 60 * 60 * 1000);
+  const dentroDoPrazo = agora.getTime() <= prazoAte.getTime();
+  // 'canceled' é o que fica depois de um reembolso ou contestação: não há mais o que devolver.
+  const planoEmUso = assinatura.status === 'active' || assinatura.status === 'past_due';
+  const podePedir = planoEmUso || (dentroDoPrazo && assinatura.status !== 'canceled');
+  return { podePedir, pedidoEm, dentroDoPrazo, prazoAte };
+}
+
 export interface AvisoVencimentoAcesso {
-  tipo: 'trial' | 'pix';
+  tipo: 'trial' | 'pix' | 'cartao_recusado' | 'renovacao_cancelada';
   diasRestantes: number;
   mensagem: string;
   textoBotao: string;
@@ -294,10 +334,35 @@ export function obterAvisoVencimentoAcesso(
     };
   }
 
-  const temRenovacaoAutomatica = Boolean(assinatura?.gatewaySubscriptionId?.trim());
+  if (statusAcesso.estado === 'past_due') {
+    const d = statusAcesso.diasRestantesAcesso;
+    return {
+      tipo: 'cartao_recusado',
+      diasRestantes: d,
+      mensagem: `O cartão foi recusado na renovação. Atualize o pagamento em até ${d} ${d === 1 ? 'dia' : 'dias'} para não perder o acesso.`,
+      textoBotao: 'Atualizar cartão',
+    };
+  }
+
+  const temCartao = Boolean(assinatura?.gatewaySubscriptionId?.trim());
+  const renovacaoCancelada = temCartao && Boolean(assinatura?.cancelAtPeriodEnd);
   if (
     statusAcesso.estado === 'active' &&
-    !temRenovacaoAutomatica &&
+    renovacaoCancelada &&
+    statusAcesso.diasRestantesAcesso <= 3
+  ) {
+    const d = statusAcesso.diasRestantesAcesso;
+    return {
+      tipo: 'renovacao_cancelada',
+      diasRestantes: d,
+      mensagem: `Você cancelou a renovação e seu acesso termina em ${d} ${d === 1 ? 'dia' : 'dias'}.`,
+      textoBotao: 'Reativar renovação',
+    };
+  }
+
+  if (
+    statusAcesso.estado === 'active' &&
+    !temCartao &&
     statusAcesso.diasRestantesAcesso > 0 &&
     statusAcesso.diasRestantesAcesso <= 3
   ) {
@@ -307,8 +372,8 @@ export function obterAvisoVencimentoAcesso(
       diasRestantes: d,
       mensagem:
         d === 1
-          ? 'Seu acesso atual (Pix / sem renovação automática) vence em 1 dia.'
-          : `Seu acesso atual (Pix / sem renovação automática) vence em ${d} dias.`,
+          ? 'Seu acesso termina em 1 dia e não renova sozinho.'
+          : `Seu acesso termina em ${d} dias e não renova sozinho.`,
       textoBotao: 'Renovar agora',
     };
   }

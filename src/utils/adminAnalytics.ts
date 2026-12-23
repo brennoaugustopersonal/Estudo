@@ -65,7 +65,14 @@ export interface RegistroAlunoAdmin {
   favoritasQtd: number;
   ultimaAtividadeEm: Date | null;
   diasSemEstudar: number | null;
+  /** Nota interna do admin (coleção adminNotes); o aluno não tem acesso. */
   notas: string;
+  /** Último acontecimento da assinatura registrado pelo sistema. */
+  ultimoEvento: string;
+  /** Renovação desligada, com o período pago ainda valendo. */
+  renovacaoDesligada: boolean;
+  pedidoReembolsoEm: Date | null;
+  pedidoReembolsoMotivo: string;
 }
 
 export type FiltroStatusAdmin =
@@ -100,7 +107,10 @@ export type TipoFilaAlertaAdmin =
   | 'trial_vencendo'
   | 'pix_vencendo'
   | 'inativos'
-  | 'expirados_recentes';
+  | 'expirados_recentes'
+  | 'reembolso_pedido'
+  | 'cobranca_problema'
+  | 'renovacao_cancelada';
 
 export interface MetricasPainelAdmin {
   totalAlunos: number;
@@ -117,6 +127,10 @@ export interface MetricasPainelAdmin {
   pixVencendo3d: number;
   inativos7d: number;
   expiradosRecentes14d: number;
+  pedidosReembolso: number;
+  cobrancasComProblema: number;
+  renovacoesCanceladas: number;
+  novasContas7d: number;
   totalQuestoesResolvidas: number;
   mediaQuestoesPorAluno: number;
   alunosComEstudo: number;
@@ -146,6 +160,10 @@ export const LIMITE_MIN_DIAS_ESTENDER = 1;
 export const LIMITE_MAX_DIAS_ESTENDER = 3650;
 
 const MS_POR_DIA = 24 * 60 * 60 * 1000;
+
+// Textos gravados pelo webhook em `notes` (src/utils/stripeWebhookSync.ts).
+const REGEX_RENOVACAO_ENCERRADA = /^(Renovação encerrada|Recorrência cancelada pelo admin: acesso mantido)/;
+const REGEX_COBRANCA_COM_PROBLEMA = /^(ATENÇÃO|Contestação|Consulta do banco)/;
 
 function parseDataIsoLocal(chaveData: string): Date | null {
   if (!/^\d{4}-\d{2}-\d{2}$/.test(chaveData)) return null;
@@ -206,6 +224,7 @@ export function construirRegistrosAlunosAdmin(params: {
   assinaturas: AssinaturaRegistro[];
   progressos: { uid: string; data: ProgressoCompacto; updatedAt?: unknown }[];
   concursosMeta: ConcursoResumoMeta[];
+  notasInternas?: ReadonlyMap<string, string>;
   agora?: Date;
 }): RegistroAlunoAdmin[] {
   const agora = params.agora ?? new Date();
@@ -251,7 +270,13 @@ export function construirRegistrosAlunosAdmin(params: {
     const ehLiberacaoManual = assinatura?.gatewayProvider === 'manual_admin';
     const isPagoAtivo = acessoAtivo && !ehLiberacaoManual;
     const isCortesiaAtiva = acessoAtivo && ehLiberacaoManual;
-    const temRenovacaoAutomatica = Boolean(assinatura?.gatewaySubscriptionId?.trim());
+    const temRenovacaoAutomatica =
+      Boolean(assinatura?.gatewaySubscriptionId?.trim()) &&
+      !assinatura?.cancelAtPeriodEnd &&
+      (assinatura?.status === 'active' || assinatura?.status === 'past_due');
+    const ultimoEvento = assinatura?.notes || '';
+    const renovacaoDesligada =
+      isPagoAtivo && (Boolean(assinatura?.cancelAtPeriodEnd) || REGEX_RENOVACAO_ENCERRADA.test(ultimoEvento));
 
     const email = (assinatura?.email || perfil?.email || '').trim();
     const nome = (perfil?.displayName || email.split('@')[0] || 'Aluno sem nome').trim();
@@ -305,7 +330,11 @@ export function construirRegistrosAlunosAdmin(params: {
       favoritasQtd: progresso ? progresso.questoesFavoritas.length : 0,
       ultimaAtividadeEm,
       diasSemEstudar,
-      notas: assinatura?.notes || '',
+      notas: params.notasInternas?.get(uid) || '',
+      ultimoEvento,
+      renovacaoDesligada,
+      pedidoReembolsoEm: normalizarData(assinatura?.refundRequestedAt),
+      pedidoReembolsoMotivo: assinatura?.refundRequestReason || '',
     });
   }
 
@@ -320,6 +349,11 @@ export function classificarAlertasAdmin(
   const pixVencendo: RegistroAlunoAdmin[] = [];
   const inativos: RegistroAlunoAdmin[] = [];
   const expiradosRecentes: RegistroAlunoAdmin[] = [];
+  const reembolsoPedido = registros.filter((r) => r.pedidoReembolsoEm);
+  const cobrancaProblema = registros.filter(
+    (r) => !r.isPermanente && (r.acesso.estado === 'past_due' || REGEX_COBRANCA_COM_PROBLEMA.test(r.ultimoEvento))
+  );
+  const renovacaoCancelada = registros.filter((r) => r.renovacaoDesligada);
 
   for (const r of registros) {
     if (
@@ -364,7 +398,15 @@ export function classificarAlertasAdmin(
   inativos.sort((a, b) => (b.diasSemEstudar ?? 0) - (a.diasSemEstudar ?? 0));
   expiradosRecentes.sort((a, b) => (b.vencimentoEm?.getTime() ?? 0) - (a.vencimentoEm?.getTime() ?? 0));
 
+  // Pedido mais antigo primeiro: o prazo de resposta conta a partir dele.
+  reembolsoPedido.sort((a, b) => (a.pedidoReembolsoEm?.getTime() ?? 0) - (b.pedidoReembolsoEm?.getTime() ?? 0));
+  cobrancaProblema.sort(porVencimentoAsc);
+  renovacaoCancelada.sort(porVencimentoAsc);
+
   return {
+    reembolso_pedido: reembolsoPedido,
+    cobranca_problema: cobrancaProblema,
+    renovacao_cancelada: renovacaoCancelada,
     trial_vencendo: trialVencendo,
     pix_vencendo: pixVencendo,
     inativos,
@@ -397,7 +439,7 @@ export function calcularMetricasPainelAdmin(
       emTeste++;
     } else if (r.acesso.estado === 'past_due') {
       emAtraso++;
-      bloqueados++;
+      if (!r.acesso.temAcesso) bloqueados++;
     } else if (r.isPagoAtivo) {
       ativosPagos++;
     } else if (r.isCortesiaAtiva) {
@@ -480,6 +522,10 @@ export function calcularMetricasPainelAdmin(
     pixVencendo3d: alertas.pix_vencendo.length,
     inativos7d: alertas.inativos.length,
     expiradosRecentes14d: alertas.expirados_recentes.length,
+    pedidosReembolso: alertas.reembolso_pedido.length,
+    cobrancasComProblema: alertas.cobranca_problema.length,
+    renovacoesCanceladas: alertas.renovacao_cancelada.length,
+    novasContas7d: registros.filter((r) => r.cadastroEm && agora.getTime() - r.cadastroEm.getTime() <= 7 * MS_POR_DIA).length,
     totalQuestoesResolvidas,
     mediaQuestoesPorAluno:
       registros.length > 0 ? Math.round(totalQuestoesResolvidas / registros.length) : 0,
@@ -625,7 +671,9 @@ export function construirSerieMensalAdmin(
   registros: RegistroAlunoAdmin[],
   auditLogs: { acao: string; createdAt?: unknown }[] = [],
   agora: Date = new Date(),
-  quantidadeMeses = 6
+  quantidadeMeses = 6,
+  /** Receita líquida real por mês (Stripe). Sem ela, estima pelo último pagamento de cada aluno. */
+  receitaReal?: ReadonlyMap<string, number>
 ): SerieMensalAdminPonto[] {
   const meses: SerieMensalAdminPonto[] = [];
   const indiceMes = new Map<string, SerieMensalAdminPonto>();
@@ -699,6 +747,10 @@ export function construirSerieMensalAdmin(
     }
   }
 
+  if (receitaReal) {
+    for (const ponto of meses) ponto.receitaEstimadaReais = receitaReal.get(ponto.chaveMes) ?? 0;
+  }
+
   return meses;
 }
 
@@ -736,6 +788,8 @@ export function gerarCsvAssinantes(registros: RegistroAlunoAdmin[]): string {
     'Última Atividade',
     'Dias sem Estudar',
     'Notas Internas',
+    'Último Evento de Cobrança',
+    'Pedido de Reembolso',
   ];
 
   const linhas = registros.map((r) => [
@@ -762,6 +816,8 @@ export function gerarCsvAssinantes(registros: RegistroAlunoAdmin[]): string {
     r.ultimaAtividadeEm ? r.ultimaAtividadeEm.toLocaleDateString('pt-BR') : '',
     r.diasSemEstudar ?? '',
     r.notas,
+    r.ultimoEvento,
+    r.pedidoReembolsoEm ? r.pedidoReembolsoEm.toLocaleDateString('pt-BR') : '',
   ]);
 
   const conteudo = [cabecalho, ...linhas]

@@ -19,7 +19,7 @@ import { sendPasswordResetEmail } from 'firebase/auth';
 import { auth } from '../firebase';
 import { useAuth } from '../context/AuthContext';
 import { useApp } from '../context/AppContext';
-import { obterRotuloPlano, obterRotuloStatusAssinatura } from '../utils/subscription';
+import { obterRotuloPlano, obterRotuloStatusAssinatura, obterSituacaoReembolso } from '../utils/subscription';
 import { baixarDadosLgpdUsuario } from '../utils/lgpdExport';
 
 interface AccountModalProps {
@@ -46,6 +46,40 @@ export const AccountModal: React.FC<AccountModalProps> = ({
   const [erroPortal, setErroPortal] = useState<string | null>(null);
   const [enviandoReset, setEnviandoReset] = useState(false);
   const [avisoSeguranca, setAvisoSeguranca] = useState<string | null>(null);
+
+  const [formReembolso, setFormReembolso] = useState(false);
+  const [motivoReembolso, setMotivoReembolso] = useState('');
+  const [enviandoReembolso, setEnviandoReembolso] = useState(false);
+
+  const reembolso = obterSituacaoReembolso(assinatura);
+  const renovacaoCancelada =
+    statusAcesso.estado === 'active' && Boolean(assinatura?.gatewaySubscriptionId && assinatura.cancelAtPeriodEnd);
+
+  const enviarPedidoReembolso = async (corpo: { motivo: string } | { cancelar: true }) => {
+    setEnviandoReembolso(true);
+    setErroPortal(null);
+    setAvisoSeguranca(null);
+    try {
+      const token = await obterIdToken();
+      const resp = await fetch('/api/billing/refund-request', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', ...(token ? { Authorization: `Bearer ${token}` } : {}) },
+        body: JSON.stringify(corpo),
+      });
+      const dados = (await resp.json()) as { ok?: boolean; error?: string };
+      if (!resp.ok || !dados.ok) {
+        setErroPortal(dados.error || 'Não foi possível registrar o pedido agora.');
+        return;
+      }
+      setFormReembolso(false);
+      setMotivoReembolso('');
+      setAvisoSeguranca('cancelar' in corpo ? 'Pedido de reembolso retirado.' : 'Pedido de reembolso enviado para análise.');
+    } catch {
+      setErroPortal('Sem conexão para registrar o pedido. Tente de novo em instantes.');
+    } finally {
+      setEnviandoReembolso(false);
+    }
+  };
 
   const provedorPrincipal = user?.providerData?.[0]?.providerId ?? 'password';
   const ehContaSenha = provedorPrincipal === 'password';
@@ -130,8 +164,8 @@ export const AccountModal: React.FC<AccountModalProps> = ({
         if (e.target === e.currentTarget) aoFechar();
       }}
     >
-      <div className="w-full max-w-md bg-white dark:bg-[#121218] border border-slate-200 dark:border-[#23232c] rounded-2xl shadow-2xl overflow-hidden animate-modal-enter">
-        <div className="px-6 py-4 border-b border-slate-100 dark:border-[#1b1b22] flex items-center justify-between">
+      <div className="w-full max-w-md max-h-full flex flex-col bg-white dark:bg-[#121218] border border-slate-200 dark:border-[#23232c] rounded-2xl shadow-2xl overflow-hidden animate-modal-enter">
+        <div className="shrink-0 px-6 py-4 border-b border-slate-100 dark:border-[#1b1b22] flex items-center justify-between">
           <h2
             id="account-modal-title"
             className="text-base font-bold text-slate-900 dark:text-[#e6e6eb]"
@@ -148,7 +182,7 @@ export const AccountModal: React.FC<AccountModalProps> = ({
           </button>
         </div>
 
-        <div className="p-6 space-y-5">
+        <div className="p-6 space-y-5 overflow-y-auto overscroll-contain">
           {/* Perfil */}
           <div className="flex items-center gap-3">
             {user.photoURL ? (
@@ -221,13 +255,30 @@ export const AccountModal: React.FC<AccountModalProps> = ({
               <div className="flex items-center justify-between">
                 <span className="text-slate-500 dark:text-[#9898a6] inline-flex items-center gap-1.5">
                   <CalendarClock className="w-3.5 h-3.5" />
-                  {statusAcesso.estado === 'trialing' ? 'Teste até' : 'Válido até'}
+                  {statusAcesso.estado === 'trialing'
+                    ? 'Teste até'
+                    : statusAcesso.temAcesso
+                    ? 'Válido até'
+                    : 'Venceu em'}
                 </span>
                 <span className="font-mono tabular-nums font-semibold text-slate-900 dark:text-[#facc15]">
-                  {new Date(statusAcesso.expiraEmIso).toLocaleDateString('pt-BR')} (
-                  {statusAcesso.diasRestantesAcesso}d)
+                  {new Date(statusAcesso.expiraEmIso).toLocaleDateString('pt-BR')}
+                  {statusAcesso.temAcesso && ` (${statusAcesso.diasRestantesAcesso}d)`}
                 </span>
               </div>
+            )}
+
+            {!isAdmin && !statusAcesso.isPermanente && temAssinaturaCartao && statusAcesso.estado === 'active' && (
+              <p className="text-xs leading-relaxed text-slate-600 dark:text-slate-300">
+                {renovacaoCancelada
+                  ? 'Renovação cancelada: não haverá nova cobrança e o acesso vale até a data acima.'
+                  : 'O cartão é cobrado de novo nessa data. Para cancelar, abra “Gerenciar assinatura e faturas”.'}
+              </p>
+            )}
+            {!isAdmin && statusAcesso.estado === 'past_due' && (
+              <p className="text-xs leading-relaxed font-medium text-amber-800 dark:text-[#facc15]">
+                O cartão foi recusado na renovação. Atualize o pagamento em “Gerenciar assinatura e faturas”.
+              </p>
             )}
 
             <div className="flex items-center justify-between pt-2 border-t border-slate-200 dark:border-[#1b1b22]">
@@ -283,7 +334,7 @@ export const AccountModal: React.FC<AccountModalProps> = ({
               </div>
             )}
 
-            {!isAdmin && !statusAcesso.isPermanente && temAssinaturaCartao && (
+            {!isAdmin && !statusAcesso.isPermanente && temAssinaturaCartao && statusAcesso.estado === 'active' && !renovacaoCancelada && (
               <button
                 type="button"
                 disabled={abrindoPortal !== false}
@@ -321,8 +372,85 @@ export const AccountModal: React.FC<AccountModalProps> = ({
                 className="w-full min-h-11 py-2.5 px-4 rounded-xl bg-slate-900 hover:bg-slate-800 dark:bg-[#1a1a24] dark:hover:bg-[#242430] text-white text-xs font-bold inline-flex items-center justify-center gap-2 cursor-pointer disabled:opacity-60"
               >
                 <CreditCard className="w-4 h-4" />
-                <span>{abrindoPortal === 'gerenciar' ? 'Abrindo portal...' : 'Gerenciar assinatura e faturas'}</span>
+                <span>
+                  {abrindoPortal === 'gerenciar'
+                    ? 'Abrindo...'
+                    : renovacaoCancelada
+                    ? 'Reativar renovação ou ver faturas'
+                    : 'Gerenciar assinatura e faturas'}
+                </span>
               </button>
+            )}
+
+            {!isAdmin && reembolso.pedidoEm && (
+              <div className="rounded-xl border border-slate-200 dark:border-[#23232c] px-3 py-2.5 text-xs text-slate-700 dark:text-[#cfcfd8] space-y-1.5">
+                <p className="leading-relaxed">
+                  Reembolso pedido em {reembolso.pedidoEm.toLocaleDateString('pt-BR')}, em análise. Se aprovado, o valor volta pelo
+                  mesmo meio de pagamento e o acesso termina.
+                </p>
+                <button
+                  type="button"
+                  disabled={enviandoReembolso}
+                  onClick={() => void enviarPedidoReembolso({ cancelar: true })}
+                  className="min-h-11 font-semibold underline underline-offset-4 cursor-pointer disabled:opacity-60"
+                >
+                  Retirar o pedido
+                </button>
+              </div>
+            )}
+
+            {!isAdmin && reembolso.podePedir && !reembolso.pedidoEm && !formReembolso && (
+              <button
+                type="button"
+                onClick={() => setFormReembolso(true)}
+                className="w-full min-h-11 px-4 text-xs font-semibold text-slate-600 dark:text-[#b4b4c2] underline underline-offset-4 cursor-pointer"
+              >
+                Pedir reembolso
+              </button>
+            )}
+
+            {!isAdmin && formReembolso && !reembolso.pedidoEm && (
+              <form
+                className="rounded-xl border border-slate-200 dark:border-[#23232c] p-3 space-y-2.5 text-xs text-slate-700 dark:text-[#cfcfd8]"
+                onSubmit={(e) => {
+                  e.preventDefault();
+                  void enviarPedidoReembolso({ motivo: motivoReembolso });
+                }}
+              >
+                <p className="leading-relaxed">
+                  {reembolso.dentroDoPrazo && reembolso.prazoAte
+                    ? `Você está dentro dos 7 dias para desistir da compra (até ${reembolso.prazoAte.toLocaleDateString('pt-BR')}) e tem direito ao valor total.`
+                    : 'O prazo de 7 dias para desistir da compra já passou. O pedido será analisado, sem garantia de devolução.'}
+                </p>
+                <label className="block space-y-2">
+                  <span className="block font-semibold">Motivo</span>
+                  <textarea
+                    value={motivoReembolso}
+                    onChange={(e) => setMotivoReembolso(e.target.value)}
+                    minLength={3}
+                    maxLength={300}
+                    required
+                    rows={2}
+                    className="w-full px-3 py-2 rounded-lg border border-slate-300 dark:border-[#23232c] bg-white dark:bg-[#0b0b0f] text-slate-900 dark:text-[#e6e6eb] resize-none"
+                  />
+                </label>
+                <div className="flex justify-end gap-2">
+                  <button
+                    type="button"
+                    onClick={() => setFormReembolso(false)}
+                    className="min-h-11 px-3 font-medium underline underline-offset-4 cursor-pointer"
+                  >
+                    Voltar
+                  </button>
+                  <button
+                    type="submit"
+                    disabled={enviandoReembolso}
+                    className="min-h-11 px-4 rounded-lg bg-slate-900 dark:bg-[#1a1a24] text-white font-bold cursor-pointer disabled:opacity-60"
+                  >
+                    {enviandoReembolso ? 'Enviando...' : 'Enviar pedido'}
+                  </button>
+                </div>
+              </form>
             )}
 
             {isAdmin && aoAbrirAdmin && (

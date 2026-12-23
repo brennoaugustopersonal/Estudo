@@ -2,7 +2,7 @@ import type { BateriaDeAula } from '../baterias';
 import { bateria, ce, mc } from '../questoesMilitares/objetivas';
 
 const PCTO = 'Edital nº 1 da PC-TO, de 17/12/2026 (Cebraspe): Informática, itens 4 a 12';
-const EDITAL: [string, string] = [PCTO, 'http://www.cebraspe.org.br/concursos/pc_to_26_oficial'];
+const EDITAL: [string, string] = [PCTO, 'https://www.cebraspe.org.br/concursos/pc_to_26_oficial'];
 const MARCO: [string, string] = ['Lei nº 12.965/2014 (Marco Civil da Internet)', 'https://www2.camara.leg.br/legin/fed/lei/2014/lei-12965-23-abril-2014-778630-norma-pl.html'];
 const CUSTODIA: [string, string] = ['Código de Processo Penal, arts. 158-A a 158-F, e STF, Tema 977', 'https://portal.stf.jus.br/jurisprudenciaRepercussao/verAndamentoProcesso.asp?incidente=5173898&numeroProcesso=1042075&classeProcesso=ARE&numeroTema=977'];
 const ATIVOS: [string, string] = ['Lei nº 14.478/2022 (ativos virtuais)', 'https://www2.camara.leg.br/legin/fed/lei/2022/lei-14478-21-dezembro-2022-793516-norma-pl.html'];

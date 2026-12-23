@@ -495,22 +495,12 @@ const Conteudo: React.FC<AreaDoAlunoProps> = ({ aoVoltarAoAdmin, avisoAcessoNega
 
       {renovarAberto && (
         <div
-          className="fixed inset-0 z-50 overflow-y-auto bg-black/70 backdrop-blur-sm"
+          className="fixed inset-0 z-50 overflow-y-auto bg-slate-50 dark:bg-[#050506]"
           role="dialog"
           aria-modal="true"
           aria-label="Assinar ou renovar plano"
         >
-          <div className="sticky top-4 z-10 flex justify-end px-4 sm:px-6 max-w-6xl mx-auto">
-            <button
-              type="button"
-              onClick={() => setRenovarAberto(false)}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white dark:bg-[#121218] text-slate-800 dark:text-[#e6e6eb] border border-slate-200 dark:border-[#242430] text-xs font-bold shadow-lg hover:bg-slate-50 dark:hover:bg-[#1a1a24] cursor-pointer"
-            >
-              <X className="w-4 h-4" />
-              Voltar aos estudos
-            </button>
-          </div>
-          <PaywallScreen />
+          <PaywallScreen onVoltar={() => setRenovarAberto(false)} />
         </div>
       )}
 

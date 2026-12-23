@@ -16,6 +16,7 @@ import {
 import VITRINE from '../data/vitrineCarreiras.json';
 import { ACERVO, numero } from '../config/numeros';
 import { PLANOS_ASSINATURA, TRIAL_DIAS, formatarBRL } from '../config/planos';
+import { DIAS_ARREPENDIMENTO, DIAS_TOLERANCIA_RENOVACAO } from '../utils/subscription';
 import { acionadorDialogo, DialogoUI } from './DialogoUI';
 import type { ModoAuthModal } from './AuthModal';
 
@@ -488,7 +489,13 @@ export const LandingSalesPage: React.FC<LandingSalesPageProps> = ({
                   O <strong className="text-slate-900 dark:text-[#e6e6eb]">MetaConcursos</strong> oferece uma plataforma digital de preparação para concursos públicos civis e militares com teste gratuito de {TRIAL_DIAS} dias sem cobrança automática.
                 </p>
                 <p>
-                  A Stripe processa os pagamentos por Pix avulso ou cartão de crédito recorrente. Para consultar as opções da sua assinatura no cartão, acesse “Gerenciar assinatura e faturas” em Minha Conta.
+                  A Stripe processa os pagamentos. No Pix, o pagamento é único: o acesso vale pelo período do plano e não há nova cobrança. No cartão, a assinatura renova no fim de cada período, pelo valor do plano, até você cancelar.
+                </p>
+                <p>
+                  <strong className="text-slate-900 dark:text-[#e6e6eb]">Cancelamento.</strong> Cancele a renovação quando quiser em Minha Conta, em “Gerenciar assinatura e faturas”. O período já pago continua valendo até o fim. Se o cartão for recusado na renovação, o acesso continua por {DIAS_TOLERANCIA_RENOVACAO} dias para você atualizar o pagamento.
+                </p>
+                <p>
+                  <strong className="text-slate-900 dark:text-[#e6e6eb]">Desistência e reembolso.</strong> Você pode desistir da compra em até {DIAS_ARREPENDIMENTO} dias e receber o valor total de volta, conforme o art. 49 do Código de Defesa do Consumidor. Peça em Minha Conta, em “Pedir reembolso”. O valor volta pelo mesmo meio de pagamento e o acesso termina. Pedidos feitos depois desse prazo são analisados caso a caso.
                 </p>
                 <p>
                   O acesso é pessoal e intransferível. O conteúdo didático, questões comentadas, resumos e correções assistidas por IA têm caráter educacional e não substituem a leitura dos editais oficiais publicados pelas bancas.

@@ -10,8 +10,12 @@ import { Type } from '@google/genai';
 import {
   consultarTierAssinaturaFirestoreViaRest,
   consultarAssinaturaFirestore,
+  cobrancaReferenciadaNoEvento,
   executarAcaoAdminFirestoreViaRest,
   extrairAtualizacaoAssinaturaStripe,
+  gerarComprovanteId,
+  montarAtualizacaoReembolso,
+  registrarPedidoReembolso,
   LOOKUP_KEY_POR_PLANO,
   montarCatalogoPlanosStripe,
   type CatalogoPlanosStripe,
@@ -27,7 +31,25 @@ import {
   type TierCotaIA,
 } from './src/utils/aiProvider.ts';
 import { obterHeadersSegurancaProducao, sanitizarTextoEntradaIA } from './src/utils/securityHardening.ts';
-import { validarRequisicaoAcaoAdmin } from './src/utils/adminPrivileges.ts';
+import {
+  ACOES_QUE_CANCELAM_RECORRENCIA,
+  sanitizarMotivoReembolso,
+  validarPedidoReembolsoAdmin,
+  validarRequisicaoAcaoAdmin,
+} from './src/utils/adminPrivileges.ts';
+import {
+  assinaturaAindaCobra,
+  cancelarAssinaturaStripe,
+  cancelarRecorrenciasDoAluno,
+  criarClienteStripe,
+  ErroStripe,
+  listarPagamentosAluno,
+  redigirSegredosStripe,
+  reembolsarCobranca,
+  resumirReceitaStripe,
+  type ClienteStripe,
+} from './src/utils/stripeApi.ts';
+import { obterSituacaoReembolso, type StatusAssinatura } from './src/utils/subscription.ts';
 
 dotenv.config();
 
@@ -75,8 +97,26 @@ const EVENTOS_STRIPE_RELEVANTES = new Set([
   'customer.subscription.created',
   'customer.subscription.updated',
   'customer.subscription.deleted',
+  'charge.refunded',
+  'charge.dispute.created',
+  'charge.dispute.closed',
+  'refund.failed',
   'mandate.updated',
 ]);
+
+const MSG_PAGAMENTO_INDISPONIVEL =
+  'O pagamento está indisponível no momento. Nada foi cobrado. Tente de novo em alguns minutos.';
+
+function obterClienteStripe(): ClienteStripe | null {
+  const chave = (process.env.STRIPE_SECRET_KEY || '').trim();
+  return chave ? criarClienteStripe(chave) : null;
+}
+
+async function encerrarRecorrenciaStripe(assinaturaId: string): Promise<void> {
+  const cliente = obterClienteStripe();
+  if (!cliente) throw new Error('Stripe não configurada.');
+  await cancelarAssinaturaStripe(cliente, assinaturaId);
+}
 
 // Webhook Stripe precisa do corpo bruto (raw body) ANTES de express.json() para validar HMAC-SHA256
 app.post(
@@ -139,7 +179,18 @@ app.post(
       if (EVENTOS_STRIPE_RELEVANTES.has(eventType)) {
         console.log('Webhook Stripe relevante autenticado:', eventType, eventId);
         const catalogo = await obterCatalogoPlanosStripe();
-        const atualizacao = extrairAtualizacaoAssinaturaStripe(event, new Date(), catalogo);
+        const cobrancaId = cobrancaReferenciadaNoEvento(event);
+        const stripe = obterClienteStripe();
+        let cobranca: Record<string, unknown> | null = null;
+        if (cobrancaId && stripe) {
+          try {
+            cobranca = await stripe.get(`/charges/${encodeURIComponent(cobrancaId)}`);
+          } catch (err) {
+            console.error('Falha ao buscar a cobrança do evento Stripe:', err instanceof Error ? err.message : err);
+            return res.status(500).json({ error: 'Falha temporária ao consultar a cobrança.' });
+          }
+        }
+        const atualizacao = extrairAtualizacaoAssinaturaStripe(event, new Date(), catalogo, cobranca);
         const firestoreConfig = obterConfigFirestoreAdmin();
         if (atualizacao && !firestoreConfig) {
           console.error(
@@ -151,13 +202,20 @@ app.post(
         }
         if (atualizacao && firestoreConfig) {
           try {
-            const resultado = await sincronizarAssinaturaFirestoreViaRest(atualizacao, firestoreConfig);
+            const resultado = await sincronizarAssinaturaFirestoreViaRest(atualizacao, firestoreConfig, {
+              cancelarAssinaturaStripe: encerrarRecorrenciaStripe,
+            });
             synced = resultado.synced;
             if (atualizacao.planoMetadataDesatualizado && atualizacao.planId && atualizacao.gatewaySubscriptionId) {
               await alinharPlanoMetadataAssinaturaStripe(atualizacao.gatewaySubscriptionId, atualizacao.planId);
             }
             if (resultado.uid) cacheTierUsuarioIA.delete(resultado.uid);
-            if (resultado.reason === 'uid_not_found' || resultado.reason === 'missing_email_for_create') {
+            const aguardandoVinculo =
+              resultado.reason === 'uid_not_found' || resultado.reason === 'missing_email_for_create';
+            // Reembolso ou contestação de quem não é aluno do app: reenviar não resolve.
+            if (aguardandoVinculo && ['reembolso', 'contestacao', 'aviso'].includes(atualizacao.tipo)) {
+              console.warn('Evento Stripe sem aluno correspondente:', eventType, eventId);
+            } else if (aguardandoVinculo) {
               return res.status(503).json({ error: 'Aguardando vínculo do pagamento com a conta.' });
             }
           } catch (err: any) {
@@ -196,14 +254,6 @@ function sanitizarUrlHttp(url: unknown): string | null {
   }
 }
 
-function redigirSegredosStripe(texto: string, maxLen = 140): string {
-  return texto
-    .replace(/(sk|rk|pk|whsec)_[a-zA-Z0-9_]+/g, '[redacted]')
-    .replace(/[\r\n\t]+/g, ' ')
-    .trim()
-    .slice(0, maxLen);
-}
-
 function sanitizarTextoCurto(valor: unknown, padrao: string, maxLen = 120): string {
   if (typeof valor !== 'string') return padrao;
   const limpo = sanitizarTextoEntradaIA(valor, maxLen * 2).replace(/[\r\n\t]+/g, ' ').trim();
@@ -223,19 +273,22 @@ function sanitizarMapaStringServidor(valor: unknown, maxLen = 600): Record<strin
   return Object.keys(out).length > 0 ? out : undefined;
 }
 
-function criarRateLimiter(maxRequisicoes: number, janelaMs: number) {
+function criarRateLimiter(
+  maxRequisicoes: number,
+  janelaMs: number,
+  mensagem = 'Muitas tentativas em pouco tempo. Aguarde alguns minutos e tente de novo.',
+  obterChave: (req: Request) => string = (req) => String(req.ip || req.socket.remoteAddress || 'unknown')
+) {
   const registros = new Map<string, number[]>();
   return (req: Request, res: Response, next: NextFunction) => {
-    const ip = String(req.ip || req.socket.remoteAddress || 'unknown');
+    const chaveCliente = obterChave(req);
     const agora = Date.now();
-    const recentes = (registros.get(ip) || []).filter((ts) => agora - ts < janelaMs);
+    const recentes = (registros.get(chaveCliente) || []).filter((ts) => agora - ts < janelaMs);
     if (recentes.length >= maxRequisicoes) {
-      return res.status(429).json({
-        error: 'Limite temporário de requisições de IA atingido. Aguarde alguns minutos e tente novamente.',
-      });
+      return res.status(429).json({ error: mensagem });
     }
     recentes.push(agora);
-    registros.set(ip, recentes);
+    registros.set(chaveCliente, recentes);
     if (registros.size > 500) {
       for (const [chave, lista] of registros.entries()) {
         if (lista.every((ts) => agora - ts >= janelaMs)) registros.delete(chave);
@@ -245,7 +298,17 @@ function criarRateLimiter(maxRequisicoes: number, janelaMs: number) {
   };
 }
 
-const limitarRotasIA = criarRateLimiter(40, 5 * 60 * 1000);
+// Alunos da mesma sala ou da mesma rede de celular dividem o IP. Por isso o limite por IP é folgado
+// e o limite apertado vale por conta.
+const LIMITE_POR_IP = 300;
+const JANELA_LIMITE_MS = 5 * 60 * 1000;
+const chaveDaConta = (req: Request) =>
+  (req as RequestComAuth).authUser?.uid ||
+  crypto.createHash('sha256').update(String(req.headers.authorization || req.ip || '')).digest('hex');
+
+const MSG_LIMITE_IA = 'Limite temporário de requisições de IA atingido. Aguarde alguns minutos e tente novamente.';
+const limitarIpIA = criarRateLimiter(LIMITE_POR_IP, JANELA_LIMITE_MS, MSG_LIMITE_IA);
+const limitarRotasIA = criarRateLimiter(40, JANELA_LIMITE_MS, MSG_LIMITE_IA, chaveDaConta);
 
 const ADMIN_EMAILS_SET = new Set(['brennoaugusto2012@gmail.com']);
 
@@ -276,13 +339,14 @@ const cotaDiariaIA = new GerenciadorCotaDiariaIA({
   admin: 500,
 });
 
+type NivelIA = TierCotaIA | 'sem_acesso';
 const cacheTierUsuarioIA = new Map<string, { tier: TierCotaIA; expiraEm: number }>();
 
 async function resolverTierUsuarioIA(
   uid: string,
   email?: string,
   emailVerified?: boolean
-): Promise<TierCotaIA> {
+): Promise<NivelIA> {
   if (emailVerified && ehAdminEmailServidor(email)) return 'admin';
   const agora = Date.now();
   const cached = cacheTierUsuarioIA.get(uid);
@@ -290,7 +354,7 @@ async function resolverTierUsuarioIA(
     return cached.tier;
   }
 
-  let tier: TierCotaIA = 'trial';
+  let tier: NivelIA = 'trial';
   const fsConfig = obterConfigFirestoreAdmin();
   if (fsConfig) {
     try {
@@ -299,6 +363,9 @@ async function resolverTierUsuarioIA(
       console.warn('[IA] Falha ao consultar tier no Firestore, aplicando cota trial:', (err as Error)?.message);
     }
   }
+
+  // Sem cache aqui: quem acabou de pagar não pode esperar para voltar a usar.
+  if (tier === 'sem_acesso') return tier;
 
   cacheTierUsuarioIA.set(uid, { tier, expiraEm: agora + 5 * 60 * 1000 });
   if (cacheTierUsuarioIA.size > 1000) {
@@ -330,6 +397,10 @@ async function consumirCotaDiariaIA(
   const authUser = (req as RequestComAuth).authUser;
   const uid = authUser?.uid || req.ip || 'anon';
   const tier = await resolverTierUsuarioIA(uid, authUser?.email, authUser?.emailVerified);
+  if (tier === 'sem_acesso') {
+    res.status(402).json({ error: 'Seu acesso terminou. Escolha um plano para usar o tutor e a correção de redações.' });
+    return { uid, permitido: false };
+  }
   const statusCota = cotaDiariaIA.consumir(uid, tier);
 
   res.setHeader('X-AI-Quota-Limit', String(statusCota.limite));
@@ -366,7 +437,7 @@ app.get('/api/health', (_req: Request, res: Response) => {
 });
 
 // Endpoint do Tutor Inteligente com Gemini estável + fallback automático Groq + cota diária
-app.post('/api/tutor/chat', exigirUsuarioAutenticado, limitarRotasIA, async (req: Request, res: Response) => {
+app.post('/api/tutor/chat', limitarIpIA, exigirUsuarioAutenticado, limitarRotasIA, async (req: Request, res: Response) => {
   let cotaConsumidaUid: string | null = null;
   try {
     const { messages, context } = req.body || {};
@@ -415,7 +486,7 @@ app.post('/api/tutor/chat', exigirUsuarioAutenticado, limitarRotasIA, async (req
           })
         : '';
 
-    const systemInstruction = `Você é o Tutor Especialista em Concursos Públicos da plataforma MetaConcursos, focado na preparação nacional de **151 carreiras em todos os 26 estados + DF**:
+    const systemInstruction = `Você é o Tutor Especialista em Concursos Públicos da plataforma MetaConcursos, focado na preparação para **carreiras públicas em todos os 26 estados e no DF**:
 - Polícias Militares (PM) e Corpos de Bombeiros Militares (CBM) — Soldado e Oficiais (CFO) de todos os 26 estados + DF
 - Forças Armadas: ESA (Exército), EEAR (Aeronáutica), EsPCEx (Cadete Exército) e CFN (Fuzileiro Naval / Marinha)
 - Carreiras Federais e Rodoviárias: Polícia Federal (PF), Polícia Rodoviária Federal (PRF) e Polícia Penal Federal (SENAPPEN)
@@ -457,7 +528,7 @@ ${contextoSeguro ? `Contexto atual de estudo do aluno: ${contextoSeguro}` : ''}`
 });
 
 // Endpoint de Pesquisa e Recorte Original de Provas (Gemini Grounding + fallback Groq + cota diária)
-app.post('/api/provas/pesquisar-recortar', exigirUsuarioAutenticado, limitarRotasIA, async (req: Request, res: Response) => {
+app.post('/api/provas/pesquisar-recortar', limitarIpIA, exigirUsuarioAutenticado, limitarRotasIA, async (req: Request, res: Response) => {
   let cotaConsumidaUid: string | null = null;
   try {
     const body = req.body && typeof req.body === 'object' ? req.body : {};
@@ -617,7 +688,7 @@ REGRAS ESTRITAS:
 });
 
 // Endpoint de Correção Profunda de Discursiva / Redação com Gemini estável + fallback Groq + cota diária
-app.post('/api/discursiva/corrigir', exigirUsuarioAutenticado, limitarRotasIA, async (req: Request, res: Response) => {
+app.post('/api/discursiva/corrigir', limitarIpIA, exigirUsuarioAutenticado, limitarRotasIA, async (req: Request, res: Response) => {
   let cotaConsumidaUid: string | null = null;
   try {
     const body = req.body && typeof req.body === 'object' ? req.body : {};
@@ -749,7 +820,7 @@ const PLANOS_STRIPE: Record<
 > = {
   mensal: {
     nome: 'MetaConcursos Mensal',
-    descricao: 'Acesso completo por 30 dias — 151 carreiras em 27 UFs (PM, CBM, CFO, FFAA, PRF, PF e PP)',
+    descricao: 'Acesso completo por 30 dias: teoria, questões, simulados, discursivas e flashcards de todas as carreiras',
     valorCentavos: 3990,
     duracaoDias: 30,
     interval: 'month',
@@ -757,7 +828,7 @@ const PLANOS_STRIPE: Record<
   },
   trimestral: {
     nome: 'MetaConcursos Trimestral',
-    descricao: 'Acesso completo por 90 dias (25% OFF) — 151 carreiras em 27 UFs + Forças Armadas',
+    descricao: 'Acesso completo por 90 dias (25% OFF): teoria, questões, simulados, discursivas e flashcards de todas as carreiras',
     valorCentavos: 8970,
     duracaoDias: 90,
     interval: 'month',
@@ -765,7 +836,7 @@ const PLANOS_STRIPE: Record<
   },
   anual: {
     nome: 'MetaConcursos Anual Militar Pro',
-    descricao: 'Acesso completo por 365 dias (50% OFF) — Catálogo Nacional Completo (151 carreiras)',
+    descricao: 'Acesso completo por 365 dias (50% OFF): teoria, questões, simulados, discursivas e flashcards de todas as carreiras',
     valorCentavos: 23880,
     duracaoDias: 365,
     interval: 'year',
@@ -843,7 +914,11 @@ async function verificarFirebaseIdToken(
   }
 }
 
-const limitarRotasBilling = criarRateLimiter(20, 5 * 60 * 1000);
+const limitarRotasBilling = [
+  criarRateLimiter(LIMITE_POR_IP, JANELA_LIMITE_MS),
+  criarRateLimiter(20, JANELA_LIMITE_MS, undefined, chaveDaConta),
+];
+const limitarRotasAdmin = criarRateLimiter(150, JANELA_LIMITE_MS);
 
 function resolverUrlBaseApp(req: Request): string {
   return resolverUrlBaseAppSeguro(req.headers.origin, req.headers.host, process.env.APP_URL);
@@ -953,26 +1028,32 @@ app.post('/api/billing/checkout', limitarRotasBilling, async (req: Request, res:
     }
 
     const stripeSecretKey = process.env.STRIPE_SECRET_KEY || '';
-    if (!stripeSecretKey) {
-      return res.status(503).json({
-        mode: 'unconfigured',
-        provider: 'stripe',
-        error:
-          'O Stripe Checkout aguarda a chave secreta STRIPE_SECRET_KEY em Settings > Secrets (ela começa com sk_test_ ou sk_live_). Assim que configurada — e com o Pix ativado no painel da Stripe — os pagamentos funcionarão automaticamente.',
-      });
-    }
-
+    const clienteStripe = obterClienteStripe();
     const config = obterConfigFirestoreAdmin();
-    if (!config || !process.env.STRIPE_WEBHOOK_SECRET) {
-      return res.status(503).json({ error: 'Pagamento indisponível. Tente novamente em alguns minutos.' });
+    if (!clienteStripe || !config || !process.env.STRIPE_WEBHOOK_SECRET) {
+      console.error('Checkout recusado: falta chave da Stripe, segredo do webhook ou acesso ao Firestore.');
+      return res.status(503).json({ mode: 'unconfigured', provider: 'stripe', error: MSG_PAGAMENTO_INDISPONIVEL });
     }
     const assinatura = await consultarAssinaturaFirestore(uid, config);
     if (!assinatura) {
       return res.status(409).json({ error: 'Cadastro ainda não sincronizado. Atualize a página antes de pagar.' });
     }
-    if (assinatura.gatewaySubscriptionId?.stringValue && assinatura.status?.stringValue === 'active'
-      && Date.parse(assinatura.accessUntil?.timestampValue ?? '') > Date.now()) {
-      return res.status(409).json({ error: 'Você já tem assinatura recorrente. Gerencie-a em Minha Conta.' });
+    // Duas recorrências ao mesmo tempo cobrariam o aluno em dobro: a Stripe confirma se a antiga acabou.
+    const assinaturaAnterior = assinatura.gatewaySubscriptionId?.stringValue || '';
+    if (assinaturaAnterior) {
+      const situacao = assinatura.status?.stringValue;
+      const vigente = Date.parse(assinatura.accessUntil?.timestampValue ?? '') > Date.now();
+      if ((situacao === 'active' && vigente) || (await assinaturaAindaCobra(clienteStripe, assinaturaAnterior))) {
+        return res.status(409).json({
+          code: situacao === 'past_due' ? 'pagamento_pendente' : 'assinatura_ativa',
+          error:
+            situacao === 'past_due'
+              ? 'Sua assinatura está com um pagamento pendente. Atualize o cartão em "Gerenciar assinatura" para não pagar duas vezes.'
+              : assinatura.cancelAtPeriodEnd?.booleanValue
+                ? 'Sua assinatura no cartão ainda está valendo, com a renovação desligada. Reative a renovação em Minha Conta ou compre de novo quando o período acabar.'
+                : 'Você já tem uma assinatura no cartão. Para mudar de plano, use "Trocar de plano" em Minha Conta.',
+        });
+      }
     }
     const baseUrl = resolverUrlBaseApp(req);
     const params = new URLSearchParams();
@@ -1013,6 +1094,11 @@ app.post('/api/billing/checkout', limitarRotasBilling, async (req: Request, res:
       if (!cliente) params.set('customer_creation', 'always');
       params.set('allowed_payment_method_types[0]', 'pix');
       params.set('payment_method_options[pix][expires_after_seconds]', '3600');
+      // Copiado pela Stripe para a cobrança: é o que liga um reembolso ou contestação do Pix a esta compra.
+      params.set('payment_intent_data[metadata][uid]', uid);
+      params.set('payment_intent_data[metadata][email]', email);
+      params.set('payment_intent_data[metadata][planId]', planIdRaw);
+      params.set('payment_intent_data[metadata][duracaoDias]', String(plano.duracaoDias));
     } else {
       params.set('mode', 'subscription');
       params.set('allowed_payment_method_types[0]', 'card');
@@ -1025,11 +1111,12 @@ app.post('/api/billing/checkout', limitarRotasBilling, async (req: Request, res:
       params.set('subscription_data[metadata][email]', email);
     }
 
-    // Janela curta de idempotência (por minuto) evita sessões duplicadas em cliques repetidos
+    // Janela curta de idempotência (por minuto) evita sessões duplicadas em cliques repetidos.
+    // O último pagamento entra na chave: depois de pagar, uma nova compra abre um checkout novo.
     const janelaMin = Math.floor(Date.now() / 60000);
     const idempotencyKey = crypto
       .createHash('sha256')
-      .update(`${uid || email}:${planIdRaw}:${billingType}:${janelaMin}`)
+      .update(`${uid}:${planIdRaw}:${billingType}:${cliente || ''}:${assinatura.lastPaymentAt?.timestampValue || ''}:${janelaMin}`)
       .digest('hex');
 
     const stripeResp = await fetch('https://api.stripe.com/v1/checkout/sessions', {
@@ -1058,8 +1145,8 @@ app.post('/api/billing/checkout', limitarRotasBilling, async (req: Request, res:
       return res.status(502).json({
         error:
           billingType === 'PIX'
-            ? 'Não foi possível criar a sessão Pix na Stripe. Confira se o método Pix está ativado no painel da Stripe e se STRIPE_SECRET_KEY é válida.'
-            : 'Não foi possível criar a sessão de cartão na Stripe. Confira sua chave STRIPE_SECRET_KEY em Settings > Secrets.',
+            ? 'Não foi possível abrir o pagamento por Pix agora. Nada foi cobrado. Tente de novo ou pague com cartão.'
+            : 'Não foi possível abrir o pagamento no cartão agora. Nada foi cobrado. Tente de novo ou pague com Pix.',
       });
     }
 
@@ -1072,7 +1159,7 @@ app.post('/api/billing/checkout', limitarRotasBilling, async (req: Request, res:
   } catch (err: any) {
     console.error('Erro no checkout Stripe:', err?.message || err);
     return res.status(502).json({
-      error: 'Erro temporário ao iniciar checkout na Stripe. Tente novamente em instantes.',
+      error: 'Não foi possível abrir o pagamento agora. Nada foi cobrado. Tente de novo em instantes.',
     });
   }
 });
@@ -1089,7 +1176,7 @@ app.post('/api/billing/portal', limitarRotasBilling, async (req: Request, res: R
     if (!stripeSecretKey) {
       return res.status(503).json({
         mode: 'unconfigured',
-        error: 'O Portal do Cliente Stripe requer STRIPE_SECRET_KEY configurada em Settings > Secrets.',
+        error: 'O gerenciamento da assinatura está indisponível no momento. Tente de novo em alguns minutos.',
       });
     }
 
@@ -1139,7 +1226,7 @@ app.post('/api/billing/portal', limitarRotasBilling, async (req: Request, res: R
 
     if (!portalResp.ok || !urlSegura) {
       return res.status(502).json({
-        error: 'Não foi possível abrir o Portal do Cliente Stripe agora. Verifique se o Billing Portal está ativado no painel da Stripe.',
+        error: 'Não foi possível abrir o gerenciamento da assinatura agora. Tente de novo em instantes.',
       });
     }
 
@@ -1163,7 +1250,7 @@ app.get('/api/billing/session-status', limitarRotasBilling, async (req: Request,
 
   const stripeSecretKey = process.env.STRIPE_SECRET_KEY || '';
   if (!stripeSecretKey) {
-    return res.status(503).json({ error: 'STRIPE_SECRET_KEY não configurada.' });
+    return res.status(503).json({ error: 'Consulta de pagamento indisponível no momento.' });
   }
 
   try {
@@ -1195,15 +1282,51 @@ app.get('/api/billing/session-status', limitarRotasBilling, async (req: Request,
       planId: data.metadata?.planId || null,
     });
   } catch {
-    return res.status(502).json({ error: 'Falha ao consultar status da sessão Stripe.' });
+    return res.status(502).json({ error: 'Não foi possível consultar o pagamento agora.' });
   }
 });
 
-// Endpoint exclusivo do Admin: valida ações sensíveis de assinatura e registra auditoria imutável
-app.post('/api/admin/subscriptions/action', limitarRotasBilling, async (req: Request, res: Response) => {
+// Pedido de reembolso do aluno: fica na fila do admin, que devolve o valor pelo painel.
+app.post('/api/billing/refund-request', limitarRotasBilling, async (req: Request, res: Response) => {
   const tokenUser = await verificarFirebaseIdToken(req);
   if (!tokenUser) {
-    return res.status(401).json({ ok: false, error: 'Autenticação obrigatória.' });
+    return res.status(401).json({ error: 'Sessão inválida ou expirada. Faça login novamente.' });
+  }
+  const config = obterConfigFirestoreAdmin();
+  if (!config) {
+    return res.status(503).json({ error: 'Não foi possível registrar o pedido agora. Tente de novo em alguns minutos.' });
+  }
+  const corpo = req.body && typeof req.body === 'object' ? (req.body as Record<string, unknown>) : {};
+  try {
+    if (corpo.cancelar === true) {
+      await registrarPedidoReembolso(tokenUser.uid, null, config);
+      return res.json({ ok: true, pedido: false });
+    }
+    const motivo = sanitizarMotivoReembolso(corpo.motivo);
+    if (motivo.length < 3) {
+      return res.status(400).json({ error: 'Conte em poucas palavras o motivo do pedido.' });
+    }
+    const assinatura = await consultarAssinaturaFirestore(tokenUser.uid, config);
+    const { podePedir } = obterSituacaoReembolso({
+      status: assinatura?.status?.stringValue as StatusAssinatura | undefined,
+      gatewayCustomerId: assinatura?.gatewayCustomerId?.stringValue,
+      lastPaymentAt: assinatura?.lastPaymentAt?.timestampValue,
+    });
+    if (!podePedir) {
+      return res.status(409).json({ error: 'Não encontramos pagamento nesta conta para reembolsar.' });
+    }
+    await registrarPedidoReembolso(tokenUser.uid, motivo, config);
+    return res.json({ ok: true, pedido: true });
+  } catch (err) {
+    console.error('Erro ao registrar pedido de reembolso:', err instanceof Error ? err.message : err);
+    return res.status(502).json({ error: 'Não foi possível registrar o pedido agora. Tente de novo em instantes.' });
+  }
+});
+
+async function exigirAdmin(req: Request, res: Response, next: NextFunction) {
+  const tokenUser = await verificarFirebaseIdToken(req);
+  if (!tokenUser) {
+    return res.status(401).json({ ok: false, error: 'Sessão expirada. Entre novamente.' });
   }
   if (!tokenUser.emailVerified || !ehAdminEmailServidor(tokenUser.email)) {
     return res.status(403).json({
@@ -1211,199 +1334,193 @@ app.post('/api/admin/subscriptions/action', limitarRotasBilling, async (req: Req
       error: 'Acesso restrito ao administrador principal com e-mail verificado.',
     });
   }
+  (req as RequestComAuth).authUser = tokenUser;
+  return next();
+}
 
+function novoIdAuditoria(): string {
+  return `aud_${crypto.randomBytes(12).toString('hex')}`;
+}
+
+const MOTIVOS_RECUSA_ACAO: Record<string, { status: number; erro: string }> = {
+  subscription_not_found: { status: 404, erro: 'Registro de assinatura não encontrado para este aluno.' },
+  has_active_recurrence: {
+    status: 409,
+    erro: 'Este aluno tem assinatura ativa no cartão. Use "Estender prazo" ou cancele a recorrência antes de liberar um plano.',
+  },
+};
+
+// Ações do admin sobre acesso e plano: encerra a recorrência quando preciso, grava e audita.
+app.post('/api/admin/subscriptions/action', limitarRotasAdmin, exigirAdmin, async (req: Request, res: Response) => {
   const validacao = validarRequisicaoAcaoAdmin(req.body, new Date());
   if (!validacao.ok) {
     return res.status(400).json({ ok: false, error: validacao.erro });
   }
+  const fsConfig = obterConfigFirestoreAdmin();
+  if (!fsConfig) {
+    return res.status(503).json({ ok: false, error: 'O servidor está sem acesso ao banco de dados. Nada foi alterado.' });
+  }
 
   const dados = validacao.dados;
-  const auditLogId = `aud_${crypto.randomBytes(12).toString('hex')}`;
-  const fsConfig = obterConfigFirestoreAdmin();
-
-  if (fsConfig) {
-    try {
-      const resultado = await executarAcaoAdminFirestoreViaRest(
-        {
-          auditLogId,
-          adminEmail: tokenUser.email,
-          ...dados,
-        },
-        fsConfig,
-        new Date()
-      );
-      if (!resultado.applied) {
-        return res.status(404).json({
-          ok: false,
-          error:
-            resultado.reason === 'subscription_not_found'
-              ? 'Registro de assinatura não encontrado para este aluno.'
-              : 'Não foi possível aplicar a ação administrativa.',
-        });
+  let recorrenciasCanceladas = 0;
+  try {
+    if (ACOES_QUE_CANCELAM_RECORRENCIA.has(dados.acao)) {
+      const assinatura = await consultarAssinaturaFirestore(dados.targetUid, fsConfig);
+      const stripe = obterClienteStripe();
+      const vinculada = Boolean(assinatura?.gatewaySubscriptionId?.stringValue || assinatura?.gatewayCustomerId?.stringValue);
+      if (!stripe && vinculada) {
+        return res.status(503).json({ ok: false, error: 'Não foi possível falar com a Stripe para encerrar a cobrança. Nada foi alterado.' });
       }
-      return res.json({
-        ok: true,
-        appliedOnServer: true,
-        requiresClientCommit: false,
-        auditLogId,
-        origem: 'server_firestore',
-        resumo: dados.resumo,
-        detalhes: dados.detalhes,
-      });
-    } catch (err: unknown) {
-      console.error(
-        'Erro ao aplicar ação admin via REST:',
-        err instanceof Error ? err.message : 'erro desconhecido'
-      );
-      return res.status(502).json({
+      if (stripe) {
+        const ids = await cancelarRecorrenciasDoAluno(stripe, {
+          uid: dados.targetUid,
+          email: dados.targetEmail,
+          assinaturaId: assinatura?.gatewaySubscriptionId?.stringValue,
+          clienteId: assinatura?.gatewayCustomerId?.stringValue,
+        });
+        recorrenciasCanceladas = ids.length;
+      }
+    }
+    const resumo = recorrenciasCanceladas > 0
+      ? `${dados.resumo} (${recorrenciasCanceladas} recorrência(s) cancelada(s) na Stripe)`
+      : dados.acao === 'CANCEL_STRIPE'
+        ? 'Verificação na Stripe: nenhuma recorrência ativa'
+        : dados.resumo;
+    const resultado = await executarAcaoAdminFirestoreViaRest(
+      {
+        ...dados,
+        auditLogId: novoIdAuditoria(),
+        adminEmail: (req as RequestComAuth).authUser?.email || '',
+        recorrenciasCanceladas,
+        resumo,
+        detalhes: { ...dados.detalhes, ...(recorrenciasCanceladas ? { recorrenciasCanceladas } : {}) },
+      },
+      fsConfig
+    );
+    if (!resultado.applied) {
+      const recusa = MOTIVOS_RECUSA_ACAO[resultado.reason || ''];
+      return res.status(recusa?.status || 409).json({
         ok: false,
-        error: 'Falha ao persistir a ação administrativa no servidor.',
+        error: recusa?.erro || 'Não foi possível aplicar a ação administrativa.',
       });
     }
+    cacheTierUsuarioIA.delete(dados.targetUid);
+    return res.json({ ok: true, resumo, recorrenciasCanceladas });
+  } catch (err: unknown) {
+    console.error('Erro ao aplicar ação admin:', err instanceof Error ? err.message : 'erro desconhecido');
+    return res.status(502).json({
+      ok: false,
+      error:
+        err instanceof ErroStripe
+          ? `A Stripe recusou o cancelamento da cobrança (${err.message}). O acesso do aluno não foi alterado.`
+          : recorrenciasCanceladas > 0
+            ? 'A cobrança no cartão foi cancelada, mas o acesso não pôde ser atualizado. Tente de novo.'
+            : 'Falha ao gravar a ação. Tente de novo.',
+    });
   }
-
-  return res.json({
-    ok: true,
-    appliedOnServer: false,
-    requiresClientCommit: true,
-    auditLogId,
-    origem: 'server_verified',
-    resumo: dados.resumo,
-    detalhes: dados.detalhes,
-  });
 });
 
-// Endpoint exclusivo do Admin: cancela assinaturas recorrentes na Stripe ao conceder acesso Permanente (Grátis)
-app.post('/api/admin/cancel-stripe-subscription', limitarRotasBilling, async (req: Request, res: Response) => {
-  const tokenUser = await verificarFirebaseIdToken(req);
-  if (!tokenUser) {
-    return res.status(401).json({ error: 'Autenticação obrigatória.' });
+// Histórico de pagamentos do aluno, lido na hora na Stripe.
+app.get('/api/admin/payments', limitarRotasAdmin, exigirAdmin, async (req: Request, res: Response) => {
+  const uid = String(req.query.uid || '').trim();
+  if (!/^[a-zA-Z0-9_-]{1,128}$/.test(uid)) {
+    return res.status(400).json({ error: 'Identificador do aluno inválido.' });
   }
-  if (!tokenUser.emailVerified || !ehAdminEmailServidor(tokenUser.email)) {
-    return res.status(403).json({ error: 'Acesso restrito a administradores com e-mail verificado.' });
+  const fsConfig = obterConfigFirestoreAdmin();
+  const stripe = obterClienteStripe();
+  if (!fsConfig || !stripe) {
+    return res.status(503).json({ error: 'Consulta de pagamentos indisponível no servidor.' });
   }
-
-  const stripeSecretKey = process.env.STRIPE_SECRET_KEY || '';
-  if (!stripeSecretKey) {
-    return res.status(503).json({
-      error: 'STRIPE_SECRET_KEY não configurada no servidor.',
-    });
-  }
-
-  const body = req.body && typeof req.body === 'object' ? (req.body as Record<string, unknown>) : {};
-  const uidBruto = typeof body.uid === 'string' ? body.uid.trim() : '';
-  const uidRaw = /^[a-zA-Z0-9_-]{1,128}$/.test(uidBruto) ? uidBruto : '';
-  const subscriptionIdRaw = typeof body.subscriptionId === 'string' ? body.subscriptionId.trim() : '';
-  const customerIdRaw = typeof body.customerId === 'string' ? body.customerId.trim() : '';
-  const emailRaw = typeof body.email === 'string' ? body.email.trim().toLowerCase() : '';
-
-  const idsParaCancelar = new Set<string>();
-  if (/^sub_[a-zA-Z0-9_]+$/.test(subscriptionIdRaw)) {
-    idsParaCancelar.add(subscriptionIdRaw);
-  }
-
   try {
-    let customerIds: string[] = /^cus_[a-zA-Z0-9_]+$/.test(customerIdRaw) ? [customerIdRaw] : [];
-    const buscandoPorEmailSemVinculo =
-      customerIds.length === 0 && idsParaCancelar.size === 0 && Boolean(emailRaw) && Boolean(uidRaw);
-    if (buscandoPorEmailSemVinculo) {
-      const buscaResp = await fetch(
-        `https://api.stripe.com/v1/customers?email=${encodeURIComponent(emailRaw)}&limit=10`,
-        { headers: { Authorization: `Bearer ${stripeSecretKey}` }, signal: AbortSignal.timeout(15000) }
-      );
-      if (!buscaResp.ok) {
-        const errText = await buscaResp.text().catch(() => '');
-        return res.status(502).json({
-          ok: false,
-          error: `Falha ao consultar cliente na Stripe (HTTP ${buscaResp.status}): ${redigirSegredosStripe(errText)}`,
-        });
-      }
-      const buscaJson = (await buscaResp.json()) as {
-        data?: { id?: string; metadata?: Record<string, string> }[];
-      };
-      customerIds = (buscaJson.data || [])
-        .filter((c) => c.id && (!c.metadata?.uid || c.metadata.uid === uidRaw))
-        .map((c) => c.id as string);
-    }
+    const assinatura = await consultarAssinaturaFirestore(uid, fsConfig);
+    return res.json(
+      await listarPagamentosAluno(stripe, {
+        clienteId: assinatura?.gatewayCustomerId?.stringValue,
+        assinaturaId: assinatura?.gatewaySubscriptionId?.stringValue,
+      })
+    );
+  } catch (err) {
+    console.error('Erro ao listar pagamentos:', err instanceof Error ? err.message : err);
+    return res.status(502).json({ error: 'Não foi possível consultar os pagamentos na Stripe agora.' });
+  }
+});
 
-    for (const customerId of customerIds) {
-      const subsResp = await fetch(
-        `https://api.stripe.com/v1/subscriptions?customer=${encodeURIComponent(customerId)}&status=all&limit=20`,
-        { headers: { Authorization: `Bearer ${stripeSecretKey}` }, signal: AbortSignal.timeout(15000) }
-      );
-      if (!subsResp.ok) {
-        const errText = await subsResp.text().catch(() => '');
-        return res.status(502).json({
-          ok: false,
-          error: `Falha ao listar assinaturas na Stripe (HTTP ${subsResp.status}): ${redigirSegredosStripe(errText)}`,
-        });
-      }
-      const subsJson = (await subsResp.json()) as {
-        data?: { id?: string; status?: string; metadata?: Record<string, string> }[];
-      };
-      for (const sub of subsJson.data || []) {
-        const uidStripe = sub.metadata?.uid || '';
-        const pertenceAoAluno = !buscandoPorEmailSemVinculo
-          ? !uidRaw || !uidStripe || uidStripe === uidRaw
-          : Boolean(uidRaw && uidStripe === uidRaw);
-        if (
-          sub.id &&
-          /^sub_[a-zA-Z0-9_]+$/.test(sub.id) &&
-          sub.status !== 'canceled' &&
-          sub.status !== 'incomplete_expired' &&
-          pertenceAoAluno
-        ) {
-          idsParaCancelar.add(sub.id);
-        }
-      }
-    }
+// Receita confirmada na Stripe nos últimos 6 meses (valores brutos).
+app.get('/api/admin/revenue', limitarRotasAdmin, exigirAdmin, async (_req: Request, res: Response) => {
+  const stripe = obterClienteStripe();
+  if (!stripe) return res.status(503).json({ error: 'Consulta de receita indisponível no servidor.' });
+  try {
+    return res.json(await resumirReceitaStripe(stripe));
+  } catch (err) {
+    console.error('Erro ao somar a receita:', err instanceof Error ? err.message : err);
+    return res.status(502).json({ error: 'Não foi possível consultar a receita na Stripe agora.' });
+  }
+});
 
-    if (idsParaCancelar.size === 0) {
-      return res.json({
-        ok: true,
-        canceledIds: [],
-        message: 'Nenhuma assinatura recorrente ativa encontrada na Stripe (provável pagamento avulso via Pix ou já cancelada).',
-      });
-    }
+// Reembolso pelo admin: devolve o dinheiro, registra na auditoria e ajusta o acesso.
+app.post('/api/admin/refund', limitarRotasAdmin, exigirAdmin, async (req: Request, res: Response) => {
+  const validacao = validarPedidoReembolsoAdmin(req.body);
+  if (!validacao.ok) return res.status(400).json({ ok: false, error: validacao.erro });
+  const fsConfig = obterConfigFirestoreAdmin();
+  const stripe = obterClienteStripe();
+  if (!fsConfig || !stripe) {
+    return res.status(503).json({ ok: false, error: 'Reembolso indisponível no servidor. Nada foi devolvido.' });
+  }
+  const { uid, cobrancaId, motivo, valorCentavos } = validacao.dados;
 
-    const canceledIds: string[] = [];
-    const falhas: string[] = [];
-
-    for (const subId of idsParaCancelar) {
-      const delResp = await fetch(
-        `https://api.stripe.com/v1/subscriptions/${encodeURIComponent(subId)}`,
-        {
-          method: 'DELETE',
-          headers: { Authorization: `Bearer ${stripeSecretKey}` },
-          signal: AbortSignal.timeout(15000),
-        }
-      );
-      if (delResp.ok || delResp.status === 404) {
-        canceledIds.push(subId);
-      } else {
-        const errText = await delResp.text().catch(() => '');
-        falhas.push(`${subId} (HTTP ${delResp.status}): ${redigirSegredosStripe(errText, 120)}`);
-      }
-    }
-
-    if (falhas.length > 0) {
-      return res.status(502).json({
-        error: `Falha ao cancelar assinatura(s) na Stripe: ${falhas.join('; ')}`,
-        canceledIds,
-      });
-    }
-
-    return res.json({
-      ok: true,
-      canceledIds,
-      message: `${canceledIds.length} assinatura(s) recorrente(s) cancelada(s) na Stripe.`,
+  let assinatura: Awaited<ReturnType<typeof consultarAssinaturaFirestore>>;
+  let reembolso: Awaited<ReturnType<typeof reembolsarCobranca>>;
+  try {
+    assinatura = await consultarAssinaturaFirestore(uid, fsConfig);
+    reembolso = await reembolsarCobranca(stripe, {
+      cobrancaId,
+      uid,
+      motivo,
+      valorCentavos,
+      clienteId: assinatura?.gatewayCustomerId?.stringValue || '',
     });
-  } catch (err: any) {
-    console.error('Erro ao cancelar assinatura Stripe pelo Admin:', err?.message || err);
+  } catch (err) {
+    console.error('Erro ao reembolsar:', err instanceof Error ? err.message : err);
     return res.status(502).json({
-      error: 'Erro ao comunicar com a Stripe para cancelar a assinatura recorrente.',
+      ok: false,
+      error:
+        err instanceof ErroStripe
+          ? `A Stripe recusou o reembolso: ${err.message}`
+          : 'Não foi possível confirmar o reembolso. Confira o pagamento na Stripe antes de tentar de novo.',
     });
   }
+  if (!reembolso.ok) return res.status(reembolso.status).json({ ok: false, error: reembolso.erro });
+
+  // Daqui em diante o dinheiro já voltou: falha de gravação vira aviso, e o webhook repete o ajuste.
+  const valorTexto = `R$ ${(reembolso.valorCentavos / 100).toFixed(2).replace('.', ',')}`;
+  let aviso = '';
+  try {
+    await executarAcaoAdminFirestoreViaRest(
+      {
+        auditLogId: novoIdAuditoria(),
+        adminEmail: (req as RequestComAuth).authUser?.email || '',
+        acao: 'REFUND',
+        targetUid: uid,
+        targetEmail: assinatura?.email?.stringValue || 'desconhecido@metaconcursos',
+        resumo: `Reembolso ${reembolso.total ? 'total' : 'parcial'} de ${valorTexto}: ${motivo}`,
+        detalhes: { cobrancaId, reembolsoId: reembolso.reembolsoId, valorCentavos: reembolso.valorCentavos },
+      },
+      fsConfig
+    );
+    const atualizacao = montarAtualizacaoReembolso(reembolso.cobranca, new Date().toISOString());
+    if (atualizacao) {
+      atualizacao.uid = uid;
+      atualizacao.comprovanteId = gerarComprovanteId(atualizacao, reembolso.reembolsoId);
+      await sincronizarAssinaturaFirestoreViaRest(atualizacao, fsConfig, {
+        cancelarAssinaturaStripe: encerrarRecorrenciaStripe,
+      });
+    }
+    cacheTierUsuarioIA.delete(uid);
+  } catch (err) {
+    console.error('Reembolso feito, mas o ajuste do acesso falhou:', err instanceof Error ? err.message : err);
+    aviso = 'O valor foi devolvido, mas o acesso ainda não foi ajustado. O sistema tenta de novo sozinho em alguns minutos.';
+  }
+  return res.json({ ok: true, valorCentavos: reembolso.valorCentavos, total: reembolso.total, aviso });
 });
 
 // 404 estruturado em JSON para rotas /api/* desconhecidas

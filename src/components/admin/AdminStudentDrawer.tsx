@@ -28,6 +28,8 @@ import {
   type RegistroAlunoAdmin,
 } from '../../utils/adminAnalytics';
 import { obterRotuloPlano, obterRotuloStatusAssinatura } from '../../utils/subscription';
+import type { PagamentoAluno } from '../../utils/stripeApi';
+import { AdminPagamentosAluno } from './AdminPagamentosAluno';
 
 interface AdminStudentDrawerProps {
   aluno: RegistroAlunoAdmin | null;
@@ -46,7 +48,22 @@ interface AdminStudentDrawerProps {
   onSolicitarPermanente: (aluno: RegistroAlunoAdmin) => void;
   onSolicitarCancelarStripe: (aluno: RegistroAlunoAdmin) => void;
   onSolicitarBloqueio: (aluno: RegistroAlunoAdmin) => void;
+  versaoPagamentos: number;
+  obterIdToken: () => Promise<string | null>;
+  onSolicitarReembolso: (
+    aluno: RegistroAlunoAdmin,
+    pagamento: PagamentoAluno,
+    valorCentavos: number,
+    motivo: string
+  ) => void;
+  onEncerrarPedidoReembolso: (aluno: RegistroAlunoAdmin) => Promise<void>;
 }
+
+const ROTULO_ORIGEM: Record<string, string> = {
+  stripe: 'Pagamento na Stripe',
+  manual_admin: 'Liberado pelo admin',
+  none: 'Teste grátis',
+};
 
 export const AdminStudentDrawer: React.FC<AdminStudentDrawerProps> = ({
   aluno,
@@ -61,6 +78,10 @@ export const AdminStudentDrawer: React.FC<AdminStudentDrawerProps> = ({
   onSolicitarPermanente,
   onSolicitarCancelarStripe,
   onSolicitarBloqueio,
+  versaoPagamentos,
+  obterIdToken,
+  onSolicitarReembolso,
+  onEncerrarPedidoReembolso,
 }) => {
   const [notaDraft, setNotaDraft] = useState('');
   const [diasInput, setDiasInput] = useState('15');
@@ -324,8 +345,12 @@ export const AdminStudentDrawer: React.FC<AdminStudentDrawerProps> = ({
               <div>
                 <dt className="text-[11px] text-slate-500 dark:text-[#848494]">Origem / Renovação</dt>
                 <dd className="text-slate-700 dark:text-[#cfcfd8]">
-                  {aluno.assinatura?.gatewayProvider || 'none'} ·{' '}
-                  {aluno.temRenovacaoAutomatica ? 'auto' : 'avulso'}
+                  {ROTULO_ORIGEM[aluno.assinatura?.gatewayProvider || 'none']} ·{' '}
+                  {aluno.temRenovacaoAutomatica
+                    ? 'renova sozinha'
+                    : aluno.renovacaoDesligada
+                      ? 'renovação cancelada'
+                      : 'sem renovação'}
                 </dd>
               </div>
               {aluno.assinatura?.gatewaySubscriptionId && (
@@ -350,8 +375,51 @@ export const AdminStudentDrawer: React.FC<AdminStudentDrawerProps> = ({
                   {formatarDataCurta(aluno.ultimoPagamentoEm)}
                 </dd>
               </div>
+              {aluno.ultimoEvento && (
+                <div className="col-span-2">
+                  <dt className="text-[11px] text-slate-500 dark:text-[#848494]">Último evento</dt>
+                  <dd className="text-slate-700 dark:text-[#cfcfd8]">{aluno.ultimoEvento}</dd>
+                </div>
+              )}
             </dl>
           </section>
+
+          {aluno.pedidoReembolsoEm && (
+            <section
+              aria-label="Pedido de reembolso"
+              className="rounded-lg border border-amber-300 dark:border-amber-900/60 bg-amber-50 dark:bg-amber-950/25 p-3 space-y-2 text-xs text-amber-900 dark:text-amber-200"
+            >
+              <p className="font-semibold">
+                Pediu reembolso em {formatarDataCurta(aluno.pedidoReembolsoEm)}
+                {aluno.ultimoPagamentoEm &&
+                  (aluno.pedidoReembolsoEm.getTime() - aluno.ultimoPagamentoEm.getTime() <= 7 * 24 * 60 * 60 * 1000
+                    ? ' · dentro dos 7 dias'
+                    : ' · depois dos 7 dias')}
+              </p>
+              {aluno.pedidoReembolsoMotivo && <p className="leading-relaxed">“{aluno.pedidoReembolsoMotivo}”</p>}
+              <p className="leading-relaxed">
+                Para devolver, use “Reembolsar” no pagamento abaixo. O pedido sai da fila sozinho.
+              </p>
+              <button
+                type="button"
+                disabled={processando}
+                onClick={() => void onEncerrarPedidoReembolso(aluno)}
+                className="px-3 py-1.5 rounded-lg border border-amber-400 dark:border-amber-800 bg-white dark:bg-transparent hover:bg-amber-100 dark:hover:bg-amber-950/50 font-semibold cursor-pointer disabled:opacity-50"
+              >
+                Encerrar sem devolver
+              </button>
+            </section>
+          )}
+
+          {podeCancelarStripe && aluno.assinatura?.gatewayCustomerId && (
+            <AdminPagamentosAluno
+              uid={aluno.uid}
+              versao={versaoPagamentos}
+              processando={processando}
+              obterIdToken={obterIdToken}
+              onSolicitarReembolso={(pagamento, valor, motivo) => onSolicitarReembolso(aluno, pagamento, valor, motivo)}
+            />
+          )}
 
           {/* Operações */}
           {!aluno.assinatura ? (
@@ -367,7 +435,7 @@ export const AdminStudentDrawer: React.FC<AdminStudentDrawerProps> = ({
                     htmlFor="admin-nota-interna"
                     className="text-[11px] font-semibold uppercase tracking-wide text-slate-400 dark:text-[#848494]"
                   >
-                    Nota interna
+                    Nota interna (só o admin vê)
                   </label>
                   <span className="font-mono tabular-nums text-[11px] text-slate-400">
                     {notaDraft.length}/{LIMITE_MAX_NOTAS_ADMIN}
@@ -511,7 +579,7 @@ export const AdminStudentDrawer: React.FC<AdminStudentDrawerProps> = ({
                       className="px-3 py-2 rounded-lg border border-amber-300 dark:border-amber-800/70 bg-amber-50 dark:bg-amber-950/30 hover:bg-amber-100 dark:hover:bg-amber-950/60 text-amber-900 dark:text-amber-300 text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer disabled:opacity-50"
                     >
                       <CreditCard className="w-3.5 h-3.5" />
-                      Cancelar recorrência Stripe
+                      Cancelar recorrência
                     </button>
                   )}
 

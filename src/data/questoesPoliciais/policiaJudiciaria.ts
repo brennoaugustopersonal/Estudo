@@ -7,7 +7,7 @@ const PIDCP: [string, string] = ['Decretos nº 591 e nº 592/1992 e CF/88, art. 
 const PNDH: [string, string] = ['Decreto nº 7.037/2009 (PNDH-3)', 'https://www2.camara.leg.br/legin/fed/decret/2009/decreto-7037-21-dezembro-2009-598951-publicacaooriginal-121386-pe.html'];
 const ESTATUTO: [string, string] = ['Lei TO nº 3.461/2019 (Estatuto da Polícia Civil do Tocantins)', 'https://www.al.to.leg.br/arquivos/lei_3461-2019_62254.PDF'];
 const CONSTITUICAO_TO: [string, string] = ['Constituição do Estado do Tocantins e leis estaduais', 'https://www.al.to.leg.br/arquivos/documento_68367.PDF'];
-const EDITAL: [string, string] = ['Edital nº 1 da PC-TO, de 17/12/2026 (Cebraspe): Informática, itens 1 e 2', 'http://www.cebraspe.org.br/concursos/pc_to_26_oficial'];
+const EDITAL: [string, string] = ['Edital nº 1 da PC-TO, de 17/12/2026 (Cebraspe): Informática, itens 1 e 2', 'https://www.cebraspe.org.br/concursos/pc_to_26_oficial'];
 const INVESTIGACAO: [string, string] = ['Leis nº 12.830/2013 e nº 12.037/2009', 'https://www2.camara.leg.br/legin/fed/lei/2013/lei-12830-20-junho-2013-776286-publicacaooriginal-140173-pl.html'];
 
 const ESP = 'legislacao-especial';

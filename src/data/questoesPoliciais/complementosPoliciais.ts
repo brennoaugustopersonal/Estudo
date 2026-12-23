@@ -2,8 +2,8 @@ import type { BateriaDeAula } from '../baterias';
 import { bateria, ce, mc } from '../questoesMilitares/objetivas';
 
 const CPP: [string, string] = ['Código de Processo Penal, arts. 1º a 3º-A e 185 a 239', 'https://www2.camara.leg.br/legin/fed/declei/1940-1949/decreto-lei-3689-3-outubro-1941-322206-normaatualizada-pe.html'];
-const MATEMATICA: [string, string] = ['Edital nº 1 da PC-TO, de 17/12/2026 (Cebraspe): Matemática, itens 4 a 6', 'http://www.cebraspe.org.br/concursos/pc_to_26_oficial'];
-const CONTAS: [string, string] = ['Edital nº 1 da PC-TO, de 17/12/2026 (Cebraspe): Contabilidade, itens 5 e 7', 'http://www.cebraspe.org.br/concursos/pc_to_26_oficial'];
+const MATEMATICA: [string, string] = ['Edital nº 1 da PC-TO, de 17/12/2026 (Cebraspe): Matemática, itens 4 a 6', 'https://www.cebraspe.org.br/concursos/pc_to_26_oficial'];
+const CONTAS: [string, string] = ['Edital nº 1 da PC-TO, de 17/12/2026 (Cebraspe): Contabilidade, itens 5 e 7', 'https://www.cebraspe.org.br/concursos/pc_to_26_oficial'];
 const PERICIA: [string, string] = ['CP, arts. 26 a 28, e CPP, arts. 149 a 166', 'https://www2.camara.leg.br/legin/fed/declei/1940-1949/decreto-lei-3689-3-outubro-1941-322206-normaatualizada-pe.html'];
 
 /** Princípios do processo penal, equações e gráficos, plano de contas e psiquiatria forense. */
