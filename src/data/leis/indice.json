@@ -561,5 +561,58 @@
   "artigos": 263,
   "mudancas": 2,
   "ultima": "Lei 4.653/2025"
+ },
+ "contravencoes": {
+  "artigos": 72,
+  "mudancas": 0,
+  "ultima": "Lei 14.994/2024"
+ },
+ "reorganizacao-pm-667": {
+  "artigos": 28,
+  "mudancas": 0,
+  "ultima": "Lei 14.751/2023"
+ },
+ "guarda-imperatriz": {
+  "artigos": 43,
+  "mudancas": 0
+ },
+ "estatuto-militares-to": {
+  "artigos": 166,
+  "mudancas": 1,
+  "ultima": "Lei 4.648/2025"
+ },
+ "estatuto-militares-pi": {
+  "artigos": 151,
+  "mudancas": 0,
+  "ultima": "Lei 8.047/2023"
+ },
+ "estatuto-pm-ba": {
+  "artigos": 233,
+  "mudancas": 4,
+  "ultima": "Lei 15.172/2026"
+ },
+ "estatuto-militares-df": {
+  "artigos": 147,
+  "mudancas": 7,
+  "ultima": "Lei 15.395/2026"
+ },
+ "estatuto-militares-ms": {
+  "artigos": 166,
+  "mudancas": 0,
+  "ultima": "LC 327/2023"
+ },
+ "estatuto-militares-mg": {
+  "artigos": 263,
+  "mudancas": 0,
+  "ultima": "LC 168/2022"
+ },
+ "estatuto-militares-rr": {
+  "artigos": 163,
+  "mudancas": 0
+ },
+ "disciplina-pm-sp": {
+  "artigos": 89,
+  "mudancas": 1,
+  "ultima": "Lei 18.442/2026"
  }
 }

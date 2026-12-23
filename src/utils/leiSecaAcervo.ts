@@ -3,7 +3,7 @@ import INDICE from '../data/leis/indice.json';
 import { LEIS_POR_AULA, leisDaAula, type RefLei } from '../data/leis/leisPorAula';
 import type { IndiceLei, LeiIntegral } from '../data/leis/tipos';
 import { DIPLOMAS_LEI_SECA } from '../data/leiSecaData';
-import type { Concurso } from '../types';
+import type { Concurso, UFBrasil } from '../types';
 import type { ArtigoLeiSeca } from '../types/autonomy';
 import { topicosTeoriaDoEdital } from './editalLinks';
 import { aulaDoTopico, topicosDaAula } from './indiceTeoria';
@@ -50,7 +50,33 @@ const LEI_DO_ARTIGO: Record<string, string> = {
   'sus-cf-art199': 'cf',
   'sus-8080-art7': 'sus',
   'enf-7498-art15': 'enfermagem',
+  // Cada estatuto só vale no próprio estado: fica com a lei dele, e não numa seleção nacional.
+  'l13967-art18-dl667': 'policias-militares',
+  'ma-6513-hierarquia-agregacao': 'legislacao-estadual-ma',
+  'to-2578-estatuto-pmto': 'estatuto-militares-to',
+  'pi-3808-estatuto-pmpi': 'estatuto-militares-pi',
+  'ce-13407-cdm-pmce': 'estatuto-militares-ce',
+  'dc-art3-5': 'defesa-civil',
 };
+
+/** Seleção sem texto integral que nasce de um artigo de outra seleção. */
+const NOME_DA_SELECAO: Record<string, Pick<LeiDoAcervo, 'sigla' | 'nome' | 'norma' | 'resumo'>> = {
+  'estatuto-militares-ce': {
+    sigla: 'PM/CBM-CE', nome: 'Estatuto e Código Disciplinar dos Militares do Ceará', norma: 'Leis CE nº 13.729/2006 e 13.407/2003',
+    resumo: 'Pontos de prova do estatuto e do código disciplinar. O texto integral está no site da Assembleia Legislativa do Ceará.',
+  },
+};
+
+/** Leis de um estado ou município: só aparecem nas carreiras de lá, mesmo quando a aula é comum. */
+export const ESTADO_DA_LEI: Record<string, UFBrasil> = {
+  'guarda-imperatriz': 'MA', 'legislacao-municipal-itz': 'MA', 'legislacao-estadual-ma': 'MA',
+  'estatuto-pc-to': 'TO', 'legislacao-estadual-to': 'TO', 'estatuto-militares-to': 'TO',
+  'estatuto-militares-pi': 'PI', 'estatuto-pm-ba': 'BA', 'estatuto-militares-df': 'DF', 'estatuto-militares-ms': 'MS',
+  'estatuto-militares-mg': 'MG', 'estatuto-militares-rr': 'RR', 'disciplina-pm-sp': 'SP', 'estatuto-militares-ce': 'CE',
+};
+
+/** Os guias regionais só listam nomes de leis, sem texto para estudar: não entram na Lei Seca. */
+export const DIPLOMAS_COMENTADOS = DIPLOMAS_LEI_SECA.filter((d) => !d.id.startsWith('estatutos-regionais-'));
 
 export interface LeiDoAcervo {
   id: string;
@@ -63,7 +89,6 @@ export interface LeiDoAcervo {
   comentados: ArtigoLeiSeca[];
   resumo?: string;
   atualizacao?: string;
-  concursosAlvo: Set<string>;
 }
 
 const indice = INDICE as Record<string, IndiceLei>;
@@ -76,18 +101,18 @@ export const ACERVO_LEIS: LeiDoAcervo[] = (() => {
   const leis = new Map<string, LeiDoAcervo>(
     CATALOGO_LEIS.map(({ fonte, ...lei }) => [
       lei.id,
-      { ...lei, integral: { ...indice[lei.id], fonte }, comentados: [], concursosAlvo: new Set<string>() },
+      { ...lei, integral: { ...indice[lei.id], fonte }, comentados: [] },
     ])
   );
-  for (const d of DIPLOMAS_LEI_SECA) {
+  for (const d of DIPLOMAS_COMENTADOS) {
     for (const artigo of d.artigos) {
       const id = leiDoComentado(d.id, artigo.id);
-      const lei = leis.get(id) ?? {
+      const nova: LeiDoAcervo = {
         id, sigla: d.sigla, nome: d.titulo, norma: d.numeroNorma, comentados: [],
-        resumo: d.resumoEstrategico, atualizacao: d.ultimaAtualizacao, concursosAlvo: new Set<string>(),
+        resumo: d.resumoEstrategico, atualizacao: d.ultimaAtualizacao,
       };
+      const lei = leis.get(id) ?? { ...nova, ...NOME_DA_SELECAO[id] };
       lei.comentados.push(artigo);
-      for (const c of d.concursosAlvo) lei.concursosAlvo.add(c);
       leis.set(id, lei);
     }
   }
@@ -110,7 +135,7 @@ export const rotuloRefLei = ({ id, artigo }: RefLei) => {
   return artigo ? `${lei.sigla}, art. ${/^\d$/.test(artigo) ? `${artigo}º` : artigo}` : lei.sigla;
 };
 
-/** Leis do edital, da mais citada nas aulas para a menos citada, e as demais. */
+/** Leis que as aulas do edital usam, da mais citada nas aulas para a menos citada, e as demais. */
 export function separarLeisDoEdital(concurso: Concurso): { doEdital: LeiDoAcervo[]; outras: LeiDoAcervo[] } {
   const citacoes = new Map<string, number>();
   for (const aulas of topicosTeoriaDoEdital(concurso).values()) {
@@ -119,7 +144,7 @@ export function separarLeisDoEdital(concurso: Concurso): { doEdital: LeiDoAcervo
     }
   }
   const doEdital = ACERVO_LEIS
-    .filter((lei) => citacoes.has(lei.id) || lei.concursosAlvo.has(concurso.id))
+    .filter((lei) => citacoes.has(lei.id) && (!ESTADO_DA_LEI[lei.id] || ESTADO_DA_LEI[lei.id] === concurso.uf))
     .sort((a, b) => (citacoes.get(b.id) ?? 0) - (citacoes.get(a.id) ?? 0));
   const incluidas = new Set(doEdital);
   return { doEdital, outras: ACERVO_LEIS.filter((lei) => !incluidas.has(lei)) };

@@ -245,15 +245,15 @@ export const CronogramaTAFView: React.FC = () => {
               </div>
 
               <div className="space-y-2 pt-1">
-                <label className="flex items-center gap-2 cursor-pointer text-slate-700 font-medium dark:text-[#cfcfd8]">
+                {concursoAtivo.regrasPontuacao.temDiscursiva && <label className="flex items-center gap-2 cursor-pointer text-slate-700 font-medium dark:text-[#cfcfd8]">
                   <input
                     type="checkbox"
                     checked={estadoCronograma.config.incluirDiscursiva}
                     onChange={(e) => atualizarConfigCronograma({ incluirDiscursiva: e.target.checked })}
                     className="rounded border-slate-300 text-slate-900 dark:border-[#23232c] dark:text-[#e6e6eb]"
                   />
-                  <span>Incluir Discursiva semanal</span>
-                </label>
+                  <span>Incluir discursiva semanal</span>
+                </label>}
                 {!concursoAtivo.semTaf && <label className="flex items-center gap-2 cursor-pointer text-slate-700 font-medium dark:text-[#cfcfd8]">
                   <input
                     type="checkbox"

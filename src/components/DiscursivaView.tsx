@@ -308,6 +308,20 @@ const LaboratorioDiscursiva: React.FC = () => {
         <p className="text-sm text-slate-600">
           Escreva a resposta, corrija na hora e compare com o padrão esperado. O rascunho fica salvo neste aparelho.
         </p>
+        {concursoAtivo.regrasPontuacao.temDiscursiva ? (
+          concursoAtivo.edital?.discursiva && (
+            <p className="text-sm text-slate-900">
+              <strong className="font-semibold">Na prova de {concursoAtivo.sigla}:</strong> {concursoAtivo.edital.discursiva}
+            </p>
+          )
+        ) : (
+          <p role="status" className="text-sm text-slate-900">
+            {concursoAtivo.anoReferencia
+              ? `O edital de ${concursoAtivo.anoReferencia} de ${concursoAtivo.sigla} não teve prova discursiva.`
+              : `O modelo de prova de ${concursoAtivo.sigla} não prevê discursiva.`}{' '}
+            Priorize as questões objetivas. O treino daqui serve para o caso de o próximo edital cobrar.
+          </p>
+        )}
       </div>
 
       <div className="flex flex-col sm:flex-row sm:items-end gap-3">

@@ -553,6 +553,25 @@ export function topicosTeoriaDoEdital(concurso: Concurso): Map<string, Set<strin
   return modulos;
 }
 
+export interface MateriaDoEdital {
+  id: string;
+  nome: string;
+  aulas: { moduloId: string; aulaId: string }[];
+}
+
+/** As matérias com o nome e a ordem do edital, cada uma só com as aulas que ele cobra. */
+export function materiasDoEdital(concurso: Concurso): MateriaDoEdital[] {
+  return concurso.disciplinas.flatMap((disciplina) => {
+    const aulas = new Map<string, string>();
+    for (const topico of disciplina.topicos) {
+      const { teoriaModuloId, teoriaTopicoId } = resolverLinksTopicoEdital(concurso.id, disciplina.id, topico);
+      if (teoriaModuloId && teoriaTopicoId && !aulas.has(teoriaTopicoId)) aulas.set(teoriaTopicoId, teoriaModuloId);
+    }
+    if (!aulas.size) return [];
+    return [{ id: disciplina.id, nome: disciplina.nome, aulas: [...aulas].map(([aulaId, moduloId]) => ({ moduloId, aulaId })) }];
+  });
+}
+
 interface TreinoDisciplina {
   nome: string;
   porTopico: Map<string, { total: number; oficiais: number }>;

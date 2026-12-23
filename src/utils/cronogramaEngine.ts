@@ -187,6 +187,7 @@ export function gerarCronogramaSemanalAdaptativo(params: {
   };
 
   const temas = listarTemas(concurso, progresso, estudadosHoje);
+  const temLei = [...temas.values()].some((lista) => lista.some((t) => t.leis.length > 0));
   const comTeoria = prioridades.filter((p) => temas.get(p.disciplinaId)?.some((t) => !t.teoria));
   const rodizio = comTeoria.length ? comTeoria : prioridades;
 
@@ -239,9 +240,10 @@ export function gerarCronogramaSemanalAdaptativo(params: {
 
     // 2. Dia de Simulado + Discursiva (último dia ativo da semana)
     if (diaSemana === ultimoDiaAtivo && diasAtivos.length >= 4) {
-      const cabeDiscursiva = config.incluirDiscursiva && minutosRestantes >= 45 + 30;
+      const querDiscursiva = config.incluirDiscursiva && concurso.regrasPontuacao.temDiscursiva;
+      const cabeDiscursiva = querDiscursiva && minutosRestantes >= 45 + 30;
       const minSim = cabeDiscursiva ? Math.round(minutosRestantes * 0.6) : minutosRestantes;
-      if (config.incluirDiscursiva && !cabeDiscursiva) {
+      if (querDiscursiva && !cabeDiscursiva) {
         avisosPorDia[diaSemana] = 'Discursiva adiada. Após a revisão, são necessários 45 min de simulado e 30 min de redação.';
       }
       blocos.push({
@@ -276,19 +278,20 @@ export function gerarCronogramaSemanalAdaptativo(params: {
       // Reserve o treino antes de repartir o saldo entre os blocos de estudo.
       const minTAF = config.incluirTAF && !concurso.semTaf && idxDia % 2 === 0 ? 30 : 0;
       const saldo = minutosRestantes - minTAF;
-      let minLei = Math.min(35, Math.max(20, Math.round(saldo * 0.25)));
+      let minLei = temLei ? Math.min(35, Math.max(20, Math.round(saldo * 0.25))) : 0;
       let minTeoria = Math.max(25, Math.round((saldo - minLei) * 0.45));
       let minQuestoes = saldo - minLei - minTeoria;
 
-      if (saldo < 20 + 25 + 20) {
+      if (saldo < (temLei ? 20 : 0) + 25 + 20) {
         // Em dias curtos, alterne uma ou duas atividades em vez de criar sobras de poucos minutos.
+        const atividades = temLei ? ['Teoria', 'Questões', 'Lei Seca'] : ['Teoria', 'Questões'];
         const minutos = [0, 0, 0];
         const quantidade = saldo >= 40 ? 2 : 1;
-        minutos[cursorAtividade++ % 3] = Math.ceil(saldo / quantidade);
-        if (quantidade === 2) minutos[cursorAtividade++ % 3] = Math.floor(saldo / 2);
+        minutos[cursorAtividade++ % atividades.length] = Math.ceil(saldo / quantidade);
+        if (quantidade === 2) minutos[cursorAtividade++ % atividades.length] = Math.floor(saldo / 2);
         [minTeoria, minQuestoes, minLei] = minutos;
-        const adiadas = ['Teoria', 'Questões', 'Lei Seca'].filter((_, i) => !minutos[i]);
-        avisosPorDia[diaSemana] = `Rodízio para respeitar a carga diária. Atividades adiadas: ${adiadas.join(' e ')}.`;
+        const adiadas = atividades.filter((_, i) => !minutos[i]);
+        if (adiadas.length) avisosPorDia[diaSemana] = `Rodízio para respeitar a carga diária. Atividades adiadas: ${adiadas.join(' e ')}.`;
       }
 
       if (minLei) {

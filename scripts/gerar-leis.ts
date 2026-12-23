@@ -13,6 +13,7 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { CATALOGO_LEIS, enderecoDaLei } from '../src/data/leis/catalogo';
 import type { ArtigoIntegral, IndiceLei, LeiIntegral, ParagrafoLei } from '../src/data/leis/tipos';
+import { LEITORES, type Linha } from './leis-estaduais';
 
 const DESTINO = join(import.meta.dirname, '../src/data/leis');
 const CACHE = process.env.LEIS_CACHE;
@@ -30,7 +31,7 @@ const decodificar = (t: string) =>
       return (acento[1] + marca).normalize('NFC');
     });
 
-const limpar = (html: string) =>
+export const limpar = (html: string) =>
   decodificar(html.replace(/<br\s*\/?>/gi, ' ').replace(/<[^>]+>/g, ''))
     .replace(/[\u00a0\s]+/g, ' ')
     .replace(/ ([,;.:])(?=\s|$)/g, '$1')
@@ -104,7 +105,7 @@ function lerPublicacaoOriginal(corpo: string) {
 }
 
 /** Tira o texto riscado, que é a redação sem vigência, por tag própria ou por estilo. */
-function semRiscado(html: string) {
+export function semRiscado(html: string) {
   const abertas = new Map<string, boolean[]>();
   let saida = '';
   for (const parte of html.split(/(<[^>]+>)/)) {
@@ -212,14 +213,14 @@ function lerPdfTocantins(texto: string) {
   }));
 }
 
-export function converterLei(id: string, html: string): { lei: LeiIntegral; sobras: string[] } {
+export function converterLei(id: string, html: string, lido?: Linha[]): { lei: LeiIntegral; sobras: string[] } {
   let corpo = html.replace(/<(script|style|head)[\s\S]*?<\/\1>/gi, '');
   // Os dois artigos do decreto-lei que aprova a CLT vêm antes dela e recomeçam a numeração.
   if (id === 'clt') corpo = corpo.slice(corpo.search(/T[ÍI]TULO\s+I\b/));
   const fonte = CATALOGO_LEIS.find((l) => l.id === id)?.fonte ?? '';
   const emPdf = /\.pdf$/i.test(fonte);
-  const doPlanalto = fonte.startsWith('https://') && !emPdf;
-  const paragrafos = emPdf ? lerPdfTocantins(html) : doPlanalto ? lerPlanalto(corpo) : /class="textoNorma"/.test(corpo) ? lerPublicacaoOriginal(corpo) : lerConsolidada(corpo);
+  const doPlanalto = !lido && fonte.startsWith('https://') && !emPdf;
+  const paragrafos = lido ?? (emPdf ? lerPdfTocantins(html) : doPlanalto ? lerPlanalto(corpo) : /class="textoNorma"/.test(corpo) ? lerPublicacaoOriginal(corpo) : lerConsolidada(corpo));
 
   const blocos: LeiIntegral['blocos'] = [];
   const sobras: string[] = [];
@@ -327,7 +328,7 @@ export function converterLei(id: string, html: string): { lei: LeiIntegral; sobr
       }
     }
   }
-  if (doPlanalto) {
+  if (doPlanalto || lido) {
     // O número do artigo revogado também vem riscado: a sequência não pode saltar sem explicação.
     const numero = (b: LeiIntegral['blocos'][number]) => ('n' in b ? Number(b.n.replace(/\D/g, '')) : 0);
     for (let i = blocos.length - 1; i > 0; i--) {
@@ -381,7 +382,7 @@ function principal() {
         : new TextDecoder(pagina.toString('utf8').includes('\ufffd') ? 'windows-1252' : 'utf-8').decode(pagina);
       if (cache) writeFileSync(cache, html);
     }
-    const { lei, sobras } = converterLei(item.id, html);
+    const { lei, sobras } = converterLei(item.id, html, LEITORES[item.id]?.(html, { limpar, semRiscado }));
     const resumo = indexar(lei);
     if (resumo.artigos < 2) throw new Error(`${item.id}: só ${resumo.artigos} artigos lidos, confira a página`);
     writeFileSync(join(DESTINO, `${item.id}.json`), `${JSON.stringify(lei)}\n`);

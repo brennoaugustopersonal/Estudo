@@ -1,6 +1,6 @@
 import type { Concurso } from '../types';
 import type { FlashcardEstudo } from '../data/flashcardsBanco';
-import { topicosTeoriaDoEdital } from './editalLinks';
+import { materiasDoEdital } from './editalLinks';
 import { separarLeisDoEdital } from './leiSecaAcervo';
 
 export type AvaliacaoCard = 'ERREI' | 'DIFICIL' | 'BOM' | 'FACIL';
@@ -113,13 +113,18 @@ export function montarFila(
   return [...vencidos, ...novos];
 }
 
-/** Cartões das aulas e das leis que o edital da carreira cobra. */
+/** Cartões das aulas e das leis que o edital cobra, com o nome de matéria que está nele. */
 export function cartoesDoEdital(concurso: Concurso, cartoes: FlashcardEstudo[]): FlashcardEstudo[] {
-  const aulas = topicosTeoriaDoEdital(concurso);
+  const materiaDaAula = new Map<string, { disciplinaId: string; disciplinaNome: string }>();
+  for (const { id, nome, aulas } of materiasDoEdital(concurso)) {
+    for (const { aulaId } of aulas) {
+      if (!materiaDaAula.has(aulaId)) materiaDaAula.set(aulaId, { disciplinaId: id, disciplinaNome: nome });
+    }
+  }
   const leis = new Set(separarLeisDoEdital(concurso).doEdital.map((lei) => lei.id));
-  return cartoes.filter((c) => {
-    if (c.lei) return leis.has(c.lei.id);
-    const topicos = c.moduloId ? aulas.get(c.moduloId) : undefined;
-    return !!topicos && (topicos.size === 0 || topicos.has(c.topicoId ?? ''));
+  return cartoes.flatMap((c) => {
+    if (c.lei) return leis.has(c.lei.id) ? [{ ...c, disciplinaId: 'lei-seca', disciplinaNome: 'Lei seca' }] : [];
+    const materia = materiaDaAula.get(c.topicoId ?? '');
+    return materia ? [{ ...c, ...materia }] : [];
   });
 }

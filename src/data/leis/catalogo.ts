@@ -1,13 +1,13 @@
 /**
- * Leis com texto integral, tirado da legislação consolidada da Câmara dos Deputados ou
- * do Planalto por `npm run gerar:leis`; aqui ficam só os nomes e o endereço.
+ * Leis com texto integral, tirado da legislação consolidada da Câmara dos Deputados,
+ * do Planalto ou do órgão estadual ou municipal que a publica, por `npm run gerar:leis`; aqui ficam só os nomes e o endereço.
  */
 export interface LeiCatalogo {
   id: string;
   sigla: string;
   nome: string;
   norma: string;
-  /** Caminho em https://www2.camara.leg.br/legin/fed/ ou endereço completo no Planalto. */
+  /** Caminho em https://www2.camara.leg.br/legin/fed/ ou endereço completo da fonte oficial. */
   fonte: string;
 }
 
@@ -134,6 +134,18 @@ export const CATALOGO_LEIS: LeiCatalogo[] = [
   { id: 'indenizacao-prf', sigla: '13.712', nome: 'Indenização por Serviço Voluntário na PRF', norma: 'Lei nº 13.712/2018', fonte: 'lei/2018/lei-13712-24-agosto-2018-787106-publicacaooriginal-156268-pl.html' },
   { id: 'acidente-transito-remocao', sigla: '5.970', nome: 'Remoção de Vítimas e Veículos em Acidentes', norma: 'Lei nº 5.970/1973', fonte: 'lei/1970-1979/lei-5970-11-dezembro-1973-357387-publicacaooriginal-1-pl.html' },
   { id: 'estatuto-pc-to', sigla: 'PC-TO', nome: 'Estatuto da Polícia Civil do Tocantins', norma: 'Lei TO nº 3.461/2019', fonte: 'https://www.al.to.leg.br/arquivos/lei_3461-2019_62254.PDF' },
+  { id: 'contravencoes', sigla: 'LCP', nome: 'Lei das Contravenções Penais', norma: 'Decreto-Lei nº 3.688/1941', fonte: 'declei/1940-1949/decreto-lei-3688-3-outubro-1941-413573-normaatualizada-pe.html' },
+  { id: 'reorganizacao-pm-667', sigla: 'DL 667', nome: 'Reorganização das Polícias e dos Bombeiros Militares', norma: 'Decreto-Lei nº 667/1969', fonte: 'declei/1960-1969/decreto-lei-667-2-julho-1969-374170-normaatualizada-pe.html' },
+  // Normas estaduais e municipais: só as que o órgão publica consolidadas e atualizadas
+  { id: 'guarda-imperatriz', sigla: 'GMI', nome: 'Guarda Municipal de Imperatriz', norma: 'Lei Municipal nº 1.694/2017', fonte: 'https://novo.imperatriz.ma.gov.br/media/site/download/legislacao/Lei_Ordin%C3%A1ria_n%C2%BA_1.694-2017.pdf' },
+  { id: 'estatuto-militares-to', sigla: 'PM/CBM-TO', nome: 'Estatuto dos Militares do Tocantins', norma: 'Lei TO nº 2.578/2012', fonte: 'https://www.al.to.leg.br/arquivos/lei_2578-2012_66938.PDF' },
+  { id: 'estatuto-militares-pi', sigla: 'PM-PI', nome: 'Estatuto dos Policiais Militares do Piauí', norma: 'Lei PI nº 3.808/1981', fonte: 'https://sapl.al.pi.leg.br/ta/58/text' },
+  { id: 'estatuto-pm-ba', sigla: 'PM-BA', nome: 'Estatuto dos Policiais Militares da Bahia', norma: 'Lei BA nº 7.990/2001', fonte: 'https://www.legislabahia.ba.gov.br/documentos/lei-no-7990-de-27-de-dezembro-de-2001' },
+  { id: 'estatuto-militares-df', sigla: 'PM-DF', nome: 'Estatuto dos Policiais Militares do Distrito Federal', norma: 'Lei nº 7.289/1984', fonte: `${PLANALTO}leis/l7289.htm` },
+  { id: 'estatuto-militares-ms', sigla: 'PM-MS', nome: 'Estatuto dos Militares de Mato Grosso do Sul', norma: 'Lei Complementar MS nº 53/1990', fonte: 'https://aacpdappls.net.ms.gov.br/appls/legislacao/secoge/govato.nsf/66ecc3cfb53d53ff04256b140049444b/ff6e653dca4d5a630425729e006f48e7?OpenDocument=' },
+  { id: 'estatuto-militares-mg', sigla: 'PM/CBM-MG', nome: 'Estatuto dos Militares de Minas Gerais', norma: 'Lei MG nº 5.301/1969', fonte: 'https://www.almg.gov.br/legislacao-mineira/texto/LEI/5301/1969/' },
+  { id: 'estatuto-militares-rr', sigla: 'PM/CBM-RR', nome: 'Estatuto dos Militares de Roraima', norma: 'Lei Complementar RR nº 194/2012', fonte: 'https://atos.tjrr.jus.br/files/compilado112538202605206a0dd272794c8.pdf' },
+  { id: 'disciplina-pm-sp', sigla: 'RDPM-SP', nome: 'Regulamento Disciplinar da PM de São Paulo', norma: 'Lei Complementar SP nº 893/2001', fonte: 'https://www.al.sp.gov.br/repositorio/legislacao/lei.complementar/2001/compilacao-lei.complementar-893-09.03.2001.html' },
 ];
 
 export const enderecoDaLei = (fonte: string) => (fonte.startsWith('https://') ? fonte : `https://www2.camara.leg.br/legin/fed/${fonte}`);

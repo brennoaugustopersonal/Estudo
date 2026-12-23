@@ -5,7 +5,7 @@ import { obterEsquemasModulo } from '../data/esquemasMnemonicos';
 import { useApp } from '../context/AppContext';
 import { useTheoryAnnotations } from '../hooks/useTheoryAnnotations';
 import { conceitosParecidos } from '../utils/didaticaDiscursivaEngine';
-import { topicosTeoriaDoEdital } from '../utils/editalLinks';
+import { materiasDoEdital } from '../utils/editalLinks';
 import { rotuloRefLei } from '../utils/leiSecaAcervo';
 import { aulaFoiLida } from '../utils/progressoEdital';
 import { chaveAluno } from '../utils/studentStorage';
@@ -36,6 +36,8 @@ function lerUltimaAula(chave: string, concursoId: string): Destino | null {
 
 const CAMPO =
   'w-full min-h-11 px-3 text-sm text-slate-900 bg-white border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-orange-600';
+/** Prefixo e marca das matérias fora do recorte do edital no seletor. */
+const ACERVO = 'acervo';
 const TITULO_BLOCO = 'text-lg font-bold text-slate-900';
 
 export const TeoriaCompletaView: React.FC = () => {
@@ -54,34 +56,26 @@ export const TeoriaCompletaView: React.FC = () => {
   } = useApp();
   const { definirGrifoSecao, obterGrifoSecao, salvarNotaTopico, obterNotaTopico } = useTheoryAnnotations();
 
-  const topicosEdital = useMemo(() => topicosTeoriaDoEdital(concursoAtivo), [concursoAtivo]);
-  const [doEdital, outras] = useMemo(() => {
-    const porId = new Map(TEORIA_COMPLETA_DATA.map((modulo) => [modulo.id, modulo]));
-    return [
-      [...topicosEdital.keys()].flatMap((id) => porId.get(id) ?? []),
-      TEORIA_COMPLETA_DATA.filter((modulo) => !topicosEdital.has(modulo.id)),
-    ];
-  }, [topicosEdital]);
-
-  const primeiraAula = (modulo: ModuloDisciplinaTeoria) =>
-    (modulo.topicos.find((t) => topicosEdital.get(modulo.id)?.has(t.id)) ?? modulo.topicos[0]).id;
-  const inicio = (): Destino => {
-    const modulo = doEdital[0] ?? TEORIA_COMPLETA_DATA[0];
-    return { moduloId: modulo.id, aulaId: primeiraAula(modulo) };
-  };
+  const doEdital = useMemo(() => materiasDoEdital(concursoAtivo), [concursoAtivo]);
+  const materiaDaAula = (aulaId: string) => doEdital.find((m) => m.aulas.some((a) => a.aulaId === aulaId));
+  const primeiraAula = (modulo: ModuloDisciplinaTeoria) => (modulo.topicos.find((t) => materiaDaAula(t.id)) ?? modulo.topicos[0]).id;
+  const inicio = (): Destino =>
+    doEdital[0]?.aulas[0] ?? { moduloId: TEORIA_COMPLETA_DATA[0].id, aulaId: TEORIA_COMPLETA_DATA[0].topicos[0].id };
 
   const chaveUltimaAula = chaveAluno(uid, 'aula');
   const [aberta, setAberta] = useState<Destino>(
     () => achar(teoriaPreset?.moduloId, teoriaPreset?.topicoId) ?? lerUltimaAula(chaveUltimaAula, concursoAtivo.id) ?? inicio()
   );
+  // Matéria escolhida na lista: a mesma aula pode estar no edital e no acervo completo.
+  const [lista, setLista] = useState('');
   const [aviso, setAviso] = useState('');
   const [busca, setBusca] = useState('');
   const [revisao, setRevisao] = useState(false);
   const [notaAberta, setNotaAberta] = useState(false);
   const aulaRef = useRef<HTMLElement>(null);
 
-  const irPara = (destino: Destino, rolar = true) => {
-    setAberta(destino);
+  const irPara = ({ moduloId, aulaId }: Destino, rolar = true) => {
+    setAberta({ moduloId, aulaId });
     setAviso('');
     setBusca('');
     setNotaAberta(false);
@@ -93,6 +87,7 @@ export const TeoriaCompletaView: React.FC = () => {
     if (!teoriaPreset) return;
     const modulo = TEORIA_COMPLETA_DATA.find((m) => m.id === teoriaPreset.moduloId);
     const exata = achar(teoriaPreset.moduloId, teoriaPreset.topicoId);
+    setLista('');
     irPara(exata ?? (modulo ? { moduloId: modulo.id, aulaId: primeiraAula(modulo) } : inicio()), false);
     if (!exata && (!modulo || teoriaPreset.topicoId)) {
       setAviso('Não encontramos a aula pedida. Esta é a mais próxima.');
@@ -104,6 +99,7 @@ export const TeoriaCompletaView: React.FC = () => {
   useEffect(() => {
     if (carreira.current === concursoAtivo.id) return;
     carreira.current = concursoAtivo.id;
+    setLista('');
     if (!teoriaPreset) irPara(lerUltimaAula(chaveUltimaAula, concursoAtivo.id) ?? inicio(), false);
   }, [concursoAtivo.id]); // eslint-disable-line react-hooks/exhaustive-deps
 
@@ -117,15 +113,29 @@ export const TeoriaCompletaView: React.FC = () => {
   }, [aberta]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const modulo = TEORIA_COMPLETA_DATA.find((m) => m.id === aberta.moduloId) ?? TEORIA_COMPLETA_DATA[0];
-  const indice = Math.max(0, modulo.topicos.findIndex((t) => t.id === aberta.aulaId));
-  const aula = useMemo(() => enriquecerTopicoTeoria(modulo, modulo.topicos[indice]), [modulo, indice]);
+  const topico = modulo.topicos.find((t) => t.id === aberta.aulaId) ?? modulo.topicos[0];
+  const naLista = doEdital.find((m) => m.id === lista && m.aulas.some((a) => a.aulaId === topico.id)) ?? materiaDaAula(topico.id);
+  const materia = lista === ACERVO ? undefined : naLista;
+  const aulas = useMemo(
+    () =>
+      materia
+        ? materia.aulas.flatMap(({ moduloId, aulaId }) => {
+            const t = TEORIA_COMPLETA_DATA.find((m) => m.id === moduloId)?.topicos.find((x) => x.id === aulaId);
+            return t ? [{ moduloId, aulaId, titulo: t.titulo }] : [];
+          })
+        : modulo.topicos.map((t) => ({ moduloId: modulo.id, aulaId: t.id, titulo: t.titulo })),
+    [materia, modulo]
+  );
+  const nomeMateria = materia?.nome ?? modulo.nome;
+  const indice = Math.max(0, aulas.findIndex((a) => a.aulaId === topico.id));
+  const aula = useMemo(() => enriquecerTopicoTeoria(modulo, topico), [modulo, topico]);
   const esquemas = useMemo(() => obterEsquemasModulo(modulo.id), [modulo.id]);
   const parecidos = useMemo(() => conceitosParecidos(aula.titulo), [aula.titulo]);
-  const noEdital = topicosEdital.get(modulo.id)?.has(aula.id);
+  const noEdital = Boolean(naLista);
   const concluida = aulaFoiLida(aula.id, topicosEstudados);
-  const concluidasNaMateria = modulo.topicos.filter((t) => aulaFoiLida(t.id, topicosEstudados)).length;
-  const anterior = modulo.topicos[indice - 1];
-  const proxima = modulo.topicos[indice + 1];
+  const concluidasNaMateria = aulas.filter((a) => aulaFoiLida(a.aulaId, topicosEstudados)).length;
+  const anterior = aulas[indice - 1];
+  const proxima = aulas[indice + 1];
 
   const buscando = busca.trim().length > 1;
   const achados = useMemo(
@@ -200,36 +210,45 @@ export const TeoriaCompletaView: React.FC = () => {
         <label className="space-y-1.5">
           <span className="text-xs font-semibold text-slate-700">Matéria</span>
           <select
-            value={modulo.id}
+            value={materia ? `edital:${materia.id}` : `${ACERVO}:${modulo.id}`}
             onChange={(e) => {
-              const novo = TEORIA_COMPLETA_DATA.find((m) => m.id === e.target.value)!;
-              irPara({ moduloId: novo.id, aulaId: primeiraAula(novo) }, false);
+              const [grupo, ...resto] = e.target.value.split(':');
+              const id = resto.join(':');
+              if (grupo === ACERVO) {
+                const novo = TEORIA_COMPLETA_DATA.find((m) => m.id === id)!;
+                setLista(ACERVO);
+                irPara({ moduloId: novo.id, aulaId: primeiraAula(novo) }, false);
+              } else {
+                const nova = doEdital.find((m) => m.id === id)!;
+                setLista(id);
+                irPara(nova.aulas.find((a) => !aulaFoiLida(a.aulaId, topicosEstudados)) ?? nova.aulas[0], false);
+              }
             }}
             className={CAMPO}
           >
             {doEdital.length > 0 && (
               <optgroup label={`No edital de ${concursoAtivo.sigla}`}>
-                {doEdital.map((m) => <option key={m.id} value={m.id}>{m.nome}</option>)}
+                {doEdital.map((m) => <option key={m.id} value={`edital:${m.id}`}>{m.nome}</option>)}
               </optgroup>
             )}
-            <optgroup label="Outras matérias">
-              {outras.map((m) => <option key={m.id} value={m.id}>{m.nome}</option>)}
+            <optgroup label="Todas as matérias do app">
+              {TEORIA_COMPLETA_DATA.map((m) => <option key={m.id} value={`${ACERVO}:${m.id}`}>{m.nome}</option>)}
             </optgroup>
           </select>
         </label>
 
         <label className="space-y-1.5 lg:hidden">
           <span className="text-xs font-semibold text-slate-700">
-            Aula ({concluidasNaMateria} de {modulo.topicos.length} concluídas)
+            Aula ({concluidasNaMateria} de {aulas.length} concluídas)
           </span>
           <select
             value={aula.id}
-            onChange={(e) => irPara({ moduloId: modulo.id, aulaId: e.target.value })}
+            onChange={(e) => irPara(aulas.find((a) => a.aulaId === e.target.value)!)}
             className={CAMPO}
           >
-            {modulo.topicos.map((t, i) => (
-              <option key={t.id} value={t.id}>
-                {aulaFoiLida(t.id, topicosEstudados) ? '✓ ' : ''}{i + 1}. {t.titulo}
+            {aulas.map((t, i) => (
+              <option key={t.aulaId} value={t.aulaId}>
+                {aulaFoiLida(t.aulaId, topicosEstudados) ? '✓ ' : ''}{i + 1}. {t.titulo}
               </option>
             ))}
           </select>
@@ -272,7 +291,10 @@ export const TeoriaCompletaView: React.FC = () => {
                 <li key={`${disciplinaId}-${topico.id}`}>
                   <button
                     type="button"
-                    onClick={() => irPara({ moduloId: disciplinaId, aulaId: topico.id })}
+                    onClick={() => {
+                      setLista('');
+                      irPara({ moduloId: disciplinaId, aulaId: topico.id });
+                    }}
                     className="w-full min-h-11 py-2 text-left cursor-pointer hover:bg-slate-50"
                   >
                     <span className="block text-sm font-semibold text-slate-900">{topico.titulo}</span>
@@ -292,29 +314,29 @@ export const TeoriaCompletaView: React.FC = () => {
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
         <nav
-          aria-label={`Aulas de ${modulo.nome}`}
+          aria-label={`Aulas de ${nomeMateria}`}
           className="hidden lg:block lg:col-span-4 xl:col-span-3 sticky top-24 max-h-[calc(100dvh-7rem)] overflow-y-auto bg-white border border-slate-200 rounded-xl print:hidden"
         >
           <p className="px-4 pt-4 pb-2 text-xs text-slate-600 tabular-nums">
-            {concluidasNaMateria} de {modulo.topicos.length} aulas concluídas
+            {concluidasNaMateria} de {aulas.length} aulas concluídas
           </p>
           <ol className="pb-2">
-            {modulo.topicos.map((t, i) => {
-              const ativa = t.id === aula.id;
-              const lida = aulaFoiLida(t.id, topicosEstudados);
+            {aulas.map((t, i) => {
+              const ativa = t.aulaId === aula.id;
+              const lida = aulaFoiLida(t.aulaId, topicosEstudados);
               return (
-                <li key={t.id}>
+                <li key={t.aulaId}>
                   <button
                     type="button"
                     aria-current={ativa ? 'true' : undefined}
-                    onClick={() => irPara({ moduloId: modulo.id, aulaId: t.id })}
+                    onClick={() => irPara(t)}
                     className={`w-full text-left px-4 py-2.5 text-sm leading-snug flex gap-2.5 cursor-pointer ${
                       ativa ? 'bg-slate-900 text-white font-semibold' : 'text-slate-800 hover:bg-slate-50'
                     }`}
                   >
                     <span className="w-5 shrink-0 tabular-nums">{i + 1}.</span>
                     <span className="flex-1 min-w-0">{t.titulo}</span>
-                    {obterNotaTopico(t.id) && <StickyNote className="w-4 h-4 shrink-0 mt-0.5" aria-label="com anotação" />}
+                    {obterNotaTopico(t.aulaId) && <StickyNote className="w-4 h-4 shrink-0 mt-0.5" aria-label="com anotação" />}
                     {lida && (
                       <CheckCircle2 className={`w-4 h-4 shrink-0 mt-0.5 ${ativa ? '' : 'text-emerald-700'}`} aria-label="concluída" />
                     )}
@@ -333,7 +355,7 @@ export const TeoriaCompletaView: React.FC = () => {
             <header className="space-y-4">
               <div>
                 <p className="text-xs text-slate-600 flex flex-wrap items-center gap-x-2 gap-y-1">
-                  <span>{modulo.nome}</span>
+                  <span>{nomeMateria}</span>
                   <span className="inline-flex items-center gap-1">
                     <Clock className="w-3.5 h-3.5" aria-hidden="true" /> {aula.tempoLeituraMin} min
                   </span>
@@ -584,7 +606,7 @@ export const TeoriaCompletaView: React.FC = () => {
                 {anterior && (
                   <button
                     type="button"
-                    onClick={() => irPara({ moduloId: modulo.id, aulaId: anterior.id })}
+                    onClick={() => irPara(anterior)}
                     className="min-h-11 text-left text-sm text-slate-700 hover:text-slate-900 inline-flex items-center gap-2 cursor-pointer"
                   >
                     <ArrowLeft className="w-4 h-4 shrink-0" aria-hidden="true" /> {anterior.titulo}
@@ -593,7 +615,7 @@ export const TeoriaCompletaView: React.FC = () => {
                 {proxima && (
                   <button
                     type="button"
-                    onClick={() => irPara({ moduloId: modulo.id, aulaId: proxima.id })}
+                    onClick={() => irPara(proxima)}
                     className="min-h-11 sm:ml-auto text-left text-sm font-semibold text-slate-900 inline-flex items-center gap-2 cursor-pointer"
                   >
                     Próxima: {proxima.titulo} <ArrowRight className="w-4 h-4 shrink-0" aria-hidden="true" />
