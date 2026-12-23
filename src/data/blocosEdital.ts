@@ -660,6 +660,21 @@ export const BLOCOS_EDITAL = {
   'ctb-socorro': ['Primeiros Socorros no Trânsito e Mecânica Básica', 'contran-primeiros-socorros-mecanica', 'Sequência XABCDE|Acionamento e sinalização do local|Noções de mecânica'],
   'ctb-carga': ['Carga: Peso, Amarração, Cronotacógrafo e Tempo de Direção', 'prf-carga-peso-amarracao-tacografo', 'Pesos, dimensões e tolerâncias (Res. 882)|Amarração de carga (Res. 945)|Cronotacógrafo e tempo de direção'],
   'ctb-radar': ['Medidores de Velocidade, Videomonitoramento e Placas', 'prf-velocidade-videomonitoramento-placas', 'Medidores fixos e portáteis (Res. 798)|Videomonitoramento (Res. 909)|Placas de identificação (Res. 969)'],
+  // Guarda Municipal e Prefeitura de Imperatriz
+  'gm-1694': ['Guarda de Imperatriz: Competências e Estrutura (Lei 1.694/2017)', 'gmi-lei-1694-organizacao', 'Princípios e competências|Comando, Corregedoria e Ouvidoria|Superintendências e coordenações'],
+  'gm-carreira': ['Guarda de Imperatriz: Carreira, Disciplina e Grupamentos', 'gmi-lei-1694-carreira', 'Ingresso, níveis e progressão|Jornada, gratificações e porte|Grupamentos e curso de formação (decretos de 2025)'],
+  'gm-instal': ['Hierarquia, Disciplina e Segurança de Instalações', 'gmi-hierarquia-seguranca-instalacoes', 'Hierarquia e disciplina|Segurança individual e coletiva|Controle de acesso e ronda'],
+  'itz-simb': ['Símbolos, Feriados e Limites de Imperatriz', 'itz-simbolos-feriados-limites', 'Bandeira, hino, brasão e chave|Feriados municipais|Área urbana'],
+  // Técnico de Enfermagem (Imperatriz, 2019)
+  'enf-anat': ['Anatomia Humana Básica', 'enf-anatomia-basica', 'Posição, planos e quadrantes|Coração, circulação e respiração|Digestão, rins e nervos'],
+  'enf-patol': ['Patologia: Sinais, Sintomas e Conceitos', 'enf-patologia-sinais-sintomas', 'Sinal, sintoma e síndrome|Inflamação, infecção e circulação|Termos do prontuário'],
+  'enf-clin': ['Clínica Médica: Doenças Crônicas e Urgentes', 'enf-clinica-medica-cronicas', 'Hipertensão e diabetes|Coração e cérebro|Pulmão, rim e fígado'],
+  'enf-farm': ['Fármacos, Vias e Técnica de Injeção', 'enf-farmacos-vias-injecao', 'Conceitos e classes|Vias, ângulos e locais de aplicação|Erros e uso inadequado'],
+  'enf-obst': ['Obstetrícia e Pediatria', 'enf-obstetricia-pediatria', 'Idade gestacional e sinais de alerta|Períodos do parto e puerpério|Recém-nascido e criança doente'],
+  'enf-cc': ['Centro Cirúrgico, Recuperação e Central de Material', 'enf-centro-cirurgico-srpa', 'Tempos cirúrgicos e equipe|Contaminação e cirurgia segura|Recuperação pós-anestésica e esterilização'],
+  'enf-uti': ['Unidade de Terapia Intensiva', 'enf-uti-ventilacao-monitorizacao', 'Monitorização e Glasgow|Tubo, ventilador e aspiração|Balanço hídrico e cateteres'],
+  'enf-transm': ['Doenças Transmissíveis e Notificação', 'enf-transmissiveis-notificacao', 'Tuberculose e hanseníase|Sífilis|Lista de notificação compulsória'],
+  'enf-hig': ['Higiene, Curativos, Sondas, Oxigênio e Coleta', 'enf-higiene-sondas-oxigenio', 'Banho e posições|Curativos e sondas|Oxigenoterapia e exames'],
 } satisfies Record<string, Bloco>;
 
 export type BlocoId = keyof typeof BLOCOS_EDITAL;

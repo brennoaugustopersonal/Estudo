@@ -539,7 +539,7 @@ const DIPLOMAS_LEI_SECA_RAW: DiplomaLegal[] = [
         numero: 'Res. 996/2023 — Arts. 2º e 3º',
         epigrafe: 'Bicicleta Elétrica, Autopropelido e Ciclomotor',
         texto:
-          'Bicicleta elétrica é o veículo de propulsão humana dotado de motor elétrico auxiliar com potência nominal máxima de até 1.000 W, sistema que garanta funcionamento apenas quando o condutor pedalar (pedal assistido), sem acelerador manual, e velocidade máxima assistida de até 32 km/h. Equipamento de mobilidade individual autopropelido possui potência máxima de até 1.000 W e velocidade máxima de fabricação de até 32 km/h. Ciclomotor é o veículo de 2 ou 3 rodas com motor de combustão até 50 cm³ ou motor elétrico de até 4 kW (4.000 W) cuja velocidade máxima de fabricação não exceda 50 km/h, exigindo registro, licenciamento, emplacamento, uso de capacete e ACC ou CNH categoria A.',
+          'Bicicleta elétrica é o veículo de propulsão humana dotado de motor elétrico auxiliar com potência nominal máxima de até 1.000 W, sistema que garanta funcionamento apenas quando o condutor pedalar (pedal assistido), sem acelerador manual, e velocidade máxima assistida de até 32 km/h. Equipamento de mobilidade individual autopropelido possui potência máxima de até 1.000 W, velocidade máxima de fabricação de até 32 km/h, largura de até 70 cm e distância entre eixos de até 130 cm; pode ter acelerador. Ciclomotor é o veículo de 2 ou 3 rodas com motor de combustão até 50 cm³ ou motor elétrico de até 4 kW (4.000 W) cuja velocidade máxima de fabricação não exceda 50 km/h, exigindo registro, licenciamento, emplacamento, uso de capacete e ACC ou CNH categoria A.',
         grifos: [
           {
             trecho: 'até 1.000 W',
@@ -549,7 +549,7 @@ const DIPLOMAS_LEI_SECA_RAW: DiplomaLegal[] = [
           {
             trecho: 'apenas quando o condutor pedalar (pedal assistido), sem acelerador manual',
             tipo: 'PEGADINHA',
-            nota: 'Se tiver acelerador de punho e passar de 1.000W (ou 32 km/h), deixa de ser bicicleta elétrica e vira CICLOMOTOR ou MOTOCICLETA!',
+            nota: 'Com acelerador, deixa de ser bicicleta elétrica. Até 1.000 W, 32 km/h, 70 cm de largura e 130 cm entre eixos, é autopropelido. Acima disso, é ciclomotor ou motocicleta.',
           },
           {
             trecho: 'até 4 kW (4.000 W) cuja velocidade máxima de fabricação não exceda 50 km/h',

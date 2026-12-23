@@ -440,7 +440,7 @@ export const TEORIA_MESTRE_TRANSITO: Record<string, ComplementoMestreTopico> = {
           'A Resolução CONTRAN nº 996/2023 encerrou anos de confusão normativa separando três categorias elétricas/leves: (1) Bicicleta (propulsão humana ou elétrica com motor auxiliar de até 1.000 W, SEM acelerador — pedal assistido — e velocidade máxima de até 32 km/h): NÃO exige placa, registro nem CNH/ACC! (2) Equipamento de mobilidade individual autopropelido (ex.: patinete elétrico, skate elétrico, monociclo): potência até 1.000 W, velocidade até 32 km/h, largura ≤ 70 cm e entre-eixos ≤ 130 cm: NÃO exige placa nem CNH/ACC (pode usar ciclovias/ciclofaixas e, em áreas de pedestre, até 6 km/h). (3) Ciclomotor (2 ou 3 rodas, motor a combustão ≤ 50 cc OU elétrico ≤ 4 kW, velocidade máxima ≤ 50 km/h): EXIGE registro, licenciamento, placa, capacete e CNH categoria A ou ACC!',
         pontosChave: [
           'Bicicleta elétrica (≤1.000 W, pedal assistido, ≤32 km/h) = dispensa placa e CNH.',
-          'Possuir ACELERADOR manual ou passar de 32 km/h (até 4 kW e 50 km/h) → vira CICLOMOTOR (exige registro + placa + ACC/A!).',
+          'Acelerador manual, sozinho, não cria ciclomotor: dentro de 1.000 W, 32 km/h, 70 cm de largura e 130 cm entre eixos, o veículo é autopropelido (art. 2º, II e § 5º). Acima desses limites, até 4 kW e 50 km/h, é ciclomotor (registro, placa e ACC ou CNH A).',
           'Prazo de regularização de ciclomotores antigos sem código de marca/modelo: até 31 de dezembro de 2025 (Res. 996/2023)!',
         ],
       },

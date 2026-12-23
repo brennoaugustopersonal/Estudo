@@ -64,7 +64,7 @@ export const TABELAS_TAF_REFERENCIA: TabelaTAFCarreira[] = completarTabelasTAFNa
   {
     concursoId: 'gmi-imperatriz',
     tituloEdital: 'TAF de referência — Guarda Municipal de Imperatriz (GMI)',
-    resumoBanca: 'O concurso de 2018 teve teste físico, segundo a imprensa, mas não tivemos acesso ao edital. Os índices abaixo são metas de treino do app, próximas das que outros concursos da segurança pública pedem.',
+    resumoBanca: 'Tabela antiga de treino, mantida para o histórico de marcas. A tela usa os índices do Edital nº 001/2018.',
     exercicios: [
       {
         id: 'gmi-barra',
@@ -119,7 +119,7 @@ export const TABELAS_TAF_REFERENCIA: TabelaTAFCarreira[] = completarTabelasTAFNa
   {
     concursoId: 'transito-imperatriz',
     tituloEdital: 'TAF de referência — Agente de Trânsito de Imperatriz (SETRAN)',
-    resumoBanca: 'Não localizamos edital deste cargo e não sabemos se haverá teste físico. Os índices abaixo são metas de treino do app.',
+    resumoBanca: 'Tabela antiga de treino, mantida para o histórico de marcas. A tela usa os índices do Edital nº 002/2019.',
     exercicios: [
       {
         id: 'setran-flexao',

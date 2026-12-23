@@ -265,7 +265,7 @@ export const TEORIA_NOVOS_MODULOS_CARREIRAS: ModuloDisciplinaTeoria[] = [
         subtitulo: 'Bicicletas Elétricas vs. Autopropelidos vs. Ciclomotores e Novas Normas de Fiscalização da Lei Seca',
         artigosOuFundamentos: [
           'Resolução CONTRAN nº 996/2023: Bicicleta elétrica (pedal assistido sem acelerador, até 1000W, velocidade assistida até 32 km/h) -> DISPENSADA de registro, emplacamento e CNH/ACC',
-          'Res. 996/2023: Equipamento de mobilidade individual autopropelido (patinete/monociclo elétrico até 32 km/h, largura <= 70cm) -> dispensado de registro e CNH; em calçadas máx. 6 km/h, em ciclovias máx. 20 km/h',
+          'Res. 996/2023: Equipamento de mobilidade individual autopropelido (patinete, monociclo ou bicicleta com acelerador: até 1.000 W, 32 km/h, 70 cm de largura e 130 cm entre eixos) -> dispensado de registro e CNH; em áreas de pedestres, máx. 6 km/h; em ciclovias, a velocidade definida pelo órgão de trânsito local',
           'Res. 996/2023: Ciclomotor (até 50cc ou motor elétrico até 4 kW, velocidade máx. 50 km/h) -> EXIGE registro, licenciamento, placa, capacete e ACC ou CNH categoria A!',
           'Resolução CONTRAN nº 1.031/2026 (substituiu a Res. 432/2013): Atualiza procedimentos de fiscalização de álcool/psicoativos, margem de erro do etilômetro (0,04 mg/L para medições baixas -> >= 0,05 mg/L infração; >= 0,34 mg/L crime do Art. 306 CTB)',
         ],

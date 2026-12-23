@@ -243,6 +243,9 @@ export const MAPA_MODULO_TEORIA_PARA_ESTUDO: Record<
   'enfermagem-seguranca-crise': {
     questoesDisciplinaId: 'enfermagem-clinica',
   },
+  'enfermagem-hospitalar': {
+    questoesDisciplinaId: 'enfermagem-clinica',
+  },
   'farmacia-assistencia': {
     questoesDisciplinaId: 'farmacia',
   },

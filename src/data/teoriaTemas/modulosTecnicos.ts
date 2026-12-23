@@ -10,6 +10,7 @@ import { AULAS_TERAPIA_OCUPACIONAL } from './saudeSocioeducativo';
 import { AULAS_NUTRICAO } from './saudeSocioeducativo';
 import { AULAS_FARMACIA } from './saudeSocioeducativo';
 import { AULA_SAUDE_TRABALHADOR } from './tecnicosSead';
+import { AULAS_ENFERMAGEM_CLINICA } from './enfermagemClinica';
 import { AULAS_ENFERMAGEM_SOCIOEDUCATIVO } from './saudeSocioeducativo';
 import { AULAS_DEFESA_VEGETAL } from './defesaVegetal';
 import { AULAS_DEFESA_ANIMAL } from './defesaAnimal';
@@ -103,6 +104,14 @@ export const MODULOS_TECNICOS: ModuloDisciplinaTeoria[] = [
     concursosAlvo: [],
     descricao: 'Processo de enfermagem, segurança do paciente, registros, saúde mental, prevenção do suicídio e manejo de crise.',
     topicos: [...AULAS_ENFERMAGEM_SOCIOEDUCATIVO, AULA_SAUDE_TRABALHADOR],
+  },
+  {
+    id: 'enfermagem-hospitalar',
+    nome: 'Enfermagem Hospitalar: Clínica, Cirurgia, Parto e UTI',
+    sigla: 'ENF-HOSP',
+    concursosAlvo: [],
+    descricao: 'Anatomia, patologia, clínica médica, fármacos e injeção, obstetrícia e pediatria, centro cirúrgico, UTI, transmissíveis, sondas e oxigênio.',
+    topicos: AULAS_ENFERMAGEM_CLINICA,
   },
   {
     id: 'farmacia-assistencia',

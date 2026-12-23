@@ -89,9 +89,10 @@ export const TEORIA_APROFUNDAMENTO_CONTRAN: Record<string, ConteudoAprofundadoTo
       {
         titulo: '1. Resolução CONTRAN nº 996/2023 (Ciclomotores, Bicicletas Elétricas e Autopropelidos)',
         conteudo:
-          'NORMA CAMPEÃ DE PROVAS EM 2024–2026 (Resolução CONTRAN nº 996/2023): Definiu as regras exatas entre BICICLETA, BICICLETA ELÉTRICA, AUTOPROPELIDO (patinete/monociclo elétrico) e CICLOMOTOR! (1) CICLOMOTOR: veículo de 2 ou 3 rodas com motor à combustão até 50cm³ OU elétrico até 4 kW cuja velocidade máxima de fabricação NÃO exceda 50 km/h -> EXIGE REGISTRO/EMPLACAMENTO no DETRAN, habilitação ACC ou CNH A, e uso de capacete! (Prazo final para proprietários de ciclomotores antigos regularizarem emplacamento encerrou em 31/12/2025 — a partir de 2026, todos os ciclomotores precisam estar emplacados!); (2) BICICLETA ELÉTRICA: assistência elétrica de até 1.000 W, SEM acelerador manual (o motor só ajuda quando o ciclista PEDALA — pedal assistido!), limitada a 32 km/h -> NÃO exige placa nem CNH/ACC! (3) EQUIPAMENTO DE MOBILIDADE INDIVIDUAL AUTOPROPELIDO (patinetes/hoverboards): até 1.000 W, velocidade até 32 km/h, largura <= 70 cm e distância entre eixos <= 130 cm -> NÃO exige placa nem CNH/ACC!',
+          'NORMA CAMPEÃ DE PROVAS EM 2024–2026 (Resolução CONTRAN nº 996/2023): Definiu as regras exatas entre BICICLETA, BICICLETA ELÉTRICA, AUTOPROPELIDO (patinete/monociclo elétrico) e CICLOMOTOR! (1) CICLOMOTOR: veículo de 2 ou 3 rodas com motor à combustão até 50cm³ OU elétrico até 4 kW cuja velocidade máxima de fabricação NÃO exceda 50 km/h -> EXIGE REGISTRO/EMPLACAMENTO no DETRAN, habilitação ACC ou CNH A, e uso de capacete! (Prazo final para proprietários de ciclomotores antigos regularizarem emplacamento encerrou em 31/12/2025 — a partir de 2026, todos os ciclomotores precisam estar emplacados!); (2) BICICLETA ELÉTRICA: assistência elétrica de até 1.000 W, SEM acelerador manual (o motor só ajuda quando o ciclista PEDALA — pedal assistido!), limitada a 32 km/h -> NÃO exige placa nem CNH/ACC! (3) EQUIPAMENTO DE MOBILIDADE INDIVIDUAL AUTOPROPELIDO (patinetes, monociclos e também “bicicletas” com acelerador): até 1.000 W, velocidade até 32 km/h, largura <= 70 cm e distância entre eixos <= 130 cm -> NÃO exige placa nem CNH/ACC!',
         pontosChave: [
-          'PONTO FATAL DA RES. 996/2023: Se a "bike elétrica" tiver ACELERADOR DE PUNHO (funciona sem pedalar) -> NÃO É BICICLETA ELÉTRICA! Passa a ser classificada como CICLOMOTOR (se até 50 km/h / 4 kW -> exige placa + ACC/CNH A + capacete!) ou MOTOCICLETA (se passar de 50 km/h / 4 kW)!',
+          'Acelerador de punho tira o veículo da categoria de bicicleta elétrica, mas não o torna ciclomotor por si só. Se ele respeitar 1.000 W, 32 km/h, 70 cm de largura e 130 cm entre eixos, é autopropelido e dispensa placa e habilitação. O art. 2º, § 5º, fala dos autopropelidos “que se assemelham a bicicletas com acelerador”.',
+          'Acima de qualquer limite do autopropelido, é ciclomotor (até 4 kW e 50 km/h: placa, capacete e ACC ou CNH A). Acima dos limites do ciclomotor, é motocicleta ou motoneta (art. 2º, §§ 6º e 7º).',
           'Velocidade de autopropelidos em áreas de circulação de pedestres (calçadas, quando autorizadas pelo órgão local): MÁXIMA de 6 km/h!',
         ],
       },
@@ -110,10 +111,10 @@ export const TEORIA_APROFUNDAMENTO_CONTRAN: Record<string, ConteudoAprofundadoTo
       cenario:
         'Jovem conduz veículo elétrico de 2 rodas de 800 W com acelerador manual (sem pedalar) a 40 km/h sem placa nem CNH; outro motorista assopra o etilômetro registrando 0,32 mg/L de álcool no visor.',
       analisePassoAPasso: [
-        '1º — Pela Resolução 996/2023, veículo elétrico de duas rodas que funciona com acelerador sem pedalar (até 50 km/h / 4 kW) é CICLOMOTOR — exige ACC/CNH A, capacete e registro/emplacamento!',
+        '1º — O acelerador afasta a bicicleta elétrica. A velocidade de 40 km/h passa do limite do autopropelido, que é 32 km/h. O veículo é ciclomotor e exige ACC ou CNH A, capacete e registro.',
         '2º — Leitura de 0,32 mg/L no visor do bafômetro (abaixo de 0,34 mg/L) configura exclusivamente INFRAÇÃO ADMINISTRATIVA (Art. 165 CTB), NÃO configurando o crime do Art. 306 por medição isolada (salvo se houver exame de sangue >= 6 dg/L ou conjunto de sinais no termo de constatação!).',
       ],
-      conclusaoBanca: 'Acelerador sem pedal assistido = Ciclomotor; bafômetro 0,05 a 0,33 = Infração; >= 0,34 = Crime.',
+      conclusaoBanca: 'Com acelerador e acima de 32 km/h, é ciclomotor. No etilômetro, de 0,05 a 0,33 mg/L há infração; a partir de 0,34 mg/L, também crime.',
     },
     jurisprudenciaVinculada: [
       'Resolução CONTRAN nº 996/2023: Requisitos técnicos objetivos para diferenciar bicicleta elétrica, autopropelido e ciclomotor.',
@@ -127,8 +128,8 @@ export const TEORIA_APROFUNDAMENTO_CONTRAN: Record<string, ConteudoAprofundadoTo
       },
       {
         sigla: 'BIKE ELÉTRICA (Res. 996) = Até 1000W + Até 32 km/h + SÓ PEDAL ASSISTIDO (Sem acelerador!)',
-        significado: 'Se tiver acelerador de punho = Ciclomotor (exige ACC/CNH A + Placa)',
-        aplicacao: 'Procure no enunciado se há acelerador de punho.',
+        significado: 'Com acelerador: autopropelido, se ficar em 1.000 W, 32 km/h, 70 cm e 130 cm; acima disso, ciclomotor',
+        aplicacao: 'Procure primeiro o acelerador e depois a potência, a velocidade e as medidas.',
       },
     ],
     dicasProva: [
@@ -137,8 +138,8 @@ export const TEORIA_APROFUNDAMENTO_CONTRAN: Record<string, ConteudoAprofundadoTo
     ],
     pegadinhasComparadas: [
       {
-        certo: 'Bicicleta elétrica dotada de acelerador de punho que dispense o acionamento dos pedais enquadra-se como ciclomotor ou motocicleta (Res. 996/2023).',
-        pegadinha: 'Afirmar que qualquer veículo elétrico de duas rodas abaixo de 1.000 W dispensa emplacamento e CNH/ACC mesmo tendo acelerador manual.',
+        certo: 'Veículo com acelerador, 900 W, 30 km/h, 60 cm de largura e 120 cm entre eixos é autopropelido e dispensa placa e habilitação (Res. 996/2023, arts. 2º e 12).',
+        pegadinha: 'Dizer que todo veículo elétrico com acelerador é ciclomotor, ou que todo veículo de até 1.000 W dispensa placa, sem conferir velocidade e medidas.',
       },
       {
         certo: 'A aferição de 0,04 mg/L no etilômetro, dentro da margem de erro metrológico, não autoriza autuação administrativa isolada pelo Art. 165.',

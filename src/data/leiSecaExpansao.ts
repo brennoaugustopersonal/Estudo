@@ -669,7 +669,7 @@ export const ARTIGOS_EXPANSAO_POR_DIPLOMA: Record<string, ArtigoLeiSeca[]> = {
       numero: 'Resolução CONTRAN nº 996/2023',
       epigrafe: 'Bicicletas Elétricas, Autopropelidos e Ciclomotores',
       texto:
-        'Distingue bicicleta elétrica (potência até 1.000 W, velocidade até 32 km/h, com pedal assistido), equipamento de mobilidade individual autopropelido (até 1.000 W e 32 km/h) e ciclomotor (até 50 cm³ ou 4 kW e 50 km/h — exige registro, licenciamento e ACC/CNH A).',
+        'Distingue bicicleta elétrica (potência até 1.000 W, velocidade até 32 km/h, com pedal assistido), equipamento de mobilidade individual autopropelido (até 1.000 W, 32 km/h, 70 cm de largura e 130 cm entre eixos, com ou sem acelerador) e ciclomotor (até 50 cm³ ou 4 kW e 50 km/h — exige registro, licenciamento e ACC/CNH A).',
       grifos: [
         { trecho: '32 km/h', tipo: 'PRAZO', nota: 'Autopropelido/bicicleta elétrica até 32 km/h dispensa CNH/registro; ciclomotor exige ACC ou categoria A + emplacamento!' },
       ],

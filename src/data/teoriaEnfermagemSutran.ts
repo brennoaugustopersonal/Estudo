@@ -1501,7 +1501,7 @@ export const TEORIA_ENFERMAGEM_SUTRAN: ModuloDisciplinaTeoria[] = [
           {
             titulo: '4. Resolução CONTRAN nº 996/2023 (Mobilidade Elétrica)',
             conteudo:
-              'A Resolução nº 996/2023 trouxe critérios objetivos para distinguir: (a) Bicicleta elétrica: motor até 1.000 W, velocidade máxima de fabricação 32 km/h, acionamento SOMENTE por pedal assistido (sem acelerador manual) — dispensada de registro, emplacamento e CNH; (b) Equipamento de mobilidade individual autopropelido (patinete/skate elétrico): até 1.000 W, velocidade até 32 km/h — dispensado de registro e CNH; (c) Ciclomotor (50cc ou elétrico até 4 kW, velocidade máxima 50 km/h): EXIGE registro, emplacamento, licenciamento e ACC ou CNH categoria A!',
+              'A Resolução nº 996/2023 trouxe critérios objetivos para distinguir: (a) Bicicleta elétrica: motor até 1.000 W, velocidade máxima de fabricação 32 km/h, acionamento SOMENTE por pedal assistido (sem acelerador manual) — dispensada de registro, emplacamento e CNH; (b) Equipamento de mobilidade individual autopropelido (patinete, skate elétrico ou veículo parecido com bicicleta, com acelerador): até 1.000 W, velocidade até 32 km/h, largura até 70 cm e entre-eixos até 130 cm — dispensado de registro e CNH; (c) Ciclomotor (50cc ou elétrico até 4 kW, velocidade máxima 50 km/h): EXIGE registro, emplacamento, licenciamento e ACC ou CNH categoria A!',
             pontosChave: [
               'Bicicleta elétrica (≤ 1.000 W, ≤ 32 km/h, pedal assistido) = SEM CNH e SEM placa.',
               'Ciclomotor (≤ 50 km/h, ≤ 50cc ou ≤ 4 kW) = COM registro, placa e ACC/CNH A.',

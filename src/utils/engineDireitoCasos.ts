@@ -135,8 +135,11 @@ export function gerarQuestoesDireitoCasos(): Questao[] {
     { nome: 'metrópole A', pop: 1500000 },
     { nome: 'metrópole B', pop: 2000000 },
   ];
+  // Um porte por faixa. Fora: 500 mil exatos (a lei fala em “menos de” e “mais de”) e 600 mil (0,2% ficaria abaixo do piso do art. 7º, III).
+  const populacoesDeProva = new Set([35000, 50000, 80000, 270000, 400000, 800000, 1500000]);
   for (let i = 0; i < municipiosGm.length; i++) {
     const m = municipiosGm[i];
+    if (!populacoesDeProva.has(m.pop)) continue;
     const taxa = m.pop <= 50000 ? 0.004 : m.pop <= 500000 ? 0.003 : 0.002;
     const taxaTxt = m.pop <= 50000 ? '0,4%' : m.pop <= 500000 ? '0,3%' : '0,2%';
     const teto = Math.round(m.pop * taxa);

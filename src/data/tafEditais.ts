@@ -1,4 +1,5 @@
 import type { ExercicioTAF, TabelaTAFCarreira } from '../types/autonomy';
+import { REFERENCIAS_IMPERATRIZ } from './editaisImperatriz';
 import { REFERENCIAS_POLICIAIS } from './editaisPoliciais';
 import { EDITAIS_REFERENCIA } from './editaisReferencia';
 
@@ -153,6 +154,23 @@ const EB: TafDoEdital = {
 };
 
 export const TAF_DOS_EDITAIS: Record<string, TafDoEdital> = {
+  // Prefeitura de Imperatriz: Guarda (2018) e Agente de Trânsito (2019)
+  'gmi-imperatriz': {
+    testes: [
+      ['flexao', 5, 3, { obs: 'Execução contínua. Neste edital, as mulheres apoiam os joelhos em banco de 30 cm.' }],
+      ['agilidade', 11, 13, { obs: 'Precisa ficar abaixo do tempo indicado. Há uma segunda tentativa, depois de pelo menos 2 minutos.' }],
+      ['abdominal', 15, 10, { nome: 'Abdominal remador em 1 minuto' }], ['corrida12', 2400, 2000],
+    ],
+    regra: 'O resultado é apto ou inapto, sem nota. É preciso atestado médico emitido até 30 dias antes.',
+  },
+  'transito-imperatriz': {
+    testes: [
+      ['barraDinamica', 6, null],
+      ['flexao', null, 10, { nome: 'Flexão de braços no solo em 1 minuto', obs: 'Neste edital, só para mulheres, com os joelhos em banco de 36 cm.' }],
+      ['abdominal', 25, 15, { nome: 'Abdominal remador em 1 minuto' }], ['corrida12', 2400, 2000],
+    ],
+    regra: 'Tentativa única em cada teste. O resultado é apto ou inapto, sem nota.',
+  },
   // Norte
   'pmac-soldado': { testes: [['barra', 6, 10], ['flexao', 20, 12], ['abdominal', 30, 26], ['corrida12', 2400, 1800], ['natacao50', 60, 75]] },
   'cbmam-soldado': AM_BM,
@@ -419,7 +437,7 @@ function montarExercicio(concursoId: string, [tipo, homens, mulheres, extra = {}
 export function aplicarEditais(tabelas: TabelaTAFCarreira[]): TabelaTAFCarreira[] {
   return tabelas.map((tabela) => {
     const taf = TAF_DOS_EDITAIS[tabela.concursoId];
-    const edital = EDITAIS_REFERENCIA[tabela.concursoId] ?? REFERENCIAS_POLICIAIS[tabela.concursoId];
+    const edital = EDITAIS_REFERENCIA[tabela.concursoId] ?? REFERENCIAS_POLICIAIS[tabela.concursoId] ?? REFERENCIAS_IMPERATRIZ[tabela.concursoId];
     if (!taf || !edital) return tabela;
     const resumo = [taf.regra, taf.outros && `O edital também cobra ${taf.outros}.`].filter(Boolean).join(' ');
     return {
