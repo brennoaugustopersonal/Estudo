@@ -231,7 +231,7 @@ export const QUESTOES_EXPANSAO_CARREIRAS_2: Questao[] = [
       'Ao deparar-se com aquaplanagem sob chuva intensa e, em seguida, prestar apoio inicial em um sinistro envolvendo motociclista caído na pista à noite em via de 60 km/h, as condutas tecnicamente recomendadas pela Direção Defensiva e pelos Primeiros Socorros são:',
     alternativas: [
       { letra: 'A', texto: 'acionar bruscamente o freio na aquaplanagem e retirar imediatamente o capacete do motociclista para facilitar a respiração.' },
-      { letra: 'B', texto: 'reduzir a velocidade tirando o pé do acelerador sem frear bruscamente mantendo o volante firme; no sinistro noturno em via de 60 km/h sob chuva, iniciar a sinalização a cerca de 120 passos longos e NÃO retirar o capacete do motociclista.' },
+      { letra: 'B', texto: 'na aquaplanagem, tirar o pé do acelerador sem frear bruscamente; no sinistro com chuva, sinalizar a cerca de 120 passos e não retirar o capacete da vítima.' },
       { letra: 'C', texto: 'esterçar o volante rapidamente para o acostamento na aquaplanagem e oferecer água ao motociclista consciente.' },
       { letra: 'D', texto: 'sinalizar a exatamente 30 passos longos do sinistro e remover o motociclista para a calçada antes da chegada do SAMU.' },
       { letra: 'E', texto: 'puxar o freio de estacionamento na aquaplanagem e aplicar torniquete preventivo nos membros.' },

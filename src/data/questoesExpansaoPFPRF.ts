@@ -552,7 +552,7 @@ export const QUESTOES_EXPANSAO_PF_PRF: Questao[] = [
       { letra: 'A', texto: 'O crime do Art. 149-A do CP só se configura quando houver travessia de fronteira internacional do Brasil para outro país.' },
       { letra: 'B', texto: 'A concordância expressa de vítima maior e capaz afasta o tipo penal de tráfico de pessoas, mesmo quando obtida por fraude ou abuso de vulnerabilidade.' },
       { letra: 'C', texto: 'O tráfico de pessoas restringe-se legalmente à finalidade de exploração sexual, não abrangendo trabalho escravo nem remoção de órgãos.' },
-      { letra: 'D', texto: 'O Art. 149-A do Código Penal pune o tráfico de pessoas tanto interno quanto internacional, abrangendo as finalidades de remoção de órgãos/tecidos, trabalho em condições análogas à de escravo, qualquer tipo de servidão, adoção ilegal e exploração sexual, sendo irrelevante o consentimento viciado por fraude.' },
+      { letra: 'D', texto: 'O crime pode ser interno ou internacional e abrange remoção de órgãos, trabalho análogo ao de escravo, servidão, adoção ilegal e exploração sexual. O consentimento obtido por fraude não o afasta.' },
       { letra: 'E', texto: 'A prevenção e repressão ao tráfico de pessoas nas rodovias federais compete exclusivamente aos Conselhos Tutelares locais, vedado o acionamento da Polícia Federal.' },
     ],
     gabaritoOficial: 'D',

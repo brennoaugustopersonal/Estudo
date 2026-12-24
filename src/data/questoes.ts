@@ -793,7 +793,7 @@ const QUESTOES_BASE_DATA: Questao[] = [
       {
         letra: 'A',
         texto:
-          'A revolta reuniu camadas populares oprimidas, como sertanejos, vaqueiros e negros escravizados sob as lideranças de Manuel dos Anjos Ferreira ("o Balaio"), Raimundo Gomes ("o Cara Preta") e Cosme Bento das Chagas, tendo sido reprimida militarmente pelas forças governamentais lideradas pelo então Coronel Luís Alves de Lima e Silva (posterior Duque de Caxias).',
+          'Reuniu sertanejos, vaqueiros e escravizados, sob líderes como Manuel Balaio, Raimundo Gomes e Cosme Bento das Chagas, e foi reprimida por Luís Alves de Lima e Silva, futuro Duque de Caxias.',
       },
       {
         letra: 'B',

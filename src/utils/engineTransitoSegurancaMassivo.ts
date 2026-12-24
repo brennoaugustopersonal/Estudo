@@ -59,22 +59,22 @@ export function gerarQuestoesTransitoSegurancaMassivo(): Questao[] {
       if (excessoPct <= 20.0001) {
         gravidade = 'Média';
         artigo218 = 'Art. 218, I, CTB';
-        enquadramento = 'Infração MÉDIA (4 pontos), com multa simples';
+        enquadramento = 'Infração MÉDIA (4 pontos), com multa sem multiplicador';
       } else if (excessoPct <= 50.0001) {
         gravidade = 'Grave';
         artigo218 = 'Art. 218, II, CTB';
-        enquadramento = 'Infração GRAVE (5 pontos), com multa simples';
+        enquadramento = 'Infração GRAVE (5 pontos), com multa sem multiplicador';
       } else {
         gravidade = 'Gravíssima 3x + Suspensão';
         artigo218 = 'Art. 218, III, CTB';
-        enquadramento = 'Infração GRAVÍSSIMA, com multa multiplicada por três e suspensão do direito de dirigir';
+        enquadramento = 'Infração GRAVÍSSIMA, com multa multiplicada por três e suspensão';
       }
 
       const opcoesTodas = [
-        'Infração MÉDIA (4 pontos), com multa simples',
-        'Infração GRAVE (5 pontos), com multa simples',
-        'Infração GRAVÍSSIMA, com multa multiplicada por três e suspensão do direito de dirigir',
-        'Infração LEVE (3 pontos), com multa simples',
+        'Infração MÉDIA (4 pontos), com multa sem multiplicador',
+        'Infração GRAVE (5 pontos), com multa sem multiplicador',
+        'Infração GRAVÍSSIMA, com multa multiplicada por três e suspensão',
+        'Infração LEVE (3 pontos), com multa sem multiplicador',
       ].filter((x) => x !== enquadramento);
 
       const bancaA = BANCAS_PADRAO[(vIdx + mIdx) % BANCAS_PADRAO.length];

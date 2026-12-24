@@ -891,7 +891,7 @@ export const QUESTOES_MILITARES: Questao[] = [
     topicoNome: 'Estatuto da PMPI (Lei Estadual PI nº 3.808/1981)',
     enunciado:
       'Com base no Estatuto dos Policiais Militares do Estado do Piauí (Lei Estadual nº 3.808/1981) e na ordem constitucional vigente, assinale a diferença correta entre reserva remunerada e reforma:',
-    corretaTexto: 'Na reserva remunerada o militar permanece sujeito à prestação de serviço na ativa quando convocado em hipóteses legais; na reforma, é desligado definitivamente do serviço ativo.',
+    corretaTexto: 'Na reserva, o militar ainda pode ser convocado para a ativa nas hipóteses legais; na reforma, o desligamento é definitivo.',
     corretaJust: 'Distinção clássica entre as duas situações de inatividade militar em todos os estatutos estaduais, inclusive a Lei PI nº 3.808/1981.',
     distratores: [
       { texto: 'Na reforma o militar continua recebendo promoções por antiguidade normalmente.', just: 'Na inatividade não há carreira ativa ordinária por antiguidade.' },
@@ -955,7 +955,7 @@ export const QUESTOES_MILITARES: Questao[] = [
     topicoNome: 'Geografia Física do Piauí',
     enunciado:
       'Sobre os aspectos geográficos e ambientais do Estado do Piauí, assinale a alternativa CORRETA:',
-    corretaTexto: 'Possui o menor litoral entre os estados costeiros do Brasil (cerca de 66 km) e abriga o Parque Nacional da Serra da Capivara, patrimônio cultural da humanidade.',
+    corretaTexto: 'Possui o menor litoral entre os estados costeiros e abriga a Serra da Capivara, patrimônio cultural da humanidade.',
     corretaJust: 'Fatos geográficos clássicos do Piauí: 66 km de litoral (4 municípios costeiros), Delta do Parnaíba e Serra da Capivara (São Raimundo Nonato).',
     distratores: [
       { texto: 'É um estado exclusivamente de clima equatorial úmido, sem ocorrência de semiárido.', just: 'Grande parte do centro-sul/sudeste piauiense apresenta clima semiárido e bioma Caatinga.' },

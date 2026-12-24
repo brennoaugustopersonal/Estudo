@@ -476,7 +476,7 @@ export const QUESTOES_EXPANSAO_TRANSVERSAL: Questao[] = [
       { letra: 'A', texto: 'A perda do cargo público ocorre de forma automática já na primeira condenação por crime de abuso de autoridade.' },
       { letra: 'B', texto: 'A divergência na interpretação de lei ou na avaliação de fatos e provas configura abuso de autoridade na modalidade culposa.' },
       { letra: 'C', texto: 'Os crimes previstos na Lei nº 13.869/2019 são de ação penal privada exclusiva da vítima.' },
-      { letra: 'D', texto: 'Todos os crimes da lei exigem finalidade específica (dolo específico de prejudicar outrem, beneficiar a si/terceiro ou agir por mero capricho/satisfação pessoal), e a perda do cargo NÃO é automática, exigindo reincidência em crime de abuso de autoridade e declaração motivada na sentença.' },
+      { letra: 'D', texto: 'Os crimes exigem finalidade específica, e a perda do cargo não é automática: depende de reincidência em abuso de autoridade e de motivação na sentença.' },
       { letra: 'E', texto: 'Os crimes de abuso de autoridade são punidos com penas de reclusão de 4 a 8 anos.' },
     ],
     gabaritoOficial: 'D',
@@ -518,7 +518,7 @@ export const QUESTOES_EXPANSAO_TRANSVERSAL: Questao[] = [
     alternativas: [
       { letra: 'A', texto: 'Posse irregular de arma de fogo de uso permitido (Art. 12 — detenção de 1 a 3 anos), pois a arma estava dentro de casa.' },
       { letra: 'B', texto: 'Porte ilegal de arma de fogo de uso permitido (Art. 14 — reclusão de 2 a 4 anos).' },
-      { letra: 'C', texto: 'Posse ou porte ilegal de arma de fogo de uso restrito / equiparado (Art. 16, § 1º, IV — reclusão de 3 a 6 anos), pois a supressão da numeração desloca a conduta para o Art. 16 independentemente de ser arma de uso permitido ou de estar em casa.' },
+      { letra: 'C', texto: 'Posse ou porte de arma equiparada à de uso restrito (Art. 16, § 1º, IV), pois a numeração foi suprimida, ainda que a arma seja de uso permitido.' },
       { letra: 'D', texto: 'Mera irregularidade administrativa, sem tipificação penal.' },
       { letra: 'E', texto: 'Comércio ilegal de arma de fogo (Art. 17).' },
     ],
@@ -725,7 +725,7 @@ export const QUESTOES_EXPANSAO_TRANSVERSAL: Questao[] = [
     alternativas: [
       { letra: 'A', texto: 'Remover obrigatoriamente o veículo ao pátio municipal via guincho sem exceções.' },
       { letra: 'B', texto: 'Apreender definitivamente o veículo por 30 dias.' },
-      { letra: 'C', texto: 'Liberar o veículo mediante recolhimento do Certificado de Licenciamento Anual (CLA), contra recibo, assinalando ao condutor prazo razoável (não superior a 30 dias) para regularização.' },
+      { letra: 'C', texto: 'Liberar o veículo, recolher o Certificado de Licenciamento Anual contra recibo e dar prazo de até 30 dias para regularizar.' },
       { letra: 'D', texto: 'Cassar imediatamente a CNH do condutor no local da abordagem.' },
     ],
     gabaritoOficial: 'C',
@@ -845,7 +845,7 @@ export const QUESTOES_EXPANSAO_TRANSVERSAL: Questao[] = [
       'A respeito da Balaiada (1838–1841), revolta ocorrida na Província do Maranhão durante o Período Regencial, assinale a alternativa correta:',
     alternativas: [
       { letra: 'A', texto: 'Foi um movimento separatista urbano restrito exclusivamente à Ilha de São Luís.' },
-      { letra: 'B', texto: 'Teve participação popular marcante de vaqueiros (como Raimundo Gomes), artesãos (como Manuel Francisco dos Anjos Ferreira, o "Balaio") e milhares de escravizados quilombolas liderados por Cosme Bento das Chagas, sendo reprimida por Luís Alves de Lima e Silva (futuro Duque de Caxias).' },
+      { letra: 'B', texto: 'Teve participação de vaqueiros, artesãos e escravizados e foi reprimida pelo futuro Duque de Caxias.' },
       { letra: 'C', texto: 'Ocorreu no século XX durante a Era Vargas, tendo como centro a cidade de Imperatriz.' },
       { letra: 'D', texto: 'Resultou na abolição imediata da escravidão em todo o território maranhense em 1841.' },
     ],
@@ -1129,7 +1129,7 @@ export const QUESTOES_EXPANSAO_TRANSVERSAL: Questao[] = [
     alternativas: [
       { letra: 'A', texto: 'A DUDH foi formalmente adotada como um tratado internacional vinculante com sanções penais automáticas em 1948.' },
       { letra: 'B', texto: 'As Regras de Mandela autorizam o confinamento solitário por tempo indeterminado para presos indisciplinados.' },
-      { letra: 'C', texto: 'A DUDH foi adotada como Resolução da Assembleia Geral da ONU em 10 de dezembro de 1948, consagrando a dignidade, liberdade e igualdade de todos os seres humanos, e as Regras de Mandela proíbem o confinamento solitário prolongado superior a 15 dias consecutivos.' },
+      { letra: 'C', texto: 'A DUDH foi adotada como resolução da Assembleia Geral em 1948, e as Regras de Mandela proíbem o confinamento solitário por mais de 15 dias seguidos.' },
       { letra: 'D', texto: 'Segundo a DUDH, a tortura é admitida em estado de guerra declarada ou emergência nacional.' },
     ],
     gabaritoOficial: 'C',

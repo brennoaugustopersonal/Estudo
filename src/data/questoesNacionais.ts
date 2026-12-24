@@ -756,7 +756,7 @@ export const QUESTOES_NACIONAIS: Questao[] = [
     alternativas: [
       { letra: 'A', texto: '10 dias se o indiciado estiver preso; 30 dias se estiver solto.' },
       { letra: 'B', texto: '15 dias se preso; 30 dias prorrogáveis por mais 15 se solto.' },
-      { letra: 'C', texto: '20 dias se o indiciado estiver preso (contados da execução da prisão); 40 dias se estiver solto, prorrogáveis por mais 20 dias.' },
+      { letra: 'C', texto: '20 dias se preso; 40 dias, prorrogáveis por mais 20, se solto.' },
       { letra: 'D', texto: '30 dias se preso; 60 dias improrrogáveis se solto.' },
       { letra: 'E', texto: '5 dias se preso; 15 dias se solto.' },
     ],

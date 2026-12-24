@@ -306,7 +306,7 @@ export const QUESTOES_EXPANSAO_CARREIRAS_1: Questao[] = [
     alternativas: [
       { letra: 'A', texto: 'Compete concorrentemente à União, Estados e Municípios legislar sobre normas de trânsito e transporte, podendo lei municipal criar novas infrações viárias.' },
       { letra: 'B', texto: 'Crimes praticados em detrimento de bens ou serviços do Banco do Brasil (sociedade de economia mista federal) são julgados pela Justiça Federal.' },
-      { letra: 'C', texto: 'Compete privativamente à União legislar sobre trânsito e transporte, enquanto estabelecer política de educação para a segurança do trânsito é competência material comum; ademais, crimes contra empresas públicas federais (ex.: Caixa Econômica) competem à Justiça Federal, mas crimes contra sociedades de economia mista (ex.: Banco do Brasil) competem à Justiça Estadual.' },
+      { letra: 'C', texto: 'Legislar sobre trânsito é competência privativa da União, e a educação para o trânsito é competência comum. Crime contra a Caixa vai à Justiça Federal, e contra o Banco do Brasil, à Estadual.' },
       { letra: 'D', texto: 'A soberania na República Federativa do Brasil é exercida autonomamente por cada Estado-membro e pelo Distrito Federal.' },
       { letra: 'E', texto: 'Compete à Justiça Militar Estadual processar e julgar civis que praticarem desacato contra policiais militares em serviço.' },
     ],
@@ -508,7 +508,7 @@ export const QUESTOES_EXPANSAO_CARREIRAS_1: Questao[] = [
       'De acordo com a redação vigente do art. 52 da Lei de Execução Penal (alterado pelo Pacote Anticrime — Lei nº 13.964/2019), o Regime Disciplinar Diferenciado (RDD) caracteriza-se por:',
     alternativas: [
       { letra: 'A', texto: 'duração máxima de 360 dias, aplicável diretamente por decisão fundamentada do Diretor do estabelecimento prisional.' },
-      { letra: 'B', texto: 'duração máxima de até 2 anos, sem prejuízo de repetição da sanção por nova falta grave, com visitas quinzenais de 2 pessoas sem contato físico e banho de sol de 2 horas diárias em grupos de até 4 presos, decretado exclusivamente pelo Juiz da Execução.' },
+      { letra: 'B', texto: 'duração máxima de até 2 anos, repetível por nova falta grave, com visitas quinzenais de 2 pessoas e banho de sol de 2 horas diárias, por decisão do juiz da execução.' },
       { letra: 'C', texto: 'aplicação restrita a presos condenados com trânsito em julgado, sendo vedada a inclusão de presos provisórios no RDD.' },
       { letra: 'D', texto: 'proibição absoluta de banho de sol e de entrevistas com advogado durante os primeiros 60 dias.' },
       { letra: 'E', texto: 'duração máxima de 180 dias, prorrogável uma única vez por igual período pelo Conselho Penitenciário.' },
@@ -633,7 +633,7 @@ export const QUESTOES_EXPANSAO_CARREIRAS_1: Questao[] = [
       { letra: 'A', texto: 'Graduação é o grau hierárquico exclusivo dos Oficiais, conferido por Carta Patente do Governador.' },
       { letra: 'B', texto: 'O policial militar da ativa tem direito constitucional à sindicalização e à filiação partidária.' },
       { letra: 'C', texto: 'Considera-se desertor o policial militar que se ausenta sem licença por mais de 24 horas consecutivas.' },
-      { letra: 'D', texto: 'Posto é o grau hierárquico do Oficial (conferido pelo Governador) e Graduação é o grau hierárquico da Praça; ademais, a agregação é a situação temporária em que o PM da ativa deixa de ocupar vaga na escala hierárquica do seu quadro, nela permanecendo sem número.' },
+      { letra: 'D', texto: 'Posto é o grau hierárquico do oficial, e graduação, o da praça. O agregado deixa de ocupar vaga na escala do seu quadro, mas nela permanece sem número.' },
       { letra: 'E', texto: 'Reversão é o ato pelo qual o policial militar extraviado é excluído definitivamente das fileiras da corporação.' },
     ],
     gabaritoOficial: 'D',

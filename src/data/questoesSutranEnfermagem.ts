@@ -823,7 +823,7 @@ export const QUESTOES_SUTRAN_ENFERMAGEM: Questao[] = [
       'Segundo a Resolução CONTRAN nº 996/2023, assinale a característica correta da bicicleta elétrica dispensada de registro, emplacamento e CNH:',
     alternativas: [
       { letra: 'A', texto: 'Motor de até 4.000 W, acelerador manual livre e velocidade até 50 km/h.' },
-      { letra: 'B', texto: 'Motor auxiliar de até 1.000 W, acionamento somente por pedal assistido (sem acelerador manual) e velocidade máxima de fabricação de 32 km/h.' },
+      { letra: 'B', texto: 'Motor auxiliar de até 1.000 W, sem acelerador manual, com pedal assistido e velocidade máxima de 32 km/h.' },
       { letra: 'C', texto: 'Velocidade máxima de 70 km/h, desde que possua capacete e buzina.' },
       { letra: 'D', texto: 'Motor a combustão de 50 cilindradas com placa provisória.' },
       { letra: 'E', texto: 'Qualquer veículo de duas rodas sem embreagem, independentemente da potência.' },

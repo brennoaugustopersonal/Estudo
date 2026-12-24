@@ -190,7 +190,7 @@ export const QUESTOES_EXPANSAO_AVANCADA: Questao[] = [
     alternativas: [
       { letra: 'A', texto: '7, 5, 4 e 3 pontos; advertência por escrito é sempre facultativa e só cabe para infrações graves.' },
       { letra: 'B', texto: '10, 7, 5 e 3 pontos; advertência por escrito cabe para infrações leves e médias.' },
-      { letra: 'C', texto: '7, 5, 4 e 3 pontos; a penalidade de advertência por escrito DEVERÁ ser imposta à infração de natureza leve ou média, passível de ser punida com multa, caso o infrator não tenha cometido nenhuma outra infração nos últimos 12 meses.' },
+      { letra: 'C', texto: '7, 5, 4 e 3 pontos; a advertência deve ser imposta em infração leve ou média, se o infrator não cometeu outra infração nos últimos 12 meses.' },
       { letra: 'D', texto: '7, 5, 3 e 2 pontos; advertência por escrito exige ausência de infrações nos últimos 24 meses.' },
     ],
     gabaritoOficial: 'C',

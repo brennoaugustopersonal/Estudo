@@ -388,7 +388,7 @@ export const QUESTOES_EXPANSAO_IMPERATRIZ_1: Questao[] = [
       'Um servidor efetivo da Prefeitura de Imperatriz responde simultaneamente a processo penal e a Processo Administrativo Disciplinar (PAD) pelo mesmo fato. Ao final da ação penal, o juiz absolve o servidor exclusivamente por INSUFICIÊNCIA DE PROVAS. No tocante à esfera administrativa, é correto afirmar que:',
     alternativas: [
       { letra: 'A', texto: 'A absolvição penal por falta de provas vincula automaticamente a Prefeitura, extinguindo o PAD.' },
-      { letra: 'B', texto: 'A responsabilidade administrativa é independente da penal e NÃO é afastada pela absolvição criminal por insuficiência de provas; apenas a negativa de autoria ou a inexistência material do fato vinculam a Administração.' },
+      { letra: 'B', texto: 'A absolvição por falta de provas não afasta a punição administrativa. Só a negativa do fato ou da autoria vincula a Administração.' },
       { letra: 'C', texto: 'A Prefeitura somente pode aplicar a pena de advertência após o trânsito em julgado penal.' },
       { letra: 'D', texto: 'A exoneração de ofício é a penalidade disciplinar cabível quando o servidor comete falta grave no PAD.' },
     ],
@@ -552,7 +552,7 @@ export const QUESTOES_EXPANSAO_IMPERATRIZ_1: Questao[] = [
       'Segundo o Art. 29, inciso III do CTB, quando veículos transitando por fluxos que se cruzem se aproximarem de local NÃO SINALIZADO, terá preferência de passagem, na ordem legal de prevalência:',
     alternativas: [
       { letra: 'A', texto: '1º) o veículo de maior porte; 2º) o que vier pela esquerda; 3º) o que estiver em maior velocidade.' },
-      { letra: 'B', texto: '1º) o que estiver circulando por rodovia (quando apenas um fluxo for proveniente de rodovia); 2º) no caso de rotatória, aquele que estiver circulando por ela; 3º) nos demais casos, o que vier pela direita do condutor.' },
+      { letra: 'B', texto: '1º) o que circula pela rodovia, se só um fluxo vier dela; 2º) o que circula pela rotatória; 3º) o que vier pela direita do condutor.' },
       { letra: 'C', texto: '1º) o veículo que vier pela direita; 2º) o que entrar na rotatória; 3º) o que trafegar em via coletora.' },
       { letra: 'D', texto: '1º) quem buzinar ou piscar o farol primeiro; 2º) o veículo de transporte coletivo; 3º) o que vier pela esquerda.' },
     ],
@@ -635,7 +635,7 @@ export const QUESTOES_EXPANSAO_IMPERATRIZ_1: Questao[] = [
     alternativas: [
       { letra: 'A', texto: 'Prosseguir normalmente, pois a indicação luminosa do semáforo prevalece sobre o apito.' },
       { letra: 'B', texto: 'Diminuir a marcha e prosseguir lentamente, pois dois silvos breves significam atenção.' },
-      { letra: 'C', texto: 'Parar o veículo imediatamente, pois as ordens do agente de trânsito prevalecem sobre as normas e demais sinais (inclusive o semáforo), e dois silvos breves significam PARE.' },
+      { letra: 'C', texto: 'Parar o veículo, pois a ordem do agente prevalece sobre o semáforo, e dois silvos breves significam PARE.' },
       { letra: 'D', texto: 'Acelerar para liberar o cruzamento, pois dois silvos breves significam SIGA.' },
     ],
     gabaritoOficial: 'C',
@@ -675,7 +675,7 @@ export const QUESTOES_EXPANSAO_IMPERATRIZ_1: Questao[] = [
       'Conforme o Art. 261 do CTB (com a redação vigente da Lei nº 14.071/2020), a penalidade de suspensão do direito de dirigir por acúmulo de pontos no período de 12 meses será aplicada quando o condutor atingir:',
     alternativas: [
       { letra: 'A', texto: '20 pontos em qualquer hipótese, independentemente da gravidade das infrações ou de exercer atividade remunerada.' },
-      { letra: 'B', texto: '20 pontos caso constem 2 ou mais infrações gravíssimas; 30 pontos caso conste 1 gravíssima; ou 40 pontos caso não conste nenhuma gravíssima — sendo de 40 pontos o teto fixo para quem exerce atividade remunerada (EAR), independentemente da natureza das infrações.' },
+      { letra: 'B', texto: '20 pontos com duas ou mais gravíssimas, 30 com uma e 40 sem nenhuma, sendo sempre 40 para quem exerce atividade remunerada ao veículo.' },
       { letra: 'C', texto: '30 pontos caso constem 2 gravíssimas e 50 pontos para motoristas com EAR.' },
       { letra: 'D', texto: '40 pontos exclusivamente para condutores das categorias D e E, permanecendo 20 pontos para todos os condutores da categoria B com EAR.' },
     ],

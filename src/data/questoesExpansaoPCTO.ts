@@ -109,7 +109,7 @@ const SPECS_PCTO: ItemPctoSpec[] = [
     enunciado:
       'Conforme o Ato das Disposições Constitucionais Transitórias (ADCT, Art. 13) da Constituição Federal de 1988, assinale a opção correta sobre a criação, instalação e capital do Estado do Tocantins.',
     opcoes: [
-      'O Estado foi criado em 5 de outubro de 1988, instalado em 1º de janeiro de 1989, teve Miracema do Tocantins como capital provisória e Palmas tornou-se capital definitiva em 1º de janeiro de 1990.',
+      'Foi criado em 5 de outubro de 1988 e instalado em 1º de janeiro de 1989, com Miracema como capital provisória e Palmas como definitiva a partir de 1990.',
       'O Tocantins resultou do desmembramento simultâneo de áreas do Maranhão, Pará e Goiás.',
       'Palmas foi instalada como capital provisória imediatamente em 5 de outubro de 1988.',
       'O Estado foi criado por lei complementar estadual aprovada pela Assembleia de Goiás em 1989.',
@@ -247,7 +247,7 @@ const SPECS_PCTO: ItemPctoSpec[] = [
     enunciado:
       'No tocante à diversidade étnico-cultural e aos povos originários do Estado do Tocantins, destaca-se:',
     opcoes: [
-      'A presença expressiva de povos indígenas como Karajá (Ilha do Bananal), Xerente, Apinajé, Krahô e Javaé, além de comunidades quilombolas tradicionais como as do Jalapão (ex.: Mumbuca, referência no capim-dourado).',
+      'A presença de povos indígenas, como Karajá, Xerente, Apinajé, Krahô e Javaé, e de comunidades quilombolas, como Mumbuca, no Jalapão.',
       'A inexistência de comunidades quilombolas reconhecidas no território estadual.',
       'A ausência total de terras indígenas demarcadas desde a criação do Estado em 1988.',
       'O fato de o artesanato de capim-dourado ser originário exclusivamente da região sul de Minas Gerais.',
@@ -271,7 +271,7 @@ const SPECS_PCTO: ItemPctoSpec[] = [
     enunciado:
       'A região do Bico do Papagaio, situada no extremo norte do Tocantins, caracteriza-se historicamente e geograficamente por:',
     opcoes: [
-      'Situar-se na confluência dos rios Araguaia e Tocantins, na divisa tríplice com Pará e Maranhão, marcada historicamente por conflitos fundiários e pela presença da Guerrilha do Araguaia nas décadas de 1960–1970.',
+      'Ficar na confluência dos rios Araguaia e Tocantins, na divisa com Pará e Maranhão, e ter histórico de conflitos por terra.',
       'Ser o ponto mais meridional do Estado, vizinho a Goiás e Minas Gerais.',
       'Abrigar a sede da capital Palmas e do Palácio Araguaia.',
       'Ter sido cedida pelo Estado da Bahia em 2005 mediante plebiscito estadual.',
@@ -321,7 +321,7 @@ const SPECS_PCTO: ItemPctoSpec[] = [
     enunciado:
       'À luz da Lei Estadual TO nº 4.653/2025 e do edital de 2026, constitui requisito para ingresso no cargo de Oficial Investigador de Polícia da PC-TO:',
     opcoes: [
-      'Diploma de nível superior em qualquer área de formação e Carteira Nacional de Habilitação (CNH) categoria "B" ou superior, além de aprovação nas etapas do concurso público.',
+      'Diploma de nível superior em qualquer área e CNH categoria "B" ou superior, além de aprovação nas etapas do concurso.',
       'Diploma de bacharel em Direito registrado na OAB e três anos de atividade jurídica comprovada.',
       'Apenas ensino médio completo e CNH categoria "A" para motocicletas.',
       'Apenas aprovação em prova objetiva, sendo dispensado o Curso de Formação Profissional.',
@@ -656,7 +656,7 @@ const SPECS_PCTO: ItemPctoSpec[] = [
     enunciado:
       'A respeito da Lei Geral de Proteção de Dados Pessoais (Lei nº 13.709/2018 — LGPD), é correto afirmar que ela:',
     opcoes: [
-      'Não se aplica ao tratamento de dados realizado para fins exclusivos de segurança pública, defesa nacional, segurança do Estado ou atividades de investigação e repressão de infrações penais (que serão regidos por legislação específica).',
+      'Não se aplica ao tratamento de dados feito só para segurança pública, defesa nacional ou investigação de infrações penais.',
       'Proíbe qualquer compartilhamento de dados criminais entre Polícias Civis e o Poder Judiciário.',
       'Classifica o nome completo do servidor público como dado pessoal sensível.',
       'Substitui integralmente o Código de Processo Penal na interceptação telefônica.',
@@ -1045,7 +1045,7 @@ const SPECS_PCTO: ItemPctoSpec[] = [
     enunciado:
       'Segundo o Regime de Competência adotado pela Contabilidade Societária brasileira, as receitas e despesas devem ser reconhecidas:',
     opcoes: [
-      'No período em que ocorrem os respectivos fatos geradores, independentemente do efetivo recebimento ou pagamento em dinheiro.',
+      'No período em que ocorrem os fatos geradores, tenha ou não havido recebimento ou pagamento.',
       'Exclusivamente na data em que o cheque é compensado no banco.',
       'Apenas no encerramento do ano fiscal em dezembro.',
       'Somente quando houver autorização expressa da Receita Estadual.',
@@ -1167,7 +1167,7 @@ const SPECS_PCTO: ItemPctoSpec[] = [
     enunciado:
       'Na comparação da dispersão relativa entre duas amostras com médias e unidades distintas (ex.: altura em cm e peso em kg), a medida estatística mais adequada é o:',
     opcoes: [
-      'Coeficiente de Variação (CV = desvio padrão / média × 100%).',
+      'Coeficiente de variação (desvio padrão ÷ média).',
       'Desvio padrão absoluto isolado.',
       'Mínimo observado em cada grupo.',
       'Quartil Q1 isolado.',
@@ -1193,7 +1193,7 @@ const SPECS_PCTO: ItemPctoSpec[] = [
     enunciado:
       'De acordo com a jurisprudência consolidada do STF e o Art. 5º, § 3º, da CF/88, o Pacto de San José da Costa Rica (Convenção Americana de Direitos Humanos), ratificado antes da EC nº 45/2004, possui status hierárquico de:',
     opcoes: [
-      'Norma supralegal (acima das leis ordinárias e abaixo da Constituição Federal).',
+      'Norma supralegal, abaixo da Constituição e acima das leis.',
       'Emenda constitucional.',
       'Decreto regulamentar autônomo.',
       'Lei municipal complementar.',
@@ -1289,7 +1289,7 @@ const SPECS_PCTO: ItemPctoSpec[] = [
     enunciado:
       'A classificação de Karel Vasak associa as três primeiras dimensões de direitos humanos, respectivamente, aos lemas:',
     opcoes: [
-      'Liberdade (direitos civis e políticos), Igualdade (direitos sociais, econômicos e culturais) e Fraternidade (direitos difusos e coletivos).',
+      'Liberdade, igualdade e fraternidade, nessa ordem.',
       'Segurança, Economia e Soberania.',
       'Tecnologia, Bioética e Paz apenas.',
       'Educação, Propriedade e Penalização.',

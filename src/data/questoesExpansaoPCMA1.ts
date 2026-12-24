@@ -407,7 +407,7 @@ export const QUESTOES_EXPANSAO_PCMA_1: Questao[] = [
       { letra: 'B', texto: 'Furto tentado, pois não obteve a posse mansa, pacífica e desvigiada dos objetos.' },
       { letra: 'C', texto: 'Roubo impróprio tentado, pela perseguição imediata do segurança.' },
       { letra: 'D', texto: 'Apropriação indébita consumada.' },
-      { letra: 'E', texto: 'Furto consumado, pois o monitoramento por câmeras não configura crime impossível (Súmula 567) e a consumação ocorre com a inversão da posse, dispensada posse mansa e pacífica (Súmula 582).' },
+      { letra: 'E', texto: 'Furto consumado: a vigilância não torna o crime impossível, e a consumação dispensa posse mansa e pacífica.' },
     ],
     gabaritoOficial: 'E',
     explicacao:
@@ -659,7 +659,7 @@ export const QUESTOES_EXPANSAO_PCMA_1: Questao[] = [
       { letra: 'B', texto: 'A ação controlada prevista na Lei nº 12.850/2013 exige autorização judicial prévia e expressa, sob pena de nulidade.' },
       { letra: 'C', texto: 'O juiz pode receber a denúncia ou decretar prisão preventiva exclusivamente com base nas declarações do agente colaborador.' },
       { letra: 'D', texto: 'O Delegado de Polícia não possui legitimidade para firmar acordo de colaboração premiada durante o inquérito policial.' },
-      { letra: 'E', texto: 'Considera-se organização criminosa a associação de 4 ou mais pessoas estruturalmente ordenada com divisão de tarefas, visando vantagem mediante infrações com pena máxima superior a 4 anos ou transnacionais, sendo a ação controlada comunicada previamente ao juiz.' },
+      { letra: 'E', texto: 'Organização criminosa reúne 4 ou mais pessoas, com divisão de tarefas, para crimes com pena máxima superior a 4 anos ou transnacionais, e a ação controlada é comunicada antes ao juiz.' },
     ],
     gabaritoOficial: 'E',
     explicacao:

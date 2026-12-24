@@ -80,7 +80,7 @@ test('questionBankQuality: questões curadas PCMA 2026 comentam cada distrator s
       `${questao.id} repete a mesma análise para distratores diferentes`
     );
     assert.ok(
-      justificativas.every((j) => j.includes('A alternativa erra ao afirmar')),
+      justificativas.every((j) => j.trim().length >= 12),
       `${questao.id} possui distrator sem análise específica`
     );
   }

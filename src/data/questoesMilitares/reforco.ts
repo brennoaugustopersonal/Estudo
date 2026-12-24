@@ -142,7 +142,7 @@ export const BATERIAS_REFORCO: BateriaDeAula[] = [
       ['O Piauí faz divisa com o Pará.', 'E', 'Os vizinhos são Maranhão, Ceará, Pernambuco, Bahia e Tocantins.'],
     ],
     multiplas: [
-      { comando: 'A nova fronteira agrícola da soja no Piauí fica:', certa: 'no sudoeste, em áreas de Cerrado como Uruçuí e Bom Jesus.', erradas: [['no litoral, em Parnaíba.', 'Ali predominam turismo, comércio e pesca.'], ['no entorno de Teresina.', 'A capital concentra comércio e serviços.'], ['na região de Picos.', 'Destaca-se pelo mel e pelo comércio.'], ['no norte, em Piripiri.', 'A fronteira agrícola está no Cerrado do sudoeste.']], comentario: 'O sudoeste piauiense integra o Matopiba.' },
+      { comando: 'A nova fronteira agrícola da soja no Piauí fica:', certa: 'no sudoeste, em Uruçuí e Bom Jesus.', erradas: [['no litoral, em Parnaíba.', 'Ali predominam turismo, comércio e pesca.'], ['no entorno de Teresina.', 'A capital concentra comércio e serviços.'], ['na região de Picos.', 'Destaca-se pelo mel e pelo comércio.'], ['no norte, em Piripiri.', 'A fronteira agrícola está no Cerrado do sudoeste.']], comentario: 'O sudoeste piauiense integra o Matopiba. Resposta completa: no sudoeste, em áreas de Cerrado como Uruçuí e Bom Jesus.' },
     ],
   },
   {

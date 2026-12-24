@@ -241,7 +241,7 @@ const REGRAS_CONCORDANCIA_SE: RegraPortugues[] = [
   {
     id: 'cs05', topicoId: 'concordancia-particula-se', topicoNome: 'Concordância Verbal/Nominal e Funções do "SE"', categoria: 'concordância nominal: "anexo", "incluso", "bastante", "meio" e "menos"',
     regraResumo: 'Anexo e incluso são adjetivos variáveis; bastante varia quando adjetivo/pronome (= muitos) e fica invariável quando advérbio; menos e alerta são invariáveis; meio varia quando numeral (= metade).',
-    fraseCorreta: 'Seguem anexas as certidões; havia bastantes provas, embora ela parecesse meio cansada e houvesse menos testemunhas.',
+    fraseCorreta: 'Seguem anexas as certidões, e havia bastantes provas nos autos.',
     fraseErrada: 'Seguem anexo as certidões; havia bastante provas, ela parecia meia cansada e havia menas testemunhas.',
     distratores: [
       ['As declarações vão incluso no processo.', 'Incluso é adjetivo e concorda com "declarações": vão inclusas.'],
@@ -254,7 +254,7 @@ const REGRAS_CONCORDANCIA_SE: RegraPortugues[] = [
   {
     id: 'cs06', topicoId: 'concordancia-particula-se', topicoNome: 'Concordância Verbal/Nominal e Funções do "SE"', categoria: 'expressões "é proibido", "é necessário", "é bom"',
     regraResumo: 'Sem determinante (artigo/pronome) antes do substantivo, a expressão fica invariável no masculino; com determinante, concorda em gênero e número.',
-    fraseCorreta: 'É proibido entrada sem identificação, mas é proibida a entrada de pessoas não autorizadas.',
+    fraseCorreta: 'É proibido entrada sem autorização no depósito judicial.',
     fraseErrada: 'É proibida entrada sem identificação, e é proibido a permanência de veículos no local.',
     distratores: [
       ['É necessário a apresentação da CNH na abordagem.', 'Há artigo antes do substantivo, e a expressão concorda com ele: é necessária a apresentação.'],
