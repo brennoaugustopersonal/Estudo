@@ -1,4 +1,5 @@
 import type { Questao } from '../../types';
+import { BATERIAS_ESTATUTOS_POLICIAIS } from './reforcoEstatutosPoliciais';
 import { aulaDoTopico } from '../../utils/indiceTeoria';
 import { carreirasPorAula } from '../../utils/vinculoEdital';
 import { questoesDaBateria, type BateriaDeAula } from '../baterias';
@@ -105,5 +106,6 @@ export const QUESTOES_MARANHAO: Questao[] = [
   ...[...BATERIAS_REFORCO_GUARDA, ...BATERIAS_REFORCO_COMUM].flatMap((b) => questoesDaBateria(b, tituloDaAula(b.aula), carreiras(b.aula), 'ref')),
   ...BATERIAS_REFORCO_MAIS_USADAS.flatMap((b) => questoesDaBateria(b, tituloDaAula(b.aula), carreiras(b.aula), 'ref3')),
   ...BATERIAS_REFORCO_SEMED.flatMap((b) => questoesDaBateria(b, tituloDaAula(b.aula), carreiras(b.aula), 'ref4')),
+  ...BATERIAS_ESTATUTOS_POLICIAIS.flatMap((b) => questoesDaBateria(b, tituloDaAula(b.aula), carreiras(b.aula), 'ref5')),
   ...BATERIAS_CRIPTOGRAFIA.flatMap((b) => questoesDaBateria(b, tituloDaAula(b.aula), carreiras(b.aula), 'stc')),
 ];

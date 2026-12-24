@@ -121,23 +121,23 @@ export const DIPLOMAS_LEI_SECA_MILITARES: DiplomaLegal[] = [
       },
       {
         id: 'ma-6513-hierarquia-agregacao',
-        numero: '[MA] Lei Estadual nº 6.513/1995 · Arts. 14 e 77',
-        epigrafe: 'Hierarquia, Disciplina e Agregação (PMMA e CBMMA — Exclusivo MA)',
+        numero: '[MA] Lei Estadual nº 6.513/1995 · Arts. 19 e 106',
+        epigrafe: 'Posto, graduação e agregação (PMMA e CBMMA)',
         texto:
-          'No Estado do Maranhão, a Lei Estadual nº 6.513/1995 dispõe sobre o Estatuto dos Policiais Militares e Bombeiros Militares (PMMA e CBMMA). A hierarquia militar é a ordenação da autoridade em níveis diferentes dentro da estrutura da corporação, feita por postos (grau hierárquico do Oficial, conferido por ato do Governador do Estado) ou por graduações (grau hierárquico da Praça, conferido pelo Comandante-Geral). A agregação é a situação na qual o policial ou bombeiro militar da ativa deixa de ocupar vaga na escala hierárquica de seu quadro, nela permanecendo sem número.',
+          'Art. 19, § 1º Posto é o grau hierárquico do oficial, conferido por decreto do Governador do Estado e confirmado em Carta Patente. § 2º Graduação é o grau hierárquico da praça, conferido por ato do Comandante-Geral da Polícia Militar. § 3º Os Aspirante-a-Oficial e os Cadetes são denominados Praças Especiais. Art. 106. Agregação é a situação na qual o policial-militar da ativa deixa de ocupar vaga na escala hierárquica do seu quadro, nela permanecendo sem número.',
         grifos: [
           {
-            trecho: 'Lei Estadual nº 6.513/1995',
+            trecho: 'confirmado em Carta Patente',
             tipo: 'PEGADINHA',
-            nota: 'ESTATUTO MILITAR DO MA! Não confundir com a Lei Estadual MA nº 8.508/2006 (Estatuto da Polícia Civil do MA) nem com a Lei MA nº 6.107/1994 (Servidores Civis).',
+            nota: 'Carta Patente é só do oficial. A praça recebe a graduação por ato do Comandante-Geral.',
           },
           {
-            trecho: 'deixa de ocupar vaga na escala hierárquica de seu quadro, nela permanecendo sem número',
+            trecho: 'deixa de ocupar vaga na escala hierárquica do seu quadro, nela permanecendo sem número',
             tipo: 'EXCECAO',
-            nota: 'Definição clássica de AGREGAÇÃO: o militar continua na ATIVA, adido à corporação, mas SEM NÚMERO no almanaque/escala (não abre exclusão definitiva, apenas vaga transitória).',
+            nota: 'O agregado continua na escala, sem número. Quando cessa o motivo, ocorre a reversão (art. 108).',
           },
         ],
-        lacunas: ['6.513/1995', 'postos', 'graduações', 'agregação', 'sem número'],
+        lacunas: ['decreto do Governador', 'Carta Patente', 'Comandante-Geral', 'Praças Especiais', 'sem número'],
         disciplinaId: 'direito-militar-estadual',
         topicoRelacionado: 'Estatuto Militar do Maranhão (Lei 6.513/1995)',
         incidencia: 'ALTISSIMA',

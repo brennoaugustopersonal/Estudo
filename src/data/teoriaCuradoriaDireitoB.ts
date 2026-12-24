@@ -217,7 +217,7 @@ export const CURADORIA_DIREITO_B: Record<string, CuradoriaTopicoTeoria> = {
       colunas: ['Crime', 'Conduta', 'Pena'],
       linhas: [
         ['Deserção (art. 187)', 'Ausentar-se sem licença da unidade por mais de 8 dias', 'Detenção de 6 meses a 2 anos'],
-        ['Abandono de posto (art. 195)', 'Abandonar, sem ordem superior, o posto ou o serviço antes de terminá-lo', 'Detenção de 3 meses a 1 ano, se o fato não constitui crime mais grave'],
+        ['Abandono de posto (art. 195)', 'Abandonar, sem ordem superior, o posto ou o serviço antes de terminá-lo', 'Detenção de 3 meses a 1 ano'],
         ['Embriaguez em serviço (art. 202)', 'Embriagar-se em serviço ou apresentar-se embriagado para prestá-lo', 'Detenção de 6 meses a 2 anos'],
         ['Dormir em serviço (art. 203)', 'Dormir quando em serviço como sentinela, vigia, plantão ou equivalente', 'Detenção de 3 meses a 1 ano'],
         ['Motim x revolta (art. 149)', 'Motim: militares reunidos contra a ordem · Revolta: os agentes estão armados', 'A revolta tem pena maior'],

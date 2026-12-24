@@ -462,17 +462,17 @@ export const TEORIA_APROFUNDAMENTO_COMPLEMENTAR: Record<string, ConteudoAprofund
       {
         titulo: '1. Estatuto dos Policiais Militares do Maranhão (Lei Estadual nº 6.513/1995)',
         conteudo:
-          'A Polícia Militar do Maranhão, força auxiliar e reserva do Exército, organiza-se com base na hierarquia e na disciplina (Art. 42 e Art. 144, § 5º CF/88). Na Lei nº 6.513/95, hierarquia é a ordenação da autoridade em níveis diferentes dentro da estrutura policial-militar (por postos dos oficiais e graduações das praças), e disciplina é a rigorosa observância e acatamento integral às leis, regulamentos, normas e disposições. A precedência entre militares da ativa do mesmo grau hierárquico assegura-se pela antiguidade no posto ou graduação (data de promoção, data de inclusão, etc.).',
+          'A Polícia Militar do Maranhão, força auxiliar e reserva do Exército, organiza-se com base na hierarquia e na disciplina (Art. 42 e Art. 144, § 5º CF/88). Na Lei nº 6.513/95, hierarquia é a ordenação da autoridade em níveis diferentes dentro da estrutura policial-militar (por postos dos oficiais e graduações das praças), e disciplina é a rigorosa observância e acatamento integral às leis, regulamentos, normas e disposições. A precedência é regulada pelo posto ou graduação e, no mesmo grau, pela antiguidade, salvo precedência funcional prevista em lei (art. 20). A antiguidade segue esta ordem: data de promoção, graus anteriores, data de ingresso e data de nascimento (art. 21).',
         pontosChave: [
           'Posto: grau hierárquico do Oficial, conferido por ato do Governador do Estado (patente).',
           'Graduação: grau hierárquico da Praça (Soldado, Cabo, 3º/2º/1º Sargento, Subtenente), conferido pelo Comandante-Geral.',
-          'Agregação vs. Excedente: Agregado é o militar da ativa que deixa de ocupar vaga na escala hierárquica (ex.: afastamento superior a 6 meses ou exercício de cargo civil temporário); Excedente é situação transitória por superação de efetivo ou retorno sem vaga.',
+          'Agregado é o militar da ativa que deixa de ocupar vaga na escala do seu quadro (art. 106). Exemplos: mais de 1 ano de licença para a própria saúde, mais de 6 meses de licença por doença na família ou para interesse particular, cargo civil temporário. Excedente é situação transitória, como a de quem reverte ao quadro já completo ou é promovido por bravura sem vaga (art. 110).',
         ],
       },
       {
         titulo: '2. Direitos, Férias, Licenças e Conselho de Justificação x Disciplina',
         conteudo:
-          'Férias anuais de 30 dias após cada período aquisitivo (podendo ser interrompidas por interesse da segurança nacional ou manutenção da ordem). Os Conselhos processantes distinguem-se pelo grau hierárquico: (a) Conselho de Justificação destina-se a julgar a incapacidade de OFICIAIS para permanecerem na ativa/reserva (julgamento final pelo Tribunal de Justiça do Estado!); (b) Conselho de Disciplina destina-se às PRAÇAS com estabilidade assegurada (julgamento pelo Comandante-Geral / Governador conforme exclusão).',
+          'As férias são de 30 dias consecutivos por ano, depois dos primeiros 12 meses de serviço. Só podem ser interrompidas ou adiadas em caso de guerra, estado de sítio, estado de defesa, grave perturbação da ordem e extrema necessidade do serviço (art. 80). A praça adquire estabilidade com 5 anos de efetivo exercício pelo estatuto (art. 62, III, a); a lei nacional fala em 3 anos (Lei nº 14.751/2023). Os Conselhos processantes distinguem-se pelo grau hierárquico: (a) Conselho de Justificação destina-se a julgar a incapacidade de OFICIAIS para permanecerem na ativa/reserva (julgamento final pelo Tribunal de Justiça do Estado!); (b) Conselho de Disciplina destina-se às PRAÇAS com estabilidade assegurada e ao Aspirante-a-Oficial. Quem julga em última instância é o Conselho Superior de Polícia (art. 61, § 2º), e o ato de exclusão é do Governador (art. 142).',
         pontosChave: [
           'Proibição constitucional absoluta (Art. 142, § 3º IV e V CF): ao militar da ativa são PROIBIDAS a sindicalização, a greve e, enquanto em serviço ativo, a filiação a partido político.',
         ],
@@ -487,7 +487,7 @@ export const TEORIA_APROFUNDAMENTO_COMPLEMENTAR: Record<string, ConteudoAprofund
         '2º — O Capitão (Oficial) responde a Conselho de Justificação, cuja decisão sobre perda do posto e patente cabe ao Tribunal de Justiça estadual (Art. 125 § 4º CF).',
       ],
       conclusaoBanca:
-        'Conselho de Justificação é exclusivo de Oficiais; Conselho de Disciplina é de Praças com estabilidade.',
+        'Conselho de Justificação é para oficiais; Conselho de Disciplina, para praças com estabilidade e Aspirante-a-Oficial. Os dois também alcançam quem está na reserva remunerada ou reformado.',
     },
     jurisprudenciaVinculada: [
       'CF/88 Art. 142, § 3º e Art. 42: Perda do posto e da patente dos oficiais depende de tribunal militar permanente ou Tribunal de Justiça estadual.',
@@ -592,7 +592,7 @@ export const TEORIA_APROFUNDAMENTO_COMPLEMENTAR: Record<string, ConteudoAprofund
         conteudo:
           'O art. 112 da Lei nº 7.210/84 mudou duas vezes em 2026. A Lei nº 15.358 (publicada em 25/3/2026) aumentou os percentuais dos crimes hediondos e a Lei nº 15.402 (8/5/2026) refez a regra geral. Hoje: 1/6 da pena (regra geral, como o primário em crime sem violência); 20% (reincidente em crime sem violência); 25% (primário, com violência ou grave ameaça); 30% (reincidente, com violência ou grave ameaça); 70% (primário em crime hediondo ou equiparado); 75% (hediondo com morte, comando de organização criminosa ultraviolenta ou feminicídio, todos sem livramento condicional, e também milícia privada); 80% (reincidente em hediondo); 85% (reincidente em hediondo com morte, sem livramento condicional). Além do tempo, exigem-se boa conduta carcerária e exame criminológico (§ 1º). Direito intertemporal: os percentuais mais altos só valem para fatos a partir de 25/3/2026; para os anteriores aplicam-se 40%, 50%, 55%, 60% e 70%.',
         pontosChave: [
-          'Súmula 471 STJ / Art. 112 § 5º: Tráfico privilegiado NÃO é hediondo -> progride com 1/6 da pena (ou 20% se reincidente)!',
+          'Art. 112, § 5º, da LEP: o tráfico privilegiado não é hediondo nem equiparado. O condenado progride com 1/6 da pena, ou 20% se reincidente.',
           'Súmula 534 STJ: A prática de falta grave interrompe a contagem do prazo para progressão de regime, reiniciando a contagem sobre o restante da pena (mas NÃO interrompe o prazo para livramento condicional — Súmula 441 STJ, nem para comutação/indulto — Súmula 535 STJ!).',
         ],
       },
@@ -656,18 +656,18 @@ export const TEORIA_APROFUNDAMENTO_COMPLEMENTAR: Record<string, ConteudoAprofund
       {
         titulo: '1. Resolução CONTRAN nº 918/2022 e Notificações de Autuação e Penalidade',
         conteudo:
-          'A Resolução CONTRAN nº 918/2022 consolidou os procedimentos para expedição de notificações e aplicação de penalidades de trânsito em harmonia com os Arts. 280 a 290 do CTB (pós-Lei 14.071/20 e Lei 14.229/21). Prazos fatais decadenciais na ponta da língua: (1) Prazo para EXPEDIÇÃO da Notificação de Autuação (NA): no máximo 30 dias contados da data do cometimento da infração (sob pena de arquivamento e insubsistência do Auto de Infração — Art. 281, § 1º, II CTB); (2) Prazo mínimo concedido ao proprietário para Defesa Prévia e Indicação do Real Condutor Infrator (FICI): NÃO inferior a 30 dias (antes da Lei 14.071 eram 15 dias!); (3) Prazo máximo para EXPEDIÇÃO da Notificação de Penalidade (NP): 180 dias contados da data da infração (quando não há defesa ou for intempestiva) ou 360 dias contados da data da infração (quando há apresentação de defesa prévia em tempo hábil!), sob pena de DECADÊNCIA do direito de punir!',
+          'A Resolução CONTRAN nº 918/2022 consolidou os procedimentos para expedição de notificações e aplicação de penalidades de trânsito em harmonia com os Arts. 280 a 290 do CTB (pós-Lei 14.071/20 e Lei 14.229/21). Prazos fatais decadenciais na ponta da língua: (1) Prazo para EXPEDIÇÃO da Notificação de Autuação (NA): no máximo 30 dias contados da data do cometimento da infração (sob pena de arquivamento e insubsistência do Auto de Infração — Art. 281, § 1º, II CTB); (2) Prazo mínimo concedido ao proprietário para Defesa Prévia e Indicação do Real Condutor Infrator (FICI): NÃO inferior a 30 dias (antes da Lei 14.071 eram 15 dias!); (3) Prazo máximo para EXPEDIÇÃO da Notificação de Penalidade (NP): 180 dias contados da data da infração (quando não há defesa ou for intempestiva) ou 360 dias contados da data da infração (quando há defesa prévia), sob pena de DECADÊNCIA. Se a autuação não foi em flagrante, o prazo conta do dia em que o órgão conheceu a infração. Na suspensão e na cassação, conta do fim do processo que deu causa à penalidade.',
         pontosChave: [
           'Advertência por Escrito (Art. 267 CTB): passou a ser OBRIGATÓRIA ("deverá ser imposta") em infração de natureza leve ou média, passível de punição com multa, caso o infrator não tenha cometido nenhuma outra infração nos últimos 12 meses!',
-          'Indicação do Condutor: caso o proprietário seja Pessoa Jurídica e não indique o condutor no prazo legal, incide nova multa (NIC — Art. 257 § 8º CTB) multiplicada pelo número de infrações iguais nos últimos 12 meses.',
+          'Indicação do Condutor: caso o proprietário seja Pessoa Jurídica e não indique o condutor no prazo legal, incide nova multa (NIC, art. 257, § 8º, do CTB), no valor de 2 vezes a multa originária. A regra antiga, que multiplicava pelas infrações iguais em 12 meses, saiu com a Lei 14.229/2021.',
         ],
       },
       {
         titulo: '2. Instâncias Recursais Administrativas (JARI e CETRAN / CONTRANDIFE / Colegiado)',
         conteudo:
-          'Após receber a Notificação de Penalidade, o infrator pode interpor Recurso em 1ª instância à JARI no prazo mínimo de 30 dias (sem necessidade de pagamento prévio da multa!). Se o recurso à JARI não for julgado em até 24 meses (ou se mantida a penalidade), cabe recurso em 2ª instância ao CETRAN (ou CONTRANDIFE no DF; ou Colegiado Especial do órgão em infrações de competência da União — PRF/DNIT) em 30 dias contados da publicação/notificação da decisão da JARI.',
+          'Após receber a Notificação de Penalidade, o infrator pode interpor Recurso em 1ª instância à JARI no prazo mínimo de 30 dias (sem necessidade de pagamento prévio da multa!). A JARI tem 24 meses para julgar, contados do recebimento do recurso. Se não julgar nesse prazo, a pretensão punitiva prescreve (arts. 285, § 6º, e 289-A). Mantida a penalidade, cabe recurso em 2ª instância, em 30 dias da publicação ou da notificação da decisão: ao CETRAN; no DF, ao CONTRANDIFE; e, se a penalidade é de órgão da União, a um colegiado especial.',
         pontosChave: [
-          'Efeito Suspensivo automático (Art. 285, caput, CTB — Lei 14.229/21): recursos à JARI e ao CETRAN interpostos dentro do prazo têm efeito suspensivo automático (não impede licenciamento nem pontua provisoriamente até o julgamento definitivo!).',
+          'Efeito suspensivo (art. 285 do CTB): o recurso no prazo suspende a penalidade. Enquanto a instância administrativa não termina, não pode haver restrição ao licenciamento ou à transferência (art. 284, § 3º). Recurso fora do prazo é arquivado.',
         ],
       },
     ],
@@ -685,7 +685,7 @@ export const TEORIA_APROFUNDAMENTO_COMPLEMENTAR: Record<string, ConteudoAprofund
     },
     jurisprudenciaVinculada: [
       'STJ Súmula 312: No processo administrativo para imposição de multa de trânsito, são necessárias as notificações da autuação e da aplicação da pena decorrente da infração.',
-      'CTB Art. 282, § 7º (Lei 14.229/21): Decadência expressa se ultrapassados 180 dias (sem defesa) ou 360 dias (com defesa prévia) para expedição da NP.',
+      'CTB, art. 282, § 7º: passar dos 180 dias (sem defesa) ou 360 dias (com defesa prévia) para expedir a NP gera decadência. CTB, art. 289-A: não julgar os recursos em 24 meses gera prescrição.',
     ],
     miniQuizFixacao: [
       {
@@ -783,7 +783,7 @@ export const TEORIA_APROFUNDAMENTO_COMPLEMENTAR: Record<string, ConteudoAprofund
       {
         titulo: '1. Lei Maria da Penha (Lei nº 11.340/2006) e as Súmulas Inegociáveis do STJ',
         conteudo:
-          'A Lei nº 11.340/2006 protege a mulher (inclusive mulher transgênero — STJ) contra violência doméstica, familiar ou em relação íntima de afeto (independentemente de coabitação — Súmula 600 STJ). O Art. 7º elenca 6 formas de violência: Física, Psicológica, Sexual, Patrimonial, Moral e Vicária (esta incluída pela Lei nº 15.384/2026: atingir filho, parente ou pessoa próxima para ferir a mulher). Decore o bloco protetivo das Súmulas do STJ: (a) Súmula 536: NÃO se aplicam suspensão condicional do processo nem transação penal (Lei 9.099/95); (b) Súmula 542: a ação penal na lesão corporal leve resultante de violência doméstica é PÚBLICA INCONDICIONADA; (c) Súmula 588: vedada substituição de pena privativa de liberdade por restritiva de direitos em crime com violência ou grave ameaça; (d) Súmula 589: é inaplicável o princípio da insignificância; (e) Art. 12-C: constatado risco atual ou iminente à vida/integridade física, o agressor será imediatamente afastado do lar pelo Juiz; pelo Delegado (quando município não for sede de comarca); ou pelo Policial (quando não for sede de comarca e não houver delegado disponível!), comunicando-se o juiz em até 24 horas.',
+          'A Lei nº 11.340/2006 protege a mulher (inclusive mulher transgênero — STJ) contra violência doméstica, familiar ou em relação íntima de afeto (independentemente de coabitação — Súmula 600 STJ). O Art. 7º elenca 6 formas de violência: Física, Psicológica, Sexual, Patrimonial, Moral e Vicária (esta incluída pela Lei nº 15.384/2026: atingir filho, parente ou pessoa próxima para ferir a mulher). Decore o bloco protetivo das Súmulas do STJ: (a) Súmula 536: NÃO se aplicam suspensão condicional do processo nem transação penal (Lei 9.099/95); (b) Súmula 542: a ação penal na lesão corporal leve resultante de violência doméstica é PÚBLICA INCONDICIONADA; (c) Súmula 588: vedada substituição de pena privativa de liberdade por restritiva de direitos em crime com violência ou grave ameaça; (d) Súmula 589: é inaplicável o princípio da insignificância; (e) Art. 12-C: havendo risco atual ou iminente à vida ou à integridade física, sexual, psicológica, moral ou patrimonial da mulher (redação de 2026), o agressor será imediatamente afastado do lar pelo Juiz; pelo Delegado (quando município não for sede de comarca); ou pelo Policial (quando não for sede de comarca e não houver delegado disponível!), comunicando-se o juiz em até 24 horas; (f) Art. 12-D, de 2026: havendo risco à vida ou à integridade física ou psicológica, o agressor é submetido de imediato a monitoração eletrônica, por ordem do juiz ou, se o município não for sede de comarca, do delegado, com comunicação ao juiz em 24 horas. O policial não pode determinar essa medida.',
         pontosChave: [
           'Descumprimento de Medida Protetiva de Urgência (Art. 24-A): crime próprio com pena de reclusão de 2 a 5 anos (atualizado pela Lei 14.994/2024!), admitindo prisão em flagrante e vedada fiança pela autoridade policial — só o juiz pode conceder fiança!',
           'Retratação da representação (nos crimes condicionados, como ameaça): só perante o JUIZ, em audiência especialmente designada antes do recebimento da denúncia!',

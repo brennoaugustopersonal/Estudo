@@ -9,7 +9,7 @@ export const TEORIA_APROFUNDAMENTO_MILITAR_GMI: Record<string, ConteudoAprofunda
       {
         titulo: '1. Crimes Militares em Espécie (Arts. 149 a 354 CPM): Deserção, Desrespeito, Insubordinação e Abandono',
         conteudo:
-          'Os crimes propriamente militares (só podem ser praticados por militar) estruturam a hierarquia e a disciplina: (1) MOTIM (Art. 149 CPM): reunirem-se militares ou assemelhados agindo contra ordem de superior, recusando obediência ou praticando violência (se ESTIVEREM ARMADOS = REVOLTA, Art. 149 § único!); (2) DESERÇÃO (Art. 187 CPM): ausentar-se o militar, sem licença, da unidade onde serve ou do lugar em que deve permanecer, por MAIS DE 8 DIAS (conta-se da 0h do dia seguinte à verificação da ausência — a consumação ocorre no 9º dia! A praça sem estabilidade só pode ser denunciada depois de reincluída no serviço ativo — Súmula 12 do STM); (3) ABANDONO DE POSTO (Art. 195 CPM): abandonar, sem ordem superior, o posto ou lugar de serviço que lhe tenha sido designado (crime instantâneo — basta sair temporariamente!).',
+          'Os crimes propriamente militares (só podem ser praticados por militar) estruturam a hierarquia e a disciplina: (1) MOTIM (Art. 149 CPM): reunirem-se militares agindo contra ordem de superior, recusando obediência ou praticando violência (se ESTIVEREM ARMADOS = REVOLTA, Art. 149 § único!); (2) DESERÇÃO (Art. 187 CPM): ausentar-se o militar, sem licença, da unidade onde serve ou do lugar em que deve permanecer, por MAIS DE 8 DIAS (conta-se da 0h do dia seguinte à verificação da ausência — a consumação ocorre no 9º dia! A praça sem estabilidade só pode ser denunciada depois de reincluída no serviço ativo — Súmula 12 do STM); (3) ABANDONO DE POSTO (Art. 195 CPM): abandonar, sem ordem superior, o posto ou lugar de serviço que lhe tenha sido designado (crime instantâneo — basta sair temporariamente!).',
         pontosChave: [
           'Recusa de Obediência (Art. 163) vs Desobediência (Art. 301): na Recusa de Obediência há desrespeito direto a ordem de superior sobre assunto ou matéria de serviço militar (crime propriamente militar!); na Desobediência (Art. 301) trata-se de ordem legal de autoridade militar em geral (crime impropriamente militar, praticável até por civil contra Forças Armadas!).',
           'Embriaguez em serviço (Art. 202 CPM) vs Dormir em serviço (Art. 203 CPM): Dormir em serviço é punido mesmo sem resultado danoso, desde que em serviço de quarto/vigia/sentinela!',
@@ -18,9 +18,9 @@ export const TEORIA_APROFUNDAMENTO_MILITAR_GMI: Record<string, ConteudoAprofunda
       {
         titulo: '2. Crimes Militares contra a Administração Militar e a Pessoa (Arts. 205–354 CPM)',
         conteudo:
-          'Com a Lei nº 13.491/2017, o Art. 9º, II do CPM ampliou os crimes militares impróprios para abranger TODOS os crimes previstos no Código Penal e na Legislação Penal Extravagante (como tortura, abuso de autoridade, tráfico, organização criminosa e Maria da Penha — atenção ao contexto militar!) quando praticados por militar da ativa nas hipóteses do Art. 9º! Peculato militar (Art. 303): admite modalidade culposa se concorrer culposamente para o crime de outrem (Art. 303 § 3º — se reparar antes da sentença irrevogável, extingue a punibilidade; se depois, reduz pela metade!).',
+          'Com a Lei nº 13.491/2017, o Art. 9º, II do CPM ampliou os crimes militares impróprios para abranger TODOS os crimes previstos no Código Penal e na Legislação Penal Extravagante (como tortura, abuso de autoridade, tráfico, organização criminosa e Maria da Penha — atenção ao contexto militar!) quando praticados por militar da ativa nas hipóteses do Art. 9º! Peculato militar (Art. 303): admite modalidade culposa se concorrer culposamente para o crime de outrem (art. 303, § 3º). A reparação do dano antes da sentença irrecorrível extingue a punibilidade; depois dela, reduz a pena à metade (§ 4º).',
         pontosChave: [
-          'Homicídio doloso praticado por militar estadual contra CIVIL em serviço: a competência constitucional é do TRIBUNAL DO JÚRI da Justiça Comum (Art. 125, § 4º CF/88)! Exceção: militar federal (Exército/Marinha/Aeronáutica) em missão de GLO/defesa nacional vai à Justiça Militar da União (Art. 9º, § 2º CPM — mas atenção à ADI 5901 pendente/critérios estritos!).',
+          'Homicídio doloso praticado por militar estadual contra CIVIL em serviço: a competência constitucional é do TRIBUNAL DO JÚRI da Justiça Comum (Art. 125, § 4º CF/88)! Exceção: militar federal (Exército/Marinha/Aeronáutica) em missão de GLO/defesa nacional vai à Justiça Militar da União (art. 9º, § 2º, do CPM). A regra é questionada no STF pela ADI 5901.',
           'Crimes dolosos contra a vida de MILITAR contra outro MILITAR DA ATIVA em situação do Art. 9º: competência da JUSTIÇA MILITAR (Conselho de Justiça, NÃO vai ao Tribunal do Júri!).',
         ],
       },
@@ -91,10 +91,10 @@ export const TEORIA_APROFUNDAMENTO_MILITAR_GMI: Record<string, ConteudoAprofunda
       {
         titulo: '2. Prisão em Flagrante Militar, Prisão Preventiva e Menagem (Arts. 243–269 CPPM)',
         conteudo:
-          'No CPPM, quem lavra o Auto de Prisão em Flagrante Delito (APFD) é a autoridade militar comandante/oficial de dia ou oficial encarregado — se o preso for oficial de posto superior, passa-se a condução a oficial mais antigo! Prazo da Nota de Culpa no CPPM: 24 horas (Art. 247 § 2º). Atenção à PRISÃO CAUTELAR DE OFICIAL: o oficial militar preso em flagrante ou preventivamente fica recolhido em quartel da corporação ou prisão especial adequada ao posto, sob comando de oficial de posto igual ou superior!',
+          'No CPPM, quem lavra o Auto de Prisão em Flagrante Delito (APFD) é a autoridade militar comandante/oficial de dia ou oficial encarregado — se o preso for oficial de posto superior, passa-se a condução a oficial mais antigo! Prazo da nota de culpa no CPPM: 24 horas após a prisão (art. 247). Atenção à PRISÃO CAUTELAR DE OFICIAL: o oficial militar preso em flagrante ou preventivamente fica recolhido em quartel da corporação ou prisão especial adequada ao posto, sob comando de oficial de posto igual ou superior!',
         pontosChave: [
           'Detenção de Indiciado pelo Encarregado do IPM (Art. 18 CPPM): O texto literal do Art. 18 previa detenção administrativa por até 30 dias (+20) pelo encarregado para averiguações — depois da CF/88 (art. 5º, LXI), prisão sem flagrante e sem ordem judicial só é admitida na transgressão militar e no crime PROPRIAMENTE militar. Fora disso, o encarregado precisa pedir a prisão ao juiz.',
-          'Deserção e Insubmissão na CPPM: são crimes em que NÃO cabe liberdade provisória? O STF superou vedações automáticas e exige fundamentação concreta dos requisitos cautelares.',
+          'Deserção e insubmissão: o STF não aceita a proibição automática de liberdade provisória. A prisão precisa de fundamentação concreta.',
         ],
       },
     ],
@@ -125,7 +125,7 @@ export const TEORIA_APROFUNDAMENTO_MILITAR_GMI: Record<string, ConteudoAprofunda
     ],
     pegadinhasComparadas: [
       {
-        certo: 'Na Justiça Militar, todas as infrações penais militares são processadas mediante ação penal pública incondicionada (salvo a subsidiária constitucional).',
+        certo: 'A ação penal militar é pública e, em regra, incondicionada. A exceção são os crimes dos arts. 136 a 141 do CPM, que dependem de requisição (art. 122 do CPM e art. 31 do CPPM).',
         pegadinha: 'Afirmar que o crime militar de lesão corporal leve ou calúnia exige queixa-crime privada ou representação no CPPM.',
       },
       {
@@ -162,16 +162,16 @@ export const TEORIA_APROFUNDAMENTO_MILITAR_GMI: Record<string, ConteudoAprofunda
       {
         titulo: '1. Violência contra Superior e Inferior (Arts. 157 a 176 CPM) & Rigor Excessivo',
         conteudo:
-          'Violência contra SUPERIOR (Art. 157 CPM): praticar violência contra superior (detenção de 3 meses a 2 anos; se superior for Comandante da unidade ou Oficial General = reclusão de 3 a 9 anos; se resultar lesão grave ou morte = agrava/soma penas!). Violência contra INFERIOR (Art. 175 CPM): praticar violência contra inferior (detenção de 3 meses a 1 ano). Rigor Excessivo (Art. 174 CPM): exceder a faculdade de punir o subordinado, fazendo-o com rigor NÃO permitido, ou ofendendo-o por palavra, ato ou escrito!',
+          'Violência contra SUPERIOR (Art. 157 CPM): praticar violência contra superior (detenção de 3 meses a 2 anos; se o superior for comandante da unidade do agente ou oficial-general, reclusão de 3 a 9 anos; se resultar lesão, soma-se a pena do crime contra a pessoa; se resultar morte, reclusão de 12 a 30 anos). Violência contra INFERIOR (art. 175): detenção de 3 meses a 2 anos, na redação da Lei nº 14.688/2023. Rigor excessivo (art. 174): exceder a faculdade de punir o subordinado, com rigor não permitido, ou ofendê-lo por palavra, ato ou escrito (detenção de 1 a 2 anos).',
         pontosChave: [
           'Oposição a ordem de sentinela (Art. 164 CPM) e Violência contra militar de serviço (Art. 158): protegem o militar que está em serviço de guarda/vigilância/policiamento mesmo contra superior hierárquico se a ordem da sentinela decorrer de consignação legal!',
-          'Desrespeito a superior (Art. 160): exige que o desrespeito aconteça DIANTE DE OUTRO MILITAR (elemento normativo obrigatório!). Se for a sós sem testemunha militar, é transgressão disciplinar ou desacato/injúria!',
+          'Desrespeito a superior (Art. 160): exige que o desrespeito aconteça DIANTE DE OUTRO MILITAR . Sem outro militar presente, o art. 160 não se aplica. O fato pode ser transgressão disciplinar, injúria ou desacato a superior (art. 298), conforme o caso.',
         ],
       },
       {
         titulo: '2. Deserção Especial (Art. 190), Insubmissão (Art. 183) e Concussão/Corrupção Militar',
         conteudo:
-          'Deserção Especial (Art. 190 CPM): deixar o militar de apresentar-se no momento da partida do navio ou aeronave de que é tripulante, ou do deslocamento da unidade em que serve (consuma-se INSTANTANEAMENTE sem os 8 dias de graça!). Insubmissão (Art. 183 CPM): deixar de apresentar-se o convocado à incorporação dentro do prazo marcado ou ausentar-se antes do ato oficial de incorporação — crime próprio de CIVIL/CONVOCADO (único crime propriamente militar que, em rigor técnico, tem por sujeito ativo o convocado ainda não incorporado — atenção à controvérsia doutrinária: para o CPM/STM, Insubmissão é crime militar praticado por convocado; antes da incorporação não é militar da ativa!).',
+          'Deserção Especial (Art. 190 CPM): deixar o militar de apresentar-se no momento da partida do navio ou aeronave de que é tripulante, ou do deslocamento da unidade em que serve (consuma-se INSTANTANEAMENTE sem os 8 dias de graça!). Insubmissão (Art. 183 CPM): deixar de apresentar-se o convocado à incorporação dentro do prazo marcado ou ausentar-se antes do ato oficial de incorporação — crime que só o CONVOCADO pratica, antes de se tornar militar da ativa. A doutrina diverge se ele é propriamente militar, justamente porque o autor ainda é civil.',
         pontosChave: [
           'Atenção à distinção INSUBMISSÃO (Art. 183 — convocado civil que não comparece para incorporação inicial) vs INSUBORDINAÇÃO (Arts. 163–166 — crimes contra a autoridade como recusa de obediência, oposição a sentinela, reunião ilícita)!',
           'Atenuante especial da Deserção (Art. 189): se o desertor se apresentar voluntariamente dentro de 8 dias após a consumação do crime, a pena é diminuída pela METADE; se entre o 9º e o 60º dia, diminui de 1/3!',
@@ -200,7 +200,7 @@ export const TEORIA_APROFUNDAMENTO_MILITAR_GMI: Record<string, ConteudoAprofunda
       },
     ],
     dicasProva: [
-      'Na deserção comum (Art. 187), a consumação se dá ao término dos 8 dias (no 9º dia), e o prazo prescricional só começa a correr quando cessada a permanência ou aos 45 anos (praça) / 60 anos (oficial) — Art. 132 CPM!',
+      'Na deserção comum (art. 187), a consumação ocorre passados os 8 dias. Mesmo vencido o prazo da prescrição, a punibilidade do desertor só se extingue aos 45 anos de idade ou, se oficial, aos 60 (art. 132 do CPM).',
       'Concussão, corrupção passiva e prevaricação militares estão nos Arts. 305, 308 e 319 do CPM com estrutura similar ao Código Penal.',
     ],
     pegadinhasComparadas: [
@@ -228,7 +228,7 @@ export const TEORIA_APROFUNDAMENTO_MILITAR_GMI: Record<string, ConteudoAprofunda
         pergunta: 'Qual a diferença básica entre Insubmissão e Deserção no CPM?',
         opcoes: [
           'Na insubmissão o convocado deixa de se apresentar à incorporação; na deserção o já militar ausenta-se sem licença por mais de 8 dias.',
-          'Na insubmissão a pena é perpétua; na deserção é apenas multa.',
+          'A insubmissão é crime do militar da ativa; a deserção é crime do convocado.',
           'Ambas são praticadas exclusivamente por oficiais superiores.',
         ],
         corretaIndex: 0,
@@ -242,10 +242,10 @@ export const TEORIA_APROFUNDAMENTO_MILITAR_GMI: Record<string, ConteudoAprofunda
       {
         titulo: '1. Menagem (Arts. 263 a 269 CPPM) — Instituto Cautelar Típico da Justiça Militar',
         conteudo:
-          'A MENAGEM é medida cautelar alternativa à prisão provisória privativa de liberdade, concedida pelo JUIZ (Conselho de Justiça) em crimes cuja pena máxima privativa de liberdade NÃO exceda 4 ANOS! Consiste em permanecer o indiciado/acusado livre dentro de determinado local — podendo ser cumprida NO QUARTEL/ACAMPAMENTO (para militares) OU NA PRÓPRIA RESIDÊNCIA (para civis, militares da reserva ou casos especiais em que o juiz autorize!).',
+          'A MENAGEM é medida cautelar alternativa à prisão provisória privativa de liberdade, concedida pelo juiz, depois de ouvir o Ministério Público (art. 264, § 1º), em crimes cuja pena máxima privativa de liberdade NÃO exceda 4 ANOS! Consiste em permanecer o indiciado/acusado livre dentro de determinado local — podendo ser cumprida NO QUARTEL/ACAMPAMENTO (para militares) OU NA PRÓPRIA RESIDÊNCIA (para civis, militares da reserva ou casos especiais em que o juiz autorize!).',
         pontosChave: [
           'DETRAÇÃO PENAL NA MENAGEM (Art. 268 CPPM — CAI MUITO!): A menagem cumprida em RESIDÊNCIA ou CIDADE NÃO É COMPUTADA na detração (não abate da pena final!); JÁ a menagem cumprida em RECINTO MILITAR / QUARTEL ou NAVIO É COMPUTADA PARA DETRAÇÃO na execução da pena!',
-          'Cessação/Revogação da Menagem: se o beneficiado retirar-se do lugar para o qual foi concedida a menagem ou não comparecer a ato judicial sem justa causa, a menagem é CASSADA (Art. 266) e não poderá mais ser concedida no mesmo processo!',
+          'Cessação/Revogação da Menagem: se o beneficiado retirar-se do lugar para o qual foi concedida a menagem ou não comparecer a ato judicial sem justa causa, a menagem é cassada (art. 265) e a situação é comunicada ao juiz.',
         ],
       },
       {
@@ -253,7 +253,7 @@ export const TEORIA_APROFUNDAMENTO_MILITAR_GMI: Record<string, ConteudoAprofunda
         conteudo:
           'Na Justiça Militar Estadual (Art. 125 § 5º CF/88 — EC 45/2004): (1) Compete ao JUIZ DE DIREITO DO JUÍZO MILITAR julgar SINGULARMENTE (monocraticamente!) os crimes militares cometidos contra CIVIS e as ações judiciais contra atos disciplinares militares! (2) Compete ao CONSELHO DE JUSTIÇA (presidido pelo Juiz de Direito + 4 oficiais militares!) julgar os demais crimes militares (praticados contra outros militares ou contra instituições/patrimônio militar!).',
         pontosChave: [
-          'Conselho ESPECIAL de Justiça (Art. 16 LOJM/CPPM): constituído especificamente para julgar OFICIAIS (exceto oficiais-generais, julgados diretamente pelo STM na União e pelo TJ na Justiça Estadual de 1º/2º grau — atenção às regras de foro!). Dissolve-se ao fim de cada processo.',
+          'Conselho ESPECIAL de Justiça (Art. 16 LOJM/CPPM): constituído para julgar OFICIAIS e dissolvido ao fim de cada processo. Na Justiça Militar da União, os oficiais-generais são julgados pelo STM. Nos Estados não há oficial-general: o coronel também vai ao Conselho Especial.',
           'Conselho PERMANENTE de Justiça: constituído trimestralmente para julgar PRAÇAS (soldados, cabos, sargentos e subtenentes)!',
         ],
       },
@@ -286,7 +286,7 @@ export const TEORIA_APROFUNDAMENTO_MILITAR_GMI: Record<string, ConteudoAprofunda
     ],
     dicasProva: [
       'Nos Estados com efetivo da PM e CBM SUPERIOR a 20.000 integrantes, a CF faculta a criação de Tribunal de Justiça Militar (TJM) — apenas SP, MG e RS possuem TJM! Nos demais Estados (como o Maranhão), a 2ª instância militar é o próprio Tribunal de Justiça (TJMA)!',
-      'Não cabe menagem ao reincidente (salvo raras exceções) nem a crimes cuja pena máxima privativa de liberdade exceda 4 anos.',
+      'Não se concede menagem ao reincidente (art. 269 do CPPM) nem em crimes cuja pena máxima privativa de liberdade exceda 4 anos.',
     ],
     pegadinhasComparadas: [
       {
@@ -330,7 +330,7 @@ export const TEORIA_APROFUNDAMENTO_MILITAR_GMI: Record<string, ConteudoAprofunda
           'A Polícia Militar do Maranhão (PMMA) — regida pela Lei Estadual nº 6.513/1995 (Estatuto da PMMA) e subordinada ao Governador do Estado via SSP/MA — é força auxiliar e reserva do Exército Brasileiro, organizada com base na HIERARQUIA (ordenação da autoridade em níveis diferentes dentro da estrutura, por postos e graduações) e na DISCIPLINA (rigorosa observância e acatamento integral às leis, regulamentos e ordens)! Círculos Hierárquicos: (1) Oficiais Superiores (Coronel, Tenente-Coronel, Major); (2) Oficiais Intermediários (Capitão); (3) Oficiais Subalternos (1º Tenente, 2º Tenente); (4) Praças Especiais (Aspirante a Oficial e Aluno Oficial/Cadete); (5) Praças (Subtenente, 1º/2º/3º Sargentos, Cabos e Soldados).',
         pontosChave: [
           'POSTO = grau hierárquico do OFICIAL (conferido por ato do Governador do Estado — Carta Patente!); GRADUAÇÃO = grau hierárquico da PRAÇA (conferida pelo Comandante-Geral da PMMA)!',
-          'Estabilidade da Praça (Art. 48/50 Lei 6.513/95 c/c CF Art. 42 e Art. 142): praças adquirem estabilidade após 10 ANOS de tempo de efetivo serviço na corporação (atenção às leis estaduais/ECs locais e estatuto literal de 10 anos da praça vs vitaliciedade relativa do oficial por Tribunal competente Art. 142 § 3º VI!).',
+          'Estabilidade da praça: 5 anos de efetivo exercício no estatuto da PMMA (art. 62, III, a). A Lei nº 14.751/2023, nacional, fala em 3 anos. Veja qual lei o enunciado cita.',
           'Regra Constitucional das Forças Armadas/PM (Art. 142, § 3º, IV CF): Ao militar são PROIBIDAS a SINDICALIZAÇÃO e a GREVE! E enquanto em serviço ativo, NÃO pode estar filiado a partidos políticos (Art. 142, § 3º, V)!',
         ],
       },
@@ -339,8 +339,8 @@ export const TEORIA_APROFUNDAMENTO_MILITAR_GMI: Record<string, ConteudoAprofunda
         conteudo:
           'No regime disciplinar militar estadual: (1) O OFICIAL da PMMA só perde o posto e a patente se for julgado indigno do oficialato ou com ele incompatível por decisão do TRIBUNAL competente (TJMA, em caráter permanente!) mediante Conselho de Justificação — inclusive se condenado na Justiça comum ou militar a pena privativa de liberdade SUPERIOR A 2 ANOS (Art. 142, § 3º, VI e VII CF)! (2) A PRAÇA com estabilidade assegurada submete-se a Conselho de Disciplina (CD) antes da exclusão/licenciamento a bem da disciplina, garantida ampla defesa e contraditório (Súmula 673 STF: a perda da graduação das praças pode decorrer do processo judicial militar OU de processo administrativo regular — CD!).',
         pontosChave: [
-          'Princípio da Hierarquia x Devoção ao Serviço: A responsabilidade criminal, civil e administrativa militar são independentes entre si, mas sentença penal militar condenatória a > 2 anos deflagra procedimento específico de perda de posto/patente para oficiais no Tribunal.',
-          'Comportamento das Praças no RDPM: Excepcional, Ótimo, Bom, Insuficiente e Mau (ingressa no Bom comportamento ao ser incluído após formação).',
+          'Crime e transgressão: As responsabilidades penal, civil e disciplinar são independentes. Mas, se o mesmo fato for crime militar e transgressão, aplica-se somente a pena do crime (art. 55, § 2º, do estatuto).',
+          'O oficial submetido a Conselho de Justificação é afastado das funções automaticamente; a praça e o Aspirante submetidos a Conselho de Disciplina também são afastados das atividades (arts. 60, § 1º, e 61, § 1º).',
         ],
       },
     ],
@@ -367,7 +367,7 @@ export const TEORIA_APROFUNDAMENTO_MILITAR_GMI: Record<string, ConteudoAprofunda
     ],
     dicasProva: [
       'Alistamento e Candidatura Política do Militar (Art. 14 § 8º CF): Militar alistável é elegível; se tiver MENOS de 10 anos de serviço, afasta-se definitivamente da atividade ao registrar candidatura; se tiver MAIS de 10 anos, será agregado e, se eleito, passa automaticamente à inatividade no ato da diplomação!',
-      'Uso do uniforme na inatividade (reserva/reforma): é vedado comparecer fardado a manifestações de caráter político-partidário!',
+      'Uniforme: é proibido em reunião ou propaganda político-partidária. Na inatividade, só em solenidade militar e, com autorização, em cerimônia cívica, data nacional ou ato social solene (art. 103, § 1º).',
     ],
     pegadinhasComparadas: [
       {
@@ -375,7 +375,7 @@ export const TEORIA_APROFUNDAMENTO_MILITAR_GMI: Record<string, ConteudoAprofunda
         pegadinha: 'Afirmar que o juiz de 1ª instância pode decretar diretamente a perda imediata da patente do Capitão ou Coronel na própria sentença condenatória.',
       },
       {
-        certo: 'Os Aspirantes a Oficial e Alunos-Oficiais integram o círculo de Praças Especiais, e não o quadro de Oficiais Subalternos.',
+        certo: 'Os Aspirantes a Oficial e Alunos-Oficiais integram o círculo de Praças Especiais, e não o de Oficiais Subalternos.',
         pegadinha: 'Classificar o Aspirante a Oficial como Oficial Subalterno (Oficiais Subalternos são apenas 1º e 2º Tenentes!).',
       },
     ],
@@ -385,7 +385,7 @@ export const TEORIA_APROFUNDAMENTO_MILITAR_GMI: Record<string, ConteudoAprofunda
         opcoes: [
           'Posto e Graduação.',
           'Graduação e Posto.',
-          'Classe Especial e Patente.',
+          'Patente e Posto.',
         ],
         corretaIndex: 0,
         explicacao: 'Oficiais ocupam POSTOS (conferidos pelo Governador); Praças possuem GRADUAÇÕES (conferidas pelo Comandante-Geral).',

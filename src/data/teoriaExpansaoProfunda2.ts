@@ -248,7 +248,7 @@ export const TEORIA_EXPANSAO_PROFUNDA_2: Record<string, TopicoTeoriaItem[]> = {
       titulo: 'Disciplina Prisional, Faltas Graves (Art. 50), Sanções & RDD (Art. 52 LEP)',
       subtitulo: 'Competência do Diretor vs Juiz, Limites de Isolamento (30 Dias), RDD de 2 Anos e Súmulas do STJ',
       artigosOuFundamentos: [
-        'Art. 50 LEP (Faltas Graves — rol taxativo em lei federal): Incitar/participar de movimento de subversão, fugir, possuir instrumento capaz de ofender integridade, provocar acidente de trabalho, descumprir condições do regime aberto, inobservar deveres do Art. 39 II/V, possuir celular/rádio (inc. VII), recusar coleta de DNA (inc. VIII — Pacote Anticrime!)',
+        'Art. 50 LEP (Faltas Graves — rol taxativo em lei federal): Incitar/participar de movimento de subversão, fugir, possuir instrumento capaz de ofender integridade, provocar acidente de trabalho, descumprir condições do regime aberto, inobservar deveres do Art. 39 II/V, possuir celular/rádio (inc. VII), recusar a identificação do perfil genético (inc. VIII) e aproximar-se da casa ou do trabalho da vítima de violência doméstica, havendo medida protetiva (inc. IX, incluído pela Lei nº 15.410/2026)',
         'Sanções Disciplinares (Art. 53–58): Advertência, repreensão, suspensão/restrição de direitos (até 30d), isolamento na própria cela (até 30d) — aplicadas pelo DIRETOR do presídio; RDD = EXCLUSIVO do JUIZ da execução!',
         'RDD Pós-Pacote Anticrime (Art. 52): Duração até 2 ANOS (sem prejuízo de repetição por nova falta/liderança de ORCRIM), cela individual, visitas quinzenais (2 pessoas, 2h, por parlatório/vidro, sem contato físico), banho de sol de 2h em grupos de até 4 presos, fiscalização de correspondência',
         'Súmulas STJ: Súm. 533 (PAD obrigatório com defesa técnica para reconhecer falta grave), Súm. 534 (falta grave interrompe prazo de progressão, mas NÃO interrompe livramento condicional — Súm. 441 — nem comutação/indulto — Súm. 535)',
@@ -284,14 +284,14 @@ export const TEORIA_EXPANSAO_PROFUNDA_2: Record<string, TopicoTeoriaItem[]> = {
       subtitulo: 'Motim x Revolta (Armados), Insubordinação, Deserção (8 Dias), Abandono de Posto e Embriaguez em Serviço',
       artigosOuFundamentos: [
         'Motim (Art. 149 CPM — reunião de militares desarmados agindo contra ordem/superior) x Revolta (Art. 149 parágrafo único — os agentes estavam ARMADOS!)',
-        'Insubmissão (Art. 183 — civil convocado que deixa de apresentar-se à incorporação; crime propriamente militar praticado por civil!) x Deserção (Art. 187 — militar que se ausenta sem licença por MAIS DE 8 DIAS)',
+        'Insubmissão (Art. 183 — civil convocado que deixa de apresentar-se à incorporação; crime que só o convocado pratica, antes de ser incorporado) x Deserção (Art. 187 — militar que se ausenta sem licença por MAIS DE 8 DIAS)',
         'Abandono de Posto (Art. 195 CPM): Crime propriamente militar, formal/de perigo abstrato — consuma-se no instante em que o militar deixa o posto sem ordem superior',
         'Dormir em Serviço (Art. 203 CPM) e Embriaguez em Serviço (Art. 202 CPM): Crimes propriamente militares contra o serviço',
       ],
       resumoDoutrinario:
-        'No Código Penal Militar, a diferença entre Motim e Revolta é objetiva: havendo uso ou porte de armas pelos amotinados, qualifica-se como REVOLTA. Na Deserção (Art. 187), os 8 dias de graça contam-se a partir da zero hora do dia seguinte à verificação da ausência (Súmula STM), consumando-se no 9º dia; é crime permanente e propriamente militar (só militar da ativa comete). Já o desacato a superior (Art. 298) e o desrespeito a superior (Art. 160) exigem a presença de outro militar (no Art. 160) ou ofensa à dignidade/decoro funcional.',
+        'No Código Penal Militar, a diferença entre Motim e Revolta é objetiva: havendo uso ou porte de armas pelos amotinados, qualifica-se como REVOLTA. Na Deserção (Art. 187), os 8 dias de graça contam-se a partir da zero hora do dia seguinte à verificação da ausência (art. 451, § 1º, do CPPM), consumando-se no 9º dia; é crime permanente e propriamente militar (só militar da ativa comete). Já o desacato a superior (Art. 298) e o desrespeito a superior (Art. 160) exigem a presença de outro militar (no Art. 160) ou ofensa à dignidade/decoro funcional.',
       armadilhaBanca:
-        'Dizer que a deserção consuma-se no 8º dia de ausência (ERRADO: o Art. 187 exige MAIS de 8 dias → consuma-se no 9º dia!) ou afirmar que civil não pode praticar crime propriamente militar (pode na Insubmissão — Art. 183!).',
+        'Dizer que a deserção consuma-se no 8º dia de ausência (ERRADO: o Art. 187 exige MAIS de 8 dias → consuma-se no 9º dia!) ou confundir deserção (quem já é militar) com insubmissão (o convocado que não se apresenta, art. 183).',
       questoesRelacionadasIds: [],
     },
     {
@@ -301,7 +301,7 @@ export const TEORIA_EXPANSAO_PROFUNDA_2: Record<string, TopicoTeoriaItem[]> = {
       artigosOuFundamentos: [
         'Art. 20 CPPM (Prazos do IPM): 20 DIAS se o indiciado estiver PRESO (improrrogáveis!) | 40 DIAS se estiver SOLTO, prorrogáveis por mais 20 dias pela autoridade militar superior',
         'Art. 7º/15 CPPM: O Encarregado do IPM deve ser OFICIAL de posto SUPERIOR (ou mais antigo no mesmo posto) ao do indiciado; se surgir indiciado mais antigo durante o IPM, o encarregado delega/remete para substituição',
-        'Art. 243–253 CPPM (Prisão em Flagrante): Qualquer pessoa PODE e militares DEVEM prender quem esteja em flagrante de crime militar; relaxamento/conversão segue garantias constitucionais',
+        'Art. 243–253 CPPM (Prisão em Flagrante): Qualquer pessoa PODE e militares DEVEM prender quem esteja em flagrante de crime militar; a prisão é comunicada ao juiz, com audiência de custódia',
         'Menagem (Art. 263 CPPM): Medida cautelar restritiva (cumprida em casa, quartel ou cidade) para crimes cuja pena máxima não exceda 4 anos; tempo cumprido em quartel/prisão é computado na pena (detração), mas em residência não se computa (Art. 268)',
       ],
       resumoDoutrinario:
@@ -316,12 +316,12 @@ export const TEORIA_EXPANSAO_PROFUNDA_2: Record<string, TopicoTeoriaItem[]> = {
       subtitulo: 'Círculos Hierárquicos (Oficiais x Praças), Agregação, Reserva/Reforma e Sanções Disciplinares',
       artigosOuFundamentos: [
         'Lei Estadual nº 6.513/1995 (Estatuto PMMA): Polícia Militar é força auxiliar e reserva do Exército, baseada na HIERARQUIA e DISCIPLINA, subordinada ao Governador do Estado',
-        'Posto (grau hierárquico do OFICIAL, conferido por ato do Governador + Carta Patente) x Graduação (grau hierárquico da PRAÇA, conferido pelo Comandante-Geral)',
+        'Posto é o grau hierárquico do OFICIAL, conferido por decreto do Governador e confirmado em Carta Patente; graduação é o grau da PRAÇA, conferido por ato do Comandante-Geral (art. 19)',
         'Agregação: Situação transitória na qual o PM da ativa deixa de ocupar vaga na escala hierárquica (ex.: licença médica >1 ano, exercício de cargo civil temporário não eletivo, aguardando transferência para reserva)',
-        'Reforma (inatividade definitiva — nunca retorna à ativa) x Reserva Remunerada (inatividade com possibilidade de convocação/designação para serviço ativo em casos legais)',
+        'Reforma é a dispensa definitiva do serviço ativo; na reserva remunerada, o militar ainda pode ser convocado (arts. 2º, 122 e 125)',
       ],
       resumoDoutrinario:
-        'No Estatuto dos Policiais Militares do Maranhão (Lei 6.513/95), domine a distinção exata entre Posto (Oficial — Coronel, Tenente-Coronel, Major, Capitão, 1º Tenente, 2º Tenente) e Graduação (Praça — Subtenente, 1º, 2º e 3º Sargento, Cabo, Soldado). Aspirante-a-Oficial e Cadete (Aluno-Oficial) são Praças Especiais! A precedência entre militares de mesmo grau hierárquico define-se pela antiguidade no posto/graduação. Na ADI 6.595, o STF declarou a Lei nº 13.967/2019 inconstitucional por vícios formais e materiais.',
+        'No Estatuto dos Policiais Militares do Maranhão (Lei 6.513/95), domine a distinção exata entre Posto (Oficial — Coronel, Tenente-Coronel, Major, Capitão, 1º Tenente, 2º Tenente) e Graduação (Praça — Subtenente, 1º, 2º e 3º Sargento, Cabo, Soldado). Aspirante-a-Oficial e Cadete (Aluno-Oficial) são Praças Especiais! A precedência entre militares de mesmo grau define-se pela antiguidade, salvo precedência funcional prevista em lei (art. 20, II). Na ADI 6.595, o STF declarou a Lei nº 13.967/2019 inconstitucional por vícios formais e materiais.',
       armadilhaBanca:
         'Afirmar que "Sargento possui posto" (ERRADO: Praça possui GRADUAÇÃO; Oficial possui POSTO!) ou que Aspirante-a-Oficial já é Oficial (é Praça Especial!).',
       questoesRelacionadasIds: [],

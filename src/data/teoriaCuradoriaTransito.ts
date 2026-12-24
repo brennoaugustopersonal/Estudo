@@ -121,8 +121,8 @@ export const CURADORIA_TRANSITO: Record<string, CuradoriaTopicoTeoria> = {
         ['Notificação da autuação (NA)', 'Informa a infração e abre prazo para defesa prévia e indicação do condutor', 'Expedida em até 30 dias da infração'],
         ['Defesa prévia e FICI', 'Proprietário contesta a autuação ou indica o real infrator', 'Prazo não inferior a 30 dias'],
         ['Notificação da penalidade (NP)', 'Aplica a multa após análise da defesa', '180 ou 360 dias, conforme haja defesa prévia'],
-        ['Recurso à JARI', '1ª instância administrativa', 'A JARI julga em até 30 dias'],
-        ['Recurso ao CETRAN, CONTRANDIFE ou colegiado', '2ª instância administrativa', 'Encerra a instância administrativa'],
+        ['Recurso à JARI', '1ª instância administrativa', 'Interposto em pelo menos 30 dias; julgado em até 24 meses'],
+        ['Recurso ao CETRAN, CONTRANDIFE ou colegiado', '2ª instância administrativa', 'Interposto em 30 dias; julgado em até 24 meses; encerra a instância administrativa'],
       ],
     },
     mnemonicos: [

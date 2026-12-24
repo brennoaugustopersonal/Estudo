@@ -608,7 +608,7 @@ export const TEORIA_MESTRE_CARREIRAS: Record<string, ComplementoMestreTopico> = 
       {
         titulo: '5. Remição da Pena (Trabalho, Estudo e Leitura — Res. CNJ 391/2021)',
         conteudo:
-          'A remição abate dias de pena pelo trabalho (1 dia de pena a cada 3 dias trabalhados — regimes fechado e semiaberto) ou pelo estudo (1 dia de pena a cada 12 horas de frequência escolar divididas em, no mínimo, 3 dias — permitido nos regimes fechado, semiaberto e aberto, inclusive EAD e livramento condicional). As duas modalidades podem ser CUMULADAS se compatíveis as horas diárias! A conclusão de cada nível (fundamental, médio ou superior) confere acréscimo de 1/3 no tempo remido por estudo. Em caso de falta grave, o juiz PODE revogar até 1/3 do tempo remido (art. 127 LEP — NÃO é perda total!). A Súmula 562 do STJ garante remição pelo trabalho mesmo que a jornada seja inferior a 6 horas? Não — a regra legal é de 6 a 8 horas/dia (exceção para acidente ou impossibilidade laboral alheia ao preso).',
+          'A remição abate dias de pena pelo trabalho (1 dia de pena a cada 3 dias trabalhados — regimes fechado e semiaberto) ou pelo estudo (1 dia de pena a cada 12 horas de frequência escolar divididas em, no mínimo, 3 dias — permitido nos regimes fechado, semiaberto e aberto, inclusive EAD e livramento condicional). As duas modalidades podem ser CUMULADAS se compatíveis as horas diárias! A conclusão de cada nível (fundamental, médio ou superior) confere acréscimo de 1/3 no tempo remido por estudo. Em caso de falta grave, o juiz PODE revogar até 1/3 do tempo remido (art. 127 LEP — NÃO é perda total!). A jornada normal de trabalho é de 6 a 8 horas por dia (art. 33 da LEP). A Súmula 562 do STJ trata de outro ponto: o trabalho fora do presídio também dá direito à remição.',
         pontosChave: [
           'Trabalho: 3 dias → 1 dia remido (fechado e semiaberto). Estudo: 12h em ≥3 dias → 1 dia remido (todos os regimes).',
           'Falta grave: perda de ATÉ 1/3 dos dias remidos (nunca 100% — art. 127 LEP).',
@@ -672,7 +672,7 @@ export const TEORIA_MESTRE_CARREIRAS: Record<string, ComplementoMestreTopico> = 
       {
         titulo: '4. Trabalho do Preso (Arts. 28–37 LEP): Natureza, Remuneração e CLT',
         conteudo:
-          'O trabalho do condenado é dever social e condição de dignidade humana, com finalidade educativa e produtiva. NÃO está sujeito ao regime da Consolidação das Leis do Trabalho (CLT — art. 28, §2º): não há 13º salário, FGTS nem férias celetistas. Sua remuneração (pecúlio) não pode ser inferior a 3/4 (três quartos) do salário mínimo, destinada à indenização dos danos do crime, assistência à família, pequenas despesas pessoais, ressarcimento ao Estado e depósito em caderneta de poupança (pecúlio) entregue ao término da pena. Para o preso provisório, o trabalho NÃO é obrigatório e só pode ser executado no interior do estabelecimento (art. 31, parágrafo único). Para o condenado, o trabalho é obrigatório na medida de suas aptidões e capacidade.',
+          'O trabalho do condenado é dever social e condição de dignidade humana, com finalidade educativa e produtiva. NÃO está sujeito ao regime da Consolidação das Leis do Trabalho (CLT — art. 28, §2º): não há 13º salário, FGTS nem férias celetistas. Sua remuneração não pode ser inferior a 3/4 (três quartos) do salário mínimo, destinada à indenização dos danos do crime, assistência à família, pequenas despesas pessoais, ressarcimento ao Estado e depósito em caderneta de poupança (pecúlio) entregue ao término da pena. Para o preso provisório, o trabalho NÃO é obrigatório e só pode ser executado no interior do estabelecimento (art. 31, parágrafo único). Para o condenado, o trabalho é obrigatório na medida de suas aptidões e capacidade.',
         pontosChave: [
           'Remuneração mínima do preso trabalhador: 3/4 do salário mínimo (NÃO é 1 salário inteiro!).',
           'Preso provisório: trabalho facultativo e somente interno.',
@@ -740,9 +740,9 @@ export const TEORIA_MESTRE_CARREIRAS: Record<string, ComplementoMestreTopico> = 
   'lep-orgaos-execucao-incidentes': {
     secoesExtras: [
       {
-        titulo: '4. Os Nove Órgãos da Execução Penal (Art. 61 LEP) e Juízo Competente',
+        titulo: '4. Os oito órgãos da execução penal (art. 61 da LEP) e o juízo competente',
         conteudo:
-          'São órgãos da execução penal (art. 61): (1) Conselho Nacional de Política Criminal e Penitenciária (CNPCP); (2) Juízo da Execução; (3) Ministério Público; (4) Conselho Penitenciário; (5) Departamentos Penitenciários (SENAPPEN/estadual); (6) Patronato; (7) Conselho da Comunidade; (8) Defensoria Pública (incluída pela Lei 12.313/2010); e (9) Polícias Penais (incluídas pela Lei 14.843/2024? Atenção: conferir literalidade do art. 61 — os 8 clássicos são CNPCP, Juízo, MP, Conselho Penitenciário, Departamentos, Patronato, Conselho da Comunidade e Defensoria Pública). A competência do juiz da execução aplica-se tanto ao preso definitivo quanto ao preso provisório no que couber (Súmula 716 STF: admite-se progressão antes do trânsito em julgado da sentença condenatória!).',
+          'São órgãos da execução penal (art. 61): (1) Conselho Nacional de Política Criminal e Penitenciária (CNPCP); (2) Juízo da Execução; (3) Ministério Público; (4) Conselho Penitenciário; (5) Departamentos Penitenciários (SENAPPEN/estadual); (6) Patronato; (7) Conselho da Comunidade; e (8) Defensoria Pública (incluída pela Lei nº 12.313/2010). A Polícia Penal não está nessa lista: ela é órgão de segurança pública (art. 144, VI, da CF). A competência do juiz da execução aplica-se tanto ao preso definitivo quanto ao preso provisório no que couber (Súmula 716 STF: admite-se progressão antes do trânsito em julgado da sentença condenatória!).',
         pontosChave: [
           'Súmula 716 STF: admite-se progressão de regime na execução provisória (mesmo com recurso da defesa).',
           'Súmula 717 STF: não impede progressão o fato de o réu se encontrar em prisão especial.',
@@ -778,7 +778,7 @@ export const TEORIA_MESTRE_CARREIRAS: Record<string, ComplementoMestreTopico> = 
       {
         titulo: '4. Hierarquia, Disciplina, Círculos e Precedência na PMMA (Lei 6.513/1995)',
         conteudo:
-          'O Estatuto dos Policiais Militares do Estado do Maranhão (Lei Estadual nº 6.513/1995 — exclusiva da PMMA!) estrutura a corporação sobre dois pilares constitucionais (art. 42 c/c art. 142, CF/88): hierarquia (ordenação da autoridade em níveis diferentes dentro da estrutura militar — postos para oficiais, graduações para praças) e disciplina (rigorosa observância e acatamento integral das leis, regulamentos e ordens legais). Os círculos hierárquicos reúnem oficiais superiores (Cel, Ten-Cel, Maj), intermediários (Cap), subalternos (1º Ten, 2º Ten), praças especiais (Aspirante-a-Oficial e Aluno-Oficial/Cadete) e demais praças (Subtenente, 1º/2º/3º Sgt, Cabo e Soldado). Situações funcionais dividem-se em ativa e inatividade (reserva remunerada e reforma).',
+          'O Estatuto dos Policiais Militares do Estado do Maranhão (Lei Estadual nº 6.513/1995, que o art. 167 aplica também ao Corpo de Bombeiros Militar) estrutura a corporação sobre dois pilares constitucionais (art. 42 c/c art. 142, CF/88): hierarquia (ordenação da autoridade em níveis diferentes dentro da estrutura militar — postos para oficiais, graduações para praças) e disciplina (rigorosa observância e acatamento integral das leis, regulamentos e ordens legais). Os círculos hierárquicos reúnem oficiais superiores (Cel, Ten-Cel, Maj), intermediários (Cap), subalternos (1º Ten, 2º Ten), praças especiais (Aspirante-a-Oficial e Aluno-Oficial/Cadete) e demais praças (Subtenente, 1º/2º/3º Sgt, Cabo e Soldado). Situações funcionais dividem-se em ativa e inatividade (reserva remunerada e reforma).',
         pontosChave: [
           'Posto = grau hierárquico de OFICIAL (conferido por ato do Governador).',
           'Graduação = grau hierárquico de PRAÇA (conferida pelo Comandante-Geral).',
@@ -788,10 +788,10 @@ export const TEORIA_MESTRE_CARREIRAS: Record<string, ComplementoMestreTopico> = 
       {
         titulo: '5. Direitos, Estabilidade de Praças, Reserva vs. Reforma e Perda da Graduação',
         conteudo:
-          'Na carreira militar estadual, a praça (diferente do servidor civil comum que adquire estabilidade em 3 anos!) adquire estabilidade com 10 anos ou mais de tempo de efetivo serviço (atenção: regra do estatuto militar clássico — conferir redação específica da Lei 6.513/1995). Na inatividade, a reserva remunerada permite eventual convocação em situações de emergência/mobilização, ao passo que a reforma desvincula definitivamente o militar do serviço ativo (por idade-limite, incapacidade definitiva ou decisão judicial). O policial militar estadual condenado em Justiça Comum ou Militar a pena privativa de liberdade superior a 2 anos é julgado pelo Tribunal de Justiça Militar (onde houver) ou pelo TJMA (no Maranhão, não há TJM!) quanto à perda do posto e da patente (oficiais) ou graduação (praças — art. 125, §4º, CF/88).',
+          'No estatuto da PMMA, a praça adquire estabilidade com 5 anos de efetivo exercício (art. 62, III, a). A Lei nº 14.751/2023, que é nacional, fala em 3 anos, e a prova da PMMA de 2026 cobrou esse prazo citando a lei nacional. O prazo de 10 anos é o de estatutos de outros Estados. Na inatividade, o militar da reserva remunerada pode ser convocado por ato do Governador, com aceitação voluntária e por até 6 meses (art. 122). A reforma é a dispensa definitiva, por idade-limite, incapacidade definitiva ou decisão em conselho ou processo (art. 125). O policial militar estadual condenado em Justiça Comum ou Militar a pena privativa de liberdade superior a 2 anos é julgado pelo Tribunal de Justiça Militar (onde houver) ou pelo TJMA (no Maranhão, não há TJM!) quanto à perda do posto e da patente (oficiais) ou graduação (praças — art. 125, §4º, CF/88).',
         pontosChave: [
           'No Maranhão NÃO há Tribunal de Justiça Militar (exige efetivo >20 mil policiais/bombeiros militares): 2ª instância militar é o TJMA.',
-          'Reserva remunerada ≠ reforma (reserva ainda é passível de reversão/convocação; reforma é definitiva).',
+          'Reserva remunerada é diferente de reforma: da reserva o militar ainda pode ser convocado; a reforma é definitiva, com a exceção de quem é depois julgado apto por junta superior (art. 131).',
           'Art. 125, § 4º, CF/88: perda da graduação de praça decidida pelo Tribunal competente (não automaticamente pelo juiz de 1º grau).',
         ],
       },
@@ -817,7 +817,7 @@ export const TEORIA_MESTRE_CARREIRAS: Record<string, ComplementoMestreTopico> = 
         pontosChave: [
           'Justiça Militar ESTADUAL (MA): só julga militares estaduais — NUNCA julga civis (Súmula 53 STJ).',
           'Crime doloso contra a vida de civil por PM: Tribunal do Júri (não JM estadual!).',
-          'Súmula 172 STJ: compete à Justiça Comum julgar militar por crime de abuso de autoridade? ATENÇÃO: superada após Lei 13.491/2017 — agora pode ser crime militar se em serviço/função (art. 9º, II)!',
+          'A Súmula 172 do STJ mandava à Justiça comum o abuso de autoridade praticado por militar em serviço. Ela perdeu a base com a Lei nº 13.491/2017: hoje o fato pode ser crime militar (art. 9º, II, do CPM).',
         ],
       },
       {
@@ -848,7 +848,7 @@ export const TEORIA_MESTRE_CARREIRAS: Record<string, ComplementoMestreTopico> = 
       {
         titulo: '4. Crimes Contra a Autoridade ou Disciplina Militar (Arts. 149–182 CPM)',
         conteudo:
-          'Este é o bloco mais cobrado em provas de PMMA: (i) Motim (art. 149): reunião de militares armados ou desarmados recusando obediência, agindo contra ordem ou ocupando quartel. Se estiverem ARMADOS, denomina-se REVOLTA (art. 149, parágrafo único — qualificadora!). (ii) Conspiração (art. 152): concertarem-se militares para a prática do crime do art. 149 (pune-se o ajuste prévio como crime autônomo — exceção à impunibilidade da preparação!). (iii) Desrespeito a superior (art. 160): exige presença de outro militar (crime próprio, diante de testemunha fardada). (iv) Recusa de obediência (art. 163): recusar obedecer ordem de superior sobre assunto ou matéria de serviço.',
+          'Este é o bloco mais cobrado em provas de PMMA: (i) Motim (art. 149): reunião de militares recusando obediência, agindo contra ordem ou ocupando quartel. Se estiverem ARMADOS, denomina-se REVOLTA (art. 149, parágrafo único — qualificadora!). (ii) Conspiração (art. 152): concertarem-se militares para a prática do crime do art. 149 (pune-se o ajuste prévio como crime autônomo — exceção à impunibilidade da preparação!). (iii) Desrespeito a superior (art. 160): só existe se o fato ocorre diante de outro militar. (iv) Recusa de obediência (art. 163): recusar obedecer ordem de superior sobre assunto ou matéria de serviço.',
         pontosChave: [
           'Motim (desarmados) → com armas = REVOLTA (pena mais grave).',
           'Conspiração (art. 152): exceção legal — pune a simples concertação (ato preparatório) para motim/revolta.',
@@ -858,7 +858,7 @@ export const TEORIA_MESTRE_CARREIRAS: Record<string, ComplementoMestreTopico> = 
       {
         titulo: '5. Crimes Contra o Serviço Militar e Dever Militar + Peculato Militar',
         conteudo:
-          'Diferencie três crimes muito próximos: (a) Abandono de posto (art. 195): abandonar sem ordem o posto/serviço que lhe cumpria — crime de perigo abstrato (basta sair do posto!); (b) Descumprimento de missão (art. 196): deixar de desempenhar a missão confiada (admite forma culposa!); (c) Dormir em serviço (art. 203): quando em serviço de sentinela, vigia, plantão, ronda, etc. (só na forma DOLOSA — não pune dormir por mal súbito!). No patrimônio/administração militar, memorize o Peculato-furto (art. 303, §2º) e o Peculato mediante erro de outrem (art. 304). Já na lesão corporal, a forma levíssima no CPM (art. 209, §6º) pode ser considerada infração disciplinar a critério do juiz/regulamento em hipóteses excepcionais.',
+          'Diferencie três crimes muito próximos: (a) Abandono de posto (art. 195): abandonar sem ordem o posto/serviço que lhe cumpria — crime de perigo abstrato (basta sair do posto!); (b) Descumprimento de missão (art. 196): deixar de desempenhar a missão confiada (admite forma culposa!); (c) Dormir em serviço (art. 203): quando em serviço de sentinela, vigia, plantão, ronda, etc. (só na forma DOLOSA — não pune dormir por mal súbito!). No patrimônio/administração militar, memorize o Peculato-furto (art. 303, §2º) e o Peculato mediante erro de outrem (art. 304). Já na lesão corporal, a forma levíssima no CPM (art. 209, §6º) pode ser considerada infração disciplinar pelo juiz.',
         pontosChave: [
           'Deserção: >8 dias sem licença. Abandono de posto: instantâneo (não exige prazo de 8 dias!).',
           'Embriaguez em serviço (art. 202): exige que o militar se encontre em serviço ou apresente-se embriagado para assumi-lo.',
@@ -872,7 +872,7 @@ export const TEORIA_MESTRE_CARREIRAS: Record<string, ComplementoMestreTopico> = 
         pegadinha: 'Chamar de motim qualificado ou conspiração o levante armado de militares em quartel.',
       },
       {
-        certo: 'O crime de deserção é imprescritível? NÃO — prescreve, com regra especial no art. 132 do CPM (extinta a punibilidade do deserto que atinge 45 anos — praça — ou 60 anos — oficial).',
+        certo: 'A deserção prescreve, mas com regra especial: mesmo vencido o prazo, a punibilidade do desertor só se extingue aos 45 anos de idade ou, se oficial, aos 60 (art. 132 do CPM).',
         pegadinha: 'Classificar a deserção como crime imprescritível no ordenamento constitucional brasileiro.',
       },
     ],
@@ -883,7 +883,7 @@ export const TEORIA_MESTRE_CARREIRAS: Record<string, ComplementoMestreTopico> = 
       {
         titulo: '4. Inquérito Policial Militar (IPM — Arts. 9º–28 CPPM): Prazos e Autoridades',
         conteudo:
-          'O Inquérito Policial Militar é a apuração sumária de fato que, nos termos legais, configure crime militar e de sua autoria. Atenção aos prazos (MUITO diferentes do CPP comum!): indiciado PRESO → 20 DIAS (improrrogáveis — art. 20 CPPM!); indiciado SOLTO → 40 DIAS (prorrogáveis por mais 20 dias pela autoridade militar superior, desde que não haja diligência de maior complexidade — art. 20, §1º). Note o contraste mortal com o CPP comum (10 dias preso / 30 dias solto!). O IPM também é sigiloso (mas o advogado tem acesso às peças já documentadas — SV 14 STF), inquisitivo e dispensável se já houver justa causa. O encarregado do IPM deve ter posto igual ou superior ao do indiciado (nunca inferior!).',
+          'O Inquérito Policial Militar é a apuração sumária de fato que, nos termos legais, configure crime militar e de sua autoria. Atenção aos prazos (MUITO diferentes do CPP comum!): indiciado PRESO → 20 DIAS (improrrogáveis — art. 20 CPPM!); indiciado SOLTO → 40 DIAS (prorrogáveis por mais 20 dias pela autoridade militar superior, se houver exame ou perícia não concluídos ou diligência indispensável — art. 20, § 1º). Note o contraste mortal com o CPP comum (10 dias preso / 30 dias solto!). O IPM também é sigiloso (mas o advogado tem acesso às peças já documentadas — SV 14 STF), inquisitivo e dispensável se já houver justa causa. O encarregado do IPM deve ter posto superior ao do indiciado. Se não for possível, serve oficial do mesmo posto, desde que mais antigo (art. 7º, §§ 2º e 3º).',
         pontosChave: [
           'Prazos do IPM (art. 20 CPPM): 20 dias PRESO | 40 + 20 dias SOLTO (não confundir com CPP comum!).',
           'Encarregado do IPM: oficial de posto superior (ou mais antigo, se mesmo posto) ao do investigado.',
@@ -893,7 +893,7 @@ export const TEORIA_MESTRE_CARREIRAS: Record<string, ComplementoMestreTopico> = 
       {
         titulo: '5. Prisão em Flagrante, Menagem e Audiência de Custódia Militar',
         conteudo:
-          'A prisão em flagrante militar segue as hipóteses do art. 244 do CPPM (próprio, impróprio e presumido), mas o auto (APFD) deve ser encaminhado à autoridade judiciária militar em regra imediata, garantindo audiência de custódia em até 24 horas (STF/CNJ). A menagem (art. 263–269 CPPM) é instituto típico da Justiça Militar: trata-se de medida cautelar restritiva alternativa ao cárcere comum, cumprida em lugar não sujeito a clausura (residência, cidade ou recinto militar/quartel, conforme o crime e a condição do réu), aplicável aos crimes cuja pena máxima privativa de liberdade não exceda 4 ANOS. Durante a menagem em residência/cidade, não se computa o tempo na detração penal (art. 268 — atenção: apenas a menagem em recinto sujeito à administração militar? Rever letra literal do art. 268: "a menagem concedida em residência ou cidade não será levada em conta no cumprimento da pena"!).',
+          'A prisão em flagrante militar segue as hipóteses do art. 244 do CPPM (próprio, impróprio e presumido), mas o auto (APFD) deve ser encaminhado à autoridade judiciária militar em regra imediata, garantindo audiência de custódia em até 24 horas (STF/CNJ). A menagem (art. 263–269 CPPM) é instituto típico da Justiça Militar: trata-se de medida cautelar restritiva alternativa ao cárcere comum, cumprida em lugar não sujeito a clausura (residência, cidade ou recinto militar/quartel, conforme o crime e a condição do réu), aplicável aos crimes cuja pena máxima privativa de liberdade não exceda 4 ANOS. Durante a menagem em residência/cidade, não se computa o tempo na detração penal (art. 268 — texto da lei: "a menagem concedida em residência ou cidade não será levada em conta no cumprimento da pena"!).',
         pontosChave: [
           'Menagem (art. 263 CPPM): crimes com pena máxima ≤ 4 anos.',
           'Detração na menagem (art. 268): menagem em residência ou cidade NÃO desconta da pena final!',
@@ -918,7 +918,7 @@ export const TEORIA_MESTRE_CARREIRAS: Record<string, ComplementoMestreTopico> = 
       {
         titulo: '4. Crimes de Violência Contra Superior (Art. 157) e Contra Inferior (Art. 175)',
         conteudo:
-          'No CPM, a proteção da hierarquia é bilateral, mas com pesos distintos: praticar violência contra superior (art. 157) sujeita o militar a detenção de 3 meses a 2 anos — se o superior for o Comandante da unidade a que pertence o agente ou oficial general, a pena agrava-se (reclusão de 3 a 9 anos!). Se da violência resulta lesão corporal ou morte, somam-se as penas correspondentes. Por outro lado, praticar violência contra inferior (art. 175) também é crime militar (detenção de 3 meses a 1 ano), protegendo a dignidade do subordinado contra abuso físico. A provocação direta de superior ou a ofensa diante de tropa também se qualificam pelo risco à disciplina coletiva.',
+          'No CPM, a proteção da hierarquia é bilateral, mas com pesos distintos: praticar violência contra superior (art. 157) sujeita o militar a detenção de 3 meses a 2 anos — se o superior for o Comandante da unidade a que pertence o agente ou oficial general, a pena agrava-se (reclusão de 3 a 9 anos!). Se resulta lesão corporal, soma-se a pena do crime contra a pessoa. Se resulta morte, a pena é de reclusão de 12 a 30 anos (§ 4º). Por outro lado, praticar violência contra inferior (art. 175) também é crime militar (detenção de 3 meses a 2 anos, desde a Lei nº 14.688/2023), protegendo a dignidade do subordinado contra abuso físico. A provocação direta de superior ou a ofensa diante de tropa também se qualificam pelo risco à disciplina coletiva.',
         pontosChave: [
           'Violência contra superior Comandante/Oficial-General: reclusão de 3 a 9 anos (qualificadora severa!).',
           'Violência contra inferior (art. 175): protege subordinado (diferente de rigor excessivo, art. 174).',
@@ -930,9 +930,9 @@ export const TEORIA_MESTRE_CARREIRAS: Record<string, ComplementoMestreTopico> = 
         conteudo:
           'NUNCA confunda em prova três termos que parecem sinônimos: (a) Insubmissão (art. 183): crime praticado por CIVIL convocado/incorporado que deixa de se apresentar à incorporação no prazo legal (só existe na Justiça Militar da União — não ocorre na PM estadual!); (b) Insubordinação (art. 163–166): gênero de crimes de militar contra a autoridade (recusa de obediência, oposição à ordem de sentinela, reunião ilícita, publicação ou crítica indevida); (c) Deserção (art. 187): militar que se ausenta sem licença por mais de 8 dias. Memorize ainda que a crítica indevida (art. 166) pune o militar que publica/critica publicamente ato de superior ou assunto atinente à disciplina militar.',
         pontosChave: [
-          'Insubmissão = falta de apresentação para INCORPORAÇÃO (civil convocado, só JMU).',
+          'Insubmissão = falta de apresentação para a incorporação (convocado, julgado na Justiça Militar da União).',
           'Insubordinação = gênero (recusa de obediência, oposição à sentinela, crítica indevida).',
-          'Deserção = ausência > 8 dias (consuma-se no 9º dia completo, ou à zero hora do 9º dia conforme Súmula STM).',
+          'Deserção = ausência por mais de 8 dias (a contagem começa à zero hora do dia seguinte ao da falta, art. 451, § 1º, do CPPM).',
         ],
       },
     ],
@@ -963,7 +963,7 @@ export const TEORIA_MESTRE_CARREIRAS: Record<string, ComplementoMestreTopico> = 
       {
         titulo: '5. Requisito do Ofício de Prisão Cautelar Militar e Competência no IPM',
         conteudo:
-          'O CPPM (art. 254–255) prevê prisão preventiva militar com requisitos análogos aos do CPP (prova do fato + indícios de autoria + garantia da ordem pública, conveniência da instrução, aplicação da lei penal militar OU exigência da manutenção das normas/princípios de hierarquia e disciplina militares — diferencial exclusivo da esfera militar!). Quanto à condução de flagrante e elaboração de APFD militar, caso não haja autoridade militar competente no local, qualquer autoridade policial civil poderá lavrar o auto ou encaminhar à autoridade judiciária militar competente. O Conselho de Justiça na 1ª instância militar estadual (PMMA) é composto pelo Juiz de Direito (juiz auditor/militar) e quatro oficiais sorteados — sendo o Conselho Permanente para praças e o Especial para oficiais.',
+          'O CPPM (art. 254–255) prevê prisão preventiva militar com requisitos análogos aos do CPP (prova do fato + indícios de autoria + garantia da ordem pública, conveniência da instrução, aplicação da lei penal militar OU exigência da manutenção das normas/princípios de hierarquia e disciplina militares — diferencial exclusivo da esfera militar!). Quanto à condução de flagrante e elaboração de APFD militar, se a prisão ocorre em lugar não sujeito à administração militar, o auto pode ser lavrado por autoridade civil ou pela autoridade militar do lugar mais próximo (art. 250). O Conselho de Justiça na 1ª instância militar estadual (PMMA) é composto pelo Juiz de Direito (juiz auditor/militar) e quatro oficiais sorteados — sendo o Conselho Permanente para praças e o Especial para oficiais.',
         pontosChave: [
           'Prisão preventiva militar tem fundamento extra: preservação da hierarquia e disciplina militares.',
           'Conselho Especial: julga OFICIAIS | Conselho Permanente: julga PRAÇAS.',
@@ -978,7 +978,7 @@ export const TEORIA_MESTRE_CARREIRAS: Record<string, ComplementoMestreTopico> = 
       },
       {
         certo: 'O art. 18 do CPPM encontra limite rigoroso no art. 5º, LXI da CF/88, não autorizando prisão por autoridade policial militar em crime impropriamente militar sem flagrante ou ordem judicial.',
-        pegadinha: 'Permitir que o encarregado do IPM prenda preventivamente qualquer investigado por 30 dias em crime comum militarizado sem intervenção judicial.',
+        pegadinha: 'Permitir que o encarregado do IPM detenha por 30 dias qualquer investigado por crime impropriamente militar, sem flagrante e sem ordem do juiz.',
       },
     ],
   },
@@ -986,9 +986,9 @@ export const TEORIA_MESTRE_CARREIRAS: Record<string, ComplementoMestreTopico> = 
   'mil-estatuto-pmma-rdpm': {
     secoesExtras: [
       {
-        titulo: '4. Regulamento Disciplinar da PMMA (RDPM) e Súmula Vinculante 11/STF',
+        titulo: '4. Regulamento disciplinar e prisão disciplinar depois da ADI 6.595',
         conteudo:
-          'O Regulamento Disciplinar da Polícia Militar (RDPM) classifica as transgressões disciplinares em leves, médias e graves, prevendo punições típicas como advertência, repreensão, detenção disciplinar e prisão disciplinar (além de licenciamento e exclusão a bem da disciplina para praças). Na ADI 6.595, o STF declarou a Lei nº 13.967/2019 inconstitucional por vícios formais e materiais. Verifique a lei estadual aplicável, a competência da autoridade e o devido processo legal.',
+          'O estatuto deixa para o Regulamento Disciplinar a lista e a classificação das transgressões, as penas, o comportamento e os recursos (art. 59). Ele fixa um limite: detenção ou prisão disciplinar não pode passar de 30 dias (art. 59, § 1º). A praça sem estabilidade que entra no mau comportamento é licenciada a bem da disciplina (art. 139, § 4º); a estável é excluída depois do Conselho de Disciplina (art. 141). Na ADI 6.595, o STF declarou a Lei nº 13.967/2019 inconstitucional por vícios formais e materiais. Verifique a lei estadual aplicável, a competência da autoridade e o devido processo legal.',
         pontosChave: [
           'ADI 6.595: ação procedente, lei federal inconstitucional.',
           'Direito ao contraditório e ampla defesa (art. 5º, LV): obrigatório mesmo nas sindicâncias/FATD disciplinares.',
@@ -996,9 +996,9 @@ export const TEORIA_MESTRE_CARREIRAS: Record<string, ComplementoMestreTopico> = 
         ],
       },
       {
-        titulo: '5. Súmulas 673 STF, Súmula 53 STJ e Conselhos de Justificação e Disciplina',
+        titulo: '5. Conselhos de Justificação e de Disciplina, Súmula 673 e Tema 1.200 do STF',
         conteudo:
-          'Para a exclusão definitiva da corporação por incapacidade moral ou falta grave, diferenciam-se dois ritos específicos: Conselho de Justificação (para OFICIAIS — julgamento final pelo TJMA, decretando perda do posto e patente) e Conselho de Disciplina (para PRAÇAS com estabilidade — resguardado o duplo grau e a apreciação judicial quando cabível). Lembre a Súmula 673 do STF: o art. 125, §4º da CF/88 não impede a perda da graduação de militar mediante procedimento ADMINISTRATIVO (Conselho de Disciplina) quando a falta for exclusivamente disciplinar e não criminal! Por outro lado, se a perda da graduação decorrer de condenação criminal, aí sim exige decisão específica do Tribunal (TJMA).',
+          'Para a exclusão definitiva da corporação por incapacidade moral ou falta grave, diferenciam-se dois ritos específicos: Conselho de Justificação (para OFICIAIS, com julgamento pelo TJMA) e Conselho de Disciplina (para PRAÇAS com estabilidade e Aspirante-a-Oficial, com última instância no Conselho Superior de Polícia). Pela Súmula 673 do STF, a praça pode perder a graduação em procedimento administrativo, como o Conselho de Disciplina. Se a causa for condenação criminal, vale o Tema 1.200 do STF: a perda da graduação pode ser efeito secundário da sentença, por crime militar ou comum. E o Tribunal de Justiça, onde não há Tribunal Militar, decide sobre a perda do posto, da patente ou da graduação em processo autônomo, a pedido do Ministério Público.',
         pontosChave: [
           'Conselho de Justificação → OFICIAIS | Conselho de Disciplina → PRAÇAS estáveis.',
           'Súmula 673 STF: perda de graduação por falta exclusivamente ADMINISTRATIVA pode ocorrer via procedimento administrativo.',
@@ -1008,8 +1008,8 @@ export const TEORIA_MESTRE_CARREIRAS: Record<string, ComplementoMestreTopico> = 
     ],
     pegadinhasExtras: [
       {
-        certo: 'Na ADI 6.595, o STF declarou a Lei nº 13.967/2019 inconstitucional por vícios formais e materiais.',
-        pegadinha: 'Sustentar que o comandante de batalhão da PMMA pode punir transgressão leve com 15 dias de prisão disciplinar em cela fechada.',
+        certo: 'A Lei nº 13.967/2019, que acabava com a prisão disciplinar de PMs e bombeiros, foi declarada inconstitucional pelo STF (ADI 6.595). No estatuto da PMMA, detenção ou prisão disciplinar não passa de 30 dias.',
+        pegadinha: 'Dizer que a prisão disciplinar de policial militar está proibida em todo o país pela Lei nº 13.967/2019.',
       },
       {
         certo: 'Embora o art. 142, §2º vede habeas corpus em relação ao mérito de punições disciplinares militares, o STF admite HC/MS para controle de legalidade do ato.',

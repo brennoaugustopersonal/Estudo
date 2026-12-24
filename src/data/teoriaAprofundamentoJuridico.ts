@@ -498,7 +498,7 @@ export const TEORIA_APROFUNDAMENTO_JURIDICO: Record<string, ConteudoAprofundadoT
         conteudo:
           'A LEP adota o Princípio da Reserva Legal disciplinar: não há falta nem sanção sem prévia cominação legal ou regulamentar, proibidas sanções coletivas e celas escuras (Art. 45). Enquanto as faltas leves e médias são definidas pela legislação local estadual/distrital, o rol das FALTAS GRAVES do condenado à pena privativa de liberdade (Art. 50) e do preso provisório é previsto exclusivamente em lei federal (LEP). São faltas graves clássicas: incitar ou participar de movimento para subverter a ordem/disciplina; fugir; possuir instrumento capaz de ofender integridade física; provocar acidente de trabalho; descumprir condições do regime aberto; inobservar deveres de obediência/execução do trabalho; ter em posse, utilizar ou fornecer aparelho telefônico, de rádio ou similar que permita comunicação (inclusive chip/bateria isolados, conforme STJ!); recusar submissão ao procedimento de identificação de perfil genético (DNA — Art. 50, VIII).',
         pontosChave: [
-          'Súmula 533 STJ: Para o reconhecimento da falta grave no âmbito da execução penal, é IMPRESCINDÍVEL a instauração de procedimento administrativo disciplinar (PAD), assegurado o direito de defesa, realizado por advogado constituído ou defensor público nomeado.',
+          'Súmula 533 do STJ: o reconhecimento da falta grave exige processo administrativo disciplinar, com defesa por advogado ou defensor público. Atenção ao Tema 941 do STF: a audiência de justificação em juízo, com defensor e Ministério Público, supre a falta ou o defeito desse processo.',
           'Súmula 526 STJ: O reconhecimento de falta grave decorrente de fato definido como crime doloso prescinde do trânsito em julgado da sentença penal condenatória no processo de conhecimento.',
         ],
       },
@@ -534,7 +534,7 @@ export const TEORIA_APROFUNDAMENTO_JURIDICO: Record<string, ConteudoAprofundadoT
         'A posse de chip/componente é falta grave, o isolamento preventivo de 10 dias pelo diretor é válido, mas a decretação do RDD cabe exclusivamente ao Juiz após oitiva do MP e da defesa.',
     },
     jurisprudenciaVinculada: [
-      'STJ Súmula 533: Reconhecimento de falta grave exige PAD com defesa técnica obrigatória.',
+      'STJ, Súmula 533: o reconhecimento de falta grave exige PAD com defesa técnica. STF, Tema 941: a audiência de justificação, com defensor e Ministério Público, supre a falta do PAD.',
       'STJ Súmula 534: Falta grave interrompe prazo de progressão de regime.',
       'STJ Súmula 441: Falta grave NÃO interrompe prazo para Livramento Condicional.',
       'STJ Súmula 535: Falta grave NÃO interrompe prazo para indulto ou comutação.',

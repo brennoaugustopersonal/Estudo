@@ -48,12 +48,12 @@ export const TEORIA_NOVOS_MODULOS_CARREIRAS: ModuloDisciplinaTeoria[] = [
         subtitulo: 'Competência do Diretor vs. Juiz, Isolamento Preventivo (10 dias) e RDD do Pacote Anticrime (até 2 anos)',
         artigosOuFundamentos: [
           'Art. 49 LEP: Faltas graves previstas em Lei Federal (LEP); faltas leves e médias definidas pela legislação local',
-          'Art. 50 LEP: Faltas graves (incitar/participar de movimento de subversão, fugir, possuir celular/rádio, provocar acidente de trabalho, recusar submissão à identificação de perfil genético)',
+          'Art. 50 LEP: Faltas graves (incitar ou participar de movimento de subversão, fugir, possuir celular ou rádio, provocar acidente de trabalho, recusar a identificação do perfil genético e, desde a Lei nº 15.410/2026, aproximar-se da casa ou do trabalho da vítima de violência doméstica, havendo medida protetiva)',
           'Art. 53 e 54 LEP: Advertência, repreensão, suspensão de direitos (até 30 dias) e isolamento na própria cela (até 30 dias) são aplicados pelo DIRETOR; RDD exige decisão do JUIZ',
           'Art. 52 LEP (Pacote Anticrime): RDD tem duração máxima de até 2 ANOS (prorrogável por períodos de 1 ano se persistir risco), visitas quinzenais de 2 pessoas por 2h (sem contato físico), banho de sol 2h/dia em grupos de até 4 presos',
         ],
         resumoDoutrinario:
-          'Tema mais cobrado da Polícia Penal (CEBRASPE): o Diretor do estabelecimento pode aplicar sanções de advertência, repreensão, suspensão/restrição de direitos (até 30 dias) e isolamento celular (até 30 dias), além de decretar isolamento PREVENTIVO por até 10 dias no interesse da disciplina (Art. 60). Porém, a inclusão no Regime Disciplinar Diferenciado (RDD) é EXCLUSIVA do Juiz da Execução (mediante requerimento do Diretor, MP ou autoridade administrativa, ouvido o MP e a defesa). O Pacote Anticrime endureceu o RDD: prazo passou de 360 dias para até 2 anos (renovável), visitas passaram a ser quinzenais sem contato físico (por parlatório/vidro), fiscalização de correspondências e entrevistas monitoradas (exceto com advogado).',
+          'Tema mais cobrado da Polícia Penal (CEBRASPE): o Diretor do estabelecimento pode aplicar sanções de advertência, repreensão, suspensão/restrição de direitos (até 30 dias) e isolamento celular (até 30 dias), além de decretar isolamento PREVENTIVO por até 10 dias no interesse da disciplina (Art. 60). Porém, a inclusão no Regime Disciplinar Diferenciado (RDD) é EXCLUSIVA do Juiz da Execução (a pedido do Diretor, do MP ou de outra autoridade administrativa). Desde a Lei nº 15.407/2026, o juiz decide liminarmente e dá a decisão final em até 15 dias, depois de abrir prazo ao MP e à defesa. O Pacote Anticrime endureceu o RDD: prazo passou de 360 dias para até 2 anos (renovável), visitas passaram a ser quinzenais sem contato físico (por parlatório/vidro), fiscalização de correspondências e entrevistas monitoradas (exceto com advogado).',
         tabelaComparativa: {
           titulo: 'Regime Disciplinar Diferenciado (RDD) — Regras Vigentes (Pacote Anticrime)',
           colunas: ['Item do RDD', 'Regra Atual (Lei 13.964/19)', 'Pegadinha Antiga (Derrubada)'],
@@ -127,8 +127,8 @@ export const TEORIA_NOVOS_MODULOS_CARREIRAS: ModuloDisciplinaTeoria[] = [
         titulo: 'Estatuto dos Policiais Militares do Maranhão (Lei Estadual nº 6.513/1995)',
         subtitulo: 'Hierarquia, Disciplina, Círculos, Postos vs. Graduações, Agregação, Reversão e Exclusão',
         artigosOuFundamentos: [
-          'Lei Estadual nº 6.513/1995 (Art. 12 e 13): Hierarquia e Disciplina são a base institucional da Polícia Militar',
-          'Posto = grau hierárquico do OFICIAL (conferido por ato do Governador do Estado — Carta Patente); Graduação = grau hierárquico da PRAÇA (conferido pelo Comandante-Geral)',
+          'Lei Estadual nº 6.513/1995 (art. 17): a hierarquia e a disciplina são as bases institucionais da Polícia Militar',
+          'Posto é o grau hierárquico do OFICIAL, conferido por decreto do Governador e confirmado em Carta Patente; graduação é o grau hierárquico da PRAÇA, conferido por ato do Comandante-Geral (art. 19, §§ 1º e 2º)',
           'Agregação: situação temporária na qual o PM da ativa deixa de ocupar vaga na escala hierárquica do seu quadro, nela permanecendo sem número',
           'Reversão: retorno do policial militar agregado ao respectivo quadro, cessado o motivo que determinou a agregação',
         ],
@@ -138,10 +138,10 @@ export const TEORIA_NOVOS_MODULOS_CARREIRAS: ModuloDisciplinaTeoria[] = [
           titulo: 'Situações Especiais do Estatuto dos Policiais Militares (Lei 6.513/95)',
           colunas: ['Instituto', 'Prazo / Conceito Legal', 'Efeito Principal'],
           linhas: [
-            ['Ausente', 'Mais de 24 horas sem licença', 'Abertura de termo de ausência; ainda não é deserção'],
+            ['Ausente', 'Mais de 24 horas consecutivas sem licença ou sem aviso (art. 111)', 'Seguem-se as formalidades da legislação específica; ainda não é deserção'],
             ['Desertor', 'Mais de 8 dias de ausência injustificada', 'Crime militar (Art. 187 CPM) + agregação/exclusão'],
-            ['Desaparecido', 'Paradeiro ignorado > 8 dias em operação/desastre', 'Declaração administrativa de desaparecimento'],
-            ['Extraviado', 'Desaparecido por mais de 30 dias', 'Gera agregação e efeitos previdenciários'],
+            ['Desaparecido', 'Paradeiro ignorado por mais de 8 dias seguidos em serviço, viagem, operação ou calamidade (art. 113)', 'Só vale se não houver indício de deserção'],
+            ['Extraviado', 'Desaparecido por mais de 30 dias (art. 114)', 'Agregação e, 6 meses depois dela, exclusão do serviço ativo (art. 146)'],
           ],
         },
         armadilhaBanca:
@@ -252,7 +252,7 @@ export const TEORIA_NOVOS_MODULOS_CARREIRAS: ModuloDisciplinaTeoria[] = [
           linhas: [
             ['Concorrentes', 'Uma infração é pressuposto lógico da outra', 'Lavra APENAS 1 AIT (a mais específica/grave)'],
             ['Concomitantes', 'Infrações autônomas flagradas simultaneamente', 'Lavra 1 AIT para CADA infração'],
-            ['De Múltipla Competência', 'Após Lei 14.599/23: Estados e Municípios fiscalizam juntos diversas infrações', 'Observar competência da ficha MBFT'],
+            ['De Múltipla Competência', 'Após Lei 14.599/23: Estados e Municípios fiscalizam juntos diversas infrações', 'A ficha do MBFT indica quem pode autuar'],
           ],
         },
         armadilhaBanca:

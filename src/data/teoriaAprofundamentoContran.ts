@@ -18,9 +18,9 @@ export const TEORIA_APROFUNDAMENTO_CONTRAN: Record<string, ConteudoAprofundadoTo
       {
         titulo: '2. Manual Brasileiro de Sinalização de Trânsito — Resoluções CONTRAN nº 973/2022 e 965/2022',
         conteudo:
-          'A Resolução CONTRAN nº 973/2022 instituiu o novo Regulamento da Sinalização Viária (incorporando os Volumes I a IX do MBST — Vertical de Regulamentação, Advertência, Indicação, Horizontal, Semafórica, Temporária/Obras, Ciclista, Pedestres). Já a Resolução CONTRAN nº 965/2022 trata especificamente das vagas de estacionamento especial para IDOSOS (5% das vagas públicas, assegurada no mínimo 1 vaga!) e PESSOAS COM DEFICIÊNCIA — PCD (2% das vagas públicas, assegurada no mínimo 1 vaga!), exigindo credencial nacional emitida pelo órgão executivo municipal de residência do beneficiário!',
+          'A Resolução CONTRAN nº 973/2022 instituiu o novo Regulamento da Sinalização Viária (com os volumes I a IX do MBST: regulamentação, advertência, indicação, horizontal, semafórica, dispositivos auxiliares, temporária, cruzamentos rodoferroviários e cicloviária). Já a Resolução CONTRAN nº 965/2022 trata especificamente das vagas de estacionamento especial para IDOSOS (5% das vagas públicas, assegurada no mínimo 1 vaga!) e PESSOAS COM DEFICIÊNCIA — PCD (2% das vagas públicas, assegurada no mínimo 1 vaga!), exigindo credencial nacional emitida pelo órgão executivo municipal de residência do beneficiário!',
         pontosChave: [
-          'Percentuais mínimos de vagas reservadas (Res. CONTRAN 965/22): 5% para IDOSOS (>= 60 anos) e 2% para PCDs (sempre arredondado para cima com garantia mínima de 1 vaga de cada!).',
+          'Percentuais mínimos de vagas reservadas (Res. CONTRAN 965/22): 5% para IDOSOS (>= 60 anos) e 2% para PCDs (com pelo menos 1 vaga de cada).',
           'Uso da credencial: DEVE ser colocada sobre o painel do veículo com a frente voltada para cima em local visível durante o estacionamento (estacionar sem a credencial visível no painel caracteriza infração gravíssima do Art. 181 XX, mesmo que o condutor seja idoso/PCD!).',
         ],
       },
