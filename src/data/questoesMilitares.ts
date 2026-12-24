@@ -934,7 +934,7 @@ export const QUESTOES_MILITARES: Questao[] = [
       { texto: 'Revolta de Beckman', just: 'Ocorrida no Maranhão colonial em 1684.' },
     ],
     explicacao:
-      'A Batalha do Jenipapo (13 de março de 1823, em Campo Maior/PI) é um dos temas mais cobrados pela NUCEPE. Mesmo com armamentos inferiores e derrota militar em campo, os combatentes piauienses, maranhenses e cearenses impediram o avanço de Fidié sobre Oeiras, garantindo posteriormente a adesão do Piauí e do Maranhão à Independência.',
+      'A Batalha do Jenipapo (13 de março de 1823, em Campo Maior/PI) marcou a Independência no Piauí. Mesmo com armamentos inferiores e derrota militar em campo, os combatentes piauienses, maranhenses e cearenses impediram o avanço de Fidié sobre Oeiras, garantindo posteriormente a adesão do Piauí e do Maranhão à Independência.',
     conceitoChave: 'Batalha do Jenipapo (13/03/1823, Campo Maior/PI) contra o major Fidié.',
     armadilha: 'Confundir a Batalha do Jenipapo (1823, Independência) com a Balaiada (1838–1841, Período Regencial).',
     estrategia: 'Palavra-chave "Fidié" ou "13 de março de 1823" = Batalha do Jenipapo!',

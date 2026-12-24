@@ -63,7 +63,7 @@ export function distribuirExercicio<T extends { pergunta: string; opcoes: string
 }
 
 /** Cadernos antigos escritos com a certa quase sempre na mesma letra. */
-const LETRA_CONCENTRADA = /^(cebraspe|fsadu|fgv|inedita|sutran|enf|nac|pfprf)-/;
+const LETRA_CONCENTRADA = /^(cebraspe|fsadu|fgv|inedita|sutran|enf|nac|pfprf|cad)-/;
 const CITACAO_DE_LETRA =
   /((?:[Ll]etras?|[Aa]lternativas?|[Oo]p[çc](?:[ãa]o|[õo]es)|Gabarito:) )([A-E](?:(?:, | e | ou )[A-E])*)(?![\wÀ-ú(])/g;
 

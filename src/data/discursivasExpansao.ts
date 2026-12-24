@@ -62,7 +62,7 @@ export const CASOS_DISCURSIVOS_EXPANSAO: ProvaDiscursivaCaso[] = [
       { criterio: 'Proteção de Direitos Humanos e Interinstitucionalidade', pesoMaximo: 7, descricao: 'Acionar PF, MPT e Auditoria Fiscal preservando as vítimas.' },
     ],
     dicasRedacaoBanca: [
-      'A integração entre Direitos Humanos e fiscalização rodoviária é marca registrada da banca da PRF.',
+      'A integração entre Direitos Humanos e fiscalização rodoviária rende bons argumentos: ligue a regra de trânsito ao direito protegido.',
     ],
   },
   {
@@ -98,7 +98,7 @@ export const CASOS_DISCURSIVOS_EXPANSAO: ProvaDiscursivaCaso[] = [
     perguntaComando:
       'Disserte no padrão CEBRASPE abordando: (1) a tipificação agravada do art. 154-A do CP e furto mediante fraude eletrônica (art. 155, § 4º-B, Lei nº 14.155/2021); (2) a competência da Polícia Federal (art. 109, IV, CF e Súmula 42 STJ); e (3) as obrigações de segurança da LGPD (Lei nº 13.709/2018).',
     padraoRespostaOficial:
-      'A invasão de dispositivo informático com obtenção de comunicações eletrônicas ou dados privados configura o art. 154-A, § 3º, do CP (reclusão de 2 a 5 anos após a Lei nº 14.155/2021), e eventual subtração patrimonial via ambiente digital amolda-se ao furto mediante fraude eletrônica (art. 155, § 4º-B, reclusão de 4 a 10 anos desde a Lei nº 15.397/2026). Por atingir bens e serviços de empresa pública federal (diferentemente de sociedade de economia mista, Súmula 42 STJ), compete à Justiça Federal e à Polícia Federal a persecução (art. 109, IV, CF). Sob a LGPD, incidentes com dados sensíveis impõem comunicação imediata à ANPD e aos titulares, além de responsabilização administrativa e civil.',
+      'A invasão de dispositivo informático com obtenção de comunicações eletrônicas ou dados privados configura o art. 154-A, § 3º, do CP (reclusão de 2 a 5 anos após a Lei nº 14.155/2021), e eventual subtração patrimonial via ambiente digital amolda-se ao furto mediante fraude eletrônica (art. 155, § 4º-B, reclusão de 4 a 10 anos desde a Lei nº 15.397/2026). Por atingir bens e serviços de empresa pública federal (diferentemente de sociedade de economia mista, Súmula 42 STJ), compete à Justiça Federal e à Polícia Federal a persecução (art. 109, IV, CF). Sob a LGPD, o incidente que possa causar risco ou dano relevante deve ser comunicado à ANPD e aos titulares no prazo fixado pela ANPD (art. 48), além de responsabilização administrativa e civil.',
     criteriosAvaliacao: [
       { criterio: 'Lei 14.155/21 (Arts. 154-A e 155 §4º-B CP)', pesoMaximo: 7, descricao: 'Tipificar corretamente invasão e fraude eletrônica com penas atualizadas.' },
       { criterio: 'Competência Federal (Art. 109 IV CF e Súmula 42 STJ)', pesoMaximo: 7, descricao: 'Diferenciar empresa pública federal de sociedade de economia mista.' },
@@ -143,7 +143,7 @@ export const CASOS_DISCURSIVOS_EXPANSAO: ProvaDiscursivaCaso[] = [
       { criterio: 'Dispensa (Art. 75) x Inexigibilidade (Art. 74)', pesoMaximo: 6, descricao: 'Diferenciar competição viável de inviabilidade de competição.' },
     ],
     dicasRedacaoBanca: [
-      'A banca ama cobrar a diferença entre rol taxativo (dispensa) e rol exemplificativo (inexigibilidade).',
+      'Deixe clara a diferença entre rol taxativo (dispensa) e rol exemplificativo (inexigibilidade).',
     ],
   },
 
@@ -167,7 +167,7 @@ export const CASOS_DISCURSIVOS_EXPANSAO: ProvaDiscursivaCaso[] = [
       { criterio: 'Deveres e Revogação na LEP (Art. 146-B a D)', pesoMaximo: 6, descricao: 'Apontar consequências da violação da tornozeleira.' },
     ],
     dicasRedacaoBanca: [
-      'A Súmula Vinculante 56 é obrigatória em praticamente toda prova de Polícia Penal.',
+      'A Súmula Vinculante 56 é o fundamento central quando falta vaga no regime adequado.',
     ],
   },
   {
@@ -187,7 +187,7 @@ export const CASOS_DISCURSIVOS_EXPANSAO: ProvaDiscursivaCaso[] = [
       { criterio: 'SV 11 STF e Responsabilidades', pesoMaximo: 6, descricao: 'Citar tríplice responsabilização e proteção à dignidade humana.' },
     ],
     dicasRedacaoBanca: [
-      'A proibição de algemas no parto e puerpério imediato é questão recorrente em direitos humanos prisionais.',
+      'A proibição de algemas no parto e puerpério imediato deve ser citada com o seu fundamento legal.',
     ],
   },
   {
@@ -268,7 +268,7 @@ export const CASOS_DISCURSIVOS_EXPANSAO: ProvaDiscursivaCaso[] = [
       { criterio: 'Coesão e Linguagem Jurídica Militar', pesoMaximo: 4, descricao: 'Redação clara e técnica.' },
     ],
     dicasRedacaoBanca: [
-      'A maioria dos candidatos erra achando que abandono de posto exige 24h de ausência: consuma-se de imediato!',
+      'Abandono de posto não exige 24h de ausência: consuma-se de imediato.',
     ],
   },
 
@@ -333,7 +333,7 @@ export const CASOS_DISCURSIVOS_EXPANSAO: ProvaDiscursivaCaso[] = [
       { criterio: 'Clareza e Precisão Normativa', pesoMaximo: 4, descricao: 'Linguagem técnica clara para agente de trânsito.' },
     ],
     dicasRedacaoBanca: [
-      'A Súmula 312 do STJ + SV 21 do STF (proibição de depósito prévio para recorrer) são a dupla clássica de processo administrativo de trânsito.',
+      'A Súmula 312 do STJ + SV 21 do STF (proibição de depósito prévio para recorrer) são os dois enunciados centrais do processo administrativo de trânsito.',
     ],
   },
   {

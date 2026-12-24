@@ -198,7 +198,7 @@ export const DIPLOMAS_LEI_SECA_MILITARES: DiplomaLegal[] = [
           {
             trecho: 'leves, médias e graves',
             tipo: 'PEGADINHA',
-            nota: 'Classificação clássica cobrada pelo IDECAN! Não há categoria "gravíssima" na Lei CE nº 13.407/2003 (diferente do CTB).',
+            nota: 'Não há categoria "gravíssima" na Lei CE nº 13.407/2003 (diferente do CTB).',
           },
           {
             trecho: 'prazos prescricionais',

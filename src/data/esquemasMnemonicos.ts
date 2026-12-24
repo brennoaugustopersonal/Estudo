@@ -485,7 +485,7 @@ export const ESQUEMAS_MNEMONICOS_POR_MODULO: Record<string, CentralEsquemasModul
         etapas: [
           { badge: 'U-I-E', titulo: 'Doutrinários', detalhe: 'Universalidade (todos), Integralidade (prevenção→cura) e Equidade (mais a quem mais precisa).' },
           { badge: '4 ANOS', titulo: 'Conferência de Saúde', detalhe: 'Avalia a situação sanitária e propõe diretrizes de políticas públicas.' },
-          { badge: 'PERM.', titulo: 'Conselho de Saúde', detalhe: 'Permanente, DELIBERATIVO e paritário: 50% usuários | 25% trabalhadores | 25% gestores/prestadores.', destaque: true },
+          { badge: 'PERM.', titulo: 'Conselho de Saúde', detalhe: 'Permanente, DELIBERATIVO e paritário: 50% usuários (lei) | 25% trabalhadores | 25% gestores/prestadores (Resolução CNS nº 453/2012).', destaque: true },
           { badge: 'COFEN', titulo: 'Penalidades (564/17)', detalhe: 'COREN: advertência, multa, censura, suspensão (90d) | COFEN exclusivo: CASSAÇÃO (30 anos).' },
         ],
         regraDeOuro: 'Saúde é direito de todos sem contribuição prévia; iniciativa privada entra de forma complementar (preferência filantrópicas).',

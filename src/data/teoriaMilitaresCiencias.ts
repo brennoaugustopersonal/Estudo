@@ -94,7 +94,7 @@ export const TEORIA_MILITARES_CIENCIAS: ModuloDisciplinaTeoria[] = [
           },
         ],
         exemploAplicado: {
-          titulo: 'Cálculo de Gás e Cilindro em Incêndio (Padrão UEMA/CBMMA)',
+          titulo: 'Cálculo de Gás e Cilindro em Incêndio',
           cenario:
             'Um cilindro rígido contém gás ideal a 27 °C e pressão de 3,0 atm. Durante um incêndio no depósito, a temperatura do gás sobe para 327 °C. Qual a nova pressão interna do cilindro?',
           analisePassoAPasso: [

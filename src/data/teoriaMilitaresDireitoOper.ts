@@ -142,7 +142,7 @@ export const TEORIA_MILITARES_DIREITO_OPER: ModuloDisciplinaTeoria[] = [
           'Comportamento militar: Excelente, Ótimo, Bom, Regular e Mau (praças)',
         ],
         resumoDoutrinario:
-          'Campeã absoluta de questões na banca IDECAN para a PMCE! A Lei nº 13.407/2003 disciplina a deontologia policial militar, hierarquia, manifestação de respeito, classificação das transgressões (leve, média e grave), prazos prescricionais, recursos (pedido de reconsideração de ato e recurso hierárquico) e processos regulares (Conselho de Justificação, Conselho de Disciplina e processo administrativo-disciplinar).',
+          'A Lei nº 13.407/2003 disciplina a deontologia policial militar, hierarquia, manifestação de respeito, classificação das transgressões (leve, média e grave), prazos prescricionais, recursos (pedido de reconsideração de ato e recurso hierárquico) e processos regulares (Conselho de Justificação, Conselho de Disciplina e processo administrativo-disciplinar).',
         secoesDoutrina: [
           {
             titulo: '1. Valores, Deontologia e Transgressões Disciplinares',
@@ -198,7 +198,7 @@ export const TEORIA_MILITARES_DIREITO_OPER: ModuloDisciplinaTeoria[] = [
           },
         ],
         exemploAplicado: {
-          titulo: 'Competência e Defesa na PMCE (Padrão IDECAN)',
+          titulo: 'Competência e Defesa na PMCE',
           cenario:
             'Um Cabo da PMCE, recém-ingresso no comportamento Bom, sofre punição disciplinar injusta e interpõe reconsideração de ato. A autoridade decide puni-lo mais severamente apenas por ter recorrido.',
           analisePassoAPasso: [
@@ -206,7 +206,7 @@ export const TEORIA_MILITARES_DIREITO_OPER: ModuloDisciplinaTeoria[] = [
             '2. O art. 65, parágrafo único, proíbe agravar a sanção por causa do recurso do próprio punido.',
             '3. A decisão agravada é nula, cabendo anulação pela autoridade superior ou pelo Judiciário.',
           ],
-          conclusaoBanca: 'Questão recorrente na IDECAN unindo CDM-CE e garantias constitucionais.',
+          conclusaoBanca: 'O recurso do punido não pode agravar a sanção (CDM-CE, art. 65, parágrafo único).',
         },
         pegadinhasComparadas: [
           {
@@ -256,7 +256,7 @@ export const TEORIA_MILITARES_DIREITO_OPER: ModuloDisciplinaTeoria[] = [
     topicos: [
       {
         id: 'historia-geo-piaui',
-        titulo: 'História e Geografia do Estado do Piauí (Foco NUCEPE / PMPI)',
+        titulo: 'História e Geografia do Estado do Piauí',
         subtitulo: 'Povoamento pelo Interior, Batalha do Jenipapo (1823), Teresina (1852), Delta e Serra da Capivara',
         artigosOuFundamentos: [
           'Colonização do interior para o litoral (frente pastoril do São Francisco / gado)',
@@ -302,7 +302,7 @@ export const TEORIA_MILITARES_DIREITO_OPER: ModuloDisciplinaTeoria[] = [
           },
         ],
         tabelaComparativa: {
-          titulo: 'Marcos Essenciais do Piauí (Padrão NUCEPE)',
+          titulo: 'Marcos Essenciais do Piauí',
           colunas: ['Marco', 'Data / Local', 'Relevância'],
           linhas: [
             ['Batalha do Jenipapo', '13/03/1823 — Campo Maior', 'Impediu a separação do Norte/Nordeste na Independência'],
@@ -314,7 +314,7 @@ export const TEORIA_MILITARES_DIREITO_OPER: ModuloDisciplinaTeoria[] = [
           {
             sigla: 'GADO → JENIPAPO → TERESINA (1852)',
             significado: 'Interior p/ litoral (gado) · 1823 (Fidié) · Saraiva (1852)',
-            aplicacao: 'Linha do tempo certeira da prova NUCEPE.',
+            aplicacao: 'Linha do tempo da formação do Piauí.',
           },
         ],
         exemploAplicado: {
@@ -324,7 +324,7 @@ export const TEORIA_MILITARES_DIREITO_OPER: ModuloDisciplinaTeoria[] = [
             '1. Na foz oceânica fica o Delta do Parnaíba (Parnaíba / Ilha Grande / Luís Correia).',
             '2. Teresina situa-se no interior (confluência Parnaíba–Poti), sendo a ÚNICA capital nordestina não litorânea.',
           ],
-          conclusaoBanca: 'Afirmativa falsa — distrator clássico da banca NUCEPE.',
+          conclusaoBanca: 'Afirmativa falsa: Teresina fica no interior, longe da foz.',
         },
         pegadinhasComparadas: [
           {
@@ -360,7 +360,7 @@ export const TEORIA_MILITARES_DIREITO_OPER: ModuloDisciplinaTeoria[] = [
       },
       {
         id: 'historia-geo-ceara',
-        titulo: 'História e Geografia do Estado do Ceará (Foco IDECAN / PMCE)',
+        titulo: 'História e Geografia do Estado do Ceará',
         subtitulo: 'Abolição em 1884 (Dragão do Mar), Sedição de Juazeiro, Caatinga, Castanhão e Porto do Pecém',
         artigosOuFundamentos: [
           'Abolição precoce da escravatura no Ceará: 25 de março de 1884 (4 anos antes da Lei Áurea!)',
@@ -369,7 +369,7 @@ export const TEORIA_MILITARES_DIREITO_OPER: ModuloDisciplinaTeoria[] = [
           'Geografia: Bacia do Jaguaribe, Açude Castanhão, Complexo do Pecém e transição energética (hidrogênio verde)',
         ],
         resumoDoutrinario:
-          'O Ceará ocupa lugar de destaque na história social brasileira por ter abolido a escravidão em 1884 ("Terra da Luz") e pela projeção política do Cariri (Padre Cícero e Sedição de Juazeiro, 1914). Na Geografia física e econômica, a banca IDECAN cobra o domínio da Caatinga e dos brejos de altitude (serras úmidas: Baturité, Ibiapaba, Araripe), o Açude Castanhão e o polo industrial-portuário do Pecém.',
+          'O Ceará ocupa lugar de destaque na história social brasileira por ter abolido a escravidão em 1884 ("Terra da Luz") e pela projeção política do Cariri (Padre Cícero e Sedição de Juazeiro, 1914). Na Geografia física e econômica, destacam-se o domínio da Caatinga e dos brejos de altitude (serras úmidas: Baturité, Ibiapaba, Araripe), o Açude Castanhão e o polo industrial-portuário do Pecém.',
         secoesDoutrina: [
           {
             titulo: '1. Abolição Precoce (1884) — "Terra da Luz"',
@@ -421,7 +421,7 @@ export const TEORIA_MILITARES_DIREITO_OPER: ModuloDisciplinaTeoria[] = [
           },
         ],
         exemploAplicado: {
-          titulo: 'Obra de Infraestrutura e Serras Úmidas (IDECAN)',
+          titulo: 'Obra de Infraestrutura e Serras Úmidas',
           cenario: 'Questão afirma que o Açude Castanhão pertence à bacia do Rio Parnaíba e foi construído apenas após a transposição do São Francisco.',
           analisePassoAPasso: [
             '1. O Castanhão pertence à bacia do Rio Jaguaribe (a maior totalmente cearense), não à bacia do Parnaíba.',

@@ -31,12 +31,12 @@ export const QUESTOES_SUTRAN_ENFERMAGEM: Questao[] = [
     historicoAlteracao: 'Questão inédita validada conforme literalidade do Art. 1º e Art. 4º da Lei nº 8.142/1990.',
     foiAnulada: false,
     explicacao:
-      'A letra C reproduz com exatidão o Art. 1º, §§ 2º e 4º da Lei nº 8.142/1990. O Conselho de Saúde atua em caráter permanente e deliberativo (nunca meramente consultivo!), formulando estratégias e fiscalizando a execução da política de saúde, inclusive nos aspectos econômicos e financeiros. A representação dos usuários é paritária em relação ao conjunto dos demais segmentos: 50% usuários, 25% trabalhadores da saúde e 25% governo/prestadores. Já a Conferência de Saúde reúne-se a cada quatro anos para avaliar a situação de saúde e propor diretrizes. Por fim, Fundo e Conselho são requisitos legais obrigatórios para o repasse regular e automático fundo a fundo (Art. 4º).',
+      'A letra C reproduz com exatidão o Art. 1º, §§ 2º e 4º da Lei nº 8.142/1990. O Conselho de Saúde atua em caráter permanente e deliberativo (nunca meramente consultivo!), formulando estratégias e fiscalizando a execução da política de saúde, inclusive nos aspectos econômicos e financeiros. A representação dos usuários é paritária em relação ao conjunto dos demais segmentos: metade das vagas. A divisão da outra metade em 25% de trabalhadores e 25% de gestores e prestadores vem da Resolução CNS nº 453/2012. Já a Conferência de Saúde reúne-se a cada quatro anos para avaliar a situação de saúde e propor diretrizes. Por fim, Fundo e Conselho são requisitos legais obrigatórios para o repasse regular e automático fundo a fundo (Art. 4º).',
     justificativaAlternativas: {
       A: 'INCORRETA. Reunião a cada 4 anos é regra da Conferência; o Conselho é permanente e deliberativo.',
       B: 'INCORRETA. Inverte as definições de Conferência e Conselho e viola a paridade legal.',
       C: 'CORRETA. Exprime fielmente o caráter permanente, deliberativo e a paridade de 50% dos usuários.',
-      D: 'INCORRETA. Os usuários possuem 50% das vagas, e os trabalhadores apenas 25%.',
+      D: 'INCORRETA. Os usuários possuem 50% das vagas; os trabalhadores ficam com 25% (Resolução CNS nº 453/2012).',
       E: 'INCORRETA. O Art. 4º exige Fundo, Conselho, Plano, Relatório de Gestão, Contrapartida e PCCS.',
     },
     conceitoChave: 'Conselho de Saúde: permanente, deliberativo e 50% usuários.',

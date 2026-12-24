@@ -54,17 +54,17 @@ export const CASOS_DISCURSIVOS_MILITARES: ProvaDiscursivaCaso[] = [
     contextoCasoPratico:
       'Durante patrulhamento ostensivo em Palmas/TO, uma guarnição da PMTO recebe informações de transeuntes apontando um suspeito que acabou de subtrair o celular de uma vítima mediante grave ameaça com arma branca e correu em direção a uma residência. Os policiais ingressam no local após fundadas razões visíveis (a vítima indicou o imóvel e ouviu-se grito de socorro), efetuam a prisão em flagrante e conduzem o autor.',
     perguntaComando:
-      'No padrão FGV (20 a 30 linhas), analise o caso respondendo:\n1. A entrada dos policiais militares no imóvel sem mandado judicial foi constitucional à luz do art. 5º, XI da CF/88 e do Tema 280 do STF?\n2. Quais garantias constitucionais do preso devem ser observadas na abordagem e condução (art. 5º, LXI a LXIV da CF/88 e Súmula Vinculante 11 do STF)?\n3. Qual é o diploma estadual que rege os direitos e deveres dos policiais militares do Tocantins e por que não se aplica o Estatuto da Polícia Civil?',
+      'Em 20 a 30 linhas, analise o caso respondendo:\n1. A entrada dos policiais militares no imóvel sem mandado judicial foi constitucional à luz do art. 5º, XI da CF/88 e do Tema 280 do STF?\n2. Quais garantias constitucionais do preso devem ser observadas na abordagem e condução (art. 5º, LXI a LXIV da CF/88 e Súmula Vinculante 11 do STF)?\n3. Qual é o diploma estadual que rege os direitos e deveres dos policiais militares do Tocantins e por que não se aplica o Estatuto da Polícia Civil?',
     padraoRespostaOficial:
       'Espelho de Resposta PMTO:\n\n1. Licitude do Ingresso Domiciliar: Nos termos do art. 5º, XI da CF/88, admite-se a entrada sem consentimento e sem mandado a qualquer hora em caso de flagrante delito, desastre ou para prestar socorro. No caso concreto, havia fundadas razões prévias e objetivas (perseguição imediata pós-roubo, indicação da vítima e pedido de socorro), satisfazendo o Tema 280 do STF (RE 603.616).\n\n2. Garantias do Preso e Uso de Algemas: Deve-se assegurar integridade física e moral, informação do direito ao silêncio (nemo tenetur se detegere), comunicação imediata da prisão ao juiz e à família, e identificação dos responsáveis pela prisão. O uso de algemas deve respeitar a Súmula Vinculante 11 do STF (excepcionalidade: resistência, fundado receio de fuga ou perigo à integridade física, justificado por escrito).\n\n3. Regime Jurídico Específico: A PMTO rege-se pela Lei Estadual TO nº 2.578/2012 (Estatuto Militar) e pela LC TO nº 128/2021 (Organização Básica), além da Lei Federal nº 14.751/2023. Não se aplica a Lei TO nº 3.461/2019 (exclusiva da Polícia Civil do TO) nem a Lei nº 1.818/2007 (servidores civis).',
     criteriosAvaliacao: [
       { criterio: 'Art. 5º, XI CF e Tema 280 STF (Fundadas Razões)', pesoMaximo: 7, descricao: 'Explicar a exceção de flagrante e socorro com fundadas razões objetivas.' },
       { criterio: 'Garantias do Preso e Súmula Vinculante 11 STF', pesoMaximo: 6, descricao: 'Listar direito ao silêncio, comunicação imediata e requisitos para algemas.' },
       { criterio: 'Segurança Jurídica Estadual (Lei TO 2.578/12 e LC 128/21)', pesoMaximo: 4, descricao: 'Separar rigorosamente o estatuto militar do estatuto da Polícia Civil TO (3.461/19).' },
-      { criterio: 'Linguagem Formal e Estrutura Argumentativa FGV', pesoMaximo: 3, descricao: 'Coesão e objetividade sem redundâncias.' },
+      { criterio: 'Linguagem Formal e Estrutura Argumentativa', pesoMaximo: 3, descricao: 'Coesão e objetividade sem redundâncias.' },
     ],
     dicasRedacaoBanca: [
-      'A FGV valoriza aplicação direta de normas ao caso concreto, evitando transcrições genéricas.',
+      'Aplique a norma ao caso concreto e evite transcrições genéricas.',
       'Cite expressamente: SV 11 STF, Tema 280 STF, Lei TO 2.578/2012 e LC TO 128/2021.',
     ],
   },
@@ -92,7 +92,7 @@ export const CASOS_DISCURSIVOS_MILITARES: ProvaDiscursivaCaso[] = [
   {
     id: 'discursiva-pmce-01',
     concursoId: 'pmce-soldado',
-    titulo: 'Estudo de Caso PMCE (IDECAN): Código Disciplinar (Lei 13.407/03), Lei 13.967/19 e Garantias Processuais',
+    titulo: 'Estudo de Caso PMCE: Código Disciplinar (Lei 13.407/03), Lei 13.967/19 e Garantias Processuais',
     contextoCasoPratico:
       'Um Soldado da PMCE com 4 anos de serviço no comportamento "Ótimo" deixa de cumprir uma ordem legal de rotina durante a troca de turno, gerando atraso na saída da viatura. Seu superior imediato cogita aplicar de plano, sem instauração de procedimento contraditório, uma "prisão disciplinar administrativa de 4 dias" no alojamento do batalhão, alegando tratar-se de transgressão "gravíssima".',
     perguntaComando:
@@ -106,7 +106,7 @@ export const CASOS_DISCURSIVOS_MILITARES: ProvaDiscursivaCaso[] = [
       { criterio: 'Clareza, Objetividade e Norma Padrão', pesoMaximo: 2, descricao: 'Redação técnico-administrativa impecável.' },
     ],
     dicasRedacaoBanca: [
-      'A banca IDECAN adora misturar categorias do CTB ("gravíssima") com o CDM-CE.',
+      'Não importe a categoria "gravíssima", que é do CTB: o CDM-CE só tem leve, média e grave.',
       'ADI 6.595: o STF invalidou a proibição federal. Isso não autoriza sanção sem previsão legal ou defesa.',
     ],
   },

@@ -23,7 +23,7 @@ export const TEORIA_ENFERMAGEM_SUTRAN: ModuloDisciplinaTeoria[] = [
           'CF/88 Art. 199: iniciativa privada em caráter complementar (preferência para filantrópicas/sem fins lucrativos)',
         ],
         resumoDoutrinario:
-          'O Sistema Único de Saúde (SUS) estrutura-se a partir dos artigos 196 a 200 da Constituição Federal de 1988, regulamentado pela Lei Orgânica da Saúde (Lei nº 8.080/1990) e pela Lei nº 8.142/1990, que disciplina a participação comunitária e as transferências intergovernamentais. Os princípios doutrinários ou finalísticos orientam a concepção de justiça sanitária (Universalidade, Integralidade e Equidade), enquanto as diretrizes organizativas definem a forma de gestão (Descentralização com direção única em cada esfera, Regionalização, Hierarquização, Resolubilidade e Participação Social). Na Lei nº 8.142/90, a Conferência de Saúde avalia a situação e propõe diretrizes a cada quatro anos, enquanto o Conselho de Saúde possui caráter permanente e deliberativo com composição paritária: 50% de usuários, 25% de trabalhadores da saúde e 25% de gestores/prestadores de serviço.',
+          'O Sistema Único de Saúde (SUS) estrutura-se a partir dos artigos 196 a 200 da Constituição Federal de 1988, regulamentado pela Lei Orgânica da Saúde (Lei nº 8.080/1990) e pela Lei nº 8.142/1990, que disciplina a participação comunitária e as transferências intergovernamentais. Os princípios doutrinários ou finalísticos orientam a concepção de justiça sanitária (Universalidade, Integralidade e Equidade), enquanto as diretrizes organizativas definem a forma de gestão (Descentralização com direção única em cada esfera, Regionalização, Hierarquização, Resolubilidade e Participação Social). Na Lei nº 8.142/90, a Conferência de Saúde avalia a situação e propõe diretrizes a cada quatro anos, enquanto o Conselho de Saúde possui caráter permanente e deliberativo com composição paritária: metade das vagas é dos usuários. A divisão da outra metade em 25% de trabalhadores e 25% de gestores e prestadores vem da Resolução CNS nº 453/2012.',
         secoesDoutrina: [
           {
             titulo: '1. Base Constitucional (Arts. 196 a 200 da CF/88) e Iniciativa Privada',
@@ -58,10 +58,10 @@ export const TEORIA_ENFERMAGEM_SUTRAN: ModuloDisciplinaTeoria[] = [
           {
             titulo: '4. Lei nº 8.142/90 — Controle Social, Paridade e Repasses Fundo a Fundo',
             conteudo:
-              'A Lei nº 8.142/1990 nasceu após os vetos presidenciais aos artigos de participação popular da Lei 8.080/90 e consagrou duas instâncias colegiadas obrigatórias em cada esfera de governo: a Conferência de Saúde e o Conselho de Saúde. A Conferência reúne-se a cada 4 anos com representação dos vários segmentos sociais para avaliar a situação de saúde e propor diretrizes. O Conselho de Saúde atua em caráter permanente e deliberativo, formulando estratégias e controlando a execução da política de saúde, inclusive nos aspectos econômicos e financeiros, com decisões homologadas pelo chefe do poder legalmente constituído. A representação dos usuários é paritária em relação ao conjunto dos demais segmentos: 50% usuários, 25% profissionais/trabalhadores de saúde e 25% governo + prestadores de serviço. Para receber recursos federais fundo a fundo, o município precisa comprovar seis requisitos: Fundo de Saúde, Conselho de Saúde, Plano de Saúde, Relatórios de Gestão, contrapartida no orçamento e comissão de elaboração do PCCS (Plano de Carreira, Cargos e Salários).',
+              'A Lei nº 8.142/1990 nasceu após os vetos presidenciais aos artigos de participação popular da Lei 8.080/90 e consagrou duas instâncias colegiadas obrigatórias em cada esfera de governo: a Conferência de Saúde e o Conselho de Saúde. A Conferência reúne-se a cada 4 anos com representação dos vários segmentos sociais para avaliar a situação de saúde e propor diretrizes. O Conselho de Saúde atua em caráter permanente e deliberativo, formulando estratégias e controlando a execução da política de saúde, inclusive nos aspectos econômicos e financeiros, com decisões homologadas pelo chefe do poder legalmente constituído. A representação dos usuários é paritária em relação ao conjunto dos demais segmentos: 50% das vagas são dos usuários. A divisão da outra metade em 25% de trabalhadores e 25% de gestores e prestadores vem da Resolução CNS nº 453/2012. Para receber recursos federais fundo a fundo, o município precisa comprovar seis requisitos: Fundo de Saúde, Conselho de Saúde, Plano de Saúde, Relatórios de Gestão, contrapartida no orçamento e comissão de elaboração do PCCS (Plano de Carreira, Cargos e Salários).',
             pontosChave: [
               'Conferência = 4 em 4 anos (avaliar e propor diretrizes).',
-              'Conselho = permanente, deliberativo e paritário (50% usuários / 25% trabalhadores / 25% gestores e prestadores).',
+              'Conselho = permanente, deliberativo e paritário: 50% usuários (lei); 25% trabalhadores e 25% gestores e prestadores (Resolução CNS nº 453/2012).',
               'Requisitos para repasse (Art. 4º): Fundo, Conselho, Plano, Relatório de Gestão, Contrapartida e PCCS.',
             ],
           },
@@ -73,7 +73,7 @@ export const TEORIA_ENFERMAGEM_SUTRAN: ModuloDisciplinaTeoria[] = [
             ['Periodicidade', 'A cada 4 anos (ordinariamente)', 'Caráter permanente (reuniões periódicas mensais)'],
             ['Natureza / Função', 'Avaliar a situação e propor diretrizes', 'Formular estratégias e fiscalizar (deliberativo)'],
             ['Convocação', 'Poder Executivo ou extraordinariamente pelo Conselho', 'Regimento interno próprio do colegiado'],
-            ['Composição Paritária', '50% usuários / 25% trabalhadores / 25% gestores e prestadores', '50% usuários / 25% trabalhadores / 25% gestores e prestadores'],
+            ['Composição Paritária', '50% usuários / 50% demais segmentos', '50% usuários / 50% demais segmentos (25% + 25% pela Resolução CNS nº 453/2012)'],
           ],
         },
         mnemonicos: [
