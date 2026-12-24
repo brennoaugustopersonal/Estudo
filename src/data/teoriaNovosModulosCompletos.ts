@@ -92,7 +92,7 @@ export const TEORIA_NOVOS_MODULOS_COMPLETOS: ModuloDisciplinaTeoria[] = [
         },
         jurisprudenciaVinculada: [
           'Resolução CONTRAN nº 798/2020 (Requisitos técnicos de fiscalização eletrônica de velocidade)',
-          'Manual Técnico de Perícia de Acidentes de Trânsito — PRF',
+          'CTB, arts. 28 e 29: domínio do veículo e distância de segurança',
         ],
         mnemonicos: [
           {
@@ -221,7 +221,7 @@ export const TEORIA_NOVOS_MODULOS_COMPLETOS: ModuloDisciplinaTeoria[] = [
             'Acima de 72 km/h ocorre perda de aderência lateral independentemente de ser um carro popular ou uma carreta.',
         },
         jurisprudenciaVinculada: [
-          'Resolução CONTRAN nº 798/2020 e Manual de Engenharia de Tráfego (DNIT — superelevação de curvas)',
+          'Resolução CONTRAN nº 798/2020 e Manual de Projeto Geométrico de Rodovias Rurais (DNER, 1999 — superelevação de curvas)',
         ],
         mnemonicos: [
           {
@@ -429,13 +429,13 @@ export const TEORIA_NOVOS_MODULOS_COMPLETOS: ModuloDisciplinaTeoria[] = [
               'Para um caminhão ou ponte estar em equilíbrio estático, exige-se equilíbrio de translação (∑F = 0) e de rotação (∑τ = 0, onde torque τ = F · d · senθ). A fiscalização de peso por eixo (balança rodoviária PRF) evita que a concentração excessiva de carga no eixo traseiro eleve o momento fletor no asfalto e retire pressão de contato dos pneus dianteiros (direção), comprometendo a dirigibilidade.',
             pontosChave: [
               'Maior braço de alavanca (d) ⇒ maior torque para a mesma força (chave de roda longa).',
-              'Empurro para baixo no centro de gravidade melhora estabilidade longitudinal.',
+              'Centro de gravidade mais baixo melhora a estabilidade do veículo.',
             ],
           },
           {
             titulo: '4. Ondulatória: Efeito Doppler em Radares Móveis',
             conteudo:
-              'Radares do tipo pistola/Doppler utilizados por policiais rodoviários emitem ondas eletromagnéticas de frequência conhecida f₀ que refletem no veículo em movimento e retornam com frequência alterada f. Se o veículo se aproxima do radar, a frequência percebida aumenta (f > f₀); se se afasta, diminui (f < f₀). A diferença Δf permite calcular com precisão a velocidade radial do veículo. Lembre-se: ondas eletromagnéticas propagam-se no vácuo à velocidade c = 3 × 10⁸ m/s, mas sofrem atenuação ou espalhamento em neblina intensa (luz amarela/baixa penetra melhor que farol alto refletido nas gotículas).',
+              'Radares do tipo pistola/Doppler utilizados por policiais rodoviários emitem ondas eletromagnéticas de frequência conhecida f₀ que refletem no veículo em movimento e retornam com frequência alterada f. Se o veículo se aproxima do radar, a frequência percebida aumenta (f > f₀); se se afasta, diminui (f < f₀). A diferença Δf permite calcular com precisão a velocidade radial do veículo. Lembre-se: ondas eletromagnéticas propagam-se no vácuo à velocidade c = 3 × 10⁸ m/s, mas sofrem atenuação ou espalhamento em neblina intensa: o farol alto reflete nas gotículas e ofusca o próprio condutor.',
             pontosChave: [
               'Efeito Doppler: aproximação → maior frequência; afastamento → menor frequência.',
               'Em neblina densa, farol alto prejudica a visão devido ao espalhamento/reflexão difusa para os olhos do condutor.',

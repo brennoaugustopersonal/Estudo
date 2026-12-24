@@ -517,7 +517,7 @@ export const TEORIA_MESTRE_TRANSITO: Record<string, ComplementoMestreTopico> = {
       {
         titulo: '5. Sinais de Regulamentação "Proibido Parar e Estacionar" (R-6c) vs. "Proibido Estacionar" (R-6a)',
         conteudo:
-          'Pegadinha visual clássica: (a) R-6a ("Proibido Estacionar"): círculo com UMA faixa diagonal vermelha sobre a letra "E" — permite parar momentaneamente para embarque/desembarque! (b) R-6b ("Estacionamento Regulamentado"): sem barra vermelha, fundo branco/azul indicando área permitida (muitas vezes com informação adicional de horário/vaga). (c) R-6c ("Proibido Parar e Estacionar"): círculo com DUAS faixas cruzadas em "X" vermelho sobre a letra "E" — proíbe inclusive imobilização rápida para embarque/desembarque! Além disso, placas de advertência com fundo LARANJA indicam sinalização temporária de obras.',
+          'Pegadinha visual clássica: (a) R-6a ("Proibido Estacionar"): círculo com UMA faixa diagonal vermelha sobre a letra "E" — permite parar momentaneamente para embarque/desembarque! (b) R-6b ("Estacionamento Regulamentado"): letra "E" em fundo branco com orla vermelha e sem tarja, indicando área permitida (muitas vezes com informação adicional de horário/vaga). (c) R-6c ("Proibido Parar e Estacionar"): círculo com DUAS faixas cruzadas em "X" vermelho sobre a letra "E" — proíbe inclusive imobilização rápida para embarque/desembarque! Além disso, placas de advertência com fundo LARANJA indicam sinalização temporária de obras.',
         pontosChave: [
           '1 risco diagonal (R-6a): proibido ESTACIONAR (parada para embarque/desembarque é permitida!).',
           '2 riscos em X (R-6c): proibido PARAR E ESTACIONAR (nem para embarque rápido!).',
@@ -542,21 +542,21 @@ export const TEORIA_MESTRE_TRANSITO: Record<string, ComplementoMestreTopico> = {
       {
         titulo: '4. Limites Máximos de Peso e Dimensões (Res. CONTRAN 882/2021)',
         conteudo:
-          'A Resolução CONTRAN nº 882/2021 (revogou a antiga 210/2006) fixa os limites gerais para trânsito sem Autorização Especial de Trânsito (AET): Largura máxima = 2,60 m; Altura máxima = 4,40 m; Comprimento total: veículo não articulado = 14,00 m | veículo articulado com 2 unidades (ônibus) = 18,60 m | combinação com caminhão-trator e semirreboque = 18,60 m | combinação com 2+ unidades (rodotrem/bitrem) = 19,80 m (sem AET; até 30 m com AET!). Quanto ao Peso Bruto Total (PBT) / PBTC: eixo simples isolado de 2 pneumáticos = 6 t | eixo simples de 4 pneumáticos = 10 t | eixo tandem duplo = 17 t | tandem triplo = 25,5 t. A tolerância legal na pesagem (art. 99 CTB / Lei 14.229/2021) é de 5% no PBT e 12,5% no peso por eixo!',
+          'A Resolução CONTRAN nº 882/2021 (revogou a antiga 210/2006) fixa os limites gerais para trânsito sem Autorização Especial de Trânsito (AET): Largura máxima = 2,60 m; Altura máxima = 4,40 m; Comprimento total: veículo não articulado = 14,00 m | ônibus articulado = 19,80 m | caminhão-trator e semirreboque = 18,60 m | caminhão ou ônibus com reboque = 19,80 m | mais de duas unidades (rodotrem/bitrem) = 19,80 m (sem AET; até 30 m com AET!). Quanto ao Peso Bruto Total (PBT) / PBTC: eixo simples isolado de 2 pneumáticos = 6 t | eixo simples de 4 pneumáticos = 10 t | eixo tandem duplo = 17 t | tandem triplo = 25,5 t. A tolerância legal na pesagem (art. 99 CTB / Lei 14.229/2021) é de 5% no PBT e 12,5% no peso por eixo! Veículos com PBT ou PBTC de até 50 t são fiscalizados só pelo peso total.',
         pontosChave: [
           'Dimensões máximas sem AET: Largura 2,60 m | Altura 4,40 m | Comprimento 14 m / 18,60 m / 19,80 m.',
           'Tolerâncias de pesagem (pós-Lei 14.229/2021): 5% no PBT/PBTC e 12,5% por eixo!',
-          'Transbordo de carga (art. 269, V): medida administrativa aplicável quando houver excesso de peso.',
+          'Transbordo de carga (art. 269, VIII): medida administrativa aplicável quando houver excesso de peso.',
         ],
       },
       {
-        titulo: '5. Equipamentos Obrigatórios (Res. CONTRAN 912/2022) e Responsabilidade',
+        titulo: '5. Equipamentos Obrigatórios (Res. CONTRAN 993/2023) e Responsabilidade',
         conteudo:
-          'A Resolução CONTRAN nº 912/2022 lista os equipamentos obrigatórios dos veículos automotores (cinto de segurança, encosto de cabeça, espelhos retrovisores, limpador/lavador de para-brisa, buzina, macaco, chave de roda, triângulo, pneu sobressalente/estepe — exceto veículos com run-flat ou kit de reparo aprovado!, tacógrafo obrigatório para transporte de escolares, passageiros >10 lugares e carga com PBT >4.536 kg). ATENÇÃO: o extintor de incêndio (ABC) tornou-se FACULTATIVO para automóveis, utilitários, camionetas e caminhonetes desde 2015, permanecendo OBRIGATÓRIO para caminhões, ônibus, micro-ônibus, escolares e transporte de produtos inflamáveis!',
+          'A Resolução CONTRAN nº 993/2023 (que revogou a 912/2022) lista os equipamentos obrigatórios dos veículos automotores (cinto de segurança, encosto de cabeça, espelhos retrovisores, limpador/lavador de para-brisa, buzina, macaco, chave de roda, triângulo, pneu sobressalente/estepe — exceto veículos com run-flat ou kit de reparo aprovado!, tacógrafo obrigatório para transporte de escolares, passageiros >10 lugares e carga com PBT >4.536 kg). ATENÇÃO: o extintor de incêndio (ABC) tornou-se FACULTATIVO para automóveis, utilitários, camionetas e caminhonetes desde 2015, permanecendo OBRIGATÓRIO para caminhões, ônibus, micro-ônibus, escolares e transporte de produtos inflamáveis!',
         pontosChave: [
           'Extintor ABC: FACULTATIVO em automóveis de passeio; OBRIGATÓRIO em ônibus, escolares, caminhões e inflamáveis.',
           'Tacógrafo: obrigatório em veículos escolares, passageiros (>10 lugares) e carga (PBT >4.536 kg).',
-          'Excesso de peso: responsabilidade do embarcador (nota fiscal única acima do limite) ou transportador (várias notas / carga excedida).',
+          'Excesso de peso (CTB, art. 257, §§ 4º a 6º): responde o embarcador se for o único remetente e declarar peso menor que o aferido; o transportador, se a carga de vários embarcadores passar do PBT; os dois, se o peso declarado já superar o limite legal.',
         ],
       },
     ],
@@ -566,7 +566,7 @@ export const TEORIA_MESTRE_TRANSITO: Record<string, ComplementoMestreTopico> = {
         pegadinha: 'Usar a antiga tolerância de 10% por eixo ou aplicar 12,5% sobre o PBT total do veículo.',
       },
       {
-        certo: 'Para automóveis de passeio e caminhonetes, o porte de extintor de incêndio é facultativo desde a Res. CONTRAN 556/2015 (mantida na 912/2022).',
+        certo: 'Para automóveis de passeio e caminhonetes, o porte de extintor de incêndio é facultativo desde a Res. CONTRAN 556/2015 (hoje, Res. 919/2022).',
         pegadinha: 'Dizer que dirigir automóvel de passeio sem extintor gera infração grave e retenção.',
       },
     ],

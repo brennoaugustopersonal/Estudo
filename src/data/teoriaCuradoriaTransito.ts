@@ -144,7 +144,7 @@ export const CURADORIA_TRANSITO: Record<string, CuradoriaTopicoTeoria> = {
       colunas: ['Veículo', 'Características', 'Exigências'],
       linhas: [
         ['Bicicleta elétrica', 'Motor auxiliar só com pedalada (sem acelerador), até 1.000 W e 32 km/h', 'Dispensa habilitação, registro e placa; exige indicador de velocidade, campainha, sinalização noturna e retrovisor esquerdo'],
-        ['Equipamento autopropelido', 'Patinetes e monociclos elétricos de até 32 km/h e até 70 cm de largura', 'Dispensa habilitação e registro · Calçadas: até 6 km/h · Ciclovias: até 20 km/h'],
+        ['Equipamento autopropelido', 'Patinetes e monociclos elétricos de até 32 km/h e até 70 cm de largura', 'Dispensa habilitação e registro · Calçadas: até 6 km/h · Ciclovias: velocidade definida pelo órgão de trânsito da via'],
         ['Ciclomotor', 'Até 50 cilindradas ou motor elétrico de até 4 kW, velocidade máxima de 50 km/h', 'Exige registro, licenciamento, placa, capacete e ACC ou CNH categoria A'],
         ['Alcoolemia', 'O condutor de ciclomotor também se sujeita aos arts. 165, 165-A e 306', 'Mesmo rigor aplicado aos demais veículos automotores'],
       ],

@@ -47,7 +47,7 @@ export const TEORIA_APROFUNDAMENTO_CONTRAN: Record<string, ConteudoAprofundadoTo
       },
     ],
     dicasProva: [
-      'Quando o veículo tiver dois passageiros sem cinto (motorista + carona) ou ambos sem capacete em motocicleta -> lavra-se APENAS UM AIT de Art. 167 (ou Art. 244 I/II) especificando na observação quem estava sem cinto/capacete (para não gerar duas multas pelo mesmo fato na mesma autuação de cinto!).',
+      'Condutor e passageiro sem cinto ao mesmo tempo: lavra-se um único auto pelo art. 167 do CTB, e o agente anota nas observações quem estava sem o cinto.',
       'Faltar preenchimento do campo obrigatório previsto na ficha do MBFT ou erro formal essencial (como placa trocada/tipificação incoerente) impõe o cancelamento/inconsistência do AIT pela autoridade (Art. 281 § único I CTB)!',
     ],
     pegadinhasComparadas: [
@@ -180,7 +180,7 @@ export const TEORIA_APROFUNDAMENTO_CONTRAN: Record<string, ConteudoAprofundadoTo
         pontosChave: [
           'AQUAPLANAGEM / HIDROPLANAGEM (acontece quando camada de água impede contato do pneu com o asfalto): NUNCA pisar bruscamente no freio nem girar o volante com força! Deve-se TIRAR O PÉ DO ACELERADOR suavemente, segurar firme o volante reto e aguardar os pneus retomarem aderência!',
           'Regra dos 2 Segundos (Distância de Seguimento em condições normais): marque um ponto fixo à frente; quando o veículo da frente passar por ele, conte "mil e um, mil e dois" (sob chuva, neblina ou pista escorregadia, dobre para 4 a 6 segundos!).',
-          'Tipos de colisão: Colisão frontal (mais letal!), colisão com o veículo da frente (falta de distância de seguimento), colisão com o veículo de trás (frear bruscamente sem sinalizar/observar retrovisor — lembre-se da "dica": acelere levemente se possível ou libere espaço se perceber colisão traseira iminente!), colisão nos cruzamentos.',
+          'Tipos de colisão: Colisão frontal (mais letal!), colisão com o veículo da frente (falta de distância de seguimento), colisão com o veículo de trás (frear bruscamente, sem sinalizar nem olhar o retrovisor), colisão nos cruzamentos.',
         ],
       },
       {
@@ -262,18 +262,18 @@ export const TEORIA_APROFUNDAMENTO_CONTRAN: Record<string, ConteudoAprofundadoTo
       {
         titulo: '1. Sinalização Vertical (Regulamentação, Advertência e Indicação) na Res. CONTRAN 973/22',
         conteudo:
-          'A Resolução CONTRAN nº 973/2022 padroniza todos os sinais viários brasileiros. Regras críticas que caem nas provas: (1) REGULAMENTAÇÃO (Série "R"): informa obrigações, limitações, proibições ou restrições — sua violação constitui INFRAÇÃO DO CTB! Exemplos críticos de diferença de placas: R-6a ("Proibido Estacionar" — 1 faixa diagonal vermelha = PODE PARAR para embarque/desembarque, só não pode estacionar!); R-6c ("Proibido Parar e Estacionar" — 2 faixas em X vermelho = NÃO pode nem parar nem estacionar!); R-15 ("Altura Máxima Permitida"); R-16 ("Largura Máxima"); R-17 ("Peso Bruto Total Máximo Permitido"); R-18 ("Comprimento Máximo")! (2) ADVERTÊNCIA (Série "A"): adverte sobre condições potencialmente perigosas na via, indicando sua natureza (fundo amarelo) — atenção a placas de ponte móvel, projeção de cascalho, pistas divididas e curva acentuada vs curva simples!',
+          'A Resolução CONTRAN nº 973/2022 padroniza todos os sinais viários brasileiros. Regras críticas que caem nas provas: (1) REGULAMENTAÇÃO (Série "R"): informa obrigações, limitações, proibições ou restrições — sua violação constitui INFRAÇÃO DO CTB! Exemplos críticos de diferença de placas: R-6a ("Proibido Estacionar" — 1 faixa diagonal vermelha = PODE PARAR para embarque/desembarque, só não pode estacionar!); R-6c ("Proibido Parar e Estacionar" — 2 faixas em X vermelho = NÃO pode nem parar nem estacionar!); R-14 ("Peso Bruto Total Máximo Permitido"); R-15 ("Altura Máxima Permitida"); R-16 ("Largura Máxima Permitida"); R-17 ("Peso Máximo Permitido por Eixo"); R-18 ("Comprimento Máximo Permitido")! (2) ADVERTÊNCIA (Série "A"): adverte sobre condições potencialmente perigosas na via, indicando sua natureza (fundo amarelo) — atenção a placas de ponte móvel, projeção de cascalho, pistas divididas e curva acentuada vs curva simples!',
         pontosChave: [
           'ATENÇÃO À DIFERENÇA ENTRE R-6a (1 traço) E R-6c (X): R-6a proíbe apenas ESTACIONAR (permite parada rápida de embarque/desembarque de passageiros); R-6c proíbe PARAR E ESTACIONAR!',
-          'Placas de Obras / Sinalização Temporária (Anexo IX da Res. 973/22): possuem fundo LARANJA! (Não confunda com Advertência permanente, que é AMARELA!).',
+          'Placas de Obras / Sinalização Temporária (Volume VII do Manual, Anexo VII da Res. 973/22): possuem fundo LARANJA! (Não confunda com Advertência permanente, que é AMARELA!).',
         ],
       },
       {
         titulo: '2. Sinalização Horizontal (Cores, Dimensões) e Dispositivos Auxiliares / Semafóricos',
         conteudo:
-          'Na Sinalização Horizontal (pintura no pavimento): (1) AMARELA: regula fluxos de sentidos opostos, delimita espaços proibidos para estacionamento/parada e marca obstáculos; (2) BRANCA: regula fluxos de mesmo sentido, delimita trechos de pista/acostamento, faixas de travessia de pedestres e inscrições no pavimento ("PARE", setas direcionais); (3) VERMELHA: demarca ciclovias/ciclofaixas e símbolos de cruz/pronto-socorro; (4) AZUL: demarca áreas especiais de estacionamento (idoso/PCD); (5) PRETA: usada para dar contraste entre o pavimento claro (concreto) e a pintura branca/amarela! Dispositivos auxiliares: tachas ("olho de gato"), tachões, balizadores, cones, cavaletes, barreiras, defensas metálicas!',
+          'Na Sinalização Horizontal (pintura no pavimento): (1) AMARELA: regula fluxos de sentidos opostos, delimita espaços proibidos para estacionamento/parada e marca obstáculos; (2) BRANCA: regula fluxos de mesmo sentido, delimita trechos de pista/acostamento, faixas de travessia de pedestres e inscrições no pavimento ("PARE", setas direcionais); (3) VERMELHA: demarca ciclovias/ciclofaixas e símbolos de cruz/pronto-socorro; (4) AZUL: símbolo das vagas reservadas a pessoas com deficiência; (5) PRETA: usada para dar contraste entre o pavimento claro (concreto) e a pintura branca/amarela! Dispositivos auxiliares: tachas ("olho de gato"), tachões, balizadores, cones, cavaletes, barreiras, defensas metálicas!',
         pontosChave: [
-          'Tachas refletivas bidirecionais no eixo: refletivo AMARELO = pista dupla mão / sentidos opostos; refletivo BRANCO = mesmo sentido; refletivo VERMELHO = borda direita ou indicação de contramão/perigo!',
+          'Tachas refletivas bidirecionais no eixo: refletivo AMARELO = pista dupla mão / sentidos opostos; refletivo BRANCO = mesmo sentido; refletivo VERMELHO = em pista simples de mão dupla, junto à linha de bordo do sentido oposto!',
           'Semáforo com luz AMARELA INTERMITENTE (piscando): indica CUIDADO / ATENÇÃO (não é falha obrigatória que manda parar — o condutor reduz a velocidade e respeita a preferência das normas gerais!). Luz VERMELHA INTERMITENTE = Parada Obrigatória (comum em cruzamento rodoferroviário)!',
         ],
       },
@@ -355,12 +355,12 @@ export const TEORIA_APROFUNDAMENTO_CONTRAN: Record<string, ConteudoAprofundadoTo
         ],
       },
       {
-        titulo: '2. Equipamentos Obrigatórios (Res. 993/23 & 912/22) e Transporte de Cargas Indivisíveis',
+        titulo: '2. Equipamentos Obrigatórios (Res. 993/2023) e Transporte de Cargas Indivisíveis',
         conteudo:
-          'Equipamentos obrigatórios básicos dos automóveis (Art. 105 CTB + Res. 912/22 & 993/23): para-choques, espelhos retrovisores (interno e externos), limpador de para-brisa, lavador de para-brisa, pala interna de proteção solar, faróis principais, lanternas, velocímetro, buzina, cinto de segurança para todos os ocupantes, extintor de incêndio (OPCIONAL para carros de passeio/utilitários/camionetas desde 2015, MAS OBRIGATÓRIO para caminhões, ônibus, micro-ônibus, veículos de carga inflamável/explosiva e táxis/escolares!), estepe/macaco/chave de roda e TRIÂNGULO de sinalização, além de registrador instantâneo de velocidade e tempo (TACÓGRAFO) para transporte de escolares, passageiros > 10 lugares e carga com PBT > 4.536 kg (CTB, art. 105, II)!',
+          'Equipamentos obrigatórios básicos dos automóveis (Art. 105 CTB + Res. 993/2023): para-choques, espelhos retrovisores (interno e externos), limpador de para-brisa, lavador de para-brisa, pala interna de proteção solar, faróis principais, lanternas, velocímetro, buzina, cinto de segurança para todos os ocupantes, extintor de incêndio (OPCIONAL para carros de passeio/utilitários/camionetas desde 2015, MAS OBRIGATÓRIO para caminhões, caminhões-tratores, ônibus, micro-ônibus, transporte coletivo de passageiros e produtos inflamáveis: Res. 919/2022!), estepe/macaco/chave de roda e TRIÂNGULO de sinalização, além de registrador instantâneo de velocidade e tempo (TACÓGRAFO) para transporte de escolares, passageiros > 10 lugares e carga com PBT > 4.536 kg (CTB, art. 105, II)!',
         pontosChave: [
-          'Cuidado com o EXTINTOR DE INCÊNDIO: É FACULTATIVO em automóveis particulares comuns (desde a Res. 556/15 consolidada na 993/23), mas CONTINUA OBRIGATÓRIO em caminhões, caminhão-trator, micro-ônibus, ônibus, veículos destinados a produtos inflamáveis e transporte coletivo/escolar!',
-          'Transporte de carga excedendo as dimensões laterais/traseiras em caminhonete ou caminhão (Res. 955/22): admite excesso traseiro limitado apenas mediante sinalização luminosa/refletora e autorização nas regras da resolução, nunca podendo exceder a largura máxima do veículo sem AET.',
+          'Cuidado com o EXTINTOR DE INCÊNDIO: É FACULTATIVO em automóveis particulares comuns (desde a Res. 556/2015; hoje, Res. 919/2022), mas CONTINUA OBRIGATÓRIO em caminhões, caminhão-trator, micro-ônibus, ônibus, veículos destinados a produtos inflamáveis e transporte coletivo/escolar!',
+          'Carga em caminhonete, camioneta, utilitário ou automóvel (Res. 955/2022): não pode passar dos limites de peso e dimensões do CONTRAN. Se a carga encobrir a sinalização ou a placa traseira, o veículo precisa de régua de sinalização e de segunda placa.',
         ],
       },
     ],

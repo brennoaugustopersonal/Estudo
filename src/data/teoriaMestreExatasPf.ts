@@ -93,7 +93,7 @@ export const TEORIA_MESTRE_EXATAS_PF: Record<string, ComplementoMestreTopico> = 
       {
         titulo: '5. Demonstração do Resultado do Exercício (DRE — Art. 187 Lei 6.404/76)',
         conteudo:
-          'Memorize a cascata da DRE: Receita Bruta → (−) Deduções (impostos sobre vendas ICMS/PIS/COFINS, devoluções, abatimentos e descontos incondicionais — ATENÇÃO: descontos financeiros/condicionais vão em Despesas Financeiras, NÃO em deduções!) = Receita Líquida → (−) CMV/CPV/CSP = Lucro Bruto → (−) Despesas Operacionais (Vendas, Gerais e Administrativas, Resultado Financeiro Líquido, Equivalência Patrimonial) → (+/−) Outras Receitas/Despesas (ex.: ganho/perda na venda de imobilizado) = LAIR (Lucro Antes do IR/CSLL) → (−) Provisão IR e CSLL → (−) Participações estatutárias (mnemônico DE-E-A-P-P: Debêntures, Empregados, Administradores, Partes Beneficiárias, Previdência/Contribuição de empregados — calculadas nessa EXATA ordem sobre o lucro após prejuízos fiscais!) = Lucro Líquido do Exercício!',
+          'Memorize a cascata da DRE: Receita Bruta → (−) Deduções (impostos sobre vendas ICMS/PIS/COFINS, devoluções, abatimentos e descontos incondicionais — ATENÇÃO: descontos financeiros/condicionais vão em Despesas Financeiras, NÃO em deduções!) = Receita Líquida → (−) CMV/CPV/CSP = Lucro Bruto → (−) Despesas Operacionais (Vendas, Gerais e Administrativas, Resultado Financeiro Líquido, Equivalência Patrimonial) → (+/−) Outras Receitas/Despesas (ex.: ganho/perda na venda de imobilizado) = LAIR (Lucro Antes do IR/CSLL) → (−) Provisão IR e CSLL → (−) Participações estatutárias (mnemônico DE-E-A-P-P: Debêntures, Empregados, Administradores, Partes Beneficiárias, Previdência/Contribuição de empregados — calculadas nessa EXATA ordem sobre o lucro que resta após os prejuízos acumulados e a provisão para o imposto de renda, arts. 189 e 190 da Lei 6.404/76!) = Lucro Líquido do Exercício!',
         pontosChave: [
           'Desconto INCONDICIONAL (comercial) = dedução da Receita Bruta. Desconto CONDICIONAL (financeiro) = Despesa Financeira!',
           'Ordem das participações na DRE (DE-E-A-P-P): Debêntures → Empregados → Administradores → Partes Beneficiárias → Previdência.',
@@ -153,7 +153,7 @@ export const TEORIA_MESTRE_EXATAS_PF: Record<string, ComplementoMestreTopico> = 
       {
         titulo: '4. Fórmulas de Lançamento (1ª a 4ª), Livro Diário vs. Razão e Balancete',
         conteudo:
-          'Classifique as 4 fórmulas de lançamento no Livro Diário: 1ª fórmula (1D / 1C — "11"); 2ª fórmula (1D / vários C — "12"); 3ª fórmula (vários D / 1C — "21"); 4ª fórmula (vários D / vários C — "22"). O Livro Diário é obrigatório pelo Código Civil (art. 1.179) e registra os fatos em ordem CRONOLÓGICA. O Livro Razão é obrigatório pela legislação fiscal (e facultativo no Código Civil) e organiza os lançamentos por CONTA (permite ver o saldo de cada conta!). O Balancete de Verificação confronta a soma dos saldos devedores com a soma dos credores (D = C): atenção, um balancete fechado com D = C NÃO garante ausência de erros (erros de inversão de contas, omissão total ou valor errado em ambos os lados passam despercebidos!).',
+          'Classifique as 4 fórmulas de lançamento no Livro Diário: 1ª fórmula (1D / 1C — "11"); 2ª fórmula (1D / vários C — "12"); 3ª fórmula (vários D / 1C — "21"); 4ª fórmula (vários D / vários C — "22"). O Livro Diário é obrigatório pelo Código Civil (art. 1.180) e registra os fatos em ordem CRONOLÓGICA. O Livro Razão é obrigatório pela legislação fiscal (e facultativo no Código Civil) e organiza os lançamentos por CONTA (permite ver o saldo de cada conta!). O Balancete de Verificação confronta a soma dos saldos devedores com a soma dos credores (D = C): atenção, um balancete fechado com D = C NÃO garante ausência de erros (erros de inversão de contas, omissão total ou valor errado em ambos os lados passam despercebidos!).',
         pontosChave: [
           '1ª fórmula = 1D/1C | 2ª = 1D/vários C | 3ª = vários D/1C | 4ª = vários D/vários C.',
           'Livro Diário = ordem cronológica (obrigatório comercialmente). Livro Razão = por conta!',
@@ -192,7 +192,7 @@ export const TEORIA_MESTRE_EXATAS_PF: Record<string, ComplementoMestreTopico> = 
         pontosChave: [
           'Comércio compra para revenda: ICMS = recuperável (sai do custo) | IPI = NÃO recuperável (ENTRA no custo)!',
           'Indústria compra insumo: tanto ICMS quanto IPI costumam ser recuperáveis.',
-          'Abatimento e devolução de compra reduzem as Compras Líquidas (e exigem estorno proporcional do imposto!).',
+          'Abatimento e devolução de compra reduzem as Compras Líquidas; só a devolução exige estorno do imposto recuperável.',
         ],
       },
       {
@@ -258,7 +258,7 @@ export const TEORIA_MESTRE_EXATAS_PF: Record<string, ComplementoMestreTopico> = 
       {
         titulo: '4. Demonstração dos Fluxos de Caixa (DFC — CPC 03): Os 3 Fluxos',
         conteudo:
-          'A DFC é obrigatória para companhias abertas e sociedades de grande porte/PL > R$ 2 milhões (Lei 6.404/76). Divide-se em três atividades: (1) Operacionais (FCO): principais geradoras de receita (vendas, pagamento de fornecedores/salários/tributos). (2) Investimento (FCI): compra e venda de ativos de longo prazo (imobilizado, intangível, investimentos, empréstimos concedidos a terceiros). (3) Financiamento (FCF): alterações no tamanho/composição do capital próprio e empréstimos tomados (integralização de capital em dinheiro, empréstimos bancários obtidos, pagamento do principal de dívidas, recompra de ações em tesouraria). Atenção: o método DIRETO e o método INDIRETO diferem APENAS nas atividades Operacionais (FCI e FCF são idênticos nos dois!) e, no método indireto, depreciação e variação de PECLD são SOMADAS ao lucro líquido (não desembolsáveis!).',
+          'A DFC é obrigatória para companhias abertas e para as fechadas com PL igual ou superior a R$ 2 milhões (Lei 6.404/76, art. 176, § 6º). Divide-se em três atividades: (1) Operacionais (FCO): principais geradoras de receita (vendas, pagamento de fornecedores/salários/tributos). (2) Investimento (FCI): compra e venda de ativos de longo prazo (imobilizado, intangível, investimentos, empréstimos concedidos a terceiros). (3) Financiamento (FCF): alterações no tamanho/composição do capital próprio e empréstimos tomados (integralização de capital em dinheiro, empréstimos bancários obtidos, pagamento do principal de dívidas, recompra de ações em tesouraria). Atenção: o método DIRETO e o método INDIRETO diferem APENAS nas atividades Operacionais (FCI e FCF são idênticos nos dois!) e, no método indireto, depreciação e variação de PECLD são SOMADAS ao lucro líquido (não desembolsáveis!).',
         pontosChave: [
           'Depreciação, amortização e impairment: somados no FCO indireto (não saíram do caixa!).',
           'Venda de imobilizado com lucro: o ganho sai do FCO e o valor TOTAL recebido entra no FCI!',

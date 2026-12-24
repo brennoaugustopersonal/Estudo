@@ -254,7 +254,7 @@ export const TEORIA_APROFUNDAMENTO_CONTAB: Record<string, ConteudoAprofundadoTop
           'Escrituração contábil: (1) LIVRO DIÁRIO: obrigatório (exigido pelo Código Civil e legislação comercial/fiscal), cronológico e com formalidades intrínsecas/extrínsecas (SPED ECD digital atualmente!); (2) LIVRO RAZÃO: facultativo pelo Código Civil antigo mas obrigatório pela legislação fiscal/RIR (permite controlar individualmente o saldo de cada conta via "razonetes em T"!); (3) BALANCETE DE VERIFICAÇÃO: demonstrativo não obrigatório de conferência onde a soma dos saldos devedores deve igualar a soma dos saldos credores — ATENÇÃO: se o balancete fechar (Débito = Crédito), isso NÃO garante ausência de erros (ex: se o contador inverteu contas, duplicou lançamento ou esqueceu o lançamento inteiro, o balancete continua batendo!).',
         pontosChave: [
           'As 4 Fórmulas de Lançamento no Diário: 1ª Fórmula (1D para 1C — "11"); 2ª Fórmula (1D para vários C — "12"); 3ª Fórmula (vários D para 1C — "21"); 4ª Fórmula (vários D para vários C — "22")!',
-          'Mecanismos de Correção de Erros de Escrituração: ESTORNO (lançamento inverso completo cancelando o errado), TRANSFERÊNCIA (corrige apenas a conta trocada) e COMPLEMENTAÇÃO (acrescenta a diferença faltante de valor!). É PROIBIDA rasura, emenda ou entrelinha!',
+          'Mecanismos de Correção de Erros de Escrituração: ESTORNO (lançamento inverso completo cancelando o errado), TRANSFERÊNCIA (corrige apenas a conta trocada) e COMPLEMENTAÇÃO (ajusta a diferença de valor, para mais ou para menos). É PROIBIDA rasura, emenda ou entrelinha!',
         ],
       },
       {
@@ -283,13 +283,13 @@ export const TEORIA_APROFUNDAMENTO_CONTAB: Record<string, ConteudoAprofundadoTop
     mnemonicos: [
       {
         sigla: 'FÓRMULAS: 1ª (1D:1C) · 2ª (1D:+C) · 3ª (+D:1C) · 4ª (+D:+C)',
-        significado: 'Numeração decrescente fácil: 11, 12, 21, 22 (D sempre vem primeiro!)',
+        significado: 'Numeração fácil: 11, 12, 21, 22 (D sempre vem primeiro!)',
         aplicacao: 'Ex: 12 = 1 Débito para 2+ Créditos; 21 = 2+ Débitos para 1 Crédito!',
       },
     ],
     dicasProva: [
       'Na prova da PF, antes do encerramento do exercício, a igualdade matemática do Balancete é: `Ativo + Despesas = Passivo + PL + Receitas`! Memorize essa fórmula e você resolve qualquer conta faltante de balancete em 10 segundos!',
-      'A retificação de lançamento por COMPLEMENTAÇÃO serve exclusivamente para aumentar ou corrigir valor registrado a menor (para reduzir valor lançado a maior usa-se estorno parcial ou integral!).',
+      'Pela ITG 2000, a COMPLEMENTAÇÃO corrige o valor registrado, para mais ou para menos. A transferência corrige a conta trocada, e o estorno anula o lançamento inteiro.',
     ],
     pegadinhasComparadas: [
       {
@@ -469,7 +469,7 @@ export const TEORIA_APROFUNDAMENTO_CONTAB: Record<string, ConteudoAprofundadoTop
       {
         titulo: '1. DFC (CPC 03 — Operacional, Investimento e Financiamento) & DVA (CPC 09)',
         conteudo:
-          'Demonstração dos Fluxos de Caixa — DFC (obrigatória para S.A. aberta e S.A. fechada com PL > R$ 2 milhões no BP! — Art. 176 § 6º Lei 6.404): divide o caixa em 3 fluxos (O-I-F): (1) FLUXO OPERACIONAL (FCO — atividades principais geradoras de receita, recebimento de clientes, pagamento a fornecedores/salários/IR; no Método Indireto parte do Lucro Líquido somando depreciação/provisões sem caixa e ajustando variação do Capital de Giro!); (2) FLUXO DE INVESTIMENTO (FCI — compra/venda de Imobilizado, Intangível, Investimentos permanentes e concessão/recebimento de empréstimos a terceiros!); (3) FLUXO DE FINANCIAMENTO (FCF — aumento/redução de capital pelos sócios em dinheiro, pagamento de dividendos segundo CPC 03 preferencial, captação/amortização do principal de empréstimos bancários e ações em tesouraria!).',
+          'Demonstração dos Fluxos de Caixa — DFC (obrigatória para S.A. aberta e S.A. fechada com PL igual ou superior a R$ 2 milhões no BP! — Art. 176 § 6º Lei 6.404): divide o caixa em 3 fluxos (O-I-F): (1) FLUXO OPERACIONAL (FCO — atividades principais geradoras de receita, recebimento de clientes, pagamento a fornecedores/salários/IR; no Método Indireto parte do Lucro Líquido somando depreciação/provisões sem caixa e ajustando variação do Capital de Giro!); (2) FLUXO DE INVESTIMENTO (FCI — compra/venda de Imobilizado, Intangível, Investimentos permanentes e concessão/recebimento de empréstimos a terceiros!); (3) FLUXO DE FINANCIAMENTO (FCF — aumento/redução de capital pelos sócios em dinheiro, pagamento de dividendos segundo CPC 03 preferencial, captação/amortização do principal de empréstimos bancários e ações em tesouraria!).',
         pontosChave: [
           'CUIDADO NO MÉTODO INDIRETO DA DFC (CAI TODO ANO NA PF!): Na variação do capital de giro dentro do FCO: `Aumento de Ativo Operacional (ex: Contas a Receber / Estoques) = SUBTRAI do Lucro` (prendeu caixa!); `Aumento de Passivo Operacional (ex: Fornecedores / Salários a Pagar) = SOMA ao Lucro` (financiou/poupou caixa!)!',
           'Transações que NÃO envolvem caixa (ex: compra de máquina 100% a prazo para pagar no ano seguinte, aumento de capital com integralização de terreno, conversão de dívida em ações) NÃO ENTRAM NA DFC — são apenas divulgadas em NOTAS EXPLICATIVAS!',

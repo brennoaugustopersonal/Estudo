@@ -26,7 +26,7 @@ export const TEORIA_APROFUNDAMENTO_PF: Record<string, ConteudoAprofundadoTopico>
         conteudo:
           'Pelo Regime de Competência (obrigatório na contabilidade societária — Lei 6.404/76), receitas e despesas são reconhecidas nos períodos em que ocorrem os fatos geradores econômicos, independentemente do recebimento ou pagamento em dinheiro! Ex.: venda a prazo em dezembro com recebimento em janeiro -> receita reconhecida em DEZEMBRO; seguro pago à vista em janeiro cobrindo 12 meses -> vai para Ativo ("Despesas Antecipadas") e é apropriado como despesa mensalmente à razão de 1/12 por mês! Já nos fatos contábeis: (1) Fato Permutativo (ou Qualitativo) apenas troca elementos do Ativo ou Passivo sem alterar o PL (ex.: compra de veículo à vista ou a prazo); (2) Fato Modificativo altera quantitativamente o PL (Aumentativo com receita; Diminutivo com despesa); (3) Fato Misto combina permuta com variação do PL (ex.: recebimento de duplicata com juros ou venda de mercadoria com lucro).',
         pontosChave: [
-          'Aumento de Capital Social integralizado em dinheiro pelos sócios é Fato Modificativo Aumentativo? Sim para a teoria clássica (aumenta PL sem receita); pagamento de dividendos declarados anteriormente (já no Passivo) é Fato Permutativo!',
+          'Aumento de Capital Social integralizado em dinheiro pelos sócios é Fato Modificativo Aumentativo: aumenta o PL sem gerar receita. Já o pagamento de dividendos declarados anteriormente (já no Passivo) é Fato Permutativo!',
           'Contas Retificadoras: Depreciação Acumulada, PECLD e Ajuste a Valor Presente reduzem o Ativo (têm saldo CREDOR!). Capital a Integralizar e Ações em Tesouraria reduzem o PL (têm saldo DEVEDOR!).',
         ],
       },

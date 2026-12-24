@@ -53,7 +53,7 @@ export const TEORIA_MESTRE_TOCANTINS: Record<string, ComplementoMestreTopico> = 
       {
         titulo: '4. Integração Normativa: Juiz das Garantias, Pacote Anticrime e Cadeia de Custódia na PC-TO',
         conteudo:
-          'A atuação da Polícia Judiciária tocantinense opera em harmonia com as alterações do Pacote Anticrime (Lei nº 13.964/2019), validadas nas ADIs 6.298, 6.299, 6.300 e 6.305 pelo STF (2023): (a) Juiz das Garantias obrigatório na 1ª instância (ressalvados Tribunal do Júri, violência doméstica, crimes eleitorais e competência originária); (b) Acordo de Não Persecução Penal (art. 28-A CPP — atribuição do MP, nunca do Delegado); (c) arquivamento do IP (comunicação às partes/revisão ministerial, mantendo vedação de arquivamento pelo Delegado — art. 17 CPP); e (d) cadeia de custódia rigorosa (arts. 158-A a 158-F CPP), inclusive para vestígios digitais.',
+          'A atuação da Polícia Judiciária tocantinense opera em harmonia com as alterações do Pacote Anticrime (Lei nº 13.964/2019), validadas nas ADIs 6.298, 6.299, 6.300 e 6.305 pelo STF (2023): (a) Juiz das Garantias obrigatório na 1ª instância (ressalvados Tribunal do Júri, violência doméstica, infrações de menor potencial ofensivo e competência originária dos tribunais); (b) Acordo de Não Persecução Penal (art. 28-A CPP — atribuição do MP, nunca do Delegado); (c) arquivamento do IP (comunicação às partes/revisão ministerial, mantendo vedação de arquivamento pelo Delegado — art. 17 CPP); e (d) cadeia de custódia rigorosa (arts. 158-A a 158-F CPP), inclusive para vestígios digitais.',
         pontosChave: [
           'Delegado de Polícia NUNCA arquiva inquérito policial (art. 17 CPP) e NUNCA propõe ANPP (art. 28-A CPP).',
           'ADIs 6.298–6.305 STF: validaram o Juiz das Garantias com exceções (Júri, Maria da Penha, etc.).',
@@ -96,7 +96,7 @@ export const TEORIA_MESTRE_TOCANTINS: Record<string, ComplementoMestreTopico> = 
       {
         titulo: '4. Da Comarca de São João das Duas Barras (1809) à Emancipação de 1988',
         conteudo:
-          'A luta pela autonomia do antigo Norte Goiano remonta ao período colonial e imperial! Em 1809, o Príncipe Regente D. João criou a Comarca do Norte (São João das Duas Barras), sendo seu primeiro ouvidor Joaquim Teotônio Segurado — patrono histórico da luta emancipacionista tocantinense, que em 1821 proclamou o governo autônomo em Cavalcante (transferindo-se depois para Arraias). No século XX, a pauta ganhou força com a Comissão de Estudos dos Problemas do Norte Goiano (CENOG, década de 1950) e o movimento liderado por José Wilson Siqueira Campos (CONORTE), culminando na criação constitucional do Estado do Tocantins pelo art. 13 do ADCT da CF/88 (5 de outubro de 1988), instalado oficialmente em 1º de janeiro de 1989.',
+          'A luta pela autonomia do antigo Norte Goiano remonta ao período colonial e imperial! Em 1809, o Príncipe Regente D. João criou a Comarca do Norte (São João das Duas Barras), sendo seu primeiro ouvidor Joaquim Teotônio Segurado — patrono histórico da luta emancipacionista tocantinense, que em 1821 proclamou o governo autônomo em Cavalcante (transferindo-se depois para Arraias). No século XX, a pauta ganhou força com a Casa do Estudante do Norte Goiano (CENOG), com a Comissão de Estudos dos Problemas do Norte Goiano (CONORTE) e com a atuação de José Wilson Siqueira Campos na Constituinte, culminando na criação constitucional do Estado do Tocantins pelo art. 13 do ADCT da CF/88 (5 de outubro de 1988), instalado oficialmente em 1º de janeiro de 1989.',
         pontosChave: [
           '1809: Comarca do Norte / São João das Duas Barras (Teotônio Segurado).',
           'Século XX: CENOG / CONORTE / Siqueira Campos → criação em 05/10/1988 (art. 13 ADCT) e instalação em 01/01/1989.',
@@ -105,10 +105,10 @@ export const TEORIA_MESTRE_TOCANTINS: Record<string, ComplementoMestreTopico> = 
       {
         titulo: '5. A Influência da Mineração Aurífera e do Eixo Belém–Brasília (BR-153)',
         conteudo:
-          'Os primeiros arraiais coloniais surgiram no século XVIII com o ciclo do ouro (Natividade, Arraias, Paranã, Porto Nacional/Porto Real). Após o declínio aurífero, a região viveu relativo isolamento econômico voltado à pecuária extensiva e à navegação nos rios Tocantins e Araguaia. A grande transformação estrutural veio na década de 1960 com a abertura da rodovia Belém–Brasília (BR-153), durante o governo de Juscelino Kubitschek, que reorientou o eixo econômico do rio para a estrada, fazendo surgir e crescer cidades como Araguaína, Gurupi, Paraíso do Tocantins e Guaraí.',
+          'Os primeiros arraiais coloniais surgiram no século XVIII com o ciclo do ouro (Natividade, Arraias, Paranã, Porto Nacional/Porto Real). Após o declínio aurífero, a região viveu relativo isolamento econômico voltado à pecuária extensiva e à navegação nos rios Tocantins e Araguaia. A grande transformação estrutural veio com a abertura da rodovia Belém–Brasília (BR-153), entre 1958 e 1960, no governo de Juscelino Kubitschek, que reorientou o eixo econômico do rio para a estrada, fazendo surgir e crescer cidades como Araguaína, Gurupi, Paraíso do Tocantins e Guaraí.',
         pontosChave: [
           'Diferença decisiva de prova: o Tocantins nasceu da divisão de GOIÁS (1988, ADCT art. 13), nunca do Maranhão!',
-          'Ciclo do ouro (Natividade/Arraias) → pecuária/rios → rodovia BR-153 (década de 1960).',
+          'Ciclo do ouro (Natividade/Arraias) → pecuária/rios → rodovia BR-153 (a partir de 1960).',
         ],
       },
     ],
@@ -264,7 +264,7 @@ export const TEORIA_MESTRE_TOCANTINS: Record<string, ComplementoMestreTopico> = 
       {
         titulo: '4. Povos Indígenas, Quilombolas e Proteção Constitucional (Art. 231 CF/88)',
         conteudo:
-          'O Tocantins possui significativa diversidade étnica e cultural. Destacam-se povos indígenas como os Xerente (Tocantínia), Karajá/Iny e Javaé (Ilha do Bananal), Apinajé (norte/Tocantinópolis) e Krahô (Goianorte/Itacajá), além de comunidades quilombolas históricas como a comunidade Mumbuca (no Jalapão, berço do manejo sustentável do capim-dourado) e comunidades remanescentes Kalunga/Barra da Aroeira. Na prova policial, o art. 231 da CF/88 e o art. 109, XI (competência da Justiça Federal em disputas sobre direitos indígenas — Súmula 140 STJ) são conexões jurídicas frequentes!',
+          'O Tocantins possui significativa diversidade étnica e cultural. Destacam-se povos indígenas como os Xerente (Tocantínia), Karajá/Iny e Javaé (Ilha do Bananal), Apinajé (norte/Tocantinópolis) e Krahô (Goiatins/Itacajá), além de comunidades quilombolas históricas como a comunidade Mumbuca (no Jalapão, berço do manejo sustentável do capim-dourado) e comunidades remanescentes Kalunga/Barra da Aroeira. Na prova policial, o art. 231 da CF/88 e o art. 109, XI (competência da Justiça Federal em disputas sobre direitos indígenas — Súmula 140 STJ) são conexões jurídicas frequentes!',
         pontosChave: [
           'Súmula 140 STJ: compete à Justiça ESTADUAL julgar crime comum em que o indígena figure como autor ou vítima, salvo se envolver disputa de direitos indígenas (aí é Justiça Federal!).',
           'Comunidade Mumbuca (Jalapão/Mateiros) = ícone quilombola e do artesanato em capim-dourado.',

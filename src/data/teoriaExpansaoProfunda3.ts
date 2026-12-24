@@ -61,7 +61,7 @@ export const TEORIA_EXPANSAO_PROFUNDA_3: Record<string, TopicoTeoriaItem[]> = {
       subtitulo: 'Fluxos Operacional, de Investimento e de Financiamento + Fórmulas de Liquidez Corrente, Seca, Geral e Imediata',
       artigosOuFundamentos: [
         'DFC (CPC 03 — 3 Atividades): Operacional (clientes, fornecedores, salários, estoques), Investimento (compra/venda de imobilizado, intangível, participações) e Financiamento (empréstimos obtidos, integralização de capital, pagamento de dividendos/principal)',
-        'Obrigatoriedade da DFC (Lei 6.404/76): Obrigatória para companhias abertas e companhias fechadas com PL > R$ 2.000.000,00 na data do balanço; DVA obrigatória apenas para companhias ABERTAS',
+        'Obrigatoriedade da DFC (Lei 6.404/76): Obrigatória para companhias abertas e companhias fechadas com PL igual ou superior a R$ 2.000.000,00 na data do balanço; DVA obrigatória apenas para companhias ABERTAS',
         'Índices de Liquidez: Imediata = Disponível / PC | Corrente = AC / PC | Seca = (AC − Estoques − Desp. Antecipadas) / PC | Geral = (AC + ARLP) / (PC + PNC)',
         'Capital Circulante Líquido (CCL): CCL = Ativo Circulante (AC) − Passivo Circulante (PC)',
       ],

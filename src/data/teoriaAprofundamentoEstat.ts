@@ -112,7 +112,7 @@ export const TEORIA_APROFUNDAMENTO_ESTAT: Record<string, ConteudoAprofundadoTopi
       conclusaoBanca: 'Média = Variância = Poisson; p-valor < alfa = Rejeita H0.',
     },
     jurisprudenciaVinculada: [
-      'Edital PF (Bloco III — Estatística): Distribuições discretas (Bernoulli, Binomial, Poisson) e Inferência/Testes de Hipóteses.',
+      'Edital PF (Bloco I — Estatística): Distribuições discretas (Bernoulli, Binomial, Poisson) e Inferência/Testes de Hipóteses.',
     ],
     mnemonicos: [
       {
@@ -279,7 +279,7 @@ export const TEORIA_APROFUNDAMENTO_ESTAT: Record<string, ConteudoAprofundadoTopi
       },
     ],
     dicasProva: [
-      'Correlação de Pearson `rho = Cov(X,Y) / (DP(X)*DP(Y))` varia estritamente entre `-1` e `+1`, e NÃO se altera se multiplicarmos X ou Y por constantes positivas!',
+      'Correlação de Pearson `rho = Cov(X,Y) / (DP(X)*DP(Y))` varia de `-1` a `+1`, inclusive os extremos, e NÃO se altera se multiplicarmos X ou Y por constantes positivas!',
       'Em variável aleatória discreta com `E(X²) = 29` e `E(X) = 5`: `Var(X) = 29 - 5² = 4` -> `DP(X) = 2`!',
     ],
     pegadinhasComparadas: [
@@ -417,7 +417,7 @@ export const TEORIA_APROFUNDAMENTO_ESTAT: Record<string, ConteudoAprofundadoTopi
       conclusaoBanca: 'Erro / 2 = Amostra x 4; R² = r² na regressão simples; reta passa por (x̄, ȳ).',
     },
     jurisprudenciaVinculada: [
-      'Edital PF (Bloco III — Estatística): Amostragem probabilística, TCL, Intervalos de Confiança, Regressão Linear Simples e ANOVA.',
+      'Edital PF (Bloco I — Estatística): Amostragem probabilística, TCL, Intervalos de Confiança, Regressão Linear Simples e ANOVA.',
     ],
     mnemonicos: [
       {

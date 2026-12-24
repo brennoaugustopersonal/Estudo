@@ -189,7 +189,7 @@ export const TEORIA_APROFUNDAMENTO_TI_PF: Record<string, ConteudoAprofundadoTopi
       conclusaoBanca: 'ITEM_PEDIDO viola 2FN (dependência parcial); SERVIDOR viola 3FN (dependência transitiva).',
     },
     jurisprudenciaVinculada: [
-      'Teoria Relacional de Codd / Elmasri & Navathe / Silberschatz: Bibliografia oficial da banca CEBRASPE para o cargo de Agente/Perito PF TI.',
+      'Teoria Relacional de Codd / Elmasri & Navathe / Silberschatz: bibliografia clássica de banco de dados.',
     ],
     mnemonicos: [
       {
@@ -265,7 +265,7 @@ export const TEORIA_APROFUNDAMENTO_TI_PF: Record<string, ConteudoAprofundadoTopi
       conclusaoBanca: 'WHERE filtra antes, HAVING depois; COUNT(*) inclui NULL, COUNT(col) exclui NULL.',
     },
     jurisprudenciaVinculada: [
-      'Padrão SQL ANSI:92 / PostgreSQL & Silberschatz Database System Concepts: Referência oficial das provas de TI da Polícia Federal.',
+      'Padrão SQL ANSI:92 / PostgreSQL & Silberschatz Database System Concepts: bibliografia clássica de SQL.',
     ],
     mnemonicos: [
       {

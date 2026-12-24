@@ -178,7 +178,7 @@ export const TEORIA_EXPANSAO_PROFUNDA_2: Record<string, TopicoTeoriaItem[]> = {
   'contran-mbft': [
     {
       id: 'contran-sinalizacao-viaria-973',
-      titulo: 'Sinalização Viária Completa (Res. CONTRAN nº 973/2022 — Volumes I a VIII)',
+      titulo: 'Sinalização Viária Completa (Res. CONTRAN nº 973/2022 — Volumes I a IX)',
       subtitulo: 'Ordem de Prevalência (Art. 89 CTB), Placas R/A/I, Marcas Longitudinais Amarelas x Brancas e Gestos',
       artigosOuFundamentos: [
         'Art. 89 CTB (Hierarquia da Sinalização): 1º Ordens do Agente de Trânsito > 2º Indicações do Semáforo > 3º Demais sinais (placas/marcas) > 4º Normas gerais do CTB',

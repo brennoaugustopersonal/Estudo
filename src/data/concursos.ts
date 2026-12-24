@@ -101,7 +101,7 @@ const CONCURSOS_BASE_DATA: Concurso[] = [
             subitens: [
               'Notificação de Autuação em 30 dias, Defesa Prévia, identificação do condutor e prazos de decadência (180/360 dias)',
               'Manual Brasileiro de Fiscalização (MBFT): infrações concorrentes, concomitantes e sucessivas',
-              'Sinalização Viária completa (Volumes I a VIII da Res. 973/22)',
+              'Sinalização Viária completa (Volumes I a IX da Res. 973/22)',
             ],
             teoriaModuloId: 'contran-mbft',
             teoriaTopicoId: 'contran-985-mbft-973-sinalizacao',
