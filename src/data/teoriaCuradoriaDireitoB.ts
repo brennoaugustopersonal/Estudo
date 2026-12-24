@@ -154,7 +154,7 @@ export const CURADORIA_DIREITO_B: Record<string, CuradoriaTopicoTeoria> = {
         ['Agravo em execução (art. 197)', 'Recurso contra decisões do juiz da execução, sem efeito suspensivo', '5 dias (Súmula 700 STF)'],
         ['Saída temporária (Lei 14.843/2024)', 'Só para estudo, no regime semiaberto', 'O juiz pode determinar monitoração eletrônica'],
         ['Exame criminológico (art. 112, § 1º)', 'Exigido para a progressão de regime desde a Lei 14.843/2024', 'Somado ao bom comportamento carcerário'],
-        ['Livramento condicional (art. 83 do CP)', 'Mais de 1/3 (primário com bons antecedentes), mais de 1/2 (reincidente em crime doloso) ou mais de 2/3 (hediondo, salvo reincidente específico)', 'Vedado ao condenado por hediondo ou equiparado com resultado morte (art. 112, VI, a, e VIII, da LEP)'],
+        ['Livramento condicional (art. 83 do CP)', 'Mais de 1/3 (primário com bons antecedentes), mais de 1/2 (reincidente em crime doloso) ou mais de 2/3 (hediondo, salvo reincidente específico)', 'Vedado em quatro casos do art. 112 da LEP: hediondo com resultado morte (VI, a, e VIII), comando de organização criminosa ultraviolenta (VI, b) e feminicídio (VI, d)'],
       ],
     },
   },

@@ -753,18 +753,18 @@ export const ARTIGOS_EXPANSAO_POR_DIPLOMA: Record<string, ArtigoLeiSeca[]> = {
       ],
       lacunas: ['14.843/2024', 'exame criminológico', '75%'],
       disciplinaId: 'execucao-penal',
-      topicoRelacionado: 'LEP Atualizada (2024)',
+      topicoRelacionado: 'LEP Atualizada (2026)',
       incidencia: 'ALTISSIMA',
-      atualizacao: 'Leis nº 14.843 e 14.994/2024',
+      atualizacao: 'Leis nº 14.843/2024, 15.358/2026 e 15.402/2026',
     },
     {
       id: 'lep-art52-rdd',
       numero: 'LEP, Art. 52 (Pacote Anticrime)',
       epigrafe: 'Regime Disciplinar Diferenciado (RDD) — Até 2 Anos',
       texto:
-        'O RDD possui duração máxima de até 2 (dois) anos, sem prejuízo de repetição da sanção por nova falta grave de mesma espécie. Prevê recolhimento em cela individual, visitas quinzenais de 2 pessoas em instalações que impeçam contato físico, banho de sol diário de 2 horas em grupos de até 4 presos e fiscalização de correspondências e entrevistas.',
+        'O RDD possui duração máxima de até 2 (dois) anos, sem prejuízo de repetição da sanção por nova falta grave de mesma espécie. Prevê recolhimento em cela individual, visitas quinzenais de 2 pessoas em instalações que impeçam contato físico, banho de sol diário de 2 horas em grupos de até 4 presos, fiscalização da correspondência e entrevistas monitoradas, exceto as do defensor.',
       grifos: [
-        { trecho: 'duração máxima de até 2 (dois) anos', tipo: 'PRAZO', nota: 'Antes do Pacote Anticrime era 360 dias! Agora é até 2 anos, prorrogável.' },
+        { trecho: 'duração máxima de até 2 (dois) anos', tipo: 'PRAZO', nota: 'Antes do Pacote Anticrime eram 360 dias. Nova falta grave permite repetir a sanção. A prorrogação de 1 em 1 ano vale quando persistem o alto risco ou o vínculo com o grupo criminoso (§ 4º).' },
       ],
       lacunas: ['2 (dois) anos', 'cela individual', 'quinzenais', '2 horas'],
       disciplinaId: 'execucao-penal',
@@ -775,12 +775,12 @@ export const ARTIGOS_EXPANSAO_POR_DIPLOMA: Record<string, ArtigoLeiSeca[]> = {
   'cpm-cppm': [
     {
       id: 'cpm-art149-187',
-      numero: 'CPM, Arts. 149, 150 e 187',
+      numero: 'CPM, Arts. 149 e 187',
       epigrafe: 'Motim, Revolta e Deserção',
       texto:
-        'Reunirem-se militares agindo contra ordem recebida de superior ou praticando violência: Motim (art. 149). Se os agentes estavam armados: Revolta (art. 150). Ausentar-se o militar, sem licença, da unidade em que serve, por mais de 8 (oito) dias: Deserção (art. 187).',
+        'Reunirem-se militares agindo contra a ordem recebida de superior, ou negando-se a cumpri-la: Motim (art. 149, I, com outras três condutas nos incisos II a IV). Se os agentes estavam armados: Revolta (art. 149, parágrafo único). Ausentar-se o militar, sem licença, da unidade em que serve, por mais de 8 (oito) dias: Deserção (art. 187).',
       grifos: [
-        { trecho: 'agentes estavam armados: Revolta', tipo: 'PEGADINHA', nota: 'Motim = desarmados; Revolta = ARMADOS. Deserção = MAIS de 8 dias (consuma-se no 9º dia).' },
+        { trecho: 'agentes estavam armados: Revolta', tipo: 'PEGADINHA', nota: 'Motim = desarmados; Revolta = ARMADOS, no mesmo artigo 149. O art. 150 é outro crime: organização de grupo para a prática de violência. Deserção = MAIS de 8 dias (consuma-se no 9º dia).' },
       ],
       lacunas: ['Motim', 'armados', 'Revolta', 'mais de 8 (oito) dias'],
       disciplinaId: 'direito-penal-militar',

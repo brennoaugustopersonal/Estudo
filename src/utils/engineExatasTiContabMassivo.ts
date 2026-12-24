@@ -608,7 +608,7 @@ export function gerarQuestoesExatasTiContabMassivo(): Questao[] {
         disciplinaId: 'raciocinio-logico',
         topicoId: 'juros-compostos-porcentagem',
         topicoNome: 'Juros Compostos e Variações Percentuais',
-        enunciado: `Ao aplicar R$ ${formatarReais(cap)} sob capitalização composta à taxa de ${taxa}% ao período por ${t} períodos, ${ehCertoJC ? `o montante final atinge R$ ${formatarReais(montante)}, superando em R$ ${formatarReais(Number((juros - jurosSimples).toFixed(2)))} o rendimento obtido em juros simples` : `o rendimento total em juros compostos equivale exatamente a R$ ${formatarReais(jurosSimples)}, idêntico ao regime de juros simples`}.`,
+        enunciado: `Ao aplicar R$ ${formatarReais(cap)} sob capitalização composta à taxa de ${taxa}% ao período por ${t} períodos, ${ehCertoJC ? `o montante final atinge R$ ${formatarReais(montante)}, superando em R$ ${formatarReais(Number((juros - jurosSimples).toFixed(2)))} o montante que se obteria em juros simples` : `o rendimento total em juros compostos equivale exatamente a R$ ${formatarReais(jurosSimples)}, idêntico ao regime de juros simples`}.`,
         gabarito: ehCertoJC ? 'C' : 'E',
         explicacao: `Em juros compostos: J = R$ ${formatarReais(juros)}; em juros simples: J = R$ ${formatarReais(jurosSimples)}. Diferença = R$ ${formatarReais(Number((juros - jurosSimples).toFixed(2)))}.`,
         justC: ehCertoJC ? 'CORRETA. Cálculos compostos e diferença exatos.' : 'INCORRETA. Para t > 1, juros compostos sempre superam juros simples.',

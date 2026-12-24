@@ -177,7 +177,7 @@ export const TEORIA_APROFUNDAMENTO_LEG_ESP: Record<string, ConteudoAprofundadoTo
           'ORGANIZAÇÃO CRIMINOSA (Art. 1º, § 1º da Lei 12.850/13): associação de 4 OU MAIS PESSOAS, estruturalmente ordenada e caracterizada pela divisão de tarefas (ainda que informalmente), com objetivo de obter vantagem de qualquer natureza mediante prática de infrações penais cujas PENAS MÁXIMAS SEJAM SUPERIORES A 4 ANOS (> 4 anos!) OU que sejam de caráter transnacional! Pena: reclusão de 3 a 8 anos + multa. Já a ASSOCIAÇÃO CRIMINOSA (Art. 288 CP): 3 ou mais pessoas para o fim específico de cometer crimes (sem exigência de estrutura empresarial nem pena > 4 anos!).',
         pontosChave: [
           'Aumento de pena até a METADE (+1/2): se houver emprego de arma de fogo na atuação da ORCRIM! Agravada para quem exerce o comando individual ou coletivo da organização!',
-          'Regra de progressão especial para líder de ORCRIM armada (Art. 2º, § 9º — Pacote Anticrime): o condenado por integrar organização criminosa ou por crime praticado por meio de ORCRIM NÃO poderá progredir de regime ou obter livramento condicional caso haja elementos probatórios que indiquem a manutenção do vínculo associativo! E líderes de ORCRIM armada iniciam cumprimento em estabelecimento penal de segurança máxima!',
+          'Vedação de progressão para quem mantém o vínculo (Art. 2º, § 9º — Pacote Anticrime): o condenado por integrar organização criminosa ou por crime praticado por meio de ORCRIM NÃO poderá progredir de regime ou obter livramento condicional caso haja elementos probatórios que indiquem a manutenção do vínculo associativo! E líderes de ORCRIM armada iniciam cumprimento em estabelecimento penal de segurança máxima!',
           'Funcionário público envolvido: juiz pode determinar afastamento cautelar do cargo sem prejuízo da remuneração; condenação gera perda automática do cargo e interdição de 8 ANOS subsequentes ao cumprimento da pena!',
         ],
       },
@@ -417,7 +417,7 @@ export const TEORIA_APROFUNDAMENTO_LEG_ESP: Record<string, ConteudoAprofundadoTo
           'É permitido após 50% da pena mediante bom comportamento carcerário.',
         ],
         corretaIndex: 0,
-        explicacao: 'Art. 112, VI "a" e VIII da LEP: hediondo com resultado morte (e o feminicídio pós-2024) veda integralmente o livramento condicional.',
+        explicacao: 'Art. 112, VI "a" e VIII da LEP: hediondo com resultado morte (assim como o feminicídio e o comando de organização criminosa ultraviolenta) veda integralmente o livramento condicional.',
       },
     ],
   },
@@ -456,6 +456,7 @@ export const TEORIA_APROFUNDAMENTO_LEG_ESP: Record<string, ConteudoAprofundadoTo
     },
     jurisprudenciaVinculada: [
       'STF Tema 990 (RE 1.055.941): Constitucionalidade do compartilhamento de RIF do COAF com Polícia e MP sem prévia autorização judicial.',
+      'STF Tema 1.404: discute a requisição direta do RIF pela polícia ou pelo MP. Em liminar de 27/3/2026, o relator só a admite em procedimento formal já aberto.',
       'Lei nº 9.613/98 Art. 1º § 4º (alterado pela Lei 14.478/22): Aumento de pena de 1/3 a 2/3 pelo uso de ativo virtual ou prática reiterada/ORCRIM.',
     ],
     mnemonicos: [

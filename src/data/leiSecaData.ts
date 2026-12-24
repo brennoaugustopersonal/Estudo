@@ -896,7 +896,7 @@ const DIPLOMAS_LEI_SECA_RAW: DiplomaLegal[] = [
         numero: 'Art. 9º, II e § 1º (CPM)',
         epigrafe: 'Crime Militar por Extensão e Ressalva do Tribunal do Júri',
         texto:
-          'Consideram-se crimes militares, em tempo de paz: II - os crimes previstos neste Código e os previstos na legislação penal, quando praticados por militar em situação de atividade ou assemelhado contra militar na mesma situação, ou em lugar sujeito à administração militar, ou durante o período de manobras ou exercício, ou ainda que fora do lugar sujeito à administração militar, em razão da função. § 1º Os crimes de que trata este artigo, quando dolosos contra a vida e cometidos por militares contra civil, serão da competência do Tribunal do Júri.',
+          'Consideram-se crimes militares, em tempo de paz: II - os crimes previstos neste Código e os previstos na legislação penal, quando praticados: a) por militar da ativa contra militar na mesma situação; b) por militar da ativa, em lugar sujeito à administração militar, contra militar da reserva ou reformado ou contra civil; c) por militar em serviço ou atuando em razão da função, em comissão de natureza militar, ou em formatura, ainda que fora do lugar sujeito à administração militar contra militar da reserva, ou reformado, ou civil; d) por militar, durante o período de manobras ou exercício, contra militar da reserva ou reformado ou contra civil; e) por militar da ativa contra o patrimônio sob a administração militar ou contra a ordem administrativa militar. § 1º Os crimes de que trata este artigo, quando dolosos contra a vida e cometidos por militares contra civil, serão da competência do Tribunal do Júri.',
         grifos: [
           {
             trecho: 'e os previstos na legislação penal',
@@ -913,7 +913,7 @@ const DIPLOMAS_LEI_SECA_RAW: DiplomaLegal[] = [
         disciplinaId: 'direito-penal-militar',
         topicoRelacionado: 'Crime Militar (Art. 9º CPM)',
         incidencia: 'ALTISSIMA',
-        atualizacao: 'Lei nº 13.491/2017',
+        atualizacao: 'Leis nº 13.491/2017 e 14.688/2023',
       },
       {
         id: 'cppm-art20-24-ipm',

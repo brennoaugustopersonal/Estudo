@@ -191,7 +191,7 @@ export const TEORIA_NOVOS_MODULOS_CARREIRAS: ModuloDisciplinaTeoria[] = [
           'Art. 263 CPPM: Menagem (medida cautelar militar de recolhimento em lugar designado, sem rigor carcerário, para crimes com pena máxima <= 4 anos)',
         ],
         resumoDoutrinario:
-          'Atenção total à tabela comparativa de prazos entre o Inquérito Policial Comum (CPP: 10 dias preso / 30 solto) e o Inquérito Policial Militar (CPPM: 20 dias preso / 40 dias solto + 20 de prorrogação)! No IPM, o encarregado deve ser, sempre que possível, Oficial de posto não inferior ao de Capitão (ou sempre de posto superior/mais antigo que o investigado). O encarregado do IPM pode pedir o arquivamento? NÃO — assim como no CPP, a autoridade militar NÃO pode mandar arquivar os autos do IPM (Art. 24 CPPM), cabendo a promoção ao Ministério Público Militar.',
+          'Atenção total à tabela comparativa de prazos entre o Inquérito Policial Comum (CPP: 10 dias preso / 30 solto) e o Inquérito Policial Militar (CPPM: 20 dias preso / 40 dias solto + 20 de prorrogação)! No IPM, o encarregado deve ser, sempre que possível, Oficial de posto não inferior ao de Capitão (ou sempre de posto superior/mais antigo que o investigado). Assim como no CPP, a autoridade militar NÃO pode mandar arquivar os autos do IPM (Art. 24 CPPM), cabendo a promoção ao Ministério Público Militar.',
         tabelaComparativa: {
           titulo: 'Inquérito Policial Comum (CPP) vs. IPM (CPPM) vs. PF',
           colunas: ['Procedimento', 'Indiciado Preso', 'Indiciado Solto'],

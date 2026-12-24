@@ -180,6 +180,7 @@ export const TEORIA_APROFUNDAMENTO_LEP: Record<string, ConteudoAprofundadoTopico
         pontosChave: [
           'Acidente de trabalho ou impossibilidade médica: se o preso que vinha trabalhando ou estudando ficar impossibilitado por ACIDENTE, CONTINUARÁ a se beneficiar da remição (Art. 126, § 4º LEP)!',
           'Perda de dias remidos por falta grave (Art. 127 LEP): em caso de FALTA GRAVE, o juiz PODERÁ revogar ATÉ 1/3 (um terço!) do tempo remido (a perda já não é total: a Lei nº 12.433/2011 fixou o limite de 1/3), recomeçando a contagem a partir da data da infração!',
+          'Prisão domiciliar: cumprir a pena em casa não impede a remição (Art. 126, § 9º, incluído pela Lei nº 15.402/2026).',
           'Remição pela LEITURA (Resolução CNJ 391/2021): cada obra literária lida com resenha aprovada permite remir 4 dias de pena (máximo de 12 obras/48 dias por ano)! Súmula 562 STJ: é possível a remição de parte do tempo de execução da pena quando o condenado, em regime fechado ou semiaberto, desempenha atividade laborativa, ainda que extramuros.',
         ],
       },

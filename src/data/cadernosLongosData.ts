@@ -521,7 +521,7 @@ const CADERNOS_COMPLETOS_RAW: CadernoCompletoRaw[] = [
           { letra: 'E', texto: 'ERRADO' },
         ],
         gabaritoOficial: 'E',
-        explicacao: 'ERRADO. No Tema 990 (RE 1.055.941), o STF consolidou que é constitucional o compartilhamento de RIFs do COAF com a Polícia e o MP para fins penais SEM prévia autorização judicial, desde que resguardado o sigilo em procedimento formal.',
+        explicacao: 'ERRADO. No Tema 990 (RE 1.055.941), o STF consolidou que é constitucional o compartilhamento de RIFs do COAF com a Polícia e o MP para fins penais SEM prévia autorização judicial, desde que resguardado o sigilo em procedimento formal. A requisição direta do relatório pela polícia é outra discussão, ainda em julgamento no Tema 1.404.',
         conceitoChave: 'Tema 990 STF — Compartilhamento de RIF do COAF',
         padraoCobranca: 'Jurisprudência vinculante aplicada à PF',
         padraoErroExplorado: 'Confundir RIF do COAF (dispensa ordem judicial) com quebra direta de extratos bancários (exige ordem judicial).',

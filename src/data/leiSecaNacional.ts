@@ -70,7 +70,7 @@ export const DIPLOMAS_LEI_SECA_NACIONAIS: DiplomaLegal[] = [
         numero: 'Arts. 16 e 17',
         epigrafe: 'Posto, Graduação e Precedência',
         texto:
-          'Posto é o grau hierárquico do oficial, conferido por ato do Presidente da República ou do Ministro competente. Graduação é o grau hierárquico da praça, conferido pela autoridade militar competente. A precedência entre militares da ativa do mesmo grau hierárquico é assegurada pela antiguidade no posto ou graduação.',
+          'Posto é o grau hierárquico do oficial, conferido por ato do Presidente da República ou do Ministro de Força Singular e confirmado em Carta Patente. Graduação é o grau hierárquico da praça, conferido pela autoridade militar competente. A precedência entre militares da ativa do mesmo grau hierárquico é assegurada pela antiguidade no posto ou graduação.',
         grifos: [
           {
             trecho: 'Posto é o grau hierárquico do oficial',
