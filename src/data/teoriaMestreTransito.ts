@@ -14,7 +14,7 @@ export const TEORIA_MESTRE_TRANSITO: Record<string, ComplementoMestreTopico> = {
         conteudo:
           'A distinção entre penalidades e medidas administrativas é a pegadinha número 1 das provas de trânsito. Penalidades (art. 256 — exigem prévio processo administrativo com contraditório e ampla defesa; mnemônico "M-A-S-C-F"): (I) advertência por escrito; (II) multa; (III) suspensão do direito de dirigir; (V) cassação da CNH; (VI) cassação da PPD; (VII) frequência obrigatória em curso de reciclagem. (Atenção: o inciso IV, apreensão do veículo, foi REVOGADO pela Lei 13.281/2016!). Já as medidas administrativas (art. 269 — mnemônico "R-R-R-R-T-R-R-R-T-R-R", quase todas começam com R ou T!) são atos de polícia imediatos e cautelares aplicados pelo agente na via: retenção do veículo, remoção do veículo, recolhimento da CNH/PPD/CRV/CRLV, transbordo do excesso de carga, realização de teste de dosagem de alcoolemia e recolhimento de animais.',
         pontosChave: [
-          'Penalidade = processo administrativo prévio (exceto advertência? Não: advertência também segue o art. 267!).',
+          'Penalidade = processo administrativo prévio, inclusive a advertência por escrito (art. 267).',
           'Apreensão do veículo (art. 256, IV): REVOGADA desde 2016 (não existe mais como penalidade!).',
           'Advertência por escrito (art. 267, Lei 14.071/2020): DEVER (vinculado!) para infração leve ou média se infrator NÃO tiver cometido nenhuma outra infração nos últimos 12 meses.',
         ],
@@ -22,7 +22,7 @@ export const TEORIA_MESTRE_TRANSITO: Record<string, ComplementoMestreTopico> = {
       {
         titulo: '5. Retenção vs. Remoção, Desconto SNE e Natureza Jurídica',
         conteudo:
-          'Retenção do veículo (art. 270) destina-se a sanar irregularidade NO LOCAL (ex.: cinto quebrado, farol queimado). Se não for sanada no local e o veículo oferecer condições de segurança, poderá ser liberado mediante recolhimento do documento/registro de prazo (até 30 dias — art. 270, §2º pós-Lei 14.071/2020) ou, se não houver segurança, removido ao pátio. A remoção (art. 271) leva o veículo diretamente ao depósito/pátio (ex.: estacionar em vaga de idoso/PcD sem credencial ou bloqueando guia rebaixada) e, se não reclamado em 60 dias, pode ir a leilão (art. 328). Já o desconto da multa paga até o vencimento (art. 284): 20% na regra geral ou 40% se o infrator optar pelo Sistema de Notificação Eletrônica (SNE) e abrir mão de defesa prévia/recurso.',
+          'Retenção do veículo (art. 270) destina-se a sanar irregularidade NO LOCAL (ex.: passageiro sem cinto, farol queimado). Se não for sanada no local e o veículo oferecer condições de segurança, poderá ser liberado mediante recolhimento do CLA, contra recibo, com prazo de até 30 dias (art. 270, § 2º) ou, se não houver segurança, removido ao pátio. A remoção (art. 271) leva o veículo diretamente ao depósito/pátio (ex.: estacionar em vaga de idoso/PcD sem credencial ou bloqueando guia rebaixada) e, se não reclamado em 60 dias, pode ir a leilão (art. 328). Já o desconto da multa paga até o vencimento (art. 284): 20% na regra geral ou 40% se o infrator optar pelo Sistema de Notificação Eletrônica (SNE) e abrir mão de defesa prévia/recurso.',
         pontosChave: [
           'Lei 14.071/2020: advertência por escrito deixou de ser faculdade ("poderá") e virou obrigação ("deverá").',
           'Pagamento com 40% de desconto (SNE): exige renúncia à apresentação de defesa prévia e recursos.',
@@ -84,13 +84,13 @@ export const TEORIA_MESTRE_TRANSITO: Record<string, ComplementoMestreTopico> = {
   'snt-competencias-municipais-art24': {
     secoesExtras: [
       {
-        titulo: '4. Reforma da Lei 14.599/2023: Fim da Competência Exclusiva e Fiscalização Integrada',
+        titulo: '4. Reforma da Lei 14.599/2023: Regra Concorrente e Duas Listas Privativas',
         conteudo:
-          'A Lei nº 14.599/2023 revolucionou a divisão de fiscalização entre Estado (DETRAN/PM) e Município nos arts. 22 e 24 do CTB. Antes, o Município fiscalizava quase exclusivamente circulação, estacionamento e parada, enquanto o Estado ficava com veículo/condutor (licenciamento, CNH, equipamentos). Agora, tanto o Estado (art. 22) quanto o Município (art. 24) detêm competências CONCORRENTES para autuar infrações de circulação, estacionamento, parada, documentação/licenciamento, equipamentos obrigatórios, excesso de peso/dimensões e habilitação — dentro de suas respectivas circunscrições! A exceção remanescente da esfera municipal refere-se a competências estritas de registro/licenciamento/habilitação (atos privativos do DETRAN/SENATRAN) e à fiscalização de veículos registrados em outros entes nas situações específicas previstas em lei.',
+          'A Lei nº 14.599/2023 revolucionou a divisão de fiscalização entre Estado (DETRAN/PM) e Município nos arts. 22 e 24 do CTB. Antes, o Município fiscalizava quase só circulação, estacionamento e parada, enquanto o Estado ficava com veículo e condutor (licenciamento, CNH, equipamentos). Agora a regra é a competência CONCORRENTE, com duas listas privativas. Só o Município: arts. 95, 181, 182, 183, 218, 219, 231 (V e X), 245, 246 e 279-A (art. 24, § 4º). Só o Estado: arts. 165-D, 233, 240, 241, 242, 243 e 330, § 5º (art. 22, § 2º). Expedir CNH e registrar ou licenciar veículo automotor continua com o DETRAN.',
         pontosChave: [
           'Lei 14.599/2023: ampliou a competência concorrente entre Estados e Municípios na fiscalização de trânsito.',
-          'Município (art. 24) NÃO pode expedir CNH nem registrar/licenciar veículo (salvo ciclomotores/tração humana/animal — inciso XVII!).',
-          'Ciclomotores, veículos de tração animal e propulsão humana: competência de registro e licenciamento do MUNICÍPIO (art. 24, XVII).',
+          'Município (art. 24) NÃO pode expedir CNH nem registrar/licenciar veículo automotor.',
+          'Veículos de tração animal e de tração e propulsão humana: registro e licenciamento do MUNICÍPIO (art. 24, XVII). Os ciclomotores saíram dessa lista com a Lei 13.154/2015.',
         ],
       },
       {
@@ -100,7 +100,7 @@ export const TEORIA_MESTRE_TRANSITO: Record<string, ComplementoMestreTopico> = {
         pontosChave: [
           'JARI julga recursos administrativos (1ª instância), mas NÃO é órgão normativo nem aplica multa.',
           'Município precisa integrar-se ao SNT (cumprindo requisitos do art. 333) para exercer plenitude do art. 24.',
-          'SENATRAN (Lei 14.229/2021) substituiu a antiga sigla DENATRAN.',
+          'SENATRAN é o nome atual do antigo DENATRAN.',
         ],
       },
     ],
@@ -110,7 +110,7 @@ export const TEORIA_MESTRE_TRANSITO: Record<string, ComplementoMestreTopico> = {
         pegadinha: 'Dizer que o agente municipal é absolutamente proibido de autuar condutor sem CNH ou com licenciamento vencido.',
       },
       {
-        certo: 'Compete ao Município registrar e licenciar veículos de tração e propulsão humana e de tração animal (art. 24, XVII — atenção a alterações recentes para ciclomotores).',
+        certo: 'Compete ao Município registrar e licenciar veículos de tração e propulsão humana e de tração animal (art. 24, XVII). Os ciclomotores saíram dessa lista com a Lei 13.154/2015.',
         pegadinha: 'Atribuir ao DETRAN ou à PRF competência exclusiva para licenciar carroças e bicicletas urbanas.',
       },
     ],
@@ -131,7 +131,7 @@ export const TEORIA_MESTRE_TRANSITO: Record<string, ComplementoMestreTopico> = {
       {
         titulo: '5. Veículos de Emergência (Art. 29, VII), Pedestres e Ciclistas',
         conteudo:
-          'Os veículos destinados a socorro de incêndio/salvamento, polícia, fiscalização de trânsito e ambulâncias gozam de livre circulação, estacionamento e parada quando em efetiva prestação de serviço de urgência, identificados por dispositivos regulamentares de alarme sonoro e iluminação intermitente — atenção: a Lei 14.071/2020 suprimiu a obrigação cumulativa de "alarme sonoro e iluminação", ou melhor, esclareceu que a prioridade de passagem exige dispositivo sonoro E visual acionados, porém a livre parada/estacionamento exige ao menos iluminação intermitente! Ao ultrapassar ciclista (art. 201), o condutor deve guardar distância lateral mínima de 1,50 m e reduzir a velocidade de forma compatível com a segurança (deixar de reduzir = infração gravíssima pós-Lei 14.071/2020!).',
+          'Os veículos destinados a socorro de incêndio/salvamento, polícia, fiscalização de trânsito e ambulâncias gozam de livre circulação, estacionamento e parada quando em serviço de urgência, de policiamento ostensivo ou de preservação da ordem pública. A livre circulação e a parada exigem alarme sonoro E iluminação intermitente (art. 29, VII, "e"). O livre estacionamento exige só a iluminação intermitente (alínea "f"). Ao ultrapassar ciclista (art. 201), o condutor deve guardar distância lateral mínima de 1,50 m e reduzir a velocidade de forma compatível com a segurança (deixar de reduzir = infração gravíssima pós-Lei 14.071/2020!).',
         pontosChave: [
           'Veículo de emergência: prioridade de passagem na via exige dispositivo sonoro + iluminação intermitente acionados.',
           'Distância mínima lateral ao passar por bicicleta: 1,50 metro (art. 201 — infração média se desrespeitar distância).',
@@ -201,7 +201,7 @@ export const TEORIA_MESTRE_TRANSITO: Record<string, ComplementoMestreTopico> = {
       {
         titulo: '5. Categorias de CNH, ACC, Idade Mínima e Mudança de Categoria',
         conteudo:
-          'Memorize requisitos chave: (a) Cat. A (2 ou 3 rodas); (b) Cat. B (até 3.500 kg PBT e até 8 lugares, excluído o motorista — também cobre motor-casa até 6.000 kg e 8 lugares!); (c) Cat. C (carga >3.500 kg — exige 1 ano em B); (d) Cat. D (passageiros >8 lugares, excluído o motorista — exige 21 anos + 2 anos em B ou 1 ano em C); (e) Cat. E (unidade acoplada ≥6.000 kg ou >8 lugares — exige 21 anos + 1 ano em C ou em D). Atenção à Lei 14.071/2020: para mudar para C, D ou E, o condutor não pode ter cometido MAIS DE UMA infração gravíssima nos últimos 12 meses (antes não podia ter nenhuma grave ou gravíssima!).',
+          'Memorize requisitos chave: (a) Cat. A (2 ou 3 rodas); (b) Cat. B (até 3.500 kg PBT e até 8 lugares, excluído o motorista — também cobre motor-casa até 6.000 kg e 8 lugares!); (c) Cat. C (carga >3.500 kg — exige 1 ano em B); (d) Cat. D (passageiros >8 lugares, excluído o motorista — exige 21 anos + 2 anos em B ou 1 ano em C); (e) Cat. E (unidade acoplada ≥6.000 kg ou >8 lugares — exige 21 anos + 1 ano em C). Atenção à Lei 14.071/2020: para mudar para C, D ou E, o condutor não pode ter cometido MAIS DE UMA infração gravíssima nos últimos 12 meses (antes não podia ter nenhuma grave ou gravíssima!).',
         pontosChave: [
           'Cat. B = ≤3.500 kg PBT e ≤8 passageiros (+ motorista).',
           'Cat. D e E = idade mínima de 21 anos (A, B e C exigem 18 anos).',
@@ -230,23 +230,23 @@ export const TEORIA_MESTRE_TRANSITO: Record<string, ComplementoMestreTopico> = {
         pontosChave: [
           'PRF = policiamento ostensivo + fiscalização nas rodovias e estradas federais (art. 144, §2º CF/88).',
           'PRF integra o SNT e atua inclusive em rodovias federais concedidas à iniciativa privada.',
-          'Receita das multas (art. 320): exclusivamente em sinalização, engenharia, policiamento, fiscalização, renovação de frota e educação de trânsito (+5% para o FUNSET).',
+          'Receita das multas (art. 320): exclusivamente em sinalização, engenharia, policiamento, fiscalização, renovação de frota, educação de trânsito e habilitação de condutores de baixa renda (+5% para o FUNSET).',
         ],
       },
       {
         titulo: '5. Composição do CONTRAN (Lei 14.071/2020 e 14.599/2023) e Câmaras Temáticas',
         conteudo:
-          'A composição do CONTRAN foi remodelada em 2020 e novamente em 2023: passou a ser integrado por Ministros de Estado (Transportes — que o preside —, Justiça e Segurança Pública, Saúde, Educação, Meio Ambiente, Ciência e Tecnologia, Desenvolvimento/Indústria, Defesa, entre outros indicados em lei), sendo o órgão máximo normativo, consultivo e coordenador do SNT. As Câmaras Temáticas (órgãos técnicos especializados vinculados ao CONTRAN) subsidiam decisões técnicas, mas NÃO possuem poder normativo próprio para editar resoluções. O CETRAN (nos Estados) e o CONTRANDIFE (no DF) julgam recursos em 2ª instância das penalidades impostas pelos órgãos estaduais e municipais.',
+          'A composição do CONTRAN foi remodelada em 2020 e novamente em 2023: passou a ser integrado pelos Ministros de Estado responsáveis por ciência e tecnologia, educação, defesa, meio ambiente, saúde, justiça, relações exteriores, indústria e comércio, agropecuária, transportes terrestres, segurança pública e mobilidade urbana. Preside o Ministro a quem a SENATRAN está subordinada (art. 10, § 3º-A), sendo o órgão máximo normativo, consultivo e coordenador do SNT. As Câmaras Temáticas (órgãos técnicos especializados vinculados ao CONTRAN) subsidiam decisões técnicas, mas NÃO possuem poder normativo próprio para editar resoluções. O CETRAN (nos Estados) e o CONTRANDIFE (no DF) julgam recursos em 2ª instância das penalidades impostas pelos órgãos estaduais e municipais.',
         pontosChave: [
           'Câmaras Temáticas: apenas estudam e propõem normas técnicas — NÃO legislam nem multam.',
-          '2ª instância de recurso contra multa de órgão federal (PRF/DNIT): colegiado especial (quando gravíssima/suspensão) ou coordenador da JARI/CETRAN conforme rito do art. 289.',
+          '2ª instância de recurso contra multa de órgão federal (PRF/DNIT): colegiado especial formado pelo Coordenador-Geral da JARI, pelo Presidente da Junta que julgou o recurso e por mais um Presidente de Junta (art. 289, I).',
           'Fundo Nacional de Segurança e Educação de Trânsito (FUNSET): recebe 5% do valor arrecadado com multas de trânsito.',
         ],
       },
     ],
     pegadinhasExtras: [
       {
-        certo: '5% do valor arrecadado com as multas de trânsito são depositados mensalmente na conta do FUNSET (art. 320, parágrafo único).',
+        certo: '5% do valor arrecadado com as multas de trânsito são depositados mensalmente na conta do FUNSET (art. 320, § 1º).',
         pegadinha: 'Dizer que 100% da arrecadação de multas é destinada livremente ao tesouro geral para pagamento de folha salarial.',
       },
       {
@@ -306,10 +306,10 @@ export const TEORIA_MESTRE_TRANSITO: Record<string, ComplementoMestreTopico> = {
       {
         titulo: '5. Súmula 312 STJ, Dupla Notificação e Efeito Suspensivo de Recursos',
         conteudo:
-          'A Súmula 312 do STJ consagrou a indispensabilidade da DUPLA notificação no processo administrativo de trânsito (1ª = NA para defesa prévia; 2ª = NP para pagamento/recurso à JARI). A interposição tempestiva de recurso em 1ª instância (JARI) ou 2ª instância (CETRAN/CONTRAN) tem EFEITO SUSPENSIVO obrigatório desde a Lei 14.229/2021 (art. 285 e 288: antes era facultativo salvo se não julgado em 30 dias!). Atenção à regra de legitimidade do proprietário vs. condutor: em infrações relativas à regularidade do veículo (equipamento, licenciamento, pneus carecas), responde sempre o proprietário; em atos praticados na direção (avanço de sinal, velocidade), responde o condutor.',
+          'A Súmula 312 do STJ consagrou a indispensabilidade da DUPLA notificação no processo administrativo de trânsito (1ª = NA para defesa prévia; 2ª = NP para pagamento/recurso à JARI). A interposição tempestiva de recurso em 1ª instância (JARI) ou 2ª instância (CETRAN/CONTRAN) tem EFEITO SUSPENSIVO obrigatório desde a Lei 14.229/2021 (art. 285; antes, só vinha se o recurso não fosse julgado em 30 dias!). Atenção à regra de legitimidade do proprietário vs. condutor: em infrações relativas à regularidade do veículo (equipamento, licenciamento, pneus carecas), responde sempre o proprietário; em atos praticados na direção (avanço de sinal, velocidade), responde o condutor.',
         pontosChave: [
           'Recurso à JARI e 2ª instância (art. 285 pós-Lei 14.229/21): possuem efeito suspensivo automático.',
-          'Recolhimento de multa NÃO é exigido para recorrer (Súmula Vinculante 21 STF / art. 288, §2º).',
+          'Recolhimento de multa NÃO é exigido para recorrer (Súmula Vinculante 21 do STF; o § 2º do art. 288, que exigia o recolhimento, foi revogado).',
           'Prazo para prescrição executória ou intercorrente administrativa: 5 anos / 3 anos paralisado (Lei 9.873/99 / Res. 918).',
         ],
       },
@@ -331,7 +331,7 @@ export const TEORIA_MESTRE_TRANSITO: Record<string, ComplementoMestreTopico> = {
       {
         titulo: '4. Homicídio/Lesão Culposos Qualificados (Art. 302–303) e Vedação à Substituição (Art. 312-B)',
         conteudo:
-          'Os crimes de trânsito (arts. 302–312-B) diferenciam-se em crimes de dano (arts. 302, 303 e 305/312) e crimes de perigo (arts. 306–311). No homicídio culposo na direção (art. 302, §3º — inserido pela Lei 13.546/2017): se o agente estiver sob influência de álcool ou outra substância psicoativa, a pena salta para RECLUSÃO de 5 a 8 anos + suspensão/proibição! E o art. 312-B (Lei 14.071/2020) PROÍBE expressamente a substituição da pena privativa de liberdade por restritiva de direitos nos casos do art. 302, §3º e do art. 303, §2º (lesão corporal grave/gravíssima sob efeito de álcool — reclusão de 2 a 5 anos!). Atenção: a embriaguez nesse caso é absorvida pela qualificadora (evita bis in idem com o art. 306!).',
+          'Os crimes de trânsito (arts. 302–312-B) incluem crimes de dano (arts. 302 e 303) e crimes de perigo (como os arts. 306, 308, 309 e 310). No homicídio culposo na direção (art. 302, §3º — inserido pela Lei 13.546/2017): se o agente estiver sob influência de álcool ou outra substância psicoativa, a pena salta para RECLUSÃO de 5 a 8 anos + suspensão/proibição! E o art. 312-B (Lei 14.071/2020) PROÍBE expressamente a substituição da pena privativa de liberdade por restritiva de direitos nos casos do art. 302, §3º e do art. 303, §2º (lesão corporal grave/gravíssima sob efeito de álcool — reclusão de 2 a 5 anos!). Atenção: a embriaguez nesse caso é absorvida pela qualificadora (evita bis in idem com o art. 306!).',
         pontosChave: [
           'Art. 302, §3º (homicídio culposo embriagado): reclusão 5–8 anos → VEDADA conversão em PRD (art. 312-B).',
           'Art. 303, §2º (lesão grave/gravíssima embriagado): reclusão 2–5 anos → VEDADA conversão em PRD.',
@@ -341,11 +341,11 @@ export const TEORIA_MESTRE_TRANSITO: Record<string, ComplementoMestreTopico> = {
       {
         titulo: '5. Crimes em Espécie: Racha (Art. 308), Falta de CNH (Art. 309) e Entrega (Art. 310)',
         conteudo:
-          'Memorize a distinção clássica de perigo CONCRETO vs. ABSTRATO no CTB (campeã absoluta da PRF!): (a) Art. 309 (dirigir sem CNH ou com CNH cassada/suspensa) = crime de PERIGO CONCRETO (Súmula 720 STF: exige gerar perigo de dano; se só dirigiu corretamente sem CNH, é mera infração administrativa art. 162, I!); (b) Art. 310 (entregar/permitir direção a pessoa não habilitada ou embriagada) = crime de PERIGO ABSTRATO (Súmula 575 STJ: consuma-se com a simples entrega!); (c) Art. 306 (embriaguez) e Art. 308 (racha/exibição não autorizada) = perigo abstrato / concreto potencial (art. 308 tem pena de 6m–3a; se lesão grave = 3–6a; se morte = 5–10a!). Art. 301: NÃO se impõe prisão em flagrante nem exige fiança ao condutor que prestar pronto e integral socorro à vítima (salvo embriaguez?).',
+          'Memorize a distinção clássica de perigo CONCRETO vs. ABSTRATO no CTB (campeã absoluta da PRF!): (a) Art. 309 (dirigir sem CNH ou com CNH cassada/suspensa) = crime de PERIGO CONCRETO (Súmula 720 STF: exige gerar perigo de dano; se só dirigiu corretamente sem CNH, é mera infração administrativa art. 162, I!); (b) Art. 310 (entregar/permitir direção a pessoa não habilitada ou embriagada) = crime de PERIGO ABSTRATO (Súmula 575 STJ: consuma-se com a simples entrega!); (c) Art. 306 (embriaguez) = perigo abstrato; (d) Art. 308 (racha/exibição não autorizada): o próprio tipo exige "situação de risco à incolumidade pública ou privada" (pena de 6m–3a; se lesão grave = 3–6a; se morte = 5–10a!). Art. 301: NÃO se impõe prisão em flagrante nem se exige fiança do condutor que prestar pronto e integral socorro à vítima.',
         pontosChave: [
           'Súmula 575 STJ: Art. 310 (entregar direção) = perigo ABSTRATO (dispensa acidente/perigo real).',
           'Art. 309 (dirigir sem CNH) = perigo CONCRETO (exige condução anormal gerando perigo de dano).',
-          'Art. 301: pronto e integral socorro impede prisão em flagrante (salvo incidência da Lei Seca/embriaguez segundo entendimento majoritário? Na literalidade do art. 301 não há exceção textual para álcool!).',
+          'Art. 301: pronto e integral socorro impede a prisão em flagrante e a fiança. O texto do artigo não traz exceção para o condutor embriagado.',
         ],
       },
     ],

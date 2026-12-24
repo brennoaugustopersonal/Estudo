@@ -85,7 +85,7 @@ export const TEORIA_APROFUNDAMENTO_CONST: Record<string, ConteudoAprofundadoTopi
       {
         titulo: '1. Princípios (Art. 37), Concurso, Acumulação Remunerada e Teto',
         conteudo:
-          'O Art. 37 submete Administração Direta e Indireta ao LIMPE. Regras centrais: (1) Funções de confiança (exclusivas de servidores efetivos) vs Cargos em comissão (direção, chefia e assessoramento); (2) Acumulação remunerada de cargos públicos é PROIBIDA, salvo compatibilidade de horários nos 3 casos: 2 de professor; 1 de professor + 1 técnico ou científico; ou 2 privativos de profissionais de saúde regulamentados; (3) Súmula Vinculante 13 (Nepotismo): vedada nomeação de parente até 3º grau para cargo em comissão/confiança, salvo cargos políticos sem fraude.',
+          'O Art. 37 submete Administração Direta e Indireta ao LIMPE. Regras centrais: (1) Funções de confiança (exclusivas de servidores efetivos) vs Cargos em comissão (direção, chefia e assessoramento); (2) Acumulação remunerada de cargos públicos é PROIBIDA, salvo compatibilidade de horários nos 3 casos: 2 de professor; 1 de professor + 1 de qualquer natureza (EC 138/2025); ou 2 privativos de profissionais de saúde regulamentados; (3) Súmula Vinculante 13 (Nepotismo): vedada nomeação de parente até 3º grau para cargo em comissão/confiança, salvo cargos políticos sem fraude.',
         pontosChave: [
           'Tema 541 STF (ARE 654.432): O exercício do direito de greve é VEDADO a todos os policiais civis, federais, penais e militares.',
           'Prazo de validade do concurso: até 2 anos, prorrogável UMA vez por igual período.',
@@ -117,13 +117,13 @@ export const TEORIA_APROFUNDAMENTO_CONST: Record<string, ConteudoAprofundadoTopi
     ],
     mnemonicos: [
       {
-        sigla: '2 PROF · 1 PROF+TÉC · 2 SAÚDE',
+        sigla: '2 PROF · 1 PROF + QUALQUER · 2 SAÚDE',
         significado: 'Únicas 3 hipóteses lícitas de acumulação remunerada (havendo compatibilidade de horários).',
         aplicacao: 'No STF, o teto constitucional incide isoladamente sobre cada vínculo lícito acumulado.',
       },
     ],
     dicasProva: [
-      'Cargo meramente administrativo/burocrático de nível médio não se enquadra como "técnico ou científico" para acumular com professor.',
+      'Edital anterior à EC 138/2025 ainda pode cobrar a regra antiga: com o cargo de professor, só outro técnico ou científico.',
       'Agentes públicos respondem regressivamente apenas por DOLO ou CULPA.',
     ],
     pegadinhasComparadas: [
@@ -384,7 +384,7 @@ export const TEORIA_APROFUNDAMENTO_CONST: Record<string, ConteudoAprofundadoTopi
       {
         titulo: '1. Federação Brasileira e Repartição de Competências (Arts. 18 a 33 CF)',
         conteudo:
-          'União, Estados, DF e Municípios são entes federativos autônomos (sem soberania nem secessão). Competência Administrativa EXCLUSIVA da União (Art. 21 — indelegável): manter relações internacionais, emitir moeda, organizar e manter PF, PRF, PFF e as polícias/bombeiros do DF (SV 39). Competência Legislativa PRIVATIVA da União (Art. 22 — delegável aos Estados via Lei Complementar em questões específicas): Direito Civil, Comercial, PENAL, PROCESSUAL, Eleitoral, Trabalho, TRÂNSITO E TRANSPORTE, Desapropriação. Competência CONCORRENTE (Art. 24 — União, Estados e DF, SEM Municípios!): Tributário, Financeiro, PENITENCIÁRIO, Urbanístico, PROCEDIMENTOS em matéria processual e Organização das Polícias Civis.',
+          'União, Estados, DF e Municípios são entes federativos autônomos (sem soberania nem secessão). Competência Administrativa EXCLUSIVA da União (Art. 21 — indelegável): manter relações internacionais, emitir moeda, manter a PF e a PRF e organizar e manter as polícias e os bombeiros do DF (SV 39). Competência Legislativa PRIVATIVA da União (Art. 22 — delegável aos Estados via Lei Complementar em questões específicas): Direito Civil, Comercial, PENAL, PROCESSUAL, Eleitoral, Trabalho, TRÂNSITO E TRANSPORTE, Desapropriação. Competência CONCORRENTE (Art. 24 — União, Estados e DF, SEM Municípios!): Tributário, Financeiro, PENITENCIÁRIO, Urbanístico, PROCEDIMENTOS em matéria processual e Organização das Polícias Civis.',
         pontosChave: [
           'Direito Penal, Processual e Trânsito = PRIVATIVA da União (Art. 22); Direito Penitenciário e Procedimentos = CONCORRENTE (Art. 24).',
           'Municípios legislam sobre interesse local e suplementam legislação federal/estadual no que couber (Art. 30, I e II).',
@@ -492,7 +492,7 @@ export const TEORIA_APROFUNDAMENTO_CONST: Record<string, ConteudoAprofundadoTopi
     ],
     mnemonicos: [
       {
-        sigla: 'CPI QUEBRA (B-F-D) · SÓ JUIZ PRENDE, GRAPA, BUSCA',
+        sigla: 'CPI QUEBRA (B-F-D) · SÓ JUIZ PRENDE, GRAMPEIA, BUSCA',
         significado: 'Bancário/Fiscal/Dados = CPI pode; Prisão (salvo flagrante)/Grampo/Busca domiciliar = só Juiz.',
         aplicacao: 'Use para separar o que a CPI determina sozinha do que depende de juiz.',
       },

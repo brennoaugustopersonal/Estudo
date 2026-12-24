@@ -108,7 +108,7 @@ function resumirAlteracao(notas: string[]): string | undefined {
   const ateNorma = texto.slice(0, ultima.fim);
   const medida = /convertida[^,;()]*$/i.test(ateNorma) ? ateNorma.lastIndexOf('pela Medida Provisória') : -1;
   const antes = medida > 0 ? ateNorma.slice(0, medida).replace(/a partir de [\d/]+ $/, '') : ateNorma;
-  const acao = /revogad[^,;]*$/i.test(antes) ? 'Revogado pela' : /acrescid[^,;]*$/i.test(antes) ? 'Incluído pela' : /redação[^,;]*$/i.test(antes) ? 'Redação da' : /vetad/i.test(antes) ? 'Vetado na' : 'Alterado pela';
+  const acao = /revogad[^,;]*$/i.test(antes) ? 'Revogado pela' : /acrescid[^,;]*$/i.test(antes) ? 'Incluído pela' : /redação[^,;]*$/i.test(antes) ? 'Redação da' : /vetad/i.test(antes) ? 'Veto derrubado: texto da' : 'Alterado pela';
   const masculino = /^(DL|Decreto)/.test(ultima.nome);
   return `${masculino ? acao.replace(/pela$/, 'pelo').replace(/da$/, 'do').replace(/na$/, 'no') : acao} ${ultima.nome}/${ultima.ano}`;
 }

@@ -98,7 +98,7 @@ export const TEORIA_MESTRE_DIREITO_A: Record<string, ComplementoMestreTopico> = 
       {
         titulo: '4. Concurso Público, Prazo de Validade, Acumulação e Teto Remuneratório',
         conteudo:
-          'O prazo de validade do concurso público é de ATÉ 2 anos, prorrogável UMA vez por igual período (se o edital fixar 1 ano, prorroga-se por mais 1 ano — jamais por 2!). No tema acumulação remunerada (art. 37, XVI), a regra é a proibição, salvo havendo compatibilidade de horários e respeito ao teto: (a) 2 cargos de professor; (b) 1 de professor + 1 técnico ou científico; (c) 2 cargos/empregos privativos de profissionais de saúde com profissões regulamentadas. Segundo o STF (Tema 377), nos casos de acumulação lícita, o teto constitucional aplica-se INDIVIDUALMENTE a cada vínculo (não sobre a soma!).',
+          'O prazo de validade do concurso público é de ATÉ 2 anos, prorrogável UMA vez por igual período (se o edital fixar 1 ano, prorroga-se por mais 1 ano — jamais por 2!). No tema acumulação remunerada (art. 37, XVI), a regra é a proibição, salvo havendo compatibilidade de horários e respeito ao teto: (a) 2 cargos de professor; (b) 1 de professor + 1 de qualquer natureza (até a EC 138/2025, o segundo precisava ser técnico ou científico); (c) 2 cargos/empregos privativos de profissionais de saúde com profissões regulamentadas. Segundo o STF (Tema 377), nos casos de acumulação lícita, o teto constitucional aplica-se INDIVIDUALMENTE a cada vínculo (não sobre a soma!).',
         pontosChave: [
           'STF Tema 161: candidato aprovado dentro do número de vagas tem direito subjetivo à nomeação (salvo situações excepcionalíssimas).',
           'Súmula Vinculante 13: veda nepotismo até 3º grau em cargos em comissão/confiança — não alcança cargos políticos (salvo fraude/falta de qualificação).',
@@ -268,7 +268,7 @@ export const TEORIA_MESTRE_DIREITO_A: Record<string, ComplementoMestreTopico> = 
       {
         titulo: '4. Súmulas do STJ Mais Cobradas em Competência da Justiça Federal',
         conteudo:
-          'Pacote obrigatório para PF e PC-TO: Súmula 42 STJ (falsificação de documento público para enganar particular? Se sem prejuízo à União → Estadual; sociedade de economia mista federal como Banco do Brasil e Petrobras → Justiça ESTADUAL!); Súmula 73 STJ (uso de papel-moeda grosseiramente falsificado → ESTELIONATO na Justiça Estadual; falsificação apta a iludir → Moeda Falsa na Justiça Federal!); Súmula 122 STJ (conexão entre crime federal e estadual → prevalece a Justiça FEDERAL!); Súmula 147 STJ (crime contra funcionário público federal no exercício da função → Justiça Federal!).',
+          'Pacote obrigatório para PF e PC-TO: Súmula 42 STJ (crime contra sociedade de economia mista federal, como Banco do Brasil e Petrobras → Justiça ESTADUAL!); Súmula 73 STJ (uso de papel-moeda grosseiramente falsificado → ESTELIONATO na Justiça Estadual; falsificação apta a iludir → Moeda Falsa na Justiça Federal!); Súmula 122 STJ (conexão entre crime federal e estadual → prevalece a Justiça FEDERAL!); Súmula 147 STJ (crime contra funcionário público federal no exercício da função → Justiça Federal!).',
       },
       {
         titulo: '5. Federalização de Graves Violações de Direitos Humanos (IDC — Art. 109, §5º)',
@@ -345,7 +345,7 @@ export const TEORIA_MESTRE_DIREITO_A: Record<string, ComplementoMestreTopico> = 
       {
         titulo: '4. Pacote Antifeminicídio (Lei nº 14.994/2024) — Todas as Mudanças Críticas',
         conteudo:
-          'A Lei nº 14.994/2024 retirou o feminicídio do rol de qualificadoras do homicídio (art. 121) e criou o TIPO PENAL AUTÔNOMO no art. 121-A do Código Penal, com pena de RECLUSÃO DE 20 A 40 ANOS (maior pena do Código Penal!), além de: (a) manter natureza hedionda; (b) endurecer a progressão de regime do primário (55% em 2024; hoje 75%, art. 112, VI, "d", da LEP, com a Lei 15.358/2026); (c) VEDAR livramento condicional; (d) VEDAR visita íntima/conjugal; (e) agravar penas de lesão corporal, ameaça, calúnia/injúria/difamação contra mulher por razões da condição do sexo feminino; e (f) prever perda automática do poder familiar e vedação de candidatura/cargo público!',
+          'A Lei nº 14.994/2024 retirou o feminicídio do rol de qualificadoras do homicídio (art. 121) e criou o TIPO PENAL AUTÔNOMO no art. 121-A do Código Penal, com pena de RECLUSÃO DE 20 A 40 ANOS (maior pena do Código Penal!), além de: (a) manter natureza hedionda; (b) endurecer a progressão de regime do primário (55% em 2024; hoje 75%, art. 112, VI, "d", da LEP, com a Lei 15.358/2026); (c) VEDAR livramento condicional; (d) VEDAR visita íntima/conjugal; (e) agravar penas de lesão corporal, ameaça, calúnia/injúria/difamação contra mulher por razões da condição do sexo feminino; e (f) prever perda automática do cargo e do poder familiar, além da proibição de nomeação ou diplomação até o cumprimento da pena (art. 92, § 2º, do CP)!',
       },
       {
         titulo: '5. Homicídio Qualificado-Privilegiado e Competência do Tribunal do Júri',
@@ -675,7 +675,7 @@ export const TEORIA_MESTRE_DIREITO_A: Record<string, ComplementoMestreTopico> = 
           'A 6ª Turma do STJ (HC 598.886) e o entendimento pacificado da Corte superaram a antiga tese de que o art. 226 era "mera recomendação": hoje suas formalidades são OBRIGATÓRIAS para validade do reconhecimento pessoal ou fotográfico! Etapas: (1) descrição prévia da pessoa pela vítima/testemunha; (2) alinhamento com outras pessoas que tiverem qualquer semelhança (proibido show-up isolado!); (3) lavratura de auto pormenorizado. O reconhecimento fotográfico irregular NÃO serve como prova única para condenação nem para prisão preventiva!',
       },
       {
-        titulo: '5. Corpo de Delito, Prova Emprestada e Vedação ao "Nemo Tenetur Se Detegere"',
+        titulo: '5. Corpo de Delito, Testemunhas e Direito de Não Produzir Prova contra Si ("Nemo Tenetur Se Detegere")',
         conteudo:
           'Nas infrações que deixam vestígios (art. 158 CPP), o exame de corpo de delito (direto ou indireto) é indispensável — NÃO podendo supri-lo a confissão do acusado! Se desaparecidos os vestígios, a prova testemunhal pode suprir a falta (art. 167 CPP). Pelo princípio da não autoincriminação, o investigado não é obrigado a fornecer padrões vocais, gráficos, participar de reconstituição ou realizar teste de bafômetro (embora a recusa gere sanção administrativa do art. 165-A CTB!).',
       },

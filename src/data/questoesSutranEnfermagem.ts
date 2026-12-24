@@ -928,7 +928,7 @@ export const QUESTOES_SUTRAN_ENFERMAGEM: Questao[] = [
     historicoAlteracao: 'Questão inédita alinhada à Resolução CONTRAN nº 973/2022.',
     foiAnulada: false,
     explicacao:
-      'Na sinalização vertical (Res. CONTRAN nº 973/2022), as placas de REGULAMENTAÇÃO têm formato circular, fundo branco e borda vermelha, impondo obrigações/proibições cuja violação gera infração. As duas exceções universais de formato são a R-1 (Parada Obrigatória — octogonal) e a R-2 (Dê a Preferência — triângulo invertido). Já as placas de advertência são amarelas em formato losangular. Na sinalização horizontal: AMARELA = fluxos de sentidos opostos; BRANCA = fluxos de mesmo sentido; VERMELHA = ciclovias; AZUL = vagas especiais (deficiência/gestante). Linha contínua = proíbe ultrapassar; seccionada = permite.',
+      'Na sinalização vertical (Res. CONTRAN nº 973/2022), as placas de REGULAMENTAÇÃO têm formato circular, fundo branco e borda vermelha, impondo obrigações/proibições cuja violação gera infração. As duas exceções universais de formato são a R-1 (Parada Obrigatória — octogonal) e a R-2 (Dê a Preferência — triângulo invertido). Já as placas de advertência são amarelas em formato losangular. Na sinalização horizontal: AMARELA = fluxos de sentidos opostos; BRANCA = fluxos de mesmo sentido; VERMELHA = ciclovias; AZUL = símbolo das vagas de pessoas com deficiência. Linha contínua = proíbe ultrapassar; seccionada = permite.',
     justificativaAlternativas: {
       A: 'INCORRETA. Amarelas/losangulares são de advertência; amarela horizontal = sentidos opostos.',
       B: 'CORRETA. R-1 octogonal, R-2 triangular e amarela = sentidos opostos.',

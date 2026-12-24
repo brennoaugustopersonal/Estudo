@@ -120,7 +120,7 @@ export const TEORIA_EXPANSAO_PARTE_1: Record<string, TopicoTeoriaItem[]> = {
       subtitulo: 'Concurso Público, Acumulação Remunerada, Teto, Estabilidade e Direito de Greve Policial',
       artigosOuFundamentos: [
         'Art. 37, III: Prazo de validade do concurso público é de ATÉ 2 anos, prorrogável UMA vez por igual período',
-        'Art. 37, XVI: Regra é vedar acumulação remunerada, salvo havendo compatibilidade de horários: 2 professores; 1 professor + 1 técnico/científico; ou 2 cargos privativos de profissionais de saúde',
+        'Art. 37, XVI: Regra é vedar acumulação remunerada, salvo havendo compatibilidade de horários: 2 cargos de professor; 1 de professor + 1 de qualquer natureza (EC 138/2025; antes, só técnico ou científico); ou 2 privativos de profissionais de saúde',
         'STF (ARE 654.432 / Tema 541): É INCONSTITUCIONAL o exercício do direito de greve por policiais civis e todos os servidores que atuem diretamente na área de segurança pública',
         'Art. 41: Estabilidade após 3 anos de efetivo exercício + avaliação especial de desempenho; perda do cargo por sentença judicial transitada em julgado, PAD com ampla defesa ou avaliação periódica',
       ],
@@ -344,7 +344,7 @@ export const TEORIA_EXPANSAO_PARTE_1: Record<string, TopicoTeoriaItem[]> = {
       subtitulo: 'Crime Comum na Tortura, Efeito Automático da Condenação e Equiparação da Injúria Racial',
       artigosOuFundamentos: [
         'Lei 9.455/97 (Tortura): Crime COMUM (pode ser praticado por qualquer pessoa, não exige ser servidor público; se for agente público, aumenta a pena de 1/6 a 1/3)',
-        'Tortura-Omissão (Art. 1º, § 2º): quem se omite perante a tortura quando tinha dever de evitá-la ou apurá-la responde por detenção de 1 a 4 anos (NÃO é hediondo segundo o STF)',
+        'Tortura-Omissão (Art. 1º, § 2º): quem se omite perante a tortura quando tinha dever de evitá-la ou apurá-la responde por detenção de 1 a 4 anos (a doutrina majoritária NÃO a trata como equiparada a hediondo)',
         'Efeito AUTOMÁTICO da condenação por tortura (Art. 1º, § 5º): perda do cargo, função ou emprego público e interdição para seu exercício pelo DOBRO do prazo da pena aplicada (dispensa motivação específica na sentença, ao contrário do Abuso de Autoridade)',
         'Lei 14.532/2023: transferiu a Injúria Racial para a Lei 7.716/89 (Art. 2º-A, pena 2 a 5 anos) — crime IMPRESCRITÍVEL, inafiançável e de ação penal pública INCONDICIONADA',
       ],
@@ -361,7 +361,7 @@ export const TEORIA_EXPANSAO_PARTE_1: Record<string, TopicoTeoriaItem[]> = {
       artigosOuFundamentos: [
         'Art. 1º, § 1º (Conceito ORCRIM): associação de 4 ou MAIS pessoas, estruturalmente ordenada e com divisão de tarefas, para obter vantagem mediante infrações penais com pena máxima SUPERIOR a 4 anos (ou transnacionais)',
         'Ação Controlada (Art. 8º): retardamento da intervenção policial/flagrante para o momento mais eficaz; exige PRÉVIA COMUNICAÇÃO ao juiz (NÃO exige autorização judicial prévia, diferente da Lei de Drogas que exige autorização)',
-        'Infiltração de Agentes (Art. 10): exige prévia AUTORIZAÇÃO JUDICIAL, prazo de até 6 meses (prorrogável), vedado ao juiz participar das negociações',
+        'Infiltração de Agentes (Art. 10): exige prévia AUTORIZAÇÃO JUDICIAL, prazo de até 6 meses (renovável); só cabe se a prova não puder ser produzida por outros meios',
         'Colaboração Premiada (Art. 4º, § 16): nenhuma medida cautelar real/pessoal, recebimento de denúncia ou sentença condenatória pode se fundar APENAS nas declarações do colaborador (regra da corroboração)',
       ],
       resumoDoutrinario:

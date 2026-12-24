@@ -97,13 +97,13 @@ export const TEORIA_EXPANSAO_PROFUNDA_2: Record<string, TopicoTeoriaItem[]> = {
       artigosOuFundamentos: [
         'Regras de Mandela (ONU 2015): Proibição absoluta de tortura; vedação de isolamento prolongado (>15 dias consecutivos) ou indefinido; separação entre presos provisórios e condenados, homens e mulheres, jovens e adultos',
         'Regras de Bangkok (ONU 2010): Diretrizes específicas para mulheres presas — vedação de algemas durante trabalho de parto e pós-parto imediato (incorporada ao Art. 292 parágrafo único do CPP!)',
-        'Lei nº 13.060/2014 (Uso de Instrumentos de Menor Potencial Ofensivo — IMPO): Princípios da Legalidade, Necessidade, Razoabilidade e Proporcionalidade; proibição absoluta de disparo de arma de fogo contra pessoa em fuga desarmada ou contra veículo que desrespeite bloqueio policial sem risco letal',
+        'Lei nº 13.060/2014 (Uso de Instrumentos de Menor Potencial Ofensivo — IMPO): Princípios da Legalidade, Necessidade, Razoabilidade e Proporcionalidade; não é legítimo atirar em pessoa em fuga desarmada ou que não represente risco imediato, nem em veículo que desrespeite bloqueio, salvo se o ato trouxer risco de morte ou lesão',
         'Princípios Básicos da ONU (1990): Arma de fogo é medida EXTREMA, apenas em legítima defesa ou defesa de outrem contra ameaça iminente de morte ou ferimento grave',
       ],
       resumoDoutrinario:
         'Essencial para Polícia Penal, PCMA, PMMA, PF e GMI: a Lei 13.060/2014 proíbe expressamente o uso de arma de fogo contra pessoa em fuga que esteja desarmada ou não represente risco imediato de morte ou lesão aos agentes ou a terceiros, bem como contra veículo que simplesmente fure bloqueio policial (salvo se houver risco real à vida/integridade). Nas Regras de Mandela (revisão 2015 das Regras Mínimas da ONU), o isolamento solitário prolongado (mais de 15 dias seguidos) equipara-se a tratamento cruel/desumano e é vedado para gestantes, lactantes e pessoas com deficiência mental.',
       armadilhaBanca:
-        'Dizer que a Lei 13.060/2014 autoriza disparo de advertência contra veículo que fura blitz de trânsito sem oferecer risco letal — EXPRESSAMENTE PROIBIDO pelo Art. 2º, parágrafo único, II!',
+        'Dizer que a Lei 13.060/2014 autoriza atirar no veículo que fura a blitz sem oferecer risco de morte ou lesão. O art. 2º, parágrafo único, II, diz que não é legítimo.',
       questoesRelacionadasIds: [],
     },
   ],
@@ -115,7 +115,7 @@ export const TEORIA_EXPANSAO_PROFUNDA_2: Record<string, TopicoTeoriaItem[]> = {
       subtitulo: 'Órgãos Normativos (CONTRAN/CETRAN/CONTRANDIFE) x Executivos (SENATRAN/DETRAN/Município) x Rodoviários (PRF/PM)',
       artigosOuFundamentos: [
         'CONTRAN: Coordenador do SNT e órgão máximo NORMATIVO e consultivo da União (define resoluções, modelos de CNH/CRLV, câmaras temáticas)',
-        'Órgãos Executivos de Trânsito dos Municípios (Art. 24 — após Lei 14.599/23): Fiscalizar e autuar infrações de circulação, estacionamento, parada, excesso de peso/dimensão e infrações concorrentes previstas no CTB',
+        'Órgãos Executivos de Trânsito dos Municípios (Art. 24 — após Lei 14.599/23): Fiscalizar e autuar as infrações do CTB, exceto as reservadas ao Estado (art. 22, § 2º). Estacionamento, parada e velocidade são só do Município (art. 24, § 4º)',
         'DETRAN (Art. 22 — Órgão Executivo Estadual): Registrar, emplacar, licenciar veículos, expedir CNH/ACC/PPD, aplicar penalidades de suspensão/cassação do direito de dirigir',
         'PRF (Art. 20 — Rodovias e Estradas Federais) x PM (Art. 23, III — policiamento ostensivo de trânsito mediante CONVÊNIO como agente do órgão competente)',
       ],
@@ -147,7 +147,7 @@ export const TEORIA_EXPANSAO_PROFUNDA_2: Record<string, TopicoTeoriaItem[]> = {
       subtitulo: 'Prazos Decadenciais (30/180/360 Dias), FICI (30 Dias), Desconto SNE (40%) e Efeito Suspensivo',
       artigosOuFundamentos: [
         'Art. 281, § 1º, II CTB: Auto de Infração será ARQUIVADO se a Notificação da Autuação (NA) não for expedida no prazo máximo de 30 dias',
-        'Art. 281-A / Art. 282 §6º (Lei 14.229/21): Prazo para expedir Notificação da Penalidade (NP) = 180 dias (se não houve defesa prévia) ou 360 dias (se houve defesa prévia tempestiva), sob pena de decadência!',
+        'Art. 282, § 6º (Lei 14.229/21): Prazo para expedir Notificação da Penalidade (NP) = 180 dias (se não houve defesa prévia) ou 360 dias (se houve defesa prévia tempestiva), sob pena de decadência!',
         'Art. 257, §7º (FICI — Indicação de Real Infrator): Prazo de 30 dias (ampliado pela Lei 14.071/20; antes eram 15 dias!) contados da notificação da autuação',
         'Art. 284, §1º (SNE — Sistema de Notificação Eletrônica): Desconto de 40% se o infrator reconhecer o cometimento da infração e renunciar à defesa/recurso até o vencimento (sem SNE, desconto padrão é 20%)',
       ],

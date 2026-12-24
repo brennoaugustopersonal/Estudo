@@ -23,10 +23,10 @@ export const CURADORIA_DIREITO_B: Record<string, CuradoriaTopicoTeoria> = {
       titulo: 'Uso da Força pelos Agentes de Segurança Pública',
       colunas: ['Princípio ou regra', 'Conteúdo', 'Fonte'],
       linhas: [
-        ['Legalidade', 'A força só pode ser usada para atingir objetivo legal, por meios legais', 'Portaria Interministerial 4.226/2010 e Lei 13.060/2014'],
-        ['Necessidade', 'Só quando meios menos gravosos se mostrarem ineficazes', 'Portaria 4.226/2010'],
-        ['Proporcionalidade', 'Nível de força compatível com a gravidade da ameaça e a resistência', 'Portaria 4.226/2010'],
-        ['Moderação e conveniência', 'Reduzir danos e avaliar momento e local para não expor terceiros a risco', 'Portaria 4.226/2010'],
+        ['Legalidade', 'A força só pode ser usada para atingir objetivo legal, por meios legais', 'Lei 13.060/2014, art. 2º, I, e Decreto 12.341/2024, art. 2º, I'],
+        ['Necessidade', 'Só quando meios menos gravosos não bastarem para o objetivo legal', 'Lei 13.060/2014, art. 2º, II, e Decreto 12.341/2024, art. 2º, III'],
+        ['Proporcionalidade', 'Nível de força compatível com a gravidade da ameaça e com os objetivos legítimos da ação', 'Lei 13.060/2014, art. 2º, III, e Decreto 12.341/2024, art. 2º, IV'],
+        ['Precaução', 'Planejar a ação para evitar ou reduzir o uso da força e os danos a qualquer pessoa', 'Decreto 12.341/2024, art. 2º, II'],
         ['Vedações à arma de fogo', 'Não é legítimo disparar contra pessoa em fuga desarmada ou sem risco imediato de morte ou lesão, nem contra veículo que fura bloqueio sem esse risco', 'Lei 13.060/2014, art. 2º, parágrafo único'],
         ['Algemas', 'Só em caso de resistência, fundado receio de fuga ou perigo à integridade, com justificativa escrita', 'Súmula Vinculante 11'],
       ],
@@ -281,8 +281,8 @@ export const CURADORIA_DIREITO_B: Record<string, CuradoriaTopicoTeoria> = {
     mnemonicos: [
       {
         sigla: 'FPSPM',
-        significado: 'Física, Psicológica, Sexual, Patrimonial, Moral',
-        aplicacao: 'As cinco formas de violência doméstica e familiar contra a mulher do art. 7º da Lei 11.340/2006 — rol exemplificativo.',
+        significado: 'Física, Psicológica, Sexual, Patrimonial, Moral e Vicária',
+        aplicacao: 'As seis formas de violência doméstica e familiar contra a mulher do art. 7º da Lei 11.340/2006 — rol exemplificativo.',
       },
     ],
     dicasProva: [
@@ -322,10 +322,10 @@ export const CURADORIA_DIREITO_B: Record<string, CuradoriaTopicoTeoria> = {
       titulo: 'Regime Disciplinar na Polícia Civil do Maranhão',
       colunas: ['Tema', 'Regra', 'Fonte'],
       linhas: [
-        ['Penalidades', 'Advertência, repreensão, suspensão (até 90 dias, conversível em multa), demissão, cassação de aposentadoria ou disponibilidade e destituição de cargo em comissão', 'Lei 8.508/2006'],
+        ['Penalidades', 'Advertência, repreensão, suspensão (até 90 dias), demissão, cassação de aposentadoria ou disponibilidade e destituição de cargo em comissão', 'Lei 8.508/2006, art. 59'],
         ['Defesa técnica', 'A falta de advogado no PAD não ofende a Constituição', 'Súmula Vinculante 5'],
         ['Independência das instâncias', 'Responsabilidades civil, penal e administrativa são independentes', 'A absolvição penal só vincula a esfera administrativa quando nega o fato ou a autoria'],
-        ['Falta que também é crime', 'A prescrição disciplinar segue o prazo da lei penal', 'Regra geral dos estatutos de servidores'],
+        ['Falta que também é crime', 'A prescrição disciplinar segue o prazo da lei penal', 'Lei 8.508/2006, art. 70, IV'],
         ['Controle judicial', 'O Judiciário controla a legalidade e a proporcionalidade da sanção, não o mérito administrativo', 'Jurisprudência do STJ'],
       ],
     },

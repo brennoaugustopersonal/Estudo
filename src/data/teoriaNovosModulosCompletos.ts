@@ -1818,7 +1818,7 @@ export const TEORIA_NOVOS_MODULOS_COMPLETOS: ModuloDisciplinaTeoria[] = [
         artigosOuFundamentos: [
           'Princípios universais (ONU / Código de Conduta / Princípios Básicos): legalidade, necessidade, proporcionalidade, moderação e conveniência',
           'Lei nº 13.060/2014: priorização de instrumentos de menor potencial ofensivo (IMPO)',
-          'Vedação expressa (art. 2º p. único da Lei 13.060/14): proibido disparar arma de fogo contra pessoa em fuga desarmada (sem risco imediato) e contra veículo que fure bloqueio (salvo risco imediato de morte/lesão grave)',
+          'Vedação expressa (art. 2º p. único da Lei 13.060/14): proibido disparar arma de fogo contra pessoa em fuga desarmada (sem risco imediato) e contra veículo que desrespeite bloqueio (salvo risco de morte ou lesão)',
           'Cuidado médico imediato + comunicação à família após uso de força que cause lesão ou morte',
         ],
         resumoDoutrinario:

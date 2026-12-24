@@ -19,10 +19,10 @@ export const TEORIA_MESTRE_CARREIRAS: Record<string, ComplementoMestreTopico> = 
       {
         titulo: '4. Linha do Tempo Crítica: Frei Manoel Procópio, Vila Nova e Emancipação',
         conteudo:
-          'A fundação de Imperatriz articula-se diretamente ao projeto imperial de interiorização do rio Tocantins e de integração entre o Pará (Grão-Pará) e o sertão maranhense. Em 16 de julho de 1852, Frei Manoel Procópio do Coração de Maria (capuchinho italiano) celebrou a primeira missa e instalou a povoação na margem direita do Tocantins, recebendo inicialmente o nome de Povoação de Santa Teresa do Tocantins em homenagem à imperatriz Teresa Cristina. Em 27 de agosto de 1856, pela Lei Provincial nº 398, elevou-se à categoria de Vila Nova da Imperatriz (desmembrada de Carolina), mas a sede só se consolidou administrativamente após conflitos de jurisdição e dificuldade de acesso fluvial. A emancipação definitiva como cidade de Imperatriz ocorreu apenas em 22 de abril de 1924, pela Lei Estadual nº 1.179, durante o governo de Godofredo Mendes Viana.',
+          'A fundação de Imperatriz articula-se diretamente ao projeto imperial de interiorização do rio Tocantins e de integração entre o Pará (Grão-Pará) e o sertão maranhense. Em 16 de julho de 1852, Frei Manoel Procópio do Coração de Maria (religioso carmelita, capelão da expedição) celebrou a primeira missa e instalou a povoação na margem direita do Tocantins, recebendo inicialmente o nome de Povoação de Santa Teresa do Tocantins em homenagem à imperatriz Teresa Cristina. Em 27 de agosto de 1856, pela Lei Provincial nº 398, elevou-se à categoria de Vila Nova da Imperatriz (desmembrada da vila de Chapada, atual Grajaú), mas a sede só se consolidou administrativamente após conflitos de jurisdição e dificuldade de acesso fluvial. A emancipação definitiva como cidade de Imperatriz ocorreu apenas em 22 de abril de 1924, pela Lei Estadual nº 1.179, durante o governo de Godofredo Mendes Viana.',
         pontosChave: [
           '16/07/1852: fundação por Frei Manoel Procópio (Povoação de Santa Teresa do Tocantins).',
-          '27/08/1856 (Lei Provincial 398): elevação à Vila Nova da Imperatriz, desmembrada de Carolina.',
+          '27/08/1856 (Lei Provincial 398): elevação à Vila Nova da Imperatriz, desmembrada de Chapada (atual Grajaú).',
           '22/04/1924 (Lei Estadual 1.179): emancipação política como cidade de Imperatriz.',
         ],
       },
@@ -39,8 +39,8 @@ export const TEORIA_MESTRE_CARREIRAS: Record<string, ComplementoMestreTopico> = 
     ],
     pegadinhasExtras: [
       {
-        certo: 'Imperatriz foi desmembrada territorialmente do município de Carolina pela Lei Provincial nº 398/1856.',
-        pegadinha: 'Afirmar que Imperatriz foi desmembrada de Grajaú, Balsas ou Porto Franco na fundação de 1856.',
+        certo: 'A Lei Provincial nº 398, de 27 de agosto de 1856, criou a Vila Nova da Imperatriz, com território desmembrado de Chapada (atual Grajaú).',
+        pegadinha: 'Afirmar que a lei de 1856 já elevou Imperatriz a cidade, o que só ocorreu em 1924.',
       },
       {
         certo: 'A data de 16 de julho de 1852 marca a fundação do povoado; a elevação à categoria de cidade ocorreu em 22 de abril de 1924.',
@@ -105,7 +105,7 @@ export const TEORIA_MESTRE_CARREIRAS: Record<string, ComplementoMestreTopico> = 
       {
         titulo: '5. Repressão, Divisão Interna e Desfecho Histórico',
         conteudo:
-          'O governo regencial nomeou o coronel Luís Alves de Lima e Silva presidente da Província do Maranhão e comandante das armas (1840). Sua estratégia combinou operações militares em múltiplas frentes, aproveitamento das divergências internas entre os balaios livres e os quilombolas de Cosme Bento e a oferta seletiva de anistia (Decreto de 1840), que não alcançava escravizados insurgentes. Em troca da rendição e de colaborar na captura de escravizados rebeldes, muitos revoltosos livres abandonaram a luta. O movimento foi definitivamente derrotado em 1841; Cosme Bento foi capturado, condenado à morte e enforcado em 1842. Pelo êxito na pacificação, Lima e Silva recebeu o título de Barão de Caxias (origem do nome da cidade maranhense de Caxias, epicentro da revolta).',
+          'O governo regencial nomeou o coronel Luís Alves de Lima e Silva presidente da Província do Maranhão e comandante das armas (1840). Sua estratégia combinou operações militares em múltiplas frentes, aproveitamento das divergências internas entre os balaios livres e os quilombolas de Cosme Bento e a oferta seletiva de anistia (Decreto de 1840), que não alcançava escravizados insurgentes. Em troca da rendição e de colaborar na captura de escravizados rebeldes, muitos revoltosos livres abandonaram a luta. O movimento foi definitivamente derrotado em 1841; Cosme Bento foi capturado, condenado à morte e enforcado em 1842. Pelo êxito na pacificação, Lima e Silva recebeu o título de Barão de Caxias, em referência à cidade maranhense de Caxias, epicentro da revolta.',
         pontosChave: [
           'Título nobiliárquico: Barão de Caxias (depois Duque de Caxias, patrono do Exército Brasileiro).',
           'Anistia imperial excluiu os escravizados, isolando Cosme Bento das Chagas.',
@@ -239,17 +239,17 @@ export const TEORIA_MESTRE_CARREIRAS: Record<string, ComplementoMestreTopico> = 
       {
         titulo: '4. Limites de Efetivo (Art. 7º), Investidura (Art. 10) e Corregedoria/Ouvidoria',
         conteudo:
-          'A criação de Guarda Municipal depende de lei específica do município (art. 6º), subordinada diretamente ao Chefe do Poder Executivo Municipal (art. 6º, parágrafo único). O efetivo máximo varia conforme a população municipal (art. 7º): até 50.000 hab. → 0,4%; de 50.001 a 500.000 hab. (faixa em que se enquadra Imperatriz!) → 0,3% (assegurado efetivo mínimo de 200 guardas caso o cálculo seja menor); acima de 500.000 hab. → 0,2% (assegurado efetivo mínimo de 1.500 guardas). Para investidura (art. 10), exigem-se: nacionalidade brasileira, gozo dos direitos políticos, quitação com obrigações militares e eleitorais, nível médio completo de escolaridade, idade mínima de 18 anos, aptidão física, mental e psicológica e idoneidade moral comprovada por investigação social e certidões.',
+          'A criação de Guarda Municipal depende de lei específica do município (art. 6º), subordinada diretamente ao Chefe do Poder Executivo Municipal (art. 6º, parágrafo único). O efetivo máximo varia conforme a população municipal (art. 7º): até 50.000 hab. → 0,4%; de 50.001 a 500.000 hab. (faixa em que se enquadra Imperatriz!) → 0,3% (se o cálculo der menos, o teto fica em 200 guardas, que é o da faixa anterior); acima de 500.000 hab. → 0,2% (se o cálculo der menos, o teto fica em 1.500 guardas). Para investidura (art. 10), exigem-se: nacionalidade brasileira, gozo dos direitos políticos, quitação com obrigações militares e eleitorais, nível médio completo de escolaridade, idade mínima de 18 anos, aptidão física, mental e psicológica e idoneidade moral comprovada por investigação social e certidões.',
         pontosChave: [
-          'Faixa Imperatriz (>50 mil e <=500 mil hab.): limite de 0,3% da população (mínimo garantido = 200 guardas).',
+          'Faixa Imperatriz (>50 mil e <=500 mil hab.): limite de 0,3% da população (o teto nunca fica abaixo de 200 guardas).',
           'Escolaridade mínima legal federal: NÍVEL MÉDIO completo (lei local pode exigir superior, se justificada).',
-          'Cargos em comissão da GM: ocupados preferencialmente por membros efetivos do quadro de carreira (art. 15).',
+          'Cargos em comissão da GM: providos por membros efetivos do quadro de carreira (art. 15).',
         ],
       },
       {
         titulo: '5. Controle Interno e Externo (Art. 13) e Código de Conduta Civil',
         conteudo:
-          'O funcionamento das guardas municipais sujeita-se a controle interno (por corregedoria, obrigatória em municípios com efetivo superior a 50 servidores ou que utilizem arma de fogo) e a controle externo (por ouvidoria, independente em relação à direção da guarda). Os cargos de corregedor e ouvidor têm mandato cuja perda só pode ocorrer por decisão da maioria absoluta da Câmara Municipal (art. 13, §2º). É expressamente vedado à guarda municipal ficar sujeita a regulamento disciplinar de natureza militar (art. 14, parágrafo único). Além disso, exige-se capacitação específica em matriz curricular compatível com suas atividades, preferencialmente pela Senasp/MJSP (art. 11–12), com reciclagem periódica.',
+          'O funcionamento das guardas municipais sujeita-se a controle interno (por corregedoria, obrigatória em municípios com efetivo superior a 50 servidores ou que utilizem arma de fogo) e a controle externo (por ouvidoria, independente em relação à direção da guarda). Os cargos de corregedor e ouvidor têm mandato cuja perda só pode ocorrer por decisão da maioria absoluta da Câmara Municipal (art. 13, §2º). É expressamente vedado à guarda municipal ficar sujeita a regulamento disciplinar de natureza militar (art. 14, parágrafo único). Além disso, exige-se capacitação específica, com matriz curricular compatível com suas atividades; a matriz nacional da Senasp pode ser adaptada (art. 11, parágrafo único).',
         pontosChave: [
           'Corregedoria obrigatória se: efetivo > 50 guardas OU guarda armada (em qualquer número!).',
           'Perda do mandato do corregedor/ouvidor: decisão da MAIORIA ABSOLUTA da Câmara Municipal.',
@@ -272,7 +272,7 @@ export const TEORIA_MESTRE_CARREIRAS: Record<string, ComplementoMestreTopico> = 
   'porte-arma-susp-jurisprudencia-gmi': {
     secoesExtras: [
       {
-        titulo: '4. Evolução do Porte de Arma das Guardas Municipais (ADC 38 / ADIs 5538, 5948 e 6034)',
+        titulo: '4. Evolução do Porte de Arma das Guardas Municipais (ADC 38 / ADIs 5538 e 5948)',
         conteudo:
           'Historicamente, o art. 6º da Lei nº 10.826/2003 (Estatuto do Desarmamento) impunha restrições populacionais ao porte de arma de fogo de guardas municipais: cidades com mais de 500 mil habitantes teriam porte dentro e fora de serviço; entre 50 mil e 500 mil habitantes, apenas em serviço; abaixo de 50 mil habitantes, nenhum porte. Em fevereiro de 2021, o STF (ADI 5.538, ADI 5.948 e ADC 38, rel. Min. Alexandre de Moraes) declarou INCONSTITUCIONAL essa discriminação populacional, reconhecendo o direito ao porte de arma de fogo a TODOS os integrantes das guardas municipais, inclusive em municípios menores e fora de serviço, desde que atendidos os requisitos legais da Polícia Federal (capacitação técnica, aptidão psicológica, mecanismos de fiscalização e corregedoria/ouvidoria — art. 6º, §3º).',
         pontosChave: [
@@ -288,7 +288,7 @@ export const TEORIA_MESTRE_CARREIRAS: Record<string, ComplementoMestreTopico> = 
         pontosChave: [
           'ADPF 995 (STF, 2023): reconheceu as GMs como órgãos integrantes do Sistema de Segurança Pública (SUSP).',
           'Art. 144, §8º da CF/88 não foi alterado por emenda para entrar no caput — trata-se de interpretação conforme do STF.',
-          'Prerrogativa de prisão especial até trânsito em julgado para guardas municipais (art. 19 da Lei 13.022/2014).',
+          'O guarda municipal preso antes da condenação definitiva fica em cela separada dos demais presos (art. 18 da Lei 13.022/2014).',
         ],
       },
     ],
@@ -309,7 +309,7 @@ export const TEORIA_MESTRE_CARREIRAS: Record<string, ComplementoMestreTopico> = 
       {
         titulo: '4. STF RE 608.588 (Tema 656 — Fevereiro/2025): Tese Vinculante de Policiamento Urbano',
         conteudo:
-          'Em 20 de fevereiro de 2025, o Plenário do STF julgou o RE 608.588 (Tema 656 da Repercussão Geral, rel. Min. Luiz Fux, redator para o acórdão Min. Alexandre de Moraes) e fixou tese histórica delimitando o poder de polícia das Guardas Municipais: "É constitucional, no âmbito dos municípios, o exercício de ações de segurança urbana pelas guardas municipais, inclusive o policiamento ostensivo comunitário, respeitadas as atribuições dos demais órgãos de segurança pública previstas no art. 144 da Constituição Federal e excluída qualquer atividade de polícia judiciária, sendo submetidas ao controle externo da atividade policial pelo Ministério Público, nos termos do art. 129, VII, da CF." A decisão superou a antiga visão restritiva que prendia a GM somente ao portão de prédios públicos, mas preservou rigorosamente duas travas: proibição de polícia judiciária e sujeição ao controle externo do Ministério Público.',
+          'Em 20 de fevereiro de 2025, o Plenário do STF julgou o RE 608.588 (Tema 656 da Repercussão Geral, rel. Min. Luiz Fux) e fixou tese histórica delimitando o poder de polícia das Guardas Municipais: "É constitucional, no âmbito dos municípios, o exercício de ações de segurança urbana pelas guardas municipais, inclusive policiamento ostensivo e comunitário, respeitadas as atribuições dos demais órgãos de segurança pública previstas no art. 144 da Constituição Federal e excluída qualquer atividade de polícia judiciária, sendo submetidas ao controle externo da atividade policial pelo Ministério Público, nos termos do art. 129, VII, da CF." A decisão superou a antiga visão restritiva que prendia a GM somente ao portão de prédios públicos, mas preservou rigorosamente duas travas: proibição de polícia judiciária e sujeição ao controle externo do Ministério Público.',
         pontosChave: [
           'Autorizado: ações de segurança urbana e policiamento ostensivo COMUNITÁRIO nos limites do município.',
           'Proibido: qualquer atividade de POLÍCIA JUDICIÁRIA (investigação/inquérito).',
@@ -346,23 +346,23 @@ export const TEORIA_MESTRE_CARREIRAS: Record<string, ComplementoMestreTopico> = 
   'estatuto-pcma-8508': {
     secoesExtras: [
       {
-        titulo: '4. Estrutura Orgânica, Ingresso e Prerrogativas na Lei Estadual nº 8.508/2006 (MA)',
+        titulo: '4. Remoção, jornada e acumulação (arts. 14 e 23 a 27)',
         conteudo:
-          'A Lei Estadual nº 8.508/2006 institui o Estatuto da Polícia Civil do Estado do Maranhão (atenção: NÃO confundir com a Lei 3.461/2019 ou 4.653/2025 do Tocantins!). A Polícia Civil do Maranhão é instituição permanente, essencial à segurança pública e à função jurisdicional do Estado, incumbindo-lhe as funções de polícia judiciária e a apuração das infrações penais, exceto as militares e as de competência da União. A carreira exige concurso público de provas ou de provas e títulos com curso de formação policial (Academia de Polícia Civil — ACADEPOL/MA), sendo vedado qualquer provimento derivado. Entre as prerrogativas legais estão porte de arma institucional (inclusive em todo o território estadual e conforme lei federal), carteira funcional com fé pública e prisão especial antes do trânsito em julgado.',
+          'A remoção pode ser a pedido, por permuta ou de ofício, sempre fundamentada no interesse do serviço (art. 23). Na remoção de ofício com mudança de sede há ajuda de custo. O período de trânsito é de 24 horas sem mudança de sede e de 10 dias com mudança (art. 23, § 5º). O dirigente de entidade de classe não pode ser removido até um ano depois do mandato, salvo a pedido ou por permuta (art. 23, § 6º). O exercício é de no mínimo 40 horas semanais, e a acumulação só cabe nos casos da Constituição, com horários compatíveis (art. 14).',
         pontosChave: [
-          'Lei 8.508/2006 = EXCLUSIVA da Polícia Civil do MARANHÃO (aplicação subsidiária da Lei 6.107/1994-MA).',
-          'Atribuições de Investigador de Polícia (MA): diligências investigativas, campanas, cumprimento de mandados, cadeia de custódia e condução de presos — sem presidir inquérito (exclusivo do Delegado).',
-          'Chefia da PCMA: Delegado-Geral de Polícia Civil, nomeado pelo Governador entre Delegados de classe especial/última classe (verificar exigência estatutária atual).',
+          'Remoção usada como castigo é desvio de finalidade, e o ato é nulo.',
+          'Participar de sociedade comercial é falta punida com demissão, exceto como acionista, cotista ou comanditário (art. 58, XV).',
+          'O nome "Oficial Investigador" vem da lei nacional (Lei nº 14.735/2023) e está no edital de 2026 da PC-MA. A Lei nº 4.653/2025, que unificou agente e escrivão, é do Tocantins.',
         ],
       },
       {
-        titulo: '5. Deveres, Regime de Trabalho, Remoção e Subordinação Funcional',
+        titulo: '5. Carteira funcional, porte, prisão especial e recompensas (arts. 43 a 49)',
         conteudo:
-          'Os policiais civis maranhenses submetem-se aos princípios da hierarquia e da disciplina (de natureza civil-policial, distinta do regime militar da PMMA). O regime de trabalho comporta plantões e dedicação integral às atividades de segurança pública, vedada a acumulação remunerada fora das exceções constitucionais (art. 37, XVI, CF/88) e vedada a participação em gerência ou administração de empresa privada (exceto como acionista, cotista ou comanditário). A remoção pode ocorrer a pedido, por permuta ou de ofício no interesse da administração (sempre motivada — teoria dos motivos determinantes, vedada remoção como punição disfarçada!).',
+          'A carteira funcional tem fé pública em todo o território nacional e dá direito ao porte de arma (art. 43). O aposentado recebe carteira própria e mantém o porte (art. 44). Ela é recolhida em caso de morte, cassação da aposentadoria, uso indevido da arma ou conduta incompatível (art. 45). O policial preso fica em prisão especial até o trânsito em julgado e, depois da condenação, cumpre a pena em estabelecimento próprio para ex-policiais, se houver (arts. 46 e 47). As recompensas são o louvor por bom comportamento, o elogio e as condecorações (art. 49).',
         pontosChave: [
-          'Remoção punitiva disfarçada: desvio de finalidade → ato nulo pelo Judiciário.',
-          'Policial civil pode exercer magistério (cargo técnico/professor) se houver compatibilidade de horários.',
-          'Comparação de alerta: a carreira unificada "Oficial Investigador de Polícia" da Lei 4.653/2025 é do TOCANTINS, não do Maranhão!',
+          'O louvor é lançado de ofício a cada 5 anos de efetivo exercício sem punição.',
+          'Cumprir os deveres comuns do cargo não é motivo para elogio (art. 49, § 2º, IV).',
+          'A presidência do inquérito é do delegado. O investigador faz diligências, cumpre mandados e preserva a prova.',
         ],
       },
     ],
@@ -383,9 +383,9 @@ export const TEORIA_MESTRE_CARREIRAS: Record<string, ComplementoMestreTopico> = 
       {
         titulo: '4. Atualizações Críticas da Lei Maria da Penha (14.550/23 e 14.994/24)',
         conteudo:
-          'A Lei nº 11.340/2006 sofreu alterações recentíssimas de cobrança garantida em 2025/2026. A Lei nº 14.550/2023 incluiu os §§4º a 6º no art. 19 deixando expresso que as Medidas Protetivas de Urgência (MPUs): (i) são concedidas independentemente da tipificação penal da violência, do ajuizamento de ação penal ou cível, da existência de inquérito ou registro de BO; (ii) vigoram enquanto persistir risco à integridade física, psicológica, sexual, patrimonial ou moral da ofendida ou de seus dependentes. Já a Lei nº 14.994/2024 (Pacote Antifeminicídio) elevou a pena do crime de descumprimento de medida protetiva (art. 24-A) para reclusão de 2 a 5 anos e multa (deixou de ser detenção de 3 meses a 2 anos!), impossibilitando fiança pela autoridade policial!',
+          'A Lei nº 11.340/2006 sofreu alterações recentíssimas de cobrança garantida em 2025/2026. A Lei nº 14.550/2023 incluiu os §§4º a 6º no art. 19 deixando expresso que as Medidas Protetivas de Urgência (MPUs): (i) são concedidas independentemente da tipificação penal da violência, do ajuizamento de ação penal ou cível, da existência de inquérito ou registro de BO; (ii) vigoram enquanto persistir risco à integridade física, psicológica, sexual, patrimonial ou moral da ofendida ou de seus dependentes. Já a Lei nº 14.994/2024 (Pacote Antifeminicídio) elevou a pena do crime de descumprimento de medida protetiva (art. 24-A) para reclusão de 2 a 5 anos e multa (deixou de ser detenção de 3 meses a 2 anos). No flagrante, só o juiz concede fiança, regra que já existia desde 2018 (§ 2º). A Lei nº 15.383/2026 aumenta a pena de um terço até a metade se houver violação da área de exclusão ou da tornozeleira (§ 4º)',
         pontosChave: [
-          'Art. 24-A (Lei 14.994/2024): reclusão de 2 a 5 anos + multa → delegacia NÃO pode mais arbitrar fiança!',
+          'Art. 24-A (Lei 14.994/2024): reclusão de 2 a 5 anos + multa. No flagrante, só o juiz concede fiança (§ 2º).',
           'Art. 19, §5º (Lei 14.550/2023): MPUs independem de BO, IP ou ação penal — natureza autônoma.',
           'Súmula 542 STJ: lesão corporal resultante de violência doméstica é ação penal pública INCONDICIONADA.',
         ],
@@ -393,7 +393,7 @@ export const TEORIA_MESTRE_CARREIRAS: Record<string, ComplementoMestreTopico> = 
       {
         titulo: '5. Estatuto do Desarmamento (Lei 10.826/2003): Posse, Porte e Crimes Hediondos',
         conteudo:
-          'Distinga com precisão cirúrgica: Posse irregular de arma de uso permitido (art. 12 — no interior da residência ou local de trabalho, se titular/responsável legal): detenção de 1 a 3 anos e multa. Porte ilegal de arma de uso permitido (art. 14 — fora da residência/trabalho): reclusão de 2 a 4 anos e multa. Posse ou porte ilegal de arma de fogo de uso RESTRITO (art. 16, caput): reclusão de 3 a 6 anos e multa (HEDIONDO conforme Pacote Anticrime, Lei 13.964/2019 — ATENÇÃO: o STF e o STJ destacam que somente arma de uso PROIBIDO foi expressamente tratada na redação original da Lei 13.964; conferir sempre a redação vigente do art. 1º, parágrafo único, II, da Lei 8.072/90: "posse ou porte ilegal de arma de fogo de uso proibido"). Na posse de arma com registro vencido, o STJ entende tratar-se de mera irregularidade administrativa (atípica penalmente — Corte Especial), diferentemente do porte fora de casa com registro vencido, que é crime!',
+          'Distinga com precisão cirúrgica: Posse irregular de arma de uso permitido (art. 12 — no interior da residência ou local de trabalho, se titular/responsável legal): detenção de 1 a 3 anos e multa. Porte ilegal de arma de uso permitido (art. 14 — fora da residência/trabalho): reclusão de 2 a 4 anos e multa. Posse ou porte ilegal de arma de fogo de uso RESTRITO (art. 16, caput): reclusão de 3 a 6 anos e multa. Não é hediondo: desde a Lei 13.964/2019, a Lei 8.072/90 (art. 1º, parágrafo único, II) só alcança a posse ou o porte de arma de uso PROIBIDO. Na posse de arma com registro vencido, o STJ entende tratar-se de mera irregularidade administrativa (atípica penalmente — Corte Especial), diferentemente do porte fora de casa com registro vencido, que é crime!',
         pontosChave: [
           'Art. 12 (posse permitida) = detenção 1–3 anos | Art. 14 (porte permitido) = reclusão 2–4 anos.',
           'Registro vencido EM CASA (posse): atípico (infração administrativa, STJ). FORA de casa (porte): crime!',
@@ -426,7 +426,7 @@ export const TEORIA_MESTRE_CARREIRAS: Record<string, ComplementoMestreTopico> = 
         pontosChave: [
           'Mnemônico das 10 etapas: R-I-F-C-A-T-R-P-A-D (Reconhecer, Isolar, Fixar, Coletar, Acondicionar, Transportar, Receber, Processar, Armazenar, Descartar).',
           'Coleta do vestígio: preferencialmente por perito oficial (art. 158-C).',
-          'Descarte: depende de autorização judicial (art. 158-E/F — ao término do processo ou medida equivalente).',
+          'Descarte: segue a legislação vigente e, quando pertinente, exige autorização judicial (art. 158-B, X).',
         ],
       },
       {
@@ -490,34 +490,34 @@ export const TEORIA_MESTRE_CARREIRAS: Record<string, ComplementoMestreTopico> = 
   'pcma-regime-disciplinar-pad-8508': {
     secoesExtras: [
       {
-        titulo: '4. Transgressões Disciplinares Policiais e Competências Sancionatórias',
+        titulo: '4. Processo sumário, julgamento e recursos (arts. 113 a 150)',
         conteudo:
-          'Na PCMA (Lei 8.508/2006), as transgressões disciplinares classificam-se em graus de gravidade (leves, médias e graves), refletindo o rigor exigido pela função policial (sigilo investigativo, proteção de prova, urbanidade com o público e vedação a abuso ou uso indevido de arma/distintivo). A apuração é conduzida no âmbito da Corregedoria de Polícia Civil mediante sindicância (infrações de menor potencial) ou PAD (obrigatório para demissão, cassação de aposentadoria/disponibilidade, destituição de cargo em comissão ou suspensão mais longa). As garantias do devido processo legal (contraditório, ampla defesa, motivação e vedação a prova ilícita) aplicam-se integralmente em ambas as fases.',
+          'Acumulação ilícita, inassiduidade habitual e abandono de cargo seguem processo sumário, com comissão de 2 servidores estáveis, defesa em 5 dias e conclusão em 30 dias, prorrogáveis por até 15 (arts. 113 a 122). Na acumulação, a opção feita até o último dia da defesa mostra boa-fé e vale como pedido de exoneração do outro cargo (art. 120). Demissão e cassação são decididas pelo Governador (art. 126, parágrafo único). A autoridade segue o relatório da comissão, salvo se ele contrariar as provas; nesse caso pode agravar, abrandar ou isentar, com motivação (art. 127). Recurso e reconsideração têm prazo de 30 dias e efeito suspensivo (arts. 135 e 137).',
         pontosChave: [
-          'Corregedoria de Polícia Civil: órgão encarregado do controle interno disciplinar da PCMA.',
-          'Sigilo do inquérito policial (art. 20 CPP): vazar diligências a investigados é falta grave e pode configurar crime (violação de sigilo funcional / abuso).',
-          'Termo inicial da prescrição disciplinar (Súmula 635 STJ): data em que o fato se tornou CONHECIDO pela autoridade competente.',
+          'Revisão: cabe a qualquer tempo, com fato novo, e não pode agravar a pena (arts. 142 e 149). O ônus da prova é de quem pede (art. 150).',
+          'Dizer apenas que a pena é injusta não autoriza a revisão (art. 144).',
+          'Julgar fora do prazo não anula o processo (art. 130).',
         ],
       },
       {
-        titulo: '5. Prescrição Administrativa, Interrupção e Súmulas do STJ',
+        titulo: '5. Prescrição (arts. 69 e 70)',
         conteudo:
-          'Tema clássico de banca em estatutos policiais: diferentemente da prescrição penal (que corre da consumação do crime), a prescrição disciplinar administrativa começa a correr da data em que o fato se tornou CONHECIDO pela Administração (Súmula 635 STJ). A abertura de sindicância punitiva ou a instauração de PAD interrompe a prescrição até a decisão final proferida por autoridade competente; porém, se o prazo de conclusão do PAD somado ao prazo legal se esgotar sem julgamento, a prescrição volta a correr por inteiro (STF/STJ). Atenção: quando a falta disciplinar também configurar crime, aplicam-se os prazos prescricionais previstos na lei penal (em concreto após sentença ou em abstrato antes dela — jurisprudência STJ).',
+          'A ação disciplinar prescreve em 180 dias para advertência e repreensão, em 2 anos para suspensão e em 5 anos para demissão, cassação e destituição. Se a falta também é crime, vale o prazo da lei penal (art. 70). A lei estadual conta o prazo da data do fato ou do conhecimento pela administração. O STJ, na Súmula 635, trata da lei federal e conta do conhecimento pela autoridade competente. A abertura de sindicância ou de processo interrompe o prazo, e o sobrestamento o suspende (art. 70, § 3º).',
         pontosChave: [
-          'Súmula 635 STJ: prazo prescricional disciplinar conta da CIÊNCIA do fato pela autoridade.',
-          'Súmula 591 STJ: é permitida prova emprestada do processo penal no PAD, desde que com autorização judicial e contraditório.',
-          'Falta disciplinar que também é crime: usa o prazo prescricional da lei penal.',
+          'Interromper é recomeçar a contagem; suspender é parar e continuar de onde estava.',
+          'Também extinguem a punibilidade a morte do policial e a lei que deixa de considerar o fato como falta (art. 69).',
+          'Na falta permanente ou continuada, o prazo corre do dia em que ela cessa (art. 70, § 2º).',
         ],
       },
     ],
     pegadinhasExtras: [
       {
-        certo: 'É lícita a utilização de prova emprestada no PAD, desde que autorizada pelo juízo competente e respeitados o contraditório e a ampla defesa (Súmula 591 STJ).',
-        pegadinha: 'Dizer que interceptações telefônicas autorizadas judicialmente na esfera penal jamais podem ser compartilhadas em PAD.',
+        certo: 'É lícita a prova emprestada no processo disciplinar, se autorizada pelo juízo competente e respeitados o contraditório e a ampla defesa (Súmula 591 do STJ).',
+        pegadinha: 'Dizer que interceptação telefônica autorizada na esfera penal nunca pode ser usada em processo disciplinar.',
       },
       {
-        certo: 'Segundo a Súmula 635 do STJ, o prazo prescricional da pretensão punitiva disciplinar começa a fluir na data em que o fato se tornou conhecido pela Administração.',
-        pegadinha: 'Fixar o termo inicial da prescrição disciplinar na data da prática secreta do ilícito funcional.',
+        certo: 'Só a suspensão de até 30 dias pode ser convertida em multa, e o servidor precisa ser primário (art. 63, parágrafo único).',
+        pegadinha: 'Estender a multa à suspensão de 90 dias ou ao servidor reincidente.',
       },
     ],
   },
@@ -538,11 +538,11 @@ export const TEORIA_MESTRE_CARREIRAS: Record<string, ComplementoMestreTopico> = 
       {
         titulo: '5. As Seis Assistências (Art. 11 LEP) e Presos Provisórios',
         conteudo:
-          'O art. 11 da LEP assegura seis espécies de assistência ao preso e ao internado — mnemônico M-S-J-E-S-R: Material (alimentação, vestuário e instalações higiênicas), à Saúde (médica, farmacêutica e odontológica, preventiva e curativa), Jurídica (gratuita pela Defensoria Pública), Educacional (instrução escolar obrigatória até o ensino fundamental e formação profissional), Social e Religiosa (facultativa, vedada imposição). A assistência ao egresso (art. 26) dura pelo período de 1 ano a contar da saída do estabelecimento (prorrogável por mais 1 ano se comprovado empenho em obter emprego) e para o liberado condicional durante todo o período de prova. Preso provisório tem direito a todas as assistências compatíveis e a ficar separado do preso condenado.',
+          'O art. 11 da LEP assegura seis espécies de assistência ao preso e ao internado — mnemônico M-S-J-E-S-R: Material (alimentação, vestuário e instalações higiênicas), à Saúde (médica, farmacêutica e odontológica, preventiva e curativa), Jurídica (gratuita pela Defensoria Pública), Educacional (instrução escolar obrigatória até o ensino fundamental e formação profissional), Social e Religiosa (facultativa, vedada imposição). É egresso o liberado definitivo, por 1 ano a contar da saída, e o liberado condicional, durante o período de prova (art. 26). A ajuda de alojamento e alimentação dura 2 meses, prorrogáveis uma única vez se ele comprovar empenho em conseguir emprego (art. 25). Preso provisório tem direito a todas as assistências compatíveis e a ficar separado do preso condenado.',
         pontosChave: [
           '6 assistências (M-S-J-E-S-R): Material, Saúde, Jurídica, Educacional, Social e Religiosa.',
           'Ensino fundamental: obrigatório na prisão. Ensino médio: implantação progressiva.',
-          'Egresso: liberado definitivo por 1 ano (prorrogável 1x) + liberado condicional durante o período de prova.',
+          'Egresso: liberado definitivo por 1 ano + liberado condicional durante o período de prova. O que se prorroga uma vez são os 2 meses de alojamento e alimentação.',
         ],
       },
     ],
@@ -552,8 +552,8 @@ export const TEORIA_MESTRE_CARREIRAS: Record<string, ComplementoMestreTopico> = 
         pegadinha: 'Dizer que a coleta de DNA prevista no art. 9º-A é sempre facultativa em nome da proibição absoluta à autoincriminação.',
       },
       {
-        certo: 'A assistência ao egresso abrange o liberado definitivo pelo prazo de 1 ano a contar da saída, prorrogável uma única vez por igual período.',
-        pegadinha: 'Afirmar que a assistência ao egresso cessa no exato dia do alvará de soltura ou dura vitaliciamente.',
+        certo: 'É egresso o liberado definitivo, por 1 ano a contar da saída, e o liberado condicional, durante o período de prova (LEP, art. 26).',
+        pegadinha: 'Dizer que o prazo de 1 ano é prorrogável. A prorrogação é a dos 2 meses de alojamento e alimentação (art. 25, parágrafo único).',
       },
     ],
   },
@@ -563,10 +563,10 @@ export const TEORIA_MESTRE_CARREIRAS: Record<string, ComplementoMestreTopico> = 
       {
         titulo: '4. Regime Disciplinar Diferenciado (RDD — Art. 52 LEP pós-Pacote Anticrime)',
         conteudo:
-          'O Pacote Anticrime (Lei 13.964/2019) endureceu substancialmente o RDD (art. 52 da LEP): duração máxima elevada de 360 dias para até 2 ANOS, sem prejuízo de repetição da sanção por nova falta grave da mesma espécie; cela individual; visitas quinzenais de 2 pessoas por vez (sem contar crianças) em instalações que impeçam contato físico e passagem de objetos, por 2 horas; saída da cela por 2 horas diárias para banho de sol (em grupos de até 4 presos, desde que não haja contato com presos do mesmo grupo criminoso); fiscalização do conteúdo da correspondência; entrevistas monitoradas (salvo com advogado, exceto mediante autorização judicial); audiências judiciais preferencialmente por videoconferência.',
+          'O Pacote Anticrime (Lei 13.964/2019) endureceu substancialmente o RDD (art. 52 da LEP): duração máxima elevada de 360 dias para até 2 ANOS, sem prejuízo de repetição da sanção por nova falta grave da mesma espécie; cela individual; visitas quinzenais de 2 pessoas por vez em instalações que impeçam contato físico e passagem de objetos, por 2 horas; saída da cela por 2 horas diárias para banho de sol (em grupos de até 4 presos, desde que não haja contato com presos do mesmo grupo criminoso); fiscalização do conteúdo da correspondência; entrevistas monitoradas (salvo com advogado, exceto mediante autorização judicial); audiências judiciais preferencialmente por videoconferência.',
         pontosChave: [
           'Prazo máximo atual do RDD: até 2 ANOS (antes eram 360 dias!).',
-          'Visitas no RDD: quinzenais, 2 pessoas (excluindo crianças), 2 horas, sem contato físico.',
+          'Visitas no RDD: quinzenais, 2 pessoas por vez, 2 horas, sem contato físico. A lei atual não exclui as crianças da conta.',
           'Aplicável tanto ao preso condenado quanto ao PROVISÓRIO (nacional ou estrangeiro).',
         ],
       },
@@ -823,7 +823,7 @@ export const TEORIA_MESTRE_CARREIRAS: Record<string, ComplementoMestreTopico> = 
       {
         titulo: '5. Crime Propriamente Militar vs. Impropriamente Militar (Critério Clássico)',
         conteudo:
-          'Crime PROPRIAMENTE militar (teoria clássica) é aquele previsto apenas no CPM e que só pode ser praticado por militar (ex.: deserção, recusa de obediência, dormir em serviço, violência contra superior). Crime IMPROPRIAMENTE militar é aquele previsto tanto no CPM quanto na legislação penal comum (ou só na comum após 2017) e que pode ser cometido por militar ou civil (ex.: furto, homicídio, peculato, concussão), tornando-se militar pela conexão prevista no art. 9º. Consequência prática constitucional: na prisão sem flagrante, a transgressão militar ou crime propriamente militar dispensa ordem judicial prévia (art. 5º, LXI, CF/88). Além disso, no CPM não se aplica o benefício da insignificância? Em regra o STF/STJ aplicam restritivamente nos crimes contra a hierarquia e drogas em quartel, mas admitem em casos residuais patrimoniais sem afetação da disciplina.',
+          'Crime PROPRIAMENTE militar (teoria clássica) é aquele previsto apenas no CPM e que só pode ser praticado por militar (ex.: deserção, recusa de obediência, dormir em serviço, violência contra superior). Crime IMPROPRIAMENTE militar é aquele previsto tanto no CPM quanto na legislação penal comum (ou só na comum após 2017) e que pode ser cometido por militar ou civil (ex.: furto, homicídio, peculato, concussão), tornando-se militar pela conexão prevista no art. 9º. Consequência prática constitucional: na prisão sem flagrante, a transgressão militar ou crime propriamente militar dispensa ordem judicial prévia (art. 5º, LXI, CF/88). O princípio da insignificância quase não entra no direito militar: os tribunais o afastam nos crimes contra a hierarquia e a disciplina e na posse de droga em quartel.',
         pontosChave: [
           'Exceção constitucional do art. 5º, LXI: transgressão militar e crime PROPRIAMENTE militar dispensam mandado judicial para prisão.',
           'Crime de deserção (art. 187 CPM): ausência injustificada por mais de 8 DIAS (prazo fatal em prova!).',

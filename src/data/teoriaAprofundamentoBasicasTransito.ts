@@ -88,7 +88,7 @@ export const TEORIA_APROFUNDAMENTO_BASICAS_TRANSITO: Record<string, ConteudoApro
         conteudo:
           'É o ponto de concordância que mais confunde. Analise a transitividade do verbo antes do "se": (A) Verbo Transitivo Direto (VTD) ou VTDI + "se": o "se" é PRONOME APASSIVADOR. O termo sem preposição que vem depois NÃO é objeto direto — ele é SUJEITO PACIENTE! Logo, se o sujeito estiver no plural, o verbo DEVE ir para o plural! Teste mental: converta para a voz passiva analítica ("Alugam-se viaturas" = "Viaturas são alugadas" -> correto!). (B) Verbo Transitivo Indireto (VTI), Verbo Intransitivo (VI) ou Verbo de Ligação (VL) + "se": o "se" é ÍNDICE DE INDETERMINAÇÃO DO SUJEITO. Como há preposição regida ou ausência de objeto direto, NÃO existe sujeito paciente — o verbo fica travado na 3ª pessoa do SINGULAR! Ex.: "Precisa-se de novos agentes" (VTI -> singular!), "Confia-se nas instituições" (singular!).',
         pontosChave: [
-          'SEMPRE erre-zero com VTD+SE: "Apuraram-se todos os fatos" (Os fatos foram apurados -> plural obrigatório!).',
+          'Regra segura com VTD+SE: "Apuraram-se todos os fatos" (Os fatos foram apurados -> plural obrigatório!).',
           'SEMPRE singular com preposição após o verbo: "Trata-se de crimes graves" (NUNCA "tratam-se de crimes graves"!).',
         ],
       },
@@ -217,7 +217,7 @@ export const TEORIA_APROFUNDAMENTO_BASICAS_TRANSITO: Record<string, ConteudoApro
         conteudo:
           'A banca testa se o candidato sabe separar o que é PENALIDADE do que é MEDIDA ADMINISTRATIVA. As Penalidades (Art. 256 CTB) possuem natureza sancionatória punitiva e são aplicadas EXCLUSIVAMENTE pela AUTORIDADE DE TRÂNSITO (dirigente do órgão executivo ou rodoviário: DETRAN, PRF ou órgão municipal), após o devido processo administrativo com direito à defesa prévia e recurso. Já as Medidas Administrativas (Art. 269 CTB) possuem natureza acautelatória/preventiva imediata para fazer cessar o risco viário ou preservar a fiscalização e são adotadas DIRETAMENTE NA VIA PELO AGENTE DE TRÂNSITO no instante da abordagem — sem substituir e sem depender da imposição posterior da multa!',
         pontosChave: [
-          'Rol Taxativo das 5 Penalidades vigentes (Art. 256 CTB): I – Advertência por escrito; II – Multa; III – Suspensão do direito de dirigir; IV – Cassação da CNH; V – Cassação da PPD; VI – Frequência obrigatória em curso de reciclagem. (Apreensão do veículo foi REVOGADA pela Lei 13.281/2016!).',
+          'As 6 penalidades vigentes (Art. 256 CTB): I – Advertência por escrito; II – Multa; III – Suspensão do direito de dirigir; V – Cassação da CNH; VI – Cassação da PPD; VII – Frequência obrigatória em curso de reciclagem. (Apreensão do veículo foi REVOGADA pela Lei 13.281/2016!).',
           'Mnemônico das Medidas Administrativas: quase todas começam pela letra "R" (Retenção do veículo, Remoção do veículo, Recolhimento da CNH/PPD/ACC, Recolhimento do CRV/CRLV, Realização de teste de alcoolemia, Recolhimento de animais, Realização de exames de aptidão). Exceções de "R": Transbordo do excesso de carga (começa com T, é Medida Adm!) e Advertência/Multa/Reciclagem (Reciclagem começa com R mas é PENALIDADE!).',
         ],
       },

@@ -9,19 +9,19 @@ export const TEORIA_APROFUNDAMENTO_CTB: Record<string, ConteudoAprofundadoTopico
       {
         titulo: '1. Competência dos Órgãos Executivos de Trânsito dos Municípios (Art. 24 CTB)',
         conteudo:
-          'O Art. 24 do CTB é a coluna vertebral das provas para agente municipal de trânsito. Compete aos órgãos executivos de trânsito dos Municípios, no âmbito de sua circunscrição: (1) Planejar, projetar, regulamentar e operar o trânsito de veículos, pedestres e animais e promover o desenvolvimento de ciclovias; (2) Implantar, manter e operar o sistema de sinalização, dispositivos e equipamentos de controle viário; (3) Executar a FISCALIZAÇÃO DE TRÂNSITO em vias terrestres, edificações de uso público e EDIFICAÇÕES PRIVADAS DE USO COLETIVO (ex: estacionamentos de shoppings e supermercados — apenas quanto a vagas reservadas para idosos e PCDs, Art. 24, VI c/c Lei 13.281/16!); (4) Autuar e aplicar penalidades por infrações de CIRCULAÇÃO, ESTACIONAMENTO e PARADA, além de EXCESSO DE PESO, DIMENSÕES E LOTAÇÃO nas vias urbanas!',
+          'O Art. 24 do CTB é a coluna vertebral das provas para agente municipal de trânsito. Compete aos órgãos executivos de trânsito dos Municípios, no âmbito de sua circunscrição: (1) Planejar, projetar, regulamentar e operar o trânsito de veículos, pedestres e animais e promover a circulação, a segurança e as áreas de proteção de ciclistas; (2) Implantar, manter e operar o sistema de sinalização, dispositivos e equipamentos de controle viário; (3) Executar a FISCALIZAÇÃO DE TRÂNSITO em vias terrestres, edificações de uso público e EDIFICAÇÕES PRIVADAS DE USO COLETIVO (ex: estacionamentos de shoppings e supermercados — apenas quanto a vagas reservadas, Art. 24, VI e § 3º!); (4) Autuar e aplicar advertência por escrito, multa e medidas administrativas pelas infrações do CTB, exceto as reservadas ao Estado no Art. 22, § 2º!',
         pontosChave: [
-          'CUIDADO COM A DIVISÃO MUNICÍPIO vs DETRAN (Art. 24 vs Art. 22 — CAI TODO ANO!): Em regra, o MUNICÍPIO autua infrações de CIRCULAÇÃO, ESTACIONAMENTO, PARADA e PESO/DIMENSÃO/LOTAÇÃO (nas vias urbanas); já o DETRAN (Estado) responde pela habilitação (CNH), registro, licenciamento de veículos e infrações relativas a VEÍCULO/DOCUMENTAÇÃO/HABILITAÇÃO (ressalvada a fiscalização compartilhada via convênio ou Lei nº 14.229/21/Resolução CONTRAN 985 — confira sempre o MBFT!).',
-          'NOVIDADE DO CTB (Lei 14.599/2023): Alterou profundamente os Arts. 22, 23 e 24 para tornar concorrente ou redistribuir competências fiscalizatórias! Hoje, Municípios integrados ao SNT possuem competência originária ampliada inclusive sobre circulação/estacionamento/parada e, mediante convênio com DETRAN/PM/PRF, fiscalizam habilitação/registro — mas para prova literal do Art. 24, memorize o foco municipal em circulação, estacionamento, parada, edificações privadas de uso coletivo (vagas especiais) e zona azul!',
+          'CUIDADO COM A DIVISÃO MUNICÍPIO vs DETRAN: só o MUNICÍPIO autua obra ou evento sem permissão (art. 95), estacionamento e parada (arts. 181 a 183), velocidade (arts. 218 e 219), excesso de peso (art. 231, V e X) e os arts. 245, 246 e 279-A. Só o ESTADO autua os arts. 165-D, 233, 240 a 243 e 330, § 5º. O resto é concorrente, como dirigir sem CNH (art. 162), sem licenciamento (art. 230, V) ou sob efeito de álcool (art. 165).',
+          'O QUE MUDOU (Lei 14.599/2023): antes, o Art. 24 falava em infrações de circulação, estacionamento, parada, peso, dimensões e lotação. Hoje o inciso VI abrange "as infrações previstas neste Código", com a exceção do Art. 22, § 2º. Os incisos VII e VIII foram revogados. O Município não depende de convênio com o DETRAN para autuar as infrações concorrentes.',
         ],
       },
       {
         titulo: '2. Integração ao SNT, Convênios de Fiscalização e Educação para o Trânsito',
         conteudo:
-          'Para exercer as competências do Art. 24, o Município deve integrar-se ao Sistema Nacional de Trânsito (Art. 333 c/c Res. CONTRAN): criar órgão executivo de trânsito, JARI própria e cumprir requisitos técnicos perante o CETRAN e SENATRAN. Compete ainda ao órgão municipal implantar as medidas da Política Nacional de Trânsito, arrecadar valores de estada/remoção e multas de sua competência, registrar e licenciar veículos de tração e propulsão humana/animal quando exigido em legislação local, e fiscalizar o transporte escolar municipal ou delegar convênios.',
+          'Para exercer as competências do Art. 24, o Município deve integrar-se ao Sistema Nacional de Trânsito (Art. 333 c/c Res. CONTRAN): criar órgão executivo de trânsito, JARI própria e cumprir requisitos técnicos perante o CETRAN e SENATRAN. Compete ainda ao órgão municipal implantar as medidas da Política Nacional de Trânsito, arrecadar valores de estada/remoção e multas de sua competência, registrar e licenciar, na forma da legislação, veículos de tração e propulsão humana e de tração animal, e manter escolas públicas de trânsito.',
         pontosChave: [
           'Vagas especiais em shopping/supermercado (edificação privada de uso coletivo): o agente municipal TEM competência legal para entrar e autuar quem estacionar sem credencial em vaga de idoso ou pessoa com deficiência!',
-          'Cicloativismo e micro-mobilidade: regulamentar ciclomotores, bicicletas e ciclovias integra as competências diretas do Art. 24.',
+          'Bicicletas: promover a circulação, a segurança e as áreas de proteção de ciclistas é competência municipal (Art. 24, II).',
         ],
       },
     ],
@@ -91,8 +91,8 @@ export const TEORIA_APROFUNDAMENTO_CTB: Record<string, ConteudoAprofundadoTopico
         conteudo:
           'Art. 29 CTB: A circulação far-se-á pelo LADO DIREITO da via, admitidas as exceções devidamente sinalizadas. Regras de PREFERÊNCIA em cruzamentos NÃO SINALIZADOS (Art. 29, III — ORDEM RIGOROSA!): (1º) Veículo que circular por RODOVIA tem preferência sobre os demais; (2º) ROTATÓRIA: tem preferência o veículo que JÁ ESTIVER CIRCULANDO POR ELA; (3º) Nos DEMAIS CASOS: tem preferência o veículo que VIER PELA DIREITA DO CONDUTOR!',
         pontosChave: [
-          'CUIDADO COM O CARRO DE TRILHO (BONDE/VLT — Art. 29 § 2º): Os veículos que se deslocam sobre trilhos terão preferência de passagem sobre os demais, respeitadas as normas de circulação!',
-          'Veículos de Emergência (Art. 29, VII): ambulâncias, bombeiros, polícia e fiscalização têm LIVRE CIRCULAÇÃO, ESTACIONAMENTO E PARADA quando em serviço de urgência com DISPOSITIVOS SONOROS E LUMINOSOS ligados! (Se NÃO estiver em urgência real, mesmo com giroflex ligado, não goza de livre parada/avanço de sinal sem justificativa!).',
+          'CUIDADO COM O CARRO DE TRILHO (BONDE/VLT — Art. 29, XII): Os veículos que se deslocam sobre trilhos terão preferência de passagem sobre os demais, respeitadas as normas de circulação!',
+          'Veículos de Emergência (Art. 29, VII): ambulâncias, bombeiros, polícia e fiscalização têm LIVRE CIRCULAÇÃO, ESTACIONAMENTO E PARADA em serviço de urgência, de policiamento ostensivo ou de preservação da ordem pública. Fora dessas situações, o giroflex ligado não dá prioridade nenhuma!',
           'Distância lateral ao ultrapassar CICLISTA (Art. 201 CTB): MÍNIMO DE 1,50 METRO (infração média!) e reduzir a velocidade de forma compatível com a segurança ao passar por ciclista (Art. 220 XIII — infração gravíssima!).',
         ],
       },
@@ -102,7 +102,7 @@ export const TEORIA_APROFUNDAMENTO_CTB: Record<string, ConteudoAprofundadoTopico
           'Conversão à DIREITA (Art. 38): aproxima-se o máximo possível do bordo direito. Conversão à ESQUERDA (Art. 37 e 38): em via de MÃO ÚNICA, aproxima-se do bordo ESQUERDO; em via de MÃO DUPLA, aproxima-se da linha divisória da pista; em RODOVIA (via com acostamento sem sinal específico), o condutor deve aguardar no ACOSTAMENTO À DIREITA antes de cruzar a pista! Regra do Farol Baixo de Dia (Art. 40 — atualizado pela Lei 14.071/20): obrigatório manter acesos os faróis baixos durante o dia em TÚNEIS, sob chuva/neblina/cerração, E em RODOVIAS DE PISTA SIMPLES situadas fora dos perímetros urbanos — SALVO se o veículo possuir DRL (Luz de Rodagem Diurna)!',
         pontosChave: [
           'Ordem decrescente de responsabilidade pela segurança (Art. 29 § 2º): Veículos de MAIOR porte sempre serão responsáveis pela segurança dos de MENOR porte; os MOTORIZADOS pelos NÃO MOTORIZADOS; e TODOS juntos pela incolumidade dos PEDESTRES!',
-          'Motocicletas de dia sem DRL: devem utilizar farol aceso de dia e à noite (Art. 244, IV — salvo se tiver DRL segundo atualizações regulamentares, mas na prova literal do CTB Art. 40 + 244 IV motocicletas em circulação sempre com farol aceso!).',
+          'Motocicletas, motonetas e ciclomotores: farol baixo aceso de dia e à noite, em qualquer via (Art. 40, § 1º). O descumprimento é infração do art. 250, I, "d"; o antigo art. 244, IV, foi revogado pela Lei 14.071/2020.',
         ],
       },
     ],
@@ -112,13 +112,13 @@ export const TEORIA_APROFUNDAMENTO_CTB: Record<string, ConteudoAprofundadoTopico
         'Em cruzamento urbano sem placa nem semáforo, carro A entra numa rotatória onde carro B já circulava dentro dela; na sequência, carro C sem luz de rodagem diurna (DRL) trafega às 14h sob sol forte numa rodovia de pista DUPLA fora da área urbana com faróis apagados.',
       analisePassoAPasso: [
         '1º — Na rotatória não sinalizada (Art. 29, III, "b"), a preferência absoluta é de B, que já circulava por ela.',
-        '2º — Pela Lei 14.071/20 (Art. 40, I CTB), a obrigatoriedade do farol baixo de dia sob sol aplica-se às rodovias de PISTA SIMPLES fora de perímetro urbano (em pista dupla sem neblina/chuva/túnel, não há infração!).',
+        '2º — Pela Lei 14.071/20 (Art. 40, § 2º, CTB), a obrigatoriedade do farol baixo de dia sob sol aplica-se às rodovias de PISTA SIMPLES fora de perímetro urbano (em pista dupla sem neblina/chuva/túnel, não há infração!).',
       ],
       conclusaoBanca: 'Rotatória dá preferência a quem nela já circula; farol baixo de dia em sol claro só é exigido em rodovia de pista simples (para veículos sem DRL).',
     },
     jurisprudenciaVinculada: [
       'CTB Art. 29, III: Ordem de preferência em interseção não sinalizada — Rodovia > Rotatória > Direita do condutor.',
-      'CTB Art. 40, I (Lei 14.071/2020): Farol baixo aceso durante o dia obrigatório apenas em túneis, chuva/neblina e rodovias de PISTA SIMPLES fora de área urbana (para carros sem DRL).',
+      'CTB Art. 40, I, "b", e § 2º (Lei 14.071/2020): farol baixo durante o dia em túneis, sob chuva ou neblina e em rodovias de PISTA SIMPLES fora de área urbana (para carros sem DRL).',
     ],
     mnemonicos: [
       {
@@ -182,7 +182,7 @@ export const TEORIA_APROFUNDAMENTO_CTB: Record<string, ConteudoAprofundadoTopico
         conteudo:
           'São 6 espécies de sinais de trânsito (Art. 87 CTB): Verticais, Horizontais, Dispositivos de Sinalização Auxiliar, Luminosos, Sonoros e Gestos (do agente de trânsito e do condutor!). Sinalização Vertical divide-se em: (1) REGULAMENTAÇÃO (formato circular em regra; EXCEÇÕES de formato: R-1 PARE = octogonal de 8 lados; R-2 DÊ A PREFERÊNCIA = triangular invertido com vértice para baixo! Cores: vermelha, preta e branca — desrespeito = INFRAÇÃO DE TRÂNSITO!); (2) ADVERTÊNCIA (formato quadrado inclinado / losango em regra; fundo AMARELO, símbolo preto — alerta perigos na via; EXCEÇÕES: Cruz de Santo André e Sentido Único/Duplo têm formatos próprios!); (3) INDICAÇÃO (formatos variados, cores azul/verde/branca/marrom para atrativos turísticos/educação!).',
         pontosChave: [
-          'Cores da Sinalização Horizontal (marcas no asfalto): AMARELA = fluxos de sentidos OPOSTOS, proibição de estacionar/parar e espaço proibido; BRANCA = fluxos de MESMO sentido, faixas de pedestres e delimitação de estacionamento permitido; AZUL = vagas especiais (idoso/PCD); VERMELHA = ciclovias/ciclofaixas e símbolos hospitalares!',
+          'Cores da Sinalização Horizontal (marcas no asfalto): AMARELA = fluxos de sentidos OPOSTOS, proibição de estacionar/parar e espaço proibido; BRANCA = fluxos de MESMO sentido, faixas de pedestres e delimitação de estacionamento permitido; AZUL = símbolo das vagas de pessoas com deficiência; VERMELHA = ciclovias/ciclofaixas e símbolos hospitalares!',
           'Proibição de sinalização não prevista (Art. 80 § 2º e Art. 88): Nenhuma via pavimentada poderá ser entregue após sua construção/reabertura sem estar devidamente sinalizada; sinalização insuficiente/incorreta IMPEDE aplicação de sanções por sua inobservância (Art. 90 CTB)!',
         ],
       },
@@ -252,7 +252,7 @@ export const TEORIA_APROFUNDAMENTO_CTB: Record<string, ConteudoAprofundadoTopico
       {
         titulo: '1. Categorias de Habilitação (Arts. 143 a 148) & Renovação da CNH (Lei 14.071/20)',
         conteudo:
-          'Categorias da CNH: A (2 ou 3 rodas, com ou sem carro lateral); B (4+ rodas até 3.500 kg PBT e até 8 lugares excluído o motorista — também inclui MOTOR-HOME até 6.000 kg e <= 8 passageiros!); C (transporte de CARGA > 3.500 kg PBT — exige mínimo 1 ano na B!); D (transporte de PASSAGEIROS > 8 lugares excluído o motorista — exige >= 21 anos + 2 anos na B OU 1 ano na C!); E (combinação de veículos em que a unidade acoplada/reboque tenha >= 6.000 kg PBT ou > 8 lugares ou trailer/articulado — exige >= 21 anos + 1 ano na C OU 1 ano na D! Atenção: NÃO exige passar pela D para ir para a E se já tiver 1 ano na C!).',
+          'Categorias da CNH: A (2 ou 3 rodas, com ou sem carro lateral); B (4+ rodas até 3.500 kg PBT e até 8 lugares excluído o motorista — também inclui MOTOR-HOME até 6.000 kg e <= 8 passageiros!); C (transporte de CARGA > 3.500 kg PBT — exige mínimo 1 ano na B!); D (transporte de PASSAGEIROS > 8 lugares excluído o motorista — exige >= 21 anos + 2 anos na B OU 1 ano na C!); E (combinação de veículos em que a unidade acoplada/reboque tenha >= 6.000 kg PBT ou > 8 lugares ou trailer/articulado — exige >= 21 anos + 1 ano na C, conforme o art. 145, II, "b"! Atenção: NÃO exige passar pela D para ir para a E!).',
         pontosChave: [
           'VALIDADE DA CNH (Art. 147 § 2º — Lei 14.071/20): (a) ATÉ 10 ANOS para condutores com idade INFERIOR A 50 ANOS; (b) ATÉ 5 ANOS para idade IGUAL OU SUPERIOR A 50 e INFERIOR A 70 ANOS; (c) ATÉ 3 ANOS para idade IGUAL OU SUPERIOR A 70 ANOS! (Atenção: não tem mais validade automática de 5 anos para todo mundo — mudou para 10 / 5 / 3!).',
           'Permissão Para Dirigir (PPD — 1 ano): NÃO se confere CNH definitiva se o permissionário cometer nos 12 meses 1 infração GRAVE, 1 GRAVÍSSIMA ou FOR REINCIDENTE em infrações MÉDIAS (pode cometer quantas LEVES quiser e até UMA média sem perder a PPD!).',
@@ -265,7 +265,7 @@ export const TEORIA_APROFUNDAMENTO_CTB: Record<string, ConteudoAprofundadoTopico
           'PONTUAÇÃO ESCALONADA PARA SUSPENSÃO DA CNH EM 12 MESES (Lei 14.071/20 — Art. 261): (1) 20 PONTOS, caso constem 2 OU MAIS infrações GRAVÍSSIMAS na pontuação; (2) 30 PONTOS, caso conste 1 infração GRAVÍSSIMA; (3) 40 PONTOS, caso NÃO conste NENHUMA infração gravíssima (ou seja, PARA CONDUTORES QUE EXERCEM ATIVIDADE REMUNERADA — EAR — o limite é SEMPRE 40 PONTOS independentemente da natureza das infrações, podendo inclusive fazer curso preventivo de reciclagem ao atingir 30 pontos!).',
         pontosChave: [
           'Pontuação das infrações (Art. 259): Gravíssima = 7 pts; Grave = 5 pts; Média = 4 pts; Leve = 3 pts! ATENÇÃO: Infrações autossuspensivas (como Art. 165 álcool, Art. 218 III velocidade >50% ou Art. 244 I moto sem capacete) suspendem DIRETAMENTE o direito de dirigir e NÃO computam pontos no prontuário para a soma dos 20/30/40 (Art. 259 § 4º — não há bis in idem)!',
-          'Notificação da Autuação (NA — Art. 281-A CTB): deve ser expedida no prazo máximo de 30 DIAS da data do cometimento da infração (sob pena de ARQUIVAMENTO do auto de infração!); Defesa Prévia >= 30 dias da notificação; Notificação da Penalidade (NP): deve ser expedida em até 180 DIAS (ou 360 dias se apresentou defesa prévia) sob pena de DECADÊNCIA do direito de aplicar a penalidade (Art. 282 § 6º CTB)!',
+          'Notificação da Autuação (NA — Art. 281, § 1º, II, CTB): deve ser expedida no prazo máximo de 30 DIAS da data do cometimento da infração (sob pena de ARQUIVAMENTO do auto de infração!); Defesa Prévia >= 30 dias da notificação; Notificação da Penalidade (NP): deve ser expedida em até 180 DIAS (ou 360 dias se apresentou defesa prévia) sob pena de DECADÊNCIA do direito de aplicar a penalidade (Art. 282 § 6º CTB)!',
         ],
       },
     ],
@@ -306,7 +306,7 @@ export const TEORIA_APROFUNDAMENTO_CTB: Record<string, ConteudoAprofundadoTopico
         pegadinha: 'Aplicar o limite de 20 pontos a taxista ou motorista de aplicativo com EAR cadastrado na CNH.',
       },
       {
-        certo: 'Para obtenção da categoria E exige-se 1 ano na categoria C OU 1 ano na categoria D (além de idade mínima de 21 anos).',
+        certo: 'Para obter a categoria E, exige-se no mínimo 1 ano na categoria C, além da idade mínima de 21 anos (art. 145, I e II, "b", do CTB).',
         pegadinha: 'Afirmar que é obrigatório possuir a categoria D para poder tirar a categoria E.',
       },
     ],
@@ -337,8 +337,8 @@ export const TEORIA_APROFUNDAMENTO_CTB: Record<string, ConteudoAprofundadoTopico
         conteudo:
           'Órgãos componentes do SNT (Art. 7º): (1) NORMATIVOS / CONSULTIVOS: CONTRAN (Conselho Nacional de Trânsito — órgão MÁXIMO normativo e consultivo da União, coordenador do Sistema!); CETRAN (Conselhos Estaduais) e CONTRANDIFE (DF); (2) EXECUTIVO MÁXIMO DA UNIÃO: SENATRAN (antigo DENATRAN — cuida do RENACH, RENAVAM, RENAEST, RENAINF e coordena execução nacional!); (3) EXECUTIVOS RODOVIÁRIOS: DNIT (União), DERs (Estados/DF) e órgãos rodoviários municipais; (4) EXECUTIVOS DE TRÂNSITO: DETRANs (Estados/DF) e órgãos municipais de trânsito; (5) FISCALIZAÇÃO OSTENSIVA: PRF (rodovias e estradas FEDERAIS!) e PMs (mediante convênio com órgãos executivos como agente da autoridade!); (6) RECURSAIS DE 1ª INSTÂNCIA: JARIs (Juntas Administrativas de Recursos de Infrações)!',
         pontosChave: [
-          'ATENÇÃO À NOMENCLATURA ATUALIZADA: O antigo DENATRAN agora se chama SENATRAN (Secretaria Nacional de Trânsito)! A Secretaria Executiva do CONTRAN integra a SENATRAN.',
-          'JARI NÃO julga recurso de 2ª instância! A JARI funciona junto a cada órgão executivo para julgar em 1ª INSTÂNCIA os recursos contra penalidades impostas pelo respectivo órgão; da decisão da JARI cabe recurso em 2ª INSTÂNCIA para o CETRAN/CONTRANDIFE (ou Colegiado Especial/CONTRAN em casos específicos da União)!',
+          'ATENÇÃO À NOMENCLATURA ATUALIZADA: O antigo DENATRAN agora se chama SENATRAN (Secretaria Nacional de Trânsito)! O dirigente da SENATRAN atua como Secretário-Executivo do CONTRAN (art. 10, § 5º).',
+          'JARI NÃO julga recurso de 2ª instância! A JARI funciona junto a cada órgão executivo para julgar em 1ª INSTÂNCIA os recursos contra penalidades impostas pelo respectivo órgão; da decisão da JARI cabe recurso em 2ª INSTÂNCIA para o CETRAN/CONTRANDIFE ou, se a multa for de órgão da União, para um colegiado especial (art. 289, I)!',
         ],
       },
       {
@@ -346,7 +346,7 @@ export const TEORIA_APROFUNDAMENTO_CTB: Record<string, ConteudoAprofundadoTopico
         conteudo:
           'Polícia Rodoviária Federal (Art. 20 CTB): realizar o patrulhamento OSTENSIVO, executando operações relacionadas com a segurança pública (Art. 144 § 2º CF) com o objetivo de preservar a ordem, incolumidade das pessoas, patrimônio da União e de terceiros; aplicar e arrecadar as multas impostas por infrações de trânsito nas RODOVIAS E ESTRADAS FEDERAIS (incluindo excesso de peso/dimensões em conjunto/concorrência com DNIT!); realizar perícias, levantamentos de locais de sinistros e testes de alcoolemia/substâncias psicoativas! Já o DNIT (órgão executivo rodoviário da União — Art. 21) foca na sinalização, engenharia viária, balanças e controle técnico/obras das rodovias federais!',
         pontosChave: [
-          'Fundo Nacional de Segurança e Educação de Trânsito — FUNSET (Art. 320 § 1º CTB): 5% do valor de TODAS as multas de trânsito arrecadadas no país são depositados na conta do FUNSET (o restante da receita é aplicada EXCLUSIVAMENTE em sinalização, engenharia de tráfego/campo, policiamento, fiscalização e educação de trânsito!).',
+          'Fundo Nacional de Segurança e Educação de Trânsito — FUNSET (Art. 320 § 1º CTB): 5% do valor de TODAS as multas de trânsito arrecadadas no país são depositados na conta do FUNSET (o restante é aplicado EXCLUSIVAMENTE em sinalização, engenharia de tráfego e de campo, policiamento, fiscalização, renovação de frota, educação de trânsito e habilitação de baixa renda!).',
           'Polícia Militar (Art. 23 CTB): executa a fiscalização de trânsito quando e conforme CONVÊNIO firmado, como agente do órgão ou entidade executivos de trânsito ou executivos rodoviários, concomitantemente com os demais agentes credenciados (atenção: PM não aplica penalidade nem tem JARI própria!).',
         ],
       },
@@ -356,13 +356,13 @@ export const TEORIA_APROFUNDAMENTO_CTB: Record<string, ConteudoAprofundadoTopico
       cenario:
         'Multado pela PRF por excesso de velocidade na BR-010 em Imperatriz, condutor tem seu recurso indeferido pela JARI da PRF e recorre ao CETRAN do Maranhão.',
       analisePassoAPasso: [
-        '1º — Recurso contra penalidade aplicada por órgão FEDERAL (PRF ou DNIT) julgado pela JARI NÃO vai para o CETRAN Estadual! Em infrações de órgãos da UNIÃO (PRF/DNIT), a 2ª instância administrativa é o CONTRAN (ou Colegiado Especial dentro do próprio órgão conforme o caso — Art. 289 CTB)!',
+        '1º — Recurso contra penalidade aplicada por órgão FEDERAL (PRF ou DNIT) julgado pela JARI NÃO vai para o CETRAN Estadual! Em infrações de órgãos da UNIÃO (PRF/DNIT), a 2ª instância administrativa é um colegiado especial, formado por membros das próprias JARIs (Art. 289, I, CTB). Desde a Lei 14.071/2020, o CONTRAN não julga mais esses recursos!',
         '2º — CETRAN julga apenas recursos em 2ª instância de infrações aplicadas por órgãos ESTADUAIS (DETRAN/DER) ou MUNICIPAIS!',
       ],
-      conclusaoBanca: 'Órgão federal (PRF/DNIT) -> JARI -> 2ª instância federal (Art. 289 I/II); Órgão estadual/municipal -> JARI -> CETRAN.',
+      conclusaoBanca: 'Órgão federal (PRF/DNIT) -> JARI -> colegiado especial (Art. 289, I); Órgão estadual/municipal -> JARI -> CETRAN (Art. 289, II).',
     },
     jurisprudenciaVinculada: [
-      'CTB Art. 288 e Art. 289: JARI é 1ª instância recursal; CETRAN é 2ª instância para órgãos estaduais e municipais; CONTRAN/Colegiado Especial para órgãos da União.',
+      'CTB Art. 288 e Art. 289: JARI é 1ª instância recursal; CETRAN é 2ª instância para órgãos estaduais e municipais; colegiado especial para órgãos da União.',
       'CTB Art. 320: Destinação vinculada das multas de trânsito + 5% obrigatórios ao FUNSET.',
     ],
     mnemonicos: [
@@ -374,7 +374,7 @@ export const TEORIA_APROFUNDAMENTO_CTB: Record<string, ConteudoAprofundadoTopico
     ],
     dicasProva: [
       'O CONTRAN pode criar Câmaras Temáticas (órgãos técnicos vinculados ao CONTRAN para estudar e sugerir regulamentações específicas de engenharia, educação, esforço legal e saúde!).',
-      'As arrecadações das multas NUNCA podem ser desviadas para pagar folha salarial comum não vinculada — a lei vincula estritamente a sinalização, engenharia, policiamento, fiscalização e educação de trânsito (e 5% ao FUNSET).',
+      'As arrecadações das multas NUNCA podem ser desviadas para pagar folha salarial comum não vinculada — a lei vincula a sinalização, engenharia, policiamento, fiscalização, renovação de frota, educação de trânsito e habilitação de baixa renda (e 5% ao FUNSET).',
     ],
     pegadinhasComparadas: [
       {
@@ -485,7 +485,7 @@ export const TEORIA_APROFUNDAMENTO_CTB: Record<string, ConteudoAprofundadoTopico
         conteudo:
           'A Resolução CONTRAN nº 918/2022 consolidou as normas de processo administrativo de trânsito (substituindo antigas resoluções como 619 e 404). Fluxo completo do AIT até a cobrança: (1) Lavratura do Auto de Infração de Trânsito — AIT (Art. 280 CTB): pode ser por declaração do agente, equipamento eletrônico ou videomonitoramento regulamentado; (2) Notificação da Autuação — NA (Art. 281): prazo máximo de EXPEDIÇÃO de 30 DIAS da infração (atenção: basta ser EXPEDIDA/postada em 30 dias — NÃO precisa chegar às mãos do dono em 30 dias — Súmula 312 STJ exige dupla notificação: NA + NP!); (3) Defesa Prévia e Indicação do Condutor Infrator: prazo MÍNIMO de 30 DIAS a contar da NA; (4) Notificação de Penalidade — NP (Art. 282): prazo DECADENCIAL de 180 DIAS da infração (se não houve defesa prévia) ou 360 DIAS da infração (se houve apresentação de defesa prévia tempestiva)!',
         pontosChave: [
-          'Efeito Suspensivo nos Recursos (Art. 285 § 3º CTB — ATUALIZADO!): Hoje, o recurso contra imposição de multa (à JARI e em 2ª instância) TEM EFEITO SUSPENSIVO AUTOMÁTICO! Antes dependia de não julgar em 30 dias — mudou com a Lei 14.229/21!',
+          'Efeito Suspensivo nos Recursos (Art. 285, caput, CTB — ATUALIZADO!): Hoje, o recurso contra imposição de multa (à JARI e em 2ª instância) TEM EFEITO SUSPENSIVO AUTOMÁTICO! Antes dependia de não julgar em 30 dias — mudou com a Lei 14.229/21!',
           'Desconto no Pagamento da Multa (Art. 284): 20% de desconto até a data do vencimento normal; OU 40% de desconto pelo Sistema de Notificação Eletrônica — SNE (Art. 284 § 1º), caso o infrator opte por NÃO apresentar defesa prévia nem recurso (reconhecendo a infração)!',
           'Responsabilidade solidária / pessoal (Art. 257): PROPRIETÁRIO responde pelas infrações referentes às condições do veículo/documentação/equipamentos; CONDUTOR responde pelas infrações decorrentes de atos praticados na direção do veículo!',
         ],
@@ -495,7 +495,7 @@ export const TEORIA_APROFUNDAMENTO_CTB: Record<string, ConteudoAprofundadoTopico
         conteudo:
           'Pela Súmula 312 do STJ, no processo administrativo para imposição de multa de trânsito, são necessárias as notificações da autuação (NA) e da aplicação da pena (NP) — se o condutor assinou o AIT na abordagem (flagrante presencial com entrega da via ao próprio condutor-proprietário), isso já vale como Notificação da Autuação (se contiver o prazo para defesa)! Na infração de veículo pertencente a PESSOA JURÍDICA: se não houver indicação do condutor infrator no prazo de 30 dias, lavra-se NOVA multa chamada NIC — Não Indicação de Condutor (Art. 257 § 8º), cujo valor é multiplicado por 2 (antes multiplicava pelo número de infrações iguais em 12 meses — atualizado para DOBRO do valor original com a Lei 14.229/21!).',
         pontosChave: [
-          'Efeito de desatendimento ao prazo de 30 dias de expedição da NA = arquivamento de pleno direito do AIT (Art. 281, § único, II)!',
+          'Efeito de desatendimento ao prazo de 30 dias de expedição da NA = arquivamento de pleno direito do AIT (Art. 281, § 1º, II)!',
           'Pagamento da multa não impede a interposição de recurso administrativo; se o recurso for provido, o valor pago é restituído atualizado!',
         ],
       },
@@ -506,13 +506,13 @@ export const TEORIA_APROFUNDAMENTO_CTB: Record<string, ConteudoAprofundadoTopico
         'Empresa proprietária de caminhão deixa passar 30 dias da notificação da autuação por excesso de velocidade sem indicar o motorista infrator; posteriormente, recorre à JARI contra uma segunda multa alegando que não deveria constar no licenciamento antes do julgamento.',
       analisePassoAPasso: [
         '1º — Pela não indicação de condutor em veículo de Pessoa Jurídica (Art. 257, § 8º CTB pós-Lei 14.229/21), aplica-se a multa NIC correspondente ao DOBRO do valor da multa originária.',
-        '2º — Pela regra vigente do Art. 285, § 3º do CTB, o recurso à JARI possui efeito suspensivo automático — a penalidade não bloqueia licenciamento enquanto pendente de julgamento!',
+        '2º — Pela regra vigente do Art. 285 do CTB, o recurso à JARI possui efeito suspensivo automático — a penalidade não bloqueia licenciamento enquanto pendente de julgamento!',
       ],
       conclusaoBanca: 'NIC = 2x a multa originária para PJ; recurso à JARI e 2ª instância têm efeito suspensivo automático.',
     },
     jurisprudenciaVinculada: [
       'STJ Súmula 312: Obrigatoriedade da dupla notificação (Autuação + Penalidade) no processo administrativo de trânsito.',
-      'CTB Art. 285 § 3º (Lei 14.229/21): O recurso administrativo contra imposição de multa terá efeito suspensivo automático.',
+      'CTB Art. 285 (Lei 14.229/21): O recurso tempestivo tem efeito suspensivo e deve ser julgado em até 24 meses (§ 6º).',
       'Resolução CONTRAN nº 918/2022: Consolida ritos do AIT, advertência por escrito, SNE (40%), defesa e recursos.',
     ],
     mnemonicos: [
@@ -528,7 +528,7 @@ export const TEORIA_APROFUNDAMENTO_CTB: Record<string, ConteudoAprofundadoTopico
     ],
     pegadinhasComparadas: [
       {
-        certo: 'Atualmente, o recurso administrativo interposto à JARI contra multa de trânsito possui efeito suspensivo automático por força do Art. 285 § 3º do CTB.',
+        certo: 'Atualmente, o recurso administrativo interposto à JARI contra multa de trânsito possui efeito suspensivo por força do Art. 285, caput, do CTB, desde que apresentado no prazo.',
         pegadinha: 'Afirmar que o recurso à JARI não possui efeito suspensivo em hipótese alguma e que só adquire esse efeito após 30 dias sem julgamento.',
       },
       {
@@ -541,7 +541,7 @@ export const TEORIA_APROFUNDAMENTO_CTB: Record<string, ConteudoAprofundadoTopico
         pergunta: 'Segundo o CTB e a Resolução CONTRAN nº 918/22, o prazo decadencial para expedição da Notificação da Penalidade (NP) quando o infrator APRESENTA Defesa Prévia tempestiva é de:',
         opcoes: ['360 dias contados da data da infração.', '180 dias contados da data da infração.', '30 dias contados da protocolização da defesa.'],
         corretaIndex: 0,
-        explicacao: 'Art. 282, § 6º, II CTB: 180 dias (sem defesa prévia) e 360 dias (com apresentação de defesa prévia em tempo hábil).',
+        explicacao: 'Art. 282, § 6º, CTB: 180 dias (sem defesa prévia) e 360 dias (com apresentação de defesa prévia em tempo hábil).',
       },
       {
         pergunta: 'A notificação devolvida pelos Correios em razão de desatualização do endereço do proprietário cadastrado no órgão de trânsito (Art. 282 § 1º CTB):',
@@ -583,7 +583,7 @@ export const TEORIA_APROFUNDAMENTO_CTB: Record<string, ConteudoAprofundadoTopico
       cenario:
         'Pai entrega seu carro ao filho de 16 anos para dar volta no quarteirão; o adolescente dirige perfeitamente a 30 km/h em rua sem movimento, sem ziguezague e sem causar risco a ninguém, sendo parado pela fiscalização.',
       analisePassoAPasso: [
-        '1º — O filho de 16 anos conduziu sem CNH, mas SEM gerar perigo concreto de dano ("dirigiu perfeitamente"): afasta o Art. 309 CTB (que exige perigo concreto!) — responde apenas administrativamente/ato se houver risco.',
+        '1º — O filho de 16 anos conduziu sem CNH, mas SEM gerar perigo concreto de dano ("dirigiu perfeitamente"): afasta o Art. 309 CTB (que exige perigo concreto!) — não há ato infracional análogo a esse crime. Resta a infração administrativa do art. 162, I, do CTB.',
         '2º — JÁ O PAI que entregou a direção ao não habilitado comete o crime do Art. 310 do CTB (Súmula 575 STJ — crime de PERIGO ABSTRATO!), consumado pelo simples ato da entrega!',
       ],
       conclusaoBanca: 'Art. 309 (dirigir sem CNH) = perigo concreto; Art. 310 (entregar direção) = perigo abstrato (Súmula 575 STJ).',

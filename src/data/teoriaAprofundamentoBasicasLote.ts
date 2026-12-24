@@ -106,7 +106,7 @@ export const TEORIA_APROFUNDAMENTO_BASICAS_LOTE: Record<string, ConteudoAprofund
           'Para sufocar a Balaiada, o governo regencial enviou ao Maranhão o então coronel Luís Alves de Lima e Silva (futuro Duque de Caxias), que combinou ação militar firme com política de anistia condicional e negociação seletiva. Após tomar Caxias — principal reduto rebelde — e desarticular os quilombos remanescentes, pacificou a província em 1841, recebendo como reconhecimento do Império o título nobiliárquico de Barão de Caxias (em homenagem à cidade maranhense de Caxias!). Cosme Bento das Chagas foi capturado e enforcado em 1842.',
         pontosChave: [
           'Título "Barão de Caxias" deriva da tomada da cidade maranhense de Caxias (MA), nunca do município gaúcho!',
-          'Distinga das outras revoltas coloniais do MA: Revolta de Beckman (1684 — monopólio comercial/jesuítas) e Balaiada (1838–1841 — Período Regencial).',
+          'Não confunda as duas revoltas do Maranhão: Revolta de Beckman (1684 — monopólio comercial/jesuítas) e Balaiada (1838–1841 — Período Regencial).',
         ],
       },
     ],
@@ -561,7 +561,7 @@ export const TEORIA_APROFUNDAMENTO_BASICAS_LOTE: Record<string, ConteudoAprofund
       {
         titulo: '2. Emprego e Flexão de Tempos Verbais + Valores de "QUE" e "SE"',
         conteudo:
-          'Observe na transição da Voz Ativa para a Passiva: mantém-se exatamente o MESMO tempo e modo verbal no auxiliar "ser"! Ex.: "O agente lavra (pres. ind.) o auto" -> "O auto é (pres. ind.) lavrado pelo agente"; "O agente lavrou (pret. perf.)" -> "O auto foi (pret. perf.) lavrado"; "O agente lavrara (m-q-p)" -> "foralavrado". Outra questão recorrente da FGV/CEBRASPE é distinguir "QUE" pronome relativo (substituível por "o qual/a qual", inicia oração adjetiva) de "QUE" conjunção integrante (substitui toda a oração por "ISSO", inicia oração substantiva).',
+          'Observe na transição da Voz Ativa para a Passiva: mantém-se exatamente o MESMO tempo e modo verbal no auxiliar "ser"! Ex.: "O agente lavra (pres. ind.) o auto" -> "O auto é (pres. ind.) lavrado pelo agente"; "O agente lavrou (pret. perf.)" -> "O auto foi (pret. perf.) lavrado"; "O agente lavrara (m-q-p)" -> "fora lavrado". Outra questão recorrente da FGV/CEBRASPE é distinguir "QUE" pronome relativo (substituível por "o qual/a qual", inicia oração adjetiva) de "QUE" conjunção integrante (substitui toda a oração por "ISSO", inicia oração substantiva).',
         pontosChave: [
           'Se puder trocar a oração por "ISSO", o "QUE" é conjunção integrante ("Afirmou que virá" = "Afirmou ISSO").',
           'Se puder trocar o "QUE" por "o qual/a qual", é pronome relativo ("O código que li" = "O código o qual li").',
@@ -782,7 +782,7 @@ export const TEORIA_APROFUNDAMENTO_BASICAS_LOTE: Record<string, ConteudoAprofund
       {
         titulo: '1. Tipologia Textual & Semântica (Coesão Referencial, Polissemia, Parônimos)',
         conteudo:
-          'Diferencie os 5 tipos textuais clássicos: (1) Narrativo (enredo, personagens, progressão temporal — verbos no pretérito perfeito/imperfeito); (2) Descritivo (retrato estático, adjetivação, caracterização simultânea); (3) Dissertativo-Expositivo (apresenta/explica conceitos de modo objetivo sem defesa de tese polêmica); (4) Dissertativo-Argumentativo (defende tese com argumentos lógicos e persuasão — típico de editoriais CEBRASPE); (5) Injuntivo (instruções/comandos com verbo no imperativo/infinitivo: editais, leis, manuais). Na semântica, atenção aos parônimos policiais: FLAGANTE (evidente/ardente) vs FLAGRANTE (no ato do crime); INFRAÇÃO (violação à lei) vs INFLAÇÃO (alta de preços); MANDADO (ordem judicial) vs MANDATO (representação política/procuração); RATIFICAR (confirmar) vs RETIFICAR (corrigir).',
+          'Diferencie os 5 tipos textuais clássicos: (1) Narrativo (enredo, personagens, progressão temporal — verbos no pretérito perfeito/imperfeito); (2) Descritivo (retrato estático, adjetivação, caracterização simultânea); (3) Dissertativo-Expositivo (apresenta/explica conceitos de modo objetivo sem defesa de tese polêmica); (4) Dissertativo-Argumentativo (defende tese com argumentos lógicos e persuasão — típico de editoriais CEBRASPE); (5) Injuntivo (instruções/comandos com verbo no imperativo/infinitivo: editais, leis, manuais). Na semântica, atenção aos parônimos policiais: FRAGRANTE (perfumado) vs FLAGRANTE (evidente; no ato do crime); INFRAÇÃO (violação à lei) vs INFLAÇÃO (alta de preços); MANDADO (ordem judicial) vs MANDATO (representação política/procuração); RATIFICAR (confirmar) vs RETIFICAR (corrigir).',
         pontosChave: [
           'Coesão Anafórica: retoma termo JÁ citado (pronome "esse/essa", "ele", "onde"); Catafórica: antecipa o que SERÁ dito ("estes/isto" antes de dois-pontos).',
           'Ratificar = confirmar ("ratificou a prisão"); Retificar = corrigir ("retificou o erro de digitação").',
@@ -976,7 +976,7 @@ export const TEORIA_APROFUNDAMENTO_BASICAS_LOTE: Record<string, ConteudoAprofund
       },
     ],
     dicasProva: [
-      '"Todo A é B" equivale logicamente à condicional "Se é A, então é B" — logo sua contrapositiva válida é "Todo NÃO-B é NÃO-A" ("Nenhum B que não é...").',
+      '"Todo A é B" equivale logicamente à condicional "Se é A, então é B" — logo sua contrapositiva válida é "Todo NÃO-B é NÃO-A" ("Quem não é B não é A").',
       'Se o enunciado afirma "Nenhum perito é desatento" e "Todo delegado é perito", o círculo de Delegado está dentro de Perito, separado de Desatento -> logo "Nenhum delegado é desatento" é V!',
     ],
     pegadinhasComparadas: [

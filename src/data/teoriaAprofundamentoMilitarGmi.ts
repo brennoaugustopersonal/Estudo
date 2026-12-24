@@ -408,19 +408,19 @@ export const TEORIA_APROFUNDAMENTO_MILITAR_GMI: Record<string, ConteudoAprofunda
       {
         titulo: '1. Criação, Capacitação e Requisitos de Investidura (Arts. 6º a 12 Lei nº 13.022/2014)',
         conteudo:
-          'O Município pode criar por LEI sua Guarda Municipal, subordinada ao CHEFE DO PODER EXECUTIVO MUNICIPAL (Prefeito — jamais vinculada a comando militar!). Limites máximos de efetivo (Art. 7º): NÃO pode exceder: (a) 0,4% da população em Municípios com até 50.000 habitantes; (b) 0,3% da população entre 50.001 e 500.000 habitantes (faixa de Imperatriz/MA!); (c) 0,2% da população nos Municípios com mais de 500.000 habitantes (garantido nunca ser menor que 0,4% de 50.000 = 200 guardas na faixa média!).',
+          'O Município pode criar por LEI sua Guarda Municipal, subordinada ao CHEFE DO PODER EXECUTIVO MUNICIPAL (Prefeito — jamais vinculada a comando militar!). Limites máximos de efetivo (Art. 7º): NÃO pode exceder: (a) 0,4% da população em Municípios com até 50.000 habitantes; (b) 0,3% da população entre 50.001 e 500.000 habitantes (faixa de Imperatriz/MA!); (c) 0,2% da população nos Municípios com mais de 500.000 habitantes (em cada faixa, o teto nunca fica abaixo do teto da faixa anterior: na faixa média, pelo menos 200 guardas!).',
         pontosChave: [
           'Requisitos BÁSICOS de investidura (Art. 10 — ROL MUITO COBRADO!): (I) Nacionalidade brasileira; (II) Gozo dos direitos políticos; (III) Quitação com obrigações militares e eleitorais; (IV) Nível MÉDIO completo de escolaridade; (V) Idade mínima de 18 ANOS; (VI) Aptidão física, mental e psicológica; (VII) Idoneidade moral comprovada por investigação social e certidões expedidas perante Poder Judiciário estadual, federal e distrital.',
-          'Cargo em comissão na GMI (Art. 15 e § 1º): Os cargos em comissão das guardas municipais deverão ser providos por MEMBROS EFETIVOS DO QUADRO DE CARREIRA do órgão ou entidade (regra constitucionalmente validada para assegurar liderança técnica de carreira — nos primeiros 4 anos de funcionamento podia haver exceção!). Deve haver progressão funcional com garantia de percentual mínimo para mulheres conforme lei local.',
+          'Cargo em comissão na GMI (Art. 15 e § 1º): Os cargos em comissão das guardas municipais deverão ser providos por MEMBROS EFETIVOS DO QUADRO DE CARREIRA do órgão ou entidade (nos primeiros 4 anos de funcionamento, a guarda pode ser dirigida por profissional de fora do quadro, de preferência com experiência em segurança ou defesa social: § 1º). A lei municipal define percentual mínimo de ocupação dos cargos em todos os níveis da carreira para o sexo feminino (§ 2º) e deve garantir a progressão funcional em todos os níveis (§ 3º).',
         ],
       },
       {
         titulo: '2. Controle Interno/Externo, Capacitação e Prerrogativas (Arts. 11–18 Lei 13.022/14)',
         conteudo:
-          'Capacitação (Art. 11 e 12): É obrigatório o exercício das atribuições precedido de capacitação específica com matriz curricular compatível da Secretaria Nacional de Segurança Pública (SENASP), facultada formação compartilhada entre municípios via consórcio público (NÃO pode ser ministrada apenas por entidades privadas sem supervisão!). Controle Interno = CORREGEDORIA própria e autônoma (OBRIGATÓRIA em guardas com efetivo SUPERIOR A 50 guardas E em TODAS as que utilizarem arma de fogo, qualquer que seja o efetivo!). Controle Externo = OUVIDORIA independente com mandato!',
+          'Capacitação (Art. 11 e 12): O exercício das atribuições exige capacitação específica, com matriz curricular compatível; a matriz nacional da SENASP pode ser adaptada. Os municípios podem formar suas guardas por convênio ou consórcio. O Estado também pode manter órgão de formação por convênio, mas NÃO o mesmo que forma forças militares (Art. 12, § 3º)! Controle Interno = CORREGEDORIA própria e autônoma (OBRIGATÓRIA em guardas com efetivo SUPERIOR A 50 guardas E em TODAS as que utilizarem arma de fogo, qualquer que seja o efetivo!). Controle Externo = OUVIDORIA independente com mandato!',
         pontosChave: [
           'Prerrogativa do Art. 19: A estrutura hierárquica da Guarda Municipal NÃO pode utilizar denominação idêntica à das forças militares (proibido chamar cargos da GM de Coronel, Major, Cabo, Soldado!)!',
-          'Número telefônico nacional padronizado das Guardas Municipais (Art. 17): 153! E garantia de prisão especial em cela separada dos demais presos enquanto não houver trânsito em julgado!',
+          'Número telefônico nacional padronizado das Guardas Municipais (Art. 17): 153! E garantia de cela separada dos demais presos antes da condenação definitiva (Art. 18)!',
         ],
       },
     ],
@@ -429,7 +429,7 @@ export const TEORIA_APROFUNDAMENTO_MILITAR_GMI: Record<string, ConteudoAprofunda
       cenario:
         'Projeto de lei municipal de cidade com 260 mil habitantes prevê guarda municipal com 30 guardas armados sem Corregedoria própria, chefiada por Coronel PM indicado livremente sem vínculo efetivo na guarda e usando patentes de Cabo e Sargento.',
       analisePassoAPasso: [
-        '1º — Art. 13, § 1º Lei 13.022/14: se a guarda utilizar ARMA DE FOGO, é OBRIGATÓRIA a criação de Corregedoria própria, mesmo com efetivo abaixo de 50 guardas!',
+        '1º — Art. 13, I, da Lei 13.022/14: se a guarda utilizar ARMA DE FOGO, é OBRIGATÓRIA a criação de Corregedoria própria, mesmo com efetivo abaixo de 50 guardas!',
         '2º — Art. 15: cargos de chefia/comissão devem ser providos por membros EFETIVOS do quadro da Guarda (salvo nos primeiros 4 anos de criação). Art. 19: é PROIBIDO usar denominações idênticas às patentes militares!',
       ],
       conclusaoBanca: 'Três ilegalidades diretas diante da Lei nº 13.022/2014 (falta de corregedoria com arma, chefia externa e patentes militares).',
@@ -446,7 +446,7 @@ export const TEORIA_APROFUNDAMENTO_MILITAR_GMI: Record<string, ConteudoAprofunda
       },
       {
         sigla: 'CORREGEDORIA OBRIGATÓRIA = > 50 GUARDAS OU ARMA DE FOGO',
-        significado: 'Art. 13, § 1º da Lei nº 13.022/14',
+        significado: 'Art. 13, I, da Lei nº 13.022/14',
         aplicacao: 'Guarda com apenas 15 guardas, se armada, já precisa obrigatoriamente de Corregedoria!',
       },
     ],
@@ -473,7 +473,7 @@ export const TEORIA_APROFUNDAMENTO_MILITAR_GMI: Record<string, ConteudoAprofunda
           'Somente quando a Guarda Municipal firmar convênio de trânsito com a PRF.',
         ],
         corretaIndex: 0,
-        explicacao: 'Art. 13, § 1º Lei 13.022/14: > 50 servidores OU qualquer efetivo que porte arma de fogo.',
+        explicacao: 'Art. 13, I, da Lei 13.022/14: > 50 servidores OU qualquer efetivo que porte arma de fogo.',
       },
       {
         pergunta: 'Qual é o número telefônico nacional padronizado pelo Art. 17 da Lei nº 13.022/2014 para atendimento das Guardas Municipais?',
@@ -500,8 +500,8 @@ export const TEORIA_APROFUNDAMENTO_MILITAR_GMI: Record<string, ConteudoAprofunda
         conteudo:
           'Duas teses vinculantes fundamentais do STF solidificam a natureza policial-municipal da Guarda: (1) ADPF 995 (2023): O STF reconheceu expressamente que as Guardas Municipais integram o SISTEMA ÚNICO DE SEGURANÇA PÚBLICA (SUSP — Lei 13.675/18) e são ÓRGÃOS DE SEGURANÇA PÚBLICA (não são meros vigilantes patrimoniais!), devendo receber recursos do FNSP; (2) Tema 472 (RE 658.570): É constitucional a atribuição às Guardas Municipais do exercício de PODER DE POLÍCIA DE TRÂNSITO, inclusive para imposição de sanções administrativas (multas de trânsito), porque a fiscalização de trânsito não é exclusiva das polícias estaduais nem dos agentes de trânsito!',
         pontosChave: [
-          'Competência específica da GM (Art. 5º Lei 13.022/14): encarregada de proteger patrimônio/logradouros municipais, atuar preventivamente em grandes eventos, encaminhar à delegacia de polícia o autor de infração penal preso em flagrante (Art. 5º, XIV — flagrante facultativo ou em apoio às forças estaduais!) e integrar conselhos de segurança.',
-          'Atuação em violência doméstica (Patrulha Maria da Penha): expressamente legitimada pelo Art. 5º, XVIII c/c ações preventivas comunitárias e execução de medidas protetivas em cooperação com o Judiciário!',
+          'Competência específica da GM (Art. 5º Lei 13.022/14): encarregada de proteger patrimônio/logradouros municipais, atuar preventivamente em grandes eventos, encaminhar à delegacia de polícia o autor de infração penal preso em flagrante (Art. 5º, XIV) e integrar conselhos de segurança.',
+          'Atuação em violência doméstica (Patrulha Maria da Penha): apoia-se no Art. 5º, XVI (ações de prevenção primária à violência), em cooperação com os demais órgãos!',
         ],
       },
     ],

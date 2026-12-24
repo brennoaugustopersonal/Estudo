@@ -11,14 +11,14 @@ export const TEORIA_APROFUNDAMENTO_PENAL: Record<string, ConteudoAprofundadoTopi
         conteudo:
           'REFORMA HISTÓRICA DA LEI Nº 14.994/2024 (Pacote Antifeminicídio): O feminicídio deixou de ser mera qualificadora do homicídio (antigo Art. 121, § 2º, VI) e tornou-se CRIME AUTÔNOMO no novo Art. 121-A do Código Penal ("Matar mulher por razões da condição do sexo feminino"), com pena elevadíssima de RECLUSÃO DE 20 A 40 ANOS! Consideram-se razões da condição do sexo feminino quando o crime envolve violência doméstica e familiar OU menosprezo/discriminação à condição de mulher.',
         pontosChave: [
-          'Pacote Antifeminicídio (2024): progressão de regime mais rigorosa no feminicídio (55% em 2024 e 75% desde a Lei 15.358/2026, se primário, vedado livramento condicional!) e transferência para presídio federal de segurança máxima quando ameaçar a vítima/familiares.',
+          'Pacote Antifeminicídio (2024): progressão de regime mais rigorosa no feminicídio (55% em 2024 e 75% desde a Lei 15.358/2026, se primário, vedado livramento condicional!) e transferência para presídio de outro Estado, inclusive da União, de quem ameaçar a vítima ou os familiares (art. 86, § 4º, da LEP).',
           'Homicídio Privilegiado-Qualificado (híbrido): É POSSÍVEL coexistirem desde que a qualificadora seja de natureza OBJETIVA (ex: motivo de relevante valor moral + meio cruel/asfixia) — continua sendo crime NÃO HEDIONDO (STJ).',
         ],
       },
       {
         titulo: '2. Induzimento ao Suicídio (Art. 122), Infanticídio (Art. 123) e Aborto (Arts. 124–128)',
         conteudo:
-          'Art. 122 CP (alterado pela Lei 13.968/19 e 14.811/24): Induzir, instigar ou prestar auxílio material a suicídio ou AUTOMUTILAÇÃO já é crime formal consumado mesmo sem morte ou lesão grave (reclusão 6 meses a 2 anos), com pena aumentada até o dobro em crimes cibernéticos / redes sociais e até ao triplo se contra menor ou vulnerável incapaz de resistência (caso em que responde por homicídio ou lesão gravíssima!). No aborto, são hipóteses legais (excludentes de ilicitude do Art. 128): aborto necessário (risco à vida da gestante), aborto humanitário/sentimental (gravidez resultante de estupro) e aborto de feto anencéfalo (STF ADPF 54).',
+          'Art. 122 CP (alterado pela Lei 13.968/19 e 14.811/24): Induzir, instigar ou prestar auxílio material a suicídio ou AUTOMUTILAÇÃO já é crime formal consumado mesmo sem morte ou lesão grave (reclusão 6 meses a 2 anos), com pena duplicada se o motivo é egoístico, torpe ou fútil ou se a vítima é menor, e aumentada até o dobro se a conduta ocorre pela internet. Se a vítima tem menos de 14 anos ou não pode resistir e sofre lesão gravíssima ou morre, o agente responde por lesão gravíssima ou por homicídio. No aborto, são hipóteses legais (excludentes de ilicitude do Art. 128): aborto necessário (risco à vida da gestante), aborto humanitário/sentimental (gravidez resultante de estupro). Fora do Código, o STF afastou o crime na antecipação do parto de feto anencéfalo (ADPF 54).',
         pontosChave: [
           'Infanticídio (Art. 123 CP): Matar o próprio filho, sob a influência do estado puerperal, durante o parto ou logo após — crime próprio da mãe (comunicável a eventual coautor/partícipe segundo doutrina majoritária, Art. 30 CP).',
           'Homicídio culposo na direção de veículo automotor: responde pelo Art. 302 do CTB (lex specialis), não pelo Art. 121 § 3º do CP.',
@@ -448,7 +448,7 @@ export const TEORIA_APROFUNDAMENTO_PENAL: Record<string, ConteudoAprofundadoTopi
         conteudo:
           'Pela Teoria Objetivo-Formal (tradicional), autor é quem pratica o núcleo do tipo; partícipe é quem auxilia moral ou materialmente fora do núcleo. Já pela Teoria do Domínio do Fato (Roxin, aplicável aos crimes dolosos comissivos), autor também é o "homem de trás" que controla o se e o como da execução (ex: chefe do cartel que ordena o homicídio — autoria intelectual/mediata). Na AUTORIA MEDIATA, o agente utiliza um terceiro sem culpabilidade ou sem dolo como instrumento (ex: médico que manda enfermeira inocente aplicar veneno achando ser remédio).',
         pontosChave: [
-          'Participação de somenos importância / Conivência (Participação Negativa): quem simplesmente assiste ao crime sem ter dever jurídico de agir (não é garante do Art. 13 § 2º) NÃO responde pelo delito!',
+          'Conivência (participação negativa): quem simplesmente assiste ao crime sem ter dever jurídico de agir (não é garante do Art. 13 § 2º) NÃO responde pelo delito!',
           'Crimes culposos NÃO admitem participação segundo jurisprudência predominante brasileira — todo concorrente em crime culposo é COAUTOR.',
         ],
       },
@@ -474,7 +474,7 @@ export const TEORIA_APROFUNDAMENTO_PENAL: Record<string, ConteudoAprofundadoTopi
     },
     jurisprudenciaVinculada: [
       'CP Art. 317 § 2º vs Art. 319: Se o servidor age para atender pedido alheio = Corrupção Passiva Privilegiada; se age por sentimento/interesse próprio sem pedido = Prevaricação.',
-      'STJ Jurisprudência: Crime de corrupção ativa (oferecer) e passiva (solicitar) não configuram exceção pluralista rígida — podem existir independentemente um do outro.',
+      'STJ Jurisprudência: Corrupção ativa e passiva são crimes autônomos (exceção à teoria monista): um pode existir sem o outro.',
     ],
     mnemonicos: [
       {

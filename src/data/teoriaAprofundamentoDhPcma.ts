@@ -7,12 +7,12 @@ export const TEORIA_APROFUNDAMENTO_DH_PCMA: Record<string, ConteudoAprofundadoTo
   'uso-forca-regras-mandela-vulneraveis': {
     secoesDoutrina: [
       {
-        titulo: '1. Uso Diferenciado da Força (Lei nº 13.060/2014 & Portaria Interministerial 4.226/2010)',
+        titulo: '1. Uso Diferenciado da Força (Lei nº 13.060/2014 e Decreto nº 12.341/2024)',
         conteudo:
-          'A Lei nº 13.060/2014 disciplina o uso dos instrumentos de menor potencial ofensivo pelos agentes de segurança pública em todo o território nacional (PF, PRF, PC, PM, GMs, Polícia Penal). Princípios norteadores obrigatórios: LEGALIDADE, NECESSIDADE, RAZOABILIDADE e PROPORCIONALIDADE. Os órgãos de segurança pública devem PRIORIZAR a utilização dos instrumentos de menor potencial ofensivo sempre que o uso da força não puder ser evitado, e é OBRIGATÓRIO o fornecimento de no mínimo DOIS equipamentos de menor potencial ofensivo a todo agente em serviço operacional (além do armamento letal, quando cabível)!',
+          'A Lei nº 13.060/2014 disciplina o uso dos instrumentos de menor potencial ofensivo pelos agentes de segurança pública em todo o território nacional (PF, PRF, PC, PM, GMs, Polícia Penal). Princípios norteadores obrigatórios: LEGALIDADE, NECESSIDADE, RAZOABILIDADE e PROPORCIONALIDADE. Os órgãos de segurança pública devem PRIORIZAR a utilização dos instrumentos de menor potencial ofensivo sempre que isso não puser em risco a integridade física ou psíquica dos policiais (art. 2º). O poder público deve fornecê-los a todo agente (art. 5º). O número mínimo de dois instrumentos por profissional em serviço está no Decreto nº 12.341/2024 (art. 6º, III), não na lei.',
         pontosChave: [
-          'Vedação expressa ao uso de arma de fogo (Art. 2º, parágrafo único da Lei 13.060/14): NÃO é legítimo o uso de arma de fogo contra PESSOA EM FUGA que esteja DESARMADA ou que não represente risco imediato de morte ou lesão grave aos agentes ou a terceiros; e NÃO é legítimo contra VEÍCULO que desrespeite bloqueio policial em via pública, EXCETO quando representar risco de morte ou lesão grave aos agentes ou a terceiros!',
-          'Súmula Vinculante 11 STF (Algemas): Uso EXCEPCIONAL — apenas em caso de resistência, fundado receio de fuga ou perigo à integridade física própria ou alheia, JUSTIFICADA A EXCEPCIONALIDADE POR ESCRITO (sob pena de responsabilidade disciplinar/civil/penal do agente e nulidade da prisão ou do ato, além de crime na Lei de Abuso de Autoridade Art. 13!).',
+          'Vedação expressa ao uso de arma de fogo (Art. 2º, parágrafo único da Lei 13.060/14): NÃO é legítimo o uso de arma de fogo contra PESSOA EM FUGA que esteja DESARMADA ou que não represente risco imediato de morte ou de lesão aos agentes ou a terceiros; e NÃO é legítimo contra VEÍCULO que desrespeite bloqueio policial em via pública, EXCETO quando o ato representar risco de morte ou lesão aos agentes ou a terceiros. A lei não exige que a lesão seja grave.',
+          'Súmula Vinculante 11 STF (Algemas): Uso EXCEPCIONAL — apenas em caso de resistência, fundado receio de fuga ou perigo à integridade física própria ou alheia, JUSTIFICADA A EXCEPCIONALIDADE POR ESCRITO (sob pena de responsabilidade disciplinar, civil e penal do agente e de nulidade da prisão ou do ato, sem prejuízo da responsabilidade civil do Estado).',
         ],
       },
       {
@@ -52,7 +52,7 @@ export const TEORIA_APROFUNDAMENTO_DH_PCMA: Record<string, ConteudoAprofundadoTo
     ],
     pegadinhasComparadas: [
       {
-        certo: 'A Lei 13.060/14 veda disparos de arma de fogo contra veículo que fuja de bloqueio policial, salvo quando o ato representar risco imediato de morte ou lesão grave.',
+        certo: 'A Lei 13.060/14 veda disparos de arma de fogo contra veículo que fuja de bloqueio policial, salvo quando o ato representar risco de morte ou lesão aos agentes ou a terceiros.',
         pegadinha: 'Afirmar que qualquer veículo que desobedecer ordem de parada em bloqueio policial pode ter os pneus alvejados preventivamente.',
       },
       {
@@ -64,12 +64,12 @@ export const TEORIA_APROFUNDAMENTO_DH_PCMA: Record<string, ConteudoAprofundadoTo
       {
         pergunta: 'Nos termos da Lei nº 13.060/2014, o uso de arma de fogo contra pessoa em fuga que esteja desarmada:',
         opcoes: [
-          'Não é legítimo, salvo se representar risco imediato de morte ou lesão grave aos agentes ou a terceiros.',
+          'Não é legítimo, salvo se ela representar risco imediato de morte ou de lesão aos agentes ou a terceiros.',
           'É sempre legítimo após duas ordens verbais de parada desatendidas.',
           'É obrigatório sempre que o fugitivo correr para área escura.',
         ],
         corretaIndex: 0,
-        explicacao: 'Art. 2º, parágrafo único da Lei 13.060/14 veda expressamente o uso de arma de fogo contra pessoa em fuga desarmada sem risco imediato letal/grave.',
+        explicacao: 'Art. 2º, parágrafo único da Lei 13.060/14 diz que não é legítimo usar arma de fogo contra pessoa em fuga desarmada ou que não represente risco imediato de morte ou de lesão.',
       },
       {
         pergunta: 'De acordo com o Art. 292, parágrafo único do CPP, o uso de algemas em mulheres durante o trabalho de parto e no puerpério imediato:',
@@ -132,8 +132,8 @@ export const TEORIA_APROFUNDAMENTO_DH_PCMA: Record<string, ConteudoAprofundadoTo
       },
     ],
     dicasProva: [
-      'A Declaração Universal dos Direitos Humanos (DUDH/1948) é formalmente uma RESOLUÇÃO da Assembleia Geral da ONU (soft law), não um tratado sujeito a ratificação senatorial — mas tem força jurídica vinculante por expressar costume internacional imperativo ("jus cogens").',
-      'Diferencie Pacto de San José (status SUPRALEGAL — 1992) dos 4 tratados/protocolos aprovados pelo rito do Art. 5º § 3º CF (status de EMENDA CONSTITUCIONAL: Convenção da ONU sobre PCD, Protocolo Facultativo PCD, Tratado de Marraquexe e Convenção Interamericana contra o Racismo!).',
+      'A Declaração Universal dos Direitos Humanos (DUDH/1948) é formalmente uma RESOLUÇÃO da Assembleia Geral da ONU (soft law), não um tratado sujeito a aprovação pelo Congresso. Parte da doutrina reconhece força vinculante a ela, por expressar costume internacional.',
+      'Diferencie Pacto de San José (status SUPRALEGAL — 1992) dos 4 tratados/protocolos aprovados pelo rito do Art. 5º § 3º CF (status de EMENDA CONSTITUCIONAL: Convenção da ONU sobre PCD, Protocolo Facultativo PCD, Tratado de Marraqueche e Convenção Interamericana contra o Racismo!).',
     ],
     pegadinhasComparadas: [
       {
@@ -185,7 +185,7 @@ export const TEORIA_APROFUNDAMENTO_DH_PCMA: Record<string, ConteudoAprofundadoTo
         conteudo:
           'Pelas Regras de Mandela (Regras 1 a 122), a pena privativa de liberdade tem como finalidade proteger a sociedade e reduzir a reincidência pela reinserção social (não pode agravar o sofrimento inerente à privação da liberdade). Regras disciplinares chave: (1) PROIBIDA punição coletiva (não se pune toda uma ala por falta de um preso!); (2) PROIBIDO usar correntes, ferros ou instrumentos degradantes como punição; (3) PROIBIDO usar instrumentos de coerção (como algemas) de modo a causar dor ou punir; (4) Proibição total de redução de dieta alimentar ou privação de água como sanção disciplinar.',
         pontosChave: [
-          'Regras de Bangkok (Regra 22 e 24): Proíbem punição de isolamento solitário ou segregação disciplinar para mulheres grávidas, mulheres com bebês e lactantes!',
+          'Regras de Bangkok: a Regra 22 proíbe isolamento ou segregação disciplinar para grávidas, mulheres com bebês e lactantes. A Regra 24 proíbe instrumentos de contenção no trabalho de parto, no parto e logo depois dele.',
           'Preso estrangeiro: direito imediato de entrar em contato com o representante diplomático ou consular de seu país (Convenção de Viena + Regras de Mandela).',
         ],
       },
@@ -252,22 +252,23 @@ export const TEORIA_APROFUNDAMENTO_DH_PCMA: Record<string, ConteudoAprofundadoTo
   'estatuto-pcma-8508': {
     secoesDoutrina: [
       {
-        titulo: '1. Organização e Cargos da Polícia Civil do Maranhão (Lei Estadual nº 8.508/2006)',
+        titulo: '1. Organização da Polícia Civil do Maranhão (arts. 1º a 12)',
         conteudo:
-          'A Lei Estadual nº 8.508/2006 (Estatuto da Polícia Civil do Maranhão, com alterações subsequentes) estrutura a PCMA como órgão da Administração Direta subordinado à Secretaria de Estado da Segurança Pública (SSP/MA), dirigida por Delegado-Geral de Polícia Civil escolhido dentre Delegados da classe mais elevada da carreira (classe especial). Reestruturação recente da carreira policial civil no Maranhão: o cargo de Oficial Investigador de Polícia (ou Escrivão/Investigador conforme edital) atua sob coordenação da autoridade policial em diligências investigativas, lavratura de autos, mandados e custódia provisória em delegacias.',
+          'A Lei nº 8.508/2006 define a Polícia Civil como unidade da Secretaria de Estado de Segurança Pública, essencial à justiça e indispensável à segurança pública, estruturada em carreira típica de Estado (art. 1º). O regime jurídico do policial é o da Lei nº 6.107/1994, junto com as normas próprias da atividade policial (art. 2º). A direção cabe ao Delegado-Geral, subordinado diretamente ao Secretário de Segurança Pública (art. 6º). O Governador o escolhe livremente entre delegados da ativa com 10 anos de efetivo exercício na atividade policial (art. 7º, redação da Lei nº 10.824/2018). O Conselho de Polícia Civil é órgão consultivo, deliberativo e fiscalizador, presidido pelo Delegado-Geral (art. 11).',
         pontosChave: [
-          'Princípios institucionais da PCMA: Hierarquia, disciplina, indivisibilidade funcional, unidade de doutrina e respeito aos direitos e garantias individuais.',
-          'Subsidiariedade legal: aplicam-se subsidiariamente aos policiais civis do Maranhão as normas do Estatuto Geral dos Servidores Públicos Civis do Estado do Maranhão (Lei Estadual nº 6.107/1994) naquilo que não conflitar com a Lei nº 8.508/2006!',
-          'Requisitos para ingresso na PCMA: nacionalidade brasileira, 18 anos mínimos, aptidão física/mental, idoneidade moral e conduta ilibada apuradas em investigação social, além de curso de formação técnico-profissional na Academia de Polícia Civil (ACADEPOL/MA).',
+          'São seis os princípios institucionais (art. 3º): respeito ao Estado Democrático de Direito, defesa da cidadania e dos direitos humanos, hierarquia, disciplina, legalidade e probidade.',
+          'A lei nacional (Lei nº 14.735/2023, art. 8º) pede que o Delegado-Geral seja da classe mais elevada. A lei do Maranhão fala em 10 anos de atividade policial. Veja qual lei o enunciado cita.',
+          'O Conselho decide por maioria, com decisões motivadas e publicadas no Diário Oficial (art. 11, § 2º).',
         ],
       },
       {
-        titulo: '2. Prerrogativas Funcionais, Deveres, Porte de Arma e Remoção na PCMA',
+        titulo: '2. Ingresso, estágio probatório e promoção (arts. 17 a 34)',
         conteudo:
-          'Prerrogativas do policial civil maranhense (Lei 8.508/06): carteira funcional com fé pública e porte de arma de fogo em todo o território estadual (e nacional na forma da Lei 10.826/03), livre acesso a locais sujeitos à fiscalização policial e prisão especial recolhido em dependência separada dos demais presos enquanto na ativa! Deveres essenciais: manter sigilo de diligências investigativas, zelar pela preservação de provas/local do crime e cumprir com urbanidade as ordens superiores, salvo se manifestamente ilegais!',
+          'O ingresso é na classe inicial, por concurso de provas ou de provas e títulos, com investigação de conduta e curso de formação, ambos eliminatórios (art. 19). A idade mínima é de 18 anos (art. 20, IV). O estágio probatório dura 3 anos e é julgado pelo Conselho de Polícia Civil (art. 21). Quem falha em adaptação ao trabalho ou em equilíbrio emocional é exonerado. Quem falha em respeito à dignidade humana ou no cumprimento dos deveres é demitido (art. 22). A carreira tem 4 classes: 3ª, 2ª, 1ª e Especial (art. 17). A promoção alterna antiguidade e merecimento e exige 5 anos em cada classe e curso de aperfeiçoamento (arts. 29, 31 e 32).',
         pontosChave: [
-          'Transgressões disciplinares na PCMA classificam-se em natureza LEVE, MÉDIA e GRAVE, apuradas por Sindicância ou Processo Administrativo Disciplinar (PAD) perante a Corregedoria.',
-          'É expressamente vedado ao policial civil exercer atividade comercial ou gerenciar sociedade privada (salvo como acionista/cotista sem gerência) ou acumular outro cargo público, salvo as exceções constitucionais com compatibilidade de horários (professor/saúde).',
+          'Estágio probatório: itens I e II do art. 21, § 3º, levam à exoneração; itens III e IV, à demissão. A PC-MA 2018 cobrou o caso do escrivão sem equilíbrio emocional.',
+          'Não se promove quem está em estágio probatório, em disponibilidade ou em licença para tratar de interesses particulares (art. 28, § 1º).',
+          'No empate entre antiguidade e merecimento, prevalece a antiguidade (art. 34, parágrafo único).',
         ],
       },
     ],
@@ -282,8 +283,8 @@ export const TEORIA_APROFUNDAMENTO_DH_PCMA: Record<string, ConteudoAprofundadoTo
       conclusaoBanca: 'Ordem manifestamente ilegal não se cumpre; Lei 6.107/94 é norma subsidiária da Lei 8.508/06.',
     },
     jurisprudenciaVinculada: [
-      'CF/88 Art. 144 § 4º e § 6º: Polícia Civil subordina-se ao Governador do Estado e é dirigida por Delegado de Polícia de carreira.',
-      'STF ADI / Súmula 650 STJ: Princípio do devido processo legal e contraditório obrigatório antes de qualquer sanção demissória na PC.',
+      'CF, art. 144, §§ 4º e 6º: a Polícia Civil é dirigida por delegado de carreira e subordina-se ao Governador.',
+      'STF, Tema 541 (ARE 654.432): é proibida a greve de policiais civis e de todos os servidores que atuam diretamente na segurança pública.',
     ],
     mnemonicos: [
       {
@@ -293,12 +294,12 @@ export const TEORIA_APROFUNDAMENTO_DH_PCMA: Record<string, ConteudoAprofundadoTo
       },
     ],
     dicasProva: [
-      'Cuidado em provas do Maranhão: o Tribunal de Contas/Secretaria de Segurança do MA integra o Poder Executivo — a PCMA NÃO integra o Poder Judiciário!',
-      'Durante o curso de formação na ACADEPOL/MA, o candidato aprovado nas etapas anteriores recebe bolsa de formação e é avaliado em aproveitamento acadêmico e conduta compatível.',
+      'A Polícia Civil do Maranhão integra o Poder Executivo. Ser "essencial à justiça" (art. 1º da lei) não a coloca no Poder Judiciário.',
+      'Remoção com mudança de sede só depois de 2 anos na sede, salvo decisão fundamentada do Conselho. O removido tem 5 dias para pedir a revisão ao Conselho (arts. 26 e 27). A prova de 2026 cobrou os dois prazos.',
     ],
     pegadinhasComparadas: [
       {
-        certo: 'A direção superior da Polícia Civil do Maranhão é privativa de Delegado de Polícia de carreira integrante da última classe.',
+        certo: 'O Delegado-Geral é escolhido pelo Governador entre delegados da ativa com 10 anos de atividade policial (Lei nº 8.508/2006, art. 7º).',
         pegadinha: 'Afirmar que qualquer integrante da segurança pública estadual, inclusive oficial da PMMA, pode ser nomeado Delegado-Geral da PCMA.',
       },
       {
@@ -335,7 +336,7 @@ export const TEORIA_APROFUNDAMENTO_DH_PCMA: Record<string, ConteudoAprofundadoTo
       {
         titulo: '1. As 10 Etapas Cronológicas da Cadeia de Custódia (Art. 158-B CPP — Lei 13.964/19)',
         conteudo:
-          'A Cadeia de Custódia (Arts. 158-A a 158-F do CPP) é o conjunto de todos os procedimentos utilizados para manter e documentar a história cronológica do vestígio coletado em locais ou em vítimas de crimes. O Art. 158-B lista exatamente 10 ETAPAS OBRIGATÓRIAS: (1) Reconhecimento; (2) Isolamento; (3) Fixação (descrição detalhada com fotos/croquis); (4) Coleta (preferencialmente pelo perito oficial!); (5) Acondicionamento (embalado de forma individualizada com lacre inviolável!); (6) Transporte; (7) Recebimento; (8) Processamento (exame pericial no instituto); (9) Armazenamento; (10) Descarte (somente mediante autorização judicial após decisão definitiva!).',
+          'A Cadeia de Custódia (Arts. 158-A a 158-F do CPP) é o conjunto de todos os procedimentos utilizados para manter e documentar a história cronológica do vestígio coletado em locais ou em vítimas de crimes. O Art. 158-B lista exatamente 10 ETAPAS OBRIGATÓRIAS: (1) Reconhecimento; (2) Isolamento; (3) Fixação (descrição detalhada com fotos/croquis); (4) Coleta (preferencialmente pelo perito oficial!); (5) Acondicionamento (embalado de forma individualizada com lacre inviolável!); (6) Transporte; (7) Recebimento; (8) Processamento (exame pericial no instituto); (9) Armazenamento; (10) Descarte (liberação do vestígio, com autorização judicial quando pertinente).',
         pontosChave: [
           'Início da Cadeia de Custódia (Art. 158-A, § 1º): Começa com a PRESERVAÇÃO DO LOCAL de crime ou com procedimentos policiais/periciais nos quais seja detectada a existência de vestígio (NÃO começa no laboratório!).',
           'Primeiro Agente no Local (Art. 158-A, § 2º): o agente público (PM, GM, PRF, PC) que reconhecer um elemento como de potencial interesse para a produção da prova pericial fica responsável por sua PRESERVAÇÃO (e NÃO deve mexer, limpar ou recolher sem necessidade, salvo risco iminente de perecimento!).',
@@ -344,7 +345,7 @@ export const TEORIA_APROFUNDAMENTO_DH_PCMA: Record<string, ConteudoAprofundadoTo
       {
         titulo: '2. Central de Custódia, Lacre, Quebra da Cadeia de Custódia e Jurisprudência do STJ',
         conteudo:
-          'Todos os recipientes com vestígios devem receber lacre com numeração individualizada; o rompimento do lacre somente pode ser feito pelo perito que vai proceder ao exame (e deve registrar o motivo se outra pessoa o abrir, como o juiz/audiência). Quebra da cadeia de custódia (violação do rito dos Arts. 158-A a 158-F): segundo a jurisprudência consolidada do STJ (AgRg no HC 653.515), a eventual quebra ou irregularidade na cadeia de custódia NÃO gera nulidade automática/absoluta imediata da prova em todos os casos, mas afeta a CREDIBILIDADE e o VALOR PROBATÓRIO do vestígio, cabendo ao juiz sopesá-la à luz dos demais elementos (podendo torná-la imprestável se houver dúvida fundada sobre adulteração/autenticidade)!',
+          'Todos os recipientes com vestígios devem receber lacre com numeração individualizada; o rompimento do lacre somente pode ser feito pelo perito que vai proceder ao exame (e deve registrar o motivo se outra pessoa o abrir, como o juiz/audiência). Quebra da cadeia de custódia (violação do rito dos Arts. 158-A a 158-F): segundo a jurisprudência consolidada do STJ (HC 653.515, Sexta Turma), a eventual quebra ou irregularidade na cadeia de custódia NÃO gera nulidade automática/absoluta imediata da prova em todos os casos, mas afeta a CREDIBILIDADE e o VALOR PROBATÓRIO do vestígio, cabendo ao juiz sopesá-la à luz dos demais elementos (podendo torná-la imprestável se houver dúvida fundada sobre adulteração/autenticidade)!',
         pontosChave: [
           'Art. 158-C § 2º: É PROIBIDA a entrada em locais isolados bem como a remoção de quaisquer vestígios de locais de crime ANTES da liberação por parte do perito responsável, sendo tipificada como FRAUDE PROCESSUAL (Art. 347 CP) a sua realização!',
           'Exame de Corpo de Delito tem prioridade quando envolver violência doméstica contra mulher, criança, adolescente, idoso ou PCD (Art. 158, parágrafo único CPP)!',
@@ -378,8 +379,8 @@ export const TEORIA_APROFUNDAMENTO_DH_PCMA: Record<string, ConteudoAprofundadoTo
     ],
     pegadinhasComparadas: [
       {
-        certo: 'O descarte definitivo do vestígio custodiado (10ª etapa) depende de autorização judicial.',
-        pegadinha: 'Afirmar que o diretor do instituto de criminalística pode descartar o material por ato administrativo logo após emitir o laudo pericial.',
+        certo: 'O descarte é a liberação do vestígio, com autorização judicial quando pertinente (art. 158-B, X).',
+        pegadinha: 'Dizer que todo descarte exige autorização judicial, ou que a cadeia de custódia acaba com a emissão do laudo.',
       },
       {
         certo: 'A cadeia de custódia inicia-se já na preservação do local de crime pelo primeiro agente público ou policial que lá chega.',
@@ -398,10 +399,10 @@ export const TEORIA_APROFUNDAMENTO_DH_PCMA: Record<string, ConteudoAprofundadoTo
         explicacao: 'Preservar cabe ao primeiro agente público; remover vestígios antes da liberação pericial viola a lei e pode configurar fraude processual.',
       },
       {
-        pergunta: 'Qual etapa da cadeia de custódia corresponde à liberação definitiva do vestígio mediante autorização judicial (Art. 158-B, X)?',
+        pergunta: 'Qual etapa da cadeia de custódia corresponde à liberação do vestígio, com autorização judicial quando pertinente (Art. 158-B, X)?',
         opcoes: ['Descarte.', 'Fixação.', 'Acondicionamento.'],
         corretaIndex: 0,
-        explicacao: 'A 10ª e última etapa da cadeia de custódia é o Descarte, condicionado à autorização judicial.',
+        explicacao: 'A 10ª e última etapa é o descarte. A autorização judicial é exigida quando pertinente, e não em todo caso.',
       },
     ],
   },
@@ -481,21 +482,23 @@ export const TEORIA_APROFUNDAMENTO_DH_PCMA: Record<string, ConteudoAprofundadoTo
   'pcma-regime-disciplinar-pad-8508': {
     secoesDoutrina: [
       {
-        titulo: '1. Transgressões Disciplinares da PCMA, Afastamento Preventivo e Sindicância',
+        titulo: '1. Infrações e penas (arts. 55 a 65)',
         conteudo:
-          'O regime disciplinar da Polícia Civil do Maranhão (Lei Estadual nº 8.508/2006) rege deveres, proibições e apuração pela Corregedoria-Geral de Segurança Pública/PCMA. Penas previstas: Repreensão/Advertência (transgressões leves), Suspensão até 90 dias (transgressões médias/graves, com perda de remuneração proporcional — não convertível quando incompatível com o decoro!), Demissão e Cassação de Aposentadoria/Disponibilidade. O afastamento preventivo do policial civil indiciado em PAD pode ser decretado pelo prazo inicial de até 60 DIAS (prorrogável por igual período), SEM prejuízo da remuneração, para que não influencie na apuração dos fatos!',
+          'A lei separa as infrações em leves, médias e graves (art. 56) e lista à parte as faltas punidas com demissão (art. 58). As penas são seis: advertência, repreensão, suspensão, demissão, cassação de aposentadoria ou disponibilidade e destituição de cargo em comissão (art. 59). A suspensão segue a gravidade: de 1 a 10 dias na leve, de 11 a 30 na média e de 31 a 90 na grave (art. 57). Por conveniência do serviço, a suspensão de até 30 dias pode virar multa de 50% da remuneração por dia, se o servidor for primário, que continua trabalhando (art. 63, parágrafo único).',
         pontosChave: [
-          'Atenção à regra constitucional: Afastamento preventivo em PAD/Sindicância é SEM PREJUÍZO da remuneração (caráter estritamente cautelar, não punitivo!).',
-          'Compete ao GOVERNADOR DO ESTADO aplicar as penalidades de demissão e cassação de aposentadoria/disponibilidade dos servidores estáveis da Polícia Civil (com delegação eventual ao Secretário/Corregedor apenas para penas menores conforme regimento!).',
+          'Repreensão: descumprimento de dever, violação de proibição ou reincidência em falta leve (art. 62).',
+          'Demissão: abandono é faltar mais de 30 dias seguidos; inassiduidade habitual é faltar 60 dias intercalados em 12 meses (art. 58, II e III).',
+          'O registro da pena é cancelado de ofício em 3 anos (advertência e repreensão) ou 5 anos (suspensão), sem efeito retroativo (art. 65).',
         ],
       },
       {
-        titulo: '2. Garantias do Policial Civil no PAD e Revisão Administrativa',
+        titulo: '2. Sindicância, processo e afastamento (arts. 72 a 112)',
         conteudo:
-          'Fases do PAD na PCMA: Instauração (portaria da Corregedoria descrevendo os fatos), Instrução (oitiva de testemunhas, perícias, acareações, interrogatório — último ato da instrução!), Defesa Escrita (prazo legal após indiciação) e Relatório Conclusivo + Julgamento. O acusado tem direito a vista dos autos, arrolamento de testemunhas, produção de contraprova e ampla defesa (lembre-se da SV 5 STF: falta de advogado no PAD não anula o processo se garantida oportunidade de defesa!).',
+          'Podem mandar apurar o Secretário de Segurança Pública, o Delegado-Geral, o Corregedor-Geral do Sistema de Segurança e o Corregedor Adjunto de Polícia Civil (art. 72). A sindicância dura 30 dias, prorrogáveis por mais 30, e pode resultar em arquivamento, advertência, suspensão de até 30 dias ou processo disciplinar (art. 75). O processo é obrigatório para suspensão acima de 30 dias, demissão, cassação ou destituição (art. 76). A comissão tem 3 servidores estáveis, de classe igual ou superior à do acusado (art. 78). O prazo é de 60 dias, prorrogável uma vez por igual período (art. 81).',
         pontosChave: [
-          'Interrogatório no PAD (STF / STJ): embora textos estatutários antigos colocassem o interrogatório no início, a jurisprudência atual exige que o interrogatório seja realizado ao FINAL da instrução probatória (após testemunhas) para garantir a autodefesa plena!',
-          'Revisão do PAD: cabe a qualquer tempo quando aduzidos fatos novos ou circunstâncias suscetíveis de justificar a inocência ou inadequação da penalidade — vedada a "reformatio in pejus" (jamais pode agravar a pena na revisão!).',
+          'Defesa escrita: 10 dias, ou 20 dias comuns para dois ou mais indiciados (art. 102). Na sindicância, 7 ou 14 dias.',
+          'O interrogatório vem depois das testemunhas (art. 99). A defesa pode arrolar até 5 testemunhas por acusado (art. 93).',
+          'Afastamento preventivo: até 60 dias, prorrogáveis por mais 60. Conta como efetivo exercício e não se desconta da pena (art. 77).',
         ],
       },
     ],
@@ -504,14 +507,15 @@ export const TEORIA_APROFUNDAMENTO_DH_PCMA: Record<string, ConteudoAprofundadoTo
       cenario:
         'Policial civil investigado por vazamento de operação é afastado preventivamente por 60 dias com suspensão de salário e interrogado antes da oitiva das testemunhas de acusação, mesmo requerendo inversão.',
       analisePassoAPasso: [
-        '1º — Afastamento preventivo cautelar no PAD não pode suprimir a remuneração básica do policial (não é pena definitiva!).',
-        '2º — Havendo requerimento defensivo expresso, o interrogatório deve ocorrer ao final da instrução após as testemunhas (Art. 400 CPP aplicado analogicamente ao PAD segundo o STF!).',
+        '1º — O afastamento preventivo conta como efetivo exercício (art. 77, § 3º). Por isso, não autoriza cortar a remuneração: é cautela, não é pena.',
+        '2º — O interrogatório vem depois das testemunhas (art. 99 da Lei nº 8.508/2006). Interrogar antes inverte a ordem da lei.',
       ],
       conclusaoBanca: 'Afastamento preventivo mantém a remuneração e o interrogatório final garante o contraditório.',
     },
     jurisprudenciaVinculada: [
-      'STF / STJ Jurisprudência PAD: Aplicação analógica do Art. 400 do CPP para realização do interrogatório ao final da instrução disciplinar quando requerido pela defesa.',
-      'STJ Súmula 650: Autoridade administrativa não tem discricionariedade para abrandar demissão diante de falta grave tipificada.',
+      'STF, Súmula Vinculante 5: a falta de defesa técnica por advogado no processo administrativo disciplinar não ofende a Constituição.',
+      'STJ, Súmula 591: é permitida a prova emprestada no processo disciplinar, se autorizada pelo juízo competente e respeitados o contraditório e a ampla defesa.',
+      'STJ, Súmula 650 (servidor federal): nas hipóteses do art. 132 da Lei nº 8.112/1990, a autoridade não pode aplicar pena diversa da demissão.',
     ],
     mnemonicos: [
       {
@@ -521,8 +525,8 @@ export const TEORIA_APROFUNDAMENTO_DH_PCMA: Record<string, ConteudoAprofundadoTo
       },
     ],
     dicasProva: [
-      'A revelia no PAD não importa em confissão automática! Caso o indiciado não apresente defesa após citação regular, a autoridade designa defensor dativo (servidor estável de nível igual ou superior) para elaborar a defesa escrita.',
-      'O pedido de exoneração voluntária durante PAD em curso deve ser suspenso/impedido até a conclusão do processo disciplinar e cumprimento eventual da pena.',
+      'Revelia não é confissão. A autoridade designa defensor dativo, bacharel em Direito, de cargo superior ou da mesma classe do indiciado (art. 107).',
+      'Quem responde a sindicância ou processo disciplinar não pode ser exonerado a pedido antes do fim (art. 52).',
     ],
     pegadinhasComparadas: [
       {

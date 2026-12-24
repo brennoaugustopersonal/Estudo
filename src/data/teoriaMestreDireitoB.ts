@@ -186,7 +186,7 @@ export const TEORIA_MESTRE_DIREITO_B: Record<string, ComplementoMestreTopico> = 
       {
         titulo: '4. Classificação, Afetação e Características dos Bens Públicos',
         conteudo:
-          'Classificação (art. 99 CC): uso comum do povo (praças, ruas, mares), uso especial (delegacias, escolas, quartéis) e dominicais (patrimônio disponível — únicos que podem ser alienados mediante desafetação/lei/licitação!). Os quatro atributos de ouro: inalienabilidade (relativa — dominicais alienam!), imprescritibilidade (Súmula 340 STF: não sofrem usucapião!), impenhorabilidade e não onerabilidade (vedados penhor/hipoteca!).',
+          'Classificação (art. 99 CC): uso comum do povo (praças, ruas, mares), uso especial (delegacias, escolas, quartéis) e dominicais (patrimônio disponível: por já estarem desafetados, são os que podem ser alienados, com interesse público, avaliação e licitação; o imóvel da Administração direta depende também de autorização legislativa). Os quatro atributos de ouro: inalienabilidade (relativa — dominicais alienam!), imprescritibilidade (Súmula 340 STF: não sofrem usucapião!), impenhorabilidade e não onerabilidade (vedados penhor/hipoteca!).',
       },
       {
         titulo: '5. Intervenção na Propriedade: Desapropriação, Requisição e Servidão',
@@ -288,7 +288,7 @@ export const TEORIA_MESTRE_DIREITO_B: Record<string, ComplementoMestreTopico> = 
       {
         titulo: '4. Crimes em Espécie Mais Cobrados (21h–5h, Algemas, Interrogatório e SV 14)',
         conteudo:
-          'Memorize os tipos campeões de prova: (a) art. 22, §1º, III: cumprir mandado de busca e apreensão domiciliar APÓS AS 21h ou ANTES DAS 5h (critério horário objetivo!); (b) art. 15: constranger preso a depor ou prosseguir interrogatório quando decidiu exercer o silêncio; (c) art. 16: deixar de identificar-se ou identificar-se falsamente ao preso; (d) art. 32: negar acesso ao advogado aos autos de investigação (SV 14); (e) art. 13: constranger preso a exibir-se à curiosidade pública.',
+          'Memorize os tipos campeões de prova: (a) art. 22, §1º, III: cumprir mandado de busca e apreensão domiciliar APÓS AS 21h ou ANTES DAS 5h (critério horário objetivo!); (b) art. 15: constranger a depor, sob ameaça de prisão, quem deve guardar sigilo, ou prosseguir no interrogatório de quem decidiu ficar em silêncio; (c) art. 16: deixar de identificar-se ou identificar-se falsamente ao preso; (d) art. 32: negar acesso ao advogado aos autos de investigação (SV 14); (e) art. 13: constranger preso a exibir-se à curiosidade pública.',
       },
       {
         titulo: '5. Ação Penal, Efeitos da Condenação e Penas Restritivas de Direitos',
@@ -313,7 +313,7 @@ export const TEORIA_MESTRE_DIREITO_B: Record<string, ComplementoMestreTopico> = 
       {
         titulo: '4. Atualizações do Rol Taxativo (Pacote Anticrime + Leis 2023–2024)',
         conteudo:
-          'O Brasil adota o sistema LEGAL (rol taxativo do art. 1º da Lei 8.072/90 — juiz não pode declarar crime hediondo por analogia!). Entre os acréscimos recentes: homicídio simples em atividade típica de grupo de extermínio; feminicídio (art. 121-A, Lei 14.994/24); roubo circunstanciado pela restrição de liberdade ou arma de fogo; extorsão qualificada por morte ou restrição de liberdade; furto qualificado por explosivo; comércio/tráfico de armas de uso proibido; e crimes contra crianças/adolescentes (Lei 14.811/2024: sequestro/cárcere de menor, tráfico de pessoas de menor, pornografia infantil e indução ao suicídio pela internet!).',
+          'O Brasil adota o sistema LEGAL (rol taxativo do art. 1º da Lei 8.072/90 — juiz não pode declarar crime hediondo por analogia!). Entre os acréscimos recentes: homicídio simples em atividade típica de grupo de extermínio; feminicídio (art. 121-A, Lei 14.994/24); roubo circunstanciado pela restrição de liberdade ou arma de fogo; extorsão qualificada por morte ou restrição de liberdade; furto qualificado por explosivo; comércio ilegal e tráfico internacional de armas de fogo; e crimes contra crianças/adolescentes (Lei 14.811/2024: sequestro/cárcere de menor, tráfico de pessoas de menor, pornografia infantil e indução ao suicídio pela internet!).',
       },
       {
         titulo: '5. Regime Inicial, Liberdade Provisória e Progressão',
@@ -338,7 +338,7 @@ export const TEORIA_MESTRE_DIREITO_B: Record<string, ComplementoMestreTopico> = 
       {
         titulo: '4. Tortura (Lei nº 9.455/97) — Crime Comum, Omissão e Extraterritorialidade',
         conteudo:
-          'No Brasil, a tortura é, como regra, CRIME COMUM (pode ser praticada por qualquer pessoa — exceção: tortura-castigo exige guarda/poder/autoridade!). A tortura por omissão (art. 1º, §2º) tem pena branda (detenção 1 a 4 anos) e NÃO é considerada hedionda nem equiparada pela doutrina/STJ majoritário! Possui extraterritorialidade (art. 2º) quando a vítima for brasileira ou o agente se encontrar em local sob jurisdição brasileira. Efeito automático da condenação: perda do cargo e interdição pelo DOBRO do prazo da pena aplicada (dispensa reincidência — oposto da Lei 13.869/19!).',
+          'No Brasil, a tortura é, como regra, CRIME COMUM (pode ser praticada por qualquer pessoa — exceção: tortura-castigo exige guarda/poder/autoridade!). A tortura por omissão (art. 1º, §2º) tem pena branda (detenção 1 a 4 anos) e NÃO é tratada como equiparada a hediondo pela doutrina majoritária! Possui extraterritorialidade (art. 2º) quando a vítima for brasileira ou o agente se encontrar em local sob jurisdição brasileira. Efeito automático da condenação: perda do cargo e interdição pelo DOBRO do prazo da pena aplicada (dispensa reincidência — oposto da Lei 13.869/19!).',
       },
       {
         titulo: '5. Lei nº 14.532/2023 — Injúria Racial na Lei de Racismo (Lei nº 7.716/89)',
@@ -368,7 +368,7 @@ export const TEORIA_MESTRE_DIREITO_B: Record<string, ComplementoMestreTopico> = 
       {
         titulo: '5. Meios de Obtenção de Prova: Ação Controlada, Infiltração e Colaboração Premiada',
         conteudo:
-          'Ação controlada na ORCRIM exige prévia COMUNICAÇÃO ao juiz (NÃO exige autorização prévia! — diferente da Lei de Drogas, onde exige autorização judicial!). Infiltração policial (inclusive virtual — Lei 13.441/17) exige autorização judicial motivada, prazo de 6 meses (renovável). Colaboração premiada é meio de obtenção de prova (não é meio de prova isolado — proibida condenação baseada apenas na palavra do delator!).',
+          'Ação controlada na ORCRIM exige prévia COMUNICAÇÃO ao juiz (NÃO exige autorização prévia! — diferente da Lei de Drogas, onde exige autorização judicial!). Infiltração policial exige autorização judicial motivada e dura até 6 meses, renováveis. A virtual (art. 10-A, da Lei 13.964/2019) também exige e não pode passar de 720 dias no total. Colaboração premiada é meio de obtenção de prova (não é meio de prova isolado — proibida condenação baseada apenas na palavra do delator!).',
       },
     ],
     pegadinhasExtras: [
@@ -388,7 +388,7 @@ export const TEORIA_MESTRE_DIREITO_B: Record<string, ComplementoMestreTopico> = 
       {
         titulo: '4. Medidas Educativas, Destruição de Drogas e Perda de Bens',
         conteudo:
-          'No art. 28, aplicam-se advertência, prestação de serviços ou medida educativa (prazo máx. 5 meses; 10 meses na reincidência!), prescrevendo em 2 anos! O rito judicial da Lei de Drogas prevê defesa prévia ANTES do recebimento da denúncia (art. 55 — 10 dias). A destruição de drogas apreendidas sem prisão ocorre em 30 dias da apreensão; havendo prisão em flagrante, o juiz determina destruição em 15 dias após laudo definitivo (art. 50).',
+          'No art. 28, aplicam-se advertência, prestação de serviços ou medida educativa (prazo máx. 5 meses; 10 meses na reincidência!), prescrevendo em 2 anos! O rito judicial da Lei de Drogas prevê defesa prévia ANTES do recebimento da denúncia (art. 55 — 10 dias). A destruição de drogas apreendidas sem prisão ocorre em 30 dias da apreensão; havendo prisão em flagrante, o juiz tem 10 dias para conferir o laudo de constatação e mandar destruir a droga, e o delegado executa a destruição em 15 dias (art. 50, §§ 3º e 4º), sempre guardando amostra para o laudo definitivo.',
       },
       {
         titulo: '5. Causas de Aumento (Art. 40) e Financiamento do Tráfico (Art. 36)',
@@ -490,7 +490,7 @@ export const TEORIA_MESTRE_DIREITO_B: Record<string, ComplementoMestreTopico> = 
       {
         titulo: '4. Hierarquia dos Tratados (EC 45/2004 — STF RE 466.343) e DUDH',
         conteudo:
-          'O STF (RE 466.343) fixou o status triplo dos tratados internacionais no Brasil: (a) tratados de direitos humanos aprovados pelo rito especial (art. 5º, §3º — 3/5, 2 turnos, 2 Casas) = EMENDA CONSTITUCIONAL (ex.: Convenção de Nova York / Deficiência, Tratado de Marraquexe, Convenção Interamericana contra o Racismo!); (b) tratados de DH aprovados pelo rito comum = SUPRALEGAIS (acima das leis, abaixo da CF — ex.: Pacto de San José da Costa Rica / CADH, que paralisou a prisão civil do depositário infiel — SV 25 STF!); (c) demais tratados = status de lei ordinária. Atenção: a DUDH (1948) é uma RESOLUÇÃO da Assembleia Geral da ONU (não é tratado ratificado!).',
+          'O STF (RE 466.343) fixou o status triplo dos tratados internacionais no Brasil: (a) tratados de direitos humanos aprovados pelo rito especial (art. 5º, §3º — 3/5, 2 turnos, 2 Casas) = EMENDA CONSTITUCIONAL (ex.: Convenção de Nova York / Deficiência, Tratado de Marraqueche, Convenção Interamericana contra o Racismo!); (b) tratados de DH aprovados pelo rito comum = SUPRALEGAIS (acima das leis, abaixo da CF — ex.: Pacto de San José da Costa Rica / CADH, que paralisou a prisão civil do depositário infiel — SV 25 STF!); (c) demais tratados = status de lei ordinária. Atenção: a DUDH (1948) é uma RESOLUÇÃO da Assembleia Geral da ONU (não é tratado ratificado!).',
       },
       {
         titulo: '5. Sistema Interamericano: Comissão vs. Corte IDH',

@@ -299,8 +299,8 @@ export const TEORIA_EXPANSAO_PROFUNDA_3: Record<string, TopicoTeoriaItem[]> = {
       titulo: 'Regime Disciplinar, Transgressões, Penalidades & PAD na PCMA (Lei Estadual nº 8.508/2006)',
       subtitulo: 'Deveres Funcionais, Sanções (Advertência a Demissão/Cassação), Sindicância e Prescrição Administrativa',
       artigosOuFundamentos: [
-        'Lei Estadual nº 8.508/2006 (Estatuto da Polícia Civil do MA): Estrutura a carreira policial civil sob os princípios da hierarquia, disciplina, legalidade, eficiência e moralidade',
-        'Penalidades Disciplinares: Advertência, Repreensão, Suspensão (até 90 dias, conversível em multa quando conveniente ao serviço), Demissão, Cassação de Aposentadoria/Disponibilidade e Destituição de Cargo em Comissão',
+        'Lei Estadual nº 8.508/2006, arts. 50 a 150: deveres, infrações, penas, sindicância, processo disciplinar, recursos e revisão do policial civil',
+        'Penalidades Disciplinares: Advertência, Repreensão, Suspensão (até 90 dias; a de até 30 dias pode virar multa, se o servidor for primário), Demissão, Cassação de Aposentadoria/Disponibilidade e Destituição de Cargo em Comissão',
         'Garantias no PAD: Contraditório e ampla defesa obrigatórios (Súmula Vinculante 5 STF: falta de defesa técnica por advogado no PAD não ofende a CF)',
         'Independência das Instâncias: Responsabilidades civil, penal e administrativa são independentes e cumuláveis; absolvição penal só repercute na esfera administrativa quando negar a EXISTÊNCIA DO FATO ou a AUTORIA (Art. 126 Lei 8.112 / simetria estatutária)',
       ],

@@ -1068,7 +1068,7 @@ const DIPLOMAS_LEI_SECA_RAW: DiplomaLegal[] = [
           {
             trecho: 'circulação, estacionamento e parada',
             tipo: 'PEGADINHA',
-            nota: 'Regra de ouro do Art. 24 do CTB (atualizada pela Lei 14.599/23): o Município fiscaliza circulação, estacionamento, parada e excesso de peso/dimensões em suas vias; já registro e licenciamento de veículos competem ao DETRAN (Estado)!',
+            nota: 'Regra do Art. 24 do CTB (Lei 14.599/23): o Município fiscaliza em suas vias as infrações do CTB, salvo as reservadas ao Estado (art. 22, § 2º); registro e licenciamento de veículos automotores competem ao DETRAN!',
           },
         ],
         lacunas: ['Sistema Nacional de Trânsito', 'circulação, estacionamento e parada', 'poder de polícia administrativa'],

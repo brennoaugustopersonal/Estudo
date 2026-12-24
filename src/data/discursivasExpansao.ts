@@ -303,7 +303,7 @@ export const CASOS_DISCURSIVOS_EXPANSAO: ProvaDiscursivaCaso[] = [
     perguntaComando:
       'Avalie a legalidade da conduta à luz dos princípios mínimos do art. 3º da Lei nº 13.022/2014 e da Lei nº 13.060/2014 (instrumentos de menor potencial ofensivo).',
     padraoRespostaOficial:
-      'A conduta foi ilícita e desproporcional. O art. 3º da Lei nº 13.022/2014 estabelece como princípios mínimos das guardas municipais a preservação da vida, a redução do sofrimento e o uso progressivo da força. Em complemento, a Lei nº 13.060/2014 determina prioridade aos instrumentos de menor potencial ofensivo e veda expressamente (art. 2º, parágrafo único) o uso de arma de fogo contra pessoa em fuga desarmada ou que não represente risco imediato de morte ou lesão grave aos agentes ou terceiros.',
+      'A conduta foi ilícita e desproporcional. O art. 3º da Lei nº 13.022/2014 estabelece como princípios mínimos das guardas municipais a preservação da vida, a redução do sofrimento e o uso progressivo da força. Em complemento, a Lei nº 13.060/2014 determina prioridade aos instrumentos de menor potencial ofensivo e veda expressamente (art. 2º, parágrafo único) o uso de arma de fogo contra pessoa em fuga desarmada ou que não represente risco imediato de morte ou de lesão aos agentes ou a terceiros.',
     criteriosAvaliacao: [
       { criterio: 'Princípios do Art. 3º da Lei 13.022/14', pesoMaximo: 8, descricao: 'Citar preservação da vida, patrulhamento preventivo e uso progressivo.' },
       { criterio: 'Vedações da Lei nº 13.060/14', pesoMaximo: 8, descricao: 'Condenar disparo contra fugitivo desarmado sem risco iminente.' },

@@ -236,7 +236,7 @@ export const TEORIA_MESTRE_BASICAS: Record<string, ComplementoMestreTopico> = {
           'Na transposição da voz ativa para a voz passiva analítica, o tempo e o modo verbais DEVEM ser preservados rigorosamente: o verbo "ser" assume exatamente o mesmo tempo/modo do verbo principal da ativa, seguido do particípio do verbo original! Exemplo: "A polícia investigava o crime" (pret. imperfeito) → "O crime era investigado pela polícia" (era = pret. imperfeito!). "Os peritos terão analisado os dados" (fut. do presente composto) → "Os dados terão sido analisados pelos peritos". Atenção aos verbos abundantes: com "ter/haver" usa-se o particípio REGULAR ("havia aceitado, imprimido, pagado, acendido"); com "ser/estar" usa-se o particípio IRREGULAR ("foi aceito, impresso, pago, aceso").',
         pontosChave: [
           'Ter / Haver + particípio REGULAR ("tinha salvado/pagado"). Ser / Estar + IRREGULAR ("foi salvo/pago").',
-          'Exceção: "chego", "pego", "trago" são inadequados no particípio padrão? "Pego" é aceito em gramáticas atuais; "chego" é proibido (use "chegado"!).',
+          '"Chego" e "trago" não são particípios na norma-padrão: use "tinha chegado" e "tinha trazido". "Pego" é aceito nas gramáticas atuais.',
           'Verbos VTI/VI/VL não admitem transposição para voz passiva (salvo exceção histórica de obedecer/desobedecer/perdoar/pagar).',
         ],
       },
@@ -303,7 +303,7 @@ export const TEORIA_MESTRE_BASICAS: Record<string, ComplementoMestreTopico> = {
       {
         titulo: '5. Erros Clássicos de Pontuação com Oração Causal e "Pois"',
         conteudo:
-          'Analise a diferença de pontuação: (a) "Pois" ANTES do verbo = conjunção explicativa → antecedida por vírgula ("Não corra, pois a pista está molhada"). (b) "Pois" APÓS o verbo (ou intercalado) = conjunção conclusiva → obrigatoriamente ENTRE vírgulas ("A pista está molhada; dirija, pois, com cautela"). Em orações adjetivas, retirar uma única vírgula de uma dupla é sempre erro grave ("Os servidores, que compareceram trabalharam" = ERRO FATAL!). E nunca se coloca vírgula antes de "etc." (segundo o Acordo/tradição moderna de manuais como o da Presidência, hoje evita-se vírgula antes de "etc.", pois deriva de "et cetera" — "e outras coisas" —, embora alguns gramáticos tradicionais ainda tolerem).',
+          'Analise a diferença de pontuação: (a) "Pois" ANTES do verbo = conjunção explicativa → antecedida por vírgula ("Não corra, pois a pista está molhada"). (b) "Pois" APÓS o verbo (ou intercalado) = conjunção conclusiva → obrigatoriamente ENTRE vírgulas ("A pista está molhada; dirija, pois, com cautela"). Em orações adjetivas, retirar uma única vírgula de uma dupla é sempre erro grave ("Os servidores, que compareceram trabalharam" = ERRO FATAL!). A vírgula antes de "etc." divide os gramáticos: como a abreviatura vem de "et cetera" ("e outras coisas"), muitos a dispensam, mas o uso com vírgula também é aceito.',
         pontosChave: [
           'Nunca deixe apenas uma vírgula em aposto/oração intercalada — ou duas (abre e fecha) ou nenhuma!',
           'Dois-pontos seguidos de minúscula (explicação/enumeração) vs. maiúscula (citação direta).',
@@ -471,7 +471,7 @@ export const TEORIA_MESTRE_BASICAS: Record<string, ComplementoMestreTopico> = {
         conteudo:
           'Nunca some percentuais sucessivos! Use fatores multiplicativos: aumentar x% = multiplicar por (1 + x/100); descontar x% = multiplicar por (1 − x/100). Exemplo clássico: aumentar 20% e depois descontar 20% → 1,20 × 0,80 = 0,96 → redução líquida de 4% (NÃO volta ao valor inicial!). Para descobrir o valor ORIGINAL antes de um aumento de 25%, divida por 1,25 (ou multiplique por 0,80 — NÃO tire 25% do valor final!). Na Regra de Três Composta, isole a coluna da incógnita e teste cada grandeza individualmente contra a incógnita: se diretamente proporcional (DP), mantém a fração; se inversamente proporcional (IP), inverte a fração (ex.: mais trabalhadores → menos dias = IP!).',
         pontosChave: [
-          'Aumento de +p% seguido de desconto de −p% SEMPRE gera perda líquida de (p/10)%² (ex.: +10% e −10% = −1%!).',
+          'Aumento de +p% seguido de desconto de −p% SEMPRE gera perda líquida de (p/10)² % (ex.: +10% e −10% = −1%!).',
           'Reverter aumento de +20%: dividir por 1,20 (equivale a desconto de 16,67%, não 20%!).',
           'Proporcionalidade: nº de máquinas/operários e tempo são sempre inversamente proporcionais.',
         ],
@@ -608,7 +608,7 @@ export const TEORIA_MESTRE_BASICAS: Record<string, ComplementoMestreTopico> = {
   'seguranca-informacao-malware': {
     secoesExtras: [
       {
-        titulo: '4. Os Quatro Pilares + Três Princípios e Taxonomia de Malwares (CERT.br)',
+        titulo: '4. Os Quatro Pilares e a Taxonomia de Malwares (CERT.br)',
         conteudo:
           'Pilares da Segurança da Informação (mnemônico C-I-D-A): Confidencialidade (acesso só por autorizados — criptografia), Integridade (dados não alterados indevidamente — hash/assinatura digital), Disponibilidade (acesso sempre que necessário — redundância/backup/anti-DDoS) e Autenticidade (certeza da identidade). Complementos: Não-repúdio/Irretratabilidade (assinatura digital impede negar autoria) e Legalidade. Na taxonomia CERT.br: Vírus (precisa de hospedeiro e execução pelo usuário); Worm (autopropagável pela rede, NÃO precisa de hospedeiro!); Trojan/Cavalo de Troia (disfarçado de programa útil, não se replica sozinho); Ransomware (sequestra/criptografa dados exigindo resgate); Spyware (keylogger, screenlogger, adware); Rootkit (esconde processos/invasão no sistema); Backdoor (porta secreta de retorno); Bot/Botnet (zumbis usados em ataques DDoS!).',
         pontosChave: [
@@ -620,7 +620,7 @@ export const TEORIA_MESTRE_BASICAS: Record<string, ComplementoMestreTopico> = {
       {
         titulo: '5. Engenharia Social (Phishing, Vishing, Smishing, Pharming) e Assinatura Digital',
         conteudo:
-          'Distinga ataques de captura de credenciais: Phishing (isca via e-mail/mensagem falsa); Spear Phishing (direcionado a alvo específico/VIP = Whaling!); Smishing (via SMS); Vishing (via voz/ligação telefônica); Pharming (envenenamento de DNS — mesmo digitando a URL correta, redireciona para site falso!). Na criptografia assimétrica (par de chaves pública e privada): para SIGILO (confidencialidade), cifra-se com a chave PÚBLICA do destinatário (só ele abre com sua privada!). Para ASSINATURA DIGITAL (autenticidade, integridade e não-repúdio — NÃO gera sigilo por si só!), calcula-se o hash e cifra-se com a chave PRIVADA do remetente (qualquer um valida com a pública do remetente!).',
+          'Distinga ataques de captura de credenciais: Phishing (isca via e-mail/mensagem falsa); Spear Phishing (direcionado a alvo específico; se o alvo é um alto dirigente, chama-se Whaling); Smishing (via SMS); Vishing (via voz/ligação telefônica); Pharming (envenenamento de DNS — mesmo digitando a URL correta, redireciona para site falso!). Na criptografia assimétrica (par de chaves pública e privada): para SIGILO (confidencialidade), cifra-se com a chave PÚBLICA do destinatário (só ele abre com sua privada!). Para ASSINATURA DIGITAL (autenticidade, integridade e não-repúdio — NÃO gera sigilo por si só!), calcula-se o hash e cifra-se com a chave PRIVADA do remetente (qualquer um valida com a pública do remetente!).',
         pontosChave: [
           'Sigilo = chave PÚBLICA do destinatário. Assinatura digital = chave PRIVADA do remetente (+ hash!).',
           'Assinatura digital garante Autenticidade, Integridade e Não-repúdio — NÃO garante Confidencialidade!',
@@ -750,7 +750,7 @@ export const TEORIA_MESTRE_BASICAS: Record<string, ComplementoMestreTopico> = {
       {
         titulo: '4. LGPD (Lei 13.709/2018): Agentes, Bases Legais e Dados Sensíveis',
         conteudo:
-          'A LGPD protege dados pessoais (identificados ou identificáveis) e impõe rigor maior aos Dados Pessoais Sensíveis (art. 5º, II: origem racial/étnica, convicção religiosa, opinião política, filiação sindical, dado referente à saúde ou vida sexual, dado genético ou biométrico vinculado a pessoa natural). Os agentes de tratamento são: Controlador (toma as decisões sobre o tratamento!), Operador (realiza o tratamento em nome do controlador!) e Encarregado/DPO (canal de comunicação entre controlador, titulares e ANPD). A ANPD (Autoridade Nacional de Proteção de Dados — hoje autarquia de natureza especial pela Lei 14.460/2022) fiscaliza e aplica sanções (multa simples de até 2% do faturamento no Brasil, limitada a R$ 50 milhões por infração!). ATENÇÃO: a LGPD NÃO se aplica ao tratamento feito exclusivamente para fins de segurança pública, defesa nacional, segurança do Estado ou investigação e repressão de infrações penais (art. 4º, III) — que aguardam lei específica!',
+          'A LGPD protege dados pessoais (identificados ou identificáveis) e impõe rigor maior aos Dados Pessoais Sensíveis (art. 5º, II: origem racial/étnica, convicção religiosa, opinião política, filiação sindical, dado referente à saúde ou vida sexual, dado genético ou biométrico vinculado a pessoa natural). Os agentes de tratamento são: Controlador (toma as decisões sobre o tratamento!), Operador (realiza o tratamento em nome do controlador!) e Encarregado/DPO (canal de comunicação entre controlador, titulares e ANPD). A ANPD (desde a Lei 15.352/2026, Agência Nacional de Proteção de Dados, autarquia de natureza especial vinculada ao Ministério da Justiça e Segurança Pública) fiscaliza e aplica sanções (multa simples de até 2% do faturamento no Brasil, limitada a R$ 50 milhões por infração!). ATENÇÃO: a LGPD NÃO se aplica ao tratamento feito exclusivamente para fins de segurança pública, defesa nacional, segurança do Estado ou investigação e repressão de infrações penais (art. 4º, III) — que aguardam lei específica!',
         pontosChave: [
           'Art. 4º, III da LGPD: exceção para segurança pública e investigação criminal (regida por legislação específica).',
           'Dados anonimizados (irreversíveis) NÃO são considerados dados pessoais pela LGPD (art. 12).',

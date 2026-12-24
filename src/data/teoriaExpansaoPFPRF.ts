@@ -92,7 +92,7 @@ export const TEORIA_EXPANSAO_PF_PRF: Record<string, TopicoTeoriaItem[]> = {
           'O estelionato contra a CEF é apurado pela PF e julgado na Justiça Federal; a contravenção penal permanece na Justiça Estadual.',
       },
       jurisprudenciaVinculada: [
-        'STJ Súmula 42: Compete à Justiça Comum Estadual processar e julgar as causas cíveis (e criminais correlatas sem lesão direta à União) em que é parte sociedade de economia mista.',
+        'STJ Súmula 42: Compete à Justiça Comum Estadual processar e julgar as causas cíveis em que é parte sociedade de economia mista e os crimes praticados em seu detrimento.',
         'STJ Súmula 38: Compete à Justiça Estadual Comum, na vigência da CF/88, o processo por contravenção penal, ainda que praticada em detrimento de bens, serviços ou interesse da União.',
         'STJ Súmula 147: Compete à Justiça Federal processar e julgar os crimes praticados contra funcionário público federal, quando relacionados com o exercício da função.',
       ],
@@ -272,7 +272,7 @@ export const TEORIA_EXPANSAO_PF_PRF: Record<string, TopicoTeoriaItem[]> = {
           ['0 (BR-010, BR-040, BR-060)', 'Radiais', 'Partem de Brasília (Anel Rodoviário) rumo aos extremos — ex.: BR-010 (Belém-Brasília via Imperatriz/MA)'],
           ['1 (BR-101, BR-116, BR-163)', 'Longitudinais', 'Sentido Norte-Sul — ex.: BR-116 (maior extensão pavimentada) e BR-163 (escoamento Centro-Oeste -> Pará)'],
           ['2 (BR-222, BR-230, BR-277)', 'Transversais', 'Sentido Leste-Oeste — ex.: BR-230 (Transamazônica) e BR-277 (Paraná/Tríplice Fronteira)'],
-          ['3 (BR-319, BR-364, BR-381)', 'Diagonais', 'Ímpares = NO-SE; Pares = NE-SO — ex.: BR-319 (Manaus-Porto Velho) e BR-364 (SP-AC)'],
+          ['3 (BR-319, BR-364, BR-381)', 'Diagonais', 'Pares = NO-SE; Ímpares = NE-SO — ex.: BR-364 (SP-AC), par, e BR-319 (Manaus-Porto Velho), ímpar'],
           ['4 (BR-407, BR-470)', 'Ligação', 'Unem pontos importantes / ramais ou conectam fronteiras/portos a eixos principais'],
         ],
       },
@@ -302,7 +302,7 @@ export const TEORIA_EXPANSAO_PF_PRF: Record<string, TopicoTeoriaItem[]> = {
         {
           titulo: '1. Malha Rodoviária Federal (DNIT), Fronteiras Terrestres e Papel da PRF',
           conteudo:
-            'Com 16.886 km de fronteiras terrestres limítrofes a 10 países sul-americanos (Arco Norte, Arco Central e Arco Sul), as rodovias federais brasileiras são artérias críticas tanto da logística econômica quanto da repressão ao crime organizado transnacional (contrabando, descaminho, tráfico de drogas e armas). Na classificação oficial do DNIT, o primeiro dígito da sigla BR define sua geometria: 0 = Radiais (partem de Brasília, ex.: BR-010 Belém-Brasília via Imperatriz/MA); 1 = Longitudinais (Norte-Sul, ex.: BR-101 litorânea, BR-116 e BR-163); 2 = Transversais (Leste-Oeste, ex.: BR-222 e BR-230 Transamazônica); 3 = Diagonais (ímpares NO-SE, pares NE-SO); e 4 = Ligação.',
+            'Com 16.886 km de fronteiras terrestres limítrofes a 10 países sul-americanos (Arco Norte, Arco Central e Arco Sul), as rodovias federais brasileiras são artérias críticas tanto da logística econômica quanto da repressão ao crime organizado transnacional (contrabando, descaminho, tráfico de drogas e armas). Na classificação oficial do DNIT, o primeiro dígito da sigla BR define sua geometria: 0 = Radiais (partem de Brasília, ex.: BR-010 Belém-Brasília via Imperatriz/MA); 1 = Longitudinais (Norte-Sul, ex.: BR-101 litorânea, BR-116 e BR-163); 2 = Transversais (Leste-Oeste, ex.: BR-222 e BR-230 Transamazônica); 3 = Diagonais (pares NO-SE, ímpares NE-SO); e 4 = Ligação.',
           pontosChave: [
             'BR-010 (Radial) e BR-222 (Transversal) constituem os principais corredores federais monitorados na Região Tocantina/MA.',
             'A PRF exerce o policiamento ostensivo das rodovias, ferrovias e hidrovias federais (art. 144, § 2º, da CF), não exercendo função de polícia judiciária.',

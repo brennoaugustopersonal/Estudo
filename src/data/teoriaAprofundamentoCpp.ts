@@ -29,7 +29,7 @@ export const TEORIA_APROFUNDAMENTO_CPP: Record<string, ConteudoAprofundadoTopico
     exemploAplicado: {
       titulo: 'Casos Policiais — ANPP com Pena Mínima + Violência Doméstica & Súmula 524 STF',
       cenario:
-        'Motorista sem violência ameaça colega em situação sem gravidade? Não: motorista pratica furto simples (pena mínima 1 ano), confessa formalmente na delegacia e quer ANPP; no entanto, já assinou transação penal há 3 anos.',
+        'Motorista pratica furto simples (pena mínima 1 ano), confessa formalmente na delegacia e quer ANPP; no entanto, já assinou transação penal há 3 anos.',
       analisePassoAPasso: [
         '1º — Embora a pena mínima seja inferior a 4 anos e sem violência, quem recebeu transação penal ou suspensão condicional do processo nos 5 ANOS anteriores ao delito é PROIBIDO de celebrar ANPP (Art. 28-A, § 2º, III CPP).',
         '2º — Caso distinto: delegado NÃO pode celebrar ANPP — a titularidade exclusiva do ANPP é do Ministério Público.',
@@ -97,7 +97,7 @@ export const TEORIA_APROFUNDAMENTO_CPP: Record<string, ConteudoAprofundadoTopico
         conteudo:
           'No julgamento conjunto das ADIs 6.298, 6.299, 6.300 e 6.305 (2023/2024), o STF validou a constitucionalidade do Juiz das Garantias (Arts. 3º-A a 3º-F CPP) e conferiu interpretação conforme ao novo Art. 28 do CPP sobre o arquivamento do inquérito policial: o órgão do Ministério Público ordena o arquivamento e deve SUBMETÊ-LO à instância de revisão ministerial competente E COMUNICAR a vítima, o investigado e a autoridade policial (o juiz continua exercendo apenas controle eventual em caso de ilegalidade patente, mas não ordena nem homologa o mérito do arquivamento no modelo acusatório puro).',
         pontosChave: [
-          'O Juiz das Garantias atua na fase de INQUÉRITO até o OFFERECIMENTO da denúncia/queixa (pelo STF, sua competência cessa com o OFERECIMENTO — e não com o recebimento! — da denúncia, remetendo os autos ao juiz da instrução).',
+          'O Juiz das Garantias atua na fase de INQUÉRITO até o OFERECIMENTO da denúncia/queixa (pelo STF, sua competência cessa com o OFERECIMENTO — e não com o recebimento! — da denúncia, remetendo os autos ao juiz da instrução).',
           'Vítima inconformada com o arquivamento tem 30 dias do recebimento da comunicação para submeter a matéria à revisão pela instância superior do MP.',
         ],
       },
@@ -179,7 +179,7 @@ export const TEORIA_APROFUNDAMENTO_CPP: Record<string, ConteudoAprofundadoTopico
         pontosChave: [
           'ATENÇÃO (Art. 70 CPP vs Art. 6º CP): Para crimes à distância (Brasil x Exterior), o CP usa a UBIQUIDADE; para competência territorial INTERNA entre comarcas brasileiras (Art. 70 CPP), a regra é a TEORIA DO RESULTADO (local da consumação)! Exceção do JECrim (Art. 63 Lei 9.099/95): lugar da prática do ato (Teoria da ATIVIDADE).',
           'Estelionato (Lei 14.155/21 — novo Art. 70 § 4º CPP!): Nos crimes de estelionato mediante depósito, cheque sem fundos ou transferência bancária/PIX, a competência será definida pelo LOCAL DO DOMICÍLIO DA VÍTIMA!',
-          'Crimes dolosos contra a vida: Tribunal do Júri (Art. 5º XXXVIII CF). Latrocínio (crime contra patrimônio) e crime militar contra civil em serviço? Atenção: crime doloso contra a vida praticado por PM contra civil NÃO vai à Justiça Militar — vai para o Tribunal do JÚRI na Justiça Comum!',
+          'Crimes dolosos contra a vida: Tribunal do Júri (Art. 5º XXXVIII CF). Latrocínio é crime contra o patrimônio e vai ao juiz singular (Súmula 603 STF). Crime doloso contra a vida praticado por PM contra civil NÃO vai à Justiça Militar: vai para o Tribunal do JÚRI, na Justiça Comum!',
         ],
       },
       {
@@ -288,7 +288,7 @@ export const TEORIA_APROFUNDAMENTO_CPP: Record<string, ConteudoAprofundadoTopico
     jurisprudenciaVinculada: [
       'STF Tema 280 (RE 603.616): Entrada forçada em domicílio sem mandado judicial só é lícita diante de fundadas razões objetivas prévias de flagrante delito.',
       'STJ HC 598.886 / Art. 226 CPP: Inobservância das formalidades do Art. 226 torna inválido o reconhecimento de pessoas, inclusive fotográfico.',
-      'STJ Súmula Vinculante 14 STF: É direito do defensor, no interesse do representado, ter acesso amplo aos elementos de prova já documentados em procedimento investigatório (não inclui diligências em andamento não documentadas!).',
+      'STF Súmula Vinculante 14: É direito do defensor, no interesse do representado, ter acesso amplo aos elementos de prova já documentados em procedimento investigatório (não inclui diligências em andamento não documentadas!).',
     ],
     mnemonicos: [
       {
@@ -348,16 +348,16 @@ export const TEORIA_APROFUNDAMENTO_CPP: Record<string, ConteudoAprofundadoTopico
           'O processo penal brasileiro é regido pelo princípio fundamental "Pas de nullité sans grief" (Art. 563 CPP): NENHUM ato será declarado nulo se da nulidade não resultar PREJUÍZO para a acusação ou para a defesa! Nulidade ABSOLUTA viola interesse público/garantia constitucional fundamental (pode ser reconhecida de ofício a qualquer tempo, mesmo após trânsito em julgado via revisão criminal/HC em favor do réu). Nulidade RELATIVA viola norma infraconstitucional de interesse preponderante das partes (exige arguição no momento oportuno sob pena de PRECLUSÃO e prova do prejuízo).',
         pontosChave: [
           'Súmula 160 STF: É NULA a decisão do Tribunal que acolhe, contra o réu, nulidade não arguida no recurso da acusação, ressalvados os casos de recurso de ofício.',
-          'Súmula 712 STF e Súmula 523 STF: A falta de defesa gera nulidade ABSOLUTA; a sua deficiência só o anulará se houver prova de prejuízo para o réu!',
+          'Súmula 523 STF: A falta de defesa gera nulidade ABSOLUTA; a sua deficiência só o anulará se houver prova de prejuízo para o réu!',
           'Nenhuma das partes poderá arguir nulidade a que haja dado causa, ou para que tenha concorrido (Art. 565 CPP — vedação ao comportamento contraditório / nemo auditur propriam turpitudinem allegans).',
         ],
       },
       {
         titulo: '2. Principais Recursos em Espécie & Habeas Corpus (Arts. 574 a 667 CPP)',
         conteudo:
-          'Prazos recursais essenciais: APELAÇÃO (Art. 593) = 5 dias para interpor (+ 8 dias para razões); no JECrim = 10 dias já com razões; RECURSO EM SENTIDO ESTRITO — RESE (Art. 581) = 5 dias para interpor (+ 2 dias para razões; cabe contra decisão que rejeita denúncia/queixa, pronuncia réu no Júri, concede/nega fiança ou liberdade provisória!); EMBARGOS DE DECLARAÇÃO = 2 dias no CPP comum e 5 dias no JECrim; EMBARGOS INFRINGENTES E DE NULIDADE = 10 dias, PRIVATIVOS DA DEFESA quando decisão de 2º grau não for unânime desfavorável ao réu!',
+          'Prazos recursais essenciais: APELAÇÃO (Art. 593) = 5 dias para interpor (+ 8 dias para razões); no JECrim = 10 dias já com razões; RECURSO EM SENTIDO ESTRITO — RESE (Art. 581) = 5 dias para interpor (+ 2 dias para razões; cabe contra decisão que rejeita denúncia/queixa, pronuncia réu no Júri, concede ou nega fiança, concede liberdade provisória!); EMBARGOS DE DECLARAÇÃO = 2 dias no CPP comum e 5 dias no JECrim; EMBARGOS INFRINGENTES E DE NULIDADE = 10 dias, PRIVATIVOS DA DEFESA quando decisão de 2º grau não for unânime desfavorável ao réu!',
         pontosChave: [
-          'Habeas Corpus (Art. 647 CPP / Art. 5º LXVIII CF): protege exclusivamente a LIBERDADE DE LOCOMOÇÃO (não cabe para pena de multa isolada, suspensão da CNH ou perda de cargo público — Súmula 693 e 695 STF!). Admite impetração sem advogado e por qualquer pessoa.',
+          'Habeas Corpus (Art. 647 CPP / Art. 5º LXVIII CF): protege exclusivamente a LIBERDADE DE LOCOMOÇÃO (não cabe para pena de multa isolada, suspensão da CNH ou perda de cargo público — Súmulas 693 e 694 do STF!). Admite impetração sem advogado e por qualquer pessoa.',
           'Princípio da Fungibilidade Recursal (Art. 579 CPP): salvo má-fé, a parte não será prejudicada pela interposição de um recurso por outro — desde que observado o prazo do recurso correto (jurisprudência majoritária exige ausência de erro grosseiro/tempestividade!).',
           'Vedação à "Reformatio in Pejus" (Art. 617 CPP): em recurso EXCLUSIVO da defesa, o tribunal NÃO pode agravar a situação do réu (nem mesmo para reconhecer nulidade absoluta desfavorável não recorrida pelo MP — Súmula 160 STF!).',
         ],

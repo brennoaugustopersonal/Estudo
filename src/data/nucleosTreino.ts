@@ -650,11 +650,11 @@ A jornada do guarda municipal de Imperatriz é de 44 horas semanais. | A jornada
     tema: 'a organização da Polícia Civil do Maranhão', disciplinaId: 'estatuto-pcma', concursos: ['pcma-investigador'],
     fonte: ['Lei Estadual nº 8.508/2006; Lei nº 14.735/2023; art. 144, § 4º, da CF', 'https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2023/lei/l14735.htm'],
     fatos: `
-A Polícia Civil é dirigida por delegado de carreira. | A Polícia Civil é dirigida por membro do Ministério Público. | Art. 144, § 4º, da CF. Na lei federal, o Delegado-Geral é escolhido entre os delegados da classe mais elevada (Lei nº 14.735/2023, art. 8º).
+A Polícia Civil é dirigida por delegado de carreira. | A Polícia Civil é dirigida por membro do Ministério Público. | Art. 144, § 4º, da CF. Na lei estadual, o Delegado-Geral é delegado da ativa com 10 anos de atividade policial (Lei nº 8.508/2006, art. 7º). A lei nacional fala em classe mais elevada (Lei nº 14.735/2023, art. 8º).
 A Polícia Civil não apura crime militar. | A Polícia Civil apura também o crime militar praticado no estado. | Art. 144, § 4º, da CF. Os crimes militares são apurados pela polícia judiciária militar.
 A Polícia Civil do Maranhão subordina-se ao Governador do Estado. | A Polícia Civil do Maranhão subordina-se ao Tribunal de Justiça. | Art. 144, § 6º, da CF, que inclui as polícias militares, os bombeiros militares e as polícias penais estaduais.
 O Delegado-Geral é nomeado pelo Governador. | O Delegado-Geral é nomeado pelo Ministro da Justiça. | Art. 8º da Lei nº 14.735/2023.
-A hierarquia e a disciplina são princípios da Polícia Civil. | A hierarquia e a disciplina são princípios só das corporações militares. | Art. 4º, III, da Lei nº 14.735/2023 e Lei Estadual nº 8.508/2006.
+A hierarquia e a disciplina são princípios da Polícia Civil. | A hierarquia e a disciplina são princípios só das corporações militares. | Art. 3º, III e IV, da Lei Estadual nº 8.508/2006.
 A lei orgânica da Polícia Civil estadual é de iniciativa do Governador. | A lei orgânica da Polícia Civil estadual é de iniciativa do Delegado-Geral. | Art. 3º da Lei nº 14.735/2023, observadas as normas gerais da lei federal.`,
   },
   {
@@ -664,10 +664,10 @@ A lei orgânica da Polícia Civil estadual é de iniciativa do Governador. | A l
     fatos: `
 A falta de advogado no processo disciplinar não o torna nulo. | A falta de advogado no processo disciplinar o torna nulo. | Súmula Vinculante 5: a defesa pode ser feita pelo próprio servidor.
 A absolvição penal por falta de provas não impede a punição disciplinar. | A absolvição penal por falta de provas impede a punição disciplinar. | Só vinculam a esfera administrativa a negativa do fato e a negativa de autoria.
-A suspensão do policial civil vai até 90 dias. | A suspensão do policial civil vai até 180 dias. | Pode ser convertida em multa quando a permanência em serviço for conveniente.
+A suspensão do policial civil vai até 90 dias. | A suspensão do policial civil vai até 180 dias. | Art. 63 da Lei Estadual nº 8.508/2006. Só a suspensão de até 30 dias pode virar multa, e o servidor precisa ser primário.
 O Estatuto dos Servidores do Maranhão aplica-se à Polícia Civil de forma subsidiária. | O Estatuto dos Servidores do Maranhão não se aplica à Polícia Civil em nenhum caso. | A Lei nº 6.107/1994 completa a Lei nº 8.508/2006 naquilo que esta não regula.
 O servidor pode ser punido pela falta residual, não abrangida pela absolvição criminal. | O servidor absolvido no crime não pode ser punido por falta residual. | Súmula 18 do STF: falta residual é a que sobra depois de afastado o crime.
-O servidor aposentado pode ter a aposentadoria cassada por falta cometida na ativa. | O servidor aposentado não pode mais ser punido por falta cometida na ativa. | A cassação de aposentadoria é a pena de quem, na atividade, praticou falta punível com demissão.`,
+O servidor aposentado pode ter a aposentadoria cassada por falta cometida na ativa. | O servidor aposentado não pode mais ser punido por falta cometida na ativa. | Art. 64 da Lei Estadual nº 8.508/2006: a cassação atinge quem, na atividade, praticou falta punível com demissão.`,
   },
   {
     topicoId: 'estatuto-pmma-6513', topicoNome: 'Estatuto da Polícia Militar do Maranhão (Lei Estadual 6.513/1995)',

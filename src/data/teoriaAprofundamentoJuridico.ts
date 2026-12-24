@@ -37,7 +37,7 @@ export const TEORIA_APROFUNDAMENTO_JURIDICO: Record<string, ConteudoAprofundadoT
       {
         titulo: '2. Crimes Permanentes, Fundadas Razões (Tema 280 STF) e Denúncia Anônima',
         conteudo:
-          'Em crimes permanentes (como tráfico ilícito de drogas na modalidade "ter em depósito" ou posse ilegal de arma de fogo), o estado de flagrância se prolonga no tempo. Contudo, o STF no Tema 280 (RE 603.616) fixou tese vinculante decisiva: a entrada forçada em domicílio sem mandado judicial só é lícita quando amparada em FUNDADAS RAZÕES prévias, devidamente justificadas a posteriori, que indiquem que dentro da casa ocorre situação de flagrante delito. Denúncia anônima isolada ou mero tirocínio policial subjetivo ("atitude suspeita", fuga ao ver a viatura) NÃO autorizam o ingresso forçado sem mandado — sob pena de nulidade de todas as provas colhidas (ilícitas por derivação).',
+          'Em crimes permanentes (como tráfico ilícito de drogas na modalidade "ter em depósito" ou posse ilegal de arma de fogo), o estado de flagrância se prolonga no tempo. Contudo, o STF no Tema 280 (RE 603.616) fixou tese vinculante decisiva: a entrada forçada em domicílio sem mandado judicial só é lícita quando amparada em FUNDADAS RAZÕES prévias, devidamente justificadas a posteriori, que indiquem que dentro da casa ocorre situação de flagrante delito. Denúncia anônima isolada ou mero tirocínio policial subjetivo ("atitude suspeita", nervosismo) NÃO autorizam o ingresso forçado sem mandado — sob pena de nulidade de todas as provas colhidas (ilícitas por derivação). A fuga para dentro de casa ao ver a viatura divide os tribunais: na PC-MA de 2026 a banca disse que ela, sem outra suspeita, não basta, mas há decisões do STF que aceitaram a entrada conforme o caso.',
         pontosChave: [
           'Denúncia anônima + campana/diligências prévias que confirmem movimentação atípica = legítima a entrada.',
           'Consentimento obtido após arrombamento ou sob coação armada = inválido (ônus da prova é do Estado, segundo o STJ).',
@@ -218,7 +218,7 @@ export const TEORIA_APROFUNDAMENTO_JURIDICO: Record<string, ConteudoAprofundadoT
         conteudo:
           'A extinção do ato administrativo varia conforme a causa: (1) ANULAÇÃO (Invalidação): recai sobre ato ILEGAL, pode ser feita pela própria Administração (autotutela) ou pelo Poder Judiciário (provocado), e produz efeitos retroativos EX TUNC; (2) REVOGAÇÃO: recai sobre ato VÁLIDO e DISCRICIONÁRIO que se tornou inconveniente ou inoportuno (mérito administrativo), é exclusiva da própria Administração Pública (Judiciário JAMAIS revoga ato administrativo alheio, apenas seus próprios atos administrativos internos), e produz efeitos prospectivos EX NUNC, respeitando direitos adquiridos; (3) CASSAÇÃO: extinção porque o beneficiário descumpriu condições para manutenção do ato (ex.: cassação de porte/alvará por desvio); (4) CADUCIDADE: superveniência de nova lei incompatível; (5) CONVALIDAÇÃO: saneamento de vícios sanáveis de Competência (desde que não exclusiva) ou Forma (desde que não essencial à validade) — mnemônico FO-CO!',
         pontosChave: [
-          'Atos que NÃO podem ser revogados: atos vinculados, atos consumados/exauridos, atos que geraram direito adquirido, meros atos administrativos (certidão) e atos complexos após aperfeiçoamento por um só órgão.',
+          'Atos que NÃO podem ser revogados: atos vinculados, atos consumados/exauridos, atos que geraram direito adquirido, meros atos administrativos (certidão) e atos que integram procedimento cuja etapa já se encerrou.',
           'Súmula 473 STF: "A administração pode anular seus próprios atos, quando eivados de vícios que os tornam ilegais, porque deles não se originam direitos; ou revogá-los, por motivo de conveniência ou oportunidade, respeitados os direitos adquiridos, e ressalvada, em todos os casos, a apreciação judicial."',
         ],
       },
@@ -514,10 +514,10 @@ export const TEORIA_APROFUNDAMENTO_JURIDICO: Record<string, ConteudoAprofundadoT
       {
         titulo: '3. Regime Disciplinar Diferenciado (RDD) Pós-Pacote Anticrime (Lei nº 13.964/2019)',
         conteudo:
-          'O RDD passou por endurecimento severo com o Pacote Anticrime. Cabe inclusão no RDD quando preso provisório ou condenado pratica fato previsto como crime doloso que ocasione subversão da ordem/disciplina interna, ou quando apresentar alto risco para a ordem e segurança do estabelecimento/sociedade, ou sob fundadas suspeitas de envolvimento em organização criminosa, associação criminosa ou milícia privada (mesmo sem falta disciplinar interna!). Características atuais obrigatórias: (1) Duração máxima de até 2 ANOS, sem prejuízo de repetição da sanção por nova falta grave de mesma espécie, ou prorrogação sucessiva por períodos de 1 ANO enquanto persistirem indícios de liderança/atuação em ORCRIM; (2) Recolhimento em cela individual; (3) Visitas QUINZENAIS de até 2 pessoas (sem contar crianças), com duração de 2 HORAS, em instalações sem contato físico (vidro/interfone — vedadas visitas se houver risco de continuidade criminosa, salvo após 6 meses autorização judicial); (4) Banho de sol de 2 horas diárias em grupos de até 4 presos (desde que sem vínculo com mesma organização); (5) Entrevistas sempre monitoradas (exceto com advogado!) e fiscalização de correspondência.',
+          'O RDD passou por endurecimento severo com o Pacote Anticrime. Cabe inclusão no RDD quando preso provisório ou condenado pratica fato previsto como crime doloso que ocasione subversão da ordem/disciplina interna, ou quando apresentar alto risco para a ordem e segurança do estabelecimento/sociedade, ou sob fundadas suspeitas de envolvimento em organização criminosa, associação criminosa ou milícia privada (mesmo sem falta disciplinar interna!). Características atuais obrigatórias: (1) Duração máxima de até 2 ANOS, sem prejuízo de repetição da sanção por nova falta grave de mesma espécie, ou prorrogação sucessiva por períodos de 1 ANO enquanto persistirem indícios de liderança/atuação em ORCRIM; (2) Recolhimento em cela individual; (3) Visitas QUINZENAIS de 2 pessoas por vez, com duração de 2 HORAS, em instalações sem contato físico, por familiar ou por terceiro autorizado pelo juiz. Quem não receber visita nos primeiros 6 meses pode ter contato telefônico gravado com familiar, 2 vezes por mês, por 10 minutos (§ 7º); (4) Banho de sol de 2 horas diárias em grupos de até 4 presos (desde que sem vínculo com mesma organização); (5) Entrevistas sempre monitoradas (exceto com advogado!) e fiscalização de correspondência.',
         pontosChave: [
           'Cuidado: em regra o RDD dura até 2 anos (NÃO mais 360 dias como na redação original de 2003!).',
-          'Se o preso permanecer no RDD por risco/liderança em ORCRIM (Art. 52 §1º), a prorrogação ocorre por períodos sucessivos de 1 ano (não há limite absoluto de vezes enquanto persistir o risco).',
+          'Se o preso continuar a oferecer alto risco ou mantiver vínculo com organização criminosa (Art. 52, § 4º), a prorrogação ocorre por períodos sucessivos de 1 ano (não há limite absoluto de vezes enquanto persistir o risco).',
         ],
       },
     ],
@@ -599,11 +599,11 @@ export const TEORIA_APROFUNDAMENTO_JURIDICO: Record<string, ConteudoAprofundadoT
       },
     ],
     exemploAplicado: {
-      titulo: 'Caso Prático FSADU — Corregedoria, Porte de Arma e Flagro em Via Municipal',
+      titulo: 'Caso Prático FSADU — Corregedoria, Porte de Arma e Flagrante em Via Municipal',
       cenario:
         'Um município de 45 mil habitantes possui Guarda Municipal armada composta por 32 servidores. Em patrulhamento preventivo numa praça pública municipal, a guarnição flagra indivíduo vendendo drogas e realiza abordagem pessoal e condução à Delegacia da Polícia Civil.',
       analisePassoAPasso: [
-        '1º — Exigência de Corregedoria: embora o efetivo seja de apenas 32 guardas (< 50), a guarda utiliza ARMA DE FOGO — logo, a Corregedoria é OBRIGATÓRIA (Art. 13, parágrafo único).',
+        '1º — Exigência de Corregedoria: embora o efetivo seja de apenas 32 guardas (< 50), a guarda utiliza ARMA DE FOGO — logo, a Corregedoria é OBRIGATÓRIA (Art. 13, I).',
         '2º — Porte de arma pelo município de 45 mil hab.: plenamente constitucional (STF na ADC 38 / ADI 5538 derrubou o corte populacional de 50 mil habitantes do Estatuto do Desarmamento).',
         '3º — Abordagem e condução em flagrante na praça: legítima nos termos do Art. 5º, II e XIV da Lei 13.022/14, ADPF 995 e RE 608.588 (2025), desde que encaminhado imediatamente ao Delegado sem conduzir investigação autônoma.',
       ],
@@ -626,7 +626,7 @@ export const TEORIA_APROFUNDAMENTO_JURIDICO: Record<string, ConteudoAprofundadoT
         ],
         corretaIndex: 1,
         explicacao:
-          'Art. 13, parágrafo único da Lei 13.022/14: Corregedoria é obrigatória nas guardas com efetivo superior a 50 servidores OU em todas aquelas que utilizarem arma de fogo.',
+          'Art. 13, I, da Lei 13.022/14: Corregedoria é obrigatória nas guardas com efetivo superior a 50 servidores OU em todas aquelas que utilizarem arma de fogo.',
       },
       {
         pergunta:

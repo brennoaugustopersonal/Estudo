@@ -522,7 +522,7 @@ const QUESTOES_BASE_DATA: Questao[] = [
     ],
     gabaritoOficial: 'A',
     explicacao:
-      'A opção correta é a letra A.\n\nImperatriz foi fundada oficialmente em 16 de julho de 1852 pela expedição militar e catequizadora liderada pelo capelão Frei Manoel Procópio do Coração de Maria, na margem direita do Rio Tocantins. A primeira denominação foi "Povoação de Santa Teresa do Tocantins", em honra à Imperatriz Teresa Cristina Maria de Bourbon, esposa do Imperador Dom Pedro II. A cidade foi posteriormente elevada à categoria de vila em 1882 e cidade em 1924.',
+      'A opção correta é a letra A.\n\nImperatriz foi fundada oficialmente em 16 de julho de 1852 pela expedição militar e catequizadora liderada pelo capelão Frei Manoel Procópio do Coração de Maria, na margem direita do Rio Tocantins. A primeira denominação foi "Povoação de Santa Teresa do Tocantins", em honra à Imperatriz Teresa Cristina Maria de Bourbon, esposa do Imperador Dom Pedro II. A cidade foi posteriormente elevada à categoria de vila em 1856 (Lei Provincial nº 398) e a cidade em 1924 (Lei Estadual nº 1.179).',
     justificativaAlternativas: {
       A: 'CORRETA. Data exata (16 de julho de 1852), fundador histórico (Frei Manoel Procópio) e denominação inicial (Santa Teresa do Tocantins).',
       B: 'INCORRETA. A ferrovia Carajás é do final do século XX e não fundou a cidade.',

@@ -440,7 +440,7 @@ export const QUESTOES_EXPANSAO_PF_PRF: Questao[] = [
     ],
     gabaritoOficial: 'B',
     explicacao:
-      'A opção correta é a letra B.\n\nNo padrão oficial DNIT/PRF: 0 = Radiais (partem de Brasília rumo aos extremos do país, como a BR-010 Belém–Brasília e a BR-040); 1 = Longitudinais (cruzam o país no sentido Norte–Sul, como BR-101, BR-116 e BR-163); 2 = Transversais (sentido Leste–Oeste, como BR-222 e BR-230 Transamazônica); 3 = Diagonais (ímpares NO–SE, pares NE–SO, como BR-319 e BR-364); 4 = Ligação (ramais e conexões curtas, como BR-407 e BR-470).',
+      'A opção correta é a letra B.\n\nNo padrão oficial DNIT/PRF: 0 = Radiais (partem de Brasília rumo aos extremos do país, como a BR-010 Belém–Brasília e a BR-040); 1 = Longitudinais (cruzam o país no sentido Norte–Sul, como BR-101, BR-116 e BR-163); 2 = Transversais (sentido Leste–Oeste, como BR-222 e BR-230 Transamazônica); 3 = Diagonais (pares NO–SE, como a BR-364; ímpares NE–SO, como a BR-319); 4 = Ligação (ramais e conexões curtas, como BR-407 e BR-470).',
     justificativaAlternativas: {
       A: 'INCORRETA. Inverte Radial (0) com Longitudinal (1) e troca Diagonal (3) por Ligação (4).',
       B: 'CORRETA. 0=Radial (BR-010), 1=Longitudinal (BR-163), 2=Transversal (BR-230), 3=Diagonal (BR-364).',

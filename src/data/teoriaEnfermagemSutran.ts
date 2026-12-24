@@ -1207,11 +1207,11 @@ export const TEORIA_ENFERMAGEM_SUTRAN: ModuloDisciplinaTeoria[] = [
         artigosOuFundamentos: [
           'CTB Art. 5º–24: órgãos normativos (CONTRAN, CETRAN, CONTRANDIFE) vs executivos (SENATRAN, DETRAN, SUTRAN/SMTT)',
           'Art. 22 (DETRAN): registro, emplacamento, licenciamento, vistoria, formação de condutores e CNH',
-          'Art. 24 (Município/SUTRAN): circulação, estacionamento, parada, engenharia/sinalização urbana e educação',
-          'Lei nº 14.599/2023: ampliou competências concorrentes de fiscalização entre Estado e Município integrado',
+          'Art. 24 (Município/SUTRAN): engenharia, sinalização, educação e fiscalização das infrações do CTB, salvo as reservadas ao Estado (art. 22, § 2º)',
+          'Lei nº 14.599/2023: tornou concorrente a fiscalização, com listas privativas do Estado (art. 22, § 2º) e do Município (art. 24, § 4º)',
         ],
         resumoDoutrinario:
-          'O Sistema Nacional de Trânsito (SNT) divide-se em órgãos normativos/consultivos (CONTRAN no nível federal; CETRAN nos estados; CONTRANDIFE no DF), órgãos executivos de trânsito (SENATRAN, DETRAN nos estados e SUTRAN/SETRAN/SMTT nos municípios integrados), órgãos executivos rodoviários (DNIT, DERs), órgãos de fiscalização (PRF, PM mediante convênio) e órgãos julgadores de recursos (JARI). Para gabaritar provas de DETRAN e SUTRAN, memorize a regra de ouro atualizada pela Lei nº 14.599/2023: questões de REGISTRO, LICENCIAMENTO, HABILITAÇÃO (CNH) e FORMAÇÃO pertencem ao DETRAN (Art. 22); questões de CIRCULACÃO, ESTACIONAMENTO, PARADA, SINALIZAÇÃO URBANA e ENGENHARIA VIÁRIA pertencem ao Município/SUTRAN (Art. 24) — com fiscalização ampliada e concorrente nas infrações de conduta!',
+          'O Sistema Nacional de Trânsito (SNT) divide-se em órgãos normativos/consultivos (CONTRAN no nível federal; CETRAN nos estados; CONTRANDIFE no DF), órgãos executivos de trânsito (SENATRAN, DETRAN nos estados e SUTRAN/SETRAN/SMTT nos municípios integrados), órgãos executivos rodoviários (DNIT, DERs), órgãos de fiscalização (PRF, PM mediante convênio) e órgãos julgadores de recursos (JARI). Para gabaritar provas de DETRAN e SUTRAN, memorize a regra de ouro atualizada pela Lei nº 14.599/2023: questões de REGISTRO, LICENCIAMENTO, HABILITAÇÃO (CNH) e FORMAÇÃO pertencem ao DETRAN (Art. 22); questões de SINALIZAÇÃO URBANA e ENGENHARIA VIÁRIA pertencem ao Município/SUTRAN (Art. 24). Na fiscalização, ESTACIONAMENTO, PARADA e VELOCIDADE são só do Município, e a maior parte das outras infrações é concorrente!',
         secoesDoutrina: [
           {
             titulo: '1. Arquitetura do SNT: Normativos, Executivos, Rodoviários e Julgadores',
@@ -1235,16 +1235,16 @@ export const TEORIA_ENFERMAGEM_SUTRAN: ModuloDisciplinaTeoria[] = [
           {
             titulo: '3. Competências do Município / SUTRAN (Art. 24 CTB)',
             conteudo:
-              'Ao órgão executivo de trânsito municipal (SUTRAN/SETRAN/SMTT), desde que integrado ao SNT, compete: planejar, projetar, regulamentar e operar o trânsito de veículos, pedestres e animais; implantar, manter e operar o sistema de sinalização e dispositivos de controle viário; fiscalizar e autuar infrações de circulação, estacionamento e parada, excesso de peso/dimensões em vias urbanas; conceder autorização para conduzir veículos de propulsão humana/tração animal; implantar áreas de estacionamento rotativo (Zona Azul); e promover educação para o trânsito no município.',
+              'Ao órgão executivo de trânsito municipal (SUTRAN/SETRAN/SMTT), desde que integrado ao SNT, compete: planejar, projetar, regulamentar e operar o trânsito de veículos, pedestres e animais; implantar, manter e operar o sistema de sinalização e dispositivos de controle viário; fiscalizar e autuar as infrações do CTB, salvo as reservadas ao Estado no art. 22, § 2º; conceder autorização para conduzir veículos de propulsão humana/tração animal; implantar áreas de estacionamento rotativo (Zona Azul); e promover educação para o trânsito no município.',
             pontosChave: [
-              'Circulação + Estacionamento + Parada + Engenharia/Sinalização urbana = Município/SUTRAN (Art. 24).',
+              'Estacionamento + Parada + Velocidade + Engenharia/Sinalização urbana = Município/SUTRAN (Art. 24).',
               'Sem integração ao SNT, o Município NÃO pode aplicar penalidades de trânsito.',
             ],
           },
           {
             titulo: '4. Reforma da Lei nº 14.599/2023 (Competências Concorrentes)',
             conteudo:
-              'A Lei nº 14.599/2023 redesenhou o Art. 24 e o Art. 24-A do CTB para acabar com lacunas de fiscalização! Hoje, órgãos estaduais (DETRAN) e municipais integrados (SUTRAN) possuem competência CONCORRENTE em diversas infrações de trânsito (inclusive embriaguez ao volante Art. 165/165-A, licenciamento vencido, falta de CNH, equipamento obrigatório e descarga livre), sem necessidade de convênio exclusivo para autuar condutas que afetam diretamente a segurança viária urbana.',
+              'A Lei nº 14.599/2023 redesenhou os Arts. 22 e 24 do CTB para acabar com lacunas de fiscalização! Hoje, órgãos estaduais (DETRAN) e municipais integrados (SUTRAN) possuem competência CONCORRENTE em diversas infrações de trânsito (inclusive embriaguez ao volante Art. 165/165-A, licenciamento vencido, falta de CNH, equipamento obrigatório e descarga livre), sem necessidade de convênio exclusivo para autuar condutas que afetam diretamente a segurança viária urbana.',
             pontosChave: [
               'Lei 14.599/23: ampliou fiscalização concorrente — agente municipal/SUTRAN e estadual/DETRAN atuam em infrações críticas.',
               'Competência privativa do DETRAN continua quanto a expedir/cassar CNH e registrar/licenciar veículos.',
@@ -1258,7 +1258,7 @@ export const TEORIA_ENFERMAGEM_SUTRAN: ModuloDisciplinaTeoria[] = [
             ['CNH / Formação / CFC', 'Competência principal (por delegação)', 'Não expede nem cassa CNH'],
             ['Registro / Licenciamento / Vistoria', 'Competência principal', 'Não registra nem licencia veículos'],
             ['Sinalização / Engenharia Urbana', 'Apenas apoio/educação', 'Competência principal nas vias urbanas'],
-            ['Circulação / Parada / Estacionamento', 'Concorrente (Lei 14.599/23)', 'Competência principal nas vias urbanas'],
+            ['Parada / Estacionamento / Velocidade', 'Não autua (art. 24, § 4º)', 'Competência privativa nas vias urbanas'],
           ],
         },
         mnemonicos: [
@@ -1279,7 +1279,7 @@ export const TEORIA_ENFERMAGEM_SUTRAN: ModuloDisciplinaTeoria[] = [
             'Um município integrado ao SNT (com SUTRAN ativa) pretende suspender diretamente a CNH de um motorista e credenciar uma clínica para exame psicotécnico, além de pintar faixas de pedestres em avenida municipal.',
           analisePassoAPasso: [
             '1º Pintar faixas de pedestre / sinalização urbana: LÍCITO (Art. 24 CTB — competência municipal).',
-            '2º Credenciar clínicas e gerir expedição/suspensão de CNH: PRIVATIVO do DETRAN (Art. 22 CTB).',
+            '2º Credenciar clínicas, expedir e cassar CNH e suspender por pontos: DETRAN (Art. 22 CTB). O Município só suspende quando a própria infração prevê a suspensão, como a do art. 165 (Art. 24, XXII).',
             '3º Autuar o condutor por avanço de sinal vermelho ou falta de CNH: LÍCITO pela competência concorrente (Lei 14.599/23).',
           ],
           conclusaoBanca:

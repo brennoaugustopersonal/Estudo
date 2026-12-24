@@ -10,10 +10,10 @@ export const TEORIA_EXPANSAO_PARTE_2: Record<string, TopicoTeoriaItem[]> = {
         'Órgãos Normativos e Consultivos: CONTRAN (federal, coordenador máximo), CETRAN (estadual) e CONTRANDIFE (DF)',
         'Órgãos Executivos de Trânsito: SENATRAN (federal), DETRAN (estadual/DF) e órgãos municipais integrados ao SNT',
         'Art. 24 CTB (Competência Municipal): planejar, projetar, regulamentar e operar o trânsito de veículos, pedestres e animais; implantar sinalização; fiscalizar infrações de circulação, estacionamento e parada, além de excesso de peso/dimensões/lotação',
-        'Lei 14.599/2023: ampliou e redefiniu competências fiscalizatórias compartilhadas entre Estados e Municípios (inclusive fiscalização de licenciamento, equipamentos obrigatórios e habilitação quando conveniados/previstos no Art. 24)',
+        'Lei 14.599/2023: Estados e Municípios fiscalizam todas as infrações do CTB, sem precisar de convênio entre si, menos as reservadas ao Município (art. 24, § 4º) e as reservadas ao Estado (art. 22, § 2º)',
       ],
       resumoDoutrinario:
-        'O Art. 24 do CTB é a base de toda prova de agente municipal e aparece em PRF e DETRAN para separar competências. O município integrado ao SNT tem competência originária sobre circulação, estacionamento e parada nas vias urbanas municipais, além de arrecadar os valores das multas aplicadas (Art. 320: receita vinculada exclusivamente a sinalização, engenharia de tráfego/campo, policiamento, fiscalização, renovação de frota circulante e educação de trânsito, com 5% destinados ao FUNSET).',
+        'O Art. 24 do CTB é a base de toda prova de agente municipal e aparece em PRF e DETRAN para separar competências. O município integrado ao SNT tem competência originária sobre circulação, estacionamento e parada nas vias urbanas municipais, além de arrecadar os valores das multas aplicadas (Art. 320: receita vinculada exclusivamente a sinalização, engenharia de tráfego/campo, policiamento, fiscalização, renovação de frota circulante, educação de trânsito e habilitação de condutores de baixa renda, esta incluída pela Lei 15.153/2025; 5% vão para o FUNSET).',
       tabelaComparativa: {
         titulo: 'Divisão Funcional dos Órgãos do SNT',
         colunas: ['Tipo de Órgão', 'Esfera Federal', 'Esfera Estadual', 'Esfera Municipal'],
@@ -34,7 +34,7 @@ export const TEORIA_EXPANSAO_PARTE_2: Record<string, TopicoTeoriaItem[]> = {
       subtitulo: 'Preferência em Cruzamentos Não Sinalizados, Rotatória, Ultrapassagem, Velocidades e Emergência',
       artigosOuFundamentos: [
         'Art. 29, III (Cruzamento NÃO sinalizado): 1º) quem circula por RODOVIA; 2º) na ROTATÓRIA, quem já está circulando por ela; 3º) nos demais casos, o veículo que vier pela DIREITA do condutor',
-        'Art. 29, VII: Veículos de salvamento, polícia, fiscalização e ambulância gozam de livre circulação, estacionamento e parada SOMENTE em serviço de urgência e devidamente identificados por dispositivos de alarme sonoro E iluminação intermitente',
+        'Art. 29, VII: Veículos de salvamento, polícia, fiscalização e ambulância gozam de livre circulação, estacionamento e parada SOMENTE em serviço de urgência, de policiamento ostensivo ou de preservação da ordem pública. Para circular e parar, exigem-se alarme sonoro E iluminação intermitente; para estacionar, basta a iluminação intermitente',
         'Art. 61 (Velocidades na ausência de sinalização): Urbanas = Trânsito Rápido 80 km/h, Arterial 60 km/h, Coletora 40 km/h, Local 30 km/h | Rurais = Rodovia pista dupla (110 automóveis / 90 demais), pista simples (100 automóveis / 90 demais), Estrada 60 km/h',
         'Art. 62: A velocidade MÍNIMA não poderá ser inferior à METADE da velocidade máxima estabelecida, respeitadas as condições operacionais',
         'Art. 40 (Lei 14.071/20): Farol baixo aceso durante o dia em rodovias de PISTA SIMPLES situadas fora dos perímetros urbanos para veículos sem DRL (luz de rodagem diurna)',
@@ -82,7 +82,7 @@ export const TEORIA_EXPANSAO_PARTE_2: Record<string, TopicoTeoriaItem[]> = {
         'Validade do Exame de Aptidão Física e Mental (Art. 147 — Lei 14.071/20): 10 anos (< 50 anos); 5 anos (50 a 69 anos); 3 anos (>= 70 anos)',
         'Permissão para Dirigir (PPD — 1 ano): NÃO pode cometer nenhuma infração GRAVÍSSIMA ou GRAVE, nem ser REINCIDENTE em infração MÉDIA (infrações leves não impedem a CNH definitiva)',
         'Art. 281, § 1º, II: O auto de infração será ARQUIVADO se a Notificação de Autuação (NA) não for expedida no prazo máximo de 30 DIAS (contados da infração)',
-        'Art. 282, § 6º-A (Lei 14.229/21): Prazo de 180 dias (sem defesa prévia) ou 360 dias (com defesa prévia) para expedir a Notificação de Penalidade, sob pena de decadência do direito de aplicar a penalidade',
+        'Art. 282, § 6º (Lei 14.229/21): Prazo de 180 dias (sem defesa prévia) ou 360 dias (com defesa prévia) para expedir a Notificação de Penalidade, sob pena de decadência do direito de aplicar a penalidade',
       ],
       resumoDoutrinario:
         'As mudanças trazidas pelas Leis 14.071/2020 e 14.229/2021 revolucionaram as provas de trânsito. Memorize especialmente o teto de 40 pontos fixo para quem possui EAR na CNH (motoristas profissionais) e o prazo de 30 dias para EXPEDIÇÃO (não necessariamente recebimento!) da notificação de autuação. Também atenção às categorias: C (carga > 3.500 kg PBT), D (passageiros > 8 lugares excluído motorista — exige 21 anos), E (combinação com unidade acoplada >= 6.000 kg ou > 8 lugares).',
@@ -101,7 +101,7 @@ export const TEORIA_EXPANSAO_PARTE_2: Record<string, TopicoTeoriaItem[]> = {
         'Art. 6º: O Município pode criar, por LEI, sua guarda municipal (subordinada ao chefe do Poder Executivo municipal — Prefeito)',
         'Art. 7º (Limites de Efetivo): 0,4% da população em municípios até 50 mil hab.; 0,3% entre 50 mil e 500 mil hab. (ex.: Imperatriz); 0,2% acima de 500 mil hab.',
         'Art. 10 (Requisitos Básicos de Investidura): nacionalidade brasileira, gozo dos direitos políticos, quitação militar/eleitoral, nível MÉDIO completo de escolaridade, idade mínima de 18 anos, aptidão física/mental/psicológica e idoneidade moral',
-        'Art. 13 (Controle): Interno por CORREGEDORIA própria (obrigatória em guardas com efetivo superior a 50 servidores E em todas que utilizem arma de fogo); Externo por OUVIDORIA (independente da direção da guarda)',
+        'Art. 13 (Controle): Interno por CORREGEDORIA própria (obrigatória em guardas com efetivo superior a 50 servidores E em todas que utilizem arma de fogo); Externo por OUVIDORIA (independente da direção da guarda e obrigatória com qualquer efetivo)',
         'Art. 15: Os cargos em comissão da guarda municipal deverão ser providos por membros EFETIVOS do quadro de carreira do órgão (garante direção técnica de carreira)',
       ],
       resumoDoutrinario:
@@ -196,7 +196,7 @@ export const TEORIA_EXPANSAO_PARTE_2: Record<string, TopicoTeoriaItem[]> = {
       titulo: 'Redes de Computadores, Protocolos (TCP/IP, HTTPS, DNS, VPN) e Nuvem',
       subtitulo: 'Portas e Funções dos Protocolos de Internet, Criptografia TLS, IaaS/PaaS/SaaS e Navegação Privada',
       artigosOuFundamentos: [
-        'HTTP (porta 80, texto claro) vs HTTPS (porta 443, HTTP + TLS/SSL com criptografia ponta-a-ponta e autenticação por certificado digital)',
+        'HTTP (porta 80, texto claro) vs HTTPS (porta 443, HTTP + TLS, com criptografia entre o navegador e o servidor e autenticação por certificado digital)',
         'Protocolos de E-mail: SMTP (envio/saída — "Sua Mensagem Tá Partindo"), POP3 (baixa e em regra apaga do servidor) e IMAP (sincroniza mensagens no servidor entre vários dispositivos)',
         'DNS (Domain Name System): traduz nomes amigáveis (ex.: imperatriz.ma.gov.br) em endereços IP; DHCP atribui endereços IP automaticamente na rede',
         'VPN (Virtual Private Network): cria túnel criptografado sobre rede pública (Internet) garantindo confidencialidade e acesso seguro a intranets corporativas/policiais',
@@ -232,15 +232,15 @@ export const TEORIA_EXPANSAO_PARTE_2: Record<string, TopicoTeoriaItem[]> = {
       titulo: 'Uso Progressivo da Força (ONU), Regras de Mandela e Grupos Vulneráveis',
       subtitulo: 'Princípios da Legalidade/Necessidade/Proporcionalidade, Súmula Vinculante 11 e Estatutos Protetivos',
       artigosOuFundamentos: [
-        'Princípios Básicos da ONU sobre o Uso da Força e Armas de Fogo (1990) & Lei 13.060/2014: regidos pela Legalidade, Necessidade, Proporcionalidade, Moderação e Conveniência',
-        'Lei 13.060/2014 (Art. 2º, parágrafo único): É vedado o uso de arma de fogo contra pessoa em FUGA que esteja desarmada ou que não represente risco imediato de morte ou de lesão grave aos agentes ou a terceiros',
+        'Lei 13.060/2014, art. 2º: legalidade, necessidade, razoabilidade e proporcionalidade. O Decreto nº 12.341/2024 acrescenta precaução, responsabilização e não discriminação',
+        'Lei 13.060/2014 (Art. 2º, parágrafo único): É vedado o uso de arma de fogo contra pessoa em FUGA que esteja desarmada ou que não represente risco imediato de morte ou de lesão aos agentes ou a terceiros',
         'Súmula Vinculante 11 (Algemas): só é lícito em casos de resistência, fundado receio de fuga ou perigo à integridade física própria ou alheia, justificado POR ESCRITO, sob pena de responsabilidade disciplinar/civil/penal e nulidade do ato',
         'Regras de Mandela (ONU): regras mínimas para tratamento de presos — proíbe tortura, solitária prolongada (> 15 dias) e obriga separação entre presos provisórios e condenados',
       ],
       resumoDoutrinario:
-        'Direitos Humanos nas carreiras de segurança pública (PCMA e GMI) não é abstrato: foca diretamente na conduta policial legal. O agente deve priorizar instrumentos de menor potencial ofensivo (IMPO — Lei 13.060/14) sempre que não colocar em risco a integridade física ou psíquica dos agentes, reservando a força letal exclusivamente para defesa contra risco iminente de morte ou lesão grave.',
+        'Direitos Humanos nas carreiras de segurança pública (PCMA e GMI) não é abstrato: foca diretamente na conduta policial legal. O agente deve priorizar instrumentos de menor potencial ofensivo (IMPO — Lei 13.060/14) sempre que não colocar em risco a integridade física ou psíquica dos agentes, deixando a arma de fogo como último recurso (Decreto nº 12.341/2024, art. 3º, § 2º).',
       armadilhaBanca:
-        'Afirmar que o policial pode efetuar disparo de advertência ou atirar contra suspeito desarmado em fuga para impedir que escape de flagrante (vedado expressamente pela Lei 13.060/2014 e pelos Princípios da ONU).',
+        'Afirmar que o policial pode efetuar disparo de advertência ou atirar contra suspeito desarmado em fuga para impedir que escape de flagrante (a Lei 13.060/2014 não admite o tiro contra a pessoa desarmada em fuga que não ofereça risco imediato).',
       questoesRelacionadasIds: ['exp-dh-01'],
     },
   ],
@@ -254,7 +254,7 @@ export const TEORIA_EXPANSAO_PARTE_2: Record<string, TopicoTeoriaItem[]> = {
         'Aplicação subsidiária: O Estatuto da Polícia Civil do Maranhão (Lei Estadual nº 8.508/2006) rege as normas específicas da carreira policial, aplicando-se subsidiariamente a Lei Estadual nº 6.107/1994 (Estatuto dos Servidores Públicos Civis do MA)',
         'Prazos na Lei Estadual 6.107/94: Posse em 30 dias da publicação do ato de provimento (prorrogável por mais 30); Exercício em 30 DIAS contados da data da posse (atenção: diferente dos 15 dias da União e dos 5 dias úteis de Imperatriz!)',
         'Estágio Probatório (Art. 41 CF): 3 anos (36 meses) de efetivo exercício avaliados quanto à assiduidade, disciplina, capacidade de iniciativa, produtividade e responsabilidade',
-        'Acúmulo com Magistério: servidor policial civil (cargo técnico/científico ou dedicação exclusiva conforme estatuto específico) sujeita-se às regras de acumulação do Art. 37, XVI da CF e às restrições de incompatibilidade horária e funcional da Lei 8.508/06',
+        'Acúmulo com Magistério: servidor policial civil (sem a exigência de cargo técnico ou científico desde a EC 138/2025, mas com a dedicação do estatuto próprio) sujeita-se às regras de acumulação do Art. 37, XVI da CF e às restrições de incompatibilidade horária e funcional da Lei 8.508/06',
       ],
       resumoDoutrinario:
         'Candidatos que prestam tanto PCMA quanto concursos municipais de Imperatriz frequentemente perdem pontos trocando o prazo de entrada em exercício: no Estado do Maranhão (Lei 6.107/94), o exercício ocorre em 30 dias após a posse; na União (Lei 8.112/90), em 15 dias; e no Município de Imperatriz (Lei 1.593/2015), em 5 dias úteis.',

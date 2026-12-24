@@ -11,8 +11,8 @@ export const TEORIA_APROFUNDAMENTO_LEG_ESP: Record<string, ConteudoAprofundadoTo
         conteudo:
           'O Brasil adota o SISTEMA LEGAL (rol taxativo previsto em lei formal): somente é hediondo o crime previsto no Art. 1º da Lei nº 8.072/1990 (consumado OU tentado!). Os EQUIPARADOS a hediondos (3Ts: Tráfico ilícito de drogas, Tortura e Terrorismo) decorrem diretamente do Art. 5º, XLIII da CF/88. Consequências constitucionais e legais: (1) Insuscetíveis de Anistia, Graça e Indulto (3Ts + Hediondos); (2) Inafiançáveis na esfera policial e judicial (ATENÇÃO: cabe LIBERDADE PROVISÓRIA SEM FIANÇA — STF!); (3) Prisão Temporária com prazo dilatado de 30 dias prorrogável por mais 30 dias.',
         pontosChave: [
-          'Regime inicial de cumprimento de pena: A Súmula Vinculante 26 e o STF (HC 111.840) declararam INCONSTITUCIONAL a obrigatoriedade do regime inicial fechado (o juiz fixa o regime conforme o Art. 33 do CP!).',
-          'Inclusões recentes no rol (2023–2025): Feminicídio autônomo (Art. 121-A CP), homicídio funcional qualificado contra agente de segurança pública/familiares, roubo circunstanciado pela restrição de liberdade ou arma de fogo (permitido/restrito/proibido), extorsão qualificada pela restrição/lesão/morte, tráfico de pessoas, furto qualificado por emprego de explosivo, porte/posse ilegal de arma de uso PROIBIDO, genocídio e crimes graves contra crianças/adolescentes no ECA (Lei 14.811/24)!',
+          'Regime inicial de cumprimento de pena: O STF (HC 111.840) declarou INCONSTITUCIONAL a obrigatoriedade do regime inicial fechado (o juiz fixa o regime conforme o Art. 33 do CP!). Antes disso, a Súmula Vinculante 26 já tratava da inconstitucionalidade do regime integralmente fechado, que impedia a progressão.',
+          'Inclusões recentes no rol (2019–2026): Feminicídio autônomo (Art. 121-A CP), homicídio funcional qualificado contra agente de segurança pública/familiares, roubo circunstanciado pela restrição de liberdade ou arma de fogo (permitido/restrito/proibido), extorsão qualificada pela restrição/lesão/morte, tráfico de criança ou adolescente, furto qualificado por emprego de explosivo, porte/posse ilegal de arma de uso PROIBIDO e crimes do ECA (Lei 14.811/24)! Em 2025 e 2026 entraram a lesão gravíssima ou seguida de morte em instituição de ensino (Lei 15.159/2025), o vicaricídio (art. 121-B do CP, Lei 15.384/2026) e o domínio social estruturado (Lei 15.358/2026).',
         ],
       },
       {
@@ -31,7 +31,7 @@ export const TEORIA_APROFUNDAMENTO_LEG_ESP: Record<string, ConteudoAprofundadoTo
       cenario:
         'Preso em flagrante por tráfico privilegiado (Art. 33 § 4º) tem sua liberdade provisória negada pelo delegado e depois recebe negativa de progressão com o percentual de crime hediondo.',
       analisePassoAPasso: [
-        '1º — Delegado nunca pode arbitrar fiança em crime equiparado a hediondo, mas o juiz PODE conceder liberdade provisória SEM fiança se ausentes os requisitos da preventiva.',
+        '1º — O delegado só arbitra fiança se a pena máxima não passar de 4 anos (art. 322 do CPP). A do tráfico passa, então a decisão é do juiz, que PODE conceder liberdade provisória se ausentes os requisitos da preventiva.',
         '2º — Tráfico privilegiado (§ 4º) não é crime hediondo: progride como crime comum sem violência (1/6 da pena, se primário)!',
       ],
       conclusaoBanca: 'Tráfico privilegiado progride com 1/6 da pena (regra geral) e associação para o tráfico não é hedionda.',
@@ -70,7 +70,7 @@ export const TEORIA_APROFUNDAMENTO_LEG_ESP: Record<string, ConteudoAprofundadoTo
           'Tráfico privilegiado (Art. 33, § 4º da Lei 11.343/06).',
         ],
         corretaIndex: 0,
-        explicacao: 'O Pacote Anticrime inseriu o roubo com restrição de liberdade (II), com arma de fogo (III) ou qualificado por lesão grave/morte no rol do Art. 1º.',
+        explicacao: 'O Pacote Anticrime ampliou o art. 1º, II: roubo com restrição da liberdade da vítima (a), com arma de fogo (b) ou com lesão grave ou morte (c).',
       },
       {
         pergunta: 'Nos crimes hediondos e equiparados, a prisão temporária prevista na Lei nº 8.072/90 tem prazo máximo de:',
@@ -86,7 +86,7 @@ export const TEORIA_APROFUNDAMENTO_LEG_ESP: Record<string, ConteudoAprofundadoTo
       {
         titulo: '1. Lei de Tortura (Lei nº 9.455/1997) — Crime Comum, Omissão Penal e Extraterritorialidade',
         conteudo:
-          'ATENÇÃO MÁXIMA: Ao contrário do que muitos pensam, a Tortura no Brasil NÃO é crime próprio de funcionário público — é CRIME COMUM (qualquer particular pode praticá-la, ex: pai que tortura filho ou criminoso que tortura vítima para obter senha — STJ)! As modalidades clássicas do Art. 1º, I exigem finalidade específica (obter confissão/informação, provocar ação/omissão criminosa ou razão de discriminação racial/religiosa) + intenso sofrimento físico ou mental. Já a Tortura-Castigo (Art. 1º, II) exige relação de guarda, poder ou autoridade (ex: agente penitenciário, pai, professor) + emprego de violência ou grave ameaça.',
+          'ATENÇÃO MÁXIMA: Ao contrário do que muitos pensam, a Tortura no Brasil NÃO é crime próprio de funcionário público — é CRIME COMUM (qualquer particular pode praticá-la, ex: pai que tortura filho ou criminoso que tortura vítima para obter senha — STJ)! As modalidades clássicas do Art. 1º, I exigem finalidade específica (obter confissão/informação, provocar ação/omissão criminosa ou razão de discriminação racial/religiosa) + intenso sofrimento físico ou mental. Já a Tortura-Castigo (Art. 1º, II) exige relação de guarda, poder ou autoridade (ex: agente penitenciário, pai, professor) + emprego de violência ou grave ameaça. A Lei nº 15.410/2026 criou o inciso III: submeter mulher, reiteradamente, a intenso sofrimento físico ou mental em contexto de violência doméstica e familiar.',
         pontosChave: [
           'Tortura Omissão / Imprópria (Art. 1º, § 2º): aquele que se omite em face dessas condutas, quando tinha o dever de evitá-las ou apurá-las, incorre na pena de DETENÇÃO de 1 a 4 ANOS! (Atenção: pena bem menor que a tortura ativa de reclusão 2 a 8 anos!).',
           'Aumento de pena (+1/6 a +1/3): cometida por agente público, contra criança, gestante, portador de deficiência, adolescente ou maior de 60 anos, ou mediante sequestro.',
@@ -111,7 +111,7 @@ export const TEORIA_APROFUNDAMENTO_LEG_ESP: Record<string, ConteudoAprofundadoTo
         'Durante revista em delegacia, agente presencia colega aplicando choque elétrico em preso para arrancar confissão de assalto e não faz nada para impedir; paralelamente, torcedor xinga jogador negro no estádio em razão da cor.',
       analisePassoAPasso: [
         '1º — O colega torturador comete tortura-prova (reclusão 2-8 anos + aumento de 1/6 a 1/3 por ser agente público + perda automática do cargo). O agente que se omitiu com dever de evitar responde por tortura-omissão (detenção de 1 a 4 anos!).',
-        '2º — Pela Lei nº 14.532/2023, ofensa em razão de raça/cor é Injúria Racial no Art. 2º-A da Lei 7.716/89: inafiançável, imprescritível e de ação penal pública INCONDICIONADA (com aumento de 1/3 a 1/2 se praticada em evento esportivo/cultural — Art. 20 § 2º-A!).',
+        '2º — Pela Lei nº 14.532/2023, ofensa em razão de raça/cor é Injúria Racial no Art. 2º-A da Lei 7.716/89: inafiançável, imprescritível e de ação penal pública INCONDICIONADA (já o RACISMO do art. 20 cometido em atividade esportiva ou cultural tem pena de 2 a 5 anos e proibição de frequentar esses locais por 3 anos — Art. 20, § 2º-A!).',
       ],
       conclusaoBanca: 'Tortura omissiva tem pena de detenção (1–4a); injúria racial agora é pública incondicionada no Art. 2º-A da Lei 7.716/89.',
     },
@@ -184,7 +184,7 @@ export const TEORIA_APROFUNDAMENTO_LEG_ESP: Record<string, ConteudoAprofundadoTo
       {
         titulo: '2. Meios Especiais de Obtenção de Prova: Colaboração Premiada, Ação Controlada e Infiltração',
         conteudo:
-          'Meios de prova do Art. 3º: Colaboração Premiada, Captação Ambiental (Art. 8º-A da Lei 9.296/96), Ação Controlada, Acesso a Registros Telefônicos/Telemáticos, Quebra de Sigilo e Infiltração de Agentes (inclusive virtual — ECA/ORCRIM). ATENÇÃO ÀS AUTORIZAÇÕES JUDICIAIS: (1) AÇÃO CONTROLADA (flagrante retardado/prorrogado, Art. 8º): na Lei 12.850/13 NÃO exige autorização judicial prévia — exige apenas PRÉVIA COMUNICAÇÃO ao juiz competente! (Diferente da Lei de Drogas 11.343/06 Art. 53 II, que EXIGE autorização judicial e oitiva do MP!). (2) INFILTRAÇÃO DE AGENTES (Art. 10): EXIGE prévia autorização judicial fundamentada; prazo de até 6 meses (renovável), com relatório circunstanciado.',
+          'Meios de prova do Art. 3º: Colaboração Premiada, Captação Ambiental (Art. 8º-A da Lei 9.296/96), Ação Controlada, Acesso a Registros Telefônicos/Telemáticos, Quebra de Sigilo e Infiltração de Agentes (inclusive virtual). ATENÇÃO ÀS AUTORIZAÇÕES JUDICIAIS: (1) AÇÃO CONTROLADA (flagrante retardado/prorrogado, Art. 8º): na Lei 12.850/13 NÃO exige autorização judicial prévia — exige apenas PRÉVIA COMUNICAÇÃO ao juiz competente! (Diferente da Lei de Drogas 11.343/06 Art. 53 II, que EXIGE autorização judicial e oitiva do MP!). (2) INFILTRAÇÃO DE AGENTES (Art. 10): EXIGE prévia autorização judicial fundamentada; prazo de até 6 meses (renovável), com relatório circunstanciado.',
         pontosChave: [
           'Delegado de Polícia e Colaboração Premiada (STF ADI 5508): O Delegado de Polícia PODE celebrar acordo de colaboração premiada nos autos do inquérito policial (mediante manifestação do MP antes da homologação judicial)!',
           'Juiz NÃO participa das negociações da colaboração premiada (Art. 4º, § 6º) e NÃO pode proferir sentença condenatória baseada EXCLUSIVAMENTE nas declarações do colaborador (regra de corroboração — Art. 4º, § 16)!',
@@ -347,9 +347,9 @@ export const TEORIA_APROFUNDAMENTO_LEG_ESP: Record<string, ConteudoAprofundadoTo
       {
         titulo: '1. Novas Hipóteses Hediondas (2020–2025): ECA, Armas Proibidas e Pacote Antifeminicídio',
         conteudo:
-          'A Lei nº 8.072/1990 passou por sucessivas expansões que são alvo certo de bancas como CEBRASPE e FGV. Além do rol tradicional, hoje são HEDIONDOS (Art. 1º e Parágrafo Único): (1) Feminicídio autônomo (Art. 121-A CP — Lei 14.994/24); (2) Induzimento/instigação/auxílio a suicídio ou automutilação realizados por meio da rede de computadores/rede social/transmissão em tempo real (Lei 14.811/24); (3) Sequestro e cárcere privado contra menor de 18 anos (Art. 148 § 1º IV CP — Lei 14.811/24); (4) Tráfico de pessoas contra criança ou adolescente (Art. 149-A § 1º II CP — Lei 14.811/24); (5) Crimes do Art. 240 § 1º e 241-B do ECA (produção e venda de pornografia infantojuvenil — Lei 14.811/24) e Agenciamento de criança para exploração sexual!',
+          'A Lei nº 8.072/1990 passou por sucessivas expansões que são alvo certo de bancas como CEBRASPE e FGV. Além do rol tradicional, hoje são HEDIONDOS (Art. 1º e Parágrafo Único): (1) Feminicídio autônomo (Art. 121-A CP — Lei 14.994/24); (2) Induzimento/instigação/auxílio a suicídio ou automutilação realizados por meio da rede de computadores/rede social/transmissão em tempo real (Lei 14.811/24); (3) Sequestro e cárcere privado contra menor de 18 anos (Art. 148 § 1º IV CP — Lei 14.811/24); (4) Tráfico de pessoas contra criança ou adolescente (Art. 149-A § 1º II CP — Lei 14.811/24); (5) Crimes do ECA ligados a cena de sexo explícito ou pornográfica com criança ou adolescente, nas formas que o parágrafo único, VII, indica (arts. 240, 241, 241-A, 241-B, 241-D e 244-A, redação da Lei 15.487/2026)!',
         pontosChave: [
-          'Atenção máxima à Lei nº 14.811/2024 (Medidas de Proteção contra Violência Infantil): inseriu no rol hediondo o cyberbullying/induzimento digital a suicídio, sequestro de menor de 18 anos, tráfico de criança/adolescente e crimes graves de exploração sexual infantil do ECA!',
+          'Atenção máxima à Lei nº 14.811/2024 (Medidas de Proteção contra Violência Infantil): inseriu no rol hediondo o induzimento digital a suicídio ou automutilação, sequestro de menor de 18 anos, tráfico de criança/adolescente e crimes graves de exploração sexual infantil do ECA!',
           'No Art. 1º, parágrafo único da Lei 8.072/90 também figuram: Genocídio, Posse/Porte de arma de fogo de uso PROIBIDO, Comércio Ilegal de Armas (Art. 17) e Tráfico Internacional de Armas (Art. 18) e Crime de Organização Criminosa quando direcionado à prática de crime hediondo ou equiparado!',
         ],
       },
@@ -359,7 +359,7 @@ export const TEORIA_APROFUNDAMENTO_LEG_ESP: Record<string, ConteudoAprofundadoTo
           'Nos crimes hediondos e equiparados, a Constituição veda fiança, graça e anistia, e a Lei 8.072/90 acrescenta a vedação de INDULTO. O prazo para interposição de recursos em liberdade NÃO é proibido — Art. 2º, § 3º autoriza o juiz a decidir fundamentadamente se o réu poderá apelar em liberdade em caso de sentença condenatória. Livramento condicional: regra geral exige cumprimento de > 2/3 da pena desde que NÃO seja reincidente específico em crimes dessa natureza (VEDADO absolutamente se houver resultado MORTE ou se for FEMINICÍDIO!).',
         pontosChave: [
           'Reincidência ESPECÍFICA em crime hediondo/equiparado proíbe o livramento condicional (Art. 83, V CP), mesmo sem resultado morte!',
-          'Invasão de privacidade vs Interceptação: organização criminosa voltada à prática de crime hediondo ou equiparado torna o próprio crime do Art. 2º da Lei 12.850/13 HEDIONDO!',
+          'A organização criminosa voltada à prática de crime hediondo ou equiparado torna o próprio crime do Art. 2º da Lei 12.850/13 HEDIONDO!',
         ],
       },
     ],
@@ -439,7 +439,7 @@ export const TEORIA_APROFUNDAMENTO_LEG_ESP: Record<string, ConteudoAprofundadoTo
         conteudo:
           'Competência da Justiça Federal na Lavagem (Art. 2º, III): SOMENTE quando praticada contra o Sistema Financeiro/Ordem Econômico-Financeira, em detrimento de bens/serviços/interesses da União ou quando a infração antecedente for de competência da Justiça Federal. Fora disso, julga a Justiça Estadual! Aliás, na recuperação de ativos, bens apreendidos podem ser alienados antecipadamente (Art. 4º, § 1º) para não perderem valor econômico (e viaturas/aeronaves apreendidas no tráfico podem ser usadas pelas forças policiais por autorização judicial!).',
         pontosChave: [
-          'STF Tema 990 (RE 1.055.941): É constitucional o compartilhamento dos relatórios de inteligência financeira da UIF/COAF (e da Receita Federal) com órgãos de persecução penal (MP e Polícia), SEM prévia autorização judicial!',
+          'STF Tema 990 (RE 1.055.941): É constitucional o compartilhamento dos relatórios de inteligência financeira da UIF/COAF (e da Receita Federal) com órgãos de persecução penal (MP e Polícia), SEM prévia autorização judicial! A requisição direta do relatório pela polícia ou pelo MP é outra discussão (Tema 1.404), e uma liminar do relator, de 27/3/2026, só a admite em procedimento formal já aberto.',
           'Causa de aumento de 1/3 a 2/3 na lavagem (Art. 1º, § 4º): se cometida de forma REITERADA, por intermédio de organização criminosa OU por meio da utilização de ATIVO VIRTUAL (criptomoedas — Lei 14.478/22!).',
         ],
       },
@@ -449,10 +449,10 @@ export const TEORIA_APROFUNDAMENTO_LEG_ESP: Record<string, ConteudoAprofundadoTo
       cenario:
         'COAF identifica movimentação atípica de R$ 8 milhões via corretoras de criptoativos ligada a ex-servidor e encaminha Relatório de Inteligência Financeira (RIF) diretamente à Polícia Federal sem autorização judicial prévia.',
       analisePassoAPasso: [
-        '1º — STF Tema 990: o compartilhamento espontâneo ou mediante requisição formal de RIF do COAF com a Polícia e o MP dispensa autorização judicial prévia (não inclui quebra de extrato bancário detalhado, que exige reserva de jurisdição!).',
+        '1º — STF Tema 990: o envio espontâneo de RIF do COAF à Polícia e ao MP dispensa autorização judicial prévia (não inclui quebra de extrato bancário detalhado, que exige reserva de jurisdição!).',
         '2º — Pela Lei nº 14.478/2022, a utilização de ativo virtual (criptoativos) para ocultar/dissimular valores constitui causa de AUMENTO de pena de 1/3 a 2/3 na lavagem!',
       ],
-      conclusaoBanca: 'RIF do COAF sem ordem judicial é válido (Tema 990 STF); uso de criptomoedas majora a lavagem em 1/3 a 2/3.',
+      conclusaoBanca: 'RIF enviado espontaneamente pelo COAF, sem ordem judicial, é válido (Tema 990 STF); uso de criptomoedas majora a lavagem em 1/3 a 2/3.',
     },
     jurisprudenciaVinculada: [
       'STF Tema 990 (RE 1.055.941): Constitucionalidade do compartilhamento de RIF do COAF com Polícia e MP sem prévia autorização judicial.',
@@ -516,13 +516,13 @@ export const TEORIA_APROFUNDAMENTO_LEG_ESP: Record<string, ConteudoAprofundadoTo
           'Art. 5º, XII CF/88 c/c Lei nº 9.296/96: A interceptação das comunicações telefônicas, informáticas e telemáticas exige CUMULATIVAMENTE (Art. 2º): (1) Indícios razoáveis de autoria/participação; (2) Prova que NÃO possa ser feita por outros meios disponíveis (SUBSIDIARIEDADE / ultima ratio!); (3) Infração punida com pena de RECLUSÃO (não cabe se o crime só tiver detenção — salvo se houver conexão eventual ou descoberta fortuita de crime conexo punido com detenção — STF!). Prazo: NÃO pode exceder 15 DIAS, renovável por igual período quantas vezes forem necessárias (STF: desde que motivada a indispensabilidade!).',
         pontosChave: [
           'Distinções fundamentais do STF: INTERCEPTAÇÃO (terceiro capta sem conhecimento dos dois interlocutores = exige ordem judicial); ESCUTA (terceiro capta com conhecimento de UM dos interlocutores); GRAVAÇÃO CLANDESTINA/AMBIENTAL (um dos próprios interlocutores grava a própria conversa = NÃO viola o Art. 5º XII, sendo LÍCITA para defesa ou prova penal, salvo violação de sigilo funcional/domiciliar — STF Tema 237!).',
-          'Captação Ambiental por Autoridade Policial/MP (Art. 8º-A — Pacote Anticrime): instalação de microfones/câmeras ocultas em ambiente fechado pela polícia EXIGE prévia autorização judicial, crime com pena MÁXIMA > 4 ANOS, prazo de 15 dias (+15d) e pode ser instalada inclusive durante a NOITE mediante operação dissimulada em caso de risco ou necessidade investigativa (STF validou)!',
+          'Captação Ambiental por Autoridade Policial/MP (Art. 8º-A — Pacote Anticrime): instalação de microfones/câmeras ocultas em ambiente fechado pela polícia EXIGE prévia autorização judicial, crime com pena MÁXIMA > 4 ANOS, prazo de 15 dias (+15d) e, quando necessário, a instalação pode ocorrer por operação policial disfarçada ou à NOITE, exceto na casa (§ 2º)!',
         ],
       },
       {
         titulo: '2. Crime do Art. 10 (Interceptação Ilegal) e Encontro Fortuito de Provas (Serendipidade)',
         conteudo:
-          'Constitui crime (Art. 10 — reclusão de 2 a 4 anos) realizar interceptação de comunicações ou captação ambiental SEM autorização judicial ou com objetivos não autorizados em lei. Já a chamada SERENDIPIDADE (Encontro Fortuito de Provas): quando durante uma interceptação telefônica judicialmente autorizada descobre-se outro crime NÃO listado originalmente no mandado ou envolvendo novo suspeito, essa prova é PLENAMENTE VÁLIDA (STF/STJ), inclusive se o novo crime descoberto for punido com detenção, desde que CONEXO com o investigado (ou sirva como notitia criminis para abertura de nova apuração se não conexo)!',
+          'Constitui crime realizar interceptação de comunicações SEM autorização judicial ou com objetivos não autorizados em lei (Art. 10) e fazer captação ambiental sem autorização judicial, quando exigida (Art. 10-A). Os dois têm reclusão de 2 a 4 anos e multa. Já a chamada SERENDIPIDADE (Encontro Fortuito de Provas): quando durante uma interceptação telefônica judicialmente autorizada descobre-se outro crime NÃO listado originalmente no mandado ou envolvendo novo suspeito, essa prova é PLENAMENTE VÁLIDA (STF/STJ), inclusive se o novo crime descoberto for punido com detenção, desde que CONEXO com o investigado (ou sirva como notitia criminis para abertura de nova apuração se não conexo)!',
         pontosChave: [
           'Quebra de DADOS / Registros de chamadas passadas (ERBs / contas de chamadas já ocorridas) NÃO se confunde com interceptação de fluxo de comunicação em tempo real (Art. 5º, XII), mas também se submete à reserva de jurisdição (STJ/STF).',
           'Pedido verbal: excepcionalmente admitido em caso de urgência, mas a decisão judicial será sempre escrita e fundamentada no prazo máximo de 24 horas.',

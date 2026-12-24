@@ -37,7 +37,7 @@ export const TEORIA_APROFUNDAMENTO_ADM: Record<string, ConteudoAprofundadoTopico
     },
     jurisprudenciaVinculada: [
       'STF Súmula 556 e STJ Súmula 42: Compete à Justiça Comum Estadual processar e julgar causas em que é parte sociedade de economia mista (exceto justiça trabalhista/eleitoral ou intervenção da União).',
-      'STF RE 599.628: Empresas estatais prestadoras de serviço público essencial em regime não concorrencial (ex: Correios, Infraero) submetem-se ao regime de precatórios.',
+      'STF, RE 220.906 (Correios) e ADPF 387: estatal que presta serviço público essencial, sem concorrência e sem distribuir lucros, paga por precatórios. No Tema 253 (RE 599.628), o STF negou esse regime à sociedade de economia mista que concorre no mercado ou distribui lucros.',
     ],
     mnemonicos: [
       {
@@ -252,7 +252,7 @@ export const TEORIA_APROFUNDAMENTO_ADM: Record<string, ConteudoAprofundadoTopico
         conteudo:
           'Pela Teoria do Órgão (ou da Imputação Volitiva, de Otto Gierke), a vontade do agente público é imputada diretamente à pessoa jurídica estatal, sem relação de mandato ou representação civil. Órgãos públicos não possuem personalidade jurídica própria, nem patrimônio autônomo — mas os órgãos independentes e autônomos possuem capacidade processual limitada (personalidade judiciária) para defender suas prerrogativas institucionais em juízo (ex: Mesas das Casas Legislativas, Ministério Público).',
         pontosChave: [
-          'Quanto à posição estatal: Independentes (Presidência, STF, Congressos), Autônomos (Ministérios, Secretarias Estaduais), Superiores (Delegacias-Gerais, Coordenadorias) e Subalternos (Seções, Almoxarifados).',
+          'Quanto à posição estatal: Independentes (Presidência, STF, Congresso), Autônomos (Ministérios, Secretarias Estaduais), Superiores (Delegacias-Gerais, Coordenadorias) e Subalternos (Seções, Almoxarifados).',
           'Súmula 525 STJ: A Câmara de Vereadores não possui personalidade jurídica, apenas personalidade judiciária, somente podendo demandar em juízo para defender os seus direitos institucionais.',
         ],
       },
@@ -309,7 +309,7 @@ export const TEORIA_APROFUNDAMENTO_ADM: Record<string, ConteudoAprofundadoTopico
         explicacao: 'A Teoria do Órgão supera as teorias civilistas do mandato e da representação, imputando diretamente a conduta ao ente estatal.',
       },
       {
-        pergunta: 'O prazo máximo da tutela/controle finalístico exercido pelo Ministério supervisor sobre uma autarquia caracteriza:',
+        pergunta: 'A tutela (controle finalístico) que o Ministério supervisor exerce sobre uma autarquia caracteriza:',
         opcoes: [
           'Vinculação administrativa (controle finalístico), sem subordinação hierárquica.',
           'Relação de hierarquia e poder disciplinar direto sobre o dirigente autárquico.',
@@ -339,7 +339,7 @@ export const TEORIA_APROFUNDAMENTO_ADM: Record<string, ConteudoAprofundadoTopico
           'Penalidades disciplinares (Art. 127): Advertência, Suspensão (até 90 dias, convertível em multa de 50% por dia se houver conveniência para o serviço), Demissão, Cassação de aposentadoria/disponibilidade, Destituição de cargo em comissão e Destituição de função comissionada. Prescrição da ação disciplinar (Art. 142): 5 ANOS (demissão/cassação/destituição); 2 ANOS (suspensão); 180 DIAS (advertência). O prazo corre da data em que o fato se tornou CONHECIDO pela Administração (Súmula 635 STJ).',
         pontosChave: [
           'Súmula 635 STJ: Os prazos prescricionais do art. 142 da Lei 8.112/90 iniciam-se na data em que a autoridade competente para a abertura do processo administrativo tomar conhecimento do fato.',
-          'Quando a infração disciplinar também constituir crime, aplicam-se os prazos de prescrição previstos na lei penal (Art. 142, § 2º) — inclusive se não houver processo criminal em curso (Jurisprudência STJ, salvo prescrição abstrata quando não há denúncia).',
+          'Quando a infração disciplinar também constituir crime, aplicam-se os prazos de prescrição previstos na lei penal (Art. 142, § 2º), mesmo que não haja processo criminal em curso (STJ).',
           'Abertura de sindicância contraditória ou instauração de PAD INTERROMPE a prescrição até a decisão final por autoridade competente (por no máximo 140 dias de prazo legal do PAD, retomando o curso inteiro depois — Súmula 635/STJ).',
         ],
       },
@@ -498,7 +498,7 @@ export const TEORIA_APROFUNDAMENTO_ADM: Record<string, ConteudoAprofundadoTopico
       {
         titulo: '2. Controle da Administração (Tribunais de Contas) & Nova Improbidade (Lei 14.230/21)',
         conteudo:
-          'Controle interno integra cada Poder (Controladoria); Controle externo cabe ao Poder Legislativo com auxílio técnico do Tribunal de Contas (TCU / TCE — Art. 70 e 71 CF). Atenção à Súmula Vinculante 3 STF: nos processos perante o TCU assegura-se contraditório e ampla defesa quando da decisão puder resultar anulação ou revogação de ato administrativo que beneficie o interessado, EXCETUADA a apreciação da legalidade do ato de concessão INICIAL de aposentadoria, reforma e pensão (que é ato complexo e só precisa de contraditório se passar de 5 anos no TCU — Tema 445 STF).',
+          'Controle interno integra cada Poder (Controladoria); Controle externo cabe ao Poder Legislativo com auxílio técnico do Tribunal de Contas (TCU / TCE — Art. 70 e 71 CF). Atenção à Súmula Vinculante 3 STF: nos processos perante o TCU assegura-se contraditório e ampla defesa quando da decisão puder resultar anulação ou revogação de ato administrativo que beneficie o interessado, EXCETUADA a apreciação da legalidade do ato de concessão INICIAL de aposentadoria, reforma e pensão (que é ato complexo). Pelo Tema 445 do STF, o Tribunal de Contas tem 5 anos, contados da chegada do processo, para julgar a legalidade. Passado esse prazo, o ato se considera registrado.',
         pontosChave: [
           'Lei de Improbidade (14.230/21): Dolo específico obrigatório em TODOS os tipos; fim da improbidade culposa; prescrição geral de 8 ANOS da ocorrência do fato; legitimidade ativa compartilhada (STF ADI 7042 devolveu legitimidade à Fazenda Pública além do MP!).',
           'Sanções de Improbidade pós-2021: Art. 9º (Enriquecimento ilícito) = suspensão direitos políticos até 14 anos; Art. 10 (Lesão ao erário) = até 12 anos; Art. 11 (Princípios — rol taxativo) = SEM suspensão de direitos políticos (apenas multa civil até 24x remuneração e proibição de contratar até 4 anos!).',

@@ -210,7 +210,7 @@ export const TEORIA_EXPANSAO_PROFUNDA_1: Record<string, TopicoTeoriaItem[]> = {
       titulo: 'Agentes Públicos, Regime Constitucional (Arts. 37–41) & Lei nº 8.112/1990',
       subtitulo: 'Provimento, Vacância, Estabilidade (3 anos), Acumulação de Cargos e PAD',
       artigosOuFundamentos: [
-        'Art. 37, XVI CF (Acumulação remunerada permitida se compatibilidade de horários): 2 de professor; 1 de professor + 1 técnico/científico; 2 privativos de profissionais de saúde com profissões regulamentadas (EC 101/19 estendeu aos militares estaduais)',
+        'Art. 37, XVI CF (Acumulação remunerada permitida se compatibilidade de horários): 2 de professor; 1 de professor + 1 de qualquer natureza (EC 138/2025); 2 privativos de profissionais de saúde com profissões regulamentadas (EC 101/19 estendeu aos militares estaduais)',
         'Formas de Provimento (Lei 8.112/90): Nomeação (único originário), Promoção, Readaptação, Reversão, Aproveitamento, Reintegração e Recondução (PAN 4R)',
         'Estabilidade (Art. 41 CF): 3 anos de efetivo exercício + avaliação especial de desempenho; perda por sentença transitada em julgado, PAD com ampla defesa, avaliação periódica insuficiente ou excesso de despesa com pessoal (Art. 169 §4º)',
         'Prazos Lei 8.112/90: Posse = 30 dias da publicação; Exercício = 15 dias da posse; Sindicância = 30+30d; PAD = 60+60d',
@@ -382,7 +382,7 @@ export const TEORIA_EXPANSAO_PROFUNDA_1: Record<string, TopicoTeoriaItem[]> = {
         'Habeas Corpus (Art. 5º LXVIII CF / Art. 647 CPP): Ação autônoma de impugnação, gratuita, dispensa advogado, cabível para proteger liberdade de locomoção contra ilegalidade ou abuso de poder (NÃO cabe contra pena exclusivamente de multa — Súmula 693 STF)',
       ],
       resumoDoutrinario:
-        'Distinguir o cabimento de Apelação (sentenças definitivas de condenação/absolvição e impronúncia) e de RESE (decisões interlocutórias listadas taxativamente no Art. 581, como rejeição da denúncia, pronúncia, concessão/revogação de prisão preventiva ou liberdade provisória) é essencial em provas de Polícia Civil e Federal. No Habeas Corpus, memorize as Súmulas do STF: não cabe HC quando já extinta a pena privativa de liberdade (Súmula 695), nem contra decisão condenatória a pena de multa (Súmula 693), nem contra punição disciplinar militar quanto ao mérito (Art. 142, §2º CF — mas cabe para analisar legalidade/competência!).',
+        'Distinguir o cabimento de Apelação (sentenças definitivas de condenação/absolvição e impronúncia) e de RESE (decisões interlocutórias listadas taxativamente no Art. 581, como rejeição da denúncia, pronúncia, indeferimento ou revogação da prisão preventiva e concessão de liberdade provisória) é essencial em provas de Polícia Civil e Federal. No Habeas Corpus, memorize as Súmulas do STF: não cabe HC quando já extinta a pena privativa de liberdade (Súmula 695), nem contra decisão condenatória a pena de multa (Súmula 693), nem contra punição disciplinar militar quanto ao mérito (Art. 142, §2º CF — mas cabe para analisar legalidade/competência!).',
       armadilhaBanca:
         'Afirmar que não cabe Habeas Corpus em hipótese alguma contra punição disciplinar militar — ERRADO! O STF admite HC para verificar pressupostos de legalidade (hierarquia, competência, tipicidade disciplinar), vedando apenas o mérito.',
       questoesRelacionadasIds: [],

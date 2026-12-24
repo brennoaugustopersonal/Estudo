@@ -621,14 +621,14 @@ export const ARTIGOS_EXPANSAO_POR_DIPLOMA: Record<string, ArtigoLeiSeca[]> = {
   'ctb-lei-9503': [
     {
       id: 'ctb-art24-14599',
-      numero: 'CTB, Art. 24 (Lei nº 14.599/2023)',
-      epigrafe: 'Competências Municipais de Trânsito Ampliadas',
+      numero: 'CTB, Art. 24, VI (Lei nº 14.599/2023)',
+      epigrafe: 'Fiscalização de Trânsito pelo Município',
       texto:
-        'Compete aos órgãos e entidades executivos de trânsito dos Municípios, no âmbito de sua circunscrição, planejar, projetar, regulamentar e operar o trânsito, fiscalizar autuar e aplicar medidas administrativas e penalidades por infrações de circulação, estacionamento, parada, excesso de peso/dimensões e fiscalização concorrente de alcoolemia e habilitação.',
+        'Compete aos órgãos e entidades executivos de trânsito dos Municípios, no âmbito de sua circunscrição: executar a fiscalização de trânsito em vias terrestres, edificações de uso público e edificações privadas de uso coletivo, autuar e aplicar as penalidades de advertência por escrito e multa e as medidas administrativas cabíveis pelas infrações previstas neste Código, excetuadas aquelas de competência privativa dos órgãos ou entidades executivos de trânsito dos Estados e do Distrito Federal previstas no § 2º do art. 22 deste Código.',
       grifos: [
-        { trecho: 'fiscalização concorrente de alcoolemia e habilitação', tipo: 'EXCECAO', nota: 'A Lei nº 14.599/2023 consolidou a atuação municipal concorrente em infrações de alcoolemia (165/165-A) e segurança veicular.' },
+        { trecho: 'excetuadas aquelas de competência privativa dos órgãos ou entidades executivos de trânsito dos Estados e do Distrito Federal', tipo: 'EXCECAO', nota: 'Privativas do Estado: arts. 165-D, 233, 240, 241, 242, 243 e 330, § 5º. Privativas do Município (art. 24, § 4º): arts. 95, 181 a 183, 218, 219, 231, V e X, 245, 246 e 279-A. As demais são concorrentes.' },
       ],
-      lacunas: ['Municípios', 'circulação, estacionamento, parada', 'alcoolemia'],
+      lacunas: ['Municípios', 'advertência por escrito e multa', '§ 2º do art. 22'],
       disciplinaId: 'legislacao-transito',
       topicoRelacionado: 'SNT e Competências Municipais',
       incidencia: 'ALTISSIMA',

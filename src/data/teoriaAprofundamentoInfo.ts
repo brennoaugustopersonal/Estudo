@@ -12,7 +12,7 @@ export const TEORIA_APROFUNDAMENTO_INFO: Record<string, ConteudoAprofundadoTopic
           'As bancas cobram literalmente a função e a porta dos protocolos TCP/IP: (1) HTTP (porta 80) = transferência de hipertexto em texto claro; HTTPS (porta 443) = HTTP sobre TLS/SSL (criptografia + autenticidade com certificado digital + integridade!); (2) DNS (porta 53 — UDP/TCP) = resolve nomes de domínio ("pf.gov.br") em endereços IP; (3) DHCP = atribui automaticamente IP, máscara de sub-rede, gateway padrão e DNS na rede local; (4) FTP (portas 20/21) = transferência de arquivos; SSH (porta 22) = acesso remoto criptografado (substitui o inseguro Telnet porta 23!); (5) Protocolos de E-MAIL: SMTP (portas 25/587/465) = ENVIO de e-mails (Sua Mensagem Tá Partindo!); POP3 (porta 110 / 995 segura) = RECEBIMENTO com download local (regra padrão: baixa e apaga do servidor); IMAP (porta 143 / 993 segura) = RECEBIMENTO com sincronização em tempo real diretamente no servidor!',
         pontosChave: [
           'VPN (Virtual Private Network): cria túnel criptografado seguro sobre uma rede pública (Internet), garantindo confidencialidade e integridade no acesso remoto a sistemas policiais restritos.',
-          'Intranet vs Extranet vs Internet: Intranet = rede privada interna (acesso restrito a servidores da PC/PF); Extranet = acesso controlado externo de parceiros/usuários autorizados à rede privada interna (ex: delegado acessando via VPN de casa).',
+          'Intranet vs Extranet vs Internet: Intranet = rede privada interna (acesso restrito a servidores da PC/PF); Extranet = parte da rede interna aberta, com controle, a parceiros externos (ex: fornecedor ou órgão conveniado que consulta um sistema). O servidor que entra na intranet de casa, por VPN, continua usando a intranet.',
         ],
       },
       {
@@ -117,7 +117,7 @@ export const TEORIA_APROFUNDAMENTO_INFO: Record<string, ConteudoAprofundadoTopic
       conclusaoBanca: 'Incremental exige todos os backups desde o último completo; $ trava linha/coluna ao arrastar.',
     },
     jurisprudenciaVinculada: [
-      'Boas Práticas NBR ISO/IEC 27002 (Segurança da Informação): Regra de backup 3-2-1 (3 cópias, 2 mídias distintas, 1 cópia fora do local físico / nuvem imutável contra ransomware).',
+      'NBR ISO/IEC 27002: recomenda cópias de segurança testadas e guardadas em local distinto. Prática de mercado: regra de backup 3-2-1 (3 cópias, 2 mídias distintas, 1 cópia fora do local físico / nuvem imutável contra ransomware).',
     ],
     mnemonicos: [
       {
@@ -189,7 +189,7 @@ export const TEORIA_APROFUNDAMENTO_INFO: Record<string, ConteudoAprofundadoTopic
     exemploAplicado: {
       titulo: 'Casos Sistemas Operacionais — chmod 750 no Linux & Limite de 4 GB do FAT32',
       cenario:
-        'Perito copia imagem forense de 12 GB para pendrive formatado em FAT32 e recebe erro de espaço insuficiente mesmo com 64 GB livres; em paralelo, analisa servidor Linux onde um script tem permissão "rwxr-x---".',
+        'Perito copia imagem forense de 12 GB para pendrive formatado em FAT32 e recebe erro de arquivo grande demais, mesmo com 64 GB livres; em paralelo, analisa servidor Linux onde um script tem permissão "rwxr-x---".',
       analisePassoAPasso: [
         '1º — FAT32 não suporta arquivos individuais maiores que 4 GB (necessário formatar em NTFS ou exFAT para copiar arquivos de 12 GB!).',
         '2º — "rwxr-x---" no Linux equivale em octal a: rwx (4+2+1=7), r-x (4+0+1=5), --- (0) -> chmod 750!',

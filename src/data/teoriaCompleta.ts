@@ -98,8 +98,8 @@ const TEORIA_BASE_DATA: ModuloDisciplinaTeoria[] = [
           colunas: ['Ano', 'Marco Histórico', 'Significado / Efeito'],
           linhas: [
             ['1852', 'Fundação Fluvial', 'Instalação do povoado na margem direita do Rio Tocantins por Frei Manoel Procópio.'],
-            ['1856', 'Freguesia / Distrito', 'Criação da Freguesia de Santa Teresa de Imperatriz pela Província do Maranhão.'],
-            ['1882', 'Vila Autônoma', 'Desmembramento de Carolina e elevação à condição de Vila de Imperatriz.'],
+            ['1856', 'Elevação a vila', 'Lei Provincial nº 398, de 27 de agosto: Vila Nova da Imperatriz, com território desmembrado de Chapada (atual Grajaú).'],
+            ['1862', 'Nome atual', 'Lei Provincial nº 631, de 5 de dezembro: a vila passa a chamar-se Imperatriz.'],
             ['1924', 'Elevação a Cidade', 'Lei Estadual nº 1.179 concede foro de cidade a Imperatriz.'],
             ['1958-60', 'Abertura da BR-010', 'Construção da Rodovia Belém-Brasília rompe o isolamento fluvial e deflagra o boom migratório.'],
           ],
@@ -752,11 +752,11 @@ const TEORIA_BASE_DATA: ModuloDisciplinaTeoria[] = [
         artigosOuFundamentos: [
           'Art. 144, § 4º CF/88 e Lei 8.508/06: Polícia Civil é órgão permanente do Poder Executivo estadual, dirigida por Delegado de Polícia de carreira',
           'Atribuição: Polícia judiciária e apuração de infrações penais, exceto as militares e as de competência da União',
-          'Princípios institucionais: Hierarquia, disciplina, indivisibilidade funcional e autonomia técnico-investigativa',
+          'Princípios institucionais (art. 3º): respeito ao Estado Democrático de Direito, defesa da cidadania e dos direitos humanos, hierarquia, disciplina, legalidade e probidade',
           'Regime disciplinar: Toda sanção disciplinar (advertência, suspensão, demissão) exige devido processo legal, contraditório e ampla defesa',
         ],
         resumoDoutrinario:
-          'A Polícia Civil do Estado do Maranhão integra o Poder Executivo estadual (subordinada ao Governador do Estado) e exerce função essencial à Justiça na investigação criminal e formalização do inquérito policial. O Oficial Investigador de Polícia atua sob coordenação da autoridade policial em diligências de campo, oitivas, cumprimento de mandados e preservação de provas.',
+          'A Polícia Civil do Estado do Maranhão integra o Poder Executivo estadual (subordinada ao Governador do Estado) e é, pelo art. 1º da lei, essencial à justiça e indispensável à segurança pública. O Oficial Investigador de Polícia atua sob coordenação da autoridade policial em diligências de campo, oitivas, cumprimento de mandados e preservação de provas.',
         armadilhaBanca:
           'Dizer que a Polícia Civil é vinculada ao Poder Judiciário ou que pode ser chefiada por oficial militar. Ambas são inconstitucionais.',
         questoesRelacionadasIds: ['cebraspe-pcma-estatuto-01'],
