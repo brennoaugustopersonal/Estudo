@@ -97,7 +97,7 @@ export const AULAS_AGUA_POLUICAO = [
     dicas: ['Vazão alta tem permanência baixa.', 'Se a questão dá nível e pede vazão, procure a curva-chave.'],
     pegadinhas: [['Cheia de 100 anos pode se repetir no ano seguinte.', 'Achar que só volta depois de um século.'], ['Curva-chave vale para uma seção.', 'Usar a mesma curva em outro posto.'], ['Q95 é vazão de referência para época de pouca água.', 'Ler Q95 como cheia.']],
     armadilha: 'O risco cresce com a vida útil. Obra projetada para TR de 50 anos e usada por 50 anos tem cerca de 64% de chance de enfrentar ao menos um evento igual ou maior.',
-    exemplo: { titulo: 'Risco em dez anos', cenario: 'Uma ponte foi projetada para cheia com TR de 100 anos. Qual o risco de ela ser igualada ou superada em dois anos?', passos: ['P anual = 1/100 = 0,01.', 'Chance de não ocorrer em um ano: 0,99.', 'Em dois anos: 0,99 x 0,99 = 0,9801.', 'Risco: 1 - 0,9801 = 0,0199, cerca de 2%.'], conclusao: 'O risco anual é pequeno, mas se acumula ao longo da vida útil da obra.' },
+    exemplo: { titulo: 'Risco em dois anos', cenario: 'Uma ponte foi projetada para cheia com TR de 100 anos. Qual o risco de ela ser igualada ou superada em dois anos?', passos: ['P anual = 1/100 = 0,01.', 'Chance de não ocorrer em um ano: 0,99.', 'Em dois anos: 0,99 x 0,99 = 0,9801.', 'Risco: 1 - 0,9801 = 0,0199, cerca de 2%.'], conclusao: 'O risco anual é pequeno, mas se acumula ao longo da vida útil da obra.' },
     quiz: [['Um evento com probabilidade anual de 4% tem tempo de retorno de:', ['4 anos', '25 anos', '40 anos', '96 anos'], 1, '1 ÷ 0,04 = 25.'], ['A relação entre cota e vazão de uma seção é a:', ['curva de permanência', 'curva-chave', 'isoieta', 'curva de dupla massa'], 1, 'Também chamada curva cota-descarga.']],
   }),
   aula({

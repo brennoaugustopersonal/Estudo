@@ -40,7 +40,7 @@ export const AULA_MA_PROVINCIA = aula({
     titulo: 'Duas companhias, dois resultados',
     colunas: ['Ponto', 'Companhia do Maranhão (1682)', 'Companhia do Grão-Pará e Maranhão (1755)'],
     linhas: [
-      ['Quem criou', 'Coroa, no reinado de D. Pedro II de Portugal', 'Marquês de Pombal'],
+      ['Quem criou', 'Coroa, na regência de D. Pedro, futuro Pedro II de Portugal', 'Marquês de Pombal'],
       ['Produto que marcou', 'Nenhum: faltaram navios e mercadorias', 'Algodão e arroz'],
       ['Mão de obra', 'Prometeu africanos e entregou poucos', 'Trouxe africanos em grande número'],
       ['Efeito', 'Revolta de Bequimão (1684)', 'Enriquecimento da elite de São Luís'],

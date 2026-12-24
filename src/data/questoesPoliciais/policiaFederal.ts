@@ -91,7 +91,7 @@ export const BATERIAS_POLICIA_FEDERAL: BateriaDeAula[] = [
 
   bateria('prf-carreira-competencias', 'legislacao-especial', CARREIRA_PRF,
     ce('A investidura no cargo de Policial Rodoviário Federal ocorre no padrão inicial da Terceira Classe.', 'C', 'Lei nº 9.654/1998, art. 3º, § 3º, regra em vigor desde 2013.'),
-    ce('Compete à Polícia Rodoviária Federal exercer, com exclusividade, a polícia judiciária da União.', 'E', 'Essa exclusividade é da Polícia Federal (CF, art. 144, § 1º, IV). A PRF faz o patrulhamento ostensivo das rodovias federais.'),
+    ce('Compete à Polícia Rodoviária Federal exercer, com exclusividade, a polícia judiciária da União.', 'E', 'Essa exclusividade é da Polícia Federal (CF, art. 144, § 1º, IV). A PRF faz o policiamento ostensivo das rodovias, ferrovias e hidrovias federais.'),
     ce('Progressão é a passagem do último padrão de uma classe para o primeiro da classe seguinte.', 'E', 'Essa é a promoção. Progressão é a mudança de padrão dentro da mesma classe (Decreto nº 8.282/2014, art. 2º).'),
     ce('A progressão na carreira da PRF exige doze meses de efetivo exercício no padrão e avaliação de desempenho satisfatória.', 'C', 'O art. 4º, I, do Decreto nº 8.282/2014 exige os dois requisitos juntos.'),
     ce('Em acidente, o primeiro agente policial a tomar conhecimento pode autorizar a remoção de feridos e veículos sem exame do local, se estiverem na via e prejudicarem o tráfego.', 'C', 'É a regra do art. 1º da Lei nº 5.970/1973, com registro em boletim de ocorrência.'),

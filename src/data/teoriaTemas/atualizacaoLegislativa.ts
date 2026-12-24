@@ -119,7 +119,7 @@ export const MODULO_ATUALIZACAO_LEGISLATIVA: ModuloDisciplinaTeoria = {
         ],
         [
           'Progressão de regime',
-          'Regra geral: ao menos 1/6 da pena e mérito. Com violência ou grave ameaça: 25% o primário e 30% o reincidente. Reincidente sem violência: 20%. Hediondo: 70% o primário e 80% o reincidente específico. Hediondo com morte: 75% e 85%, sem livramento condicional. Também 75% para quem comanda organização criminosa voltada a hediondo e para o feminicídio de réu primário. Para fatos até 24/3/2026, valem as frações do Pacote Anticrime (16% a 70%).',
+          'Regra geral: ao menos 1/6 da pena e mérito. Com violência ou grave ameaça: 25% o primário e 30% o reincidente. Reincidente sem violência: 20%. Hediondo: 70% o primário e 80% o reincidente específico. Hediondo com morte: 75% e 85%, sem livramento condicional. Também 75% para quem comanda organização criminosa voltada a hediondo e para o feminicídio de réu primário. Para fatos até 24/3/2026, valem as frações do Pacote Anticrime (16% a 70%). A regra geral de 1/6 é da Lei 15.402 e só alcança fatos posteriores a 8/5/2026; até ali, o primário sem violência segue com 16%.',
           ['Requisitos objetivos mais graves não retroagem.'],
         ],
         [
