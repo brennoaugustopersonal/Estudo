@@ -128,7 +128,7 @@ export const TEORIA_APROFUNDAMENTO_BASICAS_TRANSITO: Record<string, ConteudoApro
         ],
         corretaIndex: 1,
         explicacao:
-          '"Analisar" é VTD, portanto "se" é partícula apassivadora e "todas as imagens" é sujeito paciente plural (Todas as imagens foram analisadas). Em (A), "dever" auxiliar de "haver" existencial fica no singular ("Deve haver"). Em (C), "tratar-se de" é impessoalizado por IIS ("Trata-se").',
+          '"Analisar" é VTD, portanto "se" é partícula apassivadora e "todas as imagens" é sujeito paciente plural (Todas as imagens foram analisadas). Nas outras, "dever" auxiliar de "haver" existencial fica no singular ("Deve haver"), e "tratar-se de" tem sujeito indeterminado e também fica no singular ("Trata-se").',
       },
       {
         pergunta:

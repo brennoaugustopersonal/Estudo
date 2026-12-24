@@ -1,4 +1,5 @@
 import { Questao } from '../types';
+import { embaralharAlternativas } from '../utils/ordemEstavel';
 
 type LacunaSpec = {
   topicoId: string;
@@ -2220,14 +2221,7 @@ export const QUESTOES_EXPANSAO_LACUNAS: Questao[] = LACUNAS_SPECS.flatMap((spec,
     topicoId: spec.topicoId,
     topicoNome: spec.topicoNome,
     enunciado: item.enunciado,
-    alternativas: [
-      { letra: 'A', texto: item.opcoes[0] },
-      { letra: 'B', texto: item.opcoes[1] },
-      { letra: 'C', texto: item.opcoes[2] },
-      { letra: 'D', texto: item.opcoes[3] },
-    ],
-    gabaritoOficial: item.gabarito,
-    justificativaAlternativas: item.justificativas,
+    ...embaralharAlternativas(item.id, item.opcoes, item.gabarito, item.justificativas),
     explicacao: item.explicacao,
     conceitoChave: item.conceitoChave,
     padraoCobranca: `${spec.banca} — Fixação conceitual e aplicação prática de ${spec.topicoNome}`,

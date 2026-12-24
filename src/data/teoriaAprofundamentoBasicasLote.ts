@@ -372,7 +372,7 @@ export const TEORIA_APROFUNDAMENTO_BASICAS_LOTE: Record<string, ConteudoAprofund
           'O decreto onde prevê o prazo foi revogado.',
         ],
         corretaIndex: 0,
-        explicacao: 'Quem se submete, submete-se A algo -> preposição "a" deslocada antes de "que". Em B há artigo proibido após cujo; em C "onde" refere-se a documento.',
+        explicacao: 'Quem se submete, submete-se A algo -> preposição "a" deslocada antes de "que". Nas outras, há artigo proibido depois de "cujo" e "onde" retomando documento, que não é lugar.',
       },
       {
         pergunta: 'Em qual frase o verbo "assistir" está empregado no sentido de "presenciar/ver" conforme a norma padrão?',
@@ -461,7 +461,7 @@ export const TEORIA_APROFUNDAMENTO_BASICAS_LOTE: Record<string, ConteudoAprofund
           'O condutor, entretanto, recusou o exame de alcoolemia.',
         ],
         corretaIndex: 0,
-        explicacao: 'Na opção A há uma vírgula proibida separando o núcleo do sujeito ("Todos os servidores...") de seu verbo ("deverão").',
+        explicacao: 'Há uma vírgula proibida separando o núcleo do sujeito ("Todos os servidores...") de seu verbo ("deverão").',
       },
     ],
   },

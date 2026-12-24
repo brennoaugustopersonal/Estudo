@@ -493,10 +493,10 @@ export const TEORIA_NOVOS_MODULOS_COMPLETOS: ModuloDisciplinaTeoria[] = [
         ],
         miniQuizFixacao: [
           {
-            pergunta: 'Qual tipo de imagem é SEMPRE formada pelo espelho retrovisor externo convexo?',
-            opcoes: ['Real, invertida e maior', 'Virtual, direita e menor', 'Virtual, direita e igual', 'Real, direita e menor'],
+            pergunta: 'Um mergulhador está a 20 m de profundidade em água doce (densidade 1.000 kg/m³; g = 10 m/s²). Qual é a pressão exercida só pela coluna de água?',
+            opcoes: ['20.000 Pa', '200.000 Pa', '2.000.000 Pa', '2.000 Pa'],
             corretaIndex: 1,
-            explicacao: 'Espelho convexo sempre produz imagem virtual, direita e menor (amplo campo visual).',
+            explicacao: 'Pela lei de Stevin, p = ρ·g·h = 1.000 × 10 × 20 = 200.000 Pa, cerca de 2 atm. A pressão total soma ainda a atmosférica.',
           },
         ],
         armadilhaBanca: 'Trocar espelho convexo por côncavo no retrovisor ou confundir pressão com força no princípio de Pascal.',
@@ -624,10 +624,10 @@ export const TEORIA_NOVOS_MODULOS_COMPLETOS: ModuloDisciplinaTeoria[] = [
         ],
         miniQuizFixacao: [
           {
-            pergunta: 'Qual é a única penalidade prevista no Decreto nº 1.171/1994 para aplicação pela Comissão de Ética?',
-            opcoes: ['Advertência', 'Censura', 'Suspensão de até 15 dias', 'Repreensão verbal'],
+            pergunta: 'Segundo o Decreto nº 1.171/1994, o servidor que deixa pessoas esperando solução em longas filas pratica:',
+            opcoes: ['apenas uma falha de organização do setor, sem reflexo ético', 'atitude contra a ética, ato de desumanidade e grave dano moral aos usuários', 'crime de prevaricação', 'ato de improbidade administrativa'],
             corretaIndex: 1,
-            explicacao: 'Nos termos do inciso XXII do Decreto 1.171/94, a pena aplicável pela Comissão de Ética é exclusivamente a censura.',
+            explicacao: 'Regra deontológica X do Decreto 1.171/94: deixar pessoas à espera, em longas filas ou outro atraso, não é só atitude contra a ética ou desumanidade, mas principalmente grave dano moral aos usuários.',
           },
         ],
         armadilhaBanca: 'Atribuir penalidades da Lei 8.112/90 (advertência/suspensão/demissão) à Comissão de Ética do Decreto 1.171/94.',
@@ -843,10 +843,10 @@ export const TEORIA_NOVOS_MODULOS_COMPLETOS: ModuloDisciplinaTeoria[] = [
         ],
         miniQuizFixacao: [
           {
-            pergunta: 'Qual a largura máxima da faixa de fronteira definida pelo art. 20, §2º da CF/88?',
-            opcoes: ['50 km', '100 km', '150 km', '200 km'],
+            pergunta: 'Quais países da América do Sul NÃO fazem fronteira com o Brasil?',
+            opcoes: ['Peru e Bolívia', 'Paraguai e Suriname', 'Chile e Equador', 'Colômbia e Guiana'],
             corretaIndex: 2,
-            explicacao: 'Art. 20, §2º da CF/88: faixa de até 150 km de largura ao longo das fronteiras terrestres.',
+            explicacao: 'Chile e Equador são os únicos países sul-americanos sem fronteira com o Brasil.',
           },
         ],
         armadilhaBanca: 'Confundir matriz energética com elétrica ou incluir Chile/Equador como vizinhos diretos do Brasil.',
@@ -1335,10 +1335,10 @@ export const TEORIA_NOVOS_MODULOS_COMPLETOS: ModuloDisciplinaTeoria[] = [
         ],
         miniQuizFixacao: [
           {
-            pergunta: 'Qual fecho deve ser usado em um ofício encaminhado por um agente a um Ministro de Estado?',
-            opcoes: ['Atenciosamente,', 'Respeitosamente,', 'Cordialmente,', 'Sem mais,'],
+            pergunta: 'Pelo Manual de Redação da Presidência, o pronome de tratamento leva o verbo para:',
+            opcoes: ['a 2ª pessoa do plural, como em "Vossa Senhoria conheceis"', 'a 3ª pessoa, como em "Vossa Senhoria designará"', 'a 2ª pessoa do singular, por se dirigir ao destinatário', 'a 1ª pessoa do plural, por modéstia'],
             corretaIndex: 1,
-            explicacao: 'Para autoridade de hierarquia superior, utiliza-se exclusivamente "Respeitosamente,".',
+            explicacao: 'O pronome de tratamento se refere à pessoa com quem se fala, mas a concordância é sempre na 3ª pessoa: "Vossa Senhoria designará seu substituto".',
           },
         ],
         armadilhaBanca: 'Manter "memorando/aviso" separados, concordar pronome de tratamento na 2ª pessoa ou concordar adjetivo no feminino por causa da palavra "Excelência".',
@@ -1910,10 +1910,10 @@ export const TEORIA_NOVOS_MODULOS_COMPLETOS: ModuloDisciplinaTeoria[] = [
         ],
         miniQuizFixacao: [
           {
-            pergunta: 'Conforme a Lei nº 13.060/2014, é lícito atirar contra pessoa em fuga que esteja desarmada?',
-            opcoes: ['Sim, em qualquer crime grave', 'Não, salvo se representar risco imediato de morte ou lesão', 'Sim, após gritar "parado"', 'Sim, se for reincidente'],
+            pergunta: 'Pela Lei nº 13.060/2014, se o uso da força ferir alguém, o agente deve garantir:',
+            opcoes: ['atendimento só depois da perícia no local', 'assistência e socorro médico imediatos ao ferido e aviso à família', 'socorro apenas se o ferido não resistiu à abordagem', 'transporte à delegacia antes do hospital'],
             corretaIndex: 1,
-            explicacao: 'Art. 2º, parágrafo único, I da Lei 13.060/2014: vedado contra pessoa em fuga desarmada sem risco imediato.',
+            explicacao: 'Art. 6º da Lei 13.060/2014: assistência e socorro médico imediatos aos feridos e comunicação do ocorrido à família ou à pessoa por eles indicada.',
           },
         ],
         armadilhaBanca: 'Autorizar tiro em fura-bloqueio sem risco imediato ou exigir escalonamento rígido diante de ameaça letal iminente.',

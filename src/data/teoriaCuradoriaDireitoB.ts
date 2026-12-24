@@ -511,7 +511,7 @@ export const CURADORIA_DIREITO_B: Record<string, CuradoriaTopicoTeoria> = {
           'oportunidade, discricionariedade e autoexecutoriedade',
         ],
         corretaIndex: 0,
-        explicacao: 'São os princípios da Portaria 4.226/2010. A segunda opção traz os princípios da Administração (art. 37 da CF); as demais misturam bases militares e atributos do ato administrativo.',
+        explicacao: 'São os princípios da Portaria 4.226/2010. Legalidade, impessoalidade, moralidade, publicidade e eficiência são os princípios da Administração (art. 37 da CF); as demais misturam bases militares e atributos do ato administrativo.',
       },
     ],
   },

@@ -1,4 +1,5 @@
 import { Questao } from '../types';
+import { embaralharAlternativas } from '../utils/ordemEstavel';
 
 type ItemPctoSpec = {
   id: string;
@@ -18,7 +19,6 @@ type ItemPctoSpec = {
 };
 
 function criarQuestaoPcto(spec: ItemPctoSpec, idx: number): Questao {
-  const letras: ('A' | 'B' | 'C' | 'D' | 'E')[] = ['A', 'B', 'C', 'D', 'E'];
   return {
     id: spec.id,
     tipo: 'INEDITA',
@@ -36,8 +36,7 @@ function criarQuestaoPcto(spec: ItemPctoSpec, idx: number): Questao {
     topicoId: spec.topicoId,
     topicoNome: spec.topicoNome,
     enunciado: spec.enunciado,
-    alternativas: letras.map((letra, i) => ({ letra, texto: spec.opcoes[i] })),
-    gabaritoOficial: spec.gabarito,
+    ...embaralharAlternativas(spec.id, spec.opcoes, spec.gabarito),
     explicacao: spec.explicacao,
     conceitoChave: spec.conceitoChave,
     padraoCobranca: `CEBRASPE / PC-TO — Múltipla escolha (A–E) sem penalização por erro · ${spec.topicoNome}`,

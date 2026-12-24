@@ -43,6 +43,7 @@ import { CURADORIA_DIREITO_B } from '../data/teoriaCuradoriaDireitoB';
 import { CURADORIA_TRANSITO } from '../data/teoriaCuradoriaTransito';
 import { CURADORIA_EXATAS } from '../data/teoriaCuradoriaExatas';
 import { CURADORIA_GERAIS } from '../data/teoriaCuradoriaGerais';
+import { distribuirExercicio } from './ordemEstavel';
 
 // Conteúdo escrito manualmente para completar os tópicos (tabelas, dicas, mnemônicos, quizzes e seções).
 const CURADORIA_FINAL: Record<string, CuradoriaTopicoTeoria> = {
@@ -279,12 +280,13 @@ export function enriquecerTopicoTeoria(
       : [];
 
   // Com menos de duas perguntas próprias, completa só com perguntas escritas para o tópico.
-  const miniQuizFixacao =
+  const miniQuizFixacao = (
     miniQuizBase.length >= 2
       ? miniQuizBase
       : [...miniQuizBase, ...(final?.miniQuizFixacao ?? [])].filter(
           (q, i, lista) => lista.findIndex((o) => o.pergunta === q.pergunta) === i
-        );
+        )
+  ).map(distribuirExercicio);
 
   const mnemonicos =
     topico.mnemonicos && topico.mnemonicos.length > 0

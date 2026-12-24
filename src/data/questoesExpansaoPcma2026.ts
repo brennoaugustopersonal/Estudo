@@ -453,7 +453,9 @@ export function gerarQuestoesPcma2026(): Questao[] {
   const questoes: Questao[] = [];
   let sequencia = 1;
 
-  for (const fato of FATOS_PCMA_2026) {
+  for (const [i, fato] of FATOS_PCMA_2026.entries()) {
+    // Metade dos itens é verdadeira, como numa prova de Certo ou Errado.
+    const certo = i % 2 === 0;
     const ano = 2026;
     const numero = sequencia;
     questoes.push(
@@ -468,7 +470,7 @@ export function gerarQuestoesPcma2026(): Questao[] {
         disciplinaId: fato.disciplinaId,
         topicoId: fato.topicoId,
         topicoNome: fato.topicoNome,
-        enunciado: `(CEBRASPE / CESPE) Em treinamento conforme o edital PCMA 2026, avalia-se ${fato.tema}. Assinale a alternativa correta:`,
+        enunciado: `Sobre ${fato.tema}, assinale a alternativa correta:`,
         corretaTexto: fato.correta.charAt(0).toUpperCase() + fato.correta.slice(1) + '.',
         corretaJust: fato.explicacao,
         distratores: fato.distratores.map((texto) => ({
@@ -498,11 +500,11 @@ export function gerarQuestoesPcma2026(): Questao[] {
         disciplinaId: fato.disciplinaId,
         topicoId: fato.topicoId,
         topicoNome: fato.topicoNome,
-        enunciado: `Acerca de ${fato.tema}, julgue a afirmação a seguir: ${fato.falsa}.`,
-        gabarito: 'E',
-        explicacao: `ERRADO. ${fato.explicacao} A formulação correta seria: ${fato.correta}.`,
-        justC: `INCORRETA. A proposição reproduz a inversão alertada: ${fato.armadilha}`,
-        justE: `CORRETA. ${fato.explicacao}`,
+        enunciado: `Acerca de ${fato.tema}, julgue a afirmação a seguir: ${certo ? fato.correta : fato.falsa}.`,
+        gabarito: certo ? 'C' : 'E',
+        explicacao: certo ? `CERTO. ${fato.explicacao}` : `ERRADO. ${fato.explicacao} A formulação correta seria: ${fato.correta}.`,
+        justC: certo ? `CORRETA. ${fato.explicacao}` : `INCORRETA. A proposição reproduz a inversão alertada: ${fato.armadilha}`,
+        justE: certo ? `INCORRETA. A afirmação está de acordo com a matéria. ${fato.explicacao}` : `CORRETA. ${fato.explicacao}`,
         conceitoChave: fato.conceito,
         armadilha: fato.armadilha,
         estrategia: 'Procure palavras absolutas ou inversões de ordem, objeto e finalidade antes de julgar o item.',

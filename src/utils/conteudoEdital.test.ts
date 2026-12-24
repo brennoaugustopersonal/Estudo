@@ -116,7 +116,8 @@ test('banco ativo preserva o treino e separa atribuições contestadas do invent
   assert.equal(pix.tipo, 'ADAPTADA');
   assert.match(pix.notaAdaptacao!, /Pix/);
   const lep = QUESTOES_DATA.find((q) => q.id === 'lac-lep-org-02')!;
-  assert.match(lep.justificativaAlternativas!.C, /Não são a exceção/);
+  const patronato = lep.alternativas!.find((a) => /Patronato/.test(a.texto))!.letra;
+  assert.match(lep.justificativaAlternativas![patronato], /incisos VI e VII. Não são a exceção/);
   assert.ok(!QUESTOES_DATA.some((q) => /MRPR/.test(q.fonteNome) && /academia.org/.test(q.fonteOficialUrl)));
 });
 
