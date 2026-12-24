@@ -75,9 +75,9 @@ export function gerarQuestoesTransitoContran(): Questao[] {
         corretaTexto: a.medidaAdm,
         corretaJust: `É o que prevê o ${a.artigo} do CTB. ${a.detalhe}`,
         distratores: [
-          { texto: opcoesMedida[0], just: `Não corresponde à medida administrativa do ${a.artigo}.` },
+          { texto: opcoesMedida[0], just: `O ${a.artigo} prevê outra resposta: ${a.medidaAdm.charAt(0).toLowerCase()}${a.medidaAdm.slice(1)}.` },
           { texto: opcoesMedida[1], just: `Essa medida é de outros artigos do CTB, não do ${a.artigo}.` },
-          { texto: 'Cassação da habilitação pelo agente, no local da abordagem', just: 'Cassação é PENALIDADE exclusiva da autoridade de trânsito após processo administrativo.' },
+          { texto: 'Cassação da habilitação pelo agente, no local da abordagem', just: 'Cassação é penalidade: só a autoridade de trânsito aplica, depois de processo administrativo.' },
         ],
         explicacao: `No ${a.artigo} do CTB: ${a.medidaAdm}. Não confunda com a penalidade, que cabe à autoridade de trânsito depois do processo administrativo.`,
         conceitoChave: `${a.artigo} CTB -> Medida Administrativa: ${a.medidaAdm}.`,
@@ -143,7 +143,8 @@ export function gerarQuestoesTransitoContran(): Questao[] {
 
   // 2B. Speed Excess Parametric Calculator (Art. 218 CTB) — 9 × 12 × 2 = 216 questions
   const limitesVia = [30, 40, 50, 60, 70, 80, 90, 100, 110];
-  const tiposVia = ['via local urbana', 'via coletora', 'avenida arterial', 'via de trânsito rápido', 'rodovia de pista simples', 'rodovia de pista dupla'];
+  const viaDoLimite = (limite: number) =>
+    limite <= 30 ? 'via local' : limite <= 40 ? 'via coletora' : limite <= 60 ? 'via arterial' : limite <= 80 ? 'via de trânsito rápido' : limite <= 100 ? 'rodovia de pista simples' : 'rodovia de pista dupla';
   const multsVel = [1.08, 1.12, 1.16, 1.2, 1.25, 1.32, 1.4, 1.48, 1.54, 1.62, 1.72, 1.85];
 
   for (let li = 0; li < limitesVia.length; li++) {
@@ -158,7 +159,7 @@ export function gerarQuestoesTransitoContran(): Questao[] {
           ? { inc: 'Art. 218, II', nat: 'Grave', texto: 'infração grave', pen: 'multa' }
           : { inc: 'Art. 218, III', nat: 'Gravíssima', texto: 'infração gravíssima', pen: 'multa multiplicada por três e suspensão do direito de dirigir' };
       const pct = formatarNum(excessoPct, 1);
-      const viaNome = tiposVia[(li + mi) % tiposVia.length];
+      const viaNome = viaDoLimite(limite);
       const banca = bancasTr[(li + mi) % bancasTr.length];
 
       out.push(
@@ -380,7 +381,7 @@ conceitoChave: 'Art. 218 CTB: <=20% Média | >20–50% Grave | >50% Gravíssima 
         gabarito: 'C',
         explicacao: `CERTO. Pela Resolução CONTRAN nº 1.031/2026 c/c Arts. 165 e 306 do CTB, a leitura de ${formatarNum(med, 2)} mg/L após o desconto metrológico regulamentar de ${formatarNum(desconto, 2)} mg/L resulta em ${formatarNum(cons, 2)} mg/L considerados: ${classe}.`,
         justC: `CORRETA. Valor considerado de ${formatarNum(cons, 2)} mg/L: ${classe}.`,
-        justE: 'INCORRETA. O enquadramento está inteiramente correto.',
+        justE: `INCORRETA. Com ${formatarNum(cons, 2)} mg/L considerados, o enquadramento do item está certo.`,
         conceitoChave: '0,05 = infração; 0,34 = crime.',
         armadilha: 'Esquecer o desconto metrológico de 0,04 mg/L.',
         estrategia: '<=0,04 nada; 0,05–0,33 multa; >=0,34 crime.',
@@ -530,9 +531,9 @@ conceitoChave: 'Art. 218 CTB: <=20% Média | >20–50% Grave | >50% Gravíssima 
           corretaTexto: `${passos} passos longos.`,
           corretaJust: `Em ${cond.desc}, aplica-se fator ${cond.fator}x sobre a velocidade máxima: ${vel} × ${cond.fator} = ${passos} passos.`,
           distratores: [
-            { texto: `${cond.fator === 1 ? vel * 2 : vel} passos longos.`, just: 'Esqueceu ou aplicou indevidamente a regra de dobrar em condição adversa.' },
-            { texto: `${Math.round(vel / 2)} passos longos.`, just: 'Distância perigosamente curta para a velocidade da via.' },
-            { texto: '30 passos longos, em qualquer via.', just: 'A distância de segurança escala com a velocidade máxima e condições adversas.' },
+            { texto: `${cond.fator === 1 ? vel * 2 : vel} passos longos.`, just: cond.fator === 1 ? 'Só se dobra a distância à noite, com chuva ou neblina.' : 'Faltou dobrar a distância por causa da condição adversa.' },
+            { texto: `${Math.round(vel / 2)} passos longos.`, just: 'Usou metade do limite da via. A conta parte de um passo para cada km/h.' },
+            { texto: '15 passos longos, em qualquer via.', just: 'Não há distância única: ela depende da velocidade máxima da via e das condições do local.' },
           ],
           explicacao: `Dia seco = 1x velocidade máxima; Noite/Chuva/Neblina = 2x velocidade máxima -> ${passos} passos longos.`,
           conceitoChave: 'Sinistro: Dia seco = V passos; Noite/Chuva/Neblina = 2V passos.',
@@ -561,7 +562,7 @@ conceitoChave: 'Art. 218 CTB: <=20% Média | >20–50% Grave | >50% Gravíssima 
           gabarito: certo ? 'C' : 'E',
           explicacao: `${certo ? 'CERTO' : 'ERRADO'}. Pelo Manual de Primeiros Socorros e Sinalização (SENATRAN), em via de ${vel} km/h sob ${cond.desc}, aplica-se fator ${cond.fator}× sobre a velocidade máxima regulamentada, resultando na distância segura de ${passos} passos longos (1× em pista seca diurna; 2× à noite, chuva ou neblina).`,
           justC: certo ? `CORRETA. ${vel} × ${cond.fator} = ${passos} passos.` : `INCORRETA. O correto é ${passos} passos.`,
-          justE: certo ? 'INCORRETA. Distância exata.' : `CORRETA. A distância correta é ${passos} passos longos.`,
+          justE: certo ? `INCORRETA. A conta está certa: ${vel} × ${cond.fator} = ${passos}.` : `CORRETA. A distância correta é ${passos} passos longos.`,
           conceitoChave: 'Sinalização: 1x (dia seco) ou 2x (adversa).',
           armadilha: 'Não aplicar o fator 2x em condição adversa.',
           estrategia: 'Seco/dia = V; adversa = 2V.',

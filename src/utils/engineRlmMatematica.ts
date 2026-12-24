@@ -320,8 +320,8 @@ export function gerarQuestoesRlmMatematica(): Questao[] {
             : `O orçamento mensal de uma unidade operacional de R$ ${formatarReais(val)} recebeu dois reajustes sucessivos de +${p1}% e +${p2}% (sobre o valor já reajustado). Qual é o valor final e o aumento percentual acumulado?`,
           corretaTexto: opcaoPct(finalVal),
           corretaJust: aumentaDepoisDesconta
-            ? `Fator = (1 + ${p1 / 100}) × (1 − ${p2 / 100}) = ${formatarNum((1 + p1 / 100) * (1 - p2 / 100), 4)} -> R$ ${formatarReais(finalVal)} (${formatarNum(varPct, 2)}%).`
-            : `Fator = (1 + ${p1 / 100}) × (1 + ${p2 / 100}) = ${formatarNum((1 + p1 / 100) * (1 + p2 / 100), 4)} -> R$ ${formatarReais(finalVal)} (+${formatarNum(varPct, 2)}%).`,
+            ? `Fator = (1 + ${formatarNum(p1 / 100, 2)}) × (1 − ${formatarNum(p2 / 100, 2)}) = ${formatarNum((1 + p1 / 100) * (1 - p2 / 100), 4)} -> R$ ${formatarReais(finalVal)} (${formatarNum(varPct, 2)}%).`
+            : `Fator = (1 + ${formatarNum(p1 / 100, 2)}) × (1 + ${formatarNum(p2 / 100, 2)}) = ${formatarNum((1 + p1 / 100) * (1 + p2 / 100), 4)} -> R$ ${formatarReais(finalVal)} (+${formatarNum(varPct, 2)}%).`,
           distratores: [
             { texto: opcaoPct(somaIngenua), just: 'Somou ou subtraiu os percentuais. Taxas sucessivas se multiplicam: cada uma incide sobre o valor já alterado.' },
             { texto: opcaoPct(val * (1 + p1 / 100)), just: `Aplicou só a primeira taxa, de ${p1}%.` },
@@ -329,7 +329,7 @@ export function gerarQuestoesRlmMatematica(): Questao[] {
               ? { texto: opcaoPct(val * (1 + p1 / 100) ** 3), just: 'Aplicou a taxa três vezes, e foram só dois reajustes.' }
               : { texto: opcaoPct(val * (1 + (aumentaDepoisDesconta ? -p2 : p2) / 100)), just: `Aplicou só a segunda taxa, de ${p2}%.` },
           ],
-          explicacao: `Variações sucessivas SEMPRE se multiplicam: ${val} × ${formatarNum(1 + p1 / 100, 2)} × ${formatarNum(aumentaDepoisDesconta ? 1 - p2 / 100 : 1 + p2 / 100, 2)} = R$ ${formatarReais(finalVal)} (variação acumulada: ${formatarNum(varPct, 2)}%).`,
+          explicacao: `Variações sucessivas sempre se multiplicam: ${formatarReais(val)} × ${formatarNum(1 + p1 / 100, 2)} × ${formatarNum(aumentaDepoisDesconta ? 1 - p2 / 100 : 1 + p2 / 100, 2)} = R$ ${formatarReais(finalVal)} (variação acumulada: ${formatarNum(varPct, 2)}%).`,
           conceitoChave: 'Variações sucessivas: multiplique os fatores (1 ± i1)·(1 ± i2), nunca some as taxas!',
           armadilha: 'Somar ou subtrair diretamente as porcentagens (ex.: +20% e −20% NÃO volta a 0%, cai 4%!).',
           estrategia: 'Use fator multiplicativo: +10% = ×1,10; −20% = ×0,80.',
@@ -355,7 +355,7 @@ export function gerarQuestoesRlmMatematica(): Questao[] {
             topicoNome: 'Porcentagens Sucessivas',
             enunciado: `Aplicando-se sobre R$ ${formatarReais(val)} um aumento de ${p1}% seguido de um desconto de ${p2}% sobre o montante reajustado, obtém-se exatamente R$ ${formatarReais(mostrado)}.`,
             gabarito: ehCerto ? 'C' : 'E',
-            explicacao: `${ehCerto ? 'CERTO' : 'ERRADO'}. Variações percentuais sucessivas nunca se somam nem se subtraem diretamente — multiplicam-se os fatores decimais: R$ ${formatarReais(val)} × ${formatarNum(1 + p1 / 100, 2)} × ${formatarNum(1 - p2 / 100, 2)} = R$ ${formatarReais(finalVal)}. Somar as taxas leva ao distrator clássico da banca.`,
+            explicacao: `${ehCerto ? 'CERTO' : 'ERRADO'}. Variações percentuais sucessivas nunca se somam nem se subtraem diretamente — multiplicam-se os fatores decimais: R$ ${formatarReais(val)} × ${formatarNum(1 + p1 / 100, 2)} × ${formatarNum(1 - p2 / 100, 2)} = R$ ${formatarReais(finalVal)}. Somar ou subtrair as taxas é o erro mais comum.`,
             justC: ehCerto ? `CORRETA. R$ ${formatarReais(finalVal)}.` : `INCORRETA. O valor exato é R$ ${formatarReais(finalVal)}, pois percentuais sucessivos multiplicam-se.`,
             justE: ehCerto ? 'INCORRETA. Cálculo exato.' : `CORRETA. A assertiva somou/subtraiu as taxas diretamente (erro clássico).`,
             conceitoChave: 'Fator acumulado = (1 + i1)(1 − i2).',
@@ -399,13 +399,13 @@ export function gerarQuestoesRlmMatematica(): Questao[] {
             topicoNome: 'Juros Simples e Montante (J = C·i·t)',
             enunciado: `Um capital de R$ ${formatarReais(capVal)} é aplicado sob regime de juros simples à taxa de ${formatarNum(iMes, 1)}% ao mês durante ${t} meses. Os juros acumulados (J) e o montante final (M) ao término do período são:`,
             corretaTexto: `J = R$ ${formatarReais(juros)} e Montante = R$ ${formatarReais(montante)}.`,
-            corretaJust: `J = C·i·t = ${capVal} × ${iMes / 100} × ${t} = R$ ${formatarReais(juros)}; M = C + J = R$ ${formatarReais(montante)}.`,
+            corretaJust: `J = C·i·t = ${formatarReais(capVal)} × ${formatarNum(iMes / 100, 3)} × ${t} = R$ ${formatarReais(juros)}; M = C + J = R$ ${formatarReais(montante)}.`,
             distratores: [
-              { texto: `J = R$ ${formatarReais(juros / 2)} e Montante = R$ ${formatarReais(capVal + juros / 2)}.`, just: 'Calculou metade do tempo ou metade da taxa.' },
+              { texto: `J = R$ ${formatarReais(juros / 2)} e Montante = R$ ${formatarReais(capVal + juros / 2)}.`, just: 'Usou só metade do prazo.' },
               { texto: `J = R$ ${formatarReais(Number((capVal * (iMes / 100)).toFixed(2)))} e Montante = R$ ${formatarReais(Number((capVal * (1 + iMes / 100)).toFixed(2)))}.`, just: 'Esqueceu de multiplicar pelo número de meses (t).' },
-              { texto: `J = R$ ${formatarReais(juros * 2)} e Montante = R$ ${formatarReais(capVal + juros * 2)}.`, just: 'Dobrou indevidamente a taxa ou o prazo.' },
+              { texto: `J = R$ ${formatarReais(juros * 2)} e Montante = R$ ${formatarReais(capVal + juros * 2)}.`, just: 'Contou o prazo em dobro.' },
             ],
-            explicacao: `J = C · i · t = ${capVal} × ${formatarNum(iMes / 100, 3)} × ${t} = R$ ${formatarReais(juros)}. Montante M = ${capVal} + ${juros} = R$ ${formatarReais(montante)}.`,
+            explicacao: `J = C · i · t = ${formatarReais(capVal)} × ${formatarNum(iMes / 100, 3)} × ${t} = R$ ${formatarReais(juros)}. Montante M = ${formatarReais(capVal)} + ${formatarReais(juros)} = R$ ${formatarReais(montante)}.`,
             conceitoChave: 'Juros Simples: J = C·i·t e M = C + J (mesma unidade temporal para i e t).',
             armadilha: 'Misturar taxa mensal com tempo em anos sem converter.',
             estrategia: 'Multiplique C × (i/100) × t para obter J e some a C.',
@@ -459,7 +459,7 @@ export function gerarQuestoesRlmMatematica(): Questao[] {
             distratores: [
               { texto: `${aVal.toLocaleString('pt-BR')} maneiras.`, just: `Arranjo (${aVal}) só se usa quando a ORDEM importa (ex.: presidente, vice, secretário)!` },
               { texto: `${(n * k === cVal ? n + k : n * k).toLocaleString('pt-BR')} maneiras.`, just: `${n * k === cVal ? 'Somou' : 'Multiplicou'} ${n} e ${k} em vez de calcular a combinação.` },
-              { texto: `${(cVal + k).toLocaleString('pt-BR')} maneiras.`, just: 'Resultado incompatível com o coeficiente binomial.' },
+              { texto: `${(cVal + k).toLocaleString('pt-BR')} maneiras.`, just: `Somou ${k} ao resultado da combinação.` },
             ],
             explicacao: `A ordem de escolha não altera a equipe -> Combinação simples: C(${n},${k}) = ${cVal} (enquanto o Arranjo A(${n},${k}) seria ${aVal}).`,
             conceitoChave: 'Ordem NÃO importa = Combinação C(n,k); Ordem IMPORTA = Arranjo A(n,k).',

@@ -21,6 +21,7 @@ import { apelidosDosFormatosRetirados, apelidosDosNucleosAntigos } from './nucle
 import { CONCURSOS_DATA } from './concursos';
 import { ALVOS_EXPLICITOS, QUESTOES_NACIONAIS, aplicarVinculoMatrizNacional } from './questoesNacionais';
 import { gerarBancoTreino } from '../utils/questionBankEngine';
+import { distribuirQuestao } from '../utils/ordemEstavel';
 
 function padronizarBancaExibicao(banca: string): string {
   const upper = banca.toUpperCase();
@@ -165,7 +166,7 @@ const QUESTOES_BASE_DATA: Questao[] = [
     historicoAlteracao: 'Registro legado sem verificação: Confirmado no gabarito definitivo do Cebraspe.',
     foiAnulada: false,
     explicacao:
-      'A opção correta é a D.\n\nFundamentação:\n- Súmula Vinculante nº 14 do STF: "É direito do defensor, no interesse do representado, ter amplo acesso aos elementos de prova que, já documentados em procedimento investigatório realizado por órgão com competência de polícia judiciária, digam respeito ao exercício do direito de defesa." O sigilo pode recair sobre diligências em andamento (ex: interceptação em curso, mandado pendente de cumprimento), mas jamais sobre atos já findos e formalizados.\n- Art. 17 do CPP: "A autoridade policial não poderá mandar arquivar autos de inquérito" (invalida a A).\n- Art. 5º, § 2º do CPP: Do despacho que indeferir a abertura de IP cabe recurso ao Chefe de Polícia / Delegado-Geral (invalida a C).\n- Em crimes de ação condicionada, a representação é condição de procedibilidade inderrogável, mesmo com clamor público (invalida a E).',
+      'A opção correta é a letra D.\n\nFundamentação:\n- Súmula Vinculante nº 14 do STF: "É direito do defensor, no interesse do representado, ter amplo acesso aos elementos de prova que, já documentados em procedimento investigatório realizado por órgão com competência de polícia judiciária, digam respeito ao exercício do direito de defesa." O sigilo pode recair sobre diligências em andamento (ex: interceptação em curso, mandado pendente de cumprimento), mas jamais sobre atos já findos e formalizados.\n- Art. 17 do CPP: "A autoridade policial não poderá mandar arquivar autos de inquérito" (invalida a letra A).\n- Art. 5º, § 2º do CPP: Do despacho que indeferir a abertura de IP cabe recurso ao Chefe de Polícia / Delegado-Geral (invalida a letra C).\n- Em crimes de ação condicionada, a representação é condição de procedibilidade inderrogável, mesmo com clamor público (invalida a letra E).',
     justificativaAlternativas: {
       A: 'INCORRETA. Art. 17 do CPP veda categoricamente o arquivamento de inquérito pela autoridade policial (princípio da indisponibilidade do IP).',
       B: 'INCORRETA. O defensor tem direito ao acesso aos elementos já documentados (Súmula Vinculante 14 do STF e Lei 8.906/94 art. 7º, XIV).',
@@ -266,7 +267,7 @@ const QUESTOES_BASE_DATA: Questao[] = [
     historicoAlteracao: 'Registro legado sem verificação: Gabarito oficial ratificado sem retificações.',
     foiAnulada: false,
     explicacao:
-      'A opção correta é a letra B.\n\nFundamentação legal:\nArt. 167 do CTB: "Deixar o condutor ou passageiro de usar o cinto de segurança, conforme previsto no art. 65:\nInfração - grave;\nPenalidade - multa;\nMedida administrativa - retenção do veículo até colocação do cinto pelo infrator."\n\nDistinção dogmática fundamental:\n- Penalidade de multa: aplicada pela autoridade de trânsito (dirigente do órgão de trânsito), após o devido processo administrativo com notificação da autuação e prazo de defesa, e não no ato da blitz pelo agente de campo (invalida a A).\n- Retenção: o veículo fica parado no local até sanar a irregularidade (colocar o cinto). Sanada, é liberado. Não cabe remoção para depósito (invalida a C).\n- A penalidade de apreensão do veículo foi revogada da legislação de trânsito (Lei 13.281/16).',
+      'A opção correta é a letra B.\n\nFundamentação legal:\nArt. 167 do CTB: "Deixar o condutor ou passageiro de usar o cinto de segurança, conforme previsto no art. 65:\nInfração - grave;\nPenalidade - multa;\nMedida administrativa - retenção do veículo até colocação do cinto pelo infrator."\n\nDistinção dogmática fundamental:\n- Penalidade de multa: aplicada pela autoridade de trânsito (dirigente do órgão de trânsito), após o devido processo administrativo com notificação da autuação e prazo de defesa, e não no ato da blitz pelo agente de campo (invalida a letra A).\n- Retenção: o veículo fica parado no local até sanar a irregularidade (colocar o cinto). Sanada, é liberado. Não cabe remoção para depósito (invalida a letra C).\n- A penalidade de apreensão do veículo foi revogada da legislação de trânsito (Lei 13.281/16).',
     justificativaAlternativas: {
       A: 'INCORRETA. O agente de trânsito lavra o Auto de Infração de Trânsito (AIT); quem aplica a penalidade de multa é a autoridade de trânsito após o contraditório.',
       B: 'CORRETA. A medida administrativa expressa no art. 167 é a retenção do veículo até a colocação do cinto pelo infrator.',
@@ -362,7 +363,7 @@ const QUESTOES_BASE_DATA: Questao[] = [
     historicoAlteracao: 'Registro legado sem verificação: Gabarito oficial mantido.',
     foiAnulada: false,
     explicacao:
-      'A opção correta é a letra A.\n\nFundamentação histórica:\nO povoamento de Imperatriz teve início oficial em 16 de julho de 1852 com a expedição colonizadora chefiada por Frei Manoel Procópio do Coração de Maria, capelão da expedição enviada pelo presidente da província do Maranhão. O núcleo inicial denominou-se Colônia Militar de Santa Teresa do Tocantins, posteriormente elevada a vila e depois à cidade de Imperatriz, em homenagem à Imperatriz Teresa Cristina Maria de Bourbon, esposa de Dom Pedro II.',
+      'A opção correta é a letra A.\n\nFundamentação histórica:\nO povoamento de Imperatriz teve início oficial em 16 de julho de 1852 com a expedição colonizadora chefiada por Frei Manoel Procópio do Coração de Maria, capelão da expedição enviada pelo presidente da província do Maranhão. O núcleo inicial chamou-se Povoação de Santa Teresa do Tocantins, elevada depois a vila e a cidade, já com o nome de Imperatriz, em homenagem à Imperatriz Teresa Cristina Maria de Bourbon, esposa de Dom Pedro II.',
     justificativaAlternativas: {
       A: 'CORRETA. Frei Manoel Procópio do Coração de Maria é reconhecido oficialmente pela historiografia maranhense como o fundador de Imperatriz.',
       B: 'INCORRETA. Bernardo Sayão foi o engenheiro pioneiro responsável pela abertura da rodovia Belém-Brasília (BR-010) no final dos anos 1950.',
@@ -616,7 +617,7 @@ const QUESTOES_BASE_DATA: Questao[] = [
     topicoId: 'estatuto-imperatriz-prazos',
     topicoNome: 'Estatuto dos Servidores de Imperatriz (Lei Municipal nº 1.593/2015)',
     enunciado:
-      'De acordo com o Estatuto do Servidor Público Municipal Efetivo de Imperatriz (Lei Municipal nº 1.593/2015), após tomar posse formal no cargo público de provimento efetivo, o servidor tem que prazo máximo para entrar em exercício?',
+      'De acordo com o Estatuto do Servidor Público Municipal Efetivo de Imperatriz (Lei Municipal nº 1.593/2015), após tomar posse formal no cargo público de provimento efetivo, o servidor tem qual prazo máximo para entrar em exercício?',
     alternativas: [
       { letra: 'A', texto: '5 (cinco) dias úteis.' },
       { letra: 'B', texto: '15 (quinze) dias.' },
@@ -1005,7 +1006,7 @@ const QUESTOES_BASE_DATA: Questao[] = [
     ],
     gabaritoOficial: 'A',
     explicacao:
-      'A opção correta é a letra A.\n\nFundamentação dogmática penal:\n1. Teoria Tripartite do Crime: Crime = Fato Típico + Ilicitude (Antijuridicidade) + Culpabilidade.\n2. Subsunção:\n   - O disparo com ferimento/morte preenche os elementos do Fato Típico (conduta, resultado, nexo causal e tipicidade legal).\n   - Todavia, o agente repeliu agressão injusta, atual e iminente a direito próprio e alheio, com uso moderado dos meios necessários (Art. 25 do Código Penal - Legítima Defesa).\n   - A legítima defesa opera no 2º substrato do crime: EXCLUI A ILICITUDE (Art. 23, II do CP).\n   - Logo, o fato é típico, mas NÃO é ilícito, restando afastada a existência de crime.',
+      'A opção correta é a letra A.\n\nFundamentação dogmática penal:\n1. Teoria Tripartite do Crime: Crime = Fato Típico + Ilicitude (Antijuridicidade) + Culpabilidade.\n2. Subsunção:\n   - O disparo com ferimento/morte preenche os elementos do Fato Típico (conduta, resultado, nexo causal e tipicidade legal).\n   - Todavia, o agente repeliu agressão injusta e atual a direito próprio e alheio (a lei admite também a iminente), com uso moderado dos meios necessários (Art. 25 do Código Penal - Legítima Defesa).\n   - A legítima defesa opera no 2º substrato do crime: EXCLUI A ILICITUDE (Art. 23, II do CP).\n   - Logo, o fato é típico, mas NÃO é ilícito, restando afastada a existência de crime.',
     justificativaAlternativas: {
       A: 'CORRETA. O fato continua típico (houve disparo e subsunção formal), mas a ilicitude é afastada pela legítima defesa.',
       B: 'INCORRETA. A legítima defesa exclui a ilicitude/antijuridicidade, jamais a tipicidade.',
@@ -1235,7 +1236,7 @@ const QUESTOES_BASE_DATA: Questao[] = [
       B: 'INCORRETA. O art. 48, § 2º veda expressamente a imposição de prisão em flagrante para o usuário do art. 28.',
       C: 'INCORRETA. Não há previsão de pena de detenção no art. 28.',
       D: 'INCORRETA. A reincidência apenas aumenta o prazo das medidas comunitárias de 5 para 10 meses (§ 4º), jamais cominando reclusão.',
-      E: 'INCORRETA. O STF e o STJ reiteram que o princípio da insignificância é inaplicável aos crimes de posse de drogas, por tutelarem a saúde pública abstrata.',
+      E: 'INCORRETA. Não existe atipicidade "para qualquer tipo ou quantidade". No Tema 506, o STF afastou a natureza penal só do porte de maconha para uso pessoal (presunção relativa até 40 g ou 6 plantas fêmeas); para as demais drogas o art. 28 segue como crime sem prisão.',
     },
     conceitoChave: 'Artigo 28 da Lei 11.343/06: despenalização (sem pena de prisão) e vedação à prisão em flagrante (Art. 48, § 2º).',
     padraoCobranca: 'Cebraspe: cobrança das penas taxativas do Art. 28 e do procedimento sumaríssimo na delegacia de polícia.',
@@ -1295,7 +1296,7 @@ const QUESTOES_BASE_DATA: Questao[] = [
     ],
     gabaritoOficial: 'A',
     explicacao:
-      'A opção correta é a letra A.\n\nFundamentação legal na Lei nº 13.869/2019:\n1. Art. 1º, § 1º: "As condutas descritas nesta Lei constituem crime de abuso de autoridade quando praticadas pelo agente com a finalidade específica de prejudicar outrem ou beneficiar a si mesmo ou a terceiro, ou, ainda, por mero capricho ou satisfação pessoal."\n2. Não existe modalidade culposa em nenhum dos crimes da Lei de Abuso de Autoridade (invalida a B).\n3. Art. 1º, § 2º (Vedação ao Crime de Hermenêutica): "A divergência na interpretação de lei ou na avaliação de fatos e provas não configura abuso de autoridade" (invalida a C).\n4. A lei não exige prejuízo financeiro nem prévia sanção disciplinar na corregedoria.',
+      'A opção correta é a letra A.\n\nFundamentação legal na Lei nº 13.869/2019:\n1. Art. 1º, § 1º: "As condutas descritas nesta Lei constituem crime de abuso de autoridade quando praticadas pelo agente com a finalidade específica de prejudicar outrem ou beneficiar a si mesmo ou a terceiro, ou, ainda, por mero capricho ou satisfação pessoal."\n2. Não existe modalidade culposa em nenhum dos crimes da Lei de Abuso de Autoridade (invalida a letra B).\n3. Art. 1º, § 2º (Vedação ao Crime de Hermenêutica): "A divergência na interpretação de lei ou na avaliação de fatos e provas não configura abuso de autoridade" (invalida a letra C).\n4. A lei não exige prejuízo financeiro nem prévia sanção disciplinar na corregedoria.',
     justificativaAlternativas: {
       A: 'CORRETA. Transcrição expressa do Art. 1º, § 1º: exige dolo com finalidade específica.',
       B: 'INCORRETA. A Lei 13.869/19 não admite forma culposa em nenhum dispositivo.',
@@ -1671,7 +1672,7 @@ const QUESTOES_BASE_DATA: Questao[] = [
     ],
     gabaritoOficial: 'A',
     explicacao:
-      'A opção correta é a letra A.\n\nFundamentação (Lei 11.340/06 + Súmulas do STJ):\n- Súmula 588 STJ: A prática de crime ou contravenção penal contra a mulher com violência ou grave ameaça no ambiente doméstico impossibilita a substituição da pena privativa de liberdade por restritiva de direitos.\n- Súmula 589 STJ: É inaplicável o princípio da insignificância nos crimes ou contravenções penais praticados contra a mulher no âmbito das relações domésticas.\n- Súmula 542 STJ: A ação penal relativa ao crime de lesão corporal resultante de violência doméstica contra a mulher é PÚBLICA INCONDICIONADA (invalida B).\n- Art. 41 e Súmula 536 STJ: Veda-se a Lei 9.099/95 (invalida C).\n- Art. 12-C (Lei 13.827/19): Em risco atual ou iminente, o afastamento do lar pode ser determinado pelo Delegado (se não for sede de comarca) ou pelo Policial (se não houver delegado disponível no momento), comunicando-se o juiz em 24h (invalida D).\n- Art. 17: É vedada a pena de cesta básica ou pagamento isolado de multa (invalida E).',
+      'A opção correta é a letra A.\n\nFundamentação (Lei 11.340/06 + Súmulas do STJ):\n- Súmula 588 STJ: A prática de crime ou contravenção penal contra a mulher com violência ou grave ameaça no ambiente doméstico impossibilita a substituição da pena privativa de liberdade por restritiva de direitos.\n- Súmula 589 STJ: É inaplicável o princípio da insignificância nos crimes ou contravenções penais praticados contra a mulher no âmbito das relações domésticas.\n- Súmula 542 STJ: A ação penal relativa ao crime de lesão corporal resultante de violência doméstica contra a mulher é PÚBLICA INCONDICIONADA (invalida a letra B).\n- Art. 41 e Súmula 536 STJ: Veda-se a Lei 9.099/95 (invalida a letra C).\n- Art. 12-C (Lei 13.827/19): Em risco atual ou iminente, o afastamento do lar pode ser determinado pelo Delegado (se não for sede de comarca) ou pelo Policial (se não houver delegado disponível no momento), comunicando-se o juiz em 24h (invalida a letra D).\n- Art. 17: É vedada a pena de cesta básica ou pagamento isolado de multa (invalida a letra E).',
     justificativaAlternativas: {
       A: 'CORRETA. Consolida literalmente as Súmulas 588 e 589 do STJ.',
       B: 'INCORRETA. A ação penal na lesão corporal contra mulher em violência doméstica é pública INCONDICIONADA (Súmula 542 STJ).',
@@ -1707,7 +1708,7 @@ const QUESTOES_BASE_DATA: Questao[] = [
     topicoId: 'estatuto-desarmamento-10826',
     topicoNome: 'Estatuto do Desarmamento (Lei nº 10.826/2003): Posse vs Porte e Uso Restrito/Proibido',
     enunciado:
-      'Um cidadão sem registro ou autorização legal mantém guardada no interior de sua residência uma pistola calibre 9mm de uso permitido com numeração íntegra. Em outro caso, um indivíduo é abordado em via pública portando na cintura um revólver calibre .38 sem autorização. De acordo com o Estatuto do Desarmamento (Lei nº 10.826/2003), as condutas configuram, respectivamente:',
+      'Um cidadão sem registro ou autorização legal mantém guardada no interior de sua residência uma pistola calibre .380, de uso permitido, com numeração íntegra. Em outro caso, um indivíduo é abordado em via pública portando na cintura um revólver calibre .38 sem autorização. De acordo com o Estatuto do Desarmamento (Lei nº 10.826/2003), as condutas configuram, respectivamente:',
     alternativas: [
       {
         letra: 'A',
@@ -2206,7 +2207,7 @@ function enriquecerQuestao(q: Questao): Questao {
   const concursoAlvo = Array.from(alvoSet);
 
   return {
-    ...q,
+    ...distribuirQuestao(q),
     banca: padronizarBancaExibicao(q.banca),
     fonteNome: q.fonteOficialUrl.includes('academia.org.br/nossa-lingua/busca-no-vocabulario')
       ? 'Consulta ortográfica complementar · Vocabulário da Academia Brasileira de Letras'

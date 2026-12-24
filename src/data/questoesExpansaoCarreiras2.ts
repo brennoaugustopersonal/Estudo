@@ -78,7 +78,7 @@ export const QUESTOES_EXPANSAO_CARREIRAS_2: Questao[] = [
     padraoCobranca: 'Comparação direta de prazos entre CPP, Lei 5.010/66, Drogas e CPPM.',
     padraoErroExplorado: 'Marcar 10/30 dias por hábito do CPP comum.',
     armadilhaIdentificada: 'Misturar os 4 prazos clássicos de inquérito em uma única questão.',
-    estrategiaResolucao: 'IPM dobra o CPP: 10->20 (preso) e 40+20 (solto).',
+    estrategiaResolucao: 'IPM: 20 dias preso (o dobro do CPP) e 40 + 20 dias solto.',
     nivelDificuldade: 'Fácil',
     statusLegislacao: 'VIGENTE',
     fonteOficialUrl: 'https://www.planalto.gov.br/ccivil_03/decreto-lei/del1002.htm',

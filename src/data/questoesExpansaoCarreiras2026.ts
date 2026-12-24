@@ -172,7 +172,7 @@ const FATOS: FatoCarreira2026[] = [
     topicoId: 'mandela-bangkok',
     topicoNome: 'Regras de Mandela e Bangkok',
     tema: 'finalidade das Regras de Bangkok',
-    correta: 'as Regras de Bangkok tratam do tratamento de mulheres presas e de medidas não privativas de liberdade para mulheres infratoras, com atenção a necessidades específicas de gênero',
+    correta: 'as Regras de Bangkok cuidam do tratamento de mulheres presas e de medidas não privativas de liberdade para mulheres infratoras, com atenção a necessidades específicas de gênero',
     falsa: 'as Regras de Bangkok estabelecem exclusivamente critérios de classificação penitenciária para homens condenados por crimes hediondos',
     distratores: [
       'as Regras de Bangkok regulam apenas transporte aéreo de presos internacionais',
@@ -195,7 +195,7 @@ const FATOS: FatoCarreira2026[] = [
     topicoNome: 'LEP, execução penal e remição',
     tema: 'remição de pena pelo trabalho',
     correta: 'na regra geral da LEP, cada três dias de trabalho efetivo permitem a remição de um dia de pena, respeitados os requisitos e controles da execução',
-    falsa: 'na regra geral da LEP, cada dia de trabalho efetivo remete automaticamente três dias de pena, sem necessidade de avaliação ou controle judicial',
+    falsa: 'na regra geral da LEP, cada dia de trabalho efetivo reduz automaticamente três dias de pena, sem necessidade de avaliação ou controle judicial',
     distratores: [
       'cada sete dias de trabalho remem apenas um dia de pena em todos os casos',
       'o trabalho prisional nunca pode gerar remição de pena',
@@ -588,8 +588,8 @@ function enunciadoMc(fato: FatoCarreira2026): string {
   return `Sobre ${fato.tema}, assinale a alternativa correta.`;
 }
 
-function enunciadoCe(fato: FatoCarreira2026): string {
-  return `Julgue o item a seguir: ${fato.correta}.`;
+function enunciadoCe(fato: FatoCarreira2026, certo: boolean): string {
+  return `Julgue o item a seguir: ${certo ? fato.correta : fato.falsa}.`;
 }
 
 export function gerarQuestoesCarreiras2026(): Questao[] {
@@ -605,6 +605,8 @@ export function gerarQuestoesCarreiras2026(): Questao[] {
   FATOS.forEach((fato, index) => {
     const cfg = meta[fato.carreira];
     const numero = index + 1;
+    // Metade dos itens é verdadeira, como numa prova de Certo ou Errado.
+    const certo = index % 2 === 0;
     questoes.push(
       criarMC({
         id: `${cfg.prefix}-${fato.id}-mc`,
@@ -619,15 +621,15 @@ export function gerarQuestoesCarreiras2026(): Questao[] {
         topicoNome: fato.topicoNome,
         enunciado: enunciadoMc(fato),
         corretaTexto: fato.correta.charAt(0).toUpperCase() + fato.correta.slice(1) + '.',
-        corretaJust: `O núcleo correto é que ${fato.correta}. ${fato.conceito}`,
+        corretaJust: fato.explicacao,
         distratores: fato.distratores.map((texto) => ({
           texto: texto.charAt(0).toUpperCase() + texto.slice(1) + '.',
-          just: `A alternativa erra ao afirmar que ${texto}; o núcleo correto é que ${fato.correta}. Armadilha explorada: ${fato.armadilha}`,
+          just: `A alternativa erra ao afirmar que ${texto}. ${fato.conceito}`,
         })),
         explicacao: fato.explicacao,
         conceitoChave: fato.conceito,
         armadilha: fato.armadilha,
-        estrategia: `Identifique a formulação normativa ou técnica exata e compare cada alternativa com o núcleo: ${fato.conceito}`,
+        estrategia: 'Descarte primeiro as alternativas com "nunca", "apenas" e "exclusivamente"; depois confira o conceito na que sobrou.',
         dificuldade: index % 3 === 0 ? 'Difícil' : index % 2 === 0 ? 'Médio' : 'Fácil',
         fonteUrl: fato.fonteUrl,
         fonteNome: fato.fonteNome,
@@ -645,14 +647,14 @@ export function gerarQuestoesCarreiras2026(): Questao[] {
         disciplinaId: fato.disciplinaId,
         topicoId: fato.topicoId,
         topicoNome: fato.topicoNome,
-        enunciado: enunciadoCe(fato),
-        gabarito: 'C',
-        explicacao: `${fato.explicacao} Estratégia de resolução: confirme os termos exatos antes de marcar, pois a banca explora trocas de sujeito, prazo, proporção ou finalidade.`,
-        justC: `CERTO. ${fato.explicacao}`,
-        justE: `ERRADO se marcado assim, porque a proposição apresentada está correta: ${fato.correta}. A formulação falsa seria: ${fato.falsa}.`,
+        enunciado: enunciadoCe(fato, certo),
+        gabarito: certo ? 'C' : 'E',
+        explicacao: certo ? `CERTO. ${fato.explicacao}` : `ERRADO. ${fato.explicacao} O correto seria: ${fato.correta}.`,
+        justC: certo ? `CORRETA. ${fato.explicacao}` : `INCORRETA. ${fato.conceito}`,
+        justE: certo ? `INCORRETA. A afirmação está de acordo com a matéria. ${fato.conceito}` : `CORRETA. ${fato.explicacao}`,
         conceitoChave: fato.conceito,
         armadilha: fato.armadilha,
-        estrategia: `Marque Certo somente após conferir se a assertiva preserva exatamente o núcleo correto: ${fato.conceito}`,
+        estrategia: 'Confira sujeito, prazo, número e finalidade antes de julgar: é neles que a troca aparece.',
         dificuldade: index % 3 === 0 ? 'Difícil' : index % 2 === 0 ? 'Médio' : 'Fácil',
         fonteUrl: fato.fonteUrl,
         fonteNome: fato.fonteNome,

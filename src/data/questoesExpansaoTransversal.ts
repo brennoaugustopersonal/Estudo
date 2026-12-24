@@ -444,7 +444,7 @@ export const QUESTOES_EXPANSAO_TRANSVERSAL: Questao[] = [
       B: 'INCORRETA. O Art. 11 passou a ser rol TAXATIVO após a Lei 14.230/2021 (Arts. 9º e 10 continuam exemplificativos).',
       C: 'CORRETA. Reproduz exatamente o Art. 1º, §§ 1º e 2º (dolo) e o Art. 23 (prescrição em 8 anos).',
       D: 'INCORRETA. Improbidade tem natureza cível-administrativa (não penal) e independe de processo criminal.',
-      E: 'INCORRETA. O Art. 1º, § 8º afasta expressamente a improbidade na divergência interpretativa de lei baseada em jurisprudência.',
+      E: 'INCORRETA. Sem dolo não há improbidade (Art. 1º, §§ 1º a 3º): interpretar a lei de forma razoável não é ato doloso com fim ilícito.',
     },
     conceitoChave: 'Nova LIA (14.230/21): SEMPRE dolo específico (fim da culpa); Art. 11 TAXATIVO; prescrição = 8 anos da ocorrência do fato.',
     padraoCobranca: 'CEBRASPE: novidades da Lei 14.230/2021 e Tema 1.199 do STF.',
@@ -691,16 +691,16 @@ export const QUESTOES_EXPANSAO_TRANSVERSAL: Questao[] = [
     ],
     gabaritoOficial: 'E',
     explicacao:
-      'Gabarito: ERRADO.\n\nO Art. 29, VII do CTB exige expressamente que os veículos destinados a socorro de incêndio/salvamento, polícia, fiscalização/operação de trânsito e ambulâncias só gozam de livre circulação, estacionamento e parada QUANDO EM SERVIÇO DE URGÊNCIA e devidamente identificados por dispositivos regulamentares de alarme sonoro E iluminação intermitente (e ainda assim observando as normas de segurança!).',
+      'Gabarito: ERRADO.\n\nO Art. 29, VII do CTB exige expressamente que os veículos destinados a socorro de incêndio/salvamento, polícia, fiscalização/operação de trânsito e ambulâncias só gozam de livre circulação, estacionamento e parada quando em SERVIÇO DE URGÊNCIA, DE POLICIAMENTO OSTENSIVO OU DE PRESERVAÇÃO DA ORDEM PÚBLICA. Para circular e parar, exigem-se alarme sonoro E iluminação intermitente (alínea "e"); para estacionar, basta a iluminação intermitente (alínea "f"). O item erra ao dizer "em qualquer circunstância" e com a luz desligada.',
     justificativaAlternativas: {
-      C: 'INCORRETA. Fora de serviço de urgência, a viatura obedece integralmente às regras comuns de circulação e parada.',
-      E: 'CORRETA. O item está ERRADO porque exige serviço de urgência + identificação sonora e luminosa regulamentar.',
+      C: 'INCORRETA. Fora das situações do inciso VII, ou sem os sinais acionados, a viatura obedece às regras comuns de circulação e parada.',
+      E: 'CORRETA. O item está ERRADO: a prerrogativa depende do tipo de serviço e da identificação sonora e luminosa acionada.',
     },
-    conceitoChave: 'Art. 29, VII CTB: livre circulação/estacionamento/parada exige SERVIÇO DE URGÊNCIA + alarme sonoro e luz intermitente.',
+    conceitoChave: 'Art. 29, VII CTB: urgência, policiamento ostensivo ou preservação da ordem pública. Circular e parar: som + luz. Estacionar: só luz.',
     padraoCobranca: 'CEBRASPE e FSADU: limites legais das prerrogativas de viaturas de emergência.',
-    padraoErroExplorado: 'Achar que viatura policial pode avançar sinal vermelho em patrulhamento comum sem urgência.',
+    padraoErroExplorado: 'Achar que a viatura tem prerrogativa em qualquer situação, mesmo com os sinais desligados.',
     armadilhaIdentificada: 'A expressão "em qualquer circunstância" denuncia o erro absoluto.',
-    estrategiaResolucao: 'Prerrogativa de viatura = somente em URGÊNCIA + sirene/giroflex! Sem urgência = regra normal.',
+    estrategiaResolucao: 'Prerrogativa de viatura = serviço previsto no inciso VII + sinais acionados. Fora disso, regra normal.',
     nivelDificuldade: 'Fácil',
     statusLegislacao: 'VIGENTE',
     fonteOficialUrl: 'https://www.planalto.gov.br/ccivil_03/leis/l9503compilado.htm',
@@ -721,12 +721,12 @@ export const QUESTOES_EXPANSAO_TRANSVERSAL: Questao[] = [
     topicoId: 'penalidades-medidas',
     topicoNome: 'Penalidades vs Medidas Administrativas no CTB',
     enunciado:
-      'Durante abordagem em Imperatriz, um motorista é flagrado dirigindo com o farol queimado (infração sujeita a retenção para regularização), mas o reparo não pode ser feito no local. Porém, o veículo apresenta condições de segurança para circulação até a oficina. Segundo o Art. 270, § 2º do CTB, o Agente de Trânsito deve:',
+      'Durante abordagem em Imperatriz, um motorista é flagrado conduzindo veículo com a buzina inoperante (art. 230, IX: infração sujeita a retenção para regularização), mas o reparo não pode ser feito no local. Porém, o veículo apresenta condições de segurança para circulação até a oficina. Segundo o Art. 270, § 2º do CTB, o Agente de Trânsito deve:',
     alternativas: [
       { letra: 'A', texto: 'Remover obrigatoriamente o veículo ao pátio municipal via guincho sem exceções.' },
       { letra: 'B', texto: 'Apreender definitivamente o veículo por 30 dias.' },
       { letra: 'C', texto: 'Liberar o veículo mediante recolhimento do Certificado de Licenciamento Anual (CLA), contra recibo, assinalando ao condutor prazo razoável (não superior a 30 dias) para regularização.' },
-      { letra: 'D', texto: 'Cassação imediata da CNH do condutor no local da abordagem.' },
+      { letra: 'D', texto: 'Cassar imediatamente a CNH do condutor no local da abordagem.' },
     ],
     gabaritoOficial: 'C',
     explicacao:
@@ -883,7 +883,7 @@ export const QUESTOES_EXPANSAO_TRANSVERSAL: Questao[] = [
     topicoId: 'matematica-porcentagem-regra-tres-combinatoria',
     topicoNome: 'Porcentagem, Regra de Três, Razão/Proporção e Probabilidade',
     enunciado:
-      'Em um plantão de fiscalização há 12 agentes: 7 homens e 5 mulheres. Sorteando-se aleatoriamente 1 agente para coordenar a blitz, qual a probabilidade aproximada de o sorteado ser uma mulher? E caso sejam sorteados 2 agentes sucessivamente SEM reposição, qual a probabilidade de AMBOS serem mulheres?',
+      'Em um plantão de fiscalização há 12 agentes: 7 homens e 5 mulheres. Sorteando-se aleatoriamente 1 agente para coordenar a blitz, qual a probabilidade de o sorteado ser uma mulher? E caso sejam sorteados 2 agentes sucessivamente SEM reposição, qual a probabilidade de AMBOS serem mulheres?',
     alternativas: [
       { letra: 'A', texto: '5/12 e 25/144.' },
       { letra: 'B', texto: '7/12 e 5/33.' },

@@ -16,10 +16,17 @@ export function gerarQuestoesTiInformatica(): Questao[] {
     return [(bits >>> 24) & 255, (bits >>> 16) & 255, (bits >>> 8) & 255, bits & 255].join('.');
   }
 
+  /** Troca o 3º octeto quando o endereço não é o início de um bloco daquele tamanho (ex.: 192.168.10.0/20). */
+  function redeAlinhada(base: string, cidr: number): string {
+    const octetos = base.split('.').map(Number);
+    if (cidr < 24 && octetos[2] % 2 ** (24 - cidr) !== 0) octetos[2] = (octetos[2] * 16) % 256;
+    return octetos.join('.');
+  }
+
   for (let ri = 0; ri < redesBase.length; ri++) {
-    const rede = redesBase[ri];
     for (let ci = 0; ci < cidrs.length; ci++) {
       const cidr = cidrs[ci];
+      const rede = redeAlinhada(redesBase[ri], cidr);
       const hostBits = 32 - cidr;
       const totalIps = Math.pow(2, hostBits);
       const hostsValidos = totalIps - 2;
@@ -47,8 +54,8 @@ export function gerarQuestoesTiInformatica(): Questao[] {
               ? { texto: `Máscara ${mascaraPorCidr(29)} e 6 hosts válidos.`, just: 'Essa máscara corresponde a /29, não a /30.' }
               : { texto: `Máscara ${mascaraPorCidr(cidr + 1)} e ${Math.max(2, Math.floor(totalIps / 2) - 2).toLocaleString('pt-BR')} hosts válidos.`, just: `Essa máscara corresponde a /${cidr + 1}, não a /${cidr}.` },
             cidr === 30
-              ? { texto: `Máscara ${mascara} e 8 hosts válidos.`, just: 'Calculou com 1 bit de host a mais.' }
-              : { texto: `Máscara ${mascara} e ${(hostsValidos * 2).toLocaleString('pt-BR')} hosts válidos.`, just: 'Calculou com 1 bit de host a mais.' },
+              ? { texto: `Máscara ${mascara} e 8 hosts válidos.`, just: 'Oito endereços exigiriam 3 bits de host, e em /30 só há 2.' }
+              : { texto: `Máscara ${mascara} e ${(hostsValidos * 2).toLocaleString('pt-BR')} hosts válidos.`, just: 'Dobrou a quantidade de hosts, sem relação com a máscara.' },
           ],
           explicacao: `CIDR /${cidr} possui ${hostBits} bits para hosts:\n- Total de endereços = 2^${hostBits} = ${totalIps}\n- Hosts válidos = 2^${hostBits} − 2 = ${hostsValidos}\n- Máscara decimal = ${mascara}.`,
           conceitoChave: 'IPv4 CIDR /n -> Bits de host = 32 − n; Hosts válidos = 2^(32−n) − 2.',
@@ -131,18 +138,18 @@ export function gerarQuestoesTiInformatica(): Questao[] {
           disciplinaId: 'ti-avancada-pf',
           topicoId: 'ti-python-bigdata-ia-pf',
           topicoNome: 'Python 3 — Indexação, Fatiamento (Slicing) e Funções Built-in',
-          enunciado: `Considere o código em Python 3:\ndados = [${arr.join(', ')}]\nsub = dados[${ini}:${fim}]\nprint(sub, sum(sub))\n\nQual será exatamente a saída exibida na tela?`,
-          corretaTexto: `[${fatia.join(', ')}] e soma igual a ${soma}.`,
+          enunciado: `Considere o código em Python 3:\ndados = [${arr.join(', ')}]\nsub = dados[${ini}:${fim}]\nprint(sub, sum(sub))\n\nQual será a saída exibida na tela?`,
+          corretaTexto: `[${fatia.join(', ')}] ${soma}`,
           corretaJust: `Em Python, índices iniciam em 0 e o fatiamento [a:b] inclui o índice ${ini} e EXCLUI o índice ${fim} -> [${fatia.join(', ')}], soma = ${soma}.`,
           distratores: [
             {
-              texto: `[${errAlt1.join(', ')}] e soma igual a ${somaAlt1}.`,
+              texto: `[${errAlt1.join(', ')}] ${somaAlt1}`,
               just: ehLimiteFinal
-                ? `Descartou indevidamente o último elemento válido de índice ${fim - 1}.`
-                : `Pegadinha clássica: o limite superior (${fim}) em Python é EXCLUSIVO (nunca entra no slice)!`,
+                ? `Descartou o elemento de índice ${fim - 1}, que faz parte do resultado.`
+                : `Incluiu o índice ${fim}. O limite final do fatiamento não entra no resultado.`,
             },
-            { texto: `[${errOneBased.join(', ')}] e soma igual a ${errOneBased.reduce((a, b) => a + b, 0)}.`, just: 'Indexação em Python começa em 0 (zero-based), e não em 1.' },
-            { texto: `Erro de execução (IndexError) por intervalo inválido.`, just: 'Slicing em Python é totalmente válido e seguro nesse intervalo.' },
+            { texto: `[${errOneBased.join(', ')}] ${errOneBased.reduce((a, b) => a + b, 0)}`, just: 'Indexação em Python começa em 0 (zero-based), e não em 1.' },
+            { texto: 'Mensagem de erro IndexError.', just: 'O intervalo existe na lista. Além disso, fatiar além do fim da lista não gera erro em Python.' },
           ],
           explicacao: `Python usa indexação 0-based e fatiamento semiaberto [início:fim), onde "início" (${ini}) entra e "fim" (${fim}) NÃO entra. Resultado: [${fatia.join(', ')}], sum = ${soma}.`,
           conceitoChave: 'Python slicing [a:b]: índice 0-based, inclui a, EXCLUI b.',
@@ -237,9 +244,9 @@ export function gerarQuestoesTiInformatica(): Questao[] {
           { texto: `${maiuscula(outros[2].funcao)} (${portaDe(outros[2])}).`, just: `Essas características pertencem ao protocolo ${outros[2].proto}.` },
         ],
         explicacao: `O ${pr.proto} atua na camada de ${pr.camada} (${portaDe(pr)}). Serve para ${pr.funcao}.`,
-        conceitoChave: `${pr.proto} = Porta ${pr.porta} (${pr.transp}) -> ${pr.funcao}.`,
-        armadilha: `Trocar as portas padrão de ${pr.proto} com ${outros[0].proto} ou inverter TCP/UDP.`,
-        estrategia: `Associe ${pr.proto} diretamente à porta ${pr.porta}.`,
+        conceitoChave: `${pr.proto} (${portaDe(pr)}): ${pr.funcao}.`,
+        armadilha: `Trocar as características de ${pr.proto} pelas de ${outros[0].proto}, ou inverter TCP e UDP.`,
+        estrategia: pr.porta ? `Associe ${pr.proto} à porta ${pr.porta}.` : `Lembre que ${pr.proto} não usa porta.`,
         dificuldade: 'Fácil',
         fonteUrl: 'https://www.cebraspe.org.br/concursos/pf_21',
         fonteNome: 'Redes de Computadores — RFCs IETF',
@@ -263,7 +270,7 @@ export function gerarQuestoesTiInformatica(): Questao[] {
         explicacao: `CERTO. Na arquitetura TCP/IP, o ${pr.proto} atua na camada de ${pr.camada} (${portaDe(pr)}) e serve para ${pr.funcao}.`,
         justC: `CORRETA. ${pr.proto}: ${portaDe(pr)}.`,
         justE: 'INCORRETA. Porta, transporte e função do protocolo estão exatos.',
-        conceitoChave: `${pr.proto} (${pr.porta}/${pr.transp}).`,
+        conceitoChave: `${pr.proto}: ${portaDe(pr)}.`,
         armadilha: 'Confundir protocolos de e-mail (SMTP envio, POP3/IMAP recebimento) ou SSH/Telnet.',
         estrategia: 'Decore as portas clássicas: 21 FTP, 22 SSH, 23 Telnet, 25/587 SMTP, 53 DNS, 80 HTTP, 110 POP3, 143 IMAP, 443 HTTPS.',
         dificuldade: 'Fácil',
@@ -290,7 +297,7 @@ export function gerarQuestoesTiInformatica(): Questao[] {
         justE: `CORRETA. ${pr.proto}: ${portaDe(pr)}, para ${pr.funcao}.`,
         conceitoChave: `${pr.proto} ≠ ${outros[3].proto}.`,
         armadilha: 'Troca de protocolos semelhantes (ex.: HTTP/HTTPS, SSH/Telnet, SMTP/IMAP).',
-        estrategia: `Verifique se a porta (${outros[3].porta}) bate com o nome (${pr.proto}).`,
+        estrategia: `Confira se a descrição (${portaDe(outros[3])}) combina com o nome ${pr.proto}.`,
         dificuldade: 'Fácil',
         fonteUrl: 'https://www.cebraspe.org.br/concursos/pf_21',
         fonteNome: 'Redes TCP/IP',

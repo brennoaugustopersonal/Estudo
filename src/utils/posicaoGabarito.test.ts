@@ -19,8 +19,8 @@ test('a resposta certa não fica sempre na mesma letra', () => {
     grupos.set(chave, [...(grupos.get(chave) ?? []), q.gabaritoOficial]);
   }
   for (const [chave, letras] of grupos) {
-    if (letras.length < 40) continue;
-    const limite = chave.endsWith('/2') ? 0.8 : 0.45;
+    if (letras.length < 8) continue;
+    const limite = letras.length < 40 ? (chave.endsWith('/2') ? 0.85 : 0.65) : chave.endsWith('/2') ? 0.8 : 0.45;
     assert.ok(maiorFatia(letras) <= limite, `${chave}: ${maiorFatia(letras).toFixed(2)}`);
   }
 
@@ -39,6 +39,15 @@ test('a resposta certa não fica sempre na mesma letra', () => {
     }
   }
   for (const [n, letras] of aulas) assert.ok(maiorFatia(letras) <= 1.4 / n, `exercícios com ${n} opções`);
+});
+
+test('a letra citada no comentário é a da resposta certa', () => {
+  for (const q of QUESTOES_DATA) {
+    const texto = `${q.explicacao} ${q.estrategiaResolucao}`;
+    for (const [, letra] of texto.matchAll(/(?:correta é a (?:letra )?|Gabarito: (?:letra )?|resposta é a (?:letra )?)([A-E])(?![\wÀ-ú])/g)) {
+      assert.equal(letra, q.gabaritoOficial, q.id);
+    }
+  }
 });
 
 test('embaralhar mantém a resposta certa e a justificativa de cada alternativa', () => {

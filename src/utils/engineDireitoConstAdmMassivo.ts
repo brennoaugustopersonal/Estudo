@@ -17,15 +17,15 @@ interface MateriaCompetencia {
 }
 
 const MATERIAS_COMPETENCIA: MateriaCompetencia[] = [
-  { id: 'c01', materia: 'direito civil, comercial, penal, processual e eleitoral', tipo: 'PRIVATIVA_UNIAO', artigo: 'Art. 22, I, CF/88', regraDelegacao: 'Lei complementar federal pode autorizar os Estados a legislar sobre questões específicas (Art. 22, parágrafo único).' },
+  { id: 'c01', materia: 'direito civil, comercial, penal, processual, eleitoral e do trabalho', tipo: 'PRIVATIVA_UNIAO', artigo: 'Art. 22, I, CF/88', regraDelegacao: 'Lei complementar federal pode autorizar os Estados a legislar sobre questões específicas (Art. 22, parágrafo único).' },
   { id: 'c02', materia: 'trânsito e transporte', tipo: 'PRIVATIVA_UNIAO', artigo: 'Art. 22, XI, CF/88', regraDelegacao: 'Competência privativa da União; Estados só atuam sobre questão específica mediante lei complementar federal.' },
-  { id: 'c03', materia: 'material bélico', tipo: 'PRIVATIVA_UNIAO', artigo: 'Art. 22, XXI, CF/88', regraDelegacao: 'Privativa da União, podendo lei complementar delegar questão específica aos Estados.' },
+  { id: 'c03', materia: 'nacionalidade, cidadania e naturalização', tipo: 'PRIVATIVA_UNIAO', artigo: 'Art. 22, XIII, CF/88', regraDelegacao: 'Só a União legisla. Lei complementar pode autorizar os Estados a tratar de questões específicas (art. 22, parágrafo único).' },
   { id: 'c04', materia: 'desapropriação', tipo: 'PRIVATIVA_UNIAO', artigo: 'Art. 22, II, CF/88', regraDelegacao: 'Legislar sobre desapropriação é privativo da União (embora todos os entes possam declarar utilidade pública e executar).' },
   { id: 'c05', materia: 'requisições civis e militares em caso de iminente perigo e em tempo de guerra', tipo: 'PRIVATIVA_UNIAO', artigo: 'Art. 22, III, CF/88', regraDelegacao: 'Matéria legislativa privativa da União (Art. 22, III).' },
   { id: 'c06', materia: 'águas, energia, informática, telecomunicações e radiodifusão', tipo: 'PRIVATIVA_UNIAO', artigo: 'Art. 22, IV, CF/88', regraDelegacao: 'Competência legislativa privativa da União.' },
   { id: 'c07', materia: 'serviço postal e sistema monetário', tipo: 'PRIVATIVA_UNIAO', artigo: 'Art. 22, V e VI, CF/88', regraDelegacao: 'Competência legislativa privativa da União.' },
   { id: 'c08', materia: 'seguridade social', tipo: 'PRIVATIVA_UNIAO', artigo: 'Art. 22, XXIII, CF/88', regraDelegacao: 'Seguridade social é privativa da União (Art. 22, XXIII); previdência social é concorrente (Art. 24, XII).' },
-  { id: 'c09', materia: 'normas gerais de organização, efetivos, garantias e convocação das polícias militares e corpos de bombeiros militares', tipo: 'PRIVATIVA_UNIAO', artigo: 'Art. 22, XXI, CF/88 (EC 103/19)', regraDelegacao: 'Privativa da União editar normas gerais das PMs e CBMs.' },
+  { id: 'c09', materia: 'normas gerais de organização, efetivos, material bélico, garantias e convocação das polícias militares e dos corpos de bombeiros militares', tipo: 'PRIVATIVA_UNIAO', artigo: 'Art. 22, XXI, CF/88', regraDelegacao: 'Privativa da União editar normas gerais das PMs e CBMs.' },
   { id: 'c10', materia: 'normas gerais de licitação e contratação para administrações públicas diretas, autárquicas e fundacionais', tipo: 'PRIVATIVA_UNIAO', artigo: 'Art. 22, XXVII, CF/88', regraDelegacao: 'União edita normas gerais (Lei 14.133/21); Estados e Municípios editam normas específicas.' },
   { id: 'c11', materia: 'registros públicos e sistemas de consórcios e sorteios', tipo: 'PRIVATIVA_UNIAO', artigo: 'Art. 22, XX e XXV, CF/88', regraDelegacao: 'Competência legislativa privativa da União (Súmula Vinculante 2 sobre bingos/sorteios).' },
   { id: 'c12', materia: 'direito tributário, financeiro, penitenciário, econômico e urbanístico', tipo: 'CONCORRENTE', artigo: 'Art. 24, I, CF/88', regraDelegacao: 'União edita normas gerais; Estados e DF exercem competência suplementar (ou plena na ausência de lei federal).' },
@@ -34,7 +34,7 @@ const MATERIAS_COMPETENCIA: MateriaCompetencia[] = [
   { id: 'c15', materia: 'florestas, caça, pesca, fauna, conservação da natureza e proteção do meio ambiente', tipo: 'CONCORRENTE', artigo: 'Art. 24, VI, CF/88', regraDelegacao: 'Competência legislativa concorrente (Art. 24, VI).' },
   { id: 'c16', materia: 'procedimentos em matéria processual', tipo: 'CONCORRENTE', artigo: 'Art. 24, XI, CF/88', regraDelegacao: 'Atenção à pegadinha: direito processual é privativo da União (Art. 22, I); procedimentos em matéria processual são concorrentes (Art. 24, XI).' },
   { id: 'c17', materia: 'previdência social, proteção e defesa da saúde', tipo: 'CONCORRENTE', artigo: 'Art. 24, XII, CF/88', regraDelegacao: 'Previdência social é concorrente (Art. 24, XII), enquanto seguridade social é privativa da União (Art. 22, XXIII).' },
-  { id: 'c18', materia: 'organização, garantias, direitos e deveres das polícias civis', tipo: 'CONCORRENTE', artigo: 'Art. 24, XVI, CF/88', regraDelegacao: 'Atenção: Polícias Civis estão na competência concorrente (Art. 24, XVI); PMs e CBMs estão no Art. 22, XXI.' },
+  { id: 'c18', materia: 'organização, garantias, direitos e deveres das polícias civis', tipo: 'CONCORRENTE', artigo: 'Art. 24, XVI, CF/88', regraDelegacao: 'As polícias civis estão na competência concorrente (art. 24, XVI). As normas gerais das polícias militares e dos bombeiros são privativas da União (art. 22, XXI). A EC 142/2026 também pôs segurança pública e defesa social no rol concorrente (art. 24, XVII).' },
   { id: 'c19', materia: 'educação, cultura, ensino, desporto, ciência, tecnologia e inovação', tipo: 'CONCORRENTE', artigo: 'Art. 24, IX, CF/88', regraDelegacao: 'Diretrizes e bases da educação são privativas da União (Art. 22, XXIV); educação/ensino em geral é concorrente (Art. 24, IX).' },
   { id: 'c20', materia: 'zelar pela guarda da Constituição, das leis e das instituições democráticas e conservar o patrimônio público', tipo: 'COMUM', artigo: 'Art. 23, I, CF/88', regraDelegacao: 'Competência material/administrativa comum de União, Estados, DF e Municípios.' },
   { id: 'c21', materia: 'cuidar da saúde e assistência pública, da proteção e garantia das pessoas com deficiência', tipo: 'COMUM', artigo: 'Art. 23, II, CF/88', regraDelegacao: 'Competência administrativa comum de todos os entes federativos.' },
@@ -44,7 +44,7 @@ const MATERIAS_COMPETENCIA: MateriaCompetencia[] = [
   { id: 'c25', materia: 'legislar sobre assuntos de interesse local e suplementar a legislação federal e estadual no que couber', tipo: 'MUNICIPAL', artigo: 'Art. 30, I e II, CF/88', regraDelegacao: 'Competência legislativa própria dos Municípios (Art. 30, I e II).' },
   { id: 'c26', materia: 'organizar e prestar, diretamente ou sob concessão ou permissão, o transporte coletivo de caráter essencial no âmbito local', tipo: 'MUNICIPAL', artigo: 'Art. 30, V, CF/88', regraDelegacao: 'Competência expressa dos Municípios (Art. 30, V).' },
   { id: 'c27', materia: 'promover o adequado ordenamento territorial, mediante planejamento e controle do uso, do parcelamento e da ocupação do solo urbano', tipo: 'MUNICIPAL', artigo: 'Art. 30, VIII, CF/88', regraDelegacao: 'Competência municipal (Plano Diretor obrigatório acima de 20 mil habitantes).' },
-  { id: 'c28', materia: 'constituir guardas municipais destinadas à proteção de bens, serviços e instalações e policiamento ostensivo comunitário (STF RE 608.588)', tipo: 'MUNICIPAL', artigo: 'Art. 144, § 8º, CF/88', regraDelegacao: 'Municípios possuem competência constitucional para instituir guardas municipais (Tema 656 STF/2025).' },
+  { id: 'c28', materia: 'constituir guardas municipais destinadas à proteção de seus bens, serviços e instalações', tipo: 'MUNICIPAL', artigo: 'Art. 144, § 8º, CF/88', regraDelegacao: 'O STF admite que as guardas façam policiamento ostensivo e comunitário (Tema 656). A EC 142/2026 também permite ao Município criar polícia municipal, nas condições do § 8º-A.' },
 ];
 
 const VARIACOES_COMPETENCIA = 10;
@@ -62,164 +62,174 @@ interface CasoRemedio {
   remedioCorreto: string;
   fundamento: string;
   detalheChave: string;
-  distratores: [string, string, string];
+  /** Cada alternativa errada com o motivo do erro. */
+  distratores: [texto: string, motivo: string][];
 }
 
 const CASOS_REMEDIOS: CasoRemedio[] = [
   {
     id: 'r01',
-    situacao: 'cidadão sofre ameaça iminente de prisão ilegal determinada por autoridade policial em inquérito sem justa causa',
-    remedioCorreto: 'Habeas Corpus preventivo (salvo-conduto), ação gratuita que independe de advogado',
-    fundamento: 'Art. 5º, LXVIII e LXXVII, CF/88',
-    detalheChave: 'Tutela exclusivamente a liberdade de locomoção (ir, vir e permanecer), sendo gratuito e impetrável por qualquer pessoa.',
+    situacao: 'uma pessoa está ameaçada de prisão ilegal em inquérito sem justa causa',
+    remedioCorreto: 'Cabe habeas corpus preventivo',
+    fundamento: 'Art. 5º, LXVIII e LXXVII, da CF/88',
+    detalheChave: 'O habeas corpus protege a liberdade de locomoção, inclusive contra simples ameaça. É gratuito, e qualquer pessoa pode impetrá-lo, sem advogado.',
     distratores: [
-      'Mandado de Segurança preventivo, por se tratar de ato coator de autoridade pública',
-      'Habeas Data, para acesso e retificação das peças do inquérito policial',
-      'Ação Popular, proposta por qualquer cidadão em gozo dos direitos políticos',
+      ['Cabe mandado de segurança preventivo', 'O mandado de segurança só protege direito não amparado por habeas corpus ou habeas data. Aqui, o direito é a liberdade de locomoção.'],
+      ['Cabe habeas data', 'O habeas data serve para conhecer ou corrigir informações pessoais, não para evitar prisão.'],
+      ['Cabe ação popular', 'A ação popular protege o patrimônio público, a moralidade administrativa, o meio ambiente e o patrimônio histórico e cultural.'],
     ],
   },
   {
     id: 'r02',
-    situacao: 'candidato aprovado dentro do número de vagas em edital tem sua nomeação negada ilegalmente após o prazo de validade, com prova documental pré-constituída',
-    remedioCorreto: 'Mandado de Segurança individual (direito líquido e certo não amparado por HC ou HD)',
-    fundamento: 'Art. 5º, LXIX, CF/88 e Lei 12.016/2009',
-    detalheChave: 'Prazo decadencial de 120 dias da ciência do ato; exige prova pré-constituída (sem dilação probatória) e advogado.',
+    situacao: 'uma candidata aprovada dentro das vagas do edital não foi nomeada até o fim da validade do concurso, e tem todos os documentos que provam isso',
+    remedioCorreto: 'Cabe mandado de segurança',
+    fundamento: 'Art. 5º, LXIX, da CF/88 e Lei 12.016/2009',
+    detalheChave: 'O direito é líquido e certo, com prova já pronta, e não envolve locomoção nem dados pessoais. O prazo é de 120 dias, contados da ciência do ato.',
     distratores: [
-      'Habeas Corpus repressivo, pois afeta a dignidade e o sustento do candidato',
-      'Mandado de Injunção individual, por omissão normativa da banca examinadora',
-      'Ação Civil Pública individual, isenta de custas e honorários advocatícios',
+      ['Cabe habeas corpus', 'O habeas corpus protege apenas a liberdade de locomoção.'],
+      ['Cabe mandado de injunção', 'O mandado de injunção supre a falta de norma regulamentadora. Aqui a norma existe e foi descumprida.'],
+      ['Cabe habeas data', 'A candidata não busca informação pessoal nem correção de registro.'],
     ],
   },
   {
     id: 'r03',
-    situacao: 'servidor público tem negado administrativamente o pedido de retificação de registro incorreto sobre sua pessoa constante em banco de dados público federal',
-    remedioCorreto: 'Habeas Data (ação gratuita que exige prévia recusa ou omissão administrativa — Súmula 2 STJ)',
-    fundamento: 'Art. 5º, LXXII e LXXVII, CF/88 e Lei 9.507/1997',
-    detalheChave: 'Cabe para assegurar conhecimento ou retificação de informações pessoais em registros governamentais ou de caráter público, após recusa administrativa.',
+    situacao: 'um órgão público se recusa a corrigir dado errado sobre um cidadão no banco de dados que mantém',
+    remedioCorreto: 'Cabe habeas data',
+    fundamento: 'Art. 5º, LXXII e LXXVII, da CF/88, Lei 9.507/1997 e Súmula 2 do STJ',
+    detalheChave: 'O habeas data garante o acesso e a correção de dados pessoais em registros públicos ou de caráter público. É gratuito e exige recusa anterior da via administrativa.',
     distratores: [
-      'Mandado de Segurança, dispensada qualquer tentativa prévia na via administrativa',
-      'Habeas Corpus, por envolver sigilo cadastral e intimidade do servidor',
-      'Ação Popular, voltada à anulação de registros cadastrais equivocados',
+      ['Cabe mandado de segurança', 'O mandado de segurança é residual: não cabe quando o direito é protegido por habeas data.'],
+      ['Cabe habeas corpus', 'Não há ameaça à liberdade de locomoção.'],
+      ['Cabe mandado de injunção', 'Não falta norma: a Lei 9.507/1997 já regula a correção dos dados.'],
     ],
   },
   {
     id: 'r04',
-    situacao: 'categoria profissional de policiais vê inviabilizado o exercício de direito constitucional previsto em norma de eficácia limitada pela falta de lei regulamentadora',
-    remedioCorreto: 'Mandado de Injunção (individual ou coletivo, regido pela Lei 13.300/2016)',
-    fundamento: 'Art. 5º, LXXI, CF/88 e Lei 13.300/2016',
-    detalheChave: 'Combate a síndrome de inefetividade das normas constitucionais de eficácia limitada; STF adota posição concretista.',
+    situacao: 'uma categoria não consegue exercer direito previsto na Constituição porque a lei que o regulamenta nunca foi feita',
+    remedioCorreto: 'Cabe mandado de injunção',
+    fundamento: 'Art. 5º, LXXI, da CF/88 e Lei 13.300/2016',
+    detalheChave: 'O mandado de injunção, individual ou coletivo, cabe quando a falta de norma regulamentadora inviabiliza o exercício do direito.',
     distratores: [
-      'Mandado de Segurança coletivo, para obrigar o Legislativo a votar o projeto em 30 dias',
-      'Ação Popular coletiva, impetrada por sindicato legalmente constituído há 1 ano',
-      'Habeas Data coletivo, destinado a suprir lacuna normativa de caráter geral',
+      ['Cabe mandado de segurança coletivo', 'O mandado de segurança combate ato ilegal de autoridade. O problema aqui é a ausência da lei.'],
+      ['Cabe ação popular', 'A ação popular anula ato lesivo ao patrimônio público ou à moralidade. Não supre omissão de lei.'],
+      ['Cabe habeas data', 'O habeas data trata de informações pessoais, não de falta de lei.'],
     ],
   },
   {
     id: 'r05',
-    situacao: 'eleitor em pleno gozo dos direitos políticos pretende anular contrato administrativo superfaturado lesivo ao patrimônio público e à moralidade administrativa',
-    remedioCorreto: 'Ação Popular (legitimidade exclusiva de cidadão/eleitor, isento de custas salvo comprovada má-fé)',
-    fundamento: 'Art. 5º, LXXIII, CF/88 e Lei 4.717/1965',
-    detalheChave: 'Pessoa jurídica não tem legitimidade ativa para Ação Popular (Súmula 365 STF); autor fica isento de custas e sucumbência, salvo má-fé.',
+    situacao: 'uma eleitora quer anular contrato superfaturado de uma prefeitura',
+    remedioCorreto: 'Cabe ação popular',
+    fundamento: 'Art. 5º, LXXIII, da CF/88 e Lei 4.717/1965',
+    detalheChave: 'Só o cidadão pode propor a ação popular. Ele fica isento de custas e do ônus da sucumbência, salvo comprovada má-fé. Pessoa jurídica não tem essa legitimidade (Súmula 365 do STF).',
     distratores: [
-      'Mandado de Segurança popular, que pode ser ajuizado inclusive por pessoa jurídica estrangeira',
-      'Ação Direta de Inconstitucionalidade ajuizada diretamente pelo cidadão no STF',
-      'Habeas Data patrimonial, para acesso e anulação de contrato superfaturado',
+      ['Cabe mandado de segurança coletivo', 'Um cidadão, sozinho, não tem legitimidade para o mandado de segurança coletivo.'],
+      ['Cabe ação direta de inconstitucionalidade', 'O cidadão não está entre os legitimados do art. 103 da Constituição.'],
+      ['Cabe habeas data', 'O habeas data trata de informações pessoais, não da anulação de contratos.'],
     ],
   },
   {
     id: 'r06',
-    situacao: 'associação legalmente constituída e em funcionamento há 18 meses deseja defender direito líquido e certo de seus associados contra portaria ilegal',
-    remedioCorreto: 'Mandado de Segurança Coletivo (associação exige constituição e funcionamento há pelo menos 1 ano)',
-    fundamento: 'Art. 5º, LXX, "b", CF/88 e Súmula 629/630 STF',
-    detalheChave: 'Apenas associações exigem 1 ano de funcionamento (sindicatos, partidos com representação no CN e entidades de classe não precisam do prazo de 1 ano).',
+    situacao: 'uma associação criada há 18 meses quer defender direito líquido e certo de seus associados contra portaria ilegal',
+    remedioCorreto: 'Cabe mandado de segurança coletivo',
+    fundamento: 'Art. 5º, LXX, b, da CF/88 e Súmulas 629 e 630 do STF',
+    detalheChave: 'A associação precisa estar constituída e funcionando há pelo menos um ano, e não depende de autorização dos associados para impetrar.',
     distratores: [
-      'Ação Popular coletiva, dispensado o requisito de cidadania de seus membros',
-      'Mandado de Segurança Coletivo é incabível, pois associações exigem 3 anos de existência',
-      'Mandado de Injunção preventivo, pois a portaria substitui lei complementar',
+      ['Não cabe mandado de segurança coletivo, pois a associação precisa de três anos de funcionamento', 'A Constituição exige pelo menos um ano, e a associação já tem 18 meses.'],
+      ['Cabe mandado de segurança coletivo, desde que cada associado autorize por escrito', 'A Súmula 629 do STF dispensa a autorização dos associados.'],
+      ['Cabe ação popular em nome da associação', 'Pessoa jurídica não tem legitimidade para propor ação popular (Súmula 365 do STF).'],
     ],
   },
   {
     id: 'r07',
-    situacao: 'preso provisório sofre punição disciplinar administrativa militar com cerceamento ilegal de liberdade (discussão sobre legalidade formal do ato punitivo)',
-    remedioCorreto: 'Habeas Corpus restrito aos pressupostos de legalidade (vedado apenas o exame do mérito disciplinar — Art. 142, § 2º)',
-    fundamento: 'Art. 142, § 2º, CF/88 e jurisprudência pacífica do STF',
-    detalheChave: 'Não cabe HC contra o mérito da punição disciplinar militar, mas cabe HC para controlar legalidade (competência, hierarquia, devido processo).',
+    situacao: 'um militar é punido com prisão disciplinar por autoridade sem competência para isso',
+    remedioCorreto: 'Cabe habeas corpus, limitado à legalidade da punição',
+    fundamento: 'Art. 142, § 2º, da CF/88 e jurisprudência do STF',
+    detalheChave: 'A Constituição afasta o habeas corpus contra punição disciplinar militar, mas o STF o admite para examinar a legalidade, como a competência de quem puniu. O mérito da punição fica fora.',
     distratores: [
-      'Vedação absoluta de Habeas Corpus em qualquer hipótese envolvendo militar da ativa',
-      'Mandado de Injunção militar perante o Superior Tribunal Militar',
-      'Ação Popular para revisão de sindicância disciplinar castrense',
+      ['Não cabe habeas corpus em nenhuma hipótese de punição militar', 'O STF admite o habeas corpus para controlar a legalidade da punição. Só o mérito fica fora.'],
+      ['Cabe habeas corpus, inclusive para rever se a punição foi justa', 'Rever a justiça da punição é examinar o mérito, o que o art. 142, § 2º, impede.'],
+      ['Cabe mandado de injunção', 'Não falta norma regulamentadora. O problema é a ilegalidade da punição.'],
     ],
   },
   {
     id: 'r08',
-    situacao: 'requerente pede certidão administrativa de tempo de serviço de interesse particular e a repartição pública se recusa a fornecer o documento (sem caráter de banco de dados)',
-    remedioCorreto: 'Mandado de Segurança (direito de certidão negado desafia MS, e não Habeas Data)',
-    fundamento: 'Art. 5º, XXXIV, "b" e LXIX, CF/88',
-    detalheChave: 'A recusa de fornecimento de certidão para defesa de direitos ou esclarecimento de situações pessoais enseja Mandado de Segurança.',
+    situacao: 'uma repartição se recusa a entregar certidão de tempo de serviço pedida por servidora para defender direito próprio',
+    remedioCorreto: 'Cabe mandado de segurança',
+    fundamento: 'Art. 5º, XXXIV, b, e LXIX, da CF/88',
+    detalheChave: 'O direito à certidão é líquido e certo, e a recusa se ataca por mandado de segurança. O habeas data serve para conhecer ou corrigir dados, não para obter certidão.',
     distratores: [
-      'Habeas Data, pois toda certidão emitida por órgão público configura banco de dados',
-      'Habeas Corpus, por restringir a autonomia documental do administrado',
-      'Mandado de Injunção, por ausência de norma interna disciplinando o prazo da certidão',
+      ['Cabe habeas data', 'É a troca mais comum. Pedido de certidão negado se resolve por mandado de segurança.'],
+      ['Cabe habeas corpus', 'Não há ameaça à liberdade de locomoção.'],
+      ['Cabe mandado de injunção', 'O direito de obter certidão já pode ser exercido. Não falta norma.'],
     ],
   },
   {
     id: 'r09',
-    situacao: 'condenado a pena exclusivamente pecuniária (multa) ou já extinta a punibilidade tenta impetrar remédio para discutir nulidade do processo penal',
-    remedioCorreto: 'Incabível Habeas Corpus (Súmulas 693 e 695 do STF: sem ameaça atual à liberdade de locomoção)',
-    fundamento: 'Súmulas 693 e 695 do STF',
-    detalheChave: 'Não cabe HC contra decisão condenatória a pena de multa nem quando já extinta a pena privativa de liberdade.',
+    situacao: 'uma pessoa condenada apenas ao pagamento de multa quer discutir nulidade do processo penal',
+    remedioCorreto: 'Não cabe habeas corpus',
+    fundamento: 'Súmula 693 do STF',
+    detalheChave: 'Sem risco à liberdade de locomoção, não cabe habeas corpus. A multa penal não paga é cobrada como dívida de valor e não vira prisão (art. 51 do CP). A Súmula 695 segue a mesma lógica quando a pena de prisão já foi extinta.',
     distratores: [
-      'Cabe Habeas Corpus normalmente, pois a multa penal pode ser convertida em prisão',
-      'Cabe Habeas Data criminal para desconstituir a coisa julgada penal',
-      'Cabe Ação Popular penal perante o Juizado Especial Criminal',
+      ['Cabe habeas corpus, porque a multa não paga vira prisão', 'Isso não existe mais: a multa não paga é executada como dívida de valor (art. 51 do CP).'],
+      ['Cabe habeas corpus, porque ele serve para qualquer nulidade penal', 'Ele só cabe se houver risco à liberdade de locomoção.'],
+      ['Cabe habeas data', 'O habeas data trata de informações pessoais, não de nulidade de processo.'],
     ],
   },
   {
     id: 'r10',
-    situacao: 'polícia civil entra em residência sem mandado judicial às 23h apenas com base em denúncia anônima isolada, sem fundadas razões prévias de flagrante',
-    remedioCorreto: 'Violação à inviolabilidade domiciliar (Art. 5º, XI, CF/88 e Tema 280 STF): prova ilícita e nulidade da diligência',
-    fundamento: 'Art. 5º, XI e LVI, CF/88; Tema 280 STF; STJ HC 598.051',
-    detalheChave: 'Ingresso domiciliar sem mandado em crime permanente exige fundadas razões prévias devidamente justificadas a posteriori; denúncia anônima isolada não basta.',
+    situacao: 'policiais entram à noite em uma casa, sem mandado e sem consentimento, apenas com base em denúncia anônima, e acham drogas',
+    remedioCorreto: 'A entrada foi ilegal, e a prova é ilícita',
+    fundamento: 'Art. 5º, XI e LVI, da CF/88 e Tema 280 do STF',
+    detalheChave: 'Mesmo em crime permanente, entrar sem mandado exige fundadas razões anteriores à entrada, que indiquem flagrante. A denúncia anônima, sozinha, não basta.',
     distratores: [
-      'Diligência plenamente válida, pois crimes permanentes dispensam qualquer indício prévio',
-      'Validade condicionada apenas à confirmação posterior da apreensão de objetos ilícitos',
-      'Ato regular de poder de polícia administrativa, independente de flagrante ou mandado',
+      ['A entrada foi legal, porque o tráfico é crime permanente', 'O crime permanente não dispensa as fundadas razões anteriores à entrada (Tema 280).'],
+      ['A entrada foi legal, porque a droga encontrada confirmou a denúncia', 'O que se acha depois não legitima a entrada. As razões precisam existir antes.'],
+      ['A entrada foi ilegal, mas a prova pode ser usada', 'A Constituição não admite no processo prova obtida por meio ilícito (art. 5º, LVI).'],
     ],
   },
   {
     id: 'r11',
-    situacao: 'autoridade policial cumpre mandado judicial de busca e apreensão domiciliar às 22h30 sem consentimento do morador e sem flagrante delito',
-    remedioCorreto: 'Ilegalidade manifesta: mandado judicial de ingresso domiciliar só pode ser cumprido durante o dia (Art. 5º, XI, CF/88)',
-    fundamento: 'Art. 5º, XI, CF/88 e Art. 22, § 1º, III, Lei 13.869/2019',
-    detalheChave: 'À noite só se entra em casa sem consentimento em flagrante delito, desastre ou para prestar socorro — jamais por ordem judicial (salvo consentimento).',
+    situacao: 'policiais cumprem às 22h30 mandado de busca em uma casa, sem consentimento do morador e sem flagrante',
+    remedioCorreto: 'A diligência é ilegal, por causa do horário',
+    fundamento: 'Art. 5º, XI, da CF/88 e art. 22, § 1º, III, da Lei 13.869/2019',
+    detalheChave: 'Ordem judicial só autoriza a entrada durante o dia. À noite, sem consentimento, só em flagrante delito, desastre ou para prestar socorro. Cumprir o mandado depois das 21h ou antes das 5h pode ser crime de abuso de autoridade.',
     distratores: [
-      'Legalidade plena, pois a ordem judicial prevalece sobre o horário noturno',
-      'Legalidade condicionada à presença de duas testemunhas do bairro',
-      'Mera irregularidade administrativa sem reflexo na licitude das provas colhidas',
+      ['A diligência é legal, porque havia ordem judicial', 'A Constituição limita ao dia a entrada por ordem judicial.'],
+      ['A diligência é legal, se duas testemunhas acompanharem a busca', 'A presença de testemunhas não corrige o horário proibido.'],
+      ['A diligência é legal, porque o mandado estava dentro do prazo', 'O prazo do mandado não afasta o limite de horário.'],
     ],
   },
   {
     id: 'r12',
-    situacao: 'órgão policial federal realiza investigação de infração penal com repercussão interestadual que exige repressão uniforme, além de polícia marítima, aeroportuária e de fronteiras',
-    remedioCorreto: 'Atribuição constitucional expressa da Polícia Federal (Art. 144, § 1º, CF/88)',
-    fundamento: 'Art. 144, § 1º, I a IV, CF/88',
-    detalheChave: 'A PF exerce com exclusividade as funções de polícia judiciária da União e atua como polícia marítima, aeroportuária e de fronteiras.',
+    situacao: 'um crime de repercussão interestadual exige repressão uniforme, e discute-se quem deve investigá-lo',
+    remedioCorreto: 'A investigação cabe à Polícia Federal, sem prejuízo da atuação dos órgãos estaduais',
+    fundamento: 'Art. 144, § 1º, I, b, da CF/88',
+    detalheChave: 'A Polícia Federal apura infrações de repercussão interestadual ou internacional que exijam repressão uniforme. A Constituição ressalva as atribuições das polícias estaduais e do Ministério Público.',
     distratores: [
-      'Atribuição concorrente da Polícia Rodoviária Federal com exclusividade de polícia judiciária',
-      'Atribuição privativa da Polícia Civil do Estado onde se iniciou a conduta',
-      'Competência residual da Força Nacional de Segurança Pública prevista no Art. 144, § 1º',
+      ['A investigação cabe à Polícia Rodoviária Federal, por envolver mais de um Estado', 'A Polícia Rodoviária Federal faz policiamento ostensivo de rodovias, ferrovias e hidrovias federais.'],
+      ['A investigação cabe só à Polícia Civil do Estado em que o crime começou', 'A repercussão interestadual com necessidade de repressão uniforme atrai a Polícia Federal.'],
+      ['A investigação cabe à Força Nacional, por exigir repressão uniforme', 'A Força Nacional não está entre os órgãos do art. 144 e não é polícia judiciária.'],
     ],
   },
 ];
 
-const CARGOS_NATO = [
+interface CargoNacionalidade {
+  cargo: string;
+  privativoNato: boolean;
+  idadeMin: number;
+  /** Ausente: "idade mínima de N anos". Nulo: a Constituição não fixa idade para o cargo. */
+  idadeTexto?: string | null;
+  obs: string;
+}
+
+const CARGOS_NATO: CargoNacionalidade[] = [
   { cargo: 'Presidente da República', privativoNato: true, idadeMin: 35, obs: 'Art. 12, § 3º, I e Art. 14, § 3º, VI, "a", CF/88' },
   { cargo: 'Vice-Presidente da República', privativoNato: true, idadeMin: 35, obs: 'Art. 12, § 3º, I e Art. 14, § 3º, VI, "a", CF/88' },
   { cargo: 'Presidente da Câmara dos Deputados', privativoNato: true, idadeMin: 21, obs: 'Art. 12, § 3º, II, CF/88 (deputado federal pode ser naturalizado, mas Presidente da Câmara só nato)' },
   { cargo: 'Presidente do Senado Federal', privativoNato: true, idadeMin: 35, obs: 'Art. 12, § 3º, III, CF/88 (senador pode ser naturalizado, mas Presidente do Senado só nato)' },
-  { cargo: 'Ministro do Supremo Tribunal Federal', privativoNato: true, idadeMin: 35, obs: 'Art. 12, § 3º, IV e Art. 101 CF/88 (entre 35 e 70 anos — EC 122/2022)' },
-  { cargo: 'Integrante da Carreira Diplomática', privativoNato: true, idadeMin: 18, obs: 'Art. 12, § 3º, V, CF/88' },
-  { cargo: 'Oficial das Forças Armadas', privativoNato: true, idadeMin: 18, obs: 'Art. 12, § 3º, VI, CF/88 (praças podem ser naturalizados; oficiais só natos)' },
+  { cargo: 'Ministro do Supremo Tribunal Federal', privativoNato: true, idadeMin: 36, idadeTexto: 'mais de 35 e menos de 70 anos', obs: 'Art. 12, § 3º, IV, e art. 101 da CF/88 (nato, com mais de 35 e menos de 70 anos)' },
+  { cargo: 'Integrante da Carreira Diplomática', privativoNato: true, idadeMin: 18, idadeTexto: null, obs: 'Art. 12, § 3º, V, da CF/88. A Constituição não fixa idade própria para a carreira' },
+  { cargo: 'Oficial das Forças Armadas', privativoNato: true, idadeMin: 18, idadeTexto: null, obs: 'Art. 12, § 3º, VI, da CF/88. Praças podem ser naturalizados; oficiais, só natos. A Constituição não fixa idade própria para o oficialato' },
   { cargo: 'Ministro de Estado da Defesa', privativoNato: true, idadeMin: 21, obs: 'Art. 12, § 3º, VII, CF/88 (único Ministro de Estado que exige ser nato)' },
   { cargo: 'Governador de Estado ou do Distrito Federal', privativoNato: false, idadeMin: 30, obs: 'Não consta no rol taxativo do Art. 12, § 3º; idade mínima de 30 anos (Art. 14, § 3º, VI, "b")' },
   { cargo: 'Senador da República (membro comum, fora da Presidência)', privativoNato: false, idadeMin: 35, obs: 'Pode ser brasileiro naturalizado; idade mínima 35 anos (Art. 14, § 3º, VI, "a")' },
@@ -228,9 +238,9 @@ const CARGOS_NATO = [
   { cargo: 'Prefeito e Vice-Prefeito Municipal', privativoNato: false, idadeMin: 21, obs: 'Pode ser brasileiro naturalizado; idade mínima 21 anos (Art. 14, § 3º, VI, "c")' },
   { cargo: 'Juiz de Paz', privativoNato: false, idadeMin: 21, obs: 'Pode ser brasileiro naturalizado; idade mínima 21 anos (Art. 14, § 3º, VI, "c")' },
   { cargo: 'Vereador Municipal', privativoNato: false, idadeMin: 18, obs: 'Pode ser brasileiro naturalizado; idade mínima 18 anos (Art. 14, § 3º, VI, "d") — aferida na data-limite do pedido de registro' },
-  { cargo: 'Ministro do Superior Tribunal de Justiça (STJ)', privativoNato: false, idadeMin: 35, obs: 'Não é privativo de nato (rol do Art. 12, § 3º é taxativo; exige apenas brasileiro, 35 a 70 anos)' },
+  { cargo: 'Ministro do Superior Tribunal de Justiça', privativoNato: false, idadeMin: 36, idadeTexto: 'mais de 35 e menos de 70 anos', obs: 'Não está no rol do art. 12, § 3º, que é taxativo. O art. 104 da CF/88 exige brasileiro com mais de 35 e menos de 70 anos' },
   { cargo: 'Ministro de Estado da Justiça e Segurança Pública', privativoNato: false, idadeMin: 21, obs: 'Não é privativo de nato (apenas o Ministro da Defesa está no Art. 12, § 3º, VII)' },
-  { cargo: 'Delegado de Polícia Federal ou Civil', privativoNato: false, idadeMin: 18, obs: 'Não consta no rol taxativo do Art. 12, § 3º; brasileiro naturalizado pode ocupar o cargo' },
+  { cargo: 'Ministro do Tribunal Superior do Trabalho', privativoNato: false, idadeMin: 36, idadeTexto: 'mais de 35 e menos de 70 anos', obs: 'Não está no rol do art. 12, § 3º, que é taxativo. O art. 111-A da CF/88 exige brasileiro com mais de 35 e menos de 70 anos' },
 ];
 
 export function gerarQuestoesConstAdmMassivo(): Questao[] {
@@ -330,14 +340,11 @@ export function gerarQuestoesConstAdmMassivo(): Questao[] {
           disciplinaId: 'constitucional',
           topicoId: 'direitos-garantias-art5',
           topicoNome: 'Direitos Fundamentais, Remédios e Segurança Pública',
-          enunciado: `Considere a seguinte situação: ${r.situacao}. Segundo a Constituição Federal e a jurisprudência do STF e do STJ, qual é a solução adequada?`,
+          enunciado: `Considere a seguinte situação: ${r.situacao}. Segundo a Constituição e a jurisprudência do STF e do STJ, assinale a alternativa correta.`,
           corretaTexto: r.remedioCorreto,
-          corretaJust: `Conforme ${r.fundamento}: ${r.detalheChave}`,
-          distratores: r.distratores.map((d) => ({
-            texto: d,
-            just: `Não se aplica ao caso narrado. O fundamento correto é ${r.fundamento}.`,
-          })),
-          explicacao: `${r.fundamento}. ${r.detalheChave}`,
+          corretaJust: `${r.detalheChave} Fundamento: ${r.fundamento}.`,
+          distratores: r.distratores.map(([texto, motivo]) => ({ texto, just: motivo })),
+          explicacao: `${r.remedioCorreto}. ${r.detalheChave} Fundamento: ${r.fundamento}.`,
           conceitoChave: r.fundamento,
           armadilha: 'Confundir cabimento de HC, HD, MS, MI e Ação Popular ou flexibilizar a reserva de jurisdição domiciliar.',
           estrategia: 'Identifique o bem jurídico violado: locomoção (HC), dado pessoal/recusa (HD), direito líquido e certo residual (MS), omissão normativa (MI), patrimônio público por cidadão (AP).',
@@ -348,7 +355,7 @@ export function gerarQuestoesConstAdmMassivo(): Questao[] {
       );
 
       const ehCerto = (rIdx + k) % 2 === 0;
-      const errada = r.distratores[k % r.distratores.length];
+      const [errada, motivoErrada] = r.distratores[k % r.distratores.length];
       lista.push(
         criarCE({
           id: `ca-rem-ce-${seq++}`,
@@ -363,9 +370,9 @@ export function gerarQuestoesConstAdmMassivo(): Questao[] {
           topicoNome: 'Direitos Fundamentais, Remédios e Segurança Pública',
           enunciado: `Considere a seguinte situação: ${r.situacao}. Julgue a conclusão: "${ehCerto ? r.remedioCorreto : errada}".`,
           gabarito: ehCerto ? 'C' : 'E',
-          explicacao: `${r.fundamento}. ${r.detalheChave}`,
-          justC: ehCerto ? `CORRETA. Alinhada ao ${r.fundamento}.` : `INCORRETA. A conclusão correta é: ${r.remedioCorreto}.`,
-          justE: ehCerto ? `INCORRETA. A assertiva está correta segundo o ${r.fundamento}.` : `CORRETA. O item apresenta remédio ou tese inadequada ao caso.`,
+          explicacao: `${ehCerto ? '' : `${motivoErrada} `}${r.remedioCorreto}. ${r.detalheChave} Fundamento: ${r.fundamento}.`,
+          justC: ehCerto ? `CORRETA. ${r.detalheChave}` : `INCORRETA. A conclusão correta é: ${r.remedioCorreto}.`,
+          justE: ehCerto ? `INCORRETA. O item está certo. Fundamento: ${r.fundamento}.` : `CORRETA. ${motivoErrada}`,
           conceitoChave: r.fundamento,
           armadilha: 'Trocar o remédio constitucional adequado ou ignorar súmula do STF/STJ.',
           estrategia: 'Verifique primeiro se há ameaça à locomoção, recusa de dados pessoais, omissão legislativa ou lesão ao patrimônio público.',
@@ -407,21 +414,26 @@ export function gerarQuestoesConstAdmMassivo(): Questao[] {
       const banca = BANCAS_PADRAO[(i + j) % BANCAS_PADRAO.length];
       const ano = 2024 + ((i + j) % 3);
 
-      const motivoCorreto = podeOcupar
-        ? `Pode ocupar o cargo de ${cg.cargo}, pois preenche tanto o requisito de nacionalidade quanto a idade mínima (${cg.idadeMin} anos)`
-        : !atendeNac && !atendeIdade
-          ? `Não pode ocupar o cargo por dois impedimentos: é privativo de brasileiro nato (Art. 12, § 3º) e exige idade mínima de ${cg.idadeMin} anos`
-          : !atendeNac
-            ? `Não pode ocupar o cargo, pois trata-se de cargo privativo de brasileiro nato (Art. 12, § 3º, CF/88)`
-            : `Não pode ocupar o cargo por insuficiência etária, pois a CF/88 exige idade mínima de ${cg.idadeMin} anos`;
+      const exigencia = cg.idadeTexto ?? `idade mínima de ${cg.idadeMin} anos`;
+      const opPode = `Pode ocupar o cargo, pois cumpre as exigências constitucionais de nacionalidade${cg.idadeTexto === null ? '' : ' e de idade'}`;
+      const opNato = 'Não pode ocupar o cargo, pois ele é privativo de brasileiro nato';
+      const opIdade = `Não pode ocupar o cargo, pois a Constituição exige ${cg.idadeTexto === null ? 'idade mínima de 35 anos' : exigencia}`;
+      const opDois = `Não pode ocupar o cargo, pois ele é privativo de brasileiro nato e exige ${cg.idadeTexto === null ? 'idade mínima de 35 anos' : exigencia}`;
+      const motivoCorreto = podeOcupar ? opPode : !atendeNac && !atendeIdade ? opDois : !atendeNac ? opNato : opIdade;
 
       if ((i + j) % 2 === 0) {
+        const nacionalidade = cg.privativoNato
+          ? `o cargo é privativo de brasileiro nato, e ${pf.nome} é ${pf.status}`
+          : `o cargo não é privativo de brasileiro nato`;
+        const idade = cg.idadeTexto === null
+          ? 'a Constituição não fixa idade para ele'
+          : `a Constituição exige ${exigencia}, e ${pf.nome} tem ${pf.idade}`;
+        const motivoDistrator = `Confira os dois requisitos: ${nacionalidade}; ${idade}.`;
         const todasOpcoes = [
-          `Pode ocupar o cargo de ${cg.cargo}, pois preenche tanto o requisito de nacionalidade quanto a idade mínima (${cg.idadeMin} anos)`,
-          `Não pode ocupar o cargo, pois trata-se de cargo privativo de brasileiro nato (Art. 12, § 3º, CF/88)`,
-          `Não pode ocupar o cargo por insuficiência etária, pois a CF/88 exige idade mínima de ${cg.idadeMin} anos`,
-          `Não pode ocupar o cargo por dois impedimentos: é privativo de brasileiro nato (Art. 12, § 3º) e exige idade mínima de ${cg.idadeMin} anos`,
-          `Pode ocupar o cargo apenas mediante autorização especial do Congresso Nacional por maioria absoluta`,
+          opPode,
+          opNato,
+          opIdade,
+          opDois,
         ].filter((op) => op !== motivoCorreto);
 
         lista.push(
@@ -438,14 +450,14 @@ export function gerarQuestoesConstAdmMassivo(): Questao[] {
             topicoNome: 'Nacionalidade (Art. 12) e Direitos Políticos (Art. 14)',
             enunciado: `${pf.nome} tem ${pf.idade} anos completos, nacionalidade brasileira (${pf.status}) e pleno gozo dos direitos políticos e pretende investir-se no cargo de ${cg.cargo}. Segundo a CF/88, assinale a alternativa correta:`,
             corretaTexto: motivoCorreto,
-            corretaJust: `${cg.obs}. Perfil avaliado: ${pf.status}, ${pf.idade} anos (mínimo ${cg.idadeMin}).`,
+            corretaJust: `${cg.obs}. ${pf.nome} é ${pf.status} e tem ${pf.idade} anos.`,
             distratores: todasOpcoes.slice(0, 3).map((d) => ({
               texto: d,
-              just: `Incorreta segundo o regime constitucional do cargo (${cg.obs}).`,
+              just: motivoDistrator,
             })),
-            explicacao: `${cg.obs}. ${motivoCorreto}.`,
+            explicacao: `${pf.nome} é ${pf.status} e tem ${pf.idade} anos. ${motivoCorreto}. ${cg.obs}.`,
             conceitoChave: 'Mnemônico MP3.COM (cargos privativos de nato) e tabela 35-30-21-18 anos.',
-            armadilha: 'Confundir Senador/Deputado comum (admite naturalizado) com Presidente das Casas (privativo de nato) ou errar a idade mínima.',
+            armadilha: 'Confundir Senador e Deputado, cargos abertos a naturalizados, com a presidência das Casas, privativa de natos. Outro erro comum é trocar a idade mínima.',
             estrategia: 'Cheque primeiro o MP3.COM (Min. STF, Pres/Vice, Pres Câmara, Pres Senado, Carreira Diplomática, Oficial FA, Min Defesa) e depois a idade 35/30/21/18.',
             dificuldade: 'Fácil',
             fonteUrl: URL_CF,
@@ -468,9 +480,9 @@ export function gerarQuestoesConstAdmMassivo(): Questao[] {
             disciplinaId: 'constitucional',
             topicoId: 'nacionalidade-direitos-politicos',
             topicoNome: 'Nacionalidade (Art. 12) e Direitos Políticos (Art. 14)',
-            enunciado: `Considere que ${pf.nome}, com ${pf.idade} anos completos, nacionalidade brasileira (${pf.status}) e pleno exercício dos direitos políticos, pretende o cargo de ${cg.cargo}. Nessa situação, à luz dos requisitos de nacionalidade e idade mínima da CF/88, ${pf.nome} ${afirmaQuePode ? 'atende plenamente às exigências constitucionais para ocupar o referido cargo' : 'encontra impedimento constitucional expresso para ocupar o referido cargo'}.`,
+            enunciado: `Considere que ${pf.nome}, com ${pf.idade} anos completos, nacionalidade brasileira (${pf.status}) e pleno exercício dos direitos políticos, pretende o cargo de ${cg.cargo}. Nessa situação, à luz dos requisitos de nacionalidade e idade mínima da CF/88, ${pf.nome} ${afirmaQuePode ? 'cumpre as exigências constitucionais para ocupar o cargo' : 'encontra na Constituição impedimento para ocupar o cargo'}.`,
             gabarito,
-            explicacao: `${cg.obs}. Resultado real: ${motivoCorreto}.`,
+            explicacao: `${pf.nome} é ${pf.status} e tem ${pf.idade} anos. ${motivoCorreto}. ${cg.obs}.`,
             justC: gabarito === 'C' ? `CORRETA. ${motivoCorreto}.` : `INCORRETA. ${motivoCorreto}.`,
             justE: gabarito === 'E' ? `CORRETA. ${motivoCorreto}.` : `INCORRETA. ${motivoCorreto}.`,
             conceitoChave: 'Art. 12, § 3º (MP3.COM) e Art. 14, § 3º, VI, CF/88',

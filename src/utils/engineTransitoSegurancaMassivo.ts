@@ -20,11 +20,19 @@ const VIAS_ART61: ViaVelocidade[] = [
   { via: 'via urbana arterial sem sinalização regulamentadora', veiculo: 'motocicleta', maxKmH: 60, artigo: 'Art. 61, § 1º, I, "b", CTB' },
   { via: 'via urbana coletora sem sinalização regulamentadora', veiculo: 'camioneta', maxKmH: 40, artigo: 'Art. 61, § 1º, I, "c", CTB' },
   { via: 'via urbana local sem sinalização regulamentadora', veiculo: 'automóvel', maxKmH: 30, artigo: 'Art. 61, § 1º, I, "d", CTB' },
-  { via: 'rodovia de pista dupla sem sinalização regulamentadora', veiculo: 'automóvel, camioneta ou motocicleta', maxKmH: 110, artigo: 'Art. 61, § 1º, II, "a", 1, CTB' },
-  { via: 'rodovia de pista simples sem sinalização regulamentadora', veiculo: 'automóvel, camioneta ou motocicleta', maxKmH: 100, artigo: 'Art. 61, § 1º, II, "a", 2, CTB' },
-  { via: 'rodovia (pista dupla ou simples) sem sinalização regulamentadora', veiculo: 'caminhão ou ônibus (demais veículos)', maxKmH: 90, artigo: 'Art. 61, § 1º, II, "a", 3, CTB' },
-  { via: 'estrada (via rural não pavimentada) sem sinalização regulamentadora', veiculo: 'qualquer veículo automotor', maxKmH: 60, artigo: 'Art. 61, § 1º, II, "b", CTB' },
+  { via: 'rodovia de pista dupla sem sinalização regulamentadora', veiculo: 'automóvel, camioneta, caminhonete ou motocicleta', maxKmH: 110, artigo: 'Art. 61, § 1º, II, "a", 1, CTB' },
+  { via: 'rodovia de pista simples sem sinalização regulamentadora', veiculo: 'automóvel, camioneta, caminhonete ou motocicleta', maxKmH: 100, artigo: 'Art. 61, § 1º, II, "b", 1, CTB' },
+  { via: 'rodovia (pista dupla ou simples) sem sinalização regulamentadora', veiculo: 'caminhão ou ônibus (demais veículos)', maxKmH: 90, artigo: 'Art. 61, § 1º, II, "a", 2, e "b", 2, CTB' },
+  { via: 'estrada (via rural não pavimentada) sem sinalização regulamentadora', veiculo: 'qualquer veículo automotor', maxKmH: 60, artigo: 'Art. 61, § 1º, II, "c", CTB' },
 ];
+
+/** Diz a que excesso de velocidade cada enquadramento corresponde. */
+function motivoDaFaixa(enquadramento: string): string {
+  if (enquadramento.includes('GRAVÍSSIMA')) return 'É a punição para excesso de mais de 50% (art. 218, III).';
+  if (enquadramento.includes('GRAVE')) return 'É a punição para excesso de mais de 20% até 50% (art. 218, II).';
+  if (enquadramento.includes('MÉDIA')) return 'É a punição para excesso de até 20% (art. 218, I).';
+  return 'O art. 218 não prevê excesso de velocidade como infração leve.';
+}
 
 export function gerarQuestoesTransitoSegurancaMassivo(): Questao[] {
   const lista: Questao[] = [];
@@ -51,22 +59,22 @@ export function gerarQuestoesTransitoSegurancaMassivo(): Questao[] {
       if (excessoPct <= 20.0001) {
         gravidade = 'Média';
         artigo218 = 'Art. 218, I, CTB';
-        enquadramento = 'Infração MÉDIA (4 pontos), multa simples, sem suspensão imediata do direito de dirigir';
+        enquadramento = 'Infração MÉDIA (4 pontos), com multa simples';
       } else if (excessoPct <= 50.0001) {
         gravidade = 'Grave';
         artigo218 = 'Art. 218, II, CTB';
-        enquadramento = 'Infração GRAVE (5 pontos), multa simples, sem suspensão direta por esta infração isolada';
+        enquadramento = 'Infração GRAVE (5 pontos), com multa simples';
       } else {
         gravidade = 'Gravíssima 3x + Suspensão';
         artigo218 = 'Art. 218, III, CTB';
-        enquadramento = 'Infração GRAVÍSSIMA, multa agravada 3x e penalidade específica de suspensão imediata do direito de dirigir';
+        enquadramento = 'Infração GRAVÍSSIMA, com multa multiplicada por três e suspensão do direito de dirigir';
       }
 
       const opcoesTodas = [
-        'Infração MÉDIA (4 pontos), multa simples, sem suspensão imediata do direito de dirigir',
-        'Infração GRAVE (5 pontos), multa simples, sem suspensão direta por esta infração isolada',
-        'Infração GRAVÍSSIMA, multa agravada 3x e penalidade específica de suspensão imediata do direito de dirigir',
-        'Conduta atípica administrativamente, sujeita apenas a advertência verbal sem lavratura de AIT',
+        'Infração MÉDIA (4 pontos), com multa simples',
+        'Infração GRAVE (5 pontos), com multa simples',
+        'Infração GRAVÍSSIMA, com multa multiplicada por três e suspensão do direito de dirigir',
+        'Infração LEVE (3 pontos), com multa simples',
       ].filter((x) => x !== enquadramento);
 
       const bancaA = BANCAS_PADRAO[(vIdx + mIdx) % BANCAS_PADRAO.length];
@@ -86,12 +94,12 @@ export function gerarQuestoesTransitoSegurancaMassivo(): Questao[] {
           disciplinaId: 'ctb-especifica',
           topicoId: 'velocidades-art61-218',
           topicoNome: 'Limites de Velocidade (Art. 61) e Excesso (Art. 218 CTB)',
-          enunciado: `Em ${v.via}, radar homologado registra ${v.veiculo} com velocidade considerada (após margem de erro metrológica) de ${velConsiderada} km/h. Considerando o limite legal do Art. 61 e as faixas do Art. 218 do CTB, qual é o enquadramento correto?`,
+          enunciado: `Em ${v.via}, radar homologado registra ${v.veiculo} com velocidade considerada, já descontada a margem de erro, de ${velConsiderada} km/h. Considerando o limite legal do Art. 61 e as faixas do Art. 218 do CTB, qual é o enquadramento correto?`,
           corretaTexto: enquadramento,
           corretaJust: `Limite da via (${v.artigo}): ${v.maxKmH} km/h. Velocidade considerada: ${velConsiderada} km/h -> excesso de ${excessoFmt}% -> ${artigo218} (${gravidade}).`,
           distratores: opcoesTodas.map((d) => ({
             texto: d,
-            just: `Incorreta: como o limite legal é ${v.maxKmH} km/h, ${velConsiderada} km/h representa excesso de ${excessoFmt}%, enquadrando-se no ${artigo218}.`,
+            just: `${motivoDaFaixa(d)} Aqui o excesso foi de ${excessoFmt}%.`,
           })),
           explicacao: `Pelo ${v.artigo}, a velocidade máxima na via é ${v.maxKmH} km/h. O registro considerado de ${velConsiderada} km/h excede o limite em ${excessoFmt}%, configurando ${artigo218}: ${enquadramento}.`,
           conceitoChave: `${v.artigo} (${v.maxKmH} km/h) + ${artigo218}`,
@@ -117,9 +125,9 @@ export function gerarQuestoesTransitoSegurancaMassivo(): Questao[] {
           disciplinaId: 'ctb-especifica',
           topicoId: 'velocidades-art61-218',
           topicoNome: 'Limites de Velocidade (Art. 61) e Excesso (Art. 218 CTB)',
-          enunciado: `Considere ${v.veiculo} flagrado em ${v.via} com velocidade considerada de ${velConsiderada} km/h. Nessa hipótese, sabendo-se que o limite legal padrão da via é de ${v.maxKmH} km/h, a conduta configura ${enquadramento.toLowerCase()} (${artigo218}).`,
+          enunciado: `Considere ${v.veiculo} flagrado em ${v.via} com velocidade considerada de ${velConsiderada} km/h. Nessa hipótese, sabendo-se que o limite legal padrão da via é de ${v.maxKmH} km/h, a conduta configura ${enquadramento.toLowerCase()}.`,
           gabarito: 'C',
-          explicacao: `Certo! Pelo ${v.artigo}, a velocidade máxima padrão em ${v.via} para ${v.veiculo} é de ${v.maxKmH} km/h. A velocidade considerada de ${velConsiderada} km/h representa excesso de ${excessoFmt}%, configurando exatamente ${artigo218}: ${enquadramento.toLowerCase()}.`,
+          explicacao: `Pelo ${v.artigo}, a velocidade máxima padrão em ${v.via} para ${v.veiculo} é de ${v.maxKmH} km/h. A velocidade considerada de ${velConsiderada} km/h representa excesso de ${excessoFmt}%, enquadrado no ${artigo218}: ${enquadramento.toLowerCase()}.`,
           justC: `CORRETA. Excesso de ${excessoFmt}% sobre ${v.maxKmH} km/h -> ${artigo218}.`,
           justE: `INCORRETA. O cálculo percentual (${excessoFmt}%) e o enquadramento legal estão exatos.`,
           conceitoChave: `Cálculo Art. 61 + Art. 218 CTB (${v.maxKmH} km/h)`,
@@ -145,9 +153,9 @@ export function gerarQuestoesTransitoSegurancaMassivo(): Questao[] {
           topicoNome: 'Limites de Velocidade (Art. 61) e Excesso (Art. 218 CTB)',
           enunciado: `Se um medidor de velocidade registrar ${v.veiculo} trafegando à velocidade considerada de ${velConsiderada} km/h em ${v.via}, o enquadramento cabível segundo os Arts. 61 e 218 do CTB será: ${erradoTexto.toLowerCase()}.`,
           gabarito: 'E',
-          explicacao: `Errado! O limite da via é ${v.maxKmH} km/h (${v.artigo}), logo ${velConsiderada} km/h equivale a excesso de ${excessoFmt}% -> ${enquadramento} (${artigo218}).`,
+          explicacao: `O limite da via é ${v.maxKmH} km/h (${v.artigo}), logo ${velConsiderada} km/h equivale a excesso de ${excessoFmt}%. ${enquadramento} (${artigo218}).`,
           justC: `INCORRETA. O enquadramento real é ${artigo218} (${gravidade}).`,
-          justE: `CORRETA. O excesso de ${excessoFmt}% sobre ${v.maxKmH} km/h corresponde ao ${artigo218}, e não à faixa afirmada.`,
+          justE: `CORRETA. ${motivoDaFaixa(erradoTexto)} Aqui o excesso foi de ${excessoFmt}%.`,
           conceitoChave: `Cálculo Art. 61 + Art. 218 CTB (${v.maxKmH} km/h)`,
           armadilha: 'Atribuir gravidade de outra faixa do Art. 218 (I, II ou III).',
           estrategia: 'Verifique primeiro o teto da via (80/60/40/30 urbanas; 110/100/90/60 rurais) e depois o percentual excedido.',

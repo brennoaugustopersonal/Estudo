@@ -478,7 +478,7 @@ export const QUESTOES_EXPANSAO_IMPERATRIZ_1: Questao[] = [
     explicacao:
       'A opção correta é a letra B.\n\nA implantação da Rodovia Belém-Brasília (BR-010) quebrou o isolamento histórico do Sudoeste maranhense, atraindo migrantes de todo o país e fomentando os ciclos do arroz, da madeira, da pecuária e, mais recentemente, do setor de serviços e da indústria de celulose, consolidando Imperatriz como o 2º polo econômico do Maranhão.',
     justificativaAlternativas: {
-      A: 'INCORRETA. O fundador de Imperatriz (16/07/1852) foi Frei Manoel Procópio do Coração de Maria (Colônia Militar de Santa Teresa), não Duque de Caxias.',
+      A: 'INCORRETA. O fundador de Imperatriz (16/07/1852) foi Frei Manoel Procópio do Coração de Maria (Povoação de Santa Teresa do Tocantins), não Duque de Caxias.',
       B: 'CORRETA. Descreve fielmente a transformação econômica e demográfica de Imperatriz a partir da BR-010.',
       C: 'INCORRETA. A Balaiada foi revolta popular do Período Regencial liderada por vaqueiros (Raimundo Gomes), artesãos (Manuel Francisco dos Anjos Ferreira — o "Balaio") e quilombolas (Cosme Bento).',
       D: 'INCORRETA. A Região Metropolitana do Sudoeste Maranhense (RMSM) é polarizada por IMPERATRIZ.',
@@ -974,7 +974,7 @@ export const QUESTOES_EXPANSAO_IMPERATRIZ_1: Questao[] = [
     conceitoChave: 'Crase em "distância": SEM medida especificada = SEM crase ("a distância"); COM medida = COM crase ("à distância de 20 metros").',
     padraoCobranca: 'FSADU: preenchimento de 4 lacunas misturando casos obrigatórios e a pegadinha de "a distância".',
     padraoErroExplorado: 'Crasear "a distância" mesmo sem especificação de medida.',
-    armadilhaIdentificada: 'A letra B é a distração campeã — 70% dos candidatos colocam crase em "à distância" por verem escrito assim em propagandas.',
+    armadilhaIdentificada: 'A letra B explora um hábito: "à distância" aparece com crase em muitas propagandas, mesmo sem a distância determinada.',
     estrategiaResolucao: 'Distância determinada ("à distância de 100m") = COM crase. Distância indeterminada ("a distância") = SEM crase!',
     nivelDificuldade: 'Difícil',
     statusLegislacao: 'VIGENTE',

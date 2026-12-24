@@ -187,18 +187,18 @@ const LACUNAS_SPECS: LacunaSpec[] = [
       },
       {
         id: 'lac-itz-post-02',
-        enunciado: 'Segundo o STF (Tema 532), a delegação de atos de consentimento e fiscalização do poder de polícia a pessoa jurídica de direito privado integrante da Administração Indireta é:',
+        enunciado: 'Segundo o STF (Tema 532), a delegação de atos de consentimento, fiscalização e sanção do poder de polícia a pessoa jurídica de direito privado integrante da Administração Indireta é:',
         opcoes: [
-          'Constitucional, desde que criada por lei, de capital majoritariamente público, preste serviço público exclusivo em regime não concorrencial — sendo vedada a sanção punitiva em regra (exceto fases de ordem, consentimento e fiscalização).',
+          'Constitucional, por lei, se a entidade tem capital social majoritariamente público e presta só serviço público próprio do Estado, sem concorrência.',
           'Proibida em qualquer hipótese, inclusive a fase de fiscalização técnica.',
           'Permitida livremente a qualquer empresa privada sem controle público.',
           'Autorizada apenas para aplicação de penas privativas de liberdade.',
         ],
         gabarito: 'A',
-        explicacao: 'O STF no Tema 532 (RE 633.782) permitiu delegar etapas de consentimento, fiscalização e sanção administrativa a empresas estatais de capital majoritariamente público em regime não concorrencial criadas por lei.',
+        explicacao: 'O STF no Tema 532 (RE 633.782) permitiu delegar, por lei, consentimento, fiscalização e sanção a entidade da Administração Indireta com capital social majoritariamente público que preste exclusivamente serviço público de atuação própria do Estado e em regime não concorrencial. Só a ordem de polícia (a fase legislativa) continua indelegável.',
         conceitoChave: 'Ciclo de Polícia (OCFS): Ordem, Consentimento, Fiscalização, Sanção.',
         armadilha: 'Afirmar que empresa privada particular comum pode aplicar multas de trânsito livremente.',
-        estrategia: 'Estatal não concorrencial com capital público majoritário = pode exercer ciclo conforme Tema 532 STF.',
+        estrategia: 'Estatal não concorrencial com capital público majoritário pode consentir, fiscalizar e punir; a ordem de polícia não se delega (Tema 532 do STF).',
       },
     ],
   },
@@ -610,7 +610,7 @@ const LACUNAS_SPECS: LacunaSpec[] = [
         enunciado: 'No tocante às provas ilícitas por derivação (Art. 157, § 1º CPP), NÃO são inadmissíveis quando:',
         opcoes: [
           'Não evidenciado o nexo de causalidade entre umas e outras, ou quando as derivadas puderem ser obtidas por fonte independente.',
-          'Forem colhidas mediante tortura confessa.',
+          'Forem colhidas mediante tortura.',
           'Resultarem exclusivamente de invasão domiciliar noturna sem mandado.',
           'Decorrerem de interceptação clandestina sem ordem judicial.',
         ],
@@ -857,7 +857,7 @@ const LACUNAS_SPECS: LacunaSpec[] = [
     itens: [
       {
         id: 'lac-ctb-norm-01',
-        enunciado: 'Em cruzamento não sinalizado onde apenas fluxos se encontram (sem rodovia nem rotatória), terá preferência de passagem (Art. 29, III CTB):',
+        enunciado: 'Em cruzamento não sinalizado, sem rodovia nem rotatória, tem preferência de passagem (art. 29, III, do CTB):',
         opcoes: [
           'O veículo que vier pela direita do condutor.',
           'O veículo maior e mais pesado.',
@@ -1407,7 +1407,7 @@ const LACUNAS_SPECS: LacunaSpec[] = [
       },
       {
         id: 'lac-dh-man-02',
-        enunciado: 'Segundo os princípios básicos do uso da força pela Lei nº 13.060/2014, o poder público deve priorizar:',
+        enunciado: 'Pela Lei nº 13.060/2014, os órgãos de segurança pública devem priorizar, no uso da força:',
         opcoes: [
           'Instrumentos de menor potencial ofensivo observando legalidade, necessidade, razoabilidade e proporcionalidade.',
           'Armamento letal pesado em qualquer abordagem de rotina.',
@@ -1418,7 +1418,7 @@ const LACUNAS_SPECS: LacunaSpec[] = [
         explicacao: 'Art. 2º Lei 13.060/14: órgãos de segurança devem priorizar instrumentos de menor potencial ofensivo sempre que o uso da força não colocar em risco a integridade física ou psíquica dos agentes.',
         conceitoChave: 'Princípios Lei 13.060/14: Legalidade, Necessidade, Razoabilidade, Proporcionalidade.',
         armadilha: 'Ignorar a prioridade de instrumentos menos letais.',
-        estrategia: 'L-N-R-P sempre na ordem progressiva!',
+        estrategia: 'Memorize os princípios: legalidade, necessidade, razoabilidade e proporcionalidade.',
       },
     ],
   },
@@ -1614,7 +1614,7 @@ const LACUNAS_SPECS: LacunaSpec[] = [
         explicacao: 'Compare: CPP comum = 10/30; Justiça Federal = 15+15/30; Drogas = 30+30/90+90; IPM (CPPM) = 20 (preso) / 40+20 (solto).',
         conceitoChave: 'IPM = 20 (preso) / 40+20 (solto).',
         armadilha: 'Marcar 10/30 dias do CPP comum.',
-        estrategia: 'IPM = o dobro do início comum (20 preso / 40+20 solto)!',
+        estrategia: 'IPM: 20 dias preso (o dobro do inquérito comum) e 40 + 20 dias solto.',
       },
       {
         id: 'lac-mil-ipm-02',

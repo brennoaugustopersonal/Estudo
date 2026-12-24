@@ -132,7 +132,7 @@ export function gerarQuestoesPenalProcessoLegEspMassivo(): Questao[] {
           justE: `INCORRETA. A fixação está perfeitamente conforme o Art. 33 CP / Súmula 269 STJ.`,
           conceitoChave: 'Regime Inicial — Art. 33 CP e Súmula 269 STJ',
           armadilha: 'Confundir os limites de 4 e 8 anos ou aplicar regime fechado à pena de detenção.',
-          estrategia: 'Detenção nunca inicia no fechado; reclusão >8 fechado; primário >4..<=8 semiaberto; primário <=4 aberto; reincidente <=4 + favoráveis = semiaberto (SV/Súmula 269 STJ).',
+          estrategia: 'Detenção nunca inicia no fechado; reclusão >8 fechado; primário >4..<=8 semiaberto; primário <=4 aberto; reincidente <=4 + favoráveis = semiaberto (Súmula 269 do STJ).',
           dificuldade: 'Médio',
           fonteUrl: URL_CP,
           fonteNome: 'Código Penal — Art. 33',

@@ -989,7 +989,7 @@ const CADERNOS_COMPLETOS_RAW: CadernoCompletoRaw[] = [
         referencia: 'Estudo de Caso Integrado · CTB e Competência Municipal',
         categoria: 'OCORRENCIA_TRANSITO',
         paragrafos: [
-          'Durante blitz educativa e fiscalizatória da SETRAN em Imperatriz/MA, os agentes de trânsito abordaram três situações em sequência: (1) condutor apresentando odor etílico e olhos vermelhos recusou-se a soprar o etilômetro; (2) motorista com farol baixo queimado dispunha de lâmpada reserva no porta-malas e trocou-a em três minutos no local seguro; (3) veículo estacionado irregularmente sobre faixa de pedestres teve o guincho acionado, mas o proprietário chegou antes do início da operação de remoção e prontificou-se a retirar o automóvel imediatamente.',
+          'Durante blitz educativa e fiscalizatória da SETRAN em Imperatriz/MA, os agentes de trânsito abordaram três situações em sequência: (1) condutor apresentando odor etílico e olhos vermelhos recusou-se a soprar o etilômetro; (2) motorista com a buzina inoperante (art. 230, IX, do CTB) trocou o fusível no local seguro, em três minutos, e o equipamento voltou a funcionar; (3) veículo estacionado irregularmente sobre faixa de pedestres teve o guincho acionado, mas o proprietário chegou antes do início da operação de remoção e prontificou-se a retirar o automóvel imediatamente.',
           'No mesmo plantão, um motorista profissional com observação EAR (Exerce Atividade Remunerada) na CNH consultou os agentes sobre o limite anual de pontos para suspensão do direito de dirigir e sobre a possibilidade de converter uma multa gravíssima em advertência por escrito por nunca ter sido autuado antes.',
         ],
       },
@@ -1052,7 +1052,7 @@ const CADERNOS_COMPLETOS_RAW: CadernoCompletoRaw[] = [
         disciplinaNome: 'Legislação de Trânsito (CTB)',
         topicoId: 'medidas-administrativas',
         topicoNome: 'Retenção de Veículo (Art. 270)',
-        enunciado: 'Na situação (2) do Texto Base (lâmpada do farol trocada em 3 minutos no local seguro), como devem proceder os agentes da SETRAN conforme o art. 270, § 1º, do CTB?',
+        enunciado: 'Na situação (2) do Texto Base (buzina consertada em três minutos no local seguro), como devem proceder os agentes da SETRAN conforme o art. 270, § 1º, do CTB?',
         alternativas: [
           { letra: 'A', texto: 'Remover o veículo ao pátio municipal por 24 horas para vistoria.' },
           { letra: 'B', texto: 'Liberar o veículo tão logo sanada a irregularidade no local, sem prejuízo da lavratura do Auto de Infração.' },

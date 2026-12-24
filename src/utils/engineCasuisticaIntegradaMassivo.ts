@@ -51,6 +51,10 @@ interface InfracaoCtbFoco {
   medida: string;
 }
 
+/** A ressalva da medida fica só na explicação: sem ela, dois artigos diferentes podem ter a mesma autuação. */
+const autuacao = (inf: InfracaoCtbFoco) =>
+  `${inf.natureza}; ${inf.fator}; medida administrativa: ${inf.medida.replace(/ \(salvo .*\)$/, '')}`;
+
 const INFRACOES_CTB: InfracaoCtbFoco[] = [
   { artigo: 'Art. 162, I, CTB', conduta: 'dirigir veículo sem possuir CNH, PPD ou ACC', natureza: 'Gravíssima', fator: 'multa 3x (R$ 880,41)', medida: 'retenção do veículo até apresentação de condutor habilitado' },
   { artigo: 'Art. 162, II, CTB', conduta: 'dirigir veículo com CNH, PPD ou ACC cassada ou com suspensão do direito de dirigir', natureza: 'Gravíssima', fator: 'multa 3x (R$ 880,41)', medida: 'recolhimento do documento de habilitação e retenção do veículo' },
@@ -61,11 +65,11 @@ const INFRACOES_CTB: InfracaoCtbFoco[] = [
   { artigo: 'Art. 175, CTB', conduta: 'utilizar-se de veículo para demonstrar ou exibir manobra perigosa (arrancada brusca, derrapagem)', natureza: 'Gravíssima', fator: 'multa 10x e suspensão do direito de dirigir', medida: 'recolhimento do documento de habilitação e remoção do veículo' },
   { artigo: 'Art. 181, VIII, CTB', conduta: 'estacionar no passeio ou sobre faixa destinada a pedestre, ciclovia ou ciclofaixa', natureza: 'Grave (5 pontos)', fator: 'multa simples (R$ 195,23)', medida: 'remoção do veículo' },
   { artigo: 'Art. 181, XX, CTB', conduta: 'estacionar nas vagas reservadas às pessoas com deficiência ou idosos sem credencial', natureza: 'Gravíssima (7 pontos)', fator: 'multa simples (R$ 293,47)', medida: 'remoção do veículo' },
-  { artigo: 'Art. 203, V, CTB', conduta: 'ultrapassar pela contramão outro veículo onde houver marcação viária longitudinal de linha dupla contínua amarela', natureza: 'Gravíssima', fator: 'multa 5x (R$ 1.467,35)', medida: 'sem remoção obrigatória (autuação de circulação)' },
-  { artigo: 'Art. 208, CTB', conduta: 'avançar o sinal vermelho do semáforo ou o de parada obrigatória (exceto livre conversão à direita sinalizada)', natureza: 'Gravíssima (7 pontos)', fator: 'multa simples (R$ 293,47)', medida: 'sem medida administrativa de remoção ou retenção' },
+  { artigo: 'Art. 203, V, CTB', conduta: 'ultrapassar pela contramão outro veículo onde houver marcação viária longitudinal de linha dupla contínua ou simples contínua amarela', natureza: 'Gravíssima', fator: 'multa 5x (R$ 1.467,35)', medida: 'nenhuma prevista' },
+  { artigo: 'Art. 208, CTB', conduta: 'avançar o sinal vermelho do semáforo ou o de parada obrigatória (exceto livre conversão à direita sinalizada)', natureza: 'Gravíssima (7 pontos)', fator: 'multa simples (R$ 293,47)', medida: 'nenhuma prevista' },
   { artigo: 'Art. 230, V, CTB', conduta: 'conduzir o veículo que não esteja registrado e devidamente licenciado', natureza: 'Gravíssima (7 pontos)', fator: 'multa simples (R$ 293,47)', medida: 'remoção do veículo (salvo regularização imediata no local — Art. 271, § 9º)' },
   { artigo: 'Art. 244, I, CTB', conduta: 'conduzir motocicleta, motoneta ou ciclomotor sem usar capacete de segurança ou vestuário de acordo com o CONTRAN', natureza: 'Gravíssima', fator: 'multa e suspensão do direito de dirigir', medida: 'retenção do veículo até regularização e recolhimento do documento de habilitação' },
-  { artigo: 'Art. 252, parágrafo único, CTB', conduta: 'dirigir veículo segurando ou manuseando telefone celular', natureza: 'Gravíssima (7 pontos)', fator: 'multa simples (R$ 293,47)', medida: 'sem retenção ou remoção do veículo' },
+  { artigo: 'Art. 252, parágrafo único, CTB', conduta: 'dirigir veículo segurando ou manuseando telefone celular', natureza: 'Gravíssima (7 pontos)', fator: 'multa simples (R$ 293,47)', medida: 'nenhuma prevista' },
 ];
 
 interface CasoIntegradoPolicial {
@@ -77,7 +81,11 @@ interface CasoIntegradoPolicial {
   caso: string;
   solucaoCorreta: string;
   solucaoErrada: string;
-  distratores: [string, string, string];
+  motivoErrada: string;
+  /** Cada alternativa errada com o motivo do erro. */
+  distratores: [texto: string, motivo: string][];
+  armadilha: string;
+  estrategia: string;
   fundamento: string;
   url: string;
 }
@@ -86,80 +94,104 @@ const CASOS_INTEGRADOS: CasoIntegradoPolicial[] = [
   {
     id: 'ci01', disciplinaId: 'dir-processual-penal', concursos: TODAS_POLICIAS,
     topicoId: 'audiencia-custodia-flagrante', topicoNome: 'Flagrante, Audiência de Custódia e Relaxamento vs Revogação',
-    caso: 'conduzido é preso em flagrante ilegal por ausência de situação flagrancial (flagrante forjado), sendo apresentado ao juiz em audiência de custódia',
-    solucaoCorreta: 'o juiz deve RELAXAR a prisão ilegal (Art. 5º, LXV, CF/88 e Art. 310, I, CPP), além de apurar possível crime de abuso de autoridade',
-    solucaoErrada: 'o juiz deve conceder liberdade provisória com fiança para convalidar o flagrante forjado e manter a prova colhida',
+    caso: 'uma pessoa é presa em flagrante forjado e apresentada ao juiz na audiência de custódia',
+    solucaoCorreta: 'o juiz deve relaxar a prisão, porque ela é ilegal',
+    solucaoErrada: 'o juiz deve conceder liberdade provisória com fiança, porque a prisão em flagrante é legal, mas desnecessária',
+    motivoErrada: 'Liberdade provisória pressupõe flagrante legal, e flagrante forjado é prisão ilegal.',
     distratores: [
-      'o juiz deve revogar a prisão preventiva de ofício e determinar prisão temporária por 5 dias',
-      'o delegado deve manter a prisão até o julgamento do mérito pelo Tribunal de Justiça',
-      'a ilegalidade do flagrante convalida-se automaticamente com o recebimento da denúncia',
+      ['o juiz deve revogar a prisão, porque desapareceram os motivos dela', 'Revogação é para prisão legal que deixou de ser necessária. Aqui a prisão já nasceu ilegal.'],
+      ['o juiz deve conceder liberdade provisória mediante fiança', 'Liberdade provisória pressupõe flagrante legal. Prisão ilegal se relaxa, sem impor fiança.'],
+      ['o juiz deve manter a prisão até que a denúncia seja recebida', 'O recebimento da denúncia não convalida a prisão ilegal, que deve ser relaxada imediatamente.'],
     ],
-    fundamento: 'Art. 5º, LXV, CF/88 e Art. 310, I, do CPP', url: URL_CPP,
+    fundamento: 'Art. 5º, LXV, da CF/88 e art. 310, I, do CPP',
+    armadilha: 'Confundir relaxamento (prisão ilegal), revogação (preventiva ou temporária que perdeu o motivo) e liberdade provisória (flagrante legal, prisão desnecessária).',
+    estrategia: 'Pergunte primeiro se a prisão é legal. Se não for, a resposta é relaxamento.',
+    url: URL_CPP,
   },
   {
     id: 'ci02', disciplinaId: 'dir-penal', concursos: TODAS_POLICIAS,
     topicoId: 'excludentes-ilicitude-legitima-defesa', topicoNome: 'Excludentes de Ilicitude e Legítima Defesa Policial (Art. 25, p.u., CP)',
-    caso: 'agente de segurança pública repele agressão injusta atual contra refém mantido sob mira de arma de fogo por criminoso armado',
-    solucaoCorreta: 'configura-se legítima defesa (Art. 25, parágrafo único, CP — Pacote Anticrime), excluindo a ilicitude do fato típico se usados moderadamente os meios necessários',
-    solucaoErrada: 'configura-se inexigibilidade de conduta diversa que exclui a tipicidade formal da conduta policial',
+    caso: 'um policial, com uso moderado dos meios necessários, atira em criminoso que mantém vítima refém sob a mira de arma durante um roubo',
+    solucaoCorreta: 'há legítima defesa, que exclui a ilicitude da conduta',
+    solucaoErrada: 'há inexigibilidade de conduta diversa, que exclui a tipicidade da conduta',
+    motivoErrada: 'A lei trata o caso como legítima defesa, que exclui a ilicitude. A inexigibilidade de conduta diversa excluiria a culpabilidade, nunca a tipicidade.',
     distratores: [
-      'configura-se estrito cumprimento de dever legal que exclui a culpabilidade por erro de proibição',
-      'configura-se estado de necessidade agressivo, sujeitando o agente a pena reduzida de 1/3',
-      'afasta-se qualquer excludente caso o refém não seja parente do agente policial',
+      ['há estrito cumprimento do dever legal, que exclui a culpabilidade', 'O estrito cumprimento do dever legal exclui a ilicitude, não a culpabilidade. E a lei trata o caso como legítima defesa.'],
+      ['há estado de necessidade, que reduz a pena de um a dois terços', 'Estado de necessidade supõe perigo atual, não agressão humana injusta. Reconhecido, exclui o crime em vez de reduzir a pena.'],
+      ['não há excludente, porque a vítima refém não é parente do policial', 'A legítima defesa protege direito próprio ou de outra pessoa, sem exigir parentesco.'],
     ],
-    fundamento: 'Art. 23, II, e Art. 25, caput e parágrafo único, do Código Penal', url: URL_CP,
+    fundamento: 'Art. 23, II, e art. 25, caput e parágrafo único, do Código Penal',
+    armadilha: 'Achar que o parágrafo único do art. 25 dispensa a moderação. Ele manda observar os requisitos do caput.',
+    estrategia: 'Agressão humana injusta contra alguém, repelida com moderação: legítima defesa, própria ou de terceiro.',
+    url: URL_CP,
   },
   {
     id: 'ci03', disciplinaId: 'constitucional', concursos: TODAS_CARREIRAS,
     topicoId: 'controle-constitucionalidade-sumulas', topicoNome: 'Controle de Constitucionalidade e Súmula Vinculante',
-    caso: 'órgão da Administração Pública estadual profere decisão administrativa contrariando diretamente enunciado de Súmula Vinculante editada pelo STF',
-    solucaoCorreta: 'cabe Reclamação diretamente ao Supremo Tribunal Federal (Art. 103-A, § 3º, CF/88), exigindo-se o prévio esgotamento das vias administrativas (Lei 11.417/2006, Art. 7º, § 1º)',
-    solucaoErrada: 'a Súmula Vinculante vincula também o Poder Legislativo em sua função típica de legislar, impedindo o Congresso de aprovar lei em sentido diverso',
+    caso: 'um órgão estadual decide processo administrativo contra o enunciado de súmula vinculante',
+    solucaoCorreta: 'cabe reclamação ao STF, depois de esgotadas as vias administrativas',
+    solucaoErrada: 'não cabe reclamação ao STF, porque a súmula vinculante obriga apenas o Poder Judiciário',
+    motivoErrada: 'A súmula vinculante obriga também a administração pública direta e indireta, nas esferas federal, estadual e municipal.',
     distratores: [
-      'a aprovação de Súmula Vinculante exige quórum de maioria simples dos Ministros do STF presentes à sessão',
-      'a Reclamação contra ato administrativo prescinde em qualquer hipótese do esgotamento prévio das vias administrativas',
-      'a Súmula Vinculante vincula o próprio STF de forma absoluta, impedindo sua revisão ou cancelamento futuro',
+      ['cabe reclamação ao STF, sem necessidade de esgotar as vias administrativas', 'Contra ato ou omissão da administração, a Lei 11.417/2006 exige o esgotamento das vias administrativas (art. 7º, § 1º).'],
+      ['cabe reclamação ao STJ, que uniformiza a aplicação das súmulas vinculantes', 'A súmula vinculante é do STF, e é ele quem julga a reclamação.'],
+      ['não cabe reclamação, porque a súmula vinculante não alcança a administração estadual', 'A súmula vincula os demais órgãos do Judiciário e a administração direta e indireta federal, estadual e municipal.'],
     ],
-    fundamento: 'Art. 103-A, caput e §§ 1º a 3º, CF/88 e Lei 11.417/2006', url: URL_CF,
+    fundamento: 'Art. 103-A, caput e § 3º, da CF/88 e art. 7º, § 1º, da Lei 11.417/2006',
+    armadilha: 'Esquecer que, contra ato administrativo, a reclamação só cabe depois de esgotada a via administrativa.',
+    estrategia: 'Veja de onde vem o ato: decisão judicial admite reclamação direta; ato da administração exige esgotar a via administrativa.',
+    url: URL_CF,
   },
   {
     id: 'ci04', disciplinaId: 'dir-administrativo', concursos: TODAS_CARREIRAS,
     topicoId: 'principios-expresso-limpe', topicoNome: 'Princípios Constitucionais da Administração (LIMPE) e Nepotismo (SV 13)',
-    caso: 'secretário estadual nomeia cônjuge sem qualificação técnica para cargo em comissão meramente administrativo na mesma secretaria',
-    solucaoCorreta: 'ato nulo por violação direta aos princípios da moralidade e impessoalidade e à Súmula Vinculante 13 do STF (vedação ao nepotismo até o 3º grau, inclusive cruzado)',
-    solucaoErrada: 'ato válido por tratar-se de cargo em comissão de livre nomeação e exoneração, sendo a Súmula Vinculante 13 aplicável apenas após lei formal local',
+    caso: 'um secretário estadual nomeia o próprio cônjuge para cargo em comissão administrativo na mesma secretaria',
+    solucaoCorreta: 'a nomeação é nula, por caracterizar nepotismo',
+    solucaoErrada: 'a nomeação é válida, porque o cargo em comissão é de livre nomeação e exoneração',
+    motivoErrada: 'A livre nomeação não afasta a moralidade e a impessoalidade, e a Súmula Vinculante 13 proíbe nomear cônjuge.',
     distratores: [
-      'a Súmula Vinculante 13 proíbe o parentesco até o 4º grau (incluindo primos) tanto em cargos administrativos quanto em concursos públicos',
-      'a vedação ao nepotismo depende de prévia aprovação de lei complementar estadual para produzir efeitos',
-      'a nomeação de parente para cargo político de Secretário de Estado sem qualificação técnica ou com fraude à lei é imune a controle judicial',
+      ['a nomeação é válida, até que lei estadual proíba o nepotismo', 'A vedação decorre dos princípios do art. 37 da Constituição e não depende de lei.'],
+      ['a nomeação é válida, porque a proibição só alcança parentes de sangue', 'A Súmula Vinculante 13 inclui cônjuge, companheiro e parentes por afinidade até o terceiro grau.'],
+      ['a nomeação é anulável, mas só se houver prejuízo ao erário', 'Basta a violação à Constituição. Não se exige prejuízo financeiro.'],
     ],
-    fundamento: 'Art. 37, caput, CF/88 e Súmula Vinculante 13 do STF', url: URL_CF,
+    fundamento: 'Art. 37, caput, da CF/88 e Súmula Vinculante 13',
+    armadilha: 'Achar que “livre nomeação” autoriza nomear parente. A liberdade para no limite da moralidade e da impessoalidade.',
+    estrategia: 'Confira o vínculo (cônjuge, companheiro ou parente até o terceiro grau) e o tipo de cargo: comissão ou função de confiança.',
+    url: URL_CF,
   },
   {
     id: 'ci05', disciplinaId: 'legislacao-especial', concursos: TODAS_POLICIAS,
     topicoId: 'pacote-anticrime-cadeia-juiz', topicoNome: 'Pacote Anticrime (Lei 13.964/19), Crimes Cibernéticos e LGPD Policial',
-    caso: 'equipe policial investiga fraude bancária eletrônica interestadual praticada por associação criminosa mediante invasão de dispositivo informático e estelionato eletrônico',
-    solucaoCorreta: 'aplica-se a qualificadora da fraude eletrônica no estelionato (Art. 171, § 2º-A, CP — pena de 4 a 8 anos, ação pública incondicionada desde a Lei 15.397/2026); a LGPD não se aplica integralmente a fins exclusivos de segurança pública e investigação penal (Art. 4º, III, Lei 13.709/18)',
-    solucaoErrada: 'a Lei Geral de Proteção de Dados (LGPD) proíbe o tratamento de dados pessoais em investigações criminais sem consentimento prévio e expresso do investigado',
+    caso: 'por telefone, um golpista convence a vítima a informar a senha do banco e, com ela, transfere o dinheiro para outra conta',
+    solucaoCorreta: 'há estelionato por fraude eletrônica, de ação penal pública incondicionada',
+    solucaoErrada: 'há estelionato, mas a LGPD impede a polícia de tratar os dados bancários do investigado sem o consentimento dele',
+    motivoErrada: 'A LGPD não se aplica ao tratamento de dados feito para fins exclusivos de investigação e repressão de infrações penais (art. 4º, III, d). O acesso a dados bancários segue outra regra: a ordem judicial.',
     distratores: [
-      'o estelionato eletrônico cometido depois da Lei 15.397/2026 só pode ser processado se a vítima oferecer representação em seis meses',
-      'a competência territorial no estelionato por transferência bancária/PIX pertence sempre ao local da agência onde o golpista abriu a conta (contrariando o Art. 70, § 4º, CPP)',
-      'o crime de invasão de dispositivo informático (Art. 154-A CP) exige necessariamente prejuízo financeiro consumado',
+      ['há estelionato por fraude eletrônica, de ação penal pública condicionada à representação', 'A Lei 15.397/2026 revogou o § 5º do art. 171, que exigia a representação. Para os fatos posteriores, a ação é incondicionada.'],
+      ['há apenas invasão de dispositivo informático, porque a senha foi usada sem autorização', 'O golpista enganou a vítima para obter vantagem. A fraude por contato telefônico está no art. 171, § 2º-A.'],
+      ['há estelionato, a ser julgado sempre no local da agência que recebeu o dinheiro', 'No estelionato por transferência de valores, a competência é do local do domicílio da vítima (art. 70, § 4º, do CPP).'],
     ],
-    fundamento: 'Art. 171, § 2º-A, CP (Lei 15.397/2026 revogou o § 5º); Art. 70 § 4º CPP; Art. 4º, III, da Lei 13.709/2018 (LGPD)', url: URL_CP,
+    fundamento: 'Art. 171, § 2º-A, do CP (com a Lei 15.397/2026), art. 70, § 4º, do CPP e art. 4º, III, da Lei 13.709/2018',
+    armadilha: 'Repetir a regra antiga da representação. Ela foi revogada pela Lei 15.397/2026.',
+    estrategia: 'Separe três perguntas: qual é o crime, qual é a ação penal e onde o processo corre.',
+    url: URL_CP,
   },
   {
     id: 'ci06', disciplinaId: 'dir-penal', concursos: TODAS_POLICIAS,
     topicoId: 'principio-insignificancia-stf', topicoNome: 'Princípio da Insignificância (MARI) e Súmulas STJ 589 e 599',
-    caso: 'agente subtrai objeto de valor irrisório em contexto de crime contra a Administração Pública ou de violência doméstica contra a mulher',
-    solucaoCorreta: 'é INAPLICÁVEL o princípio da insignificância tanto nos crimes contra a Administração Pública (Súmula 599 STJ — salvo descaminho até R$ 20 mil) quanto nos crimes/contravenções contra a mulher no âmbito doméstico (Súmula 589 STJ)',
-    solucaoErrada: 'o princípio da insignificância aplica-se automaticamente a qualquer crime com prejuízo inferior a 10% do salário mínimo, inclusive contra a Administração Pública e em violência doméstica',
+    caso: 'um servidor se apropria de objeto de baixo valor da repartição, e a defesa alega insignificância',
+    solucaoCorreta: 'a insignificância não se aplica aos crimes contra a administração pública, segundo o STJ',
+    solucaoErrada: 'a insignificância se aplica sempre que o prejuízo for inferior a 10% do salário mínimo, inclusive nos crimes contra a administração pública',
+    motivoErrada: 'Não existe esse critério automático, e a Súmula 599 do STJ afasta a insignificância nos crimes contra a administração pública.',
     distratores: [
-      'o princípio da insignificância exclui a culpabilidade do agente, mantendo íntegra a tipicidade material do fato',
-      'os quatro vetores do STF (MARI) exigem apenas mínima ofensividade, dispensando análise da reprovabilidade da conduta',
-      'a reincidência específica nunca interfere na análise da aplicabilidade do princípio da insignificância pelo STF',
+      ['a insignificância se aplica e exclui a culpabilidade do servidor', 'Quando cabível, a insignificância afasta a tipicidade material, não a culpabilidade. E a Súmula 599 do STJ a afasta nesse tipo de crime.'],
+      ['a insignificância se aplica, porque basta o valor baixo do objeto', 'O STF exige quatro vetores, entre eles o reduzido grau de reprovabilidade. O valor baixo, sozinho, não basta.'],
+      ['a insignificância só se aplica se o servidor devolver o objeto antes da denúncia', 'A devolução não torna o fato atípico. Ela pode influir na pena, como no arrependimento posterior (art. 16 do CP).'],
     ],
-    fundamento: 'Súmulas 589 e 599 do STJ; STF HC 84.412 (vetores MARI)', url: URL_CP,
+    fundamento: 'Súmula 599 do STJ e STF, HC 84.412',
+    armadilha: 'Olhar só o valor do bem. Na administração pública, o STJ protege também a moralidade administrativa. Nos crimes e contravenções contra a mulher nas relações domésticas, vale a Súmula 589.',
+    estrategia: 'Antes de discutir o valor, veja o bem protegido: administração pública e violência doméstica têm súmula contrária à insignificância.',
+    url: URL_CP,
   },
 ];
 
@@ -326,7 +358,7 @@ export function gerarQuestoesCasuisticaIntegradaMassivo(): Questao[] {
             disciplinaId: 'raciocinio-logico',
             topicoId: 'negacao-equivalencia-logica',
             topicoNome: 'Lógica Proposicional: Negações e Equivalências do Condicional',
-            enunciado: `Dada a proposição verdadeira "${enunciadoBase}", assinale a alternativa que apresenta uma proposição LOGICAMENTE EQUIVALENTE (contrapositiva):`,
+            enunciado: `Dada a proposição "${enunciadoBase}", assinale a alternativa que apresenta uma proposição logicamente equivalente a ela.`,
             corretaTexto: correta,
             corretaJust: 'Equivalência contrapositiva: (P → Q) ⇔ (~Q → ~P) — inverte a ordem e nega ambas.',
             distratores: [
@@ -358,7 +390,7 @@ export function gerarQuestoesCasuisticaIntegradaMassivo(): Questao[] {
             disciplinaId: 'raciocinio-logico',
             topicoId: 'negacao-equivalencia-logica',
             topicoNome: 'Lógica Proposicional: Negações e Equivalências do Condicional',
-            enunciado: `Qual disjunção inclusiva é LOGICAMENTE EQUIVALENTE à condicional "${enunciadoBase}"?`,
+            enunciado: `Qual das proposições a seguir é logicamente equivalente à condicional "${enunciadoBase}"?`,
             corretaTexto: correta,
             corretaJust: 'Equivalência disjuntiva (regra NEyMAr): (P → Q) ⇔ (~P ∨ Q) — nega a 1ª OU mantém a 2ª.',
             distratores: [
@@ -412,7 +444,9 @@ export function gerarQuestoesCasuisticaIntegradaMassivo(): Questao[] {
   // 2. INFRAÇÕES DE TRÂNSITO CTB: NATUREZA, FATOR MULTIPLICADOR E MEDIDAS ADMINISTRATIVAS (14 infrações × 16 contextos × 2 = 448 questões!)
   for (let i = 0; i < INFRACOES_CTB.length; i++) {
     const inf = INFRACOES_CTB[i];
-    const outrasInf = INFRACOES_CTB.filter((x) => x.artigo !== inf.artigo);
+    const outrasInf = INFRACOES_CTB.filter(
+      (x, pos) => autuacao(x) !== autuacao(inf) && INFRACOES_CTB.findIndex((y) => autuacao(y) === autuacao(x)) === pos
+    );
 
     for (let k = 0; k < VARIACOES_EXTRA; k++) {
       const bancaMC = BANCAS_PADRAO[(i + k) % BANCAS_PADRAO.length];
@@ -432,17 +466,19 @@ export function gerarQuestoesCasuisticaIntegradaMassivo(): Questao[] {
           topicoId: 'infracoes-medidas-adm-ctb',
           topicoNome: 'Infrações de Trânsito, Multiplicadores e Medidas Administrativas',
           enunciado: `Um condutor é autuado por "${inf.conduta}" (${inf.artigo}). Qual alternativa descreve corretamente a natureza da infração, a penalidade pecuniária/suspensiva e a medida administrativa previstas no CTB?`,
-          corretaTexto: `${inf.natureza}; ${inf.fator}; medida administrativa: ${inf.medida}.`,
-          corretaJust: `Literalidade exata do ${inf.artigo}.`,
-          distratores: [
-            { texto: `Infração Leve (3 pontos); multa simples (R$ 88,38); medida administrativa: advertência verbal.`, just: `Subestima a gravidade legal do ${inf.artigo}.` },
-            { texto: `Infração Média (4 pontos); multa simples (R$ 130,16); medida administrativa: cassação imediata da CNH no local.`, just: `Cassação é penalidade (não medida administrativa) e o enquadramento viola o ${inf.artigo}.` },
-            { texto: `${outrasInf[(i + k) % outrasInf.length].natureza}; ${outrasInf[(i + k + 2) % outrasInf.length].fator}; medida administrativa: apreensão definitiva do veículo.`, just: `A penalidade de apreensão de veículo foi revogada pela Lei 13.281/2016; confira o ${inf.artigo}.` },
-          ],
+          corretaTexto: `${autuacao(inf)}.`,
+          corretaJust: `É o que prevê o ${inf.artigo}.`,
+          distratores: [0, 1, 2].map((d) => {
+            const outra = outrasInf[(i + k + d * 3) % outrasInf.length];
+            return {
+              texto: `${autuacao(outra)}.`,
+              just: `Essa combinação é a do ${outra.artigo}: ${outra.conduta}.`,
+            };
+          }),
           explicacao: `Nos termos do ${inf.artigo}: ${inf.natureza}, ${inf.fator}, medida administrativa: ${inf.medida}.`,
-          conceitoChave: `${inf.artigo} — Penalidade vs Medida Administrativa`,
-          armadilha: 'Confundir penalidade (Art. 256: multa, suspensão, cassação) com medida administrativa (Art. 269: retenção, remoção, recolhimento — mnemônico 4R + T + R) ou citar a revogada "apreensão".',
-          estrategia: 'Elimine qualquer alternativa que mencione "apreensão do veículo" (revogada em 2016) e confira o fator multiplicador da multa.',
+          conceitoChave: `${inf.artigo}: ${inf.natureza.toLowerCase()}, ${inf.fator}.`,
+          armadilha: 'Trocar retenção por remoção: a retenção libera o veículo quando a irregularidade é resolvida; a remoção o leva ao depósito.',
+          estrategia: 'Confira nesta ordem: natureza da infração, multiplicador da multa, suspensão e, por fim, a medida administrativa.',
           dificuldade: 'Médio',
           fonteUrl: URL_CTB,
           fonteNome: `CTB — ${inf.artigo}`,
@@ -450,6 +486,7 @@ export function gerarQuestoesCasuisticaIntegradaMassivo(): Questao[] {
       );
 
       const ehCerto = (i + k) % 2 === 0;
+      const trocada = outrasInf[(i * 2 + k) % outrasInf.length];
       lista.push(
         criarCE({
           id: `ci-ctb-ce-${seq++}`,
@@ -462,14 +499,16 @@ export function gerarQuestoesCasuisticaIntegradaMassivo(): Questao[] {
           disciplinaId: 'ctb-especifica',
           topicoId: 'infracoes-medidas-adm-ctb',
           topicoNome: 'Infrações de Trânsito e Medidas Administrativas (CTB)',
-          enunciado: `Diante da conduta de "${inf.conduta}" (${inf.artigo}), ${ehCerto ? `o CTB comina natureza ${inf.natureza}, ${inf.fator} e medida administrativa de ${inf.medida}` : `o CTB estabelece penalidade de apreensão do veículo pelo prazo de 30 dias cumulada com infração de natureza leve`}.`,
+          enunciado: `Para a conduta de ${inf.conduta} (${inf.artigo}), o CTB prevê o seguinte enquadramento: ${autuacao(ehCerto ? inf : trocada)}.`,
           gabarito: ehCerto ? 'C' : 'E',
-          explicacao: `O ${inf.artigo} prevê ${inf.natureza}, ${inf.fator} e ${inf.medida}. Além disso, a penalidade de apreensão do veículo foi revogada pela Lei 13.281/2016.`,
-          justC: ehCerto ? `CORRETA. Reproduz fielmente o ${inf.artigo}.` : `INCORRETA. Apreensão de veículo foi revogada e a gravidade real é ${inf.natureza}.`,
-          justE: ehCerto ? `INCORRETA. O enquadramento está exato conforme ${inf.artigo}.` : `CORRETA. O item mistura gravidade incorreta com penalidade revogada.`,
-          conceitoChave: `${inf.artigo} e revogação da apreensão (Lei 13.281/16)`,
-          armadilha: 'Citar a extinta penalidade de apreensão do veículo ou errar o fator multiplicador.',
-          estrategia: 'Memorize: apreensão não existe mais no CTB; retenção/remoção são medidas administrativas.',
+          explicacao: ehCerto
+            ? `O ${inf.artigo} prevê: ${autuacao(inf)}.`
+            : `O ${inf.artigo} prevê: ${autuacao(inf)}. O item usou o enquadramento do ${trocada.artigo}: ${trocada.conduta}.`,
+          justC: ehCerto ? `CORRETA. É o que prevê o ${inf.artigo}.` : `INCORRETA. O enquadramento do item é o do ${trocada.artigo}.`,
+          justE: ehCerto ? `INCORRETA. O enquadramento está conforme o ${inf.artigo}.` : `CORRETA. O item trocou o enquadramento pelo do ${trocada.artigo}.`,
+          conceitoChave: `${inf.artigo}: ${inf.natureza.toLowerCase()}, ${inf.fator}.`,
+          armadilha: 'Aceitar o enquadramento de outra infração parecida.',
+          estrategia: 'Confira a natureza, o multiplicador da multa e a medida administrativa, um de cada vez.',
           dificuldade: 'Médio',
           fonteUrl: URL_CTB,
           fonteNome: `CTB — ${inf.artigo}`,
@@ -500,15 +539,15 @@ export function gerarQuestoesCasuisticaIntegradaMassivo(): Questao[] {
           topicoNome: c.topicoNome,
           enunciado: `Considere a seguinte situação: ${c.caso}. Assinale a solução correta segundo a legislação e a jurisprudência do STF e do STJ:`,
           corretaTexto: c.solucaoCorreta.charAt(0).toUpperCase() + c.solucaoCorreta.slice(1) + '.',
-          corretaJust: `Em estrita conformidade com ${c.fundamento}.`,
-          distratores: c.distratores.map((d) => ({
-            texto: d.charAt(0).toUpperCase() + d.slice(1) + '.',
-            just: `Contraria ${c.fundamento}.`,
+          corretaJust: `Fundamento: ${c.fundamento}.`,
+          distratores: c.distratores.map(([texto, motivo]) => ({
+            texto: texto.charAt(0).toUpperCase() + texto.slice(1) + '.',
+            just: motivo,
           })),
-          explicacao: `${c.fundamento}: ${c.solucaoCorreta}.`,
+          explicacao: `${c.solucaoCorreta.charAt(0).toUpperCase()}${c.solucaoCorreta.slice(1)}. Fundamento: ${c.fundamento}.`,
           conceitoChave: c.fundamento,
-          armadilha: 'Confundir relaxamento (prisão ilegal) com revogação/liberdade provisória (prisão legal), ou desrespeitar súmulas vinculantes/STJ.',
-          estrategia: 'Identifique primeiro a legalidade do ato inicial e a súmula vinculante/STJ diretamente incidente.',
+          armadilha: c.armadilha,
+          estrategia: c.estrategia,
           dificuldade: 'Difícil',
           fonteUrl: c.url,
           fonteNome: c.fundamento,
@@ -530,12 +569,12 @@ export function gerarQuestoesCasuisticaIntegradaMassivo(): Questao[] {
           topicoNome: c.topicoNome,
           enunciado: `Considere a seguinte situação: ${c.caso}. Julgue a conclusão: ${ehCerto ? c.solucaoCorreta : c.solucaoErrada}.`,
           gabarito: ehCerto ? 'C' : 'E',
-          explicacao: `${c.fundamento}: ${c.solucaoCorreta}.`,
-          justC: ehCerto ? `CORRETA. Alinhada a ${c.fundamento}.` : `INCORRETA. Contraria ${c.fundamento}.`,
-          justE: ehCerto ? `INCORRETA. A solução jurídica está correta.` : `CORRETA. A proposição viola ${c.fundamento}.`,
+          explicacao: `${ehCerto ? '' : `${c.motivoErrada} `}${c.solucaoCorreta.charAt(0).toUpperCase()}${c.solucaoCorreta.slice(1)}. Fundamento: ${c.fundamento}.`,
+          justC: ehCerto ? `CORRETA. Fundamento: ${c.fundamento}.` : `INCORRETA. O certo é: ${c.solucaoCorreta}.`,
+          justE: ehCerto ? `INCORRETA. A solução jurídica está correta.` : `CORRETA. ${c.motivoErrada}`,
           conceitoChave: c.fundamento,
-          armadilha: 'Troca de institutos jurídicos afins em casos práticos policiais.',
-          estrategia: 'Confronte a consequência jurídica afirmada com a súmula ou artigo de lei correspondente.',
+          armadilha: c.armadilha,
+          estrategia: c.estrategia,
           dificuldade: 'Difícil',
           fonteUrl: c.url,
           fonteNome: c.fundamento,

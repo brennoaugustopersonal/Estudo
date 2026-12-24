@@ -343,7 +343,7 @@ export const TEORIA_MESTRE_EXATAS_PF: Record<string, ComplementoMestreTopico> = 
         pontosChave: [
           'Sensibilidade = P(+ | Doente) | Especificidade = P(− | Sadio).',
           'Valor Preditivo Positivo = P(Doente | +) = VP / (VP + FP) — depende da prevalência!',
-          'Método da tabela de 10.000 casos elimina 90% dos erros de conta no Teorema de Bayes.',
+          'O método da tabela de 10.000 casos evita a maior parte dos erros de conta no Teorema de Bayes.',
         ],
       },
     ],

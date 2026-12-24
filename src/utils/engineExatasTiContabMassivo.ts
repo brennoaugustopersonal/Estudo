@@ -14,7 +14,7 @@ const URL_RFC = 'https://www.rfc-editor.org/';
 
 interface ContaContabil {
   nome: string;
-  grupo: 'Ativo' | 'Retificadora do Ativo' | 'Passivo' | 'Patrimônio Líquido' | 'Retificadora do PL' | 'Despesa' | 'Receita';
+  grupo: 'Ativo' | 'Retificadora do Ativo' | 'Passivo' | 'Patrimônio Líquido' | 'Retificadora do PL' | 'Despesa' | 'Dedução da Receita' | 'Receita';
   natureza: 'DEVEDORA' | 'CREDORA';
   dica: string;
 }
@@ -22,24 +22,24 @@ interface ContaContabil {
 const CONTAS_CONTABEIS: ContaContabil[] = [
   { nome: 'Caixa e Equivalentes de Caixa', grupo: 'Ativo', natureza: 'DEVEDORA', dica: 'Bens e direitos (Ativo) aumentam a Débito e diminuem a Crédito.' },
   { nome: 'Estoques de Mercadorias', grupo: 'Ativo', natureza: 'DEVEDORA', dica: 'Ativo Circulante de natureza devedora.' },
-  { nome: 'Despesas Antecipadas (Seguros a Vencer)', grupo: 'Ativo', natureza: 'DEVEDORA', dica: 'Pegadinha clássica: apesar do nome "Despesa", representa um DIREITO no Ativo Circulante (natureza devedora).' },
+  { nome: 'Despesas Antecipadas (Seguros a Vencer)', grupo: 'Ativo', natureza: 'DEVEDORA', dica: 'Apesar do nome "Despesa", representa um DIREITO no Ativo Circulante (natureza devedora).' },
   { nome: 'Adiantamento a Fornecedores', grupo: 'Ativo', natureza: 'DEVEDORA', dica: 'Adiantamento feito A fornecedor gera um direito de receber mercadoria -> Ativo (devedora).' },
   { nome: 'Depreciação Acumulada de Veículos', grupo: 'Retificadora do Ativo', natureza: 'CREDORA', dica: 'Conta retificadora do Ativo Imobilizado possui natureza oposta ao Ativo: CREDORA.' },
   { nome: 'Perdas Estimadas com Créditos de Liquidação Duvidosa (PECLD)', grupo: 'Retificadora do Ativo', natureza: 'CREDORA', dica: 'Reduz o valor realizável de Clientes no Ativo Circulante -> natureza CREDORA.' },
   { nome: 'Amortização Acumulada de Softwares', grupo: 'Retificadora do Ativo', natureza: 'CREDORA', dica: 'Conta retificadora do Ativo Intangível -> natureza CREDORA.' },
   { nome: 'Fornecedores a Pagar', grupo: 'Passivo', natureza: 'CREDORA', dica: 'Obrigações (Passivo) aumentam a Crédito e diminuem a Débito.' },
-  { nome: 'Adiantamento de Clientes', grupo: 'Passivo', natureza: 'CREDORA', dica: 'Pegadinha clássica: dinheiro recebido antecipadamente de cliente gera OBRIGAÇÃO de entregar bem/serviço -> Passivo (credora).' },
+  { nome: 'Adiantamento de Clientes', grupo: 'Passivo', natureza: 'CREDORA', dica: 'Dinheiro recebido antecipadamente de cliente gera OBRIGAÇÃO de entregar bem/serviço -> Passivo (credora).' },
   { nome: 'Salários e Encargos Sociais a Pagar', grupo: 'Passivo', natureza: 'CREDORA', dica: 'Obrigação trabalhista no Passivo Circulante -> natureza CREDORA.' },
   { nome: 'Receitas Diferidas / Receitas Antecipadas', grupo: 'Passivo', natureza: 'CREDORA', dica: 'Obrigação de prestar serviço futuro no Passivo -> natureza CREDORA.' },
   { nome: 'Capital Social Subscrito', grupo: 'Patrimônio Líquido', natureza: 'CREDORA', dica: 'Conta principal do Patrimônio Líquido -> natureza CREDORA.' },
   { nome: 'Reserva Legal', grupo: 'Patrimônio Líquido', natureza: 'CREDORA', dica: 'Reserva de lucros no PL (5% do lucro líquido até 20% do capital) -> natureza CREDORA.' },
-  { nome: 'Ações em Tesouraria', grupo: 'Retificadora do PL', natureza: 'DEVEDORA', dica: 'Pegadinha campeã da PF/CEBRASPE: Ações em Tesouraria reduzem o PL -> natureza DEVEDORA.' },
+  { nome: 'Ações em Tesouraria', grupo: 'Retificadora do PL', natureza: 'DEVEDORA', dica: 'Ações em Tesouraria reduzem o PL -> natureza DEVEDORA.' },
   { nome: 'Capital Social a Integralizar', grupo: 'Retificadora do PL', natureza: 'DEVEDORA', dica: 'Conta redutora do Capital Social no Patrimônio Líquido -> natureza DEVEDORA.' },
   { nome: 'Prejuízos Acumulados', grupo: 'Retificadora do PL', natureza: 'DEVEDORA', dica: 'Reduz o saldo do Patrimônio Líquido -> natureza DEVEDORA.' },
   { nome: 'Custo das Mercadorias Vendidas (CMV)', grupo: 'Despesa', natureza: 'DEVEDORA', dica: 'Conta de resultado (custo/despesa) -> natureza DEVEDORA (encerrada na ARE).' },
   { nome: 'Despesa com Depreciação do Período', grupo: 'Despesa', natureza: 'DEVEDORA', dica: 'Diferente da Depreciação Acumulada (retificadora credora do Ativo), a Despesa com Depreciação vai à DRE e tem natureza DEVEDORA.' },
   { nome: 'Receita Bruta de Vendas', grupo: 'Receita', natureza: 'CREDORA', dica: 'Conta de resultado credora que aumenta o Patrimônio Líquido via ARE.' },
-  { nome: 'Descontos Incondicionais Concedidos', grupo: 'Despesa', natureza: 'DEVEDORA', dica: 'Conta redutora da Receita Bruta na DRE -> natureza DEVEDORA.' },
+  { nome: 'Descontos Incondicionais Concedidos', grupo: 'Dedução da Receita', natureza: 'DEVEDORA', dica: 'Reduz a Receita Bruta na DRE, por isso tem natureza DEVEDORA. Não é despesa.' },
 ];
 
 interface PermissaoLinux {
@@ -101,8 +101,8 @@ export function gerarQuestoesExatasTiContabMassivo(): Questao[] {
           topicoId: 'escrituracao-partidas-dobradas',
           topicoNome: 'Escrituração Contábil, Natureza das Contas e Partidas Dobradas',
           enunciado: `Quanto ao grupo e à natureza do saldo, como se classifica a conta "${c.nome}"?`,
-          corretaTexto: `${c.grupo} — natureza ${c.natureza} (aumenta a ${aumentaCom} e diminui a ${diminuiCom})`,
-          corretaJust: `${c.dica}`,
+          corretaTexto: `${c.grupo} — natureza ${c.natureza}`,
+          corretaJust: `${c.dica} O saldo aumenta a ${aumentaCom} e diminui a ${diminuiCom}.`,
           distratores: [
             { texto: `${c.grupo} — natureza ${c.natureza === 'DEVEDORA' ? 'CREDORA' : 'DEVEDORA'}`, just: `Grupo certo, mas natureza invertida: ${c.dica}` },
             { texto: `${outrosGrupos[0]} — natureza ${c.natureza === 'DEVEDORA' ? 'CREDORA' : 'DEVEDORA'}`, just: `Classificação incorreta: "${c.nome}" pertence ao grupo ${c.grupo}.` },
@@ -191,7 +191,7 @@ export function gerarQuestoesExatasTiContabMassivo(): Questao[] {
           { texto: `LC = ${formatarNum(lc, 2)}; LS = ${formatarNum(li, 2)}; CCL = R$ ${formatarReais(ac - estoques)}`, just: 'Usou Liquidez Imediata no lugar da Seca e errou o CCL.' },
           { texto: `LC = ${formatarNum(lc + 0.5, 2)}; LS = ${formatarNum(ls + 0.3, 2)}; CCL = R$ ${formatarReais(ac + pc)}`, just: 'Somou AC + PC em vez de subtrair AC - PC.' },
         ],
-        explicacao: `LC = ${ac}/${pc} = ${formatarNum(lc, 2)}; LS = (${ac}-${estoques})/${pc} = ${formatarNum(ls, 2)}; CCL = ${ac} - ${pc} = R$ ${formatarReais(ccl)}.`,
+        explicacao: `LC = ${formatarReais(ac)} ÷ ${formatarReais(pc)} = ${formatarNum(lc, 2)}. LS = (${formatarReais(ac)} − ${formatarReais(estoques)}) ÷ ${formatarReais(pc)} = ${formatarNum(ls, 2)}. CCL = ${formatarReais(ac)} − ${formatarReais(pc)} = R$ ${formatarReais(ccl)}.`,
         conceitoChave: 'LC = AC/PC; LS = (AC - Estoques)/PC; LI = Disp/PC; CCL = AC - PC',
         armadilha: 'Subtrair disponibilidades em vez de estoques na Liquidez Seca ou inverter o denominador.',
         estrategia: 'Seca = "tira o que seca/encalha" (Estoques e Despesas Antecipadas).',
@@ -218,7 +218,7 @@ export function gerarQuestoesExatasTiContabMassivo(): Questao[] {
         corretaTexto: `Valor Recuperável = R$ ${formatarReais(vr)}; Perda por Impairment = R$ ${formatarReais(perdaImp)}`,
         corretaJust: `Valor Recuperável = MAIOR entre Valor Justo Líquido (R$ ${formatarReais(vjl)}) e Valor em Uso (R$ ${formatarReais(vu)}) = R$ ${formatarReais(vr)}. Perda = VC - VR = R$ ${formatarReais(perdaImp)}.`,
         distratores: [
-          { texto: `Valor Recuperável = R$ ${formatarReais(Math.min(vjl, vu))}; Perda por Impairment = R$ ${formatarReais(vc - Math.min(vjl, vu))}`, just: 'Pegadinha clássica: usou o MENOR valor em vez do MAIOR entre VJL e Valor em Uso.' },
+          { texto: `Valor Recuperável = R$ ${formatarReais(Math.min(vjl, vu))}; Perda por Impairment = R$ ${formatarReais(vc - Math.min(vjl, vu))}`, just: 'Usou o MENOR valor em vez do MAIOR entre VJL e Valor em Uso.' },
           { texto: `Valor Recuperável = R$ ${formatarReais(vc)}; Perda por Impairment = R$ 0,00`, just: 'Há perda porque o Valor Contábil excede o Valor Recuperável.' },
           { texto: `Valor Recuperável = R$ ${formatarReais(Math.round((vjl + vu) / 2))}; Perda por Impairment = R$ ${formatarReais(vc - Math.round((vjl + vu) / 2))}`, just: 'CPC 01 não utiliza média aritmética, mas o maior dos dois valores.' },
         ],
@@ -331,7 +331,7 @@ export function gerarQuestoesExatasTiContabMassivo(): Questao[] {
         gabarito: ehCertoIC ? 'C' : 'E',
         explicacao: `Como a margem de erro é proporcional a 1/√n, para reduzi-la pela metade é necessário QUADRUPLICAR (4×) o tamanho da amostra, e não apenas dobrar (2×). Aplicação ao item: com n = ${n}, erro padrão ${ep} e margem ${formatarNum(margem, 2)}, dobrar para ${2 * n} dividiria a margem por √2; apenas a amostra ${4 * n} reduziria a margem pela metade.`,
         justC: ehCertoIC ? 'CORRETA. EP = σ/√n, amplitude = 2E e 4n -> E/2.' : 'INCORRETA. Dobrar n divide a margem por √2 (~1,41), não por 2.',
-        justE: ehCertoIC ? 'INCORRETA. Todos os cálculos e a propriedade de √n estão exatos.' : 'CORRETA. Pegadinha clássica do CEBRASPE: para cortar o erro pela metade, precisa de 4n.',
+        justE: ehCertoIC ? 'INCORRETA. Todos os cálculos e a propriedade de √n estão exatos.' : 'CORRETA. Para cortar a margem de erro pela metade, a amostra precisa ser quatro vezes maior (4n).',
         conceitoChave: 'Relação raiz quadrada no tamanho da amostra: n' + ' = 4n => E' + ' = E/2',
         armadilha: 'Achar que dobrar n reduz o erro pela metade (na verdade precisa quadruplicar n).',
         estrategia: 'Lembre-se sempre da raiz quadrada no denominador: √4 = 2.',
@@ -410,7 +410,8 @@ export function gerarQuestoesExatasTiContabMassivo(): Questao[] {
     // 3c. Coeficiente de Variação CV = (σ/μ)*100% (35 × 2 = 70 questões)
     const mediaCV = (4 + (i % 8)) * 10; // 40 a 110
     const dpCV = Math.round(mediaCV * ([0.1, 0.15, 0.2, 0.25, 0.3][i % 5]));
-    const cvPct = Math.round((dpCV / mediaCV) * 100);
+    const cvPct = (dpCV / mediaCV) * 100;
+    const cvTxt = formatarNum(cvPct, Number.isInteger(Number(cvPct.toFixed(6))) ? 0 : 1);
     const cvClass = cvPct <= 15 ? 'baixa dispersão (série homogênea)' : cvPct <= 30 ? 'dispersão moderada' : 'alta dispersão (série heterogênea)';
 
     lista.push(
@@ -426,14 +427,16 @@ export function gerarQuestoesExatasTiContabMassivo(): Questao[] {
         topicoId: 'medidas-dispersao-cv',
         topicoNome: 'Medidas de Dispersão: Variância, Desvio Padrão e Coeficiente de Variação',
         enunciado: `Um conjunto de dados operacionais apresentou média aritmética igual a ${mediaCV} e desvio padrão igual a ${dpCV}. Qual é o Coeficiente de Variação (CV) de Pearson desse conjunto?`,
-        corretaTexto: `${cvPct}% (medida adimensional de dispersão relativa)`,
-        corretaJust: `CV = (s / X̄) × 100% = (${dpCV} / ${mediaCV}) × 100% = ${cvPct}% (${cvClass}).`,
+        corretaTexto: `${cvTxt}%`,
+        corretaJust: `CV = (s / X̄) × 100% = (${dpCV} / ${mediaCV}) × 100% = ${cvTxt}% (${cvClass}).`,
         distratores: [
           { texto: `${Math.round((mediaCV / dpCV) * 100)}%`, just: 'Inverteu a fórmula dividindo a média pelo desvio padrão.' },
-          { texto: `${cvPct * 2}%`, just: 'Cálculo incorreto da razão desvio padrão / média.' },
-          { texto: `${dpCV}% (igual ao próprio desvio padrão absoluto)`, just: 'Confundiu desvio padrão absoluto com coeficiente de variação relativo.' },
+          { texto: `${formatarNum(cvPct * 2, Number.isInteger(Number((cvPct * 2).toFixed(6))) ? 0 : 1)}%`, just: 'Dobrou a razão entre o desvio padrão e a média.' },
+          mediaCV === 100 // com média 100, o desvio padrão coincide com o próprio CV
+            ? { texto: `${100 - dpCV}%`, just: 'Subtraiu o desvio padrão da média em vez de dividir um pelo outro.' }
+            : { texto: `${dpCV}%`, just: 'Tomou o próprio desvio padrão como percentual, sem dividir pela média.' },
         ],
-        explicacao: `CV = (${dpCV} / ${mediaCV}) × 100% = ${cvPct}%. Por ser adimensional, permite comparar a dispersão de variáveis em unidades diferentes.`,
+        explicacao: `CV = (${dpCV} / ${mediaCV}) × 100% = ${cvTxt}%. Por ser adimensional, permite comparar a dispersão de variáveis em unidades diferentes.`,
         conceitoChave: 'CV = (σ / μ) × 100% — medida relativa e adimensional.',
         armadilha: 'Usar a variância (σ²) em vez do desvio padrão (σ) no numerador do CV.',
         estrategia: 'Sempre extraia a raiz quadrada caso o enunciado dê a variância, e divida pela média.',
@@ -456,11 +459,11 @@ export function gerarQuestoesExatasTiContabMassivo(): Questao[] {
         disciplinaId: 'estatistica-pf',
         topicoId: 'medidas-dispersao-cv',
         topicoNome: 'Medidas de Dispersão e Propriedades de Média/Variância',
-        enunciado: `Considere uma série de dados com média ${mediaCV} e desvio padrão ${dpCV}. Se todos os valores dessa série forem acrescidos de uma constante +10, ${ehCertoCV ? `a nova média passará a ${mediaCV + 10}, enquanto o desvio padrão permanecerá inalterado em ${dpCV} (reduzindo o Coeficiente de Variação)` : `tanto a média quanto o desvio padrão serão acrescidos de 10 unidades, mantendo o Coeficiente de Variação igual a ${cvPct}%`}.`,
+        enunciado: `Considere uma série de dados com média ${mediaCV} e desvio padrão ${dpCV}. Se todos os valores dessa série forem acrescidos de uma constante +10, ${ehCertoCV ? `a nova média passará a ${mediaCV + 10}, enquanto o desvio padrão permanecerá inalterado em ${dpCV} (reduzindo o Coeficiente de Variação)` : `tanto a média quanto o desvio padrão serão acrescidos de 10 unidades, mantendo o Coeficiente de Variação igual a ${cvTxt}%`}.`,
         gabarito: ehCertoCV ? 'C' : 'E',
         explicacao: `Somar uma constante k desloca a média em +k (${mediaCV + 10}), mas NÃO altera a variância nem o desvio padrão (continua ${dpCV}), o que reduz o CV.`,
         justC: ehCertoCV ? 'CORRETA. Desvio padrão é invariante à soma de constante.' : 'INCORRETA. Somar constante não altera o desvio padrão.',
-        justE: ehCertoCV ? 'INCORRETA. Propriedade exata de translação de dados.' : 'CORRETA. Pegadinha clássica: soma de constante só muda média/mediana, nunca desvio padrão.',
+        justE: ehCertoCV ? 'INCORRETA. Propriedade exata de translação de dados.' : 'CORRETA. Somar uma constante muda a média e a mediana, mas não o desvio padrão.',
         conceitoChave: 'Y = X + k => Média(Y) = Média(X) + k; DP(Y) = DP(X).',
         armadilha: 'Achar que somar constante altera desvio padrão ou variância (só multiplicação por constante altera!).',
         estrategia: 'Soma/subtração de constante desloca tudo junto sem espalhar os dados -> DP não muda.',
@@ -497,9 +500,9 @@ export function gerarQuestoesExatasTiContabMassivo(): Questao[] {
           disciplinaId: discId,
           topicoId: 'linux-permissoes-chmod',
           topicoNome: 'Linux: Permissões de Arquivos e Comando chmod (Octal/Simbólico)',
-          enunciado: `Em um servidor Linux, um administrador executa o comando "chmod ${p.octal} arquivo.dat" (padrão típico de ${p.usoComum}). Qual representação simbólica (dono/grupo/outros) corresponde exatamente a essa permissão?`,
-          corretaTexto: `${p.simbolico} — dono: ${p.dono}; grupo: ${p.grupo}; outros: ${p.outros}`,
-          corretaJust: `Na tabela octal (r=4, w=2, x=1), ${p.octal} converte-se dígito a dígito em ${p.simbolico}.`,
+          enunciado: `Em um servidor Linux, um administrador executa o comando "chmod ${p.octal} arquivo.dat" (padrão típico de ${p.usoComum}). Qual representação simbólica (dono, grupo e outros) corresponde a essa permissão?`,
+          corretaTexto: p.simbolico,
+          corretaJust: `Na tabela octal (r=4, w=2, x=1), ${p.octal} converte-se dígito a dígito em ${p.simbolico}. Dono: ${p.dono}; grupo: ${p.grupo}; outros: ${p.outros}.`,
           distratores: [
             { texto: `${outras[(i + k) % outras.length].simbolico}`, just: `Corresponde ao octal ${outras[(i + k) % outras.length].octal}, e não ${p.octal}.` },
             { texto: `${outras[(i + k + 3) % outras.length].simbolico}`, just: `Corresponde ao octal ${outras[(i + k + 3) % outras.length].octal}, e não ${p.octal}.` },
@@ -529,11 +532,11 @@ export function gerarQuestoesExatasTiContabMassivo(): Questao[] {
           disciplinaId: discId,
           topicoId: 'linux-permissoes-chmod',
           topicoNome: 'Linux: Permissões de Arquivos e Comando chmod',
-          enunciado: `No Linux, o comando "chmod ${p.octal} recurso" aplica a máscara simbólica "${ehCerto ? p.simbolico : simbErrado}" (onde r=4, w=2, x=1).`,
+          enunciado: `No Linux, o comando "chmod ${p.octal} recurso" define as permissões "${ehCerto ? p.simbolico : simbErrado}" (onde r=4, w=2, x=1).`,
           gabarito: ehCerto ? 'C' : 'E',
           explicacao: `Octal ${p.octal} equivale exatamente a ${p.simbolico} (dono: ${p.dono}; grupo: ${p.grupo}; outros: ${p.outros}).`,
           justC: ehCerto ? `CORRETA. ${p.octal} = ${p.simbolico}.` : `INCORRETA. ${p.octal} equivale a ${p.simbolico}, e não ${simbErrado}.`,
-          justE: ehCerto ? 'INCORRETA. A conversão octal-simbólica está exata.' : `CORRETA. A máscara simbólica correta para ${p.octal} é ${p.simbolico}.`,
+          justE: ehCerto ? 'INCORRETA. A conversão octal-simbólica está exata.' : `CORRETA. A representação correta de ${p.octal} é ${p.simbolico}.`,
           conceitoChave: `chmod ${p.octal} = ${p.simbolico}`,
           armadilha: 'Trocar bits de escrita (2) e execução (1).',
           estrategia: 'Some os pesos 4-2-1 para cada trio de letras.',
@@ -579,7 +582,7 @@ export function gerarQuestoesExatasTiContabMassivo(): Questao[] {
         corretaJust: `M = C·(1 + i)^t = ${cap} × (1,${taxa < 10 ? '0' + taxa : taxa})^${t} = R$ ${formatarReais(montante)}. J = M - C = R$ ${formatarReais(juros)}.`,
         distratores: [
           { texto: `Montante = R$ ${formatarReais(cap + jurosSimples)} (Juros = R$ ${formatarReais(jurosSimples)})`, just: 'Calculou por juros SIMPLES em vez de juros compostos (esqueceu os juros sobre juros).' },
-          { texto: `Montante = R$ ${formatarReais(montante + cap * (taxa / 100))} (Juros = R$ ${formatarReais(juros + cap * (taxa / 100))})`, just: 'Aplicou um período adicional indevido.' },
+          { texto: `Montante = R$ ${formatarReais(montante + cap * (taxa / 100))} (Juros = R$ ${formatarReais(juros + cap * (taxa / 100))})`, just: 'Somou mais um período de juros, calculado sobre o capital inicial.' },
           { texto: `Montante = R$ ${formatarReais(cap * (1 + taxa / 100))} (Juros = R$ ${formatarReais(cap * (taxa / 100))})`, just: 'Calculou apenas o primeiro período.' },
         ],
         explicacao: `Pela fórmula dos juros compostos M = C(1+i)^t: R$ ${formatarReais(cap)} × (${formatarNum(1 + taxa / 100, 2)})^${t} = R$ ${formatarReais(montante)}, gerando juros de R$ ${formatarReais(juros)}.`,
@@ -651,12 +654,14 @@ export function gerarQuestoesExatasTiContabMassivo(): Questao[] {
         topicoId: 'conjuntos-inclusao-exclusao',
         topicoNome: 'Teoria dos Conjuntos e Princípio da Inclusão-Exclusão',
         enunciado: `Em um treinamento com ${totalEntrev} policiais, ${nA} concluíram o módulo de Tiro Tático, ${nB} concluíram o módulo de Direção Defensiva e ${nenhum} não concluíram nenhum dos dois módulos. Quantos concluíram AMBOS os módulos e quantos concluíram APENAS Tiro Tático?`,
-        corretaTexto: `${inter} concluíram ambos os módulos e ${soA} concluíram apenas Tiro Tático`,
+        corretaTexto: `Ambos os módulos: ${inter}. Apenas Tiro Tático: ${soA}.`,
         corretaJust: `União = ${totalEntrev} - ${nenhum} = ${totalEntrev - nenhum}. Interseção = ${nA} + ${nB} - ${totalEntrev - nenhum} = ${inter}. Apenas Tiro = ${nA} - ${inter} = ${soA}.`,
         distratores: [
-          { texto: `${inter + nenhum} concluíram ambos e ${nA - inter - nenhum} apenas Tiro Tático`, just: 'Esqueceu de descontar os policiais que não fizeram nenhum módulo.' },
-          { texto: `${inter} concluíram ambos e ${nA} concluíram apenas Tiro Tático`, just: 'Esqueceu de subtrair a interseção para encontrar "apenas A".' },
-          { texto: `${nB - inter} concluíram ambos e ${soA} apenas Tiro Tático`, just: 'Confundiu "apenas B" com a interseção.' },
+          { texto: `Ambos os módulos: ${inter + nenhum}. Apenas Tiro Tático: ${nA - inter - nenhum > 0 ? nA - inter - nenhum : soA}.`, just: 'Não descontou do total os policiais que não fizeram nenhum módulo.' },
+          { texto: `Ambos os módulos: ${inter}. Apenas Tiro Tático: ${nA}.`, just: 'Esqueceu de subtrair a interseção para encontrar "apenas A".' },
+          nB - inter === inter
+            ? { texto: `Ambos os módulos: ${nB}. Apenas Tiro Tático: ${soA}.`, just: 'Tomou todos os que fizeram Direção Defensiva como se tivessem feito os dois módulos.' }
+            : { texto: `Ambos os módulos: ${nB - inter}. Apenas Tiro Tático: ${soA}.`, just: 'Tomou quem fez apenas Direção Defensiva como se tivesse feito os dois módulos.' },
         ],
         explicacao: `n(A∪B) = ${totalEntrev} - ${nenhum} = ${totalEntrev - nenhum}. Logo n(A∩B) = ${nA} + ${nB} - ${totalEntrev - nenhum} = ${inter}, e apenas A = ${nA} - ${inter} = ${soA}.`,
         conceitoChave: 'n(A∪B) = n(A) + n(B) - n(A∩B); Apenas A = n(A) - n(A∩B).',
@@ -734,9 +739,9 @@ export function gerarQuestoesExatasTiContabMassivo(): Questao[] {
           { texto: `${distratorPrincipal} maneiras`, just: ehComb ? 'Usou Arranjo em vez de Combinação (esqueceu de dividir por p!).' : 'Usou Combinação em vez de Arranjo (ignorou que os cargos são distintos).' },
           {
             texto: `${d2Val} maneiras`,
-            just: 'Apenas multiplicou os parâmetros sem aplicar a fórmula combinatória correta.',
+            just: 'Multiplicou números do enunciado sem aplicar a fórmula de contagem.',
           },
-          { texto: `${d3Val} maneiras`, just: 'Erro de simplificação fatorial.' },
+          { texto: `${d3Val} maneiras`, just: 'Somou o número de agentes ao resultado correto.' },
         ],
         explicacao: ehComb
           ? `A ordem de escolha não altera a equipe (comissão indistinta), aplicando-se Combinação Simples: C(${nCand},${pEscolhidos}) = ${nCand}! / (${pEscolhidos}!·${nCand - pEscolhidos}!) = ${resComb} maneiras.`

@@ -1,3 +1,5 @@
+import type { Questao } from '../types';
+
 export function hashStr(s: string): number {
   let h = 2166136261;
   for (let i = 0; i < s.length; i++) {
@@ -58,4 +60,36 @@ export function distribuirExercicio<T extends { pergunta: string; opcoes: string
     ex.pergunta
   );
   return { ...ex, opcoes: itens.map((it) => it.texto), corretaIndex: itens.findIndex((it) => it.certa) };
+}
+
+/** Cadernos antigos escritos com a certa quase sempre na mesma letra. */
+const LETRA_CONCENTRADA = /^(cebraspe|fsadu|fgv|inedita|sutran|enf|nac|pfprf)-/;
+const CITACAO_DE_LETRA =
+  /((?:[Ll]etras?|[Aa]lternativas?|[Oo]p[çc](?:[ãa]o|[õo]es)|Gabarito:) )([A-E](?:(?:, | e | ou )[A-E])*)(?![\wÀ-ú(])/g;
+
+/** Redistribui as alternativas e troca junto as letras citadas nos comentários. */
+export function distribuirQuestao(q: Questao): Questao {
+  const antigas = q.alternativas ?? [];
+  if (!LETRA_CONCENTRADA.test(q.id) || antigas.length < 3 || emOrdemNumerica(antigas.map((a) => a.texto))) return q;
+  const itens = embaralharEstavel(antigas, q.id);
+  const nova = Object.fromEntries(itens.map((a, i) => [a.letra, LETRAS[i]]));
+  const trocar = (texto: string) =>
+    texto.replace(CITACAO_DE_LETRA, (_, antes: string, letras: string) => antes + letras.replace(/[A-E]/g, (l) => nova[l] ?? l));
+  const saida = { ...q } as unknown as Record<string, unknown>;
+  for (const [campo, v] of Object.entries(q)) {
+    if (typeof v === 'string' && campo !== 'id' && campo !== 'enunciado') saida[campo] = trocar(v);
+  }
+  return {
+    ...(saida as unknown as Questao),
+    alternativas: itens.map((a, i) => ({ ...a, letra: LETRAS[i] })),
+    gabaritoOficial: nova[q.gabaritoOficial],
+    justificativaAlternativas:
+      q.justificativaAlternativas &&
+      Object.fromEntries(
+        itens.flatMap((a, i) => {
+          const j = q.justificativaAlternativas![a.letra];
+          return j ? [[LETRAS[i], trocar(j)]] : [];
+        })
+      ),
+  };
 }

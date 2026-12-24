@@ -131,7 +131,7 @@ export const TEORIA_EXPANSAO_PROFUNDA_2: Record<string, TopicoTeoriaItem[]> = {
       subtitulo: 'Regras de Preferência em Cruzamentos/Rotatórias, Ultrapassagem, Conversões, Luzes e Velocidades (Art. 61)',
       artigosOuFundamentos: [
         'Art. 29, III (Preferência em cruzamento NÃO sinalizado): 1º quem circula por RODOVIA; 2º quem circula por ROTATÓRIA; 3º nos demais casos, quem vier pela DIREITA do condutor',
-        'Art. 29, VII (Veículos de Emergência — Polícia, Bombeiros, Ambulância): Prioridade de trânsito e livre circulação/estacionamento/parada quando em serviço de urgência com dispositivo sonoro + iluminação intermitente acionados (devem reduzir velocidade ao cruzar sinal vermelho!)',
+        'Art. 29, VII (Veículos de Emergência — Polícia, Bombeiros, Ambulância): Prioridade de trânsito e livre circulação/estacionamento/parada quando em serviço de urgência, de policiamento ostensivo ou de preservação da ordem pública, com dispositivo sonoro + iluminação intermitente acionados (para estacionar, basta a luz). A preferência no cruzamento exige velocidade reduzida e os devidos cuidados',
         'Art. 40 (Farol baixo durante o dia — Lei 14.071/20): Obrigatório em rodovias de PISTA SIMPLES fora de perímetro urbano para veículos sem DRL (Luz de Rodagem Diurna), em túneis e sob chuva/neblina/cerração',
         'Art. 61 (Velocidades máximas sem sinalização): Urbanas = Trânsito Rápido 80, Arterial 60, Coletora 40, Local 30 km/h | Rurais = Pista Dupla (110 leves / 90 demais), Pista Simples (100 leves / 90 demais), Estrada não pavimentada (60 km/h todos)',
       ],

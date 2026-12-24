@@ -68,7 +68,7 @@ export const QUESTOES_MILITARES: Questao[] = [
       { texto: '600 atm', just: 'Multiplicou por 3 em vez de dobrar (600 K / 300 K = 2).' },
     ],
     explicacao:
-      'Na Lei dos Gases Ideais (PV = nRT), com volume constante (isocórica/isovolumétrica), P/T = constante. A temperatura DEVE estar em Kelvin (K = °C + 273). Assim: T₁ = 300 K e T₂ = 600 K (dobrou). Portanto, a pressão também dobra: de 200 atm para 400 atm — o que explica o risco de ruptura explosiva (BLEVE) de cilindros sob calor intenso.',
+      'Na Lei dos Gases Ideais (PV = nRT), com volume constante (isocórica/isovolumétrica), P/T = constante. A temperatura DEVE estar em Kelvin (K = °C + 273). Assim: T₁ = 300 K e T₂ = 600 K (dobrou). Portanto, a pressão também dobra: de 200 atm para 400 atm — o que explica o risco de ruptura explosiva de cilindros sob calor intenso.',
     conceitoChave: 'Transformação isocórica (P₁/T₁ = P₂/T₂) com conversão obrigatória para Kelvin.',
     armadilha: 'Fazer a razão 327/27 usando graus Celsius em vez de Kelvin.',
     estrategia: 'Sempre some 273 a toda temperatura em °C antes de substituir em qualquer equação de gases.',
@@ -538,15 +538,15 @@ export const QUESTOES_MILITARES: Questao[] = [
     corretaTexto: '62.800 litros',
     corretaJust: 'V = π·r²·h = 3,14 × 4 × 5 = 62,8 m³. Como 1 m³ = 1.000 litros, V = 62.800 litros.',
     distratores: [
-      { texto: '31.400 litros', just: 'Calculou 2·π·r·h (área lateral) ou esqueceu de elevar o raio ao quadrado.' },
+      { texto: '31.400 litros', just: 'Esqueceu de elevar o raio ao quadrado: 3,14 × 2 × 5 = 31,4 m³.' },
       { texto: '6.280 litros', just: 'Multiplicou por 100 em vez de 1.000 na conversão de m³ para litros.' },
       { texto: '62,8 litros', just: 'Esqueceu de converter metros cúbicos para litros.' },
-      { texto: '125.600 litros', just: 'Elevou o diâmetro (4) ao quadrado em vez do raio (2).' },
+      { texto: '251.200 litros', just: 'Elevou o diâmetro (4) ao quadrado em vez do raio (2): 3,14 × 16 × 5.' },
     ],
     explicacao:
       'Volume do cilindro: V = π · r² · h = 3,14 · 2² · 5 = 3,14 · 20 = 62,8 m³. Conversão fundamental em provas militares: 1 m³ = 1.000 L. Portanto: 62,8 × 1.000 = 62.800 litros.',
     conceitoChave: 'Volume do cilindro (πr²h) e conversão 1 m³ = 1.000 L.',
-    armadilha: 'Confundir área lateral (2πrh) com volume ou errar a potência de 10 ao converter para litros.',
+    armadilha: 'Esquecer de elevar o raio ao quadrado ou errar a potência de 10 ao converter para litros.',
     estrategia: 'Ache primeiro o volume em m³ e depois acrescente três casas (×1.000) para obter litros.',
     dificuldade: 'Fácil',
     fonteUrl: 'https://www.idecan.org.br/',

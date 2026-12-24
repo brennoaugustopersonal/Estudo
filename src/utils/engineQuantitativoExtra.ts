@@ -31,6 +31,8 @@ export function gerarQuestoesQuantitativoExtra(): Questao[] {
       montar: (p: string, q: string) => `"${p} E ${q}"`,
       avaliar: (vp: boolean, vq: boolean) => vp && vq,
       regra: 'a conjunção (P ∧ Q) só é verdadeira quando ambas as proposições componentes são verdadeiras',
+      armadilha: 'Dar a conjunção como verdadeira porque uma das partes é verdadeira: uma única parte falsa já derruba o “E”.',
+      estrategia: 'No “E”, procure uma parte falsa. Achou, a frase inteira é falsa.',
     },
     {
       chave: 'disj',
@@ -38,6 +40,8 @@ export function gerarQuestoesQuantitativoExtra(): Questao[] {
       montar: (p: string, q: string) => `"${p} OU ${q}"`,
       avaliar: (vp: boolean, vq: boolean) => vp || vq,
       regra: 'a disjunção inclusiva (P ∨ Q) só é falsa quando ambas as proposições componentes são falsas',
+      armadilha: 'Tratar o “OU” simples como exclusivo: com as duas partes verdadeiras, ele continua verdadeiro.',
+      estrategia: 'No “OU”, procure uma parte verdadeira. Achou, a frase inteira é verdadeira.',
     },
     {
       chave: 'cond',
@@ -45,6 +49,8 @@ export function gerarQuestoesQuantitativoExtra(): Questao[] {
       montar: (p: string, q: string) => `"Se ${p}, então ${q}"`,
       avaliar: (vp: boolean, vq: boolean) => !vp || vq,
       regra: 'a condicional (P → Q) só é falsa quando o antecedente P é verdadeiro e o consequente Q é falso (V → F)',
+      armadilha: 'Achar que a condicional com antecedente falso é falsa: F → V e F → F são verdadeiras.',
+      estrategia: 'No “Se… então”, procure só o caso V → F. Qualquer outra combinação é verdadeira.',
     },
     {
       chave: 'bicond',
@@ -52,6 +58,8 @@ export function gerarQuestoesQuantitativoExtra(): Questao[] {
       montar: (p: string, q: string) => `"${p} SE E SOMENTE SE ${q}"`,
       avaliar: (vp: boolean, vq: boolean) => vp === vq,
       regra: 'a bicondicional (P ↔ Q) é verdadeira quando P e Q possuem o mesmo valor lógico (VV ou FF)',
+      armadilha: 'Esquecer que duas proposições falsas também tornam a bicondicional verdadeira.',
+      estrategia: 'No “se e somente se”, compare os dois valores: iguais, verdadeira; diferentes, falsa.',
     },
     {
       chave: 'disjex',
@@ -59,6 +67,8 @@ export function gerarQuestoesQuantitativoExtra(): Questao[] {
       montar: (p: string, q: string) => `"OU ${p}, OU ${q} (mas não ambos)"`,
       avaliar: (vp: boolean, vq: boolean) => vp !== vq,
       regra: 'a disjunção exclusiva (P ⊻ Q) é verdadeira apenas quando P e Q possuem valores lógicos distintos (VF ou FV)',
+      armadilha: 'Dar a disjunção exclusiva como verdadeira quando as duas partes são verdadeiras: “não ambos” proíbe isso.',
+      estrategia: 'No “ou… ou”, compare os dois valores: diferentes, verdadeira; iguais, falsa.',
     },
   ];
 
@@ -113,9 +123,9 @@ export function gerarQuestoesQuantitativoExtra(): Questao[] {
               },
             ],
             explicacao: `Aplicando a tabela-verdade da ${con.nome} para P = ${txtP} e Q = ${txtQ}, obtém-se valor lógico ${resTxt}, uma vez que ${con.regra}.`,
-            conceitoChave: `Tabela-Verdade (${con.nome}): ${con.regra}.`,
-            armadilha: 'Confundir a condicional (só falsa em V→F) com a bicondicional ou disjunção exclusiva.',
-            estrategia: 'Substitua imediatamente P e Q por V ou F e aplique o caso crítico do conectivo.',
+            conceitoChave: `${con.regra.charAt(0).toUpperCase()}${con.regra.slice(1)}.`,
+            armadilha: con.armadilha,
+            estrategia: con.estrategia,
             dificuldade: 'Fácil',
             fonteUrl: 'https://www.cebraspe.org.br/concursos/',
             fonteNome: 'Treino Estruturado de Lógica Proposicional',
@@ -140,9 +150,9 @@ export function gerarQuestoesQuantitativoExtra(): Questao[] {
             explicacao: `Para P = ${txtP} e Q = ${txtQ}, a ${con.nome} resulta em ${resTxt} (${con.regra}). Logo, o item está ${gabCE === 'C' ? 'CORRETO' : 'ERRADO'}.`,
             justC: gabCE === 'C' ? `CERTO. O resultado exato da ${con.nome} é ${resTxt}.` : `ERRADO. O resultado exato é ${resTxt}, contradizendo a assertiva.`,
             justE: gabCE === 'E' ? `ERRADO (Gabarito). A tabela-verdade resulta em ${resTxt}.` : 'INCORRETO marcar Errado; a valoração apresentada é exata.',
-            conceitoChave: `Valoração exata da ${con.nome}.`,
-            armadilha: 'Falso antecedente na condicional (F → V ou F → F) sempre torna a implicação VERDADEIRA.',
-            estrategia: 'Anote o par (P, Q) ao lado da frase e verifique o único caso de exceção do conectivo.',
+            conceitoChave: `${con.regra.charAt(0).toUpperCase()}${con.regra.slice(1)}.`,
+            armadilha: con.armadilha,
+            estrategia: con.estrategia,
             dificuldade: 'Fácil',
             fonteUrl: 'https://www.cebraspe.org.br/concursos/',
             fonteNome: 'Treino Estruturado CEBRASPE — Lógica',
@@ -205,7 +215,7 @@ export function gerarQuestoesQuantitativoExtra(): Questao[] {
           );
         } else {
           const erroSemDiv2 = (a1 + an) * n;
-          const erroComN = ((a1 + (a1 + n * r)) * n) / 2;
+          const erroComN = a1 * n + (r * n * (n + 1)) / 2;
           const erroMedia = Math.round((a1 + an) / 2) * (n - 1);
           qs.push(
             criarMC({
@@ -224,7 +234,7 @@ export function gerarQuestoesQuantitativoExtra(): Questao[] {
               corretaJust: `a_${n} = ${a1} + ${n - 1}·${r} = ${an}; logo S_${n} = (${a1} + ${an})·${n} / 2 = ${sn}.`,
               distratores: [
                 { texto: `${erroSemDiv2} questões`, just: 'Esqueceu de dividir o produto (a_1 + a_n)·n por 2.' },
-                { texto: `${erroComN} questões`, just: 'Calculou o último termo com n·r em vez de (n - 1)·r antes de somar.' },
+                { texto: `${erroComN} questões`, just: 'Somou n aumentos completos, como se o 1º dia já tivesse o acréscimo da razão.' },
                 { texto: `${erroMedia} questões`, just: 'Multiplicou a média dos extremos por (n - 1) em vez de n.' },
               ],
               explicacao: `Primeiro calcula-se o último dia: a_${n} = ${a1} + ${n - 1}·${r} = ${an}. Depois aplica-se S_${n} = (${a1} + ${an})·${n}/2 = ${sn} questões.`,
@@ -399,7 +409,7 @@ export function gerarQuestoesQuantitativoExtra(): Questao[] {
                 {
                   texto: `${formatarNum(pMaisErr, 2)} (ou ${Math.round(pMaisErr * 100)}%)`,
                   just: pMaisErrRaw === pSomaErr || pMaisErrRaw === pUniao
-                    ? 'Subtraíu a interseção duas vezes em vez de apenas uma.'
+                    ? 'Subtraiu a interseção duas vezes em vez de apenas uma.'
                     : 'Somou a interseção em vez de subtraí-la.',
                 },
                 {
@@ -582,6 +592,19 @@ export function gerarQuestoesQuantitativoExtra(): Questao[] {
   for (let i = 0; i < 60; i++) {
     const dec = 26 + i * 3; // 26 até 203
     const hex = dec.toString(16).toUpperCase().padStart(2, '0');
+    const alto = Math.floor(dec / 16);
+    const baixo = dec % 16;
+    const vistos = new Set([dec]);
+    const distratores = [
+      { valor: alto * 10 + baixo, just: 'Multiplicou o dígito da esquerda por 10, como na base decimal, em vez de 16.' },
+      { valor: alto + baixo, just: 'Somou os dois dígitos sem aplicar o peso 16 ao da esquerda.' },
+      { valor: baixo * 16 + alto, just: 'Inverteu os dígitos: aplicou o peso 16 ao da direita.' },
+      { valor: dec + 16, just: 'Contou uma unidade a mais no dígito da esquerda, que vale 16.' },
+      { valor: dec - 16, just: 'Contou uma unidade a menos no dígito da esquerda, que vale 16.' },
+    ]
+      .filter((d) => !vistos.has(d.valor) && vistos.add(d.valor))
+      .slice(0, 3)
+      .map((d) => ({ texto: `${d.valor}`, just: d.just }));
     const banca = BANCAS_PADRAO[(i + 2) % BANCAS_PADRAO.length];
 
     qs.push(
@@ -599,11 +622,7 @@ export function gerarQuestoesQuantitativoExtra(): Questao[] {
         enunciado: `Durante uma perícia digital em cabeçalho de pacote de rede, o perito encontrou o byte hexadecimal 0x${hex}. Qual é o valor equivalente desse byte na base decimal?`,
         corretaTexto: `${dec}`,
         corretaJust: `Na base 16, 0x${hex} = ${Math.floor(dec / 16)} × 16 + ${dec % 16} = ${dec}.`,
-        distratores: [
-          { texto: `${dec + 16}`, just: 'Somou 1 unidade extra ao dígito mais significativo (peso 16).' },
-          { texto: `${dec - 10}`, just: 'Confundiu a base hexadecimal (16) com a base decimal (10).' },
-          { texto: `${dec + 6}`, just: 'Erro na conversão dos dígitos alfabéticos A=10..F=15.' },
-        ],
+        distratores,
         explicacao: `Em hexadecimal (base 16), A=10, B=11, C=12, D=13, E=14 e F=15. Assim, 0x${hex} = (${Math.floor(dec / 16)} × 16) + ${dec % 16} = ${dec}.`,
         conceitoChave: 'Byte Hex XY = X·16 + Y (com A=10, B=11, C=12, D=13, E=14, F=15).',
         armadilha: 'Multiplicar o primeiro dígito por 10 em vez de 16.',
@@ -669,7 +688,7 @@ export function gerarQuestoesQuantitativoExtra(): Questao[] {
       const fmtArq = (v: number) => (v === 1 ? '1 arquivo' : `${v} arquivos`);
       const dDec = Math.floor((gb * 1000) / arq);
       const dMetadeRaw = Math.max(1, qtdArq / 2);
-      const dMetade = dMetadeRaw === dDec || dMetadeRaw === qtdArq ? qtdArq + 1 : dMetadeRaw;
+      const dMetade = dMetadeRaw === dDec || dMetadeRaw === qtdArq || !Number.isInteger(dMetadeRaw) ? qtdArq + 1 : dMetadeRaw;
       qs.push(
         criarMC({
           id: `gen-inf-mem-${memIdx}`,
@@ -687,12 +706,12 @@ export function gerarQuestoesQuantitativoExtra(): Questao[] {
           corretaJust: `${gb} GiB = ${gb} × 1.024 = ${totalMB} MiB. Dividindo por ${arq} MiB, obtém-se ${fmtArq(qtdArq)}.`,
           distratores: [
             { texto: fmtArq(dDec), just: 'Usou fator decimal 1.000 em vez do fator binário 1.024 especificado no enunciado.' },
-            { texto: fmtArq(qtdArq * 2), just: 'Dobrou indevidamente a capacidade útil da mídia.' },
+            { texto: fmtArq(qtdArq * 2), just: 'Dobrou o resultado, como se a mídia tivesse o dobro do espaço.' },
             {
               texto: fmtArq(dMetade),
               just: dMetade === qtdArq + 1
-                ? 'Arredondou para cima ultrapassando a capacidade total disponível em MiB.'
-                : 'Reduziu pela metade o quociente real.',
+                ? 'Contou um arquivo a mais, que já não cabe no espaço disponível.'
+                : 'Dividiu o resultado por dois sem motivo.',
             },
           ],
           explicacao: `No padrão binário (IEC / sistemas operacionais), 1 GiB = 1.024 MiB. Assim, (${gb} × 1.024) ÷ ${arq} = ${qtdArq} arquivos.`,

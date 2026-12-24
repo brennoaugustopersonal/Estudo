@@ -71,7 +71,7 @@ const SPECS_PCTO: ItemPctoSpec[] = [
     ],
     gabarito: 'A',
     explicacao:
-      'Em 1821, o ouvidor Joaquim Teotônio Segurado liderou a instalação de um governo provisório autônomo na Comarca de São João das Duas Barras (com sede inicial em São João da Palma e posteriormente em Cavalcante e Natividade), protestando contra o abandono econômico e tributário do Norte Goiano em relação a Vila Boa de Goiás. Embora derrotado em 1824, o episódio é o marco inaugural da luta separatista tocantinense.',
+      'Em 1821, o ouvidor Joaquim Teotônio Segurado liderou a instalação de um governo provisório autônomo na Comarca de São João das Duas Barras (proclamado em Cavalcante e depois transferido para Arraias e Natividade), protestando contra o abandono econômico e tributário do Norte Goiano em relação a Vila Boa de Goiás. Embora derrotado em 1824, o episódio é o marco inaugural da luta separatista tocantinense.',
     conceitoChave: 'Comarca de São João das Duas Barras (1809) e movimento separatista de Teotônio Segurado (1821–1824).',
     armadilha: 'Confundir Joaquim Teotônio Segurado (século XIX) com Siqueira Campos (criação constitucional em 1988).',
     estrategia: 'Associe "Palma / Teotônio Segurado" ao ciclo separatista de 1821–1824 e "Siqueira Campos / ADCT Art. 13" a 1988.',
@@ -140,7 +140,7 @@ const SPECS_PCTO: ItemPctoSpec[] = [
     ],
     gabarito: 'A',
     explicacao:
-      'O Estado do Tocantins possui exatamente 139 municípios (sendo Palmas o mais populoso, seguido por Araguaína e Gurupi) e faz divisa com seis estados brasileiros: Pará (N), Maranhão (NE), Piauí (E), Bahia (SE), Goiás (S) e Mato Grosso (O). Atenção: 217 é o número de municípios do Maranhão — não confunda!',
+      'O Estado do Tocantins possui exatamente 139 municípios (sendo Palmas o mais populoso, seguido por Araguaína e Gurupi) e faz divisa com seis estados brasileiros: Pará (noroeste), Maranhão (nordeste), Piauí (leste), Bahia (sudeste), Goiás (sul) e Mato Grosso (oeste). Atenção: 217 é o número de municípios do Maranhão — não confunda!',
     conceitoChave: 'Tocantins = 139 municípios e 6 estados vizinhos (PA, MA, PI, BA, GO, MT).',
     armadilha: 'Trocar os 139 municípios do TO pelos 217 do MA ou incluir o Distrito Federal como divisa direta.',
     estrategia: 'Desenhe mentalmente o mapa em sentido horário a partir do Norte: PA, MA, PI, BA, GO, MT.',
@@ -953,7 +953,7 @@ const SPECS_PCTO: ItemPctoSpec[] = [
       'Modificativo diminutivo, reduzindo o PL em R$ 40.000,00.',
       'Modificativo aumentativo, elevando o lucro líquido em R$ 20.000,00.',
       'Misto diminutivo, com perda líquida imediata de estoque.',
-      'Estritamente extra-patrimonial, dispensando escrituração contábil.',
+      'Estritamente extrapatrimonial, dispensando escrituração contábil.',
     ],
     gabarito: 'A',
     explicacao:
@@ -1347,7 +1347,7 @@ const SPECS_PCTO: ItemPctoSpec[] = [
     ],
     gabarito: 'A',
     explicacao:
-      'Adjunto adverbial de longa extensão deslocado para o início da frase deve vir isolado por vírgula. Nas demais alternativas, a vírgula separa erroneamente sujeito de verbo (B e D), verbo de complemento (C) ou verbo de ligação de predicativo (E).',
+      'Adjunto adverbial de longa extensão deslocado para o início da frase deve vir isolado por vírgula. Nas demais alternativas, a vírgula separa erroneamente o sujeito do verbo ("investigadores, apreenderam"; "vestígios, foram"), o verbo do complemento ("comunicou, ao juiz") ou o verbo de ligação do predicativo ("ficou, pronto").',
     conceitoChave: 'Nunca separe Sujeito–Verbo–Complemento por vírgula simples; adjunto adverbial longo deslocado pede vírgula.',
     armadilha: 'Colocar vírgula por pausa respiratória entre sujeito longo e verbo.',
     estrategia: 'Sublinhe o verbo e pergunte "quem?". Não ponha vírgula entre resposta e verbo!',
@@ -1539,7 +1539,7 @@ const SPECS_PCTO: ItemPctoSpec[] = [
     ],
     gabarito: 'A',
     explicacao:
-      'A Lei nº 14.994/2024 transformou o feminicídio em tipo penal autônomo (Art. 121-A do CP), com pena de reclusão de 20 a 40 anos (a mais alta do Código Penal brasileiro), com aumento de 1/3 até metade em situações como gestação, 3 meses pós-parto, presença física ou virtual de descendente/ascendente ou descumprimento de medida protetiva.',
+      'A Lei nº 14.994/2024 transformou o feminicídio em tipo penal autônomo (Art. 121-A do CP), com pena de reclusão de 20 a 40 anos, com aumento de 1/3 até metade em situações como gestação, 3 meses pós-parto, presença física ou virtual de descendente/ascendente ou descumprimento de medida protetiva.',
     conceitoChave: 'Art. 121-A CP (Lei 14.994/24) = Feminicídio autônomo, 20–40 anos.',
     armadilha: 'Marcar a pena revogada de 12 a 30 anos.',
     estrategia: 'Pacote Antifeminicídio 2024: dobrou quase o piso → 20 a 40 anos!',
