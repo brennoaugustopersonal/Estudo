@@ -190,7 +190,7 @@ export const DIPLOMAS_LEI_SECA_MILITARES: DiplomaLegal[] = [
       },
       {
         id: 'ce-13407-cdm-pmce',
-        numero: '[CE] Leis nº 13.729/2006 e 13.407/2003 (CDM-CE)',
+        numero: '[CE] Arts. 13, 54 e 74 (Lei CE nº 13.407/2003 – CDM-CE)',
         epigrafe: 'Estatuto dos Militares e Código Disciplinar do Ceará (Exclusivo CE)',
         texto:
           'No Estado do Ceará, a Lei nº 13.729/2006 dispõe sobre o Estatuto dos Militares Estaduais (PMCE e CBMCE) e a Lei nº 13.407/2003 institui o Código Disciplinar da Polícia Militar e do Corpo de Bombeiros Militar do Ceará. O Código Disciplinar classifica as transgressões disciplinares em leves, médias e graves, prevê os comportamentos disciplinares das praças (excelente, ótimo, bom, regular e mau), prevê recursos e diferencia os prazos prescricionais conforme a sanção e a natureza do fato. Na ADI 6.595, o STF declarou a Lei nº 13.967/2019 inconstitucional por vícios formais e materiais.',

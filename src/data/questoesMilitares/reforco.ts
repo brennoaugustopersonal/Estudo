@@ -125,7 +125,7 @@ export const BATERIAS_REFORCO: BateriaDeAula[] = [
   },
   {
     aula: 'codigo-disciplinar-ceara-13407', disciplina: 'direito-militar-estadual',
-    fonte: ['Lei estadual nº 13.407/2003 (Ceará)', 'https://belt.al.ce.gov.br/'],
+    fonte: ['Lei estadual nº 13.407/2003 (Ceará)', 'https://www2.al.ce.gov.br/legislativo/legislacao5/leis2003/13407.htm'],
     itens: [
       ['No Código Disciplinar do Ceará, a classificação do comportamento se aplica apenas às praças.', 'C', 'Vai de excelente a mau. O oficial não recebe essa classificação.'],
       ['Ao ingressar na corporação cearense, a praça é classificada no comportamento excelente.', 'E', 'A classificação inicial é bom. O excelente depende de anos sem punição.'],

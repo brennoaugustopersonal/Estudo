@@ -8,7 +8,7 @@ export const ACERVO = {
   questoesTreino: 8601,
   provasOficiais: 88,
   aulas: 680,
-  leisIntegrais: 138,
+  leisIntegrais: 139,
   discursivas: 119,
   flashcards: 4141,
   carreiras: 231,

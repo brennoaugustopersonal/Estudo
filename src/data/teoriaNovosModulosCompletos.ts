@@ -639,7 +639,7 @@ export const TEORIA_NOVOS_MODULOS_COMPLETOS: ModuloDisciplinaTeoria[] = [
         titulo: 'Lei nº 8.027/1990 & Integridade Pública no Serviço Policial Federal/PRF',
         subtitulo: 'Faltas Administrativas, Deveres de Sigilo, Conflito de Interesses (Lei 12.813/13) e LAI',
         artigosOuFundamentos: [
-          'Lei nº 8.027/90: faltas passíveis de advertência/suspensão (art. 4º) e faltas passíveis de demissão (art. 5º)',
+          'Lei nº 8.027/90: faltas puníveis com advertência (art. 3º), suspensão de até 90 dias (art. 4º) e demissão (art. 5º)',
           'Lei nº 12.813/2013: conflito de interesses (inclusive quarentena de 6 meses para altos cargos)',
           'Lei nº 12.527/2011 (LAI): publicidade como regra, sigilo como exceção (ultrassecreta 25a, secreta 15a, reservada 5a)',
           'Código de Conduta dos Funcionários Responsáveis pela Aplicação da Lei (ONU, 1979)',
@@ -650,10 +650,10 @@ export const TEORIA_NOVOS_MODULOS_COMPLETOS: ModuloDisciplinaTeoria[] = [
           {
             titulo: '1. Lei nº 8.027/1990 — Condutas Puníveis e Dever de Urbanidade',
             conteudo:
-              'A Lei nº 8.027/1990 enumera deveres e faltas administrativas dos servidores civis da União. Constituem faltas passíveis de advertência ou suspensão (art. 4º): ausentar-se do serviço sem prévia autorização; recusar fé a documentos públicos; opor resistência injustificada ao andamento de documentos; cometer atribuição estranha ao cargo; e proceder de forma desidiosa. Já o art. 5º lista faltas gravíssimas puníveis com DEMISSÃO, como: valer-se do cargo para lograr proveito pessoal em detrimento da dignidade da função; revelar segredo apropriado em razão do cargo; e receber propina, comissão, presente ou vantagem de qualquer espécie em razão das atribuições.',
+              'A Lei nº 8.027/1990 enumera deveres e faltas administrativas dos servidores civis da União. Advertência por escrito (art. 3º): ausentar-se do serviço sem autorização, recusar fé a documentos públicos e delegar atribuição sua a pessoa estranha à repartição. Suspensão de até 90 dias (art. 4º): retirar documento ou objeto sem autorização, opor resistência ao andamento de documento ou processo, atuar como procurador junto a repartições, atribuir a outro servidor funções estranhas ao cargo e manter cônjuge ou parente até o segundo grau sob a sua chefia imediata. Demissão (art. 5º): valer-se do cargo para obter proveito pessoal, participar da gerência de empresa, usar pessoal ou recursos da repartição em serviço particular, abandono do cargo por mais de 30 dias, inassiduidade habitual e aceitar propina ou presente. O parágrafo único inclui improbidade, insubordinação grave, ofensa física em serviço, conduta desidiosa e revelação de segredo.',
             pontosChave: [
-              'Na Lei 8.027/90, "solicitar ou receber propina" gera DEMISSÃO (e crime de corrupção passiva no CP).',
-              'Presentes de valor meramente simbólico/institucional sem caráter de vantagem seguem regras específicas da Comissão de Ética Pública (limite histórico de R$ 100 em brindes sem valor comercial).',
+              'Desídia não é caso de advertência: o art. 5º, parágrafo único, a pune com demissão.',
+              'Aceitar propina ou presente, “de qualquer tipo ou valor”, leva à demissão. A propina também pode ser crime de corrupção passiva.',
             ],
           },
           {
@@ -751,7 +751,7 @@ export const TEORIA_NOVOS_MODULOS_COMPLETOS: ModuloDisciplinaTeoria[] = [
         subtitulo: 'Faixa de Fronteira (150 km), Arco Norte/Sul, Corredores Bioceânicos e Segurança Integrada',
         artigosOuFundamentos: [
           'Art. 20, §2º CF/88: Faixa de Fronteira de até 150 km de largura ao longo das fronteiras terrestres (16.886 km)',
-          'Brasil faz fronteira com 10 países sul-americanos (NÃO faz fronteira com Chile e Equador)',
+          'O Brasil tem 10 vizinhos: nove países sul-americanos e a Guiana Francesa, que é território da França (não faz fronteira com Chile e Equador)',
           'Matriz energética brasileira: alta participação de renováveis (~48–50%), sobretudo hidrelétrica, eólica, solar e biomassa',
           'Mercosul, Integração de Infraestrutura (IIRSA / Rotas de Integração) e Arco de Segurança de Fronteiras',
         ],
@@ -998,7 +998,7 @@ export const TEORIA_NOVOS_MODULOS_COMPLETOS: ModuloDisciplinaTeoria[] = [
               'Memorize os principais heterossemânticos: OFICINA = escritório (oficina mecânica é taller); LARGO = comprido (largo é ancho); EXQUISITO = refinado/delicioso; EMBARAZADA = grávida; BORRAR = apagar/deletar; ESCUCHAR = ouvir com atenção; RATO = momento/instante (rato roedor é ratón); TAZA = xícara (taça é copa); SALSA = molho (dança também); CUBIERTOS = talheres; CUELLO = pescoço; ESPALDA = costas; APELLIDO = sobrenome; FECHA = data; PRESUNTO = suposto/alegado (presunto alimentício é jamón); POLVO = poeira (molusco é pulpo); SÓTANO = porão; TALLER = oficina.',
             pontosChave: [
               'Na área policial: "presunto autor" = suposto autor! "Fecha" = data!',
-              '"Apeo/apego" vs. "apellido" = sobrenome.',
+              '"Apellido" = sobrenome; "apodo" = apelido.',
             ],
           },
           {
@@ -1021,7 +1021,7 @@ export const TEORIA_NOVOS_MODULOS_COMPLETOS: ModuloDisciplinaTeoria[] = [
           {
             titulo: '4. Interpretação Integrada de Textos Latino-Americanos',
             conteudo:
-              'A PRF cobra frequentemente textos sobre segurança viária da OPS/OMS, integração do Mercosul, migração e cooperação fronteiriça. Combine leitura global do título e dos conectivos com checagem rigorosa de pronomes ("cuyo", "su", "les") e falsos cognatos para evitar inversões de sentido.',
+              'Segurança viária, integração do Mercosul, migração e cooperação nas fronteiras são temas próximos do cargo e bons para treinar leitura. Combine leitura global do título e dos conectivos com checagem rigorosa de pronomes ("cuyo", "su", "les") e falsos cognatos para evitar inversões de sentido.',
             pontosChave: [
               '"Desempeño" = desempenho | "Carretera" = rodovia | "Peaje" = pedágio | "Cinturón de seguridad" = cinto.',
             ],
@@ -1547,7 +1547,7 @@ export const TEORIA_NOVOS_MODULOS_COMPLETOS: ModuloDisciplinaTeoria[] = [
             pegadinha: 'Qualquer erro policial culposo ou divergência de interpretação jurídica configura crime de abuso de autoridade.',
           },
           {
-            certo: 'A exposição indevida da imagem do preso e a ausência de justificativa escrita para algemas violam a SV 11 STF.',
+            certo: 'A falta de justificativa escrita para o uso de algemas viola a SV 11. Já a exposição indevida da imagem do preso é tratada na Lei 13.869/2019 (arts. 13 e 28).',
             pegadinha: 'A Súmula Vinculante 11 autoriza o uso obrigatório de algemas em toda audiência criminal como medida padrão.',
           },
         ],
@@ -1588,23 +1588,23 @@ export const TEORIA_NOVOS_MODULOS_COMPLETOS: ModuloDisciplinaTeoria[] = [
       {
         id: 'susp-lei-13675-2018',
         titulo: 'SUSP — Sistema Único de Segurança Pública (Lei nº 13.675/2018)',
-        subtitulo: 'Integrantes Operacionais vs. Estratégicos, Órgãos de Trânsito, Guardas Municipais e PNSP',
+        subtitulo: 'Integrantes Operacionais e Estratégicos, Agentes de Trânsito, Guardas Municipais e Plano Nacional',
         artigosOuFundamentos: [
           'Art. 9º: cria o SUSP, coordenado pelo Ministério da Justiça e Segurança Pública (MJSP)',
           'Integrantes OPERACIONAIS (§2º): PF, PRF, PC, PM, CBM, guardas municipais, órgãos do sistema penitenciário, institutos oficiais de perícia, Senasp, secretarias estaduais de segurança, defesa civil, agentes de trânsito, guarda portuária e polícia legislativa',
           'Integrantes ESTRATÉGICOS (§1º): União, Estados, DF e Municípios (por meio de seus órgãos de segurança) + Conselhos de Segurança Pública',
-          'Política Nacional de Segurança Pública e Defesa Social (PNSPDS) — duração do plano: 10 anos (art. 22)',
+          'Plano Nacional de Segurança Pública e Defesa Social: duração de 10 anos (art. 22, § 2º)',
         ],
         resumoDoutrinario:
-          'A Lei nº 13.675/2018 é cada vez mais cobrada em Guardas Municipais, Polícias Penais, PM, PC e PRF porque consagrou a integração operacional de TODO o sistema — incluindo expressamente Guardas Municipais e Órgãos Executivos de Trânsito como integrantes operacionais do SUSP!',
+          'A Lei nº 13.675/2018 é cada vez mais cobrada em Guardas Municipais, Polícias Penais, PM, PC e PRF porque consagrou a integração operacional de TODO o sistema — incluindo expressamente guardas municipais e agentes de trânsito como integrantes operacionais do SUSP!',
         secoesDoutrina: [
           {
             titulo: '1. Estrutura do SUSP: Estratégicos vs. Operacionais (Art. 9º)',
             conteudo:
-              'Inspirado no SUS (saúde), o SUSP busca integração, compartilhamento de dados (SINESP), inteligência policial e planejamento decenal. O art. 9º divide os integrantes em dois grupos: (a) ESTRATÉGICOS (§1º): a União, os Estados, o DF e os Municípios (por intermédio dos respectivos poderes executivos), bem como os Conselhos de Segurança Pública e Defesa Social; e (b) OPERACIONAIS (§2º): Polícia Federal, PRF, Polícias Civis, Polícias Militares, Corpos de Bombeiros Militares, Guardas Municipais, órgãos do sistema penitenciário (onde hoje estão as polícias penais), institutos oficiais de criminalística/medicina legal/identificação, Senasp, secretarias estaduais de segurança pública, Sedec, Senad, agentes de trânsito, guarda portuária e, desde 2023, a polícia legislativa. A Polícia Ferroviária Federal constava do inciso III do projeto, mas o inciso foi VETADO. A EC nº 142/2026 levou o SUSP para dentro da Constituição (art. 144-A), com diretrizes de força-tarefa, interoperabilidade e compartilhamento de informações. Atenção: a inclusão das Guardas Municipais e dos órgãos de trânsito no §2º é pegadinha clássica!',
+              'Inspirado no SUS (saúde), o SUSP busca integração, compartilhamento de dados (SINESP), inteligência policial e planejamento decenal. O art. 9º divide os integrantes em dois grupos: (a) ESTRATÉGICOS (§1º): a União, os Estados, o DF e os Municípios (por intermédio dos respectivos poderes executivos), bem como os Conselhos de Segurança Pública e Defesa Social; e (b) OPERACIONAIS (§2º): Polícia Federal, PRF, Polícias Civis, Polícias Militares, Corpos de Bombeiros Militares, Guardas Municipais, órgãos do sistema penitenciário (onde hoje estão as polícias penais), institutos oficiais de criminalística/medicina legal/identificação, Senasp, secretarias estaduais de segurança pública, Sedec, Senad, agentes de trânsito, guarda portuária e, desde 2023, a polícia legislativa. A Polícia Ferroviária Federal constava do inciso III do projeto, mas o inciso foi VETADO. A EC nº 142/2026 levou o SUSP para dentro da Constituição (art. 144-A), com diretrizes de força-tarefa, interoperabilidade e compartilhamento de informações. Atenção: o § 2º inclui as guardas municipais e os agentes de trânsito.',
             pontosChave: [
               'Forças Armadas NÃO são integrantes operacionais permanentes do SUSP (atuam apenas em hipóteses constitucionais excepcionais, como GLO).',
-              'Guardas Municipais e órgãos de trânsito SÃO integrantes operacionais do SUSP.',
+              'Guardas municipais e agentes de trânsito SÃO integrantes operacionais do SUSP.',
             ],
           },
           {
@@ -1638,7 +1638,7 @@ export const TEORIA_NOVOS_MODULOS_COMPLETOS: ModuloDisciplinaTeoria[] = [
           colunas: ['Categoria', 'Quem compõe', 'Atenção de Prova'],
           linhas: [
             ['Estratégicos (§1º)', 'União, Estados, DF, Municípios e Conselhos', 'Planejamento, diretrizes e controle social'],
-            ['Operacionais (§2º)', 'PF, PRF, PC, PM, CBM, GM, sistema penitenciário, perícia, agentes de trânsito, guarda portuária', 'Guarda Municipal e Órgãos de Trânsito INCLUÍDOS'],
+            ['Operacionais (§2º)', 'PF, PRF, PC, PM, CBM, GM, sistema penitenciário, perícia, agentes de trânsito, guarda portuária', 'Guarda municipal e agentes de trânsito INCLUÍDOS'],
             ['NÃO integram', 'Forças Armadas (Exército, Marinha, Aeronáutica)', 'Atuam apenas excepcionalmente (ex.: GLO)'],
           ],
         },
@@ -1659,7 +1659,7 @@ export const TEORIA_NOVOS_MODULOS_COMPLETOS: ModuloDisciplinaTeoria[] = [
         mnemonicos: [
           {
             sigla: 'GM + TRÂNSITO NO §2º',
-            significado: 'Guardas Municipais e órgãos de trânsito são integrantes OPERACIONAIS do SUSP',
+            significado: 'Guardas municipais e agentes de trânsito são integrantes OPERACIONAIS do SUSP',
             aplicacao: 'Neutraliza a pegadinha que exclui GMs ou agentes de trânsito da Lei 13.675/18.',
           },
         ],
@@ -1669,7 +1669,7 @@ export const TEORIA_NOVOS_MODULOS_COMPLETOS: ModuloDisciplinaTeoria[] = [
         ],
         pegadinhasComparadas: [
           {
-            certo: 'Guardas Municipais e agentes/órgãos de trânsito são integrantes operacionais do SUSP (art. 9º, §2º).',
+            certo: 'Guardas municipais e agentes de trânsito são integrantes operacionais do SUSP (art. 9º, § 2º).',
             pegadinha: 'Apenas as polícias listadas nos incisos do art. 144 integram operacionalmente o SUSP.',
           },
           {
@@ -1686,10 +1686,10 @@ export const TEORIA_NOVOS_MODULOS_COMPLETOS: ModuloDisciplinaTeoria[] = [
             pergunta: 'Qual é o prazo de vigência do Plano Nacional de Segurança Pública previsto na Lei nº 13.675/2018?',
             opcoes: ['4 anos', '5 anos', '10 anos', '20 anos'],
             corretaIndex: 2,
-            explicacao: 'A Política/Plano Nacional de Segurança Pública e Defesa Social tem vigência decenal (10 anos).',
+            explicacao: 'O Plano Nacional dura 10 anos, contados da publicação (art. 22, § 2º).',
           },
         ],
-        armadilhaBanca: 'Excluir Guardas Municipais/órgãos de trânsito do SUSP ou incluir as Forças Armadas como integrantes ordinários.',
+        armadilhaBanca: 'Excluir guardas municipais e agentes de trânsito do SUSP ou incluir as Forças Armadas como integrantes ordinários.',
         questoesRelacionadasIds: [],
         questoesDisciplinaId: 'estatuto-guardas-13022',
       },

@@ -177,7 +177,7 @@ export const TEORIA_MILITARES_CIENCIAS: ModuloDisciplinaTeoria[] = [
             conteudo:
               'O losango NFPA 704 apresenta 4 quadrantes coloridos numerados de 0 (risco mínimo) a 4 (risco extremo): Azul (esquerda — risco à saúde), Vermelho (superior — inflamabilidade), Amarelo (direita — instabilidade/reatividade) e Branco (inferior — avisos especiais como "W" cortado = NÃO USE ÁGUA, "OX" = oxidante, "COR" = corrosivo).',
             pontosChave: [
-              'W cortado (₩) no quadrante branco indica substância que reage violentamente com água (ex.: sódio metálico — Classe D!).',
+              'W cortado no quadrante branco indica substância que reage violentamente com água (ex.: sódio metálico — Classe D!).',
               'Nº 4 no vermelho indica gás/líquido extremamente inflamável (ponto de fulgor baixíssimo).',
             ],
           },
@@ -198,7 +198,7 @@ export const TEORIA_MILITARES_CIENCIAS: ModuloDisciplinaTeoria[] = [
             ['Esquerdo', 'Azul', 'Saúde / Toxicidade', 'Letal em exposição curta'],
             ['Superior', 'Vermelho', 'Inflamabilidade', 'Inflama-se rapidamente à temp. ambiente'],
             ['Direito', 'Amarelo', 'Reatividade / Instabilidade', 'Capaz de detonar com choque/calor'],
-            ['Inferior', 'Branco', 'Risco Específico', 'Símbolos: ₩ (sem água), OX (oxidante), COR'],
+            ['Inferior', 'Branco', 'Risco Específico', 'Símbolos: W cortado (sem água), OX (oxidante), COR'],
           ],
         },
         mnemonicos: [

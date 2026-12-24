@@ -138,34 +138,34 @@ export const TEORIA_MILITARES_DIREITO_OPER: ModuloDisciplinaTeoria[] = [
         artigosOuFundamentos: [
           'Lei Estadual CE nº 13.407/2003: Código Disciplinar dos Militares Estaduais do Ceará (PMCE e CBMCE)',
           'Art. 13: Transgressões disciplinares classificadas em Leves, Médias e Graves',
-          'Sanções disciplinares estaduais e efeitos da ADI 6.595',
+          'Art. 14: oito sanções, da advertência à proibição do uso do uniforme e do porte de arma',
           'Comportamento militar: Excelente, Ótimo, Bom, Regular e Mau (praças)',
         ],
         resumoDoutrinario:
-          'Campeã absoluta de questões na banca IDECAN para a PMCE! A Lei nº 13.407/2003 disciplina a deontologia policial militar, hierarquia, manifestação de respeito, classificação das transgressões (leve, média e grave), prazos prescricionais, recursos (reconsideração de ato, queixa e representação), e processos administrativos (Conselho de Justificação, Conselho de Disciplina e PAD militar).',
+          'Campeã absoluta de questões na banca IDECAN para a PMCE! A Lei nº 13.407/2003 disciplina a deontologia policial militar, hierarquia, manifestação de respeito, classificação das transgressões (leve, média e grave), prazos prescricionais, recursos (pedido de reconsideração de ato e recurso hierárquico) e processos regulares (Conselho de Justificação, Conselho de Disciplina e processo administrativo-disciplinar).',
         secoesDoutrina: [
           {
             titulo: '1. Valores, Deontologia e Transgressões Disciplinares',
             conteudo:
-              'A deontologia militar reúne deveres éticos e funcionais como o civismo, a probidade, a coragem, a lealdade e a preservação da vida e da dignidade humana. O art. 13 classifica as transgressões em leves, médias e graves. O art. 14 enumera as sanções.',
+              'A deontologia militar reúne deveres éticos e funcionais como o civismo, a probidade, a coragem, a lealdade e a preservação da vida e da dignidade humana. O art. 13 classifica as transgressões em leves, médias e graves. O art. 14 enumera as sanções: advertência, repreensão, permanência disciplinar, custódia disciplinar, reforma administrativa disciplinar, demissão, expulsão e proibição do uso do uniforme e do porte de arma.',
             pontosChave: [
               'Se a transgressão também constituir crime, confira o art. 74, § 1º, e, sobre o prazo prescricional.',
-              'Atentar às causas de justificação (força maior, legítima defesa, estrito cumprimento do dever) que isentam punição!',
+              'As causas de justificação do art. 34 afastam a sanção: força maior ou caso fortuito, preservação da ordem pública, legítima defesa, ordem superior não manifestamente ilegal e força para fazer o subordinado cumprir o dever em caso de perigo.',
             ],
           },
           {
             titulo: '2. Classificação de Comportamento e Recursos Disciplinares',
             conteudo:
-              'Apenas as PRAÇAS possuem classificação de comportamento militar (Excelente, Ótimo, Bom, Regular e Mau). Ao ingressar, a praça inicia no comportamento BOM. Contra punição aplicada, o militar pode interpor reconsideração de ato (dirigida à mesma autoridade que puniu, prazo de 5 dias úteis) ou recurso hierárquico superior conforme o CDM.',
+              'Apenas as PRAÇAS possuem classificação de comportamento militar (Excelente, Ótimo, Bom, Regular e Mau). Ao ingressar, a praça inicia no comportamento BOM. São dois os recursos (art. 56): o pedido de reconsideração de ato, dirigido à própria autoridade que puniu em até 5 dias da ciência, e depois o recurso hierárquico, dirigido à autoridade imediatamente superior, também em 5 dias. Os dois têm efeito suspensivo e só podem ser usados uma vez (arts. 57 e 58).',
             pontosChave: [
               'Oficiais NÃO têm comportamento classificado em Excelente/Ótimo/Bom/Regular/Mau.',
-              'A reconsideração de ato não pode agravar a punição do recorrente (vedação à reformatio in pejus).',
+              'A sanção não pode ser agravada por causa do recurso do militar (art. 65, parágrafo único).',
             ],
           },
           {
             titulo: '3. Competência para Aplicação das Sanções',
             conteudo:
-              'Na Lei nº 13.407/2003, têm competência disciplinar: Governador do Estado (todos os militares estaduais), Secretário da Segurança (SSPDS), Comandante-Geral, Controlador-Geral de Disciplina (CGD — órgão civil de controle externo no CE!), e oficiais em função de comando/direção/chefia em relação aos seus subordinados.',
+              'Na Lei nº 13.407/2003, têm competência disciplinar: Governador do Estado (todos os militares estaduais), Secretário da Segurança (SSPDS), Comandante-Geral, Controlador-Geral de Disciplina (CGD — órgão civil de controle externo no CE!), e os oficiais da ativa em relação aos militares sob seu comando (art. 31).',
             pontosChave: [
               'Demissão/expulsão exige processo regular com ampla defesa e contraditório (Súmula Vinculante 5 e CF art. 5º LV).',
             ],
@@ -181,13 +181,13 @@ export const TEORIA_MILITARES_DIREITO_OPER: ModuloDisciplinaTeoria[] = [
         ],
         tabelaComparativa: {
           titulo: 'Classificação do Comportamento da Praça (Lei CE nº 13.407/2003)',
-          colunas: ['Comportamento', 'Regra Geral'],
+          colunas: ['Comportamento', 'Quando se aplica (art. 54)'],
           linhas: [
-            ['Excelente', '9 anos de serviço sem qualquer punição disciplinar'],
-            ['Ótimo', '4 anos sem punição mais grave que repreensão / limite de pontos'],
-            ['Bom', 'Classificação inicial ao ingressar na corporação'],
-            ['Regular', 'Acumula transgressões médias/graves abaixo do nível Mau'],
-            ['Mau', 'Excede limite de punições graves no período de 2 anos'],
+            ['Excelente', '10 anos sem nenhuma sanção, mesmo por falta leve'],
+            ['Ótimo', '5 anos com até 2 repreensões'],
+            ['Bom', '2 anos com até 2 permanências disciplinares; é também a classificação de entrada (art. 55)'],
+            ['Regular', '1 ano com até 2 permanências ou 1 custódia disciplinar'],
+            ['Mau', '1 ano com mais de 2 permanências ou mais de 1 custódia disciplinar'],
           ],
         },
         mnemonicos: [
@@ -203,7 +203,7 @@ export const TEORIA_MILITARES_DIREITO_OPER: ModuloDisciplinaTeoria[] = [
             'Um Cabo da PMCE, recém-ingresso no comportamento Bom, sofre punição disciplinar injusta e interpõe reconsideração de ato. A autoridade decide puni-lo mais severamente apenas por ter recorrido.',
           analisePassoAPasso: [
             '1. O direito de petição e reconsideração de ato é garantia expressa do CDM-CE.',
-            '2. É vedado agravar a sanção no julgamento de recurso do próprio punido (proibição de reformatio in pejus).',
+            '2. O art. 65, parágrafo único, proíbe agravar a sanção por causa do recurso do próprio punido.',
             '3. A decisão agravada é nula, cabendo anulação pela autoridade superior ou pelo Judiciário.',
           ],
           conclusaoBanca: 'Questão recorrente na IDECAN unindo CDM-CE e garantias constitucionais.',
@@ -390,7 +390,7 @@ export const TEORIA_MILITARES_DIREITO_OPER: ModuloDisciplinaTeoria[] = [
           {
             titulo: '3. Relevo, Serras Úmidas e Recursos Hídricos',
             conteudo:
-              'O relevo cearense é dominado pela Depressão Sertaneja (semiárido/Caatinga), cercada por chapadas e serras úmidas de clima tropical de altitude (Maciço de Baturité, Serra da Ibiapaba e Chapada do Araripe). A maior bacia interna é a do Rio Jaguaribe, onde se encontra o Açude Castanhão (maior reservatório de água doce construído pelo homem no Nordeste).',
+              'O relevo cearense é dominado pela Depressão Sertaneja (semiárido/Caatinga), cercada por chapadas e serras úmidas de clima tropical de altitude (Maciço de Baturité, Serra da Ibiapaba e Chapada do Araripe). A maior bacia interna é a do Rio Jaguaribe, onde se encontra o Açude Castanhão (o maior açude do Ceará, usado para abastecimento, irrigação e controle de cheias).',
             pontosChave: [
               'Eixo Norte da Transposição do São Francisco reforça a segurança hídrica do Jaguaribe/Castanhão.',
             ],
@@ -837,10 +837,10 @@ export const TEORIA_MILITARES_DIREITO_OPER: ModuloDisciplinaTeoria[] = [
           {
             titulo: '2. Lei nº 13.425/2017 ("Lei Kiss")',
             conteudo:
-              'Editada após a tragédia da Boate Kiss (Santa Maria/RS, 2013), estabelece diretrizes gerais de prevenção e combate a incêndio e desastres em estabelecimentos, edificações e áreas de reunião de público. Integra a fiscalização dos CBMs e das Prefeituras, vedando alvará definitivo sem vistoria/laudo de segurança contra incêndio.',
+              'Editada após a tragédia da Boate Kiss (Santa Maria/RS, 2013), estabelece diretrizes gerais de prevenção e combate a incêndio e desastres em estabelecimentos, edificações e áreas de reunião de público. Integra a fiscalização dos CBMs e das Prefeituras, e o alvará municipal deve observar as exigências do laudo dos bombeiros e vale só enquanto esse laudo valer (art. 4º, V e § 2º).',
             pontosChave: [
-              'Estabelecimentos de reunião de público devem manter visíveis a lotação máxima e as saídas de emergência desobstruídas.',
-              'A Lei Kiss impõe responsabilidade solidária e dever de fiscalização técnica integrada (CBM + Município).',
+              'O alvará e a capacidade máxima de pessoas ficam divulgados na entrada (art. 11, parágrafo único).',
+              'Município e Bombeiros fazem vistorias periódicas. Quem constatar alto risco interdita na hora, e a defesa vem depois (art. 5º, § 4º).',
             ],
           },
           {

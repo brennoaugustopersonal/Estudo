@@ -59,14 +59,6 @@ const LEI_DO_ARTIGO: Record<string, string> = {
   'dc-art3-5': 'defesa-civil',
 };
 
-/** Seleção sem texto integral que nasce de um artigo de outra seleção. */
-const NOME_DA_SELECAO: Record<string, Pick<LeiDoAcervo, 'sigla' | 'nome' | 'norma' | 'resumo'>> = {
-  'codigo-disciplinar-ce': {
-    sigla: 'CDM-CE', nome: 'Código Disciplinar dos Militares do Ceará', norma: 'Lei CE nº 13.407/2003',
-    resumo: 'Pontos de prova do código disciplinar. O texto integral está no site da Assembleia Legislativa do Ceará. O Estatuto dos Militares (Lei nº 13.729/2006) está completo aqui na Lei Seca.',
-  },
-};
-
 /** Leis de um estado ou município: só aparecem nas carreiras de lá, mesmo quando a aula é comum. */
 export const ESTADO_DA_LEI: Record<string, UFBrasil> = {
   'guarda-imperatriz': 'MA', 'legislacao-municipal-itz': 'MA', 'legislacao-estadual-ma': 'MA',
@@ -115,7 +107,7 @@ export const ACERVO_LEIS: LeiDoAcervo[] = (() => {
         id, sigla: d.sigla, nome: d.titulo, norma: d.numeroNorma, comentados: [],
         resumo: d.resumoEstrategico, atualizacao: d.ultimaAtualizacao,
       };
-      const lei = leis.get(id) ?? { ...nova, ...NOME_DA_SELECAO[id] };
+      const lei = leis.get(id) ?? nova;
       lei.comentados.push(artigo);
       leis.set(id, lei);
     }

@@ -102,14 +102,14 @@ export const TEORIA_ENFERMAGEM_SUTRAN: ModuloDisciplinaTeoria[] = [
         },
         jurisprudenciaVinculada: [
           'STF RE 855.178 (Tema 793): responsabilidade solidária dos entes federados no dever de prestar assistência à saúde.',
-          'Lei nº 14.307/2022 e atualizações sobre incorporação de tecnologias e medicamentos no SUS.',
+          'Lei nº 14.313/2022 (altera a Lei nº 8.080/90): processo de incorporação de tecnologias e medicamentos no SUS.',
         ],
         miniQuizFixacao: [
           {
             pergunta: 'Segundo a Lei nº 8.142/1990, qual é o percentual de vagas destinado aos usuários nos Conselhos de Saúde?',
             opcoes: ['25% das vagas totais', '50% das vagas totais (paritário ao conjunto dos demais segmentos)', '75% das vagas totais'],
             corretaIndex: 1,
-            explicacao: 'A paridade legal garante 50% aos usuários, 25% aos trabalhadores de saúde e 25% a gestores e prestadores de serviços.',
+            explicacao: 'A Lei nº 8.142/1990 garante a paridade: metade das vagas é dos usuários. A divisão da outra metade (25% trabalhadores, 25% gestores e prestadores) vem da Resolução CNS nº 453/2012.',
           },
           {
             pergunta: 'Na participação da iniciativa privada no SUS (CF/88, Art. 199 §1º), têm preferência as entidades:',
@@ -304,11 +304,11 @@ export const TEORIA_ENFERMAGEM_SUTRAN: ModuloDisciplinaTeoria[] = [
           {
             titulo: '3. Código de Ética (COFEN 564/2017): Direitos, Deveres e Sigilo',
             conteudo:
-              'O Código de Ética protege o paciente e o profissional. Entre os DIREITOS, destacam-se recusar-se a executar prescrição medicamentosa ou terapêutica onde não conste assinatura e número de registro do profissional (exceto urgência/emergência com risco iminente de morte) e recusar-se a praticar atividades que não sejam de sua competência técnica, científica, ética e legal. Entre os DEVERES, incluem-se registrar informações completas e fidedignas no prontuário (Anotação de Enfermagem), prestar assistência livre de danos por imperícia, imprudência ou negligência e manter sigilo sobre fato de que tenha conhecimento em razão da atividade profissional (mesmo após a morte do paciente!), ressalvadas situações de dever legal (ex.: notificação compulsória, ordem judicial) ou consentimento escrito.',
+              'O Código de Ética protege o paciente e o profissional. Entre os DIREITOS, destaca-se recusar-se a executar atividades que não sejam de sua competência técnica, científica, ética e legal ou que não ofereçam segurança (art. 22). Entre os DEVERES, incluem-se recusar-se a executar prescrição sem assinatura e número de registro do prescritor, exceto em situação de urgência e emergência (art. 46), registrar informações completas e fidedignas no prontuário (Anotação de Enfermagem), prestar assistência livre de danos por imperícia, imprudência ou negligência e manter sigilo sobre fato de que tenha conhecimento em razão da atividade profissional (mesmo após a morte do paciente!), ressalvadas situações de dever legal (ex.: notificação compulsória, ordem judicial) ou consentimento escrito.',
             pontosChave: [
               'Imperícia = falta de técnica/conhecimento; Imprudência = ação precipitada/sem cautela; Negligência = omissão/descuido.',
               'Sigilo permanece mesmo após falecimento do paciente e em redes sociais (é proibido postar fotos de pacientes!).',
-              'Recusa de prescrição ilegal/ilegível é DIREITO, exceto urgência com risco iminente de morte.',
+              'Recusar prescrição sem assinatura e registro é DEVER (art. 46), exceto em urgência e emergência. Recusar atividade fora da sua competência é DIREITO (art. 22).',
             ],
           },
           {
@@ -350,12 +350,12 @@ export const TEORIA_ENFERMAGEM_SUTRAN: ModuloDisciplinaTeoria[] = [
           cenario:
             'Em plantão hospitalar de rotina (sem risco iminente de morte), o técnico recebeu prescrição verbal ilegível sem carimbo/assinatura e, paralelamente, outro servidor fotografou a ferida de um paciente para postar em grupo público de WhatsApp.',
           analisePassoAPasso: [
-            '1º Prescrição sem identificação fora de urgência/emergência: o técnico tem o DIREITO de recusar a execução (COFEN 564/2017).',
+            '1º Prescrição sem identificação fora de urgência/emergência: o técnico tem o DEVER de recusar a execução (COFEN 564/2017, art. 46).',
             '2º Publicar imagem de paciente sem autorização expressa viola o sigilo e a dignidade profissional, configurando infração ética grave.',
             '3º Caso resulte em processo disciplinar com pena de cassação, somente o COFEN pode aplicá-la.',
           ],
           conclusaoBanca:
-            'É lícita a recusa de prescrição não identificada fora de urgência, e a divulgação de imagem do paciente em aplicativo público constitui infração ética sujeita a processo no COREN.',
+            'A recusa de prescrição não identificada é obrigatória fora de urgência e emergência, e a divulgação de imagem do paciente em aplicativo público constitui infração ética sujeita a processo no COREN.',
         },
         jurisprudenciaVinculada: [
           'STF ADI 7222: constitucionalidade do Piso Nacional da Enfermagem (Lei nº 14.434/2022) vinculado à assistência financeira complementar da União para entes públicos.',
@@ -555,10 +555,10 @@ export const TEORIA_ENFERMAGEM_SUTRAN: ModuloDisciplinaTeoria[] = [
           {
             titulo: '1. Os 5 Momentos da Higienização das Mãos (OMS) e NR-32',
             conteudo:
-              'A higienização das mãos é a medida isolada mais eficaz contra infecções hospitalares. Os 5 momentos oficiais da OMS são: (1) Antes de tocar o paciente; (2) Antes de realizar procedimento limpo/asséptico; (3) Após risco de exposição a fluidos corporais; (4) Após tocar o paciente; e (5) Após tocar superfícies próximas ao paciente. Água e sabão são obrigatórios quando houver sujidade visível, contato com fluidos ou suspeita de Clostridium difficile (álcool não mata esporos!). Já a NR-32 exige descarte imediato de perfurocortantes em recipiente rígido (Descarpack — preencher no máximo até 2/3 ou linha pontilhada), vedando expressamente reencapar agulhas, usar unhas postiças/adornos e guardar alimentos em geladeira de medicamentos/vacinas.',
+              'A higienização das mãos é a medida isolada mais eficaz contra infecções hospitalares. Os 5 momentos oficiais da OMS são: (1) Antes de tocar o paciente; (2) Antes de realizar procedimento limpo/asséptico; (3) Após risco de exposição a fluidos corporais; (4) Após tocar o paciente; e (5) Após tocar superfícies próximas ao paciente. Água e sabão são obrigatórios quando houver sujidade visível, contato com fluidos ou suspeita de Clostridium difficile (álcool não mata esporos!). Já a NR-32 exige descarte imediato de perfurocortantes em recipiente rígido (Descarpack — trocar com 3/4 da capacidade ou na linha marcada pelo fabricante, conforme o art. 87 da RDC 222/2018), vedando expressamente reencapar agulhas, usar unhas postiças/adornos e guardar alimentos em geladeira de medicamentos/vacinas.',
             pontosChave: [
               'Mãos visivelmente sujas ou esporos (C. difficile) = ÁGUA + SABÃO (álcool gel não substitui!).',
-              'Caixa de perfurocortante (Descarpack) = fechar e descartar ao atingir 2/3 da capacidade.',
+              'Caixa de perfurocortante (Descarpack) = trocar quando chegar a 3/4 da capacidade (RDC 222/2018, art. 87) ou à marca do fabricante.',
               'NR-32: ZERO reencape de agulha, ZERO adornos, ZERO sapato aberto.',
             ],
           },
@@ -619,7 +619,7 @@ export const TEORIA_ENFERMAGEM_SUTRAN: ModuloDisciplinaTeoria[] = [
           analisePassoAPasso: [
             '1º Tuberculose pulmonar exige precaução para AEROSSÓIS: técnico usa máscara N95/PFF2.',
             '2º Durante o transporte fora do quarto, coloca-se máscara CIRÚRGICA no paciente.',
-            '3º A agulha NÃO deve ser reencapada (NR-32) e é descartada no Grupo E (caixa rígida até 2/3).',
+            '3º A agulha NÃO deve ser reencapada (NR-32) e é descartada no Grupo E (caixa rígida, trocada com até 3/4 da capacidade).',
           ],
           conclusaoBanca:
             'Técnico com N95, paciente com máscara cirúrgica no transporte e descarte imediato sem reencape em caixa rígida (Grupo E).',
@@ -639,7 +639,7 @@ export const TEORIA_ENFERMAGEM_SUTRAN: ModuloDisciplinaTeoria[] = [
             pergunta: 'Na classificação de resíduos (RDC 222/2018), agulhas e lâminas de bisturi pertencem ao:',
             opcoes: ['Grupo A (biológico)', 'Grupo D (comum)', 'Grupo E (perfurocortantes)'],
             corretaIndex: 2,
-            explicacao: 'Materiais perfurocortantes integram o Grupo E e vão para caixa rígida (até 2/3 da capacidade).',
+            explicacao: 'Materiais perfurocortantes integram o Grupo E e vão para caixa rígida, trocada com até 3/4 da capacidade.',
           },
         ],
         dicasProva: [
@@ -653,7 +653,7 @@ export const TEORIA_ENFERMAGEM_SUTRAN: ModuloDisciplinaTeoria[] = [
             pegadinha: 'Indicar apenas máscara cirúrgica simples para paciente com tuberculose bacilífera.',
           },
           {
-            certo: 'É proibido reencapar agulhas e preencher a caixa rígida além de 2/3 da capacidade.',
+            certo: 'É proibido reencapar agulhas e encher a caixa rígida além de 3/4 da capacidade.',
             pegadinha: 'Orientar o reencape cuidadoso da agulha usada antes de jogá-la no saco branco infectante.',
           },
           {
@@ -676,7 +676,7 @@ export const TEORIA_ENFERMAGEM_SUTRAN: ModuloDisciplinaTeoria[] = [
           'Regra de ouro: NÃO se perde oportunidade de vacinação; vacinas atrasadas não reiniciam esquema (apenas completam)',
         ],
         resumoDoutrinario:
-          'O Programa Nacional de Imunizações (PNI) do SUS exige domínio absoluto de três pilares: (1) Rede de Frio na sala local (+2 °C a +8 °C, com termômetro digital de máxima, mínima e momento registrado diariamente); (2) Vias e locais corretos de aplicação (Intradérmica: BCG; Subcutânea: Tríplice Viral, Febre Amarela, Varicela; Intramuscular: Hepatite B, Pentavalente, VIP, Pneumo 10, Meningo C, DTP, dTpa, Influenza; Oral: Rotavírus); e (3) Diferença entre vacinas vivas atenuadas (maior imunogenicidade, contraindicadas para gestantes e imunossuprimidos graves) e vacinas inativadas (seguras para gestantes e imunossuprimidos).',
+          'O Programa Nacional de Imunizações (PNI) do SUS exige domínio absoluto de três pilares: (1) Rede de Frio na sala local (+2 °C a +8 °C, com termômetro digital de máxima, mínima e momento registrado diariamente); (2) Vias e locais corretos de aplicação (Intradérmica: BCG; Subcutânea: Tríplice Viral, Febre Amarela, Varicela; Intramuscular: Hepatite B, Pentavalente, VIP, Pneumo 10 e 20, Meningo C e ACWY, DTP, dTpa, VSR, Influenza; Oral: Rotavírus); e (3) Diferença entre vacinas vivas atenuadas (maior imunogenicidade, contraindicadas para gestantes e imunossuprimidos graves) e vacinas inativadas (seguras para gestantes e imunossuprimidos).',
         secoesDoutrina: [
           {
             titulo: '1. Rede de Frio (+2 °C a +8 °C) e Organização da Câmara Fria',
@@ -691,7 +691,7 @@ export const TEORIA_ENFERMAGEM_SUTRAN: ModuloDisciplinaTeoria[] = [
           {
             titulo: '2. Vias de Administração, Doses e Ângulos de Agulha',
             conteudo:
-              'Dominar a via de cada vacina resolve múltiplas questões da FSADU: (a) Intradérmica (ID — 15°, bisel para cima, músculo deltoide direito): BCG ao nascer (dose única, protege contra tuberculose miliar e meníngea). (b) Subcutânea (SC — 45° ou 90° conforme tamanho da agulha): Tríplice Viral (sarampo, caxumba, rubéola), Tetra Viral, Varicela e Febre Amarela. (c) Intramuscular (IM — 90°, vasto lateral da coxa em < 2 anos e deltoide em maiores/adultos): Hepatite B, Pentavalente (DTP+Hib+HepB), VIP (pólio inativada), Pneumo 10, Meningo C, DTP, dT/dTpa, HPV e Influenza. (d) Oral (VO): Rotavírus humano (atenção aos limites rígidos de idade!) é a única vacina oral do calendário da criança. A gotinha contra a pólio (VOP) saiu em novembro de 2024: hoje as doses e o reforço são só com VIP, injetável.',
+              'Dominar a via de cada vacina resolve múltiplas questões da FSADU: (a) Intradérmica (ID — 15°, bisel para cima, músculo deltoide direito): BCG ao nascer (dose única, protege contra tuberculose miliar e meníngea). (b) Subcutânea (SC — 45° ou 90° conforme tamanho da agulha): Tríplice Viral (sarampo, caxumba, rubéola), Tetra Viral, Varicela, Febre Amarela e Dengue. (c) Intramuscular (IM — 90°, vasto lateral da coxa em < 2 anos e deltoide em maiores/adultos): Hepatite B, Pentavalente (DTP+Hib+HepB), VIP (pólio inativada), Pneumo 10 e 20, Meningo C e ACWY, DTP, dT/dTpa, VSR, HPV e Influenza. (d) Oral (VO): Rotavírus humano (atenção aos limites rígidos de idade!) é a única vacina oral do calendário da criança. A gotinha contra a pólio (VOP) saiu em novembro de 2024: hoje as doses e os reforços são só com VIP, injetável.',
             pontosChave: [
               'BCG = ID no deltoide DIREITO (não fazer massagem nem colocar álcool antes se já higienizado).',
               'Menores de 2 anos: IM preferencialmente no VASTO LATERAL da coxa (não no glúteo!).',
@@ -701,17 +701,17 @@ export const TEORIA_ENFERMAGEM_SUTRAN: ModuloDisciplinaTeoria[] = [
           {
             titulo: '3. Calendário Infantil e da Gestante (Destaques de Prova)',
             conteudo:
-              'Ao nascer: BCG + Hepatite B. 2 meses: Penta + VIP + Pneumo 10 + Rotavírus. 3 meses: Meningo C. 4 meses: 2ª dose de Penta/VIP/Pneumo/Rotavírus. 5 meses: Meningo C. 6 meses: 3ª dose de Penta + VIP. 9 meses: Febre Amarela. 12 meses: Tríplice Viral + reforço Pneumo 10 + reforço com Meningo ACWY (era Meningo C até junho de 2025). 15 meses: reforço DTP + reforço VIP + Tetra Viral + Hepatite A. Gestantes recebem: dTpa (a partir da 20ª semana em TODA gestação — protege o RN contra coqueluche!), Hepatite B (se esquema incompleto), dT (se necessário) e Influenza (qualquer fase gestacional).',
+              'Calendário de 2026 (Instrução Normativa do Ministério da Saúde). Ao nascer: BCG + Hepatite B. 2 meses: Penta + VIP + Pneumo 20 + Rotavírus. 3 meses: Meningo C. 4 meses: 2ª dose de Penta, VIP, Pneumo (com a Pneumo 10, durante a transição) e Rotavírus. 5 meses: Meningo C. 6 meses: 3ª dose de Penta e VIP + início de Influenza e Covid-19. 9 meses: Febre Amarela. 12 meses: Tríplice Viral + reforço com Pneumo 20 + reforço com Meningo ACWY. 15 meses: 1º reforço de DTP e de VIP + 2ª dose da Tríplice Viral + Varicela + Hepatite A. 4 anos: 2º reforço de DTP e de VIP + reforço da Febre Amarela + 2ª dose da Varicela. 9 anos: HPV em dose única. 10 anos: Dengue, em 2 doses. Gestantes recebem: dTpa a partir da 20ª semana e VSR a partir da 28ª semana, as duas em TODA gestação, Influenza e Covid-19 em qualquer fase, e Hepatite B e dT se o esquema estiver incompleto. O que mudou: até 2025, a pneumocócica da criança era só a Pneumo 10 e não havia o reforço da VIP aos 4 anos.',
             pontosChave: [
-              'Ao nascer: BCG + Hepatite B (até 24h idealmente).',
-              'dTpa na gestante: a partir da 20ª semana em TODA gestação (mesmo já vacinada antes!).',
+              'Ao nascer: BCG + Hepatite B (de preferência nas primeiras 12 horas de vida).',
+              'Gestante: dTpa a partir da 20ª semana e VSR a partir da 28ª, em TODA gestação (mesmo já vacinada antes!).',
               'Tríplice Viral: NÃO aplicar em gestante (vacina viva atenuada)!',
             ],
           },
           {
             titulo: '4. Intervalos, Vacinas Vivas vs Inativadas e Contraindicações Reais',
             conteudo:
-              'Vacinas inativadas (Hepatite B, DTP, Penta, VIP, Influenza, HPV, dTpa) podem ser aplicadas simultaneamente ou em qualquer intervalo com outras vacinas. Vacinas vivas atenuadas parenterais (Tríplice Viral, Febre Amarela, Varicela) podem ser administradas no mesmo dia; porém, se NÃO aplicadas no mesmo dia, em regra deve-se aguardar intervalo mínimo de 30 dias (entre Tríplice Viral e Febre Amarela em crianças menores de 2 anos). Não são contraindicações reais: febre baixa, resfriado comum, diarreia leve, desnutrição, uso de antibiótico comum ou prematuridade clinicamente estável.',
+              'Vacinas inativadas (Hepatite B, DTP, Penta, VIP, Influenza, HPV, dTpa) podem ser aplicadas simultaneamente ou em qualquer intervalo com outras vacinas. Entre as vivas atenuadas injetáveis, a regra é aplicar no mesmo dia ou esperar 30 dias. A exceção é a mais cobrada: em menores de 2 anos, Tríplice Viral (ou Tetra Viral) e Febre Amarela NÃO são aplicadas no mesmo dia. Espera-se 30 dias entre elas, salvo emergência epidemiológica. Não são contraindicações reais: febre baixa, resfriado comum, diarreia leve, desnutrição, uso de antibiótico comum ou prematuridade clinicamente estável.',
             pontosChave: [
               'Esquema vacinal atrasado: NUNCA reiniciar do zero — apenas completar doses faltantes.',
               'Febre baixa / resfriado / antibiótico comum NÃO contraindicam vacinação!',
@@ -725,7 +725,7 @@ export const TEORIA_ENFERMAGEM_SUTRAN: ModuloDisciplinaTeoria[] = [
             ['BCG', 'ID (deltoide direito)', 'Viva atenuada', 'Ao nascer (dose única)'],
             ['Hepatite B', 'IM (vasto lateral RN)', 'Inativada', 'Ao nascer (+ Penta 2/4/6 meses)'],
             ['Pentavalente', 'IM (vasto lateral)', 'Inativada', '2, 4 e 6 meses (DTP+Hib+HepB)'],
-            ['Tríplice Viral', 'SC', 'Viva atenuada', '12 meses (contraindicada na gestação)'],
+            ['Tríplice Viral', 'SC', 'Viva atenuada', '12 e 15 meses (contraindicada na gestação)'],
             ['dTpa', 'IM (deltoide)', 'Inativada (toxoide)', 'Gestantes a partir da 20ª semana'],
           ],
         },
@@ -772,7 +772,7 @@ export const TEORIA_ENFERMAGEM_SUTRAN: ModuloDisciplinaTeoria[] = [
           },
         ],
         dicasProva: [
-          'A maioria das vacinas é IM; decore as exceções: BCG (ID), Tríplice/FA/Varicela (SC) e Rotavírus (VO). A VOP, da gotinha, foi trocada pela VIP em 2024.',
+          'A maioria das vacinas é IM; decore as exceções: BCG (ID), Tríplice/FA/Varicela/Dengue (SC) e Rotavírus (VO). A VOP, da gotinha, foi trocada pela VIP em 2024.',
           'Jamais congele vacinas com adjuvante de alumínio (HepB, DTP, Pentavalente, dTpa).',
           'Criança atrasada NÃO recomeça esquema — aproveite sempre a visita para colocar em dia.',
         ],
@@ -960,7 +960,7 @@ export const TEORIA_ENFERMAGEM_SUTRAN: ModuloDisciplinaTeoria[] = [
           {
             titulo: '2. XABCDE, Engasgo (OVACE), Convulsão e Queimaduras',
             conteudo:
-              'No trauma, X = controle de hemorragia grave externa (compressão direta/torniquete). Em engasgo grave (OVACE) em adulto consciente: ciclos de 5 golpes nas costas e 5 compressões abdominais (diretriz AHA 2025; antes, só a manobra de Heimlich); em gestantes/obesos: compressões torácicas; em lactentes (< 1 ano): 5 tapas interescapulares alternados com 5 compressões torácicas com dois dedos. Na convulsão: proteger a cabeça, afastar objetos, lateralizar após o término (posição de recuperação), marcar a duração e JAMAIS introduzir dedos/objetos na boca nem conter os movimentos à força! Nas queimaduras: resfriar com água corrente em temperatura ambiente (nunca gelo, pasta de dente ou manteiga!).',
+              'No trauma, X = controle de hemorragia grave externa (compressão direta/torniquete). Em engasgo grave (OVACE) em adulto consciente: ciclos de 5 golpes nas costas e 5 compressões abdominais (diretriz AHA 2025; antes, só a manobra de Heimlich); em gestantes/obesos: compressões torácicas; em lactentes (< 1 ano): 5 tapas interescapulares alternados com 5 compressões torácicas com a base de uma das mãos (AHA 2025; antes, com dois dedos). Na convulsão: proteger a cabeça, afastar objetos, lateralizar após o término (posição de recuperação), marcar a duração e JAMAIS introduzir dedos/objetos na boca nem conter os movimentos à força! Nas queimaduras: resfriar com água corrente em temperatura ambiente (nunca gelo, pasta de dente ou manteiga!).',
             pontosChave: [
               'Lactente engasgado = 5 tapas nas costas + 5 compressões torácicas (NUNCA Heimlich abdominal!).',
               'Convulsão = NÃO colocar objeto na boca e NÃO conter à força.',
@@ -1064,20 +1064,20 @@ export const TEORIA_ENFERMAGEM_SUTRAN: ModuloDisciplinaTeoria[] = [
         titulo: 'Saúde da Mulher, Criança, Idoso, HAS/DM & Vigilância de Dengue',
         subtitulo: 'Pré-natal de baixo risco, aleitamento exclusivo, teste do pezinho, doenças crônicas e sinais de alarme',
         artigosOuFundamentos: [
-          'Pré-natal de baixo risco (MS): mínimo de 6 consultas (1 no 1º tri, 2 no 2º tri, 3 no 3º tri)',
+          'Pré-natal (Rede Alyne, 2024): início até a 12ª semana e mínimo de 7 consultas (antes, eram 6: 1 + 2 + 3)',
           'Aleitamento materno exclusivo (AME): até os 6 meses (sem água, chá ou outro leite!)',
           'Teste do pezinho: ideal entre o 3º e o 5º dia de vida',
-          'Dengue: sinais de alarme (dor abdominal intensa, vômitos persistentes, sangramento de mucosas, letargia, queda de plaquetas)',
+          'Dengue: sinais de alarme (dor abdominal intensa, vômitos persistentes, sangramento de mucosas, letargia, aumento progressivo do hematócrito)',
         ],
         resumoDoutrinario:
-          'Na Atenção Básica municipal (ESF/SEMUS Imperatriz), o Técnico de Enfermagem atua diretamente nas linhas de cuidado prioritárias. Na Saúde da Mulher, destaca-se o mínimo de 6 consultas no pré-natal de baixo risco, rastreamento do câncer do colo do útero (25 a 64 anos, após o início da vida sexual: teste de DNA-HPV, em implantação no SUS desde agosto de 2025, com repetição a cada 5 anos quando negativo; onde ainda não chegou, segue o Papanicolau, com dois exames anuais normais e depois a cada 3 anos) e suplementação de ácido fólico/sulfato ferroso. Na Saúde da Criança, o aleitamento materno exclusivo (AME) vai até os 6 meses de vida (complementado até 2 anos ou mais) e o teste do pezinho deve ser colhido entre o 3º e o 5º dia. Nas condições crônicas e epidemiológicas do Maranhão, dominam-se os sinais de hipoglicemia/hiperglicemia, controle da HAS, tratamento da tuberculose/hanseníase e os grupos A–D da Dengue.',
+          'Na Atenção Básica municipal (ESF/SEMUS Imperatriz), o Técnico de Enfermagem atua diretamente nas linhas de cuidado prioritárias. Na Saúde da Mulher, destaca-se o mínimo de 7 consultas no pré-natal (eram 6 até a Rede Alyne, de 2024), rastreamento do câncer do colo do útero (25 a 64 anos, após o início da vida sexual: teste de DNA-HPV, em implantação no SUS desde agosto de 2025, com repetição a cada 5 anos quando negativo; onde ainda não chegou, segue o Papanicolau, com dois exames anuais normais e depois a cada 3 anos) e suplementação de ácido fólico/sulfato ferroso. Na Saúde da Criança, o aleitamento materno exclusivo (AME) vai até os 6 meses de vida (complementado até 2 anos ou mais) e o teste do pezinho deve ser colhido entre o 3º e o 5º dia. Nas condições crônicas e epidemiológicas do Maranhão, dominam-se os sinais de hipoglicemia/hiperglicemia, controle da HAS, tratamento da tuberculose/hanseníase e os grupos A–D da Dengue.',
         secoesDoutrina: [
           {
             titulo: '1. Saúde da Mulher: Pré-Natal e Rastreamento do Câncer',
             conteudo:
-              'Segundo o Ministério da Saúde, o pré-natal de baixo risco exige no mínimo 6 consultas (preferencialmente 1 no 1º trimestre, 2 no 2º e 3 no 3º), intercaladas entre médico e enfermeiro, com captação precoce até a 12ª semana e solicitação de testes rápidos (HIV, sífilis, hepatites B e C). O rastreamento do câncer do colo do útero alcança mulheres de 25 a 64 anos que já tiveram atividade sexual. Desde agosto de 2025, o SUS vem trocando o Papanicolau pelo teste molecular de DNA-HPV como primeiro exame, que, se negativo, só se repete em até 5 anos. Onde o teste novo ainda não foi implantado, vale a regra clássica do citopatológico: após 2 exames anuais consecutivos normais, um a cada 3 anos. A mamografia de rastreamento também mudou: desde setembro de 2025 é bienal dos 50 aos 74 anos (antes, até 69), e mulheres de 40 a 49 anos têm acesso ao exame mesmo sem sintomas.',
+              'Segundo o Ministério da Saúde, o pré-natal exige no mínimo 7 consultas, intercaladas entre médico e enfermeiro, com captação precoce até a 12ª semana (Rede Alyne, Portaria GM/MS nº 5.350/2024). Prova anterior usa o mínimo de 6 consultas (1 no 1º trimestre, 2 no 2º e 3 no 3º). O acompanhamento inclui testes rápidos (HIV, sífilis, hepatites B e C). O rastreamento do câncer do colo do útero alcança mulheres de 25 a 64 anos que já tiveram atividade sexual. Desde agosto de 2025, o SUS vem trocando o Papanicolau pelo teste molecular de DNA-HPV como primeiro exame, que, se negativo, só se repete em até 5 anos. Onde o teste novo ainda não foi implantado, vale a regra clássica do citopatológico: após 2 exames anuais consecutivos normais, um a cada 3 anos. A mamografia de rastreamento também mudou: desde setembro de 2025 é bienal dos 50 aos 74 anos (antes, até 69), e mulheres de 40 a 49 anos têm acesso ao exame mesmo sem sintomas.',
             pontosChave: [
-              'Pré-natal mínimo = 6 consultas (1 + 2 + 3).',
+              'Pré-natal mínimo = 7 consultas desde a Rede Alyne (2024). Prova anterior usa 6 (1 + 2 + 3).',
               'Colo do útero = 25–64 anos: DNA-HPV a cada 5 anos se negativo; Papanicolau (anual 2x -> depois 3/3 anos) onde o teste novo não chegou.',
               'Mamografia de rastreamento = 50–74 anos a cada 2 anos (até setembro de 2025, 50–69). Prova antiga usa 69.',
             ],
@@ -1116,7 +1116,7 @@ export const TEORIA_ENFERMAGEM_SUTRAN: ModuloDisciplinaTeoria[] = [
           titulo: 'Linhas de Cuidado na Atenção Básica (Números de Ouro)',
           colunas: ['Programa / Linha', 'Parâmetro Oficial MS', 'Alerta de Prova'],
           linhas: [
-            ['Pré-natal baixo risco', 'Mínimo de 6 consultas (1+2+3)', 'Captação precoce até a 12ª semana'],
+            ['Pré-natal baixo risco', 'Mínimo de 7 consultas (era 6 até 2024)', 'Captação precoce até a 12ª semana'],
             ['Aleitamento exclusivo', 'Até 6 meses', 'Proibido oferecer água ou chá nesse período'],
             ['Teste do pezinho', '3º ao 5º dia de vida', 'Colher preferencialmente após 48h de amamentação'],
             ['Dengue (medicamento)', 'Dipirona / Paracetamol + Hidratação', 'NUNCA usar AAS ou ibuprofeno (AINEs)'],
@@ -1124,9 +1124,9 @@ export const TEORIA_ENFERMAGEM_SUTRAN: ModuloDisciplinaTeoria[] = [
         },
         mnemonicos: [
           {
-            sigla: '1 - 2 - 3 = 6',
-            significado: '1 consulta no 1º tri, 2 no 2º tri, 3 no 3º tri = 6 mínimas no pré-natal',
-            aplicacao: 'Frequência mínima oficial cobrada pela FSADU.',
+            sigla: '12 e 7',
+            significado: 'Pré-natal: começar até a 12ª semana e ter no mínimo 7 consultas',
+            aplicacao: 'Regra da Rede Alyne (2024). Em prova anterior, a conta era 1 + 2 + 3 = 6 consultas.',
           },
           {
             sigla: 'SEM AAS/AINE',
@@ -1178,7 +1178,7 @@ export const TEORIA_ENFERMAGEM_SUTRAN: ModuloDisciplinaTeoria[] = [
             pegadinha: 'Prescrever ibuprofeno ou AAS para aliviar a febre e dor articular na dengue.',
           },
           {
-            certo: 'O pré-natal de baixo risco preconiza no mínimo 6 consultas.',
+            certo: 'O pré-natal tem mínimo de 7 consultas desde a Rede Alyne, de 2024 (antes, 6).',
             pegadinha: 'Afirmar que 3 consultas totais bastam segundo as diretrizes do Ministério da Saúde.',
           },
         ],

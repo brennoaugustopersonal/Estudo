@@ -515,6 +515,16 @@ export const LEITORES: Record<string, (bruto: string, ajuda: Ajudantes) => Linha
         [/^- Redação restabelecida.*/, ''],
       ],
     }),
+  // A página risca parte da redação antiga; onde esqueceu, vale a última com o mesmo rótulo.
+  'codigo-disciplinar-ce': (h, ajuda) =>
+    ficarComAUltima(
+      lerComRiscado(h, ajuda, {
+        inicio: /^CAP[ÍI]TULO I\b/,
+        fim: /^PALÁCIO DO GOVERNO/,
+        nota: /^\((?:[^()]|\([^()]*\))*(?:revogad|reda[çc][ãa]o|acrescid|inclu[íi]d|acrescentad)(?:[^()]|\([^()]*\))*\)\.?;?$/i,
+        notaNoTexto: /;? ?\((?:[^()]|\([^()]*\))*(?:revogad[oa]|reda[çc][ãa]o dada|acrescid[oa]|inclu[íi]d[oa]|acrescentad[oa]) (?:[^()]|\([^()]*\))*\)\.?/gi,
+      }),
+    ),
   'estatuto-militares-ce': (h, ajuda) =>
     lerComRiscado(h, ajuda, {
       inicio: /^T[ÍI]TULO I/,

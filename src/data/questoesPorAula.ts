@@ -315,7 +315,7 @@ const BATERIAS: Bateria[] = [
     titulo: 'Código Disciplinar dos Militares do Ceará',
     disciplina: 'direito-militar-estadual',
     carreiras: ['pmce-soldado'],
-    fonte: ['Lei Estadual CE nº 13.407/2003', 'https://belt.al.ce.gov.br/'],
+    fonte: ['Lei Estadual CE nº 13.407/2003', 'https://www2.al.ce.gov.br/legislativo/legislacao5/leis2003/13407.htm'],
     itens: [
       ['O Conselho de Disciplina destina-se a apurar a permanência de praças, e o Conselho de Justificação, a de oficiais.', 'C', 'A divisão é por destinatário: praça vai ao Conselho de Disciplina; oficial, ao de Justificação.'],
       ['O Judiciário não pode examinar punição disciplinar militar, nem para verificar se ela é legal.', 'E', 'O controle judicial alcança a legalidade do ato: competência, forma, devido processo e proporcionalidade. O que o juiz não faz é substituir o mérito da decisão.'],

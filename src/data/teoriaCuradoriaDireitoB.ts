@@ -352,26 +352,26 @@ export const CURADORIA_DIREITO_B: Record<string, CuradoriaTopicoTeoria> = {
     dicasProva: [
       'Transgressões no Ceará são leves, médias ou graves (art. 13 da Lei 13.407/2003); só as praças têm classificação de comportamento, e a praça começa no comportamento BOM.',
       'O Ceará tem controle disciplinar externo por órgão civil: a Controladoria-Geral de Disciplina (CGD).',
-      'Conselho de Justificação é para oficiais; Conselho de Disciplina, para praças — não troque os dois na prova.',
+      'Conselho de Justificação é para oficiais; Conselho de Disciplina, para praças com 10 anos ou mais de serviço; processo administrativo-disciplinar, para as praças com menos tempo.',
     ],
     secoesExtras: [
       {
         titulo: 'Processos Disciplinares: Conselho de Justificação, Conselho de Disciplina e PAD',
         conteudo:
-          'O código cearense prevê procedimentos distintos conforme o destinatário. O Conselho de Justificação avalia se o oficial tem condições de permanecer na corporação, diante de conduta incompatível com o oficialato. O Conselho de Disciplina examina a mesma questão em relação às praças, especialmente as que já contam com estabilidade. O processo administrativo disciplinar apura transgressões que não exigem esses colegiados. Em todos eles valem o contraditório e a ampla defesa: o acusado é citado, conhece a acusação, produz provas e apresenta defesa escrita antes da decisão da autoridade competente.',
+          'O código cearense prevê procedimentos distintos conforme o destinatário. O Conselho de Justificação avalia se o oficial tem condições de permanecer na corporação, diante de conduta incompatível com o oficialato. O Conselho de Disciplina examina a mesma questão em relação às praças com 10 anos ou mais de serviço militar no Estado. O processo administrativo-disciplinar é o das praças com menos de 10 anos de serviço (art. 71). Em todos eles valem o contraditório e a ampla defesa: o acusado é citado, conhece a acusação, produz provas e apresenta defesa escrita antes da decisão da autoridade competente.',
         pontosChave: [
           'Conselho de Justificação: oficiais.',
-          'Conselho de Disciplina: praças.',
+          'Conselho de Disciplina: praças com 10 anos ou mais de serviço.', 'Processo administrativo-disciplinar: praças com menos de 10 anos.',
           'Contraditório e ampla defesa em todos os procedimentos.',
         ],
       },
       {
         titulo: 'Recursos Disciplinares e Controle da Sanção',
         conteudo:
-          'Contra a punição, o militar dispõe de recursos internos: a reconsideração de ato, dirigida à própria autoridade que puniu, e a queixa ou representação, encaminhadas à autoridade superior. A sanção deve observar a proporcionalidade entre a gravidade da transgressão, os antecedentes do militar e as circunstâncias do fato. O Judiciário pode anular a punição por ilegalidade, desvio de finalidade ou desproporcionalidade manifesta, mas não substitui o juízo de conveniência da Administração quando a sanção é válida.',
+          'Contra a punição, o militar dispõe de dois recursos internos: o pedido de reconsideração de ato, dirigido à própria autoridade que puniu, e o recurso hierárquico, à autoridade imediatamente superior. A representação (art. 30) não é recurso: é a comunicação contra ato irregular de superior e, em matéria disciplinar, só cabe depois de resolvidos os recursos. A sanção deve observar a proporcionalidade entre a gravidade da transgressão, os antecedentes do militar e as circunstâncias do fato. O Judiciário pode anular a punição por ilegalidade, desvio de finalidade ou desproporcionalidade manifesta, mas não substitui o juízo de conveniência da Administração quando a sanção é válida.',
         pontosChave: [
           'Reconsideração de ato: mesma autoridade.',
-          'Queixa e representação: autoridade superior.',
+          'Recurso hierárquico: autoridade imediatamente superior.',
           'Controle judicial da legalidade e da proporcionalidade.',
         ],
       },
@@ -448,7 +448,7 @@ export const CURADORIA_DIREITO_B: Record<string, CuradoriaTopicoTeoria> = {
           'exclusivamente as polícias civis e militares dos Estados',
         ],
         corretaIndex: 2,
-        explicacao: 'O art. 9º, § 2º, lista amplo rol de integrantes operacionais, incluindo guardas municipais, órgãos de trânsito, institutos de perícia e o sistema socioeducativo.',
+        explicacao: 'O art. 9º, § 2º, lista amplo rol de integrantes operacionais, incluindo guardas municipais, agentes de trânsito, institutos de perícia e órgãos do sistema penitenciário.',
       },
       {
         pergunta: 'Na Lei 13.675/2018, são integrantes estratégicos do SUSP:',

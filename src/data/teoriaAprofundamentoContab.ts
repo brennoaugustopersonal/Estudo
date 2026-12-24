@@ -492,7 +492,7 @@ export const TEORIA_APROFUNDAMENTO_CONTAB: Record<string, ConteudoAprofundadoTop
         'Empresa compra caminhão de R$ 200.000 totalmente financiado para pagar em 24 meses (zero entrada), tem aumento de R$ 30.000 em Estoques e aumento de R$ 20.000 em Fornecedores no período, além de pagar R$ 40.000 de salários atrasados de PC partindo de `AC = 140k` e `PC = 100k`.',
       analisePassoAPasso: [
         '1º — A compra do caminhão sem desembolso imediato NÃO transita pela DFC no momento da aquisição (apenas quando houver pagamentos futuros de financiamento!); na variação do FCO indireto, `+30k Estoque (-30k)` e `+20k Fornecedores (+20k)` gera ajuste líquido de `-10k`!',
-        '2º — Liquidez Corrente inicial `140 / 100 = 1,40`; pagando `40k` à vista cai para `100 / 60 = 1,67` (AUMENTA o índice, mantendo `CCL = 40k` intacto!).',
+        '2º — Liquidez Corrente inicial `140 / 100 = 1,40`; pagando `40k` à vista passa para `100 / 60 = 1,67` (AUMENTA o índice, mantendo `CCL = 40k` intacto!).',
       ],
       conclusaoBanca: 'Operações sem caixa ficam fora da DFC; aumento de estoque subtrai no FCO; pagar PC com AC quando LC > 1 aumenta a LC.',
     },
