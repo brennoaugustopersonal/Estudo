@@ -23,12 +23,11 @@ function cacheDe(caminho: string): string {
 /** Lista gerada no build (vite.config.ts) com os arquivos de aulas, questões, provas e leis. */
 export const LISTA_PROTEGIDA = 'conteudo-protegido.json';
 
+/** Sem a lista, todo o conteúdo pago sairia aberto: o servidor nem inicia, e a versão anterior continua no ar. */
 function lerProtegidos(dist: string): Set<string> {
-  try {
-    return new Set((JSON.parse(fs.readFileSync(path.join(dist, LISTA_PROTEGIDA), 'utf8')) as string[]).map((nome) => `/${nome}`));
-  } catch {
-    return new Set();
-  }
+  const nomes = JSON.parse(fs.readFileSync(path.join(dist, LISTA_PROTEGIDA), 'utf8')) as string[];
+  if (!nomes.length) throw new Error(`${LISTA_PROTEGIDA} está vazio`);
+  return new Set(nomes.map((nome) => `/${nome}`));
 }
 
 /** O caminho do arquivo que o Express abriria: sem %2E, barras repetidas, "..", .br nem .gz. */

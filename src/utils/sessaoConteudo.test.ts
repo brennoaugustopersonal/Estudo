@@ -80,3 +80,11 @@ test('o cookie só vai para os arquivos e não é lido pela página', () => {
   assert.doesNotMatch(cookieDoPasse('p', 60_000, false, 0), /Secure/);
   assert.deepEqual(derivarChaveSessao('a'), derivarChaveSessao(' ', 'a '));
 });
+
+test('sem a lista de arquivos protegidos o servidor não inicia', () => {
+  const vazio = fs.mkdtempSync(path.join(os.tmpdir(), 'sem-lista-'));
+  assert.throws(() => servirBuild(express(), vazio, () => false));
+  fs.writeFileSync(path.join(vazio, 'conteudo-protegido.json'), '[]');
+  assert.throws(() => servirBuild(express(), vazio, () => false), /vazio/);
+  fs.rmSync(vazio, { recursive: true });
+});
