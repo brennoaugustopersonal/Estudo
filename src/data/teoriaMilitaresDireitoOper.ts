@@ -318,7 +318,7 @@ export const TEORIA_MILITARES_DIREITO_OPER: ModuloDisciplinaTeoria[] = [
           },
         ],
         exemploAplicado: {
-          titulo: 'Questão Clássica de Geografia do Piauí',
+          titulo: 'Questão de Geografia do Piauí',
           cenario: 'Um enunciado afirma que Teresina é a capital estadual nordestina fundada diretamente na foz oceânica do Rio Parnaíba.',
           analisePassoAPasso: [
             '1. Na foz oceânica fica o Delta do Parnaíba (Parnaíba / Ilha Grande / Luís Correia).',
@@ -774,7 +774,7 @@ export const TEORIA_MILITARES_DIREITO_OPER: ModuloDisciplinaTeoria[] = [
             '2. Face anterior (frente) do tronco = 18%.',
             '3. Soma = 9% + 18% = 27% de superfície corporal queimada (grande queimado!).',
           ],
-          conclusaoBanca: 'Questão clássica e direta de provas de Bombeiro Militar.',
+          conclusaoBanca: 'Questão direta de provas de Bombeiro Militar.',
         },
         pegadinhasComparadas: [
           {
@@ -885,7 +885,7 @@ export const TEORIA_MILITARES_DIREITO_OPER: ModuloDisciplinaTeoria[] = [
             '1. O art. 2º, § 2º da Lei nº 12.608/2012 consagra expressamente que a incerteza quanto ao risco de desastre NÃO constituirá óbice para adoção das medidas preventivas.',
             '2. A omissão viola a política nacional de proteção e defesa civil e pode gerar responsabilização.',
           ],
-          conclusaoBanca: 'Clássica pegadinha de concurso de Bombeiros e Defesa Civil.',
+          conclusaoBanca: 'Pegadinha de concurso de Bombeiros e Defesa Civil.',
         },
         pegadinhasComparadas: [
           {

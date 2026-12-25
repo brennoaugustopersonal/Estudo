@@ -289,7 +289,7 @@ export const AULA_IGUALDADE_RACIAL_GENERO = aula({
   ],
   dicas: [
     'Se a ofensa usa religião ou deficiência, o crime é do Código Penal.',
-    'Conceitos do art. 1º do Estatuto costumam ser cobrados com as definições trocadas entre si.',
+    'Conceitos do art. 1º do Estatuto podem ser cobrados com as definições trocadas entre si.',
   ],
   pegadinhas: [
     ['População negra = autodeclarados pretos e pardos.', 'Limitar aos pretos ou exigir laudo.'],

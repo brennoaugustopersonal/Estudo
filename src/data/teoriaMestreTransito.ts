@@ -156,7 +156,7 @@ export const TEORIA_MESTRE_TRANSITO: Record<string, ComplementoMestreTopico> = {
       {
         titulo: '4. Hierarquia Absoluta da Sinalização (Art. 89 CTB)',
         conteudo:
-          'Em caso de conflito ou divergência entre sinais na via pública, prevalece a ordem decrescente fixada no art. 89 do CTB: (1º) Ordens do agente de trânsito (gestos e apito — prevalecem sobre todas as normas de circulação e outros sinais!); (2º) Indicações do semáforo (prevalecem sobre os demais sinais); (3º) Demais sinais de trânsito (placas verticais, marcas viárias horizontais, dispositivos auxiliares, sinalização luminosa/sonora). Cuidado com a pegadinha clássica: e se o agente de trânsito mandar avançar o sinal vermelho? O condutor deve obedecer ao agente e NÃO pode ser autuado pelo radar de avanço semafórico (o órgão deve cancelar a autuação!).',
+          'Em caso de conflito ou divergência entre sinais na via pública, prevalece a ordem decrescente fixada no art. 89 do CTB: (1º) Ordens do agente de trânsito (gestos e apito — prevalecem sobre todas as normas de circulação e outros sinais!); (2º) Indicações do semáforo (prevalecem sobre os demais sinais); (3º) Demais sinais de trânsito (placas verticais, marcas viárias horizontais, dispositivos auxiliares, sinalização luminosa/sonora). Cuidado com a pegadinha: e se o agente de trânsito mandar avançar o sinal vermelho? O condutor deve obedecer ao agente e NÃO pode ser autuado pelo radar de avanço semafórico (o órgão deve cancelar a autuação!).',
         pontosChave: [
           '1º Agente de trânsito > 2º Semáforo > 3º Demais sinais (placas e pintura) > 4º Normas gerais.',
           'Placas temporárias/de obras (fundo laranja): prevalecem sobre sinalização permanente enquanto durarem as obras.',
@@ -517,7 +517,7 @@ export const TEORIA_MESTRE_TRANSITO: Record<string, ComplementoMestreTopico> = {
       {
         titulo: '5. Sinais de Regulamentação "Proibido Parar e Estacionar" (R-6c) vs. "Proibido Estacionar" (R-6a)',
         conteudo:
-          'Pegadinha visual clássica: (a) R-6a ("Proibido Estacionar"): círculo com UMA faixa diagonal vermelha sobre a letra "E" — permite parar momentaneamente para embarque/desembarque! (b) R-6b ("Estacionamento Regulamentado"): letra "E" em fundo branco com orla vermelha e sem tarja, indicando área permitida (muitas vezes com informação adicional de horário/vaga). (c) R-6c ("Proibido Parar e Estacionar"): círculo com DUAS faixas cruzadas em "X" vermelho sobre a letra "E" — proíbe inclusive imobilização rápida para embarque/desembarque! Além disso, placas de advertência com fundo LARANJA indicam sinalização temporária de obras.',
+          'Pegadinha visual: (a) R-6a ("Proibido Estacionar"): círculo com UMA faixa diagonal vermelha sobre a letra "E" — permite parar momentaneamente para embarque/desembarque! (b) R-6b ("Estacionamento Regulamentado"): letra "E" em fundo branco com orla vermelha e sem tarja, indicando área permitida (muitas vezes com informação adicional de horário/vaga). (c) R-6c ("Proibido Parar e Estacionar"): círculo com DUAS faixas cruzadas em "X" vermelho sobre a letra "E" — proíbe inclusive imobilização rápida para embarque/desembarque! Além disso, placas de advertência com fundo LARANJA indicam sinalização temporária de obras.',
         pontosChave: [
           '1 risco diagonal (R-6a): proibido ESTACIONAR (parada para embarque/desembarque é permitida!).',
           '2 riscos em X (R-6c): proibido PARAR E ESTACIONAR (nem para embarque rápido!).',

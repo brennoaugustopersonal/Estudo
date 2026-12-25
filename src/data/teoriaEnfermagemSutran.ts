@@ -314,7 +314,7 @@ export const TEORIA_ENFERMAGEM_SUTRAN: ModuloDisciplinaTeoria[] = [
           {
             titulo: '4. Penalidades Éticas, Competência COREN vs COFEN e Piso (Lei 14.434/22)',
             conteudo:
-              'As penalidades previstas no Art. 108 da Resolução COFEN nº 564/2017 são cinco: (1) Advertência verbal (admoestação reservada registrada no prontuário do inscrito); (2) Multa (1 a 10 vezes o valor da anuidade); (3) Censura (repreensão divulgada em publicações oficiais); (4) Suspensão do exercício profissional (até 90 dias); e (5) Cassação do direito ao exercício profissional (perda do registro, por até 30 anos). Pegadinha clássica: o COREN aplica advertência verbal, multa, censura e suspensão; já a CASSAÇÃO é competência exclusiva do COFEN! Quanto à Lei nº 14.434/2022, o Piso Nacional da Enfermagem fixou R$ 4.750 (Enfermeiro), 70% para Técnico (R$ 3.325) e 50% para Auxiliar/Parteira (R$ 2.375).',
+              'As penalidades previstas no Art. 108 da Resolução COFEN nº 564/2017 são cinco: (1) Advertência verbal (admoestação reservada registrada no prontuário do inscrito); (2) Multa (1 a 10 vezes o valor da anuidade); (3) Censura (repreensão divulgada em publicações oficiais); (4) Suspensão do exercício profissional (até 90 dias); e (5) Cassação do direito ao exercício profissional (perda do registro, por até 30 anos). Pegadinha: o COREN aplica advertência verbal, multa, censura e suspensão; já a CASSAÇÃO é competência exclusiva do COFEN! Quanto à Lei nº 14.434/2022, o Piso Nacional da Enfermagem fixou R$ 4.750 (Enfermeiro), 70% para Técnico (R$ 3.325) e 50% para Auxiliar/Parteira (R$ 2.375).',
             pontosChave: [
               '5 penalidades: Advertência verbal, Multa (1–10 anuidades), Censura, Suspensão (até 90 dias) e Cassação (até 30 anos).',
               'Cassação = exclusiva do COFEN; demais penalidades = COREN.',
@@ -883,7 +883,7 @@ export const TEORIA_ENFERMAGEM_SUTRAN: ModuloDisciplinaTeoria[] = [
           },
         ],
         exemploAplicado: {
-          titulo: 'Questão Clássica — Gotejamento em Macrogotas e Dose de Antibiótico',
+          titulo: 'Questão — Gotejamento em Macrogotas e Dose de Antibiótico',
           cenario:
             'Prescrição médica: 1.000 mL de SF 0,9% para correr em 8 horas (macrogotas/min) e Ceftriaxona 500 mg EV (disponível frasco de 1 g diluído em 10 mL).',
           analisePassoAPasso: [
@@ -1131,7 +1131,7 @@ export const TEORIA_ENFERMAGEM_SUTRAN: ModuloDisciplinaTeoria[] = [
           {
             sigla: 'SEM AAS/AINE',
             significado: 'Na suspeita de dengue, vedado AAS e anti-inflamatórios não esteroides',
-            aplicacao: 'Pegadinha clássica em prescrições de arboviroses.',
+            aplicacao: 'Pegadinha em prescrições de arboviroses.',
           },
         ],
         exemploAplicado: {

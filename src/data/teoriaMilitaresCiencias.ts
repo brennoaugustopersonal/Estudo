@@ -222,7 +222,7 @@ export const TEORIA_MILITARES_CIENCIAS: ModuloDisciplinaTeoria[] = [
             '2. Diluição: M₁·V₁ = M₂·V₂ ⇒ 1,0 × 200 = M₂ × 1.000 ⇒ M₂ = 0,2 mol/L.',
             '3. Note que o volume aumentou 5×, logo a molaridade dividiu por 5 (1,0 / 5 = 0,2 mol/L).',
           ],
-          conclusaoBanca: 'Questão clássica combinando cálculo rápido de diluição e identificação visual de risco químico.',
+          conclusaoBanca: 'Questão combinando cálculo rápido de diluição e identificação visual de risco químico.',
         },
         pegadinhasComparadas: [
           {
@@ -399,7 +399,7 @@ export const TEORIA_MILITARES_CIENCIAS: ModuloDisciplinaTeoria[] = [
           '1ª Lei da Termodinâmica: ΔU = Q − W (variação da energia interna = calor − trabalho)',
         ],
         resumoDoutrinario:
-          'Compreender como o calor se propaga em uma edificação é essencial para o bombeiro militar evitar o alastramento do fogo e proteger-se da irradiação térmica (flashover). Nas provas do PAES/UEMA e CBMs, os cálculos de calor sensível/latente, curva de aquecimento e trocas de calor (ΣQ = 0) figuram entre os mais frequentes.',
+          'Compreender como o calor se propaga em uma edificação é essencial para o bombeiro militar evitar o alastramento do fogo e proteger-se da irradiação térmica (flashover). Nas provas do PAES/UEMA e CBMs, os cálculos de calor sensível/latente, curva de aquecimento e trocas de calor (ΣQ = 0) merecem treino.',
         secoesDoutrina: [
           {
             titulo: '1. Escalas Termométricas e Variações de Temperatura',
@@ -684,7 +684,7 @@ export const TEORIA_MILITARES_CIENCIAS: ModuloDisciplinaTeoria[] = [
             '2. A velocidade dobrou (36 → 72 km/h, ou 10 → 20 m/s).',
             '3. Como d é proporcional a v₀², a distância multiplica por 2² = 4 ⇒ d = 4 × 10 = 40 m!',
           ],
-          conclusaoBanca: 'Questão clássica interdisciplinar entre Física e Direção Defensiva.',
+          conclusaoBanca: 'Questão interdisciplinar entre Física e Direção Defensiva.',
         },
         pegadinhasComparadas: [
           {

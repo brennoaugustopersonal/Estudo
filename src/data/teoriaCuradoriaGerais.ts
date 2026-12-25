@@ -59,7 +59,7 @@ export const CURADORIA_GERAIS: Record<string, CuradoriaTopicoTeoria> = {
       linhas: [
         ['Estrada de Ferro Carajás (EFC)', 'Liga as minas de Carajás (PA) ao terminal da Ponta da Madeira, em São Luís', 'Escoamento de minério e cargas gerais'],
         ['Ferrovia Norte-Sul', 'Atravessa o oeste maranhense e se conecta à EFC em Açailândia', 'Corredor de grãos do Centro-Oeste'],
-        ['Porto do Itaqui (São Luís)', 'Porto público de águas profundas', 'Exportação de grãos, combustíveis e minério'],
+        ['Porto do Itaqui (São Luís)', 'Porto público de águas profundas', 'Exporta grãos e minério; recebe combustíveis e fertilizantes'],
         ['Rio Tocantins', 'Banha Imperatriz e marca a divisa oeste com o Tocantins', 'Hidrovia e geração de energia (UHE Estreito)'],
         ['Rio Parnaíba', 'Divisa leste com o Piauí', 'Forma o Delta do Parnaíba'],
         ['Região Metropolitana do Sudoeste Maranhense', 'Criada pela LC estadual 89/2005', 'Imperatriz é o município-polo'],

@@ -828,7 +828,7 @@ const DIPLOMAS_LEI_SECA_RAW: DiplomaLegal[] = [
     esfera: 'FEDERAL',
     ultimaAtualizacao: 'Atualizado Lei 14.478/22 (Ativos Virtuais) e RE 635.659 STF',
     resumoEstrategico:
-      'Tema obrigatório em Polícia Federal, PCMA, PMMA e Polícia Penal. Domine o tráfico privilegiado (art. 33 § 4º — não hediondo), os prazos do IP de drogas (30+30 preso / 90+90 solto), a descriminalização administrativa do porte de maconha até 40g (STF 2024) e a lavagem de 3ª geração com criptoativos.',
+      'Tema presente nos editais de Polícia Federal, PCMA, PMMA e Polícia Penal. Domine o tráfico privilegiado (art. 33 § 4º — não hediondo), os prazos do IP de drogas (30+30 preso / 90+90 solto), a descriminalização administrativa do porte de maconha até 40g (STF 2024) e a lavagem de 3ª geração com criptoativos.',
     concursosAlvo: ['pf-agente', 'pcma-investigador', 'pmma-soldado', 'policia-penal'],
     artigos: [
       {

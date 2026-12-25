@@ -240,7 +240,7 @@ export const TEORIA_APROFUNDAMENTO_PF: Record<string, ConteudoAprofundadoTopico>
       },
     ],
     exemploAplicado: {
-      titulo: 'Questão Clássica CEBRASPE PF — Transformação Linear e Coeficiente de Variação',
+      titulo: 'Questão CEBRASPE PF — Transformação Linear e Coeficiente de Variação',
       cenario:
         'Uma amostra de salários em uma delegacia apresenta Média = R$ 8.000 e Desvio-Padrão = R$ 1.600. Concede-se reajuste composto por 10% de aumento sobre o valor atual mais um auxílio fixo de R$ 500 para cada servidor.',
       analisePassoAPasso: [

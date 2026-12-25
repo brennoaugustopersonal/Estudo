@@ -516,7 +516,7 @@ export const LessonView: React.FC = () => {
 
             {/* Armadilhas Frequentes */}
             <div className="space-y-3">
-              <h3 className="font-bold text-slate-900 text-sm">Pegadinhas mais comuns</h3>
+              <h3 className="font-bold text-slate-900 text-sm">Pegadinhas</h3>
               {AULA_CRASE_COMPLETA.aplicacaoBanca.armadilhasFrequentes.map((arm, i) => (
                 <div key={i} className="bg-amber-50/60 border border-amber-200 rounded-lg p-4 text-sm space-y-1.5">
                   <span className="font-bold text-amber-950 text-sm block">#{i + 1} {arm.armadilha}</span>

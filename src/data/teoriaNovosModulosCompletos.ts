@@ -241,7 +241,7 @@ export const TEORIA_NOVOS_MODULOS_COMPLETOS: ModuloDisciplinaTeoria[] = [
             pegadinha: 'No choque entre um caminhão e uma moto, o caminhão aplica uma força muito maior sobre a moto.',
           },
           {
-            certo: 'Força centrípeta é uma resultante que aponta para o centro da trajetória, exercida pelo atrito (curva plana).',
+            certo: 'Em referencial inercial não há força centrífuga. Na curva plana, a resultante é a centrípeta: aponta para o centro e é exercida pelo atrito.',
             pegadinha: 'A força centrífuga é uma força real que empurra o carro para fora da curva em referenciais inerciais.',
           },
           {
@@ -483,7 +483,7 @@ export const TEORIA_NOVOS_MODULOS_COMPLETOS: ModuloDisciplinaTeoria[] = [
             pegadinha: 'Os retrovisores externos utilizam espelhos côncavos para ampliar a imagem dos veículos que se aproximam.',
           },
           {
-            certo: 'No princípio de Pascal, a variação de pressão é transmitida integralmente, multiplicando a força na razão das áreas.',
+            certo: 'O freio hidráulico multiplica a força, mas conserva a energia: o êmbolo que recebe a força maior percorre distância menor.',
             pegadinha: 'O sistema de freio hidráulico viola a conservação de energia ao multiplicar a força em 10 vezes.',
           },
           {
@@ -544,7 +544,7 @@ export const TEORIA_NOVOS_MODULOS_COMPLETOS: ModuloDisciplinaTeoria[] = [
             conteudo:
               'Entre os deveres fundamentais destacam-se: desempenhar a tempo as atribuições; ser probo, reto, leal e justo; tratar cuidadosamente os usuários, aperfeiçoando o processo de comunicação; ter consciência de que seu trabalho é regido por princípios éticos que se materializam na adequada prestação dos serviços; comunicar imediatamente a superiores qualquer ato contrário ao interesse público; e ser assíduo e frequente. Entre as VEDAÇÕES mais importantes em prova: usar o cargo para obter favorecimento para si ou outrem; prejudicar deliberadamente a reputação de outros servidores; ser conivente com erro ou infração; usar artifícios para procrastinar o exercício regular de direito; deixar de utilizar os avanços técnicos/científicos ao seu alcance; apresentar-se embriagado no serviço OU habitualmente fora dele; e exercer atividade profissional aética.',
             pontosChave: [
-              'Atenção: apresentar-se embriagado HABITUALMENTE fora do serviço também é vedação ética (item clássico CEBRASPE)!',
+              'Atenção: apresentar-se embriagado HABITUALMENTE fora do serviço também é vedação ética (item no estilo CEBRASPE)!',
               'Deixar o cidadão esperando em filas ou causar atraso injustificado é considerado grave dano moral.',
             ],
           },
@@ -645,7 +645,7 @@ export const TEORIA_NOVOS_MODULOS_COMPLETOS: ModuloDisciplinaTeoria[] = [
           'Código de Conduta dos Funcionários Responsáveis pela Aplicação da Lei (ONU, 1979)',
         ],
         resumoDoutrinario:
-          'A integridade policial integra Decreto 1.171/94, Lei 8.027/90, Conflito de Interesses (12.813/13) e Lei de Acesso à Informação (12.527/11). Em provas federais, memorizar os prazos exatos de sigilo da LAI (25/15/5 anos) e o conceito objetivo de conflito de interesses (independe de lesão efetiva ao patrimônio) evita os erros mais comuns.',
+          'A integridade policial integra Decreto 1.171/94, Lei 8.027/90, Conflito de Interesses (12.813/13) e Lei de Acesso à Informação (12.527/11). Em provas federais, memorizar os prazos exatos de sigilo da LAI (25/15/5 anos) e o conceito objetivo de conflito de interesses (independe de lesão efetiva ao patrimônio) evita erros.',
         secoesDoutrina: [
           {
             titulo: '1. Lei nº 8.027/1990 — Condutas Puníveis e Dever de Urbanidade',
@@ -1350,13 +1350,13 @@ export const TEORIA_NOVOS_MODULOS_COMPLETOS: ModuloDisciplinaTeoria[] = [
         titulo: 'Dissertação Policial: Estrutura, Tópicos do Espelho e Nota Máxima',
         subtitulo: 'Fórmula de Cálculo CEBRASPE (NC − 2×NE/TL), Parágrafos de Desenvolvimento e Repertório',
         artigosOuFundamentos: [
-          'Fórmula clássica CEBRASPE (discursiva de 30 linhas): NPD = NC − 2 × (NE ÷ TL) — cada erro pesa conforme o nº de linhas!',
+          'Fórmula CEBRASPE (discursiva de 30 linhas): NPD = NC − 2 × (NE ÷ TL) — cada erro pesa conforme o nº de linhas!',
           'Regra de ouro: responda TODOS os tópicos da coletânea na ordem exata, em parágrafos dedicados e claros',
           'Evite períodos excessivamente longos (máximo 3 linhas por período) e rasuras (risco simples horizontal)',
           'Não copie trechos literais dos textos motivadores (zero valor de autoria e possível desconto)',
         ],
         resumoDoutrinario:
-          'A prova discursiva costuma decidir a classificação final em PF, PRF, PCMA, PC-TO e Polícia Penal. No CEBRASPE, a nota de CONTEÚDO vale muito mais que a perfeição gramatical isolada — um texto com excelente estrutura e 100% dos tópicos atendidos supera facilmente um texto lindo que tangenciou um subitem!',
+          'A prova discursiva pode decidir a classificação final em PF, PRF, PCMA, PC-TO e Polícia Penal. No CEBRASPE, a nota de CONTEÚDO vale muito mais que a perfeição gramatical isolada — um texto com excelente estrutura e 100% dos tópicos atendidos supera facilmente um texto lindo que tangenciou um subitem!',
         secoesDoutrina: [
           {
             titulo: '1. Como Funciona a Correção do CEBRASPE e de bancas como a FGV',

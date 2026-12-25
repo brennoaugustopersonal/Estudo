@@ -1139,7 +1139,7 @@ const CADERNOS_COMPLETOS_RAW: CadernoCompletoRaw[] = [
         gabaritoOficial: 'C',
         explicacao: 'Art. 261, § 5º, CTB (Lei 14.071/2020): para o condutor EAR, o limite é SEMPRE 40 pontos em 12 meses, independentemente de quantas infrações gravíssimas tenha cometido.',
         conceitoChave: 'Regra diferenciada de 40 pontos para condutor EAR',
-        padraoCobranca: 'Pegadinha clássica da Lei 14.071/20',
+        padraoCobranca: 'Pegadinha da Lei 14.071/20',
         padraoErroExplorado: 'Aplicar o escalonamento 20/30/40 ao motorista EAR.',
         armadilhaIdentificada: 'O escalonamento 20/30/40 vale para condutor comum; EAR = 40 pontos fixos.',
         estrategiaResolucao: 'Leu EAR na CNH? Marque 40 pontos independente das gravíssimas.',

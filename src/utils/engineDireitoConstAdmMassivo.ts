@@ -160,7 +160,7 @@ const CASOS_REMEDIOS: CasoRemedio[] = [
     fundamento: 'Art. 5º, XXXIV, b, e LXIX, da CF/88',
     detalheChave: 'O direito à certidão é líquido e certo, e a recusa se ataca por mandado de segurança. O habeas data serve para conhecer ou corrigir dados, não para obter certidão.',
     distratores: [
-      ['Cabe habeas data', 'É a troca mais comum. Pedido de certidão negado se resolve por mandado de segurança.'],
+      ['Cabe habeas data', 'É uma troca a evitar. Pedido de certidão negado se resolve por mandado de segurança.'],
       ['Cabe habeas corpus', 'Não há ameaça à liberdade de locomoção.'],
       ['Cabe mandado de injunção', 'O direito de obter certidão já pode ser exercido. Não falta norma.'],
     ],

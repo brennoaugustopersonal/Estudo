@@ -79,7 +79,7 @@ export const PERFIS_BANCAS: Record<BancaPerfilKey, PerfilBanca> = {
         exemploReal:
           'Narrar prisão em flagrante perfeita e concluir que o investigado não terá direito à audiência de custódia se a pena máxima for superior a 4 anos.',
         comoIdentificar:
-          'Divida a assertiva em duas partes: o fato narrado e o desfecho normativo. A armadilha quase sempre está na última oração.',
+          'Divida a assertiva em duas partes: o fato narrado e o desfecho normativo. Confira com cuidado a última oração.',
       },
       {
         mecanismo: 'Generalização Indevida de Regra Excepcional',

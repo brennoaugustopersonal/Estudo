@@ -413,7 +413,7 @@ export const TEORIA_MESTRE_DIREITO_B: Record<string, ComplementoMestreTopico> = 
       {
         titulo: '4. Crimes Hediondos por Equiparação vs. Homicídios e Crimes Patrimoniais',
         conteudo:
-          'São EQUIPARADOS a hediondos (3T): Tortura, Tráfico (exceto privilegiado!) e Terrorismo. Atenção aos crimes QUE NÃO SÃO hediondos (pegadinha clássica!): homicídio simples (salvo grupo de extermínio!), homicídio qualificado-privilegiado, associação para o tráfico (art. 35), porte ilegal de arma de fogo de uso PERMITIDO (art. 14), aborto e tráfico privilegiado!',
+          'São EQUIPARADOS a hediondos (3T): Tortura, Tráfico (exceto privilegiado!) e Terrorismo. Atenção aos crimes QUE NÃO SÃO hediondos (pegadinha!): homicídio simples (salvo grupo de extermínio!), homicídio qualificado-privilegiado, associação para o tráfico (art. 35), porte ilegal de arma de fogo de uso PERMITIDO (art. 14), aborto e tráfico privilegiado!',
       },
       {
         titulo: '5. Prisão Temporária em Crimes Hediondos (30 + 30 dias)',

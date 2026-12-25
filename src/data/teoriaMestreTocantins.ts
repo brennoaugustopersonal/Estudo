@@ -147,7 +147,7 @@ export const TEORIA_MESTRE_TOCANTINS: Record<string, ComplementoMestreTopico> = 
       {
         titulo: '5. Organização Política, Divisão Regional e Limites Interestaduais',
         conteudo:
-          'O Tocantins possui 139 municípios e faz divisa com SEIS estados brasileiros: Goiás (ao sul), Mato Grosso (a oeste), Pará (a noroeste/norte), Maranhão (a nordeste/norte), Piauí (a leste) e Bahia (a sudeste/leste). Atenção à pegadinha geográfica clássica: o Tocantins pertence à REGIÃO NORTE do Brasil (IBGE), embora apresente fortes características ambientais de transição entre Cerrado e Amazônia! O estado é governado segundo a Constituição Estadual de 5 de outubro de 1989, com Poder Legislativo unicameral (Assembleia Legislativa — 24 deputados estaduais).',
+          'O Tocantins possui 139 municípios e faz divisa com SEIS estados brasileiros: Goiás (ao sul), Mato Grosso (a oeste), Pará (a noroeste/norte), Maranhão (a nordeste/norte), Piauí (a leste) e Bahia (a sudeste/leste). Atenção à pegadinha geográfica: o Tocantins pertence à REGIÃO NORTE do Brasil (IBGE), embora apresente fortes características ambientais de transição entre Cerrado e Amazônia! O estado é governado segundo a Constituição Estadual de 5 de outubro de 1989, com Poder Legislativo unicameral (Assembleia Legislativa — 24 deputados estaduais).',
         pontosChave: [
           'Região IBGE do TO = NORTE (e não Centro-Oeste, como Goiás!).',
           '6 vizinhos do TO: GO, MT, PA, MA, PI, BA (139 municípios).',

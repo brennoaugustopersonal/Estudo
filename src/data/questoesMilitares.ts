@@ -638,7 +638,7 @@ export const QUESTOES_MILITARES: Questao[] = [
       { texto: '60 compressões/min, profundidade de 4 cm, relação 5:1.', just: 'Padrão completamente obsoleto.' },
     ],
     explicacao:
-      'Pegadinha clássica de APH: em ADULTOS, a relação é SEMPRE 30:2 (seja com 1 ou 2 socorristas). Apenas em crianças/lactentes muda para 15:2 quando há 2 socorristas. Frequência: 100 a 120 compressões/min. Profundidade: 5 a 6 cm.',
+      'Pegadinha de APH: em ADULTOS, a relação é SEMPRE 30:2 (seja com 1 ou 2 socorristas). Apenas em crianças/lactentes muda para 15:2 quando há 2 socorristas. Frequência: 100 a 120 compressões/min. Profundidade: 5 a 6 cm.',
     conceitoChave: 'AHA Adulto: 100–120/min, 5–6 cm, 30:2 (mesmo com 2 socorristas).',
     armadilha: 'Marcar 15:2 para adulto só porque o enunciado citou "dois socorristas".',
     estrategia: 'Adulto = 30:2 sempre; Criança/Lactente = 30:2 (1 socorrista) ou 15:2 (2 socorristas).',

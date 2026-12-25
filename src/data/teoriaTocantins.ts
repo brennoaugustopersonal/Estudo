@@ -293,7 +293,7 @@ export const TEORIA_MODULOS_TOCANTINS: ModuloDisciplinaTeoria[] = [
           {
             sigla: 'BANANAL = ARAGUAIA + JAVAÉS',
             significado: 'Rios formadores da maior ilha fluvial do mundo',
-            aplicacao: 'Elimina na hora a pegadinha clássica de atribuir a Ilha do Bananal ao Rio Tocantins.',
+            aplicacao: 'Elimina na hora a pegadinha de atribuir a Ilha do Bananal ao Rio Tocantins.',
           },
         ],
         dicasProva: [
@@ -682,7 +682,7 @@ export const TEORIA_MODULOS_TOCANTINS: ModuloDisciplinaTeoria[] = [
         ],
         tabelaComparativa: {
           titulo: 'Quadro Resumo — 4 Leis Penais Especiais na PC-TO',
-          colunas: ['Lei Especial', 'Regra de Ouro', 'Pegadinha Clássica'],
+          colunas: ['Lei Especial', 'Regra de Ouro', 'Pegadinha'],
           linhas: [
             ['Abuso (13.869/19)', 'Dolo específico obrigatório; busca 21h–5h', 'Admitir modalidade culposa (não existe!).'],
             ['Drogas (11.343/06)', 'Tráfico privilegiado não é hediondo', 'Dizer que art. 28 gera prisão em flagrante.'],

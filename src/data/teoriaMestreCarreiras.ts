@@ -168,14 +168,14 @@ export const TEORIA_MESTRE_CARREIRAS: Record<string, ComplementoMestreTopico> = 
           'A posição estratégica da região Tocantina maranhense decorre da convergência de modais de alta capacidade: (i) rodovias federais BR-010 (eixo norte-sul Belém–Brasília), BR-222 (ligação Açailândia–Fortaleza/São Luís) e BR-230 (Transamazônica, iniciada em Cabedelo/PB e cortando o sul do MA); (ii) Ferrovia Norte-Sul (FNS), operando o trecho de Porto Nacional (TO) a Açailândia (MA), com pátio multimodal em Porto Franco/Imperatriz; (iii) Estrada de Ferro Carajás (EFC), que transporta minério de ferro de Parauapebas (PA) passando por Açailândia até o Complexo Portuário do Itaqui e Ponta da Madeira, em São Luís. Esse corredor escoa grãos do MATOPIBA (soja e milho), celulose (Imperatriz), minérios e ferro-gusa.',
         pontosChave: [
           'EFC (Estrada de Ferro Carajás): escoamento de minério de ferro de Carajás (PA) ao porto de Ponta da Madeira (MA).',
-          'Porto do Itaqui (São Luís): calado profundo natural (~18 m+) e forte posição para exportação de grãos e combustíveis.',
+          'Porto do Itaqui (São Luís): calado profundo natural (~18 m+) e forte posição para exportar grãos e celulose e receber combustíveis.',
           'Imperatriz e Açailândia: polos complementares (celulose/comércio/serviços em Imperatriz; siderurgia/entroncamento ferroviário em Açailândia).',
         ],
       },
       {
         titulo: '5. Reorganização Regional IBGE 2017 e Divisão Sócio-Econômica Estadual',
         conteudo:
-          'Desde 2017, o IBGE substituiu as antigas mesorregiões e microrregiões por Regiões Geográficas Intermediárias (RGI) e Imediatas. No Maranhão, destacam-se cinco RGIs: São Luís, Santa Inês, Caxias, Presidente Dutra e Imperatriz (esta última agregando o sudoeste maranhense, abrangendo regiões imediatas como Imperatriz, Açailândia, Balsas e Barra do Corda). Em concursos regionais, é essencial distinguir a Região Metropolitana do Sudoeste Maranhense (criada por lei estadual complementar com polo em Imperatriz) do conceito estadual da Grande Ilha (São Luís, São José de Ribamar, Paço do Lumiar e Raposa).',
+          'Desde 2017, o IBGE substituiu as antigas mesorregiões e microrregiões por Regiões Geográficas Intermediárias (RGI) e Imediatas. No Maranhão, destacam-se cinco RGIs: São Luís, Santa Inês–Bacabal, Caxias, Presidente Dutra e Imperatriz (esta última agregando o sudoeste maranhense, abrangendo regiões imediatas como Imperatriz, Açailândia, Balsas e Barra do Corda). Em concursos regionais, é essencial distinguir a Região Metropolitana do Sudoeste Maranhense (criada por lei estadual complementar com polo em Imperatriz) do conceito estadual da Grande Ilha (São Luís, São José de Ribamar, Paço do Lumiar e Raposa).',
         pontosChave: [
           'Divisão IBGE vigente (2017): Regiões Geográficas Intermediárias e Imediatas (não mais meso/microrregiões).',
           'Fronteira agrícola MATOPIBA: Maranhão (sul), Tocantins, Piauí e Bahia.',
@@ -224,7 +224,7 @@ export const TEORIA_MESTRE_CARREIRAS: Record<string, ComplementoMestreTopico> = 
     ],
     pegadinhasExtras: [
       {
-        certo: 'A Lei 13.022/2014 estabelece como princípio mínimo o patrulhamento preventivo e o uso progressivo da força.',
+        certo: 'Os princípios mínimos do art. 3º da Lei 13.022/2014 são proteção dos direitos humanos, preservação da vida, patrulhamento preventivo, compromisso com a evolução social da comunidade e uso progressivo da força.',
         pegadinha: 'Incluir "hierarquia e disciplina militares" ou "investigação de crimes locais" entre os princípios mínimos do art. 3º.',
       },
       {

@@ -362,7 +362,7 @@ export const QUESTOES_SUTRAN_ENFERMAGEM: Questao[] = [
     historicoAlteracao: 'Questão matemática conferida pelas fórmulas oficiais de enfermagem.',
     foiAnulada: false,
     explicacao:
-      'Aplicando a fórmula de macrogotas por minuto quando o tempo está em horas: G = Volume (mL) ÷ (Tempo em horas × 3). Substituindo os valores: G = 1.000 ÷ (8 × 3) = 1.000 ÷ 24 = 41,666... Arredondando para o inteiro mais próximo (pois a fração é ≥ 0,5), obtemos exatamente 42 macrogotas/min. Repare que a alternativa D (125) corresponde ao valor em MICROGOTAS (1.000 ÷ 8 = 125 mcgts/min), uma das pegadinhas clássicas mais frequentes em provas de Técnico de Enfermagem.',
+      'Aplicando a fórmula de macrogotas por minuto quando o tempo está em horas: G = Volume (mL) ÷ (Tempo em horas × 3). Substituindo os valores: G = 1.000 ÷ (8 × 3) = 1.000 ÷ 24 = 41,666... Arredondando para o inteiro mais próximo (pois a fração é ≥ 0,5), obtemos exatamente 42 macrogotas/min. Repare que a alternativa D (125) corresponde ao valor em MICROGOTAS (1.000 ÷ 8 = 125 mcgts/min), uma pegadinha possível em provas de Técnico de Enfermagem.',
     justificativaAlternativas: {
       A: 'INCORRETA. 21 gts/min corresponderia a apenas 500 mL em 8 horas.',
       B: 'CORRETA. 1.000 ÷ 24 = 41,67 ≈ 42 macrogotas/min.',

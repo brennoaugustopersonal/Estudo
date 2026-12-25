@@ -338,7 +338,7 @@ export const TEORIA_APROFUNDAMENTO_CONST: Record<string, ConteudoAprofundadoTopi
       {
         sigla: 'EC 131 = Múltipla Cidadania Permitida | Tema 370 = Pena Alternativa Suspende Voto',
         significado: 'Duas atualizações vitais dos Arts. 12 e 15 da CF/88.',
-        aplicacao: 'Neutraliza pegadinhas clássicas sobre perda de cidadania e suspensão eleitoral.',
+        aplicacao: 'Neutraliza pegadinhas sobre perda de cidadania e suspensão eleitoral.',
       },
     ],
     dicasProva: [

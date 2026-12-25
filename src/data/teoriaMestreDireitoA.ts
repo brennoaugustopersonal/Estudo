@@ -330,7 +330,7 @@ export const TEORIA_MESTRE_DIREITO_A: Record<string, ComplementoMestreTopico> = 
     ],
     pegadinhasExtras: [
       {
-        certo: 'No peculato culposo, a reparação do dano anterior à sentença irrecorrível extingue a punibilidade; se posterior, reduz a pena de metade.',
+        certo: 'Só no peculato culposo a reparação do dano anterior à sentença irrecorrível extingue a punibilidade; se posterior, reduz a pena de metade. No doloso, a reparação voluntária até o recebimento da denúncia pode apenas reduzir a pena (art. 16 do CP).',
         pegadinha: 'No peculato doloso, o ressarcimento integral antes da denúncia extingue automaticamente a punibilidade.',
       },
       {

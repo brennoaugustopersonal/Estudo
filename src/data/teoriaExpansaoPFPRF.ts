@@ -405,7 +405,7 @@ export const TEORIA_EXPANSAO_PF_PRF: Record<string, TopicoTeoriaItem[]> = {
         {
           sigla: 'I = F·Δt (Mais tempo, Menos força)',
           significado: 'Airbag e para-choque deformável aumentam o tempo de colisão (Δt) mantendo o mesmo ΔQ, logo diminuem drasticamente a força de impacto no corpo.',
-          aplicacao: 'Questão clássica do CEBRASPE afirmando que o airbag diminui o impulso (ERRADO — o impulso ΔQ é o mesmo, o que diminui é a FORÇA MÉDIA!).',
+          aplicacao: 'Questão do CEBRASPE afirmando que o airbag diminui o impulso (ERRADO — o impulso ΔQ é o mesmo, o que diminui é a FORÇA MÉDIA!).',
         },
       ],
       dicasProva: [

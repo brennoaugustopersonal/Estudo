@@ -34,7 +34,7 @@ export const TEORIA_EXPANSAO_PROFUNDA_2: Record<string, TopicoTeoriaItem[]> = {
         'Regime Inicial: STF declarou inconstitucional o regime inicialmente fechado obrigatório (HC 111.840) — aplica-se o Art. 33 do CP',
       ],
       resumoDoutrinario:
-        'A Lei 8.072/90 sofreu sucessivas ampliações pelo Pacote Anticrime (13.964/19), pela Lei 14.811/24 (crimes graves contra crianças/adolescentes como pornografia infantil, tráfico de crianças e indução ao suicídio via rede) e pela Lei 14.994/24 (Feminicídio autônomo no Art. 121-A CP). Lembre-se da pegadinha clássica: o Art. 1º, parágrafo único, inclui posse/porte ilegal de arma de fogo de USO PROIBIDO (e NÃO mais de uso restrito de forma genérica), além de comércio ilegal e tráfico internacional de armas.',
+        'A Lei 8.072/90 sofreu sucessivas ampliações pelo Pacote Anticrime (13.964/19), pela Lei 14.811/24 (crimes graves contra crianças/adolescentes como pornografia infantil, tráfico de crianças e indução ao suicídio via rede) e pela Lei 14.994/24 (Feminicídio autônomo no Art. 121-A CP). Lembre-se da pegadinha: o Art. 1º, parágrafo único, inclui posse/porte ilegal de arma de fogo de USO PROIBIDO (e NÃO mais de uso restrito de forma genérica), além de comércio ilegal e tráfico internacional de armas.',
       armadilhaBanca:
         'Afirmar que homicídio simples é sempre hediondo (só quando praticado em atividade típica de grupo de extermínio!), que hediondo proíbe liberdade provisória ou que impõe regime inicial fechado obrigatório.',
       questoesRelacionadasIds: [],
@@ -340,7 +340,7 @@ export const TEORIA_EXPANSAO_PROFUNDA_2: Record<string, TopicoTeoriaItem[]> = {
         'Região Metropolitana do Sudoeste Maranhense (RMSM): Criada pela LC Estadual nº 89/2005, tendo Imperatriz como município-polo regional',
       ],
       resumoDoutrinario:
-        'A posição geográfica estratégica do Maranhão — ponte entre a Amazônia Legal e o Nordeste — torna a logística e os biomas temas centrais nas provas da PMMA, Polícia Penal MA, PCMA, GMI e SETRAN Imperatriz. Imperatriz lidera a Região Metropolitana do Sudoeste Maranhense (RMSM), servida pela BR-010 (Belém-Brasília), BR-226 e proximidade estratégica da Ferrovia Norte-Sul e da EFC (em Açailândia), consolidando-se como principal entreposto comercial, universitário e de saúde do sul do estado, sul do Pará e norte do Tocantins.',
+        'A posição geográfica estratégica do Maranhão — ponte entre a Amazônia Legal e o Nordeste — torna a logística e os biomas temas de estudo para PMMA, Polícia Penal MA, PCMA, GMI e SETRAN Imperatriz. Imperatriz lidera a Região Metropolitana do Sudoeste Maranhense (RMSM), servida pela BR-010 (Belém-Brasília) e com proximidade estratégica da Ferrovia Norte-Sul e da EFC (em Açailândia), consolidando-se como principal entreposto comercial, universitário e de saúde do sul do estado, sul do Pará e norte do Tocantins.',
       armadilhaBanca:
         'Trocar o Rio Itapecuru ou Mearim pelo Rio Tocantins como divisor natural entre Maranhão e Tocantins, ou excluir o Maranhão da Amazônia Legal (a porção oeste do MA integra a Amazônia Legal!).',
       questoesRelacionadasIds: [],

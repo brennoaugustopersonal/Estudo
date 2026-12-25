@@ -249,7 +249,7 @@ export const MODULO_MEDICINA_LEGAL: ModuloDisciplinaTeoria = {
         ['Li-RAIO, Jelli-FIO', 'Lichtenberg = raio; Jellinek = eletricidade industrial', 'Epônimos da energia elétrica.'],
       ],
       dicas: [
-        'Procure no enunciado a direção do sulco: a resposta costuma estar aí.',
+        'Procure no enunciado a direção do sulco: a resposta pode estar aí.',
         'Pele rosada ou cor de cereja em ambiente fechado: pense em monóxido de carbono.',
       ],
       pegadinhas: [

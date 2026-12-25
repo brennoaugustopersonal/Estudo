@@ -53,7 +53,7 @@ export const TEORIA_EXPANSAO_PROFUNDA_1: Record<string, TopicoTeoriaItem[]> = {
         'Em CEBRASPE, FGV e FCC, são comuns as questões sobre troca de conectivos e sobre vírgulas em orações adjetivas. Lembre-se: "conquanto" e "posto que" são CONCESSIVAS (equivalem a "embora"), jamais conclusivas ou causais; "porquanto" é CAUSAL/EXPLICATIVA (equivale a "porque"). Retirar ou inserir vírgulas em uma oração adjetiva ("Os policiais, que concluíram o curso, foram promovidos" vs "Os policiais que concluíram o curso foram promovidos") mantém a correção gramatical, mas ALTERA O SENTIDO (de totalidade para restrição).',
       tabelaComparativa: {
         titulo: 'Conectivos que Geram Pegadinha',
-        colunas: ['Conectivo', 'Valor Semântico', 'Equivalente Seguro', 'Pegadinha Clássica'],
+        colunas: ['Conectivo', 'Valor Semântico', 'Equivalente Seguro', 'Pegadinha'],
         linhas: [
           ['Conquanto / Malgrado / Posto que', 'Concessão', 'Embora / Ainda que', 'Banca troca por "portanto" (conclusão) ou "porque" (causa)'],
           ['Porquanto', 'Causa / Explicação', 'Porque / Visto que', 'Confundir com "conquanto" (concessivo)'],

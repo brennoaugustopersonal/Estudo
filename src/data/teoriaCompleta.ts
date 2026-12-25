@@ -772,7 +772,7 @@ const TEORIA_BASE_DATA: ModuloDisciplinaTeoria[] = [
           'Lei 10.826/03: Posse irregular (Art. 12 — dentro de casa/trabalho, detenção 1–3a) x Porte ilegal (Art. 14 — fora de casa/via pública, reclusão 2–4a) x Uso restrito/numeração raspada (Art. 16)',
         ],
         resumoDoutrinario:
-          'Nas carreiras policiais, Maria da Penha e Desarmamento figuram entre os tópicos mais frequentes. Na Lei Maria da Penha, memorize o bloco de vedações protetivas do STJ (sem 9.099, sem insignificância, sem cesta básica, lesão corporal incondicionada). No Estatuto do Desarmamento, o divisor central é geográfico: manter arma irregular intramuros (residência ou estabelecimento do qual seja titular) é POSSE (Art. 12); sair com a arma para rua ou carro é PORTE (Art. 14); se a arma for de uso restrito/proibido ou tiver numeração suprimida, incide o Art. 16.',
+          'Nas carreiras policiais, Maria da Penha e Desarmamento merecem atenção. Na Lei Maria da Penha, memorize o bloco de vedações protetivas do STJ (sem 9.099, sem insignificância, sem cesta básica, lesão corporal incondicionada). No Estatuto do Desarmamento, o divisor central é geográfico: manter arma irregular intramuros (residência ou estabelecimento do qual seja titular) é POSSE (Art. 12); sair com a arma para rua ou carro é PORTE (Art. 14); se a arma for de uso restrito/proibido ou tiver numeração suprimida, incide o Art. 16.',
         armadilhaBanca:
           'Pegadinha: cobrar a antiga regra de inafiançabilidade do Art. 14 do Estatuto do Desarmamento — o STF (ADI 3112) declarou essa vedação inconstitucional.',
         questoesRelacionadasIds: ['cebraspe-pcma-maria-penha-01', 'cebraspe-pcma-desarmamento-01'],

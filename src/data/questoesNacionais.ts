@@ -330,7 +330,7 @@ export const QUESTOES_NACIONAIS: Questao[] = [
     conceitoChave: 'Art. 165-A CTB (recusa = infração autônoma constitucional — Tema 1.079 STF) vs Art. 306 CTB (crime exige prova de alteração).',
     padraoCobranca: 'Julgamento C/E padrão Cebraspe combinando texto do CTB e jurisprudência do STF.',
     padraoErroExplorado: 'Confundir a esfera administrativa (recusa basta) com a penal (exige alteração comprovada).',
-    armadilhaIdentificada: 'Candidatos que invocam genericamente o nemo tenetur se detegere costumam marcar Errado ignorando o Tema 1.079 do STF.',
+    armadilhaIdentificada: 'Candidatos que invocam genericamente o nemo tenetur se detegere podem marcar Errado ignorando o Tema 1.079 do STF.',
     estrategiaResolucao: 'Separe sempre: Infração 165-A = recusou, autuou (mesmo sem sinais); Crime 306 = precisa comprovar alteração psicomotora.',
     nivelDificuldade: 'Fácil',
     statusLegislacao: 'VIGENTE',
@@ -399,7 +399,7 @@ export const QUESTOES_NACIONAIS: Questao[] = [
     explicacao:
       'No protocolo XABCDE (PHTLS), a letra "X" representa "eXsanguinating hemorrhage" (hemorragia externa grave/exsanguinante). Como um sangramento arterial massivo pode levar ao óbito em poucos minutos, ele passou a ter prioridade absoluta sobre as vias aéreas (A). As medidas imediatas incluem pressão direta, curativo compressivo, preenchimento de ferida e uso de torniquete em extremidades quando indicado. Os demais itens permanecem: A (Airway + restrição de movimento cervical), B (Breathing/ventilação), C (Circulation/perfusão e demais sangramentos), D (Disability/neurológico) e E (Exposure + prevenção de hipotermia).',
     conceitoChave: 'Sequência XABCDE: X = Hemorragia exsanguinante vem ANTES de A (Vias aéreas).',
-    padraoCobranca: 'Atualização de protocolo PHTLS exigida em praticamente todos os editais de CBM.',
+    padraoCobranca: 'Atualização de protocolo PHTLS aplicada ao atendimento do CBM.',
     padraoErroExplorado: 'Confundir X (exsanguinante) com E (exposição) ou exame de imagem.',
     armadilhaIdentificada: 'A alternativa A descreve corretamente a etapa E (Exposição), tentando confundir pelo som parecido com "X".',
     estrategiaResolucao: 'Lembre-se da ordem vital: primeiro estanca o sangue jorrando (X), depois abre a boca/via aérea (A).',
@@ -547,7 +547,7 @@ export const QUESTOES_NACIONAIS: Questao[] = [
     explicacao:
       'A alternativa C reproduz os requisitos do art. 2º da Lei nº 14.751/2023: oficial da ativa, último posto e QOEM da própria instituição. O dispositivo mantém a condição de forças auxiliares e reserva do Exército. Não estabelece a pena automática sugerida na letra D.',
     conceitoChave: 'Comando: oficial da ativa do último posto, integrante do QOEM da respectiva instituição.',
-    padraoCobranca: 'Norma federal unificadora com cobrança crescente em todas as 27 UFs.',
+    padraoCobranca: 'Norma federal unificadora aplicável em todas as 27 UFs.',
     padraoErroExplorado: 'Trocar os requisitos de comando por livre escolha do governador.',
     armadilhaIdentificada: 'A alternativa D inventa uma punição nacional automática.',
     estrategiaResolucao: 'Confira no art. 2º a situação funcional, o posto e o quadro do comandante.',

@@ -281,7 +281,7 @@ export const CURADORIA_EXATAS: Record<string, CuradoriaTopicoTeoria> = {
     ],
     dicasProva: [
       'Somar uma constante a todos os dados soma o mesmo valor à média e não altera variância nem desvio padrão; multiplicar por k multiplica média e DP por k e a variância por k².',
-      'A mediana exige o rol (dados ordenados): esquecer de ordenar é o erro mais comum.',
+      'A mediana exige o rol (dados ordenados): esquecer de ordenar é um erro a evitar.',
       'Assimetria positiva (à direita): moda < mediana < média; negativa (à esquerda): média < mediana < moda.',
     ],
   },

@@ -55,7 +55,7 @@ export const AULAS_LEGISLACAO_ESPECIAL: TopicoTeoriaItem[] = [
       ],
     },
     mnemonicos: [
-      ['TRANSA MÁX 2, SUSPENDE MÍN 1', 'Transação: pena máxima até 2 anos. Suspensão: pena mínima até 1 ano', 'O erro mais comum da matéria.'],
+      ['TRANSA MÁX 2, SUSPENDE MÍN 1', 'Transação: pena máxima até 2 anos. Suspensão: pena mínima até 1 ano', 'Um erro a evitar.'],
       ['COSEI', 'Celeridade, Oralidade, Simplicidade, Economia processual e Informalidade', 'Critérios do art. 62.'],
     ],
     dicas: [

@@ -758,7 +758,7 @@ export const QUESTOES_EXPANSAO_PCMA_1: Questao[] = [
       E: 'INCORRETA. 60 dias extrapola o prazo ordinário de exercício.',
     },
     conceitoChave: 'Maranhão (Lei 6.107/94): Posse = 30 dias | Exercício = 30 dias (cuidado: na União são 15 dias; em Imperatriz, 5 dias úteis).',
-    padraoCobranca: 'Pegadinha estadual clássica: cobrar os 30 dias da Lei 6.107/94 contra os 15 dias da Lei 8.112/90.',
+    padraoCobranca: 'Pegadinha estadual: cobrar os 30 dias da Lei 6.107/94 contra os 15 dias da Lei 8.112/90.',
     padraoErroExplorado: 'Aplicar automaticamente os 15 dias da Lei 8.112/90 em concurso estadual do Maranhão.',
     armadilhaIdentificada: 'A letra C (15 dias) captura quem só decorou o estatuto federal.',
     estrategiaResolucao: 'Estado do Maranhão (PCMA) = 30 + 30. Município de Imperatriz (GMI/SETRAN) = 30 dias + 5 dias úteis.',

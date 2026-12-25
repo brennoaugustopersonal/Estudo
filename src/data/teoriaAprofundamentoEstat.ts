@@ -132,7 +132,7 @@ export const TEORIA_APROFUNDAMENTO_ESTAT: Record<string, ConteudoAprofundadoTopi
     ],
     pegadinhasComparadas: [
       {
-        certo: 'Aumentar o nível de significância `alfa` sem alterar o tamanho amostral `n` reduz a probabilidade de Erro Tipo II (`beta`) e aumenta o poder do teste.',
+        certo: 'Com a mesma amostra `n`, diminuir `alfa` reduz o Erro Tipo I, mas aumenta o Erro Tipo II (`beta`) e diminui o poder do teste.',
         pegadinha: 'Afirmar que diminuir `alfa` de 5% para 1% reduz simultaneamente os erros Tipo I e Tipo II sem aumentar a amostra `n`.',
       },
       {

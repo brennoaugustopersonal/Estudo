@@ -173,7 +173,7 @@ export function analisarOcorrenciaCrase(ctx: ContextoAnaliseCrase): ResultadoAna
         classificacao: 'OBRIGATORIA',
         justificativaGramatical: 'O termo regente exige preposição "a", que se funde com a letra "a" inicial de aquele(s), aquela(s) ou aquilo (àquele, àquela, àquilo).',
         regraAplicada: 'Fusão da preposição regencial com o pronome demonstrativo que inicia por "a".',
-        pegadinhaBancaComum: 'Candidatos costumam achar que "àquilo" não existe porque "aquilo" é invariável/neutro. Quando há preposição, "àquilo" é obrigatório!',
+        pegadinhaBancaComum: 'Candidatos podem achar que "àquilo" não existe porque "aquilo" é invariável/neutro. Quando há preposição, "àquilo" é obrigatório!',
         testeSubstituicaoValido: true,
         explicacaoTeste: 'Substitua por "a este" ou "a isto": "Obedeceu àquele regulamento" -> "Obedeceu a este regulamento" (virou "a este", logo tem crase).',
       };

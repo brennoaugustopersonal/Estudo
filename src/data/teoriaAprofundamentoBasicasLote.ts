@@ -48,7 +48,7 @@ export const TEORIA_APROFUNDAMENTO_BASICAS_LOTE: Record<string, ConteudoAprofund
       {
         sigla: 'MA-DI-TO (Margem Direita Tocantins)',
         significado: 'Imperatriz está na Margem Direita do Rio Tocantins.',
-        aplicacao: 'Neutraliza a pegadinha clássica de trocar por "margem esquerda" ou "Rio Parnaíba / Mearim".',
+        aplicacao: 'Neutraliza a pegadinha de trocar por "margem esquerda" ou "Rio Parnaíba / Mearim".',
       },
     ],
     dicasProva: [
@@ -286,7 +286,7 @@ export const TEORIA_APROFUNDAMENTO_BASICAS_LOTE: Record<string, ConteudoAprofund
         pegadinha: 'Dizer que o Maranhão aderiu imediatamente no dia 7 de setembro de 1822 sem conflitos armados (ERRADO).',
       },
       {
-        certo: 'O Rio Itapecuru é totalmente maranhense e abastece grande parcela da Região Metropolitana de São Luís.',
+        certo: 'O Rio Parnaíba faz a divisa entre Maranhão e Piauí; quem abastece grande parte de São Luís é o Rio Itapecuru, que corre só no Maranhão.',
         pegadinha: 'Afirmar que o Rio Parnaíba nasce em São Luís e faz divisa entre Maranhão e Pará (ERRADO — divide MA e PI!).',
       },
     ],
@@ -409,7 +409,7 @@ export const TEORIA_APROFUNDAMENTO_BASICAS_LOTE: Record<string, ConteudoAprofund
       },
     ],
     exemploAplicado: {
-      titulo: 'Pegadinha Clássica CEBRASPE — Oração Adjetiva com Vírgula vs Sem Vírgula',
+      titulo: 'Pegadinha CEBRASPE — Oração Adjetiva com Vírgula vs Sem Vírgula',
       cenario:
         'Texto original: "Os agentes que concluíram o curso receberam armamento." A banca propõe reescrever como: "Os agentes, que concluíram o curso, receberam armamento.", afirmando manter correção e sentido.',
       analisePassoAPasso: [
@@ -438,7 +438,7 @@ export const TEORIA_APROFUNDAMENTO_BASICAS_LOTE: Record<string, ConteudoAprofund
         pegadinha: 'Dizer que isolar "que atuaram no caso" por vírgulas preserva exatamente a mesma informação restritiva (ERRADO — muda para explicativa!).',
       },
       {
-        certo: 'No fim da tarde chuvosa de sexta-feira, a equipe encerrou a operação (adjunto adverbial longo anteposto com vírgula obrigatória).',
+        certo: 'A equipe tática designada para a operação na fronteira sul encerrou a missão (não há vírgula entre sujeito e verbo, mesmo com sujeito longo).',
         pegadinha: 'Colocar vírgula solta após sujeito extenso: "A equipe tática designada para a operação na fronteira sul, encerrou a missão" (ERRADO!).',
       },
     ],

@@ -61,7 +61,7 @@ export function gerarQuestoesNormativasEPortugues(): Questao[] {
         justE: `CORRETA. ${f.motivoErro}`,
         conceitoChave: f.conceito,
         armadilha: f.armadilha,
-        estrategia: `Procure a troca mais comum neste tema: ${f.armadilha}`,
+        estrategia: `Procure a troca possível neste tema: ${f.armadilha}`,
         dificuldade: f.dificuldade,
         fonteUrl: f.fonteUrl,
         fonteNome: `Matriz Normativa Vigente — ${f.leiRef}`,

@@ -236,7 +236,7 @@ export function gerarQuestoesRlmMatematica(): Questao[] {
         corretaTexto: `Existe pelo menos um ${q.grupo} que ${q.npred}.`,
         corretaJust: 'Regra PEA + Não: negação de TODO é Algum/Existe/Pelo menos um ... NÃO.',
         distratores: [
-          { texto: `Nenhum ${q.grupo} ${q.pred}.`, just: 'Pegadinha clássica! A negação de TODO jamais é NENHUM.' },
+          { texto: `Nenhum ${q.grupo} ${q.pred}.`, just: 'Pegadinha! A negação de TODO jamais é NENHUM.' },
           { texto: `Todo ${q.grupo} ${q.npred}.`, just: 'Equivale a "Nenhum", que é contrária e não contraditória (negação).' },
           { texto: `Algum ${q.grupo} ${q.pred}.`, just: 'Faltou negar o predicado (PEA + NÃO).' },
         ],
@@ -355,7 +355,7 @@ export function gerarQuestoesRlmMatematica(): Questao[] {
             topicoNome: 'Porcentagens Sucessivas',
             enunciado: `Aplicando-se sobre R$ ${formatarReais(val)} um aumento de ${p1}% seguido de um desconto de ${p2}% sobre o montante reajustado, obtém-se exatamente R$ ${formatarReais(mostrado)}.`,
             gabarito: ehCerto ? 'C' : 'E',
-            explicacao: `${ehCerto ? 'CERTO' : 'ERRADO'}. Variações percentuais sucessivas nunca se somam nem se subtraem diretamente — multiplicam-se os fatores decimais: R$ ${formatarReais(val)} × ${formatarNum(1 + p1 / 100, 2)} × ${formatarNum(1 - p2 / 100, 2)} = R$ ${formatarReais(finalVal)}. Somar ou subtrair as taxas é o erro mais comum.`,
+            explicacao: `${ehCerto ? 'CERTO' : 'ERRADO'}. Variações percentuais sucessivas nunca se somam nem se subtraem diretamente — multiplicam-se os fatores decimais: R$ ${formatarReais(val)} × ${formatarNum(1 + p1 / 100, 2)} × ${formatarNum(1 - p2 / 100, 2)} = R$ ${formatarReais(finalVal)}. Somar ou subtrair as taxas é um erro a evitar.`,
             justC: ehCerto ? `CORRETA. R$ ${formatarReais(finalVal)}.` : `INCORRETA. O valor exato é R$ ${formatarReais(finalVal)}, pois percentuais sucessivos multiplicam-se.`,
             justE: ehCerto ? 'INCORRETA. Cálculo exato.' : `CORRETA. A assertiva somou/subtraiu as taxas diretamente (erro clássico).`,
             conceitoChave: 'Fator acumulado = (1 + i1)(1 − i2).',

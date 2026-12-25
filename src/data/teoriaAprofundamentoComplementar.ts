@@ -873,7 +873,7 @@ export const TEORIA_APROFUNDAMENTO_COMPLEMENTAR: Record<string, ConteudoAprofund
         explicacao: 'A banca explora a aplicação precisa da regra ao caso concreto, não apenas a memorização de conceitos.',
       },
       {
-        pergunta: 'Qual erro é mais frequente nesse tema?',
+        pergunta: 'Qual erro evitar nesse tema?',
         opcoes: ['Confundir regra geral com exceção ou tratá-las como equivalentes', 'Ler o enunciado completo', 'Comparar os requisitos antes de responder'],
         corretaIndex: 0,
         explicacao: 'A pegadinha típica altera um requisito ou transforma exceção em regra automática.',
@@ -911,7 +911,7 @@ export const TEORIA_APROFUNDAMENTO_COMPLEMENTAR: Record<string, ConteudoAprofund
         explicacao: 'A banca explora a aplicação precisa da regra ao caso concreto, não apenas a memorização de conceitos.',
       },
       {
-        pergunta: 'Qual erro é mais frequente nesse tema?',
+        pergunta: 'Qual erro evitar nesse tema?',
         opcoes: ['Confundir regra geral com exceção ou tratá-las como equivalentes', 'Ler o enunciado completo', 'Comparar os requisitos antes de responder'],
         corretaIndex: 0,
         explicacao: 'A pegadinha típica altera um requisito ou transforma exceção em regra automática.',
@@ -949,7 +949,7 @@ export const TEORIA_APROFUNDAMENTO_COMPLEMENTAR: Record<string, ConteudoAprofund
         explicacao: 'A banca explora a aplicação precisa da regra ao caso concreto, não apenas a memorização de conceitos.',
       },
       {
-        pergunta: 'Qual erro é mais frequente nesse tema?',
+        pergunta: 'Qual erro evitar nesse tema?',
         opcoes: ['Confundir regra geral com exceção ou tratá-las como equivalentes', 'Ler o enunciado completo', 'Comparar os requisitos antes de responder'],
         corretaIndex: 0,
         explicacao: 'A pegadinha típica altera um requisito ou transforma exceção em regra automática.',
@@ -987,7 +987,7 @@ export const TEORIA_APROFUNDAMENTO_COMPLEMENTAR: Record<string, ConteudoAprofund
         explicacao: 'A banca explora a aplicação precisa da regra ao caso concreto, não apenas a memorização de conceitos.',
       },
       {
-        pergunta: 'Qual erro é mais frequente nesse tema?',
+        pergunta: 'Qual erro evitar nesse tema?',
         opcoes: ['Confundir regra geral com exceção ou tratá-las como equivalentes', 'Ler o enunciado completo', 'Comparar os requisitos antes de responder'],
         corretaIndex: 0,
         explicacao: 'A pegadinha típica altera um requisito ou transforma exceção em regra automática.',
@@ -1025,7 +1025,7 @@ export const TEORIA_APROFUNDAMENTO_COMPLEMENTAR: Record<string, ConteudoAprofund
         explicacao: 'A banca explora a aplicação precisa da regra ao caso concreto, não apenas a memorização de conceitos.',
       },
       {
-        pergunta: 'Qual erro é mais frequente nesse tema?',
+        pergunta: 'Qual erro evitar nesse tema?',
         opcoes: ['Confundir regra geral com exceção ou tratá-las como equivalentes', 'Ler o enunciado completo', 'Comparar os requisitos antes de responder'],
         corretaIndex: 0,
         explicacao: 'A pegadinha típica altera um requisito ou transforma exceção em regra automática.',

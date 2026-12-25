@@ -60,7 +60,7 @@ export const TEORIA_NOVOS_MODULOS_PCMA_2026: ModuloDisciplinaTeoria[] = [
           'Competência absoluta trata de matéria, função e hierarquia; competência relativa envolve principalmente território e pode se modificar por prorrogação ou preclusão. O juiz não declina de ofício de competência territorial. A tutela de urgência pode antecipar ou garantir resultado prático, mas depende de provocação da parte, não de iniciativa oficiosa. No plano internacional, imóvel situado no Brasil atrai competência exclusiva da jurisdição brasileira, impedindo execução de decisão estrangeira sobre a propriedade desse bem. Por fim, o habeas corpus pode ser usado contra coerção ilegal à liberdade no processo civil, como prisão por alimentos mantida apesar da impossibilidade comprovada de pagamento.',
         questoesDisciplinaId: 'direito-digital-civil-agrario-ambiental',
         armadilhaBanca:
-          'A pegadinha mais frequente é tratar competência territorial como absoluta ou autorizar tutela de ofício porque o réu estaria oculto.',
+          'A pegadinha é tratar competência territorial como absoluta ou autorizar tutela de ofício porque o réu estaria oculto.',
         questoesRelacionadasIds: ['real-pcmadelegado2026-q09', 'real-pcmadelegado2026-q10', 'real-pcmadelegado2026-q11', 'real-pcmadelegado2026-q12'],
       },
       {
@@ -130,7 +130,7 @@ export const TEORIA_NOVOS_MODULOS_PCMA_2026: ModuloDisciplinaTeoria[] = [
           {
             titulo: 'Motivação e desempenho: o que a banca realmente cobra',
             conteudo:
-              'Em prova, motivação não deve ser decorada como lista solta. A pergunta central é: qual mecanismo explica o comportamento? Na hierarquia de Maslow, a ordem clássica é fisiologia, segurança, social, estima e autorrealização. O erro mais comum é colocar autorrealização como primeira necessidade ou tratar todas as necessidades como simultâneas. Desempenho depende de motivação, capacidade, ambiente e clareza de expectativas. Recompensas podem reforçar comportamentos, mas recompensa mal desenhada gera efeito indesejado. Equipes eficazes combinam objetivo comum, papéis definidos, comunicação e confiança; equipes mal geridas sofrem conflito de papéis, ambiguidade e baixa responsabilização.',
+              'Em prova, motivação não deve ser decorada como lista solta. A pergunta central é: qual mecanismo explica o comportamento? Na hierarquia de Maslow, a ordem clássica é fisiologia, segurança, social, estima e autorrealização. Um erro a evitar é colocar autorrealização como primeira necessidade ou tratar todas as necessidades como simultâneas. Desempenho depende de motivação, capacidade, ambiente e clareza de expectativas. Recompensas podem reforçar comportamentos, mas recompensa mal desenhada gera efeito indesejado. Equipes eficazes combinam objetivo comum, papéis definidos, comunicação e confiança; equipes mal geridas sofrem conflito de papéis, ambiguidade e baixa responsabilização.',
             pontosChave: [
               'Maslow: fisiologia → segurança → social → estima → autorrealização',
               'Desempenho não depende apenas de recompensa financeira',

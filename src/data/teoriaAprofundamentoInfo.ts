@@ -60,7 +60,7 @@ export const TEORIA_APROFUNDAMENTO_INFO: Record<string, ConteudoAprofundadoTopic
         pegadinha: 'Afirmar que o modo anônimo do Chrome ou Firefox criptografa o tráfego igual a uma VPN ou impede que o provedor de internet registre o acesso.',
       },
       {
-        certo: 'O protocolo IMAP mantém as mensagens armazenadas e sincronizadas diretamente no servidor, permitindo acesso consistente de vários dispositivos.',
+        certo: 'O SMTP envia mensagens. Para receber, usa-se o IMAP, que mantém as mensagens sincronizadas no servidor, ou o POP3, que as baixa para o computador.',
         pegadinha: 'Afirmar que o protocolo SMTP é utilizado para baixar mensagens do servidor de e-mail para o computador do usuário.',
       },
     ],
