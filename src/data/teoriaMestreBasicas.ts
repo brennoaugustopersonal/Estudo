@@ -288,10 +288,7 @@ export const TEORIA_MESTRE_BASICAS: Record<string, ComplementoMestreTopico> = {
       },
     ],
     pegadinhasExtras: [
-      {
-        certo: 'A negação lógica de "Se chove, então a pista fica molhada" é "Chove E a pista NÃO fica molhada" (p ∧ ~q).',
-        pegadinha: 'Negar uma condicional com outra condicional ("Se não chove, então a pista não fica molhada").',
-      },
+      { certo: '"Se chove, a rua molha" equivale à contrapositiva "Se a rua não molha, não chove".', pegadinha: 'Tratar a recíproca "Se a rua molha, chove" como equivalente.' },
       {
         certo: 'A negação da disjunção "Estudo Português ou estudo Penal" é "Não estudo Português E não estudo Penal" (troca "ou" por "e").',
         pegadinha: 'Manter o conectivo "ou" ao aplicar a Lei de De Morgan.',
@@ -303,10 +300,6 @@ export const TEORIA_MESTRE_BASICAS: Record<string, ComplementoMestreTopico> = {
     secoesExtras: [
     ],
     pegadinhasExtras: [
-      {
-        certo: 'A negação lógica de "Todos os candidatos são formados em Direito" é "Pelo menos um candidato não é formado em Direito".',
-        pegadinha: 'Negar "Todo A é B" dizendo "Nenhum candidato é formado em Direito".',
-      },
       {
         certo: 'A afirmação "Alguns peritos são engenheiros" garante interseção não vazia entre peritos e engenheiros, mas NÃO impede que todos os peritos sejam engenheiros.',
         pegadinha: 'Deduzir automaticamente de "Algum A é B" que "Algum A não é B".',
@@ -424,14 +417,7 @@ export const TEORIA_MESTRE_BASICAS: Record<string, ComplementoMestreTopico> = {
     secoesExtras: [
     ],
     pegadinhasExtras: [
-      {
-        certo: 'A navegação em modo anônimo impede o registro local de histórico e cookies após fechar a janela, mas não impede que o provedor de internet ou o administrador da rede rastreiem os acessos.',
-        pegadinha: 'Dizer que o modo anônimo criptografa todo o tráfego e oculta o endereço IP exatamente como uma VPN ou rede Tor.',
-      },
-      {
-        certo: 'O protocolo SMTP envia e-mails (saída), enquanto POP3 e IMAP são protocolos de recebimento (POP3 baixa em regra removendo do servidor; IMAP sincroniza remotamente).',
-        pegadinha: 'Trocar SMTP por POP3 dizendo que o SMTP baixa mensagens do servidor para o celular.',
-      },
+      { certo: 'O HTTPS e o cadeado indicam conexão criptografada com aquele endereço, e não que o dono do site seja honesto.', pegadinha: 'Dizer que todo site com cadeado é confiável. Página de phishing também pode usar HTTPS.' },
     ],
   },
 
@@ -442,10 +428,6 @@ export const TEORIA_MESTRE_BASICAS: Record<string, ComplementoMestreTopico> = {
       {
         certo: 'Para restaurar dados após 1 backup completo (segunda) e 3 incrementais (terça, quarta e quinta), são necessários o completo e todos os 3 incrementais.',
         pegadinha: 'Dizer que bastam o backup completo e apenas o último backup incremental de quinta-feira.',
-      },
-      {
-        certo: 'Na fórmula "=SOMA(A1;A5)", somam-se exatamente duas células (A1 e A5), enquanto "=SOMA(A1:A5)" soma o intervalo de cinco células (A1 a A5).',
-        pegadinha: 'Tratar ponto e vírgula (;) e dois-pontos (:) como equivalentes em planilhas eletrônicas.',
       },
     ],
   },
@@ -479,10 +461,6 @@ export const TEORIA_MESTRE_BASICAS: Record<string, ComplementoMestreTopico> = {
       },
     ],
     pegadinhasExtras: [
-      {
-        certo: 'A LGPD (art. 4º, III) não se aplica ao tratamento de dados realizado para fins exclusivos de segurança pública e investigação e repressão de infrações penais.',
-        pegadinha: 'Dizer que inquéritos policiais e bancos criminais se submetem integralmente às multas e ao consentimento prévio da LGPD.',
-      },
       {
         certo: 'O Encarregado (DPO) atua como canal de comunicação entre controlador, titulares e ANPD, mas não é quem decide sozinho as finalidades do tratamento (função do Controlador).',
         pegadinha: 'Trocar o papel do Operador pelo do Controlador na definição estratégica das bases legais do tratamento.',

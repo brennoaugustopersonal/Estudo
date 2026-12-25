@@ -76,7 +76,7 @@ export const AULA_MA_CULTURA = aula({
   disciplina: 'geohistoria-imperatriz',
   base: ['Conteúdo programático dos editais 01 e 02/2026 do Governo do Maranhão (FCC)', 'Lista do Patrimônio Mundial e lista do Patrimônio Imaterial da Unesco', 'Lei nº 14.668/2023: São Luís, Capital Nacional do Reggae'],
   resumo:
-    'Separe três coisas: patrimônio material (prédios e cidades), imaterial (festas, danças e saberes) e natural (paisagens). Depois ligue cada autor à sua obra. A banca troca pares: tambor de crioula por tambor de mina, Aluísio por Artur Azevedo.',
+    'Separe três coisas: patrimônio material (prédios e cidades), imaterial (festas, danças e saberes) e natural (paisagens). Depois ligue cada autor à sua obra. Não troque os pares: tambor de crioula por tambor de mina, Aluísio por Artur Azevedo.',
   secoes: [
     [
       'Material, imaterial e natural',

@@ -300,7 +300,7 @@ export const CURADORIA_GERAIS: Record<string, CuradoriaTopicoTeoria> = {
       {
         titulo: 'Marcadores de Atribuição, Cautela e Vocabulário Técnico',
         conteudo:
-          'Relatórios policiais e de organismos internacionais usam marcadores que indicam a fonte e o grau de certeza: "according to" (segundo), "reportedly" e "allegedly" (segundo relatos, supostamente) e "estimates suggest" (estimativas indicam). Eles mostram que o autor não assume a informação como fato comprovado, e a banca explora essa distinção. No vocabulário de trânsito, "DUI" ou "DWI" é dirigir sob efeito de álcool, "hit-and-run" é a fuga do local após o acidente e "fatality rate" é a taxa de mortes. Na área cibernética, "breach" é violação ou vazamento de dados, "encryption" é criptografia e "evidence" é prova, substantivo incontável em inglês.',
+          'Relatórios policiais e de organismos internacionais usam marcadores que indicam a fonte e o grau de certeza: "according to" (segundo), "reportedly" e "allegedly" (segundo relatos, supostamente) e "estimates suggest" (estimativas indicam). Eles mostram que o autor não assume a informação como fato comprovado. No vocabulário de trânsito, "DUI" ou "DWI" é dirigir sob efeito de álcool, "hit-and-run" é a fuga do local após o acidente e "fatality rate" é a taxa de mortes. Na área cibernética, "breach" é violação ou vazamento de dados, "encryption" é criptografia e "evidence" é prova, substantivo incontável em inglês.',
         pontosChave: [
           'Reportedly e allegedly: informação não confirmada.',
           'DUI/DWI: dirigir alcoolizado · hit-and-run: fuga do local.',

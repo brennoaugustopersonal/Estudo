@@ -366,7 +366,7 @@ export const TEORIA_EXPANSAO_PF_PRF: Record<string, TopicoTeoriaItem[]> = {
         },
       ],
       armadilhaBanca:
-        'Bancas confundem o prefixo 0 (Radial) com 1 (Longitudinal) e afirmam que a ausência de cadeado/cárcere afasta o Art. 149 do Código Penal.',
+        'Confundir o prefixo 0 (Radial) com 1 (Longitudinal) ou dizer que a ausência de cadeado/cárcere afasta o Art. 149 do Código Penal.',
       questoesRelacionadasIds: [
         'pfprf-geo-dh-01',
         'pfprf-geo-dh-02',
@@ -490,7 +490,7 @@ export const TEORIA_EXPANSAO_PF_PRF: Record<string, TopicoTeoriaItem[]> = {
         },
       ],
       armadilhaBanca:
-        'Banca mistura unidade (km/h com m/s²), afirma que veículo mais pesado sempre freia em distância menor/maior pela fórmula pura de atrito seco, ou diz que o airbag reduz o impulso total.',
+        'Misturar unidades (km/h com m/s²), afirmar que veículo mais pesado sempre freia em distância menor ou maior pela fórmula pura de atrito seco, ou dizer que o airbag reduz o impulso total.',
       questoesRelacionadasIds: [
         'pfprf-fisica-01',
         'pfprf-fisica-02',

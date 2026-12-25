@@ -55,7 +55,7 @@ export const TEORIA_EXPANSAO_PROFUNDA_1: Record<string, TopicoTeoriaItem[]> = {
         titulo: 'Conectivos que Geram Pegadinha',
         colunas: ['Conectivo', 'Valor Semântico', 'Equivalente Seguro', 'Pegadinha'],
         linhas: [
-          ['Conquanto / Malgrado / Posto que', 'Concessão', 'Embora / Ainda que', 'Banca troca por "portanto" (conclusão) ou "porque" (causa)'],
+          ['Conquanto / Malgrado / Posto que', 'Concessão', 'Embora / Ainda que', 'Não troque por "portanto" (conclusão) ou "porque" (causa)'],
           ['Porquanto', 'Causa / Explicação', 'Porque / Visto que', 'Confundir com "conquanto" (concessivo)'],
           ['Destarte / Dessarte / Logo', 'Conclusão', 'Portanto / Por conseguinte', 'Confundir com adversativa'],
           ['Pois (após o verbo, entre vírgulas)', 'Conclusão', 'Portanto', 'Pois antes do verbo é explicativo; após o verbo é conclusivo'],

@@ -154,7 +154,7 @@ export const MODULO_DIREITO_CIVIL: ModuloDisciplinaTeoria = {
         ['Simulação torna o negócio nulo.', 'Incluí-la entre as causas de anulabilidade, como no Código de 1916.'],
         ['As partes não podem mudar prazo de prescrição.', 'Aceitar cláusula que amplia o prazo.'],
       ],
-      armadilha: 'Prazo para pedir a anulação por coação começa quando ela cessa; por erro, dolo, estado de perigo, lesão e fraude, do dia do negócio. A banca troca os marcos.',
+      armadilha: 'Prazo para pedir a anulação por coação começa quando ela cessa; por erro, dolo, estado de perigo, lesão e fraude, do dia do negócio. Não troque os marcos.',
       exemplo: {
         titulo: 'Venda pela metade do preço',
         cenario: 'Pessoa em apuros vende imóvel de R$ 400 mil por R$ 150 mil para pagar cirurgia do filho. O comprador não sabia do motivo.',

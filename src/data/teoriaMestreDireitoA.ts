@@ -208,10 +208,6 @@ export const TEORIA_MESTRE_DIREITO_A: Record<string, ComplementoMestreTopico> = 
         certo: 'Crime praticado contra sociedade de economia mista federal (como Banco do Brasil ou Petrobras) é julgado pela Justiça Estadual (Súmula 42 STJ).',
         pegadinha: 'Qualquer crime patrimonial contra o Banco do Brasil ou a Petrobras desloca a competência para a Justiça Federal.',
       },
-      {
-        certo: 'O Incidente de Deslocamento de Competência (IDC) é suscitado exclusivamente pelo PGR perante o STJ.',
-        pegadinha: 'Qualquer Delegado Federal ou juiz estadual pode suscitar IDC diretamente ao STF.',
-      },
     ],
     jurisprudenciaExtra: ['Súmulas 42, 73, 122, 140 e 147 do STJ', 'Art. 109, §5º CF/88 (IDC)'],
   },
@@ -271,10 +267,6 @@ export const TEORIA_MESTRE_DIREITO_A: Record<string, ComplementoMestreTopico> = 
       },
     ],
     pegadinhasExtras: [
-      {
-        certo: 'Pela Lei nº 14.994/2024, o feminicídio passou a ser tipo penal autônomo (art. 121-A CP), com pena de 20 a 40 anos de reclusão e vedação de livramento condicional.',
-        pegadinha: 'O feminicídio permanece sendo mera qualificadora do homicídio simples com pena de 12 a 30 anos e direito a livramento condicional.',
-      },
       {
         certo: 'O latrocínio é julgado por juiz singular, não pelo Tribunal do Júri (Súmula 603 STF).',
         pegadinha: 'Por resultar em morte dolosa, o crime de latrocínio é julgado obrigatoriamente pelo Tribunal do Júri.',
@@ -533,10 +525,6 @@ export const TEORIA_MESTRE_DIREITO_A: Record<string, ComplementoMestreTopico> = 
     secoesExtras: [
     ],
     pegadinhasExtras: [
-      {
-        certo: 'Contra sentença de impronúncia ou absolvição sumária no Tribunal do Júri cabe APELAÇÃO; contra pronúncia cabe RESE.',
-        pegadinha: 'Tanto da decisão de pronúncia quanto da impronúncia cabe recurso em sentido estrito (RESE).',
-      },
       {
         certo: 'Segundo a Súmula 523 do STF, a falta de defesa gera nulidade absoluta, enquanto a deficiência depende de demonstração de prejuízo.',
         pegadinha: 'Qualquer deficiência técnica na defesa anula automaticamente o processo penal, presumindo-se o prejuízo.',

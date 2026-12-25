@@ -12,6 +12,7 @@ import { CONCURSOS_DATA } from '../data/concursos';
 import type { CategoriaCarreira, Concurso, ConcursoId, RegiaoBrasil } from '../types';
 
 import { useApp } from '../context/AppContext';
+import { buscarCarreiras } from '../utils/buscaTexto';
 import { grupoDaCarreira } from '../utils/gruposCarreira';
 import { gravarAreasSincronizadas, lerAreasSincronizadas, ouvirAreas } from '../utils/studentStorage';
 
@@ -48,14 +49,6 @@ const CATEGORIAS_FILTRO: { id: 'TODAS' | CategoriaCarreira; label: string }[] = 
 const ORGAOS_MA = [
   ...new Set(CONCURSOS_DATA.filter((c) => c.categoria === 'GOVERNO_MA').map((c) => c.subcategoria ?? '')),
 ].sort((a, b) => a.localeCompare(b, 'pt-BR'));
-
-function normalizar(texto: string): string {
-  return texto
-    .normalize('NFD')
-    .replace(/[\u0300-\u036f]/g, '')
-    .toLowerCase()
-    .trim();
-}
 
 export const CarreiraSelectorModal: React.FC<CarreiraSelectorModalProps> = ({
   aberto,
@@ -103,19 +96,14 @@ export const CarreiraSelectorModal: React.FC<CarreiraSelectorModalProps> = ({
   };
 
   const filtrados = useMemo(() => {
-    const termo = normalizar(busca);
-
-    const match = CONCURSOS_DATA.filter((c) => {
+    const match = buscarCarreiras(CONCURSOS_DATA, busca).filter((c) => {
       if (somenteFavoritos && !favoritosSet.has(c.id)) return false;
       if (regiao !== 'TODAS' && c.regiao !== regiao) return false;
       if (categoria !== 'TODAS' && c.categoria !== categoria && grupoDaCarreira(c) !== categoria) return false;
       if (categoria === 'GOVERNO_MA' && orgao !== 'TODOS' && c.subcategoria !== orgao) return false;
-      if (!termo) return true;
-      const haystack = normalizar(
-        `${c.sigla} ${c.nome} ${c.cargo} ${c.orgao} ${c.banca} ${c.uf || ''} ${c.regiao || ''} ${c.subcategoria || ''}`
-      );
-      return haystack.includes(termo);
+      return true;
     });
+    if (busca.trim()) return match;
 
     // Ordenação: Ativa → Favoritas → Destaque → Forças Armadas/PF_PRF → Sigla
     return match.sort((a, b) => {

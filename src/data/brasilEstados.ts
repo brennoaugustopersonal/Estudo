@@ -4,6 +4,8 @@ export interface EstadoBrasilMeta {
   uf: UFBrasil;
   ufLower: UFSiglaLower;
   nome: string;
+  /** "Polícia Penal da Bahia", "Polícia Penal de Goiás". */
+  preposicao: 'de' | 'do' | 'da';
   capital: string;
   regiao: Exclude<RegiaoBrasil, 'Nacional'>;
   siglaPM: string;
@@ -32,7 +34,7 @@ export const REGIOES_ORDEM: RegiaoBrasil[] = [
 export const ESTADOS_BRASIL_META: EstadoBrasilMeta[] = [
   // ===================== NORTE (7) =====================
   {
-    uf: 'AC', ufLower: 'ac', nome: 'Acre', capital: 'Rio Branco', regiao: 'Norte',
+    uf: 'AC', ufLower: 'ac', nome: 'Acre', preposicao: 'do', capital: 'Rio Branco', regiao: 'Norte',
     siglaPM: 'PMAC', siglaCBM: 'CBMAC', siglaPP: 'IAPEN-AC',
     bancaPP: { id: 'ibfc', nome: 'IBFC' },
     formatoPP: 'Múltipla Escolha (A, B, C, D, E)',
@@ -43,7 +45,7 @@ export const ESTADOS_BRASIL_META: EstadoBrasilMeta[] = [
     linkPM: 'https://www.ac.gov.br', linkCBM: 'https://www.ac.gov.br',
   },
   {
-    uf: 'AM', ufLower: 'am', nome: 'Amazonas', capital: 'Manaus', regiao: 'Norte',
+    uf: 'AM', ufLower: 'am', nome: 'Amazonas', preposicao: 'do', capital: 'Manaus', regiao: 'Norte',
     siglaPM: 'PMAM', siglaCBM: 'CBMAM', siglaPP: 'SEAP-AM',
     bancaPP: { id: 'fgv', nome: 'FGV' },
     formatoPP: 'Múltipla Escolha (A, B, C, D, E)',
@@ -54,7 +56,7 @@ export const ESTADOS_BRASIL_META: EstadoBrasilMeta[] = [
     linkPM: 'https://www.pm.am.gov.br', linkCBM: 'https://www.cbm.am.gov.br',
   },
   {
-    uf: 'AP', ufLower: 'ap', nome: 'Amapá', capital: 'Macapá', regiao: 'Norte',
+    uf: 'AP', ufLower: 'ap', nome: 'Amapá', preposicao: 'do', capital: 'Macapá', regiao: 'Norte',
     siglaPM: 'PMAP', siglaCBM: 'CBMAP', siglaPP: 'IAPEN-AP',
     bancaPP: { id: 'fgv', nome: 'FGV' },
     formatoPP: 'Múltipla Escolha (A, B, C, D, E)',
@@ -65,7 +67,7 @@ export const ESTADOS_BRASIL_META: EstadoBrasilMeta[] = [
     linkPM: 'https://www.portal.ap.gov.br', linkCBM: 'https://www.portal.ap.gov.br',
   },
   {
-    uf: 'PA', ufLower: 'pa', nome: 'Pará', capital: 'Belém', regiao: 'Norte',
+    uf: 'PA', ufLower: 'pa', nome: 'Pará', preposicao: 'do', capital: 'Belém', regiao: 'Norte',
     siglaPM: 'PMPA', siglaCBM: 'CBMPA', siglaPP: 'SEAP-PA',
     bancaPP: { id: 'cebraspe', nome: 'CEBRASPE / CESPE' },
     formatoPP: 'Múltipla Escolha (A, B, C, D, E)',
@@ -77,7 +79,7 @@ export const ESTADOS_BRASIL_META: EstadoBrasilMeta[] = [
     destaque: true,
   },
   {
-    uf: 'RO', ufLower: 'ro', nome: 'Rondônia', capital: 'Porto Velho', regiao: 'Norte',
+    uf: 'RO', ufLower: 'ro', nome: 'Rondônia', preposicao: 'de', capital: 'Porto Velho', regiao: 'Norte',
     siglaPM: 'PMRO', siglaCBM: 'CBMRO', siglaPP: 'SEJUS-RO',
     bancaPP: { id: 'ibade', nome: 'IBADE' },
     formatoPP: 'Múltipla Escolha (A, B, C, D, E)',
@@ -88,7 +90,7 @@ export const ESTADOS_BRASIL_META: EstadoBrasilMeta[] = [
     linkPM: 'https://www.pm.ro.gov.br', linkCBM: 'https://www.cbm.ro.gov.br',
   },
   {
-    uf: 'RR', ufLower: 'rr', nome: 'Roraima', capital: 'Boa Vista', regiao: 'Norte',
+    uf: 'RR', ufLower: 'rr', nome: 'Roraima', preposicao: 'de', capital: 'Boa Vista', regiao: 'Norte',
     siglaPM: 'PMRR', siglaCBM: 'CBMRR', siglaPP: 'SEJUC-RR',
     bancaPP: { id: 'idecan', nome: 'IDECAN' },
     formatoPP: 'Múltipla Escolha (A, B, C, D, E)',
@@ -99,7 +101,7 @@ export const ESTADOS_BRASIL_META: EstadoBrasilMeta[] = [
     linkPM: 'https://www.pm.rr.gov.br', linkCBM: 'https://www.cbm.rr.gov.br',
   },
   {
-    uf: 'TO', ufLower: 'to', nome: 'Tocantins', capital: 'Palmas', regiao: 'Norte',
+    uf: 'TO', ufLower: 'to', nome: 'Tocantins', preposicao: 'do', capital: 'Palmas', regiao: 'Norte',
     siglaPM: 'PMTO', siglaCBM: 'CBMTO', siglaPP: 'SECIJU-TO',
     bancaPP: { id: 'cebraspe', nome: 'CEBRASPE / CESPE' },
     formatoPP: 'Múltipla Escolha (A, B, C, D, E)',
@@ -112,7 +114,7 @@ export const ESTADOS_BRASIL_META: EstadoBrasilMeta[] = [
 
   // ===================== NORDESTE (9) =====================
   {
-    uf: 'AL', ufLower: 'al', nome: 'Alagoas', capital: 'Maceió', regiao: 'Nordeste',
+    uf: 'AL', ufLower: 'al', nome: 'Alagoas', preposicao: 'de', capital: 'Maceió', regiao: 'Nordeste',
     siglaPM: 'PMAL', siglaCBM: 'CBMAL', siglaPP: 'SERIS-AL',
     bancaPP: { id: 'cebraspe', nome: 'CEBRASPE / CESPE' },
     formatoPP: 'Certo / Errado com Penalidade',
@@ -123,7 +125,7 @@ export const ESTADOS_BRASIL_META: EstadoBrasilMeta[] = [
     linkPM: 'https://www.pm.al.gov.br', linkCBM: 'https://www.bombeiros.al.gov.br',
   },
   {
-    uf: 'BA', ufLower: 'ba', nome: 'Bahia', capital: 'Salvador', regiao: 'Nordeste',
+    uf: 'BA', ufLower: 'ba', nome: 'Bahia', preposicao: 'da', capital: 'Salvador', regiao: 'Nordeste',
     siglaPM: 'PMBA', siglaCBM: 'CBMBA', siglaPP: 'SEAP-BA',
     bancaPP: { id: 'fgv', nome: 'FGV' },
     formatoPP: 'Múltipla Escolha (A, B, C, D, E)',
@@ -135,7 +137,7 @@ export const ESTADOS_BRASIL_META: EstadoBrasilMeta[] = [
     destaque: true,
   },
   {
-    uf: 'CE', ufLower: 'ce', nome: 'Ceará', capital: 'Fortaleza', regiao: 'Nordeste',
+    uf: 'CE', ufLower: 'ce', nome: 'Ceará', preposicao: 'do', capital: 'Fortaleza', regiao: 'Nordeste',
     siglaPM: 'PMCE', siglaCBM: 'CBMCE', siglaPP: 'SAP-CE',
     bancaPP: { id: 'idecan', nome: 'IDECAN' },
     formatoPP: 'Múltipla Escolha (A, B, C, D, E)',
@@ -146,7 +148,7 @@ export const ESTADOS_BRASIL_META: EstadoBrasilMeta[] = [
     linkPM: 'https://www.pm.ce.gov.br', linkCBM: 'https://www.bombeiros.ce.gov.br',
   },
   {
-    uf: 'MA', ufLower: 'ma', nome: 'Maranhão', capital: 'São Luís', regiao: 'Nordeste',
+    uf: 'MA', ufLower: 'ma', nome: 'Maranhão', preposicao: 'do', capital: 'São Luís', regiao: 'Nordeste',
     siglaPM: 'PMMA', siglaCBM: 'CBMMA', siglaPP: 'SEAP-MA',
     bancaPP: { id: 'cebraspe', nome: 'CEBRASPE / CESPE' },
     formatoPP: 'Múltipla Escolha (A, B, C, D, E)',
@@ -160,7 +162,7 @@ export const ESTADOS_BRASIL_META: EstadoBrasilMeta[] = [
 
   },
   {
-    uf: 'PB', ufLower: 'pb', nome: 'Paraíba', capital: 'João Pessoa', regiao: 'Nordeste',
+    uf: 'PB', ufLower: 'pb', nome: 'Paraíba', preposicao: 'da', capital: 'João Pessoa', regiao: 'Nordeste',
     siglaPM: 'PMPB', siglaCBM: 'CBMPB', siglaPP: 'SEAP-PB',
     bancaPP: { id: 'ibfc', nome: 'IBFC' },
     formatoPP: 'Múltipla Escolha (A, B, C, D, E)',
@@ -171,7 +173,7 @@ export const ESTADOS_BRASIL_META: EstadoBrasilMeta[] = [
     linkPM: 'https://www.pm.pb.gov.br', linkCBM: 'https://www.bombeiros.pb.gov.br',
   },
   {
-    uf: 'PE', ufLower: 'pe', nome: 'Pernambuco', capital: 'Recife', regiao: 'Nordeste',
+    uf: 'PE', ufLower: 'pe', nome: 'Pernambuco', preposicao: 'de', capital: 'Recife', regiao: 'Nordeste',
     siglaPM: 'PMPE', siglaCBM: 'CBMPE', siglaPP: 'SERES-PE',
     bancaPP: { id: 'cebraspe', nome: 'CEBRASPE / CESPE' },
     formatoPP: 'Múltipla Escolha (A, B, C, D, E)',
@@ -183,7 +185,7 @@ export const ESTADOS_BRASIL_META: EstadoBrasilMeta[] = [
     destaque: true,
   },
   {
-    uf: 'PI', ufLower: 'pi', nome: 'Piauí', capital: 'Teresina', regiao: 'Nordeste',
+    uf: 'PI', ufLower: 'pi', nome: 'Piauí', preposicao: 'do', capital: 'Teresina', regiao: 'Nordeste',
     siglaPM: 'PMPI', siglaCBM: 'CBMPI', siglaPP: 'SEJUS-PI',
     bancaPP: { id: 'nucepe', nome: 'NUCEPE / UESPI' },
     formatoPP: 'Múltipla Escolha (A, B, C, D, E)',
@@ -194,7 +196,7 @@ export const ESTADOS_BRASIL_META: EstadoBrasilMeta[] = [
     linkPM: 'https://www.pm.pi.gov.br', linkCBM: 'https://www.cbm.pi.gov.br',
   },
   {
-    uf: 'RN', ufLower: 'rn', nome: 'Rio Grande do Norte', capital: 'Natal', regiao: 'Nordeste',
+    uf: 'RN', ufLower: 'rn', nome: 'Rio Grande do Norte', preposicao: 'do', capital: 'Natal', regiao: 'Nordeste',
     siglaPM: 'PMRN', siglaCBM: 'CBMRN', siglaPP: 'SEAP-RN',
     bancaPP: { id: 'idecan', nome: 'IDECAN' },
     formatoPP: 'Múltipla Escolha (A, B, C, D, E)',
@@ -205,7 +207,7 @@ export const ESTADOS_BRASIL_META: EstadoBrasilMeta[] = [
     linkPM: 'https://www.pm.rn.gov.br', linkCBM: 'https://www.cbm.rn.gov.br',
   },
   {
-    uf: 'SE', ufLower: 'se', nome: 'Sergipe', capital: 'Aracaju', regiao: 'Nordeste',
+    uf: 'SE', ufLower: 'se', nome: 'Sergipe', preposicao: 'de', capital: 'Aracaju', regiao: 'Nordeste',
     siglaPM: 'PMSE', siglaCBM: 'CBMSE', siglaPP: 'SEJUC-SE',
     bancaPP: { id: 'idecan', nome: 'IDECAN' },
     formatoPP: 'Múltipla Escolha (A, B, C, D, E)',
@@ -218,7 +220,7 @@ export const ESTADOS_BRASIL_META: EstadoBrasilMeta[] = [
 
   // ===================== CENTRO-OESTE (4) =====================
   {
-    uf: 'DF', ufLower: 'df', nome: 'Distrito Federal', capital: 'Brasília', regiao: 'Centro-Oeste',
+    uf: 'DF', ufLower: 'df', nome: 'Distrito Federal', preposicao: 'do', capital: 'Brasília', regiao: 'Centro-Oeste',
     siglaPM: 'PMDF', siglaCBM: 'CBMDF', siglaPP: 'SEAPE-DF',
     bancaPP: { id: 'aocp', nome: 'Instituto AOCP' },
     formatoPP: 'Múltipla Escolha (A, B, C, D, E)',
@@ -230,7 +232,7 @@ export const ESTADOS_BRASIL_META: EstadoBrasilMeta[] = [
     destaque: true,
   },
   {
-    uf: 'GO', ufLower: 'go', nome: 'Goiás', capital: 'Goiânia', regiao: 'Centro-Oeste',
+    uf: 'GO', ufLower: 'go', nome: 'Goiás', preposicao: 'de', capital: 'Goiânia', regiao: 'Centro-Oeste',
     siglaPM: 'PMGO', siglaCBM: 'CBMGO', siglaPP: 'DGAP-GO',
     bancaPP: { id: 'iades', nome: 'IADES' },
     formatoPP: 'Múltipla Escolha (A, B, C, D, E)',
@@ -241,7 +243,7 @@ export const ESTADOS_BRASIL_META: EstadoBrasilMeta[] = [
     linkPM: 'https://www.pm.go.gov.br', linkCBM: 'https://www.bombeiros.go.gov.br',
   },
   {
-    uf: 'MS', ufLower: 'ms', nome: 'Mato Grosso do Sul', capital: 'Campo Grande', regiao: 'Centro-Oeste',
+    uf: 'MS', ufLower: 'ms', nome: 'Mato Grosso do Sul', preposicao: 'de', capital: 'Campo Grande', regiao: 'Centro-Oeste',
     siglaPM: 'PMMS', siglaCBM: 'CBMMS', siglaPP: 'AGEPEN-MS',
     bancaPP: { id: 'ibfc', nome: 'IBFC' },
     formatoPP: 'Múltipla Escolha (A, B, C, D, E)',
@@ -252,7 +254,7 @@ export const ESTADOS_BRASIL_META: EstadoBrasilMeta[] = [
     linkPM: 'https://www.pm.ms.gov.br', linkCBM: 'https://www.bombeiros.ms.gov.br',
   },
   {
-    uf: 'MT', ufLower: 'mt', nome: 'Mato Grosso', capital: 'Cuiabá', regiao: 'Centro-Oeste',
+    uf: 'MT', ufLower: 'mt', nome: 'Mato Grosso', preposicao: 'de', capital: 'Cuiabá', regiao: 'Centro-Oeste',
     siglaPM: 'PMMT', siglaCBM: 'CBMMT', siglaPP: 'SESP-MT',
     bancaPP: { id: 'selecon', nome: 'SELECON' },
     formatoPP: 'Múltipla Escolha (A, B, C, D, E)',
@@ -265,7 +267,7 @@ export const ESTADOS_BRASIL_META: EstadoBrasilMeta[] = [
 
   // ===================== SUDESTE (4) =====================
   {
-    uf: 'ES', ufLower: 'es', nome: 'Espírito Santo', capital: 'Vitória', regiao: 'Sudeste',
+    uf: 'ES', ufLower: 'es', nome: 'Espírito Santo', preposicao: 'do', capital: 'Vitória', regiao: 'Sudeste',
     siglaPM: 'PMES', siglaCBM: 'CBMES', siglaPP: 'SEJUS-ES',
     bancaPP: { id: 'ibade', nome: 'IBADE' },
     formatoPP: 'Múltipla Escolha (A, B, C, D, E)',
@@ -276,7 +278,7 @@ export const ESTADOS_BRASIL_META: EstadoBrasilMeta[] = [
     linkPM: 'https://www.pm.es.gov.br', linkCBM: 'https://www.cbm.es.gov.br',
   },
   {
-    uf: 'MG', ufLower: 'mg', nome: 'Minas Gerais', capital: 'Belo Horizonte', regiao: 'Sudeste',
+    uf: 'MG', ufLower: 'mg', nome: 'Minas Gerais', preposicao: 'de', capital: 'Belo Horizonte', regiao: 'Sudeste',
     siglaPM: 'PMMG', siglaCBM: 'CBMMG', siglaPP: 'SEJUSP-MG',
     bancaPP: { id: 'selecon', nome: 'SELECON' },
     formatoPP: 'Múltipla Escolha (A, B, C, D, E)',
@@ -288,7 +290,7 @@ export const ESTADOS_BRASIL_META: EstadoBrasilMeta[] = [
     destaque: true,
   },
   {
-    uf: 'RJ', ufLower: 'rj', nome: 'Rio de Janeiro', capital: 'Rio de Janeiro', regiao: 'Sudeste',
+    uf: 'RJ', ufLower: 'rj', nome: 'Rio de Janeiro', preposicao: 'do', capital: 'Rio de Janeiro', regiao: 'Sudeste',
     siglaPM: 'PMERJ', siglaCBM: 'CBMRJ', siglaPP: 'SEAP-RJ',
     bancaPP: { id: 'iades', nome: 'IADES' },
     formatoPP: 'Múltipla Escolha (A, B, C, D, E)',
@@ -300,7 +302,7 @@ export const ESTADOS_BRASIL_META: EstadoBrasilMeta[] = [
     destaque: true,
   },
   {
-    uf: 'SP', ufLower: 'sp', nome: 'São Paulo', capital: 'São Paulo', regiao: 'Sudeste',
+    uf: 'SP', ufLower: 'sp', nome: 'São Paulo', preposicao: 'de', capital: 'São Paulo', regiao: 'Sudeste',
     siglaPM: 'PMESP', siglaCBM: 'CBMSP', siglaPP: 'SAP-SP',
     bancaPP: { id: 'vunesp', nome: 'VUNESP' },
     formatoPP: 'Múltipla Escolha (A, B, C, D, E)',
@@ -314,7 +316,7 @@ export const ESTADOS_BRASIL_META: EstadoBrasilMeta[] = [
 
   // ===================== SUL (3) =====================
   {
-    uf: 'PR', ufLower: 'pr', nome: 'Paraná', capital: 'Curitiba', regiao: 'Sul',
+    uf: 'PR', ufLower: 'pr', nome: 'Paraná', preposicao: 'do', capital: 'Curitiba', regiao: 'Sul',
     siglaPM: 'PMPR', siglaCBM: 'CBMPR', siglaPP: 'DEPPEN-PR',
     bancaPP: { id: 'aocp', nome: 'Instituto AOCP' },
     formatoPP: 'Múltipla Escolha (A, B, C, D, E)',
@@ -326,7 +328,7 @@ export const ESTADOS_BRASIL_META: EstadoBrasilMeta[] = [
     destaque: true,
   },
   {
-    uf: 'RS', ufLower: 'rs', nome: 'Rio Grande do Sul', capital: 'Porto Alegre', regiao: 'Sul',
+    uf: 'RS', ufLower: 'rs', nome: 'Rio Grande do Sul', preposicao: 'do', capital: 'Porto Alegre', regiao: 'Sul',
     siglaPM: 'BMRS', siglaCBM: 'CBMRS', siglaPP: 'SUSEPE-RS',
     bancaPP: { id: 'fundatec', nome: 'FUNDATEC' },
     formatoPP: 'Múltipla Escolha (A, B, C, D, E)',
@@ -338,7 +340,7 @@ export const ESTADOS_BRASIL_META: EstadoBrasilMeta[] = [
     destaque: true,
   },
   {
-    uf: 'SC', ufLower: 'sc', nome: 'Santa Catarina', capital: 'Florianópolis', regiao: 'Sul',
+    uf: 'SC', ufLower: 'sc', nome: 'Santa Catarina', preposicao: 'de', capital: 'Florianópolis', regiao: 'Sul',
     siglaPM: 'PMSC', siglaCBM: 'CBMSC', siglaPP: 'SAP-SC',
     bancaPP: { id: 'fadesp', nome: 'FADESP' },
     formatoPP: 'Múltipla Escolha (A, B, C, D, E)',

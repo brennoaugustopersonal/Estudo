@@ -56,10 +56,6 @@ export const TEORIA_MESTRE_DIREITO_B: Record<string, ComplementoMestreTopico> = 
     ],
     pegadinhasExtras: [
       {
-        certo: 'Segundo o STF (RE 1.027.633), a vítima deve propor ação indenizatória contra o Estado, não diretamente contra o agente público.',
-        pegadinha: 'A vítima de dano causado por viatura policial pode escolher processar exclusivamente o motorista no polo passivo.',
-      },
-      {
         certo: 'A responsabilidade estatal por morte de detento sob custódia é, em regra, objetiva (STF Tema 592).',
         pegadinha: 'A morte de preso em presídio estadual nunca gera responsabilidade civil do Estado por se tratar de conduta omissiva.',
       },
@@ -101,10 +97,6 @@ export const TEORIA_MESTRE_DIREITO_B: Record<string, ComplementoMestreTopico> = 
     ],
     pegadinhasExtras: [
       {
-        certo: 'Órgãos públicos não possuem personalidade jurídica própria; seus atos são imputados à pessoa jurídica a que pertencem.',
-        pegadinha: 'Os Ministérios e Secretarias de Segurança Pública possuem personalidade jurídica de direito público independente.',
-      },
-      {
         certo: 'A teoria da imputação volitiva explica que o agente público manifesta a vontade do próprio Estado.',
         pegadinha: 'A relação entre o Estado e seus agentes públicos rege-se atualmente pela teoria do mandato civil.',
       },
@@ -118,10 +110,6 @@ export const TEORIA_MESTRE_DIREITO_B: Record<string, ComplementoMestreTopico> = 
       {
         certo: 'Na Lei nº 8.112/90, a posse ocorre em até 30 dias da nomeação, e o exercício em até 15 dias da posse.',
         pegadinha: 'O servidor nomeado possui 15 dias para tomar posse e 30 dias para entrar em exercício.',
-      },
-      {
-        certo: 'A prescrição disciplinar na Lei nº 8.112/90 começa a correr da data em que o fato se tornou conhecido pela Administração.',
-        pegadinha: 'O prazo prescricional disciplinar inicia-se sempre no dia da prática da infração, mesmo que desconhecida pelo órgão.',
       },
     ],
     jurisprudenciaExtra: ['Arts. 13, 15, 142 e 145–152 da Lei nº 8.112/90', 'Súmula 635 STJ (Prazo prescricional após 140 dias)'],
@@ -202,10 +190,7 @@ export const TEORIA_MESTRE_DIREITO_B: Record<string, ComplementoMestreTopico> = 
     secoesExtras: [
     ],
     pegadinhasExtras: [
-      {
-        certo: 'A perda do cargo público e a inabilitação (1 a 5 anos) na Lei 13.869/19 exigem reincidência específica em crime de abuso e motivação expressa.',
-        pegadinha: 'A primeira condenação por abuso de autoridade gera perda automática e irrecorrível do cargo público.',
-      },
+      { certo: 'Divergência na interpretação da lei ou na avaliação de fatos e provas não configura abuso de autoridade (art. 1º, § 2º).', pegadinha: 'Punir o agente só porque a instância superior reformou a decisão dele.' },
       {
         certo: 'Pela Lei 13.869/19, é crime cumprir mandado de busca domiciliar entre 21h e 5h (com dolo específico).',
         pegadinha: 'O horário noturno proibido pela Lei de Abuso de Autoridade inicia-se às 18h e encerra-se às 6h.',
@@ -247,10 +232,6 @@ export const TEORIA_MESTRE_DIREITO_B: Record<string, ComplementoMestreTopico> = 
     secoesExtras: [
     ],
     pegadinhasExtras: [
-      {
-        certo: 'A ação controlada na Lei nº 12.850/13 exige apenas prévia comunicação ao juiz competente; na Lei de Drogas exige autorização judicial.',
-        pegadinha: 'Na Lei de Organizações Criminosas, a ação controlada depende de prévia autorização judicial sob pena de nulidade.',
-      },
       {
         certo: 'O conceito legal de organização criminosa exige associação de 4 ou mais pessoas com pena máxima superior a 4 anos (ou transnacional).',
         pegadinha: 'Três pessoas associadas para cometer crimes com pena máxima de 2 anos já configuram organização criminosa.',
@@ -308,10 +289,6 @@ export const TEORIA_MESTRE_DIREITO_B: Record<string, ComplementoMestreTopico> = 
     ],
     pegadinhasExtras: [
       {
-        certo: 'Qualquer infração penal — inclusive contravenção penal — pode figurar como antecedente da lavagem de dinheiro (Lei 12.683/12).',
-        pegadinha: 'A lavagem de dinheiro no Brasil continua exigindo rol taxativo de crimes graves antecedentes (tráfico ou corrupção).',
-      },
-      {
         certo: 'A punição por lavagem de dinheiro independe de condenação prévia ou extinção de punibilidade da infração penal antecedente.',
         pegadinha: 'Prescrita a infração penal antecedente, extingue-se automaticamente a punibilidade do crime de lavagem de dinheiro.',
       },
@@ -368,10 +345,6 @@ export const TEORIA_MESTRE_DIREITO_B: Record<string, ComplementoMestreTopico> = 
         certo: 'É vedado o uso de algemas em mulheres presas durante o trabalho de parto e no período de puerpério imediato (art. 292, p. único CPP e Regras de Bangkok).',
         pegadinha: 'Por segurança hospitalar, é obrigatório manter a presa algemada ao leito durante o parto normal.',
       },
-      {
-        certo: 'As Regras de Mandela proíbem expressamente o confinamento solitário prolongado (superior a 15 dias consecutivos) e indefinido.',
-        pegadinha: 'As Regras de Mandela autorizam cela escura por até 30 dias como punição disciplinar grave.',
-      },
     ],
     jurisprudenciaExtra: ['Art. 292, parágrafo único CPP (Lei 13.434/17) e Regras de Mandela/Bangkok'],
   },
@@ -424,10 +397,6 @@ export const TEORIA_MESTRE_DIREITO_B: Record<string, ComplementoMestreTopico> = 
       },
     ],
     pegadinhasExtras: [
-      {
-        certo: 'Para configurar redução a condição análoga à de escravo (art. 149 CP), bastam jornada exaustiva ou condições degradantes, dispensada privação física de liberdade.',
-        pegadinha: 'O crime do art. 149 CP só ocorre quando o trabalhador é mantido acorrentado ou trancado em alojamento.',
-      },
       {
         certo: 'O STF admite a responsabilização penal da pessoa jurídica por crime ambiental independentemente da condenação simultânea da pessoa física.',
         pegadinha: 'Pelo princípio da dupla imputação obrigatória, a absolvição do sócio impõe o arquivamento da ação penal contra a empresa.',

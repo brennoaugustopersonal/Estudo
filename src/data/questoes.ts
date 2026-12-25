@@ -414,7 +414,7 @@ const QUESTOES_BASE_DATA: Questao[] = [
     conceitoChave: 'Proibição categórica da crase antes de palavras masculinas e antes de termos plurais com "a" singular.',
     padraoCobranca: 'Modelo CEBRASPE de Certo/Errado: assertiva propõe reescrita e falseia a classificação normativa da regra (chamando de facultativo o que é proibido).',
     padraoErroExplorado: 'Confundir caso facultativo ("Até a sua Maria") com caso vedado.',
-    armadilhaIdentificada: 'A banca usa a palavra "facultativo" para fazer o candidato achar que tanto faz colocar ou tirar o acento em qualquer palavra.',
+    armadilhaIdentificada: 'A palavra "facultativo" pode levar a achar que tanto faz colocar ou tirar o acento em qualquer palavra.',
     estrategiaResolucao: 'Veja o termo seguinte à preposição: "peritos". É masculino? Sim. Então crase é PROIBIDA. Logo, classificar como facultativa torna o item ERRADO.',
     nivelDificuldade: 'Fácil',
     statusLegislacao: 'VIGENTE',

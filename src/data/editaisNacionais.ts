@@ -215,7 +215,7 @@ function gerarEditaisPoliciaPenal(): Concurso[] {
       const totalQ = 60;
       lista.push({
         id,
-        nome: `Polícia Penal de ${estado.nome} (${estado.siglaPP})`,
+        nome: `Polícia Penal ${estado.preposicao} ${estado.nome} (${estado.siglaPP})`,
         sigla: `PP-${estado.uf}`,
         orgao: estado.orgaoPP,
         cargo: `Policial Penal Estadual (${estado.uf})`,

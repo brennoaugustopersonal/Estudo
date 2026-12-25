@@ -40,7 +40,7 @@ export const TEORIA_EXPANSAO_PARTE_2: Record<string, TopicoTeoriaItem[]> = {
         'Art. 40 (Lei 14.071/20): Farol baixo aceso durante o dia em rodovias de PISTA SIMPLES situadas fora dos perímetros urbanos para veículos sem DRL (luz de rodagem diurna)',
       ],
       resumoDoutrinario:
-        'As bancas exploram em detalhe as regras de preferência e os limites de velocidade na ausência de placas. Lembre-se da regra da ultrapassagem (Art. 29, IX): faz-se pela ESQUERDA, salvo quando o veículo a ser ultrapassado estiver sinalizando o propósito de entrar à esquerda. Em relação aos ciclistas, o condutor deve guardar distância lateral mínima de 1,50m ao passar ou ultrapassar bicicleta (Art. 201 CTB — infração média).',
+        'Estude as regras de preferência e os limites de velocidade na ausência de placas. Lembre-se da regra da ultrapassagem (Art. 29, IX): faz-se pela ESQUERDA, salvo quando o veículo a ser ultrapassado estiver sinalizando o propósito de entrar à esquerda. Em relação aos ciclistas, o condutor deve guardar distância lateral mínima de 1,50m ao passar ou ultrapassar bicicleta (Art. 201 CTB — infração média).',
       tabelaComparativa: {
         titulo: 'Classificação das Vias e Velocidades Máximas sem Placa (Art. 61 CTB)',
         colunas: ['Tipo de Via', 'Característica Principal', 'Máxima', 'Mínima (Art. 62)'],

@@ -86,7 +86,7 @@ export const MODULO_MEDICINA_LEGAL: ModuloDisciplinaTeoria = {
         ['A necropsia espera 6 horas, mas pode ser feita antes se os sinais de morte forem evidentes.', 'Afirmar que o prazo de 6 horas é absoluto.'],
         ['Hipóstase depende da gravidade e aparece nas partes de baixo do corpo.', 'Colocar o livor nas partes que ficam para cima.'],
       ],
-      armadilha: 'A banca troca os nomes: chama livor de fenômeno transformativo, ou descreve ambiente seco para saponificação. Classifique primeiro (abiótico ou transformativo) e só depois confira o intervalo.',
+      armadilha: 'Livor não é fenômeno transformativo, e saponificação não ocorre em ambiente seco. Classifique primeiro (abiótico ou transformativo) e só depois confira o intervalo.',
       exemplo: {
         titulo: 'Corpo achado de bruços com livores no dorso',
         cenario: 'Um corpo é encontrado de bruços, com rigidez em todo o corpo, livores fixos nas costas e sem mancha verde abdominal. A defesa diz que a pessoa morreu ali mesmo, uma hora antes.',

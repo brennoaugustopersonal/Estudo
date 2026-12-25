@@ -288,7 +288,7 @@ export const TEORIA_APROFUNDAMENTO_JURIDICO: Record<string, ConteudoAprofundadoT
         conteudo:
           'O Código Penal adota a teoria da equivalência dos antecedentes causais (Art. 13, caput): considera-se causa a ação ou omissão sem a qual o resultado não teria ocorrido (método de eliminação hipotética de Thyrén). Contudo, para evitar regresso ao infinito, exige-se o dolo ou a culpa no agente. Nas concausas, atenção absoluta à regra de ouro: a causa superveniente RELATIVAMENTE independente que, por si só, produziu o resultado (não estando na linha normal de desdobramento físico da conduta anterior, ex.: ambulância que capota levando a vítima ferida à morte por traumatismo craniano) EXCLUI a imputação do resultado morte ao autor inicial, respondendo ele apenas pelos atos já praticados (lesão corporal ou tentativa)! Já nos crimes omissivos impróprios (comissivos por omissão — Art. 13, §2º), o agente garante (por lei, assunção voluntária ou ingerência anterior) responde pelo resultado se podia e devia agir para evitá-lo.',
         pontosChave: [
-          'Concausa preexistente ou concomitante relativamente independente (ex.: vítima hemofílica morre de pequeno corte): NÃO rompe o nexo; autor responde pelo resultado.',
+          'Concausa preexistente ou concomitante relativamente independente (ex.: vítima hemofílica morre de pequeno corte): NÃO rompe o nexo; o autor responde pelo resultado se conhecia a condição ou podia prevê-la.',
           'Policial que presencia agressão e tinha dever legal de agir responde pelo resultado em omissão imprópria se dolosamente se omitir.',
         ],
       },
@@ -322,7 +322,7 @@ export const TEORIA_APROFUNDAMENTO_JURIDICO: Record<string, ConteudoAprofundadoT
     miniQuizFixacao: [
       {
         pergunta:
-          'Durante uma discussão, João desfere golpe de faca no braço de Pedro (hemofílico, condição desconhecida por João), levando Pedro à morte por hemorragia. João responderá por:',
+          'Durante uma discussão, João desfere golpe de faca no braço de Pedro (hemofílico, condição que João conhecia), levando Pedro à morte por hemorragia. João responderá por:',
         opcoes: [
           'Lesão corporal seguida de morte necessariamente, rompido o nexo.',
           'Homicídio (se havia dolo de matar) ou lesão seguida de morte (se dolo de lesionar), pois a concausa preexistente NÃO rompe o nexo causal.',
@@ -330,7 +330,7 @@ export const TEORIA_APROFUNDAMENTO_JURIDICO: Record<string, ConteudoAprofundadoT
         ],
         corretaIndex: 1,
         explicacao:
-          'A hemofilia é concausa preexistente relativamente independente: ela não exclui o nexo de causalidade (só a superveniente que por si só produz o resultado rompe o nexo pelo Art. 13 §1º CP).',
+          'A hemofilia é concausa preexistente relativamente independente: ela não exclui o nexo de causalidade (só a superveniente que por si só produz o resultado rompe o nexo pelo Art. 13 §1º CP). Como João sabia da doença, o resultado lhe é imputado a título de dolo ou culpa; sem conhecimento nem previsibilidade, ele responderia só pela lesão.',
       },
       {
         pergunta:

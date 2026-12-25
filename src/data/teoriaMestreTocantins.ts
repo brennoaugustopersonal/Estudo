@@ -120,10 +120,6 @@ export const TEORIA_MESTRE_TOCANTINS: Record<string, ComplementoMestreTopico> = 
     ],
     pegadinhasExtras: [
       {
-        certo: 'O Tocantins integra oficialmente a Região Norte do IBGE e possui 139 municípios.',
-        pegadinha: 'Por ter sido desmembrado de Goiás, o Tocantins permanece classificado pelo IBGE na Região Centro-Oeste.',
-      },
-      {
         certo: 'A capital provisória do Tocantins em 1989 foi Miracema do Tocantins; Palmas tornou-se capital definitiva em 1º de janeiro de 1990.',
         pegadinha: 'Porto Nacional foi a capital provisória oficial durante os cinco primeiros anos do estado.',
       },

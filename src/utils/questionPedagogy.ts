@@ -100,7 +100,7 @@ export function montarComentarioPedagogico(
   const destaques = (
     [
       ['Guarde isto', questao.conceitoChave],
-      ['Erro que a banca explora', questao.padraoErroExplorado],
+      ['Erro a evitar', questao.padraoErroExplorado],
       ['Cuidado com a armadilha', questao.armadilhaIdentificada],
       ['Como resolver', questao.estrategiaResolucao],
     ] as const

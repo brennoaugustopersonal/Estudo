@@ -605,7 +605,7 @@ export const QUESTOES_EXPANSAO_PF_PRF: Questao[] = [
     conceitoChave: 'PRF = policiamento ostensivo das rodovias, ferrovias e hidrovias federais (Art. 144, § 2º CF, EC 142/2026); PF = polícia judiciária da União com exclusividade (§ 1º, IV).',
     padraoCobranca: 'Testa o limite constitucional entre PRF (ostensiva) e PF (judiciária).',
     padraoErroExplorado: 'Confundir lavratura de TCO pela PRF com função de polícia judiciária ou presidência de inquérito.',
-    armadilhaIdentificada: 'A relevância da PRF na faixa de fronteira leva muitos candidatos a atribuir-lhe funções investigativas da PF.',
+    armadilhaIdentificada: 'A relevância da PRF na faixa de fronteira pode levar a atribuir-lhe funções investigativas da PF.',
     estrategiaResolucao: 'Art. 144, § 2º: PRF = POLICIAMENTO OSTENSIVO das vias federais. Jamais preside Inquérito Policial!',
     nivelDificuldade: 'Fácil',
     statusLegislacao: 'VIGENTE',

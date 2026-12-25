@@ -2,9 +2,9 @@ import React, { useMemo, useState } from 'react';
 import { ChevronDown, Search } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
 import { CONCURSOS_DATA } from '../../data/concursos';
+import { buscarCarreiras } from '../../utils/buscaTexto';
 import { compararEditais } from '../../utils/comparacaoEditais';
 
-const semAcento = (texto: string) => texto.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
 const PRIMEIROS = 12;
 
 export const CompararEditais: React.FC = () => {
@@ -12,10 +12,9 @@ export const CompararEditais: React.FC = () => {
   const [busca, setBusca] = useState('');
   const [todos, setTodos] = useState(false);
   const comparados = useMemo(() => compararEditais(concursoAtivo, CONCURSOS_DATA), [concursoAtivo]);
-  const termo = semAcento(busca.trim());
-  const encontrados = comparados.filter(
-    ({ concurso: c }) => !termo || semAcento(`${c.sigla} ${c.nome} ${c.cargo} ${c.banca}`).includes(termo)
-  );
+  const termo = busca.trim();
+  const achadas = useMemo(() => new Set(buscarCarreiras(CONCURSOS_DATA, busca)), [busca]);
+  const encontrados = comparados.filter(({ concurso }) => achadas.has(concurso));
   const visiveis = todos || termo ? encontrados : encontrados.slice(0, PRIMEIROS);
 
   return (

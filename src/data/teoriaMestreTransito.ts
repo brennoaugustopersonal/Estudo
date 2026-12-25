@@ -120,10 +120,6 @@ export const TEORIA_MESTRE_TRANSITO: Record<string, ComplementoMestreTopico> = {
     ],
     pegadinhasExtras: [
       {
-        certo: 'Condutor com EAR (Exerce Atividade Remunerada) tem limite de 40 pontos em 12 meses, independentemente da quantidade de infrações gravíssimas.',
-        pegadinha: 'Aplicar o teto de 20 pontos ao motorista de aplicativo com EAR que somou duas infrações gravíssimas.',
-      },
-      {
         certo: 'A validade máxima do exame de aptidão física e mental é de 10 anos para condutores com menos de 50 anos, 5 anos entre 50 e 69 anos, e 3 anos para 70 anos ou mais.',
         pegadinha: 'Aplicar a antiga faixa etária de 65 anos para redução da validade da CNH.',
       },
@@ -339,10 +335,6 @@ export const TEORIA_MESTRE_TRANSITO: Record<string, ComplementoMestreTopico> = {
         certo: 'A profundidade mínima regulamentar dos sulcos da banda de rodagem de pneus (limite TWI) é de 1,6 mm.',
         pegadinha: 'Indicar 3,0 mm ou 0,5 mm como o limite legal mínimo do sulco de pneus.',
       },
-      {
-        certo: 'Em caso de vítima com objeto cravado ou fratura exposta, não se deve retirar o objeto nem tentar alinhar o osso.',
-        pegadinha: 'Recomendar retirar imediatamente vidros/ferros cravados para facilitar o curativo compressivo.',
-      },
     ],
   },
 
@@ -353,10 +345,6 @@ export const TEORIA_MESTRE_TRANSITO: Record<string, ComplementoMestreTopico> = {
       {
         certo: 'Dobrar a velocidade inicial de um veículo quadruplica tanto sua energia cinética quanto a distância de frenagem (mantido o mesmo coeficiente de atrito).',
         pegadinha: 'Afirmar que dobrar a velocidade apenas dobra a distância de frenagem e o impacto.',
-      },
-      {
-        certo: 'A função física do airbag e das áreas de deformação programada é aumentar o tempo de desaceleração (Δt) para diminuir a força média (F_m) transmitida aos ocupantes.',
-        pegadinha: 'Dizer que o airbag reduz a variação total da quantidade de movimento (ΔQ) do motorista durante a colisão.',
       },
     ],
   },

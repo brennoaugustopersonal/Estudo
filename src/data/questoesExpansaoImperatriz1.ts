@@ -650,7 +650,7 @@ export const QUESTOES_EXPANSAO_IMPERATRIZ_1: Questao[] = [
     conceitoChave: 'Art. 89 CTB: Agente > Semáforo > Placas/Sinais > Normas | Apito: 1 breve = SIGA; 2 breves = PARE; 1 longo = DIMINUA A MARCHA.',
     padraoCobranca: 'FSADU: sinais sonoros de apito e hierarquia do Art. 89.',
     padraoErroExplorado: 'Inverter 1 silvo breve (SIGA) com 2 silvos breves (PARE).',
-    armadilhaIdentificada: 'Muitos candidatos chutam 1 breve = PARE pela pressa na leitura.',
+    armadilhaIdentificada: 'Ler com pressa e associar 1 silvo breve a PARE.',
     estrategiaResolucao: 'Dica visual: "SI-GA" (1 toque rápido); "PA-RE" (2 toques breves); "DI-MI-NU-A..." (1 toque longo!).',
     nivelDificuldade: 'Fácil',
     statusLegislacao: 'VIGENTE',

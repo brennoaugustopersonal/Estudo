@@ -290,7 +290,7 @@ export const TEORIA_MODULOS_TOCANTINS: ModuloDisciplinaTeoria[] = [
             '1º — "Maior ilha fluvial do mundo": verdadeiro.',
             '2º — "Leito principal do Rio Tocantins, próximo a Palmas": FALSO! Ela é formada pelo Rio Araguaia e seu braço menor, o Rio Javaés, no sudoeste do Tocantins.',
           ],
-          conclusaoBanca: 'ERRADO. A banca troca deliberadamente Araguaia/Javaés por Tocantins.',
+          conclusaoBanca: 'ERRADO. O enunciado troca Araguaia/Javaés por Tocantins.',
         },
         jurisprudenciaVinculada: [
           'Política Estadual de Recursos Hídricos e Áreas de Preservação no Jalapão e Parque Nacional do Araguaia (ICMBio/Naturatins).',

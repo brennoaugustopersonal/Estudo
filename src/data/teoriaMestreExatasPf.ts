@@ -12,10 +12,7 @@ export const TEORIA_MESTRE_EXATAS_PF: Record<string, ComplementoMestreTopico> = 
     secoesExtras: [
     ],
     pegadinhasExtras: [
-      {
-        certo: 'Pelo CPC 00 (R2), um recurso econômico controlado pela entidade (mesmo sem propriedade jurídica formal) pode ser reconhecido como Ativo.',
-        pegadinha: 'Exigir título de propriedade jurídica definitiva em cartório para que qualquer bem componha o Ativo no balanço.',
-      },
+      { certo: 'Passivo a descoberto é o patrimônio líquido negativo: as obrigações superam o ativo.', pegadinha: 'Ler a expressão como empresa sem dívidas ou sem passivo.' },
       {
         certo: 'A verificabilidade e a tempestividade são características qualitativas de melhoria, e não fundamentais (que são relevância e representação fidedigna).',
         pegadinha: 'Incluir "comparabilidade" ou "custo" entre as características qualitativas fundamentais do CPC 00.',
@@ -71,10 +68,6 @@ export const TEORIA_MESTRE_EXATAS_PF: Record<string, ComplementoMestreTopico> = 
         certo: 'A depreciação de um bem do imobilizado inicia-se quando o ativo está disponível para uso, e não apenas quando efetivamente começa a produzir.',
         pegadinha: 'Suspender ou adiar a depreciação apenas porque a máquina ficou temporariamente ociosa ou em manutenção.',
       },
-      {
-        certo: 'Pelo CPC 25, um passivo contingente possível não é reconhecido no Balanço Patrimonial, sendo apenas divulgado em notas explicativas.',
-        pegadinha: 'Contabilizar provisão no passivo para ações judiciais cuja chance de perda é apenas possível ou remota.',
-      },
     ],
   },
 
@@ -107,10 +100,6 @@ export const TEORIA_MESTRE_EXATAS_PF: Record<string, ComplementoMestreTopico> = 
     secoesExtras: [
     ],
     pegadinhasExtras: [
-      {
-        certo: 'Para uma empresa comercial que adquire mercadorias para revenda, o IPI pago na compra não é recuperável e integra o custo do estoque.',
-        pegadinha: 'Excluir o IPI do custo de aquisição em empresas puramente comerciais (tratando-o como se fosse imposto recuperável).',
-      },
       {
         certo: 'Quando um cliente devolve mercadorias, a reentrada no estoque deve ocorrer pelo custo de aquisição/CMV, e não pelo preço de venda faturado.',
         pegadinha: 'Registrar a devolução de vendas no estoque pelo valor da nota fiscal de venda (incluindo margem de lucro).',
@@ -178,10 +167,6 @@ export const TEORIA_MESTRE_EXATAS_PF: Record<string, ComplementoMestreTopico> = 
       },
     ],
     pegadinhasExtras: [
-      {
-        certo: 'Dois eventos com probabilidades estritamente positivas que são mutuamente exclusivos (P(A ∩ B) = 0) são obrigatoriamente dependentes.',
-        pegadinha: 'Equiparar "eventos mutuamente exclusivos" a "eventos estatisticamente independentes".',
-      },
       {
         certo: 'Em exames de baixa prevalência, P(Doente | Positivo) costuma ser muito menor que P(Positivo | Doente) devido ao grande volume de falsos positivos.',
         pegadinha: 'Confundir a sensibilidade do teste P(+ | D) com a probabilidade real de estar doente dado o resultado positivo P(D | +).',
@@ -274,10 +259,6 @@ export const TEORIA_MESTRE_EXATAS_PF: Record<string, ComplementoMestreTopico> = 
     ],
     pegadinhasExtras: [
       {
-        certo: 'Para reduzir pela metade a margem de erro de um intervalo de confiança para a média, mantendo o nível de confiança, é necessário quadruplicar o tamanho da amostra.',
-        pegadinha: 'Afirmar que basta dobrar o tamanho da amostra para reduzir o erro pela metade.',
-      },
-      {
         certo: 'Um coeficiente de correlação linear de Pearson igual a zero (r = 0) indica ausência de correlação linear, mas não garante independência estatística entre X e Y.',
         pegadinha: 'Concluir automaticamente que duas variáveis são independentes apenas porque r = 0.',
       },
@@ -330,10 +311,6 @@ export const TEORIA_MESTRE_EXATAS_PF: Record<string, ComplementoMestreTopico> = 
     ],
     pegadinhasExtras: [
       {
-        certo: 'Em Python, "b = a" atribuído a uma lista cria um alias para o mesmo objeto em memória; modificar b também modifica a.',
-        pegadinha: 'Assumir que atribuir uma lista a outra variável realiza cópia profunda independente automaticamente.',
-      },
-      {
         certo: 'No Pandas, df.loc[0:2] inclui o rótulo 2, enquanto df.iloc[0:2] segue a regra de exclusão do fim e retorna apenas as posições 0 e 1.',
         pegadinha: 'Tratar .loc e .iloc como idênticos em relação à inclusão do limite superior.',
       },
@@ -359,14 +336,7 @@ export const TEORIA_MESTRE_EXATAS_PF: Record<string, ComplementoMestreTopico> = 
     secoesExtras: [
     ],
     pegadinhasExtras: [
-      {
-        certo: 'Uma relação que está na 1FN e possui chave primária simples (um único atributo) encontra-se automaticamente na 2FN.',
-        pegadinha: 'Procurar dependência parcial em tabela cuja chave primária é formada por um único campo.',
-      },
-      {
-        certo: 'Um relacionamento N:M no modelo relacional exige a criação de uma tabela associativa contendo as chaves das entidades envolvidas.',
-        pegadinha: 'Modelar um relacionamento N:M apenas colocando uma FK simples em uma das duas tabelas originais.',
-      },
+      { certo: 'A chave estrangeira pode aceitar valor nulo quando a participação no relacionamento é opcional.', pegadinha: 'Dizer que toda chave estrangeira é obrigatoriamente NOT NULL.' },
     ],
   },
 

@@ -67,7 +67,7 @@ const DIPLOMAS_LEI_SECA_RAW: DiplomaLegal[] = [
           {
             trecho: 'investigação criminal ou instrução processual penal',
             tipo: 'PEGADINHA',
-            nota: 'Bancas trocam por "processo administrativo disciplinar ou cível". A interceptação só pode ser decretada na esfera penal (embora possa ser emprestada depois ao PAD — Súmula 591 STJ).',
+            nota: 'Não vale para processo administrativo disciplinar nem cível. A interceptação só pode ser decretada na esfera penal (embora possa ser emprestada depois ao PAD — Súmula 591 STJ).',
           },
         ],
         lacunas: ['ordem judicial', 'investigação criminal', 'instrução processual penal'],
@@ -1121,7 +1121,7 @@ const DIPLOMAS_LEI_SECA_RAW: DiplomaLegal[] = [
           {
             trecho: 'razoabilidade e proporcionalidade',
             tipo: 'PEGADINHA',
-            nota: 'A banca tenta excluir razoabilidade/proporcionalidade da atuação militar ou tratá-las como valores apenas civis.',
+            nota: 'Razoabilidade e proporcionalidade também valem na atuação militar; não são valores apenas civis.',
           },
           {
             trecho: 'participação e interação comunitária',

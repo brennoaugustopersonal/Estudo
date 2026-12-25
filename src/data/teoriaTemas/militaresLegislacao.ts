@@ -64,7 +64,7 @@ export const AULA_LAI_LGPD = aula({
     ['Só a ultrassecreta admite prorrogação.', 'Dizer que todos os graus admitem.'],
     ['A LGPD não alcança o tratamento feito só para segurança pública.', 'Concluir que nenhum dado de órgão policial segue a LGPD.'],
   ],
-  armadilha: 'A banca troca os prazos dos graus de sigilo ou afirma que o órgão pode exigir o motivo do pedido.',
+  armadilha: 'Trocar os prazos dos graus de sigilo ou dizer que o órgão pode exigir o motivo do pedido.',
   exemplo: {
     titulo: 'Pedido de imagens de uma abordagem',
     cenario: 'Um cidadão pede cópia do registro de uma ocorrência em que afirma ter sido agredido por agentes. O órgão nega, alegando sigilo.',
@@ -491,7 +491,7 @@ export const AULA_DL667_R200 = aula({
     ],
   ],
   tabela: {
-    titulo: 'Conceitos que a banca troca',
+    titulo: 'Conceitos para não trocar',
     colunas: ['Conceito', 'Definição curta', 'Troca comum'],
     linhas: [
       ['Posto', 'Grau do oficial', 'Graduação'],
@@ -585,7 +585,7 @@ export const AULA_ESTATUTO_MILITARES = aula({
     ['8-8-10-30', 'Núpcias, luto, instalação e trânsito', 'Dias de afastamento do art. 64.'],
   ],
   dicas: [
-    'Separe as três listas (valor, ética e dever): a banca mistura itens entre elas.',
+    'Separe as três listas (valor, ética e dever): não misture itens entre elas.',
     'Estude o estatuto do seu estado anotando só o que muda em relação a este.',
   ],
   pegadinhas: [

@@ -3,6 +3,7 @@ import { ExternalLink, FileCheck2, ListChecks, Play, RotateCcw, Search } from 'l
 import { useApp } from '../context/AppContext';
 import INDICE from '../data/provasReais/indice.json';
 import { DISCIPLINAS_CANONICAS_MAP } from '../data/disciplinasCanonicas';
+import { criarBusca } from '../utils/buscaTexto';
 import { normalizarNomeBanca } from '../utils/examClipper';
 import {
   concursosDaProva,
@@ -25,16 +26,13 @@ const AREAS: { id: string; rotulo: string; categorias: ProvaReal['categoria'][] 
   { id: 'OUTRAS', rotulo: 'Trânsito e perícia', categorias: ['TRANSITO', 'PERICIA'] },
 ];
 
-const normalizar = (texto: string) =>
-  texto.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
-
 const nomeDisciplina = (id: string) =>
   DISCIPLINAS_CANONICAS_MAP[id] ?? DISCIPLINAS_CANONICAS_MAP[id.startsWith('geohistoria') ? 'geohistoria-militar' : id] ?? id;
 
 const textoBusca = new Map(
   PROVAS.map((p) => [
     p.id,
-    normalizar([p.orgao, p.cargo, p.ano, p.uf, p.banca, ...Object.keys(p.disciplinas).map(nomeDisciplina)].join(' ')),
+    [p.orgao, p.cargo, p.ano, p.uf, p.banca, ...Object.keys(p.disciplinas).map(nomeDisciplina)].join(' '),
   ])
 );
 
@@ -65,13 +63,13 @@ export const ProvasReaisView: React.FC = () => {
   }, [tentativas, provasReais]);
 
   const { doCargo, demais } = useMemo(() => {
-    const termo = normalizar(busca).trim();
+    const encontra = criarBusca(busca);
     const categorias = AREAS.find((a) => a.id === area)?.categorias ?? [];
     const visiveis = PROVAS.filter(
       (p) =>
         (!categorias.length || categorias.includes(p.categoria)) &&
         (banca === 'TODAS' || normalizarNomeBanca(p.banca) === banca) &&
-        (!termo || termo.split(/\s+/).every((parte) => textoBusca.get(p.id)?.includes(parte)))
+        encontra(textoBusca.get(p.id) ?? '')
     ).sort((a, b) => b.ano - a.ano || a.orgao.localeCompare(b.orgao));
     const cargo = visiveis.filter((p) => concursosDaProva(p).includes(concursoAtivo.id));
     return { doCargo: cargo, demais: visiveis.filter((p) => !cargo.includes(p)) };

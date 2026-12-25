@@ -258,7 +258,7 @@ export const AULA_MA_GEO_ECONOMIA = aula({
     ['97-07-19-24', 'Centro histórico, Tambor de Crioula, Bumba meu boi e Lençóis', 'A ordem dos reconhecimentos culturais e naturais.'],
     ['CARAJÁS → MADEIRA', 'A ferrovia de Carajás termina na Ponta da Madeira', 'Não termina no Itaqui, que é o porto público.'],
   ],
-  dicas: ['Associe produto e município; a banca troca Balsas por Açailândia.', 'Itaqui é público; Ponta da Madeira é terminal privado.'],
+  dicas: ['Associe produto e município; não troque Balsas por Açailândia.', 'Itaqui é público; Ponta da Madeira é terminal privado.'],
   pegadinhas: [
     ['A BR-010 passa por Imperatriz.', 'Colocar ali a BR-135.'],
     ['Bumba meu boi é título de 2019.', 'Atribuir-lhe o título de 1997.'],
@@ -331,7 +331,7 @@ export const AULA_MA_ORGANIZACAO = aula({
     ['DAAE', 'Direção, Assessoramento, Apoio, Execução', 'Os quatro grupos da PMMA. No CBMMA, tire o assessoramento: DAE.'],
     ['CSE', 'Comando, Subcomando, Estado-Maior', 'Direção geral da PMMA, na ordem de substituição.'],
   ],
-  dicas: ['Subordinar e vincular são verbos diferentes: a banca troca o Governador pelo Secretário.', 'Confira a redação de 2026 antes de usar apostila antiga do CBMMA.'],
+  dicas: ['Subordinar e vincular são verbos diferentes: não troque o Governador pelo Secretário.', 'Confira a redação de 2026 antes de usar apostila antiga do CBMMA.'],
   pegadinhas: [
     ['A PMMA vincula-se à Secretaria.', 'Dizer que se subordina hierarquicamente ao Secretário.'],
     ['O Subcomandante é indicado pelo Comandante-Geral e nomeado pelo Governador.', 'Afirmar que o Comandante-Geral nomeia o Subcomandante.'],

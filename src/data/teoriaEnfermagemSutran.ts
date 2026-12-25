@@ -121,7 +121,7 @@ export const TEORIA_ENFERMAGEM_SUTRAN: ModuloDisciplinaTeoria[] = [
         dicasProva: [
           'Desconfie quando a alternativa atribuir "exclusividade" ao setor público ou vedar totalmente a iniciativa privada na saúde.',
           'Memorize: o texto literal da Lei 8.080/90 diz "igualdade da assistência", enquanto a doutrina sintetiza como "equidade".',
-          'Decore a tabela dos 4 anos (Conferência) vs permanente/deliberativo (Conselho) — a banca troca um pelo outro.',
+          'Decore a tabela dos 4 anos (Conferência) vs permanente/deliberativo (Conselho); não troque um pelo outro.',
         ],
         pegadinhasComparadas: [
           {

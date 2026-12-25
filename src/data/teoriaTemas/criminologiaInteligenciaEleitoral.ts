@@ -105,7 +105,7 @@ export const AULAS_CRIMINOLOGIA_INTELIGENCIA: TopicoTeoriaItem[] = [
       [
         'Ameaças da PNI',
         'São onze: espionagem; sabotagem; interferência externa; ações contrárias à soberania nacional; ataques cibernéticos; terrorismo; atividades ilegais com bens de uso dual e tecnologias sensíveis; armas de destruição em massa; criminalidade organizada; corrupção; e ações contrárias ao Estado Democrático de Direito. O ambiente internacional é sempre considerado.',
-        ['Corrupção está na lista de ameaças, o que surpreende muitos candidatos.'],
+        ['Corrupção também está na lista de ameaças.'],
       ],
       [
         'Ciclo e produção do conhecimento',

@@ -73,7 +73,7 @@ export const MODULO_AMBIENTAL: ModuloDisciplinaTeoria = {
         ['A responsabilidade civil ambiental é objetiva.', 'Exigir prova de culpa do poluidor.'],
         ['Legislar sobre meio ambiente é competência concorrente.', 'Dizer que é privativa da União.'],
       ],
-      armadilha: 'Competência comum (art. 23) é para agir; concorrente (art. 24) é para legislar. A banca troca as duas.',
+      armadilha: 'Competência comum (art. 23) é para agir; concorrente (art. 24) é para legislar. Não troque as duas.',
       exemplo: {
         titulo: 'Terreno comprado já degradado',
         cenario: 'Alguém compra uma chácara e descobre que o antigo dono desmatou a margem do rio. O Ministério Público cobra a recuperação de quem comprou.',

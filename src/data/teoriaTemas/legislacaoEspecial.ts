@@ -16,7 +16,7 @@ export const AULAS_LEGISLACAO_ESPECIAL: TopicoTeoriaItem[] = [
       'Art. 63: competência do lugar em que foi praticada a infração',
     ],
     resumo:
-      'Três institutos evitam o processo ou a pena, e a banca troca os requisitos deles. A composição civil repara o dano e, na ação privada ou condicionada, extingue o direito de queixa ou representação. A transação penal é pena restritiva ou multa antes da denúncia. O sursis processual suspende o processo depois da denúncia e olha para a pena mínima, não a máxima.',
+      'Três institutos evitam o processo ou a pena, e cada um tem os seus requisitos. A composição civil repara o dano e, na ação privada ou condicionada, extingue o direito de queixa ou representação. A transação penal é pena restritiva ou multa antes da denúncia. O sursis processual suspende o processo depois da denúncia e olha para a pena mínima, não a máxima.',
     secoes: [
       [
         'Quem vai para o Juizado',
@@ -271,7 +271,7 @@ export const AULAS_LEGISLACAO_ESPECIAL: TopicoTeoriaItem[] = [
       'Art. 21-A: aumento de dois terços quando ligado ao tráfico de drogas',
     ],
     resumo:
-      'Registro é para ter; porte é para andar com a arma. Posse irregular ocorre em casa ou no trabalho de que a pessoa é dona ou responsável; fora disso, é porte. São crimes de perigo abstrato: não precisa haver vítima nem risco concreto. A banca explora arma desmuniciada, munição isolada, numeração raspada e o que é hediondo.',
+      'Registro é para ter; porte é para andar com a arma. Posse irregular ocorre em casa ou no trabalho de que a pessoa é dona ou responsável; fora disso, é porte. São crimes de perigo abstrato: não precisa haver vítima nem risco concreto. Atenção à arma desmuniciada, à munição isolada, à numeração raspada e ao que é hediondo.',
     secoes: [
       [
         'Registro, porte e órgãos',

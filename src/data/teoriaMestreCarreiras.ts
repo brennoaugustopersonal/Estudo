@@ -397,10 +397,7 @@ export const TEORIA_MESTRE_CARREIRAS: Record<string, ComplementoMestreTopico> = 
     secoesExtras: [
     ],
     pegadinhasExtras: [
-      {
-        certo: 'A prática de falta grave pode acarretar revogação de até 1/3 (um terço) do tempo remido, reiniciando a contagem a partir da infração (art. 127 LEP).',
-        pegadinha: 'Afirmar que a falta grave provoca a perda automática e integral (100%) de todos os dias remidos.',
-      },
+      { certo: 'No regime aberto, a remição é possível pelo estudo (art. 126, § 6º, da LEP), e não pelo trabalho.', pegadinha: 'Dizer que o preso em regime aberto remite pena pelos dias trabalhados.' },
       {
         certo: 'A Lei 14.843/2024 vedou a saída temporária para visita à família, preservando-a apenas para frequência a cursos (supletivo profissionalizante, médio ou superior).',
         pegadinha: 'Dizer que a Lei 14.843/2024 extinguiu 100% das hipóteses de saída temporária, inclusive para estudo, ou que permitiu saída em regime fechado.',
@@ -452,10 +449,6 @@ export const TEORIA_MESTRE_CARREIRAS: Record<string, ComplementoMestreTopico> = 
     ],
     pegadinhasExtras: [
       {
-        certo: 'A remuneração do trabalho do preso não pode ser inferior a 3/4 do salário mínimo e não se submete ao regime da CLT.',
-        pegadinha: 'Afirmar que o preso trabalhador tem direito a piso de 1 salário mínimo integral, FGTS e 13º salário.',
-      },
-      {
         certo: 'O condenado em regime aberto pode obter remição pelo estudo, mas não pelo trabalho.',
         pegadinha: 'Dizer que o regime aberto veda qualquer forma de remição ou autoriza remição pelo trabalho externo comum.',
       },
@@ -502,10 +495,6 @@ export const TEORIA_MESTRE_CARREIRAS: Record<string, ComplementoMestreTopico> = 
     ],
     pegadinhasExtras: [
       {
-        certo: 'O prazo para interposição do agravo em execução é de 5 dias (Súmula 700 STF), não possuindo efeito suspensivo como regra.',
-        pegadinha: 'Indicar prazo de 15 dias (do CPC) ou de 10 dias para o agravo em execução penal.',
-      },
-      {
         certo: 'Diferentemente da anistia (que apaga a reincidência), o indulto presidencial extingue a punibilidade mas preserva os efeitos secundários penais da condenação.',
         pegadinha: 'Afirmar que o indulto coletivo presidencial torna o beneficiário novamente réu primário.',
       },
@@ -517,10 +506,7 @@ export const TEORIA_MESTRE_CARREIRAS: Record<string, ComplementoMestreTopico> = 
     secoesExtras: [
     ],
     pegadinhasExtras: [
-      {
-        certo: 'Posto é o grau hierárquico dos oficiais (ato do Governador); graduação é o grau hierárquico das praças (ato do Comandante-Geral).',
-        pegadinha: 'Inverter os conceitos chamando Soldado/Cabo de "posto" e Coronel/Capitão de "graduação".',
-      },
+      { certo: 'O militar agregado deixa de ocupar vaga na escala do quadro, mas continua no serviço ativo.', pegadinha: 'Tratar a agregação como passagem para a reserva.' },
       {
         certo: 'Ao militar estadual em serviço ativo são proibidas sindicalização, greve e filiação a partidos políticos (art. 42 c/c art. 142, §3º, IV e V, CF/88).',
         pegadinha: 'Dizer que o policial militar estadual tem direito a greve pacífica mantendo efetivo mínimo de 30%.',
@@ -542,10 +528,7 @@ export const TEORIA_MESTRE_CARREIRAS: Record<string, ComplementoMestreTopico> = 
       },
     ],
     pegadinhasExtras: [
-      {
-        certo: 'A Justiça Militar estadual jamais tem competência para processar e julgar civis, ainda que em coautoria com policial militar.',
-        pegadinha: 'Aplicar a regra da Justiça Militar da União (que julga civis) à Justiça Militar estadual do Maranhão.',
-      },
+      { certo: 'O homicídio doloso de civil praticado por policial militar estadual em serviço é julgado pelo Tribunal do Júri (art. 125, § 4º, da CF).', pegadinha: 'Mandar esse homicídio para a Justiça Militar estadual porque o autor estava em serviço.' },
       {
         certo: 'O crime de deserção (art. 187 CPM) consuma-se após mais de 8 dias de ausência sem licença.',
         pegadinha: 'Dizer que a deserção exige 30 dias consecutivos de ausência (confundindo com abandono de cargo civil!).',

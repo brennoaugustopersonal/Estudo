@@ -1,7 +1,8 @@
 import type { ArtigoIntegral, LeiIntegral, ParagrafoLei } from '../data/leis/tipos';
 import type { ArtigoLeiSeca, GrifoArtigo } from '../types/autonomy';
+import { criarBusca, semAcento, termosDaBusca } from './buscaTexto';
 
-export const semAcento = (t: string) => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+export { semAcento };
 
 export const textoDe = (p: ParagrafoLei) => (typeof p === 'string' ? p : p[0]);
 export const notaDe = (p: ParagrafoLei) => (typeof p === 'string' ? undefined : p[1]);
@@ -25,12 +26,11 @@ export function indiceDoArtigo(lei: LeiIntegral, numero: string): number {
 }
 
 export function buscarNaLei(lei: LeiIntegral, busca: string): number[] {
-  const termos = semAcento(busca).split(/\s+/).filter(Boolean);
-  if (!termos.length) return [];
+  if (!termosDaBusca(busca).length) return [];
+  const encontra = criarBusca(busca);
   return lei.blocos.flatMap((b, i) => {
     if (!ehArtigo(b)) return [];
-    const alvo = semAcento(`${b.r ?? ''} ${b.p.map(textoDe).join(' ')}`);
-    return termos.every((t) => alvo.includes(t)) ? [i] : [];
+    return encontra(`${b.r ?? ''} ${b.p.map(textoDe).join(' ')}`) ? [i] : [];
   });
 }
 

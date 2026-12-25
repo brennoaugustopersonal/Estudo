@@ -23,7 +23,7 @@ export const AULAS_PREVIDENCIARIO = [
     mnemonicos: [['PAS', 'Previdência, Assistência, Saúde', 'Os três pilares. Só o P exige contribuição.'], ['CADES', 'Contribuinte individual, Avulso, Doméstico, Empregado, Segurado especial', 'Segurados obrigatórios.']],
     dicas: ['Pergunte sempre: precisa contribuir? Se não, é saúde ou assistência.', 'Período de graça mantém a qualidade, mas não conta como contribuição.'],
     pegadinhas: [['O benefício assistencial ao idoso não é aposentadoria.', 'Dizer que ele exige contribuição.'], ['Pensão por morte não tem carência.', 'Exigir 12 ou 180 contribuições.'], ['Pais só recebem se não houver dependente da 1ª classe.', 'Dividir a pensão entre viúva e mãe do segurado.']],
-    armadilha: 'Universalidade da cobertura trata dos riscos protegidos; universalidade do atendimento trata das pessoas. A banca inverte.',
+    armadilha: 'Universalidade da cobertura trata dos riscos protegidos; universalidade do atendimento trata das pessoas. Não inverta.',
     exemplo: { titulo: 'Morreu desempregado', cenario: 'Um trabalhador com 6 anos de contribuição sem interrupção foi demitido, ficou 10 meses sem contribuir e faleceu. Deixou esposa e mãe.', passos: ['Período de graça de 12 meses: ainda era segurado.', 'Pensão não tem carência.', 'Esposa é da 1ª classe e exclui a mãe.'], conclusao: 'A esposa tem direito à pensão. A mãe só teria se não houvesse dependente de primeira classe.' },
     quiz: [['Dentro da seguridade, exige contribuição:', ['Saúde', 'Assistência', 'Previdência', 'As três'], 2, 'As outras duas dispensam contribuição.'], ['Servidor ocupante só de cargo em comissão se vincula ao:', ['RPPS', 'RGPS', 'Sistema dos militares', 'Regime complementar obrigatório'], 1, 'Art. 40, § 13, da Constituição.']],
   }),

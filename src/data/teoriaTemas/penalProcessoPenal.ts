@@ -240,7 +240,7 @@ export const AULAS_DIREITO_PENAL: TopicoTeoriaItem[] = [
       ['Moeda falsa não admite insignificância.', 'Absolver por ser uma única nota de baixo valor.'],
       ['A isenção do parente vale no favorecimento pessoal.', 'Estendê-la ao favorecimento real.'],
     ],
-    armadilha: 'A banca usa a Súmula 17 do STJ ao contrário. O estelionato absorve o falso quando este se exaure nele, sem mais potencialidade lesiva; se o documento continua servindo para outros golpes, há concurso.',
+    armadilha: 'Ler a Súmula 17 do STJ ao contrário. O estelionato absorve o falso quando este se exaure nele, sem mais potencialidade lesiva; se o documento continua servindo para outros golpes, há concurso.',
     exemplo: {
       titulo: 'Abordagem com placa trocada',
       cenario: 'Em abordagem, o condutor diz o nome do irmão para esconder um mandado de prisão. O carro tem placa de outro veículo, colocada pelo próprio condutor.',

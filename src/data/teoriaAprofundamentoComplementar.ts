@@ -907,7 +907,7 @@ export const TEORIA_APROFUNDAMENTO_COMPLEMENTAR: Record<string, ConteudoAprofund
         pergunta: 'Qual é a melhor estratégia inicial para resolver questão de Direito digital e prova eletrônica?',
         opcoes: ['Identificar o instituto e seus requisitos antes de escolher a alternativa', 'Escolher sempre a alternativa mais ampla', 'Presumir que todo vício produz automaticamente o mesmo efeito'],
         corretaIndex: 0,
-        explicacao: 'A banca explora a aplicação precisa da regra ao caso concreto, não apenas a memorização de conceitos.',
+        explicacao: 'O que resolve é aplicar a regra ao caso concreto, e não só memorizar o conceito.',
       },
       {
         pergunta: 'Qual erro evitar nesse tema?',
@@ -945,7 +945,7 @@ export const TEORIA_APROFUNDAMENTO_COMPLEMENTAR: Record<string, ConteudoAprofund
         pergunta: 'Qual é a melhor estratégia inicial para resolver questão de Responsabilidade civil e negócios jurídicos?',
         opcoes: ['Identificar o instituto e seus requisitos antes de escolher a alternativa', 'Escolher sempre a alternativa mais ampla', 'Presumir que todo vício produz automaticamente o mesmo efeito'],
         corretaIndex: 0,
-        explicacao: 'A banca explora a aplicação precisa da regra ao caso concreto, não apenas a memorização de conceitos.',
+        explicacao: 'O que resolve é aplicar a regra ao caso concreto, e não só memorizar o conceito.',
       },
       {
         pergunta: 'Qual erro evitar nesse tema?',
@@ -983,7 +983,7 @@ export const TEORIA_APROFUNDAMENTO_COMPLEMENTAR: Record<string, ConteudoAprofund
         pergunta: 'Qual é a melhor estratégia inicial para resolver questão de Processo civil e jurisdição?',
         opcoes: ['Identificar o instituto e seus requisitos antes de escolher a alternativa', 'Escolher sempre a alternativa mais ampla', 'Presumir que todo vício produz automaticamente o mesmo efeito'],
         corretaIndex: 0,
-        explicacao: 'A banca explora a aplicação precisa da regra ao caso concreto, não apenas a memorização de conceitos.',
+        explicacao: 'O que resolve é aplicar a regra ao caso concreto, e não só memorizar o conceito.',
       },
       {
         pergunta: 'Qual erro evitar nesse tema?',
@@ -1021,7 +1021,7 @@ export const TEORIA_APROFUNDAMENTO_COMPLEMENTAR: Record<string, ConteudoAprofund
         pergunta: 'Qual é a melhor estratégia inicial para resolver questão de Direito agrário e terras protegidas?',
         opcoes: ['Identificar o instituto e seus requisitos antes de escolher a alternativa', 'Escolher sempre a alternativa mais ampla', 'Presumir que todo vício produz automaticamente o mesmo efeito'],
         corretaIndex: 0,
-        explicacao: 'A banca explora a aplicação precisa da regra ao caso concreto, não apenas a memorização de conceitos.',
+        explicacao: 'O que resolve é aplicar a regra ao caso concreto, e não só memorizar o conceito.',
       },
       {
         pergunta: 'Qual erro evitar nesse tema?',
@@ -1059,7 +1059,7 @@ export const TEORIA_APROFUNDAMENTO_COMPLEMENTAR: Record<string, ConteudoAprofund
         pergunta: 'Qual é a melhor estratégia inicial para resolver questão de Responsabilidade ambiental e sanções?',
         opcoes: ['Identificar o instituto e seus requisitos antes de escolher a alternativa', 'Escolher sempre a alternativa mais ampla', 'Presumir que todo vício produz automaticamente o mesmo efeito'],
         corretaIndex: 0,
-        explicacao: 'A banca explora a aplicação precisa da regra ao caso concreto, não apenas a memorização de conceitos.',
+        explicacao: 'O que resolve é aplicar a regra ao caso concreto, e não só memorizar o conceito.',
       },
       {
         pergunta: 'Qual erro evitar nesse tema?',

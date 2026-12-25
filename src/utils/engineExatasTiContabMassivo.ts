@@ -342,12 +342,14 @@ export function gerarQuestoesExatasTiContabMassivo(): Questao[] {
     );
 
     // 3b. Regressão Linear Simples & Coeficiente de Determinação R² = r² (35 × 2 = 70 questões)
-    const b0 = 10 + (i % 9) * 5;
-    const b1 = 2 + (i % 6);
-    const xVal = 4 + (i % 10);
-    const yChap = b0 + b1 * xVal;
     const rList = [-0.9, -0.8, -0.7, -0.6, 0.6, 0.7, 0.8, 0.9];
     const rVal = rList[i % rList.length];
+    // A inclinação da reta tem sempre o sinal da correlação. Na reta que desce, o intercepto maior mantém Ŷ positivo.
+    const b1 = (2 + (i % 6)) * Math.sign(rVal);
+    const b0 = 10 + (i % 9) * 5 + (rVal < 0 ? 90 : 0);
+    const reta = `${b0} ${b1 < 0 ? '−' : '+'} ${Math.abs(b1)}`;
+    const xVal = 4 + (i % 10);
+    const yChap = b0 + b1 * xVal;
     const r2Pct = Math.round(rVal * rVal * 100);
 
     lista.push(
@@ -362,15 +364,15 @@ export function gerarQuestoesExatasTiContabMassivo(): Questao[] {
         disciplinaId: 'estatistica-pf',
         topicoId: 'regressao-linear-correlacao',
         topicoNome: 'Regressão Linear Simples, Correlação (r) e Determinação (R²)',
-        enunciado: `Um modelo de regressão linear simples ajustado por Mínimos Quadrados Ordinários gerou a equação Ŷ = ${b0} + ${b1}X, com coeficiente de correlação linear de Pearson r = ${formatarNum(rVal, 1)}. Qual é o valor predito Ŷ para X = ${xVal} e o percentual da variabilidade de Y explicado pelo modelo (R²)?`,
+        enunciado: `Um modelo de regressão linear simples ajustado por Mínimos Quadrados Ordinários gerou a equação Ŷ = ${reta}X, com coeficiente de correlação linear de Pearson r = ${formatarNum(rVal, 1)}. Qual é o valor predito Ŷ para X = ${xVal} e o percentual da variabilidade de Y explicado pelo modelo (R²)?`,
         corretaTexto: `Ŷ = ${yChap} e R² = ${r2Pct}%`,
-        corretaJust: `Ŷ = ${b0} + ${b1}×${xVal} = ${yChap}. Na regressão linear simples, R² = r² = (${formatarNum(rVal, 1)})² = ${formatarNum(rVal * rVal, 2)} = ${r2Pct}% (sempre positivo!).`,
+        corretaJust: `Ŷ = ${reta}×${xVal} = ${yChap}. Na regressão linear simples, R² = r² = (${formatarNum(rVal, 1)})² = ${formatarNum(rVal * rVal, 2)} = ${r2Pct}% (nunca é negativo).`,
         distratores: [
           { texto: `Ŷ = ${yChap} e R² = ${Math.round(rVal * 100)}%`, just: 'Confundiu R² com r (R² = r² e nunca é negativo).' },
           { texto: `Ŷ = ${b0 * xVal + b1} e R² = ${r2Pct}%`, just: 'Inverteu o intercepto β₀ com o coeficiente angular β₁.' },
           { texto: `Ŷ = ${yChap + b1} e R² = ${100 - r2Pct}%`, just: 'Usou 1 - R² (variância não explicada) e errou a substituição de X.' },
         ],
-        explicacao: `Na reta de regressão linear simples Ŷ = β₀ + β₁X ajustada por MQO, para X = ${xVal} tem-se Ŷ = ${b0} + ${b1}×(${xVal}) = ${yChap}. Já o coeficiente de determinação vale R² = r² = (${formatarNum(rVal, 1)})² = ${r2Pct}% (sempre não negativo, mesmo quando r < 0).`,
+        explicacao: `Na reta de regressão linear simples Ŷ = β₀ + β₁X ajustada por MQO, para X = ${xVal} tem-se Ŷ = ${reta}×${xVal} = ${yChap}. Já o coeficiente de determinação vale R² = r² = (${formatarNum(rVal, 1)})² = ${r2Pct}% (sempre não negativo, mesmo quando r < 0).`,
         conceitoChave: 'Ŷ = β₀ + β₁X; na regressão simples R² = r² ∈ [0, 1].',
         armadilha: 'Manter sinal negativo em R² quando r < 0 ou confundir R² com r.',
         estrategia: 'Eleve r ao quadrado (sempre fica >= 0) e multiplique por 100 para obter o percentual explicado.',
@@ -393,9 +395,9 @@ export function gerarQuestoesExatasTiContabMassivo(): Questao[] {
         disciplinaId: 'estatistica-pf',
         topicoId: 'regressao-linear-correlacao',
         topicoNome: 'Regressão Linear Simples, Correlação (r) e Determinação (R²)',
-        enunciado: `Em regressão linear simples Ŷ = ${b0} + ${b1}X com correlação de Pearson r = ${formatarNum(rVal, 1)}, ${ehCertoReg ? `cada aumento de 1 unidade em X eleva o valor esperado de Ŷ em ${b1} unidades e o modelo explica ${r2Pct}% da variação total de Y` : `o coeficiente de determinação R² vale ${formatarNum(rVal, 1)} e indica que ${100 - r2Pct}% da variabilidade de Y é explicada pela reta ajustada`}.`,
+        enunciado: `Em regressão linear simples Ŷ = ${reta}X com correlação de Pearson r = ${formatarNum(rVal, 1)}, ${ehCertoReg ? `cada aumento de 1 unidade em X ${b1 < 0 ? 'reduz' : 'eleva'} o valor esperado de Y em ${Math.abs(b1)} unidades e o modelo explica ${r2Pct}% da variação total de Y` : `o coeficiente de determinação R² vale ${formatarNum(rVal, 1)} e indica que ${100 - r2Pct}% da variabilidade de Y é explicada pela reta ajustada`}.`,
         gabarito: ehCertoReg ? 'C' : 'E',
-        explicacao: `β₁ = ${b1} mede a variação média de Ŷ por unidade de X; R² = r² = ${r2Pct}% explica a variação total de Y.`,
+        explicacao: `β₁ = ${formatarNum(b1, 0)} é a variação média de Y para cada unidade de X e tem sempre o mesmo sinal de r. R² = r² = ${r2Pct}% é a parte da variação de Y explicada pelo modelo.`,
         justC: ehCertoReg ? 'CORRETA. Interpretação exata de β₁ e R² = r².' : 'INCORRETA. R² = r² = ' + r2Pct + '% (e não r nem 1 - R²).',
         justE: ehCertoReg ? 'INCORRETA. A interpretação dos parâmetros está perfeita.' : 'CORRETA. A assertiva confundiu r com R² e com a variação residual.',
         conceitoChave: 'Interpretação de β₁ e R² = r²',

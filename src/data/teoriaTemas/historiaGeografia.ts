@@ -309,7 +309,7 @@ export const MODULO_HISTORIA_GEOGRAFIA: ModuloDisciplinaTeoria = {
         ['Refugiado tem proteção específica.', 'Tratar todo migrante como refugiado.'],
         ['Montreal trata do ozônio.', 'Confundir com o aquecimento global.'],
       ],
-      armadilha: 'A Suíça não é da União Europeia; a Turquia é da OTAN, mas não da União Europeia. As bancas exploram quem participa do quê.',
+      armadilha: 'A Suíça não é da União Europeia; a Turquia é da OTAN, mas não da União Europeia. Confira quem participa do quê.',
       exemplo: {
         titulo: 'Guerra distante, preço perto',
         cenario: 'O enunciado pergunta por que a guerra na Ucrânia afetou o preço dos alimentos no Brasil.',

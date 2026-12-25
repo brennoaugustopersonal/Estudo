@@ -46,7 +46,7 @@ export const MODULO_TRIBUTARIO_FINANCEIRO: ModuloDisciplinaTeoria = {
           ['O livro eletrônico e o leitor dedicado são imunes (Súmula Vinculante 57).', 'Imóvel alugado de entidade imune continua imune se a renda for para a atividade essencial (Súmula Vinculante 52).', 'A imunidade de templo não alcança taxas.'],
         ],
         [
-          'Princípios que a banca mistura',
+          'Princípios para não misturar',
           'Isonomia: tratar igualmente quem está em situação equivalente. Capacidade contributiva: impostos pessoais e graduados sempre que possível. Não confisco: vale também para multa. Irretroatividade: a lei não alcança fato anterior; a exceção benéfica existe só para penalidade não definitivamente julgada e para lei interpretativa. Uniformidade geográfica: a União não cria tributo desigual entre Estados, salvo incentivo regional. Desde a EC 132, o sistema observa simplicidade, transparência, justiça tributária, cooperação e defesa do meio ambiente.',
           ['Lei que reduz multa retroage; lei que reduz tributo, não.'],
         ],

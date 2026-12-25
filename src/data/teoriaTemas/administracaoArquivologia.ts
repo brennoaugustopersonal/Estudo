@@ -152,7 +152,7 @@ export const MODULO_ADMINISTRACAO_ARQUIVOLOGIA: ModuloDisciplinaTeoria = {
         ['Pareto prioriza causas.', 'Atribuir a ele a identificação das causas, que é papel de Ishikawa.'],
         ['Efeito halo generaliza uma característica.', 'Confundi-lo com tendência central.'],
       ],
-      armadilha: 'Na letra C do PDCA (check) ocorre a comparação com a meta; no A (act), a correção ou padronização. A banca troca as duas.',
+      armadilha: 'Na letra C do PDCA (check) ocorre a comparação com a meta; no A (act), a correção ou padronização. Não troque as duas.',
       exemplo: {
         titulo: 'Avaliação injusta',
         cenario: 'O chefe dá nota máxima em todos os itens a um policial porque ele é muito pontual, sem olhar a qualidade dos relatórios.',
