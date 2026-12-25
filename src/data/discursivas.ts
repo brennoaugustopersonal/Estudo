@@ -242,7 +242,7 @@ const CASOS_DISCURSIVOS_BASE: ProvaDiscursivaCaso[] = [
     ],
     dicasRedacaoBanca: [
       'Mostre o cálculo explícito: 90 ÷ 3 = 30 dias remidos; perda máxima de 1/3 = 10 dias.',
-      'Cite as Súmulas 533, 534 e 441 do STJ — são recorrentes em provas do CEBRASPE para Polícia Penal.',
+      'Cite as Súmulas 533, 534 e 441 do STJ.',
     ],
   },
   {

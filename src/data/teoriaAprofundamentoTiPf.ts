@@ -21,7 +21,7 @@ export const TEORIA_APROFUNDAMENTO_TI_PF: Record<string, ConteudoAprofundadoTopi
         conteudo:
           'No bloco específico de TI da PF, Pandas e NumPy dominam as questões de análise de grandes bases investigativas: (1) `DataFrame` (tabela 2D com rótulos de linha/índice e colunas) e `Series` (coluna 1D); (2) Seleção: `df.loc[linha_rotulo, col_nome]` (BASEADO EM RÓTULOS — o fatiamento no `.loc["a":"c"]` INCLUI ambos os extremos!) vs `df.iloc[linha_pos, col_pos]` (BASEADO EM POSIÇÃO INTEIRA 0-based — exclui o último extremo igual ao Python padrão!); (3) Tratamento de nulos (`NaN`): `df.isna()`, `df.dropna()`, `df.fillna(valor)`; (4) Agregação: `df.groupby("uf")["valor"].sum()` e junção relacional `pd.merge(df1, df2, on="cpf", how="inner")`.',
         pontosChave: [
-          'Em R (muito cobrado junto com Python na PF!): indexação começa em `1` (1-based!), atribuição idiomática usa `<-`, e `c(1, 2, 3)` cria vetores atômicos homogêneos (coerção automática se misturar string com número!).',
+          'Em R: indexação começa em `1` (1-based!), atribuição idiomática usa `<-`, e `c(1, 2, 3)` cria vetores atômicos homogêneos (coerção automática se misturar string com número!).',
           'NumPy `ndarray`: arrays homogêneos vetorizados em C — `arr * 2` aplica operação elemento a elemento (broadcasting), diferente de lista Python onde `[1, 2] * 2` duplica para `[1, 2, 1, 2]`!',
         ],
       },

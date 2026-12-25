@@ -85,7 +85,7 @@ const DIPLOMAS_LEI_SECA_RAW: DiplomaLegal[] = [
           {
             trecho: 'transgressão militar ou crime propriamente militar',
             tipo: 'EXCECAO',
-            nota: 'Exceção constitucional à reserva de jurisdição para prisão fora de flagrante (muito cobrada na PMMA).',
+            nota: 'Exceção constitucional à reserva de jurisdição para prisão fora de flagrante.',
           },
           {
             trecho: 'comunicados imediatamente',

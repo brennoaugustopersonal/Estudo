@@ -153,7 +153,7 @@ export const BATERIAS_REFORCO: BateriaDeAula[] = [
       ['Em “Aunque llueva, saldremos”, a palavra “aunque” expressa concessão.', 'C', 'Equivale a “embora” ou “ainda que”: a chuva não impede a saída.'],
     ],
     multiplas: [
-      { comando: 'Em “El agente llenó un vaso con agua”, a palavra “vaso” significa:', certa: 'copo.', erradas: [['jarro de flores.', 'Em espanhol, é “florero” ou “jarrón”.'], ['balde.', 'É “cubo” ou “balde”.'], ['garrafa.', 'É “botella”.'], ['bacia.', 'Em espanhol seria “palangana” ou “cuenca”, conforme o sentido.']], comentario: 'É um falso amigo muito cobrado em provas.' },
+      { comando: 'Em “El agente llenó un vaso con agua”, a palavra “vaso” significa:', certa: 'copo.', erradas: [['jarro de flores.', 'Em espanhol, é “florero” ou “jarrón”.'], ['balde.', 'É “cubo” ou “balde”.'], ['garrafa.', 'É “botella”.'], ['bacia.', 'Em espanhol seria “palangana” ou “cuenca”, conforme o sentido.']], comentario: 'É um falso amigo: a palavra se parece com outra do português, mas tem sentido diferente.' },
       { comando: 'Em “El informe es largo”, o adjetivo “largo” significa:', certa: 'comprido, extenso.', erradas: [['de grande largura.', 'Largura, em espanhol, é expressa por “ancho”.'], ['difícil.', 'Não é o sentido da palavra.'], ['atrasado.', 'Seria “atrasado” ou “retrasado”.'], ['leve.', 'Em espanhol, “liviano” ou “ligero”.']], comentario: '“Largo” indica comprimento ou duração. O contrário é “corto”.' },
     ],
   },

@@ -967,7 +967,7 @@ export const QUESTOES_EXPANSAO_IMPERATRIZ_1: Questao[] = [
       'A opção correta é a letra D (à — às — às — a).\n\n1. "retornaram À base": quem retorna, retorna A + artigo "a" de base (feminino) = À.\n2. "ÀS 22 horas": hora exata determinada = crase obrigatória = ÀS.\n3. "prestar apoio ÀS ocorrências": apoio A + "as" ocorrências = ÀS.\n4. "A distância": SEM especificação da medida, NÃO leva crase ("à distância de 50 metros" levaria crase; "a distância" sem especificação = SEM crase!).',
     justificativaAlternativas: {
       A: 'INCORRETA. Faltou crase obrigatória em "à base" e "às 22 horas", e sobrou em "a distância" não especificada.',
-      B: 'INCORRETA. "A distância" sem determinação numérica não recebe crase na gramática normativa cobrada pela FSADU/CEBRASPE.',
+      B: 'INCORRETA. "A distância" sem determinação numérica não recebe crase na gramática normativa.',
       C: 'INCORRETA. "Apoio a + as ocorrências" exige crase ("às ocorrências").',
       D: 'CORRETA. Aplica todas as 4 regras (regência + hora exata + plural feminino + "a distância" indeterminada sem crase).',
     },

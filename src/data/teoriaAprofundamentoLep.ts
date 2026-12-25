@@ -11,7 +11,7 @@ export const TEORIA_APROFUNDAMENTO_LEP: Record<string, ConteudoAprofundadoTopico
         conteudo:
           'A LEP tem dupla finalidade (Art. 1º): efetivar as disposições de sentença ou decisão criminal e proporcionar condições para a harmônica integração social do condenado e do internado. Aplica-se igualmente ao PRESO PROVISÓRIO e ao submetido a medida de segurança! Classificação (Art. 5º): os condenados serão classificados segundo seus antecedentes e personalidade para orientar a INDIVIDUALIZAÇÃO da execução pela Comissão Técnica de Classificação (CTC — presidida pelo diretor e composta por no mínimo 2 chefes de serviço, 1 psiquiatra, 1 psicólogo e 1 assistente social para pena privativa de liberdade).',
         pontosChave: [
-          'NOVIDADE LEI Nº 14.843/2024 (MUITO COBRADA!): O EXAME CRIMINOLÓGICO voltou a ser OBRIGATÓRIO para progressão de regime (Art. 112, § 1º LEP)! Atenção: atenção máxima se a banca cobrar a redação nova de 2024 (exame criminológico obrigatório para progressão) vs Súmula 439 STJ antiga (que dizia facultativo mediante decisão motivada)!',
+          'NOVIDADE LEI Nº 14.843/2024: O EXAME CRIMINOLÓGICO voltou a ser OBRIGATÓRIO para progressão de regime (Art. 112, § 1º LEP)! Atenção: atenção máxima se a banca cobrar a redação nova de 2024 (exame criminológico obrigatório para progressão) vs Súmula 439 STJ antiga (que dizia facultativo mediante decisão motivada)!',
           'Identificação do perfil genético (Art. 9º-A LEP, redação da Lei nº 15.295/2025): OBRIGATÓRIA para todo condenado a reclusão em regime inicial fechado, no ingresso no presídio, por extração de DNA indolor. A redação antiga listava crimes, e a banca pode usá-la como erro. A recusa configura FALTA GRAVE (§ 8º).',
         ],
       },

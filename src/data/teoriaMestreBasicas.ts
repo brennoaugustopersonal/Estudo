@@ -293,7 +293,7 @@ export const TEORIA_MESTRE_BASICAS: Record<string, ComplementoMestreTopico> = {
       {
         titulo: '4. Pontuação Expressiva e Coesiva: Elipse, Zeugma e Anacoluto',
         conteudo:
-          'A vírgula também marca a elipse ou zeugma verbal (omissão de um verbo já expresso anteriormente): "O delegado assinou o auto; o escrivão, o termo de entrega" (vírgula substitui "assinou"!). Em paralelismo sintático, o ponto e vírgula separa os blocos maiores, evitando ambiguidade com as vírgulas internas. Atenção aos dois-pontos (:): podem introduzir citação, enumeração, aposto enumerativo, explicação ou consequência. No emprego de aspas, além de citações diretas e estrangeirismos não aportuguesados, servem para indicar ironia, neologismos ou distanciamento discursivo do autor (ponto muito cobrado em interpretação de texto da FGV e CEBRASPE!).',
+          'A vírgula também marca a elipse ou zeugma verbal (omissão de um verbo já expresso anteriormente): "O delegado assinou o auto; o escrivão, o termo de entrega" (vírgula substitui "assinou"!). Em paralelismo sintático, o ponto e vírgula separa os blocos maiores, evitando ambiguidade com as vírgulas internas. Atenção aos dois-pontos (:): podem introduzir citação, enumeração, aposto enumerativo, explicação ou consequência. No emprego de aspas, além de citações diretas e estrangeirismos não aportuguesados, servem para indicar ironia, neologismos ou distanciamento discursivo do autor.',
         pontosChave: [
           'Vírgula vicária (zeugma): indica omissão intencional de verbo já dito ("Uns estudam direito; outros, exatas").',
           'Aspas de distanciamento/ironia: o autor NÃO endossa integralmente o termo entre aspas.',

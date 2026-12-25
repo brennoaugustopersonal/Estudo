@@ -430,7 +430,7 @@ export const QUESTOES_EXPANSAO_PF_PRF: Questao[] = [
     topicoId: 'prf-geopolitica-direitos-rodovias',
     topicoNome: 'Direitos Humanos & Geopolítica Aplicada à PRF (Fronteiras, Trabalho Escravo e Rodovias)',
     enunciado:
-      'Na nomenclatura oficial do Plano Nacional de Viação / DNIT cobrada nas provas da Polícia Rodoviária Federal (PRF), o primeiro dígito numérico após a sigla "BR-" indica a orientação geopolítica da rodovia. Considerando os principais corredores federais brasileiros — BR-010 (Belém–Brasília via Imperatriz/MA), BR-163 (Cuiabá–Santarém), BR-230 (Transamazônica) e BR-364 (SP–AC) — eles são classificados, respectivamente, como rodovias:',
+      'Na nomenclatura oficial do Plano Nacional de Viação / DNIT, o primeiro dígito numérico após a sigla "BR-" indica a orientação geopolítica da rodovia. Considerando os principais corredores federais brasileiros — BR-010 (Belém–Brasília via Imperatriz/MA), BR-163 (Cuiabá–Santarém), BR-230 (Transamazônica) e BR-364 (SP–AC) — eles são classificados, respectivamente, como rodovias:',
     alternativas: [
       { letra: 'A', texto: 'Longitudinal, Radial, Transversal e Ligação.' },
       { letra: 'B', texto: 'Radial, Longitudinal, Transversal e Diagonal.' },

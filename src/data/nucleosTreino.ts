@@ -687,7 +687,7 @@ O Aspirante-a-Oficial é praça especial. | O Aspirante-a-Oficial é oficial sub
     fonte: ['IBGE Cidades e história oficial de Imperatriz', 'https://www.ibge.gov.br/cidades-e-estados/ma/imperatriz.html'],
     fatos: `
 Imperatriz foi fundada em 16 de julho de 1852. | Imperatriz foi fundada em 8 de setembro de 1612. | 8 de setembro de 1612 é a data da fundação de São Luís.
-A fundação de Imperatriz é atribuída a Frei Manoel Procópio. | A fundação de Imperatriz é atribuída a Daniel de La Touche. | Daniel de La Touche comandou a expedição francesa que fundou São Luís.
+A fundação de Imperatriz é atribuída a Frei Manoel Procópio. | A fundação de Imperatriz é atribuída a Daniel de La Touche. | O frade é o nome ligado a Imperatriz. Daniel de La Touche comandou a expedição francesa que fundou São Luís.
 O primeiro nome do povoado foi Santa Teresa do Tocantins. | O primeiro nome do povoado foi São Félix de Balsas. | O nome Imperatriz veio depois, em homenagem à imperatriz Teresa Cristina.
 Imperatriz tornou-se cidade em 1924. | Imperatriz tornou-se cidade em 1852. | Lei nº 1.179, de 22 de abril de 1924. Em 1852 surgiu o povoado.
 A abertura da Belém-Brasília acelerou o crescimento de Imperatriz a partir do fim da década de 1950. | A abertura da Transamazônica acelerou o crescimento de Imperatriz a partir do fim da década de 1950. | A Belém-Brasília é a BR-010, que atravessa a cidade.
@@ -909,7 +909,7 @@ O certificado digital é emitido por uma autoridade certificadora. | O certifica
     fonte: ['Cartilha de Segurança para Internet (CERT.br)', 'https://cartilha.cert.br/'],
     fatos: `
 O worm se espalha pela rede sem precisar de arquivo hospedeiro. | O vírus se espalha pela rede sem precisar de arquivo hospedeiro. | O vírus depende da execução do programa ou arquivo infectado.
-O ransomware bloqueia os dados e exige pagamento. | O spyware bloqueia os dados e exige pagamento. | O spyware observa as atividades do usuário e envia as informações a terceiros.
+O ransomware bloqueia os dados e exige pagamento. | O spyware bloqueia os dados e exige pagamento. | Quem sequestra dados e cobra resgate é o ransomware. O spyware observa as atividades do usuário e envia as informações a terceiros.
 O cavalo de troia parece programa útil e esconde função maliciosa. | O worm parece programa útil e esconde função maliciosa. | O cavalo de troia precisa ser executado pelo usuário.
 O phishing usa mensagem falsa para obter dados da vítima. | O ataque de negação de serviço usa mensagem falsa para obter dados da vítima. | A negação de serviço sobrecarrega o alvo até tirá-lo do ar.
 O backup incremental copia o que mudou desde o último backup de qualquer tipo. | O backup diferencial copia o que mudou desde o último backup de qualquer tipo. | O diferencial copia tudo o que mudou desde o último backup completo.

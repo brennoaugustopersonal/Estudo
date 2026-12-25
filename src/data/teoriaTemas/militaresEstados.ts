@@ -90,7 +90,7 @@ const ESTADOS: Estado[] = [
     ],
     tabela: { titulo: 'Datas de Alagoas', colunas: ['Ano', 'Fato', 'Detalhe'], linhas: [['1694', 'Queda de Macacos', 'Domingos Jorge Velho'], ['1695', 'Morte de Zumbi', '20 de novembro'], ['1817', 'Emancipação', '16 de setembro'], ['1839', 'Capital em Maceió', 'Antes, Marechal Deodoro'], ['1912', 'Quebra de Xangô', 'Queda dos Malta']] },
     mnemonicos: [['LAS', 'Leste, Agreste, Sertão', 'As três faixas do litoral para o interior.'], ['94-95', 'Cai Palmares, morre Zumbi', 'Um ano separa os dois fatos.']],
-    dicas: ['Serra da Barriga e Porto Calvo são lugares muito cobrados.', 'Angico fica em Sergipe, embora a volante fosse alagoana.'],
+    dicas: ['Guarde dois lugares: Serra da Barriga e Porto Calvo.', 'Angico fica em Sergipe, embora a volante fosse alagoana.'],
     pegadinhas: [['A primeira capital foi a atual Marechal Deodoro.', 'Marcar Penedo.'], ['Ganga Zumba aceitou o acordo.', 'Atribuí-lo a Zumbi.'], ['Alagoas se separou de Pernambuco.', 'Dizer que saiu da Bahia.']],
     armadilha: 'Datar a emancipação em 1822, junto com a Independência.',
     exemplo: { titulo: 'Motivo da emancipação', cenario: 'O enunciado pergunta por que a Coroa premiou os alagoanos.', passos: ['Em 1817 houve revolta em Pernambuco.', 'Proprietários de Alagoas ficaram ao lado do rei.'], conclusao: 'A emancipação foi recompensa e forma de enfraquecer Pernambuco.' },

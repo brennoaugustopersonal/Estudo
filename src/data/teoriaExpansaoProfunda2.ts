@@ -50,7 +50,7 @@ export const TEORIA_EXPANSAO_PROFUNDA_2: Record<string, TopicoTeoriaItem[]> = {
         'Lavagem de Dinheiro (Lei 9.613/98 — 3ª Geração): Qualquer infração penal antecedente (inclusive contravenção penal como jogo do bicho!); 3 fases = Colocação (Placement), Ocultação/Dissimulação (Layering) e Integração (Integration)',
       ],
       resumoDoutrinario:
-        'Na PF e PCMA, a comparação entre Ação Controlada na Lei 12.850/13 (prévia comunicação ao juiz) e na Lei de Drogas 11.343/06 (prévia autorização judicial) é muito cobrada. Já na Lavagem de Capitais (Lei 9.613/98 com redação da Lei 12.683/12), aboliu-se o rol taxativo de crimes antecedentes (3ª geração): qualquer crime OU contravenção penal pode gerar ativos laváveis, e o processo de lavagem independe do julgamento ou condenação prévia pela infração antecedente (autonomia processual), exigindo-se apenas indícios suficientes da materialidade do delito prévio.',
+        'A ação controlada não tem o mesmo requisito em todas as leis: na Lei 12.850/13 basta a prévia comunicação ao juiz; na Lei de Drogas (11.343/06), é preciso prévia autorização judicial. Já na Lavagem de Capitais (Lei 9.613/98 com redação da Lei 12.683/12), aboliu-se o rol taxativo de crimes antecedentes (3ª geração): qualquer crime OU contravenção penal pode gerar ativos laváveis, e o processo de lavagem independe do julgamento ou condenação prévia pela infração antecedente (autonomia processual), exigindo-se apenas indícios suficientes da materialidade do delito prévio.',
       armadilhaBanca:
         'Afirmar que a ORCRIM exige 3 pessoas (são 4 ou mais! 3 pessoas é Associação Criminosa do Art. 288 CP) ou que contravenção penal não pode ser infração antecedente da lavagem de dinheiro.',
       questoesRelacionadasIds: [],

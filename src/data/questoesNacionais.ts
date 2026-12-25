@@ -762,7 +762,7 @@ export const QUESTOES_NACIONAIS: Questao[] = [
     ],
     gabaritoOficial: 'C',
     explicacao:
-      'Pegadinha clássica entre CPP comum e CPPM militar! No Código de Processo Penal comum (art. 10), o prazo do IP é 10 dias (preso) e 30 dias (solto). Já no Código de Processo Penal Militar (art. 20 do DL 1.002/1969), os prazos do IPM são exatamente o dobro no preso: 20 dias se o indiciado estiver preso (contados da execução da prisão) e 40 dias se estiver solto (contados da instauração), prorrogáveis por mais 20 dias pela autoridade militar superior em caso de necessidade (não havendo indiciado preso). Essa distinção é cobrada reiteradamente por Fundatec, IBFC, NC/UFPR e Cebraspe.',
+      'Não confunda o prazo comum com o militar. No Código de Processo Penal comum (art. 10), o prazo do IP é 10 dias (preso) e 30 dias (solto). Já no Código de Processo Penal Militar (art. 20 do DL 1.002/1969), os prazos do IPM são exatamente o dobro no preso: 20 dias se o indiciado estiver preso (contados da execução da prisão) e 40 dias se estiver solto (contados da instauração), prorrogáveis por mais 20 dias pela autoridade militar superior em caso de necessidade (não havendo indiciado preso).',
     conceitoChave: 'Prazo do IPM (CPPM art. 20): 20 dias preso / 40 + 20 dias solto (diferente do IP comum: 10 / 30 dias).',
     padraoCobranca: 'Comparação direta entre prazos do CPP comum (10/30) e CPPM militar (20/40+20).',
     padraoErroExplorado: 'Marcar automaticamente 10 e 30 dias lembrando apenas do Inquérito Policial Civil.',

@@ -203,7 +203,7 @@ export const TEORIA_EXPANSAO_PARTE_1: Record<string, TopicoTeoriaItem[]> = {
         'Nova Lei de Licitações (Lei 14.133/21): 5 modalidades — Pregão, Concorrência, Concurso, Leilão e Diálogo Competitivo (extintas Tomada de Preços e Convite)',
       ],
       resumoDoutrinario:
-        'A Lei 9.784/99 aplica-se subsidiariamente a processos administrativos estaduais e municipais sem norma própria. Na seara disciplinar, a Súmula Vinculante 5 (dispensa de advogado obrigatório no PAD) e a Súmula 591 do STJ (admissibilidade de prova emprestada do processo penal para o PAD, desde que respeitado o contraditório) são recorrentes em provas policiais.',
+        'A Lei 9.784/99 aplica-se subsidiariamente a processos administrativos estaduais e municipais sem norma própria. Na seara disciplinar, a Súmula Vinculante 5 (dispensa de advogado obrigatório no PAD) e a Súmula 591 do STJ (admissibilidade de prova emprestada do processo penal para o PAD, desde que respeitado o contraditório) completam o tema.',
       mnemonicos: [
         {
           sigla: 'CE-NO-RA (Indelegáveis)',

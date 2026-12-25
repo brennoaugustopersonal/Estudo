@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { readdirSync, readFileSync } from 'node:fs';
 import test from 'node:test';
 import { PERFIS_BANCAS, resolverPerfilBanca } from '../data/bancasPerfil';
 import { CONCURSOS_DATA } from '../data/concursos';
@@ -147,12 +148,17 @@ test('bancas têm filtros sem sobreposição e distinguem treino, recortes e aus
 });
 
 test('o conteúdo não inventa frequência de cobrança nem taxa de acerto', () => {
-  const invencao = /cai todo ano|cai em toda prova|despencam? (em|na)|campe(ã|ão|ões|ãs)\b|bancas? ador\w+|\bcai muito|\b(caem|cai|aparecem?|cobrad\S+) (muito em|com (muita |enorme |altíssima )?frequência|constantemente|incessantemente|frequentemente|em (quase )?tod(as|os|a prova|a banca|o edital|o concurso))|favorit\S+ (d[aeo]s? |em )?(banca|prova|cebraspe|fgv|fcc|pf|prf)|despenca|derrubam? (metade|muita gente|(os )?candidatos)|ador(a|am) (cobrar|trocar|afirmar|propor|contextualizar|associar|substituir)|(pegadinha|erro) nº 1|maioria das questões|100% de rigor|(mais da metade|\d{2} ?%) d[ao]s (itens|questões) d[aeo] (prova|banca|cebraspe|fgv|fcc)|acerte? \d{2} ?%/i;
+  const invencao = /reiteradamente (em prova|por \w)|cobrad\S+ reiteradamente|muito cobrad|frequentemente cobrad|recorrentes? em provas?|cobrad\S+ pel[ao] (cebraspe|fgv|fcc|ibfc|fsadu|banca)|cai todo ano|cai em toda prova|despencam? (em|na)|campe(ã|ão|ões|ãs)\b|bancas? ador\w+|\bcai muito|\b(caem|cai|aparecem?|cobrad\S+) (muito em|com (muita |enorme |altíssima )?frequência|constantemente|incessantemente|frequentemente|em (quase )?tod[ao]s?( [ao]s)? (provas?|bancas?|edita(l|is)|concursos?))|favorit\S+ (d[aeo]s? |em )?(banca|prova|cebraspe|fgv|fcc|pf|prf)|despenca|derrubam? (metade|muita gente|(os )?candidatos)|ador(a|am) (cobrar|trocar|afirmar|propor|contextualizar|associar|substituir)|(pegadinha|erro) nº 1|maioria das questões|100% de rigor|(mais da metade|\d{2} ?%) d[ao]s (itens|questões) d[aeo] (prova|banca|cebraspe|fgv|fcc)|acerte? \d{2} ?%/i;
   const textos = [
     ...TEORIA_COMPLETA_DATA.map((m) => [m.id, JSON.stringify(m)]),
     ...QUESTOES_DATA.filter((q) => q.tipo !== 'REAL').map((q) => [q.id, `${q.explicacao} ${q.armadilhaIdentificada} ${q.estrategiaResolucao}`]),
     ...Object.entries(PERFIS_BANCAS).map(([id, p]) => [id, JSON.stringify(p)]),
   ];
+  // Discursivas, lei seca, macetes e jurisprudência não passam pelas listas acima: vão pelo arquivo-fonte.
+  const pasta = new URL('../data/', import.meta.url);
+  for (const nome of readdirSync(pasta, { recursive: true, encoding: 'utf8' })) {
+    if (nome.endsWith('.ts') && !/^(leis|provasReais)[\\/]/.test(nome)) textos.push([nome, readFileSync(new URL(nome, pasta), 'utf8')]);
+  }
   const achados = textos.flatMap(([id, t]) => { const m = t.match(invencao); return m ? [`${id}: ${m[0]}`] : []; });
   assert.deepEqual(achados, []);
 });

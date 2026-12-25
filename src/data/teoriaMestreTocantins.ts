@@ -19,7 +19,7 @@ export const TEORIA_MESTRE_TOCANTINS: Record<string, ComplementoMestreTopico> = 
       {
         titulo: '5. Direitos Políticos, Organização Estadual e Controle Externo pelo Ministério Público',
         conteudo:
-          'Nos termos do art. 129, VII da CF/88 (reproduzido nas constituições estaduais), compete ao Ministério Público exercer o CONTROLE EXTERNO da atividade policial (fiscalização de delegacias, legalidade das prisões, custódia de provas e investigação de crimes cometidos por policiais). Atenção à distinção clássica cobrada pelo CEBRASPE: controle EXTERNO pelo MP não significa subordinação hierárquica administrativa da Polícia Civil ao Ministério Público! Além disso, o STF reconhece poder investigatório direto ao MP (Tema 184 / RE 593.727), desde que respeitadas garantias constitucionais e reserva de jurisdição.',
+          'Nos termos do art. 129, VII da CF/88 (reproduzido nas constituições estaduais), compete ao Ministério Público exercer o CONTROLE EXTERNO da atividade policial (fiscalização de delegacias, legalidade das prisões, custódia de provas e investigação de crimes cometidos por policiais). Atenção à distinção: controle EXTERNO pelo MP não significa subordinação hierárquica administrativa da Polícia Civil ao Ministério Público! Além disso, o STF reconhece poder investigatório direto ao MP (Tema 184 / RE 593.727), desde que respeitadas garantias constitucionais e reserva de jurisdição.',
         pontosChave: [
           'Controle externo (MP) ≠ subordinação hierárquica/administrativa (PC continua vinculada ao Executivo estadual).',
           'Tema 184 STF: MP pode investigar infrações penais por procedimento próprio (PIC), sob prazo razoável.',

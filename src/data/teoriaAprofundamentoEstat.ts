@@ -269,7 +269,7 @@ export const TEORIA_APROFUNDAMENTO_ESTAT: Record<string, ConteudoAprofundadoTopi
       conclusaoBanca: 'Variância de (X - Y) soma as variâncias; ponto exato em contínua tem probabilidade zero.',
     },
     jurisprudenciaVinculada: [
-      'Meyer (Probabilidade: Aplicações à Estatística) & Magalhães/Lima: Base matemática cobrada pelo CEBRASPE para Polícia Federal.',
+      'Meyer (Probabilidade: Aplicações à Estatística) & Magalhães/Lima: Base matemática do programa da Polícia Federal.',
     ],
     mnemonicos: [
       {

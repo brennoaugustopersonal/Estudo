@@ -361,7 +361,7 @@ export const TEORIA_APROFUNDAMENTO_BASICAS_TRANSITO: Record<string, ConteudoApro
         conteudo:
           'A história de Imperatriz está ligada à política imperial de ocupação estratégica do interior brasileiro e navegação dos grandes rios no século XIX. No dia 16 de julho de 1852 (data oficial comemorativa do aniversário da cidade), uma expedição militar e religiosa partida de Belém do Pará pelo Rio Tocantins, liderada por Frei Manoel Procópio do Coração de Maria (capelão da força expedicionária enviada inicialmente para conter conflitos e criar entreposto fluvial), fundou o núcleo inicial batizado de "Povoação de Santa Teresa do Tocantins" em homenagem à Imperatriz Teresa Cristina Maria de Bourbon, consorte de Dom Pedro II. Em 1856, tornou-se Vila Nova da Imperatriz (Lei Provincial nº 398) e, pela Lei Estadual nº 1.179 de 22 de abril de 1924, foi elevada à categoria de Cidade com o nome definitivo de Imperatriz.',
         pontosChave: [
-          'Data exata de fundação cobrada pela FSADU: 16 de julho de 1852 (e elevação a cidade em 22 de abril de 1924).',
+          'Data de fundação: 16 de julho de 1852 (e elevação a cidade em 22 de abril de 1924).',
           'Principal eixo natural fundador: Rio Tocantins (limite natural entre o Maranhão e o estado do Tocantins, antiga porção norte de Goiás).',
         ],
       },
@@ -377,7 +377,7 @@ export const TEORIA_APROFUNDAMENTO_BASICAS_TRANSITO: Record<string, ConteudoApro
       {
         titulo: '3. Geografia Física, Bacia Hidrográfica e Eixos de Mobilidade Urbana',
         conteudo:
-          'Localizada no oeste maranhense, Imperatriz integra a bacia hidrográfica do Rio Tocantins (cujos afluentes locais incluem os riachos Cacau, Santa Teresa, Bacuri e Capivara). Seu clima é tropical subúmido/úmido com duas estações bem definidas (período chuvoso entre novembro e abril e estiagem seca entre maio e outubro), em zona de transição ecotonal entre Cerrado e Floresta Amazônica (Mata dos Cocais). Na malha urbana viária — tema recorrente em provas da SETRAN e GMI — destacam-se a Rodovia BR-010 (que corta o perímetro urbano gerando tráfego misto pesado e urbano), a Avenida Bernardo Sayão (homenagem ao engenheiro construtor da Belém-Brasília), a Avenida Dorgival Pinheiro de Sousa, a Avenida Getúlio Vargas e a Avenida Pedro Neiva de Santana (ligação à região metropolitana de João Lisboa e Senador La Rocque).',
+          'Localizada no oeste maranhense, Imperatriz integra a bacia hidrográfica do Rio Tocantins (cujos afluentes locais incluem os riachos Cacau, Santa Teresa, Bacuri e Capivara). Seu clima é tropical subúmido/úmido com duas estações bem definidas (período chuvoso entre novembro e abril e estiagem seca entre maio e outubro), em zona de transição ecotonal entre Cerrado e Floresta Amazônica (Mata dos Cocais). Na malha urbana viária destacam-se a Rodovia BR-010 (que corta o perímetro urbano gerando tráfego misto pesado e urbano), a Avenida Bernardo Sayão (homenagem ao engenheiro construtor da Belém-Brasília), a Avenida Dorgival Pinheiro de Sousa, a Avenida Getúlio Vargas e a Avenida Pedro Neiva de Santana (ligação à região metropolitana de João Lisboa e Senador La Rocque).',
         pontosChave: [
           'Região Metropolitana do Sudoeste Maranhense (RMSM): tem Imperatriz como município-polo (incluindo João Lisboa, Davinópolis, Governador Edison Lobão, Senador La Rocque, Imperatriz e outros).',
         ],
