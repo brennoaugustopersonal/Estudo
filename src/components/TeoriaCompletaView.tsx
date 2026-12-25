@@ -142,7 +142,7 @@ export const TeoriaCompletaView: React.FC = () => {
       return {
         daCarreira: daAula.daCarreira,
         topicosIds: daAula.topicosIds,
-        rotulo: `${rotuloTreino(daAula)}${daAula.daCarreira ? '' : ' (outras carreiras)'}`,
+        rotulo: `${rotuloTreino(daAula)}${daAula.daCarreira ? '' : ' (todas as carreiras)'}`,
       };
     }
     const disciplina = todasQuestoes.filter((q) => q.disciplinaId === aula.questoesDisciplinaId);

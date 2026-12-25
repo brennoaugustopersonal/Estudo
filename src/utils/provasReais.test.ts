@@ -115,6 +115,18 @@ test('treino da aula reúne aulas irmãs e conta as oficiais da carreira', () =>
   assert.equal(resolverTreinoDaAula(questoes, 'inexistente', 'pcma-investigador'), undefined);
 });
 
+test('treino da aula completa com as demais carreiras quando a ativa tem menos de dez questões', () => {
+  const banco = [...questoes, ...QUESTOES_DATA];
+  for (const aula of aulas) {
+    const treino = resolverTreinoDaAula(banco, aula.id, 'pcma-investigador');
+    if (!treino) continue;
+    const ids = new Set(treino.topicosIds);
+    const todas = banco.filter((q) => ids.has(q.topicoId)).length;
+    assert.ok(treino.total >= Math.min(10, todas), `${aula.id}: ${treino.total} de ${todas}`);
+    if (!treino.daCarreira) assert.equal(treino.total, todas, aula.id);
+  }
+});
+
 test('ordenarPorRelevancia: prova do cargo, mesma banca, outras provas e só então treino', () => {
   const concurso = CONCURSOS_DATA.find((c) => c.id === 'pcma-investigador')!;
   const lista = ordenarPorRelevancia([...QUESTOES_DATA.slice(0, 50), ...questoes], concurso);
