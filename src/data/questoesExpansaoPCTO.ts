@@ -587,10 +587,10 @@ const SPECS_PCTO: ItemPctoSpec[] = [
   // Extra Legislação Especial TO/PC-TO
   {
     id: 'pcto-leg-09',
-    disciplinaId: 'estatuto-pcto',
-    disciplinaNome: 'Estatuto PC-TO & Legislação Estadual TO',
-    topicoId: 'pcto-estatuto-3461-carreira-unificada',
-    topicoNome: 'Estatuto PC-TO (Lei TO nº 3.461/19) e Unificação (Lei TO nº 4.653/25)',
+    disciplinaId: 'legislacao-especial',
+    disciplinaNome: 'Legislação Especial',
+    topicoId: 'abuso-autoridade-13869',
+    topicoNome: 'Lei de Abuso de Autoridade (Lei nº 13.869/2019)',
     enunciado:
       'Em conformidade com a Lei de Abuso de Autoridade (Lei nº 13.869/2019), configura crime a conduta de cumprir mandado de busca e apreensão domiciliar no seguinte horário, quando presente o dolo específico exigido pela lei:',
     opcoes: [

@@ -155,7 +155,7 @@ export const AULAS_LEGISLACAO_ESPECIAL: TopicoTeoriaItem[] = [
       ['Criança não recebe medida socioeducativa.', 'Aplicar advertência a uma criança de 11 anos.'],
       ['A corrupção de menores do art. 244-B é crime formal.', 'Exigir prova de que o adolescente foi efetivamente corrompido.'],
       ['A internação não tem prazo fixo na sentença.', 'Afirmar que o juiz fixa "dois anos de internação".'],
-      ['Conta a idade na data do fato.', 'Aplicar o Código Penal porque a pessoa fez 18 anos durante a apuração.'],
+      ['No ato infracional, conta a idade na data do fato.', 'Aplicar o Código Penal porque a pessoa fez 18 anos durante a apuração.'],
     ],
     armadilha: 'A banca afirma que o tráfico leva "obrigatoriamente" à internação por ser equiparado a hediondo. O rol do art. 122 é taxativo, e tráfico não tem violência; só cabe por reiteração ou descumprimento.',
     exemplo: {

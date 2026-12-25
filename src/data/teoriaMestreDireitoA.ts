@@ -697,12 +697,12 @@ export const TEORIA_MESTRE_DIREITO_A: Record<string, ComplementoMestreTopico> = 
       {
         titulo: '4. Principais Recursos Criminais: Apelação vs. RESE vs. Embargos',
         conteudo:
-          'Prazos fundamentais do CPP: (a) Apelação (art. 593): interposição em 5 dias + razões em 8 dias (contra sentença condenatória/absolutória do juiz singular ou decisões do Júri); (b) RESE — Recurso em Sentido Estrito (art. 581): interposição em 5 dias + razões em 2 dias (decisão que rejeita denúncia, pronúncia, impronúncia? ATENÇÃO: IMPRONÚNCIA E ABSOLVIÇÃO SUMÁRIA NO JÚRI = APELAÇÃO, NÃO RESE!); (c) Embargos de Declaração: 2 dias (no CPP; 5 dias no JECRIM!); (d) Revisão Criminal: ação autônoma exclusiva da defesa, sem prazo (até após a morte do réu!).',
+          'Prazos fundamentais do CPP: (a) Apelação (art. 593): interposição em 5 dias + razões em 8 dias (contra sentença condenatória/absolutória do juiz singular ou decisões do Júri); (b) RESE — Recurso em Sentido Estrito (art. 581): interposição em 5 dias + razões em 2 dias (decisão que rejeita a denúncia, pronúncia; atenção: contra IMPRONÚNCIA E ABSOLVIÇÃO SUMÁRIA NO JÚRI cabe APELAÇÃO, e não RESE); (c) Embargos de Declaração: 2 dias (no CPP; 5 dias no JECRIM!); (d) Revisão Criminal: ação autônoma exclusiva da defesa, sem prazo (até após a morte do réu!).',
       },
       {
         titulo: '5. Sistema de Nulidades (Pas de Nullité Sans Grief) e Súmula 523 STF',
         conteudo:
-          'No CPP vigora a regra de que nenhum ato será declarado nulo se não resultar prejuízo para a acusação ou para a defesa (art. 563 — pas de nullité sans grief!). Atenção à Súmula 523 do STF: a FALTA de defesa constitui nulidade ABSOLUTA; mas a sua DEFICIÊNCIA só anulará o processo se houver prova de prejuízo para o réu! No Habeas Corpus (art. 647 ss.), não se exige advogado nem custas, mas NÃO cabe HC contra punição disciplinar militar quanto ao mérito (apenas legalidade — art. 142, §2º CF) nem para trancar pena já extinta (Súmula 695 STF).',
+          'No CPP vigora a regra de que nenhum ato será declarado nulo se não resultar prejuízo para a acusação ou para a defesa (art. 563 — pas de nullité sans grief!). Atenção à Súmula 523 do STF: a FALTA de defesa constitui nulidade ABSOLUTA; mas a sua DEFICIÊNCIA só anulará o processo se houver prova de prejuízo para o réu! No Habeas Corpus (art. 647 ss.), não se exige advogado nem custas, mas NÃO cabe HC contra punição disciplinar militar quanto ao mérito (apenas legalidade — art. 142, §2º CF) nem quando a pena privativa de liberdade já está extinta (Súmula 695 STF).',
       },
     ],
     pegadinhasExtras: [

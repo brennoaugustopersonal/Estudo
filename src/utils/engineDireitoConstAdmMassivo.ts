@@ -182,9 +182,9 @@ const CASOS_REMEDIOS: CasoRemedio[] = [
     situacao: 'uma repartição se recusa a entregar certidão de tempo de serviço pedida por servidora para defender direito próprio',
     remedioCorreto: 'Cabe mandado de segurança',
     fundamento: 'Art. 5º, XXXIV, b, e LXIX, da CF/88',
-    detalheChave: 'O direito à certidão é líquido e certo, e a recusa se ataca por mandado de segurança. O habeas data serve para conhecer ou corrigir dados, não para obter certidão.',
+    detalheChave: 'O direito à certidão é líquido e certo, e a prova da recusa já está pronta.',
     distratores: [
-      ['Cabe habeas data', 'É uma troca a evitar. Pedido de certidão negado se resolve por mandado de segurança.'],
+      ['Cabe habeas data', 'O habeas data serve para conhecer ou corrigir dados pessoais, e não para obter certidão.'],
       ['Cabe habeas corpus', 'Não há ameaça à liberdade de locomoção.'],
       ['Cabe mandado de injunção', 'O direito de obter certidão já pode ser exercido. Não falta norma.'],
     ],

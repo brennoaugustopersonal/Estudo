@@ -624,7 +624,7 @@ const TEORIA_BASE_DATA: ModuloDisciplinaTeoria[] = [
             ['Ransomware', 'Criptografa/bloqueia arquivos do sistema', 'Extorsão financeira exigindo resgate (bitcoins)'],
             ['Phishing', 'Mensagens fraudulentas simulando órgãos oficiais', 'Roubo de credenciais e senhas por indução ao erro'],
             ['Spyware / Keylogger', 'Grava toques no teclado e telas do usuário', 'Espionagem de dados pessoais e senhas'],
-            ['Trojan (Cavalo de Troia)', 'Apresenta-se como programa legítimo e útil', 'Abre portas dos fundos (backdoor) para o invasor'],
+            ['Trojan (Cavalo de Troia)', 'Apresenta-se como programa legítimo e útil', 'Abre uma porta dos fundos (backdoor) para o invasor'],
           ],
         },
         mnemonicos: [

@@ -295,8 +295,8 @@ export const MODULO_ELEITORAL: ModuloDisciplinaTeoria = {
         ],
       },
       mnemonicos: [
-        ['5 antes, 48 depois', 'Eleitor', 'Dias antes e horas depois do encerramento.'],
-        ['15 para o candidato', 'Quinze dias antes', 'Prazo maior que o do eleitor.'],
+        ['5 antes, 48 depois', 'O eleitor não pode ser preso de 5 dias antes até 48 horas depois da eleição', 'Exceções: flagrante, sentença por crime inafiançável e desrespeito a salvo-conduto.'],
+        ['15 para o candidato', 'A proteção do candidato começa 15 dias antes da eleição', 'Prazo maior que o do eleitor. A exceção é o flagrante.'],
       ],
       dicas: [
         'Honra na eleição: ação incondicionada, ao contrário do Código Penal.',

@@ -9,7 +9,7 @@ export const CASOS_DISCURSIVOS_EXPANSAO: ProvaDiscursivaCaso[] = [
     id: 'discursiva-prf-01',
     concursoId: 'transito-nacional',
     para: ['prf-policial'],
-    titulo: 'PRF / Trânsito Nacional: Homicídio Culposo na Direção (Art. 302 § 3º) e Impossibilidade de Fiança',
+    titulo: 'PRF / Trânsito Nacional: Homicídio Culposo na Direção (Art. 302 § 3º) e Fiança pelo Delegado',
     contextoCasoPratico:
       'Na BR-010, condutor com capacidade psicomotora alterada por ingestão de álcool (0,42 mg/L no etilômetro) realizou ultrapassagem em curva com faixa dupla contínua e causou a morte de um motociclista. Conduzido à delegacia, a defesa requereu concessão de fiança pelo Delegado de Polícia e conversão da pena em restritiva de direitos.',
     perguntaComando:
