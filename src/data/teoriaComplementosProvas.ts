@@ -186,7 +186,7 @@ export const COMPLEMENTOS_PROVAS: Record<string, SecaoDoutrinaria[]> = {
     {
       titulo: 'Conveniência não é necessidade',
       conteudo:
-        'A banca troca os conceitos. Necessidade: só se sobe o nível de força quando o menor não resolve. Conveniência: mesmo legal e necessária, a força não deve ser usada se, naquele momento e lugar, o risco para outras pessoas superar o ganho. Atirar em suspeito armado no meio de uma multidão pode ser necessário e, ainda assim, inconveniente.',
+        'A banca troca os conceitos. Necessidade: só se sobe o nível de força quando o menor não resolve. Conveniência, princípio que vinha da Portaria nº 4.226/2010 (revogada em 2025) e já apareceu em prova da PRF: mesmo legal e necessária, a força não deve ser usada se, naquele momento e lugar, o risco para outras pessoas superar o ganho. Atirar em suspeito armado no meio de uma multidão pode ser necessário e, ainda assim, inconveniente.',
       pontosChave: ['Escalonar é necessidade. Pesar o lugar e a hora é conveniência.'],
     },
   ],

@@ -47,7 +47,7 @@ export const TEORIA_APROFUNDAMENTO_DH_PCMA: Record<string, ConteudoAprofundadoTo
       },
     ],
     dicasProva: [
-      'A Portaria Interministerial 4.226/2010 veda os chamados "tiros de advertência" em razão da imprevisibilidade de seus efeitos.',
+      'A Portaria MJSP nº 855/2025 (art. 10, III) proíbe disparar a esmo ou a título de advertência. Ela revogou a Portaria Interministerial nº 4.226/2010.',
       'Nas Regras de Mandela, o isolamento solitário indefinido ou por mais de 15 dias consecutivos (solitária prolongada) é expressamente proibido.',
     ],
     pegadinhasComparadas: [

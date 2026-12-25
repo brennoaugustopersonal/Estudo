@@ -302,10 +302,10 @@ const BATERIAS: Bateria[] = [
     titulo: 'Uso Diferenciado da Força',
     disciplina: 'direitos-humanos',
     carreiras: TODAS_POLICIAS,
-    fonte: ['Lei nº 13.060/2014 e Portaria Interministerial nº 4.226/2010', `${PLANALTO}_ato2011-2014/2014/lei/l13060.htm`],
+    fonte: ['Lei nº 13.060/2014 e Portaria MJSP nº 855/2025', `${PLANALTO}_ato2011-2014/2014/lei/l13060.htm`],
     itens: [
       ['É legítimo o uso de arma de fogo contra veículo que desrespeite bloqueio policial, ainda que não haja risco de morte ou de lesão.', 'E', 'O art. 2º, parágrafo único, II, da Lei nº 13.060/2014 só admite o disparo se houver risco de morte ou lesão aos agentes ou a terceiros.'],
-      ['Os chamados disparos de advertência não são considerados prática aceitável pela Portaria Interministerial nº 4.226/2010.', 'C', 'A portaria os rejeita porque seus efeitos são imprevisíveis e não atendem aos princípios do uso da força.'],
+      ['Pela Portaria MJSP nº 855/2025, os profissionais de segurança pública não devem disparar a título de advertência.', 'C', 'Está no art. 10, III. A portaria revogou a nº 4.226/2010, que já rejeitava o disparo de advertência.'],
       ['Se do uso da força resultarem ferimentos, deve ser assegurada a imediata prestação de socorro e a comunicação à família ou à pessoa indicada pelo ferido.', 'C', 'É dever expresso do art. 6º da Lei nº 13.060/2014.'],
       ['Contra pessoa em fuga e desarmada, o uso de arma de fogo é permitido se ela tiver cometido crime grave.', 'E', 'Não importa o crime: não é legítimo atirar em quem foge desarmado ou não representa risco imediato (art. 2º, parágrafo único, I).'],
     ],

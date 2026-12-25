@@ -1813,10 +1813,11 @@ export const TEORIA_NOVOS_MODULOS_COMPLETOS: ModuloDisciplinaTeoria[] = [
       },
       {
         id: 'uso-diferenciado-forca-portaria-4226',
-        titulo: 'Uso Diferenciado da Força: Lei nº 13.060/14, Portaria 4.226/10 e Decreto 12.341/24',
+        titulo: 'Uso Diferenciado da Força: Lei nº 13.060/14, Decreto 12.341/24 e Portaria MJSP 855/25',
         subtitulo: 'Princípios de Legalidade/Necessidade/Proporcionalidade e Vedação ao Uso de Arma de Fogo',
         artigosOuFundamentos: [
-          'Princípios universais (ONU / Código de Conduta / Princípios Básicos): legalidade, necessidade, proporcionalidade, moderação e conveniência',
+          'Lei nº 13.060/2014, art. 2º: legalidade, necessidade, razoabilidade e proporcionalidade',
+          'Decreto nº 12.341/2024, art. 2º, e Portaria MJSP nº 855/2025, art. 4º: os mesmos quatro, mais precaução, responsabilização e não discriminação',
           'Lei nº 13.060/2014: priorização de instrumentos de menor potencial ofensivo (IMPO)',
           'Vedação expressa (art. 2º p. único da Lei 13.060/14): proibido disparar arma de fogo contra pessoa em fuga desarmada (sem risco imediato) e contra veículo que desrespeite bloqueio (salvo risco de morte ou lesão)',
           'Cuidado médico imediato + comunicação à família após uso de força que cause lesão ou morte',
@@ -1827,7 +1828,7 @@ export const TEORIA_NOVOS_MODULOS_COMPLETOS: ModuloDisciplinaTeoria[] = [
           {
             titulo: '1. Os Princípios do Uso Diferenciado da Força',
             conteudo:
-              'Os Princípios Básicos sobre o Uso da Força e Armas de Fogo da ONU (1990) e a legislação brasileira estabelecem cinco balizas obrigatórias: (1) Legalidade (amparo em lei e objetivo lícito); (2) Necessidade (emprego apenas quando meios não violentos falharem); (3) Proporcionalidade (intensidade compatível com a gravidade da ameaça e o objetivo legítimo); (4) Moderação/Razoabilidade (menor dano possível); e (5) Conveniência (avaliar o risco a terceiros inocentes — ex.: evitar tiroteio em local lotado).',
+              'O Decreto nº 12.341/2024 (art. 2º) e a Portaria MJSP nº 855/2025 (art. 4º) listam sete princípios: (1) Legalidade (objetivo legal e limites da lei); (2) Precaução (planejar a ação para evitar ou reduzir o uso da força); (3) Necessidade (só subir o nível quando o menor não bastar); (4) Proporcionalidade (nível compatível com a gravidade da ameaça); (5) Razoabilidade (bom senso, prudência e equilíbrio); (6) Responsabilização (responder pelo uso inadequado, com devido processo); e (7) Não discriminação. A Lei nº 13.060/2014 (art. 2º) traz quatro: legalidade, necessidade, razoabilidade e proporcionalidade. Moderação e conveniência vinham da Portaria Interministerial nº 4.226/2010, revogada pela Portaria nº 855/2025 (art. 31).',
             pontosChave: [
               'O uso diferenciado NÃO exige "passar por todos os degraus" se a agressão for letal imediata (resposta proporcional à ameaça atual).',
             ],
@@ -1835,7 +1836,7 @@ export const TEORIA_NOVOS_MODULOS_COMPLETOS: ModuloDisciplinaTeoria[] = [
           {
             titulo: '2. Lei nº 13.060/2014 — IMPO e Vedações Expressas de Arma de Fogo',
             conteudo:
-              'A Lei nº 13.060/2014 disciplina o uso dos instrumentos de menor potencial ofensivo (IMPO) pelos agentes de segurança pública. O art. 5º obriga o poder público a fornecer esses instrumentos a todo agente. O número mínimo vem do Decreto nº 12.341/2024, art. 6º, III: pelo menos DOIS instrumentos (ex.: espargidor de pimenta e bastão) e equipamento de proteção individual para cada profissional em serviço. O parágrafo único do art. 2º proíbe EXPRESSAMENTE o uso de arma de fogo: (I) contra pessoa em fuga que esteja desarmada ou que não represente risco imediato de morte ou de lesão aos agentes ou a terceiros; e (II) contra veículo que desrespeite bloqueio policial em via pública, exceto quando o ato represente risco de morte ou lesão aos agentes ou a terceiros.',
+              'A Lei nº 13.060/2014 disciplina o uso dos instrumentos de menor potencial ofensivo (IMPO) pelos agentes de segurança pública. O art. 5º obriga o poder público a fornecer esses instrumentos a todo agente. O número mínimo vem do Decreto nº 12.341/2024, art. 6º, III: pelo menos DOIS instrumentos e equipamento de proteção individual para cada profissional em serviço. A Portaria MJSP nº 855/2025, art. 13, detalha: um de debilitação (ex.: espargidor de pimenta) e um de incapacitação (ex.: arma de condução elétrica). O parágrafo único do art. 2º proíbe EXPRESSAMENTE o uso de arma de fogo: (I) contra pessoa em fuga que esteja desarmada ou que não represente risco imediato de morte ou de lesão aos agentes ou a terceiros; e (II) contra veículo que desrespeite bloqueio policial em via pública, exceto quando o ato represente risco de morte ou lesão aos agentes ou a terceiros.',
             pontosChave: [
               'Fura-bloqueio isolado SEM risco imediato = PROIBIDO atirar no veículo!',
               'Mínimo por profissional em serviço: 2 instrumentos, pelo Decreto nº 12.341/2024 (a lei não traz número).',
@@ -1844,9 +1845,10 @@ export const TEORIA_NOVOS_MODULOS_COMPLETOS: ModuloDisciplinaTeoria[] = [
           {
             titulo: '3. Deveres Pós-Confronto (Socorro, Preservação e Comunicação)',
             conteudo:
-              'Sempre que o emprego da força ocasionar ferimentos em pessoas, é obrigatório: (1) facilitar a prestação de socorro ou assistência médica imediata; (2) preservar o local (cadeia de custódia, arts. 158-A ss. CPP); (3) comunicar o fato imediatamente aos superiores e à família ou pessoa indicada pelo ferido; e (4) elaborar relatório detalhado individualizado (circunstâncias, justificativa, meios utilizados e consequências).',
+              'Sempre que o emprego da força ocasionar ferimentos em pessoas, é obrigatório: (1) facilitar a prestação de socorro ou assistência médica imediata; (2) preservar o local (cadeia de custódia, arts. 158-A ss. CPP); (3) chamar a polícia judiciária e os peritos; (4) comunicar a família ou a pessoa indicada pelo ferido; e (5) elaborar relatório circunstanciado e informar a corregedoria. Morte ou lesão corporal é comunicada de imediato ao Ministério Público (Portaria MJSP nº 855/2025, art. 20).',
             pontosChave: [
-              'Atenção à atualização normativa federal sobre uso da força (Portaria Interministerial 4.226/2010 e diretrizes nacionais de 2024/2025 — vedação de "tiro de advertência" como regra geral por risco a terceiros).',
+              'A Portaria MJSP nº 855/2025 revogou a nº 4.226/2010 e proíbe disparar a esmo ou a título de advertência (art. 10, III).',
+              'Ela vale para os órgãos federais. Estados e municípios a seguem nas iniciativas de uso da força pagas com verba federal (art. 3º).',
             ],
           },
           {
@@ -1881,17 +1883,17 @@ export const TEORIA_NOVOS_MODULOS_COMPLETOS: ModuloDisciplinaTeoria[] = [
             'Conduta IRREGULAR — contraria expressamente a Lei nº 13.060/2014.',
         },
         jurisprudenciaVinculada: [
-          'Lei nº 13.060/2014, Portaria Interministerial nº 4.226/2010 e Princípios Básicos da ONU sobre Uso da Força (1990)',
+          'Lei nº 13.060/2014, Decreto nº 12.341/2024, Portaria MJSP nº 855/2025 e Princípios Básicos da ONU sobre Uso da Força (1990)',
         ],
         mnemonicos: [
           {
-            sigla: 'L-N-P-M-C',
-            significado: 'Legalidade, Necessidade, Proporcionalidade, Moderação e Conveniência',
-            aplicacao: 'Cinco princípios que regem o uso diferenciado da força.',
+            sigla: 'LE-NE-PRO-RA + PRE-RES-NÃO',
+            significado: 'LEgalidade, NEcessidade, PROporcionalidade e RAzoabilidade (lei) + PREcaução, RESponsabilização e NÃO discriminação (decreto)',
+            aplicacao: 'Quatro princípios na Lei nº 13.060/2014 e sete no Decreto nº 12.341/2024.',
           },
         ],
         dicasProva: [
-          'Tiro de advertência não é prática recomendada (risco de bala perdida/ricochete).',
+          'Tiro de advertência é proibido pela Portaria MJSP nº 855/2025 (art. 10, III).',
           'Fuga desarmada sem risco imediato = proibido atirar.',
         ],
         pegadinhasComparadas: [
