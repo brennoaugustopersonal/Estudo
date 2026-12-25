@@ -22,6 +22,8 @@ export const TEORIA_APROFUNDAMENTO_DH_PCMA: Record<string, ConteudoAprofundadoTo
         pontosChave: [
           'Art. 292, parágrafo único do CPP (Lei 13.434/17): É PROIBIDO o uso de algemas em mulheres grávidas durante os atos médico-hospitalares preparatórios para o parto, durante a realização do parto e no período de puerpério imediato.',
           'Revista íntima vexatória (Regras de Bangkok + Lei 13.271/16 + STF Tema 998, ARE 959.620, julgado em 2/4/2025): a revista vexatória é proibida e a prova obtida com ela é ilícita. Só em caso excepcional, sem scanner disponível e com indícios concretos, admite-se a inspeção íntima; os Estados têm 24 meses para instalar scanners.',
+          'As Regras de Mandela não têm força de tratado, mas orientam juízes e administradores.',
+          'Também são proibidos o isolamento por tempo indefinido e o uso de algemas como punição.',
         ],
       },
     ],
@@ -98,7 +100,7 @@ export const TEORIA_APROFUNDAMENTO_DH_PCMA: Record<string, ConteudoAprofundadoTo
       {
         titulo: '2. Convenção Americana de Direitos Humanos — Pacto de San José (Decreto 678/1992)',
         conteudo:
-          'Sistema Interamericano (OEA): formado pela Comissão Interamericana de Direitos Humanos (CIDH, em Washington/EUA — recebe petições individuais e emite recomendações) e pela CORTE Interamericana de Direitos Humanos (Corte IDH, em San José/Costa Rica — órgão jurisdicional que profere sentenças vinculantes!). O Brasil reconheceu a jurisdição obrigatória da Corte IDH em 1998. Principais regras da CADH cobradas na PRF/PCMA: (a) Direito à vida desde o momento da concepção, em geral; (b) Proibição de restabelecimento da pena de morte nos países que a aboliram; (c) Direito de ser levado SEM DEMORA à presença de um juiz após a prisão (base da Audiência de Custódia — Art. 7º, 5!); (d) Duplo grau de jurisdição penal (Art. 8º, 2, "h"); (e) Prisão civil por dívida SOMENTE por inadimplemento de obrigação alimentar!',
+          'Sistema Interamericano (OEA): formado pela Comissão Interamericana de Direitos Humanos (CIDH, em Washington/EUA — recebe petições individuais e emite recomendações) e pela CORTE Interamericana de Direitos Humanos (Corte IDH, em San José/Costa Rica — órgão jurisdicional que profere sentenças vinculantes!). O Brasil reconheceu a jurisdição obrigatória da Corte IDH em 1998. Principais regras da CADH: (a) Direito à vida desde o momento da concepção, em geral; (b) Proibição de restabelecimento da pena de morte nos países que a aboliram; (c) Direito de ser levado SEM DEMORA à presença de um juiz após a prisão (base da Audiência de Custódia — Art. 7º, 5!); (d) Duplo grau de jurisdição penal (Art. 8º, 2, "h"); (e) Prisão civil por dívida SOMENTE por inadimplemento de obrigação alimentar!',
         pontosChave: [
           'Quem pode acionar a CORTE Interamericana diretamente? APENAS Estados-Partes e a Comissão Interamericana — NUNCA indivíduos ou ONGs diretamente na Corte (o cidadão peticiona primeiro à COMISSÃO!).',
           'Regra do prévio esgotamento dos recursos internos (Art. 46): exige esgotar os recursos judiciais no país antes de recorrer à CIDH, SALVO demora injustificada, inexistência de devido processo legal ou impedimento de acesso à Justiça.',
@@ -340,6 +342,7 @@ export const TEORIA_APROFUNDAMENTO_DH_PCMA: Record<string, ConteudoAprofundadoTo
         pontosChave: [
           'Início da Cadeia de Custódia (Art. 158-A, § 1º): Começa com a PRESERVAÇÃO DO LOCAL de crime ou com procedimentos policiais/periciais nos quais seja detectada a existência de vestígio (NÃO começa no laboratório!).',
           'Primeiro Agente no Local (Art. 158-A, § 2º): o agente público (PM, GM, PRF, PC) que reconhecer um elemento como de potencial interesse para a produção da prova pericial fica responsável por sua PRESERVAÇÃO (e NÃO deve mexer, limpar ou recolher sem necessidade, salvo risco iminente de perecimento!).',
+          'Mnemônico das etapas: R-I-F-C-A-T-R-P-A-D.',
         ],
       },
       {
@@ -349,6 +352,7 @@ export const TEORIA_APROFUNDAMENTO_DH_PCMA: Record<string, ConteudoAprofundadoTo
         pontosChave: [
           'Art. 158-C § 2º: É PROIBIDA a entrada em locais isolados bem como a remoção de quaisquer vestígios de locais de crime ANTES da liberação por parte do perito responsável, sendo tipificada como FRAUDE PROCESSUAL (Art. 347 CP) a sua realização!',
           'Exame de Corpo de Delito tem prioridade quando envolver violência doméstica contra mulher, criança, adolescente, idoso ou PCD (Art. 158, parágrafo único CPP)!',
+          'Todo instituto de criminalística deve ter uma central de custódia para guardar e controlar os vestígios (art. 158-E).',
         ],
       },
     ],
@@ -429,7 +433,7 @@ export const TEORIA_APROFUNDAMENTO_DH_PCMA: Record<string, ConteudoAprofundadoTo
       },
     ],
     exemploAplicado: {
-      titulo: 'Comparativo Fatal no Maranhão — Prazos da 6.107/94 vs Imperatriz 1.593/15',
+      titulo: 'Comparativo no Maranhão: prazos da 6.107/94 vs Imperatriz 1.593/15',
       cenario:
         'Candidato aprovado simultaneamente para Investigador da PCMA (Estado/MA) e Guarda Municipal de Imperatriz (Município) toma posse nos dois em diferentes datas e conta 25 dias após a posse para iniciar o exercício.',
       analisePassoAPasso: [

@@ -34,6 +34,8 @@ export const TEORIA_MODULOS_TOCANTINS: ModuloDisciplinaTeoria[] = [
             pontosChave: [
               'Natividade é berço da história tocantinense e patrimônio cultural preservado.',
               'Com a decadência do ouro, a pecuária extensiva e a navegação fluvial sustentaram a economia regional.',
+              'A Belém–Brasília (BR-153), aberta entre 1958 e 1960, deslocou a economia do rio para a estrada e fez crescer Araguaína, Gurupi, Paraíso do Tocantins e Guaraí.',
+              'O Tocantins nasceu da divisão de Goiás, e não do Maranhão.',
             ],
           },
           {
@@ -52,6 +54,7 @@ export const TEORIA_MODULOS_TOCANTINS: ModuloDisciplinaTeoria[] = [
             pontosChave: [
               'Sarney vetou duas vezes projetos de lei em 1985; em 1988, a criação veio no próprio ADCT da Constituição Federal, imune a veto presidencial!',
               'O Tocantins é o estado mais jovem da Federação brasileira.',
+              'Criação em 05/10/1988 (ADCT, art. 13) e instalação em 01/01/1989.',
             ],
           },
         ],
@@ -153,6 +156,7 @@ export const TEORIA_MODULOS_TOCANTINS: ModuloDisciplinaTeoria[] = [
             pontosChave: [
               'Data de fundação de Palmas: 20 de maio de 1989; instalação efetiva como capital: 1º de janeiro de 1990.',
               'Siglas das quadras: AR = Área Residencial; NO, NE, SO e SE = o setor da cidade (ARNO = Área Residencial Noroeste; ARSE = Área Residencial Sudeste).',
+              'O lago em frente a Palmas foi formado pela Usina Hidrelétrica de Lajeado.',
             ],
           },
           {
@@ -245,6 +249,7 @@ export const TEORIA_MODULOS_TOCANTINS: ModuloDisciplinaTeoria[] = [
             pontosChave: [
               'Clima Aw (tropical com estação seca de inverno): favorece queimadas no período crítico entre julho e setembro.',
               'Todo o Tocantins faz parte da Amazônia Legal, mas seu bioma predominante é o CERRADO (e não a floresta densa).',
+              'O extremo norte (Bico do Papagaio) fica na divisa com o Pará e o Maranhão e tem mata de cocais, com babaçu.',
             ],
           },
           {
@@ -263,6 +268,7 @@ export const TEORIA_MODULOS_TOCANTINS: ModuloDisciplinaTeoria[] = [
             pontosChave: [
               'Ilha do Bananal = rios Araguaia e Javaés (NÃO fica no Rio Tocantins!).',
               'Parque do Cantão = área de transição Amazônia–Cerrado–Pantanal (ecótono raro).',
+              'A Bacia Tocantins–Araguaia é a maior situada inteiramente em território brasileiro. Tem as usinas de Lajeado, Estreito, Peixe Angical e São Salvador.',
             ],
           },
         ],
@@ -354,6 +360,7 @@ export const TEORIA_MODULOS_TOCANTINS: ModuloDisciplinaTeoria[] = [
             pontosChave: [
               'Pátio multimodal da Ferrovia Norte-Sul em Porto Nacional integra o escoamento de grãos do Tocantins.',
               'Ligação ferroviária para exportação no norte desemboca no Porto do Itaqui (Maranhão).',
+              'MATOPIBA reúne Maranhão, Tocantins, Piauí e Bahia. Mato Grosso e Pará ficam de fora.',
             ],
           },
           {
@@ -444,6 +451,7 @@ export const TEORIA_MODULOS_TOCANTINS: ModuloDisciplinaTeoria[] = [
             pontosChave: [
               'Mumbuca (Mateiros/Jalapão) é comunidade quilombola emblemática do artesanato em capim-dourado.',
               'Bonecas de cerâmica Ritxòkò (povo Karajá) são patrimônio imaterial do Brasil.',
+              'Crime comum com indígena como autor ou vítima: Justiça Estadual (Súmula 140 do STJ). Se houver disputa sobre direitos indígenas, Justiça Federal (CF, art. 109, XI).',
             ],
           },
           {
@@ -573,6 +581,8 @@ export const TEORIA_MODULOS_TOCANTINS: ModuloDisciplinaTeoria[] = [
             pontosChave: [
               'Controle INTERNO: Corregedoria-Geral de Polícia Civil (e Ouvidoria).',
               'Controle EXTERNO: Ministério Público (art. 129, VII CF).',
+              'O controle externo pelo MP não é subordinação hierárquica: a Polícia Civil continua ligada ao Executivo.',
+              'Tema 184 do STF: o MP pode investigar infrações penais por procedimento próprio, em prazo razoável e com respeito às garantias.',
             ],
           },
         ],

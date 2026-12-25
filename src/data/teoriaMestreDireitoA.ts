@@ -8,20 +8,6 @@ export const TEORIA_MESTRE_DIREITO_A: Record<string, ComplementoMestreTopico> = 
   // === DIREITO CONSTITUCIONAL (10) ===
   'art-144-seguranca-publica': {
     secoesExtras: [
-      {
-        titulo: '4. Evolução Jurisprudencial: Polícias Penais (EC 104/19), Guardas (ADPF 995 / RE 608.588) e Trânsito',
-        conteudo:
-          'O art. 144 passou por reformas essenciais: (a) EC 82/2014 incluiu a segurança viária (§10), exercida por agentes de trânsito estruturados em carreira; (b) EC 104/2019 constitucionalizou as Polícias Penais federal, estaduais e distrital (inciso VI), vinculadas ao órgão administrador do sistema penal; (c) na ADPF 995 (2023) e no Tema 656 (RE 608.588, 2025), o STF consolidou que as Guardas Municipais integram o Sistema de Segurança Pública e podem realizar policiamento ostensivo e comunitário voltado à proteção de bens, serviços e instalações municipais e da segurança urbana local — vedada função de polícia judiciária/investigativa.',
-        pontosChave: [
-          'Polícia Federal apura infrações contra a União, tráfico internacional e exerce polícia marítima, aeroportuária e de fronteiras (NÃO é a PRF quem faz polícia de fronteira marítima/aeroportuária!).',
-          'Rol do art. 144 é taxativo para os Estados (não podem criar órgão policial estadual paralelo).',
-        ],
-      },
-      {
-        titulo: '5. Polícia Judiciária vs. Polícia Administrativa e Competência Concorrente',
-        conteudo:
-          'A Polícia Militar e a PRF exercem preponderantemente polícia administrativa/ostensiva (preventiva, visando evitar o ilícito), enquanto a Polícia Civil e a Polícia Federal exercem polícia judiciária e investigativa (repressiva, atuando após o delito para subsidiar a ação penal). Atenção à exceção clássica: os crimes militares próprios e impróprios (art. 9º CPM) são apurados por Inquérito Policial Militar (IPM), presidido por autoridade militar — não pela Polícia Civil! Já crimes dolosos contra a vida de civil praticados por policial militar estadual são julgados pelo Tribunal do Júri (art. 125, §4º CF/88).',
-      },
     ],
     pegadinhasExtras: [
       {
@@ -66,20 +52,6 @@ export const TEORIA_MESTRE_DIREITO_A: Record<string, ComplementoMestreTopico> = 
   },
   'nacionalidade-direitos-politicos': {
     secoesExtras: [
-      {
-        titulo: '4. Cargos Privativos de Nato (MP3.COM), Extradição e Perda pós-EC nº 131/2023',
-        conteudo:
-          'A Emenda Constitucional nº 131/2023 revolucionou a perda da nacionalidade brasileira (art. 12, §4º): hoje o brasileiro NÃO perde mais a nacionalidade ao adquirir voluntariamente outra nacionalidade! A perda ocorre apenas por: (I) cancelamento da naturalização por sentença judicial em virtude de fraude relacionada ao processo ou atentado contra a ordem constitucional/Estado Democrático; ou (II) pedido expresso de perda perante autoridade brasileira competente (vedada se gerar apatridia!), admitindo-se reaquisição. Os cargos privativos de brasileiro nato seguem o mnemônico MP3.COM: Ministro do STF, Presidente/Vice da República, Presidentes da Câmara e do Senado, Carreira diplomática, Oficial das Forças Armadas e Ministro de Estado da Defesa.',
-        pontosChave: [
-          'EC 131/2023: adquirir outra nacionalidade NÃO acarreta mais perda automática da nacionalidade brasileira!',
-          'Ministro do STJ NÃO é privativo de nato (apenas do STF!).',
-        ],
-      },
-      {
-        titulo: '5. Direitos Políticos: Alistabilidade, Elegibilidade e Reeleição (Art. 14)',
-        conteudo:
-          'Alistamento/voto: facultativo para analfabetos, maiores de 70 anos e jovens de 16–17 anos; obrigatório entre 18 e 70 anos; proibido para estrangeiros e conscritos (durante o serviço militar obrigatório). Condições de elegibilidade incluem idades mínimas: 18 (Vereador), 21 (Deputado, Prefeito, Vice-Prefeito, Juiz de Paz), 30 (Governador/Vice) e 35 (Presidente/Vice, Senador). Atenção à perda vs. suspensão de direitos políticos (art. 15 CF): é VEDADA a cassação de direitos políticos! Condenação criminal transitada em julgado gera SUSPENSÃO enquanto durarem seus efeitos (inclusive pena restritiva de direitos — Tema 370 STF).',
-      },
     ],
     pegadinhasExtras: [
       {
@@ -96,18 +68,13 @@ export const TEORIA_MESTRE_DIREITO_A: Record<string, ComplementoMestreTopico> = 
   'administracao-publica-cf-37-41': {
     secoesExtras: [
       {
-        titulo: '4. Concurso Público, Prazo de Validade, Acumulação e Teto Remuneratório',
+        titulo: '5. Responsabilidade Civil do Estado (Art. 37, § 6º)',
         conteudo:
-          'O prazo de validade do concurso público é de ATÉ 2 anos, prorrogável UMA vez por igual período (se o edital fixar 1 ano, prorroga-se por mais 1 ano — jamais por 2!). No tema acumulação remunerada (art. 37, XVI), a regra é a proibição, salvo havendo compatibilidade de horários e respeito ao teto: (a) 2 cargos de professor; (b) 1 de professor + 1 de qualquer natureza (até a EC 138/2025, o segundo precisava ser técnico ou científico); (c) 2 cargos/empregos privativos de profissionais de saúde com profissões regulamentadas. Segundo o STF (Tema 377), nos casos de acumulação lícita, o teto constitucional aplica-se INDIVIDUALMENTE a cada vínculo (não sobre a soma!).',
+          'As pessoas jurídicas de direito público e as de direito privado que prestam serviço público respondem objetivamente pelo dano que seus agentes, nessa qualidade, causarem a terceiros: a vítima prova o ato, o dano e o nexo, sem precisar provar culpa. Depois, o Estado cobra do agente em ação de regresso, e aí é preciso provar dolo ou culpa. A vítima processa o Estado ou a prestadora, e não o agente: é a tese da dupla garantia (STF, RE 1.027.633, Tema 940).',
         pontosChave: [
-          'STF Tema 161: candidato aprovado dentro do número de vagas tem direito subjetivo à nomeação (salvo situações excepcionalíssimas).',
-          'Súmula Vinculante 13: veda nepotismo até 3º grau em cargos em comissão/confiança — não alcança cargos políticos (salvo fraude/falta de qualificação).',
+          'Responsabilidade do Estado: objetiva. Responsabilidade do agente: subjetiva, por ação de regresso.',
+          'Antes de exonerar servidor estável por excesso de despesa, o ente deve cortar ao menos 20% dos gastos com cargos em comissão e funções de confiança e exonerar os não estáveis (art. 169, § 3º).',
         ],
-      },
-      {
-        titulo: '5. Aposentadoria, Estabilidade e Responsabilidade Civil (Art. 37, §6º)',
-        conteudo:
-          'A estabilidade alcança exclusivamente ocupantes de cargos efetivos após 3 anos de efetivo exercício e avaliação especial de desempenho (art. 41). A perda do cargo estável ocorre em quatro hipóteses constitucionais: sentença judicial transitada em julgado, processo administrativo com ampla defesa, avaliação periódica de desempenho (na forma de lei complementar) e corte de despesas com pessoal (art. 169, §4º — após corte de 20% em cargos em comissão e exoneração de não estáveis). Quanto à responsabilidade civil (art. 37, §6º), o Estado responde OBJETIVAMENTE perante a vítima, com direito de regresso contra o agente apenas em caso de dolo ou culpa (tese da dupla garantia — RE 1.027.633 STF).',
       },
     ],
     pegadinhasExtras: [
@@ -153,16 +120,6 @@ export const TEORIA_MESTRE_DIREITO_A: Record<string, ComplementoMestreTopico> = 
   },
   'const-teoria-aplicabilidade-normas': {
     secoesExtras: [
-      {
-        titulo: '4. Classificação de José Afonso da Silva, Recepção e Repristinação',
-        conteudo:
-          'Normas de eficácia PLENA têm aplicabilidade direta, imediata e integral (ex.: art. 2º separação dos poderes). CONTIDA têm aplicabilidade direta e imediata, porém não integral — podem ser restringidas por lei posterior (ex.: art. 5º, XIII exercício profissional; art. 5º, XI inviolabilidade). LIMITADA têm aplicabilidade indireta, mediata e reduzida (dependem de lei integradora; porém possuem eficácia mínima negativa: revogam normas anteriores incompatíveis e impedem normas futuras contrárias!). No fenômeno da RECEPÇÃO, a nova Constituição recepciona apenas leis anteriores materialmente compatíveis (não existe "inconstitucionalidade superveniente" no STF — trata-se de não recepção!). A REPRISTINAÇÃO (volta à vigência de lei revogada) NÃO é automática no Brasil, salvo disposição expressa.',
-      },
-      {
-        titulo: '5. Mutação Constitucional e Poder Constituinte',
-        conteudo:
-          'Poder Constituinte Originário é inicial, ilimitado juridicamente, incondicionado e permanente. O Derivado Reformador (emendas constitucionais) respeita limites formais (quórum 3/5 em 2 turnos nas 2 Casas), circunstanciais (vedada em intervenção federal, estado de defesa e estado de sítio) e materiais (cláusulas pétreas — art. 60, §4º: forma federativa, voto direto/secreto/universal/periódico, separação dos poderes e direitos e garantias individuais). Já a mutação constitucional altera o SENTIDO da norma sem mudar uma vírgula de seu texto!',
-      },
     ],
     pegadinhasExtras: [
       {
@@ -188,11 +145,6 @@ export const TEORIA_MESTRE_DIREITO_A: Record<string, ComplementoMestreTopico> = 
         conteudo:
           'O militar alistável é elegível atendendo a duas regras: (a) se contar MENOS de 10 anos de serviço, deverá afastar-se da atividade; (b) se contar MAIS de 10 anos de serviço, será agregado pela autoridade superior e, se eleito, passará automaticamente para a inatividade no ato da diplomação. Policiais civis (servidores civis) seguem a regra geral dos servidores públicos (afastamento para campanha/licença e regras do art. 38 CF).',
       },
-      {
-        titulo: '6. EC 131/2023 — Fim da Perda Automática de Nacionalidade',
-        conteudo:
-          'A Emenda Constitucional nº 131/2023 alterou profundamente o art. 12, §4º da CF/88: acabou com a perda automática da nacionalidade brasileira para quem adquire outra nacionalidade voluntariamente! Atualmente, perde a nacionalidade o brasileiro que: (I) tiver cancelada sua naturalização por sentença judicial (em virtude de fraude relacionada ao processo de naturalização ou de atentado contra a ordem constitucional e o Estado Democrático); ou (II) fizer pedido expresso de perda/renúncia perante autoridade brasileira competente, ressalvadas situações que acarretem apatridia (ninguém pode ficar sem nenhuma nacionalidade!).',
-      },
     ],
     pegadinhasExtras: [
       {
@@ -216,11 +168,6 @@ export const TEORIA_MESTRE_DIREITO_A: Record<string, ComplementoMestreTopico> = 
   'const-organizacao-estado-competencias': {
     secoesExtras: [
       {
-        titulo: '4. Repartição de Competências: Privativa (Delegável) vs. Exclusiva (Indelegável)',
-        conteudo:
-          'Competências da União: (a) EXCLUSIVA material/administrativa (art. 21) — indelegável (ex.: emitir moeda, declarar guerra); (b) PRIVATIVA legislativa (art. 22 — CAPACETE DE PM: Civil, Agrário, Penal, Aeronáutico, Comercial, Espacial, Trabalho, Eleitoral, Desapropriação, Processual, Marítimo) — delegável aos Estados mediante LEI COMPLEMENTAR federal para questões específicas! (c) CONCORRENTE legislativa (art. 24 — União, Estados e DF; municípios não entram no rol do art. 24, mas suplementam no interesse local — art. 30, II): União edita normas gerais; inexistindo lei federal, Estados exercem competência plena; superveniente lei federal suspende (não revoga!) a eficácia da norma estadual contrária.',
-      },
-      {
         titulo: '5. Intervenção Federal (Art. 34), Estado de Defesa e Estado de Sítio',
         conteudo:
           'As hipóteses de intervenção federal são taxativas (art. 34). Estado de Defesa (art. 136 — decretação direta pelo Presidente ouvidos os Conselhos da República e de Defesa Nacional, submetido ao Congresso em 24h; prazo máximo 30 dias + 30 dias). Estado de Sítio (art. 137 — exige autorização PRÉVIA do Congresso por maioria absoluta; comoção grave 30 dias renováveis por igual período; guerra: todo o período).',
@@ -240,16 +187,6 @@ export const TEORIA_MESTRE_DIREITO_A: Record<string, ComplementoMestreTopico> = 
   },
   'const-poderes-funcoes-essenciais-defesa': {
     secoesExtras: [
-      {
-        titulo: '4. CPIs (Poderes e Limites — Reserva de Jurisdição)',
-        conteudo:
-          'Comissões Parlamentares de Inquérito (art. 58, §3º) têm poderes de investigação próprios das autoridades judiciais: podem convocar testemunhas (condução coercitiva), quebrar sigilo fiscal, bancário e de DADOS telefônicos (registros de ligações). Porém, NÃO podem violar a reserva de jurisdição: vedado decretar prisão (salvo flagrante), busca e apreensão domiciliar, interceptação telefônica, indisponibilidade de bens ou afastamento de direitos fundamentais sem juiz!',
-      },
-      {
-        titulo: '5. Processo Legislativo: Medidas Provisórias (Art. 62) e Cláusulas Pétreas',
-        conteudo:
-          'MP tem prazo de 60 + 60 dias (suspenso no recesso); entra em regime de urgência após 45 dias (tranca pauta apenas de matérias passíveis de MP — STF). Vedada MP sobre Direito Penal, Processual Penal, Processual Civil, cidadania, direitos políticos, orçamento (salvo crédito extraordinário) e matéria reservada a lei complementar. O STF admitiu excepcionalmente MP em matéria penal apenas quando FAVORÁVEL ao réu (descriminalização temporária — ex.: entrega de armas).',
-      },
     ],
     pegadinhasExtras: [
       {
@@ -265,16 +202,6 @@ export const TEORIA_MESTRE_DIREITO_A: Record<string, ComplementoMestreTopico> = 
   },
   'pf-competencias-federais-109': {
     secoesExtras: [
-      {
-        titulo: '4. Principais Súmulas do STJ em Competência da Justiça Federal',
-        conteudo:
-          'Pacote obrigatório para PF e PC-TO: Súmula 42 STJ (crime contra sociedade de economia mista federal, como Banco do Brasil e Petrobras → Justiça ESTADUAL!); Súmula 73 STJ (uso de papel-moeda grosseiramente falsificado → ESTELIONATO na Justiça Estadual; falsificação apta a iludir → Moeda Falsa na Justiça Federal!); Súmula 122 STJ (conexão entre crime federal e estadual → prevalece a Justiça FEDERAL!); Súmula 147 STJ (crime contra funcionário público federal no exercício da função → Justiça Federal!).',
-      },
-      {
-        titulo: '5. Federalização de Graves Violações de Direitos Humanos (IDC — Art. 109, §5º)',
-        conteudo:
-          'O Incidente de Deslocamento de Competência (IDC, introduzido pela EC 45/2004) permite que o PROCURADOR-GERAL DA REPÚBLICA (exclusivamente!) requeira ao STJ (não ao STF!) o deslocamento de inquérito ou processo criminal da Justiça Estadual para a Federal em grave violação de direitos humanos, com o objetivo de assegurar cumprimento de tratados internacionais.',
-      },
     ],
     pegadinhasExtras: [
       {
@@ -318,11 +245,6 @@ export const TEORIA_MESTRE_DIREITO_A: Record<string, ComplementoMestreTopico> = 
   'crimes-contra-administracao-publica': {
     secoesExtras: [
       {
-        titulo: '4. Distinções Finais: Peculato-Furto, Concussão, Corrupção Passiva e Prevaricação',
-        conteudo:
-          'Memorize os núcleos verbais exatos: PECULATO-APROPRIAÇÃO (apropriar-se, já tinha posse); PECULATO-DESVIO (desviar); PECULATO-FURTO (subtrair, NÃO tinha posse, vale-se da facilidade do cargo); PECULATO CULPOSO (concorre culposamente — reparação do dano ANTES da sentença irrecorrível extingue a punibilidade; DEPOIS, reduz a pena pela metade!). CONCUSSÃO (EXIGIR vantagem indevida — reclusão 2 a 12 anos, igual à corrupção passiva após o Pacote Anticrime!); CORRUPÇÃO PASSIVA (SOLICITAR, receber ou aceitar promessa — aumenta 1/3 se retarda/omite ato); PREVARICAÇÃO (retardar/deixar de praticar ato de ofício para satisfazer interesse ou sentimento PESSOAL!).',
-      },
-      {
         titulo: '5. Súmula 599 STJ, Princípio da Consunção e Desacato (STJ/STF)',
         conteudo:
           'A Súmula 599 do STJ veda a aplicação do princípio da insignificância aos crimes contra a Administração Pública (protege-se a moralidade administrativa, não apenas o valor patrimonial!). O STF (ADPF 496) e o STJ confirmaram que o crime de DESACATO (art. 331 CP) foi recepcionado pela Constituição Federal e continua vigente (não viola o Pacto de San José da Costa Rica!). Já na corrupção ativa (art. 333), o núcleo é oferecer ou prometer — NÃO existe "dar" isolado sem prévia oferta (se o servidor exige e o particular paga apenas para evitar mal injusto, o particular não comete corrupção ativa!).',
@@ -342,11 +264,6 @@ export const TEORIA_MESTRE_DIREITO_A: Record<string, ComplementoMestreTopico> = 
   },
   'crimes-contra-vida-feminicidio-2024': {
     secoesExtras: [
-      {
-        titulo: '4. Pacote Antifeminicídio (Lei nº 14.994/2024) — Todas as Mudanças Críticas',
-        conteudo:
-          'A Lei nº 14.994/2024 retirou o feminicídio do rol de qualificadoras do homicídio (art. 121) e criou o TIPO PENAL AUTÔNOMO no art. 121-A do Código Penal, com pena de RECLUSÃO DE 20 A 40 ANOS (maior pena do Código Penal!), além de: (a) manter natureza hedionda; (b) endurecer a progressão de regime do primário (55% em 2024; hoje 75%, art. 112, VI, "d", da LEP, com a Lei 15.358/2026); (c) VEDAR livramento condicional; (d) VEDAR visita íntima/conjugal; (e) agravar penas de lesão corporal, ameaça, calúnia/injúria/difamação contra mulher por razões da condição do sexo feminino; e (f) prever perda automática do cargo e do poder familiar, além da proibição de nomeação ou diplomação até o cumprimento da pena (art. 92, § 2º, do CP)!',
-      },
       {
         titulo: '5. Homicídio Qualificado-Privilegiado e Competência do Tribunal do Júri',
         conteudo:
@@ -368,11 +285,6 @@ export const TEORIA_MESTRE_DIREITO_A: Record<string, ComplementoMestreTopico> = 
   'crimes-contra-patrimonio': {
     secoesExtras: [
       {
-        titulo: '4. Súmulas Essenciais de Furto, Roubo, Latrocínio e Estelionato',
-        conteudo:
-          'Súmula 442 STJ: é inadmissível aplicar, no furto qualificado, pelo concurso de agentes, a majorante do roubo! Súmula 443 STJ: o aumento na 3ª fase da dosimetria no roubo circunstanciado exige fundamentação concreta (não basta só o número de majorantes). Súmula 582 STJ: consuma-se o roubo com a inversão da posse do bem mediante emprego de violência ou grave ameaça, ainda que por breve tempo e em seguida à perseguição imediata (teoria da amotio — dispensada posse mansa e pacífica!). Súmula 610 STF: há crime de LATROCÍNIO consumado quando o homicídio se consuma, ainda que não se realize o agente a subtração de bens da vítima.',
-      },
-      {
         titulo: '5. Fraude Eletrônica (Lei nº 14.155/21) e Ação Penal no Estelionato',
         conteudo:
           'A ação penal no estelionato (art. 171) mudou duas vezes: o Pacote Anticrime (Lei 13.964/19) passou a exigir representação como regra, e a Lei nº 15.397/2026 revogou essa exigência (§ 5º). Hoje a ação é pública INCONDICIONADA; a representação só interessa a fatos anteriores à revogação. A mesma lei criou a cessão de conta laranja (art. 171, § 2º, VII). Já o art. 171, §2º-A (fraude eletrônica via PIX/redes/WhatsApp — Lei 14.155/21) tem pena de 4 a 8 anos de reclusão (e aumenta 1/3 a 2/3 se praticado com servidor fora do Brasil!).',
@@ -392,16 +304,6 @@ export const TEORIA_MESTRE_DIREITO_A: Record<string, ComplementoMestreTopico> = 
   },
   'excludentes-ilicitude-concurso-pessoas': {
     secoesExtras: [
-      {
-        titulo: '4. Legítima Defesa do Agente de Segurança (Pacote Anticrime) & Excesso',
-        conteudo:
-          'O parágrafo único do art. 25 do CP (incluído pela Lei 13.964/19) explicita a legítima defesa do agente de segurança pública que repele agressão ou risco de agressão a vítima mantida refém durante a prática de crimes — observados os requisitos da moderação e dos meios necessários (NÃO é licença irrestrita para matar!). No excesso (art. 23, parágrafo único), o agente responde tanto pelo excesso doloso quanto pelo culposo; apenas o excesso exculpante (por medo/surpresa/perturbação de ânimo — construção doutrinária/alemã) pode afastar a culpabilidade.',
-      },
-      {
-        titulo: '5. Concurso de Pessoas: Teoria Monista e Exceções Pluralísticas',
-        conteudo:
-          'O Código Penal adota como regra a teoria MONISTA ou unitária (todos respondem pelo mesmo crime, na medida de sua culpabilidade — art. 29), exigindo 4 requisitos: pluralidade de agentes, relevância causal, liame subjetivo e unidade de infração penal. Atenção às exceções pluralísticas clássicas: aborto (gestante art. 124 × terceiro art. 126), corrupção ativa (art. 333) × passiva (art. 317), bigamia e facilitação de contrabando. No art. 30, circunstâncias pessoais se comunicam APENAS quando forem elementares do crime (ex.: particular que ajuda servidor a cometer peculato sabendo da condição pública!).',
-      },
     ],
     pegadinhasExtras: [
       {
@@ -417,16 +319,6 @@ export const TEORIA_MESTRE_DIREITO_A: Record<string, ComplementoMestreTopico> = 
   },
   'penal-aplicacao-lei-tempo-espaco': {
     secoesExtras: [
-      {
-        titulo: '4. Leis Temporárias/Excepcionais (Ultratividade) & Súmula 711 STF',
-        conteudo:
-          'As leis excepcionais e temporárias (art. 3º CP) são ULTRATIVAS: aplicam-se aos fatos praticados durante sua vigência mesmo após cessadas as circunstâncias ou decorrido o prazo fixado (evita impunidade programada!). Quanto aos crimes permanentes ou continuados, incide a Súmula 711 do STF: aplica-se a lei penal mais GRAVE se sua vigência for anterior à cessação da continuidade ou da permanência! Tempo do crime = teoria da ATIVIDADE (art. 4º); Lugar do crime = teoria da UBIQUIDADE (art. 6º) — mnemônico LUTA (Lugar = Ubiquidade / Tempo = Atividade).',
-      },
-      {
-        titulo: '5. Extraterritorialidade Incondicionada vs. Condicionada (Art. 7º)',
-        conteudo:
-          'Na extraterritorialidade INCONDICIONADA (art. 7º, I — crimes contra vida/liberdade do Presidente da República, patrimônio da União, Administração Pública por quem está a seu serviço e genocídio por brasileiro/domiciliado), o agente é punido pela lei brasileira MESMO QUE absolvido ou condenado no estrangeiro (desconta-se a pena cumprida — art. 8º CP)!',
-      },
     ],
     pegadinhasExtras: [
       {
@@ -442,16 +334,6 @@ export const TEORIA_MESTRE_DIREITO_A: Record<string, ComplementoMestreTopico> = 
   },
   'penal-teoria-crime-erro': {
     secoesExtras: [
-      {
-        titulo: '4. Erro de Tipo Acidental (Aberratio Ictus, Criminis e Error in Persona)',
-        conteudo:
-          'Diferente do erro essencial, o erro ACIDENTAL não exclui dolo nem culpa — o agente responde normalmente pelo crime! Principais espécies: (a) Erro sobre a pessoa (art. 20, §3º): consideram-se as condições da vítima VIRTUAL (pretendida), não da real; (b) Aberratio ictus / erro na execução (art. 73): também considera a vítima pretendida (se atingir ambas, concurso formal!); (c) Aberratio criminis / resultado diverso do pretendido (art. 74): responde por culpa se o fato for punível culposamente; (d) Dolo geral (aberratio causae): irrelevante para o resultado pretendido.',
-      },
-      {
-        titulo: '5. Desistência Voluntária, Arrependimento Eficaz e Posterior',
-        conteudo:
-          'Ponte de Ouro (art. 15 CP): desistência voluntária (interrompe execução) e arrependimento eficaz (impede consumação após esgotar meios) só exigem VOLUNTARIEDADE (não espontaneidade!) — agente responde apenas pelos atos já praticados! Ponte de Prata (art. 16 CP — arrependimento posterior): após consumado o crime sem violência/grave ameaça, se houver reparação integral/restituição até o recebimento da denúncia/queixa, a pena reduz de 1/3 a 2/3!',
-      },
     ],
     pegadinhasExtras: [
       {
@@ -493,11 +375,6 @@ export const TEORIA_MESTRE_DIREITO_A: Record<string, ComplementoMestreTopico> = 
   'penal-extincao-punibilidade-crimes-especie': {
     secoesExtras: [
       {
-        titulo: '4. Prescrição (Pena em Abstrato, Concreto, Retroativa e Marcos Interruptivos)',
-        conteudo:
-          'A prescrição (art. 107, IV) extingue a punibilidade do Estado. Atenção às regras fatais: (a) menores de 21 anos na data do fato OU maiores de 70 anos na data da sentença têm os prazos prescricionais REDUZIDOS PELA METADE (art. 115 CP)! (b) Súmula 438 STJ: é inadmissível a extinção da punibilidade pela prescrição da pretensão punitiva com fundamento em pena hipotética (prescrição virtual!); (c) o recebimento da denúncia e a publicação da sentença condenatória recorrível interrompem (zeram) o prazo prescricional.',
-      },
-      {
         titulo: '5. Crimes de Falsidade, Prevaricação e Abuso de Incapaz / Perigo',
         conteudo:
           'Na falsificação de documento público (art. 297 — 2 a 6 anos) vs. particular (art. 298 — 1 a 5 anos), lembre que testamento particular, cheque, nota promissória e ações societárias equiparam-se a documento PÚBLICO por força do §2º do art. 297! Já a Súmula 17 do STJ consagra a consunção: quando o falso se exaure no estelionato, sem mais potencialidade lesiva, é por este absorvido.',
@@ -519,16 +396,6 @@ export const TEORIA_MESTRE_DIREITO_A: Record<string, ComplementoMestreTopico> = 
   // === DIREITO PROCESSUAL PENAL (8) ===
   'inquerito-policial-caracteristicas': {
     secoesExtras: [
-      {
-        titulo: '4. Prazos do Inquérito Policial (Tabela Comparativa CPP × Leis Especiais)',
-        conteudo:
-          'Memorize todos os prazos sem misturar: (a) CPP comum: 10 dias preso (improrrogável no CPP, mas Pacote Anticrime admite +15 dias pelo Juiz das Garantias — art. 3º-B §2º) / 30 dias solto (prorrogável); (b) Justiça Federal (Lei 5.010/66): 15 + 15 dias preso / 30 solto; (c) Lei de Drogas (11.343/06): 30 + 30 dias preso / 90 + 90 dias solto; (d) Crimes contra economia popular (1.521/51): 10 dias preso ou solto; (e) IPM (CPPM): 20 dias preso / 40 + 20 dias solto.',
-      },
-      {
-        titulo: '5. Súmula Vinculante 14 STF e Vícios no Inquérito Policial',
-        conteudo:
-          'O sigilo do IP (art. 20 CPP) é inoponível ao juiz, ao MP e ao defensor no que tange às diligências JÁ DOCUMENTADAS (Súmula Vinculante 14 STF) — mas o advogado NÃO tem acesso a diligências ainda em andamento (ex.: interceptação telefônica em curso). Por ser peça meramente informativa, eventuais vícios no IP (salvo prova ilícita!) NÃO contaminam automaticamente a ação penal.',
-      },
     ],
     pegadinhasExtras: [
       {
@@ -544,11 +411,6 @@ export const TEORIA_MESTRE_DIREITO_A: Record<string, ComplementoMestreTopico> = 
   },
   'prisoes-flagrante-cautelares': {
     secoesExtras: [
-      {
-        titulo: '4. Audiência de Custódia (24h), Vedação de Prisão de Ofício e Preventiva',
-        conteudo:
-          'Após o Pacote Anticrime (Lei 13.964/19), o juiz NÃO pode mais decretar prisão preventiva ou temporária de OFÍCIO em nenhuma fase — nem mesmo durante a instrução processual! Exige-se requerimento do MP, querelante, assistente ou representação da autoridade policial. A audiência de custódia (art. 310 CPP) ocorre em até 24 horas após a realização da prisão, por videoconferência como regra desde a Lei 15.358/2026, para aferir legalidade e integridade física do preso (e eventual tortura). A revisão da necessidade da prisão preventiva deve ocorrer a cada 90 dias (art. 316, p. único — STF definiu que a ultrapassagem não gera soltura automática, exigindo reavaliação!).',
-      },
       {
         titulo: '5. Prisão Temporária (Lei nº 7.960/89) e Espécies de Flagrante',
         conteudo:
@@ -570,11 +432,6 @@ export const TEORIA_MESTRE_DIREITO_A: Record<string, ComplementoMestreTopico> = 
   'provas-busca-domiciliar-interceptacao': {
     secoesExtras: [
       {
-        titulo: '4. Interceptação Telefônica (Lei nº 9.296/96) vs. Escuta e Gravação Clandestina',
-        conteudo:
-          'Interceptação telefônica: captação por terceiro sem conhecimento de nenhum interlocutor (exige ordem judicial!). Escuta telefônica: terceiro capta com conhecimento de UM interlocutor. Gravação telefônica/ambiental: um dos próprios interlocutores grava a conversa (lícita, mesmo sem ciência do outro — STF RE 583.937, salvo violação de sigilo profissional ou intimidade ilegal). Na Lei 9.296/96, prazo máximo é de 15 dias, renovável por iguais períodos indefinidamente enquanto indispensável (STF — Tema 661 / RE 625.263). Não cabe interceptação se o crime for punido apenas com DETENÇÃO!',
-      },
-      {
         titulo: '5. Busca Pessoal, Busca Veicular e "Fundada Suspeita" (STJ RHC 158.580)',
         conteudo:
           'O art. 244 do CPP exige FUNDADA SUSPEITA para busca pessoal (ou veicular) sem mandado — segundo o STJ (RHC 158.580), denúncia anônima isolada, cor da pele, nervosismo subjetivo ou mero tirocínio policial não bastam como fundada suspeita; exigem-se elementos objetivos concretos indicativos de posse de arma ou corpo de delito!',
@@ -594,16 +451,6 @@ export const TEORIA_MESTRE_DIREITO_A: Record<string, ComplementoMestreTopico> = 
   },
   'acao-penal-competencia-anpp': {
     secoesExtras: [
-      {
-        titulo: '4. Acordo de Não Persecução Penal (Art. 28-A CPP) — Requisitos e Vedações',
-        conteudo:
-          'Cabível quando NÃO for caso de arquivamento, em infrações sem violência ou grave ameaça, com pena mínima INFERIOR a 4 anos, desde que o investigado confesse formal e circunstancialmente a infração. É proposto exclusivamente pelo Ministério Público (jamais pelo Delegado!) e homologado pelo juiz. Vedações expressas: cabimento de transação penal (JECRIM), reincidência/conduta criminal habitual, ter se beneficiado nos últimos 5 anos de ANPP/transação/suspensão condicional, e crimes praticados no âmbito de violência doméstica ou familiar contra a mulher.',
-      },
-      {
-        titulo: '5. Ação Penal Privada Subsidiária da Pública e Súmula 714 STF',
-        conteudo:
-          'Ocorre apenas se o MP permanecer INERTE no prazo legal (5 dias preso / 15 dias solto) — NÃO cabe se o MP pediu arquivamento! O prazo decadencial para o ofendido ingressar com queixa é de 6 meses contados do esgotamento do prazo ministerial. Na Súmula 714 STF (crime contra honra de servidor público em razão da função), há legitimidade concorrente entre ação penal pública condicionada (representação) e ação penal privada (queixa).',
-      },
     ],
     pegadinhasExtras: [
       {
@@ -622,7 +469,7 @@ export const TEORIA_MESTRE_DIREITO_A: Record<string, ComplementoMestreTopico> = 
       {
         titulo: '4. Condições da Ação, Renúncia, Perdão e Perempção',
         conteudo:
-          'Na ação penal privada exclusiva, os institutos extintivos da punibilidade obedecem à cronologia: ANTES do oferecimento da queixa = renúncia (unilateral, não depende de aceite!) e decadência (6 meses, ou 12 na violência doméstica e familiar contra a mulher — prazo fatal!); APÓS o oferecimento da queixa = perdão do ofendido (BILATERAL — exige aceitação do querelado!) e perempção (desídia processual do querelante, ex.: deixar de pedir condenação nas alegações finais). Atenção: o princípio da indivisibilidade rege a ação privada (renúncia/perdão a um aproveita a todos!).',
+          'Na ação penal privada exclusiva, os institutos extintivos da punibilidade obedecem à cronologia: ANTES do oferecimento da queixa = renúncia (unilateral, não depende de aceite!) e decadência (6 meses, ou 12 na violência doméstica e familiar contra a mulher); APÓS o oferecimento da queixa = perdão do ofendido (BILATERAL — exige aceitação do querelado!) e perempção (desídia processual do querelante, ex.: deixar de pedir condenação nas alegações finais). Atenção: o princípio da indivisibilidade rege a ação privada (renúncia/perdão a um aproveita a todos!).',
       },
       {
         titulo: '5. Aplicação Retroativa do ANPP (STF HC 185.913)',
@@ -645,11 +492,6 @@ export const TEORIA_MESTRE_DIREITO_A: Record<string, ComplementoMestreTopico> = 
   'cpp-competencia-criminal': {
     secoesExtras: [
       {
-        titulo: '4. Fixação de Competência: Lugar da Infração (Resultado), Domicílio e Prevenção',
-        conteudo:
-          'Cuidado para não confundir Direito Penal com Processo Penal! No Direito Penal (art. 6º), o lugar do crime para fins de lei brasileira segue a UBIQUIDADE. No Processo Penal (art. 70 CPP), a competência territorial interna segue, como regra, o lugar da CONSUMAÇÃO (teoria do resultado!). Exceção dos crimes dolosos contra a vida: o STJ admite o foro do local da conduta (execução) quando facilita a colheita de provas (ex.: vítima baleada em cidade A e morre no hospital em cidade B). No estelionato mediante transferência/PIX (art. 70, §4º — Lei 14.155/21), a competência é do local do DOMICÍLIO DA VÍTIMA!',
-      },
-      {
         titulo: '5. Foro por Prerrogativa de Função (STF AP 937 e Revisão 2025)',
         conteudo:
           'Segundo a Súmula 721 / SV 45 do STF, a competência constitucional do Tribunal do Júri prevalece sobre o foro por prerrogativa de função fixado EXCLUSIVAMENTE por constituição estadual! Já no STF, a competência para deputados e senadores restringe-se a crimes praticados no exercício e em razão do cargo (AP 937 — com modulação em 2025 mantendo foro mesmo após encerramento do mandato para fatos ligados ao cargo).',
@@ -670,11 +512,6 @@ export const TEORIA_MESTRE_DIREITO_A: Record<string, ComplementoMestreTopico> = 
   'cpp-provas-reconhecimento-226': {
     secoesExtras: [
       {
-        titulo: '4. Formalidades Obrigatórias do Art. 226 CPP (STJ HC 598.886)',
-        conteudo:
-          'A 6ª Turma do STJ (HC 598.886) e o entendimento pacificado da Corte superaram a antiga tese de que o art. 226 era "mera recomendação": hoje suas formalidades são OBRIGATÓRIAS para validade do reconhecimento pessoal ou fotográfico! Etapas: (1) descrição prévia da pessoa pela vítima/testemunha; (2) alinhamento com outras pessoas que tiverem qualquer semelhança (proibido show-up isolado!); (3) lavratura de auto pormenorizado. O reconhecimento fotográfico irregular NÃO serve como prova única para condenação nem para prisão preventiva!',
-      },
-      {
         titulo: '5. Corpo de Delito, Testemunhas e Direito de Não Produzir Prova contra Si ("Nemo Tenetur Se Detegere")',
         conteudo:
           'Nas infrações que deixam vestígios (art. 158 CPP), o exame de corpo de delito (direto ou indireto) é indispensável — NÃO podendo supri-lo a confissão do acusado! Se desaparecidos os vestígios, a prova testemunhal pode suprir a falta (art. 167 CPP). Pelo princípio da não autoincriminação, o investigado não é obrigado a fornecer padrões vocais, gráficos, participar de reconstituição ou realizar teste de bafômetro (embora a recusa gere sanção administrativa do art. 165-A CTB!).',
@@ -694,16 +531,6 @@ export const TEORIA_MESTRE_DIREITO_A: Record<string, ComplementoMestreTopico> = 
   },
   'cpp-recursos-habeas-corpus-nulidades': {
     secoesExtras: [
-      {
-        titulo: '4. Principais Recursos Criminais: Apelação vs. RESE vs. Embargos',
-        conteudo:
-          'Prazos fundamentais do CPP: (a) Apelação (art. 593): interposição em 5 dias + razões em 8 dias (contra sentença condenatória/absolutória do juiz singular ou decisões do Júri); (b) RESE — Recurso em Sentido Estrito (art. 581): interposição em 5 dias + razões em 2 dias (decisão que rejeita a denúncia, pronúncia; atenção: contra IMPRONÚNCIA E ABSOLVIÇÃO SUMÁRIA NO JÚRI cabe APELAÇÃO, e não RESE); (c) Embargos de Declaração: 2 dias (no CPP; 5 dias no JECRIM!); (d) Revisão Criminal: ação autônoma exclusiva da defesa, sem prazo (até após a morte do réu!).',
-      },
-      {
-        titulo: '5. Sistema de Nulidades (Pas de Nullité Sans Grief) e Súmula 523 STF',
-        conteudo:
-          'No CPP vigora a regra de que nenhum ato será declarado nulo se não resultar prejuízo para a acusação ou para a defesa (art. 563 — pas de nullité sans grief!). Atenção à Súmula 523 do STF: a FALTA de defesa constitui nulidade ABSOLUTA; mas a sua DEFICIÊNCIA só anulará o processo se houver prova de prejuízo para o réu! No Habeas Corpus (art. 647 ss.), não se exige advogado nem custas, mas NÃO cabe HC contra punição disciplinar militar quanto ao mérito (apenas legalidade — art. 142, §2º CF) nem quando a pena privativa de liberdade já está extinta (Súmula 695 STF).',
-      },
     ],
     pegadinhasExtras: [
       {

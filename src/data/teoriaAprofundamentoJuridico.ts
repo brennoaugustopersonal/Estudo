@@ -120,6 +120,7 @@ export const TEORIA_APROFUNDAMENTO_JURIDICO: Record<string, ConteudoAprofundadoT
           'PRF (§2º, redação da EC 142/2026): policiamento ostensivo das rodovias, ferrovias e hidrovias federais — NÃO exerce função de polícia judiciária!',
           'PM, CBM, polícias civis, polícias penais e órgãos do socioeducativo subordinam-se aos Governadores (§6º).',
           'Crimes militares estaduais são investigados pela própria polícia judiciária militar (IPM), nunca pela Polícia Civil.',
+          'Crime doloso contra a vida de civil praticado por policial militar estadual é julgado pelo Tribunal do Júri (art. 125, § 4º).',
         ],
       },
       {
@@ -130,6 +131,7 @@ export const TEORIA_APROFUNDAMENTO_JURIDICO: Record<string, ConteudoAprofundadoT
           'Guarda Municipal pode efetuar prisão em flagrante (qualquer do povo — Art. 301 CPP) e realizar abordagem preventiva em espaços públicos municipais com fundada suspeita.',
           'Guarda Municipal e polícia municipal NÃO possuem função de polícia judiciária (não instauram inquérito policial nem presidem investigação criminal).',
           'A EC 142/2026 não transformou as guardas existentes em polícias: a mudança depende de o Município cumprir os requisitos do § 8º-A.',
+          'A EC 82/2014 incluiu a segurança viária (§ 10), exercida por agentes de trânsito estruturados em carreira.',
         ],
       },
     ],
@@ -211,6 +213,7 @@ export const TEORIA_APROFUNDAMENTO_JURIDICO: Record<string, ConteudoAprofundadoT
         pontosChave: [
           'Não podem ser delegados (CE-NO-RA): atos de competência exclusiva, edição de atos normativos e decisão de recursos administrativos.',
           'Poder de Polícia (Art. 78 CTN): atributos DAC (Discricionariedade, Autoexecutoriedade e Coercibilidade). Atos normativos e punitivos; multa de trânsito tem exigibilidade, mas NÃO tem autoexecutoriedade para cobrança direta sem execução fiscal (Súmula 127 STJ veda condicionar licenciamento ao pagamento sem notificação).',
+          'Exemplo de motivos determinantes: a exoneração de cargo em comissão não exige motivação. Se a autoridade motivar e o motivo for falso, o ato é nulo.',
         ],
       },
       {
@@ -220,6 +223,7 @@ export const TEORIA_APROFUNDAMENTO_JURIDICO: Record<string, ConteudoAprofundadoT
         pontosChave: [
           'Atos que NÃO podem ser revogados: atos vinculados, atos consumados/exauridos, atos que geraram direito adquirido, meros atos administrativos (certidão) e atos que integram procedimento cuja etapa já se encerrou.',
           'Súmula 473 STF: "A administração pode anular seus próprios atos, quando eivados de vícios que os tornam ilegais, porque deles não se originam direitos; ou revogá-los, por motivo de conveniência ou oportunidade, respeitados os direitos adquiridos, e ressalvada, em todos os casos, a apreciação judicial."',
+          'A Administração tem 5 anos para anular ato que favoreceu destinatário de boa-fé (Lei 9.784/1999, art. 54).',
         ],
       },
     ],
@@ -352,6 +356,7 @@ export const TEORIA_APROFUNDAMENTO_JURIDICO: Record<string, ConteudoAprofundadoT
         pontosChave: [
           'Art. 155 CPP: O juiz não pode fundamentar sua condenação EXCLUSIVAMENTE nos elementos informativos colhidos na investigação, ressalvadas as provas cautelares, não repetíveis e antecipadas.',
           'Súmula Vinculante 14 STF: O defensor tem direito amplo de acesso aos elementos de prova já documentados no IP que digam respeito ao direito de defesa — salvo diligências ainda em andamento/sigilosas (ex.: escuta em curso).',
+          'Vício no inquérito não contamina, por si só, a ação penal. A exceção é a prova ilícita.',
         ],
       },
       {
@@ -361,6 +366,7 @@ export const TEORIA_APROFUNDAMENTO_JURIDICO: Record<string, ConteudoAprofundadoT
         pontosChave: [
           'Denúncia anônima (delatio criminis inqualificada): NÃO permite a instauração imediata e direta de IP sem antes realizar diligências preliminares de verificação da procedência das informações (VPI — Art. 5º §3º CPP e STF).',
           'Do despacho que indefere requerimento de instauração do IP pela vítima cabe recurso administrativo ao Chefe de Polícia (Art. 5º, §2º CPP).',
+          'Crimes contra a economia popular (Lei 1.521/1951): 10 dias, preso ou solto.',
         ],
       },
       {
@@ -500,6 +506,7 @@ export const TEORIA_APROFUNDAMENTO_JURIDICO: Record<string, ConteudoAprofundadoT
         pontosChave: [
           'Súmula 533 do STJ: o reconhecimento da falta grave exige processo administrativo disciplinar, com defesa por advogado ou defensor público. Atenção ao Tema 941 do STF: a audiência de justificação em juízo, com defensor e Ministério Público, supre a falta ou o defeito desse processo.',
           'Súmula 526 STJ: O reconhecimento de falta grave decorrente de fato definido como crime doloso prescinde do trânsito em julgado da sentença penal condenatória no processo de conhecimento.',
+          'Tentativa de falta: pune-se com a sanção da falta consumada (LEP, art. 49, parágrafo único).',
         ],
       },
       {
@@ -518,6 +525,8 @@ export const TEORIA_APROFUNDAMENTO_JURIDICO: Record<string, ConteudoAprofundadoT
         pontosChave: [
           'Cuidado: em regra o RDD dura até 2 anos (NÃO mais 360 dias como na redação original de 2003!).',
           'Se o preso continuar a oferecer alto risco ou mantiver vínculo com organização criminosa (Art. 52, § 4º), a prorrogação ocorre por períodos sucessivos de 1 ano (não há limite absoluto de vezes enquanto persistir o risco).',
+          'O RDD alcança o preso provisório e o condenado, nacional ou estrangeiro.',
+          'No RDD, a participação em audiências é preferencialmente por videoconferência.',
         ],
       },
     ],
@@ -577,6 +586,7 @@ export const TEORIA_APROFUNDAMENTO_JURIDICO: Record<string, ConteudoAprofundadoT
         pontosChave: [
           'A nomenclatura oficial pode ser "Guarda Civil", "Guarda Civil Municipal", "Guarda Metropolitana" ou "Guarda Civil Metropolitana" — mas NUNCA pode usar graus hierárquicos militares idênticos (coronel, major, cabo, soldado — proibição do Art. 19)!',
           'O efetivo da Guarda Municipal NÃO pode ser superior a percentuais populacionais previstos em lei (0,4% em municípios até 50 mil hab.; 0,3% entre 50 mil e 500 mil; 0,2% acima de 500 mil — salvo reduções populacionais posteriores).',
+          'A Lei 13.022/2014 é norma geral nacional, editada com base no art. 144, § 8º, da Constituição.',
         ],
       },
       {

@@ -13,6 +13,8 @@ export const TEORIA_APROFUNDAMENTO_CTB: Record<string, ConteudoAprofundadoTopico
         pontosChave: [
           'CUIDADO COM A DIVISÃO MUNICÍPIO vs DETRAN: só o MUNICÍPIO autua obra ou evento sem permissão (art. 95), estacionamento e parada (arts. 181 a 183), velocidade (arts. 218 e 219), excesso de peso (art. 231, V e X) e os arts. 245, 246 e 279-A. Só o ESTADO autua os arts. 165-D, 233, 240 a 243 e 330, § 5º. O resto é concorrente, como dirigir sem CNH (art. 162), sem licenciamento (art. 230, V) ou sob efeito de álcool (art. 165).',
           'O QUE MUDOU (Lei 14.599/2023): antes, o Art. 24 falava em infrações de circulação, estacionamento, parada, peso, dimensões e lotação. Hoje o inciso VI abrange "as infrações previstas neste Código", com a exceção do Art. 22, § 2º. Os incisos VII e VIII foram revogados. O Município não depende de convênio com o DETRAN para autuar as infrações concorrentes.',
+          'Expedir CNH e registrar ou licenciar veículo automotor continua com o DETRAN.',
+          'O Município registra e licencia os veículos de tração animal e os de tração ou propulsão humana (art. 24, XVII). Os ciclomotores saíram dessa lista com a Lei nº 13.154/2015.',
         ],
       },
       {
@@ -94,6 +96,7 @@ export const TEORIA_APROFUNDAMENTO_CTB: Record<string, ConteudoAprofundadoTopico
           'CUIDADO COM O CARRO DE TRILHO (BONDE/VLT — Art. 29, XII): Os veículos que se deslocam sobre trilhos terão preferência de passagem sobre os demais, respeitadas as normas de circulação!',
           'Veículos de Emergência (Art. 29, VII): ambulâncias, bombeiros, polícia e fiscalização têm LIVRE CIRCULAÇÃO, ESTACIONAMENTO E PARADA em serviço de urgência, de policiamento ostensivo ou de preservação da ordem pública. Fora dessas situações, o giroflex ligado não dá prioridade nenhuma!',
           'Distância lateral ao ultrapassar CICLISTA (Art. 201 CTB): MÍNIMO DE 1,50 METRO (infração média!) e reduzir a velocidade de forma compatível com a segurança ao passar por ciclista (Art. 220 XIII — infração gravíssima!).',
+          'Veículo de emergência: a livre circulação e a parada exigem alarme sonoro e iluminação intermitente (art. 29, VII, "e"); o livre estacionamento exige só a iluminação (alínea "f").',
         ],
       },
       {
@@ -175,6 +178,7 @@ export const TEORIA_APROFUNDAMENTO_CTB: Record<string, ConteudoAprofundadoTopico
         pontosChave: [
           'Gestos do Agente (Anexo II CTB / Res. 973): Um silvo BREVE = SIGA!; Dois silvos BREVES = PARE!; Um silvo LONGO = DIMINUA A MARCHA! (Atenção: não existem três silvos no Anexo II do CTB!)',
           'Sinais sonoros e gestos do agente: Braço levantado verticalmente com palma para frente = ORDEM DE PARADA OBRIGATÓRIA para todos os veículos!',
+          'Não se aplica sanção por falta de observância à sinalização quando ela for insuficiente ou incorreta (CTB, art. 90).',
         ],
       },
       {
@@ -184,6 +188,8 @@ export const TEORIA_APROFUNDAMENTO_CTB: Record<string, ConteudoAprofundadoTopico
         pontosChave: [
           'Cores da Sinalização Horizontal (marcas no asfalto): AMARELA = fluxos de sentidos OPOSTOS, proibição de estacionar/parar e espaço proibido; BRANCA = fluxos de MESMO sentido, faixas de pedestres e delimitação de estacionamento permitido; AZUL = símbolo das vagas de pessoas com deficiência; VERMELHA = ciclovias/ciclofaixas e símbolos hospitalares!',
           'Proibição de sinalização não prevista (Art. 80 § 2º e Art. 88): Nenhuma via pavimentada poderá ser entregue após sua construção/reabertura sem estar devidamente sinalizada; sinalização insuficiente/incorreta IMPEDE aplicação de sanções por sua inobservância (Art. 90 CTB)!',
+          'Apito: um silvo breve manda seguir; dois silvos breves mandam parar; um silvo longo manda diminuir a marcha.',
+          'Placas de indicação: azul para serviços e identificação, verde para orientação e destino, branca para mensagens educativas.',
         ],
       },
     ],
@@ -257,13 +263,16 @@ export const TEORIA_APROFUNDAMENTO_CTB: Record<string, ConteudoAprofundadoTopico
           'VALIDADE DA CNH (Art. 147 § 2º — Lei 14.071/20): (a) ATÉ 10 ANOS para condutores com idade INFERIOR A 50 ANOS; (b) ATÉ 5 ANOS para idade IGUAL OU SUPERIOR A 50 e INFERIOR A 70 ANOS; (c) ATÉ 3 ANOS para idade IGUAL OU SUPERIOR A 70 ANOS! (Atenção: não tem mais validade automática de 5 anos para todo mundo — mudou para 10 / 5 / 3!).',
           'Permissão Para Dirigir (PPD — 1 ano): NÃO se confere CNH definitiva se o permissionário cometer nos 12 meses 1 infração GRAVE, 1 GRAVÍSSIMA ou FOR REINCIDENTE em infrações MÉDIAS (pode cometer quantas LEVES quiser e até UMA média sem perder a PPD!).',
           'Exame toxicológico (art. 148-A): C, D e E fazem na obtenção, na renovação e a cada 2 anos e 6 meses, até os 70 anos. Desde a Lei nº 15.153/2025, a primeira habilitação de A e B também exige (§ 10). Dirigir sem o exame é gravíssima, com multa (5x); na reincidência em 12 meses, multa (10x) e suspensão (art. 165-B). Resultado positivo no exame periódico suspende o direito de dirigir por 3 meses (art. 148-A, § 5º).',
+          'Para mudar para C, D ou E, o condutor não pode ter cometido mais de uma infração gravíssima nos últimos 12 meses (art. 145, III). A idade mínima é de 21 anos para D e E.',
         ],
       },
       {
-        titulo: '2. Nova Pontuação da CNH (20 / 30 / 40 Pontos — Art. 261 CTB) & Processo Administrativo',
-        conteudo:
-          'PONTUAÇÃO ESCALONADA PARA SUSPENSÃO DA CNH EM 12 MESES (Lei 14.071/20 — Art. 261): (1) 20 PONTOS, caso constem 2 OU MAIS infrações GRAVÍSSIMAS na pontuação; (2) 30 PONTOS, caso conste 1 infração GRAVÍSSIMA; (3) 40 PONTOS, caso NÃO conste NENHUMA infração gravíssima (ou seja, PARA CONDUTORES QUE EXERCEM ATIVIDADE REMUNERADA — EAR — o limite é SEMPRE 40 PONTOS independentemente da natureza das infrações, podendo inclusive fazer curso preventivo de reciclagem ao atingir 30 pontos!).',
+        titulo: 'Novo Teto Escalonado de Pontos (Art. 261, I, Lei 14.071/2020) e EAR',
+        conteudo: 'A antiga regra fixa de 20 pontos foi substituída pelo sistema escalonado 20 / 30 / 40 pontos nos últimos 12 meses: (a) 20 pontos, se houver 2 ou mais infrações gravíssimas; (b) 30 pontos, se houver 1 infração gravíssima; (c) 40 pontos, se NÃO houver nenhuma infração gravíssima. REGRA ESPECIAL PARA MOTORISTA PROFISSIONAL (com observação EAR — Exerce Atividade Remunerada, independentemente da categoria A, B, C, D ou E!): o limite é sempre de 40 pontos, mesmo que contenha infrações gravíssimas, e ele pode fazer curso preventivo de reciclagem ao atingir 30 pontos (no período de 12 meses)! Infrações autossuspensivas (ex.: dirigir embriagado, velocidade >50% acima do limite, disputar racha) suspendem o direito de dirigir independentemente da soma de pontos.',
         pontosChave: [
+          'Regra 20 / 30 / 40 pontos (em 12 meses): depende da quantidade de infrações GRAVÍSSIMAS (2+ / 1 / 0).',
+          'Condutor com EAR: teto fixo de 40 pontos (independente de gravíssimas!) + reciclagem preventiva com 30 pontos.',
+          'Validade da CNH (Lei 14.071/2020): 10 anos (<50 anos) | 5 anos (50 a 69 anos) | 3 anos (≥70 anos).',
           'Pontuação das infrações (Art. 259): Gravíssima = 7 pts; Grave = 5 pts; Média = 4 pts; Leve = 3 pts! ATENÇÃO: Infrações autossuspensivas (como Art. 165 álcool, Art. 218 III velocidade >50% ou Art. 244 I moto sem capacete) suspendem DIRETAMENTE o direito de dirigir e NÃO computam pontos no prontuário para a soma dos 20/30/40 (Art. 259 § 4º — não há bis in idem)!',
           'Notificação da Autuação (NA — Art. 281, § 1º, II, CTB): deve ser expedida no prazo máximo de 30 DIAS da data do cometimento da infração (sob pena de ARQUIVAMENTO do auto de infração!); Defesa Prévia >= 30 dias da notificação; Notificação da Penalidade (NP): deve ser expedida em até 180 DIAS (ou 360 dias se apresentou defesa prévia) sob pena de DECADÊNCIA do direito de aplicar a penalidade (Art. 282 § 6º CTB)!',
         ],
@@ -348,6 +357,8 @@ export const TEORIA_APROFUNDAMENTO_CTB: Record<string, ConteudoAprofundadoTopico
         pontosChave: [
           'Fundo Nacional de Segurança e Educação de Trânsito — FUNSET (Art. 320 § 1º CTB): 5% do valor de TODAS as multas de trânsito arrecadadas no país são depositados na conta do FUNSET (o restante é aplicado EXCLUSIVAMENTE em sinalização, engenharia de tráfego e de campo, policiamento, fiscalização, renovação de frota, educação de trânsito e habilitação de baixa renda!).',
           'Polícia Militar (Art. 23 CTB): executa a fiscalização de trânsito quando e conforme CONVÊNIO firmado, como agente do órgão ou entidade executivos de trânsito ou executivos rodoviários, concomitantemente com os demais agentes credenciados (atenção: PM não aplica penalidade nem tem JARI própria!).',
+          'A PRF atua também em rodovias federais concedidas à iniciativa privada.',
+          'O DNIT administra a via, concede a autorização especial de trânsito (AET) e também autua, por exemplo com balança e radar fixo.',
         ],
       },
     ],
@@ -488,6 +499,7 @@ export const TEORIA_APROFUNDAMENTO_CTB: Record<string, ConteudoAprofundadoTopico
           'Efeito Suspensivo nos Recursos (Art. 285, caput, CTB — ATUALIZADO!): Hoje, o recurso contra imposição de multa (à JARI e em 2ª instância) TEM EFEITO SUSPENSIVO AUTOMÁTICO! Antes dependia de não julgar em 30 dias — mudou com a Lei 14.229/21!',
           'Desconto no Pagamento da Multa (Art. 284): 20% de desconto até a data do vencimento normal; OU 40% de desconto pelo Sistema de Notificação Eletrônica — SNE (Art. 284 § 1º), caso o infrator opte por NÃO apresentar defesa prévia nem recurso (reconhecendo a infração)!',
           'Responsabilidade solidária / pessoal (Art. 257): PROPRIETÁRIO responde pelas infrações referentes às condições do veículo/documentação/equipamentos; CONDUTOR responde pelas infrações decorrentes de atos praticados na direção do veículo!',
+          'Se a notificação da autuação não for expedida em 30 dias, o auto é arquivado e seu registro, julgado insubsistente (art. 281, § 1º, II).',
         ],
       },
       {
@@ -497,6 +509,9 @@ export const TEORIA_APROFUNDAMENTO_CTB: Record<string, ConteudoAprofundadoTopico
         pontosChave: [
           'Efeito de desatendimento ao prazo de 30 dias de expedição da NA = arquivamento de pleno direito do AIT (Art. 281, § 1º, II)!',
           'Pagamento da multa não impede a interposição de recurso administrativo; se o recurso for provido, o valor pago é restituído atualizado!',
+          'O recurso apresentado no prazo tem efeito suspensivo desde a Lei nº 14.229/2021 (CTB, art. 285).',
+          'Não se exige o pagamento da multa para recorrer (Súmula Vinculante 21).',
+          'Responde o proprietário pela regularidade do veículo e o condutor pelos atos praticados na direção.',
         ],
       },
     ],
@@ -566,6 +581,8 @@ export const TEORIA_APROFUNDAMENTO_CTB: Record<string, ConteudoAprofundadoTopico
           'Art. 312-B do CTB (Lei 14.071/2020): Aos crimes previstos no § 3º do art. 302 (homicídio culposo embriagado) e no § 2º do art. 303 (lesão grave/gravíssima embriagado) NÃO SE APLICA o disposto no inciso I do caput do art. 44 do Código Penal — ou seja, É PROIBIDA A SUBSTITUIÇÃO DA PENA PRIVATIVA DE LIBERDADE POR RESTRITIVA DE DIREITOS!',
           'Proibição da Fiança pelo Delegado (Art. 322 CPP c/c Art. 302 § 3º): Como a pena máxima do homicídio culposo embriagado é de 8 anos (> 4 anos) e da lesão gravíssima embriagada é de 5 anos (> 4 anos), NÃO CABE FIANÇA NA DELEGACIA!',
           'Não se impõe prisão em flagrante nem fiança (Art. 301 CTB): Ao condutor de veículo, nos casos de acidentes de trânsito de que resulte vítima, se prestar PRONTO E INTEGRAL SOCORRO àquela! (Atenção: não evita o processo crime depois — apenas impede prisão em flagrante imediata e fiança!).',
+          'A embriaguez é absorvida pela forma qualificada do art. 302, § 3º: não se soma ao crime do art. 306.',
+          'Fuga do local do acidente (art. 305): o STF declarou o crime constitucional (Tema 907).',
         ],
       },
       {
@@ -575,6 +592,8 @@ export const TEORIA_APROFUNDAMENTO_CTB: Record<string, ConteudoAprofundadoTopico
         pontosChave: [
           'Súmula 575 STJ: Constitui crime a conduta de permitir, confiar ou entregar a direção de veículo automotor a pessoa que não seja habilitada, ou que se encontre em qualquer das situações previstas no art. 310 do CTB, independentemente da ocorrência de lesão ou de perigo de dano concreto na condução!',
           'Art. 309 (Dirigir sem CNH): É crime de PERIGO CONCRETO ("gerando perigo de dano" — não basta dirigir sem CNH em rua vazia devagar; exige direção anormal que coloque terceiros em risco concreto! Se for sem perigo concreto = mera infração administrativa Art. 162 I!).',
+          'Perigo no tipo: o art. 306 é de perigo abstrato; o racha (art. 308) exige "situação de risco à incolumidade pública ou privada".',
+          'Art. 301: quem presta pronto e integral socorro à vítima não é preso em flagrante nem paga fiança.',
         ],
       },
     ],

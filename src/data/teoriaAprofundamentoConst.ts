@@ -13,6 +13,7 @@ export const TEORIA_APROFUNDAMENTO_CONST: Record<string, ConteudoAprofundadoTopi
         pontosChave: [
           'EC 131/2023 (NOVIDADE CONSTITUCIONAL!): A aquisição voluntária de outra nacionalidade NÃO gera mais perda automática da nacionalidade brasileira — a perda hoje só ocorre por cancelamento judicial da naturalização (fraude/atentado) ou pedido expresso perante autoridade brasileira (sem gerar apatridia).',
           'Extradição (Art. 5º, LI): Brasileiro NATO nunca é extraditado; NATURALIZADO só por crime comum praticado ANTES da naturalização ou tráfico ilícito de drogas a qualquer tempo.',
+          'Ministro do STJ não é cargo privativo de brasileiro nato. Só o do STF.',
         ],
       },
       {
@@ -22,6 +23,7 @@ export const TEORIA_APROFUNDAMENTO_CONST: Record<string, ConteudoAprofundadoTopi
         pontosChave: [
           'Militar alistável com <10 anos de serviço que se candidata: afasta-se da atividade; com >10 anos: é agregado e, se eleito, passa para a inatividade na diplomação.',
           'Princípio da Anterioridade Eleitoral (Art. 16): lei que altera processo eleitoral aplica-se apenas a eleições após 1 ano da vigência.',
+          'É vedada a cassação de direitos políticos (art. 15). A condenação criminal definitiva gera suspensão enquanto durarem seus efeitos, mesmo com pena restritiva de direitos (STF, Tema 370).',
         ],
       },
     ],
@@ -89,6 +91,9 @@ export const TEORIA_APROFUNDAMENTO_CONST: Record<string, ConteudoAprofundadoTopi
         pontosChave: [
           'Tema 541 STF (ARE 654.432): O exercício do direito de greve é VEDADO a todos os policiais civis, federais, penais e militares.',
           'Prazo de validade do concurso: até 2 anos, prorrogável UMA vez por igual período.',
+          'Tema 377 do STF: na acumulação lícita, o teto vale para cada vínculo separadamente, e não para a soma.',
+          'Tema 161 do STF: quem é aprovado dentro do número de vagas tem direito subjetivo à nomeação, salvo situação excepcional.',
+          'Professor com outro cargo: até a EC 138/2025, o segundo precisava ser técnico ou científico; hoje pode ser de qualquer natureza.',
         ],
       },
       {
@@ -237,6 +242,8 @@ export const TEORIA_APROFUNDAMENTO_CONST: Record<string, ConteudoAprofundadoTopi
         pontosChave: [
           'Norma de eficácia CONTIDA produz todos os efeitos JÁ até a lei restringir; norma LIMITADA aguarda lei para o efeito principal.',
           'Preâmbulo da CF/88 não tem força normativa vinculante nem serve como paradigma de controle.',
+          'Toda norma constitucional tem ao menos eficácia negativa: revoga a lei anterior contrária e impede a lei nova contrária.',
+          'Recepção: a lei anterior compatível com a nova Constituição continua valendo. Repristinação não é automática: depende de previsão expressa (LINDB, art. 2º, § 3º).',
         ],
       },
       {
@@ -246,6 +253,7 @@ export const TEORIA_APROFUNDAMENTO_CONST: Record<string, ConteudoAprofundadoTopi
         pontosChave: [
           'PEC rejeitada não pode ser reapresentada na mesma sessão legislativa (Art. 60, § 5º).',
           'Leis pré-1988 incompatíveis com a CF/88 são NÃO RECEPCIONADAS (revogação), não declaradas inconstitucionais.',
+          'Mutação constitucional: muda a interpretação, sem mudar o texto.',
         ],
       },
     ],
@@ -388,6 +396,8 @@ export const TEORIA_APROFUNDAMENTO_CONST: Record<string, ConteudoAprofundadoTopi
         pontosChave: [
           'Direito Penal, Processual e Trânsito = PRIVATIVA da União (Art. 22); Direito Penitenciário e Procedimentos = CONCORRENTE (Art. 24).',
           'Municípios legislam sobre interesse local e suplementam legislação federal/estadual no que couber (Art. 30, I e II).',
+          'Na competência concorrente, a União edita normas gerais. Sem lei federal, o Estado legisla plenamente. A lei federal posterior suspende (não revoga) a parte contrária da lei estadual (art. 24, §§ 1º a 4º).',
+          'Para o art. 22, I, memorize CAPACETE DE PM: Civil, Agrário, Penal, Aeronáutico, Comercial, Eleitoral, Trabalho, Espacial, Desapropriação, Processual e Marítimo.',
         ],
       },
       {
@@ -464,6 +474,7 @@ export const TEORIA_APROFUNDAMENTO_CONST: Record<string, ConteudoAprofundadoTopi
         pontosChave: [
           'CPI pode quebrar sigilo bancário, fiscal e de registros telefônicos; NÃO pode ordenar grampo, busca domiciliar nem preventiva.',
           'Estado de Defesa = decreta e depois submete em 24h ao CN; Estado de Sítio = autorização PRÉVIA do CN.',
+          'Testemunha convocada pela CPI é obrigada a comparecer e pode ser conduzida.',
         ],
       },
       {
@@ -473,6 +484,8 @@ export const TEORIA_APROFUNDAMENTO_CONST: Record<string, ConteudoAprofundadoTopi
         pontosChave: [
           'Vereador tem imunidade material apenas nos limites do Município e não tem imunidade formal nem foro constitucional na CF.',
           'Medida Provisória nunca pode criar tipo penal ou aumentar pena.',
+          'O prazo da MP fica suspenso no recesso do Congresso.',
+          'O STF já admitiu MP em matéria penal quando favorável ao réu, como na entrega de armas.',
         ],
       },
     ],

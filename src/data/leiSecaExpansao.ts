@@ -326,7 +326,7 @@ export const DIPLOMAS_LEI_SECA_NOVOS: DiplomaLegal[] = [
           'É inexigível a licitação quando inviável a competição (rol exemplificativo: fornecedor exclusivo, artista consagrado, serviços técnicos especializados de notória especialização, credenciamento e aquisição/locação de imóvel singular). É dispensável a licitação nos casos taxativos do art. 75 (valor, emergência ou calamidade, licitação deserta ou fracassada).',
         grifos: [
           {
-            trecho: 'inviável a competição (rol exemplificativo',
+            trecho: 'inviável a competição',
             tipo: 'EXCECAO',
             nota: 'Regra clássica: Inexigibilidade = inviabilidade de competição (exemplificativo); Dispensa = competição viável (taxativo).',
           },
@@ -596,7 +596,7 @@ export const ARTIGOS_EXPANSAO_POR_DIPLOMA: Record<string, ArtigoLeiSeca[]> = {
       texto:
         'A inabilitação para o exercício de cargo, mandato ou função pública (de 1 a 5 anos) e a perda do cargo, do mandato ou da função pública são efeitos condicionados à ocorrência de reincidência em crime de abuso de autoridade e não são automáticos, devendo ser declarados motivadamente na sentença.',
       grifos: [
-        { trecho: 'reincidência em crime de abuso de autoridade', tipo: 'PEGADINHA', nota: 'Diferença mortal: Tortura (Lei 9.455/97) gera perda AUTOMÁTICA na 1ª condenação; Abuso de Autoridade exige REINCIDÊNCIA ESPECÍFICA e motivação!' },
+        { trecho: 'reincidência em crime de abuso de autoridade', tipo: 'PEGADINHA', nota: 'Diferença: a tortura (Lei 9.455/97) gera perda AUTOMÁTICA na 1ª condenação; Abuso de Autoridade exige REINCIDÊNCIA ESPECÍFICA e motivação!' },
       ],
       lacunas: ['1 a 5 anos', 'reincidência em crime de abuso', 'não são automáticos'],
       disciplinaId: 'legislacao-especial',
@@ -655,7 +655,7 @@ export const ARTIGOS_EXPANSAO_POR_DIPLOMA: Record<string, ArtigoLeiSeca[]> = {
       texto:
         'Em 12 meses: 20 pontos se constarem 2 ou mais infrações gravíssimas; 30 pontos se constar 1 infração gravíssima; 40 pontos se não constar nenhuma infração gravíssima. Para condutor que exerce atividade remunerada (EAR), o limite é sempre de 40 pontos, independentemente da natureza das infrações.',
       grifos: [
-        { trecho: 'EAR), o limite é sempre de 40 pontos', tipo: 'PRAZO', nota: 'Regra 20/30/40 em 12 meses.' },
+        { trecho: 'o limite é sempre de 40 pontos', tipo: 'PRAZO', nota: 'Regra 20/30/40 em 12 meses.' },
       ],
       lacunas: ['20 pontos', '30 pontos', '40 pontos', 'atividade remunerada'],
       disciplinaId: 'legislacao-transito',

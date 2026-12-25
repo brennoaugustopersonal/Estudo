@@ -281,15 +281,19 @@ export const TEORIA_MILITARES_DIREITO_OPER: ModuloDisciplinaTeoria[] = [
               'Em 13 de março de 1823, em Campo Maior, sertanejos piauienses, maranhenses e cearenses enfrentaram as tropas portuguesas do Major João José da Cunha Fidié. Mesmo sofrendo muitas baixas, desgastaram Fidié (rendido em Caxias/MA), garantindo a unidade do Norte/Nordeste ao Brasil independente! Em 1852, o presidente da província José Antônio Saraiva transferiu a capital de Oeiras para Teresina (planejada em tabuleiro de xadrez na confluência Poti-Parnaíba).',
             pontosChave: [
               'Primeira capital: Oeiras (colonial) · Capital atual: Teresina (1852, única capital nordestina não litorânea!).',
+              'Povoamento do interior para o litoral: as fazendas de gado avançaram do vale do São Francisco para o sertão nos séculos XVII e XVIII.',
             ],
           },
           {
-            titulo: '3. Hidrografia, Relevo e Parques Naturais',
-            conteudo:
-              'A Bacia do Rio Parnaíba drena quase todo o estado e forma a fronteira natural entre Piauí e Maranhão. Na foz situa-se o Delta do Parnaíba (único em mar aberto das Américas). No sudeste, o Parque Nacional da Serra da Capivara (São Raimundo Nonato — Patrimônio Mundial da UNESCO) abriga o maior acervo de arte rupestre das Américas.',
+            titulo: 'Teresina e a Geografia do Piauí',
+            conteudo: 'Em 1852 a capital foi transferida de Oeiras para Teresina, cidade planejada à margem do rio Parnaíba, por iniciativa do presidente da província, o Conselheiro José Antônio Saraiva; o nome homenageia a Imperatriz Teresa Cristina. O Piauí tem o menor litoral do Nordeste, onde fica o Delta do Parnaíba, único delta em mar aberto das Américas. No sudeste do estado, o Parque Nacional da Serra da Capivara, Patrimônio Mundial da UNESCO, reúne a maior concentração de sítios com pinturas rupestres das Américas. O sul do estado integra a fronteira agrícola do MATOPIBA, no Cerrado.',
             pontosChave: [
-              'Teresina é a "Cidade Verde" (entre os rios Parnaíba e Poti).',
-              'Litoral piauiense tem apenas 66 km (Luís Correia, Parnaíba, Cajueiro da Praia e Ilha Grande).',
+              'Teresina: capital desde 1852, homenagem a Teresa Cristina.',
+              'Menor litoral do Nordeste e Delta do Parnaíba.',
+              'Serra da Capivara: Patrimônio Mundial da UNESCO.',
+              'O litoral tem apenas 66 km, em Luís Correia, Parnaíba, Cajueiro da Praia e Ilha Grande.',
+              'A bacia do rio Parnaíba drena quase todo o estado e forma a divisa com o Maranhão.',
+              'Teresina, a "Cidade Verde", fica entre os rios Parnaíba e Poti.',
             ],
           },
           {
@@ -382,7 +386,7 @@ export const TEORIA_MILITARES_DIREITO_OPER: ModuloDisciplinaTeoria[] = [
           {
             titulo: '2. Sedição de Juazeiro (1914) e Campos de Concentração',
             conteudo:
-              'Durante a Política das Salvações do presidente Hermes da Fonseca, a deposição do governador Franco Rabelo resultou na Sedição de Juazeiro (1914), articulada por Floro Bartolomeu e apoiada pelos seguidores de Padre Cícero. Nas grandes secas (1915 e 1932), o governo estadual criou os "currais do governo" (campos de concentração da seca) para impedir a chegada de retirantes a Fortaleza.',
+              'Durante a Política das Salvações do presidente Hermes da Fonseca, a deposição do governador Franco Rabelo resultou na Sedição de Juazeiro (1914), articulada por Floro Bartolomeu, com apoio dos seguidores do Padre Cícero e do governo federal. Nas grandes secas (1915 e 1932), o governo estadual criou os "currais do governo" (campos de concentração da seca) para impedir a chegada de retirantes a Fortaleza.',
             pontosChave: [
               'A seca de 1915 é eternizada no romance "O Quinze", de Rachel de Queiroz.',
             ],
@@ -393,6 +397,8 @@ export const TEORIA_MILITARES_DIREITO_OPER: ModuloDisciplinaTeoria[] = [
               'O relevo cearense é dominado pela Depressão Sertaneja (semiárido/Caatinga), cercada por chapadas e serras úmidas de clima tropical de altitude (Maciço de Baturité, Serra da Ibiapaba e Chapada do Araripe). A maior bacia interna é a do Rio Jaguaribe, onde se encontra o Açude Castanhão (o maior açude do Ceará, usado para abastecimento, irrigação e controle de cheias).',
             pontosChave: [
               'Eixo Norte da Transposição do São Francisco reforça a segurança hídrica do Jaguaribe/Castanhão.',
+              'O Castanhão é o maior reservatório público de usos múltiplos do país e abastece a região metropolitana de Fortaleza por canais de integração.',
+              'As chuvas são irregulares e se concentram no primeiro semestre.',
             ],
           },
           {
@@ -401,6 +407,7 @@ export const TEORIA_MILITARES_DIREITO_OPER: ModuloDisciplinaTeoria[] = [
               'O Complexo Industrial e Portuário do Pecém (São Gonçalo do Amarante) integra porto de águas profundas, siderurgia, termelétricas e a primeira ZPE do país a entrar em operação, consolidando o Ceará como hub estratégico de cabos submarinos de internet, energia eólica offshore e projetos de hidrogênio verde.',
             pontosChave: [
               'Região Metropolitana de Fortaleza concentra grande parte do PIB de serviços e comércio estadual.',
+              'ZPE é a Zona de Processamento de Exportação: área industrial com regime tributário, cambial e administrativo próprio, voltada à exportação.',
             ],
           },
         ],
@@ -826,12 +833,14 @@ export const TEORIA_MILITARES_DIREITO_OPER: ModuloDisciplinaTeoria[] = [
           'A Constituição Federal (art. 144, § 5º) confere aos Corpos de Bombeiros Militares a execução de atividades de DEFESA CIVIL além das atribuições definidas em lei. Este tópico cobre a espinha dorsal legal (Lei 12.608/12 e Lei Kiss 13.425/17) somada aos princípios operacionais de salvamento aquático e em altura.',
         secoesDoutrina: [
           {
-            titulo: '1. Lei nº 12.608/2012 (PNPDEC e SINPDEC)',
-            conteudo:
-              'Reúne ações de prevenção, mitigação, preparação, resposta e recuperação voltadas à redução de riscos de desastres. A incerteza científica absoluta NÃO pode impedir a adoção de medidas preventivas (princípio da precaução!). Os Municípios têm dever legal de mapear áreas de risco e elaborar Plano de Contingência.',
+            titulo: 'Política Nacional de Proteção e Defesa Civil',
+            conteudo: 'A Lei 12.608/2012 instituiu a Política Nacional de Proteção e Defesa Civil (PNPDEC) e o Sistema Nacional de Proteção e Defesa Civil (SINPDEC), que integra União, Estados, Distrito Federal e Municípios. A política abrange cinco ações integradas: prevenção, mitigação, preparação, resposta e recuperação. É dever de todos os entes adotar medidas para reduzir o risco de desastre, e a incerteza quanto ao risco não impede a adoção de medidas preventivas. Aos municípios cabe, entre outras tarefas, identificar e mapear as áreas de risco, fiscalizá-las, vedar novas ocupações nelas e manter a população informada.',
             pontosChave: [
-              'As 5 fases (P-M-P-R-R): Prevenção, Mitigação, Preparação, Resposta e Recuperação.',
-              'Prevenção evita a instalação do risco; Mitigação reduz o impacto de um desastre já previsível.',
+              'Cinco ações: prevenção, mitigação, preparação, resposta e recuperação.',
+              'A incerteza sobre o risco não impede a prevenção.',
+              'Município mapeia e fiscaliza as áreas de risco.',
+              'Prevenção evita que o risco se instale. Mitigação reduz o impacto do desastre já previsível.',
+              'O Município também elabora o plano de contingência.',
             ],
           },
           {
@@ -841,6 +850,7 @@ export const TEORIA_MILITARES_DIREITO_OPER: ModuloDisciplinaTeoria[] = [
             pontosChave: [
               'O alvará e a capacidade máxima de pessoas ficam divulgados na entrada (art. 11, parágrafo único).',
               'Município e Bombeiros fazem vistorias periódicas. Quem constatar alto risco interdita na hora, e a defesa vem depois (art. 5º, § 4º).',
+              'Cabe ao Corpo de Bombeiros Militar planejar, analisar, avaliar, vistoriar, aprovar e fiscalizar as medidas de prevenção e combate a incêndio (art. 3º).',
             ],
           },
           {

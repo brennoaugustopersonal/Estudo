@@ -9,7 +9,7 @@ export const TEORIA_APROFUNDAMENTO_ESTAT: Record<string, ConteudoAprofundadoTopi
       {
         titulo: '1. Axiomas de Kolmogorov, União, Eventos Independentes vs Mutuamente Exclusivos',
         conteudo:
-          'Espaço amostral `Omega`, probabilidade `0 <= P(A) <= 1`. Regra da Adição: `P(A u B) = P(A) + P(B) - P(A n B)`. Se A e B são MUTUAMENTE EXCLUSIVOS (Disjuntos — nunca ocorrem juntos): `P(A n B) = 0`, logo `P(A u B) = P(A) + P(B)`! Se A e B são INDEPENDENTES (a ocorrência de um NÃO altera a chance do outro): `P(A n B) = P(A) * P(B)` (e `P(A|B) = P(A)`)! ATENÇÃO À ARMADILHA MORTAL DE ESTATÍSTICA: dois eventos com probabilidade positiva (`P(A)>0` e `P(B)>0`) que são MUTUAMENTE EXCLUSIVOS NUNCA SÃO INDEPENDENTES (são fortemente dependentes, pois se A ocorre, B tem certeza de NÃO ocorrer → `P(B|A) = 0 != P(B)`)!',
+          'Espaço amostral `Omega`, probabilidade `0 <= P(A) <= 1`. Regra da Adição: `P(A u B) = P(A) + P(B) - P(A n B)`. Se A e B são MUTUAMENTE EXCLUSIVOS (Disjuntos — nunca ocorrem juntos): `P(A n B) = 0`, logo `P(A u B) = P(A) + P(B)`! Se A e B são INDEPENDENTES (a ocorrência de um NÃO altera a chance do outro): `P(A n B) = P(A) * P(B)` (e `P(A|B) = P(A)`)! ATENÇÃO: dois eventos com probabilidade positiva (`P(A)>0` e `P(B)>0`) que são MUTUAMENTE EXCLUSIVOS NUNCA SÃO INDEPENDENTES (são fortemente dependentes, pois se A ocorre, B tem certeza de NÃO ocorrer → `P(B|A) = 0 != P(B)`)!',
         pontosChave: [
           'Complementar: `P(A^c) = 1 - P(A)` — sempre mais rápido calcular "pelo menos um sucesso" fazendo `1 - P(nenhum sucesso)`!',
           'Leis de De Morgan probabilísticas: `P((A u B)^c) = P(A^c n B^c)` e `P((A n B)^c) = P(A^c u B^c)`.',
@@ -89,15 +89,18 @@ export const TEORIA_APROFUNDAMENTO_ESTAT: Record<string, ConteudoAprofundadoTopi
         pontosChave: [
           'Comparativo: `Var(X) < E(X)` → Binomial! `Var(X) = E(X)` → Poisson! `Var(X) > E(X)` → Binomial Negativa (e Geométrica, quando se contam só os fracassos)!',
           'Propriedade reprodutiva: soma de Binomiais independentes de MESMO `p` é Binomial `(n1+n2, p)`; soma de Poissons independentes é Poisson `(lambda1 + lambda2)`!',
+          'Geométrica: número de tentativas até o primeiro sucesso.',
+          'Hipergeométrica: retirada sem reposição de população finita. A binomial supõe ensaios independentes, como na retirada com reposição.',
         ],
       },
       {
         titulo: '2. Testes de Hipóteses: Erros Tipo I (alfa) e Tipo II (beta), p-valor e Poder do Teste',
         conteudo:
-          'Estrutura do Teste de Hipótese: Hipótese Nula (`H0`: status quo, igualdade `=`, inocência!) vs Hipótese Alternativa (`H1`: o que se quer provar, `!=`, `>` ou `<`). TABELA DE DECISÃO: (1) ERRO TIPO I (Falso Positivo — `alfa` = nível de significância!): Rejeitar `H0` quando `H0` é VERDADEIRA (ex: condenar um réu inocente!); (2) ERRO TIPO II (Falso Negativo — `beta`): NÃO rejeitar `H0` quando `H0` é FALSA (ex: absolver um culpado!); (3) PODER (Potência) DO TESTE = `1 - beta` (probabilidade de rejeitar corretamente uma `H0` falsa!). REGRA DO P-VALOR (p-value): Se `p-valor < alfa`, REJEITA-SE `H0` ("estatisticamente significativo!"); se `p-valor >= alfa`, NÃO se rejeita `H0`!',
+          'Estrutura do Teste de Hipótese: Hipótese Nula (`H0`: status quo, igualdade `=`, inocência!) vs Hipótese Alternativa (`H1`: o que se quer provar, `!=`, `>` ou `<`). TABELA DE DECISÃO: (1) ERRO TIPO I (Falso Positivo — `alfa` = nível de significância!): Rejeitar `H0` quando `H0` é VERDADEIRA (ex: condenar um réu inocente!); (2) ERRO TIPO II (Falso Negativo — `beta`): NÃO rejeitar `H0` quando `H0` é FALSA (ex: absolver um culpado!); (3) PODER (Potência) DO TESTE = `1 - beta` (probabilidade de rejeitar corretamente uma `H0` falsa!). REGRA DO P-VALOR (p-value): Se `p-valor <= alfa`, REJEITA-SE `H0` ("estatisticamente significativo!"); se `p-valor > alfa`, NÃO se rejeita `H0`!',
         pontosChave: [
           'Relação entre `alfa` e `beta` (para `n` fixo): diminuir `alfa` (ser mais rigoroso contra Erro Tipo I) AUMENTA `beta` (e reduz o Poder `1 - beta`)! Só é possível reduzir `alfa` e `beta` SIMULTANEAMENTE aumentando o tamanho da amostra `n`!',
           'Analogia policial memorável: `H0` = Réu Inocente. Rejeitar `H0` = Condenar. Condenar inocente = Erro Tipo I (`alfa`)!',
+          'Não rejeitar H0 não prova que H0 é verdadeira.',
         ],
       },
     ],
@@ -179,6 +182,7 @@ export const TEORIA_APROFUNDAMENTO_ESTAT: Record<string, ConteudoAprofundadoTopi
         pontosChave: [
           'ASSIMETRIA (Skewness — PODE DECORAR A POSIÇÃO DA CAUDA!): (a) Simétrica: `Média = Mediana = Moda` (`Q2 - Q1 = Q3 - Q2`); (b) Assimetria POSITIVA (à DIREITA — cauda longa para a direita): `Moda < Mediana < Média` (valores altos puxam a Média para cima!); (c) Assimetria NEGATIVA (à ESQUERDA — cauda longa para a esquerda): `Média < Mediana < Moda`!',
           'CURTOSE (Achatamento — coeficiente de Fisher / Pearson): Mesocúrtica (curva normal padrão, excesso de curtose = 0 / `K = 3`), Leptocúrtica (pico alto/afilado e caudas pesadas, excesso > 0 / `K > 3`), Platicúrtica (achatada, excesso < 0 / `K < 3`)!',
+          'Curtose pelo coeficiente percentílico: K = (Q3 − Q1) / [2·(P90 − P10)]. A referência da normal é 0,263: K menor indica curva mais alongada, e K maior, mais achatada.',
         ],
       },
     ],
@@ -317,6 +321,8 @@ export const TEORIA_APROFUNDAMENTO_ESTAT: Record<string, ConteudoAprofundadoTopi
         pontosChave: [
           'Cuidado com `N(mu, sigma²)` vs `N(mu, sigma)`: na notação padrão da PF (CEBRASPE), `X ~ N(10, 25)` significa média `10` e VARIÂNCIA `25` → logo o DESVIO PADRÃO é `sigma = sqrt(25) = 5` (fique atento se o enunciado informar "variância" ou "desvio padrão"!)!',
           'Somas lineares de Normais independentes também são Normais: se `X ~ N(mu1, s1²)` e `Y ~ N(mu2, s2²)` independentes → `X + Y ~ N(mu1 + mu2, s1² + s2²)`!',
+          'Em variável contínua, P(X = c) = 0.',
+          'Se X e Y são independentes, as variâncias se somam também na diferença: Var(X − Y) = Var(X) + Var(Y).',
         ],
       },
       {
@@ -326,6 +332,7 @@ export const TEORIA_APROFUNDAMENTO_ESTAT: Record<string, ConteudoAprofundadoTopi
         pontosChave: [
           'Relação Poisson <→ Exponencial: se chamadas chegam segundo Poisson à taxa média de 4 por hora (`lambda = 4/h`), o tempo entre duas chamadas segue Exponencial com média `1/4 = 0,25 hora (15 min)`!',
           'Falta de Memória Contínua = Exponencial; Falta de Memória Discreta = Geométrica!',
+          'Na exponencial, P(X > x) = e^(−λx).',
         ],
       },
     ],
@@ -394,15 +401,18 @@ export const TEORIA_APROFUNDAMENTO_ESTAT: Record<string, ConteudoAprofundadoTopi
           'TEOREMA CENTRAL DO LIMITE (TCL): Para `n` suficientemente grande (`n >= 30`), a distribuição da média amostral `X̄` aproxima-se de uma NORMAL com média `mu` e ERRO PADRÃO `sigma / sqrt(n)` — mesmo que a população original NÃO seja Normal!!',
           'INTERVALO DE CONFIANÇA para média (`sigma` conhecido): `IC = X̄ +/- Z_(alfa/2) * (sigma / sqrt(n))`! PARA REDUZIR A MARGEM DE ERRO PELA METADE (`1/2`), É NECESSÁRIO MULTIPLICAR O TAMANHO DA AMOSTRA `n` POR 4 (pois `n` fica dentro da raiz quadrada!)!!',
           'Interpretação correta de IC de 95%: NÃO significa "95% de chance do parâmetro populacional variar dentro do intervalo" (`mu` é fixo!) — significa que, em repetidas amostras aleatórias de mesmo tamanho, 95% dos intervalos construídos conterão o verdadeiro valor de `mu`!',
+          'Mais confiança (de 95% para 99%) alarga o intervalo. Amostra maior o estreita.',
         ],
       },
       {
         titulo: '2. Regressão Linear Simples (`Y = beta0 + beta1·X + erro`), MQO & Coeficiente R²',
         conteudo:
-          'Pelo método dos Mínimos Quadrados Ordinários (MQO / OLS): estima-se a reta `Ŷ = b0 + b1·X` minimizando a SOMA DOS QUADRADOS DOS RESÍDUOS (`sum (y_i - ŷ_i)²`)! Propriedades obrigatórias na PF: (1) A reta ajustada SEMPRE passa pelo ponto médio `(x̄, ȳ)`, logo `b0 = ȳ - b1·x̄`; (2) `b1 = Cov(X, Y) / Var(X) = r * (s_y / s_x)`; (3) A soma dos resíduos do MQO com intercepto é SEMPRE ZERO (`sum e_i = 0`); (4) Decomposição da Variância (ANOVA): `SQT (Total) = SQR (Regressão/Explicada) + SQE (Erro/Residual)`; (5) COEFICIENTE DE DETERMINAÇÃO (`R² = SQR / SQT = 1 - SQE/SQT`): varia de `0` a `1` (indica o % da variação de Y explicado linearmente pelo modelo!) e, na regressão linear SIMPLES, `R² = r²` (quadrado da correlação de Pearson)!',
+          'Pelo método dos Mínimos Quadrados Ordinários (MQO / OLS): estima-se a reta `Ŷ = b0 + b1·X` minimizando a SOMA DOS QUADRADOS DOS RESÍDUOS (`sum (y_i - ŷ_i)²`)! Propriedades: (1) A reta ajustada SEMPRE passa pelo ponto médio `(x̄, ȳ)`, logo `b0 = ȳ - b1·x̄`; (2) `b1 = Cov(X, Y) / Var(X) = r * (s_y / s_x)`; (3) A soma dos resíduos do MQO com intercepto é SEMPRE ZERO (`sum e_i = 0`); (4) Decomposição da Variância (ANOVA): `SQT (Total) = SQR (Regressão/Explicada) + SQE (Erro/Residual)`; (5) COEFICIENTE DE DETERMINAÇÃO (`R² = SQR / SQT = 1 - SQE/SQT`): varia de `0` a `1` (indica o % da variação de Y explicado linearmente pelo modelo!) e, na regressão linear SIMPLES, `R² = r²` (quadrado da correlação de Pearson)!',
         pontosChave: [
           'Atenção à direção de relação: se `r = -0,80`, então `R² = (-0,80)² = 0,64` (64% de explicação!) e a inclinação `b1` será NEGATIVA!',
           'Pressupostos clássicos de Gauss-Markov para os resíduos `e_i`: Média zero, Homocedasticidade (variância constante `sigma²`), Não autocorrelação (`Cov(e_i, e_j) = 0`) e Normalidade para testes F/t!',
+          'r = 0 indica falta de relação linear, mas pode haver relação não linear. Correlação não é causalidade.',
+          'Mudar a escala (de metros para centímetros) altera a inclinação, mas não altera r nem R².',
         ],
       },
     ],

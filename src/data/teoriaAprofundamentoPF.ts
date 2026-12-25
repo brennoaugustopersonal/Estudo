@@ -10,6 +10,7 @@ export const TEORIA_APROFUNDAMENTO_PF: Record<string, ConteudoAprofundadoTopico>
         pontosChave: [
           'Prudência no CPC 00 (R2): não é mais característica autônoma, mas apoia a NEUTRALIDADE na representação fidedigna (exige cautela sem criar reservas ocultas ou subavaliar ativos deliberadamente).',
           'Primazia da Essência sobre a Forma: se a substância econômica divergir da forma jurídica (ex.: leasing financeiro), prevalece a essência econômica na representação fidedigna!',
+          'Custo não é característica qualitativa: é uma restrição geral ao relatório financeiro.',
         ],
       },
       {
@@ -92,6 +93,8 @@ export const TEORIA_APROFUNDAMENTO_PF: Record<string, ConteudoAprofundadoTopico>
         pontosChave: [
           'ORDER OF EXECUTION (ordem lógica SQL): FROM / JOIN → WHERE → GROUP BY → HAVING → SELECT → DISTINCT → ORDER BY → LIMIT.',
           'COUNT(*) conta todas as linhas incluindo NULL; COUNT(coluna) ignora valores NULL!',
+          'DELETE apaga linhas, aceita WHERE e pode ser desfeito. TRUNCATE esvazia a tabela inteira. DROP apaga também a estrutura.',
+          'NULL = NULL resulta em UNKNOWN: use IS NULL ou IS NOT NULL.',
         ],
       },
       {
@@ -144,10 +147,13 @@ export const TEORIA_APROFUNDAMENTO_PF: Record<string, ConteudoAprofundadoTopico>
       {
         titulo: '1. Camadas OSI (7) vs TCP/IP (4), Protocolos, Portas e Encapsulamento',
         conteudo:
-          'O modelo OSI possui 7 camadas (Física, Enlace, Rede, Transporte, Sessão, Apresentação, Aplicação), enquanto a arquitetura TCP/IP concentra em 4 camadas (Acesso à Rede, Internet, Transporte e Aplicação). No encapsulamento descendente: Camada de Aplicação gera Dados; Transporte (TCP/UDP) cria SEGMENTOS (TCP) ou DATAGRAMAS (UDP); Rede/Internet (IP) cria PACOTES; Enlace cria QUADROS (Frames — com endereço físico MAC) e Física transmite BITS. Portas bem conhecidas obrigatórias na PF: HTTP (80), HTTPS (443 — usa TLS/SSL), SSH (22 — acesso remoto criptografado), Telnet (23 — texto claro!), FTP (20/21), SMTP (25/587 — envio de e-mail), POP3 (110 — baixa e apaga por padrão), IMAP (143 — sincroniza pastas no servidor), DNS (53 — traduz domínio em IP, usa UDP em consultas e TCP em transferência de zona), DHCP (67/68 — atribui IP automático via UDP).',
+          'O modelo OSI possui 7 camadas (Física, Enlace, Rede, Transporte, Sessão, Apresentação, Aplicação), enquanto a arquitetura TCP/IP concentra em 4 camadas (Acesso à Rede, Internet, Transporte e Aplicação). No encapsulamento descendente: Camada de Aplicação gera Dados; Transporte (TCP/UDP) cria SEGMENTOS (TCP) ou DATAGRAMAS (UDP); Rede/Internet (IP) cria PACOTES; Enlace cria QUADROS (Frames — com endereço físico MAC) e Física transmite BITS. Portas bem conhecidas: HTTP (80), HTTPS (443 — usa TLS/SSL), SSH (22 — acesso remoto criptografado), Telnet (23 — texto claro!), FTP (20/21), SMTP (25/587 — envio de e-mail), POP3 (110 — baixa e apaga por padrão), IMAP (143 — sincroniza pastas no servidor), DNS (53 — traduz domínio em IP, usa UDP em consultas e TCP em transferência de zona), DHCP (67/68 — atribui IP automático via UDP).',
         pontosChave: [
           'TCP (orientado à conexão, handshake em 3 vias SYN / SYN-ACK / ACK, entrega confiável, controle de fluxo/congestionamento) vs UDP (não orientado, sem garantia, menor latência: DNS, DHCP, VoIP, streaming).',
           'Switch trabalha na Camada 2 (Enlace — usa endereço MAC, separa domínios de colisão); Roteador trabalha na Camada 3 (Rede — usa endereço IP, separa domínios de broadcast!).',
+          'No TCP/IP, a camada de Acesso à Rede reúne as camadas 1 e 2 do OSI, e a de Aplicação reúne as camadas 5, 6 e 7.',
+          'VLAN também separa domínios de broadcast. Hub e repetidor atuam na camada física.',
+          'IPv4 tem 32 bits. IPv6 tem 128 bits e não usa broadcast: usa multicast.',
         ],
       },
       {
@@ -157,6 +163,8 @@ export const TEORIA_APROFUNDAMENTO_PF: Record<string, ConteudoAprofundadoTopico>
         pontosChave: [
           'Endereços IP Privados (RFC 1918 — não roteáveis na Internet pública, exigem NAT): 10.0.0.0/8 | 172.16.0.0/12 (172.16 a 172.31) | 192.168.0.0/16.',
           'Loopback: 127.0.0.0/8 (IPv4) e ::1 (IPv6).',
+          'Hosts úteis = 2ʰ − 2: /24 tem 254, /25 tem 126, /26 tem 62, /27 tem 30, /28 tem 14 e /30 tem 2.',
+          'Endereço 169.254.x.x (APIPA) indica falha do DHCP.',
         ],
       },
       {
@@ -227,6 +235,7 @@ export const TEORIA_APROFUNDAMENTO_PF: Record<string, ConteudoAprofundadoTopico>
         pontosChave: [
           'Fórmula prática da variância populacional: Var(X) = E(X²) − [E(X)]² ("média dos quadrados menos quadrado da média").',
           'Variância amostral divide por (n − 1) (correção de Bessel para estimador não viciado).',
+          'Somar R$ 500 a todos os salários aumenta a média e a mediana em R$ 500 e não muda a variância nem o desvio-padrão. Com a média maior, o CV cai.',
         ],
       },
       {
@@ -236,6 +245,8 @@ export const TEORIA_APROFUNDAMENTO_PF: Record<string, ConteudoAprofundadoTopico>
         pontosChave: [
           'A média é SEMPRE puxada na direção da cauda mais longa (outliers puxam a média, mas quase não deslocam a mediana).',
           'Curtose (grau de achatamento): Mesocúrtica (normal), Leptocúrtica (mais afilada/pontuda) e Platicúrtica (mais achatada).',
+          'Mediana e intervalo interquartílico (Q3 − Q1) são medidas robustas: quase não mudam com valores extremos.',
+          'Para valores positivos: média harmônica ≤ média geométrica ≤ média aritmética.',
         ],
       },
     ],

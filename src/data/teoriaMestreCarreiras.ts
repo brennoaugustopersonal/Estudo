@@ -16,26 +16,6 @@ export const TEORIA_MESTRE_CARREIRAS: Record<string, ComplementoMestreTopico> = 
   // === HISTÓRIA E GEOGRAFIA DE IMPERATRIZ E MARANHÃO (5) ===
   'fundacao-imperatriz': {
     secoesExtras: [
-      {
-        titulo: '4. Linha do Tempo Crítica: Frei Manoel Procópio, Vila Nova e Emancipação',
-        conteudo:
-          'A fundação de Imperatriz articula-se diretamente ao projeto imperial de interiorização do rio Tocantins e de integração entre o Pará (Grão-Pará) e o sertão maranhense. Em 16 de julho de 1852, Frei Manoel Procópio do Coração de Maria (religioso carmelita, capelão da expedição) celebrou a primeira missa e instalou a povoação na margem direita do Tocantins, recebendo inicialmente o nome de Povoação de Santa Teresa do Tocantins em homenagem à imperatriz Teresa Cristina. Em 27 de agosto de 1856, pela Lei Provincial nº 398, elevou-se à categoria de Vila Nova da Imperatriz (desmembrada da vila de Chapada, atual Grajaú), mas a sede só se consolidou administrativamente após conflitos de jurisdição e dificuldade de acesso fluvial. A emancipação definitiva como cidade de Imperatriz ocorreu apenas em 22 de abril de 1924, pela Lei Estadual nº 1.179, durante o governo de Godofredo Mendes Viana.',
-        pontosChave: [
-          '16/07/1852: fundação por Frei Manoel Procópio (Povoação de Santa Teresa do Tocantins).',
-          '27/08/1856 (Lei Provincial 398): elevação à Vila Nova da Imperatriz, desmembrada de Chapada (atual Grajaú).',
-          '22/04/1924 (Lei Estadual 1.179): emancipação política como cidade de Imperatriz.',
-        ],
-      },
-      {
-        titulo: '5. Ciclos Econômicos: Navegação Fluvial, Belém–Brasília (BR-010) e Polo Regional',
-        conteudo:
-          'Até a década de 1950, Imperatriz manteve-se relativamente isolada das decisões econômicas de São Luís, dependendo da navegação do rio Tocantins para escoar babaçu, gado e borracha em direção a Belém. A ruptura histórica deu-se com a abertura da rodovia Belém–Brasília (BR-010), idealizada por Juscelino Kubitschek e inaugurada em 1960 (trecho inicialmente sem asfalto, pavimentado nos anos 1970). A rodovia atraiu grandes levas migratórias do Nordeste (especialmente Piauí, Ceará e Pernambuco), de Goiás e de Minas Gerais, transformando o município na chamada "Princesa do Tocantins" e no maior entroncamento comercial, universitário e de serviços da região Tocantina. Nos anos 1980–2000, o ciclo da madeira, a pecuária extensiva, a construção da Ferrovia Norte-Sul e a implantação da fábrica de celulose (Suzano) consolidaram o perfil agroindustrial e logístico atual.',
-        pontosChave: [
-          'Antes de 1960: isolamento terrestre e forte vínculo comercial fluvial com Belém (PA).',
-          'BR-010 (Belém–Brasília): principal vetor de explosão demográfica e urbanização acelerada.',
-          'Hino de Imperatriz e topônimo: referência à imperatriz Teresa Cristina, consorte de D. Pedro II.',
-        ],
-      },
     ],
     pegadinhasExtras: [
       {
@@ -92,26 +72,6 @@ export const TEORIA_MESTRE_CARREIRAS: Record<string, ComplementoMestreTopico> = 
 
   'balaiada-maranhao': {
     secoesExtras: [
-      {
-        titulo: '4. Estrutura Social, Causas Imediatas e Facções da Revolta (1838–1841)',
-        conteudo:
-          'A Balaiada foi uma revolta popular e heterogênea ocorrida no Período Regencial (1838–1841), desencadeada pela crise econômica da exportação de algodão maranhense (derrocada frente à produção norte-americana), pela extrema pobreza sertaneja e pela violência do recrutamento militar forçado e da Lei dos Prefeitos (criada por conservadores locais/cabanos em oposição aos liberais/bem-te-vis). O estopim em dezembro de 1838 ocorreu na Vila da Manga (atual Nina Rodrigues), quando o vaqueiro Raimundo Gomes (o Cara Preta) invadiu a cadeia para libertar seu irmão preso arbitrariamente. A ele somaram-se Manuel Francisco dos Anjos Ferreira (o Balaio, fabricante de cestos vingando violência contra suas filhas) e Cosme Bento das Chagas (líder quilombola que comandou cerca de 3 mil negros fugidos na região do Alto Itapecuru).',
-        pontosChave: [
-          'Cabanos (conservadores) x Bem-te-vis (liberais): disputa de elites que abriu espaço à insurreição popular.',
-          'Três lideranças populares: Raimundo Gomes (vaqueiro), Manuel dos Anjos (Balaio) e Cosme Bento (quilombola).',
-          'Reação imperial: Luís Alves de Lima e Silva (futuro Duque de Caxias) usou força militar + anistia condicional (exceto para escravizados).',
-        ],
-      },
-      {
-        titulo: '5. Repressão, Divisão Interna e Desfecho Histórico',
-        conteudo:
-          'O governo regencial nomeou o coronel Luís Alves de Lima e Silva presidente da Província do Maranhão e comandante das armas (1840). Sua estratégia combinou operações militares em múltiplas frentes, aproveitamento das divergências internas entre os balaios livres e os quilombolas de Cosme Bento e a oferta seletiva de anistia (Decreto de 1840), que não alcançava escravizados insurgentes. Em troca da rendição e de colaborar na captura de escravizados rebeldes, muitos revoltosos livres abandonaram a luta. O movimento foi definitivamente derrotado em 1841; Cosme Bento foi capturado, condenado à morte e enforcado em 1842. Pelo êxito na pacificação, Lima e Silva recebeu o título de Barão de Caxias, em referência à cidade maranhense de Caxias, epicentro da revolta.',
-        pontosChave: [
-          'Título nobiliárquico: Barão de Caxias (depois Duque de Caxias, patrono do Exército Brasileiro).',
-          'Anistia imperial excluiu os escravizados, isolando Cosme Bento das Chagas.',
-          'Impacto: a Balaiada expôs a fratura racial e agrária do Maranhão regencial e alcançou também áreas do Piauí.',
-        ],
-      },
     ],
     pegadinhasExtras: [
       {
@@ -127,16 +87,6 @@ export const TEORIA_MESTRE_CARREIRAS: Record<string, ComplementoMestreTopico> = 
 
   'mobilidade-urbana-biomas-maranhao': {
     secoesExtras: [
-      {
-        titulo: '4. Os Três Biomas e a Zona de Transição (Mata dos Cocais) no Maranhão',
-        conteudo:
-          'O Maranhão singulariza-se pela convivência de três grandes biomas brasileiros — Amazônia (oeste e noroeste, área mais chuvosa, incluindo reservas como Gurupi e Alto Turiaçu), Cerrado (centro-sul e leste, com destaque para a Chapada das Mesas e região de Balsas) e manchas de Caatinga/semiárido (extremo leste/sudeste) — além da emblemática Mata dos Cocais, formação ecotonal rica em babaçu (Attalea speciosa) e carnaúba. Na faixa costeira (maior extensão de reentrâncias do Brasil, com Golfão Maranhense e Lençóis Maranhenses), destacam-se manguezais de alta produtividade biológica e ecossistemas dunares sob regime de macromarés (chegando a mais de 6 metros em São Luís).',
-        pontosChave: [
-          'Parque Nacional dos Lençóis Maranhenses: reconhecido como Patrimônio Natural da Humanidade pela UNESCO (2024).',
-          'Parque Nacional da Chapada das Mesas (Carolina/Riachão): Cerrado, chapadões areníticos e cachoeiras.',
-          'Mata dos Cocais: ecótono entre Amazônia, Cerrado e Caatinga, base da economia extrativista das quebradeiras de coco babaçu.',
-        ],
-      },
       {
         titulo: '5. Mobilidade Urbana, Lei 12.587/2012 e Gargalos Viários em Imperatriz',
         conteudo:
@@ -162,16 +112,6 @@ export const TEORIA_MESTRE_CARREIRAS: Record<string, ComplementoMestreTopico> = 
 
   'geo-logistica-maranhao-tocantina': {
     secoesExtras: [
-      {
-        titulo: '4. Corredor Logístico Norte: Ferrovia Norte-Sul, EFC, Porto do Itaqui e BR-010/222',
-        conteudo:
-          'A posição estratégica da região Tocantina maranhense decorre da convergência de modais de alta capacidade: (i) rodovias federais BR-010 (eixo norte-sul Belém–Brasília), BR-222 (ligação Açailândia–Fortaleza/São Luís) e BR-230 (Transamazônica, iniciada em Cabedelo/PB e cortando o sul do MA); (ii) Ferrovia Norte-Sul (FNS), operando o trecho de Porto Nacional (TO) a Açailândia (MA), com pátio multimodal em Porto Franco/Imperatriz; (iii) Estrada de Ferro Carajás (EFC), que transporta minério de ferro de Parauapebas (PA) passando por Açailândia até o Complexo Portuário do Itaqui e Ponta da Madeira, em São Luís. Esse corredor escoa grãos do MATOPIBA (soja e milho), celulose (Imperatriz), minérios e ferro-gusa.',
-        pontosChave: [
-          'EFC (Estrada de Ferro Carajás): escoamento de minério de ferro de Carajás (PA) ao porto de Ponta da Madeira (MA).',
-          'Porto do Itaqui (São Luís): calado profundo natural (~18 m+) e forte posição para exportar grãos e celulose e receber combustíveis.',
-          'Imperatriz e Açailândia: polos complementares (celulose/comércio/serviços em Imperatriz; siderurgia/entroncamento ferroviário em Açailândia).',
-        ],
-      },
       {
         titulo: '5. Reorganização Regional IBGE 2017 e Divisão Sócio-Econômica Estadual',
         conteudo:
@@ -202,16 +142,6 @@ export const TEORIA_MESTRE_CARREIRAS: Record<string, ComplementoMestreTopico> = 
   'guardas-principios-competencias': {
     secoesExtras: [
       {
-        titulo: '4. Art. 3º (Princípios Mínimos) vs. Art. 4º (Competência Geral) vs. Art. 5º (Específicas)',
-        conteudo:
-          'A Lei nº 13.022/2014 (Estatuto Geral das Guardas Municipais) é norma geral nacional editada pela União com fundamento no art. 144, §8º da CF/88. Seus 5 princípios mínimos (art. 3º — mnemônico PP-CPU) são: Proteção dos direitos humanos fundamentais, exercício da cidadania e liberdades públicas; Preservação da vida, redução do sofrimento e diminuição das perdas; Patrulhamento preventivo; Compromisso com a evolução social da comunidade; Uso progressivo da força. A competência geral (art. 4º) é a proteção de bens, serviços, logradouros públicos municipais e instalações do Município (incluindo os de uso comum, especial e dominial). Já o art. 5º traz 18 competências específicas, entre as quais exercer competências de trânsito conferidas ou em convênio, atuar no encaminhamento ao delegado de polícia diante de flagrante delito, proteger patrimônio ecológico/histórico/cultural e colaborar na pacificação de conflitos.',
-        pontosChave: [
-          'Art. 3º: 5 princípios mínimos (PP-CPU) — atenção ao "patrulhamento PREVENTIVO" (não repressivo/ostensivo militarizado).',
-          'Art. 4º, parágrafo único: bens municipais incluem uso comum, especial e dominiais.',
-          'Art. 5º, XIV: encaminhar ao delegado de polícia diante de flagrante delito, preservando o local do crime.',
-        ],
-      },
-      {
         titulo: '5. Limites Constitucionais: Guardas vs. Polícia Civil e Polícia Militar',
         conteudo:
           'As Guardas Municipais NÃO têm atribuição de polícia judiciária nem de investigação criminal (reservadas às Polícias Civis e à Polícia Federal — art. 144, §§1º e 4º). Também não se sujeitam a regulamentos disciplinares de natureza militar (art. 14, parágrafo único, da Lei 13.022/2014), sendo instituições de caráter CIVIL, uniformizadas e armadas conforme previsto em lei. A guarda municipal NÃO pode instaurar inquérito policial, colher termo de oitiva investigativa nem requerer prisão preventiva diretamente ao juiz. Sua atuação diante de ilícito penal em flagrante resume-se à contenção proporcional, preservação da cadeia de custódia/local e imediata condução à autoridade policial competente.',
@@ -236,26 +166,6 @@ export const TEORIA_MESTRE_CARREIRAS: Record<string, ComplementoMestreTopico> = 
 
   'criacao-investidura-controle-13022': {
     secoesExtras: [
-      {
-        titulo: '4. Limites de Efetivo (Art. 7º), Investidura (Art. 10) e Corregedoria/Ouvidoria',
-        conteudo:
-          'A criação de Guarda Municipal depende de lei específica do município (art. 6º), subordinada diretamente ao Chefe do Poder Executivo Municipal (art. 6º, parágrafo único). O efetivo máximo varia conforme a população municipal (art. 7º): até 50.000 hab. → 0,4%; de 50.001 a 500.000 hab. (faixa em que se enquadra Imperatriz!) → 0,3% (se o cálculo der menos, o teto fica em 200 guardas, que é o da faixa anterior); acima de 500.000 hab. → 0,2% (se o cálculo der menos, o teto fica em 1.500 guardas). Para investidura (art. 10), exigem-se: nacionalidade brasileira, gozo dos direitos políticos, quitação com obrigações militares e eleitorais, nível médio completo de escolaridade, idade mínima de 18 anos, aptidão física, mental e psicológica e idoneidade moral comprovada por investigação social e certidões.',
-        pontosChave: [
-          'Faixa Imperatriz (>50 mil e <=500 mil hab.): limite de 0,3% da população (o teto nunca fica abaixo de 200 guardas).',
-          'Escolaridade mínima legal federal: NÍVEL MÉDIO completo (lei local pode exigir superior, se justificada).',
-          'Cargos em comissão da GM: providos por membros efetivos do quadro de carreira (art. 15).',
-        ],
-      },
-      {
-        titulo: '5. Controle Interno e Externo (Art. 13) e Código de Conduta Civil',
-        conteudo:
-          'O funcionamento das guardas municipais sujeita-se a controle interno (por corregedoria, obrigatória em municípios com efetivo superior a 50 servidores ou que utilizem arma de fogo) e a controle externo (por ouvidoria, independente em relação à direção da guarda). Os cargos de corregedor e ouvidor têm mandato cuja perda só pode ocorrer por decisão da maioria absoluta da Câmara Municipal (art. 13, §2º). É expressamente vedado à guarda municipal ficar sujeita a regulamento disciplinar de natureza militar (art. 14, parágrafo único). Além disso, exige-se capacitação específica, com matriz curricular compatível com suas atividades; a matriz nacional da Senasp pode ser adaptada (art. 11, parágrafo único).',
-        pontosChave: [
-          'Corregedoria obrigatória se: efetivo > 50 guardas OU guarda armada (em qualquer número!).',
-          'Perda do mandato do corregedor/ouvidor: decisão da MAIORIA ABSOLUTA da Câmara Municipal.',
-          'Ouvidoria (controle externo) ≠ Corregedoria (controle interno): bancas podem inverter os papéis.',
-        ],
-      },
     ],
     pegadinhasExtras: [
       {
@@ -271,26 +181,6 @@ export const TEORIA_MESTRE_CARREIRAS: Record<string, ComplementoMestreTopico> = 
 
   'porte-arma-susp-jurisprudencia-gmi': {
     secoesExtras: [
-      {
-        titulo: '4. Evolução do Porte de Arma das Guardas Municipais (ADC 38 / ADIs 5538 e 5948)',
-        conteudo:
-          'Historicamente, o art. 6º da Lei nº 10.826/2003 (Estatuto do Desarmamento) impunha restrições populacionais ao porte de arma de fogo de guardas municipais: cidades com mais de 500 mil habitantes teriam porte dentro e fora de serviço; entre 50 mil e 500 mil habitantes, apenas em serviço; abaixo de 50 mil habitantes, nenhum porte. Em fevereiro de 2021, o STF (ADI 5.538, ADI 5.948 e ADC 38, rel. Min. Alexandre de Moraes) declarou INCONSTITUCIONAL essa discriminação populacional, reconhecendo o direito ao porte de arma de fogo a TODOS os integrantes das guardas municipais, inclusive em municípios menores e fora de serviço, desde que atendidos os requisitos legais da Polícia Federal (capacitação técnica, aptidão psicológica, mecanismos de fiscalização e corregedoria/ouvidoria — art. 6º, §3º).',
-        pontosChave: [
-          'STF (2021): inconstitucional a limitação populacional (50 mil / 500 mil) para porte de arma de GM.',
-          'Porte não é automático: depende de convênio/requisitos técnicos, psicotécnico e órgãos de controle (PF/estatuto).',
-          'Limite territorial: válido nos limites do Estado da respectiva corporação, conforme regulamentação aplicável.',
-        ],
-      },
-      {
-        titulo: '5. Integração ao SUSP (Lei 13.675/2018) e ADPF 995 do STF',
-        conteudo:
-          'Com o advento do Sistema Único de Segurança Pública (Lei nº 13.675/2018, art. 9º, §2º, VII), as Guardas Municipais passaram a integrar expressamente o SUSP como órgãos operacionais. Em agosto de 2023, o STF julgou procedente a ADPF 995 (rel. Min. Alexandre de Moraes) e reconheceu, de forma vinculante, que as Guardas Municipais integram formalmente o Sistema de Segurança Pública, afastando interpretações judiciais que excluíam suas atuações sob o argumento de ausência de previsão no caput do art. 144 da CF/88. Isso reforçou a legitimidade institucional das GMs para ações preventivas e cooperativas, sempre sem usurpar competência investigativa da Polícia Civil ou policiamento ostensivo privativo típico da PM em conflito com a lei local.',
-        pontosChave: [
-          'ADPF 995 (STF, 2023): reconheceu as GMs como órgãos integrantes do Sistema de Segurança Pública (SUSP).',
-          'Art. 144, §8º da CF/88 não foi alterado por emenda para entrar no caput — trata-se de interpretação conforme do STF.',
-          'O guarda municipal preso antes da condenação definitiva fica em cela separada dos demais presos (art. 18 da Lei 13.022/2014).',
-        ],
-      },
     ],
     pegadinhasExtras: [
       {
@@ -306,26 +196,6 @@ export const TEORIA_MESTRE_CARREIRAS: Record<string, ComplementoMestreTopico> = 
 
   'gmi-stf-re608588-poder-policia-2025': {
     secoesExtras: [
-      {
-        titulo: '4. STF RE 608.588 (Tema 656 — Fevereiro/2025): Tese Vinculante de Policiamento Urbano',
-        conteudo:
-          'Em 20 de fevereiro de 2025, o Plenário do STF julgou o RE 608.588 (Tema 656 da Repercussão Geral, rel. Min. Luiz Fux) e fixou tese histórica delimitando o poder de polícia das Guardas Municipais: "É constitucional, no âmbito dos municípios, o exercício de ações de segurança urbana pelas guardas municipais, inclusive policiamento ostensivo e comunitário, respeitadas as atribuições dos demais órgãos de segurança pública previstas no art. 144 da Constituição Federal e excluída qualquer atividade de polícia judiciária, sendo submetidas ao controle externo da atividade policial pelo Ministério Público, nos termos do art. 129, VII, da CF." A decisão superou a antiga visão restritiva que prendia a GM somente ao portão de prédios públicos, mas preservou rigorosamente duas travas: proibição de polícia judiciária e sujeição ao controle externo do Ministério Público.',
-        pontosChave: [
-          'Autorizado: ações de segurança urbana e policiamento ostensivo COMUNITÁRIO nos limites do município.',
-          'Proibido: qualquer atividade de POLÍCIA JUDICIÁRIA (investigação/inquérito).',
-          'Controle externo expresso: Ministério Público (art. 129, VII, CF/88) — além da Ouvidoria municipal.',
-        ],
-      },
-      {
-        titulo: '5. Busca Pessoal, Flagrante e Harmonização com o STJ (HC 598.051 / RHC 158.580)',
-        conteudo:
-          'O Tema 656 do STF deve ser lido em conjunto com as balizas probatórias da busca pessoal (art. 244 do CPP) e da inviolabilidade domiciliar (art. 5º, XI, CF/88). Mesmo legitimada a realizar policiamento ostensivo comunitário, a guarda municipal (assim como qualquer policial) somente pode efetuar busca pessoal diante de FUNDADA SUSPEITA objetiva de posse de arma proibida ou objetos/papéis que constituam corpo de delito — nunca com base em "atitude suspeita" genérica, nervosismo abstrato ou perfilamento racial. No ingresso forçado em domicílio sem mandado, exige-se fundadas razões prévias (justa causa documentada) sobre flagrante de crime permanente, nos termos do Tema 280 do STF.',
-        pontosChave: [
-          'Busca pessoal (art. 244 CPP): exige fundada suspeita objetiva; nervosismo isolado gera nulidade da prova.',
-          'Ingresso domiciliar sem mandado: sujeito ao Tema 280 STF (fundadas razões justificadas a posteriori).',
-          'Respeito à atribuição concorrente: não há hierarquia operacional subordinando a GM à PM.',
-        ],
-      },
     ],
     pegadinhasExtras: [
       {
@@ -380,26 +250,6 @@ export const TEORIA_MESTRE_CARREIRAS: Record<string, ComplementoMestreTopico> = 
 
   'lei-maria-da-penha-desarmamento': {
     secoesExtras: [
-      {
-        titulo: '4. Atualizações Críticas da Lei Maria da Penha (14.550/23 e 14.994/24)',
-        conteudo:
-          'A Lei nº 11.340/2006 sofreu várias alterações recentes. A Lei nº 14.550/2023 incluiu os §§4º a 6º no art. 19 deixando expresso que as Medidas Protetivas de Urgência (MPUs): (i) são concedidas independentemente da tipificação penal da violência, do ajuizamento de ação penal ou cível, da existência de inquérito ou registro de BO; (ii) vigoram enquanto persistir risco à integridade física, psicológica, sexual, patrimonial ou moral da ofendida ou de seus dependentes. Já a Lei nº 14.994/2024 (Pacote Antifeminicídio) elevou a pena do crime de descumprimento de medida protetiva (art. 24-A) para reclusão de 2 a 5 anos e multa (deixou de ser detenção de 3 meses a 2 anos). No flagrante, só o juiz concede fiança, regra que já existia desde 2018 (§ 2º). A Lei nº 15.383/2026 aumenta a pena de um terço até a metade se houver violação da área de exclusão ou da tornozeleira (§ 4º)',
-        pontosChave: [
-          'Art. 24-A (Lei 14.994/2024): reclusão de 2 a 5 anos + multa. No flagrante, só o juiz concede fiança (§ 2º).',
-          'Art. 19, §5º (Lei 14.550/2023): MPUs independem de BO, IP ou ação penal — natureza autônoma.',
-          'Súmula 542 STJ: lesão corporal resultante de violência doméstica é ação penal pública INCONDICIONADA.',
-        ],
-      },
-      {
-        titulo: '5. Estatuto do Desarmamento (Lei 10.826/2003): Posse, Porte e Crimes Hediondos',
-        conteudo:
-          'Distinga com precisão cirúrgica: Posse irregular de arma de uso permitido (art. 12 — no interior da residência ou local de trabalho, se titular/responsável legal): detenção de 1 a 3 anos e multa. Porte ilegal de arma de uso permitido (art. 14 — fora da residência/trabalho): reclusão de 2 a 4 anos e multa. Posse ou porte ilegal de arma de fogo de uso RESTRITO (art. 16, caput): reclusão de 3 a 6 anos e multa. Não é hediondo: desde a Lei 13.964/2019, a Lei 8.072/90 (art. 1º, parágrafo único, II) só alcança a posse ou o porte de arma de uso PROIBIDO. Na posse de arma com registro vencido, o STJ entende tratar-se de mera irregularidade administrativa (atípica penalmente — Corte Especial), diferentemente do porte fora de casa com registro vencido, que é crime!',
-        pontosChave: [
-          'Art. 12 (posse permitida) = detenção 1–3 anos | Art. 14 (porte permitido) = reclusão 2–4 anos.',
-          'Registro vencido EM CASA (posse): atípico (infração administrativa, STJ). FORA de casa (porte): crime!',
-          'Súmula 600 STJ: para violência doméstica, prescinde-se de coabitação entre autor e vítima.',
-        ],
-      },
     ],
     pegadinhasExtras: [
       {
@@ -419,26 +269,6 @@ export const TEORIA_MESTRE_CARREIRAS: Record<string, ComplementoMestreTopico> = 
 
   'cadeia-custodia-provas': {
     secoesExtras: [
-      {
-        titulo: '4. As 10 Etapas Obrigatórias (Art. 158-B do CPP) — Sequência Exata',
-        conteudo:
-          'Introduzida pelo Pacote Anticrime (Lei nº 13.964/2019), a cadeia de custódia é o conjunto de todos os procedimentos utilizados para manter e documentar a história cronológica do vestígio coletado em locais ou em vítimas de crimes (art. 158-A, CPP). Memorize as 10 etapas na ordem estrita do art. 158-B: (1) Reconhecimento, (2) Isolamento, (3) Fixação, (4) Coleta, (5) Acondicionamento, (6) Transporte, (7) Recebimento, (8) Processamento, (9) Armazenamento e (10) Descarte. O início dá-se com a preservação do local de crime ou com procedimentos policiais/periciais em que seja detectada a existência de vestígio (art. 158-A, §1º). O agente público que reconhecer um elemento como de potencial interesse para a produção da prova pericial fica responsável por sua preservação (art. 158-A, §2º).',
-        pontosChave: [
-          'Mnemônico das 10 etapas: R-I-F-C-A-T-R-P-A-D (Reconhecer, Isolar, Fixar, Coletar, Acondicionar, Transportar, Receber, Processar, Armazenar, Descartar).',
-          'Coleta do vestígio: preferencialmente por perito oficial (art. 158-C).',
-          'Descarte: segue a legislação vigente e, quando pertinente, exige autorização judicial (art. 158-B, X).',
-        ],
-      },
-      {
-        titulo: '5. Quebra da Cadeia de Custódia: Inadmissibilidade Automática vs. Valoração (STJ)',
-        conteudo:
-          'Atenção: a quebra da cadeia de custódia (ex.: ausência de lacre numerado em apreensão ou de registro na ficha de acompanhamento) torna a prova automaticamente nula/ilícita? O STJ (jurisprudência dominante da 5ª e 6ª Turmas) firmou que a quebra da cadeia de custódia NÃO gera, necessariamente e de forma automática, a inadmissibilidade ou nulidade da prova; ela impacta principalmente sua CONFIABILIDADE e o peso probatório na valoração judicial (a não ser que fique demonstrada adulteração, má-fé ou efetivo prejuízo irreparável à defesa). Mesmo na prova digital (espelhamento/hash SHA-256 — AgRg no REsp), o STJ exige integridade auditável do arquivo extraído.',
-        pontosChave: [
-          'STJ: quebra da cadeia de custódia → em regra afeta a confiabilidade/valoração (não nulidade automática).',
-          'Central de custódia (art. 158-E): obrigatória para todos os órgãos de perícia oficial criminal.',
-          'Recipiente lacrado (art. 158-D): só pode ser aberto pelo perito que vai analisar ou por pessoa autorizada e motivada.',
-        ],
-      },
     ],
     pegadinhasExtras: [
       {
@@ -526,16 +356,6 @@ export const TEORIA_MESTRE_CARREIRAS: Record<string, ComplementoMestreTopico> = 
   'lep-orgaos-classificacao-assistencias': {
     secoesExtras: [
       {
-        titulo: '4. Classificação (Art. 5º–9º-A) e Exame de DNA Obrigatório',
-        conteudo:
-          'Os condenados serão classificados segundo os antecedentes e a personalidade, para orientar a individualização da execução penal, mediante Comissão Técnica de Classificação (CTC), que no regime fechado é presidida pelo diretor e composta, no mínimo, por dois chefes de serviço, um psiquiatra, um psicólogo e um assistente social. Quanto ao perfil genético, a Lei nº 15.295/2025 mudou o art. 9º-A: agora todo condenado a pena de reclusão em regime inicial fechado é submetido OBRIGATORIAMENTE à extração de DNA, por técnica adequada e indolor, ao ingressar no presídio. Antes, a lei listava crimes, como os dolosos com violência grave contra a pessoa. A amostra só serve para identificação, e é proibida a fenotipagem (§ 5º). A recusa constitui falta grave (§ 8º).',
-        pontosChave: [
-          'CTC: composta por diretor (presidente), 2 chefes de serviço, 1 psiquiatra, 1 psicólogo e 1 assistente social.',
-          'DNA obrigatório: reclusão em regime inicial fechado (Lei nº 15.295/2025). Recusa = falta grave (art. 9º-A, § 8º).',
-          'Exame criminológico (Lei 14.843/2024): voltou a ser exigido para progressão de regime.',
-        ],
-      },
-      {
         titulo: '5. As Seis Assistências (Art. 11 LEP) e Presos Provisórios',
         conteudo:
           'O art. 11 da LEP assegura seis espécies de assistência ao preso e ao internado — mnemônico M-S-J-E-S-R: Material (alimentação, vestuário e instalações higiênicas), à Saúde (médica, farmacêutica e odontológica, preventiva e curativa), Jurídica (gratuita pela Defensoria Pública), Educacional (instrução escolar obrigatória até o ensino fundamental e formação profissional), Social e Religiosa (facultativa, vedada imposição). É egresso o liberado definitivo, por 1 ano a contar da saída, e o liberado condicional, durante o período de prova (art. 26). A ajuda de alojamento e alimentação dura 2 meses, prorrogáveis uma única vez se ele comprovar empenho em conseguir emprego (art. 25). Preso provisório tem direito a todas as assistências compatíveis e a ficar separado do preso condenado.',
@@ -560,26 +380,6 @@ export const TEORIA_MESTRE_CARREIRAS: Record<string, ComplementoMestreTopico> = 
 
   'lep-faltas-sancoes-rdd': {
     secoesExtras: [
-      {
-        titulo: '4. Regime Disciplinar Diferenciado (RDD — Art. 52 LEP pós-Pacote Anticrime)',
-        conteudo:
-          'O Pacote Anticrime (Lei 13.964/2019) endureceu substancialmente o RDD (art. 52 da LEP): duração máxima elevada de 360 dias para até 2 ANOS, sem prejuízo de repetição da sanção por nova falta grave da mesma espécie; cela individual; visitas quinzenais de 2 pessoas por vez em instalações que impeçam contato físico e passagem de objetos, por 2 horas; saída da cela por 2 horas diárias para banho de sol (em grupos de até 4 presos, desde que não haja contato com presos do mesmo grupo criminoso); fiscalização do conteúdo da correspondência; entrevistas monitoradas (salvo com advogado, exceto mediante autorização judicial); audiências judiciais preferencialmente por videoconferência.',
-        pontosChave: [
-          'Prazo máximo atual do RDD: até 2 ANOS (antes eram 360 dias!).',
-          'Visitas no RDD: quinzenais, 2 pessoas por vez, 2 horas, sem contato físico. A lei atual não exclui as crianças da conta.',
-          'Aplicável tanto ao preso condenado quanto ao PROVISÓRIO (nacional ou estrangeiro).',
-        ],
-      },
-      {
-        titulo: '5. Faltas Graves (Art. 50) e Princípio da Reserva Legal Disciplinar',
-        conteudo:
-          'As faltas graves são taxativamente previstas em lei federal (art. 50 da LEP — vedado ao Estado ou diretor criar falta grave por portaria!). Exemplos principais: incitar ou participar de movimento para subverter a ordem; fugir; possuir instrumento capaz de ofender a integridade física de outrem; provocar acidente de trabalho; descumprir as condições do regime aberto; inobservar deveres de obediência/execução; ter em sua posse, utilizar ou fornecer aparelho telefônico, de rádio ou similar que permita comunicação (inclusive acessórios essenciais como chip/carregador, conforme STJ!); recusar submissão à identificação de perfil genético; aproximar-se da residência ou do trabalho da vítima ou de seus familiares, no regime aberto, no semiaberto ou em saída autorizada, havendo medida protetiva por violência doméstica (inc. IX). A tentativa pune-se com a sanção correspondente à falta consumada (art. 49, parágrafo único).',
-        pontosChave: [
-          'Apenas lei FEDERAL define falta grave (faltas leves e médias são fixadas por legislação local).',
-          'Tentativa de falta disciplinar = mesma sanção da falta consumada.',
-          'Súmula 533 STJ: reconhecimento de falta grave exige PAD com defesa técnica (advogado/defensor).',
-        ],
-      },
     ],
     pegadinhasExtras: [
       {
@@ -595,26 +395,6 @@ export const TEORIA_MESTRE_CARREIRAS: Record<string, ComplementoMestreTopico> = 
 
   'lep-progressao-remicao-saida': {
     secoesExtras: [
-      {
-        titulo: '4. Percentuais de Progressão (Art. 112 LEP) e Lei 14.843/2024',
-        conteudo:
-          'Compare as duas tabelas do art. 112 da LEP, porque a banca vai explorar a troca. Pacote Anticrime (fatos até 24/3/2026): 16% e 20% sem violência; 25% e 30% com violência; 40% hediondo primário; 50% hediondo com morte, comando de organização criminosa ou milícia; 55% feminicídio; 60% reincidente em hediondo; 70% reincidente em hediondo com morte. Redação atual (Leis 15.358 e 15.402/2026): 1/6 como regra geral e 20% para o reincidente, sem violência; 25% e 30% com violência; 70% hediondo primário; 75% hediondo com morte, feminicídio, comando de organização ultraviolenta ou milícia; 80% e 85% para o reincidente, sem e com morte. Além disso, a Lei 14.843/2024 passou a exigir EXAME CRIMINOLÓGICO para a progressão de regime e, com a derrubada do veto presidencial, extinguiu a saída temporária para visitar família / convívio social, mantendo-a apenas para estudo (ensino médio, profissionalizante ou superior).',
-        pontosChave: [
-          'Feminicídio (primário): 55% pela Lei 14.994/2024 e, desde a Lei 15.358/2026, 75%, sempre sem livramento condicional.',
-          'Saída temporária (Lei 14.843/2024): MANTIDA apenas para frequência a curso supletivo profissionalizante/médio/superior (vedada para visita familiar!).',
-          'SV 56 STF: falta de vaga em estabelecimento adequado não autoriza manutenção do preso em regime mais gravoso.',
-        ],
-      },
-      {
-        titulo: '5. Remição da Pena (Trabalho, Estudo e Leitura — Res. CNJ 391/2021)',
-        conteudo:
-          'A remição abate dias de pena pelo trabalho (1 dia de pena a cada 3 dias trabalhados — regimes fechado e semiaberto) ou pelo estudo (1 dia de pena a cada 12 horas de frequência escolar divididas em, no mínimo, 3 dias — permitido nos regimes fechado, semiaberto e aberto, inclusive EAD e livramento condicional). As duas modalidades podem ser CUMULADAS se compatíveis as horas diárias! A conclusão de cada nível (fundamental, médio ou superior) confere acréscimo de 1/3 no tempo remido por estudo. Em caso de falta grave, o juiz PODE revogar até 1/3 do tempo remido (art. 127 LEP — NÃO é perda total!). A jornada normal de trabalho é de 6 a 8 horas por dia (art. 33 da LEP). A Súmula 562 do STJ trata de outro ponto: o trabalho fora do presídio também dá direito à remição.',
-        pontosChave: [
-          'Trabalho: 3 dias → 1 dia remido (fechado e semiaberto). Estudo: 12h em ≥3 dias → 1 dia remido (todos os regimes).',
-          'Falta grave: perda de ATÉ 1/3 dos dias remidos (nunca 100% — art. 127 LEP).',
-          'Acréscimo de 1/3 sobre horas de estudo ao concluir ensino fundamental, médio ou superior.',
-        ],
-      },
     ],
     pegadinhasExtras: [
       {
@@ -634,16 +414,6 @@ export const TEORIA_MESTRE_CARREIRAS: Record<string, ComplementoMestreTopico> = 
 
   'policia-penal-ma-federal-mandela': {
     secoesExtras: [
-      {
-        titulo: '4. EC nº 104/2019 e Regime Constitucional das Polícias Penais',
-        conteudo:
-          'A Emenda Constitucional nº 104/2019 acrescentou o inciso VI ao caput e o §5º-A ao art. 144 da CF/88, criando as Polícias Penais federal, estaduais e distrital, vinculadas ao órgão administrador do sistema penal da respectiva unidade federativa. Cabem a elas a custódia, a ordem e disciplina e a segurança dos estabelecimentos penais, na redação da EC nº 142/2026. O preenchimento dos quadros dá-se exclusivamente por concurso público ou pela transformação dos cargos isolados/carreiras dos atuais agentes penitenciários equivalentes — sendo inconstitucional a absorção de cargos meramente administrativos ou terceirizados. As polícias penais são órgãos de segurança pública de natureza civil, com direito à aposentadoria especial (EC 103/2019) e porte de arma institucional.',
-        pontosChave: [
-          'EC 104/2019: incluiu a Polícia Penal no art. 144, VI, CF/88 (§5º-A).',
-          'Vinculação: órgão administrador do sistema penal (ex.: SEAP no Maranhão, SENAPPEN na União).',
-          'Ingresso: concurso público OU transformação dos cargos equivalentes de agentes penitenciários.',
-        ],
-      },
       {
         titulo: '5. Regras de Mandela (ONU, 2015) e Princípio da Dignidade no Cárcere',
         conteudo:
@@ -679,16 +449,6 @@ export const TEORIA_MESTRE_CARREIRAS: Record<string, ComplementoMestreTopico> = 
           'Trabalho externo no regime fechado (art. 36): admitido em serviço ou obras públicas, com vigilância e limite máximo de 10% do total de empregados da obra.',
         ],
       },
-      {
-        titulo: '5. Súmula 562 STJ e Impossibilidade de Remição Ficta Sem Fundamento',
-        conteudo:
-          'A remição pelo trabalho ou estudo busca incentivar a ressocialização efetiva. O trabalho externo no regime fechado (art. 36–37) exige cumprimento mínimo de 1/6 da pena, aptidão, disciplina e responsabilidade. O preso do regime aberto NÃO remi pena pelo trabalho (pois o trabalho é pressuposto do próprio regime aberto!), mas PODE remir pena pelo estudo (art. 126, §6º). Já a jurisprudência do STJ reconhece que o preso impossibilitado de prosseguir trabalhando ou estudando por acidente continuará a beneficiar-se da remição (art. 126, §4º). Não há direito automático à chamada "remição ficta" pelo simples fato de o Estado não oferecer vaga de trabalho — embora se reconheça o direito à remição por leitura conforme Res. CNJ 391/2021.',
-        pontosChave: [
-          'Regime aberto: remição pelo ESTUDO = SIM; remição pelo TRABALHO = NÃO.',
-          'Acidente durante trabalho/estudo: mantém direito à remição (art. 126, §4º).',
-          'Trabalho para entidade privada no regime fechado (art. 36): exige consentimento expresso do preso.',
-        ],
-      },
     ],
     pegadinhasExtras: [
       {
@@ -704,16 +464,6 @@ export const TEORIA_MESTRE_CARREIRAS: Record<string, ComplementoMestreTopico> = 
 
   'lep-faltas-graves-rdd-sancoes': {
     secoesExtras: [
-      {
-        titulo: '4. Sanções Disciplinares (Art. 53) e Poder Diretivo vs. Reserva de Jurisdição',
-        conteudo:
-          'As sanções disciplinares aplicáveis na execução penal (art. 53) são: (I) advertência verbal; (II) repreensão; (III) suspensão ou restrição de direitos; (IV) isolamento na própria cela ou em local adequado (máximo de 30 dias!); (V) inclusão no RDD (até 2 anos). As quatro primeiras são aplicadas por ato motivado do diretor do estabelecimento; a inclusão no RDD (inciso V) depende OBRIGATORIAMENTE de decisão judicial fundamentada (art. 54, §2º). É proibida sanção coletiva e proibida aplicação de sanção que coloque em perigo a integridade física ou moral do condenado (art. 45). O isolamento preventivo antes da decisão disciplinar é limitado a até 10 dias (computado no período final se aplicado).',
-        pontosChave: [
-          'Diretor aplica: advertência, repreensão, restrição de direitos e isolamento de até 30 dias.',
-          'Juiz aplica: exclusivamente o RDD (inclusão depende de reserva de jurisdição).',
-          'Isolamento preventivo (art. 60): até 10 dias, com desconto no tempo de sanção aplicada.',
-        ],
-      },
       {
         titulo: '5. Consequências Jurídicas da Falta Grave na Jurisprudência (STJ/STF)',
         conteudo:
@@ -740,16 +490,6 @@ export const TEORIA_MESTRE_CARREIRAS: Record<string, ComplementoMestreTopico> = 
   'lep-orgaos-execucao-incidentes': {
     secoesExtras: [
       {
-        titulo: '4. Os oito órgãos da execução penal (art. 61 da LEP) e o juízo competente',
-        conteudo:
-          'São órgãos da execução penal (art. 61): (1) Conselho Nacional de Política Criminal e Penitenciária (CNPCP); (2) Juízo da Execução; (3) Ministério Público; (4) Conselho Penitenciário; (5) Departamentos Penitenciários (SENAPPEN/estadual); (6) Patronato; (7) Conselho da Comunidade; e (8) Defensoria Pública (incluída pela Lei nº 12.313/2010). A Polícia Penal não está nessa lista: ela é órgão de segurança pública (art. 144, VI, da CF). A competência do juiz da execução aplica-se tanto ao preso definitivo quanto ao preso provisório no que couber (Súmula 716 STF: admite-se progressão antes do trânsito em julgado da sentença condenatória!).',
-        pontosChave: [
-          'Súmula 716 STF: admite-se progressão de regime na execução provisória (mesmo com recurso da defesa).',
-          'Súmula 717 STF: não impede progressão o fato de o réu se encontrar em prisão especial.',
-          'Recurso típico na execução penal: AGRAVO EM EXECUÇÃO (art. 197 LEP — prazo de 5 dias, Súmula 700 STF, sem efeito suspensivo como regra).',
-        ],
-      },
-      {
         titulo: '5. Incidentes da Execução: Conversões, Excesso/Desvio, Anistia e Indulto',
         conteudo:
           'Os incidentes da execução penal abrangem: (a) Conversões — restritiva de direitos em privativa de liberdade (descumprimento injustificado) ou privativa em medida de segurança (doença mental superveniente); (b) Excesso ou desvio de execução — quando algum ato ultrapassar os limites fixados na sentença ou em lei (legitimados: MP, Conselho Penitenciário, sentenciado ou qualquer dos demais órgãos da execução); (c) Anistia (concedida por lei federal do Congresso Nacional, apaga efeitos penais principais e secundários, mantendo civis), Graça (individual, decreto presidencial) e Indulto (coletivo, decreto presidencial — não apaga a reincidência nem efeitos secundários!).',
@@ -775,26 +515,6 @@ export const TEORIA_MESTRE_CARREIRAS: Record<string, ComplementoMestreTopico> = 
   // === DIREITO MILITAR — PMMA (LEI 6.513/95), CPM E CPPM (7) ===
   'estatuto-pmma-6513': {
     secoesExtras: [
-      {
-        titulo: '4. Hierarquia, Disciplina, Círculos e Precedência na PMMA (Lei 6.513/1995)',
-        conteudo:
-          'O Estatuto dos Policiais Militares do Estado do Maranhão (Lei Estadual nº 6.513/1995, que o art. 167 aplica também ao Corpo de Bombeiros Militar) estrutura a corporação sobre dois pilares constitucionais (art. 42 c/c art. 142, CF/88): hierarquia (ordenação da autoridade em níveis diferentes dentro da estrutura militar — postos para oficiais, graduações para praças) e disciplina (rigorosa observância e acatamento integral das leis, regulamentos e ordens legais). Os círculos hierárquicos reúnem oficiais superiores (Cel, Ten-Cel, Maj), intermediários (Cap), subalternos (1º Ten, 2º Ten), praças especiais (Aspirante-a-Oficial e Aluno-Oficial/Cadete) e demais praças (Subtenente, 1º/2º/3º Sgt, Cabo e Soldado). Situações funcionais dividem-se em ativa e inatividade (reserva remunerada e reforma).',
-        pontosChave: [
-          'Posto = grau hierárquico de OFICIAL (conferido por ato do Governador).',
-          'Graduação = grau hierárquico de PRAÇA (conferida pelo Comandante-Geral).',
-          'CF/88 art. 142, §3º, IV: militares estaduais são proibidos de sindicalização e greve (também vedada filiação partidária enquanto em serviço ativo!).',
-        ],
-      },
-      {
-        titulo: '5. Direitos, Estabilidade de Praças, Reserva vs. Reforma e Perda da Graduação',
-        conteudo:
-          'No estatuto da PMMA, a praça adquire estabilidade com 5 anos de efetivo exercício (art. 62, III, a). A Lei nº 14.751/2023, que é nacional, fala em 3 anos, e a prova da PMMA de 2026 cobrou esse prazo citando a lei nacional. O prazo de 10 anos é o de estatutos de outros Estados. Na inatividade, o militar da reserva remunerada pode ser convocado por ato do Governador, com aceitação voluntária e por até 6 meses (art. 122). A reforma é a dispensa definitiva, por idade-limite, incapacidade definitiva ou decisão em conselho ou processo (art. 125). O policial militar estadual condenado em Justiça Comum ou Militar a pena privativa de liberdade superior a 2 anos é julgado pelo Tribunal de Justiça Militar (onde houver) ou pelo TJMA (no Maranhão, não há TJM!) quanto à perda do posto e da patente (oficiais) ou graduação (praças — art. 125, §4º, CF/88).',
-        pontosChave: [
-          'No Maranhão NÃO há Tribunal de Justiça Militar (exige efetivo >20 mil policiais/bombeiros militares): 2ª instância militar é o TJMA.',
-          'Reserva remunerada é diferente de reforma: da reserva o militar ainda pode ser convocado; a reforma é definitiva, com a exceção de quem é depois julgado apto por junta superior (art. 131).',
-          'Art. 125, § 4º, CF/88: perda da graduação de praça decidida pelo Tribunal competente (não automaticamente pelo juiz de 1º grau).',
-        ],
-      },
     ],
     pegadinhasExtras: [
       {
@@ -810,16 +530,6 @@ export const TEORIA_MESTRE_CARREIRAS: Record<string, ComplementoMestreTopico> = 
 
   'cpm-crime-militar-art9': {
     secoesExtras: [
-      {
-        titulo: '4. Reforma da Lei 13.491/2017 e Ampliação dos Crimes Militares por Extensão',
-        conteudo:
-          'A Lei nº 13.491/2017 promoveu uma das maiores reformas do Código Penal Militar (Decreto-Lei nº 1.001/1969): passou a considerar crimes militares (art. 9º, II) NÃO apenas os previstos no CPM, mas também os previstos na legislação penal comum e especial (ex.: abuso de autoridade, drogas, tortura, estatuto do desarmamento) quando praticados nas hipóteses do art. 9º, II (ex.: militar em serviço ou atuando em razão da função). Entretanto, para a Justiça Militar ESTADUAL (como no Maranhão), essa ampliação tem limites constitucionais essenciais: (a) a Justiça Militar estadual NÃO julga civis (art. 125, §4º, CF/88 — apenas a Justiça Militar da União julga civis!); (b) crimes dolosos contra a vida praticados por policial militar contra CIVIL são julgados pelo Tribunal do Júri (art. 125, §4º, CF/88 — regra geral nos estados!).',
-        pontosChave: [
-          'Justiça Militar ESTADUAL (MA): só julga militares estaduais — NUNCA julga civis (Súmula 53 STJ).',
-          'Crime doloso contra a vida de civil por PM: Tribunal do Júri (não JM estadual!).',
-          'A Súmula 172 do STJ mandava à Justiça comum o abuso de autoridade praticado por militar em serviço. Ela perdeu a base com a Lei nº 13.491/2017: hoje o fato pode ser crime militar (art. 9º, II, do CPM).',
-        ],
-      },
       {
         titulo: '5. Crime Propriamente Militar vs. Impropriamente Militar (Critério Clássico)',
         conteudo:
@@ -846,16 +556,6 @@ export const TEORIA_MESTRE_CARREIRAS: Record<string, ComplementoMestreTopico> = 
   'cpm-crimes-especie': {
     secoesExtras: [
       {
-        titulo: '4. Crimes Contra a Autoridade ou Disciplina Militar (Arts. 149–182 CPM)',
-        conteudo:
-          'Quatro crimes para separar: (i) Motim (art. 149): reunião de militares recusando obediência, agindo contra ordem ou ocupando quartel. Se estiverem ARMADOS, denomina-se REVOLTA (art. 149, parágrafo único — qualificadora!). (ii) Conspiração (art. 152): concertarem-se militares para a prática do crime do art. 149 (pune-se o ajuste prévio como crime autônomo — exceção à impunibilidade da preparação!). (iii) Desrespeito a superior (art. 160): só existe se o fato ocorre diante de outro militar. (iv) Recusa de obediência (art. 163): recusar obedecer ordem de superior sobre assunto ou matéria de serviço.',
-        pontosChave: [
-          'Motim (desarmados) → com armas = REVOLTA (pena mais grave).',
-          'Conspiração (art. 152): exceção legal — pune a simples concertação (ato preparatório) para motim/revolta.',
-          'Desacato a superior (art. 298) x Desrespeito a superior (art. 160 — exige presença de outro militar!).',
-        ],
-      },
-      {
         titulo: '5. Crimes Contra o Serviço Militar e Dever Militar + Peculato Militar',
         conteudo:
           'Diferencie três crimes muito próximos: (a) Abandono de posto (art. 195): abandonar sem ordem o posto/serviço que lhe cumpria — crime de perigo abstrato (basta sair do posto!); (b) Descumprimento de missão (art. 196): deixar de desempenhar a missão confiada (admite forma culposa!); (c) Dormir em serviço (art. 203): quando em serviço de sentinela, vigia, plantão, ronda, etc. (só na forma DOLOSA — não pune dormir por mal súbito!). No patrimônio/administração militar, memorize o Peculato-furto (art. 303, §2º) e o Peculato mediante erro de outrem (art. 304). Já na lesão corporal, a forma levíssima no CPM (art. 209, §6º) pode ser considerada infração disciplinar pelo juiz.',
@@ -881,16 +581,6 @@ export const TEORIA_MESTRE_CARREIRAS: Record<string, ComplementoMestreTopico> = 
   'cppm-ipm-prisao-militar': {
     secoesExtras: [
       {
-        titulo: '4. Inquérito Policial Militar (IPM — Arts. 9º–28 CPPM): Prazos e Autoridades',
-        conteudo:
-          'O Inquérito Policial Militar é a apuração sumária de fato que, nos termos legais, configure crime militar e de sua autoria. Atenção aos prazos (MUITO diferentes do CPP comum!): indiciado PRESO → 20 DIAS (improrrogáveis — art. 20 CPPM!); indiciado SOLTO → 40 DIAS (prorrogáveis por mais 20 dias pela autoridade militar superior, se houver exame ou perícia não concluídos ou diligência indispensável — art. 20, § 1º). Note o contraste mortal com o CPP comum (10 dias preso / 30 dias solto!). O IPM também é sigiloso (mas o advogado tem acesso às peças já documentadas — SV 14 STF), inquisitivo e dispensável se já houver justa causa. O encarregado do IPM deve ter posto superior ao do indiciado. Se não for possível, serve oficial do mesmo posto, desde que mais antigo (art. 7º, §§ 2º e 3º).',
-        pontosChave: [
-          'Prazos do IPM (art. 20 CPPM): 20 dias PRESO | 40 + 20 dias SOLTO (não confundir com CPP comum!).',
-          'Encarregado do IPM: oficial de posto superior (ou mais antigo, se mesmo posto) ao do investigado.',
-          'Arquivamento do IPM: exclusivo da autoridade JUDICIÁRIA (vedado ao comandante arquivar — art. 24 CPPM).',
-        ],
-      },
-      {
         titulo: '5. Prisão em Flagrante, Menagem e Audiência de Custódia Militar',
         conteudo:
           'A prisão em flagrante militar segue as hipóteses do art. 244 do CPPM (próprio, impróprio e presumido), mas o auto (APFD) deve ser encaminhado à autoridade judiciária militar em regra imediata, garantindo audiência de custódia em até 24 horas (STF/CNJ). A menagem (art. 263–269 CPPM) é instituto típico da Justiça Militar: trata-se de medida cautelar restritiva alternativa ao cárcere comum, cumprida em lugar não sujeito a clausura (residência, cidade ou recinto militar/quartel, conforme o crime e a condição do réu), aplicável aos crimes cuja pena máxima privativa de liberdade não exceda 4 ANOS. Durante a menagem em residência/cidade, não se computa o tempo na detração penal (art. 268 — texto da lei: "a menagem concedida em residência ou cidade não será levada em conta no cumprimento da pena"!).',
@@ -915,26 +605,6 @@ export const TEORIA_MESTRE_CARREIRAS: Record<string, ComplementoMestreTopico> = 
 
   'mil-crimes-autoridade-disciplina-servico': {
     secoesExtras: [
-      {
-        titulo: '4. Crimes de Violência Contra Superior (Art. 157) e Contra Inferior (Art. 175)',
-        conteudo:
-          'No CPM, a proteção da hierarquia é bilateral, mas com pesos distintos: praticar violência contra superior (art. 157) sujeita o militar a detenção de 3 meses a 2 anos — se o superior for o Comandante da unidade a que pertence o agente ou oficial general, a pena agrava-se (reclusão de 3 a 9 anos!). Se resulta lesão corporal, soma-se a pena do crime contra a pessoa. Se resulta morte, a pena é de reclusão de 12 a 30 anos (§ 4º). Por outro lado, praticar violência contra inferior (art. 175) também é crime militar (detenção de 3 meses a 2 anos, desde a Lei nº 14.688/2023), protegendo a dignidade do subordinado contra abuso físico. A provocação direta de superior ou a ofensa diante de tropa também se qualificam pelo risco à disciplina coletiva.',
-        pontosChave: [
-          'Violência contra superior Comandante/Oficial-General: reclusão de 3 a 9 anos (qualificadora severa!).',
-          'Violência contra inferior (art. 175): protege subordinado (diferente de rigor excessivo, art. 174).',
-          'Rigor excessivo (art. 174): exceder faculdade de punir o subordinado, fazendo-o com rigor não permitido ou ofendendo-o por palavra/ato.',
-        ],
-      },
-      {
-        titulo: '5. Insubordinação, Insubmissão e Deserção Especial',
-        conteudo:
-          'NUNCA confunda em prova três termos que parecem sinônimos: (a) Insubmissão (art. 183): crime praticado por CIVIL convocado que deixa de se apresentar à incorporação no prazo legal (só existe na Justiça Militar da União — não ocorre na PM estadual!); (b) Insubordinação (art. 163–166): gênero de crimes de militar contra a autoridade (recusa de obediência, oposição à ordem de sentinela, reunião ilícita, publicação ou crítica indevida); (c) Deserção (art. 187): militar que se ausenta sem licença por mais de 8 dias. Memorize ainda que a crítica indevida (art. 166) pune o militar que publica/critica publicamente ato de superior ou assunto atinente à disciplina militar.',
-        pontosChave: [
-          'Insubmissão = falta de apresentação para a incorporação (convocado, julgado na Justiça Militar da União).',
-          'Insubordinação = gênero (recusa de obediência, oposição à sentinela, crítica indevida).',
-          'Deserção = ausência por mais de 8 dias (a contagem começa à zero hora do dia seguinte ao da falta, art. 451, § 1º, do CPPM).',
-        ],
-      },
     ],
     pegadinhasExtras: [
       {
@@ -993,16 +663,6 @@ export const TEORIA_MESTRE_CARREIRAS: Record<string, ComplementoMestreTopico> = 
           'ADI 6.595: ação procedente, lei federal inconstitucional.',
           'Direito ao contraditório e ampla defesa (art. 5º, LV): obrigatório mesmo nas sindicâncias/FATD disciplinares.',
           'NÃO impede prisão em flagrante ou preventiva por crime militar (diferença entre ilícito disciplinar e crime).',
-        ],
-      },
-      {
-        titulo: '5. Conselhos de Justificação e de Disciplina, Súmula 673 e Tema 1.200 do STF',
-        conteudo:
-          'Para a exclusão definitiva da corporação por incapacidade moral ou falta grave, diferenciam-se dois ritos específicos: Conselho de Justificação (para OFICIAIS, com julgamento pelo TJMA) e Conselho de Disciplina (para PRAÇAS com estabilidade e Aspirante-a-Oficial, com última instância no Conselho Superior de Polícia). Pela Súmula 673 do STF, a praça pode perder a graduação em procedimento administrativo, como o Conselho de Disciplina. Se a causa for condenação criminal, vale o Tema 1.200 do STF: a perda da graduação pode ser efeito secundário da sentença, por crime militar ou comum. E o Tribunal de Justiça, onde não há Tribunal Militar, decide sobre a perda do posto, da patente ou da graduação em processo autônomo, a pedido do Ministério Público.',
-        pontosChave: [
-          'Conselho de Justificação → OFICIAIS | Conselho de Disciplina → PRAÇAS estáveis.',
-          'Súmula 673 STF: perda de graduação por falta exclusivamente ADMINISTRATIVA pode ocorrer via procedimento administrativo.',
-          'HC em punição disciplinar militar (art. 142, §2º CF/88): cabível para analisar LEGALIDADE (competência, forma, contraditório), vedada revisão do mérito discricionário.',
         ],
       },
     ],

@@ -13,12 +13,13 @@ export const TEORIA_APROFUNDAMENTO_ADM: Record<string, ConteudoAprofundadoTopico
         pontosChave: [
           'Criação por lei específica (Art. 37, XIX CF/88): Autarquia é CRIADA diretamente por lei específica; Fundação Pública, Empresa Pública e Sociedade de Economia Mista têm criação AUTORIZADA por lei específica (dependendo do registro dos atos constitutivos).',
           'Autarquias têm personalidade jurídica de Direito Público, bens públicos impenhoráveis, imunidade tributária recíproca (Art. 150 § 2º CF) e regime de precatórios.',
+          'O controle da entidade pelo ente que a criou é de finalidade (supervisão), dentro do que a lei prevê. Não há recurso hierárquico comum contra ato de autarquia: o recurso ao ministério só cabe se a lei o previr (recurso hierárquico impróprio).',
         ],
       },
       {
         titulo: '2. Empresas Estatais (EP vs SEM) e Consórcios Públicos (Lei 11.107/05)',
         conteudo:
-          'Empresa Pública (ex: Caixa, Correios) e Sociedade de Economia Mista (ex: Banco do Brasil, Petrobras) possuem personalidade jurídica de DIREITO PRIVADO e regime celetista (empregados públicos concursados). Diferenças vitais cobradas em prova: (a) Forma societária: EP aceita qualquer forma admitida em direito (inclusive unipessoal); SEM é obrigatoriamente S.A. (Sociedade Anônima); (b) Capital: EP tem capital 100% público; SEM tem capital misto com maioria das ações com direito a voto pertencente ao Poder Público; (c) Foro na União: EP federal vai à Justiça Federal (Art. 109, I CF); SEM federal vai à Justiça ESTADUAL (Súmula 42 STJ / Súmula 556 STF), salvo interesse direto da União.',
+          'Empresa Pública (ex: Caixa, Correios) e Sociedade de Economia Mista (ex: Banco do Brasil, Petrobras) possuem personalidade jurídica de DIREITO PRIVADO e regime celetista (empregados públicos concursados). Diferenças: (a) Forma societária: EP aceita qualquer forma admitida em direito (inclusive unipessoal); SEM é obrigatoriamente S.A. (Sociedade Anônima); (b) Capital: EP tem capital 100% público; SEM tem capital misto com maioria das ações com direito a voto pertencente ao Poder Público; (c) Foro na União: EP federal vai à Justiça Federal (Art. 109, I CF); SEM federal vai à Justiça ESTADUAL (Súmula 42 STJ / Súmula 556 STF), salvo interesse direto da União.',
         pontosChave: [
           'Agências Reguladoras (Lei 13.848/19): são autarquias em regime especial, com dirigentes em mandato fixo, estabilidade reforçada e autonomia técnica/decisória.',
           'Terceiro Setor (Paraestatais — OS, OSCIP, Sistema S): NÃO integram a Administração Pública Direta nem Indireta; atuam em colaboração via contrato de gestão (OS) ou termo de parceria (OSCIP).',
@@ -104,6 +105,8 @@ export const TEORIA_APROFUNDAMENTO_ADM: Record<string, ConteudoAprofundadoTopico
           'Excludentes do nexo causal (afastam a responsabilidade estatal): Caso fortuito ou força maior, culpa EXCLUSIVA da vítima e fato exclusivo de terceiro.',
           'Culpa CONCORRENTE da vítima: NÃO exclui a responsabilidade do Estado; apenas atenua (reduz proporcionalmente) o valor da indenização.',
           'Prescrição contra a Fazenda Pública: 5 anos (Decreto 20.910/32 e Tema 553 STJ). Ação de regresso do Estado em improbidade/civil: prescritível, salvo ressarcimento decorrente de improbidade dolosa (Tema 897 STF).',
+          'Risco integral, sem excludentes: dano nuclear, dano ambiental (STJ) e atentado ou ato de guerra contra aeronave brasileira.',
+          'Morte de preso (RE 841.526, Tema 592 do STF): responsabilidade objetiva, salvo se o Estado provar que não podia evitar.',
         ],
       },
     ],
@@ -254,6 +257,7 @@ export const TEORIA_APROFUNDAMENTO_ADM: Record<string, ConteudoAprofundadoTopico
         pontosChave: [
           'Quanto à posição estatal: Independentes (Presidência, STF, Congresso), Autônomos (Ministérios, Secretarias Estaduais), Superiores (Delegacias-Gerais, Coordenadorias) e Subalternos (Seções, Almoxarifados).',
           'Súmula 525 STJ: A Câmara de Vereadores não possui personalidade jurídica, apenas personalidade judiciária, somente podendo demandar em juízo para defender os seus direitos institucionais.',
+          'Órgãos superiores têm poder de direção e decisão, mas não têm autonomia financeira.',
         ],
       },
       {
@@ -341,6 +345,8 @@ export const TEORIA_APROFUNDAMENTO_ADM: Record<string, ConteudoAprofundadoTopico
           'Súmula 635 STJ: Os prazos prescricionais do art. 142 da Lei 8.112/90 iniciam-se na data em que a autoridade competente para a abertura do processo administrativo tomar conhecimento do fato.',
           'Quando a infração disciplinar também constituir crime, aplicam-se os prazos de prescrição previstos na lei penal (Art. 142, § 2º), mesmo que não haja processo criminal em curso (STJ).',
           'Abertura de sindicância contraditória ou instauração de PAD INTERROMPE a prescrição até a decisão final por autoridade competente (por no máximo 140 dias de prazo legal do PAD, retomando o curso inteiro depois — Súmula 635/STJ).',
+          'O PAD (60 + 60 dias) é obrigatório para suspensão acima de 30 dias, demissão, cassação e destituição.',
+          'Afastamento preventivo: até 60 dias, prorrogáveis por igual prazo, sem prejuízo da remuneração.',
         ],
       },
     ],
@@ -413,6 +419,7 @@ export const TEORIA_APROFUNDAMENTO_ADM: Record<string, ConteudoAprofundadoTopico
         pontosChave: [
           'Atributos dos bens públicos: Inalienabilidade condicionada (uso comum e especial são inalienáveis enquanto afetados; dominicais podem ser alienados cumprindo lei + avaliação + licitação), Impenhorabilidade (execução via precatórios), Imprescritibilidade (Súmula 340 STF: não sofrem usucapião!) e Não Onerabilidade (não admitem penhor/hipoteca).',
           'Afetação e Desafetação: afetação pode ser expressa ou tácita (pelo simples uso público); desafetação de bens de uso comum/especial para dominicais exige lei ou ato administrativo conforme previsto em lei.',
+          'A venda de imóvel da Administração direta depende também de autorização legislativa.',
         ],
       },
       {
@@ -502,6 +509,7 @@ export const TEORIA_APROFUNDAMENTO_ADM: Record<string, ConteudoAprofundadoTopico
         pontosChave: [
           'Lei de Improbidade (14.230/21): Dolo específico obrigatório em TODOS os tipos; fim da improbidade culposa; prescrição geral de 8 ANOS da ocorrência do fato; legitimidade ativa compartilhada (STF ADI 7042 devolveu legitimidade à Fazenda Pública além do MP!).',
           'Sanções de Improbidade pós-2021: Art. 9º (Enriquecimento ilícito) = suspensão direitos políticos até 14 anos; Art. 10 (Lesão ao erário) = até 12 anos; Art. 11 (Princípios — rol taxativo) = SEM suspensão de direitos políticos (apenas multa civil até 24x remuneração e proibição de contratar até 4 anos!).',
+          'Os Tribunais de Contas auxiliam o Poder Legislativo no controle externo e não fazem parte do Judiciário. Sobre as contas do chefe do Executivo, emitem parecer prévio; as dos demais administradores, eles julgam.',
         ],
       },
     ],

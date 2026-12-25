@@ -14,6 +14,8 @@ export const TEORIA_APROFUNDAMENTO_TI_PF: Record<string, ConteudoAprofundadoTopi
           'Slicing `lista[inicio:fim:passo]`: O índice `fim` é EXCLUSIVO (aberto)! Índice negativo conta do final (`-1` é o último elemento); `[::-1]` inverte a lista/string!',
           'Cuidado com cópia rasa vs referência: `b = a` NÃO copia a lista — ambas apontam para o mesmo objeto na memória (alterar `b.append(9)` altera `a`!). Para copiar use `a.copy()` ou `a[:]` (e `copy.deepcopy()` para listas aninhadas)!',
           'List Comprehension: `[x**2 for x in range(5) if x % 2 == 0]` gera `[0, 4, 16]` de forma concisa (`range(5)` vai de 0 até 4!).',
+          'Mutáveis: list, dict e set. Imutáveis: int, float, str, tuple e frozenset.',
+          'Exemplo: se s = "POLICIA", então s[0:3] é "POL" e s[::-1] é "AICILOP".',
         ],
       },
       {
@@ -23,6 +25,7 @@ export const TEORIA_APROFUNDAMENTO_TI_PF: Record<string, ConteudoAprofundadoTopi
         pontosChave: [
           'Em R: indexação começa em `1` (1-based!), atribuição idiomática usa `<-`, e `c(1, 2, 3)` cria vetores atômicos homogêneos (coerção automática se misturar string com número!).',
           'NumPy `ndarray`: arrays homogêneos vetorizados em C — `arr * 2` aplica operação elemento a elemento (broadcasting), diferente de lista Python onde `[1, 2] * 2` duplica para `[1, 2, 1, 2]`!',
+          'concat() empilha linhas ou colunas; merge() junta tabelas por uma chave.',
         ],
       },
     ],
@@ -81,10 +84,12 @@ export const TEORIA_APROFUNDAMENTO_TI_PF: Record<string, ConteudoAprofundadoTopi
       {
         titulo: '1. Criptografia Simétrica (AES), Assimétrica (RSA/ECC), Hash (SHA-256) e Cadeia ICP-Brasil',
         conteudo:
-          'Arquitetura criptográfica cobrada na PF: (1) SIMÉTRICA (Chave Única/Secreta — AES-128/256, ChaCha20, DES/3DES legado): altíssimo desempenho para grandes volumes de dados (ex: cifrar disco BitLocker ou fluxo TLS), MAS possui o problema da distribuição segura da chave; (2) ASSIMÉTRICA (Par de Chaves Pública + Privada — RSA, ECC/ECDSA, Diffie-Hellman): resolve a troca de chaves e permite Assinatura Digital, porém é computacionalmente muito mais lenta — por isso, na prática (TLS/HTTPS, PGP), usa-se CRIPTOGRAFIA HÍBRIDA (troca-se a chave de sessão simétrica usando assimétrica, e o tráfego pesado segue em simétrica!); (3) FUNÇÕES HASH CRIPTOGRÁFICAS (MD5/SHA-1 quebrados para colisão → use SHA-256 / SHA-3!): função UNIDIRECIONAL (mão única, NÃO permite reverter para o texto original!), saída de tamanho FIXO (256 bits no SHA-256), determinística e resistente a colisões ("efeito avalanche": mudar 1 bit na entrada muda radicalmente ~50% dos bits do hash — base da preservação de evidências digitais forenses!).',
+          'Arquitetura criptográfica: (1) SIMÉTRICA (Chave Única/Secreta — AES-128/256, ChaCha20, DES/3DES legado): altíssimo desempenho para grandes volumes de dados (ex: cifrar disco BitLocker ou fluxo TLS), MAS possui o problema da distribuição segura da chave; (2) ASSIMÉTRICA (Par de Chaves Pública + Privada — RSA, ECC/ECDSA, Diffie-Hellman): resolve a troca de chaves e permite Assinatura Digital, porém é computacionalmente muito mais lenta — por isso, na prática (TLS/HTTPS, PGP), usa-se CRIPTOGRAFIA HÍBRIDA (troca-se a chave de sessão simétrica usando assimétrica, e o tráfego pesado segue em simétrica!); (3) FUNÇÕES HASH CRIPTOGRÁFICAS (MD5/SHA-1 quebrados para colisão → use SHA-256 / SHA-3!): função UNIDIRECIONAL (mão única, NÃO permite reverter para o texto original!), saída de tamanho FIXO (256 bits no SHA-256), determinística e resistente a colisões ("efeito avalanche": mudar 1 bit na entrada muda radicalmente ~50% dos bits do hash — base da preservação de evidências digitais forenses!).',
         pontosChave: [
           'ICP-Brasil (MP 2.200-2/2001): Estrutura hierárquica em árvore — AC Raiz (ITI) → Autoridades Certificadoras (ACs credenciadas) → Autoridades de Registro (ARs, validam presencial/videoconferência a identidade do titular!). Certificados A1 (arquivo/software, validade 1 ano) vs A3 (mídia física token/smartcard/nuvem HSM, validade até 5 anos!).',
           'PKI / Certificado Digital X.509: Vincula uma Chave PÚBLICA à identidade do titular, assinado digitalmente pela AC emissora! Lembre-se: o Certificado Digital NÃO contém a chave privada do usuário — contém sua Chave PÚBLICA e é assinado com a chave PRIVADA da AC!',
+          'Revogação de certificado: consulta-se a lista de certificados revogados (LCR) ou o protocolo OCSP.',
+          'ECC usa chaves bem menores que o RSA para segurança equivalente. Hash não tem chave: não se "descriptografa".',
         ],
       },
       {
@@ -166,15 +171,18 @@ export const TEORIA_APROFUNDAMENTO_TI_PF: Record<string, ConteudoAprofundadoTopi
         pontosChave: [
           'Transformação MER → Lógico Relacional: Relacionamento N:N (Muitos para Muitos) SEMPRE gera uma NOVA TABELA associativa (cuja chave primária composta é formada pelas chaves estrangeiras das duas entidades!); Relacionamento 1:N leva a FK para o lado "N" (muitos!); Atributo MULTIVALORADO também gera uma NOVA TABELA!',
           'Generalização / Especialização (Herança): Total vs Parcial (toda superclasse deve pertencer a pelo menos uma subclasse?) e Disjunta/Exclusiva ("d") vs Sobreposta ("o" / Overlapping).',
+          'A chave da entidade fraca junta a chave da entidade forte com o discriminador. Nenhuma parte da chave primária pode ser NULL.',
         ],
       },
       {
         titulo: '2. Normalização Relacional (1FN, 2FN, 3FN e BCNF)',
         conteudo:
-          'Objetivo da Normalização: eliminar redundâncias e anomalias de inserção, atualização e exclusão! (1) 1ª FORMA NORMAL (1FN): TODOS os atributos devem ser ATÔMICOS (indivisíveis — SEM atributos multivalorados, repetitivos ou compostos aninhados na mesma célula!); (2) 2ª FORMA NORMAL (2FN): estar na 1FN + eliminar DEPENDÊNCIA PARCIAL — TODO atributo não-chave deve depender da chave primária INTEIRA, e não de apenas parte de uma chave composta! (Dica de ouro: se a tabela tem chave primária SIMPLES de 1 única coluna e está na 1FN, ela JÁ ESTÁ AUTOMATICAMENTE na 2FN!); (3) 3ª FORMA NORMAL (3FN): estar na 2FN + eliminar DEPENDÊNCIA TRANSITIVA — nenhum atributo não-chave pode depender funcionalmente de OUTRO atributo não-chave (ex: tabela tem `id_aluno → cep → cidade/estado` = viola a 3FN porque `cidade` depende de `cep`, não diretamente da PK!); (4) BCNF (Boyce-Codd): todo determinante deve ser uma superchave (candidata).',
+          'Objetivo da Normalização: eliminar redundâncias e anomalias de inserção, atualização e exclusão! (1) 1ª FORMA NORMAL (1FN): TODOS os atributos devem ser ATÔMICOS (indivisíveis — SEM atributos multivalorados, repetitivos ou compostos aninhados na mesma célula!); (2) 2ª FORMA NORMAL (2FN): estar na 1FN + eliminar DEPENDÊNCIA PARCIAL — TODO atributo não-chave deve depender da chave primária INTEIRA, e não de apenas parte de uma chave composta! (Atalho: se a tabela tem chave primária SIMPLES de 1 única coluna e está na 1FN, ela JÁ ESTÁ AUTOMATICAMENTE na 2FN!); (3) 3ª FORMA NORMAL (3FN): estar na 2FN + eliminar DEPENDÊNCIA TRANSITIVA — nenhum atributo não-chave pode depender funcionalmente de OUTRO atributo não-chave (ex: tabela tem `id_aluno → cep → cidade/estado` = viola a 3FN porque `cidade` depende de `cep`, não diretamente da PK!); (4) BCNF (Boyce-Codd): todo determinante deve ser uma superchave (candidata).',
         pontosChave: [
           'Resumo das Formas Normais: 1FN = Atômico (sem repetição/lista na coluna); 2FN = Sem dependência parcial (em chave composta); 3FN = Sem dependência transitiva (não-chave → não-chave)!',
           'Desnormalização controlada em Data Warehouse / BI (Modelo Dimensional Estrela/Star Schema): tabelas Dimensão costumam ser intencionalmente DESNORMALIZADAS (ficam na 2FN, violando propositalmente a 3FN) para acelerar consultas analíticas com menos JOINs!',
+          'Regra de Kent: o atributo depende da chave (1FN), da chave inteira (2FN) e só da chave (3FN).',
+          'A chave estrangeira garante a integridade referencial. Ela pode ser nula, salvo se a coluna for NOT NULL.',
         ],
       },
     ],
@@ -251,6 +259,7 @@ export const TEORIA_APROFUNDAMENTO_TI_PF: Record<string, ConteudoAprofundadoTopi
         pontosChave: [
           'Teorema CAP (Brewer) para sistemas distribuídos / NoSQL: Em presença de Particionamento de rede (P), um sistema distribuído escolhe priorizar Consistência forte (CP — ex: MongoDB em configuração estrita, HBase) ou Disponibilidade/Availability (AP — ex: Cassandra, DynamoDB com consistência eventual BASE)!',
           'Famílias NoSQL: Chave-Valor (Redis), Documentos (MongoDB JSON/BSON), Colunar Amplo (Cassandra/HBase) e Grafos (Neo4j — ótimo para investigação policial de redes criminosas e vínculos entre CPFs!).',
+          'UNION elimina linhas repetidas; UNION ALL mantém todas e é mais rápido.',
         ],
       },
     ],
@@ -328,6 +337,8 @@ export const TEORIA_APROFUNDAMENTO_TI_PF: Record<string, ConteudoAprofundadoTopi
         pontosChave: [
           'Defesa contra SQL Injection: USO OBRIGATÓRIO DE CONSULTAS PARAMETRIZADAS (Prepared Statements / Bind Variables) + princípio do menor privilégio no usuário do banco (validação apenas no front-end JS NÃO protege contra SQLi!).',
           'IDS (Intrusion Detection System — apenas monitora e alerta passivamente, fora do caminho ou em espelho) vs IPS (Intrusion Prevention System — opera INLINE/em série na rede e BLOQUEIA ativamente o tráfego malicioso em tempo real!) vs SIEM (correlaciona logs de múltiplos dispositivos para análise forense/SOC!).',
+          'Defesa contra XSS: tratar a saída (escaping), usar CSP e marcar o cookie de sessão como HttpOnly.',
+          'SSRF: o atacante faz o próprio servidor enviar requisições para a rede interna ou para os metadados da nuvem.',
         ],
       },
     ],
@@ -400,6 +411,7 @@ export const TEORIA_APROFUNDAMENTO_TI_PF: Record<string, ConteudoAprofundadoTopi
         pontosChave: [
           'Características do Data Warehouse (Inmon): Orientado a Assunto (Subject-Oriented), Integrado, Não Volátil (somente carga e consulta, não sofre updates transacionais!) e Variável no Tempo (histórico)!',
           'OLTP (Sistemas Transacionais do dia a dia: normalizados 3FN, muitas escritas rápidas) vs OLAP (Sistemas Analíticos / DW: desnormalizados Estrela, leituras pesadas com agregações históricas — operações Drill-Down, Roll-Up, Slice, Dice e Pivot!).',
+          'Scrum: o Product Owner cuida do backlog, e não o Scrum Master. A Daily dura no máximo 15 minutos, e a Sprint, até um mês.',
         ],
       },
       {
@@ -409,6 +421,8 @@ export const TEORIA_APROFUNDAMENTO_TI_PF: Record<string, ConteudoAprofundadoTopi
         pontosChave: [
           'Métricas de Classificação desbalanceada (ex: fraude bancária = 1% dos casos — NUNCA confie só na Acurácia!): Precisão = VP / (VP + FP) ("dos que previ como fraude, quantos eram mesmo?"); Recall / Revocação = VP / (VP + FN) ("de todas as fraudes reais, quantas consegui capturar?"); F1-Score = média harmônica entre Precisão e Recall!',
           'Engenharia de Software (Scrum & Ágil): Product Owner (prioriza Product Backlog e maximiza valor); Scrum Master (remove impedimentos e garante o processo Scrum); Developers (auto-organizáveis). Artefatos: Product Backlog, Sprint Backlog e Incremento. DevOps/CI-CD: Integração Contínua + Entrega/Implantação Contínua com testes automatizados!',
+          'Por reforço: um agente aprende com recompensas do ambiente. É o terceiro tipo, ao lado do supervisionado e do não supervisionado.',
+          'K-Means é não supervisionado. KNN, SVM, Random Forest e árvore de decisão são supervisionados.',
         ],
       },
     ],

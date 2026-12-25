@@ -170,6 +170,8 @@ export const TEORIA_MILITARES_CIENCIAS: ModuloDisciplinaTeoria[] = [
             pontosChave: [
               'Ácido + Base → Sal + Água (reação de neutralização, altamente exotérmica!).',
               'ATENÇÃO DE SEGURANÇA: nunca adicione água em ácido concentrado (sempre o ácido devagar na água, para evitar projeção fervente!).',
+              'Neutralização total: o número de mols de H⁺ é igual ao de OH⁻.',
+              'Vazamento: não jogue base forte concentrada sobre ácido forte concentrado, porque a reação libera muito calor e projeta o produto. O certo é conter, diluir quando indicado e seguir a ficha de emergência.',
             ],
           },
           {
@@ -182,12 +184,13 @@ export const TEORIA_MILITARES_CIENCIAS: ModuloDisciplinaTeoria[] = [
             ],
           },
           {
-            titulo: '4. As 9 Classes de Produtos Perigosos da ONU',
-            conteudo:
-              'No transporte rodoviário/ferroviário, a ONU classifica os produtos perigosos em 9 classes oficiais: 1 (Explosivos), 2 (Gases), 3 (Líquidos inflamáveis — ex.: gasolina/etanol), 4 (Sólidos inflamáveis), 5 (Oxidantes e peróxidos orgânicos), 6 (Tóxicos e infectantes), 7 (Radioativos), 8 (Corrosivos — ex.: H₂SO₄ e NaOH) e 9 (Substâncias perigosas diversas).',
+            titulo: 'Produtos Perigosos: Classes da ONU e NFPA 704',
+            conteudo: 'No transporte, os produtos perigosos seguem as nove classes da ONU, indicadas no rótulo de risco e no painel de segurança laranja: em cima fica o número de risco e embaixo o número ONU do produto. As classes são: 1 explosivos, 2 gases, 3 líquidos inflamáveis, 4 sólidos inflamáveis, 5 oxidantes e peróxidos orgânicos, 6 tóxicos e infectantes, 7 radioativos, 8 corrosivos e 9 substâncias perigosas diversas. Em instalações fixas, usa-se o diamante de Hommel (NFPA 704): azul para saúde, vermelho para inflamabilidade, amarelo para reatividade e branco para riscos específicos.',
             pontosChave: [
-              'Classe 3 = Líquido inflamável · Classe 8 = Corrosivo · Classe 2 = Gás (GLP, cloro, amônia).',
-              'Painel laranja de segurança traz em cima o número de risco e embaixo o número ONU (4 dígitos).',
+              'Painel laranja: número de risco em cima, número ONU embaixo.',
+              'Classe 3 = líquidos inflamáveis · Classe 8 = corrosivos.',
+              'Hommel: azul saúde, vermelho inflamabilidade, amarelo reatividade, branco risco específico.',
+              'Exemplos: gasolina e etanol na classe 3; GLP, cloro e amônia na classe 2; ácido sulfúrico e soda cáustica na classe 8. O número ONU tem 4 dígitos.',
             ],
           },
         ],
@@ -417,6 +420,8 @@ export const TEORIA_MILITARES_CIENCIAS: ModuloDisciplinaTeoria[] = [
             pontosChave: [
               'Nos patamares horizontais da curva de aquecimento, a temperatura NÃO sobe porque a energia quebra ligações intermoleculares.',
               'Trocas de calor em sistema isolado: Q_cedido + Q_recebido = 0.',
+              'Água sob pressão normal: fusão a 0 °C, com cerca de 80 cal/g; vaporização a 100 °C, com cerca de 540 cal/g.',
+              'O vapor a 100 °C queima mais que a água a 100 °C: ao condensar na pele, ele ainda libera o calor latente.',
             ],
           },
           {
@@ -631,12 +636,14 @@ export const TEORIA_MILITARES_CIENCIAS: ModuloDisciplinaTeoria[] = [
             ],
           },
           {
-            titulo: '2. Leis de Newton e Força de Atrito',
-            conteudo:
-              '1ª Lei (inércia): em repouso ou MRU, F_res = 0. 2ª Lei: F_res = m·a. 3ª Lei (ação e reação): forças de mesmo módulo e direção, sentidos opostos, atuando em CORPOS DIFERENTES (por isso nunca se anulam!). Na superfície horizontal sem força vertical extra, N = P = m·g e f_at = μ·N.',
+            titulo: 'Leis de Newton e Atrito',
+            conteudo: 'A 1ª Lei (inércia) afirma que um corpo mantém o repouso ou o movimento retilíneo uniforme quando a resultante das forças é nula — por isso o cinto de segurança é indispensável numa frenagem brusca. A 2ª Lei relaciona força resultante, massa e aceleração (F = m·a). A 3ª Lei (ação e reação) diz que as forças de interação têm mesma intensidade e direção e sentidos opostos, mas atuam em corpos diferentes, por isso nunca se anulam entre si. O atrito estático impede o deslizamento até um valor máximo (μe·N); em movimento atua o atrito cinético (μc·N), em geral menor.',
             pontosChave: [
-              'Ação e reação atuam sempre em corpos distintos — Peso e Normal no mesmo corpo NÃO são par ação-reação!',
-              'Atrito estático máximo costuma ser maior que o atrito cinético (por isso pneu travado derrapa mais!).',
+              'Inércia explica o uso do cinto de segurança.',
+              'F = m·a.',
+              'Ação e reação atuam em corpos diferentes.',
+              'Superfície horizontal sem força vertical extra: N = P = m·g.',
+              'Peso e normal que atuam no mesmo corpo não formam par de ação e reação.',
             ],
           },
           {
@@ -646,6 +653,8 @@ export const TEORIA_MILITARES_CIENCIAS: ModuloDisciplinaTeoria[] = [
             pontosChave: [
               'Potência média: P = W/Δt = F·v.',
               'Queda livre de 20 m (g = 10): v = √(2×10×20) = √400 = 20 m/s (72 km/h) — independente do peso do corpo.',
+              'Dobrar a velocidade quadruplica a energia cinética e a distância de frenagem.',
+              'Energia potencial elástica da mola: k·x²/2.',
             ],
           },
           {
@@ -752,6 +761,7 @@ export const TEORIA_MILITARES_CIENCIAS: ModuloDisciplinaTeoria[] = [
             pontosChave: [
               'Soma das raízes: x₁ + x₂ = −b/a · Produto das raízes: x₁·x₂ = c/a (Girard).',
               'Δ > 0 (2 raízes reais distintas), Δ = 0 (raiz dupla), Δ < 0 (sem raízes reais).',
+              'Função afim: crescente se a > 0 e decrescente se a < 0. A reta corta o eixo y em b.',
             ],
           },
           {
@@ -868,6 +878,7 @@ export const TEORIA_MILITARES_CIENCIAS: ModuloDisciplinaTeoria[] = [
               'Sólidos com bases paralelas iguais (prismas, paralelepípedos e cilindros): V = A_base × h. Sólidos com vértice/ponta (pirâmides e cones): V = (A_base × h) ÷ 3. Esfera: V = (4/3)·π·r³ e área superficial A = 4·π·r².',
             pontosChave: [
               'Cilindro + cone de mesma base e mesma altura: o cone tem exatamente 1/3 do volume do cilindro.',
+              '1 m³ equivale a 1.000 litros.',
             ],
           },
           {
@@ -884,6 +895,8 @@ export const TEORIA_MILITARES_CIENCIAS: ModuloDisciplinaTeoria[] = [
               'Em questões de bombeiros e oficiais, a trigonometria calcula o comprimento ideal da escada Magirus (hipotenusa!) e a altura atingida em fachadas. Sempre desenhe o triângulo retângulo antes de escolher seno, cosseno ou tangente.',
             pontosChave: [
               'Com cateto oposto e adjacente (sem hipotenusa), use tangente!',
+              'Exemplo: uma escada de 10 m apoiada a 60° do chão alcança 10 · sen 60° ≈ 8,66 m de altura, com o pé a 10 · cos 60° = 5 m da parede.',
+              'Exemplo: um reservatório cilíndrico com 2 m de raio e 3 m de altura tem V = π · 2² · 3 ≈ 37,7 m³, ou cerca de 37.700 litros.',
             ],
           },
         ],
@@ -974,6 +987,7 @@ export const TEORIA_MILITARES_CIENCIAS: ModuloDisciplinaTeoria[] = [
               'Sempre que ler "pelo menos um", calcule 100% menos a chance de NENHUM ocorrer! Exemplo: ao lançar uma moeda 3 vezes, P(pelo menos 1 cara) = 1 − P(3 coroas) = 1 − (1/2)³ = 1 − 1/8 = 7/8 = 87,5%.',
             pontosChave: [
               'Na probabilidade condicional P(A|B), o espaço amostral é reduzido para B!',
+              'Eventos independentes: multiplicam-se as probabilidades. Mutuamente exclusivos: somam-se.',
             ],
           },
           {
@@ -982,6 +996,7 @@ export const TEORIA_MILITARES_CIENCIAS: ModuloDisciplinaTeoria[] = [
               'Multiplicação de matrizes A_(m×n) · B_(n×p) só existe quando o nº de colunas de A iguala o nº de linhas de B (resultando em m×p), e em geral A·B ≠ B·A (não comutativa!). Um sistema linear quadrado é possível e determinado (SPD — solução única) quando det(A) ≠ 0.',
             pontosChave: [
               'Se uma linha ou coluna é nula ou proporcional a outra, o determinante é ZERO.',
+              'Determinante 2×2: ad − bc. Se for zero, a matriz não tem inversa.',
             ],
           },
           {

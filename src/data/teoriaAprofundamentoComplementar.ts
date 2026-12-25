@@ -22,6 +22,8 @@ export const TEORIA_APROFUNDAMENTO_COMPLEMENTAR: Record<string, ConteudoAprofund
           'Periculosidade (art. 312, § 3º): modo de execução, participação em organização criminosa, natureza e quantidade de drogas ou armas e receio de reiteração. Gravidade ABSTRATA do crime não sustenta a preventiva (§ 4º).',
           'Revisão obrigatória da preventiva (Art. 316, parágrafo único CPP): o órgão emissor deve revisar a necessidade da manutenção a cada 90 dias (o STF decidiu que o excesso do prazo de 90 dias não gera soltura automática, exigindo reavaliação imediata).',
           'Prisão Temporária (Lei 7.960/89): cabível APENAS durante o inquérito policial e para crimes do rol taxativo! Prazo: 5 dias + 5 dias (regra) ou 30 dias + 30 dias (crimes hediondos e equiparados). Jamais pode ser decretada de ofício pelo juiz.',
+          'A audiência de custódia ocorre em até 24 horas e serve para verificar a legalidade da prisão e a integridade física do preso.',
+          'Passar das 24 horas não gera soltura automática, segundo o STF: a prisão precisa ser reavaliada.',
         ],
       },
     ],
@@ -88,6 +90,9 @@ export const TEORIA_APROFUNDAMENTO_COMPLEMENTAR: Record<string, ConteudoAprofund
         pontosChave: [
           'Encontro fortuito de provas (Serendipidade): válido quando há conexão ou mesmo sem conexão (serendipidade de 2º grau serve como notitia criminis).',
           'Gravação ambiental feita por um dos interlocutores (sem ciência do outro): é lícita em legítima defesa ou defesa de direito próprio, salvo reserva de sigilo profissional.',
+          'Interceptação: um terceiro capta sem que nenhum interlocutor saiba, e exige ordem judicial. Escuta: um dos interlocutores sabe.',
+          'Gravação feita por um dos interlocutores é lícita (STF, RE 583.937), salvo causa legal de sigilo.',
+          'O prazo de 15 dias da interceptação pode ser renovado sucessivamente enquanto for indispensável (STF, Tema 661).',
         ],
       },
     ],
@@ -152,6 +157,7 @@ export const TEORIA_APROFUNDAMENTO_COMPLEMENTAR: Record<string, ConteudoAprofund
         pontosChave: [
           'Associação para o Tráfico (Art. 35): exige duas ou mais pessoas + vínculo estável e permanente (diferente de simples coautoria eventual) — pena de 3 a 10 anos; NÃO é crime hediondo (STJ)!',
           'Súmulas 587 e 607 do STJ: a majorante do tráfico entre Estados da Federação ou com o exterior (Art. 40, I e V) exige apenas a demonstração da finalidade/destinação, dispensando a efetiva transposição da divisa/fronteira.',
+          'O tráfico privilegiado não é hediondo (STF, HC 118.533; LEP, art. 112, § 5º).',
         ],
       },
     ],
@@ -218,6 +224,8 @@ export const TEORIA_APROFUNDAMENTO_COMPLEMENTAR: Record<string, ConteudoAprofund
         pontosChave: [
           'Art. 18: submeter o preso a interrogatório policial durante o período de repouso noturno, SALVO se capturado em flagrante delito ou se ele, devidamente assistido, consentir em prestar declarações.',
           'Art. 20: impedir, sem justa causa, a entrevista pessoal e reservada do preso com seu advogado.',
+          'Art. 15, parágrafo único: prosseguir no interrogatório de quem decidiu ficar em silêncio, ou de quem pediu advogado e ainda não tem um presente.',
+          'Art. 32: negar ao interessado ou ao advogado acesso aos autos da investigação, salvo as peças de diligências em curso ou futuras cujo sigilo seja imprescindível. Ver também a Súmula Vinculante 14.',
         ],
       },
     ],
@@ -272,6 +280,8 @@ export const TEORIA_APROFUNDAMENTO_COMPLEMENTAR: Record<string, ConteudoAprofund
         pontosChave: [
           'Art. 11 (Princípios): deixou de ser rol exemplificativo e passou a ser rol TAXATIVO!',
           'Nepotismo na Lei 14.230/21: incluído expressamente no Art. 11, XI (cônjuge, companheiro ou parente até 3º grau — salvo cargos políticos sem fraude, conforme SV 13 STF).',
+          'O acordo de não persecução cível pode ser feito antes ou durante o processo.',
+          'Erro grosseiro ou negligência, sem dolo, pode gerar outra responsabilidade, mas não improbidade.',
         ],
       },
       {
@@ -338,6 +348,7 @@ export const TEORIA_APROFUNDAMENTO_COMPLEMENTAR: Record<string, ConteudoAprofund
         pontosChave: [
           'Negação do "Todo A é B": NÃO é "Nenhum A é B"! A negação correta usa o quantificador existencial: "Algum A não é B" (ou "Pelo menos um A não é B" / "Existe A que não é B").',
           'Negação do "Algum A é B": "Nenhum A é B" (ou "Todo A não é B").',
+          'Exemplo: a negação de "O agente prendeu o suspeito e apreendeu a arma" é "O agente não prendeu o suspeito ou não apreendeu a arma".',
         ],
       },
       {
@@ -345,8 +356,10 @@ export const TEORIA_APROFUNDAMENTO_COMPLEMENTAR: Record<string, ConteudoAprofund
         conteudo:
           'A proposição condicional "Se P, então Q" possui duas equivalências clássicas: (1) Contrapositiva: ~Q → ~P ("Se não Q, então não P" — inverte as proposições e nega ambas!); (2) Regra do NEYMAR (~P ∨ Q): "NEga a primeira, troca por OU e MAntém a segunda"! Memorize também equivalências disfarçadas em português: "P somente se Q" = P → Q; "Q é condição necessária para P" = P → Q; "P é condição suficiente para Q" = P → Q.',
         pontosChave: [
-          'Cuidado letal: P → Q NÃO equivale a ~P → ~Q (inversão simples) nem a Q → P (recíproca)!',
+          'Cuidado: P → Q NÃO equivale a ~P → ~Q (inversão simples) nem a Q → P (recíproca)!',
           'Disjunção Exclusiva (P ⊻ Q = "Ou P, ou Q"): é verdadeira apenas quando os valores lógicos são DIFERENTES.',
+          'Contrapositiva: "Se chove, a pista molha" equivale a "Se a pista não molha, então não chove".',
+          'Troca por "ou": "Se chove, a pista molha" equivale a "Não chove ou a pista molha".',
         ],
       },
     ],
@@ -403,6 +416,8 @@ export const TEORIA_APROFUNDAMENTO_COMPLEMENTAR: Record<string, ConteudoAprofund
         pontosChave: [
           'Phishing: enganar o usuário via e-mail/site falso para roubar credenciais.',
           'Pharming: envenena o DNS/hosts redirecionando o usuário mesmo que digite a URL oficial correta!',
+          'Backdoor: porta escondida que o invasor deixa para voltar ao sistema.',
+          'Defesa principal contra ransomware: backup fora da rede, na regra 3-2-1. Cavalo de Troia não se replica sozinho.',
         ],
       },
       {
@@ -412,6 +427,8 @@ export const TEORIA_APROFUNDAMENTO_COMPLEMENTAR: Record<string, ConteudoAprofund
         pontosChave: [
           'Função Hash (SHA-256, MD5): via única (irreversível), tamanho fixo; garante INTEGRIDADE — não garante sigilo sozinha!',
           'Backup Diferencial x Incremental: Incremental copia apenas o alterado desde o ÚLTIMO backup de qualquer tipo (rápido para gravar, lento para restaurar); Diferencial copia tudo alterado desde o ÚLTIMO backup NORMAL/COMPLETO.',
+          'Phishing usa mensagem falsa; smishing, SMS; vishing, ligação de voz. Spear phishing mira uma pessoa escolhida, e whaling mira um alto dirigente.',
+          'Backup 3-2-1: três cópias, em duas mídias diferentes, uma delas fora do local.',
         ],
       },
     ],
@@ -467,6 +484,9 @@ export const TEORIA_APROFUNDAMENTO_COMPLEMENTAR: Record<string, ConteudoAprofund
           'Posto: grau hierárquico do Oficial, conferido por ato do Governador do Estado (patente).',
           'Graduação: grau hierárquico da Praça (Soldado, Cabo, 3º/2º/1º Sargento, Subtenente), conferido pelo Comandante-Geral.',
           'Agregado é o militar da ativa que deixa de ocupar vaga na escala do seu quadro (art. 106). Exemplos: mais de 1 ano de licença para a própria saúde, mais de 6 meses de licença por doença na família ou para interesse particular, cargo civil temporário. Excedente é situação transitória, como a de quem reverte ao quadro já completo ou é promovido por bravura sem vaga (art. 110).',
+          'Círculos: oficiais superiores (coronel, tenente-coronel e major), intermediários (capitão), subalternos (1º e 2º tenente), praças especiais (aspirante e aluno-oficial) e praças, de soldado a subtenente.',
+          'O Estatuto também se aplica ao Corpo de Bombeiros Militar (art. 167).',
+          'Militar estadual não pode fazer greve nem se sindicalizar e, na ativa, não pode se filiar a partido (CF, art. 142, § 3º, IV e V, com o art. 42, § 1º).',
         ],
       },
       {
@@ -475,6 +495,9 @@ export const TEORIA_APROFUNDAMENTO_COMPLEMENTAR: Record<string, ConteudoAprofund
           'As férias são de 30 dias consecutivos por ano, depois dos primeiros 12 meses de serviço. Só podem ser interrompidas ou adiadas em caso de guerra, estado de sítio, estado de defesa, grave perturbação da ordem e extrema necessidade do serviço (art. 80). A praça adquire estabilidade com 5 anos de efetivo exercício pelo estatuto (art. 62, III, a); a lei nacional fala em 3 anos (Lei nº 14.751/2023). Os Conselhos processantes distinguem-se pelo grau hierárquico: (a) Conselho de Justificação destina-se a julgar a incapacidade de OFICIAIS para permanecerem na ativa/reserva (julgamento final pelo Tribunal de Justiça do Estado!); (b) Conselho de Disciplina destina-se às PRAÇAS com estabilidade assegurada e ao Aspirante-a-Oficial. Quem julga em última instância é o Conselho Superior de Polícia (art. 61, § 2º), e o ato de exclusão é do Governador (art. 142).',
         pontosChave: [
           'Proibição constitucional absoluta (Art. 142, § 3º IV e V CF): ao militar da ativa são PROIBIDAS a sindicalização, a greve e, enquanto em serviço ativo, a filiação a partido político.',
+          'A prova da PMMA de 2026 cobrou os 3 anos de estabilidade citando a lei nacional. O prazo de 10 anos é de estatutos de outros Estados.',
+          'Reserva remunerada: o Governador pode convocar o militar, com aceitação voluntária e por até 6 meses (art. 122). A reforma é definitiva (art. 125), salvo para quem depois é julgado apto por junta superior (art. 131).',
+          'No Maranhão não há Tribunal de Justiça Militar: o TJMA decide sobre a perda do posto, da patente ou da graduação (CF, art. 125, § 4º).',
         ],
       },
     ],
@@ -530,6 +553,8 @@ export const TEORIA_APROFUNDAMENTO_COMPLEMENTAR: Record<string, ConteudoAprofund
         pontosChave: [
           'Justiça Militar da União (Forças Armadas): pode julgar civis em hipóteses do Art. 9º III; já o crime doloso contra a vida de civil praticado por militar das Forças Armadas em GLO/operações militares vai à Justiça Militar da União (Art. 9º § 2º CPM)!',
           'Militar de folga usando arma da corporação contra civil fora de serviço: se NÃO houver nexo funcional nem atuação em razão da função, a competência é da Justiça COMUM!',
+          'Súmula 53 do STJ: civil acusado de crime contra instituição militar estadual responde na Justiça comum.',
+          'A Súmula 172 do STJ mandava à Justiça comum o abuso de autoridade praticado por militar em serviço. Ela perdeu a base com a Lei nº 13.491/2017: hoje o fato pode ser crime militar (art. 9º, II, do CPM).',
         ],
       },
       {
@@ -594,6 +619,7 @@ export const TEORIA_APROFUNDAMENTO_COMPLEMENTAR: Record<string, ConteudoAprofund
         pontosChave: [
           'Art. 112, § 5º, da LEP: o tráfico privilegiado não é hediondo nem equiparado. O condenado progride com 1/6 da pena, ou 20% se reincidente.',
           'Súmula 534 STJ: A prática de falta grave interrompe a contagem do prazo para progressão de regime, reiniciando a contagem sobre o restante da pena (mas NÃO interrompe o prazo para livramento condicional — Súmula 441 STJ, nem para comutação/indulto — Súmula 535 STJ!).',
+          'Súmula Vinculante 56 do STF: falta de vaga não autoriza manter o preso em regime mais gravoso.',
         ],
       },
       {
@@ -603,6 +629,8 @@ export const TEORIA_APROFUNDAMENTO_COMPLEMENTAR: Record<string, ConteudoAprofund
         pontosChave: [
           'Permissão de Saída (Art. 120 — diretor do presídio, COM escolta, fechado ou semiaberto): falecimento/doença grave de cônjuge, ascendente, descendente ou irmão, e tratamento médico.',
           'Saída Temporária (Art. 122 — JUIZ da execução, SEM escolta, somente semiaberto): exige 1/6 se primário ou 1/4 se reincidente.',
+          'Trabalho e estudo podem ser somados na remição, se os horários forem compatíveis.',
+          'Jornada normal de trabalho do preso: de 6 a 8 horas por dia (art. 33). O trabalho fora do presídio também dá direito à remição (Súmula 562 do STJ).',
         ],
       },
     ],
@@ -656,10 +684,12 @@ export const TEORIA_APROFUNDAMENTO_COMPLEMENTAR: Record<string, ConteudoAprofund
       {
         titulo: '1. Resolução CONTRAN nº 918/2022 e Notificações de Autuação e Penalidade',
         conteudo:
-          'A Resolução CONTRAN nº 918/2022 consolidou os procedimentos para expedição de notificações e aplicação de penalidades de trânsito em harmonia com os Arts. 280 a 290 do CTB (pós-Lei 14.071/20 e Lei 14.229/21). Prazos fatais decadenciais na ponta da língua: (1) Prazo para EXPEDIÇÃO da Notificação de Autuação (NA): no máximo 30 dias contados da data do cometimento da infração (sob pena de arquivamento e insubsistência do Auto de Infração — Art. 281, § 1º, II CTB); (2) Prazo mínimo concedido ao proprietário para Defesa Prévia e Indicação do Real Condutor Infrator (FICI): NÃO inferior a 30 dias (antes da Lei 14.071 eram 15 dias!); (3) Prazo máximo para EXPEDIÇÃO da Notificação de Penalidade (NP): 180 dias contados da data da infração (quando não há defesa ou for intempestiva) ou 360 dias contados da data da infração (quando há defesa prévia), sob pena de DECADÊNCIA. Se a autuação não foi em flagrante, o prazo conta do dia em que o órgão conheceu a infração. Na suspensão e na cassação, conta do fim do processo que deu causa à penalidade.',
+          'A Resolução CONTRAN nº 918/2022 consolidou os procedimentos para expedição de notificações e aplicação de penalidades de trânsito em harmonia com os Arts. 280 a 290 do CTB (pós-Lei 14.071/20 e Lei 14.229/21). Prazos decadenciais: (1) Prazo para EXPEDIÇÃO da Notificação de Autuação (NA): no máximo 30 dias contados da data do cometimento da infração (sob pena de arquivamento e insubsistência do Auto de Infração — Art. 281, § 1º, II CTB); (2) Prazo mínimo concedido ao proprietário para Defesa Prévia e Indicação do Real Condutor Infrator (FICI): NÃO inferior a 30 dias (antes da Lei 14.071 eram 15 dias!); (3) Prazo máximo para EXPEDIÇÃO da Notificação de Penalidade (NP): 180 dias contados da data da infração (quando não há defesa ou for intempestiva) ou 360 dias contados da data da infração (quando há defesa prévia), sob pena de DECADÊNCIA. Se a autuação não foi em flagrante, o prazo conta do dia em que o órgão conheceu a infração. Na suspensão e na cassação, conta do fim do processo que deu causa à penalidade.',
         pontosChave: [
           'Advertência por Escrito (Art. 267 CTB): passou a ser OBRIGATÓRIA ("deverá ser imposta") em infração de natureza leve ou média, passível de punição com multa, caso o infrator não tenha cometido nenhuma outra infração nos últimos 12 meses!',
           'Indicação do Condutor: caso o proprietário seja Pessoa Jurídica e não indique o condutor no prazo legal, incide nova multa (NIC, art. 257, § 8º, do CTB), no valor de 2 vezes a multa originária. A regra antiga, que multiplicava pelas infrações iguais em 12 meses, saiu com a Lei 14.229/2021.',
+          'O auto precisa ter tipificação, local, data e hora, placa e espécie do veículo, órgão autuador e agente ou equipamento.',
+          'A assinatura do infrator não é requisito de validade: a recusa não anula o auto.',
         ],
       },
       {
@@ -723,6 +753,8 @@ export const TEORIA_APROFUNDAMENTO_COMPLEMENTAR: Record<string, ConteudoAprofund
           'Após a Emenda Constitucional nº 45/2004, o Brasil adota a tese da DUPLA HIERARQUIA dos tratados de direitos humanos (RE 466.343 STF): (1) Tratados de DH aprovados em cada Casa do Congresso, em 2 turnos, por 3/5 dos votos (Art. 5º, § 3º CF) possuem status equivalente ao de EMENDA CONSTITUCIONAL (hoje 4 documentos possuem esse status: Convenção de Nova York/Pessoa com Deficiência + Protocolo Facultativo; Tratado de Marraqueche; e Convenção Interamericana contra o Racismo); (2) Tratados de DH aprovados pelo rito comum ordinário (como o Pacto de San José da Costa Rica e o Pacto Internacional sobre Direitos Civis e Políticos) possuem status SUPRALEGAL — estão abaixo da Constituição, mas acima de todas as leis ordinárias e complementares!',
         pontosChave: [
           'Declaração Universal dos Direitos Humanos (DUDH/1948): adotada como Resolução nº 217-A da Assembleia Geral da ONU em 10/12/1948 — formalmente uma recomendação, e não um tratado. Boa parte da doutrina reconhece força vinculante a ela, por expressar costume internacional.',
+          'Tratados que não são de direitos humanos têm status de lei ordinária.',
+          'Efeito do status supralegal do Pacto de San José: é ilícita a prisão civil do depositário infiel (Súmula Vinculante 25).',
         ],
       },
       {
@@ -732,6 +764,8 @@ export const TEORIA_APROFUNDAMENTO_COMPLEMENTAR: Record<string, ConteudoAprofund
         pontosChave: [
           'Jurisprudência da Corte IDH: sentenças da Corte Interamericana vinculam o Estado brasileiro (ex.: Caso Gomes Lund, Caso Favela Nova Brasília).',
           'Regras de Mandela (ONU): padrão mínimo para tratamento de pessoas presas — proibição absoluta de tortura e de isolamento prolongado (mais de 15 dias consecutivos).',
+          'Comissão Interamericana, em Washington: recebe petição de qualquer pessoa ou ONG e faz recomendações.',
+          'Corte Interamericana, em San José: julga, e só a Comissão ou um Estado-parte pode acioná-la. As sentenças são definitivas e obrigatórias.',
         ],
       },
     ],
@@ -787,6 +821,8 @@ export const TEORIA_APROFUNDAMENTO_COMPLEMENTAR: Record<string, ConteudoAprofund
         pontosChave: [
           'Descumprimento de Medida Protetiva de Urgência (Art. 24-A): crime próprio com pena de reclusão de 2 a 5 anos (atualizado pela Lei 14.994/2024!), admitindo prisão em flagrante e vedada fiança pela autoridade policial — só o juiz pode conceder fiança!',
           'Retratação da representação (nos crimes condicionados, como a perseguição; a ameaça contra a mulher por razões do sexo feminino é incondicionada desde a Lei 14.994/2024): só perante o JUIZ, em audiência especialmente designada antes do recebimento da denúncia!',
+          'As medidas protetivas não dependem de boletim de ocorrência, inquérito ou ação e duram enquanto houver risco (art. 19, §§ 5º e 6º).',
+          'A Lei nº 15.383/2026 aumenta a pena do descumprimento de um terço até a metade se houver violação da área de exclusão ou da tornozeleira (art. 24-A, § 4º).',
         ],
       },
       {
@@ -796,6 +832,7 @@ export const TEORIA_APROFUNDAMENTO_COMPLEMENTAR: Record<string, ConteudoAprofund
         pontosChave: [
           'STF ADI 3112: declarou inconstitucional a vedação absoluta à fiança no Art. 14 e Art. 15 e a vedação à liberdade provisória do Art. 21.',
           'Jurisprudência do STF e do STJ: arma desmuniciada NÃO afasta a tipicidade dos crimes de porte/posse (crimes de perigo abstrato); porém, arma absolutamente inapta comprovada por laudo pericial torna o fato atípico!',
+          'Posse com registro vencido, em casa: mera irregularidade administrativa, segundo o STJ. Porte fora de casa com registro vencido é crime.',
         ],
       },
     ],

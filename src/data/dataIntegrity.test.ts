@@ -120,9 +120,10 @@ test('TEORIA_COMPLETA_DATA tem 87 módulos, 680 tópicos aprofundados (nível ap
         true,
         `Tópico sem curadoria manual: ${modulo.id} → ${topico.id}`
       );
+      // Quem mede a profundidade é o tamanho do texto, logo abaixo. Exigir mais seções premiava repetição.
       assert.ok(
-        enriquecido.secoesDoutrina.length >= 4,
-        `Menos de 4 seções doutrinárias em ${topico.id}: ${enriquecido.secoesDoutrina.length}`
+        enriquecido.secoesDoutrina.length >= 2,
+        `Menos de 2 seções doutrinárias em ${topico.id}: ${enriquecido.secoesDoutrina.length}`
       );
       const tamanhoTotal = enriquecido.secoesDoutrina.reduce(
         (acc, sec) =>

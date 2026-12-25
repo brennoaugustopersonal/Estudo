@@ -76,7 +76,11 @@ export const TEORIA_EXPANSAO_PF_PRF: Record<string, TopicoTeoriaItem[]> = {
             'Pelo Art. 109, IV, compete aos juízes federais processar e julgar crimes políticos e infrações praticadas em detrimento de bens, serviços ou interesses da União/autarquias/EP, RESSALVADAS as contravenções penais (Súmula 38 STJ). No Incidente de Deslocamento de Competência (IDC — Art. 109, V-A e § 5º), em caso de grave violação a direitos humanos para assegurar o cumprimento de obrigações decorrentes de tratados internacionais, SOMENTE o Procurador-Geral da República (PGR) pode suscitar o deslocamento perante o Superior Tribunal de Justiça (STJ), em qualquer fase do inquérito ou processo.',
           pontosChave: [
             'Tráfico internacional de drogas (Art. 40, I Lei 11.343/06): Justiça Federal (Súmula 522 STF; a Súmula 607 STJ dispensa a efetiva transposição da fronteira).',
-            'Crime cometido a bordo de navio de grande porte ou aeronave (Art. 109, IX): Justiça Federal (Súmula 147 STJ aplica-se também a crime contra servidor federal em razão da função).',
+            'Crime cometido a bordo de navio de grande porte ou de aeronave: Justiça Federal, salvo a competência da Justiça Militar (art. 109, IX).',
+            'Crime contra servidor público federal, relacionado com o exercício da função: Justiça Federal (Súmula 147 do STJ).',
+            'O IDC entrou na Constituição pela EC 45/2004. Quem decide é o STJ, não o STF.',
+            'Súmula 73 do STJ: papel-moeda grosseiramente falsificado é estelionato, da Justiça Estadual. A falsificação capaz de iludir é moeda falsa, da Justiça Federal.',
+            'Súmula 122 do STJ: na conexão entre crime federal e estadual, os dois vão para a Justiça Federal.',
           ],
         },
       ],
@@ -187,6 +191,7 @@ export const TEORIA_EXPANSAO_PF_PRF: Record<string, TopicoTeoriaItem[]> = {
           pontosChave: [
             'A moralidade administrativa resulta do equilíbrio entre legalidade e finalidade, sempre mirando o bem comum.',
             'É dever ético ter respeito à hierarquia, mas sem nenhum temor de representar contra qualquer comprometimento indevido da estrutura em que se funda o Poder Estatal.',
+            'Na fiscalização rodoviária, o tratamento respeitoso a idosos, gestantes, crianças e pessoas com deficiência é dever ético.',
           ],
         },
         {
@@ -431,6 +436,7 @@ export const TEORIA_EXPANSAO_PF_PRF: Record<string, TopicoTeoriaItem[]> = {
           pontosChave: [
             'Conversões obrigatórias: 36 km/h = 10 m/s; 54 km/h = 15 m/s; 72 km/h = 20 m/s; 90 km/h = 25 m/s; 108 km/h = 30 m/s.',
             'Atrito estático (freio ABS sem travar a roda) > atrito cinético (pneu derrapando), reduzindo a distância de parada e mantendo a dirigibilidade.',
+            'A distância de reação cresce na mesma proporção da velocidade. De 60 para 120 km/h, ela dobra, enquanto a distância de frenagem e a energia cinética ficam 4 vezes maiores.',
           ],
         },
         {
@@ -440,6 +446,8 @@ export const TEORIA_EXPANSAO_PF_PRF: Record<string, TopicoTeoriaItem[]> = {
           pontosChave: [
             'Em colisão perfeitamente inelástica (veículos engavetados juntos após o choque), conserva-se Q = m·v, mas parte expressiva da Energia Cinética dissipa-se em deformação/calor.',
             'Cálculo inverso de perícia: rastro de frenagem de 45 m em pista com μ = 0,8 e g = 10 m/s² → v₀ = √(2·0,8·10·45) = √720 ≈ 26,8 m/s (~96,6 km/h).',
+            'A energia cinética só se conserva na colisão perfeitamente elástica.',
+            'Curva plana com atrito: v máxima = √(μ·g·R), sem depender da massa.',
           ],
         },
       ],
@@ -551,6 +559,8 @@ export const TEORIA_EXPANSAO_PF_PRF: Record<string, TopicoTeoriaItem[]> = {
           pontosChave: [
             'Cópia lógica comum (Ctrl+C) altera timestamps (MAC times) e ignora arquivos apagados e espaço não alocado — nunca substitui a imagem forense!',
             'Função Hash criptográfica (SHA-256) garante INTEGRIDADE (alteração de 1 bit muda todo o resumo via efeito avalanche), mas NÃO promove sigilo/confidencialidade.',
+            'A análise nunca é feita na mídia original, e sim na cópia verificada por hash.',
+            'No fim da ordem de volatilidade ficam os registros remotos e, por último, as mídias de backup.',
           ],
         },
         {
@@ -560,6 +570,9 @@ export const TEORIA_EXPANSAO_PF_PRF: Record<string, TopicoTeoriaItem[]> = {
           pontosChave: [
             'Scrum (Framework Ágil): Product Owner maximiza valor e gerencia o Product Backlog; Scrum Master remove impedimentos e assegura o método; Developers criam o Incremento pronto em Sprints (1 a 4 semanas).',
             'COBIT 2019: 6 Princípios do Sistema de Governança (Prover Valor às Partes, Abordagem Holística, Dinâmico, Distinto da Gestão, Adaptado às Necessidades, Fim-a-Fim) + 3 Princípios do Framework.',
+            'Segregação de funções: quem desenvolve não promove para produção nem audita o próprio código.',
+            'Risco inerente existe antes dos controles; risco residual é o que sobra depois deles.',
+            'Bolsa de Faraday: bloqueia o sinal do celular apreendido e impede que ele seja apagado a distância.',
           ],
         },
       ],

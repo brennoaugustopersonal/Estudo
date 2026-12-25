@@ -92,21 +92,23 @@ export const TEORIA_APROFUNDAMENTO_BASICAS_LOTE: Record<string, ConteudoAprofund
   'balaiada-maranhao': {
     secoesDoutrina: [
       {
-        titulo: '1. Causas, Líderes e Abrangência da Balaiada (1838–1841)',
-        conteudo:
-          'A Balaiada foi uma revolta popular e sertaneja eclodida no Maranhão durante o Período Regencial (1838–1841), motivada pela extrema miséria rural, recrutamento militar forçado contra oposição política (Lei dos Prefeitos aprovada pelos conservadores/cabanos contra os liberais/bem-te-vis) e abuso de autoridade nas comarcas do interior (como Caxias, Manga e Itapecuru). Seus principais líderes representavam grupos populares distintos: Manuel Francisco dos Anjos Ferreira (o "Balaio", fabricante de cestos cujo apelido deu nome ao movimento), Raimundo Gomes Vieira Jutaí (vaqueiro que liderou o levante inicial na Vila da Manga após prisão injusta de seu irmão) e Cosme Bento das Chagas (o "Negro Cosme", líder de mais de 3 mil escravizados aquilombados).',
+        titulo: 'Estrutura Social, Causas Imediatas e Facções da Revolta (1838–1841)',
+        conteudo: 'A Balaiada foi uma revolta popular e heterogênea ocorrida no Período Regencial (1838–1841), desencadeada pela crise econômica da exportação de algodão maranhense (derrocada frente à produção norte-americana), pela extrema pobreza sertaneja e pela violência do recrutamento militar forçado e da Lei dos Prefeitos (criada por conservadores locais/cabanos em oposição aos liberais/bem-te-vis). O estopim em dezembro de 1838 ocorreu na Vila da Manga (atual Nina Rodrigues), quando o vaqueiro Raimundo Gomes (o Cara Preta) invadiu a cadeia para libertar seu irmão preso arbitrariamente. A ele somaram-se Manuel Francisco dos Anjos Ferreira (o Balaio, fabricante de cestos vingando violência contra suas filhas) e Cosme Bento das Chagas (líder quilombola que comandou cerca de 3 mil negros fugidos na região do Alto Itapecuru).',
         pontosChave: [
-          'Três lideranças clássicas: Raimundo Gomes (vaqueiro), Manuel dos Anjos Ferreira (Balaio) e Cosme Bento das Chagas (líder quilombola).',
-          'Não foi uma revolta separatista de elite: foi um levante popular contra opressão provincial e escravidão.',
+          'Cabanos (conservadores) x Bem-te-vis (liberais): disputa de elites que abriu espaço à insurreição popular.',
+          'Três lideranças populares: Raimundo Gomes (vaqueiro), Manuel dos Anjos (Balaio) e Cosme Bento (quilombola).',
+          'Reação imperial: Luís Alves de Lima e Silva (futuro Duque de Caxias) usou força militar + anistia condicional (exceto para escravizados).',
+          'Não foi uma revolta separatista de elite: foi um levante popular contra a opressão e a escravidão.',
         ],
       },
       {
-        titulo: '2. Repressão por Luís Alves de Lima e Silva (Duque de Caxias)',
-        conteudo:
-          'Para sufocar a Balaiada, o governo regencial enviou ao Maranhão o então coronel Luís Alves de Lima e Silva (futuro Duque de Caxias), que combinou ação militar firme com política de anistia condicional e negociação seletiva. Após tomar Caxias — principal reduto rebelde — e desarticular os quilombos remanescentes, pacificou a província em 1841, recebendo como reconhecimento do Império o título nobiliárquico de Barão de Caxias (em homenagem à cidade maranhense de Caxias!). Cosme Bento das Chagas foi capturado e enforcado em 1842.',
+        titulo: 'Repressão, Divisão Interna e Desfecho Histórico',
+        conteudo: 'O governo regencial nomeou o coronel Luís Alves de Lima e Silva presidente da Província do Maranhão e comandante das armas (1840). Sua estratégia combinou operações militares em múltiplas frentes, aproveitamento das divergências internas entre os balaios livres e os quilombolas de Cosme Bento e a oferta seletiva de anistia (Decreto de 1840), que não alcançava escravizados insurgentes. Em troca da rendição e de colaborar na captura de escravizados rebeldes, muitos revoltosos livres abandonaram a luta. O movimento foi definitivamente derrotado em 1841; Cosme Bento foi capturado, condenado à morte e enforcado em 1842. Pelo êxito na pacificação, Lima e Silva recebeu o título de Barão de Caxias, em referência à cidade maranhense de Caxias, epicentro da revolta.',
         pontosChave: [
-          'Título "Barão de Caxias" deriva da tomada da cidade maranhense de Caxias (MA), nunca do município gaúcho!',
-          'Não confunda as duas revoltas do Maranhão: Revolta de Beckman (1684 — monopólio comercial/jesuítas) e Balaiada (1838–1841 — Período Regencial).',
+          'Título nobiliárquico: Barão de Caxias (depois Duque de Caxias, patrono do Exército Brasileiro).',
+          'Anistia imperial excluiu os escravizados, isolando Cosme Bento das Chagas.',
+          'Impacto: a Balaiada expôs a fratura racial e agrária do Maranhão regencial e alcançou também áreas do Piauí.',
+          'Não confunda as duas revoltas do Maranhão: Beckman (1684, contra o monopólio comercial e os jesuítas) e Balaiada (1838–1841, no Período Regencial).',
         ],
       },
     ],
@@ -182,6 +184,8 @@ export const TEORIA_APROFUNDAMENTO_BASICAS_LOTE: Record<string, ConteudoAprofund
         pontosChave: [
           'MATOPIBA: fronteira agrícola envolvendo Maranhão (sul), Tocantins, Piauí e Bahia com destaque para soja em Balsas.',
           'Mata dos Cocais: vegetação secundária de transição com predomínio de babaçu (economia extrativista das quebradeiras de coco).',
+          'No extremo leste do estado há manchas de Caatinga.',
+          'Parque Nacional dos Lençóis Maranhenses: Patrimônio Natural da Humanidade pela UNESCO desde 2024. Parque Nacional da Chapada das Mesas: Carolina e Riachão, no Cerrado.',
         ],
       },
     ],
@@ -244,6 +248,8 @@ export const TEORIA_APROFUNDAMENTO_BASICAS_LOTE: Record<string, ConteudoAprofund
         pontosChave: [
           'Açailândia (MA): entroncamento estratégico entre a Ferrovia Norte-Sul e a Estrada de Ferro Carajás.',
           'Porto do Itaqui (São Luís): hub exportador de minério de ferro, grãos do MATOPIBA e celulose.',
+          'Rodovias: BR-010 (Belém–Brasília), BR-222 (Açailândia a São Luís e Fortaleza) e BR-230 (Transamazônica, que corta o sul do Maranhão).',
+          'Imperatriz concentra celulose, comércio e serviços. Açailândia concentra siderurgia e o entroncamento ferroviário.',
         ],
       },
       {
@@ -316,6 +322,10 @@ export const TEORIA_APROFUNDAMENTO_BASICAS_LOTE: Record<string, ConteudoAprofund
         pontosChave: [
           'Esquecer / Lembrar SEM pronome = VTD ("Esqueci o código"). COM pronome = VTI com DE ("Esqueci-me DO código").',
           'Chegar / Ir / Retornar exigem preposição "A" com movimento ("Chegou AO local", "Foi À delegacia" — nunca "em casa" na norma culta!).',
+          '"Assistir" (ver) e "aspirar" (desejar) não aceitam "lhe": use "a ele" ou "a ela".',
+          '"Assistir" no sentido de morar pede "em".',
+          '"Implicar" no sentido de acarretar não leva "em": "A medida implica redução".',
+          '"Simpatizar" e "antipatizar" não são pronominais: "simpatizei com ele".',
         ],
       },
       {
@@ -325,6 +335,7 @@ export const TEORIA_APROFUNDAMENTO_BASICAS_LOTE: Record<string, ConteudoAprofund
         pontosChave: [
           'Proibido usar "cujo o / cuja a": artigo após "cujo" anula imediatamente a alternativa!',
           'Proibido usar "onde" para ideias abstratas, reuniões ou documentos: substitua por "em que" / "na qual".',
+          '"Cujo" recebe preposição quando o verbo pede: "o suspeito de cuja autoria duvidamos".',
         ],
       },
     ],
@@ -392,10 +403,11 @@ export const TEORIA_APROFUNDAMENTO_BASICAS_LOTE: Record<string, ConteudoAprofund
       {
         titulo: '1. Regra de Ouro da Vírgula: A Ordem Direta SVC e o Que NÃO Pode Ser Separado',
         conteudo:
-          'A frase em ordem direta (Sujeito + Verbo + Complemento + Adjunto Adverbial) NÃO admite vírgula entre seus termos nucleares! É erro gravíssimo e mortal em qualquer banca separar por vírgula: (a) o SUJEITO do VERBO — mesmo quando o sujeito é longo ("Todos os candidatos aprovados nas etapas anteriores da polícia judicial, compareceram" → PROIBIDO!) ou oracional ("Quem estuda com constância, passa" → PROIBIDO!); (b) o VERBO do seu COMPLEMENTO (OD ou OI). As únicas hipóteses legítimas de vírgula entre sujeito e verbo ocorrem quando há DUAS vírgulas isolando um aposto ou adjunto intercalado entre eles ("O candidato, após meses de preparo, foi aprovado").',
+          'A frase em ordem direta (Sujeito + Verbo + Complemento + Adjunto Adverbial) NÃO admite vírgula entre seus termos nucleares! É erro separar por vírgula: (a) o SUJEITO do VERBO — mesmo quando o sujeito é longo ("Todos os candidatos aprovados nas etapas anteriores da polícia judicial, compareceram" → PROIBIDO!) ou oracional ("Quem estuda com constância, passa" → PROIBIDO!); (b) o VERBO do seu COMPLEMENTO (OD ou OI). As únicas hipóteses legítimas de vírgula entre sujeito e verbo ocorrem quando há DUAS vírgulas isolando um aposto ou adjunto intercalado entre eles ("O candidato, após meses de preparo, foi aprovado").',
         pontosChave: [
           'Regra S-V-C: nunca coloque uma única vírgula entre Sujeito e Verbo ou entre Verbo e Objeto!',
           'Termos intercalados exigem SEMPRE par de vírgulas (uma na abertura, outra no fechamento).',
+          'O vocativo vem sempre isolado, e a oração adverbial anteposta recebe vírgula: "Quando choveu, a pista ficou lisa".',
         ],
       },
       {
@@ -475,6 +487,10 @@ export const TEORIA_APROFUNDAMENTO_BASICAS_LOTE: Record<string, ConteudoAprofund
         pontosChave: [
           '"Itens", "hifens", "ideia", "heroico", "para" (verbo), "pelo" (subst.), "voo" e "creem/leem": TODOS perderam o acento no Novo Acordo!',
           'Regra dos hiatos "têm/vêm" vs "detém/mantêm": no singular oxítonos derivados levam acento AGUDO (detém); no plural levam CIRCUNFLEXO (detêm).',
+          'Na oxítona, o I e o U tônicos depois de ditongo mantêm o acento: "Piauí", "tuiuiú".',
+          'Hífen: letras iguais se separam ("micro-ondas"), letras diferentes se juntam ("autoestima"), e R ou S depois de vogal dobra ("antirracismo").',
+          'Os prefixos "co-" e "re-" se juntam sempre: "coautor", "reedição".',
+          'O acento de "fôrma" é facultativo.',
         ],
       },
       {
@@ -484,6 +500,7 @@ export const TEORIA_APROFUNDAMENTO_BASICAS_LOTE: Record<string, ConteudoAprofund
         pontosChave: [
           'Mesóclise só existe no Futuro do Presente ou do Pretérito quando NÃO houver palavra atrativa antes ("Realizar-se-á" vs "Não se realizará").',
           'Em locuções verbais sem atrativa, pode-se usar ênclise no auxiliar ou no infinitivo/gerúndio; se houver particípio, nunca após o particípio.',
+          'Verbo terminado em R, S ou Z + lo/la: corta-se a última letra ("fazê-lo", "pô-la"). Verbo com som nasal + no/na ("entregaram-no").',
         ],
       },
     ],
@@ -569,7 +586,7 @@ export const TEORIA_APROFUNDAMENTO_BASICAS_LOTE: Record<string, ConteudoAprofund
       },
     ],
     exemploAplicado: {
-      titulo: 'Contraste Fatal de Provas — "Vendem-se" vs "Precisa-se"',
+      titulo: 'Contraste — "Vendem-se" vs "Precisa-se"',
       cenario:
         'A banca compara: (I) "Instauraram-se dois inquéritos policiais." e (II) "Tratam-se de crimes inafiançáveis."',
       analisePassoAPasso: [
@@ -867,6 +884,8 @@ export const TEORIA_APROFUNDAMENTO_BASICAS_LOTE: Record<string, ConteudoAprofund
         pontosChave: [
           'Vera Fischer (V → F = F) é o ÚNICO caso em que "se... então" fica falso!',
           'Condição Suficiente vs Necessária em p → q: o antecedente p é CONDIÇÃO SUFICIENTE para q; o consequente q é CONDIÇÃO NECESSÁRIA para p!',
+          '"p somente se q" equivale a p → q. "p é condição necessária para q" equivale a q → p.',
+          'Tautologia: sempre verdadeira. Contradição: sempre falsa. Contingência: ora verdadeira, ora falsa.',
         ],
       },
       {
@@ -942,6 +961,9 @@ export const TEORIA_APROFUNDAMENTO_BASICAS_LOTE: Record<string, ConteudoAprofund
         pontosChave: [
           'Negação de TODO é ALGUM... NÃO (ou PELO MENOS UM... NÃO) — JAMAIS "Nenhum"!',
           'Negação de NENHUM é ALGUM (ou PELO MENOS UM / EXISTE)!',
+          '"Todo A é B" desenha o círculo A inteiro dentro do círculo B.',
+          '"Algum agente é advogado" não garante que exista agente que não é advogado.',
+          'Exemplo: a negação de "Todo policial é honesto" é "Algum policial não é honesto". Basta um caso contrário para derrubar o "todo".',
         ],
       },
       {
@@ -951,6 +973,10 @@ export const TEORIA_APROFUNDAMENTO_BASICAS_LOTE: Record<string, ConteudoAprofund
         pontosChave: [
           'Ordem obrigatória nos conjuntos: (1) Interseção máxima → (2) Duplas descontando a máxima → (3) Exclusivos → (4) Nenhum.',
           'Em "Algum policial é atleta", NÃO se pode concluir automaticamente que "Algum policial NÃO é atleta"!',
+          'Três conjuntos: n(A∪B∪C) = n(A) + n(B) + n(C) − n(A∩B) − n(A∩C) − n(B∩C) + n(A∩B∩C).',
+          '"Apenas A" = n(A) − n(A∩B). Diferença A − B: elementos de A que não estão em B.',
+          'Um conjunto com n elementos tem 2ⁿ subconjuntos.',
+          'Exemplo resolvido: de 100 candidatos, 60 estudam Direito, 50 estudam Português e 20 estudam as duas matérias. Só Direito: 60 − 20 = 40. Só Português: 50 − 20 = 30. Pelo menos uma: 40 + 20 + 30 = 90. Nenhuma: 100 − 90 = 10.',
         ],
       },
     ],
@@ -1018,6 +1044,8 @@ export const TEORIA_APROFUNDAMENTO_BASICAS_LOTE: Record<string, ConteudoAprofund
         pontosChave: [
           'Subir +20% e cair -20% gera redução de 4% (produto 1,2 × 0,8 = 0,96).',
           'Macete da Regra de 3 Composta: (Equipe × Tempo × Eficiência) / Produção = constante!',
+          'Para achar o valor original depois de um aumento de 25%, divida por 1,25. Não tire 25% do valor final.',
+          'Aumento de p% seguido de desconto de p% dá perda de (p/10)²%. Com 10%, a perda é de 1%.',
         ],
       },
       {
@@ -1027,6 +1055,8 @@ export const TEORIA_APROFUNDAMENTO_BASICAS_LOTE: Record<string, ConteudoAprofund
         pontosChave: [
           'Comissão sem distinção de cargo = Combinação C(n,p); Diretoria com Presidente e Vice = Arranjo / PFC!',
           'Sempre resolva primeiro as casas com restrição (ex.: vogal no início, zero proibido no 1º dígito, número par no último dígito).',
+          'Arranjo: A(n, p) = n!/(n − p)!. Exemplo de repetição: os anagramas de ARARA são 5!/(3!·2!) = 10.',
+          'Exemplo: comissão de 3 entre 8 agentes, sem cargos: C(8, 3) = (8 · 7 · 6)/(3 · 2 · 1) = 56. Com presidente, vice e secretário: 8 · 7 · 6 = 336.',
         ],
       },
     ],
@@ -1091,6 +1121,7 @@ export const TEORIA_APROFUNDAMENTO_BASICAS_LOTE: Record<string, ConteudoAprofund
           'Modus Ponens (VÁLIDO): P → Q e P ⊢ Q.',
           'Modus Tollens (VÁLIDO): P → Q e ~Q ⊢ ~P.',
           'Falácias Clássicas (INVÁLIDOS!): Afirmação do Consequente (P → Q e Q ⊢ P) e Negação do Antecedente (P → Q e ~P ⊢ ~Q)!',
+          'Por onde começar: uma proposição simples ou uma conjunção nas premissas, porque ela obriga as duas partes a serem V.',
         ],
       },
       {
@@ -1242,6 +1273,8 @@ export const TEORIA_APROFUNDAMENTO_BASICAS_LOTE: Record<string, ConteudoAprofund
         pontosChave: [
           'det(k · A_3×3) = k³ · det(A) — NÃO é k · det(A)!',
           'Teorema de Binet: det(A · B) = det(A) · det(B) e det(Aᵀ) = det(A).',
+          'Trocar duas linhas de lugar muda o sinal do determinante. E det(A⁻¹) = 1/det(A).',
+          'Sistema linear: possível e determinado (uma solução), possível e indeterminado (infinitas) ou impossível (nenhuma).',
         ],
       },
       {
@@ -1251,6 +1284,9 @@ export const TEORIA_APROFUNDAMENTO_BASICAS_LOTE: Record<string, ConteudoAprofund
         pontosChave: [
           'Para t = 1 período (ex.: 1 mês na taxa mensal), Juros Simples = Juros Compostos!',
           'Desconto da inflação NÃO é subtração direta (r ≈ i − I é só aproximação; exato é (1+i)/(1+I) − 1).',
+          'Taxas equivalentes: 2% ao mês em juros compostos dão cerca de 26,82% ao ano, e não 24%.',
+          'Desconto comercial incide sobre o valor nominal; o racional, sobre o valor atual.',
+          'Exemplo: R$ 1.000 a 10% ao mês por 2 meses rendem R$ 200 em juros simples e R$ 210 em juros compostos.',
         ],
       },
     ],

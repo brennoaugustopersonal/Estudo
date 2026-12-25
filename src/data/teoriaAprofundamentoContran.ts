@@ -13,6 +13,8 @@ export const TEORIA_APROFUNDAMENTO_CONTRAN: Record<string, ConteudoAprofundadoTo
         pontosChave: [
           'ATENÇÃO À ATUALIZAÇÃO DE RESOLUÇÃO: Provas antigas falavam na Res. 371/2010 (Volume I) e na 561/2015 (Volume II). As duas foram revogadas em 2022; o manual atual é o da Resolução CONTRAN nº 985/2022.',
           'Regra de autuação múltipla no MBFT: Se o condutor NÃO usa cinto E fala ao celular segurando o aparelho → DUAS autuações distintas (Art. 167 + Art. 252 § único)! Já se estiver sem placa dianteira E sem placa traseira → APENAS UM AIT (Art. 230, IV), especificando no campo observações!',
+          'Cada ficha traz enquadramento, amparo legal, gravidade, medida administrativa, infrator, competência e os campos "Quando autuar" e "Quando não autuar".',
+          'Se há infração específica, não se usa o enquadramento genérico.',
         ],
       },
       {
@@ -104,6 +106,8 @@ export const TEORIA_APROFUNDAMENTO_CONTRAN: Record<string, ConteudoAprofundadoTo
           'Cuidado com o valor exato: 0,34 mg/L na leitura do bafômetro já configura CRIME (pois descontando 0,04 mg/L resta 0,30 mg/L — o patamar legal do Art. 306 § 1º I do CTB)! E entre 0,05 mg/L e 0,33 mg/L na leitura = apenas infração administrativa!',
           'Sinais de alteração (art. 7º e Anexo II): com pelo menos DOIS sinais em conjunto (odor de álcool, olhos vermelhos, fala alterada, desequilíbrio), a autuação é pelo Art. 165, mesmo se houve recusa, e cabe o crime do Art. 306. Recusa sem dois sinais: Art. 165-A (art. 8º, §§ 1º e 2º).',
           'Novidades de 2026: pré-teste passivo só para triagem (art. 4º); aparelho para detectar outras drogas, certificado (art. 6º); o agente não recolhe a habilitação (art. 12); se o veículo voltar às mãos do condutor já autuado, vai ao depósito (art. 11, § 4º).',
+          'O odor de álcool sozinho não basta: são pelo menos dois sinais em conjunto (art. 7º, § 1º).',
+          'Exame de sangue, exame clínico e laboratório são suplementares, a critério da autoridade policial (art. 9º, § 3º). Não se colhe sangue à força.',
         ],
       },
     ],
@@ -181,6 +185,8 @@ export const TEORIA_APROFUNDAMENTO_CONTRAN: Record<string, ConteudoAprofundadoTo
           'AQUAPLANAGEM / HIDROPLANAGEM (acontece quando camada de água impede contato do pneu com o asfalto): NUNCA pisar bruscamente no freio nem girar o volante com força! Deve-se TIRAR O PÉ DO ACELERADOR suavemente, segurar firme o volante reto e aguardar os pneus retomarem aderência!',
           'Regra dos 2 Segundos (Distância de Seguimento em condições normais): marque um ponto fixo à frente; quando o veículo da frente passar por ele, conte "mil e um, mil e dois" (sob chuva, neblina ou pista escorregadia, dobre para 4 a 6 segundos!).',
           'Tipos de colisão: Colisão frontal (mais letal!), colisão com o veículo da frente (falta de distância de seguimento), colisão com o veículo de trás (frear bruscamente, sem sinalizar nem olhar o retrovisor), colisão nos cruzamentos.',
+          'Condições adversas: luz, tempo, via, trânsito, veículo e condutor.',
+          'Com ABS, pise fundo e mantenha a pressão, sem bombear o pedal.',
         ],
       },
       {
@@ -190,6 +196,7 @@ export const TEORIA_APROFUNDAMENTO_CONTRAN: Record<string, ConteudoAprofundadoTo
         pontosChave: [
           'O QUE É EXPRESSAMENTE PROIBIDO NOS PRIMEIROS SOCORROS: (a) NUNCA retirar o capacete de motociclista acidentado (risco de lesão raquimedular cervical fatal!); (b) NUNCA dar água, alimento ou remédio a vítima de trauma ou inconsciente; (c) NUNCA aplicar torniquete de rotina sem treinamento ou mover a vítima sem risco iminente de incêndio/explosão/afogamento; (d) NUNCA tentar recolocar osso fraturado no lugar nem puxar objeto encravado no corpo!',
           'Controle de hemorragia externa: COMPRESSÃO DIRETA sobre o ferimento com pano limpo ou gaze estéril e elevação do membro se não houver suspeita de fratura.',
+          'Depois de sinalizar e chamar o socorro, veja se a vítima responde e respira, sem mover o corpo.',
         ],
       },
     ],
@@ -266,6 +273,7 @@ export const TEORIA_APROFUNDAMENTO_CONTRAN: Record<string, ConteudoAprofundadoTo
         pontosChave: [
           'ATENÇÃO À DIFERENÇA ENTRE R-6a (1 traço) E R-6c (X): R-6a proíbe apenas ESTACIONAR (permite parada rápida de embarque/desembarque de passageiros); R-6c proíbe PARAR E ESTACIONAR!',
           'Placas de Obras / Sinalização Temporária (Volume VII do Manual, Anexo VII da Res. 973/22): possuem fundo LARANJA! (Não confunda com Advertência permanente, que é AMARELA!).',
+          'Letra E sem faixa (R-6b): estacionamento regulamentado, muitas vezes com horário no complemento.',
         ],
       },
       {
@@ -275,6 +283,9 @@ export const TEORIA_APROFUNDAMENTO_CONTRAN: Record<string, ConteudoAprofundadoTo
         pontosChave: [
           'Tachas refletivas bidirecionais no eixo: refletivo AMARELO = pista dupla mão / sentidos opostos; refletivo BRANCO = mesmo sentido; refletivo VERMELHO = em pista simples de mão dupla, junto à linha de bordo do sentido oposto!',
           'Semáforo com luz AMARELA INTERMITENTE (piscando): indica CUIDADO / ATENÇÃO (não é falha obrigatória que manda parar — o condutor reduz a velocidade e respeita a preferência das normas gerais!). Luz VERMELHA INTERMITENTE = Parada Obrigatória (comum em cruzamento rodoferroviário)!',
+          'Marcas longitudinais separam fluxos; transversais incluem a linha de retenção e a faixa de pedestres; a área zebrada de canalização não pode ser usada para circular.',
+          'Linha dupla contínua e seccionada: só ultrapassa quem está do lado tracejado.',
+          'Tachas e tachões não podem ser usados como redutores de velocidade no lugar da ondulação transversal.',
         ],
       },
     ],
@@ -352,14 +363,17 @@ export const TEORIA_APROFUNDAMENTO_CONTRAN: Record<string, ConteudoAprofundadoTo
           'Combinação com mais de duas unidades e mais de 57 t ou mais de 19,80 m só circula com AET, a autorização especial de trânsito (Res. 882/2021, art. 18). Com AET, o peso pode chegar a 74 t e o comprimento a 30 m (art. 19).',
           'O peso máximo sem AET muda com a combinação (art. 6º): 29 t no veículo não articulado; 45 t no caminhão-trator com semirreboque de menos de 16 m; até 57 t com mais de duas unidades. Por eixo: 6 t com dois pneus, 10 t com quatro pneus e 17 t no conjunto de dois eixos em tandem.',
           'TOLERÂNCIA DE BALANÇA RODOVIÁRIA (Lei 14.229/21 + Res. 882/21 — ATUALIZADA!): 5% sobre os limites regulamentares de PESO BRUTO TOTAL (PBT/PBTC) e 12,5% sobre o limite de PESO POR EIXO (antes era 10% — subiu para 12,5% no peso por eixo, desde que respeitado o PBT + 5%!)!',
+          'Veículo ou combinação com PBT ou PBTC de até 50 t é fiscalizado só pelo peso total. Tandem triplo: 25,5 t.',
+          'Excesso de peso: a medida administrativa é o transbordo da carga (CTB, art. 269, VIII).',
         ],
       },
       {
-        titulo: '2. Equipamentos Obrigatórios (Res. 993/2023) e Transporte de Cargas Indivisíveis',
-        conteudo:
-          'Equipamentos obrigatórios básicos dos automóveis (Art. 105 CTB + Res. 993/2023): para-choques, espelhos retrovisores (interno e externos), limpador de para-brisa, lavador de para-brisa, pala interna de proteção solar, faróis principais, lanternas, velocímetro, buzina, cinto de segurança para todos os ocupantes, extintor de incêndio (OPCIONAL para carros de passeio/utilitários/camionetas desde 2015, MAS OBRIGATÓRIO para caminhões, caminhões-tratores, ônibus, micro-ônibus, e todo veículo de transporte coletivo de passageiros: Res. 919/2022, art. 2º), estepe/macaco/chave de roda e TRIÂNGULO de sinalização, além de registrador instantâneo de velocidade e tempo (TACÓGRAFO) para transporte de escolares, passageiros > 10 lugares e carga com PBT > 4.536 kg (CTB, art. 105, II)!',
+        titulo: 'Equipamentos Obrigatórios (Res. CONTRAN 993/2023) e Responsabilidade',
+        conteudo: 'A Resolução CONTRAN nº 993/2023 (que revogou a 912/2022) lista os equipamentos obrigatórios dos veículos automotores (cinto de segurança, encosto de cabeça, espelhos retrovisores, limpador/lavador de para-brisa, buzina, macaco, chave de roda, triângulo, pneu sobressalente/estepe — exceto veículos com run-flat ou kit de reparo aprovado!, tacógrafo obrigatório para transporte de escolares, passageiros >10 lugares e carga com PBT >4.536 kg). ATENÇÃO: o extintor de incêndio (ABC) tornou-se FACULTATIVO para automóveis, utilitários, camionetas e caminhonetes desde 2015, permanecendo OBRIGATÓRIO para caminhões, caminhões-tratores, ônibus, micro-ônibus e transporte coletivo de passageiros (Res. CONTRAN nº 919/2022, art. 2º)!',
         pontosChave: [
-          'Cuidado com o EXTINTOR DE INCÊNDIO: É FACULTATIVO em automóveis particulares comuns (desde a Res. 556/2015; hoje, Res. 919/2022), mas CONTINUA OBRIGATÓRIO em caminhões, caminhão-trator, micro-ônibus, ônibus e em todo veículo de transporte coletivo de passageiros (art. 2º).',
+          'Extintor ABC: FACULTATIVO em automóveis de passeio; OBRIGATÓRIO em caminhões, ônibus, micro-ônibus e transporte coletivo.',
+          'Tacógrafo: obrigatório em veículos escolares, passageiros (>10 lugares) e carga (PBT >4.536 kg).',
+          'Excesso de peso (CTB, art. 257, §§ 4º a 6º): responde o embarcador se for o único remetente e declarar peso menor que o aferido; o transportador, se a carga de vários embarcadores passar do PBT; os dois, se o peso declarado já superar o limite legal.',
           'Carga em caminhonete, camioneta, utilitário ou automóvel (Res. 955/2022): não pode passar dos limites de peso e dimensões do CONTRAN. Se a carga encobrir a sinalização ou a placa traseira, o veículo precisa de régua de sinalização e de segunda placa.',
         ],
       },
@@ -431,6 +445,7 @@ export const TEORIA_APROFUNDAMENTO_CONTRAN: Record<string, ConteudoAprofundadoTo
           'FRATURA EXPOSTA (osso perfurou a pele): NUNCA tentar empurrar o osso de volta para dentro nem lavar agressivamente! Cobrir com gaze/pano limpo umedecido em soro fisiológico e imobilizar na posição encontrada!',
           'CRISE CONVULSIVA: NUNCA colocar objeto, dedo ou pano entre os dentes da vítima nem tentar segurar seus braços/pernas à força! Afastar objetos perigosos ao redor, proteger a cabeça com algo macio e, após a crise, colocar a vítima em posição lateral de segurança!',
           'OBJETO ENCRAVADO (barra de ferro, faca, vidro): NUNCA retirar o objeto do corpo da vítima — o próprio objeto pode estar tamponando um vaso arterial! Estabilizá-lo no local com curativo volumoso até chegar o hospital!',
+          'Queimadura: só água corrente limpa em temperatura ambiente. Nada de gelo, pomada caseira ou furar bolhas.',
         ],
       },
       {
@@ -441,6 +456,8 @@ export const TEORIA_APROFUNDAMENTO_CONTRAN: Record<string, ConteudoAprofundadoTo
           'Sulco mínimo legal dos pneus (TWI — Art. 230, XVIII c/c Res. CONTRAN): 1,6 mm de profundidade mínima! Abaixo de 1,6 mm ("pneu careca") = Infração GRAVE + medida administrativa de RETENÇÃO do veículo para regularização!',
           'Catalisador e Sonda Lambda (controle de emissões): convertem gases tóxicos (CO, HC, NOx) em gases inofensivos (CO2, H2O, N2) — defeito aumenta poluição atmosférica e consumo de combustível!',
           'Motor de 4 tempos (Ciclo Otto — gasolina/etanol/flex): 1) Admissão → 2) Compressão → 3) Combustão/Explosão (ignição por faísca da vela!) → 4) Escape! (No motor Diesel não há vela de ignição — a queima ocorre por alta compressão e temperatura!).',
+          'Complete o fluido de freio só depois de procurar vazamento. Calibre os pneus frios.',
+          'Luz vermelha no painel pede parada em segurança; amarela pede manutenção; verde e azul mostram sistema ligado.',
         ],
       },
     ],

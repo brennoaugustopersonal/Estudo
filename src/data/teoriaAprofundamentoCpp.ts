@@ -14,6 +14,8 @@ export const TEORIA_APROFUNDAMENTO_CPP: Record<string, ConteudoAprofundadoTopico
           'Prazo para oferecer Representação ou Queixa-Crime: 6 MESES contados do dia em que o ofendido veio a saber quem é o autor do crime (prazo decadencial de direito material — inclui o 1º dia e não se interrompe!). Exceção: na violência doméstica e familiar contra a mulher são 12 MESES (Art. 38, § 2º, CPP — Lei 15.438/2026).',
           'Prazo da queixa subsidiária da pública: 6 meses a contar do dia em que se esgotou o prazo legal do MP sem denúncia, arquivamento ou requisição de diligências.',
           'Arquivamento por falta de provas não faz coisa julgada material (Súmula 524 STF: novas provas autorizam desarquivamento pelo MP!); já arquivamento por ATIPICIDADE ou EXTINÇÃO DA PUNIBILIDADE faz coisa julgada material!',
+          'Pedido de arquivamento feito pelo MP não é inércia e impede a ação subsidiária.',
+          'Súmula 714 do STF: no crime contra a honra de servidor em razão da função, cabem a queixa do ofendido ou a ação do MP mediante representação.',
         ],
       },
       {
@@ -23,6 +25,7 @@ export const TEORIA_APROFUNDAMENTO_CPP: Record<string, ConteudoAprofundadoTopico
         pontosChave: [
           'Recusa do MP em propor ANPP: cabe recurso do investigado para a instância de revisão ministerial (Art. 28-A, § 14 CPP) — o juiz NÃO pode propor o ANPP de ofício.',
           'A execução do ANPP compete ao Juízo das Execuções Penais; cumprido integralmente o acordo, declara-se extinta a punibilidade sem constar na certidão de antecedentes criminais.',
+          'O delegado não propõe o acordo: a iniciativa é do Ministério Público, e o juiz homologa.',
         ],
       },
     ],
@@ -180,6 +183,7 @@ export const TEORIA_APROFUNDAMENTO_CPP: Record<string, ConteudoAprofundadoTopico
           'ATENÇÃO (Art. 70 CPP vs Art. 6º CP): Para crimes à distância (Brasil x Exterior), o CP usa a UBIQUIDADE; para competência territorial INTERNA entre comarcas brasileiras (Art. 70 CPP), a regra é a TEORIA DO RESULTADO (local da consumação)! Exceção do JECrim (Art. 63 Lei 9.099/95): lugar da prática do ato (Teoria da ATIVIDADE).',
           'Estelionato (Lei 14.155/21 — novo Art. 70 § 4º CPP!): Nos crimes de estelionato mediante depósito, cheque sem fundos ou transferência bancária/PIX, a competência será definida pelo LOCAL DO DOMICÍLIO DA VÍTIMA!',
           'Crimes dolosos contra a vida: Tribunal do Júri (Art. 5º XXXVIII CF). Latrocínio é crime contra o patrimônio e vai ao juiz singular (Súmula 603 STF). Crime doloso contra a vida praticado por PM contra civil NÃO vai à Justiça Militar: vai para o Tribunal do JÚRI, na Justiça Comum!',
+          'Nos crimes dolosos contra a vida, o STJ admite o foro do local da conduta quando isso facilita a prova.',
         ],
       },
       {
@@ -272,6 +276,7 @@ export const TEORIA_APROFUNDAMENTO_CPP: Record<string, ConteudoAprofundadoTopico
         pontosChave: [
           'Reconhecimento fotográfico ou por WhatsApp SEM alinhamento com semelhantes é NULO como prova única de condenação e NÃO pode ser convalidado em juízo apenas pela confirmação da vítima (efeito indutivo da memória falsa!).',
           'Livre Convencimento Motivado (Art. 155 CPP): O juiz NÃO pode fundamentar condenação EXCLUSIVAMENTE nos elementos colhidos no inquérito policial, ressalvadas as provas cautelares, não repetíveis e antecipadas (ex: exame de corpo de delito necroscópico, interceptação telefônica).',
+          'Reconhecimento irregular também não basta para decretar a prisão preventiva.',
         ],
       },
     ],
@@ -360,6 +365,9 @@ export const TEORIA_APROFUNDAMENTO_CPP: Record<string, ConteudoAprofundadoTopico
           'Habeas Corpus (Art. 647 CPP / Art. 5º LXVIII CF): protege exclusivamente a LIBERDADE DE LOCOMOÇÃO (não cabe para pena de multa isolada, suspensão da CNH ou perda de cargo público — Súmulas 693 e 694 do STF!). Admite impetração sem advogado e por qualquer pessoa.',
           'Princípio da Fungibilidade Recursal (Art. 579 CPP): salvo má-fé, a parte não será prejudicada pela interposição de um recurso por outro — desde que observado o prazo do recurso correto (jurisprudência majoritária exige ausência de erro grosseiro/tempestividade!).',
           'Vedação à "Reformatio in Pejus" (Art. 617 CPP): em recurso EXCLUSIVO da defesa, o tribunal NÃO pode agravar a situação do réu (nem mesmo para reconhecer nulidade absoluta desfavorável não recorrida pelo MP — Súmula 160 STF!).',
+          'Contra impronúncia e absolvição sumária no júri cabe apelação (art. 416), e não RESE.',
+          'Revisão criminal: ação exclusiva da defesa, sem prazo, cabível até depois da morte do condenado.',
+          'Punição disciplinar militar: o habeas corpus só examina a legalidade, e não o mérito (CF, art. 142, § 2º). Extinta a pena privativa de liberdade, não cabe habeas corpus (Súmula 695 do STF).',
         ],
       },
     ],

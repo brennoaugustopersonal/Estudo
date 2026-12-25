@@ -19,10 +19,12 @@ export const TEORIA_APROFUNDAMENTO_CONTAB: Record<string, ConteudoAprofundadoTop
       {
         titulo: '2. Classificação dos Fatos Contábeis: Permutativos, Modificativos e Mistos',
         conteudo:
-          'Os Fatos Contábeis alteram o patrimônio e dividem-se em 3 espécies obrigatórias na PF: (1) FATOS PERMUTATIVOS (Qualitativos): alteram apenas a composição qualitativa entre Ativo e Passivo, SEM alterar o valor do Patrimônio Líquido (ex: compra de mercadoria à vista ou a prazo, pagamento de fornecedor com caixa, transferência entre contas bancárias, capitalização de lucros dentro do PL!); (2) FATOS MODIFICATIVOS (Quantitativos): alteram o montante do Patrimônio Líquido para mais (Modificativo Aumentativo — ex: receita ganha, integralização de capital em dinheiro) ou para menos (Modificativo Diminutivo — ex: despesa incorrida, pagamento de salários do mês); (3) FATOS MISTOS (Compostos): combinam permuta patrimonial + alteração simultânea do PL (ex: pagamento de duplicata COM desconto obtido → Misto Aumentativo! Recebimento de cliente COM desconto concedido ou pagamento de dívida COM juros → Misto Diminutivo!).',
+          'Os Fatos Contábeis alteram o patrimônio e dividem-se em 3 espécies: (1) FATOS PERMUTATIVOS (Qualitativos): alteram apenas a composição qualitativa entre Ativo e Passivo, SEM alterar o valor do Patrimônio Líquido (ex: compra de mercadoria à vista ou a prazo, pagamento de fornecedor com caixa, transferência entre contas bancárias, capitalização de lucros dentro do PL!); (2) FATOS MODIFICATIVOS (Quantitativos): alteram o montante do Patrimônio Líquido para mais (Modificativo Aumentativo — ex: receita ganha, integralização de capital em dinheiro) ou para menos (Modificativo Diminutivo — ex: despesa incorrida, pagamento de salários do mês); (3) FATOS MISTOS (Compostos): combinam permuta patrimonial + alteração simultânea do PL (ex: pagamento de duplicata COM desconto obtido → Misto Aumentativo! Recebimento de cliente COM desconto concedido ou pagamento de dívida COM juros → Misto Diminutivo!).',
         pontosChave: [
           'Pegadinha de Compra à Vista vs Despesa: Compra de mercadoria para revenda à vista ou máquina à vista NÃO é despesa — é Fato PERMUTATIVO (sai Caixa/Ativo, entra Estoque ou Imobilizado/Ativo)! Já o pagamento de aluguel do mês ou conta de luz é Fato Modificativo Diminutivo (Despesa!).',
           'A integralização (ou aumento) de capital social pelos sócios com entrega de dinheiro ou imóveis é Fato Modificativo Aumentativo (pois o PL aumenta!). Já a mera SUBSCRIÇÃO de capital cria Capital Social (+) e Capital a Integralizar (-) no mesmo PL → debate doutrinário clássico: na prática contábil com integralização imediata é Modificativo Aumentativo; subscrição sem integralização ainda mantém PL líquido inalterado!',
+          'Aumento de capital com reservas é fato permutativo: o total do PL não muda.',
+          'Venda de mercadoria com lucro ou com prejuízo é fato misto.',
         ],
       },
     ],
@@ -95,6 +97,7 @@ export const TEORIA_APROFUNDAMENTO_CONTAB: Record<string, ConteudoAprofundadoTop
           'ATENÇÃO À REVOGAÇÃO HISTÓRICA (Lei 11.941/09): NÃO existem mais os grupos "Ativo Permanente", "Ativo Diferido" e "Resultados de Exercícios Futuros"! Tudo foi absorvido pelo Ativo Não Circulante (Intangível/Imobilizado) e Passivo Não Circulante (Receitas Diferidas)!',
           'Ordem das contas no Ativo: ordem DECRESCENTE de grau de LIQUIDEZ (do Caixa/Bancos até o Intangível)! Ordem no Passivo: ordem DECRESCENTE de EXIGIBILIDADE (vencimentos mais curtos primeiro até o PL menos exigível)!',
           'Empréstimos e adiantamentos concedidos a diretores, sócios, acionistas ou empresas coligadas/controladas que NÃO constituam negócios usuais da companhia (Art. 179, II Lei 6.404): classificam-se SEMPRE no ATIVO NÃO CIRCULANTE REALIZÁVEL A LONGO PRAZO, ainda que tenham vencimento inferior a 90 dias!',
+          'Ajustes de Avaliação Patrimonial podem ter saldo devedor ou credor dentro do Patrimônio Líquido.',
         ],
       },
       {
@@ -104,6 +107,8 @@ export const TEORIA_APROFUNDAMENTO_CONTAB: Record<string, ConteudoAprofundadoTop
         pontosChave: [
           'CUIDADO COM DESCONTOS NA DRE: Desconto INCONDICIONAL (comercial, dado direto na nota fiscal sem condição de prazo) é DEDUÇÃO DA RECEITA BRUTA (para o vendedor) ou redutor do custo de compra (para o comprador)! Já o Desconto CONDICIONAL (financeiro, obtido/concedido por pagamento antecipado de boleto) vai para RECEITA FINANCEIRA ou DESPESA FINANCEIRA!',
           'Reserva de Lucros: Reserva Legal = 5% do Lucro Líquido do exercício, até atingir 20% do Capital Social (ou facultativa se Reserva Legal + Reservas de Capital atingir 30% do Capital Social — Art. 193 Lei 6.404)!',
+          'As participações são calculadas nessa ordem, sobre o lucro que resta depois dos prejuízos acumulados e da provisão para o imposto de renda (Lei 6.404/76, arts. 189 e 190).',
+          'Ganho ou perda na venda de imobilizado entra em outras receitas e despesas, antes do LAIR.',
         ],
       },
     ],
@@ -175,6 +180,7 @@ export const TEORIA_APROFUNDAMENTO_CONTAB: Record<string, ConteudoAprofundadoTop
         pontosChave: [
           'Fórmula Mestra do CMV: `CMV = Estoque Inicial (EI) + Compras Líquidas (CL) - Estoque Final (EF)`! (Compras Líquidas = Compras Brutas + Fretes/Seguros s/ Compra - Tributos Recuperáveis - Devoluções/Abatimentos/Descontos Incondicionais obtidos!).',
           'Tributos RECUPERÁVEIS (ex: ICMS/IPI quando a empresa é contribuinte com crédito) NÃO integram o custo do estoque (vão para "Tributos a Recuperar" no Ativo); tributos NÃO recuperáveis (como IPI em revenda comercial comum) INTEGRAM o custo do estoque!',
+          'Frete sobre compras soma ao custo do estoque. Frete sobre vendas é despesa comercial.',
         ],
       },
       {
@@ -255,6 +261,7 @@ export const TEORIA_APROFUNDAMENTO_CONTAB: Record<string, ConteudoAprofundadoTop
         pontosChave: [
           'As 4 Fórmulas de Lançamento no Diário: 1ª Fórmula (1D para 1C — "11"); 2ª Fórmula (1D para vários C — "12"); 3ª Fórmula (vários D para 1C — "21"); 4ª Fórmula (vários D para vários C — "22")!',
           'Mecanismos de Correção de Erros de Escrituração: ESTORNO (lançamento inverso completo cancelando o errado), TRANSFERÊNCIA (corrige apenas a conta trocada) e COMPLEMENTAÇÃO (ajusta a diferença de valor, para mais ou para menos). É PROIBIDA rasura, emenda ou entrelinha!',
+          'O balancete também fecha quando o valor errado foi lançado igual nos dois lados.',
         ],
       },
       {
@@ -326,6 +333,8 @@ export const TEORIA_APROFUNDAMENTO_CONTAB: Record<string, ConteudoAprofundadoTop
         pontosChave: [
           'Cuidado com IPI na Venda vs ICMS na Venda (Faturamento Bruto vs Receita Bruta!): Na indústria contribuinte de IPI, o IPI é destacado "por fora" e compõe o Faturamento Bruto (não entra na Receita Bruta nem se abate dela segundo a contabilização clássica societária — é repassado direto a IPI a Recolher!). Já o ICMS é "por dentro" → entra na Receita Bruta e sai nas Deduções!',
           'Abatimento s/ Compra (desconto concedido posteriormente por defeito/avaria sem devolver a mercadoria física) reduz diretamente o saldo de Estoques (ou soma como redutora das compras); Devolução de Venda anula receita e faz o custo retornar ao estoque!',
+          'Na indústria que compra insumo, ICMS e IPI são, em regra, recuperáveis e ficam fora do custo.',
+          'Só a devolução de compra exige estorno do imposto recuperável. O abatimento, não.',
         ],
       },
       {
@@ -335,6 +344,7 @@ export const TEORIA_APROFUNDAMENTO_CONTAB: Record<string, ConteudoAprofundadoTop
         pontosChave: [
           'Quando o frete s/ compra tiver ICMS destacado recuperável para a transportadora/empresa no regime não cumulativo, também se recupera o ICMS do frete; sem indicação na questão, some frete direto ao custo!',
           'Comissão paga aos vendedores na venda de mercadorias NÃO compõe o CMV — é Despesa de Vendas (Comercial) na DRE!',
+          'Com preços em alta: lucro pelo PEPS > MPM > UEPS. Com preços em queda, a ordem se inverte.',
         ],
       },
     ],
@@ -397,6 +407,8 @@ export const TEORIA_APROFUNDAMENTO_CONTAB: Record<string, ConteudoAprofundadoTop
         pontosChave: [
           'TESTE DE IMPAIRMENT (CPC 01): Compara-se o Valor Contábil Líquido (`Custo - Depreciação Acumulada - Perda Acumulada`) com o VALOR RECUPERÁVEL! `Valor Recuperável = MAIOR entre: (1) Valor Justo líquido de despesas de venda e (2) Valor em Uso (fluxo de caixa descontado)`! Se `Valor Contábil > Valor Recuperável`, registra-se PERDA POR DESVALORIZAÇÃO (Impairment) imediatamente no Resultado!',
           'Goodwill (Ágio por expectativa de rentabilidade futura gerado INTERNAMENTE pela própria empresa) NUNCA é reconhecido no Ativo Intangível! Só se reconhece goodwill ADQUIRIDO em combinação de negócios (compra de outra empresa)!',
+          'O goodwill comprado não é amortizado: passa por teste anual de recuperabilidade.',
+          'A perda por impairment do goodwill nunca é revertida.',
         ],
       },
       {
@@ -474,6 +486,8 @@ export const TEORIA_APROFUNDAMENTO_CONTAB: Record<string, ConteudoAprofundadoTop
           'CUIDADO NO MÉTODO INDIRETO DA DFC: Na variação do capital de giro dentro do FCO: `Aumento de Ativo Operacional (ex: Contas a Receber / Estoques) = SUBTRAI do Lucro` (prendeu caixa!); `Aumento de Passivo Operacional (ex: Fornecedores / Salários a Pagar) = SOMA ao Lucro` (financiou/poupou caixa!)!',
           'Transações que NÃO envolvem caixa (ex: compra de máquina 100% a prazo para pagar no ano seguinte, aumento de capital com integralização de terreno, conversão de dívida em ações) NÃO ENTRAM NA DFC — são apenas divulgadas em NOTAS EXPLICATIVAS!',
           'DVA (Demonstração do Valor Adicionado — obrigatória apenas para companhias ABERTAS!): mostra a riqueza gerada (Valor Adicionado = Receitas - Insumos de Terceiros - Depreciação + VA Recebido em Transferência) e sua distribuição em 4 grupos: Pessoal, Impostos/Taxas/Contribuições, Remuneração de Capitais de Terceiros (Juros/Aluguéis!) e Remuneração de Capitais Próprios (Dividendos/JCP/Lucros Retidos)!',
+          'Os métodos direto e indireto só diferem nas atividades operacionais. Investimento e financiamento ficam iguais nos dois.',
+          'Venda de imobilizado com lucro: o ganho sai do fluxo operacional, e o valor total recebido entra no de investimento.',
         ],
       },
       {
@@ -483,6 +497,7 @@ export const TEORIA_APROFUNDAMENTO_CONTAB: Record<string, ConteudoAprofundadoTop
         pontosChave: [
           'Atenção: O pagamento de uma dívida de curto prazo à vista quando a Liquidez Corrente já era MAIOR que 1 (`AC > PC`) faz a Liquidez Corrente AUMENTAR ainda mais (ex: `200/100 = 2,0` → paga 50 → `150/50 = 3,0`!) sem alterar o Capital Circulante Líquido (`CCL = 200-100 = 100 = 150-50`)!',
           'Na DVA, o aluguel pago a terceiros entra como distribuição de "Remuneração de Capitais de Terceiros" (junto com juros passivos), e NÃO como insumo adquirido de terceiros!',
+          'Índice de liquidez maior que 1 indica folga para pagar as obrigações daquele prazo.',
         ],
       },
     ],

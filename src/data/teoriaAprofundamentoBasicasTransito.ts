@@ -19,6 +19,7 @@ export const TEORIA_APROFUNDAMENTO_BASICAS_TRANSITO: Record<string, ConteudoApro
         pontosChave: [
           '"A distância": só recebe crase se vier DETERMINADA ("Ficou à distância de 50 metros") ou no sentido de "à distância de"; indeterminada não leva crase ("Ensino a distância", "Observou a distância").',
           '"À moda de": sempre com crase mesmo antes de palavra masculina se subentendida a expressão ("Gol à [moda de] Pelé", "Bife à milanesa").',
+          '"À medida que" indica proporção; "na medida em que" indica causa.',
         ],
       },
       {
@@ -28,6 +29,8 @@ export const TEORIA_APROFUNDAMENTO_BASICAS_TRANSITO: Record<string, ConteudoApro
         pontosChave: [
           'Casa / Terra: Sem especificação = SEM crase ("Voltou a casa cedo", "Os marinheiros desceram a terra"). Especificadas = COM crase ("Voltou à casa dos pais", "Chegou à terra natal").',
           'CEBRASPE cobra reescrita: se o enunciado diz que a retirada do acento grave mantém a correção gramatical, só será verdadeira se o caso for FACULTATIVO OU se a alteração mudar o artigo sem erro sintático (mas cuidado com alteração de sentido!).',
+          'Lugares: "Vou a, volto da: crase há. Vou a, volto de: crase pra quê?" (à Bahia; a Brasília).',
+          'Lugar especificado leva crase: "Vou à Brasília dos grandes monumentos".',
         ],
       },
     ],
@@ -99,6 +102,8 @@ export const TEORIA_APROFUNDAMENTO_BASICAS_TRANSITO: Record<string, ConteudoApro
         pontosChave: [
           '"Menos" e "alerta" são invariáveis ("menos ocorrências", "os policiais ficaram alerta").',
           '"Haja vista": pode ficar invariável ("haja vista os fatos") ou concordar sem preposição ("hajam vista os fatos").',
+          'Teste do "bastante": troque por "muito". Se a troca variar ("muitas provas"), "bastante" também varia ("bastantes provas").',
+          '"Meio" varia quando quer dizer metade ("meia hora") e não varia quando quer dizer um pouco ("ela ficou meio confusa").',
         ],
       },
     ],
@@ -164,6 +169,7 @@ export const TEORIA_APROFUNDAMENTO_BASICAS_TRANSITO: Record<string, ConteudoApro
           '"Posto que" e "Conquanto" têm valor CONCESSIVO (= embora) — exigem subjuntivo e se confundem com "já que" e "portanto".',
           '"Porquanto" tem valor CAUSAL/EXPLICATIVO (= porque, visto que) — nunca concessivo!',
           '"Pois" antes do verbo = explicativo (= porque); "Pois" POSPOSTO ao verbo entre vírgulas = CONCLUSIVO (= portanto)! Ex.: "Estudou muito; merece, pois, aprovação."',
+          '"Onde" indica lugar físico; "aonde" acompanha verbo de movimento que pede "a". Para situação ou ideia, use "em que" ou "no qual".',
         ],
       },
       {
@@ -172,6 +178,7 @@ export const TEORIA_APROFUNDAMENTO_BASICAS_TRANSITO: Record<string, ConteudoApro
           'Questões de reescrita cobram DUAS condições simultâneas (se o enunciado pedir ambas): (1) Correção Gramatical (ortografia, pontuação, regência, crase, concordância, colocação pronominal); e (2) Preservação do Sentido Original. Nunca analise apenas uma! Exemplos clássicos de alteração de sentido que mantêm a gramática correta (mas tornam o item ERRADO por mudar o sentido): trocar vírgula de oração adjetiva explicativa para restritiva (e vice-versa); trocar voz ativa por passiva alterando o sujeito agente quando necessário; substituir conjunção adversativa ("mas", que dá ênfase à 2ª ideia) por concessiva ("embora", que subordina a ideia); trocar "se" condicional por "quando" temporal.',
         pontosChave: [
           'Antes de validar uma reescrita: verifique 1º se há erro de crase/concordância/vírgula entre sujeito e verbo; 2º se os sujeitos/verbos/conectivos preservaram exatamente o mesmo sentido lógico.',
+          '"Embora" pede subjuntivo; "apesar de" pede infinitivo ou substantivo.',
         ],
       },
     ],
@@ -228,6 +235,9 @@ export const TEORIA_APROFUNDAMENTO_BASICAS_TRANSITO: Record<string, ConteudoApro
         pontosChave: [
           'Súmula 510 STJ: A liberação do veículo retido apenas por transporte irregular de passageiros não está condicionada ao pagamento de multas e despesas (regra geral: despesas de estada e remoção limitam-se a até 6 meses para remoção/leilão — Art. 328 CTB).',
           'Agente de trânsito NUNCA "apreende veículo" (a penalidade de apreensão do veículo foi revogada do CTB em 2016) e NUNCA aplica "multa no local" (ele lavra o AIT!).',
+          'Lâmpada queimada, sozinha, gera multa por infração média, sem retenção (art. 230, XXII).',
+          'Veículo não reclamado em 60 dias pode ir a leilão (art. 328).',
+          'Desconto no pagamento até o vencimento (art. 284): 20% na regra geral; 40% para quem usa a notificação eletrônica e abre mão de defesa e recurso.',
         ],
       },
       {
@@ -283,12 +293,13 @@ export const TEORIA_APROFUNDAMENTO_BASICAS_TRANSITO: Record<string, ConteudoApro
   'ctb-alcool-recusa-crimes': {
     secoesDoutrina: [
       {
-        titulo: '1. Dupla Órbita da Alcoolemia: Infração Administrativa (165 / 165-A) vs Crime (Art. 306)',
-        conteudo:
-          'O tratamento jurídico da alcoolemia no Brasil exige separar a esfera ADMINISTRATIVA (Arts. 165 e 165-A CTB) da esfera PENAL (Art. 306 CTB). Na esfera administrativa, dirigir sob influência de álcool (Art. 165) ou RECUSAR-SE a ser submetido a teste, exame clínico ou perícia que certifique a influência (Art. 165-A) configuram INFRAÇÕES GRAVÍSSIMAS autônomas com penalidade idêntica: multa multiplicada por 10 (R$ 2.934,70 — dobrada na reincidência em 12 meses!) + suspensão do direito de dirigir por 12 meses + retenção do veículo até a apresentação de condutor habilitado. O CTB também prevê o recolhimento da habilitação, mas a Resolução CONTRAN nº 1.031/2026 (art. 12) diz que o agente não o promove. Não há margem administrativa de tolerância: qualquer concentração ≥ 0,05 mg/L no ar alveolar (descontado o erro máximo admissível do etilômetro — 0,04 mg/L na Resolução CONTRAN vigente) já caracteriza a infração administrativa!',
+        titulo: 'Tolerância Zero (Art. 165) vs. Recusa ao Bafômetro (Art. 165-A) vs. Crime (Art. 306)',
+        conteudo: 'Domine a tabela de três degraus da Lei Seca: (1) Infração administrativa art. 165 (dirigir sob influência de álcool/substância psicoativa): qualquer concentração de álcool ≥ 0,05 mg/L no etilômetro (descontada a margem de erro metrológico de 0,04 mg/L do Inmetro!) ou pelo menos dois sinais de alteração psicomotora → gravíssima × 10 (R$ 2.934,70), suspensão de 12 meses e retenção do veículo até condutor habilitado. O CTB ainda prevê o recolhimento da CNH, mas o art. 12 da Resolução CONTRAN nº 1.031/2026 diz que o agente não o promove. Se reincidente em 12 meses → multa × 20 (R$ 5.869,40) e cassação! (2) Recusa ao teste (art. 165-A): MESMAS penalidades e medidas do art. 165! No Tema 1.079 da Repercussão Geral (STF), foi declarada CONSTITUCIONAL a multa do art. 165-A (não viola o direito ao silêncio/nemo tenetur). (3) Crime de embriaguez ao volante (art. 306): exige concentração ≥ 0,34 mg/L no etilômetro (0,3 mg/L após desconto) ou ≥ 6 dg/L de sangue ou sinais comprovados de capacidade psicomotora alterada — detenção de 6 meses a 3 anos, multa e suspensão/proibição.',
         pontosChave: [
-          'STF Tema 1.079 (ADI 4103): Declarou 100% CONSTITUCIONAL o Art. 165-A do CTB — a multa e suspensão pela recusa ao bafômetro NÃO violam o direito de não autoincriminação (nemo tenetur se detegere).',
-          'A recusa ao bafômetro (Art. 165-A) gera punição administrativa idêntica à do Art. 165, mas NÃO autoriza prisão em flagrante pelo crime do Art. 306 sem outras provas de embriaguez!',
+          'Etilômetro: 0,00–0,04 mg/L (margem de erro = nada); 0,05–0,33 mg/L (só infração adm.); ≥0,34 mg/L (infração adm. + CRIME art. 306!).',
+          'STF Tema 1.079: art. 165-A (multa pela recusa) é CONSTITUCIONAL!',
+          'Crime do art. 306: perigo ABSTRATO (não exige manobra em zigue-zague nem acidente para se consumar).',
+          'A recusa ao teste não autoriza, sozinha, a prisão em flagrante pelo crime do art. 306: é preciso outra prova da embriaguez.',
         ],
       },
       {
@@ -363,6 +374,7 @@ export const TEORIA_APROFUNDAMENTO_BASICAS_TRANSITO: Record<string, ConteudoApro
         pontosChave: [
           'Data de fundação: 16 de julho de 1852 (e elevação a cidade em 22 de abril de 1924).',
           'Principal eixo natural fundador: Rio Tocantins (limite natural entre o Maranhão e o estado do Tocantins, antiga porção norte de Goiás).',
+          '27/08/1856: elevação a Vila Nova da Imperatriz, desmembrada de Chapada, atual Grajaú. A elevação a cidade, em 1924, foi no governo Godofredo Viana.',
         ],
       },
       {
@@ -372,6 +384,8 @@ export const TEORIA_APROFUNDAMENTO_BASICAS_TRANSITO: Record<string, ConteudoApro
         pontosChave: [
           'A construção da BR-010 (Belém-Brasília) foi o maior catalisador do crescimento urbano de Imperatriz no século XX.',
           'Imperatriz exerce influência direta sobre a Região Tocantina maranhense e municípios vizinhos do Pará (Marabá/Dom Eliseu) e Tocantins (Bico do Papagaio).',
+          'Até a década de 1950, o rio Tocantins ligava a cidade a Belém: babaçu, gado e borracha desciam por ele, e o contato com São Luís era pequeno.',
+          'A Belém–Brasília trouxe migrantes do Piauí, do Ceará, de Pernambuco, de Goiás e de Minas Gerais.',
         ],
       },
       {

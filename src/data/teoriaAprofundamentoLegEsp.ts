@@ -13,6 +13,7 @@ export const TEORIA_APROFUNDAMENTO_LEG_ESP: Record<string, ConteudoAprofundadoTo
         pontosChave: [
           'Regime inicial de cumprimento de pena: O STF (HC 111.840) declarou INCONSTITUCIONAL a obrigatoriedade do regime inicial fechado (o juiz fixa o regime conforme o Art. 33 do CP!). Antes disso, a Súmula Vinculante 26 já tratava da inconstitucionalidade do regime integralmente fechado, que impedia a progressão.',
           'Inclusões recentes no rol (2019–2026): Feminicídio autônomo (Art. 121-A CP), homicídio funcional qualificado contra agente de segurança pública/familiares, roubo circunstanciado pela restrição de liberdade ou arma de fogo (permitido/restrito/proibido), extorsão qualificada pela restrição/lesão/morte, tráfico de criança ou adolescente, furto qualificado por emprego de explosivo, porte/posse ilegal de arma de uso PROIBIDO e crimes do ECA (Lei 14.811/24)! Em 2025 e 2026 entraram a lesão gravíssima ou seguida de morte em instituição de ensino (Lei 15.159/2025), o vicaricídio (art. 121-B do CP, Lei 15.384/2026) e o domínio social estruturado (Lei 15.358/2026).',
+          'Lei nº 14.811/2024, contra criança e adolescente: sequestro de menor de 18 anos, tráfico de pessoas e indução ao suicídio pela internet.',
         ],
       },
       {
@@ -92,6 +93,7 @@ export const TEORIA_APROFUNDAMENTO_LEG_ESP: Record<string, ConteudoAprofundadoTo
           'Aumento de pena (+1/6 a +1/3): cometida por agente público, contra criança, gestante, portador de deficiência, adolescente ou maior de 60 anos, ou mediante sequestro.',
           'Efeitos automáticos da condenação (Art. 1º, § 5º): PERDA DO CARGO/FUNÇÃO/EMPREGO PÚBLICO e interdição para seu exercício pelo DOBRO do prazo da pena aplicada (efeito automático — independe de motivação expressa na sentença, ao contrário do Abuso de Autoridade!).',
           'Extraterritorialidade (Art. 2º): aplica-se a lei brasileira ainda que o crime não tenha sido cometido no território nacional, sendo a vítima brasileira OU encontrando-se o agente em local sob jurisdição brasileira.',
+          'Pela pena menor, a doutrina majoritária não equipara a tortura por omissão a crime hediondo.',
         ],
       },
       {
@@ -102,6 +104,7 @@ export const TEORIA_APROFUNDAMENTO_LEG_ESP: Record<string, ConteudoAprofundadoTo
           'Causa de aumento no Art. 2º-A, parágrafo único: pena aumenta de METADE (+1/2) se a injúria racial for cometida mediante concurso de 2 ou mais pessoas!',
           'Recreativa (Art. 20-A): o racismo recreativo (contexto de descontração, humor, diversão) é causa de AUMENTO de pena de 1/3 até a metade!',
           'Homotransfobia (STF ADO 26 / MI 4733): condutas homofóbicas e transfóbicas equiparam-se ao crime de racismo da Lei 7.716/89 enquanto o Congresso não legislar.',
+          'Antes da lei nova, o STF já considerava a injúria racial imprescritível (HC 154.248).',
         ],
       },
     ],
@@ -179,6 +182,7 @@ export const TEORIA_APROFUNDAMENTO_LEG_ESP: Record<string, ConteudoAprofundadoTo
           'Aumento de pena até a METADE (+1/2): se houver emprego de arma de fogo na atuação da ORCRIM! Agravada para quem exerce o comando individual ou coletivo da organização!',
           'Vedação de progressão para quem mantém o vínculo (Art. 2º, § 9º — Pacote Anticrime): o condenado por integrar organização criminosa ou por crime praticado por meio de ORCRIM NÃO poderá progredir de regime ou obter livramento condicional caso haja elementos probatórios que indiquem a manutenção do vínculo associativo! E líderes de ORCRIM armada iniciam cumprimento em estabelecimento penal de segurança máxima!',
           'Funcionário público envolvido: juiz pode determinar afastamento cautelar do cargo sem prejuízo da remuneração; condenação gera perda automática do cargo e interdição de 8 ANOS subsequentes ao cumprimento da pena!',
+          'Associação para o tráfico (Lei nº 11.343/2006, art. 35): bastam 2 pessoas.',
         ],
       },
       {
@@ -188,6 +192,7 @@ export const TEORIA_APROFUNDAMENTO_LEG_ESP: Record<string, ConteudoAprofundadoTo
         pontosChave: [
           'Delegado de Polícia e Colaboração Premiada (STF ADI 5508): O Delegado de Polícia PODE celebrar acordo de colaboração premiada nos autos do inquérito policial (mediante manifestação do MP antes da homologação judicial)!',
           'Juiz NÃO participa das negociações da colaboração premiada (Art. 4º, § 6º) e NÃO pode proferir sentença condenatória baseada EXCLUSIVAMENTE nas declarações do colaborador (regra de corroboração — Art. 4º, § 16)!',
+          'Infiltração virtual de agentes: até 6 meses, com renovações, sem passar de 720 dias no total (art. 10-A, § 4º).',
         ],
       },
     ],
@@ -360,6 +365,7 @@ export const TEORIA_APROFUNDAMENTO_LEG_ESP: Record<string, ConteudoAprofundadoTo
         pontosChave: [
           'Reincidência ESPECÍFICA em crime hediondo/equiparado proíbe o livramento condicional (Art. 83, V CP), mesmo sem resultado morte!',
           'A organização criminosa voltada à prática de crime hediondo ou equiparado torna o próprio crime do Art. 2º da Lei 12.850/13 HEDIONDO!',
+          'Prisão temporária: 30 dias, prorrogáveis por mais 30 em caso de extrema e comprovada necessidade (art. 2º, § 4º).',
         ],
       },
     ],
@@ -441,6 +447,7 @@ export const TEORIA_APROFUNDAMENTO_LEG_ESP: Record<string, ConteudoAprofundadoTo
         pontosChave: [
           'STF Tema 990 (RE 1.055.941): É constitucional o compartilhamento dos relatórios de inteligência financeira da UIF/COAF (e da Receita Federal) com órgãos de persecução penal (MP e Polícia), SEM prévia autorização judicial! A requisição direta do relatório pela polícia ou pelo MP é outra discussão (Tema 1.404), e uma liminar do relator, de 27/3/2026, só a admite em procedimento formal já aberto.',
           'Causa de aumento de 1/3 a 2/3 na lavagem (Art. 1º, § 4º): se cometida de forma REITERADA, por intermédio de organização criminosa OU por meio da utilização de ATIVO VIRTUAL (criptomoedas — Lei 14.478/22!).',
+          'A lavagem também admite ação controlada e colaboração, com redução de 1/3 a 2/3, perdão judicial ou regime mais brando.',
         ],
       },
     ],

@@ -13,6 +13,9 @@ export const TEORIA_APROFUNDAMENTO_PENAL: Record<string, ConteudoAprofundadoTopi
         pontosChave: [
           'Pacote Antifeminicídio (2024): progressão de regime mais rigorosa no feminicídio (55% em 2024 e 75% desde a Lei 15.358/2026, se primário, vedado livramento condicional!) e transferência para presídio de outro Estado, inclusive da União, de quem ameaçar a vítima ou os familiares (art. 86, § 4º, da LEP).',
           'Homicídio Privilegiado-Qualificado (híbrido): É POSSÍVEL coexistirem desde que a qualificadora seja de natureza OBJETIVA (ex: motivo de relevante valor moral + meio cruel/asfixia) — continua sendo crime NÃO HEDIONDO (STJ).',
+          'O feminicídio é crime hediondo, e o condenado não tem direito a visita íntima.',
+          'A Lei nº 14.994/2024 também agravou a lesão corporal, a ameaça e os crimes contra a honra praticados por razões da condição do sexo feminino.',
+          'Efeitos da condenação (CP, art. 92, § 2º): perda do cargo e do poder familiar e proibição de nomeação até o fim da pena.',
         ],
       },
       {
@@ -94,6 +97,8 @@ export const TEORIA_APROFUNDAMENTO_PENAL: Record<string, ConteudoAprofundadoTopi
           'Roubo Próprio (Art. 157, caput): violência/grave ameaça ANTES ou DURANTE a subtração. Roubo Impróprio (Art. 157, § 1º): agente subtrai sem violência e, LOGO DEPOIS, emprega violência/grave ameaça para assegurar a impunidade ou a detenção da coisa.',
           'Aumento de pena no Roubo pós-Pacote Anticrime: emprego de arma BRANCA = +1/3 até 1/2 (Art. 157, § 2º, VII); emprego de arma de fogo de USO PERMITIDO = +2/3 (§ 2º-A, I); emprego de arma de fogo de USO RESTRITO OU PROIBIDO = pena em DOBRO (§ 2º-B)!',
           'Furto mediante fraude (Art. 155 § 4º II) vs Estelionato (Art. 171): No furto com fraude, a fraude distrai a vítima para o agente SUBTRAIR sem ela perceber; no estelionato, a fraude engana a vítima para ELA MESMA ENTREGAR voluntariamente o bem.',
+          'Súmula 442 do STJ: não se aplica ao furto qualificado pelo concurso de agentes a majorante do roubo.',
+          'Súmula 443 do STJ: o aumento na terceira fase do roubo exige fundamentação concreta; não basta contar as majorantes.',
         ],
       },
       {
@@ -203,6 +208,7 @@ export const TEORIA_APROFUNDAMENTO_PENAL: Record<string, ConteudoAprofundadoTopi
           'Participação de menor importância (§ 1º Art. 29): diminui a pena de 1/6 a 1/3.',
           'Cooperação dolosamente distinta / Desvio subjetivo de condutas (§ 2º Art. 29): se um comparsa quis participar de crime MENOS grave (ex: combinou só um furto e o parceiro matou o vigia sem seu conhecimento), aplica-se a pena do crime menos grave — aumentada até metade caso o resultado mais grave fosse PREVISÍVEL.',
           'Art. 30 CP: NÃO se comunicam as circunstâncias/condições de caráter PESSOAL (subjetivas, ex: reincidência, motivo fútil), SALVO quando elementares do crime (ex: ser funcionário público no peculato!).',
+          'Exceções pluralísticas (cada um responde por um crime): gestante (art. 124) e terceiro que faz o aborto (art. 126); corrupção passiva (art. 317) e ativa (art. 333); descaminho ou contrabando (arts. 334 e 334-A) e facilitação (art. 318).',
         ],
       },
     ],
@@ -280,6 +286,7 @@ export const TEORIA_APROFUNDAMENTO_PENAL: Record<string, ConteudoAprofundadoTopi
           'Mnemônico LUTA: Lugar = Ubiquidade; Tempo = Atividade.',
           'Súmula 711 STF: A lei penal mais grave aplica-se ao crime CONTINUADO ou ao crime PERMANENTE (ex: extorsão mediante sequestro, tráfico em depósito), se a sua vigência é anterior à cessação da continuidade ou da permanência!',
           'Leis excepcionais e temporárias (Art. 3º CP): possuem ULTRATIVIDADE (aplicam-se aos fatos praticados durante sua vigência mesmo depois de revogado ou encerrado o período!).',
+          'Exemplo: quem atira aos 17 anos responde pelo ECA, mesmo que a vítima morra depois que o autor fez 18. Vale o momento da ação (art. 4º).',
         ],
       },
       {
@@ -365,6 +372,7 @@ export const TEORIA_APROFUNDAMENTO_PENAL: Record<string, ConteudoAprofundadoTopi
         pontosChave: [
           'Arrependimento Posterior (Art. 16 CP): Crime SEM violência ou grave ameaça, dano reparado ou coisa restituída até o RECEBIMENTO da denúncia/queixa → NÃO exclui o crime, mas reduz a pena de 1/3 a 2/3!',
           'Crime Impossível (Art. 17 CP): ineficácia ABSOLUTA do meio ou impropriedade ABSOLUTA do objeto (ex: arma quebrada sem percussor ou atirar em cadáver já morto). Se a ineficácia for RELATIVA (ex: câmera no mercado, revólver que falha na primeira tentativa), há crime TENTADO!',
+          'Desistência voluntária e arrependimento eficaz exigem voluntariedade, e não espontaneidade: vale a desistência a conselho de outra pessoa.',
         ],
       },
       {
@@ -374,6 +382,7 @@ export const TEORIA_APROFUNDAMENTO_PENAL: Record<string, ConteudoAprofundadoTopi
         pontosChave: [
           'Erro sobre a pessoa ("error in persona" — Art. 20 § 3º): considera as qualidades da vítima VIRTUAL (a quem queria atingir), e não da vítima real acertada.',
           'Aberratio Ictus (erro na execução — Art. 73 CP): por erro de pontaria, acerta pessoa diversa — aplicam-se também as qualidades da vítima pretendida! Se atingir ambas = concurso formal de crimes.',
+          'O erro acidental não exclui dolo nem culpa. No dolo geral (aberratio causae), o engano sobre a causa não muda o resultado pretendido.',
         ],
       },
     ],
@@ -531,6 +540,7 @@ export const TEORIA_APROFUNDAMENTO_PENAL: Record<string, ConteudoAprofundadoTopi
           'Súmula 438 STJ: É inadmissível a extinção da punibilidade pela prescrição da pretensão punitiva com fundamento em pena hipotética (prescrição virtual/antecipada é PROIBIDA!).',
           'Súmula 497 STF: Quando se tratar de crime continuado, a prescrição regula-se pela pena imposta na sentença, NÃO se computando o acréscimo decorrente da continuação.',
           'Redução do prazo prescricional pela METADE (Art. 115 CP): criminoso menor de 21 anos NA DATA DO FATO ou maior de 70 anos NA DATA DA SENTENÇA.',
+          'O recebimento da denúncia e a publicação da sentença condenatória recorrível interrompem a prescrição: o prazo recomeça do zero.',
         ],
       },
       {

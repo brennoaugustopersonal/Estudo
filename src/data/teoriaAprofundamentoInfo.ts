@@ -13,6 +13,7 @@ export const TEORIA_APROFUNDAMENTO_INFO: Record<string, ConteudoAprofundadoTopic
         pontosChave: [
           'VPN (Virtual Private Network): cria túnel criptografado seguro sobre uma rede pública (Internet), garantindo confidencialidade e integridade no acesso remoto a sistemas policiais restritos.',
           'Intranet vs Extranet vs Internet: Intranet = rede privada interna (acesso restrito a servidores da PC/PF); Extranet = parte da rede interna aberta, com controle, a parceiros externos (ex: fornecedor ou órgão conveniado que consulta um sistema). O servidor que entra na intranet de casa, por VPN, continua usando a intranet.',
+          'TCP é orientado à conexão e confirma a entrega. UDP não abre conexão e é mais rápido: streaming, DNS e VoIP.',
         ],
       },
       {
@@ -22,6 +23,7 @@ export const TEORIA_APROFUNDAMENTO_INFO: Record<string, ConteudoAprofundadoTopic
         pontosChave: [
           'Navegação Anônima / InPrivate (Ctrl+Shift+N no Chrome/Edge; Ctrl+Shift+P no Firefox): NÃO grava histórico, cookies nem formulários no computador LOCAL ao fechar as janelas — MAS NÃO TORNA O USUÁRIO ANÔNIMO NA INTERNET (provedor ISP, sites visitados e rede corporativa continuam enxergando o acesso!) E os downloads/favoritos salvos permanecem no disco!',
           'Cookies = pequenos arquivos de texto armazenados pelo site no navegador para manter sessão, login e preferências; Cache = cópia local de imagens/páginas para acelerar carregamentos futuros.',
+          'Quem administra o quê: no IaaS, o cliente cuida do sistema operacional, dos dados e dos aplicativos; no PaaS, dos dados e dos aplicativos; no SaaS, só usa o programa pronto.',
         ],
       },
     ],
@@ -94,6 +96,7 @@ export const TEORIA_APROFUNDAMENTO_INFO: Record<string, ConteudoAprofundadoTopic
           'Backup Diário (Windows): copia apenas arquivos modificados naquele dia específico e NÃO altera o atributo de arquivamento!',
           'Regra de Restauração: Completo + Último Diferencial (apenas 2 mídias!); Completo + TODOS os Incrementais na ordem (várias mídias!).',
           'Exclusão no Windows: Delete = envia para a Lixeira; Shift+Delete = exclusão definitiva sem passar pela Lixeira! Arrastar arquivo na MESMA partição/disco = MOVE; arrastar para OUTRO disco/pendrive = COPIA!',
+          'Arquivo apagado com Shift+Delete não passa pela Lixeira, mas a perícia ainda pode recuperá-lo se o espaço não tiver sido sobrescrito.',
         ],
       },
       {
@@ -103,6 +106,7 @@ export const TEORIA_APROFUNDAMENTO_INFO: Record<string, ConteudoAprofundadoTopic
         pontosChave: [
           'Precedência matemática no Excel/Calc: Parênteses () → Porcentagem % → Exponenciação ^ → Multiplicação * e Divisão / → Soma + e Subtração - → Concatenação & → Comparação (=, >, <).',
           'Atenção à função HOJE() (retorna apenas a DATA atual) vs AGORA() (retorna DATA e HORA atuais)! E atenção a MAIOR(intervalo; k) vs MÁXIMO(intervalo): MAIOR(A1:A5; 2) retorna o 2º maior valor!',
+          'CONT.NÚM conta só números. CONT.VALORES conta qualquer célula preenchida, inclusive texto.',
         ],
       },
     ],
@@ -174,6 +178,8 @@ export const TEORIA_APROFUNDAMENTO_INFO: Record<string, ConteudoAprofundadoTopic
         pontosChave: [
           'Permissões no Linux (r = 4 leitura · w = 2 escrita · x = 1 execução): organizadas em 3 trios = Dono (User), Grupo (Group) e Outros (Others)! Ex: chmod 754 arquivo → Dono = 7 (4+2+1 = rwx), Grupo = 5 (4+1 = r-x), Outros = 4 (r--)!',
           'Dica de Prova: No Linux, para entrar (acessar) um diretório via "cd", o usuário precisa da permissão de EXECUÇÃO ("x") naquele diretório!',
+          'Outros exemplos de permissão: 644 = rw-r--r--; 755 = rwxr-xr-x; 700 = rwx------.',
+          'chmod muda a permissão, chown muda o dono, find procura arquivos e kill encerra processos. Os usuários ficam em /etc/passwd e as senhas cifradas, em /etc/shadow.',
         ],
       },
       {
@@ -183,6 +189,8 @@ export const TEORIA_APROFUNDAMENTO_INFO: Record<string, ConteudoAprofundadoTopic
         pontosChave: [
           'Atalhos do Windows 10/11: Win + L (bloqueia tela imediatamente!); Win + E (abre Explorador de Arquivos); Win + D (mostra/oculta Área de Trabalho); Win + R (Executar); Win + V (Histórico da Área de Transferência); Ctrl + Shift + Esc (abre DIRETAMENTE o Gerenciador de Tarefas!); Alt + Tab (alterna janelas abertas).',
           'Memória RAM (volátil, acesso rápido direto da CPU) vs Memória ROM/BIOS/UEFI (não volátil, rotinas iniciais de boot/POST) vs Memória Cache (SRAM ultra-rápida integrada ao processador: L1 mais rápida/menor → L2 → L3).',
+          'Arrastar um arquivo para outra pasta na mesma partição move; para partição diferente, copia.',
+          'A criptografia EFS existe nas edições Pro e Enterprise do Windows, e não na Home.',
         ],
       },
     ],
@@ -254,6 +262,9 @@ export const TEORIA_APROFUNDAMENTO_INFO: Record<string, ConteudoAprofundadoTopic
         pontosChave: [
           'Firewall = barreira de rede que filtra pacotes/conexões segundo regras (portas/IPs), mas NÃO substitui o Antivírus (se você baixar um arquivo malicioso pela porta liberada 443 HTTPS, o firewall não detecta dentro do arquivo sem inspeção antivírus/IPS!).',
           'LGPD (Lei nº 13.709/2018): Controlador (toma as decisões sobre o tratamento) vs Operador (realiza o tratamento em nome do controlador) vs Encarregado/DPO (canal de comunicação com o titular e a ANPD!). Dado Pessoal Sensível (Art. 5º, II): origem racial/étnica, convicção religiosa, opinião política, filiação sindical/religiosa, dado referente à SAÚDE ou à vida sexual, dado GENÉTICO ou BIOMÉTRICO! ATENÇÃO À EXCEÇÃO DO ART. 4º, III: A LGPD NÃO SE APLICA ao tratamento de dados realizado para fins exclusivos de SEGURANÇA PÚBLICA, defesa nacional, segurança do Estado ou atividades de INVESTIGAÇÃO E REPRESSÃO DE INFRAÇÕES PENAIS!',
+          'ANPD: desde a Lei nº 15.352/2026, Agência Nacional de Proteção de Dados, autarquia de natureza especial ligada ao Ministério da Justiça e Segurança Pública.',
+          'Multa simples de até 2% do faturamento no Brasil, limitada a R$ 50 milhões por infração.',
+          'Dado anonimizado não é dado pessoal (art. 12), salvo se o processo puder ser revertido.',
         ],
       },
       {

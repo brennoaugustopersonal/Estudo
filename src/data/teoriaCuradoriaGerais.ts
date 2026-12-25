@@ -384,26 +384,6 @@ export const CURADORIA_GERAIS: Record<string, CuradoriaTopicoTeoria> = {
       'Teresina substituiu Oeiras como capital em 16 de agosto de 1852, por iniciativa do Conselheiro José Antônio Saraiva.',
     ],
     secoesExtras: [
-      {
-        titulo: 'Povoamento, Independência e a Batalha do Jenipapo',
-        conteudo:
-          'Diferentemente das demais capitanias nordestinas, o Piauí foi ocupado de dentro para fora: as fazendas de gado avançaram do vale do São Francisco para o sertão piauiense nos séculos XVII e XVIII, e Oeiras tornou-se o centro administrativo. Na guerra de independência, o Piauí foi palco da Batalha do Jenipapo, em 13 de março de 1823, às margens do riacho Jenipapo, em Campo Maior. Vaqueiros e sertanejos mal armados enfrentaram as tropas do major João José da Cunha Fidié, que defendia a permanência do Norte sob domínio português. Apesar da derrota militar, a resistência desgastou Fidié e contribuiu para consolidar a independência no Norte do país.',
-        pontosChave: [
-          'Povoamento do interior para o litoral, pela pecuária.',
-          'Jenipapo: 13/03/1823, Campo Maior.',
-          'Adversário: major Fidié, leal a Portugal.',
-        ],
-      },
-      {
-        titulo: 'Teresina e a Geografia do Piauí',
-        conteudo:
-          'Em 1852 a capital foi transferida de Oeiras para Teresina, cidade planejada à margem do rio Parnaíba, por iniciativa do presidente da província, o Conselheiro José Antônio Saraiva; o nome homenageia a Imperatriz Teresa Cristina. O Piauí tem o menor litoral do Nordeste, onde fica o Delta do Parnaíba, único delta em mar aberto das Américas. No sudeste do estado, o Parque Nacional da Serra da Capivara, Patrimônio Mundial da UNESCO, reúne a maior concentração de sítios com pinturas rupestres das Américas. O sul do estado integra a fronteira agrícola do MATOPIBA, no Cerrado.',
-        pontosChave: [
-          'Teresina: capital desde 1852, homenagem a Teresa Cristina.',
-          'Menor litoral do Nordeste e Delta do Parnaíba.',
-          'Serra da Capivara: Patrimônio Mundial da UNESCO.',
-        ],
-      },
     ],
   },
   'historia-geo-ceara': {
@@ -414,26 +394,6 @@ export const CURADORIA_GERAIS: Record<string, CuradoriaTopicoTeoria> = {
       'A Sedição de Juazeiro (1914) uniu Padre Cícero e Floro Bartolomeu contra o governo estadual de Franco Rabelo, na República Velha.',
     ],
     secoesExtras: [
-      {
-        titulo: 'Abolição e Movimentos Sociais no Ceará',
-        conteudo:
-          'O Ceará foi a primeira província brasileira a abolir a escravidão, em 25 de março de 1884. O movimento ganhou força com a greve dos jangadeiros de 1881, liderada por Francisco José do Nascimento, o Dragão do Mar, que se recusaram a levar escravizados aos navios que os vendiam para o Sul. O município de Acarape, atual Redenção, libertou seus escravizados já no início de 1883. Na República Velha, a Sedição de Juazeiro, em 1914, reuniu romeiros e jagunços ligados ao Padre Cícero e a Floro Bartolomeu, que derrubaram o governo estadual de Franco Rabelo com apoio do governo federal.',
-        pontosChave: [
-          'Abolição no Ceará: 25/03/1884.',
-          'Dragão do Mar e a greve dos jangadeiros (1881).',
-          'Sedição de Juazeiro: 1914.',
-        ],
-      },
-      {
-        titulo: 'Geografia do Ceará: Semiárido, Água e Energia',
-        conteudo:
-          'A maior parte do território cearense está no semiárido, dominado pela Caatinga, com chuvas irregulares concentradas no primeiro semestre. A bacia do rio Jaguaribe é a principal do estado, e o Açude Castanhão, no Jaguaribe, é o maior reservatório público de usos múltiplos do país e abastece a região metropolitana de Fortaleza por meio de canais de integração. O Complexo Industrial e Portuário do Pecém, em São Gonçalo do Amarante, concentra indústrias e um polo de hidrogênio verde, aproveitando o forte potencial eólico e solar do litoral cearense.',
-        pontosChave: [
-          'Semiárido e Caatinga na maior parte do estado.',
-          'Castanhão, no rio Jaguaribe.',
-          'Pecém: porto, indústria e hidrogênio verde.',
-        ],
-      },
     ],
   },
   'historia-brasil-militar-republica': {
@@ -470,26 +430,6 @@ export const CURADORIA_GERAIS: Record<string, CuradoriaTopicoTeoria> = {
       'No salvamento aquático, a segurança da equipe vem primeiro: prefira lançar um objeto flutuante a entrar na água.',
     ],
     secoesExtras: [
-      {
-        titulo: 'Política Nacional de Proteção e Defesa Civil',
-        conteudo:
-          'A Lei 12.608/2012 instituiu a Política Nacional de Proteção e Defesa Civil (PNPDEC) e o Sistema Nacional de Proteção e Defesa Civil (SINPDEC), que integra União, Estados, Distrito Federal e Municípios. A política abrange cinco ações integradas: prevenção, mitigação, preparação, resposta e recuperação. É dever de todos os entes adotar medidas para reduzir o risco de desastre, e a incerteza quanto ao risco não impede a adoção de medidas preventivas. Aos municípios cabe, entre outras tarefas, identificar e mapear as áreas de risco, fiscalizá-las, vedar novas ocupações nelas e manter a população informada.',
-        pontosChave: [
-          'Cinco ações: prevenção, mitigação, preparação, resposta e recuperação.',
-          'A incerteza sobre o risco não impede a prevenção.',
-          'Município mapeia e fiscaliza as áreas de risco.',
-        ],
-      },
-      {
-        titulo: 'Prevenção em Edificações e Salvamento',
-        conteudo:
-          'A Lei 13.425/2017, editada após o incêndio da Boate Kiss em Santa Maria (2013), estabelece diretrizes gerais de prevenção e combate a incêndio em estabelecimentos, edificações e áreas de reunião de público e atribui ao Corpo de Bombeiros Militar o planejamento, a análise, a vistoria e a fiscalização das medidas de segurança. No salvamento em altura e no aquático vale a mesma regra: a segurança da equipe vem antes, porque um socorrista ferido se torna nova vítima. No afogamento, a classificação de Szpilman vai do grau 1 ao 6 conforme a gravidade, e a prioridade é restaurar a oxigenação.',
-        pontosChave: [
-          'Lei Kiss: prevenção em locais de reunião de público.',
-          'Bombeiro analisa, vistoria e fiscaliza as medidas de segurança.',
-          'Afogamento: graus 1 a 6 de Szpilman.',
-        ],
-      },
     ],
   },
 };

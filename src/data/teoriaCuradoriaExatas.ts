@@ -525,26 +525,6 @@ export const CURADORIA_EXATAS: Record<string, CuradoriaTopicoTeoria> = {
       'No diamante de Hommel cada cor recebe grau de 0 (mínimo) a 4 (máximo); o W cortado no campo branco indica que o produto reage com água.',
     ],
     secoesExtras: [
-      {
-        titulo: 'Ácidos, Bases e Neutralização',
-        conteudo:
-          'Segundo Arrhenius, ácido é a substância que libera H⁺ (na forma de H₃O⁺) em água, e base é a que libera OH⁻. A neutralização entre ácido e base produz sal e água; para que seja total, o número de mols de H⁺ deve ser igual ao de OH⁻. O pH mede a acidez em escala logarítmica: uma solução de pH 3 tem 100 vezes mais H⁺ que uma de pH 5. Em vazamentos, não se joga base forte concentrada sobre ácido forte concentrado: a reação é muito exotérmica e pode projetar o produto. O procedimento correto é conter, diluir quando indicado e seguir a ficha de emergência do produto.',
-        pontosChave: [
-          'Ácido libera H⁺; base libera OH⁻ (Arrhenius).',
-          'Neutralização total: n(H⁺) = n(OH⁻).',
-          'Cada unidade de pH = fator 10 na concentração de H⁺.',
-        ],
-      },
-      {
-        titulo: 'Produtos Perigosos: Classes da ONU e NFPA 704',
-        conteudo:
-          'No transporte, os produtos perigosos seguem as nove classes da ONU, indicadas no rótulo de risco e no painel de segurança laranja: em cima fica o número de risco e embaixo o número ONU do produto. As classes são: 1 explosivos, 2 gases, 3 líquidos inflamáveis, 4 sólidos inflamáveis, 5 oxidantes e peróxidos orgânicos, 6 tóxicos e infectantes, 7 radioativos, 8 corrosivos e 9 substâncias perigosas diversas. Em instalações fixas, usa-se o diamante de Hommel (NFPA 704): azul para saúde, vermelho para inflamabilidade, amarelo para reatividade e branco para riscos específicos.',
-        pontosChave: [
-          'Painel laranja: número de risco em cima, número ONU embaixo.',
-          'Classe 3 = líquidos inflamáveis · Classe 8 = corrosivos.',
-          'Hommel: azul saúde, vermelho inflamabilidade, amarelo reatividade, branco risco específico.',
-        ],
-      },
     ],
   },
   'qui-oxirreducao-organica-incendio': {
@@ -565,16 +545,6 @@ export const CURADORIA_EXATAS: Record<string, CuradoriaTopicoTeoria> = {
       '1ª Lei: ΔU = Q − W. Gás que recebe calor sem realizar trabalho aumenta sua energia interna.',
     ],
     secoesExtras: [
-      {
-        titulo: 'Mudanças de Estado e Calor Latente',
-        conteudo:
-          'Durante a mudança de estado de uma substância pura, a temperatura permanece constante enquanto o calor latente é trocado (Q = m·L). Para a água sob pressão normal, a fusão ocorre a 0 °C, com calor latente de cerca de 80 cal/g, e a vaporização a 100 °C, com cerca de 540 cal/g. Por isso o vapor a 100 °C queima mais que a água líquida na mesma temperatura: ao condensar sobre a pele, libera o calor latente além do calor sensível. No combate a incêndio, a grande quantidade de calor que a água absorve ao vaporizar explica sua eficiência no resfriamento.',
-        pontosChave: [
-          'Na mudança de estado, a temperatura não varia.',
-          'Água: L de fusão ≈ 80 cal/g · L de vaporização ≈ 540 cal/g.',
-          'Vapor queima mais porque libera calor latente ao condensar.',
-        ],
-      },
       {
         titulo: 'Transformações Gasosas e a 1ª Lei da Termodinâmica',
         conteudo:
@@ -603,26 +573,6 @@ export const CURADORIA_EXATAS: Record<string, CuradoriaTopicoTeoria> = {
       'Na queda livre, desprezada a resistência do ar, todos os corpos caem com a mesma aceleração g, qualquer que seja a massa.',
     ],
     secoesExtras: [
-      {
-        titulo: 'Leis de Newton e Atrito',
-        conteudo:
-          'A 1ª Lei (inércia) afirma que um corpo mantém o repouso ou o movimento retilíneo uniforme quando a resultante das forças é nula — por isso o cinto de segurança é indispensável numa frenagem brusca. A 2ª Lei relaciona força resultante, massa e aceleração (F = m·a). A 3ª Lei (ação e reação) diz que as forças de interação têm mesma intensidade e direção e sentidos opostos, mas atuam em corpos diferentes, por isso nunca se anulam entre si. O atrito estático impede o deslizamento até um valor máximo (μe·N); em movimento atua o atrito cinético (μc·N), em geral menor.',
-        pontosChave: [
-          'Inércia explica o uso do cinto de segurança.',
-          'F = m·a.',
-          'Ação e reação atuam em corpos diferentes.',
-        ],
-      },
-      {
-        titulo: 'Energia, Impulso e Quantidade de Movimento',
-        conteudo:
-          'A energia mecânica é a soma da cinética (m·v²/2) com a potencial (m·g·h e, nas molas, k·x²/2); sem atrito, ela se conserva. Como a energia cinética cresce com o quadrado da velocidade, dobrar a velocidade quadruplica a energia a dissipar numa colisão e a distância de frenagem. O impulso (I = F·Δt) é igual à variação da quantidade de movimento (Q = m·v). Airbags e zonas de deformação aumentam o tempo de colisão e, com isso, reduzem a força média sobre os ocupantes.',
-        pontosChave: [
-          'Dobrar a velocidade quadruplica a energia cinética.',
-          'Impulso = variação da quantidade de movimento.',
-          'Mais tempo de impacto = menor força média.',
-        ],
-      },
     ],
   },
 
@@ -635,16 +585,6 @@ export const CURADORIA_EXATAS: Record<string, CuradoriaTopicoTeoria> = {
       'log 2 ≈ 0,301 e log 3 ≈ 0,477 permitem estimar outros logaritmos (log 6 = log 2 + log 3).',
     ],
     secoesExtras: [
-      {
-        titulo: 'Função Afim e Função Quadrática',
-        conteudo:
-          'A função afim f(x) = a·x + b tem gráfico de reta: a é a taxa de variação (crescente se a > 0) e b é o ponto em que a reta corta o eixo y. A quadrática f(x) = a·x² + b·x + c tem gráfico de parábola, com concavidade para cima se a > 0 e para baixo se a < 0. O discriminante Δ = b² − 4ac indica quantas raízes reais existem. O vértice dá o valor máximo ou mínimo da função, ferramenta clássica em problemas de otimização de área e de lucro.',
-        pontosChave: [
-          'Afim: reta; a é a taxa de variação.',
-          'Quadrática: a > 0 concavidade para cima.',
-          'Vértice: ponto de máximo ou mínimo.',
-        ],
-      },
       {
         titulo: 'Exponenciais, Logaritmos e Progressões',
         conteudo:
@@ -668,21 +608,11 @@ export const CURADORIA_EXATAS: Record<string, CuradoriaTopicoTeoria> = {
       {
         titulo: 'Semelhança, Pitágoras e Razões Trigonométricas',
         conteudo:
-          'Triângulos semelhantes têm ângulos iguais e lados proporcionais na razão k; as áreas ficam na razão k² e os volumes de sólidos semelhantes, na razão k³. No triângulo retângulo, o quadrado da hipotenusa é a soma dos quadrados dos catetos. As razões trigonométricas relacionam lados e ângulos: seno = oposto ÷ hipotenusa, cosseno = adjacente ÷ hipotenusa e tangente = oposto ÷ adjacente. Para os ângulos notáveis, sen 30° = 1/2, sen 45° = √2/2 e sen 60° = √3/2, com os cossenos na ordem inversa.',
+          'Triângulos semelhantes têm ângulos iguais e lados proporcionais na razão k; as áreas ficam na razão k² e os volumes de sólidos semelhantes, na razão k³. No triângulo retângulo, o quadrado da hipotenusa é a soma dos quadrados dos catetos. As razões trigonométricas relacionam lados e ângulos: seno = oposto ÷ hipotenusa, cosseno = adjacente ÷ hipotenusa e tangente = oposto ÷ adjacente.',
         pontosChave: [
           'Semelhança: área k², volume k³.',
-          'SOH-CAH-TOA.',
-          'sen 30° = cos 60° = 1/2.',
-        ],
-      },
-      {
-        titulo: 'Leis dos Senos e dos Cossenos e Volumes',
-        conteudo:
-          'Em triângulos quaisquer, a lei dos senos (a/sen A = b/sen B = c/sen C = 2R) resolve casos com dois ângulos conhecidos, e a lei dos cossenos (a² = b² + c² − 2bc·cos A) resolve casos com dois lados e o ângulo entre eles. Nos sólidos, o volume de prismas e cilindros é a área da base vezes a altura; o de pirâmides e cones é um terço disso; o da esfera é (4/3)·π·r³, e sua superfície, 4·π·r². Lembre que 1 m³ equivale a 1.000 litros, conversão frequente em problemas de reservatórios e viaturas de combate a incêndio.',
-        pontosChave: [
-          'Lei dos cossenos: dois lados e o ângulo entre eles.',
-          'Cone e pirâmide: um terço do prisma ou cilindro.',
-          '1 m³ = 1.000 L.',
+          'SOH-CAH-TOA: seno, oposto sobre hipotenusa; cosseno, adjacente sobre hipotenusa; tangente, oposto sobre adjacente.',
+          'Ternos pitagóricos que poupam conta: 3-4-5, 5-12-13 e 8-15-17, com seus múltiplos (6-8-10, 9-12-15).',
         ],
       },
     ],
@@ -703,16 +633,6 @@ export const CURADORIA_EXATAS: Record<string, CuradoriaTopicoTeoria> = {
           'Senha, placa, pódio: arranjo.',
           'Comissão, grupo, aposta: combinação.',
           'Trate as restrições antes de contar o resto.',
-        ],
-      },
-      {
-        titulo: 'Probabilidade e Matrizes',
-        conteudo:
-          'Probabilidade é a razão entre casos favoráveis e casos possíveis, quando estes são equiprováveis, e sempre fica entre 0 e 1. Para "pelo menos um", costuma ser mais rápido calcular pelo complementar: 1 − P(nenhum). Em eventos independentes, multiplicam-se as probabilidades; em eventos mutuamente exclusivos, somam-se. Nas matrizes, o produto só existe quando o número de colunas da primeira é igual ao de linhas da segunda, e o determinante de uma matriz 2×2 é ad − bc. Se o determinante é zero, a matriz não tem inversa.',
-        pontosChave: [
-          'Independentes: multiplica · Exclusivos: soma.',
-          'Determinante zero: sem inversa.',
-          'Produto de matrizes: colunas de A = linhas de B.',
         ],
       },
     ],

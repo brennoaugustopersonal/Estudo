@@ -660,7 +660,7 @@ export const QUESTOES_MILITARES: Questao[] = [
       'O backdraft (explosão por retorno de fumaça) ocorre em ambiente confinado rico em gases combustíveis superaquecidos e pobre em oxigênio, sendo deflagrado pela entrada súbita de ar fresco (por exemplo, ao abrir uma porta sem ventilação prévia).',
     gabarito: 'C',
     explicacao:
-      'Exato! Diferença clássica cobrada em prova: BACKDRAFT = ambiente fechado em combustão incompleta, falta de O₂, fumaça densa/amarelada e pulsando pelas frestas → entrada súbita de oxigênio causa explosão. FLASHOVER = inflamação generalizada simultânea de todos os combustíveis do ambiente pelo excesso de calor irradiado (com oxigênio presente).',
+      'Exato! BACKDRAFT = ambiente fechado em combustão incompleta, falta de O₂, fumaça densa/amarelada e pulsando pelas frestas → entrada súbita de oxigênio causa explosão. FLASHOVER = inflamação generalizada simultânea de todos os combustíveis do ambiente pelo excesso de calor irradiado (com oxigênio presente).',
     justC: 'CORRETA. Descreve com precisão o mecanismo do backdraft (falta de O₂ + entrada súbita de ar).',
     justE: 'INCORRETA. A definição apresentada corresponde exatamente ao backdraft, e não ao flashover.',
     conceitoChave: 'Backdraft (falta de O₂ + abertura súbita) x Flashover (inflamação generalizada pelo calor).',

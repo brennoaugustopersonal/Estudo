@@ -13,6 +13,8 @@ export const TEORIA_APROFUNDAMENTO_MILITAR_GMI: Record<string, ConteudoAprofunda
         pontosChave: [
           'Recusa de Obediência (Art. 163) vs Desobediência (Art. 301): na Recusa de Obediência há desrespeito direto a ordem de superior sobre assunto ou matéria de serviço militar (crime propriamente militar!); na Desobediência (Art. 301) trata-se de ordem legal de autoridade militar em geral (crime impropriamente militar, praticável até por civil contra Forças Armadas!).',
           'Embriaguez em serviço (Art. 202 CPM) vs Dormir em serviço (Art. 203 CPM): Dormir em serviço é punido mesmo sem resultado danoso, desde que em serviço de quarto/vigia/sentinela!',
+          'Conspiração (art. 152): exceção em que a lei pune o simples ajuste, que é ato preparatório.',
+          'Desrespeito a superior (art. 160) só existe diante de outro militar.',
         ],
       },
       {
@@ -79,13 +81,14 @@ export const TEORIA_APROFUNDAMENTO_MILITAR_GMI: Record<string, ConteudoAprofunda
   'cppm-ipm-prisao-militar': {
     secoesDoutrina: [
       {
-        titulo: '1. Inquérito Policial Militar — IPM (Arts. 9º a 28 CPPM): Prazos e Encarregado',
-        conteudo:
-          'O IPM é a apuração sumária de fato que, nos termos legais, configure crime militar e de sua autoria, presidido pelo ENCARREGADO DO IPM (oficial de posto superior ao do indiciado — nunca inferior ou mais moderno!). Prazos de conclusão do IPM (Art. 20 CPPM): (1) Indiciado PRESO = 20 DIAS contados a partir do dia em que se executar a ordem de prisão (improrrogável!); (2) Indiciado SOLTO = 40 DIAS contados da data em que se instaurar o inquérito, PRORROGÁVEL por mais 20 DIAS pela autoridade militar superior em casos excepcionais!',
+        titulo: 'Inquérito Policial Militar (IPM — Arts. 9º–28 CPPM): Prazos e Autoridades',
+        conteudo: 'O Inquérito Policial Militar é a apuração sumária de fato que, nos termos legais, configure crime militar e de sua autoria. Atenção aos prazos (MUITO diferentes do CPP comum!): indiciado PRESO → 20 DIAS (improrrogáveis — art. 20 CPPM!); indiciado SOLTO → 40 DIAS (prorrogáveis por mais 20 dias pela autoridade militar superior, se houver exame ou perícia não concluídos ou diligência indispensável — art. 20, § 1º). Compare com o CPP comum (10 dias preso / 30 dias solto!). O IPM também é sigiloso (mas o advogado tem acesso às peças já documentadas — SV 14 STF), inquisitivo e dispensável se já houver justa causa. O encarregado do IPM deve ter posto superior ao do indiciado. Se não for possível, serve oficial do mesmo posto, desde que mais antigo (art. 7º, §§ 2º e 3º).',
         pontosChave: [
-          'Comparativo fatal de Prazos de Inquérito: CPP comum = 10 preso / 30 solto (+30); CPPM Militar = 20 preso / 40 solto (+20); Justiça Federal = 15 (+15) preso / 30 solto; Drogas = 30 (+30) preso / 90 (+90) solto!',
-          'Incomunicabilidade no IPM (Art. 17 CPPM): O texto original de 1969 previa incomunicabilidade do indiciado por até 3 dias — ATENÇÃO: segundo o STF, a incomunicabilidade de preso NÃO foi recepcionada pela CF/88 (veda incomunicabilidade até no estado de defesa!).',
-          'Independência para arquivamento (Art. 24 CPPM): A autoridade militar NÃO pode mandar arquivar os autos de inquérito, ainda que conclusivo pela inexistência de crime.',
+          'Prazos do IPM (art. 20 CPPM): 20 dias PRESO | 40 + 20 dias SOLTO (não confundir com CPP comum!).',
+          'Encarregado do IPM: oficial de posto superior (ou mais antigo, se mesmo posto) ao do investigado.',
+          'Arquivamento do IPM: exclusivo da autoridade JUDICIÁRIA (vedado ao comandante arquivar — art. 24 CPPM).',
+          'Compare os prazos do inquérito: CPP, 10 dias (preso) e 30 (solto); Justiça Federal, 15 + 15 e 30; Lei de Drogas, 30 + 30 e 90 + 90; IPM, 20 e 40 + 20.',
+          'Incomunicabilidade (art. 17 do CPPM): o texto de 1969 permitia até 3 dias. A Constituição veda a incomunicabilidade do preso até no estado de defesa (art. 136, § 3º, IV).',
         ],
       },
       {
@@ -175,6 +178,8 @@ export const TEORIA_APROFUNDAMENTO_MILITAR_GMI: Record<string, ConteudoAprofunda
         pontosChave: [
           'Atenção à distinção INSUBMISSÃO (Art. 183 — convocado civil que não comparece para incorporação inicial) vs INSUBORDINAÇÃO (Arts. 163–166 — crimes contra a autoridade como recusa de obediência, oposição a sentinela, reunião ilícita)!',
           'Atenuante especial da Deserção (Art. 189): se o desertor se apresentar voluntariamente dentro de 8 dias após a consumação do crime, a pena é diminuída pela METADE; se entre o 9º e o 60º dia, diminui de 1/3!',
+          'A insubmissão é julgada na Justiça Militar da União e não ocorre na PM.',
+          'Crítica indevida (art. 166): criticar publicamente ato de superior ou assunto de disciplina militar.',
         ],
       },
     ],
@@ -341,6 +346,8 @@ export const TEORIA_APROFUNDAMENTO_MILITAR_GMI: Record<string, ConteudoAprofunda
         pontosChave: [
           'Crime e transgressão: As responsabilidades penal, civil e disciplinar são independentes. Mas, se o mesmo fato for crime militar e transgressão, aplica-se somente a pena do crime (art. 55, § 2º, do estatuto).',
           'O oficial submetido a Conselho de Justificação é afastado das funções automaticamente; a praça e o Aspirante submetidos a Conselho de Disciplina também são afastados das atividades (arts. 60, § 1º, e 61, § 1º).',
+          'Tema 1.200 do STF: a perda da graduação pode ser efeito secundário da condenação, por crime militar ou comum.',
+          'O habeas corpus contra punição disciplinar militar examina só a legalidade, e não o mérito.',
         ],
       },
     ],
@@ -412,6 +419,7 @@ export const TEORIA_APROFUNDAMENTO_MILITAR_GMI: Record<string, ConteudoAprofunda
         pontosChave: [
           'Requisitos BÁSICOS de investidura (Art. 10): (I) Nacionalidade brasileira; (II) Gozo dos direitos políticos; (III) Quitação com obrigações militares e eleitorais; (IV) Nível MÉDIO completo de escolaridade; (V) Idade mínima de 18 ANOS; (VI) Aptidão física, mental e psicológica; (VII) Idoneidade moral comprovada por investigação social e certidões expedidas perante Poder Judiciário estadual, federal e distrital.',
           'Cargo em comissão na GMI (Art. 15 e § 1º): Os cargos em comissão das guardas municipais deverão ser providos por MEMBROS EFETIVOS DO QUADRO DE CARREIRA do órgão ou entidade (nos primeiros 4 anos de funcionamento, a guarda pode ser dirigida por profissional de fora do quadro, de preferência com experiência em segurança ou defesa social: § 1º). A lei municipal define percentual mínimo de ocupação dos cargos em todos os níveis da carreira para o sexo feminino (§ 2º) e deve garantir a progressão funcional em todos os níveis (§ 3º).',
+          'Acima de 500 mil habitantes, o teto nunca fica abaixo de 1.500 guardas, que é o da faixa anterior.',
         ],
       },
       {
@@ -421,6 +429,8 @@ export const TEORIA_APROFUNDAMENTO_MILITAR_GMI: Record<string, ConteudoAprofunda
         pontosChave: [
           'Prerrogativa do Art. 19: A estrutura hierárquica da Guarda Municipal NÃO pode utilizar denominação idêntica à das forças militares (proibido chamar cargos da GM de Coronel, Major, Cabo, Soldado!)!',
           'Número telefônico nacional padronizado das Guardas Municipais (Art. 17): 153! E garantia de cela separada dos demais presos antes da condenação definitiva (Art. 18)!',
+          'Corregedor e ouvidor têm mandato. A perda depende de decisão da maioria absoluta da Câmara Municipal, por relevante razão de fato (art. 13, § 2º).',
+          'A guarda não pode ficar sujeita a regulamento disciplinar de natureza militar (art. 14, parágrafo único).',
         ],
       },
     ],
@@ -487,12 +497,13 @@ export const TEORIA_APROFUNDAMENTO_MILITAR_GMI: Record<string, ConteudoAprofunda
   'porte-arma-susp-jurisprudencia-gmi': {
     secoesDoutrina: [
       {
-        titulo: '1. Porte de Arma das Guardas Municipais (STF ADC 38 / ADI 5538 & Lei 10.826/03)',
-        conteudo:
-          'DECISÃO HISTÓRICA DO STF (ADIs 5538, 5948 e ADC 38): O STF declarou INCONSTITUCIONAL a limitação do porte de arma das Guardas Municipais por critério populacional (> 50 mil ou 500 mil habitantes do Estatuto do Desarmamento antigo)! Hoje, TODOS os integrantes das Guardas Municipais do Brasil — independentemente do número de habitantes do Município e TANTO EM SERVIÇO QUANTO FORA DE SERVIÇO — possuem direito ao porte funcional de arma de fogo, desde que cumpridos os requisitos legais de capacitação técnica, avaliação psicológica e convênio/autorização com a Polícia Federal e criação de Corregedoria/Ouvidoria!',
+        titulo: 'Evolução do Porte de Arma das Guardas Municipais (ADC 38 / ADIs 5538 e 5948)',
+        conteudo: 'Historicamente, o art. 6º da Lei nº 10.826/2003 (Estatuto do Desarmamento) impunha restrições populacionais ao porte de arma de fogo de guardas municipais: cidades com mais de 500 mil habitantes teriam porte dentro e fora de serviço; entre 50 mil e 500 mil habitantes, apenas em serviço; abaixo de 50 mil habitantes, nenhum porte. Em fevereiro de 2021, o STF (ADI 5.538, ADI 5.948 e ADC 38, rel. Min. Alexandre de Moraes) declarou INCONSTITUCIONAL essa discriminação populacional, reconhecendo o direito ao porte de arma de fogo a TODOS os integrantes das guardas municipais, inclusive em municípios menores e fora de serviço, desde que atendidos os requisitos legais da Polícia Federal (capacitação técnica, aptidão psicológica, mecanismos de fiscalização e corregedoria/ouvidoria — art. 6º, §3º).',
         pontosChave: [
-          'Suspensão do porte (Art. 16 § único Lei 13.022/14): Suspende-se o direito ao porte de arma de fogo em razão de restrição médica, decisão judicial ou justificativa da adoção da medida pelo respectivo dirigente!',
-          'Autorização funcional nacional pela Polícia Federal (SINARM): o porte funcional de GM tem abrangência dentro dos limites do respectivo Estado (salvo deslocamento funcional ou convênio estadual interestadual previsto na regulamentação federal).',
+          'STF (2021): inconstitucional a limitação populacional (50 mil / 500 mil) para porte de arma de GM.',
+          'Porte não é automático: depende de convênio/requisitos técnicos, psicotécnico e órgãos de controle (PF/estatuto).',
+          'Limite territorial: válido nos limites do Estado da respectiva corporação, conforme regulamentação aplicável.',
+          'Suspensão do porte (Lei 13.022/2014, art. 16, parágrafo único): por restrição médica, por decisão judicial ou por medida justificada do dirigente.',
         ],
       },
       {
@@ -502,6 +513,8 @@ export const TEORIA_APROFUNDAMENTO_MILITAR_GMI: Record<string, ConteudoAprofunda
         pontosChave: [
           'Competência específica da GM (Art. 5º Lei 13.022/14): encarregada de proteger patrimônio/logradouros municipais, atuar preventivamente em grandes eventos, encaminhar à delegacia de polícia o autor de infração penal preso em flagrante (Art. 5º, XIV) e integrar conselhos de segurança.',
           'Atuação em violência doméstica (Patrulha Maria da Penha): apoia-se no Art. 5º, XVI (ações de prevenção primária à violência), em cooperação com os demais órgãos!',
+          'A guarda é integrante operacional do SUSP (Lei nº 13.675/2018, art. 9º, § 2º, VII), mas isso não a autoriza a investigar no lugar da Polícia Civil.',
+          'O guarda preso antes da condenação definitiva fica em cela separada (Lei nº 13.022/2014, art. 18).',
         ],
       },
     ],
@@ -568,12 +581,13 @@ export const TEORIA_APROFUNDAMENTO_MILITAR_GMI: Record<string, ConteudoAprofunda
   'gmi-stf-re608588-poder-policia-2025': {
     secoesDoutrina: [
       {
-        titulo: '1. STF RE 608.588 / Tema 656 (Fevereiro/2025): Policiamento Ostensivo & Comunitário das Guardas!',
-        conteudo:
-          'SUPER ATUALIZAÇÃO CONSTITUCIONAL 2025/2026 (STF RE 608.588 — Tema 656 de Repercussão Geral): O Plenário do STF firmou tese vinculante definindo o alcance constitucional das Guardas Municipais (Art. 144, § 8º CF): "É constitucional, no âmbito dos municípios, o exercício de ações de segurança urbana pelas Guardas Municipais, INCLUSIVE POLICIAMENTO OSTENSIVO E COMUNITÁRIO, respeitadas as atribuições dos demais órgãos de segurança pública previstas no Art. 144 da CF e excluída qualquer atividade de polícia judiciária, sendo submetidas ao controle externo da atividade policial pelo Ministério Público, nos termos do Art. 129, VII, da CF!"',
+        titulo: 'STF RE 608.588 (Tema 656 — Fevereiro/2025): Tese Vinculante de Policiamento Urbano',
+        conteudo: 'Em 20 de fevereiro de 2025, o Plenário do STF julgou o RE 608.588 (Tema 656 da Repercussão Geral, rel. Min. Luiz Fux) e fixou tese histórica delimitando o poder de polícia das Guardas Municipais: "É constitucional, no âmbito dos municípios, o exercício de ações de segurança urbana pelas guardas municipais, inclusive policiamento ostensivo e comunitário, respeitadas as atribuições dos demais órgãos de segurança pública previstas no art. 144 da Constituição Federal e excluída qualquer atividade de polícia judiciária, sendo submetidas ao controle externo da atividade policial pelo Ministério Público, nos termos do art. 129, VII, da CF." A decisão superou a antiga visão restritiva que prendia a GM somente ao portão de prédios públicos, mas preservou rigorosamente duas travas: proibição de polícia judiciária e sujeição ao controle externo do Ministério Público.',
         pontosChave: [
-          'Pontos do RE 608.588 (Tema 656/2025): (1) GM PODE fazer policiamento ostensivo e comunitário urbano (desde que vinculado à segurança urbana/bens/serviços/instalações municipais e em cooperação com o SUSP!); (2) GM NÃO PODE exercer polícia judiciária nem investigação criminal (privativas da PC e PF); (3) GM submete-se ao CONTROLE EXTERNO DO MINISTÉRIO PÚBLICO (Art. 129, VII CF — igual às polícias estaduais e federais)!',
-          'Além disso, compete à legislação estadual e municipal estabelecer formas de cooperação operacional (sem subordinação hierárquica da GM à PM ou à PC)!',
+          'Autorizado: ações de segurança urbana e policiamento ostensivo COMUNITÁRIO nos limites do município.',
+          'Proibido: qualquer atividade de POLÍCIA JUDICIÁRIA (investigação/inquérito).',
+          'Controle externo expresso: Ministério Público (art. 129, VII, CF/88) — além da Ouvidoria municipal.',
+          'A lei estadual e a municipal podem definir formas de cooperação. A guarda não fica subordinada à PM nem à Polícia Civil.',
         ],
       },
       {
@@ -583,6 +597,8 @@ export const TEORIA_APROFUNDAMENTO_MILITAR_GMI: Record<string, ConteudoAprofunda
         pontosChave: [
           'Mera intuição, "atitude suspeita" genérica ou denúncia anônima isolada NÃO autorizam busca pessoal nem pela PM nem pela GM!',
           'Na posse de situação clara de flagrante delito (Art. 301 CPP + RE 608.588), a GM efetua a prisão em flagrante e conduz imediatamente à Polícia Judiciária (PCMA/PF).',
+          'Nervosismo isolado também não autoriza a busca.',
+          'Entrada em domicílio sem mandado exige fundadas razões de flagrante, justificadas depois (Tema 280 do STF).',
         ],
       },
     ],

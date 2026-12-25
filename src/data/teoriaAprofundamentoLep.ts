@@ -13,6 +13,7 @@ export const TEORIA_APROFUNDAMENTO_LEP: Record<string, ConteudoAprofundadoTopico
         pontosChave: [
           'NOVIDADE LEI Nº 14.843/2024: O EXAME CRIMINOLÓGICO voltou a ser OBRIGATÓRIO para progressão de regime (Art. 112, § 1º LEP)! Atenção se a banca opuser a redação nova de 2024 (exame criminológico obrigatório para progressão) vs Súmula 439 STJ antiga (que dizia facultativo mediante decisão motivada)!',
           'Identificação do perfil genético (Art. 9º-A LEP, redação da Lei nº 15.295/2025): OBRIGATÓRIA para todo condenado a reclusão em regime inicial fechado, no ingresso no presídio, por extração de DNA indolor. A redação antiga listava crimes, e a banca pode usá-la como erro. A recusa configura FALTA GRAVE (§ 8º).',
+          'A amostra de DNA só serve para identificação. É proibida a fenotipagem (art. 9º-A, § 5º).',
         ],
       },
       {
@@ -84,12 +85,14 @@ export const TEORIA_APROFUNDAMENTO_LEP: Record<string, ConteudoAprofundadoTopico
   'policia-penal-ma-federal-mandela': {
     secoesDoutrina: [
       {
-        titulo: '1. Constitucionalização da Polícia Penal (EC nº 104/2019) e Carreira no Maranhão / União',
-        conteudo:
-          'A Emenda Constitucional nº 104/2019 inseriu o inciso VI no Art. 144 da CF/88 e o § 5º-A: às polícias penais (federal, estaduais e distrital), vinculadas ao órgão administrador do sistema penal da unidade federativa a que pertencem, cabem, na redação da EC nº 142/2026, a CUSTÓDIA, a ORDEM E DISCIPLINA e a SEGURANÇA DOS ESTABELECIMENTOS PENAIS! A EC nº 104 transformou os antigos agentes penitenciários em policiais penais integrados aos órgãos constitucionais de segurança pública, com preenchimento EXCLUSIVAMENTE por concurso público e transformação dos cargos isolados/carreira equivalentes.',
+        titulo: 'EC nº 104/2019 e Regime Constitucional das Polícias Penais',
+        conteudo: 'A Emenda Constitucional nº 104/2019 acrescentou o inciso VI ao caput e o §5º-A ao art. 144 da CF/88, criando as Polícias Penais federal, estaduais e distrital, vinculadas ao órgão administrador do sistema penal da respectiva unidade federativa. Cabem a elas a custódia, a ordem e disciplina e a segurança dos estabelecimentos penais, na redação da EC nº 142/2026. O preenchimento dos quadros dá-se exclusivamente por concurso público ou pela transformação dos cargos isolados/carreiras dos atuais agentes penitenciários equivalentes — sendo inconstitucional a absorção de cargos meramente administrativos ou terceirizados. As polícias penais são órgãos de segurança pública de natureza civil, com direito à aposentadoria especial (EC 103/2019) e porte de arma institucional.',
         pontosChave: [
-          'Polícia Penal integra o Art. 144, VI da CF e possui poder de polícia administrativo penitenciário, escolta armada, inteligência penitenciária, prevenção de motins/fugas e porte de arma funcional (Art. 6º Lei 10.826/03)!',
-          'Regra de pessoal da LEP (Art. 77): A escolha do pessoal administrativo, técnico e especializado da execução penal atenderá à vocação, preparação profissional e antecedentes; o diretor de estabelecimento penal deve possuir diploma de nível superior em Direito, Psicologia, Ciências Sociais, Pedagogia ou Serviços Sociais, experiência administrativa, idoneidade moral e aptidão para o desempenho da função!',
+          'EC 104/2019: incluiu a Polícia Penal no art. 144, VI, CF/88 (§5º-A).',
+          'Vinculação: órgão administrador do sistema penal (ex.: SEAP no Maranhão, SENAPPEN na União).',
+          'Ingresso: concurso público OU transformação dos cargos equivalentes de agentes penitenciários.',
+          'Diretor de estabelecimento penal (LEP, art. 75): diploma superior em Direito, Psicologia, Ciências Sociais, Pedagogia ou Serviços Sociais, experiência administrativa na área, idoneidade moral e aptidão para a função.',
+          'Atividades do cargo: custódia, escolta, inteligência penitenciária e prevenção de motins e fugas.',
         ],
       },
       {
@@ -182,6 +185,8 @@ export const TEORIA_APROFUNDAMENTO_LEP: Record<string, ConteudoAprofundadoTopico
           'Perda de dias remidos por falta grave (Art. 127 LEP): em caso de FALTA GRAVE, o juiz PODERÁ revogar ATÉ 1/3 (um terço!) do tempo remido (a perda já não é total: a Lei nº 12.433/2011 fixou o limite de 1/3), recomeçando a contagem a partir da data da infração!',
           'Prisão domiciliar: cumprir a pena em casa não impede a remição (Art. 126, § 9º, incluído pela Lei nº 15.402/2026).',
           'Remição pela LEITURA (Resolução CNJ 391/2021): cada obra literária lida com resenha aprovada permite remir 4 dias de pena (máximo de 12 obras/48 dias por ano)! Súmula 562 STJ: é possível a remição de parte do tempo de execução da pena quando o condenado, em regime fechado ou semiaberto, desempenha atividade laborativa, ainda que extramuros.',
+          'Não há remição ficta só porque o Estado deixou de oferecer trabalho.',
+          'No regime fechado, o trabalho para entidade privada depende do consentimento expresso do preso (art. 36, § 3º).',
         ],
       },
     ],
@@ -268,6 +273,7 @@ export const TEORIA_APROFUNDAMENTO_LEP: Record<string, ConteudoAprofundadoTopico
           'Quem decreta o RDD? EXCLUSIVAMENTE O JUIZ DA EXECUÇÃO PENAL (nunca o diretor do presídio!), mediante requerimento circunstanciado do diretor ou outra autoridade administrativa, com oitiva prévia do MP e defesa!',
           'Isolamento preventivo pelo diretor do estabelecimento: o diretor pode determinar o isolamento preventivo do faltoso por no MÁXIMO 10 DIAS (computado no período de isolamento eventual); inclusão preventiva no RDD cabe somente à autoridade judicial!',
           'Tentativa de falta disciplinar pune-se com a sanção correspondente à falta consumada (Art. 49, parágrafo único LEP)!',
+          'São proibidas a sanção coletiva e a que coloque em perigo a integridade do condenado (art. 45).',
         ],
       },
     ],
@@ -341,6 +347,9 @@ export const TEORIA_APROFUNDAMENTO_LEP: Record<string, ConteudoAprofundadoTopico
         pontosChave: [
           'Súmula 192 STJ: Compete ao Juízo das Execuções Penais do ESTADO a execução das penas impostas a sentenciados pela Justiça Federal, Militar ou Eleitoral, quando recolhidos a estabelecimentos sujeitos à administração ESTADUAL!',
           'Competência privativa do Juiz da Execução (Art. 66 LEP): aplicar lei posterior mais benigna (Súmula 611 STF), somar ou unificar penas, declarar extinta a punibilidade, autorizar saídas temporárias, progressão/regressão de regime, remição, detração e conversão de penas!',
+          'A Polícia Penal não está na lista do art. 61: é órgão de segurança pública (CF, art. 144, VI).',
+          'Súmula 716 do STF: cabe progressão de regime antes do trânsito em julgado. Súmula 717: a prisão especial não impede a progressão.',
+          'Recurso contra decisão do juiz da execução: agravo (LEP, art. 197), em 5 dias (Súmula 700 do STF), sem efeito suspensivo.',
         ],
       },
       {
