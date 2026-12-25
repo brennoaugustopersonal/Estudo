@@ -257,7 +257,7 @@ export const TeoriaCompletaView: React.FC = () => {
               value={busca}
               onChange={(e) => setBusca(e.target.value)}
               placeholder="Ex.: cadeia de custódia, crase, improbidade"
-              className={`${CAMPO} pl-9 pr-11`}
+              className={`${CAMPO} pl-9 pr-11 [&::-webkit-search-cancel-button]:hidden`}
             />
             {busca && (
               <button
