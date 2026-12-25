@@ -212,7 +212,7 @@ export const TEORIA_APROFUNDAMENTO_COMPLEMENTAR: Record<string, ConteudoAprofund
         ],
       },
       {
-        titulo: '2. Tipos Penais Policiais Mais importantes (Arts. 9º, 13, 15, 21, 22 e 24)',
+        titulo: '2. Principais Tipos Penais (Arts. 9º, 13, 15, 21, 22 e 24)',
         conteudo:
           'Concentre a leitura nos crimes diretamente ligados à rotina policial: (1) Art. 13: constranger o preso mediante violência, grave ameaça ou redução da capacidade de resistência a exibir-se à curiosidade pública ou produzir prova contra si; (2) Art. 15: constranger a depor sob ameaça de prisão quem tem dever de sigilo (advogado, médico, padre); (3) Art. 16: deixar de identificar-se ou identificar-se falsamente ao preso; (4) Art. 21: manter presos de ambos os sexos na mesma cela (também criança/adolescente com maior); (5) Art. 22: invadir/adentrar imóvel à revelia do morador fora das hipóteses legais, e na mesma pena incorre quem cumpre mandado de busca e apreensão domiciliar depois das 21 horas ou antes das 5 horas (§ 1º, III)!',
         pontosChave: [
@@ -363,7 +363,7 @@ export const TEORIA_APROFUNDAMENTO_COMPLEMENTAR: Record<string, ConteudoAprofund
         'Aplicar MANÉ no conectivo principal e De Morgan na proposição composta interna evita o erro clássico de trocar o "e" sem negar ou manter o "se... então" na negação.',
     },
     jurisprudenciaVinculada: [
-      'O que mais aparece: negação de quantificadores ("Todo servidor...") e transformação de "A ou B" em condicional.',
+      'Para treinar: negação de quantificadores ("Todo servidor...") e transformação de "A ou B" em condicional.',
       'Padrão CEBRASPE: Usa paráfrases com "condição necessária", "condição suficiente" e "desde que".',
     ],
     miniQuizFixacao: [

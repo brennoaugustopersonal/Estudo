@@ -116,7 +116,7 @@ export const TEORIA_MESTRE_BASICAS: Record<string, ComplementoMestreTopico> = {
   'regencia-pronomes-relativos': {
     secoesExtras: [
       {
-        titulo: '4. Os Sete Verbos com Dupla Regência Mais importantes',
+        titulo: '4. Sete Verbos com Dupla Regência',
         conteudo:
           'Memorize a tabela de mudança de sentido conforme a preposição: (1) Aspirar: VTD (= sorver/respirar o ar) | VTI com "a" (= desejar/almejar — NÃO admite "lhe", usa "a ele"!). (2) Assistir: VTD (= ajudar/prestar assistência) | VTI com "a" (= ver/presenciar — NÃO admite "lhe", usa "a ele"!) | VI com "em" (= morar). (3) Visar: VTD (= mirar ou dar visto em cheque) | VTI com "a" (= objetivar). (4) Implicar (= acarretar/gerar consequência): VTD! ("Isso implica gastos", nunca "implica em gastos"!). (5) Preferir: VTDI com "a" ("Prefiro ler a assistir" — proibido "do que" ou "mais que"!). (6) Obedecer/Desobedecer: VTI com "a" (exigem "a", mas aceitam voz passiva por exceção histórica!). (7) Esquecer/Lembrar: sem pronome = VTD ("esqueci o prazo"); com pronome = VTI com "de" ("esqueci-me do prazo").',
         pontosChave: [
@@ -221,7 +221,7 @@ export const TEORIA_MESTRE_BASICAS: Record<string, ComplementoMestreTopico> = {
   'port-morfologia-vozes-verbais': {
     secoesExtras: [
       {
-        titulo: '4. "Que" e "Se": Classificações Morfossintáticas Mais importantes',
+        titulo: '4. "Que" e "Se": Principais Classificações Morfossintáticas',
         conteudo:
           'Duas palavras-coringa que decidem metade da prova de morfologia: (a) "QUE": pronome relativo (substituível por "o qual/a qual" — inicia oração adjetiva!); conjunção integrante (inicia oração substantiva — toda a oração pode ser substituída por "ISSO": "Espero que passe" = "Espero isso"!); conjunção consecutiva ("tão... que"); explicativa/causal; partícula expletiva/realce (pode ser retirada sem prejuízo: "O que é que você quer?"). (b) "SE": pronome apassivador (VTD/VTDI, concorda com sujeito paciente); índice de indeterminação (VTI/VI/VL, verbo no singular); conjunção subordinativa condicional ("caso") ou integrante ("se" = "isso": "Não sei se virá" = "Não sei isso"); parte integrante do verbo (arrepender-se, queixar-se) ou pronome reflexivo/recíproco.',
         pontosChave: [
@@ -643,7 +643,7 @@ export const TEORIA_MESTRE_BASICAS: Record<string, ComplementoMestreTopico> = {
   'redes-protocolos-nuvem-navegadores': {
     secoesExtras: [
       {
-        titulo: '4. Portas TCP/UDP e Protocolos de Aplicação Mais importantes',
+        titulo: '4. Portas TCP/UDP e Principais Protocolos de Aplicação',
         conteudo:
           'Memorize a tabela essencial de portas padrão: HTTP = 80 | HTTPS (HTTP + TLS) = 443 | FTP = 20 (dados) / 21 (controle) | SSH = 22 (remoto seguro) | Telnet = 23 (remoto SEM criptografia!) | SMTP (envio de e-mail!) = 25 (ou 587/465 seguro) | DNS (resolve nomes ↔ IP, UDP/TCP) = 53 | DHCP (distribui IP dinâmico) = 67/68 | POP3 (recebe e-mail, baixa e em regra apaga do servidor!) = 110 (995 SSL) | IMAP (recebe e-mail sincronizando pastas no servidor!) = 143 (993 SSL). Lembre: TCP é orientado à conexão e confiável (3-way handshake); UDP não é orientado à conexão e é mais rápido (streaming, DNS simples, VoIP).',
         pontosChave: [

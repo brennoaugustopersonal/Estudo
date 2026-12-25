@@ -196,7 +196,7 @@ export const TEORIA_ENFERMAGEM_SUTRAN: ModuloDisciplinaTeoria[] = [
           },
         ],
         tabelaComparativa: {
-          titulo: 'Sistemas Nacionais de Informação em Saúde (Mais importantes)',
+          titulo: 'Principais Sistemas Nacionais de Informação em Saúde',
           colunas: ['Sigla', 'Nome / Finalidade', 'Documento-Base Principal'],
           linhas: [
             ['SINAN', 'Agravos de Notificação Compulsória', 'Ficha Individual de Notificação / Investigação'],
@@ -719,7 +719,7 @@ export const TEORIA_ENFERMAGEM_SUTRAN: ModuloDisciplinaTeoria[] = [
           },
         ],
         tabelaComparativa: {
-          titulo: 'Mapa Rápido das Vacinas Mais importantes (PNI)',
+          titulo: 'Mapa Rápido das Principais Vacinas (PNI)',
           colunas: ['Vacina', 'Via / Local', 'Tipo', 'Idade / Destaque'],
           linhas: [
             ['BCG', 'ID (deltoide direito)', 'Viva atenuada', 'Ao nascer (dose única)'],

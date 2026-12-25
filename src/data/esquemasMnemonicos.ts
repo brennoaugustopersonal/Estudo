@@ -588,7 +588,7 @@ export const ESQUEMAS_MNEMONICOS_POR_MODULO: Record<string, CentralEsquemasModul
       {
         id: 'esq-crase-fluxo',
         titulo: 'Teste Rápido de 3 Segundos da Crase',
-        subtitulo: 'Regras de acento grave que mais aparecem em prova',
+        subtitulo: 'Regras principais do acento grave',
         tipo: 'fluxograma',
         etapas: [
           { badge: '1º', titulo: 'Troque por Masculino', detalhe: 'Se virar "AO" → tem crase! Se virar "O" ou "A" simples → sem crase.', destaque: true },

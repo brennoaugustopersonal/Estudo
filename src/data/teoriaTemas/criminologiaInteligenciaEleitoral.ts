@@ -270,7 +270,7 @@ export const MODULO_ELEITORAL: ModuloDisciplinaTeoria = {
           ['O fiscal só pode usar crachá com nome e sigla do partido.'],
         ],
         [
-          'Crimes que mais caem',
+          'Crimes principais',
           'Corrupção eleitoral (art. 299): dar, oferecer, prometer, solicitar ou receber vantagem por voto ou abstenção; até 4 anos; pune quem compra e quem vende, ainda que a oferta não seja aceita. Votar ou tentar votar mais de uma vez (309): a tentativa tem a pena do crime consumado. Violar ou tentar violar o sigilo da urna (317). Falsidade ideológica eleitoral (350): inclui o caixa dois. Denunciação caluniosa eleitoral (326-A). Violência política contra a mulher (326-B): 1 a 4 anos. Transporte ilegal de eleitores (Lei 6.091/1974).',
           ['Calúnia, difamação e injúria eleitorais exigem propaganda ou fim de propaganda.', 'Quando a lei não diz o mínimo, ele é de 15 dias na detenção e 1 ano na reclusão.'],
         ],

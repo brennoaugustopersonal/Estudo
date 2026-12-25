@@ -201,7 +201,7 @@ const MUDANCAS: MudancaLegislativa[] = [
   {
     ate: 2023,
     disciplinas: ['constitucional'],
-    termo: /nacionalidade|naturaliza/,
+    termo: /(perd\w+|perda|cancelad\w+|adquir\w+|aquisicao|outra).{0,60}nacionalidade|nacionalidade.{0,60}(perd\w+|perda|cancelad\w+)|naturaliza/,
     salvo: /131\/2023/,
     aviso: 'A EC nº 131/2023 mudou o art. 12 da Constituição: adquirir outra nacionalidade deixou de causar, por si só, a perda da brasileira.',
   },

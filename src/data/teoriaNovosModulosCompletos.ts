@@ -528,7 +528,7 @@ export const TEORIA_NOVOS_MODULOS_COMPLETOS: ModuloDisciplinaTeoria[] = [
           'Distinção decisiva: servidor público para fins éticos abrange até quem presta serviço gratuito ou eventual',
         ],
         resumoDoutrinario:
-          'O Decreto nº 1.171/1994 está nos editais de PRF, PF e outros concursos federais. Os pontos que mais confundem são: (1) a única pena aplicável pela Comissão de Ética é a CENSURA; (2) a remuneração do servidor é custeada pelos tributos pagos por todos; (3) deixar o cidadão esperando em fila configura grave dano moral.',
+          'O Decreto nº 1.171/1994 está nos editais de PRF, PF e outros concursos federais. Três pontos que confundem: (1) a única pena aplicável pela Comissão de Ética é a CENSURA; (2) a remuneração do servidor é custeada pelos tributos pagos por todos; (3) deixar o cidadão esperando em fila configura grave dano moral.',
         secoesDoutrina: [
           {
             titulo: '1. Alcance Conceitual e Primado do Bem Comum (Seção I)',
@@ -712,7 +712,7 @@ export const TEORIA_NOVOS_MODULOS_COMPLETOS: ModuloDisciplinaTeoria[] = [
           {
             sigla: 'U-S-R = 25-15-5',
             significado: 'Ultrassecreta (25 anos), Secreta (15 anos), Reservada (5 anos)',
-            aplicacao: 'Prazos literais mais importantes da LAI em carreiras federais.',
+            aplicacao: 'Prazos do art. 24 da LAI, do maior para o menor.',
           },
         ],
         dicasProva: [
@@ -890,7 +890,7 @@ export const TEORIA_NOVOS_MODULOS_COMPLETOS: ModuloDisciplinaTeoria[] = [
             ],
           },
           {
-            titulo: '2. Falsos Cognatos (False Friends) Mais importantes',
+            titulo: '2. Falsos Cognatos (False Friends) para Decorar',
             conteudo:
               'Falsos cognatos são palavras parecidas com o português, mas com significado diferente: ACTUALLY = na verdade (não "atualmente", que é currently); PRETEND = fingir (não "pretender", que é intend); PUSH = empurrar (não "puxar", que é pull); PARENTS = pai e mãe (não "parentes", que são relatives); RESUME = retomar/reiniciar (não "resumir", que é summarize); ATTEND = comparecer/frequentar (não "atender", que é answer/assist); DATA = dados (plural de datum, não "data" de calendário, que é date); POLICY = política pública/diretriz (não "polícia", que é police); REALIZE = perceber (não "realizar", que é accomplish); SUPPORT = apoiar (não "suportar/tolerar", que é endure/stand).',
             pontosChave: [
@@ -1006,7 +1006,7 @@ export const TEORIA_NOVOS_MODULOS_COMPLETOS: ModuloDisciplinaTeoria[] = [
             conteudo:
               'TODAVÍA = ainda (sinônimo de aún; NÃO é "todavia/entretanto"!); SIN EMBARGO / NO OBSTANTE = contudo/entretanto; AUNQUE = embora/ainda que; MIENTRAS = enquanto ("mientras tanto" = enquanto isso); EN CUANTO = assim que/logo que; PUESTO QUE / YA QUE = visto que/já que; POR LO TANTO = portanto; ADEMÁS = além disso; INCLUSO = inclusive; APENAS = mal/quase não.',
             pontosChave: [
-              'A maior pegadinha do espanhol de concurso: traduzir "todavía" como "mas/contudo" quando significa "ainda"!',
+              'Erro a evitar: traduzir "todavía" como "mas/contudo". O sentido é "ainda".',
               'Contraste real em espanhol é "sin embargo", "pero" ou "no obstante".',
             ],
           },
@@ -1050,7 +1050,7 @@ export const TEORIA_NOVOS_MODULOS_COMPLETOS: ModuloDisciplinaTeoria[] = [
             'ERRADO — a substituição altera completamente a classe gramatical e o sentido da frase.',
         },
         jurisprudenciaVinculada: [
-          'Padrão CEBRASPE PRF — Língua Espanhola (textos OPS/OMS e Mercosul)',
+          'Língua Espanhola no edital da PRF de 2021: compreensão de textos',
         ],
         mnemonicos: [
           {
@@ -1070,7 +1070,7 @@ export const TEORIA_NOVOS_MODULOS_COMPLETOS: ModuloDisciplinaTeoria[] = [
           },
           {
             certo: 'A expressão jurídica "presunto infractor" traduz-se por "suposto infrator".',
-            pegadinha: 'Em espanhol, "oficina" significa oficina mecânica de reparação de veículos.',
+            pegadinha: 'Traduzir "presunto" como "presunto" de comer, que em espanhol é "jamón".',
           },
           {
             certo: 'O artigo neutro "lo" nunca antecede substantivo masculino em espanhol.',
@@ -1487,7 +1487,7 @@ export const TEORIA_NOVOS_MODULOS_COMPLETOS: ModuloDisciplinaTeoria[] = [
             ],
           },
           {
-            titulo: '3. Pontos Que Mais Caem em Estudos de Caso Policiais (2024–2026)',
+            titulo: '3. Pontos para Treinar em Estudos de Caso Policiais',
             conteudo:
               'Temas próprios para casos práticos: (1) Ingresso domiciliar sem mandado (Tema 280 STF) + busca em celular; (2) Uso de algemas sem justificativa escrita (SV 11 STF — nulidade da prisão ou ato); (3) Cadeia de custódia (arts. 158-A a 158-F CPP); (4) Reconhecimento fotográfico irregular (art. 226 CPP — STJ exige observância formal); (5) Afastamento do agressor na Maria da Penha (art. 12-C); (6) Feminicídio autônomo (Lei nº 14.994/24); e (7) Saída temporária / exame criminológico (Lei nº 14.843/24).',
             pontosChave: [

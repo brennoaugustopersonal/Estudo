@@ -469,7 +469,7 @@ export const TEORIA_APROFUNDAMENTO_BASICAS_LOTE: Record<string, ConteudoAprofund
   'ortografia-acentuacao-colocacao-pronominal': {
     secoesDoutrina: [
       {
-        titulo: '1. Acentuação Gráfica (Novo Acordo Ortográfico) — As Regras que Mais Caem',
+        titulo: '1. Acentuação Gráfica (Novo Acordo Ortográfico) — Regras Principais',
         conteudo:
           'Proparoxítonas: TODAS são acentuadas ("cárcere", "jurídico", "íntegro"). Paroxítonas: acentuam-se as terminadas em R, X, N, L, I(s), U(s), UM/UNS, ÃO(s), Ã(s), PS e DITONGO crescente/decrescente ("júri", "táxi", "vírus", "bônus", "órgão", "história", "polícia", "fáceis") — ATENÇÃO: NÃO se acentuam paroxítonas terminadas em ENS ("hifens", "itens", "jovens" SEM acento! Salvo "hífen" no singular!), nem ditongos abertos ÉI/ÓI em paroxítonas ("ideia", "jiboia", "assembleia", "heroico" SEM acento!), nem o "i" após ditongo em paroxítona ("feiura", "bocaiuva"). Oxítonas: acentuam-se as terminadas em A(s), E(s), O(s), EM/ENS ("refém", "armazéns", "você") + ditongos abertos ÉU/ÉI/ÓI ("papéis", "herói", "chapéu"). Monossílabos tônicos: A(s), E(s), O(s). Hiatos I e U tônicos sozinhos ou com S (sem NH depois): "saída", "saúde", "país". Acento diferencial: só permanecem "pôde" (passado) vs "pode" (presente); "pôr" (verbo) vs "por" (preposição); e "têm/vêm" (plural) vs "tem/vem" (singular), além de derivados ("detém/detêm", "mantém/mantêm").',
         pontosChave: [
@@ -890,7 +890,7 @@ export const TEORIA_APROFUNDAMENTO_BASICAS_LOTE: Record<string, ConteudoAprofund
       conclusaoBanca: 'P é necessariamente Falsa (Modus Tollens: P → Q e ~Q concluem ~P).',
     },
     jurisprudenciaVinculada: [
-      'O que mais aparece: identificação de proposições lógicas, contagem 2ⁿ de linhas e tradução de condição suficiente/necessária.',
+      'Para treinar: identificação de proposições lógicas, contagem 2ⁿ de linhas e tradução de condição suficiente/necessária.',
     ],
     mnemonicos: [
       {

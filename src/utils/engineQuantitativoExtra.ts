@@ -887,7 +887,9 @@ export function gerarQuestoesQuantitativoExtra(): Questao[] {
               texto: cen.reinc
                 ? `Mantém-se o valor simples de R$ ${formatarReais(valorErrado)}, pois o CTB não dobra multas gravíssimas.`
                 : `Aplica-se em dobro a multa (R$ ${formatarReais(valorErrado)}), pois a reincidência no CTB conta em 24 meses.`,
-              just: 'O prazo legal de reincidência para dobra da multa nesses dispositivos do CTB é estritamente de 12 meses.',
+              just: cen.reinc
+                ? `O ${inf.art} do CTB manda aplicar em dobro a multa na reincidência em até 12 meses, mesmo sendo gravíssima.`
+                : 'O prazo de reincidência que dobra a multa nesses artigos do CTB é de 12 meses, e não de 24.',
             },
             {
               texto: `Aplica-se o triplo da multa (R$ ${formatarReais(baseVal * 3)}), cumulativamente com advertência escrita.`,

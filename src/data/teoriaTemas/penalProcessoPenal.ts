@@ -27,7 +27,7 @@ export const AULAS_DIREITO_PENAL: TopicoTeoriaItem[] = [
         ['Não se desclassifica para importunação sexual quando a vítima é menor de 14 anos (Tema 1.121 do STJ).', 'O erro sobre a idade, se real e inevitável, pode afastar o dolo: é erro de tipo.'],
       ],
       [
-        'Outros crimes sexuais que mais caem',
+        'Outros crimes sexuais',
         'Violação sexual mediante fraude (art. 215): 2 a 6 anos, quando a fraude impede ou dificulta a manifestação de vontade. Importunação sexual (art. 215-A): ato libidinoso contra alguém, sem anuência, para satisfazer lascívia, sem violência ou grave ameaça. Assédio sexual (art. 216-A): exige superioridade hierárquica ou ascendência ligada a emprego, cargo ou função, 1 a 2 anos. Registro não autorizado da intimidade sexual (art. 216-B): 6 meses a 1 ano. Divulgação de cena de estupro ou de sexo sem consentimento (art. 218-C): 4 a 10 anos na redação atual.',
         ['Importunação é subsidiária: se houver violência, é estupro.', 'Assédio exige relação de trabalho com ascendência; colega do mesmo nível não comete.'],
       ],

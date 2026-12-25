@@ -12,7 +12,7 @@ export const AULAS_ENFERMAGEM_CLINICA: TopicoTeoriaItem[] = [
   aula({
     id: 'enf-anatomia-basica',
     titulo: 'Anatomia Humana Básica para o Técnico de Enfermagem',
-    subtitulo: 'Planos e termos de posição, quadrantes do abdome e os sistemas que mais caem',
+    subtitulo: 'Planos e termos de posição, quadrantes do abdome e os sistemas do corpo',
     disciplina,
     base: [EDITAL, 'Anatomia humana: terminologia de uso corrente'],
     resumo:

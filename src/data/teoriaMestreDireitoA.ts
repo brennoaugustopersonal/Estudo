@@ -266,7 +266,7 @@ export const TEORIA_MESTRE_DIREITO_A: Record<string, ComplementoMestreTopico> = 
   'pf-competencias-federais-109': {
     secoesExtras: [
       {
-        titulo: '4. Súmulas do STJ Mais importantes em Competência da Justiça Federal',
+        titulo: '4. Principais Súmulas do STJ em Competência da Justiça Federal',
         conteudo:
           'Pacote obrigatório para PF e PC-TO: Súmula 42 STJ (crime contra sociedade de economia mista federal, como Banco do Brasil e Petrobras → Justiça ESTADUAL!); Súmula 73 STJ (uso de papel-moeda grosseiramente falsificado → ESTELIONATO na Justiça Estadual; falsificação apta a iludir → Moeda Falsa na Justiça Federal!); Súmula 122 STJ (conexão entre crime federal e estadual → prevalece a Justiça FEDERAL!); Súmula 147 STJ (crime contra funcionário público federal no exercício da função → Justiça Federal!).',
       },

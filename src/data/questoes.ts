@@ -363,7 +363,7 @@ const QUESTOES_BASE_DATA: Questao[] = [
     historicoAlteracao: 'Registro legado sem verificação: Gabarito oficial mantido.',
     foiAnulada: false,
     explicacao:
-      'A opção correta é a letra A.\n\nFundamentação histórica:\nO povoamento de Imperatriz teve início oficial em 16 de julho de 1852 com a expedição colonizadora chefiada por Frei Manoel Procópio do Coração de Maria, capelão da expedição enviada pelo presidente da província do Maranhão. O núcleo inicial chamou-se Povoação de Santa Teresa do Tocantins, elevada depois a vila e a cidade, já com o nome de Imperatriz, em homenagem à Imperatriz Teresa Cristina Maria de Bourbon, esposa de Dom Pedro II.',
+      'A opção correta é a letra A.\n\nFundamentação histórica:\nO povoamento de Imperatriz teve início oficial em 16 de julho de 1852 com a expedição colonizadora chefiada por Frei Manoel Procópio do Coração de Maria, capelão da expedição enviada pelo presidente da província do Pará. Ela partiu de Belém e subiu o rio Tocantins. O núcleo inicial chamou-se Povoação de Santa Teresa do Tocantins, elevada depois a vila e a cidade, já com o nome de Imperatriz, em homenagem à Imperatriz Teresa Cristina Maria de Bourbon, esposa de Dom Pedro II.',
     justificativaAlternativas: {
       A: 'CORRETA. Frei Manoel Procópio do Coração de Maria é reconhecido oficialmente pela historiografia maranhense como o fundador de Imperatriz.',
       B: 'INCORRETA. Bernardo Sayão foi o engenheiro pioneiro responsável pela abertura da rodovia Belém-Brasília (BR-010) no final dos anos 1950.',
