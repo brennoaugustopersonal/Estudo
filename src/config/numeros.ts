@@ -5,7 +5,7 @@
  */
 export const ACERVO = {
   questoesOficiais: 6664,
-  questoesTreino: 8604,
+  questoesTreino: 8606,
   provasOficiais: 88,
   aulas: 680,
   leisIntegrais: 139,

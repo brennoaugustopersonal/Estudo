@@ -18,9 +18,9 @@ export const TEORIA_APROFUNDAMENTO_CONTRAN: Record<string, ConteudoAprofundadoTo
       {
         titulo: '2. Manual Brasileiro de Sinalização de Trânsito — Resoluções CONTRAN nº 973/2022 e 965/2022',
         conteudo:
-          'A Resolução CONTRAN nº 973/2022 instituiu o novo Regulamento da Sinalização Viária (com os volumes I a IX do MBST: regulamentação, advertência, indicação, horizontal, semafórica, dispositivos auxiliares, temporária, cruzamentos rodoferroviários e cicloviária). Já a Resolução CONTRAN nº 965/2022 trata especificamente das vagas de estacionamento especial para IDOSOS (5% das vagas públicas, assegurada no mínimo 1 vaga!) e PESSOAS COM DEFICIÊNCIA — PCD (2% das vagas públicas, assegurada no mínimo 1 vaga!), exigindo credencial nacional emitida pelo órgão executivo municipal de residência do beneficiário!',
+          'A Resolução CONTRAN nº 973/2022 instituiu o novo Regulamento da Sinalização Viária (com os volumes I a IX do MBST: regulamentação, advertência, indicação, horizontal, semafórica, dispositivos auxiliares, temporária, cruzamentos rodoferroviários e cicloviária). Já a Resolução CONTRAN nº 965/2022 cuida da sinalização e da credencial das vagas reservadas a PESSOAS IDOSAS e a PESSOAS COM DEFICIÊNCIA. A credencial é emitida pelo órgão de trânsito do município de domicílio, vale em todo o país e dura cinco anos (na deficiência temporária, o prazo que o médico indicar, até um ano). Os percentuais vêm das leis: 5% para idosos (Estatuto da Pessoa Idosa, art. 41, nos termos da lei local) e 2%, com no mínimo uma vaga, para pessoas com deficiência (Lei 13.146/2015, art. 47, § 1º).',
         pontosChave: [
-          'Percentuais mínimos de vagas reservadas (Res. CONTRAN 965/22): 5% para IDOSOS (>= 60 anos) e 2% para PCDs (com pelo menos 1 vaga de cada).',
+          'Vagas reservadas: 5% para pessoas idosas, com 60 anos ou mais (Lei 10.741/2003, art. 41), e 2% para pessoas com deficiência, com no mínimo uma vaga (Lei 13.146/2015, art. 47, § 1º). A Res. CONTRAN 965/2022 trata da sinalização e da credencial, não dos percentuais.',
           'Uso da credencial: DEVE ser colocada sobre o painel do veículo com a frente voltada para cima em local visível durante o estacionamento (estacionar sem a credencial visível no painel caracteriza infração gravíssima do Art. 181 XX, mesmo que o condutor seja idoso/PCD!).',
         ],
       },
@@ -37,18 +37,18 @@ export const TEORIA_APROFUNDAMENTO_CONTRAN: Record<string, ConteudoAprofundadoTo
     },
     jurisprudenciaVinculada: [
       'Resolução CONTRAN nº 985/2022: Unificou o MBFT como norma nacional obrigatória aos agentes de fiscalização.',
-      'Resolução CONTRAN nº 965/2022: Define critérios uniformes de vagas especiais de idosos (5%) e PCDs (2%) e obrigatoriedade da credencial visível.',
+      'Resolução CONTRAN nº 965/2022: Padroniza a sinalização das vagas de pessoas idosas e com deficiência e torna obrigatória a credencial visível no painel (arts. 11 e 14).',
     ],
     mnemonicos: [
       {
-        sigla: '985 = MBFT (Fiscalização) · 973 = Sinalização · 965 = Vagas Especiais (5% Idoso / 2% PCD)',
+        sigla: '985 = MBFT (Fiscalização) · 973 = Sinalização · 965 = Vagas Especiais e credencial',
         significado: 'Numeração das resoluções consolidadoras de 2022',
         aplicacao: 'Resolva de imediato questões sobre qual resolução regula cada matéria após a consolidação do CONTRAN.',
       },
     ],
     dicasProva: [
       'Condutor e passageiro sem cinto ao mesmo tempo: lavra-se um único auto pelo art. 167 do CTB, e o agente anota nas observações quem estava sem o cinto.',
-      'Faltar preenchimento do campo obrigatório previsto na ficha do MBFT ou erro formal essencial (como placa trocada/tipificação incoerente) impõe o cancelamento/inconsistência do AIT pela autoridade (Art. 281 § único I CTB)!',
+      'Faltar preenchimento do campo obrigatório previsto na ficha do MBFT ou erro formal essencial (como placa trocada/tipificação incoerente) impõe o cancelamento/inconsistência do AIT pela autoridade (art. 281, § 1º, I, do CTB)!',
     ],
     pegadinhasComparadas: [
       {
@@ -62,14 +62,14 @@ export const TEORIA_APROFUNDAMENTO_CONTRAN: Record<string, ConteudoAprofundadoTo
     ],
     miniQuizFixacao: [
       {
-        pergunta: 'Conforme a Resolução CONTRAN nº 965/2022, os percentuais mínimos de vagas reservadas em vias e estacionamentos públicos são de:',
+        pergunta: 'Pelo Estatuto da Pessoa Idosa e pela Lei Brasileira de Inclusão, a reserva de vagas de estacionamento é de:',
         opcoes: [
-          '5% para idosos e 2% para pessoas com deficiência (mínimo de 1 vaga cada).',
+          '5% para idosos e 2% para pessoas com deficiência.',
           '10% para idosos e 5% para pessoas com deficiência.',
           '2% para idosos e 2% para pessoas com deficiência.',
         ],
         corretaIndex: 0,
-        explicacao: 'Estatuto da Pessoa Idosa (5%) + LBI/PCD (2%) padronizados nacionalmente pela Resolução CONTRAN nº 965/2022.',
+        explicacao: 'Lei 10.741/2003, art. 41: 5% para pessoas idosas, nos termos da lei local. Lei 13.146/2015, art. 47, § 1º: 2% para pessoas com deficiência, com no mínimo uma vaga. A Resolução CONTRAN nº 965/2022 cuida da sinalização e da credencial.',
       },
       {
         pergunta: 'Em abordagem de fiscalização pelo MBFT (Res. CONTRAN 985/22), se o condutor trafegar com o veículo sem a placa dianteira E sem a placa traseira:',
