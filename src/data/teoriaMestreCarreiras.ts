@@ -826,8 +826,8 @@ export const TEORIA_MESTRE_CARREIRAS: Record<string, ComplementoMestreTopico> = 
           'Crime PROPRIAMENTE militar (teoria clássica) é aquele previsto apenas no CPM e que só pode ser praticado por militar (ex.: deserção, recusa de obediência, dormir em serviço, violência contra superior). Crime IMPROPRIAMENTE militar é aquele previsto tanto no CPM quanto na legislação penal comum (ou só na comum após 2017) e que pode ser cometido por militar ou civil (ex.: furto, homicídio, peculato, concussão), tornando-se militar pela conexão prevista no art. 9º. Consequência prática constitucional: na prisão sem flagrante, a transgressão militar ou crime propriamente militar dispensa ordem judicial prévia (art. 5º, LXI, CF/88). O princípio da insignificância quase não entra no direito militar: os tribunais o afastam nos crimes contra a hierarquia e a disciplina e na posse de droga em quartel.',
         pontosChave: [
           'Exceção constitucional do art. 5º, LXI: transgressão militar e crime PROPRIAMENTE militar dispensam mandado judicial para prisão.',
-          'Crime de deserção (art. 187 CPM): ausência injustificada por mais de 8 DIAS (prazo fatal em prova!).',
-          'Concurso de agentes militar + civil em crime estadual: desmembração obrigatória (militar na JM estadual; civil na Justiça Comum).',
+          'Crime de deserção (art. 187 CPM): ausência injustificada por mais de 8 DIAS.',
+          'Concurso de agentes militar + civil em crime estadual: separação obrigatória dos processos (militar na JM estadual; civil na Justiça Comum).',
         ],
       },
     ],

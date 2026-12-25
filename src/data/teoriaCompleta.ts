@@ -472,7 +472,7 @@ const TEORIA_BASE_DATA: ModuloDisciplinaTeoria[] = [
           'Medida Administrativa: Adotada no local da abordagem pelo AGENTE DE TRÂNSITO para cessar a irregularidade',
         ],
         resumoDoutrinario:
-          'A diferença entre penalidade e medida administrativa é base de qualquer prova de trânsito: PRF, DETRAN, agente municipal e guarda. O agente de trânsito em campo NUNCA aplica multa no ato da blitz; ele lavra o Auto de Infração de Trânsito (AIT) e aplica as Medidas Administrativas necessárias (como reter o veículo até que o condutor coloque o cinto de segurança). Quem aplica a penalidade pecuniária de multa é o dirigente do órgão executivo de trânsito após o devido processo administrativo.',
+          'A diferença entre penalidade e medida administrativa interessa a quem estuda para PRF, DETRAN, agente municipal e guarda. O agente de trânsito em campo NUNCA aplica multa no ato da blitz; ele lavra o Auto de Infração de Trânsito (AIT) e aplica as Medidas Administrativas necessárias (como reter o veículo até que o condutor coloque o cinto de segurança). Quem aplica a penalidade pecuniária de multa é o dirigente do órgão executivo de trânsito após o devido processo administrativo.',
         tabelaComparativa: {
           titulo: 'Diferenciação Dogmática: Penalidade vs Medida Administrativa',
           colunas: ['Critério', 'Penalidade (Art. 256 CTB)', 'Medida Administrativa (Art. 269 CTB)'],

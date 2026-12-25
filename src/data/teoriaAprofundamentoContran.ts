@@ -462,7 +462,7 @@ export const TEORIA_APROFUNDAMENTO_CONTRAN: Record<string, ConteudoAprofundadoTo
     mnemonicos: [
       {
         sigla: 'SULCO MÍNIMO PNEU (TWI) = 1,6 mm · CICLO 4 TEMPOS = A-C-E-E (Admissão, Compressão, Explosão, Escape)',
-        significado: 'Referências mecânicas diretas de prova',
+        significado: 'Sulco mínimo do pneu e ordem dos quatro tempos do motor',
         aplicacao: 'Motor Diesel NÃO tem vela de ignição (combustão por compressão); Otto (gasolina/etanol) tem vela!',
       },
     ],

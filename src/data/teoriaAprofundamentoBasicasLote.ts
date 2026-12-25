@@ -136,7 +136,7 @@ export const TEORIA_APROFUNDAMENTO_BASICAS_LOTE: Record<string, ConteudoAprofund
     ],
     pegadinhasComparadas: [
       {
-        certo: 'A Balaiada (1838–1841) eclodiu no Período Regencial e envolveu vaqueiros, artesãos e escravizados liderados por Negro Cosme.',
+        certo: 'A Balaiada (1838–1841) eclodiu no Período Regencial e teve três líderes populares: o vaqueiro Raimundo Gomes, o artesão Manuel dos Anjos Ferreira (o Balaio) e Negro Cosme, à frente dos escravizados fugidos.',
         pegadinha: 'Dizer que a Balaiada foi liderada por Manuel Beckman contra o monopólio jesuíta no século XVII (ERRADO — isso é a Revolta de Beckman!).',
       },
       {

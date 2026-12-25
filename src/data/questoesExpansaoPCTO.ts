@@ -1987,7 +1987,7 @@ const SPECS_PCTO: ItemPctoSpec[] = [
     topicoId: 'cpp-recursos-habeas-corpus-nulidades',
     topicoNome: 'Nulidades e Princípio Pas de Nullité Sans Grief',
     enunciado:
-      'No sistema de nulidades do processo penal brasileiro (Art. 563 do CPP), o princípio *pas de nullité sans grief* estabelece que:',
+      'No sistema de nulidades do processo penal brasileiro (Art. 563 do CPP), o princípio "pas de nullité sans grief" estabelece que:',
     opcoes: [
       'Nenhum ato será declarado nulo se da nulidade não resultar prejuízo efetivo para a acusação ou para a defesa.',
       'Toda irregularidade formal mínima anula automaticamente toda a ação penal.',

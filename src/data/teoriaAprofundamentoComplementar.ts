@@ -547,7 +547,7 @@ export const TEORIA_APROFUNDAMENTO_COMPLEMENTAR: Record<string, ConteudoAprofund
       cenario:
         'Policial Militar estadual em serviço de policiamento ostensivo efetua disparos dolosos injustificados que matam um civil. Outro PM, também em serviço, furta o celular de uma testemunha na viatura.',
       analisePassoAPasso: [
-        '1º Caso — Homicídio doloso de civil por PM: embora praticado em serviço, a CF/88 Art. 125 § 4º e CPM Art. 9º § 1º atribuem o julgamento ao TRIBUNAL DO JÚRI (Justiça Comum). O IPM é instaurado pela PM e remetido ao Júri.',
+        '1º Caso — Homicídio doloso de civil por PM: embora praticado em serviço, a CF/88 Art. 125 § 4º e CPM Art. 9º § 1º atribuem o julgamento ao TRIBUNAL DO JÚRI (Justiça Comum). O inquérito policial militar é enviado à Justiça comum (CPPM, art. 82, § 2º).',
         '2º Caso — Furto em serviço / lugar sujeito à administração militar: é crime militar impróprio julgado pela Justiça Militar Estadual.',
       ],
       conclusaoBanca:

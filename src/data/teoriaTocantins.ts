@@ -259,7 +259,7 @@ export const TEORIA_MODULOS_TOCANTINS: ModuloDisciplinaTeoria[] = [
           {
             titulo: '3. Patrimônios Naturais: Ilha do Bananal, Jalapão e Cantão',
             conteudo:
-              'No sudoeste do estado encontra-se a Ilha do Bananal, reconhecida como a maior ilha fluvial do mundo (~20 mil km²), formada pelos rios Araguaia e Javaés; ela abriga o Parque Nacional do Araguaia e terras indígenas (Karajá e Javaé). A leste, na fronteira com Bahia, Piauí e Maranhão, situa-se o Parque Estadual do Jalapão (Mateiros, São Félix do Tocantins, Ponte Alta), famoso pelos fervedouros (ressurgência de águas subterrâneas do Aquífero Urucuia), dunas alaranjadas, cachoeiras e o artesanato sustentável de capim-dourado. No oeste, o Parque Estadual do Cantão destaca-se pelo encontro de três ecossistemas (Cerrado, Amazônia e várzeas semelhantes ao Pantanal).',
+              'No sudoeste do estado encontra-se a Ilha do Bananal, reconhecida como a maior ilha fluvial do mundo (~20 mil km²), formada pelos rios Araguaia e Javaés; ela abriga o Parque Nacional do Araguaia e terras indígenas (Karajá e Javaé). A leste, na divisa com Bahia, Piauí e Maranhão, situa-se o Parque Estadual do Jalapão (Mateiros, São Félix do Tocantins, Ponte Alta), famoso pelos fervedouros (ressurgência de águas subterrâneas do Aquífero Urucuia), dunas alaranjadas, cachoeiras e o artesanato sustentável de capim-dourado. No oeste, o Parque Estadual do Cantão destaca-se pelo encontro de três ecossistemas (Cerrado, Amazônia e várzeas semelhantes ao Pantanal).',
             pontosChave: [
               'Ilha do Bananal = rios Araguaia e Javaés (NÃO fica no Rio Tocantins!).',
               'Parque do Cantão = área de transição Amazônia–Cerrado–Pantanal (ecótono raro).',

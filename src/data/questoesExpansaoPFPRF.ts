@@ -192,7 +192,7 @@ export const QUESTOES_EXPANSAO_PF_PRF: Questao[] = [
     ],
     gabaritoOficial: 'D',
     explicacao:
-      'A opção correta é a letra D.\n\nCaixa Econômica Federal e Empresa Brasileira de Correios e Telégrafos (ECT) são Empresas Públicas Federais abrangidas expressamente pelo Art. 109, IV e Art. 144, § 1º, I da CF/88 → competência da Justiça Federal e investigação pela PF. Quanto às incorretas: na letra A, a exclusividade da PF é como *polícia judiciária* da União, não obstando investigação pelo MP (Tema 184 STF) nem CPI (Art. 58, § 3º CF); na letra B, "navios" do Art. 109, IX exige embarcação de grande porte com autonomia oceânica/internacional (STJ/STF); na letra C, a Súmula 147 do STJ exige que o crime contra funcionário público federal seja *em razão da função*; na letra E, o policiamento ostensivo das rodovias, ferrovias e hidrovias federais pertence à PRF (Art. 144, § 2º).',
+      'A opção correta é a letra D.\n\nCaixa Econômica Federal e Empresa Brasileira de Correios e Telégrafos (ECT) são Empresas Públicas Federais abrangidas expressamente pelo Art. 109, IV e Art. 144, § 1º, I da CF/88 → competência da Justiça Federal e investigação pela PF. Quanto às incorretas: na letra A, a exclusividade da PF é como polícia judiciária da União, não obstando investigação pelo MP (Tema 184 STF) nem CPI (Art. 58, § 3º CF); na letra B, "navios" do Art. 109, IX exige embarcação de grande porte com autonomia oceânica/internacional (STJ/STF); na letra C, a Súmula 147 do STJ exige que o crime contra funcionário público federal seja em razão da função; na letra E, o policiamento ostensivo das rodovias, ferrovias e hidrovias federais pertence à PRF (Art. 144, § 2º).',
     justificativaAlternativas: {
       A: 'INCORRETA. O STF (Tema 184) pacificou que o MP pode instaurar PIC e a CPI possui poderes investigativos próprios.',
       B: 'INCORRETA. O conceito constitucional de "navio" no Art. 109, IX restringe-se a embarcações de grande porte aptas a viagens marítimas.',
@@ -204,7 +204,7 @@ export const QUESTOES_EXPANSAO_PF_PRF: Questao[] = [
     padraoCobranca: 'Questão integradora reunindo quatro súmulas/teses clássicas do Art. 109 e Art. 144 da CF/88.',
     padraoErroExplorado: 'Interpretar "exclusividade" do inciso IV do § 1º como monopólio absoluto de investigação no plano federal.',
     armadilhaIdentificada: 'A letra A usa literalmente o texto "com exclusividade" do Art. 144, § 1º, IV para negar poderes ao MP e às CPIs.',
-    estrategiaResolucao: 'Exclusividade da PF = monopólio dentre as *polícias* judiciárias da União; nunca exclui MP ou CPI.',
+    estrategiaResolucao: 'Exclusividade da PF = monopólio dentre as polícias judiciárias da União; nunca exclui MP ou CPI.',
     nivelDificuldade: 'Difícil',
     statusLegislacao: 'VIGENTE',
     fonteOficialUrl: 'https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm',
@@ -393,7 +393,7 @@ export const QUESTOES_EXPANSAO_PF_PRF: Questao[] = [
     ],
     gabaritoOficial: 'A',
     explicacao:
-      'A opção correta é a letra A.\n\nO Item XV (Das Vedações ao Servidor Público) do Decreto nº 1.171/1994 proíbe expressamente: (l) retirar da repartição pública, sem estar legalmente autorizado, qualquer documento, livro ou bem pertencente ao patrimônio público; e (n) apresentar-se embriagado no serviço ou fora dele habitualmente. Quanto às incorretas: na letra B, o Item XIV, "h" exige ter respeito à hierarquia, porém *sem nenhum temor de representar* contra qualquer comprometimento indevido; na letra C, o Item XII alerta que a ausência injustificada conduz à desmoralização do serviço público e quase sempre à desordem; as letras D e E violam frontalmente as vedações de vantagem indevida e uso de informação privilegiada.',
+      'A opção correta é a letra A.\n\nO Item XV (Das Vedações ao Servidor Público) do Decreto nº 1.171/1994 proíbe expressamente: (l) retirar da repartição pública, sem estar legalmente autorizado, qualquer documento, livro ou bem pertencente ao patrimônio público; e (n) apresentar-se embriagado no serviço ou fora dele habitualmente. Quanto às incorretas: na letra B, o Item XIV, "h" exige ter respeito à hierarquia, porém sem nenhum temor de representar contra qualquer comprometimento indevido; na letra C, o Item XII alerta que a ausência injustificada conduz à desmoralização do serviço público e quase sempre à desordem; as letras D e E violam frontalmente as vedações de vantagem indevida e uso de informação privilegiada.',
     justificativaAlternativas: {
       A: 'CORRETA. Ambas as proibições figuram literalmente nas alíneas "l" e "n" do Item XV do Decreto nº 1.171/1994.',
       B: 'INCORRETA. O respeito à hierarquia NÃO impede representar contra comprometimento indevido.',
