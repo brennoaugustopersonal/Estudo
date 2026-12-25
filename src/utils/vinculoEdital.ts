@@ -17,6 +17,24 @@ const PERFIS = [...CARREIRAS_MILITARES_DATA, ...CARREIRAS_GOVERNO_MA_DATA, ...CA
 /** Conteúdo que só vale no estado de origem: sem aula ligada, não dá para saber se outra carreira o cobra. */
 const DO_ESTADO = /^(direito-militar-estadual|geohistoria-(estados|imperatriz|tocantins)|legislacao-(?!especial)|estatuto-)/;
 
+const POLICIA_PENAL_MA = ['pp-ma', 'ma-monitor-ressocializacao'];
+
+/** Assuntos que são lei de um só estado ou município, mesmo quando a matéria é comum a outras carreiras. */
+const ASSUNTO_LOCAL: Record<string, string[]> = {
+  'pp-ma-lei-11342-carreira': POLICIA_PENAL_MA,
+  'pp-ma-lei-11342-deveres': POLICIA_PENAL_MA,
+  'ma-constituicao-estadual': [...POLICIA_PENAL_MA, 'pcma-investigador', 'transito-imperatriz'],
+  'to-constituicao-seguranca-publica': ['pcto-investigador'],
+  'to-leis-especiais-policia-judiciaria': ['pcto-investigador'],
+  'lei-organica-imperatriz-setran': ['gmi-imperatriz', 'transito-imperatriz', 'itz-concurso-geral', 'detran-sutran'],
+};
+
+/** Tira as carreiras de fora do lugar em que a lei cobrada vale. */
+export function soOndeVale(topicoId: string, ids: ConcursoId[]): ConcursoId[] {
+  const locais = ASSUNTO_LOCAL[topicoId];
+  return locais ? ids.filter((id) => locais.includes(id)) : ids;
+}
+
 const IDS = new Set<string>(PERFIS.map((p) => p.id));
 const cache = new Map<string, ConcursoId[]>();
 

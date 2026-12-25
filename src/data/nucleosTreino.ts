@@ -455,7 +455,7 @@ O escabinato reúne, no mesmo órgão julgador, juiz togado e juízes militares.
   },
   {
     topicoId: 'garantias-vedacoes-militares-cf', topicoNome: 'Regime Constitucional dos Militares Estaduais (Art. 42 e Art. 142 CF/88)',
-    tema: 'o regime constitucional dos militares', disciplinaId: 'direito-militar', concursos: ['pmma-soldado'],
+    tema: 'o regime constitucional dos militares', disciplinaId: 'constitucional', concursos: ['pmma-soldado'],
     fonte: ['Arts. 14, § 8º, 42, 125, § 4º, e 142, § 3º, da CF', 'https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm'],
     fatos: `
 O militar estadual pode acumular o cargo com um de professor, com prevalência da atividade militar. | O militar estadual não pode acumular o cargo com nenhum outro, ainda que haja compatibilidade de horários. | Art. 42, § 3º, da CF, incluído pela EC nº 101/2019, que estendeu a eles o art. 37, XVI.

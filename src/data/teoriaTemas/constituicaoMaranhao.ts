@@ -6,7 +6,7 @@ export const AULA_CONSTITUICAO_MARANHAO: TopicoTeoriaItem = aula({
   id: 'ma-constituicao-estadual',
   titulo: 'Constituição do Maranhão: Fundamentos, Segurança e Municípios',
   subtitulo: 'Arts. 2º, 5º, 12, 19, 112 a 121 e 147 a 159, os artigos pedidos no edital de 2019',
-  disciplina: 'dir-constitucional',
+  disciplina: 'constitucional',
   base: ['Constituição do Estado do Maranhão de 1989, texto consolidado até a EC nº 91/2021', 'Emendas nº 99 e nº 100/2024: alteraram dispositivos do texto, confira a redação atual', 'Constituição Federal, arts. 1º, 29, 37, 38 e 144 (comparação)'],
   resumo:
     'A Constituição estadual repete muito da federal, e a questão nasce nas diferenças. No Maranhão, o primeiro fundamento é a autonomia, os princípios da administração incluem a razoabilidade, a Polícia Militar cuida da segurança do trânsito e a Câmara Municipal tem recesso em datas próprias.',

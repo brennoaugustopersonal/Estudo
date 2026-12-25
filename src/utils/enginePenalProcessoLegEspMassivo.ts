@@ -65,7 +65,7 @@ export function gerarQuestoesPenalProcessoLegEspMassivo(): Questao[] {
             regraTexto = 'Súmula 269 do STJ: é admissível a adoção do regime prisional SEMIABERTO aos reincidentes condenados a pena igual ou inferior a 4 anos se favoráveis as circunstâncias judiciais.';
           } else {
             regimeCorreto = 'Fechado';
-            regraTexto = 'Réu reincidente condenado à reclusão superior a 4 anos (ou <= 4 anos com circunstâncias judiciais desfavoráveis) inicia no regime FECHADO (Art. 33, § 2º, CP e Súmula 269 STJ a contrario sensu).';
+            regraTexto = 'Réu reincidente condenado à reclusão superior a 4 anos (ou <= 4 anos com circunstâncias judiciais desfavoráveis) inicia no regime FECHADO (art. 33, § 2º, do CP).';
           }
         }
       }
@@ -97,7 +97,13 @@ export function gerarQuestoesPenalProcessoLegEspMassivo(): Questao[] {
           : 'A Súmula 269 exige circunstâncias judiciais favoráveis, que faltam aqui.';
       };
 
-      const aplicacaoRegime = `Aplicação ao caso concreto: pena de ${anos} ${anos === 1 ? 'ano' : 'anos'} de ${pf.tipoPena}, réu ${descReu}; o enquadramento conjunto desses três dados no Art. 33 do CP e na Súmula 269 do STJ conduz ao regime inicial ${regimeCorreto.toLowerCase()}.`;
+      // A Súmula 269 só trata de reincidente com reclusão de até 4 anos; nas demais combinações, basta o art. 33.
+      const daSumula = pf.reincidente && pf.tipoPena === 'reclusão' && anos <= 4;
+      const base = daSumula ? 'o art. 33 do Código Penal e a Súmula 269 do STJ' : 'o art. 33 do Código Penal';
+      const aLuz = daSumula ? 'do art. 33 do Código Penal e da Súmula 269 do STJ' : 'do art. 33 do Código Penal';
+      const norma = daSumula ? 'art. 33 do CP e Súmula 269 do STJ' : 'art. 33 do CP';
+
+      const aplicacaoRegime = `Aplicação ao caso concreto: pena de ${anos} ${anos === 1 ? 'ano' : 'anos'} de ${pf.tipoPena}, réu ${descReu}; com esses três dados, ${base} ${daSumula ? 'levam' : 'leva'} ao regime inicial ${regimeCorreto.toLowerCase()}.`;
 
       lista.push(
         criarMC({
@@ -111,7 +117,7 @@ export function gerarQuestoesPenalProcessoLegEspMassivo(): Questao[] {
           disciplinaId: 'dir-penal',
           topicoId: 'penas-regime-inicial',
           topicoNome: 'Aplicação da Pena e Regime Inicial (Art. 33 CP)',
-          enunciado: `${nome}, réu ${descReu}, foi condenado definitivamente à pena de ${anos} ${anos === 1 ? 'ano' : 'anos'} de ${pf.tipoPena} pela prática de crime comum. Conforme o Art. 33 do Código Penal e a Súmula 269 do STJ, qual é o regime inicial de cumprimento de pena cabível?`,
+          enunciado: `${nome}, réu ${descReu}, foi condenado definitivamente à pena de ${anos} ${anos === 1 ? 'ano' : 'anos'} de ${pf.tipoPena} pela prática de crime comum. Conforme ${base}, qual é o regime inicial de cumprimento de pena cabível?`,
           corretaTexto: `Regime inicial ${regimeCorreto}`,
           corretaJust: regraTexto,
           distratores: [
@@ -120,12 +126,12 @@ export function gerarQuestoesPenalProcessoLegEspMassivo(): Questao[] {
             { texto: 'Regime Disciplinar Diferenciado (RDD) de início obrigatório', just: 'RDD é sanção/medida cautelar da LEP (Art. 52), não regime inicial comum do Art. 33 CP.' },
           ],
           explicacao: `${regraTexto} ${aplicacaoRegime}`,
-          conceitoChave: 'Art. 33, caput e § 2º, CP + Súmula 269 STJ',
+          conceitoChave: `Regime inicial: ${norma}`,
           armadilha: 'Esquecer que detenção nunca começa em fechado ou ignorar a Súmula 269 STJ para reincidente com pena <= 4 anos e circunstâncias favoráveis.',
           estrategia: 'Cheque 3 variáveis em ordem: (1) reclusão ou detenção? (2) pena <=4, >4..<=8 ou >8? (3) primário ou reincidente + Art. 59?',
           dificuldade: 'Médio',
           fonteUrl: URL_CP,
-          fonteNome: 'Código Penal — Art. 33 e Súmula 269 STJ',
+          fonteNome: daSumula ? 'Código Penal, art. 33, e Súmula 269 do STJ' : 'Código Penal, art. 33',
         })
       );
 
@@ -143,12 +149,12 @@ export function gerarQuestoesPenalProcessoLegEspMassivo(): Questao[] {
           disciplinaId: 'dir-penal',
           topicoId: 'penas-regime-inicial',
           topicoNome: 'Aplicação da Pena e Regime Inicial (Art. 33 CP)',
-          enunciado: `Em sentença condenatória de crime comum, ${nome} (${descReu}) recebeu pena de ${anos} ${anos === 1 ? 'ano' : 'anos'} de ${pf.tipoPena}. À luz do Art. 33 do CP e da Súmula 269 do STJ, é juridicamente cabível a fixação do regime inicial ${regimeCorreto.toLowerCase()}.`,
+          enunciado: `Em sentença condenatória de crime comum, ${nome} (${descReu}) recebeu pena de ${anos} ${anos === 1 ? 'ano' : 'anos'} de ${pf.tipoPena}. À luz ${aLuz}, é juridicamente cabível a fixação do regime inicial ${regimeCorreto.toLowerCase()}.`,
           gabarito: 'C',
           explicacao: `${regraTexto} ${aplicacaoRegime}`,
           justC: `CORRETA. ${regraTexto}`,
-          justE: `INCORRETA. A fixação está perfeitamente conforme o Art. 33 CP / Súmula 269 STJ.`,
-          conceitoChave: 'Regime Inicial — Art. 33 CP e Súmula 269 STJ',
+          justE: `INCORRETA. O regime indicado é o que decorre de: ${norma}.`,
+          conceitoChave: `Regime inicial: ${norma}`,
           armadilha: 'Confundir os limites de 4 e 8 anos ou aplicar regime fechado à pena de detenção.',
           estrategia: 'Detenção nunca inicia no fechado; reclusão >8 fechado; primário >4..<=8 semiaberto; primário <=4 aberto; reincidente <=4 + favoráveis = semiaberto (Súmula 269 do STJ).',
           dificuldade: 'Médio',
@@ -169,12 +175,12 @@ export function gerarQuestoesPenalProcessoLegEspMassivo(): Questao[] {
           disciplinaId: 'dir-penal',
           topicoId: 'penas-regime-inicial',
           topicoNome: 'Aplicação da Pena e Regime Inicial (Art. 33 CP)',
-          enunciado: `No cálculo do regime prisional inicial para ${nome}, réu ${descReu} condenado por crime comum a ${anos} ${anos === 1 ? 'ano' : 'anos'} de ${pf.tipoPena}, a lei penal brasileira e a jurisprudência do STJ determinam a fixação obrigatória do regime inicial ${regimeFalso.toLowerCase()}.`,
+          enunciado: `No cálculo do regime prisional inicial para ${nome}, réu ${descReu} condenado por crime comum a ${anos} ${anos === 1 ? 'ano' : 'anos'} de ${pf.tipoPena}, ${base} ${daSumula ? 'impõem' : 'impõe'} o regime inicial ${regimeFalso.toLowerCase()}.`,
           gabarito: 'E',
           explicacao: `Errado: o regime cabível é o ${regimeCorreto.toLowerCase()}. ${regraTexto} ${aplicacaoRegime}`,
           justC: `INCORRETA. O regime correto é o ${regimeCorreto.toLowerCase()}, e não o ${regimeFalso.toLowerCase()}.`,
           justE: `CORRETA. ${regraTexto}`,
-          conceitoChave: 'Regime Inicial — Art. 33 CP e Súmula 269 STJ',
+          conceitoChave: `Regime inicial: ${norma}`,
           armadilha: 'Trocar o regime inicial legalmente previsto para a faixa de pena e espécie (reclusão/detenção).',
           estrategia: 'Confira sempre se a pena é reclusão ou detenção antes de checar o patamar de anos.',
           dificuldade: 'Médio',

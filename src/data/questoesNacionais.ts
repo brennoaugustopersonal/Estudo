@@ -1,5 +1,5 @@
 import type { Questao, ConcursoId } from '../types';
-import { ligadaPeloEdital, carreirasQueCobram } from '../utils/vinculoEdital';
+import { ligadaPeloEdital, carreirasQueCobram, soOndeVale } from '../utils/vinculoEdital';
 import { ESTADOS_BRASIL_META } from './brasilEstados';
 
 const TODOS_PM: ConcursoId[] = ESTADOS_BRASIL_META.map(
@@ -270,8 +270,8 @@ export const QUESTOES_NACIONAIS: Questao[] = [
     cargoOrigem: 'Sargento / Cadete / PRF',
     ano: 2026,
     numeroOriginal: 6,
-    disciplinaId: 'direito-militar',
-    disciplinaNome: 'Língua Inglesa & Base Militar',
+    disciplinaId: 'lingua-estrangeira',
+    disciplinaNome: 'Língua Estrangeira',
     topicoId: 'ingles-modal-false-cognate',
     topicoNome: 'Inglês Instrumental (Modal Verbs & Cognatos)',
     enunciado:
@@ -296,7 +296,7 @@ export const QUESTOES_NACIONAIS: Questao[] = [
     padraoCobranca: 'Lacuna com modal verb combinada com vocabulário de falso cognato.',
     padraoErroExplorado: 'Traduzir "actually" como "atualmente" por semelhança gráfica com o português.',
     armadilhaIdentificada: 'A alternativa A acerta o modal verb "must", mas captura quem cai no falso cognato "actually = atualmente".',
-    estrategiaResolucao: 'Revise a lista de ouro de false friends militares: actually (na verdade), pretend (fingir), push (empurrar), parents (pais).',
+    estrategiaResolucao: 'Revise os falsos cognatos: actually (na verdade), pretend (fingir), push (empurrar), parents (pais).',
     nivelDificuldade: 'Fácil',
     statusLegislacao: 'VIGENTE',
     fonteOficialUrl: 'https://ingresso.eear.aer.mil.br',
@@ -918,6 +918,6 @@ export function aplicarVinculoMatrizNacional(questoes: Questao[]): Questao[] {
     if (TREINO_POLICIA_PENAL.has(d)) for (const id of TODOS_PP) alvos.add(id);
     if (TREINO_PC_AGENTE.has(d)) alvos.add('pc-agente');
     if (TREINO_PC_DELEGADO.has(d)) alvos.add('pc-delegado');
-    return { ...q, concursoAlvo: Array.from(alvos) };
+    return { ...q, concursoAlvo: soOndeVale(q.topicoId, Array.from(alvos)) };
   });
 }

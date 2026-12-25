@@ -60,6 +60,14 @@ const APELIDOS_DISCIPLINA: Record<string, string> = {
   'historia-maranhao': 'geohistoria-imperatriz',
 };
 
+// Lei orgânica e estatuto das corporações são legislação institucional, não direito penal militar.
+const TOPICOS_LEGISLACAO_MILITAR = new Set([
+  'estatuto-pmma-6513',
+  'mil-estatuto-pmma-rdpm',
+  'pmma-lei-organica-14751',
+  'pmma-organizacao-12896',
+]);
+
 // Preserva os vínculos de estudo até conferir caderno completo, versão, página,
 // número, gabarito definitivo e anulações de cada item com a banca.
 const ORIGEM_PENDENTE = 'Treino adaptado. Correspondência com o caderno e gabarito definitivo pendente de conferência.';
@@ -1542,7 +1550,7 @@ const QUESTOES_BASE_DATA: Questao[] = [
     explicacao:
       'A opção correta é a letra A.\n\nFundamentação constitucional e jurisprudencial (STF - RE 466.343 e Súmula Vinculante 25):\n1. Rito do Art. 5º, § 3º da CF/88 (2 turnos, 2 Casas, 3/5 dos votos): status de EMENDA CONSTITUCIONAL (ex.: Convenção sobre Direitos das Pessoas com Deficiência; Tratado de Marraqueche; Convenção Interamericana contra o Racismo).\n2. Sem o rito qualificado do § 3º (ex.: Pacto de San José da Costa Rica): status SUPRALEGAL (acima das leis ordinárias/complementares, abaixo da Constituição).\n3. Súmula Vinculante 25 STF: É ilícita a prisão civil de depositário infiel (Pacto de San José admite apenas inadimplemento de pensão alimentícia).\n4. DUDH (1948): É uma Resolução da Assembleia Geral da ONU (não é tratado formal, embora integre o costume internacional imperativo).',
     justificativaAlternativas: {
-      A: 'CORRETA. Tese da dupla estatutura constitucional/supralegal pacificada pelo STF.',
+      A: 'CORRETA. O STF reconhece dois níveis: status constitucional para o tratado de direitos humanos aprovado pelo rito do art. 5º, § 3º, e supralegal para os demais.',
       B: 'INCORRETA. A DUDH foi aprovada como Resolução da Assembleia Geral da ONU em 1948, não sendo tratado submetido ao rito do § 3º.',
       C: 'INCORRETA. O Pacto de San José admite prisão civil APENAS por obrigação alimentar (SV 25 STF).',
       D: 'INCORRETA. Possuem status SUPRALEGAL (acima das leis ordinárias), não de lei ordinária comum.',
@@ -2188,7 +2196,9 @@ function comentariosComSinais(q: Questao): Questao {
 }
 
 function enriquecerQuestao(q: Questao): Questao {
-  const disciplinaId = APELIDOS_DISCIPLINA[q.disciplinaId] ?? q.disciplinaId;
+  const disciplinaId = TOPICOS_LEGISLACAO_MILITAR.has(q.topicoId)
+    ? 'direito-militar-estadual'
+    : APELIDOS_DISCIPLINA[q.disciplinaId] ?? q.disciplinaId;
   const disciplinaNome = DISCIPLINAS_CANONICAS_MAP[disciplinaId] ?? q.disciplinaNome;
 
   const alvoSet = new Set(q.concursoAlvo);

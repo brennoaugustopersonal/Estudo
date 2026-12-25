@@ -4,6 +4,9 @@ import { QUESTOES_DATA } from '../data/questoes';
 import { TEORIA_COMPLETA_DATA } from '../data/teoriaCompleta';
 import { enriquecerTopicoTeoria } from './teoriaEnrichment';
 import { semAcento } from './buscaTexto';
+import { CONCURSOS_DATA } from '../data/concursos';
+import INDICE_PROVAS from '../data/provasReais/indice.json';
+import { BANCO_PROVAS } from './bancoProvasTeste';
 
 const AULAS = TEORIA_COMPLETA_DATA.flatMap((m) => m.topicos.map((t) => enriquecerTopicoTeoria(m, t)));
 
@@ -41,4 +44,59 @@ test('a mesma pegadinha não aparece duas vezes na aula', () => {
     }));
   });
   assert.deepEqual(repetidas, []);
+});
+
+test('Súmula 269 do STJ só aparece para reincidente com reclusão de até 4 anos', () => {
+  const regime = QUESTOES_DATA.filter((q) => q.id.startsWith('ppl-reg-'));
+  assert.ok(regime.length >= 50);
+  for (const q of regime) {
+    const anos = Number(q.enunciado.match(/(\d+) anos? de (?:reclusão|detenção)/)?.[1]);
+    const cabe = /reincidente/.test(q.enunciado) && /de reclusão/.test(q.enunciado) && anos <= 4;
+    assert.equal(/Súmula 269/.test(q.enunciado), cabe, `${q.id}: ${q.enunciado}`);
+  }
+});
+
+test('comentário de prova oficial fala com o aluno, sem recado interno de produção', () => {
+  const interno = /chave (oficial|da banca|definitiva)|justificativa preliminar do caderno|silenciosamente a|tensão documentada|foi preservada com/i;
+  const achados = BANCO_PROVAS.questoes.flatMap((q) => {
+    const texto = [q.explicacao, q.padraoErroExplorado, q.armadilhaIdentificada, q.estrategiaResolucao].join(' ');
+    const m = texto.match(interno);
+    return m ? [`${q.id}: ${m[0]}`] : [];
+  });
+  assert.deepEqual(achados, []);
+});
+
+test('questão oficial de tema nacional não fica na matéria do Maranhão, nem ciência na de trânsito', () => {
+  const doBrasil = /^(hist-brasil|geo-brasil|geo-industria|hist-geral|geo-geral)/;
+  const ciencia = /^(bio|fis|qui|prf-fisica)-/;
+  const trocadas = BANCO_PROVAS.questoes.filter((q) =>
+    (q.disciplinaId === 'geohistoria-imperatriz' && doBrasil.test(q.topicoId)) ||
+    (/^(contran|ctb)/.test(q.disciplinaId) && ciencia.test(q.topicoId))
+  );
+  assert.deepEqual(trocadas.map((q) => `${q.id}: ${q.disciplinaId} × ${q.topicoId}`), []);
+});
+
+test('questão sobre lei de um estado não chega a carreira de outro', () => {
+  const ufDaCarreira = new Map(CONCURSOS_DATA.map((c) => [c.id, c.uf ?? 'BR']));
+  const ufDaProva = new Map((INDICE_PROVAS as { id: string; uf: string }[]).map((p) => [p.id, p.uf]));
+  const deUmEstado = /(estatuto|lei org[aâ]nica|regulamento disciplinar|regime jur[ií]dico)[^.;]{0,90}\b(d[aeo]s? )(estado d|pol[ií]cia civil do (estado|distrito))|constitui[cç][aã]o do estado d[aeo] [A-Z]/i;
+  const fora = BANCO_PROVAS.questoes.flatMap((q) => {
+    const ufs = (q.provas ?? []).map((p) => ufDaProva.get(p) ?? 'BR');
+    if (ufs.includes('BR') || /^(portugues|geohistoria)/.test(q.disciplinaId) || !deUmEstado.test(q.enunciado)) return [];
+    // Estado fictício e item que cobra também a Constituição Federal servem a todos.
+    if (/\bEstado (Alfa|Beta)\b|Tanto a CF/.test(q.enunciado)) return [];
+    const intrusas = q.concursoAlvo.filter((c) => !q.provaDoCargo?.includes(c) && !ufs.includes(ufDaCarreira.get(c) ?? 'BR'));
+    return intrusas.length ? [`${q.id}: ${intrusas.slice(0, 3).join(', ')}`] : [];
+  });
+  assert.deepEqual(fora, []);
+  const treino = QUESTOES_DATA.filter((q) => /^pp-ma-|^to-|^itz-|imperatriz/.test(q.topicoId)).flatMap((q) =>
+    q.concursoAlvo.filter((c) => !['MA', 'TO'].includes(ufDaCarreira.get(c) ?? 'BR')).map((c) => `${q.id}: ${c}`)
+  );
+  assert.deepEqual(treino, []);
+  assert.deepEqual(QUESTOES_DATA.filter((q) => !q.concursoAlvo.length).map((q) => q.id), [], 'treino sem carreira');
+});
+
+test('toda matéria aparece com nome de gente, não com o código interno', () => {
+  const codigos = new Set([...QUESTOES_DATA, ...BANCO_PROVAS.questoes].filter((q) => /^[a-z]+(-[a-z]+)*$/.test(q.disciplinaNome)).map((q) => q.disciplinaNome));
+  assert.deepEqual([...codigos], []);
 });

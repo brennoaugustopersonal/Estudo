@@ -8,7 +8,7 @@ const CONSTITUICAO: [string, string] = [
 
 /** Treino autoral escrito a partir do texto publicado pela Assembleia Legislativa. */
 export const BATERIAS_CONSTITUICAO_MARANHAO: BateriaDeAula[] = [
-  bateria('ma-constituicao-estadual', 'dir-constitucional', CONSTITUICAO,
+  bateria('ma-constituicao-estadual', 'constitucional', CONSTITUICAO,
     ce('A Constituição do Maranhão inclui a razoabilidade entre os princípios da administração pública do Estado e dos Municípios.', 'C', 'Está no caput do art. 19, ao lado de legalidade, impessoalidade, moralidade, publicidade e eficiência.'),
     ce('Segundo a Constituição do Maranhão, a soberania é o primeiro fundamento do Estado.', 'E', 'O art. 2º, I, traz a autonomia. A soberania é fundamento da República, no art. 1º da Constituição Federal.'),
     ce('No Maranhão, a Polícia Penal integra os órgãos de segurança pública e é coordenada pelo órgão central da administração penitenciária.', 'C', 'Arts. 112, IV, e 113-A, incluídos pela EC estadual nº 89/2020.'),

@@ -18,7 +18,7 @@ export const AULA_MA_PROVINCIA = aula({
     [
       'Reforma pombalina e indígenas',
       'Pombal proibiu a escravização dos indígenas, tirou dos missionários o governo das aldeias e expulsou os jesuítas do Império português em 1759. As aldeias passaram a ser administradas pelo Diretório dos Índios, que impôs a língua portuguesa e o trabalho para os colonos. Na prática, a liberdade foi vigiada, e a substituição por africanos escravizados se acelerou. Hoje vivem no estado, entre outros povos, os Guajajara (Tenetehara), Ka’apor, Awá, Canela, Krikati e Gavião.',
-      ['Liberdade no papel, tutela na prática: é assim que a banca descreve o Diretório.'],
+      ['Diretório dos Índios: liberdade no papel, tutela na prática.'],
     ],
     [
       'Sociedade escravista e resistência',

@@ -206,7 +206,7 @@ export const AULAS_POLICIA_RODOVIARIA = [
     id: 'prf-etica-governanca-conflito',
     titulo: 'Governança, Sistema de Ética, Conflito de Interesses e Nepotismo',
     subtitulo: 'Decretos 9.203/2017, 6.029/2007 e 7.203/2010 e Lei 12.813/2013',
-    disciplina: 'etica-prf',
+    disciplina: 'administracao-geral',
     base: ['Decreto nº 9.203/2017', 'Decreto nº 6.029/2007', 'Lei nº 12.813/2013', 'Decreto nº 7.203/2010', 'Lei nº 8.112/1990, art. 116, IX'],
     resumo:
       'São as normas que transformam a ética em regra concreta. O decreto de governança diz como a administração deve ser conduzida; o sistema de ética diz quem apura; a lei de conflito de interesses e o decreto do nepotismo dizem o que não se pode fazer.',

@@ -5,7 +5,7 @@ import { avisarMudancaLegislativa } from './atualizacaoLegislativa';
 import { disciplinasDeTreino } from './editalLinks';
 import { aulaDoTopico } from './indiceTeoria';
 import { semSublinhado, soSeSublinhado } from './sublinhado';
-import { ligadaPeloEdital, carreirasQueCobram } from './vinculoEdital';
+import { ligadaPeloEdital, carreirasQueCobram, soOndeVale } from './vinculoEdital';
 
 export interface ProvaReal {
   id: string;
@@ -34,6 +34,8 @@ export interface PacoteProvas {
   questoes: {
     id: string;
     p: string;
+    /** 1 quando a questão cobra lei própria de um estado: só vale para as carreiras de lá. */
+    le?: 1;
     n: number;
     d: string;
     t?: string;
@@ -113,6 +115,9 @@ interface PerfilConcurso {
   edital: string;
 }
 
+let ufPorCarreira: Map<string, string> | undefined;
+const ufDaCarreira = () => (ufPorCarreira ??= new Map(CONCURSOS_DATA.map((c) => [c.id, c.uf ?? 'BR'])));
+
 let perfis: PerfilConcurso[] | undefined;
 function perfisDosConcursos(): PerfilConcurso[] {
   perfis ??= CONCURSOS_DATA.filter((c) => !ligadaPeloEdital(c.id)).map((concurso) => ({
@@ -169,15 +174,19 @@ export function montarBancoProvasReais(indice: ProvaReal[], pacotes: PacoteProva
 
   // Milhares de questões compartilham os mesmos alvos: um único array por combinação.
   const alvos = new Map<string, { todos: ConcursoId[]; doCargo: ConcursoId[] }>();
-  const alvosDe = (disciplina: string, topicoId: string, ids: string[]) => {
-    const chave = `${disciplina}|${topicoId}|${ids.join(',')}`;
+  const alvosDe = (disciplina: string, topicoId: string, ids: string[], leiDoEstado: boolean) => {
+    const chave = `${leiDoEstado}|${disciplina}|${topicoId}|${ids.join(',')}`;
     let alvo = alvos.get(chave);
     if (!alvo) {
       const origem = ids.flatMap((id) => porId.get(id) ?? []);
       // O curso de formação vem depois da aprovação: vale como treino da banca, não como prova do cargo.
       const doCargo = [...new Set(origem.filter((p) => !ehCursoDeFormacao(p)).flatMap(concursosDaProva))];
       const ufs = new Set<string>(origem.map((p) => p.uf));
-      const cobram = [...concursosQueCobram(disciplina, ufs), ...carreirasQueCobram(disciplina, topicoId, ufs)];
+      // O estatuto da Polícia Civil não é matéria da PM nem dos bombeiros do mesmo estado.
+      const soDeCivil = origem.every((p) => p.categoria === 'PC');
+      const cobram = soOndeVale(topicoId, [...concursosQueCobram(disciplina, ufs), ...carreirasQueCobram(disciplina, topicoId, ufs)]).filter(
+        (id) => !leiDoEstado || (ufs.has(ufDaCarreira().get(id) ?? 'BR') && !(soDeCivil && /^(pm|cbm|cfo-)/.test(id)))
+      );
       alvo = { todos: [...new Set([...doCargo, ...cobram])], doCargo };
       alvos.set(chave, alvo);
     }
@@ -193,7 +202,7 @@ export function montarBancoProvasReais(indice: ProvaReal[], pacotes: PacoteProva
       const disciplinaNome = DISCIPLINAS_CANONICAS_MAP[disciplinaId] ?? disciplinaId;
       const aula = q.t ? aulaDoTopico(q.t) : undefined;
       const topicoId = aula?.topicoId ?? `${disciplinaId}-outros`;
-      const alvo = alvosDe(q.d, topicoId, ids);
+      const alvo = alvosDe(q.d, topicoId, ids, Boolean(q.le));
       const textoBase = q.b === undefined ? undefined : pacote.textos[q.b];
       const questao: Questao = {
         id: q.id,

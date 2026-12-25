@@ -375,7 +375,7 @@ const TEORIA_BASE_DATA: ModuloDisciplinaTeoria[] = [
         subtitulo: 'Flagrante Próprio, Impróprio e Ficto; Prazo de Audiência de Custódia e Nota de Culpa',
         artigosOuFundamentos: [
           'Art. 302 do CPP: Espécies de flagrante (próprio incisos I e II; impróprio inciso III; ficto inciso IV)',
-          'Audiência de Custódia: Prazo improrrogável de 24 horas após a realização da prisão (Art. 310 CPP)',
+          'Audiência de custódia: em até 24 horas após a prisão (art. 310 do CPP)',
           'Prisão Temporária (Lei 7.960/89): Prazo de 5 dias (+5) em crimes comuns e 30 dias (+30) em crimes hediondos',
         ],
         resumoDoutrinario:

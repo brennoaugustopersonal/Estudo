@@ -162,6 +162,8 @@ export const AULAS_IRMAS: string[][] = [
   ['sistemas-operacionais-office-backup', 'inf-office-calc-navegadores-lgpd'],
   ['contran-918-processo-adm', 'ctb-processo-administrativo-918'],
   ['contran-985-mbft-973-sinalizacao', 'contran-sinalizacao-viaria-973', 'sutran-sinalizacao-mbft-985', 'sinalizacao-transito-ordem-prevalencia'],
+  ['pj-lei-organica-14735', 'to-constituicao-seguranca-publica'],
+  ['pj-oficial-investigador-atribuicoes', 'to-leis-especiais-policia-judiciaria'],
   ['snt-competencias-municipais-art24', 'ctb-snt-competencias-detalhadas', 'sutran-competencias-art22-art24'],
   ['normas-circulacao-conduta-ctb', 'ctb-normas-circulacao-preferencia'],
   ['ctb-alcool-recusa-crimes', 'ctb-crimes-transito-302-312b', 'sutran-direcao-crimes-transito'],

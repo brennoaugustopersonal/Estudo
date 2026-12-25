@@ -93,7 +93,7 @@ export const TEORIA_EXPANSAO_PROFUNDA_1: Record<string, TopicoTeoriaItem[]> = {
         'Pronomes de Tratamento: Concordam na 3ª pessoa ("Vossa Excelência informou sua decisão", jamais "vossa decisão"); "Vossa" = com quem se fala; "Sua" = de quem se fala',
       ],
       resumoDoutrinario:
-        'Na interpretação de textos (especialidade da FGV e CEBRASPE), diferencie compreensão (o que está explícito no texto) de inferência legítima (conclusão logicamente sustentada pelas premissas do texto) e de extrapolação (afirmação que vai além do texto — quase sempre ERRADA). Na Redação Oficial (3ª edição do MRPR), eliminou-se o vocativo "Digníssimo" e "Ilustríssimo", unificou-se Aviso/Ofício/Memorando no Padrão Ofício e manteve-se "Excelentíssimo Senhor" apenas para Chefes dos Três Poderes (Presidente da República, Presidente do Congresso Nacional e Presidente do STF).',
+        'Na interpretação de textos, diferencie compreensão (o que está explícito no texto) de inferência legítima (conclusão logicamente sustentada pelas premissas do texto) e de extrapolação (afirmação que vai além do que o texto autoriza). Na Redação Oficial (3ª edição do MRPR), eliminou-se o vocativo "Digníssimo" e "Ilustríssimo", unificou-se Aviso/Ofício/Memorando no Padrão Ofício e manteve-se "Excelentíssimo Senhor" apenas para Chefes dos Três Poderes (Presidente da República, Presidente do Congresso Nacional e Presidente do STF).',
       armadilhaBanca:
         'Empregar "Digníssimo Senhor Delegado" (proibido pelo MRPR), usar "Vossa Excelência" com pronome possessivo "vossa" ("vossa assinatura" → errado; certo: "sua assinatura") ou afirmar que Memorando ainda existe separado no MRPR 3ª ed.',
       questoesRelacionadasIds: [],

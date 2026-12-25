@@ -498,7 +498,7 @@ export const TEORIA_EXPANSAO_PF_PRF: Record<string, TopicoTeoriaItem[]> = {
         'pfprf-fisica-04',
         'pfprf-fisica-05',
       ],
-      questoesDisciplinaId: 'contran-mbft',
+      questoesDisciplinaId: 'fisica-militar',
     },
   ],
   'ti-avancada-pf': [

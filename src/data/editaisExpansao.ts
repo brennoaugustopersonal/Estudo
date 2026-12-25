@@ -17,7 +17,7 @@ const TOPICOS_EXTRAS_POR_DISCIPLINA: Record<string, Record<string, TopicoEdital[
         ],
         teoriaModuloId: 'contran-mbft',
         teoriaTopicoId: 'prf-fisica-veicular-cinematica',
-        questoesDisciplinaId: 'contran-mbft',
+        questoesDisciplinaId: 'fisica-militar',
       },
     ],
     'contran-mbft': [
