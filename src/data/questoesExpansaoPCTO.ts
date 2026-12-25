@@ -11,6 +11,8 @@ type ItemPctoSpec = {
   opcoes: [string, string, string, string, string];
   gabarito: 'A' | 'B' | 'C' | 'D' | 'E';
   explicacao: string;
+  /** Por que cada alternativa errada está errada, pela letra desta ficha. */
+  justificativas: Record<string, string>;
   conceitoChave: string;
   armadilha: string;
   estrategia: string;
@@ -36,7 +38,7 @@ function criarQuestaoPcto(spec: ItemPctoSpec, idx: number): Questao {
     topicoId: spec.topicoId,
     topicoNome: spec.topicoNome,
     enunciado: spec.enunciado,
-    ...embaralharAlternativas(spec.id, spec.opcoes, spec.gabarito),
+    ...embaralharAlternativas(spec.id, spec.opcoes, spec.gabarito, spec.justificativas),
     explicacao: spec.explicacao,
     conceitoChave: spec.conceitoChave,
     padraoCobranca: `CEBRASPE / PC-TO — Múltipla escolha (A–E) sem penalização por erro · ${spec.topicoNome}`,
@@ -70,6 +72,12 @@ const SPECS_PCTO: ItemPctoSpec[] = [
       'Movimento Tenentista de Gurupi, criado exclusivamente após a Constituição de 1946.',
     ],
     gabarito: 'A',
+    justificativas: {
+      B: 'A Cabanagem ocorreu no Grão-Pará, a partir de 1835.',
+      C: 'Canudos foi no sertão da Bahia, entre 1896 e 1897.',
+      D: 'A Confederação do Equador, de 1824, foi em Pernambuco e províncias vizinhas.',
+      E: 'O tenentismo é dos anos 1920 e não tem relação com o Norte Goiano.',
+    },
     explicacao:
       'Em 1821, o ouvidor Joaquim Teotônio Segurado liderou a instalação de um governo provisório autônomo na Comarca de São João das Duas Barras (proclamado em Cavalcante e depois transferido para Arraias e Natividade), protestando contra o abandono econômico e tributário do Norte Goiano em relação a Vila Boa de Goiás. Embora derrotado em 1824, o episódio é o marco inaugural da luta separatista tocantinense.',
     conceitoChave: 'Comarca de São João das Duas Barras (1809) e movimento separatista de Teotônio Segurado (1821–1824).',
@@ -93,6 +101,12 @@ const SPECS_PCTO: ItemPctoSpec[] = [
       'Paraíso do Tocantins, capital da Província do Tocantins no Primeiro Reinado.',
     ],
     gabarito: 'B',
+    justificativas: {
+      A: 'Palmas foi fundada em 20 de maio de 1989.',
+      C: 'Gurupi cresceu com a rodovia, na segunda metade do século XX.',
+      D: 'Colinas é do século XX; a capital da capitania era Vila Boa.',
+      E: 'A cidade cresceu com a Belém–Brasília, e não houve Província do Tocantins.',
+    },
     explicacao:
       'Natividade (fundada em 1734) foi um dos mais antigos e ricos arraiais auríferos do então Norte de Goiás, conservando igrejas coloniais, ourivesaria e papel central na história tocantinense. Palmas só foi fundada em 20 de maio de 1989, e Gurupi e Paraíso cresceram fortemente a partir da construção da rodovia Belém–Brasília (BR-153) na década de 1950–1960.',
     conceitoChave: 'Ciclo do ouro no século XVIII: Natividade, Arraias, Dianópolis e Porto Nacional.',
@@ -116,6 +130,12 @@ const SPECS_PCTO: ItemPctoSpec[] = [
       'A capital provisória funcionou durante cinco anos em Porto Nacional até a conclusão do Palácio Araguaia.',
     ],
     gabarito: 'A',
+    justificativas: {
+      B: 'O desmembramento foi só de Goiás.',
+      C: 'A capital provisória foi Miracema; Palmas só foi fundada em maio de 1989.',
+      D: 'A criação veio do art. 13 do ADCT da Constituição Federal.',
+      E: 'A provisória foi Miracema, e por cerca de um ano.',
+    },
     explicacao:
       'O Art. 13 do ADCT da CF/88 criou o Estado do Tocantins em 05/10/1988, desmembrado exclusivamente de Goiás (acima do paralelo 13º S). A instalação ocorreu em 1º de janeiro de 1989 com capital provisória em Miracema do Tocantins. Palmas foi fundada em 20 de maio de 1989 (arquitetos Luiz Fernando Cruvinel Teixeira e Walfredo Antunes de Oliveira Filho) e tornou-se capital definitiva em 1º de janeiro de 1990.',
     conceitoChave: 'Linha do tempo oficial: 05/10/1988 (criação) → 01/01/1989 (instalação / Miracema) → 20/05/1989 (fundação Palmas) → 01/01/1990 (capital definitiva).',
@@ -139,6 +159,12 @@ const SPECS_PCTO: ItemPctoSpec[] = [
       '105 municípios, fazendo divisa com Rondônia, Pará e Ceará.',
     ],
     gabarito: 'A',
+    justificativas: {
+      B: '217 é o número de municípios do Maranhão, e faltam três divisas.',
+      C: 'O Distrito Federal não faz divisa com o Tocantins.',
+      D: 'O Tocantins não tem fronteira internacional; 184 é o número de municípios do Ceará.',
+      E: 'Rondônia e Ceará não fazem divisa com o Estado.',
+    },
     explicacao:
       'O Estado do Tocantins possui exatamente 139 municípios (sendo Palmas o mais populoso, seguido por Araguaína e Gurupi) e faz divisa com seis estados brasileiros: Pará (noroeste), Maranhão (nordeste), Piauí (leste), Bahia (sudeste), Goiás (sul) e Mato Grosso (oeste). Atenção: 217 é o número de municípios do Maranhão — não confunda!',
     conceitoChave: 'Tocantins = 139 municípios e 6 estados vizinhos (PA, MA, PI, BA, GO, MT).',
@@ -162,6 +188,12 @@ const SPECS_PCTO: ItemPctoSpec[] = [
       'O clima predominante em Palmas é subtropical úmido com ocorrência regular de geadas no inverno.',
     ],
     gabarito: 'A',
+    justificativas: {
+      B: 'O bioma predominante é o Cerrado, e há áreas alagáveis, como as do Bananal.',
+      C: 'O Jalapão fica no leste do Estado.',
+      D: 'A ilha fica no rio Araguaia e tem grande biodiversidade.',
+      E: 'O clima de Palmas é tropical, quente, sem geada.',
+    },
     explicacao:
       'O Cerrado recobre cerca de 87% do território tocantinense, enquanto o extremo norte (Bico do Papagaio) apresenta ecótono/transição com a Floresta Amazônica. O clima é tropical (Aw), quente, com estação chuvosa (outubro a abril) e seca (maio a setembro). O Jalapão fica no LESTE do Estado (divisa com BA/PI/MA), e a Ilha do Bananal — maior ilha fluvial do mundo — fica no rio Araguaia (sudoeste do TO).',
     conceitoChave: 'Cerrado predominante + transição amazônica no Bico do Papagaio + Jalapão (leste) + Ilha do Bananal no rio Araguaia (sudoeste).',
@@ -185,6 +217,12 @@ const SPECS_PCTO: ItemPctoSpec[] = [
       'O rio Sono nasce no rio Araguaia e forma o Bico do Papagaio junto ao rio São Francisco.',
     ],
     gabarito: 'A',
+    justificativas: {
+      B: 'O rio corre do sul para o norte e deságua no litoral do Pará.',
+      C: 'O parque fica na Ilha do Bananal, no Tocantins.',
+      D: 'A bacia é inteiramente brasileira.',
+      E: 'O rio Sono é afluente do Tocantins; o Bico do Papagaio fica no encontro com o Araguaia.',
+    },
     explicacao:
       'A Bacia Tocantins–Araguaia é a maior bacia hidrográfica integralmente situada em território brasileiro. O rio Tocantins corre no sentido sul–norte até o estuário amazônico (Baía de Marajó), abrigando a UHE de Lajeado (Luís Eduardo Magalhães), cujo lago banha Palmas, além das usinas de Peixe Angical, Estreito e São Salvador. O rio Sono é afluente da margem direita do rio Tocantins (importante no Jalapão).',
     conceitoChave: 'Bacia Tocantins–Araguaia (maior bacia 100% brasileira), sentido sul–norte, UHE Lajeado (Palmas).',
@@ -208,6 +246,12 @@ const SPECS_PCTO: ItemPctoSpec[] = [
       'Minas Gerais, Tocantins, Piauí e Amapá; interligados pela Hidrovia do São Francisco.',
     ],
     gabarito: 'A',
+    justificativas: {
+      B: 'O MA é de Maranhão e o PI é de Piauí; a economia é de grãos.',
+      C: 'PI é Piauí e BA é Bahia; a base é o agronegócio de grãos.',
+      D: 'A sigla traz Maranhão e Piauí, e a soja é o principal produto.',
+      E: 'Minas Gerais e Amapá não fazem parte.',
+    },
     explicacao:
       'MATOPIBA = MA (Maranhão) + TO (Tocantins) + PI (Piauí) + BA (Bahia). Trata-se de um dos polos mais dinâmicos do agronegócio brasileiro (soja, milho, algodão e pecuária), com o Tocantins oferecendo posição logística central pela integração da BR-153 (Belém–Brasília), da Ferrovia Norte-Sul (pátios multimodais como Porto Nacional/Palmas e Colinas) e da ligação até o Porto de Itaqui (MA) via Estrada de Ferro Carajás.',
     conceitoChave: 'MATOPIBA = Maranhão, Tocantins, Piauí e Bahia; integração BR-153 + Ferrovia Norte-Sul → Itaqui.',
@@ -231,6 +275,12 @@ const SPECS_PCTO: ItemPctoSpec[] = [
       'Palmas localiza-se a mais de 500 km de qualquer eixo rodoviário federal.',
     ],
     gabarito: 'A',
+    justificativas: {
+      B: 'O Tocantins não tem litoral.',
+      C: 'A região não tem polo automobilístico; destaca-se pela agropecuária e pelo extrativismo.',
+      D: 'A ferrovia faz o contrário: liga o Estado ao Maranhão e ao Sudeste.',
+      E: 'A BR-153 passa a cerca de 60 km da capital, em Paraíso.',
+    },
     explicacao:
       'A construção da rodovia Belém–Brasília (BR-153) a partir do final da década de 1950 foi decisiva para a integração do Norte Goiano ao restante do Brasil e para a consolidação dos principais polos urbanos tocantinenses (Araguaína no norte, Gurupi no sul e Paraíso do Tocantins próximo a Palmas). A Ferrovia Norte-Sul reforça a vocação multimodal estadual. O Tocantins não possui litoral.',
     conceitoChave: 'Eixo BR-153 (Belém–Brasília) e tríade de cidades-polo: Palmas, Araguaína e Gurupi.',
@@ -254,6 +304,12 @@ const SPECS_PCTO: ItemPctoSpec[] = [
       'A restrição da população tocantinense a imigrantes europeus sem influência nordestina ou indígena.',
     ],
     gabarito: 'A',
+    justificativas: {
+      B: 'Há comunidades reconhecidas, como Mumbuca.',
+      C: 'Há terras indígenas demarcadas, como a Xerente e a Krahô.',
+      D: 'O artesanato de capim-dourado é marca do Jalapão, no Tocantins.',
+      E: 'A formação tem forte presença indígena, negra e nordestina.',
+    },
     explicacao:
       'O Tocantins possui rica herança multicultural formada por povos indígenas (Karajá, Javaé, Karajá-Xambioá, Xerente, Krahô, Apinajé, entre outros), comunidades quilombolas reconhecidas (com destaque para a comunidade Mumbuca no Jalapão, símbolo mundial do artesanato de capim-dourado) e fortes fluxos migratórios oriundos do Nordeste, Centro-Oeste, Norte e Sudeste.',
     conceitoChave: 'Povos indígenas (Karajá, Xerente, Krahô, Apinajé, Javaé) + Quilombo Mumbuca / capim-dourado (Jalapão).',
@@ -278,6 +334,12 @@ const SPECS_PCTO: ItemPctoSpec[] = [
       'Possuir vegetação exclusiva de mata de araucárias e clima temperado.',
     ],
     gabarito: 'A',
+    justificativas: {
+      B: 'É o ponto mais ao norte, e o Tocantins não faz divisa com Minas Gerais.',
+      C: 'Palmas fica no centro do Estado.',
+      D: 'A área veio de Goiás, com a criação do Estado em 1988.',
+      E: 'A região é de transição entre Cerrado e Amazônia, com clima quente.',
+    },
     explicacao:
       'O Bico do Papagaio localiza-se no extremo norte do Tocantins, no encontro dos rios Araguaia e Tocantins, fazendo divisa com o Pará e o Maranhão. A região é lembrada em provas tanto pelo bioma de transição Amazônia–Cerrado quanto pelos intensos conflitos agrários históricos e episódios ligados à Guerrilha do Araguaia.',
     conceitoChave: 'Bico do Papagaio = extremo norte, encontro Araguaia–Tocantins, tríplice divisa TO/PA/MA.',
@@ -305,6 +367,12 @@ const SPECS_PCTO: ItemPctoSpec[] = [
       'Os cargos de Agente de Polícia e Escrivão foram extintos sem criação de cargo sucessor nem aproveitamento das atribuições.',
     ],
     gabarito: 'A',
+    justificativas: {
+      B: 'Essas são leis do Maranhão.',
+      C: 'Ela foi revogada pela Lei nº 3.461/2019.',
+      D: 'A lei pede curso superior em qualquer área.',
+      E: 'Houve unificação no cargo de Oficial Investigador, com aproveitamento das atribuições.',
+    },
     explicacao:
       'No Tocantins, o Estatuto vigente da Polícia Civil é a Lei Estadual nº 3.461/2019, que revogou a antiga Lei nº 1.654/2006. Posteriormente, a Lei Estadual TO nº 4.653/2025 unificou os cargos de Agente e Escrivão em Oficial Investigador de Polícia, em consonância com a Lei Orgânica Nacional das Polícias Civis (Lei nº 14.735/2023), com curso superior em qualquer área e carteira de habilitação (o edital de 2026 pede categoria B). Jamais confunda com as leis do Maranhão (8.508/06 e 6.107/94).',
     conceitoChave: 'Leis da PC-TO no edital: 3.461/2019 (estatuto), 4.653/2025 (oficial investigador) e 14.735/2023 (lei orgânica nacional).',
@@ -328,6 +396,12 @@ const SPECS_PCTO: ItemPctoSpec[] = [
       'Idade máxima constitucional absoluta de 30 anos na data da inscrição.',
     ],
     gabarito: 'A',
+    justificativas: {
+      B: 'Esses são requisitos do cargo de delegado.',
+      C: 'Exige-se curso superior, e a categoria pedida é a B.',
+      D: 'O curso de formação é etapa do concurso.',
+      E: 'O cargo não traz esse limite de idade como regra constitucional.',
+    },
     explicacao:
       'O cargo de Oficial Investigador de Polícia da PC-TO exige nível superior em qualquer área de formação (reconhecido pelo MEC) e CNH categoria "B" ou superior, além de aprovação nas fases eliminatórias e classificatórias (objetiva, discursiva, exames médicos, teste físico, avaliação psicológica, investigação social e curso de formação). O bacharelado em Direito + 3 anos de atividade jurídica/policial é requisito de Delegado, não de Oficial Investigador.',
     conceitoChave: 'Requisitos PC-TO OIP: nível superior qualquer área + CNH B + etapas do concurso incluindo CFP.',
@@ -351,6 +425,12 @@ const SPECS_PCTO: ItemPctoSpec[] = [
       'A absolvição criminal por insuficiência de provas obriga automaticamente o arquivamento do PAD pelos mesmos fatos.',
     ],
     gabarito: 'A',
+    justificativas: {
+      B: 'Punição sem processo viola o art. 5º, LV, da Constituição.',
+      C: 'O processo segue o estatuto e respeita as garantias da Constituição.',
+      D: 'A súmula diz só que a falta de advogado não ofende a Constituição.',
+      E: 'A falta de provas no crime não vincula a esfera administrativa.',
+    },
     explicacao:
       'Tanto a CF/88 (art. 5º, LV) quanto a Lei TO nº 3.461/2019 vedam punição sumária sem contraditório e ampla defesa. Conforme a Súmula Vinculante nº 5 do STF, a falta de defesa técnica por advogado no PAD não ofende a Constituição. Ademais, as esferas penal, civil e administrativa são independentes — apenas a absolvição penal por negativa de autoria ou inexistência material do fato vincula a esfera administrativa.',
     conceitoChave: 'Devido processo legal no PAD + SV 5 STF + Independência relativa das instâncias.',
@@ -374,6 +454,12 @@ const SPECS_PCTO: ItemPctoSpec[] = [
       'A remoção de ofício sem motivação.',
     ],
     gabarito: 'A',
+    justificativas: {
+      B: 'A repreensão nem está na lista de sanções da lei.',
+      C: 'A advertência mantém o vínculo.',
+      D: 'Licença-prêmio é benefício, e não sanção.',
+      E: 'Remoção muda a lotação e exige motivação; não é penalidade.',
+    },
     explicacao:
       'A demissão é a penalidade disciplinar expulsiva aplicada ao servidor ativo pela prática de infração disciplinar grave prevista em lei (enquanto a cassação de aposentadoria alcança o inativo e a destituição de cargo em comissão recai sobre ocupante de cargo comissionado sem vínculo efetivo). Advertência e suspensão preservam o vínculo. A Lei TO nº 3.461/2019 não prevê repreensão.',
     conceitoChave: 'Espécies de penalidades expulsivas: Demissão (ativo), Cassação de Aposentadoria (inativo) e Destituição (comissionado).',
@@ -397,6 +483,12 @@ const SPECS_PCTO: ItemPctoSpec[] = [
       'Reintegração.',
     ],
     gabarito: 'A',
+    justificativas: {
+      B: 'A progressão pressupõe que o servidor já esteja na carreira.',
+      C: 'A readaptação realoca quem já é servidor.',
+      D: 'A reversão é o retorno do aposentado.',
+      E: 'A reintegração devolve o cargo a quem foi demitido de forma ilegal.',
+    },
     explicacao:
       'A NOMEAÇÃO é a única forma de provimento originário do cargo público efetivo (após aprovação em concurso) ou em comissão. Progressão, readaptação, reversão, aproveitamento, reintegração e recondução pressupõem vínculo anterior e, por isso, são formas de provimento derivado.',
     conceitoChave: 'Provimento originário: só a nomeação. Progressão, reversão, reintegração, readaptação, recondução e aproveitamento são derivados.',
@@ -420,6 +512,12 @@ const SPECS_PCTO: ItemPctoSpec[] = [
       'A assinatura do termo de posse, de forma imediata.',
     ],
     gabarito: 'A',
+    justificativas: {
+      B: 'A EC nº 19/1998 passou o prazo para três anos e exige a avaliação.',
+      C: 'O tempo conta do exercício, e são três anos.',
+      D: 'São três anos, para servidores de todos os entes.',
+      E: 'A posse só investe no cargo.',
+    },
     explicacao:
       'Após a Emenda Constitucional nº 19/1998, a estabilidade constitucional exige 3 anos de efetivo exercício cumulados com avaliação especial de desempenho obrigatória por comissão instituída para essa finalidade (art. 41, caput e § 4º, CF/88).',
     conceitoChave: 'Estabilidade = 3 anos de efetivo exercício + avaliação especial de desempenho obrigatória.',
@@ -443,6 +541,12 @@ const SPECS_PCTO: ItemPctoSpec[] = [
       'Apuração exclusiva de crimes militares próprios praticados por oficiais da PMTO.',
     ],
     gabarito: 'A',
+    justificativas: {
+      B: 'O policiamento ostensivo é da Polícia Militar.',
+      C: 'As rodovias federais são da Polícia Rodoviária Federal.',
+      D: 'A segurança dos presídios é da Polícia Penal.',
+      E: 'Crimes militares são apurados pela própria corporação militar.',
+    },
     explicacao:
       'Pelo art. 144, § 4º, CF/88 (reproduzido na Constituição Estadual do TO), às Polícias Civis — dirigidas por Delegados de Polícia de carreira — incumbem, ressalvada a competência da União, as funções de polícia judiciária e a apuração de infrações penais, exceto as militares. O policiamento ostensivo é da PM (§ 5º), rodovias federais é da PRF (§ 2º) e estabelecimentos penais é da Polícia Penal (§ 5º-A).',
     conceitoChave: 'Art. 144 § 4º CF: PC = Polícia Judiciária + apuração de infrações penais (exceto militares), dirigida por Delegado.',
@@ -466,6 +570,12 @@ const SPECS_PCTO: ItemPctoSpec[] = [
       'Ao Ministério Público antes da oitiva do conduzido.',
     ],
     gabarito: 'A',
+    justificativas: {
+      B: 'O investigador não arbitra fiança.',
+      C: 'A pena passou a ser de 2 a 5 anos, e a lei reserva a fiança ao juiz.',
+      D: 'O Conselho de Disciplina não atua em prisão em flagrante.',
+      E: 'O Ministério Público opina, mas não concede fiança.',
+    },
     explicacao:
       'Nos termos do art. 24-A, § 2º, da Lei nº 11.340/2006 (atualizado pela Lei nº 14.994/2024, que elevou a pena para reclusão de 2 a 5 anos e multa), na hipótese de prisão em flagrante, APENAS a autoridade judicial poderá conceder fiança — nunca o Delegado de Polícia.',
     conceitoChave: 'Art. 24-A § 2º LMP: pena atualizada 2–5 anos de reclusão + fiança exclusiva do juiz.',
@@ -491,6 +601,12 @@ const SPECS_PCTO: ItemPctoSpec[] = [
       'Qualquer horário entre 12h e 18h sem autorização do Ministério Público.',
     ],
     gabarito: 'A',
+    justificativas: {
+      B: 'A faixa proibida é maior: das 21 às 5 horas.',
+      C: 'O limite da lei é 21 horas, e não 18.',
+      D: 'A lei fala em horário, e não em dia da semana.',
+      E: 'Esse horário é permitido; o mandado é do juiz.',
+    },
     explicacao:
       'O art. 22, § 1º, III, da Lei nº 13.869/2019 adotou critério cronológico objetivo para fins de responsabilização penal: cumprir mandado de busca e apreensão domiciliar após as 21h ou antes das 5h (além do dolo específico do art. 1º, § 1º).',
     conceitoChave: 'Lei 13.869/19 art. 22 § 1º III = mandado domiciliar vedado das 21h às 5h.',
@@ -515,6 +631,12 @@ const SPECS_PCTO: ItemPctoSpec[] = [
       'Depende exclusivamente de autorização do sindicato estadual.',
     ],
     gabarito: 'A',
+    justificativas: {
+      B: 'O STF não admitiu nem a greve parcial.',
+      C: 'A vedação alcança também os policiais civis.',
+      D: 'O curso de formação não abre exceção.',
+      E: 'Autorização sindical não afasta a vedação.',
+    },
     explicacao:
       'No Tema 541 da Repercussão Geral (ARE 654.432), o STF fixou que o exercício do direito de greve, sob qualquer forma ou modalidade, é VEDADO aos policiais civis e a todos os servidores que atuem diretamente na área de segurança pública.',
     conceitoChave: 'Tema 541 STF: proibição absoluta de greve para civis e militares da segurança pública.',
@@ -543,6 +665,12 @@ const SPECS_PCTO: ItemPctoSpec[] = [
       'ON, dentro do comando CREATE INDEX.',
     ],
     gabarito: 'A',
+    justificativas: {
+      B: 'O WHERE filtra linhas antes do agrupamento e não aceita SUM.',
+      C: 'O ORDER BY ordena; não filtra.',
+      D: 'LIMIT e OFFSET só limitam a quantidade de linhas.',
+      E: 'O ON define a condição de junção.',
+    },
     explicacao:
       'Na linguagem SQL padrão, WHERE filtra linhas individuais antes do agrupamento, enquanto HAVING filtra os grupos formados por GROUP BY com base em funções agregadas (SUM, COUNT, AVG, MAX, MIN).',
     conceitoChave: 'WHERE (linhas antes do GROUP BY) vs. HAVING (grupos após GROUP BY).',
@@ -567,6 +695,12 @@ const SPECS_PCTO: ItemPctoSpec[] = [
       'SNMP: 443 · LDAP: 21 · RDP: 143 · SMTP: 80.',
     ],
     gabarito: 'A',
+    justificativas: {
+      B: 'O SSH usa a 22, o DNS a 53 e o HTTPS a 443.',
+      C: 'O FTP usa a 21, o SMTP a 25 e o DNS a 53.',
+      D: 'O Telnet usa a 23 e o SSH a 22: estão trocados.',
+      E: 'O SNMP usa a 161 e o RDP a 3389.',
+    },
     explicacao:
       'Portas padrão clássicas do CEBRASPE: FTP (20/21), SSH (22), Telnet (23), SMTP (25/587), DNS (53), HTTP (80), POP3 (110), IMAP (143), HTTPS (443) e RDP/Área de Trabalho Remota Windows (3389).',
     conceitoChave: 'Tabela de portas TCP/UDP mais importantes pelo CEBRASPE.',
@@ -591,6 +725,12 @@ const SPECS_PCTO: ItemPctoSpec[] = [
       'Substituir a lavratura do Auto de Apreensão e do Termo de Cadeia de Custódia.',
     ],
     gabarito: 'A',
+    justificativas: {
+      B: 'O hash não cifra nem pode ser revertido.',
+      C: 'O hash gera um resumo; não compacta o disco.',
+      D: 'O hash não estabelece conexão de rede.',
+      E: 'O hash complementa os registros formais, sem substituí-los.',
+    },
     explicacao:
       'Funções hash criptográficas (SHA-256, SHA-512) são unidirecionais e apresentam efeito avalanche: qualquer mínima modificação no arquivo resulta em um hash inteiramente distinto, servindo como selo digital de integridade.',
     conceitoChave: 'Hash = integridade e efeito avalanche (irreversível).',
@@ -615,6 +755,12 @@ const SPECS_PCTO: ItemPctoSpec[] = [
       'Remove o arquivo do sistema e altera seu proprietário para root.',
     ],
     gabarito: 'A',
+    justificativas: {
+      B: 'Essa permissão seria 427.',
+      C: 'Essa permissão seria 661.',
+      D: 'Essa permissão seria 777.',
+      E: 'Apagar é com rm, e trocar o dono é com chown.',
+    },
     explicacao:
       'No cálculo octal do Linux: r (leitura) = 4, w (escrita) = 2, x (execução) = 1. Assim, 7 = 4+2+1 (rwx), 5 = 4+1 (r-x) e 0 = nenhuma permissão (---).',
     conceitoChave: 'Permissões octais Linux: r=4, w=2, x=1 (Owner · Group · Others).',
@@ -639,6 +785,12 @@ const SPECS_PCTO: ItemPctoSpec[] = [
       'Realizada exclusivamente na horizontal ao longo da linha 3.',
     ],
     gabarito: 'A',
+    justificativas: {
+      B: 'A busca aproximada é com VERDADEIRO e pede ordem crescente.',
+      C: 'O tipo do valor procurado não anula a busca.',
+      D: 'A formatação da célula não interfere.',
+      E: 'Busca na horizontal é com PROCH.',
+    },
     explicacao:
       'Na função PROCV(valor_procurado; matriz_tabela; núm_índice_coluna; [procurar_intervalo]), usar FALSO (ou 0) impõe correspondência EXATA na 1ª coluna da matriz, devolvendo o dado da 3ª coluna. Se usar VERDADEIRO (1 ou omitido), a busca é aproximada e exige ordem crescente.',
     conceitoChave: 'PROCV(..., FALSO/0) = correspondência exata; VERDADEIRO/1 = aproximada (exige ordem crescente).',
@@ -663,6 +815,12 @@ const SPECS_PCTO: ItemPctoSpec[] = [
       'Dispensa a proteção de dados de crianças e adolescentes em portais governamentais.',
     ],
     gabarito: 'A',
+    justificativas: {
+      B: 'A lei não traz essa proibição.',
+      C: 'O nome é dado pessoal comum; sensíveis são os da lista do art. 5º, II.',
+      D: 'A interceptação telefônica segue a Lei nº 9.296/1996.',
+      E: 'O art. 14 dá proteção especial a crianças e adolescentes.',
+    },
     explicacao:
       'O art. 4º, III, da LGPD exclui de sua incidência geral o tratamento de dados efetuado para fins exclusivos de segurança pública, defesa nacional, segurança do Estado e atividades de investigação e repressão de infrações penais — exigindo lei específica com garantias proporcionais.',
     conceitoChave: 'Art. 4º, III, LGPD — exceção para segurança pública e investigação criminal.',
@@ -687,6 +845,12 @@ const SPECS_PCTO: ItemPctoSpec[] = [
       'Armazena registros obrigatoriamente em formato XML.',
     ],
     gabarito: 'A',
+    justificativas: {
+      B: 'O número de colunas não define a forma normal.',
+      C: 'Isso já viola a 1FN, que exige valores atômicos.',
+      D: 'As chaves estrangeiras continuam existindo; elas ligam as tabelas.',
+      E: 'O formato XML não tem relação com normalização.',
+    },
     explicacao:
       'Regra clássica das Formas Normais: 1FN (valores atômicos, sem grupos repetidos), 2FN (elimina dependência parcial da PK composta) e 3FN (elimina dependência transitiva: um campo não-chave dependendo de outro campo não-chave).',
     conceitoChave: '1FN = atômico · 2FN = sem parcial · 3FN = sem transitiva.',
@@ -711,6 +875,12 @@ const SPECS_PCTO: ItemPctoSpec[] = [
       'DMZ (Demilitarized Zone).',
     ],
     gabarito: 'A',
+    justificativas: {
+      B: 'No IaaS, o usuário cuida também do sistema operacional.',
+      C: 'No SaaS, o usuário só usa o programa pronto.',
+      D: 'VPN é um túnel seguro entre redes.',
+      E: 'DMZ é uma área isolada da rede.',
+    },
     explicacao:
       'Na escada da nuvem: IaaS entrega hardware virtualizado/rede (usuário instala SO e apps); PaaS entrega plataforma pronta com SO/runtime (usuário implanta apenas seu código/aplicação); SaaS entrega o software pronto para uso final (ex.: webmail, Google Docs).',
     conceitoChave: 'IaaS (infra/VM) · PaaS (plataforma p/ devs) · SaaS (app pronto).',
@@ -735,6 +905,12 @@ const SPECS_PCTO: ItemPctoSpec[] = [
       'Proxy reverso.',
     ],
     gabarito: 'A',
+    justificativas: {
+      B: 'O keylogger registra o que é digitado.',
+      C: 'O adware exibe propaganda.',
+      D: 'O cookie guarda dados de sessão no navegador.',
+      E: 'O proxy reverso é um intermediário legítimo diante do servidor.',
+    },
     explicacao:
       'O ransomware (como WannaCry e LockBit) criptografa arquivos locais e de rede e cobra resgate pela devolução do acesso. Keylogger registra teclas digitadas; adware exibe propagandas; cookies e proxies são tecnologias legítimas.',
     conceitoChave: 'Ransomware = sequestro/criptografia de arquivos + pedido de resgate.',
@@ -759,6 +935,12 @@ const SPECS_PCTO: ItemPctoSpec[] = [
       '[40, 30, 20]',
     ],
     gabarito: 'A',
+    justificativas: {
+      B: 'Inclui o índice 0, e a fatia começa no 1.',
+      C: 'Inclui o índice 4, que fica de fora.',
+      D: 'Isso seria o passo 2: dados[::2].',
+      E: 'A fatia mantém a ordem da lista.',
+    },
     explicacao:
       'Em Python, índices iniciam em 0 e o fatiamento (slicing) `[início:fim]` é inclusivo no início e exclusivo no fim. Logo, `dados[1:4]` retorna os elementos de índices 1 (20), 2 (30) e 3 (40), parando antes do índice 4 (50).',
     conceitoChave: 'Python slicing `[a:b]` inclui `a` e exclui `b` (base 0).',
@@ -783,6 +965,12 @@ const SPECS_PCTO: ItemPctoSpec[] = [
       'Camada 4 (Transporte) e Camada 1 (Física).',
     ],
     gabarito: 'A',
+    justificativas: {
+      B: 'Física e Enlace tratam de bits e quadros.',
+      C: 'Sessão e Apresentação ficam acima do transporte.',
+      D: 'O Enlace usa endereço MAC, e o TCP não é da Aplicação.',
+      E: 'O IP é da camada 3, e o TCP, da 4.',
+    },
     explicacao:
       'No modelo OSI: 1 Física (bits), 2 Enlace (quadros/MAC/Switch), 3 Rede (pacotes/IP/Roteador), 4 Transporte (segmentos/TCP e UDP), 5 Sessão, 6 Apresentação e 7 Aplicação (HTTP, DNS, SMTP).',
     conceitoChave: 'OSI: C2 = Enlace/MAC, C3 = Rede/IP, C4 = Transporte/TCP-UDP, C7 = Aplicação.',
@@ -807,6 +995,12 @@ const SPECS_PCTO: ItemPctoSpec[] = [
       'ICMP.',
     ],
     gabarito: 'A',
+    justificativas: {
+      B: 'O SMTP envia mensagens.',
+      C: 'O POP3 baixa e retira a mensagem do servidor.',
+      D: 'O SNMP gerencia equipamentos de rede.',
+      E: 'O ICMP serve a mensagens de controle da rede, como o ping.',
+    },
     explicacao:
       'IMAP (porta 143 / IMAPS 993) mantém e sincroniza mensagens e pastas no servidor entre vários dispositivos. SMTP (25/587) serve para ENVIO. POP3 (110 / POP3S 995) tipicamente baixa as mensagens para leitura local em um único equipamento.',
     conceitoChave: 'SMTP = envia · IMAP = sincroniza no servidor · POP3 = baixa localmente.',
@@ -831,6 +1025,12 @@ const SPECS_PCTO: ItemPctoSpec[] = [
       'Nenhum, pois o backup incremental apaga automaticamente os dados anteriores.',
     ],
     gabarito: 'A',
+    justificativas: {
+      B: 'O de quarta só traz o que mudou desde terça.',
+      C: 'Isso bastaria no backup diferencial.',
+      D: 'Sem o completo não há base para restaurar.',
+      E: 'O incremental não apaga as cópias anteriores.',
+    },
     explicacao:
       'O backup incremental copia apenas os arquivos alterados desde o ÚLTIMO backup (qualquer tipo). Por isso, para restaurar é preciso o último Completo + TODOS os incrementais em ordem. Já no backup Diferencial, bastaria o último Completo + o último Diferencial.',
     conceitoChave: 'Incremental = mais rápido para gravar, exige todos para restaurar; Diferencial = exige só Completo + último Diferencial.',
@@ -855,6 +1055,12 @@ const SPECS_PCTO: ItemPctoSpec[] = [
       'Polimorfismo.',
     ],
     gabarito: 'A',
+    justificativas: {
+      B: 'É a capacidade de crescer; não faz parte de ACID.',
+      C: 'Não é propriedade de transação.',
+      D: 'Não é propriedade ACID.',
+      E: 'É conceito de orientação a objetos.',
+    },
     explicacao:
       'ACID significa Atomicidade ("tudo ou nada"), Consistência (integridade do banco preservada), Isolamento (execuções simultâneas não interferem entre si) e Durabilidade (após COMMIT, dados persistem mesmo em queda de energia).',
     conceitoChave: 'Atomicidade = tudo ou nada (COMMIT/ROLLBACK).',
@@ -879,6 +1085,12 @@ const SPECS_PCTO: ItemPctoSpec[] = [
       'Conceder privilégios de administrador (DROP/GRANT) à conta pública da aplicação web.',
     ],
     gabarito: 'A',
+    justificativas: {
+      B: 'Esconder o IP não corrige a falha no código.',
+      C: 'Senha em texto puro aumenta o dano de um vazamento.',
+      D: 'Isso expõe os dados em trânsito e não impede a injeção.',
+      E: 'O certo é o contrário: dar o menor privilégio possível.',
+    },
     explicacao:
       'Consultas parametrizadas (prepared statements) impedem que entradas maliciosas do usuário (como `\' OR 1=1 --`) sejam interpretadas como comandos executáveis SQL pelo SGBD.',
     conceitoChave: 'SQL Injection se previne com Prepared Statements / parametrização e princípio do menor privilégio.',
@@ -903,6 +1115,12 @@ const SPECS_PCTO: ItemPctoSpec[] = [
       'Ctrl + Z.',
     ],
     gabarito: 'A',
+    justificativas: {
+      B: 'Não abre o Gerenciador; para bloquear é Windows + L.',
+      C: 'Mostra a área de trabalho.',
+      D: 'Fecha a janela ativa.',
+      E: 'Desfaz a última ação.',
+    },
     explicacao:
       'Ctrl + Shift + Esc abre diretamente o Gerenciador de Tarefas. Ctrl + Alt + Del exibe a tela de segurança (com opções como bloquear, sair e abrir o Gerenciador). Win + D mostra a Área de Trabalho; Win + L bloqueia a estação.',
     conceitoChave: 'Atalhos Windows: Ctrl+Shift+Esc (Gerenciador direto), Win+L (bloquear), Win+D (Área de Trabalho).',
@@ -927,6 +1145,12 @@ const SPECS_PCTO: ItemPctoSpec[] = [
       'Restrito a tabelas normalizadas na 5ª Forma Normal sem redundância.',
     ],
     gabarito: 'A',
+    justificativas: {
+      B: 'O DW é não volátil: guarda o histórico.',
+      C: 'Isso descreve o banco transacional.',
+      D: 'O DW é alimentado justamente por processos ETL.',
+      E: 'O modelo costuma ser desnormalizado, para acelerar a consulta.',
+    },
     explicacao:
       'Pela definição clássica de Bill Inmon, um Data Warehouse (DW) é orientado a assunto, integrado, variante no tempo (mantém histórico) e não volátil (apenas leitura/carga, sem sobrescrever/deletar transações passadas), dando suporte a OLAP e tomada de decisão.',
     conceitoChave: 'DW (Inmon): O-I-V-N (Orientado a assunto, Integrado, Variante no tempo, Não volátil).',
@@ -956,6 +1180,12 @@ const SPECS_PCTO: ItemPctoSpec[] = [
       'Estritamente extrapatrimonial, dispensando escrituração contábil.',
     ],
     gabarito: 'A',
+    justificativas: {
+      B: 'O patrimônio líquido não muda.',
+      C: 'Não há receita; o lucro não muda.',
+      D: 'Não há perda; o estoque aumentou.',
+      E: 'A compra altera estoque, caixa e fornecedores, e é escriturada.',
+    },
     explicacao:
       'Lançamentos: D-Estoques +40.000 (Ativo), C-Caixa -20.000 (Ativo) e C-Fornecedores +20.000 (Passivo). O saldo líquido do Ativo sobe +20.000 e o Passivo sobe +20.000; o PL permanece inalterado → FATO PERMUTATIVO.',
     conceitoChave: 'Fato Permutativo = altera elementos do Ativo/Passivo sem modificar o valor do Patrimônio Líquido.',
@@ -980,6 +1210,12 @@ const SPECS_PCTO: ItemPctoSpec[] = [
       '0,40 e 0,50.',
     ],
     gabarito: 'A',
+    justificativas: {
+      B: 'Os dois valores estão invertidos.',
+      C: '250 ÷ 100 dá 2,50, e não 1,50.',
+      D: 'Os dois índices estão meio ou um ponto acima do cálculo.',
+      E: 'A primeira conta inverte a divisão: PC sobre AC.',
+    },
     explicacao:
       'Liquidez Corrente = AC / PC = 250.000 / 100.000 = 2,50. Liquidez Seca = (AC − Estoques − Despesas Antecipadas) / PC = (250.000 − 50.000) / 100.000 = 2,00.',
     conceitoChave: 'LC = AC/PC · LS = (AC − Estoques − DA)/PC.',
@@ -1004,6 +1240,12 @@ const SPECS_PCTO: ItemPctoSpec[] = [
       'Proibição expressa de uso no Brasil pela legislação societária.',
     ],
     gabarito: 'A',
+    justificativas: {
+      B: 'É o inverso: isso ocorreria com o UEPS.',
+      C: 'O estoque final fica com as compras mais recentes.',
+      D: 'Só seriam iguais com preço constante.',
+      E: 'O PEPS é aceito; o vedado é o UEPS.',
+    },
     explicacao:
       'Com preços subindo, o PEPS dá baixa primeiro nas unidades MAIS ANTIGAS (mais baratas) → CMV menor → Lucro Bruto maior → e mantém no Estoque Final as compras mais recentes (mais caras).',
     conceitoChave: 'Inflação + PEPS = CMV menor, Lucro maior, Estoque Final maior.',
@@ -1028,6 +1270,12 @@ const SPECS_PCTO: ItemPctoSpec[] = [
       'R$ 12.000,00.',
     ],
     gabarito: 'A',
+    justificativas: {
+      B: 'Não desconta o valor residual.',
+      C: 'Soma o valor residual em vez de subtrair.',
+      D: 'É o valor depreciável total, sem dividir pelos 5 anos.',
+      E: 'O valor não corresponde a 100.000 ÷ 5.',
+    },
     explicacao:
       'Valor depreciável = Custo − Valor Residual = 120.000 − 20.000 = R$ 100.000,00. Dividindo por 5 anos de vida útil, tem-se R$ 20.000,00 ao ano.',
     conceitoChave: 'Depreciação Linear = (Custo − Valor Residual) / Vida Útil.',
@@ -1052,6 +1300,12 @@ const SPECS_PCTO: ItemPctoSpec[] = [
       'Exclusivamente quando o pagamento for realizado em moeda em espécie.',
     ],
     gabarito: 'A',
+    justificativas: {
+      B: 'Isso é regime de caixa.',
+      C: 'O registro acompanha o período do fato, e não só o fim do ano.',
+      D: 'O reconhecimento não depende de autorização fiscal.',
+      E: 'O meio de pagamento não importa.',
+    },
     explicacao:
       'No Regime de Competência, receitas e despesas pertencem ao período de ocorrência do fato gerador (independente de entrada ou saída no caixa). O reconhecimento apenas na entrada/saída financeira caracteriza o Regime de Caixa.',
     conceitoChave: 'Regime de Competência = fato gerador; Regime de Caixa = pagamento/recebimento.',
@@ -1078,6 +1332,12 @@ const SPECS_PCTO: ItemPctoSpec[] = [
       'A variância populacional.',
     ],
     gabarito: 'A',
+    justificativas: {
+      B: 'A média é puxada pelos valores extremos.',
+      C: 'A amplitude mede dispersão e depende dos extremos.',
+      D: 'É um valor extremo, e não medida de centro.',
+      E: 'A variância mede dispersão.',
+    },
     explicacao:
       'A mediana divide os dados ordenados em duas metades iguais e não sofre distorção acentuada por outliers extremos, ao contrário da média aritmética simples, que é puxada para a cauda direita.',
     conceitoChave: 'Assimetria à direita: Moda < Mediana < Média (mediana é robusta a outliers).',
@@ -1102,6 +1362,12 @@ const SPECS_PCTO: ItemPctoSpec[] = [
       '4/15.',
     ],
     gabarito: 'A',
+    justificativas: {
+      B: 'É a conta com reposição: (4/10)².',
+      C: 'É só a chance da primeira bola: 4/10.',
+      D: 'Não corresponde a (4/10) × (3/9).',
+      E: 'Dobra o resultado correto.',
+    },
     explicacao:
       'P(1ª preta) = 4/10. Sem reposição, restam 3 pretas em 9 bolas: P(2ª preta | 1ª preta) = 3/9 = 1/3. Multiplicando: (4/10) × (1/3) = 4/30 = 2/15.',
     conceitoChave: 'Regra do produto sem reposição: P(A∩B) = P(A)·P(B|A).',
@@ -1126,6 +1392,12 @@ const SPECS_PCTO: ItemPctoSpec[] = [
       '34%.',
     ],
     gabarito: 'A',
+    justificativas: {
+      B: 'É o intervalo de 1 desvio padrão.',
+      C: 'É a metade da curva, de um lado da média.',
+      D: 'É o intervalo de 3 desvios padrão.',
+      E: 'É a faixa entre a média e 1 desvio, de um lado só.',
+    },
     explicacao:
       'Na curva Normal: μ ± 1σ concentra ≈ 68,27% dos dados; μ ± 2σ concentra ≈ 95,45% (≈95%); μ ± 3σ concentra ≈ 99,73%.',
     conceitoChave: 'Regra empírica Normal: 1σ ≈ 68% · 2σ ≈ 95% · 3σ ≈ 99,7%.',
@@ -1150,6 +1422,12 @@ const SPECS_PCTO: ItemPctoSpec[] = [
       'Causalidade direta obrigatória sem necessidade de análise contextual.',
     ],
     gabarito: 'A',
+    justificativas: {
+      B: 'Ausência de relação linear seria r próximo de 0.',
+      C: 'O sinal é negativo, e perfeita seria 1.',
+      D: 'O coeficiente vai de −1 a +1.',
+      E: 'Correlação não prova causa.',
+    },
     explicacao:
       'O coeficiente de Pearson varia entre −1 e +1. O sinal negativo aponta relação inversa; a magnitude 0,92 (muito próxima de 1) indica forte associação linear. Importante: correlação NÃO implica automaticamente causalidade.',
     conceitoChave: 'Pearson ∈ [−1, +1]; próximo de −1 = negativa forte; correlação ≠ causalidade.',
@@ -1174,6 +1452,12 @@ const SPECS_PCTO: ItemPctoSpec[] = [
       'Valor da moda.',
     ],
     gabarito: 'A',
+    justificativas: {
+      B: 'O desvio padrão carrega a unidade e não compara cm com kg.',
+      C: 'O mínimo não mede dispersão relativa.',
+      D: 'O quartil indica posição.',
+      E: 'A moda é medida de tendência central.',
+    },
     explicacao:
       'O Coeficiente de Variação (CV) é adimensional (expresso em %), permitindo comparar homogeneidade/variabilidade relativa entre distribuições com unidades ou escalas completamente diferentes.',
     conceitoChave: 'CV = s / x̄ (adimensional, compara dispersão relativa).',
@@ -1200,6 +1484,12 @@ const SPECS_PCTO: ItemPctoSpec[] = [
       'Recomendação moral sem força vinculante.',
     ],
     gabarito: 'A',
+    justificativas: {
+      B: 'Faltou o rito do art. 5º, § 3º: dois turnos e três quintos.',
+      C: 'Ele está acima das leis, e não no nível de decreto.',
+      D: 'Não tem relação com lei municipal.',
+      E: 'O tratado vincula o Brasil.',
+    },
     explicacao:
       'Tratados de Direitos Humanos aprovados em 2 turnos por 3/5 em cada Casa (art. 5º, § 3º, CF) têm status de emenda constitucional. Já os aprovados pelo rito comum (como a CADH/Pacto de San José) possuem status supralegal (RE 466.343 e SV 25 STF).',
     conceitoChave: 'Tratado DH + rito 2×3/5 = Emenda Constitucional; sem esse rito = Supralegal.',
@@ -1224,6 +1514,12 @@ const SPECS_PCTO: ItemPctoSpec[] = [
       'Situação comprovada de legítima defesa proporcional contra agressão letal.',
     ],
     gabarito: 'A',
+    justificativas: {
+      B: 'Há agressão atual e letal.',
+      C: 'Há risco iminente de morte da vítima.',
+      D: 'O veículo está sendo usado contra pessoas: há risco imediato.',
+      E: 'A legítima defesa proporcional autoriza o uso.',
+    },
     explicacao:
       'O art. 2º, parágrafo único, da Lei nº 13.060/2014 proíbe expressamente o uso de arma de fogo contra (I) pessoa em fuga desarmada ou sem risco imediato de morte/lesão e (II) veículo que desrespeite bloqueio policial sem risco imediato letal.',
     conceitoChave: 'Lei 13.060/14 art. 2º § único: veda disparo em fuga desarmada e contra veículo em bloqueio sem risco letal.',
@@ -1248,6 +1544,12 @@ const SPECS_PCTO: ItemPctoSpec[] = [
       'Efeito cliquet reverso.',
     ],
     gabarito: 'A',
+    justificativas: {
+      B: 'Reserva legal exige lei para certas matérias.',
+      C: 'Impessoalidade é princípio da administração.',
+      D: 'Dupla garantia trata da ação de regresso contra o agente público.',
+      E: 'O efeito cliquet veda o retrocesso; não trata de interpretação.',
+    },
     explicacao:
       'O princípio pro homine/pro persona orienta a aplicação da norma mais protetiva à dignidade humana em caso de conflito entre normas internas e internacionais de direitos humanos.',
     conceitoChave: 'Pro homine = aplica-se sempre a norma mais favorável à pessoa humana.',
@@ -1272,6 +1574,12 @@ const SPECS_PCTO: ItemPctoSpec[] = [
       'Educação escolar visando reintegração social.',
     ],
     gabarito: 'A',
+    justificativas: {
+      B: 'São direitos previstos também na LEP.',
+      C: 'A separação é exigida pela lei.',
+      D: 'São direitos da pessoa presa.',
+      E: 'A educação é incentivada.',
+    },
     explicacao:
       'As Regras de Mandela (Regra 43) proíbem terminantemente tortura, tratamentos cruéis ou degradantes, castigos corporais, cela escura e confinamento solitário prolongado/indefinido.',
     conceitoChave: 'Regras de Mandela = vedação absoluta à tortura, cela escura e isolamento indefinido.',
@@ -1296,6 +1604,12 @@ const SPECS_PCTO: ItemPctoSpec[] = [
       'Hierarquia, Disciplina e Eficiência.',
     ],
     gabarito: 'A',
+    justificativas: {
+      B: 'Não são os lemas da classificação.',
+      C: 'São temas atribuídos a dimensões posteriores.',
+      D: 'Não são os lemas da classificação.',
+      E: 'São princípios ligados à organização militar e à administração.',
+    },
     explicacao:
       '1ª dimensão = Liberdade (prestações negativas do Estado: civis/políticos); 2ª dimensão = Igualdade (prestações positivas: saúde, educação, trabalho); 3ª dimensão = Fraternidade/Solidariedade (direitos difusos: meio ambiente, paz, consumidor).',
     conceitoChave: 'Karel Vasak: 1ª Liberdade · 2ª Igualdade · 3ª Fraternidade.',
@@ -1322,6 +1636,12 @@ const SPECS_PCTO: ItemPctoSpec[] = [
       'Supressão de vocativos e uso indiscriminado de abreviaturas informais.',
     ],
     gabarito: 'A',
+    justificativas: {
+      B: 'Isso contraria a concisão, a formalidade e a impessoalidade.',
+      C: 'A redação oficial é impessoal.',
+      D: 'A linguagem figurada prejudica a clareza.',
+      E: 'O vocativo é mantido, e a abreviatura informal é evitada.',
+    },
     explicacao:
       'A 3ª edição do MRPR consolida o Padrão Ofício único (eliminando a separação memorando/aviso/ofício) e elenca os atributos clássicos: clareza e precisão, objetividade, concisão, coesão/coerência, impessoalidade, formalidade/padronização e uso da norma padrão.',
     conceitoChave: 'MRPR 3ª ed.: Padrão Ofício + impessoalidade, clareza, objetividade e concisão.',
@@ -1346,6 +1666,12 @@ const SPECS_PCTO: ItemPctoSpec[] = [
       'O laudo pericial ficou, pronto ontem à tarde.',
     ],
     gabarito: 'A',
+    justificativas: {
+      B: 'A vírgula separa o sujeito do verbo.',
+      C: 'A vírgula aberta depois de “comunicou” não foi fechada.',
+      D: 'A vírgula separa o sujeito do verbo.',
+      E: 'A vírgula separa o verbo de ligação do predicativo.',
+    },
     explicacao:
       'Adjunto adverbial de longa extensão deslocado para o início da frase deve vir isolado por vírgula. Nas demais alternativas, a vírgula separa erroneamente o sujeito do verbo ("investigadores, apreenderam"; "vestígios, foram"), o verbo do complemento ("comunicou, ao juiz") ou o verbo de ligação do predicativo ("ficou, pronto").',
     conceitoChave: 'Nunca separe Sujeito–Verbo–Complemento por vírgula simples; adjunto adverbial longo deslocado pede vírgula.',
@@ -1370,6 +1696,12 @@ const SPECS_PCTO: ItemPctoSpec[] = [
       'Logo.',
     ],
     gabarito: 'A',
+    justificativas: {
+      B: 'Indica conclusão.',
+      C: 'Indica causa ou explicação.',
+      D: 'Indica conformidade.',
+      E: 'Indica conclusão.',
+    },
     explicacao:
       '"Conquanto" é conjunção subordinativa CONCESSIVA (= embora, ainda que, posto que, apesar de que). Não confunda com "porquanto" (causal/explicativa = porque) nem com "portanto" (conclusiva).',
     conceitoChave: 'Conquanto = concessiva (= embora); Porquanto = causal/explicativa (= porque).',
@@ -1394,6 +1726,12 @@ const SPECS_PCTO: ItemPctoSpec[] = [
       'O investigado não comparece e presta depoimento.',
     ],
     gabarito: 'A',
+    justificativas: {
+      B: 'Condicional não se nega com outra condicional.',
+      C: 'Nega as duas partes e usa “ou”.',
+      D: 'É a recíproca, e não a negação.',
+      E: 'Nega a primeira parte, que deve ser mantida, e não nega a segunda.',
+    },
     explicacao:
       'Pela regra do MA-NÉ (Mantém a primeira E Nega a segunda): ¬(P → Q) ≡ P ∧ ¬Q. Jamais negue um "Se... então" com outro "Se... então"!',
     conceitoChave: 'Negação do condicional: ¬(P → Q) ≡ P ∧ ¬Q (MA-NÉ).',
@@ -1418,6 +1756,12 @@ const SPECS_PCTO: ItemPctoSpec[] = [
       '120.',
     ],
     gabarito: 'A',
+    justificativas: {
+      B: 'É o arranjo 8 × 7 × 6, que considera a ordem.',
+      C: 'É 8 × 3.',
+      D: 'É 8 ao quadrado.',
+      E: 'É a combinação de 10, 3 a 3.',
+    },
     explicacao:
       'Como não há hierarquia/cargos distintos na equipe, a ordem NÃO importa → Combinação C(8,3) = (8×7×6)/(3×2×1) = 336 / 6 = 56.',
     conceitoChave: 'Ordem não importa = Combinação C(n,p) = n! / [p!(n−p)!].',
@@ -1442,6 +1786,12 @@ const SPECS_PCTO: ItemPctoSpec[] = [
       'R$ 12.200,00.',
     ],
     gabarito: 'A',
+    justificativas: {
+      B: 'É o resultado em juros simples.',
+      C: 'É o montante em 1 ano.',
+      D: 'É o montante em 3 anos.',
+      E: 'O cálculo dá 10.000 × 1,21, e não 1,22.',
+    },
     explicacao:
       'M = C·(1 + i)^t = 10.000 × (1,1)² = 10.000 × 1,21 = R$ 12.100,00. (R$ 12.000 seria em juros simples!)',
     conceitoChave: 'Juros compostos incidem "juros sobre juros": M = C·(1+i)^t.',
@@ -1466,6 +1816,12 @@ const SPECS_PCTO: ItemPctoSpec[] = [
       'Não há mais ressarcimento ao erário em casos de enriquecimento ilícito.',
     ],
     gabarito: 'A',
+    justificativas: {
+      B: 'A modalidade culposa acabou, qualquer que seja o valor.',
+      C: 'O novo prazo não retroage (Tema 1.199).',
+      D: 'A ação cabe ao Ministério Público e à pessoa jurídica interessada (ADIs 7.042 e 7.043).',
+      E: 'O ressarcimento continua previsto no art. 12.',
+    },
     explicacao:
       'A Lei 14.230/21 exigiu dolo específico para todos os atos de improbidade (arts. 9º, 10 e 11) e unificou a prescrição em 8 anos. O STF (Tema 1.199) definiu que a extinção da culpa retroage a processos sem trânsito em julgado, mas os novos prazos prescricionais são irretroativos.',
     conceitoChave: 'Nova LIA = apenas dolo específico; prescrição de 8 anos (irretroativa pelo Tema 1.199 STF).',
@@ -1490,6 +1846,12 @@ const SPECS_PCTO: ItemPctoSpec[] = [
       'Concessão tarifária.',
     ],
     gabarito: 'A',
+    justificativas: {
+      B: 'A outorga cria outra pessoa jurídica; a delegacia não tem personalidade própria.',
+      C: 'Não houve contrato com outra pessoa.',
+      D: 'O serviço continua com o Estado.',
+      E: 'Não houve delegação de serviço a particular.',
+    },
     explicacao:
       'Desconcentração é a distribuição interna de competências dentro da mesma pessoa jurídica, criando órgãos sem personalidade própria. Descentralização cria ou transfere a execução para outra pessoa jurídica.',
     conceitoChave: 'DesCOnCentração = dentro da mesma PJ (cria Órgão); DesCEntralização = outra PJ (cria Entidade).',
@@ -1514,6 +1876,12 @@ const SPECS_PCTO: ItemPctoSpec[] = [
       'Mandado de Segurança Coletivo.',
     ],
     gabarito: 'A',
+    justificativas: {
+      B: 'O habeas corpus protege a liberdade de locomoção.',
+      C: 'O mandado de injunção supre falta de norma regulamentadora.',
+      D: 'A ação popular protege o patrimônio público e a moralidade.',
+      E: 'O mandado de segurança é residual: não cabe onde cabe habeas data.',
+    },
     explicacao:
       'Art. 5º, LXXII, CF/88: o Habeas Data assegura conhecimento ou retificação de informações relativas à pessoa do impetrante em bancos de dados públicos (exige recusa administrativa prévia — Súmula 2 STJ).',
     conceitoChave: 'Habeas Data = dados pessoais próprios (exige negativa administrativa prévia, Súmula 2 STJ).',
@@ -1538,6 +1906,12 @@ const SPECS_PCTO: ItemPctoSpec[] = [
       'Contravenção penal de ação privada exclusiva.',
     ],
     gabarito: 'A',
+    justificativas: {
+      B: 'Era assim antes da Lei nº 14.994/2024.',
+      C: 'A pena máxima passa em muito de 2 anos.',
+      D: 'O crime é doloso e punido com reclusão.',
+      E: 'É crime, de ação pública incondicionada.',
+    },
     explicacao:
       'A Lei nº 14.994/2024 transformou o feminicídio em tipo penal autônomo (Art. 121-A do CP), com pena de reclusão de 20 a 40 anos, com aumento de 1/3 até metade em situações como gestação, 3 meses pós-parto, presença física ou virtual de descendente/ascendente ou descumprimento de medida protetiva.',
     conceitoChave: 'Art. 121-A CP (Lei 14.994/24) = Feminicídio autônomo, 20–40 anos.',
@@ -1562,6 +1936,12 @@ const SPECS_PCTO: ItemPctoSpec[] = [
       'Dispensa a descrição prévia do suspeito antes da visualização.',
     ],
     gabarito: 'A',
+    justificativas: {
+      B: 'Esse era o entendimento antigo, superado no HC 598.886.',
+      C: 'Foto única é indutiva e contraria o alinhamento com pessoas parecidas.',
+      D: 'A regra vale desde a investigação.',
+      E: 'A descrição prévia é a primeira etapa do art. 226.',
+    },
     explicacao:
       'No HC 598.886, o STJ superou a tese antiga de "mera recomendação" e determinou que o procedimento do art. 226 CPP (descrição prévia + alinhamento com pessoas semelhantes) é obrigatório, não podendo o reconhecimento fotográfico isolado embasar condenação.',
     conceitoChave: 'STJ HC 598.886: Art. 226 CPP é garantia obrigatória (não mera recomendação).',
@@ -1586,6 +1966,12 @@ const SPECS_PCTO: ItemPctoSpec[] = [
       'O acordo dispensa homologação pelo Poder Judiciário.',
     ],
     gabarito: 'A',
+    justificativas: {
+      B: 'O art. 28-A, § 2º, IV, veda o acordo nesses crimes.',
+      C: 'Quem propõe é o Ministério Público.',
+      D: 'O limite é pena mínima inferior a 4 anos.',
+      E: 'A homologação pelo juiz é obrigatória (§ 4º).',
+    },
     explicacao:
       'Art. 28-A CPP: requisitos cumulativos do ANPP = não arquivamento, confissão formal e circunstanciada, crime SEM violência ou grave ameaça, pena MÍNIMA < 4 anos, proposto pelo MP e homologado pelo juiz. Vedado em violência doméstica contra mulher.',
     conceitoChave: 'ANPP (Art. 28-A): sem violência/ameaça + pena mínima < 4 anos + confissão + MP/Juiz.',
@@ -1610,6 +1996,12 @@ const SPECS_PCTO: ItemPctoSpec[] = [
       'O prejuízo presume-se dispensável até nas nulidades relativas.',
     ],
     gabarito: 'A',
+    justificativas: {
+      B: 'Irregularidade sem prejuízo não anula o ato.',
+      C: 'Os atos posteriores também podem ser anulados, se houver prejuízo.',
+      D: 'O art. 565 impede quem deu causa de alegar a nulidade.',
+      E: 'O prejuízo precisa ser demonstrado.',
+    },
     explicacao:
       'Art. 563 CPP: "Nenhum ato será declarado nulo, se da nulidade não resultar prejuízo para a acusação ou para a defesa" (pas de nullité sans grief — não há nulidade sem prejuízo).',
     conceitoChave: 'Art. 563 CPP = não há nulidade sem prejuízo comprovado.',

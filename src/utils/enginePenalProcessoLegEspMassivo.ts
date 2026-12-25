@@ -79,6 +79,24 @@ export function gerarQuestoesPenalProcessoLegEspMassivo(): Questao[] {
 
       const outrosRegimes = (['Fechado', 'Semiaberto', 'Aberto'] as const).filter((r) => r !== regimeCorreto);
 
+      const motivoRegime = (r: 'Fechado' | 'Semiaberto' | 'Aberto') => {
+        if (r === 'Fechado') {
+          if (pf.tipoPena === 'detenção') return 'A detenção não começa em regime fechado (art. 33, caput).';
+          return pf.reincidente
+            ? 'Com pena de até 4 anos e circunstâncias favoráveis, a Súmula 269 admite regime mais brando.'
+            : 'O fechado só é obrigatório para pena superior a 8 anos ou para reincidente com pena superior a 4.';
+        }
+        if (r === 'Aberto') {
+          if (anos > 4) return 'O aberto só cabe para pena de até 4 anos.';
+          return 'O aberto exige réu não reincidente (art. 33, § 2º, "c").';
+        }
+        if (regimeCorreto === 'Aberto') return 'Réu não reincidente, com pena de até 4 anos e circunstâncias favoráveis, pode começar em regime mais brando.';
+        if (anos > 8) return 'O semiaberto só cabe para pena de até 8 anos.';
+        return anos > 4
+          ? 'O semiaberto, nessa faixa de pena, exige réu não reincidente (art. 33, § 2º, "b").'
+          : 'A Súmula 269 exige circunstâncias judiciais favoráveis, que faltam aqui.';
+      };
+
       const aplicacaoRegime = `Aplicação ao caso concreto: pena de ${anos} ${anos === 1 ? 'ano' : 'anos'} de ${pf.tipoPena}, réu ${descReu}; o enquadramento conjunto desses três dados no Art. 33 do CP e na Súmula 269 do STJ conduz ao regime inicial ${regimeCorreto.toLowerCase()}.`;
 
       lista.push(
@@ -97,8 +115,8 @@ export function gerarQuestoesPenalProcessoLegEspMassivo(): Questao[] {
           corretaTexto: `Regime inicial ${regimeCorreto}`,
           corretaJust: regraTexto,
           distratores: [
-            { texto: `Regime inicial ${outrosRegimes[0]}`, just: `Incompatível com o Art. 33 do CP e Súmula 269 STJ. ${regraTexto}` },
-            { texto: `Regime inicial ${outrosRegimes[1]}`, just: `Incompatível com o Art. 33 do CP e Súmula 269 STJ. ${regraTexto}` },
+            { texto: `Regime inicial ${outrosRegimes[0]}`, just: motivoRegime(outrosRegimes[0]) },
+            { texto: `Regime inicial ${outrosRegimes[1]}`, just: motivoRegime(outrosRegimes[1]) },
             { texto: 'Regime Disciplinar Diferenciado (RDD) de início obrigatório', just: 'RDD é sanção/medida cautelar da LEP (Art. 52), não regime inicial comum do Art. 33 CP.' },
           ],
           explicacao: `${regraTexto} ${aplicacaoRegime}`,

@@ -58,6 +58,30 @@ const LABEL_TIPO: Record<MateriaCompetencia['tipo'], string> = {
   MUNICIPAL: 'Competência constitucional própria dos Municípios',
 };
 
+/** Por que cada esfera não serve, conforme a esfera certa. */
+const MOTIVO_COMPETENCIA: Record<MateriaCompetencia['tipo'], Partial<Record<MateriaCompetencia['tipo'], string>>> = {
+  PRIVATIVA_UNIAO: {
+    CONCORRENTE: 'Nesta matéria, os Estados não legislam em conjunto com a União.',
+    COMUM: 'A competência comum é de executar, e aqui se trata de legislar.',
+    MUNICIPAL: 'A matéria é nacional, e não assunto de interesse local.',
+  },
+  CONCORRENTE: {
+    PRIVATIVA_UNIAO: 'Os Estados e o DF também legislam, para suplementar as normas gerais da União.',
+    COMUM: 'A competência comum é de executar, e aqui se trata de legislar.',
+    MUNICIPAL: 'O art. 24 cita União, Estados e DF; o Município não está na lista.',
+  },
+  COMUM: {
+    PRIVATIVA_UNIAO: 'O art. 22 trata de legislar; aqui a tarefa é de execução.',
+    CONCORRENTE: 'O art. 24 trata de legislar; aqui a tarefa é de execução.',
+    MUNICIPAL: 'A tarefa cabe também à União, aos Estados e ao DF.',
+  },
+  MUNICIPAL: {
+    PRIVATIVA_UNIAO: 'A Constituição entrega esta tarefa ao Município, e não à União.',
+    CONCORRENTE: 'O art. 24 cita União, Estados e DF, sem o Município.',
+    COMUM: 'A Constituição não divide esta tarefa entre todos os entes.',
+  },
+};
+
 interface CasoRemedio {
   id: string;
   situacao: string;
@@ -277,7 +301,7 @@ export function gerarQuestoesConstAdmMassivo(): Questao[] {
           corretaJust: `Nos termos do ${m.artigo}, trata-se de ${minuscula(LABEL_TIPO[m.tipo])}. ${m.regraDelegacao}`,
           distratores: outrosTipos.map((t) => ({
             texto: LABEL_TIPO[t],
-            just: `Incorreta: a matéria "${m.materia}" não pertence a essa esfera, mas ao ${m.artigo}.`,
+            just: MOTIVO_COMPETENCIA[m.tipo][t]!,
           })),
           explicacao: `Fundamento expresso no ${m.artigo}. ${m.regraDelegacao}`,
           conceitoChave: `Repartição de competências: ${m.artigo}`,
@@ -424,13 +448,25 @@ export function gerarQuestoesConstAdmMassivo(): Questao[] {
       const motivoCorreto = podeOcupar ? opPode : !atendeNac && !atendeIdade ? opDois : !atendeNac ? opNato : opIdade;
 
       if ((i + j) % 2 === 0) {
-        const nacionalidade = cg.privativoNato
-          ? `o cargo é privativo de brasileiro nato, e ${pf.nome} é ${pf.gentilico}`
-          : `o cargo não é privativo de brasileiro nato`;
-        const idade = cg.idadeTexto === null
-          ? 'a Constituição não fixa idade para ele'
-          : `a Constituição exige ${exigencia}, e ${pf.nome} tem ${pf.idade}`;
-        const motivoDistrator = `Confira os dois requisitos: ${nacionalidade}; ${idade}.`;
+        const semNato = !cg.privativoNato
+          ? 'O cargo aceita brasileiro naturalizado.'
+          : pf.status === 'nato'
+            ? `O cargo é privativo de nato, e ${pf.nome} é ${pf.gentilico}: requisito cumprido.`
+            : 'A resposta está incompleta: a idade também impede.';
+        const semIdade = cg.idadeTexto === null
+          ? 'A Constituição não fixa idade para este cargo.'
+          : atendeIdade
+            ? `A exigência é de ${exigencia}, e ${pf.nome} tem ${pf.idade}: requisito cumprido.`
+            : 'A resposta está incompleta: a nacionalidade também impede.';
+        const motivoDistrator: Record<string, string> = {
+          [opPode]: [
+            atendeNac ? '' : `O cargo é privativo de brasileiro nato, e ${pf.nome} é ${pf.gentilico}.`,
+            atendeIdade ? '' : `A exigência é de ${exigencia}, e ${pf.nome} tem ${pf.idade}.`,
+          ].filter(Boolean).join(' '),
+          [opNato]: semNato,
+          [opIdade]: semIdade,
+          [opDois]: [atendeNac ? semNato : '', atendeIdade ? semIdade : ''].filter(Boolean).join(' '),
+        };
         const todasOpcoes = [
           opPode,
           opNato,
@@ -455,7 +491,7 @@ export function gerarQuestoesConstAdmMassivo(): Questao[] {
             corretaJust: `${cg.obs}. ${pf.nome} é ${pf.gentilico} e tem ${pf.idade} anos.`,
             distratores: todasOpcoes.slice(0, 3).map((d) => ({
               texto: d,
-              just: motivoDistrator,
+              just: motivoDistrator[d],
             })),
             explicacao: `${pf.nome} é ${pf.gentilico} e tem ${pf.idade} anos. ${motivoCorreto}. ${cg.obs}.`,
             conceitoChave: 'Mnemônico MP3.COM (cargos privativos de nato) e tabela 35-30-21-18 anos.',

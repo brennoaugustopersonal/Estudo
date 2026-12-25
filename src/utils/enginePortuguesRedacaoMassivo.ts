@@ -531,7 +531,7 @@ export function gerarQuestoesPortuguesRedacaoMassivo(): Questao[] {
           corretaJust: `"${c.conectivo}" expressa valor semântico de ${c.valor.toLowerCase()}, podendo ser substituído por "${c.substitutoValido}" com manutenção do sentido lógico.`,
           distratores: outrosValores.slice(0, 3).map((v) => ({
             texto: `${v}`,
-            just: `Incorreta: "${c.conectivo}" não tem valor de ${v.toLowerCase()}, mas sim de ${c.valor.toLowerCase()}.`,
+            just: `"${c.conectivo}" não tem valor de ${v.toLowerCase()}, mas sim de ${c.valor.toLowerCase()}.`,
           })),
           explicacao: `No período, "${c.conectivo}" indica ${c.valor.toLowerCase()} e pode ser trocado por "${c.substitutoValido}" sem mudar o sentido.`,
           conceitoChave: `Conectivo "${c.conectivo}" = ${c.valor}`,

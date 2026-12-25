@@ -330,10 +330,10 @@ conceitoChave: 'Art. 218 CTB: <=20% Média | >20–50% Grave | >50% Gravíssima 
       ? 'infração gravíssima do art. 165 do CTB, sem crime do art. 306 só por essa medição'
       : 'nem infração nem crime por essa medição, pois o valor considerado é zero';
     const opcoesEtil = [
-      { texto: 'Infração gravíssima do art. 165 do CTB e crime do art. 306.', vale: ehCrime },
-      { texto: 'Infração gravíssima do art. 165 do CTB, sem crime do art. 306 só por essa medição.', vale: ehInf && !ehCrime },
-      { texto: 'Nem infração nem crime por essa medição, pois o valor considerado é zero.', vale: !ehInf },
-      { texto: 'Infração grave, com multa e retenção do veículo, sem suspensão.', vale: false },
+      { texto: 'Infração gravíssima do art. 165 do CTB e crime do art. 306.', vale: ehCrime, porque: 'O crime por essa medição só começa em 0,34 mg/L medido (0,30 considerado).' },
+      { texto: 'Infração gravíssima do art. 165 do CTB, sem crime do art. 306 só por essa medição.', vale: ehInf && !ehCrime, porque: ehCrime ? 'A partir de 0,34 mg/L medido há também o crime do art. 306.' : 'A infração só começa em 0,05 mg/L medido, porque se desconta a margem de erro.' },
+      { texto: 'Nem infração nem crime por essa medição, pois o valor considerado é zero.', vale: !ehInf, porque: 'O valor considerado só é zero até 0,04 mg/L medido.' },
+      { texto: 'Infração grave, com multa e retenção do veículo, sem suspensão.', vale: false, porque: 'A infração do art. 165 é gravíssima, com multa multiplicada por dez e suspensão por 12 meses.' },
     ];
     const cidade = cidades[i % cidades.length];
     const banca = bancasTr[i % bancasTr.length];
@@ -355,7 +355,7 @@ conceitoChave: 'Art. 218 CTB: <=20% Média | >20–50% Grave | >50% Gravíssima 
         corretaJust: `Medido: ${formatarNum(med, 2)} mg/L. Considerado: ${formatarNum(cons, 2)} mg/L. Há infração a partir de 0,05 medido e crime a partir de 0,34 medido (0,30 considerado).`,
         distratores: opcoesEtil
           .filter((o) => !o.vale)
-          .map((o) => ({ texto: o.texto, just: 'Faixas da leitura: até 0,04 mg/L, nada; de 0,05 a 0,33, só a infração do art. 165; a partir de 0,34, infração e crime.' })),
+          .map((o) => ({ texto: o.texto, just: o.porque })),
         explicacao: `Até 0,04 mg/L medido, nada; de 0,05 a 0,33, infração do art. 165 (multa 10x e suspensão por 12 meses); a partir de 0,34 (0,30 considerado), infração e crime do art. 306. No caso: leitura ${formatarNum(med, 2)} mg/L, desconto ${formatarNum(desconto, 2)} mg/L e valor considerado ${formatarNum(cons, 2)} mg/L indicam ${classe}.`,
         conceitoChave: 'Etilômetro: <=0,04 nada | 0,05–0,33 multa 10x | >=0,34 crime + multa 10x.',
         armadilha: 'Confundir valor medido (0,34) com valor considerado (0,30).',
@@ -587,6 +587,12 @@ conceitoChave: 'Art. 218 CTB: <=20% Média | >20–50% Grave | >50% Gravíssima 
     { desc: 'uma moto elétrica de 5.000W atingindo 75 km/h', classe: 'Motocicleta / Motoneta', req: 'com placa e CNH A' },
     { desc: 'um veículo de duas rodas a combustão de 110cc atingindo 90 km/h', classe: 'Motocicleta / Motoneta', req: 'com placa e CNH A' },
   ];
+  const limite996: Record<string, string> = {
+    'Bicicleta Elétrica': 'A bicicleta elétrica só tem motor de auxílio ao pedal, sem acelerador, com até 1.000 W e 32 km/h.',
+    'Equipamento Autopropelido': 'O autopropelido tem até 1.000 W e 32 km/h e não é veículo de pedal assistido.',
+    Ciclomotor: 'O ciclomotor passa dos limites do autopropelido e vai até 4.000 W, ou 50 cm³, e 50 km/h.',
+    'Motocicleta / Motoneta': 'Motocicleta e motoneta são os veículos que passam dos limites do ciclomotor.',
+  };
   const todasCl996 = ['Bicicleta Elétrica', 'Equipamento Autopropelido', 'Ciclomotor', 'Motocicleta / Motoneta'];
   for (let i = 0; i < modais996.length; i++) {
     const m = modais996[i];
@@ -610,7 +616,7 @@ conceitoChave: 'Art. 218 CTB: <=20% Média | >20–50% Grave | >50% Gravíssima 
         corretaJust: 'A potência, a velocidade e o acelerador descritos cabem nessa categoria da Res. 996/2023.',
         distratores: outras.map((o) => ({
           texto: `${o}, ${modais996.find((x) => x.classe === o)!.req}.`,
-          just: `Incompatível com os parâmetros da Res. 996/2023; o modal é ${m.classe}.`,
+          just: limite996[o],
         })),
         explicacao: `Res. 996/2023: Bike elétrica (<=1000W, pedal assistido, <=32km/h) e Autopropelido dispensam placa/CNH; Ciclomotor (<=4kW/50cc e <=50km/h) exige placa + ACC/A; acima = Motocicleta (CNH A).`,
         conceitoChave: `Res. 996/23: ${m.classe} (${m.req}).`,

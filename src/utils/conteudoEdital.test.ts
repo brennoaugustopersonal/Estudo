@@ -148,7 +148,7 @@ test('bancas têm filtros sem sobreposição e distinguem treino, recortes e aus
 });
 
 test('o conteúdo não inventa frequência de cobrança nem taxa de acerto', () => {
-  const invencao = /mais importantes? (em|nas?|para) (as? |os? )?(prova|concurso|banca|pmma|prf\b|pf\b)|resolve (múltiplas|várias|muitas) questões|pegadinhas? (\S+ )?clássicas?|(pegadinha|erro|armadilha|troca)s? (é |são )?(a |o )?mais (comum|comuns|frequentes?)|(erro|erros|pegadinha|armadilha|troca) mais (comum|comuns|frequentes?)|entre os (tópicos |temas )?mais frequentes|cobrança (crescente|certa|frequente|tradicional)|(temas?|tópicos?) (obrigatórios? (em|para)|centrais nas provas)|costumam? (cobrar|ser cobrad|cair)|(item|questão) clássic[ao]|reiteradamente (em prova|por \w)|cobrad\S+ reiteradamente|muito cobrad|sempre cobrad|(que|a|o) mais cai\b|(bancas?|provas?|cebraspe|fcc|fgv) costumam? |alt[ií]ssima incidência|(pegadinha|questão|item|cobrança)s? (mais )?recorrentes?|frequentemente cobrad|recorrentes? em provas?|cobrad\S+ pel[ao] (cebraspe|fgv|fcc|ibfc|fsadu|banca)|cai todo ano|cai em toda prova|despencam? (em|na)|campe(ã|ão|ões|ãs)\b|bancas? ador\w+|\bcai muito|\b(caem|cai|aparecem?|cobrad\S+) (muito em|com (muita |enorme |altíssima )?frequência|constantemente|incessantemente|frequentemente|em (quase )?tod[ao]s?( [ao]s)? (provas?|bancas?|edita(l|is)|concursos?))|favorit\S+ (d[aeo]s? |em )?(banca|prova|cebraspe|fgv|fcc|pf|prf)|despenca|derrubam? (metade|muita gente|(os )?candidatos)|ador(a|am) (cobrar|trocar|afirmar|propor|contextualizar|associar|substituir)|(pegadinha|erro) nº 1|maioria das questões|100% de rigor|(mais da metade|\d{2} ?%) d[ao]s (itens|questões) d[aeo] (prova|banca|cebraspe|fgv|fcc)|acerte? \d{2} ?%/i;
+  const invencao = /campe(ã|ão|on[íi]ssim[oa]) (de|em) (prova|concurso|cobran)|tema #\d|mais importantes? (em|nas?|para) (as? |os? )?(prova|concurso|banca|pmma|prf\b|pf\b)|resolve (múltiplas|várias|muitas) questões|pegadinhas? (\S+ )?clássicas?|(pegadinha|erro|armadilha|troca)s? (é |são )?(a |o )?mais (comum|comuns|frequentes?)|(erro|erros|pegadinha|armadilha|troca) mais (comum|comuns|frequentes?)|entre os (tópicos |temas )?mais frequentes|cobrança (crescente|certa|frequente|tradicional)|(temas?|tópicos?) (obrigatórios? (em|para)|centrais nas provas)|costumam? (cobrar|ser cobrad|cair)|(item|questão) clássic[ao]|reiteradamente (em prova|por \w)|cobrad\S+ reiteradamente|muito cobrad|sempre cobrad|(que|a|o) mais cai\b|(bancas?|provas?|cebraspe|fcc|fgv) costumam? |alt[ií]ssima incidência|(pegadinha|questão|item|cobrança)s? (mais )?recorrentes?|frequentemente cobrad|recorrentes? em provas?|cobrad\S+ pel[ao] (cebraspe|fgv|fcc|ibfc|fsadu|banca)|cai todo ano|cai em toda prova|despencam? (em|na)|campe(ã|ão|ões|ãs)\b|bancas? ador\w+|\bcai muito|\b(caem|cai|aparecem?|cobrad\S+) (muito em|com (muita |enorme |altíssima )?frequência|constantemente|incessantemente|frequentemente|em (quase )?tod[ao]s?( [ao]s)? (provas?|bancas?|edita(l|is)|concursos?))|favorit\S+ (d[aeo]s? |em )?(banca|prova|cebraspe|fgv|fcc|pf|prf)|despenca|derrubam? (metade|muita gente|(os )?candidatos)|ador(a|am) (cobrar|trocar|afirmar|propor|contextualizar|associar|substituir)|(pegadinha|erro) nº 1|maioria das questões|100% de rigor|(mais da metade|\d{2} ?%) d[ao]s (itens|questões) d[aeo] (prova|banca|cebraspe|fgv|fcc)|acerte? \d{2} ?%/i;
   const textos = [
     ...TEORIA_COMPLETA_DATA.map((m) => [m.id, JSON.stringify(m)]),
     ...QUESTOES_DATA.filter((q) => q.tipo !== 'REAL').map((q) => [q.id, `${q.explicacao} ${q.armadilhaIdentificada} ${q.estrategiaResolucao}`]),
@@ -161,6 +161,20 @@ test('o conteúdo não inventa frequência de cobrança nem taxa de acerto', () 
   }
   const achados = textos.flatMap(([id, t]) => { const m = t.match(invencao); return m ? [`${id}: ${m[0]}`] : []; });
   assert.deepEqual(achados, []);
+});
+
+test('toda alternativa errada do treino traz o seu motivo, sem frase genérica', () => {
+  const generica = /^(INCORRETA\. )?(Incorret[ao]\b|O certo:|Não corresponde à norma|Incompatível com os parâmetros|Contraria (o|a) (Art|Lei)[^.]*\.$)/;
+  const falhas = QUESTOES_DATA.filter((q) => q.formato === 'MULTIPLA_ESCOLHA').flatMap((q) =>
+    q.alternativas!
+      .filter((a) => a.letra !== q.gabaritoOficial)
+      .filter((a) => {
+        const motivo = q.justificativaAlternativas?.[a.letra]?.trim() ?? '';
+        return motivo.length < 6 || generica.test(motivo) || motivo === q.explicacao;
+      })
+      .map((a) => `${q.id}/${a.letra}`)
+  );
+  assert.deepEqual(falhas, []);
 });
 
 test('o conteúdo não tem letra quebrada por codificação errada', () => {

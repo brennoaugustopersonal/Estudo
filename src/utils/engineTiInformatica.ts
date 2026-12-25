@@ -468,6 +468,12 @@ export function gerarQuestoesTiInformatica(): Questao[] {
     { cmd: 'COMMIT', cat: 'TCL (Controle de Transações)', funcao: 'confirma e torna duráveis todas as operações realizadas dentro da transação corrente' },
     { cmd: 'ROLLBACK', cat: 'TCL (Controle de Transações)', funcao: 'desfaz as operações não confirmadas da transação corrente, garantindo a Atomicidade (ACID)' },
   ];
+  const papelSql: Record<string, string> = {
+    DDL: 'A DDL cria, altera ou exclui estruturas: CREATE, ALTER, DROP e TRUNCATE.',
+    DML: 'A DML consulta e altera os registros: SELECT, INSERT, UPDATE e DELETE.',
+    DCL: 'A DCL trata de permissões: GRANT e REVOKE.',
+    TCL: 'A TCL controla a transação: COMMIT e ROLLBACK.',
+  };
   const catsSql = ['DDL (Definição de Dados)', 'DML (Manipulação de Dados)', 'DCL (Controle de Dados)', 'TCL (Controle de Transações)'];
 
   for (let i = 0; i < comandosSql.length; i++) {
@@ -492,7 +498,7 @@ export function gerarQuestoesTiInformatica(): Questao[] {
           corretaJust: `O ${s.cmd} ${s.funcao}.`,
           distratores: outrasCats.slice(0, 3).map((oc) => ({
             texto: `${oc}.`,
-            just: `O ${s.cmd} ${s.funcao}. Por isso é ${s.cat}.`,
+            just: papelSql[oc.slice(0, 3)],
           })),
           explicacao: `O ${s.cmd} ${s.funcao}. É ${s.cat}.${s.cmd === 'SELECT' ? ' Parte dos autores separa o SELECT em uma categoria própria, a DQL.' : ''} DDL trata da estrutura, DML dos registros, DCL das permissões e TCL das transações.`,
           conceitoChave: 'DDL: CREATE, ALTER, DROP, TRUNCATE. DML: SELECT, INSERT, UPDATE, DELETE. DCL: GRANT, REVOKE. TCL: COMMIT, ROLLBACK.',

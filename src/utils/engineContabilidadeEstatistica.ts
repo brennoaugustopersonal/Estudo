@@ -447,7 +447,7 @@ export function gerarQuestoesContabilidadeEstatistica(): Questao[] {
         distratores: lam === 1
           ? [
               { texto: 'Var(X) = 2; σ = 1,41; CV = 1,41.', just: 'Na Poisson, Var(X) = λ = 1 (e não 2λ).' },
-              { texto: 'Var(X) = 4; σ = 2; CV = 2.', just: 'Incorreto: a variância da Poisson é igual à própria média λ = 1.' },
+              { texto: 'Var(X) = 4; σ = 2; CV = 2.', just: 'A variância da Poisson é igual à própria média λ = 1.' },
               { texto: 'Var(X) = 0,5; σ = 0,71; CV = 0,5.', just: 'Na Poisson a variância é sempre igual à média λ.' },
             ]
           : [

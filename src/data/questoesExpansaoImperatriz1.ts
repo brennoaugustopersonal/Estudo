@@ -849,7 +849,7 @@ export const QUESTOES_EXPANSAO_IMPERATRIZ_1: Questao[] = [
       D: 'INCORRETA. Multa é penalidade e "apreensão do veículo" foi revogada do Art. 256 pela Lei 13.281/2016.',
     },
     conceitoChave: 'Medidas Administrativas (Art. 269 — Agente): R e T (Retenção, Remoção, Recolhimento, Realização de teste, Transbordo). "Apreensão" foi REVOGADA!',
-    padraoCobranca: 'FSADU: tema #1 absoluto em concursos de Agente de Trânsito.',
+    padraoCobranca: 'Aplicação direta da regra do CTB.',
     padraoErroExplorado: 'Achar que "apreensão do veículo" ainda existe no CTB ou confundir "curso de reciclagem" com medida administrativa.',
     armadilhaIdentificada: 'A letra D mistura a penalidade revogada ("apreensão") com uma medida real ("recolhimento do CLA").',
     estrategiaResolucao: 'Começa com R ou T (e não é Reciclagem)? É Medida Administrativa! (Atenção: curso de Reciclagem é PENALIDADE!).',

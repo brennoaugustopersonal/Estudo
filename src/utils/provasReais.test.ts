@@ -22,6 +22,7 @@ test('cadernos oficiais: índice e pacotes contam a mesma história', () => {
   assert.ok(questoes.length >= 6424, `${questoes.length} questões`);
   assert.equal(porId.size, questoes.length, 'IDs repetidos');
   const pacotes = new Set(PACOTES_PROVAS.map((p) => p.nome));
+  const materiaDa = new Map(PACOTES_PROVAS.flatMap((p) => p.pacote.questoes.map((q) => [q.id, q.d] as const)));
   for (const prova of INDICE_PROVAS) {
     const itens = provas.get(prova.id) ?? [];
     assert.ok(pacotes.has(prova.pacote), prova.id);
@@ -29,7 +30,9 @@ test('cadernos oficiais: índice e pacotes contam a mesma história', () => {
     assert.ok(itens.every(([, id]) => porId.has(id)), `${prova.id}: questão ausente`);
     assert.equal(new Set(itens.map(([n]) => n)).size, itens.length, `${prova.id}: número repetido`);
     assert.equal(Math.max(...itens.map(([n]) => n)), prova.ultimaNumerada, prova.id);
-    assert.equal(Object.values(prova.disciplinas).reduce((a, b) => a + b, 0), prova.questoes, prova.id);
+    const porMateria: Record<string, number> = {};
+    for (const [, id] of itens) porMateria[materiaDa.get(id)!] = (porMateria[materiaDa.get(id)!] ?? 0) + 1;
+    assert.deepEqual(prova.disciplinas, porMateria, prova.id);
     assert.match(prova.fonteUrl, /^https:\/\//, prova.id);
   }
 });
