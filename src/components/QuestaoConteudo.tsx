@@ -1,15 +1,73 @@
 import React from 'react';
 import { Check, FileCheck2, X } from 'lucide-react';
 import type { Questao } from '../types';
+import { trechosSublinhados } from '../utils/sublinhado';
+
+/** Texto de prova com os trechos que o caderno oficial sublinha. */
+export const TextoProva: React.FC<{ texto: string }> = ({ texto }) => (
+  <>
+    {trechosSublinhados(texto).map((trecho, i) =>
+      i % 2 ? (
+        <u key={i} className="decoration-2 underline-offset-4">
+          {trecho}
+        </u>
+      ) : (
+        trecho
+      )
+    )}
+  </>
+);
 
 const TAMANHOS = {
   sm: { texto: 'text-sm', enunciado: 'text-sm' },
   md: { texto: 'text-sm sm:text-[15px]', enunciado: 'text-[15px] sm:text-base' },
 };
 
+const celulas = (linha: string) => linha.split('|').slice(1, -1).map((c) => c.trim());
+
+/** Tabela do caderno, escrita no enunciado como linhas `| a | b |`. */
+const TabelaProva: React.FC<{ linhas: string[] }> = ({ linhas }) => {
+  const [cabeca, ...corpo] = linhas.filter((l) => !/^[|\s:-]+$/.test(l)).map(celulas);
+  return (
+    <div className="my-3 overflow-x-auto whitespace-normal">
+      <table className="text-sm border-collapse tabular-nums">
+        <thead>
+          <tr>
+            {cabeca.map((c, i) => (
+              <th key={i} scope="col" className="border border-slate-300 bg-slate-50 px-3 py-1.5 text-left font-semibold dark:border-[#2e2e3a] dark:bg-[#101016]">
+                {c}
+              </th>
+            ))}
+          </tr>
+        </thead>
+        <tbody>
+          {corpo.map((linha, i) => (
+            <tr key={i}>
+              {linha.map((c, j) => (
+                <td key={j} className="border border-slate-300 px-3 py-1.5 font-normal dark:border-[#2e2e3a]">
+                  {c}
+                </td>
+              ))}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  );
+};
+
+/** Enunciado ou texto de apoio, com tabelas e sublinhados do caderno. */
+const BlocosProva: React.FC<{ texto: string }> = ({ texto }) => (
+  <>
+    {texto.split(/\n*((?:^\|.*\|$\n?)+)\n*/m).map((bloco, i) =>
+      i % 2 ? <TabelaProva key={i} linhas={bloco.trim().split('\n')} /> : <TextoProva key={i} texto={bloco} />
+    )}
+  </>
+);
+
 /** Texto de apoio, figura e enunciado, iguais em todas as telas que mostram questões. */
 export const EnunciadoQuestao: React.FC<{
-  questao: Pick<Questao, 'textoBase' | 'imagemBaseUrl' | 'imagemBaseAlt' | 'enunciado'>;
+  questao: Pick<Questao, 'textoBase' | 'textoBaseMarcado' | 'imagemBaseUrl' | 'imagemBaseAlt' | 'enunciado' | 'enunciadoMarcado'>;
   tamanho?: keyof typeof TAMANHOS;
   /** Substitui o tamanho padrão do enunciado (controle de fonte da tela cheia). */
   classeEnunciado?: string;
@@ -30,7 +88,7 @@ export const EnunciadoQuestao: React.FC<{
             <span className="ml-2 font-normal text-slate-500 hidden group-open:inline dark:text-[#9898a6]">ocultar</span>
           </summary>
           <div className={`${t.texto} px-4 pb-4 text-slate-800 leading-relaxed whitespace-pre-line max-w-[75ch] dark:text-[#dcdce4]`}>
-            {questao.textoBase}
+            <BlocosProva texto={questao.textoBaseMarcado ?? questao.textoBase} />
           </div>
         </details>
       )}
@@ -45,7 +103,7 @@ export const EnunciadoQuestao: React.FC<{
         </figure>
       )}
       <div className={`${classeEnunciado ?? t.enunciado} font-medium text-slate-900 leading-relaxed whitespace-pre-line max-w-[75ch] dark:text-[#e6e6eb]`}>
-        {questao.enunciado}
+        <BlocosProva texto={questao.enunciadoMarcado ?? questao.enunciado} />
       </div>
     </div>
   );
@@ -105,7 +163,7 @@ export const AlternativasCorrigidas: React.FC<{ questao: Questao; resposta?: str
           }`}
         >
           <strong className="tabular-nums shrink-0">{alt.letra}</strong>
-          <span className="min-w-0 flex-1 wrap-anywhere">{alt.texto}</span>
+          <span className="min-w-0 flex-1 wrap-anywhere"><TextoProva texto={alt.textoMarcado ?? alt.texto} /></span>
           {correta && (
             <span className="inline-flex items-center gap-1 text-xs font-semibold shrink-0">
               <Check className="w-3.5 h-3.5" aria-hidden="true" /> gabarito

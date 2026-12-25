@@ -280,7 +280,7 @@ const FATOS: FatoCarreira2026[] = [
       ['no IaaS, o provedor cuida também do sistema operacional e das aplicações do cliente', 'No IaaS isso cabe ao cliente; o provedor entrega servidores, rede e armazenamento.'],
       ['no PaaS, o cliente precisa comprar e manter os servidores físicos', 'O provedor mantém a infraestrutura; o cliente cuida da aplicação e dos dados.'],
     ],
-    explicacao: 'Os modelos clássicos de nuvem diferem pelo que é oferecido: infraestrutura (IaaS), plataforma (PaaS) ou software (SaaS). A troca dos níveis é uma pegadinha a evitar.',
+    explicacao: 'Os modelos clássicos de nuvem diferem pelo que é oferecido: infraestrutura (IaaS), plataforma (PaaS) ou software (SaaS).',
     conceito: 'IaaS = infraestrutura; PaaS = plataforma; SaaS = software como serviço.',
     armadilha: 'Inverter IaaS com SaaS ou tratar os modelos como simples diferença comercial.',
     fonteUrl: FONTES.pfEdital,

@@ -133,7 +133,8 @@ export default defineConfig(async () => {
             },
             {
               urlPattern: ({sameOrigin, url}) => sameOrigin && /^\/provas\/.+\.(png|jpe?g|webp|svg)$/i.test(url.pathname),
-              handler: 'CacheFirst',
+              // O nome do arquivo não muda quando a figura é corrigida: mostra a guardada e busca a nova.
+              handler: 'StaleWhileRevalidate',
               options: {
                 cacheName: CACHE_PROVAS,
                 expiration: {

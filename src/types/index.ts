@@ -201,6 +201,8 @@ export type NivelDificuldade = 'Fácil' | 'Médio' | 'Difícil';
 export interface QuestaoAlternativa {
   letra: string;
   texto: string;
+  /** Mesmo texto com `<u>` nos trechos que o caderno oficial sublinha. */
+  textoMarcado?: string;
 }
 
 export interface Questao {
@@ -209,7 +211,9 @@ export interface Questao {
   concursoAlvo: ConcursoId[];
   formato: 'MULTIPLA_ESCOLHA' | 'CERTO_ERRADO';
   enunciado: string;
+  enunciadoMarcado?: string;
   textoBase?: string;
+  textoBaseMarcado?: string;
   imagemBaseUrl?: string;
   imagemBaseAlt?: string;
   alternativas?: QuestaoAlternativa[];

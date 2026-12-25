@@ -1,6 +1,6 @@
 import React, { useRef, useState } from 'react';
 import type { Questao, TentativaRegistro } from '../types';
-import { AlternativasCorrigidas, EnunciadoQuestao } from './QuestaoConteudo';
+import { AlternativasCorrigidas, EnunciadoQuestao, TextoProva } from './QuestaoConteudo';
 import { QuestionExplanation } from './QuestionExplanation';
 
 export interface RespostaDada {
@@ -45,7 +45,7 @@ export const ResponderQuestao: React.FC<Props> = ({ questao, tipoErro, onRespond
               className="w-full min-h-11 text-left flex items-start gap-2.5 p-3 rounded-lg border border-slate-200 bg-white text-sm text-slate-800 leading-relaxed hover:border-slate-400 transition-colors cursor-pointer"
             >
               <strong className="shrink-0">{alt.letra}</strong>
-              <span className="min-w-0 wrap-anywhere">{alt.texto}</span>
+              <span className="min-w-0 wrap-anywhere"><TextoProva texto={alt.textoMarcado ?? alt.texto} /></span>
             </button>
           ))}
         </div>

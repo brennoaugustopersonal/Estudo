@@ -361,7 +361,7 @@ export const TEORIA_APROFUNDAMENTO_MILITAR_GMI: Record<string, ConteudoAprofunda
     mnemonicos: [
       {
         sigla: 'OFICIAL tem POSTO (Governador) · PRAÇA tem GRADUAÇÃO (Comandante-Geral)',
-        significado: 'Distinção terminológica obrigatória do Estatuto da PMMA',
+        significado: 'Quem tem posto, quem tem graduação e quem confere cada um',
         aplicacao: 'Aspirante a Oficial e Cadete/Aluno-Oficial pertencem ao círculo das PRAÇAS ESPECIAIS!',
       },
     ],

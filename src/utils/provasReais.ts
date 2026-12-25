@@ -4,6 +4,7 @@ import { DISCIPLINAS_CANONICAS_MAP } from '../data/disciplinasCanonicas';
 import { avisarMudancaLegislativa } from './atualizacaoLegislativa';
 import { disciplinasDeTreino } from './editalLinks';
 import { aulaDoTopico } from './indiceTeoria';
+import { semSublinhado, soSeSublinhado } from './sublinhado';
 import { ligadaPeloEdital, carreirasQueCobram } from './vinculoEdital';
 
 export interface ProvaReal {
@@ -193,6 +194,7 @@ export function montarBancoProvasReais(indice: ProvaReal[], pacotes: PacoteProva
       const aula = q.t ? aulaDoTopico(q.t) : undefined;
       const topicoId = aula?.topicoId ?? `${disciplinaId}-outros`;
       const alvo = alvosDe(q.d, topicoId, ids);
+      const textoBase = q.b === undefined ? undefined : pacote.textos[q.b];
       const questao: Questao = {
         id: q.id,
         tipo: 'REAL',
@@ -200,11 +202,17 @@ export function montarBancoProvasReais(indice: ProvaReal[], pacotes: PacoteProva
         concursoAlvo: !aula && ehCursoDeFormacao(prova) ? [] : alvo.todos,
         provaDoCargo: alvo.doCargo,
         formato: q.o ? 'MULTIPLA_ESCOLHA' : 'CERTO_ERRADO',
-        enunciado: q.e,
-        textoBase: q.b === undefined ? undefined : pacote.textos[q.b],
+        enunciado: semSublinhado(q.e),
+        enunciadoMarcado: soSeSublinhado(q.e),
+        textoBase: textoBase && semSublinhado(textoBase),
+        textoBaseMarcado: soSeSublinhado(textoBase),
         imagemBaseUrl: q.i,
         imagemBaseAlt: q.ia,
-        alternativas: q.o?.map((texto, i) => ({ letra: String.fromCharCode(65 + i), texto })) ?? CERTO_ERRADO,
+        alternativas: q.o?.map((texto, i) => ({
+          letra: String.fromCharCode(65 + i),
+          texto: semSublinhado(texto),
+          textoMarcado: soSeSublinhado(texto),
+        })) ?? CERTO_ERRADO,
         gabaritoOficial: q.g,
         banca: prova.banca,
         concursoOrigem: prova.orgao,

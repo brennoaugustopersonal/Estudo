@@ -1386,7 +1386,7 @@ export const TEORIA_NOVOS_MODULOS_COMPLETOS: ModuloDisciplinaTeoria[] = [
             ],
           },
           {
-            titulo: '4. Microestrutura: Erros Que Mais Descontam na Folha',
+            titulo: '4. Microestrutura: erros que descontam na folha',
             conteudo:
               'Cinco erros que custam pontos na discursiva policial: (1) separação do sujeito do verbo por vírgula; (2) uso indevido de crase (antes de verbo, masculino ou plural após "a" no singular); (3) translineação errada (hífen fora da linha ou divisão silábica equivocada); (4) ausência de acento gráfico e vírgula após adjunto adverbial deslocado longo; (5) uso de gerundismo/coloquialismos ("a gente", "através de" no sentido de "por meio de", "onde" sem ideia de lugar físico).',
             pontosChave: [

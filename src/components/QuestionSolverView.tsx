@@ -25,7 +25,7 @@ import {
   X,
 } from 'lucide-react';
 import { ImmersiveQuestionMode } from './ImmersiveQuestionMode';
-import { EnunciadoQuestao, ProcedenciaQuestao } from './QuestaoConteudo';
+import { EnunciadoQuestao, ProcedenciaQuestao, TextoProva } from './QuestaoConteudo';
 import { QuestionExplanation } from './QuestionExplanation';
 import {
   META_SEGUNDOS_POR_QUESTAO,
@@ -690,7 +690,7 @@ export const QuestionSolverView: React.FC = () => {
                     >
                       {alt.letra}
                     </span>
-                    <span className="min-w-0 leading-relaxed wrap-anywhere">{alt.texto}</span>
+                    <span className="min-w-0 leading-relaxed wrap-anywhere"><TextoProva texto={alt.textoMarcado ?? alt.texto} /></span>
                     {respondida && ehCorreta && <span className="sr-only">(gabarito)</span>}
                     {respondida && selecionada && !ehCorreta && <span className="sr-only">(sua resposta)</span>}
                   </button>
