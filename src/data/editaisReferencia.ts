@@ -1003,14 +1003,14 @@ export const EDITAIS_REFERENCIA: Record<string, EditalReferencia> = {
 
   // ===================== SUDESTE =====================
   'pmes-soldado': {
-    banca: 'Instituto AOCP', bancaId: 'aocp', ano: '2022', edital: 'Edital nº 01/2022 (Soldado Combatente PMES)',
-    fonteUrl: 'https://arquivos.qconcursos.com/regulamento/arquivo/62206/pm_es_2023_edital_n_01_soldado_combatente-edital.pdf',
-    formato: 'ME5', pontos: 80, minimo: 32, regraMinima: 'Mínimo de 40% no total e 20% por área', discursiva: 'Redação de 40 pontos', escolaridade: 'Ensino médio completo',
+    banca: 'IDECAN', bancaId: 'idecan', ano: '2026', edital: 'Edital nº 001/2026 (CFSd Combatente PMES)',
+    fonteUrl: 'https://pm.es.gov.br/Media/PMES/Concursos/CFSd2026/EDITAL%20DE%20ABERTURA%20-%20CFSD%20COMBATENTE%202026.pdf',
+    formato: 'ME5', pontos: 80, minimo: 40, regraMinima: 'Mínimo de 50% no total e 30% por disciplina', discursiva: 'Redação de 40 pontos (mínimo de 20)', escolaridade: 'Ensino médio completo e CNH (ou permissão)', vagas: '1.000',
     quadro: [
-      `portugues|Língua Portuguesa|20|1|${PORT} port-lit geo-red`,
-      'raciocinio-logico|Raciocínio Lógico e Matemático|20|1|rlm-logica rlm-neg rlm-arg rlm-conj rlm-comb mat-basica mat-func mat-geo mat-matriz',
-      'geohistoria-militar|Geografia do Brasil e do Espírito Santo|20|1|geo-uf geo-br geo-mundo',
-      `geohistoria-geral|História do Brasil|20|1|${HIST}`,
+      `portugues|Língua Portuguesa|20|1|${PORT} port-form geo-red`,
+      'raciocinio-logico|Raciocínio Lógico e Matemático|20|1|rlm-logica rlm-neg rlm-arg rlm-assoc rlm-conj rlm-comb rlm-mat mat-basica mat-geo mat-fin estat',
+      'geohistoria-militar|Geografia Geral, do Brasil e do Espírito Santo|20|1|geo-uf geo-br geo-nat geo-mundo',
+      `geohistoria-geral|História do Brasil e do Espírito Santo|20|1|${HIST} hist-cont soc-desig`,
     ],
   },
   'cbmes-soldado': {
