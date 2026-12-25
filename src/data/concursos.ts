@@ -36,7 +36,7 @@ const CONCURSOS_BASE_DATA: Concurso[] = [
     resumoBanca:
       'Editais de DETRANs estaduais, autarquias de capitais (AMC, SMTT, CET) e PRF cobram o CTB em profundidade total (Leis 14.071/20, 14.229/21, 14.440/22 e 14.599/23), Resoluções CONTRAN (918/22, 973/22, 985/22 MBFT, 996/23, 1.031/26), Direção Defensiva, Primeiros Socorros, Direito Administrativo, Constitucional e Penal aplicado.',
     legislacaoPrincipal: [
-      'Código de Trânsito Brasileiro (Lei nº 9.503/1997 e atualizações até Lei 14.599/2023)',
+      'Código de Trânsito Brasileiro (Lei nº 9.503/1997 e atualizações)',
       'Resolução CONTRAN nº 918/2022 (Processo Administrativo, Multas e Notificações)',
       'Resolução CONTRAN nº 973/2022 (Regulamento de Sinalização Viária)',
       'Resolução CONTRAN nº 985/2022 (Manual Brasileiro de Fiscalização de Trânsito - MBFT)',
