@@ -422,7 +422,7 @@ export const TEORIA_ENFERMAGEM_SUTRAN: ModuloDisciplinaTeoria[] = [
           'Mudança de decúbito: a cada 2 horas em pacientes acamados/restritos ao leito',
         ],
         resumoDoutrinario:
-          'O controle fidedigno dos sinais vitais (Temperatura, Pulso/Frequência Cardíaca, Frequência Respiratória, Pressão Arterial, Saturação de O₂ e Dor — o 5º sinal vital) permite detectar precocemente deterioração clínica. As bancas cobram terminologia exata (taquipneia, bradicardia, normotensão, febre/hiperpirexia, afebril, dispneia, ortopneia). Nos cuidados com a pele, a prevenção de Lesão por Pressão (LPP) utiliza a Escala de Braden (pontuação 6 a 23: quanto menor o escore, maior o risco!) e mudança de decúbito a cada 2 horas. Já nos curativos, a regra de limpeza é sempre da área menos contaminada para a mais contaminada (ex.: ferida cirúrgica limpa -> de dentro para fora; ferida aberta contaminada -> de fora para dentro).',
+          'O controle fidedigno dos sinais vitais (Temperatura, Pulso/Frequência Cardíaca, Frequência Respiratória, Pressão Arterial, Saturação de O₂ e Dor — o 5º sinal vital) permite detectar precocemente deterioração clínica. As bancas cobram terminologia exata (taquipneia, bradicardia, normotensão, febre/hiperpirexia, afebril, dispneia, ortopneia). Nos cuidados com a pele, a prevenção de Lesão por Pressão (LPP) utiliza a Escala de Braden (pontuação 6 a 23: quanto menor o escore, maior o risco!) e mudança de decúbito a cada 2 horas. Já nos curativos, a regra de limpeza é sempre da área menos contaminada para a mais contaminada (ex.: ferida cirúrgica limpa â de dentro para fora; ferida aberta contaminada â de fora para dentro).',
         secoesDoutrina: [
           {
             titulo: '1. Valores de Referência e Terminologia dos Sinais Vitais no Adulto',
@@ -482,7 +482,7 @@ export const TEORIA_ENFERMAGEM_SUTRAN: ModuloDisciplinaTeoria[] = [
           },
           {
             sigla: 'M-E-A (Limpeza)',
-            significado: 'MENOS contaminado -> MAIS contaminado (e jato de SF 0,9%)',
+            significado: 'MENOS contaminado â MAIS contaminado (e jato de SF 0,9%)',
             aplicacao: 'Regra de ouro em qualquer questão de técnica de curativo.',
           },
         ],
@@ -491,7 +491,7 @@ export const TEORIA_ENFERMAGEM_SUTRAN: ModuloDisciplinaTeoria[] = [
           cenario:
             'Paciente idoso restrito ao leito apresentou pontuação 11 na Escala de Braden e área avermelhada na região sacral que não embranquece ao toque. Em outro paciente, uma úlcera apresenta exsudato moderado/alto e pequeno sangramento.',
           analisePassoAPasso: [
-            '1º Braden 11 = ALTO risco de LPP -> reforçar mudança de decúbito 2/2h e proteção com filme/hidrocoloide preventivo.',
+            '1º Braden 11 = ALTO risco de LPP â reforçar mudança de decúbito 2/2h e proteção com filme/hidrocoloide preventivo.',
             '2º Eritema que não embranquece com pele íntegra = Estágio 1 (jamais massagear a região!).',
             '3º Úlcera exsudativa e sangrante = indicação clássica de Alginato de cálcio.',
           ],
@@ -567,8 +567,8 @@ export const TEORIA_ENFERMAGEM_SUTRAN: ModuloDisciplinaTeoria[] = [
             conteudo:
               'Esta é a tabela mais importante em concursos de Enfermagem. Precaução de CONTATO (MRSA, escabiose, pediculose, diarreia por C. difficile, KPC): luva de procedimento e avental ao entrar em contato com o paciente/leito. Precaução para GOTÍCULAS (> 5 micrômetros, atingem até 1–1,5 metro): máscara cirúrgica (no profissional e no paciente durante transporte) — clássicos: meningite meningocócica, coqueluche, difteria, influenza, caxumba e rubéola. Precaução para AEROSSÓIS (≤ 5 micrômetros, ficam suspensos no ar por horas e alcançam longas distâncias): máscara N95/PFF2 para o profissional, máscara cirúrgica para o paciente durante transporte e quarto privativo com porta fechada e pressão negativa — clássicos: tuberculose pulmonar/laríngea, sarampo, varicela (catapora) e herpes-zóster disseminado.',
             pontosChave: [
-              'AEROSSÓIS (T-S-V): Tuberculose, Sarampo e Varicela -> máscara N95/PFF2 + pressão negativa.',
-              'GOTÍCULAS: Meningite, Influenza, Coqueluche, Caxumba, Rubéola -> máscara cirúrgica.',
+              'AEROSSÓIS (T-S-V): Tuberculose, Sarampo e Varicela â máscara N95/PFF2 + pressão negativa.',
+              'GOTÍCULAS: Meningite, Influenza, Coqueluche, Caxumba, Rubéola â máscara cirúrgica.',
               'No transporte do paciente com tuberculose/sarampo, QUEM usa máscara cirúrgica é o PACIENTE (N95 fica com o profissional).',
             ],
           },
@@ -603,7 +603,7 @@ export const TEORIA_ENFERMAGEM_SUTRAN: ModuloDisciplinaTeoria[] = [
         mnemonicos: [
           {
             sigla: 'T-S-V = N95',
-            significado: 'Tuberculose, Sarampo e Varicela -> Aerossóis (máscara N95/PFF2)',
+            significado: 'Tuberculose, Sarampo e Varicela â Aerossóis (máscara N95/PFF2)',
             aplicacao: 'Se a doença é uma das três, a máscara é N95/PFF2; se não, confira se é gotícula.',
           },
           {
@@ -834,17 +834,17 @@ export const TEORIA_ENFERMAGEM_SUTRAN: ModuloDisciplinaTeoria[] = [
           {
             titulo: '2. Fórmulas de Gotejamento (Macrogotas e Microgotas)',
             conteudo:
-              'Memorize a equivalência fundamental: 1 mL = 20 macrogotas = 60 microgotas. Para infusão em HORAS: Macrogotas/min = V ÷ (T × 3) e Microgotas/min = V ÷ T. Exemplo clássico: 500 mL de SF 0,9% em 8 horas -> Macro = 500 ÷ (8 × 3) = 500 ÷ 24 = 20,83 ≈ 21 gotas/min. Micro = 500 ÷ 8 = 62,5 ≈ 63 microgotas/min. Para infusão em MINUTOS (ex.: 100 mL em 30 min): Macro = (100 × 20) ÷ 30 = 66,67 ≈ 67 gotas/min; Micro = (100 × 60) ÷ 30 = 200 microgotas/min. Dica de arredondamento: fração ≥ 0,5 arredonda para cima; < 0,5 mantém para baixo.',
+              'Memorize a equivalência fundamental: 1 mL = 20 macrogotas = 60 microgotas. Para infusão em HORAS: Macrogotas/min = V ÷ (T × 3) e Microgotas/min = V ÷ T. Exemplo clássico: 500 mL de SF 0,9% em 8 horas â Macro = 500 ÷ (8 × 3) = 500 ÷ 24 = 20,83 ≈ 21 gotas/min. Micro = 500 ÷ 8 = 62,5 ≈ 63 microgotas/min. Para infusão em MINUTOS (ex.: 100 mL em 30 min): Macro = (100 × 20) ÷ 30 = 66,67 ≈ 67 gotas/min; Micro = (100 × 60) ÷ 30 = 200 microgotas/min. Dica de arredondamento: fração ≥ 0,5 arredonda para cima; < 0,5 mantém para baixo.',
             pontosChave: [
-              'Horas -> Macro: V/(T×3) | Micro: V/T.',
-              'Minutos -> Macro: (V×20)/min | Micro: (V×60)/min.',
+              'Horas â Macro: V/(T×3) | Micro: V/T.',
+              'Minutos â Macro: (V×20)/min | Micro: (V×60)/min.',
               'Sempre 1 microgota/min = 1 mL/h (útil em bomba de infusão contínua!).',
             ],
           },
           {
             titulo: '3. Regra de Três em Comprimidos, Frascos e Penicilina/Insulina',
             conteudo:
-              'Antes de montar a regra de três, converta unidades diferentes! Se a prescrição pede 500 mg e o frasco tem 1 g em 4 mL, converta 1 g = 1.000 mg: 1.000 mg está para 4 mL, assim como 500 mg está para X -> X = (500 × 4) ÷ 1.000 = 2 mL. Na insulina (quando se usa frasco de 100 UI/mL e seringa comum de mL ou seringa graduada): em seringa de insulina (100 UI), aspira-se direto a dose em UI; se usar seringa graduada de mL para 20 UI de insulina 100 UI/mL: 100 UI — 1 mL; 20 UI — X -> X = 0,2 mL. Na transformação de soro (ex.: transformar SG 5% 500 mL em SG 10%), calcula-se primeiro quantos gramas de glicose já existem (5% = 5 g por 100 mL -> 25 g) e quantos faltam (50 g - 25 g = 25 g) para completar com ampolas de glicose hipertônica (25% ou 50%).',
+              'Antes de montar a regra de três, converta unidades diferentes! Se a prescrição pede 500 mg e o frasco tem 1 g em 4 mL, converta 1 g = 1.000 mg: 1.000 mg está para 4 mL, assim como 500 mg está para X â X = (500 × 4) ÷ 1.000 = 2 mL. Na insulina (quando se usa frasco de 100 UI/mL e seringa comum de mL ou seringa graduada): em seringa de insulina (100 UI), aspira-se direto a dose em UI; se usar seringa graduada de mL para 20 UI de insulina 100 UI/mL: 100 UI — 1 mL; 20 UI — X â X = 0,2 mL. Na transformação de soro (ex.: transformar SG 5% 500 mL em SG 10%), calcula-se primeiro quantos gramas de glicose já existem (5% = 5 g por 100 mL â 25 g) e quantos faltam (50 g - 25 g = 25 g) para completar com ampolas de glicose hipertônica (25% ou 50%).',
             pontosChave: [
               '1 g = 1.000 mg | 1 mg = 1.000 mcg | 5% = 5 g em 100 mL.',
               'Sempre iguale as unidades antes de multiplicar cruzado!',
@@ -864,10 +864,10 @@ export const TEORIA_ENFERMAGEM_SUTRAN: ModuloDisciplinaTeoria[] = [
           titulo: 'Formulário de Bolso — Cálculo de Medicação',
           colunas: ['Situação', 'Fórmula Direta', 'Exemplo Rápido'],
           linhas: [
-            ['Macrogotas em horas', 'V (mL) ÷ (T × 3)', '600 mL / 4h -> 600 / 12 = 50 gts/min'],
-            ['Microgotas em horas', 'V (mL) ÷ T (h)', '600 mL / 4h -> 600 / 4 = 150 mcgts/min'],
-            ['Macrogotas em minutos', '(V × 20) ÷ T (min)', '150 mL / 30 min -> 3000 / 30 = 100 gts/min'],
-            ['Microgotas em minutos', '(V × 60) ÷ T (min)', '150 mL / 30 min -> 9000 / 30 = 300 mcgts/min'],
+            ['Macrogotas em horas', 'V (mL) ÷ (T × 3)', '600 mL / 4h â 600 / 12 = 50 gts/min'],
+            ['Microgotas em horas', 'V (mL) ÷ T (h)', '600 mL / 4h â 600 / 4 = 150 mcgts/min'],
+            ['Macrogotas em minutos', '(V × 20) ÷ T (min)', '150 mL / 30 min â 3000 / 30 = 100 gts/min'],
+            ['Microgotas em minutos', '(V × 60) ÷ T (min)', '150 mL / 30 min â 9000 / 30 = 300 mcgts/min'],
           ],
         },
         mnemonicos: [
@@ -887,7 +887,7 @@ export const TEORIA_ENFERMAGEM_SUTRAN: ModuloDisciplinaTeoria[] = [
           cenario:
             'Prescrição médica: 1.000 mL de SF 0,9% para correr em 8 horas (macrogotas/min) e Ceftriaxona 500 mg EV (disponível frasco de 1 g diluído em 10 mL).',
           analisePassoAPasso: [
-            '1º Gotejamento: 1.000 ÷ (8 × 3) = 1.000 ÷ 24 = 41,67 -> arredonda para 42 macrogotas/min.',
+            '1º Gotejamento: 1.000 ÷ (8 × 3) = 1.000 ÷ 24 = 41,67 â arredonda para 42 macrogotas/min.',
             '2º Conversão: 1 g = 1.000 mg. Montar regra de três: 1.000 mg está para 10 mL, assim como 500 mg está para X.',
             '3º Resolver: X = (500 × 10) ÷ 1.000 = 5 mL.',
           ],
@@ -970,7 +970,7 @@ export const TEORIA_ENFERMAGEM_SUTRAN: ModuloDisciplinaTeoria[] = [
           {
             titulo: '3. Tipos de Choque e Reconhecimento Precoce',
             conteudo:
-              'Choque é a falência da perfusão tecidual com hipóxia celular. Tipos principais: Hipovolêmico (perda de sangue/fluidos — taquicardia, hipotensão, pele fria e pálida), Cardiogênico (falha da bomba cardíaca, ex.: IAM), Distributivo — inclui Séptico (infecção grave), Anafilático (reação alérgica grave -> adrenalina IM!) e Neurogênico (lesão medular -> bradicardia + hipotensão com pele quente!) — e Obstrutivo (tamponamento cardíaco, pneumotórax hipertensivo, TEP).',
+              'Choque é a falência da perfusão tecidual com hipóxia celular. Tipos principais: Hipovolêmico (perda de sangue/fluidos — taquicardia, hipotensão, pele fria e pálida), Cardiogênico (falha da bomba cardíaca, ex.: IAM), Distributivo — inclui Séptico (infecção grave), Anafilático (reação alérgica grave â adrenalina IM!) e Neurogênico (lesão medular â bradicardia + hipotensão com pele quente!) — e Obstrutivo (tamponamento cardíaco, pneumotórax hipertensivo, TEP).',
             pontosChave: [
               'Choque anafilático = tratamento imediato com ADRENALINA (epinefrina) IM no vasto lateral.',
               'Choque neurogênico = hipotensão + BRADICARDIA + pele quente (exceção clássica!).',
@@ -1078,7 +1078,7 @@ export const TEORIA_ENFERMAGEM_SUTRAN: ModuloDisciplinaTeoria[] = [
               'Segundo o Ministério da Saúde, o pré-natal exige no mínimo 7 consultas, intercaladas entre médico e enfermeiro, com captação precoce até a 12ª semana (Rede Alyne, Portaria GM/MS nº 5.350/2024). Prova anterior usa o mínimo de 6 consultas (1 no 1º trimestre, 2 no 2º e 3 no 3º). O acompanhamento inclui testes rápidos (HIV, sífilis, hepatites B e C). O rastreamento do câncer do colo do útero alcança mulheres de 25 a 64 anos que já tiveram atividade sexual. Desde agosto de 2025, o SUS vem trocando o Papanicolau pelo teste molecular de DNA-HPV como primeiro exame, que, se negativo, só se repete em até 5 anos. Onde o teste novo ainda não foi implantado, vale a regra clássica do citopatológico: após 2 exames anuais consecutivos normais, um a cada 3 anos. A mamografia de rastreamento também mudou: desde setembro de 2025 é bienal dos 50 aos 74 anos (antes, até 69), e mulheres de 40 a 49 anos têm acesso ao exame mesmo sem sintomas.',
             pontosChave: [
               'Pré-natal mínimo = 7 consultas desde a Rede Alyne (2024). Prova anterior usa 6 (1 + 2 + 3).',
-              'Colo do útero = 25–64 anos: DNA-HPV a cada 5 anos se negativo; Papanicolau (anual 2x -> depois 3/3 anos) onde o teste novo não chegou.',
+              'Colo do útero = 25–64 anos: DNA-HPV a cada 5 anos se negativo; Papanicolau (anual 2x â depois 3/3 anos) onde o teste novo não chegou.',
               'Mamografia de rastreamento = 50–74 anos a cada 2 anos (até setembro de 2025, 50–69). Prova antiga usa 69.',
             ],
           },
@@ -1108,7 +1108,7 @@ export const TEORIA_ENFERMAGEM_SUTRAN: ModuloDisciplinaTeoria[] = [
               'Na dengue (Aedes aegypti), o tratamento base é hidratação vigorosa e antitérmico seguro (paracetamol/dipirona). SÃO CONTRAINDICADOS o ácido acetilsalicílico (AAS) e anti-inflamatórios não esteroides (AINEs como ibuprofeno/nimesulida) pelo risco aumentado de sangramento! Os principais sinais de alarme (Grupo C — surgem geralmente na defervescência da febre!) incluem: dor abdominal intensa e contínua, vômitos persistentes, acúmulo de líquidos, hipotensão postural, letargia/irritabilidade, hepatomegalia dolorosa (> 2 cm), sangramento de mucosas e aumento progressivo do hematócrito.',
             pontosChave: [
               'Dengue: PROIBIDO AAS e AINEs (ibuprofeno/diclofenaco/nimesulida)!',
-              'Sinais de alarme surgem quando a febre cede (3º–5º dia) -> exigem hidratação venosa imediata!',
+              'Sinais de alarme surgem quando a febre cede (3º–5º dia) â exigem hidratação venosa imediata!',
             ],
           },
         ],
@@ -1141,7 +1141,7 @@ export const TEORIA_ENFERMAGEM_SUTRAN: ModuloDisciplinaTeoria[] = [
           analisePassoAPasso: [
             '1º Bebê de 2 meses em AME: NÃO dar chá nem água até completar 6 meses.',
             '2º Jovem com dengue: SUSPENDER ibuprofeno (AINE proibido pelo risco hemorrágico).',
-            '3º Dor abdominal intensa + vômitos persistentes = SINAIS DE ALARME (Grupo C) -> encaminhamento imediato para hidratação venosa e avaliação médica.',
+            '3º Dor abdominal intensa + vômitos persistentes = SINAIS DE ALARME (Grupo C) â encaminhamento imediato para hidratação venosa e avaliação médica.',
           ],
           conclusaoBanca:
             'AME exclui água/chá até os 6 meses; e a suspeita de dengue com sinais de alarme exige hidratação imediata e suspensão absoluta de AINEs/AAS.',
@@ -1477,7 +1477,7 @@ export const TEORIA_ENFERMAGEM_SUTRAN: ModuloDisciplinaTeoria[] = [
             pontosChave: [
               'Art. 165-A (recusa ao etilômetro) = infração administrativa gravíssima ×10 (STF Tema 1079 — constitucional!).',
               'Art. 306 (crime) = ≥ 0,30 mg/L (valor medido ≥ 0,34 mg/L com margem) OU sinais notórios.',
-              'Art. 301 = prestou pronto e integral socorro -> SEM flagrante e SEM fiança.',
+              'Art. 301 = prestou pronto e integral socorro â SEM flagrante e SEM fiança.',
             ],
           },
           {

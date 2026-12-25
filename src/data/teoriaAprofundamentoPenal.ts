@@ -233,7 +233,7 @@ export const TEORIA_APROFUNDAMENTO_PENAL: Record<string, ConteudoAprofundadoTopi
       },
     ],
     dicasProva: [
-      'Não existe legítima defesa contra legítima defesa real (ex: A agride injustamente B -> B reage em legítima defesa -> A NÃO pode invocar legítima defesa contra a reação lícita de B!). Mas é possível legítima defesa REAL contra legítima defesa PUTATIVA.',
+      'Não existe legítima defesa contra legítima defesa real (ex: A agride injustamente B â B reage em legítima defesa â A NÃO pode invocar legítima defesa contra a reação lícita de B!). Mas é possível legítima defesa REAL contra legítima defesa PUTATIVA.',
       'Na legítima defesa de agressão de animal: se o animal atacou sozinho = Estado de Necessidade; se foi usado como arma pelo dono = Legítima Defesa contra o dono.',
     ],
     pegadinhasComparadas: [
@@ -363,7 +363,7 @@ export const TEORIA_APROFUNDAMENTO_PENAL: Record<string, ConteudoAprofundadoTopi
         conteudo:
           'Fases do Iter Criminis: Cogitação (impunível), Preparação (regra impunível, salvo crimes autônomos como associação criminosa ou posse de arma), Execução e Consumação. Tentativa (Art. 14, II): iniciada a execução, não se consuma por circunstâncias ALHEIAS à vontade do agente (reduz pena de 1/3 a 2/3). Na Desistência Voluntária ("Posso prosseguir, mas não quero") e no Arrependimento Eficaz ("Já executei, mas impeço voluntariamente o resultado"), o agente responde APENAS pelos atos já praticados (Ponte de Ouro — Art. 15 CP).',
         pontosChave: [
-          'Arrependimento Posterior (Art. 16 CP): Crime SEM violência ou grave ameaça, dano reparado ou coisa restituída até o RECEBIMENTO da denúncia/queixa -> NÃO exclui o crime, mas reduz a pena de 1/3 a 2/3!',
+          'Arrependimento Posterior (Art. 16 CP): Crime SEM violência ou grave ameaça, dano reparado ou coisa restituída até o RECEBIMENTO da denúncia/queixa â NÃO exclui o crime, mas reduz a pena de 1/3 a 2/3!',
           'Crime Impossível (Art. 17 CP): ineficácia ABSOLUTA do meio ou impropriedade ABSOLUTA do objeto (ex: arma quebrada sem percussor ou atirar em cadáver já morto). Se a ineficácia for RELATIVA (ex: câmera no mercado, revólver que falha na primeira tentativa), há crime TENTADO!',
         ],
       },

@@ -53,7 +53,7 @@ export const TEORIA_APROFUNDAMENTO_BASICAS_LOTE: Record<string, ConteudoAprofund
     ],
     dicasProva: [
       'Não confunda a divisa oeste do Maranhão (Rio Tocantins com o estado do Tocantins) com a divisa leste (Rio Parnaíba com o Piauí).',
-      'Memorize os ciclos em sequência: extrativismo fluvial -> BR-010 / madeira -> arroz/pecuária -> comércio regional/celulose.',
+      'Memorize os ciclos em sequência: extrativismo fluvial â BR-010 / madeira â arroz/pecuária â comércio regional/celulose.',
     ],
     pegadinhasComparadas: [
       {
@@ -321,7 +321,7 @@ export const TEORIA_APROFUNDAMENTO_BASICAS_LOTE: Record<string, ConteudoAprofund
       {
         titulo: '2. Pronomes Relativos (QUE, QUEM, ONDE, CUJO, O QUAL) & Preposição Antecipada',
         conteudo:
-          'Se o verbo ou nome da oração adjetiva exigir preposição, essa preposição DESLOCA-SE OBRIGATORIAMENTE para ANTES do pronome relativo! Ex.: "A norma A QUE o juiz se referiu" (quem se refere, refere-se A algo); "A arma DE QUE o réu precisava" (quem precisa, precisa DE algo). Regras eliminatórias dos relativos: (a) CUJO(A): indica POSSE entre dois substantivos, concorda com o substantivo SEGUINTE e PROÍBE artigo depois ("o código cujo artigo..." — nunca "cujo o artigo"!). (b) ONDE / AONDE: restringem-se EXCLUSIVAMENTE a LUGAR FÍSICO! Onde = verbos estáticos/preposição EM ("A cidade onde mora"); Aonde = verbos de movimento/preposição A ("O prédio aonde foi"). Jamais use "onde" para tempo, situação ou documento ("O artigo onde diz..." -> ERRADO! Use "em que" ou "no qual"). (c) QUEM: só se refere a pessoa/personificação e sempre exige preposição antes ("O delegado A QUEM obedeci").',
+          'Se o verbo ou nome da oração adjetiva exigir preposição, essa preposição DESLOCA-SE OBRIGATORIAMENTE para ANTES do pronome relativo! Ex.: "A norma A QUE o juiz se referiu" (quem se refere, refere-se A algo); "A arma DE QUE o réu precisava" (quem precisa, precisa DE algo). Regras eliminatórias dos relativos: (a) CUJO(A): indica POSSE entre dois substantivos, concorda com o substantivo SEGUINTE e PROÍBE artigo depois ("o código cujo artigo..." — nunca "cujo o artigo"!). (b) ONDE / AONDE: restringem-se EXCLUSIVAMENTE a LUGAR FÍSICO! Onde = verbos estáticos/preposição EM ("A cidade onde mora"); Aonde = verbos de movimento/preposição A ("O prédio aonde foi"). Jamais use "onde" para tempo, situação ou documento ("O artigo onde diz..." â ERRADO! Use "em que" ou "no qual"). (c) QUEM: só se refere a pessoa/personificação e sempre exige preposição antes ("O delegado A QUEM obedeci").',
         pontosChave: [
           'Proibido usar "cujo o / cuja a": artigo após "cujo" anula imediatamente a alternativa!',
           'Proibido usar "onde" para ideias abstratas, reuniões ou documentos: substitua por "em que" / "na qual".',
@@ -334,7 +334,7 @@ export const TEORIA_APROFUNDAMENTO_BASICAS_LOTE: Record<string, ConteudoAprofund
         'Julgue a correção: "O relatório cujo o teor assistimos ontem refere-se ao local aonde ocorreu o acidente."',
       analisePassoAPasso: [
         '1º erro ("cujo o teor"): "cujo" já contém ideia de artigo/determinação; não se usa artigo depois de cujo.',
-        '2º erro ("teor assistimos"): quem assiste (vê/presencia) assiste A algo -> falta a preposição "a" antes de cujo ("a cujo teor assistimos").',
+        '2º erro ("teor assistimos"): quem assiste (vê/presencia) assiste A algo â falta a preposição "a" antes de cujo ("a cujo teor assistimos").',
         '3º erro ("local aonde ocorreu"): o verbo "ocorrer" é estático (ocorre EM algum lugar), portanto exige ONDE (ou em que), não "aonde".',
       ],
       conclusaoBanca: 'Forma culta correta: "O relatório a cujo teor assistimos ontem refere-se ao local onde ocorreu o acidente."',
@@ -350,7 +350,7 @@ export const TEORIA_APROFUNDAMENTO_BASICAS_LOTE: Record<string, ConteudoAprofund
       },
     ],
     dicasProva: [
-      'Substitua o relativo pela palavra antecedente dentro da 2ª oração para testar a preposição: "o artigo [de] que gostei" -> "gostei DO artigo" (exige DE!).',
+      'Substitua o relativo pela palavra antecedente dentro da 2ª oração para testar a preposição: "o artigo [de] que gostei" â "gostei DO artigo" (exige DE!).',
       'Lembre de "namorar": é VTD ("Ele namora a aluna" — sem "com"!).',
     ],
     pegadinhasComparadas: [
@@ -372,7 +372,7 @@ export const TEORIA_APROFUNDAMENTO_BASICAS_LOTE: Record<string, ConteudoAprofund
           'O decreto onde prevê o prazo foi revogado.',
         ],
         corretaIndex: 0,
-        explicacao: 'Quem se submete, submete-se A algo -> preposição "a" deslocada antes de "que". Nas outras, há artigo proibido depois de "cujo" e "onde" retomando documento, que não é lugar.',
+        explicacao: 'Quem se submete, submete-se A algo â preposição "a" deslocada antes de "que". Nas outras, há artigo proibido depois de "cujo" e "onde" retomando documento, que não é lugar.',
       },
       {
         pergunta: 'Em qual frase o verbo "assistir" está empregado no sentido de "presenciar/ver" conforme a norma padrão?',
@@ -392,7 +392,7 @@ export const TEORIA_APROFUNDAMENTO_BASICAS_LOTE: Record<string, ConteudoAprofund
       {
         titulo: '1. Regra de Ouro da Vírgula: A Ordem Direta SVC e o Que NÃO Pode Ser Separado',
         conteudo:
-          'A frase em ordem direta (Sujeito + Verbo + Complemento + Adjunto Adverbial) NÃO admite vírgula entre seus termos nucleares! É erro gravíssimo e mortal em qualquer banca separar por vírgula: (a) o SUJEITO do VERBO — mesmo quando o sujeito é longo ("Todos os candidatos aprovados nas etapas anteriores da polícia judicial, compareceram" -> PROIBIDO!) ou oracional ("Quem estuda com constância, passa" -> PROIBIDO!); (b) o VERBO do seu COMPLEMENTO (OD ou OI). As únicas hipóteses legítimas de vírgula entre sujeito e verbo ocorrem quando há DUAS vírgulas isolando um aposto ou adjunto intercalado entre eles ("O candidato, após meses de preparo, foi aprovado").',
+          'A frase em ordem direta (Sujeito + Verbo + Complemento + Adjunto Adverbial) NÃO admite vírgula entre seus termos nucleares! É erro gravíssimo e mortal em qualquer banca separar por vírgula: (a) o SUJEITO do VERBO — mesmo quando o sujeito é longo ("Todos os candidatos aprovados nas etapas anteriores da polícia judicial, compareceram" â PROIBIDO!) ou oracional ("Quem estuda com constância, passa" â PROIBIDO!); (b) o VERBO do seu COMPLEMENTO (OD ou OI). As únicas hipóteses legítimas de vírgula entre sujeito e verbo ocorrem quando há DUAS vírgulas isolando um aposto ou adjunto intercalado entre eles ("O candidato, após meses de preparo, foi aprovado").',
         pontosChave: [
           'Regra S-V-C: nunca coloque uma única vírgula entre Sujeito e Verbo ou entre Verbo e Objeto!',
           'Termos intercalados exigem SEMPRE par de vírgulas (uma na abertura, outra no fechamento).',
@@ -480,7 +480,7 @@ export const TEORIA_APROFUNDAMENTO_BASICAS_LOTE: Record<string, ConteudoAprofund
       {
         titulo: '2. Colocação Pronominal (Próclise, Ênclise e Mesóclise)',
         conteudo:
-          'Ordem de prioridade na colocação dos pronomes átonos (me, te, se, o, a, lhe, nos, vos): (1º) PRÓCLISE OBRIGATÓRIA diante de palavras atrativas: negação ("Não se aplica"), advérbio sem vírgula ("Sempre me respondeu" — com vírgula após o advérbio, volta à ênclise: "Hoje, lembra-se"), pronomes relativos/indefinidos/interrogativos/demonstrativos neutros ("Quem me chamou?", "Todos se apresentaram", "A lei que o protege"), conjunções subordinativas ("Embora se esforce") e frases exclamativas/optativas ("Bons ventos o levem!"). (2º) PROIBIÇÕES ABSOLUTAS: NUNCA iniciar frase com pronome átono ("Me dê" -> errado; certo: "Dê-me") e NUNCA usar ênclise após verbo no futuro ("Fará-se" -> errado; certo com atrativa: "Não se fará" ou mesóclise sem atrativa: "Far-se-á") nem após particípio ("Tinha entregado-me" -> errado; certo: "Tinha-me entregado").',
+          'Ordem de prioridade na colocação dos pronomes átonos (me, te, se, o, a, lhe, nos, vos): (1º) PRÓCLISE OBRIGATÓRIA diante de palavras atrativas: negação ("Não se aplica"), advérbio sem vírgula ("Sempre me respondeu" — com vírgula após o advérbio, volta à ênclise: "Hoje, lembra-se"), pronomes relativos/indefinidos/interrogativos/demonstrativos neutros ("Quem me chamou?", "Todos se apresentaram", "A lei que o protege"), conjunções subordinativas ("Embora se esforce") e frases exclamativas/optativas ("Bons ventos o levem!"). (2º) PROIBIÇÕES ABSOLUTAS: NUNCA iniciar frase com pronome átono ("Me dê" â errado; certo: "Dê-me") e NUNCA usar ênclise após verbo no futuro ("Fará-se" â errado; certo com atrativa: "Não se fará" ou mesóclise sem atrativa: "Far-se-á") nem após particípio ("Tinha entregado-me" â errado; certo: "Tinha-me entregado").',
         pontosChave: [
           'Mesóclise só existe no Futuro do Presente ou do Pretérito quando NÃO houver palavra atrativa antes ("Realizar-se-á" vs "Não se realizará").',
           'Em locuções verbais sem atrativa, pode-se usar ênclise no auxiliar ou no infinitivo/gerúndio; se houver particípio, nunca após o particípio.',
@@ -492,10 +492,10 @@ export const TEORIA_APROFUNDAMENTO_BASICAS_LOTE: Record<string, ConteudoAprofund
       cenario:
         'Verifique os desvios em: "Não realizar-se-á a assembleia heróica porque os ítens não mantêm-se válidos."',
       analisePassoAPasso: [
-        '1º — "Não realizar-se-á": há palavra negativa ("Não" = atrativa), que proíbe mesóclise e exige próclise -> "Não se realizará".',
-        '2º — "heróica": ditongo aberto "ói" em palavra paroxítona perdeu o acento -> "heroica".',
-        '3º — "ítens": paroxítona terminada em ENS não leva acento -> "itens".',
-        '4º — "não mantêm-se": novamente o "não" exige próclise -> "não se mantêm".',
+        '1º — "Não realizar-se-á": há palavra negativa ("Não" = atrativa), que proíbe mesóclise e exige próclise â "Não se realizará".',
+        '2º — "heróica": ditongo aberto "ói" em palavra paroxítona perdeu o acento â "heroica".',
+        '3º — "ítens": paroxítona terminada em ENS não leva acento â "itens".',
+        '4º — "não mantêm-se": novamente o "não" exige próclise â "não se mantêm".',
       ],
       conclusaoBanca: 'Frase correta: "Não se realizará a assembleia heroica porque os itens não se mantêm válidos."',
     },
@@ -510,7 +510,7 @@ export const TEORIA_APROFUNDAMENTO_BASICAS_LOTE: Record<string, ConteudoAprofund
       },
     ],
     dicasProva: [
-      'A banca costuma colocar vírgula logo depois de "Hoje": "Hoje, apresentou-se o agente" -> a vírgula isola o advérbio e bloqueia a atração, tornando a ênclise correta!',
+      'A banca costuma colocar vírgula logo depois de "Hoje": "Hoje, apresentou-se o agente" â a vírgula isola o advérbio e bloqueia a atração, tornando a ênclise correta!',
       'Cuidado com "porque" (resposta/explicação = pois), "por que" (pergunta/pelo qual), "porquê" (substantivo com "o") e "por quê" (fim de frase antes de ponto).',
     ],
     pegadinhasComparadas: [
@@ -552,16 +552,16 @@ export const TEORIA_APROFUNDAMENTO_BASICAS_LOTE: Record<string, ConteudoAprofund
       {
         titulo: '1. Vozes Verbais: Ativa, Passiva Analítica, Passiva Sintética ("SE" Apassivador) e Reflexiva',
         conteudo:
-          'Na Voz Ativa, o sujeito pratica a ação ("O perito examinou os vestígios"). Na Voz Passiva Analítica, há locução com verbo auxiliar (ser/estar) + particípio ("Os vestígios foram examinados pelo perito"). Na Voz Passiva Sintética (ou Pronominal), usa-se VTD ou VTDI + pronome apassivador "SE" + sujeito paciente sem preposição ("Examinaram-se os vestígios" -> equivale a "Os vestígios foram examinados", logo o verbo CONCORDA com o sujeito no plural!). Atenção absoluta ao contraste com o Índice de Indeterminação do Sujeito (IIS): quando "SE" liga-se a VTI, VI ou VL (com preposição ou sem objeto direto!), o sujeito é indeterminado e o verbo fica RIGOROSAMENTE NO SINGULAR ("Precisa-se de agentes", "Trata-se de infrações", "Vive-se bem aqui")!',
+          'Na Voz Ativa, o sujeito pratica a ação ("O perito examinou os vestígios"). Na Voz Passiva Analítica, há locução com verbo auxiliar (ser/estar) + particípio ("Os vestígios foram examinados pelo perito"). Na Voz Passiva Sintética (ou Pronominal), usa-se VTD ou VTDI + pronome apassivador "SE" + sujeito paciente sem preposição ("Examinaram-se os vestígios" â equivale a "Os vestígios foram examinados", logo o verbo CONCORDA com o sujeito no plural!). Atenção absoluta ao contraste com o Índice de Indeterminação do Sujeito (IIS): quando "SE" liga-se a VTI, VI ou VL (com preposição ou sem objeto direto!), o sujeito é indeterminado e o verbo fica RIGOROSAMENTE NO SINGULAR ("Precisa-se de agentes", "Trata-se de infrações", "Vive-se bem aqui")!',
         pontosChave: [
-          'VTD + SE = Partícula Apassivadora (PA) -> concorda com o sujeito ("Alugam-se casas", "Apreenderam-se armas").',
-          'VTI / VI / VL + SE = Índice de Indeterminação do Sujeito (IIS) -> verbo SEMPRE na 3ª pessoa do singular ("Trata-se de crimes", "Obedece-se às leis").',
+          'VTD + SE = Partícula Apassivadora (PA) â concorda com o sujeito ("Alugam-se casas", "Apreenderam-se armas").',
+          'VTI / VI / VL + SE = Índice de Indeterminação do Sujeito (IIS) â verbo SEMPRE na 3ª pessoa do singular ("Trata-se de crimes", "Obedece-se às leis").',
         ],
       },
       {
         titulo: '2. Emprego e Flexão de Tempos Verbais + Valores de "QUE" e "SE"',
         conteudo:
-          'Observe na transição da Voz Ativa para a Passiva: mantém-se exatamente o MESMO tempo e modo verbal no auxiliar "ser"! Ex.: "O agente lavra (pres. ind.) o auto" -> "O auto é (pres. ind.) lavrado pelo agente"; "O agente lavrou (pret. perf.)" -> "O auto foi (pret. perf.) lavrado"; "O agente lavrara (m-q-p)" -> "fora lavrado". Outra questão recorrente da FGV/CEBRASPE é distinguir "QUE" pronome relativo (substituível por "o qual/a qual", inicia oração adjetiva) de "QUE" conjunção integrante (substitui toda a oração por "ISSO", inicia oração substantiva).',
+          'Observe na transição da Voz Ativa para a Passiva: mantém-se exatamente o MESMO tempo e modo verbal no auxiliar "ser"! Ex.: "O agente lavra (pres. ind.) o auto" â "O auto é (pres. ind.) lavrado pelo agente"; "O agente lavrou (pret. perf.)" â "O auto foi (pret. perf.) lavrado"; "O agente lavrara (m-q-p)" â "fora lavrado". Outra questão recorrente da FGV/CEBRASPE é distinguir "QUE" pronome relativo (substituível por "o qual/a qual", inicia oração adjetiva) de "QUE" conjunção integrante (substitui toda a oração por "ISSO", inicia oração substantiva).',
         pontosChave: [
           'Se puder trocar a oração por "ISSO", o "QUE" é conjunção integrante ("Afirmou que virá" = "Afirmou ISSO").',
           'Se puder trocar o "QUE" por "o qual/a qual", é pronome relativo ("O código que li" = "O código o qual li").',
@@ -573,8 +573,8 @@ export const TEORIA_APROFUNDAMENTO_BASICAS_LOTE: Record<string, ConteudoAprofund
       cenario:
         'A banca compara: (I) "Instauraram-se dois inquéritos policiais." e (II) "Tratam-se de crimes inafiançáveis."',
       analisePassoAPasso: [
-        'Item I: "Instaurar" é VTD (quem instaura, instaura algo). "Dois inquéritos" é sujeito paciente plural -> verbo no plural ("Instauraram-se") = CORRETO.',
-        'Item II: "Tratar de" é VTI com preposição "de". O "se" é IIS -> o verbo DEVE ficar no singular ("Trata-se de crimes inafiançáveis") = ERRADO no plural.',
+        'Item I: "Instaurar" é VTD (quem instaura, instaura algo). "Dois inquéritos" é sujeito paciente plural â verbo no plural ("Instauraram-se") = CORRETO.',
+        'Item II: "Tratar de" é VTI com preposição "de". O "se" é IIS â o verbo DEVE ficar no singular ("Trata-se de crimes inafiançáveis") = ERRADO no plural.',
       ],
       conclusaoBanca: 'Item I certo (Partícula Apassivadora); Item II errado (IIS impõe singular invariável).',
     },
@@ -584,7 +584,7 @@ export const TEORIA_APROFUNDAMENTO_BASICAS_LOTE: Record<string, ConteudoAprofund
     mnemonicos: [
       {
         sigla: 'TEM PREPOSIÇÃO? SINGULAR NO BOTÃO!',
-        significado: 'Se após o verbo + SE houver preposição (de, a, em, com), NÃO pode ser sujeito paciente -> verbo fica no SINGULAR (IIS)!',
+        significado: 'Se após o verbo + SE houver preposição (de, a, em, com), NÃO pode ser sujeito paciente â verbo fica no SINGULAR (IIS)!',
         aplicacao: '"Necessita-se de peritos", "Assiste-se a boas aulas", "Obedece-se às normas".',
       },
     ],
@@ -621,7 +621,7 @@ export const TEORIA_APROFUNDAMENTO_BASICAS_LOTE: Record<string, ConteudoAprofund
           'As digitais seriam identificadas pela perícia.',
         ],
         corretaIndex: 0,
-        explicacao: '"Identificará" está no Futuro do Presente do Indicativo -> auxiliar "ser" deve ir para o mesmo tempo ("serão identificadas").',
+        explicacao: '"Identificará" está no Futuro do Presente do Indicativo â auxiliar "ser" deve ir para o mesmo tempo ("serão identificadas").',
       },
     ],
   },
@@ -640,7 +640,7 @@ export const TEORIA_APROFUNDAMENTO_BASICAS_LOTE: Record<string, ConteudoAprofund
       {
         titulo: '2. "POIS" Explicativo vs "POIS" Conclusivo & "CONQUANTO" vs "PORQUANTO"',
         conteudo:
-          'Armadilha clássica de conectivos irmãos na grafia e opostos no sentido: (1) CONQUANTO = EMBORA (concessiva -> quebra expectativa -> verbo no subjuntivo); PORQUANTO = PORQUE (causa/explicação). (2) POIS antes do verbo = explicativo/causal ("Corram, pois a chuva começou"); POIS deslocado depois do verbo e entre vírgulas = CONCLUSIVO ("Estudou bastante; merece, pois, aprovação" = logo, portanto!). (3) CASO vs SE: embora ambos indiquem condição, "caso" pede subjuntivo ("Caso chova...") enquanto "se" no futuro usa futuro do subjuntivo ("Se chover...") — por isso ao trocar "se" por "caso" sem ajustar o verbo surge erro gramatical!',
+          'Armadilha clássica de conectivos irmãos na grafia e opostos no sentido: (1) CONQUANTO = EMBORA (concessiva â quebra expectativa â verbo no subjuntivo); PORQUANTO = PORQUE (causa/explicação). (2) POIS antes do verbo = explicativo/causal ("Corram, pois a chuva começou"); POIS deslocado depois do verbo e entre vírgulas = CONCLUSIVO ("Estudou bastante; merece, pois, aprovação" = logo, portanto!). (3) CASO vs SE: embora ambos indiquem condição, "caso" pede subjuntivo ("Caso chova...") enquanto "se" no futuro usa futuro do subjuntivo ("Se chover...") — por isso ao trocar "se" por "caso" sem ajustar o verbo surge erro gramatical!',
         pontosChave: [
           'PORQUANTO = PORQUE (Causa); CONQUANTO = EMBORA (Concessão).',
           'Trocar "posto que" ou "conquanto" por "visto que" muda de concessão para causa e torna o item ERRADO.',
@@ -653,8 +653,8 @@ export const TEORIA_APROFUNDAMENTO_BASICAS_LOTE: Record<string, ConteudoAprofund
         'Frase: "Embora o condutor apresentasse sinais de embriaguez, a defesa alegou nulidade." Banca propõe substituir "Embora" por "Conquanto" ou por "Visto que".',
       analisePassoAPasso: [
         '1º — "Embora" é concessiva e rege subjuntivo ("apresentasse").',
-        '2º — Trocar por "Conquanto": também é concessiva e compatível com subjuntivo ("apresentasse") -> PRESERVA correção e sentido!',
-        '3º — Trocar por "Visto que": é CAUSAL -> destrói a lógica de oposição/concessão -> ERRADO!',
+        '2º — Trocar por "Conquanto": também é concessiva e compatível com subjuntivo ("apresentasse") â PRESERVA correção e sentido!',
+        '3º — Trocar por "Visto que": é CAUSAL â destrói a lógica de oposição/concessão â ERRADO!',
       ],
       conclusaoBanca: '"Conquanto" substitui "Embora" perfeitamente; "Visto que" inverte a relação lógica para causa.',
     },
@@ -664,7 +664,7 @@ export const TEORIA_APROFUNDAMENTO_BASICAS_LOTE: Record<string, ConteudoAprofund
     mnemonicos: [
       {
         sigla: 'CON-QUANTO = CON-CESSÃO (Embora) | POR-QUANTO = POR-QUE (Causa)',
-        significado: 'O prefixo entrega o sentido: CON -> Concessiva; POR -> Porque (Causal).',
+        significado: 'O prefixo entrega o sentido: CON â Concessiva; POR â Porque (Causal).',
         aplicacao: 'Mata instantaneamente o par de conjunções arcaicas mais importante em carreiras policiais.',
       },
     ],
@@ -724,7 +724,7 @@ export const TEORIA_APROFUNDAMENTO_BASICAS_LOTE: Record<string, ConteudoAprofund
       cenario:
         'Frase: "O Estatuto Geral, sancionado em 2014, unificou as guardas; o CTB, os agentes de trânsito."',
       analisePassoAPasso: [
-        '1º — "sancionado em 2014": oração participial explicativa intercalada -> pode trocar as vírgulas por travessões ("— sancionado em 2014 —").',
+        '1º — "sancionado em 2014": oração participial explicativa intercalada â pode trocar as vírgulas por travessões ("— sancionado em 2014 —").',
         '2º — "; o CTB, os agentes": ponto e vírgula separa orações coordenadas paralelas, e a vírgula após CTB marca elipse do verbo "unificou" (zeugma) — CORRETO!',
       ],
       conclusaoBanca: 'Troca por travessões mantém correção e a vírgula após "CTB" é obrigatória pela elipse verbal.',
@@ -791,7 +791,7 @@ export const TEORIA_APROFUNDAMENTO_BASICAS_LOTE: Record<string, ConteudoAprofund
       {
         titulo: '2. Manual de Redação da Presidência da República (3ª Edição) — Padrão Ofício PF/PRF',
         conteudo:
-          'A 3ª edição do Manual de Redação da Presidência da República (MRPR) unificou os antigos Ofício, Aviso e Memorando no PADRÃO OFÍCIO! Seus atributos obrigatórios são: clareza, precisão, objetividade, concisão, coesão/coerência, impessoalidade, formalidade e padronização. Pontos de atenção: (1) Pronomes de Tratamento: acabou "Vossa Senhoria" para autoridades em geral — hoje usa-se "Senhor(a)" seguido do cargo, reservando "Vossa Excelência" apenas a Chefes de Poder/Ministros/Governadores/Magistrados/Senadores/Deputados, e o vocativo passou a ser "Senhor(a) [Cargo]," (exceto Presidente/Rei/Papa: "Excelentíssimo Senhor Presidente da República,"); (2) NÃO se usa mais "Ilustríssimo" nem "Digníssimo", nem "Doutor" como pronome de tratamento sem título acadêmico de doutorado; (3) Fechos Oficiais: apenas DOIS existem -> "Respeitosamente," (para autoridades superiores, inclusive o Presidente) e "Atenciosamente," (para mesma hierarquia ou inferior); (4) Tipografia oficial: fonte Calibri ou Carlito 12pt, numeração automática de parágrafos (exceto o 1º e o fecho!).',
+          'A 3ª edição do Manual de Redação da Presidência da República (MRPR) unificou os antigos Ofício, Aviso e Memorando no PADRÃO OFÍCIO! Seus atributos obrigatórios são: clareza, precisão, objetividade, concisão, coesão/coerência, impessoalidade, formalidade e padronização. Pontos de atenção: (1) Pronomes de Tratamento: acabou "Vossa Senhoria" para autoridades em geral — hoje usa-se "Senhor(a)" seguido do cargo, reservando "Vossa Excelência" apenas a Chefes de Poder/Ministros/Governadores/Magistrados/Senadores/Deputados, e o vocativo passou a ser "Senhor(a) [Cargo]," (exceto Presidente/Rei/Papa: "Excelentíssimo Senhor Presidente da República,"); (2) NÃO se usa mais "Ilustríssimo" nem "Digníssimo", nem "Doutor" como pronome de tratamento sem título acadêmico de doutorado; (3) Fechos Oficiais: apenas DOIS existem â "Respeitosamente," (para autoridades superiores, inclusive o Presidente) e "Atenciosamente," (para mesma hierarquia ou inferior); (4) Tipografia oficial: fonte Calibri ou Carlito 12pt, numeração automática de parágrafos (exceto o 1º e o fecho!).',
         pontosChave: [
           'Apenas 2 fechos oficiais existem: "Respeitosamente," (superior) e "Atenciosamente," (igual ou inferior).',
           'Pronome Vossa Excelência exige concordância na 3ª PESSOA ("Vossa Excelência autorizou", "sua assinatura" — nunca "vossa assinatura"!).',
@@ -815,7 +815,7 @@ export const TEORIA_APROFUNDAMENTO_BASICAS_LOTE: Record<string, ConteudoAprofund
     mnemonicos: [
       {
         sigla: 'R-S / A-I (Fechos do MRPR)',
-        significado: 'Respeitosamente -> Superior | Atenciosamente -> Igual ou Inferior.',
+        significado: 'Respeitosamente â Superior | Atenciosamente â Igual ou Inferior.',
         aplicacao: 'Qualquer outro fecho ("Cordialmente", "Sem mais") é considerado ERRADO em prova!',
       },
     ],
@@ -938,7 +938,7 @@ export const TEORIA_APROFUNDAMENTO_BASICAS_LOTE: Record<string, ConteudoAprofund
       {
         titulo: '1. Quantificadores Lógicos e Negação ("TODO", "ALGUM", "NENHUM")',
         conteudo:
-          'Os quantificadores são a base dos diagramas lógicos em provas de polícia. Memorize a tabela de negação exata (nunca negue TODO com NENHUM!): (1) Negação de "TODO A é B" -> "ALGUM A não é B" (ou "Existe pelo menos um A que não é B" / "Pelo menos um A não é B"); (2) Negação de "NENHUM A é B" -> "ALGUM A é B" ("Existe pelo menos um A que é B"); (3) Negação de "ALGUM A é B" -> "NENHUM A é B" (ou "Todo A não é B"); (4) Negação de "ALGUM A não é B" -> "TODO A é B". Lembre que "ALGUM" na lógica significa "pelo menos um", podendo inclusive abranger todos!',
+          'Os quantificadores são a base dos diagramas lógicos em provas de polícia. Memorize a tabela de negação exata (nunca negue TODO com NENHUM!): (1) Negação de "TODO A é B" â "ALGUM A não é B" (ou "Existe pelo menos um A que não é B" / "Pelo menos um A não é B"); (2) Negação de "NENHUM A é B" â "ALGUM A é B" ("Existe pelo menos um A que é B"); (3) Negação de "ALGUM A é B" â "NENHUM A é B" (ou "Todo A não é B"); (4) Negação de "ALGUM A não é B" â "TODO A é B". Lembre que "ALGUM" na lógica significa "pelo menos um", podendo inclusive abranger todos!',
         pontosChave: [
           'Negação de TODO é ALGUM... NÃO (ou PELO MENOS UM... NÃO) — JAMAIS "Nenhum"!',
           'Negação de NENHUM é ALGUM (ou PELO MENOS UM / EXISTE)!',
@@ -949,7 +949,7 @@ export const TEORIA_APROFUNDAMENTO_BASICAS_LOTE: Record<string, ConteudoAprofund
         conteudo:
           'Nos diagramas: "Todo A é B" significa círculo A DENTRO de B (atenção: não garante que Todo B seja A — só se B = A!). "Nenhum A é B" significa círculos disjuntos (separados). "Algum A é B" significa que os círculos possuem interseção não vazia (pelo menos 1 elemento em comum — mas cuidado: não garante que exista A fora de B!). Para problemas de contagem com dois ou três conjuntos: sempre preencha o diagrama de DENTRO PARA FORA (comece pela interseção tripla A∩B∩C, depois as duplas subtraindo a tripla, depois os exclusivos e por fim os que não pertencem a nenhum). Fórmula para 2 conjuntos: n(A∪B) = n(A) + n(B) − n(A∩B).',
         pontosChave: [
-          'Ordem obrigatória nos conjuntos: (1) Interseção máxima -> (2) Duplas descontando a máxima -> (3) Exclusivos -> (4) Nenhum.',
+          'Ordem obrigatória nos conjuntos: (1) Interseção máxima â (2) Duplas descontando a máxima â (3) Exclusivos â (4) Nenhum.',
           'Em "Algum policial é atleta", NÃO se pode concluir automaticamente que "Algum policial NÃO é atleta"!',
         ],
       },
@@ -971,13 +971,13 @@ export const TEORIA_APROFUNDAMENTO_BASICAS_LOTE: Record<string, ConteudoAprofund
     mnemonicos: [
       {
         sigla: 'PEA (Para Negar TODO/ALGUM/NENHUM)',
-        significado: 'TODO A é B <-> ALGUM A NÃO é B | NENHUM A é B <-> ALGUM A é B (Pelo menos um / Existe / Algum).',
+        significado: 'TODO A é B <â ALGUM A NÃO é B | NENHUM A é B <â ALGUM A é B (Pelo menos um / Existe / Algum).',
         aplicacao: 'Troca quantificador universal (Todo/Nenhum) pelo existencial (Algum/Existe) e altera o verbo.',
       },
     ],
     dicasProva: [
       '"Todo A é B" equivale logicamente à condicional "Se é A, então é B" — logo sua contrapositiva válida é "Todo NÃO-B é NÃO-A" ("Quem não é B não é A").',
-      'Se o enunciado afirma "Nenhum perito é desatento" e "Todo delegado é perito", o círculo de Delegado está dentro de Perito, separado de Desatento -> logo "Nenhum delegado é desatento" é V!',
+      'Se o enunciado afirma "Nenhum perito é desatento" e "Todo delegado é perito", o círculo de Delegado está dentro de Perito, separado de Desatento â logo "Nenhum delegado é desatento" é V!',
     ],
     pegadinhasComparadas: [
       {
@@ -1014,7 +1014,7 @@ export const TEORIA_APROFUNDAMENTO_BASICAS_LOTE: Record<string, ConteudoAprofund
       {
         titulo: '1. Porcentagem (Aumentos e Descontos Sucessivos) e Regra de Três Composta',
         conteudo:
-          'Nunca some ou subtraia porcentagens sucessivas aritmeticamente! Para aumentar x%, multiplique por (1 + x/100); para descontar y%, multiplique por (1 − y/100). Exemplo clássico: um valor sobe 20% (× 1,2) e depois cai 20% (× 0,8) -> resultado final = 1,2 × 0,8 = 0,96 (queda líquida de 4%, NUNCA volta ao zero!). Para que um produto que subiu 25% (1,25) volte ao preço original, o desconto necessário é 0,25 / 1,25 = 20% (não 25%!). Na Regra de Três Composta (ex.: agentes × dias × horas = autos lavrados), separe sempre "PROCESSO" (quem trabalha, tempo, máquinas) de "PRODUTO" (o que foi produzido/resolvido): Processo é diretamente proporcional ao Produto, logo multiplique cruzando exatamente no produto!',
+          'Nunca some ou subtraia porcentagens sucessivas aritmeticamente! Para aumentar x%, multiplique por (1 + x/100); para descontar y%, multiplique por (1 − y/100). Exemplo clássico: um valor sobe 20% (× 1,2) e depois cai 20% (× 0,8) â resultado final = 1,2 × 0,8 = 0,96 (queda líquida de 4%, NUNCA volta ao zero!). Para que um produto que subiu 25% (1,25) volte ao preço original, o desconto necessário é 0,25 / 1,25 = 20% (não 25%!). Na Regra de Três Composta (ex.: agentes × dias × horas = autos lavrados), separe sempre "PROCESSO" (quem trabalha, tempo, máquinas) de "PRODUTO" (o que foi produzido/resolvido): Processo é diretamente proporcional ao Produto, logo multiplique cruzando exatamente no produto!',
         pontosChave: [
           'Subir +20% e cair -20% gera redução de 4% (produto 1,2 × 0,8 = 0,96).',
           'Macete da Regra de 3 Composta: (Equipe × Tempo × Eficiência) / Produção = constante!',
@@ -1023,7 +1023,7 @@ export const TEORIA_APROFUNDAMENTO_BASICAS_LOTE: Record<string, ConteudoAprofund
       {
         titulo: '2. Análise Combinatória (PFC, Permutação, Arranjo e Combinação) & Probabilidade',
         conteudo:
-          'Na combinatória, faça sempre uma única pergunta-chave: A ORDEM DOS ELEMENTOS IMPORTA? (1) Se a ordem NÃO importa (comissão de peritos sem cargos, equipe de 3 agentes iguais, aperto de mão) -> COMBINAÇÃO: C(n, p) = n! / [p!(n−p)!]. (2) Se a ordem IMPORTA (pódio, senha numérica, placas, presidente+secretário) -> ARRANJO ou Princípio Fundamental da Contagem (PFC — multiplique as opções de cada posição com ou sem restrição, resolvendo SEMPRE as restrições primeiro!). (3) Se usa TODOS os elementos mudando só a ordem -> PERMUTAÇÃO: P(n) = n! (com repetição: n! / (a!·b!...); ex.: ANAGRAMA). Probabilidade clássica = Casos Favoráveis / Casos Possíveis; Probabilidade de "Pelo menos um" = 1 − P(nenhum)!',
+          'Na combinatória, faça sempre uma única pergunta-chave: A ORDEM DOS ELEMENTOS IMPORTA? (1) Se a ordem NÃO importa (comissão de peritos sem cargos, equipe de 3 agentes iguais, aperto de mão) â COMBINAÇÃO: C(n, p) = n! / [p!(n−p)!]. (2) Se a ordem IMPORTA (pódio, senha numérica, placas, presidente+secretário) â ARRANJO ou Princípio Fundamental da Contagem (PFC — multiplique as opções de cada posição com ou sem restrição, resolvendo SEMPRE as restrições primeiro!). (3) Se usa TODOS os elementos mudando só a ordem â PERMUTAÇÃO: P(n) = n! (com repetição: n! / (a!·b!...); ex.: ANAGRAMA). Probabilidade clássica = Casos Favoráveis / Casos Possíveis; Probabilidade de "Pelo menos um" = 1 − P(nenhum)!',
         pontosChave: [
           'Comissão sem distinção de cargo = Combinação C(n,p); Diretoria com Presidente e Vice = Arranjo / PFC!',
           'Sempre resolva primeiro as casas com restrição (ex.: vogal no início, zero proibido no 1º dígito, número par no último dígito).',
@@ -1035,7 +1035,7 @@ export const TEORIA_APROFUNDAMENTO_BASICAS_LOTE: Record<string, ConteudoAprofund
       cenario:
         'Uma delegacia dispõe de 6 investigadores e 4 escrivães para montar uma equipe tática com exatamente 2 investigadores e 2 escrivães.',
       analisePassoAPasso: [
-        '1º — Escolha de 2 investigadores entre 6 (sem cargos diferentes -> Combinação): C(6,2) = (6×5)/(2×1) = 15.',
+        '1º — Escolha de 2 investigadores entre 6 (sem cargos diferentes â Combinação): C(6,2) = (6×5)/(2×1) = 15.',
         '2º — Escolha de 2 escrivães entre 4: C(4,2) = (4×3)/(2×1) = 6.',
         '3º — Pelo PFC (E = multiplica): 15 × 6 = 90 equipes distintas.',
       ],
@@ -1046,7 +1046,7 @@ export const TEORIA_APROFUNDAMENTO_BASICAS_LOTE: Record<string, ConteudoAprofund
     ],
     mnemonicos: [
       {
-        sigla: 'Ordem IMPORTA -> Arranjo | Ordem NÃO importa -> Combinação (ACHOU)',
+        sigla: 'Ordem IMPORTA â Arranjo | Ordem NÃO importa â Combinação (ACHOU)',
         significado: 'Equipe/Comissão (sem cargo) = Combinação; Senha/Pódio/Cargos = Arranjo (ou PFC).',
         aplicacao: 'Evita multiplicar sem dividir por p! quando os membros da equipe são intercambiáveis.',
       },
@@ -1070,7 +1070,7 @@ export const TEORIA_APROFUNDAMENTO_BASICAS_LOTE: Record<string, ConteudoAprofund
         pergunta: 'Uma mercadoria sofreu reajuste de +10% em janeiro e, em fevereiro, novo aumento de +20%. Qual foi o aumento acumulado total?',
         opcoes: ['32%.', '30%.', '28%.'],
         corretaIndex: 0,
-        explicacao: '1,10 × 1,20 = 1,32 -> aumento acumulado exato de 32%!',
+        explicacao: '1,10 × 1,20 = 1,32 â aumento acumulado exato de 32%!',
       },
       {
         pergunta: 'Quantas comissões distintas de 3 membros podem ser formadas com um grupo de 5 peritos?',
@@ -1086,7 +1086,7 @@ export const TEORIA_APROFUNDAMENTO_BASICAS_LOTE: Record<string, ConteudoAprofund
       {
         titulo: '1. Lógica de Argumentação: Validade Formal vs Verdade Material',
         conteudo:
-          'Um argumento é composto por Premissas (P1, P2, ..., Pn) e uma Conclusão (C). ATENÇÃO CRÍTICA: um argumento pode ser LOGICAMENTE VÁLIDO mesmo com premissas absurdas/falsas na realidade (ex.: "Todo peixe voa; o tubarão é peixe; logo o tubarão voa" -> VÁLIDO!). A validade depende EXCLUSIVAMENTE de ser IMPOSSÍVEL todas as premissas serem verdadeiras e a conclusão ser falsa ao mesmo tempo! Método infalível para provas do CEBRASPE (Método da Conclusão Falsa / Valoração): (1) Assuma TODAS as premissas como V; (2) Se conseguir forçar a conclusão como F sem contradição com as premissas, o argumento é INVÁLIDO (falácia); se a tentativa gerar contradição obrigando a conclusão a ser V, o argumento é VÁLIDO!',
+          'Um argumento é composto por Premissas (P1, P2, ..., Pn) e uma Conclusão (C). ATENÇÃO CRÍTICA: um argumento pode ser LOGICAMENTE VÁLIDO mesmo com premissas absurdas/falsas na realidade (ex.: "Todo peixe voa; o tubarão é peixe; logo o tubarão voa" â VÁLIDO!). A validade depende EXCLUSIVAMENTE de ser IMPOSSÍVEL todas as premissas serem verdadeiras e a conclusão ser falsa ao mesmo tempo! Método infalível para provas do CEBRASPE (Método da Conclusão Falsa / Valoração): (1) Assuma TODAS as premissas como V; (2) Se conseguir forçar a conclusão como F sem contradição com as premissas, o argumento é INVÁLIDO (falácia); se a tentativa gerar contradição obrigando a conclusão a ser V, o argumento é VÁLIDO!',
         pontosChave: [
           'Modus Ponens (VÁLIDO): P → Q e P ⊢ Q.',
           'Modus Tollens (VÁLIDO): P → Q e ~Q ⊢ ~P.',
@@ -1119,7 +1119,7 @@ export const TEORIA_APROFUNDAMENTO_BASICAS_LOTE: Record<string, ConteudoAprofund
     mnemonicos: [
       {
         sigla: 'MP & MT (VÁLIDOS) | AC & NA (FALÁCIAS)',
-        significado: 'Modus Ponens (tem P->tem Q) e Modus Tollens (não tem Q->não tem P) são VÁLIDOS; afirmar Q ou negar P é FALÁCIA!',
+        significado: 'Modus Ponens (tem Pâtem Q) e Modus Tollens (não tem Qânão tem P) são VÁLIDOS; afirmar Q ou negar P é FALÁCIA!',
         aplicacao: 'Identifica imediatamente 90% dos argumentos inválidos de condicional no CEBRASPE.',
       },
     ],
@@ -1156,7 +1156,7 @@ export const TEORIA_APROFUNDAMENTO_BASICAS_LOTE: Record<string, ConteudoAprofund
           'Nenhum servidor público é agente.',
         ],
         corretaIndex: 0,
-        explicacao: 'O elemento que é agente e perito está dentro do círculo maior de servidores públicos -> logo pelo menos um agente é servidor público.',
+        explicacao: 'O elemento que é agente e perito está dentro do círculo maior de servidores públicos â logo pelo menos um agente é servidor público.',
       },
     ],
   },
@@ -1228,7 +1228,7 @@ export const TEORIA_APROFUNDAMENTO_BASICAS_LOTE: Record<string, ConteudoAprofund
         pergunta: 'Um conjunto A possui exatamente 64 subconjuntos. Quantos elementos tem o conjunto A?',
         opcoes: ['6 elementos.', '8 elementos.', '32 elementos.'],
         corretaIndex: 0,
-        explicacao: '2ⁿ = 64 = 2⁶ -> logo n = 6 elementos.',
+        explicacao: '2ⁿ = 64 = 2⁶ â logo n = 6 elementos.',
       },
     ],
   },
@@ -1238,7 +1238,7 @@ export const TEORIA_APROFUNDAMENTO_BASICAS_LOTE: Record<string, ConteudoAprofund
       {
         titulo: '1. Matrizes, Determinantes (Regra de Sarrus) e Sistemas Lineares',
         conteudo:
-          'Na multiplicação de matrizes A(m×n) · B(p×q): só é possível se n = p (colunas da 1ª = linhas da 2ª!), e a matriz resultante tem ordem m×q (cuidado: em geral A·B ≠ B·A!). Matriz Transposta (Aᵀ) troca linhas por colunas; Matriz Inversa (A⁻¹) existe se, e somente se, det(A) ≠ 0 (matriz inversível), satisfazendo A·A⁻¹ = I e det(A⁻¹) = 1/det(A). Para determinante 2×2: diagonal principal menos secundária. Para 3×3: Regra de Sarrus (repita as 2 primeiras colunas). Propriedades que poupam conta no CEBRASPE: (a) fila de zeros -> det = 0; (b) duas filas paralelas iguais ou proporcionais -> det = 0; (c) multiplicar uma fila por k multiplica o det por k, mas multiplicar toda a matriz n×n por k multiplica o det por kⁿ (det(k·A) = kⁿ·det(A)); (d) Teorema de Binet: det(A·B) = det(A)·det(B)! Um sistema linear Ax = B é SPD (solução única) se det(A) ≠ 0!',
+          'Na multiplicação de matrizes A(m×n) · B(p×q): só é possível se n = p (colunas da 1ª = linhas da 2ª!), e a matriz resultante tem ordem m×q (cuidado: em geral A·B ≠ B·A!). Matriz Transposta (Aᵀ) troca linhas por colunas; Matriz Inversa (A⁻¹) existe se, e somente se, det(A) ≠ 0 (matriz inversível), satisfazendo A·A⁻¹ = I e det(A⁻¹) = 1/det(A). Para determinante 2×2: diagonal principal menos secundária. Para 3×3: Regra de Sarrus (repita as 2 primeiras colunas). Propriedades que poupam conta no CEBRASPE: (a) fila de zeros â det = 0; (b) duas filas paralelas iguais ou proporcionais â det = 0; (c) multiplicar uma fila por k multiplica o det por k, mas multiplicar toda a matriz n×n por k multiplica o det por kⁿ (det(k·A) = kⁿ·det(A)); (d) Teorema de Binet: det(A·B) = det(A)·det(B)! Um sistema linear Ax = B é SPD (solução única) se det(A) ≠ 0!',
         pontosChave: [
           'det(k · A_3×3) = k³ · det(A) — NÃO é k · det(A)!',
           'Teorema de Binet: det(A · B) = det(A) · det(B) e det(Aᵀ) = det(A).',
@@ -1247,7 +1247,7 @@ export const TEORIA_APROFUNDAMENTO_BASICAS_LOTE: Record<string, ConteudoAprofund
       {
         titulo: '2. Matemática Financeira: Juros Simples vs Juros Compostos & Taxas Equivalentes',
         conteudo:
-          'Nos Juros Simples (regime linear / progressão aritmética): os juros incidem sempre sobre o capital inicial -> J = C·i·t e M = C(1 + i·t). Taxas proporcionais coincidem com equivalentes (1% ao mês = 12% ao ano). Nos Juros Compostos (capitalização exponencial / progressão geométrica): juros incidem sobre o montante acumulado -> M = C(1 + i)ᵗ e J = M − C. ATENÇÃO: nos juros compostos, a taxa equivalente anual NÃO é 12 × taxa mensal, mas sim (1 + i_anual) = (1 + i_mensal)¹² — sempre MAIOR que a simples proporcional (exceto quando t=1)! Taxa Real (r) descontando a inflação (I) pela Equação de Fisher: (1 + i_aparente) = (1 + r)·(1 + I)!',
+          'Nos Juros Simples (regime linear / progressão aritmética): os juros incidem sempre sobre o capital inicial â J = C·i·t e M = C(1 + i·t). Taxas proporcionais coincidem com equivalentes (1% ao mês = 12% ao ano). Nos Juros Compostos (capitalização exponencial / progressão geométrica): juros incidem sobre o montante acumulado â M = C(1 + i)ᵗ e J = M − C. ATENÇÃO: nos juros compostos, a taxa equivalente anual NÃO é 12 × taxa mensal, mas sim (1 + i_anual) = (1 + i_mensal)¹² — sempre MAIOR que a simples proporcional (exceto quando t=1)! Taxa Real (r) descontando a inflação (I) pela Equação de Fisher: (1 + i_aparente) = (1 + r)·(1 + I)!',
         pontosChave: [
           'Para t = 1 período (ex.: 1 mês na taxa mensal), Juros Simples = Juros Compostos!',
           'Desconto da inflação NÃO é subtração direta (r ≈ i − I é só aproximação; exato é (1+i)/(1+I) − 1).',
@@ -1259,7 +1259,7 @@ export const TEORIA_APROFUNDAMENTO_BASICAS_LOTE: Record<string, ConteudoAprofund
       cenario:
         'Seja A uma matriz quadrada de ordem 3 com det(A) = 5. Calcule det(2·A) + det(A⁻¹). Além disso, aplique R$ 10.000 a juros compostos de 10% a.m. por 2 meses.',
       analisePassoAPasso: [
-        '1º — det(2·A) = 2³ · det(A) = 8 × 5 = 40; e det(A⁻¹) = 1/5 = 0,2 -> soma = 40,2.',
+        '1º — det(2·A) = 2³ · det(A) = 8 × 5 = 40; e det(A⁻¹) = 1/5 = 0,2 â soma = 40,2.',
         '2º — Juros compostos: M = 10.000 × (1,10)² = 10.000 × 1,21 = R$ 12.100 (Juros = R$ 2.100, e não R$ 2.000 como nos juros simples!).',
       ],
       conclusaoBanca: 'det(2A) = 40; montante composto = R$ 12.100,00.',
@@ -1293,7 +1293,7 @@ export const TEORIA_APROFUNDAMENTO_BASICAS_LOTE: Record<string, ConteudoAprofund
         pergunta: 'Se A é uma matriz 3×3 com determinante igual a 4, qual é o valor de det(3·A)?',
         opcoes: ['108 (3³ × 4).', '12 (3 × 4).', '36 (3² × 4).'],
         corretaIndex: 0,
-        explicacao: 'Ao multiplicar todos os elementos de uma matriz de ordem 3 por 3, o determinante fica multiplicado por 3³ = 27 -> 27 × 4 = 108.',
+        explicacao: 'Ao multiplicar todos os elementos de uma matriz de ordem 3 por 3, o determinante fica multiplicado por 3³ = 27 â 27 × 4 = 108.',
       },
       {
         pergunta: 'Um capital de R$ 2.000,00 aplicado a juros compostos de 10% ao mês durante 2 meses produz quanto de JUROS?',

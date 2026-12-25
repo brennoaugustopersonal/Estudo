@@ -196,7 +196,7 @@ export const TEORIA_APROFUNDAMENTO_LEG_ESP: Record<string, ConteudoAprofundadoTo
       cenario:
         'Cinco integrantes estruturados com divisão de tarefas praticam estelionatos simples cuja pena máxima é de 5 anos; a Polícia Civil decide retardar a prisão em flagrante para identificar o chefe financiador.',
       analisePassoAPasso: [
-        '1º — >= 4 pessoas + estrutura ordenada/divisão de tarefas + pena máxima > 4 anos (estelionato = 5 anos) -> configura Organização Criminosa da Lei 12.850/13!',
+        '1º — >= 4 pessoas + estrutura ordenada/divisão de tarefas + pena máxima > 4 anos (estelionato = 5 anos) â configura Organização Criminosa da Lei 12.850/13!',
         '2º — Para a Ação Controlada exclusivamente sob a Lei 12.850/13, basta prévia COMUNICAÇÃO ao juiz competente (que se necessário estabelecerá os limites), sem depender de prévia autorização judicial (cuidado: se for tráfico da Lei 11.343/06, o Art. 53 exige autorização judicial!).',
       ],
       conclusaoBanca: 'ORCRIM exige 4+ pessoas e pena máxima > 4 anos; ação controlada na 12.850/13 exige apenas comunicação prévia ao juiz.',
@@ -462,7 +462,7 @@ export const TEORIA_APROFUNDAMENTO_LEG_ESP: Record<string, ConteudoAprofundadoTo
     mnemonicos: [
       {
         sigla: 'C-O-I (Fases da Lavagem): Colocação · Ocultação · Integração',
-        significado: 'Placement -> Layering -> Integration',
+        significado: 'Placement â Layering â Integration',
         aplicacao: 'Não é obrigatório que todas as 3 fases se completem para consumar o crime (basta a prática de qualquer verbo do Art. 1º).',
       },
       {

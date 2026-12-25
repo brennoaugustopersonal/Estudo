@@ -130,7 +130,7 @@ export const JURISPRUDENCIA_EXPANSAO: TeseJurisprudencial[] = [
     textoIntegral:
       'A utilização de papel-moeda grosseiramente falsificado configura, em tese, o crime de estelionato, da competência da Justiça Estadual.',
     aplicacaoPraticaPolicial:
-      'Se a falsificação for apta a enganar o homem médio = moeda falsa (art. 289 CP -> Justiça Federal/PF). Se grosseira = estelionato (Justiça Estadual/PC).',
+      'Se a falsificação for apta a enganar o homem médio = moeda falsa (art. 289 CP â Justiça Federal/PF). Se grosseira = estelionato (Justiça Estadual/PC).',
     pegadinhaBanca: 'Manter a competência na Justiça Federal quando a falsificação for grosseira.',
     artigosCorrelacionados: ['Art. 289 CP', 'Art. 171 CP'],
   },

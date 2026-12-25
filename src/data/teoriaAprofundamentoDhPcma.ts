@@ -122,11 +122,11 @@ export const TEORIA_APROFUNDAMENTO_DH_PCMA: Record<string, ConteudoAprofundadoTo
     mnemonicos: [
       {
         sigla: '1ª Liberdade · 2ª Igualdade · 3ª Fraternidade (Lema Francês das Dimensões)',
-        significado: 'Civis/Políticos -> Sociais/Econômicos -> Difusos/Meio Ambiente',
+        significado: 'Civis/Políticos â Sociais/Econômicos â Difusos/Meio Ambiente',
         aplicacao: 'Resolva qualquer classificação de dimensões de DH sem dúvida.',
       },
       {
-        sigla: 'CIDADÃO -> COMISSÃO (CIDH) -> CORTE (San José)',
+        sigla: 'CIDADÃO â COMISSÃO (CIDH) â CORTE (San José)',
         significado: 'Fluxo de peticionamento no Sistema Interamericano',
         aplicacao: 'Indivíduo nunca peticiona direto na Corte IDH!',
       },
@@ -414,7 +414,7 @@ export const TEORIA_APROFUNDAMENTO_DH_PCMA: Record<string, ConteudoAprofundadoTo
         conteudo:
           'A Lei Estadual nº 6.107/1994 é o Estatuto dos Servidores Públicos Civis do Estado do Maranhão (cobrada na PCMA e concursos estaduais maranhenses!). ATENÇÃO MÁXIMA À DIFERENÇA DE PRAZOS EM RELAÇÃO À UNIÃO E IMPERATRIZ: Na Lei 6.107/94 (Maranhão): (1) Prazo para POSSE = 30 DIAS a contar da publicação do ato de provimento no Diário Oficial (prorrogável por mais 30 dias a requerimento); (2) Prazo para ENTRAR EM EXERCÍCIO = 30 DIAS contados da data da posse! (Atenção: na União, Lei 8.112, são 15 dias, e em Imperatriz, Lei 1.593/2015, são 5 dias úteis — no Estado do Maranhão 6.107/94 são 30 dias para posse e 30 dias para exercício!).',
         pontosChave: [
-          'Efeito da perda de prazo na Lei 6.107/94: não tomou posse no prazo -> ato de provimento tornado SEM EFEITO; tomou posse e não entrou em exercício -> EXONERAÇÃO de ofício!',
+          'Efeito da perda de prazo na Lei 6.107/94: não tomou posse no prazo â ato de provimento tornado SEM EFEITO; tomou posse e não entrou em exercício â EXONERAÇÃO de ofício!',
           'Estabilidade constitucional após reforma da EC 19/98: 3 anos (36 meses) de efetivo exercício e avaliação especial de desempenho (ainda que o texto antigo estadual de 1994 mencionasse 2 anos — prevalece o Art. 41 da CF/88!).',
         ],
       },

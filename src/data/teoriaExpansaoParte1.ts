@@ -34,8 +34,8 @@ export const TEORIA_EXPANSAO_PARTE_1: Record<string, TopicoTeoriaItem[]> = {
       titulo: 'Regência Verbal/Nominal e Emprego dos Pronomes Relativos',
       subtitulo: 'Verbos Clássicos de Prova (Assistir, Visar, Implicar, Preferir, Obedecer) e Preposição Antes de QUE/ONDE/CUJO',
       artigosOuFundamentos: [
-        'Assistir: VTI (ver/presenciar -> exige "a": assistir ao filme) | VTD ou VTI (prestar assistência: assistir o/ao paciente)',
-        'Visar: VTI (objetivar/ter em vista -> exige "a": visa ao cargo) | VTD (mirar ou dar visto: visou o passaporte)',
+        'Assistir: VTI (ver/presenciar â exige "a": assistir ao filme) | VTD ou VTI (prestar assistência: assistir o/ao paciente)',
+        'Visar: VTI (objetivar/ter em vista â exige "a": visa ao cargo) | VTD (mirar ou dar visto: visou o passaporte)',
         'Implicar (acarretar): VTD — NÃO leva preposição "em" (correto: "A medida implica redução de custos")',
         'Preferir: VTD + VTI com "a" (NUNCA usar "do que" nem intensificadores como "muito mais")',
         'Pronomes relativos: ONDE só retoma lugar físico; CUJO indica posse (sempre entre dois substantivos, sem artigo depois)',
@@ -85,7 +85,7 @@ export const TEORIA_EXPANSAO_PARTE_1: Record<string, TopicoTeoriaItem[]> = {
       resumoDoutrinario:
         'Acentuação gráfica (especialmente a distinção entre paroxítonas terminadas em ditongo crescente, proparoxítonas e acentos diferenciais como "pôde/pode" e "têm/tem") e colocação pronominal são cobradas de forma direta. Lembre-se de que nos verbos "ter" e "vir" (e derivados como "manter", "deter", "intervir"), o acento circunflexo marca o plural na 3ª pessoa ("ele detém" vs "eles detêm").',
       armadilhaBanca:
-        'Colocar vírgula após um advérbio anula a atração proclítica: "Hoje se realiza" (sem vírgula -> próclise), mas "Hoje, realiza-se" (com vírgula -> ênclise obrigatória).',
+        'Colocar vírgula após um advérbio anula a atração proclítica: "Hoje se realiza" (sem vírgula â próclise), mas "Hoje, realiza-se" (com vírgula â ênclise obrigatória).',
       questoesRelacionadasIds: ['exp-gmi-port-02'],
     },
   ],

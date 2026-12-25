@@ -174,14 +174,14 @@ const TEORIA_BASE_DATA: ModuloDisciplinaTeoria[] = [
           linhas: [
             ['e', '^', 'Conjunção', 'Só é VERDADE quando TODAS forem verdades (V ^ V = V). Basta um falso para ser falso.'],
             ['ou', 'v', 'Disjunção Inclusiva', 'Só é FALSO se TODAS forem falsas (F v F = F). Basta um verdadeiro para ser verdadeiro.'],
-            ['se... então', '->', 'Condicional', 'Só é FALSO no caso "VERA FISCHER": V -> F = FALSO. Nos demais casos, é sempre verdadeiro.'],
+            ['se... então', 'â', 'Condicional', 'Só é FALSO no caso "VERA FISCHER": V â F = FALSO. Nos demais casos, é sempre verdadeiro.'],
             ['ou... ou', 'v_', 'Disjunção Exclusiva', 'Só é VERDADE se os valores forem DIFERENTES (V e F ou F e V).'],
-            ['se e somente se', '<->', 'Bicondicional', 'Só é VERDADE quando os valores forem IGUAIS (V <-> V = V e F <-> F = V).'],
+            ['se e somente se', '<â', 'Bicondicional', 'Só é VERDADE quando os valores forem IGUAIS (V <â V = V e F <â F = V).'],
           ],
         },
         mnemonicos: [
           {
-            sigla: 'VERA FISCHER (V -> F = F)',
+            sigla: 'VERA FISCHER (V â F = F)',
             significado: 'Condicional Se... Então só dá Falso na ordem V com F',
             aplicacao: 'A condicional é o conectivo mais explorado: só é falsa quando a primeira é verdadeira e a segunda é falsa.',
           },
@@ -197,16 +197,16 @@ const TEORIA_BASE_DATA: ModuloDisciplinaTeoria[] = [
         artigosOuFundamentos: [
           'Negação de P ^ Q: ~P v ~Q (Nega a primeira, troca o E por OU, nega a segunda)',
           'Negação de P v Q: ~P ^ ~Q (Nega a primeira, troca o OU por E, nega a segunda)',
-          'Negação de P -> Q: P ^ ~Q (Regra do MANÉ: Mantém a primeira E Nega a segunda)',
-          'Equivalência da Condicional: P -> Q <-> ~Q -> ~P (Contrapositiva)',
+          'Negação de P â Q: P ^ ~Q (Regra do MANÉ: Mantém a primeira E Nega a segunda)',
+          'Equivalência da Condicional: P â Q <â ~Q â ~P (Contrapositiva)',
         ],
         resumoDoutrinario:
           'As questões mais recorrentes de RLM cobram a negação da condicional "Se... então". O candidato deve aplicar a técnica do "MANÉ": Mantém a primeira proposição na íntegra, substitui o "Se... então" pela conjunção "E", e Nega a segunda proposição.',
         mnemonicos: [
           {
             sigla: 'MA-NÉ (Mantém E Nega)',
-            significado: 'Negação de P -> Q vira: Mantém P E Nega Q (P ^ ~Q)',
-            aplicacao: 'Exemplo: "Se bebo, não dirijo" -> Negação: "Bebo E dirijo".',
+            significado: 'Negação de P â Q vira: Mantém P E Nega Q (P ^ ~Q)',
+            aplicacao: 'Exemplo: "Se bebo, não dirijo" â Negação: "Bebo E dirijo".',
           },
         ],
         armadilhaBanca:
@@ -441,7 +441,7 @@ const TEORIA_BASE_DATA: ModuloDisciplinaTeoria[] = [
           'A concordância verbal com o verbo haver no sentido existencial e com a partícula "se" apassivadora é onde mais se erra por confiar no ouvido. Se o verbo for transitivo direto, a presença do "se" transforma o complemento em sujeito paciente: logo, se o sujeito estiver no plural, o verbo DEVE ir para o plural ("Identificaram-se os suspeitos"). Por outro lado, o verbo haver JAMAIS vai para o plural no sentido de existir ("Haviam suspeitos" é erro crasso; o correto é "Havia suspeitos").',
         mnemonicos: [
           {
-            sigla: 'HAVER = EXISTIR -> CONGELA NO SINGULAR',
+            sigla: 'HAVER = EXISTIR â CONGELA NO SINGULAR',
             significado: 'Verbo haver no sentido de existir não tem sujeito e fica no singular',
             aplicacao: 'Havia muitas pistas (e nunca "haviam muitas pistas").',
           },

@@ -49,6 +49,8 @@ const MATERIAS_COMPETENCIA: MateriaCompetencia[] = [
 
 const VARIACOES_COMPETENCIA = 10;
 
+const minuscula = (texto: string) => texto.charAt(0).toLowerCase() + texto.slice(1);
+
 const LABEL_TIPO: Record<MateriaCompetencia['tipo'], string> = {
   PRIVATIVA_UNIAO: 'Competência legislativa privativa da União (delegável em questão específica via lei complementar)',
   CONCORRENTE: 'Competência legislativa concorrente entre União (normas gerais), Estados e DF (suplementar)',
@@ -272,7 +274,7 @@ export function gerarQuestoesConstAdmMassivo(): Questao[] {
           topicoNome: 'Repartição Constitucional de Competências',
           enunciado: `Segundo a Constituição Federal de 1988, a competência relativa a "${m.materia}" é classificada como:`,
           corretaTexto: LABEL_TIPO[m.tipo],
-          corretaJust: `Nos termos do ${m.artigo}, trata-se de ${LABEL_TIPO[m.tipo].toLowerCase()}. ${m.regraDelegacao}`,
+          corretaJust: `Nos termos do ${m.artigo}, trata-se de ${minuscula(LABEL_TIPO[m.tipo])}. ${m.regraDelegacao}`,
           distratores: outrosTipos.map((t) => ({
             texto: LABEL_TIPO[t],
             just: `Incorreta: a matéria "${m.materia}" não pertence a essa esfera, mas ao ${m.artigo}.`,
@@ -303,10 +305,10 @@ export function gerarQuestoesConstAdmMassivo(): Questao[] {
           disciplinaId: 'constitucional',
           topicoId: 'organizacao-estado-competencias',
           topicoNome: 'Repartição Constitucional de Competências',
-          enunciado: `Segundo a Constituição Federal de 1988, a competência relativa a "${m.materia}" é classificada como ${LABEL_TIPO[ehCerto ? m.tipo : tipoErrado].toLowerCase()}.`,
+          enunciado: `Segundo a Constituição Federal de 1988, a competência relativa a "${m.materia}" é classificada como ${minuscula(LABEL_TIPO[ehCerto ? m.tipo : tipoErrado])}.`,
           gabarito: ehCerto ? 'C' : 'E',
-          explicacao: `O ${m.artigo} classifica "${m.materia}" como ${LABEL_TIPO[m.tipo].toLowerCase()}. ${m.regraDelegacao}`,
-          justC: ehCerto ? `CORRETA. Corresponde exatamente ao ${m.artigo}.` : `INCORRETA. Na CF/88 (${m.artigo}), trata-se de ${LABEL_TIPO[m.tipo].toLowerCase()}.`,
+          explicacao: `O ${m.artigo} classifica "${m.materia}" como ${minuscula(LABEL_TIPO[m.tipo])}. ${m.regraDelegacao}`,
+          justC: ehCerto ? `CORRETA. Corresponde exatamente ao ${m.artigo}.` : `INCORRETA. Na CF/88 (${m.artigo}), trata-se de ${minuscula(LABEL_TIPO[m.tipo])}.`,
           justE: ehCerto ? `INCORRETA. A assertiva reproduz fielmente o ${m.artigo}.` : `CORRETA. O item trocou a classificação constitucional do ${m.artigo}.`,
           conceitoChave: `Competências CF/88 (${m.artigo})`,
           armadilha: 'Troca sutil entre privativa da União (Art. 22), concorrente (Art. 24) e comum (Art. 23).',

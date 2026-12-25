@@ -125,7 +125,7 @@ export function gerarQuestoesTransitoSegurancaMassivo(): Questao[] {
           disciplinaId: 'ctb-especifica',
           topicoId: 'velocidades-art61-218',
           topicoNome: 'Limites de Velocidade (Art. 61) e Excesso (Art. 218 CTB)',
-          enunciado: `Considere ${v.veiculo} flagrado em ${v.via} com velocidade considerada de ${velConsiderada} km/h. Nessa hipótese, sabendo-se que o limite legal padrão da via é de ${v.maxKmH} km/h, a conduta configura ${enquadramento.toLowerCase()}.`,
+          enunciado: `Considere que um radar registrou ${v.veiculo} em ${v.via} com velocidade considerada de ${velConsiderada} km/h. Nessa hipótese, sabendo-se que o limite legal padrão da via é de ${v.maxKmH} km/h, a conduta configura ${enquadramento.toLowerCase()}.`,
           gabarito: 'C',
           explicacao: `Pelo ${v.artigo}, a velocidade máxima padrão em ${v.via} para ${v.veiculo} é de ${v.maxKmH} km/h. A velocidade considerada de ${velConsiderada} km/h representa excesso de ${excessoFmt}%, enquadrado no ${artigo218}: ${enquadramento.toLowerCase()}.`,
           justC: `CORRETA. Excesso de ${excessoFmt}% sobre ${v.maxKmH} km/h -> ${artigo218}.`,

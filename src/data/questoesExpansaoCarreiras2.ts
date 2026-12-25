@@ -152,7 +152,7 @@ export const QUESTOES_EXPANSAO_CARREIRAS_2: Questao[] = [
     ],
     gabaritoOficial: 'C',
     explicacao:
-      'No MBFT (Res. 985/2022), infrações CONCORRENTES ocorrem quando uma é pressuposto da outra (sem CNH x não portar CNH -> apenas 1 AIT). Já infrações CONCOMITANTES são condutas independentes flagradas juntas (sem CNH x sem cinto -> 1 AIT para cada infração).',
+      'No MBFT (Res. 985/2022), infrações CONCORRENTES ocorrem quando uma é pressuposto da outra (sem CNH x não portar CNH â apenas 1 AIT). Já infrações CONCOMITANTES são condutas independentes flagradas juntas (sem CNH x sem cinto â 1 AIT para cada infração).',
     justificativaAlternativas: {
       A: 'INCORRETA. Inverteu exatamente os conceitos de concorrentes e concomitantes.',
       B: 'INCORRETA. Não são infrações sucessivas no tempo, mas flagradas no mesmo ato.',
@@ -318,7 +318,7 @@ export const QUESTOES_EXPANSAO_CARREIRAS_2: Questao[] = [
     ],
     gabaritoOficial: 'B',
     explicacao:
-      '1º evento: D - Estoques (+Ativo 50k) / C - Fornecedores (+Passivo 50k) -> PL inalterado = Fato PERMUTATIVO. 2º evento: D - Duplicatas a Pagar (-Passivo 10k), D - Despesa de Juros (-PL 800) / C - Caixa (-Ativo 10.800) -> permuta + redução do PL = Fato MISTO DIMINUTIVO.',
+      '1º evento: D - Estoques (+Ativo 50k) / C - Fornecedores (+Passivo 50k) â PL inalterado = Fato PERMUTATIVO. 2º evento: D - Duplicatas a Pagar (-Passivo 10k), D - Despesa de Juros (-PL 800) / C - Caixa (-Ativo 10.800) â permuta + redução do PL = Fato MISTO DIMINUTIVO.',
     justificativaAlternativas: {
       A: 'INCORRETA. Comprar mercadoria a prazo não aumenta o PL; pagar juros reduz o PL.',
       B: 'CORRETA. Compra a prazo = Permutativo; quitação de dívida com juros = Misto Diminutivo.',
@@ -366,7 +366,7 @@ export const QUESTOES_EXPANSAO_CARREIRAS_2: Questao[] = [
     conceitoChave: 'BP Art. 178 Lei 6.404/76: Ativo em ordem DECRESCENTE de liquidez; ANC = RLP + Inv + Imob + Intang.',
     padraoCobranca: 'Estrutura legal do Balanço Patrimonial no Bloco III da PF.',
     padraoErroExplorado: 'Trocar "decrescente" por "crescente" ou incluir o extinto Ativo Diferido.',
-    armadilhaIdentificada: 'Lembrar que Caixa (mais líquido) vem primeiro -> ordem DECRESCENTE de liquidez.',
+    armadilhaIdentificada: 'Lembrar que Caixa (mais líquido) vem primeiro â ordem DECRESCENTE de liquidez.',
     estrategiaResolucao: 'Do mais líquido (Caixa) para o menos líquido (Intangível) = DECRESCENTE.',
     nivelDificuldade: 'Fácil',
     statusLegislacao: 'VIGENTE',
@@ -398,7 +398,7 @@ export const QUESTOES_EXPANSAO_CARREIRAS_2: Questao[] = [
     ],
     gabaritoOficial: 'C',
     explicacao:
-      'Valor depreciável = 120.000 - 20.000 = 100.000 -> Depreciação anual = 100.000 ÷ 5 = R$ 20.000,00. CMV = EI + C - EF = 30.000 + 90.000 - 25.000 = R$ 95.000,00.',
+      'Valor depreciável = 120.000 - 20.000 = 100.000 â Depreciação anual = 100.000 ÷ 5 = R$ 20.000,00. CMV = EI + C - EF = 30.000 + 90.000 - 25.000 = R$ 95.000,00.',
     justificativaAlternativas: {
       A: 'INCORRETA. Calculou 120.000 ÷ 5 = 24.000 esquecendo de abater o valor residual de R$ 20.000.',
       B: 'INCORRETA. Somou o estoque final em vez de subtrair no CMV.',
@@ -447,7 +447,7 @@ export const QUESTOES_EXPANSAO_CARREIRAS_2: Questao[] = [
     padraoCobranca: 'Propriedades algébricas de média e variância no CEBRASPE (PF).',
     padraoErroExplorado: 'Achar que somar constante afeta o desvio padrão.',
     armadilhaIdentificada: 'Confundir soma de constante (não altera dispersão) com multiplicação por constante (multiplica DP por |k|).',
-    estrategiaResolucao: 'Soma k -> DP não muda. Multiplica k -> DP multiplica por |k| e Variância por k².',
+    estrategiaResolucao: 'Soma k â DP não muda. Multiplica k â DP multiplica por |k| e Variância por k².',
     nivelDificuldade: 'Fácil',
     statusLegislacao: 'VIGENTE',
     fonteOficialUrl: 'https://www.cebraspe.org.br/concursos/pf_21',
@@ -484,7 +484,7 @@ export const QUESTOES_EXPANSAO_CARREIRAS_2: Questao[] = [
     padraoCobranca: 'Pegadinha mais clássica do CEBRASPE em Probabilidade na PF.',
     padraoErroExplorado: 'Confundir "não acontecem juntos" com "são independentes".',
     armadilhaIdentificada: 'Intuição falsa de que eventos separados não influenciam um ao outro.',
-    estrategiaResolucao: 'Disjuntos = P(A∩B)=0 ≠ P(A)·P(B) -> SEMPRE DEPENDENTES.',
+    estrategiaResolucao: 'Disjuntos = P(A∩B)=0 ≠ P(A)·P(B) â SEMPRE DEPENDENTES.',
     nivelDificuldade: 'Médio',
     statusLegislacao: 'VIGENTE',
     fonteOficialUrl: 'https://www.cebraspe.org.br/concursos/pf_21',
@@ -569,7 +569,7 @@ export const QUESTOES_EXPANSAO_CARREIRAS_2: Questao[] = [
     conceitoChave: 'SQL: WHERE filtra linhas; HAVING filtra grupos (COUNT, SUM, AVG) após GROUP BY.',
     padraoCobranca: 'Bloco II PF (CEBRASPE): sintaxe e semântica de consultas SQL.',
     padraoErroExplorado: 'Colocar função agregada dentro da cláusula WHERE.',
-    armadilhaIdentificada: 'Misturar ordem lógica de execução do SQL (FROM -> WHERE -> GROUP BY -> HAVING -> SELECT -> ORDER BY).',
+    armadilhaIdentificada: 'Misturar ordem lógica de execução do SQL (FROM â WHERE â GROUP BY â HAVING â SELECT â ORDER BY).',
     estrategiaResolucao: 'Função de agregação (SUM/COUNT/AVG) no filtro? Sempre HAVING após GROUP BY!',
     nivelDificuldade: 'Fácil',
     statusLegislacao: 'VIGENTE',
@@ -613,7 +613,7 @@ export const QUESTOES_EXPANSAO_CARREIRAS_2: Questao[] = [
     padraoCobranca: 'Cálculo de sub-redes IPv4/CIDR no Bloco II da Polícia Federal.',
     padraoErroExplorado: 'Esquecer de subtrair 2 (rede e broadcast) e marcar 64.',
     armadilhaIdentificada: 'Alternativa A com 64 pronta para pegar quem esqueceu o "- 2".',
-    estrategiaResolucao: '32 - 26 = 6 bits -> 2^6 = 64 -> tira rede e broadcast = 62.',
+    estrategiaResolucao: '32 - 26 = 6 bits â 2^6 = 64 â tira rede e broadcast = 62.',
     nivelDificuldade: 'Médio',
     statusLegislacao: 'VIGENTE',
     fonteOficialUrl: 'https://www.cebraspe.org.br/concursos/pf_21',
@@ -644,7 +644,7 @@ export const QUESTOES_EXPANSAO_CARREIRAS_2: Questao[] = [
     ],
     gabaritoOficial: 'B',
     explicacao:
-      'Em Python, índices começam em 0 e o slicing `dados[1:4]` inclui o índice 1 e EXCLUI o índice 4 -> pega `[20, 30, 40]`. Logo, `len(res)` é 3 e `res[-1]` (último elemento) é 40.',
+      'Em Python, índices começam em 0 e o slicing `dados[1:4]` inclui o índice 1 e EXCLUI o índice 4 â pega `[20, 30, 40]`. Logo, `len(res)` é 3 e `res[-1]` (último elemento) é 40.',
     justificativaAlternativas: {
       A: 'INCORRETA. Incluiu o índice 4 (50), o que não ocorre no fatiamento Python.',
       B: 'CORRETA. `dados[1:4]` = `[20, 30, 40]`, tamanho 3, último elemento 40.',

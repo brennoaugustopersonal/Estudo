@@ -673,7 +673,7 @@ const DIPLOMAS_LEI_SECA_RAW: DiplomaLegal[] = [
           {
             trecho: '12 (doze) horas de frequência escolar divididas, no mínimo, em 3 (três) dias',
             tipo: 'PRAZO',
-            nota: 'Estudo = 12h em pelo menos 3 dias -> 1 dia remido (acréscimo de +1/3 se concluir nível escolar). Trabalho = 3 dias -> 1 dia remido.',
+            nota: 'Estudo = 12h em pelo menos 3 dias â 1 dia remido (acréscimo de +1/3 se concluir nível escolar). Trabalho = 3 dias â 1 dia remido.',
           },
           {
             trecho: 'revogar até 1/3 (um terço) do tempo remido',

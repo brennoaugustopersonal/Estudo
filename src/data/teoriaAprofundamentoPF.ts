@@ -24,7 +24,7 @@ export const TEORIA_APROFUNDAMENTO_PF: Record<string, ConteudoAprofundadoTopico>
       {
         titulo: '3. Regime de Competência vs Regime de Caixa e Fatos Contábeis',
         conteudo:
-          'Pelo Regime de Competência (obrigatório na contabilidade societária — Lei 6.404/76), receitas e despesas são reconhecidas nos períodos em que ocorrem os fatos geradores econômicos, independentemente do recebimento ou pagamento em dinheiro! Ex.: venda a prazo em dezembro com recebimento em janeiro -> receita reconhecida em DEZEMBRO; seguro pago à vista em janeiro cobrindo 12 meses -> vai para Ativo ("Despesas Antecipadas") e é apropriado como despesa mensalmente à razão de 1/12 por mês! Já nos fatos contábeis: (1) Fato Permutativo (ou Qualitativo) apenas troca elementos do Ativo ou Passivo sem alterar o PL (ex.: compra de veículo à vista ou a prazo); (2) Fato Modificativo altera quantitativamente o PL (Aumentativo com receita; Diminutivo com despesa); (3) Fato Misto combina permuta com variação do PL (ex.: recebimento de duplicata com juros ou venda de mercadoria com lucro).',
+          'Pelo Regime de Competência (obrigatório na contabilidade societária — Lei 6.404/76), receitas e despesas são reconhecidas nos períodos em que ocorrem os fatos geradores econômicos, independentemente do recebimento ou pagamento em dinheiro! Ex.: venda a prazo em dezembro com recebimento em janeiro â receita reconhecida em DEZEMBRO; seguro pago à vista em janeiro cobrindo 12 meses â vai para Ativo ("Despesas Antecipadas") e é apropriado como despesa mensalmente à razão de 1/12 por mês! Já nos fatos contábeis: (1) Fato Permutativo (ou Qualitativo) apenas troca elementos do Ativo ou Passivo sem alterar o PL (ex.: compra de veículo à vista ou a prazo); (2) Fato Modificativo altera quantitativamente o PL (Aumentativo com receita; Diminutivo com despesa); (3) Fato Misto combina permuta com variação do PL (ex.: recebimento de duplicata com juros ou venda de mercadoria com lucro).',
         pontosChave: [
           'Aumento de Capital Social integralizado em dinheiro pelos sócios é Fato Modificativo Aumentativo: aumenta o PL sem gerar receita. Já o pagamento de dividendos declarados anteriormente (já no Passivo) é Fato Permutativo!',
           'Contas Retificadoras: Depreciação Acumulada, PECLD e Ajuste a Valor Presente reduzem o Ativo (têm saldo CREDOR!). Capital a Integralizar e Ações em Tesouraria reduzem o PL (têm saldo DEVEDOR!).',
@@ -36,7 +36,7 @@ export const TEORIA_APROFUNDAMENTO_PF: Record<string, ConteudoAprofundadoTopico>
       cenario:
         'Em 01/10/2025, uma empresa contrata seguro anual da frota pagando R$ 12.000 à vista. Além disso, liquida uma duplicata no valor nominal de R$ 5.000 com pagamento de R$ 5.400 devido a R$ 400 de juros por atraso.',
       analisePassoAPasso: [
-        '1º — Seguro em 01/10: D: Seguros a Vencer (Ativo Circulante) R$ 12.000 / C: Caixa R$ 12.000 (fato permutativo inicial). Até 31/12 decorrem 3 meses (out, nov, dez) -> reconhece R$ 3.000 de despesa na DRE 2025 e mantém R$ 9.000 no Ativo!',
+        '1º — Seguro em 01/10: D: Seguros a Vencer (Ativo Circulante) R$ 12.000 / C: Caixa R$ 12.000 (fato permutativo inicial). Até 31/12 decorrem 3 meses (out, nov, dez) â reconhece R$ 3.000 de despesa na DRE 2025 e mantém R$ 9.000 no Ativo!',
         '2º — Pagamento da duplicata de R$ 5.000 por R$ 5.400: reduz Passivo em R$ 5.000, reduz Caixa (Ativo) em R$ 5.400 e reconhece Despesa de Juros de R$ 400 (reduz PL) = FATO MISTO DIMINUTIVO (3ª fórmula se 2D/1C).',
       ],
       conclusaoBanca:
@@ -69,7 +69,7 @@ export const TEORIA_APROFUNDAMENTO_PF: Record<string, ConteudoAprofundadoTopico>
         ],
         corretaIndex: 1,
         explicacao:
-          'Entra R$ 10.500 no Caixa (D), sai R$ 11.000 de Clientes (C) e reconhece R$ 500 de Desconto Concedido (D - Despesa reduzindo o PL) -> Fato Misto Diminutivo.',
+          'Entra R$ 10.500 no Caixa (D), sai R$ 11.000 de Clientes (C) e reconhece R$ 500 de Desconto Concedido (D - Despesa reduzindo o PL) â Fato Misto Diminutivo.',
       },
     ],
   },
@@ -90,7 +90,7 @@ export const TEORIA_APROFUNDAMENTO_PF: Record<string, ConteudoAprofundadoTopico>
         conteudo:
           'A linguagem SQL divide-se em DDL (CREATE, ALTER, DROP), DML (INSERT, UPDATE, DELETE), DQL (SELECT) e DCL (GRANT, REVOKE). Na filtragem: WHERE filtra linhas INDIVIDUAIS ANTES da agregação (não aceita funções como SUM/COUNT!), enquanto HAVING filtra GRUPOS DEPOIS do GROUP BY! Atenção aos JOINs: INNER JOIN retorna apenas correspondências nas duas tabelas; LEFT JOIN preserva todas as linhas da tabela à esquerda (preenchendo colunas sem par à direita com NULL). Quanto às transações, memorize as 4 propriedades ACID: Atomicidade (tudo ou nada — commit completo ou rollback integral), Consistência (leva o banco de um estado íntegro a outro íntegro respeitando constraints), Isolamento (transações concorrentes não interferem umas nas outras) e Durabilidade (após o COMMIT, os dados persistem mesmo após queda de energia).',
         pontosChave: [
-          'ORDER OF EXECUTION (ordem lógica SQL): FROM / JOIN -> WHERE -> GROUP BY -> HAVING -> SELECT -> DISTINCT -> ORDER BY -> LIMIT.',
+          'ORDER OF EXECUTION (ordem lógica SQL): FROM / JOIN â WHERE â GROUP BY â HAVING â SELECT â DISTINCT â ORDER BY â LIMIT.',
           'COUNT(*) conta todas as linhas incluindo NULL; COUNT(coluna) ignora valores NULL!',
         ],
       },
@@ -153,7 +153,7 @@ export const TEORIA_APROFUNDAMENTO_PF: Record<string, ConteudoAprofundadoTopico>
       {
         titulo: '2. Endereçamento IPv4, Máscaras CIDR (/24, /26, /28) e IPv6',
         conteudo:
-          'Um endereço IPv4 possui 32 bits divididos em 4 octetos (ex.: 192.168.10.0/26). A notação CIDR "/N" indica quantos bits à esquerda representam a REDE; logo, restam (32 − N) bits para HOSTS! Fórmula infalível para quantidade de endereços IP utilizáveis (hosts válidos) numa sub-rede IPv4: 2^(32 − N) − 2 (subtraindo o 1º endereço, que identifica a REDE, e o último endereço, que é o BROADCAST!). Ex.: em uma rede /26, restam 32 − 26 = 6 bits -> 2^6 = 64 endereços totais -> 64 − 2 = 62 hosts utilizáveis! A máscara correspondente é obtida ligando 26 bits "1": 255.255.255.192! Já o IPv6 utiliza 128 bits (8 grupos hexadecimais separados por dois-pontos), eliminando a necessidade nativa de NAT e substituindo Broadcast por Multicast/Anycast.',
+          'Um endereço IPv4 possui 32 bits divididos em 4 octetos (ex.: 192.168.10.0/26). A notação CIDR "/N" indica quantos bits à esquerda representam a REDE; logo, restam (32 − N) bits para HOSTS! Fórmula infalível para quantidade de endereços IP utilizáveis (hosts válidos) numa sub-rede IPv4: 2^(32 − N) − 2 (subtraindo o 1º endereço, que identifica a REDE, e o último endereço, que é o BROADCAST!). Ex.: em uma rede /26, restam 32 − 26 = 6 bits â 2^6 = 64 endereços totais â 64 − 2 = 62 hosts utilizáveis! A máscara correspondente é obtida ligando 26 bits "1": 255.255.255.192! Já o IPv6 utiliza 128 bits (8 grupos hexadecimais separados por dois-pontos), eliminando a necessidade nativa de NAT e substituindo Broadcast por Multicast/Anycast.',
         pontosChave: [
           'Endereços IP Privados (RFC 1918 — não roteáveis na Internet pública, exigem NAT): 10.0.0.0/8 | 172.16.0.0/12 (172.16 a 172.31) | 192.168.0.0/16.',
           'Loopback: 127.0.0.0/8 (IPv4) e ::1 (IPv6).',
@@ -177,7 +177,7 @@ export const TEORIA_APROFUNDAMENTO_PF: Record<string, ConteudoAprofundadoTopico>
         '1º — Bits de host = 32 − 27 = 5 bits.',
         '2º — Total de endereços no bloco = 2^5 = 32 endereços (de .0 a .31).',
         '3º — Hosts válidos = 32 − 2 = 30 estações (.1 a .30), pois .0 é endereço da rede e .31 é o broadcast.',
-        '4º — Último octeto da máscara = 128 + 64 + 32 = 224 -> máscara 255.255.255.224.',
+        '4º — Último octeto da máscara = 128 + 64 + 32 = 224 â máscara 255.255.255.224.',
       ],
       conclusaoBanca:
         'A rede 192.168.50.0/27 comporta exatamente 30 hosts válidos e utiliza máscara 255.255.255.224.',

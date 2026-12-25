@@ -108,7 +108,7 @@ const QUESTOES_BASE_DATA: Questao[] = [
     padraoCobranca: 'Preenchimento em cadeia avaliando paralelamente regência verbal e regência nominal no contexto de polícia judiciária.',
     padraoErroExplorado: 'Confundir o complemento nominal introduzido por adjetivo com objeto direto desprovido de preposição.',
     armadilhaIdentificada: 'O candidato desatento costuma achar que "dar cumprimento" rege "de" ou "com", esquecendo que o padrão formal é dar cumprimento A.',
-    estrategiaResolucao: 'Isole cada termo regente: 1) compareceu [A onde?] -> à diligência; 2) dar cumprimento [A que?] -> às ordens; 3) relativas [A que?] -> às investigações.',
+    estrategiaResolucao: 'Isole cada termo regente: 1) compareceu [A onde?] â à diligência; 2) dar cumprimento [A que?] â às ordens; 3) relativas [A que?] â às investigações.',
     nivelDificuldade: 'Médio',
     statusLegislacao: 'VIGENTE',
     fonteOficialUrl: 'https://www.cebraspe.org.br/concursos/pc_ma_17',
@@ -583,14 +583,14 @@ const QUESTOES_BASE_DATA: Questao[] = [
     ],
     gabaritoOficial: 'B',
     explicacao:
-      'A opção correta é a letra B.\n\nA proposição apresentada tem a estrutura de uma condicional: P -> Q, onde:\nP = "o guarda municipal cumpre a escala de plantão"\nQ = "a segurança no terminal rodoviário de Imperatriz é reforçada"\n\nA regra lógica para negar uma condicional (regra do MANÉ) estabelece:\n~(P -> Q) <-> P ^ ~Q\n(Mantém a primeira E Nega a segunda).\n\nAplicação:\n- Mantém P: "O guarda municipal cumpre a escala de plantão"\n- Conectivo: "e"\n- Nega Q: "a segurança no terminal rodoviário de Imperatriz NÃO é reforçada".\n\nResultado: "O guarda municipal cumpre a escala de plantão e a segurança no terminal rodoviário de Imperatriz não é reforçada."',
+      'A opção correta é a letra B.\n\nA proposição apresentada tem a estrutura de uma condicional: P â Q, onde:\nP = "o guarda municipal cumpre a escala de plantão"\nQ = "a segurança no terminal rodoviário de Imperatriz é reforçada"\n\nA regra lógica para negar uma condicional (regra do MANÉ) estabelece:\n~(P â Q) <â P ^ ~Q\n(Mantém a primeira E Nega a segunda).\n\nAplicação:\n- Mantém P: "O guarda municipal cumpre a escala de plantão"\n- Conectivo: "e"\n- Nega Q: "a segurança no terminal rodoviário de Imperatriz NÃO é reforçada".\n\nResultado: "O guarda municipal cumpre a escala de plantão e a segurança no terminal rodoviário de Imperatriz não é reforçada."',
     justificativaAlternativas: {
       A: 'INCORRETA. Negar uma condicional nunca gera outra condicional. A opção A apenas negou os antecedentes e consequentes (falácia da negação do antecedente).',
       B: 'CORRETA. Aplicação perfeita da regra do MANÉ: P ^ ~Q.',
       C: 'INCORRETA. Esta é uma forma equivalente (~P v Q), não a sua negação.',
-      D: 'INCORRETA. Esta é a equivalência contrapositiva (~Q -> ~P), que preserva o mesmo valor lógico, não negando a sentença.',
+      D: 'INCORRETA. Esta é a equivalência contrapositiva (~Q â ~P), que preserva o mesmo valor lógico, não negando a sentença.',
     },
-    conceitoChave: 'Negação da condicional: ~(P -> Q) = P ^ ~Q (Regra do MANÉ: Mantém a primeira E nega a segunda).',
+    conceitoChave: 'Negação da condicional: ~(P â Q) = P ^ ~Q (Regra do MANÉ: Mantém a primeira E nega a segunda).',
     padraoCobranca: 'Cobrança tradicional de lógica sentencial da banca FSADU em concursos municipais.',
     padraoErroExplorado: 'O candidato desavisado tenta negar a condicional colocando "Se... não... então não...".',
     armadilhaIdentificada: 'Confundir negação lógica com equivalência contrapositiva.',
@@ -875,7 +875,7 @@ const QUESTOES_BASE_DATA: Questao[] = [
     ],
     gabaritoOficial: 'A',
     explicacao:
-      'A opção correta é a letra A.\n\nFundamentação lógica:\n- Uma proposição lógica deve ser uma oração declarativa com sujeito e predicado, que afirme ou negue algo, admitindo exclusivamente um dos dois valores verdade: Verdadeiro ou Falso (Princípios da Não-Contradição e do Terceiro Excluído).\n- Análise das alternativas:\n  * A: Sentença declarativa afirmativa ("A frota... possui viaturas blindadas"). É passível de verificação factual como V ou F -> É PROPOSIÇÃO LÓGICA.\n  * B: Frase imperativa (ordem). Não admite julgamento em V ou F -> NÃO é proposição.\n  * C: Frase interrogativa (pergunta). Não pode ser V nem F -> NÃO é proposição.\n  * D: Frase exclamativa. Exprime emoção, não tendo valor lógico -> NÃO é proposição.',
+      'A opção correta é a letra A.\n\nFundamentação lógica:\n- Uma proposição lógica deve ser uma oração declarativa com sujeito e predicado, que afirme ou negue algo, admitindo exclusivamente um dos dois valores verdade: Verdadeiro ou Falso (Princípios da Não-Contradição e do Terceiro Excluído).\n- Análise das alternativas:\n  * A: Sentença declarativa afirmativa ("A frota... possui viaturas blindadas"). É passível de verificação factual como V ou F â É PROPOSIÇÃO LÓGICA.\n  * B: Frase imperativa (ordem). Não admite julgamento em V ou F â NÃO é proposição.\n  * C: Frase interrogativa (pergunta). Não pode ser V nem F â NÃO é proposição.\n  * D: Frase exclamativa. Exprime emoção, não tendo valor lógico â NÃO é proposição.',
     justificativaAlternativas: {
       A: 'CORRETA. Trata-se de oração declarativa com valor de verdade atribuível (V ou F).',
       B: 'INCORRETA. Frase imperativa (comando operacional).',
@@ -1872,7 +1872,7 @@ const QUESTOES_BASE_DATA: Questao[] = [
     padraoCobranca: 'Cebraspe PRF e FSADU Trânsito: atualização legislativa da Lei 14.071/2020 no CTB.',
     padraoErroExplorado: 'Achar que o teto continua sendo fixo em 20 pontos para todos os motoristas.',
     armadilhaIdentificada: 'Inverter os limites (20 para zero gravíssimas e 40 para duas gravíssimas).',
-    estrategiaResolucao: 'Quanto MAIS infrações gravíssimas, MENOR o teto de pontos (0->40, 1->30, 2+->20). EAR sempre 40.',
+    estrategiaResolucao: 'Quanto MAIS infrações gravíssimas, MENOR o teto de pontos (0â40, 1â30, 2+â20). EAR sempre 40.',
     nivelDificuldade: 'Fácil',
     statusLegislacao: 'VIGENTE',
     fonteOficialUrl: 'https://www.cebraspe.org.br/concursos/prf_21',
@@ -1912,7 +1912,7 @@ const QUESTOES_BASE_DATA: Questao[] = [
     padraoCobranca: 'Cebraspe e FSADU: troca entre as três alíneas do Art. 29, III do CTB.',
     padraoErroExplorado: 'Aplicar a "regra da direita" em rotatórias ou fluxos oriundos de rodovia.',
     armadilhaIdentificada: 'Misturar alínea "b" (rotatória) com alínea "c" (direita).',
-    estrategiaResolucao: 'Memorize a ordem Ro-Ro-Di: ROdovia (quem está nela) -> ROtatória (quem já circula) -> DIreita (nos demais casos).',
+    estrategiaResolucao: 'Memorize a ordem Ro-Ro-Di: ROdovia (quem está nela) â ROtatória (quem já circula) â DIreita (nos demais casos).',
     nivelDificuldade: 'Fácil',
     statusLegislacao: 'VIGENTE',
     fonteOficialUrl: 'https://www.cebraspe.org.br/concursos/prf_21',
@@ -2046,7 +2046,7 @@ const QUESTOES_BASE_DATA: Questao[] = [
     padraoCobranca: 'FGV e CEBRASPE: substituição de conectivos raros testando o par clássico conquanto x porquanto.',
     padraoErroExplorado: 'Confundir "conquanto" (concessão) com "porquanto" (causa) pela semelhança gráfica.',
     armadilhaIdentificada: 'Colocar "Porquanto" e "Contudo" logo nas letras B e C.',
-    estrategiaResolucao: 'Macete definitivo: PORquanto começa com POR (= PORque -> causa). CONquanto começa com CON (= CONcessão -> embora).',
+    estrategiaResolucao: 'Macete definitivo: PORquanto começa com POR (= PORque â causa). CONquanto começa com CON (= CONcessão â embora).',
     nivelDificuldade: 'Médio',
     statusLegislacao: 'VIGENTE',
     fonteOficialUrl: 'https://conhecimento.fgv.br/concursos/pcma12',
@@ -2169,6 +2169,24 @@ const TOPICOS_PENAIS_TRANSITO = new Set([
   'crimes-adm-publica',
 ]);
 
+/** Nos comentários, "<=" vira "≤" e "â" vira "→". Critérios do Excel, como ">=25", ficam como estão. */
+const comSinais = (texto: string) => texto.replace(/<=>/g, '⇔').replace(/(?<!")<=/g, '≤').replace(/(?<!")>=/g, '≥').replace(/â/g, '→');
+
+function comentariosComSinais(q: Questao): Questao {
+  return {
+    ...q,
+    topicoNome: comSinais(q.topicoNome),
+    ...(q.padraoErroExplorado && { padraoErroExplorado: comSinais(q.padraoErroExplorado) }),
+    explicacao: comSinais(q.explicacao),
+    conceitoChave: comSinais(q.conceitoChave),
+    armadilhaIdentificada: comSinais(q.armadilhaIdentificada),
+    estrategiaResolucao: comSinais(q.estrategiaResolucao),
+    ...(q.justificativaAlternativas && {
+      justificativaAlternativas: Object.fromEntries(Object.entries(q.justificativaAlternativas).map(([l, j]) => [l, comSinais(j)])),
+    }),
+  };
+}
+
 function enriquecerQuestao(q: Questao): Questao {
   const disciplinaId = APELIDOS_DISCIPLINA[q.disciplinaId] ?? q.disciplinaId;
   const disciplinaNome = DISCIPLINAS_CANONICAS_MAP[disciplinaId] ?? q.disciplinaNome;
@@ -2207,7 +2225,7 @@ function enriquecerQuestao(q: Questao): Questao {
   const concursoAlvo = Array.from(alvoSet);
 
   return {
-    ...distribuirQuestao(q),
+    ...comentariosComSinais(distribuirQuestao(q)),
     banca: padronizarBancaExibicao(q.banca),
     fonteNome: q.fonteOficialUrl.includes('academia.org.br/nossa-lingua/busca-no-vocabulario')
       ? 'Consulta ortográfica complementar · Vocabulário da Academia Brasileira de Letras'

@@ -636,7 +636,7 @@ export const FATOS_NORMATIVOS: FatoNormativo[] = [
       'a associação para o tráfico (art. 35) exige o mínimo de quatro pessoas com estabilidade e permanência',
       'o prazo do inquérito na Lei de Drogas é de 10 dias preso e 30 dias solto, improrrogáveis',
     ],
-    conceito: 'IP Drogas = 30/90 (duplicáveis -> 60/180); Associação tráfico = 2+ pessoas; Tráfico privilegiado = NÃO hediondo (LEP art. 112 §5º).',
+    conceito: 'IP Drogas = 30/90 (duplicáveis â 60/180); Associação tráfico = 2+ pessoas; Tráfico privilegiado = NÃO hediondo (LEP art. 112 §5º).',
     armadilha: 'Classificar tráfico privilegiado como hediondo ou confundir associação para o tráfico (2+) com associação criminosa (3+) e ORCRIM (4+).',
     dificuldade: 'Médio',
   },

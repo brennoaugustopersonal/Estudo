@@ -201,7 +201,7 @@ export const TEORIA_APROFUNDAMENTO_LEP: Record<string, ConteudoAprofundadoTopico
     ],
     mnemonicos: [
       {
-        sigla: 'TRABALHO = 3 dias -> 1 dia (só Fechado/Semiaberto) · ESTUDO = 12h (mín. 3d) -> 1 dia (Todos)',
+        sigla: 'TRABALHO = 3 dias â 1 dia (só Fechado/Semiaberto) · ESTUDO = 12h (mín. 3d) â 1 dia (Todos)',
         significado: 'Regras aritméticas exatas do Art. 126 da LEP',
         aplicacao: 'Trabalho e estudo no mesmo dia somam juntos se houver compatibilidade de horários!',
       },

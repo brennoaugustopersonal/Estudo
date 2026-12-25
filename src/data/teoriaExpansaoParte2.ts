@@ -79,7 +79,7 @@ export const TEORIA_EXPANSAO_PARTE_2: Record<string, TopicoTeoriaItem[]> = {
       subtitulo: 'Categorias A–E, Regra Escalonada da Lei 14.071/20, Prazos de Notificação (30 dias) e Recursos (JARI/CETRAN)',
       artigosOuFundamentos: [
         'Art. 261 (Suspensão por Pontos em 12 meses — Lei 14.071/20): 20 pontos (com 2 ou mais gravíssimas); 30 pontos (com 1 gravíssima); 40 pontos (SEM gravíssima, OU para condutor com EAR — Exerce Atividade Remunerada — independentemente da natureza das infrações)',
-        'Validade do Exame de Aptidão Física e Mental (Art. 147 — Lei 14.071/20): 10 anos (< 50 anos); 5 anos (50 a 69 anos); 3 anos (>= 70 anos)',
+        'Validade do Exame de Aptidão Física e Mental (Art. 147 — Lei 14.071/20): 10 anos (< 50 anos); 5 anos (50 a 69 anos); 3 anos (≥ 70 anos)',
         'Permissão para Dirigir (PPD — 1 ano): NÃO pode cometer nenhuma infração GRAVÍSSIMA ou GRAVE, nem ser REINCIDENTE em infração MÉDIA (infrações leves não impedem a CNH definitiva)',
         'Art. 281, § 1º, II: O auto de infração será ARQUIVADO se a Notificação de Autuação (NA) não for expedida no prazo máximo de 30 DIAS (contados da infração)',
         'Art. 282, § 6º (Lei 14.229/21): Prazo de 180 dias (sem defesa prévia) ou 360 dias (com defesa prévia) para expedir a Notificação de Penalidade, sob pena de decadência do direito de aplicar a penalidade',
@@ -178,14 +178,14 @@ export const TEORIA_EXPANSAO_PARTE_2: Record<string, TopicoTeoriaItem[]> = {
       subtitulo: 'Aumentos e Descontos Sucessivos, Grandezas Inversamente Proporcionais e Permutação/Combinação',
       artigosOuFundamentos: [
         'Aumentos e Descontos Sucessivos: NUNCA some porcentagens diretamente! Use fatores multiplicativos: +20% seguido de −20% resulta em 1,20 × 0,80 = 0,96 (queda líquida de 4%, não 0%!)',
-        'Regra de Três Composta: compare cada grandeza com a incógnita — se Diretamente Proporcional (mais -> mais), mantém a fração; se Inversamente Proporcional (mais agentes -> menos horas), INVERTE a fração',
+        'Regra de Três Composta: compare cada grandeza com a incógnita — se Diretamente Proporcional (mais â mais), mantém a fração; se Inversamente Proporcional (mais agentes â menos horas), INVERTE a fração',
         'Arranjo (a ORDEM importa — ex.: pódio, senha, cargo de chefe e vice) vs Combinação (a ORDEM NÃO importa — ex.: formar equipe de patrulha de 3 guardas entre 8): C(n,p) = n! / [p!(n−p)!]',
         'Probabilidade Clássica: P(E) = Casos Favoráveis / Casos Possíveis; eventos independentes multiplicam-se (E = ×); eventos mutuamente exclusivos somam-se (OU = +)',
       ],
       resumoDoutrinario:
         'Em prova policial e de trânsito, matemática aplicada envolve problemas rápidos de porcentagem em multas/efetivo, regra de três inversamente proporcional (equipes vs tempo de operação) e contagem de escalas de plantão (combinação). Sempre verifique primeiro se a ordem altera o resultado antes de escolher entre Arranjo e Combinação.',
       armadilhaBanca:
-        'Somar dois aumentos de 10% como 20% (na verdade 1,10 × 1,10 = 1,21 -> 21%) ou esquecer de inverter a fração quando o número de agentes aumenta e o tempo da tarefa diminui.',
+        'Somar dois aumentos de 10% como 20% (na verdade 1,10 × 1,10 = 1,21 â 21%) ou esquecer de inverter a fração quando o número de agentes aumenta e o tempo da tarefa diminui.',
       questoesRelacionadasIds: ['exp-rlm-02', 'exp-rlm-03'],
     },
   ],

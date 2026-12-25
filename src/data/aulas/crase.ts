@@ -176,7 +176,7 @@ export const AULA_CRASE_COMPLETA: UnidadeDidatica = {
         ordem: 5,
         perguntaChave: 'O teste prático de substituição pelo termo masculino equivalente funciona?',
         acao: 'Troque mentalmente o substantivo feminino por um masculino correspondente (ex: cidade por município; delegacia por quartel; lei por regulamento).',
-        dicaPratica: 'Se virar "AO", a crase é certa: "foi à delegacia" -> "foi ao quartel". Se virar "O" ou "A", não há crase.',
+        dicaPratica: 'Se virar "AO", a crase é certa: "foi à delegacia" â "foi ao quartel". Se virar "O" ou "A", não há crase.',
       },
       {
         ordem: 6,

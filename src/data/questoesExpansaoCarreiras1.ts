@@ -443,7 +443,7 @@ export const QUESTOES_EXPANSAO_CARREIRAS_1: Questao[] = [
       D: 'INCORRETA. "Ilustríssimo" foi abolido e "enviastes" está na 2ª pessoa.',
       E: 'INCORRETA. O fecho "Cordialmente," não existe no MRPR (apenas Respeitosamente e Atenciosamente).',
     },
-    conceitoChave: 'MRPR: Vossa Excelência -> 3ª pessoa (seu) + gênero real + Respeitosamente (superior) / Atenciosamente.',
+    conceitoChave: 'MRPR: Vossa Excelência â 3ª pessoa (seu) + gênero real + Respeitosamente (superior) / Atenciosamente.',
     padraoCobranca: 'Concordância com pronomes de tratamento e fechos oficiais.',
     padraoErroExplorado: 'Usar "vosso" com Vossa Excelência ou inventar fechos como "Cordialmente".',
     armadilhaIdentificada: 'Manter vocativos abolidos ("Ilustríssimo", "Digníssimo").',
@@ -558,7 +558,7 @@ export const QUESTOES_EXPANSAO_CARREIRAS_1: Questao[] = [
     ],
     gabaritoOficial: 'A',
     explicacao:
-      'O fato é de 2025, anterior à Lei nº 15.358/2026: vale o percentual da época, de 40% para o primário em crime hediondo sem resultado morte (para fatos posteriores a 24/3/2026, são 70%). Art. 126, § 1º, II: 1 dia de pena a cada 3 dias de trabalho -> 120 ÷ 3 = 40 dias remidos. Art. 127: em caso de falta grave, o juiz poderá revogar ATÉ 1/3 do tempo remido.',
+      'O fato é de 2025, anterior à Lei nº 15.358/2026: vale o percentual da época, de 40% para o primário em crime hediondo sem resultado morte (para fatos posteriores a 24/3/2026, são 70%). Art. 126, § 1º, II: 1 dia de pena a cada 3 dias de trabalho â 120 ÷ 3 = 40 dias remidos. Art. 127: em caso de falta grave, o juiz poderá revogar ATÉ 1/3 do tempo remido.',
     justificativaAlternativas: {
       A: 'CORRETA. 40% (hediondo primário s/ morte), 120/3 = 40 dias remidos e limite de perda de até 1/3.',
       B: 'INCORRETA. 50% exige resultado morte (ou comando de ORCRIM), e o art. 127 limita perda a 1/3.',

@@ -133,7 +133,7 @@ export function gerarQuestoesExatasTiContabMassivo(): Questao[] {
           topicoNome: 'Escrituração Contábil, Natureza das Contas e Partidas Dobradas',
           enunciado: `A conta "${c.nome}" classifica-se como ${c.grupo}, possuindo natureza ${ehCerto ? `${c.natureza.toLowerCase()} (seu saldo aumenta por meio de lançamento a ${aumentaCom.toLowerCase()})` : `${c.natureza === 'DEVEDORA' ? 'credora' : 'devedora'} (seu saldo aumenta por meio de lançamento a ${diminuiCom.toLowerCase()})`}.`,
           gabarito: ehCerto ? 'C' : 'E',
-          explicacao: `Contas patrimoniais e de resultado seguem o mecanismo das partidas dobradas (CPC 00): "${c.nome}" pertence ao grupo ${c.grupo}, possui natureza ${c.natureza} (aumenta a ${aumentaCom} e diminui a ${diminuiCom}). ${c.dica}`,
+          explicacao: `Contas patrimoniais e de resultado seguem o método das partidas dobradas: "${c.nome}" pertence ao grupo ${c.grupo}, possui natureza ${c.natureza} (aumenta a ${aumentaCom} e diminui a ${diminuiCom}). ${c.dica}`,
           justC: ehCerto ? `CORRETA. ${c.dica}` : `INCORRETA. A conta tem natureza ${c.natureza} (aumenta a ${aumentaCom}).`,
           justE: ehCerto ? `INCORRETA. A classificação e o mecanismo de débito/crédito estão exatos.` : `CORRETA. A natureza da conta foi invertida na assertiva.`,
           conceitoChave: `Partidas Dobradas — ${c.nome}`,

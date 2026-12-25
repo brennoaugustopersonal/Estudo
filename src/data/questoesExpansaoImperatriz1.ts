@@ -25,7 +25,7 @@ export const QUESTOES_EXPANSAO_IMPERATRIZ_1: Questao[] = [
     ],
     gabaritoOficial: 'C',
     explicacao:
-      'A opção correta é a letra C.\n\n1. "Aspirar" no sentido de desejar/almejar é verbo transitivo indireto exigindo preposição "a" -> "o cargo A QUE aspira".\n2. "Implicar" (acarretar) é VTD — não usa preposição "em" ("implica maior fluidez").\n3. "Preferir" não admite "mais" nem "do que" ("preferem atuar a aplicar").\n4. "Onde" exige lugar físico; para "reunião", usa-se "em que" ou "na qual".',
+      'A opção correta é a letra C.\n\n1. "Aspirar" no sentido de desejar/almejar é verbo transitivo indireto exigindo preposição "a" â "o cargo A QUE aspira".\n2. "Implicar" (acarretar) é VTD — não usa preposição "em" ("implica maior fluidez").\n3. "Preferir" não admite "mais" nem "do que" ("preferem atuar a aplicar").\n4. "Onde" exige lugar físico; para "reunião", usa-se "em que" ou "na qual".',
     justificativaAlternativas: {
       A: 'INCORRETA. "Implicar" no sentido de acarretar é VTD: dispensa a preposição "em".',
       B: 'INCORRETA. "Preferir" exige a preposição "a" e rejeita "mais" e "do que".',
@@ -118,7 +118,7 @@ export const QUESTOES_EXPANSAO_IMPERATRIZ_1: Questao[] = [
     padraoCobranca: 'FSADU: aplicação numérica literal do Art. 37, III da CF.',
     padraoErroExplorado: 'Marcar "por mais 2 anos" ignorando que o prazo inicial foi de 1 ano.',
     armadilhaIdentificada: 'A frase "por igual período" vincula a prorrogação ao prazo exato definido no edital.',
-    estrategiaResolucao: 'Inicial = X (com X <= 2 anos) -> Prorrogação única = X.',
+    estrategiaResolucao: 'Inicial = X (com X <= 2 anos) â Prorrogação única = X.',
     nivelDificuldade: 'Fácil',
     statusLegislacao: 'VIGENTE',
     fonteOficialUrl: 'https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm',
@@ -240,7 +240,7 @@ export const QUESTOES_EXPANSAO_IMPERATRIZ_1: Questao[] = [
     conceitoChave: 'Lei 13.022/14: efetivo 0,4% (<=50k) | 0,3% (50k–500k) | 0,2% (>500k); escolaridade = Nível Médio completo.',
     padraoCobranca: 'FSADU: cobrança literal dos números do Art. 7º e requisitos do Art. 10 da Lei 13.022/14.',
     padraoErroExplorado: 'Inverter os percentuais (achar que cidade maior tem percentual maior — é o inverso!).',
-    armadilhaIdentificada: 'Quanto MAIOR a população, MENOR o percentual teto (0,4% -> 0,3% -> 0,2%).',
+    armadilhaIdentificada: 'Quanto MAIOR a população, MENOR o percentual teto (0,4% â 0,3% â 0,2%).',
     estrategiaResolucao: 'Escadinha decrescente: <=50k = 0,4%; 50k–500k (Imperatriz) = 0,3%; >500k = 0,2%.',
     nivelDificuldade: 'Fácil',
     statusLegislacao: 'VIGENTE',
@@ -565,7 +565,7 @@ export const QUESTOES_EXPANSAO_IMPERATRIZ_1: Questao[] = [
       C: 'INCORRETA. Inverteu a regra da rotatória (tem preferência quem JÁ está circulando nela) e a prioridade da rodovia.',
       D: 'INCORRETA. Critérios inexistentes no Código de Trânsito Brasileiro.',
     },
-    conceitoChave: 'Cruzamento sem sinalização (Art. 29, III CTB): Ro-Ro-Di (ROdovia -> ROtatória -> DIreita).',
+    conceitoChave: 'Cruzamento sem sinalização (Art. 29, III CTB): Ro-Ro-Di (ROdovia â ROtatória â DIreita).',
     padraoCobranca: 'FSADU: literalidade do Art. 29, III do CTB.',
     padraoErroExplorado: 'Trocar "direita" por "esquerda" ou achar que quem vai entrar na rotatória tem preferência.',
     armadilhaIdentificada: 'A letra C parece razoável por mencionar "direita" e "rotatória", mas erra a regra da rotatória.',
@@ -681,7 +681,7 @@ export const QUESTOES_EXPANSAO_IMPERATRIZ_1: Questao[] = [
     ],
     gabaritoOficial: 'B',
     explicacao:
-      'A opção correta é a letra B.\n\nA Lei nº 14.071/2020 substituiu o limite único de 20 pontos pelo sistema escalonado no período de 12 meses:\n- 20 pontos -> se houver 2 ou mais infrações gravíssimas;\n- 30 pontos -> se houver 1 infração gravíssima;\n- 40 pontos -> se NÃO houver nenhuma infração gravíssima;\n- 40 pontos (fixo, Art. 261, § 5º) -> para condutores que exercem atividade remunerada (EAR na CNH), independentemente da natureza das infrações cometidas.',
+      'A opção correta é a letra B.\n\nA Lei nº 14.071/2020 substituiu o limite único de 20 pontos pelo sistema escalonado no período de 12 meses:\n- 20 pontos â se houver 2 ou mais infrações gravíssimas;\n- 30 pontos â se houver 1 infração gravíssima;\n- 40 pontos â se NÃO houver nenhuma infração gravíssima;\n- 40 pontos (fixo, Art. 261, § 5º) â para condutores que exercem atividade remunerada (EAR na CNH), independentemente da natureza das infrações cometidas.',
     justificativaAlternativas: {
       A: 'INCORRETA. Regra antiga superada pela Lei nº 14.071/2020.',
       B: 'CORRETA. Descreve com exatidão o Art. 261, I e § 5º do CTB vigente.',
