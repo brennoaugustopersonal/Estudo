@@ -60,9 +60,9 @@ export function cartaoDePegadinha(certo: string, pegadinha: string): Conteudo {
     : { comando: 'Certo ou errado?', frente: afirmacao, verso: `Errado. ${certo}` };
 }
 
-/** A mesma regra pelo avesso: em vez de julgar, o aluno lembra qual erro a prova costuma plantar. */
+/** A mesma regra pelo avesso: em vez de julgar, o aluno lembra qual erro a prova pode plantar. */
 export function cartaoDoErroComum(certo: string, pegadinha: string): Conteudo {
-  return { comando: 'Que erro a banca costuma plantar aqui?', frente: certo, verso: maiuscula(pegadinha.replace(NOTA_DE_ERRO, '').trim()) };
+  return { comando: 'Que erro pode aparecer na prova?', frente: certo, verso: maiuscula(pegadinha.replace(NOTA_DE_ERRO, '').trim()) };
 }
 
 export function cartaoDeMacete(m: { sigla: string; significado: string; aplicacao: string }): Conteudo {

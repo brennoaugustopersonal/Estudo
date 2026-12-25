@@ -510,7 +510,7 @@ export const TEORIA_APROFUNDAMENTO_BASICAS_LOTE: Record<string, ConteudoAprofund
       },
     ],
     dicasProva: [
-      'A banca costuma colocar vírgula logo depois de "Hoje": "Hoje, apresentou-se o agente" → a vírgula isola o advérbio e bloqueia a atração, tornando a ênclise correta!',
+      'A banca pode colocar vírgula logo depois de "Hoje": "Hoje, apresentou-se o agente" → a vírgula isola o advérbio e bloqueia a atração, tornando a ênclise correta!',
       'Cuidado com "porque" (resposta/explicação = pois), "por que" (pergunta/pelo qual), "porquê" (substantivo com "o") e "por quê" (fim de frase antes de ponto).',
     ],
     pegadinhasComparadas: [
@@ -561,7 +561,7 @@ export const TEORIA_APROFUNDAMENTO_BASICAS_LOTE: Record<string, ConteudoAprofund
       {
         titulo: '2. Emprego e Flexão de Tempos Verbais + Valores de "QUE" e "SE"',
         conteudo:
-          'Observe na transição da Voz Ativa para a Passiva: mantém-se exatamente o MESMO tempo e modo verbal no auxiliar "ser"! Ex.: "O agente lavra (pres. ind.) o auto" → "O auto é (pres. ind.) lavrado pelo agente"; "O agente lavrou (pret. perf.)" → "O auto foi (pret. perf.) lavrado"; "O agente lavrara (m-q-p)" → "fora lavrado". Outra questão recorrente da FGV/CEBRASPE é distinguir "QUE" pronome relativo (substituível por "o qual/a qual", inicia oração adjetiva) de "QUE" conjunção integrante (substitui toda a oração por "ISSO", inicia oração substantiva).',
+          'Observe na transição da Voz Ativa para a Passiva: mantém-se exatamente o MESMO tempo e modo verbal no auxiliar "ser"! Ex.: "O agente lavra (pres. ind.) o auto" → "O auto é (pres. ind.) lavrado pelo agente"; "O agente lavrou (pret. perf.)" → "O auto foi (pret. perf.) lavrado"; "O agente lavrara (m-q-p)" → "fora lavrado". Também é preciso distinguir "QUE" pronome relativo (substituível por "o qual/a qual", inicia oração adjetiva) de "QUE" conjunção integrante (substitui toda a oração por "ISSO", inicia oração substantiva).',
         pontosChave: [
           'Se puder trocar a oração por "ISSO", o "QUE" é conjunção integrante ("Afirmou que virá" = "Afirmou ISSO").',
           'Se puder trocar o "QUE" por "o qual/a qual", é pronome relativo ("O código que li" = "O código o qual li").',
@@ -579,7 +579,7 @@ export const TEORIA_APROFUNDAMENTO_BASICAS_LOTE: Record<string, ConteudoAprofund
       conclusaoBanca: 'Item I certo (Partícula Apassivadora); Item II errado (IIS impõe singular invariável).',
     },
     jurisprudenciaVinculada: [
-      'Concordância da partícula "se" e conversão de voz ativa em passiva analítica são cobranças recorrentes: identifique antes a transitividade do verbo.',
+      'Concordância da partícula "se" e conversão de voz ativa em passiva analítica pedem um primeiro passo: identifique antes a transitividade do verbo.',
     ],
     mnemonicos: [
       {
@@ -631,7 +631,7 @@ export const TEORIA_APROFUNDAMENTO_BASICAS_LOTE: Record<string, ConteudoAprofund
       {
         titulo: '1. Conjunções Coordenativas e Subordinativas: Valores Semânticos Decisivos',
         conteudo:
-          'As bancas costumam pedir a troca de conectivos preservando sentido e correção. Domine os blocos: (a) ADVERSIDADE / OPOSIÇÃO: mas, porém, contudo, todavia, entretanto, no entanto (coordenativas; sempre após a 1ª oração — "mas" nunca vai entre vírgulas após o verbo!). (b) CONCESSÃO (subordinada que admite obstáculo vencido): embora, ainda que, mesmo que, conquanto, apesar de, malgrado, posto que (atenção: no padrão culto e CEBRASPE, "posto que" = embora [concessiva], NUNCA causa!; exigem verbo no SUBJUNTIVO!). (c) CAUSA (motivo anterior): porque, pois (antes do verbo), visto que, já que, uma vez que, porquanto, como (anteposto). (d) CONSEQUÊNCIA (resultado): tão/tanto/tamanho... que, de modo que, de sorte que. (e) CONCLUSÃO: logo, portanto, por isso, assim, pois (depois do verbo, entre vírgulas!). (f) FINALIDADE: a fim de que, para que. (g) PROPORÇÃO: à medida que, à proporção que (ambas COM crase!), quanto mais... mais.',
+          'As bancas podem pedir a troca de conectivos preservando sentido e correção. Domine os blocos: (a) ADVERSIDADE / OPOSIÇÃO: mas, porém, contudo, todavia, entretanto, no entanto (coordenativas; sempre após a 1ª oração — "mas" nunca vai entre vírgulas após o verbo!). (b) CONCESSÃO (subordinada que admite obstáculo vencido): embora, ainda que, mesmo que, conquanto, apesar de, malgrado, posto que (atenção: no padrão culto e CEBRASPE, "posto que" = embora [concessiva], NUNCA causa!; exigem verbo no SUBJUNTIVO!). (c) CAUSA (motivo anterior): porque, pois (antes do verbo), visto que, já que, uma vez que, porquanto, como (anteposto). (d) CONSEQUÊNCIA (resultado): tão/tanto/tamanho... que, de modo que, de sorte que. (e) CONCLUSÃO: logo, portanto, por isso, assim, pois (depois do verbo, entre vírgulas!). (f) FINALIDADE: a fim de que, para que. (g) PROPORÇÃO: à medida que, à proporção que (ambas COM crase!), quanto mais... mais.',
         pontosChave: [
           'NUNCA misture Concessão ("embora/conquanto") com Causa ("já que/visto que"): elas têm sentidos opostos!',
           '"À medida que" = proporção (COM crase); "na medida em que" = causa (= já que, SEM crase!).',
@@ -659,7 +659,7 @@ export const TEORIA_APROFUNDAMENTO_BASICAS_LOTE: Record<string, ConteudoAprofund
       conclusaoBanca: '"Conquanto" substitui "Embora" perfeitamente; "Visto que" inverte a relação lógica para causa.',
     },
     jurisprudenciaVinculada: [
-      'CEBRASPE / FGV: Substituição entre conjunções concessivas (embora/conquanto/ainda que/não obstante) e adversativas (contudo/todavia/entretanto) é troca recorrente: as duas opõem ideias, mas a concessiva pede subjuntivo e a adversativa, indicativo.',
+      'CEBRASPE / FGV: Substituição entre conjunções concessivas (embora/conquanto/ainda que/não obstante) e adversativas (contudo/todavia/entretanto) é um erro comum: as duas opõem ideias, mas a concessiva pede subjuntivo e a adversativa, indicativo.',
     ],
     mnemonicos: [
       {

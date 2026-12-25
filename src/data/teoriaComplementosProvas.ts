@@ -202,7 +202,7 @@ export const COMPLEMENTOS_PROVAS: Record<string, SecaoDoutrinaria[]> = {
     {
       titulo: 'Superelevação e superlargura',
       conteudo:
-        'Superelevação é a inclinação da pista na curva, com a borda externa mais alta, para ajudar o veículo a não sair pela tangente. Superlargura é o alargamento da pista na curva, porque o caminhão ocupa mais espaço ao virar. A banca costuma trocar as duas definições.',
+        'Superelevação é a inclinação da pista na curva, com a borda externa mais alta, para ajudar o veículo a não sair pela tangente. Superlargura é o alargamento da pista na curva, porque o caminhão ocupa mais espaço ao virar. A banca pode trocar as duas definições.',
     },
   ],
   'cbm-aph-xabcde-rcp-queimaduras': [

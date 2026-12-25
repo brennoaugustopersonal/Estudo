@@ -480,7 +480,7 @@ export const TEORIA_APROFUNDAMENTO_PENAL: Record<string, ConteudoAprofundadoTopi
       {
         sigla: 'CEDEU A PEDIDO = Corrupção Privilegiada · SENTIMENTO PRÓPRIO = Prevaricação · INDULGÊNCIA COM SUBORDINADO = Condescendência',
         significado: 'Tríade dos crimes omissivos funcionais do CP (Arts. 317 § 2º, 319 e 320)',
-        aplicacao: 'Elimina dúvidas recorrentes nas provas da PCMA, PF e PRF.',
+        aplicacao: 'Ajuda a separar os institutos na hora da prova.',
       },
     ],
     dicasProva: [

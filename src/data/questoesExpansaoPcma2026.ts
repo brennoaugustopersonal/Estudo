@@ -87,7 +87,7 @@ const FATOS_PCMA_2026: FatoPcma2026[] = [
       'a liquidação da despesa ocorre antes da emissão da nota de empenho',
       'o recolhimento é a etapa em que o ordenador reserva dotação orçamentária para despesa futura',
     ],
-    explicacao: 'Os estágios clássicos da despesa são empenho, liquidação e pagamento. Na receita, usa-se previsão, lançamento, arrecadação e recolhimento. A banca costuma misturar os dois ciclos.',
+    explicacao: 'Os estágios clássicos da despesa são empenho, liquidação e pagamento. Na receita, usa-se previsão, lançamento, arrecadação e recolhimento. A banca pode misturar os dois ciclos.',
     conceito: 'Despesa: empenho → liquidação → pagamento. Receita: previsão → lançamento → arrecadação → recolhimento.',
     armadilha: 'Aplicar os estágios da despesa à receita ou inverter liquidação e empenho.',
     fonteUrl: FONTES.cf,

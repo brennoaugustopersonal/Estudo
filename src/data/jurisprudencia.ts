@@ -70,7 +70,7 @@ const JURISPRUDENCIA_BASE: TeseJurisprudencial[] = [
     textoIntegral:
       'O princípio da insignificância é inaplicável aos crimes contra a administração pública.',
     aplicacaoPraticaPolicial:
-      'A moralidade administrativa e a probidade do serviço público são bens jurídicos indisponíveis. Mesmo subtrações de valor ínfimo (como uma resma de papel levada por servidor) seguem a súmula. Há decisões isoladas do STJ e do STF que afastaram a regra em casos excepcionais, mas a prova costuma cobrar o enunciado.',
+      'A moralidade administrativa e a probidade do serviço público são bens jurídicos indisponíveis. Mesmo subtrações de valor ínfimo (como uma resma de papel levada por servidor) seguem a súmula. Há decisões isoladas do STJ e do STF que afastaram a regra em casos excepcionais, mas a prova pode cobrar o enunciado.',
     pegadinhaBanca:
       'Atenção à exceção do crime de Descaminho (tributário), onde STF e STJ admitem insignificância até R$ 20.000,00. Nos crimes funcionais contra a administração (peculato, corrupção), a súmula 599 aplica-se rigidamente.',
     artigosCorrelacionados: ['Art. 312 a 327 do Código Penal (Crimes Funcionais)'],

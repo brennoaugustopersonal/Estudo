@@ -227,7 +227,7 @@ function construirExemploPadrao(modulo: ModuloDisciplinaTeoria, topico: TopicoTe
     analisePassoAPasso: [
       `1º Passo — Identificar o núcleo normativo do enunciado: ${base1}`,
       `2º Passo — Confrontar com os limites e requisitos específicos: ${base2}`,
-      `3º Passo — Checar a armadilha recorrente da banca: ${topico.armadilhaBanca}`,
+      `3º Passo — Checar a armadilha possível: ${topico.armadilhaBanca}`,
     ],
     conclusaoBanca: `A alternativa correta respeita integralmente os requisitos de "${topico.titulo}" sem cair na generalização apontada na armadilha da banca.`,
   };

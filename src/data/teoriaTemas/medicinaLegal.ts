@@ -62,7 +62,7 @@ export const MODULO_MEDICINA_LEGAL: ModuloDisciplinaTeoria = {
       ],
       tabela: {
         titulo: 'Relógio cadavérico (médias de prova, em temperatura ambiente)',
-        colunas: ['Fenômeno', 'Quando aparece', 'O que mais cai'],
+        colunas: ['Fenômeno', 'Quando aparece', 'O que guardar'],
         linhas: [
           ['Rigidez de face e nuca', '1 a 2 horas', 'Começa pela cabeça e desce'],
           ['Livores de hipóstase', '2 a 3 horas; fixos entre 8 e 12 horas', 'Indicam a posição e a mudança do corpo'],
@@ -477,7 +477,7 @@ export const MODULO_MEDICINA_LEGAL: ModuloDisciplinaTeoria = {
       ],
       tabela: {
         titulo: 'Documentos médico-legais',
-        colunas: ['Documento', 'Para que serve', 'Detalhe que cai'],
+        colunas: ['Documento', 'Para que serve', 'Detalhe a guardar'],
         linhas: [
           ['Atestado', 'Afirmar um fato médico', 'Simples, sem compromisso legal; falso é crime (art. 302 do CP)'],
           ['Laudo', 'Descrever a perícia', 'Redigido pelo próprio perito'],

@@ -176,7 +176,7 @@ export const AULAS_INFORMATICA: TopicoTeoriaItem[] = [
       'Sistema binário: 1 byte tem 8 bits; múltiplos de 1.024 (KiB) ou 1.000 (KB)',
     ],
     resumo:
-      'Quanto mais perto do processador, mais rápida, mais cara e menor é a memória. RAM perde os dados sem energia; SSD, HD e ROM não. A banca costuma narrar um problema de lentidão e pedir a peça responsável.',
+      'Quanto mais perto do processador, mais rápida, mais cara e menor é a memória. RAM perde os dados sem energia; SSD, HD e ROM não. A banca pode narrar um problema de lentidão e pedir a peça responsável.',
     secoes: [
       [
         'Processador',

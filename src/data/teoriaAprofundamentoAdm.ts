@@ -523,7 +523,7 @@ export const TEORIA_APROFUNDAMENTO_ADM: Record<string, ConteudoAprofundadoTopico
       {
         sigla: 'CE-NO-RA (Vedada Delegação Art. 13 Lei 9.784)',
         significado: 'Competência Exclusiva · atos NOrmativos · decisão de Recursos Administrativos',
-        aplicacao: 'Sempre cobrado em questões literais sobre delegação e avocação administrativa.',
+        aplicacao: 'Use em questões literais sobre delegação e avocação administrativa.',
       },
       {
         sigla: 'IMPROBIDADE 2021: 14 · 12 · 0 (Suspensão de Direitos Políticos)',

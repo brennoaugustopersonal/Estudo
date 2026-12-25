@@ -253,7 +253,7 @@ export const TEORIA_MESTRE_CARREIRAS: Record<string, ComplementoMestreTopico> = 
         pontosChave: [
           'Corregedoria obrigatória se: efetivo > 50 guardas OU guarda armada (em qualquer número!).',
           'Perda do mandato do corregedor/ouvidor: decisão da MAIORIA ABSOLUTA da Câmara Municipal.',
-          'Ouvidoria (controle externo) ≠ Corregedoria (controle interno): bancas costumam inverter os papéis.',
+          'Ouvidoria (controle externo) ≠ Corregedoria (controle interno): bancas podem inverter os papéis.',
         ],
       },
     ],
@@ -432,7 +432,7 @@ export const TEORIA_MESTRE_CARREIRAS: Record<string, ComplementoMestreTopico> = 
       {
         titulo: '5. Quebra da Cadeia de Custódia: Inadmissibilidade Automática vs. Valoração (STJ)',
         conteudo:
-          'Questão de altíssima incidência em provas policiais de 2023–2025: a quebra da cadeia de custódia (ex.: ausência de lacre numerado em apreensão ou de registro na ficha de acompanhamento) torna a prova automaticamente nula/ilícita? O STJ (jurisprudência dominante da 5ª e 6ª Turmas) firmou que a quebra da cadeia de custódia NÃO gera, necessariamente e de forma automática, a inadmissibilidade ou nulidade da prova; ela impacta principalmente sua CONFIABILIDADE e o peso probatório na valoração judicial (a não ser que fique demonstrada adulteração, má-fé ou efetivo prejuízo irreparável à defesa). Mesmo na prova digital (espelhamento/hash SHA-256 — AgRg no REsp), o STJ exige integridade auditável do arquivo extraído.',
+          'Atenção: a quebra da cadeia de custódia (ex.: ausência de lacre numerado em apreensão ou de registro na ficha de acompanhamento) torna a prova automaticamente nula/ilícita? O STJ (jurisprudência dominante da 5ª e 6ª Turmas) firmou que a quebra da cadeia de custódia NÃO gera, necessariamente e de forma automática, a inadmissibilidade ou nulidade da prova; ela impacta principalmente sua CONFIABILIDADE e o peso probatório na valoração judicial (a não ser que fique demonstrada adulteração, má-fé ou efetivo prejuízo irreparável à defesa). Mesmo na prova digital (espelhamento/hash SHA-256 — AgRg no REsp), o STJ exige integridade auditável do arquivo extraído.',
         pontosChave: [
           'STJ: quebra da cadeia de custódia → em regra afeta a confiabilidade/valoração (não nulidade automática).',
           'Central de custódia (art. 158-E): obrigatória para todos os órgãos de perícia oficial criminal.',

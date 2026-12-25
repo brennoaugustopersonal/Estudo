@@ -692,7 +692,7 @@ export const QUESTOES_NACIONAIS: Questao[] = [
     explicacao:
       'Tema campeoníssimo em concursos do Centro-Oeste (especialmente PMDF, CBMDF, CFO-PMDF e PMGO)! Por força do art. 21, XIV, da CF/88, compete à UNIÃO organizar e manter a Polícia Civil, a Polícia Militar e o Corpo de Bombeiros Militar do Distrito Federal (e prestar assistência financeira via Fundo Constitucional). Porém, nos termos do art. 144, § 6º, da CF/88, a PMDF e o CBMDF subordinam-se operacional e administrativamente ao Governador do Distrito Federal! Já as forças estaduais de GO, MS e MT são organizadas, mantidas e subordinadas aos respectivos Estados.',
     conceitoChave: 'PMDF/CBMDF: União organiza e mantém (art. 21, XIV) + Governador do DF comanda/subordina (art. 144, § 6º).',
-    padraoCobranca: 'Pegadinha recorrente da Súmula Vinculante 39 do STF e art. 21 XIV CF.',
+    padraoCobranca: 'Pegadinha da Súmula Vinculante 39 do STF e art. 21 XIV CF.',
     padraoErroExplorado: 'Confundir quem paga/legisla (União) com quem subordina (Governador do DF).',
     armadilhaIdentificada: 'A alternativa D contraria a Súmula Vinculante 39 do STF (compete privativamente à União legislar sobre vencimentos da PMDF).',
     estrategiaResolucao: 'Memorize o binômio PMDF/CBMDF: Bolso e Lei = União; Subordinação operacional = Governador do DF.',

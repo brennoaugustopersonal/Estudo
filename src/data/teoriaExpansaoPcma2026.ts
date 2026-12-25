@@ -168,7 +168,7 @@ export const TEORIA_NOVOS_MODULOS_PCMA_2026: ModuloDisciplinaTeoria[] = [
           },
         ],
         armadilhaBanca:
-          'A Cebraspe costuma transformar uma teoria correta em erro por inversão de ordem, exclusividade ou causalidade absoluta. Leia cada termo sequencial com atenção.',
+          'A Cebraspe pode transformar uma teoria correta em erro por inversão de ordem, exclusividade ou causalidade absoluta. Leia cada termo sequencial com atenção.',
         questoesRelacionadasIds: ['pcma26-adm-mc-01', 'pcma26-adm-ce-02'],
         miniQuizFixacao: [
           {
@@ -472,7 +472,7 @@ export const TEORIA_NOVOS_MODULOS_PCMA_2026: ModuloDisciplinaTeoria[] = [
           {
             titulo: 'Os quatro objetos sem confusão',
             conteudo:
-              'O delito é o comportamento humano definido e percebido como crime em determinado contexto social e jurídico. O delinquente é o autor ou sujeito atribuído à conduta criminal, estudado sem redução biológica automática. A vítima é a pessoa ou coletividade direta ou indiretamente afetada, objeto da vitimologia. O controle social reúne reações formais — polícia, juízo, prisão, execução penal — e informais — família, escola, comunidade, estigma, reputação. A banca costuma omitir vítima ou controle social para tornar a afirmativa errada. Também explora a diferença entre crime como construção social/jurídica e crime como evento concreto investigado.',
+              'O delito é o comportamento humano definido e percebido como crime em determinado contexto social e jurídico. O delinquente é o autor ou sujeito atribuído à conduta criminal, estudado sem redução biológica automática. A vítima é a pessoa ou coletividade direta ou indiretamente afetada, objeto da vitimologia. O controle social reúne reações formais — polícia, juízo, prisão, execução penal — e informais — família, escola, comunidade, estigma, reputação. A banca pode omitir vítima ou controle social para tornar a afirmativa errada. Também explora a diferença entre crime como construção social/jurídica e crime como evento concreto investigado.',
             pontosChave: [
               'Delito, delinquente, vítima e controle social são os quatro objetos clássicos',
               'Controle social inclui instâncias formais e informais',
@@ -842,7 +842,7 @@ export const TEORIA_EXPANSAO_PCMA_2026: Record<string, TopicoTeoriaItem[]> = {
         },
       ],
       armadilhaBanca:
-        'A banca costuma tratar o Maranhão como território uniforme ou misturar bacias internas com bacias limítrofes.',
+        'A banca pode tratar o Maranhão como território uniforme ou misturar bacias internas com bacias limítrofes.',
       questoesRelacionadasIds: ['pcma26-geo-mc-29', 'pcma26-geo-ce-30', 'pcma26-geo-mc-31'],
       miniQuizFixacao: [
         {

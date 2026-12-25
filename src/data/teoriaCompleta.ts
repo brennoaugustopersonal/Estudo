@@ -112,7 +112,7 @@ const TEORIA_BASE_DATA: ModuloDisciplinaTeoria[] = [
           },
         ],
         armadilhaBanca:
-          'A banca costuma afirmar que Imperatriz nasceu em decorrência da ferrovia de Carajás. ERRADO! A ferrovia é da década de 1980; Imperatriz foi fundada no século XIX (1852) via navegação fluvial pelo Rio Tocantins.',
+          'A banca pode afirmar que Imperatriz nasceu em decorrência da ferrovia de Carajás. ERRADO! A ferrovia é da década de 1980; Imperatriz foi fundada no século XIX (1852) via navegação fluvial pelo Rio Tocantins.',
         questoesRelacionadasIds: ['fsadu-gmi-historia-01'],
       },
       {
@@ -201,7 +201,7 @@ const TEORIA_BASE_DATA: ModuloDisciplinaTeoria[] = [
           'Equivalência da Condicional: P → Q <→ ~Q → ~P (Contrapositiva)',
         ],
         resumoDoutrinario:
-          'As questões mais recorrentes de RLM cobram a negação da condicional "Se... então". O candidato deve aplicar a técnica do "MANÉ": Mantém a primeira proposição na íntegra, substitui o "Se... então" pela conjunção "E", e Nega a segunda proposição.',
+          'Um ponto central de RLM é a negação da condicional "Se... então". O candidato deve aplicar a técnica do "MANÉ": Mantém a primeira proposição na íntegra, substitui o "Se... então" pela conjunção "E", e Nega a segunda proposição.',
         mnemonicos: [
           {
             sigla: 'MA-NÉ (Mantém E Nega)',
@@ -210,7 +210,7 @@ const TEORIA_BASE_DATA: ModuloDisciplinaTeoria[] = [
           },
         ],
         armadilhaBanca:
-          'A banca costuma negar "Se chove, fico em casa" dizendo "Se não chove, não fico em casa". ERRADO! A negação de uma condicional NUNCA vira outra condicional.',
+          'A banca pode negar "Se chove, fico em casa" dizendo "Se não chove, não fico em casa". ERRADO! A negação de uma condicional NUNCA vira outra condicional.',
         questoesRelacionadasIds: ['fsadu-rlm-negacao-01'],
       },
     ],
@@ -381,7 +381,7 @@ const TEORIA_BASE_DATA: ModuloDisciplinaTeoria[] = [
         resumoDoutrinario:
           'O flagrante delito divide-se em: 1) Flagrante Próprio (está cometendo ou acabou de cometer); 2) Flagrante Impróprio/Quase-flagrante (é perseguido logo após em situação que faça presumir ser ele o autor); 3) Flagrante Ficto/Presumido (é encontrado logo depois com instrumentos, armas ou objetos que façam presumir ser o autor). Lavrado o flagrante, a autoridade policial tem 24h para entregar a nota de culpa ao preso e encaminhar o auto à justiça e à Defensoria Pública para a audiência de custódia.',
         armadilhaBanca:
-          'A banca costuma trocar a perseguição (impróprio) com o encontro dos objetos (ficto). Memorize: PERSEGUIÇÃO = IMPRÓPRIO; ENCONTRO DOS BENS = FICTO/PRESUMIDO.',
+          'A banca pode trocar a perseguição (impróprio) com o encontro dos objetos (ficto). Memorize: PERSEGUIÇÃO = IMPRÓPRIO; ENCONTRO DOS BENS = FICTO/PRESUMIDO.',
         questoesRelacionadasIds: ['cebraspe-pcma-procpenal-02'],
       },
     ],
@@ -541,7 +541,7 @@ const TEORIA_BASE_DATA: ModuloDisciplinaTeoria[] = [
           },
         ],
         armadilhaBanca:
-          'A banca costuma inserir "subordinação hierárquica às Forças Armadas" ou "natureza militar" entre os princípios. As guardas municipais são civis e subordinadas unicamente ao Prefeito Municipal!',
+          'A banca pode inserir "subordinação hierárquica às Forças Armadas" ou "natureza militar" entre os princípios. As guardas municipais são civis e subordinadas unicamente ao Prefeito Municipal!',
         questoesRelacionadasIds: ['fsadu-gmi-especifica-01'],
       },
     ],
@@ -635,7 +635,7 @@ const TEORIA_BASE_DATA: ModuloDisciplinaTeoria[] = [
           },
         ],
         armadilhaBanca:
-          'A banca costuma definir um ataque que criptografa arquivos e pede resgate e rotulá-lo como spyware. ERRADO: criptografia com pedido de resgate é exclusivamente RANSOMWARE.',
+          'A banca pode definir um ataque que criptografa arquivos e pede resgate e rotulá-lo como spyware. ERRADO: criptografia com pedido de resgate é exclusivamente RANSOMWARE.',
         questoesRelacionadasIds: ['cebraspe-pcma-info-01', 'fsadu-gmi-info-01'],
       },
     ],

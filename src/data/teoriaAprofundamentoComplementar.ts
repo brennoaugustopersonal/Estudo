@@ -334,7 +334,7 @@ export const TEORIA_APROFUNDAMENTO_COMPLEMENTAR: Record<string, ConteudoAprofund
       {
         titulo: '1. Leis de De Morgan e Negações das Proposições Compostas',
         conteudo:
-          'As bancas gostam de transformar frases longas em estruturas lógicas para cobrar negação e equivalência. Domine a tabela fixa: (1) Negação de Conjunção ~(P ∧ Q) ≡ ~P ∨ ~Q ("nega tudo e troca E por OU"); (2) Negação de Disjunção Inclusiva ~(P ∨ Q) ≡ ~P ∧ ~Q ("nega tudo e troca OU por E"); (3) Negação da Condicional ~(P → Q) ≡ P ∧ ~Q (Regra do MANÉ: MAntém a primeira E NEga a segunda — jamais use "se... então" na negação da condicional!); (4) Negação de Bicondicional ~(P ↔ Q) ≡ P ⊻ Q (ou "não P se e somente se Q").',
+          'As bancas podem transformar frases longas em estruturas lógicas para cobrar negação e equivalência. Domine a tabela fixa: (1) Negação de Conjunção ~(P ∧ Q) ≡ ~P ∨ ~Q ("nega tudo e troca E por OU"); (2) Negação de Disjunção Inclusiva ~(P ∨ Q) ≡ ~P ∧ ~Q ("nega tudo e troca OU por E"); (3) Negação da Condicional ~(P → Q) ≡ P ∧ ~Q (Regra do MANÉ: MAntém a primeira E NEga a segunda — jamais use "se... então" na negação da condicional!); (4) Negação de Bicondicional ~(P ↔ Q) ≡ P ⊻ Q (ou "não P se e somente se Q").',
         pontosChave: [
           'Negação do "Todo A é B": NÃO é "Nenhum A é B"! A negação correta usa o quantificador existencial: "Algum A não é B" (ou "Pelo menos um A não é B" / "Existe A que não é B").',
           'Negação do "Algum A é B": "Nenhum A é B" (ou "Todo A não é B").',

@@ -430,7 +430,7 @@ export const ARTIGOS_EXPANSAO_POR_DIPLOMA: Record<string, ArtigoLeiSeca[]> = {
       texto:
         'Considera-se praticado o crime no momento da ação ou omissão, ainda que outro seja o momento do resultado. Considera-se praticado o crime no lugar em que ocorreu a ação ou omissão, no todo ou em parte, bem como onde se produziu ou deveria produzir-se o resultado.',
       grifos: [
-        { trecho: 'momento da ação ou omissão', tipo: 'PEGADINHA', nota: 'Mnemônico LUTA: Lugar = Ubiquidade (art. 6º); Tempo = Atividade (art. 4º). Bancas costumam inverter!' },
+        { trecho: 'momento da ação ou omissão', tipo: 'PEGADINHA', nota: 'Mnemônico LUTA: Lugar = Ubiquidade (art. 6º); Tempo = Atividade (art. 4º). Bancas podem inverter!' },
       ],
       lacunas: ['momento da ação ou omissão', 'no todo ou em parte', 'deveria produzir-se o resultado'],
       disciplinaId: 'dir-penal',

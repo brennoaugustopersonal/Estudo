@@ -112,7 +112,7 @@ export const AULAS_FISICA_DOCENCIA: TopicoTeoriaItem[] = [
     mnemonicos: [['PEB-BHS', 'Planck, Einstein, Bohr, de Broglie, Heisenberg, Schrödinger', 'Ordem da física quântica.'], ['Frequência abre a porta, intensidade enche a sala', 'Efeito fotoelétrico', 'Sem frequência mínima não há elétron.']],
     dicas: ['Para o observador na Terra, o relógio da nave rápida atrasa.', 'Corpo negro ideal absorve toda a radiação e é também o melhor emissor.'],
     pegadinhas: [['A incerteza é da natureza.', 'Atribuí-la à falta de bom aparelho.'], ['Einstein ganhou o Nobel pelo efeito fotoelétrico.', 'Citar a relatividade.'], ['Fusão é a do Sol; fissão, a das usinas atuais.', 'Trocar as duas.']],
-    armadilha: 'Luz muito forte de baixa frequência não arranca elétron. A questão costuma aumentar a intensidade para confundir.',
+    armadilha: 'Luz muito forte de baixa frequência não arranca elétron. A questão pode aumentar a intensidade para confundir.',
     exemplo: { titulo: 'Meia-vida', cenario: 'Uma amostra tem 80 g de um isótopo com meia-vida de 8 dias. Quanto resta após 24 dias?', passos: ['24/8 = 3 meias-vidas.', '80 → 40 → 20 → 10.'], conclusao: 'Restam 10 g do isótopo. O resto virou outro elemento, e não desapareceu.' },
     quiz: [['No efeito fotoelétrico, a energia de cada elétron depende:', ['da intensidade', 'da frequência da luz', 'do tempo de exposição', 'da área do metal'], 1, 'E = h·f.'], ['A equivalência entre massa e energia é:', ['F = m·a', 'E₀ = m·c²', 'E = h·f', 'p = m·v'], 1, 'Consequência da relatividade.']],
   }),

@@ -244,7 +244,7 @@ function montarVariantesJulgamentoLogico(pr: ProposicaoLogica, condicional: stri
     },
     {
       rotulo: 'equivalência disjuntiva NEyMAr',
-      texto: `a proposição "${condicional}" é logicamente equivalente a "não ocorre que ${pr.p} ou ${pr.q}"`,
+      texto: `a proposição "${condicional}" é logicamente equivalente a "não ocorre que ${pr.p}, ou ${pr.q}"`,
       gabarito: 'C',
       fundamento: 'A equivalência disjuntiva é (P → Q) ⇔ (~P ∨ Q): nega a primeira, usa OU e mantém a segunda.',
       armadilha: 'Trocar o conectivo OU por E.',
@@ -276,7 +276,7 @@ function montarVariantesJulgamentoLogico(pr: ProposicaoLogica, condicional: stri
     },
     {
       rotulo: 'dupla negação por De Morgan',
-      texto: `negar que "${pMaiusculo} e não ocorre que ${pr.q}" equivale a afirmar "não ocorre que ${pr.p} ou ${pr.q}"`,
+      texto: `negar que "${pMaiusculo} e não ocorre que ${pr.q}" equivale a afirmar "não ocorre que ${pr.p}, ou ${pr.q}"`,
       gabarito: 'C',
       fundamento: 'Por De Morgan, ~(P ∧ ~Q) equivale a (~P ∨ Q), que também é equivalente à condicional original.',
       armadilha: 'Negar conjunção sem trocar E por OU.',

@@ -82,7 +82,7 @@ export const MODULO_ADMINISTRACAO_ARQUIVOLOGIA: ModuloDisciplinaTeoria = {
           'Engajar o grupo: dirigir.',
           'Comparar e corrigir: controlar.',
         ],
-        conclusao: 'As quatro funções aparecem no mesmo caso; a questão costuma perguntar só uma.',
+        conclusao: 'As quatro funções aparecem no mesmo caso; a questão pode perguntar só uma.',
       },
       quiz: [
         ['Dividir tarefas e atribuir autoridade é função de:', ['Planejamento', 'Organização', 'Direção', 'Controle'], 1, 'Organizar é estruturar trabalho e recursos.'],

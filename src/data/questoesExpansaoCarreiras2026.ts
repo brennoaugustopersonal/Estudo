@@ -257,7 +257,7 @@ const FATOS: FatoCarreira2026[] = [
       ['a Lei nº 13.675/2018 transfere à União o comando operacional das polícias estaduais', 'A lei fala em cooperação e integração; o comando segue com os estados.'],
       ['a Lei nº 13.675/2018 deixa as guardas municipais fora do SUSP', 'As guardas municipais são integrantes operacionais do sistema.'],
     ],
-    explicacao: 'A Lei nº 13.675/2018 instituiu o SUSP e reorganizou a cooperação federativa em segurança pública; seu decreto regulamentador é o nº 9.489/2018, não um diploma revogador.',
+    explicacao: 'A Lei nº 13.675/2018 instituiu o SUSP e reorganizou a cooperação federativa em segurança pública. O Decreto nº 9.489/2018 regulamenta a lei.',
     conceito: 'Lei nº 13.675/2018 = SUSP e integração federativa de segurança pública.',
     armadilha: 'Reduzir o SUSP ao sistema penitenciário ou tratá-lo como extinção dos órgãos estaduais.',
     fonteUrl: FONTES.cf,

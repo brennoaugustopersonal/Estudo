@@ -2,7 +2,7 @@ import type { ModuloDisciplinaTeoria } from '../teoriaCompleta';
 import { aula } from './construtor';
 
 const AVISO_EDITAL =
-  'Vale a lei em vigor na data que o edital fixar. Se ele nada disser, a banca costuma usar a data da publicação do edital: confira antes de decorar o número novo.';
+  'Vale a lei em vigor na data que o edital fixar. Se ele nada disser, a banca pode usar a data da publicação do edital: confira antes de decorar o número novo.';
 
 export const MODULO_ATUALIZACAO_LEGISLATIVA: ModuloDisciplinaTeoria = {
   id: 'atualizacao-legislativa-2025-2026',

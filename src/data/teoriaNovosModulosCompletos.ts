@@ -51,7 +51,7 @@ export const TEORIA_NOVOS_MODULOS_COMPLETOS: ModuloDisciplinaTeoria[] = [
           {
             titulo: '3. Distância de Parada, Tempo de Reação e Efeito do Álcool/Sono',
             conteudo:
-              'A distância total de parada (ΔS_parada) soma duas parcelas de naturezas físicas distintas: ΔS_reação = v₀·t_r (linear com v₀) e ΔS_frenagem = v₀²/(2·μ·g) (quadrática com v₀). Se um motorista embriagado ou distraído ao celular tem seu tempo de reação aumentado de 0,6 s para 1,5 s a 108 km/h (30 m/s), apenas na fase de reação o carro percorre 27 m a mais antes mesmo de tocar o freio — quase dois ônibus urbanos! Por isso, o CEBRASPE costuma explorar a diferença entre afirmar que "a distância de parada é diretamente proporcional à velocidade" (ERRADO: apenas a parcela de reação é linear; a frenagem é quadrática).',
+              'A distância total de parada (ΔS_parada) soma duas parcelas de naturezas físicas distintas: ΔS_reação = v₀·t_r (linear com v₀) e ΔS_frenagem = v₀²/(2·μ·g) (quadrática com v₀). Se um motorista embriagado ou distraído ao celular tem seu tempo de reação aumentado de 0,6 s para 1,5 s a 108 km/h (30 m/s), apenas na fase de reação o carro percorre 27 m a mais antes mesmo de tocar o freio — quase dois ônibus urbanos! Por isso, o CEBRASPE pode explorar a diferença entre afirmar que "a distância de parada é diretamente proporcional à velocidade" (ERRADO: apenas a parcela de reação é linear; a frenagem é quadrática).',
             pontosChave: [
               'Frenagem com travamento de rodas (atrito cinético μ_c) é MENOS eficiente que frenagem ABS (atrito estático μ_e > μ_c).',
               'Lombadas e radares de velocidade média operam com base na razão ΔS / Δt.',
@@ -982,7 +982,7 @@ export const TEORIA_NOVOS_MODULOS_COMPLETOS: ModuloDisciplinaTeoria[] = [
       {
         id: 'le-espanhol-instrumental-prf',
         titulo: 'Espanhol Instrumental: Heterossemânticos (Falsos Amigos) e Conectivos',
-        subtitulo: 'Heterogenéricos, Heterotônicos, Pronomes e Verbos de Alta Incidência no CEBRASPE',
+        subtitulo: 'Heterogenéricos, Heterotônicos, Pronomes e Verbos',
         artigosOuFundamentos: [
           'Falsos amigos clássicos: embarazada (grávida), exquisito (delicioso), oficina (escritório), borrar (apagar), largo (comprido)',
           'Conectivos de oposição: sin embargo, no obstante, aunque, a pesar de, pero',
@@ -990,7 +990,7 @@ export const TEORIA_NOVOS_MODULOS_COMPLETOS: ModuloDisciplinaTeoria[] = [
           'Artigo neutro "LO": nunca acompanha substantivo (substantiva adjetivos/advérbios: lo bueno, lo importante)',
         ],
         resumoDoutrinario:
-          'A proximidade entre o português e o espanhol cria uma falsa sensação de segurança que o CEBRASPE explora sem piedade com os HETEROSSEMÂNTICOS (falsos amigos) e expressões idiomáticas ("en cuanto", "todavía", "mientras tanto").',
+          'A proximidade entre o português e o espanhol cria uma falsa sensação de segurança, quebrada pelos HETEROSSEMÂNTICOS (falsos amigos) e expressões idiomáticas ("en cuanto", "todavía", "mientras tanto").',
         secoesDoutrina: [
           {
             titulo: '1. Heterossemânticos (Falsos Amigos)',
@@ -1160,7 +1160,7 @@ export const TEORIA_NOVOS_MODULOS_COMPLETOS: ModuloDisciplinaTeoria[] = [
             'ERRADO — preposição "to" indica patamar final, não percentual de redução.',
         },
         jurisprudenciaVinculada: [
-          'Relatórios Globais de Segurança Viária (WHO / OMS) e INTERPOL — textos-base recorrentes',
+          'Relatórios Globais de Segurança Viária (WHO / OMS) e INTERPOL — possíveis textos-base',
         ],
         mnemonicos: [
           {

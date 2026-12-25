@@ -92,7 +92,7 @@ export const AULA_CONTRAVENCOES = aula({
     'Lei nº 14.994/2024 (vias de fato contra a mulher)',
   ],
   resumo:
-    'Contravenção é infração penal de menor gravidade, punida com prisão simples ou multa. O que mais cai são as diferenças para o crime: não se pune a tentativa, não se pune o fato ocorrido fora do Brasil e a prisão simples é cumprida sem rigor penitenciário. O segundo ponto é saber o que ainda vale, porque vários artigos foram revogados.',
+    'Contravenção é infração penal de menor gravidade, punida com prisão simples ou multa. Guarde as diferenças para o crime: não se pune a tentativa, não se pune o fato ocorrido fora do Brasil e a prisão simples é cumprida sem rigor penitenciário. O segundo ponto é saber o que ainda vale, porque vários artigos foram revogados.',
   secoes: [
     [
       'Regras gerais',
@@ -472,7 +472,7 @@ export const AULA_DL667_R200 = aula({
     ],
     [
       'Competência das PMs (art. 3º)',
-      'Cabe às polícias militares executar com exclusividade, ressalvadas as missões das Forças Armadas, o policiamento ostensivo fardado; atuar de maneira preventiva, como força de dissuasão, onde se presuma possível a perturbação da ordem; e atuar de maneira repressiva em caso de perturbação, antes do eventual emprego das Forças Armadas. A banca costuma trocar “preventiva” por “repressiva” nessas alíneas.',
+      'Cabe às polícias militares executar com exclusividade, ressalvadas as missões das Forças Armadas, o policiamento ostensivo fardado; atuar de maneira preventiva, como força de dissuasão, onde se presuma possível a perturbação da ordem; e atuar de maneira repressiva em caso de perturbação, antes do eventual emprego das Forças Armadas. A banca pode trocar “preventiva” por “repressiva” nessas alíneas.',
       ['Dissuasão = prevenção. Repressão vem antes das Forças Armadas.'],
     ],
     [

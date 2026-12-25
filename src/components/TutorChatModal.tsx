@@ -39,7 +39,7 @@ function obterSugestoesPorCarreira(concurso: Concurso): string[] {
   }
   if (concurso.categoria === 'FORCAS_ARMADAS') {
     return [
-      'Quais os pontos mais cobrados do Estatuto dos Militares (Lei 6.880/80)?',
+      'Quais os pontos principais do Estatuto dos Militares (Lei 6.880/80)?',
       'Explique a diferença entre hierarquia e disciplina no RDE (Dec. 4.346/02).',
       'Monte um resumo rápido de funções exponenciais e logaritmos para prova militar.',
       'Como funciona a estrutura da redação nas provas de ESA e EsPCEx?',
@@ -54,7 +54,7 @@ function obterSugestoesPorCarreira(concurso: Concurso): string[] {
     return [
       'Qual a diferença entre medidas administrativas e penalidades no CTB?',
       'Explique a recusa ao etilômetro (Art. 165-A) e o Tema 1.079 do STF.',
-      'Quais são os crimes de trânsito do CTB com penas mais cobradas em prova?',
+      'Quais são os crimes de trânsito do CTB e suas penas?',
       'Como funciona o preenchimento do AIT segundo o MBFT (Res. CONTRAN 985/22)?',
     ];
   }

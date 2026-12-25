@@ -174,7 +174,7 @@ export const TEORIA_EXPANSAO_PROFUNDA_1: Record<string, TopicoTeoriaItem[]> = {
         'Estado de Defesa (Art. 136 — decreta primeiro, submete ao Congresso em 24h; até 30d + 30d) x Estado de Sítio (Art. 137 — exige AUTORIZAÇÃO PRÉVIA do Congresso por maioria absoluta)',
       ],
       resumoDoutrinario:
-        'A distinção entre os limites de uma CPI e a cláusula de reserva de jurisdição é questão recorrente na PF e PC: CPI pode quebrar sigilo bancário, fiscal e registros telefônicos (extratos de ligações), mas NUNCA interceptação telefônica (escuta em tempo real), busca e apreensão domiciliar ou prisão preventiva. Quanto às medidas excepcionais, no Estado de Defesa o Presidente decreta e submete ao Congresso em 24h; no Estado de Sítio, solicita autorização prévia do Congresso Nacional.',
+        'A distinção entre os limites de uma CPI e a cláusula de reserva de jurisdição é ponto central: CPI pode quebrar sigilo bancário, fiscal e registros telefônicos (extratos de ligações), mas NUNCA interceptação telefônica (escuta em tempo real), busca e apreensão domiciliar ou prisão preventiva. Quanto às medidas excepcionais, no Estado de Defesa o Presidente decreta e submete ao Congresso em 24h; no Estado de Sítio, solicita autorização prévia do Congresso Nacional.',
       armadilhaBanca:
         'Afirmar que CPI pode autorizar interceptação telefônica ou que Medida Provisória pode tipificar crimes ou criar regras de prisão processual penal (expressamente vedado pelo Art. 62, §1º, I, "b" CF).',
       questoesRelacionadasIds: [],

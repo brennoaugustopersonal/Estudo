@@ -22,7 +22,7 @@ export const CASOS_DISCURSIVOS_EXPANSAO: ProvaDiscursivaCaso[] = [
       { criterio: 'Clareza e Terminologia do CTB', pesoMaximo: 4, descricao: 'Redação técnico-jurídica clara e objetiva.' },
     ],
     dicasRedacaoBanca: [
-      'A vedação de PRD do art. 312-B do CTB é novidade pós-Lei 14.071/20 muito explorada pelo CEBRASPE.',
+      'A vedação de PRD do art. 312-B do CTB foi incluída pela Lei 14.071/20.',
     ],
   },
   {

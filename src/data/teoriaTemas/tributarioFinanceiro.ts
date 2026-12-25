@@ -23,7 +23,7 @@ export const MODULO_TRIBUTARIO_FINANCEIRO: ModuloDisciplinaTeoria = {
         'EC 132/2023: IBS, CBS e Imposto Seletivo, com transição até 2033',
       ],
       resumo:
-        'Tributo não é punição: multa não é tributo, mas a renda de atividade ilícita pode ser tributada. Imposto não depende de contraprestação; taxa depende de poder de polícia ou de serviço específico e divisível. As exceções à anterioridade são o que mais cai, seguidas da diferença entre imunidade (Constituição) e isenção (lei).',
+        'Tributo não é punição: multa não é tributo, mas a renda de atividade ilícita pode ser tributada. Imposto não depende de contraprestação; taxa depende de poder de polícia ou de serviço específico e divisível. Dê atenção às exceções à anterioridade e à diferença entre imunidade (Constituição) e isenção (lei).',
       secoes: [
         [
           'Espécies tributárias',

@@ -1017,7 +1017,7 @@ export const TEORIA_MILITARES_CIENCIAS: ModuloDisciplinaTeoria[] = [
             '1. Dupla (A, B) é igual a (B, A) → Combinação.',
             '2. C(6,2) = (6 × 5) / 2 = 15 duplas distintas.',
           ],
-          conclusaoBanca: 'A banca sempre coloca 30 (Arranjo A(6,2)) como distrator principal!',
+          conclusaoBanca: 'O distrator típico é 30, resultado do arranjo A(6,2).',
         },
         pegadinhasComparadas: [
           {

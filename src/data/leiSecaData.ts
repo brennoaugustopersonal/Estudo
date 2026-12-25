@@ -737,7 +737,7 @@ const DIPLOMAS_LEI_SECA_RAW: DiplomaLegal[] = [
           {
             trecho: 'nível médio completo de escolaridade, idade mínima de 18 anos',
             tipo: 'PEGADINHA',
-            nota: 'A lei federal exige NÍVEL MÉDIO e 18 ANOS (bancas costumam trocar por 21 anos ou nível superior obrigatório).',
+            nota: 'A lei federal exige NÍVEL MÉDIO e 18 ANOS (bancas podem trocar por 21 anos ou nível superior obrigatório).',
           },
           {
             trecho: 'sem limite populacional',
@@ -1191,7 +1191,7 @@ const DIPLOMAS_LEI_SECA_RAW: DiplomaLegal[] = [
           {
             trecho: 'controle interno, exercido por corregedoria',
             tipo: 'PEGADINHA',
-            nota: 'Corregedoria é interna; ouvidoria é externa. Inversão de rótulos é pegadinha recorrente.',
+            nota: 'Corregedoria é interna; ouvidoria é externa. Cuidado com a inversão dos rótulos.',
           },
           {
             trecho: 'ouvidoria independente em relação à direção',

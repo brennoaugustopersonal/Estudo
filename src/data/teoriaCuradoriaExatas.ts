@@ -551,7 +551,7 @@ export const CURADORIA_EXATAS: Record<string, CuradoriaTopicoTeoria> = {
     jurisprudenciaVinculada: [],
     dicasProva: [
       'Oxidação é perda de elétrons (o NOX aumenta); redução é ganho de elétrons (o NOX diminui).',
-      'O agente oxidante sofre redução e o agente redutor sofre oxidação — a banca costuma inverter.',
+      'O agente oxidante sofre redução e o agente redutor sofre oxidação — a banca pode inverter.',
       'Ponto de fulgor: o vapor inflama em contato com chama, mas a chama não se mantém · Ponto de combustão: a chama se mantém · Ponto de ignição: inflama sem chama, só pelo calor.',
     ],
   },

@@ -259,7 +259,7 @@ export const ESQUEMAS_MNEMONICOS_POR_MODULO: Record<string, CentralEsquemasModul
         sigla: '2 - 3 - 4 (Associações)',
         titulo: 'Número Mínimo de Agentes',
         expansao: '2+ = Associação para o tráfico (11.343) | 3+ = Associação criminosa (CP 288) | 4+ = Organização Criminosa (12.850).',
-        gatilhoProva: 'Pegadinha recorrente em PC, PF e PM.',
+        gatilhoProva: 'Troca possível em prova de PC, PF e PM.',
         alertaBanca: 'Tráfico privilegiado (Art. 33 §4º) NÃO é crime hediondo (STF HC 118.533 e LEP Art. 112 §5º)!',
       },
       {

@@ -454,7 +454,7 @@ const BATERIAS: Bateria[] = [
     itens: [
       ['A incerteza quanto ao risco de desastre não impede a adoção de medidas preventivas e mitigadoras.', 'C', 'É o art. 2º, § 2º, da Lei nº 12.608/2012.'],
       ['Compete exclusivamente à União identificar e mapear as áreas de risco de desastre nos municípios.', 'E', 'O art. 8º da Lei nº 12.608/2012 atribui ao município identificar e mapear as áreas de risco e fiscalizá-las.'],
-      ['A Política Nacional de Proteção e Defesa Civil abrange as ações de prevenção, mitigação, preparação, resposta e recuperação.', 'C', 'As cinco ações estão no art. 3º da lei. A banca costuma tirar a mitigação ou a preparação da lista.'],
+      ['A Política Nacional de Proteção e Defesa Civil abrange as ações de prevenção, mitigação, preparação, resposta e recuperação.', 'C', 'As cinco ações estão no art. 3º da lei. A banca pode tirar a mitigação ou a preparação da lista.'],
       ['Na abordagem de vítima de afogamento, entrar na água deve ser a primeira opção do socorrista.', 'E', 'Primeiro tenta-se alcançar ou lançar um flutuador. Entrar na água é o último recurso, com material de apoio.'],
       ['A Lei nº 13.425/2017, sobre prevenção de incêndio em locais de reunião de público, foi motivada pela tragédia da Boate Kiss, em Santa Maria.', 'C', 'O incêndio ocorreu em 27 de janeiro de 2013.'],
     ],
@@ -505,7 +505,7 @@ const BATERIAS: Bateria[] = [
     itens: [
       ['A longitudinalidade é o acompanhamento do usuário pela mesma equipe ao longo do tempo, com vínculo.', 'C', 'É um dos quatro atributos essenciais da atenção primária, ao lado do primeiro contato, da integralidade e da coordenação do cuidado.'],
       ['A notificação compulsória só deve ser feita depois da confirmação laboratorial do caso.', 'E', 'A suspeita já obriga a notificar. Nos casos de notificação imediata, o prazo é de até 24 horas.'],
-      ['O SINASC é alimentado pela Declaração de Nascido Vivo, e o SIM, pela Declaração de Óbito.', 'C', 'Os dois sistemas têm documentos-base próprios; a banca costuma inverter.'],
+      ['O SINASC é alimentado pela Declaração de Nascido Vivo, e o SIM, pela Declaração de Óbito.', 'C', 'Os dois sistemas têm documentos-base próprios; a banca pode inverter.'],
     ],
     multiplas: [
       {

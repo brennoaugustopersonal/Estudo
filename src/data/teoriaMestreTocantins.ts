@@ -180,7 +180,7 @@ export const TEORIA_MESTRE_TOCANTINS: Record<string, ComplementoMestreTopico> = 
       {
         titulo: '4. Ilha do Bananal, Jalapão e Bacia Tocantins–Araguaia',
         conteudo:
-          'O Tocantins abriga três marcos geográficos de altíssima incidência em provas: (1) a ILHA DO BANANAL (no rio Araguaia, sudoeste do estado) — considerada a maior ilha fluvial do mundo (~20 mil km²), onde se localizam o Parque Nacional do Araguaia e terras indígenas (Karajá/Iny e Javaé); (2) o PARQUE ESTADUAL DO JALAPÃO (leste, divisa com BA/PI/MA) — famoso pelas dunas douradas de arenito, fervedouros (nascentes de ressurgência sob pressão) e artesanato de capim-dourado; e (3) a Bacia Hidrográfica do Tocantins–Araguaia, integralmente brasileira, cuja calha principal viabiliza geração hidrelétrica (UHE Luís Eduardo Magalhães/Lajeado, Estreito, Peixe Angical, São Salvador).',
+          'O Tocantins abriga três marcos geográficos: (1) a ILHA DO BANANAL (no rio Araguaia, sudoeste do estado) — considerada a maior ilha fluvial do mundo (~20 mil km²), onde se localizam o Parque Nacional do Araguaia e terras indígenas (Karajá/Iny e Javaé); (2) o PARQUE ESTADUAL DO JALAPÃO (leste, divisa com BA/PI/MA) — famoso pelas dunas douradas de arenito, fervedouros (nascentes de ressurgência sob pressão) e artesanato de capim-dourado; e (3) a Bacia Hidrográfica do Tocantins–Araguaia, integralmente brasileira, cuja calha principal viabiliza geração hidrelétrica (UHE Luís Eduardo Magalhães/Lajeado, Estreito, Peixe Angical, São Salvador).',
         pontosChave: [
           'Ilha do Bananal = maior ilha fluvial do mundo, formada pelo rio Araguaia.',
           'Bacia Tocantins–Araguaia = maior bacia hidrográfica totalmente situada em território brasileiro.',

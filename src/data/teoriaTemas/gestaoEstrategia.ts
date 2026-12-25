@@ -226,7 +226,7 @@ export const AULAS_GESTAO_ESTRATEGIA = [
       ['17-169-2030', '17 objetivos, 169 metas, até 2030', 'Os números da agenda.'],
       ['ITERS', 'Integridade, Transparência, Equidade, Responsabilização, Sustentabilidade', 'Princípios do IBGC.'],
     ],
-    dicas: ['Questão de ESG costuma pedir a classificação de um exemplo.', 'ODS são da ONU e valem para países ricos e pobres.'],
+    dicas: ['Questão de ESG pode pedir a classificação de um exemplo.', 'ODS são da ONU e valem para países ricos e pobres.'],
     pegadinhas: [
       ['A base da pirâmide é econômica.', 'Colocar a filantropia na base.'],
       ['São 17 ODS globais.', 'Dizer que a ONU aprovou 18.'],

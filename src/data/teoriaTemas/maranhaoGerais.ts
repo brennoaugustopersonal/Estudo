@@ -48,7 +48,7 @@ export const AULA_MA_PROVINCIA = aula({
   },
   mnemonicos: [
     ['55-23-31-38', 'Companhia, Adesão, Setembrada, Balaiada', '1755, 1823, 1831 e 1838: a linha do tempo entre Pombal e a Regência.'],
-    ['28/7', 'Vinte e oito de julho', 'A data da adesão à Independência. É a que mais cai.'],
+    ['28/7', 'Vinte e oito de julho', 'A data da adesão à Independência.'],
   ],
   dicas: ['Se o enunciado fala em algodão e Inglaterra, o século é o XVIII.', 'Se fala em bem-te-vis e cabanos, já é a Regência.'],
   pegadinhas: [
