@@ -299,7 +299,7 @@ export interface UnidadeDidatica {
     glossarioTermos: { termo: string; definicao: string }[];
   };
   desenvolvimento: {
-    regrasEssenciais: { titulo: string; descricao: string; dispositivoLegal?: string; exemplos: { correto: string; incorreto: string; explicacao: string }[] }[];
+    regrasEssenciais: { titulo: string; descricao: string; dispositivoLegal?: string; exemplos: { correto: string; /** Ausente nos casos facultativos, em que as duas formas valem. */ incorreto?: string; explicacao: string }[] }[];
     tabelasComparativas: { titulo: string; colunas: string[]; linhas: string[][] }[];
   };
   metodoPassoAPasso: {

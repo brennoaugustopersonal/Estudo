@@ -158,6 +158,15 @@ const SEAP_MA: TafDoEdital = {
   regra: 'O teste é eliminatório. Na barra e no abdominal há segunda tentativa, depois de ao menos dez minutos. A corrida tem tentativa única.',
 };
 
+/** PMTO 2025 (FGV): o Anexo V é igual nos editais de Oficial e de Soldado. */
+const TO_PM: TafDoEdital = {
+  testes: [
+    ['flexibilidade', 30, 33], ['flexao', 32, 35], ['natacao50', 60, 65], ['barraDinamica', 5, 2],
+    ['abdominal', 34, 32, { nome: 'Abdominal supra em 1 minuto' }], ['corrida12', 2350, 2050],
+  ],
+  regra: 'Índices para quem tem até 25 anos. A partir de 26 anos, o edital exige um pouco menos: na corrida, por exemplo, 2.300 m (homens) e 2.000 m (mulheres).',
+};
+
 export const TAF_DOS_EDITAIS: Record<string, TafDoEdital> = {
   // Prefeitura de Imperatriz: Guarda (2018) e Agente de Trânsito (2019)
   'gmi-imperatriz': {
@@ -195,12 +204,8 @@ export const TAF_DOS_EDITAIS: Record<string, TafDoEdital> = {
     ],
     regra: 'O edital exige 18 pontos na soma dos seis testes, sem zero em nenhum. A meta mostrada é a de 3 pontos por teste, que chega a esse total.',
   },
-  'cfo-pmto': {
-    testes: [
-      ['flexibilidade', 30, 33], ['flexao', 32, 35], ['natacao50', 60, 65], ['barraDinamica', 5, 2],
-      ['abdominal', 34, 32, { nome: 'Abdominal supra em 1 minuto' }], ['corrida12', 2350, 2050],
-    ],
-  },
+  'cfo-pmto': TO_PM,
+  'pmto-soldado': TO_PM,
   'cbmto-soldado': TO_BM,
   'cfo-cbmto': TO_BM,
 

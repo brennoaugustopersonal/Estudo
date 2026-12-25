@@ -196,7 +196,7 @@ export const TEORIA_ENFERMAGEM_SUTRAN: ModuloDisciplinaTeoria[] = [
           },
         ],
         tabelaComparativa: {
-          titulo: 'Sistemas Nacionais de Informação em Saúde (Mais Cobrados)',
+          titulo: 'Sistemas Nacionais de Informação em Saúde (Mais importantes)',
           colunas: ['Sigla', 'Nome / Finalidade', 'Documento-Base Principal'],
           linhas: [
             ['SINAN', 'Agravos de Notificação Compulsória', 'Ficha Individual de Notificação / Investigação'],
@@ -565,7 +565,7 @@ export const TEORIA_ENFERMAGEM_SUTRAN: ModuloDisciplinaTeoria[] = [
           {
             titulo: '2. Precauções Baseadas na Transmissão (Contato, Gotículas e Aerossóis)',
             conteudo:
-              'Esta é a tabela mais cobrada em concursos de Enfermagem. Precaução de CONTATO (MRSA, escabiose, pediculose, diarreia por C. difficile, KPC): luva de procedimento e avental ao entrar em contato com o paciente/leito. Precaução para GOTÍCULAS (> 5 micrômetros, atingem até 1–1,5 metro): máscara cirúrgica (no profissional e no paciente durante transporte) — clássicos: meningite meningocócica, coqueluche, difteria, influenza, caxumba e rubéola. Precaução para AEROSSÓIS (≤ 5 micrômetros, ficam suspensos no ar por horas e alcançam longas distâncias): máscara N95/PFF2 para o profissional, máscara cirúrgica para o paciente durante transporte e quarto privativo com porta fechada e pressão negativa — clássicos: tuberculose pulmonar/laríngea, sarampo, varicela (catapora) e herpes-zóster disseminado.',
+              'Esta é a tabela mais importante em concursos de Enfermagem. Precaução de CONTATO (MRSA, escabiose, pediculose, diarreia por C. difficile, KPC): luva de procedimento e avental ao entrar em contato com o paciente/leito. Precaução para GOTÍCULAS (> 5 micrômetros, atingem até 1–1,5 metro): máscara cirúrgica (no profissional e no paciente durante transporte) — clássicos: meningite meningocócica, coqueluche, difteria, influenza, caxumba e rubéola. Precaução para AEROSSÓIS (≤ 5 micrômetros, ficam suspensos no ar por horas e alcançam longas distâncias): máscara N95/PFF2 para o profissional, máscara cirúrgica para o paciente durante transporte e quarto privativo com porta fechada e pressão negativa — clássicos: tuberculose pulmonar/laríngea, sarampo, varicela (catapora) e herpes-zóster disseminado.',
             pontosChave: [
               'AEROSSÓIS (T-S-V): Tuberculose, Sarampo e Varicela -> máscara N95/PFF2 + pressão negativa.',
               'GOTÍCULAS: Meningite, Influenza, Coqueluche, Caxumba, Rubéola -> máscara cirúrgica.',
@@ -711,7 +711,7 @@ export const TEORIA_ENFERMAGEM_SUTRAN: ModuloDisciplinaTeoria[] = [
           {
             titulo: '4. Intervalos, Vacinas Vivas vs Inativadas e Contraindicações Reais',
             conteudo:
-              'Vacinas inativadas (Hepatite B, DTP, Penta, VIP, Influenza, HPV, dTpa) podem ser aplicadas simultaneamente ou em qualquer intervalo com outras vacinas. Entre as vivas atenuadas injetáveis, a regra é aplicar no mesmo dia ou esperar 30 dias. A exceção é a mais cobrada: em menores de 2 anos, Tríplice Viral (ou Tetra Viral) e Febre Amarela NÃO são aplicadas no mesmo dia. Espera-se 30 dias entre elas, salvo emergência epidemiológica. Não são contraindicações reais: febre baixa, resfriado comum, diarreia leve, desnutrição, uso de antibiótico comum ou prematuridade clinicamente estável.',
+              'Vacinas inativadas (Hepatite B, DTP, Penta, VIP, Influenza, HPV, dTpa) podem ser aplicadas simultaneamente ou em qualquer intervalo com outras vacinas. Entre as vivas atenuadas injetáveis, a regra é aplicar no mesmo dia ou esperar 30 dias. A exceção é a mais importante: em menores de 2 anos, Tríplice Viral (ou Tetra Viral) e Febre Amarela NÃO são aplicadas no mesmo dia. Espera-se 30 dias entre elas, salvo emergência epidemiológica. Não são contraindicações reais: febre baixa, resfriado comum, diarreia leve, desnutrição, uso de antibiótico comum ou prematuridade clinicamente estável.',
             pontosChave: [
               'Esquema vacinal atrasado: NUNCA reiniciar do zero — apenas completar doses faltantes.',
               'Febre baixa / resfriado / antibiótico comum NÃO contraindicam vacinação!',
@@ -719,7 +719,7 @@ export const TEORIA_ENFERMAGEM_SUTRAN: ModuloDisciplinaTeoria[] = [
           },
         ],
         tabelaComparativa: {
-          titulo: 'Mapa Rápido das Vacinas Mais Cobradas (PNI)',
+          titulo: 'Mapa Rápido das Vacinas Mais importantes (PNI)',
           colunas: ['Vacina', 'Via / Local', 'Tipo', 'Idade / Destaque'],
           linhas: [
             ['BCG', 'ID (deltoide direito)', 'Viva atenuada', 'Ao nascer (dose única)'],
@@ -733,7 +733,7 @@ export const TEORIA_ENFERMAGEM_SUTRAN: ModuloDisciplinaTeoria[] = [
           {
             sigla: '2 a 8 (ideal 5)',
             significado: '+2 °C a +8 °C na sala local da Rede de Frio',
-            aplicacao: 'Valor mais cobrado em concursos municipais de saúde.',
+            aplicacao: 'Valor mais importante em concursos municipais de saúde.',
           },
           {
             sigla: 'B-D-I (BCG)',

@@ -135,7 +135,7 @@ export const AULAS_PORTUGUES: TopicoTeoriaItem[] = [
     },
     mnemonicos: [
       ['NaDEIA', 'NArrar, Descrever, Expor, Injungir (instruir) e Argumentar', 'Os cinco tipos textuais.'],
-      ['Tem COMO, é COMparação', 'Com conectivo, comparação; sem, metáfora', 'Resolve a dupla mais cobrada.'],
+      ['Tem COMO, é COMparação', 'Com conectivo, comparação; sem, metáfora', 'Resolve a dupla mais importante.'],
     ],
     dicas: [
       'Imperativo dirigido ao leitor: injuntivo e conativo.',
@@ -296,7 +296,7 @@ export const AULAS_INFORMATICA: TopicoTeoriaItem[] = [
     },
     mnemonicos: [
       ['Word fala português; Writer fala inglês', 'N de Negrito e T de Tudo; B de Bold e A de All', 'Lógica dos atalhos.'],
-      ['TRANSição TRANSfere de slide', 'Animação mexe com objeto', 'Diferença mais cobrada em apresentações.'],
+      ['TRANSição TRANSfere de slide', 'Animação mexe com objeto', 'Diferença mais importante em apresentações.'],
     ],
     dicas: [
       'Mudou só uma parte do documento? A resposta passa por quebra de seção.',

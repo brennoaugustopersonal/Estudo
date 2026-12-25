@@ -78,7 +78,7 @@ export const QUESTOES_SUTRAN_ENFERMAGEM: Questao[] = [
     historicoAlteracao: 'Questão inédita alinhada ao Art. 199, §§ 1º e 2º da CRFB/1988.',
     foiAnulada: false,
     explicacao:
-      'O artigo 199, § 1º da Constituição Federal estabelece expressamente que as instituições privadas poderão participar de forma COMPLEMENTAR do SUS, segundo diretrizes deste, mediante contrato de direito público ou convênio, tendo preferência as entidades filantrópicas e as sem fins lucrativos. Ademais, o § 2º proíbe a destinação de recursos públicos para auxílios ou subvenções às instituições privadas com fins lucrativos. Esse dispositivo é campeão de cobrança em concursos municipais de saúde porque testa se o candidato diferencia "livre à iniciativa privada" (caput) de "participação complementar no SUS" (§ 1º).',
+      'O artigo 199, § 1º da Constituição Federal estabelece expressamente que as instituições privadas poderão participar de forma COMPLEMENTAR do SUS, segundo diretrizes deste, mediante contrato de direito público ou convênio, tendo preferência as entidades filantrópicas e as sem fins lucrativos. Ademais, o § 2º proíbe a destinação de recursos públicos para auxílios ou subvenções às instituições privadas com fins lucrativos. Esse dispositivo testa se o candidato diferencia "livre à iniciativa privada" (caput) de "participação complementar no SUS" (§ 1º).',
     justificativaAlternativas: {
       A: 'INCORRETA. A participação é complementar, nunca substitutiva ou prioritária.',
       B: 'CORRETA. Literalidade exata do Art. 199, § 1º da Constituição Federal.',

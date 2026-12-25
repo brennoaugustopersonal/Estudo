@@ -131,7 +131,7 @@ export const AULA_CONTRAVENCOES = aula({
     ],
   },
   mnemonicos: [
-    ['SEM TEN-EX', 'Contravenção: SEM TENtativa punível e SEM EXtraterritorialidade', 'As duas diferenças mais cobradas.'],
+    ['SEM TEN-EX', 'Contravenção: SEM TENtativa punível e SEM EXtraterritorialidade', 'As duas diferenças mais importantes.'],
     ['CRI→CON sim, CON→CRI não', 'CRIme antes de CONtravenção gera reincidência; CONtravenção antes de CRIme não gera', 'Leia na ordem dos fatos.'],
   ],
   dicas: [

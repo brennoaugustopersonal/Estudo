@@ -542,7 +542,7 @@ export const TEORIA_NOVOS_MODULOS_COMPLETOS: ModuloDisciplinaTeoria[] = [
           {
             titulo: '2. Principais Deveres vs. Principais Vedações (Seções II e III)',
             conteudo:
-              'Entre os deveres fundamentais destacam-se: desempenhar a tempo as atribuições; ser probo, reto, leal e justo; tratar cuidadosamente os usuários, aperfeiçoando o processo de comunicação; ter consciência de que seu trabalho é regido por princípios éticos que se materializam na adequada prestação dos serviços; comunicar imediatamente a superiores qualquer ato contrário ao interesse público; e ser assíduo e frequente. Entre as VEDAÇÕES mais cobradas em prova: usar o cargo para obter favorecimento para si ou outrem; prejudicar deliberadamente a reputação de outros servidores; ser conivente com erro ou infração; usar artifícios para procrastinar o exercício regular de direito; deixar de utilizar os avanços técnicos/científicos ao seu alcance; apresentar-se embriagado no serviço OU habitualmente fora dele; e exercer atividade profissional aética.',
+              'Entre os deveres fundamentais destacam-se: desempenhar a tempo as atribuições; ser probo, reto, leal e justo; tratar cuidadosamente os usuários, aperfeiçoando o processo de comunicação; ter consciência de que seu trabalho é regido por princípios éticos que se materializam na adequada prestação dos serviços; comunicar imediatamente a superiores qualquer ato contrário ao interesse público; e ser assíduo e frequente. Entre as VEDAÇÕES mais importantes em prova: usar o cargo para obter favorecimento para si ou outrem; prejudicar deliberadamente a reputação de outros servidores; ser conivente com erro ou infração; usar artifícios para procrastinar o exercício regular de direito; deixar de utilizar os avanços técnicos/científicos ao seu alcance; apresentar-se embriagado no serviço OU habitualmente fora dele; e exercer atividade profissional aética.',
             pontosChave: [
               'Atenção: apresentar-se embriagado HABITUALMENTE fora do serviço também é vedação ética (item clássico CEBRASPE)!',
               'Deixar o cidadão esperando em filas ou causar atraso injustificado é considerado grave dano moral.',
@@ -551,7 +551,7 @@ export const TEORIA_NOVOS_MODULOS_COMPLETOS: ModuloDisciplinaTeoria[] = [
           {
             titulo: '3. Comissão de Ética, Penalidade de Censura e Decreto nº 6.029/2007',
             conteudo:
-              'O item XXII é o mais cobrado de todo o decreto: a pena aplicável ao servidor público pela Comissão de Ética é EXCLUSIVAMENTE a CENSURA e sua fundamentação constará do respectivo parecer, assinado por todos os seus integrantes, com ciência do faltoso. A Comissão de Ética NÃO aplica advertência, suspensão, demissão ou cassação de aposentadoria (competências do PAD/Lei 8.112/90). Segundo o Decreto nº 6.029/2007 (Sistema de Gestão da Ética), cada comissão é integrada por 3 membros titulares e 3 suplentes, com mandatos não coincidentes de 3 anos.',
+              'O item XXII é o mais importante de todo o decreto: a pena aplicável ao servidor público pela Comissão de Ética é EXCLUSIVAMENTE a CENSURA e sua fundamentação constará do respectivo parecer, assinado por todos os seus integrantes, com ciência do faltoso. A Comissão de Ética NÃO aplica advertência, suspensão, demissão ou cassação de aposentadoria (competências do PAD/Lei 8.112/90). Segundo o Decreto nº 6.029/2007 (Sistema de Gestão da Ética), cada comissão é integrada por 3 membros titulares e 3 suplentes, com mandatos não coincidentes de 3 anos.',
             pontosChave: [
               'Procedimento ético é reservado até conclusão final, depois torna-se público.',
               'O parecer da Comissão é encaminhado para ciência dos órgãos de gestão de pessoas (pode pesar em promoções/comissões), mas NÃO substitui processo disciplinar.',
@@ -712,7 +712,7 @@ export const TEORIA_NOVOS_MODULOS_COMPLETOS: ModuloDisciplinaTeoria[] = [
           {
             sigla: 'U-S-R = 25-15-5',
             significado: 'Ultrassecreta (25 anos), Secreta (15 anos), Reservada (5 anos)',
-            aplicacao: 'Prazos literais mais cobrados da LAI em carreiras federais.',
+            aplicacao: 'Prazos literais mais importantes da LAI em carreiras federais.',
           },
         ],
         dicasProva: [
@@ -890,7 +890,7 @@ export const TEORIA_NOVOS_MODULOS_COMPLETOS: ModuloDisciplinaTeoria[] = [
             ],
           },
           {
-            titulo: '2. Falsos Cognatos (False Friends) Mais Cobrados',
+            titulo: '2. Falsos Cognatos (False Friends) Mais importantes',
             conteudo:
               'Falsos cognatos são palavras parecidas com o português, mas com significado diferente: ACTUALLY = na verdade (não "atualmente", que é currently); PRETEND = fingir (não "pretender", que é intend); PUSH = empurrar (não "puxar", que é pull); PARENTS = pai e mãe (não "parentes", que são relatives); RESUME = retomar/reiniciar (não "resumir", que é summarize); ATTEND = comparecer/frequentar (não "atender", que é answer/assist); DATA = dados (plural de datum, não "data" de calendário, que é date); POLICY = política pública/diretriz (não "polícia", que é police); REALIZE = perceber (não "realizar", que é accomplish); SUPPORT = apoiar (não "suportar/tolerar", que é endure/stand).',
             pontosChave: [
@@ -1596,7 +1596,7 @@ export const TEORIA_NOVOS_MODULOS_COMPLETOS: ModuloDisciplinaTeoria[] = [
           'Plano Nacional de Segurança Pública e Defesa Social: duração de 10 anos (art. 22, § 2º)',
         ],
         resumoDoutrinario:
-          'A Lei nº 13.675/2018 é cada vez mais cobrada em Guardas Municipais, Polícias Penais, PM, PC e PRF porque consagrou a integração operacional de TODO o sistema — incluindo expressamente guardas municipais e agentes de trânsito como integrantes operacionais do SUSP!',
+          'A Lei nº 13.675/2018 é cada vez mais importante em Guardas Municipais, Polícias Penais, PM, PC e PRF porque consagrou a integração operacional de TODO o sistema — incluindo expressamente guardas municipais e agentes de trânsito como integrantes operacionais do SUSP!',
         secoesDoutrina: [
           {
             titulo: '1. Estrutura do SUSP: Estratégicos vs. Operacionais (Art. 9º)',
@@ -1704,7 +1704,7 @@ export const TEORIA_NOVOS_MODULOS_COMPLETOS: ModuloDisciplinaTeoria[] = [
           'Cifra negra (crimes não notificados/não resolvidos), cifra dourada (colarinho branco) e cifra cinza (resolvidos no juizado/mediação)',
         ],
         resumoDoutrinario:
-          'Tema clássico em Polícia Civil (PCMA/PC-TO) e Polícia Penal: a Criminologia estuda o crime como fenômeno empírico real (não apenas como norma penal). As bancas adoram trocar a Escola Clássica pela Positiva e confundir as teorias de consenso (Ecologia, Anomia, Associação Diferencial, Subcultura) com as de conflito (Labeling Approach e Criminologia Crítica).',
+          'Tema clássico em Polícia Civil (PCMA/PC-TO) e Polícia Penal: a Criminologia estuda o crime como fenômeno empírico real (não apenas como norma penal). Cuidado para não trocar a Escola Clássica pela Positiva nem confundir as teorias de consenso (Ecologia, Anomia, Associação Diferencial, Subcultura) com as de conflito (Labeling Approach e Criminologia Crítica).',
         secoesDoutrina: [
           {
             titulo: '1. Conceito, Método e os 4 Objetos da Criminologia',

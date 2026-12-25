@@ -23,25 +23,25 @@ export const GuardaMunicipalModule: React.FC = () => {
       titulo: 'Caso 1: Fiscalização e Autuação de Trânsito em Via Municipal',
       situacao: 'Guarda Municipal flagra condutor avançando sinal vermelho em cruzamento da Av. Bernardo Sayão e lavra Auto de Infração de Trânsito (AIT).',
       constitucional: true,
-      fundamento: 'CONSTITUCIONAL E LEGÍTIMO. O STF fixou no Tema 472 (RE 658.570) e no art. 5º, VI da Lei 13.022/14 que a Guarda Municipal possui competência de trânsito para fiscalizar e autuar condutores nas vias municipais.',
+      fundamento: 'CONSTITUCIONAL E LEGÍTIMO. O art. 5º, VI, da Lei 13.022/14 permite dar à guarda competência de trânsito, e o STF confirmou no Tema 472 (RE 658.570) que ela pode exercer o poder de polícia de trânsito, inclusive aplicando multa.',
     },
     {
       titulo: 'Caso 2: Prisão em Flagrante por Roubo a Transeunte',
       situacao: 'Durante patrulhamento preventivo, a equipe da Guarda presencia assalto com faca e efetua a prisão em flagrante do autor, conduzindo-o à Delegacia de Polícia Civil.',
       constitucional: true,
-      fundamento: 'CONSTITUCIONAL E OBRIGATÓRIO. Art. 301 do CPP c/c Art. 5º, XIV da Lei 13.022/14. As guardas municipais têm o dever de agir no flagrante delito, preservando o local e apresentando o autor à autoridade de polícia judiciária.',
+      fundamento: 'CONSTITUCIONAL. Art. 301 do CPP c/c art. 5º, XIV, da Lei 13.022/14: diante do flagrante, a guarda encaminha o autor ao delegado e preserva o local quando possível. No Tema 656, o STF reconheceu que ela pode fazer policiamento ostensivo e comunitário no Município.',
     },
     {
-      titulo: 'Caso 3: Investigação Preliminar e Cumprimento de Mandado de Prisão Preventiva sem Flagrante',
-      situacao: 'Guarda Municipal instaura investigação secreta por iniciativa própria, realiza interceptação telefônica e invade domicílio sem flagrante para cumprir mandado expedido por juiz.',
+      titulo: 'Caso 3: Investigação Criminal Conduzida pela Guarda',
+      situacao: 'Guarda Municipal instaura investigação secreta por iniciativa própria, intercepta telefones sem ordem judicial e entra em uma casa sem mandado e sem flagrante.',
       constitucional: false,
-      fundamento: 'INCONSTITUCIONAL / ILEGAL. A atividade de polícia judiciária e investigação de crimes comuns pertence com exclusividade à Polícia Civil (art. 144, § 4º da CF). A Guarda Municipal exerce patrulhamento preventivo e comunitário, não tendo atribuição de investigação preliminar ou inquérito.',
+      fundamento: 'INCONSTITUCIONAL. A apuração de crimes comuns cabe à Polícia Civil, ressalvada a competência da União (art. 144, § 4º, da CF), e o Tema 656 do STF exclui da guarda qualquer atividade de polícia judiciária. Interceptação telefônica exige ordem judicial (art. 5º, XII) e a casa é inviolável (art. 5º, XI).',
     },
     {
       titulo: 'Caso 4: Porte de Arma de Fogo Fora do Horário de Serviço',
       situacao: 'Guarda Municipal de cidade com 40.000 habitantes porta sua arma de fogo institucional em seu momento de folga e lazer.',
       constitucional: true,
-      fundamento: 'CONSTITUCIONAL. O STF declarou inconstitucionais os incisos III e IV do art. 6º do Estatuto do Desarmamento (ADIs 5.948 e 5.538). O porte de arma é garantido a todos os guardas municipais em serviço e fora dele, independentemente do número de habitantes do município.',
+      fundamento: 'CONSTITUCIONAL. Na ADC 38 e nas ADIs 5.538 e 5.948, o STF derrubou o limite por número de habitantes do art. 6º, III e IV, do Estatuto do Desarmamento. O guarda pode portar a arma em serviço e fora dele, desde que cumpridas a formação e as regras de controle do art. 6º, § 3º.',
     },
   ];
 

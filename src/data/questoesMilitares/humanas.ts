@@ -7,7 +7,7 @@ export const BATERIAS_HUMANAS: BateriaDeAula[] = [
     aula: 'port-literatura-escolas', disciplina: 'portugues',
     fonte: ['Academia Brasileira de Letras', 'https://www.academia.org.br/'],
     itens: [
-      ['O Barroco brasileiro explora oposições, como corpo e alma, com antíteses e paradoxos.', 'C', 'Gregório de Matos e padre Antônio Vieira são os nomes mais cobrados.'],
+      ['O Barroco brasileiro explora oposições, como corpo e alma, com antíteses e paradoxos.', 'C', 'Gregório de Matos e padre Antônio Vieira são os nomes mais importantes.'],
       ['O Arcadismo valoriza o conflito religioso e a linguagem rebuscada.', 'E', 'Essas marcas são do Barroco. O Arcadismo busca equilíbrio, simplicidade e vida no campo.'],
       ['A terceira geração romântica, ou condoreira, tem em Castro Alves a poesia de denúncia da escravidão.', 'C', 'O Navio Negreiro e Vozes d’África são exemplos.'],
       ['O Cortiço, de Aluísio Azevedo, é obra do Romantismo.', 'E', 'É romance naturalista: o meio e o instinto determinam as personagens.'],

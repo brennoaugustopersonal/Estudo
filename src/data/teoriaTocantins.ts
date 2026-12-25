@@ -712,7 +712,7 @@ export const TEORIA_MODULOS_TOCANTINS: ModuloDisciplinaTeoria[] = [
           },
         ],
         dicasProva: [
-          'Atualizações de 2024 (Lei 14.994) são as mais cobradas em 2026/2027 — revise especialmente art. 121-A CP e art. 24-A LMP.',
+          'Atualizações de 2024 (Lei 14.994) são as mais importantes em 2026/2027 — revise especialmente art. 121-A CP e art. 24-A LMP.',
         ],
         pegadinhasComparadas: [
           {

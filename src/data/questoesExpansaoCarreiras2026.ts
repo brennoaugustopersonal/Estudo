@@ -417,7 +417,7 @@ const FATOS: FatoCarreira2026[] = [
       ['é princípio mínimo a apuração das infrações penais no município', 'A apuração de infrações penais cabe à polícia judiciária.'],
       ['é princípio mínimo o patrulhamento repressivo das fronteiras', 'O patrulhamento previsto na lei é preventivo e local.'],
     ],
-    explicacao: 'O art. 3º da Lei nº 13.022/2014 enumera cinco princípios mínimos. A fórmula mais cobrada junta direitos humanos, preservação da vida, prevenção, evolução social e uso progressivo da força.',
+    explicacao: 'O art. 3º da Lei nº 13.022/2014 enumera cinco princípios mínimos. A fórmula mais importante junta direitos humanos, preservação da vida, prevenção, evolução social e uso progressivo da força.',
     conceito: 'Art. 3º: direitos humanos, vida, prevenção, evolução social e uso progressivo da força.',
     armadilha: 'Trocar uso progressivo por uso máximo/imediato ou remover prevenção do patrulhamento.',
     fonteUrl: FONTES.lei13022,

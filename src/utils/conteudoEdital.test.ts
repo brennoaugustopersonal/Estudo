@@ -145,3 +145,14 @@ test('bancas têm filtros sem sobreposição e distinguem treino, recortes e aus
   assert.ok(provas.totalQuestoesBanco > provas.questoesReaisOficiais);
   assert.match(calcularRaioXBanca('marinha', [], []).vereditoTatico, /Sem questões/);
 });
+
+test('o conteúdo não inventa frequência de cobrança nem taxa de acerto', () => {
+  const invencao = /cai todo ano|cai em toda prova|despencam? (em|na)|campeã\S* de cobrança|bancas? ador\w+|100% de rigor|(mais da metade|\d{2} ?%) d[ao]s (itens|questões) d[aeo] (prova|banca|cebraspe|fgv|fcc)|acerte? \d{2} ?%/i;
+  const textos = [
+    ...TEORIA_COMPLETA_DATA.map((m) => [m.id, JSON.stringify(m)]),
+    ...QUESTOES_DATA.filter((q) => q.tipo !== 'REAL').map((q) => [q.id, `${q.explicacao} ${q.armadilhaIdentificada} ${q.estrategiaResolucao}`]),
+    ...Object.entries(PERFIS_BANCAS).map(([id, p]) => [id, JSON.stringify(p)]),
+  ];
+  const achados = textos.flatMap(([id, t]) => { const m = t.match(invencao); return m ? [`${id}: ${m[0]}`] : []; });
+  assert.deepEqual(achados, []);
+});

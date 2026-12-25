@@ -317,7 +317,7 @@ export const AULAS_GESTAO_ESTRATEGIA = [
       ],
     },
     mnemonicos: [
-      ['PP = C × TR + ES', 'Consumo x Tempo de Reposição + Estoque de Segurança', 'A conta mais cobrada de materiais.'],
+      ['PP = C × TR + ES', 'Consumo x Tempo de Reposição + Estoque de Segurança', 'A conta mais importante de materiais.'],
       ['ABC é valor; XYZ é vital', 'Valor de consumo x criticidade', 'Não misture as duas classificações.'],
     ],
     dicas: ['Confira se o consumo e o prazo estão na mesma unidade (dia ou mês).', 'Giro alto significa estoque renovado mais vezes.'],

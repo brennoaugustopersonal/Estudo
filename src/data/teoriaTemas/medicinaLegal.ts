@@ -74,7 +74,7 @@ export const MODULO_MEDICINA_LEGAL: ModuloDisciplinaTeoria = {
       },
       mnemonicos: [
         ['CoGaCoE', 'Coloração, Gasosa, Coliquativa e Esqueletização', 'Ordem das fases da putrefação.'],
-        ['Múmia no deserto, sabão no brejo', 'Mumificação = seco e ventilado; saponificação = úmido e sem ar', 'Separa os dois fenômenos conservadores mais cobrados.'],
+        ['Múmia no deserto, sabão no brejo', 'Mumificação = seco e ventilado; saponificação = úmido e sem ar', 'Separa os dois fenômenos conservadores mais importantes.'],
       ],
       dicas: [
         'Livor em local incompatível com a posição do corpo é o jeito clássico de a banca descrever um cadáver movido.',
@@ -306,7 +306,7 @@ export const MODULO_MEDICINA_LEGAL: ModuloDisciplinaTeoria = {
         ],
         [
           'Infanticídio e docimasias',
-          'As docimasias provam que houve respiração. A mais cobrada é a hidrostática de Galeno: fragmentos do pulmão são postos na água; se flutuam, o pulmão respirou. O resultado pode ser falseado por putrefação (gases) ou por manobras de ressuscitação. A docimasia histológica observa os alvéolos abertos; a gastrointestinal de Breslau procura ar no tubo digestivo; a auricular procura ar no ouvido médio. Sem vida, o fato pode ser crime impossível ou natimorto, não infanticídio.',
+          'As docimasias provam que houve respiração. A mais importante é a hidrostática de Galeno: fragmentos do pulmão são postos na água; se flutuam, o pulmão respirou. O resultado pode ser falseado por putrefação (gases) ou por manobras de ressuscitação. A docimasia histológica observa os alvéolos abertos; a gastrointestinal de Breslau procura ar no tubo digestivo; a auricular procura ar no ouvido médio. Sem vida, o fato pode ser crime impossível ou natimorto, não infanticídio.',
           ['Docimasia de Galeno positiva: pulmão flutua, houve respiração.', 'Infanticídio exige dolo; morte por descuido é homicídio culposo.'],
         ],
         [

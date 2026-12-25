@@ -25,9 +25,9 @@ export const EstatutoMAModule: React.FC = () => {
       titulo: 'Cenário 1: Nomeação do Concurso da PCMA',
       descricao: 'O candidato foi nomeado no Diário Oficial do Estado do Maranhão no dia 1º de março.',
       pergunta: 'Qual o prazo legal para a posse e o que ocorre se não comparecer?',
-      respostaCorreta: 'Posse em até 30 dias (prorrogável por mais 30). Se não tomar posse, o ato de nomeação torna-se sem efeito (não há demissão nem exoneração).',
-      instituto: 'Nomeação (Única forma originária de provimento)',
-      artigo: 'Art. 18 da Lei Estadual 6.107/94',
+      respostaCorreta: 'Posse em até 30 dias da publicação (prorrogável por mais 30, a pedido). Se não tomar posse, o ato de nomeação torna-se sem efeito (não há demissão nem exoneração).',
+      instituto: 'Nomeação e posse',
+      artigo: 'Art. 17, §§ 1º e 6º, da Lei Estadual 6.107/94',
     },
     {
       titulo: 'Cenário 2: Servidor Empossado que não entra em Exercício',
@@ -41,17 +41,17 @@ export const EstatutoMAModule: React.FC = () => {
       titulo: 'Cenário 3: Anulação Judicial da Demissão de Policial Estável',
       descricao: 'Servidor estável demitido injustamente obtém sentença transitada em julgado anulando o processo administrativo disciplinar.',
       pergunta: 'Qual a forma derivada de provimento e quais os efeitos financeiros?',
-      respostaCorreta: 'REINTEGRAÇÃO. Retorno ao cargo com ressarcimento integral de todos os vencimentos, vantagens e tempo de serviço retroativo.',
+      respostaCorreta: 'REINTEGRAÇÃO. Volta ao cargo que ocupava (ou ao que resultou da transformação dele), com ressarcimento de todas as vantagens.',
       instituto: 'Reintegração com ressarcimento pleno',
-      artigo: 'Art. 34 da Lei Estadual 6.107/94',
+      artigo: 'Art. 32 da Lei Estadual 6.107/94',
     },
     {
       titulo: 'Cenário 4: Retorno ao Cargo Anterior por Reprovação em Novo Concurso',
       descricao: 'Investigador estável da PCMA passou em concurso federal, mas foi reprovado no estágio probatório daquele novo cargo.',
       pergunta: 'Como se dá o retorno ao cargo de origem no Maranhão?',
-      respostaCorreta: 'RECONDUÇÃO ao cargo de origem ocupado anteriormente, sem direito a indenização, desde que estável no serviço público do MA.',
+      respostaCorreta: 'RECONDUÇÃO ao cargo que ocupava antes, porque já era estável nele. Se o cargo estiver provido, será aproveitado em outro compatível.',
       instituto: 'Recondução de Servidor Estável',
-      artigo: 'Art. 35 da Lei Estadual 6.107/94',
+      artigo: 'Art. 33, §§ 1º e 2º, da Lei Estadual 6.107/94',
     },
   ];
 
@@ -96,10 +96,10 @@ export const EstatutoMAModule: React.FC = () => {
         <div>
           <span className="text-sm text-slate-500 block mb-0.5">Memória de Prova</span>
           <h3 className="text-base font-bold text-slate-900">
-            Prazos Rígidos Mais Cobrados pela FSADU e Cebraspe
+            Prazos e regras para decorar
           </h3>
           <p className="text-sm text-slate-600">
-            A literalidade desses prazos é responsável por mais de 60% das questões de estatuto em concursos do Maranhão.
+            Estes números costumam ser trocados pelos da lei federal nas alternativas erradas.
           </p>
         </div>
 
@@ -131,7 +131,7 @@ export const EstatutoMAModule: React.FC = () => {
             Simulador de Provimento, Prazos e Carreira
           </h3>
           <p className="text-sm text-slate-600">
-            Selecione uma situação funcional para analisar o enquadramento estatuário exato:
+            Selecione uma situação funcional para analisar o enquadramento no estatuto:
           </p>
         </div>
 
@@ -206,13 +206,38 @@ export const EstatutoMAModule: React.FC = () => {
         </div>
       </div>
 
-      {/* 4. Pegadinhas Clássicas */}
+      {/* 4. Regime disciplinar */}
+      <div className="bg-white border border-slate-200 rounded-xl p-6 shadow-xs space-y-4">
+        <div>
+          <h3 className="text-base font-bold text-slate-900">Penalidades e prescrição (arts. 221 a 233)</h3>
+          <p className="text-sm text-slate-600 mt-1">
+            Da mais leve à mais grave. A prescrição corre da prática do ato ou do conhecimento dele pela administração.
+          </p>
+        </div>
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+          {AULA_ESTATUTO_MA.regimeDisciplinar.map((pena) => (
+            <div key={pena.penalidade} className="p-4 bg-slate-50 rounded-xl border border-slate-200 space-y-2 text-sm">
+              <strong className="text-slate-900 block">{pena.penalidade}</strong>
+              <span className="text-xs text-slate-600 block">
+                {pena.artigoLegal} · prescreve em {pena.prescricao}
+              </span>
+              <ul className="list-disc pl-4 space-y-1 text-slate-700">
+                {pena.hipoteses.map((h) => (
+                  <li key={h}>{h}</li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      {/* 5. Pegadinhas */}
       <div className="bg-amber-50/70 border border-amber-200 rounded-xl p-5 space-y-2 text-sm text-amber-950">
         <strong className="text-amber-900 block font-bold text-sm flex items-center gap-1.5">
-          <AlertTriangle className="w-4 h-4 text-amber-700" /> Pegadinhas Frequentes nos Concursos do Maranhão:
+          <AlertTriangle className="w-4 h-4 text-amber-700" /> Pegadinhas sobre o estatuto:
         </strong>
         <ul className="list-disc pl-4 space-y-1 text-xs">
-          {AULA_ESTATUTO_MA.pegadinhasCebraspeFsadu.map((peg, i) => (
+          {AULA_ESTATUTO_MA.pegadinhas.map((peg, i) => (
             <li key={i}>{peg}</li>
           ))}
         </ul>

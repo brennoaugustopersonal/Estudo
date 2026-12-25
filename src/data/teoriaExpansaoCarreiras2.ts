@@ -53,7 +53,7 @@ export const TEORIA_NOVOS_MODULOS_CARREIRAS: ModuloDisciplinaTeoria[] = [
           'Art. 52 LEP (Pacote Anticrime): RDD tem duração máxima de até 2 ANOS (prorrogável por períodos de 1 ano se persistir risco), visitas quinzenais de 2 pessoas por 2h (sem contato físico), banho de sol 2h/dia em grupos de até 4 presos',
         ],
         resumoDoutrinario:
-          'Tema mais cobrado da Polícia Penal (CEBRASPE): o Diretor do estabelecimento pode aplicar sanções de advertência, repreensão, suspensão/restrição de direitos (até 30 dias) e isolamento celular (até 30 dias), além de decretar isolamento PREVENTIVO por até 10 dias no interesse da disciplina (Art. 60). Porém, a inclusão no Regime Disciplinar Diferenciado (RDD) é EXCLUSIVA do Juiz da Execução (a pedido do Diretor, do MP ou de outra autoridade administrativa). Desde a Lei nº 15.407/2026, o juiz decide liminarmente e dá a decisão final em até 15 dias, depois de abrir prazo ao MP e à defesa. O Pacote Anticrime endureceu o RDD: prazo passou de 360 dias para até 2 anos (renovável), visitas passaram a ser quinzenais sem contato físico (por parlatório/vidro), fiscalização de correspondências e entrevistas monitoradas (exceto com advogado).',
+          'Tema mais importante da Polícia Penal (CEBRASPE): o Diretor do estabelecimento pode aplicar sanções de advertência, repreensão, suspensão/restrição de direitos (até 30 dias) e isolamento celular (até 30 dias), além de decretar isolamento PREVENTIVO por até 10 dias no interesse da disciplina (Art. 60). Porém, a inclusão no Regime Disciplinar Diferenciado (RDD) é EXCLUSIVA do Juiz da Execução (a pedido do Diretor, do MP ou de outra autoridade administrativa). Desde a Lei nº 15.407/2026, o juiz decide liminarmente e dá a decisão final em até 15 dias, depois de abrir prazo ao MP e à defesa. O Pacote Anticrime endureceu o RDD: prazo passou de 360 dias para até 2 anos (renovável), visitas passaram a ser quinzenais sem contato físico (por parlatório/vidro), fiscalização de correspondências e entrevistas monitoradas (exceto com advogado).',
         tabelaComparativa: {
           titulo: 'Regime Disciplinar Diferenciado (RDD) — Regras Vigentes (Pacote Anticrime)',
           colunas: ['Item do RDD', 'Regra Atual (Lei 13.964/19)', 'Pegadinha Antiga (Derrubada)'],
@@ -216,7 +216,7 @@ export const TEORIA_NOVOS_MODULOS_CARREIRAS: ModuloDisciplinaTeoria[] = [
     sigla: 'CONTRAN',
     concursosAlvo: ['transito-imperatriz', 'transito-nacional', 'gmi-imperatriz'],
     descricao:
-      'Resoluções CONTRAN mais cobradas em concursos de Agente de Trânsito de todos os estados (918/22, 973/22, 985/22 MBFT, 996/23, 1.031/26), Direção Defensiva e Primeiros Socorros.',
+      'Resoluções CONTRAN mais importantes em concursos de Agente de Trânsito de todos os estados (918/22, 973/22, 985/22 MBFT, 996/23, 1.031/26), Direção Defensiva e Primeiros Socorros.',
     topicos: [
       {
         id: 'contran-918-processo-adm',
@@ -270,7 +270,7 @@ export const TEORIA_NOVOS_MODULOS_CARREIRAS: ModuloDisciplinaTeoria[] = [
           'Resolução CONTRAN nº 1.031/2026 (revogou a nº 432/2013): 0,05 mg/L no visor já é infração e 0,34 mg/L é também crime; pré-teste passivo só para triagem; pelo menos dois sinais de alteração; recusa sem dois sinais é art. 165-A, com dois sinais é art. 165',
         ],
         resumoDoutrinario:
-          'Duas das resoluções mais cobradas nos editais modernos de Trânsito! A Res. 996/2023 acabou com a confusão nas ruas brasileiras: se o veículo elétrico tem acelerador e ultrapassa os parâmetros de bicicleta/autopropelido (até 4 kW e 50 km/h), é CICLOMOTOR e exige emplacamento + ACC ou CNH A + capacete! Já a bicicleta elétrica com pedal assistido até 32 km/h (até 1.000W) não exige CNH nem placa, mas exige indicador de velocidade, campainha, sinalização noturna e espelho retrovisor esquerdo. Quanto à alcoolemia (Res. 1.031/2026), mantém-se o rigor do CTB: qualquer concentração >= 0,05 mg/L de ar alveolar já gera infração gravíssima 10x (Art. 165) e medição >= 0,34 mg/L (após desconto do erro máximo admissível de 0,04 mg/L sobre 0,30 mg/L) configura o CRIME do Art. 306 do CTB.',
+          'Duas das resoluções mais importantes nos editais modernos de Trânsito! A Res. 996/2023 acabou com a confusão nas ruas brasileiras: se o veículo elétrico tem acelerador e ultrapassa os parâmetros de bicicleta/autopropelido (até 4 kW e 50 km/h), é CICLOMOTOR e exige emplacamento + ACC ou CNH A + capacete! Já a bicicleta elétrica com pedal assistido até 32 km/h (até 1.000W) não exige CNH nem placa, mas exige indicador de velocidade, campainha, sinalização noturna e espelho retrovisor esquerdo. Quanto à alcoolemia (Res. 1.031/2026), mantém-se o rigor do CTB: qualquer concentração >= 0,05 mg/L de ar alveolar já gera infração gravíssima 10x (Art. 165) e medição >= 0,34 mg/L (após desconto do erro máximo admissível de 0,04 mg/L sobre 0,30 mg/L) configura o CRIME do Art. 306 do CTB.',
         armadilhaBanca:
           'Afirmar que ciclomotor dispensa habilitação ou emplacamento, ou dizer que 0,30 mg/L no visor do etilômetro (antes do desconto do erro máximo admissível) já configura crime do Art. 306 (ERRADO — no visor é necessário >= 0,34 mg/L para restar >= 0,30 mg/L líquidos!).',
         questoesRelacionadasIds: ['carreira-transito-996-01'],

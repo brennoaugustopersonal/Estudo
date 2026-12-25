@@ -121,7 +121,7 @@ export const MODULO_DIREITO_CIVIL: ModuloDisciplinaTeoria = {
         ],
         [
           'Prescrição',
-          'Violado o direito, nasce a pretensão, que se extingue pela prescrição. Prazo geral: 10 anos. Especiais mais cobrados: 1 ano (hospedeiros e fornecedores de víveres para consumo no local), 2 anos (prestação de alimentos), 3 anos (aluguéis, enriquecimento sem causa e reparação civil), 4 anos (tutela) e 5 anos (dívida líquida em instrumento e honorários). A Lei 15.579/2026 criou prazo de 20 anos, contado dos 18 anos da vítima, para a reparação civil de criança ou adolescente vítima de crime sexual. Os prazos não podem ser alterados pelas partes. A renúncia só vale depois de consumada. A interrupção ocorre uma única vez e reinicia o prazo. Não corre contra o absolutamente incapaz nem entre cônjuges na constância do casamento.',
+          'Violado o direito, nasce a pretensão, que se extingue pela prescrição. Prazo geral: 10 anos. Especiais mais importantes: 1 ano (hospedeiros e fornecedores de víveres para consumo no local), 2 anos (prestação de alimentos), 3 anos (aluguéis, enriquecimento sem causa e reparação civil), 4 anos (tutela) e 5 anos (dívida líquida em instrumento e honorários). A Lei 15.579/2026 criou prazo de 20 anos, contado dos 18 anos da vítima, para a reparação civil de criança ou adolescente vítima de crime sexual. Os prazos não podem ser alterados pelas partes. A renúncia só vale depois de consumada. A interrupção ocorre uma única vez e reinicia o prazo. Não corre contra o absolutamente incapaz nem entre cônjuges na constância do casamento.',
           ['Contra o relativamente incapaz a prescrição corre.', 'O juiz reconhece a prescrição de ofício.'],
         ],
         [

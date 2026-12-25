@@ -645,7 +645,7 @@ export const BLOCOS_EDITAL = {
   'ti-py': ['Programação em Python e R', 'ti-pf-python-dados', 'Tipos, listas e fatiamento|Estruturas de repetição e funções|R para análise de dados'],
   'ti-bd': ['Banco de Dados Relacional, Normalização e Transações', 'ti-pf-bd-sql-acid', 'Modelo relacional e chaves|Normalização (1FN, 2FN e 3FN)|SQL e propriedades ACID'],
   'ti-forense': ['Perícia Digital e Cadeia de Custódia', 'pf-auditoria-sistemas-governanca-forense', 'Coleta e preservação de vestígios digitais|Hash e cadeia de custódia|Exame e laudo'],
-  'inf-linux': ['Windows e Linux: Diretórios, Permissões e Comandos', 'inf-windows-linux-comandos-permissoes', 'Estrutura de diretórios|Permissões no Linux|Comandos mais cobrados'],
+  'inf-linux': ['Windows e Linux: Diretórios, Permissões e Comandos', 'inf-windows-linux-comandos-permissoes', 'Estrutura de diretórios|Permissões no Linux|Comandos mais importantes'],
   // Polícia Rodoviária Federal (edital de 2021)
   'prf-carreira': ['Competências, Carreira e Remoção em Sinistro', 'prf-carreira-competencias', 'Decreto nº 1.655 e patrulhamento das rodovias federais|Carreira, progressão, promoção e indenizações|Lei nº 5.970: remoção de feridos e veículos'],
   'etica-gov': ['Governança, Conflito de Interesses e Nepotismo', 'prf-etica-governanca-conflito', 'Governança pública (Decreto nº 9.203)|Sistema de Gestão da Ética (Decreto nº 6.029)|Conflito de interesses e nepotismo'],

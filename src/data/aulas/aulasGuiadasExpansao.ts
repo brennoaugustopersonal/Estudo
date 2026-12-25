@@ -46,7 +46,7 @@ export const AULAS_GUIADAS_EXPANSAO: AulaGuiadaExpansao[] = [
           'A cadeia de custódia é o conjunto de todos os procedimentos utilizados para manter e documentar a história cronológica do vestígio coletado em locais ou vítimas de crimes, rastreando sua posse e manuseio do reconhecimento até o descarte.',
         pontosChave: [
           'Início (§ 1º): ocorre na PRESERVAÇÃO do local de crime ou em procedimentos policiais/periciais que detectem vestígio — jamais apenas no laboratório!',
-          'Agente público responsável (§ 2º): o agente que reconhecer um elemento como de potencial interesse criminal fica responsável por sua preservação.',
+          'Agente público responsável (§ 2º): quem reconhecer um elemento como de potencial interesse para a produção da prova pericial fica responsável por sua preservação.',
           'Vestígio (§ 3º): todo objeto ou material bruto, visível ou latente, constatado ou recolhido, que se relaciona à infração penal.',
         ],
         pegadinha:
@@ -55,10 +55,10 @@ export const AULAS_GUIADAS_EXPANSAO: AulaGuiadaExpansao[] = [
       {
         titulo: '2. As 10 Etapas Cronológicas (Art. 158-B) — Ordem Exata',
         resumo:
-          'O CEBRASPE cobra frequentemente a sequência literal e a definição de cada etapa prevista no art. 158-B do CPP.',
+          'Decore a sequência literal e a definição de cada etapa do art. 158-B do CPP. A divisão em fase externa e interna é didática: não está na lei.',
         pontosChave: [
-          'Etapas Externas (Local de Crime): 1. Reconhecimento → 2. Isolamento → 3. Fixação → 4. Coleta → 5. Acondicionamento → 6. Transporte.',
-          'Etapas Internas (Órgão Pericial): 7. Recebimento → 8. Processamento → 9. Armazenamento → 10. Descarte.',
+          'Fase externa (do local até a perícia): 1. Reconhecimento → 2. Isolamento → 3. Fixação → 4. Coleta → 5. Acondicionamento → 6. Transporte.',
+          'Fase interna (no órgão pericial): 7. Recebimento → 8. Processamento → 9. Armazenamento → 10. Descarte.',
           'Coleta (art. 158-C): deve ser feita preferencialmente por perito oficial, que dará encaminhamento à Central de Custódia.',
         ],
         tabela: {
@@ -67,11 +67,11 @@ export const AULAS_GUIADAS_EXPANSAO: AulaGuiadaExpansao[] = [
             ['1–3', 'Reconhecimento, Isolamento e Fixação', 'Identificar vestígio, evitar contaminação e fotografar/croqui', 'Fixação registra o estado original'],
             ['4–6', 'Coleta, Acondicionamento e Transporte', 'Recolher, lacrar individualmente e transferir em segurança', 'Lacre inviolável numerado (art. 158-D)'],
             ['7–8', 'Recebimento e Processamento', 'Transferência formal com protocolo e exame pericial', 'Número do procedimento + data/hora'],
-            ['9–10', 'Armazenamento e Descarte', 'Guarda para contraperícia e liberação/destruição judicial', 'Descarte exige autorização judicial'],
+            ['9–10', 'Armazenamento e Descarte', 'Guardar para contraperícia e, ao final, liberar o vestígio', 'Autorização judicial quando pertinente, e não sempre'],
           ],
         },
         pegadinha:
-          'Rompimento do lacre (art. 158-D, § 3º): somente o perito pode abrir o recipiente na análise — qualquer outra abertura exige justificativa formal por escrito no verso/ficha.',
+          'Rompimento do lacre (art. 158-D, § 3º): o recipiente só pode ser aberto pelo perito que vai fazer a análise e, motivadamente, por pessoa autorizada. Cada rompimento vai para a ficha de acompanhamento do vestígio (§ 4º), e o lacre rompido fica dentro do novo recipiente (§ 5º).',
       },
       {
         titulo: '3. Cadeia de Custódia Digital & Quebra (STJ)',
@@ -89,7 +89,7 @@ export const AULAS_GUIADAS_EXPANSAO: AulaGuiadaExpansao[] = [
     checklistPratico: [
       'Sei citar em ordem as 10 etapas: R-I-F-C-A-T-R-P-A-D (Reconhecer, Isolar, Fixar, Coletar, Acondicionar, Transportar, Receber, Processar, Armazenar, Descartar).',
       'Diferencio preservação inicial (primeiro policial na cena) de coleta pericial preferencial (art. 158-C).',
-      'Entendo que o descarte final depende de autorização judicial (não é decisão unilateral do perito).',
+      'Sei que o descarte respeita a legislação e só depende de autorização judicial quando pertinente (art. 158-B, X).',
     ],
     flashcards: [
       {
@@ -103,7 +103,7 @@ export const AULAS_GUIADAS_EXPANSAO: AulaGuiadaExpansao[] = [
         regra: 'Hash = integridade (não confidencialidade).',
       },
       {
-        pergunta: 'Quais são as 6 etapas externas da cadeia de custódia?',
+        pergunta: 'Quais são as 6 primeiras etapas da cadeia de custódia, na ordem (a chamada fase externa)?',
         resposta: 'Reconhecimento, Isolamento, Fixação, Coleta, Acondicionamento e Transporte.',
         regra: 'Mnemônico: R-I-F-C-A-T.',
       },
@@ -114,15 +114,15 @@ export const AULAS_GUIADAS_EXPANSAO: AulaGuiadaExpansao[] = [
     chaveAba: 'sql-seguranca',
     rotuloAba: 'SQL, Redes & Segurança (PF / PC-TO)',
     disciplina: 'Informática & Tecnologia da Informação',
-    focoCarreiras: 'PC-TO (17q!) · PF (Bloco II) · PCMA',
-    titulo: 'SQL, Transações ACID, TCP/IP, Criptografia & OWASP para Provas CEBRASPE',
+    focoCarreiras: 'PC-TO · PF (Bloco II) · PCMA',
+    titulo: 'SQL, Transações ACID, TCP/IP, Criptografia & OWASP para Concursos',
     subtitulo: 'Roteiro direto dos tópicos de informática e TI cobrados na PC-TO e na Polícia Federal.',
     xp: 85,
     secoes: [
       {
         titulo: '1. SQL Essencial: Ordem Lógica, JOINs & WHERE vs. HAVING',
         resumo:
-          'O erro nº 1 do CEBRASPE em SQL consiste em inverter a ordem lógica das cláusulas ou filtrar funções de agregação dentro do WHERE.',
+          'Dois erros derrubam muita gente em SQL: inverter a ordem lógica das cláusulas e filtrar função de agregação dentro do WHERE.',
         pontosChave: [
           'Ordem lógica de execução: FROM/JOIN → WHERE → GROUP BY → HAVING → SELECT → DISTINCT → ORDER BY → LIMIT.',
           'WHERE filtra linhas ANTES do agrupamento; HAVING filtra grupos APÓS o GROUP BY (ex.: HAVING SUM(valor) > 10000).',
@@ -132,13 +132,13 @@ export const AULAS_GUIADAS_EXPANSAO: AulaGuiadaExpansao[] = [
           colunas: ['Sublinguagem', 'Comandos Principais', 'Finalidade'],
           linhas: [
             ['DDL (Definição)', 'CREATE, ALTER, DROP, TRUNCATE', 'Define ou altera estrutura do schema/tabela'],
-            ['DML (Manipulação)', 'SELECT, INSERT, UPDATE, DELETE', 'Consulta e altera registros/linhas'],
+            ['DML (Manipulação)', 'SELECT, INSERT, UPDATE, DELETE', 'Consulta e altera registros (há autores e bancas que separam o SELECT como DQL)'],
             ['DCL (Controle)', 'GRANT, REVOKE', 'Gerencia permissões de acesso de usuários'],
             ['TCL (Transação)', 'COMMIT, ROLLBACK, SAVEPOINT', 'Confirma ou desfaz transações (ACID)'],
           ],
         },
         pegadinha:
-          'TRUNCATE é DDL (remove todos os registros rapidamente sem WHERE e reseta identity), enquanto DELETE é DML (permite WHERE e gera log linha a linha).',
+          'TRUNCATE é DDL (remove todos os registros de uma vez, sem WHERE), enquanto DELETE é DML (permite WHERE e gera log linha a linha).',
       },
       {
         titulo: '2. Transações ACID & Normalização (1FN, 2FN, 3FN)',
@@ -195,9 +195,9 @@ export const AULAS_GUIADAS_EXPANSAO: AulaGuiadaExpansao[] = [
     chaveAba: 'fisica-transito',
     rotuloAba: 'Física Viária & Sinistros (PRF / Trânsito)',
     disciplina: 'Física Aplicada ao Trânsito',
-    focoCarreiras: 'PRF (Trânsito Nacional) · SETRAN-ITZ',
+    focoCarreiras: 'PRF · Trânsito',
     titulo: 'Cinemática de Colisões, Frenagem, Reação e Conservação de Momento',
-    subtitulo: 'Aprenda em passos rápidos as fórmulas exatas usadas pelo CEBRASPE em questões de sinistros de trânsito e velocidade de impacto.',
+    subtitulo: 'Aprenda em passos rápidos as fórmulas usadas em questões de sinistros de trânsito e velocidade de impacto.',
     xp: 80,
     secoes: [
       {
@@ -243,7 +243,7 @@ export const AULAS_GUIADAS_EXPANSAO: AulaGuiadaExpansao[] = [
           'Cinto de 3 pontos distribui a força pelas partes estruturais do corpo (tórax e pelve).',
         ],
         pegadinha:
-          'Banca costuma dizer que o airbag "diminui a variação da quantidade de movimento (ΔQ)". ERRADO! Ele aumenta o tempo Δt para reduzir a força média.',
+          'Item errado clássico: dizer que o airbag "diminui a variação da quantidade de movimento (ΔQ)". ERRADO! Ele aumenta o tempo Δt para reduzir a força média.',
       },
     ],
     checklistPratico: [

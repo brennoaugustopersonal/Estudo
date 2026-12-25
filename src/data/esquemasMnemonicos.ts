@@ -70,7 +70,7 @@ export const ESQUEMAS_MNEMONICOS_POR_MODULO: Record<string, CentralEsquemasModul
         titulo: 'Inafiançáveis & Imprescritíveis',
         expansao: 'RAcismo (+ injúria racial, Lei 14.532/23) e AÇÃO de grupos armados contra a ordem constitucional.',
         gatilhoProva: 'Art. 5º, XLII e XLIV da CF/88.',
-        alertaBanca: '3TH (Tortura, Tráfico, Terrorismo, Hediondos) NÃO são imprescritíveis — são apenas insuscetíveis de graça/anistia!',
+        alertaBanca: '3TH (Tortura, Tráfico, Terrorismo, Hediondos) NÃO são imprescritíveis — são inafiançáveis e insuscetíveis de graça ou anistia!',
       },
       {
         sigla: 'SO-CI-DI-VA-PLU',
@@ -103,7 +103,7 @@ export const ESQUEMAS_MNEMONICOS_POR_MODULO: Record<string, CentralEsquemasModul
           { badge: '2', titulo: 'Ilicitude (Antijuridicidade)', detalhe: 'Contradição com o ordenamento (excluída por Estado de Necessidade, Legítima Defesa, Estrito Cumprimento, Exercício Regular).' },
           { badge: '3', titulo: 'Culpabilidade', detalhe: 'Imputabilidade + Potencial consciência da ilicitude + Exigibilidade de conduta diversa.', destaque: true },
         ],
-        regraDeOuro: 'Sem Fato Típico ou Ilicitude = fato lícito/atípico. Sem Culpabilidade = isenta de pena (há crime, sem punição).',
+        regraDeOuro: 'Sem fato típico = fato atípico. Sem ilicitude = fato lícito. Sem culpabilidade = agente isento de pena: pela teoria tripartida, também não há crime.',
       },
       {
         id: 'esq-iter-criminis',
@@ -125,7 +125,7 @@ export const ESQUEMAS_MNEMONICOS_POR_MODULO: Record<string, CentralEsquemasModul
         titulo: 'Lugar e Tempo do Crime',
         expansao: 'Lugar = Ubiquidade (ação/omissão OU resultado, Art. 6º) | Tempo = Atividade (momento da ação/omissão, Art. 4º).',
         gatilhoProva: 'Aplicação da lei penal no tempo e no espaço.',
-        alertaBanca: 'A banca ama inverter dizendo que o tempo adota a teoria do resultado.',
+        alertaBanca: 'Inversão comum: dizer que o tempo adota a teoria do resultado.',
       },
       {
         sigla: 'E-L-E-E',
@@ -157,7 +157,7 @@ export const ESQUEMAS_MNEMONICOS_POR_MODULO: Record<string, CentralEsquemasModul
           { badge: '1–4', titulo: 'Externa: Coleta Inicial', detalhe: 'Reconhecimento → Isolamento → Fixação → Coleta.' },
           { badge: '5–6', titulo: 'Externa: Acondicionamento', detalhe: 'Acondicionamento (lacre numerado) → Transporte.' },
           { badge: '7–9', titulo: 'Interna: Perícia', detalhe: 'Recebimento → Processamento → Armazenamento.', destaque: true },
-          { badge: '10', titulo: 'Encerramento', detalhe: 'Descarte (mediante autorização judicial/legal).' },
+          { badge: '10', titulo: 'Encerramento', detalhe: 'Descarte (respeitada a lei e, quando pertinente, com autorização judicial).' },
         ],
         regraDeOuro: 'Começa na preservação do local do crime ou em procedimentos policiais onde se detecte vestígio.',
       },
@@ -172,7 +172,7 @@ export const ESQUEMAS_MNEMONICOS_POR_MODULO: Record<string, CentralEsquemasModul
           { badge: 'Ficto', titulo: 'Inciso IV (Presumido)', detalhe: 'Encontrado logo depois com armas, objetos ou papéis que presumam autoria.' },
           { badge: 'Ilegal', titulo: 'Preparado / Forjado', detalhe: 'Preparado = Súmula 145 STF (crime impossível) | Esperado / Diferido = LÍCITOS!', destaque: true },
         ],
-        regraDeOuro: 'Audiência de custódia (por vídeo, como regra, desde a Lei 15.358/2026) e Nota de Culpa = até 24h! Juiz NÃO converte preventiva de ofício (Pacote Anticrime).',
+        regraDeOuro: 'Audiência de custódia (por vídeo, como regra, desde a Lei 15.358/2026) e Nota de Culpa = até 24h! Juiz NÃO decreta preventiva de ofício (Pacote Anticrime).',
       },
     ],
     mnemonicosAvancados: [
@@ -287,7 +287,7 @@ export const ESQUEMAS_MNEMONICOS_POR_MODULO: Record<string, CentralEsquemasModul
           { badge: 'PONTOS', titulo: 'Natureza & Pontuação', detalhe: 'Leve = 3 | Média = 4 | Grave = 5 | Gravíssima = 7 pontos.' },
           { badge: 'LIMITE', titulo: 'Suspensão (Lei 14.071/20)', detalhe: '20 pts (2+ gravíssimas) | 30 pts (1 gravíssima) | 40 pts (0 gravíssima ou EAR!).' },
         ],
-        regraDeOuro: 'Toda medida administrativa é aplicada pelo AGENTE na via; penalidade é imposta pela AUTORIDADE após processo!',
+        regraDeOuro: 'Medida administrativa: autoridade de trânsito ou seus agentes, na via (art. 269). Penalidade: só a autoridade, após processo (art. 256)!',
       },
     ],
     mnemonicosAvancados: [
@@ -375,7 +375,7 @@ export const ESQUEMAS_MNEMONICOS_POR_MODULO: Record<string, CentralEsquemasModul
         titulo: 'Lei Orgânica Nacional das PMs e CBMs',
         expansao: '14.751/23 (Militares: PM/CBM) ≠ 14.735/23 (Polícias Civis)!',
         gatilhoProva: 'Diferenciação clássica entre provas militares e civis.',
-        alertaBanca: 'A banca adora trocar o final 751 (militar) por 735 (civil) no enunciado.',
+        alertaBanca: 'Troca comum: o final 751 (militar) por 735 (civil) no enunciado.',
       },
     ],
   },
@@ -391,7 +391,7 @@ export const ESQUEMAS_MNEMONICOS_POR_MODULO: Record<string, CentralEsquemasModul
         tipo: 'matriz-rapida',
         etapas: [
           { badge: 'A', titulo: 'Sólidos (deixam brasa)', detalhe: 'Papel, madeira, tecido → Água (resfriamento) ou Pó ABC.' },
-          { badge: 'B', titulo: 'Líquidos/Gases inflamáveis', detalhe: 'Gasolina, GLP → Espuma, CO₂ ou Pó BC/ABC (abafamento).', destaque: true },
+          { badge: 'B', titulo: 'Líquidos/Gases inflamáveis', detalhe: 'Gasolina, óleo, GLP → Pó BC/ABC ou CO₂; espuma só em líquidos.', destaque: true },
           { badge: 'C', titulo: 'Equipamentos energizados', detalhe: 'Quadros elétricos → CO₂ ou Pó BC/ABC (NUNCA água!).' },
           { badge: 'D / K', titulo: 'Metais / Cozinha', detalhe: 'D = metais pirofóricos (pó especial) | K = óleos e gorduras de cozinha (acetato de potássio).' },
         ],
@@ -438,7 +438,7 @@ export const ESQUEMAS_MNEMONICOS_POR_MODULO: Record<string, CentralEsquemasModul
         sigla: 'P-D-E-V-U',
         titulo: 'Os 5 Princípios do Art. 3º (Lei 13.022/14)',
         expansao: 'Patrulhamento preventivo, Direitos humanos, Evolução social, preservação da Vida, Uso progressivo da força.',
-        gatilhoProva: 'Questão clássica FSADU para Guarda Municipal de Imperatriz.',
+        gatilhoProva: 'Tema do edital da Guarda Municipal de Imperatriz.',
         alertaBanca: 'GM NÃO pode usar patente/denominação militar idêntica às das Forças Armadas/PM (Art. 19)!',
       },
     ],
@@ -496,7 +496,7 @@ export const ESQUEMAS_MNEMONICOS_POR_MODULO: Record<string, CentralEsquemasModul
         sigla: 'FC-PR-CP',
         titulo: '6 Requisitos para Repasse Fundo a Fundo (Art. 4º Lei 8.142)',
         expansao: 'Fundo de saúde, Conselho de saúde, Plano de saúde, Relatório de gestão, Contrapartida, PCCS.',
-        gatilhoProva: 'Clássico das provas municipais da FSADU.',
+        gatilhoProva: 'Comum em provas municipais.',
         alertaBanca: 'Conselho de Saúde é DELIBERATIVO (nunca apenas consultivo)!',
       },
       {
@@ -588,7 +588,7 @@ export const ESQUEMAS_MNEMONICOS_POR_MODULO: Record<string, CentralEsquemasModul
       {
         id: 'esq-crase-fluxo',
         titulo: 'Teste Rápido de 3 Segundos da Crase',
-        subtitulo: 'Acerte 95% das questões de acento grave em qualquer banca',
+        subtitulo: 'Regras de acento grave que mais aparecem em prova',
         tipo: 'fluxograma',
         etapas: [
           { badge: '1º', titulo: 'Troque por Masculino', detalhe: 'Se virar "AO" → tem crase! Se virar "O" ou "A" simples → sem crase.', destaque: true },
@@ -603,7 +603,7 @@ export const ESQUEMAS_MNEMONICOS_POR_MODULO: Record<string, CentralEsquemasModul
         sigla: 'ATÉ A SUA MARIA',
         titulo: 'Crase Facultativa',
         expansao: 'Após preposição "ATÉ", antes de pronome possessivo feminino singular ("SUA"), antes de nome próprio feminino ("MARIA").',
-        gatilhoProva: 'CEBRASPE e FSADU adoram reescritas inserindo ou retirando o acento grave.',
+        gatilhoProva: 'Aparece em reescritas que inserem ou retiram o acento grave.',
         alertaBanca: 'Se o possessivo estiver no plural ("suas") antes de substantivo plural, a crase torna-se obrigatória ou zero conforme artigo!',
       },
     ],

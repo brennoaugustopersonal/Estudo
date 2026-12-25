@@ -81,7 +81,7 @@ export const TEORIA_MILITARES_DIREITO_OPER: ModuloDisciplinaTeoria[] = [
           {
             sigla: '14.751 = PM/BM · 14.735 = PC',
             significado: 'Os dois marcos orgânicos nacionais de 2023 — nunca inverta o número!',
-            aplicacao: 'A banca adora trocar 14.751 (militar) por 14.735 (civil).',
+            aplicacao: 'A banca costuma trocar 14.751 (militar) por 14.735 (civil).',
           },
         ],
         exemploAplicado: {

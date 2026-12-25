@@ -395,7 +395,7 @@ const DIPLOMAS_LEI_SECA_RAW: DiplomaLegal[] = [
     esfera: 'FEDERAL',
     ultimaAtualizacao: 'Atualizado pelas Leis nº 14.071/20, 14.229/21 e 14.599/23',
     resumoEstrategico:
-      'Lei de ouro para SETRAN Imperatriz, Agentes de Trânsito Estaduais/Municipais e PRF. Cobre 70% das questões específicas: divisão de competências (art. 24), alcoolemia (165/165-A/306), pontuação 20/30/40 (art. 261), advertência obrigatória (art. 267) e medidas administrativas (arts. 269–271).',
+      'Lei central para a SETRAN de Imperatriz, agentes de trânsito e PRF: divisão de competências (art. 24), alcoolemia (165/165-A/306), pontuação 20/30/40 (art. 261), advertência obrigatória (art. 267) e medidas administrativas (arts. 269–271).',
     concursosAlvo: ['transito-imperatriz', 'transito-nacional', 'gmi-imperatriz'],
     artigos: [
       {
@@ -531,7 +531,7 @@ const DIPLOMAS_LEI_SECA_RAW: DiplomaLegal[] = [
     esfera: 'NORMATIVO',
     ultimaAtualizacao: 'Vigentes 2023–2026',
     resumoEstrategico:
-      'As três resoluções mais cobradas em provas de Agentes de Trânsito e PRF: processo administrativo e dupla notificação (Res. 918/22), Manual Brasileiro de Fiscalização de Trânsito — infrações concorrentes x concomitantes (Res. 985/22) e classificação de ciclomotores, bicicletas elétricas e autopropelidos (Res. 996/23).',
+      'As três resoluções mais importantes em provas de Agentes de Trânsito e PRF: processo administrativo e dupla notificação (Res. 918/22), Manual Brasileiro de Fiscalização de Trânsito — infrações concorrentes x concomitantes (Res. 985/22) e classificação de ciclomotores, bicicletas elétricas e autopropelidos (Res. 996/23).',
     concursosAlvo: ['transito-imperatriz', 'transito-nacional'],
     artigos: [
       {

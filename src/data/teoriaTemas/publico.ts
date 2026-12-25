@@ -93,7 +93,7 @@ export const AULAS_CONSTITUCIONAL: TopicoTeoriaItem[] = [
       'Arts. 226 a 232: família, criança, adolescente, jovem, idoso e indígenas',
     ],
     resumo:
-      'Seguridade social é só saúde, previdência e assistência. Saúde é para todos, sem pagar; assistência, para quem precisar, sem pagar; previdência exige contribuição. Na educação, os percentuais mínimos e a faixa obrigatória dos 4 aos 17 anos são os pontos mais cobrados.',
+      'Seguridade social é só saúde, previdência e assistência. Saúde é para todos, sem pagar; assistência, para quem precisar, sem pagar; previdência exige contribuição. Na educação, os percentuais mínimos e a faixa obrigatória dos 4 aos 17 anos são os pontos mais importantes.',
     secoes: [
       [
         'Seguridade social',

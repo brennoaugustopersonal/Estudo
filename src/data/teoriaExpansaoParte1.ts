@@ -13,7 +13,7 @@ export const TEORIA_EXPANSAO_PARTE_1: Record<string, TopicoTeoriaItem[]> = {
         'Reescrita CEBRASPE/FGV: mantém correção gramatical E sentido original? Basta violar UM dos dois critérios para o item ficar errado',
       ],
       resumoDoutrinario:
-        'Em provas de Português da CEBRASPE e da FGV, mais da metade dos itens envolve compreensão textual e reescrita de períodos. A troca de uma conjunção adversativa ("mas", "porém") por uma concessiva ("embora", "ainda que") altera o modo verbal (indicativo para subjuntivo) e desloca o foco argumentativo, mas pode preservar o sentido lógico geral quando feita na oração adequada. Já a troca de "mas" por "portanto" destrói o sentido (oposição vs conclusão).',
+        'Compreensão textual e reescrita de períodos têm presença forte nas provas de Português. A troca de uma conjunção adversativa ("mas", "porém") por uma concessiva ("embora", "ainda que") altera o modo verbal (indicativo para subjuntivo) e desloca o foco argumentativo, mas pode preservar o sentido lógico geral quando feita na oração adequada. Já a troca de "mas" por "portanto" destrói o sentido (oposição vs conclusão).',
       tabelaComparativa: {
         titulo: 'Principais Conectivos e Substituições Seguras em Prova',
         colunas: ['Valor Semântico', 'Conectivos Equivalentes', 'Cuidado de Prova'],
@@ -125,7 +125,7 @@ export const TEORIA_EXPANSAO_PARTE_1: Record<string, TopicoTeoriaItem[]> = {
         'Art. 41: Estabilidade após 3 anos de efetivo exercício + avaliação especial de desempenho; perda do cargo por sentença judicial transitada em julgado, PAD com ampla defesa ou avaliação periódica',
       ],
       resumoDoutrinario:
-        'O capítulo constitucional da Administração Pública conecta diretamente Constitucional e Administrativo. Para carreiras policiais, dois pontos despencam: (1) a proibição constitucional de greve dos policiais civis fixada pelo STF por analogia aos militares; e (2) o prazo de validade dos concursos (até 2 anos + 1 prorrogação por igual período — se o edital fixou 1 ano, prorroga por mais 1 ano, e não por 2).',
+        'O capítulo constitucional da Administração Pública conecta diretamente Constitucional e Administrativo. Para carreiras policiais, dois pontos merecem atenção: (1) a proibição constitucional de greve dos policiais civis fixada pelo STF por analogia aos militares; e (2) o prazo de validade dos concursos (até 2 anos + 1 prorrogação por igual período — se o edital fixou 1 ano, prorroga por mais 1 ano, e não por 2).',
       armadilhaBanca:
         'Afirmar que concurso de validade de 1 ano pode ser prorrogado por 2 anos. ERRADO: "por igual período" significa que 1 ano só prorroga por mais 1 ano.',
       questoesRelacionadasIds: ['exp-pcma-const-02', 'exp-gmi-const-01'],
@@ -291,7 +291,7 @@ export const TEORIA_EXPANSAO_PARTE_1: Record<string, TopicoTeoriaItem[]> = {
         'Interceptação Telefônica (Lei 9.296/96): somente por ORDEM JUDICIAL, em crimes punidos com RECLUSÃO (não detenção), se não houver outro meio de prova; prazo de 15 dias renovável por igual período',
       ],
       resumoDoutrinario:
-        'A legalidade da prova obtida na abordagem policial e no ingresso domiciliar é o tema mais cobrado em jurisprudência processual penal. Se o policial invade residência sem mandado baseando-se apenas em denúncia anônima não confirmada por diligências prévias, toda a droga/arma apreendida será declarada ilícita e o processo anulado. O art. 157, § 5º, do CPP impedia de sentenciar o juiz que conhecesse a prova inadmissível, mas o STF declarou essa regra inconstitucional (ADI 6.298): ele pode julgar, desde que não use a prova ilícita.',
+        'A legalidade da prova obtida na abordagem policial e no ingresso domiciliar é o tema mais importante em jurisprudência processual penal. Se o policial invade residência sem mandado baseando-se apenas em denúncia anônima não confirmada por diligências prévias, toda a droga/arma apreendida será declarada ilícita e o processo anulado. O art. 157, § 5º, do CPP impedia de sentenciar o juiz que conhecesse a prova inadmissível, mas o STF declarou essa regra inconstitucional (ADI 6.298): ele pode julgar, desde que não use a prova ilícita.',
       armadilhaBanca:
         'Afirmar que a autoridade policial (Delegado) pode autorizar interceptação telefônica em caso de urgência ou que a interceptação cabe para crimes punidos com detenção. ERRADO: exige reserva de jurisdição e crime punido com RECLUSÃO.',
       questoesRelacionadasIds: ['exp-pcma-cpp-01', 'exp-gmi-cpp-01'],

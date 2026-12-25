@@ -648,7 +648,7 @@ export const CURADORIA_EXATAS: Record<string, CuradoriaTopicoTeoria> = {
       {
         titulo: 'Exponenciais, Logaritmos e Progressões',
         conteudo:
-          'Exponencial e logaritmo são funções inversas: log_b(a) = x equivale a b^x = a. As propriedades mais cobradas são log(a·c) = log a + log c, log(a/c) = log a − log c e log(aⁿ) = n·log a; a mudança de base é log_b a = log a ÷ log b. Na PA, a diferença entre termos consecutivos é constante (razão r); na PG, o quociente é constante (razão q). Juros compostos, crescimento populacional e decaimento radioativo são modelados por PG ou por funções exponenciais.',
+          'Exponencial e logaritmo são funções inversas: log_b(a) = x equivale a b^x = a. As propriedades mais importantes são log(a·c) = log a + log c, log(a/c) = log a − log c e log(aⁿ) = n·log a; a mudança de base é log_b a = log a ÷ log b. Na PA, a diferença entre termos consecutivos é constante (razão r); na PG, o quociente é constante (razão q). Juros compostos, crescimento populacional e decaimento radioativo são modelados por PG ou por funções exponenciais.',
         pontosChave: [
           'Produto vira soma; quociente vira subtração; potência vira multiplicação.',
           'PA: razão somada · PG: razão multiplicada.',

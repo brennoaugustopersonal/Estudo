@@ -421,10 +421,10 @@ export const TEORIA_APROFUNDAMENTO_DH_PCMA: Record<string, ConteudoAprofundadoTo
       {
         titulo: '2. Vantagens, Licenças e Regime Disciplinar na Lei Estadual nº 6.107/1994',
         conteudo:
-          'Formas de provimento na 6.107/94: Nomeação, Promoção, Readaptação, Reversão, Aproveitamento, Reintegração e Recondução (lembre-se que ascensão e transferência foram declaradas inconstitucionais pela SV 43 STF!). Licenças clássicas no Maranhão: tratamento de saúde, por motivo de doença em pessoa da família, gestante/adotante/paternidade, serviço militar, atividade política, interesse particular e licença-prêmio por assiduidade (ou capacitação conforme alterações!). Penalidades disciplinares: Advertência, Repreensão/Multa/Suspensão (até 90 dias), Demissão, Cassação de aposentadoria/disponibilidade e Destituição de cargo em comissão!',
+          'Formas de provimento na 6.107/94: Nomeação, Promoção, Readaptação, Reversão, Aproveitamento, Reintegração e Recondução (o acesso e a transferência foram revogados pela Lei 7.356/98, e a SV 43 do STF veda investir em cargo de outra carreira sem concurso). Licenças do art. 118: tratamento de saúde; acidente em serviço e doença profissional; doença em pessoa da família; gestante ou adotante; paternidade; acompanhar cônjuge ou companheiro; serviço militar; prêmio à assiduidade; interesses particulares; e mandato classista. Penalidades do art. 221, da mais leve à mais grave: advertência, repreensão, suspensão (até 90 dias), demissão, cassação de aposentadoria ou disponibilidade e destituição do cargo em comissão. Multa não é pena autônoma: é a suspensão convertida, à base de 50% por dia, por conveniência do serviço (art. 225, § 2º).',
         pontosChave: [
-          'Acumulação ilícita constatada na Lei 6.107/94: opção pelo servidor de boa-fé antes do prazo final resulta em exoneração do outro cargo; provada má-fé = demissão de ambos os cargos e restituição!',
-          'Inassiduidade habitual e abandono de cargo (> 30 dias consecutivos de faltas injustificadas ou > 60 dias interpolados em 12 meses): acarretam pena de DEMISSÃO.',
+          'Acumulação ilícita (art. 214): de boa-fé, o servidor opta por um dos cargos e não devolve o que recebeu; provada a má-fé, há demissão do cargo e restituição obrigatória do que foi recebido indevidamente.',
+          'Inassiduidade habitual e abandono de cargo (art. 228): o abandono é a ausência intencional por mais de 30 dias consecutivos; a inassiduidade são 60 dias de falta, interpolados, em 12 meses. Os dois levam à DEMISSÃO.',
         ],
       },
     ],
@@ -451,7 +451,7 @@ export const TEORIA_APROFUNDAMENTO_DH_PCMA: Record<string, ConteudoAprofundadoTo
     ],
     dicasProva: [
       'Abandono de cargo = mais de 30 dias CONSECUTIVOS de ausência intencional; Inassiduidade habitual = 60 dias INTERPOLADOS de falta injustificada em 12 meses.',
-      'Prescrição disciplinar segue o padrão estatutário: 5 anos (demissão/cassação), 2 anos (suspensão) e 180 dias (advertência), contados da ciência do fato pela autoridade competente.',
+      'Prescrição disciplinar segue o padrão estatutário: 5 anos (demissão, cassação e destituição), 2 anos (suspensão) e 180 dias (advertência e repreensão), contados da prática do ato ou do seu conhecimento pela administração (art. 233).',
     ],
     pegadinhasComparadas: [
       {

@@ -472,7 +472,7 @@ const TEORIA_BASE_DATA: ModuloDisciplinaTeoria[] = [
           'Medida Administrativa: Adotada no local da abordagem pelo AGENTE DE TRÂNSITO para cessar a irregularidade',
         ],
         resumoDoutrinario:
-          'A diferença entre penalidade e medida administrativa cai em toda prova de trânsito: PRF, DETRAN, agente municipal e guarda. O agente de trânsito em campo NUNCA aplica multa no ato da blitz; ele lavra o Auto de Infração de Trânsito (AIT) e aplica as Medidas Administrativas necessárias (como reter o veículo até que o condutor coloque o cinto de segurança). Quem aplica a penalidade pecuniária de multa é o dirigente do órgão executivo de trânsito após o devido processo administrativo.',
+          'A diferença entre penalidade e medida administrativa é base de qualquer prova de trânsito: PRF, DETRAN, agente municipal e guarda. O agente de trânsito em campo NUNCA aplica multa no ato da blitz; ele lavra o Auto de Infração de Trânsito (AIT) e aplica as Medidas Administrativas necessárias (como reter o veículo até que o condutor coloque o cinto de segurança). Quem aplica a penalidade pecuniária de multa é o dirigente do órgão executivo de trânsito após o devido processo administrativo.',
         tabelaComparativa: {
           titulo: 'Diferenciação Dogmática: Penalidade vs Medida Administrativa',
           colunas: ['Critério', 'Penalidade (Art. 256 CTB)', 'Medida Administrativa (Art. 269 CTB)'],
@@ -502,7 +502,7 @@ const TEORIA_BASE_DATA: ModuloDisciplinaTeoria[] = [
           'Art. 165 CTB: Dirigir sob a influência de álcool (Infração Gravíssima x10 + suspensão de 12 meses + recolhimento CNH e retenção)',
           'Art. 165-A CTB: Recusa à realização de teste/bafômetro (mesmas sanções administrativas do art. 165)',
           'Tema 1.079 STF: Plena constitucionalidade da sanção administrativa de multa pela recusa ao bafômetro',
-          'Art. 306 CTB: Crime de Embriaguez ao Volante (exige alteração psicomotora com >= 0,34 mg/L no ar alveolar ou 6 dg/L no sangue ou sinais clínicos notórios)',
+          'Art. 306 CTB: Crime de Embriaguez ao Volante (capacidade psicomotora alterada, provada por 0,3 mg/L ou mais no ar alveolar, 6 dg/L ou mais no sangue, ou sinais de alteração; no visor do etilômetro, o valor é 0,34 mg/L por causa da margem de erro)',
         ],
         resumoDoutrinario:
           'O sistema de fiscalização de alcoolemia do CTB atua em duas órbitas distintas: a administrativa e a penal. A recusa ao teste do etilômetro (Art. 165-A) é infração administrativa autônoma e gravíssima, gerando multa multiplicada por 10 (R$ 2.934,70) e suspensão do direito de dirigir por 12 meses. O STF pacificou que tal punição administrativa não ofende o direito de não autoincriminação. Por outro lado, para haver o CRIME do Art. 306 (detenção de 6 meses a 3 anos), é obrigatória a demonstração de alteração da capacidade psicomotora.',
@@ -679,7 +679,7 @@ const TEORIA_BASE_DATA: ModuloDisciplinaTeoria[] = [
           },
         ],
         armadilhaBanca:
-          'O Cebraspe afirma que o Poder Judiciário pode revogar ato administrativo inconveniente ou que a anulação gera efeitos ex nunc. Ambos são FALSOS!',
+          'Pegadinha: dizer que o Poder Judiciário pode revogar ato administrativo inconveniente ou que a anulação gera efeitos ex nunc. Ambos são FALSOS!',
         questoesRelacionadasIds: ['cebraspe-pcma-adm-01'],
       },
       {
@@ -774,7 +774,7 @@ const TEORIA_BASE_DATA: ModuloDisciplinaTeoria[] = [
         resumoDoutrinario:
           'Nas carreiras policiais, Maria da Penha e Desarmamento figuram entre os tópicos mais frequentes. Na Lei Maria da Penha, memorize o bloco de vedações protetivas do STJ (sem 9.099, sem insignificância, sem cesta básica, lesão corporal incondicionada). No Estatuto do Desarmamento, o divisor central é geográfico: manter arma irregular intramuros (residência ou estabelecimento do qual seja titular) é POSSE (Art. 12); sair com a arma para rua ou carro é PORTE (Art. 14); se a arma for de uso restrito/proibido ou tiver numeração suprimida, incide o Art. 16.',
         armadilhaBanca:
-          'Cebraspe tenta cobrar a antiga regra de inafiançabilidade do Art. 14 do Estatuto do Desarmamento — o STF (ADI 3112) declarou essa vedação inconstitucional.',
+          'Pegadinha: cobrar a antiga regra de inafiançabilidade do Art. 14 do Estatuto do Desarmamento — o STF (ADI 3112) declarou essa vedação inconstitucional.',
         questoesRelacionadasIds: ['cebraspe-pcma-maria-penha-01', 'cebraspe-pcma-desarmamento-01'],
       },
       {

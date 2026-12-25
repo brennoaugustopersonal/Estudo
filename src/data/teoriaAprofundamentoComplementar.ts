@@ -212,7 +212,7 @@ export const TEORIA_APROFUNDAMENTO_COMPLEMENTAR: Record<string, ConteudoAprofund
         ],
       },
       {
-        titulo: '2. Tipos Penais Policiais Mais Cobrados (Arts. 9º, 13, 15, 21, 22 e 24)',
+        titulo: '2. Tipos Penais Policiais Mais importantes (Arts. 9º, 13, 15, 21, 22 e 24)',
         conteudo:
           'Concentre a leitura nos crimes diretamente ligados à rotina policial: (1) Art. 13: constranger o preso mediante violência, grave ameaça ou redução da capacidade de resistência a exibir-se à curiosidade pública ou produzir prova contra si; (2) Art. 15: constranger a depor sob ameaça de prisão quem tem dever de sigilo (advogado, médico, padre); (3) Art. 16: deixar de identificar-se ou identificar-se falsamente ao preso; (4) Art. 21: manter presos de ambos os sexos na mesma cela (também criança/adolescente com maior); (5) Art. 22: invadir/adentrar imóvel à revelia do morador fora das hipóteses legais, e na mesma pena incorre quem cumpre mandado de busca e apreensão domiciliar depois das 21 horas ou antes das 5 horas (§ 1º, III)!',
         pontosChave: [
@@ -728,7 +728,7 @@ export const TEORIA_APROFUNDAMENTO_COMPLEMENTAR: Record<string, ConteudoAprofund
       {
         titulo: '2. Pacto de San José da Costa Rica (CADH) e Controle de Convencionalidade',
         conteudo:
-          'Ratificado pelo Brasil em 1992 (Decreto 678/92), o Pacto de San José da Costa Rica estrutura o Sistema Interamericano com dois órgãos: a Comissão Interamericana de Direitos Humanos (Washington) e a Corte Interamericana de Direitos Humanos (San José — cuja jurisdição contenciosa foi reconhecida pelo Brasil em 1998). Atenção às regras mais cobradas: (a) Art. 4º: proíbe o restabelecimento da pena de morte nos países que a aboliram; (b) Art. 7º, 5: audiência de custódia ("toda pessoa detida deve ser conduzida, sem demora, à presença de um juiz"); (c) Art. 7º, 7: proíbe a prisão por dívida, com a ÚNICA exceção do inadimplemento de obrigação alimentar (fundamento da Súmula Vinculante 25!).',
+          'Ratificado pelo Brasil em 1992 (Decreto 678/92), o Pacto de San José da Costa Rica estrutura o Sistema Interamericano com dois órgãos: a Comissão Interamericana de Direitos Humanos (Washington) e a Corte Interamericana de Direitos Humanos (San José — cuja jurisdição contenciosa foi reconhecida pelo Brasil em 1998). Atenção às regras mais importantes: (a) Art. 4º: proíbe o restabelecimento da pena de morte nos países que a aboliram; (b) Art. 7º, 5: audiência de custódia ("toda pessoa detida deve ser conduzida, sem demora, à presença de um juiz"); (c) Art. 7º, 7: proíbe a prisão por dívida, com a ÚNICA exceção do inadimplemento de obrigação alimentar (fundamento da Súmula Vinculante 25!).',
         pontosChave: [
           'Jurisprudência da Corte IDH: sentenças da Corte Interamericana vinculam o Estado brasileiro (ex.: Caso Gomes Lund, Caso Favela Nova Brasília).',
           'Regras de Mandela (ONU): padrão mínimo para tratamento de pessoas presas — proibição absoluta de tortura e de isolamento prolongado (mais de 15 dias consecutivos).',

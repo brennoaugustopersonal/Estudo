@@ -341,7 +341,7 @@ export const JURISPRUDENCIA_EXPANSAO: TeseJurisprudencial[] = [
     textoIntegral:
       'O tráfico de entorpecentes privilegiado não é crime hediondo nem equiparado, permitindo progressão de regime nos percentuais de crime comum (art. 112, § 5º da LEP).',
     aplicacaoPraticaPolicial:
-      'Pacificado também pela Lei 13.964/19 (Pacote Anticrime) e pela Súmula Vinculante / jurisprudência do STJ.',
+      'O STF decidiu assim no HC 118.533, o STJ cancelou a Súmula 512 em 2016 e a Lei 13.964/2019 pôs a regra no art. 112, § 5º, da LEP. A Súmula Vinculante 59 trata de outro ponto: regime aberto e troca da prisão por penas restritivas de direitos no tráfico privilegiado.',
     pegadinhaBanca: 'Manter caráter equiparado a hediondo no tráfico privilegiado.',
     artigosCorrelacionados: ['Art. 33, § 4º Lei 11.343/06', 'Art. 112, § 5º LEP'],
   },

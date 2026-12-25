@@ -57,7 +57,7 @@ export const DIPLOMAS_LEI_SECA_NACIONAIS: DiplomaLegal[] = [
           {
             trecho: 'crescem com o grau hierárquico',
             tipo: 'PEGADINHA',
-            nota: 'Bancas adoram inverter dizendo que "decrescem" ou que são iguais para todos os graus.',
+            nota: 'Bancas costumam inverter dizendo que "decrescem" ou que são iguais para todos os graus.',
           },
         ],
         lacunas: ['ordenação da autoridade', 'rigorosa observância', 'crescem com o grau hierárquico'],

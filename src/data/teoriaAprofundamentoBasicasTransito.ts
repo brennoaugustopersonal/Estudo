@@ -114,7 +114,7 @@ export const TEORIA_APROFUNDAMENTO_BASICAS_TRANSITO: Record<string, ConteudoApro
         'Item ERRADO: a primeira substituição ("Há") está perfeita, mas a flexão "tratam-se de" torna a reescrita agramatical.',
     },
     jurisprudenciaVinculada: [
-      'Cebraspe frequentemente mistura troca semântica correta com erro sutil de "se" indeterminador vs apassivador para invalidar reescritas.',
+      'A pegadinha mistura troca semântica correta com erro sutil de "se" indeterminador vs apassivador para invalidar reescritas.',
       'A banca cobra lacunas diretas de concordância nominal com "anexo/em anexo", "é necessário/é necessária a" e "bastante/bastantes".',
     ],
     miniQuizFixacao: [

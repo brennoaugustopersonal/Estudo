@@ -286,7 +286,7 @@ export const TEORIA_MESTRE_DIREITO_B: Record<string, ComplementoMestreTopico> = 
   'abuso-autoridade-13869': {
     secoesExtras: [
       {
-        titulo: '4. Crimes em Espécie Mais Cobrados (21h–5h, Algemas, Interrogatório e SV 14)',
+        titulo: '4. Crimes em Espécie Mais importantes (21h–5h, Algemas, Interrogatório e SV 14)',
         conteudo:
           'Memorize os tipos campeões de prova: (a) art. 22, §1º, III: cumprir mandado de busca e apreensão domiciliar APÓS AS 21h ou ANTES DAS 5h (critério horário objetivo!); (b) art. 15: constranger a depor, sob ameaça de prisão, quem deve guardar sigilo, ou prosseguir no interrogatório de quem decidiu ficar em silêncio; (c) art. 16: deixar de identificar-se ou identificar-se falsamente ao preso; (d) art. 32: negar acesso ao advogado aos autos de investigação (SV 14); (e) art. 13: constranger preso a exibir-se à curiosidade pública.',
       },

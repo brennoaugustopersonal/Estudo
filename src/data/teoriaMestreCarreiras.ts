@@ -253,7 +253,7 @@ export const TEORIA_MESTRE_CARREIRAS: Record<string, ComplementoMestreTopico> = 
         pontosChave: [
           'Corregedoria obrigatória se: efetivo > 50 guardas OU guarda armada (em qualquer número!).',
           'Perda do mandato do corregedor/ouvidor: decisão da MAIORIA ABSOLUTA da Câmara Municipal.',
-          'Ouvidoria (controle externo) ≠ Corregedoria (controle interno): bancas adoram inverter os papéis.',
+          'Ouvidoria (controle externo) ≠ Corregedoria (controle interno): bancas costumam inverter os papéis.',
         ],
       },
     ],
@@ -457,7 +457,7 @@ export const TEORIA_MESTRE_CARREIRAS: Record<string, ComplementoMestreTopico> = 
       {
         titulo: '4. Estrutura e Aplicação Subsidiária da Lei Estadual nº 6.107/1994 (MA)',
         conteudo:
-          'A Lei Estadual nº 6.107/1994 é o Estatuto dos Servidores Públicos Civis do Estado do Maranhão, aplicável de forma geral aos servidores estaduais maranhenses e de modo subsidiário aos policiais civis (PCMA — Lei 8.508/2006) e policiais penais estaduais (no que não colidir com seus estatutos específicos). Assim como os regimes estatutários modernos, proíbe prestação de serviços gratuitos salvo previstos em lei, adota o concurso público como porta de entrada para cargos efetivos, fixa o estágio probatório de 3 anos (adequado à EC 19/1998) e regula direitos, vantagens, licenças e o regime disciplinar (advertência, suspensão, demissão, cassação de aposentadoria e destituição de cargo em comissão).',
+          'A Lei Estadual nº 6.107/1994 é o Estatuto dos Servidores Públicos Civis do Estado do Maranhão, aplicável de forma geral aos servidores estaduais maranhenses e de modo subsidiário aos policiais civis (PCMA — Lei 8.508/2006) e policiais penais estaduais (no que não colidir com seus estatutos específicos). Assim como os regimes estatutários modernos, proíbe prestação de serviços gratuitos salvo previstos em lei, adota o concurso público como porta de entrada para cargos efetivos, fixa o estágio probatório de 3 anos (adequado à EC 19/1998) e regula direitos, vantagens, licenças e o regime disciplinar (advertência, repreensão, suspensão, demissão, cassação de aposentadoria ou disponibilidade e destituição do cargo em comissão).',
         pontosChave: [
           'Lei 6.107/1994 = MARANHÃO (nunca confundir com a Lei 1.818/2007 do Tocantins!).',
           'Prazo clássico de posse: 30 dias da publicação do ato (prorrogável conforme lei estadual).',
@@ -848,7 +848,7 @@ export const TEORIA_MESTRE_CARREIRAS: Record<string, ComplementoMestreTopico> = 
       {
         titulo: '4. Crimes Contra a Autoridade ou Disciplina Militar (Arts. 149–182 CPM)',
         conteudo:
-          'Este é o bloco mais cobrado em provas de PMMA: (i) Motim (art. 149): reunião de militares recusando obediência, agindo contra ordem ou ocupando quartel. Se estiverem ARMADOS, denomina-se REVOLTA (art. 149, parágrafo único — qualificadora!). (ii) Conspiração (art. 152): concertarem-se militares para a prática do crime do art. 149 (pune-se o ajuste prévio como crime autônomo — exceção à impunibilidade da preparação!). (iii) Desrespeito a superior (art. 160): só existe se o fato ocorre diante de outro militar. (iv) Recusa de obediência (art. 163): recusar obedecer ordem de superior sobre assunto ou matéria de serviço.',
+          'Este é o bloco mais importante em provas de PMMA: (i) Motim (art. 149): reunião de militares recusando obediência, agindo contra ordem ou ocupando quartel. Se estiverem ARMADOS, denomina-se REVOLTA (art. 149, parágrafo único — qualificadora!). (ii) Conspiração (art. 152): concertarem-se militares para a prática do crime do art. 149 (pune-se o ajuste prévio como crime autônomo — exceção à impunibilidade da preparação!). (iii) Desrespeito a superior (art. 160): só existe se o fato ocorre diante de outro militar. (iv) Recusa de obediência (art. 163): recusar obedecer ordem de superior sobre assunto ou matéria de serviço.',
         pontosChave: [
           'Motim (desarmados) → com armas = REVOLTA (pena mais grave).',
           'Conspiração (art. 152): exceção legal — pune a simples concertação (ato preparatório) para motim/revolta.',

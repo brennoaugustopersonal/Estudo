@@ -1,5 +1,5 @@
 /**
- * Motor pedagógico de análise de Crase segundo o método oficial de 6 etapas:
+ * Motor pedagógico de análise de Crase em 6 etapas:
  * 1. Termo regente exige preposição 'a'?
  * 2. Termo regido admite artigo feminino 'a(s)' ou é pronome demonstrativo (aquele/aquela/aquilo)?
  * 3. A construção admite a fusão?
@@ -48,7 +48,7 @@ export function analisarOcorrenciaCrase(ctx: ContextoAnaliseCrase): ResultadoAna
       classificacao: 'OBRIGATORIA',
       justificativaGramatical: 'Trata-se de locução adverbial, prepositiva ou conjuntiva formada por palavra feminina (ex: à noite, às pressas, à medida que).',
       regraAplicada: 'Locuções femininas têm acento grave obrigatório por convenção gramatical para evitar ambiguidade sintática.',
-      pegadinhaBancaComum: 'Bancas como CEBRASPE e FSADU tentam confundir locuções adverbiais de instrumento com as de tempo/modo, sugerindo erradamente a omissão.',
+      pegadinhaBancaComum: 'Tirar o acento de locução de tempo ou modo ("saiu a noite"). Nas de instrumento ("escrito a mão / à mão"), há gramáticos que aceitam as duas formas.',
       testeSubstituicaoValido: false,
       explicacaoTeste: 'Em locuções adverbiais cristalizadas, o teste de substituição não se aplica da mesma forma que nas regências nominais e verbais.',
     };
@@ -59,7 +59,7 @@ export function analisarOcorrenciaCrase(ctx: ContextoAnaliseCrase): ResultadoAna
       classificacao: 'OBRIGATORIA',
       justificativaGramatical: 'Indicação de horas exatas e determinadas (ex: às 8h, às 14h30).',
       regraAplicada: 'Crase obrigatória antes de numerais que indicam horas determinadas.',
-      pegadinhaBancaComum: 'Atenção quando houver preposições anteriores como "para", "desde", "entre" ou "até". Ex: "A reunião estava marcada desde as 8h" (sem crase, pois já há a preposição "desde").',
+      pegadinhaBancaComum: 'Com "para", "desde" e "entre" não há crase, porque já existe preposição: "marcada para as 8h". Com "até", o acento é facultativo: "até as 8h" ou "até às 8h".',
       testeSubstituicaoValido: true,
       explicacaoTeste: 'Compare: "Chegou às 14h" vs "Chegou ao meio-dia" (virou "ao", logo há crase).',
     };
@@ -115,7 +115,7 @@ export function analisarOcorrenciaCrase(ctx: ContextoAnaliseCrase): ResultadoAna
       classificacao: 'PROIBIDA',
       justificativaGramatical: 'Expressões com palavras idênticas repetidas (ex: cara a cara, gota a gota, dia a dia).',
       regraAplicada: 'Entre palavras repetidas, a ligação é feita apenas por preposição pura, sem artigo.',
-      pegadinhaBancaComum: 'Bancas colocam termos repetidos femininos (ex: "frente a frente", "gota a gota") para induzir o candidato a achar que há artigo.',
+      pegadinhaBancaComum: 'Aparecem termos repetidos femininos (ex: "frente a frente", "gota a gota") para induzir o candidato a achar que há artigo.',
       testeSubstituicaoValido: false,
       explicacaoTeste: 'A estrutura é puramente preposicionada.',
     };
@@ -149,7 +149,7 @@ export function analisarOcorrenciaCrase(ctx: ContextoAnaliseCrase): ResultadoAna
       classificacao: 'FACULTATIVA',
       justificativaGramatical: 'Antes de nomes próprios femininos que denotam intimidade ou familiaridade (ex: entreguei a / à Maria).',
       regraAplicada: 'O uso do artigo antes de antropônimos familiares é facultativo na norma-padrão brasileira.',
-      pegadinhaBancaComum: 'Se o nome próprio feminino for de figura histórica ou vier acompanhado de especificador (ex: "Fiz referência à Maria de Nazaré" ou "à poetisa Cecília Meireles"), a crase torna-se obrigatória.',
+      pegadinhaBancaComum: 'Nome de personagem histórica, sem intimidade, dispensa o artigo: "Fez referência a Joana d’Arc" (sem crase). Se o nome vier determinado, o artigo volta: "Fez referência à poetisa Cecília Meireles".',
       testeSubstituicaoValido: true,
       explicacaoTeste: 'No masculino: "Entreguei a João" ou "Entreguei ao João".',
     };
@@ -159,8 +159,8 @@ export function analisarOcorrenciaCrase(ctx: ContextoAnaliseCrase): ResultadoAna
     return {
       classificacao: 'FACULTATIVA',
       justificativaGramatical: 'Após a preposição "até" antecedendo palavra feminina (ex: foi até a / à delegacia).',
-      regraAplicada: 'A locução prepositiva "até a" pode ser considerada forma composta admitindo artigo com fusão.',
-      pegadinhaBancaComum: 'CEBRASPE frequentemente cobra a reescrita mantendo a correção gramatical: "ir até a repartição" -> "ir até à repartição". Ambas são válidas.',
+      regraAplicada: 'Vale "até" sozinho (até a delegacia) ou a locução "até a" seguida de artigo (até à delegacia).',
+      pegadinhaBancaComum: 'Dizer que trocar "ir até a repartição" por "ir até à repartição" gera erro. As duas formas são válidas.',
       testeSubstituicaoValido: true,
       explicacaoTeste: 'No masculino: "Foi até o tribunal" ou "Foi até ao tribunal".',
     };

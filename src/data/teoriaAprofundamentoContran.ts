@@ -295,7 +295,7 @@ export const TEORIA_APROFUNDAMENTO_CONTRAN: Record<string, ConteudoAprofundadoTo
     mnemonicos: [
       {
         sigla: 'R-6a (1 Corte = Só Estacionar) · R-6c (X = Parar E Estacionar)',
-        significado: 'Símbolos das duas placas de estacionamento/parada mais cobradas',
+        significado: 'Símbolos das duas placas de estacionamento/parada mais importantes',
         aplicacao: 'Com apenas 1 risco vermelho ainda pode parar rapidamente para deixar passageiro!',
       },
       {

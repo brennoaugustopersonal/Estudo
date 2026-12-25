@@ -224,7 +224,7 @@ export const AULA_GOVERNO_DIGITAL = aula({
     ],
     [
       'Vale para os Estados?',
-      'A lei se aplica diretamente à administração federal. Para Estados, Distrito Federal e Municípios, vale desde que adotem seus comandos por ato normativo próprio. É o detalhe mais cobrado. Empresas estatais só entram se prestarem serviço público. A lei convive com a Lei de Acesso à Informação, com a Lei nº 13.460/2017, que protege o usuário de serviços públicos, e com a LGPD.',
+      'A lei se aplica diretamente à administração federal. Para Estados, Distrito Federal e Municípios, vale desde que adotem seus comandos por ato normativo próprio. É o detalhe mais importante. Empresas estatais só entram se prestarem serviço público. A lei convive com a Lei de Acesso à Informação, com a Lei nº 13.460/2017, que protege o usuário de serviços públicos, e com a LGPD.',
       ['Estado e Município: só com ato próprio de adesão.'],
     ],
     [

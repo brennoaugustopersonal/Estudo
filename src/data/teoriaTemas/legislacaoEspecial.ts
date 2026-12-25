@@ -125,7 +125,7 @@ export const AULAS_LEGISLACAO_ESPECIAL: TopicoTeoriaItem[] = [
         ['Remissão é perdão que evita ou encerra o processo; remição é desconto de pena na LEP.'],
       ],
       [
-        'Crimes do ECA mais cobrados',
+        'Crimes do ECA mais importantes',
         'Produzir conteúdo de violência sexual (art. 240): 4 a 10 anos. Vender (241): 4 a 10. Compartilhar ou publicar (241-A): 4 a 10. Adquirir, possuir, armazenar, solicitar ou visualizar com fim lascivo (241-B): 3 a 6. Simular com montagem ou inteligência artificial (241-C): 3 a 5. Aliciar menor de 14 anos (241-D): 3 a 5, com aumento por perfil falso, deepfake ou uso de jogos on-line. Fornecer bebida alcoólica a menor (243): 2 a 4 anos. Corromper menor de 18 anos, com ele praticando infração penal (244-B): 1 a 4 anos, crime formal (Súmula 500 do STJ). Privar de liberdade fora do flagrante ou da ordem judicial (230): 6 meses a 2 anos. Todos são de ação pública incondicionada, e a Lei 9.099 não se aplica a crime contra criança ou adolescente.',
         ['São hediondos os arts. 240, 241, 241-A, 241-B, 241-D e 244-A, nas formas que a Lei 8.072 indica.', 'A infiltração de agentes na internet depende de ordem judicial e é medida subsidiária.', 'Vítima fictícia gerada por inteligência artificial também entra no conceito do art. 241-E.'],
       ],

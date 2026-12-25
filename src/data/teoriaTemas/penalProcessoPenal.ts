@@ -187,7 +187,7 @@ export const AULAS_DIREITO_PENAL: TopicoTeoriaItem[] = [
       'Arts. 338 a 359 do CP: crimes contra a administração da justiça',
     ],
     resumo:
-      'Na falsidade material, o documento em si é falso ou foi alterado; na ideológica, o papel é verdadeiro, mas o que está escrito é mentira. Quem falsifica e depois usa responde, em regra, só pela falsificação. Quando a falsidade é meio para o estelionato e se esgota nele, é absorvida. Contra a justiça, a dupla mais cobrada é denunciação caluniosa e comunicação falsa de crime.',
+      'Na falsidade material, o documento em si é falso ou foi alterado; na ideológica, o papel é verdadeiro, mas o que está escrito é mentira. Quem falsifica e depois usa responde, em regra, só pela falsificação. Quando a falsidade é meio para o estelionato e se esgota nele, é absorvida. Contra a justiça, a dupla mais importante é denunciação caluniosa e comunicação falsa de crime.',
     secoes: [
       [
         'Moeda falsa (art. 289)',

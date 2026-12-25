@@ -148,7 +148,7 @@ export const EDITAIS_POLICIA_CIVIL_DATA: Concurso[] = [
     observacaoEdital:
       'Este perfil serve para qualquer estado. A divisão das questões vem das provas oficiais de agente, escrivão, investigador e inspetor que estão no app. Estatuto e lei orgânica do seu estado mudam de um edital para outro e precisam ser estudados à parte.',
     resumoBanca:
-      'CEBRASPE e FGV aplicaram as provas de agente e escrivão que estão no app. O CEBRASPE usa certo ou errado em parte dos estados, com desconto por erro, e múltipla escolha em outros. A FGV usa cinco alternativas. Inquérito, prisões e provas são os assuntos mais cobrados de processo penal.',
+      'CEBRASPE e FGV aplicaram as provas de agente e escrivão que estão no app. O CEBRASPE usa certo ou errado em parte dos estados, com desconto por erro, e múltipla escolha em outros. A FGV usa cinco alternativas. Inquérito, prisões e provas são os assuntos mais importantes de processo penal.',
     legislacaoPrincipal: LEGISLACAO_BASE,
     disciplinas: [
       disciplina('pca', 'portugues', 'Língua Portuguesa', 18, 'lingua-portuguesa-completa', PORTUGUES),
@@ -161,7 +161,7 @@ export const EDITAIS_POLICIA_CIVIL_DATA: Concurso[] = [
         ['inf-windows-linux-comandos-permissoes', 'Windows e Linux', 'Arquivos, pastas, atalhos e permissões', 'Comandos básicos do Linux', 'Configurações e recursos do sistema'],
         ['redes-protocolos-nuvem-navegadores', 'Redes, Internet e Nuvem', 'Protocolos HTTP, HTTPS, DNS, FTP e e-mail', 'Intranet, extranet e VPN', 'Modelos de computação em nuvem'],
         ['seguranca-informacao-malware', 'Segurança da Informação', 'Confidencialidade, integridade e disponibilidade', 'Vírus, worm, trojan, ransomware e phishing', 'Firewall, antivírus, criptografia e backup'],
-        ['inf-word-powerpoint-writer', 'Textos e Apresentações', 'Word e Writer: formatação, estilos e revisão', 'PowerPoint e Impress', 'Atalhos mais cobrados'],
+        ['inf-word-powerpoint-writer', 'Textos e Apresentações', 'Word e Writer: formatação, estilos e revisão', 'PowerPoint e Impress', 'Atalhos mais importantes'],
         ['sistemas-operacionais-office-backup', 'Planilhas', 'Referências relativas, absolutas e mistas', 'Funções SE, SOMA, MÉDIA, CONT.SE e PROCV', 'Gráficos, filtros e classificação'],
       ]),
       disciplina('pca', 'rlm', 'Raciocínio Lógico e Matemática', 6, 'raciocinio-logico-matematico', [

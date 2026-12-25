@@ -161,8 +161,8 @@ export const TABELAS_TAF_REFERENCIA: TabelaTAFCarreira[] = completarTabelasTAFNa
   },
   {
     concursoId: 'transito-nacional',
-    tituloEdital: 'TAF de referência — PRF & Agentes de Trânsito Estaduais/Municipais',
-    resumoBanca: 'Padrão PRF / CEBRASPE (Barra Fixa, Shuttle Run, Impulsão, Abdominal e Corrida 12 min).',
+    tituloEdital: 'TAF de referência — Agentes de Trânsito Estaduais e Municipais',
+    resumoBanca: 'Exercícios comuns em concursos de trânsito. Para os índices oficiais da PRF, escolha a carreira PRF.',
     exercicios: [
       {
         id: 'prf-barra',
@@ -174,7 +174,7 @@ export const TABELAS_TAF_REFERENCIA: TabelaTAFCarreira[] = completarTabelasTAFNa
         maximoMasculino: 10,
         minimoFeminino: 15,
         maximoFeminino: 35,
-        observacaoEdital: 'Pegada pronada ou supinada conforme edital PRF. Foco em pontuação acima do mínimo para margem segura.',
+        observacaoEdital: 'Pegada pronada ou supinada, conforme o edital.',
       },
       {
         id: 'prf-shuttle',
@@ -210,7 +210,7 @@ export const TABELAS_TAF_REFERENCIA: TabelaTAFCarreira[] = completarTabelasTAFNa
         maximoMasculino: 2800,
         minimoFeminino: 1900,
         maximoFeminino: 2400,
-        observacaoEdital: 'Exige ritmo sustentado próximo a 5:00/km (M) e 6:10/km (F).',
+        observacaoEdital: 'O mínimo pede ritmo de cerca de 5min13s por km (homens) e 6min19s (mulheres).',
       },
     ],
   },

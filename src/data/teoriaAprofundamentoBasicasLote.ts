@@ -340,7 +340,7 @@ export const TEORIA_APROFUNDAMENTO_BASICAS_LOTE: Record<string, ConteudoAprofund
       conclusaoBanca: 'Forma culta correta: "O relatório a cujo teor assistimos ontem refere-se ao local onde ocorreu o acidente."',
     },
     jurisprudenciaVinculada: [
-      'CEBRASPE & FGV: 100% de rigor na cobrança de "a cujo / de cujo / em que" e na distinção entre "onde" físico e "em que" abstrato.',
+      'Atenção a "a cujo / de cujo / em que" e na distinção entre "onde" físico e "em que" abstrato.',
     ],
     mnemonicos: [
       {
@@ -510,7 +510,7 @@ export const TEORIA_APROFUNDAMENTO_BASICAS_LOTE: Record<string, ConteudoAprofund
       },
     ],
     dicasProva: [
-      'A banca adora colocar vírgula logo depois de "Hoje": "Hoje, apresentou-se o agente" -> a vírgula isola o advérbio e bloqueia a atração, tornando a ênclise correta!',
+      'A banca costuma colocar vírgula logo depois de "Hoje": "Hoje, apresentou-se o agente" -> a vírgula isola o advérbio e bloqueia a atração, tornando a ênclise correta!',
       'Cuidado com "porque" (resposta/explicação = pois), "por que" (pergunta/pelo qual), "porquê" (substantivo com "o") e "por quê" (fim de frase antes de ponto).',
     ],
     pegadinhasComparadas: [
@@ -665,7 +665,7 @@ export const TEORIA_APROFUNDAMENTO_BASICAS_LOTE: Record<string, ConteudoAprofund
       {
         sigla: 'CON-QUANTO = CON-CESSÃO (Embora) | POR-QUANTO = POR-QUE (Causa)',
         significado: 'O prefixo entrega o sentido: CON -> Concessiva; POR -> Porque (Causal).',
-        aplicacao: 'Mata instantaneamente o par de conjunções arcaicas mais cobrado em carreiras policiais.',
+        aplicacao: 'Mata instantaneamente o par de conjunções arcaicas mais importante em carreiras policiais.',
       },
     ],
     dicasProva: [
@@ -791,7 +791,7 @@ export const TEORIA_APROFUNDAMENTO_BASICAS_LOTE: Record<string, ConteudoAprofund
       {
         titulo: '2. Manual de Redação da Presidência da República (3ª Edição) — Padrão Ofício PF/PRF',
         conteudo:
-          'A 3ª edição do Manual de Redação da Presidência da República (MRPR) unificou os antigos Ofício, Aviso e Memorando no PADRÃO OFÍCIO! Seus atributos obrigatórios são: clareza, precisão, objetividade, concisão, coesão/coerência, impessoalidade, formalidade e padronização. Pontos que despencam em provas federais (PF e PRF): (1) Pronomes de Tratamento: acabou "Vossa Senhoria" para autoridades em geral — hoje usa-se "Senhor(a)" seguido do cargo, reservando "Vossa Excelência" apenas a Chefes de Poder/Ministros/Governadores/Magistrados/Senadores/Deputados, e o vocativo passou a ser "Senhor(a) [Cargo]," (exceto Presidente/Rei/Papa: "Excelentíssimo Senhor Presidente da República,"); (2) NÃO se usa mais "Ilustríssimo" nem "Digníssimo", nem "Doutor" como pronome de tratamento sem título acadêmico de doutorado; (3) Fechos Oficiais: apenas DOIS existem -> "Respeitosamente," (para autoridades superiores, inclusive o Presidente) e "Atenciosamente," (para mesma hierarquia ou inferior); (4) Tipografia oficial: fonte Calibri ou Carlito 12pt, numeração automática de parágrafos (exceto o 1º e o fecho!).',
+          'A 3ª edição do Manual de Redação da Presidência da República (MRPR) unificou os antigos Ofício, Aviso e Memorando no PADRÃO OFÍCIO! Seus atributos obrigatórios são: clareza, precisão, objetividade, concisão, coesão/coerência, impessoalidade, formalidade e padronização. Pontos de atenção: (1) Pronomes de Tratamento: acabou "Vossa Senhoria" para autoridades em geral — hoje usa-se "Senhor(a)" seguido do cargo, reservando "Vossa Excelência" apenas a Chefes de Poder/Ministros/Governadores/Magistrados/Senadores/Deputados, e o vocativo passou a ser "Senhor(a) [Cargo]," (exceto Presidente/Rei/Papa: "Excelentíssimo Senhor Presidente da República,"); (2) NÃO se usa mais "Ilustríssimo" nem "Digníssimo", nem "Doutor" como pronome de tratamento sem título acadêmico de doutorado; (3) Fechos Oficiais: apenas DOIS existem -> "Respeitosamente," (para autoridades superiores, inclusive o Presidente) e "Atenciosamente," (para mesma hierarquia ou inferior); (4) Tipografia oficial: fonte Calibri ou Carlito 12pt, numeração automática de parágrafos (exceto o 1º e o fecho!).',
         pontosChave: [
           'Apenas 2 fechos oficiais existem: "Respeitosamente," (superior) e "Atenciosamente," (igual ou inferior).',
           'Pronome Vossa Excelência exige concordância na 3ª PESSOA ("Vossa Excelência autorizou", "sua assinatura" — nunca "vossa assinatura"!).',

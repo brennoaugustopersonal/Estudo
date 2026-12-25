@@ -70,9 +70,9 @@ export const AULA_CRASE_COMPLETA: UnidadeDidatica = {
         titulo: '04. Casos Facultativos (Acento Grave Opcional)',
         descricao: 'São três casos célebres: 1) Diante de pronome possessivo feminino singular com substantivo explícito (minha, sua, tua, nossa); 2) Diante de nome próprio feminino familiar/antropônimo (Maria, Paula); 3) Após a preposição "até". Mnemônico clássico: "Até a sua Maria".',
         exemplos: [
-          { correto: 'Dirigiu-se a sua sala. / Dirigiu-se à sua sala.', incorreto: 'Ambas estão certas.', explicacao: 'O artigo antes de possessivo feminino singular é facultativo.' },
-          { correto: 'Encaminhou a intimação a Paula. / ...à Paula.', incorreto: 'Ambas estão certas.', explicacao: 'Nome próprio de pessoa conhecida admite ou dispensa o artigo.' },
-          { correto: 'O agente acompanhou o comboio até a fronteira. / ...até à fronteira.', incorreto: 'Ambas estão certas.', explicacao: 'Após "até", o uso da preposição "a" é opcional.' },
+          { correto: 'Dirigiu-se a sua sala. / Dirigiu-se à sua sala.', explicacao: 'O artigo antes de possessivo feminino singular é facultativo.' },
+          { correto: 'Encaminhou a intimação a Paula. / ...à Paula.', explicacao: 'Nome próprio de pessoa conhecida admite ou dispensa o artigo.' },
+          { correto: 'O agente acompanhou o comboio até a fronteira. / ...até à fronteira.', explicacao: 'Após "até", o uso da preposição "a" é opcional.' },
         ],
       },
       {
@@ -86,7 +86,7 @@ export const AULA_CRASE_COMPLETA: UnidadeDidatica = {
       },
       {
         titulo: '06. Pronomes Demonstrativos e Relativos (Àquele, À que, À qual)',
-        descricao: 'Se o termo regente exigir preposição "a", haverá fusão com aquele, aquela, aquilo (àquele, àquela, àquilo). Com pronome relativo "a qual / as quais", a crase ocorre sempre que o verbo antecedente ou consequente reger preposição "a".',
+        descricao: 'Se o termo regente exigir preposição "a", haverá fusão com aquele, aquela, aquilo (àquele, àquela, àquilo). Com pronome relativo "a qual / as quais", a crase ocorre quando o verbo ou o nome da oração que o pronome inicia pede a preposição "a".',
         exemplos: [
           { correto: 'O escrivão aludiu àquele documento apreendido.', incorreto: 'O escrivão aludiu aquele documento apreendido.', explicacao: 'Aludir exige preposição "a" (a + aquele = àquele).' },
           { correto: 'A ocorrência à qual me referi foi arquivada.', incorreto: 'A ocorrência a qual me referi...', explicacao: 'Referir-se exige a preposição "a", que se funde com o artigo de "a qual".' },
@@ -118,7 +118,7 @@ export const AULA_CRASE_COMPLETA: UnidadeDidatica = {
         ],
       },
       {
-        titulo: '10. Reescrita de Frases e Armadilhas de Bancas (Cebraspe / FSADU)',
+        titulo: '10. Reescrita de Frases e Verbos que Enganam',
         descricao: 'Atenção aos verbos transitivos diretos que parecem indiretos na linguagem cotidiana: namorar, visar (rubricar/mirar), presenciar, pagar/perdoar coisas (são VTD). Trocar esses verbos sem alterar a regência causa erro de crase.',
         exemplos: [
           { correto: 'O perito visou o laudo pericial.', incorreto: 'O perito visou ao laudo pericial.', explicacao: 'Visar no sentido de assinar/rubricar é transitivo direto (sem preposição).' },
@@ -146,13 +146,13 @@ export const AULA_CRASE_COMPLETA: UnidadeDidatica = {
     ],
   },
   metodoPassoAPasso: {
-    nomeMetodo: 'Algoritmo de 6 Etapas para Resolução Infalível de Crase',
+    nomeMetodo: 'Crase em 6 perguntas',
     passos: [
       {
         ordem: 1,
         perguntaChave: 'Qual termo exerce o papel de regente e ele exige a preposição "a"?',
         acao: 'Isole o verbo ou o nome anterior. Pergunte: quem exige "a"? Se o verbo for transitivo direto (fazer, ver, comprar, visar documento), pare: CRASE PROIBIDA.',
-        dicaPratica: 'Substitua o verbo por "precisar de" para sentir a dependência da preposição.',
+        dicaPratica: 'Complete o verbo com "alguém" ou "algo": quem se refere, se refere A algo (pede preposição); quem vê, vê algo (não pede).',
       },
       {
         ordem: 2,
@@ -182,7 +182,7 @@ export const AULA_CRASE_COMPLETA: UnidadeDidatica = {
         ordem: 6,
         perguntaChave: 'A oração envolve reescrita e o sentido original foi preservado?',
         acao: 'Confira se a inclusão da crase não transformou uma declaração genérica em algo restrito a um grupo específico.',
-        dicaPratica: 'Em bancas como o Cebraspe, "dar voz a mulheres" (genérico) difere de "dar voz às mulheres" (específico daquele grupo).',
+        dicaPratica: '"Dar voz a mulheres" (genérico) difere de "dar voz às mulheres" (específico daquele grupo).',
       },
     ],
     limitesDoMetodo:
@@ -190,28 +190,28 @@ export const AULA_CRASE_COMPLETA: UnidadeDidatica = {
   },
   aplicacaoBanca: {
     perfilCobranca:
-      'O CEBRASPE cobra crase inserida em itens de Certo/Errado ou Múltipla Escolha avaliando a reescrita de fragmentos textuais extensos, testando a sensibilidade sintática do candidato para distinguir regência com preposição de objeto direto sem preposição. A FSADU cobra crase de forma pontual, geralmente com preenchimento de lacunas e frases curtas onde uma das opções altera o termo anterior para um masculino.',
+      'A crase aparece de três jeitos: em itens que perguntam se o acento pode ser posto ou tirado sem erro nem mudança de sentido, em lacunas para completar e em alternativas com frases curtas. Nos três, a pergunta de fundo é a mesma: o termo anterior pede "a" e o seguinte aceita artigo?',
     armadilhasFrequentes: [
       {
         armadilha: 'Crase com "a" singular antes de palavra no plural',
         comoEvitar: 'Lembre-se: "A" no singular diante de palavra plural indica apenas preposição pura ("refiro-me a leis"). Para haver crase, teria que ser "às leis" (preposição + artigo plural).',
-        exemploBanca: 'CEBRASPE - Policial Civil: "O agente prestou assistência à testemunhas envolvidas." (ERRADO: deveria ser a testemunhas ou às testemunhas).',
+        exemploBanca: '"O agente prestou assistência à testemunhas envolvidas." (ERRADO: deveria ser a testemunhas ou às testemunhas).',
       },
       {
         armadilha: 'Confundir verbos de sentido duplo na regência',
         comoEvitar: 'Verbos como visar (mirar/rubricar = VTD vs almejar = VTI), aspirar (sorver = VTD vs desejar = VTI), atender (admite VTD ou VTI).',
-        exemploBanca: 'FSADU - Agente de Trânsito: "O condutor visava à aprovação no exame" (correto, pois visar almejar pede "a") vs "O agente visou à carteira" (errado, visar assinar é VTD).',
+        exemploBanca: '"O condutor visava à aprovação no exame" (certo: visar com sentido de almejar pede "a"). "O agente visou à carteira" (errado: visar com sentido de pôr o visto é transitivo direto).',
       },
       {
         armadilha: 'Substantivo feminino oculto após pronome possessivo',
         comoEvitar: 'Se o substantivo estiver oculto (elipse), o artigo torna-se OBRIGATÓRIO, e não mais facultativo: "Fui à minha viatura e à sua [viatura]".',
-        exemploBanca: 'CEBRASPE - Escrivão: "Compareci à minha sala e à sua" (o acento na segunda é obrigatório para marcar a elipse de sala).',
+        exemploBanca: '"Compareci à minha sala e à sua" (o acento na segunda é obrigatório para marcar a elipse de sala).',
       },
     ],
     estrategiasEliminacao: [
       'Identifique se há verbo imediatamente após o sinal: se houver, descarte todas as opções que mantêm o acento grave.',
       'Procure substantivo masculino: descarte qualquer crase direta antes dele, a menos que haja a expressão oculta "à moda de".',
-      'Em questões de lacunas da FSADU, resolva a lacuna que possui o caso mais inequívoco (ex: antes de verbo ou pronome pessoal) e elimine até 3 alternativas de imediato.',
+      'Em questões de lacunas, comece pelo caso mais claro (antes de verbo ou de pronome pessoal) e elimine as alternativas que erram nele.',
     ],
   },
   questoesIds: [
@@ -261,7 +261,7 @@ export const AULA_CRASE_COMPLETA: UnidadeDidatica = {
   ],
   recuperacaoAtivaPerguntas: [
     {
-      pergunta: 'Por que a frase "O agente compareceu a reunião das 8h" apresenta erro gramatical gravíssimo?',
+      pergunta: 'Por que a frase "O agente compareceu a reunião das 8h" apresenta erro?',
       respostaEsperada: 'Porque o verbo comparecer exige a preposição "a" e "reunião" é substantivo feminino determinado pelo contexto que exige o artigo "a". A fusão gera obrigatoriamente a forma craseada: "compareceu à reunião".',
       criterioDominio: 'Identificar a regência do verbo comparecer e a presença do artigo feminino determinado.',
     },

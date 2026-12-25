@@ -120,7 +120,7 @@ export const AULAS_ENGENHARIA_CIVIL = [
       ['Fiscalizar', 'O diário de obra registra clima, equipe, serviços, ocorrências e ordens. A medição paga serviço executado e aceito, com memória de cálculo e foto. Mudança de projeto passa por aditivo, com justificativa técnica, antes da execução. Desvio de prazo pede plano de recuperação, e não apenas novo cronograma. O recebimento só ocorre depois da vistoria e da correção de defeitos.', ['Medir só o que foi feito e aceito']],
     ],
     tabela: { titulo: 'Classes de resíduo da construção', colunas: ['Classe', 'Exemplos', 'Destino'], linhas: [['A', 'Concreto, tijolo, solo', 'Agregado ou aterro classe A'], ['B', 'Plástico, papel, metal, gesso', 'Reciclagem'], ['C', 'Sem reciclagem viável', 'Conforme norma técnica'], ['D', 'Tinta, solvente, amianto', 'Conforme norma técnica de perigosos']] },
-    mnemonicos: [['A de Agregado, D de Danger', 'Classes A e D', 'As duas mais cobradas.'], ['Um, quatro, um, sobre seis', 'Pesos do tempo esperado PERT', 'O mais provável pesa quatro.']],
+    mnemonicos: [['A de Agregado, D de Danger', 'Classes A e D', 'As duas mais importantes.'], ['Um, quatro, um, sobre seis', 'Pesos do tempo esperado PERT', 'O mais provável pesa quatro.']],
     dicas: ['A obra pode ter mais de um caminho crítico.', 'Gesso é classe B: reciclável, mas não deve ir misturado ao entulho comum.'],
     pegadinhas: [['Caminho crítico é o mais longo.', 'Escolher o de menor duração.'], ['Solo limpo de escavação é classe A.', 'Classificá-lo como rejeito.'], ['Índice de custo abaixo de 1 é ruim.', 'Ler como economia.']],
     armadilha: 'Acelerar uma tarefa crítica pode criar outro caminho crítico. Recalcule a rede a cada redução de prazo.',

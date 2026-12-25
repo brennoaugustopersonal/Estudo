@@ -23,7 +23,7 @@ export const TEORIA_MESTRE_BASICAS: Record<string, ComplementoMestreTopico> = {
       {
         titulo: '5. "Casa", "Terra", "Distância" e Horas Exatas',
         conteudo:
-          'Três palavras com regra especial campeã em CEBRASPE/FGV: (a) "Casa" (no sentido de lar/moradia própria): sem especificação = SEM crase ("voltei a casa"); especificada = COM crase ("voltei à casa de meus pais"). (b) "Terra" (no sentido oposto a bordo/mar): sem especificação = SEM crase ("os marinheiros desceram a terra"); especificada ou planeta = COM crase ("retornamos à terra natal" / "chegaram à Terra"). (c) "Distância": só leva crase se especificada ("à distância de 50 metros"); indeterminada = sem crase ("ensino a distância", embora alguns gramáticos aceitem facultativa). Horas exatas levam crase ("às 14h"), exceto após preposições como "após", "desde", "entre", "para" ("após as 14h", "desde as 8h") — salvo "até", que é facultativo!',
+          'Três palavras com regra especial: (a) "Casa" (no sentido de lar/moradia própria): sem especificação = SEM crase ("voltei a casa"); especificada = COM crase ("voltei à casa de meus pais"). (b) "Terra" (no sentido oposto a bordo/mar): sem especificação = SEM crase ("os marinheiros desceram a terra"); especificada ou planeta = COM crase ("retornamos à terra natal" / "chegaram à Terra"). (c) "Distância": só leva crase se especificada ("à distância de 50 metros"); indeterminada = sem crase ("ensino a distância", embora alguns gramáticos aceitem facultativa). Horas exatas levam crase ("às 14h"), exceto após preposições como "após", "desde", "entre", "para" ("após as 14h", "desde as 8h") — salvo "até", que é facultativo!',
         pontosChave: [
           'Locuções adverbiais/prepositivas/conjuntivas femininas: à noite, às vezes, à medida que, à proporção que (sempre com crase).',
           'Atenção à confusão de sentido: "à medida que" (proporcionalidade) ≠ "na medida em que" (causa)!',
@@ -116,7 +116,7 @@ export const TEORIA_MESTRE_BASICAS: Record<string, ComplementoMestreTopico> = {
   'regencia-pronomes-relativos': {
     secoesExtras: [
       {
-        titulo: '4. Os Sete Verbos com Dupla Regência Mais Cobrados',
+        titulo: '4. Os Sete Verbos com Dupla Regência Mais importantes',
         conteudo:
           'Memorize a tabela de mudança de sentido conforme a preposição: (1) Aspirar: VTD (= sorver/respirar o ar) | VTI com "a" (= desejar/almejar — NÃO admite "lhe", usa "a ele"!). (2) Assistir: VTD (= ajudar/prestar assistência) | VTI com "a" (= ver/presenciar — NÃO admite "lhe", usa "a ele"!) | VI com "em" (= morar). (3) Visar: VTD (= mirar ou dar visto em cheque) | VTI com "a" (= objetivar). (4) Implicar (= acarretar/gerar consequência): VTD! ("Isso implica gastos", nunca "implica em gastos"!). (5) Preferir: VTDI com "a" ("Prefiro ler a assistir" — proibido "do que" ou "mais que"!). (6) Obedecer/Desobedecer: VTI com "a" (exigem "a", mas aceitam voz passiva por exceção histórica!). (7) Esquecer/Lembrar: sem pronome = VTD ("esqueci o prazo"); com pronome = VTI com "de" ("esqueci-me do prazo").',
         pontosChave: [
@@ -221,7 +221,7 @@ export const TEORIA_MESTRE_BASICAS: Record<string, ComplementoMestreTopico> = {
   'port-morfologia-vozes-verbais': {
     secoesExtras: [
       {
-        titulo: '4. "Que" e "Se": Classificações Morfossintáticas Mais Cobradas',
+        titulo: '4. "Que" e "Se": Classificações Morfossintáticas Mais importantes',
         conteudo:
           'Duas palavras-coringa que decidem metade da prova de morfologia: (a) "QUE": pronome relativo (substituível por "o qual/a qual" — inicia oração adjetiva!); conjunção integrante (inicia oração substantiva — toda a oração pode ser substituída por "ISSO": "Espero que passe" = "Espero isso"!); conjunção consecutiva ("tão... que"); explicativa/causal; partícula expletiva/realce (pode ser retirada sem prejuízo: "O que é que você quer?"). (b) "SE": pronome apassivador (VTD/VTDI, concorda com sujeito paciente); índice de indeterminação (VTI/VI/VL, verbo no singular); conjunção subordinativa condicional ("caso") ou integrante ("se" = "isso": "Não sei se virá" = "Não sei isso"); parte integrante do verbo (arrepender-se, queixar-se) ou pronome reflexivo/recíproco.',
         pontosChave: [
@@ -643,7 +643,7 @@ export const TEORIA_MESTRE_BASICAS: Record<string, ComplementoMestreTopico> = {
   'redes-protocolos-nuvem-navegadores': {
     secoesExtras: [
       {
-        titulo: '4. Portas TCP/UDP e Protocolos de Aplicação Mais Cobrados',
+        titulo: '4. Portas TCP/UDP e Protocolos de Aplicação Mais importantes',
         conteudo:
           'Memorize a tabela essencial de portas padrão: HTTP = 80 | HTTPS (HTTP + TLS) = 443 | FTP = 20 (dados) / 21 (controle) | SSH = 22 (remoto seguro) | Telnet = 23 (remoto SEM criptografia!) | SMTP (envio de e-mail!) = 25 (ou 587/465 seguro) | DNS (resolve nomes ↔ IP, UDP/TCP) = 53 | DHCP (distribui IP dinâmico) = 67/68 | POP3 (recebe e-mail, baixa e em regra apaga do servidor!) = 110 (995 SSL) | IMAP (recebe e-mail sincronizando pastas no servidor!) = 143 (993 SSL). Lembre: TCP é orientado à conexão e confiável (3-way handshake); UDP não é orientado à conexão e é mais rápido (streaming, DNS simples, VoIP).',
         pontosChave: [

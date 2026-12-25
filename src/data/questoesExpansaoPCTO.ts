@@ -569,7 +569,7 @@ const SPECS_PCTO: ItemPctoSpec[] = [
     gabarito: 'A',
     explicacao:
       'Portas padrão clássicas do CEBRASPE: FTP (20/21), SSH (22), Telnet (23), SMTP (25/587), DNS (53), HTTP (80), POP3 (110), IMAP (143), HTTPS (443) e RDP/Área de Trabalho Remota Windows (3389).',
-    conceitoChave: 'Tabela de portas TCP/UDP mais cobradas pelo CEBRASPE.',
+    conceitoChave: 'Tabela de portas TCP/UDP mais importantes pelo CEBRASPE.',
     armadilha: 'Inverter SSH (22) com Telnet (23) ou POP3 (110) com IMAP (143).',
     estrategia: 'Fixe os 5 campeões: SSH=22, DNS=53, HTTP=80, HTTPS=443, RDP=3389.',
     dificuldade: 'Fácil',

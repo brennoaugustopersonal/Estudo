@@ -89,7 +89,7 @@ export const TEORIA_APROFUNDAMENTO_INFO: Record<string, ConteudoAprofundadoTopic
       {
         titulo: '1. Windows 10/11, Linux (Conceitos Essenciais), Backup Completo / Incremental / Diferencial',
         conteudo:
-          'Tipos clássicos de BACKUP (cuidado com a comparação Cebraspe — CAI TODO ANO!): (1) BACKUP COMPLETO / NORMAL: copia TODOS os arquivos selecionados e LIMPA (zera) o bit/atributo de arquivamento ("archive"); (2) BACKUP INCREMENTAL: copia SOMENTE os arquivos criados ou alterados desde o ÚLTIMO backup (seja normal ou incremental) e LIMPA o atributo de arquivamento -> é o MAIS RÁPIDO na gravação e ocupa MENOR espaço, porém a restauração é MAIS LENTA (exige o último Completo + TODOS os Incrementais em sequência!); (3) BACKUP DIFERENCIAL: copia TODOS os arquivos alterados desde o último backup COMPLETO, e NÃO limpa o atributo de arquivamento -> restauração mais rápida que o incremental (exige apenas o último Completo + o ÚLTIMO Diferencial!), porém gera arquivos maiores a cada dia!',
+          'Tipos clássicos de BACKUP (cuidado com a comparação): (1) BACKUP COMPLETO / NORMAL: copia TODOS os arquivos selecionados e LIMPA (zera) o bit/atributo de arquivamento ("archive"); (2) BACKUP INCREMENTAL: copia SOMENTE os arquivos criados ou alterados desde o ÚLTIMO backup (seja normal ou incremental) e LIMPA o atributo de arquivamento -> é o MAIS RÁPIDO na gravação e ocupa MENOR espaço, porém a restauração é MAIS LENTA (exige o último Completo + TODOS os Incrementais em sequência!); (3) BACKUP DIFERENCIAL: copia TODOS os arquivos alterados desde o último backup COMPLETO, e NÃO limpa o atributo de arquivamento -> restauração mais rápida que o incremental (exige apenas o último Completo + o ÚLTIMO Diferencial!), porém gera arquivos maiores a cada dia!',
         pontosChave: [
           'Backup Diário (Windows): copia apenas arquivos modificados naquele dia específico e NÃO altera o atributo de arquivamento!',
           'Regra de Restauração: Completo + Último Diferencial (apenas 2 mídias!); Completo + TODOS os Incrementais na ordem (várias mídias!).',
@@ -207,7 +207,7 @@ export const TEORIA_APROFUNDAMENTO_INFO: Record<string, ConteudoAprofundadoTopic
       },
       {
         sigla: 'WIN + L = Lock (Bloquear) · WIN + E = Explorer · CTRL + SHIFT + ESC = Gerenciador de Tarefas',
-        significado: 'Atalhos mais cobrados de Windows 10/11',
+        significado: 'Atalhos mais importantes de Windows 10/11',
         aplicacao: 'Win+L é essencial para segurança física da estação na delegacia!',
       },
     ],

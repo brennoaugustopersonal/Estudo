@@ -211,7 +211,7 @@ export const TEORIA_APROFUNDAMENTO_CPP: Record<string, ConteudoAprofundadoTopico
     mnemonicos: [
       {
         sigla: 'COMPETÊNCIA INTERNA (Art. 70) = RESULTADO · JECrim = ATIVIDADE · PIX = VÍTIMA',
-        significado: 'Três regras de competência territorial mais cobradas nas provas',
+        significado: 'Três regras de competência territorial mais importantes nas provas',
         aplicacao: 'Distingue de pronto o Código Penal (ubiquidade), CPP comum (resultado), JECrim (atividade) e Estelionato digital (domicílio da vítima).',
       },
     ],

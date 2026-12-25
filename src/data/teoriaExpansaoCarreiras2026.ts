@@ -81,7 +81,7 @@ export const TEORIA_EXPANSAO_CARREIRAS_2026: Record<string, TopicoTeoriaItem[]> 
         'Art. 3º: hierarquia, disciplina, direitos humanos, legalidade, impessoalidade, publicidade, moralidade, eficiência, efetividade, razoabilidade, proporcionalidade e participação comunitária',
       ],
       resumo:
-        'A Lei nº 14.751/2023 uniformiza o núcleo orgânico das polícias militares e corpos de bombeiros militares estaduais. O ponto mais cobrado é a combinação entre natureza militar estadual — hierarquia e disciplina — e limites jurídicos da atuação: legalidade, direitos humanos, razoabilidade, proporcionalidade e transparência. A PM não é órgão federal, não é simples braço operacional do Exército e não deixa de integrar o SUSP.',
+        'A Lei nº 14.751/2023 uniformiza o núcleo orgânico das polícias militares e corpos de bombeiros militares estaduais. O ponto mais importante é a combinação entre natureza militar estadual — hierarquia e disciplina — e limites jurídicos da atuação: legalidade, direitos humanos, razoabilidade, proporcionalidade e transparência. A PM não é órgão federal, não é simples braço operacional do Exército e não deixa de integrar o SUSP.',
       aplicacao:
         'Na prova PMMA 2026, a lei aparece como conteúdo específico da P2 e deve ser lida junto com a Lei estadual nº 12.896/2026: a primeira dá o padrão nacional; a segunda organiza a estrutura estadual.',
       erroComum: 'A banca troca a natureza estadual por federal, remove direitos humanos/proporcionalidade ou afirma subordinação operacional direta ao Exército.',

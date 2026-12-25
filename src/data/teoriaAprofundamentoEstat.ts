@@ -422,7 +422,7 @@ export const TEORIA_APROFUNDAMENTO_ESTAT: Record<string, ConteudoAprofundadoTopi
     mnemonicos: [
       {
         sigla: 'ESTRATIFICADA = Homogêneos por dentro (Usa TODOS os estratos) · CONGLOMERADO = Heterogêneos (Sorteia ALGUNS)',
-        significado: 'Diferença estrutural entre as duas técnicas de amostragem mais cobradas',
+        significado: 'Diferença estrutural entre as duas técnicas de amostragem mais importantes',
         aplicacao: 'Estratificada reduz a variância amostral; Conglomerado reduz custo de deslocamento em campo!',
       },
       {
