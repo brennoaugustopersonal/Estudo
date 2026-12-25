@@ -116,7 +116,7 @@ export const TEORIA_APROFUNDAMENTO_CPP: Record<string, ConteudoAprofundadoTopico
       cenario:
         'Indivíduo comete lesão corporal leve dolosa contra desconhecido em briga de rua (pena de 3 meses a 1 ano) e outro comete furto qualificado (pena de 2 a 8 anos).',
       analisePassoAPasso: [
-        '1º — Lesão corporal leve fora do âmbito doméstico: pena máxima de 1 ano (<= 2 anos) â infração de menor potencial ofensivo â cabe Transação Penal (e por isso não se aplica ANPP!).',
+        '1º — Lesão corporal leve fora do âmbito doméstico: pena máxima de 1 ano (<= 2 anos) → infração de menor potencial ofensivo → cabe Transação Penal (e por isso não se aplica ANPP!).',
         '2º — Furto qualificado (mínima de 2 anos, máxima de 8 anos): não cabe JECrim nem Sursis Processual (> 1 ano), mas cabe ANPP (mínima < 4 anos e sem violência à pessoa), se confessar.',
       ],
       conclusaoBanca: 'Pena máxima <= 2a = JECrim; mínima <= 1a = Sursis; mínima < 4a sem violência + confissão = ANPP.',

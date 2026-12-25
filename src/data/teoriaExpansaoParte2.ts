@@ -178,14 +178,14 @@ export const TEORIA_EXPANSAO_PARTE_2: Record<string, TopicoTeoriaItem[]> = {
       subtitulo: 'Aumentos e Descontos Sucessivos, Grandezas Inversamente Proporcionais e Permutação/Combinação',
       artigosOuFundamentos: [
         'Aumentos e Descontos Sucessivos: NUNCA some porcentagens diretamente! Use fatores multiplicativos: +20% seguido de −20% resulta em 1,20 × 0,80 = 0,96 (queda líquida de 4%, não 0%!)',
-        'Regra de Três Composta: compare cada grandeza com a incógnita — se Diretamente Proporcional (mais â mais), mantém a fração; se Inversamente Proporcional (mais agentes â menos horas), INVERTE a fração',
+        'Regra de Três Composta: compare cada grandeza com a incógnita — se Diretamente Proporcional (mais → mais), mantém a fração; se Inversamente Proporcional (mais agentes → menos horas), INVERTE a fração',
         'Arranjo (a ORDEM importa — ex.: pódio, senha, cargo de chefe e vice) vs Combinação (a ORDEM NÃO importa — ex.: formar equipe de patrulha de 3 guardas entre 8): C(n,p) = n! / [p!(n−p)!]',
         'Probabilidade Clássica: P(E) = Casos Favoráveis / Casos Possíveis; eventos independentes multiplicam-se (E = ×); eventos mutuamente exclusivos somam-se (OU = +)',
       ],
       resumoDoutrinario:
         'Em prova policial e de trânsito, matemática aplicada envolve problemas rápidos de porcentagem em multas/efetivo, regra de três inversamente proporcional (equipes vs tempo de operação) e contagem de escalas de plantão (combinação). Sempre verifique primeiro se a ordem altera o resultado antes de escolher entre Arranjo e Combinação.',
       armadilhaBanca:
-        'Somar dois aumentos de 10% como 20% (na verdade 1,10 × 1,10 = 1,21 â 21%) ou esquecer de inverter a fração quando o número de agentes aumenta e o tempo da tarefa diminui.',
+        'Somar dois aumentos de 10% como 20% (na verdade 1,10 × 1,10 = 1,21 → 21%) ou esquecer de inverter a fração quando o número de agentes aumenta e o tempo da tarefa diminui.',
       questoesRelacionadasIds: ['exp-rlm-02', 'exp-rlm-03'],
     },
   ],

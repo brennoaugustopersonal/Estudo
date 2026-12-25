@@ -6,16 +6,16 @@ export const TEORIA_APROFUNDAMENTO_BASICAS_TRANSITO: Record<string, ConteudoApro
       {
         titulo: '1. Essência Fonética e Sintática da Crase: Os 6 Passos Infalíveis',
         conteudo:
-          'Crase NÃO é um acento — é a contração (fusão) da preposição "a" (exigida por um verbo ou nome anterior) com o artigo definido feminino "a(s)" (ou com o "a" inicial dos pronomes demonstrativos aquele/aquela/aquilo ou relativo a qual/as quais). O acento indicador (`) chama-se acento grave. Para não errar, execute mentalmente os 3 testes: (1) O termo regente exige preposição "a"? (quem vai, vai A algum lugar; quem obedece, obedece A alguém; quem se refere, refere-se A algo); (2) A palavra seguinte é feminina e aceita artigo definido "a"?; (3) Substitua o substantivo feminino por um masculino equivalente: se "a" virar "AO" (ou "os" virar "AOS"), EXISTE CRASE! Ex.: "Entregou o laudo à delegada" â "Entregou o laudo AO delegado" (tem crase!). "Visitou a delegacia" â "Visitou O quartel" (não deu "AO", não tem crase!).',
+          'Crase NÃO é um acento — é a contração (fusão) da preposição "a" (exigida por um verbo ou nome anterior) com o artigo definido feminino "a(s)" (ou com o "a" inicial dos pronomes demonstrativos aquele/aquela/aquilo ou relativo a qual/as quais). O acento indicador (`) chama-se acento grave. Para não errar, execute mentalmente os 3 testes: (1) O termo regente exige preposição "a"? (quem vai, vai A algum lugar; quem obedece, obedece A alguém; quem se refere, refere-se A algo); (2) A palavra seguinte é feminina e aceita artigo definido "a"?; (3) Substitua o substantivo feminino por um masculino equivalente: se "a" virar "AO" (ou "os" virar "AOS"), EXISTE CRASE! Ex.: "Entregou o laudo à delegada" → "Entregou o laudo AO delegado" (tem crase!). "Visitou a delegacia" → "Visitou O quartel" (não deu "AO", não tem crase!).',
         pontosChave: [
-          'Troque por palavra masculina: A â AO = CRASE OBRIGATÓRIA! (Ex.: Refiro-me à lei = Refiro-me AO código).',
-          'Nomes geográficos (Cidades/Estados/Países): "Vou A, volto DA = crase HÁ! Vou A, volto DE = crase PRA QUÊ?" Ex.: Foi à Bahia (volto DA Bahia). Foi a Imperatriz (volto DE Imperatriz â SEM crase! Salvo se especificada: Foi à Imperatriz do Rio Tocantins â crase!).',
+          'Troque por palavra masculina: A → AO = CRASE OBRIGATÓRIA! (Ex.: Refiro-me à lei = Refiro-me AO código).',
+          'Nomes geográficos (Cidades/Estados/Países): "Vou A, volto DA = crase HÁ! Vou A, volto DE = crase PRA QUÊ?" Ex.: Foi à Bahia (volto DA Bahia). Foi a Imperatriz (volto DE Imperatriz → SEM crase! Salvo se especificada: Foi à Imperatriz do Rio Tocantins → crase!).',
         ],
       },
       {
         titulo: '2. Proibições Categóricas vs Casos Obrigatórios (Locuções, Horas e Pronomes)',
         conteudo:
-          'Proibições absolutas que despencam em provas: (1) Antes de palavra masculina ("Andou a pé", "Pagamento a prazo", "Solicitou apoio a peritos"); (2) Antes de verbo no infinitivo ("Passou a investigar", "Estou disposto a colaborar"); (3) Com "a" NO SINGULAR antes de palavra no PLURAL ("Dirigiu-se a autoridades competentes" â sem artigo, portanto sem crase!; se colocar "às autoridades", há artigo plural + preposição, logo COM crase); (4) Antes de artigo indefinido ("um/uma") e pronomes pessoais, indefinidos, relativos ("que/quem/cujo") e demonstrativos ("esta/essa"); (5) Entre palavras repetidas ("cara a cara", "gota a gota", "frente a frente"). Já são OBRIGATÓRIOS: locuções adverbiais, prepositivas e conjuntivas de base feminina ("à noite", "às vezes", "à medida que", "à proporção que", "às claras", "à vista") e indicação de horas exatas determinadas ("O plantão inicia às 19 horas" — salvo se precedido das preposições para/desde/após/entre: "Agendado para as 19h").',
+          'Proibições absolutas que despencam em provas: (1) Antes de palavra masculina ("Andou a pé", "Pagamento a prazo", "Solicitou apoio a peritos"); (2) Antes de verbo no infinitivo ("Passou a investigar", "Estou disposto a colaborar"); (3) Com "a" NO SINGULAR antes de palavra no PLURAL ("Dirigiu-se a autoridades competentes" → sem artigo, portanto sem crase!; se colocar "às autoridades", há artigo plural + preposição, logo COM crase); (4) Antes de artigo indefinido ("um/uma") e pronomes pessoais, indefinidos, relativos ("que/quem/cujo") e demonstrativos ("esta/essa"); (5) Entre palavras repetidas ("cara a cara", "gota a gota", "frente a frente"). Já são OBRIGATÓRIOS: locuções adverbiais, prepositivas e conjuntivas de base feminina ("à noite", "às vezes", "à medida que", "à proporção que", "às claras", "à vista") e indicação de horas exatas determinadas ("O plantão inicia às 19 horas" — salvo se precedido das preposições para/desde/após/entre: "Agendado para as 19h").',
         pontosChave: [
           '"A distância": só recebe crase se vier DETERMINADA ("Ficou à distância de 50 metros") ou no sentido de "à distância de"; indeterminada não leva crase ("Ensino a distância", "Observou a distância").',
           '"À moda de": sempre com crase mesmo antes de palavra masculina se subentendida a expressão ("Gol à [moda de] Pelé", "Bife à milanesa").',
@@ -36,10 +36,10 @@ export const TEORIA_APROFUNDAMENTO_BASICAS_TRANSITO: Record<string, ConteudoApro
       cenario:
         'Analise a frase: "O agente encaminhou ___ autoridade competente o relatório referente ___ ocorrências registradas ___ 14 horas junto ___ sua seção."',
       analisePassoAPasso: [
-        'Lacuna 1 ("encaminhou ___ autoridade"): encaminhar algo A alguém (VTD+I) + "autoridade" (subst. feminino com artigo) â trocando por masculino: "encaminhou AO delegado" â À.',
-        'Lacuna 2 ("referente ___ ocorrências"): "a" no singular antes de plural? NÃO cabe "à ocorrências"! Se o substantivo está no plural e exige artigo plural, seria "às"; se está sem artigo determinado, usa-se apenas "a" (preposição pura) â a (ou às se opção plural).',
-        'Lacuna 3 ("registradas ___ 14 horas"): indicação precisa de hora determinada â ÀS.',
-        'Lacuna 4 ("junto ___ sua seção"): antes de pronome possessivo feminino singular ("sua") â CRASE FACULTATIVA (a ou à).',
+        'Lacuna 1 ("encaminhou ___ autoridade"): encaminhar algo A alguém (VTD+I) + "autoridade" (subst. feminino com artigo) → trocando por masculino: "encaminhou AO delegado" → À.',
+        'Lacuna 2 ("referente ___ ocorrências"): "a" no singular antes de plural? NÃO cabe "à ocorrências"! Se o substantivo está no plural e exige artigo plural, seria "às"; se está sem artigo determinado, usa-se apenas "a" (preposição pura) → a (ou às se opção plural).',
+        'Lacuna 3 ("registradas ___ 14 horas"): indicação precisa de hora determinada → ÀS.',
+        'Lacuna 4 ("junto ___ sua seção"): antes de pronome possessivo feminino singular ("sua") → CRASE FACULTATIVA (a ou à).',
       ],
       conclusaoBanca:
         'Sequência padrão em prova: À autoridade / a ocorrências (ou às ocorrências) / às 14 horas / a (ou à) sua seção.',
@@ -67,7 +67,7 @@ export const TEORIA_APROFUNDAMENTO_BASICAS_TRANSITO: Record<string, ConteudoApro
         opcoes: ['a / à', 'à / a', 'à / à'],
         corretaIndex: 0,
         explicacao:
-          '"Quem volta DE Brasília" (não leva artigo â a Brasília). "Imperatriz do Maranhão" está especificada/determinada pelo adjunto â leva artigo â retornou À Imperatriz do Maranhão.',
+          '"Quem volta DE Brasília" (não leva artigo → a Brasília). "Imperatriz do Maranhão" está especificada/determinada pelo adjunto → leva artigo → retornou À Imperatriz do Maranhão.',
       },
     ],
   },
@@ -86,9 +86,9 @@ export const TEORIA_APROFUNDAMENTO_BASICAS_TRANSITO: Record<string, ConteudoApro
       {
         titulo: '2. A Regra de Ouro da Partícula "SE": Apassivadora (PA) vs Indeterminação (IIS)',
         conteudo:
-          'É o ponto de concordância que mais confunde. Analise a transitividade do verbo antes do "se": (A) Verbo Transitivo Direto (VTD) ou VTDI + "se": o "se" é PRONOME APASSIVADOR. O termo sem preposição que vem depois NÃO é objeto direto — ele é SUJEITO PACIENTE! Logo, se o sujeito estiver no plural, o verbo DEVE ir para o plural! Teste mental: converta para a voz passiva analítica ("Alugam-se viaturas" = "Viaturas são alugadas" â correto!). (B) Verbo Transitivo Indireto (VTI), Verbo Intransitivo (VI) ou Verbo de Ligação (VL) + "se": o "se" é ÍNDICE DE INDETERMINAÇÃO DO SUJEITO. Como há preposição regida ou ausência de objeto direto, NÃO existe sujeito paciente — o verbo fica travado na 3ª pessoa do SINGULAR! Ex.: "Precisa-se de novos agentes" (VTI â singular!), "Confia-se nas instituições" (singular!).',
+          'É o ponto de concordância que mais confunde. Analise a transitividade do verbo antes do "se": (A) Verbo Transitivo Direto (VTD) ou VTDI + "se": o "se" é PRONOME APASSIVADOR. O termo sem preposição que vem depois NÃO é objeto direto — ele é SUJEITO PACIENTE! Logo, se o sujeito estiver no plural, o verbo DEVE ir para o plural! Teste mental: converta para a voz passiva analítica ("Alugam-se viaturas" = "Viaturas são alugadas" → correto!). (B) Verbo Transitivo Indireto (VTI), Verbo Intransitivo (VI) ou Verbo de Ligação (VL) + "se": o "se" é ÍNDICE DE INDETERMINAÇÃO DO SUJEITO. Como há preposição regida ou ausência de objeto direto, NÃO existe sujeito paciente — o verbo fica travado na 3ª pessoa do SINGULAR! Ex.: "Precisa-se de novos agentes" (VTI → singular!), "Confia-se nas instituições" (singular!).',
         pontosChave: [
-          'Regra segura com VTD+SE: "Apuraram-se todos os fatos" (Os fatos foram apurados â plural obrigatório!).',
+          'Regra segura com VTD+SE: "Apuraram-se todos os fatos" (Os fatos foram apurados → plural obrigatório!).',
           'SEMPRE singular com preposição após o verbo: "Trata-se de crimes graves" (NUNCA "tratam-se de crimes graves"!).',
         ],
       },

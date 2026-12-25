@@ -3,7 +3,7 @@ import { ProvaDiscursivaCaso } from './discursivas';
 /** Estudos de caso e redações técnicas de treino. Os da PC-TO ficam em discursivasPoliciais.ts. */
 export const CASOS_DISCURSIVOS_EXPANSAO: ProvaDiscursivaCaso[] = [
   // =========================================================
-  // TRÂNSITO NACIONAL / PRF (+4 casos â total 5)
+  // TRÂNSITO NACIONAL / PRF (+4 casos → total 5)
   // =========================================================
   {
     id: 'discursiva-prf-01',
@@ -87,7 +87,7 @@ export const CASOS_DISCURSIVOS_EXPANSAO: ProvaDiscursivaCaso[] = [
   },
 
   // =========================================================
-  // POLÍCIA FEDERAL (+3 casos â total 5)
+  // POLÍCIA FEDERAL (+3 casos → total 5)
   // =========================================================
   {
     id: 'discursiva-pf-03',
@@ -148,7 +148,7 @@ export const CASOS_DISCURSIVOS_EXPANSAO: ProvaDiscursivaCaso[] = [
   },
 
   // =========================================================
-  // POLÍCIA PENAL (+3 casos â total 5)
+  // POLÍCIA PENAL (+3 casos → total 5)
   // =========================================================
   {
     id: 'discursiva-pp-03',
@@ -212,7 +212,7 @@ export const CASOS_DISCURSIVOS_EXPANSAO: ProvaDiscursivaCaso[] = [
   },
 
   // =========================================================
-  // PMMA (+3 casos â total 5)
+  // PMMA (+3 casos → total 5)
   // =========================================================
   {
     id: 'discursiva-pmma-03',
@@ -273,7 +273,7 @@ export const CASOS_DISCURSIVOS_EXPANSAO: ProvaDiscursivaCaso[] = [
   },
 
   // =========================================================
-  // GMI IMPERATRIZ (+2 casos â total 5)
+  // GMI IMPERATRIZ (+2 casos → total 5)
   // =========================================================
   {
     id: 'discursiva-gmi-03',
@@ -291,7 +291,7 @@ export const CASOS_DISCURSIVOS_EXPANSAO: ProvaDiscursivaCaso[] = [
       { criterio: 'Estrutura Formal FSADU', pesoMaximo: 4, descricao: 'Objetividade, coesão e precisão normativa.' },
     ],
     dicasRedacaoBanca: [
-      'Macete do efetivo da Lei 13.022/14: quanto MAIOR a cidade, MENOR o percentual (0,4% â 0,3% â 0,2%).',
+      'Macete do efetivo da Lei 13.022/14: quanto MAIOR a cidade, MENOR o percentual (0,4% → 0,3% → 0,2%).',
     ],
   },
   {
@@ -315,7 +315,7 @@ export const CASOS_DISCURSIVOS_EXPANSAO: ProvaDiscursivaCaso[] = [
   },
 
   // =========================================================
-  // TRÂNSITO IMPERATRIZ (+2 casos â total 5)
+  // TRÂNSITO IMPERATRIZ (+2 casos → total 5)
   // =========================================================
   {
     id: 'discursiva-transito-itz-04',
@@ -357,7 +357,7 @@ export const CASOS_DISCURSIVOS_EXPANSAO: ProvaDiscursivaCaso[] = [
   },
 
   // =========================================================
-  // PCMA (+1 caso â total 6)
+  // PCMA (+1 caso → total 6)
   // =========================================================
   {
     id: 'discursiva-pcma-06',

@@ -156,3 +156,9 @@ test('o conteúdo não inventa frequência de cobrança nem taxa de acerto', () 
   const achados = textos.flatMap(([id, t]) => { const m = t.match(invencao); return m ? [`${id}: ${m[0]}`] : []; });
   assert.deepEqual(achados, []);
 });
+
+test('o conteúdo não tem letra quebrada por codificação errada', () => {
+  const quebrada = /[\u0080-\u009f\ufffd]|Ã[\u0080-\u00bf]|â€/;
+  const itens = [...TEORIA_COMPLETA_DATA, ...QUESTOES_DATA, ...BANCO_PROVAS.questoes, ...Object.values(PERFIS_BANCAS)];
+  assert.deepEqual(itens.filter((item) => quebrada.test(JSON.stringify(item))).map((item) => item.id), []);
+});

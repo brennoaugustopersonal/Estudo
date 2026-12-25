@@ -240,12 +240,12 @@ export const TEORIA_NOVOS_MODULOS_CARREIRAS: ModuloDisciplinaTeoria[] = [
         subtitulo: 'Infrações Concorrentes, Concomitantes e Sucessivas, Competências de Fiscalização e Hierarquia da Sinalização',
         artigosOuFundamentos: [
           'Resolução CONTRAN nº 985/2022: Aprova o Manual Brasileiro de Fiscalização de Trânsito (MBFT)',
-          'MBFT — Infrações Concorrentes: uma tem como pressuposto ou consequência outra â lavra-se APENAS UM AIT (ex.: dirigir sem CNH e sem portar CNH)',
-          'MBFT — Infrações Concomitantes: condutas independentes flagradas juntas â lavram-se DOIS OU MAIS AITs (ex.: avançar sinal vermelho + sem cinto)',
+          'MBFT — Infrações Concorrentes: uma tem como pressuposto ou consequência outra → lavra-se APENAS UM AIT (ex.: dirigir sem CNH e sem portar CNH)',
+          'MBFT — Infrações Concomitantes: condutas independentes flagradas juntas → lavram-se DOIS OU MAIS AITs (ex.: avançar sinal vermelho + sem cinto)',
           'Resolução CONTRAN nº 973/2022 e Art. 89 CTB: Ordem de prevalência: (1º) Ordens do Agente > (2º) Semáforo > (3º) Demais sinais > (4º) Normas gerais',
         ],
         resumoDoutrinario:
-          'O MBFT (Res. 985/2022) é a "bíblia" operacional do Agente de Trânsito em todo o Brasil! Diferencie com precisão cirúrgica: (a) Infrações CONCORRENTES — uma é pressuposto da outra (ex.: motorista inabilitado naturalmente não porta a CNH â autua-se só o art. 162, I, jamais ambos); (b) Infrações CONCOMITANTES — condutas autônomas praticadas ao mesmo tempo (ex.: falar ao celular sem cinto â dois AITs distintos); (c) Infrações CONTINUADAS/SUCESSIVAS — a mesma infração reiterada em sequência (se o condutor permanece em velocidade excessiva ou sem capacete sem interrupção, avalia-se conforme ficha do MBFT). Na Sinalização Viária (Res. 973/2022): Regulamentação = fundo branco, borda vermelha, circular (exceto R-1 Parada Obrigatória octogonal e R-2 Dê a Preferência triangular); Advertência = fundo amarelo, losangular.',
+          'O MBFT (Res. 985/2022) é a "bíblia" operacional do Agente de Trânsito em todo o Brasil! Diferencie com precisão cirúrgica: (a) Infrações CONCORRENTES — uma é pressuposto da outra (ex.: motorista inabilitado naturalmente não porta a CNH → autua-se só o art. 162, I, jamais ambos); (b) Infrações CONCOMITANTES — condutas autônomas praticadas ao mesmo tempo (ex.: falar ao celular sem cinto → dois AITs distintos); (c) Infrações CONTINUADAS/SUCESSIVAS — a mesma infração reiterada em sequência (se o condutor permanece em velocidade excessiva ou sem capacete sem interrupção, avalia-se conforme ficha do MBFT). Na Sinalização Viária (Res. 973/2022): Regulamentação = fundo branco, borda vermelha, circular (exceto R-1 Parada Obrigatória octogonal e R-2 Dê a Preferência triangular); Advertência = fundo amarelo, losangular.',
         tabelaComparativa: {
           titulo: 'Classificação Operacional de Infrações no MBFT (Res. 985/2022)',
           colunas: ['Tipo no MBFT', 'Conceito', 'Atuação do Agente'],
@@ -264,9 +264,9 @@ export const TEORIA_NOVOS_MODULOS_CARREIRAS: ModuloDisciplinaTeoria[] = [
         titulo: 'Resoluções CONTRAN nº 996/2023 (Ciclomotores/Autopropelidos) e nº 1.031/2026 (Alcoolemia)',
         subtitulo: 'Bicicletas Elétricas vs. Autopropelidos vs. Ciclomotores e Novas Normas de Fiscalização da Lei Seca',
         artigosOuFundamentos: [
-          'Resolução CONTRAN nº 996/2023: Bicicleta elétrica (pedal assistido sem acelerador, até 1000W, velocidade assistida até 32 km/h) â DISPENSADA de registro, emplacamento e CNH/ACC',
-          'Res. 996/2023: Equipamento de mobilidade individual autopropelido (patinete, monociclo ou bicicleta com acelerador: até 1.000 W, 32 km/h, 70 cm de largura e 130 cm entre eixos) â dispensado de registro e CNH; em áreas de pedestres, máx. 6 km/h; em ciclovias, a velocidade definida pelo órgão de trânsito local',
-          'Res. 996/2023: Ciclomotor (até 50cc ou motor elétrico até 4 kW, velocidade máx. 50 km/h) â EXIGE registro, licenciamento, placa, capacete e ACC ou CNH categoria A!',
+          'Resolução CONTRAN nº 996/2023: Bicicleta elétrica (pedal assistido sem acelerador, até 1000W, velocidade assistida até 32 km/h) → DISPENSADA de registro, emplacamento e CNH/ACC',
+          'Res. 996/2023: Equipamento de mobilidade individual autopropelido (patinete, monociclo ou bicicleta com acelerador: até 1.000 W, 32 km/h, 70 cm de largura e 130 cm entre eixos) → dispensado de registro e CNH; em áreas de pedestres, máx. 6 km/h; em ciclovias, a velocidade definida pelo órgão de trânsito local',
+          'Res. 996/2023: Ciclomotor (até 50cc ou motor elétrico até 4 kW, velocidade máx. 50 km/h) → EXIGE registro, licenciamento, placa, capacete e ACC ou CNH categoria A!',
           'Resolução CONTRAN nº 1.031/2026 (revogou a nº 432/2013): 0,05 mg/L no visor já é infração e 0,34 mg/L é também crime; pré-teste passivo só para triagem; pelo menos dois sinais de alteração; recusa sem dois sinais é art. 165-A, com dois sinais é art. 165',
         ],
         resumoDoutrinario:
@@ -286,7 +286,7 @@ export const TEORIA_NOVOS_MODULOS_CARREIRAS: ModuloDisciplinaTeoria[] = [
           'Primeiros Socorros: Sinalizar o local (regra da velocidade da via em passos longos; em chuva/noite/curva dobrar distância), acionar SAMU 192 / Bombeiros 193, NUNCA retirar capacete de motociclista nem dar líquidos à vítima',
         ],
         resumoDoutrinario:
-          'Disciplina comum nos editais de trânsito. Os sinistros decorrem principalmente de falha humana (imprudência = agir sem cautela; negligência = deixar de fazer manutenção/cuidado; imperícia = falta de técnica/habilidade). Na sinalização de sinistros de trânsito: em pista seca de dia, conte 1 passo longo por km/h da velocidade máxima da via (ex.: via de 60 km/h = 60 passos; 80 km/h = 80 passos); à noite, sob chuva ou neblina, DOBRE a distância (ex.: 60 km/h â 120 passos). Em primeiros socorros, jamais movimente a vítima (salvo risco iminente de incêndio/explosão), jamais remova objetos encravados nem retire o capacete do motociclista.',
+          'Disciplina comum nos editais de trânsito. Os sinistros decorrem principalmente de falha humana (imprudência = agir sem cautela; negligência = deixar de fazer manutenção/cuidado; imperícia = falta de técnica/habilidade). Na sinalização de sinistros de trânsito: em pista seca de dia, conte 1 passo longo por km/h da velocidade máxima da via (ex.: via de 60 km/h = 60 passos; 80 km/h = 80 passos); à noite, sob chuva ou neblina, DOBRE a distância (ex.: 60 km/h → 120 passos). Em primeiros socorros, jamais movimente a vítima (salvo risco iminente de incêndio/explosão), jamais remova objetos encravados nem retire o capacete do motociclista.',
         mnemonicos: [
           {
             sigla: 'C-A-P-D-H',
@@ -317,7 +317,7 @@ export const TEORIA_NOVOS_MODULOS_CARREIRAS: ModuloDisciplinaTeoria[] = [
         artigosOuFundamentos: [
           'CPC 00 (R2): Características qualitativas FUNDAMENTAIS = Relevância e Representação Fidedigna; de MELHORIA = Comparabilidade, Verificabilidade, Tempestividade e Compreensibilidade',
           'Equação Fundamental: ATIVO (Bens + Direitos) = PASSIVO EXIGÍVEL (Obrigações) + PATRIMÔNIO LÍQUIDO (PL)',
-          'Situação Líquida: Positiva/Superavitária (A > P â PL > 0); Nula (A = P â PL = 0); Negativa/Passivo a Descoberto (A < P â PL < 0)',
+          'Situação Líquida: Positiva/Superavitária (A > P → PL > 0); Nula (A = P → PL = 0); Negativa/Passivo a Descoberto (A < P → PL < 0)',
           'Ativo (CPC 00): Recurso econômico presente CONTROLADO pela entidade como resultado de eventos passados (NÃO exige propriedade jurídica!)',
         ],
         resumoDoutrinario:
@@ -339,7 +339,7 @@ export const TEORIA_NOVOS_MODULOS_CARREIRAS: ModuloDisciplinaTeoria[] = [
         subtitulo: 'Débito vs. Crédito, 1ª a 4ª Fórmulas de Lançamento e Fatos Permutativos, Modificativos e Mistos',
         artigosOuFundamentos: [
           'Regra de Natureza: ATIVO e DESPESAS têm natureza DEVEDORA (aumentam a Débito); PASSIVO, PL e RECEITAS têm natureza CREDORA (aumentam a Crédito)',
-          'Contas Retificadoras: Têm natureza INVERSA ao grupo (ex.: Depreciação Acumulada é retificadora do Ativo â natureza CREDORA; Ações em Tesouraria é retificadora do PL â natureza DEVEDORA)',
+          'Contas Retificadoras: Têm natureza INVERSA ao grupo (ex.: Depreciação Acumulada é retificadora do Ativo → natureza CREDORA; Ações em Tesouraria é retificadora do PL → natureza DEVEDORA)',
           'Fato Permutativo (Qualitativo): NÃO altera o PL (ex.: compra de veículo à vista ou a prazo)',
           'Fato Modificativo (Quantitativo): ALTERA o PL (ex.: pagamento de despesa de aluguel, recebimento de receita de serviços); Fato Misto: permuta + altera o PL (ex.: pagamento de duplicata com juros ou desconto)',
         ],
@@ -383,7 +383,7 @@ export const TEORIA_NOVOS_MODULOS_CARREIRAS: ModuloDisciplinaTeoria[] = [
           'CMV (Custo das Mercadorias Vendidas) = Estoque Inicial (EI) + Compras Líquidas (C) - Estoque Final (EF)',
           'Critérios de Estoque: PEPS (Primeiro que Entra, Primeiro que Sai — maior lucro em inflação), Média Ponderada Móvel (MPM); UEPS (Último que Entra, Primeiro que Sai) é VEDADO pelo CPC 16 e pelo Fisco brasileiro',
           'Depreciação Linear Anual = (Valor de Aquisição - Valor Residual) / Vida Útil (terrenos NÃO sofrem depreciação)',
-          'CPC 25: Provisão (obrigação presente + saída PROVÁVEL + estimativa confiável â CONTABILIZA no Passivo); Passivo Contingente (saída POSSÍVEL â apenas NOTA EXPLICATIVA; REMOTA â nada)',
+          'CPC 25: Provisão (obrigação presente + saída PROVÁVEL + estimativa confiável → CONTABILIZA no Passivo); Passivo Contingente (saída POSSÍVEL → apenas NOTA EXPLICATIVA; REMOTA → nada)',
         ],
         resumoDoutrinario:
           'As questões de CMV e depreciação são de conta curta: vale automatizar as fórmulas. Lembre-se que em economia inflacionária (preços crescentes): PEPS gera MENOR CMV, MAIOR Estoque Final e MAIOR Lucro Bruto; UEPS (proibido no Brasil) geraria o inverso; Média Ponderada fica sempre no meio. Na depreciação linear, JAMAIS esqueça de subtrair o Valor Residual antes de dividir pela vida útil, e lembre que terrenos (em regra) não depreciam. No CPC 25 (Provisões): somente obrigações com probabilidade PROVÁVEL (>50%) são reconhecidas no Balanço; passivos contingentes possíveis vão apenas em notas explicativas.',
@@ -497,7 +497,7 @@ export const TEORIA_NOVOS_MODULOS_CARREIRAS: ModuloDisciplinaTeoria[] = [
           'Sub-rede IPv4 /n: Total de IPs = 2^(32 - n); Hosts válidos = 2^(32 - n) - 2 (desconta endereço de Rede e Broadcast)',
         ],
         resumoDoutrinario:
-          'Em provas da Polícia Federal (CEBRASPE), Redes de Computadores mistura protocolos e cálculo de sub-rede CIDR. Exemplo clássico: uma rede `192.168.10.0/26` possui `32 - 26 = 6` bits de host â `2^6 = 64` endereços totais e `64 - 2 = 62` hosts válidos (o 1º é rede e o último é broadcast). Lembre-se da hierarquia de equipamentos: Hub (Camada 1 Física — 1 domínio de colisão e 1 de broadcast), Switch (Camada 2 Enlace — separa domínios de colisão por porta, mas mantém domínio de broadcast, salvo VLAN) e Roteador (Camada 3 Rede — separa domínios de broadcast e faz roteamento IP).',
+          'Em provas da Polícia Federal (CEBRASPE), Redes de Computadores mistura protocolos e cálculo de sub-rede CIDR. Exemplo clássico: uma rede `192.168.10.0/26` possui `32 - 26 = 6` bits de host → `2^6 = 64` endereços totais e `64 - 2 = 62` hosts válidos (o 1º é rede e o último é broadcast). Lembre-se da hierarquia de equipamentos: Hub (Camada 1 Física — 1 domínio de colisão e 1 de broadcast), Switch (Camada 2 Enlace — separa domínios de colisão por porta, mas mantém domínio de broadcast, salvo VLAN) e Roteador (Camada 3 Rede — separa domínios de broadcast e faz roteamento IP).',
         armadilhaBanca:
           'Esquecer de subtrair 2 (endereço de rede e broadcast) ao calcular o número de hosts utilizáveis em uma sub-rede IPv4, ou dizer que UDP garante entrega ordenada dos pacotes.',
         questoesRelacionadasIds: ['carreira-pf-ti-redes-01'],
@@ -526,7 +526,7 @@ export const TEORIA_NOVOS_MODULOS_CARREIRAS: ModuloDisciplinaTeoria[] = [
           'Criptografia Simétrica (AES, 3DES): mesma chave cifra e decifra — muito rápida, garante CONFIDENCIALIDADE',
           'Criptografia Assimétrica (RSA, ECC): par de chaves (Pública e Privada); o que uma cifra só a outra decifra',
           'Função Hash (SHA-256, SHA-3): mão única (irreversível), tamanho fixo — garante INTEGRIDADE (base da cadeia de custódia digital forense!)',
-          'Assinatura Digital: gera-se o HASH do documento e cifra-se com a CHAVE PRIVADA do remetente â garante Autenticidade, Integridade e Não Repúdio (NÃO garante confidencialidade por si só!)',
+          'Assinatura Digital: gera-se o HASH do documento e cifra-se com a CHAVE PRIVADA do remetente → garante Autenticidade, Integridade e Não Repúdio (NÃO garante confidencialidade por si só!)',
         ],
         resumoDoutrinario:
           'Para garantir CONFIDENCIALIDADE com chave assimétrica, o remetente cifra a mensagem com a CHAVE PÚBLICA do destinatário (pois só o destinatário possui sua própria chave privada para ler). Já na ASSINATURA DIGITAL, o remetente cifra o resumo criptográfico (hash) com a SUA PRÓPRIA CHAVE PRIVADA — qualquer pessoa valida com a chave pública do remetente, provando Autenticidade, Integridade e Irretratabilidade (Não Repúdio), mas NÃO sigilo! Na perícia digital policial, calcula-se o hash SHA-256 da imagem forense do disco/celular para comprovar que a evidência digital não foi alterada na cadeia de custódia.',

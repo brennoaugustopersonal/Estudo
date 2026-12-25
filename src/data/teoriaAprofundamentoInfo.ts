@@ -89,7 +89,7 @@ export const TEORIA_APROFUNDAMENTO_INFO: Record<string, ConteudoAprofundadoTopic
       {
         titulo: '1. Windows 10/11, Linux (Conceitos Essenciais), Backup Completo / Incremental / Diferencial',
         conteudo:
-          'Tipos clássicos de BACKUP (cuidado com a comparação): (1) BACKUP COMPLETO / NORMAL: copia TODOS os arquivos selecionados e LIMPA (zera) o bit/atributo de arquivamento ("archive"); (2) BACKUP INCREMENTAL: copia SOMENTE os arquivos criados ou alterados desde o ÚLTIMO backup (seja normal ou incremental) e LIMPA o atributo de arquivamento â é o MAIS RÁPIDO na gravação e ocupa MENOR espaço, porém a restauração é MAIS LENTA (exige o último Completo + TODOS os Incrementais em sequência!); (3) BACKUP DIFERENCIAL: copia TODOS os arquivos alterados desde o último backup COMPLETO, e NÃO limpa o atributo de arquivamento â restauração mais rápida que o incremental (exige apenas o último Completo + o ÚLTIMO Diferencial!), porém gera arquivos maiores a cada dia!',
+          'Tipos clássicos de BACKUP (cuidado com a comparação): (1) BACKUP COMPLETO / NORMAL: copia TODOS os arquivos selecionados e LIMPA (zera) o bit/atributo de arquivamento ("archive"); (2) BACKUP INCREMENTAL: copia SOMENTE os arquivos criados ou alterados desde o ÚLTIMO backup (seja normal ou incremental) e LIMPA o atributo de arquivamento → é o MAIS RÁPIDO na gravação e ocupa MENOR espaço, porém a restauração é MAIS LENTA (exige o último Completo + TODOS os Incrementais em sequência!); (3) BACKUP DIFERENCIAL: copia TODOS os arquivos alterados desde o último backup COMPLETO, e NÃO limpa o atributo de arquivamento → restauração mais rápida que o incremental (exige apenas o último Completo + o ÚLTIMO Diferencial!), porém gera arquivos maiores a cada dia!',
         pontosChave: [
           'Backup Diário (Windows): copia apenas arquivos modificados naquele dia específico e NÃO altera o atributo de arquivamento!',
           'Regra de Restauração: Completo + Último Diferencial (apenas 2 mídias!); Completo + TODOS os Incrementais na ordem (várias mídias!).',
@@ -101,7 +101,7 @@ export const TEORIA_APROFUNDAMENTO_INFO: Record<string, ConteudoAprofundadoTopic
         conteudo:
           'No Excel / LibreOffice Calc, fórmulas essenciais que decidem provas: (1) SOMA(A1:A5) soma o intervalo contínuo de A1 até A5 (dois-pontos ":" indica ATÉ / intervalo contínuo; ponto-e-vírgula ";" indica E / células separadas!); (2) SE(teste_logico; se_verdadeiro; se_falso); (3) CONT.SE(intervalo; criterio) conta quantas células atendem ao critério; SOMASE(intervalo; criterio; intervalo_soma); (4) Referência ABSOLUTA usa cifrão "$" antes da coluna e/ou linha (ex: $A$1 trava coluna e linha ao copiar/arrastar a fórmula; F4 alterna entre A1, $A$1, A$1, $A1!).',
         pontosChave: [
-          'Precedência matemática no Excel/Calc: Parênteses () â Porcentagem % â Exponenciação ^ â Multiplicação * e Divisão / â Soma + e Subtração - â Concatenação & â Comparação (=, >, <).',
+          'Precedência matemática no Excel/Calc: Parênteses () → Porcentagem % → Exponenciação ^ → Multiplicação * e Divisão / → Soma + e Subtração - → Concatenação & → Comparação (=, >, <).',
           'Atenção à função HOJE() (retorna apenas a DATA atual) vs AGORA() (retorna DATA e HORA atuais)! E atenção a MAIOR(intervalo; k) vs MÁXIMO(intervalo): MAIOR(A1:A5; 2) retorna o 2º maior valor!',
         ],
       },
@@ -172,7 +172,7 @@ export const TEORIA_APROFUNDAMENTO_INFO: Record<string, ConteudoAprofundadoTopic
         conteudo:
           'No Linux (Kernel monolítico modular criado por Linus Torvalds, Case Sensitive — "Prova.txt" é diferente de "prova.txt"!): o diretório RAIZ é "/" (barra normal, diferente da "\\" do Windows!). Diretórios padrão (FHS): /home (pastas dos usuários comuns), /root (pasta do superusuário administrador root — NÃO fica dentro de /home!), /etc (arquivos de configuração do sistema), /bin e /sbin (binários essenciais), /var (logs e dados variáveis), /tmp (temporários), /dev (arquivos de dispositivos). Comandos vitais: ls (listar), cd (mudar diretório), pwd (mostrar diretório atual), cp (copiar), mv (mover ou RENOMEAR!), rm -rf (remover), mkdir (criar pasta), cat/less (ler arquivo), grep (buscar texto), ps/top (processos), sudo (executar como root).',
         pontosChave: [
-          'Permissões no Linux (r = 4 leitura · w = 2 escrita · x = 1 execução): organizadas em 3 trios = Dono (User), Grupo (Group) e Outros (Others)! Ex: chmod 754 arquivo â Dono = 7 (4+2+1 = rwx), Grupo = 5 (4+1 = r-x), Outros = 4 (r--)!',
+          'Permissões no Linux (r = 4 leitura · w = 2 escrita · x = 1 execução): organizadas em 3 trios = Dono (User), Grupo (Group) e Outros (Others)! Ex: chmod 754 arquivo → Dono = 7 (4+2+1 = rwx), Grupo = 5 (4+1 = r-x), Outros = 4 (r--)!',
           'Dica de Prova: No Linux, para entrar (acessar) um diretório via "cd", o usuário precisa da permissão de EXECUÇÃO ("x") naquele diretório!',
         ],
       },
@@ -182,7 +182,7 @@ export const TEORIA_APROFUNDAMENTO_INFO: Record<string, ConteudoAprofundadoTopic
           'Sistemas de arquivos no Windows: FAT32 (antigo, compatível com quase tudo, MAS limite máximo de 4 GB por arquivo individual e sem suporte nativo a permissões avançadas/criptografia!); NTFS (padrão moderno do Windows: suporta arquivos gigantes > 4 GB, journaling contra corrupção, cotas de disco, compressão, criptografia EFS e controle de permissões ACL por usuário!); exFAT (ideal para pendrives/cartões SD grandes que precisem guardar arquivos > 4 GB em Windows e Mac!).',
         pontosChave: [
           'Atalhos do Windows 10/11 (CEBRASPE AMA!): Win + L (bloqueia tela imediatamente!); Win + E (abre Explorador de Arquivos); Win + D (mostra/oculta Área de Trabalho); Win + R (Executar); Win + V (Histórico da Área de Transferência); Ctrl + Shift + Esc (abre DIRETAMENTE o Gerenciador de Tarefas!); Alt + Tab (alterna janelas abertas).',
-          'Memória RAM (volátil, acesso rápido direto da CPU) vs Memória ROM/BIOS/UEFI (não volátil, rotinas iniciais de boot/POST) vs Memória Cache (SRAM ultra-rápida integrada ao processador: L1 mais rápida/menor â L2 â L3).',
+          'Memória RAM (volátil, acesso rápido direto da CPU) vs Memória ROM/BIOS/UEFI (não volátil, rotinas iniciais de boot/POST) vs Memória Cache (SRAM ultra-rápida integrada ao processador: L1 mais rápida/menor → L2 → L3).',
         ],
       },
     ],
@@ -192,7 +192,7 @@ export const TEORIA_APROFUNDAMENTO_INFO: Record<string, ConteudoAprofundadoTopic
         'Perito copia imagem forense de 12 GB para pendrive formatado em FAT32 e recebe erro de arquivo grande demais, mesmo com 64 GB livres; em paralelo, analisa servidor Linux onde um script tem permissão "rwxr-x---".',
       analisePassoAPasso: [
         '1º — FAT32 não suporta arquivos individuais maiores que 4 GB (necessário formatar em NTFS ou exFAT para copiar arquivos de 12 GB!).',
-        '2º — "rwxr-x---" no Linux equivale em octal a: rwx (4+2+1=7), r-x (4+0+1=5), --- (0) â chmod 750!',
+        '2º — "rwxr-x---" no Linux equivale em octal a: rwx (4+2+1=7), r-x (4+0+1=5), --- (0) → chmod 750!',
       ],
       conclusaoBanca: 'FAT32 trava em 4 GB por arquivo; rwxr-x--- equivale a 750 no chmod.',
     },

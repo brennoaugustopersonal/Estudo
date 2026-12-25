@@ -155,3 +155,7 @@ test('treino de memória esconde prazos e penas e preserva referências', () => 
   const frase = 'O prazo é de 10 dias, salvo motivo justo.';
   assert.equal(esconderTermos(frase).map((x) => x.texto).join(''), frase);
 });
+
+test('o texto das leis não tem letra quebrada por codificação errada', () => {
+  assert.deepEqual([...textos].filter(([, lei]) => /[\u0080-\u009f\ufffd]/.test(JSON.stringify(lei))).map(([id]) => id), []);
+});

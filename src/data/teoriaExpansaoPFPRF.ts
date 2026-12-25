@@ -18,7 +18,7 @@ export const TEORIA_EXPANSAO_PF_PRF: Record<string, TopicoTeoriaItem[]> = {
         'Art. 144, § 1º, I a IV CF/88: PF apura infrações penais contra ordem política/social ou em detrimento de bens/serviços/interesses da União (e autarquias/EP federais — SEM sociedades de economia mista)',
         'Art. 144, § 1º, III e IV: Polícia marítima, aeroportuária e de fronteiras; polícia judiciária da União com EXCLUSIVIDADE',
         'Art. 109, IV e V-A CF/88: Justiça Federal julga crimes políticos e infrações contra bens/serviços/interesses da União (excluídas as contravenções penais!) e graves violações a Direitos Humanos (IDC)',
-        'Art. 109, IX CF/88 e STF: Crimes cometidos a bordo de navios (grande porte em alto-mar/águas territoriais) ou aeronaves â Justiça Federal; Súmula 147 STJ (crime contra funcionário público federal no exercício da função â JF)',
+        'Art. 109, IX CF/88 e STF: Crimes cometidos a bordo de navios (grande porte em alto-mar/águas territoriais) ou aeronaves → Justiça Federal; Súmula 147 STJ (crime contra funcionário público federal no exercício da função → JF)',
       ],
       resumoDoutrinario:
         'A Polícia Federal (órgão permanente, organizado e mantido pela União e estruturado em carreira) exerce quatro eixos constitucionais no Art. 144, § 1º: (I) apurar infrações contra a ordem política e social ou em detrimento de bens, serviços e interesses da União ou de suas entidades autárquicas e empresas públicas; (II) prevenir e reprimir o tráfico ilícito de entorpecentes, o contrabando e o descaminho (sem prejuízo da ação fazendária); (III) exercer funções de polícia marítima, aeroportuária e de fronteiras; e (IV) exercer, com exclusividade, as funções de polícia judiciária da União. Atenção cirúrgica à exclusão das Sociedades de Economia Mista (ex.: Banco do Brasil e Petrobras): fraudes contra SEM são investigadas pela Polícia Civil e julgadas pela Justiça Estadual (Súmula 42 STJ), salvo se houver prejuízo direto a serviço ou interesse específico da União! Da mesma forma, contravenções penais, mesmo contra bens da União, são julgadas pela Justiça Estadual (Súmula 38 STJ).',
@@ -66,8 +66,8 @@ export const TEORIA_EXPANSAO_PF_PRF: Record<string, TopicoTeoriaItem[]> = {
           conteudo:
             'A Polícia Federal possui quatro missões constitucionais permanentes no Art. 144, § 1º: (I) apurar infrações penais contra a ordem política e social ou em detrimento de bens, serviços e interesses da União ou de suas entidades autárquicas e empresas públicas (excluindo contravenções penais e sociedades de economia mista sem prejuízo direto à União); (II) prevenir e reprimir o tráfico ilícito de entorpecentes e drogas afins, o contrabando e o descaminho, sem prejuízo da ação fazendária; (III) exercer funções de polícia marítima, aeroportuária e de fronteiras; e (IV) exercer, com exclusividade, as funções de polícia judiciária da União. A expressão "com exclusividade" afasta outras polícias (PC, PM, PRF) de instaurar inquérito policial federal, mas não impede investigações paralelas pelo Ministério Público (PIC) nem por CPIs.',
           pontosChave: [
-            'Caixa Econômica Federal, Correios, IBAMA, INSS e Banco Central = Autarquias/Empresas Públicas Federais â Justiça Federal / PF.',
-            'Banco do Brasil e Petrobras = Sociedades de Economia Mista â Súmula 42 STJ â Justiça Estadual / PC (salvo lesão específica a interesse direto da União).',
+            'Caixa Econômica Federal, Correios, IBAMA, INSS e Banco Central = Autarquias/Empresas Públicas Federais → Justiça Federal / PF.',
+            'Banco do Brasil e Petrobras = Sociedades de Economia Mista → Súmula 42 STJ → Justiça Estadual / PC (salvo lesão específica a interesse direto da União).',
           ],
         },
         {
@@ -85,8 +85,8 @@ export const TEORIA_EXPANSAO_PF_PRF: Record<string, TopicoTeoriaItem[]> = {
         cenario:
           'Um agente pratica (A) estelionato contra correntista da Caixa Econômica Federal via phishing e (B) contravenção penal de vias de fato contra segurança terceirizado na entrada do Ministério da Fazenda.',
         analisePassoAPasso: [
-          '1º — Conduta A (Caixa Econômica Federal): a CEF é Empresa Pública Federal; o crime afeta diretamente seus bens/serviços â Justiça Federal / Polícia Federal.',
-          '2º — Conduta B (Contravenção Penal): o Art. 109, IV exclui expressamente as contravenções penais da Justiça Federal â Súmula 38 STJ â Justiça Estadual.',
+          '1º — Conduta A (Caixa Econômica Federal): a CEF é Empresa Pública Federal; o crime afeta diretamente seus bens/serviços → Justiça Federal / Polícia Federal.',
+          '2º — Conduta B (Contravenção Penal): o Art. 109, IV exclui expressamente as contravenções penais da Justiça Federal → Súmula 38 STJ → Justiça Estadual.',
         ],
         conclusaoBanca:
           'O estelionato contra a CEF é apurado pela PF e julgado na Justiça Federal; a contravenção penal permanece na Justiça Estadual.',
@@ -270,7 +270,7 @@ export const TEORIA_EXPANSAO_PF_PRF: Record<string, TopicoTeoriaItem[]> = {
         colunas: ['Prefixo (1º Dígito)', 'Categoria', 'Orientação & Exemplos Clássicos'],
         linhas: [
           ['0 (BR-010, BR-040, BR-060)', 'Radiais', 'Partem de Brasília (Anel Rodoviário) rumo aos extremos — ex.: BR-010 (Belém-Brasília via Imperatriz/MA)'],
-          ['1 (BR-101, BR-116, BR-163)', 'Longitudinais', 'Sentido Norte-Sul — ex.: BR-116 (maior extensão pavimentada) e BR-163 (escoamento Centro-Oeste â Pará)'],
+          ['1 (BR-101, BR-116, BR-163)', 'Longitudinais', 'Sentido Norte-Sul — ex.: BR-116 (maior extensão pavimentada) e BR-163 (escoamento Centro-Oeste → Pará)'],
           ['2 (BR-222, BR-230, BR-277)', 'Transversais', 'Sentido Leste-Oeste — ex.: BR-230 (Transamazônica) e BR-277 (Paraná/Tríplice Fronteira)'],
           ['3 (BR-319, BR-364, BR-381)', 'Diagonais', 'Pares = NO-SE; Ímpares = NE-SO — ex.: BR-364 (SP-AC), par, e BR-319 (Manaus-Porto Velho), ímpar'],
           ['4 (BR-407, BR-470)', 'Ligação', 'Unem pontos importantes / ramais ou conectam fronteiras/portos a eixos principais'],
@@ -379,7 +379,7 @@ export const TEORIA_EXPANSAO_PF_PRF: Record<string, TopicoTeoriaItem[]> = {
       subtitulo: 'Conversão km/h ↔ m/s, Equação de Torricelli, Energia Cinética, Quantidade de Movimento e Coeficiente de Atrito',
       artigosOuFundamentos: [
         'Conversão de Velocidade: dividir por 3,6 transforma km/h em m/s (72 km/h = 20 m/s; 108 km/h = 30 m/s); multiplicar por 3,6 converte m/s em km/h',
-        'MRUV e Equação de Torricelli (sem o tempo!): v² = v₀² + 2·a·Δs (para frenagem até parar: v = 0 â Δs = v₀² / (2·μ·g))',
+        'MRUV e Equação de Torricelli (sem o tempo!): v² = v₀² + 2·a·Δs (para frenagem até parar: v = 0 → Δs = v₀² / (2·μ·g))',
         'Leis de Newton: 1ª Inércia (cinto de segurança / encosto de cabeça); 2ª F_R = m·a; 3ª Ação e Reação (forças em corpos distintos durante colisão, mesma intensidade, mesma direção e sentidos opostos!)',
         'Quantidade de Movimento (Q = m·v — conserva-se sempre em sistemas isolados, mesmo em colisões inelásticas!) vs Energia Cinética (E_c = m·v²/2 — só se conserva em colisão perfeitamente elástica)',
       ],
@@ -398,9 +398,9 @@ export const TEORIA_EXPANSAO_PF_PRF: Record<string, TopicoTeoriaItem[]> = {
       },
       mnemonicos: [
         {
-          sigla: 'd ∝ v² (Dobrou V â Quadruplica d)',
+          sigla: 'd ∝ v² (Dobrou V → Quadruplica d)',
           significado: 'Distância de frenagem (e Energia Cinética) varia com o QUADRADO da velocidade e INDEPENDE da massa na fórmula simplificada com atrito seco.',
-          aplicacao: 'Velocidade 2× â distância 4×; Velocidade 3× â distância 9×.',
+          aplicacao: 'Velocidade 2× → distância 4×; Velocidade 3× → distância 9×.',
         },
         {
           sigla: 'I = F·Δt (Mais tempo, Menos força)',
@@ -439,7 +439,7 @@ export const TEORIA_EXPANSAO_PF_PRF: Record<string, TopicoTeoriaItem[]> = {
             'A 1ª Lei (Inércia) explica por que ocupantes são projetados para frente em colisões frontais (uso obrigatório do cinto) ou para trás em colisões traseiras (papel protetor do encosto de cabeça contra o efeito chicote). Pela 3ª Lei (Ação e Reação), no choque entre uma carreta e um carro de passeio, as forças trocadas têm EXATAMENTE o mesmo módulo e direção, com sentidos opostos — mas o automóvel sofre desaceleração drasticamente superior pela 2ª Lei (a = F/m). Em todo impacto, a Quantidade de Movimento total (Q = m·v) se conserva em sistema isolado, e o Impulso necessário para frear o motorista (I = ΔQ = F_média · Δt) permanece igual com ou sem airbag: o que o airbag e a deformação programada fazem é AUMENTAR Δt para REDUZIR a força média F sobre os órgãos.',
           pontosChave: [
             'Em colisão perfeitamente inelástica (veículos engavetados juntos após o choque), conserva-se Q = m·v, mas parte expressiva da Energia Cinética dissipa-se em deformação/calor.',
-            'Cálculo inverso de perícia: rastro de frenagem de 45 m em pista com μ = 0,8 e g = 10 m/s² â v₀ = √(2·0,8·10·45) = √720 ≈ 26,8 m/s (~96,6 km/h).',
+            'Cálculo inverso de perícia: rastro de frenagem de 45 m em pista com μ = 0,8 e g = 10 m/s² → v₀ = √(2·0,8·10·45) = √720 ≈ 26,8 m/s (~96,6 km/h).',
           ],
         },
       ],
@@ -450,7 +450,7 @@ export const TEORIA_EXPANSAO_PF_PRF: Record<string, TopicoTeoriaItem[]> = {
         analisePassoAPasso: [
           '1º — Converter velocidade: 108 km/h ÷ 3,6 = 30 m/s.',
           '2º — Distância de reação (MRU): Δs_r = 30 × 0,8 = 24 metros.',
-          '3º — Desaceleração e Distância de frenagem (Torricelli): a = −μ·g = −7,5 m/s² â Δs_f = 30² / (2 × 7,5) = 900 / 15 = 60 metros.',
+          '3º — Desaceleração e Distância de frenagem (Torricelli): a = −μ·g = −7,5 m/s² → Δs_f = 30² / (2 × 7,5) = 900 / 15 = 60 metros.',
           '4º — Distância total de parada = 24 + 60 = 84 metros.',
         ],
         conclusaoBanca:
@@ -466,7 +466,7 @@ export const TEORIA_EXPANSAO_PF_PRF: Record<string, TopicoTeoriaItem[]> = {
           opcoes: ['50 metros.', '100 metros.', '75 metros.'],
           corretaIndex: 1,
           explicacao:
-            'Como Δs_f = v₀²/(2·μ·g), dobrar a velocidade (2×) multiplica a distância de frenagem por 2² = 4× â 25 m × 4 = 100 m.',
+            'Como Δs_f = v₀²/(2·μ·g), dobrar a velocidade (2×) multiplica a distância de frenagem por 2² = 4× → 25 m × 4 = 100 m.',
         },
         {
           pergunta:
@@ -499,7 +499,7 @@ export const TEORIA_EXPANSAO_PF_PRF: Record<string, TopicoTeoriaItem[]> = {
       titulo: 'Perícia Digital, Cadeia de Custódia Cibernética, Governança (COBIT/ITIL) & Metodologias PF',
       subtitulo: 'Extração Forense (Bits/Bit-stream), Hash de Integridade, ISO 27037, COBIT 2019 e ITIL 4 no Bloco II da PF',
       artigosOuFundamentos: [
-        'ABNT NBR ISO/IEC 27037: Identificação, coleta, aquisição e preservação de evidências digitais (ordem de volatilidade: registradores/cache â memória RAM â disco/SSD â backup offline)',
+        'ABNT NBR ISO/IEC 27037: Identificação, coleta, aquisição e preservação de evidências digitais (ordem de volatilidade: registradores/cache → memória RAM → disco/SSD → backup offline)',
         'RFC 3227 & Boas Práticas Forenses: Jamais analisar mídia original diretamente — gerar imagem bit-a-bit (dd/FTK) com bloqueador de escrita (write-blocker) e calcular hash SHA-256 antes e depois',
         'COBIT 2019: Governança (EDM — Avaliar, Dirigir e Monitorar) distinta de Gestão (APO, BAI, DSS, MEA); 40 objetivos de governança e gestão orientados a partes interessadas',
         'ITIL 4: Sistema de Valor de Serviço (SVS), Cadeia de Valor de Serviço (CVS), 4 dimensões do gerenciamento de serviço e Gestão de Incidentes vs Gestão de Problemas (causa raiz)',
@@ -510,7 +510,7 @@ export const TEORIA_EXPANSAO_PF_PRF: Record<string, TopicoTeoriaItem[]> = {
         titulo: 'Forense Digital & Frameworks de Governança (PF Bloco II)',
         colunas: ['Conceito / Framework', 'Escopo Principal', 'Pegadinha Típica CEBRASPE'],
         linhas: [
-          ['Ordem de Volatilidade (RFC 3227)', 'Registradores/Cache â RAM â Swap/Conexões â Disco â Logs remotos', 'Desligar imediatamente PC ligado com disco criptografado (perde chave da RAM!)'],
+          ['Ordem de Volatilidade (RFC 3227)', 'Registradores/Cache → RAM → Swap/Conexões → Disco → Logs remotos', 'Desligar imediatamente PC ligado com disco criptografado (perde chave da RAM!)'],
           ['Imagem Forense vs Cópia Lógica', 'Bit-stream clona inclusive espaço não alocado e slack space (arquivos apagados)', 'Cópia comum (Ctrl+C) NÃO recupera arquivos deletados nem preserva metadados intactos'],
           ['COBIT (Governança vs Gestão)', 'Governança = EDM (5 processos); Gestão = APO, BAI, DSS, MEA', 'Trocar EDM por processo de gestão operacional ou dizer que COBIT substitui normas técnicas'],
           ['ITIL 4 (Incidente vs Problema)', 'Incidente = restabelecer serviço rápido; Problema = eliminar causa raiz', 'Dizer que gestão de incidentes busca erradicar definitivamente erros conhecidos'],
@@ -524,7 +524,7 @@ export const TEORIA_EXPANSAO_PF_PRF: Record<string, TopicoTeoriaItem[]> = {
         },
         {
           sigla: 'R-A-D-O (Volatilidade)',
-          significado: 'Registradores â RAM â Disco â Offline/Backup (do mais volátil ao mais persistente).',
+          significado: 'Registradores → RAM → Disco → Offline/Backup (do mais volátil ao mais persistente).',
           aplicacao: 'Sempre coletar o mais volátil primeiro!',
         },
       ],

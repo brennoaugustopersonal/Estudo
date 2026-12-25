@@ -328,8 +328,8 @@ export const TEORIA_APROFUNDAMENTO_ADM: Record<string, ConteudoAprofundadoTopico
         conteudo:
           'Nos concursos federais (Polícia Federal, PRF, Polícia Penal Federal), a Lei nº 8.112/90 regula o regime estatutário federal. Prazos clássicos: Posse = até 30 dias contados da publicação do ato de provimento (pode ser por procuração específica; se o nomeado não tomar posse, o ato é tornado SEM EFEITO — não é exoneração!). Exercício = até 15 dias contados da data da posse (ato personalíssimo, não admite procuração; se não entrar em exercício, o servidor será EXONERADO de ofício).',
         pontosChave: [
-          'Não tomou POSSE em 30 dias â Ato de provimento tornado SEM EFEITO (nem chegou a ser servidor).',
-          'Tomou posse, mas não entrou em EXERCÍCIO em 15 dias â EXONERAÇÃO de ofício.',
+          'Não tomou POSSE em 30 dias → Ato de provimento tornado SEM EFEITO (nem chegou a ser servidor).',
+          'Tomou posse, mas não entrou em EXERCÍCIO em 15 dias → EXONERAÇÃO de ofício.',
           'Estágio Probatório na 8.112/90 c/c CF/88: o STJ e o STF pacificaram que o prazo é de 36 MESES (3 anos), alinhado ao Art. 41 da Constituição (critérios de avaliação: Assiduidade, Disciplina, Capacidade de iniciativa, Produtividade e Responsabilidade — ASSI-DI-CA-PRO-RE).',
         ],
       },

@@ -359,7 +359,7 @@ export const TEORIA_APROFUNDAMENTO_CTB: Record<string, ConteudoAprofundadoTopico
         '1º — Recurso contra penalidade aplicada por órgão FEDERAL (PRF ou DNIT) julgado pela JARI NÃO vai para o CETRAN Estadual! Em infrações de órgãos da UNIÃO (PRF/DNIT), a 2ª instância administrativa é um colegiado especial, formado por membros das próprias JARIs (Art. 289, I, CTB). Desde a Lei 14.071/2020, o CONTRAN não julga mais esses recursos!',
         '2º — CETRAN julga apenas recursos em 2ª instância de infrações aplicadas por órgãos ESTADUAIS (DETRAN/DER) ou MUNICIPAIS!',
       ],
-      conclusaoBanca: 'Órgão federal (PRF/DNIT) â JARI â colegiado especial (Art. 289, I); Órgão estadual/municipal â JARI â CETRAN (Art. 289, II).',
+      conclusaoBanca: 'Órgão federal (PRF/DNIT) → JARI → colegiado especial (Art. 289, I); Órgão estadual/municipal → JARI → CETRAN (Art. 289, II).',
     },
     jurisprudenciaVinculada: [
       'CTB Art. 288 e Art. 289: JARI é 1ª instância recursal; CETRAN é 2ª instância para órgãos estaduais e municipais; colegiado especial para órgãos da União.',
@@ -413,7 +413,7 @@ export const TEORIA_APROFUNDAMENTO_CTB: Record<string, ConteudoAprofundadoTopico
         conteudo:
           'Quando NÃO existir sinalização regulamentadora de velocidade máxima, aplicam-se os limites legais do Art. 61 (COBRANÇA CERTA EM PROVAS DE TRÂNSITO!): (1) VIAS URBANAS: Trânsito Rápido = 80 km/h (sem interseção em nível, sem travessia de pedestres, acessos especiais); Arterial = 60 km/h (interseções em nível, geralmente controlada por semáforo, liga regiões da cidade); Coletora = 40 km/h (coleta e distribui trânsito das arteriais e locais); Local = 30 km/h (acesso apenas a áreas restritas/vizinhança!). (2) VIAS RURAIS: ESTRADA (não pavimentada/terra) = 60 km/h para TODOS os veículos! RODOVIA (pavimentada): PISTA DUPLA = 110 km/h (automóveis, camionetas, caminhonetes e motocicletas!) e 90 km/h (demais veículos — ônibus, micro-ônibus, caminhões!); PISTA SIMPLES = 100 km/h (automóveis, camionetas, caminhonetes e motocicletas!) e 90 km/h (demais veículos!).',
         pontosChave: [
-          'Velocidade MÍNIMA (Art. 62 CTB): NÃO poderá ser inferior à METADE da velocidade máxima estabelecida, respeitadas as condições operacionais (ex: via de 80 km/h â mínima de 40 km/h; infração MÉDIA trafegar abaixo da metade retardando o trânsito na faixa não da direita — Art. 219)!',
+          'Velocidade MÍNIMA (Art. 62 CTB): NÃO poderá ser inferior à METADE da velocidade máxima estabelecida, respeitadas as condições operacionais (ex: via de 80 km/h → mínima de 40 km/h; infração MÉDIA trafegar abaixo da metade retardando o trânsito na faixa não da direita — Art. 219)!',
           'ATENÇÃO À CAMINHONETE vs CAMIONETA: Ambas entram na velocidade leve (110 dupla / 100 simples)! Ônibus, micro-ônibus, caminhão e motorhome pesado ficam limitados a 90 km/h em rodovias!',
         ],
       },

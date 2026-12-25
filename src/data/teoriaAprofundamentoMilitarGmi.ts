@@ -41,7 +41,7 @@ export const TEORIA_APROFUNDAMENTO_MILITAR_GMI: Record<string, ConteudoAprofunda
     ],
     mnemonicos: [
       {
-        sigla: 'DESERÇÃO = + DE 8 DIAS · MOTIM (Desarmado) â REVOLTA (Armado)',
+        sigla: 'DESERÇÃO = + DE 8 DIAS · MOTIM (Desarmado) → REVOLTA (Armado)',
         significado: 'Art. 187 e Art. 149 do CPM',
         aplicacao: 'Contagem do prazo de graça da deserção começa à 0h do dia seguinte ao da ausência verificada.',
       },
@@ -609,7 +609,7 @@ export const TEORIA_APROFUNDAMENTO_MILITAR_GMI: Record<string, ConteudoAprofunda
     ],
     dicasProva: [
       'Atente à expressão da tese do STF: "ações de segurança urbana, inclusive policiamento ostensivo e comunitário, respeitadas as atribuições dos demais órgãos do Art. 144 e excluída atividade de polícia judiciária".',
-      'Se a questão falar em "Polícia Judiciária Municipal" criada por lei municipal de Imperatriz â INCONSTITUCIONAL!',
+      'Se a questão falar em "Polícia Judiciária Municipal" criada por lei municipal de Imperatriz → INCONSTITUCIONAL!',
     ],
     pegadinhasComparadas: [
       {

@@ -6,7 +6,7 @@ export const TEORIA_APROFUNDAMENTO_COMPLEMENTAR: Record<string, ConteudoAprofund
       {
         titulo: '1. Modalidades de Flagrante Delito (Art. 302 CPP) e Flagrante Esperado vs. Preparado',
         conteudo:
-          'O Art. 302 do CPP tipifica as hipóteses legais de prisão em flagrante: (I) Flagrante Próprio (Real ou Perfeito): o agente está cometendo a infração penal ou acaba de cometê-la sem ter se desligado da cena; (II) Flagrante Impróprio (Irreal ou Quase-Flagrante): o agente é perseguido, logo após o fato, pela autoridade, pelo ofendido ou por qualquer pessoa, em situação que faça presumir ser autor da infração; (III) Flagrante Presumido (Ficto ou Assimilado): o agente é encontrado, logo depois, com instrumentos, armas, objetos ou papéis que façam presumir ser ele autor da infração — NÃO exige perseguição contínua! Distinção clássica de prova: no Flagrante Preparado (ou Provocado — Súmula 145 STF), o agente policial induz/instiga a prática criminosa armando situação que torna impossível a consumação (crime impossível â prisão ILEGAL). Já no Flagrante Esperado, a polícia recebe informação prévia e apenas monitora sem induzir o autor (prisão VÁLIDA). Na Ação Controlada (Art. 8º Lei 12.850/13 e Art. 53 II Lei 11.343/06), adia-se a prisão para momento mais eficaz da investigação (Flagrante Prorrogado/Retardado).',
+          'O Art. 302 do CPP tipifica as hipóteses legais de prisão em flagrante: (I) Flagrante Próprio (Real ou Perfeito): o agente está cometendo a infração penal ou acaba de cometê-la sem ter se desligado da cena; (II) Flagrante Impróprio (Irreal ou Quase-Flagrante): o agente é perseguido, logo após o fato, pela autoridade, pelo ofendido ou por qualquer pessoa, em situação que faça presumir ser autor da infração; (III) Flagrante Presumido (Ficto ou Assimilado): o agente é encontrado, logo depois, com instrumentos, armas, objetos ou papéis que façam presumir ser ele autor da infração — NÃO exige perseguição contínua! Distinção clássica de prova: no Flagrante Preparado (ou Provocado — Súmula 145 STF), o agente policial induz/instiga a prática criminosa armando situação que torna impossível a consumação (crime impossível → prisão ILEGAL). Já no Flagrante Esperado, a polícia recebe informação prévia e apenas monitora sem induzir o autor (prisão VÁLIDA). Na Ação Controlada (Art. 8º Lei 12.850/13 e Art. 53 II Lei 11.343/06), adia-se a prisão para momento mais eficaz da investigação (Flagrante Prorrogado/Retardado).',
         pontosChave: [
           'Flagrante Obrigatório (policiais — Art. 301 CPP): as autoridades policiais e seus agentes DEVEM prender quem quer que seja encontrado em flagrante.',
           'Flagrante Facultativo (qualquer do povo — Art. 301 CPP): qualquer cidadão PODE prender quem se encontre em flagrante delito.',
@@ -356,7 +356,7 @@ export const TEORIA_APROFUNDAMENTO_COMPLEMENTAR: Record<string, ConteudoAprofund
         'Considere a frase: "Se o agente patrulhou a avenida, então a ocorrência diminuiu e a multa foi anulada." Pede-se: (A) a negação lógica e (B) a equivalência contrapositiva.',
       analisePassoAPasso: [
         '1º — Estrutura: P → (Q ∧ R).',
-        '2º — Negação (MANÉ + De Morgan): mantém P, troca → por ∧ e nega (Q ∧ R) â P ∧ (~Q ∨ ~R): "O agente patrulhou a avenida e a ocorrência não diminuiu ou a multa não foi anulada."',
+        '2º — Negação (MANÉ + De Morgan): mantém P, troca → por ∧ e nega (Q ∧ R) → P ∧ (~Q ∨ ~R): "O agente patrulhou a avenida e a ocorrência não diminuiu ou a multa não foi anulada."',
         '3º — Contrapositiva: inverte e nega o consequente completo ~(Q ∧ R) → ~P: "Se a ocorrência não diminuiu ou a multa não foi anulada, então o agente não patrulhou a avenida."',
       ],
       conclusaoBanca:
@@ -611,7 +611,7 @@ export const TEORIA_APROFUNDAMENTO_COMPLEMENTAR: Record<string, ConteudoAprofund
       cenario:
         'Preso primário no regime semiaberto trabalha 30 dias (6h/dia) e estuda 24 horas distribuídas em 6 dias, acumulando 18 dias remidos anteriores. Comete falta grave na unidade e pleiteia saída temporária para visitar a família no Natal.',
       analisePassoAPasso: [
-        '1º Passo — Cálculo da Remição: 30 dias trabalho / 3 = 10 dias; 24h estudo / 12 = 2 dias â +12 dias remidos (total 30 dias — acumulação permitida!).',
+        '1º Passo — Cálculo da Remição: 30 dias trabalho / 3 = 10 dias; 24h estudo / 12 = 2 dias → +12 dias remidos (total 30 dias — acumulação permitida!).',
         '2º Passo — Efeito da Falta Grave (Art. 127): juiz pode revogar até 1/3 dos dias remidos (máximo 10 dias neste exemplo, nunca a totalidade!).',
         '3º Passo — Saída Temporária (Lei 14.843/2024): a hipótese de visita à família foi revogada da saída temporária (Art. 122 I e III), não sendo mais deferida.',
       ],
@@ -676,7 +676,7 @@ export const TEORIA_APROFUNDAMENTO_COMPLEMENTAR: Record<string, ConteudoAprofund
       cenario:
         'Condutor sem qualquer multa nos últimos 3 anos comete infração média de estacionamento proibido em 01/03/2025. Recebe Notificação de Autuação em 20/03/2025 e apresenta Defesa Prévia em 10/04/2025 pedindo arquivamento ou advertência por escrito.',
       analisePassoAPasso: [
-        '1º Passo — Prazo da NA (30 dias): expedida em 19 dias â tempestiva e válida.',
+        '1º Passo — Prazo da NA (30 dias): expedida em 19 dias → tempestiva e válida.',
         '2º Passo — Art. 267 CTB: sendo infração média e sem infrações nos últimos 12 meses, a imposição da penalidade de advertência por escrito é DEVER da autoridade.',
         '3º Passo — Prazo da NP: havendo apresentação de defesa prévia tempestiva, o órgão dispõe de até 360 dias da data da infração para expedir eventual notificação de penalidade.',
       ],
@@ -741,7 +741,7 @@ export const TEORIA_APROFUNDAMENTO_COMPLEMENTAR: Record<string, ConteudoAprofund
         'Juiz decreta prisão civil de devedor fiduciário (depositário infiel) sob alegação de previsão em decreto-lei antigo. Em paralelo, prova pergunta qual é o status normativo da Convenção Interamericana contra o Racismo.',
       analisePassoAPasso: [
         '1º Passo — Depositário Infiel: o Pacto de San José (status supralegal) paralisou a eficácia infraconstitucional de qualquer prisão civil diversa de pensão alimentícia (SV 25 STF).',
-        '2º Passo — Convenção contra o Racismo (Decreto 10.932/2022): aprovada pelo quórum do Art. 5º § 3º CF â status de Emenda Constitucional.',
+        '2º Passo — Convenção contra o Racismo (Decreto 10.932/2022): aprovada pelo quórum do Art. 5º § 3º CF → status de Emenda Constitucional.',
       ],
       conclusaoBanca:
         'A prisão do depositário infiel é ilícita (SV 25) e a Convenção contra o Racismo equivale a Emenda Constitucional.',
