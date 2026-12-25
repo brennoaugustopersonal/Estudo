@@ -260,7 +260,7 @@ export const AULAS_GESTAO_ESTRATEGIA = [
       ['Análise vertical, horizontal e risco', 'Vertical: peso de cada conta no total do ano, sobre a receita líquida na DRE ou o ativo no balanço. Horizontal: evolução da mesma conta entre anos. Risco e retorno andam juntos: diversificar reduz o risco específico, mas não o de mercado. Alavancagem financeira usa dívida para aumentar o retorno do dono e funciona quando o ativo rende mais que o custo da dívida.', ['Um índice só diz algo quando comparado com outro ano ou outra empresa.']],
     ],
     tabela: {
-      titulo: 'Fórmulas que caem',
+      titulo: 'Fórmulas dos índices',
       colunas: ['Índice', 'Fórmula', 'Leitura'],
       linhas: [
         ['Liquidez corrente', 'AC ÷ PC', 'Maior é mais folga no curto prazo'],

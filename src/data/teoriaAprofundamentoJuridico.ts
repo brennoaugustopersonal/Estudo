@@ -366,7 +366,7 @@ export const TEORIA_APROFUNDAMENTO_JURIDICO: Record<string, ConteudoAprofundadoT
       {
         titulo: '3. Novo Procedimento de Arquivamento (Art. 28 CPP — Pacote Anticrime e ADI 6298)',
         conteudo:
-          'O Art. 28 do CPP foi profundamente alterado pela Lei 13.964/19 e interpretado pelo STF nas ADIs 6298/6299/6300/6305 (2023). Pela redação atual e interpretação conforme do STF: ordenado o arquivamento do IP pelo Ministério Público, o órgão ministerial comunica a vítima, o investigado e a autoridade policial, e submete os autos à revisão pela instância competente do próprio Ministério Público (em 30 dias para a vítima requerer revisão, além da submissão ao juiz competente que verifica legalidade/ausência de flagrante ilegalidade conforme fixado pelo STF nas ADIs). Importante: o Delegado continua terminantemente PROIBIDO de arquivar IP (Art. 17 CPP), e o desarquivamento pelo MP só ocorre mediante notícia de NOVAS PROVAS (Art. 18 CPP e Súmula 524 STF), salvo se o arquivamento anterior se deu por atipicidade ou extinção da punibilidade (faz coisa julgada material!).',
+          'O Art. 28 do CPP foi profundamente alterado pela Lei 13.964/19 e interpretado pelo STF nas ADIs 6298/6299/6300/6305 (2023). Pela redação atual e interpretação conforme do STF: ao se manifestar pelo arquivamento do IP, o Ministério Público submete a manifestação ao juiz competente e comunica a vítima, o investigado e a autoridade policial, podendo encaminhar os autos ao Procurador-Geral ou à instância de revisão ministerial para homologação. A vítima tem 30 dias para pedir a revisão, e o juiz também pode provocá-la se houver patente ilegalidade ou teratologia. Importante: o Delegado continua terminantemente PROIBIDO de arquivar IP (Art. 17 CPP), e o desarquivamento pelo MP só ocorre mediante notícia de NOVAS PROVAS (Art. 18 CPP e Súmula 524 STF), salvo se o arquivamento anterior se deu por atipicidade ou extinção da punibilidade (faz coisa julgada material!).',
         pontosChave: [
           'Arquivamento por falta de base probatória (insuficiência de provas): faz coisa julgada formal — permite desarquivamento se surgirem novas provas (Súmula 524 STF).',
           'Arquivamento por atipicidade do fato ou extinção da punibilidade: faz coisa julgada material — IMPOSSÍVEL desarquivar!',
@@ -388,7 +388,7 @@ export const TEORIA_APROFUNDAMENTO_JURIDICO: Record<string, ConteudoAprofundadoT
     jurisprudenciaVinculada: [
       'STF Súmula Vinculante 14: É direito do defensor ter acesso amplo aos elementos de prova já documentados em procedimento investigatório.',
       'STF Súmula 524: Arquivado o inquérito policial, por despacho do juiz (ou promoção ministerial conforme nova sistemática), a requerimento do promotor, não pode a ação penal ser iniciada, sem novas provas.',
-      'STF ADIs 6298/6299/6300/6305: Juiz das Garantias obrigatório no prazo fixado e controle de arquivamento do Art. 28 submetido à instância revisional ministerial e comunicação judicial.',
+      'STF ADIs 6298/6299/6300/6305: Juiz das Garantias obrigatório no prazo fixado e arquivamento do Art. 28 submetido ao juiz competente, com comunicação à vítima, ao investigado e à polícia e possível remessa à revisão ministerial.',
     ],
     miniQuizFixacao: [
       {

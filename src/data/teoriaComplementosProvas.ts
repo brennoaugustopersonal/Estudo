@@ -231,7 +231,7 @@ export const COMPLEMENTOS_PROVAS: Record<string, SecaoDoutrinaria[]> = {
   ],
   'hist-brasil-republica': [
     {
-      titulo: 'Ideias e partidos que caem em prova',
+      titulo: 'Ideias e partidos da República',
       conteudo:
         'O positivismo de Auguste Comte marcou militares de 1889: governo guiado pela ciência, mérito e ordem; dele vem o lema da bandeira. O tenentismo dos anos 1920 queria voto secreto e fim da corrupção eleitoral, com o Forte de Copacabana (1922) e a Coluna Prestes. Nos anos 1930, a Ação Integralista Brasileira, de Plínio Salgado, tinha inspiração fascista, com camisas verdes e o lema “Deus, Pátria e Família”. Do outro lado estava a Aliança Nacional Libertadora, antifascista. A Lei Agamenon (1945) recriou partidos nacionais e marcou eleições; surgiram UDN, PSD e PTB.',
       pontosChave: ['PSD e PTB nasceram ligados a Vargas; a UDN, contra ele.'],

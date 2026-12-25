@@ -105,7 +105,7 @@ export const AULA_MA_CULTURA = aula({
     ],
   ],
   tabela: {
-    titulo: 'Reconhecimentos que caem em prova',
+    titulo: 'Bens reconhecidos',
     colunas: ['Bem', 'Tipo', 'Órgão e ano'],
     linhas: [
       ['Centro histórico de São Luís', 'Material', 'Unesco, 1997'],

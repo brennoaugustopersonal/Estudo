@@ -162,7 +162,7 @@ export const TABELAS_TAF_REFERENCIA: TabelaTAFCarreira[] = completarTabelasTAFNa
   {
     concursoId: 'transito-nacional',
     tituloEdital: 'TAF de referência — Agentes de Trânsito Estaduais e Municipais',
-    resumoBanca: 'Exercícios comuns em concursos de trânsito. Para os índices oficiais da PRF, escolha a carreira PRF.',
+    resumoBanca: 'Exercícios de referência para concursos de trânsito. Para os índices oficiais da PRF, escolha a carreira PRF.',
     exercicios: [
       {
         id: 'prf-barra',

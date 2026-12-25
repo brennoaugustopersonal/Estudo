@@ -30,7 +30,7 @@ export const AULA_LAI_LGPD = aula({
       ['A restrição de dado pessoal não é classificação de sigilo.'],
     ],
     [
-      'LGPD: conceitos que caem',
+      'LGPD: conceitos',
       'Dado pessoal identifica ou permite identificar uma pessoa natural. Dado sensível é o que trata de origem racial ou étnica, religião, opinião política, filiação sindical, saúde, vida sexual, genética ou biometria. Controlador decide sobre o tratamento; operador trata em nome dele; encarregado é o canal com o titular e com a autoridade nacional. Os princípios principais são finalidade, adequação, necessidade, livre acesso, segurança, prevenção e não discriminação. Consentimento é só uma das bases legais: o poder público costuma tratar dados para executar políticas públicas ou cumprir obrigação legal.',
       ['Placa, CPF e foto são dados pessoais; impressão digital é dado sensível.'],
     ],

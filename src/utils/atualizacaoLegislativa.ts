@@ -98,6 +98,13 @@ const MUDANCAS: MudancaLegislativa[] = [
     aviso: 'A Lei nº 15.397/2026 aumentou as penas de furto, roubo, receptação e latrocínio. Os limites de pena citados na prova são os da época.',
   },
   {
+    ate: 2024,
+    disciplinas: PENAIS,
+    termo: /ameaca\b.{0,250}(depende de|condicionad|necessidade de|mediante) .{0,20}representa|(depende de|condicionad|necessidade de|mediante) .{0,20}representa.{0,250}\bameaca\b/,
+    salvo: /14\.?994|grave ameaca/,
+    aviso: 'Desde a Lei nº 14.994/2024, a ameaça contra a mulher por razões da condição do sexo feminino é de ação pública incondicionada (CP, art. 147, § 2º). Nos demais casos, ela continua dependendo de representação.',
+  },
+  {
     ate: 2026,
     disciplinas: PENAIS,
     termo: /decadencia|decai\b|decaira|prazo .{0,40}(representacao|queixa)/,

@@ -84,7 +84,7 @@ const JURISPRUDENCIA_BASE: TeseJurisprudencial[] = [
     enunciadoResumido: 'Lesão corporal em violência doméstica contra a mulher é de ação penal pública incondicionada, ainda que leve.',
     textoIntegral: 'A ação penal relativa ao crime de lesão corporal resultante de violência doméstica contra a mulher é pública incondicionada.',
     aplicacaoPraticaPolicial:
-      'A autoridade policial DEVE instaurar o inquérito e lavrar o flagrante independentemente da manifestação de vontade ou retratação da vítima. Renúncia à representação (art. 16 da Lei Maria da Penha) só é admitida para crimes que dependem de representação (como ameaça), e perante o juiz em audiência específica.',
+      'A autoridade policial DEVE instaurar o inquérito e lavrar o flagrante independentemente da manifestação de vontade ou retratação da vítima. Renúncia à representação (art. 16 da Lei Maria da Penha) só é admitida para crimes que dependem de representação (como a perseguição), e perante o juiz em audiência específica. A ameaça contra a mulher por razões da condição do sexo feminino deixou de depender de representação (Lei 14.994/2024).',
     pegadinhaBanca:
       'Item típico afirma que "a vítima de lesão corporal leve pode perdoar o agressor na própria delegacia perante o investigador e arquivar o procedimento". Errado!',
     artigosCorrelacionados: ['Art. 129, § 13 do CP', 'Lei 11.340/2006 (Lei Maria da Penha)'],

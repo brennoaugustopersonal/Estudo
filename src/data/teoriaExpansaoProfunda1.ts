@@ -130,7 +130,7 @@ export const TEORIA_EXPANSAO_PROFUNDA_1: Record<string, TopicoTeoriaItem[]> = {
       subtitulo: 'Brasileiros Natos x Naturalizados, Cargos Privativos (MP3.COM), Perda da Nacionalidade e Inelegibilidades',
       artigosOuFundamentos: [
         'Art. 12, §3º CF (Cargos privativos de brasileiro NATO): Presidente e Vice-Presidente da República, Presidente da Câmara, Presidente do Senado, Ministro do STF, Carreira Diplomática, Oficial das Forças Armadas e Ministro de Estado da Defesa',
-        'EC nº 131/2023 (Art. 12, §4º CF): A aquisição de outra nacionalidade NÃO gera mais perda automática da nacionalidade brasileira; exige pedido expresso de renúncia (salvo apatrídia)',
+        'EC nº 131/2023 (Art. 12, §4º CF): A aquisição de outra nacionalidade NÃO gera mais perda automática da nacionalidade brasileira; exige pedido expresso de renúncia (salvo apatridia)',
         'Art. 14, §3º, VI CF (Idades mínimas): 35 anos (Pres/Vice/Senador), 30 (Gov/Vice-Gov), 21 (Dep. Fed/Est/Dist, Prefeito, Vice-Prefeito, Juiz de Paz), 18 (Vereador)',
         'Art. 15 CF: É VEDADA a cassação de direitos políticos; admite-se perda ou suspensão (condenação criminal transitada em julgado, improbidade, cancelamento de naturalização, incapacidade civil absoluta, recusa de obrigação a todos imposta)',
       ],
@@ -326,15 +326,15 @@ export const TEORIA_EXPANSAO_PROFUNDA_1: Record<string, TopicoTeoriaItem[]> = {
     {
       id: 'cpp-acao-penal-anpp',
       titulo: 'Ação Penal (Pública e Privada) & Acordo de Não Persecução Penal (ANPP — Art. 28-A)',
-      subtitulo: 'Princípios, Prazos de Decadência (6 meses), Requisitos do ANPP e Arquivamento do IP (Art. 28)',
+      subtitulo: 'Princípios, Prazos de Decadência (6 e 12 meses), Requisitos do ANPP e Arquivamento do IP (Art. 28)',
       artigosOuFundamentos: [
         'Ação Penal Pública: Princípios da Obrigatoriedade (mitigada por transação/ANPP), Indisponibilidade, Oficialidade e Intranscendência',
         'Ação Penal Privada: Princípios da Oportunidade/Conveniência, Disponibilidade (perdão/perempção) e Indivisibilidade (renúncia a um estende-se a todos — Art. 49 CPP)',
-        'Decadência (Art. 38 CPP): Prazo fatal e improrrogável de 6 meses contados do conhecimento da AUTORIA do crime (não da data do fato!)',
+        'Decadência (Art. 38 CPP): Prazo fatal e improrrogável de 6 meses contados do conhecimento da AUTORIA do crime (não da data do fato!). Na violência doméstica e familiar contra a mulher são 12 meses (§ 2º, Lei 15.438/2026)',
         'ANPP (Art. 28-A CPP): Infração SEM violência ou grave ameaça + pena MÍNIMA inferior a 4 anos + confissão formal e circunstanciada + não cabimento de transação penal + vedado em violência doméstica contra mulher',
       ],
       resumoDoutrinario:
-        'No Pacote Anticrime (Lei 13.964/19), o ANPP (Art. 28-A) é o acordo que evita a ação penal nos casos previstos em lei. Fique atento ao critério objetivo: pena MÍNIMA inferior a 4 anos (incluídas causas de aumento e diminuição), crime sem violência ou grave ameaça, e confissão formal. É VEDADO em crimes praticados no âmbito de violência doméstica ou familiar contra a mulher ou contra o gênero feminino, bem como para agente reincidente ou que tenha se beneficiado de ANPP/transação/suspensão nos 5 anos anteriores. No arquivamento do IP (Art. 28 com interpretação conforme do STF nas ADIs 6298/6305), o MP comunica vítima, investigado e autoridade policial e submete à revisão judicial/instância revisional.',
+        'No Pacote Anticrime (Lei 13.964/19), o ANPP (Art. 28-A) é o acordo que evita a ação penal nos casos previstos em lei. Fique atento ao critério objetivo: pena MÍNIMA inferior a 4 anos (incluídas causas de aumento e diminuição), crime sem violência ou grave ameaça, e confissão formal. É VEDADO em crimes praticados no âmbito de violência doméstica ou familiar contra a mulher ou contra o gênero feminino, bem como para agente reincidente ou que tenha se beneficiado de ANPP/transação/suspensão nos 5 anos anteriores. No arquivamento do IP (Art. 28 com interpretação conforme do STF nas ADIs 6298/6305), o MP submete a manifestação ao juiz competente e comunica vítima, investigado e autoridade policial, podendo enviar os autos à instância de revisão ministerial.',
       armadilhaBanca:
         'Dizer que o ANPP usa pena MÁXIMA de 4 anos (ERRADO: é pena MÍNIMA inferior a 4 anos!) ou que o prazo decadencial de 6 meses conta da data do fato (conta do conhecimento da autoria!).',
       questoesRelacionadasIds: [],

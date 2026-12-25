@@ -151,7 +151,7 @@ O acordo de não persecução penal depende de confissão formal e circunstancia
 Não cabe acordo de não persecução penal nos crimes praticados em violência doméstica ou familiar. | Cabe acordo de não persecução penal nos crimes de violência doméstica, se a vítima concordar. | Art. 28-A, § 2º, IV, do CPP. A vedação vale também para crime contra a mulher por razões da condição do sexo feminino.
 Cumprido integralmente o acordo de não persecução penal, o juiz declara extinta a punibilidade. | Cumprido integralmente o acordo de não persecução penal, o fato passa a contar como reincidência. | Art. 28-A, §§ 12 e 13, do CPP. O acordo só aparece em registro para impedir novo benefício em 5 anos.
 A representação é irretratável depois de oferecida a denúncia. | A representação é irretratável depois de instaurado o inquérito. | Art. 25 do CPP. Na Lei Maria da Penha, a renúncia vale até o recebimento da denúncia, em audiência (art. 16).
-O prazo para a queixa ou a representação é de 6 meses, contados do dia em que se sabe quem é o autor. | O prazo para a queixa ou a representação é de 6 meses, contados do dia em que o crime se consumou. | Art. 38 do CPP: é prazo decadencial, e o início é o conhecimento da autoria.`,
+Em regra, o prazo para a queixa ou a representação é de 6 meses, contados do dia em que se sabe quem é o autor. | Em regra, o prazo para a queixa ou a representação é de 6 meses, contados do dia em que o crime se consumou. | Art. 38 do CPP: é prazo decadencial, e o início é o conhecimento da autoria. Na violência doméstica e familiar contra a mulher são 12 meses (§ 2º).`,
   },
   {
     topicoId: 'busca-apreensao-competencia', topicoNome: 'Busca Pessoal/Veicular (Art. 244 CPP) e Competência',

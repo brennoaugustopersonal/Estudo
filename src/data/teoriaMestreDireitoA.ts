@@ -191,7 +191,7 @@ export const TEORIA_MESTRE_DIREITO_A: Record<string, ComplementoMestreTopico> = 
       {
         titulo: '6. EC 131/2023 — Fim da Perda Automática de Nacionalidade',
         conteudo:
-          'A Emenda Constitucional nº 131/2023 alterou profundamente o art. 12, §4º da CF/88: acabou com a perda automática da nacionalidade brasileira para quem adquire outra nacionalidade voluntariamente! Atualmente, perde a nacionalidade o brasileiro que: (I) tiver cancelada sua naturalização por sentença judicial (em virtude de fraude relacionada ao processo de naturalização ou de atentado contra a ordem constitucional e o Estado Democrático); ou (II) fizer pedido expresso de perda/renúncia perante autoridade brasileira competente, ressalvadas situações que acarretem apatrídia (ninguém pode ficar sem nenhuma nacionalidade!).',
+          'A Emenda Constitucional nº 131/2023 alterou profundamente o art. 12, §4º da CF/88: acabou com a perda automática da nacionalidade brasileira para quem adquire outra nacionalidade voluntariamente! Atualmente, perde a nacionalidade o brasileiro que: (I) tiver cancelada sua naturalização por sentença judicial (em virtude de fraude relacionada ao processo de naturalização ou de atentado contra a ordem constitucional e o Estado Democrático); ou (II) fizer pedido expresso de perda/renúncia perante autoridade brasileira competente, ressalvadas situações que acarretem apatridia (ninguém pode ficar sem nenhuma nacionalidade!).',
       },
     ],
     pegadinhasExtras: [
@@ -204,13 +204,13 @@ export const TEORIA_MESTRE_DIREITO_A: Record<string, ComplementoMestreTopico> = 
         pegadinha: 'O militar com mais de 10 anos deve pedir demissão definitiva antes de registrar a candidatura.',
       },
       {
-        certo: 'Após a EC 131/2023, o brasileiro que adquire voluntariamente outra nacionalidade não perde a nacionalidade brasileira, salvo mediante pedido expresso de renúncia (vedada apatrídia).',
+        certo: 'Após a EC 131/2023, o brasileiro que adquire voluntariamente outra nacionalidade não perde a nacionalidade brasileira, salvo mediante pedido expresso de renúncia (vedada apatridia).',
         pegadinha: 'Afirmar que a aquisição voluntária de cidadania europeia ou norte-americana ainda gera perda automática da nacionalidade brasileira.',
       },
     ],
     jurisprudenciaExtra: [
       'Súmula Vinculante 18 STF (Inelegibilidade reflexa e divórcio no mandato)',
-      'EC 131/2023 (Art. 12, §4º e §5º CF/88 — renúncia expressa e vedação à apatrídia)',
+      'EC 131/2023 (Art. 12, §4º e §5º CF/88 — renúncia expressa e vedação à apatridia)',
     ],
   },
   'const-organizacao-estado-competencias': {
@@ -622,7 +622,7 @@ export const TEORIA_MESTRE_DIREITO_A: Record<string, ComplementoMestreTopico> = 
       {
         titulo: '4. Condições da Ação, Renúncia, Perdão e Perempção',
         conteudo:
-          'Na ação penal privada exclusiva, os institutos extintivos da punibilidade obedecem à cronologia: ANTES do oferecimento da queixa = renúncia (unilateral, não depende de aceite!) e decadência (6 meses — prazo fatal!); APÓS o oferecimento da queixa = perdão do ofendido (BILATERAL — exige aceitação do querelado!) e perempção (desídia processual do querelante, ex.: deixar de pedir condenação nas alegações finais). Atenção: o princípio da indivisibilidade rege a ação privada (renúncia/perdão a um aproveita a todos!).',
+          'Na ação penal privada exclusiva, os institutos extintivos da punibilidade obedecem à cronologia: ANTES do oferecimento da queixa = renúncia (unilateral, não depende de aceite!) e decadência (6 meses, ou 12 na violência doméstica e familiar contra a mulher — prazo fatal!); APÓS o oferecimento da queixa = perdão do ofendido (BILATERAL — exige aceitação do querelado!) e perempção (desídia processual do querelante, ex.: deixar de pedir condenação nas alegações finais). Atenção: o princípio da indivisibilidade rege a ação privada (renúncia/perdão a um aproveita a todos!).',
       },
       {
         titulo: '5. Aplicação Retroativa do ANPP (STF HC 185.913)',
@@ -636,7 +636,7 @@ export const TEORIA_MESTRE_DIREITO_A: Record<string, ComplementoMestreTopico> = 
         pegadinha: 'O perdão do ofendido é ato unilateral que extingue a punibilidade mesmo com a recusa expressa do réu.',
       },
       {
-        certo: 'O prazo decadencial para representação ou queixa é de 6 meses contados do conhecimento da autoria do crime.',
+        certo: 'Em regra, o prazo decadencial para representação ou queixa é de 6 meses contados do conhecimento da autoria do crime (12 meses na violência doméstica e familiar contra a mulher).',
         pegadinha: 'O prazo de decadência inicia-se sempre na data da consumação do fato, ainda que desconhecida a autoria.',
       },
     ],

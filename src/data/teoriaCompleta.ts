@@ -357,7 +357,7 @@ const TEORIA_BASE_DATA: ModuloDisciplinaTeoria[] = [
           'Art. 17 CPP: A autoridade policial (delegado) NUNCA poderá mandar arquivar autos de inquérito',
         ],
         resumoDoutrinario:
-          'O inquérito policial prepara a ação penal. Suas características essenciais são sintetizadas no mnemônico "SEIDO". O delegado de polícia preside o inquérito, mas jamais pode arquivá-lo. Com o Pacote Anticrime (Lei 13.964/19), o arquivamento do inquérito passa a ser ato do próprio Ministério Público no modelo acusatório, submetido à instância de revisão ministerial interna.',
+          'O inquérito policial prepara a ação penal. Suas características essenciais são sintetizadas no mnemônico "SEIDO". O delegado de polícia preside o inquérito, mas jamais pode arquivá-lo. Com o Pacote Anticrime (Lei 13.964/19), quem decide pelo arquivamento é o Ministério Público. Pela leitura do STF (ADI 6.298 e outras), ele submete a manifestação ao juiz e comunica a vítima, o investigado e a polícia, podendo enviar os autos à revisão ministerial.',
         mnemonicos: [
           {
             sigla: 'S-E-I-D-O (Inquérito Policial)',

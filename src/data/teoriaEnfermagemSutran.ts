@@ -650,7 +650,7 @@ export const TEORIA_ENFERMAGEM_SUTRAN: ModuloDisciplinaTeoria[] = [
         pegadinhasComparadas: [
           {
             certo: 'Tuberculose, sarampo e varicela exigem precaução para aerossóis (máscara N95/PFF2).',
-            pegadinha: 'Indicar apenas máscara cirúrgica simples para paciente com tuberculose bacilífera.',
+            pegadinha: 'Dizer que ao profissional basta a máscara cirúrgica para atender paciente com tuberculose bacilífera.',
           },
           {
             certo: 'É proibido reencapar agulhas e encher a caixa rígida além de 3/4 da capacidade.',
@@ -851,9 +851,9 @@ export const TEORIA_ENFERMAGEM_SUTRAN: ModuloDisciplinaTeoria[] = [
             ],
           },
           {
-            titulo: '4. Armadilhas frequentes em Provas da FSADU',
+            titulo: '4. Armadilhas nos cálculos de gotejamento',
             conteudo:
-              'As bancas frequentemente fornecem "1 Litro" esperando que você esqueça de multiplicar por 1.000 mL; trocam "gotas" por "microgotas" no enunciado (fator de erro 3×!); pedem tempo em minutos (ex.: 40 min) usando a fórmula de horas; ou dão a concentração em "%" (ex.: SF 0,9% = 0,9 g em 100 mL = 4,5 g em 500 mL). Confira o volume final, a unidade do comando ("gotas/min" ou "microgotas/min") e o arredondamento antes de marcar o gabarito.',
+              'Quatro descuidos mudam o resultado: esquecer que "1 Litro" são 1.000 mL; confundir "gotas" com "microgotas" (fator de erro 3×!); usar a fórmula de horas com o tempo em minutos (ex.: 40 min); e não converter a concentração em "%" (ex.: SF 0,9% = 0,9 g em 100 mL = 4,5 g em 500 mL). Confira o volume final, a unidade do comando ("gotas/min" ou "microgotas/min") e o arredondamento antes de marcar o gabarito.',
             pontosChave: [
               'Sublinhe a pergunta final: GOTAS ou MICROGOTAS?',
               'Transforme litros em mL e gramas em mg no primeiro segundo.',

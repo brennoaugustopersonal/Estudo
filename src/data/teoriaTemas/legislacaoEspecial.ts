@@ -131,7 +131,7 @@ export const AULAS_LEGISLACAO_ESPECIAL: TopicoTeoriaItem[] = [
       ],
     ],
     tabela: {
-      titulo: 'Prazos que caem',
+      titulo: 'Prazos do ECA',
       colunas: ['Situação', 'Prazo'],
       linhas: [
         ['Internação provisória, antes da sentença', 'Até 45 dias'],

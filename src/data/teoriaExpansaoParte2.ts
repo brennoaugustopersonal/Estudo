@@ -160,7 +160,7 @@ export const TEORIA_EXPANSAO_PARTE_2: Record<string, TopicoTeoriaItem[]> = {
         'Equivalência de Diagramas: "Todo A é B" significa que o círculo A está CONTIDO dentro do círculo B (mas NÃO significa que "Todo B é A"!)',
       ],
       resumoDoutrinario:
-        'Questões de diagramas lógicos e negação de quantificadores são frequentes em RLM. Use o mnemônico PEA (Pelo menos um, Existe, Algum): para negar um quantificador UNIVERSAL (Todo/Nenhum), troque por um EXISTENCIAL (PEA) e inverta o verbo (se era afirmativo, nega; se era "Nenhum", afirma).',
+        'Para diagramas lógicos e negação de quantificadores, use o mnemônico PEA (Pelo menos um, Existe, Algum): para negar um quantificador UNIVERSAL (Todo/Nenhum), troque por um EXISTENCIAL (PEA) e inverta o verbo (se era afirmativo, nega; se era "Nenhum", afirma).',
       mnemonicos: [
         {
           sigla: 'PEA + Inverte',

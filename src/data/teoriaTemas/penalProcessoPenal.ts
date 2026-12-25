@@ -512,7 +512,7 @@ export const AULAS_PROCESSO_PENAL: TopicoTeoriaItem[] = [
         ['Investigar por meio próprio', 'Sim', 'Sim, com limites (STF, Tema 184)', 'Não'],
         ['Indiciar', 'Sim, privativo', 'Não', 'Não'],
         ['Requisitar diligências à polícia', 'Representa quando precisa de ordem', 'Sim', 'Só nos limites do sistema acusatório'],
-        ['Arquivar inquérito', 'Nunca', 'Ordena, com revisão interna', 'Provoca a revisão se houver ilegalidade patente'],
+        ['Arquivar inquérito', 'Nunca', 'Decide, submete ao juiz e comunica a vítima, o investigado e a polícia', 'Recebe a manifestação e provoca a revisão do MP se houver patente ilegalidade ou teratologia'],
       ],
     },
     mnemonicos: [

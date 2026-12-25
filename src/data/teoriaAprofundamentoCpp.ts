@@ -11,7 +11,7 @@ export const TEORIA_APROFUNDAMENTO_CPP: Record<string, ConteudoAprofundadoTopico
         conteudo:
           'A Ação Penal Pública (titular: Ministério Público — denúncia) divide-se em: Incondicionada (regra no silêncio da lei; regida por Obrigatoriedade, Oficialidade, Indisponibilidade, Intranscendência e Divisibilidade) e Condicionada à Representação do ofendido ou Requisição do Ministro da Justiça. A Ação Penal Privada (titular: ofendido — queixa-crime; regida por Oportunidade, Disponibilidade e INDIVISIBILIDADE) admite três espécies: Exclusiva (propriamente dita), Personalíssima (só o ofendido — ex: induzimento a erro essencial no casamento) e Subsidiária da Pública (Art. 5º, LIX CF e Art. 29 CPP — inércia do MP ao fim do prazo de 5 dias preso / 15 dias solto).',
         pontosChave: [
-          'Prazo para oferecer Representação ou Queixa-Crime: 6 MESES contados do dia em que o ofendido veio a saber quem é o autor do crime (prazo decadencial de direito material — inclui o 1º dia e não se interrompe!).',
+          'Prazo para oferecer Representação ou Queixa-Crime: 6 MESES contados do dia em que o ofendido veio a saber quem é o autor do crime (prazo decadencial de direito material — inclui o 1º dia e não se interrompe!). Exceção: na violência doméstica e familiar contra a mulher são 12 MESES (Art. 38, § 2º, CPP — Lei 15.438/2026).',
           'Prazo da queixa subsidiária da pública: 6 meses a contar do dia em que se esgotou o prazo legal do MP sem denúncia, arquivamento ou requisição de diligências.',
           'Arquivamento por falta de provas não faz coisa julgada material (Súmula 524 STF: novas provas autorizam desarquivamento pelo MP!); já arquivamento por ATIPICIDADE ou EXTINÇÃO DA PUNIBILIDADE faz coisa julgada material!',
         ],
@@ -95,7 +95,7 @@ export const TEORIA_APROFUNDAMENTO_CPP: Record<string, ConteudoAprofundadoTopico
       {
         titulo: '1. Juiz das Garantias, Novo Arquivamento (Art. 28 CPP / ADIs STF) e Cadeia Decisória',
         conteudo:
-          'No julgamento conjunto das ADIs 6.298, 6.299, 6.300 e 6.305 (2023/2024), o STF validou a constitucionalidade do Juiz das Garantias (Arts. 3º-A a 3º-F CPP) e conferiu interpretação conforme ao novo Art. 28 do CPP sobre o arquivamento do inquérito policial: o órgão do Ministério Público ordena o arquivamento e deve SUBMETÊ-LO à instância de revisão ministerial competente E COMUNICAR a vítima, o investigado e a autoridade policial (o juiz continua exercendo apenas controle eventual em caso de ilegalidade patente, mas não ordena nem homologa o mérito do arquivamento no modelo acusatório puro).',
+          'No julgamento conjunto das ADIs 6.298, 6.299, 6.300 e 6.305 (2023/2024), o STF validou a constitucionalidade do Juiz das Garantias (Arts. 3º-A a 3º-F CPP) e conferiu interpretação conforme ao novo Art. 28 do CPP sobre o arquivamento do inquérito policial: ao se manifestar pelo arquivamento, o Ministério Público SUBMETE a manifestação ao JUIZ competente e COMUNICA a vítima, o investigado e a autoridade policial. A remessa ao Procurador-Geral ou à instância de revisão ministerial, para homologação, é uma POSSIBILIDADE (“podendo encaminhar”). Além da vítima, o juiz também pode levar o caso à revisão do MP, mas só se houver patente ilegalidade ou teratologia. Atenção ao comando: o texto do art. 28 na Lei 13.964/2019 fala em encaminhar os autos à instância de revisão; a leitura do STF é a que vale.',
         pontosChave: [
           'O Juiz das Garantias atua na fase de INQUÉRITO até o OFERECIMENTO da denúncia/queixa (pelo STF, sua competência cessa com o OFERECIMENTO — e não com o recebimento! — da denúncia, remetendo os autos ao juiz da instrução).',
           'Vítima inconformada com o arquivamento tem 30 dias do recebimento da comunicação para submeter a matéria à revisão pela instância superior do MP.',
@@ -122,7 +122,7 @@ export const TEORIA_APROFUNDAMENTO_CPP: Record<string, ConteudoAprofundadoTopico
       conclusaoBanca: 'Pena máxima <= 2a = JECrim; mínima <= 1a = Sursis; mínima < 4a sem violência + confissão = ANPP.',
     },
     jurisprudenciaVinculada: [
-      'STF ADIs 6.298 / 6.305: Competência do Juiz das Garantias encerra-se com o oferecimento da denúncia; arquivamento do Art. 28 deve ser comunicado à vítima e revisado internamente no MP.',
+      'STF ADIs 6.298 / 6.305: Competência do Juiz das Garantias encerra-se com o oferecimento da denúncia; no arquivamento (Art. 28), o MP submete a manifestação ao juiz e comunica vítima, investigado e autoridade policial; a remessa à revisão ministerial é possível, e o juiz pode provocá-la em caso de patente ilegalidade ou teratologia.',
       'STJ Súmula 536 e Art. 41 Lei 11.340/06: Veda institutos despenalizadores da Lei 9.099/95 na violência doméstica contra a mulher.',
     ],
     mnemonicos: [
@@ -158,14 +158,14 @@ export const TEORIA_APROFUNDAMENTO_CPP: Record<string, ConteudoAprofundadoTopico
         explicacao: 'Apenas o ANPP impõe a confissão formal e circunstanciada como condição prévia indispensável.',
       },
       {
-        pergunta: 'No modelo do Art. 28 do CPP interpretado pelo STF nas ADIs do Juiz das Garantias, ao decidir arquivar o IP, o membro do MP:',
+        pergunta: 'No modelo do Art. 28 do CPP interpretado pelo STF nas ADIs do Juiz das Garantias, ao se manifestar pelo arquivamento do IP, o membro do MP:',
         opcoes: [
-          'Comunica a vítima, o investigado e a autoridade policial, submetendo o ato à instância de revisão ministerial.',
+          'Submete a manifestação ao juiz competente e comunica a vítima, o investigado e a autoridade policial.',
           'Remete ao Delegado de Polícia para homologação definitiva.',
           'Precisa obrigatoriamente de autorização prévia do Presidente da República.',
         ],
         corretaIndex: 0,
-        explicacao: 'O MP ordena o arquivamento, comunica os envolvidos e submete à instância de revisão interna competente.',
+        explicacao: 'O STF manteve o juiz no procedimento: o MP submete a ele a manifestação e comunica os envolvidos, podendo ainda enviar os autos à revisão ministerial.',
       },
     ],
   },
@@ -258,7 +258,7 @@ export const TEORIA_APROFUNDAMENTO_CPP: Record<string, ConteudoAprofundadoTopico
       {
         titulo: '1. Provas Ilícitas (Art. 157 CPP), Frutos da Árvore Envenenada e Busca Pessoal/Domiciliar',
         conteudo:
-          'São inadmissíveis as provas ilícitas (violam norma constitucional ou legal material) e suas derivadas ("Teoria dos Frutos da Árvore Envenenada" — Art. 157 § 1º), SALVO duas exceções expressas no CPP: (1) Fonte Independente (quando não houver nexo de causalidade entre a prova ilícita e a nova prova); (2) Descoberta Inevitável (quando a prova seria inevitavelmente descoberta por atos típicos de investigação de rotina). Além disso, doutrina admite a ilicitude "pro reo" (exclusivamente em favor do réu inocente!).',
+          'São inadmissíveis as provas ilícitas (violam norma constitucional ou legal material) e suas derivadas ("Teoria dos Frutos da Árvore Envenenada" — Art. 157 § 1º), SALVO duas exceções expressas no CPP: (1) Fonte Independente (quando não houver nexo de causalidade entre a prova ilícita e a nova prova); (2) Descoberta Inevitável (quando a prova seria inevitavelmente descoberta por atos típicos de investigação de rotina). Além disso, a doutrina admite a prova ilícita “pro reo” (só em favor do réu, para provar a inocência).',
         pontosChave: [
           'Busca Pessoal / Revista sem mandado (Art. 244 CPP — Jurisprudência STJ): Exige FUNDADA SUSPEITA concreta e objetiva de ocultação de arma proibida ou objetos ilícitos — mero "nervosismo", "atitude suspeita" genérica ou denúncia anônima isolada NÃO legitima busca pessoal nem domiciliar!',
           'Ingresso em Domicílio por Flagrante (STF Tema 280 — RE 603.616): A entrada forçada em domicílio sem mandado judicial SÓ é lícita quando amparada em FUNDADAS RAZÕES prévias, devidamente justificadas a posteriori, sob pena de responsabilidade e nulidade de todas as provas apreendidas.',

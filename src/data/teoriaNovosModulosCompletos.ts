@@ -795,7 +795,7 @@ export const TEORIA_NOVOS_MODULOS_COMPLETOS: ModuloDisciplinaTeoria[] = [
           },
         ],
         tabelaComparativa: {
-          titulo: 'Matriz Energética vs. Matriz Elétrica Brasileira (Pegadinha Frequente)',
+          titulo: 'Matriz Energética vs. Matriz Elétrica Brasileira (Pegadinha)',
           colunas: ['Indicador', 'O que inclui', 'Participação Renovável Aprox.', 'Principal Fonte'],
           linhas: [
             ['Matriz Energética', 'Toda energia (combustíveis + eletricidade)', '~48% a 50%', 'Petróleo e derivados (ainda líder isolado)'],
