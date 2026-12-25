@@ -986,7 +986,7 @@ export const TEORIA_APROFUNDAMENTO_BASICAS_LOTE: Record<string, ConteudoAprofund
       },
       {
         certo: 'De "Todo agente aprovado estudou", conclui-se validamente que "Quem não estudou não foi aprovado" (contrapositiva).',
-        pegadinha: 'Concluir que "Todo aquele que estudou foi aprovado" (ERRADO — pode haver quem estudou fora do círculo dos aprovados!).',
+        pegadinha: 'Concluir que, se "todo aprovado estudou", então "todo aquele que estudou foi aprovado" (ERRADO: pode haver quem estudou e não foi aprovado).',
       },
     ],
     miniQuizFixacao: [

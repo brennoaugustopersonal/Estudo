@@ -437,7 +437,7 @@ export const AULAS_PROCESSO_PENAL: TopicoTeoriaItem[] = [
       'Rito depende da pena máxima, contando aumentos e diminuições.',
     ],
     pegadinhas: [
-      ['No art. 366, suspendem-se o processo e a prescrição.', 'Dizer que só o processo se suspende.'],
+      ['No art. 366, suspendem-se o processo e a prescrição.', 'Dizer que, no art. 366, só o processo se suspende.'],
       ['Citado por hora certa, o réu ausente tem defensor nomeado e o processo segue.', 'Aplicar a suspensão do art. 366 à hora certa.'],
       ['Impronúncia desafia apelação.', 'Indicar recurso em sentido estrito contra impronúncia.'],
       ['Latrocínio é julgado por juiz singular.', 'Levar o latrocínio ao júri por haver morte.'],

@@ -134,7 +134,7 @@ export const TEORIA_APROFUNDAMENTO_ADM: Record<string, ConteudoAprofundadoTopico
     ],
     pegadinhasComparadas: [
       {
-        certo: 'Pela teoria do risco administrativo, a culpa exclusiva da vítima rompe o nexo causal e exclui a responsabilidade estatal.',
+        certo: 'Pela teoria do risco administrativo, a culpa exclusiva da vítima rompe o nexo causal e exclui a responsabilidade do Estado; a culpa concorrente só reduz a indenização.',
         pegadinha: 'Afirmar que a culpa concorrente da vítima exclui integralmente o dever do Estado de indenizar (na verdade, apenas reduz o valor).',
       },
       {

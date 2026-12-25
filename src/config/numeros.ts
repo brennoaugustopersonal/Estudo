@@ -10,7 +10,7 @@ export const ACERVO = {
   aulas: 680,
   leisIntegrais: 139,
   discursivas: 119,
-  flashcards: 4141,
+  flashcards: 4106,
   carreiras: 231,
 } as const;
 

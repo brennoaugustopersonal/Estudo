@@ -381,7 +381,7 @@ export const TEORIA_APROFUNDAMENTO_LEP: Record<string, ConteudoAprofundadoTopico
     ],
     pegadinhasComparadas: [
       {
-        certo: 'A Permissão de Saída em caso de morte de familiar próximo aplica-se também ao preso provisório e ao condenado em regime fechado, mediante escolta.',
+        certo: 'A permissão de saída do art. 120 continua em vigor: em caso de morte ou doença grave de familiar próximo, alcança também o preso provisório e o condenado em regime fechado, com escolta.',
         pegadinha: 'Afirmar que a Permissão de Saída do Art. 120 foi revogada em 2024 (a Lei 14.843/24 alterou a Saída Temporária do Art. 122, mantendo intacta a Permissão de Saída por doença/óbito familiar!).',
       },
       {

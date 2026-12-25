@@ -728,7 +728,7 @@ A competência administrativa é irrenunciável, mas pode ser delegada nos limit
     tema: 'licitações e contratos', disciplinaId: 'dir-administrativo', concursos: TODAS_CARREIRAS,
     fonte: ['Lei nº 14.133/2021', 'https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2021/lei/l14133.htm'],
     fatos: `
-São modalidades de licitação o pregão, a concorrência, o concurso, o leilão e o diálogo competitivo. | São modalidades de licitação o pregão, a concorrência, o convite, o leilão e a tomada de preços. | Art. 28. O convite e a tomada de preços eram da Lei nº 8.666/1993.
+São modalidades de licitação o pregão, a concorrência, o concurso, o leilão e o diálogo competitivo. | São modalidades de licitação o pregão, a concorrência, o convite, o leilão e a tomada de preços. | Art. 28. O convite e a tomada de preços eram da Lei nº 8.666/1993, já revogada.
 O pregão é obrigatório para adquirir bens e serviços comuns. | O pregão é facultativo para adquirir bens e serviços comuns. | Art. 6º, XLI. O critério de julgamento é o menor preço ou o maior desconto.
 Quando a competição é inviável, a licitação é inexigível. | Quando a competição é inviável, a licitação é dispensável. | Art. 74. Na dispensa (art. 75), a competição seria possível, mas a lei permite contratar sem licitar.
 O rol dos casos de inexigibilidade é exemplificativo. | O rol dos casos de dispensa é exemplificativo. | O art. 74 usa a expressão "em especial". O rol da dispensa, no art. 75, é taxativo.

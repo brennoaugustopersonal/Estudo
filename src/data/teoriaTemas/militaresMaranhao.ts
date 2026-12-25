@@ -334,7 +334,7 @@ export const AULA_MA_ORGANIZACAO = aula({
   dicas: ['Subordinar e vincular são verbos diferentes: a banca troca o Governador pelo Secretário.', 'Confira a redação de 2026 antes de usar apostila antiga do CBMMA.'],
   pegadinhas: [
     ['A PMMA vincula-se à Secretaria.', 'Dizer que se subordina hierarquicamente ao Secretário.'],
-    ['O Subcomandante é indicado pelo Comandante-Geral e nomeado pelo Governador.', 'Afirmar que o Comandante-Geral o nomeia.'],
+    ['O Subcomandante é indicado pelo Comandante-Geral e nomeado pelo Governador.', 'Afirmar que o Comandante-Geral nomeia o Subcomandante.'],
     ['Diretorias são direção setorial.', 'Colocá-las como órgão de execução.'],
   ],
   armadilha: 'Estudar o CBMMA só pela lei de 2015: a separação entre Comandante Adjunto e Chefe do Estado-Maior é de 2026.',

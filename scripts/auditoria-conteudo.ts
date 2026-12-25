@@ -121,7 +121,8 @@ for (const q of QUESTOES_DATA) {
   }
   if (q.ano < 1990 || q.ano > 2027) add('questoes', 'ano-implausivel', 'erro', q.id, String(q.ano));
   if (!/^https:\/\//.test(q.fonteOficialUrl || '')) add('questoes', 'fonte-sem-https', 'alerta', q.id, q.fonteOficialUrl);
-  const chave = norm(q.enunciado + (q.alternativas || []).map(a => a.texto).join('|'));
+  // Mantém os acentos: em questões de crase, "à" e "a" são a única diferença.
+  const chave = (q.enunciado + (q.alternativas || []).map(a => a.texto).join('|')).toLowerCase().replace(/\s+/g, ' ').trim();
   const dono = porEnunciado.get(chave);
   if (dono) add('questoes', 'questao-duplicada', 'alerta', q.id, `igual a ${dono}`);
   else porEnunciado.set(chave, q.id);

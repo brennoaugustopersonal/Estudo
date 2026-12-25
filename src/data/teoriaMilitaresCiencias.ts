@@ -917,7 +917,7 @@ export const TEORIA_MILITARES_CIENCIAS: ModuloDisciplinaTeoria[] = [
         pegadinhasComparadas: [
           {
             certo: 'Dobrar todas as dimensões lineares de um cubo multiplica seu volume por 2³ = 8.',
-            pegadinha: 'Afirmar que o volume apenas dobra ou quadruplica.',
+            pegadinha: 'Afirmar que, ao dobrar todas as arestas de um cubo, o volume apenas dobra.',
           },
           {
             certo: 'O volume de um cone ou pirâmide é (A_base × h) dividido por 3.',

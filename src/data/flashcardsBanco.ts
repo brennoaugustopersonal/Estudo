@@ -23,8 +23,11 @@ export interface FlashcardEstudo {
 }
 
 // Perguntas que só fazem sentido com as alternativas à vista.
-const PRECISA_DAS_OPCOES = /assinale|alternativa|seguintes|abaixo|\bitens?\b|incorret|é correto|está correta|exceto/i;
+const PRECISA_DAS_OPCOES = /^(?:não )?é (?!vedad|sempre)|^não deve|^pertence ao|^meta adequada|qual (?:conduta|regra|atitude)\b|\bqua(?:l|is) (?:item|dest[ae]s|dess[ae]s)\b|em qual frase|não (?:consta|integra)\b|assinale|alternativa|seguintes|abaixo|\bitens?\b|incorret|é correto|está correta|exceto/i;
 const NOTA_DE_ERRO = /\s*\((?:ERRAD|INCORRET|FALS)[^)]*\)\.?\s*$/i;
+// "(texto revogado!)", "(a lei exige superior a 4 anos!)": a observação contaria a resposta na frente do cartão.
+const NOTA_QUE_ENTREGA = /\.?\s*\((?=[^()]*(?:!|revogad|é a regra|é proibid|na verdade|\berro\b|esquecer))[^()]*\)\.?\s*$|\s+Ess[ae] era a regra\b.*$/i;
+const SEGUNDA_AFIRMACAO = /,? (?:ou|e) que .*$/;
 const AFIRMACAO = /^(?:Dizer|Afirmar|Achar|Pensar|Acreditar|Supor|Considerar|Concluir|Sustentar) que /;
 const DESCREVE_O_ERRO = /^(?:A banca|O Cebraspe|A FSADU|A FGV|A questão|A prova|Se )|^\p{Lu}[\p{L}-]*(?:ar|er|ir|or|[áêí]-l[oa]s?) /u;
 
@@ -41,9 +44,10 @@ const radicais = (t: string) =>
   );
 
 export function cartaoDePegadinha(certo: string, pegadinha: string): Conteudo {
-  const erro = pegadinha.replace(NOTA_DE_ERRO, '').trim();
+  const erro = pegadinha.replace(NOTA_DE_ERRO, '').replace(NOTA_QUE_ENTREGA, '').trim();
   const temIntroducao = AFIRMACAO.test(erro);
-  const afirmacao = semAspas(temIntroducao ? maiuscula(erro.replace(AFIRMACAO, '')) : erro);
+  // "Dizer que A ou que B" vira só A: o aluno julga uma afirmação por vez.
+  const afirmacao = semAspas(temIntroducao ? maiuscula(erro.replace(AFIRMACAO, '').replace(SEGUNDA_AFIRMACAO, '')) : erro);
   const regra = radicais(certo);
   const emComum = [...radicais(afirmacao)].filter((r) => regra.has(r)).length;
   const descreveErro = !temIntroducao && DESCREVE_O_ERRO.test(erro);
