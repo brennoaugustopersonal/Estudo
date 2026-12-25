@@ -977,7 +977,7 @@ export const TEORIA_NOVOS_MODULOS_COMPLETOS: ModuloDisciplinaTeoria[] = [
         ],
         armadilhaBanca: 'Trocar falsos cognatos (actually/policy/pretend) e converter possibilidade (may/might) em certeza absoluta.',
         questoesRelacionadasIds: [],
-        questoesDisciplinaId: 'portugues',
+        questoesDisciplinaId: 'lingua-estrangeira',
       },
       {
         id: 'le-espanhol-instrumental-prf',
@@ -1087,7 +1087,7 @@ export const TEORIA_NOVOS_MODULOS_COMPLETOS: ModuloDisciplinaTeoria[] = [
         ],
         armadilhaBanca: 'Fazer tradução intuitiva por semelhança gráfica em heterossemânticos (todavía, oficina, fecha, largo, presunto).',
         questoesRelacionadasIds: [],
-        questoesDisciplinaId: 'portugues',
+        questoesDisciplinaId: 'lingua-estrangeira',
       },
       {
         id: 'le-textos-tecnicos-internacionais',
@@ -1197,7 +1197,7 @@ export const TEORIA_NOVOS_MODULOS_COMPLETOS: ModuloDisciplinaTeoria[] = [
         ],
         armadilhaBanca: 'Trocar "by" por "to" em estatísticas e ignorar marcadores de incerteza como "allegedly" e "may".',
         questoesRelacionadasIds: [],
-        questoesDisciplinaId: 'portugues',
+        questoesDisciplinaId: 'lingua-estrangeira',
       },
     ],
   },

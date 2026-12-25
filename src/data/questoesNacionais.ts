@@ -874,7 +874,7 @@ export const QUESTOES_NACIONAIS: Questao[] = [
     conceitoChave: 'Prazo do IPM (CPPM art. 20): 20 dias preso / 40 + 20 dias solto (diferente do IP comum: 10 / 30 dias).',
     padraoCobranca: 'Comparação direta entre prazos do CPP comum (10/30) e CPPM militar (20/40+20).',
     padraoErroExplorado: 'Marcar automaticamente 10 e 30 dias lembrando apenas do Inquérito Policial Civil.',
-    armadilhaIdentificada: 'A alternativa A reproduz fielmente o art. 10 do CPP comum, armadilha número 1 em provas de PM.',
+    armadilhaIdentificada: 'A alternativa A reproduz fielmente o art. 10 do CPP comum, que não se aplica ao IPM.',
     estrategiaResolucao: 'Regra de memorização: Civil (CPP) = 10/30; Militar (CPPM) = 20/40 (+20); Federal (Lei 5.010) = 15+15/30.',
     nivelDificuldade: 'Fácil',
     statusLegislacao: 'VIGENTE',

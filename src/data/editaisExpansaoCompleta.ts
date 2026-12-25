@@ -111,7 +111,7 @@ const DISCIPLINAS_EXTRAS_POR_CONCURSO: Record<string, DisciplinaEdital[]> = {
           ],
           teoriaModuloId: 'lingua-estrangeira-prf',
           teoriaTopicoId: 'le-ingles-instrumental-prf',
-          questoesDisciplinaId: 'portugues',
+          questoesDisciplinaId: 'lingua-estrangeira',
         },
         {
           id: 'prf-le-espanhol',
@@ -123,7 +123,7 @@ const DISCIPLINAS_EXTRAS_POR_CONCURSO: Record<string, DisciplinaEdital[]> = {
           ],
           teoriaModuloId: 'lingua-estrangeira-prf',
           teoriaTopicoId: 'le-espanhol-instrumental-prf',
-          questoesDisciplinaId: 'portugues',
+          questoesDisciplinaId: 'lingua-estrangeira',
         },
       ],
     },

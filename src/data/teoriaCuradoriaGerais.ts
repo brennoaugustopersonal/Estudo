@@ -114,7 +114,7 @@ export const CURADORIA_GERAIS: Record<string, CuradoriaTopicoTeoria> = {
       colunas: ['Situação', 'Vírgula', 'Exemplo'],
       linhas: [
         ['Entre sujeito e verbo', 'Proibida', 'O delegado assinou o auto (nunca "O delegado, assinou")'],
-        ['Adjunto adverbial deslocado', 'Facultativa se curto; recomendada se longo', 'Ontem(,) a equipe chegou · Durante a operação noturna, a equipe chegou'],
+        ['Adjunto adverbial deslocado', 'Facultativa se curto; obrigatória se longo (3 ou mais palavras)', 'Ontem(,) a equipe chegou · Durante a operação noturna, a equipe chegou'],
         ['Oração adjetiva explicativa', 'Obrigatória', 'Os agentes, que estavam de plantão, atenderam (todos estavam)'],
         ['Oração adjetiva restritiva', 'Proibida', 'Os agentes que estavam de plantão atenderam (só esses)'],
         ['Aposto explicativo e vocativo', 'Obrigatória', 'Imperatriz, segunda maior cidade do Maranhão, cresceu com a BR-010'],

@@ -76,6 +76,5 @@ test('blocos de teoria e questões levam aos destinos da disciplina no edital da
   assert.equal(teoria.disciplinaId, portugues.id);
   assert.equal(teoria.teoriaModuloId, 'lingua-portuguesa-completa');
   assert.equal(questoes.disciplinaId, portugues.id);
-  assert.equal(questoes.questoesDisciplinaId, 'portugues');
-  assert.equal(questoes.questoesOutrasCarreiras, true);
+  assert.ok(questoes.teoriaTopicoId || questoes.titulo === `Questões de ${portugues.nome}`);
 });

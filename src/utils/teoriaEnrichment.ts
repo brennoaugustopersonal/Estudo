@@ -36,7 +36,7 @@ import { TEORIA_MESTRE_CARREIRAS } from '../data/teoriaMestreCarreiras';
 import { TEORIA_MESTRE_TRANSITO } from '../data/teoriaMestreTransito';
 import { TEORIA_MESTRE_BASICAS } from '../data/teoriaMestreBasicas';
 import { TEORIA_MESTRE_EXATAS_PF } from '../data/teoriaMestreExatasPf';
-import { MAPA_MODULO_TEORIA_PARA_ESTUDO } from './editalLinks';
+import { DISCIPLINA_DAS_QUESTOES_POR_AULA, MAPA_MODULO_TEORIA_PARA_ESTUDO } from './editalLinks';
 import type { CuradoriaTopicoTeoria } from '../data/teoriaCuradoriaTypes';
 import { CURADORIA_DIREITO_A } from '../data/teoriaCuradoriaDireitoA';
 import { CURADORIA_DIREITO_B } from '../data/teoriaCuradoriaDireitoB';
@@ -328,7 +328,7 @@ export function enriquecerTopicoTeoria(
 
   const tabelaComparativa = topico.tabelaComparativa || final?.tabelaComparativa;
 
-  const questoesDisciplinaId = normalizarQuestoesDisciplinaId(
+  const questoesDisciplinaId = DISCIPLINA_DAS_QUESTOES_POR_AULA[topico.id] ?? normalizarQuestoesDisciplinaId(
     topico.questoesDisciplinaId,
     defaultsModulo?.questoesDisciplinaId || modulo.id
   );

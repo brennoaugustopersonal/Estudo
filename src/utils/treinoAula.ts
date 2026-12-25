@@ -1,4 +1,5 @@
-import type { ConcursoId, Questao } from '../types';
+import type { Concurso, ConcursoId, DisciplinaEdital, Questao } from '../types';
+import { topicosDeTreino } from './editalLinks';
 import { topicosDaAula } from './indiceTeoria';
 
 export interface TreinoDaAula {
@@ -18,7 +19,19 @@ export function resolverTreinoDaAula(
   aulaId: string,
   concursoId: ConcursoId
 ): TreinoDaAula | undefined {
-  const topicosIds = topicosDaAula(aulaId);
+  return resolverTreino(questoes, topicosDaAula(aulaId), concursoId);
+}
+
+/** Questões que praticam uma matéria do edital: as dos assuntos que ela cobra, em qualquer matéria do banco. */
+export function resolverTreinoDaDisciplina(
+  questoes: Questao[],
+  concurso: Pick<Concurso, 'id'>,
+  disciplina: DisciplinaEdital
+): TreinoDaAula | undefined {
+  return resolverTreino(questoes, [...topicosDeTreino(concurso.id, disciplina)], concurso.id);
+}
+
+function resolverTreino(questoes: Questao[], topicosIds: string[], concursoId: ConcursoId): TreinoDaAula | undefined {
   const ids = new Set(topicosIds);
   const todas = questoes.filter((q) => ids.has(q.topicoId));
   if (!todas.length) return undefined;

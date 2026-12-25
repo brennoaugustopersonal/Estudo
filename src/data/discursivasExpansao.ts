@@ -194,11 +194,11 @@ export const CASOS_DISCURSIVOS_EXPANSAO: ProvaDiscursivaCaso[] = [
     id: 'discursiva-pp-05',
     concursoId: 'policia-penal',
     para: ['POLICIA_PENAL'],
-    titulo: 'Polícia Penal: Órgãos da Execução Penal, Trabalho do Preso e Remição por Leitura/Estudo',
+    titulo: 'Polícia Penal: Trabalho do Preso e Remição por Estudo',
     contextoCasoPratico:
-      'Apenado cumpre pena em regime fechado e acumula 36 horas de estudo regular distribuídas em 9 dias, concluindo o ensino médio durante o cumprimento da pena. Pretende remir pena também pela dispensa do vínculo celetista no trabalho interno.',
+      'Apenado cumpre pena em regime fechado e acumula 36 horas de estudo regular distribuídas em 9 dias, concluindo o ensino médio durante o cumprimento da pena. Também trabalha na oficina interna da unidade, sem carteira assinada, e pede o reconhecimento de vínculo pela CLT e salário mínimo integral.',
     perguntaComando:
-      'Responda com base na LEP (arts. 28, 29, 61 e 126): (1) o cálculo exato dos dias remidos pelo estudo com o bônus de conclusão escolar; (2) a natureza jurídica e remuneração mínima do trabalho prisional; e (3) a exclusão da CLT.',
+      'Responda com base na LEP (arts. 28, 29 e 126): (1) o cálculo exato dos dias remidos pelo estudo com o bônus de conclusão escolar; (2) a natureza jurídica e remuneração mínima do trabalho prisional; e (3) a exclusão da CLT.',
     padraoRespostaOficial:
       'Pelo art. 126, § 1º, I, da LEP, cada 12 horas de frequência escolar divididas em no mínimo 3 dias remem 1 dia de pena: 36 horas ÷ 12 = 3 dias remidos. Como concluiu o ensino médio durante a execução, incide o acréscimo de 1/3 (§ 5º), totalizando 4 dias remidos. Quanto ao trabalho prisional (arts. 28 e 29), possui natureza de dever social e condição de dignidade humana, não se sujeitando ao regime da Consolidação das Leis do Trabalho (CLT), devendo ser remunerado com piso mínimo não inferior a 3/4 (três quartos) do salário mínimo.',
     criteriosAvaliacao: [

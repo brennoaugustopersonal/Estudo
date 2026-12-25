@@ -11,6 +11,8 @@ import {
   resolverLinksTopicoEdital,
 } from './editalLinks';
 import { BANCO_PROVAS } from './bancoProvasTeste';
+import { topicosDaAula } from './indiceTeoria';
+import { resolverTreinoDaDisciplina } from './treinoAula';
 import { enriquecerTopicoTeoria } from './teoriaEnrichment';
 import { sanitizarEditalVerticalizadoImportado } from './urlSecurity';
 
@@ -98,6 +100,47 @@ describe('Integridade do Edital Verticalizado, Links Profundos e Manual Teórico
 
     assert.ok(totalTopicos >= 140);
     assert.ok(totalAprofundadosManual >= 25);
+  });
+
+  it('o edital e a aula apontam para a matéria em que estão as questões do assunto', () => {
+    const questoes = [...BANCO_PROVAS.questoes, ...QUESTOES_DATA];
+    const porTopico = new Map<string, Map<string, number>>();
+    for (const q of questoes) {
+      const materias = porTopico.get(q.topicoId) ?? new Map<string, number>();
+      porTopico.set(q.topicoId, materias.set(q.disciplinaId, (materias.get(q.disciplinaId) ?? 0) + 1));
+    }
+    const parte = (topicos: string[], materia: string) => {
+      let total = 0;
+      let daMateria = 0;
+      for (const t of new Set(topicos)) {
+        for (const [id, n] of porTopico.get(t) ?? []) {
+          total += n;
+          if (id === materia) daMateria += n;
+        }
+      }
+      return total ? daMateria / total : 1;
+    };
+    for (const concurso of CONCURSOS_DATA) {
+      for (const disc of concurso.disciplinas) {
+        for (const topico of disc.topicos) {
+          const { teoriaTopicoId, questoesDisciplinaId } = resolverLinksTopicoEdital(concurso.id, disc.id, topico);
+          const topicos = [topico.id, ...(teoriaTopicoId ? topicosDaAula(teoriaTopicoId) : [])];
+          assert.ok(parte(topicos, questoesDisciplinaId) >= 0.1, `${concurso.id}/${topico.id} → ${questoesDisciplinaId}`);
+        }
+      }
+    }
+    for (const modulo of TEORIA_COMPLETA_DATA) {
+      for (const topico of modulo.topicos) {
+        const { questoesDisciplinaId } = enriquecerTopicoTeoria(modulo, topico);
+        assert.ok(parte(topicosDaAula(topico.id), questoesDisciplinaId) >= 0.1, `aula ${topico.id} → ${questoesDisciplinaId}`);
+      }
+    }
+    // O bloco do cronograma "Questões de Inglês" abria Português.
+    const esa = CONCURSOS_DATA.find((c) => c.id === 'esa-sargento')!;
+    const ingles = resolverTreinoDaDisciplina(questoes, esa, esa.disciplinas.find((d) => d.id === 'lingua-estrangeira')!)!;
+    assert.ok(ingles.total >= 10);
+    const abertas = questoes.filter((q) => ingles.topicosIds.includes(q.topicoId));
+    assert.equal(abertas.some((q) => q.disciplinaId === 'portugues'), false);
   });
 
   it('alterna checklist verticalizado, calcula estatísticas e sanitiza backup contra prototype pollution', () => {

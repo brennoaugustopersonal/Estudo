@@ -186,7 +186,6 @@ export interface BlocoEstudoDia {
   disciplinaId?: string;
   teoriaModuloId?: string;
   teoriaTopicoId?: string;
-  questoesDisciplinaId?: string;
   questoesOutrasCarreiras?: boolean;
   lei?: { id: string; artigo?: string };
   duracaoMinutos: number;

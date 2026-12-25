@@ -53,6 +53,35 @@ export function gerarChaveSubitemEdital(
  * Mapeamento canônico de módulos de teoria (TEORIA_COMPLETA_DATA) para a disciplina correspondente
  * no banco de questões. As leis de cada aula ficam em leisPorAula.
  */
+/** Aulas cujas questões estão em matéria diferente da do módulo: a ligação da aula vale mais que a do edital. */
+export const DISCIPLINA_DAS_QUESTOES_POR_AULA: Record<string, string> = {
+  'le-ingles-instrumental-prf': 'lingua-estrangeira',
+  'le-espanhol-instrumental-prf': 'lingua-estrangeira',
+  'le-textos-tecnicos-internacionais': 'lingua-estrangeira',
+  'geopolitica-brasileira-fronteiras-prf': 'geohistoria-militar',
+  'criminologia-escolas-cifra-negra': 'criminologia',
+  'crim-prevencao-vitimologia-reacao': 'criminologia',
+  'dh-pactos-1966-convencionalidade': 'direitos-humanos',
+  'dh-pndh3-educacao-seguranca': 'direitos-humanos',
+  'dh-convencoes-onu-policia': 'direitos-humanos',
+  'dh-refugio-9474': 'direitos-humanos',
+  'prf-etica-governanca-conflito': 'etica-prf',
+  'prf-carga-peso-amarracao-tacografo': 'ctb-especifica',
+  'prf-velocidade-videomonitoramento-placas': 'ctb-especifica',
+  'ma-constituicao-estadual': 'dir-constitucional',
+  'pj-estatuto-juventude-12852': 'dir-penal',
+  'lei-maria-da-penha-desarmamento': 'legislacao-especial',
+  'mil-estatuto-militares-6880': 'direito-militar-estadual',
+  'susp-lei-13675-2018': 'legislacao-especial',
+  'cadeia-custodia-provas': 'dir-processual-penal',
+  'red-estudo-caso-policial-espelho': 'portugues',
+  'fin-orcamento-publico-lrf': 'administracao-geral',
+  'fis-cinematica-frenagem': 'fisica-militar',
+  'fis-dinamica-centripeta-atrito': 'fisica-militar',
+  'fis-energia-impulso-colisoes': 'fisica-militar',
+  'fis-estatica-hidrostatica-optica': 'fisica-militar',
+};
+
 export const MAPA_MODULO_TEORIA_PARA_ESTUDO: Record<
   string,
   { questoesDisciplinaId: string }
@@ -124,13 +153,13 @@ export const MAPA_MODULO_TEORIA_PARA_ESTUDO: Record<
     questoesDisciplinaId: 'estatuto-pcto',
   },
   'fisica-prf': {
-    questoesDisciplinaId: 'ctb-especifica',
+    questoesDisciplinaId: 'fisica-militar',
   },
   'etica-geopolitica-prf': {
     questoesDisciplinaId: 'dir-administrativo',
   },
   'lingua-estrangeira-prf': {
-    questoesDisciplinaId: 'portugues',
+    questoesDisciplinaId: 'lingua-estrangeira',
   },
   'redacao-oficial-discursiva': {
     questoesDisciplinaId: 'portugues',
@@ -496,6 +525,7 @@ export function resolverLinksTopicoEdital(
   const defaultsModulo = MAPA_MODULO_TEORIA_PARA_ESTUDO[teoriaModuloId];
 
   const questoesDisciplinaId =
+    DISCIPLINA_DAS_QUESTOES_POR_AULA[teoriaTopicoId ?? ''] ||
     topico.questoesDisciplinaId ||
     mapeadoDireto?.questoesDisciplinaId ||
     defaultsModulo?.questoesDisciplinaId || disciplinaId;

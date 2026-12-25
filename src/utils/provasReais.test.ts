@@ -187,6 +187,13 @@ test('questões oficiais trazem o texto que citam, sem sobras de conversão nem 
   }
 });
 
+test('questões oficiais mostram um item por linha, como no caderno', () => {
+  const coladas = /(?:^|[.;:”"?] |[a-zà-ú] )I(?:\.| —| –)? (?=\S)[^\n]*[.;:”"?),] II(?:\.| —| –)? (?=\S)[^\n]*[.;:”"?),] III(?:\.| —| –)? (?=[\S])/m;
+  const citaDeclaracoes = /declarações? I/;
+  const ruins = BANCO_PROVAS.questoes.filter((q) => coladas.test(q.enunciado) && !citaDeclaracoes.test(q.enunciado));
+  assert.deepEqual(ruins.map((q) => q.id), []);
+});
+
 test('dicas das questões oficiais são da própria questão, não uma frase repetida', () => {
   const normaliza = (t: string) => t.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
   for (const campo of ['er', 'ar', 'es'] as const) {
