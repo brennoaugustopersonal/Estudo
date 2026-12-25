@@ -348,7 +348,7 @@ export const TEORIA_APROFUNDAMENTO_TI_PF: Record<string, ConteudoAprofundadoTopi
     mnemonicos: [
       {
         sigla: 'SQLi = Prepared Statements · XSS = Escapar Output / CSP · CSRF = Token + SameSite',
-        significado: 'Defesas exatas das 3 vulnerabilidades web mais importantes na PF',
+        significado: 'A defesa certa para cada uma de 3 vulnerabilidades web',
         aplicacao: 'Lembre que validação no JavaScript do navegador pode ser burlada com cURL/Burp Suite — defesa real é sempre no servidor!',
       },
       {

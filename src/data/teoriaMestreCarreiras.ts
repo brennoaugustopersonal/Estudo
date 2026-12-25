@@ -848,7 +848,7 @@ export const TEORIA_MESTRE_CARREIRAS: Record<string, ComplementoMestreTopico> = 
       {
         titulo: '4. Crimes Contra a Autoridade ou Disciplina Militar (Arts. 149–182 CPM)',
         conteudo:
-          'Este é o bloco mais importante em provas de PMMA: (i) Motim (art. 149): reunião de militares recusando obediência, agindo contra ordem ou ocupando quartel. Se estiverem ARMADOS, denomina-se REVOLTA (art. 149, parágrafo único — qualificadora!). (ii) Conspiração (art. 152): concertarem-se militares para a prática do crime do art. 149 (pune-se o ajuste prévio como crime autônomo — exceção à impunibilidade da preparação!). (iii) Desrespeito a superior (art. 160): só existe se o fato ocorre diante de outro militar. (iv) Recusa de obediência (art. 163): recusar obedecer ordem de superior sobre assunto ou matéria de serviço.',
+          'Quatro crimes para separar: (i) Motim (art. 149): reunião de militares recusando obediência, agindo contra ordem ou ocupando quartel. Se estiverem ARMADOS, denomina-se REVOLTA (art. 149, parágrafo único — qualificadora!). (ii) Conspiração (art. 152): concertarem-se militares para a prática do crime do art. 149 (pune-se o ajuste prévio como crime autônomo — exceção à impunibilidade da preparação!). (iii) Desrespeito a superior (art. 160): só existe se o fato ocorre diante de outro militar. (iv) Recusa de obediência (art. 163): recusar obedecer ordem de superior sobre assunto ou matéria de serviço.',
         pontosChave: [
           'Motim (desarmados) → com armas = REVOLTA (pena mais grave).',
           'Conspiração (art. 152): exceção legal — pune a simples concertação (ato preparatório) para motim/revolta.',

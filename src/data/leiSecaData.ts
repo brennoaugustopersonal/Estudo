@@ -531,7 +531,7 @@ const DIPLOMAS_LEI_SECA_RAW: DiplomaLegal[] = [
     esfera: 'NORMATIVO',
     ultimaAtualizacao: 'Vigentes 2023–2026',
     resumoEstrategico:
-      'As três resoluções mais importantes em provas de Agentes de Trânsito e PRF: processo administrativo e dupla notificação (Res. 918/22), Manual Brasileiro de Fiscalização de Trânsito — infrações concorrentes x concomitantes (Res. 985/22) e classificação de ciclomotores, bicicletas elétricas e autopropelidos (Res. 996/23).',
+      'Três resoluções para estudar em provas de Agente de Trânsito e PRF: processo administrativo e dupla notificação (Res. 918/22), Manual Brasileiro de Fiscalização de Trânsito — infrações concorrentes x concomitantes (Res. 985/22) e classificação de ciclomotores, bicicletas elétricas e autopropelidos (Res. 996/23).',
     concursosAlvo: ['transito-imperatriz', 'transito-nacional'],
     artigos: [
       {
@@ -730,7 +730,7 @@ const DIPLOMAS_LEI_SECA_RAW: DiplomaLegal[] = [
           'Art. 7º As guardas municipais não poderão ter efetivo superior a: I - 0,4% da população, em Municípios com até 50.000 habitantes; II - 0,3% da população, em Municípios com mais de 50.000 e menos de 500.000 habitantes; III - 0,2% da população, em Municípios com mais de 500.000 habitantes. Art. 10. Requisitos básicos para investidura: nacionalidade brasileira, gozo dos direitos políticos, quitação com obrigações militares e eleitorais, nível médio completo de escolaridade, idade mínima de 18 anos, aptidão física, mental e psicológica, e idoneidade moral. Art. 16. Aos guardas municipais é autorizado o porte de arma de fogo, conforme previsto em lei (STF ADC 38 / ADIs 5.538 e 5.948: assegurado a todos os municípios, sem limite populacional).',
         grifos: [
           {
-            trecho: '0,4% da população, em Municípios com até 50.000 habitantes; II - 0,3%',
+            trecho: '0,3%',
             tipo: 'PRAZO',
             nota: 'Imperatriz/MA (~273 mil hab.) enquadra-se na faixa II: limite de 0,3% da população!',
           },

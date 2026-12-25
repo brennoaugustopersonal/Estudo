@@ -95,7 +95,7 @@ export const DIPLOMAS_LEI_SECA_NOVOS: DiplomaLegal[] = [
         texto: 'São sanções disciplinares: a) advertência; b) suspensão; c) demissão; d) cassação de aposentadoria ou disponibilidade; e) destituição de cargo de provimento em comissão; f) destituição de função de confiança.',
         grifos: [
           {
-            trecho: 'a) advertência; b) suspensão',
+            trecho: 'a) advertência; b) suspensão; c) demissão; d) cassação de aposentadoria ou disponibilidade; e) destituição de cargo de provimento em comissão; f) destituição de função de confiança',
             tipo: 'PEGADINHA',
             nota: 'Não existe repreensão no estatuto. A multa também não está na lista: ela só substitui a suspensão, por conveniência do serviço (art. 107, § 1º).',
           },

@@ -280,7 +280,7 @@ export const CURADORIA_DIREITO_B: Record<string, CuradoriaTopicoTeoria> = {
     },
     mnemonicos: [
       {
-        sigla: 'FPSPM',
+        sigla: 'FPS-PMV',
         significado: 'Física, Psicológica, Sexual, Patrimonial, Moral e Vicária',
         aplicacao: 'As seis formas de violência doméstica e familiar contra a mulher do art. 7º da Lei 11.340/2006 — rol exemplificativo.',
       },

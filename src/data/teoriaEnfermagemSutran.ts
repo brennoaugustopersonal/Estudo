@@ -565,7 +565,7 @@ export const TEORIA_ENFERMAGEM_SUTRAN: ModuloDisciplinaTeoria[] = [
           {
             titulo: '2. Precauções Baseadas na Transmissão (Contato, Gotículas e Aerossóis)',
             conteudo:
-              'Esta é a tabela mais importante em concursos de Enfermagem. Precaução de CONTATO (MRSA, escabiose, pediculose, diarreia por C. difficile, KPC): luva de procedimento e avental ao entrar em contato com o paciente/leito. Precaução para GOTÍCULAS (> 5 micrômetros, atingem até 1–1,5 metro): máscara cirúrgica (no profissional e no paciente durante transporte) — clássicos: meningite meningocócica, coqueluche, difteria, influenza, caxumba e rubéola. Precaução para AEROSSÓIS (≤ 5 micrômetros, ficam suspensos no ar por horas e alcançam longas distâncias): máscara N95/PFF2 para o profissional, máscara cirúrgica para o paciente durante transporte e quarto privativo com porta fechada e pressão negativa — clássicos: tuberculose pulmonar/laríngea, sarampo, varicela (catapora) e herpes-zóster disseminado.',
+              'Precaução de CONTATO (MRSA, escabiose, pediculose, diarreia por C. difficile, KPC): luva de procedimento e avental ao entrar em contato com o paciente/leito. Precaução para GOTÍCULAS (> 5 micrômetros, atingem até 1–1,5 metro): máscara cirúrgica (no profissional e no paciente durante transporte) — clássicos: meningite meningocócica, coqueluche, difteria, influenza, caxumba e rubéola. Precaução para AEROSSÓIS (≤ 5 micrômetros, ficam suspensos no ar por horas e alcançam longas distâncias): máscara N95/PFF2 para o profissional, máscara cirúrgica para o paciente durante transporte e quarto privativo com porta fechada e pressão negativa — clássicos: tuberculose pulmonar/laríngea, sarampo, varicela (catapora) e herpes-zóster disseminado.',
             pontosChave: [
               'AEROSSÓIS (T-S-V): Tuberculose, Sarampo e Varicela → máscara N95/PFF2 + pressão negativa.',
               'GOTÍCULAS: Meningite, Influenza, Coqueluche, Caxumba, Rubéola → máscara cirúrgica.',
@@ -691,7 +691,7 @@ export const TEORIA_ENFERMAGEM_SUTRAN: ModuloDisciplinaTeoria[] = [
           {
             titulo: '2. Vias de Administração, Doses e Ângulos de Agulha',
             conteudo:
-              'Dominar a via de cada vacina resolve múltiplas questões da FSADU: (a) Intradérmica (ID — 15°, bisel para cima, músculo deltoide direito): BCG ao nascer (dose única, protege contra tuberculose miliar e meníngea). (b) Subcutânea (SC — 45° ou 90° conforme tamanho da agulha): Tríplice Viral (sarampo, caxumba, rubéola), Tetra Viral, Varicela, Febre Amarela e Dengue. (c) Intramuscular (IM — 90°, vasto lateral da coxa em < 2 anos e deltoide em maiores/adultos): Hepatite B, Pentavalente (DTP+Hib+HepB), VIP (pólio inativada), Pneumo 10 e 20, Meningo C e ACWY, DTP, dT/dTpa, VSR, HPV e Influenza. (d) Oral (VO): Rotavírus humano (atenção aos limites rígidos de idade!) é a única vacina oral do calendário da criança. A gotinha contra a pólio (VOP) saiu em novembro de 2024: hoje as doses e os reforços são só com VIP, injetável.',
+              'Saiba a via de cada vacina: (a) Intradérmica (ID — 15°, bisel para cima, músculo deltoide direito): BCG ao nascer (dose única, protege contra tuberculose miliar e meníngea). (b) Subcutânea (SC — 45° ou 90° conforme tamanho da agulha): Tríplice Viral (sarampo, caxumba, rubéola), Tetra Viral, Varicela, Febre Amarela e Dengue. (c) Intramuscular (IM — 90°, vasto lateral da coxa em < 2 anos e deltoide em maiores/adultos): Hepatite B, Pentavalente (DTP+Hib+HepB), VIP (pólio inativada), Pneumo 10 e 20, Meningo C e ACWY, DTP, dT/dTpa, VSR, HPV e Influenza. (d) Oral (VO): Rotavírus humano (atenção aos limites rígidos de idade!) é a única vacina oral do calendário da criança. A gotinha contra a pólio (VOP) saiu em novembro de 2024: hoje as doses e os reforços são só com VIP, injetável.',
             pontosChave: [
               'BCG = ID no deltoide DIREITO (não fazer massagem nem colocar álcool antes se já higienizado).',
               'Menores de 2 anos: IM preferencialmente no VASTO LATERAL da coxa (não no glúteo!).',
@@ -733,7 +733,7 @@ export const TEORIA_ENFERMAGEM_SUTRAN: ModuloDisciplinaTeoria[] = [
           {
             sigla: '2 a 8 (ideal 5)',
             significado: '+2 °C a +8 °C na sala local da Rede de Frio',
-            aplicacao: 'Valor mais importante em concursos municipais de saúde.',
+            aplicacao: 'Fixa os limites de temperatura da sala de vacina.',
           },
           {
             sigla: 'B-D-I (BCG)',

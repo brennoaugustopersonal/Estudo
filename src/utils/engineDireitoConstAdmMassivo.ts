@@ -388,22 +388,22 @@ export function gerarQuestoesConstAdmMassivo(): Questao[] {
 
   // 3. NACIONALIDADE (ART. 12 §3º) E IDADES DE ELEGIBILIDADE (ART. 14 §3º) (18 cargos × 16 perfis = 288 questões)
   const perfisCandidato = [
-    { nome: 'Lucas', idade: 18, status: 'nato' as const },
-    { nome: 'Mariana', idade: 19, status: 'naturalizado' as const },
-    { nome: 'Rafael', idade: 21, status: 'nato' as const },
-    { nome: 'Camila', idade: 22, status: 'naturalizado' as const },
-    { nome: 'Thiago', idade: 25, status: 'nato' as const },
-    { nome: 'Beatriz', idade: 29, status: 'naturalizado' as const },
-    { nome: 'Gustavo', idade: 30, status: 'nato' as const },
-    { nome: 'Fernanda', idade: 31, status: 'naturalizado' as const },
-    { nome: 'Eduardo', idade: 34, status: 'nato' as const },
-    { nome: 'Juliana', idade: 34, status: 'naturalizado' as const },
-    { nome: 'Henrique', idade: 35, status: 'nato' as const },
-    { nome: 'Patrícia', idade: 36, status: 'naturalizado' as const },
-    { nome: 'Rodrigo', idade: 40, status: 'nato' as const },
-    { nome: 'Larissa', idade: 42, status: 'naturalizado' as const },
-    { nome: 'Marcelo', idade: 45, status: 'nato' as const },
-    { nome: 'Aline', idade: 50, status: 'naturalizado' as const },
+    { nome: 'Lucas', gentilico: 'brasileiro nato', idade: 18, status: 'nato' as const },
+    { nome: 'Mariana', gentilico: 'brasileira naturalizada', idade: 19, status: 'naturalizado' as const },
+    { nome: 'Rafael', gentilico: 'brasileiro nato', idade: 21, status: 'nato' as const },
+    { nome: 'Camila', gentilico: 'brasileira naturalizada', idade: 22, status: 'naturalizado' as const },
+    { nome: 'Thiago', gentilico: 'brasileiro nato', idade: 25, status: 'nato' as const },
+    { nome: 'Beatriz', gentilico: 'brasileira naturalizada', idade: 29, status: 'naturalizado' as const },
+    { nome: 'Gustavo', gentilico: 'brasileiro nato', idade: 30, status: 'nato' as const },
+    { nome: 'Fernanda', gentilico: 'brasileira naturalizada', idade: 31, status: 'naturalizado' as const },
+    { nome: 'Eduardo', gentilico: 'brasileiro nato', idade: 34, status: 'nato' as const },
+    { nome: 'Juliana', gentilico: 'brasileira naturalizada', idade: 34, status: 'naturalizado' as const },
+    { nome: 'Henrique', gentilico: 'brasileiro nato', idade: 35, status: 'nato' as const },
+    { nome: 'Patrícia', gentilico: 'brasileira naturalizada', idade: 36, status: 'naturalizado' as const },
+    { nome: 'Rodrigo', gentilico: 'brasileiro nato', idade: 40, status: 'nato' as const },
+    { nome: 'Larissa', gentilico: 'brasileira naturalizada', idade: 42, status: 'naturalizado' as const },
+    { nome: 'Marcelo', gentilico: 'brasileiro nato', idade: 45, status: 'nato' as const },
+    { nome: 'Aline', gentilico: 'brasileira naturalizada', idade: 50, status: 'naturalizado' as const },
   ];
 
   for (let i = 0; i < CARGOS_NATO.length; i++) {
@@ -425,7 +425,7 @@ export function gerarQuestoesConstAdmMassivo(): Questao[] {
 
       if ((i + j) % 2 === 0) {
         const nacionalidade = cg.privativoNato
-          ? `o cargo é privativo de brasileiro nato, e ${pf.nome} é ${pf.status}`
+          ? `o cargo é privativo de brasileiro nato, e ${pf.nome} é ${pf.gentilico}`
           : `o cargo não é privativo de brasileiro nato`;
         const idade = cg.idadeTexto === null
           ? 'a Constituição não fixa idade para ele'
@@ -450,14 +450,14 @@ export function gerarQuestoesConstAdmMassivo(): Questao[] {
             disciplinaId: 'constitucional',
             topicoId: 'nacionalidade-direitos-politicos',
             topicoNome: 'Nacionalidade (Art. 12) e Direitos Políticos (Art. 14)',
-            enunciado: `${pf.nome} tem ${pf.idade} anos completos, nacionalidade brasileira (${pf.status}) e pleno gozo dos direitos políticos e pretende investir-se no cargo de ${cg.cargo}. Segundo a CF/88, assinale a alternativa correta:`,
+            enunciado: `${pf.nome} é ${pf.gentilico}, tem ${pf.idade} anos completos, está em pleno gozo dos direitos políticos e pretende investir-se no cargo de ${cg.cargo}. Segundo a CF/88, assinale a alternativa correta:`,
             corretaTexto: motivoCorreto,
-            corretaJust: `${cg.obs}. ${pf.nome} é ${pf.status} e tem ${pf.idade} anos.`,
+            corretaJust: `${cg.obs}. ${pf.nome} é ${pf.gentilico} e tem ${pf.idade} anos.`,
             distratores: todasOpcoes.slice(0, 3).map((d) => ({
               texto: d,
               just: motivoDistrator,
             })),
-            explicacao: `${pf.nome} é ${pf.status} e tem ${pf.idade} anos. ${motivoCorreto}. ${cg.obs}.`,
+            explicacao: `${pf.nome} é ${pf.gentilico} e tem ${pf.idade} anos. ${motivoCorreto}. ${cg.obs}.`,
             conceitoChave: 'Mnemônico MP3.COM (cargos privativos de nato) e tabela 35-30-21-18 anos.',
             armadilha: 'Confundir Senador e Deputado, cargos abertos a naturalizados, com a presidência das Casas, privativa de natos. Outro erro comum é trocar a idade mínima.',
             estrategia: 'Cheque primeiro o MP3.COM (Min. STF, Pres/Vice, Pres Câmara, Pres Senado, Carreira Diplomática, Oficial FA, Min Defesa) e depois a idade 35/30/21/18.',
@@ -482,9 +482,9 @@ export function gerarQuestoesConstAdmMassivo(): Questao[] {
             disciplinaId: 'constitucional',
             topicoId: 'nacionalidade-direitos-politicos',
             topicoNome: 'Nacionalidade (Art. 12) e Direitos Políticos (Art. 14)',
-            enunciado: `Considere que ${pf.nome}, com ${pf.idade} anos completos, nacionalidade brasileira (${pf.status}) e pleno exercício dos direitos políticos, pretende o cargo de ${cg.cargo}. Nessa situação, à luz dos requisitos de nacionalidade e idade mínima da CF/88, ${pf.nome} ${afirmaQuePode ? 'cumpre as exigências constitucionais para ocupar o cargo' : 'encontra na Constituição impedimento para ocupar o cargo'}.`,
+            enunciado: `Considere que ${pf.nome}, ${pf.gentilico}, com ${pf.idade} anos completos e em pleno exercício dos direitos políticos, pretende o cargo de ${cg.cargo}. Nessa situação, à luz dos requisitos de nacionalidade e idade mínima da CF/88, ${pf.nome} ${afirmaQuePode ? 'cumpre as exigências constitucionais para ocupar o cargo' : 'encontra na Constituição impedimento para ocupar o cargo'}.`,
             gabarito,
-            explicacao: `${pf.nome} é ${pf.status} e tem ${pf.idade} anos. ${motivoCorreto}. ${cg.obs}.`,
+            explicacao: `${pf.nome} é ${pf.gentilico} e tem ${pf.idade} anos. ${motivoCorreto}. ${cg.obs}.`,
             justC: gabarito === 'C' ? `CORRETA. ${motivoCorreto}.` : `INCORRETA. ${motivoCorreto}.`,
             justE: gabarito === 'E' ? `CORRETA. ${motivoCorreto}.` : `INCORRETA. ${motivoCorreto}.`,
             conceitoChave: 'Art. 12, § 3º (MP3.COM) e Art. 14, § 3º, VI, CF/88',

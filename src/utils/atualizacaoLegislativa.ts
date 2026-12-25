@@ -20,6 +20,13 @@ const MILITAR = ['direito-militar', 'direito-militar-estadual'];
 
 const MUDANCAS: MudancaLegislativa[] = [
   {
+    ate: 2019,
+    disciplinas: PENAIS,
+    termo: /preventiva.{0,120}de oficio|de oficio.{0,120}preventiva/,
+    salvo: /13\.?964/,
+    aviso: 'Desde a Lei nº 13.964/2019 o juiz não decreta prisão preventiva de ofício: depende de pedido do Ministério Público, do querelante ou do assistente, ou de representação da autoridade policial (art. 311 do CPP). O gabarito é o da época.',
+  },
+  {
     ate: 2021,
     disciplinas: ['ctb-especifica', 'contran-mbft'],
     termo: /tolerancia.{0,120}(peso|eixo)|(peso|eixo).{0,120}tolerancia/,
@@ -192,8 +199,9 @@ const MUDANCAS: MudancaLegislativa[] = [
     aviso: 'A EC nº 131/2023 mudou o art. 12 da Constituição: adquirir outra nacionalidade deixou de causar, por si só, a perda da brasileira.',
   },
   {
-    ate: 2022,
+    ate: 2023,
     disciplinas: [...PENAIS, 'constitucional'],
+    salvo: /14\.?532/,
     termo: /injuria (racial|preconceituosa|qualificada)|7\.?716/,
     aviso: 'A Lei nº 14.532/2023 levou a injúria racial para a Lei nº 7.716/1989, equiparando-a ao crime de racismo.',
   },

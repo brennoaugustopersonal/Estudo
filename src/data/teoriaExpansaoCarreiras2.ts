@@ -216,7 +216,7 @@ export const TEORIA_NOVOS_MODULOS_CARREIRAS: ModuloDisciplinaTeoria[] = [
     sigla: 'CONTRAN',
     concursosAlvo: ['transito-imperatriz', 'transito-nacional', 'gmi-imperatriz'],
     descricao:
-      'Resoluções CONTRAN mais importantes em concursos de Agente de Trânsito de todos os estados (918/22, 973/22, 985/22 MBFT, 996/23, 1.031/26), Direção Defensiva e Primeiros Socorros.',
+      'Resoluções CONTRAN para concursos de Agente de Trânsito (918/22, 973/22, 985/22 MBFT, 996/23, 1.031/26), Direção Defensiva e Primeiros Socorros.',
     topicos: [
       {
         id: 'contran-918-processo-adm',
